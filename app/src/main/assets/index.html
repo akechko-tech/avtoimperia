@@ -18659,7 +18659,7 @@ const UIF={};
 // что свёрнуто — запоминается в сохранении
 // 0.60, правки 28.11 (автор: «меню и подменю километровые; просил подразделы, которые раскрываются»): крупные разделы по умолчанию
 // свёрнуты в строку — страница целиком видна, нужное раскрывается нажатием; раскрытое запоминается, как раньше
-const FOLD60={cap:1,staffc:1,wh:1,fin:1,rdcard:1,shares:1,dealers:1,adc:1,world:1,champs:1,mkmoto:1,mcomps:1,carshop:1,airShop:1,airLines:1,airMkt:1,planlist:1};
+const FOLD60={cap:1,staffc:1,wh:1,fin:1,rdcard:1,dealers:1,adc:1,champs:1,mkmoto:1,mcomps:1,carshop:1,airShop:1,airLines:1,airMkt:1,planlist:1};
 function isOpen(k,def){const f=G&&G.ui&&G.ui.f,v=f&&f[k]!==undefined?f[k]:UIF[k];return v===undefined?!!(def&&!FOLD60[k]):v;}
 function setOpen(k,v){UIF[k]=v;if(G){G.ui=G.ui||{};G.ui.f=G.ui.f||{};G.ui.f[k]=v;}}
 // Карточка, которую можно свернуть: заголовок — кнопка; свёрнутая показывает одну строку итога

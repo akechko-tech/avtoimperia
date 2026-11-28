@@ -499,7 +499,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     s.pending=[];ownEvent(s,'own:aelic:yes');const r3={capUsed:0};x.sale=0;aeMonth(s,r3);CK(s.aeLic&&r3.ae.licN>0&&r3.aeP>0&&near(r3.ae.licRev/r3.ae.licCost,1.12,1e-6),'заказ принят: '+r3.ae.licN+' моторов в месяц, себестоимость и 12 % сверху — '+money(r3.aeP));
     s.y=1919;s.m=6;const r4={capUsed:0};aeMonth(s,r4);CK(!s.aeLic&&!r4.ae.licN,'война кончилась — заказ закрыт');}
   // интерфейс: строка опыта в карточке КБ, листы «Своя разработка» и «Авиамотор» открываются
-  s=co(1920,{eng:50,alloy:45,aero:40,brake:45,susp:35,mass:40});{const h=ownCardHTML(s);CK(/Опыт:/.test(h)&&/data-act="ownOpen"/.test(h)&&/Своя разработка/.test(rdCardHTML(s)),'карточка КБ: строка опыта и кнопка «Своя разработка»');
+  s=co(1920,{eng:50,alloy:45,aero:40,brake:45,susp:35,mass:40});{setOpen('rdcard',true);/* 0.60, правки 28.11: карточка КБ по умолчанию свёрнута */const h=ownCardHTML(s);CK(/Опыт:/.test(h)&&/data-act="ownOpen"/.test(h)&&/Своя разработка/.test(rdCardHTML(s)),'карточка КБ: строка опыта и кнопка «Своя разработка»');
     CK(XP_KEYS.length===6&&/открыто:/.test(xpRowsHTML(s))&&!/NaN|undefined/.test(xpRowsHTML(s)),'шесть областей опыта: что открыто и что дальше');
     let ok2=true,err='';try{openOwn(null);ACT.ownCat({k:'e',mo:'0'});ACT.ownTech({id:'ohc'});ACT.ownTech({id:'alu'});ACT.ownTech({id:'sc'});ACT.ownGoal({g:'light'});ACT.ownGl({n:'2'});}catch(e){ok2=false;err=String(e&&e.stack||e).slice(0,200);}
     CK(ok2&&ownDraft&&ownDraft.tech.length===2&&ownDraft.tech.join()==='alu,sc'&&ownDraft.goal==='light'&&ownDraft.gl===2,'воронка «Своя разработка»: узел → приёмы (не больше двух) → цель: '+(ownDraft&&ownDraft.tech.join('+'))+' '+err);
@@ -693,7 +693,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     G.m=3;CK(trOpenList(G).length===0,'раньше — закрыта');G.m=4;
     const T=adviceList(G).find(x=>/запись открыта/.test(x.text));CK(T&&/Заявить/.test(T.btn),'совет с кнопкой «Заявить»: '+(T&&T.text));
     const c0=G.cash;T.run();CK(G.trials.ent['de-sub|1909'].md===820&&G.cash<c0&&trOpenList(G)[0].ent,'одно нажатие — модель заявлена, взнос '+money(c0-G.cash));
-    CK(/Испытания ведомств/.test(trialCardHTML(G))&&/✓/.test(trialCardHTML(G)),'строка «Испытания ведомств» в «Моделях»');
+    CK(/Испытания (ведомств|и госзаказы)/.test(trialCardHTML(G))&&/✓/.test(trialCardHTML(G)),'строка «Испытания ведомств» в «Моделях» (с 0.60 — «Испытания и госзаказы»)');
     // без свидетельства покупатели не получают доплату — грузовик продаётся хуже
     const pen=trU(tr,'haul','de',G);CK(pen<-0.3&&trU(tr,'city','de',G)<0&&trU(tr,'city','de',G)>pen&&trU(tr,'bus','de',G)===0&&trU(tr,'haul','us',G)===0&&/не получают доплату/.test(trSubTxt(tr,'de',G)),'субсидия 1908–1914: без свидетельства дальние перевозки −'+Math.abs(pen).toFixed(2)+' к привлекательности');
     G.dealers.de=dealerNeed('de',G);G.rep=60;
@@ -740,10 +740,10 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
 {const rnd=a=>{Math.random=(()=>{let x=a;return()=>{x=(x*16807)%2147483647;return x/2147483647;};})();},R0=Math.random,deg=x=>x*Math.PI/180;
   // переключатель «Автомобили | Аэропланы»
   {BOTS_OFF=true;rnd(5);newGame('ford','us','Тест','normal','Первая');G.pending=[];G.y=1912;G.m=3;const s=G;
-    CK(!airSwitchOn(s),'авиацеха нет — переключателя нет');airInit(s);s.air.b={left:3};CK(airSwitchOn(s)&&/авиацех строится/.test(lineSwitchHTML(s)),'авиацех строится — переключатель уже есть');
-    delete s.air.b;s.air.lv=1;s.air.cap=2;s.air.wk=10;CK(airSwitchOn(s)&&airOn(s)&&!airOnly(s),'автомобильная фирма с авиацехом');
-    const H=lineSwitchHTML(s);CK(/data-act="uiLine" data-v="car"/.test(H)&&/data-act="uiLine" data-v="air"/.test(H)&&/Аэропланы/.test(H)&&/в серии/.test(H),'две кнопки направления, у аэропланов — сколько в серии');
-    uiLine='car';CK(/chip on" data-act="uiLine" data-v="car"/.test(lineSwitchHTML(s)),'выбраны автомобили');uiLine='air';CK(/chip on" data-act="uiLine" data-v="air"/.test(lineSwitchHTML(s)),'выбраны аэропланы');
+    // 0.60, правки 28.11: переключателя «Автомобили | Аэропланы» больше нет — авиация на тех же страницах (замечание автора)
+    CK(!airSwitchOn(s),'авиацеха нет — переключателя нет');airInit(s);s.air.b={left:3};CK(!airSwitchOn(s),'авиацех строится — переключателя нет (0.60)');
+    delete s.air.b;s.air.lv=1;s.air.cap=2;s.air.wk=10;CK(!airSwitchOn(s)&&airOn(s)&&!airOnly(s),'автомобильная фирма с авиацехом — без переключателя (0.60)');
+    CK(typeof airPlantCard(s)==='string'&&airPlantCard(s).length>50,'авиацех — карточкой на «Заводе»');
     const V={plant:airSubView(s,'plant'),models:airSubView(s,'models'),market:airSubView(s,'market'),race:airSubView(s,'race')};
     CK(Object.keys(V).every(k=>typeof V[k]==='string'&&V[k].length>50&&!/Ошибка экрана авиации/.test(V[k])),'раздел авиации открывается на всех четырёх вкладках');
     const sm=s.mode;s.mode='racer';CK(!airSwitchOn(s),'у гонщика переключателя нет');s.mode=sm;uiLine='car';}

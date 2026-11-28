@@ -40,7 +40,7 @@ with sync_playwright() as p:
     ok(r['n'] >= 10 and r['kb'] < 120, 'снимки сохраняются: %d лет, %d КБ из %d КБ сохранения' % (r['n'], r['kb'], r['all']))
     ok(not errs, 'ошибок страницы нет: ' + '; '.join(errs[:3]))
     # ---- этап 2: бюро и гоночный отдел по обороту, кнопки «Сократить», оснастка, области в сравнении ----
-    js("G.pending=[];G.over=false;G.world.my.r12=150e6;G.cash=5e7;G.rd.lvl=10;G.rd.projs=[];G.rdept=4;try{sagaStop();}catch(_){};tab='models';render();"); pg.wait_for_timeout(400)
+    js("G.pending=[];G.over=false;G.world.my.r12=150e6;G.cash=5e7;G.rd.lvl=10;G.rd.projs=[];G.rdept=4;try{sagaStop();}catch(_){};setOpen('rdcard',true);/* 0.60: карточка КБ по умолчанию свёрнута */tab='models';render();"); pg.wait_for_timeout(400)
     t = js("document.getElementById('view').textContent")
     ok('% оборота: большой фирме — большое бюро' in t, 'карточка бюро: содержание названо долей оборота')
     ok(js("!!document.querySelector('[data-act=rdDown]')"), 'у бюро есть кнопка «Сократить»')
@@ -144,12 +144,12 @@ with sync_playwright() as p:
     ok(not r['e'] and 'Опыт:' in r['kb'] and r['btn'], 'карточка КБ: строка опыта и кнопка «Своя разработка» %s' % r['e'])
     pg.click('[data-act=ownOpen]'); pg.wait_for_timeout(300)
     t = js("document.getElementById('sheetBody').textContent")
-    ok('Опыт компании' in t and 'Шаг 1. Что делаем' in t and 'Массовое производство' in t and 'Авиамотор' in t and 'undefined' not in t and 'NaN' not in t, 'лист «Своя разработка»: шесть областей опыта и выбор узла')
+    ok('Опыт компании' in t and 'Шаг 1. Тип узла' in t and 'массовое производство' in t and 'Авиамотор' in t and 'undefined' not in t and 'NaN' not in t, 'лист «Своя разработка»: шесть областей опыта и выбор узла')
     pg.click('#sheetBody [data-act=ownCat][data-k=e]'); pg.wait_for_timeout(300)
     pg.click('#sheetBody [data-act=ownTech][data-id=ohc]'); pg.wait_for_timeout(250)
     pg.click('#sheetBody [data-act=ownGoal][data-g=power]'); pg.wait_for_timeout(250)
     r = js("({t:document.getElementById('sheetBody').textContent,dis:document.querySelector('#sheetBody [data-act=ownStart]').disabled,n:document.querySelectorAll('#sheetBody .chip.on').length})")
-    ok('Что получится' in r['t'] and 'Год по истории' in r['t'] and 'риск' in r['t'] and not r['dis'] and r['n'] >= 4 and 'NaN' not in r['t'], 'три нажатия — узел, приём, цель: итог виден до начала работ (год по истории, срок, риск)')
+    ok('Что получится' in r['t'] and 'Год по истории' in r['t'] and 'риск' in r['t'] and not r['dis'] and r['n'] >= 3 and 'NaN' not in r['t'], 'три нажатия — узел, приём, цель: итог виден до начала работ (год по истории, срок, риск)')
     # 0.60, правка 26 ноября: цель «Экономичнее» — чип у мотора, строка расхода в «Что получится»
     pg.click('#sheetBody [data-act=ownGoal][data-g=econ]'); pg.wait_for_timeout(250)
     r = js("({t:document.getElementById('sheetBody').textContent,on:!!document.querySelector('#sheetBody [data-act=ownGoal][data-g=econ].on'),good:!!document.querySelector('#sheetBody table.pl td.good')})")

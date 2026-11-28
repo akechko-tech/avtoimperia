@@ -53,6 +53,7 @@ with sync_playwright() as p:
     sh = js(SHOWN, ['fc-mkhome', 'fc-dealers', 'fc-deals', 'sec-world'])
     ok(h['bar'] and h['seg'] == 0 and h['inner'] == 0 and sh['fc-mkhome'] == 'видна' and sh['fc-dealers'] == 'видна' and sh['fc-deals'] == 'видна' and sh['sec-world'] == 'спрятана', '«Рынок», своя страна: вверху только полоса стран; продажи, сеть и сделки — подряд на одной странице — %s %s' % (h, sh))
     js(TAP, C('de')); pg.wait_for_timeout(300)
+    js("setOpen('dealers',true);setOpen('deals',true);render()"); pg.wait_for_timeout(200)   # 0.60, правки 28.11: сеть и сделки — свёрнутые строки, раскрываются нажатием
     h = js("({c:G.ui.mk9,d:G.ui.dlrC,m:G.ui.mkC,l:G.ui.dealC,txt:document.getElementById('fc-dealers').textContent.includes('Германия'),de:/Opel|Benz|Adler|Daimler/.test(document.getElementById('fc-deals').textContent),screens:Math.round(document.documentElement.scrollHeight/915*10)/10})")
     sh = js(SHOWN, ['fc-mkhome', 'fc-dealers', 'fc-deals', 'fc-shares'])
     ok(h['c'] == 'de' and h['d'] == 'de' and h['m'] == 'de' and h['l'] == 'de' and h['txt'] and h['de'] and sh['fc-dealers'] == 'видна' and sh['fc-deals'] == 'видна' and sh['fc-mkhome'] == 'спрятана', 'выбрали Германию: её сеть и сделки с немецкими марками на одной странице (%s экр.), домашних карточек нет — %s %s' % (h['screens'], h, sh))
