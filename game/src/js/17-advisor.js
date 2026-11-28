@@ -49,7 +49,7 @@ function suggestProject(s){const P=rdProjects(s);if(!P.length)return null;const 
   // иначе — детали своих машин, ранний прототип; а если и их нет — самая новая массовая деталь эпохи, а не старьё
   // (в 1917 году не улучшать одноцилиндровый De Dion 1895 года только потому, что он первый в списке)
   const fresh=P.filter(p=>p.kind==='upg'&&p.py>=s.y-10).sort((a,b)=>((b.mass?1:0)-(a.mass?1:0))||(b.py-a.py)||(a.need-b.need));
-  return mine[0]||P.filter(p=>p.kind==='upg'&&p.mine)[0]||P.find(p=>p.kind==='early')||fresh[0]||null;}
+  return mine[0]||P.filter(p=>p.kind==='upg'&&p.mine)[0]||P.find(p=>p.kind==='early'&&!p.noframe)||fresh[0]||null;}   // 0.60: мотор без рамы под него советник не предлагает
 let TIPS=[];
 function adviceList(s){
   const T=[],L=s.last,act=s.models.filter(m=>m.status==='prod'),dev=s.models.filter(m=>m.status==='dev'),lim=debtLimit(s),home=s.country;
@@ -66,9 +66,19 @@ function adviceList(s){
   // модели и цены
   act.forEach(md=>{const uc=unitCost(md,s),net=md.price*(1-dMargin(s)),C=classCompare(md,s,home);
     if(net<uc*0.98&&(md.lastSold||0)>0){const np=Math.round(uc/(1-dMargin(s))*1.12/10)*10;add(85,'📉',`«${md.name}» продаётся в убыток: себестоимость ${money(uc)}, а вам с машины достаётся ${money(net)}.`,`Цена ${money(np)}`,()=>{md.price=np;},'models');}
+    {const P=eqMissing(md,s).length?eqFitPlan(md,s):null;if(P){const u=eqU(md,segOf(md),s);if(u<-0.1)add(80,'🔦',`«${md.name}»: нет того, что ждут покупатели (${eqMissing(md,s).map(e=>e.name.toLowerCase()).join(', ')}) — продажи ×${Math.exp(u).toFixed(2).replace('.',',')}. Оснащение можно поставить без новой модели.`,`Поставить · ${money(P.cost)}`,()=>{eqFit(s,md);},'models');}}   // 0.60, правки 28.11
     if(stockWarn(md)){const np=Math.max(20,Math.round(md.price*0.95/5)*5);add(70,'📦',`Машины «${md.name}» копятся на складе (${fmtN(md.stock)} шт.). Снизьте цену или выпуск.`,`Цена −5%`,()=>{md.price=np;},'models');}
     if(C.S<0.85&&!dev.length&&mi(s)-md.launched>=12)add(65,'🏁',`«${md.name}» уступает сопернику ${C.ref.name}: ${Math.round(C.S*100)}%. Покупатели уходят — пора новой модели.`,'Новая модель',()=>openDesigner(rivalKind(md)),'models');
     if((md.lastSold||0)>0||(md.lastDem||0)>0.3){const bp=bestPriceFor(md,s);if(bp.gain>0.12&&bp.price!==md.price)add(55,'🏷',`Прибыль с «${md.name}» будет выше на ${Math.round(Math.min(9.99,bp.gain)*100)}% при цене ${money(bp.price)}.`,`Цена ${money(bp.price)}`,()=>{md.price=bp.price;},'models');}});
+  // 0.60, этап 5: ловушка новинки. Замер 0.51: бот снимал машину, которая кормила фирму, ради новой — а новая приносила меньше.
+  // Совет появляется, когда новинке от четырёх месяцев до двух лет, а снятая не раньше чем два года назад машина давала заметно больше
+  // 0.60, этап 5: у совладельцев крупная доля, прибыль есть, а в кассе лежат свободные деньги — совет выкупить часть дела
+  try{const A=typeof bbAdvice==='function'?bbAdvice(s):null;
+    if(A)add(62,'🤝',`Совладельцам принадлежит ${Math.round(A.k*100)}% дела: за последний год им ушло около ${money(Math.round(A.out))} дивидендов. В кассе есть свободные деньги — ${A.part?'десятую часть дела':'их последнюю долю ('+Math.round(A.st*100)+'%)'} можно выкупить за ${money(A.c)}; при нынешней прибыли это окупится за ${A.yrs<1.5?'год':Math.round(A.yrs)+' '+plural(Math.round(A.yrs),'год','года','лет')}.`,'Совладельцы',()=>{openBuyback();});}catch(_){}
+  try{const t=mi(s),old=s.models.filter(m=>(m.status==='off'||m.status==='sale')&&!isMoto(m)&&m.offAt!=null&&t-m.offAt<=24&&(m.pfOff||0)>0).sort((a,b)=>b.pfOff-a.pfOff)[0],
+      nw=act.filter(m=>!isMoto(m)&&t-m.launched>=4&&t-m.launched<=24&&m.revAt==null).sort((a,b)=>b.launched-a.launched)[0],now=act.reduce((a,m)=>a+(m.pf6||0),0);
+    if(old&&nw&&old.offAt>=nw.launched-12&&now<old.pfOff*0.6){const back=old.status==='off';
+      add(84,'↩️',`Новинка «${nw.name}» приносит ${money(Math.round(nw.pf6||0))} в месяц сверх себестоимости, а снятая «${old.name}» давала ${money(Math.round(old.pfOff))}. Новая машина пока хуже кормит фирму, чем прежняя.${back?' Верните прежнюю в выпуск, пока не поправите цену или не доведёте новинку.':' Прежняя ещё распродаётся — верните её, когда остаток кончится.'}`,back?`Вернуть «${old.name}»`:'',back?()=>{old.status='prod';old.launched=mi(s);old.revAt=mi(s);if(old.salePrev){old.price=old.salePrev;old.salePrev=0;}addLog(`«${old.name}» снова в производстве.`);}:null,'models');}}catch(e){console.warn('pf tip',e);}
   // 0.26: рынок крошечный — почему спрос такой маленький и что с этим делать
   if(L&&act.length&&s.y<1908){const mk=L.mk[home],size=mk&&mk.size||0,dem=act.reduce((a,m)=>a+(m.lastDem||0),0);
     if(dem<2&&size<40){let bc=null,bm=0;Object.keys(COUNTRIES).forEach(c=>{if(c===home)return;const R=L.mk[c];const z=R&&R.size||0;if(z>bm){bm=z;bc=c;}});
@@ -82,9 +92,6 @@ function adviceList(s){
   // КБ
   const free=rdSlots(s)-rdActive(s).length,pj=free>0&&suggestProject(s);
   if(pj)add(DIF().simple?72:60,'🔧',`Конструкторское бюро ${rdActive(s).length?'может вести ещё один проект':'простаивает'}. Предлагаю: ${pj.kind==='upg'?'улучшить':'построить прототип'} «${pj.name}»${pj.kind==='upg'?' — '+UPG_TXT[pj.ck]:''}.${DIF().simple?' Или выберите деталь сами: «Модели» → «Конструкторское бюро» → «+ Проект».':''}`,`Начать · ${money(rdCost(pj,s))}`,()=>{if(!rdBegin(G,pj))toast('Не хватает денег на опыты: '+money(rdCost(pj,G)));},'models');
-  // 0.51, этап 4б: линии ведёт помощник сам; совет — только когда расширение окупается, а резерв кассы не даёт его начать
-  (s.xl||[]).forEach(X=>{if(!X.want||X.grow)return;const m=s.models.find(q=>q.id===X.md);if(!m||s.cash<X.want.c)return;
-    add(62,'🏭',`Линии «${m.name}» не хватает мест. Расширение (+${fmtN(X.want.u||X.want.add)} машин в месяц) окупится ${xlPayTxt(X.want.pay)}, но касса после него уйдёт ниже резерва — помощник ждёт.`,`Расширить · ${money(X.want.c)}`,()=>{if(xlGrow(s,X,X.want.add,X.want.c,X.want.aC)){save();render();}},'plant');});
   // мощности и склад
   if(L&&act.length){const util=capUtil(s),lost=act.reduce((a,m)=>a+(m.lostS||0)*(isMoto(m)?0.15:1),0),busy=(s.capBuild||[]).length;
     if(util>0.93&&lost>Math.max(1,L.sold*0.06)&&!busy){const n=Math.max(2,Math.round(s.cap*0.25)),c=n*capUnitCost(s);if(s.cash>c*1.2)add(75,'🏭',`Завод работает на пределе, а покупателям не хватило ${fmtD(lost)} машин. Постройте цех.`,`+25% · ${money(c)}`,()=>ACT.capAdd({n}),'plant');}
@@ -172,11 +179,11 @@ function raceAutoLine(s){if(!s||s.mode==='racer'||typeof raceAutoOn!=='function'
     ${on?`<span class="btnrow" style="gap:4px"><button class="btn small" data-act="raceAutoBud" data-k="-" aria-label="Уменьшить бюджет">−</button><button class="btn small" data-act="raceAutoBud" data-k="+" aria-label="Увеличить бюджет">+</button><button class="linkbtn small" data-act="raceAutoToggle">выключить</button></span>`:`<button class="linkbtn small" data-act="raceAutoToggle">поручить команде</button>`}</div>
     ${T&&T.length?`<p class="small" style="margin-top:4px">Команда в прошлом месяце: ${esc(T.join('; '))}.</p>`:''}`;}
 function advisorCard(s,where){
-  const all=adviceList(s),L=where?all.filter(t=>t.tab===where):all,show=L.slice(0,where?1:4),H=s.helperMsg&&s.helperMsg.m===mi(s)?s.helperMsg.list:null,XL=s.xlMsg&&s.xlMsg.m===mi(s)&&s.xlMsg.list.length?s.xlMsg.list:null;
-  if(!show.length&&((!H&&!XL)||where)&&(where||!raceAutoLine(s)))return '';TIPS=show;
+  const all=adviceList(s),L=where?all.filter(t=>t.tab===where):all,show=L.slice(0,where?1:4),H=s.helperMsg&&s.helperMsg.m===mi(s)?s.helperMsg.list:null;
+  if(!show.length&&(!H||where)&&(where||!raceAutoLine(s)))return '';TIPS=show;
   // 0.39: «Дела» — что сделать сейчас, кнопкой к действию (одна система для авто, мото и аэро)
   return `<section class="card advisor"><div class="row"><span class="label">📋 Дела${where?'':' и советы'}</span>${helperOn(s)?'<span class="pill good">помощник включён</span>':`<button class="linkbtn small" data-act="helperToggle">поручить рутину помощнику</button>`}</div>
-    ${H&&H.length&&!where?`<p class="small good" style="margin-top:6px">Помощник в прошлом месяце: ${esc(H.join('; '))}.</p>`:''}${XL&&!where?`<p class="small good xlmsg" style="margin-top:6px">🏭 Линии завода: ${esc(XL.join('; '))}.</p>`:''}${!where?raceAutoLine(s):''}
+    ${H&&H.length&&!where?`<p class="small good" style="margin-top:6px">Помощник в прошлом месяце: ${esc(H.join('; '))}.</p>`:''}${!where?raceAutoLine(s):''}
     ${show.map((t,i)=>`<div class="tip"><span class="ic">${t.icon}</span><p class="small">${esc(t.text)}</p>${t.btn&&t.run?`<button class="btn sm primary" data-act="tip" data-k="${i}">${esc(t.btn)}</button>`:''}${tipCanHide(t)?`<button class="tip-x" data-act="tipHide" data-k="${i}" aria-label="Не предлагать год" title="Не предлагать год">✕</button>`:''}</div>`).join('')}
     ${!where&&all.length>4?`<p class="small muted" style="margin-top:6px">Ещё дел: ${all.length-4}. Сначала самые важные.</p>`:''}</section>`;}
 // Помощник управляющего: каждый месяц сам делает безопасные вещи — цены, дилеры, цеха, склад, КБ, кредит
@@ -225,4 +232,5 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   // реклама — около 4% выручки (в кризис — вдвое меньше)
   if(L)s.ad=Math.round(Math.min(adRef(s)*0.8,Math.max(adRef(s)*0.15,(L.rev||0)*(calm?0.04:0.02)))/10)*10;
   try{airHelperMonth(s,msg,pay,reserve);}catch(e){console.warn('air helper',e);}   // 0.51, этап 7: помощник ведёт и авиацех
+  try{trialHelper(s,msg);}catch(e){console.warn('trial helper',e);}   // 0.60: помощник сам отправляет машины на испытания ведомств
   s.helperMsg={m:mi(s)+1,list:msg};if(msg.length)addLog('Помощник: '+msg.join('; ')+'.');}

@@ -23,25 +23,15 @@ with sync_playwright() as p:
     js("tab='plant';render()"); pg.wait_for_timeout(300)
     ok(not js("!!document.getElementById('linesw')"), 'авиацеха нет — переключателя на «Заводе» нет')
     js("airInit(G);G.air.lv=1;G.air.cap=2;G.air.wk=12;uiLine='car';tab='plant';render()"); pg.wait_for_timeout(300)
-    r = json.loads(js("""JSON.stringify((()=>{const m=document.querySelector('main')||document.body,sw=document.getElementById('linesw');if(!sw)return {sw:false};
-      const r=sw.getBoundingClientRect(),first=[...m.querySelectorAll('section.card')][0];return {sw:true,top:Math.round(r.top),n:sw.querySelectorAll('.chip').length,on:sw.querySelector('.chip.on').dataset.v,
-        above:!first||r.top<first.getBoundingClientRect().top,txt:sw.textContent};})())"""))
-    ok(r.get('sw') and r['n'] == 2 and r['on'] == 'car' and r['above'], 'переключатель «Автомобили | Аэропланы» — вверху «Завода», над карточками: %s' % r)
-    car_len = js("document.querySelector('main').textContent.length")
+    # 0.60, правки 28.11 (автор: «кнопка „Авиа“ показывает почти ничего; продажи и финансы теряются»): переключателя нет —
+    # авиацех, аэропланы и их рынок идут на тех же страницах, что автомобили
+    ok(not js("!!document.getElementById('linesw')"), 'с авиацехом — переключателя «Автомобили | Аэропланы» нет (0.60)')
     pg.screenshot(path=out + 'plant_car.png')
-    js("document.querySelector('#linesw [data-v=air]').click()"); pg.wait_for_timeout(400)
-    r = json.loads(js("""JSON.stringify({line:uiLine,on:document.querySelector('#linesw .chip.on').dataset.v,txt:document.querySelector('main').textContent.slice(0,600),
-      air:/Авиацех|ангар|мастер/i.test(document.querySelector('main').textContent),car:/Конвейер|Дилер/.test(document.querySelector('main').textContent)})"""))
-    ok(r['line'] == 'air' and r['on'] == 'air' and r['air'] and not r['car'], 'нажали «Аэропланы» — на вкладке только авиацех (автомобильного нет): %s' % r['txt'][:160].replace('\n', ' '))
-    pg.screenshot(path=out + 'plant_air.png')
-    for t in ['models', 'market', 'race']:
+    for t, rx in [('plant', 'Авиацех|ангар|мастер'), ('models', 'Аэропланы|аэроплан'), ('market', 'аэроплан|Аэроплан|авиа'), ('race', 'неба|Небо|авиа|Авиа')]:
         js("tab='%s';render()" % t); pg.wait_for_timeout(300)
-        r = js("({sw:!!document.getElementById('linesw'),on:(document.querySelector('#linesw .chip.on')||{dataset:{}}).dataset.v,bad:/Ошибка экрана/.test(document.querySelector('main').textContent),n:document.querySelector('main').textContent.length})")
-        ok(r['sw'] and r['on'] == 'air' and not r['bad'] and r['n'] > 80, 'вкладка %s: выбор направления сохраняется, раздел авиации открыт' % t)
+        r = js("({bad:/Ошибка экрана/.test(document.querySelector('main').textContent),air:new RegExp('%s').test(document.querySelector('main').textContent),car:/Модель V|Дилер|дилер|Гонки|Мощности/.test(document.querySelector('main').textContent)})" % rx)
+        ok(not r['bad'] and r['air'] and r['car'], 'вкладка %s: и автомобили, и авиация на одной странице' % t)
     pg.screenshot(path=out + 'race_air.png')
-    js("tab='models';render()"); pg.wait_for_timeout(200)
-    js("document.querySelector('#linesw [data-v=car]').click()"); pg.wait_for_timeout(300)
-    ok(js("uiLine==='car'&&/Модель V/.test(document.querySelector('main').textContent)"), 'обратно на «Автомобили» — автомобильные модели на месте')
     # конструктор аэроплана: подсказки
     js("openAirDesigner('fight')"); pg.wait_for_timeout(500)
     js("document.querySelector('[data-act=adSec][data-k=e]').click()"); pg.wait_for_timeout(400)

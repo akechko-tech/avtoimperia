@@ -48,17 +48,13 @@ function step(){
   // 0.33: завод один — машины и мотоциклы делят одни цеха (мотоцикл занимает место по своей трудоёмкости, на потоке мотоциклов —
   // на пятую часть меньше); рабочие общие. В 0.32 был отдельный мотоцех со своей мощностью.
   const cxU=act.map((m,i)=>mo[i]&&motoLv(s)>=2?cx[i]*MSHOP2.cx:cx[i]),carHrs=act.filter((m,i)=>!mo[i]).map(m=>hrs[act.indexOf(m)]);
-  // 0.51, этап 4б: модель со своей линией делается на ней (места только её), остальные делят общий конвейер; рабочие общие.
-  // Чего линия не вместила — идёт на общий конвейер, как обычная модель; эта доля выпуска (L.ov) и считается в штрафе
-  // конвейера, пока помощник не расширит линию.
-  const xl=act.map(md=>xlOf(s,md)),wL=act.map((md,i)=>xl[i]?Math.min(want[i],xlEff(s,xl[i])/cxU[i]):0),wC=want.map((w,i)=>w-wL[i]);
-  const needCap=wC.reduce((a,w,i)=>a+w*cxU[i],0)+milCap;
+  const needCap=want.reduce((a,w,i)=>a+w*cxU[i],0)+milCap;
   const kCap=needCap>0?Math.min(1,cap/needCap):1,kCapM=kCap;
-  const needH=want.reduce((a,w,i)=>a+(xl[i]?(wL[i]+wC[i]*kCap)*hrs[i]:w*hrs[i]*kCap),0)+milCap*kCap*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);
+  const needH=want.reduce((a,w,i)=>a+w*hrs[i]*kCap,0)+milCap*kCap*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);
   if(s.staffAuto){const target=Math.ceil(needH/hpw*1.02);let d=target-s.workers;if(d>0)d=Math.min(d,Math.max(20,Math.round(s.workers*0.5)));else if(d<0)d=Math.max(d,-Math.round(s.workers*0.3));
     if(d>0){r.hire=d*8*cpi(s);s.cash-=r.hire;}s.workers=Math.max(lineOn(s,'car')||lineOn(s,'moto')?3:0,s.workers+d);}
   const kLab=needH>0?Math.min(1,s.workers*hpw/needH):1,k=kCap*kLab,kM=k;r.bneck={cap:kCap,lab:kLab,wh:!!r.whCut,load:cap>0?needCap/cap:0,mcap:kCap,mload:cap>0?needCap/cap:0};
-  r.capUsed=0;act.forEach((md,i)=>{md._cp={s0:md.stock,o0:md.ordSold||0,cx:cxU[i]};const x=xl[i]?(wL[i]+wC[i]*kCap)*kLab:want[i]*(mo[i]?kM:k),made=Math.floor(x+(Math.random()<x%1?1:0));if(xl[i])xl[i].ov=want[i]>0?wC[i]/want[i]:0;md._cp.m=made;md.lastMade=made;md.made=(md.made||0)+made;md.vol=md.vol?md.vol*0.7+made*0.3:made;md.stock+=made;r.capUsed+=(xl[i]?(x>0?made*wC[i]*kCap*kLab/x:0):made)*cxU[i];if(mo[i])r.mmade=(r.mmade||0)+made;else r.made+=made;r.mat+=made*matCost(md,s);if(md.ramp>0)md.ramp--;});
+  r.capUsed=0;act.forEach((md,i)=>{md._cp={s0:md.stock,o0:md.ordSold||0,cx:cxU[i]};const x=want[i]*(mo[i]?kM:k),made=Math.floor(x+(Math.random()<x%1?1:0));md._cp.m=made;md.lastMade=made;md.made=(md.made||0)+made;md.vol=md.vol?md.vol*0.7+made*0.3:made;md.stock+=made;r.capUsed+=made*cxU[i];if(mo[i])r.mmade=(r.mmade||0)+made;else r.made+=made;r.mat+=made*matCost(md,s);if(md.ramp>0)md.ramp--;});
   // 0.24: из военного заказа машины — столько, сколько нужно армии; остальное — военная продукция (моторы, снаряды, каски): деньги те же, но это не проданные машины
   if(milCap>0){const cars=act.filter((m,i)=>!mo[i]),mc=cars.length?cars.reduce((a,m)=>a+matCost(m,s),0)/cars.length:0,mu=Math.floor(milCap*k);if(mc>0){r.mat+=mu*mc;r.mil=mu*mc*1.35;r.milN=Math.min(mu,milNeed(s));r.milX=mu-r.milN;r.made+=mu;r.capUsed+=mu;r.milCap=mu;}}
   // поставки по заказам — в первую очередь
@@ -89,7 +85,7 @@ function step(){
     // почему купили меньше, чем хотели: не хватило машин (часть ждёт в очереди) или дилеры не успели
     // 0.26: грузовик — кто его взял: развозка по району, по городу, между городами (для подсказки на вкладке «Модели»)
     if(isTruck(md)){const U={};for(const c in D.mk){const b=D.mk[c].byU&&D.mk[c].byU[md.id];if(b)for(const u in b)U[u]=(U[u]||0)+b[u]*creditK;}md.useD=U;}
-    md.lastDem=Math.round(sumD);md.lastWant=sumD+bl;md.lostS=unmet;md.lostD=lostD;md.dlrK=sumD+bl>0.5?clamp(1-lostD/(sumD+bl),0.05,1):1;md.queued=md.backlog;md.lastSold=sold;md.totalSold+=sold;if(mo){r.msold=(r.msold||0)+sold;r.mdemand=(r.mdemand||0)+sumD;}else{r.sold+=sold;r.demand+=sumD;}
+    md.lastDem=Math.round(sumD);md.lastWant=sumD+bl;md.lostS=unmet;md.lostD=lostD;md.dlrK=sumD+bl>0.5?clamp(1-lostD/(sumD+bl),0.05,1):1;md.queued=md.backlog;md.lastSold=sold;md.totalSold+=sold;if(md.status==='prod')try{md.pf6=(md.pf6||0)*5/6+sold*(md.price*(1-dMargin(s))-unitCost(md,s))/6;}catch(_){}/* 0.60, этап 5: что модель приносит в месяц сверх своей себестоимости (среднее за полгода) — для совета о новинке, которая хуже прежней */if(mo){r.msold=(r.msold||0)+sold;r.mdemand=(r.mdemand||0)+sumD;}else{r.sold+=sold;r.demand+=sumD;}
     r.war+=sold*defectRate(s)*md.price*0.25*dvFail(md);});
   // 0.25: кредит покупателям — комиссия банкам или своя кредитная компания (13c-finance.js)
   finMonth(s,r);
@@ -115,6 +111,7 @@ function step(){
     else if(pj.kind==='study')studyDone(s,pj);
     else if(pj.kind==='eq')eqDone(s,pj);
     else{s.rd.early.push(pj.id);addLog(`КБ построило прототип: ${pj.name} — на ${pj.yrs} г. раньше рынка!`,'good');pendingToasts.push('🔬 Прототип: '+pj.name);
+      try{const px=byId(ENGINES,pj.id);if(px&&!px.own){const top=frameTop(s,!!px.moto,null);if(px.hp>top)addLog(`Под «${pj.name}» у вас пока нет рамы: мотор даёт ${Math.round(px.hp)} л.с., самая крепкая рама держит ${Math.round(top)}. Нужен прототип рамы или её улучшение в КБ — в конструкторе мотор виден с этой пометкой.`,'bad');}}catch(_){}   // 0.60: «изобрели, но недоступны» — причина сразу
       if(PART_HIST[pj.id]||REELS['part:'+pj.id]){const h=PART_HIST[pj.id];let X=null;try{const px=ALL_PARTS().find(q=>q.id===pj.id);X={wk:partWiki(pj.id),why:px?partWhy(s,px):''};}catch(_){}
         reelOffer(s,'part:'+pj.id,'Прототип готов: '+pj.name,`На ${pj.yrs} ${plural(pj.yrs,'год','года','лет')} раньше рынка`,h?`В истории такую деталь первыми сделали ${h[1]} в ${h[0]} году. Поставьте её на новую модель — и «${s.company}» опередит историю.`:`Поставщики предложат такую деталь только через ${pj.yrs} ${plural(pj.yrs,'год','года','лет')}. Поставьте её на новую модель — покупатели заметят разницу первыми.`,X);}}
     return false;});}
@@ -136,8 +133,8 @@ function step(){
   r.trate=taxRate(s.y);r.tax=r.profit>0?r.profit*r.trate:0;r.wtax=warTax(s,r);r.tax+=r.wtax;r.profit-=r.tax;
   // 0.28: партнёр-инвестор (марка гонщика, основанная с партнёром) получает свою долю прибыли
   if(s.investor&&mi(s)<s.investor.until&&r.profit>0){r.invSh=Math.round(r.profit*s.investor.sh);r.profit-=r.invSh;}
-  // 0.29: совладельцы по слияниям марок — их доля прибыли
-  if(s.partners&&s.partners.length&&r.profit>0){const k=partnersShare(s),v=Math.round(r.profit*k);r.invSh=(r.invSh||0)+v;r.profit-=v;}
+  // 0.29: совладельцы по слияниям марок — их доля прибыли; 0.60 — дивидендами
+  if(s.partners&&s.partners.length&&r.profit>0){const k=partnersShare(s),v=Math.round(r.profit*k*divPayout(s));r.invSh=(r.invSh||0)+v;r.profit-=v;}   // 0.60: дивиденды — не вся доля прибыли (105d-rebuy.js, divPayout)
   if(r.shDiv>0){r.invSh=(r.invSh||0)+r.shDiv;r.profit-=r.shDiv;}   // 0.51, этап 5б: особый дивиденд совладельцам по решению суда
   // 0.21: деньги от дилеров и ведомств приходят через 1–2 месяца, детали и зарплата — сразу
   r.got=arCollect(s,r.rev+r.ord);
@@ -194,7 +191,7 @@ function step(){
   // итоги месяца
   const hs=r.mk[s.country].size;r.size=hs;r.share=hs>0?r.homeSold/hs:0;r.label=dstr(s);s.last=r;
   const H=s.hist;H.cash.push(Math.round(s.cash));H.sales.push(r.sold);H.market.push(Math.round(hs));H.profit.push(Math.round(r.profit));H.share.push(+(r.share*100).toFixed(2));
-  for(const k2 in H)if(H[k2].length>420)H[k2].shift();
+  for(const k2 in H)if(H[k2].length>(END_Y-1895)*12)H[k2].shift();   // 0.60: история графиков — на всю партию (было 420 месяцев)
   // 0.24: армии и ведомствам машины тоже проданы — в итог года и в «Продано» (в долю рынка — только покупатели)
   s.yearSold=(s.yearSold||0)+r.sold+(r.milN||0)+(r.ordN||0);s.milTotal=(s.milTotal||0)+(r.milN||0);
   s.myearSold=(s.myearSold||0)+(r.msold||0)+(r.mordN||0);if((s.myearSold||0)>(s.peak.myear||0))s.peak.myear=s.myearSold;
@@ -203,6 +200,7 @@ function step(){
   if(Math.random()<WAGE_POL[s.wagePol||'market'].strike*(s.workers>200?1.4:1)&&!s.pending.length&&s.workers>30)strikeThreat();
   s.m++;
   if(s.m>11){endOfYear(s);}
+  try{startFundsMonth(s);}catch(e){console.warn('funds',e);}   // 0.60, этап 5: взносы пайщиков по истории (10h-start60.js)
   RACES.forEach(rc=>{if(rc.y===s.y&&rc.m-1===s.m&&raceEligible(rc,s)&&!raceWarBlocked(rc,s))addLog(`Открыта запись на гонку «${rc.name}» (в ${MONTHS_P[rc.m]}). Приз ${money(racePrize(rc))}.`,'hist');});
   seasonTick(s);
   checkAch();checkMilestones(s);
@@ -217,8 +215,12 @@ function step(){
   // 0.32: большую и ценную компанию в кризис спасают банкиры — за долю (как Du Pont и Morgan спасли General Motors в 1920 году)
   if(s.cash<-debtLimit(s)&&rescueCan(s)){rescueOffer(s);}
   else if(s.cash<-debtLimit(s)){s.over=true;s.pending.push({title:'Банкротство',deck:`Компания «${s.company}» закрыта`,text:`Долги превысили допустимый предел. Кредиторы описали завод в ${dstr(s)}.`,paper:true,choices:[['Итоги','final']]});}
-  else if(s.y>=1930){s.over=true;finalResults(s);}
-  else checkEvents();
+  else if(s.y>=END_Y){s.over=true;finalResults(s);}
+  else{checkEvents();
+    /* 0.52 — промежуточный выпуск по слову автора (23 ноября): партия идёт до 1960 года, но годы после 1930-го готовы не все.
+       Один раз, когда партия доходит до 1930 года (или открыта уже за ним), честно говорим, что по истории, а чего ещё нет. */
+    if(s.y>=END_OLD&&!s.note60&&s.mode!=='racer'){s.note60=1;pushEvent({title:'Тридцатые: дальше — стройка',deck:'Партия идёт до 1960 года, но эти годы готовы не все',
+      text:'Что уже по истории: продажи, цены, зарплаты и кризисы 1930–1960 годов по шести странам; техника — от V-образных «восьмёрок» и автоматических коробок до дисковых тормозов и радиальных шин; итог партии — в 1960 году. Чего пока нет: гонок после 1929 года, соперников по истории (после 1930-го они идут по прежним долям), военных заказов Второй мировой — в войну гражданский рынок закрыт, копите запас заранее, — и газет с сюжетом. Всё это — следующие этапы версии 0.60.',kind:'hist'});}}
   return true;
 }
 // Сколько можно задолжать до банкротства: запас по сложности плюс месяц отсрочки у поставщиков (детали и зарплата)

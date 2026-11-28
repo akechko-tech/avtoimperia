@@ -40,7 +40,7 @@ with sync_playwright() as p:
     ok(r['n'] >= 10 and r['kb'] < 120, 'снимки сохраняются: %d лет, %d КБ из %d КБ сохранения' % (r['n'], r['kb'], r['all']))
     ok(not errs, 'ошибок страницы нет: ' + '; '.join(errs[:3]))
     # ---- этап 2: бюро и гоночный отдел по обороту, кнопки «Сократить», оснастка, области в сравнении ----
-    js("G.pending=[];G.over=false;G.world.my.r12=150e6;G.cash=5e7;G.rd.lvl=10;G.rd.projs=[];G.rdept=4;try{sagaStop();}catch(_){};tab='models';render();"); pg.wait_for_timeout(400)
+    js("G.pending=[];G.over=false;G.world.my.r12=150e6;G.cash=5e7;G.rd.lvl=10;G.rd.projs=[];G.rdept=4;try{sagaStop();}catch(_){};setOpen('rdcard',true);/* 0.60: карточка КБ по умолчанию свёрнута */tab='models';render();"); pg.wait_for_timeout(400)
     t = js("document.getElementById('view').textContent")
     ok('% оборота: большой фирме — большое бюро' in t, 'карточка бюро: содержание названо долей оборота')
     ok(js("!!document.querySelector('[data-act=rdDown]')"), 'у бюро есть кнопка «Сократить»')
@@ -121,26 +121,22 @@ with sync_playwright() as p:
     ok(not r['hid'] and 'Соперники' in r['txt'] and 'Их ход' in r['txt'] and r['n'] >= 1 and 'Проба' in r['txt'] and 'Готовит перестройку завода на поток' in r['txt'] and 'undefined' not in r['txt'] and 'NaN' not in r['txt'], 'экран «Соперники» одним нажатием: ход месяца и %s карточек фирм' % r['n'])
     ok('Цена: −10% к обычной' in r['txt'].replace('\u2212', '−') and 'ответ' in r['txt'], 'карточка фирмы: цена −10 %, модель-ответ, программа')
     js("closeSheet()")
-    # этап 4б: свои линии — строка «Где собирать» и «Иначе» в конструкторе, «Самая прибыльная», строки в «Заводе» и «Делах»
-    r = js("""(()=>{let e='';try{G.tech=G.tech||{};G.tech.line=2;G.cap=Math.max(G.cap,3000);G.cash=Math.max(G.cash,3e7);G.lines=G.lines||{};G.lines.car=true;G.xl=[];G.xlV=1;
+    # 0.60 (правка автора 23 ноября): своих линий под модели больше нет — ни в «Заводе», ни в «Делах», ни в конструкторе;
+    # линия из сохранения 0.51 возвращает места заводу; «Самая прибыльная» работает как раньше
+    r = js("""(()=>{let e='';try{G.tech=G.tech||{};G.tech.line=2;G.cap=Math.max(G.cap,3000);G.cash=Math.max(G.cash,3e7);G.lines=G.lines||{};G.lines.car=true;
       G.models=G.models.filter(m=>m.id<9000);[['people',2500],['middle',300],['lux',20]].forEach(([k,v],i)=>{const d=autoDesign(k,G);const m={...d,id:9000+i,name:'Л'+k,paint:'#8a1c1c',plan:'auto',status:'prod',launched:mi(G)-30,stock:0,backlog:0,made:5000,vol:v,fc:v,lastMade:v,totalSold:0,lastSold:0,lastDem:0};m.price=Math.round(refPrice(m,G)/10)*10;G.models.push(m);});
-      const C=G.models.find(m=>m.id===9002),L=xlAdopt(G,60,C.id,'');L.src='own';G.xlMsg={m:mi(G),list:['«Ллюкс» — на свою линию: $90 тыс., окупится за 1,2 года']};
-      tab='plant';render();}catch(x){e=String(x&&x.stack||x).slice(0,300);}
-      return {e,plant:document.querySelector('main').textContent};})()""")
-    ok(not r['e'] and 'Свои линии под модели' in r['plant'] and 'Ллюкс' in r['plant'], '«Завод»: строка «Свои линии под модели» %s' % r['e'])
-    ok('Линии завода:' in r['plant'] and 'на свою линию' in r['plant'], '«Дела»: отчёт помощника о линиях строкой')
+      const c0=G.cap;G.xl=[{id:1,md:9002,cap:60,val:9e4,at:0,src:'own'}];G.xlMsg={m:mi(G),list:['x']};linesMonth(G,{});
+      tab='plant';render();return {e,plant:document.querySelector('main').textContent,back:G.cap-c0,xl:!!G.xl};}catch(x){e=String(x&&x.stack||x).slice(0,300);}
+      return {e,plant:'',back:0,xl:true};})()""")
+    ok(not r['e'] and 'Свои линии под модели' not in r['plant'] and 'Линии завода:' not in r['plant'] and r['back'] == 60 and not r['xl'], '«Завод» и «Дела»: о линиях ни слова; линия из сохранения 0.51 вернула заводу %s мест %s' % (r['back'], r['e']))
     js("openDesigner('sport')"); pg.wait_for_timeout(300)
     r = js("({txt:document.getElementById('sheetBody').textContent,btn:(document.querySelector('#sheetBody [data-act=dauto]')||{}).textContent||'',dxl:!!document.querySelector('#sheetBody [data-act=dxl]')})")
-    ok('Где собирать:' in r['txt'] and r['dxl'], 'конструктор: строка «Где собирать» и кнопка «Иначе»')
+    ok('Где собирать:' not in r['txt'] and not r['dxl'], 'конструктор: строки «Где собирать» и кнопки «Иначе» нет')
     ok(r['btn'] == 'Самая прибыльная', 'кнопка подбора говорит, что ищет: «%s»' % r['btn'])
-    w0 = js("(document.querySelector('#sheetBody [data-act=dxl]').parentElement.textContent)")
-    pg.click('#sheetBody [data-act=dxl]'); pg.wait_for_timeout(300)
-    w1 = js("(document.querySelector('#sheetBody [data-act=dxl]').parentElement.textContent)")
-    ok(w0 != w1 and 'по вашему решению' in w1, '«Иначе» — одно нажатие меняет решение: %s → %s' % (w0[:60], w1[:60]))
     pg.click('#sheetBody [data-act=dcopy]'); pg.wait_for_timeout(200); pg.click('#sheetBody [data-act=dauto]'); pg.wait_for_timeout(500)
     t = js("(document.querySelector('#sheetBody .dnote')||{}).textContent||''")
     ok(t.startswith('Самая прибыльная:') and ('прибыль в месяц' in t or 'менять нечего' in t) and 'NaN' not in t and 'undefined' not in t, 'строка под кнопками: %s' % t[:150])
-    js("closeSheet();G.models=G.models.filter(m=>m.id<9000);G.xl=[];G.xlMsg=null;render();")
+    js("closeSheet();G.models=G.models.filter(m=>m.id<9000);render();")
     # этап 4в: опыт и «Своя разработка» — строка в карточке КБ, воронка, проект; свой авиамотор
     r = js("""(()=>{let e='';try{G.pending=[];G.y=1916;G.cash=Math.max(G.cash,5e6);G.rd.lvl=8;G.rd.projs=[];G.xp={eng:52,alloy:31,aero:27,brake:38,susp:22,mass:44};G.lines=G.lines||{};G.lines.car=true;G.world=G.world||worldInit(G);G.world.my.r12=3e7;
       tab='models';subSet(G,'models','rd');setOpen('rdcard',true);render();}catch(x){e=String(x&&x.stack||x).slice(0,300);}
@@ -148,12 +144,17 @@ with sync_playwright() as p:
     ok(not r['e'] and 'Опыт:' in r['kb'] and r['btn'], 'карточка КБ: строка опыта и кнопка «Своя разработка» %s' % r['e'])
     pg.click('[data-act=ownOpen]'); pg.wait_for_timeout(300)
     t = js("document.getElementById('sheetBody').textContent")
-    ok('Опыт компании' in t and 'Шаг 1. Что делаем' in t and 'Массовое производство' in t and 'Авиамотор' in t and 'undefined' not in t and 'NaN' not in t, 'лист «Своя разработка»: шесть областей опыта и выбор узла')
+    ok('Опыт компании' in t and 'Шаг 1. Тип узла' in t and 'массовое производство' in t and 'Авиамотор' in t and 'undefined' not in t and 'NaN' not in t, 'лист «Своя разработка»: шесть областей опыта и выбор узла')
     pg.click('#sheetBody [data-act=ownCat][data-k=e]'); pg.wait_for_timeout(300)
     pg.click('#sheetBody [data-act=ownTech][data-id=ohc]'); pg.wait_for_timeout(250)
     pg.click('#sheetBody [data-act=ownGoal][data-g=power]'); pg.wait_for_timeout(250)
     r = js("({t:document.getElementById('sheetBody').textContent,dis:document.querySelector('#sheetBody [data-act=ownStart]').disabled,n:document.querySelectorAll('#sheetBody .chip.on').length})")
-    ok('Что получится' in r['t'] and 'Год по истории' in r['t'] and 'риск' in r['t'] and not r['dis'] and r['n'] >= 4 and 'NaN' not in r['t'], 'три нажатия — узел, приём, цель: итог виден до начала работ (год по истории, срок, риск)')
+    ok('Что получится' in r['t'] and 'Год по истории' in r['t'] and 'риск' in r['t'] and not r['dis'] and r['n'] >= 3 and 'NaN' not in r['t'], 'три нажатия — узел, приём, цель: итог виден до начала работ (год по истории, срок, риск)')
+    # 0.60, правка 26 ноября: цель «Экономичнее» — чип у мотора, строка расхода в «Что получится»
+    pg.click('#sheetBody [data-act=ownGoal][data-g=econ]'); pg.wait_for_timeout(250)
+    r = js("({t:document.getElementById('sheetBody').textContent,on:!!document.querySelector('#sheetBody [data-act=ownGoal][data-g=econ].on'),good:!!document.querySelector('#sheetBody table.pl td.good')})")
+    ok(r['on'] and 'Экономичнее' in r['t'] and 'расход топлива' in r['t'] and r['good'] and 'NaN' not in r['t'], 'цель «Экономичнее»: чип выбран, в таблице строка «расход топлива»')
+    pg.click('#sheetBody [data-act=ownGoal][data-g=power]'); pg.wait_for_timeout(250)
     js("document.getElementById('ownname').value='Мотор Проба'")
     pg.click('#sheetBody [data-act=ownStart]'); pg.wait_for_timeout(400)
     r = js("({n:G.rd.projs.filter(p=>p.kind==='own').length,nm:(G.rd.projs.find(p=>p.kind==='own')||{}).name,hid:document.getElementById('sheet').hidden,kb:(document.getElementById('fc-rdcard')||{}).textContent||''})")
@@ -162,6 +163,13 @@ with sync_playwright() as p:
     t = js("document.getElementById('sheetBody').textContent")
     ok('Свой авиамотор' in t and 'Что получится' in t and 'л.с. на кг' in t and 'продажа авиазаводам' in t and 'NaN' not in t and 'undefined' not in t, 'лист «Свой авиамотор»: тип, цель, сравнение с лучшим мотором года и прикидка продаж')
     js("closeSheet();G.rd.projs=[];render();")
+    # 0.60, правка 26 ноября: изобретённый мотор без рамы — предупреждение в КБ и пометка в конструкторе (не спрятан)
+    r = js("""(()=>{let e='';const y0=G.y,e0=G.rd.early.slice();try{G.y=1925;G.rd.early=['e8','e12'];openRD();}catch(x){e=String(x&&x.stack||x).slice(0,300);}
+      const kb=document.getElementById('sheetBody').textContent;let ds='',chip=false,six=false;
+      try{G.rd.early.push('e15');openDesigner('lux');draft.open='e';draft.all=false;renderDesigner();ds=document.getElementById('sheetBody').textContent;chip=!!document.querySelector('#sheetBody .chip[data-k=e][data-v=e15] .ftag.bad');six=!!document.querySelector('#sheetBody .chip[data-k=e][data-v=e12]');}catch(x){e+=String(x&&x.stack||x).slice(0,300);}
+      closeSheet();G.y=y0;G.rd.early=e0;render();return {e,kb,ds,chip,six};})()""")
+    ok(not r['e'] and 'Под этот мотор у вас пока нет рамы' in r['kb'] and 'Длинная усиленная рама' in r['kb'], 'КБ: у прототипа V-16 — предупреждение «нет рамы» и какая рама нужна %s' % r['e'])
+    ok(r['chip'] and r['six'] and 'нет рамы: ваши держат до' in r['ds'], 'конструктор: изобретённые V-16 и «шестёрка» видны; у V-16 пометка «нет рамы: ваши держат до … л.с.»')
     # этап 5б: сделки и акционеры, группы фирм, люди
     r = js("""(()=>{BOTS_OFF=false;G.pending=[];G.cash=9e7;G.rd.lvl=3;G.firms=G.firms||{};const t=mi(G);
       const L=COMPS.us.map((cp,i)=>({cp,i})).filter(o=>!dealBlock(G,'us',o.i)&&maStat(G,'us',o.i)&&!(DEAL_PROUD[o.cp.n]>0)&&!(G.bots&&G.bots[coKey(o.cp.n)])&&compVol(o.cp,G)>300);

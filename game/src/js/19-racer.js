@@ -12,10 +12,10 @@ const RACERS={
     bio:'Сын торговца из Фобелло, бухгалтер, потом испытатель FIAT. С 1900 года — самый быстрый гонщик заводской команды. В ноябре 1906 года вместе с Клаудио Фоголином основал в Турине Lancia & C. — и ещё два года гонялся за FIAT.'},
   l_chevrolet:{n:'Луи Шевроле',c:'us',y:1905,m:3,sk:0.66,pk:0.86,brand:'Chevrolet',found:1911,pio:'r_chevrolet',
     bio:'Швейцарец, механик, в Америке — гонщик: в 1905 году обыграл Барни Олдфилда, потом звезда команды Buick. В 1911 году вместе с Уильямом Дюрантом основал Chevrolet Motor Company.'},
-  rickenbacker:{n:'Эдди Рикенбакер',c:'us',y:1911,m:3,sk:0.62,pk:0.82,brand:'Rickenbacker',found:1922,pio:'r_rickenbacker',
-    bio:'Автомеханик из Колумбуса, с 1911 года — гонщик Firestone-Columbus и Duesenberg. В войну — лучший американский лётчик-ас. В 1922 году основал Rickenbacker Motor Company — машины с тормозами на все четыре колеса.'},
-  a_maserati:{n:'Альфьери Мазерати',c:'it',y:1920,m:3,sk:0.64,pk:0.8,brand:'Maserati',found:1926,pio:'r_maserati',
-    bio:'Гонялся на Isotta Fraschini и Diatto; с братьями держал мастерскую в Болонье. В 1926 году выпустил первую Maserati — Tipo 26, которая выиграла класс в Тарга Флорио.'},
+  rickenbacker:{n:'Эдди Рикенбакер',c:'us',y:1910,m:5,sk:0.62,pk:0.82,brand:'Rickenbacker',found:1922,pio:'r_rickenbacker',
+    bio:'Автомеханик из Колумбуса; в июне 1910 года впервые вышел на старт — на «Файрстоун-Колумбус», потом гонялся на Duesenberg. В войну — лучший американский лётчик-ас. В 1922 году основал Rickenbacker Motor Company — машины с тормозами на все четыре колеса.'},
+  a_maserati:{n:'Альфьери Мазерати',c:'it',y:1908,m:6,sk:0.64,pk:0.8,brand:'Maserati',found:1926,pio:'r_maserati',
+    bio:'С 1908 года — гонщик завода Isotta Fraschini, после войны — на Diatto; с братьями держал мастерскую в Болонье. В 1926 году выпустил первую Maserati — Tipo 26, которая выиграла класс в Тарга Флорио.'},
   ferrari:{n:'Энцо Феррари',c:'it',y:1919,m:9,sk:0.62,pk:0.8,brand:'Ferrari',found:1929,pio:'ferrari',
     bio:'FIAT не взял его на работу, и в 1919 году он стал испытателем CMN в Милане, с 1920 года — гонщик Alfa Romeo: Круг Савио 1923 года, Кубок Ачербо 1924-го. В 1929 году основал Scuderia Ferrari — команду для гонщиков-любителей на Alfa Romeo.'}};
 // Основатель-гонщик как «пионер» компании: бонусы — от гоночного прошлого (скорость, слава в спорте)
@@ -268,7 +268,7 @@ function racerStep(s){if(!s||s.over||s.pending.length)return false;const X=s.rac
   RACES.forEach(rc=>{if(rc.y===s.y&&rc.m-1===s.m&&!raceWarBlocked(rc,s)){const st=racerStatus(rc,s);if(st[2])addLog(`Открыта запись на гонку «${rc.name}» (в ${MONTHS_P[rc.m]}). Приз ${money(racePrize(rc))}.`,'hist');}});
   racerSeasonTick(s);racerNews(s);
   if(s.cash<-Math.round(600*cpi(s))){s.over=true;s.pending.push({title:'Карьера окончена',deck:`${X.name}: долги`,text:`Деньги кончились, а долги выросли: машину забрали кредиторы. Гоночная карьера окончена в ${dstr(s)}.`,paper:true,choices:[['Итоги','rx:final']]});}
-  else if(s.y>=1930){s.over=true;racerFinal(s);}
+  else if(s.y>=END_RACER){s.over=true;racerFinal(s);}
   else racerOffers(s);
   return true;}
 function racerSeasonTick(s){if(!s.cres)s.cres={};if(!s.season)s.season={};

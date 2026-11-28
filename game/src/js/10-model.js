@@ -8,8 +8,10 @@ const unlocked=(arr,s)=>arr.filter(x=>x.y<=s.y);
 const isTruck=md=>!!byId(BODIES,md.b).truck;
 const segOf=md=>isTruck(md)?'truck':isMoto(md)?motoSegOf(md):md.t==='t0'?'people':md.t==='t1'?'middle':md.t==='t3'?'sport':'lux';
 // Спортивное оснащение — только на открытом кузове
+// 0.60, правки 28.11: открытый кузов — по данным кузова (не закрытый, не грузовой и не мотоциклетный), а не по списку кузовов
+// до 1930 года: «Спортивный родстер» 1948 года не попадал в список, и машина с ним уезжала в «Люкс»
 const OPEN_B=['b1','b2','b3','b10'];
-const bodyOpen=id=>OPEN_B.includes(id);
+const bodyOpen=id=>{const b=typeof BODIES!=='undefined'?BODIES.find(x=>x.id===id):null;return b?!b.closed&&!b.truck&&!b.kind&&!b.moto:OPEN_B.includes(id);};
 function DIF(){return DIFFS[(G&&G.diff)||'normal'];}
 const upgL=id=>(G&&G.rd&&G.rd.upg[id])||0;
 // 0.32: детали мотоциклов — в тех же каталогах с пометкой moto: автомобилю их не предлагаем, мотоциклу — только их
@@ -35,7 +37,13 @@ function bizRev(s){const M=s&&s.world&&s.world.my;return M&&M.r12>0?M.r12:0;}
 function rdBizShare(lvl){return RD_SHARE*Math.pow(clamp((lvl-1)/(RD_MAX-1),0,1),1.5);}
 function rdUpkeepBase(s,lvl){return Math.round(60*Math.pow(1.65,lvl-1)*cpi(s)*(1+0.03*T(s))*(lineOn(s,'car')?1:0.5));}
 function rdUpkeepAt(s,lvl){return Math.max(rdUpkeepBase(s,lvl),Math.round(bizRev(s)*rdBizShare(lvl)/12));}
-function rdUpCost(s){return Math.max(Math.round(3000*Math.pow(1.6,s.rd.lvl-1)*cpi(s)*(1+0.05*T(s))/100)*100,Math.round(rdUpkeepAt(s,s.rd.lvl+1)*6/100)*100);}
+/* 0.51, общая калибровка: у ступени бюро есть свой год (ТЗ, тема 3: «бюро у бота доходит до высшей ступени к 1912 году» — на замере
+   в шести партиях из шести). Испытательных треков, аэродинамических труб и исследовательских институтов у автозаводов 1912 года
+   не было: General Motors Research — 1920 год, полигон в Милфорде — 1924-й, лаборатория Форда в Дирборне — 1924-й. Раньше своего
+   года ступень стоит по общему правилу опережения: ×1,6 за каждый год (годы ступеней — оценка, сверить). RDYOFF=1 — как было. */
+const RD_Y=[0,1895,1895,1897,1899,1901,1903,1906,1909,1911,1914,1917,1920,1923,1926];
+function rdAhead(s,lvl){return globalThis.RDYOFF?0:Math.max(0,(RD_Y[lvl]||0)-s.y);}
+function rdUpCost(s){return Math.round(Math.max(Math.round(3000*Math.pow(1.6,s.rd.lvl-1)*cpi(s)*(1+0.05*T(s))/100)*100,Math.round(rdUpkeepAt(s,s.rd.lvl+1)*6/100)*100)*aheadCostK(rdAhead(s,s.rd.lvl+1))/100)*100;}
 // 0.32: КБ мотомастерской (пока нет автомобиля) — вдвое дешевле: чертёжник и пара механиков
 function rdUpkeep(s){return rdUpkeepAt(s,s.rd.lvl);}
 function rdMaxUpg(s){return s.rd.lvl>=7?5:s.rd.lvl>=5?4:3;}
@@ -58,14 +66,17 @@ function rdLines(s){const L=[];if(lineOn(s,'car')||s.carShopB||!lineOn(s,'moto')
    «Если Форд пытается на пять лет раньше начать производство двигателя или технологии — должен быть мультипликатор, который
    делает это более дорогим и более затратным». Замеры этапов 1–2: прототип на десять лет раньше истории стоил немногим дороже,
    чем на год (3 + 0,4 × лет), а в деньгах — тысячи долларов; гоночная машина с мотором из будущего выигрывала 9 гонок из 10.
-   Теперь каждый год опережения — ×AHEAD_COST к цене и ×AHEAD_TIME к сроку (пять лет — вдесятеро дороже и впятеро дольше),
+   В 0.51 каждый год опережения был ×AHEAD_COST к цене и ×AHEAD_TIME к сроку (пять лет — вдесятеро дороже и впятеро дольше; с 0.60 — см. ниже),
    и у цены есть нижняя планка от оборота фирмы: AHEAD_REV годовой выручки × тот же множитель (год — 0,16 %, пять лет — 1 %,
    десять лет — 11 %: «за прорыв платят как за завод»). Деталь, которую история ещё не освоила, дороже и в серии:
    +15 % за каждый год до её исторического года (aheadPartK), не больше +90 % — поставщиков ещё нет. Заводская технология
    раньше своего года дорожает тем же множителем. Риск доработки прототипа и трудной наладки был и раньше (10f-risk.js). */
+/* 0.60, правка автора 23 ноября: «штраф за передовые технологии более трёх лет неправдоподобно астрономический — поменяй формулу,
+   не делай её прогрессивной». Было 1,6^лет к цене и 1,4^лет к сроку (десять лет — в 110 раз дороже). Теперь каждый год опережения
+   прибавляет одно и то же: +60 % цены и +40 % срока от обычных (год — ×1,6, три — ×2,8, пять — ×4, десять — ×7). */
 const AHEAD_COST=1.6,AHEAD_TIME=1.4,AHEAD_REV=0.001;
-function aheadCostK(yrs){return Math.pow(AHEAD_COST,Math.max(0,yrs||0));}
-function aheadTimeK(yrs){return Math.pow(AHEAD_TIME,Math.max(0,yrs||0));}
+function aheadCostK(yrs){return 1+(AHEAD_COST-1)*Math.max(0,yrs||0);}
+function aheadTimeK(yrs){return 1+(AHEAD_TIME-1)*Math.max(0,yrs||0);}
 function aheadPartK(x,s){const d=x&&s?(x.y||1895)-yf(s):0;return d>0?1+Math.min(0.9,0.15*d):1;}
 function rdProjects(s){
   const list=[],used=new Set();s.models.filter(m=>m.status!=='off').forEach(m=>PART_KEYS.forEach(k=>used.add(m[k])));
@@ -75,7 +86,11 @@ function rdProjects(s){
     // unlockedP — но только если получает сам каталог, а не его отфильтрованную копию. Раньше приходила копия: своих узлов в «Улучшениях» не было
     unlockedP(cat.arr(),s,mo).forEach(x=>{const l=upgL(x.id),age=Math.max(0,s.y-Math.max(1893,x.y)-6);if(l<mx&&!busy.has('upg:'+x.id))list.push({kind:'upg',id:x.id,cat:cn,ck:cat.k,moto:mo,name:x.name,lvl:l+1,py:x.own?9999:x.y||1895,own:x.own?1:0,mine:used.has(x.id),mass:MU.has(x.id),know:!!(s.rd.know&&s.rd.know[x.id]),need:Math.max(2,Math.round(((6+x.q/8)*Math.pow(1.6,l)+(l>=3?6*(l-2):0))*(1+0.08*age)*upgCatchK(s,x.id,MU)*rk))});});
     const nx=arr.filter(x=>x.y>s.y&&!s.rd.early.includes(x.id)).sort((a,b)=>a.y-b.y)[0];
-    if(nx&&nx.y-s.y<=hz&&!busy.has('early:'+nx.id))list.push({kind:'early',id:nx.id,cat:cn,ck:cat.k,moto:mo,name:nx.name,need:Math.max(4,Math.round(10*aheadTimeK(nx.y-s.y)*rk)),yrs:nx.y-s.y});
+    if(nx&&nx.y-s.y<=hz&&!busy.has('early:'+nx.id)){const pj={kind:'early',id:nx.id,cat:cn,ck:cat.k,moto:mo,name:nx.name,need:Math.max(4,Math.round(10*aheadTimeK(nx.y-s.y)*rk)),yrs:nx.y-s.y};
+      /* 0.60 (отзыв автора 26 ноября): мотор, который не выдержит ни одна ваша рама, — это деньги на прототип, который некуда ставить.
+         Проект помечается: сколько держит самая крепкая рама и какая рама каталога нужна (её прототип — отдельный проект) */
+      if(cat.k==='e'){const top=frameTop(s,mo,null);if(nx.hp>top){const fr=CHASSIS.filter(c=>!!c.moto===!!mo&&c.max*bn('chassisTol')>=nx.hp).sort((a,b)=>a.y-b.y)[0];pj.noframe={top:Math.round(top),hp:nx.hp,fr:fr?{id:fr.id,name:fr.name,y:fr.y}:null};}}
+      list.push(pj);}
   }));
   // 0.32: «Перенос» — технология, которую марка освоила в одной линейке, в другую (105e-moto.js)
   try{xferProjects(s).forEach(pj=>list.push(pj));}catch(e){console.warn('xfer',e);}
@@ -185,10 +200,15 @@ Object.assign(CHAR_W,{bus:{perf:0.08,rel:0.34,comf:0.06,ease:0.06,safe:0.1,econ:
 function kindKey(md){const g=segOf(md);if(g!=='truck')return g;const k=bodyKind(byId(BODIES,md.b));return CHAR_W[k]?k:'truck';}
 // В Европе налог на лошадиные силы и дорогой бензин: народные и средние машины ценят за экономичность
 function charW(g,c){const W=CHAR_W[g];if(c&&c!=='us'&&(g==='people'||g==='middle'))return {...W,perf:W.perf-0.07,econ:W.econ+0.07};return W;}
+/* Плавность мотора — часть комфорта: чем больше цилиндров, тем ровнее ход. 0.60 (отзыв автора 26 ноября: «V12, 46 л.с. — изобрели
+   эти двигатели, но они почему-то недоступны»): в таблице не было двенадцати и шестнадцати цилиндров — V-16 считался ровным, как
+   «четвёрка». 12 и 16 — оценка: ровнее «восьмёрки» (о V-16 1930 года писали, что на ходу слышен один вентилятор). */
+const ENG_SMOOTH={1:0.75,2:0.85,4:1,6:1.15,8:1.25,12:1.32,16:1.38};
+function engSmooth(e){return (ENG_SMOOTH[e&&e.cyl]||1)*(e&&e.sleeve?1.1:1);}
 function carChar(md,y){
   const p=parts(md),U=id=>upgOf(md,id),st=carBase(md,0,y),truck=!!p.b.truck;
   const pay=truck?(p.b.pay||1)*(1+0.05*U(p.b.id)):0,mass=st.kg+pay*500,eff=p.g.eff*(1+0.01*U(p.g.id));
-  const mtbf=1/Math.max(0.01,1-st.rel),smooth=({1:0.75,2:0.85,4:1,6:1.15,8:1.25}[p.e.cyl]||1)*(p.e.sleeve?1.1:1);
+  const mtbf=1/Math.max(0.01,1-st.rel),smooth=engSmooth(p.e);
   const fuel=p.e.fuel*Math.pow(mass/1000,0.6)/eff;
   return {perf:st.hp*eff/mass*1000,rel:Math.sqrt(mtbf),
     comf:p.c.ride*(1+0.03*U(p.c.id))*(p.w.ride||1)*(1+0.02*U(p.w.id))*(p.b.comf||1)*(1+0.04*U(p.b.id))*smooth*({t0:1,t1:1.25,t2:1.6,t3:0.95}[p.t.id]||1),
@@ -208,6 +228,9 @@ function charOf(md,y){const key=[md.e,md.g,md.c,md.k,md.b,md.t,md.w,y,md.ref?'r'
 function rivalKind(md){const b=byId(BODIES,md.b);return b.truck?bodyKind(b):segOf(md);}/* 0.51: у нового вида техники — свой эталон */
 // 0.33: грузовик сравнивают с грузовиком своей грузоподъёмности: трёхтонку — с трёхтонкой соперников (её мотор, рама, коробка),
 // а не с полуторатонкой (раньше 3-тонный грузовик выглядел «прожорливым и слабым» — на вдвое больший груз)
+// 0.60, правки 28.11: эталон класса может оказаться исторической машиной марки самого игрока (у Форда — Ford V-8): так и подписываем
+function refOwnTag(s,name){try{const P=s&&s.pioneer,hb=typeof HERO_BRAND!=='undefined'&&HERO_BRAND[P],p=typeof PIONEERS!=='undefined'&&PIONEERS[P];
+  const w=hb?String(hb[1]).split(/[\s/]/)[0]:p&&p.wiki?String(p.wiki).trim().split(/\s+/).pop():'';return w&&w.length>2&&String(name).startsWith(w)?' — историческая машина вашей марки':'';}catch(_){return '';}}
 function rivalRef(md,y){const kind=rivalKind(md),r=rivalCar(kind,y),b=byId(BODIES,md.b),tb=kind==='truck'&&b&&b.truck&&md.b!=='b6'&&(b.y||1895)<=y?md.b:null;
   return {name:r[1],y:r[0],kind,md:{...r[2],...(tb?{b:tb}:{}),t:KIND_TRIM[kind]||'t0',ref:1,rl:Math.round((clamp(0.3*(y-r[0]),0,2.5)+copyExtra(kind))*10)/10}};}
 /* ---------- 0.51: убывающая полезность каждой черты (ТЗ 0.51, тема 3; решение автора) ----------
@@ -256,9 +279,13 @@ const FIT_TRAIT={e:'perf',g:'ease',c:'comf',k:'safe',w:'safe'};
 const DOM_HI={e:['hp','rel'],g:['eff','ease'],c:['max','ride'],w:['grip','life'],k:['brk','ease']},DOM_LO={e:['fuel','kg'],g:[],c:['kg'],w:[],k:[]};
 function partDominated(k,x,s,mo){const cat=PART_CATS.find(c=>c.k===k),hi=DOM_HI[k],lo=DOM_LO[k];if(!cat||!hi)return false;const cx=partCost(x,s);
   return unlockedP(cat.arr(),s,mo).some(z=>{if(z.id===x.id||!!z.solid!==!!x.solid)return false;let strict=false;for(const f of hi){if((z[f]||0)<(x[f]||0))return false;if((z[f]||0)>(x[f]||0))strict=true;}
-    for(const f of lo){if((z[f]||0)>(x[f]||0))return false;if((z[f]||0)<(x[f]||0))strict=true;}const cz=partCost(z,s);if(cz>cx)return false;return strict||cz<cx;});}
+    for(const f of lo){if((z[f]||0)>(x[f]||0))return false;if((z[f]||0)<(x[f]||0))strict=true;}
+    if(k==='e'){const a=engSmooth(z),b=engSmooth(x);if(a<b-1e-9)return false;if(a>b+1e-9)strict=true;}   // 0.60: «шестёрка» ровнее «четвёрки» — её не обогнали, если та лишь сильнее и легче
+    const cz=partCost(z,s);if(cz>cx)return false;return strict||cz<cx;});}
+// самая крепкая из доступных рам — сколько лошадиных сил она держит (с улучшениями КБ)
+function frameTop(s,mo,md){return Math.max(0,...unlockedP(CHASSIS,s,mo).map(c=>chassisMax(c,md)));}
 function partFit(md,k,x,s){try{const t={...md,[k]:x.id},mo=isMoto(md);
-    if(k==='e'){const mx=Math.max(...unlockedP(CHASSIS,s,mo).map(c=>chassisMax(c,t)));if(engineHp(x,t)>mx)return 'frame';}
+    if(k==='e'){const mx=frameTop(s,mo,t);if(engineHp(x,t)>mx)return 'frame';}
     if(k==='c'&&overpower(t))return 'frame';
     if(partDominated(k,x,s,mo))return 'old';
     const z=classCompare(t,s,s.country).zone[FIT_TRAIT[k]];return z==='low'?'low':z==='sat'?'sat':'';}catch(_){return '';}}
@@ -292,25 +319,19 @@ function rivalDesign(kind,y){const r=rivalCar(kind,y);return {...r[2],t:KIND_TRI
    и пустой кассе выигрывает машина с наибольшей прибылью на место, а не та, которую больше купят.
    • модели того же вида и класса, что и новая, считаются заменёнными: их места свободны, а спрос считается без них
      (так делает игрок и так делали заводы: новая «народная» сменяет старую, а не делит с ней цех);
-   • размещение — по решению помощника (xlDecide): на своей линии мест по прогнозу и штрафа конвейера нет, но стены стоят
-     содержания; на общем конвейере соседи теряют часы — это тоже в счёт.
+   • 0.60: «своих линий» и штрафа конвейера за число моделей больше нет (13c-lines.js) — размещение ничего не стоит сверх мест.
    Замер (журнал этапа 4б): два первых варианта — «доля мест по спросу» и «только свободные места» — разоряли бота в начале
    партии: подбор предлагал малую дорогую машину под свободный угол цеха, хотя место на заводе окупается за месяцы.
    share — сколько модель получит при запуске, если ничего не строить и не снимать (модели общего конвейера ужимаются поровну). */
 function designRoom(s,kind){const all=(s.models||[]).filter(m=>m.status==='prod'),kOf=m=>{try{return designKind(m);}catch(_){return segOf(m);}},rep=kind?all.filter(m=>kOf(m)===kind):[],act=all.filter(m=>!rep.includes(m)),vol=m=>Math.max(m.fc||0,m.lastMade||0),kk=Math.max(0.05,xlK(s));
-  const w=m=>isMoto(m)?1:xlW(s,m);   // доля выпуска модели, которая идёт с общего конвейера
+  const w=()=>1;
   const cap=capEff(s)+(s.capBuild||[]).reduce((a,b)=>a+(b.units||0),0)*kk,used=act.reduce((a,m)=>a+vol(m)*placesOf(m,s)*w(m),0);
   const prof=act.reduce((a,m)=>a+vol(m)*w(m)*Math.max(0,m.price*(1-dMargin(s))-unitCost(m,s)),0);
   const cars=act.filter(m=>!isMoto(m)),hrH=wageNow(s)/Math.max(1,hoursPerWorker(s)),n=cars.reduce((a,m)=>a+w(m),0),cu=capUnitCost(s);
-  // ext — сколько часов (в долларах) потеряют соседи по общему конвейеру, если на нём появится ещё одна модель
-  const ext=techLv(s,'line')===2?cars.reduce((a,m)=>a+vol(m)*w(m)*(hoursPerCar(m,s,xlPenK(n+1))-hoursPerCar(m,s,xlPenK(n))),0)*hrH:0;
+  const ext=0;   // соседи по заводу часов не теряют: штрафа за число моделей нет
   return {cap,used,free:Math.max(0,cap-used),ppp:used>0?prof/used:0,n,ext,hrH,conv:techLv(s,'line')===2,rep:rep.map(m=>m.id),repN:rep.map(m=>m.name),
     build:Math.max(0,s.cash-xlReserve(s))/cu*kk,bcost:cu/kk*(0.009+1/XL_PAY),cu:cu/kk};}
-function designPlace(md,s,d,R){const o={cost:0,own:false,pen:null};
-  if(!isMoto(md)&&R.conv){const D=xlDecide(s,md,d);
-    if(D.own&&!D.reuse){o.own=true;o.pen=1;o.cost=Math.max(0,D.cost-(D.alt||0))*0.009;return o;}
-    if(D.why==='heir'){o.pen=1;}else{o.pen=xlPenK(R.n+1);o.cost=R.ext;}}
-  return o;}
+function designPlace(md,s,d,R){return {cost:0,own:false,pen:null};}   // 0.60: место новой модели — только места завода
 // оценка проекта: лучшая цена из шести и прибыль в месяц при ней. Возвращает {v — с поправкой на риск, prof (убыток — не меньше чем
 // на плановый выпуск: мерка поиска), raw — прибыль в месяц как есть (для показа), price, d — купят, out — сделают,
 // tight — мест не хватает, build — сколько мест достроить, share, own}
@@ -400,11 +421,11 @@ function techOpen(s,k){const nx=techNext(s,k);if(!nx)return false;if(nx.y>s.y+te
 function techCost(s,k){const nx=techNext(s,k);if(!nx)return 0;return Math.round((nx.F+nx.v*s.cap)*cpi(s)*(k==='line'&&techLv(s,k)===1?1/bn('lineCost'):1)*techCatch(s,k)*aheadCostK((nx.y||1895)-s.y)/100)*100;}   // 0.51: раньше своего года — дороже
 function techMul(s,key){let m=1;for(const k in TECH){const l=techLv(s,k);for(let i=0;i<l;i++){const v=TECH[k].lv[i][key];if(v!==undefined)m*=v;}}return m;}
 function defectRate(s){const l=techLv(s,'qc');return l?TECH.qc.lv[l-1].def:0.08;}
-// 0.51, этап 4б: штраф конвейера за число моделей платят только машины, собранные на общем конвейере, и только за соседей по нему;
-// модель на своей линии (13c-lines.js) считается и платит лишь той долей выпуска, что линия не вместила.
-// pen — штраф задан снаружи (расчёт «что если» у помощника).
+// До 0.51 каждая модель сверх первой прибавляла 12 % часов всем машинам завода с движущимся конвейером; в 0.51 штраф снимали
+// «свои линии». С 0.60 (правка автора 23 ноября) нет ни линий, ни штрафа: число моделей на часы не влияет.
+// pen — множитель задан снаружи (расчёт «что если»).
 function hoursPerCar(md,s,pen){const conv=techLv(s,'line')===2,mo=isMoto(md),mk=mo&&typeof motoLv==='function'&&motoLv(s)>=2?MSHOP2.hrs:1;
-  let pk=1;if(pen!=null)pk=pen;else if(conv){if(mo){const act=(s.models||[]).filter(m=>m.status==='prod'&&isMoto(m)).length;pk=act>1?1+0.12*(act-1):1;}else{const P=xlPenK(xlNEff(s)),L=xlOf(s,md);pk=L?1+Math.min(1,Math.max(0,L.ov||0))*(P-1):P;}}
+  const pk=pen!=null?pen:1;   // 0.60: штрафа за число моделей нет — каждая модель собирается в своём цехе (13c-lines.js)
   // в Америке станков на рабочего больше: машина требует меньше часов
   return Math.max(60*complexity(md),4500*(s.country==='us'?0.66:1)*complexity(md)*Math.pow(techMul(s,'hrs'),0.72)*pk*labLearn(md)*labRate(modelVol(md))*(md.ramp>0?1.5:1)*(s.hrsK||1)*mk);}
 function hoursPerWorker(s){return (s.y<1915?250:s.y<1921?235:215)*WAGE_POL[s.wagePol||'market'].prod*bn('workerEff')*(s.strikeNow?0.5:1);}
@@ -540,27 +561,43 @@ function cityOf(s){const P=s&&PIONEERS[s.pioneer],C=s&&COUNTRIES[s.country];let 
 function hostName(c){return c==='intl'?'Международная':(COUNTRIES[c]?COUNTRIES[c].name:({be:'Бельгия',es:'Испания',mc:'Монако',at:'Австрия',ch:'Швейцария'}[c]||c));}
 const fmtN=n=>{n=Math.round(n);return Math.abs(n)>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace('.',',')+' млн':Math.abs(n)>=1e4?Math.round(n/1000)+' тыс.':n.toLocaleString('ru-RU');};
 function lastOf(arr,y,f){const a=arr.filter(x=>x.y<=y&&(!f||f(x)));return a[a.length-1];}
-function newGame(pioneer,country,company,diff,firstName){
-  const C=COUNTRIES[country];
+// 0.60, этап 5: opt.y0 — год старта по выбору игрока; у героев истории год и активы — из HERO_START (01e-start60.js, 10h-start60.js)
+function newGame(pioneer,country,company,diff,firstName,opt){
+  const C=COUNTRIES[country],ST=startPlan(pioneer,country,opt);
   const comps={};for(const k in COMPS)comps[k]=COMPS[k].map((a,i)=>({name:a.n,color:COMP_COLORS[i%COMP_COLORS.length],last:0,yr:0,prev:0}));
   const mcomps={};for(const k in MCOMPS)mcomps[k]=MCOMPS[k].map((a,i)=>({name:a.n,color:COMP_COLORS[(i+3)%COMP_COLORS.length],last:0,yr:0,prev:0}));
   const mname=(firstName||'').trim()||'Тип 1';
-  G={v:8,diff:diff||'normal',rd:{lvl:1,projs:[],upg:{},early:[]},drivers:[],contracts:{},pioneer,y:1895,m:0,country,company:company||PIONEERS[pioneer].co,cash:0,loan:0,
-     cap:3,capBuild:[],plantVal:0,shifts:1,workers:12,staffAuto:true,wagePol:'market',tech:{},techBuild:null,dealers:{[country]:1},imp:{},dcap:{},ad:30,rep:30,wh:12,whBuild:[],
+  G={v:8,diff:diff||'normal',rd:{lvl:1,projs:[],upg:{},early:[]},drivers:[],contracts:{},pioneer,y:ST.y,m:ST.m,country,company:company||PIONEERS[pioneer].co,cash:0,loan:0,
+     cap:ST.cap,capBuild:[],plantVal:0,shifts:1,workers:Math.max(6,Math.round(ST.cap*4)),staffAuto:true,wagePol:'market',tech:{},techBuild:null,dealers:{[country]:1},imp:{},dcap:{},ad:30,rep:30,wh:Math.max(12,Math.round(ST.cap*4)),whBuild:[],
      military:false,strikeNext:false,supplyNext:1,nextId:2,comps,mcomps,lines:{car:1},pw:{},rv:{},orders:[],tenders:[],shows:{},showFx:{},medals:[],raceDone:{},raceLog:[],season:{},cres:{},rdept:0,titles:[],ach:{},firsts:{},papers:[],ui:{},
      models:[{id:1,name:mname,e:'e1',g:'g2',c:'c1',k:'k1',b:'b1',t:'t1',w:'w2',paint:'#1b1d22',price:1000,plan:'auto',status:'prod',devLeft:0,launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0}],
      hist:{cash:[],sales:[],market:[],profit:[],share:[]},peak:{year:0,share:{}},yearSold:0,last:null,log:[],pending:[],seen:{},over:false};
   if(DIF().helper)G.helper={on:1};
+  if(!ST.legacy){G.y0=ST.y+ST.m/12;startTech(G,ST.y,ST.big);}
+  // места большого завода — так, чтобы с его техникой выходил выпуск из источника (поток и станки умножают выпуск на место)
+  if(!ST.legacy&&ST.big){try{const k=capEff(G)/G.cap;if(k>1.01)G.cap=Math.max(BIG_CAP,Math.round(ST.cap/k));}catch(e){console.warn('startCap',e);}}
   G.plantVal=G.cap*capUnitCost(G);
-  G.cash=Math.round(C.cash*bn('cash')*DIF().cash);G.rep=bn('rep',30);
+  G.cash=Math.round(ST.cash*bn('cash')*DIF().cash);G.rep=bn('rep',ST.rep);
   // 0.43: первая модель — легенда марки, если она ровесница старта и все её детали уже есть («Вело» Бенца 1895, «Яковлев и Фрезе» 1896).
   // Отзыв: «очень странно, что я начинаю игру с „Тип 1“, а не легендарной модели, которая также базовая и идентична»
-  let SL=null;try{SL=startLegend(G,firstName);}catch(e){console.warn('startLegend',e);}
-  const md=G.models[0];md.price=Math.round(refPrice(md,G)/10)*10;
-  G.dealers[country]=Math.max(1,Math.round(dealerNeed(country,G)/3));
-  G.fleet={};G.mkY={};for(const c in COUNTRIES){G.fleet[c]=fleetHist(c,1895);const R=mkCountry(c,G,[]);G.mkY[c]=SEGK.reduce((a,g)=>a+R.segs[g].inc,0)*12/SEASON[0];}
+  // (герою, который входит не в 1895 году, машину подбирают по рынку его года — парк и спрос нужны до подбора)
+  if(!ST.legacy){G.fleet={};G.mkY={};for(const c in COUNTRIES){G.fleet[c]=fleetHist(c,yf(G));const R=mkCountry(c,G,[]);G.mkY[c]=SEGK.reduce((a,g)=>a+R.segs[g].inc,0)*12/SEASON[0];}
+    G.dealers[country]=startDealers(G,country);}
+  let SL=null;try{SL=ST.legacy?startLegend(G,firstName):startModel(G,ST,firstName);}catch(e){console.warn('startLegend',e);}
+  const md=G.models[0];
+  // 0.60, этап 5: герой с большим заводом — касса без числа из источника и штат на четверть мощности (10h-start60.js)
+  // завод, который герой принимает на ходу: первая машина уже идёт потоком (vol), а у рабочих — год опыта на автомобилях (run)
+  if(!ST.legacy&&ST.known){try{const q=heroVolCap(pioneer,ST.y,ST.m);if(q>0){md.vol=q;if(ST.HS.run)md.made=Math.round(q*12);}}catch(e){console.warn('startRun',e);}}
+  if(!ST.legacy&&ST.cashEst){try{G.cash=Math.round(startCashEst(G,md)*bn('cash')*DIF().cash/1000)*1000;}catch(e){console.warn('startCash',e);}}
+  if(!ST.legacy&&ST.big){try{G.workers=Math.max(6,Math.ceil(hoursPerCar(md,G)*capEff(G)*START_STAFF_K/hoursPerWorker(G)));}catch(e){console.warn('startStaff',e);}}
+  md.price=ST.legacy?Math.round(refPrice(md,G)/10)*10:startPrice(G,md,ST.big);
+  G.dealers[country]=ST.legacy?Math.max(1,Math.round(dealerNeed(country,G)/3)):startDealers(G,country);
+  G.fleet={};G.mkY={};for(const c in COUNTRIES){G.fleet[c]=fleetHist(c,yf(G));const R=mkCountry(c,G,[]);G.mkY[c]=SEGK.reduce((a,g)=>a+R.segs[g].inc,0)*12/SEASON[0];}
   G.maV=30;try{awInit(G,true);}catch(_){}
   const P=PIONEERS[pioneer];
+  if(!ST.legacy&&ST.known){G.aw=G.aw||{};G.aw[country]=1;}   // 0.60, этап 5: марку, которую герой принимает, дома уже знают
+  if(!ST.legacy){startIntroLog(G,ST,P,md,SL);try{ownSync(G);}catch(_){}return;}
+  startLead(ST);
   addLog(`${P.name==='Свой персонаж'?'Вы основали':P.name+' основал'} компанию «${G.company}», ${cityOf(G)}. В мастерской ${G.workers} рабочих, первая модель — «${md.name}»${SL?' (легенда марки)':''}, дилеров — ${G.dealers[country]}.`,'hist');
   if(country==='uk')addLog('По закону перед автомобилем должен идти человек с красным флагом. Продажи пока скромные.','hist');
   if(country==='us')addLog('Богатых семей в Америке много, но дороги плохи и машины пока в диковинку. Во Франции они уже в моде — там стоит найти импортёра.','hist');
