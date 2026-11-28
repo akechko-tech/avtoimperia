@@ -110,9 +110,12 @@ function supMonth(){if(process.env.NOSUP||pAvg()<=0||G.y<1908)return;
   for(const S of SUPPLY.slice().sort((a,b)=>a.P-b.P)){if(S.risk||G.y<S.y)continue;const u=supOf(G)[S.k],M=matSpend(G);if(u&&u.cover>=M*1.6)continue;
     const p=u?supPrice(G,S,M*2-u.cover):supPrice(G,S,M*2);if(p>S.cut*M*12*S.P*1.6)continue;   // мал закуп — завод-поставщик не окупится
     if(free()<p*1.3)continue;const c0=G.cash;if(supBuy(G,S.k)){supN++;supSpent+=c0-G.cash;}return;}}
-let buys=0,buyY=0;
+let buys=0,buyY=0,ctN=0;
 function month(){const act=G.models.filter(m=>m.status==='prod'),dev=G.models.filter(m=>m.status==='dev');
-  const gap=FORD&&pAvg()>0?36:48;if(!dev.length&&mi(G)-lastDesign>=gap&&mi(G)>=6)newModel(cls());retireOld();
+  const gap=FORD&&pAvg()>0?36:48;// 0.60, этап 6, часть 2: партия с историческим стартом слушает совет «ловушка класса» (17-advisor.js, classTrap) — полгода убытка и
+  // в другом классе «Самая прибыльная» окупается: новая модель в этом классе, не раньше чем через год после прошлой
+  const CT=G.y0!=null&&!dev.length&&mi(G)-lastDesign>=12&&!process.env.NOCT?classTrap(G):null;if(CT)ctN++;
+  if(!dev.length&&(CT||mi(G)-lastDesign>=gap)&&mi(G)>=6)newModel(CT?CT.k:cls());retireOld();
   if(FORD)try{trimMonth();}catch(e){if(!QUIET)console.log('trim',e.message);}
   if(RDX)labMonth();if(RACE){raceCarMonth();raceMonth();}
   if(FORD)try{supMonth();}catch(e){if(!QUIET)console.log('sup',e.message);}
@@ -159,5 +162,5 @@ for(let k=0;k<(END_Y-1895)*12+6&&G.y<ENDY;k++){
     if(!QUIET)console.log(G.y-1,'касса',(G.cash/1e6).toFixed(2),'выр12',(rev12/1e6).toFixed(2),'доля',Math.round(hs*100)+'%','КБ',G.rd.lvl,'гонки',wins+'/'+starts,'|',DOM_K.map(k=>k.slice(0,3)+' '+S[k].sh+'%/'+(S[k].hist===null?'—':S[k].hist+'%')+(S[k].ok?'✔':S[k].dom?'·':'')).join('  '));}
   if(G.over)break;
 }
-console.log(JSON.stringify({stake:+(typeof heroStake==='function'?heroStake(G):0).toFixed(2),buys,buyY,style:STYLE,diff:'${diff}',seed:${seed},pio:${JSON.stringify(pio)},win:winAt,lost:lostAt,first,firstDom,cashRev1915,share1915,wins,majors,starts,spentRace:Math.round(spentRace),endY:G.y,over:!!G.over&&G.y<END_Y,value:Math.round(companyValue(G)),cash:Math.round(G.cash),rd:G.rd.lvl,rdept:G.rdept||0,trims,supN,supSpent:Math.round(supSpent),supK:+supK(G).toFixed(3),firsts:firstsLive(G),yr}));
+console.log(JSON.stringify({ct:ctN,stake:+(typeof heroStake==='function'?heroStake(G):0).toFixed(2),buys,buyY,style:STYLE,diff:'${diff}',seed:${seed},pio:${JSON.stringify(pio)},win:winAt,lost:lostAt,first,firstDom,cashRev1915,share1915,wins,majors,starts,spentRace:Math.round(spentRace),endY:G.y,over:!!G.over&&G.y<END_Y,value:Math.round(companyValue(G)),cash:Math.round(G.cash),rd:G.rd.lvl,rdept:G.rdept||0,trims,supN,supSpent:Math.round(supSpent),supK:+supK(G).toFixed(3),firsts:firstsLive(G),yr}));
 `);

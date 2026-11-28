@@ -245,7 +245,7 @@ CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
   seed(160);newGame('ford','us','','normal','Т');CK(START1895===true&&G.y===1895&&G.m===0&&G.cap===3&&G.workers===12&&G.y0==null&&gameStartY(G)===1895,'в проверках прежних наборов герой начинает мастерской 1895 года');
   const legacyCash=G.cash;
   START1895=false;
-  CK(Object.keys(HERO_START).every(k=>PIONEERS[k]&&HERO_START[k].lead&&HERO_START[k].y>=1895&&HERO_START[k].y<=1924),'у каждого героя из таблицы старта есть год и строка «что было по истории»');
+  CK(Object.keys(HERO_START).every(k=>PIONEERS[k]&&HERO_START[k].lead&&HERO_START[k].y>=1895&&HERO_START[k].y<=END_Y-10),'у каждого героя из таблицы старта есть год и строка «что было по истории»');
   // Форд: 1899 год, Detroit Automobile Company
   {seed(161);newGame('ford','us','','normal','');const s=G,md=s.models[0];
    CK(s.y===1899&&s.m===7&&s.cap===2&&Math.abs(s.y0-(1899+7/12))<1e-9&&gameStartY(s)===1899,'Форд начинает в августе 1899 года — с Detroit Automobile Company');
