@@ -532,6 +532,16 @@ HIT_QS = ['"In My Merry Oldsmobile"', '"Take Me Out to the Ball Game"', '"Shine 
           'Category:Columbia Records', 'Category:Cylinder recordings', 'Category:78 rpm records', 'Category:National Jukebox', 'Category:Tango music',
           'Category:Barbershop music', 'Category:Music of the 1900s', 'Category:Music of the 1910s', 'Category:Music of the 1920s',
           'Category:1900s songs', 'Category:1910s songs', 'Category:1920s songs', 'Category:Audio files of popular music', 'Category:Audio files of songs']
+# 0.60, этап 12: свободные записи 1930–1960 годов — военные оркестры США (работа правительства), записи с истёкшим сроком в своей стране, CC BY
+M60_QS = ['"Airmen of Note"', '"Jazz Ambassadors"', '"Army Blues"', '"Navy Commodores"', '"Glenn Miller"', '"Army Air Forces" band', '"V-Disc"',
+          'boogie woogie', '"big band"', 'swing band', 'swing jazz', 'Ježek', '"Jaroslav Ježek"', '"Osvobozené divadlo"', '"Paul Lincke"', 'musette accordion',
+          '"bal musette"', 'Django Reinhardt', '"Quintette du Hot Club"', 'Lindy hop', 'jitterbug', 'bebop', 'rock and roll', 'rockabilly', 'mambo', 'cha-cha',
+          'Library of Congress Lomax', '"Jelly Roll Morton"', '"Sweet Georgia Brown"', '"St. Louis Blues"', '"Bugle Call Rag"', '"Tiger Rag" big band',
+          '"Kevin MacLeod" swing', '"Kevin MacLeod" jazz', 'Category:Swing music', 'Category:Big band music', 'Category:Boogie-woogie', 'Category:Airmen of Note',
+          'Category:United States Army Field Band', 'Category:Jaroslav Ježek', 'Category:Audio files of jazz music', 'Category:1930s audio recordings',
+          'Category:1940s audio recordings', 'Category:1950s audio recordings', 'Category:Glenn Miller']
+def m60_scan(): audio_scan_to('music_m60', M60_QS, 50, 900, 50)
+
 def hits_scan(): audio_scan_to('music_hits', HIT_QS, 50, 600, 50)
 
 def sfx_scan(): audio_scan_to('sfx', SFX_QS, 1.5, 900, 40)
@@ -1071,7 +1081,7 @@ def voice_probe2():
 def publish(): log('publish: голос и музыка уходят в релизы отдельным шагом workflow (tools/media/publish.py)')
 
 JOBS = {'publish': publish, 'voice_probe2': voice_probe2, 'ru3_scan': ru3_scan, 'ru2_scan': ru2_scan, 'sfx2_scan': sfx2_scan, 'photos_scan': photos_scan, 'photos': photos, 'terrain': terrain, 'films_scan': films_scan, 'films_cut': films_cut, 'samples': samples, 'tex': tex, 'voice': voice,
-        'anthem': anthem, 'music_scan': music_scan, 'sfx_scan': sfx_scan, 'voice_probe': voice_probe, 'voice5': voice5, 'music_cut': music_cut, 'sfx_cut': sfx_cut, 'faces': faces, 'hits_scan': hits_scan, 'world_scan': world_scan, 'world2_scan': world2_scan, 'fanfare_scan': fanfare_scan}
+        'anthem': anthem, 'music_scan': music_scan, 'sfx_scan': sfx_scan, 'voice_probe': voice_probe, 'voice5': voice5, 'music_cut': music_cut, 'sfx_cut': sfx_cut, 'faces': faces, 'hits_scan': hits_scan, 'world_scan': world_scan, 'world2_scan': world2_scan, 'fanfare_scan': fanfare_scan, 'm60_scan': m60_scan}
 
 if __name__ == '__main__':
     jobs = [l.strip() for l in open(os.path.join(TOOLS, 'jobs.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')]
