@@ -668,7 +668,7 @@ function aiControl(c,trk,dt){
   // 0.32: гоночная линия (41j-line.js): точность — по мастерству пилота и уровню сложности
   const {pts,n,closed,step}=trk,sk=aiSkill(c),v=Math.max(0,c.vx),LN=lineOf(trk),pr=linePrec(c),LL=LN.lat;
   const look=(6+v*0.75)*(c.wide>0.6?0.75:1),ai=Math.round(look/step);let ti=c.idx+ai;if(closed)ti%=n;else ti=Math.min(n-1,ti);
-  const tp=pts[ti],tn=trk.N[ti],off=c.laneT!==undefined?c.laneT:(c.lane||0)+LL[ti]*pr;const tx=tp[0]+tn[0]*off,tz=tp[2]+tn[1]*off;
+  const tp=pts[ti],tn=trk.N[ti],off0=c.laneT!==undefined?c.laneT:(c.lane||0)+LL[ti]*pr,eB=trk.W/2-1-clamp((v-45)*0.05,0,1.2),offC=v>45&&c.laneT===undefined?clamp(off0,-eB,eB):off0,kM=trk.K[closed?(c.idx+(ai>>1))%n:Math.min(n-1,c.idx+(ai>>1))]||0,off=offC+(v>30?0.5*look*look*kM:0);/* 0.60, этап 9: на 160+ км/ч полоса обгона плюс линия не уводят цель за бровку (раньше машины 1950-х целились в обочину и на 250 км/ч улетали в деревья) */const tx=tp[0]+tn[0]*off,tz=tp[2]+tn[1]*off;
   const dx=tx-c.x,dz=tz-c.z,fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);const lz=dx*fx+dz*fz,lx=dx*Math.cos(c.yaw)-dz*Math.sin(c.yaw);
   // руль: кривизна дуги до точки впереди + поправка по скорости вращения (шинам нужен угол увода)
   const kap=2*lx/Math.max(16,lz*lz+lx*lx);let want=Math.atan(c.L*kap);if(v>5)want+=clamp((kap*v-c.r)*0.3,-0.2,0.2);
@@ -689,7 +689,7 @@ function aiControl(c,trk,dt){
   // профиль скорости впереди «с конца» (как у гоночных симуляторов): в каждой точке — не больше, чем держат шины в повороте,
   // и не больше, чем успеть затормозить к следующей; тормозить в повороте можно лишь тем, что осталось от сцепления (круг трения),
   // поэтому перед плавным входом в поворот машина сбрасывает скорость ещё на прямой
-  {const K=trk.K,KL=LN.K,mg=muC*GRAV,bp=bdec*0.85,onL=c.laneT===undefined,ds=step*2,m=Math.max(2,Math.min(120,Math.ceil(Math.min(200,40+v*5.5)/ds))),v2=v*v;
+  {const K=trk.K,KL=LN.K,mg=muC*GRAV,bp=bdec*0.85,onL=c.laneT===undefined,ds=step*2,v2=v*v,m=Math.max(2,Math.min(120,Math.ceil(Math.max(Math.min(200,40+v*5.5),Math.min(560,0.75*v2/(2*Math.max(3,bp))))/ds)));/* 0.60, этап 9: на 250–300 км/ч тормозной путь длиннее 200 м — профиль скорости смотрит дальше (до 560 м); до ~200 км/ч — как раньше */
     const KS=c._KS||(c._KS=new Float32Array(122)),VL=c._VL||(c._VL=new Float32Array(122));
     for(let it=0;it<=m;it++){let j=c.idx+2*it;if(closed)j%=n;else if(j>=n)j=n-1;const kk=onL?K[j]+pr*(KL[j]-K[j]):K[j];KS[it]=(kk<0?-kk:kk)+1e-4;}
     // тормозят задние колёса (в модели тормоз нагружает заднюю ось): в повороте им остаётся лишь доля сцепления задней оси —
@@ -927,7 +927,10 @@ function startRace(setup){
 function fieldTeams(rc,s,nTeam){
   const y=rc.y,intl=rc.c==='intl'||rc.major,host=COUNTRIES[rc.c]?rc.c:null;
   let teams=RACE_TEAMS.filter(t=>t.from<=y&&t.to>=y&&!(t.gap&&y>=t.gap[0]&&y<=t.gap[1])&&!pkIs(t,s)&&(intl||t.c===host||(!host)));
-  if(rc.id==='indy'||rc.track==='board')teams=teams.filter(t=>t.c==='us'||t.str>=1.05);
+  // 0.60, этап 9: после 1929 года в Индианаполисе — американские машины; из европейцев — только те, кто туда ездил по истории (indy:[с,по])
+  if(rc.id==='indy'||rc.track==='board')teams=teams.filter(t=>t.c==='us'||(y<1930?t.str>=1.05:!!(t.indy&&y>=t.indy[0]&&y<=t.indy[1])));
+  // машины Индианаполиса (indyOnly) после 1929 года в другие гонки не ездят
+  else if(y>=1930)teams=teams.filter(t=>!t.indyOnly);
   if(rc.t==='endurance'||rc.t==='rally'||rc.id==='mille')teams=teams.filter(t=>!['Miller','Duesenberg','Frontenac','Durant'].includes(t.n));
   teams.sort((a,b)=>b.str-a.str);
   if(/^gb\d/.test(rc.id)){const cnt={[s.country]:nTeam};teams=teams.filter(t=>['fr','de','uk','us','it'].includes(t.c)&&(cnt[t.c]=(cnt[t.c]||0)+1)<=3);}
@@ -972,8 +975,10 @@ function raceField(rc,s,nTeam,taken){
   const pio=PIONEERS[s.pioneer],used=new Set([...(s.drivers||[]),...(taken||[]),pio.drv,s.racer&&s.racer.id].filter(Boolean)),out=[];
   DRIVERS.forEach(d=>{if(aiOut(s,d.id)||!drvAllowed(d,rc))used.add(d.id);});   // 0.22: Генри Форд в чужих заявках не появляется
   pickT.forEach((t,i)=>{
-    const pool=teamDrivers(t,y,used),any=DRIVERS.filter(d=>d.from<=y&&d.to>=y&&!used.has(d.id)),L=pool.length?pool:any;
-    const d=L.sort((a,b)=>b.sk-a.sk)[Math.floor(Math.random()*Math.min(2,L.length))]||{n:'',sk:0.75};if(d.id)used.add(d.id);
+    // 0.60, этап 9: «частная машина» на местной гонке после 1929 года (Тамагава, лёд Рэмена) — местный любитель, а не звезда Гран-при
+    const loc=y>=1930&&t.n==='Частная машина'&&!(rc.c==='intl'||rc.major),AM=AMATEUR[host||'fr']||AMATEUR.fr;
+    const pool=teamDrivers(t,y,used),any=loc?[]:DRIVERS.filter(d=>d.from<=y&&d.to>=y&&!used.has(d.id)&&!(y>=1930&&typeof MQY!=='undefined'&&MQY[d.id])),L=pool.length?pool:any;
+    const d=L.sort((a,b)=>b.sk-a.sk)[Math.floor(Math.random()*Math.min(2,L.length))]||(loc?{n:AM[0]+' '+AM[1+((i*5+y)%(AM.length-1))],sk:0.62+0.04*(i%3)}:{n:'',sk:0.75});if(d.id)used.add(d.id);
     const md=aiCarMd(y,t.n);
     const boost=teamBoost(t,rc)*DIF().race*(1+raceHeat(s));   // 0.51: ответ на победы игрока
     out.push({you:false,name:t.n,label:t.n,drvName:d.n,drvId:d.id||null,sk:d.sk||0.75,md,prep:aiPrep(rc),tyre:Math.random()<0.5?'soft':'hard',gear:0,color:y>=1903?(t.c==='intl'||!COUNTRIES[t.c]?'#F28C00':COUNTRIES[t.c].race):['#2b2320','#3a2a1c','#1f2b3a','#4a1f1a'][i%4],pw:Math.pow(t.str,1.6)*boost,relK:Math.pow(t.str,0.6),tc:t.c});
@@ -1021,6 +1026,8 @@ const PRIV_DRV={chasseloup:'De Dion-Bouton',jellinek:'Mercedes',e_zborowski:'Mer
   wishart:[[1912,'Mercedes'],[1914,'Mercer']],nagel:'Руссо-Балт',suvorin:'Benz',l_zborowski:'Aston Martin',g_masetti:[[1921,'Fiat'],[1926,'Mercedes']],materassi:[[1924,'Itala'],[1929,'Bugatti']],junek:'Bugatti',vizcaya:'Bugatti',
   sabipa:'Bugatti',campbell:[[1922,'Sunbeam'],[1935,'Bugatti']],kaye_don:'Sunbeam',etancelin:'Bugatti',williams:'Bugatti',helle_nice:'Bugatti',nuvolari:[[1926,'Bianchi'],[1929,'Bugatti']],stuck:'Austro-Daimler',
   ivanowski:'Alfa Romeo',barnato:'Bentley',birkin:'Bentley',kidston:'Bentley',rubin:'Bentley',benjafield:'Bentley',c_durant:'Miller',woodbury:'Miller',devore:'Miller',souders:'Duesenberg'};
+// 0.60, этап 9: до какого года «джентльмен» ездил на своей машине (потом — гонщик заводской команды)
+const PRIV_UNTIL={nuvolari:1929,stuck:1933,campbell:1935};
 const NAT_C={'Франция':'fr','Бельгия':'fr','Монако':'fr','Испания':'fr','США':'us','Канада':'us','Великобритания':'uk','Австралия':'uk','Германия':'de','Австро-Венгрия':'de','Чехословакия':'de','Швейцария':'de','Венгрия':'de','Россия':'ru','Италия':'it'};
 const AMATEUR={fr:['Месье','Бертен','Дюбуа','Лефевр','Моро','Жирар','Ренье','Фавр','Лакомб'],uk:['Мистер','Эшворт','Кларк','Хардинг','Беннет','Филдинг','Прайс','Лоуренс'],de:['Герр','Шмидт','Вебер','Краус','Хоффман','Беккер','Ланге','Фогель'],
   us:['Мистер','Келлер','Бёрнс','Мейсон','Прескотт','Картер','Холлоуэй','Рид'],it:['Синьор','Галли','Риччи','Бьянки','Конти','Марини','Фаббри','Серра'],
@@ -1044,7 +1051,7 @@ function privField(rc,s,used,n){
   const segs=rc.id==='jcc200'?['people','middle']:['lux','middle'].concat(y>=1910?['sport']:[],rc.id==='mille'||rc.t==='rally'?['people']:[]);
   const amateur=c=>{const L=AMATEUR[c]||AMATEUR[host]||AMATEUR.fr;for(let k=0;k<20;k++){const nm=L[0]+' '+L[1+Math.floor(Math.random()*(L.length-1))];if(!names.has(nm)){names.add(nm);return {n:nm,sk:0.58+Math.random()*0.12,c};}}return {n:'Любитель',sk:0.6,c};};
   // джентльмены своей страны; на международных гонках — и гости из-за границы
-  const gent=()=>{const L=DRIVERS.filter(d=>PRIV_DRV[d.id]&&d.from<=y&&d.to>=y&&!used.has(d.id)),H=L.filter(d=>NAT_C[d.nat]===host);
+  const gent=()=>{const L=DRIVERS.filter(d=>PRIV_DRV[d.id]&&d.from<=y&&d.to>=y&&!used.has(d.id)&&!(PRIV_UNTIL[d.id]&&y>PRIV_UNTIL[d.id])),H=L.filter(d=>NAT_C[d.nat]===host);
     const reg=c=>c==='us'?1:0,F=L.filter(d=>intl||reg(NAT_C[d.nat]||'fr')===reg(host)),P=H.length&&Math.random()<(intl?0.7:0.9)?H:intl||Math.random()<0.3?F:[];if(!P.length)return null;
     const d=pick(P);used.add(d.id);return {n:d.n,sk:d.sk,id:d.id,c:NAT_C[d.nat]||host,m:privMarque(d.id,y)};};
   const who=()=>Math.random()<0.55&&gent()||amateur(Math.random()<(intl?0.6:0.85)?host:pick(Object.keys(AMATEUR)));
@@ -1057,7 +1064,7 @@ function privField(rc,s,used,n){
     let p=clamp(0.2+sh*3+Math.min(0.3,sold/4000),0,0.85)*(here?1:0.35);
     for(let k=0;k<2&&out.length<n;k++){if(Math.random()>=p)break;p*=0.4;addMy(Math.random()<0.3&&gent()||amateur(host));}}
   // 2) «джентльмены» эпохи и безымянные любители: на купленных гоночных машинах или на серийных
-  const teams=RACE_TEAMS.filter(t=>t.from<=y&&t.to>=y&&!pkIs(t,s)&&COUNTRIES[t.c]);
+  const teams=RACE_TEAMS.filter(t=>t.from<=y&&t.to>=y&&!pkIs(t,s)&&COUNTRIES[t.c]&&(y<1930||(rc.id==='indy'?t.c==='us':!t.indyOnly)));
   while(out.length<n){const d=who();
     // джентльмен гонялся на марке, которой в этой истории управляете вы: теперь он на вашей машине
     if(d.m&&playerMarque(d.m,s)){if(my.length){addMy(d);continue;}d.m=null;}

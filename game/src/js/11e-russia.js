@@ -37,7 +37,7 @@ function ruCheck(s){if(s.country!=='ru'||s.over)return;const t=yf(s);
     if(t>=1920.9&&s.military&&!s.soviet.peace){s.soviet.peace=1;s.military=false;addLog('Гражданская война кончилась: военные заказы Красной армии прекращены.','hist');}
     if(t>=1921.25&&!s.soviet.nep){s.soviet.nep=1;addLog(`Нэп: «${s.company}» переходит на хозрасчёт — убытки больше никто не покроет${s.soviet.sub?` (за гражданскую войну главк покрыл ${money(s.soviet.sub)})`:''}.`,'hist');}
     // при нэпе — годовой план главка (январь), с пятилеткой (октябрь 1928) — ещё и заказ пятилетки
-    if(s.soviet.nep&&s.m===0&&s.y>=1922&&(s.soviet.plan||0)<s.y){s.soviet.plan=s.y;ruPlan(s,0);}
+    if(s.soviet.nep&&s.m===0&&s.y>=1922&&s.y<=1930&&(s.soviet.plan||0)<s.y){s.soviet.plan=s.y;ruPlan(s,0);}   // с 1931 года — план 11j-ussr60.js
     if(s.soviet.nep&&t>=1928.75&&!s.soviet.five){s.soviet.five=1;ruPlan(s,1);}}}
 /* ---------- план треста ----------
    При нэпе заводы — тресты на хозрасчёте, но главный покупатель — государство: Красная армия, тресты, кооперация, Мосгубкоммунхоз.
