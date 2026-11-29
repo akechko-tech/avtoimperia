@@ -277,7 +277,7 @@ function reelYear(y,s){const r=(s.yrec||{})[y];if(!r)return null;const md=r.top!
   if(r.place)sh.push({c:`Наследие: ${r.place}-е место`,s:r.place===1?'«{co}» — первая среди великих марок':r.ahead?`впереди — ${r.ahead}`:'',say:VGEN.y6});
   sh.push({c:String(y+1),s:'Новый год — новые машины, гонки и рекорды',say:VGEN.y7});
   sh.forEach(x=>{if(x.say==='')delete x.say;});
-  return {t:`Итоги ${y} года`,y,mus:y<1912?'march':y<1920?'fox':'charl',sh};}
+  return {t:`Итоги ${y} года`,y,mus:y<1912?'march':y<1920?'fox':y<1935?'charl':y<1955?'swing':'rock',sh};}
 // Гонки: у семьи гонок — свой ролик (кинохроника её истории)
 const RACE_REEL={pbp:'pbp',chicago:'chicago',pmp:'pmp',brighton:'brighton',tdf:'tdf',thousand:'thousand',turbie:'turbie',gb1900:'gb',gb1903:'gb',gb1904:'gb',gb1905:'gb',pb1901:'pb1901',pv1902:'pv1902',pm1903:'pm1903',
   ardennes:'ardennes',ormond:'ormond',vanderbilt:'vanderbilt',targa:'targa',x24910:'targa',gpacf:'gpacf',peking:'peking',nyparis:'nyparis',x87575:'russia',x80901:'russia',x17567:'russia',x2844:'russia',

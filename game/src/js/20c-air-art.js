@@ -59,7 +59,7 @@ function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=m
     pilot(252,66);if(P.k.seats>2)for(let i=0;i<4;i++)Pp(`M${216-i*16} 72 h9 v6 h-9Z`,'#b8d0dc','#3a3d40',0.5);
     if(marked)mark(104,80,6);}
   else{// тянущие схемы: фюзеляж, мотор в носу
-    const fk=f==='fk',fr=f==='fr',multi=f==='fx',big=multi||fk&&(P.k.seats>4||n>1),noseX=fr?290:big?280:276,tailX=fr?36:big?24:36,fh=fr?20:big?32:26,fy=fr?70:big?60:62;
+    const fk=f==='fk',fr=f==='fr',multi=f==='fx',big=multi||(fk||f==='fa'||f==='fh'||f==='fjl')&&(P.k.seats>4||n>1),noseX=fr?290:big?280:276,tailX=fr?36:big?24:36,fh=fr?20:big?32:26,fy=fr?70:big?60:62;
     const mono=P.m.id==='m3'||P.m.id==='m5'||fr,open=f==='fm'&&!mono,cx=noseX-(big?96:70);
     // фюзеляж: полный (монокок, металл) или открытая ферма сзади (Блерио)
     const top=x=>x>cx?fy-fh*0.5+(x-cx)/(noseX-cx)*fh*0.06:fy-fh*0.5+(cx-x)/(cx-tailX)*(fh*0.5-4),bot=x=>x>cx?fy+fh*0.5:fy+fh*0.5-(cx-x)/(cx-tailX)*(fh*0.5-3);
@@ -73,7 +73,13 @@ function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=m
     if(rd){const w=6;mk.rud.forEach((c,i)=>out.push(`<path d="M${tailX+6-i*4} ${ty+2} L${tailX+6-(i+1)*4} ${ty+2} L${tailX+3-(i+1)*2.2} ${ty-th+3} L${tailX+3-i*2.2} ${ty-th+2}Z" fill="${c}"/>`));}
     // крылья
     const chord=big?76:fr?44:58,wx1=noseX-(big?40:fr?58:36),wx0=wx1-chord;
-    if(f==='fm'||fr){const wy=fr?fy+fh*0.3:fy-fh*0.38;wingSide(wx0,wx1,wy,fr?3:4.2);if(!fr){const kx=(wx0+wx1)/2+10;L(kx,top(kx),kx,top(kx)-14,1.2,wood);L(kx,top(kx)-14,wx0+4,wy,0.4);L(kx,top(kx)-14,wx1-4,wy,0.4);L(kx,bot(kx),wx0+4,wy+1,0.4);L(kx,bot(kx),wx1-4,wy+1,0.4);}}
+    const M60=typeof AIR_MONO60!=='undefined'?AIR_MONO60[f]:null,jet=!!P.e.jet,heli=f==='fhe';   // 0.60, этап 12: свободнонесущий моноплан, реактивный, вертолёт
+    if(M60){if(!heli)wingSide(wx0+(M60.sw?14:0),wx1+(M60.sw?4:0),bot(wx1)-5,big?6:5);
+      if(heli){const ry=top(cx)-16;L(cx,top(cx),cx,ry,2,'#5a5c60');L(cx-110,ry,cx+110,ry,2.4,'#2a2b2e');out.push(`<circle cx="${tailX+2}" cy="${ty-6}" r="9" fill="rgba(40,40,44,.15)" stroke="#2a2b2e" stroke-width="0.8"/>`);}
+      if(jet){if(n>1){const ex=wx0+chord*0.45,ey=bot(wx1)+4;Pp(`M${ex-22} ${ey-5} h40 q5 5 0 10 h-40Z`,col,dk,0.8);Pp(`M${ex+18} ${ey-4.5} q3 4.5 0 9 h-1.5 v-9Z`,'#1c1d20','#1c1d20',0.4);Pp(`M${ex-22} ${ey-3.5} h-4 v7 h4Z`,'#2a2b2e','#2a2b2e',0.4);}
+        else Pp(`M${tailX+6} ${fy-4} h-8 v8 h8Z`,'#2a2b2e','#2a2b2e',0.5);}
+      else if(n>1&&!heli){const ex=wx1-14,ey=bot(wx1)-2;Pp(`M${ex-16} ${ey-5} h24 v10 h-24Z`,metal,'#4a4d50',0.7);prop(ex+10,ey,13,true);}}
+    else if(f==='fm'||fr){const wy=fr?fy+fh*0.3:fy-fh*0.38;wingSide(wx0,wx1,wy,fr?3:4.2);if(!fr){const kx=(wx0+wx1)/2+10;L(kx,top(kx),kx,top(kx)-14,1.2,wood);L(kx,top(kx)-14,wx0+4,wy,0.4);L(kx,top(kx)-14,wx1-4,wy,0.4);L(kx,bot(kx),wx0+4,wy+1,0.4);L(kx,bot(kx),wx1-4,wy+1,0.4);}}
     else if(fk){const hi=P.m.id!=='m4';wingSide(wx0,wx1+6,hi?top(wx1)-2:bot(wx1)-4,8);if(hi){L(wx0+20,bot(wx0+20),wx0+10,top(wx1),1,metal);}}
     else{const gap=multi?48:f==='ft'?21:36,tw=top(wx1)-(f==='ft'?14:16),rows=f==='ft'?3:2;let yb=tw;
       for(let r=0;r<rows;r++){const yy=tw+r*gap,k=f==='fs'&&r===rows-1?0.56:1;yb=yy;wingSide(wx0+(wx1-wx0)*(1-k)*0.55,wx1-(wx1-wx0)*(1-k)*0.25,yy,multi?5.2:4.2);}
@@ -82,7 +88,8 @@ function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=m
       L(noseX-52,top(noseX-52),noseX-48,tw+2,0.9,wood);L(noseX-30,top(noseX-30),noseX-34,tw+2,0.9,wood);
       if(multi&&n>1){for(let i=0;i<Math.min(2,n-1);i++){const ex=wx1-22-i*12,ey=(tw+yb)/2+4;Pp(`M${ex-14} ${ey-6} h28 v12 h-28Z`,metal,'#4a4d50',0.7);prop(ex+16,ey,15,true);}}}
     // мотор и винт в носу (у многомоторного с чётным числом моторов — нос остеклён)
-    const nx=(multi&&n%2===0)?null:engNose(noseX,fy,fh*0.95);if(nx)prop(nx+1.5,fy,fr?22:big?26:24,true);
+    if(jet&&n===1)Pp(`M${noseX} ${fy-fh*0.4} q5 ${fh*0.4} 0 ${fh*0.8}Z`,'#1c1d20','#1c1d20',0.5);
+    const nx=(multi&&n%2===0)||jet||heli||(M60&&n>1&&n%2===0)?null:engNose(noseX,fy,fh*0.95);if(nx)prop(nx+1.5,fy,fr?22:big?26:24,true);
     if(fk&&n>1){const ex=wx1-16,ey=bot(wx1)+6;Pp(`M${ex-16} ${ey-5} h24 v10 h-24Z`,metal,'#4a4d50',0.7);prop(ex+10,ey,13,true);}
     if(multi&&n%2===0){Pp(`M${noseX} ${top(noseX)} Q${noseX+12} ${fy-fh*0.3} ${noseX+14} ${fy} Q${noseX+12} ${fy+fh*0.3} ${noseX} ${bot(noseX)}Z`,col,dk,0.9);Pp(`M${noseX+2} ${fy-fh*0.3} q8 4 9 12 h-9Z`,'#b8d0dc','#3a3d40',0.5);}
     // кабина: пилот, наблюдатель, пассажирские окна
@@ -96,7 +103,9 @@ function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=m
     if(P.a.obs){const ox=ck-(big?26:22);L(ox,top(ox)-6,ox-18,top(ox)-13,1.6,'#2b2b2b');if(P.a.id==='w7')L(noseX-34,gy,noseX-8,gy,1.8,'#2b2b2b');}
     if(P.a.bomb>0)for(let i=0;i<Math.min(4,Math.ceil(P.a.bomb/150));i++)Pp(`M${cx-6-i*14} ${bot(cx)+3} h10 q3 2.5 0 5 h-10 q-2.5 -2.5 0 -5Z`,'#3d4034','#222',0.5);
     // шасси
-    const gx=noseX-(big?66:52),gb=bot(gx)+(big?24:20);if(!sea)gearW(gx,gb,big?11:9,bot(gx));if(!sea&&!P.g.rail)L(tailX+14,bot(tailX+14),tailX+9,bot(tailX+14)+7,1.2,wood);
+    const tri=P.g.id==='g6',gx=tri?wx0+chord*0.3:noseX-(big?66:52),gb=bot(gx)+(big?24:20);if(!sea)gearW(gx,gb,big?11:9,bot(gx));
+    if(tri&&!sea){const nxw=noseX-14;L(nxw,bot(nxw),nxw,gb-6,1.2,metal);out.push(`<circle cx="${nxw}" cy="${gb-6}" r="6" fill="#1b1b1c"/>`);}
+    else if(!sea&&!P.g.rail)L(tailX+14,bot(tailX+14),tailX+9,bot(tailX+14)+7,1.2,wood);
     floats(noseX-118,noseX-8,bot(noseX-60),bot(noseX-60)+24);
     mark(cx-(big?40:44),fy+1,big?8:6.5);}
   if(P.f.boat)Pp(`M0 ${ground-6} Q40 ${ground-9} 80 ${ground-6} T160 ${ground-6} T240 ${ground-6} T320 ${ground-6}`,'none','rgba(40,90,120,.35)',1);

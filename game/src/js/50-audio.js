@@ -60,7 +60,10 @@ function drum(name,t,v,dest){const I=INS.idx&&INS.idx.inst.drums,B=INS.buf.drums
 const ARR={rag:{mel:'honky',ch:'piano',bass:'piano',dr:0},cake:{mel:'piano',ch:'banjo',bass:'tuba',dr:1},march:{mel:'cornet',mel2:'trumpet',ch:'trombone',bass:'tuba',dr:2},
   waltz:{mel:'violin',ch:'pizz',bass:'bass',dr:0},tango:{mel:'accordion',mel2:'violin',ch:'piano',bass:'bass',dr:0},fox:{mel:'clarinet',ch:'banjo',bass:'tuba',dr:3},
   charl:{mel:'trumpet',mel2:'clarinet',ch:'banjo',bass:'tuba',dr:4},jazz:{mel:'clarinet',mel2:'trumpet',ch:'piano',bass:'bass',dr:5},
-  hymn:{mel:'trumpet',ch:'trombone',bass:'tuba',dr:0}};/* 0.41: гимн на церемонии — духовой оркестр, без ударных */
+  hymn:{mel:'trumpet',ch:'trombone',bass:'tuba',dr:0},
+  /* 0.60: свинг, буги-вуги, мюзет, баллада, рок-н-ролл — если нет записи оркестра, мелодию ведут инструменты из набора */
+  swing:{mel:'trumpet',mel2:'clarinet',ch:'piano',bass:'bass',dr:5},boogie:{mel:'piano',ch:'piano',bass:'piano',dr:0},musette:{mel:'accordion',mel2:'violin',ch:'banjo',bass:'bass',dr:0},
+  ballad:{mel:'clarinet',mel2:'violin',ch:'strings',bass:'bass',dr:0},rock:{mel:'trumpet',mel2:'organ',ch:'piano',bass:'bass',dr:5}};/* 0.41: гимн на церемонии — духовой оркестр, без ударных */
 function vKick(t,v){const c=AU.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);o.connect(g);g.connect(AU.mus);env(g,t,0.004,v,0.2);o.start(t);o.stop(t+0.3);}
 const CH={M:[0,4,7],D:[0,4,7,10],m:[0,3,7],m7:[0,3,7,10],M6:[0,4,7,9]};
 const STY={
@@ -111,6 +114,30 @@ const TUNES={
   march_jp:{name:'«Марш Иокогамы»',bpm:112,div:4,beats:4,sty:'march',y:1900,soft:1,
     mel:'C5 - - D5 E5 - - G5 A5 - - - G5 - E5 - | G5 - - A5 C6 - - A5 G5 - - - - - . . | D5 - - E5 G5 - - A5 G5 - - - E5 - D5 - | E5 - - D5 C5 - - - - - - - . . . . | A5 - - G5 E5 - - G5 A5 - - - C6 - A5 - | G5 - - E5 D5 - - E5 G5 - - - - - . . | D5 - - E5 G5 - - A5 D6 - - - C6 - A5 - | C6 - - - - - - - . . . . G5 - - - | C6 - - A5 G5 - - E5 G5 - - - A5 - C6 - | A5 - - G5 E5 - - D5 E5 - - - - - . . | D5 - - E5 G5 - - A5 G5 - - - E5 - D5 - | G5 - - - A5 - - - G5 - E5 - D5 - - - | C5 - - D5 E5 - - G5 A5 - - - G5 - E5 - | A5 - - C6 D6 - - C6 A5 - - - G5 - E5 - | D5 - - E5 G5 - - A5 G5 - - - D5 - - - | C5 - - - - - - - . . . . . . . .',
     ch:'C C G7 C Am C G7 C C Am Dm7 G7 C Am G7 C'},
+  // 0.60, этап 12: пьесы 1930–1950-х — свинг биг-бэнда, буги-вуги, вальс-мюзет, баллада, рок-н-ролл, марш автозавода, военный вальс
+  swing:{name:'«Свинг сборочной линии»',bpm:160,div:2,beats:4,sty:'swing',y:1936,
+    mel:'C5 - D5 F5 - - A5 - | G5 F#5 - D5 - . . . | Bb4 - D5 F5 - - Bb5 - | A5 G5 - E5 - . . . | C5 - D5 F5 - - A5 - | C6 A5 - F#5 - . D5 - | E5 - G5 Bb5 - A5 G5 - | F5 - - - . . . . | D5 - F5 G5 - D5 F5 - | Db5 - F5 Ab5 - - F5 - | B4 - D5 F5 - - G5 - | Bb5 - A5 G5 - E5 C5 - | C5 - D5 F5 - - A5 - | C6 A5 - F#5 - . D5 - | G5 - Bb5 C6 - Bb5 G5 E5 | F5 - - - - . . .',
+    ch:'F6 D7 Gm7 C7 F6 D7 C7 F6 Bb6 Bbm G7 C7 F6 D7 C7 F6'},
+  boogie:{name:'«Буги-вуги ремонтной ямы»',bpm:150,div:2,beats:4,sty:'boogie',y:1938,
+    mel:'C5 Eb5 E5 G5 - . A5 G5 | Bb5 - G5 - E5 - C5 - | C5 Eb5 E5 G5 - . A5 G5 | Bb5 - C6 - Bb5 G5 - . | F5 Ab5 A5 C6 - . D6 C6 | Eb6 - C6 - A5 - F5 - | C5 Eb5 E5 G5 - . A5 G5 | Bb5 - G5 - E5 - C5 - | D6 - B5 - G5 - F5 - | C6 - A5 - F5 - Eb5 - | E5 G5 - C6 - Bb5 G5 - | G5 - B5 - D6 - . .',
+    ch:'C7 C7 C7 C7 F7 F7 C7 C7 G7 F7 C7 G7'},
+  musette:{name:'«Мюзет у заставы»',bpm:176,div:2,beats:3,sty:'musette',y:1934,
+    mel:'D5 Eb5 D5 C#5 D5 G5 | Bb5 - - - A5 G5 | F#5 G5 F#5 E5 F#5 A5 | C6 - - - Bb5 A5 | A5 Bb5 A5 G#5 A5 C6 | D6 - C6 - Bb5 A5 | Bb5 - G5 - D5 - | G5 - - - . . | G5 Ab5 G5 F#5 G5 C6 | Eb6 - - - D6 C6 | D6 Eb6 D6 C#6 D6 Bb5 | G5 - - - A5 Bb5 | C#6 - - A5 G5 E5 | F#5 - A5 - C6 - | Bb5 - A5 - G5 D5 | G5 - - - . .',
+    ch:'Gm Gm D7 D7 D7 D7 Gm Gm Cm Cm Gm Gm A7 D7 Gm Gm'},
+  ballad:{name:'«Огни шоссе», баллада',bpm:72,div:2,beats:4,sty:'ballad',y:1947,
+    mel:'G4 - Bb4 - Eb5 - - D5 | C5 - - - G4 - . . | Ab4 - C5 - F5 - - Eb5 | D5 - - - - - . . | G4 - Bb4 - Eb5 - G5 - | G5 - E5 - Bb4 - C5 - | Ab5 - G5 - F5 - Eb5 - | D5 - - - . . Bb4 - | C5 - Eb5 - F5 - Ab5 - | Eb5 - - - B4 - Ab4 - | G4 - Bb4 - Eb5 - G5 - | G5 - - - E5 - . . | F5 - - - A5 - C6 - | Bb5 - Ab5 - F5 - D5 - | Eb5 - - - G5 - - F5 | Eb5 - - - - - . .',
+    ch:'Eb6 Cm7 Fm7 Bb7 Eb6 C7 Fm7 Bb7 Ab6 Abm Eb6 C7 F7 Bb7 Eb6 Eb6'},
+  rock:{name:'«Рок-н-ролл на автостраде»',bpm:168,div:2,beats:4,sty:'rock',y:1955,
+    mel:'G4 - G4 Bb4 B4 - D5 - | E5 - D5 - B4 - G4 - | G4 - G4 Bb4 B4 - D5 - | F5 - E5 - D5 - B4 - | C5 - C5 Eb5 E5 - G5 - | A5 - G5 - E5 - C5 - | G4 - G4 Bb4 B4 - D5 - | E5 - D5 - B4 - G4 - | A5 - - - F#5 - D5 - | G5 - - - E5 - C5 - | D5 - B4 - D5 - G5 - | F#5 - A5 - . . . .',
+    ch:'G7 G7 G7 G7 C7 C7 G7 G7 D7 C7 G7 D7'},
+  march_su:{name:'«Марш автозавода»',bpm:120,div:4,beats:4,sty:'march',y:1932,soft:1,
+    mel:'G4 - - G4 C5 - - - E5 - - - G5 - - - | F5 - - E5 D5 - - - B4 - - - G4 - - - | C5 - - D5 E5 - - - G5 - - - C6 - - - | B5 - - - - - - - . . . . G5 - - - | A5 - - G5 F5 - - - E5 - - - A5 - - - | D5 - - - F5 - - - A5 - - - D6 - - - | B5 - - A5 G5 - - - F5 - - - D5 - - - | C5 - - - - - - - . . . . G4 - - - | A4 - - A4 C5 - - - F5 - - - A5 - - - | G5 - - - E5 - - - C5 - - - E5 - - - | F#5 - - G5 A5 - - - D6 - - - C6 - - - | B5 - - - - - - - G5 - - - . . . . | E5 - - F5 G5 - - - C6 - - - E6 - - - | C6 - - B5 A5 - - - E5 - - - A5 - - - | G5 - - - F5 - - - D5 - - - B4 - - - | C5 - - - - - - - . . . . . . . .',
+    ch:'C G7 C G7 Am Dm G7 C F C D7 G7 C Am G7 C',
+    trio:'A4 - - - - - - - C5 - - - F5 - - - | A5 - - - - - - - G5 - - - F5 - - - | G5 - - - - - - - E5 - - - C5 - - - | Bb4 - - - - - - - . . . . C5 - - - | E5 - - - - - - - G5 - - - Bb5 - - - | A5 - - - G5 - - - E5 - - - G5 - - - | F5 - - - - - - - A5 - - - C6 - - - | A5 - - - - - - - . . . . F5 - - - | D6 - - - - - - - Bb5 - - - F5 - - - | D5 - - - F5 - - - Bb5 - - - D6 - - - | C6 - - - - - - - A5 - - - F5 - - - | F#5 - - - A5 - - - C6 - - - A5 - - - | Bb5 - - - - - - - G5 - - - D5 - - - | E5 - - - G5 - - - Bb5 - - - E5 - - - | F5 - - - A5 - - - C6 - - - A5 - - - | F5 - - - - - - - . . . . . . . .',
+    tch:'F F C7 C7 C7 C7 F F Bb Bb F D7 Gm C7 F F'},
+  vals_war:{name:'«Вальс в затемнённом городе»',bpm:132,div:1,beats:3,sty:'waltz',y:1942,
+    mel:'E5 A5 C6 | B5 - A5 | G#5 - E5 | B5 - - | D6 C6 B5 | G#5 - B5 | A5 - E5 | C5 - - | D5 F5 A5 | D6 - C6 | C6 B5 A5 | E5 - - | D#5 F#5 A5 | G#5 - B5 | A5 - E5 | A4 - -',
+    ch:'Am Am E7 E7 E7 E7 Am Am Dm Dm Am Am B7 E7 Am Am'},
   hymn_us:{name:'«The Star-Spangled Banner»',bpm:88,div:4,beats:3,sty:'hymn',y:1814,cue:1,passes:1,k:-2,
     mel:'. . . . . . . . F4 - - D4 | Bb3 - - - D4 - - - F4 - - - | Bb4 - - - - - - - D5 - C5 - | Bb4 - - - D4 - - - E4 - - - | F4 - - - - - - - F4 - F4 - | D5 - - - - - C5 - Bb4 - - - | A4 - - - - - - - G4 - A4 - | Bb4 - - - Bb4 - - - F4 - - - | D4 - - - Bb3 - - - - - - -',
     ch:'Bb Bb Bb Bb F7 Bb F7 Bb Bb'}
@@ -156,7 +183,7 @@ const MUSIC_Q=[
  ['Amur Waves waltz',1906,'waltz'],['On the Hills of Manchuria waltz',1906,'waltz'],['Farewell of Slavianka',1912,'march'],['Waves of the Danube Ivanovici',1900,'waltz'],['Tales from the Vienna Woods',1900,'waltz'],['Voices of Spring Strauss',1900,'waltz'],
  ['Florentiner March Fucik',1907,'march'],['Invercargill march',1909,'march'],['Caissons Go Rolling Along',1918,'march'],['Mademoiselle from Armentieres',1918,'song'],['St Louis Tickle',1904,'rag'],['Cannon Ball Rag',1905,'rag'],
  ['Nobody Bert Williams',1905,'song']];
-const ST_NAME={rag:'регтайм',march:'марш',jazz:'джаз',song:'песня',waltz:'вальс',tango:'танго',cake:'кекуок',fox:'фокстрот',charl:'чарльстон'},ST_DEFY={rag:1905,march:1915,jazz:1922,song:1910,waltz:1900,tango:1914};
+const ST_NAME={rag:'регтайм',march:'марш',jazz:'джаз',song:'песня',waltz:'вальс',tango:'танго',cake:'кекуок',fox:'фокстрот',charl:'чарльстон',swing:'свинг',boogie:'буги-вуги',musette:'мюзет',ballad:'баллада',rock:'рок-н-ролл'},ST_DEFY={rag:1905,march:1915,jazz:1922,song:1910,waltz:1900,tango:1914};
 // 0.18: в гонке по умолчанию без музыки — слышно мотор, шины и толпу; включается кнопкой ♪ в гонке или в настройках
 if(!AU.on.mode)AU.on.mode='era';if(AU.on.race===undefined||!AU.on.v18){AU.on.race=false;AU.on.v18=1;}
 AU.tracks={};AU.el=null;AU.pl=[];AU.idx=0;AU.paused=false;AU.synth=null;AU.errs=0;
@@ -189,7 +216,7 @@ async function musicLoad(){
 }
 /* ---------- 0.19: оркестровые записи (военные оркестры США, Musopen, пластинки 1920-х) — вместо оркестриона ---------- */
 const ORCH={idx:null,loadP:null};const ORCH_BASE=()=>(location.protocol==='file:'?VOICE_REMOTE:'');
-const ORCH_ST={march:'марш',galop:'галоп',waltz:'вальс',rag:'регтайм',cake:'кекуок',jazz:'джаз',fox:'фокстрот',tango:'танго',polka:'полька',classic:'классика',silent:'музыка немого кино'};
+const ORCH_ST={march:'марш',galop:'галоп',waltz:'вальс',rag:'регтайм',cake:'кекуок',jazz:'джаз',fox:'фокстрот',tango:'танго',polka:'полька',classic:'классика',silent:'музыка немого кино',swing:'свинг',boogie:'буги-вуги',musette:'мюзет',ballad:'баллада',rock:'рок-н-ролл'};
 // указатель оркестровых записей — с сайта игры; без сети — синтезатор, а через минуту (новая гонка, ролик) пробуем снова
 function orchLoad(){if(ORCH.idx)return Promise.resolve(ORCH.idx);if(ORCH.loadP)return ORCH.loadP;
   if(ORCH.failT&&Date.now()-ORCH.failT<60000)return Promise.resolve({});
@@ -277,7 +304,15 @@ const OWN_MUSIC={own_avto:{cap:'«Автоимперия», марш (духов
   // 0.60: пьесы новых стран — дома звучат чаще (вес своей страны)
   own_polka:{cap:'«Полька из Болеслава» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'cz'},
   own_vals_se:{cap:'«Вальс у Гёта-Эльв» (оркестр)',st:'waltz',y:1905,mood:'calm',by:'Мелодия «Автоимперии», салонный оркестр',c:'se'},
-  own_march_jp:{cap:'«Марш Иокогамы» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'jp'}};
+  own_march_jp:{cap:'«Марш Иокогамы» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'jp'},
+  // 0.60, этап 12: пьесы 1930–1950-х (своя страна — у мюзета и марша автозавода)
+  own_swing:{cap:'«Свинг сборочной линии» (биг-бэнд)',st:'swing',y:1936,mood:'lively',by:'Мелодия «Автоимперии», биг-бэнд'},
+  own_boogie:{cap:'«Буги-вуги ремонтной ямы» (фортепиано)',st:'boogie',y:1938,mood:'lively',by:'Мелодия «Автоимперии», фортепиано буги-вуги'},
+  own_musette:{cap:'«Мюзет у заставы» (аккордеон)',st:'musette',y:1934,mood:'calm',by:'Мелодия «Автоимперии», оркестр мюзет',c:'fr'},
+  own_ballad:{cap:'«Огни шоссе», баллада (тенор-саксофон и струнные)',st:'ballad',y:1947,mood:'calm',by:'Мелодия «Автоимперии», танцевальный оркестр'},
+  own_rock:{cap:'«Рок-н-ролл на автостраде» (ансамбль)',st:'rock',y:1955,mood:'lively',by:'Мелодия «Автоимперии», рок-н-ролльный ансамбль'},
+  own_march_su:{cap:'«Марш автозавода» (духовой оркестр)',st:'march',y:1932,mood:'triumph',by:'Мелодия «Автоимперии», духовой оркестр',c:'ru'},
+  own_vals_war:{cap:'«Вальс в затемнённом городе» (оркестр)',st:'waltz',y:1942,mood:'sad',by:'Мелодия «Автоимперии», салонный оркестр'}};
 // 0.24: сеть подводит (три чужие записи подряд не загрузились) — 10 минут играем только свои записи оркестра, вшитые в игру
 function remoteOk(){return !AU.remoteOff||Date.now()-AU.remoteOff>600000;}
 // 0.30: страна записи (для плейлиста «Эпоха»: свои песни — чаще)
@@ -286,7 +321,7 @@ const MUS_C=(()=>{const o={},put=(c,ids)=>ids.split(' ').forEach(k=>o[k]=c);
   put('de','radetzky gypsy_baron marek_weber roses_south merry_wives tritsch thunder_polka blue_danube kaiserwalzer rixdorf_1914 post_horn poet_peasant vienna_day light_cavalry mondnacht gladiators florentiner hungarian1 hungarian4 hd5_nikisch brahms3');
   put('fr','cancan genevieve princesses danse_slave clair_de_lune golliwog gymnopedie marionette_1903');
   put('it','core_ngrato tell_finale');
-  put('cz','own_polka');put('se','own_vals_se');put('jp','own_march_jp');
+  put('cz','own_polka');put('se','own_vals_se');put('jp','own_march_jp');put('fr','own_musette');put('ru','own_march_su');
   put('uk','tipperary colonel_bogey pomp mogul warriors_dance jupiter mercury first_suite faded_picture any_old_time');
   return o;})();
 // 0.37: музыка под момент. Записи, у которых есть последний год (гимн Империи — до 1917, «Рабочая Марсельеза» — до 1918);
@@ -305,9 +340,11 @@ const MUS_ST_W={war:{march:1.8,jazz:0.5,charl:0.4,fox:0.7,rag:0.7,cake:0.6},rev:
 function musWeight(t,s,ctx){let w=1;const home=s&&s.country;
   if(t.c&&s){w*=t.c===home?(s.soviet?6:4):(s.dealers&&(s.dealers[t.c]||0)>0)?1.6:1;}
   // своя страна — по-своему: в России и Италии чужой джаз реже; у Советской России — только изредка
-  if(s&&!t.c&&(t.st==='jazz'||t.st==='charl'||t.st==='fox')&&(home==='ru'||home==='it'))w*=s.soviet?0.35:0.7;
+  if(s&&!t.c&&MUS_JAZZ[t.st]&&(home==='ru'||home==='it'))w*=s.soviet?(t.st==='rock'?0.15:0.35):0.7;
   const M=MUS_MOOD_W[ctx]||{},S=MUS_ST_W[ctx]||{};w*=(M[t.mood]||1)*(S[t.st]||1);
-  if(s&&s.y>=1920&&!s.soviet&&(t.st==='jazz'||t.st==='fox'||t.st==='charl'))w*=1.4;
+  if(s&&s.y>=1920&&!s.soviet&&MUS_JAZZ[t.st])w*=musEraW(t,s.y);
+  // 0.60: «в духе времени» — записи старше 25 лет в тридцатые–пятидесятые звучат реже (классика — нет: она не стареет), старше 40 — ещё реже
+  if(s&&s.y>=1930&&t.st!=='classic'&&t.y){const age=s.y-t.y;if(age>40)w*=0.3;else if(age>25)w*=0.55;}
   const h=AU.recent||[];const k=h.indexOf(t.title);if(k>=0)w*=0.08+0.9*k/Math.max(1,h.length);
   return w;}
 // 0.39: записи, которые не стоит ставить в граммофон (отзыв: «Друзья мсье» — однообразный скрежет): изношенные акустические валики
@@ -315,9 +352,17 @@ function musWeight(t,s,ctx){let w=1;const home=s&&s.country;
 const MUS_BAN={fragson_amis:1,school_days:1,hot_time:1,billy_dream:1,italian_street:1,mill_stream:1,ballgame_1908:1,rainbows:1,sweetheart:1,louisville_lou:1,rainy_blues:1,steamboat_bill:1,sammy_1905:1,carolina_morning:1,farm_paree:1,devil_town:1};
 function orchTracks(){const I=Object.assign({},OWN_MUSIC,ORCH.idx||{});return Object.keys(I).filter(id=>!MUS_BAN[id]&&!(I[id]&&I[id].cue)&&(/^own_/.test(id)||remoteOk())).map(id=>{const m=I[id],own=/^own_/.test(id);return {orch:true,own,id,src:own?'music/'+id+'.m4a':MEDIA_REL+'music/'+id+'.m4a',title:m.cap||id,y:m.y||1900,st:m.st||'march',mood:m.mood||'lively',by:m.by||'',lic:m.lic||'',page:m.page||'',c:m.c||MUS_C[id]||''};});}
 // оркестр по настроению и году (для кинохроники): зерно — чтобы у ролика всегда был один и тот же марш
-function orchPick(mood,y,seed){const bad=AU.badSrc||{},L=orchTracks().filter(t=>t.y<=y+3&&!bad[t.src]);if(!L.length)return null;const M=L.filter(t=>t.mood===mood),P=M.length?M:L;return P[hashStr(String(seed||mood)+y)%P.length];}
+// 0.60: под ролик — запись своего времени (не старше 25 лет), если таких с нужным настроением хотя бы две
+function orchPick(mood,y,seed){const bad=AU.badSrc||{},L0=orchTracks().filter(t=>t.y<=y+3&&!bad[t.src]);if(!L0.length)return null;
+  const E=L0.filter(t=>t.y>=y-25||t.st==='classic'),L=E.filter(t=>t.mood===mood).length>=2?E:L0;const M=L.filter(t=>t.mood===mood),P=M.length?M:L;return P[hashStr(String(seed||mood)+y)%P.length];}
 function musAll(){const L=[];if(remoteOk())for(const st in AU.tracks)(AU.tracks[st]||[]).forEach(t=>{if(/^LL-Q\d|^[A-Z][a-z](-[a-z]{2})?-/.test(t.title||''))return;L.push(Object.assign({st,y:ST_DEFY[st]||1910},t));});return L.concat(orchTracks());}
-function eraStyles(y){return y<1906?['cake','rag','waltz']:y<1912?['rag','waltz','march']:y<1919?['march','tango'].concat(y>=1914?['fox']:['rag']):y<1923?['jazz','fox','tango','waltz']:['jazz','charl','fox','tango'];}
+// 0.60: танцы эпохи — джаз двадцатых уступает свингу с середины тридцатых, рок-н-ролл приходит в 1955 году
+const MUS_JAZZ={jazz:1,fox:1,charl:1,swing:1,boogie:1,ballad:1,rock:1};
+function musEraW(t,y){const st=t.st;if(y<1930)return 1.4;
+  if(st==='swing'||st==='boogie')return y>=1935&&y<1955?1.6:y>=1955?1.1:1.0;
+  if(st==='ballad')return y>=1940?1.5:1.1;if(st==='rock')return y>=1955?1.8:0.5;
+  return y<1936?1.4:y<1946?1.0:0.8;}
+function eraStyles(y){return y<1906?['cake','rag','waltz']:y<1912?['rag','waltz','march']:y<1919?['march','tango'].concat(y>=1914?['fox']:['rag']):y<1923?['jazz','fox','tango','waltz']:y<1930?['jazz','charl','fox','tango']:['jazz','fox','waltz','tango'];}
 function musSynth(){const y=G?G.y:1895,all=AU.on.mode==='all',sts=all?['rag','march','jazz','waltz','cake','tango','fox','charl']:eraStyles(y),R2=['I','II','III'];
   const L=Object.keys(TUNES).filter(k=>!TUNES[k].cue&&(all||TUNES[k].y<=y)).map(k=>({synth:true,st:'tune',tune:k,y:TUNES[k].y,title:'Мелодия игры: '+TUNES[k].name}));
   return L.concat((all?[0]:[0,1]).flatMap(v=>sts.map(st=>({synth:true,st,v,y,title:'Оркестрион: '+ST_NAME[st]+' '+R2[v]}))));}

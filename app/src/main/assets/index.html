@@ -12751,7 +12751,7 @@ function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=m
     pilot(252,66);if(P.k.seats>2)for(let i=0;i<4;i++)Pp(`M${216-i*16} 72 h9 v6 h-9Z`,'#b8d0dc','#3a3d40',0.5);
     if(marked)mark(104,80,6);}
   else{// тянущие схемы: фюзеляж, мотор в носу
-    const fk=f==='fk',fr=f==='fr',multi=f==='fx',big=multi||fk&&(P.k.seats>4||n>1),noseX=fr?290:big?280:276,tailX=fr?36:big?24:36,fh=fr?20:big?32:26,fy=fr?70:big?60:62;
+    const fk=f==='fk',fr=f==='fr',multi=f==='fx',big=multi||(fk||f==='fa'||f==='fh'||f==='fjl')&&(P.k.seats>4||n>1),noseX=fr?290:big?280:276,tailX=fr?36:big?24:36,fh=fr?20:big?32:26,fy=fr?70:big?60:62;
     const mono=P.m.id==='m3'||P.m.id==='m5'||fr,open=f==='fm'&&!mono,cx=noseX-(big?96:70);
     // фюзеляж: полный (монокок, металл) или открытая ферма сзади (Блерио)
     const top=x=>x>cx?fy-fh*0.5+(x-cx)/(noseX-cx)*fh*0.06:fy-fh*0.5+(cx-x)/(cx-tailX)*(fh*0.5-4),bot=x=>x>cx?fy+fh*0.5:fy+fh*0.5-(cx-x)/(cx-tailX)*(fh*0.5-3);
@@ -12765,7 +12765,13 @@ function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=m
     if(rd){const w=6;mk.rud.forEach((c,i)=>out.push(`<path d="M${tailX+6-i*4} ${ty+2} L${tailX+6-(i+1)*4} ${ty+2} L${tailX+3-(i+1)*2.2} ${ty-th+3} L${tailX+3-i*2.2} ${ty-th+2}Z" fill="${c}"/>`));}
     // крылья
     const chord=big?76:fr?44:58,wx1=noseX-(big?40:fr?58:36),wx0=wx1-chord;
-    if(f==='fm'||fr){const wy=fr?fy+fh*0.3:fy-fh*0.38;wingSide(wx0,wx1,wy,fr?3:4.2);if(!fr){const kx=(wx0+wx1)/2+10;L(kx,top(kx),kx,top(kx)-14,1.2,wood);L(kx,top(kx)-14,wx0+4,wy,0.4);L(kx,top(kx)-14,wx1-4,wy,0.4);L(kx,bot(kx),wx0+4,wy+1,0.4);L(kx,bot(kx),wx1-4,wy+1,0.4);}}
+    const M60=typeof AIR_MONO60!=='undefined'?AIR_MONO60[f]:null,jet=!!P.e.jet,heli=f==='fhe';   // 0.60, этап 12: свободнонесущий моноплан, реактивный, вертолёт
+    if(M60){if(!heli)wingSide(wx0+(M60.sw?14:0),wx1+(M60.sw?4:0),bot(wx1)-5,big?6:5);
+      if(heli){const ry=top(cx)-16;L(cx,top(cx),cx,ry,2,'#5a5c60');L(cx-110,ry,cx+110,ry,2.4,'#2a2b2e');out.push(`<circle cx="${tailX+2}" cy="${ty-6}" r="9" fill="rgba(40,40,44,.15)" stroke="#2a2b2e" stroke-width="0.8"/>`);}
+      if(jet){if(n>1){const ex=wx0+chord*0.45,ey=bot(wx1)+4;Pp(`M${ex-22} ${ey-5} h40 q5 5 0 10 h-40Z`,col,dk,0.8);Pp(`M${ex+18} ${ey-4.5} q3 4.5 0 9 h-1.5 v-9Z`,'#1c1d20','#1c1d20',0.4);Pp(`M${ex-22} ${ey-3.5} h-4 v7 h4Z`,'#2a2b2e','#2a2b2e',0.4);}
+        else Pp(`M${tailX+6} ${fy-4} h-8 v8 h8Z`,'#2a2b2e','#2a2b2e',0.5);}
+      else if(n>1&&!heli){const ex=wx1-14,ey=bot(wx1)-2;Pp(`M${ex-16} ${ey-5} h24 v10 h-24Z`,metal,'#4a4d50',0.7);prop(ex+10,ey,13,true);}}
+    else if(f==='fm'||fr){const wy=fr?fy+fh*0.3:fy-fh*0.38;wingSide(wx0,wx1,wy,fr?3:4.2);if(!fr){const kx=(wx0+wx1)/2+10;L(kx,top(kx),kx,top(kx)-14,1.2,wood);L(kx,top(kx)-14,wx0+4,wy,0.4);L(kx,top(kx)-14,wx1-4,wy,0.4);L(kx,bot(kx),wx0+4,wy+1,0.4);L(kx,bot(kx),wx1-4,wy+1,0.4);}}
     else if(fk){const hi=P.m.id!=='m4';wingSide(wx0,wx1+6,hi?top(wx1)-2:bot(wx1)-4,8);if(hi){L(wx0+20,bot(wx0+20),wx0+10,top(wx1),1,metal);}}
     else{const gap=multi?48:f==='ft'?21:36,tw=top(wx1)-(f==='ft'?14:16),rows=f==='ft'?3:2;let yb=tw;
       for(let r=0;r<rows;r++){const yy=tw+r*gap,k=f==='fs'&&r===rows-1?0.56:1;yb=yy;wingSide(wx0+(wx1-wx0)*(1-k)*0.55,wx1-(wx1-wx0)*(1-k)*0.25,yy,multi?5.2:4.2);}
@@ -12774,7 +12780,8 @@ function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=m
       L(noseX-52,top(noseX-52),noseX-48,tw+2,0.9,wood);L(noseX-30,top(noseX-30),noseX-34,tw+2,0.9,wood);
       if(multi&&n>1){for(let i=0;i<Math.min(2,n-1);i++){const ex=wx1-22-i*12,ey=(tw+yb)/2+4;Pp(`M${ex-14} ${ey-6} h28 v12 h-28Z`,metal,'#4a4d50',0.7);prop(ex+16,ey,15,true);}}}
     // мотор и винт в носу (у многомоторного с чётным числом моторов — нос остеклён)
-    const nx=(multi&&n%2===0)?null:engNose(noseX,fy,fh*0.95);if(nx)prop(nx+1.5,fy,fr?22:big?26:24,true);
+    if(jet&&n===1)Pp(`M${noseX} ${fy-fh*0.4} q5 ${fh*0.4} 0 ${fh*0.8}Z`,'#1c1d20','#1c1d20',0.5);
+    const nx=(multi&&n%2===0)||jet||heli||(M60&&n>1&&n%2===0)?null:engNose(noseX,fy,fh*0.95);if(nx)prop(nx+1.5,fy,fr?22:big?26:24,true);
     if(fk&&n>1){const ex=wx1-16,ey=bot(wx1)+6;Pp(`M${ex-16} ${ey-5} h24 v10 h-24Z`,metal,'#4a4d50',0.7);prop(ex+10,ey,13,true);}
     if(multi&&n%2===0){Pp(`M${noseX} ${top(noseX)} Q${noseX+12} ${fy-fh*0.3} ${noseX+14} ${fy} Q${noseX+12} ${fy+fh*0.3} ${noseX} ${bot(noseX)}Z`,col,dk,0.9);Pp(`M${noseX+2} ${fy-fh*0.3} q8 4 9 12 h-9Z`,'#b8d0dc','#3a3d40',0.5);}
     // кабина: пилот, наблюдатель, пассажирские окна
@@ -12788,7 +12795,9 @@ function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=m
     if(P.a.obs){const ox=ck-(big?26:22);L(ox,top(ox)-6,ox-18,top(ox)-13,1.6,'#2b2b2b');if(P.a.id==='w7')L(noseX-34,gy,noseX-8,gy,1.8,'#2b2b2b');}
     if(P.a.bomb>0)for(let i=0;i<Math.min(4,Math.ceil(P.a.bomb/150));i++)Pp(`M${cx-6-i*14} ${bot(cx)+3} h10 q3 2.5 0 5 h-10 q-2.5 -2.5 0 -5Z`,'#3d4034','#222',0.5);
     // шасси
-    const gx=noseX-(big?66:52),gb=bot(gx)+(big?24:20);if(!sea)gearW(gx,gb,big?11:9,bot(gx));if(!sea&&!P.g.rail)L(tailX+14,bot(tailX+14),tailX+9,bot(tailX+14)+7,1.2,wood);
+    const tri=P.g.id==='g6',gx=tri?wx0+chord*0.3:noseX-(big?66:52),gb=bot(gx)+(big?24:20);if(!sea)gearW(gx,gb,big?11:9,bot(gx));
+    if(tri&&!sea){const nxw=noseX-14;L(nxw,bot(nxw),nxw,gb-6,1.2,metal);out.push(`<circle cx="${nxw}" cy="${gb-6}" r="6" fill="#1b1b1c"/>`);}
+    else if(!sea&&!P.g.rail)L(tailX+14,bot(tailX+14),tailX+9,bot(tailX+14)+7,1.2,wood);
     floats(noseX-118,noseX-8,bot(noseX-60),bot(noseX-60)+24);
     mark(cx-(big?40:44),fy+1,big?8:6.5);}
   if(P.f.boat)Pp(`M0 ${ground-6} Q40 ${ground-9} 80 ${ground-6} T160 ${ground-6} T240 ${ground-6} T320 ${ground-6}`,'none','rgba(40,90,120,.35)',1);
@@ -14109,7 +14118,7 @@ function reelYear(y,s){const r=(s.yrec||{})[y];if(!r)return null;const md=r.top!
   if(r.place)sh.push({c:`Наследие: ${r.place}-е место`,s:r.place===1?'«{co}» — первая среди великих марок':r.ahead?`впереди — ${r.ahead}`:'',say:VGEN.y6});
   sh.push({c:String(y+1),s:'Новый год — новые машины, гонки и рекорды',say:VGEN.y7});
   sh.forEach(x=>{if(x.say==='')delete x.say;});
-  return {t:`Итоги ${y} года`,y,mus:y<1912?'march':y<1920?'fox':'charl',sh};}
+  return {t:`Итоги ${y} года`,y,mus:y<1912?'march':y<1920?'fox':y<1935?'charl':y<1955?'swing':'rock',sh};}
 // Гонки: у семьи гонок — свой ролик (кинохроника её истории)
 const RACE_REEL={pbp:'pbp',chicago:'chicago',pmp:'pmp',brighton:'brighton',tdf:'tdf',thousand:'thousand',turbie:'turbie',gb1900:'gb',gb1903:'gb',gb1904:'gb',gb1905:'gb',pb1901:'pb1901',pv1902:'pv1902',pm1903:'pm1903',
   ardennes:'ardennes',ormond:'ormond',vanderbilt:'vanderbilt',targa:'targa',x24910:'targa',gpacf:'gpacf',peking:'peking',nyparis:'nyparis',x87575:'russia',x80901:'russia',x17567:'russia',x2844:'russia',
@@ -30893,7 +30902,10 @@ function mHat(M,o,hy,s,late){const cx=o.hx||0,cz=o.hz||0,P=(x,y,z)=>[cx+x*s,hy+y
   else if(h==='bow'){// бант у девочки и волосы
     lathe([[0.085,0.12],[0.09,0.2],[0.06,0.25],[0,0.26]],o.hair||'#4a2e1e','cloth',null,P(0,0,-0.01));
     [-1,1].forEach(sd=>mLathe(M,P(sd*0.045,0.27,-0.02),'x',[[0,-sd*0.04*s],[0.035*s,-sd*0.02*s],[0.012*s,sd*0.035*s]],6,o.flower||'#b8322a','cloth'));}
-  else if(o.type==='woman'||o.girl){lathe([[0.085,0.12],[0.09,0.2],[0.06,0.25],[0,0.26]],o.hair||'#4a2e1e','cloth',null,P(0,0,-0.01));mLathe(M,P(0,0.18,-0.1),'y',[[0.04*s,0],[0.05*s,0.04*s],[0,0.07*s]],10,o.hair||'#4a2e1e','cloth');}}
+  else if(o.type==='woman'||o.girl){lathe([[0.085,0.12],[0.09,0.2],[0.06,0.25],[0,0.26]],o.hair||'#4a2e1e','cloth',null,P(0,0,-0.01));mLathe(M,P(0,0.18,-0.1),'y',[[0.04*s,0],[0.05*s,0.04*s],[0,0.07*s]],10,o.hair||'#4a2e1e','cloth');}
+  // 0.60, этап 12: мужчина и мальчик без шляпы (пятидесятые) — короткая стрижка, а не голая макушка
+  else if(!h&&(o.type==='man'||o.type==='child')&&!o.grey)lathe([[0.086,0.16],[0.089,0.2],[0.062,0.243],[0,0.25]],o.hair||'#3b2a1e','cloth',null,P(0,0,-0.006));
+  else if(!h&&o.type==='man')lathe([[0.086,0.17],[0.088,0.2],[0.05,0.235],[0,0.24]],o.grey===2?'#d8d4cc':'#9a948a','cloth',null,P(0,0,-0.006));}
 // Человек стоит в начале координат лицом к +z; frame 1 — машет рукой (шляпой, платком, флажком)
 // o.walk (0…1) — фаза шага: ноги и руки качаются (идущие рабочие на заводе); o.lod===0 — упрощённая модель (дальний план)
 // 0.51: o.bh — рост, o.bw — ширина, o.belly — живот (м), o.stoop — сутулость (рад); o.top — верх одежды: jacket (пиджак), frock (пальто),
@@ -31047,16 +31059,18 @@ function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md
   else{const zn=L*0.33,zt=-L*0.67,zf=zn+(e.cool==='r'?0.5:e.cool==='a'?0.3:0.56),zc=zn-(big?2.6:1.7),zl=(big?0.4:0.25)+ch*0.35;Object.assign(G,{lay:'pull',zn,zt,zf,zc,zl});G.zNose=zf+0.2;
     const pr=clamp(1.05+Math.sqrt(hp)/18,1.1,f==='fr'?1.4:1.9),wingEng=['fx','fk','fa','fh','fj','fjl'].includes(f)&&A.n>1,nose=!wingEng||A.n%2===1;G.noseEng=nose;
     if(nose)G.props.push({x:0,y:0,z:zf+0.12,r:pr,dir:1});
-    if(wingEng){const per=Math.floor(A.n/2),hi=f==='fk'&&P.m.id!=='m4';for(const sd of [1,-1])for(let j=0;j<per;j++){const ex=sd*clamp(b*(f==='fk'?0.13:0.12+j*0.1),1.8,6),ey=f==='fk'?(hi?fh*0.55-0.75:-fh*0.38+0.1):fh*0.5+gap*0.37+0.1;
+    if(wingEng){const per=Math.floor(A.n/2),hi=f==='fk'&&P.m.id!=='m4';for(const sd of [1,-1])for(let j=0;j<per;j++){const ex=sd*clamp(b*(f==='fk'?0.13:0.12+j*0.1),1.8,6),ey=f==='fk'?(hi?fh*0.55-0.75:-fh*0.38+0.1):AIR_MONO60[f]?-fh*0.3+0.02:fh*0.5+gap*0.37+0.1;
       G.props.push({x:ex,y:ey,z:zl+(f==='fk'?0.95:0.25),r:clamp(1+hp/350,1,1.8),dir:sd,eng:[ex,ey,zl+(f==='fk'?0.3:-0.4)]});}}
     G.eye=P.k.closed?[0,fh*0.42,zc+0.6]:f==='fr'?[0,fh*0.62,zc-0.2]:[0,fh*0.62+0.12,zc];
     if(!G.sea){const r=clamp(0.3+A.W/9000,0.32,0.75),gy=-fh*0.5-(big?1.4:0.95);G.wheelR=r;G.gy=gy;G.gz=zn-(big?2.4:1.35);gearY=-(gy-r);wheelZ=G.gz;skidZ=zt+0.8;skidY=Math.max(0.25,gearY-Math.tan(gpD)*(wheelZ-skidZ));}
     else{const yy=-fh*0.5-1.25;G.floatY=yy;gearY=-(yy-0.24);wheelZ=zn-1.8;skidY=gearY;skidZ=-L*0.5;}}
   // 0.60, этап 10: у реактивного винта нет (мотор в гондоле или в фюзеляже); на носовом колесе самолёт стоит ровно
-  if(P.e.jet)G.props=[];if(P.g.id==='g6'){skidY=gearY;}
+  G.pods=P.e.jet?G.props.filter(p=>p.eng).map(p=>p.eng):[];if(P.e.jet||f==='fhe')G.props=[];if(P.g.id==='g6'){skidY=gearY;}
   const gp=clamp(Math.atan2(gearY-skidY,Math.max(0.5,wheelZ-skidZ)),0,0.3);
   G.gear={gearY,wheelZ,skidY,skidZ,gp,span:b,len:L,zNose:G.zNose,propA:G.props.reduce((a,p)=>a+Math.PI*p.r*p.r,0)};
   if(AIR3G_CACHE.size>200)AIR3G_CACHE.clear();AIR3G_CACHE.set(key,G);return G;}
+// 0.60, этап 12: новые схемы 1933–1952 годов — свободнонесущий моноплан; sw — стреловидность крыла, dih — поперечное V
+const AIR_MONO60={fa:{dih:0.04},ff:{dih:0.035},fh:{dih:0.03},fj:{dih:0.03},fsw:{sw:0.55,dih:0.02},fjl:{sw:0.5,dih:0.045},fhe:{dih:0}};
 function air3dGear(md,y){return air3dGeo(md,y).gear;}
 // матрица винта: поворот вокруг оси винта в его точке (в осях аэроплана M)
 function air3dPropMat(o,M,pp,ang){const c=Math.cos(ang),s=Math.sin(ang),L=m4();L[0]=c;L[1]=s;L[4]=-s;L[5]=c;L[12]=pp.x;L[13]=pp.y;L[14]=pp.z;return m4mul(o,M,L);}
@@ -31076,13 +31090,14 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
   // крыло: профиль с изгибом и толщиной, нервюры полосками; x0..x1 — по размаху от оси, z — передняя кромка, yy — высота, dih — поперечное V
   // 0.39: рули и колёса — отдельными деталями, чтобы двигались (элероны, руль высоты, руль направления — за ручкой; колёса крутятся на разбеге)
   const WL=[],RUD={},WH=[];let inTail=false;
-  const wing=(x0,x1,z,yy,cc,th,dih,mark)=>{const S=8,tt=th||Math.max(0.06,cc*0.07),dh=dih||0;WL.push({x0,x1,z,yy,cc,tt,dh,tail:inTail,col:c0,colD});
-    const prof=k=>[[z,0],[z-cc*0.12,tt*0.85],[z-cc*0.35,tt],[z-cc*0.7,tt*0.55],[z-cc,0.01]][k];
+  // 0.60, этап 12: sw — стреловидность (на сколько метров передняя кромка уходит назад на метр размаха)
+  const wing=(x0,x1,z,yy,cc,th,dih,mark,sw)=>{const S=8,tt=th||Math.max(0.06,cc*0.07),dh=dih||0,swp=sw||0;WL.push({x0,x1,z,yy,cc,tt,dh,tail:inTail,col:c0,colD,sw:swp});
+    const profX=(k,X)=>{const zz=z-Math.abs(X)*swp;return [[zz,0],[zz-cc*0.12,tt*0.85],[zz-cc*0.35,tt],[zz-cc*0.7,tt*0.55],[zz-cc,0.01]][k];},prof=k=>profX(k,0);
     for(const sd of [-1,1]){for(let i=0;i<S;i++){const u0=i/S,u1=(i+1)/S,X0=sd*(x0+(x1-x0)*u0),X1=sd*(x0+(x1-x0)*u1),Y0=yy+Math.abs(X0)*dh,Y1=yy+Math.abs(X1)*dh,t1=i===S-1?0.82:1;
-      for(let k=0;k<4;k++){const a=prof(k),q=prof(k+1);mb.poly([[X0,Y0+a[1],a[0]],[X1,Y1+a[1]*t1,a[0]],[X1,Y1+q[1]*t1,q[0]],[X0,Y0+q[1],q[0]]],[0,1,0.18*(2-k)],k%2?colU:c0,skinM);}
-      mb.poly([[X0,Y0,z],[X0,Y0,z-cc],[X1,Y1,z-cc],[X1,Y1,z]],[0,-1,0],colD,skinM);
+      for(let k=0;k<4;k++){const a=profX(k,X0),q=profX(k+1,X0),a1=profX(k,X1),q1=profX(k+1,X1);mb.poly([[X0,Y0+a[1],a[0]],[X1,Y1+a1[1]*t1,a1[0]],[X1,Y1+q1[1]*t1,q1[0]],[X0,Y0+q[1],q[0]]],[0,1,0.18*(2-k)],k%2?colU:c0,skinM);}
+      {const z0=z-Math.abs(X0)*swp,z1=z-Math.abs(X1)*swp;mb.poly([[X0,Y0,z0],[X0,Y0,z0-cc],[X1,Y1,z1-cc],[X1,Y1,z1]],[0,-1,0],colD,skinM);}
       if(!metalSkin)for(let r=1;r<4;r++){const xr=sd*(x0+(x1-x0)*(i+r/4)/S);mb.strip([xr,Y0+tt*0.92,z-cc*0.04],[xr,Y0+tt*0.6,z-cc*0.86],0.03,[0,1,0],colU,MID.cloth,0.006);}
-      if(i===S-1)mb.poly([0,1,2,3,4].map(k=>{const q=prof(k);return [X1,Y1+q[1]*t1,q[0]];}),[sd,0,0],colD,skinM);}}
+      if(i===S-1)mb.poly([0,1,2,3,4].map(k=>{const q=profX(k,X1);return [X1,Y1+q[1]*t1,q[0]];}),[sd,0,0],colD,skinM);}}
     if(mark&&marked){const xm=x1*0.74,zm=z-cc*0.47,rr=Math.min(cc*0.38,0.8);for(const sd of [-1,1]){const yb=yy+Math.abs(xm)*dh;disk(sd*xm,yb+tt*0.75,zm,rr,[0,1,0]);disk(sd*xm,yb-0.004,zm,rr,[0,-1,0]);}}};
   const strut=(a,q,w)=>mb.rod(a,q,w||0.07,hex2rgb(wood),MID.wood),wire=(a,q)=>mb.rod(a,q,0.014,hex2rgb('#8f9296'),MID.metal);
   // 0.51 (тема 10): лётчик — человек, а не шар на цилиндре: тот же экипаж, что в машине (46c-crew.js), одет по году и стране —
@@ -31144,13 +31159,21 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
       if(open&&i>=3){for(let k=0;k<K;k++)mb.rod(A1[k],B1[k],0.045,hex2rgb(wood),MID.wood);mb.rod(A1[0],B1[1],0.015,hex2rgb('#8f9296'),MID.metal);mb.rod(A1[3],B1[2],0.015,hex2rgb('#8f9296'),MID.metal);continue;}
       for(let k=0;k<K;k++){const k2=(k+1)%K,nn=v3n([(A1[k][0]+A1[k2][0])/2,(A1[k][1]+A1[k2][1])/2-(prof[i][3]+prof[i][2]/2),0.01]);mb.poly([A1[k],A1[k2],B1[k2],B1[k]],nn,k===0&&K===4?colU:skinC,skinM);}}
     if(metalSkin&&P.m.id==='m4')for(let i=0;i<14;i++){const z=zn-0.6-i*(zn-zt)/16;for(const sd of [1,-1])mb.strip([sd*fwd*0.505,-fh*0.45,z],[sd*fwd*0.505,fh*0.45,z],0.03,[sd,0,0],cMul(c0,0.82),MID.metal);}
-    if(G.noseEng)engine(0,0,zn,false);else pBlob(mb,0,0,zn+0.2,fwd*0.46,fh*0.46,0.9,col,R5,lod,skinM);
+    if(G.noseEng&&P.e.jet&&!G.pods.length){pCyl(mb,[0,0,zn-0.4],[0,0,zn+0.25],fwd*0.47,fwd*0.36,col,16,skinM,false);pCyl(mb,[0,0,zn+0.2],[0,0,zn+0.26],fwd*0.36,fwd*0.3,'#1c1d20',16,MID.metal);}
+    else if(G.noseEng&&f!=='fhe')engine(0,0,zn,false);else pBlob(mb,0,0,zn+0.2,fwd*0.46,fh*0.46,0.9,col,R5,lod,skinM);
     if(P.k.closed){const nw=P.k.seats>6?7:4;for(let i=0;i<nw;i++)for(const sd of [1,-1])mb.poly([[sd*fwd*0.51,0.05,zc-1.2-i*0.95],[sd*fwd*0.51,0.05,zc-0.6-i*0.95],[sd*fwd*0.51,0.45,zc-0.6-i*0.95],[sd*fwd*0.51,0.45,zc-1.2-i*0.95]],[sd,0,0],hex2rgb('#9fb8c6'),MID.glass);
       mb.poly([[-fwd*0.4,fh*0.5+0.02,zc+0.9],[fwd*0.4,fh*0.5+0.02,zc+0.9],[fwd*0.42,fh*0.32,zc+1.4],[-fwd*0.42,fh*0.32,zc+1.4]],[0,0.6,0.8],hex2rgb('#9fb8c6'),MID.glass);}
     else if(fr)pBlob(mb,0,fh*0.5,zc-0.2,0.24,0.22,0.55,'#9fb8c6',R5,lod,MID.glass);
     else{pilot(0,fh*0.42,zc);if(P.k.seats>1||P.a.obs)pilot(0,fh*0.42,zc-(big?2.4:1.15));pCyl(mb,[0,fh*0.5,zc+0.45],[0,fh*0.62,zc+0.55],0.22,0.2,'#c9d6dc',8,MID.glass,false);}
     tail(zt+(big?2.2:1.4),fh*0.2,big?1.35:1);
-    if(f==='fm'||fr){const wy=fr?-fh*0.35:fh*0.18;wing(fwd*0.48,b/2,zl,wy,ch,fr?0.05:0.08,0.015,1);
+    if(AIR_MONO60[f]){const M6=AIR_MONO60[f],wy=-fh*0.3,cR=f==='fjl'?ch*1.25:ch;   // 0.60, этап 12: свободнонесущее крыло внизу, без стоек и расчалок
+      if(f!=='fhe')wing(fwd*0.45,b/2,zl+(M6.sw?cR*0.25:0),wy,cR,clamp(cR*0.12,0.12,0.55),M6.dih,1,M6.sw);
+      if(P.e.jet){if(G.pods.length)G.pods.forEach(q=>{const zp=q[2]+0.9-Math.abs(q[0])*(M6.sw||0);pCyl(mb,[q[0],q[1]-0.35,zp+1.1],[q[0],q[1]-0.35,zp-1.3],0.42,0.34,col,14,skinM,false);pCyl(mb,[q[0],q[1]-0.35,zp+1.12],[q[0],q[1]-0.35,zp+1.0],0.36,0.36,'#1c1d20',14,MID.metal);pCyl(mb,[q[0],q[1]-0.35,zp-1.3],[q[0],q[1]-0.35,zp-1.45],0.26,0.22,'#2a2b2e',12,MID.metal);});
+        else pCyl(mb,[0,0,zt*0.8],[0,0,zt-0.15],fwd*0.24,fwd*0.2,'#2a2b2e',12,MID.metal);}
+      else G.props.forEach(p=>{if(p.eng)engine(p.eng[0],p.eng[1],p.eng[2],false);});
+      if(f==='fhe'){const my=fh*0.5+0.55,R=b*0.5;pCyl(mb,[0,fh*0.5,zc],[0,my,zc],0.12,0.1,'#5a5c60',8,MID.metal);for(let k=0;k<3;k++){const a=k/3*6.2832,ca=Math.cos(a),sa=Math.sin(a),w=0.14;mb.poly([[ca*0.2-sa*w,my,zc+sa*0.2+ca*w],[ca*R-sa*w,my-0.08,zc+sa*R+ca*w],[ca*R+sa*w,my-0.08,zc+sa*R-ca*w],[ca*0.2+sa*w,my,zc+sa*0.2-ca*w]],[0,1,0],hex2rgb('#2a2b2e'),MID.metal);}
+        pCyl(mb,[0.15,fh*0.2,zt+0.3],[0.25,fh*0.2,zt+0.3],0.08,0.08,'#5a5c60',6,MID.metal);for(const a of [0,1.5708]){const ca=Math.cos(a),sa=Math.sin(a);mb.poly([[0.27,fh*0.2+ca*0.75,zt+0.3+sa*0.75],[0.27,fh*0.2+ca*0.75+sa*0.08,zt+0.3+sa*0.75-ca*0.08],[0.27,fh*0.2-ca*0.75+sa*0.08,zt+0.3-sa*0.75-ca*0.08],[0.27,fh*0.2-ca*0.75,zt+0.3-sa*0.75]],[1,0,0],hex2rgb('#2a2b2e'),MID.metal);}}}
+    else if(f==='fm'||fr){const wy=fr?-fh*0.35:fh*0.18;wing(fwd*0.48,b/2,zl,wy,ch,fr?0.05:0.08,0.015,1);
       if(!fr){const ky=fh*0.5+1.0;strut([0.2,fh*0.5,zl-ch*0.3],[0,ky,zl-ch*0.3]);strut([-0.2,fh*0.5,zl-ch*0.3],[0,ky,zl-ch*0.3]);
         for(const sd of [-1,1])for(const xs of [b*0.22,b*0.4]){wire([0,ky,zl-ch*0.3],[sd*xs,wy+0.06,zl-ch*0.3]);wire([0,-fh*0.5-0.6,zl-ch*0.3],[sd*xs,wy,zl-ch*0.3]);}}}
     else if(f==='fk'){const hi=P.m.id!=='m4',wy=hi?fh*0.55:-fh*0.38;wing(0.15,b/2,zl+0.2,wy,ch,clamp(ch*0.13,0.18,0.55),hi?0.004:0.03,1);if(hi)for(const sd of [-1,1])strut([sd*fwd*0.5,-fh*0.4,zl-ch*0.35],[sd*b*0.18,wy,zl-ch*0.35]);
@@ -31170,7 +31193,11 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
     if(P.a.bomb>0){const nb=Math.min(8,Math.ceil(P.a.bomb/60));for(let i=0;i<nb;i++){const sd=i%2?1:-1,z=zl-0.3-Math.floor(i/2)*0.55;pBlob(mb,sd*0.25,-fh*0.5-0.18,z,0.1,0.1,0.32,'#3d4034',R5,0,MID.paint);}}
     if(marked){disk(fwd*0.5+0.006,0,zt*0.4,Math.min(fh*0.32,0.55),[1,0,0]);disk(-fwd*0.5-0.006,0,zt*0.4,Math.min(fh*0.32,0.55),[-1,0,0]);}
     // шасси или поплавки; хвостовой костыль
-    if(!G.sea){const r=G.wheelR,gy=G.gy,gz=G.gz,gx=big?clamp(b*0.1,1.4,2.6):clamp(fwd*0.75,0.7,1.1);
+    if(!G.sea&&P.g.id==='g6'){// 0.60, этап 12: трёхколёсное шасси с носовым колесом — главные колёса под крылом, носовое впереди, костыля нет
+      const r=Math.min(G.wheelR,big?0.6:0.42),gy=G.gy-(G.wheelR-r),gz=G.gz,zm=zl-ch*0.7,gx=clamp(b*0.09,1.2,4.5);   // колесо меньше — центр ниже, низ на той же земле
+      for(const sd of [-1,1]){wheel(sd*gx,gy,zm,r);strut([sd*gx,gy,zm],[sd*gx*0.9,-fh*0.3,zm+0.2],0.09);}
+      wheel(0,gy-r*0.3,gz+0.2,r*0.7);strut([0,gy-r*0.3,gz+0.2],[0,-fh*0.45,gz+0.1],0.08);}
+    else if(!G.sea){const r=G.wheelR,gy=G.gy,gz=G.gz,gx=big?clamp(b*0.1,1.4,2.6):clamp(fwd*0.75,0.7,1.1);
       for(const sd of [-1,1]){wheel(sd*gx,gy,gz,r);strut([sd*gx,gy,gz],[sd*fwd*0.4,-fh*0.48,gz+0.6]);strut([sd*gx,gy,gz],[sd*fwd*0.4,-fh*0.48,gz-0.7]);}
       mb.rod([-gx,gy,gz],[gx,gy,gz],0.05,hex2rgb('#5a5c60'),MID.metal);const sk=G.gear;mb.rod([0,-0.06,sk.skidZ+0.45],[0,-sk.skidY,sk.skidZ],0.05,hex2rgb(wood),MID.wood);mb.rod([0,-0.06,sk.skidZ-0.05],[0,-sk.skidY+0.05,sk.skidZ+0.02],0.035,hex2rgb('#5a5c60'),MID.metal);}
     else floats(zn-1.8,G.floatY,big?1.6:1.15);}
@@ -31187,7 +31214,7 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
   const plate=(bm,xa,xb,c,col,cd)=>{const th=0.04;bm.poly([[xa,th/2,0],[xb,th/2,0],[xb,th/2,-c],[xa,th/2,-c]],[0,1,0],col,skinM);bm.poly([[xa,-th/2,0],[xa,-th/2,-c],[xb,-th/2,-c],[xb,-th/2,0]],[0,-1,0],cd,skinM);
     bm.poly([[xa,th/2,-c],[xb,th/2,-c],[xb,-th/2,-c],[xa,-th/2,-c]],[0,0,-1],cd,skinM);};
   const surf={};{const mains=WL.filter(w=>!w.tail).sort((a,b)=>b.x1-a.x1),mw=mains[0],ew=WL.filter(w=>w.tail).sort((a,b)=>b.x1-a.x1)[0];
-    if(mw&&mw.x1>1.5){const xa=mw.x0+(mw.x1-mw.x0)*0.62,xb=mw.x1*0.97,xm=(xa+xb)/2;const am=new MB();plate(am,xa,xb,mw.cc*0.26,mw.col,mw.colD);surf.ail=g3Mesh(am);surf.ailH=[xm,mw.yy+xm*mw.dh+mw.tt*0.25,mw.z-mw.cc];surf.ailX=[xa,xb];}
+    if(mw&&mw.x1>1.5){const xa=mw.x0+(mw.x1-mw.x0)*0.62,xb=mw.x1*0.97,xm=(xa+xb)/2;const am=new MB();plate(am,xa,xb,mw.cc*0.26,mw.col,mw.colD);surf.ail=g3Mesh(am);surf.ailH=[xm,mw.yy+xm*mw.dh+mw.tt*0.25,mw.z-mw.cc-xm*(mw.sw||0)];surf.ailX=[xa,xb];}
     if(ew){const em=new MB();plate(em,-ew.x1*0.96,ew.x1*0.96,ew.cc*0.38,ew.col,ew.colD);surf.elev=g3Mesh(em);surf.elevH=[0,ew.yy+ew.tt*0.3,ew.z-ew.cc];}
     if(RUD.z!==undefined){const rm=new MB(),h0=RUD.y0,h1=RUD.y1,c=RUD.c;rm.poly([[0.02,h0,0],[0.02,h1,0],[0.02,h1,-c],[0.02,h0,-c]],[1,0,0],RUD.col,skinM);rm.poly([[-0.02,h0,0],[-0.02,h0,-c],[-0.02,h1,-c],[-0.02,h1,0]],[-1,0,0],RUD.col,skinM);rm.poly([[0.02,h0,-c],[0.02,h1,-c],[-0.02,h1,-c],[-0.02,h0,-c]],[0,0,-1],RUD.col,skinM);surf.rud=g3Mesh(rm);surf.rudH=[0,0,RUD.z];}
     if(WH.length){const r0=WH[0].r,wm=new MB();pCyl(wm,[-0.08,0,0],[0.08,0,0],r0,r0,tyre,16,MID.tyre);pCyl(wm,[-0.09,0,0],[0.09,0,0],r0*0.32,r0*0.32,'#6a6c70',10,MID.metal);for(let k=0;k<6;k++){const a=k/6*6.2832;wm.rod([0,Math.cos(a)*r0*0.3,Math.sin(a)*r0*0.3],[0,Math.cos(a)*r0*0.95,Math.sin(a)*r0*0.95],0.012,hex2rgb('#9a9c9e'),MID.metal);}
@@ -31775,6 +31802,54 @@ function workModel60(kind,X){const {M,S,K,hi,y,col,B,tube}=X,n=hi?3:1,chrome=(x0
       [-1,1].forEach(sd=>{mLathe(M,[sd*0.62,1.5,-2.4],'z',[[0,-0.3],[0.08,-0.28],[0.08,0.3],[0,0.32]],8,'#3a2e28','paint');B(sd*0.6-0.2,1.56,1.9,sd*0.6+0.2,1.6,2.3,dk);});}
     X.eyeAt(0,1.6,1.4);M.exh=[[0.62,1.5,-2.72]];return {len:[-3.0,tz+3.2],track:xT*2+wT};}
   return null;}
+
+/* ================= 0.60, этап 12: мода 1930–1960 годов — горожане, гонщики, лётчики =================
+   Люди 0.51 одеты по трём эпохам: до 1906 года, 1906–1918 и с 1919-го (46f-people51.js). После 1929 года мода снова меняется:
+   - тридцатые: юбки опускаются до середины икры, шляпка-колокол уходит, приходят фетровые шляпы с полями; у мужчин — федора;
+     котелок остаётся у британцев, канотье — летом; сюртук и цилиндр уходят из улицы; бороды почти исчезают;
+   - война (1940–1946): юбки до колена — ткани по карточкам; платок-тюрбан; в цехах — женщины;
+   - «новый облик» Диора (1947): юбки снова длинные и широкие; пятидесятые — светлые ткани, всё больше людей без шляп;
+   - мальчики в матросках — только до середины тридцатых.
+   Гонщики: в тридцатые — кожаный или тканевый шлем и комбинезон; с 1952 года (правило FIA) — жёсткий шлем-«горшок» и рубашка.
+   Лётчики реактивных самолётов — белый жёсткий шлем и комбинезон.
+   Всё — данными: новые фасоны собираются из деталей, которые уже рисуют 2D и 3D (шляпы, юбки, комбинезоны, шлемы). */
+function ppl60Era(y){return y<1930?0:y<1940?1:y<1947?2:y<1955?3:4;}
+function ppl60(o,rnd,y,c){if(y<1930||!o||o.kimono||o.top==='robe')return o;const e=ppl60Era(y),pick=a=>a[Math.floor(rnd()*a.length)],ch=p=>rnd()<p;
+  if(o.type==='woman'){
+    if(o.hem!==undefined&&o.hem>=0.15){const H=[0,[0.18,0.08],[0.27,0.07],[0.17,0.08],[0.22,0.08]][e];o.hem=H[0]+rnd()*H[1];}   // крестьянкам юбку не укорачиваем
+    if(o.hat==='cloche')o.hat=ch(0.75)?'fhat':'wstraw';
+    if(e===2&&o.hat!=='kerchief'&&ch(0.3)){o.hat='kerchief';o.hatc=pick(['#8e2a24','#2e4a78','#e8c040','#3a5a3a','#e6c9c9']);}
+    if(e>=3&&o.hat&&o.hat!=='kerchief'&&ch(e===4?0.45:0.25))o.hat='';
+    if(e>=3&&o.skirt&&ch(0.5))o.skirt=pick(['#c9d6e0','#e6c9c9','#e8e0b0','#b9c4a8','#2b2f3a','#8a4a3a','#d8d0e8']);
+    if(e===4&&o.coat&&ch(0.35))o.coat=pick(['#f1ece0','#e6c9c9','#c9d6e0','#e8e0b0']);
+    if(o.item==='umb'&&ch(0.6))o.item='hanky';   // зонтик от солнца выходит из моды
+    return o;}
+  if(o.type==='child'){if(o.top==='sailor'&&(e>=2||ch(0.5))){o.top=ch(0.5)?'sweater':'jacket';o.trim=o.trim||'#3a3a42';if(o.hat==='beret')o.hat='cap';}return o;}
+  if(o.type!=='man'||o.hat==='peak'&&o.brass)return o;   // мундиры и форма — по своим правилам (soldierLook, policeLook)
+  if(o.top==='frock')o.top=o.coat&&ch(0.5)?'vest':'jacket';
+  if(o.hat==='top')o.hat=ch(0.85)?'fedora':'bowler';
+  if(o.hat==='bowler'&&ch(c==='uk'||c==='ie'?(e>=3?0.5:0.25):0.8))o.hat='fedora';
+  if(o.hat==='boater'&&ch(e===1?0.5:0.85))o.hat=ch(0.6)?'fedora':'cap';
+  if(o.hat==='fedora'&&!/^#[45]/.test(o.hatc||''))o.hatc=pick(['#4a4a44','#5a5048','#3a3a42','#6a5e4e','#7a7062']);
+  if(o.hat==='bowler')o.hatc='#1e1a18';if(o.hat==='cap'&&!o.hatc)o.hatc=pick(['#3a3026','#4a4a44','#5a4a3a']);
+  if(e>=3&&o.hat&&o.hat!=='cap'&&o.hat!=='straw'&&o.hat!=='tyrol'&&ch(e===4?0.35:0.18)){o.hat='';if(o.item==='hat')o.item='';}
+  if(o.beard&&ch(0.85))o.beard=0;if(o.stache&&ch(e>=3?0.6:0.4))o.stache=0;
+  if(o.legs==='breeches'&&e>=3&&ch(0.7))o.legs='plain';
+  if(e>=3&&o.coat&&ch(0.3))o.coat=pick(['#5a5e66','#6a6458','#3a4a5a','#7a7062','#4a4a52']);
+  return o;}
+{const f0=personLook51;personLook51=function(rnd,y,kind,c){return ppl60(f0(rnd,y,kind,c),rnd,y,c||'fr');};}
+// гонщик и механик: тридцатые — шлем из кожи или ткани; пятидесятые — жёсткий шлем, рубашка с коротким рукавом, у механиков — комбинезон цвета команды
+{const f0=crewKit51;crewKit51=function(S,mech){const K=f0(S,mech),y=S.y;if(y<1930||!K||K.role!=='race')return K;const r=crewRnd(S,mech,'60'),pick=a=>a[Math.floor(r()*a.length)];
+  if(mech){if(y>=1950&&r()<0.6){K.top='overall';K.coat=pick(['#e8e4d8','#2e4a78','#8e2a24','#3a3a42','#c8c2b0']);}return K;}
+  // жёсткий шлем обязателен с 1952 года (FIA, после гибели Фаджоли в Монако); раньше его носили по своей воле — в 1946–1951 годах половина и четверть
+  if(y>=1952||y>=1946&&r()<(y>=1950?0.5:0.25)){K.cap='helmet';K.hat=pick(['#e8e6de','#e8e6de','#c8102e','#2e4a78','#c9a24a','#3a3a42']);K.top=r()<0.6?'jersey':'overall';if(K.top==='jersey')K.coat=pick(['#e8e4d8','#d8e0e6','#2e4a78','#e6dcc8']);K.scarf=0;}
+  else if(K.cap==='cap')K.cap=r()<0.6?'helmet':'cloth';
+  return K;};}
+// лётчик: в тридцатые — комбинезон и кожаный шлем; с 1944 года на реактивных и с 1950-го у всех — белый жёсткий шлем и комбинезон
+{const f0=airKit51;airKit51=function(S,mil){const K=f0(S,mil),y=S.y;if(y<1930||!K)return K;const r=crewRnd(S,false,'air60'),pick=a=>a[Math.floor(r()*a.length)];
+  if(y>=1950||y>=1944&&mil&&r()<0.3){Object.assign(K,{top:'overall',coat:pick(['#5a6040','#6a6c5a','#7a8088','#4a5a6a']),cap:'helmet',hat:'#e8e6de',scarf:0});delete K.collar;}
+  else if(r()<0.5){K.top='overall';K.coat=pick(['#5a5a48','#6a5e44','#4a4f5a']);}
+  return K;};}
 
 /* ================= МИР ГОНКИ: деревья, дома, трибуны, зрители — объёмные спрайты, свет слева сверху ================= */
 // Деревья и мелочь рисуются «живописно»: шары листвы с подсветкой как у сферы, мазки листьев, тени под кроной.
@@ -34133,7 +34208,7 @@ function pStand(){return proto('stand',(mb)=>{const {M,R2,people}=standModel(1);
 /* ---------- люди: атлас фигур эпохи (два кадра — машут) ---------- */
 // Атлас зрителей из объёмных моделей (0.18): каждый снимается в 3D с мягким светом (два кадра — стоит и машет)
 // 0.51 (тема 10): атлас — свой для страны гонки (одежда по стране), зрителей 44 вместо 30; неподвижным хватает одной клетки
-function r3dPeopleAtlas3D(y,cc){texBind(R3.sky);const gl=G3.gl,W=2048,H=1024,ppm=96,rnd=mulberry32(hashStr('crowd3|'+y+'|'+(cc||''))),era=[1900,1910,1925][y<1906?0:y<1919?1:2],out={crowd:[],marsh:[],gend:[],photo:[]};
+function r3dPeopleAtlas3D(y,cc){texBind(R3.sky);const gl=G3.gl,W=2048,H=1024,ppm=96,rnd=mulberry32(hashStr('crowd3|'+y+'|'+(cc||''))),era=y<1906?1900:y<1919?1910:y<1930?1925:y<1940?1935:y<1947?1943:y<1955?1951:1958/* 0.60, этап 12: мода тридцатых — пятидесятых */,out={crowd:[],marsh:[],gend:[],photo:[]};
   const lv=Math.floor(Math.log2(W))+1,tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,lv,gl.RGBA8,W,H);
   const fbT=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbT);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
   const ms=Math.max(0,Math.min(4,gl.getParameter(gl.MAX_SAMPLES)||0)),cb=gl.createRenderbuffer(),db=gl.createRenderbuffer();
@@ -34396,9 +34471,9 @@ function r3dSetup(){
   R3.town=T.town||new Uint8Array(T.n);R3.bank=r3dBank(T);R3.tile=T.closed?T.len/Math.max(1,Math.round(T.len/8)):8;
   R3.F=r3dField(T);R3.W=R.wx||r3dWeather(T);R3.sky=tx.sky[R3.W.mood]||tx.sky.clear||Object.values(tx.sky)[0]||null;
   // фактуры, не зависящие от трассы, живут, пока жив 3D-контекст: следующая гонка стартует быстрее
-  const C=G3.cache,era=R.rc.y<1906?0:R.rc.y<1919?1:2;
+  const C=G3.cache,ry=R.rc.y,era=ry<1906?0:ry<1919?1:ry<1930?2:ry<1940?3:ry<1947?4:ry<1955?5:6,ERA_Y=[1900,1910,1925,1935,1943,1951,1958];   // 0.60, этап 12: зрители одеты по моде своего десятилетия
   {const cc=(T.cfg&&T.cfg.host)||R.rc.c||'',ak=era+'|'+cc;
-    if(!C['atlas'+ak]){try{C['atlas'+ak]=r3dPeopleAtlas3D([1900,1910,1925][era],cc);}catch(e){console.warn('atlas3d',e);const a=r3dPeopleAtlas([1900,1910,1925][era]);C['atlas'+ak]={a,t:g3Tex(a.cv,{pre:true,cs:true,ct:true})};}}
+    if(!C['atlas'+ak]){try{C['atlas'+ak]=r3dPeopleAtlas3D(ERA_Y[era],cc);}catch(e){console.warn('atlas3d',e);const a=r3dPeopleAtlas(ERA_Y[Math.min(era,2)]);C['atlas'+ak]={a,t:g3Tex(a.cv,{pre:true,cs:true,ct:true})};}}
     R3.atlas=C['atlas'+ak].a;R3.atlasEra=ak;R3.texPeople=C['atlas'+ak].t;r3dAtlasKeep(C,ak);}
   const M=r3dMaps(T,R3.F,R3.W);R3.texCM=g3TexBytes(M.SZ,M.A);R3.texSM=g3TexBytes(M.SZ,M.B);R3.cmU=M.u;R3.lays=r3dLayers(T,R3.F);
   // карта земли для физики (поле, лес, песок) — уменьшенная копия
@@ -36230,7 +36305,10 @@ function drum(name,t,v,dest){const I=INS.idx&&INS.idx.inst.drums,B=INS.buf.drums
 const ARR={rag:{mel:'honky',ch:'piano',bass:'piano',dr:0},cake:{mel:'piano',ch:'banjo',bass:'tuba',dr:1},march:{mel:'cornet',mel2:'trumpet',ch:'trombone',bass:'tuba',dr:2},
   waltz:{mel:'violin',ch:'pizz',bass:'bass',dr:0},tango:{mel:'accordion',mel2:'violin',ch:'piano',bass:'bass',dr:0},fox:{mel:'clarinet',ch:'banjo',bass:'tuba',dr:3},
   charl:{mel:'trumpet',mel2:'clarinet',ch:'banjo',bass:'tuba',dr:4},jazz:{mel:'clarinet',mel2:'trumpet',ch:'piano',bass:'bass',dr:5},
-  hymn:{mel:'trumpet',ch:'trombone',bass:'tuba',dr:0}};/* 0.41: гимн на церемонии — духовой оркестр, без ударных */
+  hymn:{mel:'trumpet',ch:'trombone',bass:'tuba',dr:0},
+  /* 0.60: свинг, буги-вуги, мюзет, баллада, рок-н-ролл — если нет записи оркестра, мелодию ведут инструменты из набора */
+  swing:{mel:'trumpet',mel2:'clarinet',ch:'piano',bass:'bass',dr:5},boogie:{mel:'piano',ch:'piano',bass:'piano',dr:0},musette:{mel:'accordion',mel2:'violin',ch:'banjo',bass:'bass',dr:0},
+  ballad:{mel:'clarinet',mel2:'violin',ch:'strings',bass:'bass',dr:0},rock:{mel:'trumpet',mel2:'organ',ch:'piano',bass:'bass',dr:5}};/* 0.41: гимн на церемонии — духовой оркестр, без ударных */
 function vKick(t,v){const c=AU.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);o.connect(g);g.connect(AU.mus);env(g,t,0.004,v,0.2);o.start(t);o.stop(t+0.3);}
 const CH={M:[0,4,7],D:[0,4,7,10],m:[0,3,7],m7:[0,3,7,10],M6:[0,4,7,9]};
 const STY={
@@ -36281,6 +36359,30 @@ const TUNES={
   march_jp:{name:'«Марш Иокогамы»',bpm:112,div:4,beats:4,sty:'march',y:1900,soft:1,
     mel:'C5 - - D5 E5 - - G5 A5 - - - G5 - E5 - | G5 - - A5 C6 - - A5 G5 - - - - - . . | D5 - - E5 G5 - - A5 G5 - - - E5 - D5 - | E5 - - D5 C5 - - - - - - - . . . . | A5 - - G5 E5 - - G5 A5 - - - C6 - A5 - | G5 - - E5 D5 - - E5 G5 - - - - - . . | D5 - - E5 G5 - - A5 D6 - - - C6 - A5 - | C6 - - - - - - - . . . . G5 - - - | C6 - - A5 G5 - - E5 G5 - - - A5 - C6 - | A5 - - G5 E5 - - D5 E5 - - - - - . . | D5 - - E5 G5 - - A5 G5 - - - E5 - D5 - | G5 - - - A5 - - - G5 - E5 - D5 - - - | C5 - - D5 E5 - - G5 A5 - - - G5 - E5 - | A5 - - C6 D6 - - C6 A5 - - - G5 - E5 - | D5 - - E5 G5 - - A5 G5 - - - D5 - - - | C5 - - - - - - - . . . . . . . .',
     ch:'C C G7 C Am C G7 C C Am Dm7 G7 C Am G7 C'},
+  // 0.60, этап 12: пьесы 1930–1950-х — свинг биг-бэнда, буги-вуги, вальс-мюзет, баллада, рок-н-ролл, марш автозавода, военный вальс
+  swing:{name:'«Свинг сборочной линии»',bpm:160,div:2,beats:4,sty:'swing',y:1936,
+    mel:'C5 - D5 F5 - - A5 - | G5 F#5 - D5 - . . . | Bb4 - D5 F5 - - Bb5 - | A5 G5 - E5 - . . . | C5 - D5 F5 - - A5 - | C6 A5 - F#5 - . D5 - | E5 - G5 Bb5 - A5 G5 - | F5 - - - . . . . | D5 - F5 G5 - D5 F5 - | Db5 - F5 Ab5 - - F5 - | B4 - D5 F5 - - G5 - | Bb5 - A5 G5 - E5 C5 - | C5 - D5 F5 - - A5 - | C6 A5 - F#5 - . D5 - | G5 - Bb5 C6 - Bb5 G5 E5 | F5 - - - - . . .',
+    ch:'F6 D7 Gm7 C7 F6 D7 C7 F6 Bb6 Bbm G7 C7 F6 D7 C7 F6'},
+  boogie:{name:'«Буги-вуги ремонтной ямы»',bpm:150,div:2,beats:4,sty:'boogie',y:1938,
+    mel:'C5 Eb5 E5 G5 - . A5 G5 | Bb5 - G5 - E5 - C5 - | C5 Eb5 E5 G5 - . A5 G5 | Bb5 - C6 - Bb5 G5 - . | F5 Ab5 A5 C6 - . D6 C6 | Eb6 - C6 - A5 - F5 - | C5 Eb5 E5 G5 - . A5 G5 | Bb5 - G5 - E5 - C5 - | D6 - B5 - G5 - F5 - | C6 - A5 - F5 - Eb5 - | E5 G5 - C6 - Bb5 G5 - | G5 - B5 - D6 - . .',
+    ch:'C7 C7 C7 C7 F7 F7 C7 C7 G7 F7 C7 G7'},
+  musette:{name:'«Мюзет у заставы»',bpm:176,div:2,beats:3,sty:'musette',y:1934,
+    mel:'D5 Eb5 D5 C#5 D5 G5 | Bb5 - - - A5 G5 | F#5 G5 F#5 E5 F#5 A5 | C6 - - - Bb5 A5 | A5 Bb5 A5 G#5 A5 C6 | D6 - C6 - Bb5 A5 | Bb5 - G5 - D5 - | G5 - - - . . | G5 Ab5 G5 F#5 G5 C6 | Eb6 - - - D6 C6 | D6 Eb6 D6 C#6 D6 Bb5 | G5 - - - A5 Bb5 | C#6 - - A5 G5 E5 | F#5 - A5 - C6 - | Bb5 - A5 - G5 D5 | G5 - - - . .',
+    ch:'Gm Gm D7 D7 D7 D7 Gm Gm Cm Cm Gm Gm A7 D7 Gm Gm'},
+  ballad:{name:'«Огни шоссе», баллада',bpm:72,div:2,beats:4,sty:'ballad',y:1947,
+    mel:'G4 - Bb4 - Eb5 - - D5 | C5 - - - G4 - . . | Ab4 - C5 - F5 - - Eb5 | D5 - - - - - . . | G4 - Bb4 - Eb5 - G5 - | G5 - E5 - Bb4 - C5 - | Ab5 - G5 - F5 - Eb5 - | D5 - - - . . Bb4 - | C5 - Eb5 - F5 - Ab5 - | Eb5 - - - B4 - Ab4 - | G4 - Bb4 - Eb5 - G5 - | G5 - - - E5 - . . | F5 - - - A5 - C6 - | Bb5 - Ab5 - F5 - D5 - | Eb5 - - - G5 - - F5 | Eb5 - - - - - . .',
+    ch:'Eb6 Cm7 Fm7 Bb7 Eb6 C7 Fm7 Bb7 Ab6 Abm Eb6 C7 F7 Bb7 Eb6 Eb6'},
+  rock:{name:'«Рок-н-ролл на автостраде»',bpm:168,div:2,beats:4,sty:'rock',y:1955,
+    mel:'G4 - G4 Bb4 B4 - D5 - | E5 - D5 - B4 - G4 - | G4 - G4 Bb4 B4 - D5 - | F5 - E5 - D5 - B4 - | C5 - C5 Eb5 E5 - G5 - | A5 - G5 - E5 - C5 - | G4 - G4 Bb4 B4 - D5 - | E5 - D5 - B4 - G4 - | A5 - - - F#5 - D5 - | G5 - - - E5 - C5 - | D5 - B4 - D5 - G5 - | F#5 - A5 - . . . .',
+    ch:'G7 G7 G7 G7 C7 C7 G7 G7 D7 C7 G7 D7'},
+  march_su:{name:'«Марш автозавода»',bpm:120,div:4,beats:4,sty:'march',y:1932,soft:1,
+    mel:'G4 - - G4 C5 - - - E5 - - - G5 - - - | F5 - - E5 D5 - - - B4 - - - G4 - - - | C5 - - D5 E5 - - - G5 - - - C6 - - - | B5 - - - - - - - . . . . G5 - - - | A5 - - G5 F5 - - - E5 - - - A5 - - - | D5 - - - F5 - - - A5 - - - D6 - - - | B5 - - A5 G5 - - - F5 - - - D5 - - - | C5 - - - - - - - . . . . G4 - - - | A4 - - A4 C5 - - - F5 - - - A5 - - - | G5 - - - E5 - - - C5 - - - E5 - - - | F#5 - - G5 A5 - - - D6 - - - C6 - - - | B5 - - - - - - - G5 - - - . . . . | E5 - - F5 G5 - - - C6 - - - E6 - - - | C6 - - B5 A5 - - - E5 - - - A5 - - - | G5 - - - F5 - - - D5 - - - B4 - - - | C5 - - - - - - - . . . . . . . .',
+    ch:'C G7 C G7 Am Dm G7 C F C D7 G7 C Am G7 C',
+    trio:'A4 - - - - - - - C5 - - - F5 - - - | A5 - - - - - - - G5 - - - F5 - - - | G5 - - - - - - - E5 - - - C5 - - - | Bb4 - - - - - - - . . . . C5 - - - | E5 - - - - - - - G5 - - - Bb5 - - - | A5 - - - G5 - - - E5 - - - G5 - - - | F5 - - - - - - - A5 - - - C6 - - - | A5 - - - - - - - . . . . F5 - - - | D6 - - - - - - - Bb5 - - - F5 - - - | D5 - - - F5 - - - Bb5 - - - D6 - - - | C6 - - - - - - - A5 - - - F5 - - - | F#5 - - - A5 - - - C6 - - - A5 - - - | Bb5 - - - - - - - G5 - - - D5 - - - | E5 - - - G5 - - - Bb5 - - - E5 - - - | F5 - - - A5 - - - C6 - - - A5 - - - | F5 - - - - - - - . . . . . . . .',
+    tch:'F F C7 C7 C7 C7 F F Bb Bb F D7 Gm C7 F F'},
+  vals_war:{name:'«Вальс в затемнённом городе»',bpm:132,div:1,beats:3,sty:'waltz',y:1942,
+    mel:'E5 A5 C6 | B5 - A5 | G#5 - E5 | B5 - - | D6 C6 B5 | G#5 - B5 | A5 - E5 | C5 - - | D5 F5 A5 | D6 - C6 | C6 B5 A5 | E5 - - | D#5 F#5 A5 | G#5 - B5 | A5 - E5 | A4 - -',
+    ch:'Am Am E7 E7 E7 E7 Am Am Dm Dm Am Am B7 E7 Am Am'},
   hymn_us:{name:'«The Star-Spangled Banner»',bpm:88,div:4,beats:3,sty:'hymn',y:1814,cue:1,passes:1,k:-2,
     mel:'. . . . . . . . F4 - - D4 | Bb3 - - - D4 - - - F4 - - - | Bb4 - - - - - - - D5 - C5 - | Bb4 - - - D4 - - - E4 - - - | F4 - - - - - - - F4 - F4 - | D5 - - - - - C5 - Bb4 - - - | A4 - - - - - - - G4 - A4 - | Bb4 - - - Bb4 - - - F4 - - - | D4 - - - Bb3 - - - - - - -',
     ch:'Bb Bb Bb Bb F7 Bb F7 Bb Bb'}
@@ -36326,7 +36428,7 @@ const MUSIC_Q=[
  ['Amur Waves waltz',1906,'waltz'],['On the Hills of Manchuria waltz',1906,'waltz'],['Farewell of Slavianka',1912,'march'],['Waves of the Danube Ivanovici',1900,'waltz'],['Tales from the Vienna Woods',1900,'waltz'],['Voices of Spring Strauss',1900,'waltz'],
  ['Florentiner March Fucik',1907,'march'],['Invercargill march',1909,'march'],['Caissons Go Rolling Along',1918,'march'],['Mademoiselle from Armentieres',1918,'song'],['St Louis Tickle',1904,'rag'],['Cannon Ball Rag',1905,'rag'],
  ['Nobody Bert Williams',1905,'song']];
-const ST_NAME={rag:'регтайм',march:'марш',jazz:'джаз',song:'песня',waltz:'вальс',tango:'танго',cake:'кекуок',fox:'фокстрот',charl:'чарльстон'},ST_DEFY={rag:1905,march:1915,jazz:1922,song:1910,waltz:1900,tango:1914};
+const ST_NAME={rag:'регтайм',march:'марш',jazz:'джаз',song:'песня',waltz:'вальс',tango:'танго',cake:'кекуок',fox:'фокстрот',charl:'чарльстон',swing:'свинг',boogie:'буги-вуги',musette:'мюзет',ballad:'баллада',rock:'рок-н-ролл'},ST_DEFY={rag:1905,march:1915,jazz:1922,song:1910,waltz:1900,tango:1914};
 // 0.18: в гонке по умолчанию без музыки — слышно мотор, шины и толпу; включается кнопкой ♪ в гонке или в настройках
 if(!AU.on.mode)AU.on.mode='era';if(AU.on.race===undefined||!AU.on.v18){AU.on.race=false;AU.on.v18=1;}
 AU.tracks={};AU.el=null;AU.pl=[];AU.idx=0;AU.paused=false;AU.synth=null;AU.errs=0;
@@ -36359,7 +36461,7 @@ async function musicLoad(){
 }
 /* ---------- 0.19: оркестровые записи (военные оркестры США, Musopen, пластинки 1920-х) — вместо оркестриона ---------- */
 const ORCH={idx:null,loadP:null};const ORCH_BASE=()=>(location.protocol==='file:'?VOICE_REMOTE:'');
-const ORCH_ST={march:'марш',galop:'галоп',waltz:'вальс',rag:'регтайм',cake:'кекуок',jazz:'джаз',fox:'фокстрот',tango:'танго',polka:'полька',classic:'классика',silent:'музыка немого кино'};
+const ORCH_ST={march:'марш',galop:'галоп',waltz:'вальс',rag:'регтайм',cake:'кекуок',jazz:'джаз',fox:'фокстрот',tango:'танго',polka:'полька',classic:'классика',silent:'музыка немого кино',swing:'свинг',boogie:'буги-вуги',musette:'мюзет',ballad:'баллада',rock:'рок-н-ролл'};
 // указатель оркестровых записей — с сайта игры; без сети — синтезатор, а через минуту (новая гонка, ролик) пробуем снова
 function orchLoad(){if(ORCH.idx)return Promise.resolve(ORCH.idx);if(ORCH.loadP)return ORCH.loadP;
   if(ORCH.failT&&Date.now()-ORCH.failT<60000)return Promise.resolve({});
@@ -36447,7 +36549,15 @@ const OWN_MUSIC={own_avto:{cap:'«Автоимперия», марш (духов
   // 0.60: пьесы новых стран — дома звучат чаще (вес своей страны)
   own_polka:{cap:'«Полька из Болеслава» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'cz'},
   own_vals_se:{cap:'«Вальс у Гёта-Эльв» (оркестр)',st:'waltz',y:1905,mood:'calm',by:'Мелодия «Автоимперии», салонный оркестр',c:'se'},
-  own_march_jp:{cap:'«Марш Иокогамы» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'jp'}};
+  own_march_jp:{cap:'«Марш Иокогамы» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'jp'},
+  // 0.60, этап 12: пьесы 1930–1950-х (своя страна — у мюзета и марша автозавода)
+  own_swing:{cap:'«Свинг сборочной линии» (биг-бэнд)',st:'swing',y:1936,mood:'lively',by:'Мелодия «Автоимперии», биг-бэнд'},
+  own_boogie:{cap:'«Буги-вуги ремонтной ямы» (фортепиано)',st:'boogie',y:1938,mood:'lively',by:'Мелодия «Автоимперии», фортепиано буги-вуги'},
+  own_musette:{cap:'«Мюзет у заставы» (аккордеон)',st:'musette',y:1934,mood:'calm',by:'Мелодия «Автоимперии», оркестр мюзет',c:'fr'},
+  own_ballad:{cap:'«Огни шоссе», баллада (тенор-саксофон и струнные)',st:'ballad',y:1947,mood:'calm',by:'Мелодия «Автоимперии», танцевальный оркестр'},
+  own_rock:{cap:'«Рок-н-ролл на автостраде» (ансамбль)',st:'rock',y:1955,mood:'lively',by:'Мелодия «Автоимперии», рок-н-ролльный ансамбль'},
+  own_march_su:{cap:'«Марш автозавода» (духовой оркестр)',st:'march',y:1932,mood:'triumph',by:'Мелодия «Автоимперии», духовой оркестр',c:'ru'},
+  own_vals_war:{cap:'«Вальс в затемнённом городе» (оркестр)',st:'waltz',y:1942,mood:'sad',by:'Мелодия «Автоимперии», салонный оркестр'}};
 // 0.24: сеть подводит (три чужие записи подряд не загрузились) — 10 минут играем только свои записи оркестра, вшитые в игру
 function remoteOk(){return !AU.remoteOff||Date.now()-AU.remoteOff>600000;}
 // 0.30: страна записи (для плейлиста «Эпоха»: свои песни — чаще)
@@ -36456,7 +36566,7 @@ const MUS_C=(()=>{const o={},put=(c,ids)=>ids.split(' ').forEach(k=>o[k]=c);
   put('de','radetzky gypsy_baron marek_weber roses_south merry_wives tritsch thunder_polka blue_danube kaiserwalzer rixdorf_1914 post_horn poet_peasant vienna_day light_cavalry mondnacht gladiators florentiner hungarian1 hungarian4 hd5_nikisch brahms3');
   put('fr','cancan genevieve princesses danse_slave clair_de_lune golliwog gymnopedie marionette_1903');
   put('it','core_ngrato tell_finale');
-  put('cz','own_polka');put('se','own_vals_se');put('jp','own_march_jp');
+  put('cz','own_polka');put('se','own_vals_se');put('jp','own_march_jp');put('fr','own_musette');put('ru','own_march_su');
   put('uk','tipperary colonel_bogey pomp mogul warriors_dance jupiter mercury first_suite faded_picture any_old_time');
   return o;})();
 // 0.37: музыка под момент. Записи, у которых есть последний год (гимн Империи — до 1917, «Рабочая Марсельеза» — до 1918);
@@ -36475,9 +36585,11 @@ const MUS_ST_W={war:{march:1.8,jazz:0.5,charl:0.4,fox:0.7,rag:0.7,cake:0.6},rev:
 function musWeight(t,s,ctx){let w=1;const home=s&&s.country;
   if(t.c&&s){w*=t.c===home?(s.soviet?6:4):(s.dealers&&(s.dealers[t.c]||0)>0)?1.6:1;}
   // своя страна — по-своему: в России и Италии чужой джаз реже; у Советской России — только изредка
-  if(s&&!t.c&&(t.st==='jazz'||t.st==='charl'||t.st==='fox')&&(home==='ru'||home==='it'))w*=s.soviet?0.35:0.7;
+  if(s&&!t.c&&MUS_JAZZ[t.st]&&(home==='ru'||home==='it'))w*=s.soviet?(t.st==='rock'?0.15:0.35):0.7;
   const M=MUS_MOOD_W[ctx]||{},S=MUS_ST_W[ctx]||{};w*=(M[t.mood]||1)*(S[t.st]||1);
-  if(s&&s.y>=1920&&!s.soviet&&(t.st==='jazz'||t.st==='fox'||t.st==='charl'))w*=1.4;
+  if(s&&s.y>=1920&&!s.soviet&&MUS_JAZZ[t.st])w*=musEraW(t,s.y);
+  // 0.60: «в духе времени» — записи старше 25 лет в тридцатые–пятидесятые звучат реже (классика — нет: она не стареет), старше 40 — ещё реже
+  if(s&&s.y>=1930&&t.st!=='classic'&&t.y){const age=s.y-t.y;if(age>40)w*=0.3;else if(age>25)w*=0.55;}
   const h=AU.recent||[];const k=h.indexOf(t.title);if(k>=0)w*=0.08+0.9*k/Math.max(1,h.length);
   return w;}
 // 0.39: записи, которые не стоит ставить в граммофон (отзыв: «Друзья мсье» — однообразный скрежет): изношенные акустические валики
@@ -36485,9 +36597,17 @@ function musWeight(t,s,ctx){let w=1;const home=s&&s.country;
 const MUS_BAN={fragson_amis:1,school_days:1,hot_time:1,billy_dream:1,italian_street:1,mill_stream:1,ballgame_1908:1,rainbows:1,sweetheart:1,louisville_lou:1,rainy_blues:1,steamboat_bill:1,sammy_1905:1,carolina_morning:1,farm_paree:1,devil_town:1};
 function orchTracks(){const I=Object.assign({},OWN_MUSIC,ORCH.idx||{});return Object.keys(I).filter(id=>!MUS_BAN[id]&&!(I[id]&&I[id].cue)&&(/^own_/.test(id)||remoteOk())).map(id=>{const m=I[id],own=/^own_/.test(id);return {orch:true,own,id,src:own?'music/'+id+'.m4a':MEDIA_REL+'music/'+id+'.m4a',title:m.cap||id,y:m.y||1900,st:m.st||'march',mood:m.mood||'lively',by:m.by||'',lic:m.lic||'',page:m.page||'',c:m.c||MUS_C[id]||''};});}
 // оркестр по настроению и году (для кинохроники): зерно — чтобы у ролика всегда был один и тот же марш
-function orchPick(mood,y,seed){const bad=AU.badSrc||{},L=orchTracks().filter(t=>t.y<=y+3&&!bad[t.src]);if(!L.length)return null;const M=L.filter(t=>t.mood===mood),P=M.length?M:L;return P[hashStr(String(seed||mood)+y)%P.length];}
+// 0.60: под ролик — запись своего времени (не старше 25 лет), если таких с нужным настроением хотя бы две
+function orchPick(mood,y,seed){const bad=AU.badSrc||{},L0=orchTracks().filter(t=>t.y<=y+3&&!bad[t.src]);if(!L0.length)return null;
+  const E=L0.filter(t=>t.y>=y-25||t.st==='classic'),L=E.filter(t=>t.mood===mood).length>=2?E:L0;const M=L.filter(t=>t.mood===mood),P=M.length?M:L;return P[hashStr(String(seed||mood)+y)%P.length];}
 function musAll(){const L=[];if(remoteOk())for(const st in AU.tracks)(AU.tracks[st]||[]).forEach(t=>{if(/^LL-Q\d|^[A-Z][a-z](-[a-z]{2})?-/.test(t.title||''))return;L.push(Object.assign({st,y:ST_DEFY[st]||1910},t));});return L.concat(orchTracks());}
-function eraStyles(y){return y<1906?['cake','rag','waltz']:y<1912?['rag','waltz','march']:y<1919?['march','tango'].concat(y>=1914?['fox']:['rag']):y<1923?['jazz','fox','tango','waltz']:['jazz','charl','fox','tango'];}
+// 0.60: танцы эпохи — джаз двадцатых уступает свингу с середины тридцатых, рок-н-ролл приходит в 1955 году
+const MUS_JAZZ={jazz:1,fox:1,charl:1,swing:1,boogie:1,ballad:1,rock:1};
+function musEraW(t,y){const st=t.st;if(y<1930)return 1.4;
+  if(st==='swing'||st==='boogie')return y>=1935&&y<1955?1.6:y>=1955?1.1:1.0;
+  if(st==='ballad')return y>=1940?1.5:1.1;if(st==='rock')return y>=1955?1.8:0.5;
+  return y<1936?1.4:y<1946?1.0:0.8;}
+function eraStyles(y){return y<1906?['cake','rag','waltz']:y<1912?['rag','waltz','march']:y<1919?['march','tango'].concat(y>=1914?['fox']:['rag']):y<1923?['jazz','fox','tango','waltz']:y<1930?['jazz','charl','fox','tango']:['jazz','fox','waltz','tango'];}
 function musSynth(){const y=G?G.y:1895,all=AU.on.mode==='all',sts=all?['rag','march','jazz','waltz','cake','tango','fox','charl']:eraStyles(y),R2=['I','II','III'];
   const L=Object.keys(TUNES).filter(k=>!TUNES[k].cue&&(all||TUNES[k].y<=y)).map(k=>({synth:true,st:'tune',tune:k,y:TUNES[k].y,title:'Мелодия игры: '+TUNES[k].name}));
   return L.concat((all?[0]:[0,1]).flatMap(v=>sts.map(st=>({synth:true,st,v,y,title:'Оркестрион: '+ST_NAME[st]+' '+R2[v]}))));}
