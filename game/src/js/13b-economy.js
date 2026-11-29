@@ -137,26 +137,45 @@ const WAR_TAX={
     name:'военный налог на прирост прибыли',why:'Kriegsgewinnsteuer — военный налог на прирост прибыли и имущества: закон 21 июня 1916 года (задним числом с начала войны), новые сборы в 1918 и 1919 годах.'},
   ru:{lia:[1914,7],law:[1916,4],end:[1917,9],norm:0.07,k:{1914:[0.2,0.4],1915:[0.2,0.4],1916:[0.2,0.4],1917:[0.4,0.8]},
     name:'налог с прироста военных прибылей',why:'Временный налог с прироста прибылей: закон 13 мая 1916 года, задним числом с 1914-го — 20–40%; летом 1917 года Временное правительство подняло ставки до 80%. Осенью налоги отменила революция — вместе с частной собственностью.'}};
-function warTaxOf(s){return WAR_TAX[s.country]||null;}
+// 0.60, этап 7: Вторая мировая и Корея. Норма — средняя месячная прибыль в базовые годы (std: варианты лет, берётся лучший; cred — доля
+// от неё) или процент на вложенный капитал. Ставки — ступенями по месяцам (st: [год, месяц, ставка на первую часть сверхприбыли, на остальное]);
+// ceil — потолок всех налогов на прибыль вместе (США: 80% с 1942 года; Корея — 62%, с 1951-го — 70%).
+// США, 1942–1945: 90 и 95% за вычетом обещанного возврата 10% после войны — 81 и 85,5%. Британия, с апреля 1940-го: 100%,
+// пятую часть казна обещала вернуть после войны (закон 1941 года) — 80%.
+const WAR_TAX2={
+  us:[{key:'2',lia:[1940,0],law:[1940,9],end:[1945,11],std:[[1936,1937,1938,1939]],cred:0.95,norm:0.08,ceil:{1942:0.8},
+      st:[[1940,0,0.25,0.5],[1941,0,0.35,0.6],[1942,0,0.81,0.81],[1943,0,0.855,0.855]],
+      name:'налог на сверхприбыль (США, 1940–1945)',why:'Закон о налоге на сверхприбыль, октябрь 1940 года, — задним числом с января: прибыль сверх 95% средней за 1936–1939 годы (или сверх 8% на капитал) облагается по 25–50%, с 1941-го — по 35–60%, с 1942-го — 90%, с 1943-го — 95%; десятую часть обещали вернуть после войны. Все налоги вместе — не больше 80% прибыли. Отменён с 1 января 1946 года.'},
+    {key:'3',lia:[1950,6],law:[1951,0],end:[1953,11],std:[[1946,1947,1948,1949]],cred:0.85,norm:0.08,ceil:{1950:0.62,1951:0.7},st:[[1950,6,0.3,0.3]],
+      name:'налог на сверхприбыль (Корейская война)',why:'Закон о налоге на сверхприбыль подписан 3 января 1951 года — задним числом с 1 июля 1950-го: 30% с прибыли сверх 85% средней за 1946–1949 годы. Действовал до 31 декабря 1953 года.'}],
+  uk:[{key:'2',lia:[1939,3],law:[1939,8],end:[1946,11],std:[[1935],[1936],[1935,1936],[1936,1937]],cred:1,norm:0.06,
+      st:[[1939,3,0.6,0.6],[1940,3,0.8,0.8],[1946,0,0.6,0.6]],
+      name:'налог на сверхприбыль (Excess Profits Tax)',why:'Excess Profits Tax объявлен в военном бюджете в сентябре 1939 года — задним числом с апреля: 60% прибыли сверх довоенной (1935, 1936 год или в среднем 1935–1936, 1936–1937 годов — как выгоднее заводу). С апреля 1940 года — 100%; в 1941 году пятую часть пообещали вернуть после войны. С 1 января 1946 года — 60%, а с 1947 года налога нет.'}]};
+function warTaxList(s){return (WAR_TAX[s.country]?[WAR_TAX[s.country]]:[]).concat(WAR_TAX2[s.country]||[]);}
+function warTaxOf(s){const t=s.y*12+s.m,L=warTaxList(s);return L.find(W=>t>=ymOf(W.lia)&&t<=ymOf(W.end)+1)||L.find(W=>t<ymOf(W.lia))||L[L.length-1]||null;}
 function warTaxYears(s){const W=warTaxOf(s);return W?[W.lia[0],W.end[0]]:[1915,1921];}
 const ymOf=a=>a[0]*12+a[1];
 // облагаемая норма в месяц: довоенная прибыль или процент на вложенный капитал (касса, завод, склад, деньги в пути — минус долг)
-function warTaxNorm(s,W){const pre=s.pwN?s.pwP/s.pwN:0,cap=Math.max(0,s.plantVal+stockValue(s)+(typeof arTotal==='function'?arTotal(s):0)+Math.max(0,s.cash)-(s.loan||0));
+function warTaxNorm(s,W){let pre=0;if(W.std){const P=s.pyr||{},av=Y=>{let a=0,n=0;Y.forEach(y=>{const x=P[y];if(x){a+=x[0];n+=x[1];}});return n?a/n:0;};pre=Math.max(0,...W.std.map(av))*(W.cred??1);}else pre=s.pwN?s.pwP/s.pwN:0;
+  const cap=Math.max(0,s.plantVal+stockValue(s)+(typeof arTotal==='function'?arTotal(s):0)+Math.max(0,s.cash)-(s.loan||0));
   return Math.max(pre,cap*W.norm/12,1500*cpi(s));}
+function warTaxK(W,t,y){if(!W.st)return W.k[y]||W.k[W.end[0]];let k=W.st[0];W.st.forEach(x=>{if(t>=x[0]*12+x[1])k=x;});return [k[2],k[3]];}
 function warTax(s,r){const y=s.y;if(y>=1911&&y<=1913){s.pwP=(s.pwP||0)+Math.max(0,r.profit);s.pwN=(s.pwN||0)+1;}
-  const W=warTaxOf(s);if(!W)return 0;const t=y*12+s.m;if(t<ymOf(W.lia)||t>ymOf(W.end))return 0;
-  let tax=0;if(r.profit>0){const nm=warTaxNorm(s,W),ex=r.profit-nm,k=W.k[y]||W.k[W.end[0]];
-    if(ex>0){const lo=Math.min(ex,nm*1.5);tax=lo*k[0]+(ex-lo)*k[1];}}
+  if(y>=1935&&y<=1949){s.pyr=s.pyr||{};const P=s.pyr[y]=s.pyr[y]||[0,0];P[0]+=Math.max(0,r.profit);P[1]++;}   // 0.60: база для налогов Второй мировой и Кореи
+  const t=y*12+s.m,W=warTaxList(s).find(X=>t>=ymOf(X.lia)&&t<=ymOf(X.end));if(!W)return 0;
+  let tax=0;if(r.profit>0){const nm=warTaxNorm(s,W),ex=r.profit-nm,k=warTaxK(W,t,y);
+    if(ex>0){const lo=Math.min(ex,nm*1.5);tax=lo*k[0]+(ex-lo)*k[1];}
+    if(W.ceil){let cl=1;for(const yy in W.ceil)if(y>=+yy)cl=W.ceil[yy];if(cl<1)tax=Math.min(tax,Math.max(0,r.profit*cl-(r.tax||0)));}}
   // закон принят задним числом: до его принятия налог копится, в месяц принятия — счёт за всё время
   if(t<ymOf(W.law)){s.wtaxDue=(s.wtaxDue||0)+tax;r.wtaxAcc=tax;return 0;}
   if(s.wtaxDue){r.wtaxBack=s.wtaxDue;tax+=s.wtaxDue;s.wtaxDue=0;}
-  s.wtaxSum=(s.wtaxSum||0)+tax;return tax;}
+  const sk=W.key?'wtaxSum'+W.key:'wtaxSum';s[sk]=(s[sk]||0)+tax;return tax;}
 // газета: налог ввели (со счётом задним числом) и отменили
-function warTaxNews(s){const W=warTaxOf(s);if(!W)return;const t=s.y*12+s.m;s.wtaxSaid=s.wtaxSaid||{};
-  if(t===ymOf(W.law)&&!s.wtaxSaid.law){s.wtaxSaid.law=1;const back=s.wtaxDue||0;
+function warTaxNews(s){const t=s.y*12+s.m;s.wtaxSaid=s.wtaxSaid||{};warTaxList(s).forEach(W=>{const kl=W.key?'law'+W.key:'law',ke=W.key?'end'+W.key:'end',sum=s[W.key?'wtaxSum'+W.key:'wtaxSum'];
+  if(t===ymOf(W.law)&&!s.wtaxSaid[kl]){s.wtaxSaid[kl]=1;const back=s.wtaxDue||0;
     pushEvent({kicker:'Налоги',title:'Налог на сверхприбыль',deck:W.name,text:W.why+(back>1?`\nЗа время с начала действия закона «${s.company}» должна казне ${money(back)} — счёт придёт в этом месяце.`:'\nЗаводы, которые зарабатывают не больше нормы, налога не платят.')},true);}
-  if(t===ymOf(W.end)+1&&!s.wtaxSaid.end){s.wtaxSaid.end=1;
-    pushEvent({kicker:'Налоги',title:'Налог на сверхприбыль отменён',deck:'Военные налоги уходят в прошлое',text:`${W.why}\nС этого месяца «${s.company}» платит только обычный налог на прибыль.${s.wtaxSum>1?` Всего за эти годы налог на сверхприбыль взял ${money(s.wtaxSum)}.`:''}`},true);}}
+  if(t===ymOf(W.end)+1&&!s.wtaxSaid[ke]){s.wtaxSaid[ke]=1;
+    pushEvent({kicker:'Налоги',title:'Налог на сверхприбыль отменён',deck:'Военные налоги уходят в прошлое',text:`${W.why}\nС этого месяца «${s.company}» платит только обычный налог на прибыль.${sum>1?` Всего за эти годы налог на сверхприбыль взял ${money(sum)}.`:''}`},true);}});}
 
 /* ---------- почему упали продажи ---------- */
 // Раз в квартал: продажи модели (с поправкой на сезон) против прошлого квартала; если упали больше чем на 20% — причина в журнал

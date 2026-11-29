@@ -82,7 +82,7 @@ function trTestKind(md,s){if(trMil(md))return 'mil';const k=trKind(md);if(TR_GRP
 function trTestC(md,s,k){return k==='neb'?'us':s.country;}
 function trTestWhy(s,md){const k=trTestKind(md,s);if(!k)return 'этой технике испытания не нужны';if(!(md.status==='prod'||md.status==='sale'||md.status==='dev'))return 'модель не в серии и не в КБ';const c=trTestC(md,s,k);
   if((s.trials&&s.trials.q||[]).some(q=>q.md===md.id&&q.k===k))return 'испытания уже идут';const last=md.certT&&md.certT[c+':'+k];if(last!=null&&mi(s)-last<TR_RETEST)return `повторно — через ${TR_RETEST-(mi(s)-last)} мес.`;
-  if(k==='mil'&&isWar(s.y,s.m,c))return 'в войну армия берёт без испытаний';if(s.cash<trFee(s))return 'не хватает денег';return '';}
+  if(k==='mil'&&typeof armyGone==='function'&&armyGone(c,s.y,s.m))return 'своей армии у страны сейчас нет';  if(k==='mil'&&isWar(s.y,s.m,c))return 'в войну армия берёт без испытаний';if(s.cash<trFee(s))return 'не хватает денег';return '';}
 function trialTest(s,mdId){const md=s.models.find(m=>m.id===mdId);if(!md||trTestWhy(s,md))return false;const k=trTestKind(md,s),c=trTestC(md,s,k),fee=trFee(s);s.cash-=fee;s.trials=s.trials||{};(s.trials.q=s.trials.q||[]).push({md:md.id,k,c,at:mi(s)+(k==='neb'?2:3)});
   (md.certT=md.certT||{})[c+':'+k]=mi(s);addLog(`«${md.name}» отправлена на ${k==='neb'?'станцию испытаний тракторов (Небраска)':'полигон военного ведомства'}: итог через ${k==='neb'?2:3} мес. Взнос ${money(fee)}.`);return true;}
 // заказ за хороший итог испытаний: не меньше образца года — заказ тем больше, чем выше итог (и чем больше фирма); модель должна быть в серии

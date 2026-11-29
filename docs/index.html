@@ -3960,7 +3960,7 @@ function hoursPerCar(md,s,pen){const conv=techLv(s,'line')===2,mo=isMoto(md),mk=
   // в Америке станков на рабочего больше: машина требует меньше часов
   return Math.max(60*complexity(md),4500*(s.country==='us'?0.66:1)*complexity(md)*Math.pow(techMul(s,'hrs'),0.72)*pk*labLearn(md)*labRate(modelVol(md))*(md.ramp>0?1.5:1)*(s.hrsK||1)*mk);}
 function hoursPerWorker(s){return (s.y<1915?250:s.y<1921?235:215)*WAGE_POL[s.wagePol||'market'].prod*bn('workerEff')*(s.strikeNow?0.5:1);}
-function capEff(s){return s.cap*techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap')*(convRebuild(s)?0.75:1)*techTroubleK(s);}
+function capEff(s){return s.cap*techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap')*(convRebuild(s)?0.75:1)*techTroubleK(s)*(typeof w2CapK==='function'?w2CapK(s):1);}
 // 0.33: завод один — мотоциклы делают в тех же цехах (места мотоцикл занимает в 7–10 раз меньше машины)
 function mcapEff(s){return capEff(s);}
 // загрузка завода в прошлом месяце: занятые места (машины и мотоциклы — по трудоёмкости, военная продукция) к мощности
@@ -4618,7 +4618,8 @@ function jobFits(u,md){const U=TRUCK_USE[u];if(!md||md.probe)return !U.own;retur
 function jobsOf(md){return TUSE.filter(u=>jobFits(u,md));}
 function jobOwnPool(u,c,s){const t=yf(s),ec=econ(s.y,s.m,c);
   if(u==='plough'||u==='heavy'){const tot=tabAt(FARM_MKT[c]||FARM_MKT.it,t)/12*SEASON[s.m]*(ec.war?1:ec.f),h=tabAt(FARM_HEAVY,t);return u==='heavy'?tot*h:tot*(1-h);}
-  const A=ARMY_BUY[u];return A?tabAt(A,t)*((typeof ARMY_NEED!=='undefined'&&ARMY_NEED[c])||1000)/1000/12*(ec.war?ARMY_WAR[u]:1):0;}
+  const A=ARMY_BUY[u];if(A&&typeof armyGone==='function'&&armyGone(c,s.y,s.m))return 0;   // 0.60, этап 7: своей армии нет — оккупация, разоружение
+  return A?tabAt(A,t)*((typeof ARMY_NEED!=='undefined'&&ARMY_NEED[c])||1000)/1000/12*(ec.war?ARMY_WAR[u]:1):0;}
 // оценка службы (m:'x'): скорость с грузом, надёжность, мощность, комфорт — в степенях работы
 // JOB_SC_K — насколько служба ценит качество против цены: машина вдвое лучше по всем статьям — как дешевле на четверть (без этого множителя
 // прокачанные детали давали в «службе» перевес без меры: замер — 88–99 % рынка пожарных и санитарных машин)
@@ -7108,6 +7109,7 @@ function checkEvents(){
     const rid=HIST_REEL[h.img];if(rid){reelUnlock(s,rid);pushEvent({...h,choices:(h.choices||[['Читать дальше','ok']]).concat([['▶ Кинохроника','reel:'+rid]])},true);}else pushEvent(h,true);});
   if(bn('convEarly',0)&&s.y===1912&&s.m===0&&!s.seen.conv){s.seen.conv=1;pushEvent({own:1,title:'Конвейер можно строить раньше всех',deck:`Инженеры «${s.company}» придумали движущуюся линию`,text:'Сборка на движущейся ленте ускорит выпуск в разы. Внедрение доступно на вкладке «Завод» — раньше конкурентов.'},true);}
   try{ruCheck(s);}catch(e){console.warn('ru',e);}
+  try{w2Check(s);}catch(e){console.warn('war60',e);}   // 0.60, этап 7
   try{airCheck(s);}catch(e){console.warn('air check',e);}
   checkShows(s);checkTenders(s);try{histReelCheck(s);}catch(e){console.warn('hist reel',e);}
   try{warTaxNews(s);}catch(e){console.warn('war tax news',e);}
@@ -7199,6 +7201,7 @@ function resolve(key){
   if(/^go:/.test(key)){try{tab=key.slice(3);if(typeof uiLine!=='undefined')uiLine='car';window.scrollTo(0,0);}catch(_){}}
   if(/^ma:/.test(key)&&maResolve(s,key))return;
   if(/^ru:/.test(key)&&ruResolve(s,key))return;
+  if(/^w2:/.test(key)&&w2Resolve(s,key))return;
   if(/^air:/.test(key)&&airResolve(s,key))return;
   if(key==='dxYes'||key==='dxNo')dxAnswer(s,key);
   if(key==='dxDrive'){s.pending.shift();save();render();dxToday(s,key);return;}if(key==='dxSim')dxToday(s,key);
@@ -7907,7 +7910,7 @@ function trTestKind(md,s){if(trMil(md))return 'mil';const k=trKind(md);if(TR_GRP
 function trTestC(md,s,k){return k==='neb'?'us':s.country;}
 function trTestWhy(s,md){const k=trTestKind(md,s);if(!k)return 'этой технике испытания не нужны';if(!(md.status==='prod'||md.status==='sale'||md.status==='dev'))return 'модель не в серии и не в КБ';const c=trTestC(md,s,k);
   if((s.trials&&s.trials.q||[]).some(q=>q.md===md.id&&q.k===k))return 'испытания уже идут';const last=md.certT&&md.certT[c+':'+k];if(last!=null&&mi(s)-last<TR_RETEST)return `повторно — через ${TR_RETEST-(mi(s)-last)} мес.`;
-  if(k==='mil'&&isWar(s.y,s.m,c))return 'в войну армия берёт без испытаний';if(s.cash<trFee(s))return 'не хватает денег';return '';}
+  if(k==='mil'&&typeof armyGone==='function'&&armyGone(c,s.y,s.m))return 'своей армии у страны сейчас нет';  if(k==='mil'&&isWar(s.y,s.m,c))return 'в войну армия берёт без испытаний';if(s.cash<trFee(s))return 'не хватает денег';return '';}
 function trialTest(s,mdId){const md=s.models.find(m=>m.id===mdId);if(!md||trTestWhy(s,md))return false;const k=trTestKind(md,s),c=trTestC(md,s,k),fee=trFee(s);s.cash-=fee;s.trials=s.trials||{};(s.trials.q=s.trials.q||[]).push({md:md.id,k,c,at:mi(s)+(k==='neb'?2:3)});
   (md.certT=md.certT||{})[c+':'+k]=mi(s);addLog(`«${md.name}» отправлена на ${k==='neb'?'станцию испытаний тракторов (Небраска)':'полигон военного ведомства'}: итог через ${k==='neb'?2:3} мес. Взнос ${money(fee)}.`);return true;}
 // заказ за хороший итог испытаний: не меньше образца года — заказ тем больше, чем выше итог (и чем больше фирма); модель должна быть в серии
@@ -8073,6 +8076,171 @@ function evGist(ev){const txt=ev.mean||ev.deck||'';return txt?{txt,tone:evTone(e
 const EV_TABS={'Завод':'plant','Модели':'models','Рынок':'market','Гонки':'race','Империя':'log'};
 function evGoTab(text){const m=/на вкладк[еу] «(Завод|Модели|Рынок|Гонки|Империя)»/.exec(text||'');return m?{id:EV_TABS[m[1]],n:m[1]}:null;}
 
+/* ================= 0.60, этап 7, часть 1: ВОЕННАЯ ЭКОНОМИКА 1937–1953 =================
+   ТЗ 1960, решение 10 и тема 7: завод на военных заказах по истории страны; разрушения и восстановление — события с выбором;
+   символики режимов нет. Здесь — то, что война делает с заводом игрока:
+     • заказы армии по датам страны: сколько цехов отдать (всё, половину, ничего — где отказ возможен); долю можно поменять
+       на вкладке «Завод» → «Мощности»;
+     • как платят: по издержкам — материалы, работа и содержание цехов, сверху вознаграждение (США: закон 1940 года — не больше 7%;
+       у остальных своих ставок не нашли — те же 7%, оценка);
+     • запрет гражданских легковых: США с февраля 1942-го, Британия с лета 1942-го, Япония с 1939-го;
+     • налёты на город завода по истории, с выбором рассредоточить цеха заранее и восстанавливать сразу или после войны;
+     • конец войны: заказы расторгнуты, цеха перестраивают на мирный выпуск (три месяца — 60% мощности, оценка);
+     • после войны: потолки выпуска в Германии (1946–1949) и квоты штаба союзников в Японии (1945–1949),
+       денежная реформа в Германии (июнь 1948-го; перед ней можно закупить сталь и детали впрок), заказы армии США японским заводам в Корейскую войну.
+   Налоги на сверхприбыль Второй мировой и Корейской войны — в 13b-economy.js (WAR_TAX2).
+   Армии нет — армия и не покупает технику: Франция 1940–1944, протекторат 1939–1945, Германия 1945–1955, Япония 1945–1950 (ARMY_GONE).
+   Оккупация, «остаться или уехать», национализация, демонтаж и принудительный труд — часть 2 этапа; СССР — этап 8.
+   Источники и оценки — claude/issledovanie-voina-0.60.md. */
+const W2=(()=>{const P=(a,b,max,free,ev,endT)=>({a,b,max,free,ev,endT});
+  return {
+  us:{who:'Военное министерство США',fee:0.07,feeT:'по закону 1940 года вознаграждение — не больше 7% сверх издержек',
+    per:[P([1940,11],[1941,10],0.5,1,{title:'«Арсенал демократии»',deck:'29 декабря 1940 года: президент зовёт заводы работать на оборону',
+        text:'Рузвельт по радио: Америка должна стать «великим арсеналом демократии». Ещё весной 1940 года Уильям Кнудсен, президент General Motors, ушёл в правительство руководить оборонным производством; Chrysler строит под Детройтом танковый арсенал. Гражданский рынок пока живёт — покупатели берут машины охотнее, чем когда-либо с 1929 года.'}),
+      P([1941,11],[1945,7],1,1,{title:'Пёрл-Харбор',deck:'7 декабря 1941 года: Америка в войне',
+        text:'Японская авиация разбомбила флот в Пёрл-Харборе, на другой день Конгресс объявил войну. Детройту предстоит делать танки, бомбардировщики, моторы и джипы. Скоро гражданские машины запретят совсем.'},
+        'Япония капитулировала 2 сентября 1945 года. Армия расторгает контракты: по закону 1944 года о расчётах начатую работу оплачивают. Цеха перестраивают на мирный выпуск — три месяца завод работает не в полную силу. Покупатели четыре года ждали новых машин.'),
+      P([1950,6],[1953,6],0.25,1,{title:'Война в Корее',deck:'25 июня 1950 года: северокорейская армия перешла 38-ю параллель',
+        text:'Америка снова вооружается. Закон об оборонном производстве (сентябрь 1950 года) даёт армии право первой брать сталь и станки; заводам Детройта предлагают заказы на танки, грузовики и моторы. Гражданский рынок работает, но металл — по разнарядке.'},
+        'Перемирие в Корее подписано 27 июля 1953 года. Оборонные заказы сворачивают.')],
+    ban:[[1942,1],[1945,5]],banT:'С февраля 1942 года Управление военного производства запретило выпуск легковых машин для частных покупателей: последний довоенный Ford сошёл с конвейера 10 февраля. Машины, что остались у дилеров, продают только по разрешениям — врачам, пожарным, ведомствам.',
+    banEndT:'С июля 1945 года Управление военного производства снова разрешает легковые — сначала по квотам. Первый послевоенный Ford вышел 3 июля.'},
+  uk:{who:'Министерство снабжения',fee:0.07,feeT:'сверху — небольшая прибыль, около 7%',
+    per:[P([1939,8],[1945,7],1,1,{title:'Война',deck:'3 сентября 1939 года Британия объявила войну Германии',
+        text:'Германия напала на Польшу, Британия и Франция вступились за неё. Министерство снабжения, созданное летом 1939 года, раздаёт заводам заказы: грузовики, бронемашины, моторы для самолётов, снаряды. Бензин — по талонам, частных покупателей почти не осталось.'},
+        'Война кончилась. Министерство снабжения сворачивает заказы, цеха перестраивают на мирный выпуск. Правительство требует: экспорт прежде всего — сталь получат те, кто продаёт машины за границу.')],
+    ban:[[1942,7],[1945,5]],banT:'В июле 1942 года министерство военного транспорта объявило: выпуск легковых машин прекращается. Сталь нужна для войны, а немногие новые машины распределяют тем, кому они нужнее всего.',
+    banEndT:'После победы в Европе заводам снова разрешили делать легковые — сталь по разнарядке, и прежде всего на экспорт.',
+    warn:{y:1940,m:8,title:'Блиц',deck:'7 сентября 1940 года: немецкая авиация бомбит Лондон',text:'Люфтваффе перешли от аэродромов к городам. Следующими могут стать заводские города — Ковентри, Бирмингем. Цеха можно заранее рассредоточить по округе: по гаражам, сараям, мастерским.'},
+    raids:[{y:1940,m:10,k:0.4,title:'Налёт на Ковентри',deck:'14 ноября 1940 года',text:'Ночью пятьсот немецких бомбардировщиков одиннадцать часов бомбили Ковентри. Сгорел средневековый собор, погибли 568 человек; разрушены завод Triumph, цеха Daimler и десятки мастерских поменьше.'},
+      {y:1941,m:3,k:0.15,title:'Снова Ковентри',deck:'8 апреля 1941 года',text:'Новый большой налёт на Ковентри: город, едва начавший разбирать завалы, снова горит.'}]},
+  fr:{who:'Министерство вооружений',fee:0.07,feeT:'сверху — небольшая прибыль, около 7%',
+    per:[P([1939,8],[1940,5],1,1,{title:'Война',deck:'3 сентября 1939 года Франция объявила войну Германии',
+        text:'Германия напала на Польшу, Франция и Британия вступились за неё. Министерство вооружений (его создали в сентябре 1939 года, министр — инженер Рауль Дотри) раздаёт заводам заказы: танки, грузовики, моторы, снаряды. Рабочих призвали в армию — опытных мастеров возвращают на заводы.'},
+        'Франция подписала перемирие 22 июня 1940 года. Север и запад страны с Парижем заняты немецкой армией, заказы французской армии отменены.')],
+    raids:[{y:1942,m:2,k:0.3,title:'Налёт на Бийанкур',deck:'3 марта 1942 года',text:'Двести тридцать пять британских бомбардировщиков ударили по заводу Renault в Булонь-Бийанкуре — он работал на немецкую армию. Погибли около четырёхсот человек, больше всего — жители соседних кварталов.'}]},
+  de:{who:'Управление вооружений сухопутных войск',fee:0.07,feeT:'сверху — небольшая прибыль, около 7%',
+    per:[P([1939,8],[1945,4],1,0,{title:'Война',deck:'1 сентября 1939 года Германия напала на Польшу',
+        text:'Войну начал режим — а на войну работает каждый завод. Управление вооружений раздаёт заказы: грузовики, вездеходы, моторы, детали самолётов. Отказаться нельзя — можно лишь решить, сколько цехов отдать армии сразу. Бензин по карточкам, частные машины забирают в армию.'},
+        'Германия капитулировала 8 мая 1945 года. Военные заказы кончились вместе с армией. Штутгарт — в американской зоне оккупации; что делать заводу, решают союзники: сначала — ремонт машин оккупационных войск и грузовики для подвоза продовольствия.')],
+    warn:{y:1943,m:7,title:'Гамбург в огне',deck:'Конец июля 1943 года: британские и американские бомбардировщики сожгли Гамбург',text:'После Гамбурга ясно: бомбить будут каждый промышленный город. Министерство вооружений велит рассредоточить производство — по деревням, тоннелям и лесам.'},
+    raids:[{y:1944,m:8,k:0.7,title:'Налёты на Штутгарт',deck:'Сентябрь 1944 года',text:'Ночные налёты сентября 1944 года выжгли центр Штутгарта. Кузовной завод Daimler-Benz в Зиндельфингене разрушен на 80 процентов, тяжело пострадал и Унтертюркхайм.'}]},
+  it:{who:'Военное министерство',fee:0.07,feeT:'сверху — небольшая прибыль, около 7%',
+    per:[P([1940,5],[1945,3],1,0,{title:'Италия вступает в войну',deck:'10 июня 1940 года',
+        text:'Муссолини объявил войну Франции и Британии. Заводы Турина получают военные заказы: грузовики, моторы, самолёты. Отказаться нельзя — можно лишь решить, сколько цехов отдать армии.'},
+        'Северная Италия освобождена: 25 апреля 1945 года восстали Милан и Турин. Военные заказы кончились.')],
+    warn:{y:1940,m:5,title:'Бомбардировщики над Альпами',deck:'В ночь на 12 июня 1940 года британская авиация бомбила Турин',text:'Через два дня после объявления войны британские бомбардировщики долетели через Альпы до Турина и целили в заводы Fiat. Цеха можно заранее рассредоточить по пригородам.'},
+    raids:[{y:1942,m:10,k:0.2,title:'Налёты на Турин',deck:'Ноябрь 1942 года',text:'Британская авиация бомбит Турин ночь за ночью — 18, 20 и 28 ноября. Горят цеха Fiat, жители уходят из города в деревни.'}]},
+  jp:{who:'Императорская армия',fee:0.07,feeT:'армия платит пятую часть цены вперёд, остальное — при сдаче; сверху — около 7%',
+    // 1937–1941: грузовики армия покупает на рынке (в спросе на грузовики это уже есть — 105-market.js), заводу остаются моторы и запчасти
+    per:[P([1937,6],[1941,10],0.25,0,{title:'Война в Китае',deck:'7 июля 1937 года: перестрелка у моста Марко Поло',
+        text:'Стычка под Пекином переросла в большую войну. Грузовики армия покупает у заводов сама — спрос на них вырос вдвое. Кроме того, ей нужны моторы и запчасти: четверть цехов придётся отдать под её заказы.'}),
+      P([1941,11],[1945,7],1,0,{title:'Война на Тихом океане',deck:'8 декабря 1941 года: удар по Пёрл-Харбору',
+        text:'Япония напала на Америку и Британию. Теперь армия и флот забирают всё: сталь, станки, рабочих. Отказать армии нельзя — можно решить, сколько цехов отдать ей сразу.'},
+        'Япония капитулировала 2 сентября 1945 года. Штаб союзников запретил всё военное производство.')],
+    ban:[[1939,0],[1947,4]],banT:'С 1939 года легковых машин для частных покупателей в Японии больше не делают: ещё в августе 1938 года министерство торговли и промышленности велело отдать сталь и моторы грузовикам для армии.',
+    banEndT:'Штаб союзников разрешил легковые — 300 малолитражек в год на всю страну.',
+    warn:{y:1944,m:10,title:'B-29 над Токио',deck:'Ноябрь 1944 года',text:'С аэродромов на Марианских островах американские B-29 долетают до японских городов. Станки можно заранее развезти по деревням и мастерским.'},
+    raids:[{y:1945,m:7,k:0.25,title:'Налёт на автозаводы',deck:'14 августа 1945 года — за день до капитуляции',text:'В последние дни войны бомбы упали и на автозаводы: завод Тоёты в Коромо потерял примерно четверть цехов.'}]},
+  se:{who:'Армейское управление Швеции',fee:0.07,feeT:'сверху — небольшая прибыль, около 7%',
+    per:[P([1939,8],[1945,4],1,1,{title:'Готовность',deck:'Сентябрь 1939 года: Швеция нейтральна и вооружается',
+        text:'Швеция объявила нейтралитет и призвала резервистов. Армейское управление заказывает грузовики, вездеходы, бронемашины; Scania-Vabis скоро отдаст армии весь выпуск. Бензина мало — машины ездят на газогенераторах, их тоже заказывает армия.'},
+        'Война в Европе кончилась. Армия сворачивает заказы; бензин скоро вернётся, а с ним — и покупатели.')]},
+  cz:{raids:[{y:1945,m:4,k:0.15,title:'Налёт на Млада-Болеслав',deck:'9 мая 1945 года — первый день мира',text:'Война в Европе уже кончилась, но советские бомбардировщики били по немецким колоннам, уходившим к американцам, — и по городу. Погибли не меньше 148 жителей; две бомбы по 250 килограммов попали в автозавод.'}]}};})();
+const w2T=s=>s.y*12+s.m,ymT=a=>a[0]*12+a[1];
+function w2Of(s){if(!s||s.over||s.mode==='racer'||s.soviet||s.y<1930)return null;return W2[s.country]||null;}
+function w2PerAt(W,t){return W&&(W.per||[]).find(p=>t>=ymT(p.a)&&t<=ymT(p.b))||null;}
+// доля цехов на военных заказах: null — правило Первой мировой (13-turn.js: 40% по контракту); 0 — заказов нет
+function w2Share(s){if(!s||s.y<1930||!W2[s.country])return null;const W=w2Of(s);if(!W)return 0;const p=w2PerAt(W,w2T(s));return p?Math.min(p.max,s.w2sh||0):0;}
+// мощность: перестройка на мирный выпуск — 60% три месяца; рассредоточенные цеха — минус 10%, пока идёт война (оценки)
+function w2CapK(s){if(!s||s.y<1930)return 1;let k=1;if((s.w2tool||0)>mi(s))k*=0.6;if(s.w2disp&&w2PerAt(w2Of(s),w2T(s)))k*=0.9;return k;}
+function w2Ban(s,W,t){W=W||w2Of(s);t=t??w2T(s);return !!(W&&W.ban&&t>=ymT(W.ban[0])&&t<=ymT(W.ban[1]));}
+// своей армии нет — армия не покупает технику: Франция после перемирия 22 июня 1940 года и до освобождения Парижа (август 1944-го);
+// протекторат Богемии и Моравии (с 15 марта 1939 года до мая 1945-го); Германия — от капитуляции до бундесвера (12 ноября 1955 года);
+// Япония — от капитуляции до Резервного полицейского корпуса (10 августа 1950 года). Заказы оккупантов — часть 2 этапа
+const ARMY_GONE={fr:[[1940,6],[1944,7]],cz:[[1939,2],[1945,4]],de:[[1945,5],[1955,10]],jp:[[1945,8],[1950,6]]};
+function armyGone(c,y,m){const A=ARMY_GONE[c];if(!A)return false;const t=y*12+m;return t>=ymT(A[0])&&t<=ymT(A[1]);}
+/* ---------- потолки после войны ---------- */
+// Германия: план уровня промышленности (март 1946 года) — 40 тысяч легковых на страну против 245 тысяч до войны; план для двух зон
+// (август 1947-го) — 160 тысяч; Вашингтонское соглашение о запрещённых и ограниченных отраслях (апрель 1949-го) — потолка нет.
+// Довоенный выпуск завода — средний за 1936–1938 годы (если его нет — нынешняя мощность).
+// Япония: в сентябре 1945 года выпуск остановлен; с 25 сентября — грузовики, 1500 в месяц на страну; с июня 1947-го — легковые,
+// 300 малолитражек в год; 25 октября 1949 года ограничения сняты. Заводу игрока — треть квоты (Тоёта, Ниссан, Исудзу; оценка).
+const W2_LOI=[[[1946,2],[1947,6],40/245],[[1947,7],[1949,2],160/245]];
+function w2Lim(s,t){t=t??w2T(s);
+  if(s.country==='de'){const L=W2_LOI.find(x=>t>=ymT(x[0])&&t<=ymT(x[1]));if(!L)return null;const P=s.w2pre,base=P&&P[1]>0?P[0]/P[1]:capEff(s);return {car:Math.max(1,Math.round(base*L[2])),why:'потолок союзников'};}
+  if(s.country==='jp'){if(t===ymT([1945,8]))return {stop:1,why:'штаб союзников остановил выпуск'};if(t>=ymT([1945,9])&&t<=ymT([1949,8]))return {truck:500,car:t>=ymT([1947,5])?10:0,why:'квота штаба союзников'};}
+  return null;}
+// план выпуска месяца: запрет легковых и потолки (want — по моделям act)
+function w2Want(s,act,want){const W=w2Of(s);if(!W&&!(s&&s.y>=1945&&(s.country==='de'||s.country==='jp')))return;const t=w2T(s),pass=md=>!isTruck(md)&&!isMoto(md);
+  if(W&&w2Ban(s,W,t))act.forEach((md,i)=>{if(pass(md))want[i]=0;});
+  const L=w2Lim(s,t);if(!L)return;
+  if(L.stop){act.forEach((md,i)=>{if(!isMoto(md))want[i]=0;});return;}
+  const cut=(f,n)=>{const tot=act.reduce((a,md,i)=>a+(f(md)?want[i]:0),0);if(tot>n){const k=n/tot;act.forEach((md,i)=>{if(f(md))want[i]=Math.floor(want[i]*k);});}};
+  if(L.car!=null)cut(pass,L.car);if(L.truck!=null)cut(isTruck,L.truck);}
+// довоенный выпуск для германского потолка
+function w2Record(s,r){if(s.country==='de'&&s.y>=1936&&s.y<=1938){const P=s.w2pre=s.w2pre||[0,0];P[0]+=(s.models||[]).reduce((a,m)=>a+((m.status==='prod'||m.status==='sale')&&!isTruck(m)&&!isMoto(m)?m.lastMade||0:0),0);P[1]++;}}
+/* ---------- оплата: по издержкам ---------- */
+// материалы военной продукции, доля работы (по часам) и содержания цехов (по местам на линии), сверху — вознаграждение
+function w2Pay(s,r){const W=W2[s.country];if(!W||!(r.milCap>0)||!(r.milMat>0))return;
+  const lab=r.wage*Math.min(1,(r.milH||0)/Math.max(1,r.hrsUsed||0)),ovh=r.ovh*Math.min(1,r.milCap/Math.max(1,r.capUsed||0)),fee=W.fee||0.07;
+  r.mil=Math.round((r.milMat+lab+ovh)*(1+fee));r.milFee=Math.round((r.milMat+lab+ovh)*fee);}
+/* ---------- события месяца ---------- */
+const w2Pct=v=>Math.round(v*100)+'%';
+function w2Choices(p){const L=p.max>=1?[['Всё на войну','w2:sh:1'],['Половину цехов','w2:sh:0.5']]:p.max>=0.5?[['Половину цехов на оборону','w2:sh:0.5'],['Четверть','w2:sh:0.25']]:[[p.free?'Четверть цехов на оборону':'Отдать армии четверть цехов','w2:sh:0.25']];
+  if(p.free)L.push([p.max>=1?'Остаться в мирном выпуске':'Не брать заказов','w2:sh:0']);return L;}
+function w2Ev(s,o,ch){pushEvent(Object.assign({kicker:'Военное время',own:1,noArt:1},o,{choices:ch||o.choices||[['Читать дальше','ok']]}),true);}
+function w2Offer(s,W,p){const pay=`Заказчик — ${W.who}. Платят по издержкам: материалы, работа и содержание цехов; ${W.feeT}.`;
+  const cap=p.max>=1?'Можно отдать армии весь завод или часть цехов.':`Армия возьмёт не больше ${w2Pct(p.max)} цехов: гражданский рынок работает.`;
+  w2Ev(s,{title:p.ev.title,deck:p.ev.deck,text:`${p.ev.text}\n${pay} ${cap}${p.free?'':' Отказаться нельзя.'} Сколько цехов «${s.company}» отдать на военные заказы? Долю потом можно поменять: «Завод» → «Мощности».`},w2Choices(p));}
+function w2End(s,p){const had=s.w2sh||0;s.w2sh=0;s.military=false;s.w2disp=0;if(had>=0.5)s.w2tool=mi(s)+3;
+  w2Ev(s,{title:'Конец военных заказов',deck:'Цеха возвращаются к мирному выпуску',text:(p.endT||'Война кончилась, военные заказы сворачивают.')+(had>=0.5?`\nНа перестройку цехов «${s.company}» уйдёт три месяца: всё это время завод даёт около 60% мощности.`:'')});}
+function w2Check(s){if(!s||s.y<1930)return;const W=w2Of(s),t=w2T(s);s.w2seen=s.w2seen||{};const S=s.w2seen;
+  if(W){(W.per||[]).forEach((p,i)=>{const a=ymT(p.a),b=ymT(p.b);
+      if(t>b&&!S['p'+i]){S['p'+i]=1;S['e'+i]=1;return;}   // поздний старт: прошедшая война — без газеты
+      if(t>=a&&t<=b&&!S['p'+i]){S['p'+i]=1;w2Offer(s,W,p);}
+      if(t>b&&!S['e'+i]){S['e'+i]=1;if(!(W.per||[]).some(q=>ymT(q.a)===b+1))w2End(s,p);}});
+    if(W.ban){const a=ymT(W.ban[0]),b=ymT(W.ban[1]);
+      if(t>=a&&t<=b&&!S.ban){S.ban=1;const p=w2PerAt(W,t),more=p&&p.max>=1&&(s.w2sh||0)<1;
+        w2Ev(s,{title:'Гражданские машины запрещены',deck:'Легковых для частных покупателей больше не делают',text:W.banT+`\nЛегковые «${s.company}» стоят: цеха делают только грузовики и военную технику, если они у вас есть.${more?' Освободившиеся цеха можно отдать армии.':''}`},more?[['Отдать армии все цеха','w2:sh:1'],['Оставить как есть','ok']]:null);}
+      if(t===b+1&&S.ban&&!S.banEnd){S.banEnd=1;w2Ev(s,{title:'Легковые снова разрешены',deck:'Гражданский выпуск возвращается',text:W.banEndT||'Запрет на легковые снят.'});}}
+    if(W.warn&&t===ymT([W.warn.y,W.warn.m])&&!S.warn&&s.cap>0){S.warn=1;const c=Math.round((s.plantVal||0)*0.03/100)*100;
+      w2Ev(s,{title:W.warn.title,deck:W.warn.deck,sad:1,text:`${W.warn.text}\nРассредоточить цеха «${s.company}» стоит ${money(c)}; пока идёт война, разбросанный по округе завод даёт на 10% меньше, зато налёт разрушит вдвое меньше.`},[['Рассредоточить цеха','w2:disp'],['Оставить завод на месте','ok']]);}
+    (W.raids||[]).forEach((R,i)=>{if(t===ymT([R.y,R.m])&&!S['r'+i]){S['r'+i]=1;w2Raid(s,R);}});}
+  (W2_EV[s.country]||[]).forEach(E=>{if(t===ymT([E.y,E.m])&&!S[E.id]&&!s.over&&s.mode!=='racer'){S[E.id]=1;E.run(s);}});}
+// налёт: потеряны цеха (и часть склада); восстановить сразу — половина цены нового цеха, полгода
+function w2Raid(s,R){if(!(s.cap>0))return;const k=R.k*(s.w2disp?0.5:1),lost=Math.max(1,Math.round(s.cap*k));s.cap=Math.max(1,s.cap-lost);s.plantVal=Math.round((s.plantVal||0)*(1-k));
+  let st=0;(s.models||[]).forEach(m=>{const n=Math.floor((m.stock||0)*k*0.5);if(n>0){m.stock-=n;st+=n;}});s.w2lost=lost;const c=Math.round(lost*capUnitCost(s)*0.5/100)*100;
+  w2Ev(s,{title:R.title,deck:R.deck,sad:1,text:`${R.text}\nБомбы попали и в цеха «${s.company}»: потеряно ${fmtN(lost)} мест на линии${st?`, на складе сгорели ${fmtN(st)} машин`:''}${s.w2disp?' — рассредоточенный завод отделался вдвое меньшим уроном':''}. Восстанавливать сразу — ${money(c)} и полгода работы; можно и подождать конца войны.`},[['Восстанавливать сразу','w2:fix'],['Подождать','ok']]);}
+/* ---------- после войны: Германия и Япония ---------- */
+function w2Order(s,n,mo,who,id){const md=(s.models||[]).filter(m=>m.status==='prod'&&isTruck(m)&&!(typeof trMil==='function'&&trMil(m))).sort((a,b)=>(b.vol||0)-(a.vol||0))[0];
+  if(!md)return null;s.orders=s.orders||[];s.orders.push({id:'w2-'+id,md:md.id,n,left:n,price:md.price,due:mi(s)+mo,who,start:mi(s)});return md;}
+const W2_EV={
+  de:[{id:'loi',y:1946,m:2,run:s=>w2Ev(s,{title:'План уровня промышленности',deck:'Март 1946 года: союзники решают, сколько Германии можно производить',text:`Союзный контрольный совет утвердил план: на всю Германию — не больше 40 тысяч легковых машин в год (до войны делали около 245 тысяч). Выпуск легковых «${s.company}» ограничен шестой частью довоенного; грузовики нужны стране — их не ограничивают.`})},
+    {id:'loi2',y:1947,m:7,run:s=>w2Ev(s,{title:'Новый план для двух зон',deck:'Август 1947 года: американская и британская зоны пересматривают потолки',text:`Потолок поднят до 160 тысяч легковых в год. «${s.company}» может делать до двух третей довоенного выпуска — если найдёт сталь и уголь.`})},
+    {id:'loi3',y:1949,m:3,run:s=>w2Ev(s,{title:'Потолок снят',deck:'Апрель 1949 года: Вашингтонское соглашение о запрещённых и ограниченных отраслях',text:'Новое соглашение союзников сняло или сильно ослабило прежние запреты. Потолка на выпуск легковых больше нет.'})},
+    {id:'bdl',y:1948,m:2,run:s=>{const c=Math.max(0,s.cash);w2Ev(s,{title:'Банк немецких земель',deck:'1 марта 1948 года: в западных зонах — новый центральный банк',text:`Все понимают: скоро новые деньги, а рейхсмарки обесценятся. Вещи реформа не тронет — поэтому фабрики и лавки придерживают товар. Деньги в кассе «${s.company}» (${money(c)}) можно успеть обратить в сталь и детали: запас пойдёт в дело постепенно, не больше половины материалов месяца.`},c>10000?[['Закупить сталь и детали впрок','w2:dm'],['Держать деньги','ok']]:null);}},
+    {id:'dm',y:1948,m:5,run:s=>{const c0=s.cash,l0=s.loan||0,add=Math.round((s.workers||0)*18);if(s.cash>0)s.cash=Math.round(s.cash*0.065);s.cash+=add;s.loan=Math.round(l0*0.1);if(s.ar)s.ar=s.ar.map(v=>v*0.1);
+      w2Ev(s,{title:'Денежная реформа',deck:'20 июня 1948 года: вместо рейхсмарки — немецкая марка',text:`Деньги на счетах обменяли из расчёта 100 рейхсмарок за 6,5 марки, долги — 10 к 1. Предприятиям дали по 60 марок на каждого работника. Станки, здания и машины на складе остались как были — и витрины за одну ночь наполнились товаром.\nКасса «${s.company}»: было ${money(c0)}, стало ${money(s.cash)} (с деньгами на работников — ${money(add)}). Долг банку: было ${money(l0)}, стало ${money(s.loan)}.`});}}],
+  jp:[{id:'ghq',y:1945,m:8,run:s=>w2Ev(s,{title:'Штаб союзников',deck:'Сентябрь 1945 года: выпуск машин остановлен',text:'Оккупационный штаб союзников запретил военное производство и остановил автозаводы. С 25 сентября разрешены грузовики — не больше 1500 в месяц на всю страну; легковые под запретом. Заводу «'+s.company+'» достаётся около трети квоты.'})},
+    {id:'ghq3',y:1949,m:9,run:s=>w2Ev(s,{title:'Ограничения сняты',deck:'25 октября 1949 года',text:'Штаб союзников снял последние ограничения на выпуск машин: сколько делать, решает завод и покупатель.'})},
+    {id:'kr1',y:1950,m:6,run:s=>{const md=w2Order(s,1000,3,'Армия США','kr1');w2Ev(s,{title:'Заказ армии США',deck:'10 июля 1950 года: тысяча грузовиков для Кореи',text:'Идёт война в Корее, и ближайшая к фронту страна, способная быстро делать грузовики, — Япония. Армия США просит тысячу грузовиков: 200 в августе и по 400 в сентябре и октябре. Тоёте этот заказ в 1950 году спас дело.'+(md?`\nЗаказ получил «${s.company}»: ${fmtN(1000)} машин «${md.name}» за три месяца.`:'\nГрузовиков у «'+s.company+'» нет — заказ ушёл другим заводам.')});}},
+    {id:'kr2',y:1950,m:7,run:s=>{const md=w2Order(s,2329,6,'Армия США','kr2');if(md)w2Ev(s,{title:'Ещё 2329 грузовиков',deck:'29 августа 1950 года',text:`Армия США довольна первыми машинами и заказывает ещё ${fmtN(2329)} «${md.name}» — за полгода.`});}},
+    {id:'kr3',y:1951,m:2,run:s=>{const md=w2Order(s,1350,6,'Армия США','kr3');if(md)w2Ev(s,{title:'Третий заказ',deck:'1 марта 1951 года',text:`Ещё ${fmtN(1350)} грузовиков «${md.name}» для армии США. Всего за войну Тоёта сдала по таким заказам ${fmtN(4679)} машин.`});}}]};
+function w2Resolve(s,key){
+  if(/^w2:sh:/.test(key)){const v=clamp(+key.slice(6)||0,0,1);s.w2sh=v;s.military=v>0;s.pending.shift();addLog(v>0?`Военные заказы: ${w2Pct(v)} цехов «${s.company}» работают на армию.`:`«${s.company}» не берёт военных заказов.`);save();render();return true;}
+  if(key==='w2:disp'){const c=Math.round((s.plantVal||0)*0.03/100)*100;s.cash-=c;s.w2disp=1;s.pending.shift();addLog(`Цеха «${s.company}» рассредоточены по округе (${money(c)}).`);save();render();return true;}
+  if(key==='w2:fix'){const n=s.w2lost||0,c=Math.round(n*capUnitCost(s)*0.5/100)*100;if(n>0){s.cash-=c;s.plantVal+=c;(s.capBuild=s.capBuild||[]).push({units:n,left:6,t:6});addLog(`Восстановление цехов после налёта: +${fmtN(n)} мест через полгода, ${money(c)}.`);}s.w2lost=0;s.pending.shift();save();render();return true;}
+  if(key==='w2:dm'){const v=Math.round(Math.max(0,s.cash)*0.8/100)*100;s.cash-=v;s.w2mat=(s.w2mat||0)+v;s.pending.shift();if(v>0)addLog(`«${s.company}» закупила сталь и детали впрок на ${money(v)}.`);save();render();return true;}
+  return false;}
+// запас стали и деталей, купленный до денежной реформы: каждый месяц покрывает до половины материалов
+function w2MatUse(s,r){if(!(s.w2mat>0)||!(r.mat>0))return;const u=Math.min(s.w2mat,r.mat*0.5);r.mat-=u;s.w2mat-=u;r.w2mat=u;}
+/* ---------- «Завод» → «Мощности»: доля военных заказов ---------- */
+function w2CapHTML(s){const W=w2Of(s);const p=W&&w2PerAt(W,w2T(s));if(!p)return '';const v=Math.min(p.max,s.w2sh||0),O=[[1,'Всё'],[0.5,'Половина'],[0.25,'Четверть'],[0,'Нет']].filter(([x])=>x<=p.max&&(p.free||x>0));
+  const L=s.last||{};return `<div class="label" style="margin-top:12px">Военные заказы · ${esc(W.who)}</div><div class="chips">${O.map(([x,n])=>`<button class="chip ${Math.abs(v-x)<0.01?'on':''}" data-act="w2sh" data-v="${x}">${n}<small>${w2Pct(x)} цехов</small></button>`).join('')}</div>
+    <p class="small muted" style="margin-top:4px">Платят по издержкам: материалы, работа и содержание цехов; ${esc(W.feeT)}.${L.mil?` В прошлом месяце — ${money(L.mil)}, из них вознаграждение ${money(L.milFee||0)}.`:''}${w2Ban(s,W)?' <b class="warn">Легковые для частных покупателей запрещены.</b>':''}${s.w2disp?' Цеха рассредоточены: мощность −10%.':''}</p>`;}
+const W2_ACT={w2sh:d=>{const p=w2PerAt(w2Of(G),w2T(G));if(!p)return;const v=Math.min(p.max,Math.max(p.free?0:0.25,+d.v||0));G.w2sh=v;G.military=v>0;addLog(v>0?`Военные заказы: ${w2Pct(v)} цехов.`:'Военные заказы сняты.');rerender();}};
+
 /* ================= RACE CALENDAR, DRIVERS ================= */
 function driverFee(d,s){return Math.round(600*cpi(s)*(1+T(s)*0.08)*(0.4+d.sk*d.sk*1.8)*bn('drvFee')/50)*50;}
 function driverSalary(d,s){return Math.round(45*cpi(s)*(1+T(s)*0.05)*(0.4+d.sk*1.4)*bn('drvFee')/5)*5;}
@@ -8125,11 +8293,13 @@ function step(){
   // прогноз продаж: спрос за вычетом тех, кого дилеры в прошлом месяце не успели обслужить
   act.forEach((md,i)=>{const t=tot[i]*(md.dlrK??1);md.fc=md.fc>0?md.fc*0.55+t*0.45:t;});
   // производство
-  const cap=capEff(s);let milCap=0;if(eHome.war&&s.military&&act.length)milCap=Math.floor(cap*0.4);
+  const cap=capEff(s);let milCap=0;const w2=typeof w2Share==='function'?w2Share(s):null;   // 0.60, этап 7: Вторая мировая — доля цехов по выбору игрока (11h-war60.js)
+  if(w2!=null){if(w2>0&&act.length)milCap=Math.floor(cap*w2);}else if(eHome.war&&s.military&&act.length)milCap=Math.floor(cap*0.4);
   const capCiv=Math.max(0,cap-milCap);
   // заказы ведомств и фирм: их машины делаются сверх плана
   const ordNeed={};(s.orders||[]).forEach(o=>{ordNeed[o.md]=(ordNeed[o.md]||0)+Math.ceil(o.left/Math.max(1,o.due-mi(s)));});
   const want=act.map(md=>md.status==='sale'?0:(md.plan==='auto'?Math.max(0,Math.round((md.fc*1.04+(md.backlog||0)-(md.stock-0.35*md.fc))*worldPlanK(s))):Math.max(0,Math.round(+md.plan||0)))+(ordNeed[md.id]||0));
+  if(typeof w2Want==='function')w2Want(s,act,want);   // 0.60, этап 7: запрет гражданских легковых, потолки Германии и квоты Японии после войны
   // «авто» не делает больше, чем поместится на складе
   {const stock0=act.reduce((a,m)=>a+m.stock*whW(m),0),exp=act.reduce((a,m,i)=>a+(want[i]-(m.fc||0)-(ordNeed[m.id]||0))*whW(m),0),over=stock0+exp-whCap(s);
     if(over>0){const autoW=act.reduce((a,m,i)=>a+(m.plan==='auto'?Math.max(0,want[i]-(ordNeed[m.id]||0))*whW(m):0),0);if(autoW>0){const kk=Math.max(0,1-over/autoW);r.whCut=kk<0.97;act.forEach((m,i)=>{if(m.plan==='auto'){const o=ordNeed[m.id]||0;want[i]=o+Math.round((want[i]-o)*kk);}});}}}
@@ -8137,15 +8307,17 @@ function step(){
   // 0.33: завод один — машины и мотоциклы делят одни цеха (мотоцикл занимает место по своей трудоёмкости, на потоке мотоциклов —
   // на пятую часть меньше); рабочие общие. В 0.32 был отдельный мотоцех со своей мощностью.
   const cxU=act.map((m,i)=>mo[i]&&motoLv(s)>=2?cx[i]*MSHOP2.cx:cx[i]),carHrs=act.filter((m,i)=>!mo[i]).map(m=>hrs[act.indexOf(m)]);
-  const needCap=want.reduce((a,w,i)=>a+w*cxU[i],0)+milCap;
-  const kCap=needCap>0?Math.min(1,cap/needCap):1,kCapM=kCap;
-  const needH=want.reduce((a,w,i)=>a+w*hrs[i]*kCap,0)+milCap*kCap*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);
+  // 0.60, этап 7: во Вторую мировую цеха армии отделены — гражданский план делит только оставшиеся (в Первую — общая очередь, как раньше)
+  const milRes=w2!=null&&milCap>0,needCiv=want.reduce((a,w,i)=>a+w*cxU[i],0),needCap=needCiv+milCap;
+  const kCap=milRes?(needCiv>0?Math.min(1,capCiv/needCiv):1):needCap>0?Math.min(1,cap/needCap):1,kCapM=kCap;
+  const needH=want.reduce((a,w,i)=>a+w*hrs[i]*kCap,0)+milCap*(milRes?1:kCap)*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);
   if(s.staffAuto){const target=Math.ceil(needH/hpw*1.02);let d=target-s.workers;if(d>0)d=Math.min(d,Math.max(20,Math.round(s.workers*0.5)));else if(d<0)d=Math.max(d,-Math.round(s.workers*0.3));
     if(d>0){r.hire=d*8*cpi(s);s.cash-=r.hire;}s.workers=Math.max(lineOn(s,'car')||lineOn(s,'moto')?3:0,s.workers+d);}
   const kLab=needH>0?Math.min(1,s.workers*hpw/needH):1,k=kCap*kLab,kM=k;r.bneck={cap:kCap,lab:kLab,wh:!!r.whCut,load:cap>0?needCap/cap:0,mcap:kCap,mload:cap>0?needCap/cap:0};
   r.capUsed=0;act.forEach((md,i)=>{md._cp={s0:md.stock,o0:md.ordSold||0,cx:cxU[i]};const x=want[i]*(mo[i]?kM:k),made=Math.floor(x+(Math.random()<x%1?1:0));md._cp.m=made;md.lastMade=made;md.made=(md.made||0)+made;md.vol=md.vol?md.vol*0.7+made*0.3:made;md.stock+=made;r.capUsed+=made*cxU[i];if(mo[i])r.mmade=(r.mmade||0)+made;else r.made+=made;r.mat+=made*matCost(md,s);if(md.ramp>0)md.ramp--;});
   // 0.24: из военного заказа машины — столько, сколько нужно армии; остальное — военная продукция (моторы, снаряды, каски): деньги те же, но это не проданные машины
-  if(milCap>0){const cars=act.filter((m,i)=>!mo[i]),mc=cars.length?cars.reduce((a,m)=>a+matCost(m,s),0)/cars.length:0,mu=Math.floor(milCap*k);if(mc>0){r.mat+=mu*mc;r.mil=mu*mc*1.35;r.milN=Math.min(mu,milNeed(s));r.milX=mu-r.milN;r.made+=mu;r.capUsed+=mu;r.milCap=mu;}}
+  if(milCap>0){const cars=act.filter((m,i)=>!mo[i]),mc=cars.length?cars.reduce((a,m)=>a+matCost(m,s),0)/cars.length:0,mu=Math.floor(milCap*(milRes?kLab:k));if(mc>0){r.mat+=mu*mc;r.mil=mu*mc*1.35;r.milMat=mu*mc;r.milH=mu*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);r.milN=Math.min(mu,milNeed(s));r.milX=mu-r.milN;r.made+=mu;r.capUsed+=mu;r.milCap=mu;}}
+  r.hrsUsed=act.reduce((a,md,i)=>a+(md._cp?md._cp.m||0:0)*hrs[i],0)+(r.milH||0);
   // поставки по заказам — в первую очередь
   s.orders=(s.orders||[]).filter(o=>{const md=act.find(m=>m.id===o.md);const need=Math.ceil(o.left/Math.max(1,o.due-mi(s)));
     if(md){const n=Math.min(o.left,md.stock,need*2);if(n>0){md.stock-=n;o.left-=n;r.ord+=n*o.price;if(isMoto(md))r.mordN=(r.mordN||0)+n;else r.ordN+=n;md.totalSold+=n;md.ordSold=(md.ordSold||0)+n;}}
@@ -8218,8 +8390,10 @@ function step(){
   {const AP=admParts(s,r);r.admK=AP.total;r.adm=r.admK*(r.rev+r.ord);r.admP={made:AP.made,fmL:AP.fmL,nmC:AP.nmC,nmM:AP.nmM,nm:AP.nm,k:AP.k,base:AP.base,out:AP.out,cty:AP.cty,mdl:AP.mdl,total:AP.total};}
   // 0.30: дивиденды дочерних компаний (их прибыль — по продажам прошлого месяца)
   try{maMonth(s,r);}catch(e){console.warn('ma month',e);r.div=0;}
+  if(typeof w2MatUse==='function')w2MatUse(s,r);   // 0.60, этап 7: запас материалов, закупленный до денежной реформы 1948 года
+  if(w2!=null&&r.milCap>0)w2Pay(s,r);   // 0.60, этап 7: военный заказ оплачивают по издержкам
   r.lic=r.lic||0;r.profit=r.rev+r.lic+(r.licIn||0)+(r.div||0)+r.mil+r.ord+r.dump+(r.airP||0)+(r.aeP||0)-r.adm-r.mat-r.wage-r.ovh-r.dlr-r.ad-r.sto-r.int-r.rd-r.drv-r.team-r.war-r.fin-r.tool-r.hire-r.fine-(r.legal||0)-(r.turn||0)+(r.invInc||0)+(r.finInc||0)-(r.finBad||0)-(r.promo||0)-(r.prm||0)-(r.maBur||0);
-  r.trate=taxRate(s.y);r.tax=r.profit>0?r.profit*r.trate:0;r.wtax=warTax(s,r);r.tax+=r.wtax;r.profit-=r.tax;
+  r.trate=taxRate(s.y);r.tax=r.profit>0?r.profit*r.trate:0;r.wtax=warTax(s,r);if(typeof w2Record==='function')w2Record(s,r);r.tax+=r.wtax;r.profit-=r.tax;
   // 0.28: партнёр-инвестор (марка гонщика, основанная с партнёром) получает свою долю прибыли
   if(s.investor&&mi(s)<s.investor.until&&r.profit>0){r.invSh=Math.round(r.profit*s.investor.sh);r.profit-=r.invSh;}
   // 0.29: совладельцы по слияниям марок — их доля прибыли; 0.60 — дивидендами
@@ -8507,26 +8681,45 @@ const WAR_TAX={
     name:'военный налог на прирост прибыли',why:'Kriegsgewinnsteuer — военный налог на прирост прибыли и имущества: закон 21 июня 1916 года (задним числом с начала войны), новые сборы в 1918 и 1919 годах.'},
   ru:{lia:[1914,7],law:[1916,4],end:[1917,9],norm:0.07,k:{1914:[0.2,0.4],1915:[0.2,0.4],1916:[0.2,0.4],1917:[0.4,0.8]},
     name:'налог с прироста военных прибылей',why:'Временный налог с прироста прибылей: закон 13 мая 1916 года, задним числом с 1914-го — 20–40%; летом 1917 года Временное правительство подняло ставки до 80%. Осенью налоги отменила революция — вместе с частной собственностью.'}};
-function warTaxOf(s){return WAR_TAX[s.country]||null;}
+// 0.60, этап 7: Вторая мировая и Корея. Норма — средняя месячная прибыль в базовые годы (std: варианты лет, берётся лучший; cred — доля
+// от неё) или процент на вложенный капитал. Ставки — ступенями по месяцам (st: [год, месяц, ставка на первую часть сверхприбыли, на остальное]);
+// ceil — потолок всех налогов на прибыль вместе (США: 80% с 1942 года; Корея — 62%, с 1951-го — 70%).
+// США, 1942–1945: 90 и 95% за вычетом обещанного возврата 10% после войны — 81 и 85,5%. Британия, с апреля 1940-го: 100%,
+// пятую часть казна обещала вернуть после войны (закон 1941 года) — 80%.
+const WAR_TAX2={
+  us:[{key:'2',lia:[1940,0],law:[1940,9],end:[1945,11],std:[[1936,1937,1938,1939]],cred:0.95,norm:0.08,ceil:{1942:0.8},
+      st:[[1940,0,0.25,0.5],[1941,0,0.35,0.6],[1942,0,0.81,0.81],[1943,0,0.855,0.855]],
+      name:'налог на сверхприбыль (США, 1940–1945)',why:'Закон о налоге на сверхприбыль, октябрь 1940 года, — задним числом с января: прибыль сверх 95% средней за 1936–1939 годы (или сверх 8% на капитал) облагается по 25–50%, с 1941-го — по 35–60%, с 1942-го — 90%, с 1943-го — 95%; десятую часть обещали вернуть после войны. Все налоги вместе — не больше 80% прибыли. Отменён с 1 января 1946 года.'},
+    {key:'3',lia:[1950,6],law:[1951,0],end:[1953,11],std:[[1946,1947,1948,1949]],cred:0.85,norm:0.08,ceil:{1950:0.62,1951:0.7},st:[[1950,6,0.3,0.3]],
+      name:'налог на сверхприбыль (Корейская война)',why:'Закон о налоге на сверхприбыль подписан 3 января 1951 года — задним числом с 1 июля 1950-го: 30% с прибыли сверх 85% средней за 1946–1949 годы. Действовал до 31 декабря 1953 года.'}],
+  uk:[{key:'2',lia:[1939,3],law:[1939,8],end:[1946,11],std:[[1935],[1936],[1935,1936],[1936,1937]],cred:1,norm:0.06,
+      st:[[1939,3,0.6,0.6],[1940,3,0.8,0.8],[1946,0,0.6,0.6]],
+      name:'налог на сверхприбыль (Excess Profits Tax)',why:'Excess Profits Tax объявлен в военном бюджете в сентябре 1939 года — задним числом с апреля: 60% прибыли сверх довоенной (1935, 1936 год или в среднем 1935–1936, 1936–1937 годов — как выгоднее заводу). С апреля 1940 года — 100%; в 1941 году пятую часть пообещали вернуть после войны. С 1 января 1946 года — 60%, а с 1947 года налога нет.'}]};
+function warTaxList(s){return (WAR_TAX[s.country]?[WAR_TAX[s.country]]:[]).concat(WAR_TAX2[s.country]||[]);}
+function warTaxOf(s){const t=s.y*12+s.m,L=warTaxList(s);return L.find(W=>t>=ymOf(W.lia)&&t<=ymOf(W.end)+1)||L.find(W=>t<ymOf(W.lia))||L[L.length-1]||null;}
 function warTaxYears(s){const W=warTaxOf(s);return W?[W.lia[0],W.end[0]]:[1915,1921];}
 const ymOf=a=>a[0]*12+a[1];
 // облагаемая норма в месяц: довоенная прибыль или процент на вложенный капитал (касса, завод, склад, деньги в пути — минус долг)
-function warTaxNorm(s,W){const pre=s.pwN?s.pwP/s.pwN:0,cap=Math.max(0,s.plantVal+stockValue(s)+(typeof arTotal==='function'?arTotal(s):0)+Math.max(0,s.cash)-(s.loan||0));
+function warTaxNorm(s,W){let pre=0;if(W.std){const P=s.pyr||{},av=Y=>{let a=0,n=0;Y.forEach(y=>{const x=P[y];if(x){a+=x[0];n+=x[1];}});return n?a/n:0;};pre=Math.max(0,...W.std.map(av))*(W.cred??1);}else pre=s.pwN?s.pwP/s.pwN:0;
+  const cap=Math.max(0,s.plantVal+stockValue(s)+(typeof arTotal==='function'?arTotal(s):0)+Math.max(0,s.cash)-(s.loan||0));
   return Math.max(pre,cap*W.norm/12,1500*cpi(s));}
+function warTaxK(W,t,y){if(!W.st)return W.k[y]||W.k[W.end[0]];let k=W.st[0];W.st.forEach(x=>{if(t>=x[0]*12+x[1])k=x;});return [k[2],k[3]];}
 function warTax(s,r){const y=s.y;if(y>=1911&&y<=1913){s.pwP=(s.pwP||0)+Math.max(0,r.profit);s.pwN=(s.pwN||0)+1;}
-  const W=warTaxOf(s);if(!W)return 0;const t=y*12+s.m;if(t<ymOf(W.lia)||t>ymOf(W.end))return 0;
-  let tax=0;if(r.profit>0){const nm=warTaxNorm(s,W),ex=r.profit-nm,k=W.k[y]||W.k[W.end[0]];
-    if(ex>0){const lo=Math.min(ex,nm*1.5);tax=lo*k[0]+(ex-lo)*k[1];}}
+  if(y>=1935&&y<=1949){s.pyr=s.pyr||{};const P=s.pyr[y]=s.pyr[y]||[0,0];P[0]+=Math.max(0,r.profit);P[1]++;}   // 0.60: база для налогов Второй мировой и Кореи
+  const t=y*12+s.m,W=warTaxList(s).find(X=>t>=ymOf(X.lia)&&t<=ymOf(X.end));if(!W)return 0;
+  let tax=0;if(r.profit>0){const nm=warTaxNorm(s,W),ex=r.profit-nm,k=warTaxK(W,t,y);
+    if(ex>0){const lo=Math.min(ex,nm*1.5);tax=lo*k[0]+(ex-lo)*k[1];}
+    if(W.ceil){let cl=1;for(const yy in W.ceil)if(y>=+yy)cl=W.ceil[yy];if(cl<1)tax=Math.min(tax,Math.max(0,r.profit*cl-(r.tax||0)));}}
   // закон принят задним числом: до его принятия налог копится, в месяц принятия — счёт за всё время
   if(t<ymOf(W.law)){s.wtaxDue=(s.wtaxDue||0)+tax;r.wtaxAcc=tax;return 0;}
   if(s.wtaxDue){r.wtaxBack=s.wtaxDue;tax+=s.wtaxDue;s.wtaxDue=0;}
-  s.wtaxSum=(s.wtaxSum||0)+tax;return tax;}
+  const sk=W.key?'wtaxSum'+W.key:'wtaxSum';s[sk]=(s[sk]||0)+tax;return tax;}
 // газета: налог ввели (со счётом задним числом) и отменили
-function warTaxNews(s){const W=warTaxOf(s);if(!W)return;const t=s.y*12+s.m;s.wtaxSaid=s.wtaxSaid||{};
-  if(t===ymOf(W.law)&&!s.wtaxSaid.law){s.wtaxSaid.law=1;const back=s.wtaxDue||0;
+function warTaxNews(s){const t=s.y*12+s.m;s.wtaxSaid=s.wtaxSaid||{};warTaxList(s).forEach(W=>{const kl=W.key?'law'+W.key:'law',ke=W.key?'end'+W.key:'end',sum=s[W.key?'wtaxSum'+W.key:'wtaxSum'];
+  if(t===ymOf(W.law)&&!s.wtaxSaid[kl]){s.wtaxSaid[kl]=1;const back=s.wtaxDue||0;
     pushEvent({kicker:'Налоги',title:'Налог на сверхприбыль',deck:W.name,text:W.why+(back>1?`\nЗа время с начала действия закона «${s.company}» должна казне ${money(back)} — счёт придёт в этом месяце.`:'\nЗаводы, которые зарабатывают не больше нормы, налога не платят.')},true);}
-  if(t===ymOf(W.end)+1&&!s.wtaxSaid.end){s.wtaxSaid.end=1;
-    pushEvent({kicker:'Налоги',title:'Налог на сверхприбыль отменён',deck:'Военные налоги уходят в прошлое',text:`${W.why}\nС этого месяца «${s.company}» платит только обычный налог на прибыль.${s.wtaxSum>1?` Всего за эти годы налог на сверхприбыль взял ${money(s.wtaxSum)}.`:''}`},true);}}
+  if(t===ymOf(W.end)+1&&!s.wtaxSaid[ke]){s.wtaxSaid[ke]=1;
+    pushEvent({kicker:'Налоги',title:'Налог на сверхприбыль отменён',deck:'Военные налоги уходят в прошлое',text:`${W.why}\nС этого месяца «${s.company}» платит только обычный налог на прибыль.${sum>1?` Всего за эти годы налог на сверхприбыль взял ${money(sum)}.`:''}`},true);}});}
 
 /* ---------- почему упали продажи ---------- */
 // Раз в квартал: продажи модели (с поправкой на сезон) против прошлого квартала; если упали больше чем на 20% — причина в журнал
@@ -18673,7 +18866,7 @@ function vPlant(){
     <p class="small muted" style="margin-top:4px">Загрузка в прошлом месяце. Сложные модели занимают больше места на линии.</p>${capUseHTML(s)}
     <div class="btns" style="margin-top:10px"><button class="btn" data-act="capAdd" data-n="${addQ}" ${s.cash<addQ*cu?'disabled':''}>+25% · ${money(addQ*cu)}</button><button class="btn" data-act="capAdd" data-n="${addH}" ${s.cash<addH*cu?'disabled':''}>Удвоить · ${money(addH*cu)}</button>${s.cap>3?`<button class="btn sm" data-act="capSell">Продать 20%</button>`:''}</div>
     <p class="small muted" style="margin-top:6px">Цех строится ${capMonths(s,addQ)}–${capMonths(s,addH)} месяцев: стройте заранее, пока спрос растёт. Место под одну машину в месяц стоит ${money(cu)}; содержание — около 1% стоимости завода в месяц.${(s.capBuild||[]).length?' Идёт стройка: '+s.capBuild.map(b=>`+${fmtN(b.units)} мест — ещё ${b.left} мес.`).join(', ')+'.':''}${convRebuild(s)?' <b class="warn">Цех перестраивают под конвейер: выпуск ниже на четверть.</b>':''}</p>
-    <div class="label" style="margin-top:12px">Смены</div><div class="chips"><button class="chip ${s.shifts>1?'':'on'}" data-act="shifts" data-v="1">Одна<small>обычная ставка</small></button><button class="chip ${s.shifts>1?'on':''}" data-act="shifts" data-v="2">Две<small>мощность ×1,85, зарплата +8%, содержание +10%</small></button></div>`,`${fmtN(Math.round(cap))} машин в месяц · загрузка ${Math.round(util*100)}%${building?' · строится':''}`)}${carShopCard(s)}
+    <div class="label" style="margin-top:12px">Смены</div><div class="chips"><button class="chip ${s.shifts>1?'':'on'}" data-act="shifts" data-v="1">Одна<small>обычная ставка</small></button><button class="chip ${s.shifts>1?'on':''}" data-act="shifts" data-v="2">Две<small>мощность ×1,85, зарплата +8%, содержание +10%</small></button></div>${typeof w2CapHTML==='function'?w2CapHTML(s):''}`,`${fmtN(Math.round(cap))} машин в месяц · загрузка ${Math.round(util*100)}%${building?' · строится':''}`)}${carShopCard(s)}
   ${foldCard('staffc',true,'<h2>Рабочие</h2>',`
     <div class="row" style="margin-top:8px"><div><h3><span class="num">${fmtN(s.workers)}</span> рабочих</h3><p class="small muted">${money(wageNow(s))} в месяц на человека · ${Math.round(hpw)} ч в месяц</p></div>${s.staffAuto?'<span class="pill good">Штат по плану</span>':`<div class="step"><button data-act="workers" data-d="-1" aria-label="Сократить">−</button><span>${fmtN(s.workers)}</span><button data-act="workers" data-d="1" aria-label="Нанять">+</button></div>`}</div>
     <div class="row small" style="margin-top:8px"><span class="muted">На одну машину уходит</span><span class="num">${fmtN(Math.round(avgH))} человеко-часов</span></div>
@@ -35271,6 +35464,7 @@ if(typeof DEAL_ACT!=='undefined')Object.assign(ACT,DEAL_ACT);
 if(typeof MDEAL_ACT!=='undefined')Object.assign(ACT,MDEAL_ACT);
 if(typeof XP_ACT!=='undefined')Object.assign(ACT,XP_ACT);
 if(typeof RB_ACT!=='undefined')Object.assign(ACT,RB_ACT);
+if(typeof W2_ACT!=='undefined')Object.assign(ACT,W2_ACT);   // 0.60, этап 7: доля военных заказов
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b.dataset,b);});
 // Кнопка «Назад» на Android: закрываем окна по очереди
 window.androidBack=function(){

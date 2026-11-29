@@ -479,7 +479,8 @@ function jobFits(u,md){const U=TRUCK_USE[u];if(!md||md.probe)return !U.own;retur
 function jobsOf(md){return TUSE.filter(u=>jobFits(u,md));}
 function jobOwnPool(u,c,s){const t=yf(s),ec=econ(s.y,s.m,c);
   if(u==='plough'||u==='heavy'){const tot=tabAt(FARM_MKT[c]||FARM_MKT.it,t)/12*SEASON[s.m]*(ec.war?1:ec.f),h=tabAt(FARM_HEAVY,t);return u==='heavy'?tot*h:tot*(1-h);}
-  const A=ARMY_BUY[u];return A?tabAt(A,t)*((typeof ARMY_NEED!=='undefined'&&ARMY_NEED[c])||1000)/1000/12*(ec.war?ARMY_WAR[u]:1):0;}
+  const A=ARMY_BUY[u];if(A&&typeof armyGone==='function'&&armyGone(c,s.y,s.m))return 0;   // 0.60, этап 7: своей армии нет — оккупация, разоружение
+  return A?tabAt(A,t)*((typeof ARMY_NEED!=='undefined'&&ARMY_NEED[c])||1000)/1000/12*(ec.war?ARMY_WAR[u]:1):0;}
 // оценка службы (m:'x'): скорость с грузом, надёжность, мощность, комфорт — в степенях работы
 // JOB_SC_K — насколько служба ценит качество против цены: машина вдвое лучше по всем статьям — как дешевле на четверть (без этого множителя
 // прокачанные детали давали в «службе» перевес без меры: замер — 88–99 % рынка пожарных и санитарных машин)

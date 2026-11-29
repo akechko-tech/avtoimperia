@@ -36,11 +36,13 @@ function step(){
   // прогноз продаж: спрос за вычетом тех, кого дилеры в прошлом месяце не успели обслужить
   act.forEach((md,i)=>{const t=tot[i]*(md.dlrK??1);md.fc=md.fc>0?md.fc*0.55+t*0.45:t;});
   // производство
-  const cap=capEff(s);let milCap=0;if(eHome.war&&s.military&&act.length)milCap=Math.floor(cap*0.4);
+  const cap=capEff(s);let milCap=0;const w2=typeof w2Share==='function'?w2Share(s):null;   // 0.60, этап 7: Вторая мировая — доля цехов по выбору игрока (11h-war60.js)
+  if(w2!=null){if(w2>0&&act.length)milCap=Math.floor(cap*w2);}else if(eHome.war&&s.military&&act.length)milCap=Math.floor(cap*0.4);
   const capCiv=Math.max(0,cap-milCap);
   // заказы ведомств и фирм: их машины делаются сверх плана
   const ordNeed={};(s.orders||[]).forEach(o=>{ordNeed[o.md]=(ordNeed[o.md]||0)+Math.ceil(o.left/Math.max(1,o.due-mi(s)));});
   const want=act.map(md=>md.status==='sale'?0:(md.plan==='auto'?Math.max(0,Math.round((md.fc*1.04+(md.backlog||0)-(md.stock-0.35*md.fc))*worldPlanK(s))):Math.max(0,Math.round(+md.plan||0)))+(ordNeed[md.id]||0));
+  if(typeof w2Want==='function')w2Want(s,act,want);   // 0.60, этап 7: запрет гражданских легковых, потолки Германии и квоты Японии после войны
   // «авто» не делает больше, чем поместится на складе
   {const stock0=act.reduce((a,m)=>a+m.stock*whW(m),0),exp=act.reduce((a,m,i)=>a+(want[i]-(m.fc||0)-(ordNeed[m.id]||0))*whW(m),0),over=stock0+exp-whCap(s);
     if(over>0){const autoW=act.reduce((a,m,i)=>a+(m.plan==='auto'?Math.max(0,want[i]-(ordNeed[m.id]||0))*whW(m):0),0);if(autoW>0){const kk=Math.max(0,1-over/autoW);r.whCut=kk<0.97;act.forEach((m,i)=>{if(m.plan==='auto'){const o=ordNeed[m.id]||0;want[i]=o+Math.round((want[i]-o)*kk);}});}}}
@@ -48,15 +50,17 @@ function step(){
   // 0.33: завод один — машины и мотоциклы делят одни цеха (мотоцикл занимает место по своей трудоёмкости, на потоке мотоциклов —
   // на пятую часть меньше); рабочие общие. В 0.32 был отдельный мотоцех со своей мощностью.
   const cxU=act.map((m,i)=>mo[i]&&motoLv(s)>=2?cx[i]*MSHOP2.cx:cx[i]),carHrs=act.filter((m,i)=>!mo[i]).map(m=>hrs[act.indexOf(m)]);
-  const needCap=want.reduce((a,w,i)=>a+w*cxU[i],0)+milCap;
-  const kCap=needCap>0?Math.min(1,cap/needCap):1,kCapM=kCap;
-  const needH=want.reduce((a,w,i)=>a+w*hrs[i]*kCap,0)+milCap*kCap*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);
+  // 0.60, этап 7: во Вторую мировую цеха армии отделены — гражданский план делит только оставшиеся (в Первую — общая очередь, как раньше)
+  const milRes=w2!=null&&milCap>0,needCiv=want.reduce((a,w,i)=>a+w*cxU[i],0),needCap=needCiv+milCap;
+  const kCap=milRes?(needCiv>0?Math.min(1,capCiv/needCiv):1):needCap>0?Math.min(1,cap/needCap):1,kCapM=kCap;
+  const needH=want.reduce((a,w,i)=>a+w*hrs[i]*kCap,0)+milCap*(milRes?1:kCap)*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);
   if(s.staffAuto){const target=Math.ceil(needH/hpw*1.02);let d=target-s.workers;if(d>0)d=Math.min(d,Math.max(20,Math.round(s.workers*0.5)));else if(d<0)d=Math.max(d,-Math.round(s.workers*0.3));
     if(d>0){r.hire=d*8*cpi(s);s.cash-=r.hire;}s.workers=Math.max(lineOn(s,'car')||lineOn(s,'moto')?3:0,s.workers+d);}
   const kLab=needH>0?Math.min(1,s.workers*hpw/needH):1,k=kCap*kLab,kM=k;r.bneck={cap:kCap,lab:kLab,wh:!!r.whCut,load:cap>0?needCap/cap:0,mcap:kCap,mload:cap>0?needCap/cap:0};
   r.capUsed=0;act.forEach((md,i)=>{md._cp={s0:md.stock,o0:md.ordSold||0,cx:cxU[i]};const x=want[i]*(mo[i]?kM:k),made=Math.floor(x+(Math.random()<x%1?1:0));md._cp.m=made;md.lastMade=made;md.made=(md.made||0)+made;md.vol=md.vol?md.vol*0.7+made*0.3:made;md.stock+=made;r.capUsed+=made*cxU[i];if(mo[i])r.mmade=(r.mmade||0)+made;else r.made+=made;r.mat+=made*matCost(md,s);if(md.ramp>0)md.ramp--;});
   // 0.24: из военного заказа машины — столько, сколько нужно армии; остальное — военная продукция (моторы, снаряды, каски): деньги те же, но это не проданные машины
-  if(milCap>0){const cars=act.filter((m,i)=>!mo[i]),mc=cars.length?cars.reduce((a,m)=>a+matCost(m,s),0)/cars.length:0,mu=Math.floor(milCap*k);if(mc>0){r.mat+=mu*mc;r.mil=mu*mc*1.35;r.milN=Math.min(mu,milNeed(s));r.milX=mu-r.milN;r.made+=mu;r.capUsed+=mu;r.milCap=mu;}}
+  if(milCap>0){const cars=act.filter((m,i)=>!mo[i]),mc=cars.length?cars.reduce((a,m)=>a+matCost(m,s),0)/cars.length:0,mu=Math.floor(milCap*(milRes?kLab:k));if(mc>0){r.mat+=mu*mc;r.mil=mu*mc*1.35;r.milMat=mu*mc;r.milH=mu*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);r.milN=Math.min(mu,milNeed(s));r.milX=mu-r.milN;r.made+=mu;r.capUsed+=mu;r.milCap=mu;}}
+  r.hrsUsed=act.reduce((a,md,i)=>a+(md._cp?md._cp.m||0:0)*hrs[i],0)+(r.milH||0);
   // поставки по заказам — в первую очередь
   s.orders=(s.orders||[]).filter(o=>{const md=act.find(m=>m.id===o.md);const need=Math.ceil(o.left/Math.max(1,o.due-mi(s)));
     if(md){const n=Math.min(o.left,md.stock,need*2);if(n>0){md.stock-=n;o.left-=n;r.ord+=n*o.price;if(isMoto(md))r.mordN=(r.mordN||0)+n;else r.ordN+=n;md.totalSold+=n;md.ordSold=(md.ordSold||0)+n;}}
@@ -129,8 +133,10 @@ function step(){
   {const AP=admParts(s,r);r.admK=AP.total;r.adm=r.admK*(r.rev+r.ord);r.admP={made:AP.made,fmL:AP.fmL,nmC:AP.nmC,nmM:AP.nmM,nm:AP.nm,k:AP.k,base:AP.base,out:AP.out,cty:AP.cty,mdl:AP.mdl,total:AP.total};}
   // 0.30: дивиденды дочерних компаний (их прибыль — по продажам прошлого месяца)
   try{maMonth(s,r);}catch(e){console.warn('ma month',e);r.div=0;}
+  if(typeof w2MatUse==='function')w2MatUse(s,r);   // 0.60, этап 7: запас материалов, закупленный до денежной реформы 1948 года
+  if(w2!=null&&r.milCap>0)w2Pay(s,r);   // 0.60, этап 7: военный заказ оплачивают по издержкам
   r.lic=r.lic||0;r.profit=r.rev+r.lic+(r.licIn||0)+(r.div||0)+r.mil+r.ord+r.dump+(r.airP||0)+(r.aeP||0)-r.adm-r.mat-r.wage-r.ovh-r.dlr-r.ad-r.sto-r.int-r.rd-r.drv-r.team-r.war-r.fin-r.tool-r.hire-r.fine-(r.legal||0)-(r.turn||0)+(r.invInc||0)+(r.finInc||0)-(r.finBad||0)-(r.promo||0)-(r.prm||0)-(r.maBur||0);
-  r.trate=taxRate(s.y);r.tax=r.profit>0?r.profit*r.trate:0;r.wtax=warTax(s,r);r.tax+=r.wtax;r.profit-=r.tax;
+  r.trate=taxRate(s.y);r.tax=r.profit>0?r.profit*r.trate:0;r.wtax=warTax(s,r);if(typeof w2Record==='function')w2Record(s,r);r.tax+=r.wtax;r.profit-=r.tax;
   // 0.28: партнёр-инвестор (марка гонщика, основанная с партнёром) получает свою долю прибыли
   if(s.investor&&mi(s)<s.investor.until&&r.profit>0){r.invSh=Math.round(r.profit*s.investor.sh);r.profit-=r.invSh;}
   // 0.29: совладельцы по слияниям марок — их доля прибыли; 0.60 — дивидендами

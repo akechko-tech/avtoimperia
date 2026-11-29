@@ -125,6 +125,7 @@ function pickChoice(ev){const K=ev.choices.map(c=>c[1]);
   if(K.includes('domScreen'))return 'ok';
   if(K.some(k=>k.indexOf('fund:')===0))return K.find(k=>k.indexOf('fund:'+FUNDS+':')===0);   // 0.60, этап 5: деньги пайщиков за долю — FUNDS=N (отказ, по умолчанию), Y (брать всё) или H (половину)
   if(K.some(k=>/^ma:/.test(k)))return K.find(k=>/^ma:\\w+:N|^ma:aucSkip|^ok$/.test(k))||K[K.length-1];
+  if(K.some(k=>/^w2:sh:/.test(k)))return K.includes('w2:sh:1')?'w2:sh:1':K.includes('w2:sh:0.25')?'w2:sh:0.25':K[0];   // 0.60, этап 7: война — весь завод армии; оборона без войны (США 1940-го, Корея) — четверть, как по истории
   if(K.includes('dxSim'))return 'dxSim';
   if(K.includes('ru:emig'))return 'ru:emig';if(K.some(k=>/^ru:to:/.test(k)))return 'ru:to:fr';
   if(K.includes('tskip')&&G.tenderNow){const o=G.tenderNow,md=G.models.find(m=>m.id===o.md),uc=md?unitCost(md,G):1e9,room=G.cash+Math.max(0,maxLoan(G)-G.loan)*0.5;
