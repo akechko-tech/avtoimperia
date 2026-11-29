@@ -304,7 +304,8 @@ def waltz(T, seed=13):
         for b, d, p in M:
             for inst, dv, vel in insts: S.note(inst, b0 + b, d * 0.95, fold(p + dv, 90 if inst == FL else 96), vel)
     t = 0.0
-    I = [chord_of(c) for c in ('A7', 'A7', 'A7', 'A7')]
+    # 0.60: у минорного вальса вступление — на его доминанте (было ля-септаккорд у всех)
+    I = [((chords[0][0] + 7) % 12, 'D')] * 4 if chords[0][1] == 'm' else [chord_of(c) for c in ('A7', 'A7', 'A7', 'A7')]
     accomp(t, I, 0.8); S.note(DR, t, 1, 81, 50); t += 4 * B
     A = chords[:bars]
     melody(t, mel, [(VLN, 0, 82)]); accomp(t, A, 1.0); S.note(DR, t, 1, 81, 56); t += bars * B
@@ -1069,9 +1070,346 @@ def hymn(T, seed=19):
     for q in sorted(set(nearest(q, tones(ch, 53, 68)) for q in (57, 60, 64))): S.note(HRN, fin, 2.2, q, 66)
     return S
 
-STYLE = {'march': march_band2, 'rag': piano_rag, 'waltz': waltz, 'tango': tango, 'jazz': jazz, 'cake': piano_cake, 'fox': fox, 'charl': charl, 'hymn': hymn}
+# ---------- 0.60, этап 12: пьесы 1930–1960 годов — свинг, буги-вуги, мюзет, баллада, рок-н-ролл ----------
+# Общие помощники: шагающий бас (четверти по аккорду с подходом к следующему корню), «тарелка» свинга, блок-гармония секции.
+def walk(S, inst, b0, chs, B, lvl, lo=33, hi=50, vel=80):
+    prev = None
+    for k, ch in enumerate(chs):
+        t = b0 + k * B; r = root_of(ch, lo + 3, lo + 15) if prev is None else nearest(prev, [n for n in range(lo, hi + 1) if (n - ch[0]) % 12 == 0])
+        nxt = chs[k + 1] if k + 1 < len(chs) else chs[0]; rn = nearest(r, [n for n in range(lo, hi + 1) if (n - nxt[0]) % 12 == 0])
+        T_ = [n for n in tones(ch, lo, hi) if n != r]
+        a = nearest(r + 4, T_) if T_ else r + 7; b = nearest(a + (3 if rn >= a else -3), [n for n in T_ if n != a] or T_ or [r + 7])
+        appr = rn - 1 if rn > b else rn + 1
+        seq = [r, a, b, appr] if B == 4 else ([r, a, appr] if B == 3 else [r, appr])
+        for e, q in enumerate(seq): S.note(inst, t + e, 0.85, q, (vel if e == 0 else vel - 8) * lvl)
+        prev = rn
+
+def ride(S, DR, b0, nb, B, lvl, sw=0.16, hat=True, kick=True, brush=False):
+    for k in range(nb):
+        t = b0 + k * B
+        for a in range(B):
+            S.note(DR, t + a, 0.3, 51, (46 if a % 2 else 40) * lvl)
+            if a % 2 == 1: S.note(DR, t + a + 0.5 + sw, 0.2, 51, 30 * lvl)
+            if hat and a % 2 == 1: S.note(DR, t + a, 0.2, 44, 40 * lvl)
+            if kick: S.note(DR, t + a, 0.2, 36, 26 * lvl)
+            if brush and a % 2 == 1: S.note(DR, t + a, 0.3, 38, 18 * lvl)
+
+def block(S, b0, M, chords, B, parts, lead_dv=0):
+    """Секция в четыре голоса плотно (как пишут для саксофонов и медных): ведёт мелодия, ниже — ближайшие звуки аккорда."""
+    for b, d, p in M:
+        bar = min(int(b // B), len(chords) - 1); ch = chords[bar]; q = p + lead_dv; v = [q]
+        for _ in range(len(parts) - 1): v.append(below(v[-1], ch, 2, 6))
+        for (inst, vel), x in zip(parts, v): S.note(inst, b0 + b, d * 0.9, x, vel)
+
+def swing(T, seed=47):
+    """Свинг 1935–1945: биг-бэнд — четыре трубы, три тромбона, пять саксофонов (два альта, два тенора, баритон), фортепиано,
+    гитара «четыре на такт», контрабас шагом, ударные на тарелке; квадрат саксофонов, квадрат труб, соло тенора, «шаут» всем оркестром."""
+    mel, chords, bars, beats = parse(T); bpm = T['bpm']; S = Score(bpm, seed); B = beats; R = random.Random(seed)
+    M = swing_mel(mel, 0.16)
+    TP1, TP2, TB1, TB2, AS1, AS2, TS1, TS2, BS, PNO, GTR, BASS, DR = 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 9
+    S.setup(TP1, 56, 100, 58, 40, 6); S.setup(TP2, 56, 86, 70, 40, 6); S.setup(TB1, 57, 92, 50, 40); S.setup(TB2, 57, 84, 80, 40)
+    S.setup(AS1, 65, 96, 46, 42, 10); S.setup(AS2, 65, 84, 54, 42, 10); S.setup(TS1, 66, 86, 74, 42, 10); S.setup(TS2, 66, 80, 82, 42, 10); S.setup(BS, 67, 84, 64, 40)
+    S.setup(PNO, 0, 72, 40, 36); S.setup(GTR, 25, 62, 90, 30); S.setup(BASS, 32, 104, 64, 28, 0); S.setup(DR, 0, 82, 64, 34, 0)
+    def rhythm(b0, chs, lvl, comp=True):
+        walk(S, BASS, b0, chs, B, lvl)
+        ride(S, DR, b0, len(chs), B, lvl)
+        for k, ch in enumerate(chs):
+            t = b0 + k * B; V = voicing(ch, 52, 64, 3, 58)
+            for a in range(B):
+                for q in V: S.note(GTR, t + a, 0.32, q, (40 if a % 2 else 34) * lvl)
+            if comp:
+                for a in ((1.66, 3) if k % 2 == 0 else (0.66, 2.66)):
+                    for q in voicing(ch, 58, 72, 4, 65): S.note(PNO, t + a, 0.25, q, 40 * lvl)
+    def saxes(b0, lvl, dv=0):
+        block(S, b0, M, chords, B, [(AS1, 84 * lvl), (AS2, 70 * lvl), (TS1, 68 * lvl), (TS2, 64 * lvl)], dv)
+        for b, d, p in M:
+            ch = chords[min(int(b // B), len(chords) - 1)]; S.note(BS, b0 + b, d * 0.9, root_of(ch, 38, 50), 64 * lvl)
+    def brass_pads(b0, chs, lvl):
+        for k, ch in enumerate(chs):
+            for q, inst in zip(voicing(ch, 50, 66, 2, 58), (TB2, TB1)): S.note(inst, b0 + k * B, B * 0.9, q, 50 * lvl)
+    def riffs(b0, chs, lvl, insts):
+        # фигура фона: «ду-ба — ду-ба» на «и» второй и на четвёртую долю
+        for k, ch in enumerate(chs):
+            V = voicing(ch, 60, 76, len(insts), 68)
+            for a, d in ((1.66, 0.3), (3, 0.6)):
+                for q, inst in zip(V, insts): S.note(inst, b0 + k * B + a, d, q, 56 * lvl)
+    def solo(b0, chs, lvl):
+        # соло тенора: восьмые по аккорду и проходящим, фраза — два такта, вдох — полтакта
+        prev = 62; up = True
+        for k, ch in enumerate(chs):
+            T_ = tones(ch, 53, 74)
+            for e in range(8):
+                if k % 2 == 1 and e >= 5: continue
+                cand = [q for q in T_ if (q > prev if up else q < prev)] or T_
+                q = min(cand, key=lambda x: abs(x - prev))
+                if e % 2 == 1 and R.random() < 0.35: q += (-1 if up else 1)
+                t = b0 + k * B + e * 0.5 + (0.16 if e % 2 else 0)
+                S.note(TS1, t, 0.4, q, (82 if e % 2 == 0 else 70) * lvl); prev = q
+                if q >= 72: up = False
+                if q <= 55: up = True
+            if k % 2 == 1: up = R.random() < 0.5
+    t = 0.0
+    # вступление: медь бьёт «кики» на доминанте, барабан — брейк
+    I = [chord_of('C7')] * 4
+    walk(S, BASS, t, I, B, 0.9); ride(S, DR, t, 4, B, 0.9)
+    for k in range(4):
+        for a in (0, 1.66) if k < 3 else (0,):
+            for q, inst in zip(voicing(I[0], 60, 79, 4, 70), (TB1, TP2, TP1, TP1)): S.note(inst, t + k * B + a, 0.45 if a else 0.9, q, 88)
+    for r in range(6): S.note(DR, t + 3 * B + 2 + r / 3, 0.15, 38, 50 + r * 8)
+    t += 4 * B
+    A = chords[:bars]
+    # 1) саксофоны, тромбоны держат аккорды
+    saxes(t, 1.0); brass_pads(t, A, 0.9); rhythm(t, A, 1.0); t += bars * B
+    # 2) трубы в три голоса, саксофоны — фон
+    block(S, t, M, chords, B, [(TP1, 92), (TP2, 76), (TB1, 70)]); riffs(t, A, 0.9, (TS2, TS1, AS2, AS1)); rhythm(t, A, 1.0); t += bars * B
+    # 3) соло тенор-саксофона, медь — фон, ритм легче
+    solo(t, A, 1.0); riffs(t, A, 0.7, (TB2, TB1, TP2)); rhythm(t, A, 0.92, comp=False); t += bars * B
+    # 4) «шаут»: трубы октавой выше в унисон с саксофонами, тромбоны — гармония, тарелки
+    block(S, t, M, chords, B, [(TP1, 100), (TP2, 84), (TB1, 82), (TB2, 78)]); saxes(t, 0.95, 0); rhythm(t, A, 1.12)
+    for k in range(0, bars, 4): S.note(DR, t + k * B, 0.8, 49, 70)
+    t += bars * B
+    # кода: последний такт трижды («тэг») и аккорд фа с секстой; медь — «шейк», барабан — тарелка
+    last = [x for x in M if x[0] >= (bars - 2) * B and x[0] < (bars - 1) * B]
+    for rep in range(2):
+        for b, d, p in last:
+            bb = b - (bars - 2) * B; ch = chords[bars - 2]
+            for inst, x, v in ((TP1, p, 94), (AS1, p, 80), (TB1, below(p, ch, 3, 8), 76)): S.note(inst, t + bb, d * 0.9, x, v)
+        walk(S, BASS, t, [chords[bars - 2]], B, 1.0); ride(S, DR, t, 1, B, 1.0); t += B
+    ch = chord_of('F6')
+    for q in voicing(ch, 41, 84, 9, 62):
+        inst = BS if q < 48 else TB2 if q < 55 else TB1 if q < 60 else TS1 if q < 65 else AS2 if q < 70 else AS1 if q < 74 else TP2 if q < 79 else TP1
+        S.note(inst, t, 3.5, q, 96)
+    S.note(BASS, t, 2.5, 41, 90); S.note(DR, t, 3, 49, 84); S.note(DR, t, 0.4, 36, 90)
+    for r in range(10): S.note(DR, t + 1 + r * 0.2, 0.15, 51, 40)
+    return S
+
+def boogie(T, seed=53):
+    """Буги-вуги 1938–1945: фортепиано — левая рука «бегущим» басом восьмыми (основной тон — терция — квинта — секста — септима),
+    правая — риффы с блюзовыми нотами и тремоло; потом вступают контрабас и ударные, тенор-саксофон отвечает риффом; ход вниз в конце."""
+    mel, chords, bars, beats = parse(T); bpm = T['bpm']; S = Score(bpm, seed); B = beats; R = random.Random(seed)
+    M = swing_mel(mel, 0.14)
+    PNO, PNL, BASS, TS, DR = 0, 1, 2, 3, 9
+    S.setup(PNO, 0, 104, 70, 30); S.setup(PNL, 0, 100, 54, 28); S.setup(BASS, 32, 92, 64, 24, 0); S.setup(TS, 66, 90, 84, 40, 8); S.setup(DR, 0, 78, 64, 30, 0)
+    PAT = [0, 4, 7, 9, 10, 9, 7, 4]
+    def left(b0, chs, lvl):
+        for k, ch in enumerate(chs):
+            t = b0 + k * B; r = nearest(41, [n for n in range(36, 48) if (n - ch[0]) % 12 == 0])
+            for e, iv in enumerate(PAT):
+                q = r + iv; tt = t + e * 0.5 + (0.14 if e % 2 else 0)
+                S.note(PNL, tt, 0.42, q, (74 if e % 2 == 0 else 62) * lvl)
+                if e % 2 == 0: S.note(PNL, tt, 0.42, r - 12 if r - 12 >= 29 else r, 46 * lvl)
+    def right(b0, lvl, oct_=False, trem=False):
+        for b, d, p in M:
+            q = fold(p, 86); S.note(PNO, b0 + b, d * 0.9, q, 80 * lvl)
+            if oct_: S.note(PNO, b0 + b, d * 0.9, q - 12, 64 * lvl)
+            if trem and d >= 1.0:   # тремоло: долгая нота дрожит с терцией ниже
+                ch = chords[min(int(b // B), len(chords) - 1)]; lo = below(q, ch, 3, 5)
+                n = int(d / 0.125)
+                for e in range(1, n): S.note(PNO, b0 + b + e * 0.125, 0.11, lo if e % 2 else q, 54 * lvl)
+    def drums(b0, nb, lvl):
+        for k in range(nb):
+            t = b0 + k * B
+            for a in range(B):
+                S.note(DR, t + a, 0.2, 36, (52 if a % 2 == 0 else 34) * lvl); S.note(DR, t + a + 0.64, 0.12, 42, 28 * lvl); S.note(DR, t + a, 0.15, 42, 40 * lvl)
+                if a % 2 == 1: S.note(DR, t + a, 0.2, 38, 50 * lvl)
+    def sax_riff(b0, chs, lvl):
+        for k, ch in enumerate(chs):
+            if k % 2: continue
+            r = nearest(60, [n for n in range(55, 67) if (n - ch[0]) % 12 == 0])
+            for a, iv, d in ((0, 7, 0.4), (0.64, 9, 0.3), (1, 10, 0.4), (1.64, 9, 0.3), (2, 7, 1.4)): S.note(TS, b0 + k * B + a, d, r + iv - 12, 74 * lvl)
+    t = 0.0
+    I = [chord_of('C7')] * 4
+    left(t, I, 0.9); t += 4 * B
+    A = chords[:bars]
+    right(t, 0.95); left(t, A, 1.0); t += bars * B
+    right(t, 1.0, trem=True); left(t, A, 1.0); t += bars * B
+    right(t, 1.0, oct_=True); left(t, A, 1.0); walk(S, BASS, t, A, B, 0.8, 28, 43); drums(t, bars, 0.9); t += bars * B
+    # квадрат «вопрос — ответ»: фортепиано дважды по такту, тенор отвечает
+    for b, d, p in M:
+        if int(b // B) % 2 == 0: S.note(PNO, t + b, d * 0.9, fold(p, 86), 82)
+    sax_riff(t, A, 1.0); left(t, A, 1.0); walk(S, BASS, t, A, B, 0.85, 28, 43); drums(t, bars, 0.95); t += bars * B
+    right(t, 1.08, oct_=True, trem=True); sax_riff(t, A, 0.8); left(t, A, 1.05); walk(S, BASS, t, A, B, 0.9, 28, 43); drums(t, bars, 1.05)
+    for k in range(0, bars, 4): S.note(DR, t + k * B, 0.8, 49, 64)
+    t += bars * B
+    # конец: ход вниз полутонами в октаву и аккорд до с секстой и септимой
+    for e, q in enumerate((79, 78, 77, 76, 75, 74, 73, 72)):
+        S.note(PNO, t + e * 0.25, 0.22, q, 84); S.note(PNO, t + e * 0.25, 0.22, q - 12, 70); S.note(PNL, t + e * 0.25, 0.22, 48 - e, 70)
+    for q in (36, 48, 52, 57, 58, 64, 67, 72): S.note(PNO if q >= 52 else PNL, t + 2.2, 2.4, q, 92)
+    S.note(BASS, t + 2.2, 1.8, 36, 84); S.note(TS, t + 2.2, 1.8, 58, 70); S.note(DR, t + 2.2, 2, 49, 76); S.note(DR, t + 2.2, 0.3, 36, 84)
+    return S
+
+def musette(T, seed=59):
+    """Вальс-мюзет 1930-х: аккордеон ведёт мелодию бегущими восьмыми, банджо и гитара — «пум-ча-ча» на вторую и третью доли,
+    контрабас — на первую, щётки; во втором куплете скрипка вторит, в третьем — в субдоминанте, в конце — замедление и аккорд."""
+    mel, chords, bars, beats = parse(T); bpm = T['bpm']; S = Score(bpm, seed); B = beats
+    ACC, ACC2, BJO, GTR, BASS, VLN, DR = 0, 1, 2, 3, 4, 5, 9
+    S.setup(ACC, 21, 104, 56, 44, 14); S.setup(ACC2, 21, 70, 74, 44, 14); S.setup(BJO, 105, 60, 30, 34); S.setup(GTR, 24, 66, 92, 34)
+    S.setup(BASS, 32, 96, 64, 30, 0); S.setup(VLN, 40, 86, 78, 50); S.setup(DR, 0, 54, 64, 36, 0)
+    def accomp(b0, chs, lvl):
+        for k, ch in enumerate(chs):
+            t = b0 + k * B; r = nearest(43, [n for n in range(36, 50) if (n - ch[0]) % 12 == 0]); f = r + 7 if r + 7 <= 50 else r - 5
+            S.note(BASS, t, 0.8, r if k % 2 == 0 else f, 80 * lvl)
+            V = voicing(ch, 55, 67, 3, 61)
+            for a in (1, 2):
+                for q in V: S.note(GTR, t + a, 0.3, q, 44 * lvl); S.note(BJO, t + a, 0.18, q, 36 * lvl)
+                S.note(DR, t + a, 0.2, 38, 16 * lvl)
+            S.note(DR, t, 0.2, 36, 30 * lvl)
+    def melody(b0, M, insts):
+        for b, d, p in M:
+            for inst, dv, vel in insts: S.note(inst, b0 + b, d * 0.92, fold(p + dv, 91), vel)
+    t = 0.0
+    # вступление: аккордеон арпеджио по доминанте
+    dom = ((chords[0][0] + 7) % 12, 'D'); I = [dom] * 4
+    accomp(t, I, 0.85)
+    for k in range(4):
+        for e, q in enumerate(tones(dom, 62, 79)[:6] if k % 2 == 0 else tones(dom, 62, 79)[:6][::-1]): S.note(ACC, t + k * B + e * 0.5, 0.45, q, 70)
+    t += 4 * B
+    A = chords[:bars]
+    melody(t, mel, [(ACC, 0, 88)]); accomp(t, A, 1.0); t += bars * B
+    melody(t, mel, [(ACC, 0, 90), (VLN, -12, 60)]); accomp(t, A, 1.0); t += bars * B
+    D = [tr_ch(c, 5) for c in A]
+    melody(t, mel, [(VLN, 5 - 12, 80), (ACC2, 5 - 12, 54)]); accomp(t, D, 0.92); t += bars * B
+    melody(t, mel, [(ACC, 0, 88), (BJO, -12, 50)]); accomp(t, A, 1.0); t += bars * B
+    melody(t, mel, [(ACC, 0, 92), (ACC2, -12, 62)]); accomp(t, A, 1.05)
+    S.tempo_at(t + (bars - 3) * B, bpm * 0.93); S.tempo_at(t + (bars - 1) * B, bpm * 0.82); t += bars * B
+    ch = A[-1]; r = nearest(43, [n for n in range(36, 50) if (n - ch[0]) % 12 == 0])
+    S.note(BASS, t, 2.4, r, 86)
+    for q in voicing(ch, 55, 79, 6, 67): S.note(ACC, t, 2.6, q, 84)
+    for e, q in enumerate(tones(ch, 55, 79)): S.note(GTR, t + e * 0.06, 2.2, q, 54)
+    return S
+
+def ballad(T, seed=61):
+    """Баллада 1945–1955: тенор-саксофон поёт, как певец у микрофона; струнные — «подушкой», фортепиано — триолями,
+    контрабас на первую и третью, щётки и тарелка тихо, вибрафон в концах фраз; во втором куплете мелодию берут струнные."""
+    mel, chords, bars, beats = parse(T); bpm = T['bpm']; S = Score(bpm, seed); B = beats; R = random.Random(seed)
+    TS, STR, STR2, PNO, VIB, BASS, HRN, DR = 0, 1, 2, 3, 4, 5, 6, 9
+    S.setup(TS, 66, 100, 60, 58, 14); S.setup(STR, 48, 92, 70, 76, 30); S.setup(STR2, 49, 72, 54, 80, 34); S.setup(PNO, 0, 70, 44, 50)
+    S.setup(VIB, 11, 60, 84, 64, 20); S.setup(BASS, 32, 96, 64, 36, 0); S.setup(HRN, 60, 64, 76, 60); S.setup(DR, 0, 50, 64, 50, 0)
+    def rhythm(b0, chs, lvl):
+        for k, ch in enumerate(chs):
+            t = b0 + k * B; r = root_of(ch, 36, 48); S.note(BASS, t, 1.8, r, 76 * lvl); S.note(BASS, t + 2, 1.8, fifth_of(r, 50), 68 * lvl)
+            V = tones(ch, 55, 74)
+            for a in range(B):
+                for e in range(3):
+                    q = V[(a * 3 + e) % len(V)] if V else 60; S.note(PNO, t + a + e / 3, 0.3, q, (34 if e else 40) * lvl)
+            for a in range(B):
+                S.note(DR, t + a, 0.4, 51, 26 * lvl)
+                if a % 2 == 1: S.note(DR, t + a, 0.3, 38, 14 * lvl); S.note(DR, t + a, 0.2, 44, 24 * lvl)
+    def pads(b0, chs, lvl, inst=STR2):
+        for k, ch in enumerate(chs):
+            for q in voicing(ch, 50, 70, 4, 60): S.note(inst, b0 + k * B, B * 0.98, q, 46 * lvl)
+    def vib(b0, chs):
+        for k in (3, 7, 11, 15):
+            if k < len(chs):
+                for e, q in enumerate(voicing(chs[k], 72, 86, 3, 79)): S.note(VIB, b0 + k * B + 2 + e * 0.33, 1.4, q, 46)
+    t = 0.0
+    A = chords[:bars]
+    # вступление: два такта струнных и фортепиано
+    I = [A[-2], A[-1]]
+    pads(t, I, 1.0); rhythm(t, I, 0.8)
+    for e, q in enumerate(tones(I[-1], 60, 84)): S.note(VIB, t + B + e * 0.25, 1.6, q, 44)
+    t += 2 * B
+    # 1) тенор-саксофон октавой ниже записи — голос «у микрофона»
+    for b, d, p in mel: S.note(TS, t + b, d * 0.96, p - 12, 84)
+    pads(t, A, 0.9); rhythm(t, A, 1.0); vib(t, A); t += bars * B
+    # 2) струнные поют мелодию, тенор — подголосок долгими нотами, валторна держит
+    for b, d, p in mel: S.note(STR, t + b, d * 0.98, p, 80)
+    for k, ch in enumerate(A):
+        a = nearest(60, tones(ch, 55, 67)); S.note(TS, t + k * B, 1.9, a, 58); S.note(TS, t + k * B + 2, 1.9, nearest(a + 2, tones(ch, 55, 67)), 54)
+        S.note(HRN, t + k * B, B * 0.95, nearest(55, tones(ch, 50, 60)), 44)
+    pads(t, A, 0.8); rhythm(t, A, 1.0); t += bars * B
+    # 3) полкуплета: тенор снова, струнные — октавой выше тихо; в конце замедление
+    half = 8
+    for b, d, p in mel:
+        if b >= half * B: continue
+        S.note(TS, t + b, d * 0.96, p - 12, 88); S.note(STR, t + b, d * 0.98, p, 54)
+    pads(t, A[:half], 1.0); rhythm(t, A[:half], 1.0)
+    S.tempo_at(t + (half - 2) * B, bpm * 0.9); S.tempo_at(t + (half - 1) * B, bpm * 0.78); t += half * B
+    ch = chords[-1]
+    for q in voicing(ch, 48, 79, 7, 62): S.note(STR2, t, 6, q, 60)
+    S.note(TS, t, 5, voicing(ch, 58, 67, 1, 63)[0], 70); S.note(BASS, t, 4, root_of(ch, 36, 48), 70)
+    for e, q in enumerate(tones(ch, 60, 88)): S.note(VIB, t + 0.4 + e * 0.2, 3, q, 46); S.note(PNO, t + e * 0.12, 3, q, 40)
+    S.note(DR, t, 3, 51, 30)
+    return S
+
+def rock(T, seed=67):
+    """Рок-н-ролл 1954–1959: тенор-саксофон «рычит» мелодию, электрогитара — «буги» на корне, квинте и сексте, фортепиано бьёт
+    восьмые аккордами, контрабас — шагом буги, барабан — «бэкбит» на две и четыре; квадрат соло гитары, «стоп-тайм», финал."""
+    mel, chords, bars, beats = parse(T); bpm = T['bpm']; S = Score(bpm, seed); B = beats; R = random.Random(seed)
+    M = swing_mel(mel, 0.12)
+    TS, TS2, GTR, GLD, PNO, BASS, DR = 0, 1, 2, 3, 4, 5, 9
+    S.setup(TS, 66, 104, 58, 30, 6); S.setup(TS2, 66, 84, 74, 30, 6); S.setup(GTR, 27, 84, 84, 28, 12); S.setup(GLD, 29, 82, 40, 34, 10)
+    S.setup(PNO, 0, 84, 50, 26); S.setup(BASS, 32, 104, 64, 20, 0); S.setup(DR, 0, 92, 64, 26, 0)
+    def rhythm(b0, chs, lvl, stop=False):
+        for k, ch in enumerate(chs):
+            t = b0 + k * B; r = nearest(45, [n for n in range(40, 52) if (n - ch[0]) % 12 == 0])
+            if stop:
+                for q in [r] + voicing(ch, 55, 70, 3, 62): S.note(GTR if q < 54 else PNO, t, 0.3, q, 90 * lvl)
+                S.note(BASS, t, 0.4, r - 12, 96 * lvl); S.note(DR, t, 0.3, 36, 90 * lvl); S.note(DR, t, 0.6, 49, 60 * lvl); continue
+            for e, iv in enumerate((0, 0, 7, 7, 9, 9, 7, 7)):   # гитарное «буги» на двух струнах
+                tt = t + e * 0.5 + (0.12 if e % 2 else 0); S.note(GTR, tt, 0.4, r, 70 * lvl); S.note(GTR, tt, 0.4, r + iv, 64 * lvl)
+            for e in range(8):
+                tt = t + e * 0.5 + (0.12 if e % 2 else 0)
+                for q in voicing(ch, 60, 74, 3, 67): S.note(PNO, tt, 0.3, q, (46 if e % 2 == 0 else 38) * lvl)
+            for e, iv in enumerate((0, 4, 7, 9)): S.note(BASS, t + e, 0.8, r - 12 + iv, 84 * lvl)
+            for a in range(B):
+                S.note(DR, t + a, 0.2, 42, 44 * lvl); S.note(DR, t + a + 0.62, 0.12, 42, 34 * lvl)
+                S.note(DR, t + a, 0.2, 36, (70 if a % 2 == 0 else 40) * lvl)
+                if a % 2 == 1: S.note(DR, t + a, 0.25, 38, 88 * lvl)
+            if k % 4 == 3: S.note(DR, t + 3.5, 0.3, 38, 70 * lvl)
+    def lead(b0, inst, dv, vel):
+        for b, d, p in M: S.note(inst, b0 + b, d * 0.88, p + dv, vel)
+    def gsolo(b0, chs, lvl):
+        # соло гитары: блюзовый лад, двойные ноты и повторы
+        for k, ch in enumerate(chs):
+            r = nearest(67, [n for n in range(62, 74) if (n - ch[0]) % 12 == 0]); BL = [0, 3, 5, 6, 7, 10, 12]
+            for e in range(8):
+                if k % 4 == 3 and e > 3: continue
+                iv = BL[(e * 2 + k) % len(BL)] if e % 4 != 3 else BL[R.randrange(len(BL))]
+                tt = b0 + k * B + e * 0.5 + (0.12 if e % 2 else 0); q = r + iv
+                S.note(GLD, tt, 0.42, q, (88 if e % 2 == 0 else 76) * lvl)
+                if e % 4 == 0: S.note(GLD, tt, 0.42, q - 5 if q - 5 >= 58 else q + 4, 66 * lvl)
+    t = 0.0
+    I = chords[:1] * 4
+    # вступление: барабан — брейк, гитара — «буги» на тонике
+    rhythm(t, I[:3], 0.9)
+    for r in range(8): S.note(DR, t + 3 * B + r * 0.5, 0.2, 38 if r % 2 == 0 else 45, 70 + r * 4)
+    S.note(DR, t + 4 * B - 0.5, 0.3, 49, 70)
+    t += 4 * B
+    A = chords[:bars]
+    lead(t, TS, -12, 92); rhythm(t, A, 1.0); t += bars * B
+    lead(t, TS, -12, 96); lead(t, TS2, -24 + 12, 62); rhythm(t, A, 1.05); t += bars * B
+    gsolo(t, A, 1.0); rhythm(t, A, 1.0)
+    for k, ch in enumerate(A):
+        for q, inst in zip(voicing(ch, 55, 67, 2, 60), (TS2, TS)): S.note(inst, t + k * B, B * 0.9, q, 50)
+    t += bars * B
+    # «стоп-тайм»: ансамбль бьёт раз в такт, саксофон рычит повторами
+    rhythm(t, A, 1.0, stop=True)
+    for k, ch in enumerate(A):
+        r = nearest(55, [n for n in range(50, 62) if (n - ch[0]) % 12 == 0])
+        for e in range(1, 8): S.note(TS, t + k * B + e * 0.5 + (0.12 if e % 2 else 0), 0.35, r + (7 if e in (3, 6) else 0), 86 if e % 2 else 94)
+    t += bars * B
+    lead(t, TS, -12, 100); lead(t, GLD, 0, 66); rhythm(t, A, 1.1)
+    for k in range(0, bars, 4): S.note(DR, t + k * B, 0.8, 49, 74)
+    t += bars * B
+    # конец: «та-да-да — дам!» и долгий аккорд с дрожащей гитарой
+    tonic = chords[0]; r = nearest(45, [n for n in range(40, 52) if (n - tonic[0]) % 12 == 0])
+    for at in (0, 0.62, 1.24):
+        for q in [r, r + 7, r + 12]: S.note(GTR, t + at, 0.3, q, 92)
+        S.note(DR, t + at, 0.2, 38, 96)
+    for q in [r - 12, r] + voicing(tonic, 55, 74, 4, 64):
+        S.note(PNO if q >= 52 else BASS, t + 2, 3, q, 96)
+    for e in range(20): S.note(GLD, t + 2 + e * 0.15, 0.13, r + 12 + (4 if e % 2 else 0), 70)
+    S.note(TS, t + 2, 3, r + 10, 84); S.note(DR, t + 2, 3, 49, 90); S.note(DR, t + 2, 0.3, 36, 96)
+    return S
+
+
+STYLE = {'march': march_band2, 'rag': piano_rag, 'waltz': waltz, 'tango': tango, 'jazz': jazz, 'cake': piano_cake, 'fox': fox, 'charl': charl, 'hymn': hymn, 'swing': swing, 'boogie': boogie, 'musette': musette, 'ballad': ballad, 'rock': rock}
 META = {'avto': ('march', 'triumph', 'духовой оркестр'), 'aero': ('march', 'lively', 'духовой оркестр'), 'hymn_uk': ('hymn', 'triumph', 'духовой оркестр'), 'hymn_fr': ('hymn', 'triumph', 'духовой оркестр'), 'hymn_us': ('hymn', 'triumph', 'духовой оркестр'), 'pole': ('waltz', 'calm', 'салонный оркестр'), 'polka': ('march', 'lively', 'духовой оркестр'), 'vals_se': ('waltz', 'calm', 'салонный оркестр'), 'march_jp': ('march', 'lively', 'духовой оркестр'), 'reel': ('rag', 'lively', 'фортепиано'), 'valse': ('waltz', 'calm', 'салонный оркестр'), 'tango': ('tango', 'drama', 'оркестр танго'),
-        'jazz': ('jazz', 'lively', 'джаз-бэнд'), 'cake': ('cake', 'lively', 'фортепиано и банджо'), 'fox': ('fox', 'calm', 'танцевальный оркестр'), 'charl': ('charl', 'lively', 'горячий джаз-оркестр')}
+        'jazz': ('jazz', 'lively', 'джаз-бэнд'), 'cake': ('cake', 'lively', 'фортепиано и банджо'), 'fox': ('fox', 'calm', 'танцевальный оркестр'), 'charl': ('charl', 'lively', 'горячий джаз-оркестр'),
+        'swing': ('swing', 'lively', 'биг-бэнд'), 'boogie': ('boogie', 'lively', 'фортепиано буги-вуги'), 'musette': ('musette', 'calm', 'оркестр мюзет'),
+        'ballad': ('ballad', 'calm', 'танцевальный оркестр'), 'rock': ('rock', 'lively', 'рок-н-ролльный ансамбль'), 'march_su': ('march', 'triumph', 'духовой оркестр'),
+        'vals_war': ('waltz', 'sad', 'салонный оркестр')}
 SF2_URLS = ['https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2']
 
 def sh(cmd):
@@ -1116,7 +1454,7 @@ def run(media, log=print):
         sh(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-t', '%.2f' % (end + 4.0), '-af', eq + ',loudnorm=I=-19:TP=-2:LRA=11,afade=t=out:st=%.2f:d=3' % (end + 1.0),
             '-c:a', 'aac', '-b:a', '112k', '-ar', '44100', out])
         dur = float(sh(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', out]).strip() or 0)
-        idx['own_' + tid] = {'cap': T['name'] + ' (' + ({'reel': 'фортепиано', 'cake': 'фортепиано и банджо', 'avto': 'духовой оркестр', 'aero': 'духовой оркестр', 'polka': 'духовой оркестр', 'march_jp': 'духовой оркестр'}.get(tid, 'духовой оркестр' if st == 'hymn' else 'оркестр')) + ')', 'st': st, 'y': T['y'], 'mood': mood, 'd': round(dur, 1), 'lic': 'общественное достояние — народная мелодия, оркестровка для игры' if st == 'hymn' else 'CC0 — сочинено для игры',
+        idx['own_' + tid] = {'cap': T['name'] + ' (' + ({'reel': 'фортепиано', 'cake': 'фортепиано и банджо', 'avto': 'духовой оркестр', 'aero': 'духовой оркестр', 'polka': 'духовой оркестр', 'march_jp': 'духовой оркестр', 'march_su': 'духовой оркестр', 'swing': 'биг-бэнд', 'boogie': 'фортепиано', 'musette': 'аккордеон', 'ballad': 'тенор-саксофон и струнные', 'rock': 'ансамбль'}.get(tid, 'духовой оркестр' if st == 'hymn' else 'оркестр')) + ')', 'st': st, 'y': T['y'], 'mood': mood, 'd': round(dur, 1), 'lic': 'общественное достояние — народная мелодия, оркестровка для игры' if st == 'hymn' else 'CC0 — сочинено для игры',
                              'page': '', 'by': ('Гимн по нотам, ' if st == 'hymn' else 'Мелодия «Автоимперии», ') + band + ' (тембры ' + sfname.split(' (')[0] + ')'}
         if T.get('cue'): idx['own_' + tid]['cue'] = 1   # 0.48: гимн — только церемония, не плейлист граммофона
         LOG('anthem:', tid, st, round(dur, 1), 's', round(os.path.getsize(out) / 1024), 'KB')
