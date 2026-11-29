@@ -144,7 +144,9 @@ function flyRecord(k,md,pid){const s=G;if(!flyCan())return false;const P=airPilo
 function flyFront(m,md,P){if(!flyCan())return false;return flyStart({kind:'war',md,pil:P,fm:m});}
 // 0.49: итог полёта применяется ровно один раз — по «Принять», по «Выход» после итога или по «Прервать»
 function flApplyOnce(M){const ap=M.apply;M.apply=()=>{if(M.applied)return;M.applied=1;if(ap)ap();};return M;}
-function flyStart(cfg){if(FL.on)return true;const s=G;let M;try{M=flMission(cfg);}catch(e){console.error(e);return false;}
+function flyStart(cfg){if(FL.on)return true;const s=G;let M;
+  /* 0.60, этап 10: полёт на вертолёте пока не показывается — только расчёт */
+  if(cfg&&cfg.md&&typeof airParts==='function'&&airParts(cfg.md).f.heli){try{pendingToasts.push('🚁 Полёт на вертолёте пока не показывается');}catch(_){}return false;}try{M=flMission(cfg);}catch(e){console.error(e);return false;}
   flApplyOnce(M);
   const el=flyEl(),cv=document.getElementById('rgl');if(!cv)return false;let ok=false;try{ok=g3Init(cv);}catch(e){ok=false;}if(!ok)return false;
   FL.on=true;FL.cfg=cfg;FL.mi=M;FL.paused=false;FL.t=0;FL.k=1;FL.noFail=false;FL.wind=[0,0,0];FL.wx=null;FL.fire=false;FL.bomb=false;

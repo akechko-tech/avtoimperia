@@ -3460,6 +3460,162 @@ const AIR_HIST_CO=[
   {n:'«Руссо-Балт» (Сикорский)',c:'ru',f:1912,peak:500,cum:1500,val:1e6,share:0.05,firsts:3,wins:2,titles:0,rep:62,note:'Первый четырёхмоторный самолёт (1913), «Илья Муромец»'},
   {n:'«Дукс» / ГАЗ № 1',c:'ru',f:1910,peak:2500,cum:15000,val:1e6,share:0.2,firsts:0,wins:0,titles:0,rep:45,note:'«Фарманы» и «Ньюпоры» по лицензии, после революции — Р-1 и У-2'}];
 
+/* ================= 0.60, этап 10: АВИАЦИЯ 1930–1960 =================
+   ТЗ 1960, решение 12 и тема 11: цельнометаллические монопланы, авиалинии как заказчик, истребители и бомбардировщики войны,
+   реактивные самолёты, вертолёты; полёт и бой — на поршневых машинах Второй мировой и на реактивных. До этапа каталог кончался
+   1929 годом (моторы) и 1916-м (схемы). Годы — по источникам (claude/issledovanie-aviaciya-0.60.md); числа деталей (вес, цена,
+   надёжность, расход) продолжают ряды прежнего каталога — оценка. У реактивного мотора hp — тяга в кгс, sfc — удельный расход
+   на килограмм тяги в час: так прежние формулы веса топлива дают верный порядок. */
+AIR_ENG.push(
+  {id:'b46',name:'Pratt & Whitney Twin Wasp, двойная звезда, 1200 л.с.',y:1936,hp:1200,kg:660,cool:'a',rel:0.95,sfc:0.24,c:9000,cty:'us',note:'R-1830 — мотор «Дугласа DC-3» и бомбардировщика B-24; выпущено больше 170 тысяч.',wiki:'Pratt & Whitney R-1830 Twin Wasp'},
+  {id:'b47',name:'Rolls-Royce Merlin, V12, 1030 л.с.',y:1937,hp:1030,kg:630,cool:'w',rel:0.93,sfc:0.25,c:10000,cty:'uk',alt:1.1,note:'Мотор «Харрикейна» и «Спитфайра» в Битве за Британию.',wiki:'Rolls-Royce Merlin'},
+  {id:'b48',name:'Daimler-Benz DB 601, V12 с впрыском, 1100 л.с.',y:1937,hp:1100,kg:700,cool:'w',rel:0.92,sfc:0.24,c:10500,cty:'de',alt:1.12,note:'Непосредственный впрыск бензина: мотор не глохнет при перегрузке вниз. Мотор «Мессершмитта Bf 109E».',wiki:'Daimler-Benz DB 601'},
+  {id:'b49',name:'Allison V-1710, V12, 1150 л.с.',y:1939,hp:1150,kg:610,cool:'w',rel:0.92,sfc:0.25,c:9500,cty:'us',note:'Американский V12: P-38, P-39, P-40; на высоте без второго нагнетателя слабел.',wiki:'Allison V-1710'},
+  {id:'b50',name:'Климов М-105, V12, 1100 л.с.',y:1940,hp:1100,kg:600,cool:'w',rel:0.9,sfc:0.26,c:8000,cty:'ru',note:'Потомок «Испано-Сюизы 12Y»: мотор Як-1 и Пе-2.',wiki:'Klimov M-105'},
+  {id:'b51',name:'Pratt & Whitney Double Wasp, 2000 л.с.',y:1940,hp:2000,kg:1050,cool:'a',rel:0.94,sfc:0.25,c:16000,cty:'us',note:'R-2800, 18 цилиндров: «Корсар», «Хеллкэт», «Тандерболт».',wiki:'Pratt & Whitney R-2800 Double Wasp'},
+  {id:'b52',name:'BMW 801, двойная звезда, 1600 л.с.',y:1941,hp:1600,kg:1010,cool:'a',rel:0.91,sfc:0.25,c:14000,cty:'de',note:'Мотор «Фокке-Вульфа Fw 190»: одним рычагом пилот управляет и газом, и винтом, и смесью.',wiki:'BMW 801'},
+  {id:'b53',name:'Rolls-Royce Merlin 61, двухступенчатый нагнетатель, 1565 л.с.',y:1942,hp:1565,kg:740,cool:'w',rel:0.92,sfc:0.25,c:14000,cty:'uk',alt:1.3,note:'Двухступенчатый нагнетатель держит мощность на высоте: «Спитфайр IX», позже «Мустанг».',wiki:'Rolls-Royce Merlin'},
+  {id:'b54',name:'Швецов АШ-82, двойная звезда, 1700 л.с.',y:1942,hp:1700,kg:870,cool:'a',rel:0.9,sfc:0.27,c:11000,cty:'ru',note:'Мотор Ла-5 и Ту-2.',wiki:'Shvetsov ASh-82'},
+  {id:'b55',name:'Wright Duplex-Cyclone, 2200 л.с.',y:1944,hp:2200,kg:1220,cool:'a',rel:0.85,sfc:0.25,c:20000,cty:'us',alt:1.3,note:'R-3350 с турбонагнетателями — мотор B-29; сначала часто горел.',wiki:'Wright R-3350 Duplex-Cyclone'},
+  {id:'b56',name:'Pratt & Whitney Wasp Major, 28 цилиндров, 3500 л.с.',y:1946,hp:3500,kg:1600,cool:'a',rel:0.88,sfc:0.24,c:30000,cty:'us',alt:1.25,note:'R-4360: четыре ряда по семь цилиндров — последний великий поршневой мотор (B-50, «Стратокрузер»).',wiki:'Pratt & Whitney R-4360 Wasp Major'},
+  {id:'b57',name:'Rolls-Royce Dart, турбовинтовой, 1600 л.с.',y:1953,hp:1600,kg:570,cool:'t',rel:0.97,sfc:0.3,c:30000,cty:'uk',tp:1,alt:1.2,note:'Газовая турбина крутит винт: «Виконт» (1953) — первый турбовинтовой лайнер. Тихо, без тряски.',wiki:'Rolls-Royce Dart'},
+  {id:'j1',name:'Junkers Jumo 004, реактивный, 900 кгс',y:1944,hp:900,kg:720,cool:'j',jet:1,rel:0.6,sfc:1.4,c:22000,cty:'de',note:'Первый серийный турбореактивный мотор (Me 262): ресурс — 10–25 часов.',wiki:'Junkers Jumo 004'},
+  {id:'j2',name:'Rolls-Royce Derwent, реактивный, 1590 кгс',y:1945,hp:1590,kg:570,cool:'j',jet:1,rel:0.85,sfc:1.17,c:25000,cty:'uk',note:'Мотор «Метеора» — рекорд скорости 1945 года, 975 км/ч.',wiki:'Rolls-Royce Derwent'},
+  {id:'j3',name:'Rolls-Royce Nene, реактивный, 2270 кгс',y:1946,hp:2270,kg:730,cool:'j',jet:1,rel:0.88,sfc:1.06,c:30000,cty:'uk',note:'Британия продала его СССР в 1947 году; копия РД-45 стала мотором МиГ-15.',wiki:'Rolls-Royce Nene'},
+  {id:'j4',name:'General Electric J47, реактивный, 2600 кгс',y:1949,hp:2600,kg:1150,cool:'j',jet:1,rel:0.9,sfc:1.05,c:32000,cty:'us',note:'Мотор F-86 «Сейбр» и B-47; самый массовый реактивный мотор своего времени.',wiki:'General Electric J47'},
+  {id:'j5',name:'Rolls-Royce Avon, реактивный, 3400 кгс',y:1951,hp:3400,kg:1200,cool:'j',jet:1,rel:0.9,sfc:0.95,c:40000,cty:'uk',note:'Осевой компрессор: «Хантер», «Канберра», поздние «Кометы».',wiki:'Rolls-Royce Avon'},
+  {id:'j6',name:'Pratt & Whitney J57, двухвальный, 4500 кгс (с форсажем 7300)',y:1953,hp:4500,ab:7300,kg:2150,cool:'j',jet:1,rel:0.93,sfc:0.8,c:60000,cty:'us',note:'Два вала компрессора — экономичность: F-100, B-52, «Боинг 707».',wiki:'Pratt & Whitney J57'},
+  {id:'j7',name:'General Electric J79, реактивный, 4400 кгс (с форсажем 6800)',y:1956,hp:4400,ab:6800,kg:1600,cool:'j',jet:1,rel:0.9,sfc:0.85,c:70000,cty:'us',note:'Поворотные лопатки статора: мотор F-104 — первого истребителя, летавшего вдвое быстрее звука.',wiki:'General Electric J79'});
+// схемы: wl — своя нагрузка на крыло, кг/м² (у схем 1930-х и позже — не по году, а по схеме); mc — число Маха, с которого
+// растёт волновое сопротивление; jet — только с реактивным мотором; heli — вертолёт
+AIR_FRAME.push(
+  {id:'fa',name:'Цельнометаллический моноплан с убирающимся шасси',sh:'«Боинг 247», «Дуглас DC-3»',y:1933,cd0:0.03,ar:8,e:0.82,clm:0.25,af:0.42,g:4,stab:0.88,man:0.7,roll:0.75,seats:70,ne:[1,4],wlY:{1933:110,1936:125,1947:300,1953:320},mc:0.7,needMat:['m5'],note:'Гладкая работающая обшивка, закрылки, убирающееся шасси, капоты моторов: «Боинг 247» (1933) летел быстрее истребителей своего года.',img:'Boeing 247'},
+  {id:'ff',name:'Истребитель-моноплан с закрытой кабиной',sh:'«Мессершмитт Bf 109», «Харрикейн», «Спитфайр»',y:1935,cd0:0.026,ar:6,e:0.8,clm:0.2,af:0.34,g:8,stab:0.55,man:1.05,roll:1.05,seats:1,ne:[1,1],wlY:{1935:150,1940:180,1944:220},mc:0.72,needMat:['m5'],note:'Bf 109 полетел в мае 1935 года, «Харрикейн» — в ноябре: свободнонесущее крыло, закрытый фонарь, убирающееся шасси.',img:'Messerschmitt Bf 109'},
+  {id:'fh',name:'Четырёхмоторный бомбардировщик',sh:'«Боинг B-17», «Ланкастер»',y:1935,cd0:0.03,ar:7.6,e:0.8,clm:0.22,af:0.4,g:3.5,stab:0.92,man:0.5,roll:0.55,seats:10,ne:[4,4],wlY:{1935:220,1944:360},mc:0.7,needMat:['m5'],note:'«Летающая крепость» B-17 полетела в июле 1935 года: четыре мотора, турели со всех сторон, бомбы в фюзеляже.',img:'Boeing B-17 Flying Fortress'},
+  {id:'fj',name:'Реактивный истребитель',sh:'«Мессершмитт Me 262», «Метеор»',y:1944,cd0:0.024,ar:6.5,e:0.8,clm:0.22,af:0.36,g:7,stab:0.6,man:0.85,roll:0.85,seats:1,ne:[1,2],wlY:{1944:300,1948:330},mc:0.76,jet:1,needMat:['m5'],note:'Me 262 и «Метеор» — в строю с 1944 года: на 150 км/ч быстрее лучших винтовых, но мотор живёт часы.',img:'Messerschmitt Me 262'},
+  {id:'fsw',name:'Стреловидное крыло',sh:'«Сейбр» F-86, МиГ-15',y:1949,cd0:0.022,ar:4.8,e:0.75,clm:0.2,af:0.36,g:7.5,stab:0.65,man:1,roll:1.05,seats:1,ne:[1,1],wlY:{1949:290,1954:380,1958:520},mc:0.88,jet:1,needMat:['m5'],note:'Крыло, отогнутое назад на 35°, отодвигает волновой кризис: F-86 и МиГ-15 сошлись над Кореей у скорости звука.',img:'North American F-86 Sabre'},
+  {id:'fjl',name:'Реактивный лайнер',sh:'«Комета», «Боинг 707»',y:1952,cd0:0.024,ar:7.5,e:0.8,clm:0.3,af:0.42,g:2.5,stab:0.92,man:0.4,roll:0.5,seats:130,ne:[4,4],wlY:{1952:400,1958:500},mc:0.82,jet:1,noab:1,needMat:['m5'],note:'«Комета» — первые реактивные рейсы (май 1952): вдвое быстрее винтовых лайнеров, над погодой, без тряски.',img:'de Havilland Comet'},
+  {id:'fhe',name:'Вертолёт одновинтовой схемы',sh:'«Сикорский R-4», Ми-1',y:1942,cd0:0.06,ar:6,e:0.7,clm:0.3,af:0.4,g:3,stab:0.45,man:0.6,roll:0.5,seats:4,ne:[1,1],wl:25,mc:0.6,heli:1,vmax:150,note:'Сикорский R-4 полетел в январе 1942 года — первый серийный вертолёт: садится где угодно, висит на месте.',img:'Sikorsky R-4'});
+AIR_CTL.push({id:'c5',name:'Гидроусилители рулей',y:1949,roll:1.4,ease:1.25,c:900,note:'У F-86 элероны двигает гидравлика: на скорости звука рули тяжелы для рук.'});
+AIR_GEAR.push({id:'g5',name:'Убирающееся шасси',y:1930,drag:0.001,wf:0.07,ease:1.04,note:'«Боинг Мономейл» (1930): колёса прячутся в крыло — сопротивления меньше на десятую часть и больше.'},
+  {id:'g6',name:'Трёхопорное шасси с носовым колесом',y:1938,drag:0.001,wf:0.075,ease:1.15,note:'Носовое колесо (P-39, DC-4E — 1938): самолёт стоит ровно, на разбеге видно полосу, не капотирует при торможении.'});
+AIR_PROP.push({id:'p5',name:'Винт изменяемого шага',y:1930,eff:0.83,c:900,note:'Hamilton Standard (1930): на взлёте — малый шаг, в полёте — большой. Кубок Кольера 1933 года.'},
+  {id:'p6',name:'Автомат постоянных оборотов «Гидроматик»',y:1938,eff:0.86,c:1500,note:'Шаг меняется сам, мотор держит лучшие обороты; лопасти встают «флюгером», если мотор отказал.'});
+AIR_ARM.push(
+  {id:'w11',name:'Восемь пулемётов в крыльях',y:1937,kg:200,gun:1.8,obs:0,bomb:0,c:2500,note:'«Харрикейн» (в строю с декабря 1937 года) и «Спитфайр»: восемь «Браунингов» в крыльях.'},
+  {id:'w12',name:'Пушки 20 мм и пулемёты',y:1939,kg:260,gun:2.4,obs:0,bomb:0,c:4000,note:'Bf 109E (1939): две пушки MG FF в крыле и два пулемёта над мотором — снаряд рвёт обшивку.'},
+  {id:'w13',name:'Четыре пушки 30 мм',y:1944,kg:420,gun:3.4,obs:0,bomb:0,c:7000,note:'Me 262: четыре MK 108 — трёх попаданий хватало на четырёхмоторный бомбардировщик.'},
+  {id:'w14',name:'Бомбы до 2 т и турели',y:1937,kg:700,gun:0.5,obs:1,bomb:2000,c:8000,note:'B-17 (в строю с 1937 года): прицел «Норден», пулемёты на турелях со всех сторон.'},
+  {id:'w15',name:'Бомбы до 9 т и дистанционные турели',y:1944,kg:1300,gun:0.7,obs:1,bomb:9000,c:20000,note:'B-29 (в строю с мая 1944 года): стрелки управляют турелями издалека, из герметичных отсеков.'},
+  {id:'w16',name:'Управляемые ракеты с тепловой головкой',y:1956,kg:250,gun:4.5,obs:0,bomb:0,c:25000,note:'AIM-9 «Сайдуиндер» (1956): ракета сама идёт на тепло мотора противника.'});
+AIR_CAB.push(
+  {id:'k7',name:'Салон на 21 пассажира',y:1936,seats:24,kg:900,closed:1,c:6000,note:'DC-3 (рейсы с июня 1936 года): первый лайнер, на котором авиалинии зарабатывали без почтовых субсидий.'},
+  {id:'k8',name:'Герметичный салон на 33 пассажира',y:1940,seats:38,kg:1700,closed:1,press:1,c:15000,note:'«Боинг 307 Стратолайнер» (рейсы с июля 1940 года): летит выше погоды, давление в салоне — как на земле.'},
+  {id:'k9',name:'Салон на 60 пассажиров',y:1947,seats:64,kg:2900,closed:1,press:1,c:25000,note:'DC-6 и «Констеллейшн»: герметичные салоны, через Атлантику без посадки.'},
+  {id:'k10',name:'Салон реактивного лайнера на 120 мест',y:1958,seats:126,kg:6500,closed:1,press:1,c:60000,note:'«Боинг 707» (рейсы с октября 1958 года): через Атлантику за семь часов.'});
+// рекорды 1930–1960 годов (FAI): скорость, высота, дальность по прямой
+AIR_REC.speed.push([1931.74,655.8,'Джордж Стейнфорт','Supermarine S.6B'],[1933.27,682.1,'Франческо Аджелло','Macchi M.C.72'],[1934.81,709.2,'Франческо Аджелло','Macchi M.C.72'],
+  [1939.32,755.1,'Фриц Вендель','Messerschmitt Me 209'],[1945.85,975.9,'Хью Уилсон','Gloster Meteor'],[1946.68,990.8,'Эдвард Доналдсон','Gloster Meteor'],[1953.74,1184,'Майк Литгоу','Supermarine Swift'],
+  [1953.83,1215.3,'Фрэнк Эверест','North American F-100'],[1955.63,1323,'Хорас Хейнс','North American F-100C'],[1956.19,1822,'Питер Твисс','Fairey Delta 2'],[1957.95,1943.5,'Адриан Дрю','McDonnell F-101'],
+  [1958.37,2259.5,'Уолтер Ирвин','Lockheed F-104'],[1959.83,2388,'Георгий Мосолов','Е-66'],[1959.95,2455.7,'Джозеф Роджерс','Convair F-106']);
+AIR_REC.alt.push([1938.81,17083,'Марио Пецци','Caproni Ca.161bis'],[1948.22,18119,'Джон Каннингем','de Havilland Vampire'],[1955.66,20083,'Уолтер Гибб','English Electric Canberra'],[1958.35,27811,'Говард Джонсон','Lockheed F-104']);
+AIR_REC.dist.push([1933.1,8544,'Гейфорд и Николеттс','Fairey Long-range Monoplane'],[1933.6,9104,'Кодос и Росси','Blériot 110'],[1937.53,10148,'Михаил Громов','АНТ-25'],
+  [1938.85,11520,'Ричард Келлетт','Vickers Wellesley'],[1945.89,12740,'Чарльз Ирвин','Boeing B-29'],[1946.75,18084,'Том Дейвис','Lockheed P2V Neptune']);
+// эталоны назначений 1930–1960 годов (с чем армия, авиалинии и спортсмены сравнивают ваш самолёт)
+{const R=(role,y,name,o)=>AIR_RIVAL[role].push([y,name,Object.assign({m:'m5',c:'c4',k:'k1',w:'mid',a:'w0'},o)]);
+  R('fight',1935,'Boeing P-26',{f:'fk',e:'a39',g:'g3',p:'p4',a:'w6'});
+  R('fight',1937.9,'Hawker Hurricane',{f:'ff',e:'b47',g:'g5',p:'p5',a:'w11'});R('fight',1939.5,'Messerschmitt Bf 109E',{f:'ff',e:'b48',g:'g5',p:'p6',a:'w12'});
+  R('fight',1942.5,'Supermarine Spitfire IX',{f:'ff',e:'b53',g:'g5',p:'p6',a:'w12'});R('fight',1944.3,'Messerschmitt Me 262',{f:'fj',n:2,e:'j1',g:'g6',p:'p4',a:'w13'});
+  R('fight',1949.5,'North American F-86 Sabre',{f:'fsw',e:'j4',g:'g6',p:'p4',a:'w12',c:'c5'});R('fight',1954,'North American F-100',{f:'fsw',e:'j6',g:'g6',p:'p4',a:'w12',c:'c5'});
+  R('fight',1958.5,'Lockheed F-104',{f:'fsw',e:'j7',g:'g6',p:'p4',a:'w16',c:'c5'});
+  R('bomb',1937.5,'Boeing B-17',{f:'fh',n:4,e:'b46',g:'g5',p:'p5',a:'w14',k:'k2'});R('bomb',1944.4,'Boeing B-29',{f:'fh',n:4,e:'b55',g:'g6',p:'p6',a:'w15',k:'k2'});
+  R('pax',1933.3,'Boeing 247',{f:'fa',n:2,e:'a39',g:'g5',p:'p5',k:'k4'});R('pax',1936.5,'Douglas DC-3',{f:'fa',n:2,e:'b46',g:'g5',p:'p5',k:'k7'});
+  R('pax',1947.3,'Douglas DC-6',{f:'fa',n:4,e:'b51',g:'g6',p:'p6',k:'k9'});R('pax',1953.3,'Vickers Viscount',{f:'fa',n:4,e:'b57',g:'g6',p:'p6',k:'k9'});
+  R('pax',1958.8,'Boeing 707',{f:'fjl',n:4,e:'j6',g:'g6',p:'p4',k:'k10',c:'c5'});
+  R('mail',1936.5,'Douglas DC-3 почтовый',{f:'fa',n:2,e:'b46',g:'g5',p:'p5',k:'k5'});
+  R('train',1937,'North American T-6 Texan',{f:'fk',e:'a39',g:'g5',p:'p5',k:'k2'});
+  R('sea',1936,'Consolidated PBY Catalina',{f:'fk',n:2,e:'b46',g:'g4',p:'p5',k:'k3',a:'w2'});
+  R('recon',1941,'de Havilland Mosquito',{f:'fa',n:2,e:'b47',g:'g5',p:'p6',k:'k2'});
+  R('sport',1938,'Piper J-3 Cub',{f:'fk',e:'a41',g:'g3',p:'p4',k:'k2',m:'m2'});}
+/* ---------- авиазаводы шести стран, 1930–1960 ----------
+   Годы фирм — по источникам; выпуск по фирмам — оценка: доли фирм в выпуске страны по опорным годам (вес фирмы к сумме весов),
+   все вместе — 92 % рынка страны (спортсмены и школы, армия, авиалинии), как у мотоциклов этапа 9. Франция 1936–1937 годов:
+   национализация — заводы Farman, Blériot, Nieuport, Dewoitine, Potez вошли в государственные общества (SNCAN, SNCASE, SNCASO…). */
+const A60_KEEP=0.92;
+// [имя, с какого года (новая фирма), до какого (не включая), веса {год:вес}, назначения, модели]
+const A60={
+  us:[['Boeing',0,0,{1930:12,1938:14,1942:16,1945:18,1950:20,1960:24},{pax:.3,bomb:.5,fight:.1,train:.1},[[1933,'Boeing 247'],[1937,'B-17'],[1944,'B-29'],[1958,'707']]],
+    ['Douglas',0,0,{1930:12,1936:16,1942:18,1950:20,1960:18},{pax:.6,bomb:.25,mail:.05,sea:.1},[[1936,'DC-3'],[1942,'C-47'],[1947,'DC-6']]],
+    ['Lockheed',0,0,{1930:5,1938:8,1942:12,1950:12,1960:12},{pax:.35,fight:.4,recon:.15,sea:.1},[[1934,'Electra'],[1941,'P-38'],[1945,'Constellation'],[1958,'F-104']]],
+    ['Curtiss',0,1948,{1930:12,1940:14,1944:10,1947:4},{fight:.6,train:.2,pax:.2},[[1939,'P-40'],[1941,'C-46']]],
+    ['Glenn L. Martin',0,0,{1930:6,1940:8,1950:5,1960:4},{bomb:.6,sea:.4},[[1934,'B-10'],[1941,'B-26']]],
+    ['Waco',0,1948,{1930:10,1938:6,1946:3},{sport:.8,train:.2},[[1935,'Cabin Waco']]],
+    ['Travel Air',0,1931,{1930:4},{sport:1},null],['Ford',0,1933,{1930:3,1932:1},{pax:1},null],
+    ['Consolidated (Convair)',1930,0,{1930:4,1940:10,1944:14,1950:8,1960:7},{bomb:.5,sea:.3,pax:.2},[[1936,'PBY Catalina'],[1941,'B-24'],[1955,'B-36']]],
+    ['North American',1935,0,{1935:6,1940:12,1944:16,1950:14,1960:10},{fight:.6,train:.3,bomb:.1},[[1937,'T-6'],[1941,'B-25'],[1943,'P-51'],[1949,'F-86']]],
+    ['Grumman',1930,0,{1930:2,1940:8,1944:12,1950:6,1960:5},{fight:.8,sea:.2},[[1937,'F3F'],[1942,'F6F Hellcat']]],
+    ['Republic (Seversky)',1931,0,{1931:1,1940:5,1944:10,1950:5,1960:4},{fight:1},[[1941,'P-47 Thunderbolt'],[1950,'F-84']]],
+    ['Bell',1935,0,{1935:1,1941:6,1944:8,1950:4,1960:6},{fight:.6,recon:.4},[[1941,'P-39'],[1946,'Bell 47']]],
+    ['Sikorsky',1930,0,{1930:2,1935:2,1943:2,1950:4,1960:5},{sea:.5,recon:.5},[[1934,'S-42'],[1943,'R-4'],[1949,'S-55']]],
+    ['Piper',1937,0,{1937:6,1940:8,1946:12,1950:10,1960:12},{sport:.8,train:.2},[[1938,'J-3 Cub'],[1950,'Pacer']]],
+    ['Cessna',1930,0,{1930:2,1940:4,1946:8,1950:8,1956:12,1960:14},{sport:.8,train:.2},[[1946,'Cessna 140'],[1956,'Cessna 172']]],
+    ['Beechcraft',1932,0,{1932:2,1940:4,1946:6,1960:7},{sport:.6,pax:.2,train:.2},[[1932,'Staggerwing'],[1947,'Bonanza']]]],
+  uk:[['Short Brothers',0,0,{1930:6,1938:8,1942:8,1950:3,1960:3},{sea:.6,bomb:.3,pax:.1},[[1936,'«Эмпайр»'],[1938,'Sunderland'],[1940,'Stirling']]],
+    ['Avro',0,0,{1930:10,1938:10,1942:14,1950:10,1960:8},{bomb:.6,train:.3,pax:.1},[[1936,'Anson'],[1942,'Lancaster'],[1952,'Vulcan']]],
+    ['Bristol',0,0,{1930:8,1938:10,1942:8,1950:6,1960:5},{fight:.4,bomb:.4,pax:.2},[[1936,'Blenheim'],[1940,'Beaufighter'],[1957,'Britannia']]],
+    ['Airco / de Havilland',0,0,{1930:14,1938:12,1942:12,1950:12,1960:10},{sport:.3,train:.2,pax:.3,fight:.2},[[1931,'Tiger Moth'],[1941,'Mosquito'],[1949,'Comet']]],
+    ['Vickers',0,0,{1930:8,1938:10,1942:12,1950:10,1960:10},{bomb:.6,pax:.4},[[1938,'Wellington'],[1953,'Viscount']]],
+    ['Handley Page',0,0,{1930:5,1938:6,1942:8,1950:5,1960:4},{bomb:.7,pax:.3},[[1940,'Halifax'],[1953,'Victor']]],
+    ['Supermarine',0,0,{1930:3,1938:8,1942:12,1950:4,1957:2},{fight:.8,sea:.2},[[1938,'Spitfire'],[1951,'Swift']]],
+    ['Hawker',1930,0,{1930:6,1937:10,1942:12,1950:8,1960:7},{fight:1},[[1931,'Hart'],[1937,'Hurricane'],[1954,'Hunter']]],
+    ['Gloster',1930,0,{1930:3,1938:3,1944:5,1950:5,1960:2},{fight:1},[[1937,'Gladiator'],[1944,'Meteor']]],
+    ['Fairey',1930,0,{1930:5,1938:6,1942:5,1950:3,1960:2},{bomb:.4,sea:.4,fight:.2},[[1936,'Swordfish'],[1956,'Delta 2']]],
+    ['English Electric',1938,0,{1938:1,1942:4,1950:5,1960:6},{bomb:.6,fight:.4},[[1951,'Canberra'],[1960,'Lightning']]]],
+  de:[['Albatros',0,1932,{1930:3,1931:2},{train:.6,sport:.4},null],['Fokker',0,1932,{1930:3,1931:1},{pax:.5,fight:.5},null],
+    ['Junkers',0,0,{1930:20,1938:20,1942:16,1944:12,1945:0,1956:0},{pax:.4,bomb:.6},[[1932,'Ju 52'],[1937,'Ju 87'],[1939,'Ju 88']]],
+    ['Dornier',0,0,{1930:10,1938:8,1942:6,1945:0,1956:10,1960:10},{sea:.6,bomb:.4},[[1934,'Do 17'],[1959,'Do 27']]],
+    ['Heinkel',0,0,{1930:10,1938:12,1942:12,1945:0,1956:5,1960:5},{bomb:.6,fight:.2,train:.2},[[1936,'He 111'],[1944,'He 162']]],
+    ['Messerschmitt (BFW)',1930,0,{1930:5,1938:16,1942:24,1944:30,1945:0,1956:6,1960:6},{fight:.9,pax:.1},[[1935,'Bf 109'],[1944,'Me 262']]],
+    ['Focke-Wulf',1930,0,{1930:5,1938:8,1942:14,1944:18,1945:0,1956:6,1960:6},{fight:.7,recon:.2,train:.1},[[1939,'Fw 200'],[1941,'Fw 190']]],
+    ['Arado',1930,1946,{1930:4,1938:6,1944:6},{train:.5,sea:.3,bomb:.2},[[1938,'Ar 196'],[1944,'Ar 234']]],
+    ['Bücker',1933,1946,{1933:3,1938:4,1944:3},{sport:.4,train:.6},[[1935,'Jungmann']]]],
+  fr:[['Farman',0,1937,{1930:10,1936:8},{pax:.4,bomb:.3,train:.3},null],['Blériot',0,1937,{1930:6,1936:4},{fight:.6,pax:.4},null],
+    ['Nieuport',0,1937,{1930:8,1936:5},{fight:1},null],['Morane-Saulnier',0,0,{1930:8,1938:10,1946:6,1960:6},{fight:.5,train:.5},[[1938,'M.S.406'],[1955,'Paris']]],
+    ['Caudron',0,0,{1930:8,1938:8,1945:4,1950:0},{sport:.5,train:.3,race:.2},[[1934,'Rafale']]],
+    ['Breguet',0,0,{1930:10,1938:8,1946:6,1960:6},{bomb:.5,recon:.3,pax:.2},[[1949,'Deux-Ponts']]],
+    ['Latécoère',0,0,{1930:6,1938:4,1946:2,1955:1},{sea:.6,mail:.4},[[1934,'Laté 300']]],
+    ['Potez',0,0,{1930:12,1936:10,1938:4,1950:3,1960:3},{recon:.5,bomb:.3,train:.2},[[1934,'Potez 54'],[1958,'Fouga Magister']]],
+    ['Dewoitine',1930,1937,{1930:6,1936:6},{fight:.7,pax:.3},[[1935,'D.338']]],
+    ['Bloch / Dassault',1930,0,{1930:4,1938:6,1946:4,1950:10,1960:14},{bomb:.3,fight:.5,pax:.2},[[1936,'MB.210'],[1949,'Ouragan'],[1956,'Mystère IV']]],
+    ['Nord (SNCAN)',1937,0,{1937:10,1946:12,1960:10},{train:.4,pax:.4,recon:.2},[[1949,'Noratlas']]],
+    ['Sud-Est (SNCASE)',1937,0,{1937:10,1946:12,1955:14,1960:16},{pax:.6,fight:.2,recon:.2},[[1938,'LeO 45'],[1955,'Caravelle']]]],
+  it:[['Caproni',0,1951,{1930:16,1938:16,1942:12,1946:4,1950:2},{bomb:.6,train:.4},[[1935,'Ca.133']]],
+    ['SIA / Fiat',0,0,{1930:14,1938:16,1942:18,1950:20,1960:24},{fight:.6,pax:.2,train:.2},[[1937,'CR.42'],[1940,'G.50'],[1958,'G.91']]],
+    ['Macchi',0,0,{1930:10,1938:12,1942:16,1950:12,1960:12},{fight:.7,sea:.1,train:.2},[[1940,'MC.200'],[1941,'MC.202']]],
+    ['Savoia-Marchetti',0,0,{1930:12,1938:18,1942:16,1946:6,1951:2},{bomb:.6,pax:.3,sea:.1},[[1936,'SM.79']]],
+    ['Breda',1930,1952,{1930:6,1938:8,1942:6,1946:2},{recon:.6,train:.4},[[1937,'Ba.65']]],
+    ['Piaggio',1930,0,{1930:4,1938:6,1946:6,1960:8},{bomb:.3,pax:.4,sport:.3},[[1939,'P.108'],[1949,'P.136']]],
+    ['Reggiane',1937,1946,{1937:2,1942:6,1945:3},{fight:1},[[1941,'Re.2001']]]],
+  ru:[['«Дукс»',0,1931,{1930:20},{train:.5,recon:.5},null],
+    ['ЦАГИ (Туполев)',0,0,{1930:30,1938:20,1942:10,1946:14,1950:16,1960:16},{bomb:.6,pax:.4},[[1936,'СБ'],[1942,'Ту-2'],[1956,'Ту-104']]],
+    ['ОКБ Поликарпова',1930,1945,{1930:30,1938:30,1942:14,1944:6},{train:.4,fight:.6},[[1928,'У-2'],[1934,'И-16']]],
+    ['ОКБ Ильюшина',1933,0,{1933:4,1938:10,1942:22,1946:16,1960:14},{bomb:.7,pax:.3},[[1939,'ДБ-3Ф'],[1941,'Ил-2'],[1957,'Ил-18']]],
+    ['ОКБ Яковлева',1934,0,{1934:2,1938:6,1942:20,1946:14,1960:10},{fight:.7,train:.3},[[1940,'Як-1'],[1944,'Як-3']]],
+    ['ОКБ Лавочкина',1939,0,{1939:2,1942:12,1946:10,1950:4,1960:2},{fight:1},[[1940,'ЛаГГ-3'],[1942,'Ла-5']]],
+    ['ОКБ Микояна и Гуревича',1939,0,{1939:2,1942:3,1946:6,1950:18,1960:18},{fight:1},[[1940,'МиГ-3'],[1949,'МиГ-15'],[1959,'МиГ-21']]],
+    ['ОКБ Антонова',1946,0,{1946:4,1950:10,1960:10},{pax:.5,train:.5},[[1947,'Ан-2']]],
+    ['ОКБ Миля',1947,0,{1947:1,1950:4,1960:6},{recon:.6,pax:.4},[[1950,'Ми-1'],[1952,'Ми-4']]]]};
+{const W=(w,y)=>{const ks=Object.keys(w).map(Number).sort((a,b)=>a-b);if(y<ks[0])return null;let a=ks[0];for(const k of ks)if(k<=y)a=k;const b=ks.find(k=>k>y);if(b==null||a===y)return w[a];return w[a]+(w[b]-w[a])*(y-a)/(b-a);};
+  for(const c in A60){const L=A60[c],M=AIR_MKT[c];if(!M||!ACOMPS[c])continue;
+    L.forEach(r=>{const [n,since,until,w,mix,models]=r;let cp=ACOMPS[c].find(x=>x.n===n);
+      if(!cp){cp={n,since:since||1930,mix,v:{},models:models||[]};ACOMPS[c].push(cp);}else{if(models)models.forEach(m=>{if(!cp.models.some(x=>x[0]===m[0]&&x[1]===m[1]))cp.models.push(m);});cp.models.sort((a,b)=>a[0]-b[0]);
+        if(mix){const old=Object.assign({},cp.mix);cp.mix=Object.assign(old,mix);}}
+      if(until)cp.until=until;else if(cp.until&&cp.until<=1930)delete cp.until;cp.a60=1;});
+    for(let y=1930;y<=1960;y++){const mk=['priv','mil','line'].reduce((a,s)=>a+(M[s]?tabAt(M[s],y+0.5):0),0);
+      const live=L.map(r=>{if((r[2]&&y>=r[2])||(r[1]&&y<r[1]))return 0;const v=W(r[3],y);return v>0?v:0;}),tot=live.reduce((a,b)=>a+b,0);
+      L.forEach((r,i)=>{const cp=ACOMPS[c].find(x=>x.n===r[0]);const v=tot>0?Math.round(live[i]/tot*A60_KEEP*mk):0;if(v>0||Object.keys(cp.v).some(k=>+k<y)){cp.v[y]=v;cp.v[y+0.99]=v;}});}
+    ACOMPS[c].forEach(cp=>{if(!cp.a60&&Object.keys(cp.v).every(k=>+k<1930)&&(!cp.until||cp.until>1930))cp.v[1931]=0;});}}
+
 /* ================= 0.60, этап 6: НОВЫЕ СТРАНЫ — Япония, Швеция, Чехословакия. Данные истории =================
    Решение автора 6 (22 ноября 2026): «Добавь все, интересно». Источники и способ счёта — claude/issledovanie-strany-0.60.md.
    Что сверено, а что оценка:
@@ -6010,24 +6166,29 @@ function airParts(md){return {f:byId(AIR_FRAME,md.f)||AIR_FRAME[1],m:byId(AIR_MA
 function airPowK(e,h){const s=airSig(h),k=1.132*s-0.132;return clamp(e&&e.alt?k*e.alt:k,0,1);}
 // аэродинамика и вес — основа и для экономики, и для 3D-полёта
 function airAero(md,y){const P=airParts(md),n=Math.max(1,md.n||1),role=md.role||'sport';
-  const hp=P.e.hp*n,engKg=P.e.kg*n,seats=Math.max(P.k.seats,P.a.obs?2:1),fuelH=(AIR_END[role]||2)*(P.k.fuel||1);
+  const hp=P.e.hp*n,engKg=P.e.kg*n,seats=Math.max(P.k.seats,P.a.obs?2:1),fuelH=(AIR_END[role]||2)*(P.k.fuel||1)*(P.e.jet?0.5:1);
   const crew=P.f.ne[1]>1&&n>1&&role==='bomb'?2+n:seats,fuel=hp*0.75*P.e.sfc*fuelH,pay=crew*80+(P.k.mail||0)+(P.a.bomb||0)+P.a.kg+P.k.kg+10;
   const gw=P.f.boat?0:P.g.wf,gd=P.f.boat?0:P.g.drag,af=Math.min(0.62,P.f.af*P.m.wk+gw+(n>1?0.01*(n-1):0)),W=(engKg+fuel+pay)/(1-af);
-  const wl=tabAt(AIR_WL,y)*(AIR_WL_R[role]||1)*P.w.wl*(P.f.race?1.25:1),S=W/wl;
+  const wl=(P.f.wlY?tabAt(P.f.wlY,y):P.f.wl||tabAt(AIR_WL,y)*(AIR_WL_R[role]||1))*P.w.wl*(P.f.race?1.25:1),S=W/wl;   /* 0.60, этап 10: у схем 1930-х и позже — своя нагрузка на крыло */
   const clm=tabAt(AIR_CLM,y)+P.f.clm+(P.w.id==='big'?0.05:0);
   const cd0=(1+4/Math.max(4,S))*P.f.cd0*tabAt(AIR_CDE,y)*P.m.cd+gd+(P.a.bomb>0?0.004:0)+(P.e.cool==='w'?0.004:P.e.cool==='a'?0.003:0.002)+(n>1?0.004*(n-1):0)+(P.k.closed?0.002:0);
-  return {P,n,role,hp:hp*(P.e.cool==='r'?0.92:1)*(P.e.pe||1),hpN:hp,engKg,seats,crew,fuel,fuelH,pay,af,W,S,wl,clm,cd0,ar:P.f.ar,e:P.f.e,eta:P.p.eff*(md.pk||1),strK:P.m.g};}
+  return {P,n,role,jet:!!P.e.jet,mc:P.f.mc||0.66,hp:hp*(P.e.cool==='r'?0.92:1)*(P.e.pe||1),hpN:hp,engKg,seats,crew,fuel,fuelH,pay,af,W,S,wl,clm,cd0,ar:P.f.ar,e:P.f.e,eta:P.p.eff*(md.pk||1),strK:P.m.g};}
 // сопротивление (Н) на скорости V (м/с) при плотности rho
-function airDrag(A,V,rho,n){const q=0.5*rho*V*V;return q*A.S*A.cd0+Math.pow((n||1)*A.W*AG,2)/(q*A.S*Math.PI*A.ar*A.e);}
+/* 0.60, этап 10: волновой кризис — после числа Маха схемы (у прямого крыла ~0,7, у стреловидного ~0,88) вредное сопротивление растёт;
+   за скоростью звука держится примерно ровным. Скорость звука — по плотности (стандартная атмосфера) */
+function airMachK(A,V,rho){const sg=rho/RHO0,a=340.3*Math.sqrt(Math.max(0.7519,Math.pow(Math.max(0.05,sg),0.235))),M=V/a,mc=A.mc||0.66;if(M<=mc)return 1;
+  const m1=Math.min(M,1.05),k=1+25*(m1-mc)*(m1-mc);return M<=1.05?k:k*(1-0.15*Math.min(1,(M-1.05)));}
+function airDrag(A,V,rho,n){const q=0.5*rho*V*V;return q*A.S*A.cd0*airMachK(A,V,rho)+Math.pow((n||1)*A.W*AG,2)/(q*A.S*Math.PI*A.ar*A.e);}
 // тяга винта (Н): на расчётной скорости vd — КПД × мощность / скорость; на месте — в 1,6 раза больше (у медленного аэроплана — около 40 Н на л.с., у гоночного — 7);
 // выше расчётной скорости (пикирование) винт быстро «разгружается». Без vd (подбор винта) — чистая мощность
-function airThrust(A,V,h,thr){const k=airPowK(A.P.e,h||0)*(thr===undefined?1:thr),P=A.hp*745.7*k;if(!A.vd)return P*A.eta/Math.max(V,1);
+function airThrust(A,V,h,thr){if(A.jet){const e=A.P.e,t=thr===undefined?1:thr,sg=Math.pow(airSig(h||0),0.7),kg=t>=0.98&&e.ab&&!A.P.f.noab?e.ab:e.hp*t;return kg*A.n*AG*sg;}   /* 0.60, этап 10: реактивный — тяга почти не зависит от скорости, падает с плотностью; полный газ — с форсажем */
+  const k=airPowK(A.P.e,h||0)*(thr===undefined?1:thr),P=A.hp*745.7*k;if(!A.vd)return P*A.eta/Math.max(V,1);
   const T1=P*A.eta/A.vd,u=Math.max(0,V)/A.vd;return u<=1?T1*(1.6-0.6*Math.pow(u,1.3)):T1*Math.max(0.2,1-2*(u-1));}
-function airVmax(A,h){const rho=RHO0*airSig(h);let lo=3,hi=320;for(let i=0;i<40;i++){const v=(lo+hi)/2;if(airThrust(A,v,h)>airDrag(A,v,rho))lo=v;else hi=v;}return lo;}
+function airVmax(A,h){const rho=RHO0*airSig(h);let lo=3,hi=A.jet?900:320;for(let i=0;i<40;i++){const v=(lo+hi)/2;if(airThrust(A,v,h)>airDrag(A,v,rho))lo=v;else hi=v;}return lo;}
 function airVs(A,h){return Math.sqrt(2*A.W*AG/(RHO0*airSig(h||0)*A.S*A.clm));}
 function airClimb(A,h){const rho=RHO0*airSig(h),vs=Math.sqrt(2*A.W*AG/(rho*A.S*A.clm)),vm=airVmax(A,h);if(vm<vs*1.05)return -1;let best=-9;
   for(let i=0;i<=24;i++){const v=vs*1.15+(vm-vs*1.15)*i/24;if(v<=0)continue;const ex=(airThrust(A,v,h)-airDrag(A,v,rho))*v/(A.W*AG);if(ex>best)best=ex;}return best;}
-function airCeil(A){if(airClimb(A,0)<0.5)return 0;let lo=0,hi=14000;for(let i=0;i<22;i++){const h=(lo+hi)/2;if(airClimb(A,h)>=0.5)lo=h;else hi=h;}return lo;}
+function airCeil(A){if(airClimb(A,0)<0.5)return 0;let lo=0,hi=A.jet?26000:16000;for(let i=0;i<22;i++){const h=(lo+hi)/2;if(airClimb(A,h)>=0.5)lo=h;else hi=h;}return lo;}
 // установившийся вираж на земле: перегрузка, при которой тяги хватает, не больше прочности и наибольшей подъёмной силы
 function airTurn(A,g){const rho=RHO0,vs=airVs(A,0);let best=0,bv=vs*1.4;
   for(let i=0;i<=16;i++){const v=vs*1.15+vs*0.9*i/16,q=0.5*rho*v*v,T=airThrust(A,v,0),D0=q*A.S*A.cd0,Di1=Math.pow(A.W*AG,2)/(q*A.S*Math.PI*A.ar*A.e);
@@ -6040,7 +6201,7 @@ function airTurn(A,g){const rho=RHO0,vs=airVs(A,0);let best=0,bv=vs*1.4;
 const AIR_STAT_CACHE=new Map();
 function airStats(md,y){const key=[md.f,md.m,md.e,md.n||1,md.c,md.g,md.p,md.a,md.k,md.w,md.role,Math.round(y*4)/4,md.pk||1,md.vk||1].join('|');const hit=AIR_STAT_CACHE.get(key);if(hit)return hit;
   const A=airAero(md,y),P=A.P,vk=md.vk||1;A.vd=airVmax(A,0);
-  const vm=airVmax(A,0)*vk,vs=airVs(A,0),cl=airClimb(A,0)*vk,ceil=airCeil(A)*Math.min(1.05,vk),g=P.f.g*P.m.g*(P.c.id==='c1'?0.95:1);
+  const vm=(P.f.heli?Math.min(airVmax(A,0),P.f.vmax/3.6):airVmax(A,0))*vk,vs=P.f.heli?0:airVs(A,0),cl=airClimb(A,0)*vk,ceil=airCeil(A)*Math.min(1.05,vk),g=P.f.g*P.m.g*(P.c.id==='c1'?0.95:1);
   const T=airTurn(A,g),manK=P.f.man*(P.e.cool==='r'?1.12:P.e.cool==='w'&&A.n===1?0.96:1),turn=T.w>0?2*Math.PI/T.w/manK:99;
   const t1k=cl>0.2?(()=>{let t=0,h=0;while(h<1000&&t<3600){const c=airClimb(A,h);if(c<0.2)return 99;h+=c*10;t+=10;}return t/60;})():99;
   const vc=vm*0.85,range=A.fuelH*vc*3.6*0.92;
@@ -6103,8 +6264,12 @@ function airMktRole(c,role,t,part){const M=AIR_MKT[c];if(!M)return 0;let v=0;
 // авиазаводы страны в этом назначении: вес — выпуск по истории
 function airComps(c,role,t,s){const me=(s||(typeof G!=='undefined'&&G)||{}).pioneer;return (ACOMPS[c]||[]).filter(x=>x.since<=t&&(!x.until||x.until>t)&&(x.mix[role]||0)>0&&!(x.pk&&x.pk===me)).map(x=>({x,w:tabAt(x.v,t)*(x.mix[role]||0)})).filter(o=>o.w>0.01);}
 // союзники и враги в войне 1914–1918 (Россия — до Брестского мира; США — с апреля 1917; Италия — с мая 1915)
-function airWarOn(c,t){if(c==='us')return t>=1917.26&&t<1918.87;if(c==='it')return t>=1915.39&&t<1918.87;if(c==='ru')return t>=1914.58&&t<1918.2;return t>=1914.58&&t<1918.87;}
-function airFoe(a,b,t){if(a===b)return false;if(!airWarOn(a,t)||!airWarOn(b,t))return false;return (a==='de')!==(b==='de');}
+// 0.60, этап 10: Вторая мировая — по датам войны страны (isWar); стороны: Германия, Италия (до сентября 1943 года) и Япония — против
+// Британии, Франции (до июня 1940-го), СССР (с июня 1941-го) и США (с декабря 1941-го). Швеция не воюет
+const AIR_AXIS=(c,t)=>c==='de'||c==='jp'||(c==='it'&&t<1943.67);
+function airWarOn(c,t){if(t>=1930){const y=Math.floor(t+1e-9),m=Math.min(11,Math.floor((t-y)*12+1e-6));return c!=='se'&&typeof isWar==='function'&&isWar(y,m,c)&&!(c==='fr'&&t>=1940.5)&&!(c==='it'&&t>=1943.67);}
+  if(c==='us')return t>=1917.26&&t<1918.87;if(c==='it')return t>=1915.39&&t<1918.87;if(c==='ru')return t>=1914.58&&t<1918.2;return t>=1914.58&&t<1918.87;}
+function airFoe(a,b,t){if(a===b)return false;if(t>=1930){if(!airWarOn(a,t)||!airWarOn(b,t))return false;return AIR_AXIS(a,t)!==AIR_AXIS(b,t);}if(!airWarOn(a,t)||!airWarOn(b,t))return false;return (a==='de')!==(b==='de');}
 // можно ли продавать в стране: враг — нет; Германия 1919–1922 — Версаль (только за границу); Советская Россия — только своя
 function airVersailles(t){return t>=1919.5&&t<1922.4;}
 function airReach(s,c,seg){const t=tNow(s),home=c===s.country;if(airFoe(s.country,c,t))return 0;
@@ -6165,6 +6330,7 @@ function airDesignErr(s,d){const E=[],P=airParts(d),t=tNow(s),role=d.role;
   const n=d.n||1;if(n<P.f.ne[0]||n>P.f.ne[1])E.push(P.f.ne[0]===P.f.ne[1]?`у схемы «${P.f.name}» — ${P.f.ne[0]} мотор`:`моторов у схемы — от ${P.f.ne[0]} до ${P.f.ne[1]}`);
   if(P.f.needMat&&!P.f.needMat.includes(P.m.id))E.push('свободнонесущему крылу нужна металлическая или фанерная конструкция');
   if(P.f.race&&role!=='race')E.push('гоночная схема — только для гоночного аэроплана');
+  if(P.f.jet&&!P.e.jet)E.push(`схеме «${P.f.name}» нужен реактивный мотор`);if(!P.f.jet&&P.e.jet)E.push('реактивный мотор ставят только в реактивную схему');
   if(P.k.seats>P.f.seats+(P.f.ne[1]>1?2:0))E.push(`в схеме «${P.f.name}» нет места для такой кабины`);
   if(P.a.obs&&P.k.seats<2)E.push('для стрелка нужно второе сиденье');
   if((P.a.gun>=0.6&&!P.a.obs)&&P.f.id==='fp'&&P.a.id!=='w3')E.push('у толкающей схемы пулемёт ставят в гондолу — выберите «Пулемёт наблюдателя»');
@@ -24527,7 +24693,7 @@ function flCraft(md,y,o){o=o||{};const st=airStats(md,y),A=st.A,P=A.P,gr=air3dGe
     p:[0,0,0],v:[0,0,0],fw:[0,0,1],up:[0,1,0],rt:[1,0,0],w:[0,0,0],
     thr:0,eng:{run:1,rpm:0,fail:null,smoke:0},dmg:{eng:0,wing:0,tail:0,pil:0,fire:0},hp:1,
     gnd:1,th:gr.gp,sea:st.sea,rail:!!P.g.rail,tr:a0+0.12,al:0,be:0,V:0,n:1,stall:0,drop:0,crash:null,hard:0,
-    ctl:{sx:0,sy:0,rd:0,thr:0,brk:0},brakes:P.g.id==='g3',ovs:0,starts:0,pm:Math.max(40,st.roll*1.5)*Math.PI/180,tractor:!(P.f.id==='fp'||P.f.id==='fc'),
+    ctl:{sx:0,sy:0,rd:0,thr:0,brk:0},brakes:['g3','g5','g6'].includes(P.g.id),ovs:0,starts:0,pm:Math.max(40,st.roll*1.5)*Math.PI/180,tractor:!(P.f.id==='fp'||P.f.id==='fc'),
     tau:0.08+Math.min(0.22,A.W/20000),kA:o.kA||4.6,trimK:o.trimK===undefined?1.4:o.trimK,lvlK:o.lvlK===undefined?1.1:o.lvlK,
     name:md.name,dist:0,air:0,t:0,rnd:o.rnd||Math.random,ai:o.ai||null,team:o.team||0,id:o.id||0,dif:o.dif||flDif()};
   ac.thMax=gr.gp>0.05?gr.gp:0.14;ac.burn=A.hpN*A.P.e.sfc/3600;ac.haz=-Math.log(clamp(st.rel,0.2,0.9999))/3600;return ac;}
@@ -24563,7 +24729,7 @@ function flStep(ac,dt){if(ac.crash)return;const W=flW(),A=ac.A,c=ac.ctl,D=ac.dif
   // подушка у земли: индуктивное сопротивление меньше, когда до земли меньше размаха
   const gb=Math.max(0.5,agl)/ac.gr.span,ge=gb<1?(16*gb*gb)/(1+16*gb*gb):1;
   // винт на малом газу «мельница» — тормозит (крутое планирование без мотора)
-  const CD=A.cd0*(1+ac.dmg.wing*0.6+ac.dmg.tail*0.3)+CL*CL/(Math.PI*A.ar*A.e)*ge+1.25*Math.pow(Math.sin(al),2)*sw+0.5*Math.pow(Math.sin(be),2)+(pw<0.2?ac.gr.propA*0.22*(1-pw/0.2)/S:0);
+  const CD=A.cd0*(typeof airMachK==='function'?airMachK(A,V,rho):1)*(1+ac.dmg.wing*0.6+ac.dmg.tail*0.3)+CL*CL/(Math.PI*A.ar*A.e)*ge+1.25*Math.pow(Math.sin(al),2)*sw+0.5*Math.pow(Math.sin(be),2)+(pw<0.2?ac.gr.propA*0.22*(1-pw/0.2)/S:0);
   let ld=v3x(vh,ac.rt);const ll=l3(ld)||1;ld=[ld[0]/ll,ld[1]/ll,ld[2]/ll];
   const T=pw>0?airThrust(A,Math.max(0,u),h,pw)*(FL.wx?FL.wx.sig:1):0;
   const Lf=qd*S*CL,Df=qd*S*CD,Yf=-qd*S*0.25*Math.sin(be);
@@ -24900,7 +25066,9 @@ function flyRecord(k,md,pid){const s=G;if(!flyCan())return false;const P=airPilo
 function flyFront(m,md,P){if(!flyCan())return false;return flyStart({kind:'war',md,pil:P,fm:m});}
 // 0.49: итог полёта применяется ровно один раз — по «Принять», по «Выход» после итога или по «Прервать»
 function flApplyOnce(M){const ap=M.apply;M.apply=()=>{if(M.applied)return;M.applied=1;if(ap)ap();};return M;}
-function flyStart(cfg){if(FL.on)return true;const s=G;let M;try{M=flMission(cfg);}catch(e){console.error(e);return false;}
+function flyStart(cfg){if(FL.on)return true;const s=G;let M;
+  /* 0.60, этап 10: полёт на вертолёте пока не показывается — только расчёт */
+  if(cfg&&cfg.md&&typeof airParts==='function'&&airParts(cfg.md).f.heli){try{pendingToasts.push('🚁 Полёт на вертолёте пока не показывается');}catch(_){}return false;}try{M=flMission(cfg);}catch(e){console.error(e);return false;}
   flApplyOnce(M);
   const el=flyEl(),cv=document.getElementById('rgl');if(!cv)return false;let ok=false;try{ok=g3Init(cv);}catch(e){ok=false;}if(!ok)return false;
   FL.on=true;FL.cfg=cfg;FL.mi=M;FL.paused=false;FL.t=0;FL.k=1;FL.noFail=false;FL.wind=[0,0,0];FL.wx=null;FL.fire=false;FL.bomb=false;
@@ -29373,7 +29541,7 @@ function mPhotographer(M,o){mPerson3(M,Object.assign({},o,{hands:'down',item:''}
 const AIR3D_CACHE=new Map(),AIR3G_CACHE=new Map();
 function air3dKey(md,y,c){return [md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.paint,Math.floor(y),c||''].join('|');}
 function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.p,Math.floor(y*4)].join('|');let G=AIR3G_CACHE.get(key);if(G)return G;
-  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk'].includes(f)?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
+  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk','fa','ff','fh','fj','fsw','fjl','fhe'].includes(f)?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
   const wS=A.S/nW,b=Math.max(5,Math.sqrt(wS*P.f.ar)*(nW===2?1.03:1)),ch=wS/b;
   const L=f==='fp'||f==='fc'?Math.max(7,b*0.82):f==='fw'?clamp(b*0.62+3,8,22):nW>=2?clamp(b*0.68+0.8,5,24):clamp(b*0.74+1.6,5.2,24);
   const fwd=big?clamp(Math.sqrt(A.W)/30,1.3,2.6):clamp(0.62+A.W/3500,0.7,1.15),fh=big?fwd*1.25:fwd*1.18,gap=clamp(ch*1.05,1.2,2.6),e=P.e,hp=e.hp;
@@ -29391,13 +29559,15 @@ function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md
     for(let i=0;i<Math.max(1,A.n);i++){const ex=A.n>1?(i?-1:1)*clamp(b*0.12,1.6,3):0;G.props.push({x:ex,y:(uy+ly)/2+0.1,z:0.85,r:clamp(1.2+hp/400,1.2,2),dir:i?-1:1});}
     G.eye=[0.35,0.5,G.hl*0.42-0.6];gearY=1.05;wheelZ=0;skidY=1.05;skidZ=-1;}
   else{const zn=L*0.33,zt=-L*0.67,zf=zn+(e.cool==='r'?0.5:e.cool==='a'?0.3:0.56),zc=zn-(big?2.6:1.7),zl=(big?0.4:0.25)+ch*0.35;Object.assign(G,{lay:'pull',zn,zt,zf,zc,zl});G.zNose=zf+0.2;
-    const pr=clamp(1.05+Math.sqrt(hp)/18,1.1,f==='fr'?1.4:1.9),wingEng=(f==='fx'||f==='fk')&&A.n>1,nose=!wingEng||A.n%2===1;G.noseEng=nose;
+    const pr=clamp(1.05+Math.sqrt(hp)/18,1.1,f==='fr'?1.4:1.9),wingEng=['fx','fk','fa','fh','fj','fjl'].includes(f)&&A.n>1,nose=!wingEng||A.n%2===1;G.noseEng=nose;
     if(nose)G.props.push({x:0,y:0,z:zf+0.12,r:pr,dir:1});
     if(wingEng){const per=Math.floor(A.n/2),hi=f==='fk'&&P.m.id!=='m4';for(const sd of [1,-1])for(let j=0;j<per;j++){const ex=sd*clamp(b*(f==='fk'?0.13:0.12+j*0.1),1.8,6),ey=f==='fk'?(hi?fh*0.55-0.75:-fh*0.38+0.1):fh*0.5+gap*0.37+0.1;
       G.props.push({x:ex,y:ey,z:zl+(f==='fk'?0.95:0.25),r:clamp(1+hp/350,1,1.8),dir:sd,eng:[ex,ey,zl+(f==='fk'?0.3:-0.4)]});}}
     G.eye=P.k.closed?[0,fh*0.42,zc+0.6]:f==='fr'?[0,fh*0.62,zc-0.2]:[0,fh*0.62+0.12,zc];
     if(!G.sea){const r=clamp(0.3+A.W/9000,0.32,0.75),gy=-fh*0.5-(big?1.4:0.95);G.wheelR=r;G.gy=gy;G.gz=zn-(big?2.4:1.35);gearY=-(gy-r);wheelZ=G.gz;skidZ=zt+0.8;skidY=Math.max(0.25,gearY-Math.tan(gpD)*(wheelZ-skidZ));}
     else{const yy=-fh*0.5-1.25;G.floatY=yy;gearY=-(yy-0.24);wheelZ=zn-1.8;skidY=gearY;skidZ=-L*0.5;}}
+  // 0.60, этап 10: у реактивного винта нет (мотор в гондоле или в фюзеляже); на носовом колесе самолёт стоит ровно
+  if(P.e.jet)G.props=[];if(P.g.id==='g6'){skidY=gearY;}
   const gp=clamp(Math.atan2(gearY-skidY,Math.max(0.5,wheelZ-skidZ)),0,0.3);
   G.gear={gearY,wheelZ,skidY,skidZ,gp,span:b,len:L,zNose:G.zNose,propA:G.props.reduce((a,p)=>a+Math.PI*p.r*p.r,0)};
   if(AIR3G_CACHE.size>200)AIR3G_CACHE.clear();AIR3G_CACHE.set(key,G);return G;}

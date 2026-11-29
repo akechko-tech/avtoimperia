@@ -5,7 +5,7 @@
 const AIR3D_CACHE=new Map(),AIR3G_CACHE=new Map();
 function air3dKey(md,y,c){return [md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.paint,Math.floor(y),c||''].join('|');}
 function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.p,Math.floor(y*4)].join('|');let G=AIR3G_CACHE.get(key);if(G)return G;
-  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk'].includes(f)?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
+  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk','fa','ff','fh','fj','fsw','fjl','fhe'].includes(f)?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
   const wS=A.S/nW,b=Math.max(5,Math.sqrt(wS*P.f.ar)*(nW===2?1.03:1)),ch=wS/b;
   const L=f==='fp'||f==='fc'?Math.max(7,b*0.82):f==='fw'?clamp(b*0.62+3,8,22):nW>=2?clamp(b*0.68+0.8,5,24):clamp(b*0.74+1.6,5.2,24);
   const fwd=big?clamp(Math.sqrt(A.W)/30,1.3,2.6):clamp(0.62+A.W/3500,0.7,1.15),fh=big?fwd*1.25:fwd*1.18,gap=clamp(ch*1.05,1.2,2.6),e=P.e,hp=e.hp;
@@ -23,13 +23,15 @@ function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md
     for(let i=0;i<Math.max(1,A.n);i++){const ex=A.n>1?(i?-1:1)*clamp(b*0.12,1.6,3):0;G.props.push({x:ex,y:(uy+ly)/2+0.1,z:0.85,r:clamp(1.2+hp/400,1.2,2),dir:i?-1:1});}
     G.eye=[0.35,0.5,G.hl*0.42-0.6];gearY=1.05;wheelZ=0;skidY=1.05;skidZ=-1;}
   else{const zn=L*0.33,zt=-L*0.67,zf=zn+(e.cool==='r'?0.5:e.cool==='a'?0.3:0.56),zc=zn-(big?2.6:1.7),zl=(big?0.4:0.25)+ch*0.35;Object.assign(G,{lay:'pull',zn,zt,zf,zc,zl});G.zNose=zf+0.2;
-    const pr=clamp(1.05+Math.sqrt(hp)/18,1.1,f==='fr'?1.4:1.9),wingEng=(f==='fx'||f==='fk')&&A.n>1,nose=!wingEng||A.n%2===1;G.noseEng=nose;
+    const pr=clamp(1.05+Math.sqrt(hp)/18,1.1,f==='fr'?1.4:1.9),wingEng=['fx','fk','fa','fh','fj','fjl'].includes(f)&&A.n>1,nose=!wingEng||A.n%2===1;G.noseEng=nose;
     if(nose)G.props.push({x:0,y:0,z:zf+0.12,r:pr,dir:1});
     if(wingEng){const per=Math.floor(A.n/2),hi=f==='fk'&&P.m.id!=='m4';for(const sd of [1,-1])for(let j=0;j<per;j++){const ex=sd*clamp(b*(f==='fk'?0.13:0.12+j*0.1),1.8,6),ey=f==='fk'?(hi?fh*0.55-0.75:-fh*0.38+0.1):fh*0.5+gap*0.37+0.1;
       G.props.push({x:ex,y:ey,z:zl+(f==='fk'?0.95:0.25),r:clamp(1+hp/350,1,1.8),dir:sd,eng:[ex,ey,zl+(f==='fk'?0.3:-0.4)]});}}
     G.eye=P.k.closed?[0,fh*0.42,zc+0.6]:f==='fr'?[0,fh*0.62,zc-0.2]:[0,fh*0.62+0.12,zc];
     if(!G.sea){const r=clamp(0.3+A.W/9000,0.32,0.75),gy=-fh*0.5-(big?1.4:0.95);G.wheelR=r;G.gy=gy;G.gz=zn-(big?2.4:1.35);gearY=-(gy-r);wheelZ=G.gz;skidZ=zt+0.8;skidY=Math.max(0.25,gearY-Math.tan(gpD)*(wheelZ-skidZ));}
     else{const yy=-fh*0.5-1.25;G.floatY=yy;gearY=-(yy-0.24);wheelZ=zn-1.8;skidY=gearY;skidZ=-L*0.5;}}
+  // 0.60, этап 10: у реактивного винта нет (мотор в гондоле или в фюзеляже); на носовом колесе самолёт стоит ровно
+  if(P.e.jet)G.props=[];if(P.g.id==='g6'){skidY=gearY;}
   const gp=clamp(Math.atan2(gearY-skidY,Math.max(0.5,wheelZ-skidZ)),0,0.3);
   G.gear={gearY,wheelZ,skidY,skidZ,gp,span:b,len:L,zNose:G.zNose,propA:G.props.reduce((a,p)=>a+Math.PI*p.r*p.r,0)};
   if(AIR3G_CACHE.size>200)AIR3G_CACHE.clear();AIR3G_CACHE.set(key,G);return G;}

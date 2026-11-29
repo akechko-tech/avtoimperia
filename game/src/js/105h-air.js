@@ -11,24 +11,29 @@ function airParts(md){return {f:byId(AIR_FRAME,md.f)||AIR_FRAME[1],m:byId(AIR_MA
 function airPowK(e,h){const s=airSig(h),k=1.132*s-0.132;return clamp(e&&e.alt?k*e.alt:k,0,1);}
 // аэродинамика и вес — основа и для экономики, и для 3D-полёта
 function airAero(md,y){const P=airParts(md),n=Math.max(1,md.n||1),role=md.role||'sport';
-  const hp=P.e.hp*n,engKg=P.e.kg*n,seats=Math.max(P.k.seats,P.a.obs?2:1),fuelH=(AIR_END[role]||2)*(P.k.fuel||1);
+  const hp=P.e.hp*n,engKg=P.e.kg*n,seats=Math.max(P.k.seats,P.a.obs?2:1),fuelH=(AIR_END[role]||2)*(P.k.fuel||1)*(P.e.jet?0.5:1);
   const crew=P.f.ne[1]>1&&n>1&&role==='bomb'?2+n:seats,fuel=hp*0.75*P.e.sfc*fuelH,pay=crew*80+(P.k.mail||0)+(P.a.bomb||0)+P.a.kg+P.k.kg+10;
   const gw=P.f.boat?0:P.g.wf,gd=P.f.boat?0:P.g.drag,af=Math.min(0.62,P.f.af*P.m.wk+gw+(n>1?0.01*(n-1):0)),W=(engKg+fuel+pay)/(1-af);
-  const wl=tabAt(AIR_WL,y)*(AIR_WL_R[role]||1)*P.w.wl*(P.f.race?1.25:1),S=W/wl;
+  const wl=(P.f.wlY?tabAt(P.f.wlY,y):P.f.wl||tabAt(AIR_WL,y)*(AIR_WL_R[role]||1))*P.w.wl*(P.f.race?1.25:1),S=W/wl;   /* 0.60, этап 10: у схем 1930-х и позже — своя нагрузка на крыло */
   const clm=tabAt(AIR_CLM,y)+P.f.clm+(P.w.id==='big'?0.05:0);
   const cd0=(1+4/Math.max(4,S))*P.f.cd0*tabAt(AIR_CDE,y)*P.m.cd+gd+(P.a.bomb>0?0.004:0)+(P.e.cool==='w'?0.004:P.e.cool==='a'?0.003:0.002)+(n>1?0.004*(n-1):0)+(P.k.closed?0.002:0);
-  return {P,n,role,hp:hp*(P.e.cool==='r'?0.92:1)*(P.e.pe||1),hpN:hp,engKg,seats,crew,fuel,fuelH,pay,af,W,S,wl,clm,cd0,ar:P.f.ar,e:P.f.e,eta:P.p.eff*(md.pk||1),strK:P.m.g};}
+  return {P,n,role,jet:!!P.e.jet,mc:P.f.mc||0.66,hp:hp*(P.e.cool==='r'?0.92:1)*(P.e.pe||1),hpN:hp,engKg,seats,crew,fuel,fuelH,pay,af,W,S,wl,clm,cd0,ar:P.f.ar,e:P.f.e,eta:P.p.eff*(md.pk||1),strK:P.m.g};}
 // сопротивление (Н) на скорости V (м/с) при плотности rho
-function airDrag(A,V,rho,n){const q=0.5*rho*V*V;return q*A.S*A.cd0+Math.pow((n||1)*A.W*AG,2)/(q*A.S*Math.PI*A.ar*A.e);}
+/* 0.60, этап 10: волновой кризис — после числа Маха схемы (у прямого крыла ~0,7, у стреловидного ~0,88) вредное сопротивление растёт;
+   за скоростью звука держится примерно ровным. Скорость звука — по плотности (стандартная атмосфера) */
+function airMachK(A,V,rho){const sg=rho/RHO0,a=340.3*Math.sqrt(Math.max(0.7519,Math.pow(Math.max(0.05,sg),0.235))),M=V/a,mc=A.mc||0.66;if(M<=mc)return 1;
+  const m1=Math.min(M,1.05),k=1+25*(m1-mc)*(m1-mc);return M<=1.05?k:k*(1-0.15*Math.min(1,(M-1.05)));}
+function airDrag(A,V,rho,n){const q=0.5*rho*V*V;return q*A.S*A.cd0*airMachK(A,V,rho)+Math.pow((n||1)*A.W*AG,2)/(q*A.S*Math.PI*A.ar*A.e);}
 // тяга винта (Н): на расчётной скорости vd — КПД × мощность / скорость; на месте — в 1,6 раза больше (у медленного аэроплана — около 40 Н на л.с., у гоночного — 7);
 // выше расчётной скорости (пикирование) винт быстро «разгружается». Без vd (подбор винта) — чистая мощность
-function airThrust(A,V,h,thr){const k=airPowK(A.P.e,h||0)*(thr===undefined?1:thr),P=A.hp*745.7*k;if(!A.vd)return P*A.eta/Math.max(V,1);
+function airThrust(A,V,h,thr){if(A.jet){const e=A.P.e,t=thr===undefined?1:thr,sg=Math.pow(airSig(h||0),0.7),kg=t>=0.98&&e.ab&&!A.P.f.noab?e.ab:e.hp*t;return kg*A.n*AG*sg;}   /* 0.60, этап 10: реактивный — тяга почти не зависит от скорости, падает с плотностью; полный газ — с форсажем */
+  const k=airPowK(A.P.e,h||0)*(thr===undefined?1:thr),P=A.hp*745.7*k;if(!A.vd)return P*A.eta/Math.max(V,1);
   const T1=P*A.eta/A.vd,u=Math.max(0,V)/A.vd;return u<=1?T1*(1.6-0.6*Math.pow(u,1.3)):T1*Math.max(0.2,1-2*(u-1));}
-function airVmax(A,h){const rho=RHO0*airSig(h);let lo=3,hi=320;for(let i=0;i<40;i++){const v=(lo+hi)/2;if(airThrust(A,v,h)>airDrag(A,v,rho))lo=v;else hi=v;}return lo;}
+function airVmax(A,h){const rho=RHO0*airSig(h);let lo=3,hi=A.jet?900:320;for(let i=0;i<40;i++){const v=(lo+hi)/2;if(airThrust(A,v,h)>airDrag(A,v,rho))lo=v;else hi=v;}return lo;}
 function airVs(A,h){return Math.sqrt(2*A.W*AG/(RHO0*airSig(h||0)*A.S*A.clm));}
 function airClimb(A,h){const rho=RHO0*airSig(h),vs=Math.sqrt(2*A.W*AG/(rho*A.S*A.clm)),vm=airVmax(A,h);if(vm<vs*1.05)return -1;let best=-9;
   for(let i=0;i<=24;i++){const v=vs*1.15+(vm-vs*1.15)*i/24;if(v<=0)continue;const ex=(airThrust(A,v,h)-airDrag(A,v,rho))*v/(A.W*AG);if(ex>best)best=ex;}return best;}
-function airCeil(A){if(airClimb(A,0)<0.5)return 0;let lo=0,hi=14000;for(let i=0;i<22;i++){const h=(lo+hi)/2;if(airClimb(A,h)>=0.5)lo=h;else hi=h;}return lo;}
+function airCeil(A){if(airClimb(A,0)<0.5)return 0;let lo=0,hi=A.jet?26000:16000;for(let i=0;i<22;i++){const h=(lo+hi)/2;if(airClimb(A,h)>=0.5)lo=h;else hi=h;}return lo;}
 // установившийся вираж на земле: перегрузка, при которой тяги хватает, не больше прочности и наибольшей подъёмной силы
 function airTurn(A,g){const rho=RHO0,vs=airVs(A,0);let best=0,bv=vs*1.4;
   for(let i=0;i<=16;i++){const v=vs*1.15+vs*0.9*i/16,q=0.5*rho*v*v,T=airThrust(A,v,0),D0=q*A.S*A.cd0,Di1=Math.pow(A.W*AG,2)/(q*A.S*Math.PI*A.ar*A.e);
@@ -41,7 +46,7 @@ function airTurn(A,g){const rho=RHO0,vs=airVs(A,0);let best=0,bv=vs*1.4;
 const AIR_STAT_CACHE=new Map();
 function airStats(md,y){const key=[md.f,md.m,md.e,md.n||1,md.c,md.g,md.p,md.a,md.k,md.w,md.role,Math.round(y*4)/4,md.pk||1,md.vk||1].join('|');const hit=AIR_STAT_CACHE.get(key);if(hit)return hit;
   const A=airAero(md,y),P=A.P,vk=md.vk||1;A.vd=airVmax(A,0);
-  const vm=airVmax(A,0)*vk,vs=airVs(A,0),cl=airClimb(A,0)*vk,ceil=airCeil(A)*Math.min(1.05,vk),g=P.f.g*P.m.g*(P.c.id==='c1'?0.95:1);
+  const vm=(P.f.heli?Math.min(airVmax(A,0),P.f.vmax/3.6):airVmax(A,0))*vk,vs=P.f.heli?0:airVs(A,0),cl=airClimb(A,0)*vk,ceil=airCeil(A)*Math.min(1.05,vk),g=P.f.g*P.m.g*(P.c.id==='c1'?0.95:1);
   const T=airTurn(A,g),manK=P.f.man*(P.e.cool==='r'?1.12:P.e.cool==='w'&&A.n===1?0.96:1),turn=T.w>0?2*Math.PI/T.w/manK:99;
   const t1k=cl>0.2?(()=>{let t=0,h=0;while(h<1000&&t<3600){const c=airClimb(A,h);if(c<0.2)return 99;h+=c*10;t+=10;}return t/60;})():99;
   const vc=vm*0.85,range=A.fuelH*vc*3.6*0.92;
@@ -104,8 +109,12 @@ function airMktRole(c,role,t,part){const M=AIR_MKT[c];if(!M)return 0;let v=0;
 // авиазаводы страны в этом назначении: вес — выпуск по истории
 function airComps(c,role,t,s){const me=(s||(typeof G!=='undefined'&&G)||{}).pioneer;return (ACOMPS[c]||[]).filter(x=>x.since<=t&&(!x.until||x.until>t)&&(x.mix[role]||0)>0&&!(x.pk&&x.pk===me)).map(x=>({x,w:tabAt(x.v,t)*(x.mix[role]||0)})).filter(o=>o.w>0.01);}
 // союзники и враги в войне 1914–1918 (Россия — до Брестского мира; США — с апреля 1917; Италия — с мая 1915)
-function airWarOn(c,t){if(c==='us')return t>=1917.26&&t<1918.87;if(c==='it')return t>=1915.39&&t<1918.87;if(c==='ru')return t>=1914.58&&t<1918.2;return t>=1914.58&&t<1918.87;}
-function airFoe(a,b,t){if(a===b)return false;if(!airWarOn(a,t)||!airWarOn(b,t))return false;return (a==='de')!==(b==='de');}
+// 0.60, этап 10: Вторая мировая — по датам войны страны (isWar); стороны: Германия, Италия (до сентября 1943 года) и Япония — против
+// Британии, Франции (до июня 1940-го), СССР (с июня 1941-го) и США (с декабря 1941-го). Швеция не воюет
+const AIR_AXIS=(c,t)=>c==='de'||c==='jp'||(c==='it'&&t<1943.67);
+function airWarOn(c,t){if(t>=1930){const y=Math.floor(t+1e-9),m=Math.min(11,Math.floor((t-y)*12+1e-6));return c!=='se'&&typeof isWar==='function'&&isWar(y,m,c)&&!(c==='fr'&&t>=1940.5)&&!(c==='it'&&t>=1943.67);}
+  if(c==='us')return t>=1917.26&&t<1918.87;if(c==='it')return t>=1915.39&&t<1918.87;if(c==='ru')return t>=1914.58&&t<1918.2;return t>=1914.58&&t<1918.87;}
+function airFoe(a,b,t){if(a===b)return false;if(t>=1930){if(!airWarOn(a,t)||!airWarOn(b,t))return false;return AIR_AXIS(a,t)!==AIR_AXIS(b,t);}if(!airWarOn(a,t)||!airWarOn(b,t))return false;return (a==='de')!==(b==='de');}
 // можно ли продавать в стране: враг — нет; Германия 1919–1922 — Версаль (только за границу); Советская Россия — только своя
 function airVersailles(t){return t>=1919.5&&t<1922.4;}
 function airReach(s,c,seg){const t=tNow(s),home=c===s.country;if(airFoe(s.country,c,t))return 0;
@@ -166,6 +175,7 @@ function airDesignErr(s,d){const E=[],P=airParts(d),t=tNow(s),role=d.role;
   const n=d.n||1;if(n<P.f.ne[0]||n>P.f.ne[1])E.push(P.f.ne[0]===P.f.ne[1]?`у схемы «${P.f.name}» — ${P.f.ne[0]} мотор`:`моторов у схемы — от ${P.f.ne[0]} до ${P.f.ne[1]}`);
   if(P.f.needMat&&!P.f.needMat.includes(P.m.id))E.push('свободнонесущему крылу нужна металлическая или фанерная конструкция');
   if(P.f.race&&role!=='race')E.push('гоночная схема — только для гоночного аэроплана');
+  if(P.f.jet&&!P.e.jet)E.push(`схеме «${P.f.name}» нужен реактивный мотор`);if(!P.f.jet&&P.e.jet)E.push('реактивный мотор ставят только в реактивную схему');
   if(P.k.seats>P.f.seats+(P.f.ne[1]>1?2:0))E.push(`в схеме «${P.f.name}» нет места для такой кабины`);
   if(P.a.obs&&P.k.seats<2)E.push('для стрелка нужно второе сиденье');
   if((P.a.gun>=0.6&&!P.a.obs)&&P.f.id==='fp'&&P.a.id!=='w3')E.push('у толкающей схемы пулемёт ставят в гондолу — выберите «Пулемёт наблюдателя»');
