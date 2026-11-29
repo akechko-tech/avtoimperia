@@ -1,0 +1,6 @@
+== job voice
+voice done 14 new lines; total 5554
+== job voice took 15 s
+== job publish
+publish: голос и музыка уходят в релизы отдельным шагом workflow (tools/media/publish.py)
+== job publish took 0 s
