@@ -252,7 +252,7 @@ function yearRecord(s,y){const R=s.yrec=s.yrec||{};
   s.models.forEach(m=>{const t=m.totalSold||0;cur[m.id]=t;const d=Math.max(0,t-(prevT[m.id]||0));sum+=d;if(d>bv){bv=d;best=m;}});s.ytot=cur;
   const sold=had?sum:(s.peakLast||0);if(!had)bv=Math.min(bv,sold);
   let place=0,ahead='';try{const t=legacyTable(s);place=t.place;const a=t.rows[t.place-2];ahead=a?a.n:'';}catch(e){}
-  const flv=FLAVOR.filter(f=>f[0]===y&&f[3]&&IMG[f[3]]).slice(-2).map(f=>f[2]);
+  const flv=FLAVOR.filter(f=>f[0]===y&&flvFor(s,f)&&f[3]&&IMG[f[3]]).slice(-2).map(f=>f[2]);
   // 0.30: чемпионы года — марка (зачёт прессы, чемпионат мира, AAA) и гонщик года
   const champ=[];Object.keys(s.season||{}).forEach(k=>{const ch=s.season[k];if(!ch||!ch.done||!ch.win)return;const id=Object.keys(CHAMPS).find(q=>k===champKey(q,y));if(!id)return;champ.push({name:CHAMPS[id].name(y),win:ch.win,you:ch.win===s.company?1:0});});
   const D=s.dch&&s.dch[y],dch=D&&D.done&&D.win?{n:D.win,mq:D.wmq||'',id:D.wid||'',mine:D.mine?1:0,w:((dchTable(s,y)[0])||{}).w||0}:null;

@@ -120,6 +120,7 @@ function month(){const act=G.models.filter(m=>m.status==='prod'),dev=G.models.fi
   if(RDX)labMonth();if(RACE){raceCarMonth();raceMonth();}
   if(FORD)try{supMonth();}catch(e){if(!QUIET)console.log('sup',e.message);}
   if(LOW&&G.m%3===1)act.forEach(m=>{const bp=bestPriceFor(m,G).price||m.price,uc=unitCost(m,G);m.price=Math.round(Math.max(uc*1.12/(1-DEALER_MARGIN),bp*0.9)/10)*10;});}
+const RUSTAY=${process.env.RUSTAY?1:0};
 const FUNDS=${JSON.stringify(/^[YH]$/.test(process.env.FUNDS||'')?process.env.FUNDS:'N')};
 function pickChoice(ev){const K=ev.choices.map(c=>c[1]);
   if(K.includes('domScreen'))return 'ok';
@@ -130,7 +131,7 @@ function pickChoice(ev){const K=ev.choices.map(c=>c[1]);
   if(K.includes('jp:lic'))return 'jp:lic';
   if(K.some(k=>/^w2:sh:/.test(k)))return K.includes('w2:sh:1')?'w2:sh:1':K.includes('w2:sh:0.25')?'w2:sh:0.25':K[0];   // 0.60, этап 7: война — весь завод армии; оборона без войны (США 1940-го, Корея) — четверть, как по истории
   if(K.includes('dxSim'))return 'dxSim';
-  if(K.includes('ru:emig'))return 'ru:emig';if(K.some(k=>/^ru:to:/.test(k)))return 'ru:to:fr';
+  if(K.includes('ru:emig'))return RUSTAY&&K.includes('ru:stay')?'ru:stay':'ru:emig';   // 0.60, этап 8: RUSTAY=1 — остаться в России (директор при плане)if(K.some(k=>/^ru:to:/.test(k)))return 'ru:to:fr';
   if(K.includes('tskip')&&G.tenderNow){const o=G.tenderNow,md=G.models.find(m=>m.id===o.md),uc=md?unitCost(md,G):1e9,room=G.cash+Math.max(0,maxLoan(G)-G.loan)*0.5;
     if(o.bids[0]>=uc*1.12&&room>uc*o.n*0.6)return 'tbid0';if(o.bids[1]>=uc*1.12&&room>uc*o.n*0.6)return 'tbid1';return 'tskip';}
   if(K.includes('show0')&&G.showNow){const sh=SHOWS.find(x=>x.id===G.showNow);if(!sh)return 'show0';const c2=standCost(sh,G,true),c1=standCost(sh,G,false);return G.cash>c2*12?'show2':G.cash>c1*8?'show1':'show0';}

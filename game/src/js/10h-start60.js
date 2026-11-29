@@ -38,7 +38,7 @@ function startTech(s,y,big){const T={},KS=big?Object.keys(TECH):START_TECH,lag=b
       if(nx.need&&Object.keys(nx.need).some(n=>(T[n]||0)<nx.need[n]))continue;T[k]=cur+1;ch=true;}}
   if(Object.keys(T).length)s.tech=Object.assign(s.tech||{},T);return T;}
 // первая машина: легенда марки, ближайшая к году старта, иначе — машина по образцу своего времени (эталон класса двухлетней давности)
-function startLegendPick(s,kind){const L=legendsOf(s).filter(x=>x.y<=s.y+1&&(x.kind==='people'||x.kind==='middle'||x.kind===kind)&&!legendMissing(s,x).length);return L.length?L[L.length-1]:null;}
+function startLegendPick(s,kind){const L=legendsOf(s).filter(x=>x.y<=s.y+1&&!x.nostart&&(x.kind==='people'||x.kind==='middle'||x.kind===kind)&&!legendMissing(s,x).length);return L.length?L[L.length-1]:null;}
 // пока народного класса в стране почти нет (до начала 1900-х), первая машина идёт в средний — как у мастерской 1895 года
 function startTrim(s,t){if(t!=='t0')return t;let n=0;try{n=segAnnual(s.country,'people',s);}catch(_){}return n<300?'t1':t;}
 // машина «по образцу своего времени»: лучшая по прибыли из деталей, которые уже продаются, — та же кнопка «Самая прибыльная», что в конструкторе.

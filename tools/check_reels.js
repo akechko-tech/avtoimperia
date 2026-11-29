@@ -17,7 +17,7 @@ for(const f of files){const before=new Set(Object.keys(REELS));
   try{eval(fs.readFileSync(f,'utf8'));}catch(e){err(f,'*','не читается: '+e.message);continue;}
   for(const k of Object.keys(REELS)){if(before.has(k))continue;const R=REELS[k];nReels++;
     if(!R||typeof R.t!=='string'||!Array.isArray(R.sh)){err(f,k,'нет t или sh');continue;}
-    if(R.y!==undefined&&!(R.y>=1880&&R.y<=1935))err(f,k,'год y вне 1880–1935');
+    if(R.y!==undefined&&!(R.y>=1880&&R.y<=1960))err(f,k,'год y вне 1880–1960');/* 0.60: партия до 1960 года */
     if(R.mus&&!MUS.has(R.mus))err(f,k,'mus: '+R.mus);
     let w=0,voiced=0;
     R.sh.forEach((s,i)=>{const id=k+' #'+i;
@@ -25,7 +25,9 @@ for(const f of files){const before=new Set(Object.keys(REELS));
       if(s.d!==undefined&&!DIAGS.has(s.d))err(f,id,'нет такого чертежа d: '+s.d);
       if(!kinds.length)err(f,id,'кадр без типа (c/v/i/plant/car/q/d)');
       if(s.v!==undefined&&!TAGS.has(s.v))err(f,id,'неизвестная метка кинохроники v: '+s.v);
-      if(s.i!==undefined&&!IMGK.has(s.i)&&!XPH[s.i])err(f,id,'нет такого фото i: '+s.i+(String(s.i).startsWith('x:')?' (впишите файл Викисклада в tools/reels_input/photos_*.json)':''));
+      // 0.60, этап 11: у роликов 1930–1960 годов снимок по статье Википедии приходит при запуске (allTitles) — замечание, а не ошибка
+      if(s.i!==undefined&&!IMGK.has(s.i)&&!XPH[s.i]&&R.y>=1930&&!String(s.i).startsWith('x:'))wrn(f,id,'снимок придёт из Википедии при запуске: '+s.i);
+      else if(s.i!==undefined&&!IMGK.has(s.i)&&!XPH[s.i])err(f,id,'нет такого фото i: '+s.i+(String(s.i).startsWith('x:')?' (впишите файл Викисклада в tools/reels_input/photos_*.json)':''));
       if(s.say!==undefined){const t=String(s.say);voiced++;
         if(/\{(co|city|y|name)\}/.test(t))err(f,id,'в тексте диктора нельзя {co}/{city}/{y}/{name}');
         const dig=t.replace(/\b1[89]\d\d(?=\s*год(?:а|у|ом|ах|ов|ы)?(?![а-яё]))/g,'');
