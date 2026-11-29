@@ -91,7 +91,7 @@ function surfAt(c){const T=R3.T,n=T.n,i=c.idx,j=T.closed?(i+(c.segT>=0?1:n-1))%n
   return y;}
 // Радиус тени-подушки по типу предмета
 const R3SIZE={plane:4.5,oak:4.5,elm:4,poplar:1.6,cypress:1.2,olive:2.8,pine:3.2,fir:2.2,birch:2,palm:2,house_fr:6,farm_fr:6,house_it:6,fachwerk:6,cottage:5,pub:5,farm_us:6.5,barn:7,izba:5,villa:7,cafe:6,church:8,stand:8,pits:7,
-  church_ru:9,church_uk:8,church_us:8,church_at:8,campanile:3.5,minaret:6,house_ly:6,cottage_ie:5,mill_ru:3,stog:2.2,cactus:1.2,well:1.2};
+  church_ru:9,church_uk:8,church_us:8,church_at:8,campanile:3.5,minaret:6,house_ly:6,cottage_ie:5,mill_ru:3,house_se:5,house_jp:5.5,torii:3.6,stog:2.2,cactus:1.2,well:1.2};
 /* ---------- покрытие дороги по участку: в городах до 1920-х — брусчатка ---------- */
 function r3dTexKey(i){const T=R3.T,t=T.terrAt(i);return R3.town[i]&&T.rc.y<1922&&(t==='dirt'||t==='macadam'||t==='mount'||t==='mud')?'pave':t;}
 /* ---------- заготовки: деревья, камни, мелочи у дороги ---------- */

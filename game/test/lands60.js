@@ -13,7 +13,7 @@ CK(OLD.every(c=>!COUNTRIES[c].new60),'прежние шесть стран не 
   // тексты — свои, а не подставленные от соседа
   const same=[];['MAST','CSTART_TIP','MSTART_TIP','AMATEUR','RX_SPONS','AW_CLUB','PLANT_SIGN','RIVERS','TRIAL_ROUTES','MREC_VENUE','BOND','FARM_FIRM','MA_INVESTORS'].forEach(n=>NEW.forEach(c=>OLD.forEach(o=>{if(T[n][c]===T[n][o]||JSON.stringify(T[n][c])===JSON.stringify(T[n][o]))same.push(n+'.'+c+'='+o);})));
   CK(!same.length,'названия, фамилии, маршруты и газеты у новых стран свои'+(same.length?' — совпали: '+same.join(', '):''));
-  CK(SCEN_SETS.cz===SCEN_SETS.at&&SCEN_SETS.se===SCEN_SETS.de&&SCEN_SETS.jp===SCEN_SETS.cn,'картинка до своей — от ближайшей страны: Чехия как Австрия, Швеция как Германия, Япония как Китай');}
+  CK(SCEN_SETS.cz!==SCEN_SETS.at&&SCEN_SETS.se!==SCEN_SETS.de&&SCEN_SETS.jp!==SCEN_SETS.cn&&FW_ST.cz===FW_ST.de&&AIR_MARK.jp===AIR_MARK.uk,'улицы — свои (этап 6, часть 3; подробно — look60); авиация до этапа 10 — от ближайшей страны');}
 /* ---------- 2. рынок по источникам ---------- */
 CK(tabAt(MKT.jp,1960)===145227&&tabAt(MKT.jp,1955)===20055&&tabAt(MKT_TRUCK.jp,1960)>200000,'Япония: легковых в 1955 году — 20 055, в 1960-м — 145 227 (JAMA), грузовиков больше, чем легковых');
 CK(tabAt(MKT.se,1955)===127749&&tabAt(MKT.se,1960)===159829,'Швеция: продажи 1955 и 1960 годов — 127 749 и 159 829');

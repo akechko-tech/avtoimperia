@@ -17,7 +17,7 @@ const LMK_ST={fr:['#b8b09f','#e6dcc4','#a04a36','#59606b','#efe6d2'],be:['#aaa29
   de:['#a39c8e','#ece4d0','#a0452f','#9e432d','#f2ece0'],at:['#b3ab9c','#f0e8d4','#a04a34','#9a3f2c','#f6f1e6'],ch:['#a69a90','#efe6d2','#a04a34','#9c4a32','#f4eee2'],
   it:['#c9bda5','#e3c08e','#a85a3c','#ad5638','#f1e6cf'],mc:['#cdc3ad','#ead2a6','#a85a3c','#ad5638','#f4ead6'],es:['#c4b18c','#ece2cc','#a85a3c','#a9563a','#f2e8d4'],
   uk:['#aaa395','#e4dccb','#9a4532','#4f555e','#e8e0cc'],ie:['#9a958b','#efece2','#984634','#4c5058','#e6e2d6'],us:['#b5ad9c','#f2efe8','#9a4634','#50565f','#ffffff'],
-  ru:['#b0a898','#f2eee4','#a8432f','#4f7a5a','#ffffff'],cn:['#8e8b84','#d8d0c0','#8a8680','#4a5058','#b8322a'],ly:['#cbbf9f','#f2ede2','#b07a50','#8a8270','#f8f4ea']};
+  ru:['#b0a898','#f2eee4','#a8432f','#4f7a5a','#ffffff'],cn:['#8e8b84','#d8d0c0','#8a8680','#4a5058','#b8322a'],se:['#a39c8e','#ece2c8','#9a4532','#4f555e','#f2ece0'],cz:['#b3ab9c','#eedcae','#a04a34','#a04a34','#f6f1e6'],jp:['#8e8b84','#e8e2d4','#8a8680','#4f555c','#b8402a'],ly:['#cbbf9f','#f2ede2','#b07a50','#8a8270','#f8f4ea']};
 function lmkS(h){const a=LMK_ST[h]||LMK_ST.fr;return {st:a[0],pl:a[1],br:a[2],rf:a[3],tr:a[4],gl:'#2e3446',dk:'#1d1b20',gold:'#c9a24a'};}
 /* ---------- помощники геометрии ---------- */
 const lmkG=(hf,x,z)=>{if(!hf)return 0;const v=+hf(x,z);return isFinite(v)?v:0;};

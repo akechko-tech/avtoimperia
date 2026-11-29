@@ -43,6 +43,11 @@ const SCEN_SETS={
   // 0.22: Нидерланды (Амстел) — тополя и вязы, кирпичные домики, польдеры; Китай (Наньков) — сосны и тополя, черепичные дома, пагоды
   nl:{trees:['poplar','elm','oak','poplar'],alley:'elm',houses:['cottage','house_fr'],town:['house_fr','cafe','house_fr'],church:'church',extra:['hedge','fence','bush','hay'],sky:['#7d9cba','#e3e6e2'],hills:'#6f8d5c',flat:1,bd:'spire'},
   cn:{trees:['pine','poplar','elm','pine'],alley:'poplar',houses:['house_it'],town:['house_it','house_it'],church:'pagoda',extra:['rock','wall','cart','bush'],sky:['#8aa6c0','#e8e2d0'],hills:'#8a8a68',mount:1,dry:1,bd:'square'},
+  // 0.60, этап 6, часть 3: Швеция — ели, сосны и берёзы, красные дощатые дома, белые церкви со шпилем; Чехия — дубы, тополя и ели,
+  // оштукатуренные дома, барочные церкви с луковичными главами; Япония — сосны и кипарисы, деревянные дома под серой черепицей, тории
+  se:{trees:['fir','pine','birch','fir','birch'],alley:'birch',houses:['house_se','house_se','house_se'],town:['house_se','house_se','house_fr'],church:'church',extra:['fence','rock','bush','hay'],sky:['#6f94b8','#e2e6e6'],hills:'#5a7a52',bd:'spire'},
+  cz:{trees:['oak','poplar','fir','birch','oak'],alley:'poplar',houses:['house_fr','farm_fr','fachwerk'],town:['house_fr','house_fr','cafe'],church:'church_at',extra:['hay','fence','bush','cart'],sky:['#6b94bd','#e2e4e0'],hills:'#6a8458',bd:'onion_at'},
+  jp:{trees:['pine','pine','cypress','elm','pine'],alley:'pine',houses:['house_jp','house_jp'],town:['house_jp','house_jp','house_jp'],church:'torii',extra:['rock','bush','fence','cart'],sky:['#7aa0c4','#e8e6dc'],hills:'#5f7f55',mount:1,bd:'square'},
   other:{trees:['birch','fir','birch'],alley:'birch',houses:['izba'],town:['izba','izba'],church:'church',extra:['fence','cart'],sky:['#7a9cc0','#e2e4e0'],hills:'#6f8a5a',flat:1,bd:'spire'}
 };
 function trackCfg(rc){
@@ -167,7 +172,7 @@ function nearTrack(trk,x,z,rad,skip){const cx=Math.floor(x/30),cz=Math.floor(z/3
 const SOLID={plane:{r:0.5},oak:{r:0.6},elm:{r:0.5},poplar:{r:0.32},cypress:{r:0.3},olive:{r:0.45},pine:{r:0.35},fir:{r:0.35},birch:{r:0.25},palm:{r:0.32},
   bush:{r:1.0},rock:{r:1.6},hay:{r:1.8},dune:{r:3.4},cliff:{box:[10.5,4.4]},fence:{box:[5,0.12]},wall:{box:[5,0.35]},hedge:{box:[5.8,0.8]},vine:{box:[5.5,0.5]},
   pole:{r:0.16},km:{r:0.3},sign:{r:0.14},gstone:{r:0.22},rgate:{r:0.2},rhut:{box:[2.2,1.8]},lamp:{r:0.16},cart:{box:[2.8,0.95,-0.35]},billboard:{box:[4,0.25]},verst:{r:0.2},well:{r:0.8},stog:{r:1.7},fence_ru:{box:[5,0.12]},cactus:{r:0.9},agave:{r:0.7},
-  house_fr:{box:[4.5,3.5]},farm_fr:{box:[5.5,3.25]},house_it:{box:[4,3.5]},fachwerk:{box:[4,3.5]},cottage:{box:[4,3]},pub:{box:[4,3.1]},farm_us:{box:[5,4.5,0,1]},barn:{box:[6,4]},izba:{box:[3.9,4.05,0,0.75]},
+  house_fr:{box:[4.5,3.5]},farm_fr:{box:[5.5,3.25]},house_it:{box:[4,3.5]},fachwerk:{box:[4,3.5]},cottage:{box:[4,3]},pub:{box:[4,3.1]},farm_us:{box:[5,4.5,0,1]},barn:{box:[6,4]},izba:{box:[3.9,4.05,0,0.75]},house_se:{box:[4,3]},house_jp:{box:[4,3.3,0,0.55]},torii:{box:[3.6,0.5]},
   church_ru:{box:[12.4,4.6,-4,0.2]},mill_ru:{box:[2.2,2]},campanile:{box:[2.9,2.9]},church_us:{box:[9,4.4,-0.6]},church_uk:{box:[10.2,4.4,-0.8]},church_at:{box:[10.2,4.4,-0.8]},minaret:{box:[5.5,6.3,0,4.2]},house_ly:{box:[4.5,3.5]},cottage_ie:{box:[4.5,3.2]},windmill_us:{box:[2,3,0,-0.6]},
   villa:{box:[6,4]},cafe:{box:[4.5,4.45,0,0.95]},church:{box:[9.4,4,-1.7]},pits:{box:[7.5,2.5]},stand:{box:[8,3.4]},crowd:{box:[2.8,0.6,0,-0.45]},marsh:{r:0.3},gend:{r:0.3},photo:{r:0.6},sbag:{box:[2.7,0.42]},
   cboard:{box:[1.5,0.2]},flagp:{r:0.12},anvil:{r:0.4},cans:{r:0.55},swheel:{r:0.45}};

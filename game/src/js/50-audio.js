@@ -99,6 +99,18 @@ const TUNES={
   hymn_fr:{name:'«Марсельеза»',bpm:104,div:4,beats:4,sty:'hymn',y:1792,cue:1,passes:1,k:-2,
     mel:'. . . . . . . . . . . . D4 - - D4 | G4 - - - G4 - - - A4 - - - A4 - - - | D5 - - - - - B4 - G4 - - G4 B4 - - G4 | E5 - - - C6 - - - - - - - A5 - - F#5 | G5 - - - - - - - . . . . D4 - - D4 | G4 - - - G4 - - - A4 - - - A4 - - - | D5 - - - - - B4 - G4 - - G4 B4 - - G4 | E5 - - - C6 - - - - - - - A5 - - F#5 | G5 - - - - - - - - - - - . . . .',
     ch:'D7 G G D7 G G G D7 G'},
+  // 0.60, этап 6, часть 3: свои пьесы новых стран — чешская полька для духового оркестра, шведский вальс, японский марш на пентатонике «ёнануки» (без четвёртой и седьмой ступени)
+  polka:{name:'«Полька из Болеслава»',bpm:122,div:4,beats:4,sty:'march',y:1900,soft:1,
+    mel:'E5 - G5 - C6 - G5 - E5 - G5 - C6 - - - | B5 - C6 - D6 - C6 - B5 - A5 - G5 - - - | F5 - G5 - B5 - G5 - F5 - G5 - B5 - - - | A5 - B5 - C6 - B5 - A5 - G5 - F5 - - - | D5 - F5 - B5 - F5 - D5 - F5 - B5 - - - | C6 - B5 - A5 - G5 - F5 - E5 - D5 - - - | E5 - G5 - C6 - G5 - E5 - D5 - C5 - - - | C5 - - - G5 - - - C6 - - - . . . . | E5 - G5 - Bb5 - G5 - E5 - G5 - Bb5 - - - | A5 - C6 - F6 - C6 - A5 - C6 - F6 - - - | D6 - C6 - A5 - F5 - D6 - C6 - A5 - - - | G5 - E5 - C5 - E5 - G5 - - - C6 - - - | B5 - - - A5 - - - G5 - F5 - D5 - - - | F5 - E5 - D5 - E5 - F5 - G5 - A5 - B5 - | C6 - - - G5 - - - E5 - - - G5 - - - | C6 - - - - - - - . . . . . . . .',
+    ch:'C C G7 G7 G7 G7 C C C7 F F C G7 G7 C C',
+    trio:'A5 - - - C6 - - - A5 - - - F5 - - - | G5 - - - A5 - - - Bb5 - - - A5 - - - | G5 - - - Bb5 - - - G5 - - - E5 - - - | C6 - - - Bb5 - - - A5 - - - G5 - - - | E5 - - - G5 - - - Bb5 - - - D6 - - - | C6 - - - Bb5 - - - G5 - - - E5 - - - | F5 - - - A5 - - - C6 - - - A5 - - - | F5 - - - - - - - . . . . C5 - - - | A5 - - - C6 - - - Eb6 - - - C6 - - - | D6 - - - - - - - Bb5 - - - F5 - - - | D6 - - - C6 - - - Bb5 - - - D6 - - - | C6 - - - A5 - - - F5 - - - A5 - - - | G5 - - - A5 - - - Bb5 - - - C6 - - - | D6 - - - C6 - - - Bb5 - - - G5 - - - | A5 - - - - - - - C6 - - - A5 - - - | F5 - - - - - - - - - - - . . . .',
+    tch:'F F C7 C7 C7 C7 F F F7 Bb Bb F C7 C7 F F'},
+  vals_se:{name:'«Вальс у Гёта-Эльв»',bpm:144,div:1,beats:3,sty:'waltz',y:1905,
+    mel:'E5 - B4 | E5 F#5 G5 | F#5 - D5 | B4 - - | C5 - A4 | C5 D5 E5 | D5 - B4 | G4 - - | E5 - B4 | E5 F#5 G5 | A5 - F#5 | D6 - - | C6 B5 A5 | G5 - F#5 | E5 - - | E5 - .',
+    ch:'Em Em B7 B7 Am Am G G Em Em D D Am B7 Em Em'},
+  march_jp:{name:'«Марш Иокогамы»',bpm:112,div:4,beats:4,sty:'march',y:1900,soft:1,
+    mel:'C5 - - D5 E5 - - G5 A5 - - - G5 - E5 - | G5 - - A5 C6 - - A5 G5 - - - - - . . | D5 - - E5 G5 - - A5 G5 - - - E5 - D5 - | E5 - - D5 C5 - - - - - - - . . . . | A5 - - G5 E5 - - G5 A5 - - - C6 - A5 - | G5 - - E5 D5 - - E5 G5 - - - - - . . | D5 - - E5 G5 - - A5 D6 - - - C6 - A5 - | C6 - - - - - - - . . . . G5 - - - | C6 - - A5 G5 - - E5 G5 - - - A5 - C6 - | A5 - - G5 E5 - - D5 E5 - - - - - . . | D5 - - E5 G5 - - A5 G5 - - - E5 - D5 - | G5 - - - A5 - - - G5 - E5 - D5 - - - | C5 - - D5 E5 - - G5 A5 - - - G5 - E5 - | A5 - - C6 D6 - - C6 A5 - - - G5 - E5 - | D5 - - E5 G5 - - A5 G5 - - - D5 - - - | C5 - - - - - - - . . . . . . . .',
+    ch:'C C G7 C Am C G7 C C Am Dm7 G7 C Am G7 C'},
   hymn_us:{name:'«The Star-Spangled Banner»',bpm:88,div:4,beats:3,sty:'hymn',y:1814,cue:1,passes:1,k:-2,
     mel:'. . . . . . . . F4 - - D4 | Bb3 - - - D4 - - - F4 - - - | Bb4 - - - - - - - D5 - C5 - | Bb4 - - - D4 - - - E4 - - - | F4 - - - - - - - F4 - F4 - | D5 - - - - - C5 - Bb4 - - - | A4 - - - - - - - G4 - A4 - | Bb4 - - - Bb4 - - - F4 - - - | D4 - - - Bb3 - - - - - - -',
     ch:'Bb Bb Bb Bb F7 Bb F7 Bb Bb'}
@@ -261,7 +273,11 @@ const OWN_MUSIC={own_avto:{cap:'«Автоимперия», марш (духов
   own_cake:{cap:'«Кекуок клаксонов» (фортепиано и банджо)',st:'cake',y:1898,mood:'lively',by:'Мелодия «Автоимперии», фортепиано и банджо'},
   own_fox:{cap:'«Фокстрот на набережной» (оркестр)',st:'fox',y:1914,mood:'calm',by:'Мелодия «Автоимперии», танцевальный оркестр'},
   own_jazz:{cap:'«Гаражный джаз» (джаз-бэнд)',st:'jazz',y:1917,mood:'lively',by:'Мелодия «Автоимперии», джаз-бэнд'},
-  own_charl:{cap:'Чарльстон «Полный газ» (оркестр)',st:'charl',y:1923,mood:'lively',by:'Мелодия «Автоимперии», горячий джаз-оркестр'}};
+  own_charl:{cap:'Чарльстон «Полный газ» (оркестр)',st:'charl',y:1923,mood:'lively',by:'Мелодия «Автоимперии», горячий джаз-оркестр'},
+  // 0.60: пьесы новых стран — дома звучат чаще (вес своей страны)
+  own_polka:{cap:'«Полька из Болеслава» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'cz'},
+  own_vals_se:{cap:'«Вальс у Гёта-Эльв» (оркестр)',st:'waltz',y:1905,mood:'calm',by:'Мелодия «Автоимперии», салонный оркестр',c:'se'},
+  own_march_jp:{cap:'«Марш Иокогамы» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'jp'}};
 // 0.24: сеть подводит (три чужие записи подряд не загрузились) — 10 минут играем только свои записи оркестра, вшитые в игру
 function remoteOk(){return !AU.remoteOff||Date.now()-AU.remoteOff>600000;}
 // 0.30: страна записи (для плейлиста «Эпоха»: свои песни — чаще)
@@ -270,6 +286,7 @@ const MUS_C=(()=>{const o={},put=(c,ids)=>ids.split(' ').forEach(k=>o[k]=c);
   put('de','radetzky gypsy_baron marek_weber roses_south merry_wives tritsch thunder_polka blue_danube kaiserwalzer rixdorf_1914 post_horn poet_peasant vienna_day light_cavalry mondnacht gladiators florentiner hungarian1 hungarian4 hd5_nikisch brahms3');
   put('fr','cancan genevieve princesses danse_slave clair_de_lune golliwog gymnopedie marionette_1903');
   put('it','core_ngrato tell_finale');
+  put('cz','own_polka');put('se','own_vals_se');put('jp','own_march_jp');
   put('uk','tipperary colonel_bogey pomp mogul warriors_dance jupiter mercury first_suite faded_picture any_old_time');
   return o;})();
 // 0.37: музыка под момент. Записи, у которых есть последний год (гимн Империи — до 1917, «Рабочая Марсельеза» — до 1918);

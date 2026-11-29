@@ -11991,6 +11991,10 @@ const PLANT_PAL={
   fr:[{hall:'#cdbb98',roof:'#5a6068',off:'#ddd0b4',offRoof:'#4c5560',chim:'#9a5440'},{hall:'#d2c19e',roof:'#5a6068',off:'#e2d6bc',offRoof:'#4c5560',chim:'#9a5440'},{hall:'#d6ccb8',roof:'#6a7078',off:'#e6dcc6',offRoof:'#4c5560',chim:'#8e8a84'}],
   de:[{hall:'#c9a868',roof:'#5a3c34',off:'#b8946a',offRoof:'#4a3a34',chim:'#8a4a34'},{hall:'#c4a265',roof:'#5a3c34',off:'#bf9c70',offRoof:'#4a3a34',chim:'#8a4a34'},{hall:'#bfa77a',roof:'#5e5048',off:'#d8cbb0',offRoof:'#4a3a34',chim:'#8a5a44'}],
   it:[{hall:'#d4a86a',roof:'#a85a3a',off:'#e0b880',offRoof:'#a85a3a',chim:'#9a5440'},{hall:'#d8ad70',roof:'#a85a3a',off:'#e4bf88',offRoof:'#a85a3a',chim:'#9a5440'},{hall:'#d9d0be',roof:'#8a8f96',off:'#e8d2a8',offRoof:'#a85a3a',chim:'#9a8a80'}],
+  // 0.60: Швеция — красный кирпич, контора в жёлтой штукатурке; Чехия — охра и красная черепица; Япония — красный кирпич эпохи Мэйдзи под серой черепицей
+  se:[{hall:'#9a4a36',roof:'#4a4e58',off:'#e2cf96',offRoof:'#4a4e58',chim:'#8a3f2c'},{hall:'#a04e38',roof:'#4a4e58',off:'#e6d6a4',offRoof:'#4a4e58',chim:'#8a3f2c'},{hall:'#c9c4b8',roof:'#6d737b',off:'#e6dcc6',offRoof:'#4f5660',chim:'#8a8580'}],
+  cz:[{hall:'#d6c08e',roof:'#9a4a34',off:'#e8d49a',offRoof:'#9a4a34',chim:'#8a4a34'},{hall:'#d2bc8a',roof:'#9a4a34',off:'#ecd8a4',offRoof:'#9a4a34',chim:'#8a4a34'},{hall:'#cfc8b6',roof:'#6d737b',off:'#e6dcc6',offRoof:'#9a4a34',chim:'#8a8580'}],
+  jp:[{hall:'#9a4e3a',roof:'#4f555c',off:'#e8e2d4',offRoof:'#3f454c',chim:'#7a3a2a'},{hall:'#a3543c',roof:'#4f555c',off:'#ebe5d6',offRoof:'#3f454c',chim:'#7a3a2a'},{hall:'#c9c4b8',roof:'#6d737b',off:'#e0d8c6',offRoof:'#4f5660',chim:'#8a8580'}],
   ru:[{hall:'#a84a34',roof:'#3f6a4a',off:'#efe6d0',offRoof:'#3f6a4a',chim:'#9a4430'},{hall:'#ac4e36',roof:'#3f6a4a',off:'#f0e4c4',offRoof:'#3f6a4a',chim:'#9a4430'},{hall:'#b85a3e',roof:'#4a5a50',off:'#e8dcc0',offRoof:'#3f6a4a',chim:'#8e4a36'}]};
 function ppal(S,k){const P=PLANT_PAL[S&&S.c]||PLANT_PAL.us;return P[clamp(S.era||0,0,2)][k];}
 // надписи на цехах — на языке страны
@@ -21164,6 +21168,11 @@ const SCEN_SETS={
   // 0.22: Нидерланды (Амстел) — тополя и вязы, кирпичные домики, польдеры; Китай (Наньков) — сосны и тополя, черепичные дома, пагоды
   nl:{trees:['poplar','elm','oak','poplar'],alley:'elm',houses:['cottage','house_fr'],town:['house_fr','cafe','house_fr'],church:'church',extra:['hedge','fence','bush','hay'],sky:['#7d9cba','#e3e6e2'],hills:'#6f8d5c',flat:1,bd:'spire'},
   cn:{trees:['pine','poplar','elm','pine'],alley:'poplar',houses:['house_it'],town:['house_it','house_it'],church:'pagoda',extra:['rock','wall','cart','bush'],sky:['#8aa6c0','#e8e2d0'],hills:'#8a8a68',mount:1,dry:1,bd:'square'},
+  // 0.60, этап 6, часть 3: Швеция — ели, сосны и берёзы, красные дощатые дома, белые церкви со шпилем; Чехия — дубы, тополя и ели,
+  // оштукатуренные дома, барочные церкви с луковичными главами; Япония — сосны и кипарисы, деревянные дома под серой черепицей, тории
+  se:{trees:['fir','pine','birch','fir','birch'],alley:'birch',houses:['house_se','house_se','house_se'],town:['house_se','house_se','house_fr'],church:'church',extra:['fence','rock','bush','hay'],sky:['#6f94b8','#e2e6e6'],hills:'#5a7a52',bd:'spire'},
+  cz:{trees:['oak','poplar','fir','birch','oak'],alley:'poplar',houses:['house_fr','farm_fr','fachwerk'],town:['house_fr','house_fr','cafe'],church:'church_at',extra:['hay','fence','bush','cart'],sky:['#6b94bd','#e2e4e0'],hills:'#6a8458',bd:'onion_at'},
+  jp:{trees:['pine','pine','cypress','elm','pine'],alley:'pine',houses:['house_jp','house_jp'],town:['house_jp','house_jp','house_jp'],church:'torii',extra:['rock','bush','fence','cart'],sky:['#7aa0c4','#e8e6dc'],hills:'#5f7f55',mount:1,bd:'square'},
   other:{trees:['birch','fir','birch'],alley:'birch',houses:['izba'],town:['izba','izba'],church:'church',extra:['fence','cart'],sky:['#7a9cc0','#e2e4e0'],hills:'#6f8a5a',flat:1,bd:'spire'}
 };
 function trackCfg(rc){
@@ -21288,7 +21297,7 @@ function nearTrack(trk,x,z,rad,skip){const cx=Math.floor(x/30),cz=Math.floor(z/3
 const SOLID={plane:{r:0.5},oak:{r:0.6},elm:{r:0.5},poplar:{r:0.32},cypress:{r:0.3},olive:{r:0.45},pine:{r:0.35},fir:{r:0.35},birch:{r:0.25},palm:{r:0.32},
   bush:{r:1.0},rock:{r:1.6},hay:{r:1.8},dune:{r:3.4},cliff:{box:[10.5,4.4]},fence:{box:[5,0.12]},wall:{box:[5,0.35]},hedge:{box:[5.8,0.8]},vine:{box:[5.5,0.5]},
   pole:{r:0.16},km:{r:0.3},sign:{r:0.14},gstone:{r:0.22},rgate:{r:0.2},rhut:{box:[2.2,1.8]},lamp:{r:0.16},cart:{box:[2.8,0.95,-0.35]},billboard:{box:[4,0.25]},verst:{r:0.2},well:{r:0.8},stog:{r:1.7},fence_ru:{box:[5,0.12]},cactus:{r:0.9},agave:{r:0.7},
-  house_fr:{box:[4.5,3.5]},farm_fr:{box:[5.5,3.25]},house_it:{box:[4,3.5]},fachwerk:{box:[4,3.5]},cottage:{box:[4,3]},pub:{box:[4,3.1]},farm_us:{box:[5,4.5,0,1]},barn:{box:[6,4]},izba:{box:[3.9,4.05,0,0.75]},
+  house_fr:{box:[4.5,3.5]},farm_fr:{box:[5.5,3.25]},house_it:{box:[4,3.5]},fachwerk:{box:[4,3.5]},cottage:{box:[4,3]},pub:{box:[4,3.1]},farm_us:{box:[5,4.5,0,1]},barn:{box:[6,4]},izba:{box:[3.9,4.05,0,0.75]},house_se:{box:[4,3]},house_jp:{box:[4,3.3,0,0.55]},torii:{box:[3.6,0.5]},
   church_ru:{box:[12.4,4.6,-4,0.2]},mill_ru:{box:[2.2,2]},campanile:{box:[2.9,2.9]},church_us:{box:[9,4.4,-0.6]},church_uk:{box:[10.2,4.4,-0.8]},church_at:{box:[10.2,4.4,-0.8]},minaret:{box:[5.5,6.3,0,4.2]},house_ly:{box:[4.5,3.5]},cottage_ie:{box:[4.5,3.2]},windmill_us:{box:[2,3,0,-0.6]},
   villa:{box:[6,4]},cafe:{box:[4.5,4.45,0,0.95]},church:{box:[9.4,4,-1.7]},pits:{box:[7.5,2.5]},stand:{box:[8,3.4]},crowd:{box:[2.8,0.6,0,-0.45]},marsh:{r:0.3},gend:{r:0.3},photo:{r:0.6},sbag:{box:[2.7,0.42]},
   cboard:{box:[1.5,0.2]},flagp:{r:0.12},anvil:{r:0.4},cans:{r:0.55},swheel:{r:0.45}};
@@ -27218,7 +27227,7 @@ function trkSmooth(i,d,off){const T=R.trk,n=T.n,f=i+d/T.step,j0=Math.floor(f),u=
   return {j:idx(Math.round(f)),p:[cr(0),cr(1),cr(2)],t:[t[0]/tl,t[1]/tl],n:[t[1]/tl,-t[0]/tl]};}
 // Место для камеры у обочины: рядом нет дерева, столба или дома
 // Кроны и дома у дороги: камера не должна стоять в листве и смотреть сквозь ствол (повтор ночью упирался в дерево)
-const CAM_BLOCK={oak:5,plane:5.5,elm:4.5,poplar:2.2,cypress:1.6,olive:3.2,pine:3,fir:2.6,birch:2.6,palm:3,bush:1.6,house_fr:4,farm_fr:4.5,house_it:4,fachwerk:4,cottage:3.8,pub:3.8,farm_us:4.5,barn:5,izba:3.6,church:7,church_us:6,church_uk:6,church_at:6,church_ru:7,cottage_ie:3.8,house_ly:4};
+const CAM_BLOCK={oak:5,plane:5.5,elm:4.5,poplar:2.2,cypress:1.6,olive:3.2,pine:3,fir:2.6,birch:2.6,palm:3,bush:1.6,house_fr:4,farm_fr:4.5,house_it:4,fachwerk:4,cottage:3.8,pub:3.8,farm_us:4.5,barn:5,izba:3.6,church:7,church_us:6,church_uk:6,church_at:6,church_ru:7,cottage_ie:3.8,house_ly:4,house_se:3.6,house_jp:3.8,torii:1};
 function camFree(a,i,d){const T=R.trk,n=T.n,S=T.spr;if(!S)return true;const st=Math.max(1,Math.round(d/T.step)),j0=a.j,idx=j=>T.closed?((j%n)+n)%n:clamp(j,0,n-1);
   // куда смотрит камера: дорога от машины (i) до самой камеры — три точки на оси
   const tg=[0.25,0.55,0.85].map(u=>{const q=T.pts[idx(i+Math.round(st*u))];return [q[0],q[2]];});
@@ -28499,7 +28508,9 @@ function mPerson3(M,o,frame){const t=o.type,woman=t==='woman',child=t==='child',
   const swing=sd=>wk===null?0:Math.sin(wk+(sd>0?0:Math.PI))*0.42,rotX=(p,c,a)=>{if(!a)return p;const dy=p[1]-c[1],dz=p[2]-c[2],ca=Math.cos(a),sa=Math.sin(a);return [p[0],c[1]+dy*ca+dz*sa,c[2]-dy*sa+dz*ca];};
   // ноги: брюки и ботинки; сапоги, бриджи с гетрами, обмотки, короткие штаны; у дам — юбка до пят (в 1920-х — до середины икры)
   if(skirted){const hem=o.hem!==undefined?o.hem:girl?0.42:late?0.36:0.05,sk=o.skirt||'#2b2f3a',wS=girl?0.85:1;
-    mLathe(M,[0,0,0],'y',[[0,Y(hem)],[X(0.31*wS),Y(hem)],[X(0.26*wS),Y(hem+0.4*(0.97-hem)/0.92)],[X(0.19),Y(0.8)],[X(0.15)+belly*0.5,Y(0.97)]],sg,sk,'cloth');
+    // 0.60: кимоно — прямое и узкое, без раструба юбки
+    if(o.kimono)mLathe(M,[0,0,0],'y',[[0,Y(hem)],[X(0.2),Y(hem)],[X(0.19),Y(0.42)],[X(0.17),Y(0.8)],[X(0.15)+belly*0.5,Y(0.97)]],sg,sk,'cloth');
+    else mLathe(M,[0,0,0],'y',[[0,Y(hem)],[X(0.31*wS),Y(hem)],[X(0.26*wS),Y(hem+0.4*(0.97-hem)/0.92)],[X(0.19),Y(0.8)],[X(0.15)+belly*0.5,Y(0.97)]],sg,sk,'cloth');
     if(hem>0.2)[-1,1].forEach(sd=>mTube(M,[[sd*Y(0.07),Y(hem),0],[sd*Y(0.065),Y(0.2),0],[sd*Y(0.06),Y(0.06),0.01]],[Y(0.045),Y(0.04),Y(0.032)],lo?5:8,o.shin||'#c8b098','cloth'));
     [-1,1].forEach(sd=>mRBox(M,sd*Y(0.075)-Y(0.04),0,Y(-0.03),sd*Y(0.075)+Y(0.04),Y(0.07),Y(0.13),0.02,o.shoe||'#2a1e16','leather'));
     // передник поверх юбки
@@ -28529,6 +28540,9 @@ function mPerson3(M,o,frame){const t=o.type,woman=t==='woman',child=t==='child',
   const bodyC=skirted?(o.coat||'#f1ece0'):top==='vest'?(o.vestC||shade(coat,-0.1)):top==='overall'?(o.shirt||'#d8d2c2'):coat,bodyM=top==='leather'?'leather':'cloth';
   const G=lv.map(([h,wx,wz,dz])=>{const b=bl(h),row=[];for(let k=0;k<sg;k++){const a=k/sg*Math.PI*2,sn=Math.sin(a);row.push([Math.cos(a)*X(wx),Y(h),Y(dz)+sn*(Z(wz)+(sn>0?b:b*0.25))+b*0.35]);}return row;});
   mGrid(M,G,bodyC,bodyM,{wrap:true,ref:(c,i)=>[0,Y((lv[i][0]+lv[i+1][0])/2),0]});
+  // 0.60: пояс оби поверх кимоно — широкая лента на талии и узел-«барабан» на спине
+  if(o.kimono&&o.obi){mLathe(M,[0,0,0],'y',[[X(0.158),Y(0.95)],[X(0.155),Y(1.04)],[X(0.165),Y(1.13)]],sg,o.obi,'cloth');
+    if(!lo)mRBox(M,-X(0.11),Y(0.96),-Z(0.2),X(0.11),Y(1.2),-Z(0.12),0.02,shade(o.obi,-0.08),'cloth');}
   const fz=h=>Z(0.126)+bl(h)*1.35;   // перёд корпуса на высоте h
   if(!skirted&&t!=='gend'&&(top==='jacket'||top==='frock'||top==='leather')&&!lo){// рубашка, галстук, пуговицы
     mGrid(M,[[[-Y(0.05),Y(1.44),Y(0.075)],[0,Y(1.42),Y(0.095)],[Y(0.05),Y(1.44),Y(0.075)]],[[-Y(0.02),Y(1.2),fz(1.2)],[0,Y(1.2),fz(1.2)+0.002],[Y(0.02),Y(1.2),fz(1.2)]]],o.shirt||'#f2efe6','cloth',{ref:()=>[0,Y(1.3),0],two:true});
@@ -28803,11 +28817,20 @@ function air3dHingeMat(o,M,h,ax,ang,sc){const c=Math.cos(ang),s=Math.sin(ang),L=
 const PPL_SKIN={eu:['#e6bd9c','#dcae8a','#d4a47c','#e8c4a6','#c8966e','#deb492'],med:['#d4a47c','#c8966e','#c08c62','#dcae8a','#b98460'],
   af:['#b07a50','#9a6840','#c08c62','#a87452'],as:['#dcb48a','#d2a87c','#c89c70'],us:['#e6bd9c','#dcae8a','#d4a47c','#e8c4a6','#c8966e','#deb492','#e2b894','#d8aa84','#8a5a3a']};
 const PPL_HAIR=['#2a1f18','#3b2a1e','#5a4028','#1c1714','#6b5a48','#8a6a3a','#a0784a','#4a2e1e'];
-function pplSkin(c){return PPL_SKIN[c==='it'||c==='es'||c==='mc'?'med':c==='ly'?'af':c==='cn'?'as':c==='us'?'us':'eu'];}
+function pplSkin(c){return PPL_SKIN[c==='it'||c==='es'||c==='mc'?'med':c==='ly'?'af':c==='cn'||c==='jp'?'as':c==='us'?'us':'eu'];}
 // Сословия зрителей-мужчин по стране: g — господин, b — горожанин, w — рабочий, p — крестьянин, s — военный, o — старик; loc — местные в халатах
 const PPL_MIX={def:{g:.14,b:.34,w:.24,p:.16,s:.04,o:.08},us:{g:.1,b:.42,w:.2,p:.17,s:.03,o:.08},ru:{g:.07,b:.2,w:.2,p:.38,s:.07,o:.08},it:{g:.1,b:.24,w:.2,p:.32,s:.06,o:.08},
   es:{g:.1,b:.24,w:.2,p:.32,s:.06,o:.08},mc:{g:.34,b:.4,w:.1,p:.04,s:.04,o:.08},uk:{g:.18,b:.34,w:.26,p:.1,s:.04,o:.08},ie:{g:.08,b:.26,w:.22,p:.32,s:.04,o:.08},
+  se:{g:.13,b:.32,w:.26,p:.17,s:.04,o:.08},cz:{g:.12,b:.28,w:.22,p:.28,s:.05,o:.07},jp:{g:.08,b:.34,w:.2,p:.14,s:.06,o:.08},
   ly:{g:.08,b:.08,w:0,p:.02,s:.12,o:.04,loc:.66},cn:{g:.04,b:.04,w:0,p:0,s:.04,o:.02,loc:.86},at:{g:.14,b:.3,w:.2,p:.24,s:.05,o:.07},ch:{g:.14,b:.3,w:.2,p:.24,s:.05,o:.07}};
+// 0.60, этап 6, часть 3: Япония — кимоно по годам. Опора — обзор улицы Гиндза Кона Вадзиро (лето 1925 года): 99 % женщин в кимоно;
+// в универмаге «Мицукоси» (1928) мужчины чаще в костюмах, женщины — в кимоно. Остальные точки — оценка: к 1900 году кимоно носит большинство
+// мужчин, после 1945 года западное платье быстро вытесняет кимоно у обоих полов
+const JP_KIMONO={m:[[1895,0.72],[1910,0.6],[1925,0.4],[1940,0.24],[1950,0.1],[1960,0.05]],w:[[1895,1],[1925,0.99],[1937,0.92],[1946,0.62],[1952,0.4],[1960,0.24]]};
+function jpKimono(who,y){const T=JP_KIMONO[who];if(y<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(y<=T[i][0]){const [y0,a]=T[i-1],[y1,b]=T[i];return a+(b-a)*(y-y0)/(y1-y0);}return T[T.length-1][1];}
+function pplMix(c,y){const M=PPL_MIX[c]||PPL_MIX.def;if(c!=='jp')return M;const L=jpKimono('m',y),o={loc:L};for(const k in M)o[k]=M[k]*(1-L);
+  if(y>=1945.6&&y<1950)o.s=0;   // армии нет: распущена осенью 1945 года, Резерв национальной полиции — с 1950-го
+  return o;}
 // Форма военного по стране и году: мундир, штаны, головной убор, околыш, ноги
 function soldierLook(c,y){const U=(coat,tr,hat,hatc,band,legs,o)=>Object.assign({top:'tunic',coat,trousers:tr,hat,hatc,band,legs:legs||'boots',belt:'#4a3424',brass:'#c9a24a'},o||{});
   if(c==='fr'||c==='mc'||c==='be')return y<1915?U('#1f2b4a','#8e2a24','kepi','#1f2b4a','#b8322a','puttee',{shin:'#1f2b4a'}):U('#7f96ad','#7f96ad','kepi','#7f96ad','#7f96ad','puttee',{shin:'#7f96ad'});
@@ -28817,6 +28840,12 @@ function soldierLook(c,y){const U=(coat,tr,hat,hatc,band,legs,o)=>Object.assign(
   if(c==='it'||c==='ly')return U('#6a7460','#6a7460','tyrol','#6a7460','','puttee',{shin:'#6a7460'});
   if(c==='us')return U('#6f6a44','#6f6a44','campaign','#8a7a52','','puttee',{shin:'#8a7a52'});
   if(c==='ru')return Object.assign(U('#7c7a56','#3a3f4a','peak','#7c7a56','#7c7a56'),{top:'shirt',belt:'#4a3424'});
+  // 0.60: Швеция — тёмно-синий m/1886 до 1906 года, серый m/1906 и m/1910 с синими лампасами, с 1923-го — m/1923 с фуражкой (Х. Хёгман, Армейский музей)
+  if(c==='se')return y<1906?U('#1f2a44','#1f2a44','kepi','#1f2a44','#c9a24a','boots',{stripe:'#c9a24a'}):U('#6e7068','#6e7068',y<1923?'campaign':'peak','#6e7068',y<1923?'':'#6e7068','boots',{stripe:'#4a6a9a'});
+  // Чехия: до 1918 года — австро-венгерская армия; потом — хаки чехословацкой армии с обмотками
+  if(c==='cz')return y<1918?U('#7d8590','#7d8590','kepi','#7d8590','#7d8590'):U('#7a7048','#7a7048','peak','#7a7048','#6a6040','puttee',{shin:'#7a7048'});
+  // Япония: тёмно-синий мундир образца 1886 года с кепи до 1905-го; потом хаки («горчичный») с фуражкой — образцы 38, 45, 90 и 98
+  if(c==='jp')return y<1905?U('#1c2238','#1c2238','kepi','#1c2238','#c9a24a','puttee',{shin:'#e8e4d8',stripe:'#b8322a'}):y<1946?U('#8a7a44','#8a7a44','peak','#8a7a44','#b8322a','puttee',{shin:'#8a7a44'}):U('#5a6248','#5a6248','peak','#5a6248','#4a5238','boots');   // с 1950 года — Резерв национальной полиции, затем Силы самообороны, в оливковом
   return U('#6a6a5a','#6a6a5a','peak','#6a6a5a','#4a4a40');}
 // Страж порядка у дороги — свой в каждой стране
 function policeLook(c,y){const P=(coat,tr,hat,hatc,o)=>Object.assign({type:'gend',top:'tunic',coat,trousers:tr,hat,hatc,belt:'#161616',brass:'#d8c070',legs:'plain',gloves:'#f1ece0',hands:'back',y},o||{});
@@ -28830,6 +28859,12 @@ function policeLook(c,y){const P=(coat,tr,hat,hatc,o)=>Object.assign({type:'gend
   if(c==='us')return y<1908?P('#1c2238','#1c2238','custodian','#6a6e78',{brass:'#c9a24a'}):P('#1c2238','#1c2238','peak','#1c2238',{band:'#161a2a',badge:'#c9a24a'});
   if(c==='ru')return y<1917?P(y%2?'#e8e4d8':'#1c1c22','#1c1c22','peak','#1c1c22',{band:'#8e2a24',badge:'#c8ccd2',legs:'boots',sabre:1,stache:2}):P('#4a5a6a','#3a3f4a','peak','#4a5a6a',{band:'#8e2a24',legs:'boots'});
   if(c==='cn')return P('#2a2f3a','#2a2f3a','peak','#2a2f3a',{band:'#c9a24a',legs:'puttee',shin:'#e8e4d8'});
+  // 0.60: Швеция — тёмно-синий мундир, сабля; около 1900 года — чёрная кожаная каска с медью (Стокгольм), позже — фуражка
+  if(c==='se')return P('#1c2238','#1c2238',y<1920?'pickel':'peak','#161616',{band:y<1920?undefined:'#161a2a',badge:'#c9a24a',sabre:1});
+  // Чехия: до 1918 года — жандармерия Австро-Венгрии; с 1919-го — четничество в зелёно-сером, перчатки серые
+  if(c==='cz')return y<1919?P('#2f4a3a','#3a3f4a','peak','#2f4a3a',{band:'#8e2a24'}):P('#6a7262','#6a7262','peak','#6a7262',{band:'#5a6252',gloves:'#a8a49a'});
+  // Япония: сабля — у каждого полицейского с 1882 года; тёмный мундир и фуражка
+  if(c==='jp')return P('#1c1e26','#1c1e26','peak','#1c1e26',{band:'#c9a24a',badge:'#c9a24a',sabre:1});
   if(c==='be')return P('#1f2b4a','#1f2b4a','kepi','#1f2b4a',{band:'#c9a24a'});
   return P('#1f2b4a',c==='mc'?'#e8e4d8':'#8e2a24','kepi','#1f2b4a',{band:'#b8322a',top:'',legs:'plain',gloves:'#f1ece0',hands:'back'});}
 // Фигура: рост, ширина, живот; cls — сословие (у господ и стариков живот чаще)
@@ -28839,7 +28874,7 @@ function personBuild(rnd,type,cls){const g=()=>(rnd()+rnd()+rnd())/3*2-1;   // �
   const fat=rnd()<(cls==='g'||cls==='o'?0.5:cls==='b'?0.35:0.18);
   return {bh:clamp(1+g()*0.085,0.9,1.09),bw:clamp(1+g()*0.12+(fat?0.05:0),0.88,1.18),belly:fat?0.03+rnd()*0.07:0};}
 function personFace(rnd,o,y,c){const man=o.type==='man'||o.type==='gend'||o.type==='marsh',sk=pplSkin(c),pick=a=>a[Math.floor(rnd()*a.length)];
-  o.skin=o.skin||pick(sk);o.hair=pick(PPL_HAIR);o.fw=0.95+rnd()*0.1;o.nose=0.85+rnd()*0.4;
+  o.skin=o.skin||pick(sk);o.hair=sk===PPL_SKIN.as?pick(['#1c1714','#1a1612','#2a1f18']):pick(PPL_HAIR);o.fw=0.95+rnd()*0.1;o.nose=0.85+rnd()*0.4;
   if(man){const p=y<1915?0.62:0.36;if(o.stache===undefined)o.stache=rnd()<p?pick(y<1915?[1,2,2,3,1]:[1,4,1,2]):0;
     if(o.beard===undefined)o.beard=rnd()<(y<1910?0.16:0.05)?pick([1,2,4,2]):0;if(o.glasses===undefined)o.glasses=rnd()<0.1?(rnd()<0.5?2:1):0;}
   else{o.stache=0;o.beard=0;if(o.type==='woman'&&o.glasses===undefined)o.glasses=rnd()<0.05?1:0;}
@@ -28855,11 +28890,13 @@ function personLook51(rnd,y,kind,c){c=c||'fr';const late=y>=1919,mid=y>=1906&&!l
   if(kind==='marsh'){const o={type:'marsh',coat:'#e8e2d0',trousers:'#5a5048',hat:c==='us'?'boater':c==='ru'?'peak':c==='it'||c==='es'||c==='ly'?'straw':'cap',hatc:c==='ru'?'#2a2a30':'#3a3026',item:'flag',flag:ch(0.5)?'#f0c330':'#b8322a',wave:1,hands:'down',armband:'#b8322a'};
     if(c==='uk'||c==='ie')Object.assign(o,{coat:pick(['#6a5e44','#5a5a48']),trousers:'#4a4438'});return fin(o,'b');}
   const force=kind==='worker'?'w':kind==='gent'?'g':kind==='town'?'b':null;   // заводской рабочий, господин, горожанин — без жребия
-  const wom=kind==='crowd'&&ch(c==='ly'||c==='cn'?0.14:0.34),kid=!wom&&kind==='crowd'&&ch(0.13),mix=PPL_MIX[c]||PPL_MIX.def,war=y>=1914&&y<=1921?3:1;
+  const wom=kind==='crowd'&&ch(c==='ly'||c==='cn'?0.14:c==='jp'?0.26:0.34),kid=!wom&&kind==='crowd'&&ch(0.13),mix=pplMix(c,y),war=y>=1914&&y<=1921?3:1;
   const darks=late?['#3a3f4a','#5a5048','#4a4a44','#2f3a4a','#6a5e4e','#3a3a42','#54483c']:['#2b2f3a','#3a302a','#4a3a2a','#2f3a2f','#3a3a42','#2a2a30','#4a4038'];
   const tweed=['#6a5e44','#7a6a4a','#5a5a48','#6e6450','#4f5a44','#7d6e58'],ties=['#2a2226','#6a2a2a','#2a3a5a','#3a4a2a','#5a3a2a'],shirts=['#f2efe6','#e8e4d8','#dfe6ea','#e6dcc8'];
   if(wom){// дама, горожанка, крестьянка
     const pP=(mix.p||0)+(mix.loc||0)*0.5,r=rnd(),cls=r<(c==='mc'?0.6:0.3)?'L':r<1-pP*1.1?'T':'P',o={type:'woman',shirt:pick(shirts)};
+    if(c==='jp'&&rnd()<jpKimono('w',y)){const kc=pick(['#2f3a5a','#5a3a4a','#3a4a3a','#6a4a5a','#8a5a4a','#3a3a52','#a8846a','#4a2e3a']);
+      return fin(Object.assign(o,{kimono:1,coat:kc,skirt:kc,hem:0.03,obi:pick(['#c9a24a','#8e2a24','#e8d9a0','#2a2a3a','#b8322a','#e6c9c9']),hat:'',item:ch(0.2)?'umb':'',umb:pick(['#b8322a','#e8d9a0','#3a4a6a'])}),'T');}
     if(c==='ly'||c==='cn'){if(cls!=='L')return fin(Object.assign(o,{coat:c==='ly'?'#ece6d4':pick(['#3a4a6a','#5a4a5a','#2f3a4a']),skirt:c==='ly'?'#ece6d4':pick(['#2b2f3a','#3a3a42']),hem:0.05,hat:c==='ly'?'kerchief':'',hatc:'#ece6d4',shawl:c==='ly'?'#ece6d4':0}),'P');}
     if(cls==='L'){Object.assign(o,{coat:pick(['#f1ece0','#e8d9c0','#c9d6e0','#e6c9c9','#d8d0e8','#dfe8d6']),skirt:pick(late?['#2b2f3a','#5a3a4a','#3a4a5a','#8a4a3a','#e8e2d0','#b9c4a8','#c9a8b0']:['#2b2f3a','#5a3a4a','#3a4a5a','#6a5a48','#8a4a3a','#e8e2d0']),
         hat:late?'cloche':ch(0.8)?'fhat':'wstraw',hatc:pick(['#e8d9a0','#f1ece0','#3a2a2a','#8a4a5a','#b9c4a8','#5a4a6a']),flower:pick(['#b8322a','#e87aa0','#6a8ad0','#e8c040']),item:ch(late?0.14:0.3)?'umb':ch(0.4)?'hanky':'',umb:pick(['#f1ece0','#e6c9c9','#c9d6e0','#e8e0b0'])});
@@ -28886,6 +28923,10 @@ function personLook51(rnd,y,kind,c){c=c||'fr';const late=y>=1919,mid=y>=1906&&!l
   if(force)cls=force;const o={type:'man',shirt:pick(shirts),tie:pick(ties)};let old=cls==='o';if(old)cls=pick(['g','b','p','p','w']);
   if(cls==='loc'){// местные: Триполи — халат и феска или чалма; Китай — длинный халат, шапочка или коническая шляпа
     if(c==='ly')Object.assign(o,{top:'robe',coat:pick(['#ece6d4','#e8e0c8','#d8ceb0','#c9bfa0','#8a6a4a']),hat:pick(['fez','turban','turban','fez']),hatc:undefined,shoe:'#8a6a4a',beard:ch(0.5)?pick([1,3,2]):0,stache:ch(0.6)?1:0,item:ch(0.15)?'cane':''});
+    else if(c==='jp'){// Япония: кимоно с поясом; на голове — котелок, канотье, фетровая шляпа или ничего; у крестьян — соломенная шляпа-конус
+      const farm=ch(0.25);Object.assign(o,{top:'robe',coat:pick(['#2f3a5a','#3a3a42','#4a4038','#2a3a3a','#5a4a3a','#3a3a52']),belt:pick(['#1c1c22','#3a2a22','#5a4a3a']),sash:1,tie:'',
+        hat:farm?'conic':pick(y<1915?['bowler','boater','','bowler','cap']:['fedora','boater','','cap','fedora']),hatc:undefined,shoe:'#3a2a1e',beard:0,stache:ch(y<1915?0.35:0.15)?1:0});
+      if(o.hat==='bowler')o.hatc='#1e1a18';else if(o.hat==='boater')o.hatc='#d9c27a';else if(o.hat==='fedora')o.hatc=pick(['#4a4a44','#3a3a42','#5a5048']);else if(o.hat==='cap')o.hatc='#2a2a30';}
     else Object.assign(o,{top:'robe',coat:pick(['#2f3a5a','#3a3a42','#4a4a52','#5a4a3a','#2a3a3a']),hat:pick(['conic','fez','conic','']),hatc:undefined,shoe:'#1c1612',beard:ch(0.2)?2:0,stache:ch(0.3)?4:0});
     if(o.hat==='fez'&&c==='cn')o.hatc='#1c1c22';return fin(o,'p');}
   if(cls==='s'){Object.assign(o,soldierLook(c,y),{type:'man',hands:pick(['back','down','hips','cross']),stache:ch(0.5)?pick([1,2]):0,beard:0,glasses:0});return fin(o,'s');}
@@ -29530,6 +29571,25 @@ const BLD={
     [-1.5,1.5].forEach(u=>wWin(W.b,END(L),u,4.2,0.9,1.5,{shut:sh}));W.r.deco.push({poly:[FAC(D)(-L/2,3.05),FAC(D)(L/2,3.05),FAC(D)(L/2,3.25),FAC(D)(-L/2,3.25)],c:shade(wc,-0.12)});
     bRoof(M,D,L,H,2.6,0.35,'#5c6570',wc,{rows:7});[-2.2,2.2].forEach(z=>{const dm=mBox(M,1.2,H+0.3,z-0.55,2.3,H+1.45,z+0.55,wc,'wall',['d','t']);wWin(dm.r,(u,v)=>[2.312,v,u],z,H+0.45,0.6,0.8,{});mFace(M,[[1.1,H+1.4,z-0.68],[2.42,H+1.4,z-0.68],[2.42,H+1.4,z+0.68],[1.1,H+1.4,z+0.68]].map((q,i)=>i===1||i===2?[q[0],q[1],q[2]]:q),'#5c6570','roof',[1.7,H,z]);mFace(M,[[1.1,H+1.4,z-0.68],[2.42,H+1.4,z-0.68],[2.42,H+2.0,z],[1.1,H+2.0,z]],'#5c6570','roof',[1.7,H,z+1]);mFace(M,[[1.1,H+1.4,z+0.68],[2.42,H+1.4,z+0.68],[2.42,H+2.0,z],[1.1,H+2.0,z]],'#5c6570','roof',[1.7,H,z-1]);mFace(M,[[2.42,H+1.4,z-0.68],[2.42,H+1.4,z+0.68],[2.42,H+2.0,z]],wc,'wall',[1.7,H+1.5,z]);});
     bChimney(M,-1.3,2.6,H+1,2.0,'#a89880');M.foot=[-D/2-0.3,D/2+0.8,-L/2-0.3,L/2+0.3];return M;},
+  // 0.60, этап 6, часть 3: шведский дом — дощатый, «фалунская» красная краска, белые углы и наличники, полтора этажа
+  house_se:(r,v)=>{const M=new Mesh(),V=v%3,D=6,L=8,H=4.6,wc=['#8e2f25','#9a3a2a','#d9c48a'][V],tr='#f2efe6',roof=['#4a4e56','#8a3a2a','#4a4e56'][V];const W=bWalls(M,D,L,H,wc,'wood');
+    [W.r,W.b].forEach((f,i)=>{f.deco=f.deco||[];const P=i?END(L):FAC(D),u0=i?-D/2:-L/2,u1=-u0;for(let u=u0+0.25;u<u1-0.1;u+=0.5)f.deco.push({a:P(u,0.05),b:P(u,H-0.05),w:0.03,c:shade(wc,-0.25)});
+      [u0+0.08,u1-0.08].forEach(u=>f.deco.push({a:P(u,0),b:P(u,H),w:0.16,c:tr}));f.deco.push({a:P(u0,H-0.08),b:P(u1,H-0.08),w:0.12,c:tr});f.deco.push({a:P(u0,0.12),b:P(u1,0.12),w:0.22,c:'#5a5a58'});});
+    [-2.6,-0.9,2.6].forEach(u=>wWin(W.r,FAC(D),u,1.2,0.8,1.2,{frame:tr,sill:tr}));wDoor(W.r,FAC(D),0.9,1.0,2.2,['#3a5a6a','#2f4a3a','#6a4a30'][V],{frame:tr});wWin(W.b,END(L),0,1.3,0.8,1.1,{frame:tr,sill:tr});
+    bRoof(M,D,L,H,2.6,0.4,roof,wc,{rows:9,wmat:'wood',gdeco:(g,s)=>{const z=s*L/2+s*0.013;g.deco=[{poly:[[-0.36,H+0.5,z],[0.36,H+0.5,z],[0.36,H+1.4,z],[-0.36,H+1.4,z]],c:tr},{poly:[[-0.27,H+0.58,z],[0.27,H+0.58,z],[0.27,H+1.32,z],[-0.27,H+1.32,z]],c:'#34465a',gl:1},
+      {a:[-D/2-0.3,H-0.12,z],b:[0,H+2.6,z],w:0.16,c:tr},{a:[D/2+0.3,H-0.12,z],b:[0,H+2.6,z],w:0.16,c:tr}];}});
+    bChimney(M,0,1.4,H+1.8,1.3,'#e8e2d4');M.foot=[-D/2-0.3,D/2+0.8,-L/2-0.3,L/2+0.3];return M;},
+  // Японский дом-«матия»: низ — тёмное дерево с решёткой и занавеской-норэн у входа, навес над первым этажом, верх — белая штукатурка
+  // с щелевыми окнами, черепичная крыша с большим свесом
+  house_jp:(r,v)=>{const M=new Mesh(),V=v%3,D=6.5,L=8,H1=3.2,H=5.6,wd=['#5a4232','#6a4e38','#4a3a2e'][V],pl=['#ebe5d6','#e0d8c6','#e8e0cc'][V],rf=['#4f555c','#5a5f66','#454a50'][V],P=FAC(D);
+    const W=mBox(M,-D/2,0,-L/2,D/2,H1,L/2,wd,'wood',['d','t']);W.r.deco=W.r.deco||[];for(let u=-L/2+0.35;u<L/2-0.2;u+=0.19)if(Math.abs(u-1.6)>0.95)W.r.deco.push({a:P(u,0.45),b:P(u,H1-0.25),w:0.05,c:shade(wd,-0.38)});
+    W.r.deco.push({a:P(-L/2,0.42),b:P(L/2,0.42),w:0.08,c:shade(wd,-0.3)});wDoor(W.r,P,1.6,1.5,2.3,'#2a221c',{frame:shade(wd,-0.2)});W.r.deco.push({poly:[P(0.85,2.3),P(2.35,2.3),P(2.35,1.55),P(0.85,1.55)],c:['#2a3a5a','#5a2a2a','#3a3a3a'][V]});
+    wWin(W.b,END(L),0,1.0,1.2,1.3,{frame:shade(wd,-0.2)});
+    const U=mBox(M,-D/2,H1,-L/2,D/2,H,L/2,pl,'wall',['d','t']);U.r.deco=U.r.deco||[];U.b.deco=U.b.deco||[];
+    [-2.3,0,2.3].forEach(u=>{U.r.deco.push({poly:[P(u-0.8,H1+0.75),P(u+0.8,H1+0.75),P(u+0.8,H1+1.55),P(u-0.8,H1+1.55)],c:'#2a221c'});for(let k=-3;k<=3;k++)U.r.deco.push({a:P(u+k*0.21,H1+0.78),b:P(u+k*0.21,H1+1.52),w:0.07,c:pl});});
+    [-L/2+0.08,L/2-0.08].forEach(u=>U.r.deco.push({a:P(u,H1),b:P(u,H),w:0.16,c:wd}));[-D/2+0.08,D/2-0.08].forEach(u=>U.b.deco.push({a:END(L)(u,H1),b:END(L)(u,H),w:0.16,c:wd}));
+    const ph=mFace(M,[[D/2,H1+0.6,-L/2-0.3],[D/2+1.1,H1,-L/2-0.3],[D/2+1.1,H1,L/2+0.3],[D/2,H1+0.6,L/2+0.3]],rf,'roof',[D/2,H1-1,0]);ph.deco=[];for(let k=1;k<5;k++){const t=k/5;ph.deco.push({a:[D/2+1.1*t,H1+0.6*(1-t),-L/2-0.3],b:[D/2+1.1*t,H1+0.6*(1-t),L/2+0.3],w:0.04,c:shade(rf,-0.3)});}
+    bRoof(M,D,L,H,1.9,0.85,rf,pl,{rows:10});M.foot=[-D/2-0.9,D/2+1.4,-L/2-0.9,L/2+0.9];return M;},
   farm_fr:(r,v)=>{const M=new Mesh(),D=6.5,L=11,H=4.2,wc='#d8c7a4';const W=bWalls(M,D,L,H,wc);[-3.3,3.3].forEach(u=>wWin(W.r,FAC(D),u,1.1,0.9,1.3,{shut:'#4f6b52'}));wDoor(W.r,FAC(D),0,1.8,2.6,'#6a4a30',{arch:1});
     wWin(W.b,END(L),0,1.2,0.8,1.2,{shut:'#4f6b52'});bRoof(M,D,L,H,2.6,0.45,'#b0593a',wc,{rows:9,mat:'matte'});bChimney(M,-1,-3,H+1.2,1.6,'#a89880');M.foot=[-D/2-0.4,D/2+0.9,-L/2-0.4,L/2+0.4];return M;},
   house_it:(r,v)=>{const M=new Mesh(),D=7,L=8,H=6.6,wc=['#e0b47a','#d69a6a','#e8cf9c'][v%3];const W=bWalls(M,D,L,H,wc);
@@ -29682,7 +29742,7 @@ function standModel(sd){
 }
 SCENERY.stand={m3:(v,sd)=>{const {M,R2,people}=standModel(sd),dpr=Math.min(2,window.devicePixelRatio||1),ppm=15*dpr;
   const sp=renderModel(M,sd*0.95,0.1,ppm,{outline:1,blur:0.5,shadow:0.3,lv:[0.35*sd,0.75,-0.55],parts:[{M},{draw:(g,S,X,pp)=>{people.map(q=>({q,z:X(q.p)[2]})).sort((a,b)=>b.z-a.z).forEach(({q})=>{const s=S(X(q.p));g.save();g.translate(s[0],s[1]);g.scale(pp,pp);drawPerson(g,mulberry32(hashStr(''+q.p)),q.o);g.restore();});},ext:[]},{M:R2}]});return sp;}};
-['house_fr','farm_fr','house_it','fachwerk','cottage','pub','farm_us','barn','izba','villa','cafe','church','pits'].forEach(k=>{SCENERY[k]={m3:(v,sd)=>{const r=mulberry32(hashStr(k+v));const M=BLD[k](r,v||0);if(sd<0)mMirrorX(M);const dpr=Math.min(2,window.devicePixelRatio||1);
+['house_fr','farm_fr','house_it','fachwerk','cottage','pub','farm_us','barn','izba','villa','cafe','church','pits','house_se','house_jp'].forEach(k=>{SCENERY[k]={m3:(v,sd)=>{const r=mulberry32(hashStr(k+v));const M=BLD[k](r,v||0);if(sd<0)mMirrorX(M);const dpr=Math.min(2,window.devicePixelRatio||1);
   return renderModel(M,sd*0.95,0.1,(k==='church'?11:15)*dpr,{outline:1,blur:0.6,shadow:0.32,lv:[0.35*sd,0.75,-0.55]});}};});
 /* ---------- дальний план: горы, холмы с полями, лес и деревни на горизонте; облака ---------- */
 function mkBackdrop(set,cfg){
@@ -29895,6 +29955,13 @@ Object.assign(BLD,{
     mSub(M,-8,0,6,S=>{const W=mBox(S,-3.5,0,-6,3.5,11,6,'#b8ad98','wall',['d']);[-3,0,3].forEach(u=>wWin(W.r,(uu,y)=>[3.512,y,uu],u,6,0.9,1.8,{arch:1,glass:'#2a2a30'}));bGable(S,-3.5,3.5,-6,6,11,6,rf,'#b8ad98',0.3);});
     M.foot=[-18,18,-18,18];return M;},
   // «Пагода» Индианаполиса (1913): четыре яруса с загнутыми крышами, флагшток
+  // 0.60, этап 6, часть 3: тории — ворота синтоистского святилища у японской дороги: два столба, балка нуки, верхняя балка касаги
+  torii:(r,v)=>{const M=new Mesh(),c=['#b8402a','#a83a26','#c0462e'][v%3],bk='#1c1a1a';
+    [-2.2,2.2].forEach(z=>{mLathe(M,[0,0,z],'y',[[0.3,0],[0.27,4.95]],10,c,'paint');mLathe(M,[0,0,z],'y',[[0.42,0],[0.42,0.5],[0,0.5]],10,bk,'matte');});
+    mBox(M,-0.15,3.75,-3.0,0.15,4.1,3.0,c,'paint');mBox(M,-0.12,4.1,-0.22,0.12,4.85,0.22,c,'paint');
+    mBox(M,-0.24,4.85,-3.25,0.24,5.15,3.25,c,'paint');mBox(M,-0.34,5.15,-3.55,0.34,5.5,3.55,bk,'matte');
+    [-1,1].forEach(sd=>mBox(M,-0.34,5.25,sd*3.55-(sd>0?0:0.5),0.34,5.62,sd*3.55+(sd>0?0.5:0),bk,'matte'));
+    M.foot=[-0.8,0.8,-4.2,4.2];return M;},
   pagoda:(r,v)=>{const M=new Mesh(),wc='#f1ece2',rf='#3f5a44',tr='#c9a24a';let y=0;
     [[7,5.2],[5.8,3.6],[4.6,3.3],[3.4,3]].forEach(([s,h],k)=>{const W=mBox(M,-s,y,-s,s,y+h,s,wc,'wood',['d']);[W.r,W.b].forEach((f,i)=>{f.deco=f.deco||[];const P=i?(u,yy)=>[u,yy,-s-0.012]:(u,yy)=>[s+0.012,yy,u];for(let u=-s+1;u<s-0.5;u+=1.6)f.deco.push({poly:[P(u,y+h*0.3),P(u+0.9,y+h*0.3),P(u+0.9,y+h*0.85),P(u,y+h*0.85)],c:'#34465a',gl:1});});
       y+=h;const o=s+1.8,yE=y-0.4;[[[-o,yE,-o],[o,yE,-o]],[[o,yE,-o],[o,yE,o]],[[o,yE,o],[-o,yE,o]],[[-o,yE,o],[-o,yE,-o]]].forEach(([a,b])=>{const c=[0,y+1.2,0];const m=[(a[0]+b[0])/2*0.62,y+0.9,(a[2]+b[2])/2*0.62];mFace(M,[a,b,[b[0]*0.6,y+0.9,b[2]*0.6],[a[0]*0.6,y+0.9,a[2]*0.6]],rf,'roof',[0,y-2,0]);});
@@ -29971,8 +30038,8 @@ Object.assign(BLD,{
     M.foot=[-3.5,3.5,-Lh-2,Lh+2];return M;}
 });
 // Спрайты для запасной 2D-гонки: те же модели в ракурсе сбоку
-['church_ru','izba','mill_ru','campanile','church_us','church_uk','church_at','minaret','house_ly','cottage_ie','windmill_us'].forEach(k=>{SCENERY[k]={m3:(v,sd)=>{const r=mulberry32(hashStr(k+v));const M=BLD[k](r,v||0);if(sd<0)mMirrorX(M);const dpr=Math.min(2,window.devicePixelRatio||1);
-  return renderModel(M,sd*0.95,0.1,(/church|campanile|minaret/.test(k)?11:15)*dpr,{outline:1,blur:0.6,shadow:0.32,lv:[0.35*sd,0.75,-0.55]});}};});
+['church_ru','izba','mill_ru','campanile','church_us','church_uk','church_at','minaret','house_ly','cottage_ie','windmill_us','torii'].forEach(k=>{SCENERY[k]={m3:(v,sd)=>{const r=mulberry32(hashStr(k+v));const M=BLD[k](r,v||0);if(sd<0)mMirrorX(M);const dpr=Math.min(2,window.devicePixelRatio||1);
+  return renderModel(M,sd*0.95,0.1,(/church|campanile|minaret|torii/.test(k)?11:15)*dpr,{outline:1,blur:0.6,shadow:0.32,lv:[0.35*sd,0.75,-0.55]});}};});
 
 /* ================= ПРИМЕТЫ С КАРТЫ: соборы, замки, дворцы, стены, маяки, мельницы — модели по настоящим размерам (OpenStreetMap) ================= */
 // lmMesh(o,host,hf) — модель одной приметы у настоящей трассы: сетка Mesh с M.foot=[x0,x1,z0,z1].
@@ -29993,7 +30060,7 @@ const LMK_ST={fr:['#b8b09f','#e6dcc4','#a04a36','#59606b','#efe6d2'],be:['#aaa29
   de:['#a39c8e','#ece4d0','#a0452f','#9e432d','#f2ece0'],at:['#b3ab9c','#f0e8d4','#a04a34','#9a3f2c','#f6f1e6'],ch:['#a69a90','#efe6d2','#a04a34','#9c4a32','#f4eee2'],
   it:['#c9bda5','#e3c08e','#a85a3c','#ad5638','#f1e6cf'],mc:['#cdc3ad','#ead2a6','#a85a3c','#ad5638','#f4ead6'],es:['#c4b18c','#ece2cc','#a85a3c','#a9563a','#f2e8d4'],
   uk:['#aaa395','#e4dccb','#9a4532','#4f555e','#e8e0cc'],ie:['#9a958b','#efece2','#984634','#4c5058','#e6e2d6'],us:['#b5ad9c','#f2efe8','#9a4634','#50565f','#ffffff'],
-  ru:['#b0a898','#f2eee4','#a8432f','#4f7a5a','#ffffff'],cn:['#8e8b84','#d8d0c0','#8a8680','#4a5058','#b8322a'],ly:['#cbbf9f','#f2ede2','#b07a50','#8a8270','#f8f4ea']};
+  ru:['#b0a898','#f2eee4','#a8432f','#4f7a5a','#ffffff'],cn:['#8e8b84','#d8d0c0','#8a8680','#4a5058','#b8322a'],se:['#a39c8e','#ece2c8','#9a4532','#4f555e','#f2ece0'],cz:['#b3ab9c','#eedcae','#a04a34','#a04a34','#f6f1e6'],jp:['#8e8b84','#e8e2d4','#8a8680','#4f555c','#b8402a'],ly:['#cbbf9f','#f2ede2','#b07a50','#8a8270','#f8f4ea']};
 function lmkS(h){const a=LMK_ST[h]||LMK_ST.fr;return {st:a[0],pl:a[1],br:a[2],rf:a[3],tr:a[4],gl:'#2e3446',dk:'#1d1b20',gold:'#c9a24a'};}
 /* ---------- помощники геометрии ---------- */
 const lmkG=(hf,x,z)=>{if(!hf)return 0;const v=+hf(x,z);return isFinite(v)?v:0;};
@@ -31484,7 +31551,7 @@ function surfAt(c){const T=R3.T,n=T.n,i=c.idx,j=T.closed?(i+(c.segT>=0?1:n-1))%n
   return y;}
 // Радиус тени-подушки по типу предмета
 const R3SIZE={plane:4.5,oak:4.5,elm:4,poplar:1.6,cypress:1.2,olive:2.8,pine:3.2,fir:2.2,birch:2,palm:2,house_fr:6,farm_fr:6,house_it:6,fachwerk:6,cottage:5,pub:5,farm_us:6.5,barn:7,izba:5,villa:7,cafe:6,church:8,stand:8,pits:7,
-  church_ru:9,church_uk:8,church_us:8,church_at:8,campanile:3.5,minaret:6,house_ly:6,cottage_ie:5,mill_ru:3,stog:2.2,cactus:1.2,well:1.2};
+  church_ru:9,church_uk:8,church_us:8,church_at:8,campanile:3.5,minaret:6,house_ly:6,cottage_ie:5,mill_ru:3,house_se:5,house_jp:5.5,torii:3.6,stog:2.2,cactus:1.2,well:1.2};
 /* ---------- покрытие дороги по участку: в городах до 1920-х — брусчатка ---------- */
 function r3dTexKey(i){const T=R3.T,t=T.terrAt(i);return R3.town[i]&&T.rc.y<1922&&(t==='dirt'||t==='macadam'||t==='mount'||t==='mud')?'pave':t;}
 /* ---------- заготовки: деревья, камни, мелочи у дороги ---------- */
@@ -33800,6 +33867,18 @@ const TUNES={
   hymn_fr:{name:'«Марсельеза»',bpm:104,div:4,beats:4,sty:'hymn',y:1792,cue:1,passes:1,k:-2,
     mel:'. . . . . . . . . . . . D4 - - D4 | G4 - - - G4 - - - A4 - - - A4 - - - | D5 - - - - - B4 - G4 - - G4 B4 - - G4 | E5 - - - C6 - - - - - - - A5 - - F#5 | G5 - - - - - - - . . . . D4 - - D4 | G4 - - - G4 - - - A4 - - - A4 - - - | D5 - - - - - B4 - G4 - - G4 B4 - - G4 | E5 - - - C6 - - - - - - - A5 - - F#5 | G5 - - - - - - - - - - - . . . .',
     ch:'D7 G G D7 G G G D7 G'},
+  // 0.60, этап 6, часть 3: свои пьесы новых стран — чешская полька для духового оркестра, шведский вальс, японский марш на пентатонике «ёнануки» (без четвёртой и седьмой ступени)
+  polka:{name:'«Полька из Болеслава»',bpm:122,div:4,beats:4,sty:'march',y:1900,soft:1,
+    mel:'E5 - G5 - C6 - G5 - E5 - G5 - C6 - - - | B5 - C6 - D6 - C6 - B5 - A5 - G5 - - - | F5 - G5 - B5 - G5 - F5 - G5 - B5 - - - | A5 - B5 - C6 - B5 - A5 - G5 - F5 - - - | D5 - F5 - B5 - F5 - D5 - F5 - B5 - - - | C6 - B5 - A5 - G5 - F5 - E5 - D5 - - - | E5 - G5 - C6 - G5 - E5 - D5 - C5 - - - | C5 - - - G5 - - - C6 - - - . . . . | E5 - G5 - Bb5 - G5 - E5 - G5 - Bb5 - - - | A5 - C6 - F6 - C6 - A5 - C6 - F6 - - - | D6 - C6 - A5 - F5 - D6 - C6 - A5 - - - | G5 - E5 - C5 - E5 - G5 - - - C6 - - - | B5 - - - A5 - - - G5 - F5 - D5 - - - | F5 - E5 - D5 - E5 - F5 - G5 - A5 - B5 - | C6 - - - G5 - - - E5 - - - G5 - - - | C6 - - - - - - - . . . . . . . .',
+    ch:'C C G7 G7 G7 G7 C C C7 F F C G7 G7 C C',
+    trio:'A5 - - - C6 - - - A5 - - - F5 - - - | G5 - - - A5 - - - Bb5 - - - A5 - - - | G5 - - - Bb5 - - - G5 - - - E5 - - - | C6 - - - Bb5 - - - A5 - - - G5 - - - | E5 - - - G5 - - - Bb5 - - - D6 - - - | C6 - - - Bb5 - - - G5 - - - E5 - - - | F5 - - - A5 - - - C6 - - - A5 - - - | F5 - - - - - - - . . . . C5 - - - | A5 - - - C6 - - - Eb6 - - - C6 - - - | D6 - - - - - - - Bb5 - - - F5 - - - | D6 - - - C6 - - - Bb5 - - - D6 - - - | C6 - - - A5 - - - F5 - - - A5 - - - | G5 - - - A5 - - - Bb5 - - - C6 - - - | D6 - - - C6 - - - Bb5 - - - G5 - - - | A5 - - - - - - - C6 - - - A5 - - - | F5 - - - - - - - - - - - . . . .',
+    tch:'F F C7 C7 C7 C7 F F F7 Bb Bb F C7 C7 F F'},
+  vals_se:{name:'«Вальс у Гёта-Эльв»',bpm:144,div:1,beats:3,sty:'waltz',y:1905,
+    mel:'E5 - B4 | E5 F#5 G5 | F#5 - D5 | B4 - - | C5 - A4 | C5 D5 E5 | D5 - B4 | G4 - - | E5 - B4 | E5 F#5 G5 | A5 - F#5 | D6 - - | C6 B5 A5 | G5 - F#5 | E5 - - | E5 - .',
+    ch:'Em Em B7 B7 Am Am G G Em Em D D Am B7 Em Em'},
+  march_jp:{name:'«Марш Иокогамы»',bpm:112,div:4,beats:4,sty:'march',y:1900,soft:1,
+    mel:'C5 - - D5 E5 - - G5 A5 - - - G5 - E5 - | G5 - - A5 C6 - - A5 G5 - - - - - . . | D5 - - E5 G5 - - A5 G5 - - - E5 - D5 - | E5 - - D5 C5 - - - - - - - . . . . | A5 - - G5 E5 - - G5 A5 - - - C6 - A5 - | G5 - - E5 D5 - - E5 G5 - - - - - . . | D5 - - E5 G5 - - A5 D6 - - - C6 - A5 - | C6 - - - - - - - . . . . G5 - - - | C6 - - A5 G5 - - E5 G5 - - - A5 - C6 - | A5 - - G5 E5 - - D5 E5 - - - - - . . | D5 - - E5 G5 - - A5 G5 - - - E5 - D5 - | G5 - - - A5 - - - G5 - E5 - D5 - - - | C5 - - D5 E5 - - G5 A5 - - - G5 - E5 - | A5 - - C6 D6 - - C6 A5 - - - G5 - E5 - | D5 - - E5 G5 - - A5 G5 - - - D5 - - - | C5 - - - - - - - . . . . . . . .',
+    ch:'C C G7 C Am C G7 C C Am Dm7 G7 C Am G7 C'},
   hymn_us:{name:'«The Star-Spangled Banner»',bpm:88,div:4,beats:3,sty:'hymn',y:1814,cue:1,passes:1,k:-2,
     mel:'. . . . . . . . F4 - - D4 | Bb3 - - - D4 - - - F4 - - - | Bb4 - - - - - - - D5 - C5 - | Bb4 - - - D4 - - - E4 - - - | F4 - - - - - - - F4 - F4 - | D5 - - - - - C5 - Bb4 - - - | A4 - - - - - - - G4 - A4 - | Bb4 - - - Bb4 - - - F4 - - - | D4 - - - Bb3 - - - - - - -',
     ch:'Bb Bb Bb Bb F7 Bb F7 Bb Bb'}
@@ -33962,7 +34041,11 @@ const OWN_MUSIC={own_avto:{cap:'«Автоимперия», марш (духов
   own_cake:{cap:'«Кекуок клаксонов» (фортепиано и банджо)',st:'cake',y:1898,mood:'lively',by:'Мелодия «Автоимперии», фортепиано и банджо'},
   own_fox:{cap:'«Фокстрот на набережной» (оркестр)',st:'fox',y:1914,mood:'calm',by:'Мелодия «Автоимперии», танцевальный оркестр'},
   own_jazz:{cap:'«Гаражный джаз» (джаз-бэнд)',st:'jazz',y:1917,mood:'lively',by:'Мелодия «Автоимперии», джаз-бэнд'},
-  own_charl:{cap:'Чарльстон «Полный газ» (оркестр)',st:'charl',y:1923,mood:'lively',by:'Мелодия «Автоимперии», горячий джаз-оркестр'}};
+  own_charl:{cap:'Чарльстон «Полный газ» (оркестр)',st:'charl',y:1923,mood:'lively',by:'Мелодия «Автоимперии», горячий джаз-оркестр'},
+  // 0.60: пьесы новых стран — дома звучат чаще (вес своей страны)
+  own_polka:{cap:'«Полька из Болеслава» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'cz'},
+  own_vals_se:{cap:'«Вальс у Гёта-Эльв» (оркестр)',st:'waltz',y:1905,mood:'calm',by:'Мелодия «Автоимперии», салонный оркестр',c:'se'},
+  own_march_jp:{cap:'«Марш Иокогамы» (духовой оркестр)',st:'march',y:1900,mood:'lively',by:'Мелодия «Автоимперии», духовой оркестр',c:'jp'}};
 // 0.24: сеть подводит (три чужие записи подряд не загрузились) — 10 минут играем только свои записи оркестра, вшитые в игру
 function remoteOk(){return !AU.remoteOff||Date.now()-AU.remoteOff>600000;}
 // 0.30: страна записи (для плейлиста «Эпоха»: свои песни — чаще)
@@ -33971,6 +34054,7 @@ const MUS_C=(()=>{const o={},put=(c,ids)=>ids.split(' ').forEach(k=>o[k]=c);
   put('de','radetzky gypsy_baron marek_weber roses_south merry_wives tritsch thunder_polka blue_danube kaiserwalzer rixdorf_1914 post_horn poet_peasant vienna_day light_cavalry mondnacht gladiators florentiner hungarian1 hungarian4 hd5_nikisch brahms3');
   put('fr','cancan genevieve princesses danse_slave clair_de_lune golliwog gymnopedie marionette_1903');
   put('it','core_ngrato tell_finale');
+  put('cz','own_polka');put('se','own_vals_se');put('jp','own_march_jp');
   put('uk','tipperary colonel_bogey pomp mogul warriors_dance jupiter mercury first_suite faded_picture any_old_time');
   return o;})();
 // 0.37: музыка под момент. Записи, у которых есть последний год (гимн Империи — до 1917, «Рабочая Марсельеза» — до 1918);
@@ -34620,7 +34704,7 @@ function ambAgg(list,L,r0,cull){const Ls=AMB.lis;let e2=0,pw=0,lw=0;if(!Ls)retur
 
 /* ---------- источники звука на трассе ---------- */
 const AMB_TREE=new Set(['plane','poplar','oak','cypress','olive','pine','fir','birch','elm','palm']);
-const AMB_FARM=new Set(['farm_fr','house_fr','house_it','fachwerk','cottage','pub','farm_us','barn','izba','cottage_ie','house_ly','mill_ru','windmill_us']);
+const AMB_FARM=new Set(['farm_fr','house_fr','house_it','fachwerk','cottage','pub','farm_us','barn','izba','cottage_ie','house_ly','mill_ru','windmill_us','house_se','house_jp']);
 const AMB_CHURCH=new Set(['church','campanile','church_uk','church_us','church_at','church_ru']);
 function ambEmitters(T){const n=T.n,W=T.W,S=T.segT||new Uint8Array(n),cfg=T.cfg||{},set=SCEN_SETS[cfg.host]||{};
   let sd=(n*7919+(T.rc&&T.rc.y||1900)*31)%2147483646+1;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
@@ -35245,9 +35329,9 @@ Object.assign(ACT,{
 
 /* ================= 0.60, этап 6: НОВЫЕ СТРАНЫ — поздние таблицы и оформление =================
    Сюда попадает всё, что определено после 105l-lands60.js: заказчики, банки, армия, облигации, великие марки, подписи.
-   Своё оформление (люди, улицы, цвета завода, музыка) у стран этапа 6 будет в следующих частях этапа; до тех пор
-   картинка берётся у ближайшей страны (LAND_LOOK): Чехия — как Австрия, Швеция — как Германия, Япония — как Китай из пробега
-   Пекин — Париж. Тексты — только свои: чужих названий, фамилий и маршрутов новым странам не подставляется. */
+   Часть 3 этапа 6: своё оформление — люди и форма (46f-people51.js), улицы у дороги и у завода (SCEN_SETS, дома house_se и house_jp,
+   тории), цвета завода (PLANT_PAL), цвета примет (LMK_ST), свои пьесы (50-audio.js). У ближайшей страны (LAND_LOOK) берётся только
+   то, что придёт на своих этапах: авиация (FW_*, AIR_MARK — этап 10) и настоящие трассы (REAL_SCEN — этап 9). Тексты — только свои: чужих названий, фамилий и маршрутов новым странам не подставляется. */
 const LAND_LOOK={se:['de'],cz:['at','de'],jp:['cn','uk']};
 // с какого года своему персонажу есть кому продавать (до этого машин в стране покупают десятки в год) — проверено прогонами помощника
 const LAND_Y0={se:1905,cz:1905,jp:1910};

@@ -73,7 +73,9 @@ function mPerson3(M,o,frame){const t=o.type,woman=t==='woman',child=t==='child',
   const swing=sd=>wk===null?0:Math.sin(wk+(sd>0?0:Math.PI))*0.42,rotX=(p,c,a)=>{if(!a)return p;const dy=p[1]-c[1],dz=p[2]-c[2],ca=Math.cos(a),sa=Math.sin(a);return [p[0],c[1]+dy*ca+dz*sa,c[2]-dy*sa+dz*ca];};
   // ноги: брюки и ботинки; сапоги, бриджи с гетрами, обмотки, короткие штаны; у дам — юбка до пят (в 1920-х — до середины икры)
   if(skirted){const hem=o.hem!==undefined?o.hem:girl?0.42:late?0.36:0.05,sk=o.skirt||'#2b2f3a',wS=girl?0.85:1;
-    mLathe(M,[0,0,0],'y',[[0,Y(hem)],[X(0.31*wS),Y(hem)],[X(0.26*wS),Y(hem+0.4*(0.97-hem)/0.92)],[X(0.19),Y(0.8)],[X(0.15)+belly*0.5,Y(0.97)]],sg,sk,'cloth');
+    // 0.60: кимоно — прямое и узкое, без раструба юбки
+    if(o.kimono)mLathe(M,[0,0,0],'y',[[0,Y(hem)],[X(0.2),Y(hem)],[X(0.19),Y(0.42)],[X(0.17),Y(0.8)],[X(0.15)+belly*0.5,Y(0.97)]],sg,sk,'cloth');
+    else mLathe(M,[0,0,0],'y',[[0,Y(hem)],[X(0.31*wS),Y(hem)],[X(0.26*wS),Y(hem+0.4*(0.97-hem)/0.92)],[X(0.19),Y(0.8)],[X(0.15)+belly*0.5,Y(0.97)]],sg,sk,'cloth');
     if(hem>0.2)[-1,1].forEach(sd=>mTube(M,[[sd*Y(0.07),Y(hem),0],[sd*Y(0.065),Y(0.2),0],[sd*Y(0.06),Y(0.06),0.01]],[Y(0.045),Y(0.04),Y(0.032)],lo?5:8,o.shin||'#c8b098','cloth'));
     [-1,1].forEach(sd=>mRBox(M,sd*Y(0.075)-Y(0.04),0,Y(-0.03),sd*Y(0.075)+Y(0.04),Y(0.07),Y(0.13),0.02,o.shoe||'#2a1e16','leather'));
     // передник поверх юбки
@@ -103,6 +105,9 @@ function mPerson3(M,o,frame){const t=o.type,woman=t==='woman',child=t==='child',
   const bodyC=skirted?(o.coat||'#f1ece0'):top==='vest'?(o.vestC||shade(coat,-0.1)):top==='overall'?(o.shirt||'#d8d2c2'):coat,bodyM=top==='leather'?'leather':'cloth';
   const G=lv.map(([h,wx,wz,dz])=>{const b=bl(h),row=[];for(let k=0;k<sg;k++){const a=k/sg*Math.PI*2,sn=Math.sin(a);row.push([Math.cos(a)*X(wx),Y(h),Y(dz)+sn*(Z(wz)+(sn>0?b:b*0.25))+b*0.35]);}return row;});
   mGrid(M,G,bodyC,bodyM,{wrap:true,ref:(c,i)=>[0,Y((lv[i][0]+lv[i+1][0])/2),0]});
+  // 0.60: пояс оби поверх кимоно — широкая лента на талии и узел-«барабан» на спине
+  if(o.kimono&&o.obi){mLathe(M,[0,0,0],'y',[[X(0.158),Y(0.95)],[X(0.155),Y(1.04)],[X(0.165),Y(1.13)]],sg,o.obi,'cloth');
+    if(!lo)mRBox(M,-X(0.11),Y(0.96),-Z(0.2),X(0.11),Y(1.2),-Z(0.12),0.02,shade(o.obi,-0.08),'cloth');}
   const fz=h=>Z(0.126)+bl(h)*1.35;   // перёд корпуса на высоте h
   if(!skirted&&t!=='gend'&&(top==='jacket'||top==='frock'||top==='leather')&&!lo){// рубашка, галстук, пуговицы
     mGrid(M,[[[-Y(0.05),Y(1.44),Y(0.075)],[0,Y(1.42),Y(0.095)],[Y(0.05),Y(1.44),Y(0.075)]],[[-Y(0.02),Y(1.2),fz(1.2)],[0,Y(1.2),fz(1.2)+0.002],[Y(0.02),Y(1.2),fz(1.2)]]],o.shirt||'#f2efe6','cloth',{ref:()=>[0,Y(1.3),0],two:true});

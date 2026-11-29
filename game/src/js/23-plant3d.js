@@ -19,6 +19,10 @@ const PLANT_PAL={
   fr:[{hall:'#cdbb98',roof:'#5a6068',off:'#ddd0b4',offRoof:'#4c5560',chim:'#9a5440'},{hall:'#d2c19e',roof:'#5a6068',off:'#e2d6bc',offRoof:'#4c5560',chim:'#9a5440'},{hall:'#d6ccb8',roof:'#6a7078',off:'#e6dcc6',offRoof:'#4c5560',chim:'#8e8a84'}],
   de:[{hall:'#c9a868',roof:'#5a3c34',off:'#b8946a',offRoof:'#4a3a34',chim:'#8a4a34'},{hall:'#c4a265',roof:'#5a3c34',off:'#bf9c70',offRoof:'#4a3a34',chim:'#8a4a34'},{hall:'#bfa77a',roof:'#5e5048',off:'#d8cbb0',offRoof:'#4a3a34',chim:'#8a5a44'}],
   it:[{hall:'#d4a86a',roof:'#a85a3a',off:'#e0b880',offRoof:'#a85a3a',chim:'#9a5440'},{hall:'#d8ad70',roof:'#a85a3a',off:'#e4bf88',offRoof:'#a85a3a',chim:'#9a5440'},{hall:'#d9d0be',roof:'#8a8f96',off:'#e8d2a8',offRoof:'#a85a3a',chim:'#9a8a80'}],
+  // 0.60: Швеция — красный кирпич, контора в жёлтой штукатурке; Чехия — охра и красная черепица; Япония — красный кирпич эпохи Мэйдзи под серой черепицей
+  se:[{hall:'#9a4a36',roof:'#4a4e58',off:'#e2cf96',offRoof:'#4a4e58',chim:'#8a3f2c'},{hall:'#a04e38',roof:'#4a4e58',off:'#e6d6a4',offRoof:'#4a4e58',chim:'#8a3f2c'},{hall:'#c9c4b8',roof:'#6d737b',off:'#e6dcc6',offRoof:'#4f5660',chim:'#8a8580'}],
+  cz:[{hall:'#d6c08e',roof:'#9a4a34',off:'#e8d49a',offRoof:'#9a4a34',chim:'#8a4a34'},{hall:'#d2bc8a',roof:'#9a4a34',off:'#ecd8a4',offRoof:'#9a4a34',chim:'#8a4a34'},{hall:'#cfc8b6',roof:'#6d737b',off:'#e6dcc6',offRoof:'#9a4a34',chim:'#8a8580'}],
+  jp:[{hall:'#9a4e3a',roof:'#4f555c',off:'#e8e2d4',offRoof:'#3f454c',chim:'#7a3a2a'},{hall:'#a3543c',roof:'#4f555c',off:'#ebe5d6',offRoof:'#3f454c',chim:'#7a3a2a'},{hall:'#c9c4b8',roof:'#6d737b',off:'#e0d8c6',offRoof:'#4f5660',chim:'#8a8580'}],
   ru:[{hall:'#a84a34',roof:'#3f6a4a',off:'#efe6d0',offRoof:'#3f6a4a',chim:'#9a4430'},{hall:'#ac4e36',roof:'#3f6a4a',off:'#f0e4c4',offRoof:'#3f6a4a',chim:'#9a4430'},{hall:'#b85a3e',roof:'#4a5a50',off:'#e8dcc0',offRoof:'#3f6a4a',chim:'#8e4a36'}]};
 function ppal(S,k){const P=PLANT_PAL[S&&S.c]||PLANT_PAL.us;return P[clamp(S.era||0,0,2)][k];}
 // надписи на цехах — на языке страны

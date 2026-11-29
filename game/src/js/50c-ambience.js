@@ -72,7 +72,7 @@ function ambAgg(list,L,r0,cull){const Ls=AMB.lis;let e2=0,pw=0,lw=0;if(!Ls)retur
 
 /* ---------- источники звука на трассе ---------- */
 const AMB_TREE=new Set(['plane','poplar','oak','cypress','olive','pine','fir','birch','elm','palm']);
-const AMB_FARM=new Set(['farm_fr','house_fr','house_it','fachwerk','cottage','pub','farm_us','barn','izba','cottage_ie','house_ly','mill_ru','windmill_us']);
+const AMB_FARM=new Set(['farm_fr','house_fr','house_it','fachwerk','cottage','pub','farm_us','barn','izba','cottage_ie','house_ly','mill_ru','windmill_us','house_se','house_jp']);
 const AMB_CHURCH=new Set(['church','campanile','church_uk','church_us','church_at','church_ru']);
 function ambEmitters(T){const n=T.n,W=T.W,S=T.segT||new Uint8Array(n),cfg=T.cfg||{},set=SCEN_SETS[cfg.host]||{};
   let sd=(n*7919+(T.rc&&T.rc.y||1900)*31)%2147483646+1;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
