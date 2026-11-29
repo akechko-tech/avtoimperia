@@ -1070,7 +1070,7 @@ def hymn(T, seed=19):
     return S
 
 STYLE = {'march': march_band2, 'rag': piano_rag, 'waltz': waltz, 'tango': tango, 'jazz': jazz, 'cake': piano_cake, 'fox': fox, 'charl': charl, 'hymn': hymn}
-META = {'avto': ('march', 'triumph', 'духовой оркестр'), 'aero': ('march', 'lively', 'духовой оркестр'), 'hymn_uk': ('hymn', 'triumph', 'духовой оркестр'), 'hymn_fr': ('hymn', 'triumph', 'духовой оркестр'), 'hymn_us': ('hymn', 'triumph', 'духовой оркестр'), 'pole': ('waltz', 'calm', 'салонный оркестр'), 'reel': ('rag', 'lively', 'фортепиано'), 'valse': ('waltz', 'calm', 'салонный оркестр'), 'tango': ('tango', 'drama', 'оркестр танго'),
+META = {'avto': ('march', 'triumph', 'духовой оркестр'), 'aero': ('march', 'lively', 'духовой оркестр'), 'hymn_uk': ('hymn', 'triumph', 'духовой оркестр'), 'hymn_fr': ('hymn', 'triumph', 'духовой оркестр'), 'hymn_us': ('hymn', 'triumph', 'духовой оркестр'), 'pole': ('waltz', 'calm', 'салонный оркестр'), 'polka': ('march', 'lively', 'духовой оркестр'), 'vals_se': ('waltz', 'calm', 'салонный оркестр'), 'march_jp': ('march', 'lively', 'духовой оркестр'), 'reel': ('rag', 'lively', 'фортепиано'), 'valse': ('waltz', 'calm', 'салонный оркестр'), 'tango': ('tango', 'drama', 'оркестр танго'),
         'jazz': ('jazz', 'lively', 'джаз-бэнд'), 'cake': ('cake', 'lively', 'фортепиано и банджо'), 'fox': ('fox', 'calm', 'танцевальный оркестр'), 'charl': ('charl', 'lively', 'горячий джаз-оркестр')}
 SF2_URLS = ['https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2']
 
@@ -1116,7 +1116,7 @@ def run(media, log=print):
         sh(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-t', '%.2f' % (end + 4.0), '-af', eq + ',loudnorm=I=-19:TP=-2:LRA=11,afade=t=out:st=%.2f:d=3' % (end + 1.0),
             '-c:a', 'aac', '-b:a', '112k', '-ar', '44100', out])
         dur = float(sh(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', out]).strip() or 0)
-        idx['own_' + tid] = {'cap': T['name'] + ' (' + ({'reel': 'фортепиано', 'cake': 'фортепиано и банджо', 'avto': 'духовой оркестр', 'aero': 'духовой оркестр'}.get(tid, 'духовой оркестр' if st == 'hymn' else 'оркестр')) + ')', 'st': st, 'y': T['y'], 'mood': mood, 'd': round(dur, 1), 'lic': 'общественное достояние — народная мелодия, оркестровка для игры' if st == 'hymn' else 'CC0 — сочинено для игры',
+        idx['own_' + tid] = {'cap': T['name'] + ' (' + ({'reel': 'фортепиано', 'cake': 'фортепиано и банджо', 'avto': 'духовой оркестр', 'aero': 'духовой оркестр', 'polka': 'духовой оркестр', 'march_jp': 'духовой оркестр'}.get(tid, 'духовой оркестр' if st == 'hymn' else 'оркестр')) + ')', 'st': st, 'y': T['y'], 'mood': mood, 'd': round(dur, 1), 'lic': 'общественное достояние — народная мелодия, оркестровка для игры' if st == 'hymn' else 'CC0 — сочинено для игры',
                              'page': '', 'by': ('Гимн по нотам, ' if st == 'hymn' else 'Мелодия «Автоимперии», ') + band + ' (тембры ' + sfname.split(' (')[0] + ')'}
         if T.get('cue'): idx['own_' + tid]['cue'] = 1   # 0.48: гимн — только церемония, не плейлист граммофона
         LOG('anthem:', tid, st, round(dur, 1), 's', round(os.path.getsize(out) / 1024), 'KB')
