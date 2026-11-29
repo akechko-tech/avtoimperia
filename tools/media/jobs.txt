@@ -1,4 +1,1 @@
-anthem
-music_cut
-voice
-publish
+# пусто: задания этапа 12 выполнены
