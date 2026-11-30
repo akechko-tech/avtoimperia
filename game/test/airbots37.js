@@ -25,8 +25,8 @@ for(const item of list){const [h,cc]=item.split(':'),c=cc||PIONEERS[h].c;const t
       airEvList(G).filter(e=>e.dyn&&airEvStatus(G,e)==='open').forEach(e=>{const L=airEvMds(G,e).filter(m=>m.status==='prod'||m.status==='proto');if(!L.length)return;const best=L.slice().sort((a,b)=>airQ(b,t,e.mil.role).q-airQ(a,t,e.mil.role).q)[0],P=airBestPilot(G);if(P)airEvQuick(e.key,best.id,P.id);trials++;if((A.ev[e.key]||{}).place===1)wins++;});}catch(e){errs.push('policy '+G.y+': '+e.message);}
     try{if(!step()){clear();if(!step()){errs.push('застряли '+G.y+'.'+G.m+': '+G.pending.map(e=>e.title).join(' / '));break;}}}catch(e){errs.push('step '+G.y+'.'+G.m+': '+e.message);break;}
     clear();if(!isFinite(G.cash)){errs.push('касса NaN '+G.y);break;}minCash=Math.min(minCash,G.cash);}
-  films=((G.saga||{}).seen||[]).length;const L=sagaList(G).length,A=G.air;let place='?';try{place=legacyTable(G).place;}catch(e){errs.push('наследие: '+e.message);}
-  const ok=!errs.length&&films===L&&(G.y>=END||G.over);
+  films=((G.saga||{}).seen||[]).length;const L=sagaList(G).filter(c=>!(c.y>=END)).length,A=G.air;   /* 0.60: главы фильма идут до 1960 года — считаем те, чей год уже настал */let place='?';try{place=legacyTable(G).place;}catch(e){errs.push('наследие: '+e.message);}
+  const ok=!errs.length&&films>=L&&(G.y>=END||G.over);
   if(!ok&&!errs.length&&G.over&&G.y<END&&seed!=='airbots38c'){console.log('  ..    '+item.padEnd(11)+' '+G.y+' разорился (касса '+money(G.cash)+', фильм '+films+'/'+L+') — ещё партия');continue;}
   if(!ok)bad++;
   console.log((ok?'  ok  ':'  FAIL ')+item.padEnd(11)+' '+G.y+(G.over?' (конец игры)':'')+' · касса '+money(G.cash)+' (мин '+money(minCash)+') · продано '+fmtN(A.sold||0)+' · конкурсов '+trials+' (побед '+wins+') · контрактов '+(A.ordN||0)+' · слава '+Math.round(A.fame)+' · фильм '+films+'/'+L+' · место '+place+' · '+((Date.now()-t0)/1000).toFixed(0)+' с'+(errs.length?'\\n      '+errs.slice(0,4).join('\\n      '):''));break;}}

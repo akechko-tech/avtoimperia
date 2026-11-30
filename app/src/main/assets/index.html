@@ -2472,12 +2472,12 @@ function showAwardOf(h,y,s){const H=typeof SHOW_HOST!=='undefined'&&SHOW_HOST[h]
 const R60_REC=[
   {id:'gpacf',km:500,m:6,mo:{1930:8,1931:5,1933:5,1935:5,1936:5,1947:5},years:[...range(1930,1939),...range(1947,1954),...range(1956,1960)]},
   {id:'itgp',km:500,years:[...range(1931,1938),...range(1947,1960)]},
-  {id:'degp',mo:{1952:7,1953:7,1954:7,1956:7,1957:7,1958:7,1959:7},years:[...range(1931,1939),...range(1950,1954),...range(1956,1960)]},
+  {id:'degp',mo:{1952:7,1953:7,1954:7,1956:7,1957:7,1958:7,1959:7},years:[1931,1932,...range(1934,1939),...range(1950,1954),...range(1956,1960)]},   // 1933: перенесён и отменён (приёмка 30.11)
   {id:'indy',years:[...range(1930,1941),...range(1946,1960)]},
   {id:'lemans',mo:{1956:6},years:[...range(1930,1935),...range(1937,1939),...range(1949,1960)]},
   {id:'mille',years:[...range(1930,1938),1940,...range(1947,1957)]},
   {id:'targa',years:[...range(1930,1940),...range(1948,1960)]},
-  {id:'tt',years:[...range(1930,1938),...range(1950,1955),...range(1958,1960)]},
+  {id:'tt',years:[...range(1930,1938),1950,1951,...range(1953,1955),...range(1958,1960)]},   // 1952: отменён, мало заявок (приёмка 30.11)
   {id:'acerbo',years:[...range(1930,1939),...range(1947,1954),1956,1957,1960],nm:{1947:'Гран-при Пескары'}}];
 // новые гонки: id, страна (intl — международная, хозяин в host), тип, длина, месяц, годы; win1/hist1 — первый год
 const R60_NEW=[
@@ -2585,7 +2585,7 @@ const R60_OV={
   P('veyron','Пьер Вейрон','Франция',1933,1939,0.8,['Bugatti'],'Вместе с Вимилем выиграл Ле-Ман 1939 года');
   P('chinetti','Луиджи Кинетти','Италия',1932,1953,0.82,['Alfa Romeo','Ferrari'],'Трижды выиграл Ле-Ман: 1932, 1934 и 1949 годы');
   P('farina','Джузеппе Фарина','Италия',1933,1955,0.9,['Alfa Romeo','Maserati','Ferrari'],'Первый чемпион мира — 1950 год');
-  P('ascari','Альберто Аскари','Италия',1940,1955,0.95,['Ferrari','Lancia','Maserati'],'Чемпион мира 1952 и 1953 годов');
+  P('ascari_a','Альберто Аскари','Италия',1940,1955,0.95,['Ferrari','Lancia','Maserati'],'Чемпион мира 1952 и 1953 годов');
   P('fangio','Хуан Мануэль Фанхио','Аргентина',1949,1958,0.98,['Maserati','Alfa Romeo','Mercedes-Benz','Ferrari'],'Пять титулов чемпиона мира');
   P('gonzalez','Хосе Фройлан Гонсалес','Аргентина',1950,1960,0.88,['Ferrari','Maserati'],'Первая победа Ferrari в чемпионате мира — Сильверстоун, 1951 год');
   P('villoresi','Луиджи Виллорези','Италия',1936,1958,0.86,['Maserati','Ferrari','Lancia']);
@@ -3699,7 +3699,7 @@ const A60={
     ['Glenn L. Martin',0,0,{1930:6,1940:8,1950:5,1960:4},{bomb:.6,sea:.4},[[1934,'B-10'],[1941,'B-26']]],
     ['Waco',0,1948,{1930:10,1938:6,1946:3},{sport:.8,train:.2},[[1935,'Cabin Waco']]],
     ['Travel Air',0,1931,{1930:4},{sport:1},null],['Ford',0,1933,{1930:3,1932:1},{pax:1},null],
-    ['Consolidated (Convair)',1930,0,{1930:4,1940:10,1944:14,1950:8,1960:7},{bomb:.5,sea:.3,pax:.2},[[1936,'PBY Catalina'],[1941,'B-24'],[1955,'B-36']]],
+    ['Consolidated (Convair)',1930,0,{1930:4,1940:10,1944:14,1950:8,1960:7},{bomb:.5,sea:.3,pax:.2},[[1936,'PBY Catalina'],[1941,'B-24'],[1948,'B-36']]],
     ['North American',1935,0,{1935:6,1940:12,1944:16,1950:14,1960:10},{fight:.6,train:.3,bomb:.1},[[1937,'T-6'],[1941,'B-25'],[1943,'P-51'],[1949,'F-86']]],
     ['Grumman',1930,0,{1930:2,1940:8,1944:12,1950:6,1960:5},{fight:.8,sea:.2},[[1937,'F3F'],[1942,'F6F Hellcat']]],
     ['Republic (Seversky)',1931,0,{1931:1,1940:5,1944:10,1950:5,1960:4},{fight:1},[[1941,'P-47 Thunderbolt'],[1950,'F-84']]],
@@ -3721,7 +3721,7 @@ const A60={
     ['English Electric',1938,0,{1938:1,1942:4,1950:5,1960:6},{bomb:.6,fight:.4},[[1951,'Canberra'],[1960,'Lightning']]]],
   de:[['Albatros',0,1932,{1930:3,1931:2},{train:.6,sport:.4},null],['Fokker',0,1932,{1930:3,1931:1},{pax:.5,fight:.5},null],
     ['Junkers',0,0,{1930:20,1938:20,1942:16,1944:12,1945:0,1956:0},{pax:.4,bomb:.6},[[1932,'Ju 52'],[1937,'Ju 87'],[1939,'Ju 88']]],
-    ['Dornier',0,0,{1930:10,1938:8,1942:6,1945:0,1956:10,1960:10},{sea:.6,bomb:.4},[[1934,'Do 17'],[1959,'Do 27']]],
+    ['Dornier',0,0,{1930:10,1938:8,1942:6,1945:0,1956:10,1960:10},{sea:.6,bomb:.4},[[1934,'Do 17'],[1956,'Do 27']]],
     ['Heinkel',0,0,{1930:10,1938:12,1942:12,1945:0,1956:5,1960:5},{bomb:.6,fight:.2,train:.2},[[1936,'He 111'],[1944,'He 162']]],
     ['Messerschmitt (BFW)',1930,0,{1930:5,1938:16,1942:24,1944:30,1945:0,1956:6,1960:6},{fight:.9,pax:.1},[[1935,'Bf 109'],[1944,'Me 262']]],
     ['Focke-Wulf',1930,0,{1930:5,1938:8,1942:14,1944:18,1945:0,1956:6,1960:6},{fight:.7,recon:.2,train:.1},[[1939,'Fw 200'],[1941,'Fw 190']]],
@@ -3738,7 +3738,7 @@ const A60={
     ['Nord (SNCAN)',1937,0,{1937:10,1946:12,1960:10},{train:.4,pax:.4,recon:.2},[[1949,'Noratlas']]],
     ['Sud-Est (SNCASE)',1937,0,{1937:10,1946:12,1955:14,1960:16},{pax:.6,fight:.2,recon:.2},[[1938,'LeO 45'],[1955,'Caravelle']]]],
   it:[['Caproni',0,1951,{1930:16,1938:16,1942:12,1946:4,1950:2},{bomb:.6,train:.4},[[1935,'Ca.133']]],
-    ['SIA / Fiat',0,0,{1930:14,1938:16,1942:18,1950:20,1960:24},{fight:.6,pax:.2,train:.2},[[1937,'CR.42'],[1940,'G.50'],[1958,'G.91']]],
+    ['SIA / Fiat',0,0,{1930:14,1938:16,1942:18,1950:20,1960:24},{fight:.6,pax:.2,train:.2},[[1938,'G.50'],[1939,'CR.42'],[1958,'G.91']]],
     ['Macchi',0,0,{1930:10,1938:12,1942:16,1950:12,1960:12},{fight:.7,sea:.1,train:.2},[[1940,'MC.200'],[1941,'MC.202']]],
     ['Savoia-Marchetti',0,0,{1930:12,1938:18,1942:16,1946:6,1951:2},{bomb:.6,pax:.3,sea:.1},[[1936,'SM.79']]],
     ['Breda',1930,1952,{1930:6,1938:8,1942:6,1946:2},{recon:.6,train:.4},[[1937,'Ba.65']]],
@@ -5484,7 +5484,11 @@ function dealValue(s,c,i){const M=maStat(s,c,i);return M?M.V:0;}
 // стоимость ваших долей в дочерних компаниях (входит в стоимость компании)
 function maHoldValue(s){return subList(s).reduce((a,h)=>{const M=maStat(s,h.c,h.i);return a+(M&&compAlive(M.cp,s)?M.V*h.st:0);},0);}
 // можно ли вести переговоры
-function dealBlock(s,c,i){const cp=(COMPS[c]||[])[i];if(!cp||cp.imp||pkIs(cp,s)||s.soviet)return 'нельзя';if(s.botAcq&&s.botAcq[cp.n])return 'куплена: '+s.botAcq[cp.n];/* 0.41 */const h=holdOf(s,c,i);if(h&&(h.mode==='int'||h.st>=1))return 'ваша';if(!compAlive(cp,s))return 'закрылась';{const F=typeof firmGet==='function'?firmGet(s,c,i):null,O=F&&typeof firmOwner==='function'?firmOwner(s,F):null;if(O&&!h)return 'куплена: '+firmName(s,O);}
+/* Приёмка 30 ноября: во Вторую мировую марки воюющих стран «искали покупателя» и стоили гроши — цена считается по гражданским продажам,
+   а их нет (Packard в 1944 году предлагали за $3 000; Morris, Austin и Mercedes-Benz — немецкой и французской фирме под оккупацией).
+   Пока страна марки или страна игрока воюет и полтора года после — марку не продают и не покупают. */
+function w2Shut(s,c){if(!s||s.y<1939||s.y>1947)return false;const k=s.y*12+s.m;for(const d of [0,6,12,18]){const q=k-d;if(q>=1939*12&&isWar(Math.floor(q/12),q%12,c))return true;}return false;}
+function dealBlock(s,c,i){const cp=(COMPS[c]||[])[i];if(!cp||cp.imp||pkIs(cp,s)||s.soviet)return 'нельзя';if(w2Shut(s,c)||w2Shut(s,s.country))return 'война: заводы работают на армию';if(s.botAcq&&s.botAcq[cp.n])return 'куплена: '+s.botAcq[cp.n];/* 0.41 */const h=holdOf(s,c,i);if(h&&(h.mode==='int'||h.st>=1))return 'ваша';if(!compAlive(cp,s))return 'закрылась';{const F=typeof firmGet==='function'?firmGet(s,c,i):null,O=F&&typeof firmOwner==='function'?firmOwner(s,F):null;if(O&&!h)return 'куплена: '+firmName(s,O);}
   if(BRAND_GROUP[cp.n]!=null&&s.y>=BRAND_GROUP[cp.n])return 'в концерне';if(c!==s.country&&(warCut(s,c)||atWar(s.country,c,s.y,s.m)))return 'война';
   const t=(s.dealNo||{})[c+i];if(t&&t>mi(s))return 'пауза';return '';}
 // главный класс марки (не грузовики; спорт — где он уже есть)
@@ -6078,7 +6082,7 @@ function mStat(s,c,i){const cp=(MCOMPS[c]||[])[i];if(!cp)return null;const st=((
   const va=full?Math.max(0,st.prev):v,sh=Math.min(0.95,va/mMarket(s,c)),profit=v*P*(s.y<1920?0.09:0.075),capU=Math.max(0.5,Math.round(v/12*0.085*1.1*10)/10),dl=Math.max(1,Math.round(v/12/Math.max(1,dealerTP(s)*MOTO_DLR)));
   const A=capU*capUnitCost(s)*0.55+dl*dealerCost(s)*0.5,V=Math.max(3000,Math.round(Math.max(A*0.8,profit*9+A*0.25)*(DIF().maK??1)/1000)*1000);
   return {cp,nm:compName(cp,s),v,va,sh,P,profit,capU,dl,V};}
-function mdealBlock(s,c,i){const cp=(MCOMPS[c]||[])[i];if(!cp||cp.imp||ownComp(cp,s))return 'нельзя';if(mholdOf(s,c,i))return 'ваша';if(!compAlive(cp,s))return 'закрылась';
+function mdealBlock(s,c,i){const cp=(MCOMPS[c]||[])[i];if(!cp||cp.imp||ownComp(cp,s))return 'нельзя';if(typeof w2Shut==='function'&&(w2Shut(s,c)||w2Shut(s,s.country)))return 'война: заводы работают на армию';/* приёмка 30.11 */if(mholdOf(s,c,i))return 'ваша';if(!compAlive(cp,s))return 'закрылась';
   if(c!==s.country&&(warCut(s,c)||atWar(s.country,c,s.y,s.m)))return 'война';return '';}
 // цена — оценка и премия владельцам: 20%, а за лидера рынка — больше (до +50% при половине рынка: владельцы знают себе цену)
 function mdealPrem(M){return 0.2+0.6*clamp(M.sh,0,0.5);}
@@ -9005,7 +9009,7 @@ function occOffer(s,O){const L=[['Работать на немецкие зак�
 // уехать — перенос фирмы с потерей завода (как ruEmigrate 1917 года); same — на запад своей страны
 function occEmigrate(s,c,why){const was=s.country,C=COUNTRIES[c],same=c===was;
   s.emig={from:was,to:c,y:s.y,m:s.m,occ:why||1};s.emigOcc=1;s.country=c;
-  s.cap=Math.max(4,Math.round(s.cap*(same?1:0.25)));s.capBuild=[];s.plantVal=Math.round((s.plantVal||0)*(same?1:0.25));   // на запад своей страны — то, что осталось после демонтажа, вывезено с собойs.wh=Math.max(12,Math.round((s.wh||12)*0.3));s.whBuild=[];
+  s.cap=Math.max(4,Math.round(s.cap*(same?1:0.25)));s.capBuild=[];s.plantVal=Math.round((s.plantVal||0)*(same?1:0.25));/* на запад своей страны — то, что осталось после демонтажа, вывезено с собой */s.wh=Math.max(12,Math.round((s.wh||12)*0.3));s.whBuild=[];
   s.workers=Math.max(5,Math.round((s.workers||10)*(same?0.3:0.15)));s.cash=Math.round(Math.max(0,s.cash)*0.6);s.loan=0;s.military=false;s.w2sh=0;s.w2disp=0;s.orders=[];s.tenders=[];s.strikeNext=false;s.staffAuto=true;
   s.models.forEach(m=>{m.stock=0;m.backlog=0;});s.dealers=s.dealers||{};
   if(same)s.dealers[c]=Math.max(2,Math.round((s.dealers[c]||0)*0.3));else{s.dealers[was]=0;s.dealers[c]=Math.max(2,dealerCount(s,c));}
@@ -11223,12 +11227,18 @@ let TIPS=[];
 // Помощник считает кнопкой «Самая прибыльная» каждый класс и называет лучший, когда фирма полгода в убытке.
 // Считать дорого — раз в три месяца, и только для машин (не мотоциклов)
 const CT_KINDS=['people','middle','lux','truck','sport'],CT_GAP=3;let CT_CACHE=null;
-function classTrap(s){if(!s||s.over)return null;const t=mi(s),act=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&!m.racer&&!m.from);
+/* Приёмка 30 ноября: расчёт пяти классов — пять подборов «Самой прибыльной», около 20 секунд на быстром процессоре. На странице он шёл
+   прямо при отрисовке вкладки, раз в три месяца, пока фирма в убытке: экран замирал. Теперь на странице (CT_LAZY, ставит 99-boot.js)
+   помощник предлагает сравнить классы кнопкой и считает по нажатию; в прогонах и у бота расчёт идёт сразу, как раньше. */
+let CT_LAZY=false;
+function classTrapDue(s){if(!s||s.over)return null;const t=mi(s),act=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&!m.racer&&!m.from);
   if(!act.length||s.models.some(m=>m.status==='dev'&&!isMoto(m)))return null;
   if(t-Math.min(...act.map(m=>m.launched||0))<6)return null;
   const pr=(s.hist&&s.hist.profit||[]).slice(-6);if(pr.length<6)return null;const avg=pr.reduce((a,b)=>a+b,0)/6;if(avg>=0)return null;
-  const key=(s.pioneer||'')+'|'+(s.y0||'')+'|'+act.map(m=>m.id).join(',');
-  if(CT_CACHE&&CT_CACHE.key===key&&t-CT_CACHE.t<CT_GAP&&t>=CT_CACHE.t)return CT_CACHE.r;
+  return {t,act,avg,key:(s.pioneer||'')+'|'+(s.y0||'')+'|'+act.map(m=>m.id).join(',')};}
+function classTrapFresh(D){return !!(CT_CACHE&&CT_CACHE.key===D.key&&D.t-CT_CACHE.t<CT_GAP&&D.t>=CT_CACHE.t);}
+function classTrap(s){const D=classTrapDue(s);if(!D)return null;const {t,act,avg,key}=D;
+  if(classTrapFresh(D))return CT_CACHE.r;
   const cur=[...new Set(act.map(m=>{try{return designKind(m);}catch(_){return segOf(m);}}))],val={};
   for(const k of CT_KINDS){if(k==='sport'&&s.y<1905)continue;try{const d=autoDesign(k,s,null,{cap:true});if(d&&d.e)val[k]=designValue(d,s,designRoom(s,k));}catch(_){}}
   const vc=Math.max(-Infinity,...cur.map(k=>val[k]!=null?val[k]:-Infinity));let bk=null,bv=-Infinity;
@@ -11254,7 +11264,11 @@ function adviceList(s){
     if(stockWarn(md)){const np=Math.max(20,Math.round(md.price*0.95/5)*5);add(70,'📦',`Машины «${md.name}» копятся на складе (${fmtN(md.stock)} шт.). Снизьте цену или выпуск.`,`Цена −5%`,()=>{md.price=np;},'models');}
     if(C.S<0.85&&!dev.length&&mi(s)-md.launched>=12)add(65,'🏁',`«${md.name}» уступает сопернику ${C.ref.name}: ${Math.round(C.S*100)}%. Покупатели уходят — пора новой модели.`,'Новая модель',()=>openDesigner(rivalKind(md)),'models');
     if((md.lastSold||0)>0||(md.lastDem||0)>0.3){const bp=bestPriceFor(md,s);if(bp.gain>0.12&&bp.price!==md.price)add(55,'🏷',`Прибыль с «${md.name}» будет выше на ${Math.round(Math.min(9.99,bp.gain)*100)}% при цене ${money(bp.price)}.`,`Цена ${money(bp.price)}`,()=>{md.price=bp.price;},'models');}});
-  try{const CT=classTrap(s);if(CT){const kn=k=>(KIND_NAME[k]||k).toLowerCase();
+  try{let CT=null;
+    if(CT_LAZY){const D=classTrapDue(s);if(D&&classTrapFresh(D))CT=CT_CACHE.r;
+      else if(D)add(76,'🧭',`Машины не окупаются: за полгода убыток — около ${money(Math.round(-D.avg))} в месяц. Возможно, дело в классе: помощник может сравнить самую прибыльную машину в каждом из пяти классов. Расчёт долгий — до минуты.`,'Сравнить классы',()=>{toast('Считаю классы — до минуты…');setTimeout(()=>{try{const r=classTrap(s);if(!r)toast('Дело не в классе: в других классах машина не прибыльнее.');}catch(e){console.warn('class trap',e);}save();render();flushToasts();},80);},'models');}
+    else CT=classTrap(s);
+    if(CT){const kn=k=>(KIND_NAME[k]||k).toLowerCase();
     add(76,'🧭',`Машины не окупаются: за полгода убыток — около ${money(Math.round(-CT.avg))} в месяц. Себестоимость новой фирмы выше того, что дают в классе «${kn(CT.cur)}». Самая прибыльная машина сейчас — класс «${kn(CT.k)}»: около ${money(Math.round(CT.v))} в месяц сверх себестоимости${CT.vc>0?` (новая в нынешнем классе — ${money(Math.round(CT.vc))})`:''}.`,'Конструктор',()=>openDesigner(CT.k),'models');}}catch(e){console.warn('class trap',e);}
   // 0.60, этап 5: ловушка новинки. Замер 0.51: бот снимал машину, которая кормила фирму, ради новой — а новая приносила меньше.
   // Совет появляется, когда новинке от четырёх месяцев до двух лет, а снятая не раньше чем два года назад машина давала заметно больше
@@ -11643,7 +11657,13 @@ function firmsDom(s,r,D){const t=mi(s),y=yf(s),SK=firmSkill(),MU=nestMu(s),ALL=D
       if(F.h12<D.min*cpi(s)||y-(cp.since||1895)<3)return;   // мастерская или новичок — пока просто живёт по истории
       firmGroupMonth(s,r,F,cp);   // марка в чужой группе: поток и рассрочка хозяина приходят и к ней
       // --- состояние: убытки → кредиторы → закрытие ---
-      if(firmState(s,r,F,cp,i))return;
+      /* Приёмка 30 ноября: во Вторую мировую гражданских продаж нет, а «обычная выручка по истории» (h12) падает почти до нуля — вместе с ней
+         падал порог долга, и фирму объявляли убыточной за любой минус в кассе. В замере Morris, Austin, Mercedes-Benz, Packard, Nash и Hudson
+         в 1940–1944 годах «искали покупателя» (Packard предлагали игроку за $3 000), а Chevrolet встречал 1946 год «в долгах».
+         Теперь, пока страна воюет или выручка по истории меньше половины довоенной, состояние фирмы не меняется: её не судят по рынку, которого нет. */
+      if(F.h39==null&&y>=1939)F.h39=F.h12;
+      const warHold=y>=1939&&y<=1948&&(isWar(s.y,s.m,c)||(F.h39>0&&F.h12<0.5*F.h39));
+      if(!warHold&&firmState(s,r,F,cp,i))return;
       if(!D.mo&&F.ext)firmExtCheck(s,r,F,cp);   // 0.60: линия в соседнем классе не окупилась — снимают
       // --- готовые программы ---
       if(F.prog&&t>=F.prog.at)firmDone(s,r,F,cp);
@@ -29540,7 +29560,7 @@ WORLD.push({id:'lm55',y:1955,m:5,sad:1,title:'Катастрофа в Ле-Ма�
 /* ---------- кто где ездил ----------
    В Индианаполисе после 1929 года — американцы; из европейцев — только кто туда ездил по истории (Аскари на Ferrari, 1952).
    Гонщики Индианаполиса в европейские гонки не ездят. Частники тридцатых–пятидесятых — на своих марках по годам. */
-const INDY_GUEST={ascari:[1952]},INDY_MQ=new Set(['Offenhauser','Kurtis Kraft','Watson','Novi','Miller','Duesenberg']);
+const INDY_GUEST={ascari_a:[1952]},INDY_MQ=new Set(['Offenhauser','Kurtis Kraft','Watson','Novi','Miller','Duesenberg']);
 {const d0=drvAllowed;drvAllowed=function(d,rc){if(!d0(d,rc))return false;if(!rc||rc.y<1930)return true;
   if(rc.id==='indy'){if(d.nat==='США')return true;const g=INDY_GUEST[d.id];return !!(g&&g.includes(rc.y));}
   return !(d.nat==='США'&&d.mq.length&&d.mq.every(m=>INDY_MQ.has(m)));};}
@@ -29554,7 +29574,7 @@ const MQY={caracciola:{'Alfa Romeo':[[1932,1933]],'Mercedes-Benz':[[1926,1931],[
   fagioli:{'Maserati':[[1930,1932]],'Alfa Romeo':[[1933,1933],[1950,1951]],'Mercedes-Benz':[[1934,1936]],'Auto Union':[[1937,1937]],'Lancia':[[1952,1952]]},
   fangio:{'Maserati':[[1949,1949],[1953,1954],[1957,1958]],'Alfa Romeo':[[1950,1951]],'Mercedes-Benz':[[1954,1955]],'Ferrari':[[1956,1956]]},
   moss:{'Cooper':[[1948,1951],[1958,1960]],'Maserati':[[1954,1954],[1956,1956]],'Mercedes-Benz':[[1955,1955]],'Vanwall':[[1957,1958]],'Jaguar':[[1950,1954]],'Aston Martin':[[1956,1959]],'BRM':[[1959,1959]],'Lotus':[[1960,1960]]},
-  ascari:{'Maserati':[[1940,1948],[1954,1954]],'Ferrari':[[1949,1953]],'Lancia':[[1954,1955]]},
+  ascari_a:{'Maserati':[[1940,1948],[1954,1954]],'Ferrari':[[1949,1953]],'Lancia':[[1954,1955]]},
   farina:{'Alfa Romeo':[[1935,1939],[1946,1946],[1950,1951]],'Maserati':[[1933,1934],[1948,1949]],'Ferrari':[[1949,1949],[1952,1955]]},
   hawthorn:{'Cooper':[[1952,1952]],'Ferrari':[[1953,1954],[1957,1958]],'Vanwall':[[1955,1955]],'Jaguar':[[1955,1957]],'BRM':[[1956,1956]]},
   villoresi:{'Maserati':[[1936,1948]],'Ferrari':[[1949,1953]],'Lancia':[[1954,1955]]}};
@@ -37965,6 +37985,7 @@ function landY0(c){return (COUNTRIES[c]&&COUNTRIES[c].new60&&LAND_Y0[c])||1895;}
 })();
 
 /* ================= BOOT ================= */
+CT_LAZY=true;   // приёмка 30.11: сравнение классов помощником — по кнопке, а не при отрисовке (17-advisor.js)
 if(window.IMG_MANIFEST){Object.assign(IMG,window.IMG_MANIFEST);fixPhotos();}   // 0.37: чего нет в сборке — спросим у Википедии (loadImages)
 // 0.25: фото для кинохроники (ключи «x:…») — вшиты рядом с игрой
 if(window.IMG_EXTRA)Object.assign(IMG,window.IMG_EXTRA);

@@ -71,7 +71,7 @@ WORLD.push({id:'lm55',y:1955,m:5,sad:1,title:'Катастрофа в Ле-Ма�
 /* ---------- кто где ездил ----------
    В Индианаполисе после 1929 года — американцы; из европейцев — только кто туда ездил по истории (Аскари на Ferrari, 1952).
    Гонщики Индианаполиса в европейские гонки не ездят. Частники тридцатых–пятидесятых — на своих марках по годам. */
-const INDY_GUEST={ascari:[1952]},INDY_MQ=new Set(['Offenhauser','Kurtis Kraft','Watson','Novi','Miller','Duesenberg']);
+const INDY_GUEST={ascari_a:[1952]},INDY_MQ=new Set(['Offenhauser','Kurtis Kraft','Watson','Novi','Miller','Duesenberg']);
 {const d0=drvAllowed;drvAllowed=function(d,rc){if(!d0(d,rc))return false;if(!rc||rc.y<1930)return true;
   if(rc.id==='indy'){if(d.nat==='США')return true;const g=INDY_GUEST[d.id];return !!(g&&g.includes(rc.y));}
   return !(d.nat==='США'&&d.mq.length&&d.mq.every(m=>INDY_MQ.has(m)));};}
@@ -85,7 +85,7 @@ const MQY={caracciola:{'Alfa Romeo':[[1932,1933]],'Mercedes-Benz':[[1926,1931],[
   fagioli:{'Maserati':[[1930,1932]],'Alfa Romeo':[[1933,1933],[1950,1951]],'Mercedes-Benz':[[1934,1936]],'Auto Union':[[1937,1937]],'Lancia':[[1952,1952]]},
   fangio:{'Maserati':[[1949,1949],[1953,1954],[1957,1958]],'Alfa Romeo':[[1950,1951]],'Mercedes-Benz':[[1954,1955]],'Ferrari':[[1956,1956]]},
   moss:{'Cooper':[[1948,1951],[1958,1960]],'Maserati':[[1954,1954],[1956,1956]],'Mercedes-Benz':[[1955,1955]],'Vanwall':[[1957,1958]],'Jaguar':[[1950,1954]],'Aston Martin':[[1956,1959]],'BRM':[[1959,1959]],'Lotus':[[1960,1960]]},
-  ascari:{'Maserati':[[1940,1948],[1954,1954]],'Ferrari':[[1949,1953]],'Lancia':[[1954,1955]]},
+  ascari_a:{'Maserati':[[1940,1948],[1954,1954]],'Ferrari':[[1949,1953]],'Lancia':[[1954,1955]]},
   farina:{'Alfa Romeo':[[1935,1939],[1946,1946],[1950,1951]],'Maserati':[[1933,1934],[1948,1949]],'Ferrari':[[1949,1949],[1952,1955]]},
   hawthorn:{'Cooper':[[1952,1952]],'Ferrari':[[1953,1954],[1957,1958]],'Vanwall':[[1955,1955]],'Jaguar':[[1955,1957]],'BRM':[[1956,1956]]},
   villoresi:{'Maserati':[[1936,1948]],'Ferrari':[[1949,1953]],'Lancia':[[1954,1955]]}};

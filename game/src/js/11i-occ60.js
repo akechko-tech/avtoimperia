@@ -38,7 +38,7 @@ function occOffer(s,O){const L=[['Работать на немецкие зак�
 // уехать — перенос фирмы с потерей завода (как ruEmigrate 1917 года); same — на запад своей страны
 function occEmigrate(s,c,why){const was=s.country,C=COUNTRIES[c],same=c===was;
   s.emig={from:was,to:c,y:s.y,m:s.m,occ:why||1};s.emigOcc=1;s.country=c;
-  s.cap=Math.max(4,Math.round(s.cap*(same?1:0.25)));s.capBuild=[];s.plantVal=Math.round((s.plantVal||0)*(same?1:0.25));   // на запад своей страны — то, что осталось после демонтажа, вывезено с собойs.wh=Math.max(12,Math.round((s.wh||12)*0.3));s.whBuild=[];
+  s.cap=Math.max(4,Math.round(s.cap*(same?1:0.25)));s.capBuild=[];s.plantVal=Math.round((s.plantVal||0)*(same?1:0.25));/* на запад своей страны — то, что осталось после демонтажа, вывезено с собой */s.wh=Math.max(12,Math.round((s.wh||12)*0.3));s.whBuild=[];
   s.workers=Math.max(5,Math.round((s.workers||10)*(same?0.3:0.15)));s.cash=Math.round(Math.max(0,s.cash)*0.6);s.loan=0;s.military=false;s.w2sh=0;s.w2disp=0;s.orders=[];s.tenders=[];s.strikeNext=false;s.staffAuto=true;
   s.models.forEach(m=>{m.stock=0;m.backlog=0;});s.dealers=s.dealers||{};
   if(same)s.dealers[c]=Math.max(2,Math.round((s.dealers[c]||0)*0.3));else{s.dealers[was]=0;s.dealers[c]=Math.max(2,dealerCount(s,c));}

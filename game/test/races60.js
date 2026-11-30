@@ -26,8 +26,8 @@ CK(TM('begp-1950').includes('Alfa Romeo')&&!TM('itgp-1949').includes('Alfa Romeo
 CK(TM('tamagawa-1936').length===0,'на Тамагаве заводских команд нет');
 {const f=raceField(RC('tamagawa-1936'),s,0,[]);CK(f.every(c=>!c.drvId),'на Тамагаве — местные любители, не звёзды Гран-при: '+f.map(c=>c.drvName).join(', '));}
 {const mb=RACE_TEAMS.find(t=>t.n==='Mercedes-Benz'&&t.from===1934);CK(teamDrivers(mb,1937).some(d=>d.id==='caracciola')&&!teamDrivers(mb,1937).some(d=>d.id==='chiron')&&teamDrivers(mb,1936).some(d=>d.id==='chiron'),'Широн — в Mercedes-Benz только в 1936 году, Караччола — и в 1937-м');}
-{const ok=['moss','fangio','ascari','brabham','vukovich','rosemeyer'].every(id=>DRIVERS.some(d=>d.id===id));CK(ok&&DRIVERS.filter(d=>d.to>=1950).length>=35,'гонщики пятидесятых: Мосс, Фанхио, Аскари, Брэбем, Вукович; активных после 1950 года — '+DRIVERS.filter(d=>d.to>=1950).length);}
-CK(!drvAllowed(DRIVERS.find(d=>d.id==='fangio'),RC('indy-1950'))&&drvAllowed(DRIVERS.find(d=>d.id==='ascari'),RC('indy-1952'))&&!drvAllowed(DRIVERS.find(d=>d.id==='vukovich'),RC('monaco-1955')),'Фанхио в Инди-500 не едет, Аскари в 1952 году — едет; Вукович в Монако не едет');
+{const ok=['moss','fangio','ascari_a','brabham','vukovich','rosemeyer'].every(id=>DRIVERS.some(d=>d.id===id));CK(ok&&DRIVERS.filter(d=>d.to>=1950).length>=35,'гонщики пятидесятых: Мосс, Фанхио, Аскари, Брэбем, Вукович; активных после 1950 года — '+DRIVERS.filter(d=>d.to>=1950).length);}
+CK(!drvAllowed(DRIVERS.find(d=>d.id==='fangio'),RC('indy-1950'))&&drvAllowed(DRIVERS.find(d=>d.id==='ascari_a'),RC('indy-1952'))&&!drvAllowed(DRIVERS.find(d=>d.id==='vukovich'),RC('monaco-1955')),'Фанхио в Инди-500 не едет, Аскари в 1952 году — едет; Вукович в Монако не едет');
 // чемпионаты
 CK(champsOf(1935).includes('euro')&&champRaces('euro',1935).length===6&&!champsOf(1934).includes('euro')&&!champsOf(1933).includes('euro'),'чемпионат Европы 1935 года — шесть этапов; в 1933–1934 годах его нет');
 CK(champsOf(1950).includes('wc')&&champRaces('wc',1950).map(r=>r.id).sort().join()==='begp,bgp,gpacf,indy,itgp,monaco,swissgp'&&champRaces('wc',1957).some(r=>r.id==='acerbo'),'чемпионат мира 1950 года — семь этапов (с Инди-500); Пескара — этап 1957-го');
@@ -55,5 +55,9 @@ CK(Math.round(mrecWR(1937))===280&&mrecWR(1956)===339&&mrecWR(1950)>279&&mrecWR(
   startRace({rc,mode:'sim',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}],quiet:1});
   const L=lastRace&&lastRace.res||[];CK(L.length>=8&&L.some(r=>!r.dnf),'Монца 1955 года: заезд прошёл, финишировавшие есть ('+L.filter(r=>!r.dnf).length+' из '+L.length+')');
   CK(L.filter(r=>r.dnf==='авария'||r.dnf==='гонщик ранен').length<=4,'аварий на Монце 1955 года не больше четырёх ('+L.filter(r=>r.dnf==='авария'||r.dnf==='гонщик ранен').length+')');}
-console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+n+')');
+{const ids={},dup=[];DRIVERS.forEach(d=>{if(ids[d.id])dup.push(d.id);ids[d.id]=1;});CK(!dup.length,'у каждого гонщика свой id'+(dup.length?' — повторы: '+dup.join(', '):''));
+  const A=DRIVERS.find(d=>d.id==='ascari'),B=DRIVERS.find(d=>d.id==='ascari_a');CK(A&&B&&A.to===1925&&B.from===1940&&/Антонио/.test(A.n)&&/Альберто/.test(B.n),'Антонио и Альберто Аскари — два разных гонщика');
+  const yrs=id=>RACES.filter(r=>r.id===id||r.series===id||String(r.key||'').indexOf(id+'-')===0).map(r=>r.y);
+  CK(!RACES.some(r=>(r.id==='degp'||r.series==='degp')&&r.y===1933)&&!RACES.some(r=>(r.id==='tt'||r.series==='tt')&&r.y===1952),'Гран-при Германии 1933 года и Турист Трофи 1952 года не было');}
+console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+n+')');if(bad)process.exitCode=1;
 `);

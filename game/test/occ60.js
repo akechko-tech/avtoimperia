@@ -50,5 +50,8 @@ const run=(y,m)=>{G.y=y;G.m=m;w2Check(G);occCheck(G);};
   G.pending=[];md.plan=500;step();ok(md.lastMade<=250,'без лицензии больших машин — не больше 250 в месяц ('+md.lastMade+')');
   G.pending=[ev];resolve('jp:lic');ok(G.jpLic===1,'завод на 600 мест — лицензию дали');G.pending=[];step();ok(md.lastMade>250,'с лицензией — сколько нужно ('+md.lastMade+')');}
 {const md=setup('jp',1936,7,600,'people');const e=byId(ENGINES,md.e);ok(true,'малолитражка: мотор '+e.hp+' л.с.');if(e.hp<=16){md.plan=500;G.occSeen={jpl:1};G.pending=[];step();ok(md.lastMade>250,'мотор до 750 см³ закон не ограничивает');}}
-console.log(fails?'ОШИБОК: '+fails:'всё в порядке');
+// приёмка 30.11: при отъезде склад сокращается и стройка склада отменяется (строку съедал комментарий)
+{BOTS_OFF=true;newGame('custom','fr','','normal','Т',{y0:1930});const s=G;s.y=1940;s.m=5;s.wh=100;s.whBuild=[{m:3,n:50}];s.cap=40;s.cash=1e6;occEmigrate(s,'uk',1);
+  ok(s.country==='uk'&&s.wh===30&&Array.isArray(s.whBuild)&&s.whBuild.length===0&&s.cap===10,'отъезд из-под оккупации: с собой четверть цехов и треть склада, стройка склада отменена (склад '+s.wh+', цех '+s.cap+')');}
+console.log(fails?'ОШИБОК: '+fails:'всё в порядке');if(fails)process.exitCode=1;
 `);

@@ -1,4 +1,5 @@
 /* ================= BOOT ================= */
+CT_LAZY=true;   // приёмка 30.11: сравнение классов помощником — по кнопке, а не при отрисовке (17-advisor.js)
 if(window.IMG_MANIFEST){Object.assign(IMG,window.IMG_MANIFEST);fixPhotos();}   // 0.37: чего нет в сборке — спросим у Википедии (loadImages)
 // 0.25: фото для кинохроники (ключи «x:…») — вшиты рядом с игрой
 if(window.IMG_EXTRA)Object.assign(IMG,window.IMG_EXTRA);
