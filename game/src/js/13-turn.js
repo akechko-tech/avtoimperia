@@ -143,6 +143,7 @@ function step(){
   // 0.29: совладельцы по слияниям марок — их доля прибыли; 0.60 — дивидендами
   if(s.partners&&s.partners.length&&r.profit>0){const k=partnersShare(s),v=Math.round(r.profit*k*divPayout(s));r.invSh=(r.invSh||0)+v;r.profit-=v;}   // 0.60: дивиденды — не вся доля прибыли (105d-rebuy.js, divPayout)
   if(r.shDiv>0){r.invSh=(r.invSh||0)+r.shDiv;r.profit-=r.shDiv;}   // 0.51, этап 5б: особый дивиденд совладельцам по решению суда
+  if(s.seq&&r.profit>0&&typeof seqShare==='function'){r.seqSh=Math.round(r.profit*seqShare(s));r.profit-=r.seqSh;s.seq.paid=(s.seq.paid||0)+r.seqSh;}   // приёмка 30.11: секвестр (Франция, 1945–1949) — дивиденды владельца идут работникам
   // 0.21: деньги от дилеров и ведомств приходят через 1–2 месяца, детали и зарплата — сразу
   r.got=arCollect(s,r.rev+r.ord);
   s.cash+=r.profit+r.tool+r.hire+r.rdp+r.prm-(r.rev+r.ord)+r.got+r.finIn-r.finOut;   // оснастка, найм, проекты КБ и спецакции уже списаны выше; рассрочка своей компании — деньги выданы и вернулись
@@ -204,7 +205,7 @@ function step(){
   s.myearSold=(s.myearSold||0)+(r.msold||0)+(r.mordN||0);if((s.myearSold||0)>(s.peak.myear||0))s.peak.myear=s.myearSold;
   for(const c in r.mk){const m=r.mk[c];if(m.size>0&&m.sold>0){const sh=m.sold/m.size;if(sh>(s.peak.share[c]||0))s.peak.share[c]=sh;}}
   if(s.strikeNow)addLog('Забастовка: выпуск упал вдвое.','bad');
-  if(Math.random()<WAGE_POL[s.wagePol||'market'].strike*(s.workers>200?1.4:1)&&!s.pending.length&&s.workers>30)strikeThreat();
+  if(!s.seq&&Math.random()<WAGE_POL[s.wagePol||'market'].strike*(s.workers>200?1.4:1)&&!s.pending.length&&s.workers>30)strikeThreat();/* под секвестром забастовок нет */
   s.m++;
   if(s.m>11){endOfYear(s);}
   try{startFundsMonth(s);}catch(e){console.warn('funds',e);}   // 0.60, этап 5: взносы пайщиков по истории (10h-start60.js)

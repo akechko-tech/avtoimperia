@@ -21,7 +21,19 @@ const run=(y,m)=>{G.y=y;G.m=m;w2Check(G);occCheck(G);};
   ok(G.occMon===6&&G.occFull===6&&G.occProf>0,'полгода всем заводом на оккупантов: заработок '+money(G.occProf));
   const P=G.occProf,c0=G.cash;G.y=1944;G.m=8;G.pending=[];w2Check(G);ok(find(/Конец военных/)&&G.w2sh===0,'25 августа 1944: Париж освобождён, немецкие заказы кончились');
   G.y=1944;G.m=9;G.pending=[];occCheck(G);ok(find(/Конфискация/)&&Math.abs((c0-G.cash)-P)<1,'ордонанс 18 октября 1944: заработок на заказах врага конфискован ('+money(P)+')');
-  G.y=1945;G.m=0;G.pending=[];occCheck(G);ok(G.over&&find(/национализирована/),'январь 1945: весь завод на оккупантов — фирму забирают, как Renault; партия окончена');}
+  // приёмка 30.11, решение автора: конца партии нет — секвестр по образцу Berliet, игрок остаётся управляющим
+  G.y=1945;G.m=0;G.pending=[];occCheck(G);const sq=find(/под секвестром/);
+  ok(!G.over&&G.seq&&sq&&/Berliet/.test(sq.text)&&/70 % прибыли/.test(sq.text)&&/управляющим/.test(sq.text),'январь 1945: весь завод на оккупантов — секвестр, как у Berliet; партия продолжается, игрок — управляющий');
+  ok(Math.abs(seqShare(G)-0.7)<1e-9&&Math.abs(seqShare({y:1946,partners:[]})-0.5)<1e-9&&Math.abs(seqShare({y:1947,partners:[{sh:0.4}]})-0.3)<1e-9,'работникам идут дивиденды на долю владельца: 70 % прибыли в 1945 году, 50 % с 1946-го; доля совладельцев — не в счёт');
+  ok(/война/.test(dealBlock(G,'fr',COMPS.fr.findIndex(cp=>cp.n==='Peugeot'))||''),'в январе 1945 года сделки закрыты войной');G.y=1948;G.m=0;
+  ok(/секвестр/.test(dealBlock(G,'fr',COMPS.fr.findIndex(cp=>cp.n==='Peugeot'))||''),'1948 год: под секвестром марки не купить и не продать');
+  {G.pending=[];G.cash=5e6;let paid=0,got=0,strikes=0;const rnd=Math.random;Math.random=()=>0.0001;
+    for(let i=0;i<8;i++){G.pending=G.pending.filter(e=>{if(/забастовк/i.test(e.title||''))strikes++;return false;});step();const L=G.last||{};if(L.seqSh>0){got++;paid+=L.seqSh;if(Math.abs(L.seqSh-Math.round((L.profit+L.seqSh)*seqShare(G)))>2)got=-99;}}
+    Math.random=rnd;ok(strikes===0,'под секвестром забастовок нет');
+    ok(got>=0&&Math.abs((G.seq.paid||0)-paid)<1,'каждый прибыльный месяц дивиденды владельца уходят работникам ('+got+' мес., '+money(paid)+')');}
+  G.y=1949;G.m=11;G.pending=[];occCheck(G);const bk=find(/возвращена владельцу/);
+  ok(!G.seq&&G.seqDone&&bk&&/Berliet/.test(bk.deck)&&!/секвестр/.test(dealBlock(G,'fr',COMPS.fr.findIndex(cp=>cp.n==='Peugeot'))||''),'декабрь 1949: секвестр снят, фирма возвращена; сделки снова открыты');
+  G.pending=[];step();ok(!((G.last||{}).seqSh>0),'после 1949 года прибыль снова остаётся в деле');}
 {setup('fr',1940,6,600);G.w2seen={fr:{p0:1,e0:1}};run(1940,6);G.pending=[find(/Оккупация/)];resolve('occ:half');for(let i=0;i<6;i++){G.pending=[];step();}
   G.y=1944;G.m=9;G.pending=[];occCheck(G);G.y=1945;G.m=0;G.pending=[];occCheck(G);ok(!G.over&&G.occConf>0,'вполсилы: заработок конфискован, но завод остался вашим');}
 {setup('fr',1950,0,600);run(1950,0);G.y=1944;ok(!G.pending.length,'старт в 1950 году: газеты об оккупации нет');}
