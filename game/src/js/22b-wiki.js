@@ -26,6 +26,10 @@ const PART_WIKI={
   mf1:['Рама велосипеда','Bicycle frame'],mf2:['','Werner Motors'],mf3:['Мотоциклетная вилка','Motorcycle fork'],mf4:['','Motorcycle frame'],mf5:['','Motorcycle frame'],mf6:['Мотоциклетная вилка','Motorcycle fork'],
   mw1:['Велосипедная шина','Bicycle tire'],mw2:['Автомобильная шина','Tire'],mw3:['','Balloon tire'],mk1:['Ободной тормоз','Rim brake'],mk2:['Барабанный тормоз','Drum brake'],mk3:['Барабанный тормоз','Drum brake'],
   mb0:['Мотоцикл','Motorcycle'],mb1:['Мотоциклетная коляска','Sidecar'],mb2:['Мотоциклетная коляска','Sidecar'],mb3:['Мотоциклетная коляска','Sidecar'],
+  // 0.60, этап 13: мотоциклы и мотороллеры 1929–1959 годов (этап 9) — статьи о машинах, где деталь появилась
+  me12:['','Harley-Davidson Knucklehead engine'],me13:['','Triumph Speed Twin'],me14:['','DKW RT 125'],me15:['Vespa','Vespa'],
+  me16:['','Vincent Black Shadow'],me17:['Honda Super Cub','Honda Super Cub'],me18:['','Triumph Bonneville'],mt6:['','Velocette KTT'],mt7:['Honda Super Cub','Honda Super Cub'],
+  mf7:['','Motorcycle fork'],mf8:['','Swingarm'],mf9:['','Vincent Motorcycles'],mf10:['Vespa','Vespa'],mf11:['','Featherbed frame'],mb4:['Мотороллер','Scooter (motorcycle)'],
   // технологии завода (TECH) и новинки оснащения (EQ)
   'tech:tools':['Металлорежущий станок','Machine tool'],'tech:elec':['Электрификация','Electrification'],'tech:parts':['Взаимозаменяемость','Interchangeable parts'],'tech:line':['Конвейерное производство','Assembly line'],
   'tech:school':['Профессиональное образование','Apprenticeship'],'tech:qc':['Контроль качества','Quality control'],'tech:foundry':['Литейное производство','Foundry'],'tech:press':['Штамповка','Stamping (metalworking)'],

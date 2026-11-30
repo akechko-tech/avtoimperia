@@ -18,6 +18,10 @@ for(const k of CAR){try{seed(181);BOTS_OFF=false;newGame(k,PIONEERS[k].c,'','nor
   }catch(x){e+=k+': '+x.message+'; ';}}
 BOTS_OFF=true;CK(!bd.length&&!e,'пять автомобильных героев: свой год и месяц, своя страна, своей марки среди соперников нет, год без решений — без ошибок '+bd.join(',')+' '+e);
 seed(181);newGame('volvo','se','','normal','');{const s=G;CK(s.cap===35&&s.cash===Math.round(322000*bn('cash')*DIF().cash)&&s.rep>=50,'Вольво: цех по 297 машинам 1927 года (35 в месяц), касса — акции и кредит SKF ($322 000), марку знают');}
+// 0.60, этап 13: у «Вольво» в феврале 1928 года выходит грузовик LV Serie 1 на моторе и коробке «Якоба» (по истории)
+seed(181);newGame('volvo','se','','normal','');{const s=G;for(let i=0;i<11;i++){s.pending=[];step();}const t=s.models.find(m=>m.name==='LV Serie 1');const f=s.models[0];
+  CK(t&&isTruck(t)&&t.status==='prod'&&t.e===f.e&&t.g===f.g&&s.y===1928&&s.m>=1,'Вольво: в феврале 1928 года — грузовик LV Serie 1 на узлах «Якоба»');
+  const n=s.models.length;for(let i=0;i<3;i++){s.pending=[];step();}CK(s.models.length===n,'грузовик выдаётся один раз');}
 seed(181);newGame('toyoda','jp','','normal','');{const s=G,md=s.models[0];CK(s.cap===40&&s.cash===Math.round(870000*bn('cash')*DIF().cash)&&isTruck(md),'Тоёда: ноябрь 1935 года, первая машина — грузовик (G1), 40 в месяц, 3 млн иен капитала ($870 000)');}
 for(const k of ['erikson','ledwinka']){seed(181);newGame(k,PIONEERS[k].c,'','normal','');CK(G.cash===Math.round(60000*bn('cash')*DIF().cash),k+': касса вагонного завода — $60 000 (оценка)');}
 {const F=HERO_START.hashimoto.funds;CK(F&&F.length===1&&F[0].y===1918&&F[0].sum===300000,'Хасимото: в 1918 году пайщики «Кайсинся» предлагают 600 000 иен ($300 000) — за долю');}

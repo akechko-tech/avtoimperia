@@ -24,5 +24,10 @@ const find=re=>G.pending.find(e=>re.test(e.title));
 {setup(1958,0,400);suCheck(G);const o=G.orders.find(o=>o.id==='plan-1958');ok(o&&/Совнархоз/.test(o.who),'1958: план даёт совнархоз');}
 {const cp=COMPS.ru.find(c=>c.n==='АМО');ok(compName(cp,{y:1932})==='ЗИС'&&compName(cp,{y:1957})==='ЗИЛ','АМО: ЗИС с 1931 года, ЗИЛ с 1956-го');}
 {setup(1939,11,400);G.soviet.plan=1939;for(let i=0;i<14;i++){G.pending=[];step();}ok(G.soviet.res&&G.soviet.res[1940]&&!G.over,'год партии с планом: итог записан ('+JSON.stringify(G.soviet.res[1940])+')');}
+// 0.60, этап 13: смена модели посреди года — план переходит на преемницу того же рода, и годовой план выполняется
+{const md=setup(1949,11,300);G.soviet.plan=1949;G.pending=[];step();const o=G.orders.find(x=>/^plan-1950$/.test(x.id));
+  const nx=Object.assign(JSON.parse(JSON.stringify(md)),{id:2,name:'Новый',status:'prod',launched:mi(G),stock:0,made:0});G.models.push(nx);md.status='ended';
+  for(let i=0;i<2;i++){G.pending=[];step();}ok(o&&o.md===2,'модель сменили — план 1950 года переходит на новую машину того же рода');
+  for(let i=0;i<11;i++){G.pending=[];step();}const R=G.soviet.res&&G.soviet.res[1950];ok(R&&R.done/R.n>=0.9,'и выполняется: '+(R?Math.round(R.done/R.n*100)+'%':'нет итога'));}
 console.log(fails?'ОШИБОК: '+fails:'всё в порядке');
 `);

@@ -11,7 +11,7 @@ newGame('ford','us','Форд Мотор','normal');G.cash+=40000;
 for(let i=0;i<12*24;i++){G.pending=[];botMonth('grow');G.chal=null;if(G.cash<-3000)G.cash+=30000;step();}
 G.tech.credit=1;G.cash=Math.max(G.cash,5e6);G.pending=[];botMonth('grow');step();
 let L=G.last;ok(L.fin>0&&L.finCr>0,dstr(G)+': рассрочка через банки — комиссия '+money(L.fin)+' с '+money(L.finCr)+' продаж в рассрочку ('+pct(L.fin/Math.max(1,L.rev),1)+' выручки)');
-setOpen('pl',true);setOpen('finc',true);let h=vPlant();ok(/комиссия банкам/.test(h)&&/около 6% суммы/.test(h),'в отчёте — что это за строка и почему она в минусе');
+setOpen('fin',true);setOpen('pl',true);setOpen('finc',true);let h=vPlant();ok(/комиссия банкам/.test(h)&&/около 6% суммы/.test(h),'в отчёте — что это за строка и почему она в минусе');
 ok(/Своя кредитная компания/.test(h)&&/data-act="finPol"/.test(h),'выбор: банки или своя кредитная компания');
 G.finPol='own';let prof0=0,inc=0,bad=0,out=0,back=0;for(let i=0;i<14;i++){G.pending=[];botMonth('grow');step();L=G.last;inc+=L.finInc;bad+=L.finBad;out+=L.finOut;back+=L.finIn;}
 ok(L.fin===0&&inc>0&&out>0&&back>0,'своя кредитная компания: комиссии нет, за 14 мес. выдано '+money(out)+', вернулось '+money(back)+', проценты +'+money(inc)+', невозвраты −'+money(bad));
@@ -49,7 +49,7 @@ const cost=promoCost(G,'uk',g,'adv');ok(promoStart(G,'uk',g,'adv')&&!promoStart(
 const D1=(()=>{const R=demandAll(G);let t=0;for(const id in R.by)for(const c in R.by[id])t+=R.by[id][c];return t;})();
 ok(D1>D0*1.05,'спрос вырос: '+D0.toFixed(1)+' → '+D1.toFixed(1)+' в месяц');
 ok(promoStart(G,'uk',g,'disc'),'скидка покупателям 7%');G.pending=[];botMonth('grow');step();L=G.last;ok(L.promo>0&&L.prm>=cost*0.99,'в отчёте: скидки −'+money(L.promo)+', реклама −'+money(L.prm));
-h=vMarket();ok(/data-act="promoSheet"/.test(h),'«Рынок»: кнопка «Спецакции» у страны');
+setOpen('dealers',true);setOpen('net_uk',true);h=vMarket();ok(/data-act="promoSheet"/.test(h),'«Рынок»: кнопка «Спецакции» у страны');
 promoSheet('uk');ok(true,'лист спецакций открывается');
 // в карточке пари по продажам — кнопки спецакций
 G.chal={type:'sales',mon:1,c:'uk',g,mq:'Austin',ci:0,stake:5000,acc:1,start:mi(G),end:mi(G)+3,per:3,you:10,them:12,n:1,hc:1};ok(/data-act="promo"/.test(chalCardNew(G,G.chal)),'карточка пари по продажам — с кнопками спецакций');G.chal=null;

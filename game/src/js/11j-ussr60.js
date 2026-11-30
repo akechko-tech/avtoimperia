@@ -46,6 +46,12 @@ const SU_EV=[
   {id:'p7',y:1959,m:1,title:'Семилетка',deck:'1959–1965 годы',text:'Вместо шестой пятилетки — семилетний план. Горьковский завод с 1957 года выпускает «Волгу».'}];
 function suCheck(s){if(!s||!s.soviet||s.country!=='ru'||s.over||s.y<1931)return;s.soviet.ev=s.soviet.ev||{};const t=w2T(s);
   if(s.m===0&&(s.soviet.plan||0)<s.y){suYear(s);if(s.over)return;s.soviet.plan=s.y;suPlan(s);}
+  suPlanFollow(s);
   SU_EV.forEach(E=>{if(t===ymT([E.y,E.m])&&!s.soviet.ev[E.id]){s.soviet.ev[E.id]=1;if(E.run)E.run(s);pushEvent({kicker:'СССР',own:1,noArt:1,sad:E.sad,title:E.title,deck:E.deck,text:E.text.replace(/\{co\}/g,s.company)});}});}
+// 0.60, этап 13 (замер этапа 8): план года — на машину завода, а не на одну модель. Сменили модель — задание переходит на преемницу
+// того же рода (грузовик, легковая, мотоцикл); раньше в годы смены модели план срывался на треть — 40%
+function suPlanFollow(s){(s.orders||[]).forEach(o=>{if(!/^plan-\d{4}$/.test(String(o.id))||o.left<=0)return;const md=s.models.find(m=>m.id===o.md);if(md&&md.status==='prod')return;
+  const kind=m=>isMoto(m)?'moto':isTruck(m)?'truck':'car',P=s.models.filter(m=>m.status==='prod'),same=md?P.filter(m=>kind(m)===kind(md)):P,L=(same.length?same:P).slice().sort((a,b)=>(b.launched||0)-(a.launched||0));
+  const nx=L[0];if(!nx)return;o.md=nx.id;addLog(`План ${String(o.id).slice(5)} года переходит на «${nx.name}»${md?`: «${md.name}» снята с производства`:''} — ${suWho(s.y)} засчитает и новую машину.`,'hist');});}
 // эвакуация: восемь месяцев — треть мощности
 function suCapK(s){return s&&s.suEvac&&mi(s)<s.suEvac?0.33:1;}

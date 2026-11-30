@@ -58,6 +58,7 @@ function checkEvents(){
   try{ruCheck(s);}catch(e){console.warn('ru',e);}
   try{w2Check(s);}catch(e){console.warn('war60',e);}   // 0.60, этап 7
   try{occCheck(s);}catch(e){console.warn('occ60',e);}
+  try{heroNextCheck(s);}catch(e){console.warn('hero next',e);}   // 0.60, этап 13: вторая машина героя по истории
   try{suCheck(s);}catch(e){console.warn('ussr60',e);}   // 0.60, этап 8: СССР   // 0.60, этап 7, часть 2: оккупация и режимы
   try{airCheck(s);}catch(e){console.warn('air check',e);}
   checkShows(s);checkTenders(s);try{histReelCheck(s);}catch(e){console.warn('hist reel',e);}

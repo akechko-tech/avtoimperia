@@ -20,7 +20,7 @@ ok(/слава авиатора \\+3/.test(sagaFxText({afame:3},G))&&/военн
 {newAirGame('fokker','de','','normal','');G.y=1919;G.m=9;sagaApply(G,{abroad:1});ok(G.air.abroad===1,'«Вывезти завод в Голландию»: сборка за границей, Версаль не остановит авиацех');}
 // главы приходят по порядку и вовремя у каждого героя; у своего авиатора в России — советские варианты
 for(const h of heroes.concat(['custom'])){newAirGame(h,h==='custom'?'ru':PIONEERS[h].c,'','normal','');const s=G,L=sagaList(s);let order=[],guard=0;
-  while(s.y<1930&&guard++<400){sagaCheck(s);const p=s.pending.find(x=>x.saga);if(p){order.push(p.saga);sagaAuto(s,p.saga);}s.m++;if(s.m>11){s.m=0;s.y++;}
+  while(s.y<1960&&guard++<1000){   /* 0.60: главы идут до 1960 года */sagaCheck(s);const p=s.pending.find(x=>x.saga);if(p){order.push(p.saga);sagaAuto(s,p.saga);}s.m++;if(s.m>11){s.m=0;s.y++;}
     if(h==='sikorsky'&&s.y===1918&&s.m===0&&!s.emig&&!s.soviet)s.emig={from:'ru',to:'us',y:1918,m:0};if(h==='custom'&&s.y===1918&&s.m===6&&!s.soviet)s.soviet={t:mi(s),sub:0};}
   const want=L.map(c=>c.id).join(',');ok(order.join(',')===want,h+': все главы по порядку ('+order.length+' из '+L.length+')');
   if(h==='custom'){const v=sagaChapter(s,SAGA.air.find(c=>c.id==='air9'),false);ok(v.t==='Великий перелом','свой авиатор остался в Советской России — 1929 год: «'+v.t+'»');}}
