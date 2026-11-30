@@ -98,7 +98,7 @@ function airWage(s){return wageNow(s)*1.3;}
 /* ---------- рынок ---------- */
 const AIR_SEASON=[0.5,0.6,0.85,1.15,1.35,1.4,1.4,1.3,1.1,0.8,0.6,0.5].map(x=>x/0.9625);
 function airMix(T,t,role){const m=tabAtObj(T,t);return m[role]||0;}
-function tabAtObj(T,t){const ks=Object.keys(T).map(Number).sort((a,b)=>a-b);let a=ks[0],b=ks[ks.length-1];if(t<=a)return T[a];if(t>=b)return T[b];
+function tabAtObj(T,t){const ks=tabKeys(T);let a=ks[0],b=ks[ks.length-1];if(t<=a)return T[a];if(t>=b)return T[b];
   for(let i=0;i<ks.length-1;i++)if(ks[i]<=t&&ks[i+1]>t){a=ks[i];b=ks[i+1];break;}const k=(t-a)/(b-a),A=T[a],B=T[b],o={};new Set([...Object.keys(A),...Object.keys(B)]).forEach(r=>o[r]=(A[r]||0)*(1-k)+(B[r]||0)*k);return o;}
 // годовой рынок назначения в стране: гражданская и военная части
 function airMktRole(c,role,t,part){const M=AIR_MKT[c];if(!M)return 0;let v=0;

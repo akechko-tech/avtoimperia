@@ -1169,7 +1169,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   {const r={made:150000,mmade:0};s.dealers=s.dealers||{};const a=n=>{s.diff=n;return admParts(s,r).total;};const an=a('normal'),ah=a('hist');s.diff='normal';
     CK(an>0.10&&an<0.125&&ah>0.135&&ah<0.165&&ah<0.19,'фирма на 150 тыс. машин в месяц: контора на «Норме» '+(an*100).toFixed(1)+' % выручки (было 12,4), на «Историке» '+(ah*100).toFixed(1)+' % (было 18,1)');}
   // победа: порог прежний
-  CK(DOM_SHARE===0.45,'порог победы — 45 % мира за десять лет (0.60, этап 13; в 0.51 — половина)');
+  CK(DOM_SHARE===0.5,'порог победы — половина мира за десять лет (этап 13 снижал до 45 %; 30 ноября автор вернул 50 %)');
   // бюро: ступень раньше своего года — по правилу опережения
   {s.y=1912;s.rd.lvl=10;const c1=rdUpCost(s);globalThis.RDYOFF=1;const c0=rdUpCost(s);globalThis.RDYOFF=0;
     CK(RD_Y.length===RD_MAX+1&&RD_Y[14]===1926&&RD_Y.every((y,i)=>!i||y>=RD_Y[i-1]),'у ступеней бюро свои годы: высшая — '+RD_Y[14]);
