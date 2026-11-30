@@ -22,7 +22,7 @@ with sync_playwright() as p:
     js("(()=>{for(let k=0;k<12*4;k++){while(G.pending.length)resolve(G.pending[0].choices[0][1]);G.over=false;step();}G.pending=[];})()")
     js("tab='empire';render();"); pg.wait_for_timeout(400)
     t = js("(()=>{const e=document.getElementById('sec-dom');return e?e.textContent:'';})()")
-    ok('больше половины мира за последние десять лет' in t and 'счёт с первого дня' in t, 'правило: половина мира за последние десять лет')
+    ok('% мира за последние десять лет' in t and 'счёт с первого дня' in t, 'правило: доля мира за последние десять лет (0.60, этап 13: порог 45 %, было «больше половины»)')
     ok('с начала партии — вы:' in t and 'за десять лет — вы:' not in t, 'компании четыре года: числа — с начала партии')
     card1 = js("domCard(G)")
     # через двенадцать лет: окно включилось

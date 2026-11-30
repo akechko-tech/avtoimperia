@@ -91,7 +91,7 @@ CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
   CK(Object.keys(RIVAL_CAR).every(k=>k==='moto'||k==='moside'||RIVAL_CAR[k][RIVAL_CAR[k].length-1][0]>=1941),'у каждого вида техники есть эталон сороковых или пятидесятых');
   const NK=['jeep','mtank','offroad','minibus'];CK(NK.every(k=>BODIES.some(b=>b.kind===k)&&RIVAL_CAR[k]&&CHAR_W[k]&&KIND_NAME[k]&&kindSeg(k)==='truck'&&TUSE.some(u=>TRUCK_USE[u].kinds.includes(k))&&Math.abs(Object.values(CHAR_W[k]).reduce((a,b)=>a+b,0)-1)<1e-9),'четыре новых вида: армейский вездеход, средний танк, вездеход, микроавтобус — кузов, эталон, веса черт, работа');
   const w={y:1943,m:5,country:'us',models:[],dealers:{},pw:{},rep:50,diff:'normal'},p={y:1935,m:5,country:'us',models:[],dealers:{},pw:{},rep:50,diff:'normal'};G=w;
-  const j=jobOwnPool('jeep','us',w)*12,t=jobOwnPool('mtank','us',w)*12;CK(j>120000&&j<220000&&t>15000&&t<40000&&jobOwnPool('jeep','us',p)===0&&jobOwnPool('mtank','us',p)===0,'армия США, 1943: вездеходов около '+Math.round(j/1000)+' тыс. в год, средних танков около '+Math.round(t/1000)+' тыс.; в 1935 году таких закупок нет');
+  const j=jobOwnPool('jeep','us',w)*12,t=jobOwnPool('mtank','us',w)*12;/* этап 7, часть 3: пул армии — половина среднего выпуска страны за год войны (джипов — 143 тыс., средних танков — 15,7 тыс.) */CK(j>55000&&j<95000&&t>4000&&t<10000&&jobOwnPool('jeep','us',p)===0&&jobOwnPool('mtank','us',p)===0,'армия США, 1943: вездеходов около '+Math.round(j/1000)+' тыс. в год, средних танков около '+Math.round(t/1000)+' тыс.; в 1935 году таких закупок нет');
   const q={y:1955,m:5,country:'us',models:[],dealers:{},pw:{},rep:50,diff:'normal'};G=q;const u=truckUseSh('us',q),civ=TUSE.filter(x=>!TRUCK_USE[x].own).reduce((a,x)=>a+(u[x]||0),0);
   CK(u.offroad>0.01&&u.minibus>0.01&&Math.abs(civ-1)<1e-9,'1955 год: вездеходу и микроавтобусу есть работа, а доли рынка коммерческих машин в сумме — единица');
   const o={y:1925,m:5,country:'us',models:[],dealers:{},pw:{},rep:50,diff:'normal'};G=o;const u25=truckUseSh('us',o);CK(!(u25.offroad>0)&&!(u25.minibus>0),'в 1925 году этих работ нет');}
@@ -245,7 +245,7 @@ CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
   seed(160);newGame('ford','us','','normal','Т');CK(START1895===true&&G.y===1895&&G.m===0&&G.cap===3&&G.workers===12&&G.y0==null&&gameStartY(G)===1895,'в проверках прежних наборов герой начинает мастерской 1895 года');
   const legacyCash=G.cash;
   START1895=false;
-  CK(Object.keys(HERO_START).every(k=>PIONEERS[k]&&HERO_START[k].lead&&HERO_START[k].y>=1895&&HERO_START[k].y<=1924),'у каждого героя из таблицы старта есть год и строка «что было по истории»');
+  CK(Object.keys(HERO_START).every(k=>PIONEERS[k]&&HERO_START[k].lead&&HERO_START[k].y>=1895&&HERO_START[k].y<=END_Y-10),'у каждого героя из таблицы старта есть год и строка «что было по истории»');
   // Форд: 1899 год, Detroit Automobile Company
   {seed(161);newGame('ford','us','','normal','');const s=G,md=s.models[0];
    CK(s.y===1899&&s.m===7&&s.cap===2&&Math.abs(s.y0-(1899+7/12))<1e-9&&gameStartY(s)===1899,'Форд начинает в августе 1899 года — с Detroit Automobile Company');

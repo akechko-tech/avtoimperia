@@ -195,6 +195,25 @@ const BLD={
     [-1.5,1.5].forEach(u=>wWin(W.b,END(L),u,4.2,0.9,1.5,{shut:sh}));W.r.deco.push({poly:[FAC(D)(-L/2,3.05),FAC(D)(L/2,3.05),FAC(D)(L/2,3.25),FAC(D)(-L/2,3.25)],c:shade(wc,-0.12)});
     bRoof(M,D,L,H,2.6,0.35,'#5c6570',wc,{rows:7});[-2.2,2.2].forEach(z=>{const dm=mBox(M,1.2,H+0.3,z-0.55,2.3,H+1.45,z+0.55,wc,'wall',['d','t']);wWin(dm.r,(u,v)=>[2.312,v,u],z,H+0.45,0.6,0.8,{});mFace(M,[[1.1,H+1.4,z-0.68],[2.42,H+1.4,z-0.68],[2.42,H+1.4,z+0.68],[1.1,H+1.4,z+0.68]].map((q,i)=>i===1||i===2?[q[0],q[1],q[2]]:q),'#5c6570','roof',[1.7,H,z]);mFace(M,[[1.1,H+1.4,z-0.68],[2.42,H+1.4,z-0.68],[2.42,H+2.0,z],[1.1,H+2.0,z]],'#5c6570','roof',[1.7,H,z+1]);mFace(M,[[1.1,H+1.4,z+0.68],[2.42,H+1.4,z+0.68],[2.42,H+2.0,z],[1.1,H+2.0,z]],'#5c6570','roof',[1.7,H,z-1]);mFace(M,[[2.42,H+1.4,z-0.68],[2.42,H+1.4,z+0.68],[2.42,H+2.0,z]],wc,'wall',[1.7,H+1.5,z]);});
     bChimney(M,-1.3,2.6,H+1,2.0,'#a89880');M.foot=[-D/2-0.3,D/2+0.8,-L/2-0.3,L/2+0.3];return M;},
+  // 0.60, этап 6, часть 3: шведский дом — дощатый, «фалунская» красная краска, белые углы и наличники, полтора этажа
+  house_se:(r,v)=>{const M=new Mesh(),V=v%3,D=6,L=8,H=4.6,wc=['#8e2f25','#9a3a2a','#d9c48a'][V],tr='#f2efe6',roof=['#4a4e56','#8a3a2a','#4a4e56'][V];const W=bWalls(M,D,L,H,wc,'wood');
+    [W.r,W.b].forEach((f,i)=>{f.deco=f.deco||[];const P=i?END(L):FAC(D),u0=i?-D/2:-L/2,u1=-u0;for(let u=u0+0.25;u<u1-0.1;u+=0.5)f.deco.push({a:P(u,0.05),b:P(u,H-0.05),w:0.03,c:shade(wc,-0.25)});
+      [u0+0.08,u1-0.08].forEach(u=>f.deco.push({a:P(u,0),b:P(u,H),w:0.16,c:tr}));f.deco.push({a:P(u0,H-0.08),b:P(u1,H-0.08),w:0.12,c:tr});f.deco.push({a:P(u0,0.12),b:P(u1,0.12),w:0.22,c:'#5a5a58'});});
+    [-2.6,-0.9,2.6].forEach(u=>wWin(W.r,FAC(D),u,1.2,0.8,1.2,{frame:tr,sill:tr}));wDoor(W.r,FAC(D),0.9,1.0,2.2,['#3a5a6a','#2f4a3a','#6a4a30'][V],{frame:tr});wWin(W.b,END(L),0,1.3,0.8,1.1,{frame:tr,sill:tr});
+    bRoof(M,D,L,H,2.6,0.4,roof,wc,{rows:9,wmat:'wood',gdeco:(g,s)=>{const z=s*L/2+s*0.013;g.deco=[{poly:[[-0.36,H+0.5,z],[0.36,H+0.5,z],[0.36,H+1.4,z],[-0.36,H+1.4,z]],c:tr},{poly:[[-0.27,H+0.58,z],[0.27,H+0.58,z],[0.27,H+1.32,z],[-0.27,H+1.32,z]],c:'#34465a',gl:1},
+      {a:[-D/2-0.3,H-0.12,z],b:[0,H+2.6,z],w:0.16,c:tr},{a:[D/2+0.3,H-0.12,z],b:[0,H+2.6,z],w:0.16,c:tr}];}});
+    bChimney(M,0,1.4,H+1.8,1.3,'#e8e2d4');M.foot=[-D/2-0.3,D/2+0.8,-L/2-0.3,L/2+0.3];return M;},
+  // Японский дом-«матия»: низ — тёмное дерево с решёткой и занавеской-норэн у входа, навес над первым этажом, верх — белая штукатурка
+  // с щелевыми окнами, черепичная крыша с большим свесом
+  house_jp:(r,v)=>{const M=new Mesh(),V=v%3,D=6.5,L=8,H1=3.2,H=5.6,wd=['#5a4232','#6a4e38','#4a3a2e'][V],pl=['#ebe5d6','#e0d8c6','#e8e0cc'][V],rf=['#4f555c','#5a5f66','#454a50'][V],P=FAC(D);
+    const W=mBox(M,-D/2,0,-L/2,D/2,H1,L/2,wd,'wood',['d','t']);W.r.deco=W.r.deco||[];for(let u=-L/2+0.35;u<L/2-0.2;u+=0.19)if(Math.abs(u-1.6)>0.95)W.r.deco.push({a:P(u,0.45),b:P(u,H1-0.25),w:0.05,c:shade(wd,-0.38)});
+    W.r.deco.push({a:P(-L/2,0.42),b:P(L/2,0.42),w:0.08,c:shade(wd,-0.3)});wDoor(W.r,P,1.6,1.5,2.3,'#2a221c',{frame:shade(wd,-0.2)});W.r.deco.push({poly:[P(0.85,2.3),P(2.35,2.3),P(2.35,1.55),P(0.85,1.55)],c:['#2a3a5a','#5a2a2a','#3a3a3a'][V]});
+    wWin(W.b,END(L),0,1.0,1.2,1.3,{frame:shade(wd,-0.2)});
+    const U=mBox(M,-D/2,H1,-L/2,D/2,H,L/2,pl,'wall',['d','t']);U.r.deco=U.r.deco||[];U.b.deco=U.b.deco||[];
+    [-2.3,0,2.3].forEach(u=>{U.r.deco.push({poly:[P(u-0.8,H1+0.75),P(u+0.8,H1+0.75),P(u+0.8,H1+1.55),P(u-0.8,H1+1.55)],c:'#2a221c'});for(let k=-3;k<=3;k++)U.r.deco.push({a:P(u+k*0.21,H1+0.78),b:P(u+k*0.21,H1+1.52),w:0.07,c:pl});});
+    [-L/2+0.08,L/2-0.08].forEach(u=>U.r.deco.push({a:P(u,H1),b:P(u,H),w:0.16,c:wd}));[-D/2+0.08,D/2-0.08].forEach(u=>U.b.deco.push({a:END(L)(u,H1),b:END(L)(u,H),w:0.16,c:wd}));
+    const ph=mFace(M,[[D/2,H1+0.6,-L/2-0.3],[D/2+1.1,H1,-L/2-0.3],[D/2+1.1,H1,L/2+0.3],[D/2,H1+0.6,L/2+0.3]],rf,'roof',[D/2,H1-1,0]);ph.deco=[];for(let k=1;k<5;k++){const t=k/5;ph.deco.push({a:[D/2+1.1*t,H1+0.6*(1-t),-L/2-0.3],b:[D/2+1.1*t,H1+0.6*(1-t),L/2+0.3],w:0.04,c:shade(rf,-0.3)});}
+    bRoof(M,D,L,H,1.9,0.85,rf,pl,{rows:10});M.foot=[-D/2-0.9,D/2+1.4,-L/2-0.9,L/2+0.9];return M;},
   farm_fr:(r,v)=>{const M=new Mesh(),D=6.5,L=11,H=4.2,wc='#d8c7a4';const W=bWalls(M,D,L,H,wc);[-3.3,3.3].forEach(u=>wWin(W.r,FAC(D),u,1.1,0.9,1.3,{shut:'#4f6b52'}));wDoor(W.r,FAC(D),0,1.8,2.6,'#6a4a30',{arch:1});
     wWin(W.b,END(L),0,1.2,0.8,1.2,{shut:'#4f6b52'});bRoof(M,D,L,H,2.6,0.45,'#b0593a',wc,{rows:9,mat:'matte'});bChimney(M,-1,-3,H+1.2,1.6,'#a89880');M.foot=[-D/2-0.4,D/2+0.9,-L/2-0.4,L/2+0.4];return M;},
   house_it:(r,v)=>{const M=new Mesh(),D=7,L=8,H=6.6,wc=['#e0b47a','#d69a6a','#e8cf9c'][v%3];const W=bWalls(M,D,L,H,wc);
@@ -347,7 +366,7 @@ function standModel(sd){
 }
 SCENERY.stand={m3:(v,sd)=>{const {M,R2,people}=standModel(sd),dpr=Math.min(2,window.devicePixelRatio||1),ppm=15*dpr;
   const sp=renderModel(M,sd*0.95,0.1,ppm,{outline:1,blur:0.5,shadow:0.3,lv:[0.35*sd,0.75,-0.55],parts:[{M},{draw:(g,S,X,pp)=>{people.map(q=>({q,z:X(q.p)[2]})).sort((a,b)=>b.z-a.z).forEach(({q})=>{const s=S(X(q.p));g.save();g.translate(s[0],s[1]);g.scale(pp,pp);drawPerson(g,mulberry32(hashStr(''+q.p)),q.o);g.restore();});},ext:[]},{M:R2}]});return sp;}};
-['house_fr','farm_fr','house_it','fachwerk','cottage','pub','farm_us','barn','izba','villa','cafe','church','pits'].forEach(k=>{SCENERY[k]={m3:(v,sd)=>{const r=mulberry32(hashStr(k+v));const M=BLD[k](r,v||0);if(sd<0)mMirrorX(M);const dpr=Math.min(2,window.devicePixelRatio||1);
+['house_fr','farm_fr','house_it','fachwerk','cottage','pub','farm_us','barn','izba','villa','cafe','church','pits','house_se','house_jp'].forEach(k=>{SCENERY[k]={m3:(v,sd)=>{const r=mulberry32(hashStr(k+v));const M=BLD[k](r,v||0);if(sd<0)mMirrorX(M);const dpr=Math.min(2,window.devicePixelRatio||1);
   return renderModel(M,sd*0.95,0.1,(k==='church'?11:15)*dpr,{outline:1,blur:0.6,shadow:0.32,lv:[0.35*sd,0.75,-0.55]});}};});
 /* ---------- дальний план: горы, холмы с полями, лес и деревни на горизонте; облака ---------- */
 function mkBackdrop(set,cfg){

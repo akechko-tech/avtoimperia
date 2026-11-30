@@ -3,7 +3,7 @@ const run=require('./harness.js');
 global.__fs=require('fs');
 run(`
 let fails=0;const ok=(c,m)=>{if(!c){fails++;console.log('FAIL',m);}else console.log('ok  ',m);};
-const load=rc=>{const id=realIdOf(rc);if(id&&!window.REAL_TRACKS[id]){try{require('/home/claude/Avtoimperia-Android/docs/terrain/'+id+'.js');}catch(e){}}};
+const load=rc=>{const id=realIdOf(rc);if(id&&!window.REAL_TRACKS[id]){try{require(process.cwd()+'/docs/terrain/'+id+'.js');}catch(e){}}};
 const build=key=>{const rc=RACES.find(r=>r.key===key);load(rc);const md=aiCarMd(rc.y),v=carStats(md,2,rc.y).vmax;return buildTrack(rc,v);};
 // 1. Петербург — Москва: кусок трассы — там, где город и приметы (Тверь: собор, Путевой дворец, мост через Волгу; Валдай: Троицкий собор)
 {const T=build('x80901-1907'),L=(T.lm||[]).filter(q=>q.t==='rlm'&&!q.far&&Math.abs(q.off)<300&&q.i>5&&q.i<T.n-5);

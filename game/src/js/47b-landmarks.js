@@ -121,6 +121,13 @@ Object.assign(BLD,{
     mSub(M,-8,0,6,S=>{const W=mBox(S,-3.5,0,-6,3.5,11,6,'#b8ad98','wall',['d']);[-3,0,3].forEach(u=>wWin(W.r,(uu,y)=>[3.512,y,uu],u,6,0.9,1.8,{arch:1,glass:'#2a2a30'}));bGable(S,-3.5,3.5,-6,6,11,6,rf,'#b8ad98',0.3);});
     M.foot=[-18,18,-18,18];return M;},
   // «Пагода» Индианаполиса (1913): четыре яруса с загнутыми крышами, флагшток
+  // 0.60, этап 6, часть 3: тории — ворота синтоистского святилища у японской дороги: два столба, балка нуки, верхняя балка касаги
+  torii:(r,v)=>{const M=new Mesh(),c=['#b8402a','#a83a26','#c0462e'][v%3],bk='#1c1a1a';
+    [-2.2,2.2].forEach(z=>{mLathe(M,[0,0,z],'y',[[0.3,0],[0.27,4.95]],10,c,'paint');mLathe(M,[0,0,z],'y',[[0.42,0],[0.42,0.5],[0,0.5]],10,bk,'matte');});
+    mBox(M,-0.15,3.75,-3.0,0.15,4.1,3.0,c,'paint');mBox(M,-0.12,4.1,-0.22,0.12,4.85,0.22,c,'paint');
+    mBox(M,-0.24,4.85,-3.25,0.24,5.15,3.25,c,'paint');mBox(M,-0.34,5.15,-3.55,0.34,5.5,3.55,bk,'matte');
+    [-1,1].forEach(sd=>mBox(M,-0.34,5.25,sd*3.55-(sd>0?0:0.5),0.34,5.62,sd*3.55+(sd>0?0.5:0),bk,'matte'));
+    M.foot=[-0.8,0.8,-4.2,4.2];return M;},
   pagoda:(r,v)=>{const M=new Mesh(),wc='#f1ece2',rf='#3f5a44',tr='#c9a24a';let y=0;
     [[7,5.2],[5.8,3.6],[4.6,3.3],[3.4,3]].forEach(([s,h],k)=>{const W=mBox(M,-s,y,-s,s,y+h,s,wc,'wood',['d']);[W.r,W.b].forEach((f,i)=>{f.deco=f.deco||[];const P=i?(u,yy)=>[u,yy,-s-0.012]:(u,yy)=>[s+0.012,yy,u];for(let u=-s+1;u<s-0.5;u+=1.6)f.deco.push({poly:[P(u,y+h*0.3),P(u+0.9,y+h*0.3),P(u+0.9,y+h*0.85),P(u,y+h*0.85)],c:'#34465a',gl:1});});
       y+=h;const o=s+1.8,yE=y-0.4;[[[-o,yE,-o],[o,yE,-o]],[[o,yE,-o],[o,yE,o]],[[o,yE,o],[-o,yE,o]],[[-o,yE,o],[-o,yE,-o]]].forEach(([a,b])=>{const c=[0,y+1.2,0];const m=[(a[0]+b[0])/2*0.62,y+0.9,(a[2]+b[2])/2*0.62];mFace(M,[a,b,[b[0]*0.6,y+0.9,b[2]*0.6],[a[0]*0.6,y+0.9,a[2]*0.6]],rf,'roof',[0,y-2,0]);});
@@ -197,5 +204,5 @@ Object.assign(BLD,{
     M.foot=[-3.5,3.5,-Lh-2,Lh+2];return M;}
 });
 // Спрайты для запасной 2D-гонки: те же модели в ракурсе сбоку
-['church_ru','izba','mill_ru','campanile','church_us','church_uk','church_at','minaret','house_ly','cottage_ie','windmill_us'].forEach(k=>{SCENERY[k]={m3:(v,sd)=>{const r=mulberry32(hashStr(k+v));const M=BLD[k](r,v||0);if(sd<0)mMirrorX(M);const dpr=Math.min(2,window.devicePixelRatio||1);
-  return renderModel(M,sd*0.95,0.1,(/church|campanile|minaret/.test(k)?11:15)*dpr,{outline:1,blur:0.6,shadow:0.32,lv:[0.35*sd,0.75,-0.55]});}};});
+['church_ru','izba','mill_ru','campanile','church_us','church_uk','church_at','minaret','house_ly','cottage_ie','windmill_us','torii'].forEach(k=>{SCENERY[k]={m3:(v,sd)=>{const r=mulberry32(hashStr(k+v));const M=BLD[k](r,v||0);if(sd<0)mMirrorX(M);const dpr=Math.min(2,window.devicePixelRatio||1);
+  return renderModel(M,sd*0.95,0.1,(/church|campanile|minaret|torii/.test(k)?11:15)*dpr,{outline:1,blur:0.6,shadow:0.32,lv:[0.35*sd,0.75,-0.55]});}};});

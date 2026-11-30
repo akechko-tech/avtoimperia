@@ -33,8 +33,10 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
 {const E=histEra(),W=fresh(1909);setWorld(W,{hp:8e6,rev:8e8,sport:900,firsts:20,cl:8e5,myHp:0,myRev:0,mySport:0,myCl:0,rHp:4e6,rRev:4e8,rSport:300,rFirsts:8,rCl:4e5});
   worldSnap(G);G.y=1910;worldSnap(G);G.y=1920;G.m=0;G.pending=[];
   // спорт: с начала 500 из 1500 (33 %), за десять лет 500 из 600 (83 %), рекорд эпохи 378 — пройден
-  setWorld(W,{hp:1e7,rev:1e9,sport:1500,firsts:20,cl:1e6,myHp:1e5,myRev:1e7,mySport:500,myCl:1e4,rHp:4.5e6,rRev:4.5e8,rSport:350,rFirsts:8,rCl:4.5e5});
-  let D=domTable(G);CK(D.sport.ok===true,'спорт: господство ('+Math.round(D.sport.share*100)+' % за десять лет, с начала '+Math.round(500/1500*100)+' %)');
+  // 0.60, этап 13: рекорд эпохи по спорту теперь до 1960 года (968 у «Мерседеса»), поэтому очки — от рекорда, а не числами 0.51
+  const SP=E.best.sport.v+100;
+  setWorld(W,{hp:1e7,rev:1e9,sport:1000+SP,firsts:20,cl:1e6,myHp:1e5,myRev:1e7,mySport:SP,myCl:1e4,rHp:4.5e6,rRev:4.5e8,rSport:350,rFirsts:8,rCl:4.5e5});
+  let D=domTable(G);CK(D.sport.ok===true,'спорт: господство ('+Math.round(D.sport.share*100)+' % за десять лет, с начала '+Math.round(SP/(1000+SP)*100)+' %)');
   domCheck(G);CK(!G.dom,'одной категории мало');
   // вторая категория — бренд: клиентов за десять лет больше половины, но рекорд эпохи не пройден
   W.my.cu={us:5e5};W.cu={us:1.5e6};D=domTable(G);CK(D.brand.domOk&&!D.brand.histOk,'бренд: половина есть, рекорда нет');domCheck(G);CK(!G.dom,'без рекорда эпохи победы нет');
@@ -45,7 +47,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
 // 6. живой соперник побеждает по тому же правилу
 {const E=histEra(),W=fresh(1909);setWorld(W,{hp:8e6,rev:8e8,sport:900,firsts:20,cl:8e5,myHp:0,myRev:0,mySport:0,myCl:0,rHp:4e6,rRev:4e8,rSport:300,rFirsts:8,rCl:4e5});
   worldSnap(G);G.y=1910;worldSnap(G);G.y=1920;G.m=0;G.bots={Rival:{n:'Rival',c:'us'}};
-  setWorld(W,{hp:1e7,rev:1e9,sport:1500,firsts:20,cl:E.best.brand.v*2,myHp:1e5,myRev:1e7,mySport:10,myCl:1e4,rHp:4.5e6,rRev:4.5e8,rSport:800,rFirsts:8,rCl:E.best.brand.v*1.5});
+  {const RS=E.best.sport.v+300;setWorld(W,{hp:1e7,rev:1e9,sport:900+Math.round((RS-300)/0.8),firsts:20,cl:E.best.brand.v*2,myHp:1e5,myRev:1e7,mySport:10,myCl:1e4,rHp:4.5e6,rRev:4.5e8,rSport:RS,rFirsts:8,rCl:E.best.brand.v*1.5});}
   const b=domBots(G);CK(b&&b.n==='Rival'&&b.ks.join()==='sport,brand','соперник господствует: '+(b&&b.ks.join()));
   // у соперника много с начала, но за десять лет — мало: не господствует
   W.sn[1909].co.Rival=[4e6,4e8,790,8,E.best.brand.v*1.45];W.sn[1910].co.Rival=[4e6,4e8,790,8,E.best.brand.v*1.45];CK(domBots(G)===null,'старые заслуги не считаются');}
@@ -1018,7 +1020,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   CK(opt('ford6:1').fx.loan===1&&/заём/i.test(opt('ford6:1').t)&&opt('durant2:0').fx.loan===1&&/в долг/.test(opt('durant2:0').t)&&opt('ford3:0').fx.stake===1&&/инвестор/.test(opt('ford3:0').t)&&opt('custom7:v1:2').fx.stake===1&&/долю/.test(opt('custom7:v1:2').t),'таблица: заём и доля стоят у ответов про заём и инвесторов');
   CK(['agnelli6:1','bianchi5:0','frese4:0','ryab6:0'].every(k=>opt(k).fx.wage===1&&/прибавк|жалованье/i.test(opt(k).t))&&['agnelli6:2','bianchi5:1','frese4:1','ryab6:1'].every(k=>opt(k).fx.strike===1),'таблица: прибавка — у ответов о прибавке, забастовка — у отказа рабочим');
   CK(['olds6:2','renault5:0','peugeot6:0','custom5:0','ryab4:0'].every(k=>opt(k).fx.mil===1&&/военн|фронт|арми/i.test(opt(k).t)),'таблица: военный контракт — у ответов о заказах армии');
-  {const n=[];for(const k of Object.keys(SAGA))for(const ch of SAGA[k])[ch.o].concat((ch.v||[]).map(v=>v.o)).forEach(O=>(O||[]).forEach(o=>{const f=o.fx||{};if(f.loan||f.stake||f.wage||f.strike||f.mil)n.push(ch.id);}));CK(n.length===22,'настоящих последствий в ответах: '+n.length);}
+  {const n=[];for(const k of Object.keys(SAGA))for(const ch of SAGA[k])[ch.o].concat((ch.v||[]).map(v=>v.o)).forEach(O=>(O||[]).forEach(o=>{const f=o.fx||{};if(f.loan||f.stake||f.wage||f.strike||f.mil)n.push(ch.id);}));CK(n.length>=40,'настоящих последствий в ответах: '+n.length+' (0.51 — 22; 0.60, этап 11 — ещё 18 в главах 1930–1960 годов)');}
   rnd(3);newGame('ford','us','Форд','normal','T');{const s=G;s.pending=[];s.y=1921;s.m=2;s.cash=400000;s.loan=10000;s.partners=[];s.wagePol='market';s.strikeNext=false;
     const f=opt('ford6:1').fx,a=Math.abs(sagaCash(s,f)),c0=s.cash,l0=s.loan,txt=sagaFxText(f,s);
     CK(/это заём: долг [+]/.test(txt)&&/% годовых/.test(txt),'заём в ответе назван займом, со ставкой: '+txt);
@@ -1167,7 +1169,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   {const r={made:150000,mmade:0};s.dealers=s.dealers||{};const a=n=>{s.diff=n;return admParts(s,r).total;};const an=a('normal'),ah=a('hist');s.diff='normal';
     CK(an>0.10&&an<0.125&&ah>0.135&&ah<0.165&&ah<0.19,'фирма на 150 тыс. машин в месяц: контора на «Норме» '+(an*100).toFixed(1)+' % выручки (было 12,4), на «Историке» '+(ah*100).toFixed(1)+' % (было 18,1)');}
   // победа: порог прежний
-  CK(DOM_SHARE===0.5,'порог победы — половина мира за десять лет (не менялся)');
+  CK(DOM_SHARE===0.5,'порог победы — половина мира за десять лет (этап 13 снижал до 45 %; 30 ноября автор вернул 50 %)');
   // бюро: ступень раньше своего года — по правилу опережения
   {s.y=1912;s.rd.lvl=10;const c1=rdUpCost(s);globalThis.RDYOFF=1;const c0=rdUpCost(s);globalThis.RDYOFF=0;
     CK(RD_Y.length===RD_MAX+1&&RD_Y[14]===1926&&RD_Y.every((y,i)=>!i||y>=RD_Y[i-1]),'у ступеней бюро свои годы: высшая — '+RD_Y[14]);

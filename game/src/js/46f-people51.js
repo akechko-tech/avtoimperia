@@ -15,11 +15,20 @@
 const PPL_SKIN={eu:['#e6bd9c','#dcae8a','#d4a47c','#e8c4a6','#c8966e','#deb492'],med:['#d4a47c','#c8966e','#c08c62','#dcae8a','#b98460'],
   af:['#b07a50','#9a6840','#c08c62','#a87452'],as:['#dcb48a','#d2a87c','#c89c70'],us:['#e6bd9c','#dcae8a','#d4a47c','#e8c4a6','#c8966e','#deb492','#e2b894','#d8aa84','#8a5a3a']};
 const PPL_HAIR=['#2a1f18','#3b2a1e','#5a4028','#1c1714','#6b5a48','#8a6a3a','#a0784a','#4a2e1e'];
-function pplSkin(c){return PPL_SKIN[c==='it'||c==='es'||c==='mc'?'med':c==='ly'?'af':c==='cn'?'as':c==='us'?'us':'eu'];}
+function pplSkin(c){return PPL_SKIN[c==='it'||c==='es'||c==='mc'?'med':c==='ly'?'af':c==='cn'||c==='jp'?'as':c==='us'?'us':'eu'];}
 // Сословия зрителей-мужчин по стране: g — господин, b — горожанин, w — рабочий, p — крестьянин, s — военный, o — старик; loc — местные в халатах
 const PPL_MIX={def:{g:.14,b:.34,w:.24,p:.16,s:.04,o:.08},us:{g:.1,b:.42,w:.2,p:.17,s:.03,o:.08},ru:{g:.07,b:.2,w:.2,p:.38,s:.07,o:.08},it:{g:.1,b:.24,w:.2,p:.32,s:.06,o:.08},
   es:{g:.1,b:.24,w:.2,p:.32,s:.06,o:.08},mc:{g:.34,b:.4,w:.1,p:.04,s:.04,o:.08},uk:{g:.18,b:.34,w:.26,p:.1,s:.04,o:.08},ie:{g:.08,b:.26,w:.22,p:.32,s:.04,o:.08},
+  se:{g:.13,b:.32,w:.26,p:.17,s:.04,o:.08},cz:{g:.12,b:.28,w:.22,p:.28,s:.05,o:.07},jp:{g:.08,b:.34,w:.2,p:.14,s:.06,o:.08},
   ly:{g:.08,b:.08,w:0,p:.02,s:.12,o:.04,loc:.66},cn:{g:.04,b:.04,w:0,p:0,s:.04,o:.02,loc:.86},at:{g:.14,b:.3,w:.2,p:.24,s:.05,o:.07},ch:{g:.14,b:.3,w:.2,p:.24,s:.05,o:.07}};
+// 0.60, этап 6, часть 3: Япония — кимоно по годам. Опора — обзор улицы Гиндза Кона Вадзиро (лето 1925 года): 99 % женщин в кимоно;
+// в универмаге «Мицукоси» (1928) мужчины чаще в костюмах, женщины — в кимоно. Остальные точки — оценка: к 1900 году кимоно носит большинство
+// мужчин, после 1945 года западное платье быстро вытесняет кимоно у обоих полов
+const JP_KIMONO={m:[[1895,0.72],[1910,0.6],[1925,0.4],[1940,0.24],[1950,0.1],[1960,0.05]],w:[[1895,1],[1925,0.99],[1937,0.92],[1946,0.62],[1952,0.4],[1960,0.24]]};
+function jpKimono(who,y){const T=JP_KIMONO[who];if(y<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(y<=T[i][0]){const [y0,a]=T[i-1],[y1,b]=T[i];return a+(b-a)*(y-y0)/(y1-y0);}return T[T.length-1][1];}
+function pplMix(c,y){const M=PPL_MIX[c]||PPL_MIX.def;if(c!=='jp')return M;const L=jpKimono('m',y),o={loc:L};for(const k in M)o[k]=M[k]*(1-L);
+  if(y>=1945.6&&y<1950)o.s=0;   // армии нет: распущена осенью 1945 года, Резерв национальной полиции — с 1950-го
+  return o;}
 // Форма военного по стране и году: мундир, штаны, головной убор, околыш, ноги
 function soldierLook(c,y){const U=(coat,tr,hat,hatc,band,legs,o)=>Object.assign({top:'tunic',coat,trousers:tr,hat,hatc,band,legs:legs||'boots',belt:'#4a3424',brass:'#c9a24a'},o||{});
   if(c==='fr'||c==='mc'||c==='be')return y<1915?U('#1f2b4a','#8e2a24','kepi','#1f2b4a','#b8322a','puttee',{shin:'#1f2b4a'}):U('#7f96ad','#7f96ad','kepi','#7f96ad','#7f96ad','puttee',{shin:'#7f96ad'});
@@ -29,6 +38,12 @@ function soldierLook(c,y){const U=(coat,tr,hat,hatc,band,legs,o)=>Object.assign(
   if(c==='it'||c==='ly')return U('#6a7460','#6a7460','tyrol','#6a7460','','puttee',{shin:'#6a7460'});
   if(c==='us')return U('#6f6a44','#6f6a44','campaign','#8a7a52','','puttee',{shin:'#8a7a52'});
   if(c==='ru')return Object.assign(U('#7c7a56','#3a3f4a','peak','#7c7a56','#7c7a56'),{top:'shirt',belt:'#4a3424'});
+  // 0.60: Швеция — тёмно-синий m/1886 до 1906 года, серый m/1906 и m/1910 с синими лампасами, с 1923-го — m/1923 с фуражкой (Х. Хёгман, Армейский музей)
+  if(c==='se')return y<1906?U('#1f2a44','#1f2a44','kepi','#1f2a44','#c9a24a','boots',{stripe:'#c9a24a'}):U('#6e7068','#6e7068',y<1923?'campaign':'peak','#6e7068',y<1923?'':'#6e7068','boots',{stripe:'#4a6a9a'});
+  // Чехия: до 1918 года — австро-венгерская армия; потом — хаки чехословацкой армии с обмотками
+  if(c==='cz')return y<1918?U('#7d8590','#7d8590','kepi','#7d8590','#7d8590'):U('#7a7048','#7a7048','peak','#7a7048','#6a6040','puttee',{shin:'#7a7048'});
+  // Япония: тёмно-синий мундир образца 1886 года с кепи до 1905-го; потом хаки («горчичный») с фуражкой — образцы 38, 45, 90 и 98
+  if(c==='jp')return y<1905?U('#1c2238','#1c2238','kepi','#1c2238','#c9a24a','puttee',{shin:'#e8e4d8',stripe:'#b8322a'}):y<1946?U('#8a7a44','#8a7a44','peak','#8a7a44','#b8322a','puttee',{shin:'#8a7a44'}):U('#5a6248','#5a6248','peak','#5a6248','#4a5238','boots');   // с 1950 года — Резерв национальной полиции, затем Силы самообороны, в оливковом
   return U('#6a6a5a','#6a6a5a','peak','#6a6a5a','#4a4a40');}
 // Страж порядка у дороги — свой в каждой стране
 function policeLook(c,y){const P=(coat,tr,hat,hatc,o)=>Object.assign({type:'gend',top:'tunic',coat,trousers:tr,hat,hatc,belt:'#161616',brass:'#d8c070',legs:'plain',gloves:'#f1ece0',hands:'back',y},o||{});
@@ -42,6 +57,12 @@ function policeLook(c,y){const P=(coat,tr,hat,hatc,o)=>Object.assign({type:'gend
   if(c==='us')return y<1908?P('#1c2238','#1c2238','custodian','#6a6e78',{brass:'#c9a24a'}):P('#1c2238','#1c2238','peak','#1c2238',{band:'#161a2a',badge:'#c9a24a'});
   if(c==='ru')return y<1917?P(y%2?'#e8e4d8':'#1c1c22','#1c1c22','peak','#1c1c22',{band:'#8e2a24',badge:'#c8ccd2',legs:'boots',sabre:1,stache:2}):P('#4a5a6a','#3a3f4a','peak','#4a5a6a',{band:'#8e2a24',legs:'boots'});
   if(c==='cn')return P('#2a2f3a','#2a2f3a','peak','#2a2f3a',{band:'#c9a24a',legs:'puttee',shin:'#e8e4d8'});
+  // 0.60: Швеция — тёмно-синий мундир, сабля; около 1900 года — чёрная кожаная каска с медью (Стокгольм), позже — фуражка
+  if(c==='se')return P('#1c2238','#1c2238',y<1920?'pickel':'peak','#161616',{band:y<1920?undefined:'#161a2a',badge:'#c9a24a',sabre:1});
+  // Чехия: до 1918 года — жандармерия Австро-Венгрии; с 1919-го — четничество в зелёно-сером, перчатки серые
+  if(c==='cz')return y<1919?P('#2f4a3a','#3a3f4a','peak','#2f4a3a',{band:'#8e2a24'}):P('#6a7262','#6a7262','peak','#6a7262',{band:'#5a6252',gloves:'#a8a49a'});
+  // Япония: сабля — у каждого полицейского с 1882 года; тёмный мундир и фуражка
+  if(c==='jp')return P('#1c1e26','#1c1e26','peak','#1c1e26',{band:'#c9a24a',badge:'#c9a24a',sabre:1});
   if(c==='be')return P('#1f2b4a','#1f2b4a','kepi','#1f2b4a',{band:'#c9a24a'});
   return P('#1f2b4a',c==='mc'?'#e8e4d8':'#8e2a24','kepi','#1f2b4a',{band:'#b8322a',top:'',legs:'plain',gloves:'#f1ece0',hands:'back'});}
 // Фигура: рост, ширина, живот; cls — сословие (у господ и стариков живот чаще)
@@ -51,7 +72,7 @@ function personBuild(rnd,type,cls){const g=()=>(rnd()+rnd()+rnd())/3*2-1;   // �
   const fat=rnd()<(cls==='g'||cls==='o'?0.5:cls==='b'?0.35:0.18);
   return {bh:clamp(1+g()*0.085,0.9,1.09),bw:clamp(1+g()*0.12+(fat?0.05:0),0.88,1.18),belly:fat?0.03+rnd()*0.07:0};}
 function personFace(rnd,o,y,c){const man=o.type==='man'||o.type==='gend'||o.type==='marsh',sk=pplSkin(c),pick=a=>a[Math.floor(rnd()*a.length)];
-  o.skin=o.skin||pick(sk);o.hair=pick(PPL_HAIR);o.fw=0.95+rnd()*0.1;o.nose=0.85+rnd()*0.4;
+  o.skin=o.skin||pick(sk);o.hair=sk===PPL_SKIN.as?pick(['#1c1714','#1a1612','#2a1f18']):pick(PPL_HAIR);o.fw=0.95+rnd()*0.1;o.nose=0.85+rnd()*0.4;
   if(man){const p=y<1915?0.62:0.36;if(o.stache===undefined)o.stache=rnd()<p?pick(y<1915?[1,2,2,3,1]:[1,4,1,2]):0;
     if(o.beard===undefined)o.beard=rnd()<(y<1910?0.16:0.05)?pick([1,2,4,2]):0;if(o.glasses===undefined)o.glasses=rnd()<0.1?(rnd()<0.5?2:1):0;}
   else{o.stache=0;o.beard=0;if(o.type==='woman'&&o.glasses===undefined)o.glasses=rnd()<0.05?1:0;}
@@ -67,11 +88,13 @@ function personLook51(rnd,y,kind,c){c=c||'fr';const late=y>=1919,mid=y>=1906&&!l
   if(kind==='marsh'){const o={type:'marsh',coat:'#e8e2d0',trousers:'#5a5048',hat:c==='us'?'boater':c==='ru'?'peak':c==='it'||c==='es'||c==='ly'?'straw':'cap',hatc:c==='ru'?'#2a2a30':'#3a3026',item:'flag',flag:ch(0.5)?'#f0c330':'#b8322a',wave:1,hands:'down',armband:'#b8322a'};
     if(c==='uk'||c==='ie')Object.assign(o,{coat:pick(['#6a5e44','#5a5a48']),trousers:'#4a4438'});return fin(o,'b');}
   const force=kind==='worker'?'w':kind==='gent'?'g':kind==='town'?'b':null;   // заводской рабочий, господин, горожанин — без жребия
-  const wom=kind==='crowd'&&ch(c==='ly'||c==='cn'?0.14:0.34),kid=!wom&&kind==='crowd'&&ch(0.13),mix=PPL_MIX[c]||PPL_MIX.def,war=y>=1914&&y<=1921?3:1;
+  const wom=kind==='crowd'&&ch(c==='ly'||c==='cn'?0.14:c==='jp'?0.26:0.34),kid=!wom&&kind==='crowd'&&ch(0.13),mix=pplMix(c,y),war=y>=1914&&y<=1921?3:1;
   const darks=late?['#3a3f4a','#5a5048','#4a4a44','#2f3a4a','#6a5e4e','#3a3a42','#54483c']:['#2b2f3a','#3a302a','#4a3a2a','#2f3a2f','#3a3a42','#2a2a30','#4a4038'];
   const tweed=['#6a5e44','#7a6a4a','#5a5a48','#6e6450','#4f5a44','#7d6e58'],ties=['#2a2226','#6a2a2a','#2a3a5a','#3a4a2a','#5a3a2a'],shirts=['#f2efe6','#e8e4d8','#dfe6ea','#e6dcc8'];
   if(wom){// дама, горожанка, крестьянка
     const pP=(mix.p||0)+(mix.loc||0)*0.5,r=rnd(),cls=r<(c==='mc'?0.6:0.3)?'L':r<1-pP*1.1?'T':'P',o={type:'woman',shirt:pick(shirts)};
+    if(c==='jp'&&rnd()<jpKimono('w',y)){const kc=pick(['#2f3a5a','#5a3a4a','#3a4a3a','#6a4a5a','#8a5a4a','#3a3a52','#a8846a','#4a2e3a']);
+      return fin(Object.assign(o,{kimono:1,coat:kc,skirt:kc,hem:0.03,obi:pick(['#c9a24a','#8e2a24','#e8d9a0','#2a2a3a','#b8322a','#e6c9c9']),hat:'',item:ch(0.2)?'umb':'',umb:pick(['#b8322a','#e8d9a0','#3a4a6a'])}),'T');}
     if(c==='ly'||c==='cn'){if(cls!=='L')return fin(Object.assign(o,{coat:c==='ly'?'#ece6d4':pick(['#3a4a6a','#5a4a5a','#2f3a4a']),skirt:c==='ly'?'#ece6d4':pick(['#2b2f3a','#3a3a42']),hem:0.05,hat:c==='ly'?'kerchief':'',hatc:'#ece6d4',shawl:c==='ly'?'#ece6d4':0}),'P');}
     if(cls==='L'){Object.assign(o,{coat:pick(['#f1ece0','#e8d9c0','#c9d6e0','#e6c9c9','#d8d0e8','#dfe8d6']),skirt:pick(late?['#2b2f3a','#5a3a4a','#3a4a5a','#8a4a3a','#e8e2d0','#b9c4a8','#c9a8b0']:['#2b2f3a','#5a3a4a','#3a4a5a','#6a5a48','#8a4a3a','#e8e2d0']),
         hat:late?'cloche':ch(0.8)?'fhat':'wstraw',hatc:pick(['#e8d9a0','#f1ece0','#3a2a2a','#8a4a5a','#b9c4a8','#5a4a6a']),flower:pick(['#b8322a','#e87aa0','#6a8ad0','#e8c040']),item:ch(late?0.14:0.3)?'umb':ch(0.4)?'hanky':'',umb:pick(['#f1ece0','#e6c9c9','#c9d6e0','#e8e0b0'])});
@@ -98,6 +121,10 @@ function personLook51(rnd,y,kind,c){c=c||'fr';const late=y>=1919,mid=y>=1906&&!l
   if(force)cls=force;const o={type:'man',shirt:pick(shirts),tie:pick(ties)};let old=cls==='o';if(old)cls=pick(['g','b','p','p','w']);
   if(cls==='loc'){// местные: Триполи — халат и феска или чалма; Китай — длинный халат, шапочка или коническая шляпа
     if(c==='ly')Object.assign(o,{top:'robe',coat:pick(['#ece6d4','#e8e0c8','#d8ceb0','#c9bfa0','#8a6a4a']),hat:pick(['fez','turban','turban','fez']),hatc:undefined,shoe:'#8a6a4a',beard:ch(0.5)?pick([1,3,2]):0,stache:ch(0.6)?1:0,item:ch(0.15)?'cane':''});
+    else if(c==='jp'){// Япония: кимоно с поясом; на голове — котелок, канотье, фетровая шляпа или ничего; у крестьян — соломенная шляпа-конус
+      const farm=ch(0.25);Object.assign(o,{top:'robe',coat:pick(['#2f3a5a','#3a3a42','#4a4038','#2a3a3a','#5a4a3a','#3a3a52']),belt:pick(['#1c1c22','#3a2a22','#5a4a3a']),sash:1,tie:'',
+        hat:farm?'conic':pick(y<1915?['bowler','boater','','bowler','cap']:['fedora','boater','','cap','fedora']),hatc:undefined,shoe:'#3a2a1e',beard:0,stache:ch(y<1915?0.35:0.15)?1:0});
+      if(o.hat==='bowler')o.hatc='#1e1a18';else if(o.hat==='boater')o.hatc='#d9c27a';else if(o.hat==='fedora')o.hatc=pick(['#4a4a44','#3a3a42','#5a5048']);else if(o.hat==='cap')o.hatc='#2a2a30';}
     else Object.assign(o,{top:'robe',coat:pick(['#2f3a5a','#3a3a42','#4a4a52','#5a4a3a','#2a3a3a']),hat:pick(['conic','fez','conic','']),hatc:undefined,shoe:'#1c1612',beard:ch(0.2)?2:0,stache:ch(0.3)?4:0});
     if(o.hat==='fez'&&c==='cn')o.hatc='#1c1c22';return fin(o,'p');}
   if(cls==='s'){Object.assign(o,soldierLook(c,y),{type:'man',hands:pick(['back','down','hips','cross']),stache:ch(0.5)?pick([1,2]):0,beard:0,glasses:0});return fin(o,'s');}

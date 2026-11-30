@@ -1,16 +1,18 @@
 /* ================= NEWSPAPER ================= */
 // «Также в номере»: свежая новость держится пару месяцев, потом газета перебирает события последних полутора лет — не старше
 FLAVOR.sort((a,b)=>a[0]*12+a[1]-(b[0]*12+b[1]));
-function flavorOf(s){const now=s.y*12+s.m,age=x=>now-(x[0]*12+x[1]),L=FLAVOR.filter(x=>age(x)>=0&&age(x)<=(x[4]||18));
-  if(!L.length){const past=FLAVOR.filter(x=>age(x)>=0);return past.length?past[past.length-1]:FLAVOR[0];}
+// 0.60, этап 11: шестое поле заметки — герои, которым она не печатается (запуск их же марки)
+function flvFor(s,x){return !x[5]||!s||!x[5].split(',').includes(s.pioneer);}
+function flavorOf(s){const now=s.y*12+s.m,age=x=>now-(x[0]*12+x[1]),L=FLAVOR.filter(x=>flvFor(s,x)&&age(x)>=0&&age(x)<=(x[4]||18));
+  if(!L.length){const past=FLAVOR.filter(x=>flvFor(s,x)&&age(x)>=0);return past.length?past[past.length-1]:FLAVOR[0];}
   const fresh=L.filter(x=>age(x)<=2);return fresh.length?fresh[fresh.length-1]:L[mi(s)%L.length];}
 function flavorLine(s){return flavorOf(s)[2];}
 // «Также в номере» на выпуск: 2–3 заметки своего времени; свежие — первыми, остальные — те, что реже попадались (не повторяем одну и ту же)
 function flavorPick(s,y,m,n,seed,mark){const now=y*12+m,age=x=>now-(x[0]*12+x[1]),seen=s.flvSeen||(s.flvSeen={}),lim=mark?2:99;
   // заметка попадает в газеты не больше двух раз; кончились свежие — «как это было» из прошлых лет (по разу), а нет и таких — место под рынок
   const ALL=FLAVOR.concat(typeof botFlv==='function'?botFlv(s):[]);/* 0.41: ходы живых соперников — тоже новости номера */
-  let L=ALL.filter(x=>{const a=age(x);return a>=0&&a<=(x[4]||18)&&(seen[x[2]]||0)<lim;});
-  if(!L.length)L=ALL.filter(x=>{const a=age(x);return a>=12&&a<=72&&!(seen[x[2]]||0);}).slice(-6);
+  let L=ALL.filter(x=>{const a=age(x);return flvFor(s,x)&&a>=0&&a<=(x[4]||18)&&(seen[x[2]]||0)<lim;});
+  if(!L.length)L=ALL.filter(x=>{const a=age(x);return flvFor(s,x)&&a>=12&&a<=72&&!(seen[x[2]]||0);}).slice(-6);
   const r=mulberry32((seed||0)*7919+now*104729),sc=L.map(x=>{const n0=seen[x[2]]||0;return {x,k:(age(x)<=1&&!n0?-15:0)+n0*6+age(x)/6+r()*4};});sc.sort((a,b)=>a.k-b.k);
   const out=sc.slice(0,n).map(o=>o.x[2]);if(mark)out.forEach(t=>seen[t]=(seen[t]||0)+1);return out;}
 const agoTxt=(f,y,m)=>{const a=Math.floor((y*12+m-(f[0]*12+f[1]))/12);return a<1?'':a===1?'Год назад: ':a<5?a+' года назад: ':a+' лет назад: ';};

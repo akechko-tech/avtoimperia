@@ -38,13 +38,17 @@ function startTech(s,y,big){const T={},KS=big?Object.keys(TECH):START_TECH,lag=b
       if(nx.need&&Object.keys(nx.need).some(n=>(T[n]||0)<nx.need[n]))continue;T[k]=cur+1;ch=true;}}
   if(Object.keys(T).length)s.tech=Object.assign(s.tech||{},T);return T;}
 // первая машина: легенда марки, ближайшая к году старта, иначе — машина по образцу своего времени (эталон класса двухлетней давности)
-function startLegendPick(s,kind){const L=legendsOf(s).filter(x=>x.y<=s.y+1&&(x.kind==='people'||x.kind==='middle'||x.kind===kind)&&!legendMissing(s,x).length);return L.length?L[L.length-1]:null;}
+// 0.60, этап 13: легенда — машина своего времени, не старше десяти лет (свой персонаж 1950 года начинал с «Модели 490» 1915 года)
+function startLegendPick(s,kind){const L=legendsOf(s).filter(x=>x.y<=s.y+1&&x.y>=s.y-10&&!x.nostart&&(x.kind==='people'||x.kind==='middle'||x.kind===kind)&&!legendMissing(s,x).length);return L.length?L[L.length-1]:null;}
 // пока народного класса в стране почти нет (до начала 1900-х), первая машина идёт в средний — как у мастерской 1895 года
 function startTrim(s,t){if(t!=='t0')return t;let n=0;try{n=segAnnual(s.country,'people',s);}catch(_){}return n<300?'t1':t;}
 // машина «по образцу своего времени»: лучшая по прибыли из деталей, которые уже продаются, — та же кнопка «Самая прибыльная», что в конструкторе.
 // Класс — свой у героя (люкс, спорт, грузовик); если в этом классе в стране покупателей нет — средний или народный, какой выгоднее.
-const START_KINDS=['middle','people'],START_OWN_K=1.5;
-function startDesign(s,kind){const L=[];if(kind&&kind!=='van')L.push(kind);START_KINDS.forEach(k=>{if(!L.includes(k))L.push(k);});
+// 0.60, этап 13: с 1915 года, когда народный класс держат миллионные заводы, у маленькой новой фирмы себестоимость народной машины
+// выше цены класса в полтора раза (замер: свой персонаж 1930 года в США разорялся за год даже с вчетверо большим цехом). Её дело —
+// там, где платят за марку: люкс, спорт, фургон (так начинали Cord, Duesenberg, Crosley) — выбор по той же прибыли, что и раньше
+const START_KINDS=['middle','people'],START_KINDS_LATE=['lux','sport','van'],START_OWN_K=1.5;
+function startDesign(s,kind){const L=[];if(kind&&kind!=='van')L.push(kind);START_KINDS.concat(s.y>=1915&&!kind?START_KINDS_LATE:[]).forEach(k=>{if(!L.includes(k))L.push(k);});
   let best=null,bv=-Infinity,bk=null;
   for(const k of L){let d=null,v=-Infinity;try{d=autoDesign(k,s,null,{cap:true});v=designValue(d,s,designRoom(s,k));}catch(_){d=null;}
     if(!d||!d.e||!isFinite(v))continue;if(k===kind&&v>0)v*=START_OWN_K;if(v>bv){bv=v;best=d;bk=k;}}
@@ -93,6 +97,15 @@ const START_DEAL_K=0.05;
 function startDealers(s,c){const top=Math.max(1,Math.round(dealerNeed(c,s)/3)),year=Math.max(1,dealerUpkeep(s,c)*12),afford=Math.floor(Math.max(0,s.cash)*START_DEAL_K/year);
   return clamp(Math.max(Math.round(s.cap*1.5),afford),1,top);}
 const START_NAME={van:'Развозной фургон',truck:'Грузовик № 1'};
+// 0.60, этап 13: вторая машина героя в свой месяц по истории (HERO_START[k].next): готова к выпуску — чертежи были сделаны до старта.
+// Узлы «same» (e — мотор, g — коробка) берутся от первой машины, остальное — разумный выбор года. Сохранение помнит, что уже выдано (s.heroNext)
+function heroNextCheck(s){const HS=!START1895&&HERO_START[s.pioneer];if(!HS||!HS.next||s.over)return;s.heroNext=s.heroNext||{};
+  HS.next.forEach((N,k)=>{if(s.heroNext[k]||s.y*12+s.m<N.y*12+N.m)return;s.heroNext[k]=1;try{const d=autoDesign(N.kind,s),f=s.models.find(m=>m.status==='prod')||s.models[0];
+    const m={id:s.nextId++,name:N.name,e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t,w:d.w,eq:d.eq||[],paint:PAINTS[s.models.length%PAINTS.length].id,price:0,plan:'auto',status:'prod',devLeft:0,launched:mi(s),
+      stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,vol:0};
+    if(f)String(N.same||'').split('').forEach(q=>{if(f[q]){const T=Object.assign({},m,{[q]:f[q]});try{if(carStats(T,0,s.y))m[q]=f[q];}catch(_){}}});
+    m.price=Math.round(refPrice(m,s)/10)*10;s.models.push(m);addLog(N.text,'hist');
+    pushEvent({own:1,kicker:cityOf(s),title:`«${N.name}»: вторая машина «${s.company}»`,deck:MONTHS_N[s.m][0].toUpperCase()+MONTHS_N[s.m].slice(1)+' '+s.y,text:N.text});}catch(e){console.warn('hero next',e);}});}
 // сводка первого дня для героя, который входит в игру не в 1895 году: что уже есть в мире
 function startBrief(s){const c=s.country,y=s.y,L=(COMPS[c]||[]).map(cp=>({n:compName(cp,s),v:compVol(cp,s),pk:pkIs(cp,s)})).filter(o=>o.v>0&&!o.pk).sort((a,b)=>b.v-a.v).slice(0,3);
   const mk=Math.round(mktAt?mktAt(MKT[c],yf(s)):0),big=L.length?L.map(o=>`${o.n} (${fmtN(Math.round(o.v))})`).join(', '):'',fl=Math.round((s.fleet&&s.fleet[c])||0);

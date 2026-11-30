@@ -252,7 +252,7 @@ function yearRecord(s,y){const R=s.yrec=s.yrec||{};
   s.models.forEach(m=>{const t=m.totalSold||0;cur[m.id]=t;const d=Math.max(0,t-(prevT[m.id]||0));sum+=d;if(d>bv){bv=d;best=m;}});s.ytot=cur;
   const sold=had?sum:(s.peakLast||0);if(!had)bv=Math.min(bv,sold);
   let place=0,ahead='';try{const t=legacyTable(s);place=t.place;const a=t.rows[t.place-2];ahead=a?a.n:'';}catch(e){}
-  const flv=FLAVOR.filter(f=>f[0]===y&&f[3]&&IMG[f[3]]).slice(-2).map(f=>f[2]);
+  const flv=FLAVOR.filter(f=>f[0]===y&&flvFor(s,f)&&f[3]&&IMG[f[3]]).slice(-2).map(f=>f[2]);
   // 0.30: чемпионы года — марка (зачёт прессы, чемпионат мира, AAA) и гонщик года
   const champ=[];Object.keys(s.season||{}).forEach(k=>{const ch=s.season[k];if(!ch||!ch.done||!ch.win)return;const id=Object.keys(CHAMPS).find(q=>k===champKey(q,y));if(!id)return;champ.push({name:CHAMPS[id].name(y),win:ch.win,you:ch.win===s.company?1:0});});
   const D=s.dch&&s.dch[y],dch=D&&D.done&&D.win?{n:D.win,mq:D.wmq||'',id:D.wid||'',mine:D.mine?1:0,w:((dchTable(s,y)[0])||{}).w||0}:null;
@@ -277,7 +277,7 @@ function reelYear(y,s){const r=(s.yrec||{})[y];if(!r)return null;const md=r.top!
   if(r.place)sh.push({c:`Наследие: ${r.place}-е место`,s:r.place===1?'«{co}» — первая среди великих марок':r.ahead?`впереди — ${r.ahead}`:'',say:VGEN.y6});
   sh.push({c:String(y+1),s:'Новый год — новые машины, гонки и рекорды',say:VGEN.y7});
   sh.forEach(x=>{if(x.say==='')delete x.say;});
-  return {t:`Итоги ${y} года`,y,mus:y<1912?'march':y<1920?'fox':'charl',sh};}
+  return {t:`Итоги ${y} года`,y,mus:y<1912?'march':y<1920?'fox':y<1935?'charl':y<1955?'swing':'rock',sh};}
 // Гонки: у семьи гонок — свой ролик (кинохроника её истории)
 const RACE_REEL={pbp:'pbp',chicago:'chicago',pmp:'pmp',brighton:'brighton',tdf:'tdf',thousand:'thousand',turbie:'turbie',gb1900:'gb',gb1903:'gb',gb1904:'gb',gb1905:'gb',pb1901:'pb1901',pv1902:'pv1902',pm1903:'pm1903',
   ardennes:'ardennes',ormond:'ormond',vanderbilt:'vanderbilt',targa:'targa',x24910:'targa',gpacf:'gpacf',peking:'peking',nyparis:'nyparis',x87575:'russia',x80901:'russia',x17567:'russia',x2844:'russia',

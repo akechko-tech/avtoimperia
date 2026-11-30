@@ -5,7 +5,7 @@
 const AIR3D_CACHE=new Map(),AIR3G_CACHE=new Map();
 function air3dKey(md,y,c){return [md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.paint,Math.floor(y),c||''].join('|');}
 function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.p,Math.floor(y*4)].join('|');let G=AIR3G_CACHE.get(key);if(G)return G;
-  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk'].includes(f)?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
+  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk','fa','ff','fh','fj','fsw','fjl','fhe'].includes(f)?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
   const wS=A.S/nW,b=Math.max(5,Math.sqrt(wS*P.f.ar)*(nW===2?1.03:1)),ch=wS/b;
   const L=f==='fp'||f==='fc'?Math.max(7,b*0.82):f==='fw'?clamp(b*0.62+3,8,22):nW>=2?clamp(b*0.68+0.8,5,24):clamp(b*0.74+1.6,5.2,24);
   const fwd=big?clamp(Math.sqrt(A.W)/30,1.3,2.6):clamp(0.62+A.W/3500,0.7,1.15),fh=big?fwd*1.25:fwd*1.18,gap=clamp(ch*1.05,1.2,2.6),e=P.e,hp=e.hp;
@@ -23,16 +23,20 @@ function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md
     for(let i=0;i<Math.max(1,A.n);i++){const ex=A.n>1?(i?-1:1)*clamp(b*0.12,1.6,3):0;G.props.push({x:ex,y:(uy+ly)/2+0.1,z:0.85,r:clamp(1.2+hp/400,1.2,2),dir:i?-1:1});}
     G.eye=[0.35,0.5,G.hl*0.42-0.6];gearY=1.05;wheelZ=0;skidY=1.05;skidZ=-1;}
   else{const zn=L*0.33,zt=-L*0.67,zf=zn+(e.cool==='r'?0.5:e.cool==='a'?0.3:0.56),zc=zn-(big?2.6:1.7),zl=(big?0.4:0.25)+ch*0.35;Object.assign(G,{lay:'pull',zn,zt,zf,zc,zl});G.zNose=zf+0.2;
-    const pr=clamp(1.05+Math.sqrt(hp)/18,1.1,f==='fr'?1.4:1.9),wingEng=(f==='fx'||f==='fk')&&A.n>1,nose=!wingEng||A.n%2===1;G.noseEng=nose;
+    const pr=clamp(1.05+Math.sqrt(hp)/18,1.1,f==='fr'?1.4:1.9),wingEng=['fx','fk','fa','fh','fj','fjl'].includes(f)&&A.n>1,nose=!wingEng||A.n%2===1;G.noseEng=nose;
     if(nose)G.props.push({x:0,y:0,z:zf+0.12,r:pr,dir:1});
-    if(wingEng){const per=Math.floor(A.n/2),hi=f==='fk'&&P.m.id!=='m4';for(const sd of [1,-1])for(let j=0;j<per;j++){const ex=sd*clamp(b*(f==='fk'?0.13:0.12+j*0.1),1.8,6),ey=f==='fk'?(hi?fh*0.55-0.75:-fh*0.38+0.1):fh*0.5+gap*0.37+0.1;
+    if(wingEng){const per=Math.floor(A.n/2),hi=f==='fk'&&P.m.id!=='m4';for(const sd of [1,-1])for(let j=0;j<per;j++){const ex=sd*clamp(b*(f==='fk'?0.13:0.12+j*0.1),1.8,6),ey=f==='fk'?(hi?fh*0.55-0.75:-fh*0.38+0.1):AIR_MONO60[f]?-fh*0.3+0.02:fh*0.5+gap*0.37+0.1;
       G.props.push({x:ex,y:ey,z:zl+(f==='fk'?0.95:0.25),r:clamp(1+hp/350,1,1.8),dir:sd,eng:[ex,ey,zl+(f==='fk'?0.3:-0.4)]});}}
     G.eye=P.k.closed?[0,fh*0.42,zc+0.6]:f==='fr'?[0,fh*0.62,zc-0.2]:[0,fh*0.62+0.12,zc];
     if(!G.sea){const r=clamp(0.3+A.W/9000,0.32,0.75),gy=-fh*0.5-(big?1.4:0.95);G.wheelR=r;G.gy=gy;G.gz=zn-(big?2.4:1.35);gearY=-(gy-r);wheelZ=G.gz;skidZ=zt+0.8;skidY=Math.max(0.25,gearY-Math.tan(gpD)*(wheelZ-skidZ));}
     else{const yy=-fh*0.5-1.25;G.floatY=yy;gearY=-(yy-0.24);wheelZ=zn-1.8;skidY=gearY;skidZ=-L*0.5;}}
+  // 0.60, этап 10: у реактивного винта нет (мотор в гондоле или в фюзеляже); на носовом колесе самолёт стоит ровно
+  G.pods=P.e.jet?G.props.filter(p=>p.eng).map(p=>p.eng):[];if(P.e.jet||f==='fhe')G.props=[];if(P.g.id==='g6'){skidY=gearY;}
   const gp=clamp(Math.atan2(gearY-skidY,Math.max(0.5,wheelZ-skidZ)),0,0.3);
   G.gear={gearY,wheelZ,skidY,skidZ,gp,span:b,len:L,zNose:G.zNose,propA:G.props.reduce((a,p)=>a+Math.PI*p.r*p.r,0)};
   if(AIR3G_CACHE.size>200)AIR3G_CACHE.clear();AIR3G_CACHE.set(key,G);return G;}
+// 0.60, этап 12: новые схемы 1933–1952 годов — свободнонесущий моноплан; sw — стреловидность крыла, dih — поперечное V
+const AIR_MONO60={fa:{dih:0.04},ff:{dih:0.035},fh:{dih:0.03},fj:{dih:0.03},fsw:{sw:0.55,dih:0.02},fjl:{sw:0.5,dih:0.045},fhe:{dih:0}};
 function air3dGear(md,y){return air3dGeo(md,y).gear;}
 // матрица винта: поворот вокруг оси винта в его точке (в осях аэроплана M)
 function air3dPropMat(o,M,pp,ang){const c=Math.cos(ang),s=Math.sin(ang),L=m4();L[0]=c;L[1]=s;L[4]=-s;L[5]=c;L[12]=pp.x;L[13]=pp.y;L[14]=pp.z;return m4mul(o,M,L);}
@@ -52,13 +56,14 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
   // крыло: профиль с изгибом и толщиной, нервюры полосками; x0..x1 — по размаху от оси, z — передняя кромка, yy — высота, dih — поперечное V
   // 0.39: рули и колёса — отдельными деталями, чтобы двигались (элероны, руль высоты, руль направления — за ручкой; колёса крутятся на разбеге)
   const WL=[],RUD={},WH=[];let inTail=false;
-  const wing=(x0,x1,z,yy,cc,th,dih,mark)=>{const S=8,tt=th||Math.max(0.06,cc*0.07),dh=dih||0;WL.push({x0,x1,z,yy,cc,tt,dh,tail:inTail,col:c0,colD});
-    const prof=k=>[[z,0],[z-cc*0.12,tt*0.85],[z-cc*0.35,tt],[z-cc*0.7,tt*0.55],[z-cc,0.01]][k];
+  // 0.60, этап 12: sw — стреловидность (на сколько метров передняя кромка уходит назад на метр размаха)
+  const wing=(x0,x1,z,yy,cc,th,dih,mark,sw)=>{const S=8,tt=th||Math.max(0.06,cc*0.07),dh=dih||0,swp=sw||0;WL.push({x0,x1,z,yy,cc,tt,dh,tail:inTail,col:c0,colD,sw:swp});
+    const profX=(k,X)=>{const zz=z-Math.abs(X)*swp;return [[zz,0],[zz-cc*0.12,tt*0.85],[zz-cc*0.35,tt],[zz-cc*0.7,tt*0.55],[zz-cc,0.01]][k];},prof=k=>profX(k,0);
     for(const sd of [-1,1]){for(let i=0;i<S;i++){const u0=i/S,u1=(i+1)/S,X0=sd*(x0+(x1-x0)*u0),X1=sd*(x0+(x1-x0)*u1),Y0=yy+Math.abs(X0)*dh,Y1=yy+Math.abs(X1)*dh,t1=i===S-1?0.82:1;
-      for(let k=0;k<4;k++){const a=prof(k),q=prof(k+1);mb.poly([[X0,Y0+a[1],a[0]],[X1,Y1+a[1]*t1,a[0]],[X1,Y1+q[1]*t1,q[0]],[X0,Y0+q[1],q[0]]],[0,1,0.18*(2-k)],k%2?colU:c0,skinM);}
-      mb.poly([[X0,Y0,z],[X0,Y0,z-cc],[X1,Y1,z-cc],[X1,Y1,z]],[0,-1,0],colD,skinM);
+      for(let k=0;k<4;k++){const a=profX(k,X0),q=profX(k+1,X0),a1=profX(k,X1),q1=profX(k+1,X1);mb.poly([[X0,Y0+a[1],a[0]],[X1,Y1+a1[1]*t1,a1[0]],[X1,Y1+q1[1]*t1,q1[0]],[X0,Y0+q[1],q[0]]],[0,1,0.18*(2-k)],k%2?colU:c0,skinM);}
+      {const z0=z-Math.abs(X0)*swp,z1=z-Math.abs(X1)*swp;mb.poly([[X0,Y0,z0],[X0,Y0,z0-cc],[X1,Y1,z1-cc],[X1,Y1,z1]],[0,-1,0],colD,skinM);}
       if(!metalSkin)for(let r=1;r<4;r++){const xr=sd*(x0+(x1-x0)*(i+r/4)/S);mb.strip([xr,Y0+tt*0.92,z-cc*0.04],[xr,Y0+tt*0.6,z-cc*0.86],0.03,[0,1,0],colU,MID.cloth,0.006);}
-      if(i===S-1)mb.poly([0,1,2,3,4].map(k=>{const q=prof(k);return [X1,Y1+q[1]*t1,q[0]];}),[sd,0,0],colD,skinM);}}
+      if(i===S-1)mb.poly([0,1,2,3,4].map(k=>{const q=profX(k,X1);return [X1,Y1+q[1]*t1,q[0]];}),[sd,0,0],colD,skinM);}}
     if(mark&&marked){const xm=x1*0.74,zm=z-cc*0.47,rr=Math.min(cc*0.38,0.8);for(const sd of [-1,1]){const yb=yy+Math.abs(xm)*dh;disk(sd*xm,yb+tt*0.75,zm,rr,[0,1,0]);disk(sd*xm,yb-0.004,zm,rr,[0,-1,0]);}}};
   const strut=(a,q,w)=>mb.rod(a,q,w||0.07,hex2rgb(wood),MID.wood),wire=(a,q)=>mb.rod(a,q,0.014,hex2rgb('#8f9296'),MID.metal);
   // 0.51 (тема 10): лётчик — человек, а не шар на цилиндре: тот же экипаж, что в машине (46c-crew.js), одет по году и стране —
@@ -120,13 +125,21 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
       if(open&&i>=3){for(let k=0;k<K;k++)mb.rod(A1[k],B1[k],0.045,hex2rgb(wood),MID.wood);mb.rod(A1[0],B1[1],0.015,hex2rgb('#8f9296'),MID.metal);mb.rod(A1[3],B1[2],0.015,hex2rgb('#8f9296'),MID.metal);continue;}
       for(let k=0;k<K;k++){const k2=(k+1)%K,nn=v3n([(A1[k][0]+A1[k2][0])/2,(A1[k][1]+A1[k2][1])/2-(prof[i][3]+prof[i][2]/2),0.01]);mb.poly([A1[k],A1[k2],B1[k2],B1[k]],nn,k===0&&K===4?colU:skinC,skinM);}}
     if(metalSkin&&P.m.id==='m4')for(let i=0;i<14;i++){const z=zn-0.6-i*(zn-zt)/16;for(const sd of [1,-1])mb.strip([sd*fwd*0.505,-fh*0.45,z],[sd*fwd*0.505,fh*0.45,z],0.03,[sd,0,0],cMul(c0,0.82),MID.metal);}
-    if(G.noseEng)engine(0,0,zn,false);else pBlob(mb,0,0,zn+0.2,fwd*0.46,fh*0.46,0.9,col,R5,lod,skinM);
+    if(G.noseEng&&P.e.jet&&!G.pods.length){pCyl(mb,[0,0,zn-0.4],[0,0,zn+0.25],fwd*0.47,fwd*0.36,col,16,skinM,false);pCyl(mb,[0,0,zn+0.2],[0,0,zn+0.26],fwd*0.36,fwd*0.3,'#1c1d20',16,MID.metal);}
+    else if(G.noseEng&&f!=='fhe')engine(0,0,zn,false);else pBlob(mb,0,0,zn+0.2,fwd*0.46,fh*0.46,0.9,col,R5,lod,skinM);
     if(P.k.closed){const nw=P.k.seats>6?7:4;for(let i=0;i<nw;i++)for(const sd of [1,-1])mb.poly([[sd*fwd*0.51,0.05,zc-1.2-i*0.95],[sd*fwd*0.51,0.05,zc-0.6-i*0.95],[sd*fwd*0.51,0.45,zc-0.6-i*0.95],[sd*fwd*0.51,0.45,zc-1.2-i*0.95]],[sd,0,0],hex2rgb('#9fb8c6'),MID.glass);
       mb.poly([[-fwd*0.4,fh*0.5+0.02,zc+0.9],[fwd*0.4,fh*0.5+0.02,zc+0.9],[fwd*0.42,fh*0.32,zc+1.4],[-fwd*0.42,fh*0.32,zc+1.4]],[0,0.6,0.8],hex2rgb('#9fb8c6'),MID.glass);}
     else if(fr)pBlob(mb,0,fh*0.5,zc-0.2,0.24,0.22,0.55,'#9fb8c6',R5,lod,MID.glass);
     else{pilot(0,fh*0.42,zc);if(P.k.seats>1||P.a.obs)pilot(0,fh*0.42,zc-(big?2.4:1.15));pCyl(mb,[0,fh*0.5,zc+0.45],[0,fh*0.62,zc+0.55],0.22,0.2,'#c9d6dc',8,MID.glass,false);}
     tail(zt+(big?2.2:1.4),fh*0.2,big?1.35:1);
-    if(f==='fm'||fr){const wy=fr?-fh*0.35:fh*0.18;wing(fwd*0.48,b/2,zl,wy,ch,fr?0.05:0.08,0.015,1);
+    if(AIR_MONO60[f]){const M6=AIR_MONO60[f],wy=-fh*0.3,cR=f==='fjl'?ch*1.25:ch;   // 0.60, этап 12: свободнонесущее крыло внизу, без стоек и расчалок
+      if(f!=='fhe')wing(fwd*0.45,b/2,zl+(M6.sw?cR*0.25:0),wy,cR,clamp(cR*0.12,0.12,0.55),M6.dih,1,M6.sw);
+      if(P.e.jet){if(G.pods.length)G.pods.forEach(q=>{const zp=q[2]+0.9-Math.abs(q[0])*(M6.sw||0);pCyl(mb,[q[0],q[1]-0.35,zp+1.1],[q[0],q[1]-0.35,zp-1.3],0.42,0.34,col,14,skinM,false);pCyl(mb,[q[0],q[1]-0.35,zp+1.12],[q[0],q[1]-0.35,zp+1.0],0.36,0.36,'#1c1d20',14,MID.metal);pCyl(mb,[q[0],q[1]-0.35,zp-1.3],[q[0],q[1]-0.35,zp-1.45],0.26,0.22,'#2a2b2e',12,MID.metal);});
+        else pCyl(mb,[0,0,zt*0.8],[0,0,zt-0.15],fwd*0.24,fwd*0.2,'#2a2b2e',12,MID.metal);}
+      else G.props.forEach(p=>{if(p.eng)engine(p.eng[0],p.eng[1],p.eng[2],false);});
+      if(f==='fhe'){const my=fh*0.5+0.55,R=b*0.5;pCyl(mb,[0,fh*0.5,zc],[0,my,zc],0.12,0.1,'#5a5c60',8,MID.metal);for(let k=0;k<3;k++){const a=k/3*6.2832,ca=Math.cos(a),sa=Math.sin(a),w=0.14;mb.poly([[ca*0.2-sa*w,my,zc+sa*0.2+ca*w],[ca*R-sa*w,my-0.08,zc+sa*R+ca*w],[ca*R+sa*w,my-0.08,zc+sa*R-ca*w],[ca*0.2+sa*w,my,zc+sa*0.2-ca*w]],[0,1,0],hex2rgb('#2a2b2e'),MID.metal);}
+        pCyl(mb,[0.15,fh*0.2,zt+0.3],[0.25,fh*0.2,zt+0.3],0.08,0.08,'#5a5c60',6,MID.metal);for(const a of [0,1.5708]){const ca=Math.cos(a),sa=Math.sin(a);mb.poly([[0.27,fh*0.2+ca*0.75,zt+0.3+sa*0.75],[0.27,fh*0.2+ca*0.75+sa*0.08,zt+0.3+sa*0.75-ca*0.08],[0.27,fh*0.2-ca*0.75+sa*0.08,zt+0.3-sa*0.75-ca*0.08],[0.27,fh*0.2-ca*0.75,zt+0.3-sa*0.75]],[1,0,0],hex2rgb('#2a2b2e'),MID.metal);}}}
+    else if(f==='fm'||fr){const wy=fr?-fh*0.35:fh*0.18;wing(fwd*0.48,b/2,zl,wy,ch,fr?0.05:0.08,0.015,1);
       if(!fr){const ky=fh*0.5+1.0;strut([0.2,fh*0.5,zl-ch*0.3],[0,ky,zl-ch*0.3]);strut([-0.2,fh*0.5,zl-ch*0.3],[0,ky,zl-ch*0.3]);
         for(const sd of [-1,1])for(const xs of [b*0.22,b*0.4]){wire([0,ky,zl-ch*0.3],[sd*xs,wy+0.06,zl-ch*0.3]);wire([0,-fh*0.5-0.6,zl-ch*0.3],[sd*xs,wy,zl-ch*0.3]);}}}
     else if(f==='fk'){const hi=P.m.id!=='m4',wy=hi?fh*0.55:-fh*0.38;wing(0.15,b/2,zl+0.2,wy,ch,clamp(ch*0.13,0.18,0.55),hi?0.004:0.03,1);if(hi)for(const sd of [-1,1])strut([sd*fwd*0.5,-fh*0.4,zl-ch*0.35],[sd*b*0.18,wy,zl-ch*0.35]);
@@ -146,7 +159,11 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
     if(P.a.bomb>0){const nb=Math.min(8,Math.ceil(P.a.bomb/60));for(let i=0;i<nb;i++){const sd=i%2?1:-1,z=zl-0.3-Math.floor(i/2)*0.55;pBlob(mb,sd*0.25,-fh*0.5-0.18,z,0.1,0.1,0.32,'#3d4034',R5,0,MID.paint);}}
     if(marked){disk(fwd*0.5+0.006,0,zt*0.4,Math.min(fh*0.32,0.55),[1,0,0]);disk(-fwd*0.5-0.006,0,zt*0.4,Math.min(fh*0.32,0.55),[-1,0,0]);}
     // шасси или поплавки; хвостовой костыль
-    if(!G.sea){const r=G.wheelR,gy=G.gy,gz=G.gz,gx=big?clamp(b*0.1,1.4,2.6):clamp(fwd*0.75,0.7,1.1);
+    if(!G.sea&&P.g.id==='g6'){// 0.60, этап 12: трёхколёсное шасси с носовым колесом — главные колёса под крылом, носовое впереди, костыля нет
+      const r=Math.min(G.wheelR,big?0.6:0.42),gy=G.gy-(G.wheelR-r),gz=G.gz,zm=zl-ch*0.7,gx=clamp(b*0.09,1.2,4.5);   // колесо меньше — центр ниже, низ на той же земле
+      for(const sd of [-1,1]){wheel(sd*gx,gy,zm,r);strut([sd*gx,gy,zm],[sd*gx*0.9,-fh*0.3,zm+0.2],0.09);}
+      wheel(0,gy-r*0.3,gz+0.2,r*0.7);strut([0,gy-r*0.3,gz+0.2],[0,-fh*0.45,gz+0.1],0.08);}
+    else if(!G.sea){const r=G.wheelR,gy=G.gy,gz=G.gz,gx=big?clamp(b*0.1,1.4,2.6):clamp(fwd*0.75,0.7,1.1);
       for(const sd of [-1,1]){wheel(sd*gx,gy,gz,r);strut([sd*gx,gy,gz],[sd*fwd*0.4,-fh*0.48,gz+0.6]);strut([sd*gx,gy,gz],[sd*fwd*0.4,-fh*0.48,gz-0.7]);}
       mb.rod([-gx,gy,gz],[gx,gy,gz],0.05,hex2rgb('#5a5c60'),MID.metal);const sk=G.gear;mb.rod([0,-0.06,sk.skidZ+0.45],[0,-sk.skidY,sk.skidZ],0.05,hex2rgb(wood),MID.wood);mb.rod([0,-0.06,sk.skidZ-0.05],[0,-sk.skidY+0.05,sk.skidZ+0.02],0.035,hex2rgb('#5a5c60'),MID.metal);}
     else floats(zn-1.8,G.floatY,big?1.6:1.15);}
@@ -163,7 +180,7 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
   const plate=(bm,xa,xb,c,col,cd)=>{const th=0.04;bm.poly([[xa,th/2,0],[xb,th/2,0],[xb,th/2,-c],[xa,th/2,-c]],[0,1,0],col,skinM);bm.poly([[xa,-th/2,0],[xa,-th/2,-c],[xb,-th/2,-c],[xb,-th/2,0]],[0,-1,0],cd,skinM);
     bm.poly([[xa,th/2,-c],[xb,th/2,-c],[xb,-th/2,-c],[xa,-th/2,-c]],[0,0,-1],cd,skinM);};
   const surf={};{const mains=WL.filter(w=>!w.tail).sort((a,b)=>b.x1-a.x1),mw=mains[0],ew=WL.filter(w=>w.tail).sort((a,b)=>b.x1-a.x1)[0];
-    if(mw&&mw.x1>1.5){const xa=mw.x0+(mw.x1-mw.x0)*0.62,xb=mw.x1*0.97,xm=(xa+xb)/2;const am=new MB();plate(am,xa,xb,mw.cc*0.26,mw.col,mw.colD);surf.ail=g3Mesh(am);surf.ailH=[xm,mw.yy+xm*mw.dh+mw.tt*0.25,mw.z-mw.cc];surf.ailX=[xa,xb];}
+    if(mw&&mw.x1>1.5){const xa=mw.x0+(mw.x1-mw.x0)*0.62,xb=mw.x1*0.97,xm=(xa+xb)/2;const am=new MB();plate(am,xa,xb,mw.cc*0.26,mw.col,mw.colD);surf.ail=g3Mesh(am);surf.ailH=[xm,mw.yy+xm*mw.dh+mw.tt*0.25,mw.z-mw.cc-xm*(mw.sw||0)];surf.ailX=[xa,xb];}
     if(ew){const em=new MB();plate(em,-ew.x1*0.96,ew.x1*0.96,ew.cc*0.38,ew.col,ew.colD);surf.elev=g3Mesh(em);surf.elevH=[0,ew.yy+ew.tt*0.3,ew.z-ew.cc];}
     if(RUD.z!==undefined){const rm=new MB(),h0=RUD.y0,h1=RUD.y1,c=RUD.c;rm.poly([[0.02,h0,0],[0.02,h1,0],[0.02,h1,-c],[0.02,h0,-c]],[1,0,0],RUD.col,skinM);rm.poly([[-0.02,h0,0],[-0.02,h0,-c],[-0.02,h1,-c],[-0.02,h1,0]],[-1,0,0],RUD.col,skinM);rm.poly([[0.02,h0,-c],[0.02,h1,-c],[-0.02,h1,-c],[-0.02,h0,-c]],[0,0,-1],RUD.col,skinM);surf.rud=g3Mesh(rm);surf.rudH=[0,0,RUD.z];}
     if(WH.length){const r0=WH[0].r,wm=new MB();pCyl(wm,[-0.08,0,0],[0.08,0,0],r0,r0,tyre,16,MID.tyre);pCyl(wm,[-0.09,0,0],[0.09,0,0],r0*0.32,r0*0.32,'#6a6c70',10,MID.metal);for(let k=0;k<6;k++){const a=k/6*6.2832;wm.rod([0,Math.cos(a)*r0*0.3,Math.sin(a)*r0*0.3],[0,Math.cos(a)*r0*0.95,Math.sin(a)*r0*0.95],0.012,hex2rgb('#9a9c9e'),MID.metal);}

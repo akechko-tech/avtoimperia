@@ -41,6 +41,8 @@ function allTitles(){const t=new Set();Object.values(DRIVER_WIKI).forEach(x=>t.a
   HIST.forEach(h=>h.img&&t.add(h.img));RACES.forEach(r=>r.img&&t.add(r.img));Object.values(RIVAL_CAR).flat().forEach(x=>t.add(x[1]));(typeof HIST_PHOTOS!=='undefined'?HIST_PHOTOS:[]).forEach(x=>t.add(x));(typeof SHOWS!=='undefined'?SHOWS:[]).forEach(x=>x.img&&t.add(x.img));FLAVOR.forEach(f=>f[3]&&t.add(f[3]));t.add('Mercedes-Benz');if(typeof headTitles==='function')headTitles().forEach(x=>t.add(x));if(typeof WORLD!=='undefined')WORLD.forEach(w=>w.img&&t.add(w.img));if(typeof LEGEND_TITLES!=='undefined')LEGEND_TITLES().forEach(x=>t.add(x));
   // 0.35: кадры фильмов о героях (25*-saga*.js) — все, а не только совпавшие с другими списками
   if(typeof SAGA!=='undefined')Object.values(SAGA).forEach(L=>L.forEach(ch=>[ch.sc||[]].concat((ch.v||[]).map(v=>v.sc||[])).forEach(S=>S.forEach(x=>{if(!x.img)return;if(typeof x.img==='object')Object.values(x.img).forEach(v=>t.add(v));else t.add(x.img);}))));
+  // 0.60, этап 11: снимки кинохроники 1930–1960 годов (ролики после 1929 года) — статьи Википедии, а не «x:» из своей фотоколлекции
+  if(typeof REELS!=='undefined')Object.values(REELS).forEach(R=>{if(!(R.y>=1930))return;(R.sh||[]).forEach(x=>{if(x.i&&!/^x:/.test(x.i))t.add(x.i);});});
   // 0.37: авиация — аэропланы соперников и их фирмы, лётчики, состязания
   if(typeof AIR_IMG!=='undefined'){Object.values(AIR_IMG).forEach(x=>t.add(x));Object.values(ACOMPS).flat().forEach(c=>{if(c.wiki)t.add(c.wiki);(c.models||[]).forEach(m=>m[2]&&t.add(m[2]));});AIR_PILOTS.forEach(p=>p.wiki&&t.add(p.wiki));AIR_EV.forEach(e=>e.h&&e.h[1]&&t.add(AIR_IMG[e.h[1]]||e.h[1]));}
   // 0.41: кто вручал призы — портреты учредителей кубков (02b-awards.js)

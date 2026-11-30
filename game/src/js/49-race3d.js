@@ -91,7 +91,7 @@ function surfAt(c){const T=R3.T,n=T.n,i=c.idx,j=T.closed?(i+(c.segT>=0?1:n-1))%n
   return y;}
 // Радиус тени-подушки по типу предмета
 const R3SIZE={plane:4.5,oak:4.5,elm:4,poplar:1.6,cypress:1.2,olive:2.8,pine:3.2,fir:2.2,birch:2,palm:2,house_fr:6,farm_fr:6,house_it:6,fachwerk:6,cottage:5,pub:5,farm_us:6.5,barn:7,izba:5,villa:7,cafe:6,church:8,stand:8,pits:7,
-  church_ru:9,church_uk:8,church_us:8,church_at:8,campanile:3.5,minaret:6,house_ly:6,cottage_ie:5,mill_ru:3,stog:2.2,cactus:1.2,well:1.2};
+  church_ru:9,church_uk:8,church_us:8,church_at:8,campanile:3.5,minaret:6,house_ly:6,cottage_ie:5,mill_ru:3,house_se:5,house_jp:5.5,torii:3.6,stog:2.2,cactus:1.2,well:1.2};
 /* ---------- покрытие дороги по участку: в городах до 1920-х — брусчатка ---------- */
 function r3dTexKey(i){const T=R3.T,t=T.terrAt(i);return R3.town[i]&&T.rc.y<1922&&(t==='dirt'||t==='macadam'||t==='mount'||t==='mud')?'pave':t;}
 /* ---------- заготовки: деревья, камни, мелочи у дороги ---------- */
@@ -271,7 +271,7 @@ function pStand(){return proto('stand',(mb)=>{const {M,R2,people}=standModel(1);
 /* ---------- люди: атлас фигур эпохи (два кадра — машут) ---------- */
 // Атлас зрителей из объёмных моделей (0.18): каждый снимается в 3D с мягким светом (два кадра — стоит и машет)
 // 0.51 (тема 10): атлас — свой для страны гонки (одежда по стране), зрителей 44 вместо 30; неподвижным хватает одной клетки
-function r3dPeopleAtlas3D(y,cc){texBind(R3.sky);const gl=G3.gl,W=2048,H=1024,ppm=96,rnd=mulberry32(hashStr('crowd3|'+y+'|'+(cc||''))),era=[1900,1910,1925][y<1906?0:y<1919?1:2],out={crowd:[],marsh:[],gend:[],photo:[]};
+function r3dPeopleAtlas3D(y,cc){texBind(R3.sky);const gl=G3.gl,W=2048,H=1024,ppm=96,rnd=mulberry32(hashStr('crowd3|'+y+'|'+(cc||''))),era=y<1906?1900:y<1919?1910:y<1930?1925:y<1940?1935:y<1947?1943:y<1955?1951:1958/* 0.60, этап 12: мода тридцатых — пятидесятых */,out={crowd:[],marsh:[],gend:[],photo:[]};
   const lv=Math.floor(Math.log2(W))+1,tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,lv,gl.RGBA8,W,H);
   const fbT=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbT);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
   const ms=Math.max(0,Math.min(4,gl.getParameter(gl.MAX_SAMPLES)||0)),cb=gl.createRenderbuffer(),db=gl.createRenderbuffer();
@@ -534,9 +534,9 @@ function r3dSetup(){
   R3.town=T.town||new Uint8Array(T.n);R3.bank=r3dBank(T);R3.tile=T.closed?T.len/Math.max(1,Math.round(T.len/8)):8;
   R3.F=r3dField(T);R3.W=R.wx||r3dWeather(T);R3.sky=tx.sky[R3.W.mood]||tx.sky.clear||Object.values(tx.sky)[0]||null;
   // фактуры, не зависящие от трассы, живут, пока жив 3D-контекст: следующая гонка стартует быстрее
-  const C=G3.cache,era=R.rc.y<1906?0:R.rc.y<1919?1:2;
+  const C=G3.cache,ry=R.rc.y,era=ry<1906?0:ry<1919?1:ry<1930?2:ry<1940?3:ry<1947?4:ry<1955?5:6,ERA_Y=[1900,1910,1925,1935,1943,1951,1958];   // 0.60, этап 12: зрители одеты по моде своего десятилетия
   {const cc=(T.cfg&&T.cfg.host)||R.rc.c||'',ak=era+'|'+cc;
-    if(!C['atlas'+ak]){try{C['atlas'+ak]=r3dPeopleAtlas3D([1900,1910,1925][era],cc);}catch(e){console.warn('atlas3d',e);const a=r3dPeopleAtlas([1900,1910,1925][era]);C['atlas'+ak]={a,t:g3Tex(a.cv,{pre:true,cs:true,ct:true})};}}
+    if(!C['atlas'+ak]){try{C['atlas'+ak]=r3dPeopleAtlas3D(ERA_Y[era],cc);}catch(e){console.warn('atlas3d',e);const a=r3dPeopleAtlas(ERA_Y[Math.min(era,2)]);C['atlas'+ak]={a,t:g3Tex(a.cv,{pre:true,cs:true,ct:true})};}}
     R3.atlas=C['atlas'+ak].a;R3.atlasEra=ak;R3.texPeople=C['atlas'+ak].t;r3dAtlasKeep(C,ak);}
   const M=r3dMaps(T,R3.F,R3.W);R3.texCM=g3TexBytes(M.SZ,M.A);R3.texSM=g3TexBytes(M.SZ,M.B);R3.cmU=M.u;R3.lays=r3dLayers(T,R3.F);
   // карта земли для физики (поле, лес, песок) — уменьшенная копия

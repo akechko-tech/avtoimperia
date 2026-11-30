@@ -11,7 +11,7 @@ const html=empireStrip(G);ok(new RegExp('data-act="raceTo" data-k="'+rc.key+'"')
 RS=null;G.pending=[];ACT.raceTo({k:rc.key});ok(RS&&RS.key===rc.key,'нажали — открылась запись на эту гонку');
 // КБ сворачивается, оснащение — одной строкой
 G.y=1913;G.rd.lvl=5;G.ui=G.ui||{};G.ui.f={};
-let h=rdCardHTML(G);ok(/data-k="rdcard"/.test(h)&&/Оснащение бюро/.test(h)&&!/data-act="kitBuy"/.test(h),'КБ: оснащение свёрнуто в строку');
+setOpen('rdcard',true);let h=rdCardHTML(G);ok(/data-k="rdcard"/.test(h)&&/Оснащение бюро/.test(h)&&!/data-act="kitBuy"/.test(h),'КБ: оснащение свёрнуто в строку');
 setOpen('rdcard',false);h=rdCardHTML(G);ok(/folded/.test(h)&&!/data-act="rdUp"/.test(h),'КБ свёрнута: одна строка — '+(h.match(/card-sum">([^<]*)/)||[])[1]);
 setOpen('rdcard',true);setOpen('kitkb',true);h=rdCardHTML(G);ok(/data-act="kitBuy"/.test(h),'развернули оснащение — кнопки покупки');
 const tr=KIT_BY.track,c=kitCost(G,tr);ok(c>=100000,'испытательный трек стоит '+money(c)+' (было $9 000)');

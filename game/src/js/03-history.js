@@ -2,7 +2,15 @@
 // Все деньги — доллары США того времени. Опорные годы, между ними — интерполяция.
 // Источники и оценки: производство США (AMA), Великобритании (SMMT), Франции, Италии, Германии —
 // см. docs; ранние европейские годы и продажи по сегментам — оценки для игры.
-function tabAt(tbl,t,log){const ks=Object.keys(tbl).map(Number).sort((a,b)=>a-b);if(t<=ks[0])return tbl[ks[0]];if(t>=ks[ks.length-1])return tbl[ks[ks.length-1]];
+/* Приёмка 30 ноября, решение автора: годы таблицы сортируются один раз, а не при каждом чтении (это было 38 % времени подбора
+   «Самой прибыльной» и заметная доля каждого хода). Таблицу, которую меняют после первого чтения, надо отметить tabTouch(tbl) —
+   иначе новые годы не увидятся. В прогонах с TAB_CHECK=1 каждое чтение сверяется со свежими ключами, расхождения копятся в TAB_STALE. */
+let TAB_KS=new WeakMap();
+function tabTouch(tbl){if(tbl&&typeof tbl==='object')TAB_KS.delete(tbl);return tbl;}
+function tabKeys(tbl){if(tbl===null||typeof tbl!=='object')return Object.keys(tbl).map(Number).sort((a,b)=>a-b);let ks=TAB_KS.get(tbl);
+  if(ks&&typeof TAB_CHECK!=='undefined'&&TAB_CHECK){const f=Object.keys(tbl).map(Number).sort((a,b)=>a-b);if(f.length!==ks.length||f.some((x,i)=>x!==ks[i])){const L=(globalThis.TAB_STALE=globalThis.TAB_STALE||[]);if(L.length<40)L.push(String(new Error().stack).split(String.fromCharCode(10)).slice(2,6).join(' | ').slice(0,400));ks=null;}}
+  if(!ks){ks=Object.keys(tbl).map(Number).sort((a,b)=>a-b);TAB_KS.set(tbl,ks);}return ks;}
+function tabAt(tbl,t,log){const ks=tabKeys(tbl);if(t<=ks[0])return tbl[ks[0]];if(t>=ks[ks.length-1])return tbl[ks[ks.length-1]];
   let i=0;while(ks[i+1]<t)i++;const a=ks[i],b=ks[i+1],k=(t-a)/(b-a),va=tbl[a],vb=tbl[b];
   if(Array.isArray(va))return va.map((v,j)=>v+(vb[j]-v)*k);
   if(log&&va>0&&vb>0)return Math.exp(Math.log(va)+(Math.log(vb)-Math.log(va))*k);return va+(vb-va)*k;}

@@ -27,7 +27,7 @@ function trkSmooth(i,d,off){const T=R.trk,n=T.n,f=i+d/T.step,j0=Math.floor(f),u=
   return {j:idx(Math.round(f)),p:[cr(0),cr(1),cr(2)],t:[t[0]/tl,t[1]/tl],n:[t[1]/tl,-t[0]/tl]};}
 // Место для камеры у обочины: рядом нет дерева, столба или дома
 // Кроны и дома у дороги: камера не должна стоять в листве и смотреть сквозь ствол (повтор ночью упирался в дерево)
-const CAM_BLOCK={oak:5,plane:5.5,elm:4.5,poplar:2.2,cypress:1.6,olive:3.2,pine:3,fir:2.6,birch:2.6,palm:3,bush:1.6,house_fr:4,farm_fr:4.5,house_it:4,fachwerk:4,cottage:3.8,pub:3.8,farm_us:4.5,barn:5,izba:3.6,church:7,church_us:6,church_uk:6,church_at:6,church_ru:7,cottage_ie:3.8,house_ly:4};
+const CAM_BLOCK={oak:5,plane:5.5,elm:4.5,poplar:2.2,cypress:1.6,olive:3.2,pine:3,fir:2.6,birch:2.6,palm:3,bush:1.6,house_fr:4,farm_fr:4.5,house_it:4,fachwerk:4,cottage:3.8,pub:3.8,farm_us:4.5,barn:5,izba:3.6,church:7,church_us:6,church_uk:6,church_at:6,church_ru:7,cottage_ie:3.8,house_ly:4,house_se:3.6,house_jp:3.8,torii:1};
 function camFree(a,i,d){const T=R.trk,n=T.n,S=T.spr;if(!S)return true;const st=Math.max(1,Math.round(d/T.step)),j0=a.j,idx=j=>T.closed?((j%n)+n)%n:clamp(j,0,n-1);
   // куда смотрит камера: дорога от машины (i) до самой камеры — три точки на оси
   const tg=[0.25,0.55,0.85].map(u=>{const q=T.pts[idx(i+Math.round(st*u))];return [q[0],q[2]];});

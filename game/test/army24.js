@@ -9,7 +9,7 @@ function setup(c,y,m,cap){newGame('custom',c,'Т','normal');G.y=y;G.m=m;G.cash=1
 {setup('us',1918,0,60000);G.pending=[];step();const L=G.last;
   ok(L.milN>0&&L.milN<=milNeed(G)&&L.milX>0,'США, январь 1918, мощность '+fmtN(Math.round(capEff(G)))+' в месяц: машин армии — '+fmtN(L.milN)+' (нужно армии ≤ '+fmtN(milNeed(G))+'), военной продукции — '+fmtN(L.milX));
   ok(L.milN+L.milX>=Math.floor(capEff(G)*0.4)*0.9,'военный заказ по-прежнему — 40% мощности: '+fmtN(L.milN+L.milX)+' изделий, '+money(L.mil)+' в месяц');
-  setOpen('pl',true);ok(/военной продукции/.test(vPlant()),'в отчёте месяца — машины армии и военная продукция отдельно');
+  setOpen('fin',true);setOpen('pl',true);ok(/военной продукции/.test(vPlant()),'в отчёте месяца — машины армии и военная продукция отдельно');
   const h=vPlant?vPlant():'';const all=L.sold+L.milN+(L.ordN||0);
   ok(new RegExp(fmtN(all).replace(/\\s/g,'\\\\s')).test(h.replace(/&nbsp;/g,' '))&&/армии/.test(h),'«Продано» на заводе: '+fmtN(all)+' шт. — покупателям '+fmtN(L.sold)+', армии '+fmtN(L.milN));
   ok(totalSold(G)>=L.milN&&G.milTotal===L.milN,'машины для армии — в общем счёте проданных ('+fmtN(totalSold(G))+')');

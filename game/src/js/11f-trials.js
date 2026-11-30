@@ -28,11 +28,14 @@ const TRIALS=[
     hist:'Требования к субсидийному грузовику вышли в 1912 году; тогда же прошли первые испытания — свидетельства получил Leyland в классах три тонны и тридцать центнеров.'},
   {id:'ru-run',c:'ru',y0:1911,y1:1913,m:8,grp:'truck',sub:0,order:[10,40],buyAll:1,n:'Испытательный пробег военного ведомства',who:'Военное министерство России',
     hist:'В 1912 году 43 машины прошли Петербург — Псков — Минск — Смоленск — Москва — Петербург. Осенью испытывали грузовики: каждую машину, дошедшую до конца, казна покупала, лучшим маркам обещали заказы.'},
+  // 0.60, этап 7, часть 3: конкурс разведывательной машины армии США — будущий джип
+  {id:'us-jeep',c:'us',y0:1940,y1:1940,m:10,grp:'jeep',sub:0,order:[1500,1500],rv:['American Bantam','Willys-Overland','Ford'],n:'Конкурс разведывательной машины',who:'Интендантская служба армии США',
+    hist:'11 июля 1940 года армия разослала требования к машине на четверть тонны 135 фирмам. Ответили трое: Bantam сдал образец в Кэмп-Холаберд 23 сентября 1940 года, Willys и Ford — в ноябре. Каждой фирме заказали по 1500 машин, а в июле 1941 года первую большую партию — 16 000 — получил Willys.'},
   {id:'wpg',c:'us',y0:1908,y1:1913,m:6,grp:'farm',sub:0,order:[20,60],n:'Состязания тракторов в Виннипеге',who:'Виннипегская выставка',
     hist:'На выставке в Виннипеге тракторы пахали наперегонки перед судьями: считали гектары, топливо и поломки. Победителей знали фермеры всей прерии.'}];
 const TR_CERT_M=60,TR_SUB_M=48,TR_OPEN=4,TR_RETEST=6,TR_NEB_Y=1920,
   TR_PASS=0.85;   // приёмка на полигоне: не хуже 85 % образца года (образец каждый год улучшается; машина «как у всех пять лет назад» не пройдёт)
-const TR_GRP={truck:{kinds:['truck','semi'],n:'грузовик',use:'haul'},farm:{kinds:['tractor','crawler'],n:'трактор',use:'plough'}};
+const TR_GRP={truck:{kinds:['truck','semi'],n:'грузовик',use:'haul'},farm:{kinds:['tractor','crawler'],n:'трактор',use:'plough'},jeep:{kinds:['jeep'],n:'вездеход',use:'jeep'}};
 function trKind(md){try{return bodyKind(byId(BODIES,md.b));}catch(_){return '';}}
 function trMil(md){const k=trKind(md);for(const u of TUSE){const U=TRUCK_USE[u];if(U.grp==='mil'&&U.kinds.includes(k))return u;}return null;}
 function trCertS(md,c,k,s){const C=md&&md.cert&&md.cert[c+':'+k];return C&&C.until>mi(s)?C:null;}
@@ -40,7 +43,7 @@ function trSet(md,c,k,o,s){md.cert=md.cert||{};md.cert[c+':'+k]=Object.assign({u
 // мерка машины на испытаниях против эталона своего вида: надёжность, груз, ход, расход, простота
 function trScore(md,grp,c,s){const y=s.y;let ch,rf;try{ch=charOf(md,y);rf=charOf(rivalRef(md,y).md,y);}catch(_){return 0;}
   if(grp==='farm'){try{const P=refPrice(md,s),a=truckCost(md,'plough',c,s,P).cpk,b=truckCost(rivalRef(md,y).md,'plough',c,s,P).cpk;return clamp(Math.pow(b/Math.max(1e-9,a),0.7)*Math.pow(ch.mtbf/Math.max(0.1,rf.mtbf),0.3),0.2,3);}catch(_){return 0;}}
-  if(grp==='mil'){const u=trMil(md);if(!u)return 0;const U=TRUCK_USE[u];return clamp(jobScore(U,ch)/Math.max(1e-9,jobScore(U,rf))*Math.pow(ch.mtbf/Math.max(0.1,rf.mtbf),0.25),0.2,3);}
+  if(grp==='mil'||grp==='jeep'){const u=trMil(md);if(!u)return 0;const U=TRUCK_USE[u];return clamp(jobScore(U,ch)/Math.max(1e-9,jobScore(U,rf))*Math.pow(ch.mtbf/Math.max(0.1,rf.mtbf),0.25),0.2,3);}
   const r=(a,b)=>Math.log(Math.max(0.05,a)/Math.max(0.05,b));
   return clamp(Math.exp(0.45*r(ch.mtbf,rf.mtbf)+0.2*r(ch.cap,rf.cap)+0.15*r(ch.vT||15,rf.vT||15)-0.12*r(ch.fuel,rf.fuel)+0.08*r(ch.ease,rf.ease)),0.2,3);}
 function trBreakP(md,s){let ch,rf;try{ch=charOf(md,s.y);rf=charOf(rivalRef(md,s.y).md,s.y);}catch(_){return 0.3;}return clamp(0.3*rf.mtbf/Math.max(0.1,ch.mtbf),0.04,0.75);}
@@ -60,6 +63,7 @@ function trialEnter(s,id,mdId){const o=trOpenList(s).find(x=>x.T.id===id);if(!o|
 // соперники на конкурсе: марки страны (их сила — эталон вида и ход фирмы, если он есть)
 function trRivals(s,T){const out=[],c=T.c;
   if(T.grp==='farm'){const F=typeof farmGet==='function'?farmGet(s,c):null;[F?F.n:farmName(s,c),'Hart-Parr','Rumely','Case'].slice(0,3).forEach((n,i)=>out.push({n,k:i===0&&F?Math.exp(firmDq(F,'farm',mi(s))*0.5):1}));}
+  else if(T.rv)T.rv.forEach(n=>out.push({n,k:1}));   // 0.60: соперники по истории конкурса
   else{let L=[];try{L=topRivals(c,'truck',s,3);}catch(_){}L.forEach(cp=>{const i=(COMPS[c]||[]).indexOf(cp),F=typeof firmGet==='function'?firmGet(s,c,i):null;out.push({n:compName(cp,s),k:F?Math.exp(firmDq(F,'truck',mi(s))*0.5):1});});
     while(out.length<3)out.push({n:['завод из провинции','мастерская инженера','заграничная марка'][out.length],k:0.92});}
   return out.map(o=>{const brk=Math.random()<0.3;return {n:o.n,sc:o.k*Math.exp((Math.random()+Math.random()-1)*0.1)*(brk?0.85:1)*DIF().race**0.3,brk};});}
@@ -68,6 +72,7 @@ function trialRun(s,T,E){const md=s.models.find(m=>m.id===E.md);const key=T.id+'
   const L=[me,...trRivals(s,T)].sort((a,b)=>b.sc-a.sc),place=L.indexOf(me)+1,top=L[0].sc,scale=(1+trTierOf(s)/10)*(T.c==='us'?1.8:1),t=mi(s);
   const pass=place<=3&&me.sc>=top*0.88,price=Math.round(refPrice(md,s)*1.05/10)*10;let n=0;
   if(place===1)n=Math.round((T.order[0]+Math.random()*(T.order[1]-T.order[0]))*scale);else if(pass)n=Math.round(T.order[0]*scale*0.5);else if(T.buyAll&&!brk)n=1;
+  if(pass&&T.grp==='jeep')trSet(md,T.c,'mil',{place,sc:+me.sc.toFixed(2)},s);   // конкурс армии — и приёмка: армия берёт машину и в мирное время
   if(pass){trSet(md,T.c,'sub',{place,sc:+me.sc.toFixed(2)},s);s.rep=clamp(s.rep+(place===1?2:1),0,100);}
   if(n>0){s.orders=s.orders||[];s.orders.push({id:'tr-'+key,md:md.id,n,left:n,price,due:t+8,who:T.who,start:t});}
   if(place===1)try{trophyAdd(s,{kind:'record',title:`${T.n}: первое место`,sub:`«${md.name}» · ${COUNTRIES[T.c].name}, ${s.y}`,story:T.hist,key:'tr|'+key});}catch(_){}
@@ -82,7 +87,7 @@ function trTestKind(md,s){if(trMil(md))return 'mil';const k=trKind(md);if(TR_GRP
 function trTestC(md,s,k){return k==='neb'?'us':s.country;}
 function trTestWhy(s,md){const k=trTestKind(md,s);if(!k)return 'этой технике испытания не нужны';if(!(md.status==='prod'||md.status==='sale'||md.status==='dev'))return 'модель не в серии и не в КБ';const c=trTestC(md,s,k);
   if((s.trials&&s.trials.q||[]).some(q=>q.md===md.id&&q.k===k))return 'испытания уже идут';const last=md.certT&&md.certT[c+':'+k];if(last!=null&&mi(s)-last<TR_RETEST)return `повторно — через ${TR_RETEST-(mi(s)-last)} мес.`;
-  if(k==='mil'&&isWar(s.y,s.m,c))return 'в войну армия берёт без испытаний';if(s.cash<trFee(s))return 'не хватает денег';return '';}
+  if(k==='mil'&&typeof armyGone==='function'&&armyGone(c,s.y,s.m))return 'своей армии у страны сейчас нет';  if(k==='mil'&&isWar(s.y,s.m,c))return 'в войну армия берёт без испытаний';if(s.cash<trFee(s))return 'не хватает денег';return '';}
 function trialTest(s,mdId){const md=s.models.find(m=>m.id===mdId);if(!md||trTestWhy(s,md))return false;const k=trTestKind(md,s),c=trTestC(md,s,k),fee=trFee(s);s.cash-=fee;s.trials=s.trials||{};(s.trials.q=s.trials.q||[]).push({md:md.id,k,c,at:mi(s)+(k==='neb'?2:3)});
   (md.certT=md.certT||{})[c+':'+k]=mi(s);addLog(`«${md.name}» отправлена на ${k==='neb'?'станцию испытаний тракторов (Небраска)':'полигон военного ведомства'}: итог через ${k==='neb'?2:3} мес. Взнос ${money(fee)}.`);return true;}
 // заказ за хороший итог испытаний: не меньше образца года — заказ тем больше, чем выше итог (и чем больше фирма); модель должна быть в серии

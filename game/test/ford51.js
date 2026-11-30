@@ -110,20 +110,28 @@ function supMonth(){if(process.env.NOSUP||pAvg()<=0||G.y<1908)return;
   for(const S of SUPPLY.slice().sort((a,b)=>a.P-b.P)){if(S.risk||G.y<S.y)continue;const u=supOf(G)[S.k],M=matSpend(G);if(u&&u.cover>=M*1.6)continue;
     const p=u?supPrice(G,S,M*2-u.cover):supPrice(G,S,M*2);if(p>S.cut*M*12*S.P*1.6)continue;   // мал закуп — завод-поставщик не окупится
     if(free()<p*1.3)continue;const c0=G.cash;if(supBuy(G,S.k)){supN++;supSpent+=c0-G.cash;}return;}}
-let buys=0,buyY=0;
+let buys=0,buyY=0,ctN=0;
 function month(){const act=G.models.filter(m=>m.status==='prod'),dev=G.models.filter(m=>m.status==='dev');
-  const gap=FORD&&pAvg()>0?36:48;if(!dev.length&&mi(G)-lastDesign>=gap&&mi(G)>=6)newModel(cls());retireOld();
+  const gap=FORD&&pAvg()>0?36:48;// 0.60, этап 6, часть 2: партия с историческим стартом слушает совет «ловушка класса» (17-advisor.js, classTrap) — полгода убытка и
+  // в другом классе «Самая прибыльная» окупается: новая модель в этом классе, не раньше чем через год после прошлой
+  const CT=G.y0!=null&&!dev.length&&mi(G)-lastDesign>=12&&!process.env.NOCT?classTrap(G):null;if(CT)ctN++;
+  if(!dev.length&&(CT||mi(G)-lastDesign>=gap)&&mi(G)>=6)newModel(CT?CT.k:cls());retireOld();
   if(FORD)try{trimMonth();}catch(e){if(!QUIET)console.log('trim',e.message);}
   if(RDX)labMonth();if(RACE){raceCarMonth();raceMonth();}
   if(FORD)try{supMonth();}catch(e){if(!QUIET)console.log('sup',e.message);}
   if(LOW&&G.m%3===1)act.forEach(m=>{const bp=bestPriceFor(m,G).price||m.price,uc=unitCost(m,G);m.price=Math.round(Math.max(uc*1.12/(1-DEALER_MARGIN),bp*0.9)/10)*10;});}
+const RUSTAY=${process.env.RUSTAY?1:0};
 const FUNDS=${JSON.stringify(/^[YH]$/.test(process.env.FUNDS||'')?process.env.FUNDS:'N')};
 function pickChoice(ev){const K=ev.choices.map(c=>c[1]);
   if(K.includes('domScreen'))return 'ok';
   if(K.some(k=>k.indexOf('fund:')===0))return K.find(k=>k.indexOf('fund:'+FUNDS+':')===0);   // 0.60, этап 5: деньги пайщиков за долю — FUNDS=N (отказ, по умолчанию), Y (брать всё) или H (половину)
   if(K.some(k=>/^ma:/.test(k)))return K.find(k=>/^ma:\\w+:N|^ma:aucSkip|^ok$/.test(k))||K[K.length-1];
+  if(K.includes('occ:half'))return 'occ:half';   // оккупация: как большинство заводов — вполсилы
+  if(K.includes('occ:nat'))return G.pioneer==='horch'&&K.includes('occ:ngo:de')?'occ:ngo:de':'occ:nat';   // Хорьх — на запад, как Auto Union; чехи — директором
+  if(K.includes('jp:lic'))return 'jp:lic';
+  if(K.some(k=>/^w2:sh:/.test(k)))return K.includes('w2:sh:1')?'w2:sh:1':K.includes('w2:sh:0.25')?'w2:sh:0.25':K[0];   // 0.60, этап 7: война — весь завод армии; оборона без войны (США 1940-го, Корея) — четверть, как по истории
   if(K.includes('dxSim'))return 'dxSim';
-  if(K.includes('ru:emig'))return 'ru:emig';if(K.some(k=>/^ru:to:/.test(k)))return 'ru:to:fr';
+  if(K.includes('ru:emig'))return RUSTAY&&K.includes('ru:stay')?'ru:stay':'ru:emig';   // 0.60, этап 8: RUSTAY=1 — остаться в России (директор при плане)if(K.some(k=>/^ru:to:/.test(k)))return 'ru:to:fr';
   if(K.includes('tskip')&&G.tenderNow){const o=G.tenderNow,md=G.models.find(m=>m.id===o.md),uc=md?unitCost(md,G):1e9,room=G.cash+Math.max(0,maxLoan(G)-G.loan)*0.5;
     if(o.bids[0]>=uc*1.12&&room>uc*o.n*0.6)return 'tbid0';if(o.bids[1]>=uc*1.12&&room>uc*o.n*0.6)return 'tbid1';return 'tskip';}
   if(K.includes('show0')&&G.showNow){const sh=SHOWS.find(x=>x.id===G.showNow);if(!sh)return 'show0';const c2=standCost(sh,G,true),c1=standCost(sh,G,false);return G.cash>c2*12?'show2':G.cash>c1*8?'show1':'show0';}
@@ -159,5 +167,5 @@ for(let k=0;k<(END_Y-1895)*12+6&&G.y<ENDY;k++){
     if(!QUIET)console.log(G.y-1,'касса',(G.cash/1e6).toFixed(2),'выр12',(rev12/1e6).toFixed(2),'доля',Math.round(hs*100)+'%','КБ',G.rd.lvl,'гонки',wins+'/'+starts,'|',DOM_K.map(k=>k.slice(0,3)+' '+S[k].sh+'%/'+(S[k].hist===null?'—':S[k].hist+'%')+(S[k].ok?'✔':S[k].dom?'·':'')).join('  '));}
   if(G.over)break;
 }
-console.log(JSON.stringify({stake:+(typeof heroStake==='function'?heroStake(G):0).toFixed(2),buys,buyY,style:STYLE,diff:'${diff}',seed:${seed},pio:${JSON.stringify(pio)},win:winAt,lost:lostAt,first,firstDom,cashRev1915,share1915,wins,majors,starts,spentRace:Math.round(spentRace),endY:G.y,over:!!G.over&&G.y<END_Y,value:Math.round(companyValue(G)),cash:Math.round(G.cash),rd:G.rd.lvl,rdept:G.rdept||0,trims,supN,supSpent:Math.round(supSpent),supK:+supK(G).toFixed(3),firsts:firstsLive(G),yr}));
+console.log(JSON.stringify({ct:ctN,stake:+(typeof heroStake==='function'?heroStake(G):0).toFixed(2),buys,buyY,style:STYLE,diff:'${diff}',seed:${seed},pio:${JSON.stringify(pio)},win:winAt,lost:lostAt,first,firstDom,cashRev1915,share1915,wins,majors,starts,spentRace:Math.round(spentRace),endY:G.y,over:!!G.over&&G.y<END_Y,value:Math.round(companyValue(G)),cash:Math.round(G.cash),rd:G.rd.lvl,rdept:G.rdept||0,trims,supN,supSpent:Math.round(supSpent),supK:+supK(G).toFixed(3),firsts:firstsLive(G),yr}));
 `);

@@ -25,18 +25,20 @@ const CHAMPS={
     years:y=>y<=1924||y>=1928,
     has:rc=>rc.host!=='us'&&!['rally','endurance','sprint'].includes(rc.t),
     rules:'Официального чемпионата ещё нет — счёт ведут газеты. За большие гонки 8, 6, 4, 3, 2 и 1 очко, за малые — вдвое меньше. В зачёт идут пять лучших результатов марки.'},
-  aiacr:{short:'ЧМ',off:true,w:1,
+  aiacr:{short:'ЧМ',off:true,w:1,inv:1,best:3,miss:6,hd:'чемпион мира',big:1,
     name:()=>'Чемпионат мира AIACR',title:y=>`Чемпион мира AIACR ${y}`,
     years:y=>y>=1925&&y<=1927,
     has:rc=>(AIACR_RACES[rc.y]||[]).includes(rc.key),
     rules:'Первый чемпионат мира — для заводов, не для гонщиков. Очки наоборот: победа — 1, второе место — 2, третье — 3, финиш — 4, сход — 5, неявка — 6. Меньше — лучше, в зачёт идут три лучших результата. Обязательны старт в Гран-при Италии и не меньше трёх стартов.'},
   aaa:{short:'AAA',off:true,w:0.5,
-    name:()=>'Национальный чемпионат AAA',title:y=>`Чемпион AAA ${y}`,
+    hd:'чемпион Америки',name:()=>'Национальный чемпионат AAA',title:y=>`Чемпион AAA ${y}`,
     years:y=>(y>=1909&&y<=1916)||y>=1920,
     has:rc=>rc.host==='us'&&['oval','road','circuit'].includes(rc.t),
     rules:'Американская автомобильная ассоциация начисляет очки по дистанции: победа в 500-мильной гонке — 1000 очков, в 250-мильной — 500. Очки получают первые десять доехавших до финиша. Сезоны до 1916 года историки восстановили задним числом.'}
 };
 const champKey=(id,y)=>id+'-'+y;
+// 0.60, этап 9: зачёт «наоборот» (меньше — лучше) — у чемпионата мира AIACR 1925–1927 годов и у чемпионата Европы 1931–1939 годов
+const champInv=id=>!!(CHAMPS[id]&&CHAMPS[id].inv);
 function champRaces(id,y){const C=CHAMPS[id];return C.years(y)?RACES.filter(r=>r.y===y&&C.has(r)):[];}
 function champsOf(y){return Object.keys(CHAMPS).filter(id=>champRaces(id,y).length>0);}
 function raceChamps(rc){if(rc.match)return [];return Object.keys(CHAMPS).filter(id=>CHAMPS[id].years(rc.y)&&CHAMPS[id].has(rc));}
@@ -57,32 +59,32 @@ function champRecord(s,rc,order){
   });
 }
 function champTotal(id,ch,row){
-  if(id==='aiacr')return ch.races.map(k=>row.r[k]!==undefined?row.r[k]:6).sort((a,b)=>a-b).slice(0,3).reduce((a,b)=>a+b,0);
+  if(champInv(id)){const C=CHAMPS[id],v=ch.races.map(k=>row.r[k]!==undefined?row.r[k]:C.miss).sort((a,b)=>a-b);return (C.best?v.slice(0,C.best):v).reduce((a,b)=>a+b,0);}
   const v=Object.values(row.r);if(id==='gp')v.sort((a,b)=>b-a).splice(5);
   return v.reduce((a,b)=>a+b,0);
 }
 function champEligible(id,ch,row){if(id!=='aiacr')return true;const it=ch.races.find(k=>k.startsWith('itgp-'));return (!it||row.r[it]!==undefined)&&Object.keys(row.r).length>=Math.min(3,ch.races.length);}
 function champTable(s,id,y){
   const ch=s.season[champKey(id,y)];if(!ch)return [];
-  const rows=Object.keys(ch.rows).map(n=>{const row=ch.rows[n],v=Object.values(row.r);return {n,pts:champTotal(id,ch,row),el:champEligible(id,ch,row),starts:v.length,wins:ch.races.filter(k=>id==='aiacr'?row.r[k]===1:row.r[k]===champValue(id,RACES.find(r=>r.key===k),1,false)&&row.r[k]>0).length,you:n===s.company};});
-  const inv=id==='aiacr';
+  const rows=Object.keys(ch.rows).map(n=>{const row=ch.rows[n],v=Object.values(row.r);return {n,pts:champTotal(id,ch,row),el:champEligible(id,ch,row),starts:v.length,wins:ch.races.filter(k=>champInv(id)?row.r[k]===1:row.r[k]===champValue(id,RACES.find(r=>r.key===k),1,false)&&row.r[k]>0).length,you:n===s.company};});
+  const inv=champInv(id);
   rows.sort((a,b)=>(b.el-a.el)||(inv?a.pts-b.pts:b.pts-a.pts)||(b.wins-a.wins)||(b.starts-a.starts));
   return rows;
 }
-function fmtPts(id,v){return id==='aiacr'?String(v):Number.isInteger(v)?String(v):v.toFixed(1).replace('.',',');}
+function fmtPts(id,v){return champInv(id)?String(v):Number.isInteger(v)?String(v):v.toFixed(1).replace('.',',');}
 function champFinish(s,id,y){
   const k=champKey(id,y),ch=s.season[k];if(!ch||ch.done)return;
   if(!champRaces(id,y).every(r=>s.cres[r.key]))return;
-  ch.done=true;const C=CHAMPS[id],tb=champTable(s,id,y),win=tb.find(r=>r.el&&(id==='aiacr'||r.pts>0));
+  ch.done=true;const C=CHAMPS[id],tb=champTable(s,id,y),win=tb.find(r=>r.el&&(champInv(id)||r.pts>0));
   ch.win=win?win.n:'';const me=tb.findIndex(r=>r.you);
   if(win&&win.you){
     s.titles.push({y,id,name:C.title(y),w:C.w});s.titleBoost=mi(s)+12;(s.drivers||[]).forEach(d=>moodAdd(s,d,8,C.title(y)));s.rep=clamp(s.rep+(C.off?8:5)*bn('raceRep'),0,100);
     const second=tb.find(r=>!r.you&&r.el);
-    pushEvent({own:1,kicker:'Спорт',title:id==='aiacr'?`«${s.company}» — чемпион мира!`:id==='aaa'?`«${s.company}» — чемпион Америки!`:`«${s.company}» — марка сезона!`,
-      deck:`${C.name(y)} ${y}: ${fmtPts(id,win.pts)} ${id==='aiacr'?'штрафных очков':'очков'}`,
-      text:`${C.name(y)} ${y} года завершён, и первое место в зачёте марок принадлежит «${s.company}». ${second?`Ближайший соперник — ${second.n} (${fmtPts(id,second.pts)}).`:''}\n${id==='aiacr'?'Титул чемпиона мира — главная награда для автомобильного завода. Покупатели по всему миру знают теперь вашу марку.':'Газеты называют вашу марку лучшей в сезоне. Покупатели охотнее выбирают машины победителя.'}\nСпрос на все модели компании вырос на год вперёд.`},true);
+    pushEvent({own:1,kicker:'Спорт',title:`«${s.company}» — ${C.hd||'марка сезона'}!`,
+      deck:`${C.name(y)} ${y}: ${fmtPts(id,win.pts)} ${champInv(id)?'штрафных очков':'очков'}`,
+      text:`${C.name(y)} ${y} года завершён, и первое место в зачёте марок принадлежит «${s.company}». ${second?`Ближайший соперник — ${second.n} (${fmtPts(id,second.pts)}).`:''}\n${C.big?`Титул «${C.hd}» — главная награда для автомобильного завода. Покупатели по всему миру знают теперь вашу марку.`:'Газеты называют вашу марку лучшей в сезоне. Покупатели охотнее выбирают машины победителя.'}\nСпрос на все модели компании вырос на год вперёд.`},true);
     addLog(`🏆 ${C.title(y)}!`,'good');pendingToasts.push('🏆 '+C.title(y));
-    trophyAdd(s,{kind:'cup',title:C.title(y),sub:`${C.name(y)} · ${fmtPts(id,win.pts)} ${id==='aiacr'?'штрафных очков':'очков'}`,story:`${C.name(y)} ${y} года: первое место в зачёте марок.${second?` Ближайший соперник — ${second.n}.`:''}`,key:'champ|'+id+'|'+y,pt:id==='aiacr'?`«${s.company}» — чемпион мира!`:id==='aaa'?`«${s.company}» — чемпион Америки!`:`«${s.company}» — марка сезона!`});
+    trophyAdd(s,{kind:'cup',title:C.title(y),sub:`${C.name(y)} · ${fmtPts(id,win.pts)} ${champInv(id)?'штрафных очков':'очков'}`,story:`${C.name(y)} ${y} года: первое место в зачёте марок.${second?` Ближайший соперник — ${second.n}.`:''}`,key:'champ|'+id+'|'+y,pt:`«${s.company}» — ${C.hd||'марка сезона'}!`});
   }else if(me>=0)addLog(`${C.name(y)} ${y} завершён. Чемпион — ${ch.win||'не определён'}, «${s.company}» — ${me+1}-е место.`,'hist');
   else if(ch.win)addLog(`${C.name(y)} ${y}: чемпионом стала марка ${ch.win}.`,'hist');
 }
