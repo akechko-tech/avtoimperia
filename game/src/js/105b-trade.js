@@ -141,7 +141,7 @@ function tradeNews(s){if(DIF().simple)return;const t=tNow(s);s.tradeSaid=s.trade
         text:`Правительство объявило заранее: с ${when} — ${fut.why}. Сейчас — ${now.ban?'ввоз закрыт':now.quota?'ввоз по квоте':`пошлина ${Math.round((now.duty||0)*100)}%`}.\n${open?`${mine?'Ваши дилеры снова смогут получать машины':'Рынок снова открыт — время открыть дилеров'}: пошлина ${Math.round((fut.duty||0)*100)}%${fut.quota?`, квота — ${fut.quota} машин в год`:''}.`:up?(mine?'Импортёры спешат завезти машины до срока. Защита от пошлины — сборка из комплектов (пошлина только на детали) или свой завод в стране.':'Если собирались на этот рынок — думайте о сборке на месте.'):'Покупателям ваши машины станут дешевле — время открыть дилеров.'}`},true);
       return;}});}
 /* ---------- за месяц ---------- */
-function tradeMonth(s){try{impTick(s);}catch(e){console.warn(e);}try{warSeize(s);}catch(e){console.warn(e);}try{war2Seize(s);}catch(e){console.warn('war2',e);}try{tradeNews(s);}catch(e){console.warn(e);}
+function tradeMonth(s){try{impTick(s);}catch(e){console.warn(e);}try{warSeize(s);}catch(e){console.warn(e);}try{war2Seize(s);}catch(e){console.warn('war2',e);}try{war2News(s);}catch(e){console.warn('war2news',e);}try{tradeNews(s);}catch(e){console.warn(e);}
   // когда появились в стране — для «патриотизма»
   s.impSince=s.impSince||{};for(const c in (s.dealers||{}))if(c!==s.country&&dealerCount(s,c)>0&&s.impSince[c]==null)s.impSince[c]=mi(s);
   // квоты по стране: счётчик продаж за год

@@ -20,7 +20,11 @@ function monthSumCard(s,opt){opt=opt||{};const L=s.last,A=s.air,R=(L&&L.air)||nu
   const rows=[];const car=L.made||L.sold||L.milN||L.ordN||lineOn(s,'car'),moto=L.mmade||L.msold||L.mordN||(s.lines&&s.lines.moto),av=R&&(R.made||R.sold||R.ordN||A&&A.lv>0);
   const sub=(a,b)=>[a?`армии ${fmtN(a)}`:'',b?`по заказам ${fmtN(b)}`:''].filter(Boolean).join(', ');
   const on=(L.ordN||0)+(L.mordN||0),ordC=on?(L.ord||0)*(L.ordN||0)/on:0,ordM=on?(L.ord||0)-ordC:0;/* заказы ведомств — по числу машин и мотоциклов */
-  if(car)rows.push({n:'🚗 Автомобили',made:L.made||0,sold:(L.sold||0)+(L.milN||0)+(L.ordN||0),sub:sub(L.milN,L.ordN),rev:(L.rev||0)-(L.mrev||0)+(L.mil||0)+ordC});
+  // 0.61: военная продукция — отдельной строкой (раньше «выпущено 350 тыс. автомобилей, продано 3 600» — места линии, занятые армией,
+  // считались машинами). Машины для армии — в «Автомобилях», остальное — «Военные заказы»; оплата делится по местам линии.
+  const mC=L.milCap||0,mN=Math.min(mC,L.milN||0),mX=Math.max(0,mC-mN),milCar=mC>0?(L.mil||0)*mN/mC:(L.mil||0),milOth=(L.mil||0)-milCar;
+  if(car)rows.push({n:'🚗 Автомобили',made:Math.max(0,(L.made||0)-mX),sold:(L.sold||0)+(L.milN||0)+(L.ordN||0),sub:sub(L.milN,L.ordN),rev:(L.rev||0)-(L.mrev||0)+milCar+ordC});
+  if(mX>0)rows.push({n:'🎖 Военные заказы',made:mX,sold:mX,sub:'мест линии: моторы, корпуса, снаряды',rev:milOth});
   if(moto)rows.push({n:'🏍 Мотоциклы',made:L.mmade||0,sold:(L.msold||0)+(L.mordN||0),sub:sub(0,L.mordN),rev:(L.mrev||0)+ordM});
   if(av)rows.push({n:'✈ Аэропланы',made:R.made||0,sold:(R.sold||0)+(R.ordN||0),sub:R.ordN?`контракты ${fmtN(R.ordN)}`:'',rev:(R.rev||0)+(R.ord||0)+(R.lic||0),net:R.net});
   const tot={made:rows.reduce((a,r)=>a+r.made,0),sold:rows.reduce((a,r)=>a+r.sold,0),rev:rows.reduce((a,r)=>a+r.rev,0)};
@@ -72,7 +76,7 @@ function vPlant(){
     <div class="label" style="margin-top:12px">Зарплата</div><div class="chips">${Object.entries(WAGE_POL).map(([k,w])=>`<button class="chip ${wp===k?'on':''}" data-act="wagePol" data-v="${k}" ${w.y&&s.y<w.y-techEarly(s)?'disabled':''}>${w.name}<small>×${String(w.k).replace('.',',')} ставки · выработка ${w.prod>=1?'+':'−'}${Math.round(Math.abs(w.prod-1)*100)}% · текучесть ${w.turn}${w.y&&s.y<w.y-techEarly(s)?' · с '+(w.y-techEarly(s))+' г.':''}</small></button>`).join('')}</div>`;
   return `<div class="scene">${plantHTML(s)}</div>
   ${advisorCard(s)}
-  ${monthSumCard(s)}
+  ${monthSumCard(s)}${typeof milCardHTML==='function'?milCardHTML(s):''}
   ${s.pioneer!=='custom'?`<section class="card" style="display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center"><button class="pion-link" data-act="founder" style="width:64px" aria-label="Об основателе">${portraitHTML(s.pioneer)}</button><div><h3>${P.name} <button class="btn sm" data-act="founder">О нём ▸</button></h3><div class="bon">${P.plus.map(x=>`<span class="p">${x}</span>`).join('')}${P.minus.map(x=>`<span class="m">${x}</span>`).join('')}</div></div></section>`:''}
   <section class="card"><div class="row"><span class="label">Касса по месяцам</span><span class="small muted num">${money(s.cash)}</span></div>${spark(s.hist.cash)}</section>
   ${foldCard('cap',true,'<h2>Мощности</h2>',`

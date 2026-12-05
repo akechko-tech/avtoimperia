@@ -156,5 +156,25 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(impLv(d,'us')===0&&d.cust.us.lost&&/Хранитель имущества иностранцев/.test(dt),'немецкая фирма в США: имущество забирает Хранитель имущества иностранцев');
   seed(43);newGame('custom','us','','normal','Т',{y0:1930});const u=G;u.pending=[];u.y=1941;u.m=11;u.imp={cz:3};u.dealers.cz=50;war2Seize(u);u.pending=[];u.y=1945;u.m=7;war2Seize(u);const ut=u.pending.map(e=>e.title).join(' ');u.pending=[];
   CK(impLv(u,'cz')===0&&u.cust.cz.lost&&/не вернут/.test(ut),'Чехословакия после войны имущество не возвращает');}
+/* ---------- новости о войне в странах, где есть сеть ---------- */
+{seed(45);BOTS_OFF=true;newGame('custom','se','','normal','Т',{y0:1930});const s=G;s.pending=[];s.imp={uk:2,us:1};s.dealers.uk=50;s.dealers.us=10;
+  s.y=1939;s.m=7;war2News(s);CK(!s.pending.length,'август 1939-го: мир — заметок нет');
+  s.m=8;war2News(s);const e1=s.pending.map(e=>e.title).join(' | ');s.pending=[];CK(/Великобритания: война/.test(e1)&&!/США/.test(e1),'сентябрь 1939-го, шведская фирма с сетью в Британии: заметка о войне там — '+e1);
+  s.y=1941;s.m=11;war2News(s);const e2=s.pending.map(e=>e.title).join(' | ');s.pending=[];CK(/США: война/.test(e2),'декабрь 1941-го: война в США — '+e2);
+  s.y=1945;s.m=8;war2News(s);const e3=s.pending.map(e=>e.title).join(' | ');s.pending=[];CK(/война окончена/.test(e3),'сентябрь 1945-го: война окончена — '+e3);
+  war2News(s);CK(!s.pending.length,'заметка — один раз');}
+/* ---------- военное производство на виду ---------- */
+{seed(44);BOTS_OFF=true;newGame('custom','us','','normal','Т',{y0:1930});run(10);const s=G;s.models.forEach(m=>{if(m.status==='dev'){m.status='prod';m.launched=mi(s)-3;}});s.cash=5e7;s.y=1943;s.m=4;s.w2sh=1;s.military=true;s.w2seen={us:{}};
+  let e='';try{run(1);s.pending=[];s.w2sh=1;s.military=true;step();s.pending=[];}catch(er){e=er.message;}const L=s.last||{};
+  CK(!e&&L.milCap>0&&L.mil>0&&L.milLab>0&&L.milFeeK>0,'1943 год, весь завод на армию: заказ идёт, оплата разложена на материалы, работу и вознаграждение'+(e?' — '+e:''));
+  const h=milCardHTML(s),t=txt(h);CK(/Военное производство/.test(t)&&/Материалы/.test(t)&&/Работа/.test(t)&&/Вознаграждение/.test(t)&&/Армия заплатила/.test(t)&&/Машин для армии/.test(t),'карточка «Военное производство»: что сдано и из чего сложилась оплата');
+  CK(/Гражданским моделям/.test(t)&&/запрещены до июня 1945 года/.test(t),'…и что с гражданскими моделями: запрет до июня 1945 года — '+t.slice(t.indexOf('Гражданским'),t.indexOf('Гражданским')+150));
+  tab='plant';const S=txt(monthSumCard(s));CK((L.milX||0)>0?/Военные заказы/.test(S)&&/мест линии/.test(S):!/Военные заказы/.test(S),'«Итоги месяца»: военная продукция сверх машин — отдельной строкой (сверх машин: '+(L.milX||0)+')');
+  {const s9={...s,last:{...L,milCap:1000,milN:40,milX:960,made:1000,mil:5e6}};const S9=txt(monthSumCard(s9));CK(/Военные заказы/.test(S9)&&/960/.test(S9)&&/мест линии/.test(S9),'большой завод: 960 мест линии — строкой «Военные заказы», машин — 40');}
+  const mC=L.milCap,mN=Math.min(mC,L.milN||0);CK(S.indexOf(fmtN(Math.max(0,(L.made||0)-(mC-mN))))>0,'в строке «Автомобили» — только машины, без мест линии, занятых армией');
+  const md=s.models.find(m=>m.status==='prod'&&!isTruck(m)&&!isMoto(m));if(md){const o=officeLine(md,s);CK(!/Снимите её с производства/.test(o),'карточка модели в войну не советует снять модель'+(o?': '+txt(o).slice(0,80):''));}
+  const A=adviceList(s).map(x=>x.text).join(' | ');CK(!/Постройте цех/.test(A)&&!/Машины не окупаются/.test(A)&&/Завод работает на армию/.test(A),'помощник в войну: не «постройте цех» и не «машины не окупаются», а что сдано армии');
+  CK(classTrapDue(s)===null,'сравнение классов в войну не предлагается');
+  s.y=1950;s.w2sh=0;s.last={label:'Янв 1950',made:10,sold:10};CK(milCardHTML(s)===''&&!w2Quiet(s),'в мирное время карточки нет');}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);

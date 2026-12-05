@@ -55,4 +55,12 @@ function war2Seize(s){if(!s||s.y<1939||s.y>1950)return;const t=s.y*12+s.m;s.cust
         pushEvent({kicker:'После войны',own:1,noArt:1,title:`${nm}: имущество «${s.company}» не вернут`,deck:'Заводы национализированы',text:`Война кончилась, но ${nm} имущество не возвращает: заводы и торговые дома переходят государству. Потеряно: ${K.what.join(', ')}.`,choices:[['Понятно','ok']]},true);
         addLog(`${nm}: имущество «${s.company}» национализировано, не возвращено.`,'bad');}}}}
 // рынок страны закрыт, пока имущество под опекой или идёт война (для карточки страны)
-function w2PropNote(s,c){const K=s.cust&&s.cust[c];if(!K)return '';if(K.mode==='custody'&&!K.back&&!K.lost){const B=W2_BACK[c];return `🔒 Под опекой как имущество противника с ${MONTHS[K.t%12].toLowerCase()} ${Math.floor(K.t/12)} года: ${K.what.join(', ')}.${B?' После войны положено вернуть.':''}`;}return '';}
+function w2PropNote(s,c){const K=s.cust&&s.cust[c];if(!K)return '';if(K.mode==='custody'&&!K.back&&!K.lost){const B=W2_BACK[c];return `🔒 Под опекой как имущество противника с ${MONTHS_G[K.t%12]} ${Math.floor(K.t/12)} года: ${K.what.join(', ')}.${B?' После войны положено вернуть.':''}`;}return '';}
+
+// 0.61 (слово автора: «очень мало новостей про войну… не видел эффектов в других странах»): страна, где у вас сеть, вступила в войну
+// или вышла из неё — заметка: что будет с продажами. Сама торговля считается по рынку страны, как раньше.
+function war2News(s){if(!s||s.y<1937||s.y>1950||typeof isWar!=='function')return;s.warSeen=s.warSeen||{};
+  for(const c of Object.keys(COUNTRIES)){if(c===s.country)continue;const w=!!isWar(s.y,s.m,c),was=s.warSeen[c];if(was===undefined){s.warSeen[c]=w;continue;}if(w===was)continue;s.warSeen[c]=w;
+    if(!dealerCount(s,c)&&!impLv(s,c))continue;const nm=COUNTRIES[c].name,foe=typeof atWar2==='function'&&atWar2(s.country,c,s.y,s.m);if(foe)continue;   // с противником — своя заметка (опека или конфискация)
+    if(w)pushEvent({kicker:'Война',own:1,noArt:1,title:`${nm}: война`,deck:'Гражданский рынок замирает',text:`${nm} воюет: бензин по карточкам, заводы работают на армию, частным покупателям машины почти не продают. Продажи «${s.company}» там упадут в разы — сеть можно сократить, а вернуть после войны.`,choices:[['Понятно','ok']]},true);
+    else pushEvent({kicker:'После войны',own:1,noArt:1,title:`${nm}: война окончена`,deck:'Рынок оживает',text:`${nm}: война кончилась. Покупатели возвращаются медленно — денег и бензина мало, — но рынок снова открыт.`,choices:[['Понятно','ok']]},true);}}
