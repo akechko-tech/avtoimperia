@@ -113,7 +113,7 @@ with sync_playwright() as p:
     r = js("""(()=>{let e='';try{G.firms=G.firms||{};const c=G.country,L=COMPS[c],i=L.findIndex(x=>!x.imp&&compAlive(x,G)&&!pkIs(x,G)),cp=L[i],t=mi(G);
       const F=G.firms[c+':'+i]||firmMake(G,c,i,cp),g=firmSegs(cp)[0];F.h12=F.h12||2e6;F.r12=F.r12||1.5e6;F.u12=F.u12||900;F.p12=F.p12||5e4;F.cash=F.cash==null?2e5:F.cash;F.ld=0.8;F.pk[g]=0.9;F.md[g]={q:0.4,from:t-3,till:t+60,name:'Проба',who:'«'+G.company+'»',you:1};F.prog={k:'line',g,at:t+9,cost:1,ck:0.8,who:'«'+G.company+'»'};F.log=[{t:t-1,txt:'снизила цены на 10%',k:'cut'}];
       G.last=G.last||{};G.last.riv=[{n:compName(cp,G),bn:cp.n,c,i,t:compName(cp,G)+' снижает цены на 10%',txt:'Проверка хода.',w:3,k:'cut'},{n:compName(cp,G),bn:cp.n,c,i,t:compName(cp,G)+': новая модель «Проба»',txt:'Проверка хода.',w:4,k:'model'}];
-      render();}catch(x){e=String(x&&x.stack||x).slice(0,300);}
+      tab='plant';render();}catch(x){e=String(x&&x.stack||x).slice(0,300);}
       const strip=document.querySelector('.ec-row.riv');return {e,strip:strip?strip.textContent:'',act:strip?strip.dataset.act:''};})()""")
     ok(not r['e'] and 'Ход соперников' in r['strip'] and 'ещё 1' in r['strip'] and r['act'] == 'rivals', 'полоса «Ход соперников» на главном экране: %s %s' % (r['strip'][:70], r['e']))
     pg.click('.ec-row.riv'); pg.wait_for_timeout(300)

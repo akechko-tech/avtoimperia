@@ -169,6 +169,7 @@ function nearTrack(trk,x,z,rad,skip){const cx=Math.floor(x/30),cz=Math.floor(z/3
       const A=P[j0],B=P[j1],dx=B[0]-A[0],dz=B[2]-A[2],l2=dx*dx+dz*dz||1;let t=((x-A[0])*dx+(z-A[2])*dz)/l2;t=t<0?0:t>1?1:t;const qx=A[0]+dx*t-x,qz=A[2]+dz*t-z;if(qx*qx+qz*qz<rad*rad)return true;}}}
   return false;}
 // Твёрдые предметы: круг (r) или прямоугольник [вдоль дороги, поперёк, сдвиг вдоль, сдвиг к дороге] — как у 3D-моделей
+const APEX_CLEAR={lamp:1,pole:1,sign:1,km:1,verst:1,post:1,flagp:1,cboard:1,gend:1,photo:1,marsh:1,cart:1,crowd:1};
 const SOLID={plane:{r:0.5},oak:{r:0.6},elm:{r:0.5},poplar:{r:0.32},cypress:{r:0.3},olive:{r:0.45},pine:{r:0.35},fir:{r:0.35},birch:{r:0.25},palm:{r:0.32},
   bush:{r:1.0},rock:{r:1.6},hay:{r:1.8},dune:{r:3.4},cliff:{box:[10.5,4.4]},fence:{box:[5,0.12]},wall:{box:[5,0.35]},hedge:{box:[5.8,0.8]},vine:{box:[5.5,0.5]},
   pole:{r:0.16},km:{r:0.3},sign:{r:0.14},gstone:{r:0.22},rgate:{r:0.2},rhut:{box:[2.2,1.8]},lamp:{r:0.16},cart:{box:[2.8,0.95,-0.35]},billboard:{box:[4,0.25]},verst:{r:0.2},well:{r:0.8},stog:{r:1.7},fence_ru:{box:[5,0.12]},cactus:{r:0.9},agave:{r:0.7},
@@ -238,6 +239,10 @@ function placeScenery(trk,rnd){
   const {n,W,cfg,pts,N}=trk,set=SCEN_SETS[cfg.host],spr=trk.spr;trk.town=new Uint8Array(n);for(let i=0;i<n;i++){spr.push([]);trk.bar.push(null);}
   const LMs=trk.lm=landmarksOf(trk);
   const add=(i,t,off,v,kind,colR)=>{i=((i%n)+n)%n;const p=pts[i],nn=N[i],x=p[0]+nn[0]*off,z=p[2]+nn[1]*off;
+    // 0.61 (слово автора о шпильке Монако: «начинаю раньше поворачивать… он это считает как удар в столб, хотя там столба нет»):
+    // у внутренней кромки крутого поворота (радиус меньше 45 м) фонарей, столбов, знаков, телег и людей у самой дороги не ставим —
+    // срезать по обочине можно, как это и делали гонщики
+    if(APEX_CLEAR[t]&&Math.abs(off)<W/2+5&&Math.abs(trk.K[i])>1/45){const a=pts[(i+3)%n],b=pts[(i-3+n)%n],cx=a[0]+b[0]-2*p[0],cz=a[2]+b[2]-2*p[2];if((cx*nn[0]+cz*nn[1])*off>0)return false;}
     if(LMs.length&&LMs.some(q=>Math.hypot(x-q.x,z-q.z)<q.r+2))return false;
     // настоящая вода (0.23): в море и в бухте — ни домов, ни деревьев, ни зрителей
     if(trk.real&&trk.real.wm&&Math.abs(off)>W/2+2&&realWet(trk,x,z)>0.2)return false;
@@ -265,13 +270,15 @@ function placeScenery(trk,rnd){
     const tr=trk.terrAt(i),town=townAt(i)||(trk.rc.track==='monaco');if(town)trk.town[i]=1;const sg=S[i];
     if(trk.tunnels&&trk.tunnels.length&&tunNear(trk,i,5)){if(town)trk.bar[i]={L:W/2+2.2,R:W/2+2.2};continue;}
     if(cfg.oval){if(i%5===0&&(i%150)<75){add(i,'stand',-(W/2+10),0,'s',0);}if(i%7===3)add(i,'fence',W/2+2,0);if(i%9===0&&rnd()<0.6)add(i,rnd()<0.5?'elm':'oak',W/2+14+rnd()*10,0,'s',0.6);continue;}
-    if(tr==='beach'){trk.bar[i]={L:W/2+11};if(i%3===0)add(i,'sea',W/2+14,0);if(i%9===0)add(i,'dune',-(W/2+12+rnd()*8));if(i%11===0&&rnd()<cfg.crowd)add(i,'crowd',-(W/2+4),Math.floor(rnd()*4),'p');continue;}
+    if(tr==='beach'){trk.bar[i]={L:W/2+11,sea:1};if(i%3===0)add(i,'sea',W/2+14,0);if(i%9===0)add(i,'dune',-(W/2+12+rnd()*8));if(i%11===0&&rnd()<cfg.crowd)add(i,'crowd',-(W/2+4),Math.floor(rnd()*4),'p');continue;}
     if(town){
-      trk.bar[i]={L:W/2+2.2,R:W/2+2.2};
+      // 0.61 (слово автора: «врезаюсь в невидимую стену… ты ограничил размеры трассы, но это неправильно»): вдоль улицы невидимой
+      // стенки нет — останавливают дома, стены, столбы и трибуны, которые видно. Ограда остаётся только там, где она нарисована.
+      trk.bar[i]=null;
       // 0.60, правка автора 23 ноября («врезался в невидимую стену»): встречный проход той же трассы рядом и на той же высоте
       // (бульвар и набережная в Монако) — посередине между ними видимая каменная стенка; коридор кончается у неё, а не посреди асфальта
       if(typeof branchLims==='function'&&typeof branchIdx==='function'){const BL=branchLims(trk);for(const sd of [1,-1]){const lim=BL[i*2+(sd>0?0:1)];if(lim>=7||lim<0.8)continue;
-          const off=W/2+lim,j=branchIdx(trk,i,sd,W+2*lim);if(j<0||Math.abs(pts[j][1]-pts[i][1])>1.5)continue;trk.bar[i][sd>0?'L':'R']=Math.min(W/2+2.2,off+0.1);
+          const off=W/2+lim,j=branchIdx(trk,i,sd,W+2*lim);if(j<0||Math.abs(pts[j][1]-pts[i][1])>1.5)continue;trk.bar[i]=trk.bar[i]||{};trk.bar[i][sd>0?'L':'R']=Math.min(W/2+2.2,off+0.1);
           if(i<j&&i%2===0){const c0=trk.col.length;if(add(i,'wall',sd*off,0,'s')&&trk.col.length>c0)trk.col[trk.col.length-1].median=1;}}}
       if(i%4===0){[-1,1].forEach(sd=>{const t=set.town[Math.floor(rnd()*set.town.length)];add(i,t,sd*(W/2+7+rnd()*1.5),Math.floor(rnd()*3),'s',3.5);});}
       if(i%150===34)add(i,set.church||'church',-(W/2+9),Math.floor(rnd()*3),'s',4);
@@ -594,7 +601,7 @@ function carStep(c,trk,dt){
       if(inside)wallHit(c,-sg*nn[0],-sg*nn[1],0.2,1.1,'wall');else wallHit(c,sg*nn[0],sg*nn[1],0.2,1.1,'wall');}
     c.parIn=al2<=face+0.3;}
   else{c.parIn=Math.abs(lat)<=W/2+0.3;
-    if(bar){const lim=lat>0?bar.L:bar.R;if(lim&&Math.abs(lat)>lim){const nn=trk.N[c.idx],sg=Math.sign(lat),ex=Math.abs(lat)-lim;c.x-=nn[0]*sg*ex;c.z-=nn[1]*sg*ex;wallHit(c,-sg*nn[0],-sg*nn[1],0.2,1.1,'wall');}}}
+    if(bar&&!(bar.sea&&typeof R3!=='undefined'&&R3.on&&R3.T===trk&&R3.beachY!==undefined)){const lim=lat>0?bar.L:bar.R;if(lim&&Math.abs(lat)>lim){const nn=trk.N[c.idx],sg=Math.sign(lat),ex=Math.abs(lat)-lim;c.x-=nn[0]*sg*ex;c.z-=nn[1]*sg*ex;wallHit(c,-sg*nn[0],-sg*nn[1],0.2,1.1,'wall');}}}
   // крутой склон горы — как стена: выше дороги по круче машина не въезжает, мягко скатывается назад
   if(c.off&&typeof R3!=='undefined'&&R3.on&&R3.F&&R3.T===trk){const e=1.2,h0=fH(c.x,c.z),gx=(fH(c.x+e,c.z)-fH(c.x-e,c.z))/(2*e),gz=(fH(c.x,c.z+e)-fH(c.x,c.z-e))/(2*e),sl=Math.hypot(gx,gz);
     if(sl>0.5&&h0>trk.pts[c.idx][1]+0.8){const ux=gx/sl,uz=gz/sl,k=Math.min(1,(sl-0.5)*2.5);c.x-=ux*0.04*k;c.z-=uz*0.04*k;wallHit(c,-ux,-uz,0.1,0.25,'slope');}}
@@ -611,8 +618,8 @@ function segSeg(S,Q){const d1x=S[2]-S[0],d1z=S[3]-S[1],d2x=Q[2]-Q[0],d2z=Q[3]-Q[
   let s=den>1e-9?clamp((b*f-c*e)/den,0,1):0,t=(b*s+f)/e;if(t<0){t=0;s=clamp(-c/a,0,1);}else if(t>1){t=1;s=clamp((b-c)/a,0,1);}
   return [S[0]+d1x*s,S[1]+d1z*s,Q[0]+d2x*t,Q[1]+d2z*t];}
 // Столкновение с препятствием: круг (дерево, столб) или прямоугольник (дом, забор, трибуна, толпа)
-function obstacleHit(c,o,dt){const [ax,az,bx,bz]=carCapsule(c),soft=!!BRUSH[o.kind];/* 0.51: куст и изгородь — не стена, машина продирается */
-  if(!o.box){const q=segPt(ax,az,bx,bz,o.x,o.z),dx=q[0]-o.x,dz=q[1]-o.z,d=Math.hypot(dx,dz),rr=o.r+CAR_R-(soft?0.5:0);if(d>=rr)return;if(soft){brushHit(c,o,dt);return;}const pen=rr-d;
+function obstacleHit(c,o,dt){const [ax,az,bx,bz]=carCapsule(c),ppl=!!PEOPLE61[o.kind],soft=ppl||!!BRUSH[o.kind];/* 0.61: люди у дороги разбегаются (41p-people61.js) *//* 0.51: куст и изгородь — не стена, машина продирается */
+  if(!o.box){const q=segPt(ax,az,bx,bz,o.x,o.z),dx=q[0]-o.x,dz=q[1]-o.z,d=Math.hypot(dx,dz),rr=o.r+CAR_R-(soft?0.5:0);if(d>=rr)return;if(soft){if(ppl)peopleHit(c,o,dt);else brushHit(c,o,dt);return;}const pen=rr-d;
     // 0.51, тема 10 (Тарга Флорио: «касание столбика на 80 км/ч стоит половины машины»): ряд отбойных столбиков у обрыва работает как
     // низкое ограждение — отбрасывает машину к дороге поперёк, а не останавливает её лбом; удар считается по скорости поперёк дороги
     if(o.kind==='gstone'&&R&&R.trk&&R.trk.N[c.idx]){const T=R.trk,nn=T.N[c.idx],p=T.pts[c.idx],sd=Math.sign((o.x-p[0])*nn[0]+(o.z-p[2])*nn[1])||1,gx=-sd*nn[0],gz=-sd*nn[1];c.x+=gx*pen;c.z+=gz*pen;wallHit(c,gx,gz,0.15,0.6,'curb',o.x,o.z);return;}
@@ -624,7 +631,7 @@ function obstacleHit(c,o,dt){const [ax,az,bx,bz]=carCapsule(c),soft=!!BRUSH[o.ki
     if(dx*dx+dz*dz>=CAR_R*CAR_R&&(dx!==0||dz!==0))continue;const d=Math.hypot(dx,dz);let pen,nl;
     if(d>1e-4){if(d>=CAR_R)continue;pen=CAR_R-d;nl=[dx/d,dz/d];}else{const ex=b.hu-Math.abs(lx),ez=b.hv-Math.abs(lz);if(ex<ez){nl=[Math.sign(lx)||1,0];pen=ex+CAR_R;}else{nl=[0,Math.sign(lz)||1];pen=ez+CAR_R;}}
     if(!best||pen>best.pen)best={pen,nl};}
-  if(!best)return;if(soft){brushHit(c,o,dt);return;}
+  if(!best)return;if(soft){if(ppl)peopleHit(c,o,dt);else brushHit(c,o,dt);return;}
   // 0.51, тема 10: кусок стены или забора вдоль дороги тоньше метра — в торец его не «таранят»: машина задевает угол и идёт вдоль
   // (раньше нос, попавший на торец стены в 1,2 м от кромки, останавливался как о скалу — 70 % повреждений на 80 км/ч)
   if(hv<0.5&&hu>hv*4&&Math.abs(best.nl[0])>Math.abs(best.nl[1])){const lz=(c.x-o.x)*b.vx+(c.z-o.z)*b.vz;best.nl=[0,lz>=0?1:-1];best.pen=Math.min(best.pen,0.35);}
@@ -1091,6 +1098,7 @@ function raceTick(dt){
   if(R.dx)dxTick(dt);
   aiTraffic(T);
   R.cars.forEach(c=>{
+    if(c.dnf&&c.slideT>0)try{fallSlide(c,T,dt);}catch(_){}   // 0.61: сошедшая после падения машина съезжает по склону, а не висит у кромки
     if(c.fin!==null||c.dnf){if(!c.player&&!c.dnf){c.ghostT=Math.max(c.ghostT||0,1);c.laneT=-(T.W/2-1.3);if(T.closed){aiControl(c,T,dt);const vC=Math.max(9,(c.vtop||20)*0.45);if(c.vx>vC){c.thr=0;c.brk=0.3;}else{c.thr=Math.min(c.thr,0.35);c.brk=0;}return;}if(c.vx>0.5)aiControl(c,T,dt);c.thr=0;c.brk=0.4;return;}if(c.dnf&&!c.player){if(c.vx>0.5){c.laneT=-(T.W/2+1.5);aiControl(c,T,dt);}else if(!c.parked){c.parked=1;const p=T.pts[c.idx],nn=T.N[c.idx],o=-(T.W/2+2.4);c.x=p[0]+nn[0]*o;c.z=p[2]+nn[1]*o;c.lat=o;c.vx=c.vy=c.r=0;}}c.thr=0;c.brk=c.dnf?0.6:0.4;if(c.dnf&&!c.outT){c.outT=R.time;}return;}
     if(c.inWater===2){rescueTick(c,dt);return;}
     if(c.wait){scnWaitControl(c,dt);return;}
@@ -1131,11 +1139,12 @@ function raceTick(dt){
       const busy=me.wait||me.stopT>0||me.pitT>0||me.svc===2||me.dnf||me.fin!==null||me.inWater===2||R.t<=2;
       if(busy||me.prog>me.npP+6){me.npP=me.prog;me.npT=0;}else me.npT+=dt;
       // 0.37: стоит за обочиной (после аварии, ремонт ещё не вызван) — кнопка «Вернуться на трассу» нужна и тогда
-      me.offStill=Math.abs(me.lat)>T.W/2+3&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
+      me.offStill=Math.abs(me.lat)>T.W/2+1.2&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
       // без продвижения маршалы сами выталкивают машину на дорогу (время потеряно, но гонка не встаёт)
       // 0.51: упёрлись и газуем на месте — подсказка, что делать (раз на случай); маршалы выталкивают через 12 с, а не через 20
       if(R.mode==='drive'&&rKeys.gas&&!me.rev&&Math.abs(me.vx)<1&&!busy&&!me.svc){me.jamT=(me.jamT||0)+dt;if(me.jamT>2.2&&!me.jamSaid){me.jamSaid=1;rMsg('ЗАСТРЯЛИ? «ВЕРНУТЬСЯ НА ТРАССУ» ИЛИ ЗАДНИЙ ХОД: ДЕРЖИТЕ «ТОРМОЗ»',3.2);}}else{me.jamT=0;if(me.vx>4)me.jamSaid=0;}
-      if(me.npT>12){racerBackOnTrack(me,true);}}
+      if(me.npT>12){racerBackOnTrack(me,true);}
+      else try{hangTick(me,T,dt);}catch(e){console.warn('hang',e);}}
     // срезать нельзя: если по трассе «продвинулись» дальше, чем проехали по полю, — назад, туда, где съехали
     if(!me.dnf&&me.fin===null){const off=Math.abs(me.lat)>T.W/2+2.5;
       if(off){if(me.offIdx<0){me.offIdx=me.idx;me.offProg=me.prog;me.offDist=0;me.offLap=me.lap;}me.offDist+=Math.abs(me.vx)*dt;
@@ -1185,15 +1194,20 @@ function respawnAt(c,i,lap){const T=R.trk;i=clamp(i,0,T.n-1);
 function racerBackOnTrack(m,auto){const T=R.trk;if(m.svc===1){m.svc=0;m.svc1T=0;m.svcNo=R.time+4;}
   if(m.offIdx>=0)respawnAt(m,m.offIdx,m.offLap);else if(m.goodIdx>=0)respawnAt(m,m.goodIdx,m.goodLap);else respawn(m);
   m.npT=0;m.npP=m.prog;m.stuck=0;m.ghostT=Math.max(m.ghostT||0,2);rMsg(auto?'МАРШАЛЫ ВЫТОЛКНУЛИ МАШИНУ НА ДОРОГУ':'НА ТРАССЕ',auto?2.2:1);}
+function raceWaitFF(){const m=R&&R.me;if(!m||R.mode!=='drive'||m.dnf||m.fin!==null||!(R.t>0))return 1;
+  const t=m.inWater===2?m.rescueT:m.svc===2?m.svcT:m.stopT>0?m.stopT:0;if(!(t>3))return 1;
+  if(!(R.msgT>0.05))rMsgT('⏩ '+(m.inWater===2?(m.rescueWhy==='fall'?'Машину поднимают на дорогу':'Машину вытаскивают из воды'):m.svc===2?'Механик работает':'Ремонт')+' — ещё '+Math.ceil(t)+' с',0.5);
+  return 4;}
 function raceLoop(now){
   if(!R||R.done)return;
   const dt=clamp((now-R.lastT)/1000,0,0.05);R.lastT=now;
   if(R.loading){rRaf=requestAnimationFrame(raceLoop);return;}
   if(R.hold){renderRace(dt);rRaf=requestAnimationFrame(raceLoop);return;}
   const tPrev=R.t;
-  for(let k=0;k<(R.speed||1);k++){R.t+=dt;if(R.t>0){R.time+=dt;if(R.me)playerControl(R.me,dt);}raceTick(dt);if(!R||R.done)break;}
+  const ff=raceWaitFF();   // 0.61: пока свою машину чинят или поднимают на дорогу, время идёт вчетверо быстрее — ждать незачем
+  for(let k=0;k<(R.speed||1)*ff;k++){R.t+=dt;if(R.t>0){R.time+=dt;if(R.me)playerControl(R.me,dt);}raceTick(dt);if(!R||R.done)break;}
   if(R&&!R.done&&R.mode!=='sim')raceCue(tPrev,R.t);
-  if(R&&!R.done){if(R.gl)replayRec(dt*(R.speed||1));renderRace(dt);auRaceTick();}
+  if(R&&!R.done){if(R.gl)replayRec(dt*(R.speed||1)*ff);renderRace(dt);auRaceTick();}
   if(R&&!R.done)rRaf=requestAnimationFrame(raceLoop);
 }
 // звуковые вехи старта: диктор «Внимание!», отсчёт, «Марш!», гудки и гул трибун

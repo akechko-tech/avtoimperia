@@ -53,7 +53,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('#sheetBody .dbtns').scrollIntoView({block:'center'})");pg.wait_for_timeout(150);pg.screenshot(path=out+'3_truck.png')
     js("closeSheet()")
     # карточка модели
-    js("(()=>{tab='models';setOpen('cmp'+G.models[0].id,true);setOpen('md'+G.models[0].id,true);setOpen('m'+G.models[0].id+'rv',true);render();})()");pg.wait_for_timeout(400)   # 0.36: сравнение — в разделе «Против соперников»
+    js("(()=>{tab='models';setOpen('cmp'+G.models[0].id,true);setOpen('md'+G.models[0].id,true);setOpen('m'+G.models[0].id+'more',true);setOpen('m'+G.models[0].id+'rv',true);render();})()");pg.wait_for_timeout(400)   # 0.36: сравнение — в разделе «Против соперников»
     el=pg.query_selector('#view .cmp-x[data-k=comf]')
     if el:
         el.scroll_into_view_if_needed();pg.wait_for_timeout(200);el.click();pg.wait_for_timeout(300);t=pg.inner_text('#xpop') if pg.query_selector('#xpop') else ''
@@ -66,7 +66,7 @@ with sync_playwright() as p:
       G.cap=16000;G.plantVal=16000*capUnitCost(G)*0.6;G.staffAuto=true;G.workers=20000;G.dealers={de:2600,fr:700,uk:40,us:900,it:250};G.dcap={de:3.5,fr:3.5,uk:1,us:3.5,it:3.5};G.imp={fr:4,uk:1,us:4,it:4};
       const nm={fr:'Mors',us:'Mercer',it:'Itala'};G.hold=Object.keys(nm).map(c=>{const i=(COMPS[c]||[]).findIndex(cp=>cp.n===nm[c]);return {c,i,n:nm[c],nm:nm[c],mode:'int',st:1,t:mi(G)-60,sh0:{},paid:1,pay:'cash',mood:65};}).filter(h=>h.i>=0);
       for(let k=0;k<14;k++){G.pending=[];if(k===1||k===4)G.models.forEach(m=>{const bp=bestPriceFor(m,G);if(bp&&bp.price)m.price=bp.price;});if(k>=1)G.models[6].price=Math.round(prefP('moto','de',G)*0.6/10)*10;step();}G.pending=[];for(let i=0;i<8;i++)try{closePaper();}catch(_){};
-      tab='models';G.models.forEach(m=>{setOpen('md'+m.id,true);['pt','du','co','rv','sp'].forEach(x=>setOpen('m'+m.id+x,true));});render();})()""");pg.wait_for_timeout(600)   # 0.36: карточка модели — по разделам; раскрыты все
+      tab='models';G.models.forEach(m=>{setOpen('md'+m.id,true);['more','pt','du','co','rv','sp'].forEach(x=>setOpen('m'+m.id+x,true));});render();})()""");pg.wait_for_timeout(600)   # 0.36: карточка модели — по разделам; раскрыты все
     t=pg.inner_text('#app') if pg.query_selector('#app') else pg.inner_text('body')
     ok('как у соперников ≈' in t,'п. 1: в карточке модели — «как у соперников ≈ $…»')
     ok('Для покупателей ≈' in t and 'Открытый кузов' in t,'п. 2: скрытые штрафы и «для покупателей ≈ N% соперника» (открытая народная 1929 года)')

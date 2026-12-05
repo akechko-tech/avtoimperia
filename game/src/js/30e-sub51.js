@@ -18,7 +18,7 @@ const SUB51={
 };
 // «Рынок»: что показывать в обзоре и под страной (h — только у домашней страны)
 const MK9={map:{'sec-world':1},brands:{'fc-shares':1},misc:{'fc-shows':1,'fc-graphs':1,'fc-sup':1,'fc-msup':1},
-  sales:{'fc-mkhome':'h','fc-shares':1,'fc-buyers':'h','fc-comps':'h','fc-mkmoto':'h','fc-mcomps':'h','fc-carshop':'h'},net:{'fc-dealers':1,'fc-adc':'h'},deals:{'fc-deals':1}};
+  sales:{'fc-mkhome':'h','fc-shares':1,'fc-buyers':'h','fc-comps':'h','fc-mkmoto':'h','fc-mcomps':'h','fc-carshop':'h'},net:{'fc-netq':1,'fc-dealers':1,'fc-adc':'h'},deals:{'fc-deals':1}};
 function mk9In(id,ks){for(const k of ks){const v=MK9[k][id];if(v!==undefined)return v;}return undefined;}
 function mk9Key(s){return mk9C(s)==='world'?'world':'c';}
 // карточки, ради которых подраздел и открыт: сворачивать их незачем

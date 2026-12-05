@@ -682,10 +682,20 @@ button.link{background:none;border:0;padding:0;margin:0;color:var(--accent,#f0c7
   .wrap{max-width:1140px;display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:18px;align-items:start}
   .wrap>.top{grid-column:1/-1}
   .wrap>#view{grid-column:1;grid-row:2;min-width:0}
+  .wrap>.empcard[hidden]~#view{grid-column:1/-1}   /* 0.61: полоса империи — только на «Заводе»; в остальных разделах лист занимает всю ширину */
   .wrap>.empcard{grid-column:2;grid-row:2;position:sticky;top:76px;max-height:none;margin:0;padding:12px}
   .empcard .ec-row{min-height:34px;margin-top:6px}
   .empcard .ec-row>span{white-space:normal}
   .empcard .ec-row.tri{display:flex}
+}
+/* 0.61: планшет на боку — нижняя панель одной строкой (музыка · месяц · разделы): по высоте места мало, по ширине — много */
+@media (orientation:landscape) and (min-width:900px) and (max-height:900px){
+  .bar-nav{padding-top:6px}
+  .bar-nav .in{max-width:1140px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.1fr) minmax(0,1.2fr);column-gap:14px;align-items:center}
+  .bar-nav .player{min-width:0;margin:0}
+  .bar-nav .next{margin:0}
+  .bar-nav .tabs{margin-top:0}
+  .wrap{padding-bottom:96px}
 }
 /* кабинет трофеев: полки по годам */
 .trocab .tro-shelf{margin-top:10px;padding-bottom:8px;border-bottom:3px solid rgba(160,110,50,.45);box-shadow:0 3px 0 rgba(0,0,0,.25)}
@@ -6312,6 +6322,58 @@ function capUseHTML(s){const L=s.last,B=L&&L.capBy,X=capMix(s);if(!B&&!X.cars&&!
   const per=s.models.filter(m=>m.status==='prod').map(m=>({n:m.name,u:placesOf(m,s)})).sort((a,b)=>b.u-a.u).slice(0,7).map(x=>`«${esc(x.n)}» ${placesTxt(x.u)}`).join(' · ');
   return `${parts?`<p class="small" style="margin-top:4px">Места в прошлом месяце: ${parts}${tot>0?` (из ${f(X.cap)} мест)`:''}.</p>`:''}${mix?`<p class="small muted" style="margin-top:2px">В нынешней смеси моделей завод выпустит ${mix} в месяц.${per?` Мест на одну машину: ${per} — простая машина занимает одно место.`:''}</p>`:''}`;}
 
+/* ================= 0.61: сеть дилеров двумя кнопками (слово автора 5 декабря 2026) =================
+   «Чтобы я в каждом из меню мог нажать на клавиши, которые бы помогали оптимизировать работу по этому направлению»:
+   «Максимальное покрытие» — добрать сеть до всех городов страны (сколько позволяет способ торговли);
+   «Оптимальная сеть» — столько дилеров, сколько окупается: последний нанятый ещё приносит больше, чем стоит.
+   Счёт — теми же формулами, что и месяц игры: покупатели видят машины по охвату (растёт степенью 0,7 от числа городов с дилером),
+   дилер продаёт не больше своей пропускной способности, завод — не больше свободной мощности и склада; с каждой машины заводу
+   остаётся цена после скидки дилеру, пошлины и доставки минус себестоимость. Наём нового дилера должен вернуться
+   за NET_PAYBACK месяцев — оценка игры (в источниках срока нет). */
+const NET_PAYBACK=24;
+// что остаётся заводу с одной проданной в стране машины (веса — продажи прошлого месяца; без продаж — поровну по моделям)
+function netMargin(s,c){const act=(s.models||[]).filter(m=>m.status==='prod'&&(!m.only||m.only===c));let w=0,v=0;
+  act.forEach(m=>{const k=(m.soldBy&&m.soldBy[c])||0;if(k>0){w+=k;v+=k*(netPer(m,c,s)-unitCost(m,s));}});
+  if(w<=0)act.forEach(m=>{w+=1;v+=netPer(m,c,s)-unitCost(m,s);});
+  return w>0?v/w:0;}
+// сколько машин в месяц завод ещё может дать сверх нынешних продаж: свободная мощность и то, что лежит на складе (склад — за год)
+function netSpare(s){const L=s.last;if(!L)return Infinity;const u=capUtil(s),made=L.made||0,free=u>0.02?made*(1/Math.max(u,0.02)-1):capEff(s);
+  const stock=(s.models||[]).reduce((a,m)=>a+(m.status==='prod'?(m.stock||0):0),0);return Math.max(0,free+stock/12);}
+function netPlan(s,c,spare){const d=dealerCount(s,c),need=Math.max(1,dealerNeed(c,s)),mx=dealerMax(s,c);
+  if(!mx||!(s.models||[]).some(m=>m.status==='prod')||(c!==s.country&&(warCut(s,c)||tradeBan(s,c))))return null;
+  const pot=marketPotential(s,c),tp=dealerTPc(s,c),m=netMargin(s,c),up=dealerUpkeep(s,c),dc=dealerCost(s);if(spare==null)spare=netSpare(s);
+  const raw=n=>Math.min(pot*Math.pow(Math.min(1,n/need),0.7),n*tp),s0=raw(d),sales=n=>Math.min(raw(n),s0+spare);
+  const profit=n=>m*sales(n)-up*n-(n>d?(n-d)*dc/NET_PAYBACK:0),p0=profit(d);
+  // полное покрытие: все города; если и тогда дилеры не успевают обслужить покупателей — до предела сети
+  let full=Math.max(d,Math.min(Math.ceil(need),mx));if(raw(full)>=full*tp-1e-6&&pot*Math.pow(Math.min(1,full/need),0.7)>full*tp)full=Math.max(full,mx);
+  let best=d,bp=p0;for(let n=d+1;n<=mx;n++){const p=profit(n);if(p>bp+1e-6){bp=p;best=n;}}
+  const mk=n=>({n,add:n-d,cost:(n-d)*dc,dS:sales(n)-s0,dP:m*(sales(n)-s0)-up*(n-d),reach:Math.pow(Math.min(1,n/need),0.7)});
+  return {c,d,need:Math.round(need),mx,m,pot,tp,reach:d?Math.pow(Math.min(1,d/need),0.7):0,opt:mk(best),max:mk(full),tight:spare<pot*0.02&&raw(full)>s0+spare+0.5};}
+// страны, где сеть можно нанимать: дома и там, где есть импортёр, отделение или завод
+function netCountries(s){return Object.keys(COUNTRIES).filter(c=>dealerMax(s,c)>0);}
+// «по всем рынкам»: по очереди, от самой выгодной страны; свободная мощность завода делится между странами
+function netPlanAll(s,kind){let spare=netSpare(s);const out=[];
+  netCountries(s).map(c=>netPlan(s,c)).filter(P=>P&&P[kind].add>0).sort((a,b)=>b[kind].dP/Math.max(1,b[kind].cost)-a[kind].dP/Math.max(1,a[kind].cost))
+    .forEach(P0=>{const P=netPlan(s,P0.c,spare);if(!P||P[kind].add<=0)return;out.push(P);spare=Math.max(0,spare-Math.max(0,P[kind].dS));});
+  return out;}
+function netApply(s,c,kind){const L=c==='all'?netPlanAll(s,kind):[netPlan(s,c)].filter(Boolean);let n=0;
+  L.forEach(P=>{if(P[kind].add>0)n+=buyDealers(s,P.c,P[kind].add);});return n;}
+// полоса с двумя кнопками: над карточками страны (c) или над обзором мира (c==='all')
+function netQuickHTML(s,c){if(!s||!s.models||!s.models.some(m=>m.status==='prod'))return '';const dc=dealerCost(s),sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x)));
+  const btn=(kind,lab,add,cost,pri)=>add>0?`<button class="btn sm${pri?' primary':''}" data-act="${kind==='opt'?'netOpt':'netMax'}" data-c="${c}" ${s.cash<dc?'disabled':''}>${lab} · +${fmtN(add)} · ${money(cost)}</button>`:'';
+  if(c==='all'){const O=netPlanAll(s,'opt'),M=netPlanAll(s,'max'),so=(L,k,f)=>L.reduce((a,P)=>a+P[k][f],0);if(!O.length&&!M.length)return '';
+    const oa=so(O,'opt','add'),ma=so(M,'max','add');
+    return `<section class="card netq" id="fc-netall"><div class="row"><span class="label">🏪 Сеть дилеров · все рынки</span><span class="small muted">${fmtN(netCountries(s).reduce((a,k)=>a+dealerCount(s,k),0))} ${plural(netCountries(s).reduce((a,k)=>a+dealerCount(s,k),0),'дилер','дилера','дилеров')}</span></div>
+      <div class="btns" style="margin-top:6px">${btn('opt','Оптимальная сеть',oa,so(O,'opt','cost'),1)}${btn('max','Максимальное покрытие',ma,so(M,'max','cost'),0)}</div>
+      <p class="small muted" style="margin-top:6px">${oa>0?`Оптимальная — пока новый дилер возвращает наём за два года: ≈ +${fmtD(so(O,'opt','dS'))} машин и ${sg(so(O,'opt','dP'))} в месяц (${O.map(P=>COUNTRIES[P.c].name+' +'+fmtN(P.opt.add)).join(', ')}).`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${ma>0?` Полное покрытие: ≈ +${fmtD(so(M,'max','dS'))} машин, ${sg(so(M,'max','dP'))} в месяц.`:''}</p></section>`;}
+  const P=netPlan(s,c);if(!P)return '';const O=P.opt,M=P.max;if(O.add<=0&&M.add<=0)return '';
+  return `<section class="card netq" id="fc-netq"><div class="row"><span class="label">🏪 Сеть · ${esc(COUNTRIES[c].name)}</span><span class="small muted">${fmtN(P.d)} ${plural(P.d,'дилер','дилера','дилеров')} · видят ${Math.round(P.reach*100)}% покупателей</span></div>
+    <div class="btns" style="margin-top:6px">${O.add>0&&O.add===M.add?btn('opt','Оптимальная сеть — она же полное покрытие',O.add,O.cost,1):btn('opt','Оптимальная сеть',O.add,O.cost,1)+btn('max','Максимальное покрытие',M.add,M.cost,O.add<=0)}</div>
+    <p class="small muted" style="margin-top:6px">${O.add>0?`Оптимальная — пока новый дилер возвращает наём за два года: охват ${Math.round(O.reach*100)}%, ≈ +${fmtD(O.dS)} машин и ${sg(O.dP)} в месяц.`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${M.add>0&&M.add!==O.add?` Полное покрытие: охват ${Math.round(M.reach*100)}%, ≈ +${fmtD(M.dS)} машин, ${sg(M.dP)} в месяц.`:''}${P.tight?' <span class="warn">Завод загружен: новым покупателям не хватит машин — сначала мощность.</span>':''}</p></section>`;}
+// «Кто покупает технику для дела» — свёрнутой строкой (слово автора: «настолько не важно… чтобы ушло куда-то вниз, может же и сворачиваться»)
+function horseFold(s,c,M,R0){const h=horseHTML(s,c,M,R0);if(!h)return '';
+  return `<div class="hr"></div>${fold('mkhorse','🚚 Кто покупает технику для дела',h,false,'лавки, перевозки, автобусы, тракторы, армия — сколько фирм берёт вашу машину')}`;}
+
 /* ================= 0.37: АВИАЦИЯ — РАСЧЁТ АЭРОПЛАНА, АВИАЦЕХ, РЫНОК, ВОЕННЫЕ ЗАКАЗЫ =================
    Расчёт по физике полёта (те же числа летают в 3D, 41l-flight.js):
    взлётный вес W = (моторы + топливо + полезный груз) / (1 − доля конструкции); площадь крыла S = W / нагрузка на крыло;
@@ -11117,7 +11179,7 @@ function ownBaseRows(s,k,moto,d){const best=(ownBaseList(s,k,moto)[0]||{}).id,GR
 function ownMineHTML(s){const mine=ownParts(s).concat(s.aeng||[]);if(!mine.length)return '';
   return `<div class="label" style="margin-top:14px">Свои узлы</div>${mine.map(x=>ownItemHTML(s,x)).join('')}`;}
 function openOwn(k,moto){const s=G;ownEnsure(s);
-  const xp=`<button class="linkbtn" data-act="ownXp" style="margin-top:8px;display:block">Опыт компании: ${XP_KEYS.map(q=>`${XP_AREA[q].n.toLowerCase()} ${Math.floor(xpOf(s,q))}`).join(', ')} ${OWN_UI.xp?'▴':'▾'}</button>${OWN_UI.xp?`<div class="card" style="margin-top:6px;background:var(--panel2)">${xpRowsHTML(s)}</div>`:''}`;
+  const xp=`<button class="linkbtn" data-act="ownXp" style="margin-top:8px;display:block">Опыт компании: ${XP_KEYS.map(q=>`${XP_AREA[q].n.toLowerCase()} ${Math.floor(xpOf(s,q))}`).join(', ')} ${OWN_UI.xp?'▴':'▾'}</button>${OWN_UI.xp?`<div class="card" style="margin-top:6px;background:var(--panel2)"><p class="small muted">Опыт открывает приёмы — готовые решения, которые можно вложить в свой узел на шаге 3 (число в скобках — сколько опыта нужно для следующего). Копится выпуском машин, гонками, своими разработками и доводками, работами авиацеха; предел направления — 100. На цену и срок работ опыт не влияет.</p>${xpRowsHTML(s)}</div>`:''}`;
   const head=`<div class="row"><h2>Своя разработка</h2>${X}</div><p class="small muted" style="margin-top:6px">Узел, которого нет у поставщиков. Чем дальше он от того, что умеет история, тем дороже и рискованнее.</p>${xp}`;
   const fromMd=OWN_UI.md!=null?(s.models||[]).find(m=>m.id===OWN_UI.md):null;
   if(!k){ownDraft=null;OWN_UI.pick=false;
@@ -11185,7 +11247,7 @@ function ownItemHTML(s,x){const ae=x.k==='ae',pat=ownPatOn(s,x),cp=x.cp?Object.k
 // «Как посчитано» и карточка модели: что свой узел дал против своей основы
 function ownGain(md,s,x){const b=byId(OWN_CAT[x.k].arr(),x.base);if(!b)return null;const m0={...md,[x.k]:b.id};let S1=1,S0=1;try{S1=classCompare(md,s,s.country).S;S0=classCompare(m0,s,s.country).S;}catch(_){return null;}return {b,dS:S1/Math.max(1e-6,S0),dC:unitCost(md,s)-unitCost(m0,s),op:overpower(m0)&&!overpower(md)};}
 function ownXpHTML(md,s){if(!md||!s||!(s.custom||[]).length)return '';const L=(s.custom||[]).filter(x=>md[x.k]===x.id).map(x=>({x,G:ownGain(md,s,x)})).filter(o=>o.G);if(!L.length)return '';
-  return `<p class="xp-w" style="margin-top:8px">${L.map(o=>`🧪 Свой узел «${esc(o.x.name)}» против основы (${esc(o.G.b.name)}): итог <b class="${o.G.dS>1.002?'good':o.G.dS<0.998?'bad':''}">${o.G.dS>=1?'+':'−'}${Math.abs((o.G.dS-1)*100).toFixed(1).replace('.',',')}%</b>, себестоимость машины <b class="${o.G.dC<-0.5?'good':o.G.dC>0.5?'bad':''}">${o.G.dC>=0?'+':'−'}${money(Math.abs(Math.round(o.G.dC)))}</b>.${o.G.op?' <span class="muted">Основа не держит мотор этой машины — поэтому разница так велика.</span>':''}`).join('<br>')}</p>`;}
+  return `<p class="xp-w" style="margin-top:8px">${L.map(o=>`🧪 Свой узел «${esc(o.x.name)}» вместо покупного «${esc(o.G.b.name)}»: ${Math.abs(o.G.dS-1)<0.0005?'покупатель разницы не видит':`покупатель ценит машину <b class="${o.G.dS>1.002?'good':o.G.dS<0.998?'bad':''}">на ${Math.abs((o.G.dS-1)*100).toFixed(1).replace('.',',')}% ${o.G.dS>=1?'выше':'ниже'}</b>`}, заводу она обходится ${Math.abs(o.G.dC)<0.5?'во столько же':`<b class="${o.G.dC<-0.5?'good':'bad'}">на ${money(Math.abs(Math.round(o.G.dC)))} ${o.G.dC>0?'дороже':'дешевле'}</b>`}.${o.G.op?' <span class="muted">Основа не держит мотор этой машины — поэтому разница так велика.</span>':''}`).join('<br>')}</p>`;}
 function ownModelLine(md,s){const h=ownXpHTML(md,s);/* 0.60, правки 28.11: вход в свою разработку из карточки модели */
   const btn=s.rd&&(md.status==='prod'||md.status==='dev')?`<p class="small" style="margin-top:6px"><button class="btn sm" data-act="ownFromMd" data-id="${md.id}">🧪 Улучшить узел этой модели</button></p>`:'';
   return (h?h.replace('class="xp-w"','class="small"'):'')+btn;}
@@ -21098,7 +21160,7 @@ const UIF={};
 // что свёрнуто — запоминается в сохранении
 // 0.60, правки 28.11 (автор: «меню и подменю километровые; просил подразделы, которые раскрываются»): крупные разделы по умолчанию
 // свёрнуты в строку — страница целиком видна, нужное раскрывается нажатием; раскрытое запоминается, как раньше
-const FOLD60={cap:1,staffc:1,wh:1,fin:1,rdcard:1,dealers:1,adc:1,champs:1,mkmoto:1,mcomps:1,carshop:1,airShop:1,airLines:1,airMkt:1,planlist:1};
+const FOLD60={cap:1,staffc:1,wh:1,fin:1,rdcard:1,dealers:1,adc:1,champs:1,mkmoto:1,mcomps:1,carshop:1,airShop:1,airLines:1,airMkt:1,planlist:1,shares:1};   // 0.61: и «Доли рынка»
 function isOpen(k,def){const f=G&&G.ui&&G.ui.f,v=f&&f[k]!==undefined?f[k]:UIF[k];return v===undefined?!!(def&&!FOLD60[k]):v;}
 function setOpen(k,v){UIF[k]=v;if(G){G.ui=G.ui||{};G.ui.f=G.ui.f||{};G.ui.f[k]=v;}}
 // Карточка, которую можно свернуть: заголовок — кнопка; свёрнутая показывает одну строку итога
@@ -21116,7 +21178,7 @@ function planCard(s){const act=s.models.filter(m=>m.status==='prod');if(!act.len
       ${w?`<p class="small warn" style="margin-top:4px">Машины копятся на складе и дешевеют: снизьте выпуск или цену.</p>`:''}
       ${auto?(isOpen('plan'+md.id)?`<p class="small muted" style="margin-top:4px">Нажмите − или +, чтобы выпускать своё число машин вместо «авто».</p>`:''):`<button class="btn sm" style="margin-top:6px" data-act="planAuto" data-id="${md.id}">Вернуть «авто»</button>`}</div>`;}).join('');
   const wf=whStock(s)/Math.max(1,whCap(s)),made=act.reduce((a,m)=>a+(m.lastMade||0),0),sold=act.reduce((a,m)=>a+(m.lastSold||0),0);
-  return foldCard('planlist',act.length<=3,`<h2>Выпуск</h2><span class="label">${act.length} ${plural(act.length,'модель','модели','моделей')} · ${act.every(isMoto)?'мотоциклов':act.some(isMoto)?'машин и мотоциклов':'машин'} в месяц</span>`,`${rows}
+  return foldCard('planlist',false,`<h2>Выпуск и склад</h2><span class="label">${act.length} ${plural(act.length,'модель','модели','моделей')} · ${act.every(isMoto)?'мотоциклов':act.some(isMoto)?'машин и мотоциклов':'машин'} в месяц</span>`,`${rows}
     <div class="row small" style="margin-top:8px"><span class="muted">Склад: ${fmtN(whStock(s))} из ${fmtN(whCap(s))} мест</span><span class="num ${wf>0.9?'warn':''}">${Math.round(wf*100)}%</span></div><div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,wf*100)}%;background:var(--${wf>0.9?'warn':'brass'})"></i></div>
     <p class="small muted" style="margin-top:8px">Цвет названия — какая машина против соперников класса: <span class="good">зелёная — лучше</span>, <span class="warn">жёлтая — наравне</span>, <span class="bad">красная — хуже</span>. «Авто» — завод делает столько, сколько берут покупатели, и не больше, чем поместится на складе.</p>`,
     `выпуск ${fmtN(made)} · продано ${fmtN(sold)} · склад ${Math.round(wf*100)}% · ${act.map(md=>{const TT=techTone(md,s);return `<span class="${TT.tone}">${esc(md.name)}</span>`;}).join(', ')}`);}
@@ -21176,8 +21238,8 @@ function priceLine(md,s){if(md.status!=='prod')return '';const a=priceFc(md,s,md
   const A=fcAfter(s,a),B=b?fcAfter(s,b):null,N=modelNet(md,s,a),NB=b?modelNet(md,s,b):null;
   // 0.48: нетто по этой модели (её маржа минус её доля общих расходов по выручке), а итог всей фирмы — отдельной строкой
   return `<div class="pfc"><div>Продажи в мес.<b>${fmtD(a.d)}${dl(a.d,b&&b.d)}</b></div><div>Маржа<b class="${a.m<0?'bad':''}">${money(a.m)}${dl(a.m,b&&b.m)}</b></div><div>${many?'Прибыль модели':'Прибыль'}<small>до конторы и сети</small><b class="${N.gross<0?'bad':''}">${money(N.gross)}${dl(N.gross,NB&&NB.gross)}</b></div></div>
-    <p class="small" style="margin-top:4px">Нетто по модели в месяц: <b class="${N.net<0?'bad':'good'}">${money(N.net)}</b>${NB?dl(N.net,NB.net):''} <span class="muted">· минус её доля общих расходов ${money(N.over)} (${Math.round(N.sh*100)} % по выручке: контора ${money(N.parts.adm)}, сеть ${money(N.parts.dlr)}, завод ${money(N.parts.ovh)}, остальное ${money(N.parts.rest)})${N.tax>0?`, налог ${money(N.tax)}`:''}</span></p>
-    <p class="small muted" style="margin-top:2px">${many?'Вся фирма после всех расходов':'После всех расходов'}: <b class="${A.after<0?'bad':''}">${money(A.after)}</b>${B?dl(A.after,B.after):''}${many?' · прибыль марки до конторы и сети '+money(a.brand):''}</p>
+    <details class="how"><summary>Нетто модели: <b class="${N.net<0?'bad':'good'}">${money(N.net)}</b> в месяц · как посчитано</summary><p class="small" style="margin-top:4px">Нетто по модели в месяц: <b class="${N.net<0?'bad':'good'}">${money(N.net)}</b>${NB?dl(N.net,NB.net):''} <span class="muted">· минус её доля общих расходов ${money(N.over)} (${Math.round(N.sh*100)} % по выручке: контора ${money(N.parts.adm)}, сеть ${money(N.parts.dlr)}, завод ${money(N.parts.ovh)}, остальное ${money(N.parts.rest)})${N.tax>0?`, налог ${money(N.tax)}`:''}</span></p>
+    <p class="small muted" style="margin-top:2px">${many?'Вся фирма после всех расходов':'После всех расходов'}: <b class="${A.after<0?'bad':''}">${money(A.after)}</b>${B?dl(A.after,B.after):''}${many?' · прибыль марки до конторы и сети '+money(a.brand):''}</p></details>
     ${a.lim&&a.want>a.d*1.02+0.3?`<p class="small warn" style="margin-top:2px">Хотят купить ${fmtD(a.want)} в мес., но ${a.lim==='plant'?'завод не успеет выпустить больше':'дилеры не успеют продать больше'} — прогноз считает только то, что правда продастся.</p>`:''}
     ${b?`<p class="small muted" style="margin-top:2px">Сравнение — с ценой в начале месяца (${money(md.pPrev)}).${Math.abs(dO)>=1?` Другие ваши модели: ${dO<0?'−':'+'}${fmtD(Math.abs(dO))} машин в мес. — ${dO<0?'часть покупателей ушла к этой модели':'часть покупателей вернулась к ним'}.`:''}</p>`:''}`;}
 // 0.34: лучшая цена — по прибыли после всех расходов (контора растёт с выручкой и выпуском — дешёвый объём ей дорог)
@@ -21206,15 +21268,16 @@ function vModels(){
     if(md.status==='prod'&&open){const dl=dutyLines(md,s);el=fold(fk('pt'),'Выгодная цена: −10% · сейчас · +10%',isOpen(fk('pt'),false)?priceTable(md,s,true):'',false,'продажи и прибыль при другой цене')+(dl?fold(fk('du'),'По странам: цена и маржа с машины',dl,false,Object.keys(COUNTRIES).filter(c=>c!==s.country&&dealerCount(s,c)>0).map(c=>COUNTRIES[c].name).join(', ')):'');}
     // 0.34: подсказка — цена равного спроса (при ней продастся как машина «как у соперника» по цене класса); «типичная» refPrice завышала цену хороших машин
     const EQ=md.status==='prod'||md.status==='sale'?eqPrice(md,s):null;
-    const ctl=md.status!=='off'&&md.status!=='dev'?`<div class="row ctl" style="margin-top:10px"><div><span class="label">Цена</span><p class="small muted">${EQ?`как у соперников ≈ <span class="num">${money(Math.round(EQ.P/10)*10)}</span>`:`типичная для такой машины ≈ <span class="num">${money(ref)}</span>`}</p></div><div class="step"><button data-act="price" data-id="${md.id}" data-d="-1" aria-label="Снизить цену">−</button><span>${money(md.price)}</span><button data-act="price" data-id="${md.id}" data-d="1" aria-label="Поднять цену">+</button></div></div>${EQ&&EQ.kink?`<p class="small warn" style="margin-top:2px">Ниже 85% цены класса (${money(Math.round(EQ.fair/10)*10)}) скидка работает в 2,5 раза слабее.</p>`:''}${priceLine(md,s)}${el}`:'';
+    const ctl=md.status!=='off'&&md.status!=='dev'?`<div class="row ctl" style="margin-top:10px"><div><span class="label">Цена</span><p class="small muted">${EQ?`как у соперников ≈ <span class="num">${money(Math.round(EQ.P/10)*10)}</span>`:`типичная для такой машины ≈ <span class="num">${money(ref)}</span>`}</p></div><div class="step"><button data-act="price" data-id="${md.id}" data-d="-1" aria-label="Снизить цену">−</button><span>${money(md.price)}</span><button data-act="price" data-id="${md.id}" data-d="1" aria-label="Поднять цену">+</button></div></div>${EQ&&EQ.kink?`<p class="small warn" style="margin-top:2px">Ниже 85% цены класса (${money(Math.round(EQ.fair/10)*10)}) скидка работает в 2,5 раза слабее.</p>`:''}${priceLine(md,s)}`:'';
     const cmpRows=CHAR_K.filter(k=>C.W[k]>0).map(k=>cmpRowHTML(k,C,md.id)).join('');
     // заголовок: картинка, название (цвет — как машина против соперников), класс, итог месяца
     const sub=md.status==='prod'?`спрос ${fmtD(md.lastDem||0)} · продано ${fmtN(md.lastSold||0)} · маржа ${money(margin)}`:md.status==='dev'?`в разработке ещё ${md.devLeft} мес.`:md.status==='sale'?`на складе ${fmtN(md.stock)}`:`всего продано ${fmtN(md.totalSold)}`;
     const head=`<span class="mh"><span class="mthumb">${carArt(md,{thumb:1})}</span><span class="mt"><b class="${TT.tone}">${md.legend?'★ ':''}${esc(md.name)}</b><small>${esc(KIND_NAME[rivalKind(md)])} · ${isTruck(md)?(TH?esc(TH.txt):Math.round(TT.r*100)+'% соперника'):Math.round(TT.r*100)+'% соперника'}</small><small>${sub}</small></span></span>${pill}`;
-    const body=open?`
-      ${ctl}
-      <div class="meta"><div>Спрос<b>${md.status==='prod'?fmtD(md.lastDem):'—'}</b></div><div>Продано<b>${md.status==='prod'?fmtN(md.lastSold):'—'}</b></div><button class="mx" data-act="chx" data-k="cost" data-id="${md.id}" aria-label="Себестоимость: как посчитано">Себест.<i class="xi">i</i><b>${money(uc)}</b></button><div>Маржа<b class="${margin<0?'bad':''}">${money(margin)}</b>${md.status==='prod'?`<small class="${margin-offPer<0?'bad':'muted'}">после конторы ${money(margin-offPer)}</small>`:''}</div></div>
-      ${typeof sportFixLine==='function'?sportFixLine(md,s):''}${typeof eqCardLine==='function'?eqCardLine(md,s):''}${lostLine(md)}${truckHint(md,s)}${stockWarn(md)?'<p class="small warn" style="margin-top:6px">Машины копятся на складе и дешевеют: снизьте выпуск или цену.</p>':''}${overpower(md)?'<p class="small bad" style="margin-top:6px">Мотор слишком мощный для рамы: поломки бьют по репутации.</p>':''}
+    // 0.61 (слово автора 5 декабря: «избыточная информация по модели… мне здесь важна продажи, маржа — вот это сверху; всё остальное можно скрыть,
+    // снять с производства — там, внизу»): сверху продажи, спрос, себестоимость и маржа, под ними цена и то, с чем надо что-то делать;
+    // цена по странам, себестоимость, соперники, устройство и вид — одной строкой «Подробнее». У модели в разработке всё открыто, как раньше.
+    const more=()=>`<div class="meta"><div>Продано<b>${md.status==='prod'?fmtN(md.lastSold):'—'}</b></div><div>Спрос<b>${md.status==='prod'?fmtD(md.lastDem):'—'}</b></div><button class="mx" data-act="chx" data-k="cost" data-id="${md.id}" aria-label="Себестоимость: как посчитано">Себест.<i class="xi">i</i><b>${money(uc)}</b></button><div>Маржа<b class="${margin<0?'bad':''}">${money(margin)}</b>${md.status==='prod'?`<small class="${margin-offPer<0?'bad':'muted'}">после конторы ${money(margin-offPer)}</small>`:''}</div></div>
+      ${el}
       ${(md.raceBoost||0)>mi(s)?'<p class="small good" style="margin-top:6px">Слава гоночной победы: покупатели выбирают вас охотнее</p>':''}
       ${md.dv&&md.status!=='off'&&md.status!=='dev'&&typeof dvCardHTML==='function'?dvCardHTML(md,s):''}
       ${(md.rr||0)>0.002?`<p class="small good" style="margin-top:6px">🏁 Доведена гонками: поломок меньше на ${Math.round(md.rr*100)}%, мощность +${(Math.round((md.rp||0)*1000)/10).toString().replace('.',',')}%</p>`:''}
@@ -21227,7 +21290,11 @@ function vModels(){
         ${md.legend&&LEGEND_BY[md.legend]?`<p class="small good" style="margin-top:6px">★ Легенда марки: ${esc(legendFxText(LEGEND_BY[md.legend]))}</p>`:''}${md.from?`<p class="small muted" style="margin-top:6px">🤝 Конструкция поглощённой марки «${esc(md.from)}»: права на модель и технологии — ваши, машина выходит под маркой «${esc(s.company)}».</p>`:''}
 `,false,specShort(md,s))}
       ${fold(fk('ar'),'Как выглядит',`<div class="carbox${enter}">${carArt(md,{anim:md.status==='prod'})}</div>${carGallery(md)}`,false,'рисунок и виды со всех сторон')}
-      <div class="row small muted" style="margin-top:10px"><span>Всего продано</span><span class="num">${md.totalSold.toLocaleString('ru-RU')}</span></div>
+      <div class="row small muted" style="margin-top:10px"><span>Всего продано</span><span class="num">${md.totalSold.toLocaleString('ru-RU')}</span></div>`;
+    const body=open?`
+      ${ctl}
+      ${typeof sportFixLine==='function'?sportFixLine(md,s):''}${typeof eqCardLine==='function'?eqCardLine(md,s):''}${lostLine(md)}${truckHint(md,s)}${stockWarn(md)?'<p class="small warn" style="margin-top:6px">Машины копятся на складе и дешевеют: снизьте выпуск или цену.</p>':''}${overpower(md)?'<p class="small bad" style="margin-top:6px">Мотор слишком мощный для рамы: поломки бьют по репутации.</p>':''}
+      ${md.status==='dev'?more():fold(fk('more'),'Подробнее',isOpen(fk('more'),false)?more():'',false,'цена по странам, себестоимость, против соперников, устройство, вид')}
       ${md.status==='prod'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="retire" data-id="${md.id}">Снять с производства</button></div>`:''}
       ${md.status==='sale'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="saleNow" data-id="${md.id}">Отдать остаток перекупщикам (−50%)</button></div>`:''}
       ${md.status==='off'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="revive" data-id="${md.id}">Вернуть в производство</button></div>`:''}`:ctl;
@@ -21237,7 +21304,7 @@ function vModels(){
   const L=s.models.slice().sort((a,b)=>ord[a.status]-ord[b.status]||b.id-a.id),live=L.filter(m=>m.status!=='off'),off=L.filter(m=>m.status==='off');
   const offCard=off.length?foldCard('offmodels',false,`<h2>Снятые</h2><span class="label">с производства · ${off.length}</span>`,`<div class="offlist">${off.map(card).join('')}</div>`,off.map(m=>esc(m.name)).join(', ')):'';
   const newBtn=(canDesign(s,'car')||canDesign(s,'moto')?`<button class="btn primary block" data-act="design">+ Новая модель</button>`:'')+(s.motoStart?lineEmptyCard(s,'car'):'');
-  return `${advisorCard(s,'models')}${planCard(s)}${trialCardHTML(s)}${rdCardHTML(s)}${newBtn}${live.map(card).join('')}${lineOn(s,'car')?legendCardHTML(s):''}<p class="small muted" style="padding:0 4px">Похожие модели одной марки отбирают покупателей друг у друга: выгоднее разные машины для разных классов, чем несколько одинаковых.${mv?' Мотоцикл и мотоцикл с коляской — свои покупатели: одиночку берут молодые люди и почтальоны, с коляской — семьи, которым машина не по карману; дешёвый автомобиль отбирает у мотоцикла покупателей.':''} Нажмите на модель, чтобы развернуть или свернуть описание.</p>${ordersCard(s)}${offCard}`;
+  return `${advisorCard(s,'models')}${priceQuickHTML(s)}${trialCardHTML(s)}${rdCardHTML(s)}${newBtn}${live.map(card).join('')}${planCard(s)}${lineOn(s,'car')?legendCardHTML(s):''}<p class="small muted" style="padding:0 4px">Похожие модели одной марки отбирают покупателей друг у друга: выгоднее разные машины для разных классов, чем несколько одинаковых.${mv?' Мотоцикл и мотоцикл с коляской — свои покупатели: одиночку берут молодые люди и почтальоны, с коляской — семьи, которым машина не по карману; дешёвый автомобиль отбирает у мотоцикла покупателей.':''} Нажмите на модель, чтобы развернуть или свернуть описание.</p>${ordersCard(s)}${offCard}`;
 }
 function techRows(arr,s,extra){return arr.map(x=>`<div class="tech ${x.y<=s.y?'':'off'}"><span class="num">${x.y<=1895?'—':x.y}</span><span>${x.name}</span><span class="num">${extra(x)}</span></div>`).join('');}
 // Сколько продавали бы ваши модели в стране при полной сети дилеров
@@ -21366,17 +21433,18 @@ function vMarket(){
   const mo=false;
   // 0.36: фирма делает только мотоциклы — сначала её рынок мотоциклов, рынок машин ниже и свёрнут («Ваши 0» сбивал с толку)
   const mOnly=motoVis(s)&&!lineOn(s,'car'),mH=L?(L.mhome||0):0;
-  return `${advisorCard(s,'market')}${chalCard(s,'market')}${mOnly?vMarketMoto('mk'):''}${foldCard('mkhome',!mOnly,`<h2>${mOnly?'🚗 Машины · ':''}${COUNTRIES[home].name}</h2><span class="pill ${e.tone}">${e.label}</span>`,`
+  return `${advisorCard(s,'market')}${chalCard(s,'market')}${netQuickHTML(s,'all')}${netQuickHTML(s,mk9C(s)==='world'?home:mk9C(s))}
+  ${foldCard('dealers',true,'<h2>Нанять дилеров · экспорт</h2>',`<div style="margin-top:2px">${net}</div>
+    <details class="how"><summary>Как устроена сеть</summary><p class="small muted" style="margin-top:6px">Дилер — торговец в своём городе: покупает у вас машины со скидкой ${Math.round(dMargin(s)*100)}%, продаёт их и чинит. Где нет вашего дилера, там машину не купить; больше дилеров, чем городов с покупателями, не бывает. Первые дилеры открываются в больших городах и сразу видят большую часть покупателей. Когда спрос растёт, дилеры сами нанимают продавцов, а к марке, которая хорошо продаётся, новые города просятся сами. Новый дилер — ${money(dc)} (разъездные агенты, вывеска, демонстрационная машина), поддержка ${money(dealerUpkeep(s))} в месяц. За границей сначала нужен импортёр, потом своё отделение и сборочный завод; покупатель там платит пошлину, а вы — доставку (по Европе ${money(40*cpi(s))}, через Атлантику ${money(90*cpi(s))}). Пошлины меняются по годам — смотрите карту «Мир».</p></details>`,`дома ${fmtN(dealerCount(s,home))} ${plural(dealerCount(s,home),'дилер','дилера','дилеров')} · покупателей видят ${Math.round(reachOf(s,home)*100)}%${nAb?` · за границей: ${nAb} ${plural(nAb,'страна','страны','стран')}`:''}`)}
+  ${mo?'':dealsCard(s)}
+  ${mOnly?vMarketMoto('mk'):''}${foldCard('mkhome',!mOnly,`<h2>${mOnly?'🚗 Машины · ':''}${COUNTRIES[home].name}</h2><span class="pill ${e.tone}">${e.label}</span>`,`
     ${mOnly?`<p class="small muted" style="margin-top:6px">Ваша фирма пока делает мотоциклы — их продажи в разделе «Мотоциклы» выше. Машины появятся, когда построите автомобильный цех (вкладка «Завод»).</p>`:''}
     <div class="meta"><div>Рынок/мес<b>${fmtD(M&&M.size?M.size:SEGK.reduce((a,g)=>a+R0.segs[g].inc,0))}</b></div><div>${mH&&!mOnly?'Ваши машины':'Ваши'}<b>${L?fmtN(L.homeSold):'—'}</b>${mH&&!mOnly?`<small>+ ${fmtN(mH)} мотоциклов</small>`:''}</div><div>Доля<b>${L?pct(L.share,1):'—'}</b></div><div>Цены к 1913<b>${Math.round(cpi(s)*100)}%</b></div></div>${home==='us'&&s.y<1905?'<p class="small warn" style="margin-top:8px">Богатых семей в Америке много, но дороги плохи, и машины пока берут неохотно. Во Франции машины уже в моде: откройте там дилеров ниже, пошлина невелика.</p>':''}${home==='it'&&s.y<1905?'<p class="small warn" style="margin-top:8px">Богатых семей в Италии мало, свой рынок крошечный. Продавайте и за границей: во Франции покупателей в разы больше, пошлина — 12%.</p>':''}<div class="hr"></div>
     <table class="pl"><tr><th>Класс</th><th class="n">Рынок</th><th class="n">Вы</th><th class="n">Доля</th><th class="n">Цена</th></tr>${segRows}</table>
-    <p class="small muted" style="margin-top:10px">Сколько машин купили в прошлом месяце у всех марок и у вас. Весной и летом покупают охотнее. Класс машины задают кузов и оснащение; цена — типичная для класса. Грузовые машины берут фирмы и ведомства: для своих перевозок они выбирают машину, на которой дешевле тонно-километр.</p>${horseHTML(s,home,M,R0)}`,`рынок ${fmtD(M&&M.size?M.size:SEGK.reduce((a,g)=>a+R0.segs[g].inc,0))} в месяц · ваши ${L?fmtN(L.homeSold):'—'} · доля ${L?pct(L.share,1):'—'}`)}
+    <details class="how"><summary>Как читать таблицу</summary><p class="small muted" style="margin-top:6px">Сколько машин купили в прошлом месяце у всех марок и у вас. Весной и летом покупают охотнее. Класс машины задают кузов и оснащение; цена — типичная для класса. Грузовые машины берут фирмы и ведомства: для своих перевозок они выбирают машину, на которой дешевле тонно-километр.</p></details>${horseFold(s,home,M,R0)}`,`рынок ${fmtD(M&&M.size?M.size:SEGK.reduce((a,g)=>a+R0.segs[g].inc,0))} в месяц · ваши ${L?fmtN(L.homeSold):'—'} · доля ${L?pct(L.share,1):'—'}`)}
   ${mOnly?'':vMarketMoto('mk')}
-  ${foldCard('dealers',true,'<h2>Нанять дилеров · экспорт</h2>',`<div style="margin-top:2px">${net}</div>
-    <details class="how"><summary>Как устроена сеть</summary><p class="small muted" style="margin-top:6px">Дилер — торговец в своём городе: покупает у вас машины со скидкой ${Math.round(dMargin(s)*100)}%, продаёт их и чинит. Где нет вашего дилера, там машину не купить; больше дилеров, чем городов с покупателями, не бывает. Первые дилеры открываются в больших городах и сразу видят большую часть покупателей. Когда спрос растёт, дилеры сами нанимают продавцов, а к марке, которая хорошо продаётся, новые города просятся сами. Новый дилер — ${money(dc)} (разъездные агенты, вывеска, демонстрационная машина), поддержка ${money(dealerUpkeep(s))} в месяц. За границей сначала нужен импортёр, потом своё отделение и сборочный завод; покупатель там платит пошлину, а вы — доставку (по Европе ${money(40*cpi(s))}, через Атлантику ${money(90*cpi(s))}). Пошлины меняются по годам — смотрите карту «Мир».</p></details>`,`дома ${fmtN(dealerCount(s,home))} ${plural(dealerCount(s,home),'дилер','дилера','дилеров')} · покупателей видят ${Math.round(reachOf(s,home)*100)}%${nAb?` · за границей: ${nAb} ${plural(nAb,'страна','страны','стран')}`:''}`)}
   ${vMarketMoto('comps')}
   ${mo?'':sharesCard(s)}
-  ${mo?'':dealsCard(s)}
   ${mo?'':foldCard('buyers',false,'<h2>Покупатели</h2>',`
     <div class="meta"><div>Семей<b>${fmtN(H)}</b></div><div>Доход семьи<b>${money(inc.med)}</b></div><div>Машин на дорогах<b>${fmtN(fleet)}</b></div><div>С машиной<b>${pct(Math.min(1,fleet/H),fleet/H<0.01?2:1)}</b></div></div>
     <p class="small muted" style="margin-top:6px">Доход — у средней семьи за год: половина семей беднее. Богатейшие 1% получают от ${money(topIncome(inc,0.01))} в год.</p>
@@ -21438,7 +21506,7 @@ function render(){
   // 0.37: авиатор (только аэропланы) — свои вкладки; у автомобильной фирмы — раздел авиацеха на каждой вкладке
   airNav();try{if(tab==='market'&&typeof subOn==='function'&&subOn(s))mk9Sync(s);}catch(_){}document.getElementById('view').innerHTML=airOnly(s)?airView(tab):airSwitchOn(s)&&tab!=='log'?lineSwitchHTML(s)+(uiLine==='air'?airSubView(s,tab):tab==='plant'?vPlant():tab==='models'?vModels():tab==='market'?vMarket():vRace()):tab==='plant'?vPlant()+airPlantCard(s):tab==='models'?vModels()+airModelsCard(s):tab==='market'?vMarket()+airMarketCard(s):tab==='race'?vRace()+airSkyCard(s):vLog();
   try{subApply(s);}catch(e){console.warn('sub',e);}   // 0.51, этап 9: сверху выбор подраздела, ниже только выбранное (30e-sub51.js)
-  {const es=document.getElementById('empStrip');if(es){es.innerHTML=empireStrip(s);es.hidden=tab==='log'&&!wideLand();es.classList.remove('flash');if(EC_FLASH&&!REDUCE){void es.offsetWidth;es.classList.add('flash');}}}
+  {const es=document.getElementById('empStrip');if(es){es.innerHTML=empireStrip(s);es.hidden=tab!=='plant';/* 0.61, слово автора: «повторять самую верхнюю строку в каждом из разделов не надо, только в первом, где заводы» */es.classList.remove('flash');if(EC_FLASH&&!REDUCE){void es.offsetWidth;es.classList.add('flash');}}}
   document.body.dataset.tab=tab;
   if(tab==='plant')plantAnim();
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
@@ -21863,7 +21931,7 @@ const SUB51={
 };
 // «Рынок»: что показывать в обзоре и под страной (h — только у домашней страны)
 const MK9={map:{'sec-world':1},brands:{'fc-shares':1},misc:{'fc-shows':1,'fc-graphs':1,'fc-sup':1,'fc-msup':1},
-  sales:{'fc-mkhome':'h','fc-shares':1,'fc-buyers':'h','fc-comps':'h','fc-mkmoto':'h','fc-mcomps':'h','fc-carshop':'h'},net:{'fc-dealers':1,'fc-adc':'h'},deals:{'fc-deals':1}};
+  sales:{'fc-mkhome':'h','fc-shares':1,'fc-buyers':'h','fc-comps':'h','fc-mkmoto':'h','fc-mcomps':'h','fc-carshop':'h'},net:{'fc-netq':1,'fc-dealers':1,'fc-adc':'h'},deals:{'fc-deals':1}};
 function mk9In(id,ks){for(const k of ks){const v=MK9[k][id];if(v!==undefined)return v;}return undefined;}
 function mk9Key(s){return mk9C(s)==='world'?'world':'c';}
 // карточки, ради которых подраздел и открыт: сворачивать их незачем
@@ -21922,6 +21990,37 @@ function openJump(){openSheet(jumpSheetHTML(G));}
 function jumpTo(s,t,k,mk){tab=t;if(t==='log'&&typeof subSet==='function'&&(k==='emp'||k==='film')){try{subSet(s,'log',k);}catch(_){}}
   else{setOpen(k,true);if(t==='market'&&typeof mk9Set==='function'){try{mk9Set(s,mk==='world'?'world':s.country);}catch(_){}}}
   save();render();try{const el=document.getElementById('fc-'+k)||document.getElementById('sec-'+k)||document.getElementById(k);if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});else window.scrollTo(0,0);}catch(_){}}
+
+/* ================= 0.61: цены всех моделей двумя кнопками (слово автора 5 декабря 2026) =================
+   «Две кнопки. Не на каждой модели, а в целом в этом подразделе: максимальные продажи либо максимальная прибыль,
+   чтобы я не по каждой модели лазил».
+   «Максимальная прибыль» — каждой модели цена, при которой прибыль всей марки наибольшая (тот же расчёт, что у совета помощника:
+   bestPriceFor — с очередью, пределом завода и тем, что модели одной марки отбирают покупателей друг у друга).
+   «Максимальные продажи» — каждой модели самая низкая цена, при которой марка ещё продаёт больше машин (ниже завод и дилеры уже
+   не успевают), машина окупает себя с запасом 4 % (тот же запас, что в расчёте помощника), а фирма после всех расходов не уходит
+   в убыток; дешевле — раздача себе в убыток.
+   Счёт идёт по нажатию (десятки расчётов рынка), итог и прежние цены помнятся до конца месяца — их можно вернуть. */
+function priceFirmFc(s){const act=(s.models||[]).filter(m=>m.status==='prod');if(!act.length)return null;const f=brandFc(act[0],s,act[0].price);return {cars:f.cars||0,after:fcAfter(s,f).after};}
+function salesPriceFor(md,s){const dm=dMargin(s),st=Math.max(5,Math.round(md.price*0.05/5)*5);let best={p:md.price,cars:-1},A0=null;
+  for(let k=0;k<=14;k++){const p=Math.round((md.price-st*k)/5)*5;if(p<priceFloor(md,s)||p<20)break;const f=brandFc(md,s,p),A=fcAfter(s,f).after;if(A0===null)A0=A;
+    if(p*(1-dm)<(f.uc||unitCost(md,s))*1.04)break;                       // машина перестаёт окупать себя
+    if(k>0&&A<Math.min(0,A0))break;                                      // фирма после всех расходов уходит в убыток (или глубже в убыток, чем сейчас)
+    if((f.cars||0)>best.cars*1.003+0.5)best={p,cars:f.cars||0};else if(k>1)break;}   // марка больше не продаёт больше — дальше незачем
+  return best.p;}
+function priceAllApply(s,kind){const act=(s.models||[]).filter(m=>m.status==='prod');if(!act.length)return null;
+  const prev={},b=priceFirmFc(s);act.forEach(m=>prev[m.id]=m.price);
+  if(kind==='profit'){for(let pass=0;pass<3;pass++){let ch=0;act.forEach(m=>{const bp=bestPriceFor(m,s);if(bp&&bp.price&&bp.price!==m.price&&bp.gain>0.002){m.price=bp.price;ch++;}});if(!ch)break;}}
+  else act.forEach(m=>{m.price=salesPriceFor(m,s);});
+  const n=act.filter(m=>m.price!==prev[m.id]).length,a=priceFirmFc(s);
+  act.forEach(m=>{if(m.price!==prev[m.id]){m.pPrev=prev[m.id];m.pPrevM=mi(s);}});
+  s.ui=s.ui||{};s.ui.pq={m:mi(s),kind,prev,n,b,a};return s.ui.pq;}
+function priceAllUndo(s){const Q=s.ui&&s.ui.pq;if(!Q||Q.m!==mi(s))return false;(s.models||[]).forEach(m=>{if(Q.prev[m.id]!=null&&m.status==='prod')m.price=Q.prev[m.id];});delete s.ui.pq;return true;}
+function priceQuickHTML(s){const act=(s.models||[]).filter(m=>m.status==='prod');if(!act.length)return '';const Q=s.ui&&s.ui.pq&&s.ui.pq.m===mi(s)?s.ui.pq:null;
+  const sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x)));
+  const res=Q?`<p class="small" style="margin-top:6px">${Q.kind==='profit'?'Цены на наибольшую прибыль':'Цены на наибольшие продажи'}: ${Q.n?`изменено ${Q.n} из ${act.length}`:'менять нечего — цены уже такие'}.${Q.n&&Q.a&&Q.b?` Прогноз: продажи ≈ ${fmtD(Q.b.cars)} → <b>${fmtD(Q.a.cars)}</b> в месяц, после всех расходов ${sg(Q.b.after)} → <b class="${Q.a.after>=Q.b.after?'good':'warn'}">${sg(Q.a.after)}</b>.`:''}${Q.n?` <button class="link" data-act="priceUndo">вернуть прежние цены</button>`:''}</p>`
+    :`<p class="small muted" style="margin-top:6px">Одной кнопкой — цены всех моделей в выпуске. Продажи: дешевле, пока завод и дилеры успевают, а фирма не в убытке. Прибыль: цена, при которой марка зарабатывает больше всего.</p>`;
+  return `<section class="card netq" id="sec-priceq"><div class="row"><span class="label">🏷 Цены всех моделей</span><span class="small muted">${act.length} в выпуске</span></div>
+    <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="priceAll" data-k="sales">Максимальные продажи</button><button class="btn sm primary" data-act="priceAll" data-k="profit">Максимальная прибыль</button></div>${res}</section>`;}
 
 /* ================= SHEETS ================= */
 const sheet=document.getElementById('sheet'),sb=document.getElementById('sheetBody');
@@ -22508,7 +22607,7 @@ if(typeof sb!=='undefined'&&sb)sb.addEventListener('scroll',xpopScroll,{passive:
 window.addEventListener('resize',()=>xpopClose());
 
 /* ================= MAIN MENU ================= */
-const GAME_VER='0.60';
+const GAME_VER='0.61';
 const MS=document.getElementById('menuScreen');
 function showMainMenu(){
   stopAuto&&stopAuto();closeSheet();closePaper();document.querySelector('.wrap').hidden=true;document.querySelector('.bar-nav').hidden=true;
@@ -23674,6 +23773,7 @@ function nearTrack(trk,x,z,rad,skip){const cx=Math.floor(x/30),cz=Math.floor(z/3
       const A=P[j0],B=P[j1],dx=B[0]-A[0],dz=B[2]-A[2],l2=dx*dx+dz*dz||1;let t=((x-A[0])*dx+(z-A[2])*dz)/l2;t=t<0?0:t>1?1:t;const qx=A[0]+dx*t-x,qz=A[2]+dz*t-z;if(qx*qx+qz*qz<rad*rad)return true;}}}
   return false;}
 // Твёрдые предметы: круг (r) или прямоугольник [вдоль дороги, поперёк, сдвиг вдоль, сдвиг к дороге] — как у 3D-моделей
+const APEX_CLEAR={lamp:1,pole:1,sign:1,km:1,verst:1,post:1,flagp:1,cboard:1,gend:1,photo:1,marsh:1,cart:1,crowd:1};
 const SOLID={plane:{r:0.5},oak:{r:0.6},elm:{r:0.5},poplar:{r:0.32},cypress:{r:0.3},olive:{r:0.45},pine:{r:0.35},fir:{r:0.35},birch:{r:0.25},palm:{r:0.32},
   bush:{r:1.0},rock:{r:1.6},hay:{r:1.8},dune:{r:3.4},cliff:{box:[10.5,4.4]},fence:{box:[5,0.12]},wall:{box:[5,0.35]},hedge:{box:[5.8,0.8]},vine:{box:[5.5,0.5]},
   pole:{r:0.16},km:{r:0.3},sign:{r:0.14},gstone:{r:0.22},rgate:{r:0.2},rhut:{box:[2.2,1.8]},lamp:{r:0.16},cart:{box:[2.8,0.95,-0.35]},billboard:{box:[4,0.25]},verst:{r:0.2},well:{r:0.8},stog:{r:1.7},fence_ru:{box:[5,0.12]},cactus:{r:0.9},agave:{r:0.7},
@@ -23743,6 +23843,10 @@ function placeScenery(trk,rnd){
   const {n,W,cfg,pts,N}=trk,set=SCEN_SETS[cfg.host],spr=trk.spr;trk.town=new Uint8Array(n);for(let i=0;i<n;i++){spr.push([]);trk.bar.push(null);}
   const LMs=trk.lm=landmarksOf(trk);
   const add=(i,t,off,v,kind,colR)=>{i=((i%n)+n)%n;const p=pts[i],nn=N[i],x=p[0]+nn[0]*off,z=p[2]+nn[1]*off;
+    // 0.61 (слово автора о шпильке Монако: «начинаю раньше поворачивать… он это считает как удар в столб, хотя там столба нет»):
+    // у внутренней кромки крутого поворота (радиус меньше 45 м) фонарей, столбов, знаков, телег и людей у самой дороги не ставим —
+    // срезать по обочине можно, как это и делали гонщики
+    if(APEX_CLEAR[t]&&Math.abs(off)<W/2+5&&Math.abs(trk.K[i])>1/45){const a=pts[(i+3)%n],b=pts[(i-3+n)%n],cx=a[0]+b[0]-2*p[0],cz=a[2]+b[2]-2*p[2];if((cx*nn[0]+cz*nn[1])*off>0)return false;}
     if(LMs.length&&LMs.some(q=>Math.hypot(x-q.x,z-q.z)<q.r+2))return false;
     // настоящая вода (0.23): в море и в бухте — ни домов, ни деревьев, ни зрителей
     if(trk.real&&trk.real.wm&&Math.abs(off)>W/2+2&&realWet(trk,x,z)>0.2)return false;
@@ -23770,13 +23874,15 @@ function placeScenery(trk,rnd){
     const tr=trk.terrAt(i),town=townAt(i)||(trk.rc.track==='monaco');if(town)trk.town[i]=1;const sg=S[i];
     if(trk.tunnels&&trk.tunnels.length&&tunNear(trk,i,5)){if(town)trk.bar[i]={L:W/2+2.2,R:W/2+2.2};continue;}
     if(cfg.oval){if(i%5===0&&(i%150)<75){add(i,'stand',-(W/2+10),0,'s',0);}if(i%7===3)add(i,'fence',W/2+2,0);if(i%9===0&&rnd()<0.6)add(i,rnd()<0.5?'elm':'oak',W/2+14+rnd()*10,0,'s',0.6);continue;}
-    if(tr==='beach'){trk.bar[i]={L:W/2+11};if(i%3===0)add(i,'sea',W/2+14,0);if(i%9===0)add(i,'dune',-(W/2+12+rnd()*8));if(i%11===0&&rnd()<cfg.crowd)add(i,'crowd',-(W/2+4),Math.floor(rnd()*4),'p');continue;}
+    if(tr==='beach'){trk.bar[i]={L:W/2+11,sea:1};if(i%3===0)add(i,'sea',W/2+14,0);if(i%9===0)add(i,'dune',-(W/2+12+rnd()*8));if(i%11===0&&rnd()<cfg.crowd)add(i,'crowd',-(W/2+4),Math.floor(rnd()*4),'p');continue;}
     if(town){
-      trk.bar[i]={L:W/2+2.2,R:W/2+2.2};
+      // 0.61 (слово автора: «врезаюсь в невидимую стену… ты ограничил размеры трассы, но это неправильно»): вдоль улицы невидимой
+      // стенки нет — останавливают дома, стены, столбы и трибуны, которые видно. Ограда остаётся только там, где она нарисована.
+      trk.bar[i]=null;
       // 0.60, правка автора 23 ноября («врезался в невидимую стену»): встречный проход той же трассы рядом и на той же высоте
       // (бульвар и набережная в Монако) — посередине между ними видимая каменная стенка; коридор кончается у неё, а не посреди асфальта
       if(typeof branchLims==='function'&&typeof branchIdx==='function'){const BL=branchLims(trk);for(const sd of [1,-1]){const lim=BL[i*2+(sd>0?0:1)];if(lim>=7||lim<0.8)continue;
-          const off=W/2+lim,j=branchIdx(trk,i,sd,W+2*lim);if(j<0||Math.abs(pts[j][1]-pts[i][1])>1.5)continue;trk.bar[i][sd>0?'L':'R']=Math.min(W/2+2.2,off+0.1);
+          const off=W/2+lim,j=branchIdx(trk,i,sd,W+2*lim);if(j<0||Math.abs(pts[j][1]-pts[i][1])>1.5)continue;trk.bar[i]=trk.bar[i]||{};trk.bar[i][sd>0?'L':'R']=Math.min(W/2+2.2,off+0.1);
           if(i<j&&i%2===0){const c0=trk.col.length;if(add(i,'wall',sd*off,0,'s')&&trk.col.length>c0)trk.col[trk.col.length-1].median=1;}}}
       if(i%4===0){[-1,1].forEach(sd=>{const t=set.town[Math.floor(rnd()*set.town.length)];add(i,t,sd*(W/2+7+rnd()*1.5),Math.floor(rnd()*3),'s',3.5);});}
       if(i%150===34)add(i,set.church||'church',-(W/2+9),Math.floor(rnd()*3),'s',4);
@@ -24099,7 +24205,7 @@ function carStep(c,trk,dt){
       if(inside)wallHit(c,-sg*nn[0],-sg*nn[1],0.2,1.1,'wall');else wallHit(c,sg*nn[0],sg*nn[1],0.2,1.1,'wall');}
     c.parIn=al2<=face+0.3;}
   else{c.parIn=Math.abs(lat)<=W/2+0.3;
-    if(bar){const lim=lat>0?bar.L:bar.R;if(lim&&Math.abs(lat)>lim){const nn=trk.N[c.idx],sg=Math.sign(lat),ex=Math.abs(lat)-lim;c.x-=nn[0]*sg*ex;c.z-=nn[1]*sg*ex;wallHit(c,-sg*nn[0],-sg*nn[1],0.2,1.1,'wall');}}}
+    if(bar&&!(bar.sea&&typeof R3!=='undefined'&&R3.on&&R3.T===trk&&R3.beachY!==undefined)){const lim=lat>0?bar.L:bar.R;if(lim&&Math.abs(lat)>lim){const nn=trk.N[c.idx],sg=Math.sign(lat),ex=Math.abs(lat)-lim;c.x-=nn[0]*sg*ex;c.z-=nn[1]*sg*ex;wallHit(c,-sg*nn[0],-sg*nn[1],0.2,1.1,'wall');}}}
   // крутой склон горы — как стена: выше дороги по круче машина не въезжает, мягко скатывается назад
   if(c.off&&typeof R3!=='undefined'&&R3.on&&R3.F&&R3.T===trk){const e=1.2,h0=fH(c.x,c.z),gx=(fH(c.x+e,c.z)-fH(c.x-e,c.z))/(2*e),gz=(fH(c.x,c.z+e)-fH(c.x,c.z-e))/(2*e),sl=Math.hypot(gx,gz);
     if(sl>0.5&&h0>trk.pts[c.idx][1]+0.8){const ux=gx/sl,uz=gz/sl,k=Math.min(1,(sl-0.5)*2.5);c.x-=ux*0.04*k;c.z-=uz*0.04*k;wallHit(c,-ux,-uz,0.1,0.25,'slope');}}
@@ -24116,8 +24222,8 @@ function segSeg(S,Q){const d1x=S[2]-S[0],d1z=S[3]-S[1],d2x=Q[2]-Q[0],d2z=Q[3]-Q[
   let s=den>1e-9?clamp((b*f-c*e)/den,0,1):0,t=(b*s+f)/e;if(t<0){t=0;s=clamp(-c/a,0,1);}else if(t>1){t=1;s=clamp((b-c)/a,0,1);}
   return [S[0]+d1x*s,S[1]+d1z*s,Q[0]+d2x*t,Q[1]+d2z*t];}
 // Столкновение с препятствием: круг (дерево, столб) или прямоугольник (дом, забор, трибуна, толпа)
-function obstacleHit(c,o,dt){const [ax,az,bx,bz]=carCapsule(c),soft=!!BRUSH[o.kind];/* 0.51: куст и изгородь — не стена, машина продирается */
-  if(!o.box){const q=segPt(ax,az,bx,bz,o.x,o.z),dx=q[0]-o.x,dz=q[1]-o.z,d=Math.hypot(dx,dz),rr=o.r+CAR_R-(soft?0.5:0);if(d>=rr)return;if(soft){brushHit(c,o,dt);return;}const pen=rr-d;
+function obstacleHit(c,o,dt){const [ax,az,bx,bz]=carCapsule(c),ppl=!!PEOPLE61[o.kind],soft=ppl||!!BRUSH[o.kind];/* 0.61: люди у дороги разбегаются (41p-people61.js) *//* 0.51: куст и изгородь — не стена, машина продирается */
+  if(!o.box){const q=segPt(ax,az,bx,bz,o.x,o.z),dx=q[0]-o.x,dz=q[1]-o.z,d=Math.hypot(dx,dz),rr=o.r+CAR_R-(soft?0.5:0);if(d>=rr)return;if(soft){if(ppl)peopleHit(c,o,dt);else brushHit(c,o,dt);return;}const pen=rr-d;
     // 0.51, тема 10 (Тарга Флорио: «касание столбика на 80 км/ч стоит половины машины»): ряд отбойных столбиков у обрыва работает как
     // низкое ограждение — отбрасывает машину к дороге поперёк, а не останавливает её лбом; удар считается по скорости поперёк дороги
     if(o.kind==='gstone'&&R&&R.trk&&R.trk.N[c.idx]){const T=R.trk,nn=T.N[c.idx],p=T.pts[c.idx],sd=Math.sign((o.x-p[0])*nn[0]+(o.z-p[2])*nn[1])||1,gx=-sd*nn[0],gz=-sd*nn[1];c.x+=gx*pen;c.z+=gz*pen;wallHit(c,gx,gz,0.15,0.6,'curb',o.x,o.z);return;}
@@ -24129,7 +24235,7 @@ function obstacleHit(c,o,dt){const [ax,az,bx,bz]=carCapsule(c),soft=!!BRUSH[o.ki
     if(dx*dx+dz*dz>=CAR_R*CAR_R&&(dx!==0||dz!==0))continue;const d=Math.hypot(dx,dz);let pen,nl;
     if(d>1e-4){if(d>=CAR_R)continue;pen=CAR_R-d;nl=[dx/d,dz/d];}else{const ex=b.hu-Math.abs(lx),ez=b.hv-Math.abs(lz);if(ex<ez){nl=[Math.sign(lx)||1,0];pen=ex+CAR_R;}else{nl=[0,Math.sign(lz)||1];pen=ez+CAR_R;}}
     if(!best||pen>best.pen)best={pen,nl};}
-  if(!best)return;if(soft){brushHit(c,o,dt);return;}
+  if(!best)return;if(soft){if(ppl)peopleHit(c,o,dt);else brushHit(c,o,dt);return;}
   // 0.51, тема 10: кусок стены или забора вдоль дороги тоньше метра — в торец его не «таранят»: машина задевает угол и идёт вдоль
   // (раньше нос, попавший на торец стены в 1,2 м от кромки, останавливался как о скалу — 70 % повреждений на 80 км/ч)
   if(hv<0.5&&hu>hv*4&&Math.abs(best.nl[0])>Math.abs(best.nl[1])){const lz=(c.x-o.x)*b.vx+(c.z-o.z)*b.vz;best.nl=[0,lz>=0?1:-1];best.pen=Math.min(best.pen,0.35);}
@@ -24596,6 +24702,7 @@ function raceTick(dt){
   if(R.dx)dxTick(dt);
   aiTraffic(T);
   R.cars.forEach(c=>{
+    if(c.dnf&&c.slideT>0)try{fallSlide(c,T,dt);}catch(_){}   // 0.61: сошедшая после падения машина съезжает по склону, а не висит у кромки
     if(c.fin!==null||c.dnf){if(!c.player&&!c.dnf){c.ghostT=Math.max(c.ghostT||0,1);c.laneT=-(T.W/2-1.3);if(T.closed){aiControl(c,T,dt);const vC=Math.max(9,(c.vtop||20)*0.45);if(c.vx>vC){c.thr=0;c.brk=0.3;}else{c.thr=Math.min(c.thr,0.35);c.brk=0;}return;}if(c.vx>0.5)aiControl(c,T,dt);c.thr=0;c.brk=0.4;return;}if(c.dnf&&!c.player){if(c.vx>0.5){c.laneT=-(T.W/2+1.5);aiControl(c,T,dt);}else if(!c.parked){c.parked=1;const p=T.pts[c.idx],nn=T.N[c.idx],o=-(T.W/2+2.4);c.x=p[0]+nn[0]*o;c.z=p[2]+nn[1]*o;c.lat=o;c.vx=c.vy=c.r=0;}}c.thr=0;c.brk=c.dnf?0.6:0.4;if(c.dnf&&!c.outT){c.outT=R.time;}return;}
     if(c.inWater===2){rescueTick(c,dt);return;}
     if(c.wait){scnWaitControl(c,dt);return;}
@@ -24636,11 +24743,12 @@ function raceTick(dt){
       const busy=me.wait||me.stopT>0||me.pitT>0||me.svc===2||me.dnf||me.fin!==null||me.inWater===2||R.t<=2;
       if(busy||me.prog>me.npP+6){me.npP=me.prog;me.npT=0;}else me.npT+=dt;
       // 0.37: стоит за обочиной (после аварии, ремонт ещё не вызван) — кнопка «Вернуться на трассу» нужна и тогда
-      me.offStill=Math.abs(me.lat)>T.W/2+3&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
+      me.offStill=Math.abs(me.lat)>T.W/2+1.2&&Math.abs(me.vx)<1.5&&!me.dnf&&me.fin===null&&R.t>2?(me.offStill||0)+dt:0;
       // без продвижения маршалы сами выталкивают машину на дорогу (время потеряно, но гонка не встаёт)
       // 0.51: упёрлись и газуем на месте — подсказка, что делать (раз на случай); маршалы выталкивают через 12 с, а не через 20
       if(R.mode==='drive'&&rKeys.gas&&!me.rev&&Math.abs(me.vx)<1&&!busy&&!me.svc){me.jamT=(me.jamT||0)+dt;if(me.jamT>2.2&&!me.jamSaid){me.jamSaid=1;rMsg('ЗАСТРЯЛИ? «ВЕРНУТЬСЯ НА ТРАССУ» ИЛИ ЗАДНИЙ ХОД: ДЕРЖИТЕ «ТОРМОЗ»',3.2);}}else{me.jamT=0;if(me.vx>4)me.jamSaid=0;}
-      if(me.npT>12){racerBackOnTrack(me,true);}}
+      if(me.npT>12){racerBackOnTrack(me,true);}
+      else try{hangTick(me,T,dt);}catch(e){console.warn('hang',e);}}
     // срезать нельзя: если по трассе «продвинулись» дальше, чем проехали по полю, — назад, туда, где съехали
     if(!me.dnf&&me.fin===null){const off=Math.abs(me.lat)>T.W/2+2.5;
       if(off){if(me.offIdx<0){me.offIdx=me.idx;me.offProg=me.prog;me.offDist=0;me.offLap=me.lap;}me.offDist+=Math.abs(me.vx)*dt;
@@ -24690,15 +24798,20 @@ function respawnAt(c,i,lap){const T=R.trk;i=clamp(i,0,T.n-1);
 function racerBackOnTrack(m,auto){const T=R.trk;if(m.svc===1){m.svc=0;m.svc1T=0;m.svcNo=R.time+4;}
   if(m.offIdx>=0)respawnAt(m,m.offIdx,m.offLap);else if(m.goodIdx>=0)respawnAt(m,m.goodIdx,m.goodLap);else respawn(m);
   m.npT=0;m.npP=m.prog;m.stuck=0;m.ghostT=Math.max(m.ghostT||0,2);rMsg(auto?'МАРШАЛЫ ВЫТОЛКНУЛИ МАШИНУ НА ДОРОГУ':'НА ТРАССЕ',auto?2.2:1);}
+function raceWaitFF(){const m=R&&R.me;if(!m||R.mode!=='drive'||m.dnf||m.fin!==null||!(R.t>0))return 1;
+  const t=m.inWater===2?m.rescueT:m.svc===2?m.svcT:m.stopT>0?m.stopT:0;if(!(t>3))return 1;
+  if(!(R.msgT>0.05))rMsgT('⏩ '+(m.inWater===2?(m.rescueWhy==='fall'?'Машину поднимают на дорогу':'Машину вытаскивают из воды'):m.svc===2?'Механик работает':'Ремонт')+' — ещё '+Math.ceil(t)+' с',0.5);
+  return 4;}
 function raceLoop(now){
   if(!R||R.done)return;
   const dt=clamp((now-R.lastT)/1000,0,0.05);R.lastT=now;
   if(R.loading){rRaf=requestAnimationFrame(raceLoop);return;}
   if(R.hold){renderRace(dt);rRaf=requestAnimationFrame(raceLoop);return;}
   const tPrev=R.t;
-  for(let k=0;k<(R.speed||1);k++){R.t+=dt;if(R.t>0){R.time+=dt;if(R.me)playerControl(R.me,dt);}raceTick(dt);if(!R||R.done)break;}
+  const ff=raceWaitFF();   // 0.61: пока свою машину чинят или поднимают на дорогу, время идёт вчетверо быстрее — ждать незачем
+  for(let k=0;k<(R.speed||1)*ff;k++){R.t+=dt;if(R.t>0){R.time+=dt;if(R.me)playerControl(R.me,dt);}raceTick(dt);if(!R||R.done)break;}
   if(R&&!R.done&&R.mode!=='sim')raceCue(tPrev,R.t);
-  if(R&&!R.done){if(R.gl)replayRec(dt*(R.speed||1));renderRace(dt);auRaceTick();}
+  if(R&&!R.done){if(R.gl)replayRec(dt*(R.speed||1)*ff);renderRace(dt);auRaceTick();}
   if(R&&!R.done)rRaf=requestAnimationFrame(raceLoop);
 }
 // звуковые вехи старта: диктор «Внимание!», отсчёт, «Марш!», гудки и гул трибун
@@ -24825,10 +24938,10 @@ function crashResolve(c){const K=c.crash;c.crash=null;if(!K||c.dnf||c.fin!==null
     c.dmg=Math.min(100,c.dmg+[0,0,6,16,34][tier]+imp*(tier>=3?0.8:0.3));
     const pDnf=kids?0:(kind==='train'?clamp(0.35+imp/25,0,0.9):tier===4?clamp(0.5+(imp-18)/25,0.5,0.92):tier===3?clamp(0.1+(imp-11)/40,0.1,0.3):0)*(ai?0.3:1)+(c.dmg>90&&!kids?0.25:0);
     if(tier>=3&&!kids)crashInjury(c,tier,imp,kind);
-    if(c.inj&&c.inj.sev>=2&&!c.dnf){c.dnf='гонщик ранен';c.thr=0;if(c.you)rMsgT(`${who}${c.inj.txt.toUpperCase()} — СХОД`,3.4);}
-    else if(Math.random()<pDnf){c.dnf=kind==='train'?'поезд':kind==='fall'?'падение с обрыва':'авария';c.thr=0;if(c.you)rMsgT(`${who}СХОД — ${what}`,3);}
+    if(c.inj&&c.inj.sev>=2&&!c.dnf){c.dnf='гонщик ранен';c.thr=0;if(kind==='fall'){c.slideT=2.2;c.slideDir=Math.random()<0.5?-1:1;c.vx=0;c.vy=0;}if(c.you)rMsgT(`${who}${c.inj.txt.toUpperCase()} — СХОД`,3.4);}
+    else if(Math.random()<pDnf){c.dnf=kind==='train'?'поезд':kind==='fall'?'падение с обрыва':'авария';c.thr=0;if(kind==='fall'){c.slideT=2.2;c.slideDir=Math.random()<0.5?-1:1;c.vx=0;c.vy=0;}if(c.you)rMsgT(`${who}СХОД — ${what}`,3);}
     else if(kind==='fall'){// сорвались с обрыва: машину поднимают на дорогу верёвками и лошадьми
-      const t=(30+Math.min(20,c.fallDrop||8)*2)*(mech?0.8:1)*(kids?0.5:1)*aiK;c.inWater=2;c.rescueWhy='fall';c.rescueT=t;c.rescueIdx=c.offIdx>=0?c.offIdx:c.idx;c.vx=0;c.vy=0;c.r=0;c.limp=true;
+      const t=(30+Math.min(20,c.fallDrop||8)*2)*(mech?0.8:1)*(kids?0.5:1)*aiK;c.inWater=2;c.rescueWhy='fall';c.rescueT=t;c.rescueIdx=c.offIdx>=0?c.offIdx:c.idx;c.vx=0;c.vy=0;c.r=0;c.limp=true;c.slideT=1.8;c.slideDir=Math.random()<0.5?-1:1;
       if(c.you)rMsgT(`${who}СОРВАЛИСЬ С ОБРЫВА! Машину поднимают на дорогу — ~${Math.round(t)} с`+(c.inj&&c.inj.sev===1?' · '+c.inj.txt:''),3.2);}
     else{const t=(tier===2?(soft?2+imp*0.15:3+(imp-7)*0.6):tier===3?10+(imp-11)*1.4:26+(imp-17)*0.9)*(kind==='train'?1.5:1)*(mech?0.7:1)*(kids?0.5:1)*aiK;
       c.stopT=Math.max(c.stopT||0,t);c.stopWhy=what;if(tier===3&&!soft&&Math.random()<0.5||tier===4)c.limp=true;
@@ -24858,7 +24971,7 @@ function waterCheck(c,trk,dt){if(c.dnf||c.fin!==null||c.inWater>=2)return;
     const kids=DIF().simple,t=(kids?12:28)*(c.st&&c.st.mech?0.8:1);c.dmg=Math.min(100,c.dmg+12);
     if(c.you)rMsgT(`${c.player?'':(c.drvName||c.label)+': '}В ВОДЕ! Мотор залило — машину вытаскивают (~${Math.round(t)} с)`,3.2);
     c.rescueT=t;c.rescueIdx=c.offIdx>=0?c.offIdx:c.idx;}}
-function rescueTick(c,dt){if(c.inWater!==2)return false;c.thr=0;c.brk=1;c.vx=0;c.vy=0;c.rescueT-=dt;
+function rescueTick(c,dt){if(c.inWater!==2)return false;c.thr=0;c.brk=1;c.vx=0;c.vy=0;c.rescueT-=dt;if(c.rescueWhy==='fall')try{fallSlide(c,R.trk,dt);}catch(_){}
   if(c.rescueT<=0){const fall=c.rescueWhy==='fall';c.inWater=0;c.rescueWhy='';c.fallen=0;respawnAt(c,c.rescueIdx,c.lap);if(!fall)c.flood=14;c.offIdx=-1;
     if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+(fall?'МАШИНА НА ДОРОГЕ — помята, но едет':'МАШИНА НА ДОРОГЕ — мотор ещё кашляет'),2);}
   return true;}
@@ -27035,6 +27148,41 @@ function flMission(cfg){const s=G,t=tNow(s),md=cfg.md,P=cfg.pil,ev=cfg.ev,k=cfg.
     return M;}
   return M;}
 
+/* ================= 0.61: гонки — столкновения по-честному (слово автора 5 декабря 2026) =================
+   «Зритель — это же не камень. Пусть зрители отскакивают» — люди у дороги (толпа, жандарм, маршал, фотограф) больше не стена:
+   машина их не «таранит» и не разбивается, гонщик сбрасывает скорость, люди разбегаются (в 3D — отскакивают в стороны от машины).
+   «Висела машина, как будто на обрыве… пусть машина улетает» — сорвавшаяся машина съезжает по склону вниз, пока её поднимают;
+   застрявшую за обочиной (на откосе, у воды, носом в насыпь) маршалы возвращают на дорогу через несколько секунд, а не через двенадцать,
+   и после ремонта за обочиной гонка продолжается с дороги.
+   «Врезаюсь в невидимую стену» — невидимой стенки вдоль городских улиц (в 2,2 м от кромки) больше нет: останавливают дома, стены,
+   столбы и трибуны, которые видно; у моря на пляже в 3D вместо стенки — вода. */
+const PEOPLE61={crowd:1,gend:1,photo:1,marsh:1};
+// люди у дороги: замедление как у торможения эпохи (~6 м/с² на скорости 70 км/ч и выше), без повреждений и без отскока
+function peopleHit(c,o,dt){const v=Math.abs(c.vx),now=(typeof R!=='undefined'&&R&&R.t)||0;o.fleeAt=now;if(!dt||v<0.3)return true;
+  const dec=6*(0.4+0.6*Math.min(1,v/20))*dt;c.vx-=Math.sign(c.vx)*Math.min(v,dec);c.vy*=Math.max(0,1-2*dt);
+  if(c.you&&c.player&&v>4&&!(c.pplAt!==undefined&&now-c.pplAt<4&&now>=c.pplAt)){c.pplAt=now;if(typeof rMsgT==='function')rMsgT('ЗРИТЕЛИ РАЗБЕЖАЛИСЬ — сбросьте скорость',1.3);}
+  return true;}
+// 3D: человек в 3,5 м от машины отскакивает вбок от её пути (чем ближе, тем дальше — до 2,6 м); машина ушла — возвращается
+function r3dFlee(x,z){if(typeof R==='undefined'||!R||!R.cars)return null;let bx=0,bz=0;
+  for(const c of R.cars){if(c.parked)continue;const dx=x-c.x,dz=z-c.z,d2=dx*dx+dz*dz;if(d2>12.25)continue;const v=Math.abs(c.vx);if(v<1.5)continue;
+    const d=Math.sqrt(d2)||0.01,k=(3.5-d)/3.5*Math.min(1,v/6),fx=Math.sin(c.yaw),fz=Math.cos(c.yaw),side=(dx*fz-dz*fx)>=0?1:-1;bx+=fz*side*k*2.6;bz+=-fx*side*k*2.6;}
+  return bx||bz?[bx,bz]:null;}
+// крутизна земли под машиной и перепад от дороги (только в 3D: без рельефа — 0)
+function groundTilt(c,trk){if(typeof R3==='undefined'||!R3.on||!R3.F||R3.T!==trk||typeof fH!=='function')return {sl:0,dh:0,gx:0,gz:0};
+  const e=1.3,h=fH(c.x,c.z),gx=(fH(c.x+e,c.z)-fH(c.x-e,c.z))/(2*e),gz=(fH(c.x,c.z+e)-fH(c.x,c.z-e))/(2*e);return {sl:Math.hypot(gx,gz),dh:trk.pts[c.idx][1]-h,gx,gz};}
+// сорвались: пока поднимают, машина съезжает по склону вниз и разворачивается (а не висит у кромки)
+function fallSlide(c,trk,dt){if(!(c.slideT>0))return;c.slideT-=dt;const G=groundTilt(c,trk);if(G.sl<0.12)return;
+  const v=8*Math.min(1,c.slideT/1.2);c.x-=G.gx/G.sl*v*dt;c.z-=G.gz/G.sl*v*dt;c.yaw+=(c.slideDir||1)*1.4*dt*Math.min(1,c.slideT);try{trackLocal(trk,c);}catch(_){}}
+// застряли за обочиной: стоим на откосе или ниже дороги и не едем — счётчик; 2,5 с — маршалы возвращают на дорогу
+function hangTick(me,T,dt){const busy=me.wait||me.pitT>0||me.svc===2||me.dnf||me.fin!==null||me.inWater===2||R.t<=2;
+  const off=Math.abs(me.lat)>T.W/2+1.2,still=Math.abs(me.vx)<1.5;
+  if(busy){me.hangT=0;return false;}
+  if(me.stopT>0){me.offStop=off?1:0;me.hangT=0;return false;}          // чинят после аварии — стоим где стоим
+  if(me.offStop){me.offStop=0;if(off){me.hangT=0;racerBackOnTrack(me,true);return true;}}   // починили за обочиной — гонка продолжается с дороги
+  if(!off||!still){me.hangT=0;return false;}
+  const G=groundTilt(me,T),steep=G.sl>0.3||G.dh>1||G.dh<-1;me.hangT=(me.hangT||0)+dt*(steep?1:0.5);   // на ровном поле даём вдвое больше времени: там выезжают сами
+  if(me.hangT>2.5){me.hangT=0;racerBackOnTrack(me,true);return true;}return false;}
+
 /* ================= RACE RENDER: pseudo-3D road over real physics, sprites, HUD ================= */
 const RV={CAMH:2.7,BACK:5.6,CAMD:1.15,DRAW:190,HOR:0.36};
 const angWrap=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
@@ -27215,7 +27363,7 @@ function raceHUD(){
   const db=document.getElementById('bDmg'),dl=100-F.dmg;db.style.width=dl+'%';db.style.background=dl<40?'var(--bad)':dl<70?'var(--warn)':'var(--good)';
   {const fb=document.getElementById('bFuel'),need=fuelNeed(F,T),ok=F.fuel>=need;fb.style.width=F.fuel+'%';fb.style.background=F.fuel<12?'var(--bad)':ok?'var(--brass)':'#e8894a';
    const nk=document.getElementById('bFuelNeed');if(nk){nk.style.left=Math.min(100,need)+'%';nk.style.display=F.fuelRate&&F.fin===null&&need>1?'block':'none';}}
-  document.getElementById('rReset').hidden=!(R.me&&(R.me.stuck>1.2||(R.me.npT||0)>4||(R.me.offStill||0)>2||(R.me.svc===1&&(R.me.svc1T||0)>2)));
+  document.getElementById('rReset').hidden=!(R.me&&(R.me.stuck>1.2||(R.me.npT||0)>4||(R.me.offStill||0)>1||(R.me.svc===1&&(R.me.svc1T||0)>2)));
   // педаль тормоза подсказывает задний ход: на месте — «держи — назад», включён — «НАЗАД ◀»
   {const b=document.querySelector('#rCtrl .brk'),m=R.me;if(b&&m){const st=m.rev?2:Math.abs(m.vx)<0.5&&R.t>0.8&&m.fin===null&&!m.dnf?1:0;
     if(b.dataset.l!==String(st)){b.dataset.l=String(st);b.classList.toggle('rev',st===2);b.innerHTML=st===2?'НАЗАД ◀':st===1?'ТОРМОЗ<small>держи — назад</small>':'ТОРМОЗ';}}}
@@ -35540,7 +35688,7 @@ function r3dDrawPeople3d(E,bw,bh){if(!R3.p3dOn)return;const L=r3dPeopleNear();if
   for(const [d2,q] of L){const s=q[3],k=q[4],ph=q[0]*0.37+q[2]*0.29,fr=s.anim&&q[5]?Math.floor(((t*2.6+ph)%2+2)%2):0,Ms=d2<N2||!s.m3l||!s.m3l.length?s.m3:s.m3l,m=Ms[Math.min(fr,Ms.length-1)];if(!m)continue;
     // лицом к дороге; чуть переминаются
     const yaw=(q[6]||0)+Math.sin(t*0.7+ph)*0.08,c=Math.cos(yaw),sn=Math.sin(yaw);
-    M[0]=c*k;M[1]=0;M[2]=-sn*k;M[3]=0;M[4]=0;M[5]=k;M[6]=0;M[7]=0;M[8]=sn*k;M[9]=0;M[10]=c*k;M[11]=0;M[12]=q[0];M[13]=q[1];M[14]=q[2];M[15]=1;
+    M[0]=c*k;M[1]=0;M[2]=-sn*k;M[3]=0;M[4]=0;M[5]=k;M[6]=0;M[7]=0;M[8]=sn*k;M[9]=0;M[10]=c*k;M[11]=0;M[12]=q[0];M[13]=q[1];M[14]=q[2];M[15]=1;{const fl=d2<1600?r3dFlee(q[0],q[2]):null;if(fl){M[12]+=fl[0];M[14]+=fl[1];}}/* 0.61: отскакивают от машины */
     gl.uniformMatrix4fv(P.u.u_model,false,M);g3Draw(m);}
   gl.enable(gl.CULL_FACE);}
 // каждый кадр: достраиваем модели; когда готовы — «плакаты» ближе R гаснут (их заменили модели)
@@ -37770,6 +37918,12 @@ const ACT={
   mkC:d=>{G.ui=G.ui||{};G.ui.mkC=d.v;rerender();},
   fold:d=>{setOpen(d.k,!isOpen(d.k,d.def==='1'));if(!sheet.hidden&&draft===null&&sb.querySelector('[data-k="'+d.k+'"]')){const top=sb.scrollTop;openRD();sb.scrollTop=top;return;}rerender();},
   // рынок
+  // 0.61: цены всех моделей одной кнопкой — на наибольшие продажи или на наибольшую прибыль; прежние цены можно вернуть до конца месяца
+  priceAll:d=>{toast('Считаю цены…');setTimeout(()=>{try{priceAllApply(G,d.k==='sales'?'sales':'profit');}catch(e){console.warn('priceAll',e);}save();rerender();flushToasts();},60);},
+  priceUndo:()=>{priceAllUndo(G);save();rerender();},
+  // 0.61: сеть двумя кнопками — оптимальная (пока дилер окупается) и полное покрытие; «all» — по всем рынкам
+  netOpt:d=>{const n=netApply(G,d.c,'opt');if(!n)toast('Денег на дилеров не хватает');checkAch();rerender();flushToasts();},
+  netMax:d=>{const n=netApply(G,d.c,'max');if(!n)toast('Денег на дилеров не хватает');checkAch();rerender();flushToasts();},
   dealers:d=>{const n=Math.min(+d.n,dealerRoom(G,d.c));if(n<1||G.cash<n*dealerCost(G))return;buyDealers(G,d.c,n);checkAch();rerender();flushToasts();},
   impUp:d=>{if(impUp(G,d.c)){checkAch();save();rerender();flushToasts();}},
   licEnd:d=>{if(!confirmOnce('lic'+d.c,'Нажмите ещё раз: отозвать лицензию — местный завод перестанет делать ваши машины'))return;licEnd(G,d.c);rerender();},

@@ -138,6 +138,12 @@ const ACT={
   mkC:d=>{G.ui=G.ui||{};G.ui.mkC=d.v;rerender();},
   fold:d=>{setOpen(d.k,!isOpen(d.k,d.def==='1'));if(!sheet.hidden&&draft===null&&sb.querySelector('[data-k="'+d.k+'"]')){const top=sb.scrollTop;openRD();sb.scrollTop=top;return;}rerender();},
   // рынок
+  // 0.61: цены всех моделей одной кнопкой — на наибольшие продажи или на наибольшую прибыль; прежние цены можно вернуть до конца месяца
+  priceAll:d=>{toast('Считаю цены…');setTimeout(()=>{try{priceAllApply(G,d.k==='sales'?'sales':'profit');}catch(e){console.warn('priceAll',e);}save();rerender();flushToasts();},60);},
+  priceUndo:()=>{priceAllUndo(G);save();rerender();},
+  // 0.61: сеть двумя кнопками — оптимальная (пока дилер окупается) и полное покрытие; «all» — по всем рынкам
+  netOpt:d=>{const n=netApply(G,d.c,'opt');if(!n)toast('Денег на дилеров не хватает');checkAch();rerender();flushToasts();},
+  netMax:d=>{const n=netApply(G,d.c,'max');if(!n)toast('Денег на дилеров не хватает');checkAch();rerender();flushToasts();},
   dealers:d=>{const n=Math.min(+d.n,dealerRoom(G,d.c));if(n<1||G.cash<n*dealerCost(G))return;buyDealers(G,d.c,n);checkAch();rerender();flushToasts();},
   impUp:d=>{if(impUp(G,d.c)){checkAch();save();rerender();flushToasts();}},
   licEnd:d=>{if(!confirmOnce('lic'+d.c,'Нажмите ещё раз: отозвать лицензию — местный завод перестанет делать ваши машины'))return;licEnd(G,d.c);rerender();},

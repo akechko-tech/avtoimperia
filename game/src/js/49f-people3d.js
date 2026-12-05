@@ -25,7 +25,7 @@ function r3dDrawPeople3d(E,bw,bh){if(!R3.p3dOn)return;const L=r3dPeopleNear();if
   for(const [d2,q] of L){const s=q[3],k=q[4],ph=q[0]*0.37+q[2]*0.29,fr=s.anim&&q[5]?Math.floor(((t*2.6+ph)%2+2)%2):0,Ms=d2<N2||!s.m3l||!s.m3l.length?s.m3:s.m3l,m=Ms[Math.min(fr,Ms.length-1)];if(!m)continue;
     // лицом к дороге; чуть переминаются
     const yaw=(q[6]||0)+Math.sin(t*0.7+ph)*0.08,c=Math.cos(yaw),sn=Math.sin(yaw);
-    M[0]=c*k;M[1]=0;M[2]=-sn*k;M[3]=0;M[4]=0;M[5]=k;M[6]=0;M[7]=0;M[8]=sn*k;M[9]=0;M[10]=c*k;M[11]=0;M[12]=q[0];M[13]=q[1];M[14]=q[2];M[15]=1;
+    M[0]=c*k;M[1]=0;M[2]=-sn*k;M[3]=0;M[4]=0;M[5]=k;M[6]=0;M[7]=0;M[8]=sn*k;M[9]=0;M[10]=c*k;M[11]=0;M[12]=q[0];M[13]=q[1];M[14]=q[2];M[15]=1;{const fl=d2<1600?r3dFlee(q[0],q[2]):null;if(fl){M[12]+=fl[0];M[14]+=fl[1];}}/* 0.61: отскакивают от машины */
     gl.uniformMatrix4fv(P.u.u_model,false,M);g3Draw(m);}
   gl.enable(gl.CULL_FACE);}
 // каждый кадр: достраиваем модели; когда готовы — «плакаты» ближе R гаснут (их заменили модели)
