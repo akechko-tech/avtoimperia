@@ -49,7 +49,7 @@ function step(){
   const cx=act.map(complexity),hrs=act.map(md=>hoursPerCar(md,s)),hpw=hoursPerWorker(s),mo=act.map(isMoto);
   // 0.33: завод один — машины и мотоциклы делят одни цеха (мотоцикл занимает место по своей трудоёмкости, на потоке мотоциклов —
   // на пятую часть меньше); рабочие общие. В 0.32 был отдельный мотоцех со своей мощностью.
-  const cxU=act.map((m,i)=>mo[i]&&motoLv(s)>=2?cx[i]*MSHOP2.cx:cx[i]),carHrs=act.filter((m,i)=>!mo[i]).map(m=>hrs[act.indexOf(m)]);
+  const cxU=act.map((m,i)=>mo[i]?cx[i]*motoCxK(s):cx[i]),carHrs=act.filter((m,i)=>!mo[i]).map(m=>hrs[act.indexOf(m)]);
   // 0.60, этап 7: во Вторую мировую цеха армии отделены — гражданский план делит только оставшиеся (в Первую — общая очередь, как раньше)
   const milRes=w2!=null&&milCap>0,needCiv=want.reduce((a,w,i)=>a+w*cxU[i],0),needCap=needCiv+milCap;
   const kCap=milRes?(needCiv>0?Math.min(1,capCiv/needCiv):1):needCap>0?Math.min(1,cap/needCap):1,kCapM=kCap;
@@ -111,7 +111,7 @@ function step(){
     if(protoCheck(s,pj))return true;
     if(pj.kind==='fix'){fixDone(s,pj);return false;}
     if(pj.kind==='xfer'){xferDone(s,pj);return false;}
-    if(pj.kind==='own'){ownDone(s,pj);return false;}if(pj.kind==='aeng'){aeDone(s,pj);return false;}if(pj.kind==='rec'){recDone(s,pj);return false;}   // 0.51, этап 4в
+    if(pj.kind==='own'){ownDone(s,pj);return false;}if(pj.kind==='aeng'){aeDone(s,pj);return false;}if(pj.kind==='rec'){recDone(s,pj);return false;}if(pj.kind==='form'){formDone(s,pj);return false;}   // 0.51, этап 4в
     if(pj.kind==='upg'){try{xpUpg(s,pj);}catch(_){}s.rd.upg[pj.id]=(s.rd.upg[pj.id]||0)+1;if(s.rd.know)delete s.rd.know[pj.id];addLog(`КБ завершило улучшение: ${pj.name} (уровень ${s.rd.upg[pj.id]}).`,'good');pendingToasts.push('🔧 '+pj.name+' ★'+s.rd.upg[pj.id]);}
     else if(pj.kind==='study')studyDone(s,pj);
     else if(pj.kind==='eq')eqDone(s,pj);
@@ -136,7 +136,7 @@ function step(){
   try{maMonth(s,r);}catch(e){console.warn('ma month',e);r.div=0;}
   if(typeof w2MatUse==='function')w2MatUse(s,r);   // 0.60, этап 7: запас материалов, закупленный до денежной реформы 1948 года
   if(w2!=null&&r.milCap>0)w2Pay(s,r);   // 0.60, этап 7: военный заказ оплачивают по издержкам
-  r.lic=r.lic||0;r.profit=r.rev+r.lic+(r.licIn||0)+(r.div||0)+r.mil+r.ord+r.dump+(r.airP||0)+(r.aeP||0)-r.adm-r.mat-r.wage-r.ovh-r.dlr-r.ad-r.sto-r.int-r.rd-r.drv-r.team-r.war-r.fin-r.tool-r.hire-r.fine-(r.legal||0)-(r.turn||0)+(r.invInc||0)+(r.finInc||0)-(r.finBad||0)-(r.promo||0)-(r.prm||0)-(r.maBur||0);
+  r.lic=r.lic||0;r.profit=r.rev+r.lic+(r.licIn||0)+(r.suitIn||0)+(r.div||0)+r.mil+r.ord+r.dump+(r.airP||0)+(r.aeP||0)-r.adm-r.mat-r.wage-r.ovh-r.dlr-r.ad-r.sto-r.int-r.rd-r.drv-r.team-r.war-r.fin-r.tool-r.hire-r.fine-(r.legal||0)-(r.turn||0)+(r.invInc||0)+(r.finInc||0)-(r.finBad||0)-(r.promo||0)-(r.prm||0)-(r.maBur||0);
   r.trate=taxRate(s.y);r.tax=r.profit>0?r.profit*r.trate:0;r.wtax=warTax(s,r);if(typeof w2Record==='function')w2Record(s,r);r.tax+=r.wtax;r.profit-=r.tax;
   // 0.28: партнёр-инвестор (марка гонщика, основанная с партнёром) получает свою долю прибыли
   if(s.investor&&mi(s)<s.investor.until&&r.profit>0){r.invSh=Math.round(r.profit*s.investor.sh);r.profit-=r.invSh;}

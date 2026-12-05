@@ -195,15 +195,27 @@ const HIST_ERA_Y={};
 function histEra(s){const y0=s?gameStartY(s):1895;
   if(y0>1895){const B=typeof HIST_ERA_DATA!=='undefined'&&HIST_ERA_DATA&&HIST_ERA_DATA.byStart&&HIST_ERA_DATA.byStart[y0];return B||(HIST_ERA_Y[y0]=HIST_ERA_Y[y0]||histEraCompute(y0));}
   if(HIST_ERA)return HIST_ERA;if(typeof HIST_ERA_DATA!=='undefined'&&HIST_ERA_DATA&&HIST_ERA_DATA.best)return HIST_ERA=HIST_ERA_DATA;return HIST_ERA=histEraCompute();}
-function histEraCompute(y0){y0=clamp(Math.floor(y0||1895),1895,ERA_END-1);const H={v:1,at:-1,co:{},cu:{},hp:0,rev:0,sport:0,firsts:0},peakVal={},ss={country:'fr'};
+function histEraCompute(y0,full){y0=clamp(Math.floor(y0||1895),1895,ERA_END-1);const H={v:1,at:-1,co:{},cu:{},hp:0,rev:0,sport:0,firsts:0},peakVal={},ss={country:'fr'};
+  // 0.61: по каждой марке — лучший год, доля дома по годам, спорт по сезонам, годы жизни: для очков наследия «по пику за всю эпоху»
+  const Z={},snT={};const yearEnd=y=>{for(const n in H.co){const o=H.co[n],z=Z[n]||(Z[n]={hp:0,sp:0,cu:{},pk:0,shY:0,ab:{},spS:0,f:0,l:0}),dh=o.hp-z.hp,ds=o.sport-z.sp;
+      if(dh>0){if(!z.f)z.f=y;z.l=y;if(dh>z.pk)z.pk=dh;}z.spS+=Math.min(typeof SPORT_SEASON!=='undefined'?SPORT_SEASON:20,Math.max(0,ds));
+      let dU=0;for(const c in o.cu){const du=o.cu[c]-(z.cu[c]||0),dT=(H.cu[c]||0)-(snT[c]||0);if(du>0)dU+=du;if(du>0&&dT>0){const sh=du/dT;if(c===eraHome(n,o))z.shY+=sh;else if(!(z.ab[c]>=sh))z.ab[c]=sh;}z.cu[c]=o.cu[c];}if(dU>(z.pkU||0))z.pkU=dU;
+      z.hp=o.hp;z.sp=o.sport;}for(const c in H.cu)snT[c]=H.cu[c];};
   for(let k=(y0-1895)*12;k<(ERA_END-1895+1)*12;k++){const y=1895+Math.floor(k/12),m=k%12;try{histMonthAdd(ss,H,y,m);}catch(e){console.warn('era',e);}
-    for(const n in H.co){const o=H.co[n],v=o.r12*VAL_K;if(!(peakVal[n]>=v))peakVal[n]=v;}}
-  const best={};const pick=(k,f)=>{let b=null;for(const n in H.co){const v=f(n,H.co[n]);if(v>0&&(!b||v>b.v))b={n,v:Math.round(v),c:H.co[n].c};}best[k]=b;};
+    for(const n in H.co){const o=H.co[n],v=o.r12*VAL_K;if(!(peakVal[n]>=v))peakVal[n]=v;}if(full&&m===11)yearEnd(y);}
+  const best={};const pick=(k,f)=>{let b=null;for(const n in H.co){const v=f(n,H.co[n]);if(v>0&&(!b||v>b.v))b={n,v:Math.round(v),c:eraHome(n,H.co[n])};}best[k]=b;};
   pick('scale',(n,o)=>o.hp);pick('market',(n,o)=>o.rev);pick('sport',(n,o)=>o.sport);pick('capital',n=>peakVal[n]||0);pick('brand',(n,o)=>{let cl=0;for(const c in o.cu)cl+=o.cu[c]||0;return cl;});
   // 0.47: инновации — по таблице изобретений марок настоящей истории (16b-innov.js), а не по каталогу деталей игры (в нём у лучшей марки 7)
   const top=typeof histInnovTop==='function'?histInnovTop(y0,ERA_END):[];best.innov=top.length?{n:top[0].n,v:top[0].v,c:top[0].c}:(()=>{let b=null;for(const n in H.co){const v=H.co[n].firsts;if(v>0&&(!b||v>b.v))b={n,v,c:H.co[n].c};}return b;})();
   let cl=0;for(const c in H.cu)cl+=H.cu[c]||0;
-  return {best,world:{hp:Math.round(H.hp),rev:Math.round(H.rev),sport:H.sport,firsts:H.firsts,cl:Math.round(cl)},innovTop:top.slice(0,8),y0,y1:ERA_END};}
+  const R={best,world:{hp:Math.round(H.hp),rev:Math.round(H.rev),sport:H.sport,firsts:H.firsts,cl:Math.round(cl)},innovTop:top.slice(0,8),y0,y1:ERA_END};
+  if(full){const inn={};(typeof histInnovTop==='function'?histInnovTop(y0,ERA_END):[]).forEach(o=>{inn[coKey(o.n)]=o.v;});R.co={};
+    for(const n in H.co){const o=H.co[n],z=Z[n];if(!z||!(o.hp>0))continue;
+      // [л. с. за всё время, л. с. в лучший год, доля дома (сумма по годам), стран с долей от 5 %, спорт (не больше 20 за сезон), пик стоимости, первенств, первый год, последний год, страна, клиентов в лучший год]
+      R.co[n]=[Math.round(o.hp),Math.round(z.pk),Math.round(z.shY*100)/100,Object.keys(z.ab).filter(c=>z.ab[c]>=0.05).length,Math.round(z.spS),Math.round(peakVal[n]||0),Math.max(inn[n]||0,o.firsts||0),z.f,z.l,eraHome(n,o),Math.round(z.pkU||0)];}}
+  return R;}
+// родина марки: по таблице настоящих компаний, иначе — страна, где она впервые встретилась в истории
+let ERA_HOME=null;function eraHome(n,o){if(!ERA_HOME){ERA_HOME={};try{HIST_CO.forEach(h=>{ERA_HOME[coKey(h.n)]=h.c;});}catch(_){}}return ERA_HOME[n]||(o&&o.c)||'';}
 // рекорд эпохи по категории: {n, v}
 function histBest(s,k){const E=histEra(s);return E&&E.best[k]||null;}
 /* ---------- 0.46: победа — по двум категориям сразу ----------
@@ -288,23 +300,7 @@ const DOM_STORY={
 // как считается каждая категория — одной строкой под шкалой (отзыв 0.41: «62 из 62 — как они считали?»); 0.46: у всех одна мерка
 const DOM_HOW={scale:'лошадиные силы всех проданных машин, мотоциклов и аэропланов мира',market:'выручка всех марок мира — машины, мотоциклы, аэропланы — в долларах',
   sport:'победы во всех гонках эпохи: большая гонка 6 очков, обычная 2, зачёт мотоциклов 2/1, перелёт или гонка в небе 6/2, рекорд 4',
-  innov:'первенства: кто первым в мире сделал деталь, технологию, новинку оснащения или неба, совершил перелёт — история, вы, живые соперники; мир — по каталогу игры (86 первенств эпохи), рекорд эпохи — по таблице изобретений марок настоящей истории',
+  innov:'первенства: кто первым в мире сделал деталь, технологию, новинку оснащения или неба, совершил перелёт — история, вы, живые соперники; мир — по каталогу игры (около ста первенств эпохи), рекорд эпохи — по таблице изобретений марок настоящей истории',
   capital:'стоимость компаний: марки истории и соперники — полторы годовые выручки; ваша — оценка банкиров (касса, завод, запасы, вложения, прибыль, купленные доли)',
   brand:'клиенты: сколько людей купили машину, мотоцикл или аэроплан марки — у всех одна мерка'};
-function domCard(s){const T=domTable(s);if(!T)return `<section class="card" id="sec-dom"><div class="row"><h2>Господство</h2></div><p class="small muted" style="margin-top:4px">Мировой итог копится с первого хода: лошадиные силы, доллары, победы, первенства, капитал, узнаваемость. Господство — две категории из шести: в каждой не меньше ${Math.round(DOM_SHARE*100)} % мира за последние десять лет, больше любого соперника и больше рекорда эпохи.</p></section>`;
-  const held=domHeld(T),near=DOM_K.filter(k=>!held.includes(k)).sort((a,b)=>Math.min(T[b].share/DOM_SHARE,T[b].hist?T[b].mine/T[b].hist.v:1)-Math.min(T[a].share/DOM_SHARE,T[a].hist?T[a].mine/T[a].hist.v:1));
-  const rows=DOM_K.map(k=>{const q=T[k],pct=Math.round(q.share*1000)/10,lp=Math.round(q.leadShare*1000)/10,won=q.ok;
-    return `<div class="dom-row ${won?'won':''}"><div class="row"><span>${DOM_N[k]}${k==='brand'?' <span class="muted small">клиенты</span>':''}${won?' <span class="pill good">господство</span>':q.domOk?` <span class="pill muted">${Math.round(DOM_SHARE*100)} % мира${q.flow?' за 10 лет':''}</span>`:''}</span><b class="num">${pct.toFixed(pct<10?1:0).replace('.',',')} %</b></div>
-      <div class="bar dom-bar"><i style="width:${Math.min(100,q.share/DOM_SHARE*100)}%"></i>${q.lead?`<u style="left:${Math.min(100,q.leadShare/DOM_SHARE*100)}%" title="${esc(q.lead.n)}"></u>`:''}</div>
-      <p class="small muted">${q.lead?`лидер — ${esc(q.lead.n)}${q.lead.bot?' <span class="pill muted">живой</span>':''}: ${lp.toFixed(lp<10?1:0).replace('.',',')} %`:'соперников нет'} · ${q.flow?(q.win?'за десять лет — ':'с начала партии — '):''}вы: ${domFmt(k,q.mineW)} · мир: ${domFmt(k,q.worldW)}${q.ripe?'':' · <span class="warn">мир ещё мал</span>'}</p>
-      ${q.hist?`<p class="small ${q.histOk?'good':'muted'}">рекорд эпохи (${histEra(G).y0}–${histEra(G).y1}) — ${esc(q.hist.n)}: ${domFmt(k,q.hist.v)}${q.histOk?` — вы уже выше: ${domFmt(k,q.mine)}`:` — у вас ${q.flow?'с первого дня ':''}${domFmt(k,q.mine)} (${Math.round((q.histPct||0)*100)} %), нужно больше`}${k==='innov'?' · <button class="linkbtn small" data-act="innovTable">изобретения марок ›</button>':''}</p>`:''}
-      <p class="small muted dom-how">${DOM_HOW[k]}</p></div>`;}).join('');
-  const pill=s.dom?`победа: ${domNames(s.dom.ks||[s.dom.k])} · ${s.dom.y}`:`${held.length} из ${DOM_NEED}`;
-  return `<section class="card" id="sec-dom"><div class="row"><h2>Господство</h2><span class="pill ${s.dom?'good':held.length?'warn':'muted'}">${pill}</span></div>
-    <p class="small muted" style="margin-top:4px">Победа, как в «Цивилизации», — по двум категориям из шести сразу. В каждой два условия. Первое: не меньше ${Math.round(DOM_SHARE*100)} % мира за последние десять лет и больше любого соперника, считая всех — марки по истории, живых соперников, мотомарки и авиазаводы (капитал — стоимость сегодня; пока компании меньше десяти лет — счёт с первого дня). Второе: ваш итог с первого дня компании больше рекорда эпохи — лучшего итога настоящей истории ${histEra(G).y0}–${histEra(G).y1} по этой категории. Всё суммарно по автомобилям, мотоциклам и аэропланам, у всех одна мерка.${held.length?` Уже ваши: ${domNames(held)}.`:''}${near.length?` Ближе всего — ${DOM_N[near[0]].toLowerCase()}.`:''}</p>
-    <div style="margin-top:8px">${rows}</div>${s.domLost?`<p class="small bad" style="margin-top:6px">${esc(s.domLost.n)} держит господство: ${domNames(s.domLost.ks||[s.domLost.k])} (${MONTHS[s.domLost.m]} ${s.domLost.y}).</p>`:''}</section>`;}
-function domScreenHTML(s){const T=domTable(s),t=legacyTable(s),ks=s.dom?(s.dom.ks||[s.dom.k]):(s.domLost?(s.domLost.ks||[s.domLost.k]):[]),win=!!s.dom;
-  const head=win?`<h2>Победа: ${domNames(ks)}</h2><p class="small">${MONTHS[s.dom.m]} ${s.dom.y} · «${esc(s.company)}» — ${ks.map(k=>Math.round(T[k].share*100)+' % мира'+(T[k].flow?' за десять лет':'')).join(', ')}</p>`:s.domLost?`<h2>${esc(s.domLost.n)} господствует</h2><p class="small">${ks.map(k=>DOM_N[k]).join(', ')} · ${MONTHS[s.domLost.m]} ${s.domLost.y}</p>`:'<h2>Господство</h2>';
-  return `<div class="dom-screen">${head}${T?DOM_K.map(q=>`<div class="row small"><span>${DOM_N[q]}${T[q].ok?' ✓':''}</span><span class="num">${Math.round(T[q].share*100)} %${T[q].lead?` <span class="muted">· ${esc(T[q].lead.n)} ${Math.round(T[q].leadShare*100)} %</span>`:''}${T[q].hist?` <span class="muted">· рекорд эпохи: ${esc(T[q].hist.n)} ${domFmt(q,T[q].hist.v)}</span>`:''}</span></div>`).join(''):''}
-    <p class="small muted" style="margin-top:8px">Наследие: ${t.place}-е место среди компаний эпохи, ${Math.round(t.me.total)} очков${win?' (+100 за господство)':''}.</p>
-    <div class="row" style="margin-top:12px;gap:8px"><button class="btn primary" data-act="close">Играть дальше</button><button class="btn" data-act="final">Сравнить с историей</button></div></div>`;}
+// карточка «Где вы сейчас» (nowCard) и экран итога (domScreenHTML) — в 30n-empire61.js

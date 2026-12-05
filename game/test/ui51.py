@@ -20,21 +20,21 @@ with sync_playwright() as p:
     js("newGame('ford','us','Форд Мотор','normal','Модель V');G.helper={on:1};G.pending=[];try{sagaStop();}catch(_){};")
     # молодая компания: окна ещё нет — счёт с начала партии
     js("(()=>{for(let k=0;k<12*4;k++){while(G.pending.length)resolve(G.pending[0].choices[0][1]);G.over=false;step();}G.pending=[];})()")
-    js("tab='empire';render();"); pg.wait_for_timeout(400)
+    js("G.ui=G.ui||{};G.ui.now='scale';tab='empire';render();"); pg.wait_for_timeout(400)
     t = js("(()=>{const e=document.getElementById('sec-dom');return e?e.textContent:'';})()")
-    ok('% мира за последние десять лет' in t and 'счёт с первого дня' in t, 'правило: доля мира за последние десять лет (0.60, этап 13: порог 45 %, было «больше половины»)')
-    ok('с начала партии — вы:' in t and 'за десять лет — вы:' not in t, 'компании четыре года: числа — с начала партии')
-    card1 = js("domCard(G)")
+    ok('% мира за последние десять лет' in t and 'считается с первого дня' in t, 'правило: доля мира за последние десять лет (0.60, этап 13: порог 45 %, было «больше половины»)')
+    ok('Доля мира с первого дня партии' in t and 'Доля мира за последние десять лет' not in t, 'компании четыре года: числа — с начала партии')
+    card1 = js("nowCard(G)")
     # через двенадцать лет: окно включилось
     js("(()=>{for(let k=0;k<12*8+2;k++){while(G.pending.length)resolve(G.pending[0].choices[0][1]);G.over=false;step();}G.pending=[];})()")
-    js("tab='empire';render();"); pg.wait_for_timeout(400)
+    js("G.ui.now='scale';tab='empire';render();"); pg.wait_for_timeout(400)
     t = js("(()=>{const e=document.getElementById('sec-dom');return e?e.textContent:'';})()")
     d = js("(()=>{const T=domTable(G);return {win:T.scale.win,w:T.scale.worldW,all:T.scale.world,sn:Object.keys(G.world.sn||{}).length};})()")
     ok(d['win'] and d['w'] < d['all'] and d['sn'] >= 10, 'окно включилось: мир за десять лет меньше мира с начала (%d снимков)' % d['sn'])
-    ok('за десять лет — вы:' in t and 'у вас с первого дня' in t, 'в строках — числа за десять лет и итог с первого дня против рекорда')
+    ok('Доля мира за последние десять лет' in t and 'У вас с первого дня' in t, 'в строках — числа за десять лет и итог с первого дня против рекорда')
     ok('у вас с первого дня $0' not in t.split('Капитал')[1].split('Бренд')[0], 'капитал — стоимость сегодня, без «с первого дня»')
-    ok('из 2' in t and 'по двум категориям из шести сразу' in t and 'у всех одна мерка' in t, 'остальной текст карточки на месте')
-    card2 = js("domCard(G)")
+    ok('из 2' in t and 'двух категориях из шести' in t and 'Что считается' in t, 'остальной текст карточки на месте')
+    card2 = js("nowCard(G)")
     # сохранение и загрузка: снимки на месте
     r = js("(()=>{const J=JSON.stringify(G);const H=JSON.parse(J);return {n:Object.keys(H.world.sn||{}).length,kb:Math.round(JSON.stringify(H.world.sn).length/1024),all:Math.round(J.length/1024)};})()")
     ok(r['n'] >= 10 and r['kb'] < 120, 'снимки сохраняются: %d лет, %d КБ из %d КБ сохранения' % (r['n'], r['kb'], r['all']))
@@ -113,7 +113,7 @@ with sync_playwright() as p:
     r = js("""(()=>{let e='';try{G.firms=G.firms||{};const c=G.country,L=COMPS[c],i=L.findIndex(x=>!x.imp&&compAlive(x,G)&&!pkIs(x,G)),cp=L[i],t=mi(G);
       const F=G.firms[c+':'+i]||firmMake(G,c,i,cp),g=firmSegs(cp)[0];F.h12=F.h12||2e6;F.r12=F.r12||1.5e6;F.u12=F.u12||900;F.p12=F.p12||5e4;F.cash=F.cash==null?2e5:F.cash;F.ld=0.8;F.pk[g]=0.9;F.md[g]={q:0.4,from:t-3,till:t+60,name:'Проба',who:'«'+G.company+'»',you:1};F.prog={k:'line',g,at:t+9,cost:1,ck:0.8,who:'«'+G.company+'»'};F.log=[{t:t-1,txt:'снизила цены на 10%',k:'cut'}];
       G.last=G.last||{};G.last.riv=[{n:compName(cp,G),bn:cp.n,c,i,t:compName(cp,G)+' снижает цены на 10%',txt:'Проверка хода.',w:3,k:'cut'},{n:compName(cp,G),bn:cp.n,c,i,t:compName(cp,G)+': новая модель «Проба»',txt:'Проверка хода.',w:4,k:'model'}];
-      render();}catch(x){e=String(x&&x.stack||x).slice(0,300);}
+      tab='plant';render();}catch(x){e=String(x&&x.stack||x).slice(0,300);}
       const strip=document.querySelector('.ec-row.riv');return {e,strip:strip?strip.textContent:'',act:strip?strip.dataset.act:''};})()""")
     ok(not r['e'] and 'Ход соперников' in r['strip'] and 'ещё 1' in r['strip'] and r['act'] == 'rivals', 'полоса «Ход соперников» на главном экране: %s %s' % (r['strip'][:70], r['e']))
     pg.click('.ec-row.riv'); pg.wait_for_timeout(300)

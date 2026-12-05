@@ -44,7 +44,7 @@ const OWN_TECH=[
 const OWN_GS=[0,1,1.7,2.2];
 const OWN_GOAL={light:{n:'Легче',eff:{e:{kg:-0.08,c:0.05},g:{kg:-0.08,c:0.05},c:{kg:-0.07,c:0.06},w:{kg:-0.06,c:0.05},k:{kg:-0.08,c:0.05},b:{kg:-0.07,c:0.06}}},
   power:{n:'Сильнее',eff:{e:{hp:0.08,fuel:0.05,rel:-0.008,c:0.04},g:{eff:0.007,c:0.06},c:{max:0.12,kg:0.03,c:0.05},w:{grip:0.03,c:0.05},k:{brk:0.06,c:0.06},b:{comf:0.04,kg:0.03,c:0.05}}},
-  rel:{n:'Надёжнее',eff:{e:{rel:0.02,kg:0.03,c:0.05},g:{relK:0.006,c:0.05},c:{max:0.06,ride:0.02,c:0.04},w:{life:0.25,punct:-0.15,c:0.05},k:{ease:0.06,c:0.04},b:{comf:0.02,c:0.03}}},
+  rel:{n:'Надёжнее',eff:{e:{rel:0.02,kg:0.03,c:0.05},g:{relK:0.006,c:0.05},c:{ride:0.05,max:0.03,c:0.04},w:{life:0.25,punct:-0.15,c:0.05},k:{ease:0.06,c:0.04},b:{cd:-0.05,c:0.04}}},
   cheap:{n:'Дешевле',eff:{e:{c:-0.1},g:{c:-0.1},c:{c:-0.1},w:{c:-0.1},k:{c:-0.1},b:{c:-0.1}}},
   // 0.60: «Экономичнее» — только у мотора: карбюрация, степень сжатия, фазы. Шаг: расход −8 %, мощность −2 %, цена +4 % (оценка игры)
   econ:{n:'Экономичнее',eff:{e:{fuel:-0.08,hp:-0.02,c:0.04}}}};
@@ -52,7 +52,17 @@ function ownGoalOk(g,k){return !!(OWN_GOAL[g]&&OWN_GOAL[g].eff[k]);}
 const OWN_LIMIT=10;   // лет вперёд истории — дальше материалы эпохи не пускают
 const OWN_CAP={rel:0.97,eff:0.96,brk:0.98,ease:0.98,relK:1.03,grip:1.3};
 function ownEraEnd(){return typeof ERA_END!=='undefined'?ERA_END:1930;}   // 0.60: эпоха кончается в 1960-м — «такого в истории не было» считается от её конца, а не от 1930 года
-function ownGoalName(g,k){return g==='power'&&k==='e'?'Мощнее':OWN_GOAL[g].n;}
+/* 0.61 (слово автора 5 декабря: «ты решил сделать везде стандартные возможности по улучшению — надёжность, легче, мощность…
+   для каждого типа узла должен быть свой параметр»): цель называется тем, что она меняет у этого узла. Мотор — мощнее, надёжнее,
+   экономичнее; коробка — меньше потерь, надёжнее; рама — прочнее (держит больше сил), мягче ход; шины — цепче, долговечнее;
+   тормоза — сильнее, легче педаль; кузов — удобнее, обтекаемее. «Легче» и «Дешевле» есть у всех. Шаги — оценка игры. */
+const OWN_GOAL_NM={power:{e:'Мощнее',g:'Меньше потерь',c:'Прочнее',w:'Цепче',k:'Сильнее',b:'Удобнее'},
+  rel:{e:'Надёжнее',g:'Надёжнее',c:'Мягче ход',w:'Долговечнее',k:'Легче педаль',b:'Обтекаемее'}};
+const OWN_GOAL_D={power:{e:'мощность +8 % за шаг, расход +5 %',g:'КПД передачи выше',c:'держит мотор на 12 % сильнее',w:'сцепление +3 %',k:'тормозит на 6 % сильнее',b:'салон удобнее на 4 %'},
+  rel:{e:'поломок меньше',g:'поломок меньше',c:'ход мягче на 5 %',w:'ресурс +25 %, проколов меньше',k:'педаль легче на 6 %',b:'сопротивление воздуха −5 %'},
+  light:{e:'вес −8 %',g:'вес −8 %',c:'вес −7 %',w:'вес −6 %',k:'вес −8 %',b:'вес −7 %'},cheap:{e:'цена −10 %',g:'цена −10 %',c:'цена −10 %',w:'цена −10 %',k:'цена −10 %',b:'цена −10 %'},econ:{e:'расход −8 %, мощность −2 %'}};
+function ownGoalName(g,k){return (OWN_GOAL_NM[g]&&OWN_GOAL_NM[g][k])||OWN_GOAL[g].n;}
+function ownGoalDesc(g,k){return (OWN_GOAL_D[g]&&OWN_GOAL_D[g][k])||'';}
 /* ---------- реестр: свои узлы партии — в OWN_MAP, чтобы их находил byId ---------- */
 let OWN_FOR=null;
 function ownSync(s){for(const k in OWN_MAP){delete OWN_MAP[k];delete OWN_ARR[k];}if(!s)return;s.custom=s.custom||[];s.aeng=s.aeng||[];s.xp=s.xp||{};OWN_FOR=s.custom;
@@ -102,7 +112,11 @@ function ownBuild(s,sp){const cat=OWN_CAT[sp.k],x0=cat&&byId(cat.arr(),sp.base);
   const gain=OWN_MEAS[sp.k].reduce((a,[n,f,dg,opt])=>opt&&opt.hide&&sp.goal!=='econ'?a:a*Math.pow(Math.max(0.2,f(x)/Math.max(1e-9,f(x0))),0.5),1);x.q=Math.max(1,Math.round((x0.q||10)*gain));
   ['hp','kg','life'].forEach(f=>{if(x[f]!=null)x[f]=Math.round(x[f]*(f==='hp'&&x[f]<20?10:1))/(f==='hp'&&x[f]<20?10:1);});x.c=Math.round(x.c);
   ['rel','eff','ease','ride','grip','brk','relK','punct','wear','cd','comf','fuel','cx','max'].forEach(f=>{if(x[f]!=null)x[f]=+x[f].toFixed(3);});
-  const hist=ownHistYear(sp.k,x);x.own=1;x.k=sp.k;x.yh=hist;x.y=Math.max(s.y,hist);x.base=x0.id;x.tech=(sp.tech||[]).slice();x.goal=sp.goal;x.gl=sp.gl||1;return x;}
+  let hist=ownHistYear(sp.k,x);
+  // 0.61 (снимок автора: тормоза, цель «Дешевле» — черты те же, а узел в серии +90 %): у доводки своего узла год по истории сдвигается
+  // только на то, что прибавили черты. Раньше год пересчитывался заново, и узел, записанный по старой формуле, «улетал» в будущее.
+  if(sp.into&&x0.own&&x0.yh!=null){const h0=ownHistYear(sp.k,x0);hist=x0.yh+Math.max(0,hist-h0);}
+  x.own=1;x.k=sp.k;x.yh=hist;x.y=Math.max(s.y,hist);x.base=x0.id;x.tech=(sp.tech||[]).slice();x.goal=sp.goal;x.gl=sp.gl||1;return x;}
 /* 0.51 (отзыв автора: «хотелось бы дорабатывать свой мотор до выпуска и дальше улучшать его характеристики, не плодя бесконечные
    недоверсии»): доводка — тот же узел. Проект меняет черты уже существующего узла: имя, патент, машины, лицензии остаются;
    у узла растёт номер доводки. Приём, уже применённый к узлу, второй раз не берётся. */
@@ -126,6 +140,11 @@ function ownPreview(s,sp){const x=ownBuild(s,sp);if(!x)return null;const x0=byId
   else if(yrs>OWN_LIMIT)why=`Предел эпохи: такой узел история освоит только в ${x.yh} году — материалы и станки ${s.y} года этого не дадут`;
   else if(rdActive(s).length>=rdSlots(s))why='В КБ нет свободного места для проекта';else if(s.cash<cost)why='Не хватает денег';
   const cmp=OWN_MEAS[sp.k].filter(m=>!(m[3]&&m[3].hide)).map(([n,f,d])=>({n,d,mine:f(x),base:f(x0),best:f(best)}));
+  // 0.61: цель должна давать то, что обещает — иначе проект не начать, и сказано почему
+  if(!why||why==='Не хватает денег'||why==='В КБ нет свободного места для проекта'){const pc0=partCost(x0,s),pc1=partCost(x,s),E=(OWN_GOAL[sp.goal]||{eff:{}}).eff[sp.k]||{},noTech=!T2.length;
+    if(sp.goal==='cheap'&&pc1>=pc0*0.995)why=`Дешевле не выйдет: узел на ${yrs} ${plural(yrs,'год','года','лет')} впереди истории, надбавка за опережение съедает удешевление (${money(pc0)} → ${money(pc1)})`;
+    else if(noTech&&sp.goal!=='cheap'){const main=Object.keys(E).filter(f=>f!=='c'&&x0[f]!=null&&((E[f]>0)===(f!=='kg'&&f!=='fuel'&&f!=='punct'&&f!=='cd')||E[f]<0&&(f==='kg'||f==='fuel'||f==='punct'||f==='cd')));
+      if(main.length&&main.every(f=>Math.abs(x[f]-x0[f])<=Math.abs(x0[f])*0.0015))why=`Предел эпохи: «${ownGoalName(sp.goal,sp.k).toLowerCase()}» этому узлу уже ничего не даёт`;}}
   return {x,x0,best,yrs,need,cost,pj,why,cmp,months:Math.max(1,Math.ceil(need/Math.max(0.01,rdTotal(s)/(rdActive(s).length+1)))),rework:protoRisk({kind:'own',yrs}),risk:partRisk(x,s.y)};}
 function ownNextName(s,k){const n=ownParts(s,k).length+1,w={e:'мотор',g:'коробка',c:'рама',w:'шины',k:'тормоза',b:'кузов'}[k];return `${s.company}: ${w} №${n}`.slice(0,40);}
 function ownStart(s,sp){const P=ownPreview(s,sp);if(!P||P.why)return false;const into=ownIntoOf(s,sp);if(into&&ownIntoBusy(s,into.id))return false;P.pj.name=into?into.name:(sp.name||'').trim()||ownNextName(s,sp.k);P.pj.sp.name=P.pj.name;s.ownN=(s.ownN||0)+1;P.pj.id='own'+s.ownN;return rdBegin(s,P.pj);}
@@ -181,15 +200,26 @@ function ownPatOn(s,x){return !!(x&&x.pat&&x.pat.until>mi(s));}
 function ownSeries(s){const t=mi(s);(s.custom||[]).forEach(x=>{if(x.ser==null&&(s.models||[]).some(m=>m.status==='prod'&&m[x.k]===x.id))x.ser=t;});}
 /* Фирма-соперник выпустила модель-ответ игроку (17c-firms.js: firmDone): вместе с машиной она перенимает и один его свой узел,
    если тот в серии больше года. Без патента — заметка; с патентом — выбор: иск, лицензия или промолчать. */
-function ownCopied(s,r,F,g){const t=mi(s),key=F.c+':'+F.i,nm=firmName(s,F);
+// марка героя и её заграничные отделения в истории: «Ford France», «Ford (Кёльн)» у Форда — не чужие (слово автора: «Ford France скопировал
+// Ford Motor… сужусь сам с собой»). Узел головной фирмы они не «перенимают», лицензий у неё не покупают, в суд с ней не идут.
+function ownKinRoot(s){if(!s)return '';if(s.brandRef&&s.brandRef.n)return s.brandRef.n;let r='';if(s.pioneer&&s.pioneer!=='custom')for(const c in COMPS){const cp=(COMPS[c]||[]).find(q=>q.pk===s.pioneer);if(cp){r=cp.bn||cp.n;break;}}return r;}
+function ownKin(s,cp){const r=ownKinRoot(s),n=cp&&(cp.bn||cp.n)||'';if(!r||!n||r.length<3)return false;if(cp.pk&&cp.pk===s.pioneer)return true;return n.indexOf(r)===0&&!/[A-Za-zА-Яа-яЁё0-9]/.test(n.charAt(r.length)||' ');}
+function ownCopied(s,r,F,g){const t=mi(s),key=F.c+':'+F.i,nm=firmName(s,F);if(ownKin(s,firmCp(F)))return null;
   const L=(s.models||[]).filter(m=>m.status==='prod'&&!isMoto(m)&&segOf(m)===g).sort((a,b)=>(b.lastSold||0)-(a.lastSold||0));let x=null;
   for(const m of L){x=(s.custom||[]).find(z=>m[z.k]===z.id&&z.ser!=null&&t-z.ser>=12&&!(z.cp&&z.cp[key]));if(x)break;}if(!x)return null;
-  x.cp=x.cp||{};x.cp[key]=t;const M=F.md&&F.md[g];if(M)M.q=clamp((M.q||0)+0.04,0.05,1.25);
+  // 0.61: соперник взвешивает риск (слово автора): бесспорный патент перенимают втрое реже, а фирма, уже проигравшая вам суд, —
+  // десять лет не трогает ваши патенты вовсе; спорный патент и узел без патента берут, как раньше. Доли — оценка игры.
+  if(ownPatOn(s,x)){const C0=ownClaim(s,x),burnt=F.suitLost!=null&&t-F.suitLost<120,pC=C0.sure?(burnt?0:0.35):(burnt?0.4:1);
+    if(Math.random()>=pC){if(!(x.shy&&x.shy[key])){x.shy=x.shy||{};x.shy[key]=t;addLog(`${nm} не решилась перенять ваш «${x.name}»: патент ${C0.sure?'бесспорный':'действует'}${burnt?', а суд с вами она уже проигрывала':''}.`,'good');}return null;}}
+  x.cp=x.cp||{};x.cp[key]=t;x.cpv=x.cpv||{};x.cpv[key]=x.rev||1;const M=F.md&&F.md[g];if(M)M.q=clamp((M.q||0)+0.04,0.05,1.25);
   if(!ownPatOn(s,x)){addLog(`${nm} переняла ваш узел «${x.name}»: патента нет — возразить нечем.`,'bad');return x;}
-  const fee=ownLicFee(s,F,x),law=ownSuitCost(s),C=ownClaim(s,x),aw=ownAward(s,F);
+  const fee=ownLicFee(s,F,x),law=ownSuitCost(s),C=ownClaim(s,x),aw=ownBanSum(s,F,x,OWN_SUIT_M),left=Math.max(0,x.pat.until-t-OWN_SUIT_M),roy=fee*OWN_SUIT_M+fee*left;
   pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:`${nm} скопировала «${x.name}»`,deck:C.sure?'Ваш патент нарушен — дело бесспорное':'Ваш патент нарушен — дело спорное',
-    text:`В новой модели ${nm} — узел, повторяющий ваш «${x.name}». Патент действует до ${1895+Math.floor(x.pat.until/12)} года.\n${ownClaimText(s,x,C)}\nИск — это юристы на год (${money(law)} в месяц) и суд: при победе — около ${money(aw)}${C.sure?' и расходы на юристов':''}, копию снимут с модели.${C.p>=0.5?' Через несколько месяцев ответчик может предложить мировую.':''} Лицензия — ${money(fee)} в месяц пять лет без суда: деньги верные, но копия останется.`,
-    choices:[[`Продать лицензию · ${money(fee)}/мес.`,`own:lic:${x.id}:${key}`],[`Подать иск · ${money(law)}/мес.`,`own:sue:${x.id}:${key}`],['Не замечать','ok']]},true);return x;}
+    text:`В новой модели ${nm} — узел, повторяющий ваш «${x.name}». Патент действует до ${1895+Math.floor(x.pat.until/12)} года.\n${ownClaimText(s,x,C)}\nСкопирована версия ${x.rev||1}: ваши следующие доводки к ${nm} не перейдут.\nИск — это юристы на год (${money(law)} в месяц) и суд. О чём судиться — решать вам:\n• запрет и двойная компенсация: копию снимут с модели, ${nm} заплатит около ${money(aw)}${C.sure?' и вернёт расходы на юристов':''};\n• отчисления до конца патента: копия останется, ${nm} заплатит за прошедший год и будет платить ${money(fee)} в месяц до ${1895+Math.floor(x.pat.until/12)} года — всего около ${money(roy)}.\n${C.p>=0.5?'Через несколько месяцев ответчик может предложить мировую. ':''}Лицензия без суда — ${money(fee)} в месяц пять лет: деньги верные, но копия останется.`,
+    choices:[[`Продать лицензию · ${money(fee)}/мес.`,`own:lic:${x.id}:${key}`],[`Иск: запрет и двойная компенсация`,`own:sue:${x.id}:${key}`],[`Иск: отчисления до конца патента`,`own:sueroy:${x.id}:${key}`],['Не замечать','ok']]},true);return x;}
+// компенсация по иску о запрете: 3 % годового оборота ответчика, но не меньше двойных отчислений за всё время нарушения
+// (закон США: возмещение — не меньше разумных отчислений, суд вправе увеличить его до трёхкратного; двойное — пример автора)
+function ownBanSum(s,F,x,months){return Math.round(Math.max(ownAward(s,F),2*ownLicFee(s,F,x)*Math.max(1,months||OWN_SUIT_M))/100)*100;}
 // 0.60, правки 28.11: плата по узлу — мотор дороже шин. Доля узла — как в новизне оснастки (10-model.js): мотор 35 %, рама 25 %,
 // кузов 20 %, коробка 10 %, тормоза и колёса по 5 %; мотор — прежние 1,2 % оборота покупателя, остальные — в той же пропорции
 const OWN_LIC_W={e:1,c:25/35,b:20/35,g:10/35,k:5/35,w:5/35};
@@ -198,21 +228,21 @@ function ownSuitCost(s){return Math.round(400*cpi(s)/50)*50;}
 function ownResolve(s,key){const a=key.split(':');if(a[1]==='pat'){if(!ownPatent(s,a[2]))toast('Не хватает денег на патент');return;}
   const x=ownGet(s,a[2]),fk=a[3]+':'+a[4],F=s.firms&&s.firms[fk];if(!x||!F)return;s.legal=s.legal||{};const O=s.legal.own=s.legal.own||[],t=mi(s),nm=firmName(s,F);
   if(a[1]==='lic'){const amt=ownLicFee(s,F,x);O.push({k:'lic',id:x.id,f:fk,amt,until:t+60});addLog(`${nm} купила лицензию на «${x.name}»: ${money(amt)} в месяц, пять лет.`,'good');}
-  if(a[1]==='sue'){const C=ownClaim(s,x);O.push({k:'suit',id:x.id,f:fk,amt:ownSuitCost(s),t0:t,until:t+OWN_SUIT_M,p:C.p,sure:C.sure?1:0,paid:0});F.gr=Math.min(1,(F.gr||0)+0.4);F.grWhy=`иск за «${x.name}», ${s.y}`;
-    addLog(`Иск к ${nm} за «${x.name}» подан: суд через год. ${C.sure?'Дело бесспорное — суд присудит компенсацию.':`Дело спорное: шансы около ${Math.round(C.p*100)} %.`}`);}
+  if(a[1]==='sue'||a[1]==='sueroy'){const C=ownClaim(s,x),roy=a[1]==='sueroy';O.push({k:'suit',id:x.id,f:fk,amt:ownSuitCost(s),t0:t,until:t+OWN_SUIT_M,p:C.p,sure:C.sure?1:0,paid:0,want:roy?'roy':'ban'});F.gr=Math.min(1,(F.gr||0)+0.4);F.grWhy=`иск за «${x.name}», ${s.y}`;
+    addLog(`Иск к ${nm} за «${x.name}» подан (${roy?'отчисления до конца патента':'запрет и двойная компенсация'}): суд через год. ${C.sure?'Дело бесспорное — суд решит в вашу пользу.':`Дело спорное: шансы около ${Math.round(C.p*100)} %.`}`);}
   if(a[1]==='settle'){const i=O.findIndex(o=>o.k==='suit'&&o.id===x.id&&o.f===fk);if(i<0)return;const o=O[i],sum=ownSettleSum(s,o,F),amt=ownLicFee(s,F,x),till=Math.min(t+60,x.pat&&x.pat.until>t?x.pat.until:t+60);
-    O.splice(i,1);s.cash+=sum;F.cash=(F.cash||0)-sum;if(till>t)O.push({k:'lic',id:x.id,f:fk,amt,until:till});F.gr=Math.max(0,(F.gr||0)-0.25);
-    addLog(`Мировая с ${nm} по делу о «${x.name}»: ${money(sum)} сразу и лицензия ${money(amt)} в месяц${till-t>=60?' на пять лет':' до конца патента'}. Иск отозван.`,'good');pendingToasts.push('⚖️ Мировая: '+money(sum));}
+    O.splice(i,1);s.legal.due=(s.legal.due||0)+sum;F.cash=(F.cash||0)-sum;if(till>t)O.push({k:'lic',id:x.id,f:fk,amt,until:till});F.gr=Math.max(0,(F.gr||0)-0.25);
+    addLog(`Мировая с ${nm} по делу о «${x.name}»: ${money(sum)} сразу и лицензия ${money(amt)} в месяц${till-t>=60?' на пять лет':' до конца патента'}. Иск отозван.`,'good');pendingToasts.push('⚖️ Мировая: '+money(sum)+' — в отчёте месяца');}
   if(a[1]==='nosettle')addLog(`Мировая с ${nm} отклонена: дело о «${x.name}» идёт к суду.`);}
 // 0.51, этап 5б: продать лицензию по своей воле — крупнейшей фирме своей страны, у которой её ещё нет и которая не в обиде.
 // Деньги — пять лет, но её машины станут лучше: это ход против себя ради кассы (ход соперника — ownCopied).
 function ownLicBuyer(s,x){if(!s.firms||!firmsOn(s)||!x||x.k==='ae')return null;const t=mi(s),O=(s.legal&&s.legal.own)||[];let B=null;
-  (COMPS[s.country]||[]).forEach((cp,i)=>{const F=firmGet(s,s.country,i);if(!F||F.st!=='ok'||!(F.h12>0)||F.gr>0.2||acqHas(s,s.country,i))return;const key=s.country+':'+i;if(O.some(o=>o.id===x.id&&o.f===key&&o.until>t))return;if(!B||(F.r12||0)>(B.F.r12||0))B={F,key,i};});return B;}
+  (COMPS[s.country]||[]).forEach((cp,i)=>{if(ownKin(s,cp))return;const F=firmGet(s,s.country,i);if(!F||F.st!=='ok'||!(F.h12>0)||F.gr>0.2||acqHas(s,s.country,i))return;const key=s.country+':'+i;if(O.some(o=>o.id===x.id&&o.f===key&&o.until>t))return;if(!B||(F.r12||0)>(B.F.r12||0))B={F,key,i};});return B;}
 function ownLicSell(s,id){const x=ownGet(s,id);if(!x||!ownPatOn(s,x)||x.ser==null)return false;const B=ownLicBuyer(s,x);if(!B)return false;const F=B.F,t=mi(s),amt=ownLicFee(s,F,x),nm=firmName(s,F),cp=firmCp(F),g=firmSegs(cp).sort((a,b)=>cp.mix[b]-cp.mix[a])[0];
   s.legal=s.legal||{};(s.legal.own=s.legal.own||[]).push({k:'lic',id:x.id,f:B.key,amt,until:t+60});x.cp=x.cp||{};x.cp[B.key]=t;
   const M=F.md&&F.md[g];if(M&&t<M.till)M.q=clamp((M.q||0)+0.06,0.05,1.25);else F.md[g]={q:0.08,from:t,till:t+60,name:'',lic:1};
   addLog(`${nm} купила лицензию на «${x.name}»: ${money(amt)} в месяц, пять лет. Её машины ${SEG_LOC[g]||''} станут лучше.`,'good');return true;}
-function ownLegalMonth(s,r){const O=s.legal&&s.legal.own;if(!O||!O.length)return;const t=mi(s);let inc=0,out=0;
+function ownLegalMonth(s,r){const O=s.legal&&s.legal.own;if(!s.legal||((!O||!O.length)&&!(s.legal.due>0)))return;if(!O){if(s.legal.due>0){r.suitIn=(r.suitIn||0)+Math.round(s.legal.due);s.legal.due=0;}return;}const t=mi(s);let inc=0,out=0,won=0;const add=[];
   s.legal.own=O.filter(o=>{if(o.k==='lic'){if(o.until<=t)return false;inc+=o.amt;return true;}
     if(o.k==='suit'){const F=s.firms&&s.firms[o.f],x=ownGet(s,o.id),nm=F?firmName(s,F):'соперник',g=F&&F.md?Object.keys(F.md)[0]:null;
       if(o.until>t){out+=o.amt;o.paid=(o.paid||0)+o.amt;
@@ -220,10 +250,24 @@ function ownLegalMonth(s,r){const O=s.legal&&s.legal.own;if(!O||!O.length)return
         if(!o.off&&o.t0!=null&&t-o.t0>=OWN_SETTLE_M&&(o.p||0)>=0.5&&F&&x&&ownPatOn(s,x)){o.off=1;try{ownSettleOffer(s,o,F,x);}catch(e){console.warn('settle',e);}}
         return true;}
       // суд: бесспорное дело выигрывается всегда, спорное — по шансам
-      if(o.sure||Math.random()<o.p){const dmg=ownAward(s,F),fees=o.sure?Math.round(o.paid||0):0,sum=dmg+fees;s.cash+=sum;if(F){F.cash=(F.cash||0)-sum;if(g&&F.md[g])F.md[g].q=Math.max(0.05,F.md[g].q*0.6);}
-        addLog(`Суд за «${x?x.name:'узел'}» выигран: ${nm} платит ${money(dmg)} компенсации${fees?` и ${money(fees)} за ваших юристов`:''} и снимает копию с новой модели.`,'good');pendingToasts.push('⚖️ Суд выигран: '+money(sum));}
-      else{addLog(`Суд за «${x?x.name:'узел'}» проигран: судья счёл, что такие узлы отрасль делала и до вашего патента.`,'bad');pendingToasts.push('⚖️ Суд проигран');}return false;}return false;});
-  r.licIn=(r.licIn||0)+Math.round(inc);r.legal=(r.legal||0)+Math.round(out);}
+      const xn=x?x.name:'узел',paid=Math.round(o.paid||0);
+      if(o.sure||Math.random()<o.p){const fees=o.sure?paid:0,fee=F&&x?ownLicFee(s,F,x):0,mon=Math.max(1,t-(o.t0!=null?o.t0:t-OWN_SUIT_M));if(F)F.suitLost=t;
+        if(o.want==='roy'){// отчисления: за прошедшее время разом и дальше — до конца патента; копия остаётся
+          const back=Math.round(fee*mon/100)*100,sum=back+fees,till=x&&x.pat?x.pat.until:t;won+=sum;if(F)F.cash=(F.cash||0)-sum;if(till>t&&fee>0)add.push({k:'lic',id:x.id,f:o.f,amt:fee,until:till,court:1});
+          addLog(`Суд за «${xn}» выигран: ${nm} платит ${money(back)} отчислений за прошедший год${fees?`, ${money(fees)} за ваших юристов`:''} и дальше — ${money(fee)} в месяц до ${1895+Math.floor(till/12)} года. Копия остаётся на её машинах.`,'good');
+          ownVerdict(s,{win:1,nm,xn,title:`Суд: ${nm} будет платить вам до ${1895+Math.floor(till/12)} года`,deck:`Дело о «${xn}» выиграно`,L:[['Отчисления за прошедший год',back],fees?['Ваши расходы на юристов — с ответчика',fees]:null,['Итого в этом месяце',sum],['Дальше — в месяц, до конца патента',fee]],tail:`Копия остаётся на машинах ${nm} — теперь по решению суда и за деньги. Юристы за год стоили вам ${money(paid)}${fees?' — их вернул ответчик':''}.`});}
+        else{const dmg=F&&x?ownBanSum(s,F,x,mon):ownAward(s,F),sum=dmg+fees;won+=sum;if(F){F.cash=(F.cash||0)-sum;if(g&&F.md[g])F.md[g].q=Math.max(0.05,F.md[g].q*0.6);}
+          addLog(`Суд за «${xn}» выигран: ${nm} платит ${money(dmg)} компенсации${fees?` и ${money(fees)} за ваших юристов`:''} и снимает копию с новой модели.`,'good');
+          ownVerdict(s,{win:1,nm,xn,title:`Суд: ${nm} платит ${money(sum)} и снимает копию`,deck:`Дело о «${xn}» выиграно`,L:[['Компенсация',dmg],fees?['Ваши расходы на юристов — с ответчика',fees]:null,['Итого в этом месяце',sum]],tail:`Копию «${xn}» ${nm} снимает с модели: её машины теряют то, что взяли у вас. Юристы за год стоили вам ${money(paid)}${fees?' — их вернул ответчик':''}.`});}
+        pendingToasts.push('⚖️ Суд выигран');}
+      else{addLog(`Суд за «${xn}» проигран: судья счёл, что такие узлы отрасль делала и до вашего патента.`,'bad');pendingToasts.push('⚖️ Суд проигран');
+        ownVerdict(s,{win:0,nm,xn,title:`Суд проигран: ${nm} не заплатит`,deck:`Дело о «${xn}»`,L:[['Ваши расходы на юристов за год',-paid]],tail:'Судья счёл, что такие узлы отрасль делала и до вашего патента. Копия остаётся.'});}return false;}return false;});
+  if(add.length)s.legal.own=s.legal.own.concat(add);
+  if(s.legal.due>0){won+=s.legal.due;s.legal.due=0;}
+  r.licIn=(r.licIn||0)+Math.round(inc);r.legal=(r.legal||0)+Math.round(out);if(won>0)r.suitIn=(r.suitIn||0)+Math.round(won);}
+// решение суда — газетой: кто, за что, сколько (слово автора: «я сужусь, но ничего за это не получаю, не понимаю решения судов»)
+function ownVerdict(s,V){try{const rows=V.L.filter(Boolean).map(([l,v])=>`${l}: ${v<0?'−':''}${money(Math.abs(v))}`).join('\n');
+  pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:V.title,deck:V.deck,text:`${rows}\n${V.tail}\nДеньги — в отчёте этого месяца, строка «Суды: присуждено вам».`,choices:[['Понятно','ok']]},true);}catch(e){console.warn('verdict',e);}}
 /* ---------- свой авиамотор ---------- */
 // тип — по году и опыту: k — во сколько раз авиамотор мощнее автомобильной основы, w — вес против лучших моторов года
 const AE_TYPE={inline:{n:'Рядный, водяного охлаждения',y:1908,k:2.2,cool:'w',w:1.12,xp:0,h:'Так начинали Austro-Daimler (1910) и Mercedes: рядная «шестёрка», надёжная, как автомобильный мотор.'},
@@ -271,7 +315,7 @@ function aeRefPreview(s,sp){const o=aeIntoOf(s,sp),x=aeRefineBuild(s,o,sp);if(!x
 function aeRefineDone(s,pj){const o=aeIntoOf(s,pj.sp),x=aeRefineBuild(s,o,pj.sp);if(!o||!x){addLog(`КБ не смогло закончить доводку «${pj.name}».`,'bad');return;}const was={hp:o.hp,kg:o.kg,rel:o.rel,c:o.c};
   ['hp','kg','rel','sfc','c','c0','goal','gl','yh'].forEach(f=>{o[f]=x[f];});o.rev=(o.rev||1)+1;o.revY=s.y;
   o.note=`${o.note||''} Доводка ${s.y} года: цель — ${AE_GOAL[x.goal].n.toLowerCase()}; ${o.hp} л.с., ${o.kg} кг.`.trim();ownSync(s);xpAdd(s,'eng',2);
-  addLog(`КБ закончило доводку авиамотора: ${o.name} — ${was.hp}→${o.hp} л.с., ${was.kg}→${o.kg} кг, доводка №${o.rev-1}; мотор тот же.`,'good');pendingToasts.push('✈ Доводка: '+o.name);}
+  {const re=/, [0-9]+ л\.с\.$/;if(re.test(o.name)&&was.hp!==o.hp)o.name=o.name.replace(re,', '+o.hp+' л.с.');}/* 0.61: «Форд Мотор, 460 л.с.» с 654 силами — название шло за первой версией */addLog(`КБ закончило доводку авиамотора: ${o.name} — ${was.hp}→${o.hp} л.с., ${was.kg}→${o.kg} кг, доводка №${o.rev-1}; мотор тот же.`,'good');pendingToasts.push('✈ Доводка: '+o.name);}
 function aePreview(s,sp){if(sp&&sp.into)return aeRefPreview(s,sp);const x=aeBuild(s,sp);if(!x)return null;const t=tNow(s),yrs=Math.max(0,x.yh-s.y),need=Math.max(6,Math.round(AE_NEED*(1+0.2*OWN_GS[clamp(sp.gl||1,1,3)])*aheadTimeK(yrs)));
   const pj={kind:'aeng',id:'aeng',ck:'e',cat:'Авиамотор',name:sp.name||'',need,yrs,pc:airEngCost(x,t,s)*AE_PC,sp:{type:sp.type,goal:sp.goal,gl:sp.gl||1,name:sp.name||''}},cost=ownRdCost(pj,s);
   const P=aePeers(t).filter(e=>airPartOk(s,e,'e')),band=P.filter(e=>e.hp>=x.hp*0.6&&e.hp<=x.hp*1.6),best=(band.length?band:P).reduce((a,e)=>!a||e.hp/e.kg>a.hp/a.kg?e:a,null);let why='';
@@ -374,7 +418,7 @@ function ownBaseRows(s,k,moto,d){const best=(ownBaseList(s,k,moto)[0]||{}).id,GR
 function ownMineHTML(s){const mine=ownParts(s).concat(s.aeng||[]);if(!mine.length)return '';
   return `<div class="label" style="margin-top:14px">Свои узлы</div>${mine.map(x=>ownItemHTML(s,x)).join('')}`;}
 function openOwn(k,moto){const s=G;ownEnsure(s);
-  const xp=`<button class="linkbtn" data-act="ownXp" style="margin-top:8px;display:block">Опыт компании: ${XP_KEYS.map(q=>`${XP_AREA[q].n.toLowerCase()} ${Math.floor(xpOf(s,q))}`).join(', ')} ${OWN_UI.xp?'▴':'▾'}</button>${OWN_UI.xp?`<div class="card" style="margin-top:6px;background:var(--panel2)">${xpRowsHTML(s)}</div>`:''}`;
+  const xp=`<button class="linkbtn" data-act="ownXp" style="margin-top:8px;display:block">Опыт компании: ${XP_KEYS.map(q=>`${XP_AREA[q].n.toLowerCase()} ${Math.floor(xpOf(s,q))}`).join(', ')} ${OWN_UI.xp?'▴':'▾'}</button>${OWN_UI.xp?`<div class="card" style="margin-top:6px;background:var(--panel2)"><p class="small muted">Опыт открывает приёмы — готовые решения, которые можно вложить в свой узел на шаге 3 (число в скобках — сколько опыта нужно для следующего). Копится выпуском машин, гонками, своими разработками и доводками, работами авиацеха; предел направления — 100. На цену и срок работ опыт не влияет.</p>${xpRowsHTML(s)}</div>`:''}`;
   const head=`<div class="row"><h2>Своя разработка</h2>${X}</div><p class="small muted" style="margin-top:6px">Узел, которого нет у поставщиков. Чем дальше он от того, что умеет история, тем дороже и рискованнее.</p>${xp}`;
   const fromMd=OWN_UI.md!=null?(s.models||[]).find(m=>m.id===OWN_UI.md):null;
   if(!k){ownDraft=null;OWN_UI.pick=false;
@@ -391,7 +435,7 @@ function openOwn(k,moto){const s=G;ownEnsure(s);
     ${bo?`<div class="chips" id="owninto">${chip(!!d.into,'ownInto','data-v="1"','Доработать этот узел<small>тот же узел: имя, патент и машины остаются</small>')}${chip(!d.into,'ownInto','data-v="0"','Новый узел на его основе<small>отдельное имя и отдельный патент</small>')}</div>`:''}
     <p class="small muted" style="margin-top:6px">Приёмы из опыта — один или два (второй даёт меньше):</p>
     ${techs.length?`<div class="chips">${techs.map(t=>{const used=!!(into&&(into.tech||[]).includes(t.id)),ok=xpTechOk(s,t)&&!used,on=d.tech.includes(t.id)&&!used;return `<button class="chip${on?' on':''}" data-act="ownTech" data-id="${t.id}" ${ok?'':'disabled'}>${esc(t.n)}<small>${used?'уже применён к этому узлу':ok?esc(t.d):`нужен опыт: ${XP_AREA[t.a].n.toLowerCase()} ${Math.floor(xpOf(s,t.a))} из ${t.xp}`}</small></button>`;}).join('')}</div>`:'<p class="small muted" style="margin-top:4px">Для этого узла приёмов из опыта нет — только цель.</p>'}
-    <p class="small muted" style="margin-top:6px">Цель:</p><div class="chips">${Object.keys(OWN_GOAL).filter(g=>ownGoalOk(g,k)).map(g=>chip(d.goal===g,'ownGoal',`data-g="${g}"`,ownGoalName(g,k)+(g==='econ'?'<small>расход топлива меньше, мощность чуть ниже</small>':''))).join('')}</div>
+    <p class="small muted" style="margin-top:6px">Цель:</p><div class="chips">${Object.keys(OWN_GOAL).filter(g=>ownGoalOk(g,k)).map(g=>chip(d.goal===g,'ownGoal',`data-g="${g}"`,ownGoalName(g,k)+(ownGoalDesc(g,k)?'<small>'+ownGoalDesc(g,k)+'</small>':''))).join('')}</div>
     <div class="chips">${[1,2,3].map(n=>chip(d.gl===n,'ownGl',`data-n="${n}"`,['Шаг','Два шага','Три шага'][n-1])).join('')}<span class="small muted" style="align-self:center">каждый следующий шаг даёт меньше и стоит дольше</span></div>
     ${into?`<p class="small" style="margin-top:12px">Узел: <b>${esc(into.name)}</b> — доводка №${into.rev||1}. Название не меняется.</p>`:`<label class="label" for="ownname" style="display:block;margin-top:12px">Название</label><input type="text" id="ownname" value="${esc(d.name||ownNextName(s,k))}" maxlength="40" style="margin-top:6px">`}
     <div class="card" style="margin-top:12px;background:var(--panel2)"><div class="label">Что получится</div>${ownPreviewHTML(s,P)}</div>
@@ -436,13 +480,16 @@ function ownSuitLine(s,x){const O=(s.legal&&s.legal.own)||[],t=mi(s);return O.fi
 function ownArtShort(t){const re=/\s*Доводка (\d{4}) года(?: \([^)]*\))?: цель — ([^.]+)\./g,L=[];let m;while((m=re.exec(t)))L.push({y:+m[1],g:m[2].trim()});if(L.length<2)return t;
   const C={},y0=Math.min(...L.map(o=>o.y)),y1=Math.max(...L.map(o=>o.y));L.forEach(o=>{C[o.g]=(C[o.g]||0)+1;});
   return t.replace(re,'').trim()+` ${L.length} ${plural(L.length,'доводка','доводки','доводок')}${y0===y1?` (${y0})`:` (${y0}–${y1})`}: ${Object.entries(C).sort((a,b)=>b[1]-a[1]).map(([g,n])=>`${n} — ${g}`).join(', ')}.`;}
+// кто какую версию перенял: доводки после копии к сопернику не переходят (слово автора: «копируют именно ту версию, которую скопировали»)
+function ownCopiesTxt(s,x){const K=Object.keys(x.cp||{});if(!K.length)return '';const L=K.map(k=>{const F=s.firms&&s.firms[k],v=x.cpv&&x.cpv[k];return (F?esc(firmName(s,F)):'соперник')+(v?` — вер. ${v}`:'');});
+  return L.length<=3?L.join(', '):L.slice(0,3).join(', ')+` и ещё ${L.length-3}`;}
 function ownItemHTML(s,x){const ae=x.k==='ae',pat=ownPatOn(s,x),cp=x.cp?Object.keys(x.cp).length:0,lb=pat&&x.ser!=null?ownLicBuyer(s,x):null,busy=!ae&&ownIntoBusy(s,x.id);
-  return `<div class="race-item"><div class="row"><div><span class="mo">${ae?'✈ авиамотор':esc(OWN_CAT[x.k].n)} · ${x.made?x.made.y:''}${x.rev>1?' · доводка №'+(x.rev-1)+' ('+x.revY+')':''}${!ae&&upgL(x.id)?' · ★'+upgL(x.id):''} · год по истории ${x.yh}${pat?' · <b class="good">патент до '+(1895+Math.floor(x.pat.until/12))+'</b>':''}${cp?` · скопировали: ${cp}`:''}${ownSuitLine(s,x)}</span><h3 style="margin-top:2px">${esc(x.name)}</h3></div>${pat?(lb?`<button class="btn sm" data-act="ownLic" data-id="${x.id}">Лицензия: ${esc(firmName(s,lb.F))} · ${money(ownLicFee(s,lb.F,x))}/мес.</button>`:''):`<button class="btn sm" data-act="ownPat" data-id="${x.id}" ${s.cash<ownPatCost(s)?'disabled':''}>Патент · ${money(ownPatCost(s))}</button>`}</div>
+  return `<div class="race-item"><div class="row"><div><span class="mo">${ae?'✈ авиамотор':esc(OWN_CAT[x.k].n)} · ${x.made?x.made.y:''}${x.rev>1?' · версия '+x.rev+' ('+x.revY+')':' · версия 1'}${!ae&&upgL(x.id)?' · ★'+upgL(x.id):''} · год по истории ${x.yh}${pat?' · <b class="good">патент до '+(1895+Math.floor(x.pat.until/12))+'</b>':''}${cp?` · скопировали: ${ownCopiesTxt(s,x)}`:''}${ownSuitLine(s,x)}</span><h3 style="margin-top:2px">${esc(x.name)} <small class="muted" style="font-weight:400">вер. ${x.rev||1}</small></h3></div>${pat?(lb?`<button class="btn sm" data-act="ownLic" data-id="${x.id}">Лицензия: ${esc(firmName(s,lb.F))} · ${money(ownLicFee(s,lb.F,x))}/мес.</button>`:''):`<button class="btn sm" data-act="ownPat" data-id="${x.id}" ${s.cash<ownPatCost(s)?'disabled':''}>Патент · ${money(ownPatCost(s))}</button>`}</div>
     <p class="small muted" style="margin-top:4px">${ae?`${x.hp} л.с., ${x.kg} кг · продано авиазаводам ${fmtN(x.sold||0)}${x.lastDem!=null?` · спрос ${fmtN(Math.round(x.lastDem))} в месяц`:''} <button class="link" data-act="aeSale" data-id="${x.id}">${x.sale?'не продавать на сторону':'продавать авиазаводам'}</button>`:esc(ownArtShort(String(x.art||x.note||'').replace(/л\.с\.\./g,'л.с.')))}</p>${ae?`<div class="row" style="margin-top:6px;gap:8px;justify-content:flex-start"><button class="btn sm" data-act="aeRefine" data-id="${x.id}" ${aeIntoBusy(s,x.id)?'disabled':''}>${aeIntoBusy(s,x.id)?'Дорабатывается…':'Доработать'}</button><span class="small muted">тот же мотор станет лучше во всех ваших аэропланах</span></div>`:`<div class="row" style="margin-top:6px;gap:8px;justify-content:flex-start"><button class="btn sm" data-act="ownRefine" data-id="${x.id}" ${busy?'disabled':''}>${busy?'Дорабатывается…':'Доработать'}</button><span class="small muted">${x.ser==null?'ещё не в серии — можно довести до выпуска':'тот же узел станет лучше во всех ваших машинах'}</span></div>`}</div>`;}
 // «Как посчитано» и карточка модели: что свой узел дал против своей основы
 function ownGain(md,s,x){const b=byId(OWN_CAT[x.k].arr(),x.base);if(!b)return null;const m0={...md,[x.k]:b.id};let S1=1,S0=1;try{S1=classCompare(md,s,s.country).S;S0=classCompare(m0,s,s.country).S;}catch(_){return null;}return {b,dS:S1/Math.max(1e-6,S0),dC:unitCost(md,s)-unitCost(m0,s),op:overpower(m0)&&!overpower(md)};}
 function ownXpHTML(md,s){if(!md||!s||!(s.custom||[]).length)return '';const L=(s.custom||[]).filter(x=>md[x.k]===x.id).map(x=>({x,G:ownGain(md,s,x)})).filter(o=>o.G);if(!L.length)return '';
-  return `<p class="xp-w" style="margin-top:8px">${L.map(o=>`🧪 Свой узел «${esc(o.x.name)}» против основы (${esc(o.G.b.name)}): итог <b class="${o.G.dS>1.002?'good':o.G.dS<0.998?'bad':''}">${o.G.dS>=1?'+':'−'}${Math.abs((o.G.dS-1)*100).toFixed(1).replace('.',',')}%</b>, себестоимость машины <b class="${o.G.dC<-0.5?'good':o.G.dC>0.5?'bad':''}">${o.G.dC>=0?'+':'−'}${money(Math.abs(Math.round(o.G.dC)))}</b>.${o.G.op?' <span class="muted">Основа не держит мотор этой машины — поэтому разница так велика.</span>':''}`).join('<br>')}</p>`;}
+  return `<p class="xp-w" style="margin-top:8px">${L.map(o=>`🧪 Свой узел «${esc(o.x.name)}» вместо покупного «${esc(o.G.b.name)}»: ${Math.abs(o.G.dS-1)<0.0005?'покупатель разницы не видит':`покупатель ценит машину <b class="${o.G.dS>1.002?'good':o.G.dS<0.998?'bad':''}">на ${Math.abs((o.G.dS-1)*100).toFixed(1).replace('.',',')}% ${o.G.dS>=1?'выше':'ниже'}</b>`}, заводу она обходится ${Math.abs(o.G.dC)<0.5?'во столько же':`<b class="${o.G.dC<-0.5?'good':'bad'}">на ${money(Math.abs(Math.round(o.G.dC)))} ${o.G.dC>0?'дороже':'дешевле'}</b>`}.${o.G.op?' <span class="muted">Основа не держит мотор этой машины — поэтому разница так велика.</span>':''}`).join('<br>')}</p>`;}
 function ownModelLine(md,s){const h=ownXpHTML(md,s);/* 0.60, правки 28.11: вход в свою разработку из карточки модели */
   const btn=s.rd&&(md.status==='prod'||md.status==='dev')?`<p class="small" style="margin-top:6px"><button class="btn sm" data-act="ownFromMd" data-id="${md.id}">🧪 Улучшить узел этой модели</button></p>`:'';
   return (h?h.replace('class="xp-w"','class="small"'):'')+btn;}

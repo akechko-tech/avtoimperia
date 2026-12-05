@@ -60,7 +60,7 @@ const CT_KINDS=['people','middle','lux','truck','sport'],CT_GAP=3;let CT_CACHE=n
    прямо при отрисовке вкладки, раз в три месяца, пока фирма в убытке: экран замирал. Теперь на странице (CT_LAZY, ставит 99-boot.js)
    помощник предлагает сравнить классы кнопкой и считает по нажатию; в прогонах и у бота расчёт идёт сразу, как раньше. */
 let CT_LAZY=false;
-function classTrapDue(s){if(!s||s.over)return null;const t=mi(s),act=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&!m.racer&&!m.from);
+function classTrapDue(s){if(!s||s.over)return null;if(typeof w2Quiet==='function'&&w2Quiet(s))return null;/* 0.61: в войну гражданские модели не продаются из-за войны — сравнивать классы незачем */const t=mi(s),act=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&!m.racer&&!m.from);
   if(!act.length||s.models.some(m=>m.status==='dev'&&!isMoto(m)))return null;
   if(t-Math.min(...act.map(m=>m.launched||0))<6)return null;
   const pr=(s.hist&&s.hist.profit||[]).slice(-6);if(pr.length<6)return null;const avg=pr.reduce((a,b)=>a+b,0)/6;if(avg>=0)return null;
@@ -78,6 +78,17 @@ function adviceList(s){
   const T=[],L=s.last,act=s.models.filter(m=>m.status==='prod'),dev=s.models.filter(m=>m.status==='dev'),lim=debtLimit(s),home=s.country;
   const add=(p,icon,text,btn,run,tab)=>T.push({p,icon,text,btn,run,tab});
   if(s.over)return T;
+  // 0.61: война — что происходит с заводом и где это видно (вместо советов «постройте цех», «снимите модель»)
+  try{if(typeof w2Quiet==='function'&&w2Quiet(s)&&L&&L.milCap>0){const W=w2Of(s),ban=w2Ban(s,W);add(58,'🎖',`Завод работает на армию: за ${L.label||'месяц'} оплачено ${money(L.mil||0)}, из них сверх издержек — ${money(L.milFee||0)}.${ban?' Легковые для частных покупателей запрещены — гражданские модели ждут мира.':''}`,'Что сдано армии',()=>{tab='plant';return 'sec-mil';},'plant');}}catch(e){console.warn('war advice',e);}
+  // 0.61 (слово автора: «когда происходят боевые миссии, иметь возможность в них поучаствовать… эта функция в какой-то момент исчезла»):
+  // вылеты никуда не делись — они в «Небе», внизу «Гонок»; в войну помощник ведёт туда сам
+  // 0.61 (ТЗ 4.4): впереди Гран-при, а формульной машины нет
+  try{const ft=typeof formulaTip==='function'?formulaTip(s):null;if(ft)add(42,'🏎',`Впереди «${ft.rc.name}» (${MONTHS[ft.rc.m]} ${ft.rc.y}), а Гран-при выигрывают формульные машины: формула — ${ft.F.d}. Это особый проект КБ.`,'К формульной машине',()=>{tab='race';return 'sec-formula';},'race');}catch(_){}
+  // 0.61 (ТЗ 3.6): доска вызовов — автор не знал, что соперника можно вызвать: совет на три месяца в году, пока есть кого вызывать
+  try{const bo=typeof boardTip==='function'?boardTip(s):null;if(bo)add(44,'⚔️',`Соперника можно вызвать на пари: «${bo.title}»${bo.stake?' — ставка '+stakeText({stake:bo.stake,x:bo.C&&bo.C.x}):''}. Выигрыш — деньги и заголовки газет, проигрыш — ставка.`,'К доске вызовов',()=>{tab='log';try{subSet(s,'log','emp');}catch(_){}return 'sec-board';});}catch(_){}
+  try{if(s.air&&s.air.lv&&typeof frMissions==='function'&&typeof airWarOn==='function'&&airWarOn(s.country,tNow(s))){const M=frMissions(s).filter(m=>!frStatus(s,m)),go=()=>{tab=airOnly(s)?'race':'race';try{if(typeof airSwitchOn==='function'&&airSwitchOn(s))uiLine='air';}catch(_){}return 'sec-front';};
+      if(M.length)add(57,'⚔',`Фронт: ${M.length} ${plural(M.length,'боевое задание','боевых задания','боевых заданий')} в этом месяце — ${M.map(m=>FR_T[m.k].n.toLowerCase()).join(', ')}. Лететь можно самому.`,'К вылетам',go,'race');
+      else if(!frModels(s,['fight','recon','bomb']).length)add(40,'⚔','Война в воздухе, а военных аэропланов в серии у вас нет: штаб даёт боевые задания тем, кто строит истребители, разведчики и бомбардировщики.','К небу',go,'race');}}catch(e){console.warn('front advice',e);}
   try{if(typeof offerAdvice==='function')offerAdvice(s,add);}catch(e){console.warn('offer advice',e);}   // 0.51, этап 8: предложения ждут здесь, а не окном
   try{recAdvice(s,add);trialAdvice(s,add);}catch(e){console.warn('rec advice',e);}   // 0.51, этап 6: рекорд в пределах досягаемости, открытые испытания ведомств
   // деньги
@@ -123,7 +134,8 @@ function adviceList(s){
   if(pj)add(DIF().simple?72:60,'🔧',`Конструкторское бюро ${rdActive(s).length?'может вести ещё один проект':'простаивает'}. Предлагаю: ${pj.kind==='upg'?'улучшить':'построить прототип'} «${pj.name}»${pj.kind==='upg'?' — '+UPG_TXT[pj.ck]:''}.${DIF().simple?' Или выберите деталь сами: «Модели» → «Конструкторское бюро» → «+ Проект».':''}`,`Начать · ${money(rdCost(pj,s))}`,()=>{if(!rdBegin(G,pj))toast('Не хватает денег на опыты: '+money(rdCost(pj,G)));},'models');
   // мощности и склад
   if(L&&act.length){const util=capUtil(s),lost=act.reduce((a,m)=>a+(m.lostS||0)*(isMoto(m)?0.15:1),0),busy=(s.capBuild||[]).length;
-    if(util>0.93&&lost>Math.max(1,L.sold*0.06)&&!busy){const n=Math.max(2,Math.round(s.cap*0.25)),c=n*capUnitCost(s);if(s.cash>c*1.2)add(75,'🏭',`Завод работает на пределе, а покупателям не хватило ${fmtD(lost)} машин. Постройте цех.`,`+25% · ${money(c)}`,()=>ACT.capAdd({n}),'plant');}
+    const wq=typeof w2Quiet==='function'&&w2Quiet(s);/* 0.61: в войну завод «на пределе» из-за армии — цех строить незачем */
+    if(util>0.93&&lost>Math.max(1,L.sold*0.06)&&!busy&&!wq){const n=Math.max(2,Math.round(s.cap*0.25)),c=n*capUnitCost(s);if(s.cash>c*1.2)add(75,'🏭',`Завод работает на пределе, а покупателям не хватило ${fmtD(lost)} машин. Постройте цех.`,`+25% · ${money(c)}`,()=>ACT.capAdd({n}),'plant');}
     // 0.33: цеха простаивают (после войны военный заказ кончился, а цеха остались) — содержание съедает прибыль
     if(util<0.3&&s.cap>10&&!busy&&lost<1)add(62,'🏭',`Завод загружен на ${Math.round(util*100)}%: цеха простаивают, а содержание идёт — около ${money(s.plantVal*0.01)} в месяц. Продайте лишние цеха или найдите покупателей: машин у вас берут меньше, чем завод может сделать.`,'Продать 20% цехов',()=>ACT.capSell(),'plant');
     if((L.dumpN>0||whStock(s)>whCap(s)*0.9)&&!(s.whBuild||[]).length){const n=Math.max(5,Math.round(whCap(s)*0.5)),c=n*whUnitCost(s);if(s.cash>c*1.2)add(72,'🏚',`Склад ${L.dumpN?'переполнен — машины ушли перекупщикам за полцены':'почти полон'}. Расширьте его.`,`+${fmtN(n)} мест · ${money(c)}`,()=>ACT.whAdd({n}),'plant');}}
@@ -231,7 +243,7 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   if(s.m%3===0)act.forEach(md=>{if(!(md.lastSold||md.lastDem)&&!(md.price>refPrice(md,s)*1.1&&mi(s)-(md.launched||0)>=6))return;const bp=bestPriceFor(md,s);if(bp.gain>0.05&&bp.price!==md.price){md.price=bp.price;msg.push(`цена «${md.name}» ${money(bp.price)}`);}});
   // цеха — по прогнозу спроса, заранее (стройка идёт полгода-год); в кризис и спад не строим
   if(L&&act.length&&calm&&econ(s.y,s.m,home).f>=0.9){const kC=techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap'),bld=(s.capBuild||[]).reduce((a,b)=>a+b.units,0)*kC;
-    const need=act.reduce((a,m)=>a+((m.fc||0)*1.12+(m.backlog||0)*0.5)*complexity(m)*(isMoto(m)&&motoLv(s)>=2?MSHOP2.cx:1),0),have=capEff(s)+bld;
+    const need=act.reduce((a,m)=>a+((m.fc||0)*1.12+(m.backlog||0)*0.5)*complexity(m)*(isMoto(m)?motoCxK(s):1),0),have=capEff(s)+bld;
     s.helper.capN=need>have*1.05?(s.helper.capN||0)+1:0;
     if(s.helper.capN>=2){const n=Math.max(2,Math.min(Math.round(s.cap*1.0),Math.ceil((need*1.1-have)/kC),Math.round(s.cap*0.2)>2?Math.max(Math.round(s.cap*0.2),Math.ceil((need*1.1-have)/kC)):Math.ceil((need*1.1-have)/kC))),c=n*capUnitCost(s);
       if(room()>c&&pay(c)&&capOrder(s,n,true)){msg.push(`заложил цех +${fmtN(n)} (${capMonths(s,n)} мес.)`);s.helper.capN=0;}}}

@@ -27,7 +27,7 @@ function airFrontHTML(s){const A=s.air,t=tNow(s),L=frMissions(s),F=A.fr||{v:0,n:
   const pv=Object.entries(A.pv||{}).filter(([,v])=>v>0).map(([id,v])=>{const P=id==='hero'?{n:PIONEERS[s.pioneer].name}:AIR_PILOTS.find(x=>x.id===id)||{n:id};return `${esc(P.n)} — ${v} ${v>=5?'(ас)':''}`;}).join(', ');
   const rows=L.map(m=>{const T=FR_T[m.k],st=frStatus(s,m),md=frModels(s,T.role)[0];return `<div class="race-item"><div class="row"><div><h3>${T.ico} ${T.n}</h3><p class="small muted">${T.d}${m.foes?` Противник: ${m.foes} × ${esc(frFoeMd(s,m.k==='intercept'?'recon':'fight',t).name)}${m.ace?' — говорят, ведёт сам ас':''}.`:''}</p>
     ${st?`<p class="small ${st.ok?'good':'bad'}">${esc(st.txt)}</p>`:''}</div>${st?'':`<button class="btn sm primary" data-act="frGo" data-k="${m.k}">Вылет</button>`}</div></div>`;}).join('');
-  return `<section class="card"><h2>⚔ Фронт</h2><p class="small muted" style="margin-top:4px">${era}</p>
+  return `<section class="card" id="sec-front"><h2>⚔ Фронт</h2><p class="small muted" style="margin-top:4px">${t>=1930?'Война в воздухе: истребители прикрывают бомбардировщики и ловят чужие, разведчики снимают позиции противника. Лететь можно самому или послать лётчика авиацеха.':era}</p>
     <p class="small" style="margin-top:6px">Вылетов: ${F.n||0} · побед: <b>${F.v||0}</b> · потерь: ${F.lost||0}${pv?` · ${pv}`:''}</p>
     ${rows||`<p class="small muted" style="margin-top:8px">Штабу нужны ваши военные аэропланы: истребители, разведчики, бомбардировщики. Постройте их — и вылеты появятся.</p>`}</section>`;}
 // выбор аэроплана и лётчика для вылета

@@ -29,6 +29,9 @@ BODIES.push(
   {id:'b29',name:'Лёгкий танк',y:1917,q:60,c:9400,kg:5200,cd:3.0,cg:0.9,cx:2.6,truck:true,seats:2,pay:0.3,pk:11,closed:1,comf:0.6,kind:'ltank',art:'ltank',mil:1,arm:2,trk:1,crew:2,note:'Renault FT (1917): вращающаяся башня, мотор сзади — схема всех танков после него; построено больше трёх тысяч'}
 );
 // Вид техники кузова: у прежних грузовых — фургон и грузовик
+// 0.61 (ТЗ, раздел 8): свой узел рисуется по историческому, от которого он произошёл (свой «Средний танк» рисовался грузовиком:
+// рисунки выбираются по номеру кузова, а у своего узла номер свой)
+function bodyRoot(id){let g=0,x;while(g++<8&&typeof OWN_MAP!=='undefined'&&(x=OWN_MAP[id])&&x.base&&x.base!==id)id=x.base;return id;}
 function bodyKind(b){return b?b.kind||(b.truck?(b.id==='b6'?'van':'truck'):b.moto?((b.seats||1)>1?'moside':'moto'):''):'';}
 // Группы видов — первый шаг конструктора. ic — значок, who — кто покупает
 const KIND_GRP={
@@ -59,9 +62,9 @@ Object.assign(RIVAL_CAR,{
   refuse:[[1922,'SD Freighter',{e:'e14',g:'g6',c:'c4',k:'k2',b:'b22',w:'w1'}],[1927,'Dennis',{e:'e7',g:'g6',c:'c5',k:'k3',b:'b22',w:'w8'}]],
   taxi:[[1905,'Renault AG',{e:'e10',g:'g3',c:'c3',k:'k2',b:'b23',w:'w2'}],[1911,'Unic',{e:'e9',g:'g3',c:'c3',k:'k2',b:'b23',w:'w4'}],[1922,'Checker',{e:'e14',g:'g6',c:'c4',k:'k2',b:'b23',w:'w7'}],[1928,'Austin 12/4',{e:'e14',g:'g6',c:'c5',k:'k5',b:'b23',w:'w8'}]],
   tractor:[[1902,'Hart-Parr',{e:'e2',g:'g2',c:'c3',k:'k1',b:'b24',w:'w1'}],[1905,'Hart-Parr 22-45',{e:'e3',g:'g2',c:'c3',k:'k1',b:'b24',w:'w1'}],[1910,'IHC Mogul',{e:'e4',g:'g2',c:'c3',k:'k1',b:'b24',w:'w1'}],[1917,'Fordson F',{e:'e9',g:'g6',c:'c6',k:'k1',b:'b24',w:'w1'}],[1924,'McCormick-Deering Farmall',{e:'e9',g:'g6',c:'c4',k:'k2',b:'b24',w:'w1'}]],
-  crawler:[[1908,'Holt Caterpillar',{e:'e4',g:'g2',c:'c3',k:'k1',b:'b25',w:'w1'}],[1914,'Holt 75',{e:'e5',g:'g2',c:'c4',k:'k2',b:'b25',w:'w1'}],[1925,'Caterpillar Sixty',{e:'e6',g:'g6',c:'c5',k:'k2',b:'b25',w:'w1'}]],
+  crawler:[[1908,'Holt Caterpillar',{e:'e4',g:'g2',c:'c3',k:'k1',b:'b25',w:'wt1'}],[1914,'Holt 75',{e:'e5',g:'g2',c:'c4',k:'k2',b:'b25',w:'wt1'}],[1925,'Caterpillar Sixty',{e:'e6',g:'g6',c:'c5',k:'k2',b:'b25',w:'wt1'}]],
   staff:[[1906,'Mercedes',{e:'e3',g:'g3',c:'c3',k:'k2',b:'b26',w:'w2'}],[1911,'Vauxhall D-type',{e:'e4',g:'g5',c:'c4',k:'k2',b:'b26',w:'w4'}],[1916,'Dodge Brothers',{e:'e14',g:'g6',c:'c4',k:'k2',b:'b26',w:'w6'}],[1925,'Citroën-Kégresse',{e:'e7',g:'g6',c:'c5',k:'k3',b:'b26',w:'w8'}]],
   mamb:[[1912,'Fiat 15',{e:'e4',g:'g5',c:'c4',k:'k2',b:'b27',w:'w1'}],[1915,'Ford Model T',{e:'e9',g:'g4',c:'c6',k:'k2',b:'b27',w:'w6'}],[1924,'Morris-Commercial',{e:'e14',g:'g6',c:'c5',k:'k3',b:'b27',w:'w8'}]],
   armored:[[1905,'Charron-Girardot-Voigt',{e:'e3',g:'g3',c:'c3',k:'k2',b:'b28',w:'w1'}],[1914,'Rolls-Royce',{e:'e5',g:'g5',c:'c4',k:'k2',b:'b28',w:'w6'}],[1920,'Lanchester',{e:'e6',g:'g5',c:'c5',k:'k3',b:'b28',w:'w6'}],[1928,'Vickers Crossley',{e:'e7',g:'g6',c:'c5',k:'k3',b:'b28',w:'w8'}]],
-  ltank:[[1917,'Renault FT',{e:'e14',g:'g5',c:'c4',k:'k2',b:'b29',w:'w1'}],[1925,'Vickers Medium',{e:'e6',g:'g5',c:'c5',k:'k2',b:'b29',w:'w1'}],[1928,'Т-18 (МС-1)',{e:'e14',g:'g6',c:'c5',k:'k2',b:'b29',w:'w1'}]]
+  ltank:[[1917,'Renault FT',{e:'e14',g:'g5',c:'c4',k:'k2',b:'b29',w:'wt1'}],[1925,'Vickers Medium',{e:'e6',g:'g5',c:'c5',k:'k2',b:'b29',w:'wt1'}],[1928,'Т-18 (МС-1)',{e:'e14',g:'g6',c:'c5',k:'k2',b:'b29',w:'wt1'}]]
 });

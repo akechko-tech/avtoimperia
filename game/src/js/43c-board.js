@@ -23,13 +23,13 @@ function titlesRace(s){const y=s.y,home=s.country,rows=[];
   return rows;}
 function titlesCard(s){const rows=titlesRace(s),K=s.kings;
   const R=rows.map(r=>{const lead=r.you>=r.min&&r.you>r.them,mx=Math.max(1,r.you,r.them,r.min);
-    return `<div class="tr-row ${lead?'lead':''}"><div class="tr-h"><span>${r.icon} ${esc(r.t)}</span>${lead?'<b class="pill good">👑 ваш</b>':r.themN?`<small>впереди: ${esc(r.themN)}</small>`:''}</div>
-      <div class="leg-row"><span>Вы</span><div class="bar"><i style="width:${Math.min(100,r.you/mx*100)}%;background:var(--brass)"></i></div><b class="num">${r.pct?Math.round(r.you)+'%':fmtN(r.you)}</b></div>
-      ${r.them?`<div class="leg-row"><span>${esc((r.themN||'соперник').slice(0,12))}</span><div class="bar"><i style="width:${Math.min(100,r.them/mx*100)}%;background:var(--muted)"></i></div><b class="num">${r.pct?r.them+'%':fmtN(r.them)}</b></div>`:''}
+    return `<div class="tr-row ${lead?'lead':''}"><div class="tr-h"><span>${r.icon} ${esc(r.t)}</span>${lead?'<b class="pill good">👑 ваш</b>':r.themN&&r.k!=='tech'?`<small>впереди: ${esc(r.themN)}</small>`:''}</div>
+      <div class="leg-row"><span>Вы</span><div class="bar"><i style="width:${Math.min(100,r.you/mx*100)}%;background:var(--brass)"></i></div><b class="num">${titleVal(r,Math.round(r.you))}</b></div>
+      ${r.them?`<div class="leg-row"><span>${r.k==='tech'?'Порог':esc((r.themN||'соперник').slice(0,12))}</span><div class="bar"><i style="width:${Math.min(100,r.them/mx*100)}%;background:var(--muted)"></i></div><b class="num">${titleVal(r,r.them,1)}</b></div>`:''}
       <p class="small muted">${esc(r.unit(r.you))} · ${esc(r.hint||'')}</p></div>`;}).join('');
   const got=(s.titles||[]).filter(t=>/^king-|^dch/.test(t.id||'')||/Гонщик года/.test(t.name||''));
-  return `<section class="card tr-card" id="sec-titles"><div class="row"><h2>Гонка за титулы ${s.y}</h2><span class="pill">${got.length?`👑 ${got.length}`:'титулов пока нет'}</span></div>
-    <p class="small muted" style="margin-top:4px">В январе газеты называют «королей» прошлого года. Титул — слава, и весь следующий год: гонки +10%, КБ +12% или спрос в классе +12%.</p>
+  return `<section class="card tr-card" id="sec-titles"><div class="row"><h2>Титулы ${s.y} года</h2><span class="pill">${got.length?`👑 ${got.length}`:'титулов пока нет'}</span></div>
+    <p class="small muted" style="margin-top:4px">Каждый год разыгрываются титулы: по гонкам, технике, продажам в каждом классе и пилотам. Ниже — вы и тот, кто сейчас впереди; итог — в январе. Титул — слава, и весь следующий год: гонки +10 %, КБ +12 % или спрос в классе +12 %.</p>
     ${R}${K&&K.lines&&K.lines.length?foldCard('kings'+K.y,false,`<h3>Короли ${K.y} года</h3>`,`<ul class="log">${K.lines.map(l=>`<li><p>${esc(l)}</p></li>`).join('')}</ul>`,K.mine&&K.mine.length?'ваши титулы: '+K.mine.join(', '):'без ваших титулов'):''}
     ${got.length?`<div class="tags" style="margin-top:8px">${got.slice(-8).map(t=>`<span class="pill warn">👑 ${esc(t.name)}</span>`).join('')}</div>`:''}</section>`;}
 /* ---------- доска вызовов: пари с соперниками и цели года ---------- */
@@ -58,7 +58,7 @@ function boardCard(s){const O=boardOffers(s),A=[],C=s.chal&&s.chal.acc?s.chal:nu
   if(C)A.push(chalCard(s,chalWhere(C)));
   // 0.26: дуэль — машина против рысака, аэроплана или экспресса
   if(s.dx&&s.dx.acc){const o=s.dx,d=DX_KIND[o.k],md=s.models.find(m=>m.id===o.md),n=Math.max(0,o.at-mi(s));A.push(`<section class="card chal"><div class="row"><span class="label">⚔️ Дуэль</span><span class="pill good">${money(o.stake)}</span></div><h3 style="margin-top:4px">${esc(d.title)}: ${esc(o.opp)}</h3><p class="small" style="margin-top:4px">${esc(o.venue)}${o.k==='train'?' · '+fmtN(o.km)+' км':''} · ${n?'через '+n+' '+plural(n,'месяц','месяца','месяцев'):'в этом месяце'} · едет «${esc(md?md.name:'')}» — самая быстрая из ваших</p></section>`);}
-  GL.forEach(q=>{const r=titlesRace(s).find(x=>x.k===q.k);A.push(`<section class="card chal"><div class="row"><span class="label">🎯 Цель года</span><span class="pill good">${money(q.reward)}</span></div><h3 style="margin-top:4px">${esc(q.name)}</h3>${r?`<p class="small" style="margin-top:4px">Сейчас: ${esc(r.unit(r.you))}${r.themN?` · впереди: ${esc(r.themN)} (${r.pct?r.them+'%':fmtN(r.them)})`:''}</p>`:''}</section>`);});
+  GL.forEach(q=>{const r=titlesRace(s).find(x=>x.k===q.k);A.push(`<section class="card chal"><div class="row"><span class="label">🎯 Цель года</span><span class="pill good">${money(q.reward)}</span></div><h3 style="margin-top:4px">${esc(q.name)}</h3>${r?`<p class="small" style="margin-top:4px">Сейчас: ${esc(r.unit(r.you))}${r.themN&&r.k!=='tech'?` · впереди: ${esc(r.themN)} (${titleVal(r,r.them)})`:r.k==='tech'?' · нужно +20 %':''}</p>`:''}</section>`);});
   return `<section class="card board" id="sec-board"><div class="row"><h2>⚔️ Доска вызовов</h2><span class="pill">${(C?1:0)+GL.length+(s.dx&&s.dx.acc?1:0)} ${plural((C?1:0)+GL.length+(s.dx&&s.dx.acc?1:0),'активный','активных','активных')}</span></div>
     <p class="small muted" style="margin-top:4px">Пари с соперниками и цели года: берите сами. Пари бывают на гонку, матч один на один, спор о скорости, продажи класса — дома и на экспорт — и пробег на надёжность. Изредка газеты зовут на дуэль: машина против рысака, аэроплана или экспресса. Выигрыш — деньги и заголовки газет, проигрыш — ставка и насмешки прессы.</p>
     ${A.join('')}

@@ -113,14 +113,16 @@ function contestModelLine(md,s){return firmClassHTML(s,s.country,segOf(md));}
 
 /* ---------- завод: места ---------- */
 // сколько мест на линии занимает одна машина модели (простая машина — 1 место)
-function placesOf(md,s){const cx=complexity(md);return isMoto(md)&&motoLv(s)>=2?cx*MSHOP2.cx:cx;}
+function placesOf(md,s){const cx=complexity(md);return isMoto(md)?cx*motoCxK(s):cx;}
 // мощность в нынешней смеси моделей: сколько ваших машин или мотоциклов поместится (по выпуску прошлого месяца)
 function capMix(s){const cap=capEff(s),act=s.models.filter(m=>m.status==='prod');let cw=0,cn=0,mw=0,mn=0;
   act.forEach(m=>{const w=Math.max(1,m.lastMade||m.fc||1),u=placesOf(m,s);if(isMoto(m)){mw+=w*u;mn+=w;}else{cw+=w*u;cn+=w;}});
-  return {cap,cars:cn?cap/(cw/cn):0,motos:mn?cap/(mw/mn):(motoVis(s)?cap/Math.max(0.01,motoCx(s)*(motoLv(s)>=2?MSHOP2.cx:1)):0)};}
+  return {cap,cars:cn?cap/(cw/cn):0,motos:mn?cap/(mw/mn):(motoVis(s)?cap/Math.max(0.01,motoCx(s)*motoCxK(s)):0)};}
 
 // строка карточки модели: модель приносит меньше, чем обходится конторе
-function officeLine(md,s){if(md.status!=='prod')return '';let O=null;try{O=modelOffice(md,s,priceFc(md,s,md.price));}catch(e){console.warn('office',e);return '';}
+function officeLine(md,s){if(md.status!=='prod')return '';
+  // 0.61: в войну (весь завод на армию или запрет легковых) совет «снимите модель» вреден — модель не продаётся из-за войны
+  if(typeof w2Quiet==='function'&&w2Quiet(s)&&!isTruck(md)){const W=w2Of(s),till=W&&W.ban&&w2Ban(s,W)?W.ban[1]:null;return `<p class="small muted" style="margin-top:6px">🎖 Война: ${till?`легковые для частных покупателей запрещены до ${MONTHS_G[till[1]]} ${till[0]} года`:'цеха заняты военными заказами'}. Модель не продаётся не из-за цены — снимать её незачем: после войны выпуск пойдёт снова.</p>`;}let O=null;try{O=modelOffice(md,s,priceFc(md,s,md.price));}catch(e){console.warn('office',e);return '';}
   if(!O||O.cost<=Math.max(1,O.contrib))return '';
   return `<p class="small warn" style="margin-top:6px">🏢 Держать модель в линейке стоит ${money(O.cost)} в месяц конторы, она приносит ${money(Math.max(0,O.contrib))}${O.contrib<0?' (маржа в минусе)':''}. Снимите её с производства или поднимите цену.</p>`;}
 function placesTxt(x){return x>=10?String(Math.round(x)):x>=1?x.toFixed(1).replace('.',',').replace(/,0$/,''):x.toFixed(2).replace('.',',');}

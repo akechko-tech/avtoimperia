@@ -124,7 +124,7 @@ function w2Record(s,r){if(s.country==='de'&&s.y>=1936&&s.y<=1938){const P=s.w2pr
 // материалы военной продукции, доля работы (по часам) и содержания цехов (по местам на линии), сверху — вознаграждение
 function w2Pay(s,r){const W=W2[s.country];if(!W||!(r.milCap>0)||!(r.milMat>0))return;
   const lab=r.wage*Math.min(1,(r.milH||0)/Math.max(1,r.hrsUsed||0)),ovh=r.ovh*Math.min(1,r.milCap/Math.max(1,r.capUsed||0)),fee=W.fee||0.07;
-  r.mil=Math.round((r.milMat+lab+ovh)*(1+fee));r.milFee=Math.round((r.milMat+lab+ovh)*fee);
+  r.mil=Math.round((r.milMat+lab+ovh)*(1+fee));r.milFee=Math.round((r.milMat+lab+ovh)*fee);r.milLab=Math.round(lab);r.milOvh=Math.round(ovh);r.milFeeK=fee;
   const p=w2PerAt(W,w2T(s));if(p&&p.occ){const v=w2Share(s)||0;s.occProf=(s.occProf||0)+r.milFee;s.occUse=Math.max(s.occUse||0,v);s.occMon=(s.occMon||0)+1;if(v>=1)s.occFull=(s.occFull||0)+1;}}   // заработок на заказах оккупантов — для суда после освобождения
 /* ---------- события месяца ---------- */
 const w2Pct=v=>Math.round(v*100)+'%';
@@ -181,3 +181,24 @@ function w2CapHTML(s){const W=w2Of(s);const p=W&&w2PerAt(W,w2T(s));if(!p)return 
   const L=s.last||{};return `<div class="label" style="margin-top:12px">${p.occ?'Заказы оккупантов':'Военные заказы'} · ${esc(p.who||W.who)}</div><div class="chips">${O.map(([x,n])=>`<button class="chip ${Math.abs(v-x)<0.01?'on':''}" data-act="w2sh" data-v="${x}">${n}<small>${w2Pct(x)} цехов</small></button>`).join('')}</div>
     <p class="small muted" style="margin-top:4px">Платят по издержкам: материалы, работа и содержание цехов; ${esc(W.feeT)}.${L.mil?` В прошлом месяце — ${money(L.mil)}, из них вознаграждение ${money(L.milFee||0)}.`:''}${w2Ban(s,W)?' <b class="warn">Легковые для частных покупателей запрещены.</b>':''}${s.w2disp?' Цеха рассредоточены: мощность −10%.':''}</p>`;}
 const W2_ACT={w2sh:d=>{const p=w2PerAt(w2Of(G),w2T(G));if(!p)return;const v=Math.min(p.max,Math.max(p.free?0:0.25,+d.v||0));G.w2sh=v;G.military=v>0;addLog(v>0?`Военные заказы: ${w2Pct(v)} цехов.`:'Военные заказы сняты.');rerender();}};
+
+/* ================= 0.61: военное производство на виду (слово автора 5 декабря 2026) =================
+   «Весь завод должен работать только на армию. Но в цифрах финансовых, в самом производстве я этого не вижу… не понимаю, что там
+   производят… По моделям спад и производства, и продаж… происходит где-то теневым образом».
+   Карточка на «Заводе»: сколько цехов занято, что сдано армии за месяц, из чего сложилась оплата; что с гражданскими моделями.
+   В «Итогах месяца» военная продукция — отдельной строкой, а не внутри «Автомобилей». Работает и для заказов 1914–1918 годов. */
+function w2Until(s){const W=w2Of(s),p=W&&w2PerAt(W,w2T(s));return p?p.b:null;}
+function milCardHTML(s){const L=s.last||{},W=typeof w2Of==='function'?w2Of(s):null,p=W&&w2PerAt(W,w2T(s)),sh=p?Math.min(p.max,s.w2sh||0):0;
+  if(!(L.milCap>0)&&!(p&&sh>0))return '';const ban=W&&w2Ban(s,W),who=p?(p.who||W.who):'военное ведомство',cap=Math.max(1,Math.round(capEff(s)));
+  const mat=L.milMat||0,lab=L.milLab||0,ovh=L.milOvh||0,fee=L.milFee!=null?L.milFee:Math.max(0,(L.mil||0)-mat),tot=L.mil||0,usedK=L.milCap?Math.min(1,L.milCap/cap):sh;
+  const row=(n,v,cls)=>v?`<tr><td>${n}</td><td class="n ${cls||''}">${money(v)}</td></tr>`:'';
+  const civ=(s.models||[]).filter(m=>m.status==='prod'&&!isMoto(m)&&!isTruck(m)).length,till=ban&&W.ban?W.ban[1]:null;
+  return `<section class="card" id="sec-mil"><div class="row"><h2>${p&&p.occ?'Заказы оккупантов':'Военное производство'}</h2><span class="pill warn">${Math.round(usedK*100)}% цехов</span></div>
+    <p class="small muted" style="margin-top:4px">Заказчик — ${esc(who)}.${L.milCap>0?` За ${esc(L.label||'месяц')} армии сдано:`:' Первый месяц заказа — итог будет в следующем отчёте.'}</p>
+    ${L.milCap>0?`<div class="meta" style="margin-top:6px"><div>Машин для армии<b>${fmtN(L.milN||0)}</b><small>по потребности армии</small></div><div>Прочая военная продукция<b>${fmtN(L.milX||0)}</b><small>мест линии: моторы, корпуса, снаряды</small></div><div>Оплачено<b class="good">${money(tot)}</b>${L.milFee!=null?`<small>вознаграждение ${money(fee)}</small>`:''}</div></div>
+    <table class="pl" style="margin-top:8px">${row('Материалы',mat)}${row('Работа',lab)}${row('Содержание цехов',ovh)}${row(L.milFeeK?`Вознаграждение (${Math.round(L.milFeeK*100)} % сверх издержек)`:'Сверх издержек',fee,'good')}<tr class="tot"><td>Армия заплатила</td><td class="n">${money(tot)}</td></tr></table>
+    <p class="small muted" style="margin-top:6px">Армия платит по издержкам: материалы, работа и цеха возвращаются целиком, прибыль завода — только вознаграждение. Поэтому выручка велика, а прибыль скромна.</p>`:''}
+    <p class="small ${ban?'warn':'muted'}" style="margin-top:6px">${usedK>=0.99?'Гражданским моделям цехов не осталось: их выпуск и продажи стоят.':`Гражданским моделям осталось ${Math.round((1-usedK)*100)}% цехов.`}${ban?` Легковые для частных покупателей запрещены${till?` до ${MONTHS_G[till[1]]} ${till[0]} года`:''}${civ?` — ${civ} ${plural(civ,'модель ждёт','модели ждут','моделей ждут')} мира; снимать их с производства незачем`:''}.`:''}</p>
+    ${p?`<p class="small muted" style="margin-top:4px">Долю цехов для армии меняют в «Мощностях» ниже.</p>`:''}</section>`;}
+// совет в войну: вместо «завод на пределе» и «модель не окупается» — что происходит и что можно сделать
+function w2Quiet(s){const W=typeof w2Of==='function'?w2Of(s):null,p=W&&w2PerAt(W,w2T(s));if(!p)return false;return (Math.min(p.max,s.w2sh||0)>=0.99)||w2Ban(s,W);}

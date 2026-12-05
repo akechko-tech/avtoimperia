@@ -1,0 +1,52 @@
+/* ================= 0.61, шаг 7 (ТЗ 4.4 и 7.2): ФОРМУЛЬНАЯ МАШИНА И ТРАССЫ ПЯТИДЕСЯТЫХ =================
+   Решение автора 5 декабря: «под Ф-1 нужна спецмашина с открытым кузовом — проект для КБ».
+   Формулы Гран-при (годы — claude/issledovanie-0.61.md): 1934–1937 — не тяжелее 750 кг; 1938–1940 — 3 литра с нагнетателем или 4,5 без;
+   с 1947 года «Формула-1» — 1,5 литра с нагнетателем или 4,5 без; 1954–1960 — 2,5 литра без наддува. (В 1952–1953 годах чемпионат мира
+   шёл по «Формуле-2» — в игре это не разделено.) Машина строится в КБ под формулу и годится, пока формула в силе.
+   На Гран-при с ней открывается подготовка «Формульная машина»: одно место, открытые колёса, мотор на пределе (числа — оценка игры). */
+const FORMULAS=[{id:'f34',y:1934,n:'750 килограммов',d:'машина не тяжелее 750 кг, мотор любой'},
+  {id:'f38',y:1938,n:'3 литра с нагнетателем',d:'3 литра с нагнетателем или 4,5 литра без него'},
+  {id:'f47',y:1947,n:'«Формула-1»',d:'1,5 литра с нагнетателем или 4,5 литра без него'},
+  {id:'f54',y:1954,n:'«Формула-1», 2,5 литра',d:'2,5 литра без наддува'}];
+function formulaAt(y){let f=null;FORMULAS.forEach(x=>{if(x.y<=y)f=x;});return f;}
+// новую формулу объявляют заранее: строить под неё можно за два года
+function formulaNext(y){return FORMULAS.find(x=>x.y>y&&x.y-y<=2)||null;}
+function formulaRace(rc){return !!(rc&&rc.y>=FORMULAS[0].y&&rc.t==='circuit'&&GP_IDS.includes(rc.id)&&!rc.match&&!rc.dx);}
+function formulaCar(s,y){const F=formulaAt(y||(s&&s.y)),c=s&&s.formula;return F&&c&&c[F.id]?c[F.id]:null;}
+function formulaOk(s,rc,md){return !!(s&&formulaRace(rc)&&formulaCar(s,rc.y)&&md&&!isMoto(md)&&!isTruck(md)&&(s.rdept||0)>=1);}
+function formBusy(s,id){return rdActive(s).find(p=>p.kind==='form'&&(!id||p.f===id))||null;}
+function formRdCost(pj,s){s=s||G;return Math.max(Math.round(ownRdCost(pj,s)*2/50)*50,Math.round(bizRev(s)*0.004/50)*50);}
+function formPreview(s,id){const F=FORMULAS.find(x=>x.id===id);if(!F)return null;const pj={kind:'form',id:'form-'+F.id,ck:'c',cat:'Формульная машина',name:'Формульная машина: '+F.n,need:20,yrs:0,pc:3000*cpi(s),f:F.id},cost=rdCost(pj,s);
+  let why='';if((s.rdept||0)<2)why='нужна заводская гоночная команда (гоночный отдел 2-й ступени)';else if(!s.models.some(m=>!isMoto(m)&&!isTruck(m)&&(m.status==='prod'||m.status==='sale')))why='нужна своя легковая модель в серии — мотор и узлы берут с неё';
+  else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(s.cash<cost)why='не хватает '+money(cost-s.cash);
+  return {F,pj,cost,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};}
+function formStart(s,id){const P=formPreview(s,id);if(!P||P.why||formBusy(s,id)||(s.formula&&s.formula[id]))return false;return rdBegin(s,P.pj);}
+function formDone(s,pj){const F=FORMULAS.find(x=>x.id===pj.f);if(!F)return;s.formula=s.formula||{};s.formula[F.id]={y:s.y,m:s.m};try{xpAdd(s,'eng',4);xpAdd(s,'aero',3);}catch(_){}
+  addLog(`КБ построило формульную машину под формулу «${F.n.replace(/[«»]/g,'')}».`,'good');
+  pushEvent({own:1,kicker:'КБ',title:'Формульная машина готова',deck:`Формула Гран-при: ${F.d}`,text:`Из опытного цеха «${s.company}» выкатили одноместную машину с открытыми колёсами — под формулу Гран-при ${F.y} года (${F.d}).\nНа Гран-при${F.y>=1947?' и этапах чемпионата мира':''} в заявке появилась подготовка «Формульная машина»: она легче и мощнее заводского гоночного кузова. Машина годится, пока формула в силе.`,choices:[['Понятно','ok']]},true);}
+// смена формулы: прежняя машина больше не допускается
+function formulaTick(s){if(!s||s.m!==0)return;const F=FORMULAS.find(x=>x.y===s.y);if(!F)return;const had=FORMULAS.some(x=>x.y<F.y&&s.formula&&s.formula[x.id]),has=s.formula&&s.formula[F.id];
+  if(had&&!has)pushEvent({own:1,noArt:1,kicker:'Гран-при',title:'Новая формула Гран-при',deck:F.d,text:`С ${F.y} года Гран-при идут по новой формуле: ${F.d}. Прежняя формульная машина «${s.company}» к гонкам больше не допускается — нужна новая, это проект КБ («Гонки» → «Формульная машина»).`,choices:[['Понятно','ok']]},true);}
+{const f0=showcaseMonth;showcaseMonth=function(s){f0(s);try{formulaTick(s);}catch(e){console.warn('formula',e);}};}
+function formulaCardHTML(s){if(!s||s.mode==='racer'||(typeof airOnly==='function'&&airOnly(s))||s.y<FORMULAS[0].y-2)return '';
+  const F=formulaAt(s.y),N=formulaNext(s.y),row=X=>{if(!X)return '';const have=s.formula&&s.formula[X.id],B=formBusy(s,X.id),P=have||B?null:formPreview(s,X.id),soon=X.y>s.y;
+    return `<div class="tech-row"><div class="row"><div><h3>${soon?'С '+X.y+' года: ':''}${esc(X.n)}</h3><p class="small muted">${esc(X.d.charAt(0).toUpperCase()+X.d.slice(1))}.${have?` Машина построена в ${have.y} году.`:B?` КБ строит машину: ${Math.round((B.prog||0)/B.need*100)} %.`:''}</p></div>${have?'<span class="pill good">есть машина</span>':B?'<span class="pill warn">строится</span>':`<button class="btn sm ${P&&!P.why?'primary':''}" data-act="formStart" data-k="${X.id}" ${P&&!P.why?'':'disabled'}>Построить · ${money(P.cost)}</button>`}</div>${P&&P.why?`<p class="small warn" style="margin-top:4px">${esc(P.why.charAt(0).toUpperCase()+P.why.slice(1))}.</p>`:P?`<p class="small muted" style="margin-top:4px">Проект КБ, около ${P.mo} мес.</p>`:''}</div>`;};
+  return `<section class="card" id="sec-formula"><div class="row"><h2>🏎 Формульная машина</h2><span class="pill ${formulaCar(s)?'good':'muted'}">${formulaCar(s)?'готова':'нет'}</span></div>
+    <p class="small muted" style="margin-top:4px">Гран-при${s.y>=1950?' и этапы чемпионата мира «Формулы-1»':''} выигрывают не серийные машины, а одноместные, построенные под формулу. Это особый проект КБ: с готовой машиной в заявке на Гран-при появляется подготовка «Формульная машина» — легче и мощнее заводского гоночного кузова. Формула меняется — нужна новая машина.</p>
+    ${F?row(F):''}${row(N)}</section>`;}
+// совет помощника: впереди Гран-при, а формульной машины нет
+function formulaTip(s){if(!s||(s.rdept||0)<2||s.y<FORMULAS[0].y)return null;const F=formulaAt(s.y);if(!F||formulaCar(s)||formBusy(s,F.id))return null;
+  const now=s.y*12+s.m,rc=RACES.find(r=>formulaRace(r)&&r.y*12+r.m>=now&&r.y*12+r.m<=now+12);return rc?{F,rc}:null;}
+
+/* ---------- характер трасс 1946–1960 (ТЗ 7.3): по описаниям гонок в календаре; числа — оценка игры ---------- */
+const TRACK60={
+  bgp:y=>[1955,1957,1959].includes(y)?{curvy:0.55,hilly:0.02,len:1450,width:12}:{curvy:0.45,hilly:0.02,len:1500,width:15,town:false},   // Эйнтри у ипподрома — и аэродром Сильверстоун: плоско и широко
+  nlgp:{curvy:0.72,hilly:0.3,len:1350,width:9},        // Зандворт: виражи среди дюн
+  begp:{curvy:0.28,hilly:0.7,len:1900,width:9},        // Спа: быстрые дуги по холмам Арденн
+  gpacf:{curvy:0.18,hilly:0.08,len:1900,width:10},     // Реймс: прямые среди полей
+  swissgp:{curvy:0.78,hilly:0.35,len:1400,width:8},    // Бремгартен: лес, ни одной прямой
+  esgp:{curvy:0.3,hilly:0.05,len:1500,width:15,town:true},   // Педральбес: проспекты Барселоны
+  ptgp:{curvy:0.6,hilly:0.2,len:1400,width:9,town:true},     // Порту: городская трасса
+  magp:{curvy:0.35,hilly:0.06,len:1700,width:10},      // Касабланка: быстрая дорога у океана
+  usgp:y=>y>=1960?{curvy:0.55,hilly:0.25,len:1500,width:11}:{curvy:0.5,hilly:0.01,len:1550,width:16,town:false},   // Риверсайд — и аэродром Себринг
+  argp:{curvy:0.62,hilly:0.01,len:1300,width:12}};     // автодром Буэнос-Айреса

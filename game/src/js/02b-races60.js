@@ -7,6 +7,7 @@
    Победитель первого года назван только там, где гонка в игре новая; продолжения прежних серий идут без победителя (как в 02-races.js).
    Месяц стоит по источнику; где месяц не найден — по соседним годам (помечено в исследовании как оценка). */
 // продолжения серий из 02-races.js: годы проведения после 1929-го
+const R60_CAP=12,R60_DROP=['acerbo','tt','bonneville','sewinter','tamagawa'];   // 0.61: порядок, в котором уходят проходные гонки плотного года
 const R60_REC=[
   {id:'gpacf',km:500,m:6,mo:{1930:8,1931:5,1933:5,1935:5,1936:5,1947:5},years:[...range(1930,1939),...range(1947,1954),...range(1956,1960)]},
   {id:'itgp',km:500,years:[...range(1931,1938),...range(1947,1960)]},
@@ -37,6 +38,13 @@ const R60_NEW=[
     win1:'Карл Эбб (Mercedes-Benz SSK)',hist1:'Круг в 46 километров у озера Рэмен: по льду озера и узким лесным дорогам, мосты и снег; один круг — около получаса.',hist:'Лёд озера Рэмен и лесные дороги.'},
   {id:'tamagawa',c:'jp',t:'oval',km:24,m:5,years:[1936,1937,1938],name:'Гонки на Тамагаве',
     hist1:'Первый в Японии гоночный трек — овал у реки Тама под Кавасаки, открыт в мае 1936 года. На первых гонках 7 июня перевернулась самодельная «Хамамацу» братьев Хонда.',hist:'Овал у реки Тама.'},
+  // 0.61 (ТЗ 7.2): этапы чемпионата мира, которых не было в календаре. Годы и трассы — claude/issledovanie-0.61.md
+  {id:'argp',c:'intl',host:'es',t:'circuit',km:380,m:0,mo:{1960:1},years:[...range(1953,1958),1960],name:'Гран-при Аргентины',
+    win1:'Альберто Аскари (Ferrari)',hist1:'Буэнос-Айрес, 18 января 1953 года: чемпионат мира впервые начался за океаном, в южное лето.',hist:'Автодром Буэнос-Айреса: сезон открывается в январе.'},
+  {id:'esgp',c:'intl',host:'es',t:'circuit',km:440,m:9,years:[1951,1954],name:'Гран-при Испании',hist:'Педральбес: широкие проспекты Барселоны. Последняя гонка сезона, в конце октября.'},
+  {id:'ptgp',c:'intl',host:'es',t:'circuit',km:375,m:7,years:[1958,1959,1960],name:'Гран-при Португалии',hist:'Городская трасса Боавишта в Порту.',hy:{1959:'Трасса в Лиссабоне.',1960:'Городская трасса Боавишта в Порту.'}},
+  {id:'magp',c:'intl',host:'ly',t:'circuit',km:400,m:9,years:[1958],name:'Гран-при Марокко',hist:'Касабланка, 19 октября 1958 года: последний этап сезона.'},
+  {id:'usgp',c:'us',t:'circuit',km:350,m:11,mo:{1960:10},years:[1959,1960],name:'Гран-при США',hist:'Аэродром Себринг во Флориде, 12 декабря 1959 года.',hy:{1960:'Риверсайд в Калифорнии, 20 ноября 1960 года.'}},
   {id:'nlgp',c:'intl',host:'nl',t:'circuit',km:400,m:7,mo:{1948:7,1949:6,1950:6,1951:6,1952:7,1953:5,1955:5,1958:4,1959:4,1960:5},years:[...range(1948,1953),1955,...range(1958,1960)],name:'Гран-при Нидерландов',
     win1:'Принц Бира (Maserati)',hist1:'Зандворт: трасса среди дюн на берегу Северного моря, построенная на дорогах военного времени.',hist:'Зандворт среди дюн.'},
   {id:'bgp',c:'uk',t:'circuit',km:400,m:6,mo:{1948:9,1949:4,1950:4},years:range(1948,1960),name:'Гран-при Великобритании',
@@ -72,8 +80,10 @@ const R60_OV={
   const IMG={monaco:'Monaco Grand Prix',begp:'Belgian Grand Prix',czgp:'Czechoslovakian Grand Prix',tripoli:'Tripoli Grand Prix',swissgp:'Swiss Grand Prix',segp:'Swedish Grand Prix',sewinter:'Swedish Winter Grand Prix',
     tamagawa:'Tamagawa Speedway',nlgp:'Dutch Grand Prix',bgp:'British Grand Prix',mcrally:'Monte Carlo Rally',panam:'Carrera Panamericana',sebring:'12 Hours of Sebring',nurb1000:'1000 km Nürburgring',bonneville:'Bonneville Speedway',
     gpacf:'French Grand Prix',itgp:'Italian Grand Prix',degp:'German Grand Prix',indy:'Indianapolis 500',lemans:'24 Hours of Le Mans',mille:'Mille Miglia',targa:'Targa Florio',tt:'RAC Tourist Trophy',acerbo:'Coppa Acerbo'};
-  MAJOR_IDS.push('begp','czgp','tripoli','swissgp','bgp','nlgp','panam','sebring','nurb1000','segp');
+  MAJOR_IDS.push('begp','czgp','tripoli','swissgp','bgp','nlgp','panam','sebring','nurb1000','segp','argp','esgp','ptgp','magp','usgp','mcrally');
   RACES.forEach(r=>{if(!r.y60)return;r.name=String(r.name).trim();r.img=IMG[r.id]||'';if(MAJOR_IDS.includes(r.id))r.major=1;if(!r.host)r.host=r.c==='intl'?'fr':r.c;});
+  // 0.61 (решение автора 5 декабря): легендарные гонки есть всегда; проходные убираются, когда год плотный, — не больше двенадцати гонок в год
+  for(let y=1930;y<=1960;y++)for(const id of R60_DROP){if(RACES.filter(r=>r.y===y).length<=R60_CAP)break;const i=RACES.findIndex(r=>r.y===y&&r.id===id&&!r.major&&!(id==='acerbo'&&y===1957));if(i>=0)RACES.splice(i,1);}
   RACES.sort((a,b)=>a.y-b.y||a.m-b.m);}
 /* ---------- заводские команды 1930–1960 ----------
    Годы команд — по источникам; сила (str) — оценка по итогам эпохи, как у команд двадцатых. Эпохи одной марки — разными строками

@@ -88,7 +88,7 @@ function wDots(w){return w>=0.24?'●●●':w>=0.12?'●●○':w>0?'●○○'
 function cmpRowHTML(k,C,xid){const r=C.by[k],z=C.zone?C.zone[k]:'',tone=z==='low'?'bad':r>=1.05?'good':r<0.95?'bad':'muted',w=Math.min(100,r/2*100),tag=xid!=null?'button':'div',zt=z==='low'?' <em class="bad">ниже порога</em>':z==='sat'?' <em class="muted">с запасом</em>':'';
   return `<${tag} class="cmp-row${xid!=null?' cmp-x':''}"${xid!=null?` data-act="chx" data-k="${k}" data-id="${xid}" aria-label="${CHAR_NAMES[k]}: как посчитано"`:''}><span>${CHAR_NAMES[k]}${xid!=null?'<i class="xi">i</i>':''}<small>${wDots(C.W[k])}${zt}</small></span><div class="cmp-bar"><i style="width:${w}%;background:var(--${tone==='muted'?'line':tone})"></i><b></b></div><span class="num ${tone}">${Math.round(r*100)}%</span></${tag}>`;}
 function compareHTML(md,s,xid){const C=classCompare(md,s,s.country),ph=C.ref.name&&refIMG(C.ref.name);
-  const rows=CHAR_K.filter(k=>C.W[k]>0||C.by[k]!==1).map(k=>cmpRowHTML(k,C,xid)).join('');
+  const rows=CHAR_K.filter(k=>C.W[k]>0).map(k=>cmpRowHTML(k,C,xid)).join('');   // 0.61: черту, которую покупатель этой техники не ценит (комфорт танка), не сравниваем
   return `<div class="card cmp" style="margin-top:12px;background:var(--panel2)"><div class="row" style="align-items:flex-start">${ph?`<img class="cmp-ph" src="${ph.src}" alt="" referrerpolicy="no-referrer">`:''}<div style="flex:1"><span class="label">Соперник в классе «${esc(KIND_NAME[C.ref.kind])}»</span><h3 style="margin-top:2px">${esc(C.ref.name)} <span class="muted small">${C.ref.y}</span></h3><p class="small muted">Покупатели сравнивают ${isMoto(md)?'ваш мотоцикл с этим':'вашу машину с этой'}. 100% — так же, как у соперника; ●●● — что для них главное. «С запасом» — лучше уже не ценят, «ниже порога» — для класса не годится.${xid!=null?' Нажмите на строку — как посчитано.':''}</p></div></div>
     <div style="margin-top:8px">${rows}</div>${qbar(C.S,'Итог против соперника',xid)}${studyBtn(C.ref,s)}</div>`;}
 // проект в конструкторе — как его видит рынок (цена — типичная, выпуск — сколько купят), как в renderDesigner
@@ -99,6 +99,7 @@ function studyBtn(ref,s){const c=studyList(s).find(o=>o.name===ref.name&&o.y===r
   const free=rdSlots(s)-rdActive(s).length;
   return `<button class="btn sm block" style="margin-top:8px" data-act="rdStudy" data-k="${c.kind}" ${free<=0||s.cash<c.price?'disabled':''}>🔍 Купить и разобрать в КБ · ${money(c.price)}${free<=0?' — нет свободного места в КБ':''}</button>`;}
 function renderDesigner(){
+  try{trkFix(draft,G);}catch(_){}   // 0.61: гусеничной машине — гусеницы, колёсной — шины
   const s=G,d=draft,md={...d,made:0,vol:Math.max(20,(s.last&&s.last.made)||20),launched:mi(s),status:'prod',price:0},p=parts(md),mx=chassisMax(p.c,md),kind=designKind(d);
   const ref=refPrice(md,s),dc=devCost(md,s),dm=devMonths(md),tc=toolingCost(md,s),st=carStats(md,0,s.y),net=ref*(1-dMargin(s));
   md.price=Math.round(ref/10)*10;const dem=forecastDemand(md,s),pc=x=>money(partCost(x,s));
@@ -110,7 +111,7 @@ function renderDesigner(){
   /* 0.60 (отзыв автора 26 ноября: «изобрели эти двигатели, но они почему-то недоступны»): своё — прототип раньше истории и свой узел —
      не прячется никогда: если деталь не годится, она видна с причиной (и с числом: какую мощность держат ваши рамы) */
   const FITN={low:'слабо для этого вида',old:'устарело',frame:k=>k==='e'?`нет рамы: ваши держат до ${Math.round(frameTop(s,mo,md))} л.с.`:'не выдержит мотор',sat:'с запасом'};
-  const chips=(arr,k,sub,f)=>{const all=unlockedP(arr,s,mo&&arr!==TRIMS).filter(x=>!f||f(x)),fit=all.map(x=>arr===TRIMS||k==='b'||k==='paint'?'':partFit(md,k,x,s)),keep=x=>!!x.own||(x.y||0)>s.y,hid=all.filter((x,i)=>fit[i]&&fit[i]!=='sat'&&d[k]!==x.id&&!keep(x)).length;
+  const chips=(arr,k,sub,f)=>{const all=(k==='w'&&bodyTrk(d)?unlockedTrk(s):unlockedP(arr,s,mo&&arr!==TRIMS)).filter(x=>!f||f(x)),fit=all.map(x=>arr===TRIMS||k==='b'||k==='paint'?'':partFit(md,k,x,s)),keep=x=>!!x.own||(x.y||0)>s.y,hid=all.filter((x,i)=>fit[i]&&fit[i]!=='sat'&&d[k]!==x.id&&!keep(x)).length;
     return `<div class="chips">${all.map((x,i)=>{const ft=fit[i],bad=ft&&ft!=='sat';if(bad&&!d.all&&d[k]!==x.id&&!keep(x))return '';const tag=ft?(typeof FITN[ft]==='function'?FITN[ft](k):FITN[ft]):'';
       return `<button class="chip ${d[k]===x.id?'on':''}${bad?' unfit':''}" data-act="pick" data-k="${k}" data-v="${x.id}">${arr===TRIMS?trimName(x,s):x.name}${upgL(x.id)?' ★'+upgL(x.id):''}${x.y>s.y?' 🔬':''}${tag?` <em class="ftag ${ft==='sat'?'sat':'bad'}">${tag}</em>`:''}<small>${sub(x)}</small></button>`;}).join('')}</div>${hid?`<p class="small muted" style="margin:6px 10px 0">${d.all?'Показаны все детали.':`Скрыто ${hid}: не ${plural(hid,'годится','годятся','годятся')} для этого вида техники.`} <button class="btn sm" data-act="dall">${d.all?'Только годные':'Показать все'}</button></p>`:''}`;};
   const ease=x=>x>=0.8?'лёгкая':x>=0.5?'обычная':'тяжёлая',pedal=x=>x>=0.8?'мягкая педаль':'тугая педаль',star=x=>upgL(x.id)?' ★'+upgL(x.id):'';
@@ -118,7 +119,7 @@ function renderDesigner(){
     c:x=>`до ${Math.round(chassisMax(x))} л.с. · ${x.kg} кг · ход ${Math.round(x.ride*100)} · ${pc(x)}`,w:x=>`сцепление ${Math.round(x.grip*100)} · ресурс ${fmtN(x.life)} км · ${pc(x)}`,
     k:x=>`сила ${Math.round(x.brk*100)} · ${pedal(x.ease)} · ${pc(x)}`,t:x=>`${({t0:'народный',t1:'средний',t2:'люкс',t3:'спортивный'})[x.id]} класс · ${money(x.c*cpi(s))}`,b:x=>x.moto?`${(x.seats||1)>1?'коляска, '+x.seats+' '+plural(x.seats,'место','места','мест'):'одиночка'} · ${x.kg} кг · ${pc(x)}`:`${x.kind&&x.kind!=='truck'?(['bus','coach','school','taxi','staff'].includes(x.kind)?x.seats+' мест':['mail','tank','dump','refuse'].includes(x.kind)?String(x.pay).replace('.',',')+' т груза':'экипаж '+(x.crew||1)):x.truck?(String(x.pay).replace('.',',')+' т груза'):(x.seats+' мест')}${x.closed&&!x.kind?' · закрытый':''} · ${x.kg} кг · ${pc(x)}`};
   const MSN={e:'Мотор',g:'Передача',c:'Рама и вилка',w:'Шины',k:'Тормоз',b:'Седло или коляска'};
-  const sec=(cat)=>{const x=p[cat.k],open=d.open===cat.k;return `<div class="dsec${open?' open':''}"><button class="dsec-h" data-act="dsec" data-k="${cat.k}"><span class="label">${mo&&MSN[cat.k]?MSN[cat.k]:cat.name}</span><b>${esc(cat.k==='t'?trimName(x,s):x.name)}${star(x)}</b><small>${SUB[cat.k](x)}</small><i>${open?'▴':'▾'}</i></button>
+  const sec=(cat)=>{const x=p[cat.k],open=d.open===cat.k;return `<div class="dsec${open?' open':''}"><button class="dsec-h" data-act="dsec" data-k="${cat.k}"><span class="label">${mo&&MSN[cat.k]?MSN[cat.k]:cat.k==='w'&&bodyTrk(d)?'Гусеницы':cat.name}</span><b>${esc(cat.k==='t'?trimName(x,s):x.name)}${star(x)}</b><small>${SUB[cat.k](x)}</small><i>${open?'▴':'▾'}</i></button>
     ${open?chips(cat.arr(),cat.k,SUB[cat.k],cat.k==='b'?(y=>kindBodyOk(kind,y)):null/* 0.60, правки 28.11: «Спорт» виден всегда; закрытый кузов при выборе меняется на открытый с заметкой */)+(x.note||cat.k==='e'?`<p class="small muted" style="margin-top:6px">${esc(x.note||'')}${cat.k==='e'&&typeof exhNote==='function'?(x.note?' ':'')+esc(exhNote(x)):''}</p>`:'')+(typeof REELS!=='undefined'&&REELS['part:'+x.id]?`<button class="btn sm" style="margin-top:6px" data-act="reel" data-k="part:${x.id}">▶ Кинохроника: как это устроено</button>`:'')+(cat.k!=='t'&&typeof partWiki==='function'&&partWiki(x.id)?` <button class="btn sm" style="margin-top:6px" data-act="partInfo" data-k="${x.id}">📖 Зачем и откуда</button>`:''):''}</div>`;};
   const carOk=canDesign(s,'car'),motoOk=canDesign(s,'moto');
   const classNote=(carOk?'':lineEmptyCard(s,'car'))+(motoOk||!motoVis(s)?'':lineEmptyCard(s,'moto'));
@@ -311,17 +312,17 @@ function openLegacyInfo(){
     <table class="pl ctab" style="margin-top:10px">${tb.slice(0,10).map((r,i)=>`<tr class="${r.me?'you':''}"><td class="n">${i+1}</td><td style="padding-left:6px">${esc(r.me?X0.name:r.n)}</td><td class="n">${r.w}</td><td class="n">${fmtPts('gp',r.pts)}</td></tr>`).join('')}</table>`);return;}
   const t=legacyTable(G);
   openSheet(`<div class="row"><h2>Цель и наследие</h2>${X}</div>
-    <p class="small" style="margin-top:8px">В ${END_Y} году «${esc(G.company)}» встанет в один ряд с реальными компаниями эпохи. Очки наследия:</p>
+    <p class="small" style="margin-top:8px">«${esc(G.company)}» стоит в одном ряду с настоящими компаниями эпохи. У каждой взят её лучший итог за 1895–${END_Y} годы: превзошли раньше — тем лучше. Очки наследия:</p>
     <div class="stack small" style="margin-top:8px">
       <p><b>Масштаб</b> — лучший год по выпуску и всё, что выпущено за эпоху. Ford в 1923 году — 2 млн машин, за эпоху — 21 млн.</p>
       <p><b>Рынок</b> — доля дома, удержанная годами (15 лет с долей 100% — максимум), и заметные доли за границей. FIAT держал около 80% Италии.</p>
       <p><b>Инновации</b> — первенства (раньше, чем в истории; деталь — когда машин с ней продано хотя бы 300), внедрённые технологии и «Король технологий».</p>
       <p><b>Спорт</b> — победы в гонках и титулы самой марки. Bugatti Type 35 выиграла сотни гонок. Личные победы основателя-гонщика за чужие заводы — его слава, не марки.</p>
-      <p><b>Капитал</b> — стоимость компании. General Motors в 1929 году — около $4 млрд.</p>
+      <p><b>Капитал</b> — стоимость компании в лучший её год. General Motors в 1929 году — около $4 млрд.</p>
       <p><b>Бренд</b> — репутация, которой нужно лет двадцать (молодая марка получает часть), легендарные модели (миллион проданных или десять лет на конвейере) и «короли» классов.</p></div>
-    <p class="small muted" style="margin-top:8px">Как счёт в «Цивилизации»: очки копятся всю эпоху, и рекорд реальных компаний 1929 года в первые годы недостижим.</p>
+    <p class="small muted" style="margin-top:8px">Как счёт в «Цивилизации»: очки копятся всю эпоху, и лучший итог настоящих компаний в первые годы недостижим.</p>
     <table class="pl" style="margin-top:12px"><tr><th></th><th>Компания</th><th class="n">Очки</th></tr>${t.rows.map((r,i)=>`<tr class="${r.you?'you':''}"><td>${i+1}.</td><td>${esc(r.n)}${r.you?' — вы':''}</td><td class="n">${Math.round(r.L.total)}</td></tr>`).join('')}</table>
-    <p class="small muted" style="margin-top:8px">Выпуск реальных компаний — по отраслевым сводкам 1929 года; накопленный выпуск и стоимость — оценки.</p>`);
+    <p class="small muted" style="margin-top:8px">Марки до 1929 года — по отраслевым сводкам; годы 1930–${END_Y} и марки, появившиеся позже (Volkswagen, Toyota, Nissan), — по истории марок в игре: это оценка игры, а не архивная сводка. General Motors — сумма своих марок, Ford — вместе с Lincoln и Mercury.</p>`);
 }
 function openFinal(){
   const s=G,t=legacyTable(s),[title,sub]=legacyTitle(t);
@@ -329,7 +330,7 @@ function openFinal(){
   openSheet(`<span class="label">Итоги эпохи · 1895–${s.y-1}</span><h2 style="margin-top:4px">${esc(title)}</h2><p class="small" style="margin-top:6px">${esc(sub)}</p>
     <div class="kpis" style="margin-top:10px"><div class="kpi"><span class="label">Место</span><b>${t.place}/${t.rows.length}</b></div><div class="kpi"><span class="label">Наследие</span><b>${Math.round(t.me.total)}</b></div><div class="kpi"><span class="label">Продано</span><b>${fmtN(totalSold(s))}</b></div></div>
     <div style="margin-top:10px">${Object.keys(LEG_NAMES).map(k=>`<div class="leg-row"><span>${LEG_NAMES[k]}</span><div class="bar"><i style="width:${Math.min(100,t.me[k]/LEG_MAX[k]*100)}%;background:var(--brass)"></i></div><b class="num">${Math.round(t.me[k])}</b></div>`).join('')}</div>
-    <table class="pl final" style="margin-top:12px"><tr><th></th><th>Компания</th><th class="n">Лучший год</th><th class="n">Очки</th></tr>${rows}</table>
+    <table class="pl final" style="margin-top:12px"><tr><th></th><th>Компания</th><th class="n">Лучший год, машин</th><th class="n">Очки</th></tr>${rows}</table>
     ${s.pastCos&&s.pastCos.length?`<p class="small muted" style="margin-top:8px">Прежние компании: ${s.pastCos.map(p=>`«${esc(p.n)}» (${p.y0}–${p.y1}, продана за ${money(p.price)}, ${fmtN(p.leg)} очков)`).join(', ')} — половина их очков в зачёте (+${fmtN(rbLegacy(s))}).</p>`:''}
     <div class="stack" style="margin-top:14px">${s.soldTo&&s.over&&s.y<END_Y?`<button class="btn primary block" data-act="rbOpen">Купить другую марку на ${money(s.soldTo.mine)}</button>`:''}<button class="btn ${s.soldTo&&s.over?'':'primary '}block" data-act="newgame">Новая игра</button><button class="btn block" data-act="fame">Зал славы</button><button class="btn block" data-act="toMenu">Главное меню</button></div>`);
 }

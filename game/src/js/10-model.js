@@ -15,14 +15,21 @@ const bodyOpen=id=>{const b=typeof BODIES!=='undefined'?BODIES.find(x=>x.id===id
 function DIF(){return DIFFS[(G&&G.diff)||'normal'];}
 const upgL=id=>(G&&G.rd&&G.rd.upg[id])||0;
 // 0.32: детали мотоциклов — в тех же каталогах с пометкой moto: автомобилю их не предлагаем, мотоциклу — только их
-function unlockedP(arr,s,moto){const L=arr.filter(x=>!!x.moto===!!moto&&(x.y<=s.y||(s.rd&&s.rd.early.includes(x.id))));
-  if(s&&s.custom&&s.custom.length){if(OWN_FOR!==s.custom)ownSync(s);s.custom.forEach(x=>{if(OWN_ARR[x.id]===arr&&!!x.moto===!!moto)L.push(x);});}return L;}   // 0.51, этап 4в: свои узлы — только своим машинам
+// 0.61: гусеницы (x.trk) — отдельный список: колёсным машинам их не предлагают
+function unlockedTrk(s){const L=TYRES.filter(x=>x.trk&&(x.y<=s.y||(s.rd&&s.rd.early&&s.rd.early.includes(x.id))));if(s&&s.custom&&s.custom.length)s.custom.forEach(x=>{if(x.k==='w'&&x.trk)L.push(x);});return L;}
+function bodyTrk(md){const b=md&&byId(BODIES,md.b);return !!(b&&b.trk);}
+function partsFor(k,s,mo,md){return k==='w'&&bodyTrk(md)?unlockedTrk(s):unlockedP(PART_CATS.find(c=>c.k===k).arr(),s,mo);}
+// ходовая должна подходить кузову: гусеничной машине — гусеницы, колёсной — шины (новейшие из доступных)
+function trkFix(md,s){if(!md||!s)return md;const bt=bodyTrk(md),w=byId(TYRES,md.w),wt=!!(w&&w.trk);if(bt===wt)return md;
+  if(bt){const L=unlockedTrk(s);md.w=(L.length?L[L.length-1]:{id:'wt1'}).id;}else{const L=unlockedP(TYRES,s,isMoto(md)),N=L.filter(x=>!x.solid);const P=N.length?N:L;if(P.length)md.w=P[P.length-1].id;}return md;}
+function unlockedP(arr,s,moto){const L=arr.filter(x=>!!x.moto===!!moto&&!x.trk&&(x.y<=s.y||(s.rd&&s.rd.early.includes(x.id))));
+  if(s&&s.custom&&s.custom.length){if(OWN_FOR!==s.custom)ownSync(s);s.custom.forEach(x=>{if(OWN_ARR[x.id]===arr&&!!x.moto===!!moto&&!x.trk)L.push(x);});}return L;}   // 0.51, этап 4в: свои узлы — только своим машинам
 // Конструкторское бюро: 14 уровней (0.48: отзыв «допустить расширение КБ за пределы 8, каждый уровень принципиально дороже в
 // поддержании») — расширение и содержание растут геометрически (×1,6 и ×1,65 за уровень), проектов одновременно — до семи,
 // прототипы — до десяти лет вперёд. Чем больше бюро, тем больше проектов оно ведёт одновременно
 const RD_LV=['','Чертёжная комната','Мастерская опытных образцов','Конструкторское бюро','Испытательная станция','Экспериментальный цех','Исследовательский отдел','Научный центр','Институт автомобиля',
-  'Лаборатория моторов','Полигон и испытательный трек','Аэродинамическая труба','Научно-исследовательский институт','Академия конструкторов','Всемирный центр исследований'];
-const RD_MAX=14;
+  'Лаборатория моторов','Полигон и испытательный трек','Аэродинамическая труба','Научно-исследовательский институт','Академия конструкторов','Всемирный центр исследований','Технический центр'];
+const RD_MAX=15,RD_OLD=14;   // 0.61: 15-я ступень — «Технический центр» (General Motors, Уоррен, открыт 16 мая 1956 года: наука, инженеры, стиль и технологи под одной крышей)
 function rdSlots(s){return 1+Math.floor((s.rd.lvl-1)/2);}
 function rdPoints(s){return (2+s.rd.lvl)/3*bn('rd');}          // очков в месяц на один проект
 /* ---------- 0.51: содержание бюро и гоночного отдела — по масштабу бизнеса ----------
@@ -34,14 +41,16 @@ function rdPoints(s){return (2+s.rd.lvl)/3*bn('rd');}          // очков в 
    стоит не меньше полугода нового содержания. Ступень можно и сократить (rdDown, rdeptDown). */
 const RD_SHARE=0.015,RDEPT_SHARE=0.006;
 function bizRev(s){const M=s&&s.world&&s.world.my;return M&&M.r12>0?M.r12:0;}
-function rdBizShare(lvl){return RD_SHARE*Math.pow(clamp((lvl-1)/(RD_MAX-1),0,1),1.5);}
+// 0.61: ступени до 14-й стоят как раньше (до 1,5 % выручки); каждая ступень после — ещё +1 % (ТЗ: развитие 6–15 % выручки и после 1930 года)
+const RD_SHARE2=0.01;
+function rdBizShare(lvl){return lvl<=RD_OLD?RD_SHARE*Math.pow(clamp((lvl-1)/(RD_OLD-1),0,1),1.5):RD_SHARE+RD_SHARE2*(lvl-RD_OLD);}
 function rdUpkeepBase(s,lvl){return Math.round(60*Math.pow(1.65,lvl-1)*cpi(s)*(1+0.03*T(s))*(lineOn(s,'car')?1:0.5));}
 function rdUpkeepAt(s,lvl){return Math.max(rdUpkeepBase(s,lvl),Math.round(bizRev(s)*rdBizShare(lvl)/12));}
 /* 0.51, общая калибровка: у ступени бюро есть свой год (ТЗ, тема 3: «бюро у бота доходит до высшей ступени к 1912 году» — на замере
    в шести партиях из шести). Испытательных треков, аэродинамических труб и исследовательских институтов у автозаводов 1912 года
    не было: General Motors Research — 1920 год, полигон в Милфорде — 1924-й, лаборатория Форда в Дирборне — 1924-й. Раньше своего
    года ступень стоит по общему правилу опережения: ×1,6 за каждый год (годы ступеней — оценка, сверить). RDYOFF=1 — как было. */
-const RD_Y=[0,1895,1895,1897,1899,1901,1903,1906,1909,1911,1914,1917,1920,1923,1926];
+const RD_Y=[0,1895,1895,1897,1899,1901,1903,1906,1909,1911,1914,1917,1920,1923,1926,1956];
 function rdAhead(s,lvl){return globalThis.RDYOFF?0:Math.max(0,(RD_Y[lvl]||0)-s.y);}
 function rdUpCost(s){return Math.round(Math.max(Math.round(3000*Math.pow(1.6,s.rd.lvl-1)*cpi(s)*(1+0.05*T(s))/100)*100,Math.round(rdUpkeepAt(s,s.rd.lvl+1)*6/100)*100)*aheadCostK(rdAhead(s,s.rd.lvl+1))/100)*100;}
 // 0.32: КБ мотомастерской (пока нет автомобиля) — вдвое дешевле: чертёжник и пара механиков
@@ -108,7 +117,7 @@ function partObsolete(ck,id,s){const cat=PART_CATS.find(c=>c.k===ck),f=PART_BETT
 // Улучшение — тем дороже, чем выше ступень и дороже сама деталь; прототип будущей детали — дороже всего.
 function rdCost(pj,s){s=s||G;if(!pj||pj.kind==='study')return 0;if(pj.kind==='eq')return eqCostRD(pj,s);
   if(pj.kind==='own'||pj.kind==='aeng')return ownRdCost(pj,s);
-  if(pj.kind==='rec')return recRdCost(pj,s);   // 0.51, этап 6: рекордный образец
+  if(pj.kind==='rec')return recRdCost(pj,s);if(pj.kind==='form')return formRdCost(pj,s);   // 0.51, этап 6: рекордный образец
   if(pj.kind==='xfer')return xferCost(pj,s);
   const cat=PART_CATS.find(c=>c.k===pj.ck),x=cat?byId(cat.arr(),pj.id):null,pc=x?partCost(x,s):250*cpi(s);
   const k=pj.kind==='early'?3*aheadCostK(pj.yrs||1):0.8*Math.pow(1.5,(pj.lvl||1)-1);/* 0.48: каждая ступень улучшения в полтора раза дороже и в 1,6 раза дольше (rdProjects: need) */
@@ -357,16 +366,16 @@ function autoDesignRun(kind,s,base,R){
   const vol=Math.max(20,(s.last&&s.last.made)||20);
   let md={...(base||rivalDesign(kind,s.y)),t:KIND_TRIM[kind],id:-1,made:0,vol,launched:mi(s),status:'prod',price:0};
   const mo=kind==='moto'||kind==='moside';
-  const ok=(k,x)=>k!=='b'||kindBodyOk(kind,x),avail=(k,id)=>unlockedP(PART_CATS.find(c=>c.k===k).arr(),s,mo).some(x=>x.id===id);
+  const ok=(k,x)=>k!=='b'||kindBodyOk(kind,x),avail=(k,id)=>partsFor(k,s,mo,md).some(x=>x.id===id);
   // кузов должен подходить классу и уже продаваться (грузовик до 1910 года — только прототип КБ)
   if(!ok('b',byId(BODIES,md.b))||!avail('b',md.b)){const b=unlockedP(BODIES,s,mo).find(x=>kindBodyOk(kind,x));if(b)md.b=b.id;else if(kind==='truck'){kind='van';md.b='b6';}}
-  PART_KEYS.forEach(k=>{if(k!=='b'&&!avail(k,md[k])){const L=unlockedP(PART_CATS.find(c=>c.k===k).arr(),s,mo);if(L.length)md[k]=L[L.length-1].id;}});
+  PART_KEYS.forEach(k=>{if(k!=='b'&&!avail(k,md[k])){const L=partsFor(k,s,mo,md);if(L.length)md[k]=L[L.length-1].id;}});trkFix(md,s);
   // мотор мощнее рамы — подбираем к нему самую дешёвую раму, которая его выдержит
   const fit=t=>{if(!overpower(t))return t;const cs=unlockedP(CHASSIS,s,mo).filter(c=>!overpower({...t,c:c.id})).sort((a,b)=>partCost(a,s)-partCost(b,s));return cs.length?{...t,c:cs[0].id}:null;};
   if(overpower(md))md=fit(md)||md;
   let bestV=designValue(md,s,R);
   for(let pass=0;pass<2;pass++)for(const k of PART_KEYS){const arr=PART_CATS.find(c=>c.k===k).arr();let bx=null;
-    for(const x of unlockedP(arr,s,mo)){if(x.id===md[k]||!ok(k,x))continue;const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
+    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
     if(bx)md=bx;}
   // 0.30: оснащение — всё, что покупатели класса уже ждут, и то, что окупается
   try{md.eq=eqAuto(md,kindSeg(kind),s);}catch(_){md.eq=[];}
@@ -406,14 +415,22 @@ const TECH={
   line:{name:'Сборочная линия',max:2,lv:[{y:1901,name:'Поточная сборка на тележках',hrs:0.82,cap:1.25,F:1500,v:80,hist:[1901,'Olds']},{y:1913,name:'Движущийся конвейер',hrs:0.4,cap:2.0,F:15000,v:420,need:{parts:1,elec:1},hist:[1913,'Ford'],flex:1,y0:1913}],
     desc:'Машина едет к рабочему. Конвейер в разы ускоряет сборку, но каждая дополнительная модель на нём стоит эффективности.'},
   school:{name:'Школа мастеров',max:1,lv:[{y:1905,name:'Обучение рабочих',hrs:0.92,F:3000,v:0,pw:15}],desc:'Обученные рабочие меньше ошибаются и быстрее осваивают новые модели.'},
-  qc:{name:'Контроль качества',max:3,lv:[{y:1900,name:'Отдел технического контроля',def:0.05,F:1500,v:30},{y:1908,name:'Испытательный стенд',def:0.03,F:6000,v:60},{y:1920,name:'Заводская лаборатория',def:0.015,F:20000,v:90}],
+  qc:{name:'Контроль качества',max:4,lv:[{y:1900,name:'Отдел технического контроля',def:0.05,F:1500,v:30},{y:1908,name:'Испытательный стенд',def:0.03,F:6000,v:60},{y:1920,name:'Заводская лаборатория',def:0.015,F:20000,v:90},{y:1950,name:'Статистический контроль качества',def:0.008,F:60000,v:120}],
     desc:'Меньше брака — меньше гарантийных ремонтов и лучше репутация.'},
   foundry:{name:'Литейка и моторный цех',max:1,lv:[{y:1905,name:'Свои отливки и моторы',mat:0.82,F:20000,v:150,hist:[1917,'Ford River Rouge']}],desc:'Моторы делаются на заводе, а не покупаются у поставщика: мотор дешевле на 18%.'},
   press:{name:'Кузовной пресс',max:1,lv:[{y:1914,name:'Штампованный стальной кузов',hrs:0.88,mat:0.85,F:40000,v:260,hist:[1914,'Dodge / Budd']}],desc:'Кузов штампуют из стали, а не собирают из дерева: дешевле и прочнее.'},
   paint:{name:'Быстросохнущая эмаль',max:1,lv:[{y:1924,name:'Нитроэмаль вместо лака',hrs:0.93,cap:1.1,F:8000,v:120,hist:[1924,'General Motors (Duco)']}],desc:'Покраска за часы вместо недель: склады краски и сушильные цеха больше не нужны.'},
+  // 0.61 (ТЗ, раздел 6): завод после 1926 года. Год — из источника (claude/issledovanie-0.61.md); множители, цены — оценка игры
+  carb:{name:'Твердосплавный инструмент',max:1,lv:[{y:1927,name:'Резцы из твёрдого сплава',hrs:0.9,F:40000,v:300,need:{tools:3},hist:[1927,'Krupp (Widia)']}],
+    desc:'Спечённый карбид вольфрама режет сталь в несколько раз быстрее быстрорежущей стали — станки успевают больше. Krupp вывел сплав «Видиа» на рынок в 1926–1927 годах, General Electric свой «Карболой» — в 1928-м.'},
+  bigpress:{name:'Большие прессы',max:1,lv:[{y:1935,name:'Цельная стальная крыша',hrs:0.95,mat:0.96,F:120000,v:400,need:{press:1},hist:[1935,'General Motors (Fisher Body)']}],
+    desc:'Широкий стальной лист и мощные прессы: крыша — одной штамповкой, без деревянной вставки с тканью. Кузов прочнее и тише, а собирать его быстрее. У General Motors — с машин 1935 модельного года. Штампы под каждую модель свои: переналадка под новую модель дороже на 20 %.'},
+  auto:{name:'Автоматизация',max:2,lv:[{y:1951,name:'Автоматические линии: деталь сама идёт от станка к станку',hrs:0.85,cap:1.12,F:250000,v:900,need:{line:2,tools:4},hist:[1951,'Ford (Кливленд)']},
+      {y:1955,name:'Станки с программным управлением',hrs:0.96,F:200000,v:250,hist:[1952,'MIT']}],
+    desc:'В 1947 году Форд завёл отдел автоматизации, в 1951-м построил моторный завод в Кливленде: блоки цилиндров идут по линии без рук. Плата — линия сделана под одну деталь: переналадка завода под новую модель дороже в полтора раза. Станок, читающий размеры с перфоленты (показан в 1952 году, серийные — с 1955-го), возвращает гибкость: переналадка — дороже лишь на пятую часть.'},
   credit:{name:'Продажа в кредит',max:1,lv:[{y:1919,name:'Своя кредитная компания',F:25000,v:0,dem:0.15,hist:[1919,'General Motors (GMAC)']}],desc:'Покупатель платит частями: спрос выше на 15%, но касса ждёт денег дольше.'}
 };
-const TECH_ORDER=['tools','elec','parts','line','school','qc','foundry','press','paint','credit'];
+const TECH_ORDER=['tools','carb','elec','parts','line','auto','school','qc','foundry','press','bigpress','paint','credit'];
 function techLv(s,k){return (s.tech&&s.tech[k])||0;}
 function techNext(s,k){const d=TECH[k],l=techLv(s,k);return l<d.max?d.lv[l]:null;}
 function techEarly(s){const l=s.rd?s.rd.lvl:1;return (l>=10?5:l>=7?4:l>=5?3:l>=4?2:l>=3?1:0)+(bn('convEarly',0)?1:0);}
@@ -424,7 +441,7 @@ function defectRate(s){const l=techLv(s,'qc');return l?TECH.qc.lv[l-1].def:0.08;
 // До 0.51 каждая модель сверх первой прибавляла 12 % часов всем машинам завода с движущимся конвейером; в 0.51 штраф снимали
 // «свои линии». С 0.60 (правка автора 23 ноября) нет ни линий, ни штрафа: число моделей на часы не влияет.
 // pen — множитель задан снаружи (расчёт «что если»).
-function hoursPerCar(md,s,pen){const conv=techLv(s,'line')===2,mo=isMoto(md),mk=mo&&typeof motoLv==='function'&&motoLv(s)>=2?MSHOP2.hrs:1;
+function hoursPerCar(md,s,pen){const conv=techLv(s,'line')===2,mo=isMoto(md),mk=mo&&typeof motoHrsK==='function'?motoHrsK(s):1;
   const pk=pen!=null?pen:1;   // 0.60: штрафа за число моделей нет — каждая модель собирается в своём цехе (13c-lines.js)
   // в Америке станков на рабочего больше: машина требует меньше часов
   return Math.max(60*complexity(md),4500*(s.country==='us'?0.66:1)*complexity(md)*Math.pow(techMul(s,'hrs'),0.72)*pk*labLearn(md)*labRate(modelVol(md))*(md.ramp>0?1.5:1)*(s.hrsK||1)*mk);}
@@ -550,7 +567,10 @@ function retoolNovelty(md,s){const L=(s.models||[]).filter(m=>m!==md&&m.id!==md.
   let best=1;L.forEach(m=>{let d=0;for(const k in RETOOL_W)if(m[k]!==md[k])d+=RETOOL_W[k];if(d<best)best=d;});return best;}
 function retoolShare(md,s){let v=0;try{v=md.vol>0&&md.id>0&&md.status==='prod'?md.vol:forecastDemand(md,s);}catch(_){}return clamp(v*complexity(md)/Math.max(1,s.cap||1),0.1,1);}
 function toolingBase(md,s){return Math.round(((isMoto(md)?250:800)+300*complexity(md))*cpi(s)*(techLv(s,'line')===2?4:techLv(s,'tools')>=2?2:1)/100)*100;}
-function toolingCost(md,s){const base=toolingBase(md,s);if(!s||!(s.plantVal>0)||md.legend)return base;return Math.max(base,Math.round(RETOOL_K*s.plantVal*retoolNovelty(md,s)*retoolShare(md,s)/100)*100);}
+function toolingCost(md,s){const base=toolingBase(md,s);if(!s||!(s.plantVal>0)||md.legend)return base;return Math.max(base,Math.round(RETOOL_K*retoolTechK(s)*s.plantVal*retoolNovelty(md,s)*retoolShare(md,s)/100)*100);}
+// 0.61: большие прессы и автоматические линии делаются под одну модель — переналадка дороже (штампы, линии «под деталь»);
+// станки с программой возвращают гибкость. Источник: автоматические линии «не переносили даже малых перемен конструкции» (claude/issledovanie-0.61.md)
+function retoolTechK(s){const a=techLv(s,'auto');return (techLv(s,'bigpress')?1.2:1)*(a>=2?1.2:a>=1?1.5:1);}
 function qLabel(r){return r<0.85?['Хуже соперников','bad']:r<1.08?['Как у соперников','warn']:['Лучше соперников','good'];}
 function totalSold(s){return s.models.reduce((a,m)=>a+(isMoto(m)?0:m.totalSold),0)+(s.milTotal||0);}   // 0.24: и машины для армии (0.32: мотоциклы — отдельно)
 function motoSold(s){return s.models.reduce((a,m)=>a+(isMoto(m)?m.totalSold||0:0),0)+(s.mmilTotal||0);}

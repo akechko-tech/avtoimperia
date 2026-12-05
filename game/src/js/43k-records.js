@@ -16,8 +16,10 @@ const REC_CLS={
   lsr:{n:'Рекорд скорости на суше',un:'км/ч',ic:'🏁',y0:1898,cool:6,boostM:36,boost:0.2,rep:4,where:y=>y<1904?'Ашер под Парижем':y<1922?'Ормонд-Бич, Флорида':y<1927?'пески Пендайна, Уэльс':'Дейтона-Бич, Флорида'},
   h24:{n:'Суточный рекорд',un:'км/ч в среднем',ic:'⏱',y0:1906,cool:6,boostM:18,boost:0.2,rep:3,where:y=>y<1907?'Индианаполис':y<1924?'Бруклендс':'автодром Монлери'},
   mlsr:{n:'Рекорд скорости мотоцикла',un:'км/ч',ic:'🏍',y0:1903,cool:6,boostM:24,boost:0.2,rep:2,where:y=>y<1920?'Ормонд-Бич, Флорида':'Арпажон под Парижем'}};
-const REC_ENG={one:{n:'Свой мотор, доведённый',pk:1.15,kg:1,rel:0.82,need:0},two:{n:'Два своих мотора',pk:2.25,kg:1.35,rel:0.68,need:5,y:1904},ae:{n:'Авиамотор',pk:0,kg:1,rel:0.72,need:5,y:1919}},
-  REC_BODY={std:{n:'Гоночный кузов',kd:0.92,need:0},stream:{n:'Обтекаемый кузов',kd:0.7,need:4,xp:20,y:1924}};
+const REC_ENG={one:{n:'Свой мотор, доведённый',pk:1.15,kg:1,rel:0.82,need:0},two:{n:'Два своих мотора',pk:2.25,kg:1.35,rel:0.68,need:5,y:1904},ae:{n:'Авиамотор',pk:0,kg:1,rel:0.72,need:5,y:1919},
+  // 0.61 (ТЗ 4.4): рекорды тридцатых обычной машине не взять — «Тандерболт» Эйстона (1937) и Railton Кобба (1938) несли по два авиамотора
+  ae2:{n:'Два авиамотора',pk:0,kg:1,rel:0.62,need:9,y:1937,two:1}},
+  REC_BODY={std:{n:'Гоночный кузов',kd:0.92,need:0},stream:{n:'Обтекаемый кузов',kd:0.7,need:4,xp:20,y:1924},full:{n:'Кузов-капля с закрытыми колёсами',kd:0.5,need:7,xp:40,y:1938,stream:1}};
 function recT(s){return s.y+s.m/12;}
 function recHist(k,t){const L=k==='lsr'?LSR:k==='h24'?H24:null;if(k==='mlsr'){const v=mrecWR(t);return v>0?[Math.floor(t),v,'']:null;}let r=null;L.forEach(x=>{if(x[0]<=t)r=x;});return r;}
 function recMine(s,k){const R=s.rec&&s.rec[k];return R&&!R.lost?R:null;}
@@ -31,11 +33,12 @@ function recSolve(P,kd,crr,m){let v=20;for(let i=0;i<40;i++){const f=kd*v*v*v+cr
 function recBase(s){let b=null;(s.models||[]).forEach(m=>{if(isMoto(m)||isTruck(m)||!(m.status==='prod'||m.status==='sale'||m.status==='dev'))return;let st=null;try{st=carStats(m,2,s.y);}catch(_){return;}if(!b||st.vmax>b.st.vmax)b={m,st};});return b;}
 function recAero(s){if(typeof AIR_ENG==='undefined')return null;const t=tNow(s);let b=null;AIR_ENG.forEach(e=>{if(e.y>t||e.race)return;if(!e.own&&!(s.air&&s.air.lv))return;try{if(!airPartOk(s,e,'e'))return;}catch(_){return;}if(!b||e.hp>b.hp)b=e;});return b;}
 function recOptOk(s,kind,id){const o=(kind==='eng'?REC_ENG:REC_BODY)[id];if(!o)return 'нет';if(o.y&&s.y<o.y&&!(o.xp!=null&&xpOf(s,'aero')>=o.xp+20))return o.xp!=null?`с ${o.y} года или с опытом «Аэродинамика» ${o.xp+20}`:`с ${o.y} года`;
-  if(o.xp!=null&&xpOf(s,'aero')<o.xp&&s.y<(o.y||0)+3)return `нужен опыт «Аэродинамика» ${o.xp}`;if(id==='ae'&&!recAero(s))return 'авиамотор — у марки с авиацией или своим авиамотором';return '';}
-function recBuild(s,sp){const B=recBase(s);if(!B)return null;const ae=sp.eng==='ae'?recAero(s):null,E=sp.eng==='ae'&&!ae?REC_ENG.one:REC_ENG[sp.eng]||REC_ENG.one,Bd=REC_BODY[sp.body]||REC_BODY.std,st=B.st;
-  let P=st.P*E.pk,kg=st.kg*E.kg,hp=st.hp*E.pk;if(ae){const k=ae.hp/Math.max(1,st.hp);P=st.P*k;hp=ae.hp;kg=st.kg+ae.kg*1.25;}
-  kg*=Bd===REC_BODY.stream?1.05:1;const v=recSolve(P,st.kd*Bd.kd,st.crr,kg),rel=clamp(E.rel-(Bd===REC_BODY.stream?0.03:0)+0.1*xpOf(s,'eng')/100,0.3,0.95);
-  return {base:B.m.id,baseName:B.m.name,eng:sp.eng||'one',body:sp.body||'std',ae:ae?ae.name:'',hp:Math.round(hp),kg:Math.round(kg),v:Math.round(v*3.6*10)/10,rel:+rel.toFixed(2),pc:partCost(parts(B.m).e,s)*(sp.eng==='two'?2:1)+(ae?airEngCost(ae,tNow(s),s):0)};}
+  if(o.xp!=null&&xpOf(s,'aero')<o.xp&&s.y<(o.y||0)+3)return `нужен опыт «Аэродинамика» ${o.xp}`;if((id==='ae'||id==='ae2')&&!recAero(s))return 'авиамотор — у марки с авиацией или своим авиамотором';return '';}
+function recBuild(s,sp){const B=recBase(s);if(!B)return null;const isAe=sp.eng==='ae'||sp.eng==='ae2',ae=isAe?recAero(s):null,E=isAe&&!ae?REC_ENG.one:REC_ENG[sp.eng]||REC_ENG.one,Bd=REC_BODY[sp.body]||REC_BODY.std,st=B.st,nA=E.two?2:1;
+  let P=st.P*E.pk,kg=st.kg*E.kg,hp=st.hp*E.pk;if(ae){const k=nA*ae.hp/Math.max(1,st.hp);P=st.P*k;hp=nA*ae.hp;kg=st.kg+nA*ae.kg*1.25;}
+  kg*=Bd===REC_BODY.stream||Bd.stream?1.05:1;// 0.61: машина под авиамоторы больше обычной — лобовая площадь растёт с массой (мерка: Railton Кобба, два мотора, 3 т — 595–634 км/ч при 2500 л.с.)
+  const sizeK=ae?Math.pow(Math.max(1,(kg/st.kg)/(E.two?1:1.5)),2/3):1,v=recSolve(P,st.kd*Bd.kd*sizeK,st.crr,kg),rel=clamp(E.rel-(Bd===REC_BODY.stream||Bd.stream?0.03:0)+0.1*xpOf(s,'eng')/100,0.3,0.95);
+  return {base:B.m.id,baseName:B.m.name,eng:sp.eng||'one',body:sp.body||'std',ae:ae?ae.name:'',hp:Math.round(hp),kg:Math.round(kg),v:Math.round(v*3.6*10)/10,rel:+rel.toFixed(2),pc:partCost(parts(B.m).e,s)*(sp.eng==='two'?2:1)+(ae?nA*airEngCost(ae,tNow(s),s):0)};}
 function recRdCost(pj,s){s=s||G;return Math.max(Math.round(ownRdCost(pj,s)*1.5/50)*50,Math.round(bizRev(s)*0.003/50)*50);}
 function recPreview(s,sp){const x=recBuild(s,sp);if(!x)return {why:'Нужна своя автомобильная модель — в серии или в КБ'};const E=REC_ENG[x.eng],Bd=REC_BODY[x.body],need=Math.round(12+E.need+Bd.need);
   const pj={kind:'rec',id:'rec',ck:'e',cat:'Рекордный образец',name:sp.name||'',need,yrs:0,pc:x.pc*4+1500*cpi(s),sp:{eng:x.eng,body:x.body,name:sp.name||''}},cost=recRdCost(pj,s),cur=recCur(s,'lsr');let why=recOptOk(s,'eng',x.eng)||recOptOk(s,'body',x.body);
@@ -46,7 +49,7 @@ function recDone(s,pj){const x=recBuild(s,pj.sp);if(!x){addLog(`КБ не смо
   if(pj.short){x.v=Math.round(x.v*0.95*10)/10;x.rel=+(x.rel-0.05).toFixed(2);}   // на испытаниях вышло не по ТЗ
   x.id='rc'+((s.recId=(s.recId||0)+1));x.name=pj.name;x.y=s.y;x.cost=pj.cost||0;s.recCars.push(x);try{xpAdd(s,'aero',5);xpAdd(s,'eng',4);}catch(_){}
   pushEvent({own:1,noArt:1,kicker:'КБ',title:`Рекордный образец готов: «${x.name}»`,deck:`${fmtN(x.hp)} л.с. · расчётная скорость ${fmtN(Math.round(x.v))} км/ч`,
-    text:`«${x.name}» выкатили из опытного цеха: ${fmtN(x.hp)} л.с.${x.ae?` авиамотора ${x.ae}`:x.eng==='two'?' двух моторов':''}, ${x.body==='stream'?'обтекаемый кузов, ':''}${fmtN(x.kg)} кг. Расчётная скорость — ${fmtN(Math.round(x.v))} км/ч; мировой рекорд сейчас — ${fmtN(Math.round(recCur(s,'lsr').v))} км/ч (${recCur(s,'lsr').who}).\nПродавать образец нельзя — он построен ради одной мерной мили. Попытку объявляете вы: «Гонки» → «Мировые рекорды».`,choices:[['К рекордам','rec:open'],['Позже','ok']]},true);}
+    text:`«${x.name}» выкатили из опытного цеха: ${fmtN(x.hp)} л.с.${x.ae?(x.eng==='ae2'?` двух авиамоторов ${x.ae}`:` авиамотора ${x.ae}`):x.eng==='two'?' двух моторов':''}, ${x.body==='stream'?'обтекаемый кузов, ':''}${fmtN(x.kg)} кг. Расчётная скорость — ${fmtN(Math.round(x.v))} км/ч; мировой рекорд сейчас — ${fmtN(Math.round(recCur(s,'lsr').v))} км/ч (${recCur(s,'lsr').who}).\nПродавать образец нельзя — он построен ради одной мерной мили. Попытку объявляете вы: «Гонки» → «Мировые рекорды».`,choices:[['К рекордам','rec:open'],['Позже','ok']]},true);}
 /* ---------- попытка ---------- */
 function recChance(v,cur,rel,sk){if(!(v>0))return 0;const fin=clamp(0.5+0.5*rel,0.3,0.97),z=(v*(0.96+0.04*sk)-cur)/(Math.max(1,v)*0.012);return fin*clamp(0.5+z/3.4,0.02,0.98);}
 function recDriver(s){const D=(s.drivers||[]).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];return D?{n:D.n,sk:D.sk,id:D.id}:{n:(PIONEERS[s.pioneer]||{}).name||'испытатель завода',sk:typeof pioSk==='function'?pioSk(s):0.6,id:null};}

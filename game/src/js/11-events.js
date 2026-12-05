@@ -204,6 +204,6 @@ const ACH=[
   {id:'leader',name:'Лидер рынка',desc:'Первое место по продажам дома',test:s=>{const L=s.last;if(!L||!L.sold)return false;return (s.comps[s.country]||[]).every(cp=>(cp.last||0)<=L.homeSold);}}
 ];
 let pendingToasts=[];
-function checkAch(){ACH.forEach(a=>{if(!G.ach[a.id]&&a.test(G)){G.ach[a.id]=dstr(G);addLog(`Достижение: ${a.name}.`,'good');pendingToasts.push('🏆 '+a.name);
+function checkAch(){ACH.forEach(a=>{if(!G.ach[a.id]&&a.test(G)){G.ach[a.id]=dstr(G);addLog(`Достижение: ${a.name}.`,'good');try{achNote(G,a);}catch(_){pendingToasts.push('🏆 '+a.name);}
   try{trophyAdd(G,{kind:'medal',title:a.name,sub:a.desc,story:`Достижение «${a.name}»: ${a.desc.toLowerCase()}.`,key:'ach|'+a.id});}catch(_){}}});}
 

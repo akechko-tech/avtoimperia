@@ -2,6 +2,8 @@ package ru.avtoimperia.game;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -29,9 +31,24 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean speaking() { return tts != null && tts.isSpeaking(); }
     }
 
+    private void fitOrientation(Configuration c) {
+        boolean tablet = c.smallestScreenWidthDp >= 600;
+        setRequestedOrientation(tablet ? ActivityInfo.SCREEN_ORIENTATION_FULL_USER : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    }
+
+    // складной аппарат: раскрыли — стал планшетом, закрыли — снова телефон
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        fitOrientation(c);
+    }
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // 0.61 (слово автора 5 декабря: «на планшете игра не переворачивается»): телефон — только вертикально, как раньше;
+        // планшет (короткая сторона от 600 dp) — как держит хозяин, в обе стороны. Поворот страницу не перезагружает (configChanges).
+        fitOrientation(getResources().getConfiguration());
         getWindow().setStatusBarColor(Color.parseColor("#0d2136"));
         getWindow().setNavigationBarColor(Color.parseColor("#0a1a2b"));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); // экран не гаснет во время гонок

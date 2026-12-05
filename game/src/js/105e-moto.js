@@ -9,16 +9,24 @@
    Peugeot и позже BMW. */
 // оборудование для мотоциклов: 1 — мотоциклетный участок (можно делать мотоциклы), 2 — поток мотоциклов (часов и места меньше)
 const MSHOP={y:1896,c:2500,mo:3,cap:1},MSHOP2={y:1911,c:9000,mo:4,hrs:0.7,cx:0.8,hist:[1912,'Indian (Спрингфилд)']};
+// 0.61 (ТЗ, раздел 6): ступени после 1930 года. Годы — по каталогу 0.60 («Веспа», 1946: кузов из штампованной стали) и по истории Honda
+// (завод в Судзуке заработал в апреле 1960 года — крупнейший мотоциклетный завод мира); множители и цены — оценка игры
+const MSHOP3={y:1946,c:60000,mo:6,hrs:0.85,cx:0.9,hist:[1946,'Piaggio (Vespa)'],n:'Штамповка рам и кузовов',d:'рама и кузов из штампованной стали, как у «Веспы» 1946 года: часов на мотоцикл ещё на 15 % меньше, места — на десятую часть'};
+const MSHOP4={y:1960,c:400000,mo:10,hrs:0.8,cx:0.85,hist:[1960,'Honda (Судзука)'],n:'Завод массового выпуска',d:'отдельный поток на десятки тысяч мотоциклов в месяц, как у Honda в Судзуке в 1960 году: часов ещё на пятую часть меньше'};
+const MSHOP_LV=[null,MSHOP,MSHOP2,MSHOP3,MSHOP4],MSHOP_MAX=MSHOP_LV.length-1;
+function motoHrsK(s){const lv=Math.min(MSHOP_MAX,motoLv(s));let k=1;for(let i=2;i<=lv;i++)k*=MSHOP_LV[i].hrs;return k;}
+function motoCxK(s){const lv=Math.min(MSHOP_MAX,motoLv(s));let k=1;for(let i=2;i<=lv;i++)k*=MSHOP_LV[i].cx;return k;}
 function motoLv(s){return (s&&s.lines&&+s.lines.moto)||0;}
 function motoMade(s){return (s.models||[]).reduce((a,m)=>a+(isMoto(m)?m.made||0:0),0);}
 function motoModels(s,st){return (s.models||[]).filter(m=>isMoto(m)&&(!st||m.status===st));}
 function carModels(s,st){return (s.models||[]).filter(m=>!isMoto(m)&&(!st||m.status===st));}
 // покупка оборудования: участок или поток (одна стройка за раз)
-function mshopNext(s){const lv=motoLv(s);return lv>=2?0:lv===1?(s.y>=MSHOP2.y-techEarly(s)?2:0):(s.y>=MSHOP.y?1:0);}
-function mshopCost(s,lv){lv=lv||mshopNext(s)||1;return Math.round((lv===2?MSHOP2.c:MSHOP.c)*cpi(s)/100)*100;}
+function mshopNext(s){const lv=motoLv(s);if(lv>=MSHOP_MAX)return 0;return lv===0?(s.y>=MSHOP.y?1:0):(s.y>=MSHOP_LV[lv+1].y-techEarly(s)?lv+1:0);}
+function mshopCost(s,lv){lv=lv||mshopNext(s)||1;return Math.round(MSHOP_LV[lv].c*cpi(s)/100)*100;}
 function mshopCan(s){return !s.mshopB&&mshopNext(s)>0;}
 function mshopStart(s){if(!mshopCan(s))return false;const lv=mshopNext(s),c=mshopCost(s,lv);if(s.cash<c)return false;s.cash-=c;s.plantVal+=c*0.7;
-  const mo=Math.max(1,Math.round((lv===2?MSHOP2.mo:MSHOP.mo)*(DIF().build??1)));s.mshopB={left:mo,t:mo,lv};
+  const mo=Math.max(1,Math.round(MSHOP_LV[lv].mo*(DIF().build??1)));s.mshopB={left:mo,t:mo,lv};
+  if(lv>=3){addLog(`Мотоциклы: ставим «${MSHOP_LV[lv].n}» — ${money(c)}, ${mo} мес.: ${MSHOP_LV[lv].d}.`,'good');return true;}
   addLog(lv===2?`Ставим поток мотоциклов: ${money(c)}, ${mo} мес. — часов на мотоцикл станет на треть меньше.`:`Ставим мотоциклетный участок: ${money(c)}, ${mo} мес. Мотоциклы пойдут в тех же цехах и к тем же дилерам (и в велосипедные лавки).`,'good');return true;}
 // 0.33: мощность одна — расширять отдельно мотоциклетный цех не нужно (старые вызовы — на общий цех)
 function mcapMonths(s,n){return capMonths(s,n);}
@@ -47,7 +55,8 @@ function acqCarAny(s){return (s.hold||[]).find(h=>h&&h.mode==='int'&&(h.st==null
 function motoTick(s){
   if(!lineOn(s,'car')){const h=acqCarAny(s);if(h)try{carLineByDeal(s,h);}catch(e){console.warn('carLine',e);}}
   if(s.mshopB){s.mshopB.left--;if(s.mshopB.left<=0){const lv=s.mshopB.lv||1;s.mshopB=null;s.lines=s.lines||{car:1};s.lines.moto=Math.max(motoLv(s),lv);
-    if(lv===2){addLog(`Поток мотоциклов готов: часов на мотоцикл на треть меньше, места в цехе — на пятую часть.`,'good');pendingToasts.push('🏍 Поток мотоциклов');}
+    if(lv>=3){addLog(`Мотоциклы: «${MSHOP_LV[lv].n}» — готово: ${MSHOP_LV[lv].d}.`,'good');pendingToasts.push('🏍 '+MSHOP_LV[lv].n);}
+    else if(lv===2){addLog(`Поток мотоциклов готов: часов на мотоцикл на треть меньше, места в цехе — на пятую часть.`,'good');pendingToasts.push('🏍 Поток мотоциклов');}
     else{addLog(`Мотоциклетный участок готов: мотоциклы делаются в тех же цехах, что и машины (место — на ${fmtN(Math.round(1/Math.max(0.02,motoCx(s))))} мотоциклов вместо одной машины). Начертите мотоцикл: «Модели» → «Новая модель» → класс «Мотоцикл».`,'good');pendingToasts.push('🏍 Можно делать мотоциклы');}}}
   if(s.carShopB){s.carShopB.left--;if(s.carShopB.left<=0){s.carShopB=null;s.lines=s.lines||{};s.lines.car=1;s.cap=(s.cap||0)+CARSHOP.cap;s.carY=s.y;
     addLog(`Оборудование для автомобилей готово: в цехах прибавилось места, завод может делать и машины. Мастерская, которая начинала с мотоциклов, становится автомобильным заводом.`,'good');
