@@ -2,7 +2,7 @@
 function stopAuto(){if(auto){clearInterval(auto);auto=null;const ab=document.getElementById('autoBtn');if(ab){ab.textContent='▶';ab.classList.remove('on');}}}
 function ngKeep(){const g=id=>document.getElementById(id);if(!draft)return;if(g('cname'))draft.company=g('cname').value;if(g('fname'))draft.first=g('fname').value;if(g('rname'))draft.rname=g('rname').value;}
 function doStep(){if(step()){save();render();afterStep();return true;}return false;}
-function flushToasts(){pendingToasts.forEach(toast);pendingToasts=[];}
+function flushToasts(){pendingToasts.forEach(toast);pendingToasts=[];try{achPopShow();}catch(_){}}
 function rerender(){const top=window.scrollY;save();render();window.scrollTo(0,top);}
 // Второе нажатие подтверждает необратимое действие
 let confirmKey='',confirmT=0;
@@ -171,6 +171,8 @@ const ACT={
   help:()=>openHelp(),
   settings:()=>openSettings(),
   legacyInfo:()=>openLegacyInfo(),
+  nowRow:d=>{nowToggle(G,d.k);rerender();},
+  achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){}setOpen('trophies',true);render();setTimeout(()=>{const e=document.getElementById('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
   fame:()=>openFame(),
   about:()=>openAbout(),
   founder:()=>openFounder(),

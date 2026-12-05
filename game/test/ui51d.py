@@ -58,7 +58,9 @@ with sync_playwright() as p:
     sh = js(SHOWN, ['fc-mkhome', 'fc-dealers', 'fc-deals', 'fc-shares'])
     ok(h['c'] == 'de' and h['d'] == 'de' and h['m'] == 'de' and h['l'] == 'de' and h['txt'] and h['de'] and sh['fc-dealers'] == 'видна' and sh['fc-deals'] == 'видна' and sh['fc-mkhome'] == 'спрятана', 'выбрали Германию: её сеть и сделки с немецкими марками на одной странице (%s экр.), домашних карточек нет — %s %s' % (h['screens'], h, sh))
     pg.screenshot(path=out + 'rynok_germaniya.png')
-    js(TAP, C('world')); pg.wait_for_timeout(300); sh = js(SHOWN, ['sec-world', 'fc-shares', 'fc-dealers', 'fc-deals'])
+    js(TAP, C('world')); pg.wait_for_timeout(300)
+    js("G.ui.f=G.ui.f||{};G.ui.f.shares=true;render();"); pg.wait_for_timeout(200)  # 0.61: доли марок свёрнуты по умолчанию (статистика — ниже и свёрнута)
+    sh = js(SHOWN, ['sec-world', 'fc-shares', 'fc-dealers', 'fc-deals'])
     ok(sh['sec-world'] == 'видна' and sh['fc-shares'] == 'видна' and sh['fc-dealers'] == 'спрятана' and sh['fc-deals'] == 'спрятана' and js("/во всём мире/.test(document.getElementById('fc-shares').textContent)"), '«Обзор»: карта стран и доли марок по миру подряд; сети и сделок нет — %s' % sh)
     # ссылка в спрятанный подраздел открывает его
     js(RESET); js("ACT.tab({t:'log',sec:'sec-saga'})"); pg.wait_for_timeout(300)

@@ -176,5 +176,56 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   const A=adviceList(s).map(x=>x.text).join(' | ');CK(!/Постройте цех/.test(A)&&!/Машины не окупаются/.test(A)&&/Завод работает на армию/.test(A),'помощник в войну: не «постройте цех» и не «машины не окупаются», а что сдано армии');
   CK(classTrapDue(s)===null,'сравнение классов в войну не предлагается');
   s.y=1950;s.w2sh=0;s.last={label:'Янв 1950',made:10,sold:10};CK(milCardHTML(s)===''&&!w2Quiet(s),'в мирное время карточки нет');}
+// ===== шаг 5 (ТЗ, раздел 3): «Империя» — одна таблица, сравнение с пиком марки за эпоху, победа, достижения, доска вызовов =====
+{seed(51);BOTS_OFF=false;newGame('ford','us','Форд Мотор','normal','Модель V');G.pending=[];const s=G,tx=h=>h.replace(/<[^>]+>/g,' ').replace(/ +/g,' ');
+  // 3.2: марки истории — по лучшему итогу за всю эпоху
+  const C=HIST_ERA_DATA.co;CK(C&&C.Ford&&C.Ford.length>=11&&C.Volkswagen&&C.Toyota,'итог эпохи по маркам посчитан: Ford, Volkswagen, Toyota');
+  const fd=HIST_CO.find(h=>h.n==='Ford'),gm=HIST_CO.find(h=>h.n==='General Motors'),e=eraCo('Ford'),g=eraCo('General Motors');
+  CK(e.hp>fd.cum*fd.hp&&e.l===1960&&e.f===1903,'Ford: итог 1903–1960 больше итога к 1929 году ('+Math.round(e.hp/1e6)+' млн л. с.)');
+  CK(g&&g.hp>C.Chevrolet[0]&&g.hp>e.hp,'General Motors — сумма своих марок, за эпоху больше Ford');
+  const L29=legacyParts({peak:fd.peak,cum:fd.cum,shareYrs:fd.share*15,abroad:1,firsts:fd.firsts,techs:8,wins:fd.wins,minor:fd.wins,titles:0,val:fd.val,rep:fd.rep,age:26,legend:40}),LE=histLegacy(fd);
+  CK(LE.total>L29.total&&LE.scale>L29.scale&&LE.capital>=L29.capital,'очки Ford по пику эпохи выше, чем по 1929 году: '+Math.round(L29.total)+' → '+Math.round(LE.total));
+  HIST_CO.forEach(h=>{const a=histLegacy(h),k=(h.hp||LEG_HP)/LEG_HP,b=legacyParts({peak:h.peak*k,cum:h.cum*k,shareYrs:h.share*Math.min(15,1929-h.f),abroad:h.c==='us'?1:0,firsts:h.firsts,techs:8,wins:h.wins,minor:h.wins,titles:h.titles,val:h.val,rep:h.rep,age:1929-h.f,legend:h.legend?40:0});if(a.total<b.total-0.01)CK(false,h.n+': итог эпохи ниже сводки 1929 года');});
+  const t=legacyTable(s);CK(t.rows.length>=28&&t.rows.some(r=>r.n==='Volkswagen')&&t.rows.some(r=>r.n==='Toyota')&&!t.rows.some(r=>r.n==='Chevrolet'||r.n==='Mercury'),'в ряду марок — Volkswagen и Toyota; марки GM и Ford отдельно не стоят ('+t.rows.length+' строк)');
+  CK(t.rows.every(r=>r.L&&isFinite(r.L.total)&&r.p29>=0),'у каждой строки очки и лучший год');
+  // 3.1: одна таблица; откуда очки у новой марки
+  const me=t.me;CK(me.inp&&me.inp.rep!=null,'у игрока сохранены слагаемые очков');const W=legacyWhy(s,me);
+  CK(DOM_K.every(k=>W[k]&&W[k].length>20),'пояснение очков — по всем шести категориям');
+  CK(/репутация [0-9]+ × зрелость марки 10 %/.test(W.brand),'бренд новой марки: репутация × зрелость 10 % — вот откуда первые очки: '+W.brand.slice(0,70));
+  const sum6=DOM_K.reduce((a,k)=>a+me[k],0);CK(Math.abs(sum6+(me.prev||0)-me.total)<0.01,'шесть слагаемых дают итог: '+Math.round(me.total));
+  run(14);s.pending=[];s.ui=s.ui||{};s.ui.now=null;let H=nowCard(s),T0=tx(H);
+  CK(/id="sec-dom"/.test(H)&&/Где вы сейчас/.test(H)&&/двух категориях из шести/.test(T0),'карточка «Где вы сейчас» с правилом победы');
+  CK((H.match(/class="now-r/g)||[]).length===6&&/Доля мира/.test(T0)&&/К рекорду/.test(T0)&&/Очки/.test(T0),'шесть строк и три столбца: доля мира, рекорд, очки');
+  CK(/нужно 50 %/.test(T0)&&/нужно 100 %/.test(T0)&&/место среди марок истории/.test(T0),'в шапке — что нужно; под таблицей — место в истории');
+  CK(!/В 1930 году/.test(T0)&&!/к 1929 году/.test(T0),'устаревшего «в 1930 году сравнят» нет');
+  CK(!/now-d/.test(H),'пояснения свёрнуты');s.ui.now='scale';H=nowCard(s);T0=tx(H);
+  CK(/now-d/.test(H)&&/Доля мира/.test(T0)&&/л\\. с\\./.test(T0)&&/Рекорд эпохи/.test(T0)&&/Очки наследия — [0-9]+/.test(T0)&&/Что считается/.test(T0),'строка раскрыта: доля, рекорд, что считается и откуда очки — с единицами');
+  nowToggle(s,'scale');CK(s.ui.now===null,'второе нажатие сворачивает');nowToggle(s,'brand');CK(s.ui.now==='brand','нажатие раскрывает другую');
+  const P=placeCard(s);CK(/id="sec-legacy"/.test(P)&&/folded/.test(P)&&/очк/.test(tx(P)),'«Место в истории» — ниже и свёрнуто, с итогом в строке');
+  setOpen('legplace',true);const P2=tx(placeCard(s));CK(/лучший итог за всю эпоху, 1895–1960/.test(P2)&&/очк\\./.test(P2),'раскрыто: сравнение с лучшим итогом марки за 1895–1960, очки с единицей');setOpen('legplace',false);
+  const V=vLog();CK(V.indexOf('id="sec-dom"')<V.indexOf('id="sec-board"')&&V.indexOf('id="sec-board"')<V.indexOf('id="sec-titles"')&&V.indexOf('id="sec-titles"')<V.indexOf('id="sec-legacy"'),'порядок: таблица → доска вызовов → титулы → место в истории');
+  CK(!/emp-head/.test(V)&&!/Наследие — смысл игры/.test(V),'старой шапки «Наследие — смысл игры» нет');
+  // 3.3: титулы — единицы и порог
+  const TC=tx(titlesCard(s));CK(/Титулы [0-9]+ года/.test(TC)&&/Порог/.test(TC)&&/нужно \\+20 %/.test(TC),'титулы: у «Короля технологий» — порог +20 %, а не имя марки');
+  CK(titleVal({k:'race'},2)==='2 победы'&&/^1.500 маш[.]$/.test(titleVal({k:'middle'},1500))&&titleVal({k:'tech'},20,1)==='нужно +20 %','числа титулов — с единицами');
+  // 3.5: экран победы
+  s.dom={ks:['innov','capital'],y:s.y,m:s.m};const D=domScreenHTML(s),DT=tx(D);
+  CK((D.match(/class="ds-won"/g)||[]).length===2&&/Победа: инновации и капитал/.test(DT)&&/<svg/.test(D),'экран победы: две категории крупно, с кубком');
+  CK((D.match(/class="ds-r"/g)||[]).length===4&&/Остальные категории/.test(DT)&&/мира · нужно 50 %/.test(DT),'остальные четыре — ниже, с единицами и порогом');
+  CK(!/966(?! очк)/.test(DT),'рекорд по спорту — с единицей «очков»');delete s.dom;
+  s.domLost={n:'Buick',ks:['scale','market'],y:s.y,m:s.m};CK(/Buick господствует/.test(tx(domScreenHTML(s)))&&(domScreenHTML(s).match(/class="ds-r"/g)||[]).length===6,'экран чужого господства — шесть строк');delete s.domLost;
+  // 3.4: достижения — медаль и газета
+  ACH_POP=[];s.achNew=[];const a0=ACH.find(a=>!s.ach[a.id]);const t0=a0.test;a0.test=()=>true;const tr0=(s.trophies||[]).length;checkAch();a0.test=t0;
+  CK(s.ach[a0.id]&&ACH_POP.some(a=>a.id===a0.id)&&s.achNew.some(a=>a.id===a0.id),'достижение ушло в уведомление и в очередь газеты');
+  CK((s.trophies||[]).length>tr0,'медаль — в витрине трофеев');CK(/<svg/.test(achMedal(a0,s)),'у достижения — рисунок медали');
+  const o={title:'Проба',text:'Текст',kicker:'К'};const np=s.papers.length;showPaper(o,true);CK(o.achs&&o.achs.some(a=>a.id===a0.id)&&s.achNew.length===0,'ближайшая газета забирает достижения');
+  CK(/p-ach/.test(paperHTML(o,s))&&paperHTML(o,s).indexOf(a0.name)>0&&s.papers[s.papers.length-1].achs,'в газете — заметка о достижении; хранится в архиве');
+  CK(!/p-ach/.test(paperHTML({title:'Б',text:'т'},s)),'без достижений заметки нет');try{closePaper();}catch(_){}
+  // 3.6: доска вызовов — совет помощника
+  const co0=chalOffers;chalOffers=()=>[{id:'c1',title:'Пари: гонка',stake:500,C:{x:null}}];s.chal=null;s.ui.bt0=null;
+  const b1=boardTip(s);CK(b1&&b1.id==='c1','есть кого вызвать — совет есть');const A=adviceList(s);CK(A.some(x=>/вызвать на пари/.test(x.text)&&x.btn==='К доске вызовов'),'помощник: «Соперника можно вызвать на пари» с кнопкой');
+  const tip=A.find(x=>/вызвать на пари/.test(x.text));CK(tip.run()==='sec-board'&&tab==='log','кнопка ведёт к доске вызовов');tab='plant';
+  s.ui.bt0=mi(s)-3;CK(boardTip(s)===null,'через три месяца совет молчит');s.ui.bt0=mi(s)-12;CK(boardTip(s)!==null,'через год напоминает снова');
+  s.chal={acc:1};CK(boardTip(s)===null,'пари уже принято — совета нет');s.chal=null;chalOffers=()=>[];CK(boardTip(s)===null,'некого вызывать — совета нет');chalOffers=co0;}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);

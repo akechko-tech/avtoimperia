@@ -70,28 +70,45 @@ function playerLegacy(s){
   // 0.37: аэропланы — каждый за пять машин (масштаб), доля на рынке аэропланов — к доле рынка (у авиатора — вся, у автомобильной фирмы — половина)
   const AL=airLegacyBits(s);
   const W=s.world&&s.world.v?s.world.my:null,hpOk=W&&W.hp>0&&(mi(s)-(s.world.since||0))>=12;
-  const L=legacyParts({peak:Math.max(s.peak.year||0,s.yearSold||0)+0.25*Math.max(s.peak.myear||0,s.myearSold||0)+AL.peak,cum:(typeof totalSold==='function'?totalSold(s):0)+0.25*motoSold(s)+AL.cum,hpPeak:hpOk?Math.max(W.hpPeak,W.hpY):null,hpCum:hpOk?W.hp:null,shareYrs:shareYrs+AL.shY,abroad,firsts:firstsLive(s),techs,kingTech:kings.filter(t=>t.id==='king-tech').length,
+  const inp={peak:Math.max(s.peak.year||0,s.yearSold||0)+0.25*Math.max(s.peak.myear||0,s.myearSold||0)+AL.peak,cum:(typeof totalSold==='function'?totalSold(s):0)+0.25*motoSold(s)+AL.cum,hpPeak:hpOk?Math.max(W.hpPeak,W.hpY):null,hpCum:hpOk?W.hp:null,shareYrs:shareYrs+AL.shY,abroad,firsts:firstsLive(s),techs,kingTech:kings.filter(t=>t.id==='king-tech').length,
     kingClass:kings.filter(t=>t.id!=='king-tech'&&t.id!=='king-race').length,sportPts:sportPts(s),val:companyValue(s),rep:s.rep,age,
-    legend:(bestModel>=1e6?60:bestModel>=1e5?30:0)+(longModel?20:0)});
+    legend:(bestModel>=1e6?60:bestModel>=1e5?30:0)+(longModel?20:0)};
+  const L=legacyParts(inp);L.inp=inp;
   // 0.21: очки наследия, выигранные в пари, — к имени марки (0.32: в пределах шкалы бренда — 160)
   if(s.legBonus){const b=Math.min(LEG_MAX.brand,L.brand+s.legBonus)-L.brand;if(b>0){L.brand+=b;L.total+=b;}}
   // 0.31: прежние компании основателя (проданные) — половина их очков
   if(s.pastCos&&s.pastCos.length&&typeof rbLegacy==='function'){L.prev=rbLegacy(s);L.total+=L.prev;}
   return L;
 }
-function histLegacy(h){const age=1929-h.f;return legacyParts({peak:h.peak*(h.hp||LEG_HP)/LEG_HP,cum:h.cum*(h.hp||LEG_HP)/LEG_HP,shareYrs:h.share*Math.min(15,age),abroad:h.c==='us'?1:0,firsts:h.firsts,techs:8,wins:h.wins,minor:h.wins,titles:h.titles,val:h.val,rep:h.rep,age,legend:h.legend?40:0});}
+// 0.61 (ТЗ 3.2): марки истории — по лучшему итогу за всю эпоху (сейчас 1895–1960), а не по 1929 году. Итог эпохи — из расчёта истории
+// (16a-era.js, HIST_ERA_DATA.co); сводка 1929 года остаётся нижней границей: берём большее из двух. General Motors — сумма своих марок.
+const ERA_GROUP={'General Motors':['Chevrolet','Buick','Oldsmobile','Pontiac','Cadillac','Oakland','LaSalle','GMC'],'Ford':['Ford','Mercury','Lincoln']};
+function eraCo(n){const C=typeof HIST_ERA_DATA!=='undefined'&&HIST_ERA_DATA&&HIST_ERA_DATA.co;if(!C)return null;
+  const L=(ERA_GROUP[n]||[coKey(n)]).map(k=>C[k]).filter(Boolean);if(!L.length)return null;const S=i=>L.reduce((a,v)=>a+(v[i]||0),0);
+  return {hp:S(0),pk:S(1),shY:S(2),ab:Math.max(...L.map(v=>v[3]||0)),sp:S(4),val:S(5),firsts:S(6),f:Math.min(...L.map(v=>v[7])),l:Math.max(...L.map(v=>v[8])),c:L[0][9],u:S(10)};}
+function histLegacy(h){const e=eraCo(h.n),age=(e?Math.max(1929,e.l):1929)-h.f,k=(h.hp||LEG_HP)/LEG_HP;
+  return legacyParts({peak:Math.max(h.peak*k,e?e.pk/LEG_HP:0),cum:Math.max(h.cum*k,e?e.hp/LEG_HP:0),shareYrs:Math.max(h.share*Math.min(15,1929-h.f),e?e.shY:0),abroad:Math.max(h.c==='us'?1:0,e?e.ab:0),firsts:Math.max(h.firsts,e?e.firsts:0),techs:8,
+    sportPts:Math.max(h.wins*RACE_W.major+h.wins*RACE_W.normal+h.titles*25,e?e.sp:0),val:Math.max(h.val,e?e.val:0),rep:h.rep,age,legend:h.legend?40:0});}
+// марки, которых нет в сводке 1929 года (Volkswagen, Toyota, Nissan…): десять сильнейших по итогу эпохи — в тот же ряд
+let ERA_EXTRA=null;function eraExtra(){if(ERA_EXTRA)return ERA_EXTRA;ERA_EXTRA=[];const C=typeof HIST_ERA_DATA!=='undefined'&&HIST_ERA_DATA&&HIST_ERA_DATA.co;if(!C)return ERA_EXTRA;
+  const skip={},cars={};HIST_CO.forEach(h=>{skip[coKey(h.n)]=1;});for(const g in ERA_GROUP)ERA_GROUP[g].forEach(n=>{skip[n]=1;});
+  for(const c in COMPS)COMPS[c].forEach(cp=>{if(!cp.imp)cars[coKey(cp.n)]=1;});
+  for(const n in C){if(skip[n]||!cars[n])continue;const v=C[n],age=v[8]-v[7];if(age<5)continue;
+    ERA_EXTRA.push({n,c:v[9],p29:v[10],val:v[5],era:1,note:'итог '+v[7]+'–'+v[8]+' — по истории марки в игре',L:legacyParts({peak:v[1]/LEG_HP,cum:v[0]/LEG_HP,shareYrs:v[2],abroad:v[3],firsts:v[6],techs:8,sportPts:v[4],val:v[5],rep:60,age,legend:0})});}
+  ERA_EXTRA.sort((a,b)=>b.L.total-a.L.total);return ERA_EXTRA=ERA_EXTRA.slice(0,10);}
+function histBestYear(h){const e=eraCo(h.n);return Math.max(h.peak||0,h.p29||0,e?e.u:0);}
 const LEG_NAMES={scale:'Масштаб',market:'Рынок',innov:'Инновации',sport:'Спорт',capital:'Капитал',brand:'Бренд'};
 // марка из истории, которую в этой партии основали вы (играя за Генри Форда, соревнуетесь и с «историческим Ford» — тем, что был на самом деле)
 const LEG_TWIN={ford:'Ford',benz:'Mercedes-Benz',renault:'Renault',peugeot:'Peugeot',bugatti:'Bugatti',agnelli:'FIAT',morris:'Morris',durant:'General Motors',rolls:'Rolls-Royce'};
 function legacyTable(s){
-  const me=playerLegacy(s),tw=s.brandRef?s.brandRef.n:LEG_TWIN[s.pioneer];const rows=(typeof airOnly==='function'&&airOnly(s)?AIR_HIST_CO:HIST_CO).map(h=>({n:h.n===tw?'исторический '+h.n:h.n,c:h.c,p29:h.p29,val:h.val,note:h.note,L:histLegacy(h)}));
+  const me=playerLegacy(s),tw=s.brandRef?s.brandRef.n:LEG_TWIN[s.pioneer];const air=typeof airOnly==='function'&&airOnly(s);const rows=(air?AIR_HIST_CO:HIST_CO).map(h=>({n:h.n===tw?'исторический '+h.n:h.n,c:h.c,p29:histBestYear(h),val:h.val,note:h.note,L:histLegacy(h)}));if(!air)eraExtra().forEach(r=>rows.push(r));
   rows.push({n:s.company,c:s.country,you:1,p29:s.peak.year||0,val:companyValue(s),L:me});
   rows.sort((a,b)=>b.L.total-a.L.total);return {rows,me,place:rows.findIndex(r=>r.you)+1};
 }
 function legacyTitle(t){if(G&&typeof airOnly==='function'&&airOnly(G))return airLegacyTitle(t);
   const me=t.me,cats=['scale','market','innov','sport','capital','brand'],norm=LEG_MAX;
   const top=cats.slice().sort((a,b)=>me[b]/norm[b]-me[a]/norm[a])[0];
-  if(t.place===1)return ['Величайшая автоимперия эпохи','Ни одна реальная компания 1929 года не оставила такого следа.'];
+  if(t.place===1)return ['Величайшая автоимперия эпохи','Ни одна настоящая компания эпохи не оставила такого следа.'];
   if(top==='scale'&&me.scale>=360)return ['Новый Форд','Ваши машины ездят по всему миру — автомобиль стал вещью для всех.'];
   if(top==='sport'&&me.sport>=120)return ['Бугатти своего времени','Имя компании знают по победам на трассах.'];
   if(top==='brand'&&me.brand>=110)return ['Роллс-Ройс эпохи','Ваша марка — синоним надёжности и роскоши.'];
@@ -99,7 +116,7 @@ function legacyTitle(t){if(G&&typeof airOnly==='function'&&airOnly(G))return air
   if(top==='capital'&&me.capital>=160)return ['Финансовая империя','Как General Motors: сила компании — в деньгах и управлении.'];
   if(t.place<=5)return ['Великая компания','Одна из пяти самых заметных автомобильных компаний эпохи.'];
   if(t.place<=12)return ['Заметная марка','Историки автомобиля знают вашу компанию.'];
-  return ['Одна из сотен марок','Из сотен марок 1900-х до 1929 года дожили единицы. Ваша — среди них.'];
+  return ['Одна из сотен марок','Из сотен марок начала века до конца эпохи дожили единицы. Ваша — среди них.'];
 }
 function finalResults(s,show){
   const t=legacyTable(s),[title,sub]=legacyTitle(t);
