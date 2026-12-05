@@ -716,7 +716,6 @@ button.link{background:none;border:0;padding:0;margin:0;color:var(--accent,#f0c7
 #menuScreen.live::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:1;transition:none;
   background:radial-gradient(70% 38% at 50% 104%,rgba(214,128,72,.34) 0%,rgba(214,128,72,.1) 45%,rgba(214,128,72,0) 75%),radial-gradient(120% 75% at 50% 0%,#1c385a 0%,#0c1b2d 52%,#05090f 100%)}
 #menuScreen.live.ready::before{opacity:0;transition:opacity 1.6s ease .1s}
-#menuScreen.live .menu-hero{display:none}
 /* 0.36: пока готовится живая заставка — отсчёт киноплёнки; гонка проявилась — отсчёт гаснет */
 .menu-gap{display:flex;align-items:center;justify-content:center}
 .menu-leader{display:none;position:relative;width:min(46vw,190px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(232,214,170,.55);box-shadow:0 0 0 7px rgba(232,214,170,.12),inset 0 0 40px rgba(0,0,0,.6);overflow:hidden;opacity:.85;

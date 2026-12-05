@@ -4,20 +4,25 @@
 const DEMO={on:false,key:null,cut:0,cutT:0,t:0,raf:0};
 const DEMO_RACES=['gpacf-1906','targa-1906','x87575-1908','pbp-1895','lemans-1923','gpacf-1914','targa-1924','kaiser-1907','pv1902-1902','monaco-1929','x22765-1924','gb1903-1903'];
 function demoWanted(){return !R&&typeof r3dWanted==='function'&&r3dWanted()&&!(AU.on&&AU.on.demo===false)&&!MS.hidden;}
+// 0.61: почему гонка за меню не идёт — строка под заголовком, только в пробной сборке (на планшете автора гонки не было, а причину было не узнать)
+function demoWhy(){if(R||MS.hidden)return '';if(AU.on&&AU.on.demo===false)return 'выключена в настройках';
+  if(typeof gfxMode==='function'&&gfxMode()==='2d')return 'в настройках выбрана графика 2D';
+  if(typeof g3Can!=='function'||!g3Can())return 'устройство не дало трёхмерную графику (WebGL 2)';return DEMO.err||'';}
+function demoNote(){const cap=document.getElementById('menuCap');if(!cap)return;const w=/проба/.test(GAME_VER)?demoWhy():'';cap.textContent=w?'Гонка за меню не идёт: '+w:'';}
 // 0.36: гонка заставки — из мира сохранённой игры: та же страна и те же годы (погружение в свою эпоху); первый раз — знаменитая
 function demoPick(){const L=DEMO_RACES.map(k=>RACES.find(r=>r.key===k)).filter(Boolean);DEMO.n=DEMO.n===undefined?Math.floor(Math.random()*997):DEMO.n+1;
   const sv=slotInfo('auto');if(sv&&sv.country&&sv.y&&DEMO.n%3!==2){const T=RACES.filter(r=>(r.c===sv.country||r.host===sv.country)&&Math.abs(r.y-sv.y)<=3&&r.t!=='sprint'&&!r.match);
     if(T.length)return T[DEMO.n%T.length];}
   return L.length?L[DEMO.n%L.length]:null;}
-function demoStart(){if(DEMO.on)return;if(!demoWanted()){if(!R&&MS.classList.contains('live')&&!MS.classList.contains('ready')){MS.classList.remove('live');const cap=document.getElementById('menuCap');if(cap)cap.textContent='';}return;}
-  const rc=demoPick();if(!rc){demoStop(true);return;}
+function demoStart(){if(DEMO.on)return;if(!demoWanted()){if(!R&&MS.classList.contains('live')&&!MS.classList.contains('ready')){MS.classList.remove('live');demoNote();}return;}
+  const rc=demoPick();if(!rc){DEMO.err='нет гонки для показа';demoStop(true);return;}
   const s={pioneer:'custom',country:COUNTRIES[rc.c]?rc.c:'fr',company:'',drivers:[],models:[],y:rc.y,m:rc.m,cres:{},raceDone:{},titles:[],rep:50,rdept:0};
   let cars,trk;
   try{const ai=raceField(rc,s,0,[]);if(!ai.length){demoRetry();return;}const vref=Math.max(...ai.map(e=>carStats(e.md,e.prep,rc.y).vmax));trk=buildTrack(rc,vref,{maxLen:2400});
     cars=ai.map((e,i)=>{const c=mkRaceCar(Object.assign(e,{num:i+2}),rc.y,trk);c.mech=c.st.mech;c.style=carStyle(c.md,c.prep,rc.y);
       c.wheel=wheelKind(c.md,rc.y);const bid=parts(c.md).b.id;c.spriteKey=c.style+c.color+c.num+c.wheel+(c.mech?1:0)+bid+'|'+c.name;
       c.spec3={key:c.spriteKey,style:c.style,color:c.color,y:rc.y,wheel:c.wheel,mech:c.mech,num:c.num,b:bid,mq:c.name,strip:0,hp:3};wearSetup(c,trk,rc);return c;});}
-  catch(e){console.warn('demo',e);demoRetry();return;}
+  catch(e){console.warn('demo',e);DEMO.err='ошибка сборки гонки: '+(e&&e.message||e);demoRetry();return;}
   cars.forEach(c=>c.q=c.vtop*(0.9+0.2*(c.sk||0.8))*(0.94+Math.random()*0.12));cars.sort((a,b)=>b.q-a.q);
   cars.forEach((c,i)=>{const row=Math.floor(i/2),col=i%2?1:-1,back=(row+1)*9;let idx=trk.startIdx-Math.round(back/trk.step);if(trk.closed)idx=(idx+trk.n)%trk.n;else idx=Math.max(0,idx);
     const p=trk.pts[idx],nn=trk.N[idx],t=trk.T[idx];c.idx=idx;c.x=p[0]+nn[0]*col*trk.W*0.22;c.z=p[2]+nn[1]*col*trk.W*0.22;c.y=p[1];c.yaw=Math.atan2(t[0],t[1]);if(trk.closed)c.lap=idx>trk.n/2?-1:0;c.lane=[-1.2,1.2,0,-2,2][i%5]*trk.W/9;trackLocal(trk,c);});
@@ -26,7 +31,7 @@ function demoStart(){if(DEMO.on)return;if(!demoWanted()){if(!R&&MS.classList.con
   R={rc,trk,cars,all:cars,me:null,team:[],follow:cars[0],mode:'demo',t:-1.5,time:0,done:false,lastT:performance.now(),msgT:0,msg:'',shake:0,parts:[],speed:1,setup:{},wx,hz0:0,relRef:0.2,demo:1};
   DEMO.on=true;DEMO.key=rc.key;DEMO.t=0;DEMO.cut=-1;DEMO.cutT=0;
   const scr=document.getElementById('raceScreen');scr.classList.add('demo');
-  if(!g3Init(document.getElementById('rgl'))){demoStop(true);return;}
+  if(!g3Init(document.getElementById('rgl'))){DEMO.err='трёхмерная графика не запустилась';demoStop(true);return;}
   demoStage(TX.st===2&&G3.cache.tx?'build':'tex');
   R.loading=true;texPrepare(R.wx.mood,ok=>{if(!R||!R.demo)return;if(!ok){demoRetry(1);return;}demoStage('build');
     // мир строится в следующем кадре — надпись «строим трассу» успевает показаться
@@ -52,7 +57,7 @@ function demoLoop(now){if(!R||!R.demo||R.done){DEMO.raf=0;return;}
     // гонка только для картинки: физика и соперники как обычно, без поломок и итогов
     try{raceTick(dt);}catch(e){console.warn(e);}
     if(!R||R.done||!R.demo){DEMO.raf=0;return;}
-    try{r3dRender(dt);}catch(e){console.warn('demo render',e);demoStop(true);return;}
+    try{r3dRender(dt);}catch(e){console.warn('demo render',e);DEMO.err='ошибка показа: '+(e&&e.message||e);demoStop(true);return;}
     DEMO.t+=dt;if(DEMO.t>75||R.cars.every(c=>c.fin!==null||c.dnf)){demoStop();setTimeout(demoStart,50);return;}}
   DEMO.raf=requestAnimationFrame(demoLoop);}
 // Камера заставки: смена планов каждые 6–8 секунд — сзади за лидером, у обочины, сверху, сбоку рядом
@@ -72,4 +77,4 @@ function demoCam(dt,W,H){const D=DEMO;D.cutT-=dt;
 function demoStop(fail){if(DEMO.raf)cancelAnimationFrame(DEMO.raf);DEMO.raf=0;const was=DEMO.on;DEMO.on=false;
   if(R&&R.demo){R.done=true;try{if(R.gl)r3dDispose();}catch(_){}R=null;}
   const scr=document.getElementById('raceScreen');if(scr&&was){scr.hidden=true;scr.classList.remove('demo');}
-  MS.classList.remove('ready');if(fail){MS.classList.remove('live');const cap=document.getElementById('menuCap');if(cap)cap.textContent='';}}
+  MS.classList.remove('ready');if(fail){MS.classList.remove('live');demoNote();}}
