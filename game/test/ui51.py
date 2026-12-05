@@ -33,7 +33,7 @@ with sync_playwright() as p:
     ok(d['win'] and d['w'] < d['all'] and d['sn'] >= 10, 'окно включилось: мир за десять лет меньше мира с начала (%d снимков)' % d['sn'])
     ok('Доля мира за последние десять лет' in t and 'У вас с первого дня' in t, 'в строках — числа за десять лет и итог с первого дня против рекорда')
     ok('у вас с первого дня $0' not in t.split('Капитал')[1].split('Бренд')[0], 'капитал — стоимость сегодня, без «с первого дня»')
-    ok('из 2' in t and 'двух категориях из шести' in t and 'у всех одна мерка' in t, 'остальной текст карточки на месте')
+    ok('из 2' in t and 'двух категориях из шести' in t and 'Что считается' in t, 'остальной текст карточки на месте')
     card2 = js("nowCard(G)")
     # сохранение и загрузка: снимки на месте
     r = js("(()=>{const J=JSON.stringify(G);const H=JSON.parse(J);return {n:Object.keys(H.world.sn||{}).length,kb:Math.round(JSON.stringify(H.world.sn).length/1024),all:Math.round(J.length/1024)};})()")

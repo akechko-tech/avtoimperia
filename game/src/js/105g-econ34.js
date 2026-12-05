@@ -113,11 +113,11 @@ function contestModelLine(md,s){return firmClassHTML(s,s.country,segOf(md));}
 
 /* ---------- завод: места ---------- */
 // сколько мест на линии занимает одна машина модели (простая машина — 1 место)
-function placesOf(md,s){const cx=complexity(md);return isMoto(md)&&motoLv(s)>=2?cx*MSHOP2.cx:cx;}
+function placesOf(md,s){const cx=complexity(md);return isMoto(md)?cx*motoCxK(s):cx;}
 // мощность в нынешней смеси моделей: сколько ваших машин или мотоциклов поместится (по выпуску прошлого месяца)
 function capMix(s){const cap=capEff(s),act=s.models.filter(m=>m.status==='prod');let cw=0,cn=0,mw=0,mn=0;
   act.forEach(m=>{const w=Math.max(1,m.lastMade||m.fc||1),u=placesOf(m,s);if(isMoto(m)){mw+=w*u;mn+=w;}else{cw+=w*u;cn+=w;}});
-  return {cap,cars:cn?cap/(cw/cn):0,motos:mn?cap/(mw/mn):(motoVis(s)?cap/Math.max(0.01,motoCx(s)*(motoLv(s)>=2?MSHOP2.cx:1)):0)};}
+  return {cap,cars:cn?cap/(cw/cn):0,motos:mn?cap/(mw/mn):(motoVis(s)?cap/Math.max(0.01,motoCx(s)*motoCxK(s)):0)};}
 
 // строка карточки модели: модель приносит меньше, чем обходится конторе
 function officeLine(md,s){if(md.status!=='prod')return '';

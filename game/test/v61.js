@@ -227,5 +227,39 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   const tip=A.find(x=>/вызвать на пари/.test(x.text));CK(tip.run()==='sec-board'&&tab==='log','кнопка ведёт к доске вызовов');tab='plant';
   s.ui.bt0=mi(s)-3;CK(boardTip(s)===null,'через три месяца совет молчит');s.ui.bt0=mi(s)-12;CK(boardTip(s)!==null,'через год напоминает снова');
   s.chal={acc:1};CK(boardTip(s)===null,'пари уже принято — совета нет');s.chal=null;chalOffers=()=>[];CK(boardTip(s)===null,'некого вызывать — совета нет');chalOffers=co0;}
+// ===== шаг 6 (ТЗ, раздел 6): оснащение служб после 1930 года =====
+{seed(61);BOTS_OFF=true;newGame('ford','us','Форд Мотор','normal','Модель V');run(2);G.pending=[];const s=G;
+  // завод: 22 ступени вместо 17, у новых — год и источник
+  const lv=Object.values(TECH).reduce((a,t)=>a+t.lv.length,0);CK(lv===22&&TECH_ORDER.length===Object.keys(TECH).length&&TECH_ORDER.every(k=>TECH[k]),'у завода 22 ступени технологий (было 17), все — в списке');
+  CK(TECH.carb.lv[0].y===1927&&TECH.bigpress.lv[0].y===1935&&TECH.auto.lv[0].y===1951&&TECH.auto.lv[1].y===1955&&TECH.qc.lv[3].y===1950,'годы: твёрдый сплав 1927, большие прессы 1935, автоматические линии 1951, программные станки 1955, статистический контроль 1950');
+  CK(['carb','bigpress','auto'].every(k=>TECH[k].desc.length>60&&TECH[k].lv.every(l=>l.hist&&l.F>0)),'у каждой — описание, цена и «кто первый в истории»');
+  s.y=1957;s.m=0;s.tech={tools:4,elec:2,parts:1,line:2,school:1,qc:3,foundry:1,press:1,paint:1,credit:1};const h0=techMul(s,'hrs'),d0=defectRate(s);
+  CK(techNext(s,'carb')&&techCost(s,'carb')>0&&techNext(s,'auto').y===1951&&techNext(s,'qc').def===0.008,'в 1957 году новые ступени предлагаются');
+  s.tech.carb=1;s.tech.bigpress=1;s.tech.auto=2;s.tech.qc=4;const h1=techMul(s,'hrs');
+  CK(h1<h0*0.72&&h1>h0*0.6&&defectRate(s)<d0&&techMul(s,'cap')>1,'все новые ступени: часов на машину на '+Math.round((1-h1/h0)*100)+' % меньше, брак '+d0+' → '+defectRate(s));
+  CK(techLv(s,'line')===2,'конвейер остаётся второй ступенью линии (проверки «line===2» целы)');
+  CK(Math.abs(retoolTechK(s)-1.2*1.2)<1e-9,'переналадка под новую модель: большие прессы ×1,2, программные станки ×1,2');s.tech.auto=1;CK(Math.abs(retoolTechK(s)-1.2*1.5)<1e-9,'только автоматические линии — ×1,5: гибкости нет');s.tech.auto=0;s.tech.bigpress=0;CK(retoolTechK(s)===1,'без новых ступеней — как было');s.tech.auto=2;s.tech.bigpress=1;
+  const L=innovLedger();CK(L.some(x=>x.key==='tech:auto:1'&&x.cos.includes('Ford'))&&L.some(x=>x.key==='tech:bigpress:1'&&x.cos.includes('General Motors')),'первенства истории: автоматические линии — Ford, цельная крыша — General Motors');
+  // КБ: 15-я ступень и оснащение
+  CK(RD_MAX===15&&RD_LV[15]==='Технический центр'&&RD_Y[15]===1956&&RD_LV.length===16,'КБ: 15-я ступень — «Технический центр», 1956 год');
+  CK(Math.abs(rdBizShare(14)-0.015)<1e-9&&Math.abs(rdBizShare(15)-0.025)<1e-9&&Math.abs(rdBizShare(7)-0.015*Math.pow(6/13,1.5))<1e-9,'содержание: прежние ступени — как были (до 1,5 % выручки), 15-я — 2,5 %');
+  s.world.my.r12=2e9;s.rd.lvl=14;const u14=rdUpkeepAt(s,14),u15=rdUpkeepAt(s,15);CK(u15>u14*1.6&&Math.abs(u15-2e9*0.025/12)<1,'при выручке $2 млрд в год: 14-я ступень '+u14+' в месяц, 15-я — '+u15);
+  s.y=1950;CK(rdAhead(s,15)===6&&rdUpCost(s)>u15*6,'раньше 1956 года 15-я ступень дороже (опережение истории)');s.y=1957;
+  const cr=KIT_BY.crash,ex=KIT_BY.express;CK(cr&&cr.g==='kb'&&cr.y===1934&&ex&&ex.g==='team'&&ex.y===1955,'оснащение: испытания ударом о барьер (КБ, 1934), скоростной транспортёр (команда, 1955)');
+  CK(kitUp(s,cr)===Math.round(2e9*0.001/12)&&kitUp(s,ex)===Math.round(2e9*0.0005/12)&&kitUp(s,KIT_BY.dyno)===Math.round(KIT_BY.dyno.up*cpi(s)),'содержание нового оснащения — от оборота; прежнее — как было');
+  s.kit={};const sg0=kitCarSig(s);s.kit.crash=1;CK(kitCarSig(s)!==sg0&&kitK(s,'rel')>1&&kitRdK(s,{ck:'c'})>1.1,'испытания ударом: машины чуть надёжнее, проекты рам быстрее');
+  // авиация: опытные работы 1930–1952
+  CK(AIR_TECH.length===19&&AIR_TECH.filter(T=>T.y>=1930).length===11,'у авиацеха 19 опытных работ (было 8), одиннадцать — 1930–1952 годов');
+  const AP={};[AIR_ENG,AIR_FRAME,AIR_GEAR,AIR_PROP].forEach(A=>A.forEach(x=>AP[x.id]=x));
+  CK(AIR_TECH.filter(T=>T.y>=1930).every(T=>T.unl.every(id=>AP[id]&&Math.abs(Math.floor(AP[id].y)-Math.floor(T.y))<=0)),'каждая работа открывает деталь каталога того же года');
+  CK(AIR_TECH.every(T=>T.who&&T.note&&T.c>0&&T.mo>0),'у каждой — автор, пояснение, цена и срок');
+  // мотоциклы: четыре ступени
+  CK(MSHOP_MAX===4&&MSHOP3.y===1946&&MSHOP4.y===1960,'мотоциклы: четыре ступени, новые — 1946 и 1960 годов');
+  s.lines={car:1,moto:2};s.rd.lvl=1;s.y=1946-techEarly(s)-1;CK(mshopNext(s)===0,'раньше срока третьей ступени ещё нет');s.y=1946;CK(mshopNext(s)===3&&mshopCost(s)>0,'с 1946 года — «Штамповка рам и кузовов»');
+  CK(Math.abs(motoHrsK(s)-MSHOP2.hrs)<1e-9&&Math.abs(motoCxK(s)-MSHOP2.cx)<1e-9,'вторая ступень считает как раньше');
+  s.cash=1e9;s.mshopB=null;CK(mshopStart(s)&&s.mshopB.lv===3,'стройка третьей ступени пошла');s.mshopB.left=1;motoTick(s);
+  CK(motoLv(s)===3&&Math.abs(motoHrsK(s)-0.7*0.85)<1e-9&&Math.abs(motoCxK(s)-0.8*0.9)<1e-9,'готово: часов на мотоцикл — 0,7 × 0,85, места — 0,8 × 0,9');
+  s.lines.moto=1;CK(motoHrsK(s)===1&&motoCxK(s)===1,'первая ступень — без скидки');s.lines.moto=4;CK(mshopNext(s)===0&&motoHrsK(s)<0.5,'четвёртая — последняя');
+  const mE=motoEquipHTML(s);CK(/4\\/4/.test(mE)&&/Всё поставлено/.test(mE),'карточка: «4/4 · всё поставлено»');s.lines.moto=2;s.y=1950;CK(/2\\/4/.test(motoEquipHTML(s))&&/Штамповка рам и кузовов/.test(motoEquipHTML(s)),'карточка на второй ступени предлагает третью');}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);
