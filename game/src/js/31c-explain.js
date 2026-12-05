@@ -61,7 +61,7 @@ function xCharData(md,s,k){const y=s.y,C=classCompare(md,s,s.country),A=xSide(md
     out.rows.push(row(P('e'),fa.e,fr.e,v=>xpc(v),nm(A,a.e),nm(R,r.e)));
     out.rows.push(row(P('g'),fa.g,fr.g,xk,nm(A,a.g),nm(R,r.g)));
     out.rows.push(row('Рама: запас',fa.dur,fr.dur,xk,`${Math.round(a.e.hp)} из ${Math.round(fa.cm)} л.с.`,`${Math.round(r.e.hp)} из ${Math.round(fr.cm)} л.с.`));
-    if(fa.w!==1||fr.w!==1)out.rows.push(row(P('w')+': проколы',fa.w,fr.w,xk,nm(A,a.w),nm(R,r.w)));
+    if(fa.w!==1||fr.w!==1)out.rows.push(row(bodyTrk(md)?'Гусеницы: обрыв':P('w')+': проколы',fa.w,fr.w,xk,nm(A,a.w),nm(R,r.w)));
     if(fa.t!==1||fr.t!==1)out.rows.push(row('Спортивная настройка',fa.t,fr.t,xk));
     if(fa.kit!==1)out.rows.push(row('Оснащение КБ',fa.kit,fr.kit,xk));
     if(fa.op!==1||fr.op!==1)out.rows.push(row('Рама не держит мотор',fa.op,fr.op,xk));

@@ -33,6 +33,7 @@ function loadCode(code){code=String(code||'').trim();const m=/^(AVT1|AVTZ):([A-Z
 function migrate(x){
   try{xlFold(x);}catch(_){}/* 0.60: «свои линии» 0.51 упразднены — их места возвращаются общему заводу */
   try{ownSync(x);}catch(_){}/* 0.51, этап 4в: свои узлы партии — в реестр, чтобы их находили модели */
+  try{(x.models||[]).forEach(m=>{if(bodyTrk(m)&&!(byId(TYRES,m.w)||{}).trk){const y0=1895+Math.floor((m.launched||0)/12);m.w=y0>=1932&&x.y>=1932?'wt2':'wt1';}});}catch(_){}/* 0.61: трактор и танки из прежних партий — на гусеницы своего года */
   x.tech=x.tech||{};x.dealers=x.dealers||{[x.country]:1};x.capBuild=x.capBuild||[];x.peak=x.peak||{year:0,share:{}};x.firsts=x.firsts||{};x.titles=x.titles||[];
   x.season=x.season||{};x.cres=x.cres||{};x.rdept=x.rdept||0;x.contracts=x.contracts||{};x.hist.share=x.hist.share||[];x.pw=x.pw||{};x.drivers=x.drivers||[];
   x.models.forEach(m=>{if(m.plan===undefined)m.plan='auto';if(m.backlog===undefined)m.backlog=0;if(m.fc===undefined)m.fc=m.lastDem||0;

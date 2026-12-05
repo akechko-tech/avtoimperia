@@ -39,7 +39,9 @@ function tariffOf(md,c,s){if(c===s.country||localMade(s,c))return 0;if(md&&isMot
 // или купленную там марку: детали, сталь и деньги через блокаду не пройдут, машины туда не доплывут. Иностранная марка в Германии
 // работает сама по себе под надзором властей, выручки вам нет; когда ваша страна вступит в войну с Германией — её конфискуют.
 // Немецкой фирме блокада закрывает весь мир.
-function warCut(s,c){if(c===s.country)return false;if(s.soviet)return true;const t=tNow(s);return (c==='de'||s.country==='de')&&t>=1914.58&&t<1919.5;}
+function warCut(s,c){if(c===s.country)return false;if(s.soviet)return true;const t=tNow(s);if((c==='de'||s.country==='de')&&t>=1914.58&&t<1919.5)return true;
+  // 0.61: Вторая мировая — с противником не торгуют; имущество под опекой до возврата закрыто (105b2-war2prop.js)
+  if(s.y>=1939&&s.y<=1950&&typeof atWar2==='function'){if(atWar2(s.country,c,s.y,s.m))return true;const K=s.cust&&s.cust[c];if(K&&K.mode==='custody'&&!K.back&&!K.lost)return true;}return false;}
 function tradeBan(s,c){return c!==s.country&&(warCut(s,c)||(!localMade(s,c)&&!!ruleNow(s,c).ban));}
 function tradeQuota(s,c){if(c===s.country||localMade(s,c))return 0;return ruleNow(s,c).quota||0;}
 // Доставка: через Атлантику дороже; в войну — страховка и потери от подводных лодок
@@ -139,7 +141,7 @@ function tradeNews(s){if(DIF().simple)return;const t=tNow(s);s.tradeSaid=s.trade
         text:`Правительство объявило заранее: с ${when} — ${fut.why}. Сейчас — ${now.ban?'ввоз закрыт':now.quota?'ввоз по квоте':`пошлина ${Math.round((now.duty||0)*100)}%`}.\n${open?`${mine?'Ваши дилеры снова смогут получать машины':'Рынок снова открыт — время открыть дилеров'}: пошлина ${Math.round((fut.duty||0)*100)}%${fut.quota?`, квота — ${fut.quota} машин в год`:''}.`:up?(mine?'Импортёры спешат завезти машины до срока. Защита от пошлины — сборка из комплектов (пошлина только на детали) или свой завод в стране.':'Если собирались на этот рынок — думайте о сборке на месте.'):'Покупателям ваши машины станут дешевле — время открыть дилеров.'}`},true);
       return;}});}
 /* ---------- за месяц ---------- */
-function tradeMonth(s){try{impTick(s);}catch(e){console.warn(e);}try{warSeize(s);}catch(e){console.warn(e);}try{tradeNews(s);}catch(e){console.warn(e);}
+function tradeMonth(s){try{impTick(s);}catch(e){console.warn(e);}try{warSeize(s);}catch(e){console.warn(e);}try{war2Seize(s);}catch(e){console.warn('war2',e);}try{tradeNews(s);}catch(e){console.warn(e);}
   // когда появились в стране — для «патриотизма»
   s.impSince=s.impSince||{};for(const c in (s.dealers||{}))if(c!==s.country&&dealerCount(s,c)>0&&s.impSince[c]==null)s.impSince[c]=mi(s);
   // квоты по стране: счётчик продаж за год

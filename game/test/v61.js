@@ -79,5 +79,82 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   Object.assign(me,{dnf:null,stopT:0,inj:null,dmg:0,crash:null,fin:null,inWater:0,slideT:0});let sl=0,nres=0;for(let k=0;k<60;k++){Object.assign(me,{dnf:null,inWater:0,slideT:0,crash:null,dmg:0,inj:null});crashNote(me,9,'fall');crashResolve(me);if(me.inWater===2||me.dnf){nres++;if(me.slideT>0)sl++;}}
   CK(nres>0&&sl===nres,'после падения машина съезжает по склону (и при подъёме, и при сходе): '+sl+' из '+nres);
   R=null;}
+/* ================= шаг 3: суды, версии узлов, цели доработки ================= */
+{seed(31);BOTS_OFF=true;newGame('ford','us','','normal','Т');G.cash=5e7;const s=G;s.pending=[];s.y=1914;s.m=3;s.rd.lvl=8;s.lines={car:true,moto:true};s.models.forEach(m=>{if(m.status==='dev')m.status='prod';});s.xp={eng:60,alloy:60,brake:60,susp:60,aero:60,mass:60};
+  const mk=(k,goal,gl,nm,tech)=>{const base=ownBaseList(s,k,false)[0];const sp={k,base:base.id,tech:tech||[],goal,gl:gl||1,name:nm};const P=ownPreview(s,sp);return {P,sp,base};};
+  // цели называются тем, что меняют у узла
+  CK(ownGoalName('power','e')==='Мощнее'&&ownGoalName('power','c')==='Прочнее'&&ownGoalName('power','w')==='Цепче'&&ownGoalName('power','b')==='Удобнее'&&ownGoalName('power','g')==='Меньше потерь','«Сильнее» у каждого узла своё: мощнее, прочнее, цепче, удобнее, меньше потерь');
+  CK(ownGoalName('rel','c')==='Мягче ход'&&ownGoalName('rel','w')==='Долговечнее'&&ownGoalName('rel','k')==='Легче педаль'&&ownGoalName('rel','b')==='Обтекаемее'&&ownGoalName('rel','e')==='Надёжнее','вторая цель: мягче ход, долговечнее, легче педаль, обтекаемее');
+  {const A=mk('b','rel',1,'Кузов-А');CK(A.P&&A.P.x.cd<A.P.x0.cd*0.97,'кузов «Обтекаемее»: сопротивление воздуха падает ('+(A.P?A.P.x0.cd+' → '+A.P.x.cd:'нет')+')');
+   const B=mk('c','rel',1,'Рама-Б');CK(B.P&&B.P.x.ride>B.P.x0.ride*1.03,'рама «Мягче ход»: ход мягче ('+(B.P?B.P.x0.ride+' → '+B.P.x.ride:'нет')+')');
+   CK(Object.keys(OWN_GOAL).filter(g=>ownGoalOk(g,'k')).every(g=>ownGoalDesc(g,'k')),'у каждой цели — подпись, что она даёт этому узлу');}
+  // «Дешевле» не делает дороже: доводка узла, у которого год по истории записан раньше нынешнего расчёта
+  {const A=mk('k','power',2,'Тормоз-Т');const x={...A.P.x,id:'xk901',name:'Тормоз-Т',made:{y:s.y,m:s.m},rev:1};s.custom=s.custom||[];s.custom.push(x);ownSync(s);
+   const h=ownHistYear('k',x);x.yh=s.y;x.y=s.y;   // как у узла из старого сохранения: записанный год отстал от нынешней формулы
+   const sp={k:'k',base:x.id,tech:[],goal:'cheap',gl:3,name:x.name,into:1},P=ownPreview(s,sp);
+   CK(P&&P.x.yh===s.y&&partCost(P.x,s)<partCost(x,s)*0.85,'доводка «Дешевле» в три шага: год по истории не «улетает» ('+(P?P.x.yh:'?')+', расчёт заново дал бы '+h+'), цена в серии '+Math.round(partCost(x,s))+' → '+(P?Math.round(partCost(P.x,s)):'?'));
+   const sp2={k:'k',base:x.id,tech:[],goal:'power',gl:1,name:x.name,into:1},P2=ownPreview(s,sp2);CK(P2&&P2.x.yh>=s.y,'доводка «Сильнее»: год по истории растёт только на прибавку черт ('+(P2?P2.x.yh:'?')+')');}
+  // версия узла и кто какую перенял
+  {const x=s.custom[s.custom.length-1];x.ser=mi(s)-13;x.cp={};x.rev=2;x.revY=1914;const m=s.models[0];m.k=x.id;const g=segOf(m);s.firms={'us:0':{c:'us',i:COMPS.us.findIndex(c=>!c.pk&&!c.imp),md:{},r12:6e6,cash:1e6,st:'ok'}};
+   const F=s.firms['us:0'];F.i=COMPS.us.findIndex(c=>!c.pk&&!c.imp&&!ownKin(s,c));const key='us:'+F.i;s.firms={[key]:F};F.md[g]={q:0.3};ownPatent(s,x.id);x.pat.nov=3;
+   const R9=Math.random;Math.random=()=>0.01;s.pending=[];const cp=ownCopied(s,{},F,g);Math.random=R9;const ev=s.pending.pop();
+   CK(cp===x&&x.cpv&&x.cpv[key]===2&&ev&&/версия 2/.test(ev.text)&&ev.choices.length===4,'соперник перенял версию 2 — это записано и сказано в газете; исков два');
+   x.rev=3;CK(/вер\\. 2/.test(ownCopiesTxt(s,x))&&/вер\\. 3/.test(txt(ownItemHTML(s,x))),'после новой доводки у соперника осталась версия 2, у вас — версия 3');
+   // отчисления до конца патента
+   s.legal={own:[]};ownEvent(s,'own:sueroy:'+x.id+':'+key);const o=s.legal.own[0];CK(o&&o.want==='roy'&&o.sure===1,'иск об отчислениях подан');
+   let si=0,li=0;s.pending=[];for(let i=0;i<OWN_SUIT_M+1;i++){s.m++;if(s.m>11){s.m=0;s.y++;}const r={};ownLegalMonth(s,r);si+=r.suitIn||0;li=r.licIn||0;}
+   const fee=ownLicFee(s,F,x),L=s.legal.own.find(q=>q.k==='lic'&&q.court);const vd=s.pending.find(e=>/Суд:/.test(e.title));
+   CK(si>=fee*OWN_SUIT_M&&L&&L.until===x.pat.until&&li===fee,'суд об отчислениях выигран: '+money(si)+' разом и '+money(fee)+' в месяц до конца патента');
+   CK(vd&&/будет платить/.test(vd.title)&&/Копия остаётся/.test(vd.text),'решение — газетой: '+(vd?vd.title:'нет'));
+   CK(F.suitLost!=null,'проигравшая фирма запомнила суд');
+   // риск: обжёгшаяся фирма бесспорный патент больше не трогает
+   x.cp={};x.shy={};const lg=G.log.length;Math.random=()=>0.0001;const again=ownCopied(s,{},F,g);Math.random=R9;CK(again===null&&/не решилась/.test(G.log[G.log.length-1].text),'фирма, проигравшая суд, ваш бесспорный патент не перенимает: '+G.log[G.log.length-1].text.slice(0,70));
+   F.suitLost=null;let n=0;for(let i=0;i<400;i++){x.cp={};x.shy={[key]:1};s.pending=[];if(ownCopied(s,{},F,g))n++;}s.pending=[];CK(n>90&&n<190,'бесспорный патент перенимают примерно втрое реже: '+n+' из 400');
+   // запрет: не меньше двойных отчислений
+   CK(ownBanSum(s,F,x,12)>=2*fee*12&&ownBanSum(s,F,x,12)>=ownAward(s,F),'иск о запрете: 3 % оборота, но не меньше двойных отчислений');}
+  // свои заграничные отделения — не чужие
+  {const fr=(COMPS.fr||[]).find(c=>c.n==='Ford France'),de=(COMPS.de||[]).find(c=>/^Ford/.test(c.n)),ch=COMPS.us.find(c=>c.n==='Chevrolet');
+   CK(ownKinRoot(s)==='Ford'&&fr&&ownKin(s,fr)&&(!de||ownKin(s,de))&&ch&&!ownKin(s,ch),'у Форда «Ford France» и «Ford (Кёльн)» — свои, Chevrolet — чужой');
+   const x=s.custom[s.custom.length-1];x.cp={};x.shy={};const i=COMPS.fr.indexOf(fr),F={c:'fr',i,md:{},r12:1e6,cash:1e5,st:'ok'};s.firms['fr:'+i]=F;const m=s.models[0];F.md[segOf(m)]={q:0.3};s.pending=[];
+   Math.random=()=>0.0001;const r=ownCopied(s,{},F,segOf(m));Math.random=(()=>{let a=77;return()=>{a=(a*16807)%2147483647;return a/2147483647;};})();CK(r===null&&!s.pending.length&&!x.cp['fr:'+i],'«Ford France» узел «Форд Мотор» не «копирует» — газеты и иска нет');
+   const s2={pioneer:'custom',company:'Комета'};CK(ownKinRoot(s2)===''&&!ownKin(s2,fr),'у своего героя «родни» среди марок нет');}
+}
+/* ---------- гусеницы ---------- */
+{seed(32);BOTS_OFF=true;newGame('custom','us','','normal','Т',{y0:1930});const s=G;s.cash=5e7;s.pending=[];
+  CK(!unlockedP(TYRES,s).some(x=>x.trk)&&unlockedTrk(s).length===1&&unlockedTrk(s)[0].id==='wt1','1930 год: колёсным машинам гусеницы не предлагают; гусеничным — стальные плиты');
+  s.y=1935;CK(unlockedTrk(s).map(x=>x.id).join()==='wt1,wt2','1935 год: есть и резинометаллический шарнир (1932)');
+  const w1=byId(TYRES,'w1'),t1=byId(TYRES,'wt1'),t2=byId(TYRES,'wt2');CK(['grip','wear','life','punct','kg','ride','c'].every(f=>w1[f]===t1[f])&&t2.life===2*t1.life,'первая гусеница считается как прежние «сплошные шины» (рынок не сдвинут), вторая ходит вдвое дольше — по источнику');
+  CK(rivalDesign('crawler',1920).w==='wt1'&&rivalDesign('ltank',1930).w==='wt1'&&rivalDesign('mtank',1942).w==='wt1'&&!byId(TYRES,rivalDesign('tractor',1930).w).trk,'эталоны: гусеничный трактор и танки — на гусеницах, колёсный трактор — на колёсах');
+  const T=autoDesign('ltank',s,null),K=autoDesign('truck',s,null);CK(T&&bodyTrk(T)&&byId(TYRES,T.w).trk&&K&&!bodyTrk(K)&&!byId(TYRES,K.w).trk,'«Самая прибыльная»: танку — гусеницы ('+(T?byId(TYRES,T.w).name:'')+'), грузовику — шины');
+  const m1={b:'b29',w:'w9',e:T.e,g:T.g,c:T.c,k:T.k};trkFix(m1,s);const m2={b:K.b,w:'wt2',e:K.e,g:K.g,c:K.c,k:K.k};trkFix(m2,s);CK(m1.w==='wt2'&&!byId(TYRES,m2.w).trk&&!byId(TYRES,m2.w).solid,'смена кузова в конструкторе: ходовая подбирается под кузов');
+  const sv=JSON.parse(JSON.stringify(s));sv.models=[{...T,id:901,w:'w9',status:'prod',launched:(1925-1895)*12,name:'Старый танк',price:9000,stock:0,totalSold:0},{...T,id:902,w:'w9',status:'prod',launched:(1934-1895)*12,name:'Новый танк',price:9000,stock:0,totalSold:0}];
+  const g2=migrate(sv);CK(g2.models.find(m=>m.id===901).w==='wt1'&&g2.models.find(m=>m.id===902).w==='wt2','прежняя партия: танк на шинах переведён на гусеницы своего года');G=s;
+  const a={...T,w:'wt1',id:-5,status:'prod',launched:mi(s),price:9000},b={...a,w:'w1'};let Sa=0,Sb=1;try{Sa=classCompare(a,s,s.country).S;Sb=classCompare(b,s,s.country).S;}catch(e){}
+  CK(Math.abs(Sa-Sb)<1e-9,'танк на первых гусеницах оценивается так же, как раньше на «сплошных шинах»: '+Sa.toFixed(3));}
+/* ================= шаг 4: война по истории ================= */
+/* ---------- имущество за границей во Вторую мировую ---------- */
+{CK(atWar2('us','de',1941,11)&&!atWar2('us','de',1941,10)&&atWar2('us','de',1945,4)&&!atWar2('us','de',1945,5),'США и Германия: с декабря 1941-го по май 1945-го');
+  CK(atWar2('us','jp',1941,11)&&atWar2('us','jp',1945,7)&&!atWar2('us','jp',1945,8)&&atWar2('uk','de',1939,8)&&!atWar2('uk','de',1939,7),'Япония — с декабря 1941-го по август 1945-го; Британия и Германия — с сентября 1939-го');
+  CK(atWar2('uk','it',1940,5)&&!atWar2('uk','it',1943,9)&&!atWar2('us','se',1943,0)&&!atWar2('de','se',1943,0)&&!atWar2('us','uk',1943,0),'Италия — до перемирия сентября 1943-го; Швеция нейтральна; союзники между собой не воюют');
+  CK(atWar2('us','cz',1942,0)&&!atWar2('us','cz',1940,0)&&atWar2('uk','fr',1941,0)&&atWar2('us','fr',1942,0)&&!atWar2('us','fr',1944,9)&&!atWar2('fr','de',1941,0),'земли под немецкой властью: американское имущество в протекторате и во Франции — с декабря 1941-го, британское во Франции — с июня 1940-го');
+  CK(w2PropMode('de',1942*12)==='custody'&&w2PropMode('jp',1942*12)==='seize'&&w2PropMode('us',1942*12)==='seize'&&w2PropMode('fr',1942*12)==='custody'&&w2PropMode('cz',1942*12)==='custody','Германия и её земли — опека, Япония, США и Британия — конфискация');
+  seed(41);BOTS_OFF=true;newGame('ford','us','','normal','Т');const s=G;s.pending=[];s.cash=5e7;s.y=1941;s.m=9;
+  s.imp={de:4,jp:3,se:2,fr:2};s.dealers.de=300;s.dealers.jp=80;s.dealers.se=40;s.dealers.fr=120;const pv0=s.plantVal=5e7;
+  war2Seize(s);CK(impLv(s,'de')===4&&dealerCount(s,'de')===300&&!s.pending.length,'октябрь 1941-го: войны с США ещё нет — всё на месте');
+  s.m=11;war2Seize(s);const evs=s.pending.map(e=>e.title).join(' | ');s.pending=[];
+  CK(impLv(s,'de')===0&&dealerCount(s,'de')===0&&s.cust.de&&s.cust.de.mode==='custody'&&s.cust.de.lv===4&&/под опекой/.test(evs),'декабрь 1941-го, Германия: завод «Форд Мотор» — под опекой (не потерян): '+evs.slice(0,90));
+  CK(impLv(s,'jp')===0&&s.cust.jp&&s.cust.jp.lost&&s.seized.jp&&/конфисковано/.test(evs)&&s.plantVal<pv0,'Япония: имущество конфисковано, вложенное потеряно');
+  CK(impLv(s,'fr')===0&&s.cust.fr.mode==='custody'&&impLv(s,'se')===2&&dealerCount(s,'se')===40,'занятая Франция — опека; нейтральная Швеция — без перемен');
+  CK(warCut(s,'de')&&warCut(s,'jp')&&warCut(s,'fr')&&!warCut(s,'se')&&!warCut(s,'uk'),'с противником и под опекой не торгуют; с Швецией и Британией — можно');
+  CK(/Под опекой/.test(w2PropNote(s,'de'))&&w2PropNote(s,'se')==='','в карточке страны — строка об опеке');
+  s.y=1944;s.m=8;war2Seize(s);let t2=s.pending.map(e=>e.title).join(' | ');s.pending=[];CK(impLv(s,'fr')===2&&dealerCount(s,'fr')===60&&/возвращено/.test(t2)&&impLv(s,'de')===0,'сентябрь 1944-го: Франция освобождена — имущество возвращено, дилеров половина; Германия ещё нет');
+  s.y=1946;s.m=0;war2Seize(s);CK(impLv(s,'de')===0&&warCut(s,'de')&&!s.pending.length,'1946 год: война кончилась, но немецкий завод ещё под опекой');
+  s.y=1948;s.m=0;war2Seize(s);t2=s.pending.map(e=>e.title).join(' | ');s.pending=[];CK(impLv(s,'de')===4&&dealerCount(s,'de')===150&&/возвращено/.test(t2)&&!warCut(s,'de'),'январь 1948-го: Германия возвращает завод и половину дилеров');
+  war2Seize(s);CK(!s.pending.length&&impLv(s,'jp')===0,'второй раз не возвращают; Япония не возвращает вовсе');
+  // немецкая фирма в США — конфискация; чешское имущество американцев — не возвращают
+  seed(42);newGame('custom','de','','normal','Т',{y0:1930});const d=G;d.pending=[];d.y=1941;d.m=11;d.imp={us:3};d.dealers.us=200;war2Seize(d);const dt=d.pending.map(e=>e.text).join(' ');d.pending=[];
+  CK(impLv(d,'us')===0&&d.cust.us.lost&&/Хранитель имущества иностранцев/.test(dt),'немецкая фирма в США: имущество забирает Хранитель имущества иностранцев');
+  seed(43);newGame('custom','us','','normal','Т',{y0:1930});const u=G;u.pending=[];u.y=1941;u.m=11;u.imp={cz:3};u.dealers.cz=50;war2Seize(u);u.pending=[];u.y=1945;u.m=7;war2Seize(u);const ut=u.pending.map(e=>e.title).join(' ');u.pending=[];
+  CK(impLv(u,'cz')===0&&u.cust.cz.lost&&/не вернут/.test(ut),'Чехословакия после войны имущество не возвращает');}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);

@@ -15,8 +15,15 @@ const bodyOpen=id=>{const b=typeof BODIES!=='undefined'?BODIES.find(x=>x.id===id
 function DIF(){return DIFFS[(G&&G.diff)||'normal'];}
 const upgL=id=>(G&&G.rd&&G.rd.upg[id])||0;
 // 0.32: детали мотоциклов — в тех же каталогах с пометкой moto: автомобилю их не предлагаем, мотоциклу — только их
-function unlockedP(arr,s,moto){const L=arr.filter(x=>!!x.moto===!!moto&&(x.y<=s.y||(s.rd&&s.rd.early.includes(x.id))));
-  if(s&&s.custom&&s.custom.length){if(OWN_FOR!==s.custom)ownSync(s);s.custom.forEach(x=>{if(OWN_ARR[x.id]===arr&&!!x.moto===!!moto)L.push(x);});}return L;}   // 0.51, этап 4в: свои узлы — только своим машинам
+// 0.61: гусеницы (x.trk) — отдельный список: колёсным машинам их не предлагают
+function unlockedTrk(s){const L=TYRES.filter(x=>x.trk&&(x.y<=s.y||(s.rd&&s.rd.early&&s.rd.early.includes(x.id))));if(s&&s.custom&&s.custom.length)s.custom.forEach(x=>{if(x.k==='w'&&x.trk)L.push(x);});return L;}
+function bodyTrk(md){const b=md&&byId(BODIES,md.b);return !!(b&&b.trk);}
+function partsFor(k,s,mo,md){return k==='w'&&bodyTrk(md)?unlockedTrk(s):unlockedP(PART_CATS.find(c=>c.k===k).arr(),s,mo);}
+// ходовая должна подходить кузову: гусеничной машине — гусеницы, колёсной — шины (новейшие из доступных)
+function trkFix(md,s){if(!md||!s)return md;const bt=bodyTrk(md),w=byId(TYRES,md.w),wt=!!(w&&w.trk);if(bt===wt)return md;
+  if(bt){const L=unlockedTrk(s);md.w=(L.length?L[L.length-1]:{id:'wt1'}).id;}else{const L=unlockedP(TYRES,s,isMoto(md)),N=L.filter(x=>!x.solid);const P=N.length?N:L;if(P.length)md.w=P[P.length-1].id;}return md;}
+function unlockedP(arr,s,moto){const L=arr.filter(x=>!!x.moto===!!moto&&!x.trk&&(x.y<=s.y||(s.rd&&s.rd.early.includes(x.id))));
+  if(s&&s.custom&&s.custom.length){if(OWN_FOR!==s.custom)ownSync(s);s.custom.forEach(x=>{if(OWN_ARR[x.id]===arr&&!!x.moto===!!moto&&!x.trk)L.push(x);});}return L;}   // 0.51, этап 4в: свои узлы — только своим машинам
 // Конструкторское бюро: 14 уровней (0.48: отзыв «допустить расширение КБ за пределы 8, каждый уровень принципиально дороже в
 // поддержании») — расширение и содержание растут геометрически (×1,6 и ×1,65 за уровень), проектов одновременно — до семи,
 // прототипы — до десяти лет вперёд. Чем больше бюро, тем больше проектов оно ведёт одновременно
@@ -357,16 +364,16 @@ function autoDesignRun(kind,s,base,R){
   const vol=Math.max(20,(s.last&&s.last.made)||20);
   let md={...(base||rivalDesign(kind,s.y)),t:KIND_TRIM[kind],id:-1,made:0,vol,launched:mi(s),status:'prod',price:0};
   const mo=kind==='moto'||kind==='moside';
-  const ok=(k,x)=>k!=='b'||kindBodyOk(kind,x),avail=(k,id)=>unlockedP(PART_CATS.find(c=>c.k===k).arr(),s,mo).some(x=>x.id===id);
+  const ok=(k,x)=>k!=='b'||kindBodyOk(kind,x),avail=(k,id)=>partsFor(k,s,mo,md).some(x=>x.id===id);
   // кузов должен подходить классу и уже продаваться (грузовик до 1910 года — только прототип КБ)
   if(!ok('b',byId(BODIES,md.b))||!avail('b',md.b)){const b=unlockedP(BODIES,s,mo).find(x=>kindBodyOk(kind,x));if(b)md.b=b.id;else if(kind==='truck'){kind='van';md.b='b6';}}
-  PART_KEYS.forEach(k=>{if(k!=='b'&&!avail(k,md[k])){const L=unlockedP(PART_CATS.find(c=>c.k===k).arr(),s,mo);if(L.length)md[k]=L[L.length-1].id;}});
+  PART_KEYS.forEach(k=>{if(k!=='b'&&!avail(k,md[k])){const L=partsFor(k,s,mo,md);if(L.length)md[k]=L[L.length-1].id;}});trkFix(md,s);
   // мотор мощнее рамы — подбираем к нему самую дешёвую раму, которая его выдержит
   const fit=t=>{if(!overpower(t))return t;const cs=unlockedP(CHASSIS,s,mo).filter(c=>!overpower({...t,c:c.id})).sort((a,b)=>partCost(a,s)-partCost(b,s));return cs.length?{...t,c:cs[0].id}:null;};
   if(overpower(md))md=fit(md)||md;
   let bestV=designValue(md,s,R);
   for(let pass=0;pass<2;pass++)for(const k of PART_KEYS){const arr=PART_CATS.find(c=>c.k===k).arr();let bx=null;
-    for(const x of unlockedP(arr,s,mo)){if(x.id===md[k]||!ok(k,x))continue;const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
+    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
     if(bx)md=bx;}
   // 0.30: оснащение — всё, что покупатели класса уже ждут, и то, что окупается
   try{md.eq=eqAuto(md,kindSeg(kind),s);}catch(_){md.eq=[];}

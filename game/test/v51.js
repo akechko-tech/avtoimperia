@@ -467,11 +467,11 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     // патент, копия соперника, лицензия и иск
     const pc=ownPatCost(s),c1=s.cash;CK(ownPatent(s,x.id)&&near(c1-s.cash,pc)&&ownPatOn(s,x)&&!ownPatent(s,x.id),'патент на свой узел: '+money(pc)+', пятнадцать лет');
     ownSeries(s);CK(x.ser===mi(s),'узел в серии — с этого месяца его могут разобрать');x.ser=mi(s)-13;s.firms={'us:0':{c:'us',i:0,md:{middle:{q:0.3}},r12:6e6,cash:1e5}};const F=s.firms['us:0'],g=segOf(m);F.md[g]=F.md[g]||{q:0.3};const q0=F.md[g].q;
-    const cp=ownCopied(s,{},F,g),ev2=s.pending[s.pending.length-1];CK(cp===x&&x.cp['us:0']===mi(s)&&F.md[g].q>q0&&ev2&&ev2.choices.length===3&&/скопировала/.test(ev2.title),'фирма-соперник с моделью-ответом перенимает свой узел; патент даёт выбор: '+ev2.choices.map(c=>c[0]).join(' / '));
+    const R9=Math.random;Math.random=()=>0.01;const cp=ownCopied(s,{},F,g);Math.random=R9;const ev2=s.pending[s.pending.length-1];CK(cp===x&&x.cp['us:0']===mi(s)&&F.md[g].q>q0&&ev2&&ev2.choices.length===4&&/скопировала/.test(ev2.title),'фирма-соперник с моделью-ответом перенимает свой узел; патент даёт выбор: '+ev2.choices.map(c=>c[0]).join(' / '));
     CK(ownCopied(s,{},F,g)===null,'второй раз ту же копию не считают');s.pending=[];
     ownEvent(s,'own:lic:'+x.id+':us:0');const r1={licIn:0,legal:0};ownLegalMonth(s,r1);CK(s.legal.own.length===1&&r1.licIn===ownLicFee(s,F)&&r1.licIn>0,'лицензия: '+money(r1.licIn)+' в месяц пять лет');
     s.legal.own=[];ownEvent(s,'own:sue:'+x.id+':us:0');const r2={licIn:0,legal:0};ownLegalMonth(s,r2);CK(r2.legal===ownSuitCost(s)&&s.legal.own[0].p>=0.4,'иск: юристы '+money(r2.legal)+' в месяц, шанс '+Math.round(s.legal.own[0].p*100)+'%');
-    s.legal.own[0].until=mi(s);s.legal.own[0].p=1;const c2=s.cash,q1=F.md[g].q;ownLegalMonth(s,{});CK(s.cash>c2&&F.md[g].q<q1&&!s.legal.own.length,'суд выигран: компенсация '+money(s.cash-c2)+', копия снята с модели');
+    s.legal.own[0].until=mi(s);s.legal.own[0].p=1;const c2=s.cash,q1=F.md[g].q,r3={};ownLegalMonth(s,r3);s.pending=[];CK(r3.suitIn>0&&s.cash===c2&&F.md[g].q<q1&&!s.legal.own.length,'суд выигран: компенсация '+money(r3.suitIn)+' — в отчёте месяца (0.61), копия снята с модели');
     x.pat=null;x.cp={};const lg=G.log.length;ownCopied(s,{},F,g);CK(!s.pending.length&&/патента нет/.test(G.log[G.log.length-1].text),'без патента — только строка в журнале');}
   // другие категории и мотоциклы; предел у шин
   s=co(1920,{eng:50,alloy:45,aero:40,brake:45,susp:35,mass:40});{for(const k of Object.keys(OWN_CAT)){const B=ownBaseList(s,k,false)[0],P=ownPreview(s,{k,base:B.id,tech:OWN_TECH.filter(t=>t.cat.includes(k)).slice(0,1).map(t=>t.id),goal:'light',gl:1}),PL=ownPreview(s,{k,base:B.id,tech:[],goal:'light',gl:1});
@@ -909,7 +909,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     CK(byId(ENGINES,id0)===x&&rdProjects(s).some(p=>p.kind==='upg'&&p.id===id0),'узел на месте в каталоге партии и в «Улучшениях»');
     CK(ownStart(s,{k:'e',base:x.id,tech:[],goal:'light',gl:1,into:0,name:'Второй мотор'}),'«Новый узел на его основе» — по-прежнему можно');fin();CK(s.custom.length===2&&s.custom[1].name==='Второй мотор'&&s.custom[1].id!==id0&&x.rev===2,'и это отдельный узел; первый не тронут');
     {const t0=OWN_TECH.find(t=>t.cat.includes('e'));s.xp[t0.a]=99;x.tech=[t0.id];const P2=ownPreview(s,{k:'e',base:x.id,tech:[t0.id],goal:'power',gl:1,into:1});CK(P2&&/уже применён/.test(P2.why||''),'приём, уже применённый к узлу, второй раз не берётся: '+(P2&&P2.why));x.tech=[];}
-    const sO=openSheet;let H='';openSheet=h=>{H=h;};try{openOwn(null);CK(/data-act="ownRefine" data-id="xe1"/.test(H)&&/Доработать/.test(H)&&/доводка №1 [(]1912[)]/.test(H),'в списке своих узлов — кнопка «Доработать» и номер доводки');
+    const sO=openSheet;let H='';openSheet=h=>{H=h;};try{openOwn(null);CK(/data-act="ownRefine" data-id="xe1"/.test(H)&&/Доработать/.test(H)&&/версия 2 [(]1912[)]/.test(H)&&/вер[.] 2/.test(H),'в списке своих узлов — кнопка «Доработать» и номер версии (0.61: «версия 2» вместо «доводка №1»)');
       ownDraftInit(s,'e',false,x.id);openOwn('e',false);CK(/id="owninto"/.test(H)&&/Доработать этот узел/.test(H)&&/Новый узел на его основе/.test(H)&&!/id="ownname"/.test(H)&&/Доработать · /.test(H),'лист доводки: выбор «доработать / новый узел», имя не спрашивают, кнопка «Доработать»');
       ownDraft.into=0;openOwn('e',false);CK(/id="ownname"/.test(H)&&/Начать · /.test(H),'«Новый узел» — с названием и кнопкой «Начать»');}finally{openSheet=sO;ownDraft=null;}}
   Math.random=R0;
