@@ -171,6 +171,7 @@ const ACT={
   help:()=>openHelp(),
   settings:()=>openSettings(),
   legacyInfo:()=>openLegacyInfo(),
+  formStart:d=>{if(!formStart(G,d.k))toast('Проект начать нельзя');rerender();flushToasts();},
   nowRow:d=>{nowToggle(G,d.k);rerender();},
   achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){}setOpen('trophies',true);render();setTimeout(()=>{const e=document.getElementById('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
   fame:()=>openFame(),

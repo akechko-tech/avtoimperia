@@ -11,7 +11,7 @@ function poly(c,pts,fill){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1])
 // ---------- облик машины по эпохе, кузову и подготовке ----------
 // own — машина игрока: облегчённая остаётся своим кузовом (без крыльев, фонарей и тента), а не превращается в гоночную
 function carStyle(md,prep,y,own){
-  const p=parts(md),b=p.b.id;
+  const p=parts(md),b=bodyRoot(p.b.id);   // 0.61: свой кузов — по историческому, от которого он произошёл
   if(p.b.moto)return 'moto';   // 0.33: мотоцикл в 3D (трицикл, одиночка, с коляской — по деталям)
   // 0.51 (отзыв автора, дважды: «междугородный автобус в гонке — обычный грузовик»): у автобуса свой кузов с окнами; санитарная и
   // почтовая машины — фургон; таксомотор — закрытый автомобиль, штабная машина — фаэтон; остальная рабочая техника — грузовик
@@ -27,12 +27,14 @@ function carStyle(md,prep,y,own){
 }
 // Облик машины игрока в 3D — тот же, что у модели: её цвет и кузов, капот тем длиннее, чем больше мотор;
 // заводской гоночный кузов — узкий гоночный, но в цвете модели с полосой национального гоночного цвета
-function modelSpec(md,prep,y,o){o=o||{};const p=parts(md),bid=p.b.id,style=carStyle(md,prep,y,true),hp=engineHp(p.e,md),hpB=hp<=4?0:hp<=10?1:hp<=20?2:hp<=35?3:hp<=60?4:5;
+function modelSpec(md,prep,y,o){o=o||{};const p=parts(md),bid=bodyRoot(p.b.id),style=carStyle(md,prep,y,true),hp=engineHp(p.e,md),hpB=hp<=4?0:hp<=10?1:hp<=20?2:hp<=35?3:hp<=60?4:5;
   const color=md.paint||'#23427a',acc=prep===2&&y>=1903&&o.country&&COUNTRIES[o.country]?COUNTRIES[o.country].race:null;
   const wheel=style==='moto'?'wire':o.wheel||wheelKind(md,y),mech=style==='moto'?false:o.mech!==undefined?!!o.mech:mechanicEra(y),num=o.num||0,strip=(prep===1||(prep===2&&(style==='sport'||style==='sedan')))&&!p.b.truck?1:0,lux=md.t==='t2'?1:0;
   // 0.21: у пилота с историческим фото — его лицо на голове
   const drv=o.drv&&typeof faceOf==='function'&&faceOf(o.drv)?o.drv:'';
   // 0.33: мотоцикл — облик по деталям: мотор, рама, передача, шины; коляска справа (в Британии — слева)
   const mo=style==='moto'?{me:p.e.id,mf:p.c.id,mt:p.g.id,mw:p.w.id,sd:o.country==='uk'?-1:1}:null;
-  const cc=o.country||'';const key=['m',style,color,acc||'',num,wheel,mech?1:0,bid,hpB,strip,lux,y,drv,cc].join('|')+(mo?'|'+[mo.me,mo.mf,mo.mt,mo.mw,mo.sd].join(','):'');
-  return Object.assign({key,style,color,acc,y,wheel,mech,num,b:bid,hp:hpB,strip,lux,drv,cc},mo||{});}
+  // 0.61 (ТЗ, раздел 8): доработка видна — свой закрытый кузов, заметно обтекаемее исторического (сопротивление ниже на 7 % и больше), рисуется обтекаемым
+  let aero=0;try{const r0=p.b.own&&bid!==p.b.id?byId(BODIES,bid):null;if(r0&&style==='sedan'&&!prep&&r0.cd>0&&p.b.cd<=r0.cd*0.93)aero=1;}catch(_){}
+  const cc=o.country||'';const key=['m',style,color,acc||'',num,wheel,mech?1:0,bid+(aero?'a':''),hpB,strip,lux,y,drv,cc].join('|')+(mo?'|'+[mo.me,mo.mf,mo.mt,mo.mw,mo.sd].join(','):'');
+  return Object.assign({key,style,color,acc,y,wheel,mech,num,b:bid,hp:hpB,strip,lux,drv,cc,aero},mo||{});}

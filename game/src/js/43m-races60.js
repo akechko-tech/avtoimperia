@@ -11,16 +11,17 @@ const EURO_IDS={1931:['itgp','gpacf','begp'],1932:['itgp','gpacf','degp'],1935:[
 CHAMPS.euro={short:'ЧЕ',off:true,w:0.8,inv:1,miss:8,hd:'чемпион Европы',big:1,name:()=>'Чемпионат Европы',title:y=>`Чемпион Европы ${y}`,
   years:y=>!!EURO_IDS[y],has:rc=>(EURO_IDS[rc.y]||[]).includes(rc.id),
   rules:'Чемпионат Европы AIACR — главные Гран-при года. Очки наоборот: победа — 1, второе место — 2, третье — 3, финиш — 4, сход — 6, неявка — 8. Считаются все гонки, побеждает меньшая сумма.'};
-// Чемпионат мира с 1950 года — те его этапы, что есть в календаре игры (Аргентины, Испании, Португалии, Марокко и США пока нет).
+// Чемпионат мира «Формулы-1» с 1950 года. 0.61: добавлены этапы Аргентины, Испании, Португалии, Марокко и США — календарь полный.
 // Очки — как в истории: 8, 6, 4, 3 и 2 за первые пять мест, с 1960 года — и одно за шестое (очко за лучший круг игра не считает).
 const WC_IDS={1950:['bgp','monaco','indy','swissgp','begp','gpacf','itgp'],1951:['swissgp','indy','begp','gpacf','bgp','degp','itgp'],
   1952:['swissgp','indy','begp','gpacf','bgp','degp','nlgp','itgp'],1953:['indy','nlgp','begp','gpacf','bgp','degp','swissgp','itgp'],
   1954:['indy','begp','gpacf','bgp','degp','swissgp','itgp'],1955:['monaco','indy','begp','nlgp','bgp','itgp'],1956:['monaco','indy','begp','gpacf','bgp','degp','itgp'],
   1957:['monaco','indy','gpacf','bgp','degp','acerbo','itgp'],1958:['monaco','nlgp','indy','begp','gpacf','bgp','degp','itgp'],
   1959:['monaco','indy','nlgp','gpacf','bgp','degp','itgp'],1960:['monaco','indy','nlgp','begp','gpacf','bgp','itgp']};
-CHAMPS.wc={short:'ЧМ',off:true,w:1,hd:'чемпион мира',big:1,name:()=>'Чемпионат мира',title:y=>`Чемпион мира ${y}`,years:y=>!!WC_IDS[y],
+{const add=(y,...ids)=>ids.forEach(id=>{if(!WC_IDS[y].includes(id))WC_IDS[y].push(id);});add(1951,'esgp');add(1953,'argp');add(1954,'argp','esgp');add(1955,'argp');add(1956,'argp');add(1957,'argp');add(1958,'argp','ptgp','magp');add(1959,'ptgp','usgp');add(1960,'argp','ptgp','usgp');}
+CHAMPS.wc={short:'Ф-1',off:true,w:1,hd:'чемпион мира',big:1,name:()=>'Чемпионат мира «Формулы-1»',title:y=>`Чемпион мира «Формулы-1» ${y}`,years:y=>!!WC_IDS[y],
   has:rc=>(WC_IDS[rc.y]||[]).includes(rc.id),
-  rules:'Чемпионат мира гонщиков с 1950 года, с 1958-го — и кубок конструкторов. В игре очки идут марке: 8, 6, 4, 3 и 2 за первые пять мест, с 1960 года — и очко за шестое. Инди-500 тоже в зачёте.'};
+  rules:'Чемпионат мира «Формулы-1»: зачёт гонщиков с 1950 года, с 1958-го — и кубок конструкторов. В игре очки идут марке: 8, 6, 4, 3 и 2 за первые пять мест, с 1960 года — и очко за шестое. «Индианаполис 500» в зачёте до 1960 года, хотя едут там свои машины. На Гран-при нужна формульная машина — особый проект КБ.'};
 {const v0=champValue;champValue=function(id,rc,place,dnf){
   if(id==='euro')return dnf?6:place<=3?place:4;
   if(id==='wc'){if(dnf)return 0;const P=rc.y>=1960?[8,6,4,3,2,1]:[8,6,4,3,2];return P[place-1]||0;}
@@ -30,8 +31,12 @@ CHAMPS.wc={short:'ЧМ',off:true,w:1,hd:'чемпион мира',big:1,name:()=
 // с 1956 года чемпионат Америки ведёт USAC: AAA ушла из автоспорта после Ле-Мана 1955 года
 {const A=CHAMPS.aaa,n0=A.name,t0=A.title;A.name=y=>y>=1956?'Национальный чемпионат USAC':n0(y);A.title=y=>y>=1956?`Чемпион USAC ${y}`:t0(y);}
 // Гран-при тридцатых–пятидесятых: регламент заявок и новые трассы в зачёте Гран-при
-GP_IDS.push('begp','czgp','tripoli','swissgp','bgp','nlgp','segp');
-{const r0=raceRule;raceRule=function(rc){const r=r0(rc);if(rc&&rc.y>=1930&&GP_IDS.includes(rc.id)&&!rc.match&&!rc.dx)return {cars:4,motos:0,txt:'Гран-при 1930–1950-х: заводы привозили по три-четыре машины (Mercedes-Benz и Auto Union — по четыре, иногда пять).'};return r;};}
+GP_IDS.push('begp','czgp','tripoli','swissgp','bgp','nlgp','segp','argp','esgp','ptgp','magp','usgp');
+// 0.61 (ТЗ 7.3): мотогонки вернулись. С 1949 года на этих же трассах идут этапы чемпионата мира по мотогонкам: Спа (1949–1979, каждый год),
+// Монца (1949–1968), Бремгартен (1949, 1951–1954) — у гонки появляется мотоциклетный зачёт
+const MOTO60={begp:[1949,1960],itgp:[1949,1960],swissgp:[1949,1949,1951,1954]};
+{const m0=raceMoto;raceMoto=function(rc){if(m0(rc))return true;const M=rc&&!rc.match&&!rc.dx&&MOTO60[rc.id];if(!M)return false;for(let i=0;i<M.length;i+=2)if(rc.y>=M[i]&&rc.y<=M[i+1])return true;return false;};}
+{const r0=raceRule;raceRule=function(rc){const r=r0(rc);if(rc&&rc.y>=1930&&GP_IDS.includes(rc.id)&&!rc.match&&!rc.dx)return {cars:4,motos:raceMoto(rc)?3:0,txt:'Гран-при 1930–1950-х: заводы привозили по три-четыре машины (Mercedes-Benz и Auto Union — по четыре, иногда пять).'+(raceMoto(rc)?' На этой трассе в том же году — этап чемпионата мира по мотогонкам: до трёх мотоциклов, зачёт свой.':'')};return r;};}
 // Монца в 1937, 1947 и 1948 годах гонку не принимала
 if(typeof REAL_RACES!=='undefined'&&REAL_RACES.itgp)REAL_RACES.itgp.years=RACES.filter(r=>r.id==='itgp'&&r.track==='monza').map(r=>r.y);
 // призы гонок 1930–1960 годов: кто вручал — пока не сверено, поэтому без имён; Инди-500 с 1936 года — кубок Борг-Уорнер

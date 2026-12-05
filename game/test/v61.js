@@ -261,5 +261,79 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(motoLv(s)===3&&Math.abs(motoHrsK(s)-0.7*0.85)<1e-9&&Math.abs(motoCxK(s)-0.8*0.9)<1e-9,'готово: часов на мотоцикл — 0,7 × 0,85, места — 0,8 × 0,9');
   s.lines.moto=1;CK(motoHrsK(s)===1&&motoCxK(s)===1,'первая ступень — без скидки');s.lines.moto=4;CK(mshopNext(s)===0&&motoHrsK(s)<0.5,'четвёртая — последняя');
   const mE=motoEquipHTML(s);CK(/4\\/4/.test(mE)&&/Всё поставлено/.test(mE),'карточка: «4/4 · всё поставлено»');s.lines.moto=2;s.y=1950;CK(/2\\/4/.test(motoEquipHTML(s))&&/Штамповка рам и кузовов/.test(motoEquipHTML(s)),'карточка на второй ступени предлагает третью');}
+// ===== шаг 7 (ТЗ 4.4, 7.2, 7.3): календарь, «Формула-1», формульная и рекордная машины, мотогонки, трассы =====
+{seed(71);BOTS_OFF=true;newGame('ford','us','Форд Мотор','normal','Модель V');run(2);G.pending=[];const s=G,R=(id,y)=>RACES.find(r=>r.id===id&&r.y===y);
+  // календарь: чемпионат мира полный и называется «Формула-1»
+  CK(/Формулы-1/.test(CHAMPS.wc.name())&&CHAMPS.wc.short==='Ф-1'&&/Формулы-1/.test(CHAMPS.wc.title(1955)),'чемпионат мира назван «Формула-1»');
+  const N={1950:7,1951:8,1952:8,1953:9,1954:9,1955:7,1956:8,1957:8,1958:11,1959:9,1960:10};
+  // в игре нет Гран-при 1955–1960 годов, отменённых или шедших под другим именем; сверяем число этапов с историей там, где календарь игры полон
+  const cnt=y=>WC_IDS[y].filter(id=>R(id,y)).length;CK(cnt(1958)===11&&cnt(1953)===9&&cnt(1954)===9&&cnt(1951)===8,'этапов чемпионата: 1951 — 8, 1953 — 9, 1954 — 9, 1958 — 11, как в истории');
+  CK(Object.keys(N).every(y=>cnt(+y)>=N[y]-2&&cnt(+y)<=N[y]),'остальные годы — не больше, чем в истории, и не меньше чем на два этапа: '+Object.keys(N).map(y=>y.slice(2)+':'+cnt(+y)+'/'+N[y]).join(' '));
+  CK(R('argp',1953)&&R('argp',1953).m===0&&R('argp',1960).m===1&&!R('argp',1959)&&R('esgp',1951)&&R('esgp',1954)&&!R('esgp',1952)&&R('ptgp',1958)&&R('ptgp',1960)&&R('magp',1958)&&!R('magp',1959)&&R('usgp',1959).m===11&&R('usgp',1960).m===10,'Аргентина 1953–1958 и 1960, Испания 1951 и 1954, Португалия 1958–1960, Марокко 1958, США 1959 и 1960');
+  CK(['argp','esgp','ptgp','magp','usgp'].every(id=>RACES.filter(r=>r.id===id).every(r=>r.major&&WC_IDS[r.y].includes(id)&&GP_IDS.includes(id))),'все новые этапы — в зачёте чемпионата и большие');
+  CK(WC_IDS[1958].includes('indy')&&/Индианаполис 500/.test(CHAMPS.wc.rules)&&/формульная машина/.test(CHAMPS.wc.rules),'«Индианаполис 500» в зачёте до 1960 года; в правилах сказано про формульную машину');
+  // предел двенадцати гонок: проходные уходят, легендарные остаются
+  let okCap=true,drop=0;for(let y=1930;y<=1960;y++){const L=RACES.filter(r=>r.y===y),maj=L.filter(r=>r.major).length;if(L.length>Math.max(12,maj)&&L.some(r=>!r.major&&R60_DROP.includes(r.id)&&!(r.id==='acerbo'&&y===1957)))okCap=false;}
+  CK(okCap,'в плотный год проходных гонок сверх двенадцати нет');
+  CK(['lemans','indy','monaco','targa','mcrally'].every(id=>RACES.filter(r=>r.id===id&&r.y>=1949).length>=7)&&RACES.filter(r=>r.id==='mille'&&r.y>=1947).length>=10,'Ле-Ман, Индианаполис, Монако, Тарга Флорио, Монте-Карло, «Тысяча миль» — на месте');
+  CK(R('acerbo',1957)&&WC_IDS[1957].includes('acerbo'),'Пескара 1957 года (этап чемпионата) не убрана');
+  // мотогонки вернулись
+  const M=RACES.filter(r=>r.y>=1949&&raceMoto(r));CK(M.length>=24&&[1949,1952,1955,1958,1960].every(y=>M.some(r=>r.y===y)),'мотоциклетный зачёт в 1949–1960 годах есть каждый год ('+M.length+' гонок)');
+  CK(raceMoto(R('swissgp',1949))&&!raceMoto(R('swissgp',1950))&&raceMoto(R('swissgp',1954))&&raceMoto(R('begp',1955))&&raceMoto(R('itgp',1960))&&!raceMoto(R('begp',1947)),'Спа и Монца — с 1949 года, Бремгартен — 1949 и 1951–1954');
+  const rr=raceRule(R('begp',1955));CK(rr.cars===4&&rr.motos===3&&/мотогонкам/.test(rr.txt)&&raceRule(R('bgp',1955)).motos===0,'заявка: четыре машины и три мотоцикла; в Британии мотоциклетного зачёта нет');
+  // трассы пятидесятых — разные
+  const tc=id=>trackCfg(R(id,1958)||R(id,1954)),sig=id=>{const c=tc(id);return [c.curvy,c.hilly,c.len,c.width||0].join('/');},ids=['bgp','nlgp','begp','gpacf','swissgp','esgp','ptgp','magp','argp'];
+  CK(new Set(ids.map(sig)).size===ids.length,'у девяти трасс девять разных характеров: '+ids.map(id=>id+' '+sig(id)).join(', '));
+  CK(tc('bgp').hilly<0.05&&tc('begp').hilly>0.6&&tc('gpacf').curvy<0.2&&tc('swissgp').curvy>0.7,'Сильверстоун плоский, Спа холмистая, Реймс — прямые, Бремгартен — повороты');
+  CK(trackCfg(R('bgp',1955)).width!==trackCfg(R('bgp',1956)).width&&trackCfg(R('usgp',1959)).hilly<trackCfg(R('usgp',1960)).hilly,'Эйнтри не как Сильверстоун, Риверсайд не как Себринг');
+  CK(trackCfg(R('gpacf',1934)).curvy===0.6,'довоенные Гран-при не тронуты');
+  // формульная машина
+  CK(formulaAt(1933)===null&&formulaAt(1934).id==='f34'&&formulaAt(1946).id==='f38'&&formulaAt(1950).id==='f47'&&formulaAt(1960).id==='f54','формулы: 1934, 1938, 1947, 1954');
+  CK(formulaNext(1932).id==='f34'&&formulaNext(1931)===null&&formulaNext(1952).id==='f54','новая формула известна за два года');
+  s.y=1950;s.m=2;const gp=R('bgp',1950),md=s.models[0];CK(formulaRace(gp)&&!formulaRace(R('indy',1950))&&!formulaRace(R('lemans',1950))&&!formulaRace(R('gpacf',1925)),'формульные гонки — Гран-при с 1934 года; Индианаполис и Ле-Ман — нет');
+  s.rdept=1;CK(!formulaOk(s,gp,md)&&!prepAllowed(3,s,gp,md)&&prepAllowed(2,s,gp,md),'без машины подготовки «Формульная машина» нет');
+  CK(formPreview(s,'f47').why!=='','без заводской команды проект не начать: '+formPreview(s,'f47').why);
+  s.rdept=2;s.cash=1e9;s.rd.lvl=8;s.rd.projs=[];md.status='prod';const P=formPreview(s,'f47');CK(P&&!P.why&&P.cost>0&&P.mo>=1,'с командой — можно: '+P.cost+', '+P.mo+' мес.');
+  CK(formStart(s,'f47')&&formBusy(s,'f47')&&!formStart(s,'f47'),'проект пошёл в КБ; второй такой же начать нельзя');
+  const card=formulaCardHTML(s);CK(/id="sec-formula"/.test(card)&&/строится/.test(card)&&/Формула-1/.test(card),'карточка в «Гонках»: строится');
+  const pj=formBusy(s,'f47');s.rd.projs=[];formDone(s,pj);s.pending=[];CK(s.formula&&s.formula.f47&&formulaCar(s)&&formulaOk(s,gp,md)&&prepAllowed(3,s,gp,md),'проект готов — на Гран-при открыта «Формульная машина»');
+  CK(!prepAllowed(3,s,R('lemans',1950),md)&&!prepAllowed(3,s,R('indy',1950),md),'в Ле-Мане и Индианаполисе её нет');
+  const a2=carStats(md,2,1950),a3=carStats(md,3,1950);CK(a3.vmax>a2.vmax&&a3.kg<a2.kg&&a3.hp>a2.hp,'формульная быстрее и легче заводского гоночного кузова: '+Math.round(a2.vmax*3.6)+' → '+Math.round(a3.vmax*3.6)+' км/ч, '+Math.round(a2.kg)+' → '+Math.round(a3.kg)+' кг');
+  CK(PREP.length===4&&PREP[3].cost>PREP[2].cost&&prepOf(md,3).name==='Формульная машина','подготовка стоит дороже заводской');
+  s.y=1954;s.m=0;s.pending=[];formulaTick(s);CK(s.pending.some(e=>/Новая формула Гран-при/.test(e.title))&&!formulaCar(s)&&!formulaOk(s,R('bgp',1954),md),'1954 год: новая формула, прежняя машина не допускается, газета сказала');s.pending=[];
+  const tip=formulaTip(s);CK(tip&&tip.F.id==='f54'&&formulaRace(tip.rc),'помощник: впереди Гран-при, а машины нет');CK(adviceList(s).some(x=>/формульные машины/.test(x.text)),'совет «Гран-при выигрывают формульные машины»');
+  // рекордная машина: два авиамотора и кузов-капля
+  CK(REC_ENG.ae2&&REC_ENG.ae2.y===1937&&REC_BODY.full&&REC_BODY.full.y===1938,'рекордный образец: «Два авиамотора» (1937) и «Кузов-капля с закрытыми колёсами» (1938)');
+  s.y=1936;CK(recOptOk(s,'eng','ae2')!==''&&recOptOk(s,'body','full')!=='','раньше срока вариантов нет');
+  const fs=require('fs'),G0=G;G=migrate(JSON.parse(fs.readFileSync('/home/claude/work/saves/ford_1944.json','utf8')));G.air={lv:1,tech:{},models:[],rd:[]};G.y=1938;
+  const x1=recBuild(G,{eng:'ae',body:'stream'}),x2=recBuild(G,{eng:'ae2',body:'stream'}),x3=recBuild(G,{eng:'ae2',body:'full'}),w=recHist('lsr',1938.99)[1];
+  CK(x2.hp===2*x1.hp&&x2.v>x1.v&&x3.v>x2.v&&x2.kg>x1.kg,'два авиамотора — вдвое больше сил и больше скорость; кузов-капля ещё быстрее');
+  CK(Math.abs(x2.v-w)/w<0.06&&x3.v>w&&x3.v<w*1.2,'по мерке истории: два мотора с обтекаемым кузовом — '+x2.v+' км/ч, с кузовом-каплей — '+x3.v+' при рекорде '+w);
+  G.y=1947;const x4=recBuild(G,{eng:'ae2',body:'full'});CK(x4.v>600&&x4.v<950,'1947 год: больше 600 км/ч берёт только такая машина ('+x4.v+')');
+  const one=recBuild(G,{eng:'one',body:'full'});CK(one.v<recHist('lsr',1947.99)[1],'своим мотором рекорд 1947 года не взять: '+one.v+' км/ч');G=G0;}
+// ===== шаг 8 (ТЗ, раздел 8): свой узел рисуется по историческому — свой «Средний танк» не грузовик =====
+{seed(81);BOTS_OFF=true;newGame('ford','us','Форд Мотор','normal','Модель V');run(2);G.pending=[];const s=G;s.y=1941;s.m=0;s.rd.lvl=10;s.xp=s.xp||{};
+  const mk=(b,extra)=>Object.assign({id:900+Math.floor(Math.random()*90),name:'Проба',e:s.models[0].e,g:s.models[0].g,c:s.models[0].c,k:s.models[0].k,w:s.models[0].w,t:'t0',b,status:'prod',paint:'#555',eq:[]},extra||{});
+  const tank=mk('b39'),sp0=modelSpec(tank,0,1941,{}),k0=workKind60(sp0);CK(k0==='mtank','исторический «Средний танк» — рисунок танка');
+  // свой кузов на основе танка: у него свой номер
+  const x0=byId(BODIES,'b39'),own=Object.assign({},x0,{id:'ownb901',own:1,base:'b39',name:'Форд Мотор: танк №1',k:'b'});OWN_MAP[own.id]=own;OWN_ARR[own.id]=BODIES;
+  CK(byId(BODIES,'ownb901')===own&&bodyRoot('ownb901')==='b39'&&bodyRoot('b39')==='b39'&&bodyRoot('b3')==='b3','корень своего узла — исторический узел');
+  const own2=Object.assign({},own,{id:'ownb902',base:'ownb901',name:'танк №2'});OWN_MAP[own2.id]=own2;OWN_ARR[own2.id]=BODIES;CK(bodyRoot('ownb902')==='b39','корень находится и через две доработки');
+  const t2=mk('ownb902'),sp=modelSpec(t2,0,1941,{});CK(workKind60(sp)==='mtank'&&sp.key!==undefined,'свой «Средний танк» в трёхмерном виде — танк, а не грузовик: '+workKind60(sp));
+  CK(carStyle(t2,0,1941,true)===carStyle(tank,0,1941,true),'стиль своего кузова — как у исторического');
+  const svg=carSVG60(t2,{}),svg0=carSVG60(tank,{});CK(svg&&svg0&&svg.length>500,'плоский рисунок своего танка есть (раньше — пусто, и рисовался грузовик)');
+  const x35=byId(BODIES,'b35'),r1=Object.assign({},x35,{id:'ownb903',own:1,base:'b35',k:'b'});OWN_MAP[r1.id]=r1;OWN_ARR[r1.id]=BODIES;CK(carStyle(mk('ownb903'),0,1950,true)==='sport'&&workKind60(modelSpec(mk('ownb903'),0,1950,{}))==='roadster','свой родстер — родстер');
+  // доработка видна: свой закрытый кузов, заметно обтекаемее исторического, рисуется обтекаемым
+  const sedId=BODIES.find(x=>!x.own&&!x.truck&&!x.moto&&x.y<=1930&&carStyle(mk(x.id),0,1933,true)==='sedan').id,xs=byId(BODIES,sedId);
+  const sa=Object.assign({},xs,{id:'ownb904',own:1,base:sedId,k:'b',cd:xs.cd*0.9}),sb=Object.assign({},xs,{id:'ownb905',own:1,base:sedId,k:'b',cd:xs.cd*0.97});[sa,sb].forEach(x=>{OWN_MAP[x.id]=x;OWN_ARR[x.id]=BODIES;});
+  const pa=modelSpec(mk('ownb904'),0,1933,{}),pb=modelSpec(mk('ownb905'),0,1933,{}),p0=modelSpec(mk(sedId),0,1933,{});
+  CK(pa.aero===1&&workKind60(pa)==='stream'&&pa.key!==p0.key,'свой седан на 10 % обтекаемее исторического — рисуется обтекаемым');
+  CK(!pb.aero&&workKind60(pb)===''&&!p0.aero,'на 3 % — облик прежний; исторический кузов не меняется');
+  CK(!modelSpec(mk('ownb904'),2,1933,{}).aero,'гоночная подготовка — свой облик, без подмены');delete OWN_MAP.ownb904;delete OWN_MAP.ownb905;
+  // танк не предлагается основой легкового кузова
+  const B=ownBaseList(s,'b',false),kinds=new Set(B.map(x=>bodyKind(x)));const GR=ownBaseGroups(s,'b',false);
+  CK(GR.length>=2&&GR.every(g=>g.n),'основы кузова разложены по видам техники ('+GR.map(g=>g.n).join(', ').slice(0,90)+')');
+  ownDraftInit(s,'b',false);const b0=byId(BODIES,ownDraft.base);CK(b0&&!['ltank','mtank','armored','crawler','tractor'].includes(bodyKind(b0)),'основа по умолчанию — не танк и не трактор: '+(b0&&b0.name));
+  delete OWN_MAP.ownb901;delete OWN_MAP.ownb902;delete OWN_MAP.ownb903;}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);

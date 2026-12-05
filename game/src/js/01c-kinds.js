@@ -29,6 +29,9 @@ BODIES.push(
   {id:'b29',name:'Лёгкий танк',y:1917,q:60,c:9400,kg:5200,cd:3.0,cg:0.9,cx:2.6,truck:true,seats:2,pay:0.3,pk:11,closed:1,comf:0.6,kind:'ltank',art:'ltank',mil:1,arm:2,trk:1,crew:2,note:'Renault FT (1917): вращающаяся башня, мотор сзади — схема всех танков после него; построено больше трёх тысяч'}
 );
 // Вид техники кузова: у прежних грузовых — фургон и грузовик
+// 0.61 (ТЗ, раздел 8): свой узел рисуется по историческому, от которого он произошёл (свой «Средний танк» рисовался грузовиком:
+// рисунки выбираются по номеру кузова, а у своего узла номер свой)
+function bodyRoot(id){let g=0,x;while(g++<8&&typeof OWN_MAP!=='undefined'&&(x=OWN_MAP[id])&&x.base&&x.base!==id)id=x.base;return id;}
 function bodyKind(b){return b?b.kind||(b.truck?(b.id==='b6'?'van':'truck'):b.moto?((b.seats||1)>1?'moside':'moto'):''):'';}
 // Группы видов — первый шаг конструктора. ic — значок, who — кто покупает
 const KIND_GRP={

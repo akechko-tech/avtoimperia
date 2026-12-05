@@ -41,7 +41,7 @@ function raceCarsFor(s,rc){const mo=raceMoto(rc);return s.models.filter(m=>m.sta
 // 0.33: менеджер команды выставляет машины; мотоциклы — когда машин нет (у мотомастерской), и тогда шансы и призы — по классу мотоциклов
 function mgrCarsFor(s,rc){const L=raceCarsFor(s,rc),c=L.filter(m=>!isMoto(m));return c.length?c:L;}
 function raceRank(md,rc){const st=carStats(md,2,rc.y);return st.vmax*(0.55+0.45*st.rel)/(1+st.acc/60);}
-function prepAllowed(p,s,rc,md){return p<2||((s.rdept||0)>=1&&!(md&&isTruck(md)));}
+function prepAllowed(p,s,rc,md){if(p===3)return typeof formulaOk==='function'&&formulaOk(s,rc,md);return p<2||((s.rdept||0)>=1&&!(md&&isTruck(md)));}
 function defaultEntry(s,rc,taken,kind){
   // 0.34: первый экипаж — автомобиль, если он есть (главный зачёт и призы — у машин); мотоцикл — кнопкой «Ещё мотоцикл»
   if(!kind)kind=raceCarsFor(s,rc).some(m=>!isMoto(m))?'car':'moto';
@@ -49,7 +49,7 @@ function defaultEntry(s,rc,taken,kind){
   // свободных своих пилотов нет — предложить лучшего свободного гонщика на одну гонку
   // 0.22: хозяин сам не гонщик (Бенц, Пежо, Форд) — сначала пилот команды или приглашённый, «сам» — в последнюю очередь
   {const d=availDrivers(s).filter(x=>!taken.includes(x.id)).sort((a,b)=>b.sk-a.sk)[0];if(d&&(!free.length||!racer&&free[0]==='me'&&d.sk>pioSk(s)+0.1&&s.cash>driverRaceFee(d,s)*4))free.unshift(d.id);}
-  return {drv:free[0]||null,car:cars[0]?cars[0].id:null,prep:(s.rdept||0)>=1&&!['rally','endurance'].includes(rc.t)?2:1,tyre:rc.km>600&&!cfg.pits?'hard':'soft',gear:['oval','sprint'].includes(rc.t)?1:rc.t==='hill'?-1:0};
+  return {drv:free[0]||null,car:cars[0]?cars[0].id:null,prep:kind!=='moto'&&cars[0]&&typeof formulaOk==='function'&&formulaOk(s,rc,cars[0])?3:(s.rdept||0)>=1&&!['rally','endurance'].includes(rc.t)?2:1,tyre:rc.km>600&&!cfg.pits?'hard':'soft',gear:['oval','sprint'].includes(rc.t)?1:rc.t==='hill'?-1:0};
 }
 function drvObj(id){return id&&id!=='me'?DRIVERS.find(d=>d.id===id):null;}
 function entryCost(rc,e,s){const d=drvObj(e.drv),hire=d&&!(s.drivers||[]).includes(d.id)?driverRaceFee(d,s):0,fee=raceFee(rc),md=(s.models||[]).find(m=>m.id===e.car),prep=prepCost(rc,e.prep,s,md);return {fee,prep,hire,total:fee+prep+hire};}
