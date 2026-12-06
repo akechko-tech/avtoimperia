@@ -188,9 +188,12 @@ function brandFc(md,s,p){const r=demandAll(s,{id:md.id,price:p}),cr=techLv(s,'cr
   for(const c in wm){const cap=motoDealerCap(s,c);fcM[c]=wm[c]>cap&&wm[c]>0?cap/wm[c]:1;}
   const wantM=act.map(m=>{let d=0;for(const c in r.by[m.id])d+=r.by[m.id][c]*cr;return d;}),dem=act.map(m=>{const F=isMoto(m)?fcM:fcC;let d=0;for(const c in r.by[m.id])d+=r.by[m.id][c]*cr*F[c];return d;});
   // мощность — как в ходе месяца: на потоке мотоциклов мотоцикл занимает меньше места
-  const cx=act.map(m=>isMoto(m)?complexity(m)*motoCxK(s):complexity(m)),cap=capEff(s),need=dem.reduce((a,d,i)=>a+(act[i].status==='sale'?0:d*cx[i]),0),kC=need>0?Math.min(1,cap/need):1;
+  // 0.61: в войну прогноз считал весь завод и запрещённые легковые — «продажи ≈ 150 тыс. в месяц», а продавалось несколько десятков.
+  // Теперь, как в ходе месяца: цеха армии не в счёт, запрещённую модель не делают — продаётся только то, что есть на складе.
+  const wSh=typeof w2Share==='function'?w2Share(s):null,milK=wSh!=null?wSh:(s.military&&typeof isWar==='function'&&isWar(s.y,s.m,s.country)?0.4:0),banned=typeof w2Banned==='function'?m=>w2Banned(s,m):()=>false;
+  const cx=act.map(m=>isMoto(m)?complexity(m)*motoCxK(s):complexity(m)),cap=capEff(s)*(1-milK),need=dem.reduce((a,d,i)=>a+(act[i].status==='sale'||banned(act[i])?0:d*cx[i]),0),kC=need>0?Math.min(1,cap/need):1;
   // 0.34: и выручка (для конторы), машины без мотоциклов (для её ставки), гарантия — чтобы считать прибыль после всех расходов
-  let tot=0,self=null,oth=0,rev=0,cars=0,war=0;act.forEach((m,i)=>{const pp=m.id===md.id?p:m.price,sold=m.status==='sale'?Math.min(dem[i],m.stock):dem[i]*kC+Math.min(Math.max(0,m.stock)/4,dem[i]*(1-kC));
+  let tot=0,self=null,oth=0,rev=0,cars=0,war=0;act.forEach((m,i)=>{const pp=m.id===md.id?p:m.price,sold=m.status==='sale'||banned(m)?Math.min(dem[i],Math.max(0,m.stock)):dem[i]*kC+Math.min(Math.max(0,m.stock)/4,dem[i]*(1-kC));
     const uc=unitCost({...m,vol:Math.max(1,sold)},s),mg=pp*(1-dMargin(s))-uc,pr=sold*mg,rv=sold*pp*(1-dMargin(s));tot+=pr;rev+=rv;if(!isMoto(m))cars+=sold;war+=sold*defectRate(s)*pp*0.25*(typeof dvFail==='function'?dvFail(m):1);
     if(m.id===md.id)self={d:sold,want:wantM[i],uc,m:mg,pr,selfRev:rv};else oth+=sold;});
   const F=isMoto(md)?fcM:fcC;

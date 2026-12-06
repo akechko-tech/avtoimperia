@@ -82,13 +82,17 @@ function truckHead(md,s,P){const c=s.country,PT=prefP('truck',c,s),sh=truckUseSh
 /* ---------- прибыль после всех расходов ---------- */
 // постоянные расходы месяца — как в отчёте (13-turn.js): сеть и представительства, содержание завода, проценты, КБ, команда, реклама
 function dlrCostNow(s){return Object.keys(s.dealers||{}).reduce((a,c)=>a+(warCut(s,c)?0:dealerCount(s,c)*dealerUpkeep(s,c)),0)+Object.keys(COUNTRIES).reduce((a,c)=>a+(warCut(s,c)?0:impUpkeep(s,c)),0);}
-function fixedNow(s){const L=s.last||{};return {dlr:dlrCostNow(s),ovh:plantOverhead(s)*(s.shifts>1?1.1:1),int:(s.loan||0)*loanRate(s)/12,
+// 0.61: в войну содержание цехов, занятых заказом, армия возвращает, а сверху платит вознаграждение — как в прошлом месяце.
+// Раньше прогноз «после всех расходов» и «нетто модели» вешали содержание всего завода на гражданские модели, а денег армии не видели.
+function milNow(s){const L=s.last||{};if(!(L.milCap>0)||typeof w2Share!=='function')return {ovh:0,fee:0};const sh=w2Share(s);if(sh==null){return s.military?{ovh:0,fee:Math.max(0,(L.mil||0)-(L.milMat||0)-(L.wage||0)*Math.min(1,(L.milH||0)/Math.max(1,L.hrsUsed||0)))}:{ovh:0,fee:0};}
+  return sh>0?{ovh:L.milOvh||0,fee:L.milFee||0}:{ovh:0,fee:0};}
+function fixedNow(s){const L=s.last||{},ML=milNow(s);return {mil:ML.fee,wtax:ML.fee>0?(L.wtax||0):0,dlr:dlrCostNow(s),ovh:Math.max(0,plantOverhead(s)*(s.shifts>1?1.1:1)-ML.ovh),int:(s.loan||0)*loanRate(s)/12,
   rd:rdUpkeep(s)+(typeof kitUpkeep==='function'?kitUpkeep(s,'kb'):0),team:(typeof teamUpkeep==='function'?teamUpkeep(s)+kitUpkeep(s,'team'):0)+(typeof driverPayroll==='function'?driverPayroll(s):0),ad:s.ad||0,
   // то, что идёт само: кредитная компания, дивиденды дочерних, лицензии — как в прошлом месяце
   fin:(L.finInc||0)-(L.finBad||0)+(L.div||0)+(L.lic||0)+(L.licIn||0)-(L.turn||0)-(L.maBur||0),sto:s.models.reduce((a,md)=>a+Math.max(0,md.stock)*matCost(md,s),0)*0.01};}
 // f — прогноз марки (brandFc): выручка, машины, гарантия; контора — по admRate от прогнозной выручки и выпуска
 function fcAfter(s,f){const F=fixedNow(s),rev=f.rev||0,admK=admRate(s,{made:Math.round(f.cars||0)}),adm=admK*rev;
-  const pre=(f.brand||0)-adm-F.dlr-F.ovh-F.int-F.rd-F.team-F.ad-(f.war||0)-F.sto+F.fin,tax=pre>0?pre*taxRate(s.y):0,part=pre-tax>0&&s.partners&&s.partners.length?(pre-tax)*partnersShare(s):0;
+  const pre=(f.brand||0)-adm-F.dlr-F.ovh-F.int-F.rd-F.team-F.ad-(f.war||0)-(F.wtax||0)-F.sto+F.fin+(F.mil||0),tax=pre>0?pre*taxRate(s.y):0,part=pre-tax>0&&s.partners&&s.partners.length?(pre-tax)*partnersShare(s):0;
   return {after:pre-tax-part,pre,adm,admK,rev,F,tax,part,fixed:F.dlr+F.ovh+F.int+F.rd+F.team+F.ad};}
 // 0.48: нетто по модели (отзыв: «как изменится нетто результат именно по этой модели — с учётом аллокации на неё административных
 // и общих расходов»): маржа с её продаж минус её доля общих расходов — контора, сеть и представительства, содержание завода,

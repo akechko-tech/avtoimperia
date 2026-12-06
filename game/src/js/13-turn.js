@@ -54,7 +54,7 @@ function step(){
   const milRes=w2!=null&&milCap>0,needCiv=want.reduce((a,w,i)=>a+w*cxU[i],0),needCap=needCiv+milCap;
   const kCap=milRes?(needCiv>0?Math.min(1,capCiv/needCiv):1):needCap>0?Math.min(1,cap/needCap):1,kCapM=kCap;
   const needH=want.reduce((a,w,i)=>a+w*hrs[i]*kCap,0)+milCap*(milRes?1:kCap)*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);
-  if(s.staffAuto){const target=Math.ceil(needH/hpw*1.02);let d=target-s.workers;if(d>0)d=Math.min(d,Math.max(20,Math.round(s.workers*0.5)));else if(d<0)d=Math.max(d,-Math.round(s.workers*0.3));
+  if(s.staffAuto){const target=Math.ceil(needH/hpw*1.02);let d=target-s.workers;if(d>0)d=Math.min(d,Math.max(20,Math.round(s.workers*0.5),s.w2ret&&mi(s)-s.w2ret.m<24?Math.round((s.w2ret.w||0)*0.1):0));/* 0.61: два года после войны отпущенных зовут обратно быстро — до десятой части военного штата в месяц */else if(d<0&&!((s.w2demob||0)>mi(s)))d=Math.max(d,-Math.round(s.workers*0.3));   // 0.61: после конца военных заказов людей отпускают сразу (w2End)
     if(d>0){r.hire=d*8*cpi(s);s.cash-=r.hire;}s.workers=Math.max(lineOn(s,'car')||lineOn(s,'moto')?3:0,s.workers+d);}
   const kLab=needH>0?Math.min(1,s.workers*hpw/needH):1,k=kCap*kLab,kM=k;r.bneck={cap:kCap,lab:kLab,wh:!!r.whCut,load:cap>0?needCap/cap:0,mcap:kCap,mload:cap>0?needCap/cap:0};
   r.capUsed=0;act.forEach((md,i)=>{md._cp={s0:md.stock,o0:md.ordSold||0,cx:cxU[i]};const x=want[i]*(mo[i]?kM:k),made=Math.floor(x+(Math.random()<x%1?1:0));md._cp.m=made;md.lastMade=made;md.made=(md.made||0)+made;md.vol=md.vol?md.vol*0.7+made*0.3:made;md.stock+=made;r.capUsed+=made*cxU[i];if(mo[i])r.mmade=(r.mmade||0)+made;else r.made+=made;r.mat+=made*matCost(md,s);if(md.ramp>0)md.ramp--;});
@@ -275,7 +275,9 @@ const RESP_MIN=50;
 // отдел размером с концерн. Теперь модели дорожают медленнее: каждое удвоение их числа сверх трёх — +1,2% (до шести — как раньше:
 // 4 → +0,5%, 6 → +1,2%; 12 → +2,4%; 25 → +3,7%); мотоцикл — полмодели. Разбор — «как посчитано» у строки «Контора» в финансах.
 // 0.37: выпуск конторы — и мотоциклы (мотоцикл — четверть машины): у мотофирмы раньше было «0 машин в месяц»
-function admParts(s,r){const made=(r&&r.made)||((s.last&&s.last.made)||0),mm=(r&&r.mmade)||((s.last&&s.last.mmade)||0),eq=made+mm*0.25,fmL=Object.keys(s.dealers||{}).filter(c=>c!==s.country&&dealerCount(s,c)>0),
+// 0.61: военная продукция в выпуск конторы не идёт — её бумаги оплачены армией в содержании цехов; раньше полтора миллиона мест
+// военного заказа поднимали долю конторы с гражданской выручки до 16–20%
+function admParts(s,r){const R0=r&&r.made?r:(s.last||{}),made=Math.max(0,(R0.made||0)-(R0.milCap||0)),mm=(r&&r.mmade)||((s.last&&s.last.mmade)||0),eq=made+mm*0.25,fmL=Object.keys(s.dealers||{}).filter(c=>c!==s.country&&dealerCount(s,c)>0),
   P=(s.models||[]).filter(m=>m.status==='prod'),nmM=P.filter(m=>isMoto(m)).length,nmC=P.length-nmM,nm=nmC+nmM*0.5,k=(DIF().org??1)*bn('org');
   const out=0.011*Math.log2(1+eq/400),cty=0.005*fmL.length,mdl=0.012*Math.log2(1+Math.max(0,nm-3)/3);
   return {made,mm,eq,fmL,nmC,nmM,nm,k,base:0.03,out,cty,mdl,total:Math.min(0.25,0.03+k*(out+cty+mdl))};}

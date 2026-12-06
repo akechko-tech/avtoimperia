@@ -1026,6 +1026,8 @@ body.flying{overflow:hidden}
 #flyScreen .f-thr b{font-size:11px;color:var(--brass)}
 #flyScreen .f-stick{position:absolute;right:0;bottom:0;width:56%;height:52%;z-index:4;touch-action:none}
 #flyScreen .f-stick small{position:absolute;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));color:rgba(255,255,255,.45);font-size:10px}
+.f-hold{position:absolute;z-index:6;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(10,20,36,.5);color:rgba(255,255,255,.8);font-size:11px;touch-action:manipulation}
+.f-hold.on{border-color:#d9b25a;color:#f3d38a}
 #flyScreen .f-base{position:absolute;right:70px;bottom:90px;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:rgba(5,12,22,.18);pointer-events:none}
 #flyScreen .f-stick:not(.on) .f-base{left:auto!important;top:auto!important;margin:0;opacity:.55}
 #flyScreen .f-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(201,164,92,.75);border:2px solid rgba(255,255,255,.6)}
