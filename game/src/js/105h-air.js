@@ -387,6 +387,7 @@ function airMinistry(c,t,role){const sea=role==='sea';
   return 'Военное министерство';}
 function airResolve(s,key){const A=s.air;if(!A)return false;const [,cmd,id]=key.split(':'),md=id?A.models.find(m=>String(m.id)===id):null;
   if(cmd==='ev'){s.pending.shift();tab='race';save();render();try{openAirEv(key.slice(7));}catch(e){console.warn(e);}return true;}
+  if(cmd==='front'){s.pending.shift();tab='race';save();render();try{document.getElementById('sec-front').scrollIntoView();}catch(e){}return true;}
   if(cmd==='design'){s.pending.shift();tab='models';save();render();try{openAirDesigner();}catch(e){console.warn(e);}return true;}
   if((cmd==='fly'||cmd==='test')&&md&&!airCanTest(md)){s.pending.shift();save();render();return true;}
   if(cmd==='fly'&&md){s.pending.shift();save();render();if(typeof flyTest==='function'&&flyTest(md))return true;const res=airTestAuto(s,md,airHeroFlies(s)?'hero':airBestPilot(s).id);airFlightNews(s,md,res);save();render();return true;}

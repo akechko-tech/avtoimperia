@@ -74,8 +74,10 @@ function raceByKey(k){if(!RACE_BY_KEY.__n||RACE_BY_KEY.__n!==RACES.length){for(c
 /* ---------- накопители ---------- */
 // старое сохранение: сколько в годовой выручке издержек армии, не записано. В войну и два года после неё всё, что выше нынешней
 // мирной выручки за год, — военный оборот (оценка для перехода; дальше счёт точный)
-function milTurn0(s,W,r){try{if(!s||s.y<1914||s.y>1955)return 0;const t=s.y*12+s.m,L=(typeof W2!=='undefined'&&W2[s.country]&&W2[s.country].per)||[];let near=s.y<=1920;
-    L.forEach(p=>{if(t>=p.a[0]*12+p.a[1]&&t<=p.b[0]*12+p.b[1]+24)near=true;});if(!near)return 0;
+function milTurn0(s,W,r){try{if(!s||s.y<1914||s.y>1955)return 0;const t=s.y*12+s.m,L=(typeof W2!=='undefined'&&W2[s.country]&&W2[s.country].per)||[];
+    // только там, где военный заказ был: идёт сейчас (или шёл в прошлом месяце) либо эта партия видела войну 1937–1945 годов и с её конца прошло не больше двух лет
+    let near=!!(s.military||(r&&r.mil>0));const saw=s.w2seen&&Object.values(s.w2seen).some(S=>S&&Object.keys(S).some(k=>/^p[0-9]/.test(k)));
+    if(saw)L.forEach(p=>{if(t>=p.a[0]*12+p.a[1]&&t<=p.b[0]*12+p.b[1]+24)near=true;});if(!near)return 0;
     const R=r.air,civ=12*((r.rev||0)/Math.max(0.5,1-dMargin(s))+(r.ord||0)+(r.dump||0)+(R?(R.rev||0)+(R.ord||0)+(R.lic||0):0)+Math.max(0,(r.mil||0)-(r.milMat||0)-(r.milLab||0)-(r.milOvh||0)));return Math.max(0,(W.my.r12||0)-civ);}catch(e){return 0;}}
 function worldInit(s){return s.world={v:4,since:mi(s),hp:0,rev:0,sport:0,firsts:0,co:{},cu:{},sd:{},my:{hp:0,rev:0,r12:0,hpY:0,hpPeak:0,cu:{}},fh:{}};}
 function wco(W,n,c){let o=W.co[n];if(!o)o=W.co[n]={hp:0,rev:0,sport:0,firsts:0,r12:0,cu:{},c:c||''};else if(c&&!o.c)o.c=c;return o;}

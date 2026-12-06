@@ -12,14 +12,16 @@ const FR_T={patrol:{n:'Барьерный патруль',ico:'⚔',role:['fight
 // 0.61: в 1943 году на фронте игрока встречали «Фоккеры D.VII» и «Румплеры» 1916–1918 годов — у аэропланов тридцатых и сороковых
 // в таблице не была записана страна. Страны записаны (AIR_RIVAL_C); немецкого разведчика и бомбардировщика тех лет в таблице нет —
 // вместо машины на двенадцать лет старше летит истребитель того же времени; реактивные до 1946 года на фронт игрока не выходят.
-function frFoeMd(s,role,t){const foeDe=s.country!=='de',pick=ro=>{const L=(AIR_RIVAL[ro]||[]).filter(e=>e[0]<=t+0.01&&((AIR_RIVAL_C[e[1]]==='de')===foeDe)&&(t>=1946||!(e[2]&&e[2].f==='fj')));return L[L.length-1];};
+function frFoeMd(s,role,t,foeDe0){const foeDe=foeDe0!==undefined?foeDe0:s.country!=='de',pick=ro=>{const L=(AIR_RIVAL[ro]||[]).filter(e=>e[0]<=t+0.01&&((AIR_RIVAL_C[e[1]]==='de')===foeDe)&&(t>=1946||!(e[2]&&e[2].f==='fj')));return L[L.length-1];};
   let e=pick(role);if(role!=='fight'){const f=pick('fight');if(f&&(!e||f[0]-e[0]>12))e=f;}
   if(e)return {...e[2],role,name:e[1]};const any=(AIR_RIVAL[role]||[]).filter(x=>x[0]<=t+0.01);const q=any[any.length-1]||(AIR_RIVAL.recon||[])[0];return {...q[2],role,name:q[1]};}
 function frFoeC(s,t){if(s.country!=='de')return 'de';return t<1917.3?'fr':['fr','uk'][Math.floor(t*7)%2];}
 function frHasFighters(t){return t>=1915.3;}
 // вылеты месяца: по ролям ваших военных аэропланов
 function frModels(s,roles){return (s.air.models||[]).filter(m=>roles.includes(m.role)&&(m.status==='prod'||m.status==='tool'||m.status==='sale'||(m.status==='proto'&&m.flown)||m.lic));}
-function frMissions(s){const A=s.air;if(!A||!A.lv||!airWarOn(s.country,tNow(s)))return [];const T=mi(s),t=tNow(s),r=mulberry32(hashStr(s.country+'|front|'+T));
+function frMissions(s){const A=s.air;if(!A||!A.lv||!airWarOn(s.country,tNow(s)))return [];
+  if(typeof frHistOn==='function'&&frHistOn(s))return frHistNow(s);   // 0.61: исторические операции вместо ежемесячных случайных вылетов (43o-frhist61.js)
+  const T=mi(s),t=tNow(s),r=mulberry32(hashStr(s.country+'|front|'+T));
   let types=Object.keys(FR_T).filter(k=>frModels(s,FR_T[k].role).length&&(frHasFighters(t)||k==='recon'||k==='bomb')&&!(k==='balloon'&&t>=1930));/* 0.61: аэростаты наблюдения — Первая мировая */if(!frHasFighters(t)&&frModels(s,['recon','fight','train','sport']).length&&!types.includes('recon'))types.push('recon');
   types=types.sort(()=>r()-0.5).slice(0,3);
   return types.map((k,i)=>({id:T+'_'+k,k,T,foes:k==='intercept'?1:k==='balloon'?(t>=1917?1:0):k==='recon'?(t>=1915.3?1+(r()<0.4?1:0):1):k==='bomb'?(t>=1916?1+(r()<0.5?1:0):0):1+(r()<0.45?1:0)+(t>=1917&&r()<0.3?1:0),
@@ -29,31 +31,32 @@ function frStatus(s,m){const F=(s.air.front||{});return F[m.id]||null;}
 function airFrontHTML(s){const A=s.air,t=tNow(s),L=frMissions(s),F=A.fr||{v:0,n:0,lost:0};
   const era=t<1915.3?'Война 1914 года: аэропланы — глаза армии; лётчики стреляют друг в друга из карабинов и пистолетов.':t<1916.3&&s.country!=='de'?'«Бич Фоккера»: немецкий моноплан стреляет через винт — у союзников такого пулемёта ещё нет.':t<1917.4?'Над Верденом и Соммой — первые отряды истребителей и первые асы.':t<1917.5?'«Кровавый апрель»: «Альбатросы» господствуют в небе.':'Тысячи аэропланов над фронтом: SPAD, «Кэмелы», «Фоккер D.VII».';
   const pv=Object.entries(A.pv||{}).filter(([,v])=>v>0).map(([id,v])=>{const P=id==='hero'?{n:PIONEERS[s.pioneer].name}:AIR_PILOTS.find(x=>x.id===id)||{n:id};return `${esc(P.n)} — ${v} ${v>=5?'(ас)':''}`;}).join(', ');
-  const rows=L.map(m=>{const T=FR_T[m.k],st=frStatus(s,m),md=frModels(s,T.role)[0];return `<div class="race-item"><div class="row"><div><h3>${T.ico} ${T.n}</h3><p class="small muted">${T.d}${m.foes?` Противник: ${m.foes} × ${esc(frFoeMd(s,m.k==='intercept'?'recon':'fight',t).name)}${m.ace?' — говорят, ведёт сам ас':''}.`:''}</p>
+  const hist=typeof frHistOn==='function'&&frHistOn(s),nx=hist?frHistNext(s):null;
+  const rows=L.map(m=>{const T=FR_T[m.k],st=frStatus(s,m);return `<div class="race-item"><div class="row"><div><h3>${T.ico} ${esc(frName(m))}</h3>${m.h?`<p class="small" style="color:var(--brass)">${esc(m.h.w)}</p>`:''}<p class="small muted">${esc(frDesc(m))}${m.foes?` Противник: ${m.foes} × ${esc(frFoeFor(s,m,m.k==='intercept'?'recon':'fight',t).name)}${m.ace?' — говорят, ведёт сам ас':''}.`:''}</p>
     ${st?`<p class="small ${st.ok?'good':'bad'}">${esc(st.txt)}</p>`:''}</div>${st?'':`<button class="btn sm primary" data-act="frGo" data-k="${m.k}">Вылет</button>`}</div></div>`;}).join('');
   return `<section class="card" id="sec-front"><h2>⚔ Фронт</h2><p class="small muted" style="margin-top:4px">${t>=1930?'Война в воздухе: истребители прикрывают бомбардировщики и ловят чужие, разведчики снимают позиции противника. Лететь можно самому или послать лётчика авиацеха.':era}</p>
     <p class="small" style="margin-top:6px">Вылетов: ${F.n||0} · побед: <b>${F.v||0}</b> · потерь: ${F.lost||0}${pv?` · ${pv}`:''}</p>
-    ${rows||`<p class="small muted" style="margin-top:8px">Штабу нужны ваши военные аэропланы: истребители, разведчики, бомбардировщики. Постройте их — и вылеты появятся.</p>`}</section>`;}
+    ${rows||(hist?`<p class="small muted" style="margin-top:8px">В этом месяце операций нет: вылеты — только в дни настоящих операций войны, о каждой штаб пришлёт приказ.${nx?` Следующая — ${MONTHS_P[nx.m]} ${nx.y} года.`:' Больше операций в этой войне не будет.'}</p>`:`<p class="small muted" style="margin-top:8px">Штабу нужны ваши военные аэропланы: истребители, разведчики, бомбардировщики. Постройте их — и вылеты появятся.</p>`)}</section>`;}
 // выбор аэроплана и лётчика для вылета
 let FRS=null;
-function openFront(k){const s=G,L=frMissions(s),m=L.find(x=>x.k===k);if(!m)return;const T=FR_T[k],mds=frModels(s,T.role.concat(frHasFighters(tNow(s))?[]:['sport','train'])),pils=airPilotList(s);
+function openFront(k){const s=G,L=frMissions(s),m=L.find(x=>x.k===k);if(!m)return;const T=FR_T[k],mds=frModels(s,frRoles(m).concat(frHasFighters(tNow(s))?[]:['sport','train'])),pils=airPilotList(s);
   FRS=FRS&&FRS.k===k?FRS:{k,md:mds[0]?mds[0].id:null,pid:(airBestPilot(s)||{}).id};const md=mds.find(x=>x.id===FRS.md)||mds[0];
-  openSheet(`<div class="row"><h2>${T.ico} ${T.n}</h2>${X}</div><p class="small" style="margin-top:6px">${T.d}</p>
+  openSheet(`<div class="row"><h2>${T.ico} ${esc(frName(m))}</h2>${X}</div>${m.h?`<p class="small" style="margin-top:6px;color:var(--brass)">${esc(m.h.w)}</p>`:''}<p class="small" style="margin-top:6px">${esc(frDesc(m))}</p>
     <div class="label" style="margin-top:12px">Аэроплан</div>${mds.length?`<div class="chips">${mds.map(x=>`<button class="chip ${md&&x.id===md.id?'on':''}" data-act="frMd" data-v="${x.id}">${esc(x.name)}<small>${airSt(airStats(x,tNow(s)))}</small></button>`).join('')}</div>`:'<p class="small bad">Нет подходящего аэроплана.</p>'}
     <div class="label" style="margin-top:12px">Лётчик</div><div class="chips">${pils.map(p=>`<button class="chip ${FRS.pid===p.id?'on':''}" data-act="frPil" data-v="${p.id}">${esc(p.hero?p.n+' (вы)':p.n)}<small>мастерство ${Math.round(p.sk*100)}${(s.air.pv||{})[p.id]?' · побед '+s.air.pv[p.id]:''}</small></button>`).join('')}</div>
     ${md?`<div class="btns" style="margin-top:14px"><button class="btn primary" data-act="frFly">✈ Лететь (3D)</button><button class="btn" data-act="frAuto">Доверить лётчику</button></div>`:''}`);}
 /* ---------- итог вылета ---------- */
 function frApply(s,m,md,P,r){const A=s.air;A.front=A.front||{};A.fr=A.fr||{v:0,n:0,lost:0};A.pv=A.pv||{};const T=FR_T[m.k],who=P.hero?PIONEERS[s.pioneer].name:P.n;
   A.fr.n++;A.fr.v+=r.v||0;if(r.v)A.pv[P.id]=(A.pv[P.id]||0)+r.v;if(r.lost)A.fr.lost++;
-  md.milRep=clamp((md.milRep||0)+(r.ok?2+(r.v||0)*1.5:-1)+(r.ace?6:0),-40,60);A.fame=clamp(A.fame+(r.ok?1+(r.v||0)*0.5:0)+(r.ace?4:0),0,100);
+  md.milRep=clamp((md.milRep||0)+(r.ok?2+(r.v||0)*1.5:-1)+(r.ace?6:0)+(m.h&&r.ok?3:0),-40,60);A.fame=clamp(A.fame+(r.ok?1+(r.v||0)*0.5:0)+(r.ace?4:0)+(m.h&&r.ok?2:0),0,100);   // 0.61: историческая операция весит больше рядового вылета
   if(r.hurt){if(P.hero)A.heroHurt=mi(s)+r.hurt;else{const p=(A.pil||[]).find(x=>x.id===P.id);if(p)p.hurt=mi(s)+r.hurt;}}
   A.front[m.id]={ok:!!r.ok,txt:r.txt};
   const n=A.pv[P.id]||0,aceNow=r.v&&n>=5&&n-r.v<5;
-  pushEvent({own:1,airId:md?md.id:null,kicker:'Фронт',title:r.ace?`${capF(who)} сбил${airFem(P)?'а':''} аса!`:aceNow?`${capF(who)} — ас: пять побед на «${md.name}»`:r.ok?`${T.n}: задание выполнено`:`${T.n}: неудача`,deck:`${capF(who)} на «${md.name}»`,
-    text:`${r.txt}${r.v?`\nПобед в этом вылете: ${r.v}. Всего у ${P.hero?'вас':who}: ${n}.`:''}\n${r.ok?`Об аэроплане «${md.name}» говорят в отрядах — штаб охотнее заказывает такие.`:`В отрядах ворчат: «${md.name}» не вытянул.`}`},true);}
+  pushEvent({own:1,loud:m.h?1:0,airId:md?md.id:null,kicker:'Фронт',title:r.ace?`${capF(who)} сбил${airFem(P)?'а':''} аса!`:aceNow?`${capF(who)} — ас: пять побед на «${md.name}»`:r.ok?`${frName(m)}: задание выполнено`:`${frName(m)}: неудача`,deck:`${m.h?m.h.w+' · ':''}${capF(who)} на «${md.name}»`,
+    text:`${r.txt}${r.v?`\nПобед в этом вылете: ${r.v}. Всего у ${P.hero?'вас':who}: ${n}.`:''}\n${r.ok?`Об аэроплане «${md.name}» говорят в отрядах — штаб охотнее заказывает такие.`:`В отрядах ворчат: «${md.name}» не вытянул.`}${m.h?`\nКак было в истории. ${m.h.after}`:''}`},true);}
 // без съёмки: по качеству аэроплана против противника, мастерству лётчика и удаче
 function frAuto(k){const s=G,m=frMissions(s).find(x=>x.k===k);if(!m||!FRS)return;const md=s.air.models.find(x=>x.id===FRS.md),P=airPilotList(s).find(p=>p.id===FRS.pid)||airBestPilot(s);if(!md)return;
-  const t=tNow(s),role=md.role,q=airQ(md,t,role).q,foe=airStats(frFoeMd(s,m.k==='intercept'?'recon':'fight',t),t),me=airStats(md,t),r=Math.random;
+  const t=tNow(s),role=md.role,q=airQ(md,t,role).q,foe=airStats(frFoeFor(s,m,m.k==='intercept'?'recon':'fight',t),t),me=airStats(md,t),r=Math.random;
   const edge=(me.v-foe.v)/Math.max(60,foe.v)*1.2+(foe.turn-me.turn)/Math.max(8,foe.turn)*0.6+(me.gun-foe.gun)*0.5+(P.sk-0.7)*1.1-(m.ace?0.25:0);
   const p=clamp(0.5+edge*0.6-(m.foes>1?0.08*(m.foes-1):0),0.12,0.9),ok=r()<p,v=ok&&['patrol','intercept'].includes(m.k)&&m.foes?1+(r()<p*0.4?1:0):0,lost=!ok&&r()<0.35;
   const T=FR_T[m.k],txt=ok?{patrol:'Патруль прошёл над окопами: вражеский аэроплан сбит, остальные ушли.',intercept:'Разведчик сбит над нашими позициями — снимки сгорели вместе с ним.',balloon:'Аэростат вспыхнул факелом, наблюдатели выпрыгнули с парашютами.',recon:'Все три снимка — в штабе: батареи врага на карте.',bomb:'Бомбы легли на пути и склады станции — пожар виден с наших окопов.'}[m.k]
@@ -113,9 +116,9 @@ function frAI(a,dt,M){const me=FL.me,c=a.ctl;if(a.crash)return;
   const aim=v3n([tp[0]-a.p[0],tp[1]-a.p[1],tp[2]-a.p[2]]);frGuns(a,dt,frBurst(ai,dt,dist<380&&d3(aim,a.fw)>0.993-(1-ai.sk)*0.006),M);}
 function s_foeDir(){return 1;}// враг — на севере (z больше линии фронта)
 function frMission(cfg,M){const s=G,t=tNow(s),md=cfg.md,P=cfg.pil,m=cfg.fm,T=FR_T[m.k],fz=FW_SC.front.front.z,me=()=>FL.me;
-  M.title=T.n;M.place='front';M.mood=['clear','cloudy','cloudy','overcast','morning'][hashStr(m.id)%5];M.parked=[{...md,paint:md.paint}];M.warpMax=4;M.guns=true;M.bombs=airParts(md).a.bomb>0&&m.k==='bomb';M.foes=[];M.side=0;
+  M.title=frName(m);M.place='front';M.mood=['clear','cloudy','cloudy','overcast','morning'][hashStr(m.id)%5];M.parked=[{...md,paint:md.paint}];M.warpMax=4;M.guns=true;M.bombs=airParts(md).a.bomb>0&&m.k==='bomb';M.foes=[];M.side=0;
   M.start={x:-60,z:-380,hdg:0};M.kills=0;M.obj=0;M.hits=0;
-  const foeC=frFoeC(s,t),mk=(role,o)=>{const fm=frFoeMd(s,role,t);fm.paint=o.ace?'#b31d1d':s.country==='de'?(t<1917?'#b7bcc0':'#6c6a40'):(t<1916.5?'#b7a988':['#6c6a40','#7a5a3a','#5a6a4a'][Math.floor(Math.random()*3)]);
+  const foeC=frFoeCOf(s,m,t),mk=(role,o)=>{const fm=frFoeFor(s,m,role,t);fm.paint=o.ace?'#b31d1d':s.country==='de'?(t<1917?'#b7bcc0':'#6c6a40'):(t<1916.5?'#b7a988':['#6c6a40','#7a5a3a','#5a6a4a'][Math.floor(Math.random()*3)]);
     const a=flCraft(fm,t,{trimK:3,lvlK:1.4,rnd:Math.random});a.md=fm;a.side=1;a.kind=role==='recon'?'recon':'fight';a.hp=1;a.target='me';a.mesh=null;a.c=foeC;a.ai={st:'wait',home:o.home,alt:o.alt,sk:o.ace?0.95:0.55+Math.random()*0.3,see:o.see,track:o.track,i:0};a.ace=o.ace;
     flPlace(a,o.p[0],o.p[2],o.hdg||Math.PI,{h:o.p[1],v:a.st.vc/3.6,thr:0.8});a.gun=frGunOf(fm,a.ai.sk);M.foes.push(a);return a;};
   const gy=()=>FW?FW.S.A.y:60,ace=m.ace?(AIR_ACES.filter(x=>x.c===foeC&&x.y[0]<=t&&x.y[1]>=t)[0]||null):null;
@@ -135,7 +138,7 @@ function frMission(cfg,M){const s=G,t=tNow(s),md=cfg.md,P=cfg.pil,m=cfg.fm,T=FR_
     M.goalT=()=>M.tg.hit?`Попаданий: ${M.tg.hit}. Домой — за линию окопов!`:`Станция — в 6 км за линией фронта. Бомбы: ${M.bombsLeft}. Сбрасывайте над целью (кнопка «Бомбы»).`;M.tgt=()=>M.tg.hit?null:[M.tg.x,undefined,M.tg.z,'станция'];}
   M.onDown=a=>{M.kills++;if(a.kind==='recon'&&m.k==='intercept')M.obj=1;if(m.k==='patrol')M.obj=1;flToast(a.ace?`Сбит ас — ${ace?ace.n:''}!`:'Сбит!','good');if(a.ace)M.aceDown=1;};
   M.onBall=()=>{M.obj=1;flToast('Аэростат горит!','good');frSnd('boom',1);};
-  M.goal=()=>`<b>${T.n}</b><span>${M.goalT()}${(FL.me&&FL.me.gun)?` · патроны ${FL.me.gun.ammo}`:''}</span>`;
+  M.goal=()=>`<b>${esc(M.title)}</b><span>${M.goalT()}${(FL.me&&FL.me.gun)?` · патроны ${FL.me.gun.ammo}`:''}</span>`;
   M.target=()=>{const t2=M.tgt();if(t2)return t2;return [0,undefined,0,'аэродром'];};
   M.board=()=>M.foes.length?`<b>Противник</b>${M.foes.map(a=>`<p>${esc(a.md.name)}${a.ace&&ace?' ('+esc(ace.n)+')':''} — ${a.crash||a.down?'сбит':a.hp<0.5?'подбит':'в воздухе'}</p>`).join('')}`:'';
   M.init=()=>{const a=me();a.side=0;a.gun=frGunOf(md,P.sk);a.mesh=FL.meMesh;M.foes.forEach(f=>{f.mesh=air3dMesh(f.md,t,f.c);});if(M.ball){M.ball.y=Math.max(0,fwHgt(FW.S,M.ball.x,M.ball.z))+750;M.ballMesh=frBallMesh();}};

@@ -105,7 +105,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
    let si=0,li=0;s.pending=[];for(let i=0;i<OWN_SUIT_M+1;i++){s.m++;if(s.m>11){s.m=0;s.y++;}const r={};ownTally(s);ownLegalMonth(s,r);si+=r.suitIn||0;li=r.licIn||0;}
    const fee=ownLicFee(s,F,x),DR=ownDamages(s,F,x,key,'roy',0),L=s.legal.own.find(q=>q.k==='lic'&&q.court);const vd=s.pending.find(e=>/Суд:/.test(e.title));
    CK(si===DR.sum+o.paid&&DR.u>0&&DR.extra===0&&L&&L.until===x.pat.until&&li===fee,'суд об отчислениях выигран: за '+fmtN(DR.u)+' машин с копией '+money(DR.sum)+' разом и '+money(fee)+' в месяц до конца патента');
-   CK(vd&&/Машин с копией/.test(vd.text)&&/0,17 % цены/.test(vd.text)&&!/Столько же сверху/.test(vd.text),'в решении — расчёт: тормоза — 0,17 % цены машины, без удвоения');
+   CK(vd&&/Машин с копией/.test(vd.text)&&/0,17 % цены/.test(vd.text)&&!/сверху/.test(vd.text),'в решении — расчёт: тормоза — 0,17 % цены машины, без удвоения');
    {const u9=x.cpn[key].u;ownTally(s);CK(x.cpn[key].u===u9,'по лицензии суда машины в счёт нарушения больше не идут');}
    CK(vd&&/будет платить/.test(vd.title)&&/Копия остаётся/.test(vd.text),'решение — газетой: '+(vd?vd.title:'нет'));
    CK(F.suitLost!=null,'проигравшая фирма запомнила суд');
@@ -113,7 +113,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
    x.cp={};x.shy={};const lg=G.log.length;Math.random=()=>0.0001;const again=ownCopied(s,{},F,g);Math.random=R9;CK(again===null&&/не решилась/.test(G.log[G.log.length-1].text),'фирма, проигравшая суд, ваш бесспорный патент не перенимает: '+G.log[G.log.length-1].text.slice(0,70));
    F.suitLost=null;let n=0;for(let i=0;i<400;i++){x.cp={};x.shy={[key]:1};s.pending=[];if(ownCopied(s,{},F,g))n++;}s.pending=[];CK(n>90&&n<190,'бесспорный патент перенимают примерно втрое реже: '+n+' из 400');
    // запрет: не меньше двойных отчислений
-   {const A=ownDamages(s,F,x,key,'ban',12),B=ownDamages(s,F,x,key,'roy',12);CK(A.extra===A.roy&&A.sum>B.sum&&A.roy===B.roy,'иск о запрете: отчисления за все машины и столько же сверху ('+money(A.sum)+' против '+money(B.sum)+')');
+   {const A=ownDamages(s,F,x,key,'ban',12),B=ownDamages(s,F,x,key,'roy',12);CK(A.extra===A.roy*2&&A.sum>B.sum&&A.roy===B.roy,'иск о запрете: отчисления за все машины и вдвое сверху — втрое ('+money(A.sum)+' против '+money(B.sum)+')');
     const N=x.cpn[key],u0=N.u,v0=N.v,m0=N.m;N.u=20000;N.v=34200;N.m=200;const C=ownDamages(s,F,x,key,'ban',0);CK(C.m===OWN_BACK_M+OWN_SUIT_M&&C.u<N.u,'старше шести лет до иска — не взыскать: в счёте '+C.m+' мес. из 200');N.u=u0;N.v=v0;N.m=m0;}}
   // свои заграничные отделения — не чужие
   {const fr=(COMPS.fr||[]).find(c=>c.n==='Ford France'),de=(COMPS.de||[]).find(c=>/^Ford/.test(c.n)),ch=COMPS.us.find(c=>c.n==='Chevrolet');
@@ -450,5 +450,37 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
     let st='',T=0,vtd=0,air=true;while(T<600&&!ac.crash){st=flAutoLand(ac,[0,0],30,dt);flStep(ac,dt);T+=dt;if(air&&ac.gnd){air=false;vtd=ac.V;}if(st==='done')break;}
     CK(!ac.crash&&st==='done'&&vtd<ac.Vs*1.35&&Math.hypot(ac.p[0],ac.p[2])<400,'«Сесть» на чистом истребителе 1943 года с 1800 м: '+(ac.crash||st)+', касание '+Math.round(vtd*3.6)+' км/ч при посадочной '+Math.round(ac.Vs*3.6)+', кругов '+((ac.ld&&ac.ld.go)||0));}
   FW=null;}
+/* ================= правки 6 декабря 2026 (третья часть): вызовы в войну, исторические вылеты, сводки с фронта ================= */
+{seed(31);BOTS_OFF=true;newGame('custom','us','','normal','Т',{y0:1940});const s=G;run(3);airInit(s);const A=s.air;A.lv=1;A.cap=60;
+  // вызовы в войну
+  s.y=1943;s.m=3;CK(chalWar(s)&&chalOffers(s).length===0,'страна воюет — соперники пари не предлагают');s.y=1950;s.m=3;CK(!chalWar(s),'в мирное время вызовы возможны');
+  // список операций
+  const ids=new Set(FR_HIST.map(h=>h.id)),C7=['us','uk','fr','de','ru','it','jp'];
+  CK(FR_HIST.length===60&&ids.size===60&&C7.every(c=>FR_HIST.filter(h=>h.cs.includes(c)).length>=4),'исторических операций — '+FR_HIST.length+', у каждой из семи стран не меньше четырёх');
+  CK(FR_HIST.every(h=>FR_T[h.k]&&h.n&&h.w&&h.d.length>60&&h.after.length>60&&/19[1-4][0-9]/.test(h.w)),'у каждой операции — вид вылета, имя, дата и место, задача и «как было в истории»');
+  CK(FR_HIST.every(h=>h.cs.every(c=>airWarOn(c,h.y+h.m/12+0.001))),'каждая операция приходится на месяц, когда страна воюет');
+  {let dup=0;FR_HIST.forEach(a=>FR_HIST.forEach(b=>{if(a!==b&&a.k===b.k&&Math.abs(a.T-b.T)<=FR_HIST_WIN&&a.cs.some(c=>b.cs.includes(c)))dup++;}));CK(dup===0,'у одной страны два вылета одного вида в одно окно не попадают');}
+  // вылеты — только в месяцы операций
+  s.y=1943;s.m=3;let L=frMissions(s);CK(L.length===1&&L[0].h&&L[0].h.id==='us43a'&&L[0].k==='intercept'&&L[0].foes===2&&frName(L[0])==='Операция «Возмездие»','апрель 1943 года, США: один вылет — операция «Возмездие»');
+  CK(frFoeFor(s,L[0],'recon',tNow(s)).name==='Mitsubishi G4M'&&/Зеро/.test(frFoeFor(s,L[0],'fight',tNow(s)).name)&&frFoeCOf(s,L[0],tNow(s))==='jp','противник операции — свой: бомбардировщик G4M и «Зеро», знаки японские');
+  s.m=4;CK(frMissions(s).length===1,'вылет открыт и в следующем месяце');s.m=5;CK(frMissions(s).length===0&&frHistNext(s)&&frHistNext(s).id==='us43b','в июне 1943 года операций нет; следующая — Плоешти');
+  CK(/операций нет/.test(txt(airFrontHTML(s)))&&/Следующая — августе 1943 года/.test(txt(airFrontHTML(s))),'карточка «Фронт» говорит, когда следующая операция');
+  s.y=1944;s.m=5;L=frMissions(s);CK(L.length===2&&L.some(m=>m.h.id==='dday')&&L.some(m=>m.h.id==='us44c'),'июнь 1944 года: день «Д» и Марианские острова — разные виды вылета');
+  // приказ газетой, один раз
+  s.y=1943;s.m=3;A.frSeen={};s.pending=[];frHistNews(s);const o1=s.pending.pop();frHistNews(s);CK(o1&&o1.title==='Операция «Возмездие»'&&/18 апреля 1943/.test(o1.deck)&&/Противник: 2 × Mitsubishi G4M/.test(o1.text)&&!s.pending.length,'приказ на вылет приходит газетой один раз');s.pending=[];
+  // итог — с тем, как было в истории
+  {const md={id:9001,name:'Проба',role:'fight',milRep:0},f0=A.fame;frApply(s,frMissions(s)[0],md,{id:'p1',n:'Лётчик'},{ok:true,v:1,txt:'Сбит.'});const e=s.pending.pop();
+    CK(e&&/Операция «Возмездие»: задание выполнено/.test(e.title)&&/Как было в истории[.] Оба бомбардировщика были сбиты/.test(e.text)&&A.fame>=f0+3,'итог вылета: название операции и «как было в истории»; операция весит больше рядового вылета');s.pending=[];}
+  // Первая мировая и страна без списка
+  s.country='ru';s.y=1914;s.m=8;L=frMissions(s);CK(L.length===1&&L[0].h.id==='n14'&&frRoles(L[0]).includes('sport'),'сентябрь 1914 года, Россия: таран Нестерова — годится и невоенный аэроплан');
+  s.country='se';s.y=1943;s.m=3;CK(!frHistOn(s),'у страны без списка операций — прежние вылеты');s.country='us';
+  // сводки с фронта
+  const nid=new Set(FRONT_NEWS.map(n=>n.id));CK(FRONT_NEWS.length===24&&nid.size===24&&FRONT_NEWS.every(n=>n.img&&n.title&&n.deck&&/Что это значит[.] /.test(n.text)&&HIST_PHOTOS.includes(n.img)),'сводок с фронта — 24; в каждой фото, дата и «что это значит»');
+  CK(['f:1914','f:1939','f:1941','f:1945'].every(id=>REELS[id]&&REELS[id].sh.length>=5&&REELS[id].sh.every(x=>x.c||(x.i&&x.say&&HIST_PHOTOS.includes(x.i)))),'четыре коротких ролика: кадры с фото и текстом диктора');
+  s.y=1941;s.m=11;s.fnSeen={};s.pending=[];frontNewsCheck(s);const n1=s.pending.pop();frontNewsCheck(s);
+  CK(n1&&/Пёрл-Харбор/.test(n1.title)&&/8 декабря США и Британия объявили войну Японии, 11 декабря Германия и Италия/.test(n1.text)&&n1.choices[1][1]==='reel:f:1941'&&(s.reels||[]).includes('f:1941')&&!s.pending.length,'декабрь 1941 года: сводка «кто кому объявил войну» с роликом, один раз');
+  {const D=FRONT_NEWS.map(n=>n.y*12+n.m);CK(D.every((d,i)=>!i||d>D[i-1])&&FRONT_NEWS.filter(n=>n.y<1920).length===10&&FRONT_NEWS.filter(n=>n.y>=1939).length===14,'сводки идут по порядку: десять о Первой мировой, четырнадцать о Второй');}
+  // оборот для бюро в старом сохранении — сразу, до первого хода
+  {const M=s.world.my,r0=M.r12,m0=M.m12;M.r12=8e10;delete M.m12;s.y=1945;s.m=8;s.w2seen={};const b0=bizRev(s);CK(b0===M.r12,'партия, не видевшая войны: оборот не трогаем');s.w2seen={us:{p0:1}};const b=bizRev(s);CK(b<M.r12*0.05,'старое сохранение после войны: оборот для бюро без военных миллиардов ещё до хода ('+Math.round(b)+')');M.r12=r0;M.m12=m0;}}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);
