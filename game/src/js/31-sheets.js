@@ -322,7 +322,7 @@ function openLegacyInfo(){
       <p><b>Бренд</b> — репутация, которой нужно лет двадцать (молодая марка получает часть), легендарные модели (миллион проданных или десять лет на конвейере) и «короли» классов.</p></div>
     <p class="small muted" style="margin-top:8px">Как счёт в «Цивилизации»: очки копятся всю эпоху, и лучший итог настоящих компаний в первые годы недостижим.</p>
     <table class="pl" style="margin-top:12px"><tr><th></th><th>Компания</th><th class="n">Очки</th></tr>${t.rows.map((r,i)=>`<tr class="${r.you?'you':''}"><td>${i+1}.</td><td>${esc(r.n)}${r.you?' — вы':''}</td><td class="n">${Math.round(r.L.total)}</td></tr>`).join('')}</table>
-    <p class="small muted" style="margin-top:8px">Марки до 1929 года — по отраслевым сводкам; годы 1930–${END_Y} и марки, появившиеся позже (Volkswagen, Toyota, Nissan), — по истории марок в игре: это оценка игры, а не архивная сводка. General Motors — сумма своих марок, Ford — вместе с Lincoln и Mercury.</p>`);
+    <p class="small muted" style="margin-top:8px">Марки до 1929 года — по отраслевым сводкам; годы 1930–${END_Y} и марки, появившиеся позже (Volkswagen, Toyota, Nissan), — по истории марок в игре: это оценка игры, а не архивная сводка. Концерн (General Motors, Ford с Lincoln и Mercury, Auto Union, BMC) считается с года вступления каждой марки: сделанное маркой до этого остаётся за ней.</p>`);
 }
 function openFinal(){
   const s=G,t=legacyTable(s),[title,sub]=legacyTitle(t);
