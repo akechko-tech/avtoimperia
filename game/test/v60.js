@@ -424,16 +424,19 @@ CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
     ownPatent(s,xa.id);ownPatent(s,xb.id);const Ca=ownClaim(s,xa),Cb=ownClaim(s,xb);
     CK(xa.pat.nov===xa.yh-s.y&&xa.pat.y===s.y&&Ca.sure&&Ca.p===1&&!Cb.sure&&Cb.p<=0.5&&Cb.p>=0.15,'сила дела — из фактов: новый узел — бесспорное (100 %), узел без новизны — спорное ('+Math.round(Cb.p*100)+' %)');
     CK(ownPatNov({yh:1922,made:{y:1914},pat:{until:999}})===8&&ownPatNov({yh:1910,made:{y:1914},pat:{until:999}})===0&&ownPatNov({yh:1922})===0,'старое сохранение: новизна патента — по году создания узла');
-    s.firms={'us:0':{c:'us',i:0,md:{},r12:6e6,cash:1e6,st:'ok'}};const F=s.firms['us:0'],m=s.models[0],g=segOf(m);F.md[g]={q:0.3};
+    s.firms={'us:0':{c:'us',i:0,md:{},r12:6e6,u12:6000,cash:1e6,st:'ok'}};const F=s.firms['us:0'],m=s.models[0],g=segOf(m);F.md[g]={q:0.3};
     const copy=x=>{m.e=x.id;x.ser=mi(s)-13;x.cp={};s.pending=[];const R9=Math.random;Math.random=()=>0.01;ownCopied(s,{},F,g);Math.random=R9;return s.pending.pop();};   // 0.61: соперник взвешивает риск — в проверке жребий «решился»
     let ev=copy(xa);CK(ev&&/бесспорное/.test(ev.deck)&&/бесспорное/.test(ev.text)&&/мировую/.test(ev.text)&&ev.choices.length===4&&/^own:sueroy:/.test(ev.choices[2][1]),'копия узла с новизной: газета называет дело бесспорным; исков два — запрет и отчисления (0.61)');
-    const aw=ownAward(s,F),fee=ownLicFee(s,F),law=ownSuitCost(s);CK(aw===180000&&fee===6000,'компенсация — 3 % годового оборота ответчика ('+money(aw)+'), лицензия — '+money(fee)+' в месяц');
-    let SI=0;const adv=n=>{for(let i=0;i<n;i++){s.m++;if(s.m>11){s.m=0;s.y++;}const rr={};ownLegalMonth(s,rr);SI+=rr.suitIn||0;}};   // 0.61: присуждённое идёт через отчёт месяца (suitIn)
+    const fee=ownLicFee(s,F),law=ownSuitCost(s),dam=(x,w,a)=>ownDamages(s,F,x,'us:0',w,a),D0=dam(xa,'ban',OWN_SUIT_M),R0c=ownCopyRate(s,F,xa,'us:0');
+    // 0.61: компенсация — отчисления с каждой машины с копией (мотор — 1,2 % цены), для запрета — столько же сверху, и проценты
+    CK(fee===6000&&Math.abs(R0c.pr-1000)<1e-6&&Math.abs(R0c.roy-12)<1e-6&&dam(xa,'ban',0).u===0&&D0.u===Math.round(R0c.u*OWN_SUIT_M)&&D0.roy===Math.round(R0c.u*12*OWN_SUIT_M/100)*100&&D0.extra===D0.roy&&D0.int>0&&D0.sum===D0.roy*2+D0.int&&dam(xa,'roy',OWN_SUIT_M).sum===D0.roy+D0.int,'компенсация по закону: '+fmtN(D0.u)+' машин с копией за год суда × '+money(R0c.roy)+' = '+money(D0.roy)+', столько же сверху и проценты '+money(D0.int)+' — '+money(D0.sum));
+    CK(/с машины/.test(ev.text)&&ev.text.indexOf(money(D0.sum))>0,'в газете о копии — расчёт: отчисление с машины и сумма');
+    let SI=0;const adv=n=>{for(let i=0;i<n;i++){s.m++;if(s.m>11){s.m=0;s.y++;}const rr={};ownTally(s);ownLegalMonth(s,rr);SI+=rr.suitIn||0;}};   // 0.61: присуждённое идёт через отчёт месяца (suitIn)
     // бесспорное дело: предложение мировой на четвёртый месяц
     s.legal={own:[]};ownEvent(s,'own:sue:'+xa.id+':us:0');let o=s.legal.own[0];CK(o&&o.sure===1&&o.p===1&&o.until-o.t0===OWN_SUIT_M,'иск по бесспорному делу подан: суд через '+OWN_SUIT_M+' мес.');
     CK(txt(ownItemHTML(s,xa)).indexOf('иск к')>0&&txt(ownItemHTML(s,xa)).indexOf('дело бесспорное')>0,'в карточке своего узла видно: идёт иск, дело бесспорное');
     s.pending=[];adv(OWN_SETTLE_M-1);CK(!s.pending.length,'три месяца — предложений нет');adv(1);ev=s.pending.pop();
-    const sum=ownSettleSum(s,o,F);CK(ev&&/предлагает мировую/.test(ev.title)&&ev.choices.length===2&&/^own:settle:/.test(ev.choices[0][1])&&/^own:nosettle:/.test(ev.choices[1][1])&&sum===Math.round(aw*OWN_SETTLE_K/100)*100&&ev.text.indexOf(money(sum))>0,'на четвёртый месяц ответчик предлагает мировую: '+money(sum)+' сразу и лицензию');
+    const sum=ownSettleSum(s,o,F,xa),aw=dam(xa,'ban',o.until-mi(s)).sum;CK(ev&&/предлагает мировую/.test(ev.title)&&ev.choices.length===2&&/^own:settle:/.test(ev.choices[0][1])&&/^own:nosettle:/.test(ev.choices[1][1])&&sum===Math.round(aw*OWN_SETTLE_K/100)*100&&sum>0&&ev.text.indexOf(money(sum))>0&&/машин с копией/.test(ev.text),'на четвёртый месяц ответчик предлагает мировую: '+money(sum)+' сразу и лицензию');
     CK(/Селден/.test(ev.text)&&/1911/.test(ev.text),'в заметке — как бывало в истории (1914 год: патент Селдена)');adv(2);CK(!s.pending.length,'мировую предлагают один раз');
     const sv=JSON.stringify(s.legal.own),y1=s.y,m1=s.m;
     // принять: деньги сразу, лицензия, иска нет
@@ -441,16 +444,18 @@ CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
     const r1={};ownLegalMonth(s,r1);CK(r1.licIn===fee&&!r1.legal&&r1.suitIn===sum&&!s.legal.due,'после мировой идут лицензионные деньги, юристам платить не надо');
     // отказать: суд выигран при любом жребии, компенсация и юристы — с ответчика, копия снята
     s.legal.own=JSON.parse(sv);s.y=y1;s.m=m1;ownEvent(s,ev.choices[1][1]);o=s.legal.own[0];const R0=Math.random;Math.random=()=>0.999;c0=s.cash;const q1=F.md[g].q;let lg=0,si=0;s.pending=[];
-    for(let i=0;i<OWN_SUIT_M;i++){s.m++;if(s.m>11){s.m=0;s.y++;}const r={};ownLegalMonth(s,r);lg+=r.legal||0;si+=r.suitIn||0;if(!s.legal.own.length)break;}Math.random=R0;
-    const paid=o.paid;const vd=s.pending.pop();s.pending=[];CK(vd&&/Суд:/.test(vd.title)&&/снимает копию/.test(vd.title)&&/Компенсация/.test(vd.text),'решение суда — газетой: '+(vd?vd.title:'нет'));
-    CK(!s.legal.own.length&&si===aw+paid&&paid>=law*(OWN_SUIT_M-2)&&F.md[g].q<q1&&F.suitLost!=null,'бесспорное дело выиграно и при худшем жребии: компенсация '+money(aw)+' и '+money(paid)+' за юристов, копия снята');
+    for(let i=0;i<OWN_SUIT_M;i++){s.m++;if(s.m>11){s.m=0;s.y++;}const r={};ownTally(s);ownLegalMonth(s,r);lg+=r.legal||0;si+=r.suitIn||0;if(!s.legal.own.length)break;}Math.random=R0;
+    const paid=o.paid;const vd=s.pending.pop();s.pending=[];const Dv=dam(xa,'ban',0);CK(vd&&/Суд:/.test(vd.title)&&/снимает копию/.test(vd.title)&&/Компенсация/.test(vd.text)&&/Машин с копией за \\d+ мес[.]: /.test(vd.text)&&/Отчисление с машины: 1,2 % цены/.test(vd.text)&&/Столько же сверху/.test(vd.text)&&/Проценты/.test(vd.text)&&/шести лет/.test(vd.text),'решение суда — газетой, с расчётом: '+(vd?vd.title:'нет'));
+    CK(Dv.u>=Math.round(R0c.u*OWN_SUIT_M)&&Dv.m>=OWN_SUIT_M&&xa.cpx&&xa.cpx['us:0']!=null,'в счёт идут все машины с копией с её первого месяца: '+fmtN(Dv.u)+' за '+Dv.m+' мес.; после запрета счёт остановлен');
+    {const u9=xa.cpn['us:0'].u;ownTally(s);CK(xa.cpn['us:0'].u===u9,'копия снята — новых машин в счёт не идёт');}
+    CK(!s.legal.own.length&&si===Dv.sum+paid&&paid>=law*(OWN_SUIT_M-2)&&F.md[g].q<q1&&F.suitLost!=null,'бесспорное дело выиграно и при худшем жребии: компенсация '+money(Dv.sum)+' и '+money(paid)+' за юристов, копия снята');
     CK(G.log.some(l=>l.text.indexOf('Суд за «Комета» выигран')>=0&&l.text.indexOf('за ваших юристов')>0),'журнал: суд выигран, юристов оплатил ответчик');
     // спорное дело: шансы 50 % — мировая вдвое меньше; жребий решает; юристов не возвращают
     ev=copy(xb);CK(ev&&/спорное/.test(ev.deck)&&/около 50/.test(ev.text),'копия узла без новизны: дело спорное, шансы названы до иска');
     s.legal={own:[]};ownEvent(s,'own:sue:'+xb.id+':us:0');o=s.legal.own[0];s.pending=[];adv(OWN_SETTLE_M);ev=s.pending.pop();
-    CK(o.p===0.5&&!o.sure&&ev&&/мировую/.test(ev.title)&&ownSettleSum(s,o,F)===Math.round(aw*OWN_SETTLE_K*0.5/100)*100,'спорное дело (50 %): мировая — '+money(ownSettleSum(s,o,F)));
+    CK(o.p===0.5&&!o.sure&&ev&&/мировую/.test(ev.title)&&ownSettleSum(s,o,F,xb)===Math.round(dam(xb,'ban',o.until-mi(s)).sum*OWN_SETTLE_K*0.5/100)*100,'спорное дело (50 %): мировая — '+money(ownSettleSum(s,o,F,xb)));
     const sv2=JSON.stringify(s.legal.own);Math.random=()=>0.999;c0=s.cash;SI=0;adv(OWN_SUIT_M);CK(!s.legal.own.length&&s.cash===c0&&SI===0&&G.log.some(l=>l.text.indexOf('Суд за «Простой» проигран')>=0),'спорное дело при плохом жребии проиграно — денег нет');
-    s.legal.own=JSON.parse(sv2);Math.random=()=>0.001;c0=s.cash;SI=0;adv(OWN_SUIT_M);Math.random=R0;s.pending=[];CK(!s.legal.own.length&&SI>=aw&&SI<=aw*1.5,'спорное дело при хорошем жребии выиграно: компенсация без расходов на юристов');
+    s.legal.own=JSON.parse(sv2);Math.random=()=>0.001;c0=s.cash;SI=0;adv(OWN_SUIT_M);Math.random=R0;s.pending=[];CK(!s.legal.own.length&&SI>0&&Math.abs(SI-dam(xb,'ban',0).sum)<=dam(xb,'ban',0).sum*0.1,'спорное дело при хорошем жребии выиграно: компенсация без расходов на юристов');
     // слабый патент (узел давно в истории): шансы ниже 50 % — мировую не предлагают
     xb.pat.y=xb.yh+3;xb.pat.nov=0;const Cw=ownClaim(s,xb);s.legal={own:[]};xb.cp={};ownEvent(s,'own:sue:'+xb.id+':us:0');s.pending=[];adv(OWN_SETTLE_M+2);CK(Cw.p<0.5&&Cw.p>=0.15&&!s.pending.length,'патент на давно известное ('+Math.round(Cw.p*100)+' %): мировой ответчик не предлагает');
     // история — по году, без событий из будущего

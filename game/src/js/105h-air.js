@@ -94,7 +94,7 @@ function airCost(md,y,s,made){const A=airAero(md,y),P=A.P,n=A.n,ck=tabAt(CPI,y);
   const hrs=(250+struct*9*P.m.hrs*(AIR_FCX[P.f.id]||1)+n*90+(P.a.gun>0?60:0)+(P.k.closed?300:0))*learn*lvK;
   const wph=s?airWage(s)/hoursPerWorker(s):0.12*ck;
   return {eng,mat:(mat+eng)*bn('airCost'),hrs,lab:hrs*wph,unit:(mat+eng)*bn('airCost')+hrs*wph,kg:A.W,struct};}
-function airWage(s){return wageNow(s)*1.3;}
+function airWage(s){return wageNow(s)*1.3*(airShifts(s)>1&&!(s.shifts>1)?1.08:1);}
 /* ---------- рынок ---------- */
 const AIR_SEASON=[0.5,0.6,0.85,1.15,1.35,1.4,1.4,1.3,1.1,0.8,0.6,0.5].map(x=>x/0.9625);
 function airMix(T,t,role){const m=tabAtObj(T,t);return m[role]||0;}
@@ -212,7 +212,11 @@ function airCivDemand(s,t){const A=s.air,act=A.models.filter(m=>m.status==='prod
 function airCivK(s,c){const t=tNow(s);let k=1;if(t>=1920.9&&t<1922)k=0.7;if(t>=1929.75&&t<1933)k=0.55;else if(t>=1933&&t<1935)k=0.75;if(c==='de'&&t>=1922.5&&t<1924)k*=0.5;return k;}
 /* ---------- военные контракты ---------- */
 const AIR_MIL_ROLES=['recon','fight','bomb','train','sea'];
-function airCapUnits(s,md){const kg=airStats(md,tNow(s)).W;return Math.max(0.2,(s.air.cap||0)*1000/kg);}
+/* 0.61 (вопрос автора 6 декабря 2026: «производить самолёты можно и в две смены, верно?»): да — те же правила, что у автозавода:
+   мощность ×1,85, зарплата мастеров +8%, содержание ангаров +10%; мастеров на вторую смену нанимают по плану или вручную. */
+function airShifts(s){return s&&s.air&&s.air.sh>1?2:1;}
+function airCapEff(s){return ((s&&s.air&&s.air.cap)||0)*(airShifts(s)>1?1.85:1);}
+function airCapUnits(s,md){const kg=airStats(md,tNow(s)).W;return Math.max(0.2,airCapEff(s)*1000/kg);}
 // сколько аэропланов этого назначения армия закажет у вас за n месяцев
 function airMilWant(s,md,months,c){c=c||s.country;const t=tNow(s),M=airMktRole(c,md.role,t,'mil');if(M<=0.01)return 0;const comps=airComps(c,md.role,t,s),W=comps.reduce((a,o)=>a+o.w,0)+M*0.1,
   q=airQ(md,t).q;let a=airAttr(s,md,c,'mil',t,q,comps);if(a<=0)return 0;
@@ -230,6 +234,10 @@ function airMonth(s,r){const A=s.air;if(!A)return;const t=tNow(s),R={rev:0,ord:0
   if(!A.lv)return;
   // опытные работы (изобретения раньше истории)
   A.rd=(A.rd||[]).filter(p=>{p.left--;if(p.left>0)return true;A.tech[p.id]=1;const T=AIR_TECH.find(z=>z.id===p.id);if(T){const yrs=Math.max(0,Math.round(T.y-t));addLog(`Авиацех: «${T.n}» — готово${yrs>0?`, на ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:''}.`,'good');pendingToasts.push('🔬 '+T.n);
+      try{const Gv=typeof airTechGives==='function'?airTechGives(T):[];if(Gv.length){const F=(T.unl||[]).map(id=>AIR_FRAME.find(z=>z.id===id)).find(Boolean),nm=F&&F.needMat?F.needMat.map(id=>(AIR_MAT.find(z=>z.id===id)||{}).name).filter(Boolean):[];
+        pushEvent({own:1,noArt:1,kicker:'Авиацех · опытные работы',title:`${T.n}: можно строить`,deck:yrs>0?`На ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:'Опытная работа закончена',
+          text:`${T.note}\nВ конструкторе аэропланов теперь есть: ${Gv.join(', ')}.\nКак построить: «Модели» → «Аэропланы» → «Новый аэроплан» и выберите новое в своих строках${F?` — схему «${F.name}»`:''}.${nm.length?` Этой схеме нужна конструкция «${String(nm[0]).replace(/[.]$/,'')}».`:''} Дальше — как с любым аэропланом: чертежи, опытный образец, испытания, серия.`,
+          choices:[['Открыть конструктор','air:design'],['Позже','ok']]},true);}}catch(e){console.warn('air tech ev',e);}
     if(yrs>0)try{recordFirst(s,'air_'+T.id,T.n,Math.floor(T.y),T.who,null,{noArt:1});}catch(_){}}return false;});
   // проекты: чертежи и опытный образец; оснастка серии
   A.models.forEach(md=>{if(md.status==='dev'){md.devLeft--;if(md.devLeft<=0){md.status='proto';md.protoAt=mi(s);A.proto=(A.proto||[]).concat(md.id);}}
@@ -244,14 +252,14 @@ function airMonth(s,r){const A=s.air;if(!A)return;const t=tNow(s),R={rev:0,ord:0
   const ordNeed={};A.orders.forEach(o=>{ordNeed[o.md]=(ordNeed[o.md]||0)+Math.ceil(o.left/Math.max(1,o.due-mi(s)));});
   const C=act.map(md=>airCost(md,t,s,md.made)),kg=act.map(md=>airStats(md,t).W/1000);
   const want=act.map((md,i)=>{if(ban||md.status==='sale')return 0;const o=ordNeed[md.id]||0;return md.plan==='auto'?Math.max(0,Math.round(md.fc*1.05+o-Math.max(0,md.stock-0.5*md.fc))):Math.max(0,Math.round(+md.plan||0))+o;});
-  const needT=want.reduce((a,w,i)=>a+w*kg[i],0),k1=needT>0?Math.min(1,(A.cap||0)/needT):1;
+  const capE=airCapEff(s),needT=want.reduce((a,w,i)=>a+w*kg[i],0),k1=needT>0?Math.min(1,capE/needT):1;
   const hpw=hoursPerWorker(s),needH=want.reduce((a,w,i)=>a+w*k1*C[i].hrs,0);
   if(A.wkAuto!==false){const target=Math.ceil(needH/hpw*1.02),d=target-A.wk,dd=d>0?Math.min(d,Math.max(10,Math.round(A.wk*0.6))):Math.max(d,-Math.round(A.wk*0.25));
     if(dd>0)R.hire=dd*8*cpi(s);A.wk=Math.max(A.lv?4:0,A.wk+dd);}
   const k2=needH>0?Math.min(1,A.wk*hpw/needH):1;
   act.forEach((md,i)=>{const x=want[i]*k1*k2,made=Math.floor(x)+(Math.random()<x%1?1:0);md.lastMade=made;if(!made)return;md.made+=made;md.stock+=made;A.made=(A.made||0)+made;R.made+=made;
     R.mat+=made*C[i].mat;if(md.lic)R.roy+=made*airMilPrice(s,md)*(md.lic.roy||0.08);});
-  R.wage=A.wk*airWage(s);R.ovh=Math.round(((A.cap||0)*45+150)*cpi(s));R.load=needT>0?needT/Math.max(0.1,A.cap||0.1):0;R.k1=k1;R.k2=k2;
+  R.wage=A.wk*airWage(s);R.ovh=Math.round(((A.cap||0)*45+150)*cpi(s)*(airShifts(s)>1?1.1:1));R.load=needT>0?needT/Math.max(0.1,capE||0.1):0;R.k1=k1;R.k2=k2;R.sh=airShifts(s);
   // патент Райтов: отчисления с чужих аэропланов в США до 1917 года (тогда правительство заставило всех объединить патенты); у Кёртисса — суды
   {const P=PIONEERS[s.pioneer]||{};if(t>=1909.9&&t<1917.6){if(P.patent&&s.country==='us')R.lic+=Math.round(tabAt(AIR_MKT.us.priv,t)*0.25*700*cpi(s)/12);if(P.suit)R.fine+=Math.round(150*cpi(s));}}
   // лётчики на жалованье
@@ -317,7 +325,10 @@ function airProdStart(s,md){if(!md||md.status!=='proto'||!md.flown)return false;
 const AIR_RIVAL_C={'Fokker E.III':'de','Albatros D.II':'de','Fokker D.VII':'de','Rumpler C.I':'de','Albatros B.II':'de','Gotha G.IV':'de','Junkers F 13':'de','Dornier Wal':'de',
   'SPAD S.VII':'fr','SPAD S.XIII':'fr','Nieuport 11':'fr','Morane-Saulnier N':'fr','Breguet 14':'fr','Voisin III':'fr','Caudron G.3':'fr','Farman MF.7':'fr','Farman MF.11':'fr',
   'Sopwith Camel':'uk','Bristol F.2B':'uk','B.E.2':'uk','B.E.2c':'uk','Handley Page O/400':'uk','Short 184':'uk','Felixstowe F.2A':'uk','Avro 504K':'uk','Vickers Vimy':'uk',
-  'Caproni Ca.3':'it','«Илья Муромец»':'ru','Curtiss JN-4':'us','Curtiss «America»':'us','DH-4 «Либерти»':'us'};
+  'Caproni Ca.3':'it','«Илья Муромец»':'ru','Curtiss JN-4':'us','Curtiss «America»':'us','DH-4 «Либерти»':'us',
+  // 0.61: эталоны 1930–1960 годов
+  'Messerschmitt Bf 109E':'de','Messerschmitt Me 262':'de','Boeing P-26':'us','Hawker Hurricane':'uk','Supermarine Spitfire IX':'uk','North American F-86 Sabre':'us','North American F-100':'us','Lockheed F-104':'us',
+  'Boeing B-17':'us','Boeing B-29':'us','de Havilland Mosquito':'uk','North American T-6 Texan':'us','Consolidated PBY Catalina':'us','Boeing 247':'us','Douglas DC-3':'us','Douglas DC-6':'us','Vickers Viscount':'uk','Boeing 707':'us','Piper J-3 Cub':'us','Douglas DC-3 почтовый':'us'};
 function airLicChoice(s,role){const t=tNow(s),L=(AIR_RIVAL[role]||[]).filter(e=>e[0]<=t+0.01);for(let i=L.length-1;i>=0;i--){const c=AIR_RIVAL_C[L[i][1]]||'fr';if(!airFoe(s.country,c,t)&&!(s.country!=='de'&&c==='de')&&!(s.country==='de'&&c!=='de'))return L[i];}return null;}
 function airBestFor(s,role){const t=tNow(s);let best=null,bq=0;(s.air.models||[]).forEach(m=>{if(m.role!==role||!(m.status==='prod'||m.status==='tool'||(m.status==='proto'&&m.flown)))return;const q=airQ(m,t).q;if(q>bq){bq=q;best=m;}});return best?{md:best,q:bq}:null;}
 function airCheck(s){const A=s.air;if(!A||!A.lv||s.pending.length)return;const t=tNow(s),T=mi(s);

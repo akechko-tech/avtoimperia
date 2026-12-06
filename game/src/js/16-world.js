@@ -72,6 +72,11 @@ function histRaceWinner(rc){const teams=RACE_TEAMS.filter(t=>t.from<=rc.y&&t.to>
 function histMotoWinner(rc,s){try{if(!raceMoto(rc))return null;const F=motoField(rc,null);if(!F.length)return null;return F[(rc.y+rc.m)%Math.min(2,F.length)].name;}catch(_){return null;}}
 function raceByKey(k){if(!RACE_BY_KEY.__n||RACE_BY_KEY.__n!==RACES.length){for(const q in RACE_BY_KEY)delete RACE_BY_KEY[q];RACES.forEach(r=>RACE_BY_KEY[r.key]=r);RACE_BY_KEY.__n=RACES.length;}return RACE_BY_KEY[k];}
 /* ---------- накопители ---------- */
+// старое сохранение: сколько в годовой выручке издержек армии, не записано. В войну и два года после неё всё, что выше нынешней
+// мирной выручки за год, — военный оборот (оценка для перехода; дальше счёт точный)
+function milTurn0(s,W,r){try{if(!s||s.y<1914||s.y>1955)return 0;const t=s.y*12+s.m,L=(typeof W2!=='undefined'&&W2[s.country]&&W2[s.country].per)||[];let near=s.y<=1920;
+    L.forEach(p=>{if(t>=p.a[0]*12+p.a[1]&&t<=p.b[0]*12+p.b[1]+24)near=true;});if(!near)return 0;
+    const R=r.air,civ=12*((r.rev||0)/Math.max(0.5,1-dMargin(s))+(r.ord||0)+(r.dump||0)+(R?(R.rev||0)+(R.ord||0)+(R.lic||0):0)+Math.max(0,(r.mil||0)-(r.milMat||0)-(r.milLab||0)-(r.milOvh||0)));return Math.max(0,(W.my.r12||0)-civ);}catch(e){return 0;}}
 function worldInit(s){return s.world={v:4,since:mi(s),hp:0,rev:0,sport:0,firsts:0,co:{},cu:{},sd:{},my:{hp:0,rev:0,r12:0,hpY:0,hpPeak:0,cu:{}},fh:{}};}
 function wco(W,n,c){let o=W.co[n];if(!o)o=W.co[n]={hp:0,rev:0,sport:0,firsts:0,r12:0,cu:{},c:c||''};else if(c&&!o.c)o.c=c;return o;}
 function wAdd(W,n,c,country,hp,rev,units){const o=wco(W,n,c);o.hp+=hp;o.rev+=rev;o.r12+=rev;W.hp+=hp;W.rev+=rev;
@@ -95,6 +100,7 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
   if(W.v<4){W.v=4;try{concernMigrate(s,W);}catch(e){console.warn('concern',e);}}   // 0.61: марки концернов — в зачёт концерна с года вступления
   // годовая выручка марок — скользящая: в начале месяца каждую сдвигаем на 1/12
   for(const n in W.co)W.co[n].r12*=11/12;W.my.r12=(W.my.r12||0)*11/12;
+  if(W.my.m12==null)W.my.m12=milTurn0(s,W,r);W.my.m12=(W.my.m12||0)*11/12+Math.min(r.mil||0,(r.milMat||0)+(r.milLab||0)+(r.milOvh||0));   // 0.61: издержки военных заказов — не оборот для бюро (bizRev)
   // ---- вы
   {let hp=0,hpC=0,nC=0,hpM=0,nM=0;s.models.forEach(md=>{if(md.status!=='prod')return;let h=10;try{h=engineHp(parts(md).e,md);}catch(_){}
       const n=md.lastSold||0;hp+=n*h;if(isMoto(md)){hpM+=h;nM++;}else{hpC+=h;nC++;}});

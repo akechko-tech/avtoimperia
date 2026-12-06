@@ -16,8 +16,11 @@ function salesPriceFor(md,s){const dm=dMargin(s),st=Math.max(5,Math.round(md.pri
   return best.p;}
 function priceAllApply(s,kind){const act=(s.models||[]).filter(m=>m.status==='prod');if(!act.length)return null;
   const prev={},b=priceFirmFc(s);act.forEach(m=>prev[m.id]=m.price);
-  if(kind==='profit'){for(let pass=0;pass<3;pass++){let ch=0;act.forEach(m=>{const bp=bestPriceFor(m,s);if(bp&&bp.price&&bp.price!==m.price&&bp.gain>0.002){m.price=bp.price;ch++;}});if(!ch)break;}}
-  else act.forEach(m=>{m.price=salesPriceFor(m,s);});
+  // 0.61: модель под военным запретом не продаётся — её цену не трогаем; «прибыль» берёт новую цену, только если итог фирмы
+  // после всех расходов от неё не падает (было: «после всех расходов −$40,5 млн → −$45,5 млн» по кнопке «Максимальная прибыль»)
+  const live=act.filter(m=>!(typeof w2Banned==='function'&&w2Banned(s,m)));
+  if(kind==='profit'){let cur=b?b.after:-Infinity;for(let pass=0;pass<3;pass++){let ch=0;live.forEach(m=>{const bp=bestPriceFor(m,s);if(bp&&bp.price&&bp.price!==m.price&&bp.gain>0.002){const p0=m.price;m.price=bp.price;const f=priceFirmFc(s);if(f&&f.after<cur-1)m.price=p0;else{if(f)cur=f.after;ch++;}}});if(!ch)break;}}
+  else live.forEach(m=>{m.price=salesPriceFor(m,s);});
   const n=act.filter(m=>m.price!==prev[m.id]).length,a=priceFirmFc(s);
   act.forEach(m=>{if(m.price!==prev[m.id]){m.pPrev=prev[m.id];m.pPrevM=mi(s);}});
   s.ui=s.ui||{};s.ui.pq={m:mi(s),kind,prev,n,b,a};return s.ui.pq;}

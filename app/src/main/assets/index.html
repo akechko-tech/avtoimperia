@@ -1039,6 +1039,8 @@ body.flying{overflow:hidden}
 #flyScreen .f-thr b{font-size:11px;color:var(--brass)}
 #flyScreen .f-stick{position:absolute;right:0;bottom:0;width:56%;height:52%;z-index:4;touch-action:none}
 #flyScreen .f-stick small{position:absolute;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));color:rgba(255,255,255,.45);font-size:10px}
+.f-hold{position:absolute;z-index:6;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(10,20,36,.5);color:rgba(255,255,255,.8);font-size:11px;touch-action:manipulation}
+.f-hold.on{border-color:#d9b25a;color:#f3d38a}
 #flyScreen .f-base{position:absolute;right:70px;bottom:90px;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:rgba(5,12,22,.18);pointer-events:none}
 #flyScreen .f-stick:not(.on) .f-base{left:auto!important;top:auto!important;margin:0;opacity:.55}
 #flyScreen .f-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(201,164,92,.75);border:2px solid rgba(255,255,255,.6)}
@@ -4212,7 +4214,11 @@ function rdPoints(s){return (2+s.rd.lvl)/3*bn('rd');}          // очков в 
    отдела 0,6 % (инженерные службы автозаводов 1920-х стоили 1–2 % продаж). Мастерская платит по-прежнему сотни долларов. Расширение
    стоит не меньше полугода нового содержания. Ступень можно и сократить (rdDown, rdeptDown). */
 const RD_SHARE=0.015,RDEPT_SHARE=0.006;
-function bizRev(s){const M=s&&s.world&&s.world.my;return M&&M.r12>0?M.r12:0;}
+// 0.61 (слово автора 6 декабря 2026: «что-то глобально не так с ценами и переходом из режима военного времени в обычный»):
+// военный заказ оплачивают по издержкам — материалы проходят через кассу насквозь, заводу остаётся вознаграждение. Раньше весь этот
+// оборот раздувал «большой фирме — большое бюро»: КБ, команда и сборы стоили долю от миллиардов, которых фирма не зарабатывала,
+// и ещё год после войны (годовая выручка скользящая). Теперь в оборот для бюро идёт только вознаграждение (m12 — издержки армии).
+function bizRev(s){const M=s&&s.world&&s.world.my;return M&&M.r12>0?Math.max(0,M.r12-(M.m12||0)):0;}
 // 0.61: ступени до 14-й стоят как раньше (до 1,5 % выручки); каждая ступень после — ещё +1 % (ТЗ: развитие 6–15 % выручки и после 1930 года)
 const RD_SHARE2=0.01;
 function rdBizShare(lvl){return lvl<=RD_OLD?RD_SHARE*Math.pow(clamp((lvl-1)/(RD_OLD-1),0,1),1.5):RD_SHARE+RD_SHARE2*(lvl-RD_OLD);}
@@ -6387,13 +6393,17 @@ function truckHead(md,s,P){const c=s.country,PT=prefP('truck',c,s),sh=truckUseSh
 /* ---------- прибыль после всех расходов ---------- */
 // постоянные расходы месяца — как в отчёте (13-turn.js): сеть и представительства, содержание завода, проценты, КБ, команда, реклама
 function dlrCostNow(s){return Object.keys(s.dealers||{}).reduce((a,c)=>a+(warCut(s,c)?0:dealerCount(s,c)*dealerUpkeep(s,c)),0)+Object.keys(COUNTRIES).reduce((a,c)=>a+(warCut(s,c)?0:impUpkeep(s,c)),0);}
-function fixedNow(s){const L=s.last||{};return {dlr:dlrCostNow(s),ovh:plantOverhead(s)*(s.shifts>1?1.1:1),int:(s.loan||0)*loanRate(s)/12,
+// 0.61: в войну содержание цехов, занятых заказом, армия возвращает, а сверху платит вознаграждение — как в прошлом месяце.
+// Раньше прогноз «после всех расходов» и «нетто модели» вешали содержание всего завода на гражданские модели, а денег армии не видели.
+function milNow(s){const L=s.last||{};if(!(L.milCap>0)||typeof w2Share!=='function')return {ovh:0,fee:0};const sh=w2Share(s);if(sh==null){return s.military?{ovh:0,fee:Math.max(0,(L.mil||0)-(L.milMat||0)-(L.wage||0)*Math.min(1,(L.milH||0)/Math.max(1,L.hrsUsed||0)))}:{ovh:0,fee:0};}
+  return sh>0?{ovh:L.milOvh||0,fee:L.milFee||0}:{ovh:0,fee:0};}
+function fixedNow(s){const L=s.last||{},ML=milNow(s);return {mil:ML.fee,wtax:ML.fee>0?(L.wtax||0):0,dlr:dlrCostNow(s),ovh:Math.max(0,plantOverhead(s)*(s.shifts>1?1.1:1)-ML.ovh),int:(s.loan||0)*loanRate(s)/12,
   rd:rdUpkeep(s)+(typeof kitUpkeep==='function'?kitUpkeep(s,'kb'):0),team:(typeof teamUpkeep==='function'?teamUpkeep(s)+kitUpkeep(s,'team'):0)+(typeof driverPayroll==='function'?driverPayroll(s):0),ad:s.ad||0,
   // то, что идёт само: кредитная компания, дивиденды дочерних, лицензии — как в прошлом месяце
   fin:(L.finInc||0)-(L.finBad||0)+(L.div||0)+(L.lic||0)+(L.licIn||0)-(L.turn||0)-(L.maBur||0),sto:s.models.reduce((a,md)=>a+Math.max(0,md.stock)*matCost(md,s),0)*0.01};}
 // f — прогноз марки (brandFc): выручка, машины, гарантия; контора — по admRate от прогнозной выручки и выпуска
 function fcAfter(s,f){const F=fixedNow(s),rev=f.rev||0,admK=admRate(s,{made:Math.round(f.cars||0)}),adm=admK*rev;
-  const pre=(f.brand||0)-adm-F.dlr-F.ovh-F.int-F.rd-F.team-F.ad-(f.war||0)-F.sto+F.fin,tax=pre>0?pre*taxRate(s.y):0,part=pre-tax>0&&s.partners&&s.partners.length?(pre-tax)*partnersShare(s):0;
+  const pre=(f.brand||0)-adm-F.dlr-F.ovh-F.int-F.rd-F.team-F.ad-(f.war||0)-(F.wtax||0)-F.sto+F.fin+(F.mil||0),tax=pre>0?pre*taxRate(s.y):0,part=pre-tax>0&&s.partners&&s.partners.length?(pre-tax)*partnersShare(s):0;
   return {after:pre-tax-part,pre,adm,admK,rev,F,tax,part,fixed:F.dlr+F.ovh+F.int+F.rd+F.team+F.ad};}
 // 0.48: нетто по модели (отзыв: «как изменится нетто результат именно по этой модели — с учётом аллокации на неё административных
 // и общих расходов»): маржа с её продаж минус её доля общих расходов — контора, сеть и представительства, содержание завода,
@@ -6525,17 +6535,20 @@ function netPlanAll(s,kind){let spare=netSpare(s);const out=[];
 function netApply(s,c,kind){const L=c==='all'?netPlanAll(s,kind):[netPlan(s,c)].filter(Boolean);let n=0;
   L.forEach(P=>{if(P[kind].add>0)n+=buyDealers(s,P.c,P[kind].add);});return n;}
 // полоса с двумя кнопками: над карточками страны (c) или над обзором мира (c==='all')
-function netQuickHTML(s,c){if(!s||!s.models||!s.models.some(m=>m.status==='prod'))return '';const dc=dealerCost(s),sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x)));
-  const btn=(kind,lab,add,cost,pri)=>add>0?`<button class="btn sm${pri?' primary':''}" data-act="${kind==='opt'?'netOpt':'netMax'}" data-c="${c}" ${s.cash<dc?'disabled':''}>${lab} · +${fmtN(add)} · ${money(cost)}</button>`:'';
-  if(c==='all'){const O=netPlanAll(s,'opt'),M=netPlanAll(s,'max'),so=(L,k,f)=>L.reduce((a,P)=>a+P[k][f],0);if(!O.length&&!M.length)return '';
+// 0.61 (слово автора 6 декабря 2026: «пусть кнопки по дилерам… будут видны не эпизодически, а постоянно»): полоса стоит всегда;
+// когда нанимать некого, кнопка серая и рядом сказано почему (раньше полоса пропадала целиком — казалось, что кнопок больше нет)
+function netQuickHTML(s,c){if(!s||!s.models)return '';const dc=dealerCost(s),sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x))),live=s.models.some(m=>m.status==='prod');
+  const btn=(kind,lab,add,cost,pri)=>add>0?`<button class="btn sm${pri?' primary':''}" data-act="${kind==='opt'?'netOpt':'netMax'}" data-c="${c}" ${s.cash<dc?'disabled':''}>${lab} · +${fmtN(add)} · ${money(cost)}</button>`:`<button class="btn sm" disabled>${lab} · нанимать некого</button>`;
+  const idle=live?'':' Моделей в выпуске нет — дилерам нечего продавать.';
+  if(c==='all'){const O=live?netPlanAll(s,'opt'):[],M=live?netPlanAll(s,'max'):[],so=(L,k,f)=>L.reduce((a,P)=>a+P[k][f],0);if(!netCountries(s).length)return '';
     const oa=so(O,'opt','add'),ma=so(M,'max','add');
     return `<section class="card netq" id="fc-netall"><div class="row"><span class="label">🏪 Сеть дилеров · все рынки</span><span class="small muted">${fmtN(netCountries(s).reduce((a,k)=>a+dealerCount(s,k),0))} ${plural(netCountries(s).reduce((a,k)=>a+dealerCount(s,k),0),'дилер','дилера','дилеров')}</span></div>
       <div class="btns" style="margin-top:6px">${btn('opt','Оптимальная сеть',oa,so(O,'opt','cost'),1)}${btn('max','Максимальное покрытие',ma,so(M,'max','cost'),0)}</div>
-      <p class="small muted" style="margin-top:6px">${oa>0?`Оптимальная — пока новый дилер возвращает наём за два года: ≈ +${fmtD(so(O,'opt','dS'))} машин и ${sg(so(O,'opt','dP'))} в месяц (${O.map(P=>COUNTRIES[P.c].name+' +'+fmtN(P.opt.add)).join(', ')}).`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${ma>0?` Полное покрытие: ≈ +${fmtD(so(M,'max','dS'))} машин, ${sg(so(M,'max','dP'))} в месяц.`:''}</p></section>`;}
-  const P=netPlan(s,c);if(!P)return '';const O=P.opt,M=P.max;if(O.add<=0&&M.add<=0)return '';
+      <p class="small muted" style="margin-top:6px">${oa>0?`Оптимальная — пока новый дилер возвращает наём за два года: ≈ +${fmtD(so(O,'opt','dS'))} машин и ${sg(so(O,'opt','dP'))} в месяц (${O.map(P=>COUNTRIES[P.c].name+' +'+fmtN(P.opt.add)).join(', ')}).`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${ma>0?` Полное покрытие: ≈ +${fmtD(so(M,'max','dS'))} машин, ${sg(so(M,'max','dP'))} в месяц.`:' Покрытие полное: больше дилеров рынки не вместят.'}${idle}</p></section>`;}
+  const P=live?netPlan(s,c):null;if(!P)return '';const O=P.opt,M=P.max;
   return `<section class="card netq" id="fc-netq"><div class="row"><span class="label">🏪 Сеть · ${esc(COUNTRIES[c].name)}</span><span class="small muted">${fmtN(P.d)} ${plural(P.d,'дилер','дилера','дилеров')} · видят ${Math.round(P.reach*100)}% покупателей</span></div>
     <div class="btns" style="margin-top:6px">${O.add>0&&O.add===M.add?btn('opt','Оптимальная сеть — она же полное покрытие',O.add,O.cost,1):btn('opt','Оптимальная сеть',O.add,O.cost,1)+btn('max','Максимальное покрытие',M.add,M.cost,O.add<=0)}</div>
-    <p class="small muted" style="margin-top:6px">${O.add>0?`Оптимальная — пока новый дилер возвращает наём за два года: охват ${Math.round(O.reach*100)}%, ≈ +${fmtD(O.dS)} машин и ${sg(O.dP)} в месяц.`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${M.add>0&&M.add!==O.add?` Полное покрытие: охват ${Math.round(M.reach*100)}%, ≈ +${fmtD(M.dS)} машин, ${sg(M.dP)} в месяц.`:''}${P.tight?' <span class="warn">Завод загружен: новым покупателям не хватит машин — сначала мощность.</span>':''}</p></section>`;}
+    <p class="small muted" style="margin-top:6px">${O.add>0?`Оптимальная — пока новый дилер возвращает наём за два года: охват ${Math.round(O.reach*100)}%, ≈ +${fmtD(O.dS)} машин и ${sg(O.dP)} в месяц.`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${M.add>0&&M.add!==O.add?` Полное покрытие: охват ${Math.round(M.reach*100)}%, ≈ +${fmtD(M.dS)} машин, ${sg(M.dP)} в месяц.`:M.add<=0?' Покрытие полное: больше дилеров страна не вместит.':''}${P.tight?' <span class="warn">Завод загружен: новым покупателям не хватит машин — сначала мощность.</span>':''}</p></section>`;}
 // «Кто покупает технику для дела» — свёрнутой строкой (слово автора: «настолько не важно… чтобы ушло куда-то вниз, может же и сворачиваться»)
 function horseFold(s,c,M,R0){const h=horseHTML(s,c,M,R0);if(!h)return '';
   return `<div class="hr"></div>${fold('mkhorse','🚚 Кто покупает технику для дела',h,false,'лавки, перевозки, автобусы, тракторы, армия — сколько фирм берёт вашу машину')}`;}
@@ -6636,7 +6649,7 @@ function airCost(md,y,s,made){const A=airAero(md,y),P=A.P,n=A.n,ck=tabAt(CPI,y);
   const hrs=(250+struct*9*P.m.hrs*(AIR_FCX[P.f.id]||1)+n*90+(P.a.gun>0?60:0)+(P.k.closed?300:0))*learn*lvK;
   const wph=s?airWage(s)/hoursPerWorker(s):0.12*ck;
   return {eng,mat:(mat+eng)*bn('airCost'),hrs,lab:hrs*wph,unit:(mat+eng)*bn('airCost')+hrs*wph,kg:A.W,struct};}
-function airWage(s){return wageNow(s)*1.3;}
+function airWage(s){return wageNow(s)*1.3*(airShifts(s)>1&&!(s.shifts>1)?1.08:1);}
 /* ---------- рынок ---------- */
 const AIR_SEASON=[0.5,0.6,0.85,1.15,1.35,1.4,1.4,1.3,1.1,0.8,0.6,0.5].map(x=>x/0.9625);
 function airMix(T,t,role){const m=tabAtObj(T,t);return m[role]||0;}
@@ -6754,7 +6767,11 @@ function airCivDemand(s,t){const A=s.air,act=A.models.filter(m=>m.status==='prod
 function airCivK(s,c){const t=tNow(s);let k=1;if(t>=1920.9&&t<1922)k=0.7;if(t>=1929.75&&t<1933)k=0.55;else if(t>=1933&&t<1935)k=0.75;if(c==='de'&&t>=1922.5&&t<1924)k*=0.5;return k;}
 /* ---------- военные контракты ---------- */
 const AIR_MIL_ROLES=['recon','fight','bomb','train','sea'];
-function airCapUnits(s,md){const kg=airStats(md,tNow(s)).W;return Math.max(0.2,(s.air.cap||0)*1000/kg);}
+/* 0.61 (вопрос автора 6 декабря 2026: «производить самолёты можно и в две смены, верно?»): да — те же правила, что у автозавода:
+   мощность ×1,85, зарплата мастеров +8%, содержание ангаров +10%; мастеров на вторую смену нанимают по плану или вручную. */
+function airShifts(s){return s&&s.air&&s.air.sh>1?2:1;}
+function airCapEff(s){return ((s&&s.air&&s.air.cap)||0)*(airShifts(s)>1?1.85:1);}
+function airCapUnits(s,md){const kg=airStats(md,tNow(s)).W;return Math.max(0.2,airCapEff(s)*1000/kg);}
 // сколько аэропланов этого назначения армия закажет у вас за n месяцев
 function airMilWant(s,md,months,c){c=c||s.country;const t=tNow(s),M=airMktRole(c,md.role,t,'mil');if(M<=0.01)return 0;const comps=airComps(c,md.role,t,s),W=comps.reduce((a,o)=>a+o.w,0)+M*0.1,
   q=airQ(md,t).q;let a=airAttr(s,md,c,'mil',t,q,comps);if(a<=0)return 0;
@@ -6772,6 +6789,10 @@ function airMonth(s,r){const A=s.air;if(!A)return;const t=tNow(s),R={rev:0,ord:0
   if(!A.lv)return;
   // опытные работы (изобретения раньше истории)
   A.rd=(A.rd||[]).filter(p=>{p.left--;if(p.left>0)return true;A.tech[p.id]=1;const T=AIR_TECH.find(z=>z.id===p.id);if(T){const yrs=Math.max(0,Math.round(T.y-t));addLog(`Авиацех: «${T.n}» — готово${yrs>0?`, на ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:''}.`,'good');pendingToasts.push('🔬 '+T.n);
+      try{const Gv=typeof airTechGives==='function'?airTechGives(T):[];if(Gv.length){const F=(T.unl||[]).map(id=>AIR_FRAME.find(z=>z.id===id)).find(Boolean),nm=F&&F.needMat?F.needMat.map(id=>(AIR_MAT.find(z=>z.id===id)||{}).name).filter(Boolean):[];
+        pushEvent({own:1,noArt:1,kicker:'Авиацех · опытные работы',title:`${T.n}: можно строить`,deck:yrs>0?`На ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:'Опытная работа закончена',
+          text:`${T.note}\nВ конструкторе аэропланов теперь есть: ${Gv.join(', ')}.\nКак построить: «Модели» → «Аэропланы» → «Новый аэроплан» и выберите новое в своих строках${F?` — схему «${F.name}»`:''}.${nm.length?` Этой схеме нужна конструкция «${String(nm[0]).replace(/[.]$/,'')}».`:''} Дальше — как с любым аэропланом: чертежи, опытный образец, испытания, серия.`,
+          choices:[['Открыть конструктор','air:design'],['Позже','ok']]},true);}}catch(e){console.warn('air tech ev',e);}
     if(yrs>0)try{recordFirst(s,'air_'+T.id,T.n,Math.floor(T.y),T.who,null,{noArt:1});}catch(_){}}return false;});
   // проекты: чертежи и опытный образец; оснастка серии
   A.models.forEach(md=>{if(md.status==='dev'){md.devLeft--;if(md.devLeft<=0){md.status='proto';md.protoAt=mi(s);A.proto=(A.proto||[]).concat(md.id);}}
@@ -6786,14 +6807,14 @@ function airMonth(s,r){const A=s.air;if(!A)return;const t=tNow(s),R={rev:0,ord:0
   const ordNeed={};A.orders.forEach(o=>{ordNeed[o.md]=(ordNeed[o.md]||0)+Math.ceil(o.left/Math.max(1,o.due-mi(s)));});
   const C=act.map(md=>airCost(md,t,s,md.made)),kg=act.map(md=>airStats(md,t).W/1000);
   const want=act.map((md,i)=>{if(ban||md.status==='sale')return 0;const o=ordNeed[md.id]||0;return md.plan==='auto'?Math.max(0,Math.round(md.fc*1.05+o-Math.max(0,md.stock-0.5*md.fc))):Math.max(0,Math.round(+md.plan||0))+o;});
-  const needT=want.reduce((a,w,i)=>a+w*kg[i],0),k1=needT>0?Math.min(1,(A.cap||0)/needT):1;
+  const capE=airCapEff(s),needT=want.reduce((a,w,i)=>a+w*kg[i],0),k1=needT>0?Math.min(1,capE/needT):1;
   const hpw=hoursPerWorker(s),needH=want.reduce((a,w,i)=>a+w*k1*C[i].hrs,0);
   if(A.wkAuto!==false){const target=Math.ceil(needH/hpw*1.02),d=target-A.wk,dd=d>0?Math.min(d,Math.max(10,Math.round(A.wk*0.6))):Math.max(d,-Math.round(A.wk*0.25));
     if(dd>0)R.hire=dd*8*cpi(s);A.wk=Math.max(A.lv?4:0,A.wk+dd);}
   const k2=needH>0?Math.min(1,A.wk*hpw/needH):1;
   act.forEach((md,i)=>{const x=want[i]*k1*k2,made=Math.floor(x)+(Math.random()<x%1?1:0);md.lastMade=made;if(!made)return;md.made+=made;md.stock+=made;A.made=(A.made||0)+made;R.made+=made;
     R.mat+=made*C[i].mat;if(md.lic)R.roy+=made*airMilPrice(s,md)*(md.lic.roy||0.08);});
-  R.wage=A.wk*airWage(s);R.ovh=Math.round(((A.cap||0)*45+150)*cpi(s));R.load=needT>0?needT/Math.max(0.1,A.cap||0.1):0;R.k1=k1;R.k2=k2;
+  R.wage=A.wk*airWage(s);R.ovh=Math.round(((A.cap||0)*45+150)*cpi(s)*(airShifts(s)>1?1.1:1));R.load=needT>0?needT/Math.max(0.1,capE||0.1):0;R.k1=k1;R.k2=k2;R.sh=airShifts(s);
   // патент Райтов: отчисления с чужих аэропланов в США до 1917 года (тогда правительство заставило всех объединить патенты); у Кёртисса — суды
   {const P=PIONEERS[s.pioneer]||{};if(t>=1909.9&&t<1917.6){if(P.patent&&s.country==='us')R.lic+=Math.round(tabAt(AIR_MKT.us.priv,t)*0.25*700*cpi(s)/12);if(P.suit)R.fine+=Math.round(150*cpi(s));}}
   // лётчики на жалованье
@@ -6859,7 +6880,10 @@ function airProdStart(s,md){if(!md||md.status!=='proto'||!md.flown)return false;
 const AIR_RIVAL_C={'Fokker E.III':'de','Albatros D.II':'de','Fokker D.VII':'de','Rumpler C.I':'de','Albatros B.II':'de','Gotha G.IV':'de','Junkers F 13':'de','Dornier Wal':'de',
   'SPAD S.VII':'fr','SPAD S.XIII':'fr','Nieuport 11':'fr','Morane-Saulnier N':'fr','Breguet 14':'fr','Voisin III':'fr','Caudron G.3':'fr','Farman MF.7':'fr','Farman MF.11':'fr',
   'Sopwith Camel':'uk','Bristol F.2B':'uk','B.E.2':'uk','B.E.2c':'uk','Handley Page O/400':'uk','Short 184':'uk','Felixstowe F.2A':'uk','Avro 504K':'uk','Vickers Vimy':'uk',
-  'Caproni Ca.3':'it','«Илья Муромец»':'ru','Curtiss JN-4':'us','Curtiss «America»':'us','DH-4 «Либерти»':'us'};
+  'Caproni Ca.3':'it','«Илья Муромец»':'ru','Curtiss JN-4':'us','Curtiss «America»':'us','DH-4 «Либерти»':'us',
+  // 0.61: эталоны 1930–1960 годов
+  'Messerschmitt Bf 109E':'de','Messerschmitt Me 262':'de','Boeing P-26':'us','Hawker Hurricane':'uk','Supermarine Spitfire IX':'uk','North American F-86 Sabre':'us','North American F-100':'us','Lockheed F-104':'us',
+  'Boeing B-17':'us','Boeing B-29':'us','de Havilland Mosquito':'uk','North American T-6 Texan':'us','Consolidated PBY Catalina':'us','Boeing 247':'us','Douglas DC-3':'us','Douglas DC-6':'us','Vickers Viscount':'uk','Boeing 707':'us','Piper J-3 Cub':'us','Douglas DC-3 почтовый':'us'};
 function airLicChoice(s,role){const t=tNow(s),L=(AIR_RIVAL[role]||[]).filter(e=>e[0]<=t+0.01);for(let i=L.length-1;i>=0;i--){const c=AIR_RIVAL_C[L[i][1]]||'fr';if(!airFoe(s.country,c,t)&&!(s.country!=='de'&&c==='de')&&!(s.country==='de'&&c!=='de'))return L[i];}return null;}
 function airBestFor(s,role){const t=tNow(s);let best=null,bq=0;(s.air.models||[]).forEach(m=>{if(m.role!==role||!(m.status==='prod'||m.status==='tool'||(m.status==='proto'&&m.flown)))return;const q=airQ(m,t).q;if(q>bq){bq=q;best=m;}});return best?{md:best,q:bq}:null;}
 function airCheck(s){const A=s.air;if(!A||!A.lv||s.pending.length)return;const t=tNow(s),T=mi(s);
@@ -9109,6 +9133,8 @@ function w2PerAt(W,t){return W&&(W.per||[]).find(p=>t>=ymT(p.a)&&t<=ymT(p.b))||n
 function w2Share(s){if(!s||s.y<1930||!W2[s.country])return null;const W=w2Of(s);if(!W)return 0;const p=w2PerAt(W,w2T(s));return p?Math.min(p.max,s.w2sh||0):0;}
 // мощность: перестройка на мирный выпуск — 60% три месяца; рассредоточенные цеха — минус 10%, пока идёт война (оценки)
 function w2CapK(s){if(!s||s.y<1930)return 1;let k=1;if((s.w2tool||0)>mi(s))k*=0.6;if(s.w2disp&&w2PerAt(w2Of(s),w2T(s)))k*=0.9;return k;}
+// модель, которую сейчас делать нельзя: гражданская легковая под запретом
+function w2Banned(s,md){return !!(md&&!isTruck(md)&&!isMoto(md)&&w2Ban(s));}
 function w2Ban(s,W,t){W=W||w2Of(s);t=t??w2T(s);return !!(W&&W.ban&&t>=ymT(W.ban[0])&&t<=ymT(W.ban[1]));}
 // своей армии нет — армия не покупает технику: Франция после перемирия 22 июня 1940 года и до освобождения Парижа (август 1944-го);
 // протекторат Богемии и Моравии (с 15 марта 1939 года до мая 1945-го); Германия — от капитуляции до бундесвера (12 ноября 1955 года);
@@ -9159,9 +9185,30 @@ function w2Ev(s,o,ch){pushEvent(Object.assign({kicker:'Военное время
 function w2Offer(s,W,p){const pay=`Заказчик — ${p.who||W.who}. Платят по издержкам: материалы, работа и содержание цехов; ${W.feeT}.`;
   const cap=p.max>=1?'Можно отдать армии весь завод или часть цехов.':`Армия возьмёт не больше ${w2Pct(p.max)} цехов: гражданский рынок работает.`;
   w2Ev(s,{title:p.ev.title,deck:p.ev.deck,text:`${p.ev.text}\n${pay} ${cap}${p.free?'':' Отказаться нельзя.'} Сколько цехов «${s.company}» отдать на военные заказы? Долю потом можно поменять: «Завод» → «Мощности».`},w2Choices(p));}
-function w2End(s,p){const had=s.w2sh||0;s.w2sh=0;s.military=false;s.w2disp=0;if(had>=0.5)s.w2tool=mi(s)+3;
-  w2Ev(s,{title:'Конец военных заказов',deck:'Цеха возвращаются к мирному выпуску',text:(p.endT||'Война кончилась, военные заказы сворачивают.')+(had>=0.5?`\nНа перестройку цехов «${s.company}» уйдёт три месяца: всё это время завод даёт около 60% мощности.`:'')});}
-function w2Check(s){if(!s||s.y<1930)return;const W=w2Of(s),t=w2T(s);s.w2seen=s.w2seen||{};const S=s.w2seen[s.country]=s.w2seen[s.country]||{};   // по стране: уехавший получает газеты новой страны
+// 0.61 (слово автора 6 декабря 2026: «половина, выделенная на армию, просто исчезла… все модели стали убыточными»):
+//  • цеха, отданные армии, возвращаются мирному выпуску — газета и карточка на «Заводе» говорят, сколько мест вернулось и до какого
+//    месяца идёт перестройка (раньше 60% мощности на три месяца нигде, кроме одной газеты, не было видно);
+//  • людей, нанятых под заказы, отпускают сразу, а не по 30% в месяц: в США за две недели после победы над Японией отменили сотни
+//    контрактов, и работу потеряли почти два миллиона человек (источники — claude/zhurnal-0.61-pravki-06-12.md). Раньше завод месяцами
+//    платил тем, кому нечего делать, — на большом заводе это сотни миллионов.
+function w2End(s,p){const had=s.w2sh||0,ret=had>0?Math.round(capEff(s)*had):0;s.w2sh=0;s.military=false;s.w2disp=0;if(had>=0.5)s.w2tool=mi(s)+3;
+  s.w2demob=mi(s)+3;s.w2ret={m:mi(s),n:ret,sh:had,w:s.workers||0};
+  const us=s.country==='us'?' В Америке за две недели после победы над Японией отменили сотни военных контрактов — работу потеряли почти два миллиона человек.':'';
+  w2Ev(s,{title:'Конец военных заказов',deck:'Цеха возвращаются к мирному выпуску',text:(p.endT||'Война кончилась, военные заказы сворачивают.')
+    +(ret>0?`\nАрмии «${s.company}» отдавала ${w2Pct(had)} цехов — ${fmtN(ret)} мест на линии. Они снова ваши: мощность завода никуда не делась, но загрузить её теперь должны покупатели.`:'')
+    +(had>=0.5?`\nНа перестройку цехов уйдёт три месяца: до ${w2MonG(s.w2tool)} завод даёт около 60% мощности.`:'')
+    +`\nЛюдей, нанятых под военные заказы, отпускают сразу.${us}${s.staffAuto?' Рабочих у вас набирают по плану — лишних рассчитают в этом же месяце.':` Рабочих вы ведёте вручную: сейчас их ${fmtN(s.workers||0)} — сократите их на «Заводе», иначе платить придётся всем.`}`});}
+function w2MonG(m){const y=1895+Math.floor(m/12);return MONTHS_G[((m%12)+12)%12]+' '+y+' года';}
+// карточка «Возврат к мирному выпуску» — полгода после конца заказов
+function w2PeaceHTML(s){const R=s.w2ret;if(!R||mi(s)-R.m>=6)return '';const tool=(s.w2tool||0)>mi(s),cap=Math.round(capEff(s)),full=tool?Math.round(cap/0.6):cap,L=s.last||{};
+  const util=typeof capUtil==='function'?capUtil(s):0;
+  return `<section class="card" id="sec-mil"><div class="row"><h2>Возврат к мирному выпуску</h2><span class="pill ${tool?'warn':'good'}">${tool?'перестройка':'цеха ваши'}</span></div>
+    <p class="small" style="margin-top:4px">Военные заказы кончились.${R.n>0?` Армии были отданы ${w2Pct(R.sh)} цехов — <b>${fmtN(R.n)}</b> мест на линии; они вернулись мирному выпуску.`:' Все цеха снова работают на покупателей.'}</p>
+    <div class="meta" style="margin-top:6px"><div>Мощность сейчас<b>${fmtN(cap)}</b><small>${tool?`перестройка — до ${w2MonG(s.w2tool)}`:'мест на линии в месяц'}</small></div>${tool?`<div>После перестройки<b>${fmtN(full)}</b><small>вся мощность</small></div>`:''}<div>Загрузка<b>${Math.round(util*100)}%</b><small>в прошлом месяце; покупатели возвращаются постепенно</small></div></div>
+    <p class="small muted" style="margin-top:6px">Мощность никуда не делась — пропал заказчик, который забирал всё, что сделано. Теперь завод делает столько, сколько купят. ${s.staffAuto?'Лишних рабочих рассчитали сразу; когда спрос вернётся, их наймут снова.':`<b class="warn">Рабочих вы ведёте вручную: их ${fmtN(s.workers||0)}.</b> Сократите их или включите набор «по плану» — иначе зарплата съест кассу.`} Цеха продавать не спешите: содержание пустого цеха стоит мало, а строить заново дорого.</p></section>`;}
+function w2Check(s){if(!s||s.y<1930)return;const W=w2Of(s),t=w2T(s);s.w2seen=s.w2seen||{};const S=s.w2seen[s.country]=s.w2seen[s.country]||{};
+  if(W&&!s.w2ret&&!w2PerAt(W,t)){const e=(W.per||[]).map(p=>ymT(p.b)+1).filter(b=>t>=b&&t-b<6).pop();   // 0.61: сохранение, где заказы кончились до правки
+    if(e!=null){const m=e-1895*12;s.w2ret={m,n:0,sh:0,w:s.workers||0};if(s.w2demob==null)s.w2demob=m+3;}}   // по стране: уехавший получает газеты новой страны
   if(W){(W.per||[]).forEach((p,i)=>{const a=ymT(p.a),b=ymT(p.b);
       if(t>b&&!S['p'+i]){S['p'+i]=1;S['e'+i]=1;return;}   // поздний старт: прошедшая война — без газеты
       if(t>=a&&t<=b&&!S['p'+i]){S['p'+i]=1;if(!p.occ)w2Offer(s,W,p);}   // оккупация предлагает своё (11i-occ60.js)
@@ -9214,6 +9261,7 @@ const W2_ACT={w2sh:d=>{const p=w2PerAt(w2Of(G),w2T(G));if(!p)return;const v=Math
    В «Итогах месяца» военная продукция — отдельной строкой, а не внутри «Автомобилей». Работает и для заказов 1914–1918 годов. */
 function w2Until(s){const W=w2Of(s),p=W&&w2PerAt(W,w2T(s));return p?p.b:null;}
 function milCardHTML(s){const L=s.last||{},W=typeof w2Of==='function'?w2Of(s):null,p=W&&w2PerAt(W,w2T(s)),sh=p?Math.min(p.max,s.w2sh||0):0;
+  if(!p&&s.w2ret){const h=w2PeaceHTML(s);if(h)return h;}
   if(!(L.milCap>0)&&!(p&&sh>0))return '';const ban=W&&w2Ban(s,W),who=p?(p.who||W.who):'военное ведомство',cap=Math.max(1,Math.round(capEff(s)));
   const mat=L.milMat||0,lab=L.milLab||0,ovh=L.milOvh||0,fee=L.milFee!=null?L.milFee:Math.max(0,(L.mil||0)-mat),tot=L.mil||0,usedK=L.milCap?Math.min(1,L.milCap/cap):sh;
   const row=(n,v,cls)=>v?`<tr><td>${n}</td><td class="n ${cls||''}">${money(v)}</td></tr>`:'';
@@ -9585,7 +9633,7 @@ function step(){
   const milRes=w2!=null&&milCap>0,needCiv=want.reduce((a,w,i)=>a+w*cxU[i],0),needCap=needCiv+milCap;
   const kCap=milRes?(needCiv>0?Math.min(1,capCiv/needCiv):1):needCap>0?Math.min(1,cap/needCap):1,kCapM=kCap;
   const needH=want.reduce((a,w,i)=>a+w*hrs[i]*kCap,0)+milCap*(milRes?1:kCap)*(carHrs.length?carHrs.reduce((a,b)=>a+b,0)/carHrs.length:800);
-  if(s.staffAuto){const target=Math.ceil(needH/hpw*1.02);let d=target-s.workers;if(d>0)d=Math.min(d,Math.max(20,Math.round(s.workers*0.5)));else if(d<0)d=Math.max(d,-Math.round(s.workers*0.3));
+  if(s.staffAuto){const target=Math.ceil(needH/hpw*1.02);let d=target-s.workers;if(d>0)d=Math.min(d,Math.max(20,Math.round(s.workers*0.5),s.w2ret&&mi(s)-s.w2ret.m<24?Math.round((s.w2ret.w||0)*0.1):0));/* 0.61: два года после войны отпущенных зовут обратно быстро — до десятой части военного штата в месяц */else if(d<0&&!((s.w2demob||0)>mi(s)))d=Math.max(d,-Math.round(s.workers*0.3));   // 0.61: после конца военных заказов людей отпускают сразу (w2End)
     if(d>0){r.hire=d*8*cpi(s);s.cash-=r.hire;}s.workers=Math.max(lineOn(s,'car')||lineOn(s,'moto')?3:0,s.workers+d);}
   const kLab=needH>0?Math.min(1,s.workers*hpw/needH):1,k=kCap*kLab,kM=k;r.bneck={cap:kCap,lab:kLab,wh:!!r.whCut,load:cap>0?needCap/cap:0,mcap:kCap,mload:cap>0?needCap/cap:0};
   r.capUsed=0;act.forEach((md,i)=>{md._cp={s0:md.stock,o0:md.ordSold||0,cx:cxU[i]};const x=want[i]*(mo[i]?kM:k),made=Math.floor(x+(Math.random()<x%1?1:0));md._cp.m=made;md.lastMade=made;md.made=(md.made||0)+made;md.vol=md.vol?md.vol*0.7+made*0.3:made;md.stock+=made;r.capUsed+=made*cxU[i];if(mo[i])r.mmade=(r.mmade||0)+made;else r.made+=made;r.mat+=made*matCost(md,s);if(md.ramp>0)md.ramp--;});
@@ -9806,7 +9854,9 @@ const RESP_MIN=50;
 // отдел размером с концерн. Теперь модели дорожают медленнее: каждое удвоение их числа сверх трёх — +1,2% (до шести — как раньше:
 // 4 → +0,5%, 6 → +1,2%; 12 → +2,4%; 25 → +3,7%); мотоцикл — полмодели. Разбор — «как посчитано» у строки «Контора» в финансах.
 // 0.37: выпуск конторы — и мотоциклы (мотоцикл — четверть машины): у мотофирмы раньше было «0 машин в месяц»
-function admParts(s,r){const made=(r&&r.made)||((s.last&&s.last.made)||0),mm=(r&&r.mmade)||((s.last&&s.last.mmade)||0),eq=made+mm*0.25,fmL=Object.keys(s.dealers||{}).filter(c=>c!==s.country&&dealerCount(s,c)>0),
+// 0.61: военная продукция в выпуск конторы не идёт — её бумаги оплачены армией в содержании цехов; раньше полтора миллиона мест
+// военного заказа поднимали долю конторы с гражданской выручки до 16–20%
+function admParts(s,r){const R0=r&&r.made?r:(s.last||{}),made=Math.max(0,(R0.made||0)-(R0.milCap||0)),mm=(r&&r.mmade)||((s.last&&s.last.mmade)||0),eq=made+mm*0.25,fmL=Object.keys(s.dealers||{}).filter(c=>c!==s.country&&dealerCount(s,c)>0),
   P=(s.models||[]).filter(m=>m.status==='prod'),nmM=P.filter(m=>isMoto(m)).length,nmC=P.length-nmM,nm=nmC+nmM*0.5,k=(DIF().org??1)*bn('org');
   const out=0.011*Math.log2(1+eq/400),cty=0.005*fmL.length,mdl=0.012*Math.log2(1+Math.max(0,nm-3)/3);
   return {made,mm,eq,fmL,nmC,nmM,nm,k,base:0.03,out,cty,mdl,total:Math.min(0.25,0.03+k*(out+cty+mdl))};}
@@ -10580,6 +10630,11 @@ function histRaceWinner(rc){const teams=RACE_TEAMS.filter(t=>t.from<=rc.y&&t.to>
 function histMotoWinner(rc,s){try{if(!raceMoto(rc))return null;const F=motoField(rc,null);if(!F.length)return null;return F[(rc.y+rc.m)%Math.min(2,F.length)].name;}catch(_){return null;}}
 function raceByKey(k){if(!RACE_BY_KEY.__n||RACE_BY_KEY.__n!==RACES.length){for(const q in RACE_BY_KEY)delete RACE_BY_KEY[q];RACES.forEach(r=>RACE_BY_KEY[r.key]=r);RACE_BY_KEY.__n=RACES.length;}return RACE_BY_KEY[k];}
 /* ---------- накопители ---------- */
+// старое сохранение: сколько в годовой выручке издержек армии, не записано. В войну и два года после неё всё, что выше нынешней
+// мирной выручки за год, — военный оборот (оценка для перехода; дальше счёт точный)
+function milTurn0(s,W,r){try{if(!s||s.y<1914||s.y>1955)return 0;const t=s.y*12+s.m,L=(typeof W2!=='undefined'&&W2[s.country]&&W2[s.country].per)||[];let near=s.y<=1920;
+    L.forEach(p=>{if(t>=p.a[0]*12+p.a[1]&&t<=p.b[0]*12+p.b[1]+24)near=true;});if(!near)return 0;
+    const R=r.air,civ=12*((r.rev||0)/Math.max(0.5,1-dMargin(s))+(r.ord||0)+(r.dump||0)+(R?(R.rev||0)+(R.ord||0)+(R.lic||0):0)+Math.max(0,(r.mil||0)-(r.milMat||0)-(r.milLab||0)-(r.milOvh||0)));return Math.max(0,(W.my.r12||0)-civ);}catch(e){return 0;}}
 function worldInit(s){return s.world={v:4,since:mi(s),hp:0,rev:0,sport:0,firsts:0,co:{},cu:{},sd:{},my:{hp:0,rev:0,r12:0,hpY:0,hpPeak:0,cu:{}},fh:{}};}
 function wco(W,n,c){let o=W.co[n];if(!o)o=W.co[n]={hp:0,rev:0,sport:0,firsts:0,r12:0,cu:{},c:c||''};else if(c&&!o.c)o.c=c;return o;}
 function wAdd(W,n,c,country,hp,rev,units){const o=wco(W,n,c);o.hp+=hp;o.rev+=rev;o.r12+=rev;W.hp+=hp;W.rev+=rev;
@@ -10603,6 +10658,7 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
   if(W.v<4){W.v=4;try{concernMigrate(s,W);}catch(e){console.warn('concern',e);}}   // 0.61: марки концернов — в зачёт концерна с года вступления
   // годовая выручка марок — скользящая: в начале месяца каждую сдвигаем на 1/12
   for(const n in W.co)W.co[n].r12*=11/12;W.my.r12=(W.my.r12||0)*11/12;
+  if(W.my.m12==null)W.my.m12=milTurn0(s,W,r);W.my.m12=(W.my.m12||0)*11/12+Math.min(r.mil||0,(r.milMat||0)+(r.milLab||0)+(r.milOvh||0));   // 0.61: издержки военных заказов — не оборот для бюро (bizRev)
   // ---- вы
   {let hp=0,hpC=0,nC=0,hpM=0,nM=0;s.models.forEach(md=>{if(md.status!=='prod')return;let h=10;try{h=engineHp(parts(md).e,md);}catch(_){}
       const n=md.lastSold||0;hp+=n*h;if(isMoto(md)){hpM+=h;nM++;}else{hpC+=h;nC++;}});
@@ -11198,8 +11254,35 @@ const OWN_SUIT_M=12,OWN_SETTLE_M=4,OWN_SETTLE_K=0.7;
 function ownPatNov(x){const P=x&&x.pat;if(!P)return 0;if(P.nov!=null)return P.nov;const y0=x.made?x.made.y:null;return y0==null?0:Math.max(0,(x.yh||0)-y0);}   // старые сохранения: по году создания
 function ownClaim(s,x){const nov=ownPatNov(x);if(nov>=1)return {p:1,sure:true,nov,late:0};
   const P=x&&x.pat,py=P&&P.y!=null?P.y:(x&&x.made?x.made.y:s.y),late=Math.max(0,py-((x&&x.yh)||py));return {p:clamp(0.5-0.1*late,0.15,0.5),sure:false,nov:0,late};}
-function ownAward(s,F){return Math.round(Math.max(2000*cpi(s),((F&&F.r12)||0)*0.03)/100)*100;}
-function ownSettleSum(s,o,F){return Math.round(ownAward(s,F)*OWN_SETTLE_K*(o.p||0)/100)*100;}
+function ownAward(s,F){return Math.round(Math.max(2000*cpi(s),((F&&F.r12)||0)*0.03)/100)*100;}   // прежнее правило — только для узла, которого уже нет
+/* 0.61 (слово автора 6 декабря 2026: «пусть компенсируют и за выпущенные узлы без моего разрешения по справедливому расчёту
+   (согласно праву), сейчас расчёт непонятен»). Было: 3 % годового оборота ответчика или двойная лицензионная плата за год суда —
+   машины, сделанные до иска, в счёт не шли, а из чего сложилась сумма, газета не говорила.
+   Стало — как в законе США о патентах (35 U.S.C. § 284 и § 286; правило идёт от R.S. 4921 в редакциях 1897, 1922 и 1946 годов):
+   возмещение — не меньше разумных отчислений за всё, что нарушитель сделал с изобретением, с процентами и издержками; суд вправе
+   увеличить его до трёхкратного; взыскать можно за шесть лет до иска.
+   • машины с копией считаются с первого месяца копии: продажи ответчика в том классе, куда он её поставил (ownTally — каждый месяц);
+   • отчисление с машины — доля её цены по узлу: мотор 1,2 %, рама 0,86 %, кузов 0,69 %, коробка 0,34 %, тормоза и шины 0,17 %
+     (те же доли, что у лицензии; для сравнения: мировая Фергюсона с Фордом — около 21 доллара с трактора);
+   • иск о запрете — отчисления за все машины, столько же сверху за умышленное нарушение (удвоение — выбор автора в пределах
+     трёхкратного), проценты по ставке банка за время нарушения и расходы на юристов; иск об отчислениях — отчисления и проценты. */
+const OWN_ROY=0.012,OWN_BACK_M=72;
+function ownRoyK(x){return OWN_ROY*(x&&OWN_LIC_W[x.k]!=null?OWN_LIC_W[x.k]:1);}
+function ownCopySeg(F,x,key){const g=x&&x.cpg&&x.cpg[key];if(g)return g;return F&&F.md?Object.keys(F.md)[0]||null:null;}
+// сколько машин с копией ответчик продаёт в месяц и по какой цене
+function ownCopyRate(s,F,x,key){const cp=firmCp(F),g=ownCopySeg(F,x,key),mix=cp&&cp.mix&&g&&cp.mix[g]>0?Math.min(1,cp.mix[g]):1,u=Math.max(0,(F.u12||0)/12*mix),pr=F.u12>0?(F.r12||0)/F.u12:0;return {u,pr,roy:pr*ownRoyK(x),g};}
+function ownCopyLic(s,x,key){const O=(s.legal&&s.legal.own)||[],t=mi(s);return O.some(o=>o.k==='lic'&&o.id===x.id&&o.f===key&&o.until>t);}
+// счёт машин с копией; в старом сохранении — по нынешним продажам за прошедшие месяцы
+function ownTallyGet(s,x,key){x.cpn=x.cpn||{};let N=x.cpn[key];if(!N){const F=s.firms&&s.firms[key],mon=Math.min(OWN_BACK_M,Math.max(0,mi(s)-((x.cp&&x.cp[key])??mi(s)))),R=F?ownCopyRate(s,F,x,key):{u:0,roy:0};N=x.cpn[key]={u:R.u*mon,v:R.u*R.roy*mon,m:mon};}return N;}
+function ownTally(s){(s.custom||[]).forEach(x=>{if(!x.cp||!ownPatOn(s,x))return;for(const key in x.cp){if(x.cpx&&x.cpx[key])continue;const F=s.firms&&s.firms[key];if(!F||F.st==='dead')continue;const N=ownTallyGet(s,x,key);if(ownCopyLic(s,x,key))continue;
+      const R=ownCopyRate(s,F,x,key);N.u+=R.u;N.v+=R.u*R.roy;N.m=(N.m||0)+1;}});}
+// что присудит суд: ahead — сколько месяцев ещё пройдёт до решения (для оценок в газетах)
+function ownDamages(s,F,x,key,want,ahead){const N=ownTallyGet(s,x,key),R=ownCopyRate(s,F,x,key),a=Math.max(0,ahead||0);let u=N.u+R.u*a,v=N.v+R.u*R.roy*a,m=(N.m||0)+a;
+  const lim=OWN_BACK_M+OWN_SUIT_M;if(m>lim){u*=lim/m;v*=lim/m;m=lim;}   // не дальше шести лет до иска
+  const roy=Math.round(v/100)*100,int=Math.round(roy*loanRate(s)*(m/2)/12/100)*100,extra=want==='roy'?0:roy,floor=Math.round(2000*cpi(s)/100)*100,raw=roy+extra+int,sum=Math.max(floor,raw);
+  return {u:Math.round(u),m,roy,extra,int,sum,floor:sum>raw?sum-raw:0,per:u>0?v/u:R.roy,pr:R.pr,k:ownRoyK(x),from:(x.cp&&x.cp[key])??mi(s)};}
+function ownDamRows(D){return [[`Машин с копией за ${D.m} мес.`,fmtN(D.u)+' шт.'],['Отчисление с машины',`${String(Math.round(D.k*10000)/100).replace('.',',')} % цены — ${money(Math.round(D.per*100)/100)}`],['Отчисления за все машины',D.roy],D.extra?['Столько же сверху — за умышленное нарушение',D.extra]:null,D.int?['Проценты за время нарушения',D.int]:null,D.floor?['Доплата до наименьшего возмещения',D.floor]:null];}
+function ownSettleSum(s,o,F,x){const D=x?ownDamages(s,F,x,o.f,o.want,Math.max(0,o.until-mi(s))):null;return Math.round((D?D.sum:ownAward(s,F))*OWN_SETTLE_K*(o.p||0)/100)*100;}
 function ownClaimText(s,x,C){return C.sure?`Дело бесспорное: в день патента узел был на ${C.nov} ${plural(C.nov,'год','года','лет')} впереди истории — прежних образцов у отрасли нет, а копия снята с вашей машины. Суд присудит компенсацию, расходы на юристов и запретит копию.`
   :`Дело спорное: в день патента такие узлы отрасль уже делала (год по истории — ${x.yh}). Ответчик сошлётся на прежние образцы: шансы около ${Math.round(C.p*100)} %.`;}
 // как это бывало в истории — по году партии, без событий, которых ещё не было
@@ -11209,9 +11292,9 @@ function ownSettleHist(s){const y=s.y;
   if(y>=1911)return 'Так в истории было с патентом Селдена: почти все фабриканты Америки платили отчисления, а не судились; Форд судился восемь лет — и в 1911 году выиграл.';
   if(y>=1903)return 'Так в истории было с патентом Селдена: почти все фабриканты Америки предпочли платить отчисления, а не судиться; Форд платить отказался и пошёл в суд.';
   return '';}
-function ownSettleOffer(s,o,F,x){const nm=firmName(s,F),sum=ownSettleSum(s,o,F),fee=ownLicFee(s,F,x),left=Math.max(1,o.until-mi(s)),aw=ownAward(s,F),h=ownSettleHist(s);
+function ownSettleOffer(s,o,F,x){const nm=firmName(s,F),sum=ownSettleSum(s,o,F,x),fee=ownLicFee(s,F,x),left=Math.max(1,o.until-mi(s)),D=ownDamages(s,F,x,o.f,o.want,left),aw=D.sum,h=ownSettleHist(s);
   pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:`${nm} предлагает мировую`,deck:`Дело о «${x.name}»: до суда ${left} мес.`,
-    text:`Юристы ${nm} не хотят доводить дело до решения. Предложение: ${money(sum)} сразу и лицензия — ${money(fee)} в месяц на пять лет. Иск вы отзываете, копия остаётся на их машинах.\n${o.sure?`Ваше дело бесспорное: через ${left} мес. суд присудит около ${money(aw)}, вернёт расходы на юристов и запретит копию — но лицензионных денег тогда не будет.`:`Через ${left} мес. суд: шансы около ${Math.round(o.p*100)} %. При победе — около ${money(aw)} и запрет копии, при проигрыше — ничего, а юристы уже оплачены.`}${h?'\n'+h:''}`,
+    text:`Юристы ${nm} не хотят доводить дело до решения. Предложение: ${money(sum)} сразу и лицензия — ${money(fee)} в месяц на пять лет. Иск вы отзываете, копия остаётся на их машинах.\nСчёт суда на сегодня: ${fmtN(ownDamages(s,F,x,o.f,o.want,0).u)} машин с копией, к решению — около ${fmtN(D.u)}; отчисление с машины — ${money(Math.round(D.per*100)/100)}.\n${o.sure?`Ваше дело бесспорное: через ${left} мес. суд присудит около ${money(aw)}, вернёт расходы на юристов и запретит копию — но лицензионных денег тогда не будет.`:`Через ${left} мес. суд: шансы около ${Math.round(o.p*100)} %. При победе — около ${money(aw)} и запрет копии, при проигрыше — ничего, а юристы уже оплачены.`}${h?'\n'+h:''}`,
     choices:[[`Принять мировую · ${money(sum)} и ${money(fee)}/мес.`,`own:settle:${x.id}:${o.f}`],['Отказать — до суда',`own:nosettle:${x.id}:${o.f}`]]},true);}
 function ownPatOn(s,x){return !!(x&&x.pat&&x.pat.until>mi(s));}
 // узел пошёл в серию — с этого месяца его могут разобрать соперники
@@ -11229,11 +11312,11 @@ function ownCopied(s,r,F,g){const t=mi(s),key=F.c+':'+F.i,nm=firmName(s,F);if(ow
   // десять лет не трогает ваши патенты вовсе; спорный патент и узел без патента берут, как раньше. Доли — оценка игры.
   if(ownPatOn(s,x)){const C0=ownClaim(s,x),burnt=F.suitLost!=null&&t-F.suitLost<120,pC=C0.sure?(burnt?0:0.35):(burnt?0.4:1);
     if(Math.random()>=pC){if(!(x.shy&&x.shy[key])){x.shy=x.shy||{};x.shy[key]=t;addLog(`${nm} не решилась перенять ваш «${x.name}»: патент ${C0.sure?'бесспорный':'действует'}${burnt?', а суд с вами она уже проигрывала':''}.`,'good');}return null;}}
-  x.cp=x.cp||{};x.cp[key]=t;x.cpv=x.cpv||{};x.cpv[key]=x.rev||1;const M=F.md&&F.md[g];if(M)M.q=clamp((M.q||0)+0.04,0.05,1.25);
+  x.cp=x.cp||{};x.cp[key]=t;x.cpg=x.cpg||{};x.cpg[key]=g;if(x.cpx)delete x.cpx[key];if(x.cpn)delete x.cpn[key];x.cpv=x.cpv||{};x.cpv[key]=x.rev||1;const M=F.md&&F.md[g];if(M)M.q=clamp((M.q||0)+0.04,0.05,1.25);
   if(!ownPatOn(s,x)){addLog(`${nm} переняла ваш узел «${x.name}»: патента нет — возразить нечем.`,'bad');return x;}
-  const fee=ownLicFee(s,F,x),law=ownSuitCost(s),C=ownClaim(s,x),aw=ownBanSum(s,F,x,OWN_SUIT_M),left=Math.max(0,x.pat.until-t-OWN_SUIT_M),roy=fee*OWN_SUIT_M+fee*left;
+  const fee=ownLicFee(s,F,x),law=ownSuitCost(s),C=ownClaim(s,x),DD=ownDamages(s,F,x,key,'ban',OWN_SUIT_M),aw=DD.sum,left=Math.max(0,x.pat.until-t-OWN_SUIT_M),roy=fee*OWN_SUIT_M+fee*left;
   pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:`${nm} скопировала «${x.name}»`,deck:C.sure?'Ваш патент нарушен — дело бесспорное':'Ваш патент нарушен — дело спорное',
-    text:`В новой модели ${nm} — узел, повторяющий ваш «${x.name}». Патент действует до ${1895+Math.floor(x.pat.until/12)} года.\n${ownClaimText(s,x,C)}\nСкопирована версия ${x.rev||1}: ваши следующие доводки к ${nm} не перейдут.\nИск — это юристы на год (${money(law)} в месяц) и суд. О чём судиться — решать вам:\n• запрет и двойная компенсация: копию снимут с модели, ${nm} заплатит около ${money(aw)}${C.sure?' и вернёт расходы на юристов':''};\n• отчисления до конца патента: копия останется, ${nm} заплатит за прошедший год и будет платить ${money(fee)} в месяц до ${1895+Math.floor(x.pat.until/12)} года — всего около ${money(roy)}.\n${C.p>=0.5?'Через несколько месяцев ответчик может предложить мировую. ':''}Лицензия без суда — ${money(fee)} в месяц пять лет: деньги верные, но копия останется.`,
+    text:`В новой модели ${nm} — узел, повторяющий ваш «${x.name}». Патент действует до ${1895+Math.floor(x.pat.until/12)} года.\n${ownClaimText(s,x,C)}\nСкопирована версия ${x.rev||1}: ваши следующие доводки к ${nm} не перейдут.\nИск — это юристы на год (${money(law)} в месяц) и суд. О чём судиться — решать вам:\n• запрет и двойная компенсация: копию снимут с модели, ${nm} заплатит отчисления за каждую машину с копией (${money(Math.round(DD.per*100)/100)} с машины, за год суда — около ${fmtN(DD.u)} машин), столько же сверху и проценты — около ${money(aw)}${C.sure?', и вернёт расходы на юристов':''};\n• отчисления до конца патента: копия останется, ${nm} заплатит за все машины с копией и будет платить ${money(fee)} в месяц до ${1895+Math.floor(x.pat.until/12)} года — всего около ${money(roy)}.\n${C.p>=0.5?'Через несколько месяцев ответчик может предложить мировую. ':''}Лицензия без суда — ${money(fee)} в месяц пять лет: деньги верные, но копия останется.`,
     choices:[[`Продать лицензию · ${money(fee)}/мес.`,`own:lic:${x.id}:${key}`],[`Иск: запрет и двойная компенсация`,`own:sue:${x.id}:${key}`],[`Иск: отчисления до конца патента`,`own:sueroy:${x.id}:${key}`],['Не замечать','ok']]},true);return x;}
 // компенсация по иску о запрете: 3 % годового оборота ответчика, но не меньше двойных отчислений за всё время нарушения
 // (закон США: возмещение — не меньше разумных отчислений, суд вправе увеличить его до трёхкратного; двойное — пример автора)
@@ -11248,7 +11331,7 @@ function ownResolve(s,key){const a=key.split(':');if(a[1]==='pat'){if(!ownPatent
   if(a[1]==='lic'){const amt=ownLicFee(s,F,x);O.push({k:'lic',id:x.id,f:fk,amt,until:t+60});addLog(`${nm} купила лицензию на «${x.name}»: ${money(amt)} в месяц, пять лет.`,'good');}
   if(a[1]==='sue'||a[1]==='sueroy'){const C=ownClaim(s,x),roy=a[1]==='sueroy';O.push({k:'suit',id:x.id,f:fk,amt:ownSuitCost(s),t0:t,until:t+OWN_SUIT_M,p:C.p,sure:C.sure?1:0,paid:0,want:roy?'roy':'ban'});F.gr=Math.min(1,(F.gr||0)+0.4);F.grWhy=`иск за «${x.name}», ${s.y}`;
     addLog(`Иск к ${nm} за «${x.name}» подан (${roy?'отчисления до конца патента':'запрет и двойная компенсация'}): суд через год. ${C.sure?'Дело бесспорное — суд решит в вашу пользу.':`Дело спорное: шансы около ${Math.round(C.p*100)} %.`}`);}
-  if(a[1]==='settle'){const i=O.findIndex(o=>o.k==='suit'&&o.id===x.id&&o.f===fk);if(i<0)return;const o=O[i],sum=ownSettleSum(s,o,F),amt=ownLicFee(s,F,x),till=Math.min(t+60,x.pat&&x.pat.until>t?x.pat.until:t+60);
+  if(a[1]==='settle'){const i=O.findIndex(o=>o.k==='suit'&&o.id===x.id&&o.f===fk);if(i<0)return;const o=O[i],sum=ownSettleSum(s,o,F,x),amt=ownLicFee(s,F,x),till=Math.min(t+60,x.pat&&x.pat.until>t?x.pat.until:t+60);
     O.splice(i,1);s.legal.due=(s.legal.due||0)+sum;F.cash=(F.cash||0)-sum;if(till>t)O.push({k:'lic',id:x.id,f:fk,amt,until:till});F.gr=Math.max(0,(F.gr||0)-0.25);
     addLog(`Мировая с ${nm} по делу о «${x.name}»: ${money(sum)} сразу и лицензия ${money(amt)} в месяц${till-t>=60?' на пять лет':' до конца патента'}. Иск отозван.`,'good');pendingToasts.push('⚖️ Мировая: '+money(sum)+' — в отчёте месяца');}
   if(a[1]==='nosettle')addLog(`Мировая с ${nm} отклонена: дело о «${x.name}» идёт к суду.`);}
@@ -11271,12 +11354,12 @@ function ownLegalMonth(s,r){const O=s.legal&&s.legal.own;if(!s.legal||((!O||!O.l
       const xn=x?x.name:'узел',paid=Math.round(o.paid||0);
       if(o.sure||Math.random()<o.p){const fees=o.sure?paid:0,fee=F&&x?ownLicFee(s,F,x):0,mon=Math.max(1,t-(o.t0!=null?o.t0:t-OWN_SUIT_M));if(F)F.suitLost=t;
         if(o.want==='roy'){// отчисления: за прошедшее время разом и дальше — до конца патента; копия остаётся
-          const back=Math.round(fee*mon/100)*100,sum=back+fees,till=x&&x.pat?x.pat.until:t;won+=sum;if(F)F.cash=(F.cash||0)-sum;if(till>t&&fee>0)add.push({k:'lic',id:x.id,f:o.f,amt:fee,until:till,court:1});
-          addLog(`Суд за «${xn}» выигран: ${nm} платит ${money(back)} отчислений за прошедший год${fees?`, ${money(fees)} за ваших юристов`:''} и дальше — ${money(fee)} в месяц до ${1895+Math.floor(till/12)} года. Копия остаётся на её машинах.`,'good');
-          ownVerdict(s,{win:1,nm,xn,title:`Суд: ${nm} будет платить вам до ${1895+Math.floor(till/12)} года`,deck:`Дело о «${xn}» выиграно`,L:[['Отчисления за прошедший год',back],fees?['Ваши расходы на юристов — с ответчика',fees]:null,['Итого в этом месяце',sum],['Дальше — в месяц, до конца патента',fee]],tail:`Копия остаётся на машинах ${nm} — теперь по решению суда и за деньги. Юристы за год стоили вам ${money(paid)}${fees?' — их вернул ответчик':''}.`});}
-        else{const dmg=F&&x?ownBanSum(s,F,x,mon):ownAward(s,F),sum=dmg+fees;won+=sum;if(F){F.cash=(F.cash||0)-sum;if(g&&F.md[g])F.md[g].q=Math.max(0.05,F.md[g].q*0.6);}
+          const D=F&&x?ownDamages(s,F,x,o.f,'roy',0):null,back=D?D.sum:Math.round(fee*mon/100)*100,sum=back+fees,till=x&&x.pat?x.pat.until:t;won+=sum;if(F)F.cash=(F.cash||0)-sum;if(till>t&&fee>0)add.push({k:'lic',id:x.id,f:o.f,amt:fee,until:till,court:1});
+          addLog(`Суд за «${xn}» выигран: ${nm} платит ${money(back)} отчислений за все машины с копией${fees?`, ${money(fees)} за ваших юристов`:''} и дальше — ${money(fee)} в месяц до ${1895+Math.floor(till/12)} года. Копия остаётся на её машинах.`,'good');
+          ownVerdict(s,{win:1,nm,xn,title:`Суд: ${nm} будет платить вам до ${1895+Math.floor(till/12)} года`,deck:`Дело о «${xn}» выиграно`,L:[...(D?ownDamRows(D):[['Отчисления за прошедший год',back]]),fees?['Ваши расходы на юристов — с ответчика',fees]:null,['Итого в этом месяце',sum],['Дальше — в месяц, до конца патента',fee]],tail:`${OWN_LAW_T}\nКопия остаётся на машинах ${nm} — теперь по решению суда и за деньги. Юристы за год стоили вам ${money(paid)}${fees?' — их вернул ответчик':''}.`});}
+        else{const D=F&&x?ownDamages(s,F,x,o.f,'ban',0):null,dmg=D?D.sum:ownAward(s,F),sum=dmg+fees;won+=sum;if(x){x.cpx=x.cpx||{};x.cpx[o.f]=t;}if(F){F.cash=(F.cash||0)-sum;if(g&&F.md[g])F.md[g].q=Math.max(0.05,F.md[g].q*0.6);}
           addLog(`Суд за «${xn}» выигран: ${nm} платит ${money(dmg)} компенсации${fees?` и ${money(fees)} за ваших юристов`:''} и снимает копию с новой модели.`,'good');
-          ownVerdict(s,{win:1,nm,xn,title:`Суд: ${nm} платит ${money(sum)} и снимает копию`,deck:`Дело о «${xn}» выиграно`,L:[['Компенсация',dmg],fees?['Ваши расходы на юристов — с ответчика',fees]:null,['Итого в этом месяце',sum]],tail:`Копию «${xn}» ${nm} снимает с модели: её машины теряют то, что взяли у вас. Юристы за год стоили вам ${money(paid)}${fees?' — их вернул ответчик':''}.`});}
+          ownVerdict(s,{win:1,nm,xn,title:`Суд: ${nm} платит ${money(sum)} и снимает копию`,deck:`Дело о «${xn}» выиграно`,L:[...(D?ownDamRows(D):[]),['Компенсация',dmg],fees?['Ваши расходы на юристов — с ответчика',fees]:null,['Итого в этом месяце',sum]],tail:`${OWN_LAW_T}\nКопию «${xn}» ${nm} снимает с модели: её машины теряют то, что взяли у вас. Юристы за год стоили вам ${money(paid)}${fees?' — их вернул ответчик':''}.`});}
         pendingToasts.push('⚖️ Суд выигран');}
       else{addLog(`Суд за «${xn}» проигран: судья счёл, что такие узлы отрасль делала и до вашего патента.`,'bad');pendingToasts.push('⚖️ Суд проигран');
         ownVerdict(s,{win:0,nm,xn,title:`Суд проигран: ${nm} не заплатит`,deck:`Дело о «${xn}»`,L:[['Ваши расходы на юристов за год',-paid]],tail:'Судья счёл, что такие узлы отрасль делала и до вашего патента. Копия остаётся.'});}return false;}return false;});
@@ -11284,7 +11367,8 @@ function ownLegalMonth(s,r){const O=s.legal&&s.legal.own;if(!s.legal||((!O||!O.l
   if(s.legal.due>0){won+=s.legal.due;s.legal.due=0;}
   r.licIn=(r.licIn||0)+Math.round(inc);r.legal=(r.legal||0)+Math.round(out);if(won>0)r.suitIn=(r.suitIn||0)+Math.round(won);}
 // решение суда — газетой: кто, за что, сколько (слово автора: «я сужусь, но ничего за это не получаю, не понимаю решения судов»)
-function ownVerdict(s,V){try{const rows=V.L.filter(Boolean).map(([l,v])=>`${l}: ${v<0?'−':''}${money(Math.abs(v))}`).join('\n');
+const OWN_LAW_T='Расчёт — по патентному закону США: возмещение не меньше разумных отчислений за всё, что нарушитель сделал с изобретением, с процентами и издержками; суд вправе увеличить его до трёхкратного. В счёт идут машины с первого месяца копии, но не дальше шести лет до иска.';
+function ownVerdict(s,V){try{const rows=V.L.filter(Boolean).map(([l,v])=>typeof v==='string'?`${l}: ${v}`:`${l}: ${v<0?'−':''}${money(Math.abs(v))}`).join('\n');
   pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:V.title,deck:V.deck,text:`${rows}\n${V.tail}\nДеньги — в отчёте этого месяца, строка «Суды: присуждено вам».`,choices:[['Понятно','ok']]},true);}catch(e){console.warn('verdict',e);}}
 /* ---------- свой авиамотор ---------- */
 // тип — по году и опыту: k — во сколько раз авиамотор мощнее автомобильной основы, w — вес против лучших моторов года
@@ -11381,7 +11465,7 @@ function aeLicOffer(s){const c=s.country,t=tNow(s);if(s.aeLic||s.aeLicNo||s.aeLi
 function aeLicResolve(s,yes){const A=s.aeLicAsk;s.aeLicAsk=null;if(!A)return;if(!yes){s.aeLicNo=1;addLog('Заказ министерства на авиамоторы отклонён.');return;}
   const e=byId(AIR_ENG,A.id);s.aeLic={id:A.id,n:A.n,until:mi(s)+30,made:0};addLog(`Заказ министерства принят: ${e?e.name:'авиамотор'} по лицензии, до ${fmtN(A.n)} в месяц.`,'good');}
 /* ---------- месяц: опыт, моторы, суды ---------- */
-function ownMonth(s,r){ownEnsure(s);try{aeMonth(s,r);}catch(e){console.warn('ae',e);r.aeP=0;}try{xpMonth(s,r);}catch(e){console.warn('xp',e);}try{ownSeries(s);}catch(_){}try{ownLegalMonth(s,r);}catch(e){console.warn('own legal',e);}try{aeLicOffer(s);}catch(e){console.warn('ae lic',e);}}
+function ownMonth(s,r){ownEnsure(s);try{ownTally(s);}catch(e){console.warn('tally',e);}try{aeMonth(s,r);}catch(e){console.warn('ae',e);r.aeP=0;}try{xpMonth(s,r);}catch(e){console.warn('xp',e);}try{ownSeries(s);}catch(_){}try{ownLegalMonth(s,r);}catch(e){console.warn('own legal',e);}try{aeLicOffer(s);}catch(e){console.warn('ae lic',e);}}
 function ownEvent(s,key){if(key==='own:aelic:yes')return aeLicResolve(s,true);if(key==='own:aelic:no')return aeLicResolve(s,false);return ownResolve(s,key);}
 /* ---------- что видит игрок ---------- */
 function xpLineHTML(s){const L=XP_KEYS.filter(k=>xpOf(s,k)>=1);return L.length?L.map(k=>`${XP_AREA[k].ic} ${XP_AREA[k].n.toLowerCase()} <b class="num">${Math.floor(xpOf(s,k))}</b>`).join(' · '):'пока нет — он копится выпуском, гонками и работами КБ';}
@@ -11713,7 +11797,7 @@ function adviceList(s){
     const wq=typeof w2Quiet==='function'&&w2Quiet(s);/* 0.61: в войну завод «на пределе» из-за армии — цех строить незачем */
     if(util>0.93&&lost>Math.max(1,L.sold*0.06)&&!busy&&!wq){const n=Math.max(2,Math.round(s.cap*0.25)),c=n*capUnitCost(s);if(s.cash>c*1.2)add(75,'🏭',`Завод работает на пределе, а покупателям не хватило ${fmtD(lost)} машин. Постройте цех.`,`+25% · ${money(c)}`,()=>ACT.capAdd({n}),'plant');}
     // 0.33: цеха простаивают (после войны военный заказ кончился, а цеха остались) — содержание съедает прибыль
-    if(util<0.3&&s.cap>10&&!busy&&lost<1)add(62,'🏭',`Завод загружен на ${Math.round(util*100)}%: цеха простаивают, а содержание идёт — около ${money(s.plantVal*0.01)} в месяц. Продайте лишние цеха или найдите покупателей: машин у вас берут меньше, чем завод может сделать.`,'Продать 20% цехов',()=>ACT.capSell(),'plant');
+    if(util<0.3&&s.cap>10&&!busy&&lost<1&&!(s.w2ret&&mi(s)-s.w2ret.m<18))add(62,'🏭',`Завод загружен на ${Math.round(util*100)}%: цеха простаивают, а содержание идёт — около ${money(s.plantVal*0.01)} в месяц. Продайте лишние цеха или найдите покупателей: машин у вас берут меньше, чем завод может сделать.`,'Продать 20% цехов',()=>ACT.capSell(),'plant');
     if((L.dumpN>0||whStock(s)>whCap(s)*0.9)&&!(s.whBuild||[]).length){const n=Math.max(5,Math.round(whCap(s)*0.5)),c=n*whUnitCost(s);if(s.cash>c*1.2)add(72,'🏚',`Склад ${L.dumpN?'переполнен — машины ушли перекупщикам за полцены':'почти полон'}. Расширьте его.`,`+${fmtN(n)} мест · ${money(c)}`,()=>ACT.whAdd({n}),'plant');}}
   // 0.33: дома вы уже продаёте значительную долю всех машин — расти можно только там, где покупают больше
   if(L&&act.length&&s.y>=1905&&Object.keys(s.mPrev||{}).length){const mk=c=>(s.mPrev[c]||0),hv=mk(home),mine=(s.cPrev||{})[home]||0,shHome=mine/Math.max(1,hv);
@@ -21579,9 +21663,12 @@ function brandFc(md,s,p){const r=demandAll(s,{id:md.id,price:p}),cr=techLv(s,'cr
   for(const c in wm){const cap=motoDealerCap(s,c);fcM[c]=wm[c]>cap&&wm[c]>0?cap/wm[c]:1;}
   const wantM=act.map(m=>{let d=0;for(const c in r.by[m.id])d+=r.by[m.id][c]*cr;return d;}),dem=act.map(m=>{const F=isMoto(m)?fcM:fcC;let d=0;for(const c in r.by[m.id])d+=r.by[m.id][c]*cr*F[c];return d;});
   // мощность — как в ходе месяца: на потоке мотоциклов мотоцикл занимает меньше места
-  const cx=act.map(m=>isMoto(m)?complexity(m)*motoCxK(s):complexity(m)),cap=capEff(s),need=dem.reduce((a,d,i)=>a+(act[i].status==='sale'?0:d*cx[i]),0),kC=need>0?Math.min(1,cap/need):1;
+  // 0.61: в войну прогноз считал весь завод и запрещённые легковые — «продажи ≈ 150 тыс. в месяц», а продавалось несколько десятков.
+  // Теперь, как в ходе месяца: цеха армии не в счёт, запрещённую модель не делают — продаётся только то, что есть на складе.
+  const wSh=typeof w2Share==='function'?w2Share(s):null,milK=wSh!=null?wSh:(s.military&&typeof isWar==='function'&&isWar(s.y,s.m,s.country)?0.4:0),banned=typeof w2Banned==='function'?m=>w2Banned(s,m):()=>false;
+  const cx=act.map(m=>isMoto(m)?complexity(m)*motoCxK(s):complexity(m)),cap=capEff(s)*(1-milK),need=dem.reduce((a,d,i)=>a+(act[i].status==='sale'||banned(act[i])?0:d*cx[i]),0),kC=need>0?Math.min(1,cap/need):1;
   // 0.34: и выручка (для конторы), машины без мотоциклов (для её ставки), гарантия — чтобы считать прибыль после всех расходов
-  let tot=0,self=null,oth=0,rev=0,cars=0,war=0;act.forEach((m,i)=>{const pp=m.id===md.id?p:m.price,sold=m.status==='sale'?Math.min(dem[i],m.stock):dem[i]*kC+Math.min(Math.max(0,m.stock)/4,dem[i]*(1-kC));
+  let tot=0,self=null,oth=0,rev=0,cars=0,war=0;act.forEach((m,i)=>{const pp=m.id===md.id?p:m.price,sold=m.status==='sale'||banned(m)?Math.min(dem[i],Math.max(0,m.stock)):dem[i]*kC+Math.min(Math.max(0,m.stock)/4,dem[i]*(1-kC));
     const uc=unitCost({...m,vol:Math.max(1,sold)},s),mg=pp*(1-dMargin(s))-uc,pr=sold*mg,rv=sold*pp*(1-dMargin(s));tot+=pr;rev+=rv;if(!isMoto(m))cars+=sold;war+=sold*defectRate(s)*pp*0.25*(typeof dvFail==='function'?dvFail(m):1);
     if(m.id===md.id)self={d:sold,want:wantM[i],uc,m:mg,pr,selfRev:rv};else oth+=sold;});
   const F=isMoto(md)?fcM:fcC;
@@ -22012,28 +22099,33 @@ function airPlantCard(s){if(s.mode==='racer')return '';const t=tNow(s),A=s.air;
       <p class="small muted" style="margin-top:6px">Свой ангар и стапели, ${AIRSHOP.wk} мастеров. Аэропланы покупают спортсмены и лётные школы, армия проводит конкурсы и заказывает разведчиков; в войну — тысячи машин. Каждый рекорд и приз — заголовок в газетах.</p>
       <div class="btns" style="margin-top:10px"><button class="btn ${can&&s.cash>=c?'primary':''}" data-act="airShop" ${can&&s.cash>=c?'':'disabled'}>Построить авиацех · ${money(c)}</button></div><p class="small muted" style="margin-top:6px">${t<AIRSHOP.y?`Можно с ${AIRSHOP.y} года.`:`${AIRSHOP.mo} месяца стройки.`}</p>`,t<AIRSHOP.y?`с ${AIRSHOP.y} года`:`${money(c)} · ${AIRSHOP.mo} мес.`);}
   return foldCard('airShop',true,'<h2>✈ Авиацех</h2>',airShopHTML(s),airShopSum(s));}
-function airShopSum(s){const A=s.air,L=A.last;return `${fmtN(A.cap)} т в месяц · ${fmtN(A.wk)} мастеров${L?` · сделано ${fmtN(L.made)}, продано ${fmtN(L.sold+L.ordN)}`:''}`;}
+function airShopSum(s){const A=s.air,L=A.last;return `${fmtN(Math.round(airCapEff(s)))} т в месяц${airShifts(s)>1?' (две смены)':''} · ${fmtN(A.wk)} мастеров${L?` · сделано ${fmtN(L.made)}, продано ${fmtN(L.sold+L.ordN)}`:''}`;}
 function airShopHTML(s){const A=s.air,L=A.last||{},t=tNow(s),hpw=hoursPerWorker(s),line=AIR_LINE[A.line||1],ln=airLineNext(s);
   const act=A.models.filter(m=>m.status==='prod'),light=act.length?act.reduce((a,m)=>a+airStats(m,t).W,0)/act.length:450;
   const capB=(A.capB||[]).map(b=>{const B=AIR_CAPB.find(x=>x.k===b.k);return `<span class="pill warn">${B?B.n:'цех'}: ещё ${b.left} мес.</span>`;}).join(' ');
   const capBtns=AIR_CAPB.filter(B=>t>=B.y-0.01).map(B=>{const c=airCapCost(s,B.k),ok=airCapCan(s,B.k)&&s.cash>=c;return `<button class="btn sm ${ok?'':''}" data-act="airCap" data-k="${B.k}" ${ok?'':'disabled'}>+ ${B.n} (+${fmtN(B.add)} т) · ${money(c)}</button>`;}).join('');
   const ban=s.country==='de'&&airVersailles(t)&&!A.abroad;
   return `${ban?'<p class="small bad" style="margin-top:6px">Версальский договор: строить аэропланы в Германии запрещено до 1922 года.</p>':''}
-    <div class="row" style="margin-top:8px"><div><h3><span class="num">${fmtN(A.cap)}</span> т взлётного веса в месяц</h3><p class="small muted">≈ ${fmtN(Math.round(A.cap*1000/light))} ${act.length?'ваших аэропланов':'лёгких аэропланов'} в месяц · ${line.n}</p></div></div>
+    <div class="row" style="margin-top:8px"><div><h3><span class="num">${fmtN(Math.round(airCapEff(s)))}</span> т взлётного веса в месяц</h3><p class="small muted">≈ ${fmtN(Math.round(airCapEff(s)*1000/light))} ${act.length?'ваших аэропланов':'лёгких аэропланов'} в месяц · ${line.n}${airShifts(s)>1?` · две смены (ангары на ${fmtN(A.cap)} т)`:''}</p></div></div>
     <div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,(L.load||0)*100)}%;background:var(--${(L.load||0)>1?'warn':'brass'})"></i></div>
     <p class="small muted" style="margin-top:4px">Загрузка ангаров в прошлом месяце${(L.load||0)>1?' — мест не хватило: стройте ангары':''}.${capB?' '+capB:''}</p>
     <div class="btns" style="margin-top:8px;flex-wrap:wrap">${capBtns}</div>
+    <div class="label" style="margin-top:10px">Смены авиацеха</div><div class="chips"><button class="chip ${airShifts(s)>1?'':'on'}" data-act="airShift" data-v="1">Одна<small>обычная ставка</small></button><button class="chip ${airShifts(s)>1?'on':''}" data-act="airShift" data-v="2">Две<small>мощность ×1,85, зарплата +8%, содержание +10%</small></button></div>
     ${ln?`<div class="tech-row"><div class="row"><div><h3>${ln.n}</h3><p class="small muted">${ln.d}</p></div>${A.lineB?`<span class="pill warn">${A.lineB.left} мес.</span>`:`<button class="btn sm" data-act="airLine" ${s.cash>=Math.round(ln.c*cpi(s)/100)*100?'':'disabled'}>${money(Math.round(ln.c*cpi(s)/100)*100)}</button>`}</div></div>`:''}
     <div class="row" style="margin-top:10px"><div><h3><span class="num">${fmtN(A.wk)}</span> мастеров</h3><p class="small muted">${money(airWage(s))} в месяц на человека · ${Math.round(hpw)} ч в месяц</p></div>
       <div class="chips"><button class="chip ${A.wkAuto!==false?'on':''}" data-act="airWkAuto" data-v="1">По плану</button><button class="chip ${A.wkAuto===false?'on':''}" data-act="airWkAuto" data-v="0">Вручную</button></div></div>
     ${A.wkAuto===false?`<div class="btns" style="margin-top:6px"><button class="btn sm" data-act="airWk" data-d="-1">−10%</button><button class="btn sm" data-act="airWk" data-d="1">+10% · ${money(Math.max(1,Math.round(A.wk*0.1))*8*cpi(s))}</button></div>`:''}
     ${(L.k2||1)<0.99?`<p class="small warn" style="margin-top:6px">Рук не хватило: сделано ${Math.round((L.k2||1)*100)}% плана.</p>`:''}
     ${airTechHTML(s)}`;}
-function airTechHTML(s){const A=s.air,L=airTechOpen(s),busy=(A.rd||[]).map(p=>{const T=AIR_TECH.find(z=>z.id===p.id);return `<div class="tech-row"><div class="row"><div><h3>🔬 ${T.n}</h3><p class="small muted">${esc(T.note)}</p></div><span class="pill warn">${p.left} мес.</span></div></div>`;}).join('');
+// 0.61 (слово автора 6 декабря 2026: «поставил себе возможность производить реактивные истребители, но как это сделать — непонятно»):
+// у каждой опытной работы сказано, что она откроет в конструкторе аэропланов; когда работа готова — газета с тем, где это взять
+function airTechGives(T){return ((T&&T.unl)||[]).map(id=>{for(const C of AIR_CATS){const x=C[2].find(z=>z.id===id);if(x)return C[1].toLowerCase()+' «'+String(x.name).replace(/[.]$/,'')+'»';}return '';}).filter(Boolean);}
+function airTechHow(T){const G2=airTechGives(T);return G2.length?`Откроет в конструкторе аэропланов: ${G2.join(', ')}.`:'';}
+function airTechHTML(s){const A=s.air,L=airTechOpen(s),busy=(A.rd||[]).map(p=>{const T=AIR_TECH.find(z=>z.id===p.id);return `<div class="tech-row"><div class="row"><div><h3>🔬 ${T.n}</h3><p class="small muted">${esc(T.note)}</p><p class="small">${esc(airTechHow(T))} Когда закончат — «Модели» → «Аэропланы» → «Новый аэроплан».</p></div><span class="pill warn">${p.left} мес.</span></div></div>`;}).join('');
   const done=Object.keys(A.tech||{}).map(id=>AIR_TECH.find(z=>z.id===id)).filter(Boolean);
-  const row=T=>{const c=airTechCost(s,T),yrs=Math.max(0,Math.ceil(T.y-tNow(s)));return `<div class="tech-row"><div class="row"><div><h3>${T.n}</h3><p class="small muted">${esc(T.note)}${yrs?` · в истории — через ${yrs} ${plural(yrs,'год','года','лет')}`:''}</p></div><button class="btn sm" data-act="airTech" data-k="${T.id}" ${s.cash>=c&&(A.rd||[]).length<2?'':'disabled'}>${money(c)} · ${Math.max(2,Math.round(T.mo*bn('airDev')))} мес.</button></div></div>`;};
+  const row=T=>{const c=airTechCost(s,T),yrs=Math.max(0,Math.ceil(T.y-tNow(s)));return `<div class="tech-row"><div class="row"><div><h3>${T.n}</h3><p class="small muted">${esc(T.note)}${yrs?` · в истории — через ${yrs} ${plural(yrs,'год','года','лет')}`:''}</p><p class="small">${esc(airTechHow(T))}</p></div><button class="btn sm" data-act="airTech" data-k="${T.id}" ${s.cash>=c&&(A.rd||[]).length<2?'':'disabled'}>${money(c)} · ${Math.max(2,Math.round(T.mo*bn('airDev')))} мес.</button></div></div>`;};
   if(!L.length&&!busy&&!done.length)return '';
-  return `<div class="label" style="margin-top:14px">Опытные работы — раньше истории</div>${busy}${L.map(row).join('')}${done.length?`<p class="small good" style="margin-top:6px">Освоено: ${done.map(T=>T.n.toLowerCase()).join(', ')}.</p>`:''}`;}
+  return `<div class="label" style="margin-top:14px">Опытные работы — раньше истории</div>${busy}${L.map(row).join('')}${done.length?`<p class="small good" style="margin-top:6px">Освоено: ${done.map(T=>T.n.toLowerCase()).join(', ')}.</p><p class="small muted">Освоенное строят так: «Модели» → «Аэропланы» → «Новый аэроплан» — новые схемы, моторы и конструкции стоят там в своих строках. <button class="link" data-act="airDesign">Открыть конструктор</button></p>`:''}`;}
 // строки авиацеха в отчёте о прибыли (автомобильная фирма)
 function airPLRows(L){const R=L&&L.air;if(!R||!(R.rev||R.ord||R.mat||R.wage))return '';
   return `${R.rev?`<tr><td>✈ Аэропланы (${fmtN(R.sold)} шт.)</td><td class="n">${money(R.rev)}</td></tr>`:''}${R.ord?`<tr><td>✈ Военные контракты (${fmtN(R.ordN)} шт.)</td><td class="n">${money(R.ord)}</td></tr>`:''}${R.lic?`<tr><td>✈ Патент: отчисления</td><td class="n">${money(R.lic)}</td></tr>`:''}
@@ -22131,7 +22223,7 @@ function airSalesExplain(s,md){const A=s.air,t=tNow(s),q=airQ(md,t).q,seg=airCiv
     const byC=(md.byC||{})[c]||0;if(reach<=0&&byC<=0)continue;const a=airAttr(s,md,c,seg,t,q,comps),share=a>0?Math.min(0.9,a/(a+W)):0,yr=byC*airCivK(s,c);tot+=yr;
     const top=comps.slice().sort((x,y)=>y.w-x.w).slice(0,3).map(o=>esc(o.x.n)).join(', ');
     rows.push(`<tr><td>${esc(COUNTRIES[c].name)}${c!==s.country?(reach<=0?' <span class="bad">закрыто</span>':reach<0.3?' <span class="muted">трудно</span>':''):''}</td><td class="n">${fmtN(Math.round(M))}</td><td class="n">${pct(share,0)}</td><td class="n"><b>${fmtD(yr/12)}</b></td><td class="muted small">${top}</td></tr>`);}
-  const cap=A.cap||0,load=(A.last&&A.last.load)||0,k1=(A.last&&A.last.k1)||1,k2=(A.last&&A.last.k2)||1;
+  const cap=Math.round(airCapEff(s)),load=(A.last&&A.last.load)||0,k1=(A.last&&A.last.k1)||1,k2=(A.last&&A.last.k2)||1;
   const lever=(ico,txt,b,act,k,extra)=>`<div class="row" style="margin-top:6px;align-items:center"><p class="small" style="flex:1">${ico} ${txt}</p>${b?`<button class="btn sm" data-act="${act}" ${k!==undefined?`data-k="${k}"`:''} ${extra||''}>${b}</button>`:''}</div>`;
   const fameNeed=Math.round((A.fame||0)+12);
   const body=`<p class="small muted" style="margin-top:6px">Спрос = рынок страны × ваша доля. Доля — из привлекательности: оценка заказчиков ${q.toFixed(2).replace('.',',')} → ×${qK.toFixed(2).replace('.',',')} (за каждые +0,2 к оценке спрос вдвое), слава ${Math.round(A.fame||0)} → ×${fame.toFixed(2).replace('.',',')}, цена ${money(pr)} против типичной ${money(rp)} → ×${prK.toFixed(2).replace('.',',')} (дешевле на 10 % — спрос ×1,26). За границей — только если туда можно продавать (мир, не враг, слава).</p>
@@ -22358,8 +22450,11 @@ function salesPriceFor(md,s){const dm=dMargin(s),st=Math.max(5,Math.round(md.pri
   return best.p;}
 function priceAllApply(s,kind){const act=(s.models||[]).filter(m=>m.status==='prod');if(!act.length)return null;
   const prev={},b=priceFirmFc(s);act.forEach(m=>prev[m.id]=m.price);
-  if(kind==='profit'){for(let pass=0;pass<3;pass++){let ch=0;act.forEach(m=>{const bp=bestPriceFor(m,s);if(bp&&bp.price&&bp.price!==m.price&&bp.gain>0.002){m.price=bp.price;ch++;}});if(!ch)break;}}
-  else act.forEach(m=>{m.price=salesPriceFor(m,s);});
+  // 0.61: модель под военным запретом не продаётся — её цену не трогаем; «прибыль» берёт новую цену, только если итог фирмы
+  // после всех расходов от неё не падает (было: «после всех расходов −$40,5 млн → −$45,5 млн» по кнопке «Максимальная прибыль»)
+  const live=act.filter(m=>!(typeof w2Banned==='function'&&w2Banned(s,m)));
+  if(kind==='profit'){let cur=b?b.after:-Infinity;for(let pass=0;pass<3;pass++){let ch=0;live.forEach(m=>{const bp=bestPriceFor(m,s);if(bp&&bp.price&&bp.price!==m.price&&bp.gain>0.002){const p0=m.price;m.price=bp.price;const f=priceFirmFc(s);if(f&&f.after<cur-1)m.price=p0;else{if(f)cur=f.after;ch++;}}});if(!ch)break;}}
+  else live.forEach(m=>{m.price=salesPriceFor(m,s);});
   const n=act.filter(m=>m.price!==prev[m.id]).length,a=priceFirmFc(s);
   act.forEach(m=>{if(m.price!==prev[m.id]){m.pPrev=prev[m.id];m.pPrevM=mi(s);}});
   s.ui=s.ui||{};s.ui.pq={m:mi(s),kind,prev,n,b,a};return s.ui.pq;}
@@ -26864,7 +26959,12 @@ function flStep(ac,dt){if(ac.crash)return;const W=flW(),A=ac.A,c=ac.ctl,D=ac.dif
   const ce=clamp(qd/ac.qRef,0,1.25),ceT=ac.tractor?clamp(ce+0.5*pw*(1-Math.min(1,ce)),0,1.25):ce;
   // брошенная ручка — лётчик ведёт ровно: траектория плавно выходит в горизонт (подъём и снижение гаснут за 2–3 с)
   const gam=Math.asin(clamp(ac.v[1]/Math.max(1,l3(ac.v)),-1,1)),cphi=Math.max(0.5,Math.cos(flBank(ac)));
-  const aLvl=clamp(ac.a0+m*(FLG*Math.cos(gam)-0.45*Math.max(8,V)*gam)/cphi/Math.max(1,qd*S*ac.CLa),ac.an,ac.as-0.015);
+  // 0.61 (слово автора 6 декабря 2026: «самолёт всё время тянет, сложнее целиться, особенно в бою»): отпущенная ручка выводила
+  // аэроплан в горизонт и убирала крен — в пикировании на цель и в вираже машина сама уходила с прицела, и ручку приходилось держать
+  // отклонённой всё время. Режим «ручка держит» (c.hold): отпустили — аэроплан идёт, как шёл: тот же наклон траектории, тот же крен.
+  // У самой посадочной скорости лётчик всё же опускает нос сам — висеть на срыве он не станет.
+  let gRef=0;if(c.hold){if(Math.abs(c.sy)>=0.12||ac.gh==null)ac.gh=gam;if(V<ac.Vs*1.2&&ac.gh>0)ac.gh=Math.max(0,ac.gh-dt*0.15);if(V<ac.Vs*1.04&&ac.gh>-0.06)ac.gh=Math.max(-0.06,ac.gh-dt*0.1);gRef=clamp(ac.gh,-1.3,1.3);}else ac.gh=null;
+  const aLvl=clamp(ac.a0+m*(FLG*Math.cos(gam)-0.45*Math.max(8,V)*(gam-gRef))/cphi/Math.max(1,qd*S*ac.CLa),ac.an,ac.as-0.015);
   let aCmd;if(c.aCmd!==undefined&&c.aCmd!==null)aCmd=clamp(c.aCmd,ac.an,ac.as+D.stall);
   else{if(Math.abs(c.sy)<0.12)ac.tr+=(aLvl-ac.tr)*Math.min(1,dt*ac.trimK);aCmd=c.sy>=0?ac.tr+c.sy*(ac.as+D.stall-ac.tr):ac.tr+c.sy*(ac.tr-ac.an-0.02);}
   // 0.40: на «Юном» и «Лёгкой» лётчик не даёт крылу сорваться с ручки: угол атаки — не выше критического с запасом, и чем быстрее
@@ -27000,11 +27100,16 @@ function flAuto(ac,o){const c=ac.ctl,V=Math.max(4,ac.V),W=flW();
   // 0.49: крен автопилота — по запасу скорости: в вираже скорость срыва растёт (Vs/√cos φ), у самой посадочной скорости лётчик кренит едва-едва.
   // Истребителю в бою (edge) предел не ставим — он сам знает, что делает
   const psi=flHdg(ac),e=angWrap(hdg-psi),bm=o.edge?(o.bank||0.6):Math.min(o.bank||0.6,Math.max(0.15,Math.acos(clamp(Math.pow(1.1*ac.Vs/V,2),0,1)))),phi=flBank(ac);
-  const phiT=clamp(e*1.7,-bm,bm);c.sx=clamp((phiT-phi)*2.4-ac.w[0]*0.3,-1,1);c.lvl=false;
+  const aglB=ac.p[1]-Math.max(0,W.H(ac.p[0],ac.p[2])),bmL=o.edge?bm:bm*clamp((aglB-4)/21,0.12,1);/* 0.61: у самой земли лётчик не кренит круто — крыло цепляло землю на развороте */
+  const phiT=clamp(e*1.7,-bmL,bmL);c.sx=clamp((phiT-phi)*2.4-ac.w[0]*0.3,-1,1);c.lvl=false;
   const gam=Math.asin(clamp(ac.v[1]/Math.max(1,l3(ac.v)),-1,1)),cmax=Math.max(0.03,Math.min(0.35,(ac.st.climb/60)/V*0.9));
   const agl=ac.p[1]-Math.max(0,W.H(ac.p[0],ac.p[2])),floor=o.floor===undefined?40:o.floor;
   let gT=clamp(((o.alt===undefined?ac.p[1]:o.alt)-ac.p[1])*0.012,-(o.dive||0.18),cmax*(o.climbK||1));
-  if(agl<floor)gT=Math.max(gT,clamp((floor-agl)*0.02,0.02,cmax));
+  // 0.61 (слово автора 6 декабря 2026: «автопилот несколько раз не смог посадить мой самолёт»): автопилот смотрел только под себя —
+  // быстрый аэроплан на снижении влетал в склон или лес раньше, чем успевал выбрать высоту. Теперь он смотрит на землю по курсу
+  // на 2, 4 и 7 секунд вперёд, а на большой скорости уходит от земли горкой (скорость в запасе есть), не только «углом набора».
+  let aglA=agl;if(floor>0){const sk=floor>=30?0.5:0;for(const tt of [2,4,7]){const cl=ac.p[1]+Math.min(0,ac.v[1])*tt*sk-Math.max(0,W.H(ac.p[0]+ac.v[0]*tt,ac.p[2]+ac.v[2]*tt));if(cl<aglA)aglA=cl;}}
+  if(aglA<floor)gT=Math.max(gT,clamp((floor-aglA)*0.02,0.02,V>ac.Vs*1.5?Math.max(cmax,0.3):cmax));
   // скорость не ниже 1,3 посадочной: на малой скорости нос — ниже
   // 0.49: у аэропланов 1909–1911 годов наибольшая скорость — всего 1,2–1,35 посадочной: «не ниже 1,3» им не по силам, автопилот опускал нос до самой земли.
   // Запас — не больше девяти десятых от наибольшей скорости (но не меньше 1,08 посадочной)
@@ -27018,19 +27123,38 @@ function flAuto(ac,o){const c=ac.ctl,V=Math.max(4,ac.V),W=flW();
 function flAutoLand(ac,A,gy,dt){const W=flW();let L=ac.ld;const dx=ac.p[0]-A[0],dz=ac.p[2]-A[1],d=Math.hypot(dx,dz);
   // 0.49: дальняя точка — по скорости аэроплана (минута лёта: 700 м у машины 1909 года, 1900 м у быстрой), высота над ней — по глиссаде.
   // Раньше все уходили на 1900 м и 130 м: слабый аэроплан туда не добирался и назад шёл ниже глиссады
-  if(!L){const u=d>50?[dx/d,dz/d]:[0,1],R=clamp(ac.Vs*60,600,1900);L=ac.ld={st:d>R*0.75?'final':'ip',u,R,hIP:Math.max(40,R*Math.tan(0.07)),ip:[A[0]+u[0]*R,A[1]+u[1]*R],t:0};}
+  if(!L){const u=d>50?[dx/d,dz/d]:[0,1],R=clamp(ac.Vs*60,600,ac.Vs>32?2800:1900);/* 0.61: быстрой машине — прямая длиннее */L=ac.ld={st:d>R*0.75&&ac.p[1]<gy+d*Math.tan(0.07)+120?'final':'ip',u,R,/* 0.61: издалека сразу на прямую — только если не выше глиссады; иначе сначала к дальней точке, терять высоту */hIP:Math.max(40,R*Math.tan(0.07)),ip:[A[0]+u[0]*R,A[1]+u[1]*R],t:0};}
   L.t+=dt;const agl=ac.p[1]-Math.max(0,W.H(ac.p[0],ac.p[2]));
   if(ac.gnd){ac.ctl.aCmd=null;ac.ctl.thr=0;ac.ctl.sy=(ac.Vg||0)>6?0.6:0;/* 0.39: пробег — ручку на себя (костыль пашет землю) */ac.ctl.brk=ac.brakes&&(ac.Vg||0)>4?1:0;/* и тормоза, если есть */const e=angWrap(Math.atan2(A[0]-ac.p[0],A[1]-ac.p[2])-flHdg(ac));ac.ctl.sx=d>60&&(ac.Vg||0)>3?clamp(e*2,-1,1):0;L.st=(ac.Vg||0)<2.5?'done':'roll';return L.st;}
   // газ — не только по скорости, но и по высоте: ниже заданной — прибавить (0.49: слабый мотор на «0,55 газа» не держал высоту — аэроплан оседал и садился за километр до круга)
   const thrAlt=(tgt)=>{ac.ctl.thr=clamp(ac.ctl.thr+(tgt-ac.p[1])*0.05,0,1);};
-  if(L.st==='ip'){const di=Math.hypot(L.ip[0]-ac.p[0],L.ip[1]-ac.p[2]),hT=gy+(L.hIP||130);flAuto(ac,{x:L.ip[0],z:L.ip[1],alt:hT,spd:Math.min(ac.Vs*1.45,ac.st.v/3.6*0.94),floor:Math.min(50,(L.hIP||130)*0.6),bank:0.7});thrAlt(hT);if(di<Math.min(220,(L.R||1900)*0.2)||(L.t>8&&di<Math.min(400,(L.R||1900)*0.35))){L.st='final';L.alt0=ac.p[1];}return L.st;}
+  // 0.61: скорость гасят до круга. Раньше лётчик снижался к дальней точке под 10° на малом газу — чистый аэроплан сороковых годов
+  // разгонялся до 380–400 км/ч, выходил на прямую вдвое быстрее посадочной и бился (у автора — 383 км/ч на 15 метрах).
+  // Теперь чем больше лишней скорости, тем положе снижение (до 2°), газ убран; на прямую — только когда скорость не выше 1,25 заданной,
+  // иначе круг над дальней точкой.
+  const spdIP=Math.min(ac.Vs*1.45,ac.st.v/3.6*0.94),fast=ac.V/Math.max(1,spdIP);
+  if(L.st==='ip'){const di=Math.hypot(L.ip[0]-ac.p[0],L.ip[1]-ac.p[2]),hT=gy+(L.hIP||130),RR=L.R||1900,out=L.out&&L.t<L.out;
+    // не готов к прямой (быстро или высоко) — не кружить над точкой (тяжёлая машина в неё не попадает), а отойти от поля по прямой
+    // секунд на двадцать пять и вернуться: скорость и высота уйдут, а нос ляжет на поле
+    flAuto(ac,Object.assign(out?{hdg:Math.atan2(L.u[0],L.u[1])}:{x:L.ip[0],z:L.ip[1]},{alt:hT,spd:spdIP,floor:Math.min(50,(L.hIP||130)*0.6),bank:0.7,dive:clamp(0.18-(fast-1.1)*0.4,0.035,0.18)}));
+    if(fast>1.15)ac.ctl.thr=0;else thrAlt(hT);
+    if(!out&&(di<Math.min(220,RR*0.2)||(L.t>8&&di<Math.min(400,RR*0.35))||(L.t-(L.out||0)>80&&di<RR*0.6))){
+      if((fast<1.25&&ac.p[1]<hT+60)||(L.n||0)>=4){L.st='final';L.alt0=ac.p[1];}else{L.n=(L.n||0)+1;L.out=L.t+25;}}
+    return L.st;}
   // прямая: нос на круг, глиссада 4°, скорость 1,3 посадочной; ниже 7 м — выравнивание: газ долой, нос подбирать, снижение 0,6 м/с
   const glide=gy+flHcg(ac,0)+Math.max(0,d-40)*Math.tan(0.07);
   // ниже глиссады — идём ровно на высоте входа в прямую, пока глиссада не опустится к нам (раньше цель «не выше текущей» сползала вниз вместе с аэропланом)
   if(L.alt0===undefined)L.alt0=ac.p[1];
-  if(agl>7&&L.st!=='flare'){const tgt=Math.min(glide,Math.max(L.alt0,gy+flHcg(ac,0)+12));flAuto(ac,{x:A[0],z:A[1],alt:tgt,spd:ac.Vs*flVminK(ac),floor:d>150?10:0,dive:0.12,bank:0.5});thrAlt(tgt);L.st='final';return L.st;}
+  // 0.61: выравнивание — тем выше, чем быстрее снижение (у быстрой машины на глиссаде 4–5 м/с: с семи метров его не погасить);
+  // промах — круг виден под собой, а высоты ещё много или скорость почти вдвое больше посадочной — уход на второй круг
+  const sink0=Math.max(0,-ac.v[1]),hFl=clamp(7+(sink0-3)*2,7,14),vF=ac.Vs*flVminK(ac);
+  if(L.st==='final'&&((d<150&&agl>35)||(d<400&&ac.V>vF*1.45&&agl<60)||(d<600&&agl<70&&agl>hFl&&sink0>Math.max(6,agl*0.2)))&&(L.go||0)<3){L.go=(L.go||0)+1;L.st='go';L.t=0;L.alt0=undefined;}
+  // уход на второй круг: сначала прямо и вверх на полном газу, разворот — только с высоты
+  if(L.st==='go'){flAuto(ac,{hdg:flHdg(ac),alt:gy+(L.hIP||130),thr:1,floor:30,bank:0.2});if(agl>50||L.t>40){L.st='ip';L.t=0;}return L.st;}
+  if(agl>hFl&&L.st!=='flare'){const tgt=Math.min(glide,Math.max(L.alt0,gy+flHcg(ac,0)+12)),fF=ac.V/Math.max(1,vF);flAuto(ac,{x:A[0],z:A[1],alt:tgt,spd:vF,floor:d>500?18:d>150?10:0,dive:clamp(0.12-(fF-1.15)*0.25,0.05,0.12),bank:0.5});if(fF>1.2)ac.ctl.thr=0;else if(ac.p[1]<tgt)thrAlt(tgt);/* выше глиссады газ ведёт скорость (flAuto), а не убирается совсем: без мотора на посадочной скорости нос падал — снижение 15 м/с до самой земли */L.st='final';return L.st;}
   L.st='flare';flAuto(ac,{hdg:flHdg(ac),alt:ac.p[1]-0.6,thr:0,floor:0,edge:1,bank:0.3});const V=Math.max(4,ac.V),qd=0.5*RHO0*V*V,sink=-ac.v[1];
-  ac.ctl.aCmd=clamp(ac.a0+ac.m*(FLG+(sink-0.6)*1.5)/Math.max(1,qd*ac.A.S*ac.CLa),ac.an,ac.as-0.01);ac.ctl.thr=0;return L.st;}
+  const sinkT=clamp(agl*0.3,0.6,3.5);/* 0.61: снижение гасят плавно — чем ниже, тем меньше (раньше с первой секунды 0,6 м/с: быстрая машина плыла над полем сотни метров) */
+  ac.ctl.aCmd=clamp(ac.a0+ac.m*(FLG+(sink-sinkT)*1.5)/Math.max(1,qd*ac.A.S*ac.CLa),ac.an,ac.as-0.01);ac.ctl.thr=0;return L.st;}
 /* ---------- соперник по кругу: летит по точкам с постоянной скоростью (результат — по истории) ---------- */
 function flKin(o){return Object.assign({p:[0,0,0],psi:0,phi:0,pit:0,V:30,alt:60,bm:0.75,i:0,R:120,kin:1,lap:0},o);}
 function flKinStep(k,dt){const P=k.wp;if(!P||!P.length)return;const t=P[k.i];const dx=t[0]-k.p[0],dz=t[1]-k.p[2],d=Math.hypot(dx,dz);
@@ -27055,7 +27179,7 @@ function flyEl(){if(FLY.el)return FLY.el;const d=document.createElement('div');d
   <div class="f-goal" id="fGoal"></div><div class="f-board" id="fBoard"></div>
   <div class="f-ins" id="fIns"></div><div class="f-msg" id="fMsg"></div><div class="f-mark" id="fMark" hidden><i></i><b></b></div><div class="f-aim" id="fAim" hidden><i></i><b></b></div><div class="f-warn" id="fWarn" hidden></div>
   <div class="f-thr" id="fThr"><div class="f-thr-bar"><i id="fThrI"></i><em id="fThrK"></em></div><b>ГАЗ</b></div>
-  <div class="f-stick" id="fStick"><div class="f-base" id="fBase"><div class="f-knob" id="fKnob"></div></div><small>ручка</small></div>
+  <div class="f-stick" id="fStick"><div class="f-base" id="fBase"><div class="f-knob" id="fKnob"></div></div></div><button class="f-hold" id="fHold" aria-label="Что делает отпущенная ручка">ручка: держит</button>
   <button class="f-fire" id="fFire" hidden>ОГОНЬ</button><button class="f-bomb" id="fBomb" hidden>БОМБЫ</button><button class="f-brake" id="fBrake" hidden>ТОРМОЗ</button>
   <div class="f-eng" id="fEng" hidden></div><div class="f-skip" id="fSkipBox" hidden></div><div class="f-rain" id="fRain" hidden></div><div class="f-flash" id="fFlash"></div>
   <div class="f-load" id="fLoad"><b id="fLoadT">Выкатываем аэроплан…</b><span id="fLoadS"></span></div>
@@ -27070,6 +27194,8 @@ function flyBind(){const $=id=>document.getElementById(id),st=FLY.st;
   const thr=$('fThr');let tid=null;const setT=e=>{const b=thr.querySelector('.f-thr-bar').getBoundingClientRect();FLY.thrT=clamp(1-(e.clientY-b.top)/b.height,0,1);if(FL.on&&FL.me&&!FLY.auto)FL.me.ctl.thr=FLY.thrT;};
   thr.addEventListener('pointerdown',e=>{tid=e.pointerId;try{thr.setPointerCapture(e.pointerId);}catch(_){}setT(e);e.preventDefault();});thr.addEventListener('pointermove',e=>{if(e.pointerId===tid)setT(e);});thr.addEventListener('pointerup',()=>{tid=null;});thr.addEventListener('pointercancel',()=>{tid=null;});
   const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{FLY[k]=true;b.classList.add('down');e.preventDefault();});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>{FLY[k]=false;b.classList.remove('down');}));};hold('fFire','fire');hold('fBomb','bomb');
+  // 0.61: что делает отпущенная ручка — держит наклон и крен (по умолчанию) или выравнивает аэроплан, как раньше; выбор помнится
+  $('fHold').onclick=()=>{flyHoldSet(!FLY.hold);flToast(FLY.hold?'Ручка держит: отпустили — аэроплан идёт, как шёл':'Ручка ровняет: отпустили — лётчик выводит в горизонт');};
   $('fCam').onclick=()=>{FLY.cam=(FLY.cam+1)%4;FLY.ce=null;flToast(['Вид сзади','Из кабины','Издали','С земли'][FLY.cam]);};
   $('fWarp').onclick=()=>{const M=FL.mi,L=[1,2,4,8,16,32,64].filter(w=>w<=(M?flWarpMax():1));const i=L.indexOf(FLY.warp);FLY.warp=L[(i+1)%L.length]||1;$('fWarp').textContent='×'+FLY.warp;};
   $('fAuto').onclick=()=>{FLY.auto=!FLY.auto;if(!FLY.auto&&FLY.skip)flySkip(false);$('fAuto').classList.toggle('on',FLY.auto);flToast(FLY.auto?'Автопилот: лётчик ведёт сам':'Ручное управление');if(!FLY.auto){FLY.warp=Math.min(FLY.warp,4);$('fWarp').textContent='×'+FLY.warp;if(FL.me)FL.me.ctl.aCmd=null;}};
@@ -27085,8 +27211,10 @@ function flyBind(){const $=id=>document.getElementById(id),st=FLY.st;
   window.addEventListener('keyup',e=>{FLY.keys[e.code]=false;});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)FLY.last=performance.now();});}
 function flToast(t,cls){const el=document.getElementById('fMsg');if(!el)return;el.textContent=t;el.className='f-msg show '+(cls||'');clearTimeout(FLY.msgT);FLY.msgT=setTimeout(()=>{el.className='f-msg';},2600);}
+function flyHoldSet(v){FLY.hold=!!v;try{if(typeof G!=='undefined'&&G){G.ui=G.ui||{};G.ui.flyHold=v?1:0;}}catch(_){}const b=document.getElementById('fHold');if(b){b.textContent=v?'ручка: держит':'ручка: ровняет';b.classList.toggle('on',!v);}if(FL.me)FL.me.gh=null;}
+function flyHoldInit(){let v=true;try{if(typeof G!=='undefined'&&G&&G.ui&&G.ui.flyHold===0)v=false;}catch(_){}flyHoldSet(v);}
 function flyHelp(){const b=document.getElementById('fHelpBox');if(!b.hidden){b.hidden=true;return;}FL.paused=true;
-  b.innerHTML=`<h3>Как лететь</h3>${FL.mi&&FL.mi.guns&&typeof frHelpHTML==='function'?frHelpHTML():''}<p><b>Ручка</b> — правым пальцем в любом месте справа: к себе (вниз) — нос вверх, от себя — вниз, вбок — крен и вираж. Отпустите — лётчик сам выровняет аэроплан.</p>
+  b.innerHTML=`<h3>Как лететь</h3>${FL.mi&&FL.mi.guns&&typeof frHelpHTML==='function'?frHelpHTML():''}<p><b>Ручка</b> — правым пальцем в любом месте справа: к себе (вниз) — нос вверх, от себя — вниз, вбок — крен и вираж. Отпустите — аэроплан идёт, как шёл: тот же наклон и тот же крен, прицел не уходит. Кнопка <b>«ручка: держит»</b> в правом нижнем углу переключает на «ровняет»: тогда отпущенную ручку лётчик сам выводит в горизонт.</p>
   <p><b>Газ</b> — шкала слева. Разбег: полный газ и ручку не трогать — хвост лежит на земле, аэроплан оторвётся сам, когда хватит скорости. Посадка: газ убрать, планировать и у самой земли плавно взять ручку на себя.</p>
   <p>Скорость меньше посадочной — <b>срыв</b>: крыло теряет опору, аэроплан валится на крыло. Отдайте ручку и дайте газ.</p>
   <p><b>Пробег</b>: газ долой, ручку на себя — костыль пашет землю и тормозит. Колёсные тормоза есть только у шасси с тормозами (кнопка <b>ТОРМОЗ</b>, держать).</p>
@@ -27100,7 +27228,7 @@ function flyQuitAsk(){if(!FL.on)return;const M=FL.mi;
   document.getElementById('fQ1').onclick=()=>{b.hidden=true;FL.paused=false;FLY.last=performance.now();};document.getElementById('fQ2').onclick=()=>{b.hidden=true;if(M&&M.quit)M.quit();else flyClose();try{save();render();}catch(_){}};}
 /* ---------- управление ---------- */
 function flyInput(dt){const me=FL.me,c=me.ctl,K=FLY.keys,st=FLY.st;if(me.crash)return;
-  if(FLY.landing)return;if(FLY.auto&&FL.mi&&FL.mi.auto){FL.mi.auto(dt);return;}c.aCmd=null;c.lvl=true;
+  if(FLY.landing){c.hold=0;return;}if(FLY.auto&&FL.mi&&FL.mi.auto){c.hold=0;FL.mi.auto(dt);return;}c.aCmd=null;c.lvl=!FLY.hold;c.hold=FLY.hold?1:0;
   let sx=st.x,sy=st.y;const kx=(K.ArrowRight||K.KeyD?1:0)-(K.ArrowLeft||K.KeyA?1:0),ky=(K.ArrowDown||K.KeyS?1:0)-(K.ArrowUp||K.KeyW?1:0);
   FLY.kx=(FLY.kx||0)+(kx-(FLY.kx||0))*Math.min(1,dt*(kx?5:9));FLY.ky=(FLY.ky||0)+(ky-(FLY.ky||0))*Math.min(1,dt*(ky?4:9));if(Math.abs(FLY.kx)>0.01)sx=FLY.kx;if(Math.abs(FLY.ky)>0.01)sy=FLY.ky;
   const ex=v=>Math.sign(v)*Math.pow(Math.abs(v),1.25);c.sx=ex(sx);c.sy=ex(sy);c.rd=(K.KeyE?1:0)-(K.KeyQ?1:0);
@@ -27212,7 +27340,7 @@ function flySetup(mood){const s=G,M=FL.mi,cfg=FL.cfg,t=tNow(s),md=cfg.md;
   FL.k=M.kind==='cross'?M.kd:1;
   const me=FL.me=flCraft(md,t,{trimK:1.4});FL.meMesh=air3dMesh(md,t,s.country);me.cat=me.rail?30:0;
   flPlace(me,M.start.x,M.start.z,M.start.hdg,M.start.air||null);if(me.sea&&!M.start.air){me.p[1]=flHcg(me,me.th)+0.0;}
-  me.ctl.thr=FLY.thrT=M.start.air?0.8:0;
+  me.ctl.thr=FLY.thrT=M.start.air?0.8:0;flyHoldInit();
   M.rivals.forEach(k=>{k.mesh=air3dMesh(k.md,t,'');});if(M.init)M.init();
   // 0.39: погода дня — ветер по высоте, порывы, термики, дождь, гроза, птицы (раньше — случайный ветерок до 3 м/с)
   FL.wx=wxMake({place:M.place,bio:FW.S.bio,y:t,m:s.m,seed:s.y*131+hashStr(M.place+(cfg.ev?cfg.ev.key:M.kind)),sea:!!FW.sea,mood,A:M.A,B:M.B,hour:M.hour,kind:M.kind,vc:M.st?M.st.vc:0});if(M.wxFix)Object.assign(FL.wx,M.wxFix(FL.wx));FL.wind=FL.wx.w0.slice();wxBirdsInit(FW.S);
@@ -29726,14 +29854,18 @@ const FR_T={patrol:{n:'Барьерный патруль',ico:'⚔',role:['fight
   recon:{n:'Фотосъёмка позиций',ico:'📷',role:['recon','fight','sea'],d:'Пройти над тремя точками в тылу врага на высоте до 2 км и вернуться со снимками.'},
   bomb:{n:'Бомбардировка станции',ico:'💣',role:['bomb','recon'],d:'Сбросить бомбы на узловую станцию в 6 км за линией фронта.'}};
 // противник: аэроплан другой стороны, самый свежий к этому месяцу
-function frFoeMd(s,role,t){const foeDe=s.country!=='de';const L=(AIR_RIVAL[role]||[]).filter(e=>e[0]<=t+0.01&&((AIR_RIVAL_C[e[1]]==='de')===foeDe));const e=L[L.length-1];
+// 0.61: в 1943 году на фронте игрока встречали «Фоккеры D.VII» и «Румплеры» 1916–1918 годов — у аэропланов тридцатых и сороковых
+// в таблице не была записана страна. Страны записаны (AIR_RIVAL_C); немецкого разведчика и бомбардировщика тех лет в таблице нет —
+// вместо машины на двенадцать лет старше летит истребитель того же времени; реактивные до 1946 года на фронт игрока не выходят.
+function frFoeMd(s,role,t){const foeDe=s.country!=='de',pick=ro=>{const L=(AIR_RIVAL[ro]||[]).filter(e=>e[0]<=t+0.01&&((AIR_RIVAL_C[e[1]]==='de')===foeDe)&&(t>=1946||!(e[2]&&e[2].f==='fj')));return L[L.length-1];};
+  let e=pick(role);if(role!=='fight'){const f=pick('fight');if(f&&(!e||f[0]-e[0]>12))e=f;}
   if(e)return {...e[2],role,name:e[1]};const any=(AIR_RIVAL[role]||[]).filter(x=>x[0]<=t+0.01);const q=any[any.length-1]||(AIR_RIVAL.recon||[])[0];return {...q[2],role,name:q[1]};}
 function frFoeC(s,t){if(s.country!=='de')return 'de';return t<1917.3?'fr':['fr','uk'][Math.floor(t*7)%2];}
 function frHasFighters(t){return t>=1915.3;}
 // вылеты месяца: по ролям ваших военных аэропланов
 function frModels(s,roles){return (s.air.models||[]).filter(m=>roles.includes(m.role)&&(m.status==='prod'||m.status==='tool'||m.status==='sale'||(m.status==='proto'&&m.flown)||m.lic));}
 function frMissions(s){const A=s.air;if(!A||!A.lv||!airWarOn(s.country,tNow(s)))return [];const T=mi(s),t=tNow(s),r=mulberry32(hashStr(s.country+'|front|'+T));
-  let types=Object.keys(FR_T).filter(k=>frModels(s,FR_T[k].role).length&&(frHasFighters(t)||k==='recon'||k==='bomb'));if(!frHasFighters(t)&&frModels(s,['recon','fight','train','sport']).length&&!types.includes('recon'))types.push('recon');
+  let types=Object.keys(FR_T).filter(k=>frModels(s,FR_T[k].role).length&&(frHasFighters(t)||k==='recon'||k==='bomb')&&!(k==='balloon'&&t>=1930));/* 0.61: аэростаты наблюдения — Первая мировая */if(!frHasFighters(t)&&frModels(s,['recon','fight','train','sport']).length&&!types.includes('recon'))types.push('recon');
   types=types.sort(()=>r()-0.5).slice(0,3);
   return types.map((k,i)=>({id:T+'_'+k,k,T,foes:k==='intercept'?1:k==='balloon'?(t>=1917?1:0):k==='recon'?(t>=1915.3?1+(r()<0.4?1:0):1):k==='bomb'?(t>=1916?1+(r()<0.5?1:0):0):1+(r()<0.45?1:0)+(t>=1917&&r()<0.3?1:0),
     ace:t>=1916&&t<1918.85&&r()<0.18}));}
@@ -38543,6 +38675,7 @@ Object.assign(ACT,{
   airLine:()=>{if(airLineStart(G))rerender();},
   airTech:d=>{if(airTechStart(G,d.k))rerender();},
   airWkAuto:d=>{G.air.wkAuto=d.v==='1';rerender();},
+  airShift:d=>{G.air.sh=+d.v>1?2:1;addLog(G.air.sh>1?'Авиацех: две смены — мощность ×1,85.':'Авиацех: одна смена.');rerender();},
   airWk:d=>{const A=G.air,k=Math.max(1,Math.round(A.wk*0.1));if(+d.d>0){G.cash-=k*8*cpi(G);A.wk+=k;}else A.wk=Math.max(2,A.wk-k);rerender();},
   airDesign:()=>{if(!G||!airOn(G)){toast('Сначала постройте авиацех');return;}if(airDevBusy(G)>=airDevSlots(G)){toast('Все конструкторы заняты');return;}openAirDesigner();},
   adSec:d=>{adKeep();const top=sb.scrollTop;ADR.open=ADR.open===d.k?null:d.k;renderAirDesigner();sb.scrollTop=top;},

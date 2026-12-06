@@ -6,6 +6,7 @@ Object.assign(ACT,{
   airLine:()=>{if(airLineStart(G))rerender();},
   airTech:d=>{if(airTechStart(G,d.k))rerender();},
   airWkAuto:d=>{G.air.wkAuto=d.v==='1';rerender();},
+  airShift:d=>{G.air.sh=+d.v>1?2:1;addLog(G.air.sh>1?'Авиацех: две смены — мощность ×1,85.':'Авиацех: одна смена.');rerender();},
   airWk:d=>{const A=G.air,k=Math.max(1,Math.round(A.wk*0.1));if(+d.d>0){G.cash-=k*8*cpi(G);A.wk+=k;}else A.wk=Math.max(2,A.wk-k);rerender();},
   airDesign:()=>{if(!G||!airOn(G)){toast('Сначала постройте авиацех');return;}if(airDevBusy(G)>=airDevSlots(G)){toast('Все конструкторы заняты');return;}openAirDesigner();},
   adSec:d=>{adKeep();const top=sb.scrollTop;ADR.open=ADR.open===d.k?null:d.k;renderAirDesigner();sb.scrollTop=top;},

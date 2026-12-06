@@ -70,7 +70,12 @@ function flStep(ac,dt){if(ac.crash)return;const W=flW(),A=ac.A,c=ac.ctl,D=ac.dif
   const ce=clamp(qd/ac.qRef,0,1.25),ceT=ac.tractor?clamp(ce+0.5*pw*(1-Math.min(1,ce)),0,1.25):ce;
   // брошенная ручка — лётчик ведёт ровно: траектория плавно выходит в горизонт (подъём и снижение гаснут за 2–3 с)
   const gam=Math.asin(clamp(ac.v[1]/Math.max(1,l3(ac.v)),-1,1)),cphi=Math.max(0.5,Math.cos(flBank(ac)));
-  const aLvl=clamp(ac.a0+m*(FLG*Math.cos(gam)-0.45*Math.max(8,V)*gam)/cphi/Math.max(1,qd*S*ac.CLa),ac.an,ac.as-0.015);
+  // 0.61 (слово автора 6 декабря 2026: «самолёт всё время тянет, сложнее целиться, особенно в бою»): отпущенная ручка выводила
+  // аэроплан в горизонт и убирала крен — в пикировании на цель и в вираже машина сама уходила с прицела, и ручку приходилось держать
+  // отклонённой всё время. Режим «ручка держит» (c.hold): отпустили — аэроплан идёт, как шёл: тот же наклон траектории, тот же крен.
+  // У самой посадочной скорости лётчик всё же опускает нос сам — висеть на срыве он не станет.
+  let gRef=0;if(c.hold){if(Math.abs(c.sy)>=0.12||ac.gh==null)ac.gh=gam;if(V<ac.Vs*1.2&&ac.gh>0)ac.gh=Math.max(0,ac.gh-dt*0.15);if(V<ac.Vs*1.04&&ac.gh>-0.06)ac.gh=Math.max(-0.06,ac.gh-dt*0.1);gRef=clamp(ac.gh,-1.3,1.3);}else ac.gh=null;
+  const aLvl=clamp(ac.a0+m*(FLG*Math.cos(gam)-0.45*Math.max(8,V)*(gam-gRef))/cphi/Math.max(1,qd*S*ac.CLa),ac.an,ac.as-0.015);
   let aCmd;if(c.aCmd!==undefined&&c.aCmd!==null)aCmd=clamp(c.aCmd,ac.an,ac.as+D.stall);
   else{if(Math.abs(c.sy)<0.12)ac.tr+=(aLvl-ac.tr)*Math.min(1,dt*ac.trimK);aCmd=c.sy>=0?ac.tr+c.sy*(ac.as+D.stall-ac.tr):ac.tr+c.sy*(ac.tr-ac.an-0.02);}
   // 0.40: на «Юном» и «Лёгкой» лётчик не даёт крылу сорваться с ручки: угол атаки — не выше критического с запасом, и чем быстрее
@@ -206,11 +211,16 @@ function flAuto(ac,o){const c=ac.ctl,V=Math.max(4,ac.V),W=flW();
   // 0.49: крен автопилота — по запасу скорости: в вираже скорость срыва растёт (Vs/√cos φ), у самой посадочной скорости лётчик кренит едва-едва.
   // Истребителю в бою (edge) предел не ставим — он сам знает, что делает
   const psi=flHdg(ac),e=angWrap(hdg-psi),bm=o.edge?(o.bank||0.6):Math.min(o.bank||0.6,Math.max(0.15,Math.acos(clamp(Math.pow(1.1*ac.Vs/V,2),0,1)))),phi=flBank(ac);
-  const phiT=clamp(e*1.7,-bm,bm);c.sx=clamp((phiT-phi)*2.4-ac.w[0]*0.3,-1,1);c.lvl=false;
+  const aglB=ac.p[1]-Math.max(0,W.H(ac.p[0],ac.p[2])),bmL=o.edge?bm:bm*clamp((aglB-4)/21,0.12,1);/* 0.61: у самой земли лётчик не кренит круто — крыло цепляло землю на развороте */
+  const phiT=clamp(e*1.7,-bmL,bmL);c.sx=clamp((phiT-phi)*2.4-ac.w[0]*0.3,-1,1);c.lvl=false;
   const gam=Math.asin(clamp(ac.v[1]/Math.max(1,l3(ac.v)),-1,1)),cmax=Math.max(0.03,Math.min(0.35,(ac.st.climb/60)/V*0.9));
   const agl=ac.p[1]-Math.max(0,W.H(ac.p[0],ac.p[2])),floor=o.floor===undefined?40:o.floor;
   let gT=clamp(((o.alt===undefined?ac.p[1]:o.alt)-ac.p[1])*0.012,-(o.dive||0.18),cmax*(o.climbK||1));
-  if(agl<floor)gT=Math.max(gT,clamp((floor-agl)*0.02,0.02,cmax));
+  // 0.61 (слово автора 6 декабря 2026: «автопилот несколько раз не смог посадить мой самолёт»): автопилот смотрел только под себя —
+  // быстрый аэроплан на снижении влетал в склон или лес раньше, чем успевал выбрать высоту. Теперь он смотрит на землю по курсу
+  // на 2, 4 и 7 секунд вперёд, а на большой скорости уходит от земли горкой (скорость в запасе есть), не только «углом набора».
+  let aglA=agl;if(floor>0){const sk=floor>=30?0.5:0;for(const tt of [2,4,7]){const cl=ac.p[1]+Math.min(0,ac.v[1])*tt*sk-Math.max(0,W.H(ac.p[0]+ac.v[0]*tt,ac.p[2]+ac.v[2]*tt));if(cl<aglA)aglA=cl;}}
+  if(aglA<floor)gT=Math.max(gT,clamp((floor-aglA)*0.02,0.02,V>ac.Vs*1.5?Math.max(cmax,0.3):cmax));
   // скорость не ниже 1,3 посадочной: на малой скорости нос — ниже
   // 0.49: у аэропланов 1909–1911 годов наибольшая скорость — всего 1,2–1,35 посадочной: «не ниже 1,3» им не по силам, автопилот опускал нос до самой земли.
   // Запас — не больше девяти десятых от наибольшей скорости (но не меньше 1,08 посадочной)
@@ -224,19 +234,38 @@ function flAuto(ac,o){const c=ac.ctl,V=Math.max(4,ac.V),W=flW();
 function flAutoLand(ac,A,gy,dt){const W=flW();let L=ac.ld;const dx=ac.p[0]-A[0],dz=ac.p[2]-A[1],d=Math.hypot(dx,dz);
   // 0.49: дальняя точка — по скорости аэроплана (минута лёта: 700 м у машины 1909 года, 1900 м у быстрой), высота над ней — по глиссаде.
   // Раньше все уходили на 1900 м и 130 м: слабый аэроплан туда не добирался и назад шёл ниже глиссады
-  if(!L){const u=d>50?[dx/d,dz/d]:[0,1],R=clamp(ac.Vs*60,600,1900);L=ac.ld={st:d>R*0.75?'final':'ip',u,R,hIP:Math.max(40,R*Math.tan(0.07)),ip:[A[0]+u[0]*R,A[1]+u[1]*R],t:0};}
+  if(!L){const u=d>50?[dx/d,dz/d]:[0,1],R=clamp(ac.Vs*60,600,ac.Vs>32?2800:1900);/* 0.61: быстрой машине — прямая длиннее */L=ac.ld={st:d>R*0.75&&ac.p[1]<gy+d*Math.tan(0.07)+120?'final':'ip',u,R,/* 0.61: издалека сразу на прямую — только если не выше глиссады; иначе сначала к дальней точке, терять высоту */hIP:Math.max(40,R*Math.tan(0.07)),ip:[A[0]+u[0]*R,A[1]+u[1]*R],t:0};}
   L.t+=dt;const agl=ac.p[1]-Math.max(0,W.H(ac.p[0],ac.p[2]));
   if(ac.gnd){ac.ctl.aCmd=null;ac.ctl.thr=0;ac.ctl.sy=(ac.Vg||0)>6?0.6:0;/* 0.39: пробег — ручку на себя (костыль пашет землю) */ac.ctl.brk=ac.brakes&&(ac.Vg||0)>4?1:0;/* и тормоза, если есть */const e=angWrap(Math.atan2(A[0]-ac.p[0],A[1]-ac.p[2])-flHdg(ac));ac.ctl.sx=d>60&&(ac.Vg||0)>3?clamp(e*2,-1,1):0;L.st=(ac.Vg||0)<2.5?'done':'roll';return L.st;}
   // газ — не только по скорости, но и по высоте: ниже заданной — прибавить (0.49: слабый мотор на «0,55 газа» не держал высоту — аэроплан оседал и садился за километр до круга)
   const thrAlt=(tgt)=>{ac.ctl.thr=clamp(ac.ctl.thr+(tgt-ac.p[1])*0.05,0,1);};
-  if(L.st==='ip'){const di=Math.hypot(L.ip[0]-ac.p[0],L.ip[1]-ac.p[2]),hT=gy+(L.hIP||130);flAuto(ac,{x:L.ip[0],z:L.ip[1],alt:hT,spd:Math.min(ac.Vs*1.45,ac.st.v/3.6*0.94),floor:Math.min(50,(L.hIP||130)*0.6),bank:0.7});thrAlt(hT);if(di<Math.min(220,(L.R||1900)*0.2)||(L.t>8&&di<Math.min(400,(L.R||1900)*0.35))){L.st='final';L.alt0=ac.p[1];}return L.st;}
+  // 0.61: скорость гасят до круга. Раньше лётчик снижался к дальней точке под 10° на малом газу — чистый аэроплан сороковых годов
+  // разгонялся до 380–400 км/ч, выходил на прямую вдвое быстрее посадочной и бился (у автора — 383 км/ч на 15 метрах).
+  // Теперь чем больше лишней скорости, тем положе снижение (до 2°), газ убран; на прямую — только когда скорость не выше 1,25 заданной,
+  // иначе круг над дальней точкой.
+  const spdIP=Math.min(ac.Vs*1.45,ac.st.v/3.6*0.94),fast=ac.V/Math.max(1,spdIP);
+  if(L.st==='ip'){const di=Math.hypot(L.ip[0]-ac.p[0],L.ip[1]-ac.p[2]),hT=gy+(L.hIP||130),RR=L.R||1900,out=L.out&&L.t<L.out;
+    // не готов к прямой (быстро или высоко) — не кружить над точкой (тяжёлая машина в неё не попадает), а отойти от поля по прямой
+    // секунд на двадцать пять и вернуться: скорость и высота уйдут, а нос ляжет на поле
+    flAuto(ac,Object.assign(out?{hdg:Math.atan2(L.u[0],L.u[1])}:{x:L.ip[0],z:L.ip[1]},{alt:hT,spd:spdIP,floor:Math.min(50,(L.hIP||130)*0.6),bank:0.7,dive:clamp(0.18-(fast-1.1)*0.4,0.035,0.18)}));
+    if(fast>1.15)ac.ctl.thr=0;else thrAlt(hT);
+    if(!out&&(di<Math.min(220,RR*0.2)||(L.t>8&&di<Math.min(400,RR*0.35))||(L.t-(L.out||0)>80&&di<RR*0.6))){
+      if((fast<1.25&&ac.p[1]<hT+60)||(L.n||0)>=4){L.st='final';L.alt0=ac.p[1];}else{L.n=(L.n||0)+1;L.out=L.t+25;}}
+    return L.st;}
   // прямая: нос на круг, глиссада 4°, скорость 1,3 посадочной; ниже 7 м — выравнивание: газ долой, нос подбирать, снижение 0,6 м/с
   const glide=gy+flHcg(ac,0)+Math.max(0,d-40)*Math.tan(0.07);
   // ниже глиссады — идём ровно на высоте входа в прямую, пока глиссада не опустится к нам (раньше цель «не выше текущей» сползала вниз вместе с аэропланом)
   if(L.alt0===undefined)L.alt0=ac.p[1];
-  if(agl>7&&L.st!=='flare'){const tgt=Math.min(glide,Math.max(L.alt0,gy+flHcg(ac,0)+12));flAuto(ac,{x:A[0],z:A[1],alt:tgt,spd:ac.Vs*flVminK(ac),floor:d>150?10:0,dive:0.12,bank:0.5});thrAlt(tgt);L.st='final';return L.st;}
+  // 0.61: выравнивание — тем выше, чем быстрее снижение (у быстрой машины на глиссаде 4–5 м/с: с семи метров его не погасить);
+  // промах — круг виден под собой, а высоты ещё много или скорость почти вдвое больше посадочной — уход на второй круг
+  const sink0=Math.max(0,-ac.v[1]),hFl=clamp(7+(sink0-3)*2,7,14),vF=ac.Vs*flVminK(ac);
+  if(L.st==='final'&&((d<150&&agl>35)||(d<400&&ac.V>vF*1.45&&agl<60)||(d<600&&agl<70&&agl>hFl&&sink0>Math.max(6,agl*0.2)))&&(L.go||0)<3){L.go=(L.go||0)+1;L.st='go';L.t=0;L.alt0=undefined;}
+  // уход на второй круг: сначала прямо и вверх на полном газу, разворот — только с высоты
+  if(L.st==='go'){flAuto(ac,{hdg:flHdg(ac),alt:gy+(L.hIP||130),thr:1,floor:30,bank:0.2});if(agl>50||L.t>40){L.st='ip';L.t=0;}return L.st;}
+  if(agl>hFl&&L.st!=='flare'){const tgt=Math.min(glide,Math.max(L.alt0,gy+flHcg(ac,0)+12)),fF=ac.V/Math.max(1,vF);flAuto(ac,{x:A[0],z:A[1],alt:tgt,spd:vF,floor:d>500?18:d>150?10:0,dive:clamp(0.12-(fF-1.15)*0.25,0.05,0.12),bank:0.5});if(fF>1.2)ac.ctl.thr=0;else if(ac.p[1]<tgt)thrAlt(tgt);/* выше глиссады газ ведёт скорость (flAuto), а не убирается совсем: без мотора на посадочной скорости нос падал — снижение 15 м/с до самой земли */L.st='final';return L.st;}
   L.st='flare';flAuto(ac,{hdg:flHdg(ac),alt:ac.p[1]-0.6,thr:0,floor:0,edge:1,bank:0.3});const V=Math.max(4,ac.V),qd=0.5*RHO0*V*V,sink=-ac.v[1];
-  ac.ctl.aCmd=clamp(ac.a0+ac.m*(FLG+(sink-0.6)*1.5)/Math.max(1,qd*ac.A.S*ac.CLa),ac.an,ac.as-0.01);ac.ctl.thr=0;return L.st;}
+  const sinkT=clamp(agl*0.3,0.6,3.5);/* 0.61: снижение гасят плавно — чем ниже, тем меньше (раньше с первой секунды 0,6 м/с: быстрая машина плыла над полем сотни метров) */
+  ac.ctl.aCmd=clamp(ac.a0+ac.m*(FLG+(sink-sinkT)*1.5)/Math.max(1,qd*ac.A.S*ac.CLa),ac.an,ac.as-0.01);ac.ctl.thr=0;return L.st;}
 /* ---------- соперник по кругу: летит по точкам с постоянной скоростью (результат — по истории) ---------- */
 function flKin(o){return Object.assign({p:[0,0,0],psi:0,phi:0,pit:0,V:30,alt:60,bm:0.75,i:0,R:120,kin:1,lap:0},o);}
 function flKinStep(k,dt){const P=k.wp;if(!P||!P.length)return;const t=P[k.i];const dx=t[0]-k.p[0],dz=t[1]-k.p[2],d=Math.hypot(dx,dz);

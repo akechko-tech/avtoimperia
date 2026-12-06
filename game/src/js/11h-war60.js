@@ -84,6 +84,8 @@ function w2PerAt(W,t){return W&&(W.per||[]).find(p=>t>=ymT(p.a)&&t<=ymT(p.b))||n
 function w2Share(s){if(!s||s.y<1930||!W2[s.country])return null;const W=w2Of(s);if(!W)return 0;const p=w2PerAt(W,w2T(s));return p?Math.min(p.max,s.w2sh||0):0;}
 // мощность: перестройка на мирный выпуск — 60% три месяца; рассредоточенные цеха — минус 10%, пока идёт война (оценки)
 function w2CapK(s){if(!s||s.y<1930)return 1;let k=1;if((s.w2tool||0)>mi(s))k*=0.6;if(s.w2disp&&w2PerAt(w2Of(s),w2T(s)))k*=0.9;return k;}
+// модель, которую сейчас делать нельзя: гражданская легковая под запретом
+function w2Banned(s,md){return !!(md&&!isTruck(md)&&!isMoto(md)&&w2Ban(s));}
 function w2Ban(s,W,t){W=W||w2Of(s);t=t??w2T(s);return !!(W&&W.ban&&t>=ymT(W.ban[0])&&t<=ymT(W.ban[1]));}
 // своей армии нет — армия не покупает технику: Франция после перемирия 22 июня 1940 года и до освобождения Парижа (август 1944-го);
 // протекторат Богемии и Моравии (с 15 марта 1939 года до мая 1945-го); Германия — от капитуляции до бундесвера (12 ноября 1955 года);
@@ -134,9 +136,30 @@ function w2Ev(s,o,ch){pushEvent(Object.assign({kicker:'Военное время
 function w2Offer(s,W,p){const pay=`Заказчик — ${p.who||W.who}. Платят по издержкам: материалы, работа и содержание цехов; ${W.feeT}.`;
   const cap=p.max>=1?'Можно отдать армии весь завод или часть цехов.':`Армия возьмёт не больше ${w2Pct(p.max)} цехов: гражданский рынок работает.`;
   w2Ev(s,{title:p.ev.title,deck:p.ev.deck,text:`${p.ev.text}\n${pay} ${cap}${p.free?'':' Отказаться нельзя.'} Сколько цехов «${s.company}» отдать на военные заказы? Долю потом можно поменять: «Завод» → «Мощности».`},w2Choices(p));}
-function w2End(s,p){const had=s.w2sh||0;s.w2sh=0;s.military=false;s.w2disp=0;if(had>=0.5)s.w2tool=mi(s)+3;
-  w2Ev(s,{title:'Конец военных заказов',deck:'Цеха возвращаются к мирному выпуску',text:(p.endT||'Война кончилась, военные заказы сворачивают.')+(had>=0.5?`\nНа перестройку цехов «${s.company}» уйдёт три месяца: всё это время завод даёт около 60% мощности.`:'')});}
-function w2Check(s){if(!s||s.y<1930)return;const W=w2Of(s),t=w2T(s);s.w2seen=s.w2seen||{};const S=s.w2seen[s.country]=s.w2seen[s.country]||{};   // по стране: уехавший получает газеты новой страны
+// 0.61 (слово автора 6 декабря 2026: «половина, выделенная на армию, просто исчезла… все модели стали убыточными»):
+//  • цеха, отданные армии, возвращаются мирному выпуску — газета и карточка на «Заводе» говорят, сколько мест вернулось и до какого
+//    месяца идёт перестройка (раньше 60% мощности на три месяца нигде, кроме одной газеты, не было видно);
+//  • людей, нанятых под заказы, отпускают сразу, а не по 30% в месяц: в США за две недели после победы над Японией отменили сотни
+//    контрактов, и работу потеряли почти два миллиона человек (источники — claude/zhurnal-0.61-pravki-06-12.md). Раньше завод месяцами
+//    платил тем, кому нечего делать, — на большом заводе это сотни миллионов.
+function w2End(s,p){const had=s.w2sh||0,ret=had>0?Math.round(capEff(s)*had):0;s.w2sh=0;s.military=false;s.w2disp=0;if(had>=0.5)s.w2tool=mi(s)+3;
+  s.w2demob=mi(s)+3;s.w2ret={m:mi(s),n:ret,sh:had,w:s.workers||0};
+  const us=s.country==='us'?' В Америке за две недели после победы над Японией отменили сотни военных контрактов — работу потеряли почти два миллиона человек.':'';
+  w2Ev(s,{title:'Конец военных заказов',deck:'Цеха возвращаются к мирному выпуску',text:(p.endT||'Война кончилась, военные заказы сворачивают.')
+    +(ret>0?`\nАрмии «${s.company}» отдавала ${w2Pct(had)} цехов — ${fmtN(ret)} мест на линии. Они снова ваши: мощность завода никуда не делась, но загрузить её теперь должны покупатели.`:'')
+    +(had>=0.5?`\nНа перестройку цехов уйдёт три месяца: до ${w2MonG(s.w2tool)} завод даёт около 60% мощности.`:'')
+    +`\nЛюдей, нанятых под военные заказы, отпускают сразу.${us}${s.staffAuto?' Рабочих у вас набирают по плану — лишних рассчитают в этом же месяце.':` Рабочих вы ведёте вручную: сейчас их ${fmtN(s.workers||0)} — сократите их на «Заводе», иначе платить придётся всем.`}`});}
+function w2MonG(m){const y=1895+Math.floor(m/12);return MONTHS_G[((m%12)+12)%12]+' '+y+' года';}
+// карточка «Возврат к мирному выпуску» — полгода после конца заказов
+function w2PeaceHTML(s){const R=s.w2ret;if(!R||mi(s)-R.m>=6)return '';const tool=(s.w2tool||0)>mi(s),cap=Math.round(capEff(s)),full=tool?Math.round(cap/0.6):cap,L=s.last||{};
+  const util=typeof capUtil==='function'?capUtil(s):0;
+  return `<section class="card" id="sec-mil"><div class="row"><h2>Возврат к мирному выпуску</h2><span class="pill ${tool?'warn':'good'}">${tool?'перестройка':'цеха ваши'}</span></div>
+    <p class="small" style="margin-top:4px">Военные заказы кончились.${R.n>0?` Армии были отданы ${w2Pct(R.sh)} цехов — <b>${fmtN(R.n)}</b> мест на линии; они вернулись мирному выпуску.`:' Все цеха снова работают на покупателей.'}</p>
+    <div class="meta" style="margin-top:6px"><div>Мощность сейчас<b>${fmtN(cap)}</b><small>${tool?`перестройка — до ${w2MonG(s.w2tool)}`:'мест на линии в месяц'}</small></div>${tool?`<div>После перестройки<b>${fmtN(full)}</b><small>вся мощность</small></div>`:''}<div>Загрузка<b>${Math.round(util*100)}%</b><small>в прошлом месяце; покупатели возвращаются постепенно</small></div></div>
+    <p class="small muted" style="margin-top:6px">Мощность никуда не делась — пропал заказчик, который забирал всё, что сделано. Теперь завод делает столько, сколько купят. ${s.staffAuto?'Лишних рабочих рассчитали сразу; когда спрос вернётся, их наймут снова.':`<b class="warn">Рабочих вы ведёте вручную: их ${fmtN(s.workers||0)}.</b> Сократите их или включите набор «по плану» — иначе зарплата съест кассу.`} Цеха продавать не спешите: содержание пустого цеха стоит мало, а строить заново дорого.</p></section>`;}
+function w2Check(s){if(!s||s.y<1930)return;const W=w2Of(s),t=w2T(s);s.w2seen=s.w2seen||{};const S=s.w2seen[s.country]=s.w2seen[s.country]||{};
+  if(W&&!s.w2ret&&!w2PerAt(W,t)){const e=(W.per||[]).map(p=>ymT(p.b)+1).filter(b=>t>=b&&t-b<6).pop();   // 0.61: сохранение, где заказы кончились до правки
+    if(e!=null){const m=e-1895*12;s.w2ret={m,n:0,sh:0,w:s.workers||0};if(s.w2demob==null)s.w2demob=m+3;}}   // по стране: уехавший получает газеты новой страны
   if(W){(W.per||[]).forEach((p,i)=>{const a=ymT(p.a),b=ymT(p.b);
       if(t>b&&!S['p'+i]){S['p'+i]=1;S['e'+i]=1;return;}   // поздний старт: прошедшая война — без газеты
       if(t>=a&&t<=b&&!S['p'+i]){S['p'+i]=1;if(!p.occ)w2Offer(s,W,p);}   // оккупация предлагает своё (11i-occ60.js)
@@ -189,6 +212,7 @@ const W2_ACT={w2sh:d=>{const p=w2PerAt(w2Of(G),w2T(G));if(!p)return;const v=Math
    В «Итогах месяца» военная продукция — отдельной строкой, а не внутри «Автомобилей». Работает и для заказов 1914–1918 годов. */
 function w2Until(s){const W=w2Of(s),p=W&&w2PerAt(W,w2T(s));return p?p.b:null;}
 function milCardHTML(s){const L=s.last||{},W=typeof w2Of==='function'?w2Of(s):null,p=W&&w2PerAt(W,w2T(s)),sh=p?Math.min(p.max,s.w2sh||0):0;
+  if(!p&&s.w2ret){const h=w2PeaceHTML(s);if(h)return h;}
   if(!(L.milCap>0)&&!(p&&sh>0))return '';const ban=W&&w2Ban(s,W),who=p?(p.who||W.who):'военное ведомство',cap=Math.max(1,Math.round(capEff(s)));
   const mat=L.milMat||0,lab=L.milLab||0,ovh=L.milOvh||0,fee=L.milFee!=null?L.milFee:Math.max(0,(L.mil||0)-mat),tot=L.mil||0,usedK=L.milCap?Math.min(1,L.milCap/cap):sh;
   const row=(n,v,cls)=>v?`<tr><td>${n}</td><td class="n ${cls||''}">${money(v)}</td></tr>`:'';

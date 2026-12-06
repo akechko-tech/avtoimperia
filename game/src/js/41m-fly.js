@@ -10,7 +10,7 @@ function flyEl(){if(FLY.el)return FLY.el;const d=document.createElement('div');d
   <div class="f-goal" id="fGoal"></div><div class="f-board" id="fBoard"></div>
   <div class="f-ins" id="fIns"></div><div class="f-msg" id="fMsg"></div><div class="f-mark" id="fMark" hidden><i></i><b></b></div><div class="f-aim" id="fAim" hidden><i></i><b></b></div><div class="f-warn" id="fWarn" hidden></div>
   <div class="f-thr" id="fThr"><div class="f-thr-bar"><i id="fThrI"></i><em id="fThrK"></em></div><b>ГАЗ</b></div>
-  <div class="f-stick" id="fStick"><div class="f-base" id="fBase"><div class="f-knob" id="fKnob"></div></div><small>ручка</small></div>
+  <div class="f-stick" id="fStick"><div class="f-base" id="fBase"><div class="f-knob" id="fKnob"></div></div></div><button class="f-hold" id="fHold" aria-label="Что делает отпущенная ручка">ручка: держит</button>
   <button class="f-fire" id="fFire" hidden>ОГОНЬ</button><button class="f-bomb" id="fBomb" hidden>БОМБЫ</button><button class="f-brake" id="fBrake" hidden>ТОРМОЗ</button>
   <div class="f-eng" id="fEng" hidden></div><div class="f-skip" id="fSkipBox" hidden></div><div class="f-rain" id="fRain" hidden></div><div class="f-flash" id="fFlash"></div>
   <div class="f-load" id="fLoad"><b id="fLoadT">Выкатываем аэроплан…</b><span id="fLoadS"></span></div>
@@ -25,6 +25,8 @@ function flyBind(){const $=id=>document.getElementById(id),st=FLY.st;
   const thr=$('fThr');let tid=null;const setT=e=>{const b=thr.querySelector('.f-thr-bar').getBoundingClientRect();FLY.thrT=clamp(1-(e.clientY-b.top)/b.height,0,1);if(FL.on&&FL.me&&!FLY.auto)FL.me.ctl.thr=FLY.thrT;};
   thr.addEventListener('pointerdown',e=>{tid=e.pointerId;try{thr.setPointerCapture(e.pointerId);}catch(_){}setT(e);e.preventDefault();});thr.addEventListener('pointermove',e=>{if(e.pointerId===tid)setT(e);});thr.addEventListener('pointerup',()=>{tid=null;});thr.addEventListener('pointercancel',()=>{tid=null;});
   const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{FLY[k]=true;b.classList.add('down');e.preventDefault();});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>{FLY[k]=false;b.classList.remove('down');}));};hold('fFire','fire');hold('fBomb','bomb');
+  // 0.61: что делает отпущенная ручка — держит наклон и крен (по умолчанию) или выравнивает аэроплан, как раньше; выбор помнится
+  $('fHold').onclick=()=>{flyHoldSet(!FLY.hold);flToast(FLY.hold?'Ручка держит: отпустили — аэроплан идёт, как шёл':'Ручка ровняет: отпустили — лётчик выводит в горизонт');};
   $('fCam').onclick=()=>{FLY.cam=(FLY.cam+1)%4;FLY.ce=null;flToast(['Вид сзади','Из кабины','Издали','С земли'][FLY.cam]);};
   $('fWarp').onclick=()=>{const M=FL.mi,L=[1,2,4,8,16,32,64].filter(w=>w<=(M?flWarpMax():1));const i=L.indexOf(FLY.warp);FLY.warp=L[(i+1)%L.length]||1;$('fWarp').textContent='×'+FLY.warp;};
   $('fAuto').onclick=()=>{FLY.auto=!FLY.auto;if(!FLY.auto&&FLY.skip)flySkip(false);$('fAuto').classList.toggle('on',FLY.auto);flToast(FLY.auto?'Автопилот: лётчик ведёт сам':'Ручное управление');if(!FLY.auto){FLY.warp=Math.min(FLY.warp,4);$('fWarp').textContent='×'+FLY.warp;if(FL.me)FL.me.ctl.aCmd=null;}};
@@ -40,8 +42,10 @@ function flyBind(){const $=id=>document.getElementById(id),st=FLY.st;
   window.addEventListener('keyup',e=>{FLY.keys[e.code]=false;});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)FLY.last=performance.now();});}
 function flToast(t,cls){const el=document.getElementById('fMsg');if(!el)return;el.textContent=t;el.className='f-msg show '+(cls||'');clearTimeout(FLY.msgT);FLY.msgT=setTimeout(()=>{el.className='f-msg';},2600);}
+function flyHoldSet(v){FLY.hold=!!v;try{if(typeof G!=='undefined'&&G){G.ui=G.ui||{};G.ui.flyHold=v?1:0;}}catch(_){}const b=document.getElementById('fHold');if(b){b.textContent=v?'ручка: держит':'ручка: ровняет';b.classList.toggle('on',!v);}if(FL.me)FL.me.gh=null;}
+function flyHoldInit(){let v=true;try{if(typeof G!=='undefined'&&G&&G.ui&&G.ui.flyHold===0)v=false;}catch(_){}flyHoldSet(v);}
 function flyHelp(){const b=document.getElementById('fHelpBox');if(!b.hidden){b.hidden=true;return;}FL.paused=true;
-  b.innerHTML=`<h3>Как лететь</h3>${FL.mi&&FL.mi.guns&&typeof frHelpHTML==='function'?frHelpHTML():''}<p><b>Ручка</b> — правым пальцем в любом месте справа: к себе (вниз) — нос вверх, от себя — вниз, вбок — крен и вираж. Отпустите — лётчик сам выровняет аэроплан.</p>
+  b.innerHTML=`<h3>Как лететь</h3>${FL.mi&&FL.mi.guns&&typeof frHelpHTML==='function'?frHelpHTML():''}<p><b>Ручка</b> — правым пальцем в любом месте справа: к себе (вниз) — нос вверх, от себя — вниз, вбок — крен и вираж. Отпустите — аэроплан идёт, как шёл: тот же наклон и тот же крен, прицел не уходит. Кнопка <b>«ручка: держит»</b> в правом нижнем углу переключает на «ровняет»: тогда отпущенную ручку лётчик сам выводит в горизонт.</p>
   <p><b>Газ</b> — шкала слева. Разбег: полный газ и ручку не трогать — хвост лежит на земле, аэроплан оторвётся сам, когда хватит скорости. Посадка: газ убрать, планировать и у самой земли плавно взять ручку на себя.</p>
   <p>Скорость меньше посадочной — <b>срыв</b>: крыло теряет опору, аэроплан валится на крыло. Отдайте ручку и дайте газ.</p>
   <p><b>Пробег</b>: газ долой, ручку на себя — костыль пашет землю и тормозит. Колёсные тормоза есть только у шасси с тормозами (кнопка <b>ТОРМОЗ</b>, держать).</p>
@@ -55,7 +59,7 @@ function flyQuitAsk(){if(!FL.on)return;const M=FL.mi;
   document.getElementById('fQ1').onclick=()=>{b.hidden=true;FL.paused=false;FLY.last=performance.now();};document.getElementById('fQ2').onclick=()=>{b.hidden=true;if(M&&M.quit)M.quit();else flyClose();try{save();render();}catch(_){}};}
 /* ---------- управление ---------- */
 function flyInput(dt){const me=FL.me,c=me.ctl,K=FLY.keys,st=FLY.st;if(me.crash)return;
-  if(FLY.landing)return;if(FLY.auto&&FL.mi&&FL.mi.auto){FL.mi.auto(dt);return;}c.aCmd=null;c.lvl=true;
+  if(FLY.landing){c.hold=0;return;}if(FLY.auto&&FL.mi&&FL.mi.auto){c.hold=0;FL.mi.auto(dt);return;}c.aCmd=null;c.lvl=!FLY.hold;c.hold=FLY.hold?1:0;
   let sx=st.x,sy=st.y;const kx=(K.ArrowRight||K.KeyD?1:0)-(K.ArrowLeft||K.KeyA?1:0),ky=(K.ArrowDown||K.KeyS?1:0)-(K.ArrowUp||K.KeyW?1:0);
   FLY.kx=(FLY.kx||0)+(kx-(FLY.kx||0))*Math.min(1,dt*(kx?5:9));FLY.ky=(FLY.ky||0)+(ky-(FLY.ky||0))*Math.min(1,dt*(ky?4:9));if(Math.abs(FLY.kx)>0.01)sx=FLY.kx;if(Math.abs(FLY.ky)>0.01)sy=FLY.ky;
   const ex=v=>Math.sign(v)*Math.pow(Math.abs(v),1.25);c.sx=ex(sx);c.sy=ex(sy);c.rd=(K.KeyE?1:0)-(K.KeyQ?1:0);
@@ -167,7 +171,7 @@ function flySetup(mood){const s=G,M=FL.mi,cfg=FL.cfg,t=tNow(s),md=cfg.md;
   FL.k=M.kind==='cross'?M.kd:1;
   const me=FL.me=flCraft(md,t,{trimK:1.4});FL.meMesh=air3dMesh(md,t,s.country);me.cat=me.rail?30:0;
   flPlace(me,M.start.x,M.start.z,M.start.hdg,M.start.air||null);if(me.sea&&!M.start.air){me.p[1]=flHcg(me,me.th)+0.0;}
-  me.ctl.thr=FLY.thrT=M.start.air?0.8:0;
+  me.ctl.thr=FLY.thrT=M.start.air?0.8:0;flyHoldInit();
   M.rivals.forEach(k=>{k.mesh=air3dMesh(k.md,t,'');});if(M.init)M.init();
   // 0.39: погода дня — ветер по высоте, порывы, термики, дождь, гроза, птицы (раньше — случайный ветерок до 3 м/с)
   FL.wx=wxMake({place:M.place,bio:FW.S.bio,y:t,m:s.m,seed:s.y*131+hashStr(M.place+(cfg.ev?cfg.ev.key:M.kind)),sea:!!FW.sea,mood,A:M.A,B:M.B,hour:M.hour,kind:M.kind,vc:M.st?M.st.vc:0});if(M.wxFix)Object.assign(FL.wx,M.wxFix(FL.wx));FL.wind=FL.wx.w0.slice();wxBirdsInit(FW.S);

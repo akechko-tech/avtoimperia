@@ -9,14 +9,18 @@ const FR_T={patrol:{n:'Барьерный патруль',ico:'⚔',role:['fight
   recon:{n:'Фотосъёмка позиций',ico:'📷',role:['recon','fight','sea'],d:'Пройти над тремя точками в тылу врага на высоте до 2 км и вернуться со снимками.'},
   bomb:{n:'Бомбардировка станции',ico:'💣',role:['bomb','recon'],d:'Сбросить бомбы на узловую станцию в 6 км за линией фронта.'}};
 // противник: аэроплан другой стороны, самый свежий к этому месяцу
-function frFoeMd(s,role,t){const foeDe=s.country!=='de';const L=(AIR_RIVAL[role]||[]).filter(e=>e[0]<=t+0.01&&((AIR_RIVAL_C[e[1]]==='de')===foeDe));const e=L[L.length-1];
+// 0.61: в 1943 году на фронте игрока встречали «Фоккеры D.VII» и «Румплеры» 1916–1918 годов — у аэропланов тридцатых и сороковых
+// в таблице не была записана страна. Страны записаны (AIR_RIVAL_C); немецкого разведчика и бомбардировщика тех лет в таблице нет —
+// вместо машины на двенадцать лет старше летит истребитель того же времени; реактивные до 1946 года на фронт игрока не выходят.
+function frFoeMd(s,role,t){const foeDe=s.country!=='de',pick=ro=>{const L=(AIR_RIVAL[ro]||[]).filter(e=>e[0]<=t+0.01&&((AIR_RIVAL_C[e[1]]==='de')===foeDe)&&(t>=1946||!(e[2]&&e[2].f==='fj')));return L[L.length-1];};
+  let e=pick(role);if(role!=='fight'){const f=pick('fight');if(f&&(!e||f[0]-e[0]>12))e=f;}
   if(e)return {...e[2],role,name:e[1]};const any=(AIR_RIVAL[role]||[]).filter(x=>x[0]<=t+0.01);const q=any[any.length-1]||(AIR_RIVAL.recon||[])[0];return {...q[2],role,name:q[1]};}
 function frFoeC(s,t){if(s.country!=='de')return 'de';return t<1917.3?'fr':['fr','uk'][Math.floor(t*7)%2];}
 function frHasFighters(t){return t>=1915.3;}
 // вылеты месяца: по ролям ваших военных аэропланов
 function frModels(s,roles){return (s.air.models||[]).filter(m=>roles.includes(m.role)&&(m.status==='prod'||m.status==='tool'||m.status==='sale'||(m.status==='proto'&&m.flown)||m.lic));}
 function frMissions(s){const A=s.air;if(!A||!A.lv||!airWarOn(s.country,tNow(s)))return [];const T=mi(s),t=tNow(s),r=mulberry32(hashStr(s.country+'|front|'+T));
-  let types=Object.keys(FR_T).filter(k=>frModels(s,FR_T[k].role).length&&(frHasFighters(t)||k==='recon'||k==='bomb'));if(!frHasFighters(t)&&frModels(s,['recon','fight','train','sport']).length&&!types.includes('recon'))types.push('recon');
+  let types=Object.keys(FR_T).filter(k=>frModels(s,FR_T[k].role).length&&(frHasFighters(t)||k==='recon'||k==='bomb')&&!(k==='balloon'&&t>=1930));/* 0.61: аэростаты наблюдения — Первая мировая */if(!frHasFighters(t)&&frModels(s,['recon','fight','train','sport']).length&&!types.includes('recon'))types.push('recon');
   types=types.sort(()=>r()-0.5).slice(0,3);
   return types.map((k,i)=>({id:T+'_'+k,k,T,foes:k==='intercept'?1:k==='balloon'?(t>=1917?1:0):k==='recon'?(t>=1915.3?1+(r()<0.4?1:0):1):k==='bomb'?(t>=1916?1+(r()<0.5?1:0):0):1+(r()<0.45?1:0)+(t>=1917&&r()<0.3?1:0),
     ace:t>=1916&&t<1918.85&&r()<0.18}));}
