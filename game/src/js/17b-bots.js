@@ -89,8 +89,31 @@ function botMA(s,B,y){if(y<1905||y-(B.maY||0)<4||B.cash<=0||(B.acq||[]).length>=
 function botNameNow(s,B,o){try{const X=botCp(s,B),nm=X?compName(X.cp,s):B.n;if(nm&&nm!==B.n)['t','txt','deck','title'].forEach(k=>{if(typeof o[k]==='string')o[k]=o[k].split(B.n).join(nm);});}catch(_){}return o;}
 function botLog(B,s,txt){B.log=B.log||[];B.log.unshift({t:mi(s),txt});if(B.log.length>8)B.log.length=8;}
 // месяц ботов — после рынка и мирового итога (13-turn.js): продажи, касса, цены, один большой ход, первенства и сделки
+/* 0.61, решение автора 6 декабря: «Если компьютерный игрок проиграл, то компьютер подбирает самую сильную свободную марку без игрока
+   и играет за неё». Проиграл — значит выбыл насовсем: марка разорилась, куплена целиком или кончилась по истории (выпуска
+   не будет до конца эпохи). Марка, которая ещё не родилась, и перерыв в выпуске (война) — не проигрыш. Свободная марка — живая, не ваша и не ваша дочерняя, не купленная соперником,
+   не чужой живой соперник, не поглощённая концерном истории и не чья-то заграничная ветка. Сильнейшая — по выручке за последние
+   десять лет в мировом счёте партии (один военный год силу марки не обнуляет); пока счёта нет — по выручке этого года. */
+function botStrength(s,cp,c){const W=s.world,o=W&&W.co&&W.co[cp.n];let v=0;if(o){const sn=W.sn&&(W.sn[s.y-10]||W.sn[s.y-11]),a=sn&&sn.co&&sn.co[cp.n];v=Math.max(0,(o.rev||0)-((a&&a[1])||0));}
+  return v>0?v:botHistRev(s,{n:cp.n,c});}
+function botLost(s,B,X){if(!X)return true;if(typeof acqHas==='function'&&acqHas(s,B.c,X.i))return true;if(s.botAcq&&s.botAcq[X.cp.n]&&s.botAcq[X.cp.n]!==B.n)return true;
+  const KN=X.cp.fk||X.cp.n;if(s.dead&&s.dead[KN]!=null&&mi(s)>=s.dead[KN])return true;if(compAlive(X.cp,s))return false;
+  // марка ещё не родилась или молчит в войну — соперник ждёт, как и раньше; проиграл, только если выпуска не будет уже до конца эпохи
+  for(let y=s.y+1;y<=END_Y;y++){let v=0;try{v=compVol(X.cp,{y,m:6,country:s.country,dead:s.dead});}catch(_){}if(v>0)return false;}return true;}
+function botFree(s){const out=[],t=tNow(s);for(const c in COMPS)COMPS[c].forEach((cp,i)=>{if(cp.imp||cp.n!==coKey(cp.n)||pkIs(cp,s)||!compAlive(cp,s))return;
+    const o=s.bots[cp.n];if(o&&!o.gone&&!(o.dead&&botLost(s,o,{cp,i})))return;if(o&&o.gone)return;/* выбывшая марка соперника назад не берётся */
+    if(s.botAcq&&s.botAcq[cp.n])return;if(typeof holdOf==='function'&&holdOf(s,c,i))return;if(typeof concernLive==='function'&&concernLive(s,cp.n,t)!==cp.n)return;
+    if((typeof CONCERN_BRANCH!=='undefined'&&CONCERN_BRANCH[cp.n])||(typeof ownKin==='function'&&ownKin(s,cp)))return;
+    const rev=botStrength(s,cp,c);if(rev>0)out.push({cp,c,i,rev});});
+  // одна марка может стоять в таблицах нескольких стран — берём её сильнейшую запись
+  const by={};out.forEach(x=>{if(!by[x.cp.n]||x.rev>by[x.cp.n].rev)by[x.cp.n]=x;});return Object.values(by).sort((a,b)=>b.rev-a.rev);}
+function botHeir(s,B){const L=botFree(s);if(!L.length)return null;const X=L[0],N={n:X.cp.n,c:X.c,i:Object.keys(s.bots).length,cash:0,pres:{},q:{},pk:{},capK:1,rd:0,race:0,goal:'scale',log:[],xs:{},xy:{},xp:{},sh:{},acq:[],mdY:{},xpY:{},born:mi(s),firsts:0,after:B.n};
+  N.cash=botHistRev(s,N)*0.3;s.bots[N.n]=N;B.gone=1;B.dead=1;B.heir=N.n;const nm=compName(X.cp,s);
+  botLog(N,s,`Занял место выбывшей марки «${B.n}».`);try{addLog(`Живой соперник «${B.n}» выбыл. Его место заняла «${nm}» — сильнейшая из марок, за которую никто не играл.`,'warn');}catch(_){}
+  return {B:N,w:3,t:`«${nm}» — новый живой соперник`,txt:`Марка «${B.n}» выбыла из игры. Её место среди живых соперников заняла «${nm}» — сильнейшая из свободных марок: теперь она строит заводы, выходит на чужие рынки и борется за категории, как и вы.`};}
 function botsMonth(s,r){if(!botsOn(s))return;if(!s.bots)botsInit(s);const D=botDif(),y=yf(s);let news=[];
-  Object.values(s.bots).forEach((B,bi)=>{const X=botCp(s,B);if(!X||!compAlive(X.cp,s)||(typeof acqHas==='function'&&acqHas(s,B.c,X.i))){if(!B.dead){B.dead=1;B.deadT=mi(s);}return;}B.dead=0;
+  Object.values(s.bots).forEach((B,bi)=>{if(B.gone)return;const X=botCp(s,B);if(!X||!compAlive(X.cp,s)||(typeof acqHas==='function'&&acqHas(s,B.c,X.i))||(s.botAcq&&X&&s.botAcq[X.cp.n]&&s.botAcq[X.cp.n]!==B.n)){if(!B.dead){B.dead=1;B.deadT=mi(s);}
+      try{if(botLost(s,B,X)){const h=botHeir(s,B);if(h)news.push(h);}}catch(e){console.warn('heir',e);}return;}B.dead=0;
     // продажи месяца: свои записи по истории (дома и филиалы), купленные марки, экспорт сверх истории
     let units=0,rev=0;B.sh=B.sh||{};for(const c in COMPS){const L=(s.comps&&s.comps[c])||[];COMPS[c].forEach((cp,i)=>{if(cp.imp)return;const own=coKey(cp.n)===B.n,acq=s.botAcq&&s.botAcq[cp.n]===B.n;if(!own&&!acq)return;const x=L[i];if(!x||!x.lg)return;
         const FF=own&&s.firms?s.firms[c+':'+i]:null;for(const g in x.lg){const n=x.lg[g]||0;if(!n)continue;units+=n;rev+=n*prefP(g,c,s)*((FF&&FF.pk[g])||1);if(own){const z=r.mk&&r.mk[c]&&r.mk[c].segs&&r.mk[c].segs[g];(B.sh[c]=B.sh[c]||{})[g]=z&&z.size>0?Math.min(0.95,n/z.size):0;}}});}
