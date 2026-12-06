@@ -150,6 +150,7 @@ function resolve(key){
   if(key==='mil'){s.military=true;addLog('Военный контракт подписан.');const ev=s.pending[0];if(ev&&ev.world==='war')worldResolve(s,'w:war:mil');}
   if(/^w:/.test(key))worldResolve(s,key);
   if(/^cc:/.test(key))chanceResolve(s,key);if(key==='brandGo'){try{tab='market';}catch(_){}}
+  if(key==='formula:open'){try{tab='race';setTimeout(()=>{const e=document.getElementById('sec-formula');if(e)e.scrollIntoView();},80);}catch(_){}}   // 0.61: «К машине» из газеты о формульной машине
   if(/^go:/.test(key)){try{tab=key.slice(3);if(typeof uiLine!=='undefined')uiLine='car';window.scrollTo(0,0);}catch(_){}}
   if(/^ma:/.test(key)&&maResolve(s,key))return;
   if(/^ru:/.test(key)&&ruResolve(s,key))return;

@@ -8,6 +8,7 @@ function r3dWeather(T){const rc=T.rc,cfg=T.cfg,h=cfg.host,r=mulberry32(hashStr('
   else if(cfg.uphill||cfg.terr==='mount')mood=q<0.3?'morning':q<0.72?'clear':'cloudy';
   else if(cfg.oval||rc.track==='board')mood=q<0.55?'clear':'cloudy';
   else mood=q<wet?'overcast':q<wet+0.28?'cloudy':q<wet+0.38?'morning':q<wet+0.45?'evening':'clear';
+  if(rc.rec)mood=q<0.5?'morning':'clear';   // 0.61: на рекорд выезжают на рассвете, в тихую погоду
   const rain=mood==='overcast'&&!snowy&&!cfg.oval&&rc.track!=='board'&&r()<0.6;
   // солнце: сбоку-спереди от направления старта — рельеф и машины «лепятся» светом
   const st=T.T[T.startIdx]||[0,1],th=Math.atan2(st[0],st[1])+(r()<0.5?1:-1)*(1.75+r()*0.5);
@@ -27,7 +28,7 @@ function r3dEnvPhoto(T,W){const S=TX.D&&TX.D.sky&&TX.D.sky[W.mood];if(!S)return 
 /* ---------- материалы дорог эпохи: слой, вид (для шейдера), оттенок, обочина ---------- */
 const ROADM={dirt:{l:'dirt_road',k:0,t:[1.05,1,0.94],v:'dirt'},macadam:{l:'gravel',k:1,t:[0.9,0.9,0.92],v:'gravel'},asphalt:{l:'asphalt',k:2,t:[1,1,1],v:'gravel'},
   brick:{l:'brick_road',k:3,t:[1.25,0.92,0.8],v:'gravel'},board:{l:'planks',k:4,t:[1.3,1.12,0.95],v:'dirt'},concrete:{l:'concrete',k:5,t:[0.95,0.95,0.93],v:'gravel'},
-  snow:{l:'snow',k:6,t:[1,1,1],v:'snow'},mud:{l:'mud',k:7,t:[1,1,1],v:'mud'},sand:{l:'sand',k:8,t:[1.45,1.3,1.05],v:'sand'},beach:{l:'sand',k:8,t:[1.55,1.42,1.18],v:'sand'},
+  snow:{l:'snow',k:6,t:[1,1,1],v:'snow'},mud:{l:'mud',k:7,t:[1,1,1],v:'mud'},sand:{l:'sand',k:8,t:[1.45,1.3,1.05],v:'sand'},beach:{l:'sand',k:8,t:[1.55,1.42,1.18],v:'sand'},salt:{l:'snow',k:6,t:[0.97,0.97,0.96],v:'snow'},
   mount:{l:'dirt_road',k:0,t:[1.12,1.08,1.02],v:'gravel'},pave:{l:'cobble',k:9,t:[1,1,1],v:'gravel'}};
 function roadM(key){return ROADM[key]||ROADM.dirt;}
 /* ---------- материал грани здания или предмета по её цвету и назначению ---------- */
@@ -41,7 +42,7 @@ function faceLay(f){if(TX.st!==2)return 0;const k=f.mat&&f.mat.k,c=f.col,n=f.n,l
 /* ---------- карты земли: оттенок (+ затенение) и доли слоёв (вторая трава, земля, лесная подстилка, покров) ---------- */
 function r3dMaps(T,F,W){
   const cfg=T.cfg,set=SCEN_SETS[cfg.host],rnd=mulberry32(F.seed+99),wx=(F.nx-1)*F.S,wz=(F.nz-1)*F.S,SZ=gfxQ()==='cine'?2048:1024,kx=SZ/wx,kz=SZ/wz;
-  const X=x=>(x-F.x0)*kx,Z=z=>(z-F.z0)*kz,snowy=cfg.terr==='snow',sandy=cfg.terr==='sand'||cfg.terr==='beach',dry=!!set.dry||['it','es','ly','mc'].includes(cfg.host),lush=['uk','ie','de','be','at','ch','ru'].includes(cfg.host);
+  const X=x=>(x-F.x0)*kx,Z=z=>(z-F.z0)*kz,snowy=cfg.terr==='snow'||cfg.terr==='salt',sandy=cfg.terr==='sand'||cfg.terr==='beach',dry=!!set.dry||['it','es','ly','mc'].includes(cfg.host),lush=['uk','ie','de','be','at','ch','ru'].includes(cfg.host);
   const mk=(v)=>{const c=mkCanvas(SZ,SZ),g=c.getContext('2d');g.fillStyle=v;g.fillRect(0,0,SZ,SZ);return [c,g];};
   const [cT,gT]=mk('#808080'),[cA,gA]=mk('#ffffff'),[cAlt,gAlt]=mk('#000'),[cD,gD]=mk('#000'),[cF,gF]=mk('#000'),[cC,gC]=mk('#000');
   // 1) оттенок: пятна посуше и посочнее, у крутых склонов — к земле
@@ -79,7 +80,7 @@ function r3dMaps(T,F,W){
     gT.save();gT.translate(X(x),Z(z));gT.rotate(a);gT.globalAlpha=0.35;gT.strokeStyle='rgb(104,128,96)';gT.lineWidth=Math.max(1,kx*2.2);gT.strokeRect(-w*kx/2,-h*kz/2,w*kx,h*kz);gT.restore();}
   [gT,gD,gAlt].forEach(g=>{g.globalAlpha=1;});
   // 3) лес: подстилка, темнее и в тени (деревья ставятся по этим же пятнам)
-  R3.forest=[];const nW=Math.round(wx*wz/60000*(set.flat?0.6:1)*(sandy||set.dry?0.2:1)*(snowy?0.7:1));
+  R3.forest=[];const nW=Math.round(wx*wz/60000*(set.flat?0.6:1)*(sandy||set.dry?0.2:1)*(snowy?0.7:1)*(cfg.terr==='salt'?0:1));
   // лесные участки дороги: роща продолжается вглубь с обеих сторон
   (T.seg||[]).forEach(sg=>{if(sg.type!==RSEG.forest&&sg.type!==RSEG.serp)return;for(let i=sg.i0;i<=sg.i1;i+=12){const p=T.pts[i],nn=T.N[i];[1,-1].forEach(sd=>{if(sg.type===RSEG.serp&&rnd()<0.5)return;const o=sd*(T.W/2+42+rnd()*25),x=p[0]+nn[0]*o,z=p[2]+nn[1]*o,r=30+rnd()*22;R3.forest.push([x,z,r]);
     const blob=(g,c0,c1)=>{const gr=g.createRadialGradient(X(x),Z(z),0,X(x),Z(z),r*kx*1.1);gr.addColorStop(0,c0);gr.addColorStop(0.75,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(X(x),Z(z),r*kx*1.1,0,7);g.fill();};

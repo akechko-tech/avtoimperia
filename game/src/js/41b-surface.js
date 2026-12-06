@@ -10,7 +10,7 @@ const SURF={
   board:{mu:0.97,crr:0.9,wet:0.64,rough:0.7,n:'доски'},macadam:{mu:0.9,crr:1.15,wet:0.84,rough:1.0,n:'щебень'},
   dirt:{mu:0.82,crr:1.5,wet:0.74,wc:1.3,rough:1.3,n:'грунт'},mount:{mu:0.84,crr:1.3,wet:0.78,wc:1.2,rough:1.4,n:'горная дорога'},
   mud:{mu:0.58,crr:2.1,wet:0.9,wc:1.15,rough:1.4,n:'грязь'},sand:{mu:0.7,crr:2.2,wet:1.05,rough:1.0,n:'песок'},
-  beach:{mu:0.8,crr:1.5,wet:1.0,rough:0.8,n:'пляж'},snow:{mu:0.5,crr:1.8,wet:1,rough:1.1,n:'снег'},
+  beach:{mu:0.8,crr:1.5,wet:1.0,rough:0.8,n:'пляж'},salt:{mu:0.8,crr:1.5,wet:1.0,rough:0.8,n:'соль'},snow:{mu:0.5,crr:1.8,wet:1,rough:1.1,n:'снег'},
   // вне дороги: чем дальше от полотна, тем вязче и скользче
   verge:{mu:0.7,crr:2.2,wet:0.78,wc:1.2,rough:1.6,n:'обочина'},grass:{mu:0.55,crr:4,wet:0.7,wc:1.2,rough:1.8,n:'трава'},
   field:{mu:0.45,crr:5.5,wet:0.72,wc:1.35,rough:2.2,n:'пашня'},forest:{mu:0.5,crr:5,wet:0.8,rough:2.4,n:'лес'},
@@ -32,7 +32,7 @@ function surfUnder(c,trk,lat){const W=trk.W,al=Math.abs(lat),i=c.idx;let k,P=nul
   else k=offSurfKey(trk,c,al);
   const S=SURF[k],w=rainW(trk,i);return {k,mu:S.mu*(1+((S.wet||1)-1)*w),crr:S.crr*(1+((S.wc||1)-1)*w),rough:S.rough,P,wet:w>0.35};}
 // Вне дороги: по карте земли 3D-мира (поле, лес, песок) или по участку трассы
-function offSurfKey(trk,c,al){const cfg=trk.cfg;if(cfg.terr==='snow')return 'snow';if(cfg.terr==='sand')return 'dune';if(cfg.terr==='beach')return 'sand';
+function offSurfKey(trk,c,al){const cfg=trk.cfg;if(cfg.terr==='snow')return 'snow';if(cfg.terr==='sand')return 'dune';if(cfg.terr==='beach'||cfg.terr==='salt')return 'sand';
   const sg=segAt(trk,c.idx);
   if(al>trk.W/2+7&&typeof R3!=='undefined'&&R3.on&&R3.T===trk&&R3.smap){const M=R3.smap,S=R3.smapS,u=R3.cmU,x=Math.floor((c.x-u[0])*u[2]*S),z=Math.floor((c.z-u[1])*u[3]*S);
     if(x>=0&&z>=0&&x<S&&z<S){const o=(z*S+x)*4,dirt=M[o+1],forest=M[o+2],cover=M[o+3];

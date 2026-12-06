@@ -29,7 +29,8 @@ function carBase(md,prep,y){
   if(prep===1){bodyKg*=p.b.truck?0.9:0.72;cd*=0.88;hpK*=1.05;relK*=0.98;cg-=0.03;}
   if(prep===2){bodyKg=50+0.4*p.b.kg+(y<1905?40:0);cd=Math.min(cd,racingCd(y)*(0.9+0.12*Math.min(5,p.b.seats||2)/5));cg=0.6+0.04*(Math.min(5,p.b.seats||2)-2)/3;hpK=1.25;relK=0.93;}
   // 0.61: формульная машина — одно место, открытые колёса, мотор доведён до предела формулы (числа — оценка игры)
-  if(prep===3){bodyKg=40+0.25*p.b.kg;cd=Math.min(cd,racingCd(y)*0.84);cg=0.52;hpK=1.4;relK=0.9;}}
+  if(prep===3){const fl=typeof formulaLv==='function'?formulaLv(G,y):0;   // доводки: +3 % мощности, −2 % веса кузова, −1,5 % сопротивления за ступень
+    bodyKg=(40+0.25*p.b.kg)*(1-0.02*fl);cd=Math.min(cd,racingCd(y)*0.84)*(1-0.015*fl);cg=0.52;hpK=1.4*(1+0.03*fl);relK=0.9;}}
   if(kc)cd*=kc.cd;   // 0.30: аэродинамическая труба
   const mo=!!p.b.moto,hp=engineHp(p.e,md)*hpK*(1+Math.min(RP_MAX,md.rp||0)),crew=mo?75:75+(mechanicEra(y)?70:0),fw=x=>(x.kg||0)*flawK(x,G,'kg');
   // 0.32: мотоцикл — гонщик без механика, бензина и инструмента меньше
