@@ -137,6 +137,7 @@ function fmtRaceTime(sec){sec=Math.max(0,sec);const h=Math.floor(sec/3600),m=Mat
 function fmtGap(sec){return '+'+fmtRaceTime(sec);}
 let lastRace=null;
 function raceResults(rc,res,mode,info){
+  try{if(typeof formulaTally==='function')formulaTally(G,rc,res);}catch(_){}   // 0.61: старты и победы формульной машины
   // 0.33: мотоциклы едут своим зачётом — в автомобильные итоги (очки сезона, пари, гонщики, история) идут только машины
   const mres=res.filter(r=>r.cls==='moto');if(mres.length)res=res.filter(r=>r.cls!=='moto');
   if(G&&G.mode==='racer'){racerResults(rc,res,mode,info);return;}   // 0.28: путь гонщика

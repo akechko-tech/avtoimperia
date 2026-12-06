@@ -182,24 +182,26 @@ function raceHUD(){
   // педаль тормоза подсказывает задний ход: на месте — «держи — назад», включён — «НАЗАД ◀»
   {const b=document.querySelector('#rCtrl .brk'),m=R.me;if(b&&m){const st=m.rev?2:Math.abs(m.vx)<0.5&&R.t>0.8&&m.fin===null&&!m.dnf?1:0;
     if(b.dataset.l!==String(st)){b.dataset.l=String(st);b.classList.toggle('rev',st===2);b.innerHTML=st===2?'НАЗАД ◀':st===1?'ТОРМОЗ<small>держи — назад</small>':'ТОРМОЗ';}}}
-  svcHUD();try{dxHUD(F);}catch(_){}
+  svcHUD();try{dxHUD(F);}catch(_){}try{recHUD(F);}catch(_){}
   raceFrontRec();
   // 0.36: таблица гонки говорит, что происходит: первые трое, а дальше — вы и ваши соседи (кто впереди и сзади и на сколько секунд),
   // цвет команды, гонщик и марка, кто в боксах, на ремонте, на спущенном колесе, кто сошёл. Отзыв: «лидерборд ни о чём не говорит»
   const lead=order[0],tim=R.scn&&R.scn.timed,gapOf=o=>!o||!lead?null:o===lead?0:o.dnf?null:tim?(o.wait?null:Math.max(0,scnOrderKey(o)-scnOrderKey(lead))):o.fin!==null&&lead.fin!==null?o.fin-lead.fin:raceGapSec(o);
-  const pi=order.indexOf(F),pick=new Set([0,1,2].filter(i=>i<order.length));   // в матче один на один участников двое
+  // 0.61 (слово автора 6 декабря 2026: «бесит прозрачное табло… то сужается, то расширяется почти на весь экран»): табло — малое и
+  // неподвижное: ширина задана, имя обрезается, марки и подписей нет (состояние — значком), строк не больше пяти: лидер, вы и соседи
+  const pi=order.indexOf(F),pick=new Set([0].filter(i=>i<order.length));
   // 0.51: соседи по месту (кто прямо впереди и сзади) — строка попала в комментарий выше и не работала: в таблице были только первые трое и вы
   if(pi>=0){[pi-1,pi,pi+1].forEach(i=>{if(i>=0&&i<order.length)pick.add(i);});}
-  order.forEach((o,i)=>{if((o.you||o.pmy)&&pick.size<7)pick.add(i);});
+  order.forEach((o,i)=>{if((o.you||o.pmy)&&pick.size<5)pick.add(i);});if(pi<0)[1,2].forEach(i=>{if(i<order.length)pick.add(i);});
   const idx=[...pick].sort((a,b)=>a-b),gF=pi>=0?gapOf(F):null,sec=x=>x<10&&x%1?x.toFixed(1).replace('.',','):Math.round(x);
   const stat=o=>o.dnf?'сход':o.fin!==null?'финиш':o.wait?'ждёт старта':o.svc===2||o.pitT>0?'⛽ боксы':o.stopT>0?'🔧 ремонт':o.tyreSwap&&o.vx<1.5?'🛞 шины':o.punct?'🛞 прокол':'';/* 0.51: смена стёртых шин у обочины — с подписью (отзыв: «машина стоит и не едет, наверное застряла») */
   let prev=-1;const board=idx.map(i=>{const o=order[i],g=gapOf(o),st=stat(o),near=pi>=0&&Math.abs(i-pi)===1&&gF!==null&&g!==null&&!o.dnf;
       const gap=o.dnf?'сход':i===0?(o.fin!==null?'финиш':o.wait&&tim?'старт '+Math.max(0,Math.ceil(o.relT-R.time))+' с':'лидер'):near?(i<pi?'▲ '+sec(Math.max(0,gF-g))+' с':'▼ '+sec(Math.max(0,g-gF))+' с'):g===null?(o.wait&&tim?'старт '+Math.max(0,Math.ceil(o.relT-R.time))+' с':''):'+'+sec(g)+' с';
       const who=o===F&&R.mode==='drive'?'Вы':(o.drvName||o.name).split(' ').slice(-1)[0],mq=o.you||o.pmy?(o.label||o.name):o.priv?o.name+' · частник':o.name;
       const sep=prev>=0&&i>prev+1?'<div class="sep">⋯</div>':'';prev=i;
-      return `${sep}<div class="${o.you?'you':o.pmy?'mine':''}${o===F?' me':''}${o.dnf?' out':''}"><span>${i+1}</span><i style="background:${o.color||(o.md&&o.md.paint)||'#888'}"></i>${esc(who)}<small>${esc(mq)}${st&&!o.dnf&&st!=='финиш'?' · '+st:''}</small><em>${gap}</em></div>`;}).join('')
-    +`<div class="foot">${pi>=0?`${pi+1}-й из ${order.length}${pi>0&&gF!==null?` · до лидера ${sec(gF)} с`:''}`:`${order.length} ${plural(order.length,'участник','участника','участников')}`}${order.filter(o=>o.dnf).length?` · сошли ${order.filter(o=>o.dnf).length}`:''}</div>`;
-  const bd=document.getElementById('rBoard'),bk=(R.bid||(R.bid=Math.random().toString(36).slice(2,7)))+'|'+Math.floor(R.time*2);if(bd.dataset.t!==bk){bd.dataset.t=bk;bd.innerHTML=board;}
+      const ic=st&&!o.dnf&&st!=='финиш'&&st!=='ждёт старта'?st.split(' ')[0]:'';   // ⛽ 🔧 🛞 — значком, без слов
+      return `${sep}<div class="${o.you?'you':o.pmy?'mine':''}${o===F?' me':''}${o.dnf?' out':''}" title="${esc(mq)}"><span>${i+1}</span><i style="background:${o.color||(o.md&&o.md.paint)||'#888'}"></i><b>${esc(who)}</b><em>${ic||gap}</em></div>`;}).join('');
+  const bd=document.getElementById('rBoard'),bk=(R.bid||(R.bid=Math.random().toString(36).slice(2,7)))+'|'+Math.floor(R.time*2);if(bd.dataset.t!==bk){bd.dataset.t=bk;bd.innerHTML=board;bd.hidden=order.length<2;}   /* 0.61: один на трассе (рекордный заезд) — табло мест не нужно */
   raceAssistHUD();try{navTick();}catch(e){console.warn('nav',e);}
   const m=document.getElementById('rMsg');
   m.textContent=R.t<-3?(R.scn&&R.scn.st==='lemans'?'К МАШИНАМ!':'ВНИМАНИЕ!'):R.t<0?Math.ceil(-R.t):R.t<0.8?'СТАРТ!':R.msgT>0?R.msg:F.dnf?'СХОД: '+F.dnf:F.stopT>0?'РЕМОНТ: '+F.stopWhy:(F.punct&&F.vx<1.5)?'МЕНЯЕМ КОЛЕСО…':(F.tyreSwap&&F.vx<1.5)?'МЕНЯЕМ СТЁРТЫЕ ШИНЫ…':F.pitT>0?(Math.abs(F.vx)>1.5?'В БОКСЫ — ТОРМОЗИМ…':'МЕХАНИКИ РАБОТАЮТ…'):'';

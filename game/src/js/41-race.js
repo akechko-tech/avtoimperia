@@ -20,7 +20,9 @@ const TERR={
   mud:{road:'#6b5033',road2:'#62492f',edge:'#4d3a26',edge2:'#56422b',g:'#556b3a',g2:'#4e6335',mu:0.62,crr:2,tyre:0.8,rough:1.3,ruts:1},
   sand:{road:'#d9bb7c',road2:'#d1b373',edge:'#c2a263',edge2:'#cbab6b',g:'#e3cc92',g2:'#dcc488',mu:0.72,crr:2.2,tyre:0.8,dust:1.2,rough:1.0},
   mount:{road:'#a8977a',road2:'#9f8e72',edge:'#857658',edge2:'#8f7f60',g:'#7a8a52',g2:'#72824b',mu:0.85,crr:1.3,tyre:0.75,dust:0.9,rough:1.4,ruts:1},
-  beach:{road:'#e2cfa0',road2:'#dac795',edge:'#ead9b0',edge2:'#e4d2a6',g:'#d8c28e',g2:'#d2bb86',mu:0.8,crr:1.6,tyre:1,dust:0.4,rough:0.8}
+  beach:{road:'#e2cfa0',road2:'#dac795',edge:'#ead9b0',edge2:'#e4d2a6',g:'#d8c28e',g2:'#d2bb86',mu:0.8,crr:1.6,tyre:1,dust:0.4,rough:0.8},
+  // 0.61: соль Бонневиля — высохшее озеро в Юте: белая ровная корка до горизонта, ни моря, ни дюн (рекорды с 1935 года, «Неделя скорости»)
+  salt:{road:'#eceeed',road2:'#e4e7e6',edge:'#3a3a3a',edge2:'#e9eceb',g:'#e6e9e8',g2:'#dfe3e2',mu:0.8,crr:1.6,tyre:1,dust:0.3,rough:0.8}
 };
 // Пейзаж по стране гонки
 const SCEN_SETS={
@@ -60,6 +62,8 @@ function trackCfg(rc){
   if(rc.t==='rally')Object.assign(c,{len:2600,curvy:0.55,hilly:0.6,stages:rc.m<=1||rc.m===11?['snow','mud','dirt']:['dirt','mud','dirt'],crowd:0.06});
   if(rc.t==='oval')Object.assign(c,{closed:true,laps:3,len:1250,oval:true,pits:true,town:false,crowd:0.6,width:14,terr:rc.y<1920?'concrete':'asphalt'});
   if(rc.t==='sprint')Object.assign(c,{len:1100,sprint:true,town:false,crowd:0.5,terr:'beach',width:16});
+  if(rc.id==='bonneville')c.terr='salt';
+  if(rc.rec)Object.assign(c,{hilly:0,crowd:0});   // 0.61: рекордная прямая — ровная, как стол (уклон в 1–2 % на мерной миле менял бы итог), и без зрителей у полосы
   if(rc.track==='indy')c.terr='brick';
   if(rc.track==='board'){c.terr='board';c.banked=true;}
   if(rc.track==='brooklands'){c.terr='concrete';c.banked=true;}
@@ -87,7 +91,7 @@ function trackCfg(rc){
 /* ---------- track generation ---------- */
 function buildTrack(rc,vref,opt){
   // длина под время заезда: 3–4 минуты игрового времени (подъём в гору и спринт — короче)
-  const cfg=trackCfg(rc);if(vref){const dur={road:205,circuit:215,endurance:245,hill:175,rally:220,oval:185,sprint:65}[rc.t]||200,total=dur*vref*0.62;cfg.len=clamp(cfg.closed?total/cfg.laps:total+200,cfg.closed?800:700,cfg.closed?3800:9000);if(cfg.sprint)cfg.len=clamp(vref*62,700,2600);cfg.dur=dur;
+  const cfg=trackCfg(rc);if(vref){const dur={road:205,circuit:215,endurance:245,hill:175,rally:220,oval:185,sprint:65}[rc.t]||200,total=dur*vref*0.62;cfg.len=clamp(cfg.closed?total/cfg.laps:total+200,cfg.closed?800:700,cfg.closed?3800:9000);if(cfg.sprint)cfg.len=clamp(vref*62,700,2600);if(rc.recLen)cfg.len=rc.recLen;   /* 0.61: рекордный заезд — прямая под разгон образца */cfg.dur=dur;
     // настоящий овал: круг своей длины, кругов — сколько влезет в заезд
     if(cfg.realLap){cfg.len=cfg.realLap;cfg.laps=clamp(Math.round(total/cfg.realLap),1,3);}
     // 0.24: рекорд круга — ровно один круг
@@ -159,6 +163,7 @@ function buildTrack(rc,vref,opt){
   if(!closed&&RP){const brg=new Set();(RD.bridges||[]).forEach(b=>{const i=realIdx(trk.real,b.i,0),sp=Math.max(9,Math.min(24,(b.i1-b.i0+2)))+2;for(let q=i-sp;q<=i+sp;q++)brg.add(q);});
     const ok=st=>{for(let d=-14;d<=14;d++){const i=st+d;if(i<0||i>=n)return false;if(Math.abs(K[i])>1/45)return false;if(d<=4&&brg.has(i))return false;}return true;};
     for(let sh=0;sh<=120;sh+=2){const st=30+sh;if(st>n-260)break;if(ok(st)){trk.startIdx=st;break;}}}
+  if(rc.recOff&&!closed)trk.finishIdx=Math.max(trk.startIdx+60,n-Math.round(rc.recOff/STEP));   // 0.61: за финишем рекордной прямой — место, чтобы остановиться
   trk.raceLen=closed?cfg.laps*trk.len:(trk.finishIdx-trk.startIdx)*STEP;
   trk.cgrid={};for(let i=0;i<n;i+=2){const k=Math.floor(pts[i][0]/30)+','+Math.floor(pts[i][2]/30);(trk.cgrid[k]=trk.cgrid[k]||[]).push(i);}
   placeScenery(trk,rnd);
@@ -272,7 +277,11 @@ function placeScenery(trk,rnd){
     const tr=trk.terrAt(i),town=townAt(i)||(trk.rc.track==='monaco');if(town)trk.town[i]=1;const sg=S[i];
     if(trk.tunnels&&trk.tunnels.length&&tunNear(trk,i,5)){if(town)trk.bar[i]={L:W/2+2.2,R:W/2+2.2};continue;}
     if(cfg.oval){if(i%5===0&&(i%150)<75){add(i,'stand',-(W/2+10),0,'s',0);}if(i%7===3)add(i,'fence',W/2+2,0);if(i%9===0&&rnd()<0.6)add(i,rnd()<0.5?'elm':'oak',W/2+14+rnd()*10,0,'s',0.6);continue;}
-    if(tr==='beach'){trk.bar[i]={L:W/2+11,sea:1};if(i%3===0)add(i,'sea',W/2+14,0);if(i%9===0)add(i,'dune',-(W/2+12+rnd()*8));if(i%11===0&&rnd()<cfg.crowd)add(i,'crowd',-(W/2+4),Math.floor(rnd()*4),'p');continue;}
+    // 0.61: рекордная прямая — у начала и конца мерного участка судьи и хронометрист; на соли края полосы размечены столбиками через 100 м
+    if(trk.rc.rec){const ti=trk.finishIdx-Math.round(((trk.rc.recO||{}).trap||1609)/trk.step);if(i===ti||i===trk.finishIdx){add(i,'marsh',W/2+2.2,0,'p');add(i,'marsh',-(W/2+2.2),1,'p');add(i,'photo',-(W/2+3.4),0,'p');}
+      if(tr==='salt'&&i%25===0){add(i,'km',W/2+1.3,0,'s');add(i,'km',-(W/2+1.3),0,'s');}}   /* столбики — только разметка: без столкновений */
+    if(tr==='salt'){trk.bar[i]=null;continue;}   // 0.61: на соляном озере у полосы нет ничего — ни деревьев, ни оград
+    if(tr==='beach'){trk.bar[i]={L:W/2+11,sea:1};if(i%3===0)add(i,'sea',W/2+14,0);if(i%9===0)add(i,'dune',-(W/2+12+rnd()*8));if(i%11===0&&!trk.rc.rec&&rnd()<cfg.crowd)add(i,'crowd',-(W/2+4),Math.floor(rnd()*4),'p');continue;}
     if(town){
       // 0.61 (слово автора: «врезаюсь в невидимую стену… ты ограничил размеры трассы, но это неправильно»): вдоль улицы невидимой
       // стенки нет — останавливают дома, стены, столбы и трибуны, которые видно. Ограда остаётся только там, где она нарисована.
@@ -453,7 +462,7 @@ function tyreGripK(w){w=w<0?0:w;
   return Math.max(0.68,0.78-0.1*(w-0.85)/0.15);}
 function tyrePhase(w){return w<0.5?0:w<0.8?1:2;}
 // Как покрытие под колёсами ест протектор (относительно своей дороги трассы): булыжник, щебень и камни — быстрее, трава и грязь — мягче
-const TYRE_SURF={asphalt:0.85,concrete:0.9,brick:1,pave:1.3,board:0.8,macadam:1.1,dirt:0.9,mount:1.15,mud:0.7,sand:0.85,beach:0.8,snow:0.6,
+const TYRE_SURF={asphalt:0.85,concrete:0.9,brick:1,pave:1.3,board:0.8,macadam:1.1,dirt:0.9,mount:1.15,mud:0.7,sand:0.85,beach:0.8,salt:0.8,snow:0.6,
   verge:1.2,grass:0.6,field:0.7,forest:1.1,rock:1.9,dune:0.7,puddle:0.7,mudhole:0.7,water:0.5};
 function fuelNeed(c,T){return c.fuelRate?Math.max(0,T.raceLen-c.prog)*c.fuelRate*0.85:0;}
 function pitAtLine(c,T){const cfg=T.cfg,rem=Math.max(0,T.raceLen-c.prog),must=!!(c.punct||c.tyre>60||c.dmg>40||c.limp||(c.fuelRate&&c.fuel<rem*c.fuelRate*1.06+5)),slow=c.vx<Math.min(15,Math.max(2.5,(c.vtop||30)*0.5));
@@ -529,7 +538,7 @@ function carStep(c,trk,dt){
   else if(brk>0.05&&v<=0.3&&!stopped){Fx=v>0.02?-brk*c.m*1.8:0;}
   else if(c.shift<=0&&v<vg*1.02){Fx=thr*pw/Math.max(v,vCr);}
   if(v<0&&brk<0.05)Fx=Math.max(Fx,c.m*2);}
-  const muR=mu*kR/kA,muF=mu*kF/kA,Fxmax=muR*Fzr*0.98;let spin=0;if(Fx>Fxmax){spin=(Fx-Fxmax)/Fxmax;Fx=Fxmax+(Fx-Fxmax)*0.2;}
+  const muR=mu*kR/kA,muF=mu*kF/kA,Fxmax=muR*Fzr*0.98*(c.trK||1);/* 0.61: trK — рекордный образец (привод и балласт под свою тягу, сжатый разгон) */let spin=0;if(Fx>Fxmax){spin=(Fx-Fxmax)/Fxmax;Fx=Fxmax+(Fx-Fxmax)*0.2;}
   // 0.37: в грязи и на раскисшем склоне колесо буксует — мотоциклист толкает машину ногами (у ранних мотоциклов — и педалями),
   // механик выскакивает и толкает автомобиль. Раньше мотоцикл в грязи на подъёме Ла-Тюрби вставал намертво: «газ» есть — хода нет
   const wantGas=c.player&&R&&R.mode==='drive'?!!rKeys.gas:thr>0.2;
@@ -806,7 +815,9 @@ function playerControl(c,dt){
     if(dir){c.hold+=dt;const rate=1.0+2.2*Math.min(1,c.hold/0.5);c.steer=clamp(c.steer+dir*rate*(c.steer*dir<0?1.8:1)*dt,-1,1);}
     else{c.hold=0;c.steer-=clamp(c.steer,-back,back);}}
   // полный поворот — чуть за пределом сцепления на этой скорости: на прямой руль точный, в шпильке — полный угол колёс
-  const mu=c.muNow||c.grip,dmax=Math.min(0.5,(hist?1.7:1.3)*c.L*mu*GRAV/Math.max(1,v*v)+0.09);
+  // 0.61: рекордный образец — на 300–800 км/ч постоянная добавка к углу колёс (0,09 рад, нужна шпилькам) была в десятки раз
+  // больше того, что держат шины: любое касание руля кончалось разворотом. У образца на скорости руль — только в пределах сцепления
+  const mu=c.muNow||c.grip,dmax=Math.min(0.5,(hist?1.7:1.3)*c.L*mu*GRAV/Math.max(1,v*v)+0.09*(c.recCar?clamp(1-(v-30)/40,0,1):1));
   let want=c.steer*dmax;
   // помощник: колёса чуть доворачиваются по ходу заноса (контрруль)
   // 0.51 (отзыв: «быстрые машины почти не поворачивают, как на рельсах; хуже всего на Монце»): контрруль шёл за углом кузова к пути
@@ -845,8 +856,9 @@ function playerControl(c,dt){
   // успевало уйти в пробуксовку); заднее колесо пошло вбок — газ прочь, снос и вращение гасятся, как у ESP: мотоцикл не разворачивает.
   // Помощь — молча, без надписей на кнопках (отзыв: «зачем надпись АБС на тормоз? газ сплошной, не регулируемый»);
   // c.asTC и c.asABS — до какого времени гонки помощь придерживала газ и тормоз (для тестов)
-  if(moto&&!c.rev){const muN=c.muNow||c.grip,Fzr=c.m*GRAV*c.a/c.L,u=Math.min(1,Math.abs(v*c.r)/(muN*GRAV+0.01)),side=Math.sqrt(Math.max(0.05,1-u*u));
-    const vg=c.gr[c.gear-1]||10,pw=Math.max(1,c.P*(1-c.dmg/250)),tMax=clamp(0.9*muN*Fzr*side*Math.max(v,2.2+0.22*vg)/pw,0.04,1);let tc=false;
+  // 0.61: рекордный образец — та же помощь, что у мотоцикла: мотор в тысячи сил срывает колёса на любой скорости, а разворот на 500 км/ч — конец образцу
+  if((moto||c.recCar)&&!c.rev){const muN=c.muNow||c.grip,Fzr=c.m*GRAV*c.a/c.L,u=Math.min(1,Math.abs(v*c.r)/(muN*GRAV+0.01)),side=Math.sqrt(Math.max(0.05,1-u*u));
+    const vg=c.gr[c.gear-1]||10,pw=Math.max(1,c.P*(1-c.dmg/250)),tMax=clamp(0.9*muN*Fzr*(c.trK||1)*side*Math.max(v,2.2+0.22*vg)/pw,0.04,1);let tc=false;
     if(c.thr>tMax){c.thr=tMax;tc=true;}
     // 0.40: ESP мотоцикла гасит только вращение сверх поворота по рулю (rk2) — раньше гасило всё, и мотоцикл в заносе шёл прямо, боком
     const sl=c.slipR||0;let esc=false;if(v>2.5&&sl>0.1){const k=clamp(1-(sl-0.1)/0.08,0,1);if(c.thr>tMax*k){c.thr=tMax*k;tc=true;}if(c.brk>0.1+0.9*k){c.brk=0.1+0.9*k;esc=true;}
@@ -898,7 +910,7 @@ function startRace(setup){
     return {you:true,name:s.company,label:e.md.name,drvName:me?(setup.mode==='drive'?'Вы':pio.name):d.n,drvId:e.drv,sk:Math.min(0.99,(me?pioSk(s):d.sk*moodK(s,d.id))+kitAdd(s,'sk')),
     md:e.md,prep:e.prep,tyre:e.tyre,gear:e.gear,color:e.md.paint,num:i+1,player:setup.mode==='drive'&&(me||(noMe&&i===0)),pw:(1+bn('race',0))*(dl.pw||1)*kitK(s,'pw')*(e.md.legend?legendK(e.md,'race'):1),relK:(dl.rel||1)*kitK(s,'trel'),pitK:(dl.pit||1)*kitK(s,'pit')};});
   // 0.24: матч один на один и спор о скорости — на трассе только машина соперника
-  const ai=rc.dx?[]:rc.match?matchField(rc,s,setup.entries.map(e=>e.drv)):raceField(rc,s,setup.entries.length,setup.entries.map(e=>e.drv));
+  const ai=rc.dx||rc.rec?[]:rc.match?matchField(rc,s,setup.entries.map(e=>e.drv)):raceField(rc,s,setup.entries.length,setup.entries.map(e=>e.drv));
   const vref=Math.max(...teamCars.concat(ai).map(e=>carStats(e.md,e.prep,rc.y).vmax));
   const trk=buildTrack(rc,vref);
   const mechOut=typeof injOf==='function'&&injOf(s,'mech');
@@ -913,6 +925,7 @@ function startRace(setup){
       const fd=fdrv&&typeof faceOf==='function'&&faceOf(fdrv)?fdrv:'';
       c.spec3={key:c.spriteKey+(fd?'|'+fd:''),style:c.style,color:c.color,y:rc.y,wheel:c.wheel,mech:c.mech,num:c.num,b:bid,mq:c.name,strip,hp:3,drv:fd,cc:c.tc||''};}
     wearSetup(c,trk,rc);if(c.you)try{kitRaceCar(s,c);}catch(e){console.warn('kit',e);}return c;});
+  if(rc.rec)try{cars.forEach(c=>recFit(c,rc));}catch(e){console.warn('recFit',e);}   // 0.61: рекордный заезд — машина по расчёту образца
   // стартовая решётка: быстрые и опытные впереди, немного случайности
   cars.forEach(c=>c.q=c.vtop*(0.9+0.2*(c.sk||0.8))*(0.94+Math.random()*0.12));cars.sort((a,b)=>b.q-a.q);
   cars.forEach((c,i)=>{const row=Math.floor(i/2),col=i%2?1:-1,back=(row+1)*9;let idx=trk.startIdx-Math.round(back/trk.step);if(trk.closed)idx=(idx+trk.n)%trk.n;else idx=Math.max(0,idx);
@@ -925,6 +938,7 @@ function startRace(setup){
   if(typeof SCN_OFF==='undefined'||!SCN_OFF)try{scnSetup();const S=R.scn;if(S.wetEver&&!wx.rain){planPatches(trk,true);(trk.patches||[]).forEach(P=>{if(P.kind==='puddle')P.rain=1;});}}catch(e){console.warn('scenario',e);R.scn=null;}
   // 0.30: дуэль — соперник (поезд, аэроплан, рысак) и его темп по пробному заезду вашей машины
   if(rc.dx)try{dxRaceStart();}catch(e){console.warn('dx',e);R.dx=null;}
+  if(rc.rec)try{recRaceStart();}catch(e){console.warn('rec',e);R.rec=null;}
   if(setup.mode==='sim'){let f=0;const dt=1/20;while(R&&!R.done&&f<20*900){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);return;}
   try{raceOldFilm(false);}catch(_){}
   document.getElementById('raceScreen').hidden=false;document.getElementById('rName').textContent=`${rc.name} · ${rc.y}`;
@@ -1097,7 +1111,7 @@ function raceTick(dt){
   const T=R.trk,cfg=T.cfg;
   if(R.t<0){R.cars.forEach(c=>{c.thr=0;c.brk=1;});return;}
   if(R.scn)scnTick(dt);
-  if(R.dx)dxTick(dt);
+  if(R.dx)dxTick(dt);if(R.rec)recTick(dt);
   aiTraffic(T);
   R.cars.forEach(c=>{
     if(c.dnf&&c.slideT>0)try{fallSlide(c,T,dt);}catch(_){}   // 0.61: сошедшая после падения машина съезжает по склону, а не висит у кромки
@@ -1228,7 +1242,8 @@ function finishRace(quit){
   // 0.33: совместная гонка — у автомобилей и мотоциклов свои зачёты: места считаются внутри класса
   {const pc={};res.forEach(r=>{pc[r.cls]=(pc[r.cls]||0)+1;r.pos=pc[r.cls];});}
   document.getElementById('raceScreen').hidden=true;if(R.gl)try{r3dDispose();}catch(_){}
-  const mode=R.mode,info={len:T.raceLen,quit:!!quit},dxo=R.dx?dxOutcome():null;R=null;
+  const mode=R.mode,info={len:T.raceLen,quit:!!quit},dxo=R.dx?dxOutcome():null,reco=R.rec?(()=>{const o=recRunOutcome(quit);if(o){const m=res.find(r=>r.player||r.you);if(m){o.inj=m.inj;o.mInj=m.mInj;}}return o;})():null;R=null;
   if(rc.dx){dxAfterRace(rc,dxo,quit);return;}
+  if(rc.rec){recAfterRace(rc,reco,quit);return;}
   raceResults(rc,res,mode,info);
 }

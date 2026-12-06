@@ -60,11 +60,12 @@ function openKindStep(grp){const s=G,X2=X;
       const st=!ok?`<span class="bad">нет ${g==='moto'?'мото':'автомобильного '}цеха</span>`:open?`${open} ${plural(open,'вид','вида','видов')}`:`<span class="muted">с ${y0} года</span>`;
       return `<button class="ktile${ok&&open?'':' off'}" data-act="kgrp" data-v="${g}"><i>${K.ic}</i><b>${K.n}</b><small>${esc(K.who)}</small><em>${st}</em></button>`;}).join('')
       +(typeof airOn==='function'&&airOn(s)?`<button class="ktile" data-act="airDesign"><i>✈</i><b>Аэроплан</b><small>спортсмены, почта, армия</small><em>свой конструктор</em></button>`:'');
-    return openSheet(`<div class="row"><h2>Новая модель</h2>${X2}</div><p class="small muted">Шаг 1 из 3 · что строим</p><div class="ktiles">${tiles}</div>`);}
+    return openSheet(`<div class="row"><h2>Новая модель</h2>${X2}</div><p class="small muted">Шаг 1 из 3 · что строим</p><div class="ktiles">${tiles}</div>${typeof advHTML==='function'?advHTML(s):''}`);}
   const K=KIND_GRP[grp],c=s.country,PT=prefP('truck',c,s);
   const row=(kind,body,name,sub)=>{const open=body?unlockedP(BODIES,s).some(b=>b.id===body):kindOpen(kind,s),y=body?byId(BODIES,body).y:kindYear(kind),tr=kindSeg(kind)==='truck',pool=tr&&open?kindPool(kind,s,body):0;
     const price=tr?PT*payK({b:body||(BODIES.find(b=>kindBodyOk(kind,b))||{}).id}):prefP(kind,c,s);
-    const st=open?(tr?`≈ ${fmtD(pool)} в мес.`:'')+` · ${money(price)}`:`в истории — с ${y} года`;
+    let est=0;if(open&&!tr&&!body&&typeof advSeg==='function'&&SEG[kind])try{est=advSeg(s,kind).est;}catch(_){}   // 0.61: оценка продаж новой модели класса — рядом с ценой
+    const st=open?(tr?`≈ ${fmtD(pool)} в мес.`:est>0?`≈ ${fmtN(est)} в год`:'')+` · ${money(price)}`:`в истории — с ${y} года`;
     return `<button class="krow${open?'':' off'}" data-act="kkind" data-v="${kind}"${body?` data-b="${body}"`:''}${open?'':' data-lock="1"'}><b>${esc(name)}</b><small>${esc(sub)}</small><em>${st}</em></button>`;};
   // 0.60: вид, до которого по истории больше двадцати лет, в списке не показывается (микроавтобус в 1905 году никому не нужен даже серой строкой)
   const vis=k=>kindYear(k)<=s.y+20;

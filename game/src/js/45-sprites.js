@@ -20,6 +20,9 @@ function carStyle(md,prep,y,own){
   const sport=b==='b10'||b==='b35'||(b==='b1'&&md.t==='t3'&&y>=1910);
   // 0.51 (отзыв автора: «моя модель закрытая, а в гонке её показывают открытой»): своя закрытая модель и с заводской гоночной
   // подготовкой остаётся в своём закрытом кузове (с номером и полосой), а не превращается в открытую гоночную
+  // 0.61 (слово автора 6 декабря 2026: «где формульная машина? участвую в Гран-при на обычной кузовной»): формульная подготовка
+  // меняла только числа — в гонке и на рисунке оставался кузов модели-донора. Теперь это одноместная машина с открытыми колёсами.
+  if(prep===3)return 'gp1925';
   if(prep===2)return own&&sport?'sport':own&&p.b.closed&&y>=1911?'sedan':y<1901?'carriage':y<1907?'gp1901':y<1912?'gp1907':y<1925?'gp1912':'gp1925';
   if(y<1901&&(b==='b1'||!own))return 'carriage';
   if(prep===1&&!own)return y<1912?'gp1901':'sport';
@@ -28,7 +31,7 @@ function carStyle(md,prep,y,own){
 // Облик машины игрока в 3D — тот же, что у модели: её цвет и кузов, капот тем длиннее, чем больше мотор;
 // заводской гоночный кузов — узкий гоночный, но в цвете модели с полосой национального гоночного цвета
 function modelSpec(md,prep,y,o){o=o||{};const p=parts(md),bid=bodyRoot(p.b.id),style=carStyle(md,prep,y,true),hp=engineHp(p.e,md),hpB=hp<=4?0:hp<=10?1:hp<=20?2:hp<=35?3:hp<=60?4:5;
-  const color=md.paint||'#23427a',acc=prep===2&&y>=1903&&o.country&&COUNTRIES[o.country]?COUNTRIES[o.country].race:null;
+  const color=md.paint||'#23427a',acc=(prep===2||prep===3)&&y>=1903&&o.country&&COUNTRIES[o.country]?COUNTRIES[o.country].race:null;
   const wheel=style==='moto'?'wire':o.wheel||wheelKind(md,y),mech=style==='moto'?false:o.mech!==undefined?!!o.mech:mechanicEra(y),num=o.num||0,strip=(prep===1||(prep===2&&(style==='sport'||style==='sedan')))&&!p.b.truck?1:0,lux=md.t==='t2'?1:0;
   // 0.21: у пилота с историческим фото — его лицо на голове
   const drv=o.drv&&typeof faceOf==='function'&&faceOf(o.drv)?o.drv:'';

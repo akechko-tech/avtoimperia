@@ -172,6 +172,8 @@ const ACT={
   settings:()=>openSettings(),
   legacyInfo:()=>openLegacyInfo(),
   formStart:d=>{if(!formStart(G,d.k))toast('Проект начать нельзя');rerender();flushToasts();},
+  formUp:d=>{if(!formUpStart(G))toast('Доводку начать нельзя');rerender();flushToasts();},
+  formBase:d=>{const c=formulaCar(G);if(c){c.base=+d.v;rerender();}},
   nowRow:d=>{nowToggle(G,d.k);rerender();},
   achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){}setOpen('trophies',true);render();setTimeout(()=>{const e=document.getElementById('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
   fame:()=>openFame(),
@@ -223,7 +225,7 @@ const ACT={
   trophy:d=>{trophyReplay(+d.k);},
   rivals:d=>{openRivals(d.c||null,d.i!=null&&d.i!==''?+d.i:null);},
   uiLine:d=>{uiLine=d.v==='air'?'air':'car';render();try{window.scrollTo(0,0);}catch(_){}},adAuto:()=>{adKeep();const top=sb.scrollTop;ADR=airAutoDesign(G,ADR);renderAirDesigner();sb.scrollTop=top;toast('Подобрано под заказчика');},/* 0.51, этап 7 */
-  recOpen:()=>{openRecords();},recTry:d=>{closeSheet();recTryNow(G,d.k);save();render();},recBuild:()=>{recDraft=null;openRecBuild();},recBack:()=>{openRecords();},
+  recOpen:()=>{openRecords();},recTry:d=>{closeSheet();recTryNow(G,d.k);save();render();},recDrive:d=>{closeSheet();if(!recDrive(G,d.k)){save();render();}},recBuild:()=>{recDraft=null;openRecBuild();},recBack:()=>{openRecords();},
   recOpt:d=>{recDraft=recDraft||{eng:'one',body:'std',name:''};const el=document.getElementById('recname');if(el)recDraft.name=el.value;recDraft[d.k]=d.v;openRecBuild();},
   recStart:()=>{const el=document.getElementById('recname');if(el&&recDraft)recDraft.name=el.value;if(recStart(G,recDraft||{eng:'one',body:'std'})){recDraft=null;closeSheet();toast('Рекордный образец — в КБ');save();render();}else toast('Не вышло начать проект');},
   trOpen:()=>{openTrials();},trEnter:d=>{if(trialEnter(G,d.id,d.md!=null&&d.md!==''?+d.md:null)){toast('Заявка принята');save();openTrials();render();}else toast('Заявить не вышло');},trTest:d=>{if(trialTest(G,+d.md)){save();closeSheet();render();}else toast('Испытание сейчас невозможно');},/* 0.51, этап 6 */

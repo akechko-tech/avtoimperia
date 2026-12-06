@@ -9,7 +9,7 @@ const ROUGH={// und — волны (м), rut — глубина колеи (м),
   mount:{und:0.05,rut:0.05,pot:8,potD:0.12,wash:0.014},macadam:{und:0.035,rut:0.035,pot:6,potD:0.1,wash:0.01},
   pave:{und:0.025,rut:0.012,pot:2.5,potD:0.07,cob:0.014},brick:{und:0.012,rut:0,pot:0.4,potD:0.04,cob:0.006},
   asphalt:{und:0.01,rut:0.005,pot:0.8,potD:0.05},concrete:{und:0.014,rut:0,pot:0.6,potD:0.05,jt:6},
-  board:{und:0.016,rut:0,pot:0,potD:0,jt:0.8},sand:{und:0.03,rut:0.06,pot:0,potD:0},beach:{und:0.012,rut:0.025,pot:0,potD:0},
+  board:{und:0.016,rut:0,pot:0,potD:0,jt:0.8},sand:{und:0.03,rut:0.06,pot:0,potD:0},beach:{und:0.012,rut:0.025,pot:0,potD:0},salt:{und:0.008,rut:0,pot:0,potD:0},
   snow:{und:0.03,rut:0.09,pot:0,potD:0}};
 const RUT_HALF=0.72;   // половина колеи телеги (м): колёса телеги идут в 1,45 м друг от друга
 // Гладкий шум на плоскости (0…1) — для волн дороги
