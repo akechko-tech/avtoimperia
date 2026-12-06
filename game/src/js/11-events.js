@@ -52,6 +52,8 @@ function inCountries(spec,c){if(!spec)return true;if(spec[0]==='!')return !spec.
 function checkEvents(){
   const s=G;sagaCheck(s);
   worldCheck(s);
+  try{if(typeof frontNewsCheck==='function')frontNewsCheck(s);}catch(e){console.warn('front news',e);}   // 0.61: сводки с фронта (11m-front61.js)
+  try{if(typeof frHistNews==='function')frHistNews(s);}catch(e){console.warn('front order',e);}        // 0.61: приказы на исторические вылеты (43o-frhist61.js)
   HIST.forEach((h,i)=>{if(h.y!==s.y||h.m!==s.m||s.seen['h'+i]||!inCountries(h.c,s.country)||HIST_WORLD.test(h.title))return;s.seen['h'+i]=1;
     const rid=HIST_REEL[h.img];if(rid){reelUnlock(s,rid);pushEvent({...h,choices:(h.choices||[['Читать дальше','ok']]).concat([['▶ Кинохроника','reel:'+rid]])},true);}else pushEvent(h,true);});
   if(bn('convEarly',0)&&s.y===1912&&s.m===0&&!s.seen.conv){s.seen.conv=1;pushEvent({own:1,title:'Конвейер можно строить раньше всех',deck:`Инженеры «${s.company}» придумали движущуюся линию`,text:'Сборка на движущейся ленте ускорит выпуск в разы. Внедрение доступно на вкладке «Завод» — раньше конкурентов.'},true);}

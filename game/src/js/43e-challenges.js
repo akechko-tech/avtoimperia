@@ -160,7 +160,10 @@ function offerRace(s){const L=RACES.filter(rc=>rc.y===s.y&&rc.m>s.m&&rc.m<=s.m+4
   const T=fieldTeams(rc,s,3).filter(t=>t.mq&&t.mq.length),t=T.find(t=>t.c===s.country&&t.str>=0.95)||T.find(t=>t.c===s.country)||T[0];if(!t)return null;
   return {id:'race',kind:'race',title:`Пари с ${t.n}: «${rc.name}»`,sub:`${MONTHS[rc.m]} ${rc.y} · ваша лучшая машина должна финишировать выше лучшей ${t.n}`,stake:Math.max(100,Math.round(racePrize(rc)*0.6/50)*50),C:{type:'race',rk:rc.key,mq:t.n,x:stakeExtra(s,t.n,'b')}};}
 // все вызовы, что можно взять (доска) или получить из газет
-function chalOffers(s){const out=[];if(!s||s.over||s.chal)return out;
+// 0.61 (слово автора 6 декабря 2026: «нелепы вызовы по производству автомобилей во время войны»): пока страна игрока воюет,
+// соперники пари не предлагают — ни по продажам, ни по гонкам, пробегам и конкурсам: заводы работают на армию
+function chalWar(s){try{return !!(s&&typeof isWar==='function'&&isWar(s.y,s.m,s.country));}catch(_){return false;}}
+function chalOffers(s){const out=[];if(!s||s.over||s.chal||chalWar(s))return out;
   [()=>offerRace(s),()=>offerMatch(s,'match'),()=>offerMatch(s,'record'),()=>offerSales(s,false),()=>offerSales(s,true),()=>offerTrial(s),()=>offerEleg(s),()=>offerExped(s),()=>offerMrec(s)].forEach(f=>{try{const o=f();if(o)out.push(o);}catch(e){console.warn('offer',e);}});
   return out;}
 /* ---------- вызов из газеты: соперник сам предлагает пари ---------- */
