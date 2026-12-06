@@ -72,7 +72,7 @@ function histRaceWinner(rc){const teams=RACE_TEAMS.filter(t=>t.from<=rc.y&&t.to>
 function histMotoWinner(rc,s){try{if(!raceMoto(rc))return null;const F=motoField(rc,null);if(!F.length)return null;return F[(rc.y+rc.m)%Math.min(2,F.length)].name;}catch(_){return null;}}
 function raceByKey(k){if(!RACE_BY_KEY.__n||RACE_BY_KEY.__n!==RACES.length){for(const q in RACE_BY_KEY)delete RACE_BY_KEY[q];RACES.forEach(r=>RACE_BY_KEY[r.key]=r);RACE_BY_KEY.__n=RACES.length;}return RACE_BY_KEY[k];}
 /* ---------- накопители ---------- */
-function worldInit(s){return s.world={v:3,since:mi(s),hp:0,rev:0,sport:0,firsts:0,co:{},cu:{},sd:{},my:{hp:0,rev:0,r12:0,hpY:0,hpPeak:0,cu:{}},fh:{}};}
+function worldInit(s){return s.world={v:4,since:mi(s),hp:0,rev:0,sport:0,firsts:0,co:{},cu:{},sd:{},my:{hp:0,rev:0,r12:0,hpY:0,hpPeak:0,cu:{}},fh:{}};}
 function wco(W,n,c){let o=W.co[n];if(!o)o=W.co[n]={hp:0,rev:0,sport:0,firsts:0,r12:0,cu:{},c:c||''};else if(c&&!o.c)o.c=c;return o;}
 function wAdd(W,n,c,country,hp,rev,units){const o=wco(W,n,c);o.hp+=hp;o.rev+=rev;o.r12+=rev;W.hp+=hp;W.rev+=rev;
   if(units&&country){o.cu[country]=(o.cu[country]||0)+units;W.cu[country]=(W.cu[country]||0)+units;}}
@@ -88,6 +88,7 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
   if(W.v<2){W.v=2;W.sport=0;W.my.sport=0;W.my.air=0;for(const n in W.co)W.co[n].sport=0;for(const k in W.sd)if(!/^part:|^tech:|^atech:|^air:/.test(k))delete W.sd[k];}
   // 0.46: сохранения 0.41–0.45 — марки одной компании под одним именем (Ford (Манчестер) → Ford), скользящая выручка у вас
   if(W.v<3){W.v=3;for(const n in W.co){const k=coKey(n);if(k===n||!k)continue;const o=W.co[n],q=wco(W,k,o.c);q.hp+=o.hp;q.rev+=o.rev;q.sport+=o.sport;q.firsts+=o.firsts;q.r12+=o.r12;for(const c in o.cu)q.cu[c]=(q.cu[c]||0)+o.cu[c];delete W.co[n];}if(W.my.r12==null){const r0=s.last||{};W.my.r12=12*(((r0.rev||0)/Math.max(0.5,1-dMargin(s)))+(r0.mil||0)+(r0.ord||0)+(r0.dump||0));}/* 0.48: годовая выручка — с последнего месяца, не с нуля */}
+  if(W.v<4){W.v=4;try{concernMigrate(s,W);}catch(e){console.warn('concern',e);}}   // 0.61: марки концернов — в зачёт концерна с года вступления
   // годовая выручка марок — скользящая: в начале месяца каждую сдвигаем на 1/12
   for(const n in W.co)W.co[n].r12*=11/12;W.my.r12=(W.my.r12||0)*11/12;
   // ---- вы
@@ -105,18 +106,18 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
       for(const g in x.lg){const n=x.lg[g]||0;if(!n)continue;un+=n;hp+=n*hpTyp(g,y);rev+=n*prefP(g,c,s);}
       if(!un)return;if(cp.imp){W.hp+=hp;W.rev+=rev;W.cu[c]=(W.cu[c]||0)+un;return;}// импорт — не компания, но мир
       if(heldByMe(s,c,i)){wMine(W,c,hp,rev,un);return;}/* 0.46: ваша дочерняя марка — в ваш зачёт */
-      const own=(s.botAcq&&s.botAcq[cp.n])||coKey(cp.n);/* 0.41: марка, купленная ботом, — в его зачёт */wAdd(W,own,cp.c||c,c,hp,rev,un);});}
+      const own=(s.botAcq&&s.botAcq[cp.n])||concernLive(s,coKey(cp.n),t);/* 0.41: марка, купленная ботом, — в его зачёт */wAdd(W,own,cp.c||c,c,hp,rev,un);});}
   // 0.51: тракторы и военная техника соперников — мир без имени (их делали сотни фирм вне таблицы автомобильных марок)
   if(r.mk)for(const c in r.mk){const a=r.mk[c]&&r.mk[c].anon;if(a&&a.n>0){W.hp+=a.hp;W.rev+=a.rev;W.cu[c]=(W.cu[c]||0)+a.n;}}
   // 0.41: экспорт живых соперников сверх истории (17b-bots.js: botSold → B.xs за этот месяц)
   if(s.bots&&botsOn(s))for(const n in s.bots){const B=s.bots[n];for(const c in (B.xs||{}))for(const g in B.xs[c]){const u=B.xs[c][g];if(u>0)wAdd(W,B.n,B.c,c,u*hpTyp(g,y),u*prefP(g,c,s),u);}}
   // ---- мотомарки (03c-moto.js): продажи месяца без разбивки по классам; покупатели — за четверть
   if(typeof MCOMPS!=='undefined')for(const c in MCOMPS){const L=(s.mcomps&&s.mcomps[c])||[];MCOMPS[c].forEach((cp,i)=>{const x=L[i];if(!x||!(x.last>0)||pkIs(cp,s))return;const h=hpTyp('moto',y)*1.05;
-      if(cp.imp){W.hp+=x.last*h;W.rev+=x.last*prefMoto('moto',c,s);W.cu[c]=(W.cu[c]||0)+x.last*CU_MOTO;return;}wAdd(W,coKey(cp.n),c,c,x.last*h,x.last*prefMoto('moto',c,s),x.last*CU_MOTO);});}
+      if(cp.imp){W.hp+=x.last*h;W.rev+=x.last*prefMoto('moto',c,s);W.cu[c]=(W.cu[c]||0)+x.last*CU_MOTO;return;}wAdd(W,concernLive(s,coKey(cp.n),t),c,c,x.last*h,x.last*prefMoto('moto',c,s),x.last*CU_MOTO);});}
   // ---- авиазаводы (105h-air.js): годовой рынок назначения в стране делят заводы по весу — двенадцатая часть в месяц
   if(typeof AIR_MKT!=='undefined'&&t>=1908)for(const c in AIR_MKT){for(const role of ['sport','train','recon','fight','bomb','sea','mail','pax']){const mk=airMktRole(c,role,t)/12;if(mk<0.05)continue;
       const L=airComps(c,role,t,s),sw=L.reduce((a,o)=>a+o.w,0);if(!sw)continue;const h=hpAir(role,t);let pr=2500;try{pr=airRefPrice(role,t);}catch(_){pr=1500+h*25;}
-      L.forEach(o=>{const u=mk*o.w/sw;wAdd(W,coKey(o.x.n),c,c,u*h,u*pr,u);});}}
+      L.forEach(o=>{const u=mk*o.w/sw;wAdd(W,concernLive(s,coKey(o.x.n),t),c,c,u*h,u*pr,u);});}}
   // ---- гонки: все гонки эпохи с начала партии (s.startY), каждая один раз (W.sd). Отзыв 0.41: «победил 62 из 62 — как они считали?»:
   // раньше считались только итоги последних двух лет (s.cres), а победа в зачёте мотоциклов шла за победу в гонке. Теперь: в окне партии —
   // по итогам (s.cres, ждём их два месяца), раньше — по истории (histRaceWinner); зачёт мотоциклов — треть очков (большая 2, обычная 1)
@@ -130,18 +131,18 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
         if(!mo)carW=(cr.w===s.company||myCar)?'me':(cr.w||null);
         motoW=cr.mw?(cr.mw===s.company?'me':cr.mw):myMoto?'me':(mo?(cr.w===s.company?'me':cr.w||null):histMotoWinner(rc,s));}
       else{carW=myCar?'me':histRaceWinner(rc);motoW=myMoto?'me':histMotoWinner(rc,s);}
-      if(carW){W.sport+=pts;if(carW==='me')W.my.sport=(W.my.sport||0)+pts;else wco(W,coKey(carW),(cr&&cr.c)||rc.c||'').sport+=pts;}
-      if(motoW){W.sport+=mp;if(motoW==='me')W.my.sport=(W.my.sport||0)+mp;else wco(W,coKey(motoW),'').sport+=mp;}});}
+      if(carW){W.sport+=pts;if(carW==='me')W.my.sport=(W.my.sport||0)+pts;else wco(W,concernLive(s,coKey(carW),t),(cr&&cr.c)||rc.c||'').sport+=pts;}
+      if(motoW){W.sport+=mp;if(motoW==='me')W.my.sport=(W.my.sport||0)+mp;else wco(W,concernLive(s,coKey(motoW),t),'').sport+=mp;}});}
   // ---- небо: ваши победы и рекорды — как в наследии (airSportYears: событие 6/2, рекорд 4); чужие — по истории состязаний и рекордов, когда год прошёл
   try{const mine=airSportYears(s).reduce((a,[y2,v])=>a+v,0);W.my.air=mine;}catch(_){}
   if(typeof AIR_EV!=='undefined'){const A=s.air;AIR_EV.forEach(ev=>{const k='air|'+ev.key;if(W.sd[k]||ev.y>s.y-(ev.m!==undefined&&ev.m<=s.m?0:1))return;W.sd[k]=1;const pts=ev.open||ev.prize>=10000?RACE_W.major:RACE_W.normal;W.sport+=pts;
-      const mineWin=A&&A.ev&&A.ev[ev.key]&&A.ev[ev.key].place===1;if(!mineWin&&ev.h&&ev.h[1])wco(W,coKey(ev.h[1]),ev.c||'').sport+=pts;});
+      const mineWin=A&&A.ev&&A.ev[ev.key]&&A.ev[ev.key].place===1;if(!mineWin&&ev.h&&ev.h[1])wco(W,concernLive(s,coKey(ev.h[1]),t),ev.c||'').sport+=pts;});
     if(typeof AIR_REC!=='undefined')for(const kind in AIR_REC)AIR_REC[kind].forEach((r,i)=>{const k='arec|'+kind+'|'+i;if(W.sd[k]||r[0]>y)return;W.sd[k]=1;W.sport+=4;const n=coKey(String(r[3]||'').split(/[ -]/)[0]);if(n&&n!==coKey(s.company))wco(W,n,'').sport+=4;});
     if(A&&A.rec)for(const kind in A.rec){const k='myrec|'+kind;if(!W.sd[k]){W.sd[k]=1;W.sport+=4;}}}
   // ---- первенства по истории (0.46: реестр innovLedger — детали, технологии, оснащение, новинки неба, перелёты): считаются, когда срок настал
   // и первенство не ушло вам (или боту — 0.41: бот опередил историю)
   {const taken=s.firsts||{},bf=s.botFirsts||{};innovLedger().forEach(I=>{const key=I.key;let hy=I.hy,cos=I.cos;const b=bf[key];if(b){hy=Math.min(hy,b.y);cos=[b.n];}
-      if(W.fh[key]||y<hy)return;W.fh[key]=1;if(taken[key])return;W.firsts++;cos.forEach(n=>{wco(W,n,'').firsts++;});});}
+      if(W.fh[key]||y<hy)return;W.fh[key]=1;if(taken[key])return;W.firsts++;cos.forEach(n=>{wco(W,concernLive(s,n,hy),'').firsts++;});});}
   if(s.m===11)try{worldSnap(s);}catch(e){console.warn('worldSnap',e);}/* 0.51: годовой снимок — для доли за десять лет */
   return W;}
 /* ---------- таблица господства ---------- */
@@ -171,18 +172,18 @@ function histMonthAdd(s,H,y,m){const ss={y,m,country:s.country},t=y+m/12+0.01,yf
   for(const n in H.co)H.co[n].r12*=11/12;
   for(const c in COMPS)COMPS[c].forEach(cp=>{const v=compVol(cp,ss)/12;if(!(v>0))return;const mix=cp.mix||{middle:1};let hp=0,rev=0,un=0;
     for(const g in mix){const u=v*mix[g];if(!u)continue;un+=u;hp+=u*hpTyp(g,yf0);rev+=u*prefP(g,c,ss);}
-    H.hp+=hp;H.rev+=rev;H.cu[c]=(H.cu[c]||0)+un;if(cp.imp)return;const o=hco(H,coKey(cp.n),cp.c||c);o.hp+=hp;o.rev+=rev;o.r12+=rev;o.cu[c]=(o.cu[c]||0)+un;});
-  if(typeof MCOMPS!=='undefined')for(const c in MCOMPS)MCOMPS[c].forEach(cp=>{const v=compVol(cp,ss)/12;if(!(v>0))return;const h=hpTyp('moto',yf0)*1.05,rev=v*prefMoto('moto',c,ss);H.hp+=v*h;H.rev+=rev;H.cu[c]=(H.cu[c]||0)+v*CU_MOTO;if(cp.imp)return;const o=hco(H,coKey(cp.n),c);o.hp+=v*h;o.rev+=rev;o.r12+=rev;o.cu[c]=(o.cu[c]||0)+v*CU_MOTO;});
+    H.hp+=hp;H.rev+=rev;H.cu[c]=(H.cu[c]||0)+un;if(cp.imp)return;const o=hco(H,concernKey(coKey(cp.n),t),cp.c||c);o.hp+=hp;o.rev+=rev;o.r12+=rev;o.cu[c]=(o.cu[c]||0)+un;});
+  if(typeof MCOMPS!=='undefined')for(const c in MCOMPS)MCOMPS[c].forEach(cp=>{const v=compVol(cp,ss)/12;if(!(v>0))return;const h=hpTyp('moto',yf0)*1.05,rev=v*prefMoto('moto',c,ss);H.hp+=v*h;H.rev+=rev;H.cu[c]=(H.cu[c]||0)+v*CU_MOTO;if(cp.imp)return;const o=hco(H,concernKey(coKey(cp.n),t),c);o.hp+=v*h;o.rev+=rev;o.r12+=rev;o.cu[c]=(o.cu[c]||0)+v*CU_MOTO;});
   if(typeof AIR_MKT!=='undefined'&&t>=1908)for(const c in AIR_MKT)for(const role of ['sport','train','recon','fight','bomb','sea','mail','pax']){const mk=airMktRole(c,role,t)/12;if(mk<0.05)continue;
     const L=airComps(c,role,t,{pioneer:'__none__'}),sw=L.reduce((a,o)=>a+o.w,0);if(!sw)continue;const h=hpAir(role,t);let pr=2500;try{pr=airRefPrice(role,t);}catch(_){pr=1500+h*25;}
-    L.forEach(o=>{const u=mk*o.w/sw,q=hco(H,coKey(o.x.n),c);q.hp+=u*h;q.rev+=u*pr;q.r12+=u*pr;q.cu[c]=(q.cu[c]||0)+u;H.hp+=u*h;H.rev+=u*pr;H.cu[c]=(H.cu[c]||0)+u;});}
+    L.forEach(o=>{const u=mk*o.w/sw,q=hco(H,concernKey(coKey(o.x.n),t),c);q.hp+=u*h;q.rev+=u*pr;q.r12+=u*pr;q.cu[c]=(q.cu[c]||0)+u;H.hp+=u*h;H.rev+=u*pr;H.cu[c]=(H.cu[c]||0)+u;});}
   // гонки этого месяца — по истории; зачёт мотоциклов — треть
-  const now=(y-1895)*12+m;RACES.forEach(rc=>{if((rc.y-1895)*12+rc.m!==now)return;const pts=rc.major?RACE_W.major:RACE_W.normal,w=histRaceWinner(rc);if(w){H.sport+=pts;hco(H,coKey(w),rc.c||'').sport+=pts;}
-    const mw=histMotoWinner(rc,s);if(mw){const mp=rc.major?2:1;H.sport+=mp;hco(H,coKey(mw),'').sport+=mp;}});
-  if(typeof AIR_EV!=='undefined')AIR_EV.forEach(ev=>{if(ev.y!==y||(ev.m||0)!==m)return;const pts=ev.open||ev.prize>=10000?RACE_W.major:RACE_W.normal;H.sport+=pts;if(ev.h&&ev.h[1])hco(H,coKey(ev.h[1]),ev.c||'').sport+=pts;});
+  const now=(y-1895)*12+m;RACES.forEach(rc=>{if((rc.y-1895)*12+rc.m!==now)return;const pts=rc.major?RACE_W.major:RACE_W.normal,w=histRaceWinner(rc);if(w){H.sport+=pts;hco(H,concernKey(coKey(w),t),rc.c||'').sport+=pts;}
+    const mw=histMotoWinner(rc,s);if(mw){const mp=rc.major?2:1;H.sport+=mp;hco(H,concernKey(coKey(mw),t),'').sport+=mp;}});
+  if(typeof AIR_EV!=='undefined')AIR_EV.forEach(ev=>{if(ev.y!==y||(ev.m||0)!==m)return;const pts=ev.open||ev.prize>=10000?RACE_W.major:RACE_W.normal;H.sport+=pts;if(ev.h&&ev.h[1])hco(H,concernKey(coKey(ev.h[1]),t),ev.c||'').sport+=pts;});
   if(typeof AIR_REC!=='undefined')for(const kind in AIR_REC)AIR_REC[kind].forEach(r=>{const ry=Math.floor(r[0]),rm=Math.min(11,Math.floor((r[0]-ry)*12));if(ry!==y||rm!==m)return;H.sport+=4;const n=coKey(String(r[3]||'').split(/[ -]/)[0]);if(n)hco(H,n,'').sport+=4;});
   // первенства истории, наступившие в этом месяце (0.46: реестр innovLedger; год настал — считаем в январе, перелёт — в свой месяц)
-  innovLedger().forEach(I=>{const hy=Math.floor(I.hy),hm=Math.min(11,Math.round((I.hy-hy)*12));if(hy!==y||hm!==m)return;H.firsts++;I.cos.forEach(n=>{hco(H,n,'').firsts++;});});
+  innovLedger().forEach(I=>{const hy=Math.floor(I.hy),hm=Math.min(11,Math.round((I.hy-hy)*12));if(hy!==y||hm!==m)return;H.firsts++;I.cos.forEach(n=>{hco(H,concernKey(n,I.hy),'').firsts++;});});
   H.at=now;}
 /* 0.45 (отзыв: «победа по двум критериям: доминация в игре — больше половины всего — И превосходство над историческим рекордсменом по
    этому показателю за всю эпоху, сейчас до 1930 включительно»): рекорд эпохи — лучший итог настоящей истории 1895–1930 по категории,
@@ -215,7 +216,7 @@ function histEraCompute(y0,full){y0=clamp(Math.floor(y0||1895),1895,ERA_END-1);c
       R.co[n]=[Math.round(o.hp),Math.round(z.pk),Math.round(z.shY*100)/100,Object.keys(z.ab).filter(c=>z.ab[c]>=0.05).length,Math.round(z.spS),Math.round(peakVal[n]||0),Math.max(inn[n]||0,o.firsts||0),z.f,z.l,eraHome(n,o),Math.round(z.pkU||0)];}}
   return R;}
 // родина марки: по таблице настоящих компаний, иначе — страна, где она впервые встретилась в истории
-let ERA_HOME=null;function eraHome(n,o){if(!ERA_HOME){ERA_HOME={};try{HIST_CO.forEach(h=>{ERA_HOME[coKey(h.n)]=h.c;});}catch(_){}}return ERA_HOME[n]||(o&&o.c)||'';}
+let ERA_HOME=null;function eraHome(n,o){if(!ERA_HOME){ERA_HOME={};try{HIST_CO.forEach(h=>{ERA_HOME[coKey(h.n)]=h.c;});}catch(_){}}return ERA_HOME[n]||(typeof CONCERN_BY!=='undefined'&&CONCERN_BY[n]?CONCERN_BY[n].c:'')||(o&&o.c)||'';}
 // рекорд эпохи по категории: {n, v}
 function histBest(s,k){const E=histEra(s);return E&&E.best[k]||null;}
 /* ---------- 0.46: победа — по двум категориям сразу ----------

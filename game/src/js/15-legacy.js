@@ -81,18 +81,18 @@ function playerLegacy(s){
   return L;
 }
 // 0.61 (ТЗ 3.2): марки истории — по лучшему итогу за всю эпоху (сейчас 1895–1960), а не по 1929 году. Итог эпохи — из расчёта истории
-// (16a-era.js, HIST_ERA_DATA.co); сводка 1929 года остаётся нижней границей: берём большее из двух. General Motors — сумма своих марок.
-const ERA_GROUP={'General Motors':['Chevrolet','Buick','Oldsmobile','Pontiac','Cadillac','Oakland','LaSalle','GMC'],'Ford':['Ford','Mercury','Lincoln']};
+// (16a-era.js, HIST_ERA_DATA.co); сводка 1929 года остаётся нижней границей: берём большее из двух. 
+// 0.61, решение автора 6 декабря: концерн считается в самом расчёте истории (16d-concern61.js) — марка идёт в его зачёт с года вступления
 function eraCo(n){const C=typeof HIST_ERA_DATA!=='undefined'&&HIST_ERA_DATA&&HIST_ERA_DATA.co;if(!C)return null;
-  const L=(ERA_GROUP[n]||[coKey(n)]).map(k=>C[k]).filter(Boolean);if(!L.length)return null;const S=i=>L.reduce((a,v)=>a+(v[i]||0),0);
+  const L=[C[coKey(n)]].filter(Boolean);if(!L.length)return null;const S=i=>L.reduce((a,v)=>a+(v[i]||0),0);
   return {hp:S(0),pk:S(1),shY:S(2),ab:Math.max(...L.map(v=>v[3]||0)),sp:S(4),val:S(5),firsts:S(6),f:Math.min(...L.map(v=>v[7])),l:Math.max(...L.map(v=>v[8])),c:L[0][9],u:S(10)};}
 function histLegacy(h){const e=eraCo(h.n),age=(e?Math.max(1929,e.l):1929)-h.f,k=(h.hp||LEG_HP)/LEG_HP;
   return legacyParts({peak:Math.max(h.peak*k,e?e.pk/LEG_HP:0),cum:Math.max(h.cum*k,e?e.hp/LEG_HP:0),shareYrs:Math.max(h.share*Math.min(15,1929-h.f),e?e.shY:0),abroad:Math.max(h.c==='us'?1:0,e?e.ab:0),firsts:Math.max(h.firsts,e?e.firsts:0),techs:8,
     sportPts:Math.max(h.wins*RACE_W.major+h.wins*RACE_W.normal+h.titles*25,e?e.sp:0),val:Math.max(h.val,e?e.val:0),rep:h.rep,age,legend:h.legend?40:0});}
 // марки, которых нет в сводке 1929 года (Volkswagen, Toyota, Nissan…): десять сильнейших по итогу эпохи — в тот же ряд
 let ERA_EXTRA=null;function eraExtra(){if(ERA_EXTRA)return ERA_EXTRA;ERA_EXTRA=[];const C=typeof HIST_ERA_DATA!=='undefined'&&HIST_ERA_DATA&&HIST_ERA_DATA.co;if(!C)return ERA_EXTRA;
-  const skip={},cars={};HIST_CO.forEach(h=>{skip[coKey(h.n)]=1;});for(const g in ERA_GROUP)ERA_GROUP[g].forEach(n=>{skip[n]=1;});
-  for(const c in COMPS)COMPS[c].forEach(cp=>{if(!cp.imp)cars[coKey(cp.n)]=1;});
+  const skip={},cars={};HIST_CO.forEach(h=>{skip[coKey(h.n)]=1;});
+  for(const c in COMPS)COMPS[c].forEach(cp=>{if(!cp.imp)cars[coKey(cp.n)]=1;});if(typeof CONCERNS!=='undefined')CONCERNS.forEach(K=>{cars[K.n]=1;});
   for(const n in C){if(skip[n]||!cars[n])continue;const v=C[n],age=v[8]-v[7];if(age<5)continue;
     ERA_EXTRA.push({n,c:v[9],p29:v[10],val:v[5],era:1,note:'итог '+v[7]+'–'+v[8]+' — по истории марки в игре',L:legacyParts({peak:v[1]/LEG_HP,cum:v[0]/LEG_HP,shareYrs:v[2],abroad:v[3],firsts:v[6],techs:8,sportPts:v[4],val:v[5],rep:60,age,legend:0})});}
   ERA_EXTRA.sort((a,b)=>b.L.total-a.L.total);return ERA_EXTRA=ERA_EXTRA.slice(0,10);}

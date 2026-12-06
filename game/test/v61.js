@@ -335,5 +335,37 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(GR.length>=2&&GR.every(g=>g.n),'основы кузова разложены по видам техники ('+GR.map(g=>g.n).join(', ').slice(0,90)+')');
   ownDraftInit(s,'b',false);const b0=byId(BODIES,ownDraft.base);CK(b0&&!['ltank','mtank','armored','crawler','tractor'].includes(bodyKind(b0)),'основа по умолчанию — не танк и не трактор: '+(b0&&b0.name));
   delete OWN_MAP.ownb901;delete OWN_MAP.ownb902;delete OWN_MAP.ownb903;}
+// ===== концерны (решение автора 6 декабря): марка — в зачёт концерна с года вступления; независимая марка — отдельный игрок =====
+{const C=HIST_ERA_DATA.co,E=HIST_ERA_DATA.best;
+  CK(E.scale.n==='General Motors'&&E.market.n==='General Motors'&&E.capital.n==='General Motors'&&E.brand.n==='General Motors','рекорды эпохи по масштабу, рынку, капиталу и бренду держит концерн General Motors');
+  CK(C['General Motors'][7]===1908&&C.Buick[8]===1908&&C.Oldsmobile[8]===1908&&C.Cadillac[8]===1909&&C.Chevrolet[7]===1911&&C.Chevrolet[8]===1918,'марка идёт в зачёт концерна с года вступления: Buick и Oldsmobile — 1908, Cadillac — 1909, Chevrolet — 1918');
+  CK(C.Opel[8]===1928&&C.Vauxhall[8]===1924,'Vauxhall — с 1925 года, Opel — с 1929-го');
+  CK(!C.Lincoln&&!C.Mercury&&C.Ford[0]>3.4e9,'Lincoln и Mercury — в зачёте Ford');
+  CK(C['Auto Union'][7]===1932&&C.Horch[8]===1932&&C.BMC[7]===1952&&C.Austin[8]===1952&&C.Morris[8]===1952&&C['American Motors'][7]===1954&&C['Studebaker-Packard'][7]===1954,'Auto Union — 1932, BMC — 1952, American Motors и Studebaker-Packard — 1954');
+  CK(C.Cadillac[0]>0&&C.Cadillac[6]>=2&&C['General Motors'][6]>=5,'сделанное Cadillac до 1909 года осталось за Cadillac');
+  CK(concernKey('Cadillac',1909.4)==='Cadillac'&&concernKey('Cadillac',1909.6)==='General Motors'&&concernKey('Renault',1950)==='Renault'&&concernKey('Buick',1908.5)==='Buick'&&concernKey('Buick',1908.8)==='General Motors','чей зачёт — по дню вступления');
+  const T=histInnovTop(1895,1960),g=n=>(T.find(o=>o.n.indexOf(n)===0)||{v:0}).v;
+  CK(g('General Motors')===14&&g('Oldsmobile')===1&&g('Cadillac')===2&&g('Buick')===1,'изобретения: до вступления — за маркой (Oldsmobile 1901, Cadillac 1903 и 1908, Buick 1904), у концерна — 14');
+  CK(g('Daimler-Benz')===15&&g('Benz & Cie.')===4&&g('Curtiss')===9&&g('Wright')===3&&g('Dodge Brothers')===2,'Benz до слияния 1926 года, Curtiss и Wright до 1929-го, Dodge до 1928-го — отдельно');
+  CK(/концерн: Buick — с 1908, Oldsmobile — с 1908, Cadillac — с 1909/.test(concernNote('General Motors'))&&concernNote('Renault')==='','подпись концерна: кто и с какого года');
+  // живая партия
+  seed(91);BOTS_OFF=true;newGame('custom','fr','Проба','normal','М');run(2);G.pending=[];let s=G;
+  CK(s.world.v===4,'мир новой партии — версии 4');CA_S=null;
+  CK(concernLive(s,'Cadillac',1915)==='General Motors'&&concernLive(s,'Cadillac',1905)==='Cadillac','никто не мешает — Cadillac с 1909 года в General Motors');
+  CA_S=null;s.bots={Buick:{n:'Buick',c:'us'}};CK(concernLive(s,'Cadillac',1915)==='Cadillac'&&concernLive(s,'Buick',1915)==='Buick','Buick — живой соперник: концерна по истории нет, Cadillac остаётся отдельным игроком');
+  CA_S=null;s.bots={Cadillac:{n:'Cadillac',c:'us'}};CK(concernLive(s,'Cadillac',1915)==='Cadillac'&&concernLive(s,'Oldsmobile',1915)==='General Motors','Cadillac — живой соперник: он сам по себе, остальные — в концерне');
+  CA_S=null;s.bots={};s.botAcq={Oldsmobile:'Renault'};CK(concernLive(s,'Oldsmobile',1915)==='Oldsmobile','марку купил соперник — история её не поглощает');s.botAcq=null;CA_S=null;
+  newGame('ford','us','Форд Мотор','normal','М');run(2);G.pending=[];s=G;CA_S=null;
+  CK(concernLive(s,'Lincoln',1930)==='Lincoln'&&concernLive(s,'Cadillac',1930)==='General Motors','вы — Форд: Lincoln остаётся отдельной маркой, пока вы его не купите');
+  // сохранение до 0.61: марки концерна лежат порознь
+  const W=s.world;W.v=3;W.since=(1903-1895)*12;s.y=1930;s.m=0;W.co={Chevrolet:{hp:1000,rev:5000,sport:0,firsts:0,r12:400,cu:{us:100},c:'us'},Renault:{hp:10,rev:20,sport:0,firsts:0,r12:5,cu:{fr:3},c:'fr'}};
+  W.sn={1915:{t:[0,0,0,0,0],me:[0,0,0,0,0],co:{Chevrolet:[50,200,0,0,5]}},1925:{t:[0,0,0,0,0],me:[0,0,0,0,0],co:{Chevrolet:[600,3000,0,0,60]}}};
+  CA_S=null;concernMigrate(s,W);const gm=W.co['General Motors'],ch=W.co.Chevrolet;
+  CK(gm&&gm.hp>900&&gm.hp<1000&&ch&&ch.hp>0&&ch.hp<100&&Math.abs(gm.hp+ch.hp-1000)<1e-6&&gm.r12===400&&ch.r12===0,'старое сохранение: выпуск Chevrolet после 1918 года переходит концерну, до — остаётся за маркой ('+(gm&&Math.round(gm.hp))+' и '+(ch&&Math.round(ch.hp))+')');
+  CK(W.sn[1915].co.Chevrolet[0]===50&&!W.sn[1915].co['General Motors']&&W.sn[1925].co['General Motors'][0]>450&&W.sn[1925].co.Chevrolet[0]<150,'снимки прошлых лет поделены так же; 1915 год — весь за Chevrolet');
+  CK(W.co.Renault.hp===10,'независимых марок правка не касается');
+  // таблица «Где вы сейчас»: рекорд — концерна, с подписью
+  s.pending=[];s.ui=s.ui||{};s.ui.now='scale';W.v=4;const H=nowCard(s).replace(/<[^>]+>/g,' ');CK(/General Motors/.test(H)&&/лучший итог концерна/.test(H)&&/Buick — с 1908/.test(H),'в таблице: рекорд эпохи — General Motors, «лучший итог концерна» и состав');
+  const t=legacyTable(s);CK(t.rows.some(r=>r.n==='General Motors')&&!t.rows.some(r=>r.n==='Mercury'||r.n==='Lincoln'),'в ряду марок истории — концерн General Motors; Lincoln и Mercury отдельно не стоят');}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);
