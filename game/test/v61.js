@@ -339,7 +339,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
 {const C=HIST_ERA_DATA.co,E=HIST_ERA_DATA.best;
   CK(E.scale.n==='General Motors'&&E.market.n==='General Motors'&&E.capital.n==='General Motors'&&E.brand.n==='General Motors','рекорды эпохи по масштабу, рынку, капиталу и бренду держит концерн General Motors');
   CK(C['General Motors'][7]===1908&&C.Buick[8]===1908&&C.Oldsmobile[8]===1908&&C.Cadillac[8]===1909&&C.Chevrolet[7]===1911&&C.Chevrolet[8]===1918,'марка идёт в зачёт концерна с года вступления: Buick и Oldsmobile — 1908, Cadillac — 1909, Chevrolet — 1918');
-  CK(C.Opel[8]===1928&&C.Vauxhall[8]===1924,'Vauxhall — с 1925 года, Opel — с 1929-го');
+  CK(C.Opel[8]===1930&&C.Vauxhall[8]===1924&&concernKey('Opel',1930.5)==='Opel'&&concernKey('Opel',1931)==='General Motors'&&/Opel — с 1931/.test(concernNote('General Motors')),'Vauxhall — с 1925 года; Opel — с 1931-го, когда фирма перешла к концерну целиком (80 % в 1929 году — только доля)');
   CK(!C.Lincoln&&!C.Mercury&&C.Ford[0]>3.4e9,'Lincoln и Mercury — в зачёте Ford');
   CK(C['Auto Union'][7]===1932&&C.Horch[8]===1932&&C.BMC[7]===1952&&C.Austin[8]===1952&&C.Morris[8]===1952&&C['American Motors'][7]===1954&&C['Studebaker-Packard'][7]===1954,'Auto Union — 1932, BMC — 1952, American Motors и Studebaker-Packard — 1954');
   CK(C.Cadillac[0]>0&&C.Cadillac[6]>=2&&C['General Motors'][6]>=5,'сделанное Cadillac до 1909 года осталось за Cadillac');
@@ -367,5 +367,33 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   // таблица «Где вы сейчас»: рекорд — концерна, с подписью
   s.pending=[];s.ui=s.ui||{};s.ui.now='scale';W.v=4;const H=nowCard(s).replace(/<[^>]+>/g,' ');CK(/General Motors/.test(H)&&/лучший итог концерна/.test(H)&&/Buick — с 1908/.test(H),'в таблице: рекорд эпохи — General Motors, «лучший итог концерна» и состав');
   const t=legacyTable(s);CK(t.rows.some(r=>r.n==='General Motors')&&!t.rows.some(r=>r.n==='Mercury'||r.n==='Lincoln'),'в ряду марок истории — концерн General Motors; Lincoln и Mercury отдельно не стоят');}
+// ===== решения автора 6 декабря: совместно считается только поглощение; выбывшего соперника заменяет сильнейшая свободная марка =====
+{seed(95);BOTS_OFF=false;newGame('custom','fr','Проба','normal','М');run(3);G.pending=[];const s=G,W=s.world;
+  // А. доля — не поглощение
+  const iO=COMPS.us.findIndex(cp=>!cp.imp&&cp.n==='Oldsmobile'),xO=s.comps.us[iO];s.hold=s.hold||[];const h={c:'us',i:iO,n:'Oldsmobile',mode:'sub',st:0.51,t:mi(s)};s.hold.push(h);
+  CK(!heldByMe(s,'us',iO)&&ctrlByMe(s,'us',iO),'контрольный пакет 51 % — это доля: в ваш зачёт марка не идёт, но она под вашим контролем');
+  CA_S=null;CK(concernLive(s,'Oldsmobile',1915)==='Oldsmobile','марку с вашим контрольным пакетом история не поглощает — она отдельный игрок');
+  let my0=W.my.hp,co0=(W.co.Oldsmobile||{hp:0}).hp;xO.lg={people:100};xO.last=100;worldMonth(s,s.last);
+  const dO=100*hpTyp('people',yf(s));CK(Math.abs((W.co.Oldsmobile||{hp:0}).hp-co0-dO)<1e-6,'её продажи остаются в её зачёте');
+  h.st=1;CK(heldByMe(s,'us',iO),'вся марка ваша — это поглощение');my0=W.my.hp;co0=W.co.Oldsmobile.hp;xO.lg={people:100};xO.last=100;worldMonth(s,s.last);
+  CK(W.my.hp>my0&&W.co.Oldsmobile.hp===co0,'после поглощения её продажи идут в ваш зачёт');s.hold.pop();CA_S=null;
+  // Б. выбывший соперник
+  const alive=()=>Object.values(s.bots).filter(B=>!B.gone);const n0=alive().length;CK(n0>=10&&n0===Object.keys(s.bots).length&&s.bots.Buick&&s.bots.Buick.dead&&!s.bots.Buick.gone&&!botLost(s,s.bots.Buick,botCp(s,s.bots.Buick)),'соперников — '+n0+'; марка, которая ещё не родилась (Buick в 1895 году), ждёт, а не выбывает');
+  const B0=s.bots.Peugeot||alive()[0],X0=botCp(s,B0);CK(!botLost(s,B0,X0),'живая марка не проиграла');
+  const F0=botFree(s);CK(F0.length>3&&F0.every((x,i)=>i===0||F0[i-1].rev>=x.rev)&&F0.every(x=>!s.bots[x.cp.n]&&!pkIs(x.cp,s)&&compAlive(x.cp,s)),'свободные марки: живые, без игрока, по убыванию силы ('+F0.slice(0,3).map(x=>x.cp.n).join(', ')+'…)');
+  s.dead=s.dead||{};s.dead[X0.cp.fk||X0.cp.n]=mi(s)-1;CK(botLost(s,B0,X0),'марка разорилась — соперник проиграл');
+  const best=botFree(s)[0].cp.n;s.pending=[];step();s.pending=[];
+  CK(B0.gone===1&&B0.dead===1&&B0.heir===best&&s.bots[best]&&s.bots[best].after===B0.n&&!s.bots[best].dead,'компьютер взял сильнейшую свободную марку: вместо «'+B0.n+'» — «'+best+'»');
+  CK(alive().length===n0,'живых соперников столько же, сколько было');
+  CK((s.last.riv||[]).some(x=>/новый живой соперник/.test(x.t))||s.log.some(l=>/Его место заняла/.test(l.t||l.txt||'')),'об этом сказано в ходе соперников');
+  CK(!botFree(s).some(x=>x.cp.n===B0.n||x.cp.n===best),'выбывшую марку и новую марку соперника второй раз не берут');
+  CA_S=null;CK(concernAlive(s)[best]===1&&!concernAlive(s)[B0.n],'для счёта концернов живой считается новая марка, выбывшая — нет');
+  s.pending=[];step();s.pending=[];CK(alive().length===n0&&s.bots[best].r12>=0,'следующий месяц: новый соперник ходит, лишних замен нет');
+  // перерыв в выпуске — не проигрыш; конец марки по истории — проигрыш
+  let gap=null,end=null;for(const c in COMPS)COMPS[c].forEach((cp,i)=>{if(cp.imp)return;for(let y=1912;y<=1952&&!(gap&&end);y++){const z={y,m:6,country:'fr',dead:{}},v=compVol(cp,z);if(v>0||y<=cp.since)continue;
+      let fut=0;for(let k=y+1;k<=END_Y;k++)fut+=compVol(cp,{y:k,m:6,country:'fr',dead:{}});if(fut>0&&!gap)gap={cp,i,c,y};if(!fut&&!end)end={cp,i,c,y};}});
+  if(gap){const sv=[s.y,s.m,s.dead];s.y=gap.y;s.m=6;s.dead={};CK(!botLost(s,{n:gap.cp.n,c:gap.c},{cp:gap.cp,i:gap.i}),'перерыв в выпуске («'+gap.cp.n+'», '+gap.y+') — не проигрыш');[s.y,s.m,s.dead]=sv;}else CK(true,'перерывов в таблицах нет');
+  if(end){const sv=[s.y,s.m,s.dead];s.y=end.y;s.m=6;s.dead={};CK(botLost(s,{n:end.cp.n,c:end.c},{cp:end.cp,i:end.i}),'марка кончилась по истории («'+end.cp.n+'», '+end.y+') — проигрыш');[s.y,s.m,s.dead]=sv;}
+  BOTS_OFF=true;}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);

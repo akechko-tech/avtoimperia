@@ -79,7 +79,11 @@ function wAdd(W,n,c,country,hp,rev,units){const o=wco(W,n,c);o.hp+=hp;o.rev+=rev
 // 0.46: в ваш зачёт — и купленные марки: дочерняя компания с контрольным пакетом (105c-deals.js: sub, st ≥ 51 %) — как Buick, Olds и Cadillac у General Motors
 function wMine(W,country,hp,rev,units){const M=W.my;M.hp+=hp;M.rev+=rev;M.r12=(M.r12||0)+rev;M.hpY+=hp;W.hp+=hp;W.rev+=rev;
   if(units&&country){M.cu[country]=(M.cu[country]||0)+units;W.cu[country]=(W.cu[country]||0)+units;}}
-function heldByMe(s,c,i){if(typeof holdOf!=='function')return false;const h=holdOf(s,c,i);return !!(h&&h.mode==='sub'&&(h.st||0)>=0.51);}
+// 0.61, решение автора 6 декабря: «считаем совместно, когда произошло поглощение, а не просто покупка доли» — в ваш зачёт идёт
+// только марка, которая ваша целиком (дочерняя со всеми акциями; марка, влитая под ваш бренд, продаёт уже вашими моделями).
+// Контрольный пакет в зачёт не идёт, но и история такую марку не поглощает: она остаётся отдельным игроком (ctrlByMe).
+function heldByMe(s,c,i){if(typeof holdOf!=='function')return false;const h=holdOf(s,c,i);return !!(h&&h.mode==='sub'&&(h.st||0)>=0.999);}
+function ctrlByMe(s,c,i){if(typeof holdOf!=='function')return false;const h=holdOf(s,c,i);return !!(h&&(h.mode==='int'||(h.mode==='sub'&&(h.st||0)>=0.51)));}
 // 0.47: клиенты (отзыв: «бренд — не в процентах, а в клиентах»): каждый купивший машину, мотоцикл или аэроплан — один клиент
 const CU_MOTO=1;
 // месяц мира: после рынка (13-turn.js) — что продали вы, марки по истории, мотомарки и авиазаводы; кто выиграл гонки; чьи первенства
@@ -105,7 +109,7 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
   for(const c in COMPS){const L=(s.comps&&s.comps[c])||[];COMPS[c].forEach((cp,i)=>{const x=L[i];if(!x||!x.lg||pkIs(cp,s))return;let hp=0,rev=0,un=0;
       for(const g in x.lg){const n=x.lg[g]||0;if(!n)continue;un+=n;hp+=n*hpTyp(g,y);rev+=n*prefP(g,c,s);}
       if(!un)return;if(cp.imp){W.hp+=hp;W.rev+=rev;W.cu[c]=(W.cu[c]||0)+un;return;}// импорт — не компания, но мир
-      if(heldByMe(s,c,i)){wMine(W,c,hp,rev,un);return;}/* 0.46: ваша дочерняя марка — в ваш зачёт */
+      if(heldByMe(s,c,i)){wMine(W,c,hp,rev,un);return;}/* 0.46: ваша дочерняя марка — в ваш зачёт; 0.61: только если она ваша целиком */
       const own=(s.botAcq&&s.botAcq[cp.n])||concernLive(s,coKey(cp.n),t);/* 0.41: марка, купленная ботом, — в его зачёт */wAdd(W,own,cp.c||c,c,hp,rev,un);});}
   // 0.51: тракторы и военная техника соперников — мир без имени (их делали сотни фирм вне таблицы автомобильных марок)
   if(r.mk)for(const c in r.mk){const a=r.mk[c]&&r.mk[c].anon;if(a&&a.n>0){W.hp+=a.hp;W.rev+=a.rev;W.cu[c]=(W.cu[c]||0)+a.n;}}
@@ -149,7 +153,7 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
 // узнаваемость: вес страны — корень из её рынка (люди, не машины: иначе Америка — 85 % мира), марку знают по её доле покупателей страны
 function worldCo(s){const W=s.world;if(!W||!W.v)return [];
   const out=[];for(const n in W.co){const o=W.co[n];let cl=0;for(const c in o.cu)cl+=o.cu[c]||0;
-    out.push({n,c:o.c,hp:o.hp,rev:o.rev,sport:o.sport,firsts:o.firsts,val:o.r12*VAL_K,cl,bot:!!(s.bots&&s.bots[n])});/* r12 — скользящая годовая выручка (каждый месяц ×11/12 плюс месяц) */}
+    out.push({n,c:o.c,hp:o.hp,rev:o.rev,sport:o.sport,firsts:o.firsts,val:o.r12*VAL_K,cl,bot:!!(s.bots&&s.bots[n]&&!s.bots[n].gone)});/* r12 — скользящая годовая выручка (каждый месяц ×11/12 плюс месяц) */}
   return out;}
 // все покупатели мира с начала партии (и ввоз)
 function worldClients(W){let cl=0;for(const c in W.cu)cl+=W.cu[c]||0;return cl;}

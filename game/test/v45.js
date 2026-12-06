@@ -47,8 +47,8 @@ for(let k=0;k<12*15;k++){while(G.pending.length)resolve(G.pending[0].choices[0][
 /* ---------- дочерняя марка — в ваш зачёт; сохранения 0.41–0.45 ---------- */
 {seed(9);newGame('custom','us','Проба3','normal','Ласточка');G.helper={on:1};for(let k=0;k<12*10;k++){while(G.pending.length)resolve(G.pending[0].choices[0][1]);G.over=false;step();}
   const W=G.world,i=COMPS.us.findIndex(cp=>!cp.imp&&cp.n==='Oldsmobile');const x=G.comps.us[i];const before=W.my.hp,beforeCo=(W.co['Oldsmobile']||{}).hp||0;
-  G.hold=G.hold||[];G.hold.push({c:'us',i,n:'Oldsmobile',mode:'sub',st:0.51,t:mi(G)});x.lg={people:100};x.last=100;worldMonth(G,G.last);
-  ok(W.my.hp>before&&((W.co['Oldsmobile']||{}).hp||0)===beforeCo,'Oldsmobile с контрольным пакетом (51 %) — его продажи в ваш зачёт, а не в его собственный');
+  G.hold=G.hold||[];G.hold.push({c:'us',i,n:'Oldsmobile',mode:'sub',st:1,t:mi(G)});x.lg={people:100};x.last=100;worldMonth(G,G.last);
+  ok(W.my.hp>before&&((W.co['Oldsmobile']||{}).hp||0)===beforeCo,'Oldsmobile, купленный целиком (0.61: поглощение, а не доля), — его продажи в ваш зачёт, а не в его собственный');
   G.hold.pop();W.v=2;W.co['Ford (Манчестер)']={hp:1000,rev:5000,sport:0,firsts:0,r12:100,cu:{uk:10},c:'uk'};const f0=(W.co['Ford']||{}).hp||0;worldMonth(G,G.last);
   ok(W.v===4&&!W.co['Ford (Манчестер)']&&W.co['Ford']&&W.co['Ford'].hp>=f0+1000,'сохранение 0.45: «Ford (Манчестер)» слит в Ford');
   G.dom={k:'innov',y:1903,m:5,who:'you'};G.domLost=null;G.trophies=G.trophies||[];G.trophies.push({kind:'record',title:'Господство: инновации',key:'dom|innov',story:'Рекорд всей эпохи 1895–1930 — Cadillac: 5 — остался позади.'});G.legBonus=100;G.over=false;domCheck(G);ok(!G.dom&&!G.trophies.some(t=>/^dom[|]/.test(t.key||''))&&G.legBonus===0&&G.log.some(l=>/Прежняя победа по одной категории снята/.test(l.t||l.text||JSON.stringify(l))),'сохранение 0.45 с победой по одной категории: победа снята, трофей «Господство: инновации… Cadillac: 5» убран из витрины, +100 наследия назад (запись в журнале)');

@@ -5,23 +5,25 @@
    Всё, что она сделала раньше, остаётся за ней самой. Марка, которую никто не поглотил, — отдельный игрок.
    В живой партии поглощение по истории случается, только если никто не помешал: голова концерна и сама марка не живые фирмы
    (не вы и не живой соперник) и марку не купили раньше. Иначе марка остаётся отдельным игроком, а концерн складывается покупками.
-   Годы — claude/issledovanie-0.61.md, раздел 6. Доля года: General Motors основана 16 сентября 1908 года и на другой день купила Buick. */
+   Совместно считается только поглощение (покупка фирмы целиком или слияние), а не покупка доли — второе решение того же дня.
+   Годы — claude/zhurnal-0.61-koncerny.md. Доля года: General Motors основана 16 сентября 1908 года и на другой день купила Buick. */
 const CONCERNS=[
-  {n:'General Motors',c:'us',head:['Buick'],m:{'Buick':1908.71,'Oldsmobile':1908.9,'Cadillac':1909.5,'Pontiac':1909.5,'Chevrolet':1918.33,'Vauxhall':1925,'GM-Japan':1927,'Opel':1929}},
+  {n:'General Motors',c:'us',head:['Buick'],m:{'Buick':1908.71,'Oldsmobile':1908.9,'Cadillac':1909.5,'Pontiac':1909.5,'Chevrolet':1918.33,'Vauxhall':1925,'GM-Japan':1927,'Opel':1931}},   // Opel: в марте 1929 года куплено 80 % — это доля; целиком фирма перешла к концерну в 1931-м
   {n:'Ford',c:'us',head:['Ford'],m:{'Lincoln':1922.09,'Mercury':1938.84,'Ford France':1916}},
   {n:'Auto Union',c:'de',head:['DKW','DKW / Auto Union'],m:{'DKW':1932.49,'DKW / Auto Union':1932.49,'Horch':1932.49}},
   {n:'BMC',c:'uk',head:['Austin','Morris'],m:{'Austin':1952.29,'Morris':1952.29,'MG':1952.29}},
   {n:'American Motors',c:'us',head:['Nash'],m:{'Nash':1954.33,'Hudson-Essex':1954.33}},
   {n:'Studebaker-Packard',c:'us',head:['Packard','Studebaker'],m:{'Studebaker':1954.5,'Packard':1954.5}}];
+const CONCERN_BRANCH={'Ford France':1,'GM-Japan':1};   // заграничные ветки: своей воли у них нет, свободной маркой они не бывают
 const CONCERN_OF={},CONCERN_BY={};CONCERNS.forEach(K=>{CONCERN_BY[K.n]=K;for(const k in K.m)CONCERN_OF[k]={n:K.n,y:K.m[k],K};});
 // по истории: чей это зачёт в году t
 function concernKey(key,t){const o=CONCERN_OF[key];return o&&t>=o.y?o.n:key;}
 // живые фирмы партии: вы, живые соперники, марки, купленные вами или соперником, — их история не поглощает
 let CA_S=null,CA_T=-1,CA_L=null;
 function concernAlive(s){const now=s?mi(s):-1;if(CA_S===s&&CA_T===now&&CA_L)return CA_L;const L={};
-  try{if(s.bots)for(const n in s.bots){L[n]=1;L[coKey(n)]=1;}}catch(_){}
+  try{if(s.bots)for(const n in s.bots){if(s.bots[n].gone)continue;L[n]=1;L[coKey(n)]=1;}}catch(_){}
   try{if(s.botAcq)for(const n in s.botAcq){L[n]=1;L[coKey(n)]=1;}}catch(_){}
-  try{for(const T of [COMPS,typeof MCOMPS!=='undefined'?MCOMPS:{}])for(const c in T)T[c].forEach((cp,i)=>{if(pkIs(cp,s)||(T===COMPS&&heldByMe(s,c,i)))L[coKey(cp.n)]=1;});}catch(_){}
+  try{for(const T of [COMPS,typeof MCOMPS!=='undefined'?MCOMPS:{}])for(const c in T)T[c].forEach((cp,i)=>{if(pkIs(cp,s)||(T===COMPS&&ctrlByMe(s,c,i)))L[coKey(cp.n)]=1;});}catch(_){}
   try{const k=coKey(s.company);if(k)L[k]=1;}catch(_){}
   CA_S=s;CA_T=now;CA_L=L;return L;}
 function concernLive(s,key,t){const o=CONCERN_OF[key];if(!o||t<o.y)return key;const L=concernAlive(s);if(L[key]||L[o.n]||o.K.head.some(h=>L[h]))return key;return o.n;}
