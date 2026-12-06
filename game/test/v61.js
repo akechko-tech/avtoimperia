@@ -482,5 +482,9 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   {const D=FRONT_NEWS.map(n=>n.y*12+n.m);CK(D.every((d,i)=>!i||d>D[i-1])&&FRONT_NEWS.filter(n=>n.y<1920).length===10&&FRONT_NEWS.filter(n=>n.y>=1939).length===14,'сводки идут по порядку: десять о Первой мировой, четырнадцать о Второй');}
   // оборот для бюро в старом сохранении — сразу, до первого хода
   {const M=s.world.my,r0=M.r12,m0=M.m12;M.r12=8e10;delete M.m12;s.y=1945;s.m=8;s.w2seen={};const b0=bizRev(s);CK(b0===M.r12,'партия, не видевшая войны: оборот не трогаем');s.w2seen={us:{p0:1}};const b=bizRev(s);CK(b<M.r12*0.05,'старое сохранение после войны: оборот для бюро без военных миллиардов ещё до хода ('+Math.round(b)+')');M.r12=r0;M.m12=m0;}}
+/* ---------- «остальное» в нетто модели — по статьям (слово автора: «что за прочие расходы на 3 млн?») ---------- */
+{seed(41);BOTS_OFF=true;newGame('custom','us','','normal','Т',{y0:1924});run(8);const s=G;s.models.forEach(m=>{if(m.status==='dev'){m.status='prod';m.launched=mi(s)-3;}});run(2);s.loan=Math.max(s.loan||0,50000);
+  const md=s.models.find(m=>m.status==='prod'),N=modelNet(md,s),sum=Object.values(N.rest).reduce((a,b)=>a+b,0),T9=netRestText(N);
+  CK(Math.abs(sum-N.parts.rest)<1&&/КБ /.test(T9)&&/проценты банку/.test(T9),'«остальное» разложено по статьям и сходится с суммой:'+T9);}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);

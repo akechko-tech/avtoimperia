@@ -100,7 +100,12 @@ function fcAfter(s,f){const F=fixedNow(s),rev=f.rev||0,admK=admRate(s,{made:Math
 function modelNet(md,s,f){f=f||brandFc(md,s,md.price);const A=fcAfter(s,f),sh=(f.rev||0)>0?Math.min(1,Math.max(0,(f.selfRev||0)/f.rev)):1;
   const parts={adm:A.adm*sh,dlr:A.F.dlr*sh,ovh:A.F.ovh*sh,rest:(A.F.int+A.F.rd+A.F.team+A.F.ad+(f.war||0)+A.F.sto-A.F.fin)*sh};
   const over=parts.adm+parts.dlr+parts.ovh+parts.rest,pre=(f.pr||0)-over,tax=pre>0?pre*taxRate(s.y):0,part=pre-tax>0&&s.partners&&s.partners.length?(pre-tax)*partnersShare(s):0;
-  return {net:pre-tax-part,pre,over,sh,parts,tax,part,gross:f.pr||0,firm:A.after};}
+  // 0.61 (слово автора 6 декабря 2026: «что за прочие расходы на 3 млн?»): «остальное» — по статьям
+  const rest={rd:A.F.rd*sh,team:A.F.team*sh,int:A.F.int*sh,ad:A.F.ad*sh,war:(f.war||0)*sh,sto:A.F.sto*sh,inc:-A.F.fin*sh};
+  return {net:pre-tax-part,pre,over,sh,parts,rest,tax,part,gross:f.pr||0,firm:A.after};}
+const NET_REST=[['rd','КБ'],['team','гоночный отдел и гонщики'],['int','проценты банку'],['ad','реклама'],['war','гарантия'],['sto','склад'],['inc','лицензии, дивиденды и текучка']];
+function netRestText(N){const R=N&&N.rest;if(!R)return '';const tot=Math.abs(N.parts.rest)||1,L=NET_REST.map(([k,n])=>[n,R[k]||0]).filter(x=>Math.abs(x[1])>=Math.max(1,tot*0.01)).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  return L.length?' — '+L.map(([n,v])=>n+' '+(v<0?'−':'')+money(Math.abs(v))).join(', '):'';}
 // во сколько конторы обходится модель (контора с ней минус контора без неё) и что она приносит (маржа с её продаж)
 function modelOffice(md,s,f){f=f||brandFc(md,s,md.price);const self=f.selfRev||0,cars=f.cars||0,mo=isMoto(md);
   const rw=admRate(s,{made:Math.round(cars)}),without=s.models.map(m=>m.id===md.id?{...m,status:'off'}:m);
