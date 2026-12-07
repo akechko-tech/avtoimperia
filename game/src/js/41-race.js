@@ -989,7 +989,7 @@ function rivalNews(s){if(!s||s.mode==='racer')return;const S=s.seenPart||{},said
   for(const id in S){if(said[id]||s.y<S[id]+lag)continue;said[id]=1;const x=partById(id);if(x&&x.y>s.y)addLog(`Заводские команды разобрались в вашей новинке: «${x.name}» теперь стоит и на их гоночных машинах — на ${x.y-s.y} ${plural(x.y-s.y,'год','года','лет')} раньше истории.`,'bad');}
   const h=Math.round(raceHeat(s)*100),was=s.heatSaid||0;if(Math.abs(h-was)>=8||(h===0&&was>0)){s.heatSaid=h;
     addLog(h>was?`Соперники ответили на ваши победы: бюджеты заводских команд выросли, их машины и гонщики сильнее на ${h} %.`:h>0?`Заводские команды сбавили обороты: вы побеждаете реже, их перевес — ${h} %.`:'Заводские команды вернулись к обычным бюджетам: гонку за вами они больше не ведут.',h>was?'bad':'');}}
-function bestPart(arr,y,key,f){return arr.filter(x=>aiHas(x,y)&&!x.moto&&(!f||f(x))).reduce((a,x)=>!a||x[key]>a[key]?x:a,null);}
+function bestPart(arr,y,key,f){return arr.filter(x=>aiHas(x,y)&&!x.moto&&!x.heavy&&(!f||f(x))).reduce((a,x)=>!a||x[key]>a[key]?x:a,null);}
 function aiCarMd(y,name){const c=bestPart(CHASSIS,y,'max'),e=bestPart(ENGINES,y,'hp',x=>x.hp<=c.max)||ENGINES[0];
   return {e:e.id,g:bestPart(GEARBOX,y,'eff').id,c:c.id,k:bestPart(BRAKES,y,'brk').id,b:'b1',w:TYRES.filter(x=>aiHas(x,y)&&!x.moto&&(!x.solid||y<1895)).reduce((a,x)=>!a||x.grip+(x.pit?0.004:0)>a.grip+(a.pit?0.004:0)?x:a,null).id,t:'t0',paint:'#333',name:name||'',made:0,ai:1};}
 // Типичная ненадёжность соперников: от неё считается частота поломок в гонке
