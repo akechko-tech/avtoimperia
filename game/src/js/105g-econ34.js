@@ -51,6 +51,7 @@ function hiddenTerms(md,s,c){c=c||s.country;const g=segOf(md),p=parts(md),L=[],y
   {const E=eraParts(md,c,s);
     if(E.body)add('body',-E.body,g==='sport'?'Закрытый кузов: спортивную хотят открытую':`Открытый кузов: в ${ERA_YEAR(y)} году покупатели хотят закрытый`);
     if(E.brakes)add('brakes',-E.brakes,`Тормоза не на все четыре колеса: в ${ERA_YEAR(y)} году их ждут`);}
+  if(typeof techOld==='function'){const u=techOld(md,s);if(u>0){const G=techGap(md,s);add('old',-u,`Конструкция устарела: узлы в среднем ${Math.round(G.a)} года, у соперников — ${Math.round(G.r)}-го`);}}
   if(overpower(md))add('over',-0.4,'Мотор сильнее рамы: машины ломаются, о марке говорят плохо (и «% соперника» ниже на 15%)');
   {const ht=hpTax(md,c,s);if(ht>0)add('tax',-ht,`Налог на лошадиные силы: ${hp} л.с. — владелец платит больше`);}
   {const lk=lookU(md,g,s);if(Math.abs(lk)>1e-9)add('look',lk,g==='sport'?(lk>0?'Яркий цвет: спортивную берут охотнее':'Тусклый цвет: спортивную берут хуже'):(lk>0?'Яркий цвет — в моде':'Тёмный цвет — уже не в моде'));}

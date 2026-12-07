@@ -65,6 +65,9 @@ function normsMonth(s,r){if(s.y<1961||!s.models)return;const t=yf(s);s.norm=s.no
       if(auto&&can){normFitAll(s,N);continue;}
       s.pending.push({kicker:'Нормы',title:`${COUNTRIES[c].name}: ${N.n} — обязательны`,text:`${when} в силе ${L[1]}: легковую машину без этого оснащения в стране не продать. ${plural(M.length,'Не готова','Не готовы','Не готовы')} ${M.length} ${plural(M.length,'модель','модели','моделей')}: ${M.slice(0,4).map(m=>'«'+m.name+'»').join(', ')}${M.length>4?' и другие':''}.${can?'':' Оснащение ещё не разработано — закажите его в КБ.'}`,
         choices:can?[['Поставить на все модели','norm:fit:'+N.id],['Решу сам','norm:skip']]:[['Понятно','norm:skip']]});}}
+  // 0.71: помощник держит гамму в нормах всегда — и новую модель, и партию, начатую уже после закона (окно события давно прошло)
+  if(s.helper&&s.helper.on&&!s.helper.noEq)for(const N of NORMS){let need=false;for(const c in N.law){if(!(c===s.country||dealerCount(s,c)>0)||!normLaw(N,c,t))continue;need=true;break;}
+    if(need&&eqAvail(s,N.eq))normFitAll(s,N);}
   // CAFE: счёт по продажам в США за год, штраф — в январе
   if(s.y>=1978){s.cafe=s.cafe||{y:s.y,n:0,gal:0};const C=s.cafe;if(C.y!==s.y){if(C.n>0)cafeBill(s,C);s.cafe={y:s.y,n:0,gal:0};}
     const here=s.country==='us'||dealerCount(s,'us')>0;if(here)s.models.forEach(md=>{const so=md.soldBy&&md.soldBy.us;if(!so||isTruck(md)||isMoto(md))return;s.cafe.n+=so;s.cafe.gal+=so/carMpg(md,s.y);});}}
@@ -76,3 +79,11 @@ function carMpg(md,y){return 235.2/carL100(md,y);}
 function cafeBill(s,C){const std=cafeStd(C.y),mpg=C.n/C.gal;if(!std||mpg>=std-0.05)return;const fine=Math.round(5*Math.round((std-mpg)*10)*C.n);if(fine<=0)return;s.cash-=fine;
   s.pending.push({kicker:'Нормы США',title:`Штраф за расход топлива: ${money(fine)}`,text:`Средний расход ваших легковых машин, проданных в США в ${C.y} году, — ${mpg.toFixed(1).replace('.',',')} мили на галлон при норме ${String(std).replace('.',',')} (${(235.2/mpg).toFixed(1).replace('.',',')} л на 100 км при норме ${(235.2/std).toFixed(1).replace('.',',')}). Штраф — $5 за каждую десятую мили на каждую из ${fmtN(C.n)} машин. Экономичные модели в гамме поднимают среднее.`,choices:[['Понятно','norm:skip']]});}
 function normEvent(s,key){const m=/^norm:fit:(\w+)$/.exec(key);if(m){const N=NORMS.find(x=>x.id===m[1]);if(N)normFitAll(s,N);}}
+
+// 0.71: партия, начатая после закона (свой герой 1973 или 1985 года, герои шестидесятых), — стартовая модель уже по нормам своей страны:
+// без этого машина 1973 года в США не продавалась вовсе (ремни обязательны с 1968-го), и фирма разорялась за десять месяцев.
+function normFree(s,md){if(!md||isTruck(md)||isMoto(md))return 0;const L=eqOf(md).slice(),n0=L.length;
+  const add=id=>{const e=EQ_BY[id];if(!e||L.includes(id))return;if(e.req)add(e.req);if(eqAvail(s,id))L.push(id);};
+  Object.keys(COUNTRIES).filter(c=>c===s.country||dealerCount(s,c)>0).forEach(c=>normLack(md,c,s).forEach(N=>add(N.eq)));
+  if(L.length>n0){md.eq=L;return L.length-n0;}return 0;}
+{const ng0=newGame;newGame=function(){const r=ng0.apply(this,arguments);try{if(G&&G.y>=1961&&G.models)G.models.forEach(md=>normFree(G,md));}catch(e){console.warn('normStart',e);}return r;};}

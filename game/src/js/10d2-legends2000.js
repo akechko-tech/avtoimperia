@@ -31,7 +31,7 @@ const LEGENDS2000={
   peugeot:[{id:'pg_205',name:'205',y:1983,kind:'people',d:{e:'e41',g:'g10',c:'c16',k:'k8',b:'b72',w:'w14'},rep:6,wiki:'Peugeot 205',fx:{appeal:1.3,ch:{ease:1.08}},t:'Peugeot 205 (1983): «священный номер» — малыш, который спас марку; его GTI стал иконой.'}],
   agnelli:[
     {id:'fiat_124',name:'Fiat 124',y:1966,kind:'people',d:{e:'e61',g:'g7',c:'c11',k:'k8',b:'b70',w:'w11'},rep:5,wiki:'Fiat 124',fx:{appeal:1.2,cost:0.9},t:'Fiat 124 (1966): «автомобиль года»; по его лицензии в Тольятти начнут делать «Жигули».'},
-    {id:'fiat_127',name:'Fiat 127',y:1971,kind:'people',d:{e:'e32',g:'g7',c:'c16',k:'k8',b:'b72',w:'w12'},rep:5,wiki:'Fiat 127',fx:{appeal:1.2,cost:0.92,ch:{cap:1.08}},t:'Fiat 127 (1971): восемьдесят процентов длины — людям и багажу.'},
+    {id:'fiat_127',name:'Fiat 127',y:1971,kind:'people',d:{e:'e32',g:'g7',c:'c16',k:'k8',b:'b72',w:'w12'},rep:5,wiki:'Fiat 127',fx:{appeal:1.2,cost:0.92,ch:{cap:1.08}},t:'Fiat 127 (апрель 1971 года): восемьдесят процентов площади пола — людям и багажу; «автомобиль года» 1972-го.'},
     {id:'fiat_uno',name:'Uno',y:1983,kind:'people',d:{e:'e32',g:'g10',c:'c16',k:'k8',b:'b72',w:'w14'},rep:5,wiki:'Fiat Uno',fx:{appeal:1.25,cost:0.92},t:'Fiat Uno (1983): высокий кузов Джуджаро, роботы на сварке — девять миллионов машин.'}],
   ferrari:[
     {id:'fe_308',name:'308 GTB',y:1975,kind:'sport',d:{e:'e54',g:'g10',c:'c18',k:'k9',b:'b73',w:'w13'},rep:6,wiki:'Ferrari 308 GTB/GTS',fx:{appeal:1.25,ch:{perf:1.06}},t:'Ferrari 308 GTB (Париж, 1975): V8 за спиной и кузов Pininfarina.'},
@@ -49,7 +49,7 @@ const LEGENDS2000={
     {id:'ty_prius',name:'Prius',y:1997,kind:'people',d:{e:'e49',g:'g15',c:'c16',k:'k10',b:'b84',w:'w15'},rep:7,wiki:'Toyota Prius (XW10)',fx:{appeal:1.15,ch:{econ:1.2}},t:'Toyota Prius (декабрь 1997 года): первый серийный гибрид — «как раз к двадцать первому веку».'}],
   honda:[{id:'hn_civic',name:'Civic CVCC',y:1973,kind:'people',d:{e:'e36',g:'g7',c:'c16',k:'k8',b:'b72',w:'w12'},rep:6,wiki:'Honda Civic (first generation)',fx:{appeal:1.25,ch:{econ:1.12,rel:1.06}},t:'Honda Civic CVCC (1973): проходит американские нормы выхлопа без нейтрализатора.'}],
   tata:[
-    {id:'tt_l312',name:'Tata-Mercedes-Benz',y:1954,kind:'truck',d:{e:'e70',g:'g7',c:'c5',k:'k4',b:'b8',w:'w8'},rep:4,wiki:'Tata Motors',fx:{appeal:1.2,ch:{rel:1.1}},t:'Tata-Mercedes-Benz (1954): трёхтонный дизельный грузовик — рабочая лошадь независимой Индии.'},
+    {id:'tt_l312',name:'Tata-Mercedes-Benz',y:1954,kind:'truck',d:{e:'e70',g:'g7',c:'c5',k:'k4',b:'b8',w:'w8'},rep:4,wiki:'Tata Motors',fx:{appeal:1.2,ch:{rel:1.1}},t:'Tata-Mercedes-Benz (ноябрь 1954 года): дизельный грузовик на три–пять тонн из Джамшедпура — рабочая лошадь независимой Индии.'},
     {id:'tt_indica',name:'Indica',y:1998,kind:'people',d:{e:'e60',g:'g10',c:'c16',k:'k8',b:'b84',w:'w14'},rep:6,wiki:'Tata Indica',fx:{appeal:1.2,cost:0.85},t:'Tata Indica (декабрь 1998 года): первая легковая машина, целиком созданная в Индии.'}],
   rao:[
     {id:'faw_ca10',name:'«Цзефан»',y:1956,kind:'truck',d:{e:'e71',g:'g7',c:'c5',k:'k4',b:'b8',w:'w8'},rep:4,wiki:'Jiefang CA-30',fx:{appeal:1.2,cost:0.9},t:'«Цзефан» CA10 (июль 1956 года): четырёхтонный грузовик по образцу ЗИС-150 — его делали тридцать лет.'},
@@ -61,6 +61,6 @@ const LEGENDS2000={
   chung:[
     {id:'hy_cortina',name:'Hyundai Cortina',y:1968,kind:'people',d:{e:'e61',g:'g7',c:'c11',k:'k8',b:'b70',w:'w11'},rep:3,wiki:'Ford Cortina',fx:{appeal:1.1},t:'Hyundai Cortina (ноябрь 1968 года): Ford Cortina, собранный в Ульсане.'},
     {id:'hy_pony',name:'Pony',y:1975,kind:'people',d:{e:'e32',g:'g7',c:'c11',k:'k8',b:'b72',w:'w12'},rep:6,wiki:'Hyundai Pony',fx:{appeal:1.25,cost:0.88},t:'Hyundai Pony (1975): первая корейская модель — кузов Джуджаро, мотор Mitsubishi.'},
-    {id:'hy_excel',name:'Excel',y:1985,kind:'people',d:{e:'e59',g:'g10',c:'c16',k:'k8',b:'b72',w:'w14'},rep:5,wiki:'Hyundai Excel',fx:{appeal:1.2,cost:0.82},t:'Hyundai Excel (1985): за первый год в Америке — рекорд для новой марки.'}]};
+    {id:'hy_excel',name:'Excel',y:1985,kind:'people',d:{e:'e59',g:'g10',c:'c16',k:'k8',b:'b72',w:'w14'},rep:5,wiki:'Hyundai Excel',fx:{appeal:1.2,cost:0.82},t:'Hyundai Excel (1985): за первый год в Америке — 168 882 машины, рекорд для привозной марки.'}]};
 for(const k in LEGENDS2000)LEGENDS[k]=(LEGENDS[k]||[]).concat(LEGENDS2000[k]);
 Object.values(LEGENDS2000).flat().forEach(L=>{L.d.t=L.d.t||KIND_TRIM[L.kind];LEGEND_BY[L.id]=L;});
