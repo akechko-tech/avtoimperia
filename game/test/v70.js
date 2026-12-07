@@ -5,7 +5,7 @@ require('./harness.js')(`{
   const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
   const run=(n)=>{let e='';try{for(let i=0;i<n&&!G.over;i++){let g=0;while(G.pending.length&&g++<40){const P=G.pending[0],K=(P.choices||[]).map(x=>x[1]);try{resolve(K[K.length-1]);}catch(_){ }if(G.pending[0]===P)G.pending.shift();}step();}}catch(x){e=x.stack.split('\\n').slice(0,3).join(' | ');}return e;};
   /* ---------- 1. конец партии и таблицы ---------- */
-  CK(END_Y===2000&&GAME_VER.startsWith('0.70'),'партия идёт до 2000 года, версия 0.70');
+  CK(END_Y===2000&&/^0\.7[01]/.test(GAME_VER),'партия идёт до 2000 года, версия 0.70–0.71');
   const OLD=['us','uk','fr','de','it','jp'];let full=true;for(const c of OLD)for(let y=1961;y<=2000;y++)if(!(MKT[c][y]>0))full=false;CK(full,'легковой рынок шести больших стран — по годам до 2000-го');
   CK(mktAt(MKT.us,1973.5)>1.1e7&&mktAt(MKT.us,1975.2)<mktAt(MKT.us,1973.2)*0.8&&mktAt(MKT.us,1982)<mktAt(MKT.us,1978),'США: провалы 1974–1975 и 1980–1982 годов в таблице');
   CK(Math.abs(tabAt(CPI,2000.5)-17.22)<0.01&&tabAt(CPI,1960.5)<3&&tabAt(INC.us,2000.5)>50000&&tabAt(WAGE.us,2000.5)>2500,'индекс цен, доход и зарплата США идут до 2000 года');
@@ -61,5 +61,33 @@ require('./harness.js')(`{
     CK(RIVAL_CAR.moto[RIVAL_CAR.moto.length-1][1]==='Yamaha YZF-R1'&&byId(ENGINES,'me19').hp===67,'мотоциклы: эталоны до 1998 года');
     const st=airStats({...AIR_RIVAL.pax.find(x=>x[1]==='Boeing 747')[2],role:'pax'},1972);CK(st.pax>400&&st.v>850&&st.v<1100&&isFinite(st.range),'авиация: эталон «Боинг 747» считается ('+Math.round(st.v)+' км/ч, '+st.pax+' мест)');
     CK(AIR_REC.speed[AIR_REC.speed.length-1][1]>3500&&ACOMPS.fr.some(cp=>cp.n==='Airbus')&&tabAt(AIR_MKT.us.line,1960.5)===tabAt(AIR_MKT.us.line,1960.9),'рекорды до SR-71, Airbus в списке заводов, рынок 1960 года прежний');}
+  /* ---------- 0.71: сверка и баланс ---------- */
+  {const run=n=>{for(let i=0;i<n&&!G.over;i++){let g=0;while(G.pending.length&&g++<30){const P=G.pending[0],K=(P.choices||[]).map(x=>x[1]);const k=K.find(x=>x==='rescueYes')||K[K.length-1]||'ok';try{resolve(k);}catch(_){}if(G.pending[0]===P)G.pending.shift();}step();}};
+    // сверка: ряды и даты
+    CK(Math.abs(tabAt(LOAN_RATE,1968)-0.0631)<1e-6&&Math.abs(tabAt(LOAN_RATE,1977)-0.0683)<1e-6&&Math.abs(tabAt(LOAN_RATE,1981)-0.1887)<1e-6,'прайм-рейт: полный годовой ряд ФРС (1968 — 6,31%, 1977 — 6,83%, 1981 — 18,87%)');
+    CK(MKT.kr[1988]===324000&&MKT.kr[1989]===514000&&MKT.kr[1998]===568000,'Корея: продажи 1988, 1989 и 1998 годов — по таблице KAMA');
+    CK(MKT.se[1976]>310000&&MKT.se[1978]<205000&&MKT.se[1993]<130000&&MKT.se[1988]>335000,'Швеция: ряд по годам (пик 1976-го, провал 1978-го и 1993-го)');
+    CK(!SHOWS.some(x=>x.h==='frankfurt'&&x.y===1971)&&SHOWS.some(x=>x.h==='frankfurt'&&x.y===1973)&&/амфитеатр/i.test((SHOWS.find(x=>x.h==='chicago'&&x.y===1968)||{}).venue||''),'выставки: Франкфурта 1971 года не было; Чикаго 1967–1970 — в Амфитеатре');
+    CK(AIR_REC.alt.some(r=>r[1]===31513)&&/182/.test(RACES.find(r=>r.key==='dakar-1979').hist),'рекорд высоты F-104C (31 513 м) и 182 участника первого «Дакара»');
+    {const r1=tradeRule2000('us','de',1963.99,{duty:0.085}),r2=tradeRule2000('us','de',1964.1,{duty:0.085});CK(r1.dTruck<0.2&&r2.dTruck===0.25,'«куриный налог» — с января 1964 года');}
+    // нормы: партия, начатая после закона
+    START1895=false;seed(7);BOTS_OFF=false;newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];CK(isTruck(md)||(eqHas(md,'sb')&&!normBlock(md,'us',s)),'свой герой 1973 года в США: первая машина уже с ремнями и продаётся');
+      s.helper={on:1};run(14);CK(!s.over,'мастерская 1973 года в США с помощником живёт (раньше — банкротство за 10 месяцев)');
+      const L=s.last||{};CK(s.ad<adRef(s)*0.05&&s.ad<=Math.max((L.rev||0)*0.25,40*cpi(s)),'реклама помощника — по выручке, а не по размеру рынка страны ('+Math.round(s.ad)+' в месяц при выручке '+Math.round(L.rev||0)+'; прежняя планка — '+Math.round(adRef(s)*0.15)+')');
+      run(14);const lack=s.models.filter(m=>(m.status==='prod'||m.status==='dev')&&normLack(m,'us',s).length);CK(s.y>=1975&&!lack.length,'1975 год: нейтрализатор помощник поставил сам');}
+    // конструкция стареет
+    seed(8);newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];const u0=techOld(md,s);s.y=1999;s.m=0;const u1=techOld(md,s),Gp=techGap(md,s);
+      CK(u0===0&&u1>0.6&&u1<=1.6&&Gp.gap>18,'машина 1973 года в 1999-м: конструкция устарела (штраф '+u1.toFixed(2)+', отставание '+Math.round(Gp.gap)+' лет); в год выпуска штрафа нет');
+      CK(hiddenTerms(md,s).L.some(t=>t.id==='old'&&/устарела/.test(t.txt)),'строка «Конструкция устарела» есть среди скрытых штрафов');
+      s.y=1955;CK(techOld(md,s)===0,'до 1961 года правила нет');}
+    // суперкары и старт Ламборгини
+    seed(9);newGame('lamborghini','it','','normal','');{const s=G,md=s.models[0];CK(s.imp.us===1&&s.dealers.us>=3&&s.dealers.it<=12&&md.price===13900,'Ламборгини: импортёры с первого дня, дома — дюжина дилеров, цена 350 GT — 13 900');
+      run(2);const d=demandAt(md,s,md.price),d2=demandAt(md,s,4000*3.2);CK(d>3&&d<40,'350 GT находит покупателя: спрос '+d.toFixed(1)+' машины в месяц на пять стран (было 0,15)');
+      const X=exoticBy(s,'us',[md],null,10000);CK(X[md.id]>0&&X[md.id]<10000*EXOTIC.pool,'«не считающие денег»: доля среди четырёх старых имён');
+      const cheap={...md,price:4200};CK(exoticW(cheap,'us',s,4200)===0,'машине по цене класса эта правка ничего не добавляет');
+      s.y=1955;CK(exoticW(md,'us',s,13900)===0,'до 1961 года суперкаров в спросе нет');}
+    // главы марок и пробеги
+    CK(rivalHead('Maxwell / Chrysler',1973)===null&&rivalHead('Maxwell / Chrysler',1935)&&trialRoute('us',1973)[1]!==trialRoute('us',1925)[1],'в 1973 году вызов бросает не Уолтер Крайслер и не по дороге Линкольна');
+    START1895=true;}
   console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 }`);

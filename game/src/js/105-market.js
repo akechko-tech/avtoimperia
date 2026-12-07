@@ -305,6 +305,18 @@ function eraParts(md,c,s){const p=parts(md),g=segOf(md);if(p.b.truck||p.b.moto)r
   if(t>1961){const b0=byId(BODIES,bodyRoot(p.b.id))||p.b;body+=0.4*clamp((t-(b0.y||1900)-20)/25,0,1);if((p.k.brk||0)<0.9)brakes+=0.25*clamp((t-1972)/10,0,1);}
   return {body,brakes};}
 function eraPen(md,c,s){const E=eraParts(md,c,s);return E.body+E.brakes;}
+/* 0.71 (баланс 1960–2000): КОНСТРУКЦИЯ СТАРЕЕТ. «Год конструкции» машины — средний год её узлов (мотор 30%, шасси 25%, кузов 25%, коробка и
+   тормоза по 10%). Если он отстаёт от типичной машины соперников класса больше чем на шесть лет, покупатель уходит: 4,5% спроса за каждый
+   лишний год отставания, не больше чем впятеро. До 1961 года правила нет (с 1961 по 1966 год входит постепенно) — прежние эпохи не тронуты.
+   Зачем: машина на узлах 1948–1967 годов в 1999 году получала 92% оценки Ford Focus (надёжность, экономичность и лёгкость у старых узлов
+   не хуже), стоила дёшево и продавалась сотнями тысяч; выпускать её заново «новой моделью» было выгоднее, чем строить новую. Оценка игры
+   по истории долгожителей: Mini в Британии — 300 тысяч в год в 1971-м и 12 тысяч в 1999-м; Citroën 2CV — 168 тысяч в 1966-м и 19 тысяч в 1989-м. */
+const TECH_OLD={free:6,k:0.045,max:1.6};
+function techYear(md){const p=parts(md);if(!p||!p.e||!p.c||!p.b)return null;const b0=byId(BODIES,bodyRoot(p.b.id))||p.b;
+  return 0.3*(p.e.y||1900)+0.25*(p.c.y||1900)+0.25*(b0.y||1900)+0.1*((p.g&&p.g.y)||1900)+0.1*((p.k&&p.k.y)||1900);}
+function techGap(md,s){if(!md||isMoto(md)||md.ai)return null;const a=techYear(md);if(a==null)return null;let r=null;try{const ref=rivalRef(md,s.y);r=ref&&ref.md?techYear(ref.md):null;}catch(_){}
+  return r==null?null:{a,r,gap:r-a};}
+function techOld(md,s){const t=yf(s);if(t<1961)return 0;const G=techGap(md,s);if(!G)return 0;return clamp((t-1961)/5,0,1)*Math.min(TECH_OLD.max,TECH_OLD.k*Math.max(0,G.gap-TECH_OLD.free));}
 // Репутация: плохая сильно отпугивает, хорошая помогает умеренно — у сильных конкурентов тоже есть имя (0.21)
 function repEffect(s){const d=(s.rep-50)/50;return d<0?1.3*d:0.8*d;}
 // 0.30: УЗНАВАЕМОСТЬ МАРКИ в стране (0…1). Новую марку не знают: её машин нет на дорогах, о ней не пишут. Знают — когда ваших машин
@@ -346,7 +358,7 @@ function lookU(md,g,s){const b=paintBright(md.paint),t=yf(s);if(g==='sport')retu
 function modelExtrasB(md,c,s){const g=segOf(md),home=c===s.country,mo=isMotoSeg(g);
   return fameCap(repEffect(s)+adEffect(s,c)+showEffect(s,c)+raceEffect(md,s)+duelEffect(s,c))+(mo?awUM(s,c):awU(s,c))+worldU(s,c,g)+(home?0:-foreignPen(s,c))+(techLv(s,'credit')?0.15:0);}
 function modelExtrasP(md,c,s){const g=segOf(md),home=c===s.country,p=parts(md);
-  return lookU(md,g,s)-3.5*weakHp(md,s,c)-(p.w.solid&&g!=='truck'&&s.y>=1905?1.5:0)+novelty(md,s)+scandalEffect(md,s)+(typeof eqU==='function'?eqU(md,g,s):0)-eraPen(md,c,s)-usedPen(md,c,s)-hpTax(md,c,s)+relBonus(md,s)+(home?0:-tastePen(md,c,s))+Math.log(segBonus(g))-(overpower(md)?0.4:0);}
+  return lookU(md,g,s)-3.5*weakHp(md,s,c)-(p.w.solid&&g!=='truck'&&s.y>=1905?1.5:0)+novelty(md,s)+scandalEffect(md,s)+(typeof eqU==='function'?eqU(md,g,s):0)-eraPen(md,c,s)-techOld(md,s)-usedPen(md,c,s)-hpTax(md,c,s)+relBonus(md,s)+(home?0:-tastePen(md,c,s))+Math.log(segBonus(g))-(overpower(md)?0.4:0);}
 function modelExtras(md,c,s){return modelExtrasB(md,c,s)+modelExtrasP(md,c,s);}
 // 0.26: своя цена в каждой стране — наценка или скидка к домашней (за границей рынок, налоги и доходы другие)
 const PMK=[[0.9,'−10%'],[1,'как дома'],[1.1,'+10%'],[1.25,'+25%']];

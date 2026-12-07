@@ -84,6 +84,7 @@ const RIVAL_HEADS={
 function rivalHead(mq,y){let L=RIVAL_HEADS[mq];if(typeof L==='string')L=RIVAL_HEADS[L];
   if(!L){const k=Object.keys(RIVAL_HEADS).find(k=>String(mq||'').startsWith(k));L=k?RIVAL_HEADS[k]:null;if(typeof L==='string')L=RIVAL_HEADS[L];}
   if(!L)return null;const r=L.find(x=>y>=x[0]&&y<=x[1])||(y<L[0][0]?L[0]:L[L.length-1]);
+  if(y>r[1]+10)return null;   // 0.71: список глав кончается 1929 годом — через десять лет после него человека по имени уже не называем (в 1973 году вызов бросал Уолтер Крайслер, умерший в 1940-м)
   return {n:r[2],wiki:r[3]||'',role:r[4]||'глава марки'};}
 function headPhoto(h,cls){if(!h)return '';const im=h.wiki&&IMG[h.wiki],ini=h.n.replace(/[«»]/g,'').split(' ').filter(w=>w.length>1&&w[0]===w[0].toUpperCase()).map(w=>w[0]).slice(-2).join('');
   return im?`<img class="${cls||'drv-ph'}" src="${im.src}" alt="${esc(h.n)}" loading="lazy" referrerpolicy="no-referrer">`:`<span class="${cls||'drv-ph'} drv-ini">${esc(ini)}</span>`;}

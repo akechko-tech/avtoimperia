@@ -103,6 +103,7 @@ const ACT={
   dauto:()=>{const base={};PART_KEYS.forEach(x=>base[x]=draft[x]);dApply(autoDesign(designKind(draft),G,base,{cap:true}),'Самая прибыльная');},
   startdev:()=>{const md={...draft,eq:eqOf(draft).slice()},dc=devCost(md,G);if(G.cash<dc)return;G.cash-=dc;const nm=(draft.name||'').trim()||(typeof brandNextName==='function'&&brandNextName(G))||('Тип '+G.nextId);
     const m={id:G.nextId++,name:nm,e:md.e,g:md.g,c:md.c,k:md.k,b:md.b,t:md.t,w:md.w,eq:eqOf(md).slice()/* 0.60, правки 28.11: оснащение из конструктора не терялось у новой модели */,paint:md.paint,price:0,plan:'auto',status:'dev',devLeft:devMonths(md),launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0};
+    {const nEq=typeof normFree==='function'&&G.y>=1961?normFree(G,m):0;if(nEq)addLog(`«${nm}»: оснащение, которого требует закон, добавлено в проект.`);}   // 0.71: новая модель сразу по нормам стран, где вы продаёте
     m.price=Math.round(refPrice(m,G)/10)*10;
     // 0.51, этап 4б: общий конвейер или своя линия — решает помощник (всегда); «Иначе» в конструкторе — решение игрока
     G.models.push(m);

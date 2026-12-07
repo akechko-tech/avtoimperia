@@ -102,6 +102,8 @@ function adviceList(s){
     if(net<uc*0.98&&(md.lastSold||0)>0){const np=Math.round(uc/(1-dMargin(s))*1.12/10)*10;add(85,'📉',`«${md.name}» продаётся в убыток: себестоимость ${money(uc)}, а вам с машины достаётся ${money(net)}.`,`Цена ${money(np)}`,()=>{md.price=np;},'models');}
     if(s.y>=1961&&typeof normPlan==='function'&&!isTruck(md)&&!isMoto(md)){const cs=Object.keys(COUNTRIES).filter(c=>(c===s.country||dealerCount(s,c)>0)&&normLack(md,c,s).length);if(cs.length){const NP=normPlan(s,md);
       add(96,'⛔',`«${md.name}» не проходит нормы (${cs.map(c=>COUNTRIES[c].name).join(', ')}): там её не продают.${NP?'':' Нужное оснащение ещё не разработано — закажите в КБ.'}`,NP?`Поставить · ${money(NP.cost)}`:null,NP?()=>{normFitOne(s,md);}:null,'models');}}
+    // 0.71: конструкция устарела — помощник говорит об этом сам (новую модель он не проектирует: это решение управляющего)
+    if(s.y>=1961&&typeof techOld==='function'){const u=techOld(md,s);if(u>0.15){const Gp=techGap(md,s);add(72,'🕰',`«${md.name}»: конструкция устарела — узлы в среднем ${Math.round(Gp.a)} года, у соперников — ${Math.round(Gp.r)}-го. Спрос ×${Math.exp(-u).toFixed(2).replace('.',',')} и дальше падает. Нужна новая модель на новых узлах: вкладка «Модели» → «Новая модель».`,null,null,'models');}}
     {const P=eqMissing(md,s).length?eqFitPlan(md,s):null;if(P){const u=eqU(md,segOf(md),s);if(u<-0.1)add(80,'🔦',`«${md.name}»: нет того, что ждут покупатели (${eqMissing(md,s).map(e=>e.name.toLowerCase()).join(', ')}) — продажи ×${Math.exp(u).toFixed(2).replace('.',',')}. Оснащение можно поставить без новой модели.`,`Поставить · ${money(P.cost)}`,()=>{eqFit(s,md);},'models');}}   // 0.60, правки 28.11
     if(stockWarn(md)){const np=Math.max(20,Math.round(md.price*0.95/5)*5);add(70,'📦',`Машины «${md.name}» копятся на складе (${fmtN(md.stock)} шт.). Снизьте цену или выпуск.`,`Цена −5%`,()=>{md.price=np;},'models');}
     if(C.S<0.85&&!dev.length&&mi(s)-md.launched>=12)add(65,'🏁',`«${md.name}» уступает сопернику ${C.ref.name}: ${Math.round(C.S*100)}%. Покупатели уходят — пора новой модели.`,'Новая модель',()=>openDesigner(rivalKind(md)),'models');
@@ -273,7 +275,9 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   // технологии завода
   if(!s.techBuild&&calm&&!lean){const k=TECH_ORDER.find(k=>techOpen(s,k)&&room()>techCost(s,k)*2);if(k){const c=techCost(s,k);if(pay(c)){s.cash-=c;s.plantVal+=c*0.7;s.techBuild={k,left:techMonths(s,k)};msg.push('внедряет: '+techNext(s,k).name);}}}
   // реклама — около 4% выручки (в кризис — вдвое меньше)
-  if(L)s.ad=Math.round(Math.min(adRef(s)*0.8,Math.max(adRef(s)*0.15,(L.rev||0)*(calm?0.04:0.02)))/10)*10;
+  if(L){/* 0.71: нижняя планка рекламы — не больше десятой доли выручки. Прежняя («15% от нормы для рынка страны») на рынке в миллионы машин
+       съедала малую фирму целиком: мастерская 1973 года в США с выручкой 50 тысяч в месяц тратила на рекламу 90 тысяч и разорялась за год. */
+    const rv=L.rev||0,lo=Math.min(adRef(s)*0.15,Math.max(rv*0.1,30*cpi(s)));s.ad=Math.round(Math.min(adRef(s)*0.8,Math.max(lo,rv*(calm?0.04:0.02)))/10)*10;}
   try{airHelperMonth(s,msg,pay,reserve);}catch(e){console.warn('air helper',e);}   // 0.51, этап 7: помощник ведёт и авиацех
   try{trialHelper(s,msg);}catch(e){console.warn('trial helper',e);}   // 0.60: помощник сам отправляет машины на испытания ведомств
   s.helperMsg={m:mi(s)+1,list:msg};if(msg.length)addLog('Помощник: '+msg.join('; ')+'.');}
