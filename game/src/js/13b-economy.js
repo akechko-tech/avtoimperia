@@ -23,7 +23,7 @@ function creditState(s,y,m){y=y??s.y;m=m??s.m;
   if((y===1920&&m>=6)||(y===1921&&m<=8))return {k:'tight',add:0.02,lim:0.55,closed:false,t:'Послевоенный спад: банки урезают кредит'};
   if(isWar(y,m,s.country))return {k:'war',add:0.01,lim:0.85,closed:false,t:'Война: деньги идут на военные займы'};
   return {k:'ok',add:0,lim:1,closed:false,t:''};}
-function loanRate(s){const cs=creditState(s);return clamp(tabAt(LOAN_RATE,yf(s))+cs.add+(s.rep>=80?-0.01:s.rep<35?0.015:0)+(DIF().rate||0)+(typeof legalRateAdd==='function'?legalRateAdd(s):0)-((s.rateCut||0)>mi(s)?0.015:0),0.03,0.17);}
+function loanRate(s){const cs=creditState(s);return clamp(tabAt(LOAN_RATE,yf(s))+cs.add+(s.rep>=80?-0.01:s.rep<35?0.015:0)+(DIF().rate||0)+(typeof legalRateAdd==='function'?legalRateAdd(s):0)-((s.rateCut||0)>mi(s)?0.015:0),0.03,yf(s)>1961?0.24:0.17);}
 function loanOpen(s){return !creditState(s).closed;}
 // 0.27: касса ушла в минус (траты в течение месяца, гонка, событие) — банк сразу покрывает его кредитом, пока есть лимит;
 // когда лимит исчерпан, минус — это долг поставщикам и рабочим (отсрочка), до предела банкротства

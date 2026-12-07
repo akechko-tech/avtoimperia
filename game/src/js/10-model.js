@@ -214,7 +214,7 @@ Object.assign(CHAR_W,{bus:{perf:0.08,rel:0.34,comf:0.06,ease:0.06,safe:0.1,econ:
 // вид техники модели — ключ весов, порогов и насыщений: у нового вида свой, у прочих — класс
 function kindKey(md){const g=segOf(md);if(g!=='truck')return g;const k=bodyKind(byId(BODIES,md.b));return CHAR_W[k]?k:'truck';}
 // В Европе налог на лошадиные силы и дорогой бензин: народные и средние машины ценят за экономичность
-function charW(g,c){const W=CHAR_W[g];if(c&&c!=='us'&&(g==='people'||g==='middle'))return {...W,perf:W.perf-0.07,econ:W.econ+0.07};return W;}
+function charW(g,c,s){let W=CHAR_W[g];if(c&&c!=='us'&&(g==='people'||g==='middle'))W={...W,perf:W.perf-0.07,econ:W.econ+0.07};if(s&&s.y>=1961&&typeof charW2000==='function')W=charW2000(W,g,c,yf(s));return W;}
 /* Плавность мотора — часть комфорта: чем больше цилиндров, тем ровнее ход. 0.60 (отзыв автора 26 ноября: «V12, 46 л.с. — изобрели
    эти двигатели, но они почему-то недоступны»): в таблице не было двенадцати и шестнадцати цилиндров — V-16 считался ровным, как
    «четвёрка». 12 и 16 — оценка: ровнее «восьмёрки» (о V-16 1930 года писали, что на ходу слышен один вентилятор). */
@@ -277,7 +277,7 @@ function traitU(r,thr,sat){const x=Math.log(r);if(x>=0){const L=Math.log(sat);re
 function traitZone(r,thr,sat){return r<thr?'low':r<0.95?'below':r<=1.05?'norm':r<sat*0.98?'above':'sat';}
 const ZONE_N={low:'ниже порога',below:'ниже нормы',norm:'норма',above:'лучше нормы',sat:'с запасом — дальше не ценят'};
 // Во сколько раз машина лучше типичной машины соперников класса (1 — такая же), по каждой черте и в сумме
-function classCompare(md,s,c){const y=s.y,g=kindKey(md),ref=rivalRef(md,y),A0=charOf(md,y),R=charOf(ref.md,y),W=charW(g,c||s.country),by={},u={},zone={};let lnS=0;
+function classCompare(md,s,c){const y=s.y,g=kindKey(md),ref=rivalRef(md,y),A0=charOf(md,y),R=charOf(ref.md,y),W=charW(g,c||s.country,s),by={},u={},zone={};let lnS=0;
   // 0.22: у легендарной модели марки — свои сильные черты и громкое имя
   const LC=md.legend?legendCh(md):null,A=LC?Object.assign({},A0):A0;if(LC)for(const k in LC)if(A[k])A[k]*=LC[k];
   CHAR_K.forEach(k=>{const r=clamp(A[k]/R[k],0.25,4),th=charThr(g,k),sa=charSat(g,k);by[k]=r;u[k]=traitU(r,th,sa);zone[k]=traitZone(r,th,sa);if(W[k])lnS+=W[k]*u[k];});
