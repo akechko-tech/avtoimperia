@@ -150,7 +150,7 @@ function wageNow(s){return wageBase(s)*WAGE_POL[s.wagePol||'market'].k*(s.shifts
 const PART_US={1895:0.95,1899:0.86,1903:0.8,1910:0.72};
 function partCountry(s){const c=s.country;return c==='us'?tabAt(PART_US,yf(s)):c==='uk'||c==='it'?1.05:1;}
 // деталь дешевеет с годами (поставщики учатся), но не больше чем вдвое; отсчёт — с появления детали или с 1895 года
-function partCost(x,s){return x.c*1.15*cpi(s)*Math.max(0.5,1-0.025*Math.max(0,yf(s)-Math.max(1895,x.y)))*partCountry(s)*flawK(x,s,'c')*aheadPartK(x,s);}
+function partCost(x,s){return x.c*1.15*cpi(s)*Math.max(0.5,1-0.025*Math.max(0,yf(s)-Math.max(1895,x.y)))*partCountry(s)*flawK(x,s,'c')*aheadPartK(x,s)*(typeof patCostK==='function'?patCostK(x,s):1);}/* 0.61: держателю патента узел дешевле на долю отчислений */
 // 0.32: неудачный перенос технологии — своя деталь тяжелее или дороже, пока поставщики не начнут делать её как следует (105e-moto.js)
 function flawK(x,s,k){const F=s&&s.rd&&s.rd.flaw&&x&&s.rd.flaw[x.id];return F&&F[k]&&s.y<(x.y||1895)?F[k]:1;}
 // Детали модели. У старых сохранений и чужих машин коробки и тормозов может не быть — берём типичные для эпохи
