@@ -301,6 +301,8 @@ function eraParts(md,c,s){const p=parts(md),g=segOf(md);if(p.b.truck||p.b.moto)r
   if(g==='sport')return {body:p.b.closed?0.25:0,brakes:0};
   if(!p.b.closed){const sh=tabAt(CLOSED_SH[k],t);if(sh>0)body+=-Math.log(1-0.9*sh);const cv=CLOSED_V[g];if(cv)body+=tabAt(cv,t-(k==='eu'?2:0));}
   if(p.k.id==='k1'||p.k.id==='k2'){const sh=tabAt(FWB_SH[k],t);if(sh>0)brakes+=-Math.log(1-0.6*sh);}
+  /* игра до 2000 года: кузов старше двадцати лет выглядит вчерашним; барабанные тормоза после семидесятых — тоже (оценка игры) */
+  if(t>1961){const b0=byId(BODIES,bodyRoot(p.b.id))||p.b;body+=0.4*clamp((t-(b0.y||1900)-20)/25,0,1);if((p.k.brk||0)<0.9)brakes+=0.25*clamp((t-1972)/10,0,1);}
   return {body,brakes};}
 function eraPen(md,c,s){const E=eraParts(md,c,s);return E.body+E.brakes;}
 // Репутация: плохая сильно отпугивает, хорошая помогает умеренно — у сильных конкурентов тоже есть имя (0.21)
