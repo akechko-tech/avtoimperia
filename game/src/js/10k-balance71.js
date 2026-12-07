@@ -24,4 +24,12 @@ function exoticBy(s,c,models,ov,sportSize){const out={};if(yf(s)<EXOTIC.y||!(spo
 // dealersHome — не больше стольких дилеров дома (штучной машине не нужна сеть на всю страну); price — цена первой машины (оценка игры)
 {const ng1=newGame;newGame=function(pioneer){const r=ng1.apply(this,arguments);try{const HS=!START1895&&typeof HERO_START!=='undefined'&&HERO_START[pioneer];
     if(HS&&HS.exp&&G&&G.pioneer===pioneer){G.imp=G.imp||{};for(const c in HS.exp){if(c===G.country||!COUNTRIES[c])continue;G.imp[c]=Math.max(G.imp[c]||0,1);G.dealers[c]=Math.max(G.dealers[c]||0,HS.exp[c]);}}
+    // 0.72: малый завод своего героя — лицензионная модель и её цена. Кандидаты: машина, подобранная по рынку года, и типичные машины соперников
+    // народного и среднего класса; берётся та, что при выпуске этого завода даёт больше прибыли; цена — та, при которой спрос равен выпуску.
+    if(G&&G.lateStart&&G.models[0]){const md=G.models[0],keep={};PART_KEYS.concat(['t']).forEach(k=>keep[k]=md[k]);const C=[keep];
+      for(const k of ['people','middle']){try{const d=rivalDesign(k,G.y);if(d&&d.e)C.push({e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,w:d.w,t:d.t||KIND_TRIM[k]||md.t});}catch(_){}}
+      let best=null;for(const c of C){Object.assign(md,c);try{md.vol=Math.round(capEff(G)/Math.max(0.2,complexity(md)));}catch(_){}md.price=Math.round(refPrice(md,G)/10)*10;let v=-1e18;
+        for(let i=0;i<10;i++){try{BP_CACHE.clear();}catch(_){}let B=null;try{B=bestPriceFor(md,G);}catch(_){}if(!B||!B.price)break;v=B.v;if(B.price===md.price)break;md.price=B.price;}
+        if(!best||v>best.v)best={c,v,price:md.price,vol:md.vol};}
+      if(best){Object.assign(md,best.c);md.price=best.price;md.vol=best.vol;md.lic=1;try{if(G.y>=1961&&typeof normFree==='function')normFree(G,md);}catch(_){}}}
     if(HS&&G&&G.pioneer===pioneer){if(HS.dealersHome)G.dealers[G.country]=Math.min(G.dealers[G.country]||1,HS.dealersHome);if(HS.price&&G.models[0])G.models[0].price=HS.price;}}catch(e){console.warn('heroExp',e);}return r;};}

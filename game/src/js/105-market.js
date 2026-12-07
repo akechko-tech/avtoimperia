@@ -356,7 +356,14 @@ function lookU(md,g,s){const b=paintBright(md.paint),t=yf(s);if(g==='sport')retu
    эти поправки подбирались годами, и усиливать их нельзя — устаревшая модель и так теряет покупателя.
    modelExtrasB — имя марки (на что соперник отвечает рекламой и гонками), modelExtrasP — сама машина. */
 function modelExtrasB(md,c,s){const g=segOf(md),home=c===s.country,mo=isMotoSeg(g);
-  return fameCap(repEffect(s)+adEffect(s,c)+showEffect(s,c)+raceEffect(md,s)+duelEffect(s,c))+(mo?awUM(s,c):awU(s,c))+worldU(s,c,g)+(home?0:-foreignPen(s,c))+(techLv(s,'credit')?0.15:0);}
+  const fame=fameCap(repEffect(s)+adEffect(s,c)+showEffect(s,c)+raceEffect(md,s)+duelEffect(s,c))+(techLv(s,'credit')?0.15:0);
+  return fame-rivalName(s,fame,mo)+(mo?awUM(s,c):awU(s,c))+worldU(s,c,g)+(home?0:-foreignPen(s,c));}
+/* 0.72: У СОПЕРНИКОВ ТОЖЕ ЕСТЬ ИМЯ. Формула спроса с 1900-х годов считает, что «марка соперника» известна на 0,5 (в единицах полезности):
+   новичок без славы проигрывает ей эти 0,5, а марка со славой и рекламой выигрывает до 0,7. К шестидесятым у больших соперников то же, что у вас:
+   имя с историей (репутация 75 — по формуле игры +0,4), реклама по норме рынка (+0,35; вместе под общим потолком славы — 0,68) и продажа в рассрочку
+   (+0,15). Их уровень — 0,83, а не 0,5. С 1961 года (входит до 1970-го) ваша слава выше 0,5 сначала закрывает эту разницу (0,33) и только потом
+   даёт перевес. Новичку без имени правило ничего не меняет. Это не новый коэффициент: числа — из тех же формул славы, приложенных к сопернику. */
+function rivalName(s,fame,mo){if(mo)return 0;const t=yf(s);if(t<1961)return 0;const B0=0.5,B1=fameCap(0.4+0.55*(1-Math.exp(-1)))+0.15;return clamp((t-1961)/9,0,1)*clamp(fame-B0,0,B1-B0);}
 function modelExtrasP(md,c,s){const g=segOf(md),home=c===s.country,p=parts(md);
   return lookU(md,g,s)-3.5*weakHp(md,s,c)-(p.w.solid&&g!=='truck'&&s.y>=1905?1.5:0)+novelty(md,s)+scandalEffect(md,s)+(typeof eqU==='function'?eqU(md,g,s):0)-eraPen(md,c,s)-techOld(md,s)-usedPen(md,c,s)-hpTax(md,c,s)+relBonus(md,s)+(home?0:-tastePen(md,c,s))+Math.log(segBonus(g))-(overpower(md)?0.4:0);}
 function modelExtras(md,c,s){return modelExtrasB(md,c,s)+modelExtrasP(md,c,s);}

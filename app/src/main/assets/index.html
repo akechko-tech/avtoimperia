@@ -5268,7 +5268,7 @@ function autoDesignRun(kind,s,base,R){
   if(overpower(md))md=fit(md)||md;
   let bestV=designValue(md,s,R);
   for(let pass=0;pass<2;pass++)for(const k of PART_KEYS){const arr=PART_CATS.find(c=>c.k===k).arr();let bx=null;
-    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;if(s.y>=1961&&(x.y||1895)<s.y-35&&!x.own)continue;/* игра до 2000 года: деталь старше тридцати пяти лет в подбор не идёт — каталог вырос втрое, а на новой машине её не ставят */const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
+    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;if(s.y>=1961&&(x.y||1895)<s.y-35&&!x.own)continue;if(x.heavy&&k!=='b'&&!((byId(BODIES,md.b)||{}).truck))continue;/* 0.72: грузовой мотор и рама тяжёлого грузовика — не для легковой (подбор ставил 90-сильную «шестёрку» грузовика в народную машину) *//* игра до 2000 года: деталь старше тридцати пяти лет в подбор не идёт — каталог вырос втрое, а на новой машине её не ставят */const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
     if(bx)md=bx;}
   // 0.30: оснащение — всё, что покупатели класса уже ждут, и то, что окупается
   try{md.eq=eqAuto(md,kindSeg(kind),s);}catch(_){md.eq=[];}
@@ -5487,6 +5487,7 @@ function newGame(pioneer,country,company,diff,firstName,opt){
      hist:{cash:[],sales:[],market:[],profit:[],share:[]},peak:{year:0,share:{}},yearSold:0,last:null,log:[],pending:[],seen:{},over:false};
   if(DIF().helper)G.helper={on:1};
   if(!ST.legacy){G.y0=ST.y+ST.m/12;startTech(G,ST.y,ST.big);}
+  if(ST.late)G.lateStart=1;   // 0.72: малый завод своего героя после 1960 года
   // места большого завода — так, чтобы с его техникой выходил выпуск из источника (поток и станки умножают выпуск на место)
   if(!ST.legacy&&ST.big){try{const k=capEff(G)/G.cap;if(k>1.01)G.cap=Math.max(BIG_CAP,Math.round(ST.cap/k));}catch(e){console.warn('startCap',e);}}
   G.plantVal=G.cap*capUnitCost(G);
@@ -5505,6 +5506,7 @@ function newGame(pioneer,country,company,diff,firstName,opt){
   if(!ST.legacy&&ST.big){try{G.workers=Math.max(6,Math.ceil(hoursPerCar(md,G)*capEff(G)*START_STAFF_K/hoursPerWorker(G)));}catch(e){console.warn('startStaff',e);}}
   md.price=ST.legacy?Math.round(refPrice(md,G)/10)*10:startPrice(G,md,ST.big);
   G.dealers[country]=ST.legacy?Math.max(1,Math.round(dealerNeed(country,G)/3)):startDealers(G,country);
+  if(ST.late){try{G.dealers[country]=Math.max(10,Math.min(G.dealers[country],Math.round(capEff(G)/15)));}catch(_){}}   // 0.72: дилеров — под выпуск завода (около пятнадцати машин на дилера в месяц), а не под кассу
   G.fleet={};G.mkY={};for(const c in COUNTRIES){G.fleet[c]=fleetHist(c,yf(G));const R=mkCountry(c,G,[]);G.mkY[c]=SEGK.reduce((a,g)=>a+R.segs[g].inc,0)*12/SEASON[0];}
   G.maV=30;try{awInit(G,true);}catch(_){}
   const P=PIONEERS[pioneer];
@@ -5877,7 +5879,14 @@ function lookU(md,g,s){const b=paintBright(md.paint),t=yf(s);if(g==='sport')retu
    эти поправки подбирались годами, и усиливать их нельзя — устаревшая модель и так теряет покупателя.
    modelExtrasB — имя марки (на что соперник отвечает рекламой и гонками), modelExtrasP — сама машина. */
 function modelExtrasB(md,c,s){const g=segOf(md),home=c===s.country,mo=isMotoSeg(g);
-  return fameCap(repEffect(s)+adEffect(s,c)+showEffect(s,c)+raceEffect(md,s)+duelEffect(s,c))+(mo?awUM(s,c):awU(s,c))+worldU(s,c,g)+(home?0:-foreignPen(s,c))+(techLv(s,'credit')?0.15:0);}
+  const fame=fameCap(repEffect(s)+adEffect(s,c)+showEffect(s,c)+raceEffect(md,s)+duelEffect(s,c))+(techLv(s,'credit')?0.15:0);
+  return fame-rivalName(s,fame,mo)+(mo?awUM(s,c):awU(s,c))+worldU(s,c,g)+(home?0:-foreignPen(s,c));}
+/* 0.72: У СОПЕРНИКОВ ТОЖЕ ЕСТЬ ИМЯ. Формула спроса с 1900-х годов считает, что «марка соперника» известна на 0,5 (в единицах полезности):
+   новичок без славы проигрывает ей эти 0,5, а марка со славой и рекламой выигрывает до 0,7. К шестидесятым у больших соперников то же, что у вас:
+   имя с историей (репутация 75 — по формуле игры +0,4), реклама по норме рынка (+0,35; вместе под общим потолком славы — 0,68) и продажа в рассрочку
+   (+0,15). Их уровень — 0,83, а не 0,5. С 1961 года (входит до 1970-го) ваша слава выше 0,5 сначала закрывает эту разницу (0,33) и только потом
+   даёт перевес. Новичку без имени правило ничего не меняет. Это не новый коэффициент: числа — из тех же формул славы, приложенных к сопернику. */
+function rivalName(s,fame,mo){if(mo)return 0;const t=yf(s);if(t<1961)return 0;const B0=0.5,B1=fameCap(0.4+0.55*(1-Math.exp(-1)))+0.15;return clamp((t-1961)/9,0,1)*clamp(fame-B0,0,B1-B0);}
 function modelExtrasP(md,c,s){const g=segOf(md),home=c===s.country,p=parts(md);
   return lookU(md,g,s)-3.5*weakHp(md,s,c)-(p.w.solid&&g!=='truck'&&s.y>=1905?1.5:0)+novelty(md,s)+scandalEffect(md,s)+(typeof eqU==='function'?eqU(md,g,s):0)-eraPen(md,c,s)-techOld(md,s)-usedPen(md,c,s)-hpTax(md,c,s)+relBonus(md,s)+(home?0:-tastePen(md,c,s))+Math.log(segBonus(g))-(overpower(md)?0.4:0);}
 function modelExtras(md,c,s){return modelExtrasB(md,c,s)+modelExtrasP(md,c,s);}
@@ -6397,7 +6406,7 @@ function maHoldValue(s){return subList(s).reduce((a,h)=>{const M=maStat(s,h.c,h.
    а их нет (Packard в 1944 году предлагали за $3 000; Morris, Austin и Mercedes-Benz — немецкой и французской фирме под оккупацией).
    Пока страна марки или страна игрока воюет и полтора года после — марку не продают и не покупают. */
 function w2Shut(s,c){if(!s||s.y<1939||s.y>1947)return false;const k=s.y*12+s.m;for(const d of [0,6,12,18]){const q=k-d;if(q>=1939*12&&isWar(Math.floor(q/12),q%12,c))return true;}return false;}
-function dealBlock(s,c,i){const cp=(COMPS[c]||[])[i];if(!cp||cp.imp||pkIs(cp,s)||s.soviet)return 'нельзя';if(w2Shut(s,c)||w2Shut(s,s.country))return 'война: заводы работают на армию';if(s.seq)return 'секвестр: имуществом владельца распоряжается государство';if(s.botAcq&&s.botAcq[cp.n])return 'куплена: '+s.botAcq[cp.n];/* 0.41 */const h=holdOf(s,c,i);if(h&&(h.mode==='int'||h.st>=1))return 'ваша';if(!compAlive(cp,s))return 'закрылась';{const F=typeof firmGet==='function'?firmGet(s,c,i):null,O=F&&typeof firmOwner==='function'?firmOwner(s,F):null;if(O&&!h)return 'куплена: '+firmName(s,O);}
+function dealBlock(s,c,i){const cp=(COMPS[c]||[])[i];if(!cp||cp.imp||pkIs(cp,s)||s.soviet)return 'нельзя';{const ab=typeof antiDealBlock==='function'?antiDealBlock(s,c):'';if(ab)return ab;}/* 0.72 */if(w2Shut(s,c)||w2Shut(s,s.country))return 'война: заводы работают на армию';if(s.seq)return 'секвестр: имуществом владельца распоряжается государство';if(s.botAcq&&s.botAcq[cp.n])return 'куплена: '+s.botAcq[cp.n];/* 0.41 */const h=holdOf(s,c,i);if(h&&(h.mode==='int'||h.st>=1))return 'ваша';if(!compAlive(cp,s))return 'закрылась';{const F=typeof firmGet==='function'?firmGet(s,c,i):null,O=F&&typeof firmOwner==='function'?firmOwner(s,F):null;if(O&&!h)return 'куплена: '+firmName(s,O);}
   if(BRAND_GROUP[cp.n]!=null&&s.y>=BRAND_GROUP[cp.n])return 'в концерне';if(c!==s.country&&(warCut(s,c)||atWar(s.country,c,s.y,s.m)))return 'война';
   const t=(s.dealNo||{})[c+i];if(t&&t>mi(s))return 'пауза';return '';}
 // главный класс марки (не грузовики; спорт — где он уже есть)
@@ -9178,11 +9187,21 @@ const BIG_CAP=100,BIG_TECH_LAG=2,START_STAFF_K=0.25,START_CASH_M=3;
 const VOL_REP=50;
 // (с 1919 года машины продают в рассрочку — деньги покупателей приходят месяцами, и фирме нужно ещё столько же на оборот)
 function startCashEst(s,md){return START_CASH_M*((s.tech&&s.tech.credit)?2:1)*capEff(s)*unitCost(md,s);}
+/* 0.72 (слово автора 7 декабря 2026 года: «малый завод, всё должно соответствовать духу времени: приходили не с нулём в кармане, а с капиталом,
+   технологией, командой»). После 1960 года новая марка — это не мастерская, а завод под проверенную модель: Hyundai в 1968 году начал со сборки
+   Ford Cortina; Maruti в 1983-м — с Suzuki, план 20 тысяч машин в первый год и 40 тысяч во второй; Proton в 1985-м — с Mitsubishi Lancer;
+   DeLorean в 1981-м — завод на две с половиной тысячи рабочих за 200 миллионов долларов, безубыточность — 10–12 тысяч машин в год.
+   Свой герой 1960, 1973 и 1985 года получает: завод на 24, 24 и 40 тысяч машин в год (оценка игры по этим примерам; меньший завод 1960 года не окупал себя ни в Германии, ни в США — как Borgward и Glas) с техникой своего времени,
+   лицензионную модель народного класса — самую выгодную для своей страны машину из узлов, что уже есть на рынке, штат на четверть мощности и кассу на полгода работы завода.
+   Чего у него нет — имени: марку не знают, дилеров мало. */
+const LATE_PLANT={1960:2000,1973:2000,1985:3300};
+function latePlant(y){return Math.round(tabAt(LATE_PLANT,clamp(y,1960,1985))/50)*50;}
 function startPlan(pioneer,country,opt){const HS=(!START1895&&HERO_START[pioneer])||null,o=opt||{};
   const y=clamp(Math.round(o.y0!=null?+o.y0:HS?HS.y:1895),1895,END_Y-10),m=o.y0!=null?(o.m0||0):HS?(HS.m||0):0;
   const legacy=y===1895&&m===0&&!(HS&&(HS.cap||HS.cash));   // прежний старт: мастерская 1895 года
-  const vc=!legacy&&HS&&HS.vol?heroVolCap(pioneer,y,m):0,cap=legacy?3:(HS&&HS.cap)||Math.max(vc,eraCap(y,HS&&HS.kind));
-  return {y,m,HS,legacy,cap,big:cap>=BIG_CAP,cashEst:!legacy&&!!(HS&&HS.vol&&!HS.cash),cash:legacy?COUNTRIES[country].cash:(HS&&HS.cash)||eraCash(country,y),kind:(HS&&HS.kind)||null,rep:(HS&&HS.rep)||(HS&&HS.vol&&!legacy?VOL_REP:30),known:!legacy&&!!(HS&&HS.vol)};}
+  const late=!HS&&o.y0!=null&&y>=1960&&PIONEERS[pioneer]&&PIONEERS[pioneer].name==='Свой персонаж';   // 0.72: свой герой после 1960 года — малый завод
+  const vc=!legacy&&HS&&HS.vol?heroVolCap(pioneer,y,m):0,cap=legacy?3:late?latePlant(y):(HS&&HS.cap)||Math.max(vc,eraCap(y,HS&&HS.kind));
+  return {y,m,HS,legacy,late,cap,big:cap>=BIG_CAP,cashEst:!legacy&&(late||!!(HS&&HS.vol&&!HS.cash)),cash:legacy?COUNTRIES[country].cash:(HS&&HS.cash)||eraCash(country,y),kind:(HS&&HS.kind)||(late?'people':null),rep:(HS&&HS.rep)||(HS&&HS.vol&&!legacy?VOL_REP:30),known:!legacy&&!!(HS&&HS.vol)};}
 function startYearOf(pioneer){const HS=!START1895&&HERO_START[pioneer];return HS?HS.y:1895;}
 // год начала этой партии — для рекорда «за свои годы» и подписей
 function gameStartY(s){if(!s)return 1895;if(s.y0!=null)return Math.floor(s.y0);if(s.airStart!=null)return Math.floor(s.airStart);if(s.motoStart!=null)return Math.floor(s.motoStart);if(s.racer&&s.racer.start)return s.racer.start.y;return 1895;}
@@ -9214,7 +9233,7 @@ function startModel(s,ST,firstName){const m=s.models[0];m.launched=mi(s);
   if(L&&!(s.legends&&s.legends[L.id])){Object.assign(m,{name:(firstName||'').trim()||L.name,e:L.d.e,g:L.d.g,c:L.d.c,k:L.d.k,b:L.d.b,t:startTrim(s,L.d.t||KIND_TRIM[L.kind]||m.t),w:L.d.w,legend:L.id,paint:legendPaint(L,s.y)||m.paint});
     s.legends=s.legends||{};s.legends[L.id]={y:s.y,m:s.m,start:1};return L;}
   const R=startDesign(s,ST.kind);
-  if(R){const d=R.d;Object.assign(m,{e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t||KIND_TRIM[R.kind]||'t1',w:d.w});if(!(firstName||'').trim()&&START_NAME[R.kind])m.name=START_NAME[R.kind];}
+  if(R){const d=R.d;Object.assign(m,{e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t||KIND_TRIM[R.kind]||'t1',w:d.w});if(ST.late)m.lic=1;/* 0.72: модель малого завода — лицензионная: самая выгодная для своей страны машина из узлов, что уже продаются */if(!(firstName||'').trim()&&START_NAME[R.kind])m.name=START_NAME[R.kind];}
   return null;}
 // цена первой машины: не ниже выгодной по расчёту помощника — у маленькой фирмы себестоимость выше, чем у завода, и «цена класса» может оказаться ниже неё
 function startPrice(s,md,big){let p=refPrice(md,s),bp=0;try{const B=bestPriceFor(md,s);bp=(B&&B.price)||0;}catch(_){}
@@ -9308,6 +9327,14 @@ function exoticBy(s,c,models,ov,sportSize){const out={};if(yf(s)<EXOTIC.y||!(spo
 // dealersHome — не больше стольких дилеров дома (штучной машине не нужна сеть на всю страну); price — цена первой машины (оценка игры)
 {const ng1=newGame;newGame=function(pioneer){const r=ng1.apply(this,arguments);try{const HS=!START1895&&typeof HERO_START!=='undefined'&&HERO_START[pioneer];
     if(HS&&HS.exp&&G&&G.pioneer===pioneer){G.imp=G.imp||{};for(const c in HS.exp){if(c===G.country||!COUNTRIES[c])continue;G.imp[c]=Math.max(G.imp[c]||0,1);G.dealers[c]=Math.max(G.dealers[c]||0,HS.exp[c]);}}
+    // 0.72: малый завод своего героя — лицензионная модель и её цена. Кандидаты: машина, подобранная по рынку года, и типичные машины соперников
+    // народного и среднего класса; берётся та, что при выпуске этого завода даёт больше прибыли; цена — та, при которой спрос равен выпуску.
+    if(G&&G.lateStart&&G.models[0]){const md=G.models[0],keep={};PART_KEYS.concat(['t']).forEach(k=>keep[k]=md[k]);const C=[keep];
+      for(const k of ['people','middle']){try{const d=rivalDesign(k,G.y);if(d&&d.e)C.push({e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,w:d.w,t:d.t||KIND_TRIM[k]||md.t});}catch(_){}}
+      let best=null;for(const c of C){Object.assign(md,c);try{md.vol=Math.round(capEff(G)/Math.max(0.2,complexity(md)));}catch(_){}md.price=Math.round(refPrice(md,G)/10)*10;let v=-1e18;
+        for(let i=0;i<10;i++){try{BP_CACHE.clear();}catch(_){}let B=null;try{B=bestPriceFor(md,G);}catch(_){}if(!B||!B.price)break;v=B.v;if(B.price===md.price)break;md.price=B.price;}
+        if(!best||v>best.v)best={c,v,price:md.price,vol:md.vol};}
+      if(best){Object.assign(md,best.c);md.price=best.price;md.vol=best.vol;md.lic=1;try{if(G.y>=1961&&typeof normFree==='function')normFree(G,md);}catch(_){}}}
     if(HS&&G&&G.pioneer===pioneer){if(HS.dealersHome)G.dealers[G.country]=Math.min(G.dealers[G.country]||1,HS.dealersHome);if(HS.price&&G.models[0])G.models[0].price=HS.price;}}catch(e){console.warn('heroExp',e);}return r;};}
 
 /* ================= EVENTS ================= */
@@ -9478,7 +9505,7 @@ function resolve(key){
   if(key==='qRecall'||key==='qDeny')qualityResolve(s,key);
   if(/^rdfix:/.test(key))fixStart(s,key.slice(6));
   if(/^rec:/.test(key)&&recResolve(s,key))return;if(/^tr:/.test(key)&&trialResolve(s,key))return;   // 0.51, этап 6
-  if(/^own:/.test(key))ownEvent(s,key);if(/^pat:/.test(key))patEvent(s,key);if(/^norm:/.test(key)&&typeof normEvent==='function')normEvent(s,key);
+  if(/^own:/.test(key))ownEvent(s,key);if(/^pat:/.test(key))patEvent(s,key);if(/^norm:/.test(key)&&typeof normEvent==='function')normEvent(s,key);if(/^anti:/.test(key)&&typeof antiEvent==='function')antiEvent(s,key);
   if(/^eng:/.test(key))engResolve(s,key);if(/^sh:/.test(key))shResolve(s,key);if(/^fund:/.test(key))fundResolve(s,key);   // 0.51, этап 5б: главный конструктор, особый дивиденд   // 0.51, этап 4в: патент, лицензия, иск, заказ министерства
   if(key==='rescueYes'||key==='rescueNo'){rescueResolve(s,key);}
   if(key==='carDesign'){s.pending.shift();s.ui=s.ui||{};s.ui.line='car';tab='models';save();render();openDesigner();return;}
@@ -10686,7 +10713,7 @@ function jpLawCheck(s,t){if(s.soviet||s.mode==='racer')return;const S=s.occSeen;
       text:`Кто делает больше 3000 машин в год с мотором больше 750 см³, должен получить лицензию. Дают её только японским фирмам; иностранные сборочные заводы Ford и GM расти больше не могут. Тоёда подал заявку 23 июля и получил лицензию 19 сентября 1936 года, вместе с Ниссаном.\n${ok?`Цеха «${s.company}» уже на это способны — лицензию дадут.`:`Лицензию дадут, когда завод сможет делать 250 машин в месяц; пока «${s.company}» делает меньше.`} Без лицензии больших машин — не больше 250 в месяц, малолитражки — сколько угодно.`},true);}
   if(s.jpLicWant&&!s.jpLic&&capEff(s)>=JP_LAW.cap){s.jpLic=1;addLog(`«${s.company}» получила лицензию по закону об автомобильной промышленности.`,'hist');}}
 // план выпуска: без лицензии — не больше 250 больших машин в месяц
-function occWant(s,act,want){if(s.country!=='jp'||s.jpLic||s.soviet||w2T(s)<ymT(JP_LAW.a))return;const big=md=>{const e=byId(ENGINES,md.e);return e&&e.hp>JP_LAW.hp&&!isMoto(md);};
+function occWant(s,act,want){if(s.country!=='jp'||s.jpLic||s.soviet||w2T(s)<ymT(JP_LAW.a))return;if(s.y>=1946)return;/* 0.72: закон 1936 года — довоенный и военный; после войны в отрасль свободно вошли Suzuki (1955), Subaru (1958), Mazda (1960), Honda (1963). Прежде потолок 250 машин в месяц без лицензии действовал вечно: японская фирма без лицензии и в 1985 году не могла выпускать больше (год отмены — 1945-й, по памяти) */const big=md=>{const e=byId(ENGINES,md.e);return e&&e.hp>JP_LAW.hp&&!isMoto(md);};
   const tot=act.reduce((a,md,i)=>a+(big(md)?want[i]:0),0);if(tot>JP_LAW.cap){const k=JP_LAW.cap/tot;act.forEach((md,i)=>{if(big(md))want[i]=Math.floor(want[i]*k);});}}
 function occResolve(s,key){const a=key.split(':');
   if(a[0]==='jp'){s.jpLicWant=1;if(capEff(s)>=JP_LAW.cap){s.jpLic=1;addLog(`«${s.company}» получила лицензию по закону об автомобильной промышленности.`,'hist');}s.pending.shift();save();render();return true;}
@@ -10978,6 +11005,62 @@ WORLD.push(
     ch:[['Подвести итоги','wY2kA'],['Работать дальше','wY2kB']],
     res:{wY2kA:s=>'«{co}» встречает новый век.',wY2kB:s=>'«{co}» встречает новый век за работой.'}});
 
+/* ================= 0.72: АНТИМОНОПОЛЬНОЕ ПРАВО США (слово автора 7 декабря 2026 года: «как в реальной жизни») =================
+   Что было в истории (источники — claude/issledovanie-0.72-antimonopoliya-novichki.md):
+   • 1945, дело Alcoa, судья Лернед Хэнд: доля выше 90% — монополия; «сомнительно, чтобы хватило шестидесяти или шестидесяти четырёх
+     процентов»; трети — заведомо мало. Саму Alcoa не разделили: к 1950 году в отрасль вошли Reynolds и Kaiser, суд ограничился надзором на пять лет.
+   • 1954–1956: General Motors держит 50–55% рынка. Министерство юстиции ведёт расследование отрасли, сенатская подкомиссия по монополиям
+     слушает дело; по газетам, готовили выделение Chevrolet (40% выпуска GM) и ещё одного-двух отделений. Иск так и не подали.
+   • 1957: Верховный суд велел Du Pont расстаться с пакетом акций General Motors.
+   В игре — только то, что отсюда следует, и только в США (в Европе и Японии «национальных чемпионов» не делили: Fiat, British Leyland, Proton):
+     доля рынка страны за год от 50% — расследование, покупать соперников дома нельзя;
+     от 60% два года подряд — иск о разделе: выделить самое большое отделение (модель с её цехами и дилерами) или судиться;
+     суд идёт пять лет (Alcoa: 1945–1950); если к решению доля ниже 60% — раздела нет, пять лет надзора; если нет — раздел по приговору.
+   Выделенное отделение остаётся на рынке соперником: в логит-модели спроса это прибавка к «массе» соперников класса, равная его прежней доле. */
+const ANTI={c:'us',y0:1945,look:0.5,suit:0.6,per:0.9,months:24,trial:60,sup:60,rest:120};
+function antiOn(s){return !!s&&s.country===ANTI.c&&s.y>=ANTI.y0&&!s.soviet&&!s.racer&&!s.over;}
+function antiShare(s){const L=((s.hist&&s.hist.share)||[]).slice(-12);return L.length>=6?L.reduce((a,b)=>a+b,0)/L.length/100:0;}   // в истории партии доля записана в процентах
+function antiPct(x){return Math.round(x*100)+'%';}
+// самое большое отделение: легковая модель с наибольшими продажами дома
+function antiLine(s){const c=s.country,L=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&!isTruck(m)&&(!m.only||m.only===c));if(L.length<2)return null;
+  const hs=m=>(m.soldBy&&m.soldBy[c])||0;L.sort((a,b)=>hs(b)-hs(a));const md=L[0];if(!(hs(md)>0))return null;
+  const cx=m=>(m.lastMade||0)*(typeof complexity==='function'?complexity(m):1),all=s.models.filter(m=>m.status==='prod').reduce((a,m)=>a+cx(m),0);
+  const g=segOf(md),z=s.last&&s.last.mk&&s.last.mk[c]&&s.last.mk[c].segs&&s.last.mk[c].segs[g],size=(z&&z.size)||0;
+  return {md,g,f:clamp(all>0?cx(md)/all:0.4,0.15,0.6),sL:size>0?clamp(hs(md)/size,0,0.9):0,sP:size>0?clamp((z.you||0)/size,0,0.95):0};}
+function antiPay(s,L,forced){return Math.round((s.plantVal||0)*L.f*(forced?0.5:1)/1000)*1000;}
+function antiSplit(s,forced){const L=antiLine(s),A=s.anti,t=mi(s);if(!L){A.st='sup';A.until=t+ANTI.sup;return null;}const md=L.md,pay=antiPay(s,L,forced),c=s.country;
+  md.status='off';md.stock=0;md.backlog=0;md.spun=1;s.cap=Math.max(3,Math.round(s.cap*(1-L.f)));s.plantVal=Math.round((s.plantVal||0)*(1-L.f));s.workers=Math.max(6,Math.round(s.workers*(1-L.f)));
+  s.dealers[c]=Math.max(1,Math.round(dealerCount(s,c)*(1-L.f/2)));s.cash+=pay;
+  // бывшее отделение — новый соперник класса: его доля sL переходит в массу соперников (доля соперников была 1 − sP)
+  const k=-Math.log(1+L.sL/Math.max(0.05,1-L.sP));s.wfx=s.wfx||[];s.wfx.push({c,g:L.g,k,from:t,until:(END_Y-1895)*12+12,why:'бывшее отделение «'+md.name+'» — теперь соперник',flat:1,anti:1});
+  A.st='sup';A.until=t+ANTI.rest;A.n=0;A.split={y:s.y,name:md.name,f:L.f,pay,forced:forced?1:0};if(typeof repAdd==='function')try{repAdd(s,forced?-3:0);}catch(_){}
+  addLog(`Раздел компании: «${md.name}» с цехами (${antiPct(L.f)} мощностей) и частью дилеров — отдельная фирма. В кассу — ${money(pay)}.`,forced?'bad':'hist');return {L,pay};}
+function antiMonth(s,r){if(!antiOn(s))return;const A=s.anti=s.anti||{st:'none',n:0},t=mi(s),sh=antiShare(s);
+  try{if(typeof isWar==='function'&&isWar(s.y,s.m,s.country))return;}catch(_){}
+  if(A.st==='sup'){if(t>=A.until){A.st='none';A.n=0;}return;}
+  if(A.st==='trial'){if(t<A.end)return;
+    if(sh>=ANTI.suit){const R=antiSplit(s,true);s.pending.push({kicker:'Суд',sad:1,title:'Приговор: компанию разделить',deck:`Доля рынка — ${antiPct(sh)}`,text:`Пять лет суда кончились не в вашу пользу: доля «${s.company}» по-прежнему ${antiPct(sh)}, новых сильных соперников не появилось. Суд постановил выделить самое большое отделение${R?` — «${R.L.md.name}» с цехами и частью дилеров; за имущество назначено ${money(R.pay)}, половина оценки`:''}. Теперь это отдельная фирма и ваш соперник.`,choices:[['Понятно','anti:ok']]});}
+    else{A.st='sup';A.until=t+ANTI.sup;A.n=0;s.pending.push({kicker:'Суд',title:'Дело о монополии закрыто',deck:`Доля рынка — ${antiPct(sh)}`,text:`К решению суда доля «${s.company}» опустилась ниже шестидесяти процентов — как у Alcoa в 1950 году, когда рядом выросли Reynolds и Kaiser. Раздела не будет; пять лет суд следит за рынком, покупать соперников дома в эти годы нельзя.`,choices:[['Понятно','anti:ok']]});}
+    return;}
+  if(A.st==='none'){if(sh>=ANTI.look){A.st='watch';A.t0=t;A.n=0;
+      s.pending.push({kicker:'Вашингтон',title:'Министерство юстиции: «не слишком ли велик?»',deck:`Доля «${s.company}» на рынке страны — ${antiPct(sh)}`,
+        text:`Антимонопольный отдел министерства юстиции начал расследование, сенатская подкомиссия по монополиям назначила слушания — как в 1954–1956 годах, когда General Motors держала больше половины рынка.\nЧто говорит закон. В деле Alcoa (1945) судья Хэнд записал: доля выше девяноста процентов — монополия; «сомнительно, чтобы хватило шестидесяти или шестидесяти четырёх»; трети — заведомо мало.\nЧто это значит для вас. Пока идёт расследование, покупать соперников дома нельзя. Если доля два года продержится от шестидесяти процентов — подадут иск о разделе компании. Удержаться ниже можно ценой и числом дилеров.`,choices:[['Понятно','anti:ok']]});}
+    return;}
+  if(A.st==='watch'){if(sh<ANTI.look-0.05&&t-(A.t0||0)>=24){A.st='none';A.n=0;addLog('Министерство юстиции закрыло расследование: доля компании на рынке страны ниже половины.','good');return;}
+    A.n=sh>=ANTI.suit?(A.n||0)+1:0;if(A.n<ANTI.months)return;const L=antiLine(s);if(!L){A.n=0;return;}A.st='suit';A.n=0;
+    s.pending.push({kicker:'Вашингтон',sad:1,title:'Иск о разделе компании',deck:`Соединённые Штаты против «${s.company}» · доля рынка ${antiPct(sh)}`,
+      text:`Министерство юстиции подало иск по закону Шермана: два года подряд «${s.company}» продаёт больше шестидесяти процентов машин страны. Требование — выделить самое большое отделение, «${L.md.name}», с его цехами (${antiPct(L.f)} мощностей) и частью дилеров в отдельную фирму. Так в пятидесятые готовили выделение Chevrolet из General Motors.\nСогласиться — отделение уходит сейчас, за имущество платят полную оценку: ${money(antiPay(s,L,false))}.\nСудиться — процесс займёт пять лет. Если к решению доля будет ниже шестидесяти процентов, раздела не будет; если нет — отделение выделят по приговору, за половину оценки.`,
+      choices:[[`Согласиться: выделить «${L.md.name}»`,'anti:split'],['Судиться — пять лет','anti:fight']]});}}
+function antiEvent(s,key){const A=s.anti;if(!A)return;if(key==='anti:split'&&A.st==='suit')antiSplit(s,false);
+  else if(key==='anti:fight'&&A.st==='suit'){A.st='trial';A.end=mi(s)+ANTI.trial;addLog('Компания оспаривает иск о разделе: суд продлится пять лет. Решит доля рынка к его концу.','hist');}}
+// покупка соперника дома под расследованием, судом и надзором запрещена
+function antiDealBlock(s,c){const A=s&&s.anti;return A&&A.st&&A.st!=='none'&&c===s.country&&antiOn(s)?'антимонопольный надзор: покупать соперников дома нельзя':'';}
+// строка помощнику и игроку
+function antiTip(s){if(!antiOn(s)||!s.anti)return null;const A=s.anti,sh=antiShare(s);
+  if(A.st==='watch')return `Доля рынка страны — ${antiPct(sh)}. Идёт расследование министерства юстиции: от 60% два года подряд — иск о разделе компании${A.n?` (уже ${A.n} мес. из 24)`:''}. Ниже черты держат цена и число дилеров.`;
+  if(A.st==='trial')return `Суд о разделе компании — до ${dstrOf?dstrOf(A.end):''}. Доля сейчас ${antiPct(sh)}: если к решению она ниже 60% — раздела не будет.`;return null;}
+function dstrOf(t){const y=1895+Math.floor(t/12),m=t%12;return (typeof MONTHS_GEN!=='undefined'?MONTHS_GEN[m]:MONTHS[m].toLowerCase())+' '+y+' года';}
+
 /* ================= RACE CALENDAR, DRIVERS ================= */
 function driverFee(d,s){return Math.round(600*cpi(s)*(1+T(s)*0.08)*(0.4+d.sk*d.sk*1.8)*bn('drvFee')/50)*50;}
 function driverSalary(d,s){return Math.round(45*cpi(s)*(1+T(s)*0.05)*(0.4+d.sk*1.4)*bn('drvFee')/5)*5;}
@@ -11098,7 +11181,8 @@ function step(){
   try{legalMonth(s,r);}catch(e){console.warn(e);}   // 0.22: патенты и суды
   try{ownMonth(s,r);}catch(e){console.warn('own',e);}
   try{if(typeof patMonth==='function')patMonth(s,r);}catch(e){console.warn('pat',e);}
-  try{if(typeof normsMonth==='function')normsMonth(s,r);}catch(e){console.warn('norms',e);}   // 0.61: патенты на узлы истории и узлы фирм
+  try{if(typeof normsMonth==='function')normsMonth(s,r);}catch(e){console.warn('norms',e);}
+  try{if(typeof antiMonth==='function')antiMonth(s,r);}catch(e){console.warn('anti',e);}   // 0.72: антимонопольное право США   // 0.61: патенты на узлы истории и узлы фирм
   try{recMonth(s,r);trialsMonth(s,r);}catch(e){console.warn('rec/trials',e);}   // 0.51, этап 6: рекорды по истории, испытания ведомств   // 0.51, этап 4в: опыт, свои авиамоторы, патенты на свои узлы (16c-own.js)
   r.rdp=s.rdPaid||0;s.rdPaid=0;r.prm=s.promoPaid||0;s.promoPaid=0;invMonth(s,r);r.rd=rdUpkeep(s)+r.rdp+kitUpkeep(s,'kb');r.drv=driverPayroll(s);r.team=teamUpkeep(s)+kitUpkeep(s,'team');   // 0.22: проекты КБ оплачены при старте — здесь только в отчёт
   // конструкторское бюро: каждый проект продвигается каждый месяц
@@ -13238,7 +13322,9 @@ function bestPriceFor(md,s){const key=md.id+'|'+mi(s)+'|'+md.price+'|'+PART_KEYS
   // (но не больше, чем завод может сделать этой модели: иначе цена растёт по кругу, а машин всё меньше)
   // 0.33: завод один: на эту модель приходится её доля занятых мест (по трудоёмкости), в штуках этой модели
   const act=(s.models||[]).filter(m=>m.status==='prod'),used=act.reduce((a,m)=>a+(m.lastMade||0)*complexity(m),0),capM=capEff(s)/Math.max(0.01,complexity(md))*(used>0?(md.lastMade||0)*complexity(md)/used:1/Math.max(1,act.length));
-  const lim=(md.lostS||0)+(md.lostD||0)>0.5?Math.max(1,(md.lastSold||0)*1.15,capM*0.95):Infinity,top=Math.max(md.price,Math.round(refPrice(md,s)*1.45/10)*10);
+  /* 0.72: у нового завода (свой герой после 1960 года) цену считают по тому, что завод может сделать: иначе первая машина шла за полцены класса —
+     «при выпуске, который даст эта цена», сто тысяч в месяц при заводе на три, — и каждая продавалась в убыток */
+  const lim=(md.lostS||0)+(md.lostD||0)>0.5?Math.max(1,(md.lastSold||0)*1.15,capM*0.95):(s.lateStart&&capM>0?Math.max((md.lastSold||0)*1.15,capM*1.2):Infinity),top=Math.max(md.price,Math.round(refPrice(md,s)*1.45/10)*10);
   const ship=shipCost(s),ck=techLv(s,'credit')?1.15:1,oth=act.filter(m=>m.id!==md.id).map(m=>({m,uc:unitCost(m,s)})),dm=dMargin(s);
   // 0.18: прибыль всей марки — дешёвая модель забирает покупателей у ваших же моделей (каннибализация)
   // 0.21: за границей — своя доставка, доля импортёра, курс; по лицензии — только доля цены
@@ -13305,6 +13391,7 @@ function adviceList(s){
   const T=[],L=s.last,act=s.models.filter(m=>m.status==='prod'),dev=s.models.filter(m=>m.status==='dev'),lim=debtLimit(s),home=s.country;
   const add=(p,icon,text,btn,run,tab)=>T.push({p,icon,text,btn,run,tab});
   if(s.over)return T;
+  try{const at=typeof antiTip==='function'?antiTip(s):null;if(at)add(90,'⚖️',at,null,null,'market');}catch(_){}   // 0.72: антимонопольное расследование и суд
   // 0.61: война — что происходит с заводом и где это видно (вместо советов «постройте цех», «снимите модель»)
   try{if(typeof w2Quiet==='function'&&w2Quiet(s)&&L&&L.milCap>0){const W=w2Of(s),ban=w2Ban(s,W);add(58,'🎖',`Завод работает на армию: за ${L.label||'месяц'} оплачено ${money(L.mil||0)}, из них сверх издержек — ${money(L.milFee||0)}.${ban?' Легковые для частных покупателей запрещены — гражданские модели ждут мира.':''}`,'Что сдано армии',()=>{tab='plant';return 'sec-mil';},'plant');}}catch(e){console.warn('war advice',e);}
   // 0.61 (слово автора: «когда происходят боевые миссии, иметь возможность в них поучаствовать… эта функция в какой-то момент исчезла»):
@@ -24945,7 +25032,7 @@ function advHTML(s){let L=[];try{L=advList(s);}catch(e){console.warn('adv',e);}i
     ${F.lines.length||F.fresh.length?`<div class="label" style="margin-top:10px">В моде</div><p class="small" style="margin-top:4px">${F.lines.map(capF).join('. ')}${F.lines.length?'.':''}${F.fresh.length?` Новое за три года: ${F.fresh.join(', ')}.`:''}</p>`:''}`;}
 
 /* ================= MAIN MENU ================= */
-const GAME_VER='0.71';
+const GAME_VER='0.72';
 const MS=document.getElementById('menuScreen');
 function showMainMenu(){
   stopAuto&&stopAuto();closeSheet();closePaper();document.querySelector('.wrap').hidden=true;document.querySelector('.bar-nav').hidden=true;

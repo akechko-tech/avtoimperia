@@ -104,7 +104,8 @@ function step(){
   try{legalMonth(s,r);}catch(e){console.warn(e);}   // 0.22: патенты и суды
   try{ownMonth(s,r);}catch(e){console.warn('own',e);}
   try{if(typeof patMonth==='function')patMonth(s,r);}catch(e){console.warn('pat',e);}
-  try{if(typeof normsMonth==='function')normsMonth(s,r);}catch(e){console.warn('norms',e);}   // 0.61: патенты на узлы истории и узлы фирм
+  try{if(typeof normsMonth==='function')normsMonth(s,r);}catch(e){console.warn('norms',e);}
+  try{if(typeof antiMonth==='function')antiMonth(s,r);}catch(e){console.warn('anti',e);}   // 0.72: антимонопольное право США   // 0.61: патенты на узлы истории и узлы фирм
   try{recMonth(s,r);trialsMonth(s,r);}catch(e){console.warn('rec/trials',e);}   // 0.51, этап 6: рекорды по истории, испытания ведомств   // 0.51, этап 4в: опыт, свои авиамоторы, патенты на свои узлы (16c-own.js)
   r.rdp=s.rdPaid||0;s.rdPaid=0;r.prm=s.promoPaid||0;s.promoPaid=0;invMonth(s,r);r.rd=rdUpkeep(s)+r.rdp+kitUpkeep(s,'kb');r.drv=driverPayroll(s);r.team=teamUpkeep(s)+kitUpkeep(s,'team');   // 0.22: проекты КБ оплачены при старте — здесь только в отчёт
   // конструкторское бюро: каждый проект продвигается каждый месяц

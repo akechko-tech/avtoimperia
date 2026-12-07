@@ -381,7 +381,7 @@ function autoDesignRun(kind,s,base,R){
   if(overpower(md))md=fit(md)||md;
   let bestV=designValue(md,s,R);
   for(let pass=0;pass<2;pass++)for(const k of PART_KEYS){const arr=PART_CATS.find(c=>c.k===k).arr();let bx=null;
-    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;if(s.y>=1961&&(x.y||1895)<s.y-35&&!x.own)continue;/* игра до 2000 года: деталь старше тридцати пяти лет в подбор не идёт — каталог вырос втрое, а на новой машине её не ставят */const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
+    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;if(s.y>=1961&&(x.y||1895)<s.y-35&&!x.own)continue;if(x.heavy&&k!=='b'&&!((byId(BODIES,md.b)||{}).truck))continue;/* 0.72: грузовой мотор и рама тяжёлого грузовика — не для легковой (подбор ставил 90-сильную «шестёрку» грузовика в народную машину) *//* игра до 2000 года: деталь старше тридцати пяти лет в подбор не идёт — каталог вырос втрое, а на новой машине её не ставят */const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
     if(bx)md=bx;}
   // 0.30: оснащение — всё, что покупатели класса уже ждут, и то, что окупается
   try{md.eq=eqAuto(md,kindSeg(kind),s);}catch(_){md.eq=[];}
@@ -600,6 +600,7 @@ function newGame(pioneer,country,company,diff,firstName,opt){
      hist:{cash:[],sales:[],market:[],profit:[],share:[]},peak:{year:0,share:{}},yearSold:0,last:null,log:[],pending:[],seen:{},over:false};
   if(DIF().helper)G.helper={on:1};
   if(!ST.legacy){G.y0=ST.y+ST.m/12;startTech(G,ST.y,ST.big);}
+  if(ST.late)G.lateStart=1;   // 0.72: малый завод своего героя после 1960 года
   // места большого завода — так, чтобы с его техникой выходил выпуск из источника (поток и станки умножают выпуск на место)
   if(!ST.legacy&&ST.big){try{const k=capEff(G)/G.cap;if(k>1.01)G.cap=Math.max(BIG_CAP,Math.round(ST.cap/k));}catch(e){console.warn('startCap',e);}}
   G.plantVal=G.cap*capUnitCost(G);
@@ -618,6 +619,7 @@ function newGame(pioneer,country,company,diff,firstName,opt){
   if(!ST.legacy&&ST.big){try{G.workers=Math.max(6,Math.ceil(hoursPerCar(md,G)*capEff(G)*START_STAFF_K/hoursPerWorker(G)));}catch(e){console.warn('startStaff',e);}}
   md.price=ST.legacy?Math.round(refPrice(md,G)/10)*10:startPrice(G,md,ST.big);
   G.dealers[country]=ST.legacy?Math.max(1,Math.round(dealerNeed(country,G)/3)):startDealers(G,country);
+  if(ST.late){try{G.dealers[country]=Math.max(10,Math.min(G.dealers[country],Math.round(capEff(G)/15)));}catch(_){}}   // 0.72: дилеров — под выпуск завода (около пятнадцати машин на дилера в месяц), а не под кассу
   G.fleet={};G.mkY={};for(const c in COUNTRIES){G.fleet[c]=fleetHist(c,yf(G));const R=mkCountry(c,G,[]);G.mkY[c]=SEGK.reduce((a,g)=>a+R.segs[g].inc,0)*12/SEASON[0];}
   G.maV=30;try{awInit(G,true);}catch(_){}
   const P=PIONEERS[pioneer];

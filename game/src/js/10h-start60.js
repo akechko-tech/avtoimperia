@@ -22,11 +22,21 @@ const BIG_CAP=100,BIG_TECH_LAG=2,START_STAFF_K=0.25,START_CASH_M=3;
 const VOL_REP=50;
 // (с 1919 года машины продают в рассрочку — деньги покупателей приходят месяцами, и фирме нужно ещё столько же на оборот)
 function startCashEst(s,md){return START_CASH_M*((s.tech&&s.tech.credit)?2:1)*capEff(s)*unitCost(md,s);}
+/* 0.72 (слово автора 7 декабря 2026 года: «малый завод, всё должно соответствовать духу времени: приходили не с нулём в кармане, а с капиталом,
+   технологией, командой»). После 1960 года новая марка — это не мастерская, а завод под проверенную модель: Hyundai в 1968 году начал со сборки
+   Ford Cortina; Maruti в 1983-м — с Suzuki, план 20 тысяч машин в первый год и 40 тысяч во второй; Proton в 1985-м — с Mitsubishi Lancer;
+   DeLorean в 1981-м — завод на две с половиной тысячи рабочих за 200 миллионов долларов, безубыточность — 10–12 тысяч машин в год.
+   Свой герой 1960, 1973 и 1985 года получает: завод на 24, 24 и 40 тысяч машин в год (оценка игры по этим примерам; меньший завод 1960 года не окупал себя ни в Германии, ни в США — как Borgward и Glas) с техникой своего времени,
+   лицензионную модель народного класса — самую выгодную для своей страны машину из узлов, что уже есть на рынке, штат на четверть мощности и кассу на полгода работы завода.
+   Чего у него нет — имени: марку не знают, дилеров мало. */
+const LATE_PLANT={1960:2000,1973:2000,1985:3300};
+function latePlant(y){return Math.round(tabAt(LATE_PLANT,clamp(y,1960,1985))/50)*50;}
 function startPlan(pioneer,country,opt){const HS=(!START1895&&HERO_START[pioneer])||null,o=opt||{};
   const y=clamp(Math.round(o.y0!=null?+o.y0:HS?HS.y:1895),1895,END_Y-10),m=o.y0!=null?(o.m0||0):HS?(HS.m||0):0;
   const legacy=y===1895&&m===0&&!(HS&&(HS.cap||HS.cash));   // прежний старт: мастерская 1895 года
-  const vc=!legacy&&HS&&HS.vol?heroVolCap(pioneer,y,m):0,cap=legacy?3:(HS&&HS.cap)||Math.max(vc,eraCap(y,HS&&HS.kind));
-  return {y,m,HS,legacy,cap,big:cap>=BIG_CAP,cashEst:!legacy&&!!(HS&&HS.vol&&!HS.cash),cash:legacy?COUNTRIES[country].cash:(HS&&HS.cash)||eraCash(country,y),kind:(HS&&HS.kind)||null,rep:(HS&&HS.rep)||(HS&&HS.vol&&!legacy?VOL_REP:30),known:!legacy&&!!(HS&&HS.vol)};}
+  const late=!HS&&o.y0!=null&&y>=1960&&PIONEERS[pioneer]&&PIONEERS[pioneer].name==='Свой персонаж';   // 0.72: свой герой после 1960 года — малый завод
+  const vc=!legacy&&HS&&HS.vol?heroVolCap(pioneer,y,m):0,cap=legacy?3:late?latePlant(y):(HS&&HS.cap)||Math.max(vc,eraCap(y,HS&&HS.kind));
+  return {y,m,HS,legacy,late,cap,big:cap>=BIG_CAP,cashEst:!legacy&&(late||!!(HS&&HS.vol&&!HS.cash)),cash:legacy?COUNTRIES[country].cash:(HS&&HS.cash)||eraCash(country,y),kind:(HS&&HS.kind)||(late?'people':null),rep:(HS&&HS.rep)||(HS&&HS.vol&&!legacy?VOL_REP:30),known:!legacy&&!!(HS&&HS.vol)};}
 function startYearOf(pioneer){const HS=!START1895&&HERO_START[pioneer];return HS?HS.y:1895;}
 // год начала этой партии — для рекорда «за свои годы» и подписей
 function gameStartY(s){if(!s)return 1895;if(s.y0!=null)return Math.floor(s.y0);if(s.airStart!=null)return Math.floor(s.airStart);if(s.motoStart!=null)return Math.floor(s.motoStart);if(s.racer&&s.racer.start)return s.racer.start.y;return 1895;}
@@ -58,7 +68,7 @@ function startModel(s,ST,firstName){const m=s.models[0];m.launched=mi(s);
   if(L&&!(s.legends&&s.legends[L.id])){Object.assign(m,{name:(firstName||'').trim()||L.name,e:L.d.e,g:L.d.g,c:L.d.c,k:L.d.k,b:L.d.b,t:startTrim(s,L.d.t||KIND_TRIM[L.kind]||m.t),w:L.d.w,legend:L.id,paint:legendPaint(L,s.y)||m.paint});
     s.legends=s.legends||{};s.legends[L.id]={y:s.y,m:s.m,start:1};return L;}
   const R=startDesign(s,ST.kind);
-  if(R){const d=R.d;Object.assign(m,{e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t||KIND_TRIM[R.kind]||'t1',w:d.w});if(!(firstName||'').trim()&&START_NAME[R.kind])m.name=START_NAME[R.kind];}
+  if(R){const d=R.d;Object.assign(m,{e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t||KIND_TRIM[R.kind]||'t1',w:d.w});if(ST.late)m.lic=1;/* 0.72: модель малого завода — лицензионная: самая выгодная для своей страны машина из узлов, что уже продаются */if(!(firstName||'').trim()&&START_NAME[R.kind])m.name=START_NAME[R.kind];}
   return null;}
 // цена первой машины: не ниже выгодной по расчёту помощника — у маленькой фирмы себестоимость выше, чем у завода, и «цена класса» может оказаться ниже неё
 function startPrice(s,md,big){let p=refPrice(md,s),bp=0;try{const B=bestPriceFor(md,s);bp=(B&&B.price)||0;}catch(_){}
