@@ -55,7 +55,7 @@
       models:[[1954,'Tata-Mercedes-Benz L312','Tata Motors'],[1986,'Tata 407','Tata Motors'],[1991,'Tata Sierra','Tata Sierra'],[1998,'Tata Indica','Tata Indica']]},
     {n:'Ashok Leyland',since:1955,mix:{truck:1},v:{1955:1},a60:{1955:.1,1960:.25,1970:.25,1980:.25,1990:.25,2000:.22},new60:1,models:[[1955,'Leyland Comet','Ashok Leyland']]},
     {n:'Maruti',since:1983,mix:{people:1},v:{1983:1},a60:{1984:.25,1985:.5,1990:.62,1995:.75,1997:.8,1998:.75,2000:.55},new60:1,models:[[1983,'Maruti 800','Maruti 800'],[1993,'Maruti Zen','Maruti Zen'],[1994,'Maruti Esteem','Maruti Esteem']]},
-    {n:'Новые заводы: Hyundai, Daewoo, Honda, Ford',since:1995,mix:{people:.7,middle:.3},v:{1995:1},a60:{1995:.05,1997:.1,1998:.15,2000:.3},new60:1,models:[[1995,'Daewoo Cielo','Daewoo Cielo'],[1998,'Hyundai Santro','Hyundai Atos']]}];
+    {n:'Новые заводы: Hyundai, Daewoo, Honda, Ford',imp:1,since:1995,mix:{people:.7,middle:.3},v:{1995:1},a60:{1995:.05,1997:.1,1998:.15,2000:.3},new60:1,models:[[1995,'Daewoo Cielo','Daewoo Cielo'],[1998,'Hyundai Santro','Hyundai Atos']]}];
   for(const c of ['kr','cn','in'])COMPS[c].forEach(cp=>{cp.c60=c;cp.est60=Object.keys(cp.a60||{}).map(Number);cp.new2000=1;});
   // --- мотоциклы
   Object.assign(MOTO_SIDE,{kr:{1929:0},cn:{1929:0.3},in:{1900:0,1929:0.05}});

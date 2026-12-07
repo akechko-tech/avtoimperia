@@ -109,5 +109,5 @@ const HERO_BRAND={packard:['us','Packard'],leland:['us','Cadillac'],dodge:['us',
   erikson:['se','Scania-Vabis'],volvo:['se','Volvo'],laurin:['cz','Škoda'],ledwinka:['cz','Tatra'],janecek:['cz','Jawa'],hashimoto:['jp','Nissan'],toyoda:['jp','Toyota']};
 const HERO_MBRAND={hendee:['us','Indian'],harley:['us','Harley-Davidson'],bettmann:['uk','Triumph'],laurin:['cz','Laurin & Klement'],janecek:['cz','Jawa'],honda:['jp','Honda']};
 // годы старта «своего персонажа»: игрок выбирает сам (решение автора 24 ноября 2026)
-const START_ERAS={1895:'первые мастерские',1900:'машина входит в моду',1905:'сотни фирм',1910:'конвейер на пороге',1919:'после войны',1924:'рассрочка и закрытый кузов',1930:'депрессия',1946:'после второй войны'};
+const START_ERAS={1895:'первые мастерские',1900:'машина входит в моду',1905:'сотни фирм',1910:'конвейер на пороге',1919:'после войны',1924:'рассрочка и закрытый кузов',1930:'депрессия',1946:'после второй войны',1960:'малолитражки и «мускулы»',1973:'нефтяной кризис',1985:'роботы и электроника'};
 var START1895=false;   // проверки прежних наборов начинают в 1895 году, как до этапа 5 (game/test/harness.js ставит true)

@@ -381,7 +381,7 @@ function autoDesignRun(kind,s,base,R){
   if(overpower(md))md=fit(md)||md;
   let bestV=designValue(md,s,R);
   for(let pass=0;pass<2;pass++)for(const k of PART_KEYS){const arr=PART_CATS.find(c=>c.k===k).arr();let bx=null;
-    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
+    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;if(s.y>=1961&&(x.y||1895)<s.y-35&&!x.own)continue;/* игра до 2000 года: деталь старше тридцати пяти лет в подбор не идёт — каталог вырос втрое, а на новой машине её не ставят */const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
     if(bx)md=bx;}
   // 0.30: оснащение — всё, что покупатели класса уже ждут, и то, что окупается
   try{md.eq=eqAuto(md,kindSeg(kind),s);}catch(_){md.eq=[];}
