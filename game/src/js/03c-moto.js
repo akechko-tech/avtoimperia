@@ -116,7 +116,7 @@ RIVAL_CAR.moside=[[1896,'Трицикл с прицепом',{e:'me1',g:'mt1',c:
 function isMotoSeg(g){return g==='moto'||g==='moside';}
 // годовые продажи мотоциклов класса в стране
 function motoAnnual(c,g,s){const T=MKT_MOTO[c];if(!T)return 0;const t=yf(s),ks=Object.keys(T).map(Number);if(t<ks[0])return 0;const all=mktAt(T,t),sd=tabAt(MOTO_SIDE[c]||{1895:0.1},t);return g==='moside'?all*sd:all*(1-sd);}
-function prefMoto(g,c,s){return tabAt(PREF_MOTO[g],yf(s))*(PREF_MOTO_C[c]||1);}
+function prefMoto(g,c,s){const k=PREF_MOTO_C[c];return tabAt(PREF_MOTO[g],yf(s))*(k&&typeof k==='object'?tabAt(k,yf(s)):k||1);}
 
 /* ---------- помощники: мотоцикл ли модель, чьи марки в классе, велосипедные лавки ---------- */
 function isMoto(md){const b=md&&md.b&&byId(BODIES,md.b);return !!(b&&b.moto);}

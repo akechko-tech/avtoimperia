@@ -100,6 +100,8 @@ function adviceList(s){
   // модели и цены
   act.forEach(md=>{const uc=unitCost(md,s),net=md.price*(1-dMargin(s)),C=classCompare(md,s,home);
     if(net<uc*0.98&&(md.lastSold||0)>0){const np=Math.round(uc/(1-dMargin(s))*1.12/10)*10;add(85,'📉',`«${md.name}» продаётся в убыток: себестоимость ${money(uc)}, а вам с машины достаётся ${money(net)}.`,`Цена ${money(np)}`,()=>{md.price=np;},'models');}
+    if(s.y>=1961&&typeof normPlan==='function'&&!isTruck(md)&&!isMoto(md)){const cs=Object.keys(COUNTRIES).filter(c=>(c===s.country||dealerCount(s,c)>0)&&normLack(md,c,s).length);if(cs.length){const NP=normPlan(s,md);
+      add(96,'⛔',`«${md.name}» не проходит нормы (${cs.map(c=>COUNTRIES[c].name).join(', ')}): там её не продают.${NP?'':' Нужное оснащение ещё не разработано — закажите в КБ.'}`,NP?`Поставить · ${money(NP.cost)}`:null,NP?()=>{normFitOne(s,md);}:null,'models');}}
     {const P=eqMissing(md,s).length?eqFitPlan(md,s):null;if(P){const u=eqU(md,segOf(md),s);if(u<-0.1)add(80,'🔦',`«${md.name}»: нет того, что ждут покупатели (${eqMissing(md,s).map(e=>e.name.toLowerCase()).join(', ')}) — продажи ×${Math.exp(u).toFixed(2).replace('.',',')}. Оснащение можно поставить без новой модели.`,`Поставить · ${money(P.cost)}`,()=>{eqFit(s,md);},'models');}}   // 0.60, правки 28.11
     if(stockWarn(md)){const np=Math.max(20,Math.round(md.price*0.95/5)*5);add(70,'📦',`Машины «${md.name}» копятся на складе (${fmtN(md.stock)} шт.). Снизьте цену или выпуск.`,`Цена −5%`,()=>{md.price=np;},'models');}
     if(C.S<0.85&&!dev.length&&mi(s)-md.launched>=12)add(65,'🏁',`«${md.name}» уступает сопернику ${C.ref.name}: ${Math.round(C.S*100)}%. Покупатели уходят — пора новой модели.`,'Новая модель',()=>openDesigner(rivalKind(md)),'models');

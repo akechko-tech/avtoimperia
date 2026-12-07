@@ -2,7 +2,7 @@
    1. Выпуск марки после 1929 года — её доля рынка страны × рынок страны (данные и объяснение — 03e-comps60.js).
    2. Классы марки могут меняться со временем (mixT): Packard с 1935 года — средний класс, Renault с 1947-го — народный.
    3. Новый ход фирмы — «выход в соседний класс» (17c-firms.js: программа enter). Здесь — список таких линий и их вес в классе. */
-Object.assign(BRAND_GROUP,GROUP60);
+Object.assign(BRAND_GROUP,GROUP60);if(typeof GROUP2000!=='undefined')Object.assign(BRAND_GROUP,GROUP2000);
 // --- классы марки на год часов COMP_CLK (часы ставит compVol: она вызывается перед любым чтением классов марки)
 function c60MixAt(cp,y){let m=cp.mix0;(cp.mixT||[]).forEach(x=>{if(y>=x[0])m=x[1];});return m;}
 (function(){for(const c in COMPS)COMPS[c].forEach(cp=>{if(!cp.mixT)return;cp.mix0=cp.mix;Object.defineProperty(cp,'mix',{get(){return c60MixAt(this,COMP_CLK);},enumerable:true,configurable:true});});})();

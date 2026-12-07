@@ -22,7 +22,7 @@ function suPlan(s){const P=s.models.filter(m=>m.status==='prod'),L=P.filter(m=>!
   const war=wsh>0,k=suK(s.y)*(war?0.3:1),n=Math.max(10,Math.round(capEff(s)*12*k*(isTruck(md)?1:0.7)/5)*5),price=Math.round(unitCost(md,s)*1.1/10)*10,id='plan-'+s.y;
   s.orders=s.orders||[];s.orders.push({id,md:md.id,n,left:n,price,due:mi(s)+11,who:`${suWho(s.y)} (план ${s.y} года)`,start:mi(s)});s.soviet.cur={y:s.y,n,price};
   addLog(`План ${s.y} года: ${suWho(s.y)} заказал ${fmtN(n)} машин «${md.name}» по ${money(price)}.`,'good');}
-function suWho(y){return y<1932?'ВСНХ':y<1939?'Наркомтяжпром':y<1946?'Наркомат среднего машиностроения':y<1957?'Министерство автомобильной промышленности':'Совнархоз'}
+function suWho(y){return y<1932?'ВСНХ':y<1939?'Наркомтяжпром':y<1946?'Наркомат среднего машиностроения':y<1957?'Министерство автомобильной промышленности':y<1965?'Совнархоз':'Министерство автомобильной промышленности'}
 // итог плана — по заказу главка (13-turn.js вызывает при выполнении и при срыве)
 function suPlanDone(s,o){if(!s.soviet||!/^plan-\d{4}$/.test(String(o.id)))return;const y=+String(o.id).slice(5);(s.soviet.res=s.soviet.res||{})[y]={n:o.n,done:o.n-Math.max(0,o.left)};}
 function suYear(s){const y=s.y-1,R=(s.soviet.res||{})[y];if(!R||s.soviet.judged===y)return;s.soviet.judged=y;const f=R.done/Math.max(1,R.n),C=s.soviet.cur||{};
@@ -47,7 +47,7 @@ const SU_EV=[
 function suCheck(s){if(!s||!s.soviet||s.country!=='ru'||s.over||s.y<1931)return;s.soviet.ev=s.soviet.ev||{};const t=w2T(s);
   if(s.m===0&&(s.soviet.plan||0)<s.y){suYear(s);if(s.over)return;s.soviet.plan=s.y;suPlan(s);}
   suPlanFollow(s);
-  SU_EV.forEach(E=>{if(t===ymT([E.y,E.m])&&!s.soviet.ev[E.id]){s.soviet.ev[E.id]=1;if(E.run)E.run(s);pushEvent({kicker:'СССР',own:1,noArt:1,sad:E.sad,title:E.title,deck:E.deck,text:E.text.replace(/\{co\}/g,s.company)});}});}
+  SU_EV.forEach(E=>{if(!s.soviet)return;if(t===ymT([E.y,E.m])&&!s.soviet.ev[E.id]){s.soviet.ev[E.id]=1;if(E.run)E.run(s);pushEvent({kicker:'СССР',own:1,noArt:1,sad:E.sad,title:E.title,deck:E.deck,text:E.text.replace(/\{co\}/g,s.company)});}});}
 // 0.60, этап 13 (замер этапа 8): план года — на машину завода, а не на одну модель. Сменили модель — задание переходит на преемницу
 // того же рода (грузовик, легковая, мотоцикл); раньше в годы смены модели план срывался на треть — 40%
 function suPlanFollow(s){(s.orders||[]).forEach(o=>{if(!/^plan-\d{4}$/.test(String(o.id))||o.left<=0)return;const md=s.models.find(m=>m.id===o.md);if(md&&md.status==='prod')return;
