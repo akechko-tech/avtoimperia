@@ -43,5 +43,12 @@ require('./harness.js')(`{
     CK(!err,'свой аэродром строится без ошибок'+(err?': '+err:''));
     CK(n1>n0&&cols>=8&&park>=3,'завод, цеха, вышка, баки, мачта, ветка: геометрии больше ('+n0+' → '+n1+'), препятствий '+cols+', своих аэропланов на стоянке '+park);
     s.air=null;CK(fwOwnLevel()===null,'нет авиацеха — аэродром как у всех');}
+  // ---------- до 2000 года: заметки газеты и рекорд скорости ----------
+  {const n=FLAVOR.filter(x=>x[0]>=1960).length,yrs=new Set(FLAVOR.filter(x=>x[0]>=1960).map(x=>x[0])).size;CK(n>=80&&yrs===40,'«Также в номере»: 1960–1999 — '+n+' заметок, годов '+yrs);
+    CK(FLAVOR.every((x,i)=>!i||(x[0]*12+x[1])>=(FLAVOR[i-1][0]*12+FLAVOR[i-1][1])),'заметки идут по порядку дат');
+    const s={flvSeen:{},pioneer:'custom'};const L=flavorPick(s,1975,6,2,1,false);CK(L.length===2&&L.some(t=>/Союз|Сайгон/.test(t)),'газета июля 1975 года печатает новости 1975 года: '+L.join(' / '));
+    CK(recHist('lsr',1950)[1]===634.4||Math.round(recHist('lsr',1950)[1])===634,'рекорд скорости 1950 года — Кобб');
+    CK(Math.round(recHist('lsr',1966)[1])===967&&Math.round(recHist('lsr',1990)[1])===1020&&Math.round(recHist('lsr',1999)[1])===1228,'рекорд скорости: 967 км/ч в 1966-м, 1 020 в 1990-м, 1 228 в 1999-м');
+    CK(LSR.every((x,i)=>!i||x[0]>LSR[i-1][0]),'таблица рекордов — по порядку дат');CK(/Блэк-Рок/.test(REC_CLS.lsr.where(1990))&&/Бонневиль/.test(REC_CLS.lsr.where(1965)),'место рекордов: Бонневиль, с 1983 года — Блэк-Рок');}
   console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 }`);
