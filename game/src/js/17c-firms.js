@@ -41,7 +41,8 @@ function firmCar(F,pl){return F&&F.kf?(pl?'тракторы':'трактор'):F
 // фирма живого соперника по имени марки (её домашняя запись) — для экспорта сверх истории
 function firmHome(s,bn){const B=s.bots&&s.bots[bn];if(!B||!s.firms)return null;const L=COMPS[B.c]||[];for(let i=0;i<L.length;i++)if(L[i].n===B.n)return s.firms[B.c+':'+i]||null;return null;}
 // модель-ответ: её перевес над обычной машиной марки; в последнюю треть срока тает — машина стареет, покупатель это видит
-function firmDq(F,g,t){const M=F.md&&F.md[g];if(!M||t<M.from||t>=M.till)return 0;const fade=Math.max(1,(M.till-M.from)/3);return M.q*Math.min(1,(M.till-t)/fade);}
+function firmDq(F,g,t){return firmDq0(F,g,t)+(typeof patFirmDq==='function'?patFirmDq(F,g,t):0);}   // 0.61: плюс собственный узел фирмы (16d-patents61.js)
+function firmDq0(F,g,t){const M=F.md&&F.md[g];if(!M||t<M.from||t>=M.till)return 0;const fade=Math.max(1,(M.till-M.from)/3);return M.q*Math.min(1,(M.till-t)/fade);}
 function firmCk(F,t){if(!F.ckTill||F.ck>=1)return 1;if(t>=F.ckTill)return 1;const left=F.ckTill-t;return left>=24?F.ck:1-(1-F.ck)*left/24;}
 function firmFin(F,t){return F.fin&&t<(F.finTill||0)?FIRM_FIN:0;}
 // реклама и гонки марки: в последний год кампании слава тает

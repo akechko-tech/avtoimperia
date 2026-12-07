@@ -166,7 +166,7 @@ function resolve(key){
   if(key==='qRecall'||key==='qDeny')qualityResolve(s,key);
   if(/^rdfix:/.test(key))fixStart(s,key.slice(6));
   if(/^rec:/.test(key)&&recResolve(s,key))return;if(/^tr:/.test(key)&&trialResolve(s,key))return;   // 0.51, этап 6
-  if(/^own:/.test(key))ownEvent(s,key);
+  if(/^own:/.test(key))ownEvent(s,key);if(/^pat:/.test(key))patEvent(s,key);
   if(/^eng:/.test(key))engResolve(s,key);if(/^sh:/.test(key))shResolve(s,key);if(/^fund:/.test(key))fundResolve(s,key);   // 0.51, этап 5б: главный конструктор, особый дивиденд   // 0.51, этап 4в: патент, лицензия, иск, заказ министерства
   if(key==='rescueYes'||key==='rescueNo'){rescueResolve(s,key);}
   if(key==='carDesign'){s.pending.shift();s.ui=s.ui||{};s.ui.line='car';tab='models';save();render();openDesigner();return;}
