@@ -37,11 +37,11 @@ function teamCount(s,entries){let c=0,m=0;(entries||[]).forEach(e=>{if(entryIsMo
 // их в гонки записывать можно. Без своего вида остались тракторы, бронеавтомобиль и танк — они по-прежнему не записываются.
 const RACE_NO={tractor:1,crawler:1,armored:1,ltank:1};
 function raceKindOk(m){return isMoto(m)||!RACE_NO[bodyKind(byId(BODIES,m.b))];}
-function raceCarsFor(s,rc){const mo=raceMoto(rc);return s.models.filter(m=>m.status==='prod'&&(!isMoto(m)||mo)&&raceKindOk(m));}
+function raceCarsFor(s,rc){const mo=raceMoto(rc),noF=typeof formulaNeed==='function'&&formulaNeed(s,rc);/* 0.74: в Гран-при по формуле автомобиль допускают только формульный */return s.models.filter(m=>m.status==='prod'&&(!isMoto(m)||mo)&&raceKindOk(m)&&(isMoto(m)||!noF));}
 // 0.33: менеджер команды выставляет машины; мотоциклы — когда машин нет (у мотомастерской), и тогда шансы и призы — по классу мотоциклов
 function mgrCarsFor(s,rc){const L=raceCarsFor(s,rc),c=L.filter(m=>!isMoto(m));return c.length?c:L;}
 function raceRank(md,rc){const st=carStats(md,2,rc.y);return st.vmax*(0.55+0.45*st.rel)/(1+st.acc/60);}
-function prepAllowed(p,s,rc,md){if(p===3)return typeof formulaOk==='function'&&formulaOk(s,rc,md);return p<2||((s.rdept||0)>=1&&!(md&&isTruck(md)));}
+function prepAllowed(p,s,rc,md){if(typeof formulaMust==='function'&&formulaMust(rc,md))return p===3&&formulaOk(s,rc,md);if(p===3)return typeof formulaOk==='function'&&formulaOk(s,rc,md);return p<2||((s.rdept||0)>=1&&!(md&&isTruck(md)));}
 function defaultEntry(s,rc,taken,kind){
   // 0.34: первый экипаж — автомобиль, если он есть (главный зачёт и призы — у машин); мотоцикл — кнопкой «Ещё мотоцикл»
   if(!kind)kind=raceCarsFor(s,rc).some(m=>!isMoto(m))?'car':'moto';
@@ -60,6 +60,7 @@ function tyreLife(md,rc,e){const p=parts(md),cfg=trackCfg(rc),tr=TERR[cfg.terr]|
 function brakeName(b){return b<0.5?'ленточные, слабые':b<0.6?'барабаны на задних колёсах':b<0.8?'на все четыре колеса':'гидравлика или сервоусилитель';}
 function openRaceSetup(key){
   const s=G,rc=raceByKey(key);if(!rc||R)return;
+  if(!raceCarsFor(s,rc).length&&typeof formulaNeed==='function'&&formulaNeed(s,rc)){toast(formulaNeedTxt(s,rc));return;}
   if(!raceCarsFor(s,rc).length){toast(s.models.some(m=>m.status==='prod'&&!raceKindOk(m))&&!s.models.some(m=>m.status==='prod'&&raceKindOk(m)&&!isMoto(m))?'Тракторы, бронеавтомобиль и танк в гонки не записывают':s.models.some(m=>m.status==='prod')?'В этой гонке едут только автомобили':'Нет машин в производстве');return;}
   // пока игрок выбирает машины и пилотов — фото-материалы гонки уже грузятся
   try{texPrefetch();}catch(_){}
@@ -182,7 +183,7 @@ Object.assign(RACE_ACT,{
     if(kind==='moto'?TC.m>=R.motos:TC.c>=R.cars)return;const e=defaultEntry(G,rc,RS.entries.map(x=>x.drv),kind);if(!e.car)return;RS.entries.push(e);RS.open=RS.entries.length-1;renderRaceSetup(true);},
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
-  raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;const tot=setupTotal(rc,s);if(s.cash<tot.total||RS.entries.some(e=>!e.drv))return;
+  raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(s.cash<tot.total||RS.entries.some(e=>!e.drv))return;
     s.cash-=tot.total;const n=RS.entries.length;rbudAdd(s,tot.total,0);
     addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
     const quiet=!!RS.quiet,setup={rc,mode:RS.mode,quiet,entries:RS.entries.map(e=>({drv:e.drv,md:s.models.find(m=>m.id===e.car),prep:e.prep,tyre:e.tyre,gear:e.gear}))};
@@ -227,7 +228,7 @@ function managerLineup(s,rc,pol){const P=TM_POL[pol||tmPol(s)],cars=mgrCarsFor(s
     // приглашённый — если своих нет или он заметно сильнее (и политика позволяет)
     let p=ownBest;if(hireBest&&nh<P.hire&&(!ownBest||hireBest.sk-ownBest.sk>=0.08))p=hireBest;if(!p&&hireBest&&k===0)p=hireBest;if(!p)break;
     const md=cars[Math.min(k,cars.length-1)],e={drv:p.id,car:md.id,prep:1,tyre:'soft',gear:0},a=raceAdvice(rc,e,md,carStats(md,1,rc.y),s);Object.assign(e,a.rec);
-    if(!P.prep2&&e.prep>1)e.prep=1;if(!prepAllowed(e.prep,s,rc,md))e.prep=1;
+    if(!P.prep2&&e.prep>1)e.prep=1;if(!prepAllowed(e.prep,s,rc,md))e.prep=1;if(typeof formulaMust==='function'&&formulaMust(rc,md))e.prep=3;
     const c=entryCost(rc,e,s).total;
     // первая машина — если хватает денег; следующие — только в пределах бюджета политики
     if(k===0?s.cash<c:total+c>budget)break;
@@ -284,13 +285,13 @@ function managerPlan(s,rc){const key=rc.key+'|'+mi(s)+'|'+Math.round(Math.log2(M
   const hired=availDrivers(s).sort((a,b)=>b.sk-a.sk).slice(0,5).map(d=>({id:d.id,sk:d.sk,own:0}));
   const pools=[own.slice().sort((a,b)=>b.sk-a.sk),own.concat(hired).sort((a,b)=>b.sk-a.sk)];let best=null;
   for(const pool of pools)for(let k=1;k<=Math.min(maxE,4);k++){const ds=pool.slice(0,k);if(ds.length<k)continue;
-    for(const lean of [0,1]){const entries=ds.map((p,j)=>{const md=cars[Math.min(j,cars.length-1)],e={drv:p.id,car:md.id,prep:1,tyre:'soft',gear:0},a=raceAdvice(rc,e,md,carStats(md,1,rc.y),s);Object.assign(e,a.rec);if(lean&&e.prep>1)e.prep=1;if(!prepAllowed(e.prep,s,rc,md))e.prep=1;return e;});
+    for(const lean of [0,1]){const entries=ds.map((p,j)=>{const md=cars[Math.min(j,cars.length-1)],e={drv:p.id,car:md.id,prep:1,tyre:'soft',gear:0},a=raceAdvice(rc,e,md,carStats(md,1,rc.y),s);Object.assign(e,a.rec);if(lean&&e.prep>1)e.prep=1;if(!prepAllowed(e.prep,s,rc,md))e.prep=1;if(typeof formulaMust==='function'&&formulaMust(rc,md))e.prep=3;return e;});
       const cost=entries.reduce((a,e)=>a+entryCost(rc,e,s).total,0);if(cost>s.cash||(k>1&&cost>cap))continue;
       const O=mgrOdds(s,rc,entries,globalThis.MGRSIMS||260),ev=O.win*(pz+fame)+O.p2*(pz*0.5+fame*0.3)+O.p3*(pz*0.25+fame*0.12)-cost;
       if(!best||ev>best.ev+Math.max(50,cost*0.02))best={entries,cost,ev,O};}}
   C.set(key,best);return best;}
 Object.assign(RACE_ACT,{
-  raceQuick:d=>{const s=G,rc=raceByKey(d.k);if(!rc||R||s.pending.length)return;const M=managerPlan(s,rc);if(!M||!M.entries.length){toast(raceCarsFor(s,rc).length?'Денег не хватает даже на одну машину':'Нет машин в производстве');return;}
+  raceQuick:d=>{const s=G,rc=raceByKey(d.k);if(!rc||R||s.pending.length)return;const M=managerPlan(s,rc);if(!M||!M.entries.length){toast(raceCarsFor(s,rc).length?'Денег не хватает даже на одну машину':typeof formulaNeed==='function'&&formulaNeed(s,rc)?formulaNeedTxt(s,rc):'Нет машин в производстве');return;}
     RS={key:d.k,entries:M.entries,open:0,mode:'calc',more:false};RACE_ACT.raceGo();},   // 0.51: «в один клик» — расчёт без заезда (raceCalc), итог сразу
   raceAutoToggle:()=>{const s=G;if(!s)return;s.tm=s.tm||{};s.tm.auto=!s.tm.auto;if(s.tm.auto&&!(s.tm.cap>0))s.tm.cap=raceAutoCapDef(s);toast(s.tm.auto?`Команда сама участвует в гонках сезона: до ${money(s.tm.cap)} в год`:'Гонки сезона — снова по вашей заявке');save();render();flushToasts();},
   raceAutoBud:d=>{const s=G;if(!s)return;s.tm=s.tm||{};const c=s.tm.cap>0?s.tm.cap:raceAutoCapDef(s),step=cpi(s)*100,n=d&&d.k==='-'?c/1.5:c*1.5;s.tm.cap=Math.max(Math.round(500*cpi(s)/100)*100,Math.round(n/step)*step);save();render();},

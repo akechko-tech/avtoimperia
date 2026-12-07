@@ -230,7 +230,7 @@ function yearAwards(s,y){
 /* ---------- травмы (0.21): после тяжёлой аварии гонщик и механик лечатся месяцами; тяжёлая травма иногда заканчивает карьеру ---------- */
 function miDate(t){return MONTHS_N[((t%12)+12)%12]+' '+(1895+Math.floor(t/12));}
 function injOf(s,id){const o=s&&s.inj&&s.inj[id];return o&&o.until>mi(s)?o:null;}
-function drvRetired(s,id){return !!(s&&s.retired&&s.retired[id]);}
+function drvRetired(s,id){return id!=='me'&&!!(s&&s.retired&&s.retired[id]);}/* 0.74: хозяин из гонок не «уходит» — и в старых сохранениях тоже */
 function drvOut(s,id){return !!injOf(s,id)||drvRetired(s,id);}
 function meOut(s){return drvOut(s,'me');}
 // соперник или свободный гонщик лечится или ушёл
@@ -242,6 +242,10 @@ function injApply(s,rc,res){s.inj=s.inj||{};s.injAI=s.injAI||{};s.retired=s.reti
   res.forEach(r=>{const I=r.inj,M=r.mInj;
     if(I&&I.sev>=2&&r.drvId){const id=r.drvId,until=now+Math.max(1,I.months);
       if(r.you)s.inj[id]={until,sev:I.sev,txt:I.txt,race:rc.name};else s.injAI[id]=Math.max(s.injAI[id]||0,until);
+      /* 0.74 (слово автора 8 декабря 2026: «я хочу иметь возможность сам садиться за руль!»): травма, которая гонщику закрывает карьеру,
+         хозяину её не закрывает — он лечится вдвое дольше и возвращается. Раньше после такой аварии кнопка «за руль» гасла навсегда,
+         а подпись уверяла, что он «в больнице». */
+      if(I.retire&&r.you&&id==='me'){I.retire=false;s.inj[id].until=now+Math.max(2,I.months*2);}
       if(I.retire){s.retired[id]=rc.y;if(r.you&&id!=='me')s.drivers=(s.drivers||[]).filter(x=>x!==id);}
       out.push({id,nm:r.you&&id==='me'?meName(s):r.drv||'пилот',mine:!!r.you,sev:I.sev,txt:I.txt,until,retire:!!I.retire,car:r.you?r.label:r.name});}
     if(M&&M.sev>=2&&r.you){const until=now+Math.max(1,M.months);s.inj.mech={until,sev:M.sev,txt:M.txt,race:rc.name};

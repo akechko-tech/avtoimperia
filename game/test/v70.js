@@ -5,7 +5,7 @@ require('./harness.js')(`{
   const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
   const run=(n)=>{let e='';try{for(let i=0;i<n&&!G.over;i++){let g=0;while(G.pending.length&&g++<40){const P=G.pending[0],K=(P.choices||[]).map(x=>x[1]);try{resolve(K[K.length-1]);}catch(_){ }if(G.pending[0]===P)G.pending.shift();}step();}}catch(x){e=x.stack.split('\\n').slice(0,3).join(' | ');}return e;};
   /* ---------- 1. конец партии и таблицы ---------- */
-  CK(END_Y===2000&&/^0\.7[0-3]/.test(GAME_VER),'партия идёт до 2000 года, версия 0.70–0.73');
+  CK(END_Y===2000&&/^0\.7[0-4]/.test(GAME_VER),'партия идёт до 2000 года, версия 0.70–0.74');
   const OLD=['us','uk','fr','de','it','jp'];let full=true;for(const c of OLD)for(let y=1961;y<=2000;y++)if(!(MKT[c][y]>0))full=false;CK(full,'легковой рынок шести больших стран — по годам до 2000-го');
   CK(mktAt(MKT.us,1973.5)>1.1e7&&mktAt(MKT.us,1975.2)<mktAt(MKT.us,1973.2)*0.8&&mktAt(MKT.us,1982)<mktAt(MKT.us,1978),'США: провалы 1974–1975 и 1980–1982 годов в таблице');
   CK(Math.abs(tabAt(CPI,2000.5)-17.22)<0.01&&tabAt(CPI,1960.5)<3&&tabAt(INC.us,2000.5)>50000&&tabAt(WAGE.us,2000.5)>2500,'индекс цен, доход и зарплата США идут до 2000 года');

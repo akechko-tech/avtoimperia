@@ -294,7 +294,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(formulaAt(1933)===null&&formulaAt(1934).id==='f34'&&formulaAt(1946).id==='f38'&&formulaAt(1950).id==='f47'&&formulaAt(1960).id==='f54','формулы: 1934, 1938, 1947, 1954');
   CK(formulaNext(1932).id==='f34'&&formulaNext(1931)===null&&formulaNext(1952).id==='f54','новая формула известна за два года');
   s.y=1950;s.m=2;const gp=R('bgp',1950),md=s.models[0];CK(formulaRace(gp)&&!formulaRace(R('indy',1950))&&!formulaRace(R('lemans',1950))&&!formulaRace(R('gpacf',1925)),'формульные гонки — Гран-при с 1934 года; Индианаполис и Ле-Ман — нет');
-  s.rdept=1;CK(!formulaOk(s,gp,md)&&!prepAllowed(3,s,gp,md)&&prepAllowed(2,s,gp,md),'без машины подготовки «Формульная машина» нет');
+  s.rdept=1;CK(!formulaOk(s,gp,md)&&!prepAllowed(3,s,gp,md)&&!prepAllowed(2,s,gp,md)&&formulaNeed(s,gp),'без формульной машины в Гран-при автомобиль не допускают вовсе (0.74: в формуле — только формульные)');
   CK(formPreview(s,'f47').why!=='','без заводской команды проект не начать: '+formPreview(s,'f47').why);
   s.rdept=2;s.cash=1e9;s.rd.lvl=8;s.rd.projs=[];md.status='prod';const P=formPreview(s,'f47');CK(P&&!P.why&&P.cost>0&&P.mo>=1,'с командой — можно: '+P.cost+', '+P.mo+' мес.');
   CK(formStart(s,'f47')&&formBusy(s,'f47')&&!formStart(s,'f47'),'проект пошёл в КБ; второй такой же начать нельзя');

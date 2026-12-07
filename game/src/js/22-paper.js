@@ -15,7 +15,7 @@ function flavorPick(s,y,m,n,seed,mark){const now=y*12+m,age=x=>now-(x[0]*12+x[1]
   if(!L.length)L=ALL.filter(x=>{const a=age(x);return flvFor(s,x)&&a>=12&&a<=72&&!(seen[x[2]]||0);}).slice(-6);
   const r=mulberry32((seed||0)*7919+now*104729),sc=L.map(x=>{const n0=seen[x[2]]||0;return {x,k:(age(x)<=1&&!n0?-15:0)+n0*6+age(x)/6+r()*4};});sc.sort((a,b)=>a.k-b.k);
   const out=sc.slice(0,n).map(o=>o.x[2]);if(mark)out.forEach(t=>seen[t]=(seen[t]||0)+1);return out;}
-const agoTxt=(f,y,m)=>{const a=Math.floor((y*12+m-(f[0]*12+f[1]))/12);return a<1?'':a===1?'Год назад: ':a<5?a+' года назад: ':a+' лет назад: ';};
+const agoTxt=(f,y,m)=>{const mo=y*12+m-(f[0]*12+f[1]),a=Math.floor(mo/12);/* 0.74: заметке трёх месяцев и старше — когда это было (в июне 1949-го «в Лондоне открылись Олимпийские игры» — это июль 1948-го) */if(a<1&&mo>=3)return `В ${MONTHS_P[f[1]]}${f[0]!==y?' '+f[0]+'-го':''}: `;return a<1?'':a===1?'Год назад: ':a<5?a+' года назад: ':a+' лет назад: ';};
 const flvByTitle=t=>FLAVOR.find(x=>x[2]===t)||(typeof botFlv==='function'&&typeof G!=='undefined'&&G?botFlv(G).find(x=>x[2]===t):null);
 // Полная заметка «из того же номера»; назад — к выпуску
 function flavorHTML(t){const f=flvByTitle(t);if(!f)return '';const im=f[3]&&IMG[f[3]],txt=FLAVOR_TXT[t]||(typeof botNewsTxt==='function'?botNewsTxt(G,t):'')||t,M=MAST[G.country];

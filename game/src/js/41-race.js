@@ -70,6 +70,8 @@ function trackCfg(rc){
   if(rc.track==='brooklands'){c.terr='concrete';c.banked=true;}
   // 0.61 (ТЗ 7.3): у трасс сороковых–пятидесятых свой характер, чтобы круги не были на одно лицо (по описаниям гонок; числа — оценка)
   if(rc.y>=1946&&rc.t==='circuit'&&!rc.track&&typeof TRACK60!=='undefined'&&TRACK60[rc.id])Object.assign(c,typeof TRACK60[rc.id]==='function'?TRACK60[rc.id](rc.y):TRACK60[rc.id]);
+  // 0.74: у автодрома с известным очертанием — и круг настоящей длины (Зандворт 4,19 км, Бремгартен 7,28, Сильверстоун 4,65–4,71), а не «сколько влезет в заезд»
+  {const SH=typeof circuitShape==='function'&&!rc.track?circuitShape(rc):null,LP=SH&&typeof CIRCUIT_LAP73!=='undefined'&&CIRCUIT_LAP73[SH.k];if(LP)c.realLap=LP(rc.y);}
   if(rc.track==='monza')Object.assign(c,{curvy:0.35,len:1800});
   if(rc.track==='nurb')Object.assign(c,{curvy:0.95,hilly:0.9,len:1900,host:'de'});
   if(rc.track==='monaco')Object.assign(c,{curvy:1,hilly:0.25,town:true,crowd:0.7,len:1100,width:8,terr:'asphalt',host:'mc'});

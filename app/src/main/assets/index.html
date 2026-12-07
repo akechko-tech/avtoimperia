@@ -3018,7 +3018,13 @@ const BEGP_AT73=y=>y<=1970&&y!==1946?'Спа-Франкоршам, старый 
 const GPACF_AT73=y=>({1906:'Ле-Ман',1907:'Дьепп',1908:'Дьепп',1913:'Амьен',1922:'Страсбург',1923:'Тур',1925:'Монлери',1926:'Мирамас',1927:'Монлери',1928:'Сен-Годенс (Комменж)',1929:'Ле-Ман',1930:'По',1931:'Монлери',1932:'Реймс',
   1938:'Реймс',1939:'Реймс',1947:'Лион',1952:'Руан',1957:'Руан',1962:'Руан',1964:'Руан',1965:'Шарад (Клермон-Ферран)',1967:'Ле-Ман, круг «Бугатти»',1968:'Руан',1969:'Шарад (Клермон-Ферран)',1970:'Шарад (Клермон-Ферран)',
   1972:'Шарад (Клермон-Ферран)',1974:'Дижон',1977:'Дижон',1979:'Дижон',1981:'Дижон',1984:'Дижон'}[y]||(y>=1933&&y<=1937?'Монлери':y>=1948&&y<=1966?'Реймс':y>=1971&&y<=1990?'Поль Рикар':y>=1991?'Маньи-Кур':''));
+/* 0.74 (вторая пачка замечаний 8 декабря): длина круга автодромов с очертанием — по страницам «Circuit Zandvoort» (1948–1971 — 4,193 км,
+   1972–1979 — 4,226, 1980–1989 — 4,252), «Circuit Bremgarten» (7,280 км, 1931–1955), «Silverstone Circuit» (1949–1951 — 4,649 км,
+   1952–1974 — 4,711). «Dutch Grand Prix»: первый Гран-при Нидерландов — 1950 год; гонки 1948–1949 годов в Зандворте им не были
+   (название «Гран-при Зандворта» — по памяти, страница его не приводит). Перепад Зандворта по странице — 8,9 м: в игре так и есть. */
+const CIRCUIT_LAP73={zandvoort:y=>y<=1971?4193:y<=1979?4226:4252,bremgarten:()=>7280,silverstone:y=>y<=1951?4649:4711};
 (()=>{RACES.forEach(rc=>{const K=KM_Y73[rc.id];if(K&&K[rc.y])rc.km=K[rc.y];
+    if(rc.id==='nlgp'&&rc.y<1950)rc.name='Гран-при Зандворта';
     if(rc.id==='sebring')rc.terr='concrete';                       // бетон взлётных полос (так и в рассказе о гонке)
     if(rc.id==='indy'&&rc.y>=1936)rc.terr='asphalt';
     if(rc.id==='degp'&&!DEGP_NORD73(rc.y))rc.track=undefined;      // не «Северная петля»: ни её характера, ни её карты
@@ -13462,7 +13468,7 @@ function adviceList(s){
   // 0.61 (слово автора: «когда происходят боевые миссии, иметь возможность в них поучаствовать… эта функция в какой-то момент исчезла»):
   // вылеты никуда не делись — они в «Небе», внизу «Гонок»; в войну помощник ведёт туда сам
   // 0.61 (ТЗ 4.4): впереди Гран-при, а формульной машины нет
-  try{const ft=typeof formulaTip==='function'?formulaTip(s):null;if(ft)add(42,'🏎',`Впереди «${ft.rc.name}» (${MONTHS[ft.rc.m]} ${ft.rc.y}), а Гран-при выигрывают формульные машины: формула — ${ft.F.d}. Это особый проект КБ.`,'К формульной машине',()=>{tab='race';return 'sec-formula';},'race');}catch(_){}
+  try{const ft=typeof formulaTip==='function'?formulaTip(s):null;if(ft)add(42,'🏎',`Впереди «${ft.rc.name}» (${MONTHS[ft.rc.m]} ${ft.rc.y}), а к Гран-при допускают только формульные машины: формула — ${ft.F.d}. Это особый проект КБ.`,'К формульной машине',()=>{tab='race';return 'sec-formula';},'race');}catch(_){}
   // 0.61 (ТЗ 3.6): доска вызовов — автор не знал, что соперника можно вызвать: совет на три месяца в году, пока есть кого вызывать
   try{const bo=typeof boardTip==='function'?boardTip(s):null;if(bo)add(44,'⚔️',`Соперника можно вызвать на пари: «${bo.title}»${bo.stake?' — ставка '+stakeText({stake:bo.stake,x:bo.C&&bo.C.x}):''}. Выигрыш — деньги и заголовки газет, проигрыш — ставка.`,'К доске вызовов',()=>{tab='log';try{subSet(s,'log','emp');}catch(_){}return 'sec-board';});}catch(_){}
   try{if(s.air&&s.air.lv&&typeof frMissions==='function'&&typeof airWarOn==='function'&&airWarOn(s.country,tNow(s))){const M=frMissions(s).filter(m=>!frStatus(s,m)),go=()=>{tab=airOnly(s)?'race':'race';try{if(typeof airSwitchOn==='function'&&airSwitchOn(s))uiLine='air';}catch(_){}return 'sec-front';};
@@ -15391,7 +15397,7 @@ function flavorPick(s,y,m,n,seed,mark){const now=y*12+m,age=x=>now-(x[0]*12+x[1]
   if(!L.length)L=ALL.filter(x=>{const a=age(x);return flvFor(s,x)&&a>=12&&a<=72&&!(seen[x[2]]||0);}).slice(-6);
   const r=mulberry32((seed||0)*7919+now*104729),sc=L.map(x=>{const n0=seen[x[2]]||0;return {x,k:(age(x)<=1&&!n0?-15:0)+n0*6+age(x)/6+r()*4};});sc.sort((a,b)=>a.k-b.k);
   const out=sc.slice(0,n).map(o=>o.x[2]);if(mark)out.forEach(t=>seen[t]=(seen[t]||0)+1);return out;}
-const agoTxt=(f,y,m)=>{const a=Math.floor((y*12+m-(f[0]*12+f[1]))/12);return a<1?'':a===1?'Год назад: ':a<5?a+' года назад: ':a+' лет назад: ';};
+const agoTxt=(f,y,m)=>{const mo=y*12+m-(f[0]*12+f[1]),a=Math.floor(mo/12);/* 0.74: заметке трёх месяцев и старше — когда это было (в июне 1949-го «в Лондоне открылись Олимпийские игры» — это июль 1948-го) */if(a<1&&mo>=3)return `В ${MONTHS_P[f[1]]}${f[0]!==y?' '+f[0]+'-го':''}: `;return a<1?'':a===1?'Год назад: ':a<5?a+' года назад: ':a+' лет назад: ';};
 const flvByTitle=t=>FLAVOR.find(x=>x[2]===t)||(typeof botFlv==='function'&&typeof G!=='undefined'&&G?botFlv(G).find(x=>x[2]===t):null);
 // Полная заметка «из того же номера»; назад — к выпуску
 function flavorHTML(t){const f=flvByTitle(t);if(!f)return '';const im=f[3]&&IMG[f[3]],txt=FLAVOR_TXT[t]||(typeof botNewsTxt==='function'?botNewsTxt(G,t):'')||t,M=MAST[G.country];
@@ -25117,7 +25123,7 @@ function advHTML(s){let L=[];try{L=advList(s);}catch(e){console.warn('adv',e);}i
     ${F.lines.length||F.fresh.length?`<div class="label" style="margin-top:10px">В моде</div><p class="small" style="margin-top:4px">${F.lines.map(capF).join('. ')}${F.lines.length?'.':''}${F.fresh.length?` Новое за три года: ${F.fresh.join(', ')}.`:''}</p>`:''}`;}
 
 /* ================= MAIN MENU ================= */
-const GAME_VER='0.73';
+const GAME_VER='0.74';
 const MS=document.getElementById('menuScreen');
 function showMainMenu(){
   stopAuto&&stopAuto();closeSheet();closePaper();document.querySelector('.wrap').hidden=true;document.querySelector('.bar-nav').hidden=true;
@@ -25327,11 +25333,11 @@ function teamCount(s,entries){let c=0,m=0;(entries||[]).forEach(e=>{if(entryIsMo
 // их в гонки записывать можно. Без своего вида остались тракторы, бронеавтомобиль и танк — они по-прежнему не записываются.
 const RACE_NO={tractor:1,crawler:1,armored:1,ltank:1};
 function raceKindOk(m){return isMoto(m)||!RACE_NO[bodyKind(byId(BODIES,m.b))];}
-function raceCarsFor(s,rc){const mo=raceMoto(rc);return s.models.filter(m=>m.status==='prod'&&(!isMoto(m)||mo)&&raceKindOk(m));}
+function raceCarsFor(s,rc){const mo=raceMoto(rc),noF=typeof formulaNeed==='function'&&formulaNeed(s,rc);/* 0.74: в Гран-при по формуле автомобиль допускают только формульный */return s.models.filter(m=>m.status==='prod'&&(!isMoto(m)||mo)&&raceKindOk(m)&&(isMoto(m)||!noF));}
 // 0.33: менеджер команды выставляет машины; мотоциклы — когда машин нет (у мотомастерской), и тогда шансы и призы — по классу мотоциклов
 function mgrCarsFor(s,rc){const L=raceCarsFor(s,rc),c=L.filter(m=>!isMoto(m));return c.length?c:L;}
 function raceRank(md,rc){const st=carStats(md,2,rc.y);return st.vmax*(0.55+0.45*st.rel)/(1+st.acc/60);}
-function prepAllowed(p,s,rc,md){if(p===3)return typeof formulaOk==='function'&&formulaOk(s,rc,md);return p<2||((s.rdept||0)>=1&&!(md&&isTruck(md)));}
+function prepAllowed(p,s,rc,md){if(typeof formulaMust==='function'&&formulaMust(rc,md))return p===3&&formulaOk(s,rc,md);if(p===3)return typeof formulaOk==='function'&&formulaOk(s,rc,md);return p<2||((s.rdept||0)>=1&&!(md&&isTruck(md)));}
 function defaultEntry(s,rc,taken,kind){
   // 0.34: первый экипаж — автомобиль, если он есть (главный зачёт и призы — у машин); мотоцикл — кнопкой «Ещё мотоцикл»
   if(!kind)kind=raceCarsFor(s,rc).some(m=>!isMoto(m))?'car':'moto';
@@ -25350,6 +25356,7 @@ function tyreLife(md,rc,e){const p=parts(md),cfg=trackCfg(rc),tr=TERR[cfg.terr]|
 function brakeName(b){return b<0.5?'ленточные, слабые':b<0.6?'барабаны на задних колёсах':b<0.8?'на все четыре колеса':'гидравлика или сервоусилитель';}
 function openRaceSetup(key){
   const s=G,rc=raceByKey(key);if(!rc||R)return;
+  if(!raceCarsFor(s,rc).length&&typeof formulaNeed==='function'&&formulaNeed(s,rc)){toast(formulaNeedTxt(s,rc));return;}
   if(!raceCarsFor(s,rc).length){toast(s.models.some(m=>m.status==='prod'&&!raceKindOk(m))&&!s.models.some(m=>m.status==='prod'&&raceKindOk(m)&&!isMoto(m))?'Тракторы, бронеавтомобиль и танк в гонки не записывают':s.models.some(m=>m.status==='prod')?'В этой гонке едут только автомобили':'Нет машин в производстве');return;}
   // пока игрок выбирает машины и пилотов — фото-материалы гонки уже грузятся
   try{texPrefetch();}catch(_){}
@@ -25472,7 +25479,7 @@ Object.assign(RACE_ACT,{
     if(kind==='moto'?TC.m>=R.motos:TC.c>=R.cars)return;const e=defaultEntry(G,rc,RS.entries.map(x=>x.drv),kind);if(!e.car)return;RS.entries.push(e);RS.open=RS.entries.length-1;renderRaceSetup(true);},
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
-  raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;const tot=setupTotal(rc,s);if(s.cash<tot.total||RS.entries.some(e=>!e.drv))return;
+  raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(s.cash<tot.total||RS.entries.some(e=>!e.drv))return;
     s.cash-=tot.total;const n=RS.entries.length;rbudAdd(s,tot.total,0);
     addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
     const quiet=!!RS.quiet,setup={rc,mode:RS.mode,quiet,entries:RS.entries.map(e=>({drv:e.drv,md:s.models.find(m=>m.id===e.car),prep:e.prep,tyre:e.tyre,gear:e.gear}))};
@@ -25517,7 +25524,7 @@ function managerLineup(s,rc,pol){const P=TM_POL[pol||tmPol(s)],cars=mgrCarsFor(s
     // приглашённый — если своих нет или он заметно сильнее (и политика позволяет)
     let p=ownBest;if(hireBest&&nh<P.hire&&(!ownBest||hireBest.sk-ownBest.sk>=0.08))p=hireBest;if(!p&&hireBest&&k===0)p=hireBest;if(!p)break;
     const md=cars[Math.min(k,cars.length-1)],e={drv:p.id,car:md.id,prep:1,tyre:'soft',gear:0},a=raceAdvice(rc,e,md,carStats(md,1,rc.y),s);Object.assign(e,a.rec);
-    if(!P.prep2&&e.prep>1)e.prep=1;if(!prepAllowed(e.prep,s,rc,md))e.prep=1;
+    if(!P.prep2&&e.prep>1)e.prep=1;if(!prepAllowed(e.prep,s,rc,md))e.prep=1;if(typeof formulaMust==='function'&&formulaMust(rc,md))e.prep=3;
     const c=entryCost(rc,e,s).total;
     // первая машина — если хватает денег; следующие — только в пределах бюджета политики
     if(k===0?s.cash<c:total+c>budget)break;
@@ -25574,13 +25581,13 @@ function managerPlan(s,rc){const key=rc.key+'|'+mi(s)+'|'+Math.round(Math.log2(M
   const hired=availDrivers(s).sort((a,b)=>b.sk-a.sk).slice(0,5).map(d=>({id:d.id,sk:d.sk,own:0}));
   const pools=[own.slice().sort((a,b)=>b.sk-a.sk),own.concat(hired).sort((a,b)=>b.sk-a.sk)];let best=null;
   for(const pool of pools)for(let k=1;k<=Math.min(maxE,4);k++){const ds=pool.slice(0,k);if(ds.length<k)continue;
-    for(const lean of [0,1]){const entries=ds.map((p,j)=>{const md=cars[Math.min(j,cars.length-1)],e={drv:p.id,car:md.id,prep:1,tyre:'soft',gear:0},a=raceAdvice(rc,e,md,carStats(md,1,rc.y),s);Object.assign(e,a.rec);if(lean&&e.prep>1)e.prep=1;if(!prepAllowed(e.prep,s,rc,md))e.prep=1;return e;});
+    for(const lean of [0,1]){const entries=ds.map((p,j)=>{const md=cars[Math.min(j,cars.length-1)],e={drv:p.id,car:md.id,prep:1,tyre:'soft',gear:0},a=raceAdvice(rc,e,md,carStats(md,1,rc.y),s);Object.assign(e,a.rec);if(lean&&e.prep>1)e.prep=1;if(!prepAllowed(e.prep,s,rc,md))e.prep=1;if(typeof formulaMust==='function'&&formulaMust(rc,md))e.prep=3;return e;});
       const cost=entries.reduce((a,e)=>a+entryCost(rc,e,s).total,0);if(cost>s.cash||(k>1&&cost>cap))continue;
       const O=mgrOdds(s,rc,entries,globalThis.MGRSIMS||260),ev=O.win*(pz+fame)+O.p2*(pz*0.5+fame*0.3)+O.p3*(pz*0.25+fame*0.12)-cost;
       if(!best||ev>best.ev+Math.max(50,cost*0.02))best={entries,cost,ev,O};}}
   C.set(key,best);return best;}
 Object.assign(RACE_ACT,{
-  raceQuick:d=>{const s=G,rc=raceByKey(d.k);if(!rc||R||s.pending.length)return;const M=managerPlan(s,rc);if(!M||!M.entries.length){toast(raceCarsFor(s,rc).length?'Денег не хватает даже на одну машину':'Нет машин в производстве');return;}
+  raceQuick:d=>{const s=G,rc=raceByKey(d.k);if(!rc||R||s.pending.length)return;const M=managerPlan(s,rc);if(!M||!M.entries.length){toast(raceCarsFor(s,rc).length?'Денег не хватает даже на одну машину':typeof formulaNeed==='function'&&formulaNeed(s,rc)?formulaNeedTxt(s,rc):'Нет машин в производстве');return;}
     RS={key:d.k,entries:M.entries,open:0,mode:'calc',more:false};RACE_ACT.raceGo();},   // 0.51: «в один клик» — расчёт без заезда (raceCalc), итог сразу
   raceAutoToggle:()=>{const s=G;if(!s)return;s.tm=s.tm||{};s.tm.auto=!s.tm.auto;if(s.tm.auto&&!(s.tm.cap>0))s.tm.cap=raceAutoCapDef(s);toast(s.tm.auto?`Команда сама участвует в гонках сезона: до ${money(s.tm.cap)} в год`:'Гонки сезона — снова по вашей заявке');save();render();flushToasts();},
   raceAutoBud:d=>{const s=G;if(!s)return;s.tm=s.tm||{};const c=s.tm.cap>0?s.tm.cap:raceAutoCapDef(s),step=cpi(s)*100,n=d&&d.k==='-'?c/1.5:c*1.5;s.tm.cap=Math.max(Math.round(500*cpi(s)/100)*100,Math.round(n/step)*step);save();render();},
@@ -26221,6 +26228,8 @@ function trackCfg(rc){
   if(rc.track==='brooklands'){c.terr='concrete';c.banked=true;}
   // 0.61 (ТЗ 7.3): у трасс сороковых–пятидесятых свой характер, чтобы круги не были на одно лицо (по описаниям гонок; числа — оценка)
   if(rc.y>=1946&&rc.t==='circuit'&&!rc.track&&typeof TRACK60!=='undefined'&&TRACK60[rc.id])Object.assign(c,typeof TRACK60[rc.id]==='function'?TRACK60[rc.id](rc.y):TRACK60[rc.id]);
+  // 0.74: у автодрома с известным очертанием — и круг настоящей длины (Зандворт 4,19 км, Бремгартен 7,28, Сильверстоун 4,65–4,71), а не «сколько влезет в заезд»
+  {const SH=typeof circuitShape==='function'&&!rc.track?circuitShape(rc):null,LP=SH&&typeof CIRCUIT_LAP73!=='undefined'&&CIRCUIT_LAP73[SH.k];if(LP)c.realLap=LP(rc.y);}
   if(rc.track==='monza')Object.assign(c,{curvy:0.35,len:1800});
   if(rc.track==='nurb')Object.assign(c,{curvy:0.95,hilly:0.9,len:1900,host:'de'});
   if(rc.track==='monaco')Object.assign(c,{curvy:1,hilly:0.25,town:true,crowd:0.7,len:1100,width:8,terr:'asphalt',host:'mc'});
@@ -30742,7 +30751,7 @@ function yearAwards(s,y){
 /* ---------- травмы (0.21): после тяжёлой аварии гонщик и механик лечатся месяцами; тяжёлая травма иногда заканчивает карьеру ---------- */
 function miDate(t){return MONTHS_N[((t%12)+12)%12]+' '+(1895+Math.floor(t/12));}
 function injOf(s,id){const o=s&&s.inj&&s.inj[id];return o&&o.until>mi(s)?o:null;}
-function drvRetired(s,id){return !!(s&&s.retired&&s.retired[id]);}
+function drvRetired(s,id){return id!=='me'&&!!(s&&s.retired&&s.retired[id]);}/* 0.74: хозяин из гонок не «уходит» — и в старых сохранениях тоже */
 function drvOut(s,id){return !!injOf(s,id)||drvRetired(s,id);}
 function meOut(s){return drvOut(s,'me');}
 // соперник или свободный гонщик лечится или ушёл
@@ -30754,6 +30763,10 @@ function injApply(s,rc,res){s.inj=s.inj||{};s.injAI=s.injAI||{};s.retired=s.reti
   res.forEach(r=>{const I=r.inj,M=r.mInj;
     if(I&&I.sev>=2&&r.drvId){const id=r.drvId,until=now+Math.max(1,I.months);
       if(r.you)s.inj[id]={until,sev:I.sev,txt:I.txt,race:rc.name};else s.injAI[id]=Math.max(s.injAI[id]||0,until);
+      /* 0.74 (слово автора 8 декабря 2026: «я хочу иметь возможность сам садиться за руль!»): травма, которая гонщику закрывает карьеру,
+         хозяину её не закрывает — он лечится вдвое дольше и возвращается. Раньше после такой аварии кнопка «за руль» гасла навсегда,
+         а подпись уверяла, что он «в больнице». */
+      if(I.retire&&r.you&&id==='me'){I.retire=false;s.inj[id].until=now+Math.max(2,I.months*2);}
       if(I.retire){s.retired[id]=rc.y;if(r.you&&id!=='me')s.drivers=(s.drivers||[]).filter(x=>x!==id);}
       out.push({id,nm:r.you&&id==='me'?meName(s):r.drv||'пилот',mine:!!r.you,sev:I.sev,txt:I.txt,until,retire:!!I.retire,car:r.you?r.label:r.name});}
     if(M&&M.sev>=2&&r.you){const until=now+Math.max(1,M.months);s.inj.mech={until,sev:M.sev,txt:M.txt,race:rc.name};
@@ -32238,8 +32251,8 @@ function recRowHTML(s,k){const C=REC_CLS[k];if(s.y<C.y0)return '';const cur=recC
   return `<div class="race-item"><div class="row"><div><span class="mo">${C.ic} ${C.where(s.y)}</span><h3 style="margin-top:2px">${C.n}</h3></div><span class="pill ${cur.mine?'good':'muted'}">${fmtN(Math.round(cur.v*10)/10)} ${k==='h24'?'км/ч':C.un}</span></div>
     <p class="small muted" style="margin-top:4px">Держит: ${cur.mine?`<b class="good">вы</b> — ${esc(cur.who)}`:esc(cur.who)}${mine&&mine.lost?` · ваш рекорд ${mine.y} года (${fmtN(mine.v)}) побит`:''}${recPast(k,recT(s))}</p>
     ${E?`<p class="small" style="margin-top:4px">Ваша машина: <b>«${esc(E.name)}»</b>${E.special?' (рекордный образец)':''} — расчёт ${fmtN(Math.round(E.v))} ${k==='h24'?'км/ч за сутки':'км/ч'} · шанс ${pct(ch,0)}${E.v<cur.v?' — <span class="warn">медленнее рекорда</span>':''}</p>`:''}
-    <div class="btns" style="margin-top:6px">${!why&&typeof REC_DRV!=='undefined'&&REC_DRV[k]?`<button class="btn sm primary" data-act="recDrive" data-k="${k}" ${typeof meOut==='function'&&meOut(s)?'disabled':''}>${typeof meOut==='function'&&meOut(s)?'Вы в больнице — за руль нельзя':`🏎 Еду сам · ${money(fee)}`}</button>`:''}<button class="btn sm ${!why&&ch>=0.25&&!(typeof REC_DRV!=='undefined'&&REC_DRV[k])?'primary':''}" data-act="recTry" data-k="${k}" ${why?'disabled':''}>${why?esc(capF(why)):typeof REC_DRV!=='undefined'&&REC_DRV[k]?`Доверить гонщику · ${money(fee)}`:`Попытка · ${money(fee)}`}</button>${k==='lsr'?`<button class="btn sm" data-act="recBuild">Рекордный образец</button>`:''}</div>
-    ${!why&&typeof REC_DRV!=='undefined'&&REC_DRV[k]?`<p class="small muted" style="margin-top:4px">За рулём: разгон с места по прямой, в конце — ${recTrapName(k,s.y)}. Результат — ваша средняя скорость между флагами; гонщик (${esc(D.n)}) привезёт расчётные ${fmtN(Math.round(E.v*(0.96+0.04*D.sk)))} ± 1,5 %.</p>`:''}</div>`;}
+    <div class="btns" style="margin-top:6px">${!why&&typeof REC_DRV!=='undefined'&&REC_DRV[k]?`<button class="btn sm primary" data-act="recDrive" data-k="${k}" ${typeof meOut==='function'&&meOut(s)?'disabled':''}>${typeof meOut==='function'&&meOut(s)?`Вы лечитесь: за руль — с ${(()=>{const o=injOf(s,'me');return o?miDate(o.until):'выздоровления';})()}`:`🏎 Еду сам · ${money(fee)}`}</button>`:''}<button class="btn sm ${!why&&ch>=0.25&&!(typeof REC_DRV!=='undefined'&&REC_DRV[k])?'primary':''}" data-act="recTry" data-k="${k}" ${why?'disabled':''}>${why?esc(capF(why)):typeof REC_DRV!=='undefined'&&REC_DRV[k]?`Доверить гонщику · ${money(fee)}`:`Попытка · ${money(fee)}`}</button>${k==='lsr'?`<button class="btn sm" data-act="recBuild">Рекордный образец</button>`:''}</div>
+    ${!why&&typeof REC_DRV!=='undefined'&&REC_DRV[k]?`<p class="small muted" style="margin-top:4px">За рулём: разгон с места по прямой, в конце — ${recTrapName(k,s.y)}. Результат — ваша средняя скорость между флагами; гонщик (${esc(D.n)}) привезёт расчётные ${fmtN(Math.round(E.v*(0.96+0.04*D.sk)))} ± 1,5 %.${k==='h24'?' Ваша смена задаёт темп суток; выдержит ли машина сутки — решит её надёжность.':''}</p>`:''}</div>`;}
 function openRecords(){const s=G,cars=(s.recCars||[]).filter(c=>!c.out),pj=rdActive(s).filter(p=>p.kind==='rec');
   openSheet(`<div class="row"><h2>🏁 Мировые рекорды</h2><button class="btn sm" data-act="close">Закрыть</button></div>
     <p class="small muted">Рекорд — событие для газет всего мира: имя марки годами на слуху. Попытку объявляете вы: можно сесть за руль самому или доверить заезд гонщику — решают машина, рука и удача. Соперники берут рекорды по истории — свой можно потерять. Рекорды авиации — в «Небе».</p>
@@ -32268,15 +32281,15 @@ function recAdvice(s,add){if(s.mode==='racer'||isWar(s.y,s.m,s.country))return;c
    равен расчётной скорости (мощность и вес — образца, сопротивление воздуха подобрано под расчёт).
    Настоящая рекордная машина разгоняется минуты и десяток километров; в игре разгон сжат (K), предел скорости — тот же.
    Рекорд за сутки (24 часа) за рулём не ставится — он остаётся расчётным. */
-const REC_DRV={lsr:1,mlsr:1},REC_T0=36;
+const REC_DRV={lsr:1,mlsr:1,h24:1},REC_T0=36;/* 0.74: суточный рекорд тоже можно ехать самому — свою смену: темп на мерной миле; сутки машина выдерживает (или нет) по своей надёжности */
 function recTrap(k,y){return k==='mlsr'||y<1911?1000:1609;}   // мерный участок: километр с хода (ранние годы и мотоциклы) или миля
 // где идёт заезд: покрытие и страна — по месту рекордов своего времени (43k-records.js, 43m-races60.js)
-function recVenue(k,y){const w=REC_CLS[k].where(y);return /Бонневил/.test(w)?{terr:'salt',host:'us'}:/Ашер/.test(w)?{terr:'dirt',host:'fr'}:/Арпажон/.test(w)?{terr:'macadam',host:'fr'}:/автобан/.test(w)?{terr:'concrete',host:'de'}:/Пендайн/.test(w)?{terr:'beach',host:'uk'}:{terr:'beach',host:'us'};}
+function recVenue(k,y){const w=REC_CLS[k].where(y);return /Бонневил/.test(w)?{terr:'salt',host:'us'}:/Ашер/.test(w)?{terr:'dirt',host:'fr'}:/Арпажон/.test(w)?{terr:'macadam',host:'fr'}:/автобан/.test(w)?{terr:'concrete',host:'de'}:/Монлери/.test(w)?{terr:'concrete',host:'fr'}:/Бруклендс/.test(w)?{terr:'concrete',host:'uk'}:/Индианаполис/.test(w)?{terr:'brick',host:'us'}:/Пендайн/.test(w)?{terr:'beach',host:'uk'}:{terr:'beach',host:'us'};}
 function recTrapName(k,y){return recTrap(k,y)<1500?'мерный километр':'мерная миля';}
 // чем едем: модель для облика и основы расчёта, мощность и вес образца, расчётная скорость (м/с)
 function recRunSpec(s,k){if(!REC_DRV[k])return null;const E=recEntry(s,k);if(!E)return null;let md=null,prep=2,kg=0,hp=0;
   if(E.car){const c=(s.recCars||[]).find(x=>x.id===E.car);if(!c)return null;md=s.models.find(m=>m.id===c.base)||(recBase(s)||{}).m;kg=c.kg;hp=c.hp;prep=3;}
-  else md=s.models.find(m=>m.id===E.md);
+  else{md=s.models.find(m=>m.id===E.md);if(k==='h24')prep=1;}
   if(!md||!(E.v>0))return null;return {E,md,prep,kg,hp,rel:E.rel,v:E.v/3.6};}
 // сжатие разгона и длина прямой: разгон до 98,5 % предела — около REC_T0 секунд (быстрее сцепления колёс с песком не разогнаться)
 function recRunPlan(sp,y,tk){const st=carStats(sp.md,sp.prep,y),terr=TERR[tk]||TERR.beach,m=sp.kg||st.kg,P=sp.hp&&st.hp?st.P*sp.hp/st.hp:st.P,crr=st.crr*(terr.crr||1),v=sp.v,
@@ -32343,6 +32356,8 @@ function recAfterRace(rc,o,quit){const s=G;if(!s)return;try{closeSheet();}catch(
   if(!o||(o.res==='dnf'&&o.quit)){// сошли с прямой сами: попытка засчитана, машина цела
     pushEvent({own:1,noArt:1,kicker:'Попытка рекорда',title:`${ctx.C.n}: заезд прерван`,deck:`«${ctx.E.name}» · ${ctx.where}`,
       text:`Вы ушли с прямой, не пройдя мерный участок до второго флага. Машина цела, рекорд остался прежним: ${fmtN(Math.round(ctx.cur.v))} ${ctx.C.un} (${ctx.cur.who}).\nВыезд стоил ${money(ctx.fee)}; следующая попытка — через ${ctx.C.cool} мес.`,choices:[['Ясно','ok']]},true);save();render();return;}
+  // 0.74: суточный рекорд — смена пройдена, но сутки машина должна выдержать сама (та же вероятность, что у попытки без вас)
+  if(ctx.k==='h24'&&o.res!=='dnf'&&Math.random()>clamp(0.5+0.5*ctx.E.rel,0.3,0.97))o={res:'dnf',crash:false};
   const out=recEnd(s,ctx,o.res==='dnf'?{res:'dnf',crash:!!o.crash}:{v:o.v});
   if(o.inj||o.mInj)try{injApply(s,rc,[{you:true,drvId:'me',drv:meName(s),name:s.company,label:ctx.E.name,inj:o.inj,mInj:o.mInj}]);}catch(e){console.warn('recInj',e);}
   try{if(out&&out.res==='rec')celebrate('Мировой рекорд!',`${fmtN(out.v)} ${ctx.C.un} · ${ctx.where}`,'🏁','duel');}catch(_){}
@@ -32547,6 +32562,13 @@ function formulaCar(s,y){const F=formulaAt(y||(s&&s.y)),c=s&&s.formula;return F&
 // счёт машины: старты и победы в Гран-при (по итогам гонки, 43-season.js)
 function formulaTally(s,rc,res){if(!s||!formulaRace(rc))return;const car=formulaCar(s,rc.y);if(!car)return;const mine=(res||[]).filter(r=>r.you&&r.prep===3);if(!mine.length)return;car.st=(car.st||0)+1;if(mine.some(r=>r.pos===1&&!r.dnf))car.w=(car.w||0)+1;}
 function formulaOk(s,rc,md){return !!(s&&formulaRace(rc)&&formulaCar(s,rc.y)&&md&&!isMoto(md)&&!isTruck(md)&&(s.rdept||0)>=1);}
+/* 0.74 (слово автора 8 декабря 2026: «формула должна допускать на гонки только авто по регламенту (болиды)»). С 1934 года Гран-при
+   идут по формуле, и на старт допускают только машины, построенные под неё. Раньше формульная машина была лучшей из подготовок, а
+   в заявку годилась и серийная модель. Теперь в гонке формулы автомобиль едет только как формульная машина; нет её — заявки
+   нет (мотоциклетного зачёта это не касается). Команда соперников и раньше ехала на гоночных машинах. */
+function formulaMust(rc,md){return !!(formulaRace(rc)&&md&&!isMoto(md));}
+function formulaNeed(s,rc){return !!(s&&formulaRace(rc)&&!(formulaCar(s,rc.y)&&(s.rdept||0)>=1));}
+function formulaNeedTxt(s,rc){const F=formulaAt(rc.y);return `К «${rc.name}» допускают только машины формулы Гран-при (${F?F.d:''}). Формульная машина — проект КБ: «Гонки», «Формульная машина».`;}
 function formBusy(s,id){return rdActive(s).find(p=>p.kind==='form'&&(!id||p.f===id))||null;}
 /* 0.61 (слово автора 6 декабря 2026: «Где формульная машина? Участвую в Гран-при на обычной кузовной, и хочется её дорабатывать,
    улучшать»). Формульная машина была флажком: «есть» — и подготовка в заявке, а в гонке ехал кузов модели-донора.
@@ -39351,9 +39373,54 @@ function fwAdSign(mb,x,z,gy,a,ad,w,h){w=w||6;h=h||2.4;const c=Math.cos(a),sn=Mat
 function fwAdBalloon(mb,x,z,gy,ad,h){h=h||70;pBlob(mb,x,gy+h,z,4.2,4.6,4.2,'#d8c898',()=>0.5,1,MID.cloth);pCyl(mb,[x,gy+h-5.6,z],[x,gy+h-4.4,z],0.06,0.9,'#8a7a5a',6,MID.cloth);pCyl(mb,[x,gy,z],[x,gy+h-5.6,z],0.03,0.03,'#5a5048',4,MID.metal);
   const s=fwLabel('bal|'+ad[0],320,120,(g,W,H)=>{g.fillStyle='#f4efe0';g.fillRect(0,0,W,H);g.fillStyle=ad[2];g.fillRect(0,0,W,10);g.fillRect(0,H-10,W,10);g.fillStyle=ad[2];g.textAlign='center';g.textBaseline='middle';let fs=58;g.font=`bold ${fs}px Georgia,serif`;while(g.measureText(ad[0]).width>W*0.9&&fs>20){fs-=3;g.font=`bold ${fs}px Georgia,serif`;}g.fillText(ad[0],W/2,H/2);});
   if(s){for(const sd of [-1,1]){const n=[0,0,sd];fwSignQuad(s,[x-5,gy+h-12,z+sd*0.02],[x+5,gy+h-12,z+sd*0.02],[x-5,gy+h-8.5,z+sd*0.02],n);}pCyl(mb,[x-5,gy+h-8.4,z],[x-5,gy+h-4.4,z],0.015,0.015,'#5a5048',3,MID.metal);pCyl(mb,[x+5,gy+h-8.4,z],[x+5,gy+h-4.4,z],0.015,0.015,'#5a5048',3,MID.metal);}}
+/* ===== 0.74: СВОЙ АЭРОДРОМ ПОКАЗЫВАЕТ АВИАЦЕХ (слово автора 8 декабря 2026: «пусть аэродром отражает уровень развития производства
+   самолётов и авиакомпании — каждое совершенствование, инфраструктура должны быть видны; плюс другие самолёты у ангара и дорога /
+   железная дорога») =====
+   Раньше свой аэродром был таким же, как любой другой: ангары по эпохе, и всё. Теперь на нём видно то, что построено в авиацехе:
+     • ангары — по числу купленных (до трёх сверх положенных эпохе);
+     • «Сборочный цех» — кирпичные корпуса за линией ангаров; «Серийный цех» и «Поточная сборка» — ещё корпус и выше;
+     • «Авиазавод» — большие корпуса с трубой котельной и вывеской с именем фирмы;
+     • вышка руководителя полётов (с тридцатых годов), склад горючего (баки — по мощности цеха), радиомачта, локатор (после войны);
+     • бетонная стоянка перед ангарами и на ней — свои серийные аэропланы (чем больше выпуск, тем больше машин);
+     • если фирма строит почтовые или пассажирские самолёты — аэровокзал с вывеской;
+     • подъездная дорога с машинами рабочих и железнодорожная ветка с вагонами (ветка — когда есть цех или завод).
+   Числа (сколько корпусов и баков на какую мощность) — оценка игры. Авиакомпании как отдельного дела в игре пока нет: аэровокзал
+   показывает, что фирма строит самолёты для линий. */
+function fwOwnLevel(){try{const s=typeof G!=='undefined'?G:null,A=s&&s.air;if(!A||!(A.lv>0))return null;const cap=A.cap||0,pl=Math.floor(cap/60),sh=Math.floor((cap-pl*60)/10),hg=Math.max(0,Math.round((cap-pl*60-sh*10)/1.5)),prod=(A.models||[]).filter(m=>m.status==='prod');
+    let sh2=1;try{sh2=airShifts(s);}catch(_){}
+    return {cap,pl,sh,hg,line:A.line||1,sh2,liner:prod.some(m=>m.role==='pax'||m.role==='mail'),prod,made:A.made||0,tech:Object.keys(A.tech||{}).length,name:String(s.company||'')};}catch(_){return null;}}
+function fwOwnBase(mb,f,S,o,hx,gy,nH,rnd,U){const y=S.y,L=k=>txLay(k,1),gh=(x,z)=>fwHgt(S,x,z)-0.3,sp=y<1919?24:42,zs=f.z-(nH-1)/2*sp-sp/2,ze=f.z+(nH-1)/2*sp+sp/2,col=(x,z,r,h,why)=>FW.col.push({x,z,r,y0:gy-6,y1:gy+h,why});
+  // сборочные и серийные цеха — кирпичные корпуса за ангарами
+  const nS=Math.min(3,U.sh+(U.line>=2?1:0)),bx=hx-56;
+  for(let i=0;i<nS;i++){const z=f.z+(i-(nS-1)/2)*74,g0=gh(bx,z),hh=U.line>=3?12.5:10;fwHouse(mb,bx,g0,z,0,46,60,hh,4,'#a8785a','#5a5c60',L('brick_wall'),L('roof_slate'));pBox(mb,bx+23.05,g0,z,0.05,hh*0.8,11,'#2a2826',MID.matte);col(bx,z,34,16,'врезался в сборочный цех');}
+  // авиазавод: большие корпуса, труба котельной, вывеска
+  const nP=Math.min(2,U.pl),px=hx-140;
+  for(let i=0;i<nP;i++){const z=f.z+(i-(nP-1)/2)*160,g0=gh(px,z);fwHouse(mb,px,g0,z,0,72,136,15,5,'#9a8e7c','#4c5056',L('brick_wall'),L('roof_slate'));
+    pCyl(mb,[px-46,g0,z+52],[px-46,g0+40,z+52],2.3,1.5,'#8a5a48',12,MID.matte);col(px,z,70,20,'врезался в корпус авиазавода');col(px-46,z+52,3,40,'врезался в заводскую трубу');}
+  if(U.name&&(nP||nS))try{fwAdSign(mb,hx+17,zs-16,gy,Math.PI/2,[U.name.toUpperCase().slice(0,22),nP?'АВИАЦИОННЫЙ ЗАВОД':'АВИАЦИОННЫЕ МАСТЕРСКИЕ','#22324e','#f1e6c8'],11,3.4);}catch(_){}
+  // вышка руководителя полётов
+  if(y>=1930&&(U.cap>=10||y>=1940)){const tx=hx+12,tz=ze+14,th=y>=1945?16:11;pBox(mb,tx,gy,tz,2.3,th,2.3,'#d8d4c8',MID.paint);pBox(mb,tx,gy+th,tz,3.3,3.1,3.3,'#8fb4c8',MID.paint);pBox(mb,tx,gy+th+3.1,tz,3.7,0.4,3.7,'#5a5c60',MID.matte);col(tx,tz,4,th+5,'врезался в вышку');}
+  // склад горючего: баки по мощности цеха
+  if(y>=1920){const nT=Math.min(5,1+Math.floor(U.cap/20));for(let k=0;k<nT;k++){const x=hx-6,z=zs-34-k*13;pCyl(mb,[x,gy,z],[x,gy+5.5,z],4.4,4.4,'#e6e4dc',14,MID.paint,true);pCyl(mb,[x,gy+5.5,z],[x,gy+6.3,z],4.4,0.6,'#cfcdc4',14,MID.paint);col(x,z,5,7,'врезался в бак с горючим');}}
+  // радиомачта и локатор
+  if(y>=1927&&(U.tech>=2||U.cap>=10)){const x=hx-22,z=ze+34;for(let k=0;k<6;k++)pCyl(mb,[x,gy+k*5,z],[x,gy+k*5+5,z],0.22,0.2,k%2?'#f2f0ea':'#c8402a',6,MID.paint);col(x,z,1.5,30,'врезался в радиомачту');}
+  if(y>=1946&&(U.pl>0||U.tech>=6)){const x=hx-2,z=ze+40;pBox(mb,x,gy,z,2.4,6,2.4,'#b8b6ae',MID.paint);pCyl(mb,[x,gy+6.2,z],[x+1.6,gy+8,z],0.5,3.4,'#d0d0cc',14,MID.metal);col(x,z,4,9,'врезался в локатор');}
+  // стоянка и свои серийные аэропланы
+  if(y>=1936)pBox(mb,hx+44,gy+0.05,(zs+ze)/2,24,0.05,(ze-zs)/2+10,'#9a978e',MID.matte);
+  {const P=U.prod.slice(0,3),n=P.length?Math.min(6,P.length+Math.floor(U.cap/12)):0;for(let k=0;k<n;k++){const md=P[k%P.length],z=zs+14+k*((ze-zs-28)/Math.max(1,n-1)),x=hx+50+(k%2)*9;FW.parked.push({md:{...md},x,z,y:gy,a:Math.PI/2+(rnd()-0.5)*0.35,c:o.c});FW.col.push({x,z,r:5,y0:gy-3,y1:gy+3,why:'врезался в стоящий аэроплан'});}}
+  // аэровокзал — если фирма строит самолёты для линий
+  if(U.liner&&y>=1920){const x=hx+6,z=zs-(y>=1920?34+Math.min(5,1+Math.floor(U.cap/20))*13:0)-34;fwHouse(mb,x,gy-0.2,z,0,22,44,7.5,2.6,'#e2dccb','#6a5a50',L('stone_wall'),L('roof_slate'));try{fwAdSign(mb,x+12,z,gy,Math.PI/2,['АЭРОВОКЗАЛ','ПОЧТА · ПАССАЖИРЫ','#6a1a2a','#f4e6c8'],9,2.6);}catch(_){}col(x,z,24,10,'врезался в аэровокзал');}
+  // подъездная дорога (от ангаров на запад) и машины рабочих
+  {const x0=hx-16,x1=f.x-f.r*1.7,zr=ze+58,n=Math.max(3,Math.ceil((x0-x1)/40));for(let k=0;k<n;k++){const xa=x0+(x1-x0)*k/n,xb=x0+(x1-x0)*(k+1)/n,xm=(xa+xb)/2;pBox(mb,xm,Math.max(gy,gh(xm,zr)+0.3)+0.06,zr,(xa-xb)/2+0.5,0.06,3.4,y>=1925?'#6e6c66':'#a89878',MID.matte);}
+    pBox(mb,hx-16,gy+0.06,(ze+zr)/2,3.4,0.06,(zr-ze)/2+3,y>=1925?'#6e6c66':'#a89878',MID.matte);
+    try{fwCars(mb,hx-30,ze+10,ze+50,gy,Math.min(14,3+Math.round(U.cap/8)+(U.sh2>1?3:0)),rnd,y);}catch(_){}}
+  // железнодорожная ветка с вагонами — когда есть цех или завод
+  if(nS||nP){const rx=hx-(nP?186:92),z0=f.z-f.r*0.9,z1=f.z+f.r*0.9,n=Math.ceil((z1-z0)/40);for(let k=0;k<n;k++){const za=z0+(z1-z0)*k/n,zm=za+(z1-z0)/n/2,g0=gh(rx,zm)+0.35;pBox(mb,rx,g0,zm,2.2,0.18,(z1-z0)/n/2+0.4,'#7a7468',MID.matte);pBox(mb,rx-0.72,g0+0.18,zm,0.06,0.12,(z1-z0)/n/2+0.4,'#3a3836',MID.metal);pBox(mb,rx+0.72,g0+0.18,zm,0.06,0.12,(z1-z0)/n/2+0.4,'#3a3836',MID.metal);}
+    const nW=Math.min(7,2+nS+nP*2),g0=gh(rx,f.z)+0.65;for(let k=0;k<nW;k++){const z=f.z-nW*7+k*14;pBox(mb,rx,g0+0.5,z,1.45,k===0&&nP?3.4:2.7,6.2,k===0&&nP?'#2a2a2a':['#6a3a2a','#4a4a3a','#5a4030'][k%3],MID.paint);pBox(mb,rx,g0,z,1.2,0.5,5.4,'#1e1e1e',MID.metal);}
+    if(nP)pCyl(mb,[rx,g0+3.9,f.z-nW*7-3],[rx,g0+5.2,f.z-nW*7-3],0.45,0.55,'#1a1a1a',8,MID.metal);}}
 // аэродром: ангары (по эпохе), трибуны и зрители, флаги, «колдунчик», вышка судей
 function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f.x+','+f.z)),gy=f.y,hx=f.x-f.r*0.82,L=k=>txLay(k,1);
-  const nH=y<1914?5:y<1919?6:3;for(let i=0;i<nH;i++){const z=f.z+(i-(nH-1)/2)*(y<1919?24:42);
+  const OWN=o.home&&typeof fwOwnLevel==='function'?fwOwnLevel():null,nH=(y<1914?5:y<1919?6:3)+(OWN?Math.min(3,OWN.hg+(OWN.sh?1:0)):0);for(let i=0;i<nH;i++){const z=f.z+(i-(nH-1)/2)*(y<1919?24:42);
     if(y<1914){fwHouse(mb,hx,gy,z,0,16,20,6.2,2.6,'#b89a74','#5c5a56',L('wood_wall'),L('roof_slate'));pBox(mb,hx+8.05,gy,z,0.05,5.4,6,'#2a2420',MID.matte);}
     else if(y<1919){// брезентовый ангар Бессоно: арка, открытым торцом — к полю
       const W=16,D=22,R=6.5,c=hex2rgb('#8a7f5c');for(let k=0;k<10;k++){const a0=k/10*Math.PI,a1=(k+1)/10*Math.PI;const p=(a,xx)=>[xx,gy+Math.sin(a)*R,z+Math.cos(a)*W/2];
@@ -39384,7 +39451,8 @@ function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f
     FW.col.push({x:sx,z:f.z,box:1,ux:0,uz:1,hu:45,hv:5,y0:gy-5,y1:gy+8,why:'врезался в трибуны'});}
   // стоящие аэропланы — те, что летали в этот год (в войну — свои, на стоянке у ангаров)
   FW.parked=[];(o.parked||[]).forEach((md,i)=>{const z=f.z+(i-(o.parked.length-1)/2)*26,x=hx+24;FW.parked.push({md,x,z,y:gy,a:Math.PI/2+(rnd()-0.5)*0.2,c:o.c});FW.col.push({x,z,r:5,y0:gy-3,y1:gy+3,why:'врезался в стоящий аэроплан'});});
-  const g=g3Mesh(mb);return g?{m:g,c:[f.x,gy+5,f.z],r:f.r*1.2}:null;}
+  if(OWN)try{fwOwnBase(mb,f,S,o,hx,gy,nH,rnd,OWN);}catch(e){console.warn('own base',e);}
+  const g=g3Mesh(mb);return g?{m:g,c:[f.x,gy+5,f.z],r:f.r*(OWN?1.8:1.2)}:null;}
 // объекты задания: пилоны, ворота старта, аэростаты, склады и мосты, корабли, буйки
 function fwMission(objs,S){const mb=new MB(),hot=[];
   objs.forEach(o=>{const gy=o.sea?0:Math.max(0,fwHgt(S,o.x,o.z));
@@ -39428,7 +39496,7 @@ function fwMission(objs,S){const mb=new MB(),hot=[];
 function fwObjects(o){const S=FW.S;FW.objs=[];FW.col=[];
   for(const f of S.fields){if(f.sea){const mb=new MB(),x=f.x-60,z=f.z,gy=Math.max(1.5,fwHgt(S,x-60,z));fwHouse(mb,x-70,gy-0.5,z,0,18,24,6,3,'#b89a74','#5c5a56',txLay('wood_wall',1),txLay('roof_slate',1));
       pBox(mb,x-25,0,z,30,0.8,4,'#7a6a58',MID.wood);const g=g3Mesh(mb);if(g)FW.objs.push({m:g,c:[x,5,z],r:120});continue;}
-    const a=fwAirfield(f,S,{stands:o.stands&&f===S.A,crowd:o.crowd,parked:f===S.A?o.parked:[],c:o.c});if(a)FW.objs.push(a);}
+    const a=fwAirfield(f,S,{stands:o.stands&&f===S.A,crowd:o.crowd,parked:f===S.A?o.parked:[],c:o.c,home:f===S.A&&!o.noOwn});if(a)FW.objs.push(a);}
   for(const t of S.towns){const m=fwTown(t,S);if(m)FW.objs.push(m);}
   for(const l of S.lm){if(!BLD[l.k])continue;const gy=Math.max(0.5,fwHgt(S,l.x,l.z)),mb=new MB();mb.add(pBld(l.k,0),X3(l.a||0,l.s||1,[l.x,gy,l.z]));const g=g3Mesh(mb);if(g){FW.objs.push({m:g,c:[l.x,gy+60,l.z],r:200*(l.s||1)});FW.col.push({x:l.x,z:l.z,r:(LM_R[l.k]||20)*(l.s||1)*0.7,y0:gy-5,y1:gy+(l.k==='eiffel'?300:60*(l.s||1)),why:'врезался в '+({eiffel:'Эйфелеву башню',castle:'замок',bigben:'башню'}[l.k]||'здание')});}}
   if(FW.extra.length){const m=fwMission(FW.extra,S);if(m)FW.objs.push(m);}}
