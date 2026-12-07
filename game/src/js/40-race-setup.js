@@ -98,12 +98,13 @@ function renderRaceSetup(keepScroll){
       ${st.mech?(typeof injOf==='function'&&injOf(s,'mech')?`<p class="small warn" style="margin-top:6px">Механик команды в больнице до ${miDate(injOf(s,'mech').until)} — едет запасной: читает легенду, но чинит медленнее.</p>`:'<p class="small muted" style="margin-top:6px">В машине едет механик: он читает легенду трассы, чинит поломки и меняет колёса прямо на трассе.</p>'):''}
       ${adviceHTML(rc,e,md,st,s,i)}
       <div class="label" style="margin-top:10px">Пилот</div><div class="chips">
-        ${!taken.includes('me')?(meOut(s)?`<button class="chip" disabled>Вы за рулём<small>${esc(injNote(s,'me'))}</small></button>`:chip('me','Вы за рулём',PIONEERS[s.pioneer].name+' · мастерство '+Math.round(pioSk(s)*100))):''}
-        ${own.map(x=>{if(drvOut(s,x.id))return `<button class="chip" disabled>${esc(x.n)}<small>${esc(injNote(s,x.id))}</small></button>`;const v=moodOf(s,x.id).v;return chip(x.id,x.n,`мастерство ${Math.round(x.sk*100)} · по контракту · ${moodFace(v)} ${moodWord(v)}`);}).join('')}
+        ${!taken.includes('me')?(meOut(s)?'':chip('me','Вы за рулём',PIONEERS[s.pioneer].name+' · мастерство '+Math.round(pioSk(s)*100))):''}
+        ${own.map(x=>{if(drvOut(s,x.id))return '';const v=moodOf(s,x.id).v;return chip(x.id,x.n,`мастерство ${Math.round(x.sk*100)} · по контракту · ${moodFace(v)} ${moodWord(v)}`);}).join('')}
         ${d&&!own.includes(d)&&!RS.more?chip(d.id,d.n,`мастерство ${Math.round(d.sk*100)} · на гонку ${money(driverRaceFee(d,s))}`):''}
         ${RS.more?pool.map(x=>chip(x.id,x.n,`мастерство ${Math.round(x.sk*100)} · на гонку ${money(driverRaceFee(x,s))}`)).join(''):''}
         ${pool.length?`<button class="chip" data-act="rMore">${RS.more?'Свернуть список':'Пригласить пилота на гонку ▾'}<small>${RS.more?'оставить выбранного':`свободных в ${rc.y}: ${pool.length}`}</small></button>`:''}
       </div>
+      ${(()=>{const out=[];if(meOut(s))out.push('вы — '+injNote(s,'me'));own.forEach(x=>{if(drvOut(s,x.id))out.push(x.n+' — '+injNote(s,x.id));});return out.length?`<p class="small muted" style="margin-top:4px">Не могут ехать: ${esc(out.join('; '))}.</p>`:'';})()}
       ${d&&d.id?`<div class="row" style="margin-top:6px;gap:10px;justify-content:flex-start">${drvPhoto(d)}<p class="small muted" style="flex:1">${esc(d.note||'')} <button class="linkbtn" data-act="drvBio" data-k="${d.id}">История ▸</button></p></div>`:''}
       ${e.drv==='me'&&(PIO_RACE[s.pioneer]||{}).note?`<p class="small muted" style="margin-top:6px">${esc(PIONEERS[s.pioneer].name)} за рулём: ${esc(PIO_RACE[s.pioneer].note)}${pioRacer(s)?'':' Опытный пилот проедет быстрее — а в режиме «за рулём» его машину ведёте вы.'}</p>`:''}
       ${e.prep===3&&typeof formulaCar==='function'&&formulaCar(s,rc.y)?`<div class="carbox" style="margin-top:10px">${carArt(md,{prep:3,y:rc.y,num:i+1})}</div><p class="small" style="margin-top:4px">🏎 В заявке — формульная машина <b>${esc(formulaName(s,formulaAt(rc.y)))}</b>: одноместная, открытые колёса${formulaLv(s,rc.y)?`, доводок ${formulaLv(s,rc.y)}`:''}. Ниже выбирается модель, с которой взяты мотор и узлы.</p>`:''}

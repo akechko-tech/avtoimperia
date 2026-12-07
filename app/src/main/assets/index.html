@@ -2235,6 +2235,24 @@ Object.assign(FLAVOR_TXT,{
   'Станция «Луна-2» долетела до Луны':'Советская станция впервые достигла другого небесного тела — ударилась о Луну, оставив на ней вымпелы с гербом СССР.'
 });
 
+/* ===== 0.61: военная техника после 1939 года (слово автора 7 декабря 2026: «где БМП и другая военная техника?») =====
+   К бронеавтомобилю, лёгкому и среднему танку добавлены: бронетранспортёр (1939), самоходное орудие (1940),
+   тяжёлый танк (1942) и боевая машина пехоты (1966 — за пределом нынешней игры; раньше истории её можно заказать в КБ).
+   Годы — по первым серийным машинам вида: Sd.Kfz. 251 (1939) и M3 (1941); StuG III (1940); «Тигр» (1942), ИС-2 (1944);
+   БМП-1 (1966). Цены, веса и закупки армии — оценка игры, по образцу среднего танка. */
+BODIES.push(
+  {id:'b60',name:'Бронетранспортёр',y:1939,q:66,c:5200,kg:5600,cd:3.0,cg:0.95,cx:2.4,truck:true,seats:12,pay:1.4,pk:9,closed:1,comf:0.6,kind:'apc',art:'ltank',mil:1,arm:1,trk:1,crew:2,note:'Пехота под бронёй идёт следом за танками. Немецкий Sd.Kfz. 251 (1939), американский полугусеничный M3 (1941) — их построили десятки тысяч'},
+  {id:'b61',name:'Самоходное орудие',y:1940,q:76,c:10500,kg:17000,cd:3.3,cg:0.85,cx:3.0,truck:true,seats:4,pay:0.4,pk:24,closed:1,comf:0.6,kind:'spg',art:'ltank',mil:1,arm:3,trk:1,crew:4,note:'Пушка в неподвижной рубке на танковом шасси: дешевле и ниже танка. StuG III (1940), СУ-76 и СУ-85, M10'},
+  {id:'b62',name:'Тяжёлый танк',y:1942,q:88,c:26000,kg:36000,cd:3.6,cg:0.95,cx:3.6,truck:true,seats:5,pay:0.5,pk:40,closed:1,comf:0.6,kind:'htank',art:'ltank',mil:1,arm:4,trk:1,crew:5,note:'Толстая броня и пушка, пробивающая любой танк. «Тигр» (1942), ИС-2 (1944), после войны — «Центурион» и M48'},
+  {id:'b63',name:'Боевая машина пехоты',y:1966,q:90,c:21000,kg:11500,cd:3.2,cg:0.85,cx:3.0,truck:true,seats:11,pay:0.9,pk:22,closed:1,comf:0.6,kind:'ifv',art:'ltank',mil:1,arm:2,trk:1,crew:3,note:'Бронетранспортёр с пушкой и ракетами: пехота воюет, не выходя из машины. Первая — советская БМП-1 (1966)'});
+KIND_GRP.mil.kinds.push('apc','spg','htank','ifv');
+Object.assign(KIND_NEW,{apc:{n:'Бронетранспортёр'},spg:{n:'Самоходное орудие'},htank:{n:'Тяжёлый танк'},ifv:{n:'Боевая машина пехоты'}});
+Object.assign(RIVAL_CAR,{
+  apc:[[1939,'Бронетранспортёр 1939 года',{e:'e7',g:'g5',c:'c5',k:'k2',b:'b60',w:'wt1'}],[1941,'Полугусеничный M3',{e:'e8',g:'g5',c:'c5',k:'k4',b:'b60',w:'wt2'}]],
+  spg:[[1940,'Самоходное орудие 1940 года',{e:'e8',g:'g5',c:'c5',k:'k2',b:'b61',w:'wt1'}],[1943,'Самоходное орудие 1943 года',{e:'e15',g:'g5',c:'c14',k:'k2',b:'b61',w:'wt2'}]],
+  htank:[[1942,'Тяжёлый танк 1942 года',{e:'e15',g:'g5',c:'c15',k:'k2',b:'b62',w:'wt2'}],[1952,'Тяжёлый танк 1952 года',{e:'e25',g:'g5',c:'c15',k:'k4',b:'b62',w:'wt2'}]],
+  ifv:[[1966,'Боевая машина пехоты 1966 года',{e:'e25',g:'g5',c:'c14',k:'k4',b:'b63',w:'wt2'}]]});
+
 /* ================= HISTORICAL RACES ================= */
 const RTYPE={sprint:'Спринт на скорость',road:'Гонка по дорогам',circuit:'Кольцевая трасса',endurance:'Гонка на выносливость',hill:'Гонка в гору',rally:'Марафон',oval:'Овал'};
 const RACE_DEFS=[
@@ -2515,7 +2533,7 @@ const SHOW_AWARDS={
   spb:()=>({cup:'Большая золотая медаль Министерства торговли и промышленности',kind:'medal',by:'Императорское Российское автомобильное общество',note:'Петербургские выставки 1907, 1910 и 1913 годов шли под покровительством ИРАО; медали жаловало Министерство торговли и промышленности.'}),
   odessa:()=>({cup:'Приз Одесского автосалона',kind:'medal',by:'Одесское общество автомобилистов'})};
 function showAwardOf(h,y,s){const H=typeof SHOW_HOST!=='undefined'&&SHOW_HOST[h];if(!H)return null;const f=SHOW_AWARDS[h]||SHOW_AWARDS.paris,a=Object.assign({},f(y||1900));
-  a.id='show:'+h;a.c=H.c;a.y=y;a.music=awardMusicOf(H.c,y||1900);a.name=H.name;a.show=1;return a;}
+  if((y||0)>=1931&&a.byWiki){a.by=String(a.by).replace(/^[^,]+,\s*/,'');a.by=a.by.charAt(0).toUpperCase()+a.by.slice(1);delete a.byWiki;}/* 0.61: после 1930 года медаль вручает учреждение — люди начала века давно ушли */a.id='show:'+h;a.c=H.c;a.y=y;a.music=awardMusicOf(H.c,y||1900);a.name=H.name;a.show=1;return a;}
 
 /* ================= 0.60, этап 9: ГОНКИ 1930–1960 =================
    ТЗ 1960, тема 9: Гран-при тридцатых, «Тысяча миль», Ле-Ман, Индианаполис, чемпионат мира с 1950 года, ралли, рекорды скорости;
@@ -2684,6 +2702,27 @@ const R60_OV={
   P('bryan','Джимми Брайан','США',1952,1960,0.85,['Kurtis Kraft','Offenhauser','Watson'],'Выиграл Инди-500 1958 года');
   P('rathmann','Джим Ратманн','США',1949,1960,0.84,['Watson','Kurtis Kraft','Offenhauser'],'Выиграл Инди-500 1960 года');
   P('hepburn','Ральф Хепберн','США',1930,1948,0.8,['Novi','Offenhauser']);}
+
+/* ===== 0.61: календарь гонок без толчеи (слово автора 7 декабря 2026: «часто много гонок в один месяц… в апрель—май может
+   быть 6–8 гонок — распредели») =====
+   В истории сезон и правда сбивался в кучу: в мае 1950 года — Индианаполис, Монако, Сильверстоун, Тарга Флорио и Каррера
+   Панамерикана. В игре месяц — один ход, и пять гонок за ход — это пять заявок подряд. Правило: не больше трёх гонок в месяц.
+   Лишние переезжают в ближайший месяц, где свободнее (сначала соседний, потом дальше — до четырёх месяцев в тесные сезоны конца двадцатых); «Индианаполис 500», Ле-Ман,
+   Монако и Милле Милья остаются на своих местах всегда, дальше — чем длиннее история гонки в игре, тем позже она переезжает.
+   У переехавшей гонки в rc.m0 остаётся настоящий месяц: рассказ о ней («Как это было») называет настоящую дату. */
+const RACE_MONTH_MAX=3;
+(function raceSpread(){const keep={indy:9,lemans:9,monaco:8,mille:8},cnt={};RACES.forEach(r=>{cnt[r.id]=(cnt[r.id]||0)+1;});
+  const pr=r=>(keep[r.id]||0)*1000+(r.major?100:0)+cnt[r.id];
+  const years={};RACES.forEach(r=>{(years[r.y]=years[r.y]||[]).push(r);});
+  Object.keys(years).forEach(y=>{const L=years[y],by=m=>L.filter(r=>r.m===m);
+    for(let pass=0;pass<4;pass++){let moved=false;
+      for(let m=0;m<12;m++){const M=by(m);if(M.length<=RACE_MONTH_MAX)continue;
+        M.sort((a,b)=>pr(a)-pr(b));
+        for(const r of M){if(by(m).length<=RACE_MONTH_MAX)break;if(keep[r.id])continue;
+          const opts=[m-1,m+1,m-2,m+2,m-3,m+3,m-4,m+4].filter(x=>x>=1&&x<=10&&by(x).length<RACE_MONTH_MAX).sort((a,b)=>by(a).length-by(b).length||Math.abs(a-m)-Math.abs(b-m));
+          if(!opts.length)continue;if(r.m0===undefined)r.m0=r.m;r.m=opts[0];moved=true;}}
+      if(!moved)break;}});
+  RACES.sort((a,b)=>a.y-b.y||a.m-b.m);})();
 
 /* ================= HISTORY DATA: markets, prices, wages, competitors ================= */
 // Все деньги — доллары США того времени. Опорные годы, между ними — интерполяция.
@@ -4198,8 +4237,8 @@ function partsFor(k,s,mo,md){return k==='w'&&bodyTrk(md)?unlockedTrk(s):unlocked
 // ходовая должна подходить кузову: гусеничной машине — гусеницы, колёсной — шины (новейшие из доступных)
 function trkFix(md,s){if(!md||!s)return md;const bt=bodyTrk(md),w=byId(TYRES,md.w),wt=!!(w&&w.trk);if(bt===wt)return md;
   if(bt){const L=unlockedTrk(s);md.w=(L.length?L[L.length-1]:{id:'wt1'}).id;}else{const L=unlockedP(TYRES,s,isMoto(md)),N=L.filter(x=>!x.solid);const P=N.length?N:L;if(P.length)md.w=P[P.length-1].id;}return md;}
-function unlockedP(arr,s,moto){const L=arr.filter(x=>!!x.moto===!!moto&&!x.trk&&(x.y<=s.y||(s.rd&&s.rd.early.includes(x.id))));
-  if(s&&s.custom&&s.custom.length){if(OWN_FOR!==s.custom)ownSync(s);s.custom.forEach(x=>{if(OWN_ARR[x.id]===arr&&!!x.moto===!!moto&&!x.trk)L.push(x);});}return L;}   // 0.51, этап 4в: свои узлы — только своим машинам
+function unlockedP(arr,s,moto){const noT=arr===TYRES;/* 0.61: гусеницы прячем только в списке шин — у кузовов trk значит «гусеничная машина» (танки, трактор), и они из-за этого пропали из конструктора */const L=arr.filter(x=>!!x.moto===!!moto&&!(noT&&x.trk)&&(x.y<=s.y||(s.rd&&s.rd.early.includes(x.id))));
+  if(s&&s.custom&&s.custom.length){if(OWN_FOR!==s.custom)ownSync(s);s.custom.forEach(x=>{if(OWN_ARR[x.id]===arr&&!!x.moto===!!moto&&!(noT&&x.trk))L.push(x);});}return L;}   // 0.51, этап 4в: свои узлы — только своим машинам
 // Конструкторское бюро: 14 уровней (0.48: отзыв «допустить расширение КБ за пределы 8, каждый уровень принципиально дороже в
 // поддержании») — расширение и содержание растут геометрически (×1,6 и ×1,65 за уровень), проектов одновременно — до семи,
 // прототипы — до десяти лет вперёд. Чем больше бюро, тем больше проектов оно ведёт одновременно
@@ -7184,6 +7223,17 @@ const SEG_INTO={people:'в народный класс',middle:'в средни�
 // кого не распродают при втором разорении: марку исторического концерна ('grp') и фирму от 5 % рынка своей страны ('big')
 function firmKept(s,cp){const g=BRAND_GROUP[cp.n];if(g!=null&&s.y>=g)return 'grp';const c=cp.c60;if(!c)return false;return compVol(cp,s)/((s.compK&&s.compK[cp.fk||cp.n])||1)>=0.05*mktAt(MKT[c],yf(s))?'big':false;}
 
+/* 0.61: работа и закупки новой военной техники (01g-mil61.js). Числа закупок — оценка игры: в мирное время — десятки машин
+   в месяц на рынок страны, в войну — множитель, как у среднего танка. */
+Object.assign(TRUCK_USE,{
+  apc:{n:'Мотопехота',who:'армия',m:'x',d:40,bp:1.0,grp:'mil',kinds:['apc','ifv'],kind:'apc',un:'день службы',own:1,crew:2,sc:{vT:0.5,mtbf:0.8,hp:0.3}},
+  spg:{n:'Самоходная артиллерия',who:'армия',m:'x',d:15,bp:0.8,grp:'mil',kinds:['spg'],kind:'spg',un:'день службы',own:1,crew:4,sc:{vT:0.3,mtbf:0.8,hp:0.5}},
+  htank:{n:'Тяжёлые танковые полки',who:'армия',m:'x',d:12,bp:0.8,grp:'mil',kinds:['htank'],kind:'htank',un:'день службы',own:1,crew:5,sc:{vT:0.3,mtbf:0.8,hp:0.7}}});
+TUSE.push('apc','spg','htank');
+Object.assign(ARMY_BUY,{apc:{1938:0,1939:20,1946:25,1960:40},spg:{1939:0,1940:8,1946:5,1960:6},htank:{1941:0,1942:4,1946:5,1960:8}});
+Object.assign(ARMY_WAR,{apc:150,spg:200,htank:120});
+Object.assign(CHAR_W,{apc:{perf:0.3,rel:0.48,comf:0.02,ease:0.08,safe:0.1,econ:0.02,cap:0},spg:{perf:0.34,rel:0.5,comf:0,ease:0.06,safe:0.1,econ:0,cap:0},htank:{perf:0.4,rel:0.46,comf:0,ease:0.04,safe:0.1,econ:0,cap:0},ifv:{perf:0.34,rel:0.46,comf:0.02,ease:0.06,safe:0.12,econ:0,cap:0}});
+
 /* ================= 0.60, этап 6: НОВЫЕ СТРАНЫ — семьи, доходы, покупатели =================
    Источники и способ счёта — claude/issledovanie-strany-0.60.md. Таблицы рынка и марок — 03d9-lands60.js.
    Семьи — население ÷ размер семьи (Япония: перепись 1920 года — 11,1 млн домохозяйств при 56 млн жителей; дальше — переписи населения
@@ -9581,7 +9631,7 @@ function driverFee(d,s){return Math.round(600*cpi(s)*(1+T(s)*0.08)*(0.4+d.sk*d.s
 function driverSalary(d,s){return Math.round(45*cpi(s)*(1+T(s)*0.05)*(0.4+d.sk*1.4)*bn('drvFee')/5)*5;}
 function driverRaceFee(d,s){return Math.round(driverFee(d,s)*0.35/10)*10;}
 function driverPayroll(s){return (s.drivers||[]).reduce((a,id)=>{const d=DRIVERS.find(x=>x.id===id);return a+(d?driverSalary(d,s):0);},0);}
-function availDrivers(s){const ex=PIONEERS[s.pioneer].drv,rx=s.racer&&s.racer.id;return DRIVERS.filter(d=>d.from<=s.y&&d.to>=s.y&&!(s.drivers||[]).includes(d.id)&&d.id!==ex&&d.id!==rx&&!(typeof aiOut==='function'&&aiOut(s,d.id))&&(typeof drvHireable!=='function'||drvHireable(d,s)&&!(DRV_ONLY[d.id]&&!DRV_ONLY[d.id].length)));}
+function availDrivers(s){const ex=PIONEERS[s.pioneer].drv,rx=s.racer&&s.racer.id;return DRIVERS.filter(d=>d.from<=s.y&&d.to>=s.y&&!(s.drivers||[]).includes(d.id)&&d.id!==ex&&d.id!==rx&&!(typeof aiOut==='function'&&aiOut(s,d.id))&&!(typeof drvOut==='function'&&drvOut(s,d.id))/* 0.61: приглашённый, что лежит в больнице после вашей же гонки, в списке не нужен */&&(typeof drvHireable!=='function'||drvHireable(d,s)&&!(DRV_ONLY[d.id]&&!DRV_ONLY[d.id].length)));}
 function raceEligible(r,s){return r.c==='intl'||!COUNTRIES[r.c]||r.c===s.country||dealerCount(s,r.c)>0;}
 function raceWarBlocked(r,s){const c=COUNTRIES[r.c]?r.c:'fr';return r.c==='intl'?isWar(s.y,s.m,s.country)&&s.country!=='us':isWar(r.y,r.m,c);}
 function raceOpen(r,s){return r.y===s.y&&(s.m===r.m||s.m===r.m-1);}
@@ -12648,6 +12698,45 @@ function showsCard(s){const now=mi(s),up=SHOWS.filter(sh=>showMi(sh)>=now&&showM
     ${up.length?`<div style="margin-top:6px">${up.map(row).join('')}</div>`:''}${past.length?`<div class="label" style="margin-top:10px">Ваши стенды</div>${past.map(sh=>row(sh)+res(sh)).join('')}`:''}
     ${(s.medals||[]).length?`<div class="trophies" style="margin-top:8px">${s.medals.map(m=>`<span>${{gold:'🥇',silver:'🥈',bronze:'🥉'}[m.kind]} ${esc(m.name)}</span>`).join('')}</div>`:''}`,nx?`ближайшая: ${esc(SHOW_HOST[nx.h].name)}, ${MONTHS[nx.m].toLowerCase()} ${nx.y}${(s.medals||[]).length?` · медалей ${s.medals.length}`:''}`:`медалей ${(s.medals||[]).length}`);}
 
+/* ===== 0.61: выставки после 1930 года (слово автора 7 декабря 2026: «Почему прекратились выставки???») =====
+   Календарь выставок кончался 1930 годом — дальше приглашений просто не было. Здесь он продолжен до 1960-го.
+   Сверено по справочным страницам выставок (7 декабря 2026): Париж — ежегодно в октябре, в 1939–1945 годах салона не было,
+   33-й открылся в октябре 1946-го; Лондон — «Олимпия» до 1936-го, Эрлс-Корт с 1937-го, в 1939–1947 не проводился, вернулся
+   27 октября 1948 года; Берлин — до 1939-го (17 февраля — 5 марта, 825 тысяч посетителей), Франкфурт — с апреля 1951-го, раз в
+   два года; Нью-Йорк — последняя довоенная 12–20 октября 1940 года, под одной крышей снова — в «Колизее» в 1956-м;
+   Чикаго — с ноября 1935 года осенью, последняя довоенная 26 октября — 3 ноября 1940-го, в 1941–1949 не было, с 1950-го —
+   в феврале. НЕ сверено и помечено в журнале: месяцы нью-йоркских и чикагских выставок 1936–1939 годов, годы берлинских
+   выставок 1931–1938, Милан 1931–1937, Турин с 1948-го, Токио с 1954-го, месяц Франкфурта 1953 года. */
+Object.assign(SHOW_HOST,{frankfurt:{c:'de',name:'Франкфуртская автовыставка (IAA)',w:2.5},tokyo:{c:'jp',name:'Токийский автосалон',w:1.5}});
+if(typeof SHOW_AWARDS!=='undefined')Object.assign(SHOW_AWARDS,{frankfurt:()=>({cup:'Золотая медаль Франкфуртской выставки',kind:'medal',by:'Союз автомобильной промышленности (VDA)',note:'С 1951 года германская международная выставка проходит во Франкфурте-на-Майне.'}),
+  tokyo:()=>({cup:'Приз Токийского автосалона',kind:'medal',by:'Объединение автопромышленников Японии'})});
+(()=>{const add=(h,y,m,venue,facts,x)=>SHOWS.push(Object.assign({id:h+'-'+y+'-'+m,h,y,m,venue,facts:facts||''},x||{}));
+  // 0.61: в 1920 году Парижского салона не было (первый послевоенный — 1919, следующий — 1921)
+  {const i=SHOWS.findIndex(x=>x.id==='paris-1920-9');if(i>=0)SHOWS.splice(i,1);}
+  for(let y=1931;y<=1938;y++)add('paris',y,9,'Гран-Пале',y===1931?'25-й салон: 39 французских марок и 37 иностранных.':y===1934?'Citroën показывает Traction Avant — передний привод и несущий кузов.':y===1937?'31-й салон: французских марок осталось 22.':'',{img:'Grand Palais'});
+  for(let y=1946;y<=1960;y++)add('paris',y,9,'Гран-Пале',y===1946?'33-й салон — первый после войны (в 1939-м его отменили в последнюю минуту). 809 тысяч посетителей за десять дней. Renault показывает 4CV.':y===1948?'Citroën показывает 2CV.':y===1955?'Citroën показывает DS 19: за первый день — двенадцать тысяч заказов.':'',{img:'Grand Palais'});
+  for(let y=1931;y<=1936;y++)add('london',y,9,'зал «Олимпия»',y===1936?'Последний салон в «Олимпии» — он шёл здесь с 1905 года.':'',{img:'Olympia London'});
+  add('london',1937,9,'Эрлс-Корт','14–23 октября 1937 года: салон переехал в новый выставочный центр Эрлс-Корт.',{img:'Earls Court Exhibition Centre'});add('london',1938,9,'Эрлс-Корт','',{img:'Earls Court Exhibition Centre'});
+  for(let y=1948;y<=1960;y++)add('london',y,y===1949?8:9,'Эрлс-Корт',y===1948?'27 октября — 6 ноября 1948 года: первый салон за десять лет, 562 954 посетителя. Показаны Jaguar XK120 и Morris Minor.':y===1953?'Впервые с 1938 года — иностранные марки, среди них Mercedes-Benz и Volkswagen.':y===1959?'Салон открыл премьер-министр Гарольд Макмиллан. Показан Mini.':'',{img:'Earls Court Exhibition Centre'});
+  [1931,1933,1934,1935,1936,1937,1938].forEach(y=>add('berlin',y,1,'зал на Кайзердамм',''));
+  add('berlin',1939,1,'зал на Кайзердамм','17 февраля — 5 марта 1939 года: 825 тысяч посетителей — рекорд. Впервые показан «народный автомобиль» (KdF-Wagen), будущий «Жук». Последняя берлинская выставка перед войной.');
+  add('frankfurt',1951,3,'Франкфурт-на-Майне','Апрель 1951 года: первая послевоенная международная выставка Германии — и первая во Франкфурте. Берлин разделён, и выставка сюда больше не вернётся.');
+  [[1953,2],[1955,8],[1957,8],[1959,8]].forEach(([y,m])=>add('frankfurt',y,m,'Франкфурт-на-Майне',y===1957?'В Западной Германии за год построено больше миллиона автомобилей.':y===1959?'870 тысяч посетителей; впервые показаны автомобили из СССР.':'Выставка проходит раз в два года.'));
+  for(let y=1931;y<=1935;y++)add('ny',y,0,'Гранд-Сентрал-Палас',y===1933?'Pierce-Arrow показывает обтекаемый «Сильвер Эрроу».':'');
+  for(let y=1935;y<=1938;y++)add('ny',y,10,'Гранд-Сентрал-Палас',y===1935?'Выставку перенесли на осень: новые модели теперь показывают за два месяца до нового года — чтобы заводы не простаивали зимой.':'');
+  add('ny',1939,9,'Гранд-Сентрал-Палас','');add('ny',1940,9,'Гранд-Сентрал-Палас','12–20 октября 1940 года. Chrysler показывает «Тандерболт» с убирающейся жёсткой крышей. Следующая общая выставка всех заводов будет только через шестнадцать лет.');
+  add('ny',1956,3,'«Колизей»','Первая международная выставка в новом зале «Колизей» на площади Колумба: американские марки рядом с европейскими.');
+  add('ny',1956,11,'«Колизей»','8–16 декабря 1956 года: Национальная автомобильная выставка — впервые с 1940 года все заводы страны под одной крышей.');
+  for(let y=1958;y<=1960;y++)add('ny',y,3,'«Колизей»','');
+  for(let y=1931;y<=1935;y++)add('chicago',y,0,'«Колизей», Чикаго','');
+  for(let y=1935;y<=1939;y++)add('chicago',y,10,'Международный амфитеатр',y===1935?'Выставка переехала в Международный амфитеатр у скотобоен — вчетверо просторнее; её теперь ведёт ассоциация чикагских торговцев.':'');
+  add('chicago',1940,9,'Международный амфитеатр','26 октября — 3 ноября 1940 года. Следующей выставки Чикаго будет ждать девять лет.');
+  for(let y=1950;y<=1960;y++)add('chicago',y,1,'Международный амфитеатр',y===1950?'Первая выставка после войны: 478 тысяч посетителей.':'');
+  for(let y=1931;y<=1937;y++)add('milan',y,3,'Милан','');
+  add('turin',1948,8,'Турин','Первый итальянский салон после войны.');for(let y=1950;y<=1960;y++)add('turin',y,y<1955?3:10,'Турин','');
+  for(let y=1954;y<=1960;y++)add('tokyo',y,y<1957?3:9,y<1958?'парк Хибия':'Токио',y===1954?'Первая Всеяпонская автомобильная выставка: большинство машин — грузовики и мотоциклы.':'');
+  SHOWS.sort((a,b)=>(a.y*12+a.m)-(b.y*12+b.m));})();
+
 /* ================= 0.28: ПУТЬ ГОНЩИКА — карьера пилота, контракты, рейтинг эпохи и своё дело ================= */
 // Так начинали многие марки: Винченцо Лянча (испытатель и гонщик FIAT → Lancia, 1906), Феличе Надзаро (FIAT → Nazzaro, 1911),
 // Луи Шевроле (Buick → Chevrolet вместе с Дюрантом, 1911), Эдди Рикенбакер (Duesenberg → Rickenbacker Motor, 1922),
@@ -13392,7 +13481,7 @@ function starPath(cx,cy,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*M
    Прежний рисунок (carSVG) строит машину на раме с отдельными крыльями — так выглядели автомобили до тридцатых.
    У кузовов 1934–1959 годов свой силуэт: обтекаемый, понтонный, вагонный. Здесь — десять рисунков в том же поле
    (220×100, земля на 94, нос вправо), в цвете модели; колёса вращаются тем же классом .spin. */
-const ART60={b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b39:'mtank',b40:'pickup',b41:'wagon'};
+const ART60={b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank'};
 function carSVG60(md,opt){opt=opt||{};let p;try{p=parts(md);}catch(_){return null;}const k=p&&p.b?ART60[bodyRoot(p.b.id)]:null;if(!k)return null;
   const paint=md.paint||'#1b1d22',dark='#15161a',glass='#a9c6db',chrome='#cfd3da',lite=typeof shade==='function'?shade(paint,0.55):'#e8e4d8',deep=typeof shade==='function'?shade(paint,-0.25):dark,GY=94,lux=md.t==='t2';
   const wheel=(cx,R,o)=>{o=o||{};const wy=GY-R;let w=`<circle cx="${cx}" cy="${wy}" r="${R}" fill="${dark}"${o.knob?' stroke="#2c2d31" stroke-width="2.4" stroke-dasharray="2.2 2"':''}/>`;
@@ -22950,7 +23039,7 @@ function openSettings(){
     <div class="btns" style="margin-top:6px"><button class="btn ${AU.on.post===false?'':'primary'}" data-act="gfxPost">Кино-обработка: ${AU.on.post===false?'выкл':'вкл'}</button><button class="btn ${AU.on.demo===false?'':'primary'}" data-act="demoToggle">Гонка на заставке: ${AU.on.demo===false?'выкл':'вкл'}</button><button class="btn ${AU.on.plantImg?'':'primary'}" data-act="plantLive">Завод вживую: ${AU.on.plantImg?'выкл':'вкл'}</button></div><p class="small muted" style="margin-top:4px">Кино-обработка — свечение, «плёночный» цвет, виньетка и смаз на скорости. Гонка на заставке — за главным меню едет настоящая гонка эпохи. Завод вживую — объёмная сцена в разделе «Завод»: дым из труб, машины из цеха, люди и поезд; выключите — будет картинка, батарея целее.</p>`:''}
     <div class="hr"></div><h3>Музыка</h3><p class="small muted" style="margin-top:4px">Настоящие записи эпохи из общественного достояния (Wikimedia Commons) и восемь своих пьес игры в оркестровке — марш, регтайм, вальс, танго, кекуок, фокстрот, джаз и чарльстон. Свои пьесы вшиты в игру и звучат без интернета.${AU.nowPlaying?` Сейчас: <a class="credit" style="display:inline;padding:0" href="${AU.nowPlaying.page}" target="_blank" rel="noopener">${esc(AU.nowPlaying.title)}</a>`:''}</p>
     <div class="hr"></div><h3>Фотографии</h3><p class="small muted" style="margin-top:4px">Исторические фото — Википедия и Wikimedia Commons: в основном общественное достояние, музейные снимки машин — по свободным лицензиям CC BY и CC BY-SA. Авторы и лицензии — на странице каждого файла.</p>
-    <div class="small" style="margin-top:6px;columns:2;column-gap:12px">${Object.entries(IMG).filter((e,i,a)=>a.findIndex(x=>x[1].file===e[1].file)===i).map(([t,im])=>`<a class="credit" style="padding:2px 0" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(im.file)}" target="_blank" rel="noopener">${esc(t.startsWith('x:')?String(im.file).replace(/_/g,' ').replace(/\.[a-z0-9]+$/i,''):t)}</a>`).join('')||'<span class="muted">пока не загружены</span>'}</div>`);
+    <details style="margin-top:6px"><summary class="small" style="cursor:pointer;color:var(--brass)">Список снимков — ${Object.entries(IMG).filter((e,i,a)=>a.findIndex(x=>x[1].file===e[1].file)===i).length} ▾</summary><div class="small" style="margin-top:6px;columns:2;column-gap:12px">${Object.entries(IMG).filter((e,i,a)=>a.findIndex(x=>x[1].file===e[1].file)===i).map(([t,im])=>`<a class="credit" style="padding:2px 0" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(im.file)}" target="_blank" rel="noopener">${esc(t.startsWith('x:')?String(im.file).replace(/_/g,' ').replace(/\.[a-z0-9]+$/i,''):t)}</a>`).join('')||'<span class="muted">пока не загружены</span>'}</div></details>`);
 }
 function openHelp(){
   openSheet(`<div class="row"><h2>Как играть</h2>${X}</div>
@@ -23560,12 +23649,13 @@ function renderRaceSetup(keepScroll){
       ${st.mech?(typeof injOf==='function'&&injOf(s,'mech')?`<p class="small warn" style="margin-top:6px">Механик команды в больнице до ${miDate(injOf(s,'mech').until)} — едет запасной: читает легенду, но чинит медленнее.</p>`:'<p class="small muted" style="margin-top:6px">В машине едет механик: он читает легенду трассы, чинит поломки и меняет колёса прямо на трассе.</p>'):''}
       ${adviceHTML(rc,e,md,st,s,i)}
       <div class="label" style="margin-top:10px">Пилот</div><div class="chips">
-        ${!taken.includes('me')?(meOut(s)?`<button class="chip" disabled>Вы за рулём<small>${esc(injNote(s,'me'))}</small></button>`:chip('me','Вы за рулём',PIONEERS[s.pioneer].name+' · мастерство '+Math.round(pioSk(s)*100))):''}
-        ${own.map(x=>{if(drvOut(s,x.id))return `<button class="chip" disabled>${esc(x.n)}<small>${esc(injNote(s,x.id))}</small></button>`;const v=moodOf(s,x.id).v;return chip(x.id,x.n,`мастерство ${Math.round(x.sk*100)} · по контракту · ${moodFace(v)} ${moodWord(v)}`);}).join('')}
+        ${!taken.includes('me')?(meOut(s)?'':chip('me','Вы за рулём',PIONEERS[s.pioneer].name+' · мастерство '+Math.round(pioSk(s)*100))):''}
+        ${own.map(x=>{if(drvOut(s,x.id))return '';const v=moodOf(s,x.id).v;return chip(x.id,x.n,`мастерство ${Math.round(x.sk*100)} · по контракту · ${moodFace(v)} ${moodWord(v)}`);}).join('')}
         ${d&&!own.includes(d)&&!RS.more?chip(d.id,d.n,`мастерство ${Math.round(d.sk*100)} · на гонку ${money(driverRaceFee(d,s))}`):''}
         ${RS.more?pool.map(x=>chip(x.id,x.n,`мастерство ${Math.round(x.sk*100)} · на гонку ${money(driverRaceFee(x,s))}`)).join(''):''}
         ${pool.length?`<button class="chip" data-act="rMore">${RS.more?'Свернуть список':'Пригласить пилота на гонку ▾'}<small>${RS.more?'оставить выбранного':`свободных в ${rc.y}: ${pool.length}`}</small></button>`:''}
       </div>
+      ${(()=>{const out=[];if(meOut(s))out.push('вы — '+injNote(s,'me'));own.forEach(x=>{if(drvOut(s,x.id))out.push(x.n+' — '+injNote(s,x.id));});return out.length?`<p class="small muted" style="margin-top:4px">Не могут ехать: ${esc(out.join('; '))}.</p>`:'';})()}
       ${d&&d.id?`<div class="row" style="margin-top:6px;gap:10px;justify-content:flex-start">${drvPhoto(d)}<p class="small muted" style="flex:1">${esc(d.note||'')} <button class="linkbtn" data-act="drvBio" data-k="${d.id}">История ▸</button></p></div>`:''}
       ${e.drv==='me'&&(PIO_RACE[s.pioneer]||{}).note?`<p class="small muted" style="margin-top:6px">${esc(PIONEERS[s.pioneer].name)} за рулём: ${esc(PIO_RACE[s.pioneer].note)}${pioRacer(s)?'':' Опытный пилот проедет быстрее — а в режиме «за рулём» его машину ведёте вы.'}</p>`:''}
       ${e.prep===3&&typeof formulaCar==='function'&&formulaCar(s,rc.y)?`<div class="carbox" style="margin-top:10px">${carArt(md,{prep:3,y:rc.y,num:i+1})}</div><p class="small" style="margin-top:4px">🏎 В заявке — формульная машина <b>${esc(formulaName(s,formulaAt(rc.y)))}</b>: одноместная, открытые колёса${formulaLv(s,rc.y)?`, доводок ${formulaLv(s,rc.y)}`:''}. Ниже выбирается модель, с которой взяты мотор и узлы.</p>`:''}
@@ -23887,14 +23977,14 @@ function carveField(trk,F){if(!trk.rivers&&!trk.coast)return;const P=trk.pts;
 // Нет файла (или старый браузер) — прежний генератор сценариев.
 // 0.22: гонка → файл данных трассы (terrain/<id>.js): d — один на все годы, v — по годам (Гран-при Франции переезжал из города в город)
 const REAL_RACES={pm1903:{},targa:{},gb1903:{},indy:{},
-  gpacf:{v:{1906:'gpacf',1907:'dieppe',1908:'dieppe',1913:'amiens',1922:'strasbourg',1923:'tours',1925:'montlhery',1926:'miramas',1927:'montlhery',1928:'comminges',1929:'sarthe'}},
+  gpacf:{v:{1906:'gpacf',1907:'dieppe',1908:'dieppe',1913:'amiens',1922:'strasbourg',1923:'tours',1925:'montlhery',1926:'miramas',1927:'montlhery',1928:'comminges',1929:'sarthe',1931:'montlhery',1932:'gueux',1933:'montlhery',1934:'montlhery',1935:'montlhery',1936:'montlhery',1937:'montlhery',1938:'gueux',1939:'gueux',1948:'gueux',1949:'gueux',1950:'gueux',1951:'gueux',1953:'gueux',1954:'gueux',1956:'gueux',1958:'gueux',1959:'gueux',1960:'gueux'}},
   x80901:{d:'spb_tver'},x87575:{d:'spb_valdai'},pmp:{d:'avignon'},pbp:{d:'chartres'},brighton:{d:'brighton'},turbie:{d:'turbie'},semmering:{d:'semmering'},
   ventoux:{d:'ventoux'},x2844:{d:'tsarskoe'},x17567:{d:'krasnoe'},peking:{d:'nankou'},henry:{d:'rhine'},spa24:{d:'spa'},x80394:{d:'spa'},
   eifel:{d:'nurb'},nurb1927:{d:'nurb'},degp:{d:'nurb'},avus1926:{d:'avus'},
   // 0.22: все остальные гонки — по своим настоящим местам
   chicago:{d:'evanston'},pap:{d:'amstel'},tdf:{d:'aix'},thousand:{d:'shap'},gb1900:{d:'tarare'},pb1901:{d:'potsdam'},pv1902:{d:'arlberg'},ardennes:{d:'bastogne'},
   ormond:{d:'daytona'},daytona1927:{d:'daytona'},gb1904:{d:'saalburg'},kaiser:{d:'saalburg'},vanderbilt:{d:'jericho'},herkomer:{d:'kesselberg'},shelsley:{d:'shelsley'},
-  gb1905:{d:'auvergne'},glidden:{d:'crawford'},tt:{v:{1905:'iom',1906:'iom',1907:'iom',1908:'iom',1914:'iom',1922:'iom',1928:'ards',1929:'ards'}},
+  gb1905:{d:'auvergne'},glidden:{d:'crawford'},tt:{v:{1905:'iom',1906:'iom',1907:'iom',1908:'iom',1914:'iom',1922:'iom',1928:'ards',1929:'ards',1930:'ards',1932:'ards'}},
   dieppe:{d:'dieppe'},x38020:{d:'sarthe'},x13597:{d:'sarthe'},lm1921:{d:'sarthe'},lemans:{d:'sarthe'},lyon1914:{d:'lyon'},europe1924:{d:'lyon'},
   brooklands:{d:'brooklands'},jcc200:{d:'brooklands'},x59677:{d:'brooklands'},bgp1926:{d:'brooklands'},x30443:{d:'brooklands'},x79977:{d:'brooklands'},
   x24910:{v:{1907:'montichiari',1908:'bologna',1914:'targa',1922:'targa',1927:'targa'}},x69903:{d:'montichiari'},brescia:{d:'montichiari'},x15626:{d:'montichiari'},
@@ -23904,6 +23994,8 @@ const REAL_RACES={pm1903:{},targa:{},gb1903:{},indy:{},
   x49337:{d:'maywood'},x73534:{d:'maywood'},x20757:{d:'sheepshead'},x60423:{d:'sheepshead'},x55729:{d:'sharonville'},x57075:{d:'uniontown'},
   x78542:{d:'beverly'},board1:{d:'beverly'},board0:{d:'amatol'},pikes:{d:'pikes'},x44688:{d:'giogo'},mille:{d:'futa'},klausen:{d:'klausen'},
   monza1922:{d:'monza'},itgp:{d:'monza'},x6663:{d:'monza'},x95919:{d:'savio'},acerbo1924:{d:'pescara'},acerbo:{d:'pescara'},x42022:{d:'roma'},
+  // 0.61: гонкам после 1930 года — карты тех же мест: Спа, Нюрбургринг, Ардс (Турист Трофи до 1936 года)
+  begp:{d:'spa'},nurb1000:{d:'nurb'},
   x18018:{d:'gueux'},x38768:{d:'tripoli'},monaco:{d:'monaco'},x22765:{d:'phoenix'}};
 // 0.22: природа и постройки — по стране места (Тверь — Россия, Наньков — Китай, Амстел — Нидерланды)
 const REAL_SCEN={ru:'ru',cn:'cn',nl:'nl',us:'us',uk:'uk',ie:'ie',it:'it',de:'de',at:'at',ch:'ch',es:'es',be:'be',mc:'mc',ly:'ly',fr:'fr'};
@@ -24226,6 +24318,27 @@ function brushHit(c,o,dt){const k=BRUSH[o.kind];if(!k)return false;const v=Math.
   const now=(typeof R!=='undefined'&&R&&R.t)||0;if(c.you&&c.player&&v>6&&!(c.brushAt!==undefined&&now-c.brushAt<4&&now>=c.brushAt)){c.brushAt=now;if(typeof rMsgT==='function')rMsgT(o.kind==='hedge'?'ИЗГОРОДЬ — машина продирается':'КУСТЫ — теряем скорость',1.1);}
   return true;}
 
+/* ===== 0.61: очертания известных автодромов (слово автора 7 декабря 2026: «используй исторические трассы Ф1 и других гонок,
+   а не простые блины») =====
+   У гонок с картой местности (40c-real.js: Спа, Монца, Реймс, Монако, Нюрбургринг, Индианаполис, Ле-Ман…) трасса настоящая.
+   У остальных кольцо строилось «блином» — круг с плавными волнами. Здесь — очертания по общеизвестным схемам трасс:
+   порядок поворотов и прямых как на настоящей, размеры условные (круг в игре короче настоящего), местность — прежняя, условная.
+   Очертания набросаны по памяти, по карте не сверены — список в журнале. Точки идут по ходу гонки, старт — перед первой точкой. */
+const CIRCUIT_SHAPES={
+  // Сильверстоун, круг по рулёжным дорожкам аэродрома (1949–1951 и далее): Вудкот, Копс, Мэгготтс, Бекеттс, Чепел,
+  // прямая Хэнгар, Стоу, Клаб, Эбби
+  silverstone:[[0.35,1.05],[0.45,1.75],[1.05,2.05],[1.65,1.75],[1.95,1.4],[1.95,1.1],[2.3,0.3],[2.6,-0.45],[2.35,-0.75],[1.75,-1.05],[1.35,-0.8],[0.95,-0.25],[0.6,0.4]],
+  // Зандворт в дюнах (с 1948 года): прямая, шпилька «Тарзан», шпилька Хюгенхольца, быстрая дуга за дюнами, «Схейвлак», выход «Бос-Эйт»
+  zandvoort:[[0,0],[0,0.9],[0.12,1.12],[0.35,1.12],[0.45,0.92],[0.45,0.5],[0.55,0.3],[0.8,0.22],[0.97,0.36],[0.92,0.58],[0.78,0.72],[0.9,0.9],[1.3,1.02],[1.8,0.82],[2.0,0.45],[1.85,0.1],[1.4,-0.2],[0.9,-0.45],[0.3,-0.5],[0.03,-0.3]],
+  // Бремгартен под Берном (до 1954 года): лесное кольцо без единой настоящей прямой
+  bremgarten:[[0,0],[0.3,0.8],[0.9,1.3],[1.6,1.35],[2.2,1.0],[2.5,0.4],[2.3,-0.2],[1.7,-0.45],[1.3,-0.2],[0.9,-0.5],[0.4,-0.6],[0.05,-0.4]]};
+const CIRCUIT_OF={bgp:y=>[1949,1950,1951,1952,1953,1954,1956,1958,1960].includes(y)?'silverstone':null,nlgp:()=>'zandvoort',swissgp:()=>'bremgarten'};
+function circuitShape(rc){if(!rc||!CIRCUIT_OF[rc.id])return null;const k=CIRCUIT_OF[rc.id](rc.y);return k?{k,p:CIRCUIT_SHAPES[k]}:null;}
+// замкнутая сглаженная кривая через точки (Катмулл — Ром), M отсчётов, периметр приведён к len
+function circuitFine(P,M,len){const n=P.length,F=[];for(let i=0;i<M;i++){const u=i/M*n,k=Math.floor(u),t=u-k,p0=P[(k-1+n)%n],p1=P[k%n],p2=P[(k+1)%n],p3=P[(k+2)%n],t2=t*t,t3=t2*t,
+      f=a=>0.5*(2*p1[a]+(p2[a]-p0[a])*t+(2*p0[a]-5*p1[a]+4*p2[a]-p3[a])*t2+(3*p1[a]-p0[a]-3*p2[a]+p3[a])*t3);F.push([f(0),0,f(1)]);}
+  let per=0;for(let i=0;i<M;i++){const a=F[i],b=F[(i+1)%M];per+=Math.hypot(b[0]-a[0],b[2]-a[2]);}const sc=len/per;F.forEach(p=>{p[0]*=sc;p[2]*=sc;});return F;}
+
 /* ================= 0.60: КАРТА ТРАССЫ В НАСТРОЙКЕ ГОНКИ =================
    Отзыв автора (23 ноября): «при выборе машин, пилотов, в меню гонки покажи карту трассы, чтобы можно было её изучить;
    видеоклип бестолково шаблонный, ни о чём». Ролик хроники из настройки гонки убран (он остаётся в газете и в «Империи»);
@@ -24398,6 +24511,9 @@ function buildTrack(rc,vref,opt){
         if(u<Ls){x=Rr;z=-Ls/2+u;}else if(u<Ls+Math.PI*Rr){const a=(u-Ls)/Rr;x=Rr*Math.cos(a);z=Ls/2+Rr*Math.sin(a);}
         else if(u<2*Ls+Math.PI*Rr){x=-Rr;z=Ls/2-(u-Ls-Math.PI*Rr);}else{const a=(u-2*Ls-Math.PI*Rr)/Rr;x=-Rr*Math.cos(a);z=-Ls/2-Rr*Math.sin(a);}
         fine.push([x,0,z]);}}
+    else if(typeof circuitShape==='function'&&circuitShape(rc)){// 0.61: очертания известного автодрома вместо «блина» (40d-shapes61.js)
+      const SH=circuitShape(rc),F0=circuitFine(SH.p,M,cfg.len),Hy=[[1,rnd()*6.28],[2,rnd()*6.28]];cfg.shape=SH.k;
+      for(let i=0;i<M;i++){const th=i/M*Math.PI*2;let y=0;Hy.forEach(([k,ph],j)=>y+=Math.sin(k*th+ph)*cfg.hilly*(9-j*2.5));fine.push([F0[i][0],y,F0[i][2]]);}}
     else{const R0=cfg.len/(2*Math.PI),H=[];let sum=0;for(let k=2;k<=5;k++){const a=rnd()*0.13*cfg.curvy*(k<4?1:0.6);sum+=a;H.push([k,a,rnd()*6.28]);}
       const sc=sum>0.38?0.38/sum:1,Hy=[[1,rnd()*6.28],[2,rnd()*6.28],[3,rnd()*6.28]];
       for(let i=0;i<M;i++){const th=i/M*Math.PI*2;let r=1;H.forEach(([k,a,ph])=>r+=a*sc*Math.cos(k*th+ph));r*=R0;
@@ -24951,7 +25067,8 @@ function wallHit(c,nx,nz,e,dmgK,kind,hx,hz){
 function carFailure(c){
   // у своих машин механик почти всегда успевает починить на обочине; сход — только при тяжёлой поломке или после сильных ударов
   const early=R.rc.y<1906,terminal=Math.random()<(c.you?0.12+Math.min(0.5,c.dmg/200):0.6);
-  const what=pick(['мотор','зажигание','цепь привода','подшипник','рессора','карбюратор','радиатор',early?'цепь':'клапан']);
+  const yF=(R&&R.rc&&R.rc.y)||1900,chainF=(typeof isMoto==='function'&&isMoto(c.md))||yF<1915;/* 0.61: цепной привод у автомобилей ушёл к Первой мировой — в 1951 году «цепь привода» рвалась на ралли Монте-Карло; дальше — кардан, сцепление, коробка */
+  const what=pick(['мотор','зажигание',chainF?'цепь привода':yF<1935?'кардан':'сцепление','подшипник',yF<1950?'рессора':'подвеска','карбюратор','радиатор',early?'цепь':'клапан',yF>=1930?'коробка передач':'мотор']);
   if(c.you)(c.stopLog||(c.stopLog=[])).push(what);   // 0.34: что ломалось — КБ узнаёт слабое место (43-season.js, raceDevLearn)
   if(terminal){c.dnf=what;c.thr=0;if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — ${what}`,2.5);}
   else{c.stopN=(c.stopN||0)+1;c.stopT=(R.trk.cfg.dur||110)*(0.05+Math.random()*0.07)*(c.st.mech?(c.subMech?0.8:0.6):1)*(c.fixK||1);c.stopWhy=what;c.limp=Math.random()<0.3;if(c.you)rMsgT(`${c.drvName||c.label}: ${c.st.mech?'механик чинит':'ремонт на обочине'} — ${what}, ~${Math.round(c.stopT)} с`,2.5);}
@@ -25144,7 +25261,8 @@ function playerControl(c,dt){
   // Помощь — молча, без надписей на кнопках (отзыв: «зачем надпись АБС на тормоз? газ сплошной, не регулируемый»);
   // c.asTC и c.asABS — до какого времени гонки помощь придерживала газ и тормоз (для тестов)
   // 0.61: рекордный образец — та же помощь, что у мотоцикла: мотор в тысячи сил срывает колёса на любой скорости, а разворот на 500 км/ч — конец образцу
-  if((moto||c.recCar)&&!c.rev){const muN=c.muNow||c.grip,Fzr=c.m*GRAV*c.a/c.L,u=Math.min(1,Math.abs(v*c.r)/(muN*GRAV+0.01)),side=Math.sqrt(Math.max(0.05,1-u*u));
+  // 0.61 (слово автора 7 декабря 2026: «сделай болид более управляемым, добавь АБС — его заносит от нажатия газа»): формульной машине — то же
+  if((moto||c.recCar||c.prep===3)&&!c.rev){const muN=c.muNow||c.grip,Fzr=c.m*GRAV*c.a/c.L,u=Math.min(1,Math.abs(v*c.r)/(muN*GRAV+0.01)),side=Math.sqrt(Math.max(0.05,1-u*u));
     const vg=c.gr[c.gear-1]||10,pw=Math.max(1,c.P*(1-c.dmg/250)),tMax=clamp(0.9*muN*Fzr*(c.trK||1)*side*Math.max(v,2.2+0.22*vg)/pw,0.04,1);let tc=false;
     if(c.thr>tMax){c.thr=tMax;tc=true;}
     // 0.40: ESP мотоцикла гасит только вращение сверх поворота по рулю (rk2) — раньше гасило всё, и мотоцикл в заносе шёл прямо, боком
@@ -27314,7 +27432,7 @@ function flAutoLand(ac,A,gy,dt){const W=flW();let L=ac.ld;const dx=ac.p[0]-A[0],
   // 0.61: выравнивание — тем выше, чем быстрее снижение (у быстрой машины на глиссаде 4–5 м/с: с семи метров его не погасить);
   // промах — круг виден под собой, а высоты ещё много или скорость почти вдвое больше посадочной — уход на второй круг
   const sink0=Math.max(0,-ac.v[1]),hFl=clamp(7+(sink0-3)*2,7,14),vF=ac.Vs*flVminK(ac);
-  if(L.st==='final'&&((d<150&&agl>35)||(d<400&&ac.V>vF*1.45&&agl<60)||(d<600&&agl<70&&agl>hFl&&sink0>Math.max(6,agl*0.2)))&&(L.go||0)<3){L.go=(L.go||0)+1;L.st='go';L.t=0;L.alt0=undefined;}
+  if(L.st==='final'&&((d<150&&agl>35)||(d<400&&ac.V>vF*1.45&&agl<60)||(d<600&&agl<70&&agl>hFl&&sink0>Math.max(6,agl*0.2,ac.V*0.105)))/* 0.61: «слишком круто» — в полтора раза круче своей глиссады: тяжёлая машина на 290 км/ч и по глиссаде снижается 5,6 м/с — её гоняли на второй круг трижды подряд */&&(L.go||0)<2){L.go=(L.go||0)+1;L.st='go';L.t=0;L.alt0=undefined;}
   // уход на второй круг: сначала прямо и вверх на полном газу, разворот — только с высоты
   if(L.st==='go'){flAuto(ac,{hdg:flHdg(ac),alt:gy+(L.hIP||130),thr:1,floor:30,bank:0.2});if(agl>50||L.t>40){L.st='ip';L.t=0;}return L.st;}
   if(agl>hFl&&L.st!=='flare'){const tgt=Math.min(glide,Math.max(L.alt0,gy+flHcg(ac,0)+12)),fF=ac.V/Math.max(1,vF);flAuto(ac,{x:A[0],z:A[1],alt:tgt,spd:vF,floor:d>500?18:d>150?10:0,dive:clamp(0.12-(fF-1.15)*0.25,0.05,0.12),bank:0.5});if(fF>1.2)ac.ctl.thr=0;else if(ac.p[1]<tgt)thrAlt(tgt);/* выше глиссады газ ведёт скорость (flAuto), а не убирается совсем: без мотора на посадочной скорости нос падал — снижение 15 м/с до самой земли */L.st='final';return L.st;}
@@ -28473,7 +28591,7 @@ function raceResults(rc,res,mode,info){
    выставляли новинки в гонки, чтобы найти слабые места (Peugeot, Fiat, Mercedes). Гонка — как несколько месяцев доводки
    в серии: отклонения «не по ТЗ» тают быстрее (долгая гонка — сильнее, сломавшаяся деталь — ещё сильнее); поломка в гонке
    показывает КБ слабое место — следующее улучшение этой детали дешевле (как после разбора чужой машины). */
-const RACE_FAIL_PART={'мотор':'e','зажигание':'e','карбюратор':'e','радиатор':'e','клапан':'e','подшипник':'e','цепь привода':'g','цепь':'g','рессора':'c'};
+const RACE_FAIL_PART={'мотор':'e','зажигание':'e','карбюратор':'e','радиатор':'e','клапан':'e','подшипник':'e','цепь привода':'g','цепь':'g','рессора':'c','кардан':'g','сцепление':'g','коробка передач':'g','подвеска':'c'};
 // «−10% → −9,5%»: после короткой гонки сдвиг меньше процента — с десятыми, чтобы было видно
 function dvPair(c){const d=Math.abs(c.a-c.b)*100<1.5?1:0,f=v=>((v-1)*100).toFixed(d).replace('.',',').replace(/^-/,'−');return f(c.b)+'% → '+f(c.a)+'%';}
 // 0.36: с гоночной командой (гоночный отдел завода) гонка — ещё и работа КБ: отзыв «участие в гонках должно положительно влиять
@@ -29958,7 +30076,7 @@ function airSkyHTML(s){const A=s.air,t=tNow(s),T=mi(s);if(!A||!A.lv)return '';
   const recs=Object.keys(AIR_REC_N).map(k=>{const c=airRecCur(s,k),can=airRecCan(s,k);return `<div class="race-item"><div class="row"><div><h3>${AIR_REC_N[k][0]}</h3><p class="small muted">${fmtN(Math.round(c.v))} ${AIR_REC_N[k][1]} — ${esc(c.who)}${c.mine?' <span class="good">(ваш)</span>':''}</p></div><button class="btn sm" data-act="airRec" data-k="${k}" ${can?'':'disabled'}>${(w=>w==='war'?'После войны':w>0?`Через ${w} мес.`:'Попытка')(airRecWait(s,k))}</button></div></div>`;}).join('');
   const pil=airPilotList(s).map(p=>`<div class="row" style="margin-top:6px"><p class="small">${esc(p.hero?p.n+' — основатель':p.n)} · мастерство ${Math.round(p.sk*100)}${p.sal?` · ${money(p.sal)} в мес.`:''}</p>${p.sal?`<button class="linkbtn" data-act="airFire" data-k="${p.id}">уволить</button>`:''}</div>`).join('');
   const hire=airPilotsForHire(s).slice(0,6).map(P=>`<div class="row" style="margin-top:6px"><p class="small">${esc(P.n)} · мастерство ${Math.round(P.sk*100)} · ${money(airPilotSal(s,P)*(P.c===s.country?1:1.3))} в мес.</p><button class="btn sm" data-act="airHire" data-k="${P.id}" ${(A.pil||[]).length>=4?'disabled':''}>Нанять</button></div>`).join('');
-  const war=airWarOn(s.country,t);
+  const war=(typeof frWarOn==='function'?frWarOn(s):airWarOn(s.country,t));
   return `${war&&typeof airFrontHTML==='function'?airFrontHTML(s):''}
     <section class="card"><h2>Состязания и перелёты</h2>${L.length?L.map(evRow).join(''):`<p class="small muted" style="margin-top:6px">${war?'Война: авиамитинги отменены, лётчики — на фронте.':'Ближайших состязаний нет.'}</p>`}</section>
     <section class="card"><h2>Мировые рекорды</h2><p class="small muted" style="margin-top:4px">Рекорды засчитывает Международная авиационная федерация (FAI, 1905). Каждый рекорд — слава марки и заказы.</p>${war?'<p class="small warn" style="margin-top:6px">Идёт война: федерация рекордов не засчитывает — лётчики и аэропланы нужны фронту (так было и в истории: до конца войны рекордов не утверждали). Попытки откроются с перемирием; пока слава добывается на фронте — карточка «Фронт» выше.</p>':''}${recs}</section>
@@ -30036,7 +30154,12 @@ function frFoeC(s,t){if(s.country!=='de')return 'de';return t<1917.3?'fr':['fr',
 function frHasFighters(t){return t>=1915.3;}
 // вылеты месяца: по ролям ваших военных аэропланов
 function frModels(s,roles){return (s.air.models||[]).filter(m=>roles.includes(m.role)&&(m.status==='prod'||m.status==='tool'||m.status==='sale'||(m.status==='proto'&&m.flown)||m.lic));}
-function frMissions(s){const A=s.air;if(!A||!A.lv||!airWarOn(s.country,tNow(s)))return [];
+// 0.61 (слово автора 7 декабря 2026: «Война в Корее — где миссии?»): Корея — война в воздухе без войны дома: рынок мирный,
+// а лётчики США, Британии и (негласно) СССР воюют над Ялу с июня 1950-го по июль 1953-го
+function frKorea(c,t){return t>=1950.45&&t<1953.6&&(c==='us'||c==='uk'||c==='ru');}
+function frWarOn(s){const t=tNow(s);return airWarOn(s.country,t)||frKorea(s.country,t);}
+function frMissions(s){const A=s.air;if(!A||!A.lv||!frWarOn(s))return [];
+  if(frKorea(s.country,tNow(s))&&!airWarOn(s.country,tNow(s)))return typeof frHistNow==='function'?frHistNow(s):[];   // в Корее — только операции по истории
   if(typeof frHistOn==='function'&&frHistOn(s))return frHistNow(s);   // 0.61: исторические операции вместо ежемесячных случайных вылетов (43o-frhist61.js)
   const T=mi(s),t=tNow(s),r=mulberry32(hashStr(s.country+'|front|'+T));
   let types=Object.keys(FR_T).filter(k=>frModels(s,FR_T[k].role).length&&(frHasFighters(t)||k==='recon'||k==='bomb')&&!(k==='balloon'&&t>=1930));/* 0.61: аэростаты наблюдения — Первая мировая */if(!frHasFighters(t)&&frModels(s,['recon','fight','train','sport']).length&&!types.includes('recon'))types.push('recon');
@@ -30051,7 +30174,7 @@ function airFrontHTML(s){const A=s.air,t=tNow(s),L=frMissions(s),F=A.fr||{v:0,n:
   const hist=typeof frHistOn==='function'&&frHistOn(s),nx=hist?frHistNext(s):null;
   const rows=L.map(m=>{const T=FR_T[m.k],st=frStatus(s,m);return `<div class="race-item"><div class="row"><div><h3>${T.ico} ${esc(frName(m))}</h3>${m.h?`<p class="small" style="color:var(--brass)">${esc(m.h.w)}</p>`:''}<p class="small muted">${esc(frDesc(m))}${m.foes?` Противник: ${m.foes} × ${esc(frFoeFor(s,m,m.k==='intercept'?'recon':'fight',t).name)}${m.ace?' — говорят, ведёт сам ас':''}.`:''}</p>
     ${st?`<p class="small ${st.ok?'good':'bad'}">${esc(st.txt)}</p>`:''}</div>${st?'':`<button class="btn sm primary" data-act="frGo" data-k="${m.k}">Вылет</button>`}</div></div>`;}).join('');
-  return `<section class="card" id="sec-front"><h2>⚔ Фронт</h2><p class="small muted" style="margin-top:4px">${t>=1930?'Война в воздухе: истребители прикрывают бомбардировщики и ловят чужие, разведчики снимают позиции противника. Лететь можно самому или послать лётчика авиацеха.':era}</p>
+  return `<section class="card" id="sec-front"><h2>⚔ Фронт</h2><p class="small muted" style="margin-top:4px">${frKorea(s.country,t)?'Корея: первая война реактивных истребителей. «Сейбры» и МиГ-15 сходятся над рекой Ялу — в «Аллее МиГов»; бомбардировщики бьют по мостам и плотинам.':t>=1930?'Война в воздухе: истребители прикрывают бомбардировщики и ловят чужие, разведчики снимают позиции противника. Лететь можно самому или послать лётчика авиацеха.':era}</p>
     <p class="small" style="margin-top:6px">Вылетов: ${F.n||0} · побед: <b>${F.v||0}</b> · потерь: ${F.lost||0}${pv?` · ${pv}`:''}</p>
     ${rows||(hist?`<p class="small muted" style="margin-top:8px">В этом месяце операций нет: вылеты — только в дни настоящих операций войны, о каждой штаб пришлёт приказ.${nx?` Следующая — ${MONTHS_P[nx.m]} ${nx.y} года.`:' Больше операций в этой войне не будет.'}</p>`:`<p class="small muted" style="margin-top:8px">Штабу нужны ваши военные аэропланы: истребители, разведчики, бомбардировщики. Постройте их — и вылеты появятся.</p>`)}</section>`;}
 // выбор аэроплана и лётчика для вылета
@@ -30135,7 +30258,7 @@ function s_foeDir(){return 1;}// враг — на севере (z больше 
 function frMission(cfg,M){const s=G,t=tNow(s),md=cfg.md,P=cfg.pil,m=cfg.fm,T=FR_T[m.k],fz=FW_SC.front.front.z,me=()=>FL.me;
   M.title=frName(m);M.place='front';M.mood=['clear','cloudy','cloudy','overcast','morning'][hashStr(m.id)%5];M.parked=[{...md,paint:md.paint}];M.warpMax=4;M.guns=true;M.bombs=airParts(md).a.bomb>0&&m.k==='bomb';M.foes=[];M.side=0;
   M.start={x:-60,z:-380,hdg:0};M.kills=0;M.obj=0;M.hits=0;
-  const foeC=frFoeCOf(s,m,t),mk=(role,o)=>{const fm=frFoeFor(s,m,role,t);fm.paint=o.ace?'#b31d1d':s.country==='de'?(t<1917?'#b7bcc0':'#6c6a40'):(t<1916.5?'#b7a988':['#6c6a40','#7a5a3a','#5a6a4a'][Math.floor(Math.random()*3)]);
+  const foeC=frFoeCOf(s,m,t),mk=(role,o)=>{const fm=frFoeFor(s,m,role,t);fm.paint=o.ace?'#b31d1d':t>=1950?'#b7bcc0':s.country==='de'?(t<1917?'#b7bcc0':'#6c6a40'):(t<1916.5?'#b7a988':['#6c6a40','#7a5a3a','#5a6a4a'][Math.floor(Math.random()*3)]);
     const a=flCraft(fm,t,{trimK:3,lvlK:1.4,rnd:Math.random});a.md=fm;a.side=1;a.kind=role==='recon'?'recon':'fight';a.hp=1;a.target='me';a.mesh=null;a.c=foeC;a.ai={st:'wait',home:o.home,alt:o.alt,sk:o.ace?0.95:0.55+Math.random()*0.3,see:o.see,track:o.track,i:0};a.ace=o.ace;
     flPlace(a,o.p[0],o.p[2],o.hdg||Math.PI,{h:o.p[1],v:a.st.vc/3.6,thr:0.8});a.gun=frGunOf(fm,a.ai.sk);M.foes.push(a);return a;};
   const gy=()=>FW?FW.S.A.y:60,ace=m.ace?(AIR_ACES.filter(x=>x.c===foeC&&x.y[0]<=t&&x.y[1]>=t)[0]||null):null;
@@ -30880,6 +31003,44 @@ H('jp44a',1944,5,'jp','bomb','Сражение у Марианских остр�
 H('jp44b',1944,10,'jp','intercept','B-29 над Токио','24 ноября 1944 года',
   'С Марианских островов на авиамоторный завод под Токио идут «Сверхкрепости» — на десяти километрах, где истребителям не хватает ни мощности, ни воздуха.',
   'Первый налёт с Марианских островов завод почти не задел, но показал главное: Япония в пределах досягаемости, а перехватывать B-29 на такой высоте почти нечем.',{foes:2,vs:'al',fc:'us',fr:{recon:'bomb'},foe:{recon:'Boeing B-29'}});
+/* ---------- 0.61: Корея, 1950–1953 (слово автора 7 декабря 2026). Противник — реактивный: модель та же, что у «Сейбра»
+   (стреловидное крыло F-86 и МиГ-15 в игре — один тип), имя и знаки — свои ---------- */
+H('k50a',1950,8,'us','recon','Перед Инчхоном','Сентябрь 1950 года, Жёлтое море',
+  'Генерал Макартур готовит высадку в Инчхоне — в тылу северокорейской армии. Приливы там — до девяти метров, причалы закрыты стенками: штабу нужны снимки берега в каждый час прилива.',
+  '15 сентября 1950 года морская пехота высадилась в Инчхоне; через две недели был взят Сеул, а армия Севера на юге оказалась отрезана.',{foes:0,vs:'al',fc:'ru'});
+H('k50b',1950,10,'us','bomb','Первый бой реактивных','8 ноября 1950 года, Синыйджу, река Ялу',
+  'Бомбардировщики идут на мосты у Синыйджу. Из-за Ялу навстречу поднимаются серебристые машины со стреловидным крылом — МиГ-15.',
+  '8 ноября 1950 года лейтенант Рассел Браун на F-80 записал на свой счёт МиГ-15 — этот бой считают первым в истории боем реактивных истребителей. МиГ оказался быстрее и F-80, и «Мустанга»; в Корею срочно послали «Сейбры».',{foes:2,vs:'al',fc:'ru',foe:{fight:'МиГ-15'}});
+H('k50c',1950,11,'us','patrol','«Сейбры» в «Аллее МиГов»','17 декабря 1950 года, река Ялу',
+  'Первые F-86 4-го истребительного крыла прибыли в Кимпхо. Задача — пройти вдоль Ялу и проверить, кто быстрее.',
+  '17 декабря 1950 года подполковник Брюс Хинтон сбил МиГ-15 — первая победа «Сейбра». Угол Кореи у реки Ялу лётчики прозвали «Аллеей МиГов».',{foes:2,vs:'al',fc:'ru',foe:{fight:'МиГ-15'},role:['fight']});
+H('k51a',1951,3,'us','bomb','Мосты через Ялу','12 апреля 1951 года, Синыйджу — Аньдун',
+  'По мостам через Ялу идут в Корею китайские дивизии и эшелоны. Бомбардировщики идут к мостам днём, под прикрытием истребителей — МиГи ждут у самой реки.',
+  'В тот день МиГ-15 сбили три B-29 и повредили ещё семь. Американцы назвали его «чёрным четвергом» и на несколько месяцев прекратили дневные налёты к Ялу.',{foes:3,vs:'al',fc:'ru',foe:{fight:'МиГ-15'}});
+H('k51b',1951,4,'us','patrol','Первый реактивный ас','20 мая 1951 года, «Аллея МиГов»',
+  'Тридцать шесть «Сейбров» против полусотни МиГов над Ялу. У капитана Джеймса Джабары не сбросился один подвесной бак — он остаётся в бою.',
+  '20 мая 1951 года Джабара сбил пятый и шестой МиГ и стал первым американским асом реактивной эры.',{foes:3,vs:'al',fc:'ru',foe:{fight:'МиГ-15'},role:['fight']});
+H('k51c',1951,9,'us','bomb','«Чёрный вторник»','23 октября 1951 года, аэродром Намси',
+  'Китайцы строят в Северной Корее аэродромы для МиГов. Девять B-29 идут на Намси днём; прикрытие — «Тандерджеты» и «Сейбры».',
+  '23 октября 1951 года МиГ-15 прорвались сквозь прикрытие: три B-29 были сбиты, почти все остальные повреждены. Дневные налёты «Суперкрепостей» после этого прекратили — B-29 стали летать только ночью.',{foes:3,ace:1,vs:'al',fc:'ru',foe:{fight:'МиГ-15'}});
+H('k52a',1952,5,'us','bomb','Плотина Супхун','23 июня 1952 года, река Ялу',
+  'Гидростанция Супхун на Ялу даёт ток всей Северной Корее и заводам Маньчжурии. Удар наносят сразу авиация флота и ВВС — сотни машин за один день.',
+  '23–24 июня 1952 года станция была выведена из строя; Северная Корея на две недели осталась без электричества.',{foes:1,vs:'al',fc:'ru',foe:{fight:'МиГ-15'}});
+H('k53a',1953,6,'us','patrol','Последний бой над Ялу','22 июля 1953 года, «Аллея МиГов»',
+  'Переговоры в Пханмунджоме идут к концу. Патрули над Ялу продолжаются до последнего дня.',
+  '22 июля 1953 года лейтенант Сэм Янг сбил последний МиГ этой войны. 27 июля подписано перемирие; граница осталась почти там же, где была, — у 38-й параллели.',{foes:1,vs:'al',fc:'ru',foe:{fight:'МиГ-15'},role:['fight']});
+H('k52b',1952,7,'uk','patrol','Поршневой против реактивного','9 августа 1952 года, Жёлтое море',
+  'Звено «Си Фьюри» с лёгкого авианосца «Оушен» идёт вдоль берега на штурмовку. Сверху пикируют МиГ-15.',
+  '9 августа 1952 года звено лейтенанта Питера Кармайкла сбило МиГ-15 — одна из немногих побед поршневого истребителя над реактивным.',{foes:2,vs:'al',fc:'ru',foe:{fight:'МиГ-15'},role:['fight']});
+H('k50r',1950,10,'ru','patrol','МиГи над Ялу','1 ноября 1950 года, Аньдун',
+  'Советские лётчики в китайской форме и без документов прикрывают мосты через Ялу и аэродромы Маньчжурии. Через линию фронта и к морю летать запрещено.',
+  '1 ноября 1950 года МиГ-15 впервые вступили в бой над Ялу. Участие советских лётчиков в войне держали в тайне десятилетиями.',{foes:2,fc:'us',foe:{fight:'F-80 Shooting Star'},role:['fight']});
+H('k51r',1951,3,'ru','intercept','«Чёрный четверг»','12 апреля 1951 года, мосты у Аньдуна',
+  'К мостам через Ялу идёт большая группа B-29 под прикрытием истребителей. Дивизия Ивана Кожедуба поднимает все МиГи.',
+  'В тот день были сбиты три B-29 и ещё семь повреждены. Американцы на несколько месяцев прекратили дневные налёты к Ялу.',{foes:3,fr:{recon:'bomb'},fc:'us',foe:{recon:'Boeing B-29',fight:'F-86 Sabre'},role:['fight']});
+H('k51s',1951,9,'ru','intercept','Намси','23 октября 1951 года, Северная Корея',
+  'Девять B-29 идут на строящийся аэродром Намси. Их прикрывают десятки истребителей — МиГам нужно пройти сквозь них к бомбардировщикам.',
+  '23 октября 1951 года были сбиты три B-29, остальные повреждены. Американцы назвали день «чёрным вторником» и перевели «Суперкрепости» на ночные вылеты.',{foes:3,fr:{recon:'bomb'},fc:'us',foe:{recon:'Boeing B-29',fight:'F-84 Thunderjet'},role:['fight']});
 }
 /* ---------- правила ---------- */
 const FR_HIST_WIN=1;   // вылет открыт в месяц операции и следующий
@@ -30895,7 +31056,7 @@ function frRoles(m){return m&&m.h&&m.h.role?m.h.role:FR_T[m.k].role;}
 function frFoeFor(s,m,role,t){const H=m&&m.h,r2=(H&&H.fr&&H.fr[role])||role,fm=frFoeMd(s,r2,t,H&&H.vs==='al'?false:undefined);if(r2!==role)fm.role=role;if(H&&H.foe&&H.foe[role])fm.name=H.foe[role];return fm;}
 function frFoeCOf(s,m,t){return (m&&m.h&&m.h.fc)||frFoeC(s,t);}
 // приказ на операцию — газетой, один раз
-function frHistNews(s){const A=s.air;if(!A||!A.lv||s.over||!airWarOn(s.country,tNow(s)))return;A.frSeen=A.frSeen||{};
+function frHistNews(s){const A=s.air;if(!A||!A.lv||s.over||!(typeof frWarOn==='function'?frWarOn(s):airWarOn(s.country,tNow(s))))return;A.frSeen=A.frSeen||{};
   frHistNow(s).forEach(m=>{const h=m.h;if(A.frSeen[h.id]||mi(s)!==h.T)return;A.frSeen[h.id]=1;const have=frModels(s,frRoles(m)).length>0,foe=m.foes?`${m.foes} × ${frFoeFor(s,m,m.k==='intercept'?'recon':'fight',tNow(s)).name}`:'';
     pushEvent({own:1,noArt:1,loud:1,kicker:'Фронт · приказ на вылет',title:h.n,deck:h.w,text:`${h.d}${foe?`\nПротивник: ${foe}${m.ace?' — говорят, ведёт сам ас':''}.`:''}\n${have?'Вылет открыт в этом и следующем месяце: «Гонки» → «Фронт». Лететь можно самому или послать лётчика авиацеха.':`Подходящего аэроплана у «${s.company}» нет — операция пройдёт без вас.`}`,
       choices:have?[['К вылету','air:front'],['Позже','ok']]:[['Понятно','ok']]},true);});}
@@ -33066,7 +33227,7 @@ function vanDeco51(X,G){const {M,S,hi,tube}=X;let b=null;try{b=byId(BODIES,S.b);
      wagon    — цельнометаллический универсал (1949): понтонный кузов с крышей до самой кормы.
    Гоночные облики (prep 2 у соперников) не трогаем: workKind60 отвечает только серийным стилям. */
 function workKind60(S){if(!S||!S.b||S.style==='moto'||/^gp|^carriage/.test(S.style||''))return '';
-  return {b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b39:'mtank',b40:'pickup',b41:'wagon'}[S.b]||(S.aero&&S.style==='sedan'?'stream':'');}
+  return {b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank'}[S.b]||(S.aero&&S.style==='sedan'?'stream':'');}
 // тёмная арка над колесом на гладком борту: полукруг чуть шире шины
 function w60Arch(X,x,r,z){const sd=x>=0?1:-1;mLathe(X.M,[x+sd*0.004,r,z],'x',[[r+0.075,0],[0,sd*0.002]],X.hi?14:8,'#0c0c0e','paint',{a0:0,a1:Math.PI,two:true});}
 // хромированный бампер: полоса с загнутыми концами
@@ -37366,6 +37527,12 @@ function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f
       const dk=[];for(let k=0;k<=10;k++){const a=k/10*Math.PI;dk.push([hx+D/2-0.6,gy+Math.sin(a)*R*0.96,z+Math.cos(a)*W/2*0.96]);}mb.poly(dk,[1,0,0],hex2rgb('#2a2620'),MID.matte);}
     else{fwHouse(mb,hx,gy,z,0,30,36,9,4,'#9a9488','#5c6068',L('stone_wall'),L('roof_slate'));pBox(mb,hx+15.05,gy,z,0.05,7.8,13,'#2a2826',MID.matte);}
     FW.col.push({x:hx,z,r:13,y0:gy-5,y1:gy+9,why:'врезался в ангар'});}
+  // 0.61 (слово автора 7 декабря 2026: «взлётно-посадочную полосу добавь на аэродром»): с середины тридцатых — бетонная полоса
+  // через всё поле, между ангарами и трибунами: осевой пунктир, «зебра» порогов. Раньше — лётное поле без полосы, как и было в истории
+  if(y>=1936){const RL=f.r*1.8,RW_=y>=1945?40:30,ry=gy+0.07;pBox(mb,f.x,ry,f.z,RW_/2,0.05,RL/2,y>=1945?'#8d8f8c':'#9a978e',MID.matte);
+    for(let k=-Math.floor(RL/2/40)+1;k<Math.floor(RL/2/40);k++)pBox(mb,f.x,ry+0.04,f.z+k*40,0.35,0.03,9,'#e8e6de',MID.matte);
+    [-1,1].forEach(sg=>{for(let k=-3;k<=3;k++){if(!k)continue;pBox(mb,f.x+k*RW_/9,ry+0.04,f.z+sg*(RL/2-22),RW_/44,0.03,13,'#e8e6de',MID.matte);}});
+    FW.rwy={x:f.x,z:f.z,w:RW_,l:RL};}
   // флаги и «колдунчик» (полосатый конус ветра)
   const fl={fr:['#1f3e8c','#fff','#c8102e'],uk:['#1f3e8c','#c8102e','#fff'],de:['#141414','#fff','#c8102e'],us:['#c8102e','#fff','#1f3e8c'],it:['#1b7a3a','#fff','#c8102e'],ru:y<1918?['#fff','#1f3e8c','#c8102e']:['#c8102e','#c8102e','#c8102e']}[o.c||'fr']||['#fff','#fff','#fff'];
   for(let i=0;i<3;i++){const x=hx+12,z=f.z-40+i*40;pCyl(mb,[x,gy,z],[x,gy+14,z],0.12,0.08,'#e8e4dc',6,MID.paint);fl.forEach((c,k)=>pBox(mb,x,gy+12.6-k*0.55,z+1.2,0.03,0.55,1.1,c,MID.cloth));}

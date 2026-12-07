@@ -111,6 +111,9 @@ function buildTrack(rc,vref,opt){
         if(u<Ls){x=Rr;z=-Ls/2+u;}else if(u<Ls+Math.PI*Rr){const a=(u-Ls)/Rr;x=Rr*Math.cos(a);z=Ls/2+Rr*Math.sin(a);}
         else if(u<2*Ls+Math.PI*Rr){x=-Rr;z=Ls/2-(u-Ls-Math.PI*Rr);}else{const a=(u-2*Ls-Math.PI*Rr)/Rr;x=-Rr*Math.cos(a);z=-Ls/2-Rr*Math.sin(a);}
         fine.push([x,0,z]);}}
+    else if(typeof circuitShape==='function'&&circuitShape(rc)){// 0.61: очертания известного автодрома вместо «блина» (40d-shapes61.js)
+      const SH=circuitShape(rc),F0=circuitFine(SH.p,M,cfg.len),Hy=[[1,rnd()*6.28],[2,rnd()*6.28]];cfg.shape=SH.k;
+      for(let i=0;i<M;i++){const th=i/M*Math.PI*2;let y=0;Hy.forEach(([k,ph],j)=>y+=Math.sin(k*th+ph)*cfg.hilly*(9-j*2.5));fine.push([F0[i][0],y,F0[i][2]]);}}
     else{const R0=cfg.len/(2*Math.PI),H=[];let sum=0;for(let k=2;k<=5;k++){const a=rnd()*0.13*cfg.curvy*(k<4?1:0.6);sum+=a;H.push([k,a,rnd()*6.28]);}
       const sc=sum>0.38?0.38/sum:1,Hy=[[1,rnd()*6.28],[2,rnd()*6.28],[3,rnd()*6.28]];
       for(let i=0;i<M;i++){const th=i/M*Math.PI*2;let r=1;H.forEach(([k,a,ph])=>r+=a*sc*Math.cos(k*th+ph));r*=R0;
@@ -664,7 +667,8 @@ function wallHit(c,nx,nz,e,dmgK,kind,hx,hz){
 function carFailure(c){
   // у своих машин механик почти всегда успевает починить на обочине; сход — только при тяжёлой поломке или после сильных ударов
   const early=R.rc.y<1906,terminal=Math.random()<(c.you?0.12+Math.min(0.5,c.dmg/200):0.6);
-  const what=pick(['мотор','зажигание','цепь привода','подшипник','рессора','карбюратор','радиатор',early?'цепь':'клапан']);
+  const yF=(R&&R.rc&&R.rc.y)||1900,chainF=(typeof isMoto==='function'&&isMoto(c.md))||yF<1915;/* 0.61: цепной привод у автомобилей ушёл к Первой мировой — в 1951 году «цепь привода» рвалась на ралли Монте-Карло; дальше — кардан, сцепление, коробка */
+  const what=pick(['мотор','зажигание',chainF?'цепь привода':yF<1935?'кардан':'сцепление','подшипник',yF<1950?'рессора':'подвеска','карбюратор','радиатор',early?'цепь':'клапан',yF>=1930?'коробка передач':'мотор']);
   if(c.you)(c.stopLog||(c.stopLog=[])).push(what);   // 0.34: что ломалось — КБ узнаёт слабое место (43-season.js, raceDevLearn)
   if(terminal){c.dnf=what;c.thr=0;if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — ${what}`,2.5);}
   else{c.stopN=(c.stopN||0)+1;c.stopT=(R.trk.cfg.dur||110)*(0.05+Math.random()*0.07)*(c.st.mech?(c.subMech?0.8:0.6):1)*(c.fixK||1);c.stopWhy=what;c.limp=Math.random()<0.3;if(c.you)rMsgT(`${c.drvName||c.label}: ${c.st.mech?'механик чинит':'ремонт на обочине'} — ${what}, ~${Math.round(c.stopT)} с`,2.5);}
@@ -857,7 +861,8 @@ function playerControl(c,dt){
   // Помощь — молча, без надписей на кнопках (отзыв: «зачем надпись АБС на тормоз? газ сплошной, не регулируемый»);
   // c.asTC и c.asABS — до какого времени гонки помощь придерживала газ и тормоз (для тестов)
   // 0.61: рекордный образец — та же помощь, что у мотоцикла: мотор в тысячи сил срывает колёса на любой скорости, а разворот на 500 км/ч — конец образцу
-  if((moto||c.recCar)&&!c.rev){const muN=c.muNow||c.grip,Fzr=c.m*GRAV*c.a/c.L,u=Math.min(1,Math.abs(v*c.r)/(muN*GRAV+0.01)),side=Math.sqrt(Math.max(0.05,1-u*u));
+  // 0.61 (слово автора 7 декабря 2026: «сделай болид более управляемым, добавь АБС — его заносит от нажатия газа»): формульной машине — то же
+  if((moto||c.recCar||c.prep===3)&&!c.rev){const muN=c.muNow||c.grip,Fzr=c.m*GRAV*c.a/c.L,u=Math.min(1,Math.abs(v*c.r)/(muN*GRAV+0.01)),side=Math.sqrt(Math.max(0.05,1-u*u));
     const vg=c.gr[c.gear-1]||10,pw=Math.max(1,c.P*(1-c.dmg/250)),tMax=clamp(0.9*muN*Fzr*(c.trK||1)*side*Math.max(v,2.2+0.22*vg)/pw,0.04,1);let tc=false;
     if(c.thr>tMax){c.thr=tMax;tc=true;}
     // 0.40: ESP мотоцикла гасит только вращение сверх поворота по рулю (rk2) — раньше гасило всё, и мотоцикл в заносе шёл прямо, боком

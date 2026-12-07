@@ -186,4 +186,4 @@ const SHOW_AWARDS={
   spb:()=>({cup:'Большая золотая медаль Министерства торговли и промышленности',kind:'medal',by:'Императорское Российское автомобильное общество',note:'Петербургские выставки 1907, 1910 и 1913 годов шли под покровительством ИРАО; медали жаловало Министерство торговли и промышленности.'}),
   odessa:()=>({cup:'Приз Одесского автосалона',kind:'medal',by:'Одесское общество автомобилистов'})};
 function showAwardOf(h,y,s){const H=typeof SHOW_HOST!=='undefined'&&SHOW_HOST[h];if(!H)return null;const f=SHOW_AWARDS[h]||SHOW_AWARDS.paris,a=Object.assign({},f(y||1900));
-  a.id='show:'+h;a.c=H.c;a.y=y;a.music=awardMusicOf(H.c,y||1900);a.name=H.name;a.show=1;return a;}
+  if((y||0)>=1931&&a.byWiki){a.by=String(a.by).replace(/^[^,]+,\s*/,'');a.by=a.by.charAt(0).toUpperCase()+a.by.slice(1);delete a.byWiki;}/* 0.61: после 1930 года медаль вручает учреждение — люди начала века давно ушли */a.id='show:'+h;a.c=H.c;a.y=y;a.music=awardMusicOf(H.c,y||1900);a.name=H.name;a.show=1;return a;}
