@@ -171,11 +171,13 @@ function realMarks(trk){const R=trk.real,D=R.d,P=trk.pts,n=trk.n,W=trk.W,host=tr
       runs.forEach(rn=>{const cx=rn.reduce((a,p)=>a+p[0],0)/rn.length,cz=rn.reduce((a,p)=>a+p[1],0)/rn.length;add(Object.assign({},o0,{line:rn.map(p=>[p[0]-cx,p[1]-cz])}),cx,cz);});return;}
     add(o0,x0,z0);});
   return out;}
-function realNotes(trk){const R=trk.real,D=R.d,n=trk.n,out=[],map=i8=>realIdx(R,i8,0);
+function realNotes(trk){const R=trk.real,D=R.d,n=trk.n,out=[],nb=[],map=i8=>realIdx(R,i8,0);
   (D.notes||[]).forEach(q=>{const i=map(q.i);if(i<0||i>=n)return;const km=Math.max(0,Math.round((i-trk.startIdx)*trk.step/100)/10);
     const t=q.t==='town'?`${q.n} — город на пути`:q.t==='bridge'?`мост через реку ${q.n&&q.n!=='—'?q.n:''}`.trim():q.t==='rail'?'железнодорожный переезд':q.t==='coast'?'дорога вдоль моря':q.t==='climb'?`подъём на ${q.m} м`:q.t==='descent'?`спуск на ${q.m} м`:q.t==='lm'&&q.n?q.n:'';
+    if(q.t==='bridge'&&!(q.n&&q.n!=='—')){nb.push(km);return;}/* 0.73: безымянные мосты — одной строкой, а не «мост через реку» трижды подряд */
     if(t)out.push({km,t});});
-  return out.slice(0,5);}
+  const res=out.slice(0,nb.length?4:5);if(nb.length){const u=nb.filter((v,i,a)=>a.indexOf(v)===i);res.push({km:u[0],t:u.length>1?`мост; ещё ${u.length-1} ${plural(u.length-1,'мост','моста','мостов')} — на ${u.slice(1).map(v=>String(v).replace('.',',')).join(', ')} км`:'мост через реку'});}
+  return res.sort((a,b)=>a.km-b.km);}
 // Карта для заставки: стилизация под карту эпохи — сепия, штриховка рек, города кружками, маршрут гонки красным
 function realMapSVG(trk){const D=trk.real.d,M=D.map;if(!M||!M.route||M.route.length<2)return '';
   const [s,w]=M.bbox[0],[nn,e]=M.bbox[1],W=300,Hh=Math.round(W*((nn-s)*110.5)/Math.max(0.1,((e-w)*111.3*Math.cos(s*Math.PI/180))));const H=clamp(Hh,150,300);

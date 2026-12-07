@@ -136,6 +136,12 @@ function adviceList(s){
       add(78,'🔎',`Машин пока покупают мало во всём мире: в стране «${COUNTRIES[home].name}» — ${fmtD(size)} в месяц на все марки, у вас ${fmtD(dem)}. Так было и в истории: дорог нет, мастерских нет, машина — диковинка для богатых. Что поможет: ${parts.join('; ')}.`,rcN?'К гонкам':'Понятно',rcN?()=>{tab='race';window.scrollTo(0,0);}:()=>{tipHideKey(s,'🔎|early',1200);},'market');}}
   // 0.32: мотоциклы — мотоцех, путь к автомобилю, переносы технологий
   try{motoAdvice(s,add);}catch(e){console.warn('moto advice',e);}
+  // 0.73: госзаказ в мирное время. Армия берёт военную технику после приёмки на полигоне (итог от 100 — первая партия);
+  // совет был только в войну, а в мирные годы о такой возможности игрок узнавал, лишь сам открыв «Испытания и госзаказы»
+  try{if(act.length&&lineOn(s,'car')&&s.mode!=='racer'&&!isWar(s.y,s.m,s.country)&&typeof kindOpen==='function'&&typeof trMil==='function'){const open=KIND_GRP.mil.kinds.filter(k=>kindOpen(k,s));
+      if(open.length&&!(s.models||[]).some(m=>(m.status==='prod'||m.status==='dev')&&trMil(m))){const pool=open.reduce((x,k)=>x+kindPool(k,s),0),dc=devCost({...rivalDesign(open[0],s.y)},s);
+        if(pool>=1&&s.cash>dc*2)add(48,'🪖',`Госзаказ: армия покупает военную технику (${open.map(k=>(KIND_NEW[k]&&KIND_NEW[k].n||k).toLowerCase()).slice(0,3).join(', ')}) — около ${fmtD(pool)} в месяц, после приёмки на полигоне; с итогом от 100 — сразу первая партия. У вас такой техники нет.`,'Конструктор',()=>openKindStep('mil'),'models');}}}catch(e){console.warn('mil advice',e);}
+  try{if(typeof patAdvice==='function'&&lineOn(s,'car'))patAdvice(s,add);}catch(e){console.warn('pat advice',e);}   // 0.73: патенты — только то, что требует решения
   // КБ
   const free=rdSlots(s)-rdActive(s).length,pj=free>0&&suggestProject(s);
   if(pj)add(DIF().simple?72:60,'🔧',`Конструкторское бюро ${rdActive(s).length?'может вести ещё один проект':'простаивает'}. Предлагаю: ${pj.kind==='upg'?'улучшить':'построить прототип'} «${pj.name}»${pj.kind==='upg'?' — '+UPG_TXT[pj.ck]:''}.${DIF().simple?' Или выберите деталь сами: «Модели» → «Конструкторское бюро» → «+ Проект».':''}`,`Начать · ${money(rdCost(pj,s))}`,()=>{if(!rdBegin(G,pj))toast('Не хватает денег на опыты: '+money(rdCost(pj,G)));},'models');
@@ -226,13 +232,23 @@ function raceAutoLine(s){if(!s||s.mode==='racer'||typeof raceAutoOn!=='function'
   return `<div class="row" style="margin-top:8px;align-items:center;gap:6px;flex-wrap:wrap"><span class="small">🏁 Гонки сезона: ${on?`команда участвует сама — до <b class="num">${money(s.tm.cap)}</b> в год, осталось ${money(raceAutoLeft(s))}`:'по вашей заявке'}</span>
     ${on?`<span class="btnrow" style="gap:4px"><button class="btn small" data-act="raceAutoBud" data-k="-" aria-label="Уменьшить бюджет">−</button><button class="btn small" data-act="raceAutoBud" data-k="+" aria-label="Увеличить бюджет">+</button><button class="linkbtn small" data-act="raceAutoToggle">выключить</button></span>`:`<button class="linkbtn small" data-act="raceAutoToggle">поручить команде</button>`}</div>
     ${T&&T.length?`<p class="small" style="margin-top:4px">Команда в прошлом месяце: ${esc(T.join('; '))}.</p>`:''}`;}
+/* 0.73 (слово автора 8 декабря 2026: «помощник должен подцепить важные действия из других разделов — не только приёмку самолётов
+   военными, но и испытания, и госзаказы: когда появляется такая возможность, пусть предлагает»). Советы об испытаниях, конкурсах
+   и заказах ведомств были и раньше, но в «Делах» видны четыре самых важных, и возможность со сроком проигрывала вечным советам
+   («расширьте салоны», «бюро может вести ещё проект»). Теперь у возможностей свои места: до двух из четырёх — им; тревоги
+   (касса, долг, суд) остаются первыми. */
+function tipOpp(t){return /^(🎖|🏆|🗓|🪖|✉|📜)$/.test(t.icon)||(t.icon==='✈'&&/первого полёта|выбирает/.test(t.text||''));}
+function tipPick(L,n){const top=L.slice(0,n),have=top.filter(tipOpp).length,extra=L.slice(n).filter(tipOpp).slice(0,Math.max(0,2-have));
+  if(!extra.length)return top;const out=top.slice();
+  for(const e of extra){let i=-1;for(let k=out.length-1;k>=0;k--)if(out[k].p<85&&!tipOpp(out[k])){i=k;break;}if(i<0)break;out.splice(i,1);out.push(e);}
+  return out.sort((x,y)=>y.p-x.p);}
 function advisorCard(s,where){
-  const all=adviceList(s),L=where?all.filter(t=>t.tab===where):all,show=L.slice(0,where?1:4),H=s.helperMsg&&s.helperMsg.m===mi(s)?s.helperMsg.list:null;
+  const all=adviceList(s),L=where?all.filter(t=>t.tab===where):all,show=where?L.slice(0,1):tipPick(L,4),H=s.helperMsg&&s.helperMsg.m===mi(s)?s.helperMsg.list:null;
   if(!show.length&&(!H||where)&&(where||!raceAutoLine(s)))return '';TIPS=show;
   // 0.39: «Дела» — что сделать сейчас, кнопкой к действию (одна система для авто, мото и аэро)
   return `<section class="card advisor"><div class="row"><span class="label">📋 Дела${where?'':' и советы'}</span>${helperOn(s)?'<span class="pill good">помощник включён</span>':`<button class="linkbtn small" data-act="helperToggle">поручить рутину помощнику</button>`}</div>
     ${H&&H.length&&!where?`<p class="small good" style="margin-top:6px">Помощник в прошлом месяце: ${esc(H.join('; '))}.</p>`:''}${!where?raceAutoLine(s):''}
-    ${show.map((t,i)=>`<div class="tip"><span class="ic">${t.icon}</span><p class="small">${esc(t.text)}</p>${t.btn&&t.run?`<button class="btn sm primary" data-act="tip" data-k="${i}">${esc(t.btn)}</button>`:''}${tipCanHide(t)?`<button class="tip-x" data-act="tipHide" data-k="${i}" aria-label="Не предлагать год" title="Не предлагать год">✕</button>`:''}</div>`).join('')}
+    ${show.map((t,i)=>`<div class="tip"><span class="ic">${t.icon}</span><p class="small">${!where&&tipOpp(t)&&t.icon!=='✉'?'<span class="pill warn" style="margin-right:4px">возможность</span>':''}${esc(t.text)}</p>${t.btn&&t.run?`<button class="btn sm primary" data-act="tip" data-k="${i}">${esc(t.btn)}</button>`:''}${tipCanHide(t)?`<button class="tip-x" data-act="tipHide" data-k="${i}" aria-label="Не предлагать год" title="Не предлагать год">✕</button>`:''}</div>`).join('')}
     ${!where&&all.length>4?`<p class="small muted" style="margin-top:6px">Ещё дел: ${all.length-4}. Сначала самые важные.</p>`:''}</section>`;}
 // Помощник управляющего: каждый месяц сам делает безопасные вещи — цены, дилеры, цеха, склад, КБ, кредит
 function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models.filter(m=>m.status==='prod'),L=s.last,home=s.country,cs=creditState(s),calm=cs.k==='ok'||cs.k==='war';

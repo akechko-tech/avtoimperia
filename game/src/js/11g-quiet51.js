@@ -19,7 +19,7 @@ function offerNo(ev){if(!EV_OFFER.test(ev.kicker||'')||ev.must)return null;const
 /* 'stop' — остановить игру; 'quiet' — в заметки месяца; 'offer' — предложение: ждёт в «Делах» до конца месяца */
 function evClass(s,ev,paper){if(!evIsNews(ev))return offerNo(ev)?'offer':'stop';
   const k=ev.kicker||'';
-  if(k==='Выставка')return /золото/.test(ev.deck||'')?'stop':'quiet';
+  if(k==='Выставка')return ev.loud||/золото/.test(ev.deck||'')?'stop':'quiet';/* 0.73: приз «Лучшая машина» и любая медаль — тоже газетой */
   if(k==='Итоги года · по версии прессы')return 'quiet';
   if(ev.cel||ev.world||ev.saga||ev.duel||ev.dc||ev.mean||ev.mark||ev.loud)return 'stop';
   if(!s.played51)return 'stop';/* до первого хода: вступление и рассказ об основании фирмы — не «заметки» */
@@ -28,7 +28,7 @@ function evClass(s,ev,paper){if(!evIsNews(ev))return offerNo(ev)?'offer':'stop';
   if(paper&&!k&&!ev.own)return 'stop';/* хроника эпохи: «Мотор вместо лошади», «Ревущие двадцатые» */
   return s.stopM===mi(s)?'quiet':'stop';}
 function digestAdd(s,P){s.digest=s.digest||[];P.t=mi(s);s.digest.unshift(P);if(s.digest.length>60)s.digest.length=60;
-  if(typeof pendingToasts!=='undefined')pendingToasts.push('📰 '+(P.kicker?P.kicker+': ':'')+P.title);}
+  if(typeof pendingToasts!=='undefined')pendingToasts.push(P.kicker==='Выставка'&&P.deck?'🏛 '+P.title+' — '+String(P.deck).replace(/^Стенд «[^»]*»: /,''):'📰 '+(P.kicker?P.kicker+': ':'')+P.title);}/* 0.73: об итоге выставки — сразу в строке, а не «откройте заметку» */
 function digestNow(s){const t=mi(s);return (s.digest||[]).filter(d=>t-d.t<=2);}
 /* открыть заметку целиком — как обычную газету (игрок сам попросил, так что это не «остановка») */
 function digestRead(i){const s=G,d=(s.digest||[])[+i];if(!d)return;d.read=1;s.pending.unshift(Object.assign({},d,{choices:[['Закрыть','ok']],fromDigest:1}));render();}
@@ -60,7 +60,7 @@ function showAutoInvite(s,sh){const pol=showPol(s),hc=SHOW_HOST[sh.h].c,home=hc=
   const tier=pol==='auto'?showAutoTier(s,sh):0;s.showNow=sh.id;showBook(s,'show'+tier);
   if(tier)addLog(`Выставки ведёт управляющий: ${showName(sh)} — ${SHOW_TIER[tier].n.toLowerCase()}.`,'hist');return true;}
 function showPolCard(s){if(!s.shows||!Object.keys(s.shows).length)return '';const p=showPol(s);
-  return `<section class="card" id="showpol"><div class="label">Выставки — ${esc(SHOW_POL[p])}</div><div class="chips" style="margin-top:6px">${Object.keys(SHOW_POL).map(k=>`<button class="chip${p===k?' on':''}" data-act="showPol" data-v="${k}">${esc(SHOW_POL[k][0].toUpperCase()+SHOW_POL[k].slice(1))}</button>`).join('')}</div><p class="small muted" style="margin-top:6px">Управляющий берёт стенд по средствам: малый — если он не дороже восьмой части кассы, большой — двенадцатой, павильон на всемирной выставке — двадцать пятой. Об итогах пишет в заметках месяца; газета выходит, только если стенд взял золото.</p></section>`;}
+  return `<section class="card" id="showpol"><div class="label">Выставки — ${esc(SHOW_POL[p])}</div><div class="chips" style="margin-top:6px">${Object.keys(SHOW_POL).map(k=>`<button class="chip${p===k?' on':''}" data-act="showPol" data-v="${k}">${esc(SHOW_POL[k][0].toUpperCase()+SHOW_POL[k].slice(1))}</button>`).join('')}</div><p class="small muted" style="margin-top:6px">Управляющий берёт стенд по средствам: малый — если он не дороже восьмой части кассы, большой — двенадцатой, павильон на всемирной выставке — двадцать пятой. Газета выходит, когда стенд взял медаль или приз «Лучшая машина»; о прочих итогах — строка внизу экрана и заметка месяца, а все стенды и награды — на «Рынке», «Выставки».</p></section>`;}
 /* ================= ГЛАВНОЕ — КРУПНО =================
    Автор: важное написано мелким текстом, приходится искать глазами, что хорошего или плохого произошло.
    Под заголовком — вывод крупно и в цвете (зелёный — хорошо, красный — плохо); если заметка зовёт на вкладку — кнопка туда. */

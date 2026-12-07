@@ -206,7 +206,7 @@ function whySnap(md,s){const c=s.country,g=segOf(md),ec=econ(s.y,s.m,c);let tar=
     sc:scandalEffect(md,s),used:usedPen(md,c,s),rep:s.rep,age:(mi(s)-(md.launched||0))/12,dl:dealerCount(s,c)||1,q:(()=>{try{return classScore(md,s);}catch(_){return 1;}})()};}
 
 /* ---------- всё за месяц ---------- */
-function econMonth(s,r){try{turnover(s,r);}catch(e){console.warn(e);}try{promoClean(s);}catch(e){console.warn(e);}try{rivalsRespond(s,r);}catch(e){console.warn(e);}try{poachMonth(s,r);}catch(e){console.warn(e);}
+function econMonth(s,r){/* 0.73 (по следам аудита, STAFF-01): текучесть уже посчитана в ходе месяца до прибыли (13-turn.js); второй вызов здесь удваивал строку «Текучесть» в отчёте — в прибыль шла одна сумма, на экране стояла двойная */try{promoClean(s);}catch(e){console.warn(e);}try{rivalsRespond(s,r);}catch(e){console.warn(e);}try{poachMonth(s,r);}catch(e){console.warn(e);}
   try{qualityMonth(s);}catch(e){console.warn(e);}try{salesWhy(s);}catch(e){console.warn(e);}}
 /* ---------- 0.32: спасение банкирами ----------
    Компания стоит много, а касса провалилась ниже предела (банк требует кредит назад в спад, крах): синдикат банкиров

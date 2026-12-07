@@ -14,7 +14,7 @@ function planRoute(trk,rnd){
   const {n,cfg,rc,K}=trk,set=SCEN_SETS[cfg.host],S=new Uint8Array(n),list=[];trk.segT=S;trk.seg=list;trk.rivers=[];trk.rails=[];trk.coast=[];trk.bridge=new Uint8Array(n);trk.tunnels=[];trk.tunAt=new Uint8Array(n);
   // Монако: знаменитый тоннель у моря (с 1929 года)
   if(rc.track==='monaco'){const r=mulberry32(hashStr('tun|'+rc.key));const A=[trk,S,list,r,Math.round(n*0.45),Math.round(n*0.75),24,32,'Тоннель у моря: из солнца — в темноту и обратно'];if(!planTunnel(...A))planTunnel(...A,true);/* в Монако тесно: не нашлось свободного места — тоннель всё равно будет */}
-  if(cfg.oval||rc.track==='board'||cfg.sprint||rc.track==='brooklands'||rc.track==='indy'||rc.track==='monaco')return;
+  if(cfg.oval||rc.track==='board'||cfg.sprint||rc.track==='brooklands'||rc.track==='indy'||rc.track==='monaco'||rc.id==='sebring')return;/* 0.73: Себринг — аэродром: ни сёл, ни леса, ни мостов */
   // 0.21: настоящая местность — сценарий по карте, а не по жребию
   if(trk.real){realPlan(trk);return;}
   const r=mulberry32(hashStr('route|'+rc.key)),hill=!!cfg.uphill,mount=hill||cfg.terr==='mount'||(!!set.mount&&cfg.hilly>=0.6),closed=cfg.closed;

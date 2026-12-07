@@ -141,7 +141,7 @@ const SCN_Y={gpacf:[[1906,{}],[1907,{gap:3}],[1908,{gap:3}],[1913,{st:'interval'
 // Широта по стране-хозяйке (для высоты солнца)
 const SCN_LAT={fr:47,uk:52,ie:53,de:50,it:43,us:40,ru:57,at:47.5,ch:46.5,be:50.5,mc:43.7,ly:32.9,es:40,other:50,intl:47};
 // Средняя скорость эпохи (км/ч) — сколько часов шла гонка
-const scnAvg=(y,t)=>(t==='oval'?1.4:t==='hill'||t==='sprint'?0.7:1)*(y<1897?22:y<1900?35:y<1903?55:y<1908?80:y<1915?95:y<1925?105:115);
+const scnAvg=(y,t)=>(t==='oval'?1.4:t==='hill'||t==='sprint'?0.7:1)*(y<1897?22:y<1900?35:y<1903?55:y<1908?80:y<1915?95:y<1925?105:y<1935?115:y<1950?130:y<1960?150:y<1970?170:y<1985?185:195);/* 0.73: после 1935 года скорость росла дальше (оценка игры по эпохам) — иначе гонка 1990 года «шла» как в 1925-м */
 function scnGeneric(rc){const t=rc.t,y=rc.y,s={lat:SCN_LAT[rc.c]||47};
   if(t==='hill'||t==='sprint')Object.assign(s,{st:'solo',gap:10,h0:t==='sprint'?8.5:10,span:t==='sprint'?0.5:1.2});
   else if(t==='oval')Object.assign(s,{st:rc.track==='board'||rc.track==='indy'||y>=1915?'rolling':'grid',h0:13,span:Math.min(6,rc.km/scnAvg(y,t))});

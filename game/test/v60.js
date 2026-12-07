@@ -163,7 +163,7 @@ CK(END_Y===2000&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
     tr.cert={};s.orders=[];trScore=()=>0.7;trTestDone(s,q);CK(!s.orders.length&&trCertS(tr,'us','neb',s).sc<0.8,'слабый протокол заказа не даёт');trScore=real;s.pending=[];s.models=[];}
   // 7) карта трассы в настройке гонки
   {const rc=RACES.find(r=>r.id==='targa'&&r.y===1928)||RACES.find(r=>r.id==='targa');SMAP=null;const h1=raceSetupMapHTML(s,rc),h2=raceSetupMapHTML(s,rc);
-    CK(/Карта трассы/.test(h2)&&(h2.match(/<svg class="smap"/g)||[]).length===2&&/СТАРТ/.test(h2)&&/ФИНИШ/.test(h2)&&/крутых поворотов <b>[0-9]+<[/]b>/.test(h2)&&/профиль: перепад/.test(h2),'в настройке гонки — схема трассы со стартом, финишем, поворотами и профилем высот');
+    CK(/Карта трассы/.test(h2)&&(h2.match(/<svg class="smap"/g)||[]).length===2&&/СТАРТ/.test(h2)&&/ФИНИШ/.test(h2)&&/крутых поворотов <b>[0-9]+<[/]b>/.test(h2)&&/[Пп]рофиль( высот)?: перепад/.test(h2),'в настройке гонки — схема трассы со стартом, финишем, поворотами и профилем высот');
     CK(SMAP&&SMAP.key===rc.key&&raceSetupMapHTML(s,rc)===h2,'схема строится один раз и берётся из памяти при каждой перерисовке окна');
     CK(String(renderRaceSetup).indexOf('paperReelHTML')<0&&String(renderRaceSetup).indexOf('raceSetupMapHTML')>0,'ролика хроники в настройке гонки больше нет — на его месте карта');}
   // 1) Монако: проверка геометрии — в v51 (раздел 26); здесь — стенка между встречными проходами и коридор у неё
