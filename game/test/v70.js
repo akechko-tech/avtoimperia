@@ -5,7 +5,7 @@ require('./harness.js')(`{
   const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
   const run=(n)=>{let e='';try{for(let i=0;i<n&&!G.over;i++){let g=0;while(G.pending.length&&g++<40){const P=G.pending[0],K=(P.choices||[]).map(x=>x[1]);try{resolve(K[K.length-1]);}catch(_){ }if(G.pending[0]===P)G.pending.shift();}step();}}catch(x){e=x.stack.split('\\n').slice(0,3).join(' | ');}return e;};
   /* ---------- 1. конец партии и таблицы ---------- */
-  CK(END_Y===2000&&/^0\.7[01]/.test(GAME_VER),'партия идёт до 2000 года, версия 0.70–0.71');
+  CK(END_Y===2000&&/^0\.7[0-2]/.test(GAME_VER),'партия идёт до 2000 года, версия 0.70–0.72');
   const OLD=['us','uk','fr','de','it','jp'];let full=true;for(const c of OLD)for(let y=1961;y<=2000;y++)if(!(MKT[c][y]>0))full=false;CK(full,'легковой рынок шести больших стран — по годам до 2000-го');
   CK(mktAt(MKT.us,1973.5)>1.1e7&&mktAt(MKT.us,1975.2)<mktAt(MKT.us,1973.2)*0.8&&mktAt(MKT.us,1982)<mktAt(MKT.us,1978),'США: провалы 1974–1975 и 1980–1982 годов в таблице');
   CK(Math.abs(tabAt(CPI,2000.5)-17.22)<0.01&&tabAt(CPI,1960.5)<3&&tabAt(INC.us,2000.5)>50000&&tabAt(WAGE.us,2000.5)>2500,'индекс цен, доход и зарплата США идут до 2000 года');
@@ -73,7 +73,7 @@ require('./harness.js')(`{
     // нормы: партия, начатая после закона
     START1895=false;seed(7);BOTS_OFF=false;newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];CK(isTruck(md)||(eqHas(md,'sb')&&!normBlock(md,'us',s)),'свой герой 1973 года в США: первая машина уже с ремнями и продаётся');
       s.helper={on:1};run(14);CK(!s.over,'мастерская 1973 года в США с помощником живёт (раньше — банкротство за 10 месяцев)');
-      const L=s.last||{};CK(s.ad<adRef(s)*0.05&&s.ad<=Math.max((L.rev||0)*0.25,40*cpi(s)),'реклама помощника — по выручке, а не по размеру рынка страны ('+Math.round(s.ad)+' в месяц при выручке '+Math.round(L.rev||0)+'; прежняя планка — '+Math.round(adRef(s)*0.15)+')');
+      const L=s.last||{};CK(s.ad<=Math.max((L.rev||0)*0.12,40*cpi(s)),'реклама помощника — по выручке, а не по размеру рынка страны ('+Math.round(s.ad)+' в месяц при выручке '+Math.round(L.rev||0)+'; прежняя планка — '+Math.round(adRef(s)*0.15)+')');
       run(14);const lack=s.models.filter(m=>(m.status==='prod'||m.status==='dev')&&normLack(m,'us',s).length);CK(s.y>=1975&&!lack.length,'1975 год: нейтрализатор помощник поставил сам');}
     // конструкция стареет
     seed(8);newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];const u0=techOld(md,s);s.y=1999;s.m=0;const u1=techOld(md,s),Gp=techGap(md,s);
@@ -88,6 +88,24 @@ require('./harness.js')(`{
       s.y=1955;CK(exoticW(md,'us',s,13900)===0,'до 1961 года суперкаров в спросе нет');}
     // главы марок и пробеги
     CK(rivalHead('Maxwell / Chrysler',1973)===null&&rivalHead('Maxwell / Chrysler',1935)&&trialRoute('us',1973)[1]!==trialRoute('us',1925)[1],'в 1973 году вызов бросает не Уолтер Крайслер и не по дороге Линкольна');
+    /* ---------- 0.72: антимонопольное право США, малый завод, имя соперников ---------- */
+    START1895=false;seed(11);BOTS_OFF=false;newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];
+      CK(s.lateStart===1&&capEff(s)>=1900&&capEff(s)<=2100&&s.cash>1e7&&md.lic===1&&!isTruck(md)&&s.tech.line>=1,'свой герой 1973 года: малый завод на две тысячи машин в месяц, касса '+Math.round(s.cash/1e6)+' млн, лицензионная модель, техника своего времени');
+      const d=demandAt(md,s,md.price),capC=capEff(s)/complexity(md);CK(d>capC*0.5&&d<capC*2.5&&md.price>unitCost(md,s),'цена первой машины — под выпуск завода (спрос '+Math.round(d)+' при выпуске '+Math.round(capC)+') и выше себестоимости');
+      CK(s.dealers.us>=10&&s.dealers.us<=Math.round(capEff(s)/15)+1,'дилеров — под выпуск завода ('+s.dealers.us+')');
+      s.helper={on:1};run(30);CK(!s.over&&(s.last.sold||0)>300,'за два с половиной года завод жив и продаёт ('+(s.last.sold||0)+' в месяц)');
+      // антимонопольное право: расследование от 50%, иск от 60% два года подряд, суд пять лет
+      s.pending=[];s.anti=null;s.hist.share=Array(12).fill(52);antiMonth(s,s.last);CK(s.anti.st==='watch'&&s.pending.some(e=>/Министерство юстиции/.test(e.title)),'доля 52% за год — расследование министерства юстиции');
+      CK(/антимонопольный/.test(antiDealBlock(s,'us'))&&!antiDealBlock(s,'de'),'под расследованием покупать соперников дома нельзя');
+      s.pending=[];s.hist.share=Array(12).fill(63);const m2={...md,id:s.nextId++,name:'Вторая',status:'prod',soldBy:{us:10},lastMade:10};s.models.push(m2);md.soldBy={us:500};md.lastMade=500;
+      for(let i=0;i<24;i++)antiMonth(s,s.last);CK(s.anti.st==='suit'&&s.pending.some(e=>/Иск о разделе/.test(e.title)&&e.choices.length===2),'доля 63% два года подряд — иск о разделе компании: согласиться или судиться');
+      const cap0=s.cap,c0=s.cash;s.pending=[];antiEvent(s,'anti:fight');CK(s.anti.st==='trial'&&s.anti.end===mi(s)+60,'судиться — процесс на пять лет');
+      const t0=mi(s);s.y+=5;s.hist.share=Array(12).fill(55);antiMonth(s,s.last);CK(s.anti.st==='sup'&&s.cap===cap0&&s.pending.some(e=>/закрыто/.test(e.title)),'к решению доля ниже 60% — раздела нет, пять лет надзора (как у Alcoa в 1950 году)');
+      s.anti={st:'suit',n:0};s.pending=[];antiEvent(s,'anti:split');CK(s.anti.st==='sup'&&md.status==='off'&&s.cap<cap0&&s.cash>c0&&s.wfx.some(f=>f.anti&&f.k<0&&f.c==='us'),'согласиться — самое большое отделение уходит с цехами, касса получает оценку, на рынке новый соперник');
+      s.country='de';s.anti=null;s.hist.share=Array(12).fill(70);antiMonth(s,s.last);CK(!s.anti,'в Европе «национальных чемпионов» не делят: правило только для США');s.country='us';}
+    seed(12);newGame('custom','jp','','normal','Т',{y0:1985});{const s=G;s.helper={on:1};run(4);CK((s.last.made||0)>1500,'Япония, 1985 год: потолка 250 машин в месяц (закон 1936 года) больше нет ('+(s.last.made||0)+' в месяц)');}
+    {const s={y:1975,m:0};CK(rivalName(s,1.0,false)>0.3&&rivalName(s,0.4,false)===0&&rivalName({y:1955,m:0},1.0,false)===0&&rivalName(s,1.0,true)===0,'имя соперников: с шестидесятых слава выше 0,5 сначала закрывает их уровень; новичку и до 1961 года — без перемен');}
+    {seed(13);START1895=true;newGame('ford','us','','normal','Т');const s=G;s.y=1975;let bad71=0;for(let i=0;i<3;i++){const d=autoDesign('people',s,null,{cap:true});if(d&&(byId(ENGINES,d.e)||{}).heavy)bad71++;}CK(!bad71,'подбор не ставит грузовой мотор в легковую машину');}
     START1895=true;}
   console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 }`);

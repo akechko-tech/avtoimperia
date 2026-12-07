@@ -11,7 +11,9 @@ function bestPriceFor(md,s){const key=md.id+'|'+mi(s)+'|'+md.price+'|'+PART_KEYS
   // (но не больше, чем завод может сделать этой модели: иначе цена растёт по кругу, а машин всё меньше)
   // 0.33: завод один: на эту модель приходится её доля занятых мест (по трудоёмкости), в штуках этой модели
   const act=(s.models||[]).filter(m=>m.status==='prod'),used=act.reduce((a,m)=>a+(m.lastMade||0)*complexity(m),0),capM=capEff(s)/Math.max(0.01,complexity(md))*(used>0?(md.lastMade||0)*complexity(md)/used:1/Math.max(1,act.length));
-  const lim=(md.lostS||0)+(md.lostD||0)>0.5?Math.max(1,(md.lastSold||0)*1.15,capM*0.95):Infinity,top=Math.max(md.price,Math.round(refPrice(md,s)*1.45/10)*10);
+  /* 0.72: у нового завода (свой герой после 1960 года) цену считают по тому, что завод может сделать: иначе первая машина шла за полцены класса —
+     «при выпуске, который даст эта цена», сто тысяч в месяц при заводе на три, — и каждая продавалась в убыток */
+  const lim=(md.lostS||0)+(md.lostD||0)>0.5?Math.max(1,(md.lastSold||0)*1.15,capM*0.95):(s.lateStart&&capM>0?Math.max((md.lastSold||0)*1.15,capM*1.2):Infinity),top=Math.max(md.price,Math.round(refPrice(md,s)*1.45/10)*10);
   const ship=shipCost(s),ck=techLv(s,'credit')?1.15:1,oth=act.filter(m=>m.id!==md.id).map(m=>({m,uc:unitCost(m,s)})),dm=dMargin(s);
   // 0.18: прибыль всей марки — дешёвая модель забирает покупателей у ваших же моделей (каннибализация)
   // 0.21: за границей — своя доставка, доля импортёра, курс; по лицензии — только доля цены
@@ -78,6 +80,7 @@ function adviceList(s){
   const T=[],L=s.last,act=s.models.filter(m=>m.status==='prod'),dev=s.models.filter(m=>m.status==='dev'),lim=debtLimit(s),home=s.country;
   const add=(p,icon,text,btn,run,tab)=>T.push({p,icon,text,btn,run,tab});
   if(s.over)return T;
+  try{const at=typeof antiTip==='function'?antiTip(s):null;if(at)add(90,'⚖️',at,null,null,'market');}catch(_){}   // 0.72: антимонопольное расследование и суд
   // 0.61: война — что происходит с заводом и где это видно (вместо советов «постройте цех», «снимите модель»)
   try{if(typeof w2Quiet==='function'&&w2Quiet(s)&&L&&L.milCap>0){const W=w2Of(s),ban=w2Ban(s,W);add(58,'🎖',`Завод работает на армию: за ${L.label||'месяц'} оплачено ${money(L.mil||0)}, из них сверх издержек — ${money(L.milFee||0)}.${ban?' Легковые для частных покупателей запрещены — гражданские модели ждут мира.':''}`,'Что сдано армии',()=>{tab='plant';return 'sec-mil';},'plant');}}catch(e){console.warn('war advice',e);}
   // 0.61 (слово автора: «когда происходят боевые миссии, иметь возможность в них поучаствовать… эта функция в какой-то момент исчезла»):
