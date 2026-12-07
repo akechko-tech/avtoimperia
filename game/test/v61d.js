@@ -48,6 +48,16 @@ const s=G;s.y=1950;s.m=5;s.cash=9e8;s.pending=[];s.rdept=3;patInit(s);
   seed(3);s.y=1952;s.m=1;s.pending=[];const r={};patMonth(s,r);CK(!x.f61.court&&s.pending.some(e=>e.kicker==='Суд')&&(r.legal===15000||x.f61.free),'через год — решение: '+(r.legal?'платите втрое':'патент недействителен'));
   s.pending=[];s.y=1950;s.m=5;const h=txt(patCardHTML(s));CK(/не делится/.test(h)&&/делится/.test(h)&&/У вас по лицензии/.test(h),'карточка: узлы соперников, кто делится, что у вас');}
 
+/* ---------- патенты в конструкторе модели ---------- */
+{const e23=byId(ENGINES,'e23'),e25=byId(ENGINES,'e25'),old=byId(ENGINES,'e7');s.y=1950;s.m=5;
+  CK(patMark(s,e23)===' 📜'&&patMark(s,e25)===' 📜✓'&&patMark(s,old)==='','значок на кнопке узла: чужой патент, ваш патент, без патента');
+  CK(/Патент фирмы Oldsmobile до 1964/.test(txt(patDesignHTML(s,e23,'e')))&&/Патент ваш до 19/.test(txt(patDesignHTML(s,e25,'e')))&&/data-act="patD" data-v="mode"/.test(patDesignHTML(s,e25,'e')),'под выбранным узлом — чей патент и что можно сделать');
+  const an=[];OWN_CAT.g.arr().concat(OWN_CAT.c.arr(),OWN_CAT.w.arr(),OWN_CAT.k.arr(),OWN_CAT.e.arr()).forEach(x=>{const H=patHolder(s,x);if(H&&H.anon&&patForSale(x))an.push(x);});
+  CK(!an.length||/data-v="buy"/.test(patDesignHTML(s,an[0],patKof(an[0].id))),'патент изобретателя покупается прямо в конструкторе');
+  const g26=byId(GEARBOX,'g9')||OWN_CAT.g.arr().find(x=>x.y>s.y);if(g26&&g26.y>s.y){if(!s.rd.early.includes(g26.id))s.rd.early.push(g26.id);CK(/data-v="claim"/.test(patDesignHTML(s,g26,'g'))&&patMark(s,g26)===' 📜?','узел раньше истории — «Запатентовать» там же');}
+  const N=s.pat.fn.find(n=>!patNodeMine(s,n));if(N)CK(/Узлы соперников/.test(patDesignHTML(s,null,N.k))&&new RegExp('data-v="'+(N.share?'lic':'copy')+'" data-k="'+N.id+'"').test(patDesignHTML(s,null,N.k)),'узлы соперников этого раздела — с кнопкой лицензии или копии');
+  CK(patDesignHTML(s,byId(BODIES,'b32'),'b')==='','у кузовов патентов нет');}
+
 /* ---------- фирмы создают узлы сами; игра идёт ---------- */
 {seed(9);s.pending=[];s.pat.fn=[];s.y=1950;s.m=11;const c0=s.cash;run(26);CK(s.pat.fn.length>=1&&!s.over,'за два года фирмы сами довели узлов: '+s.pat.fn.length+' — '+s.pat.fn.map(n=>n.firm+(n.share?'':' (закрыт)')).join(', '));
   CK(isFinite(s.cash)&&s.models.every(m=>isFinite(unitCost(m,s))),'касса и себестоимость после двух лет с патентами — числа');}

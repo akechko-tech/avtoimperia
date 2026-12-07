@@ -84,6 +84,8 @@ const ACT={
       dNote={txt:`⚠️ Спортивная отделка — только для открытых кузовов: кузов сменён на «${esc(byId(BODIES,nb.id)?byId(BODIES,nb.id).name:nb.name)}».`,sig:dSig(draft)};}
     const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   dsec:d=>{draft.open=draft.open===d.k?null:d.k;const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
+  // 0.61: патенты прямо в конструкторе — купить, запатентовать, взять узел фирмы; лист конструктора остаётся открытым
+  patD:d=>{const s=G,ok=d.v==='buy'?patBuy(s,d.k):d.v==='claim'?patClaim(s,d.k):d.v==='mode'?(patMode(s,d.k),true):patNodeTake(s,d.k,d.v);if(!ok)toast('Не хватает денег');else if(d.v==='lic'||d.v==='copy'){const k=d.k[2];draft[k]=d.k;}save();const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   dclass:d=>{const was=designKind(draft),k=d.v;
     // 0.32: мотоцикл — одиночка или с коляской: меняется только «кузов», остальное остаётся
     // 0.33: машина ↔ мотоцикл в одном конструкторе — новая основа (детали мотоцикла и машины разные)
