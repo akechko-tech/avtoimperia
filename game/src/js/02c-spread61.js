@@ -6,7 +6,7 @@
    Монако и Милле Милья остаются на своих местах всегда, дальше — чем длиннее история гонки в игре, тем позже она переезжает.
    У переехавшей гонки в rc.m0 остаётся настоящий месяц: рассказ о ней («Как это было») называет настоящую дату. */
 const RACE_MONTH_MAX=3;
-(function raceSpread(){const keep={indy:9,lemans:9,monaco:8,mille:8},cnt={};RACES.forEach(r=>{cnt[r.id]=(cnt[r.id]||0)+1;});
+function raceSpread(){const keep={indy:9,lemans:9,monaco:8,mille:8},cnt={};RACES.forEach(r=>{cnt[r.id]=(cnt[r.id]||0)+1;});
   const pr=r=>(keep[r.id]||0)*1000+(r.major?100:0)+cnt[r.id];
   const years={};RACES.forEach(r=>{(years[r.y]=years[r.y]||[]).push(r);});
   Object.keys(years).forEach(y=>{const L=years[y],by=m=>L.filter(r=>r.m===m);
@@ -17,4 +17,5 @@ const RACE_MONTH_MAX=3;
           const opts=[m-1,m+1,m-2,m+2,m-3,m+3,m-4,m+4].filter(x=>x>=1&&x<=10&&by(x).length<RACE_MONTH_MAX).sort((a,b)=>by(a).length-by(b).length||Math.abs(a-m)-Math.abs(b-m));
           if(!opts.length)continue;if(r.m0===undefined)r.m0=r.m;r.m=opts[0];moved=true;}}
       if(!moved)break;}});
-  RACES.sort((a,b)=>a.y-b.y||a.m-b.m);})();
+  RACES.sort((a,b)=>a.y-b.y||a.m-b.m);}
+raceSpread();

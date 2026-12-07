@@ -184,7 +184,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   // 3.2: марки истории — по лучшему итогу за всю эпоху
   const C=HIST_ERA_DATA.co;CK(C&&C.Ford&&C.Ford.length>=11&&C.Volkswagen&&C.Toyota,'итог эпохи по маркам посчитан: Ford, Volkswagen, Toyota');
   const fd=HIST_CO.find(h=>h.n==='Ford'),gm=HIST_CO.find(h=>h.n==='General Motors'),e=eraCo('Ford'),g=eraCo('General Motors');
-  CK(e.hp>fd.cum*fd.hp&&e.l===1960&&e.f===1903,'Ford: итог 1903–1960 больше итога к 1929 году ('+Math.round(e.hp/1e6)+' млн л. с.)');
+  CK(e.hp>fd.cum*fd.hp&&e.l===2000&&e.f===1903,'Ford: итог 1903–2000 больше итога к 1929 году ('+Math.round(e.hp/1e6)+' млн л. с.)');
   CK(g&&g.hp>C.Chevrolet[0]&&g.hp>e.hp,'General Motors — сумма своих марок, за эпоху больше Ford');
   const L29=legacyParts({peak:fd.peak,cum:fd.cum,shareYrs:fd.share*15,abroad:1,firsts:fd.firsts,techs:8,wins:fd.wins,minor:fd.wins,titles:0,val:fd.val,rep:fd.rep,age:26,legend:40}),LE=histLegacy(fd);
   CK(LE.total>L29.total&&LE.scale>L29.scale&&LE.capital>=L29.capital,'очки Ford по пику эпохи выше, чем по 1929 году: '+Math.round(L29.total)+' → '+Math.round(LE.total));
@@ -205,7 +205,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(/now-d/.test(H)&&/Доля мира/.test(T0)&&/л\\. с\\./.test(T0)&&/Рекорд эпохи/.test(T0)&&/Очки наследия — [0-9]+/.test(T0)&&/Что считается/.test(T0),'строка раскрыта: доля, рекорд, что считается и откуда очки — с единицами');
   nowToggle(s,'scale');CK(s.ui.now===null,'второе нажатие сворачивает');nowToggle(s,'brand');CK(s.ui.now==='brand','нажатие раскрывает другую');
   const P=placeCard(s);CK(/id="sec-legacy"/.test(P)&&/folded/.test(P)&&/очк/.test(tx(P)),'«Место в истории» — ниже и свёрнуто, с итогом в строке');
-  setOpen('legplace',true);const P2=tx(placeCard(s));CK(/лучший итог за всю эпоху, 1895–1960/.test(P2)&&/очк\\./.test(P2),'раскрыто: сравнение с лучшим итогом марки за 1895–1960, очки с единицей');setOpen('legplace',false);
+  setOpen('legplace',true);const P2=tx(placeCard(s));CK(/лучший итог за всю эпоху, 1895–2000/.test(P2)&&/очк\\./.test(P2),'раскрыто: сравнение с лучшим итогом марки за 1895–1960, очки с единицей');setOpen('legplace',false);
   const V=vLog();CK(V.indexOf('id="sec-dom"')<V.indexOf('id="sec-board"')&&V.indexOf('id="sec-board"')<V.indexOf('id="sec-titles"')&&V.indexOf('id="sec-titles"')<V.indexOf('id="sec-legacy"'),'порядок: таблица → доска вызовов → титулы → место в истории');
   CK(!/emp-head/.test(V)&&!/Наследие — смысл игры/.test(V),'старой шапки «Наследие — смысл игры» нет');
   // 3.3: титулы — единицы и порог
@@ -233,7 +233,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
 // ===== шаг 6 (ТЗ, раздел 6): оснащение служб после 1930 года =====
 {seed(61);BOTS_OFF=true;newGame('ford','us','Форд Мотор','normal','Модель V');run(2);G.pending=[];const s=G;
   // завод: 22 ступени вместо 17, у новых — год и источник
-  const lv=Object.values(TECH).reduce((a,t)=>a+t.lv.length,0);CK(lv===22&&TECH_ORDER.length===Object.keys(TECH).length&&TECH_ORDER.every(k=>TECH[k]),'у завода 22 ступени технологий (было 17), все — в списке');
+  const lv=Object.values(TECH).reduce((a,t)=>a+t.lv.length,0);CK(lv===29&&TECH_ORDER.length===Object.keys(TECH).length&&TECH_ORDER.every(k=>TECH[k]),'у завода 29 ступеней технологий (0.61 — 22; игра до 2000 года — роботы, бережливое производство, ЭВМ, кружки качества), все — в списке');
   CK(TECH.carb.lv[0].y===1927&&TECH.bigpress.lv[0].y===1935&&TECH.auto.lv[0].y===1951&&TECH.auto.lv[1].y===1955&&TECH.qc.lv[3].y===1950,'годы: твёрдый сплав 1927, большие прессы 1935, автоматические линии 1951, программные станки 1955, статистический контроль 1950');
   CK(['carb','bigpress','auto'].every(k=>TECH[k].desc.length>60&&TECH[k].lv.every(l=>l.hist&&l.F>0)),'у каждой — описание, цена и «кто первый в истории»');
   s.y=1957;s.m=0;s.tech={tools:4,elec:2,parts:1,line:2,school:1,qc:3,foundry:1,press:1,paint:1,credit:1};const h0=techMul(s,'hrs'),d0=defectRate(s);
@@ -244,7 +244,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(Math.abs(retoolTechK(s)-1.2*1.2)<1e-9,'переналадка под новую модель: большие прессы ×1,2, программные станки ×1,2');s.tech.auto=1;CK(Math.abs(retoolTechK(s)-1.2*1.5)<1e-9,'только автоматические линии — ×1,5: гибкости нет');s.tech.auto=0;s.tech.bigpress=0;CK(retoolTechK(s)===1,'без новых ступеней — как было');s.tech.auto=2;s.tech.bigpress=1;
   const L=innovLedger();CK(L.some(x=>x.key==='tech:auto:1'&&x.cos.includes('Ford'))&&L.some(x=>x.key==='tech:bigpress:1'&&x.cos.includes('General Motors')),'первенства истории: автоматические линии — Ford, цельная крыша — General Motors');
   // КБ: 15-я ступень и оснащение
-  CK(RD_MAX===15&&RD_LV[15]==='Технический центр'&&RD_Y[15]===1956&&RD_LV.length===16,'КБ: 15-я ступень — «Технический центр», 1956 год');
+  CK(RD_MAX===17&&RD_LV[15]==='Технический центр'&&RD_Y[15]===1956&&RD_LV.length===18&&RD_Y[16]===1965&&RD_Y[17]===1982,'КБ: 15-я ступень — «Технический центр», 1956 год');
   CK(Math.abs(rdBizShare(14)-0.015)<1e-9&&Math.abs(rdBizShare(15)-0.025)<1e-9&&Math.abs(rdBizShare(7)-0.015*Math.pow(6/13,1.5))<1e-9,'содержание: прежние ступени — как были (до 1,5 % выручки), 15-я — 2,5 %');
   s.world.my.r12=2e9;s.rd.lvl=14;const u14=rdUpkeepAt(s,14),u15=rdUpkeepAt(s,15);CK(u15>u14*1.6&&Math.abs(u15-2e9*0.025/12)<1,'при выручке $2 млрд в год: 14-я ступень '+u14+' в месяц, 15-я — '+u15);
   s.y=1950;CK(rdAhead(s,15)===6&&rdUpCost(s)>u15*6,'раньше 1956 года 15-я ступень дороже (опережение истории)');s.y=1957;

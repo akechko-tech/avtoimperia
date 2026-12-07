@@ -38,7 +38,7 @@ const R2K_NEW=[
   RACES.forEach(r=>{if(!r.y2k)return;r.name=String(r.name).trim();r.img=IMG[r.id]||'';if(MAJOR_IDS.includes(r.id))r.major=1;if(!r.host)r.host=r.c==='intl'?'fr':r.c;});
   // не больше двенадцати гонок в год: проходные уходят по порядку R2K_DROP (легендарные — Монако, Ле-Ман, Инди, Монца, Монте-Карло — остаются всегда)
   for(let y=1961;y<=1999;y++)for(const id of R2K_DROP){if(RACES.filter(r=>r.y===y).length<=R2K_CAP)break;const i=RACES.findIndex(r=>r.y===y&&r.id===id);if(i>=0)RACES.splice(i,1);}
-  RACES.sort((a,b)=>a.y-b.y||a.m-b.m);}
+  RACES.sort((a,b)=>a.y-b.y||a.m-b.m);raceSpread();RACES.sort((a,b)=>a.y-b.y||a.m-b.m);}   // не больше трёх гонок в месяц — то же правило, что до 1960 года
 /* ---------- заводские команды 1961–2000 (сила — оценка по итогам эпохи) ---------- */
 {const X=(n,from,o)=>{const t=RACE_TEAMS.find(t=>t.n===n&&t.from===from);if(t)Object.assign(t,o);};
   X('Ferrari',1947,{to:2000});X('Aston Martin',1949,{to:1963});X('Porsche',1951,{to:1998,endur:1.2});X('BRM',1950,{to:1977});X('Cooper',1958,{to:1968,str:1.0});X('Lotus',1955,{to:1994,str:1.12});

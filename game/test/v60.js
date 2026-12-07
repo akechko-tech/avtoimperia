@@ -4,8 +4,8 @@ require('./harness.js')(`
 let ok=0,bad=0;const CK=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL",m);}};
 const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
 /* ---------- 1. год конца и рекорд эпохи ---------- */
-CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '+END_Y+' года; путь гонщика пока до '+END_RACER);
-{const E=histEra();CK(E===HIST_ERA_DATA&&E.y0===1895&&E.y1===1960,'рекорд эпохи из сборки — за 1895–'+E.y1);
+CK(END_Y===2000&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '+END_Y+' года; путь гонщика пока до '+END_RACER);
+{const E=histEra();CK(E===HIST_ERA_DATA&&E.y0===1895&&E.y1===2000,'рекорд эпохи из сборки — за 1895–'+E.y1);
   CK(E.best.scale.v>1e9&&E.best.market.v>3e10&&E.best.sport.v>0&&E.best.innov.v>0,'рекорд эпохи вырос вместе с эпохой: масштаб '+Math.round(E.best.scale.v/1e6)+' млн л. с. ('+E.best.scale.n+')');}
 /* ---------- 2. 1930 год — не конец ---------- */
 {seed(60);newGame('ford','us','','normal','Каркас');const s=G;s.cash=5e6;s.pending=[];s.y=1929;s.m=11;let err='';try{step();}catch(e){err=e.message;}
@@ -14,11 +14,11 @@ CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
   CK(!e2&&n===24&&s.y===1932&&!s.over,'ещё два года идут без ошибок'+(e2?' — '+e2:''));
   CK(isFinite(prefP('people','us',s))&&prefP('people','us',{y:1930,m:0})===prefP('people','us',{y:1929,m:11})&&cpi({y:1930,m:0})===cpi({y:1929,m:0}),'этап 2: таблицы истории идут дальше 1929 года по своим данным, а 1929 год и январь 1930-го — как в 0.51');
   const mk=s.last&&s.last.mk&&s.last.mk.us;CK(mk&&mk.size>0&&isFinite(mk.size),'рынок 1931 года считается: '+Math.round(mk&&mk.size)+' машин в месяц в США');}
-/* ---------- 3. итог — в январе 1960 года ---------- */
-{seed(61);newGame('ford','us','','normal','Каркас');const s=G;s.cash=5e6;s.pending=[];s.y=1959;s.m=10;let err='';try{step();}catch(e){err=e.message;}
-  CK(!err&&s.y===1959&&s.m===11&&!s.over,'ноябрь 1959 года: ещё не конец'+(err?' — '+err:''));s.pending=[];s.cash=Math.max(s.cash,1e6);try{step();}catch(e){err=e.message;}
+/* ---------- 3. итог — в январе 2000 года (игра до 2000 года; было — в январе 1960-го) ---------- */
+{seed(61);newGame('ford','us','','normal','Каркас');const s=G;s.cash=5e6;s.pending=[];s.y=1959;s.m=11;try{step();}catch(e){}CK(s.y===1960&&!s.over&&!s.final,'январь 1960 года: партия продолжается');s.pending=[];s.cash=5e6;s.y=1999;s.m=10;let err='';try{step();}catch(e){err=e.message;}
+  CK(!err&&s.y===1999&&s.m===11&&!s.over,'ноябрь 1999 года: ещё не конец'+(err?' — '+err:''));s.pending=[];s.cash=Math.max(s.cash,1e6);try{step();}catch(e){err=e.message;}
   const ev=s.pending.find(p=>/Итоги эпохи/.test(p.title||''));
-  CK(!err&&s.y===1960&&s.over&&s.final&&ev&&/встречает 1960 год/.test(ev.deck||''),'январь 1960 года: итог эпохи, «встречает 1960 год»'+(err?' — '+err:''));
+  CK(!err&&s.y===2000&&s.over&&s.final&&ev&&/встречает 2000 год/.test(ev.deck||''),'январь 2000 года: итог эпохи, «встречает 2000 год»'+(err?' — '+err:''));
   CK(s.hist.cash.length<=(END_Y-1895)*12,'история графиков — до '+(END_Y-1895)*12+' месяцев');}
 /* ---------- 4. сохранение, где эпоха кончилась в 1930 году, продолжается ---------- */
 {seed(62);newGame('ford','us','','normal','Каркас');const s=G;s.y=1930;s.m=0;s.cash=2e6;s.over=true;s.final={place:3,total:812,title:'Великая компания'};s.fameSaved=1;
@@ -35,7 +35,7 @@ CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
 {const by=id=>CHANCE.find(e=>e.id===id);CK(by('press').y1===END_Y-1&&by('steel').y1===END_Y-1&&by('maharaja').y1===1929&&by('royal').y1===1914,'«Восторженная статья» — до 1959 года; «Заказ махараджи» и «Королевский двор» — в своих годах');}
 /* ================= этап 2: рынки и экономика 1930–1960 ================= */
 /* ---------- 6. таблицы рынков: каждый год до 1960-го, значение года действует весь год ---------- */
-{const C=Object.keys(COUNTRIES);let full=true;for(const T of [MKT,MKT_TRUCK,MKT_MOTO])for(const c of C)for(let y=1930;y<=1960;y++)if(!(T[c][y]>0))full=false;
+{const C=Object.keys(COUNTRIES).filter(c=>!COUNTRIES[c].new2000);let full=true;for(const T of [MKT,MKT_TRUCK,MKT_MOTO])for(const c of C)for(let y=1930;y<=1960;y++)if(!(T[c][y]>0))full=false;
   CK(full,'легковой, грузовой и мото-рынок шести стран: есть каждый год с 1930 по 1960');
   CK(mktAt(MKT.us,1945.99)===69500&&mktAt(MKT.us,1946)===2041200&&mktAt(MKT.us,1929.5)===4455200,'рынок читается по годам: декабрь 1945-го в США — 69,5 тыс. машин в год, январь 1946-го — 2,04 млн; 1929 год ровный, как в 0.51');
   CK(Math.abs(mktAt(MKT.us,1921.5)-tabAt(MKT.us,1921.5,true))<1e-6,'до 1929 года таблицы читаются как раньше');
@@ -79,7 +79,7 @@ CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
 /* ================= этап 3: техника 1930–1960 ================= */
 /* ---------- 11. новые детали ---------- */
 {const NEW=ALL_PARTS().filter(p=>p.y>=1930&&p.y<1960&&/^[egkcbw][0-9]+$/.test(p.id)),E=id=>byId(ENGINES,id);
-  CK(NEW.length===45&&NEW.every(p=>p.note&&p.c>0&&p.q>0&&p.name),'деталей 1930–1959 годов — 45 (37 первой части этапа, четыре доводки и рама под V-16, правка 26 ноября; 0.61 — бронетранспортёр, самоходное орудие и тяжёлый танк): у каждой год, цена, сложность и справка');
+  CK(NEW.length===49&&NEW.every(p=>p.note&&p.c>0&&p.q>0&&p.name),'деталей 1930–1959 годов — 49 (игра до 2000 года: ещё вариатор DAF, несущий кузов с зонами смятия и два грузовых мотора; 37 первой части этапа, четыре доводки и рама под V-16, правка 26 ноября; 0.61 — бронетранспортёр, самоходное орудие и тяжёлый танк): у каждой год, цена, сложность и справка');
   CK(['rd','ps','pw'].every(k=>EQ_BY[k]&&EQ_BY[k].hist[0]>=1930&&EQ_BY[k].note)&&EQ_BY.rd.hist[0]===1930&&EQ_BY.ps.hist[0]===1951,'оснащение 1930–1960: радиоприёмник (1930), усилитель руля и электрические стеклоподъёмники (1951)');
   CK(E('e16').y===1932&&E('e16').hp===65&&E('e15').y===1930&&E('e15').hp===185&&E('e18').y===1936&&E('e18').diesel&&E('e23').y===1949&&E('e23').hp===135&&E('e25').y===1951&&E('e26').y===1955,'моторы по источникам: Ford V-8 (1932, 65 л.с.), Cadillac V-16 (1930), дизель Mercedes-Benz (1936), Oldsmobile Rocket (1949, 135 л.с.), Chrysler FirePower (1951), Chevrolet (1955)');
   CK(byId(GEARBOX,'g8').y===1939&&byId(GEARBOX,'g9').y===1948&&byId(BRAKES,'k7').y===1953&&byId(CHASSIS,'c8').y===1934&&byId(CHASSIS,'c12').y===1955&&byId(CHASSIS,'c13').y===1959&&byId(TYRES,'w12').y===1948&&byId(BODIES,'b32').y===1948,'автомат (1939), гидротрансформатор (1948), диски (1953), несущий кузов (1934), гидропневматика (1955), поперечный мотор (1959), радиальная шина и понтонный кузов (1948)');
@@ -340,7 +340,7 @@ CK(END_Y===1960&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
    CK(histEra(s).y0===1924&&histBest(s,'scale').v<histEra(null).best.scale.v,'рекорд — за 1924–1960 годы');
    const e=steps(s,12);CK(!e&&!s.over&&s.y===1925,'год игры с 1924-го — без ошибок '+e);
    seed(164);newGame('custom','us','','normal','',{y0:1895});CK(G.y===1895&&G.cap===3&&G.y0==null,'1895 год по выбору — прежняя мастерская');
-   seed(164);newGame('custom','us','','normal','',{y0:1975});CK(G.y===END_Y-10,'год старта — не позже чем за десять лет до конца партии');}
+   seed(164);newGame('custom','us','','normal','',{y0:1997});CK(G.y===END_Y-10,'год старта — не позже чем за десять лет до конца партии');}
   // мотоциклы прежде автомобилей
   {seed(165);newMotoGame('bianchi','it','','normal','');const b=G.y,bl=G.log.some(l=>/1897 году он поставил на велосипед мотор/.test(l.t||l.text||l));newMotoGame('wanderer','de','','normal','');const w=G.y;newMotoGame('dedion','fr','','normal','');const d=G.y;newMotoGame('custom','it','','normal','');
    CK(b===1897&&bl&&w===1902&&d===1895&&G.y===motoStartY('it'),'мотоциклисты начинают в свой год: Бьянки — 1897, Wanderer — 1902, де Дион — 1895; свой персонаж — в год страны');}

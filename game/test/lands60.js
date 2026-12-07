@@ -6,7 +6,7 @@ const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/21474836
 const NEW=['jp','se','cz'],OLD=['us','fr','de','uk','it','ru'],NL=String.fromCharCode(10);
 const run=(n,pick)=>{let err='';try{for(let i=0;i<n&&!G.over;i++){let g=0;while(G.pending.length&&g++<30){const K=(G.pending[0].choices||[]).map(x=>x[1]);resolve((pick&&pick(K))||K.find(x=>!/^reel:/.test(x))||'ok');}step();}}catch(e){err=e.message+' @'+G.y+'.'+(G.m+1);}return err;};
 /* ---------- 1. страны и их таблицы ---------- */
-CK(Object.keys(COUNTRIES).length===9&&NEW.every(c=>COUNTRIES[c]&&COUNTRIES[c].new60&&COUNTRIES[c].cash>0&&COUNTRIES[c].note),'стран девять: к шести прибавились Япония, Швеция и Чехословакия');
+CK(Object.keys(COUNTRIES).length===12&&NEW.every(c=>COUNTRIES[c]&&COUNTRIES[c].new60&&COUNTRIES[c].cash>0&&COUNTRIES[c].note),'стран двенадцать: к шести прибавились Япония, Швеция и Чехословакия (0.60), Южная Корея, Китай и Индия (игра до 2000 года)');
 CK(OLD.every(c=>!COUNTRIES[c].new60),'прежние шесть стран не помечены как новые');
 {const T={MKT,MKT_TRUCK,MKT_MOTO,MOTO_SIDE,PREF_C,PREF_MOTO_C,WAGE,TARIFF,DEALER_NEED,HH,INC,PARETO,FLEET0,APPEAL_C,SPORT_Y,TRUCK_FLOOR,FARM_MKT,MSTART_C,IN_C,MA_INVESTORS,COMPS,MCOMPS,MAST,ARMY_NEED,BOND,BOT_OPEN,BOT_IN,FIRM_LINE_Y,FIRM_FIN_Y,FARM_FIRM,WORLD_XY,CH_C,C_GEN,CSTART_TIP,MSTART_TIP,AMATEUR,RX_SPONS,AW_RIB,AW_CLUB,PLANT_SIGN,RIVERS,SCN_LAT,TRIAL_ROUTES,MREC_VENUE,PLANT_PAL,LMK_ST,SCEN_SETS};
   const miss=[];for(const n in T)NEW.forEach(c=>{if(T[n][c]===undefined)miss.push(n+'.'+c);});CK(!miss.length,'у новых стран есть все таблицы хозяйства и подписей'+(miss.length?' — нет: '+miss.join(', '):''));
