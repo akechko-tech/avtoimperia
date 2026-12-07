@@ -5,15 +5,15 @@
    равен расчётной скорости (мощность и вес — образца, сопротивление воздуха подобрано под расчёт).
    Настоящая рекордная машина разгоняется минуты и десяток километров; в игре разгон сжат (K), предел скорости — тот же.
    Рекорд за сутки (24 часа) за рулём не ставится — он остаётся расчётным. */
-const REC_DRV={lsr:1,mlsr:1},REC_T0=36;
+const REC_DRV={lsr:1,mlsr:1,h24:1},REC_T0=36;/* 0.74: суточный рекорд тоже можно ехать самому — свою смену: темп на мерной миле; сутки машина выдерживает (или нет) по своей надёжности */
 function recTrap(k,y){return k==='mlsr'||y<1911?1000:1609;}   // мерный участок: километр с хода (ранние годы и мотоциклы) или миля
 // где идёт заезд: покрытие и страна — по месту рекордов своего времени (43k-records.js, 43m-races60.js)
-function recVenue(k,y){const w=REC_CLS[k].where(y);return /Бонневил/.test(w)?{terr:'salt',host:'us'}:/Ашер/.test(w)?{terr:'dirt',host:'fr'}:/Арпажон/.test(w)?{terr:'macadam',host:'fr'}:/автобан/.test(w)?{terr:'concrete',host:'de'}:/Пендайн/.test(w)?{terr:'beach',host:'uk'}:{terr:'beach',host:'us'};}
+function recVenue(k,y){const w=REC_CLS[k].where(y);return /Бонневил/.test(w)?{terr:'salt',host:'us'}:/Ашер/.test(w)?{terr:'dirt',host:'fr'}:/Арпажон/.test(w)?{terr:'macadam',host:'fr'}:/автобан/.test(w)?{terr:'concrete',host:'de'}:/Монлери/.test(w)?{terr:'concrete',host:'fr'}:/Бруклендс/.test(w)?{terr:'concrete',host:'uk'}:/Индианаполис/.test(w)?{terr:'brick',host:'us'}:/Пендайн/.test(w)?{terr:'beach',host:'uk'}:{terr:'beach',host:'us'};}
 function recTrapName(k,y){return recTrap(k,y)<1500?'мерный километр':'мерная миля';}
 // чем едем: модель для облика и основы расчёта, мощность и вес образца, расчётная скорость (м/с)
 function recRunSpec(s,k){if(!REC_DRV[k])return null;const E=recEntry(s,k);if(!E)return null;let md=null,prep=2,kg=0,hp=0;
   if(E.car){const c=(s.recCars||[]).find(x=>x.id===E.car);if(!c)return null;md=s.models.find(m=>m.id===c.base)||(recBase(s)||{}).m;kg=c.kg;hp=c.hp;prep=3;}
-  else md=s.models.find(m=>m.id===E.md);
+  else{md=s.models.find(m=>m.id===E.md);if(k==='h24')prep=1;}
   if(!md||!(E.v>0))return null;return {E,md,prep,kg,hp,rel:E.rel,v:E.v/3.6};}
 // сжатие разгона и длина прямой: разгон до 98,5 % предела — около REC_T0 секунд (быстрее сцепления колёс с песком не разогнаться)
 function recRunPlan(sp,y,tk){const st=carStats(sp.md,sp.prep,y),terr=TERR[tk]||TERR.beach,m=sp.kg||st.kg,P=sp.hp&&st.hp?st.P*sp.hp/st.hp:st.P,crr=st.crr*(terr.crr||1),v=sp.v,
@@ -80,6 +80,8 @@ function recAfterRace(rc,o,quit){const s=G;if(!s)return;try{closeSheet();}catch(
   if(!o||(o.res==='dnf'&&o.quit)){// сошли с прямой сами: попытка засчитана, машина цела
     pushEvent({own:1,noArt:1,kicker:'Попытка рекорда',title:`${ctx.C.n}: заезд прерван`,deck:`«${ctx.E.name}» · ${ctx.where}`,
       text:`Вы ушли с прямой, не пройдя мерный участок до второго флага. Машина цела, рекорд остался прежним: ${fmtN(Math.round(ctx.cur.v))} ${ctx.C.un} (${ctx.cur.who}).\nВыезд стоил ${money(ctx.fee)}; следующая попытка — через ${ctx.C.cool} мес.`,choices:[['Ясно','ok']]},true);save();render();return;}
+  // 0.74: суточный рекорд — смена пройдена, но сутки машина должна выдержать сама (та же вероятность, что у попытки без вас)
+  if(ctx.k==='h24'&&o.res!=='dnf'&&Math.random()>clamp(0.5+0.5*ctx.E.rel,0.3,0.97))o={res:'dnf',crash:false};
   const out=recEnd(s,ctx,o.res==='dnf'?{res:'dnf',crash:!!o.crash}:{v:o.v});
   if(o.inj||o.mInj)try{injApply(s,rc,[{you:true,drvId:'me',drv:meName(s),name:s.company,label:ctx.E.name,inj:o.inj,mInj:o.mInj}]);}catch(e){console.warn('recInj',e);}
   try{if(out&&out.res==='rec')celebrate('Мировой рекорд!',`${fmtN(out.v)} ${ctx.C.un} · ${ctx.where}`,'🏁','duel');}catch(_){}

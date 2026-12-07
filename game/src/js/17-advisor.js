@@ -86,7 +86,7 @@ function adviceList(s){
   // 0.61 (слово автора: «когда происходят боевые миссии, иметь возможность в них поучаствовать… эта функция в какой-то момент исчезла»):
   // вылеты никуда не делись — они в «Небе», внизу «Гонок»; в войну помощник ведёт туда сам
   // 0.61 (ТЗ 4.4): впереди Гран-при, а формульной машины нет
-  try{const ft=typeof formulaTip==='function'?formulaTip(s):null;if(ft)add(42,'🏎',`Впереди «${ft.rc.name}» (${MONTHS[ft.rc.m]} ${ft.rc.y}), а Гран-при выигрывают формульные машины: формула — ${ft.F.d}. Это особый проект КБ.`,'К формульной машине',()=>{tab='race';return 'sec-formula';},'race');}catch(_){}
+  try{const ft=typeof formulaTip==='function'?formulaTip(s):null;if(ft)add(42,'🏎',`Впереди «${ft.rc.name}» (${MONTHS[ft.rc.m]} ${ft.rc.y}), а к Гран-при допускают только формульные машины: формула — ${ft.F.d}. Это особый проект КБ.`,'К формульной машине',()=>{tab='race';return 'sec-formula';},'race');}catch(_){}
   // 0.61 (ТЗ 3.6): доска вызовов — автор не знал, что соперника можно вызвать: совет на три месяца в году, пока есть кого вызывать
   try{const bo=typeof boardTip==='function'?boardTip(s):null;if(bo)add(44,'⚔️',`Соперника можно вызвать на пари: «${bo.title}»${bo.stake?' — ставка '+stakeText({stake:bo.stake,x:bo.C&&bo.C.x}):''}. Выигрыш — деньги и заголовки газет, проигрыш — ставка.`,'К доске вызовов',()=>{tab='log';try{subSet(s,'log','emp');}catch(_){}return 'sec-board';});}catch(_){}
   try{if(s.air&&s.air.lv&&typeof frMissions==='function'&&typeof airWarOn==='function'&&airWarOn(s.country,tNow(s))){const M=frMissions(s).filter(m=>!frStatus(s,m)),go=()=>{tab=airOnly(s)?'race':'race';try{if(typeof airSwitchOn==='function'&&airSwitchOn(s))uiLine='air';}catch(_){}return 'sec-front';};

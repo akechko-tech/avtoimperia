@@ -248,9 +248,54 @@ function fwAdSign(mb,x,z,gy,a,ad,w,h){w=w||6;h=h||2.4;const c=Math.cos(a),sn=Mat
 function fwAdBalloon(mb,x,z,gy,ad,h){h=h||70;pBlob(mb,x,gy+h,z,4.2,4.6,4.2,'#d8c898',()=>0.5,1,MID.cloth);pCyl(mb,[x,gy+h-5.6,z],[x,gy+h-4.4,z],0.06,0.9,'#8a7a5a',6,MID.cloth);pCyl(mb,[x,gy,z],[x,gy+h-5.6,z],0.03,0.03,'#5a5048',4,MID.metal);
   const s=fwLabel('bal|'+ad[0],320,120,(g,W,H)=>{g.fillStyle='#f4efe0';g.fillRect(0,0,W,H);g.fillStyle=ad[2];g.fillRect(0,0,W,10);g.fillRect(0,H-10,W,10);g.fillStyle=ad[2];g.textAlign='center';g.textBaseline='middle';let fs=58;g.font=`bold ${fs}px Georgia,serif`;while(g.measureText(ad[0]).width>W*0.9&&fs>20){fs-=3;g.font=`bold ${fs}px Georgia,serif`;}g.fillText(ad[0],W/2,H/2);});
   if(s){for(const sd of [-1,1]){const n=[0,0,sd];fwSignQuad(s,[x-5,gy+h-12,z+sd*0.02],[x+5,gy+h-12,z+sd*0.02],[x-5,gy+h-8.5,z+sd*0.02],n);}pCyl(mb,[x-5,gy+h-8.4,z],[x-5,gy+h-4.4,z],0.015,0.015,'#5a5048',3,MID.metal);pCyl(mb,[x+5,gy+h-8.4,z],[x+5,gy+h-4.4,z],0.015,0.015,'#5a5048',3,MID.metal);}}
+/* ===== 0.74: СВОЙ АЭРОДРОМ ПОКАЗЫВАЕТ АВИАЦЕХ (слово автора 8 декабря 2026: «пусть аэродром отражает уровень развития производства
+   самолётов и авиакомпании — каждое совершенствование, инфраструктура должны быть видны; плюс другие самолёты у ангара и дорога /
+   железная дорога») =====
+   Раньше свой аэродром был таким же, как любой другой: ангары по эпохе, и всё. Теперь на нём видно то, что построено в авиацехе:
+     • ангары — по числу купленных (до трёх сверх положенных эпохе);
+     • «Сборочный цех» — кирпичные корпуса за линией ангаров; «Серийный цех» и «Поточная сборка» — ещё корпус и выше;
+     • «Авиазавод» — большие корпуса с трубой котельной и вывеской с именем фирмы;
+     • вышка руководителя полётов (с тридцатых годов), склад горючего (баки — по мощности цеха), радиомачта, локатор (после войны);
+     • бетонная стоянка перед ангарами и на ней — свои серийные аэропланы (чем больше выпуск, тем больше машин);
+     • если фирма строит почтовые или пассажирские самолёты — аэровокзал с вывеской;
+     • подъездная дорога с машинами рабочих и железнодорожная ветка с вагонами (ветка — когда есть цех или завод).
+   Числа (сколько корпусов и баков на какую мощность) — оценка игры. Авиакомпании как отдельного дела в игре пока нет: аэровокзал
+   показывает, что фирма строит самолёты для линий. */
+function fwOwnLevel(){try{const s=typeof G!=='undefined'?G:null,A=s&&s.air;if(!A||!(A.lv>0))return null;const cap=A.cap||0,pl=Math.floor(cap/60),sh=Math.floor((cap-pl*60)/10),hg=Math.max(0,Math.round((cap-pl*60-sh*10)/1.5)),prod=(A.models||[]).filter(m=>m.status==='prod');
+    let sh2=1;try{sh2=airShifts(s);}catch(_){}
+    return {cap,pl,sh,hg,line:A.line||1,sh2,liner:prod.some(m=>m.role==='pax'||m.role==='mail'),prod,made:A.made||0,tech:Object.keys(A.tech||{}).length,name:String(s.company||'')};}catch(_){return null;}}
+function fwOwnBase(mb,f,S,o,hx,gy,nH,rnd,U){const y=S.y,L=k=>txLay(k,1),gh=(x,z)=>fwHgt(S,x,z)-0.3,sp=y<1919?24:42,zs=f.z-(nH-1)/2*sp-sp/2,ze=f.z+(nH-1)/2*sp+sp/2,col=(x,z,r,h,why)=>FW.col.push({x,z,r,y0:gy-6,y1:gy+h,why});
+  // сборочные и серийные цеха — кирпичные корпуса за ангарами
+  const nS=Math.min(3,U.sh+(U.line>=2?1:0)),bx=hx-56;
+  for(let i=0;i<nS;i++){const z=f.z+(i-(nS-1)/2)*74,g0=gh(bx,z),hh=U.line>=3?12.5:10;fwHouse(mb,bx,g0,z,0,46,60,hh,4,'#a8785a','#5a5c60',L('brick_wall'),L('roof_slate'));pBox(mb,bx+23.05,g0,z,0.05,hh*0.8,11,'#2a2826',MID.matte);col(bx,z,34,16,'врезался в сборочный цех');}
+  // авиазавод: большие корпуса, труба котельной, вывеска
+  const nP=Math.min(2,U.pl),px=hx-140;
+  for(let i=0;i<nP;i++){const z=f.z+(i-(nP-1)/2)*160,g0=gh(px,z);fwHouse(mb,px,g0,z,0,72,136,15,5,'#9a8e7c','#4c5056',L('brick_wall'),L('roof_slate'));
+    pCyl(mb,[px-46,g0,z+52],[px-46,g0+40,z+52],2.3,1.5,'#8a5a48',12,MID.matte);col(px,z,70,20,'врезался в корпус авиазавода');col(px-46,z+52,3,40,'врезался в заводскую трубу');}
+  if(U.name&&(nP||nS))try{fwAdSign(mb,hx+17,zs-16,gy,Math.PI/2,[U.name.toUpperCase().slice(0,22),nP?'АВИАЦИОННЫЙ ЗАВОД':'АВИАЦИОННЫЕ МАСТЕРСКИЕ','#22324e','#f1e6c8'],11,3.4);}catch(_){}
+  // вышка руководителя полётов
+  if(y>=1930&&(U.cap>=10||y>=1940)){const tx=hx+12,tz=ze+14,th=y>=1945?16:11;pBox(mb,tx,gy,tz,2.3,th,2.3,'#d8d4c8',MID.paint);pBox(mb,tx,gy+th,tz,3.3,3.1,3.3,'#8fb4c8',MID.paint);pBox(mb,tx,gy+th+3.1,tz,3.7,0.4,3.7,'#5a5c60',MID.matte);col(tx,tz,4,th+5,'врезался в вышку');}
+  // склад горючего: баки по мощности цеха
+  if(y>=1920){const nT=Math.min(5,1+Math.floor(U.cap/20));for(let k=0;k<nT;k++){const x=hx-6,z=zs-34-k*13;pCyl(mb,[x,gy,z],[x,gy+5.5,z],4.4,4.4,'#e6e4dc',14,MID.paint,true);pCyl(mb,[x,gy+5.5,z],[x,gy+6.3,z],4.4,0.6,'#cfcdc4',14,MID.paint);col(x,z,5,7,'врезался в бак с горючим');}}
+  // радиомачта и локатор
+  if(y>=1927&&(U.tech>=2||U.cap>=10)){const x=hx-22,z=ze+34;for(let k=0;k<6;k++)pCyl(mb,[x,gy+k*5,z],[x,gy+k*5+5,z],0.22,0.2,k%2?'#f2f0ea':'#c8402a',6,MID.paint);col(x,z,1.5,30,'врезался в радиомачту');}
+  if(y>=1946&&(U.pl>0||U.tech>=6)){const x=hx-2,z=ze+40;pBox(mb,x,gy,z,2.4,6,2.4,'#b8b6ae',MID.paint);pCyl(mb,[x,gy+6.2,z],[x+1.6,gy+8,z],0.5,3.4,'#d0d0cc',14,MID.metal);col(x,z,4,9,'врезался в локатор');}
+  // стоянка и свои серийные аэропланы
+  if(y>=1936)pBox(mb,hx+44,gy+0.05,(zs+ze)/2,24,0.05,(ze-zs)/2+10,'#9a978e',MID.matte);
+  {const P=U.prod.slice(0,3),n=P.length?Math.min(6,P.length+Math.floor(U.cap/12)):0;for(let k=0;k<n;k++){const md=P[k%P.length],z=zs+14+k*((ze-zs-28)/Math.max(1,n-1)),x=hx+50+(k%2)*9;FW.parked.push({md:{...md},x,z,y:gy,a:Math.PI/2+(rnd()-0.5)*0.35,c:o.c});FW.col.push({x,z,r:5,y0:gy-3,y1:gy+3,why:'врезался в стоящий аэроплан'});}}
+  // аэровокзал — если фирма строит самолёты для линий
+  if(U.liner&&y>=1920){const x=hx+6,z=zs-(y>=1920?34+Math.min(5,1+Math.floor(U.cap/20))*13:0)-34;fwHouse(mb,x,gy-0.2,z,0,22,44,7.5,2.6,'#e2dccb','#6a5a50',L('stone_wall'),L('roof_slate'));try{fwAdSign(mb,x+12,z,gy,Math.PI/2,['АЭРОВОКЗАЛ','ПОЧТА · ПАССАЖИРЫ','#6a1a2a','#f4e6c8'],9,2.6);}catch(_){}col(x,z,24,10,'врезался в аэровокзал');}
+  // подъездная дорога (от ангаров на запад) и машины рабочих
+  {const x0=hx-16,x1=f.x-f.r*1.7,zr=ze+58,n=Math.max(3,Math.ceil((x0-x1)/40));for(let k=0;k<n;k++){const xa=x0+(x1-x0)*k/n,xb=x0+(x1-x0)*(k+1)/n,xm=(xa+xb)/2;pBox(mb,xm,Math.max(gy,gh(xm,zr)+0.3)+0.06,zr,(xa-xb)/2+0.5,0.06,3.4,y>=1925?'#6e6c66':'#a89878',MID.matte);}
+    pBox(mb,hx-16,gy+0.06,(ze+zr)/2,3.4,0.06,(zr-ze)/2+3,y>=1925?'#6e6c66':'#a89878',MID.matte);
+    try{fwCars(mb,hx-30,ze+10,ze+50,gy,Math.min(14,3+Math.round(U.cap/8)+(U.sh2>1?3:0)),rnd,y);}catch(_){}}
+  // железнодорожная ветка с вагонами — когда есть цех или завод
+  if(nS||nP){const rx=hx-(nP?186:92),z0=f.z-f.r*0.9,z1=f.z+f.r*0.9,n=Math.ceil((z1-z0)/40);for(let k=0;k<n;k++){const za=z0+(z1-z0)*k/n,zm=za+(z1-z0)/n/2,g0=gh(rx,zm)+0.35;pBox(mb,rx,g0,zm,2.2,0.18,(z1-z0)/n/2+0.4,'#7a7468',MID.matte);pBox(mb,rx-0.72,g0+0.18,zm,0.06,0.12,(z1-z0)/n/2+0.4,'#3a3836',MID.metal);pBox(mb,rx+0.72,g0+0.18,zm,0.06,0.12,(z1-z0)/n/2+0.4,'#3a3836',MID.metal);}
+    const nW=Math.min(7,2+nS+nP*2),g0=gh(rx,f.z)+0.65;for(let k=0;k<nW;k++){const z=f.z-nW*7+k*14;pBox(mb,rx,g0+0.5,z,1.45,k===0&&nP?3.4:2.7,6.2,k===0&&nP?'#2a2a2a':['#6a3a2a','#4a4a3a','#5a4030'][k%3],MID.paint);pBox(mb,rx,g0,z,1.2,0.5,5.4,'#1e1e1e',MID.metal);}
+    if(nP)pCyl(mb,[rx,g0+3.9,f.z-nW*7-3],[rx,g0+5.2,f.z-nW*7-3],0.45,0.55,'#1a1a1a',8,MID.metal);}}
 // аэродром: ангары (по эпохе), трибуны и зрители, флаги, «колдунчик», вышка судей
 function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f.x+','+f.z)),gy=f.y,hx=f.x-f.r*0.82,L=k=>txLay(k,1);
-  const nH=y<1914?5:y<1919?6:3;for(let i=0;i<nH;i++){const z=f.z+(i-(nH-1)/2)*(y<1919?24:42);
+  const OWN=o.home&&typeof fwOwnLevel==='function'?fwOwnLevel():null,nH=(y<1914?5:y<1919?6:3)+(OWN?Math.min(3,OWN.hg+(OWN.sh?1:0)):0);for(let i=0;i<nH;i++){const z=f.z+(i-(nH-1)/2)*(y<1919?24:42);
     if(y<1914){fwHouse(mb,hx,gy,z,0,16,20,6.2,2.6,'#b89a74','#5c5a56',L('wood_wall'),L('roof_slate'));pBox(mb,hx+8.05,gy,z,0.05,5.4,6,'#2a2420',MID.matte);}
     else if(y<1919){// брезентовый ангар Бессоно: арка, открытым торцом — к полю
       const W=16,D=22,R=6.5,c=hex2rgb('#8a7f5c');for(let k=0;k<10;k++){const a0=k/10*Math.PI,a1=(k+1)/10*Math.PI;const p=(a,xx)=>[xx,gy+Math.sin(a)*R,z+Math.cos(a)*W/2];
@@ -281,7 +326,8 @@ function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f
     FW.col.push({x:sx,z:f.z,box:1,ux:0,uz:1,hu:45,hv:5,y0:gy-5,y1:gy+8,why:'врезался в трибуны'});}
   // стоящие аэропланы — те, что летали в этот год (в войну — свои, на стоянке у ангаров)
   FW.parked=[];(o.parked||[]).forEach((md,i)=>{const z=f.z+(i-(o.parked.length-1)/2)*26,x=hx+24;FW.parked.push({md,x,z,y:gy,a:Math.PI/2+(rnd()-0.5)*0.2,c:o.c});FW.col.push({x,z,r:5,y0:gy-3,y1:gy+3,why:'врезался в стоящий аэроплан'});});
-  const g=g3Mesh(mb);return g?{m:g,c:[f.x,gy+5,f.z],r:f.r*1.2}:null;}
+  if(OWN)try{fwOwnBase(mb,f,S,o,hx,gy,nH,rnd,OWN);}catch(e){console.warn('own base',e);}
+  const g=g3Mesh(mb);return g?{m:g,c:[f.x,gy+5,f.z],r:f.r*(OWN?1.8:1.2)}:null;}
 // объекты задания: пилоны, ворота старта, аэростаты, склады и мосты, корабли, буйки
 function fwMission(objs,S){const mb=new MB(),hot=[];
   objs.forEach(o=>{const gy=o.sea?0:Math.max(0,fwHgt(S,o.x,o.z));
@@ -325,7 +371,7 @@ function fwMission(objs,S){const mb=new MB(),hot=[];
 function fwObjects(o){const S=FW.S;FW.objs=[];FW.col=[];
   for(const f of S.fields){if(f.sea){const mb=new MB(),x=f.x-60,z=f.z,gy=Math.max(1.5,fwHgt(S,x-60,z));fwHouse(mb,x-70,gy-0.5,z,0,18,24,6,3,'#b89a74','#5c5a56',txLay('wood_wall',1),txLay('roof_slate',1));
       pBox(mb,x-25,0,z,30,0.8,4,'#7a6a58',MID.wood);const g=g3Mesh(mb);if(g)FW.objs.push({m:g,c:[x,5,z],r:120});continue;}
-    const a=fwAirfield(f,S,{stands:o.stands&&f===S.A,crowd:o.crowd,parked:f===S.A?o.parked:[],c:o.c});if(a)FW.objs.push(a);}
+    const a=fwAirfield(f,S,{stands:o.stands&&f===S.A,crowd:o.crowd,parked:f===S.A?o.parked:[],c:o.c,home:f===S.A&&!o.noOwn});if(a)FW.objs.push(a);}
   for(const t of S.towns){const m=fwTown(t,S);if(m)FW.objs.push(m);}
   for(const l of S.lm){if(!BLD[l.k])continue;const gy=Math.max(0.5,fwHgt(S,l.x,l.z)),mb=new MB();mb.add(pBld(l.k,0),X3(l.a||0,l.s||1,[l.x,gy,l.z]));const g=g3Mesh(mb);if(g){FW.objs.push({m:g,c:[l.x,gy+60,l.z],r:200*(l.s||1)});FW.col.push({x:l.x,z:l.z,r:(LM_R[l.k]||20)*(l.s||1)*0.7,y0:gy-5,y1:gy+(l.k==='eiffel'?300:60*(l.s||1)),why:'врезался в '+({eiffel:'Эйфелеву башню',castle:'замок',bigben:'башню'}[l.k]||'здание')});}}
   if(FW.extra.length){const m=fwMission(FW.extra,S);if(m)FW.objs.push(m);}}

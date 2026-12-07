@@ -16,6 +16,13 @@ function formulaCar(s,y){const F=formulaAt(y||(s&&s.y)),c=s&&s.formula;return F&
 // счёт машины: старты и победы в Гран-при (по итогам гонки, 43-season.js)
 function formulaTally(s,rc,res){if(!s||!formulaRace(rc))return;const car=formulaCar(s,rc.y);if(!car)return;const mine=(res||[]).filter(r=>r.you&&r.prep===3);if(!mine.length)return;car.st=(car.st||0)+1;if(mine.some(r=>r.pos===1&&!r.dnf))car.w=(car.w||0)+1;}
 function formulaOk(s,rc,md){return !!(s&&formulaRace(rc)&&formulaCar(s,rc.y)&&md&&!isMoto(md)&&!isTruck(md)&&(s.rdept||0)>=1);}
+/* 0.74 (слово автора 8 декабря 2026: «формула должна допускать на гонки только авто по регламенту (болиды)»). С 1934 года Гран-при
+   идут по формуле, и на старт допускают только машины, построенные под неё. Раньше формульная машина была лучшей из подготовок, а
+   в заявку годилась и серийная модель. Теперь в гонке формулы автомобиль едет только как формульная машина; нет её — заявки
+   нет (мотоциклетного зачёта это не касается). Команда соперников и раньше ехала на гоночных машинах. */
+function formulaMust(rc,md){return !!(formulaRace(rc)&&md&&!isMoto(md));}
+function formulaNeed(s,rc){return !!(s&&formulaRace(rc)&&!(formulaCar(s,rc.y)&&(s.rdept||0)>=1));}
+function formulaNeedTxt(s,rc){const F=formulaAt(rc.y);return `К «${rc.name}» допускают только машины формулы Гран-при (${F?F.d:''}). Формульная машина — проект КБ: «Гонки», «Формульная машина».`;}
 function formBusy(s,id){return rdActive(s).find(p=>p.kind==='form'&&(!id||p.f===id))||null;}
 /* 0.61 (слово автора 6 декабря 2026: «Где формульная машина? Участвую в Гран-при на обычной кузовной, и хочется её дорабатывать,
    улучшать»). Формульная машина была флажком: «есть» — и подготовка в заявке, а в гонке ехал кузов модели-донора.

@@ -41,13 +41,13 @@ const drive=(opt)=>{opt=opt||{};const me=R.me,D=R.rec,dt=1/60;let f=0,mx=0;
     R.t+=dt;R.time+=dt;raceTick(dt);if(!R)break;mx=Math.max(mx,Math.abs(me.lat||0));}
   return {f,mx};};
 const mkCar=(v,rel)=>{const B=recBase(s);s.recCars=[{id:'rcT',name:'Стрела',base:B.m.id,baseName:B.m.name,eng:'ae2',body:'full',hp:5000,kg:4500,v:v||812,rel:rel||0.95,cost:2e6,y:1946}];s.recTry={};s.pending=[];s.rec=null;s.inj={};};
-{CK(REC_DRV.lsr&&REC_DRV.mlsr&&!REC_DRV.h24,'за рулём — рекорд скорости автомобиля и мотоцикла; суточный остаётся расчётным');
+{CK(REC_DRV.lsr&&REC_DRV.mlsr&&REC_DRV.h24,'за рулём — рекорд скорости автомобиля и мотоцикла; с 0.74 — и суточный (своя смена)');
   CK(recVenue('lsr',1930).terr==='beach'&&recVenue('lsr',1947).terr==='salt'&&recVenue('lsr',1900).terr==='dirt'&&recVenue('mlsr',1935).terr==='concrete','место заезда — по истории: пляж Дейтоны, соль Бонневиля, дорога в Ашере, автобан');
   CK(TERR.salt&&SURF.salt&&trackCfg({id:'bonneville',y:1950,t:'sprint',host:'us'}).terr==='salt','«Неделя скорости» в Бонневиле идёт по соли, а не по пляжу с морем');
   mkCar();const sp=recRunSpec(s,'lsr'),pl=recRunPlan(sp,s.y,'salt');
   CK(sp.prep===3&&Math.abs(sp.v*3.6-812)<0.01&&sp.kg===4500,'образец: облик одноместной машины, вес и скорость — по расчёту КБ');
   CK(pl.K>=1&&pl.t<=REC_T0+0.5&&pl.d>500&&pl.d<8000,'разгон сжат до '+pl.t.toFixed(0)+' с (в '+pl.K.toFixed(1)+' раза), '+Math.round(pl.d)+' м');
-  CK(/Еду сам/.test(txt(recRowHTML(s,'lsr')))&&/Доверить гонщику/.test(txt(recRowHTML(s,'lsr')))&&!/Еду сам/.test(txt(recRowHTML(s,'h24'))),'в «Мировых рекордах» — «Еду сам» и «Доверить гонщику»');
+  CK(/Еду сам/.test(txt(recRowHTML(s,'lsr')))&&/Доверить гонщику/.test(txt(recRowHTML(s,'lsr')))&&(recCan(s,'h24')||/Еду сам/.test(txt(recRowHTML(s,'h24')))),'в «Мировых рекордах» — «Еду сам» и «Доверить гонщику» (0.74: «Еду сам» и у суточного)');
   // чистый заезд
   seed(7);mkCar();const fee=recFee(s,'lsr'),c0=s.cash;CK(recDrive(s,'lsr')===true&&R&&R.rec&&R.mode==='drive'&&R.cars.length===1,'заезд начался: на прямой одна машина');
   CK(R.trk.cfg.terr==='salt'&&R.trk.cfg.hilly===0&&Math.abs(R.me.vtop*3.6-812)<1&&R.me.recCar===1&&R.rec.gusts.length>=3&&R.rec.gusts.length<=5,'соль, ровная прямая, предел машины — расчётные 812 км/ч, порывов ветра '+R.rec.gusts.length);
