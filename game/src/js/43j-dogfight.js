@@ -19,7 +19,12 @@ function frFoeC(s,t){if(s.country!=='de')return 'de';return t<1917.3?'fr':['fr',
 function frHasFighters(t){return t>=1915.3;}
 // вылеты месяца: по ролям ваших военных аэропланов
 function frModels(s,roles){return (s.air.models||[]).filter(m=>roles.includes(m.role)&&(m.status==='prod'||m.status==='tool'||m.status==='sale'||(m.status==='proto'&&m.flown)||m.lic));}
-function frMissions(s){const A=s.air;if(!A||!A.lv||!airWarOn(s.country,tNow(s)))return [];
+// 0.61 (слово автора 7 декабря 2026: «Война в Корее — где миссии?»): Корея — война в воздухе без войны дома: рынок мирный,
+// а лётчики США, Британии и (негласно) СССР воюют над Ялу с июня 1950-го по июль 1953-го
+function frKorea(c,t){return t>=1950.45&&t<1953.6&&(c==='us'||c==='uk'||c==='ru');}
+function frWarOn(s){const t=tNow(s);return airWarOn(s.country,t)||frKorea(s.country,t);}
+function frMissions(s){const A=s.air;if(!A||!A.lv||!frWarOn(s))return [];
+  if(frKorea(s.country,tNow(s))&&!airWarOn(s.country,tNow(s)))return typeof frHistNow==='function'?frHistNow(s):[];   // в Корее — только операции по истории
   if(typeof frHistOn==='function'&&frHistOn(s))return frHistNow(s);   // 0.61: исторические операции вместо ежемесячных случайных вылетов (43o-frhist61.js)
   const T=mi(s),t=tNow(s),r=mulberry32(hashStr(s.country+'|front|'+T));
   let types=Object.keys(FR_T).filter(k=>frModels(s,FR_T[k].role).length&&(frHasFighters(t)||k==='recon'||k==='bomb')&&!(k==='balloon'&&t>=1930));/* 0.61: аэростаты наблюдения — Первая мировая */if(!frHasFighters(t)&&frModels(s,['recon','fight','train','sport']).length&&!types.includes('recon'))types.push('recon');
@@ -34,7 +39,7 @@ function airFrontHTML(s){const A=s.air,t=tNow(s),L=frMissions(s),F=A.fr||{v:0,n:
   const hist=typeof frHistOn==='function'&&frHistOn(s),nx=hist?frHistNext(s):null;
   const rows=L.map(m=>{const T=FR_T[m.k],st=frStatus(s,m);return `<div class="race-item"><div class="row"><div><h3>${T.ico} ${esc(frName(m))}</h3>${m.h?`<p class="small" style="color:var(--brass)">${esc(m.h.w)}</p>`:''}<p class="small muted">${esc(frDesc(m))}${m.foes?` Противник: ${m.foes} × ${esc(frFoeFor(s,m,m.k==='intercept'?'recon':'fight',t).name)}${m.ace?' — говорят, ведёт сам ас':''}.`:''}</p>
     ${st?`<p class="small ${st.ok?'good':'bad'}">${esc(st.txt)}</p>`:''}</div>${st?'':`<button class="btn sm primary" data-act="frGo" data-k="${m.k}">Вылет</button>`}</div></div>`;}).join('');
-  return `<section class="card" id="sec-front"><h2>⚔ Фронт</h2><p class="small muted" style="margin-top:4px">${t>=1930?'Война в воздухе: истребители прикрывают бомбардировщики и ловят чужие, разведчики снимают позиции противника. Лететь можно самому или послать лётчика авиацеха.':era}</p>
+  return `<section class="card" id="sec-front"><h2>⚔ Фронт</h2><p class="small muted" style="margin-top:4px">${frKorea(s.country,t)?'Корея: первая война реактивных истребителей. «Сейбры» и МиГ-15 сходятся над рекой Ялу — в «Аллее МиГов»; бомбардировщики бьют по мостам и плотинам.':t>=1930?'Война в воздухе: истребители прикрывают бомбардировщики и ловят чужие, разведчики снимают позиции противника. Лететь можно самому или послать лётчика авиацеха.':era}</p>
     <p class="small" style="margin-top:6px">Вылетов: ${F.n||0} · побед: <b>${F.v||0}</b> · потерь: ${F.lost||0}${pv?` · ${pv}`:''}</p>
     ${rows||(hist?`<p class="small muted" style="margin-top:8px">В этом месяце операций нет: вылеты — только в дни настоящих операций войны, о каждой штаб пришлёт приказ.${nx?` Следующая — ${MONTHS_P[nx.m]} ${nx.y} года.`:' Больше операций в этой войне не будет.'}</p>`:`<p class="small muted" style="margin-top:8px">Штабу нужны ваши военные аэропланы: истребители, разведчики, бомбардировщики. Постройте их — и вылеты появятся.</p>`)}</section>`;}
 // выбор аэроплана и лётчика для вылета
@@ -118,7 +123,7 @@ function s_foeDir(){return 1;}// враг — на севере (z больше 
 function frMission(cfg,M){const s=G,t=tNow(s),md=cfg.md,P=cfg.pil,m=cfg.fm,T=FR_T[m.k],fz=FW_SC.front.front.z,me=()=>FL.me;
   M.title=frName(m);M.place='front';M.mood=['clear','cloudy','cloudy','overcast','morning'][hashStr(m.id)%5];M.parked=[{...md,paint:md.paint}];M.warpMax=4;M.guns=true;M.bombs=airParts(md).a.bomb>0&&m.k==='bomb';M.foes=[];M.side=0;
   M.start={x:-60,z:-380,hdg:0};M.kills=0;M.obj=0;M.hits=0;
-  const foeC=frFoeCOf(s,m,t),mk=(role,o)=>{const fm=frFoeFor(s,m,role,t);fm.paint=o.ace?'#b31d1d':s.country==='de'?(t<1917?'#b7bcc0':'#6c6a40'):(t<1916.5?'#b7a988':['#6c6a40','#7a5a3a','#5a6a4a'][Math.floor(Math.random()*3)]);
+  const foeC=frFoeCOf(s,m,t),mk=(role,o)=>{const fm=frFoeFor(s,m,role,t);fm.paint=o.ace?'#b31d1d':t>=1950?'#b7bcc0':s.country==='de'?(t<1917?'#b7bcc0':'#6c6a40'):(t<1916.5?'#b7a988':['#6c6a40','#7a5a3a','#5a6a4a'][Math.floor(Math.random()*3)]);
     const a=flCraft(fm,t,{trimK:3,lvlK:1.4,rnd:Math.random});a.md=fm;a.side=1;a.kind=role==='recon'?'recon':'fight';a.hp=1;a.target='me';a.mesh=null;a.c=foeC;a.ai={st:'wait',home:o.home,alt:o.alt,sk:o.ace?0.95:0.55+Math.random()*0.3,see:o.see,track:o.track,i:0};a.ace=o.ace;
     flPlace(a,o.p[0],o.p[2],o.hdg||Math.PI,{h:o.p[1],v:a.st.vc/3.6,thr:0.8});a.gun=frGunOf(fm,a.ai.sk);M.foes.push(a);return a;};
   const gy=()=>FW?FW.S.A.y:60,ace=m.ace?(AIR_ACES.filter(x=>x.c===foeC&&x.y[0]<=t&&x.y[1]>=t)[0]||null):null;

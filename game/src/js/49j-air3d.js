@@ -259,6 +259,12 @@ function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f
       const dk=[];for(let k=0;k<=10;k++){const a=k/10*Math.PI;dk.push([hx+D/2-0.6,gy+Math.sin(a)*R*0.96,z+Math.cos(a)*W/2*0.96]);}mb.poly(dk,[1,0,0],hex2rgb('#2a2620'),MID.matte);}
     else{fwHouse(mb,hx,gy,z,0,30,36,9,4,'#9a9488','#5c6068',L('stone_wall'),L('roof_slate'));pBox(mb,hx+15.05,gy,z,0.05,7.8,13,'#2a2826',MID.matte);}
     FW.col.push({x:hx,z,r:13,y0:gy-5,y1:gy+9,why:'врезался в ангар'});}
+  // 0.61 (слово автора 7 декабря 2026: «взлётно-посадочную полосу добавь на аэродром»): с середины тридцатых — бетонная полоса
+  // через всё поле, между ангарами и трибунами: осевой пунктир, «зебра» порогов. Раньше — лётное поле без полосы, как и было в истории
+  if(y>=1936){const RL=f.r*1.8,RW_=y>=1945?40:30,ry=gy+0.07;pBox(mb,f.x,ry,f.z,RW_/2,0.05,RL/2,y>=1945?'#8d8f8c':'#9a978e',MID.matte);
+    for(let k=-Math.floor(RL/2/40)+1;k<Math.floor(RL/2/40);k++)pBox(mb,f.x,ry+0.04,f.z+k*40,0.35,0.03,9,'#e8e6de',MID.matte);
+    [-1,1].forEach(sg=>{for(let k=-3;k<=3;k++){if(!k)continue;pBox(mb,f.x+k*RW_/9,ry+0.04,f.z+sg*(RL/2-22),RW_/44,0.03,13,'#e8e6de',MID.matte);}});
+    FW.rwy={x:f.x,z:f.z,w:RW_,l:RL};}
   // флаги и «колдунчик» (полосатый конус ветра)
   const fl={fr:['#1f3e8c','#fff','#c8102e'],uk:['#1f3e8c','#c8102e','#fff'],de:['#141414','#fff','#c8102e'],us:['#c8102e','#fff','#1f3e8c'],it:['#1b7a3a','#fff','#c8102e'],ru:y<1918?['#fff','#1f3e8c','#c8102e']:['#c8102e','#c8102e','#c8102e']}[o.c||'fr']||['#fff','#fff','#fff'];
   for(let i=0;i<3;i++){const x=hx+12,z=f.z-40+i*40;pCyl(mb,[x,gy,z],[x,gy+14,z],0.12,0.08,'#e8e4dc',6,MID.paint);fl.forEach((c,k)=>pBox(mb,x,gy+12.6-k*0.55,z+1.2,0.03,0.55,1.1,c,MID.cloth));}

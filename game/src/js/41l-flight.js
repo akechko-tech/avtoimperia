@@ -259,7 +259,7 @@ function flAutoLand(ac,A,gy,dt){const W=flW();let L=ac.ld;const dx=ac.p[0]-A[0],
   // 0.61: выравнивание — тем выше, чем быстрее снижение (у быстрой машины на глиссаде 4–5 м/с: с семи метров его не погасить);
   // промах — круг виден под собой, а высоты ещё много или скорость почти вдвое больше посадочной — уход на второй круг
   const sink0=Math.max(0,-ac.v[1]),hFl=clamp(7+(sink0-3)*2,7,14),vF=ac.Vs*flVminK(ac);
-  if(L.st==='final'&&((d<150&&agl>35)||(d<400&&ac.V>vF*1.45&&agl<60)||(d<600&&agl<70&&agl>hFl&&sink0>Math.max(6,agl*0.2)))&&(L.go||0)<3){L.go=(L.go||0)+1;L.st='go';L.t=0;L.alt0=undefined;}
+  if(L.st==='final'&&((d<150&&agl>35)||(d<400&&ac.V>vF*1.45&&agl<60)||(d<600&&agl<70&&agl>hFl&&sink0>Math.max(6,agl*0.2,ac.V*0.105)))/* 0.61: «слишком круто» — в полтора раза круче своей глиссады: тяжёлая машина на 290 км/ч и по глиссаде снижается 5,6 м/с — её гоняли на второй круг трижды подряд */&&(L.go||0)<2){L.go=(L.go||0)+1;L.st='go';L.t=0;L.alt0=undefined;}
   // уход на второй круг: сначала прямо и вверх на полном газу, разворот — только с высоты
   if(L.st==='go'){flAuto(ac,{hdg:flHdg(ac),alt:gy+(L.hIP||130),thr:1,floor:30,bank:0.2});if(agl>50||L.t>40){L.st='ip';L.t=0;}return L.st;}
   if(agl>hFl&&L.st!=='flare'){const tgt=Math.min(glide,Math.max(L.alt0,gy+flHcg(ac,0)+12)),fF=ac.V/Math.max(1,vF);flAuto(ac,{x:A[0],z:A[1],alt:tgt,spd:vF,floor:d>500?18:d>150?10:0,dive:clamp(0.12-(fF-1.15)*0.25,0.05,0.12),bank:0.5});if(fF>1.2)ac.ctl.thr=0;else if(ac.p[1]<tgt)thrAlt(tgt);/* выше глиссады газ ведёт скорость (flAuto), а не убирается совсем: без мотора на посадочной скорости нос падал — снижение 15 м/с до самой земли */L.st='final';return L.st;}

@@ -16,7 +16,7 @@
      wagon    — цельнометаллический универсал (1949): понтонный кузов с крышей до самой кормы.
    Гоночные облики (prep 2 у соперников) не трогаем: workKind60 отвечает только серийным стилям. */
 function workKind60(S){if(!S||!S.b||S.style==='moto'||/^gp|^carriage/.test(S.style||''))return '';
-  return {b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b39:'mtank',b40:'pickup',b41:'wagon'}[S.b]||(S.aero&&S.style==='sedan'?'stream':'');}
+  return {b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank'}[S.b]||(S.aero&&S.style==='sedan'?'stream':'');}
 // тёмная арка над колесом на гладком борту: полукруг чуть шире шины
 function w60Arch(X,x,r,z){const sd=x>=0?1:-1;mLathe(X.M,[x+sd*0.004,r,z],'x',[[r+0.075,0],[0,sd*0.002]],X.hi?14:8,'#0c0c0e','paint',{a0:0,a1:Math.PI,two:true});}
 // хромированный бампер: полоса с загнутыми концами

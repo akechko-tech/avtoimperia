@@ -22,8 +22,8 @@ function partsFor(k,s,mo,md){return k==='w'&&bodyTrk(md)?unlockedTrk(s):unlocked
 // ходовая должна подходить кузову: гусеничной машине — гусеницы, колёсной — шины (новейшие из доступных)
 function trkFix(md,s){if(!md||!s)return md;const bt=bodyTrk(md),w=byId(TYRES,md.w),wt=!!(w&&w.trk);if(bt===wt)return md;
   if(bt){const L=unlockedTrk(s);md.w=(L.length?L[L.length-1]:{id:'wt1'}).id;}else{const L=unlockedP(TYRES,s,isMoto(md)),N=L.filter(x=>!x.solid);const P=N.length?N:L;if(P.length)md.w=P[P.length-1].id;}return md;}
-function unlockedP(arr,s,moto){const L=arr.filter(x=>!!x.moto===!!moto&&!x.trk&&(x.y<=s.y||(s.rd&&s.rd.early.includes(x.id))));
-  if(s&&s.custom&&s.custom.length){if(OWN_FOR!==s.custom)ownSync(s);s.custom.forEach(x=>{if(OWN_ARR[x.id]===arr&&!!x.moto===!!moto&&!x.trk)L.push(x);});}return L;}   // 0.51, этап 4в: свои узлы — только своим машинам
+function unlockedP(arr,s,moto){const noT=arr===TYRES;/* 0.61: гусеницы прячем только в списке шин — у кузовов trk значит «гусеничная машина» (танки, трактор), и они из-за этого пропали из конструктора */const L=arr.filter(x=>!!x.moto===!!moto&&!(noT&&x.trk)&&(x.y<=s.y||(s.rd&&s.rd.early.includes(x.id))));
+  if(s&&s.custom&&s.custom.length){if(OWN_FOR!==s.custom)ownSync(s);s.custom.forEach(x=>{if(OWN_ARR[x.id]===arr&&!!x.moto===!!moto&&!(noT&&x.trk))L.push(x);});}return L;}   // 0.51, этап 4в: свои узлы — только своим машинам
 // Конструкторское бюро: 14 уровней (0.48: отзыв «допустить расширение КБ за пределы 8, каждый уровень принципиально дороже в
 // поддержании») — расширение и содержание растут геометрически (×1,6 и ×1,65 за уровень), проектов одновременно — до семи,
 // прототипы — до десяти лет вперёд. Чем больше бюро, тем больше проектов оно ведёт одновременно

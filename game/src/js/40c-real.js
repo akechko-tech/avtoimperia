@@ -7,14 +7,14 @@
 // Нет файла (или старый браузер) — прежний генератор сценариев.
 // 0.22: гонка → файл данных трассы (terrain/<id>.js): d — один на все годы, v — по годам (Гран-при Франции переезжал из города в город)
 const REAL_RACES={pm1903:{},targa:{},gb1903:{},indy:{},
-  gpacf:{v:{1906:'gpacf',1907:'dieppe',1908:'dieppe',1913:'amiens',1922:'strasbourg',1923:'tours',1925:'montlhery',1926:'miramas',1927:'montlhery',1928:'comminges',1929:'sarthe'}},
+  gpacf:{v:{1906:'gpacf',1907:'dieppe',1908:'dieppe',1913:'amiens',1922:'strasbourg',1923:'tours',1925:'montlhery',1926:'miramas',1927:'montlhery',1928:'comminges',1929:'sarthe',1931:'montlhery',1932:'gueux',1933:'montlhery',1934:'montlhery',1935:'montlhery',1936:'montlhery',1937:'montlhery',1938:'gueux',1939:'gueux',1948:'gueux',1949:'gueux',1950:'gueux',1951:'gueux',1953:'gueux',1954:'gueux',1956:'gueux',1958:'gueux',1959:'gueux',1960:'gueux'}},
   x80901:{d:'spb_tver'},x87575:{d:'spb_valdai'},pmp:{d:'avignon'},pbp:{d:'chartres'},brighton:{d:'brighton'},turbie:{d:'turbie'},semmering:{d:'semmering'},
   ventoux:{d:'ventoux'},x2844:{d:'tsarskoe'},x17567:{d:'krasnoe'},peking:{d:'nankou'},henry:{d:'rhine'},spa24:{d:'spa'},x80394:{d:'spa'},
   eifel:{d:'nurb'},nurb1927:{d:'nurb'},degp:{d:'nurb'},avus1926:{d:'avus'},
   // 0.22: все остальные гонки — по своим настоящим местам
   chicago:{d:'evanston'},pap:{d:'amstel'},tdf:{d:'aix'},thousand:{d:'shap'},gb1900:{d:'tarare'},pb1901:{d:'potsdam'},pv1902:{d:'arlberg'},ardennes:{d:'bastogne'},
   ormond:{d:'daytona'},daytona1927:{d:'daytona'},gb1904:{d:'saalburg'},kaiser:{d:'saalburg'},vanderbilt:{d:'jericho'},herkomer:{d:'kesselberg'},shelsley:{d:'shelsley'},
-  gb1905:{d:'auvergne'},glidden:{d:'crawford'},tt:{v:{1905:'iom',1906:'iom',1907:'iom',1908:'iom',1914:'iom',1922:'iom',1928:'ards',1929:'ards'}},
+  gb1905:{d:'auvergne'},glidden:{d:'crawford'},tt:{v:{1905:'iom',1906:'iom',1907:'iom',1908:'iom',1914:'iom',1922:'iom',1928:'ards',1929:'ards',1930:'ards',1932:'ards'}},
   dieppe:{d:'dieppe'},x38020:{d:'sarthe'},x13597:{d:'sarthe'},lm1921:{d:'sarthe'},lemans:{d:'sarthe'},lyon1914:{d:'lyon'},europe1924:{d:'lyon'},
   brooklands:{d:'brooklands'},jcc200:{d:'brooklands'},x59677:{d:'brooklands'},bgp1926:{d:'brooklands'},x30443:{d:'brooklands'},x79977:{d:'brooklands'},
   x24910:{v:{1907:'montichiari',1908:'bologna',1914:'targa',1922:'targa',1927:'targa'}},x69903:{d:'montichiari'},brescia:{d:'montichiari'},x15626:{d:'montichiari'},
@@ -24,6 +24,8 @@ const REAL_RACES={pm1903:{},targa:{},gb1903:{},indy:{},
   x49337:{d:'maywood'},x73534:{d:'maywood'},x20757:{d:'sheepshead'},x60423:{d:'sheepshead'},x55729:{d:'sharonville'},x57075:{d:'uniontown'},
   x78542:{d:'beverly'},board1:{d:'beverly'},board0:{d:'amatol'},pikes:{d:'pikes'},x44688:{d:'giogo'},mille:{d:'futa'},klausen:{d:'klausen'},
   monza1922:{d:'monza'},itgp:{d:'monza'},x6663:{d:'monza'},x95919:{d:'savio'},acerbo1924:{d:'pescara'},acerbo:{d:'pescara'},x42022:{d:'roma'},
+  // 0.61: гонкам после 1930 года — карты тех же мест: Спа, Нюрбургринг, Ардс (Турист Трофи до 1936 года)
+  begp:{d:'spa'},nurb1000:{d:'nurb'},
   x18018:{d:'gueux'},x38768:{d:'tripoli'},monaco:{d:'monaco'},x22765:{d:'phoenix'}};
 // 0.22: природа и постройки — по стране места (Тверь — Россия, Наньков — Китай, Амстел — Нидерланды)
 const REAL_SCEN={ru:'ru',cn:'cn',nl:'nl',us:'us',uk:'uk',ie:'ie',it:'it',de:'de',at:'at',ch:'ch',es:'es',be:'be',mc:'mc',ly:'ly',fr:'fr'};
