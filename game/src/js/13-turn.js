@@ -81,6 +81,7 @@ function step(){
     let lostD=0;for(const c in d){let q=d[c]+(sumD>0?bl*d[c]/sumD:0);const fc=mo?(want_m[c]>mdCap[c]?mdCap[c]/want_m[c]:1):(want_c[c]>dealerCap[c]?dealerCap[c]/want_c[c]:1);r.lostDlr+=q*(1-fc)*dk;lostD+=q*(1-fc);lostC[c]=(lostC[c]||0)+q*(1-fc)*dk;q*=fc;
       // 0.21: квота на ввоз — сверх неё не продать, очередь дилеров сгорает
       const qt=mo?0:tradeQuota(s,c);if(qt>0){s.quotaY=s.quotaY||{};const left=Math.max(0,qt/12*(s.m+1)-(s.quotaY[c]||0));if(q>left){r.lostQuota=(r.lostQuota||0)+q-left;q=left;}}
+      if(!mo&&s.y>=1961&&typeof normBlock==='function'&&normBlock(md,c,s)){r.lostNorm=(r.lostNorm||0)+q;q=0;}   /* игра до 2000 года: нормы стран (10e2-equip2000.js) */
       req[c]=q;reqT+=q;}
     // лицензия: машины делает местный завод — со склада не берём, вам — доля цены
     md.soldBy={};for(const c in req){if(mo||!licOn(s,c))continue;const so=Math.floor(req[c]+(Math.random()<req[c]%1?1:0));reqT-=req[c];delete req[c];if(!so)continue;md.soldBy[c]=so;const mk=r.mk[c]=r.mk[c]||{sold:0,rev:0};mk.sold+=so;const v=so*priceIn(md,c,s)*LIC_ROY;mk.rev+=v;r.lic=(r.lic||0)+v;r.licN=(r.licN||0)+so;md.totalSold+=so;}
@@ -102,7 +103,8 @@ function step(){
   try{airMonth(s,r);}catch(e){console.warn('air',e);r.airP=0;}   // 0.37: авиацех — аэропланы, контракты, лётчики (105h-air.js)
   try{legalMonth(s,r);}catch(e){console.warn(e);}   // 0.22: патенты и суды
   try{ownMonth(s,r);}catch(e){console.warn('own',e);}
-  try{if(typeof patMonth==='function')patMonth(s,r);}catch(e){console.warn('pat',e);}   // 0.61: патенты на узлы истории и узлы фирм
+  try{if(typeof patMonth==='function')patMonth(s,r);}catch(e){console.warn('pat',e);}
+  try{if(typeof normsMonth==='function')normsMonth(s,r);}catch(e){console.warn('norms',e);}   // 0.61: патенты на узлы истории и узлы фирм
   try{recMonth(s,r);trialsMonth(s,r);}catch(e){console.warn('rec/trials',e);}   // 0.51, этап 6: рекорды по истории, испытания ведомств   // 0.51, этап 4в: опыт, свои авиамоторы, патенты на свои узлы (16c-own.js)
   r.rdp=s.rdPaid||0;s.rdPaid=0;r.prm=s.promoPaid||0;s.promoPaid=0;invMonth(s,r);r.rd=rdUpkeep(s)+r.rdp+kitUpkeep(s,'kb');r.drv=driverPayroll(s);r.team=teamUpkeep(s)+kitUpkeep(s,'team');   // 0.22: проекты КБ оплачены при старте — здесь только в отчёт
   // конструкторское бюро: каждый проект продвигается каждый месяц

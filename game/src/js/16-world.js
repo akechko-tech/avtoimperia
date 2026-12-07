@@ -36,7 +36,10 @@ const CO_ALIAS={'fiat':'FIAT','mercedes':'Daimler','mercedes-benz':'Daimler','da
   'curtiss cr-3':'Curtiss','curtiss r3c-2':'Curtiss','curtiss r-6':'Curtiss','curtiss tanager':'Curtiss','verville vcp-r':'Verville','nieuport-delage 29v':'Nieuport','blériot xi':'Blériot','blériot xi (gnome 100)':'Blériot','farman iii':'Farman',
   // 0.46: всё суммарно по авто, мото и авиа — марки одной компании сводятся к одному имени; британский Daimler и «Форд в Манчестере» — как в истории
   'sia / fiat':'FIAT','юнкерс в филях':'Junkers','daimler (coventry)':'Daimler (Coventry)','daimler из ковентри':'Daimler (Coventry)','ford river rouge':'Ford','olds':'Oldsmobile','луи рено':'Renault','hudson':'Hudson-Essex','essex':'Hudson-Essex','dodge':'Dodge Brothers','dodge / budd':'Dodge Brothers'};
-function coKey(n){if(!n)return '';let s=String(n).trim(),low=s.toLowerCase();if(CO_ALIAS[low])return CO_ALIAS[low];
+/* игра до 2000 года: ответ запоминается — имя марки спрашивают тысячи раз за ход (марок стало втрое больше), а разбор имени дорог */
+const CO_KEY_MEMO=new Map();
+function coKey(n){if(!n)return '';const live=typeof G!=='undefined'&&G;if(live){const h=CO_KEY_MEMO.get(n);if(h!==undefined)return h;}const r=coKey0(n);if(live&&typeof n==='string')CO_KEY_MEMO.set(n,r);return r;}
+function coKey0(n){let s=String(n).trim(),low=s.toLowerCase();if(CO_ALIAS[low])return CO_ALIAS[low];
   s=s.replace(/[«»]/g,'').replace(/\s+/g,' ').trim();low=s.toLowerCase();if(CO_ALIAS[low])return CO_ALIAS[low];/* 0.46: кавычки внутри имени («Руссо-Балт» (Сикорский)) */
   // «Blériot XI», «Fiat S61» — марка до первого пробела с номером модели; команды гонок — как есть
   const m=low.match(/^([a-zа-яё&.\- ]+?)(?:\s+[a-z]{0,2}\d|\s+\(|\s+[ivx]+$|$)/i);if(m){const b=m[1].trim();const k=CO_ALIAS[b];if(k)return k;if(b.length>=3&&b!==low)return s.slice(0,b.length).replace(/\s+$/,'');}

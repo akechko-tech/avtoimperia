@@ -27,7 +27,7 @@ const s=G;s.y=1950;s.m=6;s.cash=9e8;s.pending=[];s.rdept=3;
 
 /* ---------- выставки после 1930 года ---------- */
 {const ids=SHOWS.map(x=>x.id),by=(h,a,b)=>SHOWS.filter(x=>x.h===h&&x.y>=a&&x.y<=b).length;
-  CK(SHOWS[SHOWS.length-1].y===1960&&SHOWS.filter(x=>x.y>1930).length>100,'календарь выставок идёт до 1960 года');
+  CK(SHOWS[SHOWS.length-1].y===1999&&SHOWS.filter(x=>x.y>1930&&x.y<=1960).length>100&&SHOWS.filter(x=>x.y>1960).length>150,'календарь выставок идёт до 1999 года');
   CK(by('paris',1931,1938)===8&&by('paris',1939,1945)===0&&ids.includes('paris-1946-9')&&!ids.includes('paris-1920-9'),'Париж: ежегодно, без 1939–1945, с октября 1946-го; салона 1920 года не было');
   CK(by('london',1939,1947)===0&&ids.includes('london-1948-9')&&by('ny',1941,1955)===0&&ids.includes('ny-1940-9')&&by('chicago',1941,1949)===0&&ids.includes('chicago-1950-1'),'Лондон вернулся в 1948-м, Чикаго — в 1950-м, Нью-Йорк — в 1956-м');
   CK(by('berlin',1940,1960)===0&&ids.includes('frankfurt-1951-3')&&SHOW_HOST.frankfurt.c==='de','Берлин — до 1939 года, с 1951-го — Франкфурт');

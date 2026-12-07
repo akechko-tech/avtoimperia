@@ -46,7 +46,8 @@ const TRUCK_POOL={1895:0.0025,1905:0.0028,1913:0.003,1917:0.0045,1920:0.005,1925
 // 0.60: после 1930 года грузовик теснит железную дорогу и лошадь — доля перевозок растёт; в Европе после войны транспорт восстанавливают заново.
 // В СССР грузовики распределяет план: их выпуск в разы больше, чем дал бы рынок при таких доходах (оценки; калибровка по выпуску)
 const TRUCK_POOL_EU={1930:1,1938:1.6,1945:3,1952:2.5,1960:2.5},TRUCK_POOL_RU={1930:1,1933:6,1937:12,1960:12};
-function truckPoolC(c,t){return c==='us'?3:c==='ru'?tabAt(TRUCK_POOL_RU,t):tabAt(TRUCK_POOL_EU,t);}
+const TRUCK_POOL_L={};   /* свой множитель страны (Япония — 105m-econ2000.js) */
+function truckPoolC(c,t){return c==='us'?3:c==='ru'?tabAt(TRUCK_POOL_RU,t):TRUCK_POOL_L[c]?tabAt(TRUCK_POOL_L[c],t):tabAt(TRUCK_POOL_EU,t);}
 // 0.32: BR — чувствительность к цене. Было 1,5: покупатель почти не замечал наценки, и лучшая цена давала заводу 60–70% маржи
 // (по Лернеру наценка ≈ 1/|эластичность|). У настоящих машин эластичность спроса по цене — от −3 до −6 (Berry, Levinsohn, Pakes 1995),
 // у богатых покупателей эпохи пионеров — меньше; с 2,2 и бюджетом семьи маржа сильной модели — 25–45%.
@@ -73,7 +74,7 @@ function ninv(p){const a=[-39.69683028665376,220.9460984245205,-275.928510446968
 const QB=[1,0.5,0.3,0.15,0.08,0.05,0.03,0.015,0.007,0.003,0.001,0];
 const BINS=QB.slice(0,-1).map((p,i)=>{const lo=QB[i+1],pm=lo>0?(p+lo)/2:p/2;return {w:p-lo,p:pm,z:pm>INC_TOP?ninv(1-pm):0};});
 function households(c,s){return tabAt(HH[c],yf(s))*1e6;}
-function affordK(c,s){return tabAt(AFFORD[c==='us'?'us':'eu'],yf(s));}
+function affordK(c,s){return tabAt(AFFORD[c]||AFFORD[c==='us'?'us':'eu'],yf(s));}
 // Доходы: логнормальное «тело» и хвост Парето у богатейших 5%
 function incomeOf(c,s){const t=yf(s),mean=tabAt(INC[c],t),al=tabAt(PARETO[c],t),sg=INC_SIG;
   const med=mean/(Math.exp(sg*sg/2)*ncdf(ZT-sg)+INC_TOP*al/(al-1)*Math.exp(sg*ZT)),xT=med*Math.exp(sg*ZT);
@@ -180,7 +181,7 @@ function econ(y,m,c){
   if(y>=1924&&y<=1928&&c!=='ru'){label='Ревущие двадцатые';tone='good';}
   if(y===1929&&m>=9&&c!=='ru'){f=0.55;label='Биржевой крах';tone='bad';}
   if(y<1930&&COUNTRIES[c]&&COUNTRIES[c].new60){const e=landEcon(y,m,c,{f,label,tone});f=e.f;label=e.label;tone=e.tone;}
-  let tf;if(y>=1930){const e=econ60(y,m,c,war);f=e[0];label=e[1];tone=e[2];tf=e[3];}
+  let tf;if(y>=1930){const e=(y>=1961&&typeof econ2000==='function'&&econ2000(y,m,c,war))||econ60(y,m,c,war);f=e[0];label=e[1];tone=e[2];tf=e[3];}
   return {f,label,tone,war,tf};/* tf — своя мера для грузовиков, когда их берёт армия или государство, а легковых не продают (0.60, этап 6) */
 }
 const SEASON=[0.72,0.76,0.95,1.15,1.25,1.2,1.1,1.02,0.97,0.95,0.8,0.92];
@@ -300,6 +301,8 @@ function eraParts(md,c,s){const p=parts(md),g=segOf(md);if(p.b.truck||p.b.moto)r
   if(g==='sport')return {body:p.b.closed?0.25:0,brakes:0};
   if(!p.b.closed){const sh=tabAt(CLOSED_SH[k],t);if(sh>0)body+=-Math.log(1-0.9*sh);const cv=CLOSED_V[g];if(cv)body+=tabAt(cv,t-(k==='eu'?2:0));}
   if(p.k.id==='k1'||p.k.id==='k2'){const sh=tabAt(FWB_SH[k],t);if(sh>0)brakes+=-Math.log(1-0.6*sh);}
+  /* игра до 2000 года: кузов старше двадцати лет выглядит вчерашним; барабанные тормоза после семидесятых — тоже (оценка игры) */
+  if(t>1961){const b0=byId(BODIES,bodyRoot(p.b.id))||p.b;body+=0.4*clamp((t-(b0.y||1900)-20)/25,0,1);if((p.k.brk||0)<0.9)brakes+=0.25*clamp((t-1972)/10,0,1);}
   return {body,brakes};}
 function eraPen(md,c,s){const E=eraParts(md,c,s);return E.body+E.brakes;}
 // Репутация: плохая сильно отпугивает, хорошая помогает умеренно — у сильных конкурентов тоже есть имя (0.21)

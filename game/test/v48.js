@@ -5,7 +5,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?'  ok  ':'  FAIL ')+m);if(!c)bad++;};
 const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
 /* ---------- КБ ---------- */
 {seed(3);newGame('custom','fr','Проба','normal','Ласточка');const s=G;const up=l=>{s.rd.lvl=l;return rdUpkeep(s);},uc=l=>{s.rd.lvl=l;return rdUpCost(s);};
-  ok(RD_MAX===15&&RD_LV.length===16&&RD_LV[14].length>5&&RD_LV[15]==='Технический центр','КБ — 15 уровней (0.61: 15-й — «Технический центр», 1956): '+RD_LV.slice(9).join(', '));
+  ok(RD_MAX===17&&RD_LV.length===18&&RD_LV[14].length>5&&RD_LV[15]==='Технический центр','КБ — 17 уровней (0.61: 15-й — «Технический центр», 1956; игра до 2000 года — ещё два): '+RD_LV.slice(9).join(', '));
   ok(up(14)>50*up(1)&&up(8)>up(7)*1.5&&uc(14)>300*uc(1)&&uc(10)/uc(9)>1.5,'содержание и расширение растут геометрически: уровень 1 — '+money(up(1))+' в месяц, 8 — '+money(up(8))+', 14 — '+money(up(14))+'; расширение до 14-го — '+money(uc(13)));
   ok(rdHorizon({rd:{lvl:14}})===10&&rdSlots({rd:{lvl:14}})===7&&techEarly({rd:{lvl:10}})>=5,'на 14-м уровне — 7 проектов сразу, прототипы на 10 лет вперёд; с 10-го технологии на 5 лет раньше');
   s.rd.lvl=8;const L=rdProjects(s).filter(p=>p.kind==='upg'&&p.ck==='e');const n0=L.find(p=>p.lvl===1);

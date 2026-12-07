@@ -1,0 +1,66 @@
+/* ================= ИГРА ДО 2000 ГОДА, блок 3: легенды 1960–2000 =================
+   Тем же порядком, что легенды 0.22 и 0.60: модель открывается, когда у вас есть все её детали. Детали — ближайшие из каталога;
+   годы и черты — общеизвестные (по памяти). Героям 1954–1968 годов — их первые машины. */
+const LEGENDS2000={
+  ford:[
+    {id:'fd_mustang',name:'Mustang',y:1964,kind:'middle',d:{e:'e30',g:'g7',c:'c17',k:'k8',b:'b71',w:'w11'},rep:6,wiki:'Ford Mustang (first generation)',fx:{appeal:1.3,cost:0.9,ch:{perf:1.08}},t:'Ford Mustang (апрель 1964 года): спортивный облик на узлах семейного Falcon — 400 тысяч машин за первый год.'},
+    {id:'fd_gt40',name:'GT40',y:1966,kind:'sport',d:{e:'e30',g:'g10',c:'c18',k:'k9',b:'b73',w:'w12'},rep:8,wiki:'Ford GT40',fx:{appeal:1.2,ch:{perf:1.15}},t:'Ford GT40: высота сорок дюймов. В 1966 году три таких машины финишировали в Ле-Мане первой, второй и третьей.'},
+    {id:'fd_fiesta',name:'Fiesta',y:1976,kind:'people',d:{e:'e32',g:'g7',c:'c16',k:'k8',b:'b72',w:'w12'},rep:4,wiki:'Ford Fiesta (first generation)',fx:{appeal:1.15,cost:0.92,ch:{econ:1.1}},t:'Ford Fiesta (1976): первый переднеприводный малыш Ford — ответ на нефтяной кризис.'},
+    {id:'fd_taurus',name:'Taurus',y:1986,kind:'middle',d:{e:'e44',g:'g16',c:'c16',k:'k8',b:'b78',w:'w14'},rep:6,wiki:'Ford Taurus (first generation)',fx:{appeal:1.25,ch:{comf:1.06,econ:1.06}},t:'Ford Taurus (1986): обтекаемый «обмылок» вместо коробки — машина, которая вернула Ford прибыль.'},
+    {id:'fd_explorer',name:'Explorer',y:1990,kind:'middle',d:{e:'e44',g:'g16',c:'c21',k:'k8',b:'b77',w:'w14'},rep:5,wiki:'Ford Explorer',fx:{appeal:1.25,ch:{cap:1.1}},t:'Ford Explorer (1990): вездеход как семейная машина — с него Америка пересела на «спорт-ютилити».'},
+    {id:'fd_focus',name:'Focus',y:1998,kind:'people',d:{e:'e60',g:'g10',c:'c19',k:'k10',b:'b84',w:'w15'},rep:5,wiki:'Ford Focus (first generation)',fx:{appeal:1.2,ch:{ease:1.08,safe:1.06}},t:'Ford Focus (1998): многорычажная подвеска в народном классе и острый рисунок кузова.'}],
+  durant:[
+    {id:'gm_stingray',name:'Corvette Sting Ray',y:1963,kind:'sport',d:{e:'e30',g:'g10',c:'c14',k:'k8',b:'b35',w:'w11'},rep:6,wiki:'Chevrolet Corvette (C2)',fx:{appeal:1.25,ch:{perf:1.08}},t:'Chevrolet Corvette Sting Ray (1963): независимая задняя подвеска и кузов из стеклопластика.'},
+    {id:'gm_camaro',name:'Camaro',y:1966,kind:'middle',d:{e:'e30',g:'g13',c:'c17',k:'k8',b:'b71',w:'w11'},rep:4,wiki:'Chevrolet Camaro (first generation)',fx:{appeal:1.2,cost:0.92},t:'Chevrolet Camaro (осень 1966 года): ответ General Motors на Mustang.'}],
+  leland:[{id:'cad_eldo',name:'Eldorado',y:1968,kind:'lux',d:{e:'e65',g:'g13',c:'c17',k:'k8',b:'b33',w:'w11'},rep:5,wiki:'Cadillac Eldorado',fx:{appeal:1.2,ch:{comf:1.08}},t:'Cadillac Eldorado конца шестидесятых: огромное купе с передним приводом и мотором в семь с лишним литров.'}],
+  chrysler:[{id:'ch_minivan',name:'Voyager',y:1983,kind:'middle',d:{e:'e41',g:'g13',c:'c16',k:'k8',b:'b76',w:'w14'},rep:6,wiki:'Chrysler minivans (S)',fx:{appeal:1.3,ch:{cap:1.15}},t:'Dodge Caravan и Plymouth Voyager (ноябрь 1983 года): минивэн, который спас Chrysler.'}],
+  dodge:[{id:'dg_viper',name:'Viper',y:1992,kind:'sport',d:{e:'e31',g:'g18',c:'c17',k:'k9',b:'b80',w:'w13'},rep:6,wiki:'Dodge Viper',fx:{appeal:1.25,ch:{perf:1.1}},t:'Dodge Viper (1992): огромный мотор, два места и ничего лишнего — ни боковых стёкол, ни ручек снаружи.'}],
+  nash:[{id:'ns_cherokee',name:'Cherokee',y:1984,kind:'middle',d:{e:'e59',g:'g13',c:'c21',k:'k8',b:'b77',w:'w14'},rep:5,wiki:'Jeep Cherokee (XJ)',fx:{appeal:1.25,ch:{cap:1.08}},t:'Jeep Cherokee (1984): компактный вездеход с несущим кузовом — на двадцать лет вперёд.'}],
+  benz:[
+    {id:'mb_600',name:'600',y:1964,kind:'lux',d:{e:'e52',g:'g13',c:'c17',k:'k8',b:'b33',w:'w12'},rep:7,wiki:'Mercedes-Benz 600',fx:{appeal:1.25,ch:{comf:1.12}},t:'Mercedes-Benz 600 (1963): лимузин королей, президентов и диктаторов — гидравлика двигает стёкла, сиденья и крышку багажника.'},
+    {id:'mb_w116',name:'S-класс',y:1972,kind:'lux',d:{e:'e64',g:'g13',c:'c17',k:'k9',b:'b74',w:'w12'},rep:7,wiki:'Mercedes-Benz W116',fx:{appeal:1.25,ch:{safe:1.12,comf:1.06}},t:'Mercedes-Benz S-класса (1972): первый «особый класс»; с 1978 года на нём впервые в серии — антиблокировочная система.'},
+    {id:'mb_190',name:'190',y:1982,kind:'middle',d:{e:'e41',g:'g10',c:'c19',k:'k8',b:'b78',w:'w14'},rep:5,wiki:'Mercedes-Benz W201',fx:{appeal:1.2,ch:{rel:1.08,safe:1.06}},t:'Mercedes-Benz 190 (1982): «маленький Мерседес» с многорычажной задней подвеской.'}],
+  horch:[
+    {id:'au_quattro',name:'quattro',y:1980,kind:'sport',d:{e:'e37',g:'g10',c:'c20',k:'k9',b:'b71',w:'w13'},rep:7,wiki:'Audi Quattro',fx:{appeal:1.25,ch:{safe:1.12,perf:1.06}},t:'Audi quattro (Женева, 1980): постоянный полный привод и турбина — раллийный мир перевернулся.'},
+    {id:'au_100',name:'Audi 100',y:1982,kind:'middle',d:{e:'e41',g:'g10',c:'c16',k:'k8',b:'b78',w:'w14'},rep:5,wiki:'Audi 100 (C3)',fx:{appeal:1.2,ch:{econ:1.1}},t:'Audi 100 (1982): самый обтекаемый серийный седан своего времени.'}],
+  opel:[{id:'op_kadett',name:'Kadett',y:1962,kind:'people',d:{e:'e61',g:'g7',c:'c11',k:'k4',b:'b70',w:'w11'},rep:4,wiki:'Opel Kadett A',fx:{appeal:1.15,cost:0.9},t:'Opel Kadett (1962): простой и просторный соперник «Жука» с завода в Бохуме.'}],
+  renault:[
+    {id:'rn_16',name:'Renault 16',y:1965,kind:'middle',d:{e:'e61',g:'g7',c:'c8',k:'k8',b:'b72',w:'w12'},rep:5,wiki:'Renault 16',fx:{appeal:1.2,ch:{cap:1.12,comf:1.05}},t:'Renault 16 (1965): пятая дверь у машины среднего класса — хэтчбек становится приличным.'},
+    {id:'rn_5',name:'Renault 5',y:1972,kind:'people',d:{e:'e32',g:'g7',c:'c16',k:'k8',b:'b72',w:'w12'},rep:5,wiki:'Renault 5',fx:{appeal:1.25,cost:0.92,ch:{econ:1.08}},t:'Renault 5 (1972): городской малыш с пластиковыми бамперами — самая продаваемая машина Франции.'},
+    {id:'rn_espace',name:'Espace',y:1984,kind:'middle',d:{e:'e59',g:'g10',c:'c16',k:'k8',b:'b76',w:'w14'},rep:5,wiki:'Renault Espace',fx:{appeal:1.2,ch:{cap:1.15}},t:'Renault Espace (1984): однообъёмный кузов и семь кресел, которые можно переставлять.'}],
+  peugeot:[{id:'pg_205',name:'205',y:1983,kind:'people',d:{e:'e41',g:'g10',c:'c16',k:'k8',b:'b72',w:'w14'},rep:6,wiki:'Peugeot 205',fx:{appeal:1.3,ch:{ease:1.08}},t:'Peugeot 205 (1983): «священный номер» — малыш, который спас марку; его GTI стал иконой.'}],
+  agnelli:[
+    {id:'fiat_124',name:'Fiat 124',y:1966,kind:'people',d:{e:'e61',g:'g7',c:'c11',k:'k8',b:'b70',w:'w11'},rep:5,wiki:'Fiat 124',fx:{appeal:1.2,cost:0.9},t:'Fiat 124 (1966): «автомобиль года»; по его лицензии в Тольятти начнут делать «Жигули».'},
+    {id:'fiat_127',name:'Fiat 127',y:1971,kind:'people',d:{e:'e32',g:'g7',c:'c16',k:'k8',b:'b72',w:'w12'},rep:5,wiki:'Fiat 127',fx:{appeal:1.2,cost:0.92,ch:{cap:1.08}},t:'Fiat 127 (1971): восемьдесят процентов длины — людям и багажу.'},
+    {id:'fiat_uno',name:'Uno',y:1983,kind:'people',d:{e:'e32',g:'g10',c:'c16',k:'k8',b:'b72',w:'w14'},rep:5,wiki:'Fiat Uno',fx:{appeal:1.25,cost:0.92},t:'Fiat Uno (1983): высокий кузов Джуджаро, роботы на сварке — девять миллионов машин.'}],
+  ferrari:[
+    {id:'fe_308',name:'308 GTB',y:1975,kind:'sport',d:{e:'e54',g:'g10',c:'c18',k:'k9',b:'b73',w:'w13'},rep:6,wiki:'Ferrari 308 GTB/GTS',fx:{appeal:1.25,ch:{perf:1.06}},t:'Ferrari 308 GTB (Париж, 1975): V8 за спиной и кузов Pininfarina.'},
+    {id:'fe_f40',name:'F40',y:1987,kind:'sport',d:{e:'e67',g:'g10',c:'c18',k:'k9',b:'b81',w:'w13'},rep:9,wiki:'Ferrari F40',fx:{appeal:1.3,ch:{perf:1.12}},t:'Ferrari F40 (1987): последняя машина, которую одобрил сам Энцо Феррари, — к сорокалетию марки.'}],
+  austin:[{id:'au_mini',name:'Mini Cooper',y:1962,kind:'people',d:{e:'e61',g:'g7',c:'c13',k:'k7',b:'b34',w:'w12'},rep:6,wiki:'Mini',fx:{appeal:1.3,ch:{ease:1.12}},t:'Mini Cooper (1961): три метра длины, диски спереди — и три победы в ралли Монте-Карло.'}],
+  rolls:[{id:'rr_shadow',name:'Silver Shadow',y:1965,kind:'lux',d:{e:'e52',g:'g13',c:'c17',k:'k8',b:'b33',w:'w12'},rep:6,wiki:'Rolls-Royce Silver Shadow',fx:{appeal:1.2,ch:{comf:1.12}},t:'Rolls-Royce Silver Shadow (1965): первый Rolls-Royce с несущим кузовом и дисковыми тормозами.'}],
+  volvo:[{id:'vo_144',name:'144',y:1966,kind:'middle',d:{e:'e61',g:'g7',c:'c17',k:'k8',b:'b70',w:'w12'},rep:5,wiki:'Volvo 140 Series',fx:{appeal:1.2,ch:{safe:1.15,rel:1.06}},t:'Volvo 144 (1966): зоны смятия, двухконтурные тормоза на всех колёсах, ремни — «самая безопасная машина».'}],
+  erikson:[{id:'sv_140',name:'Scania 140',y:1969,kind:'truck',d:{e:'e56',g:'g10',c:'c24',k:'k8',b:'b86',w:'w12'},rep:5,wiki:'Scania 110',fx:{appeal:1.2,ch:{perf:1.1}},t:'Scania 140 (1969): V8 в 350 сил — «король дороги».'}],
+  ledwinka:[{id:'ta_815',name:'Tatra 815',y:1983,kind:'truck',d:{e:'e56',g:'g10',c:'c24',k:'k8',b:'b86',w:'w12'},rep:4,wiki:'Tatra 815',fx:{appeal:1.15,ch:{rel:1.08}},t:'Tatra 815 (1983): хребтовая рама и качающиеся полуоси — грузовик, выигрывавший «Дакар».'}],
+  laurin:[{id:'sk_favorit',name:'Favorit',y:1987,kind:'people',d:{e:'e32',g:'g10',c:'c16',k:'k8',b:'b72',w:'w14'},rep:4,wiki:'Škoda Favorit',fx:{appeal:1.2,cost:0.9},t:'Škoda Favorit (1987): передний привод и кузов Bertone — машина, ради которой Volkswagen купит завод.'}],
+  hashimoto:[{id:'dt_240z',name:'240Z',y:1969,kind:'sport',d:{e:'e63',g:'g10',c:'c17',k:'k8',b:'b71',w:'w12'},rep:6,wiki:'Nissan Fairlady Z (S30)',fx:{appeal:1.3,cost:0.85},t:'Datsun 240Z (1969): спортивное купе с рядной «шестёркой» за полцены европейских.'}],
+  toyoda:[
+    {id:'ty_corolla',name:'Corolla',y:1966,kind:'people',d:{e:'e62',g:'g7',c:'c11',k:'k8',b:'b70',w:'w11'},rep:6,wiki:'Toyota Corolla (E10)',fx:{appeal:1.25,cost:0.9,ch:{rel:1.1}},t:'Toyota Corolla (ноябрь 1966 года): самая продаваемая модель в истории.'},
+    {id:'ty_ls400',name:'Lexus LS 400',y:1989,kind:'lux',d:{e:'e46',g:'g16',c:'c19',k:'k10',b:'b78',w:'w14'},rep:8,wiki:'Lexus LS (XF10)',fx:{appeal:1.3,cost:0.85,ch:{rel:1.12,comf:1.06}},t:'Lexus LS 400 (1989): тише и надёжнее немецких — и на треть дешевле.'},
+    {id:'ty_prius',name:'Prius',y:1997,kind:'people',d:{e:'e49',g:'g15',c:'c16',k:'k10',b:'b84',w:'w15'},rep:7,wiki:'Toyota Prius (XW10)',fx:{appeal:1.15,ch:{econ:1.2}},t:'Toyota Prius (декабрь 1997 года): первый серийный гибрид — «как раз к двадцать первому веку».'}],
+  honda:[{id:'hn_civic',name:'Civic CVCC',y:1973,kind:'people',d:{e:'e36',g:'g7',c:'c16',k:'k8',b:'b72',w:'w12'},rep:6,wiki:'Honda Civic (first generation)',fx:{appeal:1.25,ch:{econ:1.12,rel:1.06}},t:'Honda Civic CVCC (1973): проходит американские нормы выхлопа без нейтрализатора.'}],
+  tata:[
+    {id:'tt_l312',name:'Tata-Mercedes-Benz',y:1954,kind:'truck',d:{e:'e70',g:'g7',c:'c5',k:'k4',b:'b8',w:'w8'},rep:4,wiki:'Tata Motors',fx:{appeal:1.2,ch:{rel:1.1}},t:'Tata-Mercedes-Benz (1954): трёхтонный дизельный грузовик — рабочая лошадь независимой Индии.'},
+    {id:'tt_indica',name:'Indica',y:1998,kind:'people',d:{e:'e60',g:'g10',c:'c16',k:'k8',b:'b84',w:'w14'},rep:6,wiki:'Tata Indica',fx:{appeal:1.2,cost:0.85},t:'Tata Indica (декабрь 1998 года): первая легковая машина, целиком созданная в Индии.'}],
+  rao:[
+    {id:'faw_ca10',name:'«Цзефан»',y:1956,kind:'truck',d:{e:'e71',g:'g7',c:'c5',k:'k4',b:'b8',w:'w8'},rep:4,wiki:'Jiefang CA-30',fx:{appeal:1.2,cost:0.9},t:'«Цзефан» CA10 (июль 1956 года): четырёхтонный грузовик по образцу ЗИС-150 — его делали тридцать лет.'},
+    {id:'faw_hongqi',name:'«Хунци»',y:1958,kind:'lux',d:{e:'e25',g:'g11',c:'c14',k:'k4',b:'b32',w:'w11'},rep:5,wiki:'Hongqi (marque)',fx:{appeal:1.15,ch:{comf:1.06}},t:'«Хунци» — «Красное знамя» (1958): лимузин для руководителей страны.'}],
+  lamborghini:[
+    {id:'lb_350',name:'350 GT',y:1963,kind:'sport',d:{e:'e34',g:'g10',c:'c17',k:'k7',b:'b35',w:'w12'},rep:5,wiki:'Lamborghini 350 GT',fx:{appeal:1.2,ch:{perf:1.06,comf:1.06}},t:'Lamborghini 350 GT: первая машина марки — тише и удобнее Ferrari.'},
+    {id:'lb_miura',name:'Miura',y:1966,kind:'sport',d:{e:'e34',g:'g10',c:'c18',k:'k9',b:'b73',w:'w12'},rep:9,wiki:'Lamborghini Miura',fx:{appeal:1.35,ch:{perf:1.1}},t:'Lamborghini Miura (Женева, 1966): V12 поперёк за сиденьями — первый суперкар.'},
+    {id:'lb_countach',name:'Countach',y:1974,kind:'sport',d:{e:'e34',g:'g10',c:'c18',k:'k9',b:'b73',w:'w13'},rep:8,wiki:'Lamborghini Countach',fx:{appeal:1.3,ch:{perf:1.08}},t:'Lamborghini Countach (1974): клин с дверями, открывающимися вверх, — плакат над кроватью целого поколения.'}],
+  chung:[
+    {id:'hy_cortina',name:'Hyundai Cortina',y:1968,kind:'people',d:{e:'e61',g:'g7',c:'c11',k:'k8',b:'b70',w:'w11'},rep:3,wiki:'Ford Cortina',fx:{appeal:1.1},t:'Hyundai Cortina (ноябрь 1968 года): Ford Cortina, собранный в Ульсане.'},
+    {id:'hy_pony',name:'Pony',y:1975,kind:'people',d:{e:'e32',g:'g7',c:'c11',k:'k8',b:'b72',w:'w12'},rep:6,wiki:'Hyundai Pony',fx:{appeal:1.25,cost:0.88},t:'Hyundai Pony (1975): первая корейская модель — кузов Джуджаро, мотор Mitsubishi.'},
+    {id:'hy_excel',name:'Excel',y:1985,kind:'people',d:{e:'e59',g:'g10',c:'c16',k:'k8',b:'b72',w:'w14'},rep:5,wiki:'Hyundai Excel',fx:{appeal:1.2,cost:0.82},t:'Hyundai Excel (1985): за первый год в Америке — рекорд для новой марки.'}]};
+for(const k in LEGENDS2000)LEGENDS[k]=(LEGENDS[k]||[]).concat(LEGENDS2000[k]);
+Object.values(LEGENDS2000).flat().forEach(L=>{L.d.t=L.d.t||KIND_TRIM[L.kind];LEGEND_BY[L.id]=L;});

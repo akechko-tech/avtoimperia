@@ -24,6 +24,7 @@ function tradeRule(c,o,t){let r={duty:0,why:'свободная торговля
   if(o==='ru'&&c!=='ru'&&t>=1918.25)r={ban:1,duty:0,why:t<1921.25?'блокада Советской России: вывоза нет':'монополия внешней торговли: машины за границу трест не продаёт'};
   // война: торговли с противником нет (блокада Германии — с августа 1914 до лета 1919)
   if(c!==o&&(c==='de'||o==='de')&&t>=1914.58&&t<1919.5)r={ban:1,duty:0,why:c==='de'?'война и блокада: ввоз в Германию закрыт':'война: торговли с Германией нет'};
+  if(t>=1961&&typeof tradeRule2000==='function')r=tradeRule2000(c,o,t,r);   /* игра до 2000 года: правила после 1960-го — 105m-econ2000.js */
   return r;}
 function tNow(s){return s.y+s.m/12+0.01;}
 function ruleNow(s,c){return tradeRule(c,s.country,tNow(s));}
@@ -32,7 +33,7 @@ function localMade(s,c){return impLv(s,c)>=4||intIn(s,c)||licOn(s,c);}
 function licOn(s,c){const L=s.lic&&s.lic[c];return !!(L&&L.at<=mi(s));}
 // Пошлина на эту машину в этой стране (доля цены): по режиму, способу ввоза, Канаде для стран Империи
 function tariffOf(md,c,s){if(c===s.country||localMade(s,c))return 0;if(md&&isMoto(md)&&mholdIn(s,c).length)return 0;const r=ruleNow(s,c);if(r.ban)return 0;
-  let d=r.dLux&&md&&md.price>=r.luxP*cpi(s)?r.dLux:r.duty;if(md&&isTruck(md)&&c==='uk'&&!r.trucks)d=0;
+  let d=r.dLux&&md&&md.price>=r.luxP*cpi(s)?r.dLux:r.duty;if(md&&isTruck(md)&&c==='uk'&&!r.trucks)d=0;if(md&&isTruck(md)&&r.dTruck!=null)d=r.dTruck;
   if(c==='uk'&&r.pref&&hubOn(s,'ca'))d*=r.pref;
   const L=impOf(s,c);return d*(L&&L.tar!=null?L.tar:1);}
 // 0.23: война рвёт связи. Блокада Германии (август 1914 — июль 1919) отрезает от неё всех иностранцев — даже свой завод
