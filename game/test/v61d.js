@@ -31,7 +31,7 @@ const s=G;s.y=1950;s.m=5;s.cash=9e8;s.pending=[];s.rdept=3;patInit(s);
 {const fut=byId(ENGINES,'e25');s.rd.early=s.rd.early.filter(i=>i!=='e25');CK(!patCanClaim(s,fut),'узел не сделан — патентовать нечего');
   s.rd.early.push('e25');CK(patCanClaim(s,fut)&&patClaim(s,'e25')&&s.pat.me.e25.first&&!patCanClaim(s,fut),'узел сделан в КБ раньше истории — патент ваш');
   const r={};patMonth(s,r);const inc0=r.licIn||0;s.y=1952;const r1={};patMonth(s,r1);CK(patIncome(s,fut)>0,'с года по истории отрасль ставит узел — и платит вам: '+Math.round(patIncome(s,fut))+' в месяц');
-  s.y=1950;const h=txt(patCardHTML(s));CK(/ваш патент до 19/.test(h)&&/Вы были первыми/.test(h)&&/Перестать делиться/.test(h),'карточка «Патенты»: ваш патент, режим, отчисления');}
+  s.y=1950;G.ui=G.ui||{};G.ui.f=G.ui.f||{};CK(/folded/.test(patCardHTML(s))&&/ваших \\d/.test(txt(patCardHTML(s))),'0.73: карточка «Патенты» свёрнута, пока игрок сам не откроет');G.ui.f.pat=true;const h=txt(patCardHTML(s));CK(/Ваши патенты/.test(h)&&/до 19\\d\\d/.test(h)&&/не делиться/.test(h),'карточка «Патенты»: ваш патент, срок, режим (0.73 — по строке на узел)');}
 
 /* ---------- узлы фирм ---------- */
 {const F=Object.values(s.firms).find(f=>!f.mo&&!f.kf&&f.c==='us'&&f.st!=='dead'),g=Object.keys((firmCp(F)||{}).mix||{people:1})[0],q0=firmDq(F,g,mi(s));
@@ -46,7 +46,7 @@ const s=G;s.y=1950;s.m=5;s.cash=9e8;s.pending=[];s.rdept=3;patInit(s);
   const c0=s.cash,a=Math.round(x.f61.acc);patEvent(s,'pat:pay:'+x.id);CK(c0-s.cash===a&&x.f61.acc===0,'«Заплатить» — долг закрыт');
   s.pending=[];patMonth(s,{});x.f61.ask=0;x.f61.acc=5000;patEvent(s,'pat:court:'+x.id);CK(x.f61.court&&x.f61.court.sum===15000,'«Пусть судится» — на кону втрое');
   seed(3);s.y=1952;s.m=1;s.pending=[];const r={};patMonth(s,r);CK(!x.f61.court&&s.pending.some(e=>e.kicker==='Суд')&&(r.legal===15000||x.f61.free),'через год — решение: '+(r.legal?'платите втрое':'патент недействителен'));
-  s.pending=[];s.y=1950;s.m=5;const h=txt(patCardHTML(s));CK(/не делится/.test(h)&&/делится/.test(h)&&/У вас по лицензии/.test(h),'карточка: узлы соперников, кто делится, что у вас');}
+  s.pending=[];s.y=1950;s.m=5;G.ui=G.ui||{};G.ui.f=G.ui.f||{};G.ui.f.pat=true;const h=txt(patCardHTML(s));CK(/не делится/.test(h)&&/делится/.test(h)&&/у вас по лицензии/i.test(h),'карточка: узлы соперников, кто делится, что у вас');}
 
 /* ---------- патенты в конструкторе модели ---------- */
 {const e23=byId(ENGINES,'e23'),e25=byId(ENGINES,'e25'),old=byId(ENGINES,'e7');s.y=1950;s.m=5;

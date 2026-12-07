@@ -81,6 +81,16 @@ def build():
     open(os.path.join(ROOT, 'app/src/main/assets/index.html'), 'w', encoding='utf-8').write(rd('wrap/android_head.html') + page + rd('wrap/android_tail.html'))
     open(os.path.join(ROOT, 'docs/index.html'), 'w', encoding='utf-8').write(rd('wrap/docs_head.html') + page + rd('wrap/docs_tail.html'))
     print('built', len(page), 'bytes')
+    # 0.72 (замечание независимого аудита): ключ кеша service worker — от версии игры. Раньше он стоял «v52» с версии 0.52:
+    # текстуры и звуки отдаются из кеша первыми, и без смены ключа обновлённые файлы могли не дойти до игрока.
+    try:
+        import re
+        ver = re.search(r"GAME_VER='([^']*)'", rd('src/js/32-menu.js')).group(1)
+        swp = os.path.join(ROOT, 'docs/sw.js'); sw = open(swp, encoding='utf-8').read()
+        sw2 = re.sub(r"^const CACHE='[^']*';", "const CACHE='avtoimperia-v%s';" % re.sub(r'[^0-9A-Za-z]', '', ver), sw, count=1, flags=re.M)
+        if sw2 != sw: open(swp, 'w', encoding='utf-8').write(sw2)
+    except Exception as e:
+        print('sw cache key not updated:', e)
     if os.path.exists(os.path.join(TEX, 'manifest.json')):
         pack_textures(); tex_js()
     media_links()

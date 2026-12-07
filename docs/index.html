@@ -1203,7 +1203,7 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
   <main id="view" class="stack"></main>
 </div>
 <div class="toast" id="toast" hidden></div>
-<div id="menuScreen" class="live"><div class="menu-in"><div class="menu-titlebox"><div class="menu-kick">1895 — 1960</div><h1 class="menu-title">Автоимперия</h1><p class="menu-sub">экономическая стратегия и гонки на заре автомобиля</p></div></div></div>
+<div id="menuScreen" class="live"><div class="menu-in"><div class="menu-titlebox"><div class="menu-kick">1895 — 2000</div><h1 class="menu-title">Автоимперия</h1><p class="menu-sub">экономическая стратегия и гонки на заре автомобиля</p></div></div></div>
 <script>(function(){var d=document.documentElement,ok=function(){d.classList.add('fonts-ok');};try{document.fonts.load('900 40px "Playfair Display"','АВТОИМПЕРИЯ').then(ok,ok);}catch(e){ok();}setTimeout(ok,2500);})();</script>
 <nav class="bar-nav" hidden>
   <div class="in">
@@ -2983,6 +2983,54 @@ const R2K_NEW=[
   P('kankkunen','Юха Канккунен','Финляндия',1983,2000,0.95,['Toyota','Peugeot','Lancia','Ford'],'Четырёхкратный чемпион мира по ралли');
   P('sainz','Карлос Сайнс','Испания',1987,2000,0.94,['Ford','Toyota','Lancia'],'Чемпион мира по ралли 1990 и 1992 годов');
   P('makinen','Томми Мякинен','Финляндия',1987,2000,0.96,['Lancia','Ford'],'Четыре титула чемпиона мира по ралли подряд — 1996–1999 годы');}
+
+/* ===== 0.73: ГОНКИ ПО ГОДАМ — ДИСТАНЦИЯ, ПОКРЫТИЕ, МЕСТО (слово автора 8 декабря 2026: «ляпы, которые я нашёл в гонках…
+   уточнить нужно карты всех исторических гонок, не только этих») =====
+   Что было не так. У гонки, которая идёт десятилетиями, в календаре одна запись на все годы — и карточка 1952 года показывала
+   то, что верно для первого года: «12 часов Себринга» — 1 600 км и сутки езды, «Индианаполис» — кирпич и семь часов, «Тарга» —
+   круг в 148 км, Гран-при Германии 1990 года — «Северная петля Нюрбургринга».
+   Здесь — то, что у гонки менялось по годам; рассказ и старт по эпохам — в 41c2-eras73.js, карта по месту — там же (REAL_RACES).
+   Сверено 8 декабря 2026 по справочным страницам (английская Википедия):
+     • «12 Hours of Sebring» — дистанция победителя по годам; 1974 — гонки не было;
+     • «List of 24 Hours of Le Mans winners» — дистанция победителя по годам;
+     • «Targa Florio» — дистанция и время победителя по годам; круги: Большой ≈148 км (1906–1911, 1931), вокруг острова 979 км
+       (1912–1914) и 1 080 км (1948–1950), Средний 108 км (1919–1930), Малый 72 км (1932–1936, с 1951), парк Фаворита в Палермо,
+       5,26 км (1937–1940);
+     • «Indianapolis Motor Speedway» — кирпич с осени 1909 года (около 3,2 млн), часть трассы под асфальтом после 1931–1935 годов,
+       остальной кирпич закатан в октябре 1961-го, кроме полосы в ярд на линии старта; едут против часовой стрелки;
+     • «German Grand Prix», «Belgian Grand Prix», «French Grand Prix» — место гонки по годам.
+   НЕ сверено (взято как было или по памяти, помечено в журнале): год, с которого кирпич Индианаполиса считаем асфальтом (1936);
+   час старта в Себринге; место Гран-при Италии 1980 года (Имола). */
+const KM_Y73={
+  lemans:{1923:2210,1924:2077,1925:2234,1926:2552,1927:2370,1928:2669,1929:2844,1930:2931,1931:3018,1932:2954,1933:3144,1934:2887,1935:3007,1937:3288,1938:3181,1939:3355,
+    1949:3178,1950:3465,1951:3611,1952:3734,1953:4088,1954:4061,1955:4135,1956:4035,1957:4397,1958:4102,1959:4348,1960:4218,1961:4477,1962:4451,1963:4562,1964:4695,1965:4677,1966:4843,1967:5233,1968:4453,1969:4998,
+    1970:4608,1971:5335,1972:4691,1973:4854,1974:4607,1975:4596,1976:4770,1977:4672,1978:5045,1979:4174,1980:4608,1981:4825,1982:4899,1983:5048,1984:4900,1985:5089,1986:4973,1987:4792,1988:5333,1989:5265,
+    1990:4882,1991:4923,1992:4787,1993:5100,1994:4686,1995:4056,1996:4814,1997:4910,1998:4784,1999:4983},
+  sebring:{1952:1213,1953:1448,1954:1406,1955:1523,1956:1624,1957:1649,1958:1674,1959:1573,1960:1640,1961:1741,1962:1724,1963:1749,1964:1791,1965:1640,1966:1908,1967:1992,1968:1983,1969:2000,
+    1970:2075,1971:2176,1972:2167,1973:1891,1975:1992,1976:1925,1977:1958,1978:2008,1979:2000,1980:2117,1981:2050,1982:2042,1983:1766,1984:2057,1985:2198,1986:2245,1987:1971,1988:2103,1989:2183,
+    1990:1991,1991:1774,1992:2144,1993:1370,1994:1947,1995:1548,1996:1935,1997:1628,1998:1925,1999:1864},
+  targa:{1906:446,1907:446,1908:446,1909:149,1910:298,1911:446,1912:979,1913:979,1914:979,1919:432,1920:432,1921:432,1922:432,1923:432,1924:432,1925:540,1926:540,1927:540,1928:540,1929:540,1930:540,
+    1931:584,1932:574,1933:504,1934:432,1935:432,1936:144,1937:316,1938:172,1939:228,1940:228,1948:1080,1949:1080,1950:1080,1951:576,1952:576,1953:576,1954:576,1955:936,1956:720,1957:359,1958:1008,1959:1008,
+    1960:720,1961:720,1962:720,1963:720,1964:720,1965:720,1966:720,1967:720,1968:720,1969:720,1970:792,1971:792,1972:792,1973:792}};
+// «Тарга Флорио»: время победителя, часы (та же страница); 1957 — гонка на регулярность, времени победителя нет
+const TARGA_H73={1906:9.5,1907:8.3,1908:7.8,1909:2.7,1910:6.3,1911:9.5,1912:23.6,1913:19.3,1914:16.9,1919:7.9,1920:8.5,1921:7.4,1922:6.8,1923:7.3,1924:6.5,1925:7.5,1926:7.3,1927:7.6,1928:7.3,1929:7.3,1930:6.9,
+  1931:9,1932:7.3,1933:6.6,1934:6.2,1935:5.5,1936:2.1,1937:2.9,1938:1.5,1939:1.7,1940:1.6,1948:12.2,1949:13.3,1950:12.4,1951:7.5,1952:7.2,1953:7.1,1954:6.4,1955:9.7,1956:7.9,1958:10.6,1959:11,
+  1960:7.6,1961:7,1962:7,1963:6.9,1964:7.2,1965:7,1966:7.3,1967:6.6,1968:6.5,1969:6.1,1970:6.6,1971:6.6,1972:6.5,1973:6.9};
+// круг «Тарги» по годам, км (для подписи к карте: в игре едут участок круга)
+function targaLap73(y){return y<=1911||y===1931?148:y<=1914?979:y<=1930?108:y<=1936?72:y<=1940?5.26:y<=1950?1080:72;}
+// где проходил Гран-при: Германии и Бельгии — когда гонка шла НЕ на старых дорожных трассах, у которых есть карта местности
+const DEGP_NORD73=y=>(y>=1927&&y<=1958&&y!==1930&&y!==1955)||(y>=1961&&y<=1969)||(y>=1971&&y<=1976);
+const DEGP_AT73=y=>y===1926||y===1959?'АФУС, Берлин':y===1960?'Нюрбургринг, Южная петля':DEGP_NORD73(y)?'Нюрбургринг, Северная петля':y===1985?'Нюрбургринг, новая трасса Гран-при':'Хоккенхаймринг';
+const BEGP_AT73=y=>y<=1970&&y!==1946?'Спа-Франкоршам, старый круг по дорогам Арденн':y===1946?'Брюссель, Буа-де-ла-Камбр':y===1972||y===1974?'Нивель':y===1983||y>=1985?'Спа-Франкоршам, новый семикилометровый круг':'Зольдер';
+const GPACF_AT73=y=>({1906:'Ле-Ман',1907:'Дьепп',1908:'Дьепп',1913:'Амьен',1922:'Страсбург',1923:'Тур',1925:'Монлери',1926:'Мирамас',1927:'Монлери',1928:'Сен-Годенс (Комменж)',1929:'Ле-Ман',1930:'По',1931:'Монлери',1932:'Реймс',
+  1938:'Реймс',1939:'Реймс',1947:'Лион',1952:'Руан',1957:'Руан',1962:'Руан',1964:'Руан',1965:'Шарад (Клермон-Ферран)',1967:'Ле-Ман, круг «Бугатти»',1968:'Руан',1969:'Шарад (Клермон-Ферран)',1970:'Шарад (Клермон-Ферран)',
+  1972:'Шарад (Клермон-Ферран)',1974:'Дижон',1977:'Дижон',1979:'Дижон',1981:'Дижон',1984:'Дижон'}[y]||(y>=1933&&y<=1937?'Монлери':y>=1948&&y<=1966?'Реймс':y>=1971&&y<=1990?'Поль Рикар':y>=1991?'Маньи-Кур':''));
+(()=>{RACES.forEach(rc=>{const K=KM_Y73[rc.id];if(K&&K[rc.y])rc.km=K[rc.y];
+    if(rc.id==='sebring')rc.terr='concrete';                       // бетон взлётных полос (так и в рассказе о гонке)
+    if(rc.id==='indy'&&rc.y>=1936)rc.terr='asphalt';
+    if(rc.id==='degp'&&!DEGP_NORD73(rc.y))rc.track=undefined;      // не «Северная петля»: ни её характера, ни её карты
+    if(rc.id==='targa'&&rc.y>=1937&&rc.y<=1940)rc.track=undefined; // кольцо в парке Палермо, а не горы Мадоние
+  });})();
 
 /* ================= HISTORY DATA: markets, prices, wages, competitors ================= */
 // Все деньги — доллары США того времени. Опорные годы, между ними — интерполяция.
@@ -10328,7 +10376,7 @@ function offerNo(ev){if(!EV_OFFER.test(ev.kicker||'')||ev.must)return null;const
 /* 'stop' — остановить игру; 'quiet' — в заметки месяца; 'offer' — предложение: ждёт в «Делах» до конца месяца */
 function evClass(s,ev,paper){if(!evIsNews(ev))return offerNo(ev)?'offer':'stop';
   const k=ev.kicker||'';
-  if(k==='Выставка')return /золото/.test(ev.deck||'')?'stop':'quiet';
+  if(k==='Выставка')return ev.loud||/золото/.test(ev.deck||'')?'stop':'quiet';/* 0.73: приз «Лучшая машина» и любая медаль — тоже газетой */
   if(k==='Итоги года · по версии прессы')return 'quiet';
   if(ev.cel||ev.world||ev.saga||ev.duel||ev.dc||ev.mean||ev.mark||ev.loud)return 'stop';
   if(!s.played51)return 'stop';/* до первого хода: вступление и рассказ об основании фирмы — не «заметки» */
@@ -10337,7 +10385,7 @@ function evClass(s,ev,paper){if(!evIsNews(ev))return offerNo(ev)?'offer':'stop';
   if(paper&&!k&&!ev.own)return 'stop';/* хроника эпохи: «Мотор вместо лошади», «Ревущие двадцатые» */
   return s.stopM===mi(s)?'quiet':'stop';}
 function digestAdd(s,P){s.digest=s.digest||[];P.t=mi(s);s.digest.unshift(P);if(s.digest.length>60)s.digest.length=60;
-  if(typeof pendingToasts!=='undefined')pendingToasts.push('📰 '+(P.kicker?P.kicker+': ':'')+P.title);}
+  if(typeof pendingToasts!=='undefined')pendingToasts.push(P.kicker==='Выставка'&&P.deck?'🏛 '+P.title+' — '+String(P.deck).replace(/^Стенд «[^»]*»: /,''):'📰 '+(P.kicker?P.kicker+': ':'')+P.title);}/* 0.73: об итоге выставки — сразу в строке, а не «откройте заметку» */
 function digestNow(s){const t=mi(s);return (s.digest||[]).filter(d=>t-d.t<=2);}
 /* открыть заметку целиком — как обычную газету (игрок сам попросил, так что это не «остановка») */
 function digestRead(i){const s=G,d=(s.digest||[])[+i];if(!d)return;d.read=1;s.pending.unshift(Object.assign({},d,{choices:[['Закрыть','ok']],fromDigest:1}));render();}
@@ -10369,7 +10417,7 @@ function showAutoInvite(s,sh){const pol=showPol(s),hc=SHOW_HOST[sh.h].c,home=hc=
   const tier=pol==='auto'?showAutoTier(s,sh):0;s.showNow=sh.id;showBook(s,'show'+tier);
   if(tier)addLog(`Выставки ведёт управляющий: ${showName(sh)} — ${SHOW_TIER[tier].n.toLowerCase()}.`,'hist');return true;}
 function showPolCard(s){if(!s.shows||!Object.keys(s.shows).length)return '';const p=showPol(s);
-  return `<section class="card" id="showpol"><div class="label">Выставки — ${esc(SHOW_POL[p])}</div><div class="chips" style="margin-top:6px">${Object.keys(SHOW_POL).map(k=>`<button class="chip${p===k?' on':''}" data-act="showPol" data-v="${k}">${esc(SHOW_POL[k][0].toUpperCase()+SHOW_POL[k].slice(1))}</button>`).join('')}</div><p class="small muted" style="margin-top:6px">Управляющий берёт стенд по средствам: малый — если он не дороже восьмой части кассы, большой — двенадцатой, павильон на всемирной выставке — двадцать пятой. Об итогах пишет в заметках месяца; газета выходит, только если стенд взял золото.</p></section>`;}
+  return `<section class="card" id="showpol"><div class="label">Выставки — ${esc(SHOW_POL[p])}</div><div class="chips" style="margin-top:6px">${Object.keys(SHOW_POL).map(k=>`<button class="chip${p===k?' on':''}" data-act="showPol" data-v="${k}">${esc(SHOW_POL[k][0].toUpperCase()+SHOW_POL[k].slice(1))}</button>`).join('')}</div><p class="small muted" style="margin-top:6px">Управляющий берёт стенд по средствам: малый — если он не дороже восьмой части кассы, большой — двенадцатой, павильон на всемирной выставке — двадцать пятой. Газета выходит, когда стенд взял медаль или приз «Лучшая машина»; о прочих итогах — строка внизу экрана и заметка месяца, а все стенды и награды — на «Рынке», «Выставки».</p></section>`;}
 /* ================= ГЛАВНОЕ — КРУПНО =================
    Автор: важное написано мелким текстом, приходится искать глазами, что хорошего или плохого произошло.
    Под заголовком — вывод крупно и в цвете (зелёный — хорошо, красный — плохо); если заметка зовёт на вкладку — кнопка туда. */
@@ -11583,7 +11631,7 @@ function whySnap(md,s){const c=s.country,g=segOf(md),ec=econ(s.y,s.m,c);let tar=
     sc:scandalEffect(md,s),used:usedPen(md,c,s),rep:s.rep,age:(mi(s)-(md.launched||0))/12,dl:dealerCount(s,c)||1,q:(()=>{try{return classScore(md,s);}catch(_){return 1;}})()};}
 
 /* ---------- всё за месяц ---------- */
-function econMonth(s,r){try{turnover(s,r);}catch(e){console.warn(e);}try{promoClean(s);}catch(e){console.warn(e);}try{rivalsRespond(s,r);}catch(e){console.warn(e);}try{poachMonth(s,r);}catch(e){console.warn(e);}
+function econMonth(s,r){/* 0.73 (по следам аудита, STAFF-01): текучесть уже посчитана в ходе месяца до прибыли (13-turn.js); второй вызов здесь удваивал строку «Текучесть» в отчёте — в прибыль шла одна сумма, на экране стояла двойная */try{promoClean(s);}catch(e){console.warn(e);}try{rivalsRespond(s,r);}catch(e){console.warn(e);}try{poachMonth(s,r);}catch(e){console.warn(e);}
   try{qualityMonth(s);}catch(e){console.warn(e);}try{salesWhy(s);}catch(e){console.warn(e);}}
 /* ---------- 0.32: спасение банкирами ----------
    Компания стоит много, а касса провалилась ниже предела (банк требует кредит назад в спад, крах): синдикат банкиров
@@ -11796,8 +11844,9 @@ function slotDbAll(){return slotDb().then(db=>new Promise(ok=>{if(!db){ok({});re
 function slotsInit(){return slotDbAll().then(all=>{for(const k in all)SLOT_MEM[k]=all[k];
   SLOTS.forEach(k=>{if(k==='auto')return;try{const t=localStorage.getItem(slotKey(k));if(t&&!SLOT_MEM[k]){SLOT_MEM[k]=t;slotDbPut(k,t).then(okk=>{if(okk)try{localStorage.removeItem(slotKey(k));}catch(_){}});}}catch(_){}});
   if(typeof slotsReady==='function')try{slotsReady();}catch(_){}}).catch(()=>{});}
-function save(){if(!G)return;try{localStorage.setItem(slotKey('auto'),JSON.stringify(G));localStorage.setItem(SAVE_PREFIX+'last','auto');}catch(e){}}
-function saveTo(k){if(!G)return false;try{G.savedAt=Date.now();const txt=JSON.stringify(G);if(k==='auto'){localStorage.setItem(slotKey(k),txt);}else{SLOT_MEM[k]=txt;slotDbPut(k,txt).then(ok=>{if(!ok)try{localStorage.setItem(slotKey(k),txt);}catch(_){}});}
+let SAVE_WARN73=0;/* 0.73 (аудит, SAVE-02): автосохранение молча глотало ошибку записи — игрок узнавал о ней, потеряв партию. Теперь — предупреждение (раз за запуск) */
+function save(){if(!G)return;try{localStorage.setItem(slotKey('auto'),JSON.stringify(G));localStorage.setItem(SAVE_PREFIX+'last','auto');SAVE_WARN73=0;}catch(e){if(!SAVE_WARN73){SAVE_WARN73=1;try{if(typeof toast==='function')toast('Автосохранение не записалось: в памяти браузера нет места. Откройте сохранения в меню ☰ и скопируйте код сохранения — так партия не пропадёт.');}catch(_){}}}}
+function saveTo(k){if(!G)return false;try{G.savedAt=Date.now();const txt=JSON.stringify(G);if(k==='auto'){localStorage.setItem(slotKey(k),txt);}else{SLOT_MEM[k]=txt;slotDbPut(k,txt).then(ok=>{if(!ok)try{localStorage.setItem(slotKey(k),txt);}catch(_){try{if(typeof toast==='function')toast('Сохранение не записалось: в памяти браузера нет места. Партия цела, но этот слот пропадёт, когда вы закроете игру.');}catch(__){}}});}/* 0.72 (аудит): о неудаче записи слота игрок теперь узнаёт */
   try{localStorage.setItem(SAVE_PREFIX+'last',k);}catch(_){}return true;}catch(e){return false;}}
 function slotRaw(k){try{const t=k==='auto'?localStorage.getItem(slotKey(k)):(SLOT_MEM[k]||localStorage.getItem(slotKey(k)));const x=JSON.parse(t||'null');if(x&&x.v===8)return x;}catch(e){}return null;}
 function slotInfo(k){const x=slotRaw(k);return x?{company:x.company,y:x.y,m:x.m,cash:x.cash,pioneer:x.pioneer,country:x.country,over:x.over,at:x.savedAt,dir:x.lines&&!x.lines.car&&x.lines.air?'air':x.lines&&!x.lines.car&&x.lines.moto?'moto':'car'}:null;}
@@ -13284,24 +13333,40 @@ function patEvent(s,key){const a=key.split(':'),id=a[2];if(a[1]==='lic'||a[1]===
 /* ---------- скидка держателю ---------- */
 function patCostK(x,s){const m=s&&s.pat&&s.pat.me&&s.pat.me[x.id];return m&&mi(s)<m.until?1-PAT_ROY:1;}
 /* ---------- карточка «Патенты» в КБ ---------- */
-function patCardHTML(s){const P=patInit(s),t=mi(s),yEnd=u=>1895+Math.floor(u/12),rows=[];
-  const mine=Object.keys(P.me).map(id=>[patPart(id),P.me[id]]).filter(([x,m])=>x&&t<m.until);
-  mine.forEach(([x,m])=>{const inc=patIncome(s,x),suit=P.suits.some(q=>q.id===x.id);rows.push(`<div class="race-item"><b>${esc(x.name)}</b> <span class="pill good">ваш патент до ${yEnd(m.until)}</span>
-    <p class="small muted">${m.first?'Вы были первыми.':'Куплен.'} Узел вам дешевле на ${Math.round(PAT_ROY*100)} %. ${m.mode==='open'?`Делитесь: отчисления отрасли — ${inc>0?money(Math.round(inc))+' в месяц':'пока никто не ставит'}.`:`Не делитесь: часть фирм ставит узел без спроса — накопилось ${money(Math.round(m.acc||0))}.`}${suit?' Иск в суде.':''}</p>
-    <div class="btns"><button class="btn sm" data-act="patMode" data-k="${x.id}">${m.mode==='open'?'Перестать делиться':'Делиться со всеми'}</button>${m.mode!=='open'&&m.acc>0?`<button class="btn sm primary" data-act="patAsk" data-k="${x.id}">Потребовать плату · ${money(Math.round(m.acc))}</button><button class="btn sm" data-act="patSue" data-k="${x.id}" ${suit?'disabled':''}>В суд · втрое, через год</button>`:''}</div></div>`);});
-  const claim=[];for(const k in OWN_CAT)OWN_CAT[k].arr().forEach(x=>{if(patCanClaim(s,x))claim.push(x);});
-  claim.forEach(x=>rows.push(`<div class="race-item"><b>${esc(x.name)}</b> <span class="pill">вы первые: в истории — с ${x.y} года</span><div class="btns"><button class="btn sm primary" data-act="patClaim" data-k="${x.id}">Запатентовать · ${money(ownPatCost(s))}</button></div></div>`));
+/* 0.73 (слово автора 8 декабря 2026: «список патентов без конца раскрывается и занимает огромное место, спрячь их подальше,
+   мне они больше нужны для формирования новой модели»). Было: раздел внутри карточки КБ, вверху «Моделей», и раскрывался сам,
+   стоило появиться хоть одному своему патенту. Стало: отдельная карточка в самом низу «Моделей», свёрнута, пока игрок сам её не
+   откроет (и помнит это); свои патенты — по строке на узел. То, что требует решения (можно запатентовать, нарушители задолжали),
+   приходит советом с кнопкой; чей патент на узел — по-прежнему видно в конструкторе модели под выбранным узлом. */
+const PAT_ROWS=8;
+function patTodo(s){const P=patInit(s),t=mi(s),claim=[],due=[];for(const k in OWN_CAT)OWN_CAT[k].arr().forEach(x=>{if(patCanClaim(s,x))claim.push(x);});
+  Object.keys(P.me).forEach(id=>{const m=P.me[id],x=patPart(id);if(x&&t<m.until&&m.mode!=='open'&&m.acc>0&&!P.suits.some(q=>q.id===id))due.push([x,m]);});
+  due.sort((a,b)=>b[1].acc-a[1].acc);return {claim,due};}
+function patCardHTML(s){const P=patInit(s),t=mi(s),yEnd=u=>1895+Math.floor(u/12),TD=patTodo(s);
+  const mine=Object.keys(P.me).map(id=>[patPart(id),P.me[id]]).filter(([x,m])=>x&&t<m.until).sort((a,b)=>b[1].until-a[1].until);
+  let inc=0;mine.forEach(([x,m])=>{if(m.mode==='open')inc+=patIncome(s,x);});
   const used=new Set();(s.models||[]).forEach(m=>{if(m.status!=='off')for(const k in OWN_CAT)used.add(m[k]);});const sale=[];
-  for(const k in OWN_CAT)OWN_CAT[k].arr().forEach(x=>{if(x.moto||x.own)return;const H=patHolder(s,x);if(H&&H.anon&&patForSale(x)){const inc=patIncome(s,x);if(inc>0||used.has(x.id))sale.push([x,inc]);}});
-  sale.sort((a,b)=>(used.has(b[0].id)-used.has(a[0].id))||b[1]-a[1]).slice(0,6).forEach(([x,inc])=>{const c=patPrice(s,x);rows.push(`<div class="race-item"><b>${esc(x.name)}</b> <span class="pill muted">продаётся · до ${yEnd(patUntil(x))}</span>
-    <p class="small muted">${used.has(x.id)?'Стоит на ваших машинах. ':''}Отчисления отрасли — ${money(Math.round(inc))} в месяц (оценка игры: по лицензии узел ставит пятая часть отрасли, пока он в ходу).</p><div class="btns"><button class="btn sm" data-act="patBuy" data-k="${x.id}" ${s.cash<c?'disabled':''}>Купить патент · ${money(c)}</button></div></div>`);});
-  P.fn.filter(N=>t<N.until).slice(-6).reverse().forEach(N=>{const x=patNodeMine(s,N),f=x&&x.f61;rows.push(`<div class="race-item"><b>${esc(N.x.name)}</b> <span class="pill ${N.share?'good':'warn'}">${esc(N.firm)} · ${N.share?'делится':'не делится'} · до ${yEnd(N.until)}</span>
-    <p class="small muted">${esc(N.what)}. ${f?(f.how==='lic'?'У вас по лицензии — в конструкторе.':f.free?'Патент признан недействительным — узел ваш без отчислений.':`У вас без лицензии: долг перед фирмой — ${money(Math.round(f.acc||0))}${f.court?', дело в суде':''}.`):''}</p>
-    ${x?'':`<div class="btns">${N.share?`<button class="btn sm" data-act="patLic" data-k="${N.id}">Лицензия · ${money(patLicFee(s))}</button>`:`<button class="btn sm" data-act="patCopy" data-k="${N.id}">Скопировать без спроса · ${money(ownPatCost(s)*2)}</button>`}</div>`}</div>`);});
-  if(!rows.length)return `<details class="card" id="sec-pat"><summary><b>📜 Патенты</b> <span class="small muted">— пока нечего покупать и нечего защищать</span></summary><p class="small muted" style="margin-top:6px">Узел первые ${PAT_Y} лет под патентом; отчисления держателю (${Math.round(PAT_ROY*100)} % цены узла) уже в его цене. Сделаете узел в КБ раньше его года по истории — патент будет ваш.</p></details>`;
-  return `<details class="card" id="sec-pat" ${mine.length||claim.length?'open':''}><summary><b>📜 Патенты</b> <span class="small muted">— ваших ${mine.length}${claim.length?`, можно взять ${claim.length}`:''}, продаётся ${Math.min(6,sale.length)}, узлов соперников ${P.fn.filter(N=>t<N.until).length}</span></summary>
-    <p class="small muted" style="margin-top:6px">Узел первые ${PAT_Y} лет под патентом; отчисления держателю (${Math.round(PAT_ROY*100)} % цены узла) уже в его цене. Патент у того, кто первый. Чужой закрытый узел можно скопировать — но держатель вправе потребовать плату или пойти в суд; то же право у вас.</p>
-    <div class="stack" style="margin-top:8px">${rows.join('')}</div></details>`;}
+  for(const k in OWN_CAT)OWN_CAT[k].arr().forEach(x=>{if(x.moto||x.own)return;const H=patHolder(s,x);if(H&&H.anon&&patForSale(x)){const i=patIncome(s,x);if(i>0||used.has(x.id))sale.push([x,i]);}});
+  sale.sort((a,b)=>(used.has(b[0].id)-used.has(a[0].id))||b[1]-a[1]);
+  const fn=P.fn.filter(N=>t<N.until);
+  const sum=[`ваших ${mine.length}`,inc>0?`отчисления ${money(Math.round(inc))} в месяц`:'',TD.claim.length?`можно взять ${TD.claim.length}`:'',TD.due.length?`долг нарушителей — ${TD.due.length}`:'',sale.length?`продаётся ${Math.min(4,sale.length)}`:'',fn.length?`узлов соперников ${fn.length}`:''].filter(Boolean).join(' · ');
+  const todo=[];
+  TD.claim.forEach(x=>todo.push(`<div class="row small" style="margin-top:6px;gap:6px;align-items:center"><span style="flex:1"><b>${esc(x.name)}</b> — вы первые: в истории с ${x.y} года</span><button class="btn sm primary" data-act="patClaim" data-k="${x.id}" ${s.cash<ownPatCost(s)?'disabled':''}>Запатентовать · ${money(ownPatCost(s))}</button></div>`));
+  TD.due.forEach(([x,m])=>todo.push(`<div class="row small" style="margin-top:6px;gap:6px;align-items:center;flex-wrap:wrap"><span style="flex:1"><b>${esc(x.name)}</b> — ставят без спроса, накопилось ${money(Math.round(m.acc))}</span><button class="btn sm primary" data-act="patAsk" data-k="${x.id}">Потребовать</button><button class="btn sm" data-act="patSue" data-k="${x.id}">В суд · втрое, через год</button></div>`));
+  const all=isOpen('patall',false),rowsM=(all?mine:mine.slice(0,PAT_ROWS)).map(([x,m])=>{const i=patIncome(s,x),suit=P.suits.some(q=>q.id===x.id);
+    return `<div class="row small" style="margin-top:4px;gap:6px;align-items:center"><span style="flex:1">${esc(x.name)} <span class="muted">· до ${yEnd(m.until)} · ${m.mode==='open'?(i>0?money(Math.round(i))+' в мес.':'отрасль пока не ставит'):'не делитесь'}${suit?' · иск в суде':''}</span></span><button class="linkbtn small" data-act="patMode" data-k="${x.id}">${m.mode==='open'?'не делиться':'делиться'}</button></div>`;}).join('');
+  const rowsS=sale.slice(0,4).map(([x,i])=>{const c=patPrice(s,x);return `<div class="row small" style="margin-top:4px;gap:6px;align-items:center"><span style="flex:1">${esc(x.name)} <span class="muted">· до ${yEnd(patUntil(x))} · ${used.has(x.id)?'стоит на ваших машинах · ':''}${money(Math.round(i))} в мес. (оценка игры)</span></span><button class="btn sm" data-act="patBuy" data-k="${x.id}" ${s.cash<c?'disabled':''}>Купить · ${money(c)}</button></div>`;}).join('');
+  const rowsF=fn.slice().reverse().sort((a,b)=>(patNodeMine(s,b)?1:0)-(patNodeMine(s,a)?1:0)).slice(0,6).map(N=>{/* сначала те, что уже стоят у вас, потом новые */const x=patNodeMine(s,N),f=x&&x.f61;return `<div class="row small" style="margin-top:4px;gap:6px;align-items:center"><span style="flex:1">${esc(N.x.name)} <span class="muted">· ${esc(N.firm)} · ${N.share?'делится':'не делится'} · до ${yEnd(N.until)}${f?(f.how==='lic'?' · у вас по лицензии':f.free?' · патент недействителен, узел ваш':` · у вас без лицензии, долг ${money(Math.round(f.acc||0))}${f.court?', дело в суде':''}`):''}</span></span>${x?'':N.share?`<button class="btn sm" data-act="patLic" data-k="${N.id}">Лицензия · ${money(patLicFee(s))}</button>`:`<button class="btn sm" data-act="patCopy" data-k="${N.id}">Скопировать · ${money(ownPatCost(s)*2)}</button>`}</div>`;}).join('');
+  const body=`<p class="small muted" style="margin-top:6px">Узел первые ${PAT_Y} лет под патентом; отчисления держателю (${Math.round(PAT_ROY*100)} % цены узла) уже в его цене. Патент у того, кто первый. Чей патент на узел и что с ним можно сделать — в конструкторе модели, под выбранным узлом.</p>
+    ${todo.length?`<div class="label" style="margin-top:8px">Требует решения</div>${todo.join('')}`:''}
+    ${mine.length?`<div class="label" style="margin-top:10px">Ваши патенты · ${mine.length}</div>${rowsM}${mine.length>PAT_ROWS?`<button class="linkbtn small" style="margin-top:6px" data-act="fold" data-k="patall" data-def="0">${all?'свернуть список':`показать все ${mine.length}`}</button>`:''}`:''}
+    ${rowsS?`<div class="label" style="margin-top:10px">Продаются</div>${rowsS}`:''}
+    ${rowsF?`<div class="label" style="margin-top:10px">Узлы соперников</div>${rowsF}`:''}
+    ${!todo.length&&!mine.length&&!rowsS&&!rowsF?'<p class="small muted" style="margin-top:6px">Пока нечего покупать и нечего защищать. Сделаете узел в КБ раньше его года по истории — патент будет ваш.</p>':''}`;
+  return foldCard('pat',false,'📜 Патенты',body,sum||'пока нечего покупать и нечего защищать');}
+// советы помощника: то, что в патентах требует решения
+function patAdvice(s,add){const TD=patTodo(s);if(TD.claim.length){const x=TD.claim[0];add(64,'📜',`Вы первые: «${x.name}» в истории появится только в ${x.y} году. Патент — ${PAT_Y} лет: узел вам дешевле на ${Math.round(PAT_ROY*100)} %, отрасль платит отчисления.${TD.claim.length>1?` Таких узлов ещё ${TD.claim.length-1}.`:''}`,s.cash>=ownPatCost(s)?`Запатентовать · ${money(ownPatCost(s))}`:null,s.cash>=ownPatCost(s)?()=>{patClaim(s,x.id);}:null,'models');}
+  if(TD.due.length){const [x,m]=TD.due[0];if(m.acc>=ownPatCost(s)*0.5)add(50,'📜',`Ваш закрытый патент «${x.name}» ставят без спроса: накопилось ${money(Math.round(m.acc))}. Можно потребовать плату сейчас или подать в суд — втрое, через год.`,'Потребовать плату',()=>{patAsk(s,x.id);},'models');}}
 /* ---------- патенты в конструкторе модели (слово автора 7 декабря 2026: «удобно делать это в КБ и при формировании модели») ---------- */
 // значок на кнопке узла: 📜 — под чужим патентом, 📜✓ — патент ваш
 function patMark(s,x){if(!x||!x.id)return '';if(x.f61)return x.f61.how==='lic'||x.f61.free?' 📜':' ⚠📜';const H=patPart(x.id)?patHolder(s,x):null;return H?(H.me?' 📜✓':' 📜'):(patPart(x.id)&&patCanClaim(s,x)?' 📜?':'');}
@@ -13309,7 +13374,7 @@ function patMark(s,x){if(!x||!x.id)return '';if(x.f61)return x.f61.how==='lic'||
 function patDesignHTML(s,x,k){if(!OWN_CAT[k]||k==='b')return '';const P=patInit(s),t=mi(s),yEnd=u=>1895+Math.floor(u/12),btn=(v,id,l,pr,dis)=>`<button class="btn sm${pr?' primary':''}" data-act="patD" data-v="${v}" data-k="${id}" ${dis?'disabled':''}>${l}</button>`;let h='';
   if(x&&x.f61){const f=x.f61;h=f.how==='lic'?`📜 Узел фирмы ${esc(f.firm)} — по лицензии, отчисления в цене (патент до ${yEnd(f.until)}).`:f.free?`📜 Патент ${esc(f.firm)} признан недействительным — отчислений нет.`:`⚠📜 Узел фирмы ${esc(f.firm)} стоит без лицензии: с каждой машины копится долг (сейчас ${money(Math.round(f.acc||0))}); в январе фирма потребует плату.`;}
   else if(x&&patPart(x.id)){const H=patHolder(s,x);
-    if(H&&H.me){const m=H.m,inc=patIncome(s,x);h=`📜✓ Патент ваш до ${yEnd(m.until)}: узел дешевле на ${Math.round(PAT_ROY*100)} %. ${m.mode==='open'?`Делитесь — ${inc>0?money(Math.round(inc))+' в месяц':'отрасль его пока не ставит'}.`:`Не делитесь — долг нарушителей ${money(Math.round(m.acc||0))} (взыскать — в КБ, «Патенты»).`} ${btn('mode',x.id,m.mode==='open'?'Перестать делиться':'Делиться')}`;}
+    if(H&&H.me){const m=H.m,inc=patIncome(s,x);h=`📜✓ Патент ваш до ${yEnd(m.until)}: узел дешевле на ${Math.round(PAT_ROY*100)} %. ${m.mode==='open'?`Делитесь — ${inc>0?money(Math.round(inc))+' в месяц':'отрасль его пока не ставит'}.`:`Не делитесь — долг нарушителей ${money(Math.round(m.acc||0))} (взыскать — «Модели», внизу «Патенты»).`} ${btn('mode',x.id,m.mode==='open'?'Перестать делиться':'Делиться')}`;}
     else if(patCanClaim(s,x))h=`📜? Вы первые: в истории узел появится в ${x.y} году. ${btn('claim',x.id,'Запатентовать · '+money(ownPatCost(s)),1,s.cash<ownPatCost(s))}`;
     else if(H&&H.firm)h=`📜 Патент фирмы ${esc(H.firm)} до ${yEnd(patUntil(x))}. Отчисления (${Math.round(PAT_ROY*100)} %) — в цене узла; патент не продаётся.`;
     else if(H&&H.anon){const c=patPrice(s,x);h=`📜 Патент изобретателя до ${yEnd(patUntil(x))}. Отчисления (${Math.round(PAT_ROY*100)} %) — в цене узла. ${patForSale(x)?btn('buy',x.id,'Купить патент · '+money(c),0,s.cash<c):'Патент не продаётся.'}`;}}
@@ -13454,6 +13519,12 @@ function adviceList(s){
       add(78,'🔎',`Машин пока покупают мало во всём мире: в стране «${COUNTRIES[home].name}» — ${fmtD(size)} в месяц на все марки, у вас ${fmtD(dem)}. Так было и в истории: дорог нет, мастерских нет, машина — диковинка для богатых. Что поможет: ${parts.join('; ')}.`,rcN?'К гонкам':'Понятно',rcN?()=>{tab='race';window.scrollTo(0,0);}:()=>{tipHideKey(s,'🔎|early',1200);},'market');}}
   // 0.32: мотоциклы — мотоцех, путь к автомобилю, переносы технологий
   try{motoAdvice(s,add);}catch(e){console.warn('moto advice',e);}
+  // 0.73: госзаказ в мирное время. Армия берёт военную технику после приёмки на полигоне (итог от 100 — первая партия);
+  // совет был только в войну, а в мирные годы о такой возможности игрок узнавал, лишь сам открыв «Испытания и госзаказы»
+  try{if(act.length&&lineOn(s,'car')&&s.mode!=='racer'&&!isWar(s.y,s.m,s.country)&&typeof kindOpen==='function'&&typeof trMil==='function'){const open=KIND_GRP.mil.kinds.filter(k=>kindOpen(k,s));
+      if(open.length&&!(s.models||[]).some(m=>(m.status==='prod'||m.status==='dev')&&trMil(m))){const pool=open.reduce((x,k)=>x+kindPool(k,s),0),dc=devCost({...rivalDesign(open[0],s.y)},s);
+        if(pool>=1&&s.cash>dc*2)add(48,'🪖',`Госзаказ: армия покупает военную технику (${open.map(k=>(KIND_NEW[k]&&KIND_NEW[k].n||k).toLowerCase()).slice(0,3).join(', ')}) — около ${fmtD(pool)} в месяц, после приёмки на полигоне; с итогом от 100 — сразу первая партия. У вас такой техники нет.`,'Конструктор',()=>openKindStep('mil'),'models');}}}catch(e){console.warn('mil advice',e);}
+  try{if(typeof patAdvice==='function'&&lineOn(s,'car'))patAdvice(s,add);}catch(e){console.warn('pat advice',e);}   // 0.73: патенты — только то, что требует решения
   // КБ
   const free=rdSlots(s)-rdActive(s).length,pj=free>0&&suggestProject(s);
   if(pj)add(DIF().simple?72:60,'🔧',`Конструкторское бюро ${rdActive(s).length?'может вести ещё один проект':'простаивает'}. Предлагаю: ${pj.kind==='upg'?'улучшить':'построить прототип'} «${pj.name}»${pj.kind==='upg'?' — '+UPG_TXT[pj.ck]:''}.${DIF().simple?' Или выберите деталь сами: «Модели» → «Конструкторское бюро» → «+ Проект».':''}`,`Начать · ${money(rdCost(pj,s))}`,()=>{if(!rdBegin(G,pj))toast('Не хватает денег на опыты: '+money(rdCost(pj,G)));},'models');
@@ -13544,13 +13615,23 @@ function raceAutoLine(s){if(!s||s.mode==='racer'||typeof raceAutoOn!=='function'
   return `<div class="row" style="margin-top:8px;align-items:center;gap:6px;flex-wrap:wrap"><span class="small">🏁 Гонки сезона: ${on?`команда участвует сама — до <b class="num">${money(s.tm.cap)}</b> в год, осталось ${money(raceAutoLeft(s))}`:'по вашей заявке'}</span>
     ${on?`<span class="btnrow" style="gap:4px"><button class="btn small" data-act="raceAutoBud" data-k="-" aria-label="Уменьшить бюджет">−</button><button class="btn small" data-act="raceAutoBud" data-k="+" aria-label="Увеличить бюджет">+</button><button class="linkbtn small" data-act="raceAutoToggle">выключить</button></span>`:`<button class="linkbtn small" data-act="raceAutoToggle">поручить команде</button>`}</div>
     ${T&&T.length?`<p class="small" style="margin-top:4px">Команда в прошлом месяце: ${esc(T.join('; '))}.</p>`:''}`;}
+/* 0.73 (слово автора 8 декабря 2026: «помощник должен подцепить важные действия из других разделов — не только приёмку самолётов
+   военными, но и испытания, и госзаказы: когда появляется такая возможность, пусть предлагает»). Советы об испытаниях, конкурсах
+   и заказах ведомств были и раньше, но в «Делах» видны четыре самых важных, и возможность со сроком проигрывала вечным советам
+   («расширьте салоны», «бюро может вести ещё проект»). Теперь у возможностей свои места: до двух из четырёх — им; тревоги
+   (касса, долг, суд) остаются первыми. */
+function tipOpp(t){return /^(🎖|🏆|🗓|🪖|✉|📜)$/.test(t.icon)||(t.icon==='✈'&&/первого полёта|выбирает/.test(t.text||''));}
+function tipPick(L,n){const top=L.slice(0,n),have=top.filter(tipOpp).length,extra=L.slice(n).filter(tipOpp).slice(0,Math.max(0,2-have));
+  if(!extra.length)return top;const out=top.slice();
+  for(const e of extra){let i=-1;for(let k=out.length-1;k>=0;k--)if(out[k].p<85&&!tipOpp(out[k])){i=k;break;}if(i<0)break;out.splice(i,1);out.push(e);}
+  return out.sort((x,y)=>y.p-x.p);}
 function advisorCard(s,where){
-  const all=adviceList(s),L=where?all.filter(t=>t.tab===where):all,show=L.slice(0,where?1:4),H=s.helperMsg&&s.helperMsg.m===mi(s)?s.helperMsg.list:null;
+  const all=adviceList(s),L=where?all.filter(t=>t.tab===where):all,show=where?L.slice(0,1):tipPick(L,4),H=s.helperMsg&&s.helperMsg.m===mi(s)?s.helperMsg.list:null;
   if(!show.length&&(!H||where)&&(where||!raceAutoLine(s)))return '';TIPS=show;
   // 0.39: «Дела» — что сделать сейчас, кнопкой к действию (одна система для авто, мото и аэро)
   return `<section class="card advisor"><div class="row"><span class="label">📋 Дела${where?'':' и советы'}</span>${helperOn(s)?'<span class="pill good">помощник включён</span>':`<button class="linkbtn small" data-act="helperToggle">поручить рутину помощнику</button>`}</div>
     ${H&&H.length&&!where?`<p class="small good" style="margin-top:6px">Помощник в прошлом месяце: ${esc(H.join('; '))}.</p>`:''}${!where?raceAutoLine(s):''}
-    ${show.map((t,i)=>`<div class="tip"><span class="ic">${t.icon}</span><p class="small">${esc(t.text)}</p>${t.btn&&t.run?`<button class="btn sm primary" data-act="tip" data-k="${i}">${esc(t.btn)}</button>`:''}${tipCanHide(t)?`<button class="tip-x" data-act="tipHide" data-k="${i}" aria-label="Не предлагать год" title="Не предлагать год">✕</button>`:''}</div>`).join('')}
+    ${show.map((t,i)=>`<div class="tip"><span class="ic">${t.icon}</span><p class="small">${!where&&tipOpp(t)&&t.icon!=='✉'?'<span class="pill warn" style="margin-right:4px">возможность</span>':''}${esc(t.text)}</p>${t.btn&&t.run?`<button class="btn sm primary" data-act="tip" data-k="${i}">${esc(t.btn)}</button>`:''}${tipCanHide(t)?`<button class="tip-x" data-act="tipHide" data-k="${i}" aria-label="Не предлагать год" title="Не предлагать год">✕</button>`:''}</div>`).join('')}
     ${!where&&all.length>4?`<p class="small muted" style="margin-top:6px">Ещё дел: ${all.length-4}. Сначала самые важные.</p>`:''}</section>`;}
 // Помощник управляющего: каждый месяц сам делает безопасные вещи — цены, дилеры, цеха, склад, КБ, кредит
 function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models.filter(m=>m.status==='prod'),L=s.last,home=s.country,cs=creditState(s),calm=cs.k==='ok'||cs.k==='war';
@@ -14269,7 +14350,7 @@ function showRun(s,sh,e){e.done=1;const H=SHOW_HOST[sh.h],c=H.c,home=c===s.count
   e.res={orders,dl,rep,medal};
   const rv=showRivals(s,c);
   const rid=REELS['show:'+sh.h]?'show:'+sh.h:'';if(rid)reelUnlock(s,rid);
-  pushEvent({kicker:'Выставка',reel:rid,title:showName(sh),deck:`Стенд «${s.company}»: ${[orders?fmtN(orders)+' заказов':'',dl?'+'+dl+' дилеров':'',medal?{gold:'золото',silver:'серебро',bronze:'бронза'}[medal]:'',aw.length?aw.length+' '+plural(aw.length,'награда','награды','наград'):'','репутация +'+rep].filter(Boolean).join(' · ')}`,cel:medal||aw.length?[medal?'Медаль выставки!':aw[0].title,`«${md.name}» · ${showName(sh)}`,'🥇','medal',(()=>{try{const a=showAwardOf(sh.h,sh.y,s);return a?{award:a,place:medal==='silver'?2:medal==='bronze'?3:1}:null;}catch(_){return null;}})()]:null,img:sh.img&&IMG[sh.img]?sh.img:'',imgCap:sh.img?`${sh.venue} — ${SHOW_HOST[sh.h].name}`:'',carId:md.id,
+  pushEvent({kicker:'Выставка',reel:rid,loud:!!medal||aw.some(a=>a.k==='best')?1:0,title:showName(sh),deck:`Стенд «${s.company}»: ${[medal?{gold:'золото',silver:'серебро',bronze:'бронза'}[medal]:'',aw.length?showAwShort(aw.map(a=>a.k)):'',orders?fmtN(orders)+' '+plural(orders,'заказ','заказа','заказов'):'',dl?'+'+dl+' '+plural(dl,'дилер','дилера','дилеров'):'','репутация +'+rep].filter(Boolean).join(' · ')}`,cel:medal||aw.length?[medal?'Медаль выставки!':aw[0].title,`«${md.name}» · ${showName(sh)}`,'🥇','medal',(()=>{try{const a=showAwardOf(sh.h,sh.y,s);return a?{award:a,place:medal==='silver'?2:medal==='bronze'?3:1}:null;}catch(_){return null;}})()]:null,img:sh.img&&IMG[sh.img]?sh.img:'',imgCap:sh.img?`${sh.venue} — ${SHOW_HOST[sh.h].name}`:'',carId:md.id,
     text:`${showFacts(sh,s)?showFacts(sh,s)+'\n':''}${tier===3?'Павильон марки':big?'Большой стенд':'Малый стенд'} «${s.company}» — «${md.name}»${tier===3&&s.models.filter(m=>m.status==='prod').length>1?' и все модели марки':''}. ${out.join(' ')}\n${rv.length?`Рядом стенды ${rv.map(n=>'«'+n+'»').join(', ')}. `:''}Интерес покупателей к марке продержится несколько месяцев${home?'':' — и не только в этой стране'}.`},true);
   addLog(`${showName(sh)}: ${out.join(' ')}`,'good');}
 // награды выставки: вероятность — от машины, стенда и имени марки; у каждой своя история
@@ -14288,17 +14369,22 @@ function showAwards(s,sh,md,big,S,hadMedal,tier){const H=SHOW_HOST[sh.h],y=sh.y,
   // надёжность (проверочные поездки и испытания)
   {const pr=clamp((st.rel-0.86)*4,0,0.5)*(sh.ver?1.4:1);if(R()<pr)add('rel','Диплом за надёжность',`«${md.name}» прошла испытательный пробег без единой поломки.`,1.5,0.03);}
   return out;}
+/* 0.73 (слово автора 8 декабря 2026: «не вижу результатов выставок… какие-то призы они должны брать!»). Замер на его партии
+   (Форд, 1946–1953): 19 стендов, наград — на каждом, но все отчёты уходили в «Заметки месяца»: газета выходила только с золотой
+   медалью, а медали дают лишь на всемирных выставках. Теперь награды названы в строке итога и в карточке «Выставки». */
+const SHOW_AW={best:'приз «Лучшая машина»',tech:'награда за технику',style:'приз за элегантность',rel:'диплом за надёжность'};
+function showAwShort(L){return (L||[]).map(k=>SHOW_AW[k]||k).join(', ');}
 function showRivals(s,c){const L=(COMPS[c]||[]).filter(cp=>!pkIs(cp,s)&&compAlive(cp,s)).sort((a,b)=>compVol(b,s)-compVol(a,s)).slice(0,3).map(cp=>compName(cp,s));return L;}
 // Карточка на «Рынке»: ближайшие выставки и прошлые стенды
-function showsCard(s){const now=mi(s),up=SHOWS.filter(sh=>showMi(sh)>=now&&showMi(sh)<=now+13&&showRelevant(sh,s)).slice(0,5),past=SHOWS.filter(sh=>s.shows&&s.shows[sh.id]&&s.shows[sh.id].done).slice(-3).reverse();
+function showsCard(s){const now=mi(s),up=SHOWS.filter(sh=>showMi(sh)>=now&&showMi(sh)<=now+13&&showRelevant(sh,s)).slice(0,5),past=SHOWS.filter(sh=>s.shows&&s.shows[sh.id]&&s.shows[sh.id].done).slice(-6).reverse(),awN=(s.awards||[]).length,awY=(s.awards||[]).filter(a=>a.y>=s.y-1).length;
   if(!up.length&&!past.length)return '';
   const st=sh=>{const e=s.shows&&s.shows[sh.id];if(e&&e.done)return e.fail?'<span class="pill bad">не допущены</span>':'<span class="pill good">были</span>';if(e&&e.cost)return `<span class="pill good">${showTierOf(e)===3?'павильон марки':e.big?'большой стенд':'малый стенд'}</span>`;if(e&&e.skip)return '<span class="pill muted">не едем</span>';return showMi(sh)-now<=1?'<span class="pill warn">приглашение</span>':`<span class="pill muted">${money(standCost(sh,s,false))}+</span>`;};
   const row=sh=>`<div class="race-item"><div class="row"><div><span class="mo">${MONTHS[sh.m]} ${sh.y} · ${COUNTRIES[SHOW_HOST[sh.h].c].name}</span><h3 style="margin-top:2px">${esc(SHOW_HOST[sh.h].name)}</h3><p class="small muted">${esc(sh.venue)}</p></div>${st(sh)}</div></div>`;
-  const res=sh=>{const r=s.shows[sh.id].res;return r?`<p class="small muted" style="margin-top:-4px;padding:0 4px">${[r.orders?fmtN(r.orders)+' заказов':'',r.dl?'+'+r.dl+' дилеров':'',r.medal?{gold:'золотая медаль',silver:'серебряная медаль',bronze:'бронзовая медаль'}[r.medal]:'','репутация +'+r.rep].filter(Boolean).join(' · ')}</p>`:'';};
+  const res=sh=>{const r=s.shows[sh.id].res;return r?`<p class="small muted" style="margin-top:-4px;padding:0 4px">${[r.orders?fmtN(r.orders)+' заказов':'',r.dl?'+'+r.dl+' дилеров':'',r.medal?{gold:'золотая медаль',silver:'серебряная медаль',bronze:'бронзовая медаль'}[r.medal]:'',(s.shows[sh.id].aw||[]).length?showAwShort(s.shows[sh.id].aw):'','репутация +'+r.rep].filter(Boolean).join(' · ')}</p>`:'';};
   const nx=up[0],inv=nx&&showMi(nx)-now<=1&&!(s.shows&&s.shows[nx.id]);
   return foldCard('shows',!!inv,'<h2>Выставки</h2>'+(inv?'<span class="pill warn">приглашение</span>':''),`<p class="small muted" style="margin-top:2px">Автосалоны эпохи: малый стенд, большой стенд или павильон марки — плата растёт с размером компании, зато стенд приносит заказы, внимание газет и покупателей, а за границей — первого импортёра и дилеров. Приглашение приходит за месяц.</p>
-    ${up.length?`<div style="margin-top:6px">${up.map(row).join('')}</div>`:''}${past.length?`<div class="label" style="margin-top:10px">Ваши стенды</div>${past.map(sh=>row(sh)+res(sh)).join('')}`:''}
-    ${(s.medals||[]).length?`<div class="trophies" style="margin-top:8px">${s.medals.map(m=>`<span>${{gold:'🥇',silver:'🥈',bronze:'🥉'}[m.kind]} ${esc(m.name)}</span>`).join('')}</div>`:''}`,nx?`ближайшая: ${esc(SHOW_HOST[nx.h].name)}, ${MONTHS[nx.m].toLowerCase()} ${nx.y}${(s.medals||[]).length?` · медалей ${s.medals.length}`:''}`:`медалей ${(s.medals||[]).length}`);}
+    ${up.length?`<div style="margin-top:6px">${up.map(row).join('')}</div>`:''}${past.length?`<div class="label" style="margin-top:10px">Ваши стенды${awN?` · наград за всё время ${awN}, за два года ${awY}`:''}</div>${past.map(sh=>row(sh)+res(sh)).join('')}`:''}
+    ${(s.medals||[]).length?`<div class="trophies" style="margin-top:8px">${s.medals.map(m=>`<span>${{gold:'🥇',silver:'🥈',bronze:'🥉'}[m.kind]} ${esc(m.name)}</span>`).join('')}</div>`:''}`,nx?`ближайшая: ${esc(SHOW_HOST[nx.h].name)}, ${MONTHS[nx.m].toLowerCase()} ${nx.y}${(s.medals||[]).length?` · медалей ${s.medals.length}`:''}${awN?` · наград ${awN}`:''}`:`медалей ${(s.medals||[]).length}${awN?` · наград ${awN}`:''}`);}
 
 /* ===== 0.61: выставки после 1930 года (слово автора 7 декабря 2026: «Почему прекратились выставки???») =====
    Календарь выставок кончался 1930 годом — дальше приглашений просто не было. Здесь он продолжен до 1960-го.
@@ -23502,7 +23588,6 @@ function rdCardHTML(s){const rd=s.rd,L=rdActive(s),tot=rdTotal(s),slots=rdSlots(
     <p class="small muted" style="margin-top:4px">${RD_LV[rd.lvl]} · инженеров ${rd.lvl*4} · ${money(rdUpkeep(s))} в месяц${rdUpkeep(s)>rdUpkeepBase(s,rd.lvl)?` (${(rdBizShare(rd.lvl)*100).toFixed(1).replace('.',',')} % оборота: большой фирме — большое бюро)`:''} · ${tot.toFixed(1).replace('.0','').replace('.',',')} очк. в месяц на всё бюро. Один проект получает все силы; если ведёте несколько, распределите силы кнопками − и +. Одновременно — до ${slots} проектов.</p>
     ${rows}${!L.length?'<p class="small warn" style="margin-top:10px">Бюро простаивает — выберите проект.</p>':''}
     ${typeof ownCardHTML==='function'?ownCardHTML(s):''}
-    ${typeof patCardHTML==='function'?patCardHTML(s):''}
     <div class="btns" style="margin-top:10px">${free>0?`<button class="btn ${L.length?'':'primary'}" data-act="rdPick">+ Проект</button>`:''}<button class="btn" data-act="rdUp" ${rd.lvl>=RD_MAX||s.cash<rdUpCost(s)?'disabled':''}>${rd.lvl>=RD_MAX?'Высший уровень':'Расширить · '+money(rdUpCost(s))}</button>${rd.lvl>1?`<button class="btn" data-act="rdDown" title="На ступень ниже: содержание меньше">Сократить</button>`:''}</div>
     ${rd.lvl<RD_MAX?`<p class="small muted" style="margin-top:6px">Уровень ${rd.lvl+1} — «${RD_LV[rd.lvl+1]}»: больше инженеров${rdSlots({rd:{lvl:rd.lvl+1}})>slots?', ещё один проект одновременно':''}${rd.lvl+1>=5&&rd.lvl<5?', улучшения до ★4':rd.lvl+1>=7&&rd.lvl<7?', улучшения до ★5':''}, прототипы дальше в будущее.${rdAhead(s,rd.lvl+1)>0?` <span class="warn">Такие бюро появились около ${RD_Y[rd.lvl+1]} года: на ${rdAhead(s,rd.lvl+1)} ${plural(rdAhead(s,rd.lvl+1),'год','года','лет')} раньше — в ${aheadCostK(rdAhead(s,rd.lvl+1)).toFixed(1).replace('.',',')} раза дороже.</span>`:''}</p>`:''}${kitHTML(s,'kb')}`,`${rd.lvl}/${RD_MAX} · ${sum}`);}
 // 0.36: коротко об устройстве — в заголовке свёрнутого раздела
@@ -23611,7 +23696,7 @@ function vModels(){
   const L=s.models.slice().sort((a,b)=>ord[a.status]-ord[b.status]||b.id-a.id),live=L.filter(m=>m.status!=='off'),off=L.filter(m=>m.status==='off');
   const offCard=off.length?foldCard('offmodels',false,`<h2>Снятые</h2><span class="label">с производства · ${off.length}</span>`,`<div class="offlist">${off.map(card).join('')}</div>`,off.map(m=>esc(m.name)).join(', ')):'';
   const newBtn=(canDesign(s,'car')||canDesign(s,'moto')?`<button class="btn primary block" data-act="design">+ Новая модель</button>`:'')+(s.motoStart?lineEmptyCard(s,'car'):'');
-  return `${advisorCard(s,'models')}${priceQuickHTML(s)}${trialCardHTML(s)}${rdCardHTML(s)}${newBtn}${live.map(card).join('')}${planCard(s)}${lineOn(s,'car')?legendCardHTML(s):''}<p class="small muted" style="padding:0 4px">Похожие модели одной марки отбирают покупателей друг у друга: выгоднее разные машины для разных классов, чем несколько одинаковых.${mv?' Мотоцикл и мотоцикл с коляской — свои покупатели: одиночку берут молодые люди и почтальоны, с коляской — семьи, которым машина не по карману; дешёвый автомобиль отбирает у мотоцикла покупателей.':''} Нажмите на модель, чтобы развернуть или свернуть описание.</p>${ordersCard(s)}${offCard}`;
+  return `${advisorCard(s,'models')}${priceQuickHTML(s)}${trialCardHTML(s)}${rdCardHTML(s)}${newBtn}${live.map(card).join('')}${planCard(s)}${lineOn(s,'car')?legendCardHTML(s):''}${typeof patCardHTML==='function'&&lineOn(s,'car')?patCardHTML(s):''}<p class="small muted" style="padding:0 4px">Похожие модели одной марки отбирают покупателей друг у друга: выгоднее разные машины для разных классов, чем несколько одинаковых.${mv?' Мотоцикл и мотоцикл с коляской — свои покупатели: одиночку берут молодые люди и почтальоны, с коляской — семьи, которым машина не по карману; дешёвый автомобиль отбирает у мотоцикла покупателей.':''} Нажмите на модель, чтобы развернуть или свернуть описание.</p>${ordersCard(s)}${offCard}`;
 }
 function techRows(arr,s,extra){return arr.map(x=>`<div class="tech ${x.y<=s.y?'':'off'}"><span class="num">${x.y<=1895?'—':x.y}</span><span>${x.name}</span><span class="num">${extra(x)}</span></div>`).join('');}
 // Сколько продавали бы ваши модели в стране при полной сети дилеров
@@ -24281,7 +24366,7 @@ function subGo(id){const e=id&&document.getElementById(id);if(!e)return null;sub
    k — ключ свёрнутой карточки (fc-…) или раздела (sec-…); mk — что выбрать в «Рынке»: своя страна или обзор мира. */
 const JUMP60=[
   ['plant','🏭 Завод',[['fin','Финансы: выручка, расходы, прибыль'],['cap','Мощности'],['staffc','Рабочие'],['wh','Склад'],['techc','Технологии завода'],['airShop','Авиацех']]],
-  ['models','🚗 Модели',[['planlist','Выпуск'],['orders','Заказы'],['trials','Испытания и госзаказы'],['rdcard','Конструкторское бюро'],['offmodels','Снятые модели']]],
+  ['models','🚗 Модели',[['planlist','Выпуск'],['orders','Заказы'],['trials','Испытания и госзаказы'],['rdcard','Конструкторское бюро'],['offmodels','Снятые модели'],['pat','Патенты']]],
   ['market','📊 Рынок',[['mkhome','Продажи дома',''],['dealers','Нанять дилеров','home'],['deals','Купить марку или долю','home'],['adc','Реклама','home'],['comps','Конкуренты','home'],['shares','Доли рынка','world'],['world','Мир: пошлины, заводы','world']]],
   ['race','🏁 Гонки',[['rcal','Гонки года'],['champs','Чемпионаты'],['trophy','Трофеи'],['annc','Анонс']]],
   ['log','👑 Империя',[['emp','Господство, наследие, титулы'],['film','Фильм и хроника']]]];
@@ -25039,7 +25124,7 @@ function advHTML(s){let L=[];try{L=advList(s);}catch(e){console.warn('adv',e);}i
     ${F.lines.length||F.fresh.length?`<div class="label" style="margin-top:10px">В моде</div><p class="small" style="margin-top:4px">${F.lines.map(capF).join('. ')}${F.lines.length?'.':''}${F.fresh.length?` Новое за три года: ${F.fresh.join(', ')}.`:''}</p>`:''}`;}
 
 /* ================= MAIN MENU ================= */
-const GAME_VER='0.72';
+const GAME_VER='0.73';
 const MS=document.getElementById('menuScreen');
 function showMainMenu(){
   stopAuto&&stopAuto();closeSheet();closePaper();document.querySelector('.wrap').hidden=true;document.querySelector('.bar-nav').hidden=true;
@@ -25537,7 +25622,7 @@ function planRoute(trk,rnd){
   const {n,cfg,rc,K}=trk,set=SCEN_SETS[cfg.host],S=new Uint8Array(n),list=[];trk.segT=S;trk.seg=list;trk.rivers=[];trk.rails=[];trk.coast=[];trk.bridge=new Uint8Array(n);trk.tunnels=[];trk.tunAt=new Uint8Array(n);
   // Монако: знаменитый тоннель у моря (с 1929 года)
   if(rc.track==='monaco'){const r=mulberry32(hashStr('tun|'+rc.key));const A=[trk,S,list,r,Math.round(n*0.45),Math.round(n*0.75),24,32,'Тоннель у моря: из солнца — в темноту и обратно'];if(!planTunnel(...A))planTunnel(...A,true);/* в Монако тесно: не нашлось свободного места — тоннель всё равно будет */}
-  if(cfg.oval||rc.track==='board'||cfg.sprint||rc.track==='brooklands'||rc.track==='indy'||rc.track==='monaco')return;
+  if(cfg.oval||rc.track==='board'||cfg.sprint||rc.track==='brooklands'||rc.track==='indy'||rc.track==='monaco'||rc.id==='sebring')return;/* 0.73: Себринг — аэродром: ни сёл, ни леса, ни мостов */
   // 0.21: настоящая местность — сценарий по карте, а не по жребию
   if(trk.real){realPlan(trk);return;}
   const r=mulberry32(hashStr('route|'+rc.key)),hill=!!cfg.uphill,mount=hill||cfg.terr==='mount'||(!!set.mount&&cfg.hilly>=0.6),closed=cfg.closed;
@@ -25802,11 +25887,13 @@ function realMarks(trk){const R=trk.real,D=R.d,P=trk.pts,n=trk.n,W=trk.W,host=tr
       runs.forEach(rn=>{const cx=rn.reduce((a,p)=>a+p[0],0)/rn.length,cz=rn.reduce((a,p)=>a+p[1],0)/rn.length;add(Object.assign({},o0,{line:rn.map(p=>[p[0]-cx,p[1]-cz])}),cx,cz);});return;}
     add(o0,x0,z0);});
   return out;}
-function realNotes(trk){const R=trk.real,D=R.d,n=trk.n,out=[],map=i8=>realIdx(R,i8,0);
+function realNotes(trk){const R=trk.real,D=R.d,n=trk.n,out=[],nb=[],map=i8=>realIdx(R,i8,0);
   (D.notes||[]).forEach(q=>{const i=map(q.i);if(i<0||i>=n)return;const km=Math.max(0,Math.round((i-trk.startIdx)*trk.step/100)/10);
     const t=q.t==='town'?`${q.n} — город на пути`:q.t==='bridge'?`мост через реку ${q.n&&q.n!=='—'?q.n:''}`.trim():q.t==='rail'?'железнодорожный переезд':q.t==='coast'?'дорога вдоль моря':q.t==='climb'?`подъём на ${q.m} м`:q.t==='descent'?`спуск на ${q.m} м`:q.t==='lm'&&q.n?q.n:'';
+    if(q.t==='bridge'&&!(q.n&&q.n!=='—')){nb.push(km);return;}/* 0.73: безымянные мосты — одной строкой, а не «мост через реку» трижды подряд */
     if(t)out.push({km,t});});
-  return out.slice(0,5);}
+  const res=out.slice(0,nb.length?4:5);if(nb.length){const u=nb.filter((v,i,a)=>a.indexOf(v)===i);res.push({km:u[0],t:u.length>1?`мост; ещё ${u.length-1} ${plural(u.length-1,'мост','моста','мостов')} — на ${u.slice(1).map(v=>String(v).replace('.',',')).join(', ')} км`:'мост через реку'});}
+  return res.sort((a,b)=>a.km-b.km);}
 // Карта для заставки: стилизация под карту эпохи — сепия, штриховка рек, города кружками, маршрут гонки красным
 function realMapSVG(trk){const D=trk.real.d,M=D.map;if(!M||!M.route||M.route.length<2)return '';
   const [s,w]=M.bbox[0],[nn,e]=M.bbox[1],W=300,Hh=Math.round(W*((nn-s)*110.5)/Math.max(0.1,((e-w)*111.3*Math.cos(s*Math.PI/180))));const H=clamp(Hh,150,300);
@@ -26017,7 +26104,7 @@ function smapVref(s,rc){let v=0;try{v=carStats(aiCarMd(rc.y),aiPrep(rc),rc.y).vm
   try{((typeof RS!=='undefined'&&RS&&RS.entries)||[]).forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(md)v=Math.max(v,carStats(md,e.prep,rc.y).vmax);});}catch(_){}
   return v||30;}
 // схема по готовой трассе
-function smapSVG(T){const P=T.pts,n=T.n,cl=!!T.closed,W=320,pad=14;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9;
+function smapSVG(T,rc){const P=T.pts,n=T.n,cl=!!T.closed,W=320,pad=14;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9;
   for(let i=0;i<n;i++){const p=P[i];x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[2]);z1=Math.max(z1,p[2]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
   const sx=x1-x0||1,sz=z1-z0||1,k=Math.min((W-2*pad)/sx,(W-2*pad)/sz),H=Math.max(120,Math.round(sz*k+2*pad)),ox=(W-sx*k)/2,oz=(H-sz*k)/2;
   const X=p=>(ox+(p[0]-x0)*k),Y=p=>(H-oz-(p[2]-z0)*k),f=v=>v.toFixed(1);
@@ -26032,23 +26119,33 @@ function smapSVG(T){const P=T.pts,n=T.n,cl=!!T.closed,W=320,pad=14;let x0=1e9,x1
   // крутые повороты (радиус меньше 40 м): по одному значку на поворот
   let bends='',nb=0;for(let i=0;i<n;i++){if(!(Math.abs(T.K[i])>1/40))continue;let b=i,mx=i;while(b<n&&Math.abs(T.K[b])>1/40){if(Math.abs(T.K[b])>Math.abs(T.K[mx]))mx=b;b++;}nb++;
     bends+=`<circle cx="${f(X(P[mx]))}" cy="${f(Y(P[mx]))}" r="4.6" fill="none" stroke="#ffb14a" stroke-width="1.3"/>`;i=b+6;}
+  // 0.73 (ляп из отзыва: «отметка 6,7 км перекрывает кружки поворотов и линию трассы»): подпись ставится туда, где рядом меньше
+  // всего трассы и нет другой подписи, — из шести мест вокруг точки
+  const PX=[],PY=[];for(let i=0;i<n;i+=Math.max(1,Math.floor(n/500))){PX.push(X(P[i]));PY.push(Y(P[i]));}const boxes=[];
+  const put=(px,py,w,h)=>{let best=null;for(const [dx,dy,anc] of [[6,-5,'start'],[-6,-5,'end'],[6,11,'start'],[-6,11,'end'],[10,3,'start'],[-10,3,'end']]){const x=px+dx,y=py+dy,a=anc==='start'?x:x-w,b=y-h;
+      if(a<2||a+w>W-2||b<1||y>H-2)continue;let c=0;for(let i=0;i<PX.length;i++)if(PX[i]>=a-2&&PX[i]<=a+w+2&&PY[i]>=b-2&&PY[i]<=y+2)c++;boxes.forEach(u=>{if(a<u[2]&&a+w>u[0]&&b<u[3]&&y>u[1])c+=60;});if(!best||c<best.c)best={x,y,anc,c,box:[a,b,a+w,y]};}
+    if(!best)best={x:px+6,y:Math.max(9,py-5),anc:'start',box:[px+6,py-13,px+6+w,py-5]};boxes.push(best.box);return best;};
   // отметки пути (четверти) — у открытой трассы и у круга
-  let marks='';const len=n*T.step;[0.25,0.5,0.75].forEach(q=>{const i=Math.round(n*q),p=P[Math.min(n-1,i)];const rt=X(p)>W-46;marks+=`<circle cx="${f(X(p))}" cy="${f(Y(p))}" r="2" fill="#10151f" stroke="#fff" stroke-width=".8"/><text x="${f(X(p)+(rt?-6:6))}" y="${f(Math.max(9,Y(p)-5))}" font-size="8" fill="#cfd6e4" text-anchor="${rt?'end':'start'}" ${HALO}>${(len*q/1000).toFixed(1).replace('.',',')} км</text>`;});
+  let marks='';const len=n*T.step;[0.25,0.5,0.75].forEach(q=>{const i=Math.round(n*q),p=P[Math.min(n-1,i)],txt=(len*q/1000).toFixed(1).replace('.',',')+' км',L=put(X(p),Y(p),txt.length*4.7,8);marks+=`<circle cx="${f(X(p))}" cy="${f(Y(p))}" r="2" fill="#10151f" stroke="#fff" stroke-width=".8"/><text x="${f(L.x)}" y="${f(L.y)}" font-size="8" fill="#cfd6e4" text-anchor="${L.anc}" ${HALO}>${txt}</text>`;});
   const sI=T.startIdx||0,fI=cl?sI:(T.finishIdx||n-1),ps=P[sI],pf=P[Math.min(n-1,fI)];
-  const flag=(p,txt,col,dn)=>{const rt=X(p)>W*0.55,yy=Y(p)+(dn?14:-9);return `<circle cx="${f(X(p))}" cy="${f(Y(p))}" r="4.4" fill="${col}" stroke="#10151f" stroke-width="1"/><text x="${f(X(p)+(rt?-2:2))}" y="${f(clamp(yy,10,H-4))}" font-size="9" font-weight="700" fill="${col}" text-anchor="${rt?'end':'start'}" ${HALO}>${txt}</text>`;};
+  const flag=(p,txt,col,dn)=>{const L=put(X(p),Y(p),txt.length*6.1,9);return `<circle cx="${f(X(p))}" cy="${f(Y(p))}" r="4.4" fill="${col}" stroke="#10151f" stroke-width="1"/><text x="${f(L.x)}" y="${f(L.y)}" font-size="9" font-weight="700" fill="${col}" text-anchor="${L.anc}" ${HALO}>${txt}</text>`;};
   const map=`<svg class="smap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Схема трассы"><rect width="${W}" height="${H}" rx="6" fill="#10151f"/><path d="${halo}" stroke="#000" stroke-opacity=".55" stroke-width="6.5" fill="none" stroke-linejoin="round"/>${path}${bends}${arr}${marks}${cl?flag(ps,'СТАРТ / ФИНИШ','#ffd66b',Y(ps)<24):flag(ps,'СТАРТ','#7bd88f',Y(ps)<24)+flag(pf,'ФИНИШ','#ffd66b',Y(pf)<24||Math.abs(Y(pf)-Y(ps))<14&&Math.abs(X(pf)-X(ps))<60)}</svg>`;
   // профиль высот
   const PH=46,dy=Math.max(4,y1-y0);let pr='M0 '+PH;for(let i=0;i<n;i+=Math.max(1,Math.floor(n/160))){pr+='L'+f(i/(n-1)*W)+' '+f(PH-4-(P[i][1]-y0)/dy*(PH-10));}pr+='L'+W+' '+PH+'Z';
   let up=0;for(let i=1;i<n;i++)up+=Math.max(0,P[i][1]-P[i-1][1]);
-  const prof=`<svg class="smap" viewBox="0 0 ${W} ${PH}" role="img" aria-label="Профиль высот" style="margin-top:4px"><rect width="${W}" height="${PH}" rx="6" fill="#10151f"/><path d="${pr}" fill="#3d5f8a" fill-opacity=".7" stroke="#8fc0ff" stroke-width="1"/><text x="6" y="11" font-size="8" fill="#cfd6e4" ${HALO}>профиль: перепад ${Math.round(y1-y0)} м, набор за ${cl?'круг':'заезд'} ${Math.round(up)} м</text></svg>`;
+  const prof=`<svg class="smap" viewBox="0 0 ${W} ${PH}" role="img" aria-label="Профиль высот" style="margin-top:4px"><rect width="${W}" height="${PH}" rx="6" fill="#10151f"/><path d="${pr}" fill="#3d5f8a" fill-opacity=".7" stroke="#8fc0ff" stroke-width="1"/></svg><p class="small muted" style="margin-top:2px">Профиль высот: перепад ${Math.round(y1-y0)} м, набор за ${cl?'круг':'заезд'} ${Math.round(up)} м</p>`;/* 0.73: подпись — под графиком (на графике её перечёркивала линия профиля) */
   // какие участки есть
   const seen={};for(let i=0;i<n;i++)seen[typ(i)]=(seen[typ(i)]||0)+1;const leg=Object.keys(SMAP_NAME).filter(t=>seen[t]>2).map(t=>`<span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:4px;border-radius:2px;background:${SMAP_COL[t]};vertical-align:middle;margin-right:4px"></i>${SMAP_NAME[t]}</span>`).join(' · ');
   const laps=cl?(T.cfg.laps||1):1,notes=T.real&&typeof realNotes==='function'?realNotes(T):[];
+  // 0.73: у кольцевой гонки по карте местности в игре едут участок круга (круг в десятки километров целиком не проехать) — так и сказать,
+  // иначе «СТАРТ» и «ФИНИШ» в разных концах читаются как ошибка карты (отзыв автора о Ле-Мане)
+  const far=!cl&&T.real&&rc&&rc.km>len/1000*1.5,loopy=far&&(['circuit','endurance','oval'].includes(rc.t)||rc.id==='targa'),lapKm=loopy&&rc.id==='targa'&&typeof targaLap73==='function'?targaLap73(rc.y):0,
+    part=loopy?` — участок круга${lapKm?` (весь круг в ${rc.y} году — ${String(lapKm).replace('.',',')} км)`:''}`:far?` — участок маршрута (вся гонка — ${fmtN(rc.km)} км)`:'';
   return {n:nb,html:`${map}${prof}
-    <p class="small" style="margin-top:6px">${cl?`Круг ${(len/1000).toFixed(1).replace('.',',')} км × ${laps} ${plural(laps,'круг','круга','кругов')}`:`Заезд ${(len/1000).toFixed(1).replace('.',',')} км`} · крутых поворотов <b>${nb}</b>${cl?' на круге':''} <span class="muted">(кружки на схеме)</span>${T.tunnels&&T.tunnels.length?' · тоннель':''}${T.real?' · трасса по настоящей карте':''}</p>
+    <p class="small" style="margin-top:6px">${cl?`Круг ${(len/1000).toFixed(1).replace('.',',')} км × ${laps} ${plural(laps,'круг','круга','кругов')}`:`Заезд ${(len/1000).toFixed(1).replace('.',',')} км${part}`} · крутых поворотов <b>${nb}</b>${cl?' на круге':''} <span class="muted">(кружки на схеме)</span>${T.tunnels&&T.tunnels.length?' · тоннель':''}${T.real?' · трасса по настоящей карте':''}</p>
     ${leg?`<p class="small muted" style="margin-top:2px">${leg} · стрелки — направление</p>`:'<p class="small muted" style="margin-top:2px">Стрелки — направление.</p>'}
     ${notes.length?`<p class="small muted" style="margin-top:2px">${notes.map(q=>`${String(q.km).replace('.',',')} км — ${esc(q.t)}`).join(' · ')}</p>`:''}`};}
-function smapBuild(s,rc,vq){const T=buildTrack(rc,vq);return smapSVG(T).html;}
+function smapBuild(s,rc,vq){const T=buildTrack(rc,vq);return smapSVG(T,rc).html;}
 // блок для окна настройки: готовая схема из памяти или заглушка, которая заполнится, когда трасса построится
 function raceSetupMapHTML(s,rc){if(!rc||rc.dx)return '';const vq=Math.round(smapVref(s,rc)),head='<div class="label" style="margin-top:12px">Карта трассы</div>';
   if(SMAP&&SMAP.key===rc.key&&SMAP.vq===vq&&SMAP.html)return `${head}<div id="smapBox">${SMAP.html}</div>`;
@@ -26126,6 +26223,7 @@ function trackCfg(rc){
   if(rc.id==='bonneville')c.terr='salt';
   if(rc.rec)Object.assign(c,{hilly:0,crowd:0});   // 0.61: рекордная прямая — ровная, как стол (уклон в 1–2 % на мерной миле менял бы итог), и без зрителей у полосы
   if(rc.track==='indy')c.terr='brick';
+  if(rc.id==='sebring')Object.assign(c,{hilly:0,town:false,crowd:0.35,width:12});   // 0.73: аэродром — ровное поле, широкие полосы
   if(rc.track==='board'){c.terr='board';c.banked=true;}
   if(rc.track==='brooklands'){c.terr='concrete';c.banked=true;}
   // 0.61 (ТЗ 7.3): у трасс сороковых–пятидесятых свой характер, чтобы круги не были на одно лицо (по описаниям гонок; числа — оценка)
@@ -27634,7 +27732,7 @@ const SCN_Y={gpacf:[[1906,{}],[1907,{gap:3}],[1908,{gap:3}],[1913,{st:'interval'
 // Широта по стране-хозяйке (для высоты солнца)
 const SCN_LAT={fr:47,uk:52,ie:53,de:50,it:43,us:40,ru:57,at:47.5,ch:46.5,be:50.5,mc:43.7,ly:32.9,es:40,other:50,intl:47};
 // Средняя скорость эпохи (км/ч) — сколько часов шла гонка
-const scnAvg=(y,t)=>(t==='oval'?1.4:t==='hill'||t==='sprint'?0.7:1)*(y<1897?22:y<1900?35:y<1903?55:y<1908?80:y<1915?95:y<1925?105:115);
+const scnAvg=(y,t)=>(t==='oval'?1.4:t==='hill'||t==='sprint'?0.7:1)*(y<1897?22:y<1900?35:y<1903?55:y<1908?80:y<1915?95:y<1925?105:y<1935?115:y<1950?130:y<1960?150:y<1970?170:y<1985?185:195);/* 0.73: после 1935 года скорость росла дальше (оценка игры по эпохам) — иначе гонка 1990 года «шла» как в 1925-м */
 function scnGeneric(rc){const t=rc.t,y=rc.y,s={lat:SCN_LAT[rc.c]||47};
   if(t==='hill'||t==='sprint')Object.assign(s,{st:'solo',gap:10,h0:t==='sprint'?8.5:10,span:t==='sprint'?0.5:1.2});
   else if(t==='oval')Object.assign(s,{st:rc.track==='board'||rc.track==='indy'||y>=1915?'rolling':'grid',h0:13,span:Math.min(6,rc.km/scnAvg(y,t))});
@@ -27761,6 +27859,64 @@ function raceVisCars(){return R&&R.pace?R.cars.concat([R.pace]):R.cars;}
 function scnSpeech(t){const s=String(t||'').toLowerCase().replace(/(^|[.!?]\s+)([а-яёa-z])/g,(m,a,b)=>a+b.toUpperCase());return /[.!?]$/.test(s)?s:s+'.';}
 // Рассказ перед стартом: как стартовали и в котором часу
 function scnBrief(){const S=R&&R.scn;return S&&S.b?S.b:'';}
+
+/* ===== 0.73: РАССКАЗ О ГОНКЕ — ПО ЭПОХАМ (слово автора 8 декабря 2026: «ляпы в гонках») =====
+   Сценарий гонки (41c-scenario.js) писался под её первые годы и показывался во все остальные: в 1952 году колонну в Индианаполисе
+   «вёл Карл Фишер на „Стоддард-Дейтоне“» (это 1911-й), в 1999-м Гран-при Франции был «первым Гран-при в истории», а любая гонка
+   на выносливость — «бегом к машинам в 16:00, за гонку проходит ~24 ч» (так карточка описывала и 12 часов Себринга).
+   Здесь: у долгих гонок — свои старт, длительность и рассказ по годам; у остальных именной рассказ первого года больше не
+   переносится на чужие эпохи. Запись SCN_ERA73[id] — список [последний год, правки]: берётся первая, где год гонки не позже.
+   Источники чисел — в 02e-facts73.js. Время Индианаполиса — по «List of Indianapolis 500 winners» (1911 — 6:42, 1925 — 4:57,
+   1937 — 4:24, 1952 — 3:53, 1965 — 3:19, 1990 — 2:41); «Милле Милья» — 1927 год 21 ч 05 мин, 1955-й 10 ч 07 мин (между ними —
+   оценка игры); старт Ле-Мана: бегом к машинам до 1969 года, в 1970-м гонщики ждали флага за рулём, с 1971-го — с ходу;
+   в Себринге — бегом к машинам до 1969 года, с 1970-го — с ходу. */
+const EV73={indy:[{p:0.03,t:'МАШИНА-ЛИДЕР ВЕДЁТ КОЛОННУ',v:1},{p:0.5,t:'БОКСЫ: МЕХАНИКИ МЕНЯЮТ ШИНЫ'},{p:0.9,t:'ПОСЛЕДНИЕ КРУГИ. ТРИБУНЫ ВСТАЛИ',v:1}],
+  lemansRoll:[{p:0.02,t:'МАШИНА-ЛИДЕР УХОДИТ. ГОНКА!',v:1},{p:0.2,t:'ЗАЖИГАЮТ ФАРЫ'},{p:0.4,t:'ПОЛНОЧЬ НА ПРЯМОЙ ЮНОДЬЕР'},{p:0.62,t:'РАССВЕТ. ТУМАН НАД ТРАССОЙ',v:1},{p:0.97,t:'СУТКИ ПОЗАДИ. ФЛАГ!',v:1}],
+  targa:[{p:0.03,t:'ЧЕРДА. МАШИНЫ УХОДЯТ ПО ОДНОЙ',v:1},{p:0.5,t:'ПОЛДЕНЬ. ЖАРА И ЦИКАДЫ'},{p:0.9,t:'ПОСЛЕДНИЙ СПУСК К МОРЮ',v:1}]};
+const SCN_ERA73={
+  indy:[[1916,{}],
+    [1929,{span:5.2,b:'Индианаполис, День памяти: пятьсот миль, двести кругов по кирпичному овалу. Круг прогрева за машиной-лидером — и старт с ходу.'}],
+    [1935,{span:4.8,b:'Индианаполис, День памяти: пятьсот миль, двести кругов по кирпичному овалу. Круг прогрева за машиной-лидером — и старт с ходу.'}],
+    [1949,{span:4.4,ev:EV73.indy,b:'Индианаполис, День памяти. Кирпич на части овала уже закатан в асфальт, скорости растут: пятьсот миль проходят меньше чем за четыре с половиной часа.'}],
+    [1961,{span:3.8,ev:EV73.indy,b:'Индианаполис, День памяти. Овал теперь почти весь под асфальтом — последний кирпич закатают осенью 1961 года. Пятьсот миль — меньше четырёх часов.'}],
+    [2100,{span:3.3,ev:EV73.indy,b:'Индианаполис, День памяти. От трёх миллионов кирпичей осталась полоса шириной в ярд на линии старта и финиша. Пятьсот миль — чуть больше трёх часов.'}]],
+  lemans:[[1924,{st:'grid',b:'Двадцать четыре часа Ле-Мана: сутки за рулём серийных машин, по двое на экипаж. Старт в четыре часа дня; ночью трассу освещают только фары.'}],
+    [1969,{}],
+    [1970,{st:'grid',ev:EV73.lemansRoll.slice(1),b:'Двадцать четыре часа Ле-Мана. Бега к машинам больше нет: гонщики ждут флага за рулём, пристёгнутые ремнями. Впереди ночь при свете фар и рассвет над трассой Сарты.'}],
+    [2100,{st:'rolling',ev:EV73.lemansRoll,b:'Двадцать четыре часа Ле-Мана. Старт дают с ходу, за машиной-лидером. Впереди ночь при свете фар и рассвет над трассой Сарты.'}]],
+  sebring:[[1969,{st:'lemans',h0:10,span:12,lat:27.5,wx:[[0,'clear']],b:'Двенадцать часов Себринга: бывший военный аэродром во Флориде, бетон взлётных полос и рулёжных дорожек. Гонщики бегут к машинам днём, финиш — в темноте.'}],
+    [2100,{st:'rolling',h0:10,span:12,lat:27.5,wx:[[0,'clear']],b:'Двенадцать часов Себринга: бывший военный аэродром во Флориде, разбитый бетон старых полос. Старт с ходу — днём, финиш — в темноте.'}]],
+  mille:[[1929,{span:21}],[1938,{span:16}],[1954,{span:12}],[1955,{span:10}],[2100,{span:11}]],
+  monaco:[[1929,{}],[2100,{ev:[{p:0.6,t:'ТОННЕЛЬ И НАБЕРЕЖНАЯ'}],b:'Гран-при Монако: гонка по улицам княжества — подъём к казино, шпилька у вокзала, тоннель и набережная.'}]],
+  daytona24:[[2100,{st:'rolling',h0:15,span:24,lat:29.2}]],
+  spa24:[[1969,{}],[2100,{st:'rolling'}]]};
+function targaEra73(y){const lap=targaLap73(y),h=TARGA_H73[y],o={};if(h)o.span=Math.max(1.5,h);
+  if(y<=1911||y===1931)return o;
+  if(y<=1914||(y>=1948&&y<=1950))return Object.assign(o,{ev:[],b:`В эти годы «Тарга Флорио» — кольцо вокруг всей Сицилии: ${y<=1914?'без малого тысяча':'больше тысячи'} километров по дорогам острова, от Палермо и обратно.`});
+  if(y>=1937&&y<=1940)return Object.assign(o,{st:'grid',dust:0.7,ev:[],b:'В эти годы «Таргу» разыгрывают в Палермо — на кольце в парке Фаворита: круг чуть больше пяти километров.'});
+  return Object.assign(o,{ev:EV73.targa,b:lap===108?'Сицилия, горы Мадоние. Средний круг — сто восемь километров серпантина: деревни на скалах, пыль и жара. Старт и финиш — у трибун близ станции Черда.'
+    :'Сицилия, горы Мадоние. Малый круг — семьдесят два километра серпантина и прямая Буонфорнелло вдоль моря. Старт и финиш — у трибун близ станции Черда.'});}
+{const d0=scnFor;scnFor=function(rc){const o=d0(rc);if(!rc||rc.scn||rc.match)return o;const y=rc.y,id=rc.id;
+    try{
+      // гонки на выносливость без своего сценария: бегом к машинам — до 1969 года; «1000 километров» — не сутки
+      if(rc.t==='endurance'&&!o.named){if(y>=1970)o.st='rolling';if(rc.km<=1500&&!/24|12/.test(rc.name||'')){o.span=clamp(rc.km/scnAvg(y,'circuit'),4,12);o.h0=9;}}
+      const E=id==='targa'?[[y,targaEra73(y)]]:SCN_ERA73[id];
+      if(E){const hit=E.find(([yy])=>y<=yy);if(hit){Object.assign(o,hit[1]);if(hit[1].b)o.named=true;}}
+      // рассказ о первой гонке — только ей; дальше — где гонка проходит в этом году
+      if(id==='gpacf'&&y>1906){const at=GPACF_AT73(y);o.b=at?`Гран-при Франции: ${at}.`:'';o.ev=[];o.span=clamp(rc.km/scnAvg(y,'circuit'),2,8);o.h0=y<1914?7:13;if(y>1929)o.st='grid';}
+      if(id==='degp'){o.b=`Гран-при Германии: ${DEGP_AT73(y)}.`;o.ev=[];o.span=clamp(rc.km/scnAvg(y,'circuit'),1.5,5);}
+      if(id==='begp'){o.b=`Гран-при Бельгии: ${BEGP_AT73(y)}.`;o.named=true;}
+      if(id==='itgp'){const at={1937:'Ливорно',1947:'Милан',1948:'Турин, парк Валентино',1980:'Имола'}[y];if(at){o.b=`Гран-при Италии: ${at}.`;o.ev=[];}if(y>=1950)o.span=clamp(rc.km/scnAvg(y,'circuit'),1.5,5);}
+      if(id==='monaco'&&y>1929)o.span=clamp(rc.km/(scnAvg(y,'circuit')*0.65),1.5,3.5);   // улицы Монако вдвое медленнее автодрома (оценка игры)
+    }catch(e){console.warn('scn era',e);}
+    return o;};}
+/* ---------- карта по месту: настоящая местность — только в те годы, когда гонка шла именно там ---------- */
+(()=>{const R=REAL_RACES,yrs=(a,b,f)=>{const o=[];for(let y=a;y<=b;y++)if(!f||f(y))o.push(y);return o;};
+  R.degp={v:Object.fromEntries(yrs(1928,1999,DEGP_NORD73).map(y=>[y,'nurb']).concat([[1959,'avus']]))};
+  R.begp={d:'spa',years:yrs(1930,1970,y=>y!==1946)};                 // старый круг: Мальмеди — Маста — Ставло
+  R.targa={d:'targa',years:yrs(1906,1977,y=>!(y>=1937&&y<=1940))};
+  R.itgp={d:'monza',years:yrs(1922,1999,y=>![1937,1947,1948,1980].includes(y))};
+  [1961,1963,1966].forEach(y=>{R.gpacf.v[y]='gueux';});})();           // Реймс: 1961, 1963, 1966
 
 /* ================= 0.22: РАЗБИТАЯ ДОРОГА — волны, колея, «гребёнка», булыжник, стыки, ямы =================
    Дорога начала века — не стол. Грунт и щебень разбиты колёсами телег: две колеи и горб между ними, длинные

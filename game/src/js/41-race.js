@@ -65,6 +65,7 @@ function trackCfg(rc){
   if(rc.id==='bonneville')c.terr='salt';
   if(rc.rec)Object.assign(c,{hilly:0,crowd:0});   // 0.61: рекордная прямая — ровная, как стол (уклон в 1–2 % на мерной миле менял бы итог), и без зрителей у полосы
   if(rc.track==='indy')c.terr='brick';
+  if(rc.id==='sebring')Object.assign(c,{hilly:0,town:false,crowd:0.35,width:12});   // 0.73: аэродром — ровное поле, широкие полосы
   if(rc.track==='board'){c.terr='board';c.banked=true;}
   if(rc.track==='brooklands'){c.terr='concrete';c.banked=true;}
   // 0.61 (ТЗ 7.3): у трасс сороковых–пятидесятых свой характер, чтобы круги не были на одно лицо (по описаниям гонок; числа — оценка)
