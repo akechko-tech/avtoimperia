@@ -1494,14 +1494,14 @@ def twist(T, seed=71):
 # ---------- босса-нова, 1963: флейта, вибрафон, гитара с нейлоновыми струнами, контрабас ----------
 def bossa(T, seed=73):
     FL, VIB, GTR, BASS, STR, GL = 0, 1, 2, 3, 4, 5
-    S, M, A, bars, B, R = band(T, seed, {FL: (73, 96, 54, 46, 8), VIB: (11, 88, 80, 44, 10), GTR: (24, 96, 44, 34, 6), BASS: (32, 100, 64, 18, 0), STR: (49, 70, 70, 56, 10), GL: (24, 104, 86, 38, 6)}, dvol=78)
+    S, M, A, bars, B, R = band(T, seed, {FL: (73, 96, 54, 46, 8), VIB: (11, 88, 80, 44, 10), GTR: (24, 96, 44, 34, 6), BASS: (32, 86, 64, 18, 0), STR: (49, 70, 70, 56, 10), GL: (24, 104, 86, 38, 6)}, dvol=78)
     def rhythm(b0, chs, lvl, k0=0):
         for k, ch in enumerate(chs):
             t = b0 + k * B; r = root_in(ch, 33, 44); f = r + 7 if r + 7 <= 45 else r - 5; odd = (k + k0) % 2 == 0
             for at, d, q in ((0, 1.4, r), (1.5, 0.42, r), (2, 1.4, f), (3.5, 0.42, f)): S.note(BASS, t + at, d, q, 82 * lvl)
             for at in ((0, 1.5, 3) if odd else (0.5, 2, 3.5)): hit(S, GTR, t + at, 0.7, voicing(ch, 55, 68, 3, 62), 58 * lvl, 0.012)
             S.note(GTR, t, 0.9, r + 12, 50 * lvl); S.note(GTR, t + 2, 0.9, f + 12, 44 * lvl)
-            dr(S, t, {42: [(e * 0.5, 30 if e % 2 == 0 else 22) for e in range(8)], 37: [(a, 52) for a in ((0, 1.5, 3) if odd else (1, 2.5))], 36: [(0, 46), (1.5, 30), (2, 42), (3.5, 28)]}, lvl)
+            dr(S, t, {42: [(e * 0.5, 30 if e % 2 == 0 else 22) for e in range(8)], 37: [(a, 52) for a in ((0, 1.5, 3) if odd else (1, 2.5))], 36: [(0, 38), (1.5, 24), (2, 34), (3.5, 22)]}, lvl)
     t = 0.0
     rhythm(t, A[:4], 0.9); t += 4 * B
     line(S, FL, t, M, 0, 80, 0.95); rhythm(t, A, 1.0); t += bars * B
@@ -1579,7 +1579,7 @@ def soul(T, seed=83):
 # ---------- хард-рок, 1972: две гитары с перегрузом квинтами, соло, орган ----------
 def hard(T, seed=89):
     LD, RG, RG2, BASS, ORG, LD2 = 0, 1, 2, 3, 4, 5
-    S, M, A, bars, B, R = band(T, seed, {LD: (29, 100, 60, 36, 12), RG: (30, 78, 24, 22, 4), RG2: (30, 78, 104, 22, 4), BASS: (34, 108, 64, 12, 0), ORG: (18, 70, 64, 30, 20), LD2: (29, 88, 74, 36, 12)}, kit=16, dvol=100)
+    S, M, A, bars, B, R = band(T, seed, {LD: (29, 100, 60, 36, 12), RG: (30, 78, 24, 22, 4), RG2: (30, 78, 104, 22, 4), BASS: (34, 98, 64, 12, 0), ORG: (18, 70, 64, 30, 20), LD2: (29, 88, 74, 36, 12)}, kit=16, dvol=100)
     def rhythm(b0, chs, lvl, org=False, drums=True):
         for k, ch in enumerate(chs):
             t = b0 + k * B; r = root_in(ch, 40, 51)
@@ -1711,7 +1711,7 @@ def theme(T, seed=103):
 # ---------- синти-поп, 1984: соло-синтезатор, арпеджио, синтезаторный бас, ритм-машина ----------
 def synth(T, seed=107):
     LD, ARP, PAD, SB, BELL, STR = 0, 1, 2, 3, 4, 5
-    S, M, A, bars, B, R = band(T, seed, {LD: (81, 88, 60, 40, 24), ARP: (80, 58, 100, 30, 10), PAD: (89, 84, 40, 56, 30), SB: (38, 110, 64, 8, 0), BELL: (5, 80, 30, 44, 24), STR: (50, 80, 84, 52, 24)}, kit=24, drev=30)
+    S, M, A, bars, B, R = band(T, seed, {LD: (81, 88, 60, 40, 24), ARP: (80, 58, 100, 30, 10), PAD: (89, 84, 40, 56, 30), SB: (38, 98, 64, 8, 0), BELL: (5, 80, 30, 44, 24), STR: (50, 80, 84, 52, 24)}, kit=24, drev=30)
     def rhythm(b0, chs, lvl, parts='apbd', four=False):
         for k, ch in enumerate(chs):
             t = b0 + k * B; r = root_in(ch, 36, 47); V = voicing(ch, 60, 79, 4, 69)
@@ -1775,7 +1775,7 @@ def pballad(T, seed=109):
 # ---------- танцевальная, 1993: «бочка» на каждую долю, бас в слабую долю, фортепиано «хаус» ----------
 def dance(T, seed=113):
     LD, PNO, SB, PAD, HIT, CH = 0, 1, 2, 3, 4, 5
-    S, M, A, bars, B, R = band(T, seed, {LD: (81, 84, 60, 40, 24), PNO: (1, 92, 36, 30, 8), SB: (39, 112, 64, 6, 0), PAD: (50, 82, 90, 54, 24), HIT: (55, 84, 64, 30, 0), CH: (52, 70, 50, 56, 16)}, kit=25, dvol=104, drev=24)
+    S, M, A, bars, B, R = band(T, seed, {LD: (81, 84, 60, 40, 24), PNO: (1, 92, 36, 30, 8), SB: (39, 98, 64, 6, 0), PAD: (50, 82, 90, 54, 24), HIT: (55, 84, 64, 30, 0), CH: (52, 70, 50, 56, 16)}, kit=25, dvol=104, drev=24)
     def rhythm(b0, chs, lvl, parts='pbdk'):
         for k, ch in enumerate(chs):
             t = b0 + k * B; r = root_in(ch, 36, 47)
@@ -1786,7 +1786,7 @@ def dance(T, seed=113):
                 for at in (0, 0.75, 1.5, 2.5, 3.25): hit(S, PNO, t + at, 0.3, voicing(ch, 60, 77, 4, 68), 80 * lvl, 0.0, False)
             if 's' in parts: hit(S, PAD, t, B * 0.99, voicing(ch, 55, 72, 4, 64), 46 * lvl)
             pat = {}
-            if 'k' in parts: pat[36] = [(a, 112) for a in range(4)]
+            if 'k' in parts: pat[36] = [(a, 102) for a in range(4)]
             if 'd' in parts: pat.update({39: [(1, 90), (3, 92)], 46: [(a + 0.5, 70) for a in range(4)], 42: [(a + 0.25, 30) for a in range(4)] + [(a + 0.75, 32) for a in range(4)]})
             dr(S, t, pat, lvl, False)
     t = 0.0
@@ -1810,14 +1810,14 @@ def dance(T, seed=113):
 # ---------- «ночная», 1996: труба с сурдиной, электропиано, медленный ломаный ритм ----------
 def chill(T, seed=127):
     MT, EP, BASS, STR, VIB = 0, 1, 2, 3, 4
-    S, M, A, bars, B, R = band(T, seed, {MT: (59, 100, 56, 52, 10), EP: (4, 94, 40, 46, 34), BASS: (35, 108, 64, 14, 0), STR: (49, 80, 84, 58, 12), VIB: (11, 84, 82, 50, 14)}, dvol=86, drev=30)
+    S, M, A, bars, B, R = band(T, seed, {MT: (59, 100, 56, 52, 10), EP: (4, 94, 40, 46, 34), BASS: (35, 94, 64, 14, 0), STR: (49, 80, 84, 58, 12), VIB: (11, 84, 82, 50, 14)}, dvol=86, drev=30)
     def rhythm(b0, chs, lvl, strs=False):
         for k, ch in enumerate(chs):
             t = b0 + k * B; r = root_in(ch, 33, 44); nxt = chs[k + 1] if k + 1 < len(chs) else A[0]; rn = root_in(nxt, 33, 44)
             for at, d, q in ((0, 1.6, r), (2.5, 0.42, r), (3, 0.9, r + 7 if rn == r else (rn + 1 if rn < r else rn - 1))): S.note(BASS, t + at, d, q, 86 * lvl)
             V = voicing(ch, 53, 70, 4, 62); hit(S, EP, t, 2.2, V, 54 * lvl, 0.02); hit(S, EP, t + 2.5, 1.4, V, 44 * lvl, 0.02)
             if strs: hit(S, STR, t, B * 0.99, voicing(ch, 67, 82, 3, 74), 36 * lvl)
-            dr(S, t, {42: [(e * 0.5, 46 if e % 2 == 0 else 32) for e in range(8)], 36: [(0, 92), (0.75, 46), (2.5, 80)], 38: [(1, 86), (3, 88), (1.75, 26), (3.75, 30)]}, lvl)
+            dr(S, t, {42: [(e * 0.5, 46 if e % 2 == 0 else 32) for e in range(8)], 36: [(0, 84), (0.75, 40), (2.5, 72)], 38: [(1, 86), (3, 88), (1.75, 26), (3.75, 30)]}, lvl)
     t = 0.0
     rhythm(t, A[:2], 0.95); t += 2 * B
     line(S, MT, t, M, -12, 82, 0.96); rhythm(t, A, 1.0); t += bars * B
