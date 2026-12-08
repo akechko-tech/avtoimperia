@@ -28,13 +28,14 @@ require('./harness.js')(`{
    const s40={...s,y:1940};CK(devCost(mdN,s40)<1e5,'до войны — прежние десятки тысяч');
    CK(Math.abs(prog60(mdN,{y:1953,m:0})-Math.sqrt(360))<1&&prog60(mdN,{y:1990,m:0})>360*2.3,'с 1946 по 1960 год программа дорожает постепенно; после 1960-го — на 3% в год сверх цен');}
   // 3. верность марке
-  {seed(6);newGame('custom','us','','normal','Т',{y0:1960});const g=G,m=g.models[0];g.dealers.us=3000;const R0=mkCountry('us',g,[m]);
-   CK(R0.loy>0&&R0.loyYou===0,'у новой марки верных владельцев нет; у чужих — '+Math.round(R0.loy/R0.shop*100)+'% покупателей месяца');
-   const you0=R0.by[m.id];g.pfleet={us:0.2*R0.fleet};const R1=mkCountry('us',g,[m]);CK(R1.loyYou>0&&R1.by[m.id]>you0*1.2,'у марки с пятой частью парка верные владельцы прибавляют продаж: '+Math.round(you0)+' → '+Math.round(R1.by[m.id]));
-   const tot=x=>ALLSEG.reduce((a,k)=>a+x.segs[k].size,0);CK(Math.abs(tot(R1)-tot(R0))/tot(R0)<0.05,'рынок в целом почти тот же: верность делит покупателей, а не создаёт их');
-   const Rn=mkCountry('us',g,[]),LOY0=LOYAL;CK(Rn.loy>0,'без ваших машин рынок считается как прежде');
-   START1895=true;seed(12);newGame('custom','us','','normal','Т');G.y=1905;const Re=mkCountry('us',G,[]),bu=ALLSEG.reduce((a,k)=>a+Re.segs[k].size,0);START1895=false;CK(Re.loy/Re.shop<0.1,'в 1905 году почти все, кто присматривает машину, — первые покупатели: верных '+(Re.loy/Re.shop*100).toFixed(1)+'%');
-   g.soviet=true;CK(loyalShare(g,'us')===0,'в плановом хозяйстве правила нет');g.soviet=false;}
+  {seed(6);newGame('custom','us','','normal','Т',{y0:1960});const g=G,m=g.models[0];g.dealers.us=3000;const by=()=>mkCountry('us',g,[m]).by[m.id];
+   g.soviet=true;const d0=by();g.soviet=false;const d1=by();CK(d1<d0*0.85&&d1>d0*0.55,'новой марке в зрелом рынке достаётся меньше: '+Math.round(d0)+' → '+Math.round(d1)+' (чужие владельцы держатся своих марок)');
+   const fl=fleetOf(g,'us');g.pfleet={us:0.2*fl};const d2=by();g.pfleet={us:0.4*fl};const d3=by();CK(d2>d1*1.2&&d3>d2*1.2&&Math.abs(d2/d0-1)<0.15,'марке с пятой частью парка правило почти безразлично ('+Math.round(d2)+'), с двумя пятыми — подушка ('+Math.round(d3)+')');
+   const p0=m.price;m.price=Math.round(p0*1.2);const d4=by();m.price=p0;CK(d4<d3*0.6,'верность не отменяет цену: +20% к цене — и покупателей вдвое меньше ('+Math.round(d4)+')');
+   const R0=mkCountry('us',g,[]),tot=x=>ALLSEG.reduce((a,k)=>a+x.segs[k].size,0);g.soviet=true;const R1=mkCountry('us',g,[]);g.soviet=false;CK(Math.abs(tot(R0)-tot(R1))<1e-6*tot(R0),'без ваших машин рынок считается ровно как прежде');
+   const L=loyalShift(g,'us',fl);CK(L._>0.39&&L.people>0&&loyalShift(Object.assign({},g,{pfleet:{}}),'us',fl).people<-0.3,'сдвиг выбора: у новой марки — против неё (−'+(-loyalShift(Object.assign({},g,{pfleet:{}}),'us',fl).people).toFixed(2)+'), у марки с 40% парка — за неё (+'+L.people.toFixed(2)+')');
+   START1895=true;seed(12);newGame('custom','us','','normal','Т');G.y=1905;const Re=mkCountry('us',G,[]);START1895=false;CK(Re.loy/Re.shop<0.1,'в 1905 году почти все, кто присматривает машину, — первые покупатели: меняющих '+(Re.loy/Re.shop*100).toFixed(1)+'%');
+   CK(loyalShift({soviet:true},'us',1)===null,'в плановом хозяйстве правила нет');}
   // 5. молва от владельцев
   {seed(7);newGame('custom','us','','normal','Т',{y0:1960});const g=G;g.pfleet={};CK(repPace(g)===0.25,'у марки без машин на дорогах репутация меняется вчетверо медленнее');
    g.pfleet={us:0.03*fleetOf(g,'us')};CK(repPace(g)===1,'3% парка — молва идёт в полную силу');

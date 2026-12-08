@@ -412,13 +412,14 @@ function mkCountry(c,s,models,ov,kap,rhoOv){
   // кто какие ваши машины видит: дилеры — и автомобиль, и мотоцикл; велосипедные лавки — только мотоцикл
   const wB=Math.min(rho,rhoM),wC=Math.max(0,rho-rhoM),wM=Math.max(0,rhoM-rho),wN=1-Math.max(rho,rhoM),iMU=1/MU;
   let own=R.fleet;
-  // 0.76: верность марке (10m-econ76.js). LOY — доля владельцев, которые меняют машину на ту же марку не сравнивая; OWN — ваша доля машин на дорогах страны
-  const LOY=!kap&&typeof loyalShare==='function'?loyalShare(s,c):0,OWN=LOY>0?clamp(((s.pfleet&&s.pfleet[c])||0)/Math.max(1,R.fleet),0,0.95):0;R.loy=0;R.loyYou=0;
+  // 0.76: верность марке (10m-econ76.js). Владельцу привычнее своя марка: LD[класс] — насколько это сдвигает выбор между вами и соперниками
+  // среди тех, кто меняет машину (ваша доля парка страны тянет к вам, сплочённость чужих марок — от вас). Цена и машина по-прежнему в счёте.
+  const LD=!kap&&typeof loyalShift==='function'?loyalShift(s,c,R.fleet):null;R.loy=0;R.loyU=LD?LD._:0;
   for(let i=BINS.length-1;i>=0;i--){
     const n=H*BINS[i].w,o=Math.min(n,own);own-=o;const I=inc.I[i],B=k*I;
     // богатые меняют машину чаще, у многих их несколько
-    const sh0=(HAZ*(n-o)+o/hold*clamp(0.25*B/pm,1,4))/12*f;R.shop+=sh0;if(sh0<=0)continue;
-    const lm=LOY>0?LOY*o/hold*clamp(0.25*B/pm,1,4)/12*f:0,sh=sh0-lm;   // lm — верные владельцы; sh — те, кто выбирает
+    const sh=(HAZ*(n-o)+o/hold*clamp(0.25*B/pm,1,4))/12*f;R.shop+=sh;if(sh<=0)continue;
+    const rB=LD?o/hold*clamp(0.25*B/pm,1,4)/12*f/sh:0;if(LD)R.loy+=rB*sh;   // rB — доля тех, кто меняет машину, среди покупателей этого достатка
     const U=(q,P,fair)=>u0+AQ*Math.log(q)-BR*Math.log(P/fair)+GB*budget(P/B);
     // 0.32: ваша цена намного ниже рыночной помогает слабее: дилеры не любят малую наценку, покупатели не верят «слишком дешёвому»,
     // соперники отвечают скидками на виду у всех. 0.51: выигрыш тает плавно и упирается в предел (priceU)
@@ -432,19 +433,14 @@ function mkCountry(c,s,models,ov,kap,rhoOv){
        (цена, новая модель) бьёт по доле лидера, а не раздувает рынок. Без игрока и без ходов соперников класс продаёт ровно как в истории. */
     let SCp=0,SCn=0,SMp=0,SMn=0;
     const cl=rivals.map(x=>{const lu=U(x.q,x.P,x.fair)+x.k,lr=lu*iMU+Math.log(x.M),Tn=Math.exp(MU*lr),N=nest[x.g];let Tp=Tn,p=0;
-      if(N){const la=x.k*iMU+(BK[x.g]-x.k)*TH+N.lW,mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);N.hit=1;}
+      if(N){const la=x.k*iMU+(BK[x.g]-x.k)*TH+N.lW+(LD&&!x.mo?rB*(LD[x.g]||0):0),mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);N.hit=1;}
       if(x.mo){SMp+=Tp;SMn+=Tn;}else{SCp+=Tp;SCn+=Tn;}return {x,Tn,Tp,p,N};});
     // класс, где соперников в истории нет вовсе (сила −14), но у игрока есть машина
     for(const g in nest){const N=nest[g];if(N.hit)continue;const A=Math.exp(BK[g]+MU*N.lW);if(isMotoSeg(g))SMp+=A;else SCp+=A;cl.push({x:{g,mo:isMotoSeg(g)},Tn:0,Tp:A,p:1,N});}
     const dB=1+SCp+SMp,dC=1+SCp+SMn,dM=1+SCn+SMp,du=1+SCn+SMn;
-    let youBin=0;const youBy=lm>0&&OWN>0?{}:null;
     cl.forEach(o3=>{const mo=o3.x.mo,vy=mo?wB/dB+wM/dM:wB/dB+wC/dC,vn=mo?wC/dC+wN/du:wM/dM+wN/du;
       const dr=sh*(vy*o3.Tp*(1-o3.p)+vn*o3.Tn);if(dr>0){R.segs[o3.x.g].inc+=dr;R.buyers+=dr;}
-      if(o3.N&&o3.p>0){const N=o3.N,dy=sh*vy*o3.Tp*o3.p;N.list.forEach(o2=>{const d=dy*Math.exp(o2.v-N.m)/N.z;R.by[o2.md.id]+=d;R.segs[o3.x.g].you+=d;R.buyers+=d;if(youBy&&!mo){youBy[o2.md.id]=(youBy[o2.md.id]||0)+d;youBin+=d;}});}});
-    if(lm>0){   // верные: владельцы чужих марок покупают, как покупали бы без вас; ваши — ваши машины (если вам есть что им предложить)
-      const mine=youBin>0?lm*OWN*(SCn+SMn)/du:0,rest=lm-(youBin>0?lm*OWN:0);R.loy+=lm;
-      cl.forEach(o3=>{if(!(o3.Tn>0))return;const dr=rest*o3.Tn/du;R.segs[o3.x.g].inc+=dr;R.buyers+=dr;});
-      if(mine>0){R.loyYou+=mine;offs.forEach(o2=>{const w=youBy[o2.md.id];if(!w)return;const d=mine*w/youBin;R.by[o2.md.id]+=d;R.segs[o2.g].you+=d;R.buyers+=d;});}}
+      if(o3.N&&o3.p>0){const N=o3.N,dy=sh*vy*o3.Tp*o3.p;N.list.forEach(o2=>{const d=dy*Math.exp(o2.v-N.m)/N.z;R.by[o2.md.id]+=d;R.segs[o3.x.g].you+=d;R.buyers+=d;});}});
     for(const g in nest)nest[g].hit=0;
   }
   truckMarket(R,c,s,models.filter(m=>m.probe?m.probe.g==='truck':isTruck(m)),pr,K,u0);
