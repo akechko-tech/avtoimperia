@@ -13952,8 +13952,8 @@ function firmEps(g,sh,mu){return (g==='truck'||g==='farm'?FIRM_BT:BR)/mu*(1-clam
 function firmCost0(g,wh,mu){const e=firmEps(g,wh,mu);return (e-1)/e;}   // себестоимость — доля цены класса
 // загрузка завода: в пределах ±15 % от обычной себестоимость не меняется (и случайный год на цену не влияет)
 function firmCostK(F,t){const ld=F.ld==null?1:F.ld,x=ld<0.85?ld/0.85:ld>1.15?ld/1.15:1;return firmCk(F,t)*clamp(Math.pow(Math.max(0.2,x),-FIRM_SCALE),0.9,1.2);}
-function firmPriceOpt(F,g,wh,rs,t,mu){const eta=0.1+0.3*clamp(wh,0,0.7),x=Math.abs(rs-1)<0.05?1:clamp(rs,0.3,1.6),ck=firmCk(F,t);
-  return clamp(Math.max(firmCost0(g,wh,mu)*firmCostK(F,t)*1.03,ck*Math.pow(x,eta)),0.65,1.2);}
+function firmPriceOpt(F,g,wh,rs,t,mu){const eta=0.1+0.3*clamp(wh,0,0.7),x=Math.abs(rs-1)<0.05?1:clamp(rs,0.3,1.6),mk=typeof firmMdCk==='function'?firmMdCk(F,g,t):1,ck=firmCk(F,t)*mk;   // 0.75: машина «под цену лидера» дешевле в постройке (17c2-rivals75.js)
+  return clamp(Math.max(firmCost0(g,wh,mu)*firmCostK(F,t)*mk*1.03,ck*Math.pow(x,eta)),0.65,1.2);}
 function firmName(s,F){const cp=firmCp(F);return cp?compName(cp,s):F.n;}
 function firmNote(s,r,F,o){const n={n:firmName(s,F),bn:F.n,c:F.c,i:F.i,t:o.t,txt:o.txt,w:o.w||1,k:o.k||''};if(F.mo)n.mo=1;if(F.kf)n.kf=1;(r.riv=r.riv||[]).push(n);F.log=F.log||[];F.log.unshift({t:mi(s),txt:o.t,k:o.k||''});if(F.log.length>8)F.log.length=8;}
 // историческое имя новой модели, если ответ вышел рядом с настоящей премьерой марки
@@ -13973,7 +13973,7 @@ function firmsDom(s,r,D){const t=mi(s),y=yf(s),SK=firmSkill(),MU=nestMu(s),ALL=D
       // --- счёт месяца ---
       let rev=0,hrev=0,gross=0,fixed=0,units=0;
       segs.forEach(g=>{const u=(x.lg&&x.lg[g])||0,P=prefP(g,c,s),pk=F.pk[g]||1,wh=WH[g]&&WH[g][i]||0,hu=HS[g]*wh,c0=firmCost0(g,wh||0.02,MU),z=SG[g];
-        units+=u;rev+=u*P*pk;hrev+=hu*P;gross+=u*P*(pk-c0*firmCostK(F,t));fixed+=hu*P*Math.max(0.02,1-c0-FIRM_NET);
+        units+=u;rev+=u*P*pk;hrev+=hu*P;gross+=u*P*(pk-c0*firmCostK(F,t)*(typeof firmMdCk==='function'?firmMdCk(F,g,t):1));fixed+=hu*P*Math.max(0.02,1-c0-FIRM_NET);
         // rg — продажи против обычных для марки (за год), rs — доля класса против её доли по истории (за полгода)
         F.rg[g]=hu>0.05?(F.rg[g]==null?1:F.rg[g])*11/12+Math.min(4,u/hu)/12:1;F.sh[g]=z&&z.size>0?Math.min(0.95,u/z.size):0;
         (F.rs=F.rs||{})[g]=wh>0.001&&z&&z.size>0?(F.rs[g]==null?1:F.rs[g])*5/6+Math.min(4,F.sh[g]/wh)/6:1;});
@@ -14022,6 +14022,7 @@ function firmState(s,r,F,cp,i){const t=mi(s),lim=F.h12*0.3,N=firmName(s,F),KN=cp
       if(!B&&!F.mo&&!F.kf){let done=false;try{done=firmMerge(s,r,F,cp,i);}catch(e){console.warn('merge',e);}if(done)return true;}
       // 0.60, этап 4: марку концерна (Oldsmobile у GM, заводы Форда за границей) и крупную фирму не распродают — её берут новые хозяева
       const kept=!F.mo&&!F.kf&&typeof firmKept==='function'&&firmKept(s,cp);
+      if(kept==='big'&&!B&&typeof stateAid==='function'&&stateAid(s,r,F,cp,i))return true;   // 0.75, путь 4 (17c2-rivals75.js)
       if((F.rec||0)>=1&&!B&&!kept){F.st='dead';s.dead=s.dead||{};s.dead[KN]=t;firmNote(s,r,F,{w:5,k:'dead',t:`${N} закрыта`,txt:F.mo?`Кредиторы распродают завод ${N}: второй раз спасать марку никто не стал. Её покупатели достанутся соседям по классу.`:`Кредиторы распродают завод ${N}: второй раз спасать марку никто не стал. Её покупатели достанутся соседям по классу. В 1920-е так исчезла половина американских автозаводов: в 1921 году их было 88, в 1927-м — 44.`});return true;}
       if(F.ext&&!F.mo)for(const g in F.ext)extDrop(s,F,g);   // 0.60: кредиторы закрывают линии в чужих классах
       const cut=(F.rec||0)>=1?0.85:0.75;F.rec=(F.rec||0)+1;F.st='ok';F.bad=0;F.cash=F.h12*0.1;F.pk={};F.prog=null;F.capP=null;F.turn=1;s.compK=s.compK||{};s.compK[KN]=Math.max(0.4,(s.compK[KN]||1)*cut);F.r12*=cut;F.h12*=cut;F.ld=1;F.rg={};F.rs={};
@@ -14033,7 +14034,7 @@ function firmState(s,r,F,cp,i){const t=mi(s),lim=F.h12*0.3,N=firmName(s,F),KN=cp
 function firmPrices(s,r,F,cp,i,WH,bot){const t=mi(s),N=firmName(s,F),step=bot?0.02:0.035,MU=nestMu(s);
   (F.mo||F.kf?firmSegs(cp):firmSegsF(F,cp)).forEach(g=>{const wh=WH[g]&&WH[g][i];if(!wh)return;const pk=F.pk[g]||1;
     // в долгах цену ниже обычной не держат; иначе — к выгодной
-    let tg=firmPriceOpt(F,g,wh,(F.rs&&F.rs[g])==null?1:F.rs[g],t,MU);if(F.st==='bad')tg=Math.max(tg,Math.min(1,pk+0.02));
+    let tg=firmPriceOpt(F,g,wh,(F.rs&&F.rs[g])==null?1:F.rs[g],t,MU);if(F.st==='bad')tg=Math.max(tg,Math.min(typeof firmMdCk==='function'?firmMdCk(F,g,t):1,pk+0.02));   // 0.75: «обычная» цена машины, построенной под цену лидера, — ниже
     // завод не успевает за спросом — цену поднимают
     if(firmWant(s,F,g)>FIRM_CAPX*(F.cap||1)*1.5)tg=Math.max(tg,pk+0.02);
     const nk=Math.abs(tg-pk)<0.012?pk:pk+clamp(tg-pk,-step,step);if(nk===pk)return;F.pk[g]=Math.round(nk*1000)/1000;
@@ -14069,8 +14070,11 @@ function firmPlan(s,r,F,cp,i,SG,bot){const t=mi(s),y=yf(s),SK=firmSkill(),N=firm
   const mdOld=F.md[g],mdAge=mdOld?t-mdOld.from:999;
   if((L.q>=0.15||(turn&&L.q>=0.05))&&L.q>=L.p*0.7&&mdAge>=30&&can(0.1)){const cost=Math.max(15000*cpi(s),R*0.1*Math.max(0.3,cp.mix[g]||0.3)),lost0=F.lostT!=null&&t-F.lostT<36,mon=Math.round((14+Math.random()*8)*(bot?0.8:1))+(lost0?6:0),frac=clamp((0.4+0.35*SK.iq)*(0.85+0.3*Math.random())+(L.you?0.1*gr:0)-(lost0?0.1:0),0.3,0.9);
     F.cash-=cost;F.prog={k:'model',g,at:t+mon,cost,q:clamp(firmDq(F,g,t)+L.q*frac,0.05,1.2),frac,who,you:L.you?1:0,lq:L.q,q0:firmDq(F,g,t)};
+    if(typeof firmPriceAns==='function'){const ck=firmPriceAns(s,F,g,L,frac);if(ck<1){F.prog.ck=ck;F.prog.lp=L.p;}}
     if(L.you&&!F.kf)try{firmPoachEng(s,r,F,g);}catch(e){console.warn('poach eng',e);}   // этап 5б: к ответу готовятся и так — переманивают конструктора лидера
     firmNote(s,r,F,{w:2,k:'model0',t:`${N} готовит ответ ${who}`,txt:`${N} потеряла ${lost}% своей доли ${SEG_LOC[g]||''}: ${firmCar(F)} ${who} лучше. Марка заказала новую модель за ${money(cost)} — выйдет примерно через ${mon} мес.`});return;}
+  // 0.75, путь 2: у лидера машина не лучше, а дешевле — фирма строит машину под его цену (17c2-rivals75.js)
+  if(typeof firmPricePlan==='function'&&firmPricePlan(s,r,F,cp,g,L,{t,y,SK,N,R,can,bot,lost,who,mdAge}))return;
   // 2) у лидера цена ниже — перестроить завод на поток (до того как это сделали все)
   if(!F.mo&&!F.kf&&L.p>=0.2&&firmCk(F,t)>=0.97&&t-(F.lineT||-999)>=96&&can(0.25)){const early=y<FIRM_LINE_Y[F.c],cost=R*0.25,mon=bot?15:18;F.cash-=cost;F.prog={k:'line',g,at:t+mon,cost,ck:early?0.8:0.9,who};
     firmNote(s,r,F,{w:2,k:'line0',t:`${N} перестраивает завод`,txt:`${N} потеряла ${lost}% своей доли ${SEG_LOC[g]||''}: у ${who} машина дешевле. Марка вкладывает ${money(cost)} в ${early?'поточное производство':'новые станки и поток'} — на это уйдёт полтора года. Так в 1924 году Opel поставил первый в Германии конвейер за миллион золотых марок.`});return;}
@@ -14096,7 +14100,7 @@ function firmPlan(s,r,F,cp,i,SG,bot){const t=mi(s),y=yf(s),SK=firmSkill(),N=firm
 function firmDone(s,r,F,cp){const P=F.prog,t=mi(s),y=yf(s),N=firmName(s,F),g=P.g;F.prog=null;
   if(P.k==='enter'){firmEnterDone(s,r,F,cp,P);return;}
   if(P.k==='ad'){F.ad={u:P.u,from:t,till:t+36};firmNote(s,r,F,{w:2,k:'ad',t:`${N} — на всех афишах`,txt:`Кампания ${N} началась: полосы в газетах, стенды на выставках, заводские машины на гонках. Покупателей у марки ${BOT_IN[F.c]} станет больше примерно на ${Math.round((Math.exp(P.u)-1)*100)}% — пока кампания идёт.`});}
-  else if(P.k==='model'){const life=y<1920?72:48,nm=firmModelName(cp,y),up=Math.round((Math.exp(P.q/AQ)-1)*100);F.md[g]={q:P.q,from:t,till:t+life,name:nm,who:P.who,you:P.you};
+  else if(P.k==='model'){const life=y<1920?72:48,nm=firmModelName(cp,y),up=Math.round((Math.exp(P.q/AQ)-1)*100);F.md[g]={q:P.q,from:t,till:t+life,name:nm,who:P.who,you:P.you};if(P.ck){F.md[g].ck=P.ck;try{firmPriceNote(s,r,F,P,nm);}catch(e){console.warn('price note',e);}}
     if(P.you&&!F.mo&&!F.kf)try{ownCopied(s,r,F,g);}catch(e){console.warn('own copy',e);}   // 0.51, этап 4в: с машиной игрока перенимают и его свой узел
     firmNote(s,r,F,P.own?{w:3,k:'model',t:`${N}: новая модель${nm?` «${nm}»`:''}`,txt:`${N} вывела ${nm?`«${nm}»`:F.mo?'новый мотоцикл':'новую машину'} ${F.mo?'':SEG_GEN[g]||''} собственной разработки: покупатели считают её на ${up}% лучше прежних ${F.mo?'мотоциклов':'машин'} марки. В производстве она останется до ${Math.floor(1895+(t+life)/12)} года.`}
       :{w:P.you?4:3,k:'model',t:`${N}: новая модель${nm?` «${nm}»`:''} — ответ ${P.who}`,txt:F.kf?`${N} вывела новый трактор. Инженеры разобрали трактор ${P.who} и переняли ${Math.round(P.frac*100)}% его перевеса; фермеры считают новинку на ${up}% лучше прежних тракторов завода. В производстве она останется до ${Math.floor(1895+(t+life)/12)} года. Так International Harvester ответила «Фордзону»: сперва вал отбора мощности, потом пропашной Farmall — и обошла Форда.`:F.mo?`${N} вывела ${nm?`«${nm}»`:'новый мотоцикл'}. Инженеры разобрали мотоцикл ${P.who} и переняли ${Math.round(P.frac*100)}% его перевеса; покупатели считают новинку на ${up}% лучше прежних мотоциклов марки. В производстве она останется до ${Math.floor(1895+(t+life)/12)} года. Так шла гонка «сорок пятых»: Excelsior Super X (1925) — Indian Scout 101 (1928) — Harley-Davidson D (1929).`:`${N} вывела ${nm?`«${nm}»`:'новую машину'} ${SEG_GEN[g]||''}. Инженеры разобрали машину ${P.who} и переняли ${Math.round(P.frac*100)}% её перевеса; покупатели считают новинку на ${up}% лучше прежних машин марки. В производстве она останется до ${Math.floor(1895+(t+life)/12)} года. Так в 1915 году Chevrolet вывел модель «490» против Ford T.`});}
@@ -14172,6 +14176,62 @@ function openRivals(c,fi){const s=G;c=c&&COUNTRIES[c]?c:s.country;const cs=Objec
     ${mfirms.length&&(typeof lineOn!=='function'||lineOn(s,'moto'))?`<section class="card" style="margin-top:10px"><h2>Мотоциклетные фирмы · ${esc(COUNTRIES[c].name)}</h2>${mfirms.map(o=>firmCardHTML(s,c,o.i,false,1)).join('')}</section>`:''}
     ${old.length?`<section class="card" style="margin-top:10px"><h2>Раньше</h2>${old.map(n=>`<p class="small" style="margin-top:4px">${RIV_ICON[n.k]||'⚔️'} <span class="muted">${MONTHS[n.m]} ${n.y}:</span> ${esc(n.t)}</p>`).join('')}</section>`:''}`);
   if(fi!=null){const el=typeof subGo==='function'?subGo('firm'+c+fi):document.getElementById('firm'+c+fi);if(el&&el.scrollIntoView)el.scrollIntoView();}}
+
+/* ================= 0.75: СОПЕРНИКИ ОТВЕЧАЮТ НА ЦЕНУ; БОЛЬШУЮ ФИРМУ СПАСАЕТ ГОСУДАРСТВО =================
+   Слово автора 8 декабря 2026 года о четырёх путях из исследования 0.72 («новичок в США растёт слишком быстро»): «2, 4 ок».
+   Замер до правки: фирма своего героя, США, старт 1960 года — 1,2 млн машин в 1970-м, 3,7 млн в 1975-м, 5,2 млн и половина
+   рынка в 1980-м. Перевес игрока в народном классе (1975): машина +0,1, цена +0,6, имя +0,6. Модель-ответ соперника перенимала
+   только машину — а машина у игрока не лучше; на цену отвечали перестройкой завода раз в восемь лет, и только.
+
+   Путь 2. «Соперники копируют удачную машину быстрее». Сверка с историей поправила формулировку: быстрее не было — срок
+   ответа в игре (14–22 месяца) и так короче настоящего (Camaro вышел через два с половиной года после «Мустанга»).
+   Было другое: отвечали не только машиной, но и ценой. В 1959 году большая тройка вывела компакты против «Фольксвагена»
+   и «Рамблера» разом — Ford Falcon, Chevrolet Corvair и Plymouth Valiant; «Фалькон» за первый год разошёлся больше чем
+   в полумиллионе машин. Это машины, спроектированные под цену соперника: меньше, легче, проще. Поэтому с 1955 года:
+     • модель-ответ перенимает и цену лидера — становится дешевле в постройке настолько, насколько перенят его перевес в цене,
+       но не больше чем на 18 % (полноразмерную машину в малую не превратить: остаются тот же завод и те же зарплаты);
+     • если машина у лидера не лучше, а только дешевле — фирма всё равно строит ответ (раньше не строила).
+   Удешевление живёт, пока модель в производстве; уходит в цену фирмы по обычному её правилу (17c-firms.js: firmPriceOpt).
+
+   Путь 4. «Государство спасает соперника». Большую фирму (от 5 % рынка страны), дошедшую до кредиторов, с семидесятых
+   не распродают и не отдают банкам: США — закон о гарантиях по займам Chrysler (подписан 7 января 1980 года, до 1,5 млрд
+   долларов; условия — продажа имущества, уступки профсоюза, надзор казначейства); Британия — British Leyland, 1975 год
+   (доклад Райдера, национализация; Metro — в октябре 1980-го); Франция — Citroën, 1974 год (правительство свело Michelin
+   и Peugeot; так появилась PSA); Япония — Mazda, 1975 год (банк Sumitomo и его группа; не государство, но тот же итог).
+   В игре: долги закрыты, выпуск урезан меньше, чем у кредиторов (рабочие места — условие помощи), и фирма сразу получает
+   деньги на полный ответ лидеру — машину и цену разом, с высокой долей перенятого. Государство страны игрока.
+   Чего нет: добровольных ограничений ввоза (Япония — США, 1981) и помощи самому игроку. */
+const AID75={us:[1979,'st'],uk:[1975,'st'],fr:[1974,'st'],jp:[1975,'bk']},
+  ANS_CK_MIN=0.82,   // предел удешевления модели-ответа: Falcon против полноразмерного «Форда» — около 15 % цены
+  ANS_Y=1955;
+function firmMdCk(F,g,t){const M=F.md&&F.md[g];return M&&M.ck&&t>=M.from&&t<M.till?M.ck:1;}
+// насколько дешевле в постройке выйдет ответ: перенятая доля перевеса лидера в цене (в единицах выбора → в разы цены)
+function firmPriceAns(s,F,g,L,frac){if(!L||!(L.p>=0.15)||yf(s)<ANS_Y||F.mo||F.kf)return 1;const br=g==='truck'||g==='farm'?FIRM_BT:BR;return clamp(Math.exp(-L.p*frac/br),ANS_CK_MIN,1);}
+// машина у лидера не лучше, а дешевле: ответ «под цену»
+function firmPricePlan(s,r,F,cp,g,L,o){if(o.y<ANS_Y||F.mo||F.kf||!(L.p>=0.2)||o.mdAge<30||!o.can(0.1))return false;
+  const lost0=F.lostT!=null&&o.t-F.lostT<36,mon=Math.round((14+Math.random()*8)*(o.bot?0.8:1))+(lost0?6:0),gr=F.gr>0.02?F.gr:0,
+    frac=clamp((0.4+0.35*o.SK.iq)*(0.85+0.3*Math.random())+(L.you?0.1*gr:0)-(lost0?0.1:0),0.3,0.9),ck=firmPriceAns(s,F,g,L,frac);if(ck>=0.99)return false;
+  const cost=Math.max(15000*cpi(s),o.R*0.1*Math.max(0.3,cp.mix[g]||0.3)),q0=firmDq(F,g,o.t);F.cash-=cost;
+  F.prog={k:'model',g,at:o.t+mon,cost,q:clamp(q0+Math.max(0,L.q)*frac,0.05,1.2),frac,who:o.who,you:L.you?1:0,lq:L.q,q0,ck,lp:L.p};
+  firmNote(s,r,F,{w:2,k:'model0',t:`${o.N} готовит машину под цену ${o.who}`,txt:`${o.N} потеряла ${o.lost}% своей доли ${SEG_LOC[g]||''}: машина ${o.who} не лучше, но дешевле. Марка заказала новую модель за ${money(cost)} — меньше, легче и проще прежней; выйдет примерно через ${mon} мес.`});return true;}
+function firmPriceNote(s,r,F,P,nm){const N=firmName(s,F),pc=Math.round((1-P.ck)*100);if(pc<3)return;
+  firmNote(s,r,F,{w:P.you?4:3,k:'cheap',t:`${N}: ${nm?`«${nm}»`:'новая модель'} обходится заводу на ${pc}% дешевле`,txt:`Новую машину ${N} проектировали под цену ${P.who}: в постройке она на ${pc}% дешевле прежней, и марка сможет уступить в цене. Так в 1959 году большая тройка ответила на «Фольксваген» и «Рамблер» компактами: Ford Falcon за первый год разошёлся больше чем в полумиллионе машин.`});}
+/* ---------- путь 4: помощь государства (или главного банка) ---------- */
+function stateAidOn(s,c){const A=AID75[c];return !!(A&&s.y>=A[0]);}
+function stateAid(s,r,F,cp,i){const c=F.c,A=AID75[c];if(!A||s.y<A[0]||F.mo||F.kf)return false;const t=mi(s),N=firmName(s,F),KN=cpK(cp);
+  if(F.ext)for(const g in F.ext)extDrop(s,F,g);
+  const cut=0.9;F.rec=(F.rec||0)+1;F.aid=(F.aid||0)+1;F.aidT=t;F.st='ok';F.bad=0;F.cash=F.h12*0.2;F.pk={};F.capP=null;s.compK=s.compK||{};s.compK[KN]=Math.max(0.4,(s.compK[KN]||1)*cut);F.r12*=cut;F.h12*=cut;F.ld=1;F.rg={};F.rs={};
+  // деньги — под план спасения: полный ответ лидеру главного класса фирмы (машина и цена)
+  const g=firmSegs(cp).sort((a,b)=>cp.mix[b]-cp.mix[a])[0];let L=null;try{const mk=(s.last&&s.last.mk&&s.last.mk[c])||(r.mk&&r.mk[c]);L=g&&mk&&mk.segs?firmLeader(s,F,g,mk.segs):null;}catch(_){L=null;}
+  let plan='';
+  if(g&&L){const frac=0.9,q0=firmDq(F,g,t),mon=24,ck=clamp(Math.exp(-Math.max(0,L.p||0)*frac/(g==='truck'?FIRM_BT:BR)),ANS_CK_MIN,1);
+    F.prog={k:'model',g,at:t+mon,cost:0,q:clamp(q0+Math.max(0.1,L.q||0)*frac,0.05,1.2),frac,who:firmLeaderTxt(s,L),you:L.you?1:0,lq:L.q,q0,aid:1};if(ck<0.99){F.prog.ck=ck;F.prog.lp=L.p;}
+    plan=` План спасения — новая машина ${SEG_GEN[g]||''} через два года: ответ ${F.prog.who}.`;}else{F.prog=null;F.turn=1;}
+  const how=A[1]==='bk'?`Главный банк и фирмы его группы взяли ${N} под опеку: долги рассрочены, в правление пришли люди банка. Выпуск урезан на ${Math.round((1-cut)*100)}%.${plan} Так в 1975 году банк Sumitomo спас Mazda после провала роторных машин.`
+    :c==='us'?`Конгресс дал ${N} гарантии по займам: фирму такого размера закрыть нельзя — слишком много рабочих мест. Условия — продажа имущества, уступки профсоюза и надзор казначейства; выпуск урезан на ${Math.round((1-cut)*100)}%.${plan} Так в январе 1980 года президент Картер подписал закон о гарантиях для Chrysler — до полутора миллиардов долларов.`
+    :c==='uk'?`Правительство взяло ${N} в казну: фирму такого размера закрыть нельзя. Выпуск урезан на ${Math.round((1-cut)*100)}%.${plan} Так в 1975 году, после доклада Райдера, была национализирована British Leyland.`
+    :`Правительство не дало ${N} закрыться и нашло ей новых хозяев с государственными деньгами. Выпуск урезан на ${Math.round((1-cut)*100)}%.${plan} Так в 1974 году обанкротившийся Citroën перешёл к Peugeot — и появилась группа PSA.`;
+  firmNote(s,r,F,{w:5,k:'aid',t:A[1]==='bk'?`${N} спасает главный банк`:`${N} спасает государство`,txt:how});return true;}
 
 /* ================= 0.51, этап 5б: ФИРМЫ — ГРУППЫ, ЛЮДИ, ОБИДЫ =================
    Остаток темы 4 ТЗ. Автор (21 ноября): «Что такое концерн? Как он меняет экономику других участников процесса?» —
@@ -40281,12 +40341,12 @@ const MUS_ST_W={war:{march:1.8,jazz:0.5,charl:0.4,fox:0.7,rag:0.7,cake:0.6},rev:
 function musWeight(t,s,ctx){let w=1;const home=s&&s.country;
   if(t.c&&s){w*=t.c===home?(s.soviet?6:4):(s.dealers&&(s.dealers[t.c]||0)>0)?1.6:1;}
   // своя страна — по-своему: в России и Италии чужой джаз реже; у Советской России — только изредка
-  if(s&&!t.c&&MUS_JAZZ[t.st]&&(home==='ru'||home==='it'))w*=s.soviet?(t.st==='rock'?0.15:0.35):0.7;
+  if(s&&!t.c&&MUS_JAZZ[t.st]&&(home==='ru'||home==='it'))w*=s.soviet?(t.st==='rock'?0.15:(typeof MUS_ERA2000!=='undefined'&&MUS_ERA2000[t.st])?0.6:0.35):0.7;   // 0.75: твист, диско и синтезаторы — это и советская эстрада
   const M=MUS_MOOD_W[ctx]||{},S=MUS_ST_W[ctx]||{};w*=(M[t.mood]||1)*(S[t.st]||1);
-  if(s&&s.y>=1920&&!s.soviet&&MUS_JAZZ[t.st])w*=musEraW(t,s.y);
+  if(s&&s.y>=1920&&(((!s.soviet||(typeof MUS_ERA2000!=='undefined'&&MUS_ERA2000[t.st]))&&MUS_JAZZ[t.st])||t.st==='via'))w*=musEraW(t,s.y);if(s&&t.st==='via')w*=home!=='ru'?0.12:s.soviet?0.17:0.6;   // 0.75: песни ВИА — для России; у остальных — изредка
   // 0.60: «в духе времени» — записи старше 25 лет в тридцатые–пятидесятые звучат реже (классика — нет: она не стареет), старше 40 — ещё реже
-  if(s&&s.y>=1930&&t.st!=='classic'&&t.y){const age=s.y-t.y;if(age>40)w*=0.3;else if(age>25)w*=0.55;}
-  const h=AU.recent||[];const k=h.indexOf(t.title);if(k>=0)w*=0.08+0.9*k/Math.max(1,h.length);
+  if(s&&s.y>=1930&&t.y)w*=musAgeW(t,s.y);   // 0.75: правило возраста — в 50a-music2000.js (с шестидесятых радио играет своё время)
+  const h=AU.recent||[];const k=h.indexOf(t.title);if(k>=0)w*=0.08+0.9*(h.length-1-k)/Math.max(1,h.length);   // 0.75: реже — только что звучавшая (было наоборот: последняя в списке получала почти полный вес)
   return w;}
 // 0.39: записи, которые не стоит ставить в граммофон (отзыв: «Друзья мсье» — однообразный скрежет): изношенные акустические валики
 // Проверка записей по шипению в тихих местах (доля энергии выше 3 кГц, плоскость шума), треску и динамике: 15 самых изношенных валиков — вон
@@ -40314,7 +40374,7 @@ function musBuild(start){
   // 0.24: синтезатора («оркестриона») в плейлисте больше нет совсем — свои записи оркестра вшиты в игру; не играет ничего — тишина
   {const bad=AU.badSrc||{};L=L.filter(t=>!bad[t.src]);}
   // 0.29: свои мелодии игры — только когда записей эпохи мало (без сети) или в режиме «Все»: долго их не послушаешь
-  if(AU.on.mode!=='all'){const real=L.filter(t=>!t.own);if(real.length>=6)L=real;}
+  if(AU.on.mode!=='all'){const real=L.filter(t=>!t.own),fresh=real.filter(t=>t.st!=='classic'&&t.y>=y-12);if(real.length>=6&&fresh.length>=6)L=real;}   // 0.75: «записей эпохи хватает» — это шесть записей не старше двенадцати лет; после 1950-х чужих записей нет — играют свои
   // 0.30: песни своей страны звучат чаще, стран, где у вас дилеры, — в полтора раза: Шаляпин в России, Карузо в Италии, Брюан во Франции.
   // 0.37: и под момент (война, революция, кризис, праздник), и вперемешку каждый раз по-новому (раньше порядок зависел только от года)
   const ctx=AU.on.mode==='all'?'calm':musMoment(G);AU.ctx0=ctx;AU.shuf=AU.shuf||(Math.random()*1e9|0);
@@ -40322,8 +40382,9 @@ function musBuild(start){
   L=L.map(t=>({t,k:Math.pow(rnd(),1/Math.max(0.01,musWeight(t,G,ctx)))})).sort((a,b)=>b.k-a.k).map(o=>o.t);
   // 0.51, этап 10: недавно слышанное — в конец (50z-audio51.js): каждый год плейлист тасуется заново, и без этого записи возвращались
   if(typeof musFresh==='function')L=musFresh(L);
+  if(typeof musCycle==='function')L=musCycle(L,G,ctx,rnd);   // 0.75: с шестидесятых — «репертуар эпохи» (50a-music2000.js)
   // 0.29: первой звучит запись эпохи, а не своя мелодия игры
-  if(start){const k=L.findIndex(t=>!t.own);if(k>0)L.unshift(L.splice(k,1)[0]);}
+  if(start&&!L.cyc){const k=L.findIndex(t=>!t.own);if(k>0)L.unshift(L.splice(k,1)[0]);}
   const cur=AU.pl[AU.idx],sig=L.map(t=>t.title).sort().join('|');
   if(sig===AU.sig&&!start)return;AU.sig=sig;AU.pl=L;
   const k=cur?L.findIndex(t=>t.title===cur.title):-1;
@@ -40548,6 +40609,99 @@ function auScreech(v){}
 function auRaceStop(){try{ambStop();}catch(_){}const a=AU.race;if(a&&a.wk){const w=a.wk;a.g.gain.setTargetAtTime(0,AU.ctx.currentTime,0.12);setTimeout(()=>{if(EN.node===w)enStop();else try{w.disconnect();}catch(_){}},600);}if(a){const t=AU.ctx.currentTime;a.g.gain.setTargetAtTime(0,t,0.1);[a.sq,a.sn,a.br,a.bn,a.rb,a.wd,a.rn,a.rl,a.wh,a.gr,a.sw].forEach(x=>x&&x.g.gain.setTargetAtTime(0,t,0.05));if(a.rv){a.rv.gain.setTargetAtTime(0,t,0.05);a.dg.gain.setTargetAtTime(0,t,0.05);}
   [a.o1,a.o2,a.lfo,a.sq.o,a.sq.v,a.sn.s,a.br.o,a.br.v,a.bn.s,a.rb.s,a.wd.s].concat(a.rn?[a.rn.s,a.rl.s,a.wh.s,a.gr.s,a.sw.s]:[]).forEach(n=>{try{n.stop(t+0.5);}catch(e){}});AU.race=null;}setTimeout(auApply,50);}
 
+
+/* ================= 0.75: МУЗЫКА 1960–2000 (слово автора 8 декабря 2026: «доделай версию 2000… музыка?») =================
+   Было: свои пьесы кончались рок-н-роллом 1955 года, свободных записей после 1950-х нет вовсе — в 1985 году граммофон играл
+   регтаймы и марши начала века. Стало: двенадцать пьес своего сочинения — твист (1961), босса-нова (1963), бит (1965),
+   соул (1967), хард-рок (1972), ВИА (1975, для России), диско (1977), тема автогонок (1982), синти-поп (1984),
+   рок-баллада (1987), танцевальная (1993) и медленная «ночная» (1996). Ноты — здесь (тот же текст в ветке media:
+   tools/media/own_tunes.json), оркестровки — tools/media/anthem.py, записи — docs/music/own_<имя>.m4a.
+   Правила плейлиста «Эпоха»:
+   · свои пьесы играют, когда свежих чужих записей (не старше двенадцати лет) меньше шести, — то есть с конца пятидесятых;
+   · с 1955 по 1965 год радио «молодеет»: к 1965-му запись старше сорока лет звучит в пятьсот раз реже новой, классика — в двадцать пять раз;
+   · когда пьес своего времени мало, они идут по кругу, а старые записи и классика заходят гостями (musCycle — ниже);
+   · у каждого танца — свои годы моды (твист 1960–1966, диско 1975–1982…), потом он звучит реже.
+   Мелодии сочинены для игры; чужих мелодий и записей здесь нет. */
+Object.assign(TUNES,{
+  twist:{name:'«Твист у бензоколонки»',bpm:160,div:2,beats:4,sty:'twist',y:1961,
+    mel:'E5 - G5 - A5 - G5 - | E5 - G5 A5 - G5 E5 - | E5 - G5 - A5 - G5 - | Bb5 - A5 - G5 - E5 - | A5 - C6 - D6 - C6 - | A5 - C6 D6 - C6 A5 - | E5 - G5 - A5 - G5 - | E5 - D5 - C5 - . . | D5 - D5 F5 - D5 B4 - | C5 - C5 Eb5 - C5 A4 - | C5 - E5 - G5 - C6 - | B5 - G5 - . . . .',
+    ch:'C7 C7 C7 C7 F7 F7 C7 C7 G7 F7 C7 G7'},
+  bossa:{name:'«Босса-нова у моря»',bpm:132,div:2,beats:4,sty:'bossa',y:1963,
+    mel:'C5 - - A5 - - G5 - | F5 - - - . . C5 - | D5 - - Bb5 - - A5 - | G5 - - - . . E5 - | F5 - - A5 - - C6 - | D6 - - C6 - A5 - - | Bb5 - - A5 - G5 - - | E5 - - - . . . . | E5 - - G5 - - C6 - | C6 - - A5 - F#5 - - | D5 - - G5 - - Bb5 - | Bb5 - - A5 - G5 - - | F5 - - Bb5 - - D6 - | Db6 - - Bb5 - F5 - - | A5 - - G5 - F5 - - | G5 - - - . . . .',
+    ch:'F6 F6 Gm7 C7 F6 F6 Gm7 C7 Am7 D7 Gm7 Gm7 Bb6 Bbm F6 C7'},
+  beat:{name:'«Четыре цилиндра», бит',bpm:144,div:2,beats:4,sty:'beat',y:1965,
+    mel:'D5 - D5 E5 - D5 B4 - | D5 - G5 - - - . . | E5 - E5 G5 - E5 C5 - | D5 - - - . . B4 D5 | G5 - - E5 - - B4 - | G5 - F#5 - E5 - . . | E5 - - G5 - - C6 - | A5 - - - . . D5 - | D5 - D5 E5 - D5 B4 - | D5 - B5 - - - . . | C6 - B5 A5 - G5 E5 - | D5 - - - . . G5 A5 | B5 - - G5 - - E5 - | C6 - - G5 - - E5 - | F#5 - A5 - C6 - A5 - | G5 - - - . . . .',
+    ch:'G G C G Em Em C D7 G G C G Em C D7 G'},
+  soul:{name:'«Соул третьей смены»',bpm:120,div:2,beats:4,sty:'soul',y:1967,
+    mel:'. . E5 G5 - A5 G5 - | E5 - - - . . . . | . . E5 G5 - A5 C6 - | A5 - - - . . . . | . . A5 C6 - A5 F5 - | A5 - G5 - F5 - . . | . . G5 B5 - D6 B5 - | G5 - - - . . G5 - | C6 - - G5 - E5 - - | G5 - - - . . E5 - | A5 - - E5 - C5 - - | E5 - - - . . C5 - | F5 - A5 - C6 - A5 - | B5 - G5 - D5 - G5 - | E5 - - C5 - - . . | C5 - - - . . . .',
+    ch:'C C Am Am F F G7 G7 C C Am Am F G7 C C'},
+  hard:{name:'«Восемь цилиндров», рок',bpm:132,div:2,beats:4,sty:'hard',y:1972,
+    mel:'E5 - E5 G5 - E5 D5 - | E5 - - - . . B4 D5 | G5 - G5 B5 - A5 G5 - | A5 - - - . . E5 G5 | B5 - B5 D6 - B5 A5 - | B5 - - - . . G5 A5 | B5 - A5 G5 - E5 D5 - | E5 - - - . . . . | G5 - - E5 - - C5 - | G5 - - - E5 - G5 - | A5 - - F#5 - - D5 - | A5 - - - F#5 - A5 - | B5 - B5 D6 - B5 A5 - | G5 - - E5 - - D5 - | F#5 - A5 - D5 - F#5 - | E5 - - - . . . .',
+    ch:'Em Em G A Em Em G A C C D D Em Em D Em'},
+  via:{name:'«Песня о новой машине»',bpm:124,div:2,beats:4,sty:'via',y:1975,
+    mel:'B4 - E5 - G5 - F#5 E5 | B5 - - - G5 - - - | A5 - C6 - B5 - A5 G5 | E5 - - - . . . . | F#5 - A5 - C6 - B5 A5 | D6 - - - A5 - - - | B5 - D6 - B5 - G5 - | D5 - - - . . B4 - | E5 - G5 - B5 - A5 G5 | E6 - - - B5 - - - | C6 - E6 - C6 - A5 - | E5 - - - . . A5 - | B5 - - A5 - F#5 - D#5 | F#5 - - - A5 - B5 - | G5 - - E5 - - B4 - | E5 - - - . . . .',
+    ch:'Em Em Am Am D7 D7 G G Em Em Am Am B7 B7 Em Em'},
+  disco:{name:'«Ночная автострада», диско',bpm:120,div:2,beats:4,sty:'disco',y:1977,
+    mel:'E5 - - A5 - - C6 - | B5 - A5 - G5 - E5 - | F5 - - A5 - - D6 - | C6 - A5 - F5 - D5 - | D5 - - G5 - - B5 - | A5 - G5 - F5 - D5 - | E5 - - G5 - - C6 - | B5 - - - G#5 - E5 - | E5 - - A5 - - C6 - | E6 - D6 - C6 - A5 - | F5 - - A5 - - D6 - | F6 - E6 - D6 - A5 - | D6 - - B5 - - G5 - | F5 - G5 - A5 - B5 - | C6 - - G5 - - E5 - | E5 - G#5 - B5 - D6 -',
+    ch:'Am7 Am7 Dm7 Dm7 G7 G7 C6 E7 Am7 Am7 Dm7 Dm7 G7 G7 C6 E7'},
+  theme:{name:'«Гран-при», тема',bpm:126,div:2,beats:4,sty:'theme',y:1982,
+    mel:'C5 - E5 G5 - - C6 - | C6 - B5 C6 - - G5 - | A5 - C6 A5 - - F5 - | G5 - B5 D6 - - . . | C5 - E5 G5 - - C6 - | E6 - D6 C6 - - G5 - | A5 - C6 D6 - - C6 - | B5 - - - G5 - D5 - | E5 - - A5 - - C6 - | B5 - A5 - E5 - - - | F5 - - A5 - - C6 - | D6 - C6 - A5 - - - | F#5 - - A5 - - D6 - | C6 - - A5 - F#5 - - | G5 - B5 - D6 - B5 - | D6 - - - . . G5 -',
+    ch:'C C F G7 C C F G7 Am Am F F D7 D7 G7 G7'},
+  synth:{name:'«Неон на приборной доске»',bpm:118,div:2,beats:4,sty:'synth',y:1984,
+    mel:'D5 - F5 - A5 - - F5 | A5 - - - . . F5 A5 | Bb5 - - A5 - F5 - - | D5 - - - . . . . | E5 - G5 - C6 - - G5 | C6 - - - . . Bb5 A5 | A5 - - F5 - D5 - - | D5 - - - . . A5 - | C6 - - A5 - F5 - - | C6 - A5 - F5 - A5 - | G5 - - E5 - C5 - - | G5 - E5 - C5 - E5 - | F5 - - D5 - Bb4 - - | F5 - D5 - F5 - Bb5 - | A5 - - - C#6 - E6 - | E6 - - C#6 - A5 - -',
+    ch:'Dm Dm Bb Bb C C Dm Dm F F C C Bb Bb A7 A7'},
+  pballad:{name:'«Последний круг», баллада',bpm:72,div:2,beats:4,sty:'pballad',y:1987,
+    mel:'E5 - - A5 - - B5 C6 | C6 - - A5 - - - . | G5 - - C6 - - D6 E6 | D6 - - B5 - - - . | C6 - - B5 A5 - - E5 | A5 - - G5 F5 - - . | G#5 - - B5 - - E6 - | E6 - - - . . . . | F5 - A5 - C6 - - D6 | D6 - - B5 - G5 - - | E5 - G5 - C6 - - E6 | E6 - - C6 - A5 - - | F5 - A5 - C6 - - D6 | B5 - - D6 - - B5 - | A5 - - - E5 - C5 - | A4 - - - . . . .',
+    ch:'Am F C G Am F E7 E7 F G C Am F G Am Am'},
+  dance:{name:'«Турбо»',bpm:132,div:2,beats:4,sty:'dance',y:1993,
+    mel:'A5 - A5 C6 - A5 E5 - | F5 - A5 C6 - A5 F5 - | G5 - G5 C6 - G5 E5 - | G5 - B5 D6 - B5 G5 - | A5 - A5 C6 - E6 C6 - | A5 - C6 F6 - C6 A5 - | G5 - C6 E6 - C6 G5 - | D6 - - B5 - G5 - - | E6 - - C6 - A5 - - | C6 - - A5 - F5 - - | E6 - - C6 - G5 - - | D6 - B5 - G5 - B5 - | A5 - A5 C6 - A5 E5 - | F5 - A5 C6 - A5 F5 - | G5 - C6 E6 - C6 G5 - | B5 - - - D6 - - -',
+    ch:'Am F C G Am F C G Am F C G Am F C G'},
+  chill:{name:'«Дождь на автобане»',bpm:88,div:2,beats:4,sty:'chill',y:1996,
+    mel:'A5 - - - F5 - D5 - | C6 - - - - - A5 - | Bb5 - - - G5 - D5 - | F5 - - - - - . . | D5 - F5 - Bb5 - - A5 | G5 - - - - - F5 - | E5 - - - G5 - C#6 - | A5 - - - - - . . | D6 - - - A5 - F5 - | C6 - - - - - A5 - | Bb5 - - - D6 - Bb5 - | G5 - - - - - . . | F5 - - Bb5 - - D6 - | C6 - - - Bb5 - A5 - | G5 - - - E5 - C#5 - | E5 - - - - - . .',
+    ch:'Dm7 Dm7 Gm7 Gm7 Bb6 Bb6 A7 A7 Dm7 Dm7 Gm7 Gm7 Bb6 Bb6 A7 A7'}
+});
+// если записи нет — мелодию ведут инструменты из набора (саксофона, электрогитары и синтезатора в наборе нет)
+Object.assign(ARR,{twist:{mel:'trumpet',mel2:'organ',ch:'piano',bass:'bass',dr:5},bossa:{mel:'clarinet',ch:'pizz',bass:'bass',dr:0},beat:{mel:'organ',ch:'piano',bass:'bass',dr:5},soul:{mel:'trumpet',mel2:'trombone',ch:'organ',bass:'bass',dr:5},
+  hard:{mel:'organ',ch:'piano',bass:'bass',dr:5},via:{mel:'organ',mel2:'violin',ch:'piano',bass:'bass',dr:5},disco:{mel:'strings',mel2:'violin',ch:'piano',bass:'bass',dr:5},theme:{mel:'trumpet',mel2:'cornet',ch:'trombone',bass:'tuba',dr:2},
+  synth:{mel:'organ',mel2:'glock',ch:'strings',bass:'bass',dr:5},pballad:{mel:'violin',ch:'strings',bass:'bass',dr:0},dance:{mel:'organ',ch:'piano',bass:'bass',dr:5},chill:{mel:'trumpet',ch:'strings',bass:'bass',dr:0}});
+Object.assign(ST_NAME,{twist:'твист',bossa:'босса-нова',beat:'бит',soul:'соул',hard:'рок',via:'ВИА',disco:'диско',theme:'тема',synth:'синти-поп',pballad:'рок-баллада',dance:'танцевальная',chill:'медленная'});
+Object.assign(OWN_MUSIC,{
+  own_twist:{cap:'«Твист у бензоколонки» (саксофон и орган)',st:'twist',y:1961,mood:'lively',by:'Мелодия «Автоимперии», ансамбль с саксофоном и органом'},
+  own_bossa:{cap:'«Босса-нова у моря» (флейта и гитара)',st:'bossa',y:1963,mood:'calm',by:'Мелодия «Автоимперии», флейта, вибрафон и гитара'},
+  own_beat:{cap:'«Четыре цилиндра», бит (бит-квартет)',st:'beat',y:1965,mood:'lively',by:'Мелодия «Автоимперии», бит-квартет'},
+  own_soul:{cap:'«Соул третьей смены» (соул-оркестр)',st:'soul',y:1967,mood:'lively',by:'Мелодия «Автоимперии», соул-оркестр с медной группой'},
+  own_hard:{cap:'«Восемь цилиндров», рок (рок-группа)',st:'hard',y:1972,mood:'drama',by:'Мелодия «Автоимперии», рок-группа'},
+  own_via:{cap:'«Песня о новой машине» (ВИА)',st:'via',y:1975,mood:'lively',by:'Мелодия «Автоимперии», вокально-инструментальный ансамбль',c:'ru'},
+  own_disco:{cap:'«Ночная автострада», диско (диско-оркестр)',st:'disco',y:1977,mood:'lively',by:'Мелодия «Автоимперии», диско-оркестр со струнными'},
+  own_theme:{cap:'«Гран-при», тема (медь и рок-группа)',st:'theme',y:1982,mood:'triumph',by:'Мелодия «Автоимперии», медь, литавры и рок-группа'},
+  own_synth:{cap:'«Неон на приборной доске» (синтезаторы)',st:'synth',y:1984,mood:'lively',by:'Мелодия «Автоимперии», синтезаторы и ритм-машина'},
+  own_pballad:{cap:'«Последний круг», баллада (саксофон, гитара и струнные)',st:'pballad',y:1987,mood:'sad',by:'Мелодия «Автоимперии», саксофон, гитара и струнные'},
+  own_dance:{cap:'«Турбо» (синтезаторы)',st:'dance',y:1993,mood:'lively',by:'Мелодия «Автоимперии», синтезаторы и ритм-машина'},
+  own_chill:{cap:'«Дождь на автобане» (труба с сурдиной и электропиано)',st:'chill',y:1996,mood:'calm',by:'Мелодия «Автоимперии», труба с сурдиной и электропиано'}});
+MUS_C.own_via='ru';
+// танцы после рок-н-ролла — та же семья, что джаз: у Советской России чужое звучит изредка (ВИА — своё, оно в семью не входит)
+Object.assign(MUS_JAZZ,{twist:1,bossa:1,beat:1,soul:1,hard:1,disco:1,theme:1,synth:1,pballad:1,dance:1,chill:1});
+// годы моды: [с какого, по какой]
+const MUS_ERA2000={twist:[1960,1966],bossa:[1962,1972],beat:[1963,1970],soul:[1965,1976],hard:[1969,1983],via:[1972,1988],disco:[1975,1982],theme:[1980,2000],synth:[1981,1990],pballad:[1985,2000],dance:[1990,2000],chill:[1993,2000]};
+{const e0=musEraW;musEraW=function(t,y){const E=MUS_ERA2000[t.st];if(E)return y<=E[1]?1.8:y<=E[1]+8?0.8:0.45;
+    if(y>=1960)return t.st==='rock'?(y<1964?1.6:0.7):0.7;   // рок-н-ролл держится до «битлов», свинг и фокстрот — музыка родителей
+    return e0(t,y);};}
+// возраст записи. До 1955 года — правило 0.60 (старше 25 лет — вдвое реже, старше 40 — втрое; классика не стареет);
+// к 1965-му — новое: старше 12 лет — вдвое реже, старше 25 — в восемь раз, старше 40 — почти никогда; классика — в двадцать пять раз реже
+function musAgeW(t,y){const age=y-t.y,cls=t.st==='classic',a=cls?1:age>40?0.3:age>25?0.55:1;if(y<1955)return a;
+  const b=cls?0.04:age>40?0.002:age>25?0.12:age>12?0.5:1,f=Math.min(1,(y-1955)/10);return Math.pow(a,1-f)*Math.pow(b,f);}
+// «Репертуар эпохи». С шестидесятых своего времени в фонотеке — десяток пьес, а старых записей — три сотни. Правило
+// «без повторов, пока не прозвучало всё» (0.51) здесь значило бы: дюжина новых пьес — и часы регтаймов. Поэтому, когда
+// в ходу меньше двадцати пяти записей (вес не ниже пятой части наибольшего), плейлист — это тридцать шесть номеров,
+// выбранных по весу с возвратом: пьесы своего времени идут по кругу (одна и та же — не чаще, чем через пять других),
+// а классика и старые записи заходят гостями — по своему малому весу.
+function musCycle(L,s,ctx,rnd){if(!s||AU.on.mode==='all'||s.y<1955||L.length<4)return L;
+  const W=L.map(t=>musWeight(t,s,ctx)),mx=Math.max.apply(null,W),rep=W.filter(w=>w>=mx*0.2).length;if(rep>=25||!(mx>0))return L;
+  const key=t=>typeof musHKey==='function'?musHKey(t):(t.id||t.title),K=Math.max(1,Math.min(5,rep-1)),last=(typeof musHist==='function'?musHist():[]).slice(-K),out=[];
+  for(let i=0;i<36;i++){let tot=0;const C=[];for(let j=0;j<L.length;j++){if(last.includes(key(L[j])))continue;tot+=W[j];C.push(j);}
+    if(!C.length)break;let x=rnd()*tot,pick=C[C.length-1];for(const j of C){x-=W[j];if(x<=0){pick=j;break;}}
+    out.push(L[pick]);last.push(key(L[pick]));while(last.length>K)last.shift();}
+  if(out.length<4)return L;out.cyc=1;return out;}
 
 /* ================= 0.19: живой звук машин — моторы по числу цилиндров, шины по покрытию =================
    Звук считается в отдельном потоке (AudioWorklet): для каждого цилиндра — вспышка в свой момент оборота,
