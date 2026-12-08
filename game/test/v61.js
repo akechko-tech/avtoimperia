@@ -12,13 +12,13 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(P&&P.d===d0&&P.opt.n>=d0&&P.opt.n<=P.mx&&P.max.n>=P.opt.n-0&&P.max.n<=P.mx,'план сети: оптимум между нынешней сетью и пределом, покрытие не меньше ('+(P?[P.d,P.opt.n,P.max.n,P.mx].join('/'):'нет')+')');
   CK(P.opt.add===0||P.opt.dP-P.opt.cost/NET_PAYBACK>-1e-6,'оптимальная сеть окупает наём за '+NET_PAYBACK+' мес.: прибавка '+Math.round(P.opt.dP)+' в месяц при найме '+Math.round(P.opt.cost));
   CK(P.max.reach>=0.999||P.max.n===P.mx,'полное покрытие — все города или предел сети: охват '+Math.round(P.max.reach*100)+'%');
-  const h=netQuickHTML(s,'us');CK((P.opt.add>0||P.max.add>0)?/data-act="net(Opt|Max)"/.test(h)&&/Сеть · США/.test(h):h==='','полоса сети: кнопки есть, когда есть что нанимать');
+  const h=netQuickHTML(s,'us');CK((P.opt.add>0||P.max.add>0)?/data-act="net(Opt|Max)"/.test(h)&&/Сеть · США/.test(h):/нанимать некого/.test(h)&&/Сеть · США/.test(h),'полоса сети: кнопки есть, когда есть что нанимать; когда некого — серые (0.76: сеть растёт вслед за продажами)');
   const snap=JSON.stringify(s.dealers),c0=s.cash;
   if(P.opt.add>0){const n=netApply(s,'us','opt');CK(n===P.opt.add&&dealerCount(s,'us')===P.opt.n&&Math.abs(c0-s.cash-P.opt.cost)<1,'«Оптимальная сеть»: нанято '+n+', касса −'+Math.round(c0-s.cash));
     const P2=netPlan(s,'us');CK(P2.opt.add===0,'после найма сеть оптимальна — второй раз нанимать нечего (ещё +'+P2.opt.add+')');}
   else CK(true,'сеть уже оптимальна');
   const PM=netPlan(s,'us');if(PM.max.add>0){netApply(s,'us','max');CK(dealerCount(s,'us')===PM.max.n&&(reachOf(s,'us')>0.999||dealerCount(s,'us')===PM.mx),'«Максимальное покрытие»: охват '+Math.round(reachOf(s,'us')*100)+'%');}else CK(true,'покрытие уже полное');
-  CK(/нанимать некого/.test(txt(netQuickHTML(s,'us')))&&/Покрытие полное/.test(txt(netQuickHTML(s,'us'))),'сеть полна — полоса остаётся: кнопки серые, сказано, что покрытие полное');
+  CK(/нанимать некого/.test(txt(netQuickHTML(s,'us')))&&/Покрытие полное|не прокормит/.test(txt(netQuickHTML(s,'us'))),'сеть полна — полоса остаётся: кнопки серые, сказано, что покрытие полное');
   s.dealers=JSON.parse(snap);s.dAdd={};const dc=dealerCost(s);s.cash=dc*2.5;const PL=netPlan(s,'us');
   if(PL.max.add>=3){const n=netApply(s,'us','max');CK(n===2&&s.cash>=0,'денег на двоих — наняты двое, касса не в минусе');}else CK(true,'мало мест для проверки нехватки денег');
   s.cash=5e8;const A=netPlanAll(s,'opt');CK(A.every(p=>dealerMax(s,p.c)>0&&p.opt.add>0),'«по всем рынкам»: только страны, где сеть можно нанимать ('+A.map(p=>p.c+'+'+p.opt.add).join(',')+')');

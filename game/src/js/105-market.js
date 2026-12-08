@@ -376,7 +376,7 @@ function priceIn(md,c,s,price){return (price??md.price)*pmkOf(s,c);}
 function shipW(md){return md&&isMoto(md)?0.2:1;}
 function offerPrice(md,c,s,price){const home=c===s.country,P=priceIn(md,c,s,price);return P*(home?1:1+tariffOf(md,c,s))+(home?0:shipCostTo(s,c)*shipK(s,c)*shipW(md));}
 // Сколько вам остаётся с машины в стране: минус скидка дилеру и импортёру, доставка; по лицензии — доля цены
-function netPer(md,c,s,price){const P=priceIn(md,c,s,price);if(c===s.country)return P*(1-dMargin(s));if(licOn(s,c))return P*LIC_ROY;const IL=impOf(s,c);return (P*(1-dMargin(s)-(IL&&IL.cut||0))-shipCostTo(s,c)*shipK(s,c)*shipW(md))*fxOf(s,c);}
+function netPer(md,c,s,price){const P=priceIn(md,c,s,price),roy=md&&md.lic===1?LIC_ROY:0;/* 0.76: машина по чужой лицензии — те же 5 % цены её владельцу, что получаете за свою лицензию вы */if(c===s.country)return P*(1-dMargin(s)-roy);if(licOn(s,c))return P*LIC_ROY;const IL=impOf(s,c);return (P*(1-dMargin(s)-(IL&&IL.cut||0)-roy)-shipCostTo(s,c)*shipK(s,c)*shipW(md))*fxOf(s,c);}
 /* ---------- рынок страны ---------- */
 /* 0.51: цена ниже цены класса помогает всё слабее и упирается в предел (ТЗ 0.51, тема 2: «цена играет значение до какой-то степени»).
    Пример эпохи — Ford T в 1924–1926 годах: при цене около половины цены Chevrolet и новых снижениях доля падала — покупатель уходил
@@ -412,10 +412,14 @@ function mkCountry(c,s,models,ov,kap,rhoOv){
   // кто какие ваши машины видит: дилеры — и автомобиль, и мотоцикл; велосипедные лавки — только мотоцикл
   const wB=Math.min(rho,rhoM),wC=Math.max(0,rho-rhoM),wM=Math.max(0,rhoM-rho),wN=1-Math.max(rho,rhoM),iMU=1/MU;
   let own=R.fleet;
+  // 0.76: верность марке (10m-econ76.js). Владельцу привычнее своя марка: LD[класс] — насколько это сдвигает выбор между вами и соперниками
+  // среди тех, кто меняет машину (ваша доля парка страны тянет к вам, сплочённость чужих марок — от вас). Цена и машина по-прежнему в счёте.
+  const LD=!kap&&typeof loyalShift==='function'?loyalShift(s,c,R.fleet):null;R.loy=0;R.loyU=LD?LD._:0;
   for(let i=BINS.length-1;i>=0;i--){
     const n=H*BINS[i].w,o=Math.min(n,own);own-=o;const I=inc.I[i],B=k*I;
     // богатые меняют машину чаще, у многих их несколько
     const sh=(HAZ*(n-o)+o/hold*clamp(0.25*B/pm,1,4))/12*f;R.shop+=sh;if(sh<=0)continue;
+    const rB=LD?o/hold*clamp(0.25*B/pm,1,4)/12*f/sh:0;if(LD)R.loy+=rB*sh;   // rB — доля тех, кто меняет машину, среди покупателей этого достатка
     const U=(q,P,fair)=>u0+AQ*Math.log(q)-BR*Math.log(P/fair)+GB*budget(P/B);
     // 0.32: ваша цена намного ниже рыночной помогает слабее: дилеры не любят малую наценку, покупатели не верят «слишком дешёвому»,
     // соперники отвечают скидками на виду у всех. 0.51: выигрыш тает плавно и упирается в предел (priceU)
@@ -429,7 +433,7 @@ function mkCountry(c,s,models,ov,kap,rhoOv){
        (цена, новая модель) бьёт по доле лидера, а не раздувает рынок. Без игрока и без ходов соперников класс продаёт ровно как в истории. */
     let SCp=0,SCn=0,SMp=0,SMn=0;
     const cl=rivals.map(x=>{const lu=U(x.q,x.P,x.fair)+x.k,lr=lu*iMU+Math.log(x.M),Tn=Math.exp(MU*lr),N=nest[x.g];let Tp=Tn,p=0;
-      if(N){const la=x.k*iMU+(BK[x.g]-x.k)*TH+N.lW,mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);N.hit=1;}
+      if(N){const la=x.k*iMU+(BK[x.g]-x.k)*TH+N.lW+(LD&&!x.mo?rB*(LD[x.g]||0):0),mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);N.hit=1;}
       if(x.mo){SMp+=Tp;SMn+=Tn;}else{SCp+=Tp;SCn+=Tn;}return {x,Tn,Tp,p,N};});
     // класс, где соперников в истории нет вовсе (сила −14), но у игрока есть машина
     for(const g in nest){const N=nest[g];if(N.hit)continue;const A=Math.exp(BK[g]+MU*N.lW);if(isMotoSeg(g))SMp+=A;else SCp+=A;cl.push({x:{g,mo:isMotoSeg(g)},Tn:0,Tp:A,p:1,N});}

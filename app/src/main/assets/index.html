@@ -5174,7 +5174,7 @@ function modelVol(md){return md.vol||md.lastMade||1;}
 function priceFloor(md,s){try{return Math.max(20,Math.round(unitCost(md,s)*0.5/5)*5);}catch(_){return 20;}}
 function matCost(md,s){const p=parts(md),tc=s.tech||{};let c=baseCost(md,s);
   if(tc.foundry)c-=partCost(p.e,s)*0.18;if(tc.press&&!isTruck(md))c-=partCost(p.b,s)*0.15;
-  return Math.max(10,c*volFactor(modelVol(md),s)*learn(md)*bn('matCost')*(s.supplyNow||1)*worldMat(s)*(md.legend?legendK(md,'cost'):1)*(typeof supK==='function'?supK(s):1));}
+  return Math.max(10,c*volFactor(modelVol(md),s)*(typeof scale60==='function'?scale60(md,s):1)*learn(md)*bn('matCost')*(s.supplyNow||1)*worldMat(s)*(md.legend?legendK(md,'cost'):1)*(typeof supK==='function'?supK(s):1));}
 function complexity(md){const p=parts(md);return p.e.cx*p.g.cx*p.c.cx*p.k.cx*p.b.cx*p.t.cx*(typeof eqCx==='function'?eqCx(md):1);}
 /* ---------- характеристики машины глазами покупателя ---------- */
 const CHAR_K=['perf','rel','comf','ease','safe','econ','cap'];
@@ -5440,8 +5440,8 @@ function defectRate(s){const l=techLv(s,'qc');return l?TECH.qc.lv[l-1].def:0.08;
 function hoursPerCar(md,s,pen){const conv=techLv(s,'line')===2,mo=isMoto(md),mk=mo&&typeof motoHrsK==='function'?motoHrsK(s):1;
   const pk=pen!=null?pen:1;   // 0.60: штрафа за число моделей нет — каждая модель собирается в своём цехе (13c-lines.js)
   // в Америке станков на рабочего больше: машина требует меньше часов
-  return Math.max(60*complexity(md),4500*(s.country==='us'?0.66:1)*complexity(md)*Math.pow(techMul(s,'hrs'),0.72)*pk*labLearn(md)*labRate(modelVol(md))*(md.ramp>0?1.5:1)*(s.hrsK||1)*mk);}
-function hoursPerWorker(s){return (s.y<1915?250:s.y<1921?235:215)*WAGE_POL[s.wagePol||'market'].prod*bn('workerEff')*(s.strikeNow?0.5:1);}
+  return Math.max(60*complexity(md),4500*(s.country==='us'?0.66:1)*complexity(md)*Math.pow(techMul(s,'hrs'),0.72)*pk*labLearn(md)*labRate(modelVol(md))*(typeof scale60==='function'?scale60(md,s):1)*(md.ramp>0?1.5:1)*(s.hrsK||1)*mk);}
+function hoursPerWorker(s){return (s.y<1915?250:s.y<1921?235:215)*WAGE_POL[s.wagePol||'market'].prod*bn('workerEff')*(s.strikeNow?0.5:1)*(s.green>0?1-GREEN_K*s.green:1);}   // 0.76: новички у конвейера (10m-econ76.js)
 function capEff(s){return s.cap*techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap')*(convRebuild(s)?0.75:1)*techTroubleK(s)*(typeof w2CapK==='function'?w2CapK(s):1)*(typeof suCapK==='function'?suCapK(s):1);}
 // 0.33: завод один — мотоциклы делают в тех же цехах (места мотоцикл занимает в 7–10 раз меньше машины)
 function mcapEff(s){return capEff(s);}
@@ -5477,7 +5477,7 @@ function impCost(s,c,lv){if(lv===1)return Math.round(1000*cpi(s)/100)*100;return
 function impUpkeep(s,c){const L=impOf(s,c);return L&&L.up?L.up*cpi(s)*impK(s,c):0;}
 // Сколько дилеров может быть в стране: дома — все города; у импортёра — только большие города
 function dealerMax(s,c){const n=dealerNeed(c,s);if(c===s.country)return Math.ceil(n*1.3);const lv=impLv(s,c);return lv?Math.max(3,Math.ceil(n*IMP_LV[lv].cap)):0;}
-function dealerRoom(s,c){return Math.max(0,dealerMax(s,c)-dealerCount(s,c));}
+function dealerRoom(s,c){const mx=dealerMax(s,c),lim=typeof dealerSign==='function'?Math.min(mx,dealerSign(s,c)):mx;return Math.max(0,lim-dealerCount(s,c));}   // 0.76: договор подписывают, пока марку кормят продажи (10m-econ76.js)
 // 0.27: дилеров не больше, чем позволяет способ торговли (импортёр — только большие города): лишние из наград, выставок и «шансов»
 // не пропадают — салоны становятся больше (та же сеть продаёт больше машин). Раньше бывало «13 из 12 возможных».
 function dealerFit(s){if(!s||!s.dealers)return;s.dcap=s.dcap||{};for(const c in s.dealers){const d=dealerCount(s,c);if(!d)continue;const mx=dealerMax(s,c);if(mx>0&&d>mx){const k=dealerMult(s,c);s.dcap[c]=+Math.max(k,Math.min(DLR_MULT_MAX,k*d/mx)).toFixed(3);s.dealers[c]=mx;}}}
@@ -5541,7 +5541,8 @@ function dealersMonth(s,r){s.dcap=s.dcap||{};s.dsm=s.dsm||{};s.dAdd={};
     if(lost>0.5&&k<1.25)s.dcap[c]=+Math.min(1.25,k*1.01).toFixed(3);
     const sm=s.dsm[c]=s.dsm[c]===undefined?sold:s.dsm[c]*0.75+sold*0.25,spd=sm/d,v=tabAt({1895:0.25,1905:0.4,1913:0.8,1920:1.2,1929:1.5},yf(s)),room=dealerRoom(s,c);
     if(c===s.country&&mi(s)>=12&&room>0&&spd>3*v&&(s.models||[]).some(m=>m.status==='prod')){const n=Math.max(1,Math.round(room*0.01));s.dealers[c]=d+n;
-      if(mi(s)-(s.dlrSaid||-99)>=12){s.dlrSaid=mi(s);addLog(`Торговцы сами просятся в дилеры: ${fmtN(n)} ${plural(n,'новый город','новых города','новых городов')}${c!==s.country?' ('+COUNTRIES[c].name+')':''}. Марка, которая хорошо продаётся, нужна всем.`,'good');}}}}
+      if(mi(s)-(s.dlrSaid||-99)>=12){s.dlrSaid=mi(s);addLog(`Торговцы сами просятся в дилеры: ${fmtN(n)} ${plural(n,'новый город','новых города','новых городов')}${c!==s.country?' ('+COUNTRIES[c].name+')':''}. Марка, которая хорошо продаётся, нужна всем.`,'good');}}
+    if(typeof dealersLeave==='function')dealersLeave(s,r,c,sold);}}
 /* ---------- finance ---------- */
 function stockValue(s){return s.models.reduce((a,m)=>a+m.stock*matCost(m,s),0);}
 function companyValue(s){const pr=(s.hist.profit||[]).slice(-12),avg=pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:0;return s.cash-s.loan+s.plantVal+stockValue(s)+arTotal(s)+(typeof invValue==='function'?invValue(s)+finTotal(s):0)+Math.max(0,avg*12*7)+(typeof maHoldValue==='function'&&s.hold&&s.hold.length?maHoldValue(s):0);}
@@ -5550,7 +5551,7 @@ function companyValue(s){const pr=(s.hist.profit||[]).slice(-12),avg=pr.length?p
 function levCut(s,cs){if(cs.k!=='tight'&&cs.k!=='crash'||!(s.loan>0))return 1;const pr=((s.hist&&s.hist.profit)||[]).slice(-12),py=Math.max(1,pr.reduce((a,b)=>a+b,0)),lev=s.loan/py;
   return lev>1?clamp(1-0.25*(lev-1),0.35,1):1;}
 function maxLoan(s){const cs=creditState(s);return Math.round((0.6*(s.plantVal+stockValue(s))+15000*cpi(s))*cs.lim*levCut(s,cs)*bn('loan')/1000)*1000;}   // bn('loan') — 0.35: финансисту банки дают больше
-function devCost(md,s){s=s||G;return Math.round(((isMoto(md)?400:1500)+designEffort(md)*35)*cpi(s)*(1+T(s)*0.03)*bn('devCost')*(studyIns(md,s)?0.8:1)/100)*100;}
+function devCost(md,s){s=s||G;return Math.round(((isMoto(md)?400:1500)+designEffort(md)*35)*cpi(s)*(1+T(s)*0.03)*bn('devCost')*(studyIns(md,s)?0.8:1)*(typeof prog60==='function'?prog60(md,s):1)/100)*100;}   // 0.76: штампы и линии массовой машины (10m-econ76.js)
 function devMonths(md){return Math.max(1,Math.round((2+Math.ceil(designEffort(md)/32))*bn('devTime')*kitK(G,'dev'))-(studyIns(md)?1:0));}
 /* 0.51: оснастка — по масштабу завода и по новизне модели (ТЗ 0.51, тема 2: «смена модели стоит заводу переоснащения»).
    Раньше оснастка стоила тысячи долларов при заводе в десятки миллионов, и новая модель каждый год была почти бесплатной. В истории
@@ -6002,7 +6003,7 @@ function priceIn(md,c,s,price){return (price??md.price)*pmkOf(s,c);}
 function shipW(md){return md&&isMoto(md)?0.2:1;}
 function offerPrice(md,c,s,price){const home=c===s.country,P=priceIn(md,c,s,price);return P*(home?1:1+tariffOf(md,c,s))+(home?0:shipCostTo(s,c)*shipK(s,c)*shipW(md));}
 // Сколько вам остаётся с машины в стране: минус скидка дилеру и импортёру, доставка; по лицензии — доля цены
-function netPer(md,c,s,price){const P=priceIn(md,c,s,price);if(c===s.country)return P*(1-dMargin(s));if(licOn(s,c))return P*LIC_ROY;const IL=impOf(s,c);return (P*(1-dMargin(s)-(IL&&IL.cut||0))-shipCostTo(s,c)*shipK(s,c)*shipW(md))*fxOf(s,c);}
+function netPer(md,c,s,price){const P=priceIn(md,c,s,price),roy=md&&md.lic===1?LIC_ROY:0;/* 0.76: машина по чужой лицензии — те же 5 % цены её владельцу, что получаете за свою лицензию вы */if(c===s.country)return P*(1-dMargin(s)-roy);if(licOn(s,c))return P*LIC_ROY;const IL=impOf(s,c);return (P*(1-dMargin(s)-(IL&&IL.cut||0)-roy)-shipCostTo(s,c)*shipK(s,c)*shipW(md))*fxOf(s,c);}
 /* ---------- рынок страны ---------- */
 /* 0.51: цена ниже цены класса помогает всё слабее и упирается в предел (ТЗ 0.51, тема 2: «цена играет значение до какой-то степени»).
    Пример эпохи — Ford T в 1924–1926 годах: при цене около половины цены Chevrolet и новых снижениях доля падала — покупатель уходил
@@ -6038,10 +6039,14 @@ function mkCountry(c,s,models,ov,kap,rhoOv){
   // кто какие ваши машины видит: дилеры — и автомобиль, и мотоцикл; велосипедные лавки — только мотоцикл
   const wB=Math.min(rho,rhoM),wC=Math.max(0,rho-rhoM),wM=Math.max(0,rhoM-rho),wN=1-Math.max(rho,rhoM),iMU=1/MU;
   let own=R.fleet;
+  // 0.76: верность марке (10m-econ76.js). Владельцу привычнее своя марка: LD[класс] — насколько это сдвигает выбор между вами и соперниками
+  // среди тех, кто меняет машину (ваша доля парка страны тянет к вам, сплочённость чужих марок — от вас). Цена и машина по-прежнему в счёте.
+  const LD=!kap&&typeof loyalShift==='function'?loyalShift(s,c,R.fleet):null;R.loy=0;R.loyU=LD?LD._:0;
   for(let i=BINS.length-1;i>=0;i--){
     const n=H*BINS[i].w,o=Math.min(n,own);own-=o;const I=inc.I[i],B=k*I;
     // богатые меняют машину чаще, у многих их несколько
     const sh=(HAZ*(n-o)+o/hold*clamp(0.25*B/pm,1,4))/12*f;R.shop+=sh;if(sh<=0)continue;
+    const rB=LD?o/hold*clamp(0.25*B/pm,1,4)/12*f/sh:0;if(LD)R.loy+=rB*sh;   // rB — доля тех, кто меняет машину, среди покупателей этого достатка
     const U=(q,P,fair)=>u0+AQ*Math.log(q)-BR*Math.log(P/fair)+GB*budget(P/B);
     // 0.32: ваша цена намного ниже рыночной помогает слабее: дилеры не любят малую наценку, покупатели не верят «слишком дешёвому»,
     // соперники отвечают скидками на виду у всех. 0.51: выигрыш тает плавно и упирается в предел (priceU)
@@ -6055,7 +6060,7 @@ function mkCountry(c,s,models,ov,kap,rhoOv){
        (цена, новая модель) бьёт по доле лидера, а не раздувает рынок. Без игрока и без ходов соперников класс продаёт ровно как в истории. */
     let SCp=0,SCn=0,SMp=0,SMn=0;
     const cl=rivals.map(x=>{const lu=U(x.q,x.P,x.fair)+x.k,lr=lu*iMU+Math.log(x.M),Tn=Math.exp(MU*lr),N=nest[x.g];let Tp=Tn,p=0;
-      if(N){const la=x.k*iMU+(BK[x.g]-x.k)*TH+N.lW,mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);N.hit=1;}
+      if(N){const la=x.k*iMU+(BK[x.g]-x.k)*TH+N.lW+(LD&&!x.mo?rB*(LD[x.g]||0):0),mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);N.hit=1;}
       if(x.mo){SMp+=Tp;SMn+=Tn;}else{SCp+=Tp;SCn+=Tn;}return {x,Tn,Tp,p,N};});
     // класс, где соперников в истории нет вовсе (сила −14), но у игрока есть машина
     for(const g in nest){const N=nest[g];if(N.hit)continue;const A=Math.exp(BK[g]+MU*N.lW);if(isMotoSeg(g))SMp+=A;else SCp+=A;cl.push({x:{g,mo:isMotoSeg(g)},Tn:0,Tp:A,p:1,N});}
@@ -7364,7 +7369,7 @@ function netMargin(s,c){const act=(s.models||[]).filter(m=>m.status==='prod'&&(!
 // сколько машин в месяц завод ещё может дать сверх нынешних продаж: свободная мощность и то, что лежит на складе (склад — за год)
 function netSpare(s){const L=s.last;if(!L)return Infinity;const u=capUtil(s),made=L.made||0,free=u>0.02?made*(1/Math.max(u,0.02)-1):capEff(s);
   const stock=(s.models||[]).reduce((a,m)=>a+(m.status==='prod'?(m.stock||0):0),0);return Math.max(0,free+stock/12);}
-function netPlan(s,c,spare){const d=dealerCount(s,c),need=Math.max(1,dealerNeed(c,s)),mx=dealerMax(s,c);
+function netPlan(s,c,spare){const d=dealerCount(s,c),need=Math.max(1,dealerNeed(c,s)),mx0=dealerMax(s,c),mx=Math.min(mx0,d+dealerRoom(s,c));   // 0.76: не больше, чем согласны подписать договор (10m-econ76.js)
   if(!mx||!(s.models||[]).some(m=>m.status==='prod')||(c!==s.country&&(warCut(s,c)||tradeBan(s,c))))return null;
   const pot=marketPotential(s,c),tp=dealerTPc(s,c),m=netMargin(s,c),up=dealerUpkeep(s,c),dc=dealerCost(s);if(spare==null)spare=netSpare(s);
   const raw=n=>Math.min(pot*Math.pow(Math.min(1,n/need),0.7),n*tp),s0=raw(d),sales=n=>Math.min(raw(n),s0+spare);
@@ -7373,7 +7378,7 @@ function netPlan(s,c,spare){const d=dealerCount(s,c),need=Math.max(1,dealerNeed(
   let full=Math.max(d,Math.min(Math.ceil(need),mx));if(raw(full)>=full*tp-1e-6&&pot*Math.pow(Math.min(1,full/need),0.7)>full*tp)full=Math.max(full,mx);
   let best=d,bp=p0;for(let n=d+1;n<=mx;n++){const p=profit(n);if(p>bp+1e-6){bp=p;best=n;}}
   const mk=n=>({n,add:n-d,cost:(n-d)*dc,dS:sales(n)-s0,dP:m*(sales(n)-s0)-up*(n-d),reach:Math.pow(Math.min(1,n/need),0.7)});
-  return {c,d,need:Math.round(need),mx,m,pot,tp,reach:d?Math.pow(Math.min(1,d/need),0.7):0,opt:mk(best),max:mk(full),tight:spare<pot*0.02&&raw(full)>s0+spare+0.5};}
+  return {c,d,need:Math.round(need),mx,m,pot,tp,reach:d?Math.pow(Math.min(1,d/need),0.7):0,opt:mk(best),max:mk(full),tight:spare<pot*0.02&&raw(full)>s0+spare+0.5,sign:mx<mx0&&mx<Math.ceil(need)?mx:0};}
 // страны, где сеть можно нанимать: дома и там, где есть импортёр, отделение или завод
 function netCountries(s){return Object.keys(COUNTRIES).filter(c=>dealerMax(s,c)>0);}
 // «по всем рынкам»: по очереди, от самой выгодной страны; свободная мощность завода делится между странами
@@ -7395,9 +7400,10 @@ function netQuickHTML(s,c){if(!s||!s.models)return '';const dc=dealerCost(s),sg=
       <div class="btns" style="margin-top:6px">${btn('opt','Оптимальная сеть',oa,so(O,'opt','cost'),1)}${btn('max','Максимальное покрытие',ma,so(M,'max','cost'),0)}</div>
       <p class="small muted" style="margin-top:6px">${oa>0?`Оптимальная — пока новый дилер возвращает наём за два года: ≈ +${fmtD(so(O,'opt','dS'))} машин и ${sg(so(O,'opt','dP'))} в месяц (${O.map(P=>COUNTRIES[P.c].name+' +'+fmtN(P.opt.add)).join(', ')}).`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${ma>0?` Полное покрытие: ≈ +${fmtD(so(M,'max','dS'))} машин, ${sg(so(M,'max','dP'))} в месяц.`:' Покрытие полное: больше дилеров рынки не вместят.'}${idle}</p></section>`;}
   const P=live?netPlan(s,c):null;if(!P)return '';const O=P.opt,M=P.max;
+  const signT=P.sign?` Торговец подписывает договор, когда марка обещает ему не меньше ${String(Math.round(2*dealerLive(s)*10)/10).replace('.',',')} машин в месяц: при нынешних продажах сеть не шире ${fmtN(P.sign)} дилеров. Больше дилеров марка сейчас не прокормит — сеть растёт вслед за продажами.`:'';
   return `<section class="card netq" id="fc-netq"><div class="row"><span class="label">🏪 Сеть · ${esc(COUNTRIES[c].name)}</span><span class="small muted">${fmtN(P.d)} ${plural(P.d,'дилер','дилера','дилеров')} · видят ${Math.round(P.reach*100)}% покупателей</span></div>
     <div class="btns" style="margin-top:6px">${O.add>0&&O.add===M.add?btn('opt','Оптимальная сеть — она же полное покрытие',O.add,O.cost,1):btn('opt','Оптимальная сеть',O.add,O.cost,1)+btn('max','Максимальное покрытие',M.add,M.cost,O.add<=0)}</div>
-    <p class="small muted" style="margin-top:6px">${O.add>0?`Оптимальная — пока новый дилер возвращает наём за два года: охват ${Math.round(O.reach*100)}%, ≈ +${fmtD(O.dS)} машин и ${sg(O.dP)} в месяц.`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${M.add>0&&M.add!==O.add?` Полное покрытие: охват ${Math.round(M.reach*100)}%, ≈ +${fmtD(M.dS)} машин, ${sg(M.dP)} в месяц.`:M.add<=0?' Покрытие полное: больше дилеров страна не вместит.':''}${P.tight?' <span class="warn">Завод загружен: новым покупателям не хватит машин — сначала мощность.</span>':''}</p></section>`;}
+    <p class="small muted" style="margin-top:6px">${O.add>0?`Оптимальная — пока новый дилер возвращает наём за два года: охват ${Math.round(O.reach*100)}%, ≈ +${fmtD(O.dS)} машин и ${sg(O.dP)} в месяц.`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${M.add>0&&M.add!==O.add?` Полное покрытие: охват ${Math.round(M.reach*100)}%, ≈ +${fmtD(M.dS)} машин, ${sg(M.dP)} в месяц.`:M.add<=0?' Покрытие полное: больше дилеров страна не вместит.':''}${P.tight?' <span class="warn">Завод загружен: новым покупателям не хватит машин — сначала мощность.</span>':''}${signT}</p></section>`;}
 // «Кто покупает технику для дела» — свёрнутой строкой (слово автора: «настолько не важно… чтобы ушло куда-то вниз, может же и сворачиваться»)
 function horseFold(s,c,M,R0){const h=horseHTML(s,c,M,R0);if(!h)return '';
   return `<div class="hr"></div>${fold('mkhorse','🚚 Кто покупает технику для дела',h,false,'лавки, перевозки, автобусы, тракторы, армия — сколько фирм берёт вашу машину')}`;}
@@ -9440,6 +9446,77 @@ function exoticBy(s,c,models,ov,sportSize){const out={};if(yf(s)<EXOTIC.y||!(spo
       if(best){Object.assign(md,best.c);md.price=best.price;md.vol=best.vol;md.lic=1;try{if(G.y>=1961&&typeof normFree==='function')normFree(G,md);}catch(_){}}}
     if(HS&&G&&G.pioneer===pioneer){if(HS.dealersHome)G.dealers[G.country]=Math.min(G.dealers[G.country]||1,HS.dealersHome);if(HS.price&&G.models[0])G.models[0].price=HS.price;}}catch(e){console.warn('heroExp',e);}return r;};}
 
+/* ================= 0.76: ЭКОНОМИЧЕСКИЕ ПРАВИЛА ДЛЯ НОВОЙ ФИРМЫ (слово автора 8 декабря 2026) =================
+   «Какие ещё варианты есть это уравновесить, кроме искусственных ограничений сверху?.. Все экономические правила нужно
+   применить. Можно посмотреть, как это было на самом деле, и уравновесить стартовую точку, чтобы это не давало
+   неэкономического и неоправданного преимущества новичкам».
+   Замер 0.75 (свой герой, США, 1960, малый завод): через год у фирмы 1 800 дилеров при 900 проданных машинах в месяц, через три
+   года — вся сеть страны (6 500); машина при выпуске 24 тысячи в год обходится в 1 000 долларов при цене 2 000; покупателей
+   новая марка получает наравне с марками, у которых на дорогах миллионы машин. Итог — 1,2 млн машин через десять лет.
+   В истории Hyundai (основана в 1967 году) выпустила свой миллионный автомобиль в 1985-м; у Volkswagen в США в 1965 году было
+   909 дилеров; DeLorean при 200 млн долларов вложений построила около девяти тысяч машин и разорилась.
+   Четыре правила — все про то, как устроены завод, торговля и покупатель; потолков нет.
+
+   1. ДИЛЕР ЖИВЁТ С ПРОДАЖ. Дилер — независимый торговец: без машин на продажу он закрывается. DEALER_LIVE — сколько машин
+      в месяц ему нужно, чтобы жить (до 1929 года — прежняя таблица игры; дальше — четверть средних продаж американского дилера).
+      Новый торговец подписывает договор, когда марка обещает ему вдвое больше, чем нужно, чтобы выжить; новому заводу
+      первые два года верят на слово — на 60 % мощности. Кому продаж не хватает — уходят, по 3 % лишних в месяц. Только дома.
+      (У Volkswagen в США в 1965 году было 909 дилеров — не шесть тысяч, как у Chevrolet.)
+   2. МАЛАЯ СЕРИЯ СТОИТ ДОРОГО. Штампы цельнометаллического кузова и автоматические линии окупаются на сотнях тысяч машин
+      (наилучший выпуск одного завода — 200–400 тысяч в год). В массовых классах с 1946 года (в полную силу — с 1960-го)
+      машина при 24 тысячах в год обходится примерно в полтора раза дороже, чем при четырёхстах тысячах; при ста тысячах —
+      на шестую часть. Прежняя кривая игры давала +20 %. То же — у грузовиков и фургонов. Дорогих и спортивных машин
+      и мотоциклов правило не касается: их строят штучно.
+   3. ВЕРНОСТЬ МАРКЕ. Владельцу привычнее своя марка: свой дилер, своя мастерская, знакомая машина. Рынок игры и так делит
+      покупателей на первых и на тех, кто меняет машину; теперь у вторых своя марка получает перевес LOYAL_U в выборе
+      (при равных машинах владелец остаётся со своей маркой примерно вчетверо охотнее, чем уходит к любой другой такой же).
+      У новой марки своих владельцев нет, а чужие держатся своих — тем крепче, чем крупнее марки соперников (в Америке
+      шестидесятых на Chevrolet и Ford приходилась почти половина машин): в зрелом рынке новичку труднее, в растущем
+      (Япония, Германия пятидесятых — там покупают первую машину) — почти как прежде. У старой марки верные владельцы —
+      подушка, когда модель не удалась; но цена и машина остаются в счёте: задрав цену, верных теряют. До 1920-х правило
+      почти не действует: машину тогда покупали впервые.
+   4. НОВИЧКИ У КОНВЕЙЕРА. Завод с конвейером, который за полгода набрал много людей, работает медленнее: новые руки
+      выходят на норму не сразу. GREEN_K — на сколько меньше делает новичок в первые полгода.
+   Что не сверено (по памяти): кривая Макси и Силберстона (1959), продажи на дилера по годам, доля «верных» (треть),
+   выработка новичка. Сверено: наилучший выпуск завода 200–400 тысяч в год; Hyundai, Volkswagen, DeLorean — см. журнал. */
+const DEALER_LIVE={1895:0.25,1905:0.4,1913:0.8,1920:1.2,1929:1.5,1950:2.8,1960:4,1970:5.5,1980:6.5},LOYAL_U=1.3,GREEN_K=0.3;
+function dealerLive(s){return tabAt(DEALER_LIVE,yf(s));}
+// сколько дилеров согласны подписать договор: каждому — вдвое больше, чем нужно, чтобы выжить; новому заводу два года верят на 60 % мощности
+function dealerSign(s,c){if(c!==s.country||s.soviet)return Infinity;const v=dealerLive(s),sm=Math.max((s.dsl&&s.dsl[c])||0,(s.dsm&&s.dsm[c])||0),n=((s.hist&&s.hist.sales)||[]).length;let cap=0;
+  if(n<36){try{cap=0.6*capEff(s)*clamp((36-n)/12,0,1);}catch(_){}}
+  return Math.max(10,Math.ceil(Math.max(sm,cap)/(2*v)));}
+function dealersLeave(s,r,c,sold){s.dsl=s.dsl||{};const a=s.dsl[c];s.dsl[c]=a==null?sold:a*11/12+sold/12;
+  if(c!==s.country||s.soviet||mi(s)<18||!((s.hist&&s.hist.sales)||[]).length)return;let war=false;try{war=!!econ(s.y,s.m,c).war;}catch(_){}
+  if(war||!(s.models||[]).some(m=>m.status==='prod'&&!isTruck(m)))return;
+  const d=dealerCount(s,c),v=dealerLive(s),keep=Math.max(10,Math.ceil(s.dsl[c]/v));if(d<=keep)return;
+  const n=Math.max(1,Math.round((d-keep)*0.03));s.dealers[c]=d-n;r.dlrLeft=(r.dlrLeft||0)+n;
+  if(mi(s)-(s.dlrGone||-99)>=12){s.dlrGone=mi(s);addLog(`Дилеры уходят: ${fmtN(n)} за месяц. На дилера приходится ${(s.dsl[c]/d).toFixed(1).replace('.',',')} машины в месяц, а чтобы жить, ему нужно ${String(v).replace('.',',')}. Сеть держится на продажах — не на договорах.`,'bad');}}
+// во сколько раз малая серия дороже (массовые классы, с 1946 года; v — машин в месяц)
+function scale60(md,s){if(!md||isMoto(md))return 1;const g=segOf(md);if(g!=='people'&&g!=='middle'&&g!=='truck')return 1;const f=clamp((yf(s)-1946)/14,0,1);if(f<=0)return 1;
+  return 1+0.3*f*clamp(Math.log10(20000/Math.max(1,modelVol(md))),0,1.3);}
+// 5. МОЛВА ИДЁТ ОТ ВЛАДЕЛЬЦЕВ. Репутацию делают машины на дорогах: пока ваших машин меньше 3 % парка страны (та же мера,
+// что у узнаваемости марки), репутация меняется медленнее — до вчетверо. В первые годы автомобиля парк мал, и правило не действует.
+function repPace(s){try{const c=s.country,pf=((s.pfleet&&s.pfleet[c])||0)+0.15*((s.mfleet&&s.mfleet[c])||0),fl=Math.max(50,fleetOf(s,c));return clamp(pf/(0.03*fl),0.25,1);}catch(_){return 1;}}
+// 6. НОВАЯ МАССОВАЯ МОДЕЛЬ — ЭТО ШТАМПЫ И ЛИНИИ. До войны новая машина — чертежи и опытный образец; игра так её и считала
+// до конца века: 69 тысяч долларов в 1960 году, 448 тысяч в 1990-м. Настоящие программы: Edsel (1957) — больше 250 млн
+// долларов убытка; Taurus (1985) — 3 млрд и пять с половиной лет; вся DeLorean с заводом — около 200 млн. Сопернику в игре
+// новая модель и раньше стоила десятой части годовой выручки. Теперь программа машины народного и среднего класса с 1946 года
+// дорожает (в полную силу — с 1960-го) до 25 млн долларов 1960 года и дальше растёт на 3 % в год сверх цен: это мерка новой
+// или небольшой фирмы, на порядок ниже программ гигантов. То же — у грузовиков. Дорогих и спортивных машин и мотоциклов правило не касается.
+const PROG_K=360;
+function prog60(md,s){if(!md||isMoto(md))return 1;const g=segOf(md);if(g!=='people'&&g!=='middle'&&g!=='truck')return 1;const t=yf(s);if(t<=1946)return 1;
+  return Math.pow(PROG_K,clamp((t-1946)/14,0,1))*Math.pow(1.03,Math.max(0,t-1960));}
+// Верность: сдвиг выбора «вы — соперники» у тех, кто меняет машину, по классам. OWN — ваша доля машин на дорогах страны;
+// H — сплочённость соперников класса (сумма квадратов их долей): владелец чужой марки держится её, а не «соперников вообще».
+// Точный счёт — три группы покупателей с разным выбором; здесь их средний сдвиг (рынок считается тысячи раз за ход).
+function loyalShift(s,c,fleet){if(!s||s.soviet)return null;const OWN=clamp(((s.pfleet&&s.pfleet[c])||0)/Math.max(1,fleet),0,0.95),E=Math.exp(LOYAL_U)-1,o={_:OWN};
+  CARSEG.forEach(g=>{let H=0.15;try{const W=compWeights(c,g,s);let a=0,b=0;W.forEach(x=>{if(x.bot)return;a+=x.w;b+=x.w*x.w;});if(a>0)H=b/(a*a);}catch(_){}
+    o[g]=OWN*LOYAL_U-(1-OWN)*Math.log(1+H*E);});return o;}
+// новички у конвейера: доля набранных за полгода (завод от 500 человек, с конвейером)
+{const d0=dealersMonth;dealersMonth=function(s,r){const L=s.wLag=s.wLag||[];L.push(s.workers||0);while(L.length>6)L.shift();let g=0;
+    try{if((s.workers||0)>=500&&techLv(s,'line')===2){const lo=Math.min.apply(null,L);g=clamp((s.workers-lo)/s.workers,0,1);}}catch(_){g=0;}
+    s.green=g>0.02?+g.toFixed(3):0;return d0(s,r);};}
+
 /* ================= EVENTS ================= */
 const HIST=[
   {y:1896,m:10,c:'uk',img:'Red flag traffic laws',title:'Флажок больше не нужен',deck:'Парламент отменил «закон о красном флаге»',text:'Автомобилям больше не нужен пешеход с флажком впереди, а скорость разрешили поднять до 14 миль в час. Британский рынок оживает; в честь события автомобилисты устроили пробег из Лондона в Брайтон.'},
@@ -11342,7 +11419,7 @@ function step(){
   const repM=!(r.sold>0)&&(r.msold||0)>0,nRep=repM?r.msold:r.sold;
   if(nRep>0){let wr=0;act.forEach(md=>{if(isMoto(md)===repM)wr+=Math.min(1.4,classScore(md,s))*md.lastSold;});wr/=nRep;
     const target=clamp(22+50*clamp((wr-0.6)/0.7,0,1)+10*clamp(Math.log10(1+nRep*(repM?0.3:1))/4.5,0,1)-(defectRate(s)-0.03)*160-(!repM&&r.lostCap>r.sold*0.5?6:0)+(s.wagePol==='five'?4:0),5,95);
-    s.rep+=(target-s.rep)*0.035+(act.some(m=>overpower(m)&&m.lastSold>0)?-1.5:0);}else s.rep-=0.2;
+    s.rep+=(target-s.rep)*0.035*(typeof repPace==='function'?repPace(s):1)+(act.some(m=>overpower(m)&&m.lastSold>0)?-1.5:0);}else s.rep-=0.2;   // 0.76: молва идёт от владельцев (10m-econ76.js)
   s.rep=clamp(s.rep,0,100);
   // конкуренты и рынки для экрана «Рынок»: сколько купили у реальных марок и у вас
   for(const c in COUNTRIES){const L=s.comps[c]||[];L.forEach(x=>{x.last=0;x.lg={};});const MC=D.mk[c],sg={};let size=0;
@@ -13998,7 +14075,7 @@ function firmsDom(s,r,D){const t=mi(s),y=yf(s),SK=firmSkill(),MU=nestMu(s),ALL=D
       // (в снимках автора Buick вывел новую модель в декабре 1943 года, когда гражданский выпуск в США стоял с февраля 1942-го)
       if(F.st==='ok'&&!(y>=1939&&isWar(s.y,s.m,c))&&(D.mo?maRnd('mf|'+c+'|'+i+'|'+t):Math.random())<SK.iq*(bot?0.5:1))firmPlan(s,r,F,cp,i,SG,bot);});}}
 function firmState(s,r,F,cp,i){const t=mi(s),lim=F.h12*0.3,N=firmName(s,F),KN=cpK(cp);
-  if(F.st==='ok'){if(F.cash<-lim&&F.p12<0){F.st='bad';F.bad=0;F.prog=null;F.capP=null;firmNote(s,r,F,{w:3,k:'bad',t:`${N} несёт убытки`,txt:`${N} продаёт на ${Math.round((1-clamp(F.ld,0,1))*100)}% меньше обычного и второй год работает в убыток: долг перед банками и поставщиками — ${money(-F.cash)}. Программы новых ${F.mo?'мотоциклов':'машин'} остановлены. Если дела не поправятся, заводом займутся кредиторы.`});}return false;}
+  if(F.st==='ok'){if(F.cash<-lim&&F.p12<0){F.st='bad';F.bad=0;if(!(F.prog&&F.prog.k==='model'))F.prog=null;F.capP=null;firmNote(s,r,F,{w:3,k:'bad',t:`${N} несёт убытки`,txt:`${N} продаёт на ${Math.round((1-clamp(F.ld,0,1))*100)}% меньше обычного и второй год работает в убыток: долг перед банками и поставщиками — ${money(-F.cash)}. Новых программ марка не начинает${F.prog?', но оплаченную модель доведёт до конца':''}. Если дела не поправятся, заводом займутся кредиторы.`});}return false;}
   if(F.st==='bad'){F.bad++;
     // у великой марки есть хозяева с деньгами (касса её большой стратегии): закрывают часть долга
     const B=!F.mo&&s.bots&&s.bots[coKey(cp.n)];if(B&&!B.dead&&B.c===F.c&&B.cash>0&&F.cash<-lim*0.3){const x=Math.min(B.cash*0.5,-F.cash-lim*0.2);if(x>0){B.cash-=x;F.cash+=x;}}
@@ -25234,7 +25311,7 @@ function advHTML(s){let L=[];try{L=advList(s);}catch(e){console.warn('adv',e);}i
     ${F.lines.length||F.fresh.length?`<div class="label" style="margin-top:10px">В моде</div><p class="small" style="margin-top:4px">${F.lines.map(capF).join('. ')}${F.lines.length?'.':''}${F.fresh.length?` Новое за три года: ${F.fresh.join(', ')}.`:''}</p>`:''}`;}
 
 /* ================= MAIN MENU ================= */
-const GAME_VER='0.75';
+const GAME_VER='0.76';
 const MS=document.getElementById('menuScreen');
 function showMainMenu(){
   stopAuto&&stopAuto();closeSheet();closePaper();document.querySelector('.wrap').hidden=true;document.querySelector('.bar-nav').hidden=true;

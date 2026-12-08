@@ -127,7 +127,7 @@ function firmsDom(s,r,D){const t=mi(s),y=yf(s),SK=firmSkill(),MU=nestMu(s),ALL=D
       // (в снимках автора Buick вывел новую модель в декабре 1943 года, когда гражданский выпуск в США стоял с февраля 1942-го)
       if(F.st==='ok'&&!(y>=1939&&isWar(s.y,s.m,c))&&(D.mo?maRnd('mf|'+c+'|'+i+'|'+t):Math.random())<SK.iq*(bot?0.5:1))firmPlan(s,r,F,cp,i,SG,bot);});}}
 function firmState(s,r,F,cp,i){const t=mi(s),lim=F.h12*0.3,N=firmName(s,F),KN=cpK(cp);
-  if(F.st==='ok'){if(F.cash<-lim&&F.p12<0){F.st='bad';F.bad=0;F.prog=null;F.capP=null;firmNote(s,r,F,{w:3,k:'bad',t:`${N} несёт убытки`,txt:`${N} продаёт на ${Math.round((1-clamp(F.ld,0,1))*100)}% меньше обычного и второй год работает в убыток: долг перед банками и поставщиками — ${money(-F.cash)}. Программы новых ${F.mo?'мотоциклов':'машин'} остановлены. Если дела не поправятся, заводом займутся кредиторы.`});}return false;}
+  if(F.st==='ok'){if(F.cash<-lim&&F.p12<0){F.st='bad';F.bad=0;if(!(F.prog&&F.prog.k==='model'))F.prog=null;F.capP=null;firmNote(s,r,F,{w:3,k:'bad',t:`${N} несёт убытки`,txt:`${N} продаёт на ${Math.round((1-clamp(F.ld,0,1))*100)}% меньше обычного и второй год работает в убыток: долг перед банками и поставщиками — ${money(-F.cash)}. Новых программ марка не начинает${F.prog?', но оплаченную модель доведёт до конца':''}. Если дела не поправятся, заводом займутся кредиторы.`});}return false;}
   if(F.st==='bad'){F.bad++;
     // у великой марки есть хозяева с деньгами (касса её большой стратегии): закрывают часть долга
     const B=!F.mo&&s.bots&&s.bots[coKey(cp.n)];if(B&&!B.dead&&B.c===F.c&&B.cash>0&&F.cash<-lim*0.3){const x=Math.min(B.cash*0.5,-F.cash-lim*0.2);if(x>0){B.cash-=x;F.cash+=x;}}

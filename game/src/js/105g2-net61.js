@@ -15,7 +15,7 @@ function netMargin(s,c){const act=(s.models||[]).filter(m=>m.status==='prod'&&(!
 // сколько машин в месяц завод ещё может дать сверх нынешних продаж: свободная мощность и то, что лежит на складе (склад — за год)
 function netSpare(s){const L=s.last;if(!L)return Infinity;const u=capUtil(s),made=L.made||0,free=u>0.02?made*(1/Math.max(u,0.02)-1):capEff(s);
   const stock=(s.models||[]).reduce((a,m)=>a+(m.status==='prod'?(m.stock||0):0),0);return Math.max(0,free+stock/12);}
-function netPlan(s,c,spare){const d=dealerCount(s,c),need=Math.max(1,dealerNeed(c,s)),mx=dealerMax(s,c);
+function netPlan(s,c,spare){const d=dealerCount(s,c),need=Math.max(1,dealerNeed(c,s)),mx0=dealerMax(s,c),mx=Math.min(mx0,d+dealerRoom(s,c));   // 0.76: не больше, чем согласны подписать договор (10m-econ76.js)
   if(!mx||!(s.models||[]).some(m=>m.status==='prod')||(c!==s.country&&(warCut(s,c)||tradeBan(s,c))))return null;
   const pot=marketPotential(s,c),tp=dealerTPc(s,c),m=netMargin(s,c),up=dealerUpkeep(s,c),dc=dealerCost(s);if(spare==null)spare=netSpare(s);
   const raw=n=>Math.min(pot*Math.pow(Math.min(1,n/need),0.7),n*tp),s0=raw(d),sales=n=>Math.min(raw(n),s0+spare);
@@ -24,7 +24,7 @@ function netPlan(s,c,spare){const d=dealerCount(s,c),need=Math.max(1,dealerNeed(
   let full=Math.max(d,Math.min(Math.ceil(need),mx));if(raw(full)>=full*tp-1e-6&&pot*Math.pow(Math.min(1,full/need),0.7)>full*tp)full=Math.max(full,mx);
   let best=d,bp=p0;for(let n=d+1;n<=mx;n++){const p=profit(n);if(p>bp+1e-6){bp=p;best=n;}}
   const mk=n=>({n,add:n-d,cost:(n-d)*dc,dS:sales(n)-s0,dP:m*(sales(n)-s0)-up*(n-d),reach:Math.pow(Math.min(1,n/need),0.7)});
-  return {c,d,need:Math.round(need),mx,m,pot,tp,reach:d?Math.pow(Math.min(1,d/need),0.7):0,opt:mk(best),max:mk(full),tight:spare<pot*0.02&&raw(full)>s0+spare+0.5};}
+  return {c,d,need:Math.round(need),mx,m,pot,tp,reach:d?Math.pow(Math.min(1,d/need),0.7):0,opt:mk(best),max:mk(full),tight:spare<pot*0.02&&raw(full)>s0+spare+0.5,sign:mx<mx0&&mx<Math.ceil(need)?mx:0};}
 // страны, где сеть можно нанимать: дома и там, где есть импортёр, отделение или завод
 function netCountries(s){return Object.keys(COUNTRIES).filter(c=>dealerMax(s,c)>0);}
 // «по всем рынкам»: по очереди, от самой выгодной страны; свободная мощность завода делится между странами
@@ -46,9 +46,10 @@ function netQuickHTML(s,c){if(!s||!s.models)return '';const dc=dealerCost(s),sg=
       <div class="btns" style="margin-top:6px">${btn('opt','Оптимальная сеть',oa,so(O,'opt','cost'),1)}${btn('max','Максимальное покрытие',ma,so(M,'max','cost'),0)}</div>
       <p class="small muted" style="margin-top:6px">${oa>0?`Оптимальная — пока новый дилер возвращает наём за два года: ≈ +${fmtD(so(O,'opt','dS'))} машин и ${sg(so(O,'opt','dP'))} в месяц (${O.map(P=>COUNTRIES[P.c].name+' +'+fmtN(P.opt.add)).join(', ')}).`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${ma>0?` Полное покрытие: ≈ +${fmtD(so(M,'max','dS'))} машин, ${sg(so(M,'max','dP'))} в месяц.`:' Покрытие полное: больше дилеров рынки не вместят.'}${idle}</p></section>`;}
   const P=live?netPlan(s,c):null;if(!P)return '';const O=P.opt,M=P.max;
+  const signT=P.sign?` Торговец подписывает договор, когда марка обещает ему не меньше ${String(Math.round(2*dealerLive(s)*10)/10).replace('.',',')} машин в месяц: при нынешних продажах сеть не шире ${fmtN(P.sign)} дилеров. Больше дилеров марка сейчас не прокормит — сеть растёт вслед за продажами.`:'';
   return `<section class="card netq" id="fc-netq"><div class="row"><span class="label">🏪 Сеть · ${esc(COUNTRIES[c].name)}</span><span class="small muted">${fmtN(P.d)} ${plural(P.d,'дилер','дилера','дилеров')} · видят ${Math.round(P.reach*100)}% покупателей</span></div>
     <div class="btns" style="margin-top:6px">${O.add>0&&O.add===M.add?btn('opt','Оптимальная сеть — она же полное покрытие',O.add,O.cost,1):btn('opt','Оптимальная сеть',O.add,O.cost,1)+btn('max','Максимальное покрытие',M.add,M.cost,O.add<=0)}</div>
-    <p class="small muted" style="margin-top:6px">${O.add>0?`Оптимальная — пока новый дилер возвращает наём за два года: охват ${Math.round(O.reach*100)}%, ≈ +${fmtD(O.dS)} машин и ${sg(O.dP)} в месяц.`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${M.add>0&&M.add!==O.add?` Полное покрытие: охват ${Math.round(M.reach*100)}%, ≈ +${fmtD(M.dS)} машин, ${sg(M.dP)} в месяц.`:M.add<=0?' Покрытие полное: больше дилеров страна не вместит.':''}${P.tight?' <span class="warn">Завод загружен: новым покупателям не хватит машин — сначала мощность.</span>':''}</p></section>`;}
+    <p class="small muted" style="margin-top:6px">${O.add>0?`Оптимальная — пока новый дилер возвращает наём за два года: охват ${Math.round(O.reach*100)}%, ≈ +${fmtD(O.dS)} машин и ${sg(O.dP)} в месяц.`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${M.add>0&&M.add!==O.add?` Полное покрытие: охват ${Math.round(M.reach*100)}%, ≈ +${fmtD(M.dS)} машин, ${sg(M.dP)} в месяц.`:M.add<=0?' Покрытие полное: больше дилеров страна не вместит.':''}${P.tight?' <span class="warn">Завод загружен: новым покупателям не хватит машин — сначала мощность.</span>':''}${signT}</p></section>`;}
 // «Кто покупает технику для дела» — свёрнутой строкой (слово автора: «настолько не важно… чтобы ушло куда-то вниз, может же и сворачиваться»)
 function horseFold(s,c,M,R0){const h=horseHTML(s,c,M,R0);if(!h)return '';
   return `<div class="hr"></div>${fold('mkhorse','🚚 Кто покупает технику для дела',h,false,'лавки, перевозки, автобусы, тракторы, армия — сколько фирм берёт вашу машину')}`;}
