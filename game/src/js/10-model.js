@@ -184,7 +184,7 @@ function modelVol(md){return md.vol||md.lastMade||1;}
 function priceFloor(md,s){try{return Math.max(20,Math.round(unitCost(md,s)*0.5/5)*5);}catch(_){return 20;}}
 function matCost(md,s){const p=parts(md),tc=s.tech||{};let c=baseCost(md,s);
   if(tc.foundry)c-=partCost(p.e,s)*0.18;if(tc.press&&!isTruck(md))c-=partCost(p.b,s)*0.15;
-  return Math.max(10,c*volFactor(modelVol(md),s)*learn(md)*bn('matCost')*(s.supplyNow||1)*worldMat(s)*(md.legend?legendK(md,'cost'):1)*(typeof supK==='function'?supK(s):1));}
+  return Math.max(10,c*volFactor(modelVol(md),s)*(typeof scale60==='function'?scale60(md,s):1)*learn(md)*bn('matCost')*(s.supplyNow||1)*worldMat(s)*(md.legend?legendK(md,'cost'):1)*(typeof supK==='function'?supK(s):1));}
 function complexity(md){const p=parts(md);return p.e.cx*p.g.cx*p.c.cx*p.k.cx*p.b.cx*p.t.cx*(typeof eqCx==='function'?eqCx(md):1);}
 /* ---------- характеристики машины глазами покупателя ---------- */
 const CHAR_K=['perf','rel','comf','ease','safe','econ','cap'];
@@ -450,8 +450,8 @@ function defectRate(s){const l=techLv(s,'qc');return l?TECH.qc.lv[l-1].def:0.08;
 function hoursPerCar(md,s,pen){const conv=techLv(s,'line')===2,mo=isMoto(md),mk=mo&&typeof motoHrsK==='function'?motoHrsK(s):1;
   const pk=pen!=null?pen:1;   // 0.60: штрафа за число моделей нет — каждая модель собирается в своём цехе (13c-lines.js)
   // в Америке станков на рабочего больше: машина требует меньше часов
-  return Math.max(60*complexity(md),4500*(s.country==='us'?0.66:1)*complexity(md)*Math.pow(techMul(s,'hrs'),0.72)*pk*labLearn(md)*labRate(modelVol(md))*(md.ramp>0?1.5:1)*(s.hrsK||1)*mk);}
-function hoursPerWorker(s){return (s.y<1915?250:s.y<1921?235:215)*WAGE_POL[s.wagePol||'market'].prod*bn('workerEff')*(s.strikeNow?0.5:1);}
+  return Math.max(60*complexity(md),4500*(s.country==='us'?0.66:1)*complexity(md)*Math.pow(techMul(s,'hrs'),0.72)*pk*labLearn(md)*labRate(modelVol(md))*(typeof scale60==='function'?scale60(md,s):1)*(md.ramp>0?1.5:1)*(s.hrsK||1)*mk);}
+function hoursPerWorker(s){return (s.y<1915?250:s.y<1921?235:215)*WAGE_POL[s.wagePol||'market'].prod*bn('workerEff')*(s.strikeNow?0.5:1)*(s.green>0?1-GREEN_K*s.green:1);}   // 0.76: новички у конвейера (10m-econ76.js)
 function capEff(s){return s.cap*techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap')*(convRebuild(s)?0.75:1)*techTroubleK(s)*(typeof w2CapK==='function'?w2CapK(s):1)*(typeof suCapK==='function'?suCapK(s):1);}
 // 0.33: завод один — мотоциклы делают в тех же цехах (места мотоцикл занимает в 7–10 раз меньше машины)
 function mcapEff(s){return capEff(s);}
@@ -487,7 +487,7 @@ function impCost(s,c,lv){if(lv===1)return Math.round(1000*cpi(s)/100)*100;return
 function impUpkeep(s,c){const L=impOf(s,c);return L&&L.up?L.up*cpi(s)*impK(s,c):0;}
 // Сколько дилеров может быть в стране: дома — все города; у импортёра — только большие города
 function dealerMax(s,c){const n=dealerNeed(c,s);if(c===s.country)return Math.ceil(n*1.3);const lv=impLv(s,c);return lv?Math.max(3,Math.ceil(n*IMP_LV[lv].cap)):0;}
-function dealerRoom(s,c){return Math.max(0,dealerMax(s,c)-dealerCount(s,c));}
+function dealerRoom(s,c){const mx=dealerMax(s,c),lim=typeof dealerSign==='function'?Math.min(mx,dealerSign(s,c)):mx;return Math.max(0,lim-dealerCount(s,c));}   // 0.76: договор подписывают, пока марку кормят продажи (10m-econ76.js)
 // 0.27: дилеров не больше, чем позволяет способ торговли (импортёр — только большие города): лишние из наград, выставок и «шансов»
 // не пропадают — салоны становятся больше (та же сеть продаёт больше машин). Раньше бывало «13 из 12 возможных».
 function dealerFit(s){if(!s||!s.dealers)return;s.dcap=s.dcap||{};for(const c in s.dealers){const d=dealerCount(s,c);if(!d)continue;const mx=dealerMax(s,c);if(mx>0&&d>mx){const k=dealerMult(s,c);s.dcap[c]=+Math.max(k,Math.min(DLR_MULT_MAX,k*d/mx)).toFixed(3);s.dealers[c]=mx;}}}
@@ -551,7 +551,8 @@ function dealersMonth(s,r){s.dcap=s.dcap||{};s.dsm=s.dsm||{};s.dAdd={};
     if(lost>0.5&&k<1.25)s.dcap[c]=+Math.min(1.25,k*1.01).toFixed(3);
     const sm=s.dsm[c]=s.dsm[c]===undefined?sold:s.dsm[c]*0.75+sold*0.25,spd=sm/d,v=tabAt({1895:0.25,1905:0.4,1913:0.8,1920:1.2,1929:1.5},yf(s)),room=dealerRoom(s,c);
     if(c===s.country&&mi(s)>=12&&room>0&&spd>3*v&&(s.models||[]).some(m=>m.status==='prod')){const n=Math.max(1,Math.round(room*0.01));s.dealers[c]=d+n;
-      if(mi(s)-(s.dlrSaid||-99)>=12){s.dlrSaid=mi(s);addLog(`Торговцы сами просятся в дилеры: ${fmtN(n)} ${plural(n,'новый город','новых города','новых городов')}${c!==s.country?' ('+COUNTRIES[c].name+')':''}. Марка, которая хорошо продаётся, нужна всем.`,'good');}}}}
+      if(mi(s)-(s.dlrSaid||-99)>=12){s.dlrSaid=mi(s);addLog(`Торговцы сами просятся в дилеры: ${fmtN(n)} ${plural(n,'новый город','новых города','новых городов')}${c!==s.country?' ('+COUNTRIES[c].name+')':''}. Марка, которая хорошо продаётся, нужна всем.`,'good');}}
+    if(typeof dealersLeave==='function')dealersLeave(s,r,c,sold);}}
 /* ---------- finance ---------- */
 function stockValue(s){return s.models.reduce((a,m)=>a+m.stock*matCost(m,s),0);}
 function companyValue(s){const pr=(s.hist.profit||[]).slice(-12),avg=pr.length?pr.reduce((a,b)=>a+b,0)/pr.length:0;return s.cash-s.loan+s.plantVal+stockValue(s)+arTotal(s)+(typeof invValue==='function'?invValue(s)+finTotal(s):0)+Math.max(0,avg*12*7)+(typeof maHoldValue==='function'&&s.hold&&s.hold.length?maHoldValue(s):0);}
@@ -560,7 +561,7 @@ function companyValue(s){const pr=(s.hist.profit||[]).slice(-12),avg=pr.length?p
 function levCut(s,cs){if(cs.k!=='tight'&&cs.k!=='crash'||!(s.loan>0))return 1;const pr=((s.hist&&s.hist.profit)||[]).slice(-12),py=Math.max(1,pr.reduce((a,b)=>a+b,0)),lev=s.loan/py;
   return lev>1?clamp(1-0.25*(lev-1),0.35,1):1;}
 function maxLoan(s){const cs=creditState(s);return Math.round((0.6*(s.plantVal+stockValue(s))+15000*cpi(s))*cs.lim*levCut(s,cs)*bn('loan')/1000)*1000;}   // bn('loan') — 0.35: финансисту банки дают больше
-function devCost(md,s){s=s||G;return Math.round(((isMoto(md)?400:1500)+designEffort(md)*35)*cpi(s)*(1+T(s)*0.03)*bn('devCost')*(studyIns(md,s)?0.8:1)/100)*100;}
+function devCost(md,s){s=s||G;return Math.round(((isMoto(md)?400:1500)+designEffort(md)*35)*cpi(s)*(1+T(s)*0.03)*bn('devCost')*(studyIns(md,s)?0.8:1)*(typeof prog60==='function'?prog60(md,s):1)/100)*100;}   // 0.76: штампы и линии массовой машины (10m-econ76.js)
 function devMonths(md){return Math.max(1,Math.round((2+Math.ceil(designEffort(md)/32))*bn('devTime')*kitK(G,'dev'))-(studyIns(md)?1:0));}
 /* 0.51: оснастка — по масштабу завода и по новизне модели (ТЗ 0.51, тема 2: «смена модели стоит заводу переоснащения»).
    Раньше оснастка стоила тысячи долларов при заводе в десятки миллионов, и новая модель каждый год была почти бесплатной. В истории

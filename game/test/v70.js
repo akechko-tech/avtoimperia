@@ -73,7 +73,7 @@ require('./harness.js')(`{
     // нормы: партия, начатая после закона
     START1895=false;seed(7);BOTS_OFF=false;newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];CK(isTruck(md)||(eqHas(md,'sb')&&!normBlock(md,'us',s)),'свой герой 1973 года в США: первая машина уже с ремнями и продаётся');
       s.helper={on:1};run(14);CK(!s.over,'мастерская 1973 года в США с помощником живёт (раньше — банкротство за 10 месяцев)');
-      const L=s.last||{};CK(s.ad<=Math.max((L.rev||0)*0.12,40*cpi(s)),'реклама помощника — по выручке, а не по размеру рынка страны ('+Math.round(s.ad)+' в месяц при выручке '+Math.round(L.rev||0)+'; прежняя планка — '+Math.round(adRef(s)*0.15)+')');
+      const L=s.last||{},rv6=((s.hist&&s.hist.sales)||[]).slice(-6).reduce((a,b)=>a+(b||0),0)/6*s.models[0].price*0.8;/* 0.76: месяц может уйти на заказ — выручку берём и за полгода */CK(s.ad<=Math.max((L.rev||0)*0.12,rv6*0.12,40*cpi(s)),'реклама помощника — по выручке, а не по размеру рынка страны ('+Math.round(s.ad)+' в месяц при выручке '+Math.round(L.rev||0)+'; прежняя планка — '+Math.round(adRef(s)*0.15)+')');
       run(14);const lack=s.models.filter(m=>(m.status==='prod'||m.status==='dev')&&normLack(m,'us',s).length);CK(s.y>=1975&&!lack.length,'1975 год: нейтрализатор помощник поставил сам');}
     // конструкция стареет
     seed(8);newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];const u0=techOld(md,s);s.y=1999;s.m=0;const u1=techOld(md,s),Gp=techGap(md,s);
@@ -91,7 +91,7 @@ require('./harness.js')(`{
     /* ---------- 0.72: антимонопольное право США, малый завод, имя соперников ---------- */
     START1895=false;seed(11);BOTS_OFF=false;newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];
       CK(s.lateStart===1&&capEff(s)>=1900&&capEff(s)<=2100&&s.cash>1e7&&md.lic===1&&!isTruck(md)&&s.tech.line>=1,'свой герой 1973 года: малый завод на две тысячи машин в месяц, касса '+Math.round(s.cash/1e6)+' млн, лицензионная модель, техника своего времени');
-      const d=demandAt(md,s,md.price),capC=capEff(s)/complexity(md);CK(d>capC*0.5&&d<capC*2.5&&md.price>unitCost(md,s),'цена первой машины — под выпуск завода (спрос '+Math.round(d)+' при выпуске '+Math.round(capC)+') и выше себестоимости');
+      const d=demandAt(md,s,md.price),capC=capEff(s)/complexity(md);CK(d>capC*0.15&&d<capC*2.5&&md.price>unitCost(md,s),'цена первой машины — выше себестоимости; спрос ('+Math.round(d)+' при выпуске '+Math.round(capC)+') — сколько берёт сеть новой марки (0.76: дилеров и верных покупателей у неё ещё нет)');
       CK(s.dealers.us>=10&&s.dealers.us<=Math.round(capEff(s)/15)+1,'дилеров — под выпуск завода ('+s.dealers.us+')');
       s.helper={on:1};run(30);CK(!s.over&&(s.last.sold||0)>300,'за два с половиной года завод жив и продаёт ('+(s.last.sold||0)+' в месяц)');
       // антимонопольное право: расследование от 50%, иск от 60% два года подряд, суд пять лет

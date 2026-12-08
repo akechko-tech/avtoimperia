@@ -162,7 +162,7 @@ function step(){
   const repM=!(r.sold>0)&&(r.msold||0)>0,nRep=repM?r.msold:r.sold;
   if(nRep>0){let wr=0;act.forEach(md=>{if(isMoto(md)===repM)wr+=Math.min(1.4,classScore(md,s))*md.lastSold;});wr/=nRep;
     const target=clamp(22+50*clamp((wr-0.6)/0.7,0,1)+10*clamp(Math.log10(1+nRep*(repM?0.3:1))/4.5,0,1)-(defectRate(s)-0.03)*160-(!repM&&r.lostCap>r.sold*0.5?6:0)+(s.wagePol==='five'?4:0),5,95);
-    s.rep+=(target-s.rep)*0.035+(act.some(m=>overpower(m)&&m.lastSold>0)?-1.5:0);}else s.rep-=0.2;
+    s.rep+=(target-s.rep)*0.035*(typeof repPace==='function'?repPace(s):1)+(act.some(m=>overpower(m)&&m.lastSold>0)?-1.5:0);}else s.rep-=0.2;   // 0.76: молва идёт от владельцев (10m-econ76.js)
   s.rep=clamp(s.rep,0,100);
   // конкуренты и рынки для экрана «Рынок»: сколько купили у реальных марок и у вас
   for(const c in COUNTRIES){const L=s.comps[c]||[];L.forEach(x=>{x.last=0;x.lg={};});const MC=D.mk[c],sg={};let size=0;
