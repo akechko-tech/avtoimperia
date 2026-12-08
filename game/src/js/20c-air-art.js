@@ -6,7 +6,9 @@ function airShade(c,k){const v=hex2rgb(c);return '#'+v.map(x=>Math.max(0,Math.mi
 // знаки: кокарда (кольца от края к центру) или крест; полосы руля (от передней кромки к задней)
 const AIR_MARK={fr:{ring:['#c8102e','#ffffff','#1f3e8c'],rud:['#1f3e8c','#ffffff','#c8102e']},uk:{ring:['#1f3e8c','#ffffff','#c8102e'],rud:['#1f3e8c','#ffffff','#c8102e']},
   it:{ring:['#c8102e','#ffffff','#1b7a3a'],rud:['#1b7a3a','#ffffff','#c8102e']},us:{ring:['#c8102e','#1f3e8c','#ffffff'],rud:['#c8102e','#ffffff','#1f3e8c']},
-  ru:{ring:['#ffffff','#1f3e8c','#c8102e'],rud:null},de:{cross:1,rud:null},su:{star:1,rud:null}};
+  ru:{ring:['#ffffff','#1f3e8c','#c8102e'],rud:null},de:{cross:1,rud:null},su:{star:1,rud:null},
+  // 0.75: знаки противника в войнах после 1953 года (только в полёте): Северный Вьетнам — жёлтая звезда на красном круге, Аргентина, Пакистан, Ливия; x — без знаков
+  vn:{star:'#ffd400',disc:'#c8102e',rud:null},ar:{ring:['#75aadb','#ffffff','#75aadb'],rud:null},pk:{ring:['#0b5d2a','#ffffff'],rud:null},ly:{ring:['#1f8a3b'],rud:null},x:{ring:[],rud:null}};
 function airMarkKey(c,t){if(c==='ru'&&t>=1918)return 'su';return c;}
 function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=md.paint||'#d9cfb2',dk=airShade(col,0.72),lt=airShade(col,1.12),wood='#8a5a32',metal='#7d8186',dark='#2a2724',rib=airShade(col,0.86);
   const n=Math.max(1,md.n||1),mil=['recon','fight','bomb','sea'].includes(md.role),marked=mil&&(y>=1914.6||o.mark),mk=AIR_MARK[airMarkKey(o.c||'fr',y)]||AIR_MARK.fr,anim=o.anim?' class="prop-spin"':'';

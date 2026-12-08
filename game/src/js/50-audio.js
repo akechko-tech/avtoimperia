@@ -340,12 +340,12 @@ const MUS_ST_W={war:{march:1.8,jazz:0.5,charl:0.4,fox:0.7,rag:0.7,cake:0.6},rev:
 function musWeight(t,s,ctx){let w=1;const home=s&&s.country;
   if(t.c&&s){w*=t.c===home?(s.soviet?6:4):(s.dealers&&(s.dealers[t.c]||0)>0)?1.6:1;}
   // своя страна — по-своему: в России и Италии чужой джаз реже; у Советской России — только изредка
-  if(s&&!t.c&&MUS_JAZZ[t.st]&&(home==='ru'||home==='it'))w*=s.soviet?(t.st==='rock'?0.15:0.35):0.7;
+  if(s&&!t.c&&MUS_JAZZ[t.st]&&(home==='ru'||home==='it'))w*=s.soviet?(t.st==='rock'?0.15:(typeof MUS_ERA2000!=='undefined'&&MUS_ERA2000[t.st])?0.6:0.35):0.7;   // 0.75: твист, диско и синтезаторы — это и советская эстрада
   const M=MUS_MOOD_W[ctx]||{},S=MUS_ST_W[ctx]||{};w*=(M[t.mood]||1)*(S[t.st]||1);
-  if(s&&s.y>=1920&&!s.soviet&&MUS_JAZZ[t.st])w*=musEraW(t,s.y);
+  if(s&&s.y>=1920&&(((!s.soviet||(typeof MUS_ERA2000!=='undefined'&&MUS_ERA2000[t.st]))&&MUS_JAZZ[t.st])||t.st==='via'))w*=musEraW(t,s.y);if(s&&t.st==='via')w*=home!=='ru'?0.12:s.soviet?0.17:0.6;   // 0.75: песни ВИА — для России; у остальных — изредка
   // 0.60: «в духе времени» — записи старше 25 лет в тридцатые–пятидесятые звучат реже (классика — нет: она не стареет), старше 40 — ещё реже
-  if(s&&s.y>=1930&&t.st!=='classic'&&t.y){const age=s.y-t.y;if(age>40)w*=0.3;else if(age>25)w*=0.55;}
-  const h=AU.recent||[];const k=h.indexOf(t.title);if(k>=0)w*=0.08+0.9*k/Math.max(1,h.length);
+  if(s&&s.y>=1930&&t.y)w*=musAgeW(t,s.y);   // 0.75: правило возраста — в 50a-music2000.js (с шестидесятых радио играет своё время)
+  const h=AU.recent||[];const k=h.indexOf(t.title);if(k>=0)w*=0.08+0.9*(h.length-1-k)/Math.max(1,h.length);   // 0.75: реже — только что звучавшая (было наоборот: последняя в списке получала почти полный вес)
   return w;}
 // 0.39: записи, которые не стоит ставить в граммофон (отзыв: «Друзья мсье» — однообразный скрежет): изношенные акустические валики
 // Проверка записей по шипению в тихих местах (доля энергии выше 3 кГц, плоскость шума), треску и динамике: 15 самых изношенных валиков — вон
@@ -373,7 +373,7 @@ function musBuild(start){
   // 0.24: синтезатора («оркестриона») в плейлисте больше нет совсем — свои записи оркестра вшиты в игру; не играет ничего — тишина
   {const bad=AU.badSrc||{};L=L.filter(t=>!bad[t.src]);}
   // 0.29: свои мелодии игры — только когда записей эпохи мало (без сети) или в режиме «Все»: долго их не послушаешь
-  if(AU.on.mode!=='all'){const real=L.filter(t=>!t.own);if(real.length>=6)L=real;}
+  if(AU.on.mode!=='all'){const real=L.filter(t=>!t.own),fresh=real.filter(t=>t.st!=='classic'&&t.y>=y-12);if(real.length>=6&&fresh.length>=6)L=real;}   // 0.75: «записей эпохи хватает» — это шесть записей не старше двенадцати лет; после 1950-х чужих записей нет — играют свои
   // 0.30: песни своей страны звучат чаще, стран, где у вас дилеры, — в полтора раза: Шаляпин в России, Карузо в Италии, Брюан во Франции.
   // 0.37: и под момент (война, революция, кризис, праздник), и вперемешку каждый раз по-новому (раньше порядок зависел только от года)
   const ctx=AU.on.mode==='all'?'calm':musMoment(G);AU.ctx0=ctx;AU.shuf=AU.shuf||(Math.random()*1e9|0);
@@ -381,8 +381,9 @@ function musBuild(start){
   L=L.map(t=>({t,k:Math.pow(rnd(),1/Math.max(0.01,musWeight(t,G,ctx)))})).sort((a,b)=>b.k-a.k).map(o=>o.t);
   // 0.51, этап 10: недавно слышанное — в конец (50z-audio51.js): каждый год плейлист тасуется заново, и без этого записи возвращались
   if(typeof musFresh==='function')L=musFresh(L);
+  if(typeof musCycle==='function')L=musCycle(L,G,ctx,rnd);   // 0.75: с шестидесятых — «репертуар эпохи» (50a-music2000.js)
   // 0.29: первой звучит запись эпохи, а не своя мелодия игры
-  if(start){const k=L.findIndex(t=>!t.own);if(k>0)L.unshift(L.splice(k,1)[0]);}
+  if(start&&!L.cyc){const k=L.findIndex(t=>!t.own);if(k>0)L.unshift(L.splice(k,1)[0]);}
   const cur=AU.pl[AU.idx],sig=L.map(t=>t.title).sort().join('|');
   if(sig===AU.sig&&!start)return;AU.sig=sig;AU.pl=L;
   const k=cur?L.findIndex(t=>t.title===cur.title):-1;

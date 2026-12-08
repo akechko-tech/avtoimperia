@@ -16,7 +16,7 @@ with sync_playwright() as p:
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false,gfx:'2d'}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')")
     pg.goto('file://'+ROOT+'/docs/index.html');pg.wait_for_timeout(600)
-    CK(pg.evaluate("()=>GAME_VER").startswith(('0.73','0.74')),'версия 0.73–0.74')
+    CK(pg.evaluate("()=>GAME_VER").startswith(('0.73','0.74','0.75')),'версия 0.73–0.75')
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=us]');pg.click('[data-act=pion][data-v=custom]');pg.wait_for_timeout(100)
     pg.click('[data-act=syear][data-v="1924"]');pg.wait_for_timeout(100);pg.click('[data-act=startgame]');pg.wait_for_timeout(1200)
     pg.evaluate("()=>{try{closePaper();}catch(_){}try{closeSheet();}catch(_){}try{sagaClose();}catch(_){}try{document.getElementById('sagaScreen').hidden=true;}catch(_){}G.pending=[];G.cash=5e8;G.rdept=2;G.y=1950;G.m=2;render();}")

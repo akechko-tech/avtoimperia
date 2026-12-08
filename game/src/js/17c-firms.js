@@ -74,8 +74,8 @@ function firmEps(g,sh,mu){return (g==='truck'||g==='farm'?FIRM_BT:BR)/mu*(1-clam
 function firmCost0(g,wh,mu){const e=firmEps(g,wh,mu);return (e-1)/e;}   // себестоимость — доля цены класса
 // загрузка завода: в пределах ±15 % от обычной себестоимость не меняется (и случайный год на цену не влияет)
 function firmCostK(F,t){const ld=F.ld==null?1:F.ld,x=ld<0.85?ld/0.85:ld>1.15?ld/1.15:1;return firmCk(F,t)*clamp(Math.pow(Math.max(0.2,x),-FIRM_SCALE),0.9,1.2);}
-function firmPriceOpt(F,g,wh,rs,t,mu){const eta=0.1+0.3*clamp(wh,0,0.7),x=Math.abs(rs-1)<0.05?1:clamp(rs,0.3,1.6),ck=firmCk(F,t);
-  return clamp(Math.max(firmCost0(g,wh,mu)*firmCostK(F,t)*1.03,ck*Math.pow(x,eta)),0.65,1.2);}
+function firmPriceOpt(F,g,wh,rs,t,mu){const eta=0.1+0.3*clamp(wh,0,0.7),x=Math.abs(rs-1)<0.05?1:clamp(rs,0.3,1.6),mk=typeof firmMdCk==='function'?firmMdCk(F,g,t):1,ck=firmCk(F,t)*mk;   // 0.75: машина «под цену лидера» дешевле в постройке (17c2-rivals75.js)
+  return clamp(Math.max(firmCost0(g,wh,mu)*firmCostK(F,t)*mk*1.03,ck*Math.pow(x,eta)),0.65,1.2);}
 function firmName(s,F){const cp=firmCp(F);return cp?compName(cp,s):F.n;}
 function firmNote(s,r,F,o){const n={n:firmName(s,F),bn:F.n,c:F.c,i:F.i,t:o.t,txt:o.txt,w:o.w||1,k:o.k||''};if(F.mo)n.mo=1;if(F.kf)n.kf=1;(r.riv=r.riv||[]).push(n);F.log=F.log||[];F.log.unshift({t:mi(s),txt:o.t,k:o.k||''});if(F.log.length>8)F.log.length=8;}
 // историческое имя новой модели, если ответ вышел рядом с настоящей премьерой марки
@@ -95,7 +95,7 @@ function firmsDom(s,r,D){const t=mi(s),y=yf(s),SK=firmSkill(),MU=nestMu(s),ALL=D
       // --- счёт месяца ---
       let rev=0,hrev=0,gross=0,fixed=0,units=0;
       segs.forEach(g=>{const u=(x.lg&&x.lg[g])||0,P=prefP(g,c,s),pk=F.pk[g]||1,wh=WH[g]&&WH[g][i]||0,hu=HS[g]*wh,c0=firmCost0(g,wh||0.02,MU),z=SG[g];
-        units+=u;rev+=u*P*pk;hrev+=hu*P;gross+=u*P*(pk-c0*firmCostK(F,t));fixed+=hu*P*Math.max(0.02,1-c0-FIRM_NET);
+        units+=u;rev+=u*P*pk;hrev+=hu*P;gross+=u*P*(pk-c0*firmCostK(F,t)*(typeof firmMdCk==='function'?firmMdCk(F,g,t):1));fixed+=hu*P*Math.max(0.02,1-c0-FIRM_NET);
         // rg — продажи против обычных для марки (за год), rs — доля класса против её доли по истории (за полгода)
         F.rg[g]=hu>0.05?(F.rg[g]==null?1:F.rg[g])*11/12+Math.min(4,u/hu)/12:1;F.sh[g]=z&&z.size>0?Math.min(0.95,u/z.size):0;
         (F.rs=F.rs||{})[g]=wh>0.001&&z&&z.size>0?(F.rs[g]==null?1:F.rs[g])*5/6+Math.min(4,F.sh[g]/wh)/6:1;});
@@ -144,6 +144,7 @@ function firmState(s,r,F,cp,i){const t=mi(s),lim=F.h12*0.3,N=firmName(s,F),KN=cp
       if(!B&&!F.mo&&!F.kf){let done=false;try{done=firmMerge(s,r,F,cp,i);}catch(e){console.warn('merge',e);}if(done)return true;}
       // 0.60, этап 4: марку концерна (Oldsmobile у GM, заводы Форда за границей) и крупную фирму не распродают — её берут новые хозяева
       const kept=!F.mo&&!F.kf&&typeof firmKept==='function'&&firmKept(s,cp);
+      if(kept==='big'&&!B&&typeof stateAid==='function'&&stateAid(s,r,F,cp,i))return true;   // 0.75, путь 4 (17c2-rivals75.js)
       if((F.rec||0)>=1&&!B&&!kept){F.st='dead';s.dead=s.dead||{};s.dead[KN]=t;firmNote(s,r,F,{w:5,k:'dead',t:`${N} закрыта`,txt:F.mo?`Кредиторы распродают завод ${N}: второй раз спасать марку никто не стал. Её покупатели достанутся соседям по классу.`:`Кредиторы распродают завод ${N}: второй раз спасать марку никто не стал. Её покупатели достанутся соседям по классу. В 1920-е так исчезла половина американских автозаводов: в 1921 году их было 88, в 1927-м — 44.`});return true;}
       if(F.ext&&!F.mo)for(const g in F.ext)extDrop(s,F,g);   // 0.60: кредиторы закрывают линии в чужих классах
       const cut=(F.rec||0)>=1?0.85:0.75;F.rec=(F.rec||0)+1;F.st='ok';F.bad=0;F.cash=F.h12*0.1;F.pk={};F.prog=null;F.capP=null;F.turn=1;s.compK=s.compK||{};s.compK[KN]=Math.max(0.4,(s.compK[KN]||1)*cut);F.r12*=cut;F.h12*=cut;F.ld=1;F.rg={};F.rs={};
@@ -155,7 +156,7 @@ function firmState(s,r,F,cp,i){const t=mi(s),lim=F.h12*0.3,N=firmName(s,F),KN=cp
 function firmPrices(s,r,F,cp,i,WH,bot){const t=mi(s),N=firmName(s,F),step=bot?0.02:0.035,MU=nestMu(s);
   (F.mo||F.kf?firmSegs(cp):firmSegsF(F,cp)).forEach(g=>{const wh=WH[g]&&WH[g][i];if(!wh)return;const pk=F.pk[g]||1;
     // в долгах цену ниже обычной не держат; иначе — к выгодной
-    let tg=firmPriceOpt(F,g,wh,(F.rs&&F.rs[g])==null?1:F.rs[g],t,MU);if(F.st==='bad')tg=Math.max(tg,Math.min(1,pk+0.02));
+    let tg=firmPriceOpt(F,g,wh,(F.rs&&F.rs[g])==null?1:F.rs[g],t,MU);if(F.st==='bad')tg=Math.max(tg,Math.min(typeof firmMdCk==='function'?firmMdCk(F,g,t):1,pk+0.02));   // 0.75: «обычная» цена машины, построенной под цену лидера, — ниже
     // завод не успевает за спросом — цену поднимают
     if(firmWant(s,F,g)>FIRM_CAPX*(F.cap||1)*1.5)tg=Math.max(tg,pk+0.02);
     const nk=Math.abs(tg-pk)<0.012?pk:pk+clamp(tg-pk,-step,step);if(nk===pk)return;F.pk[g]=Math.round(nk*1000)/1000;
@@ -191,8 +192,11 @@ function firmPlan(s,r,F,cp,i,SG,bot){const t=mi(s),y=yf(s),SK=firmSkill(),N=firm
   const mdOld=F.md[g],mdAge=mdOld?t-mdOld.from:999;
   if((L.q>=0.15||(turn&&L.q>=0.05))&&L.q>=L.p*0.7&&mdAge>=30&&can(0.1)){const cost=Math.max(15000*cpi(s),R*0.1*Math.max(0.3,cp.mix[g]||0.3)),lost0=F.lostT!=null&&t-F.lostT<36,mon=Math.round((14+Math.random()*8)*(bot?0.8:1))+(lost0?6:0),frac=clamp((0.4+0.35*SK.iq)*(0.85+0.3*Math.random())+(L.you?0.1*gr:0)-(lost0?0.1:0),0.3,0.9);
     F.cash-=cost;F.prog={k:'model',g,at:t+mon,cost,q:clamp(firmDq(F,g,t)+L.q*frac,0.05,1.2),frac,who,you:L.you?1:0,lq:L.q,q0:firmDq(F,g,t)};
+    if(typeof firmPriceAns==='function'){const ck=firmPriceAns(s,F,g,L,frac);if(ck<1){F.prog.ck=ck;F.prog.lp=L.p;}}
     if(L.you&&!F.kf)try{firmPoachEng(s,r,F,g);}catch(e){console.warn('poach eng',e);}   // этап 5б: к ответу готовятся и так — переманивают конструктора лидера
     firmNote(s,r,F,{w:2,k:'model0',t:`${N} готовит ответ ${who}`,txt:`${N} потеряла ${lost}% своей доли ${SEG_LOC[g]||''}: ${firmCar(F)} ${who} лучше. Марка заказала новую модель за ${money(cost)} — выйдет примерно через ${mon} мес.`});return;}
+  // 0.75, путь 2: у лидера машина не лучше, а дешевле — фирма строит машину под его цену (17c2-rivals75.js)
+  if(typeof firmPricePlan==='function'&&firmPricePlan(s,r,F,cp,g,L,{t,y,SK,N,R,can,bot,lost,who,mdAge}))return;
   // 2) у лидера цена ниже — перестроить завод на поток (до того как это сделали все)
   if(!F.mo&&!F.kf&&L.p>=0.2&&firmCk(F,t)>=0.97&&t-(F.lineT||-999)>=96&&can(0.25)){const early=y<FIRM_LINE_Y[F.c],cost=R*0.25,mon=bot?15:18;F.cash-=cost;F.prog={k:'line',g,at:t+mon,cost,ck:early?0.8:0.9,who};
     firmNote(s,r,F,{w:2,k:'line0',t:`${N} перестраивает завод`,txt:`${N} потеряла ${lost}% своей доли ${SEG_LOC[g]||''}: у ${who} машина дешевле. Марка вкладывает ${money(cost)} в ${early?'поточное производство':'новые станки и поток'} — на это уйдёт полтора года. Так в 1924 году Opel поставил первый в Германии конвейер за миллион золотых марок.`});return;}
@@ -218,7 +222,7 @@ function firmPlan(s,r,F,cp,i,SG,bot){const t=mi(s),y=yf(s),SK=firmSkill(),N=firm
 function firmDone(s,r,F,cp){const P=F.prog,t=mi(s),y=yf(s),N=firmName(s,F),g=P.g;F.prog=null;
   if(P.k==='enter'){firmEnterDone(s,r,F,cp,P);return;}
   if(P.k==='ad'){F.ad={u:P.u,from:t,till:t+36};firmNote(s,r,F,{w:2,k:'ad',t:`${N} — на всех афишах`,txt:`Кампания ${N} началась: полосы в газетах, стенды на выставках, заводские машины на гонках. Покупателей у марки ${BOT_IN[F.c]} станет больше примерно на ${Math.round((Math.exp(P.u)-1)*100)}% — пока кампания идёт.`});}
-  else if(P.k==='model'){const life=y<1920?72:48,nm=firmModelName(cp,y),up=Math.round((Math.exp(P.q/AQ)-1)*100);F.md[g]={q:P.q,from:t,till:t+life,name:nm,who:P.who,you:P.you};
+  else if(P.k==='model'){const life=y<1920?72:48,nm=firmModelName(cp,y),up=Math.round((Math.exp(P.q/AQ)-1)*100);F.md[g]={q:P.q,from:t,till:t+life,name:nm,who:P.who,you:P.you};if(P.ck){F.md[g].ck=P.ck;try{firmPriceNote(s,r,F,P,nm);}catch(e){console.warn('price note',e);}}
     if(P.you&&!F.mo&&!F.kf)try{ownCopied(s,r,F,g);}catch(e){console.warn('own copy',e);}   // 0.51, этап 4в: с машиной игрока перенимают и его свой узел
     firmNote(s,r,F,P.own?{w:3,k:'model',t:`${N}: новая модель${nm?` «${nm}»`:''}`,txt:`${N} вывела ${nm?`«${nm}»`:F.mo?'новый мотоцикл':'новую машину'} ${F.mo?'':SEG_GEN[g]||''} собственной разработки: покупатели считают её на ${up}% лучше прежних ${F.mo?'мотоциклов':'машин'} марки. В производстве она останется до ${Math.floor(1895+(t+life)/12)} года.`}
       :{w:P.you?4:3,k:'model',t:`${N}: новая модель${nm?` «${nm}»`:''} — ответ ${P.who}`,txt:F.kf?`${N} вывела новый трактор. Инженеры разобрали трактор ${P.who} и переняли ${Math.round(P.frac*100)}% его перевеса; фермеры считают новинку на ${up}% лучше прежних тракторов завода. В производстве она останется до ${Math.floor(1895+(t+life)/12)} года. Так International Harvester ответила «Фордзону»: сперва вал отбора мощности, потом пропашной Farmall — и обошла Форда.`:F.mo?`${N} вывела ${nm?`«${nm}»`:'новый мотоцикл'}. Инженеры разобрали мотоцикл ${P.who} и переняли ${Math.round(P.frac*100)}% его перевеса; покупатели считают новинку на ${up}% лучше прежних мотоциклов марки. В производстве она останется до ${Math.floor(1895+(t+life)/12)} года. Так шла гонка «сорок пятых»: Excelsior Super X (1925) — Indian Scout 101 (1928) — Harley-Davidson D (1929).`:`${N} вывела ${nm?`«${nm}»`:'новую машину'} ${SEG_GEN[g]||''}. Инженеры разобрали машину ${P.who} и переняли ${Math.round(P.frac*100)}% её перевеса; покупатели считают новинку на ${up}% лучше прежних машин марки. В производстве она останется до ${Math.floor(1895+(t+life)/12)} года. Так в 1915 году Chevrolet вывел модель «490» против Ford T.`});}
