@@ -368,7 +368,7 @@ function designValue(md,s,R){return designEval(md,s,R).v;}
 function autoDesign(kind,s,base,opt){if(!(opt&&opt.cap))return autoDesignRun(kind,s,base,null);
   const R=designRoom(s,kind),a=autoDesignRun(kind,s,base,null),L=[autoDesignRun(kind,s,base,R),autoDesignRun(kind,s,a,R),a];let best=null,bv=-Infinity;
   for(const x of L){const v=designValue(x,s,R);if(v>bv+1e-9){bv=v;best=x;}}return best;}
-function autoDesignRun(kind,s,base,R){
+function autoDesignRun(kind,s,base,R,flt){   // 0.77: flt(k,x) — какие детали подбору разрешены (10n-origin77.js)
   const vol=Math.max(20,(s.last&&s.last.made)||20);
   let md={...(base||rivalDesign(kind,s.y)),t:KIND_TRIM[kind],id:-1,made:0,vol,launched:mi(s),status:'prod',price:0};
   const mo=kind==='moto'||kind==='moside';
@@ -381,7 +381,7 @@ function autoDesignRun(kind,s,base,R){
   if(overpower(md))md=fit(md)||md;
   let bestV=designValue(md,s,R);
   for(let pass=0;pass<2;pass++)for(const k of PART_KEYS){const arr=PART_CATS.find(c=>c.k===k).arr();let bx=null;
-    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;if(s.y>=1961&&(x.y||1895)<s.y-35&&!x.own)continue;if(x.heavy&&k!=='b'&&!((byId(BODIES,md.b)||{}).truck))continue;/* 0.72: грузовой мотор и рама тяжёлого грузовика — не для легковой (подбор ставил 90-сильную «шестёрку» грузовика в народную машину) *//* игра до 2000 года: деталь старше тридцати пяти лет в подбор не идёт — каталог вырос втрое, а на новой машине её не ставят */const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
+    for(const x of (k==='w'?partsFor('w',s,mo,md):unlockedP(arr,s,mo))){if(x.id===md[k]||!ok(k,x))continue;if(flt&&!flt(k,x))continue;if(s.y>=1961&&(x.y||1895)<s.y-35&&!x.own)continue;if(x.heavy&&k!=='b'&&!((byId(BODIES,md.b)||{}).truck))continue;/* 0.72: грузовой мотор и рама тяжёлого грузовика — не для легковой (подбор ставил 90-сильную «шестёрку» грузовика в народную машину) *//* игра до 2000 года: деталь старше тридцати пяти лет в подбор не идёт — каталог вырос втрое, а на новой машине её не ставят */const t=fit({...md,[k]:x.id});if(!t||t[k]!==x.id)continue;const v=designValue(t,s,R);if(v>bestV){bestV=v;bx=t;}}
     if(bx)md=bx;}
   // 0.30: оснащение — всё, что покупатели класса уже ждут, и то, что окупается
   try{md.eq=eqAuto(md,kindSeg(kind),s);}catch(_){md.eq=[];}
@@ -602,6 +602,7 @@ function newGame(pioneer,country,company,diff,firstName,opt){
   if(DIF().helper)G.helper={on:1};
   if(!ST.legacy){G.y0=ST.y+ST.m/12;startTech(G,ST.y,ST.big);}
   if(ST.late)G.lateStart=1;   // 0.72: малый завод своего героя после 1960 года
+  if(ST.org)G.origin=ST.org;   // 0.77: из какого дела пришла новая фирма (10n-origin77.js)
   // места большого завода — так, чтобы с его техникой выходил выпуск из источника (поток и станки умножают выпуск на место)
   if(!ST.legacy&&ST.big){try{const k=capEff(G)/G.cap;if(k>1.01)G.cap=Math.max(BIG_CAP,Math.round(ST.cap/k));}catch(e){console.warn('startCap',e);}}
   G.plantVal=G.cap*capUnitCost(G);
