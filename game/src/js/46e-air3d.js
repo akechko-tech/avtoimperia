@@ -50,8 +50,9 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
   const disk=(x,yy,z,r,n)=>{const Q=(dx,dz,off)=>n[1]!==0?[x+dx,yy+n[1]*off,z+dz]:[x+n[0]*off,yy+dz,z+dx];
     if(mk.cross){const a=r*0.95,w=r*0.3;mb.poly([Q(-a,-a,0.004),Q(a,-a,0.004),Q(a,a,0.004),Q(-a,a,0.004)],n,hex2rgb('#f4f2ea'),MID.paint);
       mb.poly([Q(-w,-a*0.9,0.008),Q(w,-a*0.9,0.008),Q(w,a*0.9,0.008),Q(-w,a*0.9,0.008)],n,hex2rgb('#141414'),MID.paint);mb.poly([Q(-a*0.9,-w,0.008),Q(a*0.9,-w,0.008),Q(a*0.9,w,0.008),Q(-a*0.9,w,0.008)],n,hex2rgb('#141414'),MID.paint);return;}
-    if(mk.star){const pts=[];for(let k=0;k<10;k++){const a=k/10*6.2832-Math.PI/2,rr=k%2?r*0.4:r;pts.push(Q(Math.cos(a)*rr,Math.sin(a)*rr,0.006));}
-      const cc=hex2rgb('#c8102e');for(let k=0;k<10;k+=2){mb.poly([Q(0,0,0.006),pts[(k+9)%10],pts[k],pts[k+1]],n,cc,MID.paint);}return;}
+    if(mk.star){const pts=[];if(mk.disc){const dp=[];for(let k=0;k<18;k++){const a=k/18*6.2832;dp.push(Q(Math.cos(a)*r*1.12,Math.sin(a)*r*1.12,0.004));}mb.poly(dp,n,hex2rgb(mk.disc),MID.paint);}   // 0.75: звезда на круге (Северный Вьетнам)
+      for(let k=0;k<10;k++){const a=k/10*6.2832-Math.PI/2,rr=k%2?r*0.4:r;pts.push(Q(Math.cos(a)*rr,Math.sin(a)*rr,0.006));}
+      const cc=hex2rgb(typeof mk.star==='string'?mk.star:'#c8102e');for(let k=0;k<10;k+=2){mb.poly([Q(0,0,0.006),pts[(k+9)%10],pts[k],pts[k+1]],n,cc,MID.paint);}return;}
     mk.ring.forEach((cc,i)=>{const rr=r*(1-i*0.33),pts=[];for(let k=0;k<18;k++){const a=k/18*6.2832;pts.push(Q(Math.cos(a)*rr,Math.sin(a)*rr,0.004*(i+1)));}mb.poly(pts,n,hex2rgb(cc),MID.paint);});};
   // крыло: профиль с изгибом и толщиной, нервюры полосками; x0..x1 — по размаху от оси, z — передняя кромка, yy — высота, dih — поперечное V
   // 0.39: рули и колёса — отдельными деталями, чтобы двигались (элероны, руль высоты, руль направления — за ручкой; колёса крутятся на разбеге)

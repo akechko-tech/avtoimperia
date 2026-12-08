@@ -456,15 +456,15 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   s.y=1943;s.m=3;CK(chalWar(s)&&chalOffers(s).length===0,'страна воюет — соперники пари не предлагают');s.y=1950;s.m=3;CK(!chalWar(s),'в мирное время вызовы возможны');
   // список операций
   const ids=new Set(FR_HIST.map(h=>h.id)),C7=['us','uk','fr','de','ru','it','jp'];
-  CK(FR_HIST.length===72&&ids.size===72&&C7.every(c=>FR_HIST.filter(h=>h.cs.includes(c)).length>=4),'исторических операций — '+FR_HIST.length+', у каждой из семи стран не меньше четырёх');
-  CK(FR_HIST.every(h=>FR_T[h.k]&&h.n&&h.w&&h.d.length>60&&h.after.length>60&&/19[1-5][0-9]/.test(h.w)),'у каждой операции — вид вылета, имя, дата и место, задача и «как было в истории»');
+  CK(FR_HIST.filter(h=>!h.late).length===72&&ids.size===FR_HIST.length&&C7.every(c=>FR_HIST.filter(h=>h.cs.includes(c)).length>=4),'исторических операций — '+FR_HIST.length+', у каждой из семи стран не меньше четырёх');
+  CK(FR_HIST.every(h=>FR_T[h.k]&&h.n&&h.w&&h.d.length>60&&h.after.length>60&&/19[1-9][0-9]/.test(h.w)),'у каждой операции — вид вылета, имя, дата и место, задача и «как было в истории»');
   CK(FR_HIST.every(h=>h.cs.every(c=>airWarOn(c,h.y+h.m/12+0.001)||frKorea(c,h.y+h.m/12+0.001))),'каждая операция приходится на месяц, когда страна воюет');
   {let dup=0;FR_HIST.forEach(a=>FR_HIST.forEach(b=>{if(a!==b&&a.k===b.k&&Math.abs(a.T-b.T)<=FR_HIST_WIN&&a.cs.some(c=>b.cs.includes(c)))dup++;}));CK(dup===0,'у одной страны два вылета одного вида в одно окно не попадают');}
   // вылеты — только в месяцы операций
   s.y=1943;s.m=3;let L=frMissions(s);CK(L.length===1&&L[0].h&&L[0].h.id==='us43a'&&L[0].k==='intercept'&&L[0].foes===2&&frName(L[0])==='Операция «Возмездие»','апрель 1943 года, США: один вылет — операция «Возмездие»');
   CK(frFoeFor(s,L[0],'recon',tNow(s)).name==='Mitsubishi G4M'&&/Зеро/.test(frFoeFor(s,L[0],'fight',tNow(s)).name)&&frFoeCOf(s,L[0],tNow(s))==='jp','противник операции — свой: бомбардировщик G4M и «Зеро», знаки японские');
   s.m=4;CK(frMissions(s).length===1,'вылет открыт и в следующем месяце');s.m=5;CK(frMissions(s).length===0&&frHistNext(s)&&frHistNext(s).id==='us43b','в июне 1943 года операций нет; следующая — Плоешти');
-  CK(/операций нет/.test(txt(airFrontHTML(s)))&&/Следующая — августе 1943 года/.test(txt(airFrontHTML(s))),'карточка «Фронт» говорит, когда следующая операция');
+  CK(/операций нет/.test(txt(airFrontHTML(s)))&&/Следующая — в августе 1943 года/.test(txt(airFrontHTML(s))),'карточка «Фронт» говорит, когда следующая операция');
   s.y=1944;s.m=5;L=frMissions(s);CK(L.length===2&&L.some(m=>m.h.id==='dday')&&L.some(m=>m.h.id==='us44c'),'июнь 1944 года: день «Д» и Марианские острова — разные виды вылета');
   // приказ газетой, один раз
   s.y=1943;s.m=3;A.frSeen={};s.pending=[];frHistNews(s);const o1=s.pending.pop();frHistNews(s);CK(o1&&o1.title==='Операция «Возмездие»'&&/18 апреля 1943/.test(o1.deck)&&/Противник: 2 × Mitsubishi G4M/.test(o1.text)&&!s.pending.length,'приказ на вылет приходит газетой один раз');s.pending=[];

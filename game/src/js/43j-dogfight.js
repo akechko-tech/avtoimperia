@@ -21,7 +21,11 @@ function frHasFighters(t){return t>=1915.3;}
 function frModels(s,roles){return (s.air.models||[]).filter(m=>roles.includes(m.role)&&(m.status==='prod'||m.status==='tool'||m.status==='sale'||(m.status==='proto'&&m.flown)||m.lic));}
 // 0.61 (слово автора 7 декабря 2026: «Война в Корее — где миссии?»): Корея — война в воздухе без войны дома: рынок мирный,
 // а лётчики США, Британии и (негласно) СССР воюют над Ялу с июня 1950-го по июль 1953-го
-function frKorea(c,t){return t>=1950.45&&t<1953.6&&(c==='us'||c==='uk'||c==='ru');}
+// 0.75 (слово автора 8 декабря 2026: «Военные миссии?» — после Кореи): Корея — первая строка списка FR_LOCAL; всё, что было
+// после неё (Суэц, Вьетнам, Фолкленды, Залив, Балканы…), дописывает 43o2-frhist2000.js. a и b — [год, месяц с нуля], оба включительно
+const FR_LOCAL=[{id:'korea',cs:['us','uk','ru'],a:[1950,6],b:[1953,7],txt:'Корея: первая война реактивных истребителей. «Сейбры» и МиГ-15 сходятся над рекой Ялу — в «Аллее МиГов»; бомбардировщики бьют по мостам и плотинам.'}];
+function frLocal(c,t){const T=Math.round((t-0.01-1895)*12);return FR_LOCAL.find(w=>w.cs.includes(c)&&T>=(w.a[0]-1895)*12+w.a[1]&&T<=(w.b[0]-1895)*12+w.b[1])||null;}
+function frKorea(c,t){return !!frLocal(c,t);}   // имя прежнее: «война в воздухе без войны дома»
 function frWarOn(s){const t=tNow(s);return airWarOn(s.country,t)||frKorea(s.country,t);}
 function frMissions(s){const A=s.air;if(!A||!A.lv||!frWarOn(s))return [];
   if(frKorea(s.country,tNow(s))&&!airWarOn(s.country,tNow(s)))return typeof frHistNow==='function'?frHistNow(s):[];   // в Корее — только операции по истории
@@ -39,9 +43,9 @@ function airFrontHTML(s){const A=s.air,t=tNow(s),L=frMissions(s),F=A.fr||{v:0,n:
   const hist=typeof frHistOn==='function'&&frHistOn(s),nx=hist?frHistNext(s):null;
   const rows=L.map(m=>{const T=FR_T[m.k],st=frStatus(s,m);return `<div class="race-item"><div class="row"><div><h3>${T.ico} ${esc(frName(m))}</h3>${m.h?`<p class="small" style="color:var(--brass)">${esc(m.h.w)}</p>`:''}<p class="small muted">${esc(frDesc(m))}${m.foes?` Противник: ${m.foes} × ${esc(frFoeFor(s,m,m.k==='intercept'?'recon':'fight',t).name)}${m.ace?' — говорят, ведёт сам ас':''}.`:''}</p>
     ${st?`<p class="small ${st.ok?'good':'bad'}">${esc(st.txt)}</p>`:''}</div>${st?'':`<button class="btn sm primary" data-act="frGo" data-k="${m.k}">Вылет</button>`}</div></div>`;}).join('');
-  return `<section class="card" id="sec-front"><h2>⚔ Фронт</h2><p class="small muted" style="margin-top:4px">${frKorea(s.country,t)?'Корея: первая война реактивных истребителей. «Сейбры» и МиГ-15 сходятся над рекой Ялу — в «Аллее МиГов»; бомбардировщики бьют по мостам и плотинам.':t>=1930?'Война в воздухе: истребители прикрывают бомбардировщики и ловят чужие, разведчики снимают позиции противника. Лететь можно самому или послать лётчика авиацеха.':era}</p>
+  return `<section class="card" id="sec-front"><h2>⚔ Фронт</h2><p class="small muted" style="margin-top:4px">${frLocal(s.country,t)?esc(frLocal(s.country,t).txt):t>=1930?'Война в воздухе: истребители прикрывают бомбардировщики и ловят чужие, разведчики снимают позиции противника. Лететь можно самому или послать лётчика авиацеха.':era}</p>
     <p class="small" style="margin-top:6px">Вылетов: ${F.n||0} · побед: <b>${F.v||0}</b> · потерь: ${F.lost||0}${pv?` · ${pv}`:''}</p>
-    ${rows||(hist?`<p class="small muted" style="margin-top:8px">В этом месяце операций нет: вылеты — только в дни настоящих операций войны, о каждой штаб пришлёт приказ.${nx?` Следующая — ${MONTHS_P[nx.m]} ${nx.y} года.`:' Больше операций в этой войне не будет.'}</p>`:`<p class="small muted" style="margin-top:8px">Штабу нужны ваши военные аэропланы: истребители, разведчики, бомбардировщики. Постройте их — и вылеты появятся.</p>`)}</section>`;}
+    ${rows||(hist?`<p class="small muted" style="margin-top:8px">В этом месяце операций нет: вылеты — только в дни настоящих операций войны, о каждой штаб пришлёт приказ.${nx?` Следующая — в ${MONTHS_P[nx.m]} ${nx.y} года.`:' Больше операций в этой войне не будет.'}</p>`:`<p class="small muted" style="margin-top:8px">Штабу нужны ваши военные аэропланы: истребители, разведчики, бомбардировщики. Постройте их — и вылеты появятся.</p>`)}</section>`;}
 // выбор аэроплана и лётчика для вылета
 let FRS=null;
 function openFront(k){const s=G,L=frMissions(s),m=L.find(x=>x.k===k);if(!m)return;const T=FR_T[k],mds=frModels(s,frRoles(m).concat(frHasFighters(tNow(s))?[]:['sport','train'])),pils=airPilotList(s);
@@ -158,7 +162,7 @@ function frMission(cfg,M){const s=G,t=tNow(s),md=cfg.md,P=cfg.pil,m=cfg.fm,T=FR_
     if(M.ball&&M.ball.burn){const q=M.ball,k=FL.t-q.burn;if(k<20){q.y-=dt*(4+k*1.5);if(Math.random()<dt*30)fwPart(q.x+(Math.random()-0.5)*8,q.y+(Math.random()-0.5)*6,q.z+(Math.random()-0.5)*14,0,2,0,3,9,4,k<6?[255,140,40]:[40,36,32],k<6?-1.5:0.6);}}
     // снимки и бомбы
     if(M.pts){for(const p of M.pts){if(!p.ok&&Math.hypot(a.p[0]-p.x,a.p[2]-p.z)<320&&a.p[1]-Math.max(0,fwHgt(FW.S,p.x,p.z))<2000){p.ok=1;flToast('Снимок!','good');if(M.pts.every(q=>q.ok))M.obj=1;}}}
-    frBombs(dt,M,a,(d)=>{if(d<75){M.tg.hit++;M.obj=1;flToast('Попадание в станцию!','good');}});};
+    frBombs(dt,M,a,(d)=>{if(d<75){M.tg.hit++;M.obj=1;flToast(M.hitTxt||'Попадание в станцию!','good');}});};
   M.step=()=>{const a=me();if(a.crash){M.done(false);return;}const home=a.p[2]<fz-600;if(a.gnd&&a.Vg<2.5&&M.flew){M.done(!!M.obj&&Math.hypot(a.p[0],a.p[2])<1500||!!M.obj&&home);return;}if(!a.gnd)M.flew=1;};
   M.canLand=()=>{const a=me();return M.flew&&!a.gnd&&M.obj&&a.p[2]<fz-600;};M.land=()=>M.done(true);
   // 0.49: задание выполнено и аэроплан уже над своими — «Выход» засчитывает вылет (лётчик дотянет до аэродрома сам); иначе — повернул назад

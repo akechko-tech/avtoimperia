@@ -4,7 +4,7 @@ require('./harness.js')(`{
   const fs=require('fs');console.warn=function(){};let bad=0,ok=0;const CK=(c,n)=>{if(c)ok++;else{bad++;console.log('FAIL',n);}};
   const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
   const R=(id,y)=>RACES.find(r=>r.id===id&&r.y===y);
-  CK(/^0\\.7[34]/.test(GAME_VER),'версия 0.73–0.74');
+  CK(/^0\\.7[3-9]/.test(GAME_VER),'версия 0.73 и новее');
   // ---------- гонки по годам ----------
   {const s52=R('sebring',1952),S=scnFor(s52);CK(s52.km===1213&&s52.terr==='concrete','Себринг 1952: 1 213 км победителя (а не 1 600), бетон');
     CK(Math.round(S.span)===12&&S.st==='lemans'&&/Двенадцать часов/.test(S.b),'Себринг 1952: двенадцать часов, бегом к машинам ('+S.span+', '+S.st+')');
