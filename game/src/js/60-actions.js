@@ -207,6 +207,7 @@ const ACT={
   rcountry:d=>{const top=sb.scrollTop;ngKeep();draft.country=d.v;openNewGame();sb.scrollTop=top;},
   ryear:d=>{const top=sb.scrollTop;ngKeep();draft.ry=+d.v;openNewGame();sb.scrollTop=top;},
   syear:d=>{const top=sb.scrollTop;ngKeep();draft.sy=+d.v;openNewGame();sb.scrollTop=top;},   // 0.60, этап 5: год старта своего персонажа
+  sorigin:d=>{const top=sb.scrollTop;ngKeep();draft.so=d.v;draft.soC=draft.country;openNewGame();sb.scrollTop=top;},   // 0.77: из какого дела пришла новая фирма (10n-origin77.js)
   startracer:()=>{ngKeep();racerNew(draft.racer,draft.rc,draft.ry,draft.racer==='custom'?draft.rname:'',draft.diff);closeSheet();closePaper();hideMainMenu();tab='plant';shownCash=null;lastDate='';racerIntro(G);save();render();AU.lastY=null;},
   rxRace:d=>racerOpenRace(d.k),
   rxSet:d=>{if(!RRS)return;const k=d.k;RRS[k]=k==='works'||k==='tyre'||k==='mode'?d.v:+d.v;if(k==='works'){const rc=raceByKey(RRS.key);RRS.prep=d.v?aiPrep(rc):(G.racer.car&&G.racer.car.prod?1:2);}racerRaceSheet();},
@@ -217,7 +218,7 @@ const ACT={
   startgame:()=>{const f=document.getElementById('fname');if(f)draft.first=f.value;
     if(draft.path==='air'){const P=PIONEERS[draft.pioneer],fn=(draft.first||'').trim();newAirGame(P&&P.air?draft.pioneer:'custom',draft.country,(draft.company||'').trim(),draft.diff,fn==='Тип 1'?'':fn);airIntroPapers(G);}
     else if(draft.path==='moto'){newMotoGame(PIONEERS[draft.pioneer]&&PIONEERS[draft.pioneer].moto?draft.pioneer:'custom',draft.country,(draft.company||'').trim(),draft.diff,(draft.first||'').trim()==='Тип 1'?'':(draft.first||'').trim());motoIntroPapers(G);}
-    else{newGame(draft.pioneer,draft.country,(draft.company||'').trim(),draft.diff,(draft.first||'').trim(),draft.pioneer==='custom'&&+draft.sy>1895?{y0:+draft.sy}:undefined);introPapers(G);}sagaCheck(G);closeSheet();closePaper();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;},
+    else{newGame(draft.pioneer,draft.country,(draft.company||'').trim(),draft.diff,(draft.first||'').trim(),draft.pioneer==='custom'&&+draft.sy>1895?{y0:+draft.sy,origin:+draft.sy>=1960&&typeof originDraft==='function'?originDraft(draft,draft.country):undefined}:undefined);introPapers(G);}sagaCheck(G);closeSheet();closePaper();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;},
   // звук и управление
   snd:()=>{auInit();AU.on.music=!AU.on.music;AU.paused=false;auApply();musUI();toast(AU.on.music?'Музыка включена':'Музыка выключена');},
   plPrev:()=>{auInit();musNext(-1,1);},plNext:()=>{auInit();musNext(1,1);},plPlay:()=>{auInit();musToggle();},plMode:()=>{auInit();musMode();},
