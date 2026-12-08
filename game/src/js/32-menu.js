@@ -12,6 +12,7 @@ function showMainMenu(){
       ${cont?`<button class="btn primary block" data-act="continue"><b>Продолжить</b><small>${esc(cont.company)} · ${MONTHS[cont.m]} ${cont.y}${cont.over?' · итоги':''}</small></button>`:''}
       <button class="btn ${cont?'':'primary'} block" data-act="newgame">Новая игра</button>
       <div class="menu-sec"><button class="btn block" data-act="loadOpen">Загрузить</button>
+      ${typeof scenShown==='function'&&scenShown()?'<button class="btn block" data-act="scenOpen">Тестовые сценарии</button>':''}
       <button class="btn block" data-act="fame">Зал славы</button>
       <button class="btn block" data-act="settings">Звук и графика</button>
       <button class="btn block" data-act="about">Об игре</button></div></div>

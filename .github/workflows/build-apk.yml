@@ -42,6 +42,8 @@ jobs:
           if [ -f docs/voice/nav.js ]; then cp docs/voice/nav.js app/src/main/assets/voice/; fi
           # реальные трассы (рельеф, карта) — скриптами, подгружаются перед гонкой
           if [ -d docs/terrain ]; then mkdir -p app/src/main/assets/terrain && cp docs/terrain/*.js app/src/main/assets/terrain/; fi
+          # 0.77: тестовые сценарии пробной сборки — партии скриптами, подгружаются по выбору в меню
+          if [ -d docs/scen ]; then mkdir -p app/src/main/assets/scen && cp docs/scen/*.js app/src/main/assets/scen/; fi
           # свои мелодии игры в оркестровке (марш «Автоимперия» и др.) — вшиты, играют и без сети
           mkdir -p app/src/main/assets/music && cp docs/music/own_*.m4a docs/music/fan_*.m4a app/src/main/assets/music/ 2>/dev/null || cp docs/music/own_*.m4a app/src/main/assets/music/ 2>/dev/null || true
       - name: Пометить пробную сборку (отдельное приложение, версия в меню)
