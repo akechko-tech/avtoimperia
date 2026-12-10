@@ -87,6 +87,12 @@ require('./harness.js')(`{
    s.drivers=['x1','x2','x3'];const d0=drvOut;drvOut=(q,id)=>id!=='x3';const T2=teamSeats(s);drvOut=d0;
    CK(T2.fit===1&&T2.free===2,'трое по контракту, двое в больнице — можно нанять ещё двоих');
    const src=fs.readFileSync(__SRC+'/40-race-setup.js','utf8');CK(/Посадить в эту машину некого/.test(src)&&/data-act="rTeam"/.test(src)&&typeof ACT.rTeam==='function','в заявке при пустом списке пилотов — строка «некого посадить» и кнопки выхода');}
+  // ---------- 8.47: один чемпионат в году; формульная машина под своим именем; 8.38: строка о шинах ----------
+  CK(CHAMPS.gp.years(1949)&&!CHAMPS.gp.years(1950)&&!CHAMPS.gp.years(1960)&&CHAMPS.wc.years(1960)&&CHAMPS.gp.years(1906)&&!CHAMPS.gp.years(1926),'газетный «Сезон Гран-при» кончается в 1949 году: с 1950-го — только чемпионат мира');
+  {const s=load('toyoda-1961-06'),rc=RACES.find(r=>r.id==='monaco'&&r.y===1961),don=formulaDonor(s,1961),F=formulaAt(1961);
+   const lab=don?entryLabel(s,rc,{prep:3,md:don}):'',lab2=don?entryLabel(s,rc,{prep:1,md:don}):'';
+   CK(!formulaCar(s,1961)||(lab===formulaName(s,F)&&lab!==don.name&&lab2===don.name),'Тоёда-1961: формульная машина в заявке — «'+lab+'», а не «'+(don&&don.name)+'»');
+   const src=fs.readFileSync(__SRC+'/40-race-setup.js','utf8');CK(src.includes('км · гонка ')&&src.includes('не хватит')&&src.includes('фары остаются — в гонке ночь'),'заявка: «ресурс шин ≈… км · гонка … км — хватит», облегчённая подготовка ночью — с фарами');}
   // ---------- раздел 2: события рынка не идут в плановую экономику ----------
   {const W=WORLD.find(w=>w.id==='oil73'),L=WORLD.find(w=>w.id==='lm55'),E=WORLD.find(w=>w.id==='eu93');
    CK(worldPlanOff(W,{country:'ru',y:1973})&&worldPlanOff(W,{country:'cz',y:1973})&&!worldPlanOff(W,{country:'us',y:1973})&&!worldPlanOff(L,{country:'ru',y:1955})&&!worldPlanOff(E,{country:'ru',y:1993})&&!worldPlanOff(E,{country:'cz',y:1993}),'нефтяное эмбарго 1973 года не приходит в СССР и Чехословакию; Ле-Ман 1955 — всем; после плана рынок возвращается');}

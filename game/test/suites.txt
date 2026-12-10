@@ -5,6 +5,7 @@
 # которые не заканчиваются за 4 минуты и на основе 0.77 (drivers, reel17, saga35, v41, moto_start, race1) — см. ведомость.
 [model]
 v80.js t=400
+split80.js t=900
 v77.js
 v76.js
 v75.js t=400

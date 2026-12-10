@@ -32,6 +32,8 @@ function formBusy(s,id){return rdActive(s).find(p=>p.kind==='form'&&(!id||p.f===
 const FORM_LV_MAX=6;
 function formulaLv(s,y){const c=formulaCar(s,y);return c?Math.min(FORM_LV_MAX,c.lv||0):0;}
 function formulaName(s,F){return `${s.company} ${F.y>=1947?'F':'GP'}-${String(F.y).slice(2)}`;}
+// 0.80 (8.47): имя машины в заявке и в итогах — формульная машина фирмы, а не серийная модель, от которой взяты узлы
+function entryLabel(s,rc,e,md){md=md||e.md;try{if(e&&e.prep===3&&md&&!isMoto(md)&&formulaCar(s,rc.y)){const F=formulaAt(rc.y);if(F)return formulaName(s,F);}}catch(err){errQuiet(err);}return md?md.name:'';}
 function formulaDonors(s){return s.models.filter(m=>!isMoto(m)&&!isTruck(m)&&(m.status==='prod'||m.status==='sale'));}
 // модель-донор: выбранная игроком или та, с чьими узлами формульная машина быстрее
 function formulaDonor(s,y){const c=formulaCar(s,y),L=formulaDonors(s);if(!L.length)return null;const pick=c&&c.base!=null&&L.find(m=>m.id===c.base);if(pick)return pick;
