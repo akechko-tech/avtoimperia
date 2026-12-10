@@ -1,6 +1,7 @@
 # Офлайн-рендер звука моторов (AudioWorklet) для проверки: частота вспышек, громкость, отсутствие щелчков
 # python3 test/engine_render.py [типы через запятую]
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys, base64, struct, wave, json
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/snd/'
 types=(sys.argv[1] if len(sys.argv)>1 else 's1h,t2,i4b,i4,i6,i8sc,v8x,v12aero,steam,elec').split(',')
@@ -26,7 +27,7 @@ with sync_playwright() as pw:
     for t in types:
         pg=b.new_page()
         pg.route(lambda u:not u.startswith('file:'),lambda r:r.abort())
-        pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(300)
+        pg.goto(DIST_URL);pg.wait_for_timeout(300)
         r=pg.evaluate(JS,{'t':t,'secs':12,'surf':surf})
         a=base64.b64decode(r['b64'])
         with wave.open(out+('road_'+surf if surf else 'eng_'+t)+'.wav','wb') as w:

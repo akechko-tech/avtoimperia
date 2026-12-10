@@ -21,10 +21,10 @@ function concernKey(key,t){const o=CONCERN_OF[key];return o&&t>=o.y?o.n:key;}
 // живые фирмы партии: вы, живые соперники, марки, купленные вами или соперником, — их история не поглощает
 let CA_S=null,CA_T=-1,CA_L=null;
 function concernAlive(s){const now=s?mi(s):-1;if(CA_S===s&&CA_T===now&&CA_L)return CA_L;const L={};
-  try{if(s.bots)for(const n in s.bots){if(s.bots[n].gone)continue;L[n]=1;L[coKey(n)]=1;}}catch(_){}
-  try{if(s.botAcq)for(const n in s.botAcq){L[n]=1;L[coKey(n)]=1;}}catch(_){}
-  try{for(const T of [COMPS,typeof MCOMPS!=='undefined'?MCOMPS:{}])for(const c in T)T[c].forEach((cp,i)=>{if(pkIs(cp,s)||(T===COMPS&&ctrlByMe(s,c,i)))L[coKey(cp.n)]=1;});}catch(_){}
-  try{const k=coKey(s.company);if(k)L[k]=1;}catch(_){}
+  try{if(s.bots)for(const n in s.bots){if(s.bots[n].gone)continue;L[n]=1;L[coKey(n)]=1;}}catch(_){errQuiet(_);}
+  try{if(s.botAcq)for(const n in s.botAcq){L[n]=1;L[coKey(n)]=1;}}catch(_){errQuiet(_);}
+  try{for(const T of [COMPS,typeof MCOMPS!=='undefined'?MCOMPS:{}])for(const c in T)T[c].forEach((cp,i)=>{if(pkIs(cp,s)||(T===COMPS&&ctrlByMe(s,c,i)))L[coKey(cp.n)]=1;});}catch(_){errQuiet(_);}
+  try{const k=coKey(s.company);if(k)L[k]=1;}catch(_){errQuiet(_);}
   CA_S=s;CA_T=now;CA_L=L;return L;}
 function concernLive(s,key,t){const o=CONCERN_OF[key];if(!o||t<o.y)return key;const L=concernAlive(s);if(L[key]||L[o.n]||o.K.head.some(h=>L[h]))return key;return o.n;}
 function concernName(key){return CONCERN_BY[key]?key:(CONCERN_OF[key]?CONCERN_OF[key].n:'');}
@@ -34,7 +34,7 @@ function concernNote(n){const K=CONCERN_BY[n];if(!K)return '';const L=Object.key
 
 /* ---------- сохранения до 0.61: в мировом счёте партии марки концернов лежат порознь — делим по доле выпуска после вступления ---------- */
 function concernShare(s,key,y0,y1){const o=CONCERN_OF[key];if(!o)return 0;let cp=null;for(const T of [COMPS,typeof MCOMPS!=='undefined'?MCOMPS:{}]){for(const c in T){cp=T[c].find(q=>!q.imp&&coKey(q.n)===key);if(cp)break;}if(cp)break;}
-  if(!cp)return y1>=o.y?1:0;let all=0,post=0;for(let y=Math.floor(y0);y<=Math.floor(y1);y++){let v=0;try{v=compVol(cp,{y,m:6,country:s.country})||0;}catch(_){}
+  if(!cp)return y1>=o.y?1:0;let all=0,post=0;for(let y=Math.floor(y0);y<=Math.floor(y1);y++){let v=0;try{v=compVol(cp,{y,m:6,country:s.country})||0;}catch(_){errQuiet(_);}
     const part=y<Math.floor(o.y)?0:y>Math.floor(o.y)?1:1-(o.y-Math.floor(o.y));all+=v;post+=v*part;}
   return all>0?clamp(post/all,0,1):(y1>=o.y?1:0);}
 function concernMigrate(s,W){const t=tNow(s),y0=1895+Math.floor((W.since||0)/12),L=concernAlive(s);

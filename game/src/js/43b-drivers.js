@@ -215,7 +215,7 @@ function yearAwards(s,y){
   s.kings={y,lines,mine:mine.slice()};goalsResolve(s,y,mine,KW);
   if(s.dch)Object.keys(s.dch).forEach(k=>{if(+k<y-2)delete s.dch[k];});
   // наследие: новое лучшее место среди великих марок — строка в итогах, а вход в десятку, тройку и первое место — праздник
-  let lp=0,legUp=null;try{lp=legacyTable(s).place;}catch(_){}
+  let lp=0,legUp=null;try{lp=legacyTable(s).place;}catch(_){errQuiet(_);}
   const lb=s.legBest||99;if(lp&&lp<lb){s.legBest=lp;if(lb<99){lines.push(`Наследие: «${s.company}» поднялась на ${lp}-е место среди великих марок эпохи (было ${lb}-е).`);if(lp===1||(lp<=3&&lb>3)||(lp<=10&&lb>10))legUp=lp;}}
   // кинохроника года: продажи, лучшая машина, победы, титулы и место в наследии — в газете с итогами
   let yr='';try{yearRecord(s,y);yr='year:'+y;reelUnlock(s,yr);}catch(e){console.warn('year reel',e);}
@@ -229,13 +229,19 @@ function yearAwards(s,y){
 
 /* ---------- травмы (0.21): после тяжёлой аварии гонщик и механик лечатся месяцами; тяжёлая травма иногда заканчивает карьеру ---------- */
 function miDate(t){return MONTHS_N[((t%12)+12)%12]+' '+(1895+Math.floor(t/12));}
+// 0.80 (8.38, п. 6): «вернётся в феврале 1971 года», «до февраля 1971 года» — месяц в нужном падеже
+function miDateIn(t){return 'в '+MONTHS_P[((t%12)+12)%12]+' '+(1895+Math.floor(t/12))+' года';}
+function miDateTill(t){return 'до '+MONTHS_G[((t%12)+12)%12]+' '+(1895+Math.floor(t/12))+' года';}
+// 0.80 (8.38, п. 3): пилот в больнице не занимает место в команде — вместо него можно нанять другого на сезон
+function teamSeats(s){const own=(s.drivers||[]);const sick=own.filter(id=>typeof drvOut==='function'&&drvOut(s,id)).length;return {own:own.length,sick,fit:own.length-sick,free:Math.max(0,3-(own.length-sick))};}
+function miDateFrom(t){return MONTHS_G[((t%12)+12)%12]+' '+(1895+Math.floor(t/12))+' года';}
 function injOf(s,id){const o=s&&s.inj&&s.inj[id];return o&&o.until>mi(s)?o:null;}
 function drvRetired(s,id){return id!=='me'&&!!(s&&s.retired&&s.retired[id]);}/* 0.74: хозяин из гонок не «уходит» — и в старых сохранениях тоже */
 function drvOut(s,id){return !!injOf(s,id)||drvRetired(s,id);}
 function meOut(s){return drvOut(s,'me');}
 // соперник или свободный гонщик лечится или ушёл
 function aiOut(s,id){return !!(s&&((s.injAI&&(s.injAI[id]||0)>mi(s))||drvRetired(s,id)));}
-function injNote(s,id){const o=injOf(s,id);if(o)return `🏥 ${o.txt} · вернётся в ${miDate(o.until)}`;return drvRetired(s,id)?'ушёл из гонок после травмы':'';}
+function injNote(s,id){const o=injOf(s,id);if(o)return `🏥 ${o.txt} · вернётся ${miDateIn(o.until)}`;return drvRetired(s,id)?'ушёл из гонок после травмы':'';}
 function drvNameOf(s,id){return id==='me'?meName(s):id==='mech'?'Механик команды':(DRIVERS.find(d=>d.id===id)||{n:id}).n;}
 // итоги гонки → больница и уход из гонок (свои — в журнале и газете; соперники — пропустят гонки)
 function injApply(s,rc,res){s.inj=s.inj||{};s.injAI=s.injAI||{};s.retired=s.retired||{};const out=[],now=mi(s);
@@ -251,12 +257,12 @@ function injApply(s,rc,res){s.inj=s.inj||{};s.injAI=s.injAI||{};s.retired=s.reti
     if(M&&M.sev>=2&&r.you){const until=now+Math.max(1,M.months);s.inj.mech={until,sev:M.sev,txt:M.txt,race:rc.name};
       out.push({id:'mech',nm:'механик команды',mine:true,sev:M.sev,txt:M.txt,until,retire:false,car:r.label});}});
   out.filter(o=>o.mine).forEach(o=>{const d=o.id!=='me'&&o.id!=='mech'&&DRIVERS.find(x=>x.id===o.id),img=d&&IMG[DRIVER_WIKI[d.id]]?DRIVER_WIKI[d.id]:'';
-    const who=o.id==='me'?'Вы':o.nm,back=`вернётся в ${miDate(o.until)}`;
+    const who=o.id==='me'?'Вы':o.nm,back=`вернётся ${miDateIn(o.until)}`;
     const text=o.retire?`${o.txt}. Врачи запретили гонки — ${o.id==='me'?'за руль больше не сесть; гоняют пилоты по контракту':'он уходит из команды'}.`
-      :o.id==='me'?`${o.txt}. До ${miDate(o.until)} за руль нельзя — на гонки едут пилоты по контракту или приглашённые.`
+      :o.id==='me'?`${o.txt}. ${miDateTill(o.until).replace(/^д/,'Д')} за руль нельзя — на гонки едут пилоты по контракту или приглашённые.`
       :o.id==='mech'?`${o.txt}. Пока он в больнице, в машине едет запасной механик: легенду читает, а поломки чинит дольше.`:`${o.txt}. Пилот пропустит гонки и ${back}.`;
     pushEvent({kicker:'Команда',own:1,title:o.retire?`${who} ${o.id==='me'?'уходите':'уходит'} из гонок`:`${who} в больнице`,deck:`Авария в гонке «${rc.name}»`,text,img,imgCap:img?o.nm:''});});
-  out.filter(o=>!o.mine).forEach(o=>addLog(`${o.nm} (${o.car}) после аварии в «${rc.name}»: ${o.txt}${o.retire?' — уходит из гонок':', пропустит гонки до '+miDate(o.until)}.`,'hist'));
+  out.filter(o=>!o.mine).forEach(o=>addLog(`${o.nm} (${o.car}) после аварии в «${rc.name}»: ${o.txt}${o.retire?' — уходит из гонок':', пропустит гонки '+miDateTill(o.until)}.`,'hist'));
   return out;}
 // выписка из больницы
 function injMonth(s){if(!s.inj)return;const now=mi(s);Object.keys(s.inj).forEach(id=>{const o=s.inj[id];if(o&&o.until<=now){delete s.inj[id];

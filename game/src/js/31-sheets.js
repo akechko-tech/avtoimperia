@@ -7,12 +7,12 @@ let evHold=0;
 sheet.addEventListener('click',e=>{if(e.target===sheet&&G&&(!G.pending.length||evHold)&&!(draft&&draft.ng&&G.over)&&!(draft&&draft.lock))closeSheet();});
 function showEvent(){
   const ev=G.pending[0];
-  if(ev.cel&&!ev.celOn){ev.celOn=1;try{celebrate(ev.cel[0],ev.cel[1],ev.cel[2],ev.cel[3],ev.cel[4]||null);}catch(_){}}/* 0.42: ev.cel[4] — приз выставки */
+  if(ev.cel&&!ev.celOn){ev.celOn=1;try{celebrate(ev.cel[0],ev.cel[1],ev.cel[2],ev.cel[3],ev.cel[4]||null);}catch(_){errQuiet(_);}}/* 0.42: ev.cel[4] — приз выставки */
   if(ev.saga){if(!SAGAP)sagaPlay(ev.saga);return;}
   if(ev.duel){duelShow(ev);return;}
   if(ev.chance){openSheet(chanceHTML(ev));return;}
   if(ev.paper){if(PW.hidden||!PW.innerHTML)showPaper({title:ev.title,deck:ev.deck,text:ev.text,img:ev.img,imgCap:ev.imgCap,carId:ev.carId,airId:ev.airId,noArt:ev.noArt,mark:ev.mark,/* 0.49: без этих трёх полей заметка о вылете, рекорде или первом полёте шла с лучшим автомобилем или мотоциклом марки — газета 0.40 умела рисовать аэроплан, но событие до неё его не доносило */own:ev.own,carOpt:ev.carOpt,caption:ev.caption,hist:ev.hist,histCap:ev.histCap,choices:ev.choices,act:'choose',kicker:ev.kicker||(G.over?'Последний выпуск':'Экстренный выпуск'),mean:ev.mean,reel:ev.reel,wk:ev.wk||null});return;}
-  openSheet(`<span class="label">${dstr(G)}${ev.kicker?' · '+esc(ev.kicker):''}</span><h2 style="margin-top:4px">${esc(ev.title)}</h2>${(()=>{const g=typeof evGist==='function'?evGist(ev):null;return g?`<p class="ev-gist ${g.tone}">${g.lab?`<small>${g.lab}</small>`:''}${esc(g.txt)}</p>`:'';})()}${ev.text.split('\n').map(t=>`<p style="margin-top:10px">${esc(t)}</p>`).join('')}<div class="stack" style="margin-top:16px">${ev.choices.map((c,i)=>`<button class="btn ${i===0?'primary':''} block" data-act="choose" data-k="${c[1]}">${esc(c[0])}</button>`).join('')}</div>`);
+  openSheet(`<span class="label">${dstr(G)}${ev.kicker?' · '+esc(ev.kicker):''}</span><h2 style="margin-top:4px">${esc(ev.title)}</h2>${(()=>{const g=typeof evGist==='function'?evGist(ev):null;return g?`<p class="ev-gist ${g.tone}">${g.lab?`<small>${g.lab}</small>`:''}${esc(g.txt)}</p>`:'';})()}${ev.text.split('\n').map(t=>`<p style="margin-top:10px">${esc(t)}</p>`).join('')}<div class="stack" style="margin-top:16px">${ev.choices.map((c,i)=>`<button class="btn ${i===0?'primary':''} block" data-act="choose" data-k="${c[1]}">${esc(c[0])}</button>`).join('')}${G.over?'<button class="btn ghost block" data-act="slotCode" data-k="cur">Скопировать код партии</button>':''}</div>`);
 }
 const X=`<button class="iconbtn" data-act="close" aria-label="Закрыть">×</button>`;
 function designKind(d){const b=byId(BODIES,d.b);return b.truck?bodyKind(b):segOf(d);}
@@ -22,7 +22,7 @@ let dNote=null;
 const dSig=d=>PART_KEYS.map(k=>d[k]).join(',')+'|'+d.t+'|'+(d.eq||[]).join(',');
 function dNoteHTML(d){return dNote&&dNote.sig===dSig(d)?`<p class="small dnote">${dNote.txt}</p>`:'';}
 function dApply(md,label){const s=G,sig0=dSig(draft),b0=designMd(s,draft),tr=isTruck(b0),S0=classScore(b0,s,s.country),U0=unitCost(b0,s);
-  let R=null,E0=null,E1=null;try{R=designRoom(s,designKind(draft));E0=designEval({...b0},s,R);}catch(_){}
+  let R=null,E0=null,E1=null;try{R=designRoom(s,designKind(draft));E0=designEval({...b0},s,R);}catch(_){errQuiet(_);}
   PART_KEYS.forEach(x=>draft[x]=md[x]);draft.t=md.t;draft.eq=(md.eq||[]).slice();
   const b1=designMd(s,draft),S1=classScore(b1,s,s.country),U1=unitCost(b1,s),pr=PART_KEYS.map(x=>byId(PART_CATS.find(c=>c.k===x).arr(),draft[x])).filter(x=>x&&x.y>s.y);
   let main=`итог против соперника <b class="num">${Math.round(S0*100)}% → ${Math.round(S1*100)}%</b>`;
@@ -38,7 +38,7 @@ function dApply(md,label){const s=G,sig0=dSig(draft),b0=designMd(s,draft),tr=isT
     prof=`прибыль в месяц <b class="num ${E1.raw>E0.raw+Math.abs(E0.raw)*0.005?'good':E1.raw<E0.raw-Math.abs(E0.raw)*0.005?'bad':''}">${pm(E0.raw)} → ${pm(E1.raw)}</b>, `;
     room=E1.own?''
       :E1.tight?(E1.build>0.5&&E1.out>=E1.d*0.98?`<br><span class="muted">🏭 Завод загружен: под ${fmtN(Math.round(E1.d))} машин в месяц нужен цех примерно за ${money(Math.round(E1.buildC/100)*100)} — он в расчёте.</span>`
-        :`<br><span class="warn">🏭 Завод загружен, а на цех не хватает кассы: из ${fmtN(Math.round(E1.d))} машин, которые купят в месяц, завод сделает около ${fmtN(Math.max(1,Math.round(Math.min(E1.out,Math.max(E1.share,E1.out)))))}. Подбор искал наибольшую прибыль на одно место.</span>`):'';}catch(_){}
+        :`<br><span class="warn">🏭 Завод загружен, а на цех не хватает кассы: из ${fmtN(Math.round(E1.d))} машин, которые купят в месяц, завод сделает около ${fmtN(Math.max(1,Math.round(Math.min(E1.out,Math.max(E1.share,E1.out)))))}. Подбор искал наибольшую прибыль на одно место.</span>`):'';}catch(_){errQuiet(_);}
   dNote={txt:same?`${label}: менять нечего — проект уже такой.`:`${label}: ${prof}${main}, себестоимость <b class="num">${money(U0)} → ${money(U1)}</b>.${room}${pr.length?`<br><span class="warn">🔬 Прототипы КБ: ${pr.map(x=>esc(x.name)).join(', ')} — риск «не по ТЗ».</span>`:''}`,sig:dSig(draft)};
   const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;}
 /* ---------- 0.51: конструктор-воронка (ТЗ 0.51, тема 3): шаг 1 — вид техники, шаг 2 — назначение, шаг 3 — только годные детали ---------- */
@@ -64,7 +64,7 @@ function openKindStep(grp){const s=G,X2=X;
   const K=KIND_GRP[grp],c=s.country,PT=prefP('truck',c,s);
   const row=(kind,body,name,sub)=>{const open=body?unlockedP(BODIES,s).some(b=>b.id===body):kindOpen(kind,s),y=body?byId(BODIES,body).y:kindYear(kind),tr=kindSeg(kind)==='truck',pool=tr&&open?kindPool(kind,s,body):0;
     const price=tr?PT*payK({b:body||(BODIES.find(b=>kindBodyOk(kind,b))||{}).id}):prefP(kind,c,s);
-    let est=0;if(open&&!tr&&!body&&typeof advSeg==='function'&&SEG[kind])try{est=advSeg(s,kind).est;}catch(_){}   // 0.61: оценка продаж новой модели класса — рядом с ценой
+    let est=0;if(open&&!tr&&!body&&typeof advSeg==='function'&&SEG[kind])try{est=advSeg(s,kind).est;}catch(_){errQuiet(_);}   // 0.61: оценка продаж новой модели класса — рядом с ценой
     const st=open?(tr?`≈ ${fmtD(pool)} в мес.`:est>0?`≈ ${fmtN(est)} в год`:'')+` · ${money(price)}`:`в истории — с ${y} года`;
     return `<button class="krow${open?'':' off'}" data-act="kkind" data-v="${kind}"${body?` data-b="${body}"`:''}${open?'':' data-lock="1"'}><b>${esc(name)}</b><small>${esc(sub)}</small><em>${st}</em></button>`;};
   // 0.60: вид, до которого по истории больше двадцати лет, в списке не показывается (микроавтобус в 1905 году никому не нужен даже серой строкой)
@@ -100,7 +100,7 @@ function studyBtn(ref,s){const c=studyList(s).find(o=>o.name===ref.name&&o.y===r
   const free=rdSlots(s)-rdActive(s).length;
   return `<button class="btn sm block" style="margin-top:8px" data-act="rdStudy" data-k="${c.kind}" ${free<=0||s.cash<c.price?'disabled':''}>🔍 Купить и разобрать в КБ · ${money(c.price)}${free<=0?' — нет свободного места в КБ':''}</button>`;}
 function renderDesigner(){
-  try{trkFix(draft,G);}catch(_){}   // 0.61: гусеничной машине — гусеницы, колёсной — шины
+  try{trkFix(draft,G);}catch(_){errQuiet(_);}   // 0.61: гусеничной машине — гусеницы, колёсной — шины
   const s=G,d=draft,md={...d,made:0,vol:Math.max(20,(s.last&&s.last.made)||20),launched:mi(s),status:'prod',price:0},p=parts(md),mx=chassisMax(p.c,md),kind=designKind(d);
   const ref=refPrice(md,s),dc=devCost(md,s),dm=devMonths(md),tc=toolingCost(md,s),st=carStats(md,0,s.y),net=ref*(1-dMargin(s));
   md.price=Math.round(ref/10)*10;const dem=forecastDemand(md,s),pc=x=>money(partCost(x,s));
@@ -267,12 +267,13 @@ function openMenuSheet(){
 function slotLabel(k){const i=slotInfo(k);return i?`${esc(i.company)} · ${MONTHS[i.m]} ${i.y}${i.over?' · окончена':''}<small>${COUNTRIES[i.country]?COUNTRIES[i.country].name:''} · ${money(i.cash)}${i.at?' · '+new Date(i.at).toLocaleDateString('ru-RU'):''}</small>`:'Пусто<small>—</small>';}
 function openSlots(mode){
   const ico=i=>i?(i.dir==='air'?'✈ ':i.dir==='moto'?'🏍 ':'🚗 '):'';
-  const rows=SLOTS.filter(k=>mode==='load'||k!=='auto').map(k=>{const i=slotInfo(k);return `<div class="row" style="gap:6px;margin-top:6px"><button class="chip" style="flex:1" data-act="${mode==='save'?'saveSlot':'loadSlot'}" data-k="${k}" ${mode==='load'&&!i?'disabled':''}><b>${k==='auto'?'Автосохранение':'Слот '+k}</b> — ${ico(i)}${slotLabel(k)}</button>${i&&k!=='auto'?`<button class="iconbtn sm" data-act="delSlot" data-k="${k}" aria-label="Стереть слот ${k}">×</button>`:''}</div>`;}).join('');
+  const rows=SLOTS.filter(k=>mode==='load'||k!=='auto').map(k=>{const i=slotInfo(k);return `<div class="row" style="gap:6px;margin-top:6px"><button class="chip" style="flex:1" data-act="${mode==='save'?'saveSlot':'loadSlot'}" data-k="${k}" ${mode==='load'&&!i?'disabled':''}><b>${k==='auto'?'Автосохранение':'Слот '+k}</b> — ${ico(i)}${slotLabel(k)}</button>${i?`<button class="btn sm" data-act="slotCode" data-k="${k}" aria-label="Код сохранения">Код</button>`:''}${i&&k!=='auto'?`<button class="iconbtn sm" data-act="delSlot" data-k="${k}" aria-label="Стереть слот ${k}">×</button>`:''}</div>`;}).join('');
   openSheet(`<div class="row"><h2>${mode==='save'?'Сохранить игру':'Загрузить игру'}</h2>${G?X:'<button class="iconbtn" data-act="toMenu" aria-label="Назад">×</button>'}</div><div style="margin-top:8px">${rows}</div>
     ${mode==='save'?`<p class="small muted" style="margin-top:10px">Автосохранение пишется каждый месяц само. Слоты 1–12 — ваши точки возврата (0.39: было три).</p>
-      <div class="hr"></div><div class="label">Перенос на другое устройство</div><p class="small muted" style="margin-top:4px">Код сохранения — вся игра одной строкой: скопируйте и перешлите себе (почтой, в мессенджер), на другом устройстве — «Загрузить игру» → «Вставить код».</p>
-      <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="saveCopy">Скопировать код сохранения</button></div><textarea id="saveCodeOut" class="small" style="width:100%;margin-top:6px;height:52px;display:none" readonly></textarea>`
-    :`<div class="hr"></div><div class="label">Из кода сохранения</div><textarea id="saveCodeIn" class="small" style="width:100%;margin-top:6px;height:52px" placeholder="Вставьте код AVTZ:…"></textarea><div class="btns" style="margin-top:6px"><button class="btn sm" data-act="loadCode">Загрузить из кода</button></div>`}`);
+      <div class="hr"></div><div class="label">Перенос на другое устройство</div><p class="small muted" style="margin-top:4px">Код сохранения — вся игра одной строкой: скопируйте и перешлите себе (почтой, в мессенджер), на другом устройстве — «Загрузить игру» → «Из кода» или «Из файла».</p>
+      <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="slotCode" data-k="cur">Код этой партии: поделиться файлом или скопировать</button></div>
+      <p class="small muted" style="margin-top:6px">Кнопка «Код» есть у каждого слота — код можно взять и без загрузки.</p>`
+    :`<div class="hr"></div><div class="label">Из кода сохранения</div><textarea id="saveCodeIn" class="small" style="width:100%;margin-top:6px;height:52px" placeholder="Вставьте код AVTZ:…"></textarea><div class="btns" style="margin-top:6px"><button class="btn sm" data-act="loadCode">Загрузить из кода</button><button class="btn sm" data-act="loadFile">Из файла</button></div>${typeof ringRowsHTML==='function'?ringRowsHTML():''}`}`);
 }
 function openSettings(){
   openSheet(`<div class="row"><h2>Настройки</h2>${X}</div>
@@ -333,7 +334,7 @@ function openFinal(){
     <div style="margin-top:10px">${Object.keys(LEG_NAMES).map(k=>`<div class="leg-row"><span>${LEG_NAMES[k]}</span><div class="bar"><i style="width:${Math.min(100,t.me[k]/LEG_MAX[k]*100)}%;background:var(--brass)"></i></div><b class="num">${Math.round(t.me[k])}</b></div>`).join('')}</div>
     <table class="pl final" style="margin-top:12px"><tr><th></th><th>Компания</th><th class="n">Лучший год, машин</th><th class="n">Очки</th></tr>${rows}</table>
     ${s.pastCos&&s.pastCos.length?`<p class="small muted" style="margin-top:8px">Прежние компании: ${s.pastCos.map(p=>`«${esc(p.n)}» (${p.y0}–${p.y1}, продана за ${money(p.price)}, ${fmtN(p.leg)} очков)`).join(', ')} — половина их очков в зачёте (+${fmtN(rbLegacy(s))}).</p>`:''}
-    <div class="stack" style="margin-top:14px">${s.soldTo&&s.over&&s.y<END_Y?`<button class="btn primary block" data-act="rbOpen">Купить другую марку на ${money(s.soldTo.mine)}</button>`:''}<button class="btn ${s.soldTo&&s.over?'':'primary '}block" data-act="newgame">Новая игра</button><button class="btn block" data-act="fame">Зал славы</button><button class="btn block" data-act="toMenu">Главное меню</button></div>`);
+    <div class="stack" style="margin-top:14px">${s.soldTo&&s.over&&s.y<END_Y?`<button class="btn primary block" data-act="rbOpen">Купить другую марку на ${money(s.soldTo.mine)}</button>`:''}<button class="btn ${s.soldTo&&s.over?'':'primary '}block" data-act="newgame">Новая игра</button><button class="btn block" data-act="fame">Зал славы</button><button class="btn block" data-act="slotCode" data-k="cur">Скопировать код партии</button><button class="btn block" data-act="toMenu">Главное меню</button></div>`);
 }
 function openFame(){
   const L=fameList();

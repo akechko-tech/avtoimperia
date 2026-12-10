@@ -130,7 +130,13 @@ function warAlliesOrder(s){const md=tenderModel(s,'truck')||tenderModel(s,'van')
   const base=(s.last&&s.last.made)||10,n=clamp(Math.round(base*1.2/10)*10,20,12000),price=Math.round(refPrice(md,s)*1.12/10)*10;
   s.orders=s.orders||[];s.orders.push({id:mi(s)+'-allies',md:md.id,n,left:n,price,due:mi(s)+9,who:'Военные ведомства Британии и Франции',start:mi(s)});
   return `Военные ведомства Британии и Франции заказали у «{co}» ${fmtN(n)} машин «${md.name}» по ${money(price)}: ${isTruck(md)?'грузовики пойдут на фронт':'на шасси поставят кузова санитарных машин'}. Срок — 9 месяцев, машины идут в первую очередь.`;}
-function worldApplies(W,s){if(W.pk&&!W.pk.split(',').includes(s.pioneer))return false;if(W.req&&!W.req(s))return false;
+// 0.80 (раздел 2, проверка gazeta60): события рынка не приходят в плановую экономику. Годы — те же, что у игры: в СССР план
+// до приватизации 1992 года (11j2-ussr2000.js), в Чехословакии — с февраля 1948 года до конца 1989-го. Событие с пометкой all
+// (катастрофа в Ле-Мане) — новость для всех. Фирма игрока под планом (s.soviet) не получает их и в другой стране.
+const WORLD_PLAN={ru:[1930,1991],cz:[1948,1989]};
+function worldPlanOff(W,s){if(W.all||W.plan)return false;const P=WORLD_PLAN[s.country];if(P&&W.y>=P[0]&&W.y<=P[1])return true;
+  return !!(s.soviet&&W.y>=1930&&s.y===W.y);}
+function worldApplies(W,s){if(W.pk&&!W.pk.split(',').includes(s.pioneer))return false;if(W.req&&!W.req(s))return false;if(worldPlanOff(W,s))return false;
   // 0.25: решение, которое принимают в фильме о герое (глава саги), газета второй раз не спрашивает
   if(W.saga&&typeof sagaList==='function'&&sagaList(s).some(c=>c.id===W.saga))return false;if(!W.cc)return true;const L=W.cc.replace('!','').split(',');return W.cc[0]==='!'?!L.includes(s.country):L.includes(s.country);}
 // раз в месяц: пришло событие — газета с роликом и выбором

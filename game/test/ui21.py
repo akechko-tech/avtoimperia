@@ -1,6 +1,7 @@
 # 0.21: «проще и понятнее» — как игра выглядит для новичка: выбор сложности, первый месяц, экран «Мир» (экспорт),
 # причины падения продаж, советы. python3 test/ui21.py → снимки в OUT (по умолчанию /tmp/ui21)
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os, json
 OUT = os.environ.get('OUT', '/tmp/ui21')
 os.makedirs(OUT, exist_ok=True)
@@ -21,7 +22,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={'width': 393, 'height': 873}, device_scale_factor=2); pg.set_default_timeout(120000)
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html'); pg.wait_for_timeout(500)
+    pg.goto(DIST_URL); pg.wait_for_timeout(500)
     pg.screenshot(path=os.path.join(OUT, '01_menu.png'))
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]'); pg.wait_for_timeout(300)
     pg.evaluate("document.querySelector('[data-act=diff]').scrollIntoView({block:'center'})"); pg.wait_for_timeout(200)

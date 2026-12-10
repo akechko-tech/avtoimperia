@@ -1,0 +1,236 @@
+key	id	year	game_month	country	type	km	track	name	winner_in_game	major
+pbp-1895	pbp	1895	6	fr	road	1178		Париж — Бордо — Париж	Эмиль Левассор (Panhard et Levassor)	1
+pmp-1896	pmp	1896	9	fr	road	1710		Париж — Марсель — Париж	Эмиль Майад (Panhard)	1
+brighton-1896	brighton	1896	11	uk	rally	87		Лондон — Брайтон «Пробег эмансипации»	Пробег без победителя: праздник свободы	
+turbie-1897	turbie	1897	3	fr	hill	16		Подъём на Ла-Тюрби		
+turbie-1898	turbie	1898	3	fr	hill	16		Подъём на Ла-Тюрби		
+pap-1898	pap	1898	7	fr	road	1430		Париж — Амстердам — Париж	Фернан Шаррон (Panhard)	1
+turbie-1899	turbie	1899	3	fr	hill	16		Подъём на Ла-Тюрби		
+tdf-1899	tdf	1899	7	fr	road	2200		Тур де Франс автомобилей	Рене де Книфф (Panhard)	1
+semmering-1899	semmering	1899	9	intl	hill	10		Земмеринг		
+turbie-1900	turbie	1900	3	fr	hill	16		Подъём на Ла-Тюрби		
+thousand-1900	thousand	1900	4	uk	rally	1600		Испытание «Тысяча миль»	Победителей не объявляли: машины получали медали за надёжность	
+gb1900-1900	gb1900	1900	6	intl	road	566		Кубок Гордона Беннетта: Париж — Лион	Фернан Шаррон (Panhard)	1
+semmering-1900	semmering	1900	9	intl	hill	10		Земмеринг		
+turbie-1901	turbie	1901	3	fr	hill	16		Подъём на Ла-Тюрби		
+pb1901-1901	pb1901	1901	6	intl	road	1100		Париж — Берлин	Анри Фурнье (Mors)	1
+semmering-1901	semmering	1901	9	intl	hill	10		Земмеринг		
+turbie-1902	turbie	1902	3	fr	hill	16		Подъём на Ла-Тюрби		
+pv1902-1902	pv1902	1902	6	intl	road	1300		Париж — Вена	Марсель Рено (Renault)	1
+ventoux-1902	ventoux	1902	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1902	semmering	1902	9	intl	hill	10		Земмеринг		
+turbie-1903	turbie	1903	3	fr	hill	16		Подъём на Ла-Тюрби		
+pm1903-1903	pm1903	1903	5	fr	road	552		Париж — Мадрид	Фернан Габриэль (Mors), гонку остановили в Бордо	1
+ventoux-1903	ventoux	1903	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1903	semmering	1903	9	intl	hill	10		Земмеринг		
+turbie-1904	turbie	1904	3	fr	hill	16		Подъём на Ла-Тюрби		
+ventoux-1904	ventoux	1904	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1904	semmering	1904	9	intl	hill	10		Земмеринг		
+turbie-1905	turbie	1905	3	fr	hill	16		Подъём на Ла-Тюрби		
+herkomer-1905	herkomer	1905	6	de	rally	1500		Приз Геркомера	Эдгар Ладенбург (Mercedes)	
+shelsley-1905	shelsley	1905	6	uk	hill	1		Шелсли-Уолш		
+ventoux-1905	ventoux	1905	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1905	semmering	1905	9	intl	hill	10		Земмеринг		
+turbie-1906	turbie	1906	3	fr	hill	16		Подъём на Ла-Тюрби		
+herkomer-1906	herkomer	1906	6	de	rally	1500		Приз Геркомера		
+shelsley-1906	shelsley	1906	6	uk	hill	1		Шелсли-Уолш		
+ventoux-1906	ventoux	1906	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1906	semmering	1906	9	intl	hill	10		Земмеринг		
+herkomer-1907	herkomer	1907	2	de	rally	1500		Приз Геркомера		
+turbie-1907	turbie	1907	3	fr	hill	16		Подъём на Ла-Тюрби		
+x80901-1907	x80901	1907	4	intl	road	700		Гонка Москва — Санкт-Петербург	Артюр Дюре (Lorraine-Dietrich)	
+peking-1907	peking	1907	6	intl	rally	16000		Пекин — Париж	Князь Сципионе Боргезе (Itala)	1
+brooklands-1907	brooklands	1907	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1907	ventoux	1907	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1907	semmering	1907	9	intl	hill	10		Земмеринг		
+shelsley-1907	shelsley	1907	10	uk	hill	1		Шелсли-Уолш		
+nyparis-1908	nyparis	1908	2	intl	rally	35000		Нью-Йорк — Париж	Джордж Шустер (Thomas Flyer)	1
+turbie-1908	turbie	1908	3	fr	hill	16		Подъём на Ла-Тюрби		
+x87575-1908	x87575	1908	4	intl	road	700		Гонка Санкт-Петербург — Москва	Виктор Эмери (Benz)	
+henry-1908	henry	1908	6	de	rally	2200		Приз принца Генриха	Фриц Эрле (Benz)	
+shelsley-1908	shelsley	1908	6	uk	hill	1		Шелсли-Уолш		
+brooklands-1908	brooklands	1908	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1908	ventoux	1908	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1908	semmering	1908	9	intl	hill	10		Земмеринг		
+turbie-1909	turbie	1909	3	fr	hill	16		Подъём на Ла-Тюрби		
+henry-1909	henry	1909	6	de	rally	2200		Приз принца Генриха		
+shelsley-1909	shelsley	1909	6	uk	hill	1		Шелсли-Уолш		
+brooklands-1909	brooklands	1909	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1909	ventoux	1909	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1909	semmering	1909	9	intl	hill	10		Земмеринг		
+turbie-1910	turbie	1910	3	fr	hill	16		Подъём на Ла-Тюрби		
+henry-1910	henry	1910	6	de	rally	2200		Приз принца Генриха		
+shelsley-1910	shelsley	1910	6	uk	hill	1		Шелсли-Уолш		
+alpen-1910	alpen	1910	6	intl	rally	2500		Альпийское ралли		
+brooklands-1910	brooklands	1910	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1910	ventoux	1910	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1910	semmering	1910	9	intl	hill	10		Земмеринг		
+x51007-1911	x51007	1911	1	intl	rally	3000		Ралли Монте-Карло	Анри Руже (Turcat-Méry)	
+turbie-1911	turbie	1911	3	fr	hill	16		Подъём на Ла-Тюрби		
+shelsley-1911	shelsley	1911	6	uk	hill	1		Шелсли-Уолш		
+alpen-1911	alpen	1911	6	intl	rally	2500		Альпийское ралли		
+brooklands-1911	brooklands	1911	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1911	ventoux	1911	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1911	semmering	1911	9	intl	hill	10		Земмеринг		
+x51007-1912	x51007	1912	1	intl	rally	3000		Ралли Монте-Карло	Юлиус Бойтлер (Berliet)	
+turbie-1912	turbie	1912	3	fr	hill	16		Подъём на Ла-Тюрби		
+shelsley-1912	shelsley	1912	6	uk	hill	1		Шелсли-Уолш		
+alpen-1912	alpen	1912	6	intl	rally	2500		Альпийское ралли		
+brooklands-1912	brooklands	1912	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1912	ventoux	1912	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1912	semmering	1912	9	intl	hill	10		Земмеринг		
+shelsley-1913	shelsley	1913	2	uk	hill	1		Шелсли-Уолш		
+turbie-1913	turbie	1913	3	fr	hill	16		Подъём на Ла-Тюрби		
+alpen-1913	alpen	1913	4	intl	rally	2500		Альпийское ралли		
+x17567-1913	x17567	1913	6	intl	road	700		Гран-при России (Большой приз Санкт-Петербургского автомобиль-клуба)	Георгий Суворин (Benz 29/60 hp)	1
+brooklands-1913	brooklands	1913	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1913	ventoux	1913	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1913	semmering	1913	9	intl	hill	10		Земмеринг		
+turbie-1914	turbie	1914	3	fr	hill	16		Подъём на Ла-Тюрби		
+shelsley-1914	shelsley	1914	6	uk	hill	1		Шелсли-Уолш		
+alpen-1914	alpen	1914	6	intl	rally	2500		Альпийское ралли		
+brooklands-1914	brooklands	1914	7	uk	oval	450	brooklands	Бруклендс		
+semmering-1914	semmering	1914	9	intl	hill	10		Земмеринг		
+shelsley-1920	shelsley	1920	6	uk	hill	1		Шелсли-Уолш		
+brooklands-1920	brooklands	1920	7	uk	oval	450	brooklands	Бруклендс		
+shelsley-1921	shelsley	1921	6	uk	hill	1		Шелсли-Уолш		
+brooklands-1921	brooklands	1921	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1921	ventoux	1921	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1921	semmering	1921	9	intl	hill	10		Земмеринг		
+jcc200-1921	jcc200	1921	10	uk	oval	322	brooklands	JCC 200 миль		
+shelsley-1922	shelsley	1922	6	uk	hill	1		Шелсли-Уолш		
+brooklands-1922	brooklands	1922	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1922	ventoux	1922	8	fr	hill	22		Подъём на Мон-Ванту		
+klausen-1922	klausen	1922	8	intl	hill	21		Клаузен		
+semmering-1922	semmering	1922	9	intl	hill	10		Земмеринг		
+jcc200-1922	jcc200	1922	10	uk	oval	322	brooklands	JCC 200 миль		
+shelsley-1923	shelsley	1923	6	uk	hill	1		Шелсли-Уолш		
+brooklands-1923	brooklands	1923	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1923	ventoux	1923	8	fr	hill	22		Подъём на Мон-Ванту		
+klausen-1923	klausen	1923	8	intl	hill	21		Клаузен		
+semmering-1923	semmering	1923	9	intl	hill	10		Земмеринг		
+jcc200-1923	jcc200	1923	10	uk	oval	322	brooklands	JCC 200 миль		
+shelsley-1924	shelsley	1924	6	uk	hill	1		Шелсли-Уолш		
+brooklands-1924	brooklands	1924	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1924	ventoux	1924	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1924	semmering	1924	9	intl	hill	10		Земмеринг		
+jcc200-1924	jcc200	1924	10	uk	oval	322	brooklands	JCC 200 миль		
+klausen-1924	klausen	1924	11	intl	hill	21		Клаузен		
+shelsley-1925	shelsley	1925	4	uk	hill	1		Шелсли-Уолш		
+brooklands-1925	brooklands	1925	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1925	ventoux	1925	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1925	semmering	1925	9	intl	hill	10		Земмеринг		
+jcc200-1925	jcc200	1925	10	uk	oval	322	brooklands	JCC 200 миль		
+klausen-1925	klausen	1925	11	intl	hill	21		Клаузен		
+avus1926-1926	avus1926	1926	3	de	oval	392	avus	Гран-при Германии: АФУС	Рудольф Караччиола (Mercedes)	1
+brooklands-1926	brooklands	1926	4	uk	oval	450	brooklands	Бруклендс		
+shelsley-1926	shelsley	1926	6	uk	hill	1		Шелсли-Уолш		
+bgp1926-1926	bgp1926	1926	8	uk	oval	462	brooklands	Гран-при Великобритании	Луи Вагнер и Робер Сенешаль (Delage)	1
+ventoux-1926	ventoux	1926	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1926	semmering	1926	9	intl	hill	10		Земмеринг		
+jcc200-1926	jcc200	1926	10	uk	oval	322	brooklands	JCC 200 миль		
+klausen-1926	klausen	1926	11	intl	hill	21		Клаузен		
+shelsley-1927	shelsley	1927	2	uk	hill	1		Шелсли-Уолш		
+ventoux-1927	ventoux	1927	8	fr	hill	22		Подъём на Мон-Ванту		
+klausen-1927	klausen	1927	8	intl	hill	21		Клаузен		
+semmering-1927	semmering	1927	9	intl	hill	10		Земмеринг		
+jcc200-1927	jcc200	1927	10	uk	oval	322	brooklands	JCC 200 миль		
+brooklands-1927	brooklands	1927	11	uk	oval	450	brooklands	Бруклендс		
+shelsley-1928	shelsley	1928	4	uk	hill	1		Шелсли-Уолш		
+ventoux-1928	ventoux	1928	8	fr	hill	22		Подъём на Мон-Ванту		
+klausen-1928	klausen	1928	8	intl	hill	21		Клаузен		
+semmering-1928	semmering	1928	9	intl	hill	10		Земмеринг		
+jcc200-1928	jcc200	1928	10	uk	oval	322	brooklands	JCC 200 миль		
+brooklands-1928	brooklands	1928	11	uk	oval	450	brooklands	Бруклендс		
+shelsley-1929	shelsley	1929	6	uk	hill	1		Шелсли-Уолш		
+ventoux-1929	ventoux	1929	8	fr	hill	22		Подъём на Мон-Ванту		
+klausen-1929	klausen	1929	8	intl	hill	21		Клаузен		
+semmering-1929	semmering	1929	9	intl	hill	10		Земмеринг		
+brooklands-1929	brooklands	1929	11	uk	oval	450	brooklands	Бруклендс		
+mcrally-1930	mcrally	1930	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1931	mcrally	1931	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1932	mcrally	1932	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1933	mcrally	1933	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1934	mcrally	1934	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1935	mcrally	1935	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1936	mcrally	1936	1	intl	rally	3500		Ралли Монте-Карло		1
+tamagawa-1936	tamagawa	1936	6	jp	oval	24		Гонки на Тамагаве		
+mcrally-1937	mcrally	1937	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1938	mcrally	1938	1	intl	rally	3500		Ралли Монте-Карло		1
+tamagawa-1938	tamagawa	1938	6	jp	oval	24		Гонки на Тамагаве		
+mcrally-1939	mcrally	1939	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1949	mcrally	1949	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1950	mcrally	1950	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1951	mcrally	1951	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1952	mcrally	1952	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1953	mcrally	1953	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1954	mcrally	1954	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1955	mcrally	1955	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1956	mcrally	1956	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1957	mcrally	1957	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1958	mcrally	1958	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1959	mcrally	1959	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1960	mcrally	1960	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1961	mcrally	1961	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1962	mcrally	1962	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1963	mcrally	1963	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1964	mcrally	1964	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1965	mcrally	1965	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1966	mcrally	1966	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1967	mcrally	1967	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1968	mcrally	1968	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1969	mcrally	1969	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1970	mcrally	1970	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1971	mcrally	1971	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1972	mcrally	1972	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1973	mcrally	1973	1	intl	rally	3500		Ралли Монте-Карло		1
+safari-1973	safari	1973	4	intl	rally	5000		Ралли «Сафари»	Шехар Мехта (Datsun 240Z)	1
+safari-1974	safari	1974	4	intl	rally	5000		Ралли «Сафари»		1
+mcrally-1975	mcrally	1975	1	intl	rally	3500		Ралли Монте-Карло		1
+safari-1975	safari	1975	4	intl	rally	5000		Ралли «Сафари»		1
+mcrally-1976	mcrally	1976	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1977	mcrally	1977	1	intl	rally	3500		Ралли Монте-Карло		1
+mcrally-1978	mcrally	1978	1	intl	rally	3500		Ралли Монте-Карло		1
+safari-1978	safari	1978	4	intl	rally	5000		Ралли «Сафари»		1
+mcrally-1979	mcrally	1979	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1979	dakar	1979	1	intl	rally	10000		Ралли Париж — Дакар	Ален Женестье (Range Rover)	1
+mcrally-1980	mcrally	1980	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1980	dakar	1980	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1981	mcrally	1981	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1981	dakar	1981	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1982	mcrally	1982	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1982	dakar	1982	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1983	mcrally	1983	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1983	dakar	1983	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1984	mcrally	1984	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1984	dakar	1984	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1985	mcrally	1985	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1985	dakar	1985	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1986	mcrally	1986	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1986	dakar	1986	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1987	mcrally	1987	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1987	dakar	1987	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1988	mcrally	1988	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1988	dakar	1988	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1989	mcrally	1989	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1989	dakar	1989	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1990	mcrally	1990	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1990	dakar	1990	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1991	mcrally	1991	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1991	dakar	1991	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1992	mcrally	1992	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1992	dakar	1992	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1993	mcrally	1993	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1993	dakar	1993	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1994	mcrally	1994	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1994	dakar	1994	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1995	mcrally	1995	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1995	dakar	1995	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1996	mcrally	1996	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1996	dakar	1996	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1997	mcrally	1997	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1997	dakar	1997	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1998	mcrally	1998	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1998	dakar	1998	1	intl	rally	10000		Ралли Париж — Дакар		1
+mcrally-1999	mcrally	1999	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1999	dakar	1999	1	intl	rally	10000		Ралли Париж — Дакар		1

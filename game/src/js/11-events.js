@@ -149,9 +149,9 @@ function resolve(key){
   if(key==='wait')s.strikeNext=true;
   if(key==='mil'){s.military=true;addLog('Военный контракт подписан.');const ev=s.pending[0];if(ev&&ev.world==='war')worldResolve(s,'w:war:mil');}
   if(/^w:/.test(key))worldResolve(s,key);
-  if(/^cc:/.test(key))chanceResolve(s,key);if(key==='brandGo'){try{tab='market';}catch(_){}}
-  if(key==='formula:open'){try{tab='race';setTimeout(()=>{const e=document.getElementById('sec-formula');if(e)e.scrollIntoView();},80);}catch(_){}}   // 0.61: «К машине» из газеты о формульной машине
-  if(/^go:/.test(key)){try{tab=key.slice(3);if(typeof uiLine!=='undefined')uiLine='car';window.scrollTo(0,0);}catch(_){}}
+  if(/^cc:/.test(key))chanceResolve(s,key);if(key==='brandGo'){try{tab='market';}catch(_){errQuiet(_);}}
+  if(key==='formula:open'){try{tab='race';setTimeout(()=>{const e=document.getElementById('sec-formula');if(e)e.scrollIntoView();},80);}catch(_){errQuiet(_);}}   // 0.61: «К машине» из газеты о формульной машине
+  if(/^go:/.test(key)){try{tab=key.slice(3);if(typeof uiLine!=='undefined')uiLine='car';window.scrollTo(0,0);}catch(_){errQuiet(_);}}
   if(/^ma:/.test(key)&&maResolve(s,key))return;
   if(/^ru:/.test(key)&&ruResolve(s,key))return;
   if(/^w2:/.test(key)&&w2Resolve(s,key))return;
@@ -208,5 +208,5 @@ const ACH=[
 ];
 let pendingToasts=[];
 function checkAch(){ACH.forEach(a=>{if(!G.ach[a.id]&&a.test(G)){G.ach[a.id]=dstr(G);addLog(`Достижение: ${a.name}.`,'good');try{achNote(G,a);}catch(_){pendingToasts.push('🏆 '+a.name);}
-  try{trophyAdd(G,{kind:'medal',title:a.name,sub:a.desc,story:`Достижение «${a.name}»: ${a.desc.toLowerCase()}.`,key:'ach|'+a.id});}catch(_){}}});}
+  try{trophyAdd(G,{kind:'medal',title:a.name,sub:a.desc,story:`Достижение «${a.name}»: ${a.desc.toLowerCase()}.`,key:'ach|'+a.id});}catch(_){errQuiet(_);}}});}
 

@@ -16,7 +16,7 @@ const VOICE_REMOTE='https://akechko-tech.github.io/avtoimperia/';
 const MEDIA_REL='https://github.com/akechko-tech/avtoimperia/releases/download/';
 function voiceUrl(text,spk){const h=voiceHash(text,spk);return MEDIA_REL+'voice-'+h[0]+'/'+h+'.mp3';}
 // Разрешить звук: браузеры дают играть голос только после нажатия — «разогреваем» проигрыватель прямо в обработчике нажатия
-function voiceUnlock(){if(VOICE.unlocked)return;try{const a=VOICE.el||(VOICE.el=new Audio());a.src=VOICE_SILENT;const p=a.play();if(p&&p.then)p.then(()=>{VOICE.unlocked=true;}).catch(()=>{});else VOICE.unlocked=true;}catch(e){}}
+function voiceUnlock(){if(VOICE.unlocked)return;try{const a=VOICE.el||(VOICE.el=new Audio());a.src=VOICE_SILENT;const p=a.play();if(p&&p.then)p.then(()=>{VOICE.unlocked=true;}).catch(()=>{});else VOICE.unlocked=true;}catch(e){errQuiet(e);}}
 // Сказать строку. Возвращает длительность в секундах (0 — голоса нет); onEnd — когда договорит
 function voiceSay(text,spk,onEnd){voiceStop();const t=String(text||'').trim();if(!t||!reelVoiceOn())return 0;const d=voiceDur(t,spk);
   if(d){const a=VOICE.el||(VOICE.el=new Audio());a.preload='auto';let done=false;const fin=()=>{if(done)return;done=true;a.onended=a.onerror=null;if(VOICE.cb===fin)VOICE.cb=null;onEnd&&onEnd();};
@@ -28,10 +28,10 @@ function voiceSayParts(parts,spk,onEnd){const P=(parts||[]).map(p=>String(p||'')
   if(!reelVoiceOn()||!P.every(p=>voiceDur(p,spk)))return 0;const tok={};let i=0;
   const next=()=>{if(VOICE.seq!==tok)return;if(i>=P.length){VOICE.seq=null;onEnd&&onEnd();return;}const p=P[i++];voiceSay(p,spk,next);VOICE.seq=tok;};
   VOICE.seq=tok;next();return P.reduce((a,p)=>a+voiceDur(p,spk),0);}
-function voicePreload(text,spk){const t=String(text||'').trim();if(!t||!voiceDur(t,spk))return;try{const a=new Audio();a.preload='auto';a.src=voiceUrl(t,spk);VOICE.pre=a;}catch(e){}}
-function voiceStop(){VOICE.seq=null;try{if(VOICE.el){VOICE.el.onended=VOICE.el.onerror=null;VOICE.el.pause();}}catch(_){}VOICE.cb=null;ttsStop();}
-function voicePause(on){try{if(VOICE.el&&VOICE.el.src&&!VOICE.el.src.startsWith('data:')){if(on)VOICE.el.pause();else{const p=VOICE.el.play();if(p&&p.catch)p.catch(()=>{});}}}catch(_){}try{if(window.speechSynthesis){on?speechSynthesis.pause():speechSynthesis.resume();}}catch(_){}}
+function voicePreload(text,spk){const t=String(text||'').trim();if(!t||!voiceDur(t,spk))return;try{const a=new Audio();a.preload='auto';a.src=voiceUrl(t,spk);VOICE.pre=a;}catch(e){errQuiet(e);}}
+function voiceStop(){VOICE.seq=null;try{if(VOICE.el){VOICE.el.onended=VOICE.el.onerror=null;VOICE.el.pause();}}catch(_){errQuiet(_);}VOICE.cb=null;ttsStop();}
+function voicePause(on){try{if(VOICE.el&&VOICE.el.src&&!VOICE.el.src.startsWith('data:')){if(on)VOICE.el.pause();else{const p=VOICE.el.play();if(p&&p.catch)p.catch(()=>{});}}}catch(_){errQuiet(_);}try{if(window.speechSynthesis){on?speechSynthesis.pause():speechSynthesis.resume();}}catch(_){errQuiet(_);}}
 // Голос героя фильма: женские роли — xenia, мужские — eugene
 const VOICE_FEM=/^(Алиса|Ольга|Раймонда|Эми(?= )|Кэтрин|Тимина|Лётчица|Клара|Барбара|Адальджиза|Графиня|Паолина|Баронесса|Княгиня|Королева|Берта|Мерседес|Мари|Мария|Жанна|Анна|Элиза|Эмма|Люси|Джейн|Роза|Кристина|Луиза|Катарина|Жозефина|Маргарита|Эдит|Ирэн|Изабель|Элен|Сюзанна|Аделаида|Каролина|Лаура|Лиза|Софи|Мадлен|Мать|Мама|Жена|Дочь|Сестра|Бабушка|Вдова|Госпожа|Мадам|Миссис|Синьора|Фрау|Хозяйка|Секретарша|Продавщица|Горничная|Служанка|Учительница|Журналистка|Медсестра|Работница|Девушка|Женщина|Дама)/i;
 function voiceOfWho(who){return VOICE_FEM.test(String(who||'').trim())?'xenia':'eugene';}
-try{setTimeout(()=>voiceLoad(),1500);}catch(e){}
+try{setTimeout(()=>voiceLoad(),1500);}catch(e){errQuiet(e);}

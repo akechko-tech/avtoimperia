@@ -243,7 +243,7 @@ function evcTick(dt){const G=R.trk&&R.trk.evc;if(!G||!R3.evcN)return;const T=R.t
       evcPlace(p,tta);}
     dirty=true;
     // своя машина подъезжает: механик жмёт грушу рожка, толпа кричит
-    if(R.me&&meD>20&&meD<95&&(R.me.vx||0)>9&&R.mode!=='sim'&&typeof ambCool==='function'&&ambCool('evc'+gi,14)){try{if(typeof hornSfx==='function')hornSfx(R.rc.y,0.32,0);auSfx('cheer',0.45);}catch(_){}}});
+    if(R.me&&meD>20&&meD<95&&(R.me.vx||0)>9&&R.mode!=='sim'&&typeof ambCool==='function'&&ambCool('evc'+gi,14)){try{if(typeof hornSfx==='function')hornSfx(R.rc.y,0.32,0);auSfx('cheer',0.45);}catch(_){errQuiet(_);}}});
   if(dirty&&!R3.peopleDirty&&typeof r3dPeoplePatch==='function')r3dPeoplePatch(R3.evcN);}
 
 /* ---------- 4. по пути: настоящие приметы и города — подпись, когда их видно ---------- */
@@ -257,7 +257,7 @@ function scnLmTick(){const T=R.trk,F=R.follow,S=R.scn;if(!F||!S||R.film||R.mode=
   if(best){best.done=1;S.capT=R.time;scnCap(best.name.toUpperCase(),4.2,best.lbl,true);}}
 // титр о колоколах (Валдай): звонят ближайшие церкви — сразу, а не по жребию
 function evBells(){try{if(typeof AMB==='undefined'||!AMB.E||!AMB.lis||!AU.ctx)return;const Ls=AMB.lis,L=AMB.E.church.map(c=>[Math.hypot(c.x-Ls.x,c.z-Ls.z),c]).filter(q=>q[0]<1500).sort((a,b)=>a[0]-b[0]).slice(0,2);
-  L.forEach(([,c],k)=>ambShot(c.city?'bells_city':'bells_village',[c.x,c.z],AMB_L.bells+4,{off:Math.random()*20,dur:18,fade:2,force:1,r0:6,delay:k*1.4}));}catch(_){}}
+  L.forEach(([,c],k)=>ambShot(c.city?'bells_city':'bells_village',[c.x,c.z],AMB_L.bells+4,{off:Math.random()*20,dur:18,fade:2,force:1,r0:6,delay:k*1.4}));}catch(_){errQuiet(_);}}
 /* ---------- 5. 0.30: сцены из хроники у дороги ---------- */
 // trk.chron — для 3D (49i-chron3d.js): стоящие машины, собака, верблюды, дым кузницы; люди и предметы — как остальные декорации
 function chronStageAt(trk,e,a,gi,rnd,add,crowd,dark){const st=e.st;if(!st||a<0)return;const n=trk.n,W=trk.W,P=trk.pts,N=trk.N,cl=trk.closed,spr=trk.spr;

@@ -48,8 +48,8 @@ function kitNeed(s,k){if(k.g==='kb')return k.lv&&s.rd.lvl<k.lv?`Нужно бю�
 function kitBuy(s,id){const k=KIT_BY[id];if(!k||kitHas(s,id)||k.y>s.y||kitNeed(s,k))return false;const c=kitCost(s,k);if(s.cash<c)return false;
   s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.4;s.kit=s.kit||{};s.kit[id]=mi(s);
   addLog(`${k.g==='kb'?'Конструкторское бюро':'Гоночная команда'}: ${k.name} (${money(c)}). ${k.txt}.`,'good');
-  try{if(typeof managerPlan==='function'&&managerPlan.c)managerPlan.c.clear();}catch(_){}
-  if(k.g==='team')(s.drivers||[]).forEach(d=>{try{moodAdd(s,d,3,'Команда лучше оснащена');}catch(_){}});
+  try{if(typeof managerPlan==='function'&&managerPlan.c)managerPlan.c.clear();}catch(_){errQuiet(_);}
+  if(k.g==='team')(s.drivers||[]).forEach(d=>{try{moodAdd(s,d,3,'Команда лучше оснащена');}catch(_){errQuiet(_);}});
   return true;}
 // гоночная машина команды: заправка, ремонт, колёса, запаска (после wearSetup — там считаются колёса и запасные)
 function kitRaceCar(s,c){if(!s||!s.kit||s.mode==='racer')return;

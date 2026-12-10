@@ -88,7 +88,7 @@ function trackCfg(rc){
     {const h=typeof REAL_SCEN!=='undefined'?REAL_SCEN[RD.host]:null;if(h&&SCEN_SETS[h])c.host=h;}}
   if(!SCEN_SETS[c.host])c.host='fr';
   // 0.19: зрители прямо на дороге (Париж — Мадрид, Кубок Вандербильта) — гуще и ближе к колее
-  try{const S=scnFor(rc);if(S.crowdRoad){c.crowd=Math.max(c.crowd,0.75);c.crowdRoad=1;}}catch(_){}
+  try{const S=scnFor(rc);if(S.crowdRoad){c.crowd=Math.max(c.crowd,0.75);c.crowdRoad=1;}}catch(_){errQuiet(_);}
   return c;
 }
 /* ---------- track generation ---------- */
@@ -850,8 +850,8 @@ function playerControl(c,dt){
   // задний ход (0.19): стоим и держим «Тормоз» полсекунды — включается задняя передача, «Тормоз» теперь едет назад,
   // «Газ» тормозит; остановились и жмём «Газ» — снова вперёд. На приборе — «R», звук переключения и надпись.
   const still=Math.abs(c.vx)<0.5;
-  if(!c.rev){if(rKeys.brake&&still&&!rKeys.gas){c.revT=(c.revT||0)+dt;if(c.revT>0.45){c.rev=true;c.revT=0;rMsg('ЗАДНИЙ ХОД — «ТОРМОЗ» ВЕДЁТ НАЗАД',1.6);try{auSfx('shift',0.8);}catch(_){}}}else c.revT=0;}
-  else if(rKeys.gas&&c.vx>-0.4){c.rev=false;c.revT=0;rMsg('ВПЕРЁД',0.8);try{auSfx('shift',0.6);}catch(_){}}
+  if(!c.rev){if(rKeys.brake&&still&&!rKeys.gas){c.revT=(c.revT||0)+dt;if(c.revT>0.45){c.rev=true;c.revT=0;rMsg('ЗАДНИЙ ХОД — «ТОРМОЗ» ВЕДЁТ НАЗАД',1.6);try{auSfx('shift',0.8);}catch(_){errQuiet(_);}}}else c.revT=0;}
+  else if(rKeys.gas&&c.vx>-0.4){c.rev=false;c.revT=0;rMsg('ВПЕРЁД',0.8);try{auSfx('shift',0.6);}catch(_){errQuiet(_);}}
   const gIn=c.rev?rKeys.brake:rKeys.gas,bIn=c.rev?rKeys.gas:rKeys.brake;
   c.thr+=clamp((gIn?1:0)-c.thr,-6*dt,4*dt);c.brk+=clamp((bIn?1:0)-c.brk,-8*dt,4*dt);/* 0.48: педаль тормоза — треть секунды до полного */
   if(!hist&&c.slipR>0.16&&c.thr>0.4)c.thr*=0.6;
@@ -909,7 +909,7 @@ function wearSetup(c,trk,rc){
 function startRace(setup){
   if(setup.mode==='calc'&&!setup.rc.match&&!setup.rc.dx&&G.mode!=='racer'){const C=raceCalc(setup);if(setup.quiet)C.info.quiet=1;raceResults(setup.rc,C.res,'sim',C.info);return;}   // 0.51: расчёт без заезда
   if(setup.mode==='calc')setup.mode='sim';
-  try{voiceUnlock();}catch(_){}
+  try{voiceUnlock();}catch(_){errQuiet(_);}
   const s=G,rc=setup.rc,dl=RDEPT[s.rdept||0],pio=PIONEERS[s.pioneer],pd=pio.drv&&DRIVERS.find(d=>d.id===pio.drv);
   // хозяин в больнице — в режиме «за рулём» вы ведёте первую машину команды вместо её пилота
   const noMe=!setup.entries.some(e=>e.drv==='me');
@@ -948,7 +948,7 @@ function startRace(setup){
   if(rc.dx)try{dxRaceStart();}catch(e){console.warn('dx',e);R.dx=null;}
   if(rc.rec)try{recRaceStart();}catch(e){console.warn('rec',e);R.rec=null;}
   if(setup.mode==='sim'){let f=0;const dt=1/20;while(R&&!R.done&&f<20*900){f++;R.time+=dt;R.t+=dt;raceTick(dt);}if(R&&!R.done)finishRace(false);return;}
-  try{raceOldFilm(false);}catch(_){}
+  try{raceOldFilm(false);}catch(_){errQuiet(_);}
   document.getElementById('raceScreen').hidden=false;document.getElementById('rName').textContent=`${rc.name} · ${rc.y}`;
   document.getElementById('fuelBox').style.visibility=trk.cfg.pits?'visible':'hidden';
   document.getElementById('hLapL').firstChild.textContent=trk.cfg.laps>1?'Круг':'Дистанция';
@@ -1122,7 +1122,7 @@ function raceTick(dt){
   if(R.dx)dxTick(dt);if(R.rec)recTick(dt);
   aiTraffic(T);
   R.cars.forEach(c=>{
-    if(c.dnf&&c.slideT>0)try{fallSlide(c,T,dt);}catch(_){}   // 0.61: сошедшая после падения машина съезжает по склону, а не висит у кромки
+    if(c.dnf&&c.slideT>0)try{fallSlide(c,T,dt);}catch(_){errQuiet(_);}   // 0.61: сошедшая после падения машина съезжает по склону, а не висит у кромки
     if(c.fin!==null||c.dnf){if(!c.player&&!c.dnf){c.ghostT=Math.max(c.ghostT||0,1);c.laneT=-(T.W/2-1.3);if(T.closed){aiControl(c,T,dt);const vC=Math.max(9,(c.vtop||20)*0.45);if(c.vx>vC){c.thr=0;c.brk=0.3;}else{c.thr=Math.min(c.thr,0.35);c.brk=0;}return;}if(c.vx>0.5)aiControl(c,T,dt);c.thr=0;c.brk=0.4;return;}if(c.dnf&&!c.player){if(c.vx>0.5){c.laneT=-(T.W/2+1.5);aiControl(c,T,dt);}else if(!c.parked){c.parked=1;const p=T.pts[c.idx],nn=T.N[c.idx],o=-(T.W/2+2.4);c.x=p[0]+nn[0]*o;c.z=p[2]+nn[1]*o;c.lat=o;c.vx=c.vy=c.r=0;}}c.thr=0;c.brk=c.dnf?0.6:0.4;if(c.dnf&&!c.outT){c.outT=R.time;}return;}
     if(c.inWater===2){rescueTick(c,dt);return;}
     if(c.wait){scnWaitControl(c,dt);return;}
@@ -1193,7 +1193,7 @@ function raceTick(dt){
     if(c.fin===null&&!c.dnf&&c.prog>=T.raceLen){c.fin=R.time;if(c.you&&!c.player&&R.mode!=='sim')rMsgT(`${c.drvName||c.label} финишировал!`,1.6);}});
   const live=R.cars.filter(c=>c.fin===null&&!c.dnf),teamLive=R.cars.filter(c=>c.you&&c.fin===null&&!c.dnf);
   if(R.endT===undefined&&!R.demo){
-    if(me&&(me.fin!==null||me.dnf)){R.endT=me.dnf?2:2.5;if(me.fin!==null){rMsg('ФИНИШ!',3);auSfx('cheer',1);try{ambEvent('finish',{win:raceOrder()[0]===me});}catch(_){}}}
+    if(me&&(me.fin!==null||me.dnf)){R.endT=me.dnf?2:2.5;if(me.fin!==null){rMsg('ФИНИШ!',3);auSfx('cheer',1);try{ambEvent('finish',{win:raceOrder()[0]===me});}catch(_){errQuiet(_);}}}
     else if(!me&&(!teamLive.length||!live.length)){R.endT=R.mode==='sim'?0:2;if(R.cars.some(c=>c.you&&c.fin!==null))auSfx('cheer',1);}
     else if(R.time>(T.cfg.dur||120)*4)R.endT=0;}
   if(R.endT!==undefined){R.endT-=dt;if(R.endT<=0){if(!R.replayed&&R.me&&R.me.fin!==null&&R.mode==='drive'&&!R.ff){R.replayed=1;if(replayStart())return;}finishRace(false);return;}}
@@ -1235,11 +1235,11 @@ function raceLoop(now){
   if(R&&!R.done)rRaf=requestAnimationFrame(raceLoop);
 }
 // звуковые вехи старта: диктор «Внимание!», отсчёт, «Марш!», гудки и гул трибун
-function raceCue(a,b){try{if(a<-4.9&&b>=-4.9)ambEvent('ready');if(a<-2.97&&b>=-2.97&&R.scn&&R.scn.st!=='lemans')ambEvent('countdown');if(a<0&&b>=0)ambEvent('start');}catch(_){}}
+function raceCue(a,b){try{if(a<-4.9&&b>=-4.9)ambEvent('ready');if(a<-2.97&&b>=-2.97&&R.scn&&R.scn.st!=='lemans')ambEvent('countdown');if(a<0&&b>=0)ambEvent('start');}catch(_){errQuiet(_);}}
 function raceOrder(){if(R.scn&&R.scn.timed)return R.cars.slice().sort((a,b)=>{if(a.dnf&&!b.dnf)return 1;if(b.dnf&&!a.dnf)return -1;return scnOrderKey(a)-scnOrderKey(b);});
   return R.cars.slice().sort((a,b)=>{const fa=a.fin!==null?a.fin:null,fb=b.fin!==null?b.fin:null;if(fa!==null&&fb!==null)return fa-fb;if(fa!==null)return -1;if(fb!==null)return 1;if(a.dnf&&!b.dnf)return 1;if(b.dnf&&!a.dnf)return -1;return b.prog-a.prog;});}
 function finishRace(quit){
-  const s=G;if(!R||R.done)return;R.done=true;cancelAnimationFrame(rRaf);if(R.mode!=='sim')auRaceStop();try{dxSndStop();}catch(_){}
+  const s=G;if(!R||R.done)return;R.done=true;cancelAnimationFrame(rRaf);if(R.mode!=='sim')auRaceStop();try{dxSndStop();}catch(_){errQuiet(_);}
   const T=R.trk;
   R.cars.forEach(o=>{if(o.fin!==null)o.dnf=null;});
   // незавершённые: игрок, покинувший гонку, сходит; остальных досчитываем — с шансом поломки на оставшейся дистанции
@@ -1249,7 +1249,7 @@ function finishRace(quit){
   const order=raceOrder(),rc=R.rc,res=order.map((c,i)=>({pos:i+1,cls:c.cls||'car',name:c.name,drv:c.drvName,you:!!c.you,player:!!c.player,label:c.label,fin:c.fin!==null&&R.scn?scnElapsed(c,c.fin):c.fin,dnf:c.dnf,md:c.you?c.md:null,drvId:c.drvId,tc:c.tc,num:c.num,prep:c.prep,punct:c.punctN||0,priv:c.priv?1:0,pmy:c.pmy||0,inj:c.inj||null,mInj:c.mInj||null,dmg:c.you?c.dmg||0:0,works:c.works||'',stops:c.you?(c.stopLog||[]).slice(0,6):[]}));
   // 0.33: совместная гонка — у автомобилей и мотоциклов свои зачёты: места считаются внутри класса
   {const pc={};res.forEach(r=>{pc[r.cls]=(pc[r.cls]||0)+1;r.pos=pc[r.cls];});}
-  document.getElementById('raceScreen').hidden=true;if(R.gl)try{r3dDispose();}catch(_){}
+  document.getElementById('raceScreen').hidden=true;if(R.gl)try{r3dDispose();}catch(_){errQuiet(_);}
   const mode=R.mode,info={len:T.raceLen,quit:!!quit},dxo=R.dx?dxOutcome():null,reco=R.rec?(()=>{const o=recRunOutcome(quit);if(o){const m=res.find(r=>r.player||r.you);if(m){o.inj=m.inj;o.mInj=m.mInj;}}return o;})():null;R=null;
   if(rc.dx){dxAfterRace(rc,dxo,quit);return;}
   if(rc.rec){recAfterRace(rc,reco,quit);return;}

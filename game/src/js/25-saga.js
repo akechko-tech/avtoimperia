@@ -147,7 +147,7 @@ function sagaVoiceParts(t,s){const raw=String(t||'');if(!/[{}]/.test(raw))return
 function sagaSay(t,spk,onEnd){const s=G,txt=sagaFill(t,s),P=sagaVoiceParts(t,s);
   if(P&&P.length){const d=P.length>1?voiceSayParts(P,spk,onEnd):voiceDur(P[0],spk)?voiceSay(P[0],spk,onEnd):0;if(d)return d;}
   return voiceSay(txt,spk,onEnd);}
-function sagaPreload(t,spk){try{const P=sagaVoiceParts(t,G);if(P&&P[0])voicePreload(P[0],spk);}catch(_){}}
+function sagaPreload(t,spk){try{const P=sagaVoiceParts(t,G);if(P&&P[0])voicePreload(P[0],spk);}catch(_){errQuiet(_);}}
 function sagaVoiceOf(sc){return sc&&sc.who?voiceOfWho(sc.who):SAGA_NARR;}
 function sagaPlay(id,replay){const s=G,L=sagaList(s),k=L.findIndex(c=>c.id===id),ch=sagaPaced(s,sagaChapter(s,L[k],!replay));if(!ch){if(!replay)sagaDone(id,-1);return;}
   sagaStop();const P=PIONEERS[s.pioneer]||PIONEERS.custom,el=document.createElement('div');el.className='sg';el.id='sagaScreen';
@@ -155,8 +155,8 @@ function sagaPlay(id,replay){const s=G,L=sagaList(s),k=L.findIndex(c=>c.id===id)
     <div class="sg-body"></div><div class="sg-ctrl"><button class="sg-nav" data-sg="prev" aria-label="Назад">◀</button><button class="sg-nav" data-sg="next" aria-label="Дальше">▶</button><button class="sg-skip">К выбору ▸▸</button></div><div class="sg-dots"></div>`;
   if(!el.querySelector||!el.querySelector('.sg-skip')){if(!replay)sagaAuto(s,id);return;}// без экрана (проверки)
   document.body.appendChild(el);SAGAP={id,ch,k,el,i:-1,replay:!!replay,timer:0,portrait:sagaImg(P.wiki)};
-  try{AU.sagaHold=true;musicPlay();}catch(_){}
-  try{voiceUnlock();}catch(_){}
+  try{AU.sagaHold=true;musicPlay();}catch(_){errQuiet(_);}
+  try{voiceUnlock();}catch(_){errQuiet(_);}
   const Q=SAGAP;
   el.querySelector('.sg-skip').onclick=e=>{e.stopPropagation();sagaQuestion();};
   el.querySelectorAll('.sg-nav').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.sg==='prev')sagaGo(Math.max(0,Q.i-1));else sagaNext();});
@@ -165,7 +165,7 @@ function sagaPlay(id,replay){const s=G,L=sagaList(s),k=L.findIndex(c=>c.id===id)
   let sx=null,sy=0;el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;},{passive:true});
   el.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4&&!Q.q){Q.swiped=performance.now();if(dx<0)sagaNext();else sagaGo(Math.max(0,Q.i-1));}});
   el.addEventListener('click',e=>{if(Q.swiped&&performance.now()-Q.swiped<300){e.stopPropagation();e.preventDefault();}},true);
-  try{auInit();auReelFanfare();}catch(_){}
+  try{auInit();auReelFanfare();}catch(_){errQuiet(_);}
   voiceLoad().then(()=>{if(SAGAP===Q)sagaDots();});sagaDots();
   sagaTitle();}
 function sagaDots(){const Q=SAGAP;if(!Q)return;const d=Q.el.querySelector('.sg-dots');if(!d)return;const n=Q.ch.sc.length;d.innerHTML=Array.from({length:n+1},(_,k)=>`<i class="${k<Q.i?'done':k===Q.i?'cur':''}"></i>`).join('');}
@@ -204,7 +204,7 @@ function sagaPick(k){const Q=SAGAP;if(!Q)return;const s=G,ch=Q.ch,o=ch.o&&ch.o[k
   sagaSay(o.res,SAGA_NARR);}
 function sagaDone(id,k){const s=G,S=s.saga=s.saga||{seen:[],pick:{},last:mi(s)};if(!S.seen.includes(id))S.seen.push(id);if(k>=0){S.pick=S.pick||{};S.pick[id]=k;}
   sagaStop();const i=s.pending.findIndex(p=>p.saga===id);if(i>=0)s.pending.splice(i,1);save();render();}
-function sagaStop(){const Q=SAGAP;SAGAP=null;voiceStop();if(!Q)return;clearTimeout(Q.timer);try{if(AU.sagaHold){AU.sagaHold=false;musicPlay();}}catch(_){}Q.el.classList.add('out');setTimeout(()=>{try{Q.el.remove();}catch(_){}},400);}
+function sagaStop(){const Q=SAGAP;SAGAP=null;voiceStop();if(!Q)return;clearTimeout(Q.timer);try{if(AU.sagaHold){AU.sagaHold=false;musicPlay();}}catch(_){errQuiet(_);}Q.el.classList.add('out');setTimeout(()=>{try{Q.el.remove();}catch(_){errQuiet(_);}},400);}
 // Карточка «Фильм о вас»: просмотренные главы и следующая
 function sagaCard(s){const L=sagaList(s),S=s.saga||{seen:[]},seen=L.filter(c=>(S.seen||[]).includes(c.id)),next=L.find(c=>!(S.seen||[]).includes(c.id));
   const P=PIONEERS[s.pioneer]||PIONEERS.custom;

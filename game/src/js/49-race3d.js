@@ -545,7 +545,7 @@ function r3dSetup(){
   R3.texFor=key=>{const k='road|'+key+'|'+T.W;return C[k]||(C[k]=g3Tex(r3dChecker()));};
   r3dLabelAtlas();R3.signs=new MB(true);R3.texLab=null;
   R3.texPuff=C.puff||(C.puff=g3Tex(r3dPuff(),{cs:true,ct:true}));
-  R3.env=r3dEnvBase(T);try{r3dSkyPreload();}catch(_){}
+  R3.env=r3dEnvBase(T);try{r3dSkyPreload();}catch(_){errQuiet(_);}
   R3.pI=g3Inst(9000,3,G3.quad);R3.partI=g3Inst(700,2,G3.quadC);
   try{evcAttach();}catch(e){console.warn('evc',e);R3.evcN=0;}// 0.29: толпа на дороге — первыми в списке людей
   try{crewAttach();}catch(e){console.warn('crew',e);R3.crewN=0;}// 0.30: механики у стоящих машин — сразу за ними
@@ -886,7 +886,7 @@ function r3dWetFx(c,st,yc,fw,rt,v,bx,bz,me,rain,dt){
     const k=Math.min(1,v/14)*dt*(s==='mudhole'?0.1:mud?0.02:s==='puddle'?0.024:dry?0.006:0),tgt=mud||s==='puddle'?[0.075,0.058,0.04]:[0.36,0.3,0.22];
     if(k>0){st.dirt=Math.min(0.95,(st.dirt||0)+k);const d=st.dirtC||(st.dirtC=tgt.slice()),w=Math.min(1,k*6);for(let q=0;q<3;q++)d[q]+=(tgt[q]-d[q])*w;}
     else if(rain&&st.dirt>0.35&&!c.tun)st.dirt-=dt*0.002;}
-  if(c.surfIn>0){const k=c.surfIn,mud=c.surf==='mudhole';c.surfIn=0;r3dSplash(c,yc,fw,rt,v,k,mud);if(me)try{auSfx(mud?'mud':'splash',Math.min(1,0.35+k*0.5));}catch(_){}if(me&&k>0.6)R.shake=Math.max(R.shake,0.18+k*0.12);}
+  if(c.surfIn>0){const k=c.surfIn,mud=c.surf==='mudhole';c.surfIn=0;r3dSplash(c,yc,fw,rt,v,k,mud);if(me)try{auSfx(mud?'mud':'splash',Math.min(1,0.35+k*0.5));}catch(_){errQuiet(_);}if(me&&k>0.6)R.shake=Math.max(R.shake,0.18+k*0.12);}
   const pud=c.surf==='puddle'||c.surf==='mudhole';
   if(pud&&v>3){st.spl=(st.spl||0)+dt*v*(me?0.9:1.4);while(st.spl>1){st.spl-=1;r3dSplash(c,yc,fw,rt,v,0.08,c.surf==='mudhole');}}
   // мокрая дорога (в дождь и после него): из-под задних колёс — водяная пыль и капли, за машиной — шлейф.
@@ -932,8 +932,8 @@ function r3dPeoplePatch(n){const P=R3.people,I=R3.pI;n=Math.min(n,P.length,I.max
   for(let i=0;i<n;i++){const [x,y,z,s,k,anim]=P[i],o=i*12;d[o]=x;d[o+1]=y;d[o+2]=z;d[o+3]=s.w*k;d[o+4]=s.h*k;d[o+5]=s.u;d[o+6]=s.v;d[o+7]=s.du;d[o+8]=s.dv;d[o+9]=anim?1:0;d[o+10]=0.88+((i*37)%13)/60;d[o+11]=0;}
   const gl=G3.gl;gl.bindBuffer(gl.ARRAY_BUFFER,I.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,d,0,n*12);}
 // Отказ 3D (потерян контекст и т.п.): дальше гонка рисуется по-старому
-function r3dFail(why){R3.on=false;R.gl=false;const cv=document.getElementById('rgl');if(cv)cv.hidden=true;const c2=document.getElementById('rcv');if(c2)c2.hidden=false;try{setupRender2d();}catch(_){}}
+function r3dFail(why){R3.on=false;R.gl=false;const cv=document.getElementById('rgl');if(cv)cv.hidden=true;const c2=document.getElementById('rcv');if(c2)c2.hidden=false;try{setupRender2d();}catch(_){errQuiet(_);}}
 function r3dDispose(){if(!R3.on)return;const gl=G3.gl;R3.on=false;if(gl&&!gl.isContextLost()){(R3.chunks||[]).forEach(ch=>{if(!ch)return;g3Free(ch.gnd);g3Free(ch.lit);g3Free(ch.leaf);ch.roads.forEach(r=>g3Free(r.m));});
   Object.values(R3.tiles||{}).forEach(t=>{if(t&&!t.skip){g3Free(t.g);g3Free(t.t);g3Free(t.l);}});if(R3.carM)R3.carM.forEach(m=>{g3Free(m.op);g3Free(m.gl);});g3Free(R3.signM);g3Free(R3.startMesh);(R3.dxRail||[]).forEach(o=>g3Free(o.m));g3Free(R3.water);g3Free(R3.far);g3Free(R3.rails);(R3.tuns||[]).forEach(t=>{g3Free(t.m);g3Free(t.l);});g3InstFree(R3.pI);g3InstFree(R3.vI);g3InstFree(R3.partI);if(R3.skid)g3Free(R3.skid.mesh);
-  [R3.texCM,R3.texSM,R3.texLab].forEach(t=>t&&gl.deleteTexture(t));if(R3.onDispose)try{R3.onDispose();}catch(_){}}
+  [R3.texCM,R3.texSM,R3.texLab].forEach(t=>t&&gl.deleteTexture(t));if(R3.onDispose)try{R3.onDispose();}catch(_){errQuiet(_);}}
   const keep=['on'];Object.keys(R3).forEach(k=>{if(!keep.includes(k))delete R3[k];});}

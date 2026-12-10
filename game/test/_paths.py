@@ -1,0 +1,14 @@
+# Пути для браузерных проверок — от папки репозитория (ТЗ 0.80, раздел 2).
+# ROOT — корень репозитория; GAME_URL — собранная игра; OUT(имя) — папка снимков (AVT_OUT или временная).
+import os, tempfile
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+GAME_URL = 'file://' + os.path.join(ROOT, 'docs', 'index.html')
+DIST_URL = 'file://' + os.path.join(ROOT, 'game', 'dist', 'avtoimperia.html')
+SAVES = os.path.join(ROOT, 'game', 'test', 'saves')
+def OUT(name):
+    d = os.path.join(os.environ.get('AVT_OUT') or os.path.join(tempfile.gettempdir(), 'avt-out'), name) + os.sep
+    os.makedirs(d, exist_ok=True)
+    return d
+def save_code(name):
+    """Код сохранения автора (AVTZ:…) из game/test/saves/<name>.txt."""
+    return open(os.path.join(SAVES, name if name.endswith('.txt') else name + '.txt'), encoding='utf-8').read().strip()

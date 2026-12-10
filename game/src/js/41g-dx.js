@@ -90,17 +90,17 @@ function dxProg(D){const T=R.trk,P=D.P.P,i=P[clamp(D.k0||0,0,P.length-1)][4];if(
 /* ---------- ход соперника (каждый шаг гонки) ---------- */
 function dxTick(dt){const D=R&&R.dx;if(!D||R.t<=0)return;if(D.fin!==null){D.v=Math.max(0,D.v-dt*2);if(D.k!=='train'){D.s+=D.v*dt;dxPlace(D);}return;}
   D.t+=dt;const tv=dxSpeed(D,D.s);D.v=D.v<tv?Math.min(tv,D.v+D.acc*dt):Math.max(tv,D.v-D.acc*1.6*dt);
-  if(D.stopAt>0&&!D.stopDone&&D.s>=D.stopAt-0.5&&D.v<2){D.stopLeft=(D.stopLeft===undefined?D.stopT:D.stopLeft)-dt;D.v=0;if(D.stopLeft<=0){D.stopDone=true;if(R.mode!=='sim')rMsgT(`${D.name} ТРОГАЕТСЯ ОТ ПОЛУСТАНКА`,1.6);try{dxWhistle(D);}catch(_){}}}
+  if(D.stopAt>0&&!D.stopDone&&D.s>=D.stopAt-0.5&&D.v<2){D.stopLeft=(D.stopLeft===undefined?D.stopT:D.stopLeft)-dt;D.v=0;if(D.stopLeft<=0){D.stopDone=true;if(R.mode!=='sim')rMsgT(`${D.name} ТРОГАЕТСЯ ОТ ПОЛУСТАНКА`,1.6);try{dxWhistle(D);}catch(_){errQuiet(_);}}}
   else D.s+=D.v*dt;
   // аэроплан: разбег по полю, отрыв, набор высоты; на кругах — 26–34 м
   if(D.k==='plane'){const tk=D.v/Math.max(1,D.vc);D.alt+=((tk>0.75?28+4*Math.sin(D.t*0.3):0)-D.alt)*Math.min(1,dt*(tk>0.75?0.35:2));}
-  if(D.s>=D.L){D.fin=R.time;D.s=D.L;if(R.mode!=='sim'){const me=R.me;if(!me||me.fin===null){rMsg(D.k==='train'?'ЭКСПРЕСС ПРИБЫЛ НА СТАНЦИЮ!':D.k==='plane'?'АЭРОПЛАН ПРОШЁЛ ФИНИШ!':'РЫСАК НА ФИНИШЕ!',2.6);try{auSfx('cheer',0.6);}catch(_){}}}}
-  dxPlace(D);if(D.k==='plane'&&R.mode!=='sim')try{dxPlaneSnd(D);}catch(_){}
+  if(D.s>=D.L){D.fin=R.time;D.s=D.L;if(R.mode!=='sim'){const me=R.me;if(!me||me.fin===null){rMsg(D.k==='train'?'ЭКСПРЕСС ПРИБЫЛ НА СТАНЦИЮ!':D.k==='plane'?'АЭРОПЛАН ПРОШЁЛ ФИНИШ!':'РЫСАК НА ФИНИШЕ!',2.6);try{auSfx('cheer',0.6);}catch(_){errQuiet(_);}}}}
+  dxPlace(D);if(D.k==='plane'&&R.mode!=='sim')try{dxPlaneSnd(D);}catch(_){errQuiet(_);}
   // поезд у переезда: шлагбаум закрыт, пока паровоз и вагоны рядом
   if(D.k==='train'){const rl=(R.trk.rails||[]).find(q=>q.duel);if(rl){const head=D.s,tail=D.s-DX_TRAIN_LEN,c=D.cross;const near=head>c-260&&tail<c+12;rl.gate=clamp((rl.gate||0)+(near?1:-1)*dt*0.9,0,1);
       rl.dxBlock=head>c-6&&tail<c+6;}
     // гудок перед переездом и у станции
-    if(!D.said.cross&&D.s>D.cross-300){D.said.cross=1;try{dxWhistle(D);}catch(_){}}}
+    if(!D.said.cross&&D.s>D.cross-300){D.said.cross=1;try{dxWhistle(D);}catch(_){errQuiet(_);}}}
   // кто впереди — подсказка игроку (раз в несколько секунд при смене лидера)
   const me=R.me;if(me&&R.mode!=='sim'&&me.fin===null&&!me.dnf){const ahead=dxProg(D)>me.prog;if(ahead!==D.wasAhead&&R.time>4){D.wasAhead=ahead;if(R.time-(D.aheadT||-99)>6){D.aheadT=R.time;rMsgT(ahead?`${D.name} ВПЕРЕДИ!`:'ВЫ ВПЕРЕДИ!',1.4);}}}}
 const DX_TRAIN_LEN=9.8+5.4+4*10+5*0.6;
@@ -108,7 +108,7 @@ const DX_TRAIN_LEN=9.8+5.4+4*10+5*0.6;
 function dxTrainCheck(c,trk){const rl=(trk.rails||[]).find(q=>q.duel);if(!rl||!rl.dxBlock||c.dnf||c.fin!==null)return;let di=c.idx-rl.i;const d=Math.abs((di+(c.segT||0))*trk.step);
   if(d<4.5&&Math.abs(c.lat)<trk.W/2+0.5){if(!c.trainHit){c.trainHit=1;crashNote(c,Math.max(Math.hypot(c.vx,c.vy),12),'train');}}else c.trainHit=0;}
 function dxWhistle(D){if(typeof AMB==='undefined'||!AMB.on||!AU.ctx)return;const id=R.trk.cfg.host==='us'&&AMB.buf.steam_whistle_us?'steam_whistle_us':'steam_whistle';
-  if(AMB.buf[id])ambShot(id,()=>[D.pos[0],D.pos[2]],AMB_L.whistle,{dur:4,fade:0.2,force:1,r0:3});else{ambBuf(id);try{auSfx('whistle',0.5);}catch(_){}}}
+  if(AMB.buf[id])ambShot(id,()=>[D.pos[0],D.pos[2]],AMB_L.whistle,{dur:4,fade:0.2,force:1,r0:3});else{ambBuf(id);try{auSfx('whistle',0.5);}catch(_){errQuiet(_);}}}
 
 /* ---------- итог: время по-историческому (часы пути), газета и ставка — 43f-duelx.js ---------- */
 function dxOutcome(){const D=R&&R.dx,me=R.me||R.team[0];if(!D||!me)return null;const o=R.rc.dxO||{},dnf=!!me.dnf||me.fin===null;
@@ -126,10 +126,10 @@ function dxHUD(F){const D=R&&R.dx;let el=document.getElementById('rDx');if(!D||!
   const pa=clamp(pO/L,0,1)*100,pb=clamp(pM/L,0,1)*100,sig=Math.round(pa)+'|'+Math.round(pb)+'|'+txt;if(el.dataset.s===sig)return;el.dataset.s=sig;
   el.innerHTML=`<b>${ico} ${esc(txt)}</b><div class="dxbar"><i class="op" style="left:${pa}%">${ico}</i><i class="me" style="left:${pb}%">🚗</i></div>`;}
 /* ---------- после дуэли: газета, ставка, грамота (43f-duelx.js) ---------- */
-function dxAfterRace(rc,o,quit){const s=G;if(!s)return;try{closeSheet();}catch(_){}
+function dxAfterRace(rc,o,quit){const s=G;if(!s)return;try{closeSheet();}catch(_){errQuiet(_);}
   if(!o){addLog('Дуэль не состоялась.','bad');render();return;}
   if(quit&&!o.win){o.fatal=true;o.stall=true;}
-  dxResolve(s,o);try{if(o.win)celebrate(rc.dx==='train'?'Быстрее экспресса!':rc.dx==='plane'?'Быстрее аэроплана!':'Быстрее рысака!',rc.dxO?rc.dxO.venue:'','⚔️','duel');}catch(_){}
+  dxResolve(s,o);try{if(o.win)celebrate(rc.dx==='train'?'Быстрее экспресса!':rc.dx==='plane'?'Быстрее аэроплана!':'Быстрее рысака!',rc.dxO?rc.dxO.venue:'','⚔️','duel');}catch(_){errQuiet(_);}
   save();render();}
 
 /* ---------- звук биплана: ротативный «Гном» — гул с дребезгом; громкость по расстоянию до слушателя ---------- */
@@ -142,4 +142,4 @@ function dxPlaneSnd(D){if(!AU.ctx||!AU.on.sfx)return;const c=AU.ctx,t=c.currentT
   const L=typeof AMB!=='undefined'&&AMB.lis?AMB.lis:{x:R3.eye[0],z:R3.eye[2]},dx=D.pos[0]-L.x,dz=D.pos[2]-L.z,d=Math.hypot(dx,dz,(D.alt||0)*0.8)+1,k=Math.min(1,(D.v||0)/Math.max(1,D.vc));
   const base=48+40*k,vol=clamp(60/d,0,1)*0.28*(0.25+0.75*k);DXS.o1.frequency.setTargetAtTime(base,t,0.2);DXS.o2.frequency.setTargetAtTime(base*2.02,t,0.2);DXS.lf.frequency.setTargetAtTime(7+9*k,t,0.3);
   DXS.f.frequency.setTargetAtTime(400+1400*clamp(60/d,0,1),t,0.2);DXS.g.gain.setTargetAtTime(vol,t,0.15);if(DXS.pn&&typeof AMB!=='undefined'&&AMB.lis&&AMB.lis.fx!==undefined){const fx=AMB.lis.fx,fz=AMB.lis.fz,rx=fz,rz=-fx;DXS.pn.pan.setTargetAtTime(clamp((dx*rx+dz*rz)/d,-1,1)*0.8,t,0.15);}}
-function dxSndStop(){if(!DXS)return;const t=AU.ctx?AU.ctx.currentTime:0;try{DXS.g.gain.setTargetAtTime(0,t,0.1);}catch(_){}const S=DXS;DXS=null;setTimeout(()=>{try{S.o1.stop();S.o2.stop();S.lf.stop();S.g.disconnect();}catch(_){}},600);}
+function dxSndStop(){if(!DXS)return;const t=AU.ctx?AU.ctx.currentTime:0;try{DXS.g.gain.setTargetAtTime(0,t,0.1);}catch(_){errQuiet(_);}const S=DXS;DXS=null;setTimeout(()=>{try{S.o1.stop();S.o2.stop();S.lf.stop();S.g.disconnect();}catch(_){errQuiet(_);}},600);}

@@ -17,7 +17,7 @@ function recordFirst(s,key,name,histY,who,histM,art){if(!s.firsts)s.firsts={};co
   if(s.botFirsts&&s.botFirsts[key]&&s.botFirsts[key].y<=s.y){const b=s.botFirsts[key];addLog(`${name}: первенство уже у ${b.n} (${b.y}).`,'');return;}/* 0.41: бот успел раньше */
   s.firsts[key]={y:s.y,name,hy:histY,who};if(hm!==null)s.firsts[key].hm=hm;addLog(`Первыми в мире: ${name} — на ${lead} раньше, чем ${who}.`,'good');pendingToasts.push('🌟 Первыми: '+name);
   const rid=reelGet(key,s)?key:null;if(rid)reelUnlock(s,rid);
-  try{trophyAdd(s,{kind:'record',title:`Первыми в мире: ${name}`,sub:`на ${lead} раньше, чем ${who}`,story:`В настоящей истории это сделал ${who} только ${when}.`,key:'first|'+key,reel:rid||'',pt:'Первыми в мире!'});}catch(_){}
+  try{trophyAdd(s,{kind:'record',title:`Первыми в мире: ${name}`,sub:`на ${lead} раньше, чем ${who}`,story:`В настоящей истории это сделал ${who} только ${when}.`,key:'first|'+key,reel:rid||'',pt:'Первыми в мире!'});}catch(_){errQuiet(_);}
   if(!G.pending.length)pushEvent({own:1,...(art||{}),/* 0.49: art — {airId} или {noArt:1}: у первенства в небе — аэроплан, а не лучший автомобиль марки */title:'Первыми в мире!',deck:name,text:`«${s.company}» опередила историю на ${lead}: в настоящем прошлом это сделал ${who} только ${when}. Газеты всего мира пишут о новинке.`,choices:rid?[['Читать дальше','ok'],['▶ Кинохроника','reel:'+rid]]:undefined},true);
   s.rep=clamp(s.rep+4,0,100);}
 function checkFirstParts(md){const s=G,p=parts(md),cp=(s.rd&&s.rd.copied)||{};[p.e,p.g,p.c,p.k,p.b,p.w].forEach(x=>{const h=x&&PART_HIST[x.id];if(h&&s.y<h[0]&&!cp[x.id])recordFirst(s,'part:'+x.id,x.name,h[0],h[1]);});}
@@ -48,7 +48,7 @@ function legacyParts(o){
 const SPORT_SEASON=20;
 function sportPts(s){const Y={};ownRaces(s).forEach(r=>{if(r.place!==1||r.y==null)return;Y[r.y]=(Y[r.y]||0)+(r.major?RACE_W.major:RACE_W.normal);});
   // 0.37: победы в небе — как гонки (большие призы — как большие гонки), мировой рекорд — 4 очка
-  try{airSportYears(s).forEach(([y,v])=>{Y[y]=(Y[y]||0)+v;});}catch(_){}
+  try{airSportYears(s).forEach(([y,v])=>{Y[y]=(Y[y]||0)+v;});}catch(_){errQuiet(_);}
   ownTitles(s).filter(t=>!/^king-/.test(t.id||'')||t.id==='king-race').forEach(t=>{if(t.y!=null)Y[t.y]=(Y[t.y]||0)+25*(t.w||1);});
   return Object.values(Y).reduce((a,v)=>a+Math.min(SPORT_SEASON,v),0);}
 function coFoundedY(s){return s.racer&&s.racer.founded?s.racer.founded.y:(s.startY||1895);}

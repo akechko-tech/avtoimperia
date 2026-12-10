@@ -2,14 +2,14 @@
 const RV={CAMH:2.7,BACK:5.6,CAMD:1.15,DRAW:190,HOR:0.36};
 const angWrap=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
 // 3D (WebGL2), если телефон умеет; иначе — прежняя псевдо-3D картинка
-function setupRender(){try{rMusUI();rNavUI();}catch(_){}
+function setupRender(){try{rMusUI();rNavUI();}catch(_){errQuiet(_);}
   R.gl=false;setupRender2d(false);
   if(r3dWanted()){let ok=false;try{ok=g3Init(document.getElementById('rgl'));}catch(e){ok=false;}
     if(ok){
       // фото-материалы и небо в видеокарту (первая гонка — загрузка), потом мир и заставка
       R.loading=true;raceLoadUI(true);const t0=performance.now();
       texPrepare(R.wx.mood,res=>{if(!R||R.done)return;
-        if(res){try{r3dSetup();R.gl=true;}catch(e){console.error(e);R.gl=false;try{r3dDispose();}catch(_){}}}
+        if(res){try{r3dSetup();R.gl=true;}catch(e){console.error(e);R.gl=false;try{r3dDispose();}catch(_){errQuiet(_);}}}
         const go=()=>{if(!R||R.done)return;R.loading=false;raceLoadUI(false);if(!R.gl){render2dFallback();toast('3D-графика недоступна — упрощённая картинка');driveTipsAtStart();}else filmStart();R.lastT=performance.now();};
         // дать кадру загрузки хоть мгновение, чтобы не мигал
         const w=Math.max(0,450-(performance.now()-t0));w?setTimeout(go,w):go();});
@@ -182,7 +182,7 @@ function raceHUD(){
   // педаль тормоза подсказывает задний ход: на месте — «держи — назад», включён — «НАЗАД ◀»
   {const b=document.querySelector('#rCtrl .brk'),m=R.me;if(b&&m){const st=m.rev?2:Math.abs(m.vx)<0.5&&R.t>0.8&&m.fin===null&&!m.dnf?1:0;
     if(b.dataset.l!==String(st)){b.dataset.l=String(st);b.classList.toggle('rev',st===2);b.innerHTML=st===2?'НАЗАД ◀':st===1?'ТОРМОЗ<small>держи — назад</small>':'ТОРМОЗ';}}}
-  svcHUD();try{dxHUD(F);}catch(_){}try{recHUD(F);}catch(_){}
+  svcHUD();try{dxHUD(F);}catch(_){errQuiet(_);}try{recHUD(F);}catch(_){errQuiet(_);}
   raceFrontRec();
   // 0.36: таблица гонки говорит, что происходит: первые трое, а дальше — вы и ваши соседи (кто впереди и сзади и на сколько секунд),
   // цвет команды, гонщик и марка, кто в боксах, на ремонте, на спущенном колесе, кто сошёл. Отзыв: «лидерборд ни о чём не говорит»
@@ -269,8 +269,8 @@ function showDriveTips(pause){const el=document.getElementById('rTips');if(!R)re
   const TIPS=R.me&&R.me.cls==='moto'?[['Мотоцикл','— газ и тормоз придерживает помощник: заднее колесо не срывается в пробуксовку и не уходит вбок, колёса не блокируются. Жмите газ смело — мотоцикл не развернёт.'],...DRIVE_TIPS]:DRIVE_TIPS;
   el.innerHTML=`<h3>Как ехать</h3><ul>${TIPS.map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('')}</ul><button class="btn primary block" id="rTipsGo">${pause?'Продолжить':'Поехали!'}</button>`;el.hidden=false;
   document.getElementById('rTipsGo').onclick=()=>{el.hidden=true;if(R){R.hold=false;R.lastT=performance.now();}};}
-function driveTipsAtStart(){if(!R||R.mode!=='drive')return;let n=0;try{n=+localStorage.getItem('avt-tips3d')||0;}catch(_){}
-  if(n<2){try{localStorage.setItem('avt-tips3d',n+1);}catch(_){}showDriveTips(false);}}
+function driveTipsAtStart(){if(!R||R.mode!=='drive')return;let n=0;try{n=+localStorage.getItem('avt-tips3d')||0;}catch(_){errQuiet(_);}
+  if(n<2){try{localStorage.setItem('avt-tips3d',n+1);}catch(_){errQuiet(_);}showDriveTips(false);}}
 document.getElementById('rHelp').addEventListener('click',()=>{if(!R)return;const el=document.getElementById('rTips');if(!el.hidden){el.hidden=true;R.hold=false;R.lastT=performance.now();return;}showDriveTips(R.t>0);});
 document.getElementById('rQuit').addEventListener('click',()=>{if(!R)return;if(R.mode==='drive')finishRace(true);else raceFastForward();});
 document.getElementById('rReset').addEventListener('click',()=>{if(R&&R.me)racerBackOnTrack(R.me,false);});
@@ -278,18 +278,18 @@ document.getElementById('rReset').addEventListener('click',()=>{if(R&&R.me)racer
 document.getElementById('rSvc').addEventListener('click',()=>{const m=R&&R.me;if(!m||R.mode!=='drive'||m.dnf||m.fin!==null||m.svc||m.pitT>0)return;m.svc=1;rMsg('ОСТАНАВЛИВАЕМСЯ',1);});
 document.getElementById('rMus').addEventListener('click',()=>{auInit();AU.on.race=!AU.on.race;if(AU.on.race&&!AU.on.music)AU.on.music=true;auApply();cueStop();musicPlay(true);rMusUI();toast(AU.on.race?'♪ Музыка в гонке: '+(musCur()?musCur().title:''):'Музыка в гонке выключена');});
 // 0.31: механик — читает всю легенду, только опасное или молчит
-document.getElementById('rNavB').addEventListener('click',()=>{const m=legMode(),nx=m==='full'?'danger':m==='danger'?'off':'full';AU.on.nav=nx;try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){}
-  rNavUI();toast(nx==='full'?'🗣 Механик читает всю легенду трассы':nx==='danger'?'🗣 Механик — только опасные повороты':'🗣 Механик молчит');if(nx==='off')try{navStopVoice();}catch(_){}});
+document.getElementById('rNavB').addEventListener('click',()=>{const m=legMode(),nx=m==='full'?'danger':m==='danger'?'off':'full';AU.on.nav=nx;try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){errQuiet(_);}
+  rNavUI();toast(nx==='full'?'🗣 Механик читает всю легенду трассы':nx==='danger'?'🗣 Механик — только опасные повороты':'🗣 Механик молчит');if(nx==='off')try{navStopVoice();}catch(_){errQuiet(_);}});
 function rNavUI(){const b=document.getElementById('rNavB');if(!b)return;const m=legMode();b.textContent=m==='full'?'🗣':m==='danger'?'🗣!':'🗣✕';b.title=b.ariaLabel=m==='full'?'Механик читает всю легенду':m==='danger'?'Механик: только опасное':'Механик молчит';b.classList.toggle('off',m==='off');b.hidden=!(R&&R.me&&R.me.mech&&R.mode==='drive');}
 function rMusUI(){const b=document.getElementById('rMus');if(b){b.textContent=AU.on.race?'♪ вкл':'♪ выкл';b.classList.toggle('off',!AU.on.race);}}
 document.getElementById('rCam').addEventListener('click',()=>{if(!R)return;if(R.mode==='drive'){if(R.gl){R3.view=((R3.view||0)+1)%4;rMsg(['ВИД СЗАДИ','ВИД СВЕРХУ','ИЗ КАБИНЫ','КИНОХРОНИКА'][R3.view],1);raceOldFilm(R3.view===3);return;}const far=RV.BACK>3;RV.BACK=far?2.4:3.4;RV.CAMH=far?1.45:1.9;return;}if(R.gl)R3.cam=null;const t=R.team.filter(c=>!c.dnf);const i=t.indexOf(R.follow);R.follow=t[(i+1)%t.length]||R.follow;renderMgr();});
 // Способ руления: колесо (вести пальцем), кнопки (половинки руля), наклон телефона — по кругу
 const STEER_NAMES={wheel:'Колесо',keys:'Кнопки',tilt:'Наклон'};
 function steerMode(){const m=AU.on.steer||(AU.on.tilt?'tilt':'keys');return m==='wheel'?'keys':m;}
-function steerApply(m){AU.on.steer=m;AU.on.tilt=m==='tilt';try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){}RW.mode=m;RW.drag=null;rKeys.left=rKeys.right=false;
+function steerApply(m){AU.on.steer=m;AU.on.tilt=m==='tilt';try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){errQuiet(_);}RW.mode=m;RW.drag=null;rKeys.left=rKeys.right=false;
   if(R){R.tilt=m==='tilt';}const b=document.getElementById('rTilt');if(b)b.textContent=STEER_NAMES[m];}
 document.getElementById('rTilt').addEventListener('click',async()=>{if(!R)return;const order=['keys','tilt'],m=order[(order.indexOf(steerMode())+1)%3];
-  if(m==='tilt'&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){try{const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted'){toast('Нет доступа к датчику наклона');steerApply('wheel');return;}}catch(_){}}
+  if(m==='tilt'&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){try{const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted'){toast('Нет доступа к датчику наклона');steerApply('wheel');return;}}catch(_){errQuiet(_);}}
   steerApply(m);rMsg({wheel:'РУЛЬ: ВЕДИТЕ ПАЛЬЦЕМ',keys:'РУЛЬ: КНОПКИ ◀ ▶',tilt:'РУЛЬ: НАКЛОН'}[m],1.4);});
 document.getElementById('rMgr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!R)return;const F=R.follow;
   if(b.dataset.spd){R.speed=+b.dataset.spd;}else if(b.dataset.ord==='pit'){F.pitCall=!F.pitCall;rMsgT(F.pitCall?'Команда: в боксы на этом круге':'Команда: остаёмся на трассе',1.4);}else if(b.dataset.ord==='fin'){raceFastForward();return;}else if(b.dataset.ord){F.order=b.dataset.ord;rMsgT({push:'Команда: атаковать!',norm:'Команда: держать темп',save:'Команда: беречь машину'}[F.order],1.4);}
@@ -298,13 +298,13 @@ window.addEventListener('deviceorientation',e=>{if(!R)return;const land=Math.abs
 const rCtrl=document.getElementById('rCtrl');
 // 0.35: «Газ» — сплошной, «всё или ничего» (дозировку по высоте кнопки убрали; отзыв: «газ сплошной, не регулируемый»)
 rCtrl.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;
-  const on=e=>{e.preventDefault();rKeys[k]=true;b.classList.add('down');if(b.setPointerCapture&&e.pointerId!==undefined)try{b.setPointerCapture(e.pointerId);}catch(_){}};
+  const on=e=>{e.preventDefault();rKeys[k]=true;b.classList.add('down');if(b.setPointerCapture&&e.pointerId!==undefined)try{b.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}};
   const off=()=>{rKeys[k]=false;b.classList.remove('down');};
   b.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,off));b.addEventListener('contextmenu',e=>e.preventDefault());});
 // Руль на экране: палец ведёт колесо (угол следует за пальцем, отпустил — руль сам медленно выпрямляется);
 // в режиме «кнопки» левая и правая половины крутят руль, пока их держат
 const rWheel=document.getElementById('rWheel');RW.keys={};
-rWheel.addEventListener('pointerdown',e=>{e.preventDefault();if(!R||!R.me)return;try{rWheel.setPointerCapture(e.pointerId);}catch(_){}
+rWheel.addEventListener('pointerdown',e=>{e.preventDefault();if(!R||!R.me)return;try{rWheel.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}
   const rc=rWheel.getBoundingClientRect();
   if(RW.mode==='keys'){const k=e.clientX<rc.left+rc.width/2?'left':'right';RW.keys[e.pointerId]=k;rKeys[k]=true;}
   else if(RW.mode==='wheel'){RW.drag={id:e.pointerId,x0:e.clientX,s0:R.me.steer,w:rc.width};RW.target=R.me.steer;RW.used=1;}});
@@ -336,7 +336,7 @@ function drawWheelUI(){
 const KMAP={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'gas',ArrowDown:'brake',Space:'gas'};
 document.addEventListener('keydown',e=>{if(R&&KMAP[e.code]){e.preventDefault();rKeys[KMAP[e.code]]=true;}});
 // рожок/клаксон своей машины: клавиша H
-document.addEventListener('keydown',e=>{if(R&&e.code==='KeyH'&&!e.repeat&&R.me){try{hornSfx(R.rc.y,0.4,0);}catch(_){}}});
+document.addEventListener('keydown',e=>{if(R&&e.code==='KeyH'&&!e.repeat&&R.me){try{hornSfx(R.rc.y,0.4,0);}catch(_){errQuiet(_);}}});
 document.addEventListener('keyup',e=>{if(R&&KMAP[e.code]){rKeys[KMAP[e.code]]=false;}});
 
 // 0.19: «Кинохроника» — гонка как старая плёнка: сепия, зерно, царапины, мерцание и виньетка (вид сзади)

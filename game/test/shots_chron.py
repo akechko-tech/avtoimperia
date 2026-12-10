@@ -1,12 +1,13 @@
 # 0.30: сцены из хроники у дороги — снимки: python3 test/shots_chron.py <id гонки> <вид сцены> [drive]
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys, json
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/'
 rid=sys.argv[1];st=sys.argv[2];drive=len(sys.argv)>3 and sys.argv[3]=='drive';yaw=float(sys.argv[4]) if len(sys.argv)>4 else 0
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page(viewport={'width':820,'height':520},device_scale_factor=1)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('C:'+m.text) if m.type=='error' else None)
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(400)
+    pg.goto(DIST_URL);pg.wait_for_timeout(400)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=fr]');pg.click('[data-act=pion][data-v=renault]');pg.click('[data-act=startgame]');pg.wait_for_timeout(300)
     # гонка, и сразу — машина за 36 м до сцены (мир строится вокруг неё)
     info=pg.evaluate("""([rid,st,drive,yaw])=>{const rc0=RACES.find(r=>r.id===rid||r.key===rid);const rc=Object.assign({},rc0,{key:rc0.key||rc0.id});G.pending=[];G.y=rc.y;G.m=rc.m;G.cash=1e6;const md=G.models[0];{const a=aiCarMd(rc.y);['e','g','c','k','w'].forEach(k=>md[k]=a[k]);}md.b=lastOf(BODIES,rc.y,x=>!x.truck&&!x.moto).id;

@@ -45,8 +45,8 @@ function chCamelMesh(){const C=G3.cache;if(C.chCamel)return C.chCamel;const b=ne
 // собака ждёт у обочины; когда ваша машина в 15–50 м — с лаем бежит через дорогу и садится на той стороне
 function chDogTick(o,dt){const T=R3.T,me=R.me||R.follow;if(!me)return;
   if(o.st===0){let d=(o.i-me.idx)*T.step;if(T.closed){const L=T.len;d=((d%L)+L)%L;}if(d>15&&d<50&&(me.vx||0)>6){o.st=1;o.t=0;o.dur=(T.W+4.4)/7.5;
-      try{const p=T.pts[o.i];if(typeof ambShot==='function'&&AMB.on)ambShot('dog_bark',[p[0],p[2]],AMB_L.dog,{force:1,r0:3});}catch(_){}
-      try{if(typeof navSay==='function'&&navActive())navSay('dog',10,1.2);}catch(_){}}}
+      try{const p=T.pts[o.i];if(typeof ambShot==='function'&&AMB.on)ambShot('dog_bark',[p[0],p[2]],AMB_L.dog,{force:1,r0:3});}catch(_){errQuiet(_);}
+      try{if(typeof navSay==='function'&&navActive())navSay('dog',10,1.2);}catch(_){errQuiet(_);}}}
   else if(o.st===1){o.t+=dt;o.ph+=dt*16;if(o.t>=o.dur){o.st=2;}}}
 function chDogPose(o){const T=R3.T,i=o.i,p=T.pts[i],nn=T.N[i],t=T.T[i],W=T.W,a0=o.side*(W/2+2.0),a1=-o.side*(W/2+2.4),k=o.st===0?0:o.st===2?1:clamp(o.t/o.dur,0,1),lat=a0+(a1-a0)*k,fwd=k*3;
   const x=p[0]+nn[0]*lat+t[0]*fwd,z=p[2]+nn[1]*lat+t[1]*fwd,y=Math.abs(lat)<W/2?(typeof roadY==='function'?roadY(i,lat):groundAt(i,lat)):groundAt(i,lat);

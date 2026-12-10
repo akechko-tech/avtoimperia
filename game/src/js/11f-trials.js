@@ -64,7 +64,7 @@ function trialEnter(s,id,mdId){const o=trOpenList(s).find(x=>x.T.id===id);if(!o|
 function trRivals(s,T){const out=[],c=T.c;
   if(T.grp==='farm'){const F=typeof farmGet==='function'?farmGet(s,c):null;[F?F.n:farmName(s,c),'Hart-Parr','Rumely','Case'].slice(0,3).forEach((n,i)=>out.push({n,k:i===0&&F?Math.exp(firmDq(F,'farm',mi(s))*0.5):1}));}
   else if(T.rv)T.rv.forEach(n=>out.push({n,k:1}));   // 0.60: соперники по истории конкурса
-  else{let L=[];try{L=topRivals(c,'truck',s,3);}catch(_){}L.forEach(cp=>{const i=(COMPS[c]||[]).indexOf(cp),F=typeof firmGet==='function'?firmGet(s,c,i):null;out.push({n:compName(cp,s),k:F?Math.exp(firmDq(F,'truck',mi(s))*0.5):1});});
+  else{let L=[];try{L=topRivals(c,'truck',s,3);}catch(_){errQuiet(_);}L.forEach(cp=>{const i=(COMPS[c]||[]).indexOf(cp),F=typeof firmGet==='function'?firmGet(s,c,i):null;out.push({n:compName(cp,s),k:F?Math.exp(firmDq(F,'truck',mi(s))*0.5):1});});
     while(out.length<3)out.push({n:['завод из провинции','мастерская инженера','заграничная марка'][out.length],k:0.92});}
   return out.map(o=>{const brk=Math.random()<0.3;return {n:o.n,sc:o.k*Math.exp((Math.random()+Math.random()-1)*0.1)*(brk?0.85:1)*DIF().race**0.3,brk};});}
 function trialRun(s,T,E){const md=s.models.find(m=>m.id===E.md);const key=T.id+'|'+s.y;if(!md||!(md.status==='prod'||md.status==='sale')){addLog(`${T.n}: заявленной модели больше нет в серии — заявка снята.`,'bad');return null;}
@@ -75,7 +75,7 @@ function trialRun(s,T,E){const md=s.models.find(m=>m.id===E.md);const key=T.id+'
   if(pass&&T.grp==='jeep')trSet(md,T.c,'mil',{place,sc:+me.sc.toFixed(2)},s);   // конкурс армии — и приёмка: армия берёт машину и в мирное время
   if(pass){trSet(md,T.c,'sub',{place,sc:+me.sc.toFixed(2)},s);s.rep=clamp(s.rep+(place===1?2:1),0,100);}
   if(n>0){s.orders=s.orders||[];s.orders.push({id:'tr-'+key,md:md.id,n,left:n,price,due:t+8,who:T.who,start:t});}
-  if(place===1)try{trophyAdd(s,{kind:'record',title:`${T.n}: первое место`,sub:`«${md.name}» · ${COUNTRIES[T.c].name}, ${s.y}`,story:T.hist,key:'tr|'+key});}catch(_){}
+  if(place===1)try{trophyAdd(s,{kind:'record',title:`${T.n}: первое место`,sub:`«${md.name}» · ${COUNTRIES[T.c].name}, ${s.y}`,story:T.hist,key:'tr|'+key});}catch(_){errQuiet(_);}
   const tab=L.map((o,i)=>`${i+1}. ${o.n} — ${Math.round(o.sc*100)}${o.brk?' (поломка в пути)':''}`).join('\n'),sub=trSubOn(T,s.y)?` Покупателям «${md.name}» казна теперь доплачивает — до ${1895+Math.floor((t+TR_SUB_M)/12)} года.`:'';
   pushEvent({own:1,noArt:1,carId:md.id,kicker:'Испытания ведомства',title:`${T.n}: ${place===1?'первое место':pass?place+'-е место, свидетельство получено':brk?'поломка в пути':place+'-е место'}`,deck:`${COUNTRIES[T.c].name} · «${md.name}»`,
     text:`${T.who} подвело итог (100 — образец года):\n${tab}\n${place===1?`Победа: заказ на ${fmtN(n)} машин по ${money(price)} и свидетельство.${sub}`:pass?`Свидетельство получено${n?`, заказ на ${fmtN(n)} машин по ${money(price)}`:''}.${sub}`:brk?`«${md.name}» встала в пути — судьи это записали.${n?'':' Свидетельства нет.'}`:`Свидетельства нет: до призёров не хватило.${n?` Машину, дошедшую до конца, казна купила (${money(price)}).`:''}`}\n${T.hist}`,choices:[['Ясно','ok']]},true);
@@ -160,7 +160,7 @@ function trialAdvice(s,add){if(s.mode==='racer')return;const t=mi(s);
   const md=(s.models||[]).find(m=>(m.status==='prod'||m.status==='sale'||(m.status==='dev'&&trMil(m)))&&trTestKind(m,s)&&!trTestWhy(s,m)&&!trCertS(m,trTestC(m,s,trTestKind(m,s)),trTestKind(m,s)==='neb'?'neb':'mil',s));
   if(md){const k=trTestKind(md,s),sc=trScore(md,k==='neb'?'farm':'mil',trTestC(md,s,k),s),est=`Прикидка итога — ${Math.round(sc*100)} (100 — образец года)`;
     add(68,'🎖',k==='neb'?`«${md.name}» продаётся в США без протокола станции испытаний — фермеры таким тракторам верят меньше. ${est}${sc>=1?': хороший протокол прибавит продаж и принесёт заказ кооперативов':''}.`:`Армия в мирное время не закупит «${md.name}» без испытаний на полигоне. ${est}${sc>=1?': с таким итогом армия закажет первую партию':sc>=TR_PASS?': хватит для приёмки':` — для приёмки нужно ${Math.round(TR_PASS*100)}, сначала доведите машину`}.`,`${k==='neb'?'На станцию':'На полигон'} · ${money(trFee(s))}`,()=>{trialTest(s,md.id);},'models');}}
-function trialResolve(s,key){if(key==='tr:open'){try{s.pending.shift();save();render();openTrials();}catch(_){}return true;}return false;}
+function trialResolve(s,key){if(key==='tr:open'){try{s.pending.shift();save();render();openTrials();}catch(_){errQuiet(_);}return true;}return false;}
 // строка-вход в «Моделях»: показывается, когда есть что делать или что показать
 function trialCardHTML(s){if(!s||s.mode==='racer')return '';const O=trOpenList(s),t=mi(s),need=(s.models||[]).filter(m=>(m.status==='prod'||m.status==='sale')&&trTestKind(m,s)&&!trCertS(m,trTestC(m,s,trTestKind(m,s)),trTestKind(m,s)==='neb'?'neb':'mil',s)).length,
     have=(s.models||[]).filter(m=>m.cert&&Object.values(m.cert).some(C=>C.until>t)).length,q=(s.trials&&s.trials.q||[]).length;

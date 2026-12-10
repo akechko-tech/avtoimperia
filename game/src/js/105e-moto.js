@@ -48,7 +48,7 @@ function carShopStart(s){if(!carShopCan(s))return false;const c=carShopCost(s);s
 // Отзыв: «купил автозавод в США — почему потом я должен ставить автооборудование на мотофабрику?»
 function carLineByDeal(s,h){if(lineOn(s,'car'))return false;const cp=h&&COMPS[h.c]&&COMPS[h.c][h.i];if(!cp)return false;s.lines=s.lines||{};s.lines.car=1;s.carY=s.y;s.carShopB=null;
   addLog(`Вместе с маркой ${compName(cp,s)} пришли её конструкторы, чертежи и стапели: «${s.company}» может делать автомобили — путь к автомобилю пройден, оборудование дома ставить не нужно.`,'good');
-  try{pushEvent({own:1,kicker:'Завод',title:`«${s.company}»: автомобили — вместе с ${compName(cp,s)}`,deck:'Путь к автомобилю пройден покупкой',text:`Купленный автозавод ${compName(cp,s)} ${BOT_IN[h.c]||''} делает машины — а значит, умеет их делать и «${s.company}»: инженеры и чертежи общие, места под машины уже есть (мощности завода пришли вместе с маркой). Первую свою машину можно чертить: «Модели» → «Новая модель». Так Laurin & Klement после покупки заводов RAF в Либерце (1912) получили готовое автомобильное производство.`});}catch(_){}
+  try{pushEvent({own:1,kicker:'Завод',title:`«${s.company}»: автомобили — вместе с ${compName(cp,s)}`,deck:'Путь к автомобилю пройден покупкой',text:`Купленный автозавод ${compName(cp,s)} ${BOT_IN[h.c]||''} делает машины — а значит, умеет их делать и «${s.company}»: инженеры и чертежи общие, места под машины уже есть (мощности завода пришли вместе с маркой). Первую свою машину можно чертить: «Модели» → «Новая модель». Так Laurin & Klement после покупки заводов RAF в Либерце (1912) получили готовое автомобильное производство.`});}catch(_){errQuiet(_);}
   pendingToasts.push('🚗 Можно делать автомобили');return true;}
 function acqCarAny(s){return (s.hold||[]).find(h=>h&&h.mode==='int'&&(h.st==null||h.st>=1)&&COMPS[h.c]&&COMPS[h.c][h.i]&&!COMPS[h.c][h.i].imp)||null;}
 // стройки цехов — каждый месяц (из step)
@@ -94,7 +94,7 @@ function newMotoGame(pioneer,country,company,diff,firstName){
   g.models[0].price=Math.round(refPrice(g.models[0],g)/10)*10;
   g.dealers={[country]:1};   // мотоциклы продают велосипедные лавки: своих агентов — один
   g.plantVal=g.cap*capUnitCost(g);g.wh=10;g.ad=10;
-  try{awInit(g,true);}catch(_){}
+  try{awInit(g,true);}catch(_){errQuiet(_);}
   g.log=[];if(HS&&HS.lead)addLog(HS.lead,'hist');addLog(`${PIONEERS[g.pioneer]&&PIONEERS[g.pioneer].name!=='Свой персонаж'?PIONEERS[g.pioneer].name+' открыл':'Вы открыли'} мотомастерскую «${g.company}», ${cityOf(g)}. ${g.workers} рабочих, первый мотоцикл — «${nm}». Его продают ${g.dealers[country]} ${plural(g.dealers[country],'агент','агента','агентов')} и велосипедные лавки.`,'hist');
   return g;}
 function motoIntroPapers(s){const md=s.models[0],p=parts(md),C=COUNTRIES[s.country];

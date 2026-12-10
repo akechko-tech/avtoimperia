@@ -35,10 +35,10 @@ const DEALER_LIVE={1895:0.25,1905:0.4,1913:0.8,1920:1.2,1929:1.5,1950:2.8,1960:4
 function dealerLive(s){return tabAt(DEALER_LIVE,yf(s));}
 // сколько дилеров согласны подписать договор: каждому — вдвое больше, чем нужно, чтобы выжить; новому заводу два года верят на 60 % мощности
 function dealerSign(s,c){if(c!==s.country||s.soviet)return Infinity;const v=dealerLive(s),sm=Math.max((s.dsl&&s.dsl[c])||0,(s.dsm&&s.dsm[c])||0),n=((s.hist&&s.hist.sales)||[]).length;let cap=0;
-  if(n<36){try{cap=0.6*capEff(s)*clamp((36-n)/12,0,1);}catch(_){}}
+  if(n<36){try{cap=0.6*capEff(s)*clamp((36-n)/12,0,1);}catch(_){errQuiet(_);}}
   return Math.max(10,Math.ceil(Math.max(sm,cap)/(2*v)));}
 function dealersLeave(s,r,c,sold){s.dsl=s.dsl||{};const a=s.dsl[c];s.dsl[c]=a==null?sold:a*11/12+sold/12;
-  if(c!==s.country||s.soviet||mi(s)<18||!((s.hist&&s.hist.sales)||[]).length)return;let war=false;try{war=!!econ(s.y,s.m,c).war;}catch(_){}
+  if(c!==s.country||s.soviet||mi(s)<18||!((s.hist&&s.hist.sales)||[]).length)return;let war=false;try{war=!!econ(s.y,s.m,c).war;}catch(_){errQuiet(_);}
   if(war||!(s.models||[]).some(m=>m.status==='prod'&&!isTruck(m)))return;
   const d=dealerCount(s,c),v=dealerLive(s),keep=Math.max(10,Math.ceil(s.dsl[c]/v));if(d<=keep)return;
   const n=Math.max(1,Math.round((d-keep)*0.03));s.dealers[c]=d-n;r.dlrLeft=(r.dlrLeft||0)+n;
@@ -62,7 +62,7 @@ function prog60(md,s){if(!md||isMoto(md))return 1;const g=segOf(md);if(g!=='peop
 // H — сплочённость соперников класса (сумма квадратов их долей): владелец чужой марки держится её, а не «соперников вообще».
 // Точный счёт — три группы покупателей с разным выбором; здесь их средний сдвиг (рынок считается тысячи раз за ход).
 function loyalShift(s,c,fleet){if(!s||s.soviet)return null;const OWN=clamp(((s.pfleet&&s.pfleet[c])||0)/Math.max(1,fleet),0,0.95),E=Math.exp(LOYAL_U)-1,o={_:OWN};
-  CARSEG.forEach(g=>{let H=0.15;try{const W=compWeights(c,g,s);let a=0,b=0;W.forEach(x=>{if(x.bot)return;a+=x.w;b+=x.w*x.w;});if(a>0)H=b/(a*a);}catch(_){}
+  CARSEG.forEach(g=>{let H=0.15;try{const W=compWeights(c,g,s);let a=0,b=0;W.forEach(x=>{if(x.bot)return;a+=x.w;b+=x.w*x.w;});if(a>0)H=b/(a*a);}catch(_){errQuiet(_);}
     o[g]=OWN*LOYAL_U-(1-OWN)*Math.log(1+H*E);});return o;}
 // новички у конвейера: доля набранных за полгода (завод от 500 человек, с конвейером)
 {const d0=dealersMonth;dealersMonth=function(s,r){const L=s.wLag=s.wLag||[];L.push(s.workers||0);while(L.length>6)L.shift();let g=0;
@@ -88,4 +88,4 @@ function partVol(v){const L=PART_VOL;if(!(v>L[0][0]))return L[0][1];for(let i=1;
     const p=parts(md),ref=rivalRef(md,s.y),h0=Math.max(1,byId(ENGINES,ref.md.e).hp),f=clamp((t-1946)/8,0,1),hn=h0+(Math.min(h0,tabAt(HP_EU,t))-h0)*f;
     return Math.max(0,Math.log(0.45/(engineHp(p.e,md)/hn)));};
  const p0=partCountry;partCountry=function(s){const k=p0(s),c=s.country,t=yf(s);if(c==='us'||t<=1946||s.soviet||!MKT[c]||PREF_LAND[c])return k;
-    let v=0;try{v=mktAt(MKT[c],t);}catch(_){}const tg=Math.min(k,partVol(v));return k+(tg-k)*clamp((t-1946)/14,0,1);};}
+    let v=0;try{v=mktAt(MKT[c],t);}catch(_){errQuiet(_);}const tg=Math.min(k,partVol(v));return k+(tg-k)*clamp((t-1946)/14,0,1);};}

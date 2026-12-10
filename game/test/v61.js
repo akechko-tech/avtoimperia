@@ -308,7 +308,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   // рекордная машина: два авиамотора и кузов-капля
   CK(REC_ENG.ae2&&REC_ENG.ae2.y===1937&&REC_BODY.full&&REC_BODY.full.y===1938,'рекордный образец: «Два авиамотора» (1937) и «Кузов-капля с закрытыми колёсами» (1938)');
   s.y=1936;CK(recOptOk(s,'eng','ae2')!==''&&recOptOk(s,'body','full')!=='','раньше срока вариантов нет');
-  const fs=require('fs'),G0=G;G=migrate(JSON.parse(fs.readFileSync('/home/claude/work/saves/ford_1944.json','utf8')));G.air={lv:1,tech:{},models:[],rd:[]};G.y=1938;
+  const fs=require('fs'),G0=G;G=migrate(require(__dirname+'/saves.js').read('ford-1944-bot'));G.air={lv:1,tech:{},models:[],rd:[]};G.y=1938;
   const x1=recBuild(G,{eng:'ae',body:'stream'}),x2=recBuild(G,{eng:'ae2',body:'stream'}),x3=recBuild(G,{eng:'ae2',body:'full'}),w=recHist('lsr',1938.99)[1];
   CK(x2.hp===2*x1.hp&&x2.v>x1.v&&x3.v>x2.v&&x2.kg>x1.kg,'два авиамотора — вдвое больше сил и больше скорость; кузов-капля ещё быстрее');
   CK(Math.abs(x2.v-w)/w<0.06&&x3.v>w&&x3.v<w*1.2,'по мерке истории: два мотора с обтекаемым кузовом — '+x2.v+' км/ч, с кузовом-каплей — '+x3.v+' при рекорде '+w);

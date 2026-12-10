@@ -63,7 +63,7 @@ function coScale(s){const W=s.world&&s.world.my;const r12=W&&W.r12?W.r12:((s.las
 function standCost(sh,s,tier){const T=SHOW_TIER[tier===true?2:tier===false?1:(tier||1)]||SHOW_TIER[1];return Math.round(260*tabAt(CPI,sh.y)*(1+(sh.y-1895)*0.06)*SHOW_HOST[sh.h].w*T.k*coScale(s)/50)*50;}
 function showTierOf(e){return e?(e.tier||(e.big?2:1)):1;}
 // Что везти: лучшая машина в продаже; если продаж ещё нет — прототип из разработки
-function showModel(s){const act=s.models.filter(m=>m.status==='prod').sort((a,b)=>classScore(b,s)-classScore(a,s));return act[0]||s.models.find(m=>m.status==='dev')||null;}
+function showModel(s){const act=s.models.filter(m=>m.status==='prod'&&!milOnly(m)).sort((a,b)=>classScore(b,s)-classScore(a,s));return act[0]||s.models.find(m=>m.status==='dev'&&!milOnly(m))||null;}   // 0.80 (8.44): боевую машину на автосалон не выставить
 // Интерес покупателей после выставки: полезность марки в стране, затухает за полгода-год
 function showEffect(s,c){const f=s.showFx&&s.showFx[c];if(!f)return 0;const age=mi(s)-f.t;return age<0?0:f.u*Math.exp(-age/7)*pioneerK(s);}
 function checkShows(s){
@@ -88,7 +88,7 @@ function showBook(s,key){const id=s.showNow;s.showNow=null;const sh=SHOWS.find(x
   const tier=key==='show3'?3:key==='show2'?2:1,cost=standCost(sh,s,tier);if(s.cash<cost){e.skip=1;addLog(`Не хватило денег на стенд: ${showName(sh)}.`,'bad');pendingToasts.push('Не хватило денег на стенд');return;}
   s.cash-=cost;e.tier=tier;e.big=tier>=2?1:0;e.cost=cost;e.inv=0;addLog(`${tier===3?'Снят павильон марки':tier===2?'Снят большой стенд':'Снят малый стенд'}: ${showName(sh)} (${money(cost)}).`,'good');pendingToasts.push((tier===3?'🏛 Павильон марки на выставке: ':'🏛 Стенд на выставке: ')+SHOW_HOST[sh.h].name);}
 // День выставки: проверка в пути (Париж 1898), заказы, дилеры, интерес покупателей, медали; газета об итогах
-function showRun(s,sh,e){e.done=1;const H=SHOW_HOST[sh.h],c=H.c,home=c===s.country,md=s.models.find(m=>m.id===e.md)||showModel(s);if(!md)return;
+function showRun(s,sh,e){e.done=1;const H=SHOW_HOST[sh.h],c=H.c,home=c===s.country,md=(m0=>m0&&!milOnly(m0)?m0:null)(s.models.find(m=>m.id===e.md))||showModel(s);if(!md)return;
   const tier=showTierOf(e),big=tier>=2,fx=SHOW_TIER[tier].fx,S=clamp(classScore(md,s),0.4,1.8),proto=md.status==='dev',out=[];let rep=0,u=0,orders=0,dl=0,medal=null;
   if(sh.ver){const rel=carBase(md,0,s.y).rel,p=clamp(0.45+0.55*rel,0.5,0.97);if(Math.random()>p){const back=Math.round((e.cost||0)/2);s.cash+=back;e.fail=1;
     pushEvent({kicker:'Выставка',title:showName(sh),deck:`«${md.name}» не доехал до Версаля`,carId:md.id,text:`${showFacts(sh,s)}\nПроверочная поездка не задалась: в пути у «${md.name}» случилась поломка, и устроители не допустили машину на выставку. Половину платы за стенд — ${money(back)} — вернули.\nНадёжность — первое, что покупатели проверяют сами.`},true);
@@ -122,7 +122,7 @@ function showRun(s,sh,e){e.done=1;const H=SHOW_HOST[sh.h],c=H.c,home=c===s.count
 // награды выставки: вероятность — от машины, стенда и имени марки; у каждой своя история
 function showAwards(s,sh,md,big,S,hadMedal,tier){const H=SHOW_HOST[sh.h],y=sh.y,p=parts(md),st=carBase(md,0,y),out=[],R=Math.random,major=H.w>=2.5;const pav=tier===3;/* 0.48: павильон марки — шансы на награды выше */
   const add=(k,title,txt,rep,u)=>{out.push({k,title,txt,rep,u});s.awards=s.awards||[];s.awards.push({y,k,title,show:showName(sh),md:md.name});
-    try{trophyAdd(s,{kind:'medal',title:`${title}: ${showName(sh)}`,sub:`«${md.name}»`,story:txt,key:'aw|'+k+'|'+sh.id,carId:md.id,pt:title,sk:sh.h,sy:sh.y});}catch(_){}};
+    try{trophyAdd(s,{kind:'medal',title:`${title}: ${showName(sh)}`,sub:`«${md.name}»`,story:txt,key:'aw|'+k+'|'+sh.id,carId:md.id,pt:title,sk:sh.h,sy:sh.y});}catch(_){errQuiet(_);}};
   // лучшая машина выставки (если медаль жюри уже есть — это она)
   if(!hadMedal&&!sh.ver){const pb=clamp((S-0.95)*1.8+(pav?0.2:big?0.12:0)+(s.rep-50)/250,0.02,0.7)*(major?0.8:1);if(R()<pb)add('best',major?'Приз прессы «Лучшая машина салона»':'Приз «Лучшая машина выставки»',`Журналисты и жюри назвали «${md.name}» лучшей машиной: ${showName(sh)}.`,2.5,0.05);}
   // техническая новинка: свежие детали, новинки оснащения, первенства

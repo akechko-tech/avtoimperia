@@ -168,7 +168,7 @@ function personLook51(rnd,y,kind,c){c=c||'fr';const late=y>=1919,mid=y>=1906&&!l
   if(old){o.grey=ch(0.5)?2:1;o.stoop=0.08+rnd()*0.13;o.item='cane';o.cane=pick(['#3a2618','#5a4028','#1c1612']);if(o.beard===undefined&&ch(0.6))o.beard=pick([3,1,4,3]);if(ch(0.3))o.glasses=1;return fin(o,'o');}
   return fin(o,cls);}
 /* ---------- экипаж: род машины, одежда, фигура ---------- */
-function crewRole(S){if(S.style==='moto')return 'race';let b=null;try{b=S.b?byId(BODIES,S.b):null;}catch(_){}const k=b&&typeof bodyKind==='function'?bodyKind(b):'';
+function crewRole(S){if(S.style==='moto')return 'race';let b=null;try{b=S.b?byId(BODIES,S.b):null;}catch(_){errQuiet(_);}const k=b&&typeof bodyKind==='function'?bodyKind(b):'';
   if(k==='bus'||k==='coach'||k==='school'||k==='taxi')return 'chauffeur';if(k==='fire')return 'fire';if(k==='staff'||k==='mamb'||k==='armored'||k==='ltank')return 'army';
   if(k==='tractor'||k==='crawler')return 'farm';if(k==='amb')return 'medic';if(k==='mail')return 'post';if(b&&b.truck)return 'trucker';return 'race';}
 function crewRnd(S,mech,salt){return mulberry32(hashStr('kit|'+(salt||'')+'|'+(S.num|0)+'|'+(S.mq||'')+'|'+(S.cc||'')+(mech?'m':'d')+S.y+(S.drv||'')));}

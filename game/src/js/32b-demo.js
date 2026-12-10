@@ -36,14 +36,14 @@ function demoStart(){if(DEMO.on)return;if(!demoWanted()){if(!R&&MS.classList.con
   R.loading=true;texPrepare(R.wx.mood,ok=>{if(!R||!R.demo)return;if(!ok){demoRetry(1);return;}demoStage('build');
     // мир строится в следующем кадре — надпись «строим трассу» успевает показаться
     setTimeout(()=>{if(!R||!R.demo)return;
-    try{r3dSetup();R.gl=true;}catch(e){console.warn('demo 3d',e);try{r3dDispose();}catch(_){}demoRetry();return;}
+    try{r3dSetup();R.gl=true;}catch(e){console.warn('demo 3d',e);try{r3dDispose();}catch(_){errQuiet(_);}demoRetry();return;}
     R.loading=false;R3.camHook=demoCam;R.lastT=performance.now();const cap=document.getElementById('menuCap');if(cap)cap.innerHTML=`<b>${esc(rc.name)}</b> · ${rc.y}`;
     document.getElementById('raceScreen').hidden=false;MS.classList.add('live','ready');DEMO.fails=0;DEMO.raf=requestAnimationFrame(demoLoop);},30);});}
 // 0.36: не вышло (нет фото-материалов, ошибка мира) — пробуем другую гонку, а не возвращаем плоский рисунок; после трёх неудач —
 // «кинозал» с отсчётом плёнки остаётся, через полминуты ещё попытка (сеть могла появиться)
 function demoRetry(texFail){DEMO.fails=(DEMO.fails||0)+1;demoStop();if(MS.hidden)return;
   if(DEMO.fails<3&&!texFail){setTimeout(()=>{if(!MS.hidden&&!R)demoStart();},200);return;}
-  demoStage('wait');setTimeout(()=>{if(!MS.hidden&&!R){DEMO.fails=0;try{if(TX.st===-1)TX.st=0;texPrefetch();}catch(_){}demoStart();}},texFail?20000:30000);}
+  demoStage('wait');setTimeout(()=>{if(!MS.hidden&&!R){DEMO.fails=0;try{if(TX.st===-1)TX.st=0;texPrefetch();}catch(_){errQuiet(_);}demoStart();}},texFail?20000:30000);}
 // пока готовится заставка — отсчёт старой киноплёнки (8…3) в круге с бегущим сектором, как перед сеансом
 function demoLeader(){clearInterval(DEMO.lt);let n=8;const tick=()=>{const L=document.querySelector('#menuScreen .menu-leader b');if(!L||MS.hidden||MS.classList.contains('ready')){clearInterval(DEMO.lt);return;}L.textContent=n;n=n<=3?8:n-1;};tick();DEMO.lt=setInterval(tick,1000);}
 // подпись под заголовком, пока готовится заставка
@@ -75,6 +75,6 @@ function demoCam(dt,W,H){const D=DEMO;D.cutT-=dt;
   else{eye=[c.x+rt[0]*4.5+fw[0]*1.5,y+1.1,c.z+rt[2]*4.5+fw[2]*1.5];look=[c.x+fw[0]*3,y+0.8,c.z+fw[2]*3];fov=0.85;}
   const g=fH(eye[0],eye[2])+0.5;if(eye[1]<g)eye[1]=g;r3dCamSet(eye,look,fov,W,H,0.1);}
 function demoStop(fail){if(DEMO.raf)cancelAnimationFrame(DEMO.raf);DEMO.raf=0;const was=DEMO.on;DEMO.on=false;
-  if(R&&R.demo){R.done=true;try{if(R.gl)r3dDispose();}catch(_){}R=null;}
+  if(R&&R.demo){R.done=true;try{if(R.gl)r3dDispose();}catch(_){errQuiet(_);}R=null;}
   const scr=document.getElementById('raceScreen');if(scr&&was){scr.hidden=true;scr.classList.remove('demo');}
   MS.classList.remove('ready');if(fail){MS.classList.remove('live');demoNote();}}

@@ -31,7 +31,7 @@ function airPickEval(s,d,cat,id){const t=tNow(s),d2={...d};if(cat==='w')d2.w=id;
   let q=0,err=[];try{err=airDesignErr(s,d2);q=airQ(d2,t).q;}catch(_){err=['не собрать'];}return {q,err,d:d2};}
 function airPickNote(s,d,cat,id,q0){const E=airPickEval(s,d,cat,id);if(E.err.length)return {txt:'✖ '+E.err[0],cls:'bad',q:-1};const dq=E.q-q0;return {txt:`оценка ${E.q.toFixed(2).replace('.',',')}`,cls:dq>0.015?'good':dq<-0.015?'bad':'',q:E.q};}
 // «Подобрать под заказчика»: по одной детали за проход — лучшая оценка за свои деньги; ошибок сборки быть не должно
-function airAutoDesign(s,d0){const t=tNow(s),ref=airRefMd(d0.role,t);let refC=1;try{refC=airCost(ref,t,s,0).unit;}catch(_){}
+function airAutoDesign(s,d0){const t=tNow(s),ref=airRefMd(d0.role,t);let refC=1;try{refC=airCost(ref,t,s,0).unit;}catch(_){errQuiet(_);}
   const val=d=>{let E;try{E=airDesignErr(s,d);}catch(_){return -9;}if(E.length)return -9;let q=0,c=refC;try{q=airQ(d,t).q;c=airCost(d,t,s,0).unit;}catch(_){return -9;}return d.role==='race'?q:q-0.25*Math.log(Math.max(0.2,c/Math.max(1,refC)));};
   let d={...d0},best=val(d);const cats=['f','e','m','w','c','g','p','k','a'];
   for(let pass=0;pass<3;pass++){let moved=false;cats.forEach(cat=>{const L=(cat==='w'?AIR_WING:airCatList(s,cat)).filter(z=>airCatAllowed(cat,z,d,s)&&(z.y||0)<=t+0.01);

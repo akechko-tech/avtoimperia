@@ -14,12 +14,71 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.Locale;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private WebView web;
     private TextToSpeech tts;
     private volatile boolean ttsOk = false;
+
+    private static final int PICK_SAVE = 4801;
+
+    /** 0.80 (ТЗ 8.45, 8.53): код сохранения — файлом. share: файл в кэш и окно «Поделиться»; pick: выбрать файл с кодом,
+     *  его текст вернётся в игру вызовом window.onAndroidSaveFile(текст). */
+    public class Files {
+        @JavascriptInterface public boolean share(String name, String text) {
+            try {
+                String n = String.valueOf(name).replaceAll("[^\\p{L}\\p{N}._ -]", "_");
+                if (n.isEmpty()) n = "avtoimperia.txt";
+                File f = new File(ShareProvider.dir(MainActivity.this), n);
+                FileOutputStream o = new FileOutputStream(f);
+                o.write(String.valueOf(text).getBytes("UTF-8"));
+                o.close();
+                Uri u = new Uri.Builder().scheme("content").authority(getPackageName() + ".share").appendPath(n).build();
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(Intent.EXTRA_STREAM, u);
+                i.putExtra(Intent.EXTRA_SUBJECT, n);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Intent ch = Intent.createChooser(i, "Код сохранения");
+                ch.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(ch);
+                return true;
+            } catch (Exception e) { return false; }
+        }
+        @JavascriptInterface public boolean pick() {
+            try {
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.setType("*/*");
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(Intent.createChooser(i, "Файл с кодом сохранения"), PICK_SAVE);
+                return true;
+            } catch (Exception e) { return false; }
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != PICK_SAVE || res != RESULT_OK || data == null || data.getData() == null) return;
+        String text = "";
+        try {
+            InputStream in = getContentResolver().openInputStream(data.getData());
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] buf = new byte[65536];
+            int n, total = 0;
+            while ((n = in.read(buf)) > 0 && total < 8 * 1024 * 1024) { bo.write(buf, 0, n); total += n; }
+            in.close();
+            text = bo.toString("UTF-8");
+        } catch (Exception e) { text = ""; }
+        final String js = "window.onAndroidSaveFile&&window.onAndroidSaveFile(" + JSONObject.quote(text) + ")";
+        web.post(() -> web.evaluateJavascript(js, null));
+    }
 
     /** Голос диктора для кинохроники: WebView не умеет Web Speech, поэтому говорит системный синтезатор речи. */
     public class Voice {
@@ -77,6 +136,7 @@ public class MainActivity extends Activity {
             });
         } catch (Exception e) { tts = null; }
         web.addJavascriptInterface(new Voice(), "AndroidTTS");
+        web.addJavascriptInterface(new Files(), "AndroidFiles");
         if (state != null) web.restoreState(state);
         else web.loadUrl("file:///android_asset/index.html");
         setContentView(web);

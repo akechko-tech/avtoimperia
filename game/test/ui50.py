@@ -1,6 +1,7 @@
 # 0.50 в браузере, с настоящими проигрывателями: на церемонии звучит одна мелодия (гимн), граммофон игры на паузе и возвращается после;
 # выигранный матч — одна мелодия; гонка кончилась при звучащем гимне — музыка игры не включается поверх.  python3 game/test/ui50.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import json
 fails = 0
 def ok(c, m):
@@ -13,7 +14,7 @@ with sync_playwright() as p:
     pg.set_default_timeout(120000)
     errs = []; pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)))
     pg.route(lambda u: not u.startswith('file:'), lambda r: r.abort())
-    pg.goto('file:///home/claude/avtoimperia/docs/index.html'); pg.wait_for_timeout(1500)
+    pg.goto(GAME_URL); pg.wait_for_timeout(1500)
     js = lambda s: pg.evaluate(s)
     js("demoStop();hideMainMenu();newGame('renault','fr','','normal','');"); pg.wait_for_timeout(800)
     js("try{sagaStop();}catch(_){};for(let i=0;i<8;i++)try{closePaper();}catch(_){};G.pending=[];auInit();AU.on.music=true;AU.on.sfx=true;AU.paused=false;auApply();")

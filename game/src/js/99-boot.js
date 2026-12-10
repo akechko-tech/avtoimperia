@@ -6,6 +6,6 @@ if(window.IMG_EXTRA)Object.assign(IMG,window.IMG_EXTRA);
 if(window.MUSIC_MANIFEST){AU.tracks=window.MUSIC_MANIFEST;}
 loadImages();
 // 0.36: фото-материалы для 3D начинают грузиться сразу при запуске — живая заставка и первая гонка появляются быстрее
-try{texPrefetch();}catch(_){}
-try{slotsInit();}catch(_){}   // 0.39: слоты 1–12 из IndexedDB — в память (список и загрузка работают сразу)
+try{texPrefetch();}catch(_){errQuiet(_);}
+try{slotsInit();}catch(_){errQuiet(_);}   // 0.39: слоты 1–12 из IndexedDB — в память (список и загрузка работают сразу)
 showMainMenu();

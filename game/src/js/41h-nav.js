@@ -50,7 +50,7 @@ function navPlaySeq(list){if(!navVoiceOn())return 0;const c=AU.ctx;let t=c.curre
     const off=k?0.04:0,dur=Math.max(0.12,b.duration-off-(k<list.length-1?0.13:0));s.start(t,off);srcs.push(s);t+=dur;});
   NAV.srcs=srcs;return srcs.length?t-t0:0;}
 function navPlay(text){return navPlaySeq([text]);}
-function navStopVoice(){(NAV.srcs||[]).forEach(s=>{try{s.stop();}catch(_){}});NAV.srcs=[];}
+function navStopVoice(){(NAV.srcs||[]).forEach(s=>{try{s.stop();}catch(_){errQuiet(_);}});NAV.srcs=[];}
 // сказать: слова (голос) и подпись; длительность — по записи, без записи — по числу букв
 // записи слова ещё нет (нет сети и вшитого файла) — фразу читает голос телефона, чтобы гонщик не остался без легенды
 function navSpeak(texts,subT,pri){const now=R.time;let d=0;texts.forEach((t,k)=>{d+=Math.max(0.25,(voiceDur(t,'nav')||t.length/13)-(k?0.14:0.05));});

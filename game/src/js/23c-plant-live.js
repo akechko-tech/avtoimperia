@@ -183,8 +183,8 @@ function* plgBuildGen(s,out){
   for(let x=L.X0-30;x<L.X1+40;x+=9+rnd()*6)tree(TT[Math.floor(rnd()*TT.length)],x,L.zMax+14+rnd()*8,0.85+rnd()*0.35,0);
   for(let k=0;k<26;k++){const x=(rnd()-0.5)*900,z=L.zMax+60+rnd()*420;tree(TT[Math.floor(rnd()*TT.length)],x,z,0.8+rnd()*0.4,0);}
   // вдали — городок с церковью и чужими трубами
-  const set=SCEN_SETS[host],town=(set.town||set.houses).filter(t=>BLD[t]);if(town.length)for(let k=0;k<22;k++){const x=-260+rnd()*620,z=460+rnd()*180;try{lit.add(pBld(town[k%town.length],k%3),X3(rnd()<0.5?0:Math.PI/2,1,[x,0,z]));}catch(e){}}
-  try{const ch=BLD[set.church]?set.church:'church';lit.add(pBld(ch,0),X3(0,1.2,[60,0,520]));}catch(e){}
+  const set=SCEN_SETS[host],town=(set.town||set.houses).filter(t=>BLD[t]);if(town.length)for(let k=0;k<22;k++){const x=-260+rnd()*620,z=460+rnd()*180;try{lit.add(pBld(town[k%town.length],k%3),X3(rnd()<0.5?0:Math.PI/2,1,[x,0,z]));}catch(e){errQuiet(e);}}
+  try{const ch=BLD[set.church]?set.church:'church';lit.add(pBld(ch,0),X3(0,1.2,[60,0,520]));}catch(e){errQuiet(e);}
   const far=[];for(let k=0;k<3;k++){const x=-200+k*190+rnd()*60,z=560+rnd()*120,c=pChimney(x,z,30,1.2,S);mbFromMesh(lit,c.M,{lift:0.03,tex:true,lay});far.push({p:c.top,k:0.7});}
   yield;
   // надписи
@@ -355,7 +355,7 @@ function plgDraw(W,H){const gl=G3.gl,sc=PLG.sc,E=PLG.E,C=G3.cache;
 function plgClearTex(){const gl=G3.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);return t;}
 /* ---------- на странице: холст, цикл кадров (только когда виден), жесты ---------- */
 function plgCanvas(){if(PLG.cv)return PLG.cv;const cv=document.createElement('canvas');cv.className='pl-live';PLG.cv=cv;PLG.g=cv.getContext('2d');
-  cv.addEventListener('pointerdown',e=>{PLG.ptr.set(e.pointerId,[e.clientX,e.clientY]);try{cv.setPointerCapture(e.pointerId);}catch(_){}PLG.pinch=null;});
+  cv.addEventListener('pointerdown',e=>{PLG.ptr.set(e.pointerId,[e.clientX,e.clientY]);try{cv.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}PLG.pinch=null;});
   cv.addEventListener('pointermove',e=>{const p=PLG.ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];PLG.ptr.set(e.pointerId,[e.clientX,e.clientY]);
     if(PLG.ptr.size>=2){const a=[...PLG.ptr.values()],dd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(PLG.pinch)PLG.zoom=clamp(PLG.zoom+(dd-PLG.pinch)/300,0,1);PLG.pinch=dd;return;}
     PLG.yaw=clamp(PLG.yaw-dx*0.006,-1.1,1.1);if(e.pointerType==='mouse')PLG.pit=clamp(PLG.pit+dy*0.003,-0.14,0.4);PLG.kick=performance.now();});

@@ -454,7 +454,10 @@ function wideLand(){try{return matchMedia('(orientation:landscape) and (min-widt
 function flagKey(s){const c=s.country,y=s.y,t=y+(s.m||0)/12;if(c==='de')return y>=1919?'de2':'de1';
   if(c==='ru')return t<1917.83?'ru1':t<1918.3?'ru2':t<1924.08?'ru3':'ru4';return c;}
 function render(){
-  const s=G;if(!s)return;if(s.mode==='racer'){racerRender(s);return;}racerNav();try{autoCredit(s);dealerFit(s);}catch(_){}
+  const s=G;if(!s)return;if(s.mode==='racer'){racerRender(s);return;}racerNav();try{autoCredit(s);dealerFit(s);}catch(_){errQuiet(_);}
+  // 0.80 (8.37, п. 2–3): шапка, вид, подсветка вкладки, кнопка хода и окно события строятся порознь. Если вид вкладки не построился,
+  // вкладка всё равно переключается и подсвечивается, на экране — строка об ошибке с кнопкой «Скопировать ошибку»; ходу и событию это не мешает.
+  errStep('шапка',()=>{
   // 0.36: антураж страны — цвета интерфейса, полоска флага под шапкой и флажок эпохи у названия (Германия: до 1919 — имперский,
   // потом — веймарский; Россия: до 1918 — бело-сине-красный, потом — красный)
   {const b=document.body,fk=flagKey(s);if(b.dataset.cc!==s.country)b.dataset.cc=s.country;if(b.dataset.fl!==fk)b.dataset.fl=fk;}
@@ -462,24 +465,30 @@ function render(){
   const d=document.getElementById('date'),ds=dstr(s);d.innerHTML=`${MONTHS[s.m]} <span>${s.y}</span>`;
   if(lastDate&&lastDate!==ds){d.classList.remove('flip');void d.offsetWidth;d.classList.add('flip');}
   lastDate=ds;setCash(s.over&&s.soldTo?s.soldTo.mine:s.cash);if(s.over&&s.soldTo){const lb=document.getElementById('cashLbl');if(lb)lb.textContent='Ваши деньги';}
+  });
   // 0.37: авиатор (только аэропланы) — свои вкладки; у автомобильной фирмы — раздел авиацеха на каждой вкладке
-  airNav();try{if(tab==='market'&&typeof subOn==='function'&&subOn(s))mk9Sync(s);}catch(_){}document.getElementById('view').innerHTML=airOnly(s)?airView(tab):airSwitchOn(s)&&tab!=='log'?lineSwitchHTML(s)+(uiLine==='air'?airSubView(s,tab):tab==='plant'?vPlant():tab==='models'?vModels():tab==='market'?vMarket():vRace()):tab==='plant'?vPlant()+airPlantCard(s):tab==='models'?vModels()+airModelsCard(s):tab==='market'?vMarket()+airMarketCard(s):tab==='race'?vRace()+airSkyCard(s):vLog();
+  errStep('вид раздела',()=>{airNav();try{if(tab==='market'&&typeof subOn==='function'&&subOn(s))mk9Sync(s);}catch(_){errQuiet(_);}
+    let h;try{h=airOnly(s)?airView(tab):airSwitchOn(s)&&tab!=='log'?lineSwitchHTML(s)+(uiLine==='air'?airSubView(s,tab):tab==='plant'?vPlant():tab==='models'?vModels():tab==='market'?vMarket():vRace()):tab==='plant'?vPlant()+airPlantCard(s):tab==='models'?vModels()+airModelsCard(s):tab==='market'?vMarket()+airMarketCard(s):tab==='race'?vRace()+airSkyCard(s):vLog();}catch(e){h=tabErrHTML(tab,errNote(e,'раздел «'+tabTitle(tab)+'»'));}
+    document.getElementById('view').innerHTML=h;
   try{subApply(s);}catch(e){console.warn('sub',e);}   // 0.51, этап 9: сверху выбор подраздела, ниже только выбранное (30e-sub51.js)
-  {const es=document.getElementById('empStrip');if(es){es.innerHTML=empireStrip(s);es.hidden=tab!=='plant';/* 0.61, слово автора: «повторять самую верхнюю строку в каждом из разделов не надо, только в первом, где заводы» */es.classList.remove('flash');if(EC_FLASH&&!REDUCE){void es.offsetWidth;es.classList.add('flash');}}}
+  });
+  errStep('полоса империи',()=>{{const es=document.getElementById('empStrip');if(es){es.innerHTML=empireStrip(s);es.hidden=tab!=='plant';/* 0.61, слово автора: «повторять самую верхнюю строку в каждом из разделов не надо, только в первом, где заводы» */es.classList.remove('flash');if(EC_FLASH&&!REDUCE){void es.offsetWidth;es.classList.add('flash');}}}});
   document.body.dataset.tab=tab;
-  if(tab==='plant')plantAnim();
+  errStep('завод',()=>{if(tab==='plant')plantAnim();});
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  errStep('кнопка хода',()=>{
   const nb=document.getElementById('nextBtn'),qb=document.getElementById('qBtn'),ab=document.getElementById('autoBtn');
   const blocked=s.pending.length>0||s.over;nb.disabled=qb.disabled=ab.disabled=blocked;
   nb.textContent=s.over?'Игра окончена':blocked?'Сначала решите событие':'Следующий месяц →';
   ab.textContent=auto?'❚❚':'▶';ab.classList.toggle('on',!!auto);
   const ad=document.getElementById('ad');if(ad)ad.addEventListener('input',e=>{G.ad=+e.target.value;document.getElementById('adVal').textContent=money(G.ad);save();});
-  if(s.pending.length&&!R&&!evHold){stopAuto();showEvent();}
+  });
+  errStep('окно события',()=>{if(s.pending.length&&!R&&!evHold){stopAuto();showEvent();}});
 }
 let toastQ=[],toastBusy=false;
 function toast(msg){toastQ.push(msg);if(!toastBusy)nextToast();}
 function nextToast(){const m=toastQ.shift(),el=document.getElementById('toast');if(!m){toastBusy=false;el.hidden=true;return;}toastBusy=true;el.textContent=m;el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');setTimeout(nextToast,auto?1000:2200);}
-function afterStep(){const L=G.last;if(L){toastQ=toastQ.slice(-1);toast(`${L.label}: продано ${fmtN(L.sold)} · ${L.profit>=0?'+':''}${money(L.profit)}`);}pendingToasts.forEach(toast);pendingToasts=[];try{achPopShow();}catch(_){}}
+function afterStep(){const L=G.last;if(L){toastQ=toastQ.slice(-1);toast(`${L.label}: продано ${fmtN(L.sold)} · ${L.profit>=0?'+':''}${money(L.profit)}`);}pendingToasts.forEach(toast);pendingToasts=[];try{achPopShow();}catch(_){errQuiet(_);}}
 /* ---------- 0.25: кредит покупателям и вложения свободных денег (13c-finance.js) ---------- */
 function finCreditHTML(s){if(!techLv(s,'credit'))return '';const own=finOwn(s),L=s.last||{},cr=L.finCr||0,F=cr*2/3,port=finTotal(s);
   const body=`<p class="small muted" style="margin-top:6px">Покупатель вносит треть цены, остальное платит год. Кто даёт ему деньги?</p>

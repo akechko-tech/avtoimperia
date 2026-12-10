@@ -11,6 +11,6 @@ const JUMP60=[
 function jumpSheetHTML(s){return `<div class="row"><h2>Быстрый переход</h2>${X}</div><p class="small muted" style="margin-top:4px">Раздел откроется сразу — без прокрутки и поиска.</p>`
   +JUMP60.map(([t,n,L])=>`<div class="label" style="margin-top:12px">${n}</div><div class="chips">${L.filter(([k])=>k!=='airShop'||(typeof airOn==='function'&&airOn(s))).map(([k,nm,mk])=>`<button class="chip" data-act="jump" data-t="${t}" data-k="${k}" data-mk="${mk||''}">${esc(nm)}</button>`).join('')}</div>`).join('');}
 function openJump(){openSheet(jumpSheetHTML(G));}
-function jumpTo(s,t,k,mk){tab=t;if(t==='log'&&typeof subSet==='function'&&(k==='emp'||k==='film')){try{subSet(s,'log',k);}catch(_){}}
-  else{setOpen(k,true);if(t==='market'&&typeof mk9Set==='function'){try{mk9Set(s,mk==='world'?'world':s.country);}catch(_){}}}
-  save();render();try{const el=document.getElementById('fc-'+k)||document.getElementById('sec-'+k)||document.getElementById(k);if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});else window.scrollTo(0,0);}catch(_){}}
+function jumpTo(s,t,k,mk){tab=t;if(t==='log'&&typeof subSet==='function'&&(k==='emp'||k==='film')){try{subSet(s,'log',k);}catch(_){errQuiet(_);}}
+  else{setOpen(k,true);if(t==='market'&&typeof mk9Set==='function'){try{mk9Set(s,mk==='world'?'world':s.country);}catch(_){errQuiet(_);}}}
+  save();render();try{const el=document.getElementById('fc-'+k)||document.getElementById('sec-'+k)||document.getElementById(k);if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});else window.scrollTo(0,0);}catch(_){errQuiet(_);}}

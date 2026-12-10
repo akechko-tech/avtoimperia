@@ -15,7 +15,7 @@ function step(){
     // 0.21: новая модель идёт на тот же завод — поставщики и рабочие уже есть: себестоимость считаем от половины выпуска прежних моделей
     {const prev=s.models.filter(m=>m!==md&&m.status==='prod'&&(m.vol||0)>0),g=segOf(md),same=prev.filter(m=>segOf(m)===g),src=same.length?same:prev;
       const v=src.reduce((a,m)=>Math.max(a,m.vol||0),0)*(same.length?0.6:0.35);if(v>(md.vol||0))md.vol=Math.round(v*10)/10;}
-    const tc=toolingCost(md,s);s.cash-=tc;r.tool+=tc;try{markSeen(s,md);}catch(_){}/* 0.51: новинку в серии видят соперники */addLog(`Модель «${md.name}» пошла в серию. Оснастка обошлась в ${money(tc)}${tc>toolingBase(md,s)*1.5?' — завод переоснащён под новые узлы':''}.`,'good');checkFirstParts(md);try{eqFirsts(md);}catch(_){}if(md.legend)try{legendLaunch(s,md);}catch(e){console.warn(e);}else launchPaper(s,md);
+    const tc=toolingCost(md,s);s.cash-=tc;r.tool+=tc;try{markSeen(s,md);}catch(_){errQuiet(_);}/* 0.51: новинку в серии видят соперники */addLog(`Модель «${md.name}» пошла в серию. Оснастка обошлась в ${money(tc)}${tc>toolingBase(md,s)*1.5?' — завод переоснащён под новые узлы':''}.`,'good');checkFirstParts(md);try{eqFirsts(md);}catch(_){errQuiet(_);}if(md.legend)try{legendLaunch(s,md);}catch(e){console.warn(e);}else launchPaper(s,md);
     // 0.32: незрелые детали могли выйти не по ТЗ
     try{const dv=devRoll(s,md);if(dv.length)devNews(s,md,dv);}catch(e){console.warn('dev',e);}}}});
   s.capBuild=(s.capBuild||[]).filter(b=>{b.left--;if(b.left<=0){s.cap+=b.units;addLog(`Новый цех введён в строй: мощность ${fmtN(Math.round(capEff(s)))} машин в месяц.`,'good');return false;}return true;});
@@ -91,7 +91,7 @@ function step(){
     // почему купили меньше, чем хотели: не хватило машин (часть ждёт в очереди) или дилеры не успели
     // 0.26: грузовик — кто его взял: развозка по району, по городу, между городами (для подсказки на вкладке «Модели»)
     if(isTruck(md)){const U={};for(const c in D.mk){const b=D.mk[c].byU&&D.mk[c].byU[md.id];if(b)for(const u in b)U[u]=(U[u]||0)+b[u]*creditK;}md.useD=U;}
-    md.lastDem=Math.round(sumD);md.lastWant=sumD+bl;md.lostS=unmet;md.lostD=lostD;md.dlrK=sumD+bl>0.5?clamp(1-lostD/(sumD+bl),0.05,1):1;md.queued=md.backlog;md.lastSold=sold;md.totalSold+=sold;if(md.status==='prod')try{md.pf6=(md.pf6||0)*5/6+sold*(md.price*(1-dMargin(s))-unitCost(md,s))/6;}catch(_){}/* 0.60, этап 5: что модель приносит в месяц сверх своей себестоимости (среднее за полгода) — для совета о новинке, которая хуже прежней */if(mo){r.msold=(r.msold||0)+sold;r.mdemand=(r.mdemand||0)+sumD;}else{r.sold+=sold;r.demand+=sumD;}
+    md.lastDem=Math.round(sumD);md.lastWant=sumD+bl;md.lostS=unmet;md.lostD=lostD;md.dlrK=sumD+bl>0.5?clamp(1-lostD/(sumD+bl),0.05,1):1;md.queued=md.backlog;md.lastSold=sold;md.totalSold+=sold;if(md.status==='prod')try{md.pf6=(md.pf6||0)*5/6+sold*(md.price*(1-dMargin(s))-unitCost(md,s))/6;}catch(_){errQuiet(_);}/* 0.60, этап 5: что модель приносит в месяц сверх своей себестоимости (среднее за полгода) — для совета о новинке, которая хуже прежней */if(mo){r.msold=(r.msold||0)+sold;r.mdemand=(r.mdemand||0)+sumD;}else{r.sold+=sold;r.demand+=sumD;}
     r.war+=sold*defectRate(s)*md.price*0.25*dvFail(md);});
   // 0.25: кредит покупателям — комиссия банкам или своя кредитная компания (13c-finance.js)
   finMonth(s,r);
@@ -116,12 +116,12 @@ function step(){
     if(pj.kind==='fix'){fixDone(s,pj);return false;}
     if(pj.kind==='xfer'){xferDone(s,pj);return false;}
     if(pj.kind==='own'){ownDone(s,pj);return false;}if(pj.kind==='aeng'){aeDone(s,pj);return false;}if(pj.kind==='rec'){recDone(s,pj);return false;}if(pj.kind==='form'){formDone(s,pj);return false;}if(pj.kind==='formup'){formUpDone(s,pj);return false;}   // 0.51, этап 4в
-    if(pj.kind==='upg'){try{xpUpg(s,pj);}catch(_){}s.rd.upg[pj.id]=(s.rd.upg[pj.id]||0)+1;if(s.rd.know)delete s.rd.know[pj.id];addLog(`КБ завершило улучшение: ${pj.name} (уровень ${s.rd.upg[pj.id]}).`,'good');pendingToasts.push('🔧 '+pj.name+' ★'+s.rd.upg[pj.id]);}
+    if(pj.kind==='upg'){try{xpUpg(s,pj);}catch(_){errQuiet(_);}s.rd.upg[pj.id]=(s.rd.upg[pj.id]||0)+1;if(s.rd.know)delete s.rd.know[pj.id];addLog(`КБ завершило улучшение: ${pj.name} (уровень ${s.rd.upg[pj.id]}).`,'good');pendingToasts.push('🔧 '+pj.name+' ★'+s.rd.upg[pj.id]);}
     else if(pj.kind==='study')studyDone(s,pj);
     else if(pj.kind==='eq')eqDone(s,pj);
     else{s.rd.early.push(pj.id);addLog(`КБ построило прототип: ${pj.name} — на ${pj.yrs} г. раньше рынка!`,'good');pendingToasts.push('🔬 Прототип: '+pj.name);
-      try{const px=byId(ENGINES,pj.id);if(px&&!px.own){const top=frameTop(s,!!px.moto,null);if(px.hp>top)addLog(`Под «${pj.name}» у вас пока нет рамы: мотор даёт ${Math.round(px.hp)} л.с., самая крепкая рама держит ${Math.round(top)}. Нужен прототип рамы или её улучшение в КБ — в конструкторе мотор виден с этой пометкой.`,'bad');}}catch(_){}   // 0.60: «изобрели, но недоступны» — причина сразу
-      if(PART_HIST[pj.id]||REELS['part:'+pj.id]){const h=PART_HIST[pj.id];let X=null;try{const px=ALL_PARTS().find(q=>q.id===pj.id);X={wk:partWiki(pj.id),why:px?partWhy(s,px):''};}catch(_){}
+      try{const px=byId(ENGINES,pj.id);if(px&&!px.own){const top=frameTop(s,!!px.moto,null);if(px.hp>top)addLog(`Под «${pj.name}» у вас пока нет рамы: мотор даёт ${Math.round(px.hp)} л.с., самая крепкая рама держит ${Math.round(top)}. Нужен прототип рамы или её улучшение в КБ — в конструкторе мотор виден с этой пометкой.`,'bad');}}catch(_){errQuiet(_);}   // 0.60: «изобрели, но недоступны» — причина сразу
+      if(PART_HIST[pj.id]||REELS['part:'+pj.id]){const h=PART_HIST[pj.id];let X=null;try{const px=ALL_PARTS().find(q=>q.id===pj.id);X={wk:partWiki(pj.id),why:px?partWhy(s,px):''};}catch(_){errQuiet(_);}
         reelOffer(s,'part:'+pj.id,'Прототип готов: '+pj.name,`На ${pj.yrs} ${plural(pj.yrs,'год','года','лет')} раньше рынка`,h?`В истории такую деталь первыми сделали ${h[1]} в ${h[0]} году. Поставьте её на новую модель — и «${s.company}» опередит историю.`:`Поставщики предложат такую деталь только через ${pj.yrs} ${plural(pj.yrs,'год','года','лет')}. Поставьте её на новую модель — покупатели заметят разницу первыми.`,X);}}
     return false;});}
   // 0.34: куда ушли места на линии в этом месяце — проданные машины, мотоциклы, на склад, заказы, армия (карточка «Мощности»)
@@ -217,7 +217,7 @@ function step(){
   seasonTick(s);
   checkAch();checkMilestones(s);
   // 0.21: перерасход покрывает банк — в пределах кредитного лимита (в кризис лимит урезан, а в панику кредит закрыт)
-  autoCredit(s);try{dealerFit(s);}catch(_){}
+  autoCredit(s);try{dealerFit(s);}catch(_){errQuiet(_);}
   if(s.cash<0&&s.cash>=-debtLimit(s))addLog(`Касса в минусе на ${money(-s.cash)}: ${loanOpen(s)?'кредитный лимит банка исчерпан':creditState(s).t.toLowerCase()} — это долг поставщикам и рабочим (до банкротства ${money(debtLimit(s)+s.cash)}). Сократите расходы и выпуск.`,'bad');
   // склад растёт — подсказка раз в полгода
   act.forEach(md=>{if(stockWarn(md)&&mi(s)-(md.stockSaid||-99)>=6){md.stockSaid=mi(s);addLog(`На складе «${md.name}» — ${fmtN(md.stock)} машин без покупателей. Снизьте выпуск или цену.`,'bad');pendingToasts.push('📦 Склад растёт: «'+md.name+'»');}});

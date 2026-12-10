@@ -47,14 +47,14 @@ function allTitles(){const t=new Set();Object.values(DRIVER_WIKI).forEach(x=>t.a
   if(typeof AIR_IMG!=='undefined'){Object.values(AIR_IMG).forEach(x=>t.add(x));Object.values(ACOMPS).flat().forEach(c=>{if(c.wiki)t.add(c.wiki);(c.models||[]).forEach(m=>m[2]&&t.add(m[2]));});AIR_PILOTS.forEach(p=>p.wiki&&t.add(p.wiki));AIR_EV.forEach(e=>e.h&&e.h[1]&&t.add(AIR_IMG[e.h[1]]||e.h[1]));}
   // 0.41: кто вручал призы — портреты учредителей кубков (02b-awards.js)
   if(typeof AWARDS!=='undefined'){Object.values(AWARDS).forEach(a=>a.byWiki&&t.add(a.byWiki));Object.values(AW_CLUB).forEach(a=>a.byWiki&&t.add(a.byWiki));AIR_AWARDS.forEach(([,a])=>a.byWiki&&t.add(a.byWiki));
-    if(typeof SHOW_AWARDS!=='undefined')Object.values(SHOW_AWARDS).forEach(f=>[1900,1925].forEach(y=>{try{const a=f(y);if(a&&a.byWiki)t.add(a.byWiki);}catch(_){}}));}
+    if(typeof SHOW_AWARDS!=='undefined')Object.values(SHOW_AWARDS).forEach(f=>[1900,1925].forEach(y=>{try{const a=f(y);if(a&&a.byWiki)t.add(a.byWiki);}catch(_){errQuiet(_);}}));}
   return [...t];}
 /* 0.37: фото из сборки (img/manifest.js) — не повод не спрашивать Википедию о новых статьях: героях России, авиаторах, аэропланах.
    Спрашиваем только то, чего нет в сборке; ответ помним неделю вместе со списком спрошенного (новая версия игры — новые статьи — спросим их) */
 async function loadImages(){
   if(imgTried)return;imgTried=true;
   const all=allTitles().filter(t=>!/^x:/.test(t));   // 0.36: «x:…» — свои снимки из сборки, не статьи Википедии
-  let prev=null;try{const c=JSON.parse(localStorage.getItem('avt-img')||'null');if(c&&c.v===6&&Date.now()-c.t<7*864e5){prev=c;Object.assign(IMG,c.map);fixPhotos();const A=new Set(c.ask||[]);if(all.every(t=>IMG[t]||A.has(t)))return;}}catch(e){}
+  let prev=null;try{const c=JSON.parse(localStorage.getItem('avt-img')||'null');if(c&&c.v===6&&Date.now()-c.t<7*864e5){prev=c;Object.assign(IMG,c.map);fixPhotos();const A=new Set(c.ask||[]);if(all.every(t=>IMG[t]||A.has(t)))return;}}catch(e){errQuiet(e);}
   try{
     const titles=all.filter(t=>!IMG[t]),map={};if(!titles.length)return;
     for(let i=0;i<titles.length;i+=40){
@@ -78,9 +78,9 @@ async function loadImages(){
       Object.values(q.pages||{}).forEach(pg=>{const ii=pg.imageinfo&&pg.imageinfo[0];if(!ii||!ii.thumburl)return;const ts=byFile[norm[pg.title]||pg.title]||byFile[pg.title]||[];ts.forEach(t=>map[t]={src:ii.thumburl,file:pg.title.replace(/^File:/,'')});});}
     for(const t in PHOTO_FILE)if(PHOTO_FILE[t]===null)delete map[t];
     Object.assign(IMG,map);
-    try{localStorage.setItem('avt-img',JSON.stringify({v:6,t:prev?prev.t:Date.now(),map:{...(prev?prev.map:{}),...map},ask:[...new Set([...(prev&&prev.ask||[]),...titles])]}));}catch(e){}
+    try{localStorage.setItem('avt-img',JSON.stringify({v:6,t:prev?prev.t:Date.now(),map:{...(prev?prev.map:{}),...map},ask:[...new Set([...(prev&&prev.ask||[]),...titles])]}));}catch(e){errQuiet(e);}
     if(G)render();
-  }catch(e){}
+  }catch(e){errQuiet(e);}
 }
 const credit=im=>`<a class="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(im.file)}" target="_blank" rel="noopener">Фото: Wikimedia Commons</a>`;
 function photoHTML(title){const im=title&&IMG[title];return im?`<div class="photo"><img src="${im.src}" alt="" loading="lazy" referrerpolicy="no-referrer">${credit(im)}</div>`:'';}

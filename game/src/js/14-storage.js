@@ -11,30 +11,28 @@ function slotDbDel(k){return slotDb().then(db=>new Promise(ok=>{if(!db){ok(false
 function slotDbAll(){return slotDb().then(db=>new Promise(ok=>{if(!db){ok({});return;}try{const out={},tx=db.transaction('slots','readonly'),st=tx.objectStore('slots'),req=st.openCursor();req.onsuccess=()=>{const c=req.result;if(c){out[c.key]=c.value;c.continue();}else ok(out);};req.onerror=()=>ok(out);}catch(e){ok({});}}));}
 // при старте: слоты из базы — в память; старые слоты из localStorage — в базу
 function slotsInit(){return slotDbAll().then(all=>{for(const k in all)SLOT_MEM[k]=all[k];
-  SLOTS.forEach(k=>{if(k==='auto')return;try{const t=localStorage.getItem(slotKey(k));if(t&&!SLOT_MEM[k]){SLOT_MEM[k]=t;slotDbPut(k,t).then(okk=>{if(okk)try{localStorage.removeItem(slotKey(k));}catch(_){}});}}catch(_){}});
-  if(typeof slotsReady==='function')try{slotsReady();}catch(_){}}).catch(()=>{});}
+  SLOTS.forEach(k=>{if(k==='auto')return;try{const t=localStorage.getItem(slotKey(k));if(t&&!SLOT_MEM[k]){SLOT_MEM[k]=t;slotDbPut(k,t).then(okk=>{if(okk)try{localStorage.removeItem(slotKey(k));}catch(_){errQuiet(_);}});}}catch(_){errQuiet(_);}});
+  if(typeof slotsReady==='function')try{slotsReady();}catch(_){errQuiet(_);}}).catch(()=>{});}
 let SAVE_WARN73=0;/* 0.73 (аудит, SAVE-02): автосохранение молча глотало ошибку записи — игрок узнавал о ней, потеряв партию. Теперь — предупреждение (раз за запуск) */
-function save(){if(!G)return;try{localStorage.setItem(slotKey('auto'),JSON.stringify(G));localStorage.setItem(SAVE_PREFIX+'last','auto');SAVE_WARN73=0;}catch(e){if(!SAVE_WARN73){SAVE_WARN73=1;try{if(typeof toast==='function')toast('Автосохранение не записалось: в памяти браузера нет места. Откройте сохранения в меню ☰ и скопируйте код сохранения — так партия не пропадёт.');}catch(_){}}}}
-function saveTo(k){if(!G)return false;try{G.savedAt=Date.now();const txt=JSON.stringify(G);if(k==='auto'){localStorage.setItem(slotKey(k),txt);}else{SLOT_MEM[k]=txt;slotDbPut(k,txt).then(ok=>{if(!ok)try{localStorage.setItem(slotKey(k),txt);}catch(_){try{if(typeof toast==='function')toast('Сохранение не записалось: в памяти браузера нет места. Партия цела, но этот слот пропадёт, когда вы закроете игру.');}catch(__){}}});}/* 0.72 (аудит): о неудаче записи слота игрок теперь узнаёт */
-  try{localStorage.setItem(SAVE_PREFIX+'last',k);}catch(_){}return true;}catch(e){return false;}}
-function slotRaw(k){try{const t=k==='auto'?localStorage.getItem(slotKey(k)):(SLOT_MEM[k]||localStorage.getItem(slotKey(k)));const x=JSON.parse(t||'null');if(x&&x.v===8)return x;}catch(e){}return null;}
+function save(){if(!G)return;try{localStorage.setItem(slotKey('auto'),JSON.stringify(G));localStorage.setItem(SAVE_PREFIX+'last','auto');SAVE_WARN73=0;}catch(e){if(!SAVE_WARN73){SAVE_WARN73=1;try{if(typeof toast==='function')toast('Автосохранение не записалось: в памяти браузера нет места. Откройте сохранения в меню ☰ и скопируйте код сохранения — так партия не пропадёт.');}catch(_){errQuiet(_);}}}}
+function saveTo(k){if(!G)return false;try{G.savedAt=Date.now();const txt=JSON.stringify(G);if(k==='auto'){localStorage.setItem(slotKey(k),txt);}else{SLOT_MEM[k]=txt;slotDbPut(k,txt).then(ok=>{if(!ok)try{localStorage.setItem(slotKey(k),txt);}catch(_){try{if(typeof toast==='function')toast('Сохранение не записалось: в памяти браузера нет места. Партия цела, но этот слот пропадёт, когда вы закроете игру.');}catch(__){errQuiet(__);}}});}/* 0.72 (аудит): о неудаче записи слота игрок теперь узнаёт */
+  try{localStorage.setItem(SAVE_PREFIX+'last',k);}catch(_){errQuiet(_);}return true;}catch(e){return false;}}
+function slotRaw(k){try{const t=k==='auto'?localStorage.getItem(slotKey(k)):(SLOT_MEM[k]||localStorage.getItem(slotKey(k)));const x=JSON.parse(t||'null');if(x&&x.v===8)return x;}catch(e){errQuiet(e);}return null;}
 function slotInfo(k){const x=slotRaw(k);return x?{company:x.company,y:x.y,m:x.m,cash:x.cash,pioneer:x.pioneer,country:x.country,over:x.over,at:x.savedAt,dir:x.lines&&!x.lines.car&&x.lines.air?'air':x.lines&&!x.lines.car&&x.lines.moto?'moto':'car'}:null;}
-function loadSlot(k){const x=slotRaw(k);if(!x)return false;G=migrate(x);try{racerBrandLink();}catch(_){}return true;}
-function deleteSlot(k){delete SLOT_MEM[k];try{localStorage.removeItem(slotKey(k));}catch(e){}slotDbDel(k);}
+function loadSlot(k){const x=slotRaw(k);if(!x)return false;G=migrate(x);try{racerBrandLink();}catch(_){errQuiet(_);}return true;}
+function deleteSlot(k){delete SLOT_MEM[k];try{localStorage.removeItem(slotKey(k));}catch(e){errQuiet(e);}slotDbDel(k);}
 // код сохранения: gzip + base64 (CompressionStream есть в Chrome/WebView с 2020 года; без него — просто base64)
-function saveCode(){if(!G)return Promise.resolve('');const txt=JSON.stringify(G),b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);};
-  const raw=new TextEncoder().encode(txt);if(typeof CompressionStream==='undefined')return Promise.resolve('AVT1:'+b64(raw));
-  return new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(ab=>'AVTZ:'+b64(new Uint8Array(ab))).catch(()=>'AVT1:'+b64(raw));}
+function saveCode(){return G?codeOfText(JSON.stringify(G)):Promise.resolve('');}   // 0.80: сам код — codeOfText (14b-savecode80.js), он же для любого слота
 function loadCode(code){code=String(code||'').trim();const m=/^(AVT1|AVTZ):([A-Za-z0-9+/=\s]+)$/.exec(code);if(!m)return Promise.resolve(false);
   let u8;try{const bin=atob(m[2].replace(/\s+/g,''));u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);}catch(e){return Promise.resolve(false);}
-  const parse=txt=>{try{const x=JSON.parse(txt);if(!x||x.v!==8)return false;G=migrate(x);try{racerBrandLink();}catch(_){}return true;}catch(e){return false;}};
+  const parse=txt=>{try{const x=JSON.parse(txt);if(!x||x.v!==8)return false;G=migrate(x);try{racerBrandLink();}catch(_){errQuiet(_);}return true;}catch(e){return false;}};
   if(m[1]==='AVT1')return Promise.resolve(parse(new TextDecoder().decode(u8)));
   if(typeof DecompressionStream==='undefined')return Promise.resolve(false);
   return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(parse).catch(()=>false);}
 function migrate(x){
-  try{xlFold(x);}catch(_){}/* 0.60: «свои линии» 0.51 упразднены — их места возвращаются общему заводу */
-  try{ownSync(x);}catch(_){}/* 0.51, этап 4в: свои узлы партии — в реестр, чтобы их находили модели */
-  try{(x.models||[]).forEach(m=>{if(bodyTrk(m)&&!(byId(TYRES,m.w)||{}).trk){const y0=1895+Math.floor((m.launched||0)/12);m.w=y0>=1932&&x.y>=1932?'wt2':'wt1';}});}catch(_){}/* 0.61: трактор и танки из прежних партий — на гусеницы своего года */
+  try{xlFold(x);}catch(_){errQuiet(_);}/* 0.60: «свои линии» 0.51 упразднены — их места возвращаются общему заводу */
+  try{ownSync(x);}catch(_){errQuiet(_);}/* 0.51, этап 4в: свои узлы партии — в реестр, чтобы их находили модели */
+  try{(x.models||[]).forEach(m=>{if(bodyTrk(m)&&!(byId(TYRES,m.w)||{}).trk){const y0=1895+Math.floor((m.launched||0)/12);m.w=y0>=1932&&x.y>=1932?'wt2':'wt1';}});}catch(_){errQuiet(_);}/* 0.61: трактор и танки из прежних партий — на гусеницы своего года */
   x.tech=x.tech||{};x.dealers=x.dealers||{[x.country]:1};x.capBuild=x.capBuild||[];x.peak=x.peak||{year:0,share:{}};x.firsts=x.firsts||{};x.titles=x.titles||[];
   x.season=x.season||{};x.cres=x.cres||{};x.rdept=x.rdept||0;x.contracts=x.contracts||{};x.hist.share=x.hist.share||[];x.pw=x.pw||{};x.drivers=x.drivers||[];
   x.models.forEach(m=>{if(m.plan===undefined)m.plan='auto';if(m.backlog===undefined)m.backlog=0;if(m.fc===undefined)m.fc=m.lastDem||0;
@@ -78,4 +76,4 @@ function cont60(x){if(!x||!x.over||x.mode==='racer'||x.soldTo||!(x.y>=END_OLD&&x
   x.over=false;x.final30=x.final||null;delete x.final;x.fameSaved=0;x.pending=(x.pending||[]).filter(p=>!(p.choices||[]).some(c=>c[1]==='final'));x.cont60=x.y;return true;}
 function hasOldSave(){try{return !!localStorage.getItem('avtoimperia-v3');}catch(e){return false;}}
 function fameList(){try{return JSON.parse(localStorage.getItem(SAVE_PREFIX+'fame')||'[]');}catch(e){return [];}}
-function fameAdd(e){const L=fameList();e.at=Date.now();L.push(e);L.sort((a,b)=>b.score-a.score);try{localStorage.setItem(SAVE_PREFIX+'fame',JSON.stringify(L.slice(0,20)));}catch(_){}}
+function fameAdd(e){const L=fameList();e.at=Date.now();L.push(e);L.sort((a,b)=>b.score-a.score);try{localStorage.setItem(SAVE_PREFIX+'fame',JSON.stringify(L.slice(0,20)));}catch(_){errQuiet(_);}}

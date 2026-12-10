@@ -1,0 +1,169 @@
+key	id	year	game_month	country	type	km	track	name	winner_in_game	major
+ardennes-1902	ardennes	1902	7	intl	circuit	512		Арденнский круг		
+gb1903-1903	gb1903	1903	7	uk	circuit	528		Кубок Гордона Беннетта: Ирландия	Камиль Женатци (Mercedes)	1
+ardennes-1903	ardennes	1903	7	intl	circuit	512		Арденнский круг		
+gb1904-1904	gb1904	1904	6	de	circuit	510		Кубок Гордона Беннетта: Таунус	Леон Тери (Richard-Brasier)	1
+ardennes-1904	ardennes	1904	7	intl	circuit	512		Арденнский круг		
+gb1905-1905	gb1905	1905	7	fr	circuit	550		Кубок Гордона Беннетта: Овернь	Леон Тери (Richard-Brasier)	1
+ardennes-1905	ardennes	1905	7	intl	circuit	512		Арденнский круг		
+tt-1905	tt	1905	9	uk	circuit	335		Турист Трофи	Джон Нейпир (Arrol-Johnston)	
+gpacf-1906	gpacf	1906	6	fr	circuit	1238		Гран-при Франции	Ференц Шиз (Renault)	1
+ardennes-1906	ardennes	1906	7	intl	circuit	512		Арденнский круг		
+tt-1906	tt	1906	9	uk	circuit	335		Турист Трофи		
+kaiser-1907	kaiser	1907	6	de	circuit	470		Кайзерпрайс	Феличе Надзаро (Fiat)	1
+gpacf-1907	gpacf	1907	6	fr	circuit	1238		Гран-при Франции		1
+ardennes-1907	ardennes	1907	7	intl	circuit	512		Арденнский круг		
+tt-1907	tt	1907	9	uk	circuit	335		Турист Трофи		
+x24910-1907	x24910	1907	9	it	circuit	450		Кубок Флорио	Фердинандо Минойя (Isotta Fraschini)	1
+x69903-1907	x69903	1907	11	it	circuit	450		Кубок скорости (Coppa della Velocità)	Алессандро Каньо (Itala)	
+gpacf-1908	gpacf	1908	6	fr	circuit	1238		Гран-при Франции		1
+tt-1908	tt	1908	9	uk	circuit	335		Турист Трофи		
+x24910-1908	x24910	1908	9	it	circuit	450		Кубок Флорио	Феличе Надзаро (Fiat)	1
+x38020-1911	x38020	1911	7	fr	circuit	600		Гран-при Франции (Автоклуб Сарты)	Виктор Эмери (Fiat S61)	1
+dieppe-1912	dieppe	1912	6	fr	circuit	1540		Гран-при Франции: Дьепп	Жорж Буайо (Peugeot)	1
+x13597-1912	x13597	1912	9	fr	circuit	450		Кубок Сарты	Жюль Гу (Peugeot L76)	
+gpacf-1913	gpacf	1913	6	fr	circuit	1238		Гран-при Франции		1
+x87929-1913	x87929	1913	6	intl	circuit	600		Гран-при Испании	Карлос де Саламанка (Rolls-Royce Silver Ghost)	1
+x38020-1913	x38020	1913	8	fr	circuit	600		Гран-при Франции (Автоклуб Сарты)	Поль Бабло (Delage Type Y)	1
+x2844-1914	x2844	1914	4	intl	circuit	600		Гран-при России	Вилли Шолль (Benz)	1
+x24910-1914	x24910	1914	5	it	circuit	450		Кубок Флорио	Феличе Надзаро (Nazzaro)	1
+lyon1914-1914	lyon1914	1914	7	fr	circuit	753		Гран-при Франции: Лион	Кристиан Лаутеншлагер (Mercedes)	1
+tt-1914	tt	1914	9	uk	circuit	335		Турист Трофи		
+x44688-1920	x44688	1920	6	it	circuit	450		Круг Муджелло	Джузеппе Кампари (Alfa Romeo 40-60)	
+lm1921-1921	lm1921	1921	7	fr	circuit	517		Гран-при Франции: Ле-Ман	Джимми Мёрфи (Duesenberg)	1
+brescia-1921	brescia	1921	9	it	circuit	519		Гран-при Италии: Брешиа	Жюль Гу (Ballot)	1
+x15626-1921	x15626	1921	9	it	circuit	600		Гран-при вуатюреток	Эрнест Фридерик (Bugatti Type 13) — Bugatti заняли 1–4 места, отсюда прозвище «Brescia»	1
+x59677-1921	x59677	1921	10	uk	circuit	450		JCC 200 миль	Генри Сигрейв (Talbot-Darracq)	
+gpacf-1922	gpacf	1922	6	fr	circuit	1238		Гран-при Франции		1
+monza1922-1922	monza1922	1922	9	it	circuit	800	monza	Гран-при Италии: Монца	Пьетро Бордино (Fiat)	1
+tt-1922	tt	1922	9	uk	circuit	335		Турист Трофи		
+x24910-1922	x24910	1922	11	it	circuit	450		Кубок Флорио	Андре Буайо (Peugeot)	1
+x95919-1923	x95919	1923	4	it	circuit	450		Круг Савио	Энцо Феррари (Alfa Romeo RLTF)	
+gpacf-1923	gpacf	1923	6	fr	circuit	1238		Гран-при Франции		1
+x79680-1923	x79680	1923	7	intl	circuit	600		Гран-при Сан-Себастьяна	Альбер Гюйо (Rolland-Pilain)	1
+itgp-1923	itgp	1923	9	it	circuit	800	monza	Гран-при Италии		1
+x87929-1923	x87929	1923	10	intl	circuit	600		Гран-при Испании	Альбер Диво (Sunbeam)	1
+europe1924-1924	europe1924	1924	8	fr	circuit	810		Гран-при Европы: Лион	Джузеппе Кампари (Alfa Romeo P2)	1
+itgp-1924	itgp	1924	9	it	circuit	800	monza	Гран-при Италии		1
+x79680-1924	x79680	1924	9	intl	circuit	600		Гран-при Сан-Себастьяна	Генри Сигрейв (Sunbeam)	1
+gpacf-1925	gpacf	1925	6	fr	circuit	1238		Гран-при Франции		1
+x80394-1925	x80394	1925	6	intl	circuit	600		Гран-при Европы (Бельгии)	Антонио Аскари (Alfa Romeo P2)	1
+itgp-1925	itgp	1925	9	it	circuit	800	monza	Гран-при Италии		1
+x79680-1925	x79680	1925	9	intl	circuit	600		Гран-при Сан-Себастьяна	Альбер Диво / Андре Морель (Delage 2LCV)	1
+gpacf-1926	gpacf	1926	6	fr	circuit	1238		Гран-при Франции		1
+x81442-1926	x81442	1926	7	intl	circuit	600		Гран-при Европы	Жюль Гу (Bugatti T39A)	1
+x87929-1926	x87929	1926	7	intl	circuit	600		Гран-при Испании	Мео Костантини (Bugatti T35)	1
+itgp-1926	itgp	1926	9	it	circuit	800	monza	Гран-при Италии		1
+eifel-1927	eifel	1927	4	de	circuit	300	nurb	Айфельреннен		
+nurb1927-1927	nurb1927	1927	4	de	circuit	509	nurb	Гран-при Германии: Нюрбургринг	Отто Мерц (Mercedes)	1
+x24910-1927	x24910	1927	5	fr	circuit	450		Кубок Флорио	Робер Лали (Ariès)	1
+gpacf-1927	gpacf	1927	6	fr	circuit	1238		Гран-при Франции		1
+x42022-1927	x42022	1927	6	it	circuit	600		Гран-при Рима	Тацио Нуволари (Bugatti T35)	1
+x79680-1927	x79680	1927	7	intl	circuit	600		Гран-при Сан-Себастьяна	Эмилио Матерасси (Bugatti T35C)	1
+x87929-1927	x87929	1927	7	intl	circuit	600		Гран-при Испании	Робер Бенуа (Delage 15-S8)	1
+itgp-1927	itgp	1927	9	it	circuit	800	monza	Гран-при Италии		1
+x30443-1927	x30443	1927	10	uk	circuit	600		Гран-при Великобритании	Робер Бенуа (Delage 15-S8)	1
+x18018-1927	x18018	1927	11	fr	circuit	600		Гран-при Марны	Филипп Этанселен (Bugatti T35B)	1
+eifel-1928	eifel	1928	2	de	circuit	300	nurb	Айфельреннен		
+x38768-1928	x38768	1928	3	intl	circuit	600		Гран-при Триполи	Тацио Нуволари (Bugatti T35C)	1
+gpacf-1928	gpacf	1928	6	fr	circuit	1238		Гран-при Франции		1
+x42022-1928	x42022	1928	6	it	circuit	600		Гран-при Рима	Луи Широн (Bugatti T35C)	1
+degp-1928	degp	1928	7	de	circuit	509	nurb	Гран-при Германии		1
+x79680-1928	x79680	1928	7	intl	circuit	600		Гран-при Сан-Себастьяна (Испании)	Луи Широн (Bugatti T35C)	1
+tt-1928	tt	1928	9	uk	circuit	335		Турист Трофи		
+itgp-1928	itgp	1928	9	it	circuit	800	monza	Гран-при Италии		1
+monaco-1929	monaco	1929	4	intl	circuit	318	monaco	Гран-при Монако	«Уильямс» (Bugatti Type 35B)	1
+x42022-1929	x42022	1929	5	it	circuit	600		Гран-при Рима	Акилле Варци (Alfa Romeo P2)	1
+gpacf-1929	gpacf	1929	6	fr	circuit	1238		Гран-при Франции		1
+degp-1929	degp	1929	7	de	circuit	509	nurb	Гран-при Германии		1
+x87929-1929	x87929	1929	7	intl	circuit	600		Гран-при Испании	Луи Широн (Bugatti T35B)	1
+itgp-1929	itgp	1929	9	it	circuit	800	monza	Гран-при Италии		1
+x6663-1929	x6663	1929	9	it	circuit	600		Гран-при Монцы	Акилле Варци (Alfa Romeo P2)	1
+eifel-1929	eifel	1929	10	de	circuit	300	nurb	Айфельреннен		
+x22765-1929	x22765	1929	10	intl	circuit	600		Гран-при Ирландии	Борис Ивановский (Alfa Romeo 6C)	1
+tt-1929	tt	1929	11	uk	circuit	335		Турист Трофи		
+monaco-1930	monaco	1930	4	intl	circuit	318	monaco	Гран-при Монако		1
+begp-1930	begp	1930	7	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1930	gpacf	1930	9	fr	circuit	500		Гран-при Франции		1
+tt-1930	tt	1930	9	uk	circuit	335		Турист Трофи		
+czgp-1930	czgp	1930	9	intl	circuit	495		Гран-при Масарика	Хайнрих-Йоахим фон Морген и Герман цу Лейнинген (Bugatti)	1
+monaco-1931	monaco	1931	4	intl	circuit	318	monaco	Гран-при Монако		1
+gpacf-1931	gpacf	1931	6	fr	circuit	500		Гран-при Франции		1
+degp-1931	degp	1931	7	de	circuit	509	nurb	Гран-при Германии		1
+begp-1931	begp	1931	7	intl	circuit	500		Гран-при Бельгии		1
+itgp-1931	itgp	1931	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1931	czgp	1931	9	intl	circuit	495		Гран-при Масарика		1
+monaco-1932	monaco	1932	4	intl	circuit	318	monaco	Гран-при Монако		1
+gpacf-1932	gpacf	1932	7	fr	circuit	500		Гран-при Франции		1
+degp-1932	degp	1932	7	de	circuit	509	nurb	Гран-при Германии		1
+itgp-1932	itgp	1932	9	it	circuit	500	monza	Гран-при Италии		1
+tt-1932	tt	1932	9	uk	circuit	335		Турист Трофи		
+czgp-1932	czgp	1932	9	intl	circuit	495		Гран-при Масарика		1
+monaco-1933	monaco	1933	4	intl	circuit	318	monaco	Гран-при Монако		1
+tripoli-1933	tripoli	1933	5	intl	circuit	524		Гран-при Триполи	Акилле Варци (Bugatti)	1
+gpacf-1933	gpacf	1933	6	fr	circuit	500		Гран-при Франции		1
+begp-1933	begp	1933	7	intl	circuit	500		Гран-при Бельгии		1
+segp-1933	segp	1933	8	intl	circuit	356		Гран-при Швеции	Антонио Бривио (Alfa Romeo)	1
+itgp-1933	itgp	1933	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1933	czgp	1933	9	intl	circuit	495		Гран-при Масарика		1
+monaco-1934	monaco	1934	4	intl	circuit	318	monaco	Гран-при Монако		1
+tripoli-1934	tripoli	1934	5	intl	circuit	524		Гран-при Триполи		1
+gpacf-1934	gpacf	1934	7	fr	circuit	500		Гран-при Франции		1
+degp-1934	degp	1934	7	de	circuit	509	nurb	Гран-при Германии		1
+begp-1934	begp	1934	7	intl	circuit	500		Гран-при Бельгии		1
+swissgp-1934	swissgp	1934	8	intl	circuit	509		Гран-при Швейцарии	Ханс Штук (Auto Union)	1
+itgp-1934	itgp	1934	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1934	czgp	1934	9	intl	circuit	495		Гран-при Масарика		1
+monaco-1935	monaco	1935	4	intl	circuit	318	monaco	Гран-при Монако		1
+tripoli-1935	tripoli	1935	5	intl	circuit	524		Гран-при Триполи		1
+gpacf-1935	gpacf	1935	6	fr	circuit	500		Гран-при Франции		1
+degp-1935	degp	1935	7	de	circuit	509	nurb	Гран-при Германии		1
+begp-1935	begp	1935	7	intl	circuit	500		Гран-при Бельгии		1
+swissgp-1935	swissgp	1935	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1935	itgp	1935	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1935	czgp	1935	9	intl	circuit	495		Гран-при Масарика		1
+monaco-1936	monaco	1936	4	intl	circuit	318	monaco	Гран-при Монако		1
+tripoli-1936	tripoli	1936	5	intl	circuit	524		Гран-при Триполи		1
+gpacf-1936	gpacf	1936	6	fr	circuit	500		Гран-при Франции		1
+degp-1936	degp	1936	7	de	circuit	509	nurb	Гран-при Германии		1
+swissgp-1936	swissgp	1936	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1936	itgp	1936	9	it	circuit	500	monza	Гран-при Италии		1
+tripoli-1937	tripoli	1937	5	intl	circuit	524		Гран-при Триполи		1
+gpacf-1937	gpacf	1937	7	fr	circuit	500		Гран-при Франции		1
+degp-1937	degp	1937	7	de	circuit	509	nurb	Гран-при Германии		1
+begp-1937	begp	1937	7	intl	circuit	500		Гран-при Бельгии		1
+monaco-1937	monaco	1937	8	intl	circuit	318	monaco	Гран-при Монако		1
+swissgp-1937	swissgp	1937	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1937	itgp	1937	9	it	circuit	500		Гран-при Италии		1
+czgp-1937	czgp	1937	9	intl	circuit	495		Гран-при Масарика		1
+tripoli-1938	tripoli	1938	5	intl	circuit	524		Гран-при Триполи		1
+gpacf-1938	gpacf	1938	7	fr	circuit	500		Гран-при Франции		1
+degp-1938	degp	1938	7	de	circuit	509	nurb	Гран-при Германии		1
+swissgp-1938	swissgp	1938	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1938	itgp	1938	9	it	circuit	500	monza	Гран-при Италии		1
+tt-1938	tt	1938	9	uk	circuit	335		Турист Трофи		
+tripoli-1939	tripoli	1939	5	intl	circuit	524		Гран-при Триполи		1
+begp-1939	begp	1939	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1939	gpacf	1939	7	fr	circuit	500		Гран-при Франции		1
+degp-1939	degp	1939	7	de	circuit	509	nurb	Гран-при Германии		1
+swissgp-1939	swissgp	1939	8	intl	circuit	509		Гран-при Швейцарии		1
+tripoli-1940	tripoli	1940	5	intl	circuit	524		Гран-при Триполи		1
+begp-1946	begp	1946	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1947	gpacf	1947	6	fr	circuit	500		Гран-при Франции		1
+begp-1947	begp	1947	6	intl	circuit	500		Гран-при Бельгии		1
+swissgp-1947	swissgp	1947	6	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1947	itgp	1947	9	it	circuit	500		Гран-при Италии		1
+monaco-1948	monaco	1948	5	intl	circuit	318	monaco	Гран-при Монако		1
+gpacf-1948	gpacf	1948	7	fr	circuit	500		Гран-при Франции		1
+swissgp-1948	swissgp	1948	7	intl	circuit	509		Гран-при Швейцарии		1
+nlgp-1948	nlgp	1948	8	intl	circuit	400		Гран-при Зандворта	Принц Бира (Maserati)	1
+itgp-1948	itgp	1948	9	it	circuit	500		Гран-при Италии		1
+bgp-1948	bgp	1948	10	uk	circuit	400		Гран-при Великобритании	Луиджи Виллорези (Maserati)	1
+bgp-1949	bgp	1949	5	uk	circuit	400		Гран-при Великобритании		1
+begp-1949	begp	1949	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1949	gpacf	1949	7	fr	circuit	500		Гран-при Франции		1
+swissgp-1949	swissgp	1949	7	intl	circuit	509		Гран-при Швейцарии		1
+nlgp-1949	nlgp	1949	7	intl	circuit	400		Гран-при Зандворта		1
+segp-1949	segp	1949	8	intl	circuit	356		Гран-при Швеции		1
+itgp-1949	itgp	1949	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1949	czgp	1949	9	intl	circuit	495		Гран-при Масарика		1

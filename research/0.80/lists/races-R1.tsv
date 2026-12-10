@@ -1,0 +1,362 @@
+key	id	year	game_month	country	type	km	track	name	winner_in_game	major
+bgp-1950	bgp	1950	2	uk	circuit	400		Гран-при Великобритании		1
+monaco-1950	monaco	1950	5	intl	circuit	318	monaco	Гран-при Монако		1
+begp-1950	begp	1950	6	intl	circuit	500		Гран-при Бельгии		1
+swissgp-1950	swissgp	1950	6	intl	circuit	509		Гран-при Швейцарии		1
+gpacf-1950	gpacf	1950	7	fr	circuit	500		Гран-при Франции		1
+degp-1950	degp	1950	7	de	circuit	509	nurb	Гран-при Германии		1
+nlgp-1950	nlgp	1950	7	intl	circuit	400		Гран-при Нидерландов		1
+itgp-1950	itgp	1950	9	it	circuit	500	monza	Гран-при Италии		1
+swissgp-1951	swissgp	1951	5	intl	circuit	509		Гран-при Швейцарии		1
+begp-1951	begp	1951	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1951	gpacf	1951	7	fr	circuit	500		Гран-при Франции		1
+degp-1951	degp	1951	7	de	circuit	509	nurb	Гран-при Германии		1
+bgp-1951	bgp	1951	7	uk	circuit	400		Гран-при Великобритании		1
+nlgp-1951	nlgp	1951	8	intl	circuit	400		Гран-при Нидерландов		1
+itgp-1951	itgp	1951	9	it	circuit	500	monza	Гран-при Италии		1
+esgp-1951	esgp	1951	10	intl	circuit	440		Гран-при Испании		1
+swissgp-1952	swissgp	1952	5	intl	circuit	509		Гран-при Швейцарии		1
+monaco-1952	monaco	1952	6	intl	circuit	318	monaco	Гран-при Монако		1
+begp-1952	begp	1952	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1952	gpacf	1952	7	fr	circuit	500		Гран-при Франции		1
+bgp-1952	bgp	1952	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1952	degp	1952	8	de	circuit	509	nurb	Гран-при Германии		1
+nlgp-1952	nlgp	1952	8	intl	circuit	400		Гран-при Нидерландов		1
+itgp-1952	itgp	1952	9	it	circuit	500	monza	Гран-при Италии		1
+argp-1953	argp	1953	1	intl	circuit	380		Гран-при Аргентины	Альберто Аскари (Ferrari)	1
+begp-1953	begp	1953	6	intl	circuit	500		Гран-при Бельгии		1
+nlgp-1953	nlgp	1953	6	intl	circuit	400		Гран-при Нидерландов		1
+gpacf-1953	gpacf	1953	7	fr	circuit	500		Гран-при Франции		1
+bgp-1953	bgp	1953	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1953	degp	1953	8	de	circuit	509	nurb	Гран-при Германии		1
+swissgp-1953	swissgp	1953	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1953	itgp	1953	9	it	circuit	500	monza	Гран-при Италии		1
+argp-1954	argp	1954	1	intl	circuit	380		Гран-при Аргентины		1
+begp-1954	begp	1954	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1954	gpacf	1954	7	fr	circuit	500		Гран-при Франции		1
+bgp-1954	bgp	1954	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1954	degp	1954	8	de	circuit	509	nurb	Гран-при Германии		1
+swissgp-1954	swissgp	1954	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1954	itgp	1954	9	it	circuit	500	monza	Гран-при Италии		1
+esgp-1954	esgp	1954	10	intl	circuit	440		Гран-при Испании		1
+argp-1955	argp	1955	1	intl	circuit	380		Гран-при Аргентины		1
+monaco-1955	monaco	1955	5	intl	circuit	318	monaco	Гран-при Монако		1
+begp-1955	begp	1955	6	intl	circuit	500		Гран-при Бельгии		1
+nlgp-1955	nlgp	1955	6	intl	circuit	400		Гран-при Нидерландов		1
+bgp-1955	bgp	1955	7	uk	circuit	400		Гран-при Великобритании		1
+itgp-1955	itgp	1955	9	it	circuit	500	monza	Гран-при Италии		1
+argp-1956	argp	1956	1	intl	circuit	380		Гран-при Аргентины		1
+monaco-1956	monaco	1956	5	intl	circuit	318	monaco	Гран-при Монако		1
+begp-1956	begp	1956	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1956	gpacf	1956	7	fr	circuit	500		Гран-при Франции		1
+bgp-1956	bgp	1956	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1956	degp	1956	8	de	circuit	509	nurb	Гран-при Германии		1
+itgp-1956	itgp	1956	9	it	circuit	500	monza	Гран-при Италии		1
+argp-1957	argp	1957	1	intl	circuit	380		Гран-при Аргентины		1
+monaco-1957	monaco	1957	5	intl	circuit	318	monaco	Гран-при Монако		1
+gpacf-1957	gpacf	1957	7	fr	circuit	500		Гран-при Франции		1
+bgp-1957	bgp	1957	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1957	degp	1957	8	de	circuit	509	nurb	Гран-при Германии		1
+itgp-1957	itgp	1957	9	it	circuit	500	monza	Гран-при Италии		1
+argp-1958	argp	1958	1	intl	circuit	380		Гран-при Аргентины		1
+nlgp-1958	nlgp	1958	4	intl	circuit	400		Гран-при Нидерландов		1
+monaco-1958	monaco	1958	5	intl	circuit	318	monaco	Гран-при Монако		1
+begp-1958	begp	1958	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1958	gpacf	1958	7	fr	circuit	500		Гран-при Франции		1
+bgp-1958	bgp	1958	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1958	degp	1958	8	de	circuit	509	nurb	Гран-при Германии		1
+ptgp-1958	ptgp	1958	8	intl	circuit	375		Гран-при Португалии		1
+itgp-1958	itgp	1958	9	it	circuit	500	monza	Гран-при Италии		1
+magp-1958	magp	1958	10	intl	circuit	400		Гран-при Марокко		1
+nlgp-1959	nlgp	1959	4	intl	circuit	400		Гран-при Нидерландов		1
+monaco-1959	monaco	1959	5	intl	circuit	318	monaco	Гран-при Монако		1
+gpacf-1959	gpacf	1959	7	fr	circuit	500		Гран-при Франции		1
+bgp-1959	bgp	1959	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1959	degp	1959	8	de	circuit	509		Гран-при Германии		1
+ptgp-1959	ptgp	1959	8	intl	circuit	375		Гран-при Португалии		1
+itgp-1959	itgp	1959	9	it	circuit	500	monza	Гран-при Италии		1
+usgp-1959	usgp	1959	12	us	circuit	350		Гран-при США		1
+argp-1960	argp	1960	2	intl	circuit	380		Гран-при Аргентины		1
+monaco-1960	monaco	1960	5	intl	circuit	318	monaco	Гран-при Монако		1
+begp-1960	begp	1960	6	intl	circuit	500		Гран-при Бельгии		1
+nlgp-1960	nlgp	1960	6	intl	circuit	400		Гран-при Нидерландов		1
+gpacf-1960	gpacf	1960	7	fr	circuit	500		Гран-при Франции		1
+degp-1960	degp	1960	7	de	circuit	509		Гран-при Германии		1
+bgp-1960	bgp	1960	7	uk	circuit	400		Гран-при Великобритании		1
+ptgp-1960	ptgp	1960	8	intl	circuit	375		Гран-при Португалии		1
+itgp-1960	itgp	1960	9	it	circuit	500	monza	Гран-при Италии		1
+usgp-1960	usgp	1960	11	us	circuit	350		Гран-при США		1
+monaco-1961	monaco	1961	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1961	begp	1961	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1961	bgp	1961	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1961	gpacf	1961	7	fr	circuit	320		Гран-при Франции		1
+degp-1961	degp	1961	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1961	itgp	1961	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1961	usgp	1961	10	us	circuit	320		Гран-при США		1
+monaco-1962	monaco	1962	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1962	begp	1962	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1962	bgp	1962	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1962	gpacf	1962	7	fr	circuit	320		Гран-при Франции		1
+degp-1962	degp	1962	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1962	itgp	1962	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1962	usgp	1962	10	us	circuit	320		Гран-при США		1
+monaco-1963	monaco	1963	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1963	begp	1963	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1963	bgp	1963	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1963	gpacf	1963	7	fr	circuit	320		Гран-при Франции		1
+degp-1963	degp	1963	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1963	itgp	1963	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1963	usgp	1963	10	us	circuit	320		Гран-при США		1
+monaco-1964	monaco	1964	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1964	begp	1964	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1964	bgp	1964	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1964	gpacf	1964	7	fr	circuit	320		Гран-при Франции		1
+degp-1964	degp	1964	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1964	itgp	1964	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1964	usgp	1964	10	us	circuit	320		Гран-при США		1
+monaco-1965	monaco	1965	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1965	begp	1965	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1965	bgp	1965	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1965	gpacf	1965	7	fr	circuit	320		Гран-при Франции		1
+degp-1965	degp	1965	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1965	itgp	1965	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1965	usgp	1965	10	us	circuit	320		Гран-при США		1
+monaco-1966	monaco	1966	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1966	begp	1966	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1966	bgp	1966	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1966	gpacf	1966	7	fr	circuit	320		Гран-при Франции		1
+degp-1966	degp	1966	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1966	itgp	1966	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1966	usgp	1966	10	us	circuit	320		Гран-при США		1
+monaco-1967	monaco	1967	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1967	begp	1967	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1967	bgp	1967	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1967	gpacf	1967	7	fr	circuit	320		Гран-при Франции		1
+degp-1967	degp	1967	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1967	itgp	1967	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1967	usgp	1967	10	us	circuit	320		Гран-при США		1
+monaco-1968	monaco	1968	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1968	begp	1968	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1968	bgp	1968	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1968	gpacf	1968	7	fr	circuit	320		Гран-при Франции		1
+degp-1968	degp	1968	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1968	itgp	1968	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1968	usgp	1968	10	us	circuit	320		Гран-при США		1
+monaco-1969	monaco	1969	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1969	bgp	1969	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1969	gpacf	1969	7	fr	circuit	320		Гран-при Франции		1
+degp-1969	degp	1969	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1969	itgp	1969	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1969	usgp	1969	10	us	circuit	320		Гран-при США		1
+monaco-1970	monaco	1970	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1970	begp	1970	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1970	bgp	1970	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1970	gpacf	1970	7	fr	circuit	320		Гран-при Франции		1
+degp-1970	degp	1970	8	de	circuit	310		Гран-при Германии		1
+itgp-1970	itgp	1970	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1970	usgp	1970	10	us	circuit	320		Гран-при США		1
+monaco-1971	monaco	1971	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1971	bgp	1971	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1971	gpacf	1971	7	fr	circuit	320		Гран-при Франции		1
+degp-1971	degp	1971	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1971	itgp	1971	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1971	usgp	1971	10	us	circuit	320		Гран-при США		1
+monaco-1972	monaco	1972	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1972	begp	1972	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1972	bgp	1972	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1972	gpacf	1972	7	fr	circuit	320		Гран-при Франции		1
+degp-1972	degp	1972	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1972	itgp	1972	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1972	usgp	1972	10	us	circuit	320		Гран-при США		1
+brgp-1973	brgp	1973	3	intl	circuit	310		Гран-при Бразилии	Эмерсон Фиттипальди (Lotus)	1
+monaco-1973	monaco	1973	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1973	begp	1973	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1973	bgp	1973	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1973	gpacf	1973	7	fr	circuit	320		Гран-при Франции		1
+degp-1973	degp	1973	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1973	itgp	1973	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1974	brgp	1974	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1974	monaco	1974	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1974	begp	1974	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1974	bgp	1974	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1974	gpacf	1974	7	fr	circuit	320		Гран-при Франции		1
+degp-1974	degp	1974	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1974	itgp	1974	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1974	usgp	1974	10	us	circuit	320		Гран-при США		1
+brgp-1975	brgp	1975	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1975	monaco	1975	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1975	begp	1975	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1975	bgp	1975	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1975	gpacf	1975	7	fr	circuit	320		Гран-при Франции		1
+degp-1975	degp	1975	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1975	itgp	1975	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1976	brgp	1976	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1976	monaco	1976	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1976	begp	1976	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1976	bgp	1976	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1976	gpacf	1976	7	fr	circuit	320		Гран-при Франции		1
+degp-1976	degp	1976	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1976	itgp	1976	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1976	jpgp	1976	10	intl	circuit	310		Гран-при Японии	Марио Андретти (Lotus)	1
+brgp-1977	brgp	1977	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1977	monaco	1977	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1977	begp	1977	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1977	bgp	1977	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1977	gpacf	1977	7	fr	circuit	320		Гран-при Франции		1
+degp-1977	degp	1977	8	de	circuit	310		Гран-при Германии		1
+itgp-1977	itgp	1977	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1977	jpgp	1977	10	intl	circuit	310		Гран-при Японии		1
+brgp-1978	brgp	1978	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1978	monaco	1978	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1978	begp	1978	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1978	bgp	1978	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1978	gpacf	1978	7	fr	circuit	320		Гран-при Франции		1
+degp-1978	degp	1978	8	de	circuit	310		Гран-при Германии		1
+itgp-1978	itgp	1978	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1979	brgp	1979	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1979	monaco	1979	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1979	begp	1979	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1979	bgp	1979	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1979	gpacf	1979	7	fr	circuit	320		Гран-при Франции		1
+degp-1979	degp	1979	8	de	circuit	310		Гран-при Германии		1
+itgp-1979	itgp	1979	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1980	brgp	1980	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1980	monaco	1980	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1980	begp	1980	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1980	bgp	1980	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1980	gpacf	1980	7	fr	circuit	320		Гран-при Франции		1
+degp-1980	degp	1980	8	de	circuit	310		Гран-при Германии		1
+itgp-1980	itgp	1980	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1981	brgp	1981	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1981	monaco	1981	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1981	begp	1981	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1981	bgp	1981	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1981	gpacf	1981	7	fr	circuit	320		Гран-при Франции		1
+degp-1981	degp	1981	8	de	circuit	310		Гран-при Германии		1
+itgp-1981	itgp	1981	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1982	brgp	1982	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1982	monaco	1982	5	intl	circuit	260	monaco	Гран-при Монако		1
+begp-1982	begp	1982	6	intl	circuit	310		Гран-при Бельгии		1
+bgp-1982	bgp	1982	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1982	gpacf	1982	7	fr	circuit	320		Гран-при Франции		1
+degp-1982	degp	1982	8	de	circuit	310		Гран-при Германии		1
+itgp-1982	itgp	1982	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1983	brgp	1983	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1983	monaco	1983	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1983	bgp	1983	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1983	gpacf	1983	7	fr	circuit	320		Гран-при Франции		1
+degp-1983	degp	1983	8	de	circuit	310		Гран-при Германии		1
+begp-1983	begp	1983	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1983	itgp	1983	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1984	brgp	1984	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1984	monaco	1984	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1984	bgp	1984	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1984	gpacf	1984	7	fr	circuit	320		Гран-при Франции		1
+degp-1984	degp	1984	8	de	circuit	310		Гран-при Германии		1
+begp-1984	begp	1984	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1984	itgp	1984	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1985	brgp	1985	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1985	monaco	1985	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1985	bgp	1985	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1985	gpacf	1985	7	fr	circuit	320		Гран-при Франции		1
+degp-1985	degp	1985	8	de	circuit	310		Гран-при Германии		1
+begp-1985	begp	1985	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1985	itgp	1985	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1986	brgp	1986	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1986	monaco	1986	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1986	bgp	1986	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1986	gpacf	1986	7	fr	circuit	320		Гран-при Франции		1
+degp-1986	degp	1986	8	de	circuit	310		Гран-при Германии		1
+begp-1986	begp	1986	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1986	itgp	1986	9	it	circuit	320	monza	Гран-при Италии		1
+monaco-1987	monaco	1987	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1987	bgp	1987	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1987	gpacf	1987	7	fr	circuit	320		Гран-при Франции		1
+degp-1987	degp	1987	8	de	circuit	310		Гран-при Германии		1
+begp-1987	begp	1987	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1987	itgp	1987	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1987	jpgp	1987	10	intl	circuit	310		Гран-при Японии		1
+monaco-1988	monaco	1988	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1988	bgp	1988	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1988	gpacf	1988	7	fr	circuit	320		Гран-при Франции		1
+degp-1988	degp	1988	8	de	circuit	310		Гран-при Германии		1
+begp-1988	begp	1988	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1988	itgp	1988	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1988	jpgp	1988	10	intl	circuit	310		Гран-при Японии		1
+monaco-1989	monaco	1989	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1989	bgp	1989	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1989	gpacf	1989	7	fr	circuit	320		Гран-при Франции		1
+degp-1989	degp	1989	8	de	circuit	310		Гран-при Германии		1
+begp-1989	begp	1989	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1989	itgp	1989	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1989	jpgp	1989	10	intl	circuit	310		Гран-при Японии		1
+monaco-1990	monaco	1990	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1990	bgp	1990	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1990	gpacf	1990	7	fr	circuit	320		Гран-при Франции		1
+degp-1990	degp	1990	8	de	circuit	310		Гран-при Германии		1
+begp-1990	begp	1990	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1990	itgp	1990	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1990	jpgp	1990	10	intl	circuit	310		Гран-при Японии		1
+monaco-1991	monaco	1991	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1991	bgp	1991	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1991	gpacf	1991	7	fr	circuit	320		Гран-при Франции		1
+degp-1991	degp	1991	8	de	circuit	310		Гран-при Германии		1
+begp-1991	begp	1991	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1991	itgp	1991	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1991	jpgp	1991	10	intl	circuit	310		Гран-при Японии		1
+monaco-1992	monaco	1992	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1992	bgp	1992	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1992	gpacf	1992	7	fr	circuit	320		Гран-при Франции		1
+degp-1992	degp	1992	8	de	circuit	310		Гран-при Германии		1
+begp-1992	begp	1992	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1992	itgp	1992	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1992	jpgp	1992	10	intl	circuit	310		Гран-при Японии		1
+monaco-1993	monaco	1993	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1993	bgp	1993	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1993	gpacf	1993	7	fr	circuit	320		Гран-при Франции		1
+degp-1993	degp	1993	8	de	circuit	310		Гран-при Германии		1
+begp-1993	begp	1993	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1993	itgp	1993	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1993	jpgp	1993	10	intl	circuit	310		Гран-при Японии		1
+monaco-1994	monaco	1994	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1994	bgp	1994	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1994	gpacf	1994	7	fr	circuit	320		Гран-при Франции		1
+degp-1994	degp	1994	8	de	circuit	310		Гран-при Германии		1
+begp-1994	begp	1994	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1994	itgp	1994	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1994	jpgp	1994	10	intl	circuit	310		Гран-при Японии		1
+monaco-1995	monaco	1995	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1995	bgp	1995	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1995	gpacf	1995	7	fr	circuit	320		Гран-при Франции		1
+degp-1995	degp	1995	8	de	circuit	310		Гран-при Германии		1
+begp-1995	begp	1995	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1995	itgp	1995	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1995	jpgp	1995	10	intl	circuit	310		Гран-при Японии		1
+monaco-1996	monaco	1996	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1996	bgp	1996	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1996	gpacf	1996	7	fr	circuit	320		Гран-при Франции		1
+degp-1996	degp	1996	8	de	circuit	310		Гран-при Германии		1
+begp-1996	begp	1996	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1996	itgp	1996	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1996	jpgp	1996	10	intl	circuit	310		Гран-при Японии		1
+monaco-1997	monaco	1997	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1997	bgp	1997	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1997	gpacf	1997	7	fr	circuit	320		Гран-при Франции		1
+degp-1997	degp	1997	8	de	circuit	310		Гран-при Германии		1
+begp-1997	begp	1997	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1997	itgp	1997	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1997	jpgp	1997	10	intl	circuit	310		Гран-при Японии		1
+monaco-1998	monaco	1998	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1998	bgp	1998	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1998	gpacf	1998	7	fr	circuit	320		Гран-при Франции		1
+degp-1998	degp	1998	8	de	circuit	310		Гран-при Германии		1
+begp-1998	begp	1998	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1998	itgp	1998	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1998	jpgp	1998	10	intl	circuit	310		Гран-при Японии		1
+monaco-1999	monaco	1999	5	intl	circuit	260	monaco	Гран-при Монако		1
+bgp-1999	bgp	1999	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1999	gpacf	1999	7	fr	circuit	320		Гран-при Франции		1
+degp-1999	degp	1999	8	de	circuit	310		Гран-при Германии		1
+begp-1999	begp	1999	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1999	itgp	1999	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1999	jpgp	1999	10	intl	circuit	310		Гран-при Японии		1

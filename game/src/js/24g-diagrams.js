@@ -65,6 +65,6 @@ function diagHTML(sh){return `<canvas class="rl-diag" width="960" height="720" d
 function diagTick(Q,now){const c=Q.el.querySelector('.rl-shot.on canvas.rl-diag')||Q.el.querySelector('canvas.rl-diag');if(!c)return;const f=DIAG[c.dataset.d];if(!f)return;
   if(!c._t0)c._t0=now;if(Q.paused){c._pause=c._pause||now;if(c._drawn)return;}else if(c._pause){c._t0+=now-c._pause;c._pause=0;}
   if(c._last&&now-c._last<30)return;c._last=now;
-  let p={};try{p=JSON.parse(c.dataset.p||'{}');}catch(_){}const g=c.getContext('2d');if(!g)return;g.save();try{DG.bg(g);f(g,((c._pause||now)-c._t0)/1000,p);c._drawn=1;}catch(e){console.warn('diag',c.dataset.d,e);}g.restore();}
+  let p={};try{p=JSON.parse(c.dataset.p||'{}');}catch(_){errQuiet(_);}const g=c.getContext('2d');if(!g)return;g.save();try{DG.bg(g);f(g,((c._pause||now)-c._t0)/1000,p);c._drawn=1;}catch(e){console.warn('diag',c.dataset.d,e);}g.restore();}
 // кадр-образец для проверки и миниатюр: схема в момент t
 function diagStill(id,p,t){const c=document.createElement('canvas');c.width=960;c.height=720;const g=c.getContext('2d');if(!g||!DIAG[id])return null;DG.bg(g);g.save();DIAG[id](g,t===undefined?2:t,p||{});g.restore();return c;}

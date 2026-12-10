@@ -1,5 +1,6 @@
 # 0.10: снимки нового: новая игра, вступление, советник, модели, конструктор, рынок, КБ, заказ, газеты
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/u10_'
 diff=sys.argv[1] if len(sys.argv)>1 else 'normal'
@@ -7,7 +8,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     pg=b.new_page(viewport={'width':400,'height':860},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(500)
+    pg.goto(DIST_URL);pg.wait_for_timeout(500)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.wait_for_timeout(200)
     pg.click('[data-act=country][data-v=fr]');pg.click('[data-act=pion][data-v=renault]');pg.wait_for_timeout(150)
     pg.click(f'[data-act=diff][data-v={diff}]');pg.wait_for_timeout(150)

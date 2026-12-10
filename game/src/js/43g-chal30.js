@@ -14,7 +14,7 @@ const EXPED_ROUTES=[[1907,'Пекин — Париж',16000,'В 1907 году «
   [1924,'«Чёрный рейд»: Алжир — Мадагаскар',20000,'В 1924–1925 годах экспедиция «Ситроена» прошла всю Африку с севера на юг; фильм о ней смотрела вся Европа.']];
 function expedRoute(y){let r=null;EXPED_ROUTES.forEach(x=>{if(x[0]<=y)r=x;});return r;}
 // лучшая машина на смотр: люкс (или средний класс) с самой высокой оценкой; закрытый кузов и новинки оснащения — в плюс
-function elegScore(md,s,c){let k=1;try{k=classScore(md,s,c);}catch(_){}const b=parts(md).b,eq=typeof eqOf==='function'?eqOf(md).length:0,g=segOf(md);
+function elegScore(md,s,c){let k=1;try{k=classScore(md,s,c);}catch(_){errQuiet(_);}const b=parts(md).b,eq=typeof eqOf==='function'?eqOf(md).length:0,g=segOf(md);
   return k*(g==='lux'?1.12:g==='sport'?1.04:0.92)*(b.closed?1.08:1)*(1+0.035*eq)*(md.t==='t2'?1.06:1);}
 function elegPick(s,c){return s.models.filter(m=>(m.status==='prod'||m.status==='sale')&&!isTruck(m)&&['lux','middle','sport'].includes(segOf(m))).map(m=>({m,v:elegScore(m,s,c)})).sort((a,b)=>b.v-a.v)[0]||null;}
 function offerEleg(s){if(s.y<1908)return null;const r=chalRnd(s,'eleg');const C0=[s.country].concat(Object.keys(COUNTRIES).filter(c=>c!==s.country&&dealerCount(s,c)>0&&!warCut(s,c)));
@@ -40,20 +40,20 @@ function chalAccept30(s,C){const md=s.models.find(m=>m.id===C.md);
   if(C.type==='eleg')addLog(`Вызов принят: конкурс элегантности (${C.venue}) — «${md?md.name:''}» против ${C.mq}. Пари ${money(C.stake)}.`,'good');
   else addLog(`Вызов принят: экспедиция ${C.route} — «${md?md.name:''}» против ${C.mq}. Итоги — через три месяца. Пари ${money(C.stake)}.`,'good');return true;}
 function elegResolve(s){const C=s.chal;s.chal=null;let md=s.models.find(m=>m.id===C.md&&(m.status==='prod'||m.status==='sale'));if(!md){const P=elegPick(s,C.c);md=P&&P.m;}
-  if(!md){s.cash-=C.stake;addLog(`Конкурс элегантности: «${s.company}» не выставила машину — пари проиграно.`,'bad');try{duelOutcome(s,C,false,{forfeit:1});}catch(_){}return;}
+  if(!md){s.cash-=C.stake;addLog(`Конкурс элегантности: «${s.company}» не выставила машину — пари проиграно.`,'bad');try{duelOutcome(s,C,false,{forfeit:1});}catch(_){errQuiet(_);}return;}
   const me=elegScore(md,s,C.c)*(0.88+Math.random()*0.24),rv=(1.02+0.1*Math.random())*(s.y>=1920?1.05:1),win=me>rv;
   if(win){s.cash+=C.stake;s.rep=clamp(s.rep+2,0,100);wfxAdd(s,C.c,'lux',0.22,6,'конкурс элегантности');addLog(`⚔️ Конкурс элегантности (${C.venue}): гран-при у «${md.name}»! +${money(C.stake)}.`,'good');
-    try{trophyAdd(s,{kind:'medal',title:`Гран-при элегантности: ${C.venue}`,sub:`«${md.name}» · против ${C.mq}`,story:`На конкурсе элегантности (${C.venue}) судьи — ${C.judge} — отдали гран-при «${md.name}».`,key:'eleg|'+mi(s),carId:md.id,pt:'Гран-при элегантности'});}catch(_){}}
+    try{trophyAdd(s,{kind:'medal',title:`Гран-при элегантности: ${C.venue}`,sub:`«${md.name}» · против ${C.mq}`,story:`На конкурсе элегантности (${C.venue}) судьи — ${C.judge} — отдали гран-при «${md.name}».`,key:'eleg|'+mi(s),carId:md.id,pt:'Гран-при элегантности'});}catch(_){errQuiet(_);}}
   else{s.cash-=C.stake;s.rep=clamp(s.rep-0.5,0,100);addLog(`Конкурс элегантности (${C.venue}): судьи предпочли машину ${C.mq}. −${money(C.stake)}.`,'bad');}
   try{duelOutcome(s,C,win,{carId:md.id});}catch(e){console.warn('duel',e);}}
 function expedResolve(s){const C=s.chal;s.chal=null;let md=s.models.find(m=>m.id===C.md&&(m.status==='prod'||m.status==='sale'));if(!md)md=s.models.find(m=>m.status==='prod');
-  if(!md){s.cash-=C.stake;addLog(`Экспедиция ${C.route}: машины нет — пари проиграно.`,'bad');try{duelOutcome(s,C,false,{forfeit:1});}catch(_){}return;}
+  if(!md){s.cash-=C.stake;addLog(`Экспедиция ${C.route}: машины нет — пари проиграно.`,'bad');try{duelOutcome(s,C,false,{forfeit:1});}catch(_){errQuiet(_);}return;}
   const cp=(COMPS[C.c]||[])[C.ci],rv=rivalCar(RIVAL_CAR[segOf(md)]?segOf(md):'middle',s.y),rmd={...rv[2],t:'t1',paint:'#333',name:rv[1],made:0,ai:1};
   // путь без дорог: поломки вдвое чаще, чем в пробеге; четыре поломки — машину бросают в пути
   const R=trialSim(s,{km:C.km},md,rmd,()=>Math.random()*0.62),lostMe=R.pM>=5,lostTh=R.pT>=5,win=!lostMe&&(lostTh||R.win);
   if(win){s.cash+=C.stake;s.rep=clamp(s.rep+4,0,100);wfxAdd(s,'*',segOf(md),0.18,8,'экспедиция');if(s.aw)for(const c in COUNTRIES)if(c!==s.country)s.aw[c]=clamp((s.aw[c]||0)+0.08,0,1);
     addLog(`⚔️ Экспедиция ${C.route}: «${md.name}» пришла первой (поломок ${R.pM}, у ${C.mq} — ${R.pT}${lostTh?', их машину бросили в пути':''}). О марке пишут во всех странах. +${money(C.stake)}.`,'good');
-    try{trophyAdd(s,{kind:'charter',title:`Экспедиция: ${C.route}`,sub:`«${md.name}» · ${fmtN(C.km)} км`,story:`«${md.name}» прошла ${C.route} (${fmtN(C.km)} км) раньше машины ${C.mq}.`,key:'exped|'+mi(s),carId:md.id,pt:'Экспедиция пройдена первой'});}catch(_){}}
+    try{trophyAdd(s,{kind:'charter',title:`Экспедиция: ${C.route}`,sub:`«${md.name}» · ${fmtN(C.km)} км`,story:`«${md.name}» прошла ${C.route} (${fmtN(C.km)} км) раньше машины ${C.mq}.`,key:'exped|'+mi(s),carId:md.id,pt:'Экспедиция пройдена первой'});}catch(_){errQuiet(_);}}
   else{s.cash-=C.stake;s.rep=clamp(s.rep-1,0,100);addLog(`Экспедиция ${C.route}: ${lostMe?`«${md.name}» бросили в пути после ${R.pM} поломок`:`${C.mq} пришёл первым (поломок у вас ${R.pM}, у них ${R.pT})`}. −${money(C.stake)}.`,'bad');}
   try{duelOutcome(s,C,win,{carId:md.id,trial:{rows:R.rows,pM:R.pM,pT:R.pT,kmhM:R.kmhM,kmhT:R.kmhT,md:md.name,rv:C.mq,route:C.route,km:C.km}});}catch(e){console.warn('duel',e);}}
 function chalCard30(s,C,scT){const md=s.models.find(m=>m.id===C.md);

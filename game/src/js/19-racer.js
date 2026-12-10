@@ -44,8 +44,8 @@ function racerNew(id,c,y,name,diff){
 }
 // История гонок до начала карьеры: кто и сколько выигрывал — для рейтинга гонщиков эпохи
 function racerSeed(s){const y0=s.y,m0=s.m,log=s.log;s.log=[];
-  try{RACES.filter(rc=>rc.y<y0||(rc.y===y0&&rc.m<m0)).sort((a,b)=>a.y-b.y||a.m-b.m).forEach(rc=>{s.y=rc.y;s.m=rc.m;try{simRace(s,rc);}catch(e){}});
-    for(let y=1895;y<y0;y++)try{dchFinish(s,y);}catch(e){}}catch(e){console.warn('racer seed',e);}
+  try{RACES.filter(rc=>rc.y<y0||(rc.y===y0&&rc.m<m0)).sort((a,b)=>a.y-b.y||a.m-b.m).forEach(rc=>{s.y=rc.y;s.m=rc.m;try{simRace(s,rc);}catch(e){errQuiet(e);}});
+    for(let y=1895;y<y0;y++)try{dchFinish(s,y);}catch(e){errQuiet(e);}}catch(e){console.warn('racer seed',e);}
   s.y=y0;s.m=m0;s.log=log;s.titles=[];
   Object.keys(s.cres||{}).forEach(k=>{if(+k.split('-').pop()<y0-1)delete s.cres[k];});
   Object.keys(s.season||{}).forEach(k=>{if((s.season[k].y||0)<y0-1)delete s.season[k];});
@@ -118,7 +118,7 @@ function racerStatus(rc,s){const done=s.raceDone[rc.key],r=s.cres&&s.cres[rc.key
 function racerStartMoney(rc,s){const f=s.racer.fame;return f<25?0:Math.round(racePrize(rc)*0.05*(f-20)/80/10)*10;}
 let RRS=null;   // заявка гонщика: {key, works, prep, tyre, gear, mode}
 function racerOpenRace(key){const s=G,rc=raceByKey(key);if(!rc||R)return;const st=racerStatus(rc,s);if(!st[2]){toast(st[0]);return;}
-  try{texPrefetch();}catch(_){}
+  try{texPrefetch();}catch(_){errQuiet(_);}
   const w=racerWorksIn(rc,s),car=s.racer.car;
   if(!RRS||RRS.key!==key){const cfg=trackCfg(rc);RRS={key,works:w?w.n:'',prep:w?aiPrep(rc):car&&car.prod?1:2,tyre:rc.km>600&&!cfg.pits?'hard':'soft',gear:['oval','sprint'].includes(rc.t)?1:rc.t==='hill'?-1:0,mode:'drive'};}
   if(RRS.works&&!w)RRS.works='';if(!RRS.works&&!car){if(w)RRS.works=w.n;else{toast('Нужна своя машина');return;}}
@@ -147,7 +147,7 @@ function racerRaceSheet(){const s=G,X=s.racer,rc=raceByKey(RRS.key),cfg=trackCfg
     <button class="btn primary block" style="margin-top:12px" data-act="rxGo" ${s.cash<cs.total?'disabled':''}>${s.cash<cs.total?'Не хватает денег на взнос':(RRS.mode==='drive'?'На старт':'Провести гонку')+(cs.total?' · '+money(cs.total):'')}</button>`);
   try{const cv=document.getElementById('rxCar'),spec=modelSpec(md,RRS.prep,rc.y,{country:RRS.works?(racerTeamByName(RRS.works,rc.y)||{}).c||s.country:s.country,num:7});let img=stuCanvas(spec,{w:340,crew:true,yaw:0.5,pitch:0.32});
     if(!img){const k='rsv|'+spec.key;let sp=CAR3D.cache.get(k);if(!sp){sp=renderModel(carModelFor(spec,true),0.62,0.36,70*Math.min(2,window.devicePixelRatio||1));CAR3D.cache.set(k,sp);}img=sp.img;}
-    const g=cv&&cv.getContext('2d');if(g&&img){const kk=Math.min(cv.width*0.98/img.width,cv.height*0.98/img.height),ww=img.width*kk,hh=img.height*kk;g.drawImage(img,(cv.width-ww)/2,cv.height-hh,ww,hh);}}catch(_){}}
+    const g=cv&&cv.getContext('2d');if(g&&img){const kk=Math.min(cv.width*0.98/img.width,cv.height*0.98/img.height),ww=img.width*kk,hh=img.height*kk;g.drawImage(img,(cv.width-ww)/2,cv.height-hh,ww,hh);}}catch(_){errQuiet(_);}}
 function racerGo(){const s=G,rc=raceByKey(RRS.key);if(!rc||R)return;const st=racerStatus(rc,s);if(!st[2])return;const cs=racerCosts(rc,s);if(s.cash<cs.total)return;
   if(!RRS.works&&!racerPrivOk(rc))return;if(!RRS.works&&!s.racer.car)return;
   s.cash-=cs.total;const sm=racerStartMoney(rc,s);if(sm){s.cash+=sm;s.racer.earn+=sm;}
@@ -191,11 +191,11 @@ function racerResults(rc,res,mode,info){const s=G,X=s.racer;info=info||{};
   // после подиума в большой гонке заводы присматриваются к гонщику
   if(pos&&pos<=3)X.hot=mi(s)+2;
   lastRace={rc,res,k,won:mine+sp,best:pos,mode,rx:{lines,works}};evHold=1;openRaceResult();
-  let AWD=null;try{AWD=rc.match||rc.dx?null:awardOf(rc,s);}catch(e){}/* 0.41: приз гонки */
-  if(pos===1){try{celebrate('Победа!',`${rc.name} · ${works?me.works:'частник на «'+me.label+'»'}`,'🏁',null,AWD?{award:AWD,place:1}:null);}catch(_){}const P=racerPaper(s,rc,res,me,k,works);showPaper(P,true);
-    try{trophyAdd(s,{kind:'cup',title:`Победа: ${rc.name}`,sub:`${X.name} · «${me.label}»`,story:`${P.deck}. ${rc.km.toLocaleString('ru-RU')} км, ${RTYPE[rc.t]||''}.${L_hist(rc)}`,key:'race|'+rc.key,rk:rc.key,reel:typeof raceReelId==='function'?raceReelId(rc):''});}catch(e){}}
-  else if(pos&&pos<=3){if(AWD)try{celebrate(pos===2?'Второе место!':'Третье место!',`${rc.name} · ${works?me.works:'частник на «'+me.label+'»'}`,pos===2?'🥈':'🥉','medal',{award:AWD,place:pos});}catch(_){}
-    try{trophyAdd(s,{kind:'medal',title:`${pos}-е место: ${rc.name}`,sub:`${X.name} · «${me.label}»`,story:`Подиум в гонке «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км).${AWD?` Награждает ${AWD.by}.`:''}`,key:'race|'+rc.key,rk:rc.key});}catch(e){}}
+  let AWD=null;try{AWD=rc.match||rc.dx?null:awardOf(rc,s);}catch(e){errQuiet(e);}/* 0.41: приз гонки */
+  if(pos===1){try{celebrate('Победа!',`${rc.name} · ${works?me.works:'частник на «'+me.label+'»'}`,'🏁',null,AWD?{award:AWD,place:1}:null);}catch(_){errQuiet(_);}const P=racerPaper(s,rc,res,me,k,works);showPaper(P,true);
+    try{trophyAdd(s,{kind:'cup',title:`Победа: ${rc.name}`,sub:`${X.name} · «${me.label}»`,story:`${P.deck}. ${rc.km.toLocaleString('ru-RU')} км, ${RTYPE[rc.t]||''}.${L_hist(rc)}`,key:'race|'+rc.key,rk:rc.key,reel:typeof raceReelId==='function'?raceReelId(rc):''});}catch(e){errQuiet(e);}}
+  else if(pos&&pos<=3){if(AWD)try{celebrate(pos===2?'Второе место!':'Третье место!',`${rc.name} · ${works?me.works:'частник на «'+me.label+'»'}`,pos===2?'🥈':'🥉','medal',{award:AWD,place:pos});}catch(_){errQuiet(_);}
+    try{trophyAdd(s,{kind:'medal',title:`${pos}-е место: ${rc.name}`,sub:`${X.name} · «${me.label}»`,story:`Подиум в гонке «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км).${AWD?` Награждает ${AWD.by}.`:''}`,key:'race|'+rc.key,rk:rc.key});}catch(e){errQuiet(e);}}
   save();render();flushToasts();}
 function racerPaper(s,rc,res,me,k,works){const X=s.racer,second=res.find(r=>r.pos===2),gap=second&&second.fin!=null&&me.fin!=null?(second.fin-me.fin)*k:0;
   const real=rc.win&&!/^Победителей/.test(rc.win)?rc.win:'';
@@ -246,7 +246,7 @@ function racerResolve(s,key){const X=s.racer;if(!X)return;
   if(key==='rx:job'&&X.jobOffer&&!X.team){X.job=X.jobOffer;X.job.from=mi(s);X.jobOffer=null;addLog(`Испытатель ${X.job.n}: ${money(X.job.sal)} в месяц.`,'good');pendingToasts.push('🔧 Испытатель: '+brandShort(X.job.n));}
   if(key==='rx:spon'&&X.spOffer){X.spons=(X.spons||[]).concat([X.spOffer]);addLog(`Спонсор: ${X.spOffer.n} — ${money(X.spOffer.pay)} в месяц.`,'good');X.spOffer=null;}
   if(key==='rx:no'){X.offers=[];X.spOffer=null;X.jobOffer=null;}
-  if(key==='rx:garage'){try{tab='models';}catch(_){}}
+  if(key==='rx:garage'){try{tab='models';}catch(_){errQuiet(_);}}
   if(key==='rx:final'){s.pending.shift();racerFinal(s,true);save();render();return true;}
   return false;}
 /* ---------- месяц гонщика ---------- */
@@ -275,9 +275,9 @@ function racerSeasonTick(s){if(!s.cres)s.cres={};if(!s.season)s.season={};
   RACES.forEach(rc=>{if((rc.y<s.y||(rc.y===s.y&&rc.m<s.m))&&rc.y>=s.y-1&&!s.cres[rc.key])simRace(s,rc);});
   [s.y-1,s.y].forEach(y=>champsOf(y).forEach(id=>champFinish(s,id,y)));
   if(s.m===0){Object.keys(s.cres).forEach(k=>{if(+k.split('-').pop()<s.y-2)delete s.cres[k];});Object.keys(s.season).forEach(k=>{if(s.season[k].y<s.y-2)delete s.season[k];});}}
-function racerYear(s){const y=s.y-1,X=s.racer;let D=null;try{D=dchFinish(s,y);}catch(e){}
+function racerYear(s){const y=s.y-1,X=s.racer;let D=null;try{D=dchFinish(s,y);}catch(e){errQuiet(e);}
   if(D&&D.w&&D.w.mine){const nm=`Гонщик года ${y}: ${X.name}`;if(!s.titles.some(t=>t.name===nm))s.titles.push({y,id:'dch',name:nm,w:0.25});X.fame=clamp(X.fame+10,0,100);
-    try{trophyAdd(s,{kind:'medal',title:`Гонщик ${y} года`,sub:X.name,story:`${X.name} — лучший гонщик ${y} года по версии прессы.`,key:'dch|'+y,y,m:11});}catch(e){}}
+    try{trophyAdd(s,{kind:'medal',title:`Гонщик ${y} года`,sub:X.name,story:`${X.name} — лучший гонщик ${y} года по версии прессы.`,key:'dch|'+y,y,m:11});}catch(e){errQuiet(e);}}
   const tb=dcarTable(s),pl=tb.findIndex(r=>r.me)+1;if(pl)addLog(`Итоги ${y} года: ${pl}-е место среди гонщиков эпохи (побед ${X.wins}, подиумов ${X.pods}).`,'hist');
   if(s.dch)Object.keys(s.dch).forEach(k=>{if(+k<s.y-2)delete s.dch[k];});}
 // Война: гонки в Европе отменены (в Америке — до апреля 1917 года)
@@ -308,7 +308,7 @@ function racerFoundName(s){const X=s.racer,R0=RACERS[X.id];if(R0&&R0.brand)retur
 // Класс первой машины: где прибыль за месяц больше (спрос по рынку × маржа), спорту — небольшая фора за имя гонщика
 function racerFirstModel(g,md){const segs=['lux','middle','people'].concat(sportOpen(g,g.country)?['sport']:[]);let best=null;
   segs.forEach(k=>{try{const d=autoDesign(k,g),m={...md};['e','g','c','k','b','t','w'].forEach(k2=>{if(d[k2])m[k2]=d[k2];});m.price=Math.round(refPrice(m,g)/10)*10;
-    const q=Math.min(capEff(g),forecastDemand(m,g)),v=q*(m.price*0.84-unitCost(m,g))*(k==='sport'?1.25:1);if(!best||v>best.v)best={k,m,v};}catch(e){}});
+    const q=Math.min(capEff(g),forecastDemand(m,g)),v=q*(m.price*0.84-unitCost(m,g))*(k==='sport'?1.25:1);if(!best||v>best.v)best={k,m,v};}catch(e){errQuiet(e);}});
   if(best)['e','g','c','k','b','t','w'].forEach(k2=>{md[k2]=best.m[k2];});return best?best.k:'middle';}
 // 0.29: первая машина марки — как в истории: Lancia — «Тип 51» (будущая «Альфа»), Chevrolet — «Серия C», Maserati — «Тип 26»
 const RACER_FIRST={lancia:'Тип 51',l_chevrolet:'Серия C',rickenbacker:'Модель A',a_maserati:'Тип 26'};
@@ -321,7 +321,7 @@ function racerFound(opt,name,loan){const s=G,X=s.racer;if(!X||!isRacer(s))return
   const keep={titles:s.titles,trophies:s.trophies,papers:s.papers,raceLog:s.raceLog,dch:s.dch,dcar:s.dcar,cres:s.cres,season:s.season,seen:s.seen,raceDone:s.raceDone,ach:s.ach,ui:s.ui,reels:s.reels,log:s.log,dchWon:s.dchWon};
   const y=s.y,m=s.m,c=X.nat,R0=RACERS[X.id]||RACERS.custom,pio=R0.pio&&PIONEERS[R0.pio]?R0.pio:'r_custom',capital=s.cash+loan+inv-need,nm=(name||'').trim()||racerFoundName(s),fame=X.fame;
   newGame(pio,c,nm,s.diff,'');const g=G;
-  Object.assign(g,keep);g.mode='company';g.y=y;g.m=m;g.racer=Object.assign(X,{founded:{y,m,opt,name:nm,loan,inv,cost:need}});try{awInit(g,true);}catch(_){}
+  Object.assign(g,keep);g.mode='company';g.y=y;g.m=m;g.racer=Object.assign(X,{founded:{y,m,opt,name:nm,loan,inv,cost:need}});try{awInit(g,true);}catch(_){errQuiet(_);}
   // историческая марка этого гонщика (Lancia, Chevrolet) — это вы: из соперников она уходит
   {const cp=Object.keys(COMPS).map(cc=>(COMPS[cc]||[]).map((b,i)=>({b,i,c:cc}))).flat().find(o=>o.b.n===nm&&!o.b.imp);if(cp){X.brandCp={c:cp.c,i:cp.i,n:cp.b.n};racerBrandLink();}}
   g.fleet={};g.mkY={};for(const cc in COUNTRIES){g.fleet[cc]=fleetHist(cc,y+m/12);}
@@ -362,7 +362,7 @@ function racerHeadStrip(s){const X=s.racer,tb=dcarTable(s),pl=tb.findIndex(r=>r.
   return `<div class="ec-top" data-act="tab" data-t="market" role="button"><div class="ec-place">${pl?`<b>${pl}<small>-е</small></b><span>среди гонщиков эпохи</span>`:'<b>—</b><span>рейтинг</span>'}</div>
       <div class="ec-pts"><b>${X.wins}</b> ${plural(X.wins,'победа','победы','побед')} · ${X.pods} ${plural(X.pods,'подиум','подиума','подиумов')} · слава ${Math.round(X.fame)}</div></div>
     <button class="ec-row goal" data-act="tab" data-t="${next||soon?'race':'models'}"><i>${next||soon?'🏁':'🚗'}</i><span>${next?`Ближайшая гонка: «${esc(next.name)}» ${whenTxt(next,s)} — ${esc(racerStatus(next,s)[0].toLowerCase())}`:soon?`Следующая гонка: «${esc(soon.name)}» ${whenTxt(soon,s)}${racerWorksIn(soon,s)?' — за завод':''}`:X.car||X.team||X.job?'Гонок с открытой записью пока нет — жмите «Следующий месяц»':'Купите первую машину в гараже'}</span></button>
-    ${X.team?`<div class="ec-row"><i>🏭</i><span>Заводская команда <b>${esc(X.team.n)}</b> до ${esc(miDate(X.team.until))}</span></div>`:''}`;}
+    ${X.team?`<div class="ec-row"><i>🏭</i><span>Заводская команда <b>${esc(X.team.n)}</b> ${esc(miDateTill(X.team.until))}</span></div>`:''}`;}
 function racerRender(s){racerNav();const X=s.racer;
   document.getElementById('co').textContent=`${X.name} · гонщик${X.team?' '+brandShort(X.team.n):''}`;
   const d=document.getElementById('date'),ds=dstr(s);d.innerHTML=`${MONTHS[s.m]} <span>${s.y}</span>`;if(lastDate&&lastDate!==ds){d.classList.remove('flip');void d.offsetWidth;d.classList.add('flip');}lastDate=ds;setCash(s.cash);
@@ -391,10 +391,10 @@ function vRxMe(s){const X=s.racer,R0=RACERS[X.id]||RACERS.custom,d=DRIVERS.find(
     <div class="meta" style="margin-top:10px"><div>Старты<b>${X.starts}</b></div><div>Победы<b>${X.wins}</b></div><div>Подиумы<b>${X.pods}</b></div><div>Заработано<b>${money(X.earn)}</b></div></div>
     ${R0.bio&&X.id!=='custom'?`<p class="small muted" style="margin-top:8px">В истории: ${esc(R0.bio)}</p>`:''}</section>
   <section class="card"><h2>Контракты</h2>
-    ${X.team?`<div class="race-item"><div class="row"><div><span class="mo">заводская команда · до ${esc(miDate(X.team.until))}</span><h3>${esc(X.team.n)}</h3></div><button class="btn sm" data-act="rxQuit">Уйти</button></div><p class="small muted" style="margin-top:4px">${money(X.team.sal)} в месяц · ${Math.round(X.team.sh*100)}% призов · ${money(X.team.bonus)} за победу. Команда даёт машину и платит взносы в гонках, куда едет сама (международные и большие — везде, национальные — дома).</p></div>`:
-      X.job?`<div class="race-item"><div class="row"><div><span class="mo">испытатель завода · с ${esc(miDate(X.job.from||0))}</span><h3>${esc(X.job.n)}</h3></div><button class="btn sm" data-act="rxJobQuit">Уйти</button></div><p class="small muted" style="margin-top:4px">${money(X.job.sal)} в месяц · ${Math.round(X.job.sh*100)}% приза. Завод сажает вас за руль своей машины в небольших открытых гонках (★ — не для испытателей) и платит взнос; мастерство растёт каждый месяц.</p></div>`:
+    ${X.team?`<div class="race-item"><div class="row"><div><span class="mo">заводская команда · ${esc(miDateTill(X.team.until))}</span><h3>${esc(X.team.n)}</h3></div><button class="btn sm" data-act="rxQuit">Уйти</button></div><p class="small muted" style="margin-top:4px">${money(X.team.sal)} в месяц · ${Math.round(X.team.sh*100)}% призов · ${money(X.team.bonus)} за победу. Команда даёт машину и платит взносы в гонках, куда едет сама (международные и большие — везде, национальные — дома).</p></div>`:
+      X.job?`<div class="race-item"><div class="row"><div><span class="mo">испытатель завода · с ${esc(miDateFrom(X.job.from||0))}</span><h3>${esc(X.job.n)}</h3></div><button class="btn sm" data-act="rxJobQuit">Уйти</button></div><p class="small muted" style="margin-top:4px">${money(X.job.sal)} в месяц · ${Math.round(X.job.sh*100)}% приза. Завод сажает вас за руль своей машины в небольших открытых гонках (★ — не для испытателей) и платит взнос; мастерство растёт каждый месяц.</p></div>`:
       `<p class="small muted" style="margin-top:6px">Вы — частник: едете на своей машине и сами платите взносы. В Гран-при и Кубок Гордона Беннетта частников не берут — нужна заводская команда. Заводы зовут гонщиков, о которых пишут газеты: подиумы и победы в больших гонках.</p>`}
-    ${(X.spons||[]).map(o=>`<div class="race-item"><span class="mo">спонсор · ${esc(o.what||'')} · до ${esc(miDate(o.until))}</span><h3>${esc(o.n)}</h3><p class="small muted">${money(o.pay)} в месяц · ${money(o.win)} за победу</p></div>`).join('')}
+    ${(X.spons||[]).map(o=>`<div class="race-item"><span class="mo">спонсор · ${esc(o.what||'')} · ${esc(miDateTill(o.until))}</span><h3>${esc(o.n)}</h3><p class="small muted">${money(o.pay)} в месяц · ${money(o.win)} за победу</p></div>`).join('')}
     ${X.teamsBefore.length?`<p class="small muted" style="margin-top:6px">Команды прежде: ${esc(X.teamsBefore.join(', '))}.</p>`:''}</section>
   <section class="card"><h2>Деньги месяца</h2><table class="pl" style="margin-top:6px">
     ${L.sal?`<tr><td>Жалованье команды</td><td class="n good">+${money(L.sal)}</td></tr>`:''}${L.job?`<tr><td>Жалованье испытателя</td><td class="n good">+${money(L.job)}</td></tr>`:''}${L.sp?`<tr><td>Спонсоры</td><td class="n good">+${money(L.sp)}</td></tr>`:''}
@@ -413,7 +413,7 @@ function vRxGarage(s){const X=s.racer,C=X.car,O=racerCarOffers(s),sell=racerCarV
 function racerDrawCars(s){const X=s.racer,O=racerCarOffers(s);document.querySelectorAll('#view .rx-car').forEach(cv=>{const i=cv.dataset.i,c=i==='me'?X.car:O[+i];if(!c)return;
   try{const spec=modelSpec(c.md,c.prod?0:2,s.y,{country:X.nat,num:7});let img=stuCanvas(spec,{w:300,crew:false,yaw:0.5,pitch:0.3});
     if(!img){const k='rxv|'+spec.key;let sp=CAR3D.cache.get(k);if(!sp){sp=renderModel(carModelFor(spec,false),0.62,0.36,60*Math.min(2,window.devicePixelRatio||1));CAR3D.cache.set(k,sp);}img=sp.img;}
-    const g=cv.getContext('2d');if(!g||!img)return;g.clearRect(0,0,cv.width,cv.height);const kk=Math.min(cv.width*0.98/img.width,cv.height*0.98/img.height),w=img.width*kk,h=img.height*kk;g.drawImage(img,(cv.width-w)/2,cv.height-h,w,h);}catch(_){}});}
+    const g=cv.getContext('2d');if(!g||!img)return;g.clearRect(0,0,cv.width,cv.height);const kk=Math.min(cv.width*0.98/img.width,cv.height*0.98/img.height),w=img.width*kk,h=img.height*kk;g.drawImage(img,(cv.width-w)/2,cv.height-h,w,h);}catch(_){errQuiet(_);}});}
 function vRxRank(s){const X=s.racer,tb=dcarTable(s),me=tb.findIndex(r=>r.me),show=tb.slice(0,20).concat(me>=20?[tb[me]]:[]);
   const row=r=>{const d=r.k&&r.k!=='me'&&!r.me?DRIVERS.find(z=>z.id===r.k):null,nm=r.me?X.name:r.n,ti=dcarTitles(s,r.k);
     return `<tr class="${r.me?'you':''}"><td class="n">${tb.indexOf(r)+1}</td><td style="padding-left:6px">${d?`<button class="linkbtn" style="text-align:left" data-act="drvBio" data-k="${d.id}">${esc(nm)}</button>`:esc(nm)}<small>${esc(r.mq||'')} · ${r.y0}${r.y1>r.y0?'–'+r.y1:''}${ti?` · 🏆×${ti}`:''}</small></td><td class="n">${r.w}</td><td class="n">${r.pod}</td><td class="n">${fmtPts('gp',r.pts)}</td></tr>`;};

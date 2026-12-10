@@ -572,7 +572,7 @@ function devMonths(md){return Math.max(1,Math.round((2+Math.ceil(designEffort(md
 const RETOOL_K=0.18,RETOOL_W={e:0.35,c:0.25,b:0.2,g:0.1,k:0.05,w:0.05};
 function retoolNovelty(md,s){const L=(s.models||[]).filter(m=>m!==md&&m.id!==md.id&&(m.status==='prod'||m.status==='sale')&&isMoto(m)===isMoto(md));if(!L.length)return 1;
   let best=1;L.forEach(m=>{let d=0;for(const k in RETOOL_W)if(m[k]!==md[k])d+=RETOOL_W[k];if(d<best)best=d;});return best;}
-function retoolShare(md,s){let v=0;try{v=md.vol>0&&md.id>0&&md.status==='prod'?md.vol:forecastDemand(md,s);}catch(_){}return clamp(v*complexity(md)/Math.max(1,s.cap||1),0.1,1);}
+function retoolShare(md,s){let v=0;try{v=md.vol>0&&md.id>0&&md.status==='prod'?md.vol:forecastDemand(md,s);}catch(_){errQuiet(_);}return clamp(v*complexity(md)/Math.max(1,s.cap||1),0.1,1);}
 function toolingBase(md,s){return Math.round(((isMoto(md)?250:800)+300*complexity(md))*cpi(s)*(techLv(s,'line')===2?4:techLv(s,'tools')>=2?2:1)/100)*100;}
 function toolingCost(md,s){const base=toolingBase(md,s);if(!s||!(s.plantVal>0)||md.legend)return base;return Math.max(base,Math.round(RETOOL_K*retoolTechK(s)*s.plantVal*retoolNovelty(md,s)*retoolShare(md,s)/100)*100);}
 // 0.61: большие прессы и автоматические линии делаются под одну модель — переналадка дороже (штампы, линии «под деталь»);
@@ -621,17 +621,17 @@ function newGame(pioneer,country,company,diff,firstName,opt){
   if(!ST.legacy&&ST.big){try{G.workers=Math.max(6,Math.ceil(hoursPerCar(md,G)*capEff(G)*START_STAFF_K/hoursPerWorker(G)));}catch(e){console.warn('startStaff',e);}}
   md.price=ST.legacy?Math.round(refPrice(md,G)/10)*10:startPrice(G,md,ST.big);
   G.dealers[country]=ST.legacy?Math.max(1,Math.round(dealerNeed(country,G)/3)):startDealers(G,country);
-  if(ST.late){try{G.dealers[country]=Math.max(10,Math.min(G.dealers[country],Math.round(capEff(G)/15)));}catch(_){}}   // 0.72: дилеров — под выпуск завода (около пятнадцати машин на дилера в месяц), а не под кассу
+  if(ST.late){try{G.dealers[country]=Math.max(10,Math.min(G.dealers[country],Math.round(capEff(G)/15)));}catch(_){errQuiet(_);}}   // 0.72: дилеров — под выпуск завода (около пятнадцати машин на дилера в месяц), а не под кассу
   G.fleet={};G.mkY={};for(const c in COUNTRIES){G.fleet[c]=fleetHist(c,yf(G));const R=mkCountry(c,G,[]);G.mkY[c]=SEGK.reduce((a,g)=>a+R.segs[g].inc,0)*12/SEASON[0];}
-  G.maV=30;try{awInit(G,true);}catch(_){}
+  G.maV=30;try{awInit(G,true);}catch(_){errQuiet(_);}
   const P=PIONEERS[pioneer];
   if(!ST.legacy&&ST.known){G.aw=G.aw||{};G.aw[country]=1;}   // 0.60, этап 5: марку, которую герой принимает, дома уже знают
-  if(!ST.legacy){startIntroLog(G,ST,P,md,SL);try{ownSync(G);}catch(_){}return;}
+  if(!ST.legacy){startIntroLog(G,ST,P,md,SL);try{ownSync(G);}catch(_){errQuiet(_);}return;}
   startLead(ST);
   addLog(`${P.name==='Свой персонаж'?'Вы основали':P.name+' основал'} компанию «${G.company}», ${cityOf(G)}. В мастерской ${G.workers} рабочих, первая модель — «${md.name}»${SL?' (легенда марки)':''}, дилеров — ${G.dealers[country]}.`,'hist');
   if(country==='uk')addLog('По закону перед автомобилем должен идти человек с красным флагом. Продажи пока скромные.','hist');
   if(country==='us')addLog('Богатых семей в Америке много, но дороги плохи и машины пока в диковинку. Во Франции они уже в моде — там стоит найти импортёра.','hist');
   if(country==='it')addLog('Богатых семей в Италии немного, и свой рынок крошечный. Покупателей в разы больше во Франции и Германии — найдите там импортёров.','hist');
-  try{ownSync(G);}catch(_){}   // 0.51, этап 4в: свои узлы прошлой партии — долой
+  try{ownSync(G);}catch(_){errQuiet(_);}   // 0.51, этап 4в: свои узлы прошлой партии — долой
   if(country==='ru')addLog('Машин в России — десятки: покупают великие князья, купцы-миллионщики и казна. Дорог нет, полгода снег и распутица, ввоз из-за границы облагается пошлиной. Основной рынок — Франция и Германия: найдите там импортёров, а дома держитесь заказов казны.','hist');
 }

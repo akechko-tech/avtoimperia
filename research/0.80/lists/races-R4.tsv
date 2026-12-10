@@ -1,0 +1,233 @@
+key	id	year	game_month	country	type	km	track	name	winner_in_game	major
+targa-1906	targa	1906	5	it	road	446	targa	Тарга Флорио	Алессандро Каньо (Itala)	1
+targa-1907	targa	1907	5	it	road	446	targa	Тарга Флорио		1
+targa-1908	targa	1908	5	it	road	446	targa	Тарга Флорио		1
+targa-1909	targa	1909	5	it	road	149	targa	Тарга Флорио		1
+targa-1910	targa	1910	5	it	road	298	targa	Тарга Флорио		1
+targa-1911	targa	1911	5	it	road	446	targa	Тарга Флорио		1
+targa-1912	targa	1912	5	it	road	979	targa	Тарга Флорио		1
+targa-1913	targa	1913	5	it	road	979	targa	Тарга Флорио		1
+targa-1914	targa	1914	5	it	road	979	targa	Тарга Флорио		1
+targa-1919	targa	1919	5	it	road	432	targa	Тарга Флорио		1
+targa-1920	targa	1920	5	it	road	432	targa	Тарга Флорио		1
+targa-1921	targa	1921	5	it	road	432	targa	Тарга Флорио		1
+targa-1922	targa	1922	5	it	road	432	targa	Тарга Флорио		1
+targa-1923	targa	1923	5	it	road	432	targa	Тарга Флорио		1
+lemans-1923	lemans	1923	5	fr	endurance	2210	lemans	24 часа Ле-Мана	Андре Лагаш и Рене Леонар (Chenard & Walcker)	1
+targa-1924	targa	1924	5	it	road	432	targa	Тарга Флорио		1
+lemans-1924	lemans	1924	6	fr	endurance	2077	lemans	24 часа Ле-Мана		1
+acerbo1924-1924	acerbo1924	1924	7	it	road	254		Коппа Ачербо (Пескара)	Энцо Феррари (Alfa Romeo RLTF)	
+spa24-1924	spa24	1924	7	intl	endurance	2000		24 часа Спа		1
+targa-1925	targa	1925	5	it	road	540	targa	Тарга Флорио		1
+lemans-1925	lemans	1925	6	fr	endurance	2234	lemans	24 часа Ле-Мана		1
+spa24-1925	spa24	1925	7	intl	endurance	2000		24 часа Спа		1
+acerbo-1925	acerbo	1925	8	it	road	254		Коппа Ачербо		
+targa-1926	targa	1926	5	it	road	540	targa	Тарга Флорио		1
+lemans-1926	lemans	1926	6	fr	endurance	2552	lemans	24 часа Ле-Мана		1
+spa24-1926	spa24	1926	7	intl	endurance	2000		24 часа Спа		1
+acerbo-1926	acerbo	1926	8	it	road	254		Коппа Ачербо		
+mille-1927	mille	1927	3	it	road	1600		Милле Милья	Фердинандо Миноя и Джузеппе Моранди (OM)	1
+targa-1927	targa	1927	5	it	road	540	targa	Тарга Флорио		1
+lemans-1927	lemans	1927	6	fr	endurance	2370	lemans	24 часа Ле-Мана		1
+spa24-1927	spa24	1927	7	intl	endurance	2000		24 часа Спа		1
+acerbo-1927	acerbo	1927	8	it	road	254		Коппа Ачербо		
+mille-1928	mille	1928	4	it	road	1600		Милле Милья		1
+targa-1928	targa	1928	5	it	road	540	targa	Тарга Флорио		1
+lemans-1928	lemans	1928	6	fr	endurance	2669	lemans	24 часа Ле-Мана		1
+spa24-1928	spa24	1928	7	intl	endurance	2000		24 часа Спа		1
+acerbo-1928	acerbo	1928	8	it	road	254		Коппа Ачербо		
+x79977-1929	x79977	1929	2	uk	endurance	1500		«Двойная двенадцатка» (Double Twelve)	Джулио Рампони (Alfa Romeo 6C 1500)	
+mille-1929	mille	1929	4	it	road	1600		Милле Милья		1
+targa-1929	targa	1929	5	it	road	540	targa	Тарга Флорио		1
+lemans-1929	lemans	1929	6	fr	endurance	2844	lemans	24 часа Ле-Мана		1
+spa24-1929	spa24	1929	7	intl	endurance	2000		24 часа Спа		1
+acerbo-1929	acerbo	1929	8	it	road	254		Коппа Ачербо		
+mille-1930	mille	1930	4	it	road	1600		Милле Милья		1
+targa-1930	targa	1930	5	it	road	540	targa	Тарга Флорио		1
+lemans-1930	lemans	1930	6	fr	endurance	2931	lemans	24 часа Ле-Мана		1
+acerbo-1930	acerbo	1930	8	it	road	254		Коппа Ачербо		
+sewinter-1931	sewinter	1931	2	se	road	320		Зимний Гран-при Швеции	Карл Эбб (Mercedes-Benz SSK)	
+mille-1931	mille	1931	4	it	road	1600		Милле Милья		1
+targa-1931	targa	1931	5	it	road	584	targa	Тарга Флорио		1
+lemans-1931	lemans	1931	6	fr	endurance	3018	lemans	24 часа Ле-Мана		1
+sewinter-1932	sewinter	1932	2	se	road	320		Зимний Гран-при Швеции		
+mille-1932	mille	1932	4	it	road	1600		Милле Милья		1
+targa-1932	targa	1932	5	it	road	574	targa	Тарга Флорио		1
+lemans-1932	lemans	1932	6	fr	endurance	2954	lemans	24 часа Ле-Мана		1
+mille-1933	mille	1933	4	it	road	1600		Милле Милья		1
+targa-1933	targa	1933	5	it	road	504	targa	Тарга Флорио		1
+lemans-1933	lemans	1933	6	fr	endurance	3144	lemans	24 часа Ле-Мана		1
+mille-1934	mille	1934	4	it	road	1600		Милле Милья		1
+targa-1934	targa	1934	5	it	road	432	targa	Тарга Флорио		1
+lemans-1934	lemans	1934	6	fr	endurance	2887	lemans	24 часа Ле-Мана		1
+mille-1935	mille	1935	4	it	road	1600		Милле Милья		1
+targa-1935	targa	1935	5	it	road	432	targa	Тарга Флорио		1
+lemans-1935	lemans	1935	6	fr	endurance	3007	lemans	24 часа Ле-Мана		1
+sewinter-1936	sewinter	1936	2	se	road	320		Зимний Гран-при Швеции		
+mille-1936	mille	1936	4	it	road	1600		Милле Милья		1
+targa-1936	targa	1936	5	it	road	144	targa	Тарга Флорио		1
+mille-1937	mille	1937	4	it	road	1600		Милле Милья		1
+targa-1937	targa	1937	5	it	road	316		Тарга Флорио		1
+lemans-1937	lemans	1937	6	fr	endurance	3288	lemans	24 часа Ле-Мана		1
+mille-1938	mille	1938	4	it	road	1600		Милле Милья		1
+targa-1938	targa	1938	5	it	road	172		Тарга Флорио		1
+lemans-1938	lemans	1938	6	fr	endurance	3181	lemans	24 часа Ле-Мана		1
+targa-1939	targa	1939	5	it	road	228		Тарга Флорио		1
+lemans-1939	lemans	1939	6	fr	endurance	3355	lemans	24 часа Ле-Мана		1
+acerbo-1939	acerbo	1939	8	it	road	254		Коппа Ачербо		
+mille-1940	mille	1940	4	it	road	1600		Милле Милья		1
+targa-1940	targa	1940	5	it	road	228		Тарга Флорио		1
+mille-1947	mille	1947	4	it	road	1600		Милле Милья		1
+acerbo-1947	acerbo	1947	8	it	road	254		Гран-при Пескары		
+mille-1948	mille	1948	4	it	road	1600		Милле Милья		1
+targa-1948	targa	1948	5	it	road	1080	targa	Тарга Флорио		1
+acerbo-1948	acerbo	1948	8	it	road	254		Гран-при Пескары		
+mille-1949	mille	1949	4	it	road	1600		Милле Милья		1
+targa-1949	targa	1949	5	it	road	1080	targa	Тарга Флорио		1
+lemans-1949	lemans	1949	6	fr	endurance	3178	lemans	24 часа Ле-Мана		1
+panam-1950	panam	1950	3	intl	road	3100		Каррера Панамерикана		1
+mille-1950	mille	1950	4	it	road	1600		Милле Милья		1
+targa-1950	targa	1950	5	it	road	1080	targa	Тарга Флорио		1
+lemans-1950	lemans	1950	6	fr	endurance	3465	lemans	24 часа Ле-Мана		1
+mille-1951	mille	1951	4	it	road	1600		Милле Милья		1
+targa-1951	targa	1951	5	it	road	576	targa	Тарга Флорио		1
+lemans-1951	lemans	1951	6	fr	endurance	3611	lemans	24 часа Ле-Мана		1
+panam-1951	panam	1951	11	intl	road	3100		Каррера Панамерикана		1
+sebring-1952	sebring	1952	3	intl	endurance	1213		12 часов Себринга		1
+mille-1952	mille	1952	4	it	road	1600		Милле Милья		1
+targa-1952	targa	1952	5	it	road	576	targa	Тарга Флорио		1
+lemans-1952	lemans	1952	6	fr	endurance	3734	lemans	24 часа Ле-Мана		1
+panam-1952	panam	1952	11	intl	road	3100		Каррера Панамерикана		1
+sebring-1953	sebring	1953	3	intl	endurance	1448		12 часов Себринга		1
+mille-1953	mille	1953	4	it	road	1600		Милле Милья		1
+targa-1953	targa	1953	5	it	road	576	targa	Тарга Флорио		1
+lemans-1953	lemans	1953	6	fr	endurance	4088	lemans	24 часа Ле-Мана		1
+nurb1000-1953	nurb1000	1953	8	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+panam-1953	panam	1953	11	intl	road	3100		Каррера Панамерикана		1
+sebring-1954	sebring	1954	3	intl	endurance	1406		12 часов Себринга		1
+mille-1954	mille	1954	4	it	road	1600		Милле Милья		1
+targa-1954	targa	1954	5	it	road	576	targa	Тарга Флорио		1
+lemans-1954	lemans	1954	6	fr	endurance	4061	lemans	24 часа Ле-Мана		1
+panam-1954	panam	1954	11	intl	road	3100		Каррера Панамерикана		1
+sebring-1955	sebring	1955	3	intl	endurance	1523		12 часов Себринга		1
+mille-1955	mille	1955	4	it	road	1600		Милле Милья		1
+targa-1955	targa	1955	5	it	road	936	targa	Тарга Флорио		1
+lemans-1955	lemans	1955	6	fr	endurance	4135	lemans	24 часа Ле-Мана		1
+segp-1955	segp	1955	8	intl	endurance	356		Гран-при Швеции		1
+nurb1000-1956	nurb1000	1956	2	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+sebring-1956	sebring	1956	3	intl	endurance	1624		12 часов Себринга		1
+mille-1956	mille	1956	4	it	road	1600		Милле Милья		1
+targa-1956	targa	1956	5	it	road	720	targa	Тарга Флорио		1
+lemans-1956	lemans	1956	7	fr	endurance	4035	lemans	24 часа Ле-Мана		1
+segp-1956	segp	1956	8	intl	endurance	356		Гран-при Швеции		1
+nurb1000-1957	nurb1000	1957	2	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+sebring-1957	sebring	1957	3	intl	endurance	1649		12 часов Себринга		1
+mille-1957	mille	1957	4	it	road	1600		Милле Милья		1
+targa-1957	targa	1957	5	it	road	359	targa	Тарга Флорио		1
+lemans-1957	lemans	1957	6	fr	endurance	4397	lemans	24 часа Ле-Мана		1
+acerbo-1957	acerbo	1957	8	it	road	254		Гран-при Пескары		
+segp-1957	segp	1957	8	intl	endurance	356		Гран-при Швеции		1
+sebring-1958	sebring	1958	3	intl	endurance	1674		12 часов Себринга		1
+targa-1958	targa	1958	5	it	road	1008	targa	Тарга Флорио		1
+lemans-1958	lemans	1958	6	fr	endurance	4102	lemans	24 часа Ле-Мана		1
+nurb1000-1958	nurb1000	1958	6	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+sebring-1959	sebring	1959	3	intl	endurance	1573		12 часов Себринга		1
+targa-1959	targa	1959	5	it	road	1008	targa	Тарга Флорио		1
+lemans-1959	lemans	1959	6	fr	endurance	4348	lemans	24 часа Ле-Мана		1
+nurb1000-1959	nurb1000	1959	6	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+sebring-1960	sebring	1960	3	intl	endurance	1640		12 часов Себринга		1
+nurb1000-1960	nurb1000	1960	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+targa-1960	targa	1960	5	it	road	720	targa	Тарга Флорио		1
+lemans-1960	lemans	1960	6	fr	endurance	4218	lemans	24 часа Ле-Мана		1
+nurb1000-1961	nurb1000	1961	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+targa-1961	targa	1961	5	it	road	720	targa	Тарга Флорио		1
+lemans-1961	lemans	1961	6	fr	endurance	4477	lemans	24 часа Ле-Мана		1
+nurb1000-1962	nurb1000	1962	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+targa-1962	targa	1962	5	it	road	720	targa	Тарга Флорио		1
+lemans-1962	lemans	1962	6	fr	endurance	4451	lemans	24 часа Ле-Мана		1
+nurb1000-1963	nurb1000	1963	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+targa-1963	targa	1963	5	it	road	720	targa	Тарга Флорио		1
+lemans-1963	lemans	1963	6	fr	endurance	4562	lemans	24 часа Ле-Мана		1
+nurb1000-1964	nurb1000	1964	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+targa-1964	targa	1964	5	it	road	720	targa	Тарга Флорио		1
+lemans-1964	lemans	1964	6	fr	endurance	4695	lemans	24 часа Ле-Мана		1
+nurb1000-1965	nurb1000	1965	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+targa-1965	targa	1965	5	it	road	720	targa	Тарга Флорио		1
+lemans-1965	lemans	1965	6	fr	endurance	4677	lemans	24 часа Ле-Мана		1
+daytona24-1966	daytona24	1966	2	intl	endurance	4000		24 часа Дайтоны	Кен Майлз и Ллойд Руби (Ford GT40)	1
+targa-1966	targa	1966	5	it	road	720	targa	Тарга Флорио		1
+lemans-1966	lemans	1966	6	fr	endurance	4843	lemans	24 часа Ле-Мана		1
+daytona24-1967	daytona24	1967	2	intl	endurance	4000		24 часа Дайтоны		1
+targa-1967	targa	1967	5	it	road	720	targa	Тарга Флорио		1
+lemans-1967	lemans	1967	6	fr	endurance	5233	lemans	24 часа Ле-Мана		1
+daytona24-1968	daytona24	1968	2	intl	endurance	4000		24 часа Дайтоны		1
+targa-1968	targa	1968	5	it	road	720	targa	Тарга Флорио		1
+lemans-1968	lemans	1968	6	fr	endurance	4453	lemans	24 часа Ле-Мана		1
+daytona24-1969	daytona24	1969	2	intl	endurance	4000		24 часа Дайтоны		1
+nurb1000-1969	nurb1000	1969	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+targa-1969	targa	1969	5	it	road	720	targa	Тарга Флорио		1
+lemans-1969	lemans	1969	6	fr	endurance	4998	lemans	24 часа Ле-Мана		1
+daytona24-1970	daytona24	1970	2	intl	endurance	4000		24 часа Дайтоны		1
+targa-1970	targa	1970	5	it	road	792	targa	Тарга Флорио		1
+lemans-1970	lemans	1970	6	fr	endurance	4608	lemans	24 часа Ле-Мана		1
+daytona24-1971	daytona24	1971	2	intl	endurance	4000		24 часа Дайтоны		1
+nurb1000-1971	nurb1000	1971	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+targa-1971	targa	1971	5	it	road	792	targa	Тарга Флорио		1
+lemans-1971	lemans	1971	6	fr	endurance	5335	lemans	24 часа Ле-Мана		1
+nurb1000-1972	nurb1000	1972	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+targa-1972	targa	1972	5	it	road	792	targa	Тарга Флорио		1
+lemans-1972	lemans	1972	6	fr	endurance	4691	lemans	24 часа Ле-Мана		1
+daytona24-1973	daytona24	1973	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1973	lemans	1973	6	fr	endurance	4854	lemans	24 часа Ле-Мана		1
+nurb1000-1974	nurb1000	1974	5	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+lemans-1974	lemans	1974	6	fr	endurance	4607	lemans	24 часа Ле-Мана		1
+daytona24-1975	daytona24	1975	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1975	lemans	1975	6	fr	endurance	4596	lemans	24 часа Ле-Мана		1
+daytona24-1976	daytona24	1976	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1976	lemans	1976	6	fr	endurance	4770	lemans	24 часа Ле-Мана		1
+daytona24-1977	daytona24	1977	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1977	lemans	1977	6	fr	endurance	4672	lemans	24 часа Ле-Мана		1
+daytona24-1978	daytona24	1978	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1978	lemans	1978	6	fr	endurance	5045	lemans	24 часа Ле-Мана		1
+daytona24-1979	daytona24	1979	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1979	lemans	1979	6	fr	endurance	4174	lemans	24 часа Ле-Мана		1
+daytona24-1980	daytona24	1980	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1980	lemans	1980	6	fr	endurance	4608	lemans	24 часа Ле-Мана		1
+daytona24-1981	daytona24	1981	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1981	lemans	1981	6	fr	endurance	4825	lemans	24 часа Ле-Мана		1
+daytona24-1982	daytona24	1982	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1982	lemans	1982	6	fr	endurance	4899	lemans	24 часа Ле-Мана		1
+daytona24-1983	daytona24	1983	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1983	lemans	1983	6	fr	endurance	5048	lemans	24 часа Ле-Мана		1
+daytona24-1984	daytona24	1984	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1984	lemans	1984	6	fr	endurance	4900	lemans	24 часа Ле-Мана		1
+daytona24-1985	daytona24	1985	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1985	lemans	1985	6	fr	endurance	5089	lemans	24 часа Ле-Мана		1
+daytona24-1986	daytona24	1986	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1986	lemans	1986	6	fr	endurance	4973	lemans	24 часа Ле-Мана		1
+daytona24-1987	daytona24	1987	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1987	lemans	1987	6	fr	endurance	4792	lemans	24 часа Ле-Мана		1
+daytona24-1988	daytona24	1988	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1988	lemans	1988	6	fr	endurance	5333	lemans	24 часа Ле-Мана		1
+daytona24-1989	daytona24	1989	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1989	lemans	1989	6	fr	endurance	5265	lemans	24 часа Ле-Мана		1
+daytona24-1990	daytona24	1990	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1990	lemans	1990	6	fr	endurance	4882	lemans	24 часа Ле-Мана		1
+daytona24-1991	daytona24	1991	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1991	lemans	1991	6	fr	endurance	4923	lemans	24 часа Ле-Мана		1
+daytona24-1992	daytona24	1992	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1992	lemans	1992	6	fr	endurance	4787	lemans	24 часа Ле-Мана		1
+daytona24-1993	daytona24	1993	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1993	lemans	1993	6	fr	endurance	5100	lemans	24 часа Ле-Мана		1
+daytona24-1994	daytona24	1994	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1994	lemans	1994	6	fr	endurance	4686	lemans	24 часа Ле-Мана		1
+daytona24-1995	daytona24	1995	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1995	lemans	1995	6	fr	endurance	4056	lemans	24 часа Ле-Мана		1
+daytona24-1996	daytona24	1996	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1996	lemans	1996	6	fr	endurance	4814	lemans	24 часа Ле-Мана		1
+daytona24-1997	daytona24	1997	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1997	lemans	1997	6	fr	endurance	4910	lemans	24 часа Ле-Мана		1
+daytona24-1998	daytona24	1998	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1998	lemans	1998	6	fr	endurance	4784	lemans	24 часа Ле-Мана		1
+daytona24-1999	daytona24	1999	2	intl	endurance	4000		24 часа Дайтоны		1
+lemans-1999	lemans	1999	6	fr	endurance	4983	lemans	24 часа Ле-Мана		1

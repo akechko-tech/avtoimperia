@@ -26,10 +26,10 @@ function antiSplit(s,forced){const L=antiLine(s),A=s.anti,t=mi(s);if(!L){A.st='s
   s.dealers[c]=Math.max(1,Math.round(dealerCount(s,c)*(1-L.f/2)));s.cash+=pay;
   // бывшее отделение — новый соперник класса: его доля sL переходит в массу соперников (доля соперников была 1 − sP)
   const k=-Math.log(1+L.sL/Math.max(0.05,1-L.sP));s.wfx=s.wfx||[];s.wfx.push({c,g:L.g,k,from:t,until:(END_Y-1895)*12+12,why:'бывшее отделение «'+md.name+'» — теперь соперник',flat:1,anti:1});
-  A.st='sup';A.until=t+ANTI.rest;A.n=0;A.split={y:s.y,name:md.name,f:L.f,pay,forced:forced?1:0};if(typeof repAdd==='function')try{repAdd(s,forced?-3:0);}catch(_){}
+  A.st='sup';A.until=t+ANTI.rest;A.n=0;A.split={y:s.y,name:md.name,f:L.f,pay,forced:forced?1:0};if(typeof repAdd==='function')try{repAdd(s,forced?-3:0);}catch(_){errQuiet(_);}
   addLog(`Раздел компании: «${md.name}» с цехами (${antiPct(L.f)} мощностей) и частью дилеров — отдельная фирма. В кассу — ${money(pay)}.`,forced?'bad':'hist');return {L,pay};}
 function antiMonth(s,r){if(!antiOn(s))return;const A=s.anti=s.anti||{st:'none',n:0},t=mi(s),sh=antiShare(s);
-  try{if(typeof isWar==='function'&&isWar(s.y,s.m,s.country))return;}catch(_){}
+  try{if(typeof isWar==='function'&&isWar(s.y,s.m,s.country))return;}catch(_){errQuiet(_);}
   if(A.st==='sup'){if(t>=A.until){A.st='none';A.n=0;}return;}
   if(A.st==='trial'){if(t<A.end)return;
     if(sh>=ANTI.suit){const R=antiSplit(s,true);s.pending.push({kicker:'Суд',sad:1,title:'Приговор: компанию разделить',deck:`Доля рынка — ${antiPct(sh)}`,text:`Пять лет суда кончились не в вашу пользу: доля «${s.company}» по-прежнему ${antiPct(sh)}, новых сильных соперников не появилось. Суд постановил выделить самое большое отделение${R?` — «${R.L.md.name}» с цехами и частью дилеров; за имущество назначено ${money(R.pay)}, половина оценки`:''}. Теперь это отдельная фирма и ваш соперник.`,choices:[['Понятно','anti:ok']]});}

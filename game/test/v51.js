@@ -836,7 +836,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
 }
 // ---------- 26. отзыв автора 21 ноября (вечер): трассы, кусты, мотоцикл, автобус и закрытый кузов в гонке, пилот, свои узлы ----------
 {const R0=Math.random,rnd=a=>{Math.random=(()=>{let x=a;return()=>{x=(x*16807)%2147483647;return x/2147483647;};})();};
-  const TD='/home/claude/avtoimperia/docs/terrain/',load=id=>{if(!window.REAL_TRACKS||!window.REAL_TRACKS[id])require(TD+id+'.js');return window.REAL_TRACKS[id];};
+  const TD=__dirname+'/../../docs/terrain/',load=id=>{if(!window.REAL_TRACKS||!window.REAL_TRACKS[id])require(TD+id+'.js');return window.REAL_TRACKS[id];};
   // маршруты: петли и отростки вырезаны
   {const cut={roma:87,strasbourg:687,sf1915:107,tarare:62,lasarte:465};
     for(const id in cut){const D=load(id),F=realFix(D),n=F.pts.length;CK(F!==D&&F._fixed&&F._fixed.gone===cut[id]&&n===D.pts.length-cut[id],id+': из маршрута вырезано '+(F._fixed?F._fixed.gone:'—')+' точек из '+D.pts.length);

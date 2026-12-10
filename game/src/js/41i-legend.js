@@ -43,7 +43,7 @@ function legBuild(T){const n=T.n,st=T.step,K=T.K,cl=!!T.closed,W=T.W,P=T.pts;if(
     k=k1+1;}
   // 0.34: насколько крут поворот на самом деле — по гоночной траектории (вход снаружи, апекс, выход), а не по оси дороги:
   // отзыв «штурман страхуется и просит тормозить, а связку левый-правый часто можно пройти прямо по апексам»
-  let LK=null;try{const LN=typeof lineOf==='function'?lineOf(T):null;if(LN&&LN.K&&LN.K.length===n)LK=LN.K;}catch(_){}
+  let LK=null;try{const LN=typeof lineOf==='function'?lineOf(T):null;if(LN&&LN.K&&LN.K.length===n)LK=LN.K;}catch(_){errQuiet(_);}
   const kLine=(a,b)=>{if(!LK)return 0;let m=0;for(let q=a;q<=b;q++){if(q<0||q>=span)continue;const v=Math.abs(LK[ix(q)]);if(v>m)m=v;}return m;};
   for(const c of L){const kl=kLine(c.k0-2,c.k1+2);c.Rl=LK?Math.max(c.R,1/Math.max(1e-6,kl)):c.R;}
   // характер поворота
@@ -117,5 +117,5 @@ function legTick(me,T,recon){if(!T.leg)T.leg=legBuild(T);const LG=T.leg,L=LG.L;i
 // «Тормози!» — скорость для поворота впереди велика, тормозного пути осталось впритык, а гонщик не тормозит
 // 0.51: по той же подсказке, что на экране (paceNote: настоящее замедление машины, быстрые дуги, дальний взгляд) — раньше голос считал путь
 // по тормозам до 0.48 и только на 80 м вперёд: со 150 км/ч «тормози» звучало, когда поворот уже не взять
-function legBrake(me,T){let pn=null;try{pn=paceNote(me);}catch(_){}if(!pn||pn.lvl!=='bad'||me.brk>0.5||pn.dist<4)return;
+function legBrake(me,T){let pn=null;try{pn=paceNote(me);}catch(_){errQuiet(_);}if(!pn||pn.lvl!=='bad'||me.brk>0.5||pn.dist<4)return;
   if(NAV.brkJ!==undefined&&Math.abs(NAV.brkJ-pn.j)<=6)return;NAV.brkJ=pn.j;navSay('brk',10,0.9);}

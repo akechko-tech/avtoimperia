@@ -1,0 +1,1156 @@
+key	id	year	game_month	country	type	km	track	name	winner_in_game	major
+pbp-1895	pbp	1895	6	fr	road	1178		Париж — Бордо — Париж	Эмиль Левассор (Panhard et Levassor)	1
+chicago-1895	chicago	1895	11	us	road	87		Гонка Chicago Times-Herald	Фрэнк Дурьеа (Duryea)	
+pmp-1896	pmp	1896	9	fr	road	1710		Париж — Марсель — Париж	Эмиль Майад (Panhard)	1
+brighton-1896	brighton	1896	11	uk	rally	87		Лондон — Брайтон «Пробег эмансипации»	Пробег без победителя: праздник свободы	
+turbie-1897	turbie	1897	3	fr	hill	16		Подъём на Ла-Тюрби		
+turbie-1898	turbie	1898	3	fr	hill	16		Подъём на Ла-Тюрби		
+pap-1898	pap	1898	7	fr	road	1430		Париж — Амстердам — Париж	Фернан Шаррон (Panhard)	1
+turbie-1899	turbie	1899	3	fr	hill	16		Подъём на Ла-Тюрби		
+tdf-1899	tdf	1899	7	fr	road	2200		Тур де Франс автомобилей	Рене де Книфф (Panhard)	1
+semmering-1899	semmering	1899	9	intl	hill	10		Земмеринг		
+turbie-1900	turbie	1900	3	fr	hill	16		Подъём на Ла-Тюрби		
+thousand-1900	thousand	1900	4	uk	rally	1600		Испытание «Тысяча миль»	Победителей не объявляли: машины получали медали за надёжность	
+gb1900-1900	gb1900	1900	6	intl	road	566		Кубок Гордона Беннетта: Париж — Лион	Фернан Шаррон (Panhard)	1
+semmering-1900	semmering	1900	9	intl	hill	10		Земмеринг		
+turbie-1901	turbie	1901	3	fr	hill	16		Подъём на Ла-Тюрби		
+pb1901-1901	pb1901	1901	6	intl	road	1100		Париж — Берлин	Анри Фурнье (Mors)	1
+semmering-1901	semmering	1901	9	intl	hill	10		Земмеринг		
+turbie-1902	turbie	1902	3	fr	hill	16		Подъём на Ла-Тюрби		
+pv1902-1902	pv1902	1902	6	intl	road	1300		Париж — Вена	Марсель Рено (Renault)	1
+ardennes-1902	ardennes	1902	7	intl	circuit	512		Арденнский круг		
+ventoux-1902	ventoux	1902	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1902	semmering	1902	9	intl	hill	10		Земмеринг		
+ormond-1903	ormond	1903	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+turbie-1903	turbie	1903	3	fr	hill	16		Подъём на Ла-Тюрби		
+pm1903-1903	pm1903	1903	5	fr	road	552		Париж — Мадрид	Фернан Габриэль (Mors), гонку остановили в Бордо	1
+gb1903-1903	gb1903	1903	7	uk	circuit	528		Кубок Гордона Беннетта: Ирландия	Камиль Женатци (Mercedes)	1
+ardennes-1903	ardennes	1903	7	intl	circuit	512		Арденнский круг		
+ventoux-1903	ventoux	1903	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1903	semmering	1903	9	intl	hill	10		Земмеринг		
+ormond-1904	ormond	1904	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+turbie-1904	turbie	1904	3	fr	hill	16		Подъём на Ла-Тюрби		
+gb1904-1904	gb1904	1904	6	de	circuit	510		Кубок Гордона Беннетта: Таунус	Леон Тери (Richard-Brasier)	1
+ardennes-1904	ardennes	1904	7	intl	circuit	512		Арденнский круг		
+ventoux-1904	ventoux	1904	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1904	semmering	1904	9	intl	hill	10		Земмеринг		
+vanderbilt-1904	vanderbilt	1904	10	us	circuit	457		Кубок Вандербильта	Джордж Хит (Panhard)	1
+ormond-1905	ormond	1905	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+turbie-1905	turbie	1905	3	fr	hill	16		Подъём на Ла-Тюрби		
+herkomer-1905	herkomer	1905	6	de	rally	1500		Приз Геркомера	Эдгар Ладенбург (Mercedes)	
+shelsley-1905	shelsley	1905	6	uk	hill	1		Шелсли-Уолш		
+gb1905-1905	gb1905	1905	7	fr	circuit	550		Кубок Гордона Беннетта: Овернь	Леон Тери (Richard-Brasier)	1
+glidden-1905	glidden	1905	7	us	rally	1400		Тур Глиддена		
+ardennes-1905	ardennes	1905	7	intl	circuit	512		Арденнский круг		
+ventoux-1905	ventoux	1905	8	fr	hill	22		Подъём на Мон-Ванту		
+tt-1905	tt	1905	9	uk	circuit	335		Турист Трофи	Джон Нейпир (Arrol-Johnston)	
+semmering-1905	semmering	1905	9	intl	hill	10		Земмеринг		
+vanderbilt-1905	vanderbilt	1905	10	us	circuit	457		Кубок Вандербильта		1
+ormond-1906	ormond	1906	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+turbie-1906	turbie	1906	3	fr	hill	16		Подъём на Ла-Тюрби		
+targa-1906	targa	1906	5	it	road	446	targa	Тарга Флорио	Алессандро Каньо (Itala)	1
+gpacf-1906	gpacf	1906	6	fr	circuit	1238		Гран-при Франции	Ференц Шиз (Renault)	1
+herkomer-1906	herkomer	1906	6	de	rally	1500		Приз Геркомера		
+shelsley-1906	shelsley	1906	6	uk	hill	1		Шелсли-Уолш		
+glidden-1906	glidden	1906	7	us	rally	1400		Тур Глиддена		
+ardennes-1906	ardennes	1906	7	intl	circuit	512		Арденнский круг		
+ventoux-1906	ventoux	1906	8	fr	hill	22		Подъём на Мон-Ванту		
+tt-1906	tt	1906	9	uk	circuit	335		Турист Трофи		
+semmering-1906	semmering	1906	9	intl	hill	10		Земмеринг		
+vanderbilt-1906	vanderbilt	1906	10	us	circuit	457		Кубок Вандербильта		1
+ormond-1907	ormond	1907	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+herkomer-1907	herkomer	1907	2	de	rally	1500		Приз Геркомера		
+turbie-1907	turbie	1907	3	fr	hill	16		Подъём на Ла-Тюрби		
+x80901-1907	x80901	1907	4	intl	road	700		Гонка Москва — Санкт-Петербург	Артюр Дюре (Lorraine-Dietrich)	
+targa-1907	targa	1907	5	it	road	446	targa	Тарга Флорио		1
+peking-1907	peking	1907	6	intl	rally	16000		Пекин — Париж	Князь Сципионе Боргезе (Itala)	1
+kaiser-1907	kaiser	1907	6	de	circuit	470		Кайзерпрайс	Феличе Надзаро (Fiat)	1
+gpacf-1907	gpacf	1907	6	fr	circuit	1238		Гран-при Франции		1
+glidden-1907	glidden	1907	7	us	rally	1400		Тур Глиддена		
+brooklands-1907	brooklands	1907	7	uk	oval	450	brooklands	Бруклендс		
+ardennes-1907	ardennes	1907	7	intl	circuit	512		Арденнский круг		
+ventoux-1907	ventoux	1907	8	fr	hill	22		Подъём на Мон-Ванту		
+tt-1907	tt	1907	9	uk	circuit	335		Турист Трофи		
+semmering-1907	semmering	1907	9	intl	hill	10		Земмеринг		
+x24910-1907	x24910	1907	9	it	circuit	450		Кубок Флорио	Фердинандо Минойя (Isotta Fraschini)	1
+shelsley-1907	shelsley	1907	10	uk	hill	1		Шелсли-Уолш		
+x69903-1907	x69903	1907	11	it	circuit	450		Кубок скорости (Coppa della Velocità)	Алессандро Каньо (Itala)	
+ormond-1908	ormond	1908	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+nyparis-1908	nyparis	1908	2	intl	rally	35000		Нью-Йорк — Париж	Джордж Шустер (Thomas Flyer)	1
+turbie-1908	turbie	1908	3	fr	hill	16		Подъём на Ла-Тюрби		
+x87575-1908	x87575	1908	4	intl	road	700		Гонка Санкт-Петербург — Москва	Виктор Эмери (Benz)	
+targa-1908	targa	1908	5	it	road	446	targa	Тарга Флорио		1
+gpacf-1908	gpacf	1908	6	fr	circuit	1238		Гран-при Франции		1
+henry-1908	henry	1908	6	de	rally	2200		Приз принца Генриха	Фриц Эрле (Benz)	
+shelsley-1908	shelsley	1908	6	uk	hill	1		Шелсли-Уолш		
+glidden-1908	glidden	1908	7	us	rally	1400		Тур Глиддена		
+brooklands-1908	brooklands	1908	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1908	ventoux	1908	8	fr	hill	22		Подъём на Мон-Ванту		
+tt-1908	tt	1908	9	uk	circuit	335		Турист Трофи		
+semmering-1908	semmering	1908	9	intl	hill	10		Земмеринг		
+x24910-1908	x24910	1908	9	it	circuit	450		Кубок Флорио	Феличе Надзаро (Fiat)	1
+vanderbilt-1908	vanderbilt	1908	10	us	circuit	457		Кубок Вандербильта		1
+savannah-1908	savannah	1908	11	us	circuit	645		Большой приз Америки (Саванна)	Луи Вагнер (Fiat)	1
+ormond-1909	ormond	1909	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+turbie-1909	turbie	1909	3	fr	hill	16		Подъём на Ла-Тюрби		
+targa-1909	targa	1909	5	it	road	149	targa	Тарга Флорио		1
+santamonica-1909	santamonica	1909	5	us	road	325		Санта-Моника		
+henry-1909	henry	1909	6	de	rally	2200		Приз принца Генриха		
+shelsley-1909	shelsley	1909	6	uk	hill	1		Шелсли-Уолш		
+glidden-1909	glidden	1909	7	us	rally	1400		Тур Глиддена		
+brooklands-1909	brooklands	1909	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1909	ventoux	1909	8	fr	hill	22		Подъём на Мон-Ванту		
+semmering-1909	semmering	1909	9	intl	hill	10		Земмеринг		
+vanderbilt-1909	vanderbilt	1909	10	us	circuit	457		Кубок Вандербильта		1
+ormond-1910	ormond	1910	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+turbie-1910	turbie	1910	3	fr	hill	16		Подъём на Ла-Тюрби		
+targa-1910	targa	1910	5	it	road	298	targa	Тарга Флорио		1
+santamonica-1910	santamonica	1910	5	us	road	325		Санта-Моника		
+henry-1910	henry	1910	6	de	rally	2200		Приз принца Генриха		
+shelsley-1910	shelsley	1910	6	uk	hill	1		Шелсли-Уолш		
+alpen-1910	alpen	1910	6	intl	rally	2500		Альпийское ралли		
+glidden-1910	glidden	1910	7	us	rally	1400		Тур Глиддена		
+brooklands-1910	brooklands	1910	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1910	ventoux	1910	8	fr	hill	22		Подъём на Мон-Ванту		
+elgin-1910	elgin	1910	8	us	road	489		Элгин		
+semmering-1910	semmering	1910	9	intl	hill	10		Земмеринг		
+vanderbilt-1910	vanderbilt	1910	10	us	circuit	457		Кубок Вандербильта		1
+x30184-1910	x30184	1910	11	us	circuit	600		Американский Гран-при	Дэвид Брюс-Браун (Benz)	1
+x51007-1911	x51007	1911	1	intl	rally	3000		Ралли Монте-Карло	Анри Руже (Turcat-Méry)	
+turbie-1911	turbie	1911	3	fr	hill	16		Подъём на Ла-Тюрби		
+targa-1911	targa	1911	5	it	road	446	targa	Тарга Флорио		1
+indy-1911	indy	1911	5	us	oval	805	indy	Индианаполис 500	Рэй Харроун (Marmon Wasp)	1
+santamonica-1911	santamonica	1911	5	us	road	325		Санта-Моника		
+shelsley-1911	shelsley	1911	6	uk	hill	1		Шелсли-Уолш		
+alpen-1911	alpen	1911	6	intl	rally	2500		Альпийское ралли		
+glidden-1911	glidden	1911	7	us	rally	1400		Тур Глиддена		
+brooklands-1911	brooklands	1911	7	uk	oval	450	brooklands	Бруклендс		
+x38020-1911	x38020	1911	7	fr	circuit	600		Гран-при Франции (Автоклуб Сарты)	Виктор Эмери (Fiat S61)	1
+ventoux-1911	ventoux	1911	8	fr	hill	22		Подъём на Мон-Ванту		
+elgin-1911	elgin	1911	8	us	road	489		Элгин		
+semmering-1911	semmering	1911	9	intl	hill	10		Земмеринг		
+vanderbilt-1911	vanderbilt	1911	10	us	circuit	457		Кубок Вандербильта		1
+x30184-1911	x30184	1911	11	us	circuit	600		Американский Гран-при	Дэвид Брюс-Браун (Fiat S74)	1
+x51007-1912	x51007	1912	1	intl	rally	3000		Ралли Монте-Карло	Юлиус Бойтлер (Berliet)	
+turbie-1912	turbie	1912	3	fr	hill	16		Подъём на Ла-Тюрби		
+targa-1912	targa	1912	5	it	road	979	targa	Тарга Флорио		1
+indy-1912	indy	1912	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1912	santamonica	1912	5	us	road	325		Санта-Моника		
+dieppe-1912	dieppe	1912	6	fr	circuit	1540		Гран-при Франции: Дьепп	Жорж Буайо (Peugeot)	1
+shelsley-1912	shelsley	1912	6	uk	hill	1		Шелсли-Уолш		
+alpen-1912	alpen	1912	6	intl	rally	2500		Альпийское ралли		
+glidden-1912	glidden	1912	7	us	rally	1400		Тур Глиддена		
+brooklands-1912	brooklands	1912	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1912	ventoux	1912	8	fr	hill	22		Подъём на Мон-Ванту		
+elgin-1912	elgin	1912	8	us	road	489		Элгин		
+semmering-1912	semmering	1912	9	intl	hill	10		Земмеринг		
+x13597-1912	x13597	1912	9	fr	circuit	450		Кубок Сарты	Жюль Гу (Peugeot L76)	
+x30184-1912	x30184	1912	10	us	circuit	600		Американский Гран-при	Калеб Брэгг (Fiat)	1
+shelsley-1913	shelsley	1913	2	uk	hill	1		Шелсли-Уолш		
+turbie-1913	turbie	1913	3	fr	hill	16		Подъём на Ла-Тюрби		
+alpen-1913	alpen	1913	4	intl	rally	2500		Альпийское ралли		
+targa-1913	targa	1913	5	it	road	979	targa	Тарга Флорио		1
+indy-1913	indy	1913	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1913	santamonica	1913	5	us	road	325		Санта-Моника		
+gpacf-1913	gpacf	1913	6	fr	circuit	1238		Гран-при Франции		1
+x17567-1913	x17567	1913	6	intl	road	700		Гран-при России (Большой приз Санкт-Петербургского автомобиль-клуба)	Георгий Суворин (Benz 29/60 hp)	1
+x87929-1913	x87929	1913	6	intl	circuit	600		Гран-при Испании	Карлос де Саламанка (Rolls-Royce Silver Ghost)	1
+glidden-1913	glidden	1913	7	us	rally	1400		Тур Глиддена		
+brooklands-1913	brooklands	1913	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1913	ventoux	1913	8	fr	hill	22		Подъём на Мон-Ванту		
+elgin-1913	elgin	1913	8	us	road	489		Элгин		
+x38020-1913	x38020	1913	8	fr	circuit	600		Гран-при Франции (Автоклуб Сарты)	Поль Бабло (Delage Type Y)	1
+semmering-1913	semmering	1913	9	intl	hill	10		Земмеринг		
+x30184-1914	x30184	1914	2	us	circuit	600		Американский Гран-при	Эдди Пуллен (Mercer)	1
+turbie-1914	turbie	1914	3	fr	hill	16		Подъём на Ла-Тюрби		
+santamonica-1914	santamonica	1914	4	us	road	325		Санта-Моника		
+x2844-1914	x2844	1914	4	intl	circuit	600		Гран-при России	Вилли Шолль (Benz)	1
+targa-1914	targa	1914	5	it	road	979	targa	Тарга Флорио		1
+indy-1914	indy	1914	5	us	oval	805	indy	Индианаполис 500		1
+x24910-1914	x24910	1914	5	it	circuit	450		Кубок Флорио	Феличе Надзаро (Nazzaro)	1
+shelsley-1914	shelsley	1914	6	uk	hill	1		Шелсли-Уолш		
+alpen-1914	alpen	1914	6	intl	rally	2500		Альпийское ралли		
+lyon1914-1914	lyon1914	1914	7	fr	circuit	753		Гран-при Франции: Лион	Кристиан Лаутеншлагер (Mercedes)	1
+brooklands-1914	brooklands	1914	7	uk	oval	450	brooklands	Бруклендс		
+elgin-1914	elgin	1914	8	us	road	489		Элгин		
+tt-1914	tt	1914	9	uk	circuit	335		Турист Трофи		
+semmering-1914	semmering	1914	9	intl	hill	10		Земмеринг		
+x30184-1915	x30184	1915	2	us	circuit	600		Американский Гран-при	Дарио Реста (Peugeot)	1
+indy-1915	indy	1915	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1915	santamonica	1915	5	us	road	325		Санта-Моника		
+x49337-1915	x49337	1915	6	us	oval	480	board	Чикаго-500 (открытие трека Мэйвуд)	Дарио Реста (Peugeot)	
+elgin-1915	elgin	1915	8	us	road	489		Элгин		
+x20757-1915	x20757	1915	10	us	oval	480	board	Кубок Астора	Гил Андерсен (Stutz)	
+indy-1916	indy	1916	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1916	santamonica	1916	5	us	road	325		Санта-Моника		
+pikes-1916	pikes	1916	8	us	hill	20		Пайкс-Пик	Рэа Ленц	
+x30184-1916	x30184	1916	11	us	circuit	600		Американский Гран-при	Хауди Уилкокс / Джонни Эйткен (Peugeot)	1
+x55729-1917	x55729	1917	5	us	oval	480	board	Шаронвилльский приз	Луи Шевроле (Frontenac)	
+x73534-1917	x73534	1917	6	us	oval	480	board	«Военное дерби»	Эрл Купер (Stutz)	
+x57075-1918	x57075	1918	5	us	oval	480	board	«Либерти Свипстейкс»	Ральф Малфорд	
+x60423-1918	x60423	1918	8	us	oval	480	board	Международные заезды Шипсхед-Бэй	Ральф Де Пальма (три победы в заездах)	
+targa-1919	targa	1919	5	it	road	432	targa	Тарга Флорио		1
+indy-1919	indy	1919	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1919	santamonica	1919	5	us	road	325		Санта-Моника		
+elgin-1919	elgin	1919	8	us	road	489		Элгин		
+targa-1920	targa	1920	5	it	road	432	targa	Тарга Флорио		1
+indy-1920	indy	1920	5	us	oval	805	indy	Индианаполис 500		1
+shelsley-1920	shelsley	1920	6	uk	hill	1		Шелсли-Уолш		
+x44688-1920	x44688	1920	6	it	circuit	450		Круг Муджелло	Джузеппе Кампари (Alfa Romeo 40-60)	
+brooklands-1920	brooklands	1920	7	uk	oval	450	brooklands	Бруклендс		
+elgin-1920	elgin	1920	8	us	road	489		Элгин		
+x78542-1920	x78542	1920	11	us	oval	480	board	Беверли-Хиллз 250	Роско Сарлз	
+board1-1921	board1	1921	3	us	oval	400	board	Дощатый трек Беверли-Хиллз		
+targa-1921	targa	1921	5	it	road	432	targa	Тарга Флорио		1
+indy-1921	indy	1921	5	us	oval	805	indy	Индианаполис 500		1
+board0-1921	board0	1921	5	us	oval	400	board	Дощатый трек Атлантик-Сити		
+shelsley-1921	shelsley	1921	6	uk	hill	1		Шелсли-Уолш		
+lm1921-1921	lm1921	1921	7	fr	circuit	517		Гран-при Франции: Ле-Ман	Джимми Мёрфи (Duesenberg)	1
+brooklands-1921	brooklands	1921	7	uk	oval	450	brooklands	Бруклендс		
+ventoux-1921	ventoux	1921	8	fr	hill	22		Подъём на Мон-Ванту		
+brescia-1921	brescia	1921	9	it	circuit	519		Гран-при Италии: Брешиа	Жюль Гу (Ballot)	1
+semmering-1921	semmering	1921	9	intl	hill	10		Земмеринг		
+x15626-1921	x15626	1921	9	it	circuit	600		Гран-при вуатюреток	Эрнест Фридерик (Bugatti Type 13) — Bugatti заняли 1–4 места, отсюда прозвище «Brescia»	1
+jcc200-1921	jcc200	1921	10	uk	oval	322	brooklands	JCC 200 миль		
+x59677-1921	x59677	1921	10	uk	circuit	450		JCC 200 миль	Генри Сигрейв (Talbot-Darracq)	
+targa-1922	targa	1922	5	it	road	432	targa	Тарга Флорио		1
+indy-1922	indy	1922	5	us	oval	805	indy	Индианаполис 500		1
+board1-1922	board1	1922	5	us	oval	400	board	Дощатый трек Атлантик-Сити		
+gpacf-1922	gpacf	1922	6	fr	circuit	1238		Гран-при Франции		1
+shelsley-1922	shelsley	1922	6	uk	hill	1		Шелсли-Уолш		
+brooklands-1922	brooklands	1922	7	uk	oval	450	brooklands	Бруклендс		
+board0-1922	board0	1922	7	us	oval	400	board	Дощатый трек Рокингем		
+ventoux-1922	ventoux	1922	8	fr	hill	22		Подъём на Мон-Ванту		
+klausen-1922	klausen	1922	8	intl	hill	21		Клаузен		
+monza1922-1922	monza1922	1922	9	it	circuit	800	monza	Гран-при Италии: Монца	Пьетро Бордино (Fiat)	1
+tt-1922	tt	1922	9	uk	circuit	335		Турист Трофи		
+semmering-1922	semmering	1922	9	intl	hill	10		Земмеринг		
+jcc200-1922	jcc200	1922	10	uk	oval	322	brooklands	JCC 200 миль		
+x24910-1922	x24910	1922	11	it	circuit	450		Кубок Флорио	Андре Буайо (Peugeot)	1
+x95919-1923	x95919	1923	4	it	circuit	450		Круг Савио	Энцо Феррари (Alfa Romeo RLTF)	
+targa-1923	targa	1923	5	it	road	432	targa	Тарга Флорио		1
+indy-1923	indy	1923	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1923	lemans	1923	5	fr	endurance	2210	lemans	24 часа Ле-Мана	Андре Лагаш и Рене Леонар (Chenard & Walcker)	1
+gpacf-1923	gpacf	1923	6	fr	circuit	1238		Гран-при Франции		1
+shelsley-1923	shelsley	1923	6	uk	hill	1		Шелсли-Уолш		
+board0-1923	board0	1923	6	us	oval	400	board	Дощатый трек Алтуна		
+brooklands-1923	brooklands	1923	7	uk	oval	450	brooklands	Бруклендс		
+x79680-1923	x79680	1923	7	intl	circuit	600		Гран-при Сан-Себастьяна	Альбер Гюйо (Rolland-Pilain)	1
+board1-1923	board1	1923	7	us	oval	400	board	Дощатый трек Рокингем		
+ventoux-1923	ventoux	1923	8	fr	hill	22		Подъём на Мон-Ванту		
+klausen-1923	klausen	1923	8	intl	hill	21		Клаузен		
+itgp-1923	itgp	1923	9	it	circuit	800	monza	Гран-при Италии		1
+semmering-1923	semmering	1923	9	intl	hill	10		Земмеринг		
+jcc200-1923	jcc200	1923	10	uk	oval	322	brooklands	JCC 200 миль		
+x87929-1923	x87929	1923	10	intl	circuit	600		Гран-при Испании	Альбер Диво (Sunbeam)	1
+targa-1924	targa	1924	5	it	road	432	targa	Тарга Флорио		1
+indy-1924	indy	1924	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1924	lemans	1924	6	fr	endurance	2077	lemans	24 часа Ле-Мана		1
+shelsley-1924	shelsley	1924	6	uk	hill	1		Шелсли-Уолш		
+board1-1924	board1	1924	6	us	oval	400	board	Дощатый трек Алтуна		
+acerbo1924-1924	acerbo1924	1924	7	it	road	254		Коппа Ачербо (Пескара)	Энцо Феррари (Alfa Romeo RLTF)	
+brooklands-1924	brooklands	1924	7	uk	oval	450	brooklands	Бруклендс		
+spa24-1924	spa24	1924	7	intl	endurance	2000		24 часа Спа		1
+europe1924-1924	europe1924	1924	8	fr	circuit	810		Гран-при Европы: Лион	Джузеппе Кампари (Alfa Romeo P2)	1
+ventoux-1924	ventoux	1924	8	fr	hill	22		Подъём на Мон-Ванту		
+board0-1924	board0	1924	8	us	oval	400	board	Дощатый трек Сейлем		
+itgp-1924	itgp	1924	9	it	circuit	800	monza	Гран-при Италии		1
+semmering-1924	semmering	1924	9	intl	hill	10		Земмеринг		
+x79680-1924	x79680	1924	9	intl	circuit	600		Гран-при Сан-Себастьяна	Генри Сигрейв (Sunbeam)	1
+jcc200-1924	jcc200	1924	10	uk	oval	322	brooklands	JCC 200 миль		
+klausen-1924	klausen	1924	11	intl	hill	21		Клаузен		
+shelsley-1925	shelsley	1925	4	uk	hill	1		Шелсли-Уолш		
+targa-1925	targa	1925	5	it	road	540	targa	Тарга Флорио		1
+indy-1925	indy	1925	5	us	oval	805	indy	Индианаполис 500		1
+gpacf-1925	gpacf	1925	6	fr	circuit	1238		Гран-при Франции		1
+lemans-1925	lemans	1925	6	fr	endurance	2234	lemans	24 часа Ле-Мана		1
+x80394-1925	x80394	1925	6	intl	circuit	600		Гран-при Европы (Бельгии)	Антонио Аскари (Alfa Romeo P2)	1
+brooklands-1925	brooklands	1925	7	uk	oval	450	brooklands	Бруклендс		
+spa24-1925	spa24	1925	7	intl	endurance	2000		24 часа Спа		1
+ventoux-1925	ventoux	1925	8	fr	hill	22		Подъём на Мон-Ванту		
+acerbo-1925	acerbo	1925	8	it	road	254		Коппа Ачербо		
+board1-1925	board1	1925	8	us	oval	400	board	Дощатый трек Сейлем		
+itgp-1925	itgp	1925	9	it	circuit	800	monza	Гран-при Италии		1
+semmering-1925	semmering	1925	9	intl	hill	10		Земмеринг		
+x79680-1925	x79680	1925	9	intl	circuit	600		Гран-при Сан-Себастьяна	Альбер Диво / Андре Морель (Delage 2LCV)	1
+board0-1925	board0	1925	10	us	oval	400	board	Дощатый трек Фресно		
+jcc200-1925	jcc200	1925	10	uk	oval	322	brooklands	JCC 200 миль		
+klausen-1925	klausen	1925	11	intl	hill	21		Клаузен		
+avus1926-1926	avus1926	1926	3	de	oval	392	avus	Гран-при Германии: АФУС	Рудольф Караччиола (Mercedes)	1
+brooklands-1926	brooklands	1926	4	uk	oval	450	brooklands	Бруклендс		
+targa-1926	targa	1926	5	it	road	540	targa	Тарга Флорио		1
+indy-1926	indy	1926	5	us	oval	805	indy	Индианаполис 500		1
+gpacf-1926	gpacf	1926	6	fr	circuit	1238		Гран-при Франции		1
+lemans-1926	lemans	1926	6	fr	endurance	2552	lemans	24 часа Ле-Мана		1
+shelsley-1926	shelsley	1926	6	uk	hill	1		Шелсли-Уолш		
+spa24-1926	spa24	1926	7	intl	endurance	2000		24 часа Спа		1
+x81442-1926	x81442	1926	7	intl	circuit	600		Гран-при Европы	Жюль Гу (Bugatti T39A)	1
+x87929-1926	x87929	1926	7	intl	circuit	600		Гран-при Испании	Мео Костантини (Bugatti T35)	1
+bgp1926-1926	bgp1926	1926	8	uk	oval	462	brooklands	Гран-при Великобритании	Луи Вагнер и Робер Сенешаль (Delage)	1
+ventoux-1926	ventoux	1926	8	fr	hill	22		Подъём на Мон-Ванту		
+acerbo-1926	acerbo	1926	8	it	road	254		Коппа Ачербо		
+itgp-1926	itgp	1926	9	it	circuit	800	monza	Гран-при Италии		1
+semmering-1926	semmering	1926	9	intl	hill	10		Земмеринг		
+board1-1926	board1	1926	9	us	oval	400	board	Дощатый трек Фресно		
+jcc200-1926	jcc200	1926	10	uk	oval	322	brooklands	JCC 200 миль		
+klausen-1926	klausen	1926	11	intl	hill	21		Клаузен		
+board0-1926	board0	1926	12	us	oval	400	board	Дощатый трек Калвер-Сити		
+shelsley-1927	shelsley	1927	2	uk	hill	1		Шелсли-Уолш		
+daytona1927-1927	daytona1927	1927	3	us	sprint	5		Рекорд скорости в Дейтоне	Генри Сигрейв (Sunbeam 1000 hp) — первым превысил 200 миль/ч	
+mille-1927	mille	1927	3	it	road	1600		Милле Милья	Фердинандо Миноя и Джузеппе Моранди (OM)	1
+eifel-1927	eifel	1927	4	de	circuit	300	nurb	Айфельреннен		
+nurb1927-1927	nurb1927	1927	4	de	circuit	509	nurb	Гран-при Германии: Нюрбургринг	Отто Мерц (Mercedes)	1
+targa-1927	targa	1927	5	it	road	540	targa	Тарга Флорио		1
+indy-1927	indy	1927	5	us	oval	805	indy	Индианаполис 500		1
+x24910-1927	x24910	1927	5	fr	circuit	450		Кубок Флорио	Робер Лали (Ariès)	1
+gpacf-1927	gpacf	1927	6	fr	circuit	1238		Гран-при Франции		1
+lemans-1927	lemans	1927	6	fr	endurance	2370	lemans	24 часа Ле-Мана		1
+x42022-1927	x42022	1927	6	it	circuit	600		Гран-при Рима	Тацио Нуволари (Bugatti T35)	1
+spa24-1927	spa24	1927	7	intl	endurance	2000		24 часа Спа		1
+x79680-1927	x79680	1927	7	intl	circuit	600		Гран-при Сан-Себастьяна	Эмилио Матерасси (Bugatti T35C)	1
+x87929-1927	x87929	1927	7	intl	circuit	600		Гран-при Испании	Робер Бенуа (Delage 15-S8)	1
+ventoux-1927	ventoux	1927	8	fr	hill	22		Подъём на Мон-Ванту		
+acerbo-1927	acerbo	1927	8	it	road	254		Коппа Ачербо		
+klausen-1927	klausen	1927	8	intl	hill	21		Клаузен		
+itgp-1927	itgp	1927	9	it	circuit	800	monza	Гран-при Италии		1
+semmering-1927	semmering	1927	9	intl	hill	10		Земмеринг		
+jcc200-1927	jcc200	1927	10	uk	oval	322	brooklands	JCC 200 миль		
+x30443-1927	x30443	1927	10	uk	circuit	600		Гран-при Великобритании	Робер Бенуа (Delage 15-S8)	1
+board0-1927	board0	1927	10	us	oval	400	board	Дощатый трек Шарлотт		
+brooklands-1927	brooklands	1927	11	uk	oval	450	brooklands	Бруклендс		
+x18018-1927	x18018	1927	11	fr	circuit	600		Гран-при Марны	Филипп Этанселен (Bugatti T35B)	1
+board1-1927	board1	1927	12	us	oval	400	board	Дощатый трек Калвер-Сити		
+eifel-1928	eifel	1928	2	de	circuit	300	nurb	Айфельреннен		
+x38768-1928	x38768	1928	3	intl	circuit	600		Гран-при Триполи	Тацио Нуволари (Bugatti T35C)	1
+board0-1928	board0	1928	3	us	oval	400	board	Дощатый трек Беверли-Хиллз		
+mille-1928	mille	1928	4	it	road	1600		Милле Милья		1
+shelsley-1928	shelsley	1928	4	uk	hill	1		Шелсли-Уолш		
+targa-1928	targa	1928	5	it	road	540	targa	Тарга Флорио		1
+indy-1928	indy	1928	5	us	oval	805	indy	Индианаполис 500		1
+gpacf-1928	gpacf	1928	6	fr	circuit	1238		Гран-при Франции		1
+lemans-1928	lemans	1928	6	fr	endurance	2669	lemans	24 часа Ле-Мана		1
+x42022-1928	x42022	1928	6	it	circuit	600		Гран-при Рима	Луи Широн (Bugatti T35C)	1
+degp-1928	degp	1928	7	de	circuit	509	nurb	Гран-при Германии		1
+spa24-1928	spa24	1928	7	intl	endurance	2000		24 часа Спа		1
+x79680-1928	x79680	1928	7	intl	circuit	600		Гран-при Сан-Себастьяна (Испании)	Луи Широн (Bugatti T35C)	1
+ventoux-1928	ventoux	1928	8	fr	hill	22		Подъём на Мон-Ванту		
+acerbo-1928	acerbo	1928	8	it	road	254		Коппа Ачербо		
+klausen-1928	klausen	1928	8	intl	hill	21		Клаузен		
+tt-1928	tt	1928	9	uk	circuit	335		Турист Трофи		
+itgp-1928	itgp	1928	9	it	circuit	800	monza	Гран-при Италии		1
+semmering-1928	semmering	1928	9	intl	hill	10		Земмеринг		
+jcc200-1928	jcc200	1928	10	uk	oval	322	brooklands	JCC 200 миль		
+board1-1928	board1	1928	10	us	oval	400	board	Дощатый трек Шарлотт		
+brooklands-1928	brooklands	1928	11	uk	oval	450	brooklands	Бруклендс		
+x79977-1929	x79977	1929	2	uk	endurance	1500		«Двойная двенадцатка» (Double Twelve)	Джулио Рампони (Alfa Romeo 6C 1500)	
+board1-1929	board1	1929	3	us	oval	400	board	Дощатый трек Беверли-Хиллз		
+board0-1929	board0	1929	3	us	oval	400	board	Дощатый трек Атлантик-Сити		
+monaco-1929	monaco	1929	4	intl	circuit	318	monaco	Гран-при Монако	«Уильямс» (Bugatti Type 35B)	1
+mille-1929	mille	1929	4	it	road	1600		Милле Милья		1
+targa-1929	targa	1929	5	it	road	540	targa	Тарга Флорио		1
+indy-1929	indy	1929	5	us	oval	805	indy	Индианаполис 500		1
+x42022-1929	x42022	1929	5	it	circuit	600		Гран-при Рима	Акилле Варци (Alfa Romeo P2)	1
+gpacf-1929	gpacf	1929	6	fr	circuit	1238		Гран-при Франции		1
+lemans-1929	lemans	1929	6	fr	endurance	2844	lemans	24 часа Ле-Мана		1
+shelsley-1929	shelsley	1929	6	uk	hill	1		Шелсли-Уолш		
+degp-1929	degp	1929	7	de	circuit	509	nurb	Гран-при Германии		1
+spa24-1929	spa24	1929	7	intl	endurance	2000		24 часа Спа		1
+x87929-1929	x87929	1929	7	intl	circuit	600		Гран-при Испании	Луи Широн (Bugatti T35B)	1
+ventoux-1929	ventoux	1929	8	fr	hill	22		Подъём на Мон-Ванту		
+acerbo-1929	acerbo	1929	8	it	road	254		Коппа Ачербо		
+klausen-1929	klausen	1929	8	intl	hill	21		Клаузен		
+itgp-1929	itgp	1929	9	it	circuit	800	monza	Гран-при Италии		1
+semmering-1929	semmering	1929	9	intl	hill	10		Земмеринг		
+x6663-1929	x6663	1929	9	it	circuit	600		Гран-при Монцы	Акилле Варци (Alfa Romeo P2)	1
+eifel-1929	eifel	1929	10	de	circuit	300	nurb	Айфельреннен		
+x22765-1929	x22765	1929	10	intl	circuit	600		Гран-при Ирландии	Борис Ивановский (Alfa Romeo 6C)	1
+brooklands-1929	brooklands	1929	11	uk	oval	450	brooklands	Бруклендс		
+tt-1929	tt	1929	11	uk	circuit	335		Турист Трофи		
+mcrally-1930	mcrally	1930	1	intl	rally	3500		Ралли Монте-Карло		1
+mille-1930	mille	1930	4	it	road	1600		Милле Милья		1
+monaco-1930	monaco	1930	4	intl	circuit	318	monaco	Гран-при Монако		1
+indy-1930	indy	1930	5	us	oval	805	indy	Индианаполис 500		1
+targa-1930	targa	1930	5	it	road	540	targa	Тарга Флорио		1
+lemans-1930	lemans	1930	6	fr	endurance	2931	lemans	24 часа Ле-Мана		1
+begp-1930	begp	1930	7	intl	circuit	500		Гран-при Бельгии		1
+acerbo-1930	acerbo	1930	8	it	road	254		Коппа Ачербо		
+gpacf-1930	gpacf	1930	9	fr	circuit	500		Гран-при Франции		1
+tt-1930	tt	1930	9	uk	circuit	335		Турист Трофи		
+czgp-1930	czgp	1930	9	intl	circuit	495		Гран-при Масарика	Хайнрих-Йоахим фон Морген и Герман цу Лейнинген (Bugatti)	1
+mcrally-1931	mcrally	1931	1	intl	rally	3500		Ралли Монте-Карло		1
+sewinter-1931	sewinter	1931	2	se	road	320		Зимний Гран-при Швеции	Карл Эбб (Mercedes-Benz SSK)	
+mille-1931	mille	1931	4	it	road	1600		Милле Милья		1
+monaco-1931	monaco	1931	4	intl	circuit	318	monaco	Гран-при Монако		1
+indy-1931	indy	1931	5	us	oval	805	indy	Индианаполис 500		1
+targa-1931	targa	1931	5	it	road	584	targa	Тарга Флорио		1
+gpacf-1931	gpacf	1931	6	fr	circuit	500		Гран-при Франции		1
+lemans-1931	lemans	1931	6	fr	endurance	3018	lemans	24 часа Ле-Мана		1
+degp-1931	degp	1931	7	de	circuit	509	nurb	Гран-при Германии		1
+begp-1931	begp	1931	7	intl	circuit	500		Гран-при Бельгии		1
+itgp-1931	itgp	1931	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1931	czgp	1931	9	intl	circuit	495		Гран-при Масарика		1
+mcrally-1932	mcrally	1932	1	intl	rally	3500		Ралли Монте-Карло		1
+sewinter-1932	sewinter	1932	2	se	road	320		Зимний Гран-при Швеции		
+mille-1932	mille	1932	4	it	road	1600		Милле Милья		1
+monaco-1932	monaco	1932	4	intl	circuit	318	monaco	Гран-при Монако		1
+indy-1932	indy	1932	5	us	oval	805	indy	Индианаполис 500		1
+targa-1932	targa	1932	5	it	road	574	targa	Тарга Флорио		1
+lemans-1932	lemans	1932	6	fr	endurance	2954	lemans	24 часа Ле-Мана		1
+gpacf-1932	gpacf	1932	7	fr	circuit	500		Гран-при Франции		1
+degp-1932	degp	1932	7	de	circuit	509	nurb	Гран-при Германии		1
+itgp-1932	itgp	1932	9	it	circuit	500	monza	Гран-при Италии		1
+tt-1932	tt	1932	9	uk	circuit	335		Турист Трофи		
+czgp-1932	czgp	1932	9	intl	circuit	495		Гран-при Масарика		1
+mcrally-1933	mcrally	1933	1	intl	rally	3500		Ралли Монте-Карло		1
+mille-1933	mille	1933	4	it	road	1600		Милле Милья		1
+monaco-1933	monaco	1933	4	intl	circuit	318	monaco	Гран-при Монако		1
+indy-1933	indy	1933	5	us	oval	805	indy	Индианаполис 500		1
+targa-1933	targa	1933	5	it	road	504	targa	Тарга Флорио		1
+tripoli-1933	tripoli	1933	5	intl	circuit	524		Гран-при Триполи	Акилле Варци (Bugatti)	1
+gpacf-1933	gpacf	1933	6	fr	circuit	500		Гран-при Франции		1
+lemans-1933	lemans	1933	6	fr	endurance	3144	lemans	24 часа Ле-Мана		1
+begp-1933	begp	1933	7	intl	circuit	500		Гран-при Бельгии		1
+segp-1933	segp	1933	8	intl	circuit	356		Гран-при Швеции	Антонио Бривио (Alfa Romeo)	1
+itgp-1933	itgp	1933	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1933	czgp	1933	9	intl	circuit	495		Гран-при Масарика		1
+mcrally-1934	mcrally	1934	1	intl	rally	3500		Ралли Монте-Карло		1
+mille-1934	mille	1934	4	it	road	1600		Милле Милья		1
+monaco-1934	monaco	1934	4	intl	circuit	318	monaco	Гран-при Монако		1
+indy-1934	indy	1934	5	us	oval	805	indy	Индианаполис 500		1
+targa-1934	targa	1934	5	it	road	432	targa	Тарга Флорио		1
+tripoli-1934	tripoli	1934	5	intl	circuit	524		Гран-при Триполи		1
+lemans-1934	lemans	1934	6	fr	endurance	2887	lemans	24 часа Ле-Мана		1
+gpacf-1934	gpacf	1934	7	fr	circuit	500		Гран-при Франции		1
+degp-1934	degp	1934	7	de	circuit	509	nurb	Гран-при Германии		1
+begp-1934	begp	1934	7	intl	circuit	500		Гран-при Бельгии		1
+swissgp-1934	swissgp	1934	8	intl	circuit	509		Гран-при Швейцарии	Ханс Штук (Auto Union)	1
+itgp-1934	itgp	1934	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1934	czgp	1934	9	intl	circuit	495		Гран-при Масарика		1
+mcrally-1935	mcrally	1935	1	intl	rally	3500		Ралли Монте-Карло		1
+mille-1935	mille	1935	4	it	road	1600		Милле Милья		1
+monaco-1935	monaco	1935	4	intl	circuit	318	monaco	Гран-при Монако		1
+indy-1935	indy	1935	5	us	oval	805	indy	Индианаполис 500		1
+targa-1935	targa	1935	5	it	road	432	targa	Тарга Флорио		1
+tripoli-1935	tripoli	1935	5	intl	circuit	524		Гран-при Триполи		1
+gpacf-1935	gpacf	1935	6	fr	circuit	500		Гран-при Франции		1
+lemans-1935	lemans	1935	6	fr	endurance	3007	lemans	24 часа Ле-Мана		1
+degp-1935	degp	1935	7	de	circuit	509	nurb	Гран-при Германии		1
+begp-1935	begp	1935	7	intl	circuit	500		Гран-при Бельгии		1
+swissgp-1935	swissgp	1935	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1935	itgp	1935	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1935	czgp	1935	9	intl	circuit	495		Гран-при Масарика		1
+mcrally-1936	mcrally	1936	1	intl	rally	3500		Ралли Монте-Карло		1
+sewinter-1936	sewinter	1936	2	se	road	320		Зимний Гран-при Швеции		
+mille-1936	mille	1936	4	it	road	1600		Милле Милья		1
+monaco-1936	monaco	1936	4	intl	circuit	318	monaco	Гран-при Монако		1
+indy-1936	indy	1936	5	us	oval	805	indy	Индианаполис 500		1
+targa-1936	targa	1936	5	it	road	144	targa	Тарга Флорио		1
+tripoli-1936	tripoli	1936	5	intl	circuit	524		Гран-при Триполи		1
+gpacf-1936	gpacf	1936	6	fr	circuit	500		Гран-при Франции		1
+tamagawa-1936	tamagawa	1936	6	jp	oval	24		Гонки на Тамагаве		
+degp-1936	degp	1936	7	de	circuit	509	nurb	Гран-при Германии		1
+swissgp-1936	swissgp	1936	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1936	itgp	1936	9	it	circuit	500	monza	Гран-при Италии		1
+mcrally-1937	mcrally	1937	1	intl	rally	3500		Ралли Монте-Карло		1
+mille-1937	mille	1937	4	it	road	1600		Милле Милья		1
+indy-1937	indy	1937	5	us	oval	805	indy	Индианаполис 500		1
+targa-1937	targa	1937	5	it	road	316		Тарга Флорио		1
+tripoli-1937	tripoli	1937	5	intl	circuit	524		Гран-при Триполи		1
+lemans-1937	lemans	1937	6	fr	endurance	3288	lemans	24 часа Ле-Мана		1
+gpacf-1937	gpacf	1937	7	fr	circuit	500		Гран-при Франции		1
+degp-1937	degp	1937	7	de	circuit	509	nurb	Гран-при Германии		1
+begp-1937	begp	1937	7	intl	circuit	500		Гран-при Бельгии		1
+monaco-1937	monaco	1937	8	intl	circuit	318	monaco	Гран-при Монако		1
+swissgp-1937	swissgp	1937	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1937	itgp	1937	9	it	circuit	500		Гран-при Италии		1
+czgp-1937	czgp	1937	9	intl	circuit	495		Гран-при Масарика		1
+mcrally-1938	mcrally	1938	1	intl	rally	3500		Ралли Монте-Карло		1
+mille-1938	mille	1938	4	it	road	1600		Милле Милья		1
+indy-1938	indy	1938	5	us	oval	805	indy	Индианаполис 500		1
+targa-1938	targa	1938	5	it	road	172		Тарга Флорио		1
+tripoli-1938	tripoli	1938	5	intl	circuit	524		Гран-при Триполи		1
+lemans-1938	lemans	1938	6	fr	endurance	3181	lemans	24 часа Ле-Мана		1
+tamagawa-1938	tamagawa	1938	6	jp	oval	24		Гонки на Тамагаве		
+gpacf-1938	gpacf	1938	7	fr	circuit	500		Гран-при Франции		1
+degp-1938	degp	1938	7	de	circuit	509	nurb	Гран-при Германии		1
+swissgp-1938	swissgp	1938	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1938	itgp	1938	9	it	circuit	500	monza	Гран-при Италии		1
+tt-1938	tt	1938	9	uk	circuit	335		Турист Трофи		
+mcrally-1939	mcrally	1939	1	intl	rally	3500		Ралли Монте-Карло		1
+indy-1939	indy	1939	5	us	oval	805	indy	Индианаполис 500		1
+targa-1939	targa	1939	5	it	road	228		Тарга Флорио		1
+tripoli-1939	tripoli	1939	5	intl	circuit	524		Гран-при Триполи		1
+lemans-1939	lemans	1939	6	fr	endurance	3355	lemans	24 часа Ле-Мана		1
+begp-1939	begp	1939	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1939	gpacf	1939	7	fr	circuit	500		Гран-при Франции		1
+degp-1939	degp	1939	7	de	circuit	509	nurb	Гран-при Германии		1
+acerbo-1939	acerbo	1939	8	it	road	254		Коппа Ачербо		
+swissgp-1939	swissgp	1939	8	intl	circuit	509		Гран-при Швейцарии		1
+mille-1940	mille	1940	4	it	road	1600		Милле Милья		1
+indy-1940	indy	1940	5	us	oval	805	indy	Индианаполис 500		1
+targa-1940	targa	1940	5	it	road	228		Тарга Флорио		1
+tripoli-1940	tripoli	1940	5	intl	circuit	524		Гран-при Триполи		1
+indy-1941	indy	1941	5	us	oval	805	indy	Индианаполис 500		1
+indy-1946	indy	1946	5	us	oval	805	indy	Индианаполис 500		1
+begp-1946	begp	1946	6	intl	circuit	500		Гран-при Бельгии		1
+mille-1947	mille	1947	4	it	road	1600		Милле Милья		1
+indy-1947	indy	1947	5	us	oval	805	indy	Индианаполис 500		1
+gpacf-1947	gpacf	1947	6	fr	circuit	500		Гран-при Франции		1
+begp-1947	begp	1947	6	intl	circuit	500		Гран-при Бельгии		1
+swissgp-1947	swissgp	1947	6	intl	circuit	509		Гран-при Швейцарии		1
+acerbo-1947	acerbo	1947	8	it	road	254		Гран-при Пескары		
+itgp-1947	itgp	1947	9	it	circuit	500		Гран-при Италии		1
+mille-1948	mille	1948	4	it	road	1600		Милле Милья		1
+indy-1948	indy	1948	5	us	oval	805	indy	Индианаполис 500		1
+targa-1948	targa	1948	5	it	road	1080	targa	Тарга Флорио		1
+monaco-1948	monaco	1948	5	intl	circuit	318	monaco	Гран-при Монако		1
+gpacf-1948	gpacf	1948	7	fr	circuit	500		Гран-при Франции		1
+swissgp-1948	swissgp	1948	7	intl	circuit	509		Гран-при Швейцарии		1
+acerbo-1948	acerbo	1948	8	it	road	254		Гран-при Пескары		
+nlgp-1948	nlgp	1948	8	intl	circuit	400		Гран-при Зандворта	Принц Бира (Maserati)	1
+itgp-1948	itgp	1948	9	it	circuit	500		Гран-при Италии		1
+bgp-1948	bgp	1948	10	uk	circuit	400		Гран-при Великобритании	Луиджи Виллорези (Maserati)	1
+mcrally-1949	mcrally	1949	1	intl	rally	3500		Ралли Монте-Карло		1
+mille-1949	mille	1949	4	it	road	1600		Милле Милья		1
+indy-1949	indy	1949	5	us	oval	805	indy	Индианаполис 500		1
+targa-1949	targa	1949	5	it	road	1080	targa	Тарга Флорио		1
+bgp-1949	bgp	1949	5	uk	circuit	400		Гран-при Великобритании		1
+lemans-1949	lemans	1949	6	fr	endurance	3178	lemans	24 часа Ле-Мана		1
+begp-1949	begp	1949	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1949	gpacf	1949	7	fr	circuit	500		Гран-при Франции		1
+swissgp-1949	swissgp	1949	7	intl	circuit	509		Гран-при Швейцарии		1
+nlgp-1949	nlgp	1949	7	intl	circuit	400		Гран-при Зандворта		1
+segp-1949	segp	1949	8	intl	circuit	356		Гран-при Швеции		1
+itgp-1949	itgp	1949	9	it	circuit	500	monza	Гран-при Италии		1
+czgp-1949	czgp	1949	9	intl	circuit	495		Гран-при Масарика		1
+mcrally-1950	mcrally	1950	1	intl	rally	3500		Ралли Монте-Карло		1
+bgp-1950	bgp	1950	2	uk	circuit	400		Гран-при Великобритании		1
+panam-1950	panam	1950	3	intl	road	3100		Каррера Панамерикана		1
+mille-1950	mille	1950	4	it	road	1600		Милле Милья		1
+indy-1950	indy	1950	5	us	oval	805	indy	Индианаполис 500		1
+targa-1950	targa	1950	5	it	road	1080	targa	Тарга Флорио		1
+monaco-1950	monaco	1950	5	intl	circuit	318	monaco	Гран-при Монако		1
+lemans-1950	lemans	1950	6	fr	endurance	3465	lemans	24 часа Ле-Мана		1
+begp-1950	begp	1950	6	intl	circuit	500		Гран-при Бельгии		1
+swissgp-1950	swissgp	1950	6	intl	circuit	509		Гран-при Швейцарии		1
+gpacf-1950	gpacf	1950	7	fr	circuit	500		Гран-при Франции		1
+degp-1950	degp	1950	7	de	circuit	509	nurb	Гран-при Германии		1
+nlgp-1950	nlgp	1950	7	intl	circuit	400		Гран-при Нидерландов		1
+itgp-1950	itgp	1950	9	it	circuit	500	monza	Гран-при Италии		1
+mcrally-1951	mcrally	1951	1	intl	rally	3500		Ралли Монте-Карло		1
+mille-1951	mille	1951	4	it	road	1600		Милле Милья		1
+indy-1951	indy	1951	5	us	oval	805	indy	Индианаполис 500		1
+targa-1951	targa	1951	5	it	road	576	targa	Тарга Флорио		1
+swissgp-1951	swissgp	1951	5	intl	circuit	509		Гран-при Швейцарии		1
+lemans-1951	lemans	1951	6	fr	endurance	3611	lemans	24 часа Ле-Мана		1
+begp-1951	begp	1951	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1951	gpacf	1951	7	fr	circuit	500		Гран-при Франции		1
+degp-1951	degp	1951	7	de	circuit	509	nurb	Гран-при Германии		1
+bgp-1951	bgp	1951	7	uk	circuit	400		Гран-при Великобритании		1
+nlgp-1951	nlgp	1951	8	intl	circuit	400		Гран-при Нидерландов		1
+itgp-1951	itgp	1951	9	it	circuit	500	monza	Гран-при Италии		1
+esgp-1951	esgp	1951	10	intl	circuit	440		Гран-при Испании		1
+panam-1951	panam	1951	11	intl	road	3100		Каррера Панамерикана		1
+mcrally-1952	mcrally	1952	1	intl	rally	3500		Ралли Монте-Карло		1
+sebring-1952	sebring	1952	3	intl	endurance	1213		12 часов Себринга		1
+mille-1952	mille	1952	4	it	road	1600		Милле Милья		1
+indy-1952	indy	1952	5	us	oval	805	indy	Индианаполис 500		1
+targa-1952	targa	1952	5	it	road	576	targa	Тарга Флорио		1
+swissgp-1952	swissgp	1952	5	intl	circuit	509		Гран-при Швейцарии		1
+lemans-1952	lemans	1952	6	fr	endurance	3734	lemans	24 часа Ле-Мана		1
+monaco-1952	monaco	1952	6	intl	circuit	318	monaco	Гран-при Монако		1
+begp-1952	begp	1952	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1952	gpacf	1952	7	fr	circuit	500		Гран-при Франции		1
+bgp-1952	bgp	1952	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1952	degp	1952	8	de	circuit	509	nurb	Гран-при Германии		1
+nlgp-1952	nlgp	1952	8	intl	circuit	400		Гран-при Нидерландов		1
+itgp-1952	itgp	1952	9	it	circuit	500	monza	Гран-при Италии		1
+panam-1952	panam	1952	11	intl	road	3100		Каррера Панамерикана		1
+argp-1953	argp	1953	1	intl	circuit	380		Гран-при Аргентины	Альберто Аскари (Ferrari)	1
+mcrally-1953	mcrally	1953	1	intl	rally	3500		Ралли Монте-Карло		1
+sebring-1953	sebring	1953	3	intl	endurance	1448		12 часов Себринга		1
+mille-1953	mille	1953	4	it	road	1600		Милле Милья		1
+indy-1953	indy	1953	5	us	oval	805	indy	Индианаполис 500		1
+targa-1953	targa	1953	5	it	road	576	targa	Тарга Флорио		1
+lemans-1953	lemans	1953	6	fr	endurance	4088	lemans	24 часа Ле-Мана		1
+begp-1953	begp	1953	6	intl	circuit	500		Гран-при Бельгии		1
+nlgp-1953	nlgp	1953	6	intl	circuit	400		Гран-при Нидерландов		1
+gpacf-1953	gpacf	1953	7	fr	circuit	500		Гран-при Франции		1
+bgp-1953	bgp	1953	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1953	degp	1953	8	de	circuit	509	nurb	Гран-при Германии		1
+swissgp-1953	swissgp	1953	8	intl	circuit	509		Гран-при Швейцарии		1
+nurb1000-1953	nurb1000	1953	8	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+itgp-1953	itgp	1953	9	it	circuit	500	monza	Гран-при Италии		1
+panam-1953	panam	1953	11	intl	road	3100		Каррера Панамерикана		1
+argp-1954	argp	1954	1	intl	circuit	380		Гран-при Аргентины		1
+mcrally-1954	mcrally	1954	1	intl	rally	3500		Ралли Монте-Карло		1
+sebring-1954	sebring	1954	3	intl	endurance	1406		12 часов Себринга		1
+mille-1954	mille	1954	4	it	road	1600		Милле Милья		1
+indy-1954	indy	1954	5	us	oval	805	indy	Индианаполис 500		1
+targa-1954	targa	1954	5	it	road	576	targa	Тарга Флорио		1
+lemans-1954	lemans	1954	6	fr	endurance	4061	lemans	24 часа Ле-Мана		1
+begp-1954	begp	1954	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1954	gpacf	1954	7	fr	circuit	500		Гран-при Франции		1
+bgp-1954	bgp	1954	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1954	degp	1954	8	de	circuit	509	nurb	Гран-при Германии		1
+swissgp-1954	swissgp	1954	8	intl	circuit	509		Гран-при Швейцарии		1
+itgp-1954	itgp	1954	9	it	circuit	500	monza	Гран-при Италии		1
+esgp-1954	esgp	1954	10	intl	circuit	440		Гран-при Испании		1
+panam-1954	panam	1954	11	intl	road	3100		Каррера Панамерикана		1
+argp-1955	argp	1955	1	intl	circuit	380		Гран-при Аргентины		1
+mcrally-1955	mcrally	1955	1	intl	rally	3500		Ралли Монте-Карло		1
+sebring-1955	sebring	1955	3	intl	endurance	1523		12 часов Себринга		1
+mille-1955	mille	1955	4	it	road	1600		Милле Милья		1
+indy-1955	indy	1955	5	us	oval	805	indy	Индианаполис 500		1
+targa-1955	targa	1955	5	it	road	936	targa	Тарга Флорио		1
+monaco-1955	monaco	1955	5	intl	circuit	318	monaco	Гран-при Монако		1
+lemans-1955	lemans	1955	6	fr	endurance	4135	lemans	24 часа Ле-Мана		1
+begp-1955	begp	1955	6	intl	circuit	500		Гран-при Бельгии		1
+nlgp-1955	nlgp	1955	6	intl	circuit	400		Гран-при Нидерландов		1
+bgp-1955	bgp	1955	7	uk	circuit	400		Гран-при Великобритании		1
+segp-1955	segp	1955	8	intl	endurance	356		Гран-при Швеции		1
+itgp-1955	itgp	1955	9	it	circuit	500	monza	Гран-при Италии		1
+argp-1956	argp	1956	1	intl	circuit	380		Гран-при Аргентины		1
+mcrally-1956	mcrally	1956	1	intl	rally	3500		Ралли Монте-Карло		1
+nurb1000-1956	nurb1000	1956	2	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+sebring-1956	sebring	1956	3	intl	endurance	1624		12 часов Себринга		1
+mille-1956	mille	1956	4	it	road	1600		Милле Милья		1
+indy-1956	indy	1956	5	us	oval	805	indy	Индианаполис 500		1
+targa-1956	targa	1956	5	it	road	720	targa	Тарга Флорио		1
+monaco-1956	monaco	1956	5	intl	circuit	318	monaco	Гран-при Монако		1
+begp-1956	begp	1956	6	intl	circuit	500		Гран-при Бельгии		1
+gpacf-1956	gpacf	1956	7	fr	circuit	500		Гран-при Франции		1
+lemans-1956	lemans	1956	7	fr	endurance	4035	lemans	24 часа Ле-Мана		1
+bgp-1956	bgp	1956	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1956	degp	1956	8	de	circuit	509	nurb	Гран-при Германии		1
+segp-1956	segp	1956	8	intl	endurance	356		Гран-при Швеции		1
+itgp-1956	itgp	1956	9	it	circuit	500	monza	Гран-при Италии		1
+argp-1957	argp	1957	1	intl	circuit	380		Гран-при Аргентины		1
+mcrally-1957	mcrally	1957	1	intl	rally	3500		Ралли Монте-Карло		1
+nurb1000-1957	nurb1000	1957	2	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+sebring-1957	sebring	1957	3	intl	endurance	1649		12 часов Себринга		1
+mille-1957	mille	1957	4	it	road	1600		Милле Милья		1
+indy-1957	indy	1957	5	us	oval	805	indy	Индианаполис 500		1
+targa-1957	targa	1957	5	it	road	359	targa	Тарга Флорио		1
+monaco-1957	monaco	1957	5	intl	circuit	318	monaco	Гран-при Монако		1
+lemans-1957	lemans	1957	6	fr	endurance	4397	lemans	24 часа Ле-Мана		1
+gpacf-1957	gpacf	1957	7	fr	circuit	500		Гран-при Франции		1
+bgp-1957	bgp	1957	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1957	degp	1957	8	de	circuit	509	nurb	Гран-при Германии		1
+acerbo-1957	acerbo	1957	8	it	road	254		Гран-при Пескары		
+segp-1957	segp	1957	8	intl	endurance	356		Гран-при Швеции		1
+itgp-1957	itgp	1957	9	it	circuit	500	monza	Гран-при Италии		1
+argp-1958	argp	1958	1	intl	circuit	380		Гран-при Аргентины		1
+mcrally-1958	mcrally	1958	1	intl	rally	3500		Ралли Монте-Карло		1
+sebring-1958	sebring	1958	3	intl	endurance	1674		12 часов Себринга		1
+nlgp-1958	nlgp	1958	4	intl	circuit	400		Гран-при Нидерландов		1
+indy-1958	indy	1958	5	us	oval	805	indy	Индианаполис 500		1
+targa-1958	targa	1958	5	it	road	1008	targa	Тарга Флорио		1
+monaco-1958	monaco	1958	5	intl	circuit	318	monaco	Гран-при Монако		1
+lemans-1958	lemans	1958	6	fr	endurance	4102	lemans	24 часа Ле-Мана		1
+begp-1958	begp	1958	6	intl	circuit	500		Гран-при Бельгии		1
+nurb1000-1958	nurb1000	1958	6	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+gpacf-1958	gpacf	1958	7	fr	circuit	500		Гран-при Франции		1
+bgp-1958	bgp	1958	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1958	degp	1958	8	de	circuit	509	nurb	Гран-при Германии		1
+ptgp-1958	ptgp	1958	8	intl	circuit	375		Гран-при Португалии		1
+itgp-1958	itgp	1958	9	it	circuit	500	monza	Гран-при Италии		1
+magp-1958	magp	1958	10	intl	circuit	400		Гран-при Марокко		1
+mcrally-1959	mcrally	1959	1	intl	rally	3500		Ралли Монте-Карло		1
+sebring-1959	sebring	1959	3	intl	endurance	1573		12 часов Себринга		1
+nlgp-1959	nlgp	1959	4	intl	circuit	400		Гран-при Нидерландов		1
+indy-1959	indy	1959	5	us	oval	805	indy	Индианаполис 500		1
+targa-1959	targa	1959	5	it	road	1008	targa	Тарга Флорио		1
+monaco-1959	monaco	1959	5	intl	circuit	318	monaco	Гран-при Монако		1
+lemans-1959	lemans	1959	6	fr	endurance	4348	lemans	24 часа Ле-Мана		1
+nurb1000-1959	nurb1000	1959	6	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+gpacf-1959	gpacf	1959	7	fr	circuit	500		Гран-при Франции		1
+bgp-1959	bgp	1959	7	uk	circuit	400		Гран-при Великобритании		1
+degp-1959	degp	1959	8	de	circuit	509		Гран-при Германии		1
+ptgp-1959	ptgp	1959	8	intl	circuit	375		Гран-при Португалии		1
+itgp-1959	itgp	1959	9	it	circuit	500	monza	Гран-при Италии		1
+usgp-1959	usgp	1959	12	us	circuit	350		Гран-при США		1
+mcrally-1960	mcrally	1960	1	intl	rally	3500		Ралли Монте-Карло		1
+argp-1960	argp	1960	2	intl	circuit	380		Гран-при Аргентины		1
+sebring-1960	sebring	1960	3	intl	endurance	1640		12 часов Себринга		1
+nurb1000-1960	nurb1000	1960	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+indy-1960	indy	1960	5	us	oval	805	indy	Индианаполис 500		1
+targa-1960	targa	1960	5	it	road	720	targa	Тарга Флорио		1
+monaco-1960	monaco	1960	5	intl	circuit	318	monaco	Гран-при Монако		1
+lemans-1960	lemans	1960	6	fr	endurance	4218	lemans	24 часа Ле-Мана		1
+begp-1960	begp	1960	6	intl	circuit	500		Гран-при Бельгии		1
+nlgp-1960	nlgp	1960	6	intl	circuit	400		Гран-при Нидерландов		1
+gpacf-1960	gpacf	1960	7	fr	circuit	500		Гран-при Франции		1
+degp-1960	degp	1960	7	de	circuit	509		Гран-при Германии		1
+bgp-1960	bgp	1960	7	uk	circuit	400		Гран-при Великобритании		1
+ptgp-1960	ptgp	1960	8	intl	circuit	375		Гран-при Португалии		1
+itgp-1960	itgp	1960	9	it	circuit	500	monza	Гран-при Италии		1
+usgp-1960	usgp	1960	11	us	circuit	350		Гран-при США		1
+mcrally-1961	mcrally	1961	1	intl	rally	3500		Ралли Монте-Карло		1
+nurb1000-1961	nurb1000	1961	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+monaco-1961	monaco	1961	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1961	indy	1961	5	us	oval	805	indy	Индианаполис 500		1
+targa-1961	targa	1961	5	it	road	720	targa	Тарга Флорио		1
+begp-1961	begp	1961	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1961	lemans	1961	6	fr	endurance	4477	lemans	24 часа Ле-Мана		1
+bgp-1961	bgp	1961	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1961	gpacf	1961	7	fr	circuit	320		Гран-при Франции		1
+degp-1961	degp	1961	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1961	itgp	1961	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1961	usgp	1961	10	us	circuit	320		Гран-при США		1
+mcrally-1962	mcrally	1962	1	intl	rally	3500		Ралли Монте-Карло		1
+nurb1000-1962	nurb1000	1962	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+monaco-1962	monaco	1962	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1962	indy	1962	5	us	oval	805	indy	Индианаполис 500		1
+targa-1962	targa	1962	5	it	road	720	targa	Тарга Флорио		1
+begp-1962	begp	1962	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1962	lemans	1962	6	fr	endurance	4451	lemans	24 часа Ле-Мана		1
+bgp-1962	bgp	1962	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1962	gpacf	1962	7	fr	circuit	320		Гран-при Франции		1
+degp-1962	degp	1962	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1962	itgp	1962	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1962	usgp	1962	10	us	circuit	320		Гран-при США		1
+mcrally-1963	mcrally	1963	1	intl	rally	3500		Ралли Монте-Карло		1
+nurb1000-1963	nurb1000	1963	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+monaco-1963	monaco	1963	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1963	indy	1963	5	us	oval	805	indy	Индианаполис 500		1
+targa-1963	targa	1963	5	it	road	720	targa	Тарга Флорио		1
+begp-1963	begp	1963	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1963	lemans	1963	6	fr	endurance	4562	lemans	24 часа Ле-Мана		1
+bgp-1963	bgp	1963	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1963	gpacf	1963	7	fr	circuit	320		Гран-при Франции		1
+degp-1963	degp	1963	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1963	itgp	1963	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1963	usgp	1963	10	us	circuit	320		Гран-при США		1
+mcrally-1964	mcrally	1964	1	intl	rally	3500		Ралли Монте-Карло		1
+nurb1000-1964	nurb1000	1964	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+monaco-1964	monaco	1964	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1964	indy	1964	5	us	oval	805	indy	Индианаполис 500		1
+targa-1964	targa	1964	5	it	road	720	targa	Тарга Флорио		1
+begp-1964	begp	1964	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1964	lemans	1964	6	fr	endurance	4695	lemans	24 часа Ле-Мана		1
+bgp-1964	bgp	1964	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1964	gpacf	1964	7	fr	circuit	320		Гран-при Франции		1
+degp-1964	degp	1964	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1964	itgp	1964	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1964	usgp	1964	10	us	circuit	320		Гран-при США		1
+mcrally-1965	mcrally	1965	1	intl	rally	3500		Ралли Монте-Карло		1
+nurb1000-1965	nurb1000	1965	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+monaco-1965	monaco	1965	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1965	indy	1965	5	us	oval	805	indy	Индианаполис 500		1
+targa-1965	targa	1965	5	it	road	720	targa	Тарга Флорио		1
+begp-1965	begp	1965	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1965	lemans	1965	6	fr	endurance	4677	lemans	24 часа Ле-Мана		1
+bgp-1965	bgp	1965	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1965	gpacf	1965	7	fr	circuit	320		Гран-при Франции		1
+degp-1965	degp	1965	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1965	itgp	1965	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1965	usgp	1965	10	us	circuit	320		Гран-при США		1
+mcrally-1966	mcrally	1966	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1966	daytona24	1966	2	intl	endurance	4000		24 часа Дайтоны	Кен Майлз и Ллойд Руби (Ford GT40)	1
+monaco-1966	monaco	1966	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1966	indy	1966	5	us	oval	805	indy	Индианаполис 500		1
+targa-1966	targa	1966	5	it	road	720	targa	Тарга Флорио		1
+begp-1966	begp	1966	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1966	lemans	1966	6	fr	endurance	4843	lemans	24 часа Ле-Мана		1
+bgp-1966	bgp	1966	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1966	gpacf	1966	7	fr	circuit	320		Гран-при Франции		1
+degp-1966	degp	1966	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1966	itgp	1966	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1966	usgp	1966	10	us	circuit	320		Гран-при США		1
+mcrally-1967	mcrally	1967	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1967	daytona24	1967	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1967	monaco	1967	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1967	indy	1967	5	us	oval	805	indy	Индианаполис 500		1
+targa-1967	targa	1967	5	it	road	720	targa	Тарга Флорио		1
+begp-1967	begp	1967	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1967	lemans	1967	6	fr	endurance	5233	lemans	24 часа Ле-Мана		1
+bgp-1967	bgp	1967	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1967	gpacf	1967	7	fr	circuit	320		Гран-при Франции		1
+degp-1967	degp	1967	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1967	itgp	1967	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1967	usgp	1967	10	us	circuit	320		Гран-при США		1
+mcrally-1968	mcrally	1968	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1968	daytona24	1968	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1968	monaco	1968	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1968	indy	1968	5	us	oval	805	indy	Индианаполис 500		1
+targa-1968	targa	1968	5	it	road	720	targa	Тарга Флорио		1
+begp-1968	begp	1968	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1968	lemans	1968	6	fr	endurance	4453	lemans	24 часа Ле-Мана		1
+bgp-1968	bgp	1968	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1968	gpacf	1968	7	fr	circuit	320		Гран-при Франции		1
+degp-1968	degp	1968	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1968	itgp	1968	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1968	usgp	1968	10	us	circuit	320		Гран-при США		1
+mcrally-1969	mcrally	1969	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1969	daytona24	1969	2	intl	endurance	4000		24 часа Дайтоны		1
+nurb1000-1969	nurb1000	1969	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+monaco-1969	monaco	1969	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1969	indy	1969	5	us	oval	805	indy	Индианаполис 500		1
+targa-1969	targa	1969	5	it	road	720	targa	Тарга Флорио		1
+lemans-1969	lemans	1969	6	fr	endurance	4998	lemans	24 часа Ле-Мана		1
+bgp-1969	bgp	1969	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1969	gpacf	1969	7	fr	circuit	320		Гран-при Франции		1
+degp-1969	degp	1969	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1969	itgp	1969	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1969	usgp	1969	10	us	circuit	320		Гран-при США		1
+mcrally-1970	mcrally	1970	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1970	daytona24	1970	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1970	monaco	1970	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1970	indy	1970	5	us	oval	805	indy	Индианаполис 500		1
+targa-1970	targa	1970	5	it	road	792	targa	Тарга Флорио		1
+begp-1970	begp	1970	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1970	lemans	1970	6	fr	endurance	4608	lemans	24 часа Ле-Мана		1
+bgp-1970	bgp	1970	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1970	gpacf	1970	7	fr	circuit	320		Гран-при Франции		1
+degp-1970	degp	1970	8	de	circuit	310		Гран-при Германии		1
+itgp-1970	itgp	1970	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1970	usgp	1970	10	us	circuit	320		Гран-при США		1
+mcrally-1971	mcrally	1971	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1971	daytona24	1971	2	intl	endurance	4000		24 часа Дайтоны		1
+nurb1000-1971	nurb1000	1971	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+monaco-1971	monaco	1971	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1971	indy	1971	5	us	oval	805	indy	Индианаполис 500		1
+targa-1971	targa	1971	5	it	road	792	targa	Тарга Флорио		1
+lemans-1971	lemans	1971	6	fr	endurance	5335	lemans	24 часа Ле-Мана		1
+bgp-1971	bgp	1971	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1971	gpacf	1971	7	fr	circuit	320		Гран-при Франции		1
+degp-1971	degp	1971	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1971	itgp	1971	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1971	usgp	1971	10	us	circuit	320		Гран-при США		1
+mcrally-1972	mcrally	1972	1	intl	rally	3500		Ралли Монте-Карло		1
+nurb1000-1972	nurb1000	1972	4	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+monaco-1972	monaco	1972	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1972	indy	1972	5	us	oval	805	indy	Индианаполис 500		1
+targa-1972	targa	1972	5	it	road	792	targa	Тарга Флорио		1
+begp-1972	begp	1972	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1972	lemans	1972	6	fr	endurance	4691	lemans	24 часа Ле-Мана		1
+bgp-1972	bgp	1972	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1972	gpacf	1972	7	fr	circuit	320		Гран-при Франции		1
+degp-1972	degp	1972	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1972	itgp	1972	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1972	usgp	1972	10	us	circuit	320		Гран-при США		1
+mcrally-1973	mcrally	1973	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1973	daytona24	1973	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1973	brgp	1973	3	intl	circuit	310		Гран-при Бразилии	Эмерсон Фиттипальди (Lotus)	1
+safari-1973	safari	1973	4	intl	rally	5000		Ралли «Сафари»	Шехар Мехта (Datsun 240Z)	1
+monaco-1973	monaco	1973	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1973	indy	1973	5	us	oval	805	indy	Индианаполис 500		1
+begp-1973	begp	1973	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1973	lemans	1973	6	fr	endurance	4854	lemans	24 часа Ле-Мана		1
+bgp-1973	bgp	1973	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1973	gpacf	1973	7	fr	circuit	320		Гран-при Франции		1
+degp-1973	degp	1973	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1973	itgp	1973	9	it	circuit	320	monza	Гран-при Италии		1
+brgp-1974	brgp	1974	3	intl	circuit	310		Гран-при Бразилии		1
+safari-1974	safari	1974	4	intl	rally	5000		Ралли «Сафари»		1
+monaco-1974	monaco	1974	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1974	indy	1974	5	us	oval	805	indy	Индианаполис 500		1
+nurb1000-1974	nurb1000	1974	5	intl	endurance	1000	nurb	1000 км Нюрбургринга		1
+begp-1974	begp	1974	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1974	lemans	1974	6	fr	endurance	4607	lemans	24 часа Ле-Мана		1
+bgp-1974	bgp	1974	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1974	gpacf	1974	7	fr	circuit	320		Гран-при Франции		1
+degp-1974	degp	1974	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1974	itgp	1974	9	it	circuit	320	monza	Гран-при Италии		1
+usgp-1974	usgp	1974	10	us	circuit	320		Гран-при США		1
+mcrally-1975	mcrally	1975	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1975	daytona24	1975	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1975	brgp	1975	3	intl	circuit	310		Гран-при Бразилии		1
+safari-1975	safari	1975	4	intl	rally	5000		Ралли «Сафари»		1
+monaco-1975	monaco	1975	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1975	indy	1975	5	us	oval	805	indy	Индианаполис 500		1
+begp-1975	begp	1975	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1975	lemans	1975	6	fr	endurance	4596	lemans	24 часа Ле-Мана		1
+bgp-1975	bgp	1975	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1975	gpacf	1975	7	fr	circuit	320		Гран-при Франции		1
+degp-1975	degp	1975	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1975	itgp	1975	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1976	mcrally	1976	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1976	daytona24	1976	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1976	brgp	1976	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1976	monaco	1976	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1976	indy	1976	5	us	oval	805	indy	Индианаполис 500		1
+begp-1976	begp	1976	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1976	lemans	1976	6	fr	endurance	4770	lemans	24 часа Ле-Мана		1
+bgp-1976	bgp	1976	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1976	gpacf	1976	7	fr	circuit	320		Гран-при Франции		1
+degp-1976	degp	1976	8	de	circuit	310	nurb	Гран-при Германии		1
+itgp-1976	itgp	1976	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1976	jpgp	1976	10	intl	circuit	310		Гран-при Японии	Марио Андретти (Lotus)	1
+mcrally-1977	mcrally	1977	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1977	daytona24	1977	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1977	brgp	1977	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1977	monaco	1977	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1977	indy	1977	5	us	oval	805	indy	Индианаполис 500		1
+begp-1977	begp	1977	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1977	lemans	1977	6	fr	endurance	4672	lemans	24 часа Ле-Мана		1
+bgp-1977	bgp	1977	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1977	gpacf	1977	7	fr	circuit	320		Гран-при Франции		1
+degp-1977	degp	1977	8	de	circuit	310		Гран-при Германии		1
+itgp-1977	itgp	1977	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1977	jpgp	1977	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1978	mcrally	1978	1	intl	rally	3500		Ралли Монте-Карло		1
+daytona24-1978	daytona24	1978	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1978	brgp	1978	3	intl	circuit	310		Гран-при Бразилии		1
+safari-1978	safari	1978	4	intl	rally	5000		Ралли «Сафари»		1
+monaco-1978	monaco	1978	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1978	indy	1978	5	us	oval	805	indy	Индианаполис 500		1
+begp-1978	begp	1978	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1978	lemans	1978	6	fr	endurance	5045	lemans	24 часа Ле-Мана		1
+bgp-1978	bgp	1978	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1978	gpacf	1978	7	fr	circuit	320		Гран-при Франции		1
+degp-1978	degp	1978	8	de	circuit	310		Гран-при Германии		1
+itgp-1978	itgp	1978	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1979	mcrally	1979	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1979	dakar	1979	1	intl	rally	10000		Ралли Париж — Дакар	Ален Женестье (Range Rover)	1
+daytona24-1979	daytona24	1979	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1979	brgp	1979	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1979	monaco	1979	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1979	indy	1979	5	us	oval	805	indy	Индианаполис 500		1
+begp-1979	begp	1979	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1979	lemans	1979	6	fr	endurance	4174	lemans	24 часа Ле-Мана		1
+bgp-1979	bgp	1979	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1979	gpacf	1979	7	fr	circuit	320		Гран-при Франции		1
+degp-1979	degp	1979	8	de	circuit	310		Гран-при Германии		1
+itgp-1979	itgp	1979	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1980	mcrally	1980	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1980	dakar	1980	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1980	daytona24	1980	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1980	brgp	1980	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1980	monaco	1980	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1980	indy	1980	5	us	oval	805	indy	Индианаполис 500		1
+begp-1980	begp	1980	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1980	lemans	1980	6	fr	endurance	4608	lemans	24 часа Ле-Мана		1
+bgp-1980	bgp	1980	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1980	gpacf	1980	7	fr	circuit	320		Гран-при Франции		1
+degp-1980	degp	1980	8	de	circuit	310		Гран-при Германии		1
+itgp-1980	itgp	1980	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1981	mcrally	1981	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1981	dakar	1981	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1981	daytona24	1981	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1981	brgp	1981	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1981	monaco	1981	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1981	indy	1981	5	us	oval	805	indy	Индианаполис 500		1
+begp-1981	begp	1981	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1981	lemans	1981	6	fr	endurance	4825	lemans	24 часа Ле-Мана		1
+bgp-1981	bgp	1981	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1981	gpacf	1981	7	fr	circuit	320		Гран-при Франции		1
+degp-1981	degp	1981	8	de	circuit	310		Гран-при Германии		1
+itgp-1981	itgp	1981	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1982	mcrally	1982	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1982	dakar	1982	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1982	daytona24	1982	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1982	brgp	1982	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1982	monaco	1982	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1982	indy	1982	5	us	oval	805	indy	Индианаполис 500		1
+begp-1982	begp	1982	6	intl	circuit	310		Гран-при Бельгии		1
+lemans-1982	lemans	1982	6	fr	endurance	4899	lemans	24 часа Ле-Мана		1
+bgp-1982	bgp	1982	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1982	gpacf	1982	7	fr	circuit	320		Гран-при Франции		1
+degp-1982	degp	1982	8	de	circuit	310		Гран-при Германии		1
+itgp-1982	itgp	1982	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1983	mcrally	1983	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1983	dakar	1983	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1983	daytona24	1983	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1983	brgp	1983	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1983	monaco	1983	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1983	indy	1983	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1983	lemans	1983	6	fr	endurance	5048	lemans	24 часа Ле-Мана		1
+bgp-1983	bgp	1983	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1983	gpacf	1983	7	fr	circuit	320		Гран-при Франции		1
+degp-1983	degp	1983	8	de	circuit	310		Гран-при Германии		1
+begp-1983	begp	1983	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1983	itgp	1983	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1984	mcrally	1984	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1984	dakar	1984	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1984	daytona24	1984	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1984	brgp	1984	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1984	monaco	1984	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1984	indy	1984	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1984	lemans	1984	6	fr	endurance	4900	lemans	24 часа Ле-Мана		1
+bgp-1984	bgp	1984	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1984	gpacf	1984	7	fr	circuit	320		Гран-при Франции		1
+degp-1984	degp	1984	8	de	circuit	310		Гран-при Германии		1
+begp-1984	begp	1984	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1984	itgp	1984	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1985	mcrally	1985	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1985	dakar	1985	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1985	daytona24	1985	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1985	brgp	1985	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1985	monaco	1985	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1985	indy	1985	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1985	lemans	1985	6	fr	endurance	5089	lemans	24 часа Ле-Мана		1
+bgp-1985	bgp	1985	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1985	gpacf	1985	7	fr	circuit	320		Гран-при Франции		1
+degp-1985	degp	1985	8	de	circuit	310		Гран-при Германии		1
+begp-1985	begp	1985	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1985	itgp	1985	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1986	mcrally	1986	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1986	dakar	1986	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1986	daytona24	1986	2	intl	endurance	4000		24 часа Дайтоны		1
+brgp-1986	brgp	1986	3	intl	circuit	310		Гран-при Бразилии		1
+monaco-1986	monaco	1986	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1986	indy	1986	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1986	lemans	1986	6	fr	endurance	4973	lemans	24 часа Ле-Мана		1
+bgp-1986	bgp	1986	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1986	gpacf	1986	7	fr	circuit	320		Гран-при Франции		1
+degp-1986	degp	1986	8	de	circuit	310		Гран-при Германии		1
+begp-1986	begp	1986	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1986	itgp	1986	9	it	circuit	320	monza	Гран-при Италии		1
+mcrally-1987	mcrally	1987	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1987	dakar	1987	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1987	daytona24	1987	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1987	monaco	1987	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1987	indy	1987	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1987	lemans	1987	6	fr	endurance	4792	lemans	24 часа Ле-Мана		1
+bgp-1987	bgp	1987	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1987	gpacf	1987	7	fr	circuit	320		Гран-при Франции		1
+degp-1987	degp	1987	8	de	circuit	310		Гран-при Германии		1
+begp-1987	begp	1987	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1987	itgp	1987	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1987	jpgp	1987	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1988	mcrally	1988	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1988	dakar	1988	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1988	daytona24	1988	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1988	monaco	1988	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1988	indy	1988	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1988	lemans	1988	6	fr	endurance	5333	lemans	24 часа Ле-Мана		1
+bgp-1988	bgp	1988	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1988	gpacf	1988	7	fr	circuit	320		Гран-при Франции		1
+degp-1988	degp	1988	8	de	circuit	310		Гран-при Германии		1
+begp-1988	begp	1988	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1988	itgp	1988	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1988	jpgp	1988	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1989	mcrally	1989	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1989	dakar	1989	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1989	daytona24	1989	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1989	monaco	1989	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1989	indy	1989	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1989	lemans	1989	6	fr	endurance	5265	lemans	24 часа Ле-Мана		1
+bgp-1989	bgp	1989	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1989	gpacf	1989	7	fr	circuit	320		Гран-при Франции		1
+degp-1989	degp	1989	8	de	circuit	310		Гран-при Германии		1
+begp-1989	begp	1989	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1989	itgp	1989	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1989	jpgp	1989	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1990	mcrally	1990	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1990	dakar	1990	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1990	daytona24	1990	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1990	monaco	1990	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1990	indy	1990	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1990	lemans	1990	6	fr	endurance	4882	lemans	24 часа Ле-Мана		1
+bgp-1990	bgp	1990	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1990	gpacf	1990	7	fr	circuit	320		Гран-при Франции		1
+degp-1990	degp	1990	8	de	circuit	310		Гран-при Германии		1
+begp-1990	begp	1990	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1990	itgp	1990	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1990	jpgp	1990	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1991	mcrally	1991	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1991	dakar	1991	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1991	daytona24	1991	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1991	monaco	1991	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1991	indy	1991	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1991	lemans	1991	6	fr	endurance	4923	lemans	24 часа Ле-Мана		1
+bgp-1991	bgp	1991	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1991	gpacf	1991	7	fr	circuit	320		Гран-при Франции		1
+degp-1991	degp	1991	8	de	circuit	310		Гран-при Германии		1
+begp-1991	begp	1991	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1991	itgp	1991	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1991	jpgp	1991	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1992	mcrally	1992	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1992	dakar	1992	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1992	daytona24	1992	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1992	monaco	1992	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1992	indy	1992	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1992	lemans	1992	6	fr	endurance	4787	lemans	24 часа Ле-Мана		1
+bgp-1992	bgp	1992	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1992	gpacf	1992	7	fr	circuit	320		Гран-при Франции		1
+degp-1992	degp	1992	8	de	circuit	310		Гран-при Германии		1
+begp-1992	begp	1992	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1992	itgp	1992	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1992	jpgp	1992	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1993	mcrally	1993	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1993	dakar	1993	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1993	daytona24	1993	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1993	monaco	1993	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1993	indy	1993	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1993	lemans	1993	6	fr	endurance	5100	lemans	24 часа Ле-Мана		1
+bgp-1993	bgp	1993	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1993	gpacf	1993	7	fr	circuit	320		Гран-при Франции		1
+degp-1993	degp	1993	8	de	circuit	310		Гран-при Германии		1
+begp-1993	begp	1993	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1993	itgp	1993	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1993	jpgp	1993	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1994	mcrally	1994	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1994	dakar	1994	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1994	daytona24	1994	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1994	monaco	1994	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1994	indy	1994	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1994	lemans	1994	6	fr	endurance	4686	lemans	24 часа Ле-Мана		1
+bgp-1994	bgp	1994	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1994	gpacf	1994	7	fr	circuit	320		Гран-при Франции		1
+degp-1994	degp	1994	8	de	circuit	310		Гран-при Германии		1
+begp-1994	begp	1994	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1994	itgp	1994	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1994	jpgp	1994	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1995	mcrally	1995	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1995	dakar	1995	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1995	daytona24	1995	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1995	monaco	1995	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1995	indy	1995	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1995	lemans	1995	6	fr	endurance	4056	lemans	24 часа Ле-Мана		1
+bgp-1995	bgp	1995	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1995	gpacf	1995	7	fr	circuit	320		Гран-при Франции		1
+degp-1995	degp	1995	8	de	circuit	310		Гран-при Германии		1
+begp-1995	begp	1995	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1995	itgp	1995	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1995	jpgp	1995	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1996	mcrally	1996	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1996	dakar	1996	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1996	daytona24	1996	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1996	monaco	1996	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1996	indy	1996	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1996	lemans	1996	6	fr	endurance	4814	lemans	24 часа Ле-Мана		1
+bgp-1996	bgp	1996	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1996	gpacf	1996	7	fr	circuit	320		Гран-при Франции		1
+degp-1996	degp	1996	8	de	circuit	310		Гран-при Германии		1
+begp-1996	begp	1996	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1996	itgp	1996	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1996	jpgp	1996	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1997	mcrally	1997	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1997	dakar	1997	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1997	daytona24	1997	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1997	monaco	1997	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1997	indy	1997	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1997	lemans	1997	6	fr	endurance	4910	lemans	24 часа Ле-Мана		1
+bgp-1997	bgp	1997	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1997	gpacf	1997	7	fr	circuit	320		Гран-при Франции		1
+degp-1997	degp	1997	8	de	circuit	310		Гран-при Германии		1
+begp-1997	begp	1997	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1997	itgp	1997	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1997	jpgp	1997	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1998	mcrally	1998	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1998	dakar	1998	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1998	daytona24	1998	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1998	monaco	1998	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1998	indy	1998	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1998	lemans	1998	6	fr	endurance	4784	lemans	24 часа Ле-Мана		1
+bgp-1998	bgp	1998	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1998	gpacf	1998	7	fr	circuit	320		Гран-при Франции		1
+degp-1998	degp	1998	8	de	circuit	310		Гран-при Германии		1
+begp-1998	begp	1998	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1998	itgp	1998	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1998	jpgp	1998	10	intl	circuit	310		Гран-при Японии		1
+mcrally-1999	mcrally	1999	1	intl	rally	3500		Ралли Монте-Карло		1
+dakar-1999	dakar	1999	1	intl	rally	10000		Ралли Париж — Дакар		1
+daytona24-1999	daytona24	1999	2	intl	endurance	4000		24 часа Дайтоны		1
+monaco-1999	monaco	1999	5	intl	circuit	260	monaco	Гран-при Монако		1
+indy-1999	indy	1999	5	us	oval	805	indy	Индианаполис 500		1
+lemans-1999	lemans	1999	6	fr	endurance	4983	lemans	24 часа Ле-Мана		1
+bgp-1999	bgp	1999	7	uk	circuit	310		Гран-при Великобритании		1
+gpacf-1999	gpacf	1999	7	fr	circuit	320		Гран-при Франции		1
+degp-1999	degp	1999	8	de	circuit	310		Гран-при Германии		1
+begp-1999	begp	1999	8	intl	circuit	310		Гран-при Бельгии		1
+itgp-1999	itgp	1999	9	it	circuit	320	monza	Гран-при Италии		1
+jpgp-1999	jpgp	1999	10	intl	circuit	310		Гран-при Японии		1

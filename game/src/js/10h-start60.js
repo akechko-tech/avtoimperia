@@ -51,7 +51,7 @@ function startTech(s,y,big){const T={},KS=big?Object.keys(TECH):START_TECH,lag=b
 // 0.60, этап 13: легенда — машина своего времени, не старше десяти лет (свой персонаж 1950 года начинал с «Модели 490» 1915 года)
 function startLegendPick(s,kind){const L=legendsOf(s).filter(x=>x.y<=s.y+1&&x.y>=s.y-10&&!x.nostart&&(x.kind==='people'||x.kind==='middle'||x.kind===kind)&&!legendMissing(s,x).length);return L.length?L[L.length-1]:null;}
 // пока народного класса в стране почти нет (до начала 1900-х), первая машина идёт в средний — как у мастерской 1895 года
-function startTrim(s,t){if(t!=='t0')return t;let n=0;try{n=segAnnual(s.country,'people',s);}catch(_){}return n<300?'t1':t;}
+function startTrim(s,t){if(t!=='t0')return t;let n=0;try{n=segAnnual(s.country,'people',s);}catch(_){errQuiet(_);}return n<300?'t1':t;}
 // машина «по образцу своего времени»: лучшая по прибыли из деталей, которые уже продаются, — та же кнопка «Самая прибыльная», что в конструкторе.
 // Класс — свой у героя (люкс, спорт, грузовик); если в этом классе в стране покупателей нет — средний или народный, какой выгоднее.
 // 0.60, этап 13: с 1915 года, когда народный класс держат миллионные заводы, у маленькой новой фирмы себестоимость народной машины
@@ -71,10 +71,10 @@ function startModel(s,ST,firstName){const m=s.models[0];m.launched=mi(s);
   if(R){const d=R.d;Object.assign(m,{e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t||KIND_TRIM[R.kind]||'t1',w:d.w});if(ST.late)m.lic=1;/* 0.72: модель малого завода — лицензионная: самая выгодная для своей страны машина из узлов, что уже продаются */if(!(firstName||'').trim()&&START_NAME[R.kind])m.name=START_NAME[R.kind];}
   return null;}
 // цена первой машины: не ниже выгодной по расчёту помощника — у маленькой фирмы себестоимость выше, чем у завода, и «цена класса» может оказаться ниже неё
-function startPrice(s,md,big){let p=refPrice(md,s),bp=0;try{const B=bestPriceFor(md,s);bp=(B&&B.price)||0;}catch(_){}
+function startPrice(s,md,big){let p=refPrice(md,s),bp=0;try{const B=bestPriceFor(md,s);bp=(B&&B.price)||0;}catch(_){errQuiet(_);}
   // большой завод: себестоимость «на нуле выпуска» завышена, цену берём выгодную по расчёту помощника — он считает её при том выпуске, который эта цена даст
   if(big&&bp>0)return Math.round(bp/10)*10;
-  if(bp>p)p=bp;let uc=0;try{uc=unitCost(md,s);}catch(_){}return Math.round(Math.max(p,uc*1.15/(1-DEALER_MARGIN))/10)*10;}
+  if(bp>p)p=bp;let uc=0;try{uc=unitCost(md,s);}catch(_){errQuiet(_);}return Math.round(Math.max(p,uc*1.15/(1-DEALER_MARGIN))/10)*10;}
 // 0.60, этап 5 (решение автора 25 ноября): деньги пайщиков — не подарок. Взнос даёт пайщикам долю в деле:
 // взнос, делённый на стоимость фирмы вместе с этими деньгами. С этой доли им идут дивиденды (105d-rebuy.js, divPayout), пока игрок не выкупит её
 // («Совладельцы», 105d-rebuy.js). Основателю остаётся не меньше четверти — как при любых совладельцах в игре.
@@ -113,7 +113,7 @@ function heroNextCheck(s){const HS=!START1895&&HERO_START[s.pioneer];if(!HS||!HS
   HS.next.forEach((N,k)=>{if(s.heroNext[k]||s.y*12+s.m<N.y*12+N.m)return;s.heroNext[k]=1;try{const d=autoDesign(N.kind,s),f=s.models.find(m=>m.status==='prod')||s.models[0];
     const m={id:s.nextId++,name:N.name,e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t,w:d.w,eq:d.eq||[],paint:PAINTS[s.models.length%PAINTS.length].id,price:0,plan:'auto',status:'prod',devLeft:0,launched:mi(s),
       stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,vol:0};
-    if(f)String(N.same||'').split('').forEach(q=>{if(f[q]){const T=Object.assign({},m,{[q]:f[q]});try{if(carStats(T,0,s.y))m[q]=f[q];}catch(_){}}});
+    if(f)String(N.same||'').split('').forEach(q=>{if(f[q]){const T=Object.assign({},m,{[q]:f[q]});try{if(carStats(T,0,s.y))m[q]=f[q];}catch(_){errQuiet(_);}}});
     m.price=Math.round(refPrice(m,s)/10)*10;s.models.push(m);addLog(N.text,'hist');
     pushEvent({own:1,kicker:cityOf(s),title:`«${N.name}»: вторая машина «${s.company}»`,deck:MONTHS_N[s.m][0].toUpperCase()+MONTHS_N[s.m].slice(1)+' '+s.y,text:N.text});}catch(e){console.warn('hero next',e);}});}
 // сводка первого дня для героя, который входит в игру не в 1895 году: что уже есть в мире

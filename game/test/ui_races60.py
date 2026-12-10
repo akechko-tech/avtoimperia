@@ -1,7 +1,8 @@
 # 0.60, этап 9: вкладка «Гонки» в 1935 и 1955 годах — чемпионаты Европы и мира, Ле-Ман 1955 года. python3 game/test/ui_races60.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os
-out = '/home/claude/work/ui_races60/'
+out = OUT('ui_races60')
 os.makedirs(out, exist_ok=True)
 fails = 0
 def ok(c, m):
@@ -14,7 +15,7 @@ with sync_playwright() as p:
     pg.set_default_timeout(240000)
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route(lambda u: not u.startswith('file:'), lambda r: r.abort())
-    pg.goto('file:///home/claude/avtoimperia/docs/index.html'); pg.wait_for_timeout(1500)
+    pg.goto(GAME_URL); pg.wait_for_timeout(1500)
     js = lambda s, a=None: pg.evaluate(s, a) if a is not None else pg.evaluate(s)
     js("demoStop();hideMainMenu();newGame('custom','fr','Тест','normal','Модель');try{sagaStop();}catch(_){}")
     js("()=>{G.pending=[];G.y=1935;G.m=3;G.cash=5e6;G.rdept=3;['it','de','uk','us'].forEach(c=>G.dealers[c]=5);tab='race';render();}")

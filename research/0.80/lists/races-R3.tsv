@@ -1,0 +1,160 @@
+key	id	year	game_month	country	type	km	track	name	winner_in_game	major
+chicago-1895	chicago	1895	11	us	road	87		Гонка Chicago Times-Herald	Фрэнк Дурьеа (Duryea)	
+ormond-1903	ormond	1903	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+ormond-1904	ormond	1904	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+vanderbilt-1904	vanderbilt	1904	10	us	circuit	457		Кубок Вандербильта	Джордж Хит (Panhard)	1
+ormond-1905	ormond	1905	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+glidden-1905	glidden	1905	7	us	rally	1400		Тур Глиддена		
+vanderbilt-1905	vanderbilt	1905	10	us	circuit	457		Кубок Вандербильта		1
+ormond-1906	ormond	1906	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+glidden-1906	glidden	1906	7	us	rally	1400		Тур Глиддена		
+vanderbilt-1906	vanderbilt	1906	10	us	circuit	457		Кубок Вандербильта		1
+ormond-1907	ormond	1907	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+glidden-1907	glidden	1907	7	us	rally	1400		Тур Глиддена		
+ormond-1908	ormond	1908	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+glidden-1908	glidden	1908	7	us	rally	1400		Тур Глиддена		
+vanderbilt-1908	vanderbilt	1908	10	us	circuit	457		Кубок Вандербильта		1
+savannah-1908	savannah	1908	11	us	circuit	645		Большой приз Америки (Саванна)	Луи Вагнер (Fiat)	1
+ormond-1909	ormond	1909	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+santamonica-1909	santamonica	1909	5	us	road	325		Санта-Моника		
+glidden-1909	glidden	1909	7	us	rally	1400		Тур Глиддена		
+vanderbilt-1909	vanderbilt	1909	10	us	circuit	457		Кубок Вандербильта		1
+ormond-1910	ormond	1910	1	us	sprint	2		Скоростная неделя Ормонд-Бич		
+santamonica-1910	santamonica	1910	5	us	road	325		Санта-Моника		
+glidden-1910	glidden	1910	7	us	rally	1400		Тур Глиддена		
+elgin-1910	elgin	1910	8	us	road	489		Элгин		
+vanderbilt-1910	vanderbilt	1910	10	us	circuit	457		Кубок Вандербильта		1
+x30184-1910	x30184	1910	11	us	circuit	600		Американский Гран-при	Дэвид Брюс-Браун (Benz)	1
+indy-1911	indy	1911	5	us	oval	805	indy	Индианаполис 500	Рэй Харроун (Marmon Wasp)	1
+santamonica-1911	santamonica	1911	5	us	road	325		Санта-Моника		
+glidden-1911	glidden	1911	7	us	rally	1400		Тур Глиддена		
+elgin-1911	elgin	1911	8	us	road	489		Элгин		
+vanderbilt-1911	vanderbilt	1911	10	us	circuit	457		Кубок Вандербильта		1
+x30184-1911	x30184	1911	11	us	circuit	600		Американский Гран-при	Дэвид Брюс-Браун (Fiat S74)	1
+indy-1912	indy	1912	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1912	santamonica	1912	5	us	road	325		Санта-Моника		
+glidden-1912	glidden	1912	7	us	rally	1400		Тур Глиддена		
+elgin-1912	elgin	1912	8	us	road	489		Элгин		
+x30184-1912	x30184	1912	10	us	circuit	600		Американский Гран-при	Калеб Брэгг (Fiat)	1
+indy-1913	indy	1913	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1913	santamonica	1913	5	us	road	325		Санта-Моника		
+glidden-1913	glidden	1913	7	us	rally	1400		Тур Глиддена		
+elgin-1913	elgin	1913	8	us	road	489		Элгин		
+x30184-1914	x30184	1914	2	us	circuit	600		Американский Гран-при	Эдди Пуллен (Mercer)	1
+santamonica-1914	santamonica	1914	4	us	road	325		Санта-Моника		
+indy-1914	indy	1914	5	us	oval	805	indy	Индианаполис 500		1
+elgin-1914	elgin	1914	8	us	road	489		Элгин		
+x30184-1915	x30184	1915	2	us	circuit	600		Американский Гран-при	Дарио Реста (Peugeot)	1
+indy-1915	indy	1915	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1915	santamonica	1915	5	us	road	325		Санта-Моника		
+x49337-1915	x49337	1915	6	us	oval	480	board	Чикаго-500 (открытие трека Мэйвуд)	Дарио Реста (Peugeot)	
+elgin-1915	elgin	1915	8	us	road	489		Элгин		
+x20757-1915	x20757	1915	10	us	oval	480	board	Кубок Астора	Гил Андерсен (Stutz)	
+indy-1916	indy	1916	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1916	santamonica	1916	5	us	road	325		Санта-Моника		
+pikes-1916	pikes	1916	8	us	hill	20		Пайкс-Пик	Рэа Ленц	
+x30184-1916	x30184	1916	11	us	circuit	600		Американский Гран-при	Хауди Уилкокс / Джонни Эйткен (Peugeot)	1
+x55729-1917	x55729	1917	5	us	oval	480	board	Шаронвилльский приз	Луи Шевроле (Frontenac)	
+x73534-1917	x73534	1917	6	us	oval	480	board	«Военное дерби»	Эрл Купер (Stutz)	
+x57075-1918	x57075	1918	5	us	oval	480	board	«Либерти Свипстейкс»	Ральф Малфорд	
+x60423-1918	x60423	1918	8	us	oval	480	board	Международные заезды Шипсхед-Бэй	Ральф Де Пальма (три победы в заездах)	
+indy-1919	indy	1919	5	us	oval	805	indy	Индианаполис 500		1
+santamonica-1919	santamonica	1919	5	us	road	325		Санта-Моника		
+elgin-1919	elgin	1919	8	us	road	489		Элгин		
+indy-1920	indy	1920	5	us	oval	805	indy	Индианаполис 500		1
+elgin-1920	elgin	1920	8	us	road	489		Элгин		
+x78542-1920	x78542	1920	11	us	oval	480	board	Беверли-Хиллз 250	Роско Сарлз	
+board1-1921	board1	1921	3	us	oval	400	board	Дощатый трек Беверли-Хиллз		
+indy-1921	indy	1921	5	us	oval	805	indy	Индианаполис 500		1
+board0-1921	board0	1921	5	us	oval	400	board	Дощатый трек Атлантик-Сити		
+indy-1922	indy	1922	5	us	oval	805	indy	Индианаполис 500		1
+board1-1922	board1	1922	5	us	oval	400	board	Дощатый трек Атлантик-Сити		
+board0-1922	board0	1922	7	us	oval	400	board	Дощатый трек Рокингем		
+indy-1923	indy	1923	5	us	oval	805	indy	Индианаполис 500		1
+board0-1923	board0	1923	6	us	oval	400	board	Дощатый трек Алтуна		
+board1-1923	board1	1923	7	us	oval	400	board	Дощатый трек Рокингем		
+indy-1924	indy	1924	5	us	oval	805	indy	Индианаполис 500		1
+board1-1924	board1	1924	6	us	oval	400	board	Дощатый трек Алтуна		
+board0-1924	board0	1924	8	us	oval	400	board	Дощатый трек Сейлем		
+indy-1925	indy	1925	5	us	oval	805	indy	Индианаполис 500		1
+board1-1925	board1	1925	8	us	oval	400	board	Дощатый трек Сейлем		
+board0-1925	board0	1925	10	us	oval	400	board	Дощатый трек Фресно		
+indy-1926	indy	1926	5	us	oval	805	indy	Индианаполис 500		1
+board1-1926	board1	1926	9	us	oval	400	board	Дощатый трек Фресно		
+board0-1926	board0	1926	12	us	oval	400	board	Дощатый трек Калвер-Сити		
+daytona1927-1927	daytona1927	1927	3	us	sprint	5		Рекорд скорости в Дейтоне	Генри Сигрейв (Sunbeam 1000 hp) — первым превысил 200 миль/ч	
+indy-1927	indy	1927	5	us	oval	805	indy	Индианаполис 500		1
+board0-1927	board0	1927	10	us	oval	400	board	Дощатый трек Шарлотт		
+board1-1927	board1	1927	12	us	oval	400	board	Дощатый трек Калвер-Сити		
+board0-1928	board0	1928	3	us	oval	400	board	Дощатый трек Беверли-Хиллз		
+indy-1928	indy	1928	5	us	oval	805	indy	Индианаполис 500		1
+board1-1928	board1	1928	10	us	oval	400	board	Дощатый трек Шарлотт		
+board1-1929	board1	1929	3	us	oval	400	board	Дощатый трек Беверли-Хиллз		
+board0-1929	board0	1929	3	us	oval	400	board	Дощатый трек Атлантик-Сити		
+indy-1929	indy	1929	5	us	oval	805	indy	Индианаполис 500		1
+indy-1930	indy	1930	5	us	oval	805	indy	Индианаполис 500		1
+indy-1931	indy	1931	5	us	oval	805	indy	Индианаполис 500		1
+indy-1932	indy	1932	5	us	oval	805	indy	Индианаполис 500		1
+indy-1933	indy	1933	5	us	oval	805	indy	Индианаполис 500		1
+indy-1934	indy	1934	5	us	oval	805	indy	Индианаполис 500		1
+indy-1935	indy	1935	5	us	oval	805	indy	Индианаполис 500		1
+indy-1936	indy	1936	5	us	oval	805	indy	Индианаполис 500		1
+indy-1937	indy	1937	5	us	oval	805	indy	Индианаполис 500		1
+indy-1938	indy	1938	5	us	oval	805	indy	Индианаполис 500		1
+indy-1939	indy	1939	5	us	oval	805	indy	Индианаполис 500		1
+indy-1940	indy	1940	5	us	oval	805	indy	Индианаполис 500		1
+indy-1941	indy	1941	5	us	oval	805	indy	Индианаполис 500		1
+indy-1946	indy	1946	5	us	oval	805	indy	Индианаполис 500		1
+indy-1947	indy	1947	5	us	oval	805	indy	Индианаполис 500		1
+indy-1948	indy	1948	5	us	oval	805	indy	Индианаполис 500		1
+indy-1949	indy	1949	5	us	oval	805	indy	Индианаполис 500		1
+indy-1950	indy	1950	5	us	oval	805	indy	Индианаполис 500		1
+indy-1951	indy	1951	5	us	oval	805	indy	Индианаполис 500		1
+indy-1952	indy	1952	5	us	oval	805	indy	Индианаполис 500		1
+indy-1953	indy	1953	5	us	oval	805	indy	Индианаполис 500		1
+indy-1954	indy	1954	5	us	oval	805	indy	Индианаполис 500		1
+indy-1955	indy	1955	5	us	oval	805	indy	Индианаполис 500		1
+indy-1956	indy	1956	5	us	oval	805	indy	Индианаполис 500		1
+indy-1957	indy	1957	5	us	oval	805	indy	Индианаполис 500		1
+indy-1958	indy	1958	5	us	oval	805	indy	Индианаполис 500		1
+indy-1959	indy	1959	5	us	oval	805	indy	Индианаполис 500		1
+indy-1960	indy	1960	5	us	oval	805	indy	Индианаполис 500		1
+indy-1961	indy	1961	5	us	oval	805	indy	Индианаполис 500		1
+indy-1962	indy	1962	5	us	oval	805	indy	Индианаполис 500		1
+indy-1963	indy	1963	5	us	oval	805	indy	Индианаполис 500		1
+indy-1964	indy	1964	5	us	oval	805	indy	Индианаполис 500		1
+indy-1965	indy	1965	5	us	oval	805	indy	Индианаполис 500		1
+indy-1966	indy	1966	5	us	oval	805	indy	Индианаполис 500		1
+indy-1967	indy	1967	5	us	oval	805	indy	Индианаполис 500		1
+indy-1968	indy	1968	5	us	oval	805	indy	Индианаполис 500		1
+indy-1969	indy	1969	5	us	oval	805	indy	Индианаполис 500		1
+indy-1970	indy	1970	5	us	oval	805	indy	Индианаполис 500		1
+indy-1971	indy	1971	5	us	oval	805	indy	Индианаполис 500		1
+indy-1972	indy	1972	5	us	oval	805	indy	Индианаполис 500		1
+indy-1973	indy	1973	5	us	oval	805	indy	Индианаполис 500		1
+indy-1974	indy	1974	5	us	oval	805	indy	Индианаполис 500		1
+indy-1975	indy	1975	5	us	oval	805	indy	Индианаполис 500		1
+indy-1976	indy	1976	5	us	oval	805	indy	Индианаполис 500		1
+indy-1977	indy	1977	5	us	oval	805	indy	Индианаполис 500		1
+indy-1978	indy	1978	5	us	oval	805	indy	Индианаполис 500		1
+indy-1979	indy	1979	5	us	oval	805	indy	Индианаполис 500		1
+indy-1980	indy	1980	5	us	oval	805	indy	Индианаполис 500		1
+indy-1981	indy	1981	5	us	oval	805	indy	Индианаполис 500		1
+indy-1982	indy	1982	5	us	oval	805	indy	Индианаполис 500		1
+indy-1983	indy	1983	5	us	oval	805	indy	Индианаполис 500		1
+indy-1984	indy	1984	5	us	oval	805	indy	Индианаполис 500		1
+indy-1985	indy	1985	5	us	oval	805	indy	Индианаполис 500		1
+indy-1986	indy	1986	5	us	oval	805	indy	Индианаполис 500		1
+indy-1987	indy	1987	5	us	oval	805	indy	Индианаполис 500		1
+indy-1988	indy	1988	5	us	oval	805	indy	Индианаполис 500		1
+indy-1989	indy	1989	5	us	oval	805	indy	Индианаполис 500		1
+indy-1990	indy	1990	5	us	oval	805	indy	Индианаполис 500		1
+indy-1991	indy	1991	5	us	oval	805	indy	Индианаполис 500		1
+indy-1992	indy	1992	5	us	oval	805	indy	Индианаполис 500		1
+indy-1993	indy	1993	5	us	oval	805	indy	Индианаполис 500		1
+indy-1994	indy	1994	5	us	oval	805	indy	Индианаполис 500		1
+indy-1995	indy	1995	5	us	oval	805	indy	Индианаполис 500		1
+indy-1996	indy	1996	5	us	oval	805	indy	Индианаполис 500		1
+indy-1997	indy	1997	5	us	oval	805	indy	Индианаполис 500		1
+indy-1998	indy	1998	5	us	oval	805	indy	Индианаполис 500		1
+indy-1999	indy	1999	5	us	oval	805	indy	Индианаполис 500		1

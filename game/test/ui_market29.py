@@ -1,6 +1,7 @@
 # 0.29: вкладка «Рынок» — доли рынка по странам и в мире, сворачиваемые разделы, «Сделки»; вкладка «Гонки» — «Участвовать».
 # python3 game/test/ui_market29.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/m29/'
 os.makedirs(out,exist_ok=True)
@@ -8,7 +9,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':400,'height':860},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('C:'+m.text) if m.type=='error' and 'net::' not in m.text and 'Failed to load' not in m.text else None)
     pg.route(lambda u:not u.startswith('file:'),lambda r:r.abort())
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(500)
+    pg.goto(DIST_URL);pg.wait_for_timeout(500)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=it]');pg.click('[data-act=pion][data-v=agnelli]');pg.click('[data-act=startgame]');pg.wait_for_timeout(300)
     pg.evaluate("(()=>{for(let i=0;i<6;i++)closePaper();closeSheet();if(SAGAP)try{sagaStop();}catch(_){}})()")
     pg.evaluate("G.cash+=60000;G.dealers.fr=10;G.dealers.uk=4;")

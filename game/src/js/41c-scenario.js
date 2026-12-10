@@ -178,7 +178,7 @@ function scnWxInit(){const S=R.scn,W=R.wx,P=S.wxP=scnWxPlan();const f=P[0];
   S.wetEver=P.some(x=>x[2]>0.3);}
 function scnWxTick(dt,p){const S=R.scn,P=S.wxP,W=R.wx;if(!P)return;
   let i=S.wxI;while(i+1<P.length&&p>=P[i+1][0])i++;
-  if(i!==S.wxI){S.wxI=i;const nm=P[i][1];if(nm!==S.moodB){S.moodA=S.moodK>0.5?S.moodB:S.moodA;S.moodB=nm;S.moodK=0;try{if(R.gl&&typeof r3dSkyWant==='function')r3dSkyWant(nm);}catch(_){}}
+  if(i!==S.wxI){S.wxI=i;const nm=P[i][1];if(nm!==S.moodB){S.moodA=S.moodK>0.5?S.moodB:S.moodA;S.moodB=nm;S.moodK=0;try{if(R.gl&&typeof r3dSkyWant==='function')r3dSkyWant(nm);}catch(_){errQuiet(_);}}
     const was=R.rainK;if(P[i][2]>0.3&&was<0.2&&R.me&&!R.film)scnCap(P[i][1]==='overcast'?'НАЧИНАЕТСЯ ДОЖДЬ':'ДОЖДЬ');else if(P[i][2]<0.1&&was>0.4&&R.me)scnCap('ДОЖДЬ ПРЕКРАТИЛСЯ. ДОРОГА ПОДСЫХАЕТ');}
   const tg=P[i];S.moodK=Math.min(1,S.moodK+dt/14);
   R.rainK+=clamp(tg[2]-R.rainK,-dt/9,dt/9);R.fogK+=clamp((tg[3]||0)-R.fogK,-dt/25,dt/25);
@@ -193,8 +193,8 @@ function scnCap(t,dur,lbl,sm){const el=document.getElementById('rCap');if(!el||!
 // 0.29: титр — когда до места, о котором он, осталось lead метров (41e-events.js); хроника — с пометкой
 function scnEvTick(){const S=R.scn,F=R.follow;if(!S.ev||!F||R.mode==='sim')return;const pr=F.prog,RL=R.trk.raceLen;
   while(S.evI<S.ev.length&&pr>=S.ev[S.evI].at){const e=S.ev[S.evI++];if(pr-e.at>Math.max(0.08*RL,420))continue;
-    scnCap(e.t,6,e.lbl||(e.k==='chron'?'ИЗ ХРОНИКИ '+R.rc.y+' ГОДА':''));try{navEv(e);}catch(_){}if(e.v)try{annSay(e.t,'narr');}catch(_){}if(/КОЛОКОЛ/.test(e.t))evBells();}
-  try{scnLmTick();}catch(_){}}
+    scnCap(e.t,6,e.lbl||(e.k==='chron'?'ИЗ ХРОНИКИ '+R.rc.y+' ГОДА':''));try{navEv(e);}catch(_){errQuiet(_);}if(e.v)try{annSay(e.t,'narr');}catch(_){errQuiet(_);}if(/КОЛОКОЛ/.test(e.t))evBells();}
+  try{scnLmTick();}catch(_){errQuiet(_);}}
 /* ---------- старт по-исторически ---------- */
 function scnPlace(c,back,lat){const T=R.trk,n=T.n;let idx=T.startIdx-Math.round(back/T.step);if(T.closed)idx=(idx%n+n)%n;else idx=Math.max(0,idx);
   const p=T.pts[idx],nn=T.N[idx],t=T.T[idx];c.idx=idx;c.x=p[0]+nn[0]*lat;c.z=p[2]+nn[1]*lat;c.y=p[1];c.yaw=Math.atan2(t[0],t[1]);c.lap=T.closed&&idx>n/2?-1:0;c.vx=0;c.vy=0;c.r=0;trackLocal(T,c);}
@@ -234,7 +234,7 @@ function scnPaceTick(dt){const S=R.scn,c=R.pace,T=R.trk;if(!c)return;
   c.x+=Math.sin(c.yaw)*c.vx*dt;c.z+=Math.cos(c.yaw)*c.vx*dt;const ex=(p[0]+nn[0]*lat)-c.x,ez=(p[2]+nn[1]*lat)-c.z;c.x+=ex*Math.min(1,dt*1.5);c.z+=ez*Math.min(1,dt*1.5);
   trackLocal(T,c);c.yaw+=angWrap(Math.atan2(T.T[c.idx][0],T.T[c.idx][1])-c.yaw)*Math.min(1,dt*4);c.y=T.pts[c.idx][1];c.thr=vT>c.vx?0.6:0;c.brk=vT<c.vx-0.5?0.4:0;c.rpm=clamp(c.vx/c.gr[1],0.15,1);c.gear=2;
   // флаг: колонна прошла полкруга (или 700 м) — лидер уходит, гонка началась
-  if(S.greenAt===null&&R.t>0&&(c.prog>Math.min(380,T.len*0.3)||R.t>18)){S.greenAt=R.time;R.cars.forEach(x=>{x.vCap=0;x.t0=R.time;});rMsg('ФЛАГ! СТАРТ С ХОДУ',2.2);try{auSfx('cheer',1);annCall('pace');}catch(_){}}
+  if(S.greenAt===null&&R.t>0&&(c.prog>Math.min(380,T.len*0.3)||R.t>18)){S.greenAt=R.time;R.cars.forEach(x=>{x.vCap=0;x.t0=R.time;});rMsg('ФЛАГ! СТАРТ С ХОДУ',2.2);try{auSfx('cheer',1);annCall('pace');}catch(_){errQuiet(_);}}
   if(S.greenAt!==null&&R.time-S.greenAt>12)R.pace=null;}
 // Такт сценария: выпуск со старта, подъезд к линии, отсчёт, нейтрализация, погода, титры
 function scnTick(dt){const S=R.scn;if(!S)return;const T=R.trk,me=R.me;
@@ -243,14 +243,14 @@ function scnTick(dt){const S=R.scn;if(!S)return;const T=R.trk,me=R.me;
   if(S.timed||S.st==='lemans'){let rel=0;
     R.cars.forEach(c=>{if(!c.wait){if(c.t0===null&&c.prog>=0)c.t0=R.time;return;}
       if(S.st==='lemans'){if(c.player){c.leRun+=dt;if(c.leRun>1.6&&(rKeys.gas||c.leRun>5)){c.wait=false;rMsg('ПОЕХАЛИ!',1);}}else if(R.time>=c.relT)c.wait=false;return;}
-      if(R.time>=c.relT){c.wait=false;if(R.mode!=='sim')try{if(!me||me.wait||c===me)annCall('go_n',c.num);}catch(_){}if(c.player){rMsg('ПОШЁЛ!',1.4);}else if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: старт!`,1);return;}
+      if(R.time>=c.relT){c.wait=false;if(R.mode!=='sim')try{if(!me||me.wait||c===me)annCall('go_n',c.num);}catch(_){errQuiet(_);}if(c.player){rMsg('ПОШЁЛ!',1.4);}else if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: старт!`,1);return;}
       rel++;});
     S.relN=R.cars.filter(c=>!c.wait).length;}
   // нейтрализация: через города (или страну) медленно, время не считается
   if(S.neutral)R.cars.forEach(c=>{const p=c.prog/T.raceLen;let inN=null;for(const z of S.neutral)if(p>=z[0]&&p<z[1]){inN=z;break;}
     c.vCap=inN?8.5:(S.st==='rolling'&&S.greenAt===null?S.vPace:0);if(inN&&c.fin===null&&!c.dnf){c.neuT+=dt;if(c.player&&!c.neuSaid){c.neuSaid=1;scnCap('НЕЙТРАЛИЗАЦИЯ: '+inN[2].toUpperCase(),6);}}else if(c.player)c.neuSaid=0;});
   scnEvTick();
-  if(me&&me.wait&&S.timed&&R.mode==='drive'){const left=Math.ceil(me.relT-R.time);if(left!==S.lastLeft){S.lastLeft=left;if(left<=5&&left>0){rMsg(String(left),0.9);try{auSfx('tick',0.6);}catch(_){}}else if(left>5)R.msg='';}}
+  if(me&&me.wait&&S.timed&&R.mode==='drive'){const left=Math.ceil(me.relT-R.time);if(left!==S.lastLeft){S.lastLeft=left;if(left<=5&&left>0){rMsg(String(left),0.9);try{auSfx('tick',0.6);}catch(_){errQuiet(_);}}else if(left>5)R.msg='';}}
   if(me&&me.wait&&S.st==='lemans'&&R.mode==='drive'&&R.t>0){rMsg(me.leRun<1.6?'БЕГИТЕ К МАШИНЕ!':'ЗАВОДИТЕ! ЖМИТЕ «ГАЗ»',0.3);}}
 // Машина ждёт своего старта: подъезжает к линии вслед за ушедшими и стоит
 function scnWaitControl(c,dt){const S=R.scn,T=R.trk;if(S.st==='lemans'){c.thr=0;c.brk=1;return;}

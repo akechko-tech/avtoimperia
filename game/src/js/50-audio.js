@@ -1,8 +1,8 @@
 /* ================= AUDIO: music of the era + race sounds ================= */
 const AU={ctx:null,on:{music:true,sfx:true},next:0,step:0,timer:0,style:'',race:null};
-try{const a=JSON.parse(localStorage.getItem('avt-audio')||'null');if(a)AU.on=a;}catch(e){}
+try{const a=JSON.parse(localStorage.getItem('avt-audio')||'null');if(a)AU.on=a;}catch(e){errQuiet(e);}
 // 0.36: живая 3D-заставка снова включена у всех один раз (отзыв: «снова примитивная заставка, сделай 3D»); выключить можно в настройках
-try{if(AU.on&&AU.on.demoV!==36){AU.on.demoV=36;if(AU.on.demo===false)delete AU.on.demo;localStorage.setItem('avt-audio',JSON.stringify(AU.on));}}catch(e){}
+try{if(AU.on&&AU.on.demoV!==36){AU.on.demoV=36;if(AU.on.demo===false)delete AU.on.demo;localStorage.setItem('avt-audio',JSON.stringify(AU.on));}}catch(e){errQuiet(e);}
 const mtof=n=>440*Math.pow(2,(n-69)/12);
 function auInit(){
   if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return;}
@@ -13,10 +13,10 @@ function auInit(){
     AU.mus=c.createGain();AU.mus.connect(AU.master);AU.fx=c.createGain();AU.fx.connect(AU.master);
     const comp=c.createDynamicsCompressor();AU.mus.disconnect();AU.mus.connect(comp);comp.connect(AU.master);
     const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.noise=b;
-    auApply();AU.next=c.currentTime+0.1;AU.timer=setInterval(auSched,30);}catch(e){}
-  musicLoad();orchLoad();try{insLoad();}catch(e){}try{enLoad();}catch(e){}
+    auApply();AU.next=c.currentTime+0.1;AU.timer=setInterval(auSched,30);}catch(e){errQuiet(e);}
+  musicLoad();orchLoad();try{insLoad();}catch(e){errQuiet(e);}try{enLoad();}catch(e){errQuiet(e);}
 }
-function auApply(){try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(e){}if(AU.ctx)musicPlay();if(!AU.ctx)return;const t=AU.ctx.currentTime;AU.mus.gain.setTargetAtTime(AU.on.music?(R?0.07:0.16):0,t,0.3);AU.fx.gain.setTargetAtTime(AU.on.sfx?0.55:0,t,0.1);}
+function auApply(){try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(e){errQuiet(e);}if(AU.ctx)musicPlay();if(!AU.ctx)return;const t=AU.ctx.currentTime;AU.mus.gain.setTargetAtTime(AU.on.music?(R?0.07:0.16):0,t,0.3);AU.fx.gain.setTargetAtTime(AU.on.sfx?0.55:0,t,0.1);}
 document.addEventListener('pointerdown',auInit,{capture:true});
 document.addEventListener('keydown',auInit,{capture:true});
 function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec);}
@@ -190,7 +190,7 @@ AU.tracks={};AU.el=null;AU.pl=[];AU.idx=0;AU.paused=false;AU.synth=null;AU.errs=
 const musKey=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>3&&!/^(1\d{3}|rag|blues|march|waltz|band|original)$/.test(w));
 async function musicLoad(){
   if(window.MUSIC_MANIFEST){AU.tracks=window.MUSIC_MANIFEST;musBuild(true);return;}
-  try{const c=JSON.parse(localStorage.getItem('avt-mus')||'null');if(c&&c.v===5&&Date.now()-c.t<20*864e5){AU.tracks=c.tr;musBuild(true);return;}}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem('avt-mus')||'null');if(c&&c.v===5&&Date.now()-c.t<20*864e5){AU.tracks=c.tr;musBuild(true);return;}}catch(e){errQuiet(e);}
   // 0.24: пока ищем записи на Викискладе (это небыстро), уже играют свои записи оркестра — они рядом с игрой
   if(!AU.pl.length)musBuild(true);
   try{
@@ -199,7 +199,7 @@ async function musicLoad(){
     const worker=async()=>{while(qi<MUSIC_Q.length){const [q,y,st]=MUSIC_Q[qi++];
       try{const sr=await fetch(api+'&list=search&srnamespace=6&srlimit=4&srsearch='+encodeURIComponent(q+' filetype:audio')).then(r=>r.json());
         const kw=musKey(q);const t=((sr.query||{}).search||[]).map(x=>x.title).filter(t=>!/midi|\.mid\b|ringtone|dectalk|slowed|remix|synth|vocoder|pronunciation|prononciation|lingua libre/i.test(t)&&!/^File:(LL-Q\d|[A-Z][a-z](-[a-z]{2})?-)/.test(t)&&(!kw.length||kw.filter(w=>t.toLowerCase().includes(w)).length>=(kw.length>=3?2:1)));
-        if(t.length)found.push({q,y,st,titles:t.slice(0,2)});}catch(e){}}};
+        if(t.length)found.push({q,y,st,titles:t.slice(0,2)});}catch(e){errQuiet(e);}}};
     await Promise.all([0,1,2,3,4,5].map(worker));
     const all=[...new Set(found.flatMap(f=>f.titles))],info={};
     for(let i=0;i<all.length;i+=40){const vi=await fetch(api+'&prop=videoinfo&viprop=url|size|mime|derivatives|extmetadata&titles='+encodeURIComponent(all.slice(i,i+40).join('|'))).then(r=>r.json());
@@ -210,8 +210,8 @@ async function musicLoad(){
       const mp3=(v.derivatives||[]).find(d=>/mpeg|mp3/.test(d.type||'')||d.transcodekey==='mp3');
       const src=mp3?mp3.src:(/mpeg/.test(v.mime)?v.url:(ogg&&/ogg/.test(v.mime)?v.url:null));if(!src)continue;
       seen.add(t);(out[f.st]=out[f.st]||[]).push({src,y:f.y,title:t.replace(/^File:/,'').replace(/\.[a-z0-9]+$/i,'').replace(/_/g,' '),page:v.descriptionurl||('https://commons.wikimedia.org/wiki/'+encodeURIComponent(t))});break;}}
-    AU.tracks=out;try{localStorage.setItem('avt-mus',JSON.stringify({v:5,t:Date.now(),tr:out}));}catch(e){}
-  }catch(e){}
+    AU.tracks=out;try{localStorage.setItem('avt-mus',JSON.stringify({v:5,t:Date.now(),tr:out}));}catch(e){errQuiet(e);}
+  }catch(e){errQuiet(e);}
   musBuild(true);
 }
 /* ---------- 0.19: оркестровые записи (военные оркестры США, Musopen, пластинки 1920-х) — вместо оркестриона ---------- */
@@ -235,16 +235,16 @@ const CUE={};
 // (выигранный матч: фанфары праздника шли вместе с победной темой пари). Кончилась — граммофон продолжает с того же места, мягко.
 function cueBegin(a,prio){const c=AU.cue;let was=!!(AU.el&&!AU.el.paused),want=0;
   if(AU.synth&&AU.synth.cue){if(prio<3)return false;const p=AU.synth.prev||{};was=was||!!p.el;AU.synth=p.synth&&!p.synth.cue?p.synth:null;}
-  if(c&&c.a!==a&&!c.a.paused&&!c.a.ended){if((c.prio||0)>prio)return false;AU.cue=null;was=was||c.was;want=c.want||0;try{clearInterval(c.a.fadeI);clearTimeout(c.a.capT);c.a.pause();}catch(_){}}
+  if(c&&c.a!==a&&!c.a.paused&&!c.a.ended){if((c.prio||0)>prio)return false;AU.cue=null;was=was||c.was;want=c.want||0;try{clearInterval(c.a.fadeI);clearTimeout(c.a.capT);c.a.pause();}catch(_){errQuiet(_);}}
   else if(c){was=was||c.was;want=c.want||0;}
-  AU.cue={a,prio,was,want,t:Date.now()};if(AU.el&&!AU.el.paused)try{AU.el.pause();}catch(_){}
+  AU.cue={a,prio,was,want,t:Date.now()};if(AU.el&&!AU.el.paused)try{AU.el.pause();}catch(_){errQuiet(_);}
   clearTimeout(AU.duckT);clearInterval(AU.duckI);AU.ducked=0;
   if(!a.cueEv){a.cueEv=1;['ended','pause','error'].forEach(ev=>a.addEventListener(ev,()=>cueEnd(a)));}
   clearTimeout(AU.cueT);AU.cueT=setTimeout(()=>cueEnd(a),60000);return true;}
 function cueEnd(a){const c=AU.cue;if(!c||c.a!==a)return;AU.cue=null;clearTimeout(AU.cueT);
-  if(c.was||c.want)setTimeout(()=>{if(AU.cue||(AU.synth&&AU.synth.cue))return;try{musicPlay(c.want===2);if(AU.el&&!AU.el.paused)musDuck(0.1);}catch(_){}},350);}
+  if(c.was||c.want)setTimeout(()=>{if(AU.cue||(AU.synth&&AU.synth.cue))return;try{musicPlay(c.want===2);if(AU.el&&!AU.el.paused)musDuck(0.1);}catch(_){errQuiet(_);}},350);}
 // мелодию по поводу обрывает сам игрок: «следующая», «пауза», музыка гонки, выключение музыки
-function cueStop(){const c=AU.cue;if(!c)return;AU.cue=null;clearTimeout(AU.cueT);try{clearInterval(c.a.fadeI);clearTimeout(c.a.capT);c.a.pause();}catch(_){}}
+function cueStop(){const c=AU.cue;if(!c)return;AU.cue=null;clearTimeout(AU.cueT);try{clearInterval(c.a.fadeI);clearTimeout(c.a.capT);c.a.pause();}catch(_){errQuiet(_);}}
 // 0.51, тема 10 (писк и задвоение). Запись «по поводу» запускается не мгновенно: пока она грузится, play() ещё не выполнен. Если в эту долю
 // секунды её сменяет более важная мелодия, игрок жмёт «паузу» или стартует гонка, pause() обрывает ожидание, и play() завершается отказом
 // «прервано». Раньше любой отказ считался поломкой записи: её помечали негодной до конца сеанса и тут же запускали запасную мелодию.
@@ -254,7 +254,7 @@ function cuePlayFail(a,e,fb){const nm=e&&e.name||'';if(nm==='AbortError')return;
 function auCue(id,vol,fb,prio){let a=CUE[id];if(a&&a.bad){if(fb)fb();return;}
   try{if(!a){a=CUE[id]=new Audio('music/own_cue_'+id+'.m4a');a.preload='auto';a.addEventListener('error',()=>{a.bad=1;});}
     if(!cueBegin(a,prio||1))return;
-    a.volume=clamp(vol*(AU.on.vol!==undefined?AU.on.vol:1),0,1);try{a.currentTime=0;}catch(_){}
+    a.volume=clamp(vol*(AU.on.vol!==undefined?AU.on.vol:1),0,1);try{a.currentTime=0;}catch(_){errQuiet(_);}
     const p=a.play();if(p&&p.catch)p.catch(e=>cuePlayFail(a,e,fb));}catch(e){if(a){a.bad=1;cueEnd(a);}if(fb)fb();}}
 // 0.30: ФАНФАРЫ ПО ПОВОДУ — настоящие записи оркестров (файлы рядом с игрой, в APK вшиты: music/fan_*.m4a);
 // без файла — свои оркестровые темы игры. Победа — «Первый сигнал» горна (его трубят на ипподромах), кубок — дробь и «Грандиозо»,
@@ -262,15 +262,15 @@ function auCue(id,vol,fb,prio){let a=CUE[id];if(a&&a.bad){if(fb)fb();return;}
 // «Труба добровольца» Кларка, дуэль — «В атаку!»
 const FANF={win:['fan_win','own_cue_win'],cup:['fan_cup','own_cue_fanfare'],title:['fan_title','fan_cup','own_cue_fanfare'],record:['fan_record','own_cue_fanfare'],
   first:['fan_first','fan_record','own_cue_fanfare'],medal:['fan_medal','own_cue_fanfare'],deal:['fan_deal','own_cue_fanfare'],legacy:['fan_legacy','fan_title','own_cue_fanfare'],duel:['fan_duel','own_cue_win']};
-function auFanfare(kind){if(!AU.ctx&&typeof auInit==='function')try{auInit();}catch(_){}const L=FANF[kind]||FANF.cup,I=(ORCH&&ORCH.idx)||{},loc=location.protocol==='file:';
-  const own=(L.find(x=>/^own_/.test(x))||'own_cue_fanfare').slice(8),cue=()=>auCue(own,0.8,()=>{try{auReelFanfare();}catch(_){}});
+function auFanfare(kind){if(!AU.ctx&&typeof auInit==='function')try{auInit();}catch(_){errQuiet(_);}const L=FANF[kind]||FANF.cup,I=(ORCH&&ORCH.idx)||{},loc=location.protocol==='file:';
+  const own=(L.find(x=>/^own_/.test(x))||'own_cue_fanfare').slice(8),cue=()=>auCue(own,0.8,()=>{try{auReelFanfare();}catch(_){errQuiet(_);}});
   const id=L.find(x=>/^fan_/.test(x)&&!(CUE[x]&&CUE[x].bad)&&(loc||(I[x]&&remoteOk())));
   if(!id){cue();return;}
   auCueSrc(id,'music/'+id+'.m4a',0.85,cue,FANF_SEC[kind]||9);}   // 0.38: фанфары эпохи (fan_*) остались рядом с игрой — звучат и без сети
 const FANF_SEC={win:8,cup:10,title:12,record:8,first:10,medal:8,deal:8,legacy:14,duel:8};
 // 0.41: музыка вручения приза — как на той церемонии: победителю гимн страны (своя мелодия игры — без сети; нет мелодии —
 // запись оркестра из библиотеки, нет сети — фанфары кубка); 2–3-му месту — марш страны или туш
-function auAward(a,place){if(!AU.ctx&&typeof auInit==='function')try{auInit();}catch(_){}if(!AU.ctx||!AU.on.music)return '';
+function auAward(a,place){if(!AU.ctx&&typeof auInit==='function')try{auInit();}catch(_){errQuiet(_);}if(!AU.ctx||!AU.on.music)return '';
   const m=(a&&a.music)||{},I=(ORCH&&ORCH.idx)||{},rec=(m.rec||[]).find(id=>I[id]&&!(CUE[id]&&CUE[id].bad));
   // 0.48 (отзыв: «Марсельеза — очень противная пищалка»): гимн — запись духового оркестра (media: anthem → own_hymn_*.m4a, в APK вшита);
   // синтезатор из нарезок — только если записи нет
@@ -281,13 +281,13 @@ function auAward(a,place){if(!AU.ctx&&typeof auInit==='function')try{auInit();}c
 function auCueSrc(id,src,vol,fb,maxSec,prio){let a=CUE[id];if(a&&a.bad){if(fb)fb();return;}
   try{if(!a){a=CUE[id]=new Audio(src);a.preload='auto';a.addEventListener('error',()=>{a.bad=1;});}
     if(!cueBegin(a,prio||2))return;/* 0.50: звучит более важная мелодия — эта молчит (и запасная тоже) */
-    clearInterval(a.fadeI);const v0=clamp(vol*(AU.on.vol!==undefined?AU.on.vol:1),0,1);a.volume=v0;try{a.currentTime=0;}catch(_){}
+    clearInterval(a.fadeI);const v0=clamp(vol*(AU.on.vol!==undefined?AU.on.vol:1),0,1);a.volume=v0;try{a.currentTime=0;}catch(_){errQuiet(_);}
     // 0.30: длинную запись (фанфары) после maxSec плавно уводим — праздник короче оркестровой пьесы
-    if(maxSec){clearTimeout(a.capT);a.capT=setTimeout(()=>{if(a.paused)return;const t0=performance.now();a.fadeI=setInterval(()=>{const k=1-(performance.now()-t0)/1800;if(k<=0){clearInterval(a.fadeI);try{a.pause();}catch(_){}return;}try{a.volume=v0*k;}catch(_){}},60);},maxSec*1000);}
+    if(maxSec){clearTimeout(a.capT);a.capT=setTimeout(()=>{if(a.paused)return;const t0=performance.now();a.fadeI=setInterval(()=>{const k=1-(performance.now()-t0)/1800;if(k<=0){clearInterval(a.fadeI);try{a.pause();}catch(_){errQuiet(_);}return;}try{a.volume=v0*k;}catch(_){errQuiet(_);}},60);},maxSec*1000);}
     const p=a.play();if(p&&p.catch)p.catch(e=>cuePlayFail(a,e,fb));}catch(e){if(a){a.bad=1;cueEnd(a);}if(fb)fb();}}
 // 0.25: короткая тема (фанфары, тема соперника) звучит не поверх музыки, а вместо неё: музыка приглушается и потом плавно возвращается
 function musDuck(sec){const el=AU.el;if(!el||el.paused)return;const v0=()=>R?0.2:0.5;clearTimeout(AU.duckT);clearInterval(AU.duckI);
-  try{el.volume=Math.min(el.volume,v0()*0.12);}catch(_){}AU.ducked=1;
+  try{el.volume=Math.min(el.volume,v0()*0.12);}catch(_){errQuiet(_);}AU.ducked=1;
   AU.duckT=setTimeout(()=>{AU.duckI=setInterval(()=>{const t=v0();let v=Math.min(t,(el.volume||0)+t*0.06);try{el.volume=v;}catch(_){v=t;}if(v>=t-1e-3){clearInterval(AU.duckI);AU.ducked=0;}},90);},Math.max(800,sec*1000+300));}
 // 0.22: свои мелодии игры в оркестровке — файлы рядом с игрой (в APK вшиты): играют и без сети
 const OWN_MUSIC={own_avto:{cap:'«Автоимперия», марш (духовой оркестр)',st:'march',y:1895,mood:'triumph',by:'Мелодия «Автоимперии», духовой оркестр'},
@@ -330,8 +330,8 @@ const MUS_C=(()=>{const o={},put=(c,ids)=>ids.split(' ').forEach(k=>o[k]=c);
 const MUS_TO={tsar_hymn:1917,worker_marseillaise:1918};
 function musMoment(s){if(!s)return 'calm';const c=s.country,t=s.y+(s.m||0)/12;
   if(c==='ru'&&t>=1917.15&&t<1921.3)return 'rev';
-  try{if(econ(s.y,s.m,c).war)return 'war';}catch(_){}
-  try{const k=creditState(s).k;if(k==='panic'||k==='crash'||k==='tight')return 'crisis';}catch(_){}
+  try{if(econ(s.y,s.m,c).war)return 'war';}catch(_){errQuiet(_);}
+  try{const k=creditState(s).k;if(k==='panic'||k==='crash'||k==='tight')return 'crisis';}catch(_){errQuiet(_);}
   if(s.celebT!=null&&mi(s)-s.celebT<=2)return 'fest';return 'calm';}
 const MUS_MOOD_W={war:{march:2.6,drama:2,sad:1.5,triumph:1.3,comic:0.35,lively:0.8,calm:0.8},rev:{drama:2.6,march:2.2,sad:1.5,comic:0.3,lively:0.6,calm:0.7},
   crisis:{sad:2.6,calm:1.6,drama:1.3,triumph:0.4,comic:0.5,lively:0.7},fest:{triumph:3.2,lively:1.6,race:1.4,sad:0.4,drama:0.8},calm:{}};
@@ -396,7 +396,7 @@ function musicPlay(force){
   // 0.50: идёт мелодия по поводу — граммофон ждёт её конца (кто и зачем просил музыку — запомним); музыку выключили совсем — молчит и она
   // (начался фильм о герое, кинохроника или полёт — там нужна тишина: мелодия обрывается)
   if(AU.cue&&AU.cue.a.paused&&Date.now()-AU.cue.t>2500)AU.cue=null;/* запись встала сама, а событие не пришло */
-  if(AU.cue){if(!AU.on.music||AU.sagaHold||AU.flyHold||AU.reelHold)cueStop();else{AU.cue.want=Math.max(AU.cue.want||0,force?2:1);if(AU.el&&!AU.el.paused)try{AU.el.pause();}catch(_){}musUI();return;}}
+  if(AU.cue){if(!AU.on.music||AU.sagaHold||AU.flyHold||AU.reelHold)cueStop();else{AU.cue.want=Math.max(AU.cue.want||0,force?2:1);if(AU.el&&!AU.el.paused)try{AU.el.pause();}catch(_){errQuiet(_);}musUI();return;}}
   // 0.36: пока идёт фильм о герое (рассказ голосом), музыка на паузе — потом продолжается с того же места
   const tr=musCur(),want=AU.on.music&&!AU.paused&&!AU.sagaHold&&!AU.flyHold&&!AU.reelHold&&(!R||AU.on.race)&&tr;/* 0.39: в полёте граммофон молчит */
   if(!want){if(AU.el&&!AU.el.paused)AU.el.pause();AU.synth=null;AU.real=false;musUI();return;}
@@ -404,11 +404,11 @@ function musicPlay(force){
   AU.synth=null;AU.real=true;
   if(!AU.el){AU.el=new Audio();AU.el.preload='auto';AU.el.addEventListener('ended',()=>musNext(1));
     // 0.39: записи сменяются мягко — в конце громкость сходит на нет за три секунды, в начале поднимается за две (вместо обрыва и щелчка)
-    AU.el.addEventListener('timeupdate',()=>{const el=AU.el;if(!el||AU.ducked||!isFinite(el.duration)||el.duration<12)return;const base=R?0.2:0.5,t=el.currentTime,left=el.duration-t;const k=Math.min(1,t/2)*Math.min(1,Math.max(0,left-0.3)/3);const v=base*(0.15+0.85*k);if(Math.abs(el.volume-v)>0.01)try{el.volume=v;}catch(_){}});
+    AU.el.addEventListener('timeupdate',()=>{const el=AU.el;if(!el||AU.ducked||!isFinite(el.duration)||el.duration<12)return;const base=R?0.2:0.5,t=el.currentTime,left=el.duration-t;const k=Math.min(1,t/2)*Math.min(1,Math.max(0,left-0.3)/3);const v=base*(0.15+0.85*k);if(Math.abs(el.volume-v)>0.01)try{el.volume=v;}catch(_){errQuiet(_);}});
     AU.el.addEventListener('playing',()=>{AU.errs=0;const tr=AU.nowPlaying;if(tr&&!tr.own)AU.remoteErr=0;});
     AU.el.addEventListener('error',()=>{if(AU.el.getAttribute('src'))musErr();});}
   if(!AU.ducked)AU.el.volume=R?0.2:0.5;
-  if(force||AU.el.getAttribute('src')!==tr.src){AU.el.src=tr.src;AU.nowPlaying=tr;try{if(typeof musHeard==='function')musHeard(tr);}catch(_){}
+  if(force||AU.el.getAttribute('src')!==tr.src){AU.el.src=tr.src;AU.nowPlaying=tr;try{if(typeof musHeard==='function')musHeard(tr);}catch(_){errQuiet(_);}
     // 0.37: что звучало недавно — в следующих плейлистах реже (последние 14 записей)
     AU.recent=(AU.recent||[]).filter(x=>x!==tr.title);AU.recent.push(tr.title);if(AU.recent.length>14)AU.recent.shift();}
   if(AU.el.paused){const pr=AU.el.play();if(pr&&pr.catch)pr.catch(()=>{});}
@@ -423,7 +423,7 @@ function musErr(){const tr=AU.nowPlaying;if(tr){AU.badSrc=AU.badSrc||{};AU.badSr
   AU.pl=[];AU.idx=0;AU.errs=0;AU.noMusic=1;if(AU.el&&AU.el.pause)AU.el.pause();musUI();}
 function musNext(d,user){if(user)cueStop();if(!AU.pl.length)musBuild(true);const n=AU.pl.length;if(!n)return;const bad=AU.badSrc||{};let k=0;do{AU.idx=((AU.idx+d)%n+n)%n;}while(++k<n&&AU.pl[AU.idx]&&bad[AU.pl[AU.idx].src]);AU.paused=false;if(!AU.on.music){AU.on.music=true;auApply();}musicPlay(true);}
 function musToggle(){cueStop();if(!AU.on.music){AU.on.music=true;AU.paused=false;auApply();return;}AU.paused=!AU.paused;musicPlay();}
-function musMode(){AU.on.mode=AU.on.mode==='all'?'era':'all';try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(e){}AU.sig='';musBuild(true);toast(AU.on.mode==='all'?'Вся фонотека 1895–1929':'Музыка текущей эпохи');}
+function musMode(){AU.on.mode=AU.on.mode==='all'?'era':'all';try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(e){errQuiet(e);}AU.sig='';musBuild(true);toast(AU.on.mode==='all'?'Вся фонотека 1895–1929':'Музыка текущей эпохи');}
 function musUI(){const tr=musCur(),on=AU.on.music&&!AU.paused;
   const txt=tr?(tr.synth?tr.title:tr.orch?tr.title+(tr.by&&!tr.title.includes(tr.by)?' — '+tr.by:''):tr.title.replace(/\s*\(.*?\)/g,' ').replace(/\s+/g,' ').trim().slice(0,60)+(tr.y?' · '+tr.y:'')):AU.noMusic?'Записи не загрузились — музыки нет':'Фонотека загружается…';
   document.querySelectorAll('.plTitle').forEach(e=>{e.textContent=txt;});
@@ -442,7 +442,7 @@ function melPick(root,tones,rnd,lo,hi){const prev=AU.mel||((lo+hi)>>1),C=[];
 function musEnd(SY,t){if(SY.end)return;SY.end=1;setTimeout(()=>{if(AU.synth!==SY)return;if(SY.cue){auTuneCueEnd(SY);return;}musNext(1);},Math.max(0,(t-AU.ctx.currentTime)*1000+400));}
 // 0.41: мелодия игры по поводу (гимн на церемонии): звучит один раз вместо музыки, потом музыка возвращается
 function auTuneCue(key){const T=TUNES[key];if(!T||!AU.ctx)return false;if(AU.synth&&AU.synth.cue)return true;
-  const prev={synth:AU.synth,step:AU.step,mel:AU.mel,el:!!(AU.el&&!AU.el.paused)||!!(AU.cue&&(AU.cue.was||AU.cue.want))};cueStop();if(AU.el&&!AU.el.paused)try{AU.el.pause();}catch(_){}
+  const prev={synth:AU.synth,step:AU.step,mel:AU.mel,el:!!(AU.el&&!AU.el.paused)||!!(AU.cue&&(AU.cue.was||AU.cue.want))};cueStop();if(AU.el&&!AU.el.paused)try{AU.el.pause();}catch(_){errQuiet(_);}
   AU.synth={synth:true,st:'tune',tune:key,title:'Церемония: '+T.name,cue:1,prev};AU.step=0;AU.mel=0;AU.next=Math.max(AU.next,AU.ctx.currentTime+0.25);musUI();return true;}
 function auTuneCueEnd(SY){if(AU.synth!==SY)return;const p=SY.prev||{};AU.synth=null;if(p.synth&&!p.synth.cue){AU.synth=p.synth;AU.step=p.step||0;AU.mel=p.mel||0;p.synth.end=0;}
   musicPlay();}
@@ -547,7 +547,7 @@ function auSfx(type,v){
     o.start(t+d);lf.start(t+d);o.stop(t+d+l+0.05);lf.stop(t+d+l+0.05);}));vNoise(t,1.4,0.04*v,'bandpass',2400,AU.fx);}
 }
 function auRaceStart(rc){
-  if(!AU.ctx)return;auApply();try{orchLoad();}catch(_){}
+  if(!AU.ctx)return;auApply();try{orchLoad();}catch(_){errQuiet(_);}
   if(!AU.on.sfx)return;const c=AU.ctx,t=c.currentTime;
   const o1=c.createOscillator(),o2=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),f=c.createBiquadFilter(),g=c.createGain(),am=c.createGain();
   o1.type='sawtooth';o2.type='square';lfo.type='square';f.type='lowpass';f.frequency.value=500;g.gain.value=0;am.gain.value=1;
@@ -605,6 +605,6 @@ function auRaceTick(){
     a.sw.g.gain.setTargetAtTime((S==='puddle'||S==='mudhole'?Math.min(1,sp/9):0)*0.2*vol,t,0.05);}
 }
 function auScreech(v){}
-function auRaceStop(){try{ambStop();}catch(_){}const a=AU.race;if(a&&a.wk){const w=a.wk;a.g.gain.setTargetAtTime(0,AU.ctx.currentTime,0.12);setTimeout(()=>{if(EN.node===w)enStop();else try{w.disconnect();}catch(_){}},600);}if(a){const t=AU.ctx.currentTime;a.g.gain.setTargetAtTime(0,t,0.1);[a.sq,a.sn,a.br,a.bn,a.rb,a.wd,a.rn,a.rl,a.wh,a.gr,a.sw].forEach(x=>x&&x.g.gain.setTargetAtTime(0,t,0.05));if(a.rv){a.rv.gain.setTargetAtTime(0,t,0.05);a.dg.gain.setTargetAtTime(0,t,0.05);}
-  [a.o1,a.o2,a.lfo,a.sq.o,a.sq.v,a.sn.s,a.br.o,a.br.v,a.bn.s,a.rb.s,a.wd.s].concat(a.rn?[a.rn.s,a.rl.s,a.wh.s,a.gr.s,a.sw.s]:[]).forEach(n=>{try{n.stop(t+0.5);}catch(e){}});AU.race=null;}setTimeout(auApply,50);}
+function auRaceStop(){try{ambStop();}catch(_){errQuiet(_);}const a=AU.race;if(a&&a.wk){const w=a.wk;a.g.gain.setTargetAtTime(0,AU.ctx.currentTime,0.12);setTimeout(()=>{if(EN.node===w)enStop();else try{w.disconnect();}catch(_){errQuiet(_);}},600);}if(a){const t=AU.ctx.currentTime;a.g.gain.setTargetAtTime(0,t,0.1);[a.sq,a.sn,a.br,a.bn,a.rb,a.wd,a.rn,a.rl,a.wh,a.gr,a.sw].forEach(x=>x&&x.g.gain.setTargetAtTime(0,t,0.05));if(a.rv){a.rv.gain.setTargetAtTime(0,t,0.05);a.dg.gain.setTargetAtTime(0,t,0.05);}
+  [a.o1,a.o2,a.lfo,a.sq.o,a.sq.v,a.sn.s,a.br.o,a.br.v,a.bn.s,a.rb.s,a.wd.s].concat(a.rn?[a.rn.s,a.rl.s,a.wh.s,a.gr.s,a.sw.s]:[]).forEach(n=>{try{n.stop(t+0.5);}catch(e){errQuiet(e);}});AU.race=null;}setTimeout(auApply,50);}
 

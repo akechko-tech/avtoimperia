@@ -5,7 +5,7 @@
    кабина, экипаж). Санитарная и почтовая машины — фургон со знаком (vanDeco51).
    Облик — по общим приметам вида и времени (ранний трактор — рама, котёл-радиатор, навес; с 1915 года — малый, безрамный; ранний
    гусеничный — с рулевым колесом впереди; танк — высокие гусеницы, башня, «хвост»); точные чертежи образцов не воспроизводятся. */
-function workKind51(S){if(!S||!S.b||S.style==='moto')return '';let b=null;try{b=byId(BODIES,S.b);}catch(_){}if(!b)return '';const k=typeof bodyKind==='function'?bodyKind(b):'';
+function workKind51(S){if(!S||!S.b||S.style==='moto')return '';let b=null;try{b=byId(BODIES,S.b);}catch(_){errQuiet(_);}if(!b)return '';const k=typeof bodyKind==='function'?bodyKind(b):'';
   if(S.b==='b12')return 'heavy';if(S.b==='b13')return 'semi';return {fire:'fire',tank:'tanker',dump:'dump',refuse:'refuse',tractor:'tractor',crawler:'crawler',armored:'armored',ltank:'ltank'}[k]||'';}
 // выпуклая оболочка точек [z,y] — контур гусеницы; обход против часовой стрелки
 function wkHull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
@@ -203,7 +203,7 @@ function workModel51(kind,X){const {M,S,K,hi,y,col,B,tube}=X,n=hi?3:1;
     X.eyeAt(0,1.0,1.0);M.exh=[[0.58,1.2,-1.42]];return {len:[-2.68,zi+ri+0.05],track:xT*2+wT};}
   return null;}
 // Знаки на фургоне: красный крест (санитарный), полоса и рожок (почта); у военно-санитарного — брезентовый верх
-function vanDeco51(X,G){const {M,S,hi,tube}=X;let b=null;try{b=byId(BODIES,S.b);}catch(_){}const k=b&&typeof bodyKind==='function'?bodyKind(b):'';if(k!=='amb'&&k!=='mamb'&&k!=='mail')return;
+function vanDeco51(X,G){const {M,S,hi,tube}=X;let b=null;try{b=byId(BODIES,S.b);}catch(_){errQuiet(_);}const k=b&&typeof bodyKind==='function'?bodyKind(b):'';if(k!=='amb'&&k!=='mamb'&&k!=='mail')return;
   const {bw,bh,yf,z0,z1}=G,zc=(z0+z1)/2-0.1,yc=yf+bh*0.62;
   [-1,1].forEach(sd=>{const x=sd*(bw+0.006),nrm=[x-sd,yc,zc];
     if(k==='mail'){mFace(M,[[x,yf+bh*0.42,z0+0.12],[x,yf+bh*0.42,z1-0.2],[x,yf+bh*0.52,z1-0.2],[x,yf+bh*0.52,z0+0.12]],'#e8c040','paint',nrm).bias=-0.6;

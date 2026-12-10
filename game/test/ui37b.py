@@ -2,6 +2,7 @@
 # круг, высота, дальность, перелёт через Альпы, военный конкурс, мёртвая петля, гонка с соперниками, гидроаэропланы,
 # рекорды (скорость, высота, дальность), фронт (патруль, перехват, аэростат, разведка, бомбардировка).  python3 game/test/ui37b.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os, json, time
 out = '/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/ui37b/'
 os.makedirs(out, exist_ok=True)
@@ -20,7 +21,7 @@ with sync_playwright() as p:
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append('console:' + m.text) if m.type == 'error' and 'Failed to load' not in m.text and 'ERR_FAILED' not in m.text else None)
     pg.route(lambda u: not u.startswith('file:'), lambda r: r.abort())
-    pg.goto('file:///home/claude/Avtoimperia-Android/docs/index.html'); pg.wait_for_timeout(1500)
+    pg.goto(GAME_URL); pg.wait_for_timeout(1500)
     js = lambda s: pg.evaluate(s)
     js("demoStop();hideMainMenu();openNewGame()"); pg.wait_for_timeout(300)
     js("document.querySelector('[data-act=ngDir][data-v=air]').click()"); pg.wait_for_timeout(300)

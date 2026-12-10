@@ -2,7 +2,7 @@
 function stopAuto(){if(auto){clearInterval(auto);auto=null;const ab=document.getElementById('autoBtn');if(ab){ab.textContent='▶';ab.classList.remove('on');}}}
 function ngKeep(){const g=id=>document.getElementById(id);if(!draft)return;if(g('cname'))draft.company=g('cname').value;if(g('fname'))draft.first=g('fname').value;if(g('rname'))draft.rname=g('rname').value;}
 function doStep(){if(step()){save();render();afterStep();return true;}return false;}
-function flushToasts(){pendingToasts.forEach(toast);pendingToasts=[];try{achPopShow();}catch(_){}}
+function flushToasts(){pendingToasts.forEach(toast);pendingToasts=[];try{achPopShow();}catch(_){errQuiet(_);}}
 function rerender(){const top=window.scrollY;save();render();window.scrollTo(0,top);}
 // Второе нажатие подтверждает необратимое действие
 let confirmKey='',confirmT=0;
@@ -73,7 +73,7 @@ const ACT={
   legPaint:d=>{if(!draft||!draft.legendDraft)return;draft.paint=d.v;document.querySelectorAll('[data-act=legPaint]').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v));},
   // 0.42: справка о детали — зачем нужна (сравнение с вашей) и статья энциклопедии
   partInfo:d=>{const x=ALL_PARTS().find(q=>q.id===d.k);if(!x)return;const why=partWhy(G,x),w=partWiki(x.id),h=PART_HIST[x.id];
-    openSheet(`<div class="row"><h2>${esc(x.name)}</h2>${X}</div><p class="small muted" style="margin-top:4px">${esc(x.note||'')}${h?` В истории первыми — ${esc(h[1])}, ${h[0]}.`:''}</p>${why?`<p style="margin-top:8px"><b>Зачем это нужно.</b> ${esc(why)}</p>`:''}${w?wikiBoxHTML(w):''}`);try{wikiFill(sb);}catch(_){}},
+    openSheet(`<div class="row"><h2>${esc(x.name)}</h2>${X}</div><p class="small muted" style="margin-top:4px">${esc(x.note||'')}${h?` В истории первыми — ${esc(h[1])}, ${h[0]}.`:''}</p>${why?`<p style="margin-top:8px"><b>Зачем это нужно.</b> ${esc(why)}</p>`:''}${w?wikiBoxHTML(w):''}`);try{wikiFill(sb);}catch(_){errQuiet(_);}},
   // 0.47: изобретения марок настоящей истории — откуда рекорд эпохи по инновациям
   innovTable:()=>{openSheet(innovSheetHTML(G));},
   pick:d=>{draft[d.k]=d.v;
@@ -179,13 +179,17 @@ const ACT={
   formUp:d=>{if(!formUpStart(G))toast('Доводку начать нельзя');rerender();flushToasts();},
   formBase:d=>{const c=formulaCar(G);if(c){c.base=+d.v;rerender();}},
   nowRow:d=>{nowToggle(G,d.k);rerender();},
-  achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){}setOpen('trophies',true);render();setTimeout(()=>{const e=document.getElementById('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
+  achOpen:()=>{achPopHide();tab='log';try{if(typeof subSet==='function')subSet(G,'log','emp');}catch(_){errQuiet(_);}setOpen('trophies',true);render();setTimeout(()=>{const e=document.getElementById('sec-trophies')||document.getElementById('fc-trophies');if(e)e.scrollIntoView({block:'start'});},60);},
   fame:()=>openFame(),
   about:()=>openAbout(),
   founder:()=>openFounder(),
   saveOpen:()=>openSlots('save'),
   loadOpen:()=>openSlots('load'),
-  saveSlot:d=>{if(saveTo(d.k)){toast('Сохранено: слот '+d.k);closeSheet();}else toast('Не удалось сохранить');},
+  // 0.80 (SAVE-01): «Сохранено» — только после подтверждения базы
+  saveSlot:d=>{saveToP(d.k).then(ok=>{if(ok){toast('Сохранено: слот '+d.k);closeSheet();}else toast('Не удалось сохранить: в памяти нет места. Возьмите код партии кнопкой «Код».');});},
+  slotCode:d=>openCode(d.k),codeShare:()=>{if(CODE_CUR)codeShare(CODE_CUR.code,CODE_CUR.name);},codeCopy:()=>{if(CODE_CUR)codeCopy(CODE_CUR.code);},
+  loadFile:()=>codePickFile(),
+  ringLoad:d=>{const code=SLOT_MEM[d.k];if(!code){toast('Этого месяца уже нет');return;}if(G&&!G.over&&!confirmOnce('ring'+d.k,'Вернуться в этот месяц? Текущая партия останется в автосохранении до следующего хода. Нажмите ещё раз.'))return;codeLoadText(code);},
   delSlot:d=>{if(!confirm('Стереть слот '+d.k+'?'))return;deleteSlot(d.k);openSlots(G?'save':'load');},
   saveCopy:()=>{saveCode().then(code=>{if(!code){toast('Не удалось собрать код');return;}const ta=document.getElementById('saveCodeOut');const show=()=>{if(ta){ta.style.display='block';ta.value=code;ta.focus();ta.select();}};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>{toast(`Код сохранения в буфере обмена (${fmtN(Math.round(code.length/1024))} КБ)`);show();}).catch(show);else show();});},
@@ -229,7 +233,7 @@ const ACT={
   boardTake:d=>{boardTake(G,d.k);},
   trophy:d=>{trophyReplay(+d.k);},
   rivals:d=>{openRivals(d.c||null,d.i!=null&&d.i!==''?+d.i:null);},
-  uiLine:d=>{uiLine=d.v==='air'?'air':'car';render();try{window.scrollTo(0,0);}catch(_){}},adAuto:()=>{adKeep();const top=sb.scrollTop;ADR=airAutoDesign(G,ADR);renderAirDesigner();sb.scrollTop=top;toast('Подобрано под заказчика');},/* 0.51, этап 7 */
+  uiLine:d=>{uiLine=d.v==='air'?'air':'car';render();try{window.scrollTo(0,0);}catch(_){errQuiet(_);}},adAuto:()=>{adKeep();const top=sb.scrollTop;ADR=airAutoDesign(G,ADR);renderAirDesigner();sb.scrollTop=top;toast('Подобрано под заказчика');},/* 0.51, этап 7 */
   recOpen:()=>{openRecords();},recTry:d=>{closeSheet();recTryNow(G,d.k);save();render();},patMode:d=>{patMode(G,d.k);save();render();},patAsk:d=>{patAsk(G,d.k);save();render();},patSue:d=>{if(!patSue(G,d.k))toast('Не хватает денег на иск');save();render();},patClaim:d=>{if(!patClaim(G,d.k))toast('Не хватает денег на патент');save();render();},patBuy:d=>{if(!patBuy(G,d.k))toast('Не хватает денег');save();render();},patLic:d=>{if(!patNodeTake(G,d.k,'lic'))toast('Не хватает денег');save();render();},patCopy:d=>{if(!patNodeTake(G,d.k,'copy'))toast('Не хватает денег');save();render();},recDrive:d=>{closeSheet();if(!recDrive(G,d.k)){save();render();}},recBuild:()=>{recDraft=null;openRecBuild();},recBack:()=>{openRecords();},
   recOpt:d=>{recDraft=recDraft||{eng:'one',body:'std',name:''};const el=document.getElementById('recname');if(el)recDraft.name=el.value;recDraft[d.k]=d.v;openRecBuild();},
   recStart:()=>{const el=document.getElementById('recname');if(el&&recDraft)recDraft.name=el.value;if(recStart(G,recDraft||{eng:'one',body:'std'})){recDraft=null;closeSheet();toast('Рекордный образец — в КБ');save();render();}else toast('Не вышло начать проект');},
@@ -247,7 +251,10 @@ if(typeof MDEAL_ACT!=='undefined')Object.assign(ACT,MDEAL_ACT);
 if(typeof XP_ACT!=='undefined')Object.assign(ACT,XP_ACT);
 if(typeof RB_ACT!=='undefined')Object.assign(ACT,RB_ACT);
 if(typeof W2_ACT!=='undefined')Object.assign(ACT,W2_ACT);   // 0.60, этап 7: доля военных заказов
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b.dataset,b);});
+// 0.80 (раздел 3): ошибка в действии не пропадает молча — она в журнале, а игрок видит, что нажатие не сработало
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(!f)return;
+  try{f(b.dataset,b);}catch(err){const id=errNote(err,'действие «'+b.dataset.act+'»');try{toast('Действие не выполнено. Ошибка № '+id+' записана в журнал («Об игре»)');}catch(_){}}});
+ACT.errcopy=d=>errCopy(d&&d.i?+d.i:0);ACT.errclear=()=>{errClear();openSheet(errSheetHTML());};ACT.errlog=()=>openSheet(errSheetHTML());
 // Кнопка «Назад» на Android: закрываем окна по очереди
 window.androidBack=function(){
   if(REEL){reelClose();return true;}

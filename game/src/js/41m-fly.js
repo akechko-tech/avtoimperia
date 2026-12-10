@@ -18,12 +18,12 @@ function flyEl(){if(FLY.el)return FLY.el;const d=document.createElement('div');d
   document.body.appendChild(d);FLY.el=d;flyBind();return d;}
 function flyBind(){const $=id=>document.getElementById(id),st=FLY.st;
   const stick=$('fStick'),base=$('fBase'),knob=$('fKnob');
-  stick.addEventListener('pointerdown',e=>{if(st.id!==null)return;st.id=e.pointerId;st.ox=e.clientX;st.oy=e.clientY;try{stick.setPointerCapture(e.pointerId);}catch(_){}
+  stick.addEventListener('pointerdown',e=>{if(st.id!==null)return;st.id=e.pointerId;st.ox=e.clientX;st.oy=e.clientY;try{stick.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}
     const r=stick.getBoundingClientRect();base.style.left=(e.clientX-r.left)+'px';base.style.top=(e.clientY-r.top)+'px';stick.classList.add('on');e.preventDefault();});
   stick.addEventListener('pointermove',e=>{if(e.pointerId!==st.id)return;const dx=e.clientX-st.ox,dy=e.clientY-st.oy,R=st.R,l=Math.hypot(dx,dy),k=l>R?R/l:1;st.x=clamp(dx/R,-1,1);st.y=clamp(dy/R,-1,1);knob.style.transform=`translate(${dx*k}px,${dy*k}px)`;e.preventDefault();});
   const up=e=>{if(e.pointerId!==st.id)return;st.id=null;st.x=0;st.y=0;knob.style.transform='';stick.classList.remove('on');};stick.addEventListener('pointerup',up);stick.addEventListener('pointercancel',up);
   const thr=$('fThr');let tid=null;const setT=e=>{const b=thr.querySelector('.f-thr-bar').getBoundingClientRect();FLY.thrT=clamp(1-(e.clientY-b.top)/b.height,0,1);if(FL.on&&FL.me&&!FLY.auto)FL.me.ctl.thr=FLY.thrT;};
-  thr.addEventListener('pointerdown',e=>{tid=e.pointerId;try{thr.setPointerCapture(e.pointerId);}catch(_){}setT(e);e.preventDefault();});thr.addEventListener('pointermove',e=>{if(e.pointerId===tid)setT(e);});thr.addEventListener('pointerup',()=>{tid=null;});thr.addEventListener('pointercancel',()=>{tid=null;});
+  thr.addEventListener('pointerdown',e=>{tid=e.pointerId;try{thr.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}setT(e);e.preventDefault();});thr.addEventListener('pointermove',e=>{if(e.pointerId===tid)setT(e);});thr.addEventListener('pointerup',()=>{tid=null;});thr.addEventListener('pointercancel',()=>{tid=null;});
   const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{FLY[k]=true;b.classList.add('down');e.preventDefault();});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>{FLY[k]=false;b.classList.remove('down');}));};hold('fFire','fire');hold('fBomb','bomb');
   // 0.61: что делает отпущенная ручка — держит наклон и крен (по умолчанию) или выравнивает аэроплан, как раньше; выбор помнится
   $('fHold').onclick=()=>{flyHoldSet(!FLY.hold);flToast(FLY.hold?'Ручка держит: отпустили — аэроплан идёт, как шёл':'Ручка ровняет: отпустили — лётчик выводит в горизонт');};
@@ -42,8 +42,8 @@ function flyBind(){const $=id=>document.getElementById(id),st=FLY.st;
   window.addEventListener('keyup',e=>{FLY.keys[e.code]=false;});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)FLY.last=performance.now();});}
 function flToast(t,cls){const el=document.getElementById('fMsg');if(!el)return;el.textContent=t;el.className='f-msg show '+(cls||'');clearTimeout(FLY.msgT);FLY.msgT=setTimeout(()=>{el.className='f-msg';},2600);}
-function flyHoldSet(v){FLY.hold=!!v;try{if(typeof G!=='undefined'&&G){G.ui=G.ui||{};G.ui.flyHold=v?1:0;}}catch(_){}const b=document.getElementById('fHold');if(b){b.textContent=v?'ручка: держит':'ручка: ровняет';b.classList.toggle('on',!v);}if(FL.me)FL.me.gh=null;}
-function flyHoldInit(){let v=true;try{if(typeof G!=='undefined'&&G&&G.ui&&G.ui.flyHold===0)v=false;}catch(_){}flyHoldSet(v);}
+function flyHoldSet(v){FLY.hold=!!v;try{if(typeof G!=='undefined'&&G){G.ui=G.ui||{};G.ui.flyHold=v?1:0;}}catch(_){errQuiet(_);}const b=document.getElementById('fHold');if(b){b.textContent=v?'ручка: держит':'ручка: ровняет';b.classList.toggle('on',!v);}if(FL.me)FL.me.gh=null;}
+function flyHoldInit(){let v=true;try{if(typeof G!=='undefined'&&G&&G.ui&&G.ui.flyHold===0)v=false;}catch(_){errQuiet(_);}flyHoldSet(v);}
 function flyHelp(){const b=document.getElementById('fHelpBox');if(!b.hidden){b.hidden=true;return;}FL.paused=true;
   b.innerHTML=`<h3>Как лететь</h3>${FL.mi&&FL.mi.guns&&typeof frHelpHTML==='function'?frHelpHTML():''}<p><b>Ручка</b> — правым пальцем в любом месте справа: к себе (вниз) — нос вверх, от себя — вниз, вбок — крен и вираж. Отпустите — аэроплан идёт, как шёл: тот же наклон и тот же крен, прицел не уходит. Кнопка <b>«ручка: держит»</b> в правом нижнем углу переключает на «ровняет»: тогда отпущенную ручку лётчик сам выводит в горизонт.</p>
   <p><b>Газ</b> — шкала слева. Разбег: полный газ и ручку не трогать — хвост лежит на земле, аэроплан оторвётся сам, когда хватит скорости. Посадка: газ убрать, планировать и у самой земли плавно взять ручку на себя.</p>
@@ -54,9 +54,9 @@ function flyHelp(){const b=document.getElementById('fHelpBox');if(!b.hidden){b.h
 function flyQuitAsk(){if(!FL.on)return;const M=FL.mi;
   // 0.49: итог уже есть (окно «Принять / Осмотреться») — «Выход» его принимает, а не выбрасывает: раньше после «Осмотреться» и «Выход»
   // разбитый опытный образец оставался целым, и первый полёт можно было повторять в тот же месяц, пока не выйдет удачно
-  if(M&&M.over){try{if(M.apply)M.apply();}catch(e){console.error(e);}flyClose();try{save();render();}catch(_){}return;}FL.paused=true;const b=document.getElementById('fHelpBox');
+  if(M&&M.over){try{if(M.apply)M.apply();}catch(e){console.error(e);}flyClose();try{save();render();}catch(_){errQuiet(_);}return;}FL.paused=true;const b=document.getElementById('fHelpBox');
   b.innerHTML=`<h3>Прервать полёт?</h3><p>${esc(M&&M.quitText?M.quitText():'Результат не будет засчитан.')}</p><div class="btns"><button class="btn" id="fQ1">Продолжить полёт</button><button class="btn primary" id="fQ2">Прервать</button></div>`;b.hidden=false;
-  document.getElementById('fQ1').onclick=()=>{b.hidden=true;FL.paused=false;FLY.last=performance.now();};document.getElementById('fQ2').onclick=()=>{b.hidden=true;if(M&&M.quit)M.quit();else flyClose();try{save();render();}catch(_){}};}
+  document.getElementById('fQ1').onclick=()=>{b.hidden=true;FL.paused=false;FLY.last=performance.now();};document.getElementById('fQ2').onclick=()=>{b.hidden=true;if(M&&M.quit)M.quit();else flyClose();try{save();render();}catch(_){errQuiet(_);}};}
 /* ---------- управление ---------- */
 function flyInput(dt){const me=FL.me,c=me.ctl,K=FLY.keys,st=FLY.st;if(me.crash)return;
   if(FLY.landing){c.hold=0;return;}if(FLY.auto&&FL.mi&&FL.mi.auto){c.hold=0;FL.mi.auto(dt);return;}c.aCmd=null;c.lvl=!FLY.hold;c.hold=FLY.hold?1:0;
@@ -150,7 +150,7 @@ function flyFront(m,md,P){if(!flyCan())return false;return flyStart({kind:'war',
 function flApplyOnce(M){const ap=M.apply;M.apply=()=>{if(M.applied)return;M.applied=1;if(ap)ap();};return M;}
 function flyStart(cfg){if(FL.on)return true;const s=G;let M;
   /* 0.60, этап 10: полёт на вертолёте пока не показывается — только расчёт */
-  if(cfg&&cfg.md&&typeof airParts==='function'&&airParts(cfg.md).f.heli){try{pendingToasts.push('🚁 Полёт на вертолёте пока не показывается');}catch(_){}return false;}try{M=flMission(cfg);}catch(e){console.error(e);return false;}
+  if(cfg&&cfg.md&&typeof airParts==='function'&&airParts(cfg.md).f.heli){try{pendingToasts.push('🚁 Полёт на вертолёте пока не показывается');}catch(_){errQuiet(_);}return false;}try{M=flMission(cfg);}catch(e){console.error(e);return false;}
   flApplyOnce(M);
   const el=flyEl(),cv=document.getElementById('rgl');if(!cv)return false;let ok=false;try{ok=g3Init(cv);}catch(e){ok=false;}if(!ok)return false;
   FL.on=true;FL.cfg=cfg;FL.mi=M;FL.paused=false;FL.t=0;FL.k=1;FL.noFail=false;FL.wind=[0,0,0];FL.wx=null;FL.fire=false;FL.bomb=false;
@@ -159,7 +159,7 @@ function flyStart(cfg){if(FL.on)return true;const s=G;let M;
   FLY.cvParent=cv.parentNode;FLY.cvNext=cv.nextSibling;document.getElementById('fView').appendChild(cv);cv.hidden=false;
   el.hidden=false;document.body.classList.add('flying');document.getElementById('fName').textContent=M.title||'';{const g=document.getElementById('fGoal'),bd=document.getElementById('fBoard');if(g)g.innerHTML='';if(bd){bd.innerHTML='';bd.hidden=true;}}/* 0.49: задание и таблица прошлого полёта не висят до первого кадра нового */document.getElementById('fEnd').hidden=true;document.getElementById('fHelpBox').hidden=true;
   document.getElementById('fLoad').hidden=false;document.getElementById('fLoadT').textContent=cfg.kind==='test'?'Выкатываем аэроплан из ангара…':'Аэродром готовится…';
-  try{auInit();}catch(_){}
+  try{auInit();}catch(_){errQuiet(_);}
   const mood=M.mood||'clear';
   texPrepare(mood,res=>{if(!FL.on||FL.mi!==M)return;if(!res){flyFail(new Error('textures'));return;}
     setTimeout(()=>{if(!FL.on||FL.mi!==M)return;try{flySetup(mood);}catch(e){console.error(e);flyFail(e);}},30);});
@@ -178,8 +178,8 @@ function flySetup(mood){const s=G,M=FL.mi,cfg=FL.cfg,t=tNow(s),md=cfg.md;
   // первые куски земли — сразу
   const t0=performance.now();for(let i=0;i<12&&performance.now()-t0<900;i++){const cam=flyCam(0.016);const pl=frustumOf((()=>{const V=m4(),P=m4(),VP=m4();m4view(V,cam.eye,cam.rt,cam.up,cam.fw);m4persp(P,cam.fov,1.5,20,95000);return m4mul(VP,P,V);})());fwSelect(cam.eye,pl);fwBuildSome(80);}
   flyAudioStart();document.getElementById('fLoad').hidden=true;FLY.last=performance.now();
-  if(!AU.on.flyHelp){try{AU.on.flyHelp=1;localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){}setTimeout(()=>{if(FL.on)flyHelp();},400);}
-  else if(FL.mi&&FL.mi.guns&&!AU.on.frHelp51){try{AU.on.frHelp51=1;localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){}setTimeout(()=>{if(FL.on)flyHelp();},400);}/* 0.51: первый боевой вылет — показать, что значат метки и прицел */
+  if(!AU.on.flyHelp){try{AU.on.flyHelp=1;localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){errQuiet(_);}setTimeout(()=>{if(FL.on)flyHelp();},400);}
+  else if(FL.mi&&FL.mi.guns&&!AU.on.frHelp51){try{AU.on.frHelp51=1;localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){errQuiet(_);}setTimeout(()=>{if(FL.on)flyHelp();},400);}/* 0.51: первый боевой вылет — показать, что значат метки и прицел */
   else flToast(M.kind==='test'?'Газ — до отказа!':'Удачи!');
   setTimeout(()=>{if(FW)FW.loading=false;},2500);
   cancelAnimationFrame(FLY.raf);FLY.raf=requestAnimationFrame(flyLoop);}
@@ -225,27 +225,27 @@ function flyItems(cam){const me=FL.me,M=FL.mi,L=[],mm=FLY.mM||(FLY.mM=new Float3
 /* ---------- звук: мотор (свой и соседей), ветер в растяжках ---------- */
 function flEnProfile(md){const e=airParts(md).e,t=e.cool==='r'?'rot7':e.cool==='a'?(e.id==='a5'?'aero6':'rad9'):e.hp>300?'v12aero':e.hp>130?'v8aero':'aero6';
   const T=Object.assign({},EN_TYPE[t]||EN_TYPE.aero6),F=enFire(T.c),p=Object.assign({kind:'ic',cyc:2},T,F,{type:t});p.open=1;p.muff=1800;return p;}
-function flyAudioStart(){const c=AU.ctx;if(!c)return;try{enLoad();}catch(_){}const g=c.createGain();g.gain.value=0;g.connect(AU.fx);
+function flyAudioStart(){const c=AU.ctx;if(!c)return;try{enLoad();}catch(_){errQuiet(_);}const g=c.createGain();g.gain.value=0;g.connect(AU.fx);
   const nz=c.createBufferSource();nz.buffer=AU.noise;nz.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=0.6;const wg=c.createGain();wg.gain.value=0;nz.connect(bp);bp.connect(wg);wg.connect(AU.fx);nz.start();
   // 0.39: шум дождя по обшивке (узкая полоса шума), гром — отдельными раскатами (wxThunder)
   const rb=c.createBiquadFilter();rb.type='bandpass';rb.frequency.value=3800;rb.Q.value=0.5;const rn=c.createGain();rn.gain.value=0;nz.connect(rb);rb.connect(rn);rn.connect(AU.fx);
   FLY.au={g,nz,bp,wg,rn,slots:new Map(),nid:900};g.gain.setTargetAtTime(1,c.currentTime,0.4);
   const tryW=()=>{if(!FL.on||!FLY.au)return;if(EN.ok){FLY.au.wk=enStart(g);}else setTimeout(tryW,300);};tryW();
-  try{if(AU.mus)AU.mus.gain.setTargetAtTime(AU.on.music?0.05:0,c.currentTime,0.5);}catch(_){}
+  try{if(AU.mus)AU.mus.gain.setTargetAtTime(AU.on.music?0.05:0,c.currentTime,0.5);}catch(_){errQuiet(_);}
   // 0.39: в полёте граммофон молчит — только ветер и мотор; у трибун играет духовой оркестр (марш слышен с земли и на бреющем, вдали стихает)
-  try{AU.flyHold=true;musicPlay();}catch(_){}
+  try{AU.flyHold=true;musicPlay();}catch(_){errQuiet(_);}
   if(FW&&FW.band&&FL.mi.stands&&AU.on.music){try{const pick=hashStr(FL.mi.title||'')%2?'own_aero':'own_avto',a=new Audio('music/'+pick+'.m4a');a.loop=true;a.volume=0;a.preload='auto';
-      a.addEventListener('error',()=>{if(a.dataset.fb)return;a.dataset.fb=1;a.src='music/own_avto.m4a';const p2=a.play();if(p2&&p2.catch)p2.catch(()=>{});});/* нет записи — марш «Автоимперия» */const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});FLY.band=a;}catch(_){}}
-  if(FL.mi.stands){try{auSfx('cheer',0.8);}catch(_){}
+      a.addEventListener('error',()=>{if(a.dataset.fb)return;a.dataset.fb=1;a.src='music/own_avto.m4a';const p2=a.play();if(p2&&p2.catch)p2.catch(()=>{});});/* нет записи — марш «Автоимперия» */const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});FLY.band=a;}catch(_){errQuiet(_);}}
+  if(FL.mi.stands){try{auSfx('cheer',0.8);}catch(_){errQuiet(_);}
     // 0.37: гул толпы у трибун — запись, по кругу; громкость — по расстоянию от камеры до трибун
     try{ambBuf('crowd_big').then(b=>{const A=FLY.au;if(!b||!A||A.crowd||!FL.on)return;const src=c.createBufferSource();src.buffer=b;src.loop=true;const cg=c.createGain();cg.gain.value=0;
-      const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;src.connect(lp);lp.connect(cg);cg.connect(AU.fx);src.start();A.crowd={src,cg,lp};});}catch(_){}}}
+      const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;src.connect(lp);lp.connect(cg);cg.connect(AU.fx);src.start();A.crowd={src,cg,lp};});}catch(_){errQuiet(_);}}}
 function flyAudio(cam){const a=FLY.au,c=AU.ctx;if(!a||!c)return;const me=FL.me,t=c.currentTime,V=me.V,w=clamp((V-8)/70,0,1.2);
   if(a.crowd&&FW&&FW.S&&FW.S.A){const f=FW.S.A,sx=f.x+f.r*0.62,sz=clamp(cam.eye[2],f.z-130,f.z+130),d=Math.hypot(cam.eye[0]-sx,cam.eye[1]-fwHgt(FW.S,sx,sz),cam.eye[2]-sz);
     a.crowd.cg.gain.setTargetAtTime((AU.on.sfx?1:0)*(cam.cock?0.5:0.8)/(1+Math.pow(d/70,1.5)),t,0.4);a.crowd.lp.frequency.setTargetAtTime(clamp(16000/(1+d/90),900,12000),t,0.4);}
   const ov=me.ovs===2||me.creak?1:me.ovs===1?0.5:0,gst=FL.wx?clamp(FL.wx.ws/10,0,1)*(0.5+0.5*wxN(FL.wx.t*0.25,FL.wx.ph[0]))*(1+(me.turb||0)):0;
   if(a.rn)a.rn.gain.setTargetAtTime((FL.wx?FL.wx.rain*(cam.cock?0.2:0.1):0)*(AU.on.sfx?1:0),t,0.5);
-  if(FLY.band&&FW&&FW.band){const b=FW.band,d=Math.hypot(cam.eye[0]-b.x,cam.eye[1]-b.y,cam.eye[2]-b.z),v=clamp(0.85/(1+Math.pow(d/90,1.7)),0,0.85)*(AU.on.music?1:0)*(cam.cock?0.55:1)*(AU.on.vol!==undefined?AU.on.vol:1)*(1-0.5*clamp((me.eng.rpm||0)-0.3,0,1)*(cam.cock?1:0));try{FLY.band.volume=clamp(v,0,1);}catch(_){}}
+  if(FLY.band&&FW&&FW.band){const b=FW.band,d=Math.hypot(cam.eye[0]-b.x,cam.eye[1]-b.y,cam.eye[2]-b.z),v=clamp(0.85/(1+Math.pow(d/90,1.7)),0,0.85)*(AU.on.music?1:0)*(cam.cock?0.55:1)*(AU.on.vol!==undefined?AU.on.vol:1)*(1-0.5*clamp((me.eng.rpm||0)-0.3,0,1)*(cam.cock?1:0));try{FLY.band.volume=clamp(v,0,1);}catch(_){errQuiet(_);}}
   a.wg.gain.setTargetAtTime(((cam.cock?0.16:0.07)*w*w+ov*0.22+gst*0.06)*(AU.on.sfx?1:0),t,ov?0.08:0.25);a.bp.frequency.setTargetAtTime(ov?160+Math.random()*120:500+V*14,t,ov?0.05:0.3);
   if(!a.wk||EN.node!==a.wk)return;const msgs=[],set=[],pick=[me];
   const others=FL.mi.rivals.concat(FL.mi.foes||[]).filter(x=>!x.crash).map(x=>[Math.hypot(x.p[0]-me.p[0],x.p[1]-me.p[1],x.p[2]-me.p[2]),x]).sort((p,q)=>p[0]-q[0]).slice(0,2);others.forEach(o=>{if(o[0]<900)pick.push(o[1]);});
@@ -257,22 +257,22 @@ function flyAudio(cam){const a=FLY.au,c=AU.ctx;if(!a||!c)return;const me=FL.me,t
       const xv=x.kin?[Math.sin(x.psi)*x.V,0,Math.cos(x.psi)*x.V]:x.v,vr=((xv[0]-me.v[0])*-dx+(xv[1]-me.v[1])*-dy+(xv[2]-me.v[2])*-dz)/d;rpm*=clamp(343/(343-clamp(vr,-80,80)),0.8,1.25);}
     set.push({id:sl.id,rpm,ld,g:g*(AU.on.sfx?1:0),pan,lp,spd:V});}
   msgs.push({t:'set',v:set,r:null});for(const m of msgs)a.wk.port.postMessage(m);}
-function flyAudioStop(){const a=FLY.au,c=AU.ctx;if(!a||!c)return;const t=c.currentTime;a.g.gain.setTargetAtTime(0,t,0.1);a.wg.gain.setTargetAtTime(0,t,0.1);if(a.crowd)a.crowd.cg.gain.setTargetAtTime(0,t,0.1);const wk=a.wk;setTimeout(()=>{try{a.nz.stop();}catch(_){}try{if(a.crowd){a.crowd.src.stop();a.crowd.cg.disconnect();}}catch(_){}if(wk&&EN.node===wk)enStop();try{a.g.disconnect();a.wg.disconnect();}catch(_){}},400);FLY.au=null;
-  try{auApply();}catch(_){}}
+function flyAudioStop(){const a=FLY.au,c=AU.ctx;if(!a||!c)return;const t=c.currentTime;a.g.gain.setTargetAtTime(0,t,0.1);a.wg.gain.setTargetAtTime(0,t,0.1);if(a.crowd)a.crowd.cg.gain.setTargetAtTime(0,t,0.1);const wk=a.wk;setTimeout(()=>{try{a.nz.stop();}catch(_){errQuiet(_);}try{if(a.crowd){a.crowd.src.stop();a.crowd.cg.disconnect();}}catch(_){errQuiet(_);}if(wk&&EN.node===wk)enStop();try{a.g.disconnect();a.wg.disconnect();}catch(_){errQuiet(_);}},400);FLY.au=null;
+  try{auApply();}catch(_){errQuiet(_);}}
 /* ---------- итог ---------- */
 function flyEnd(title,text,cls){const b=document.getElementById('fEnd'),M=FL.mi;FLY.warp=1;
   setTimeout(()=>{if(!FL.on||FL.mi!==M)return;b.innerHTML=`<h2 class="${cls||''}">${esc(title)}</h2><p>${text}</p><div class="btns"><button class="btn primary" id="fEndOk">Принять</button><button class="btn" id="fEndLook">Осмотреться</button></div>`;b.hidden=false;
     document.getElementById('fEndOk').onclick=()=>{try{if(M.apply)M.apply();}catch(e){console.error(e);}flyClose();save();render();};
     document.getElementById('fEndLook').onclick=()=>{b.hidden=true;setTimeout(()=>{if(FL.on&&FL.mi===M)b.hidden=false;},6000);};},M.res&&M.res.kind==='crash'||FL.me.crash?2600:900);}
-function flyClose(){if(!FL.on&&!FLY.el)return;FL.on=false;cancelAnimationFrame(FLY.raf);flyAudioStop();if(FLY.band){try{FLY.band.pause();}catch(_){}FLY.band=null;}try{AU.flyHold=false;musicPlay();}catch(_){}try{fwDispose();}catch(e){console.warn(e);}FL.me=null;FL.mi=null;
+function flyClose(){if(!FL.on&&!FLY.el)return;FL.on=false;cancelAnimationFrame(FLY.raf);flyAudioStop();if(FLY.band){try{FLY.band.pause();}catch(_){errQuiet(_);}FLY.band=null;}try{AU.flyHold=false;musicPlay();}catch(_){errQuiet(_);}try{fwDispose();}catch(e){console.warn(e);}FL.me=null;FL.mi=null;
   const cv=document.getElementById('rgl');if(cv&&FLY.cvParent){if(FLY.cvNext&&FLY.cvNext.parentNode===FLY.cvParent)FLY.cvParent.insertBefore(cv,FLY.cvNext);else FLY.cvParent.appendChild(cv);cv.hidden=true;}
   if(FLY.el)FLY.el.hidden=true;document.body.classList.remove('flying');}
 // 3D не вышло: результат — по расчёту, как без съёмки
 function flyFail(e){console.warn('fly',e);const M=FL.mi;flyClose();
   // 0.49: полёт уже дал итог (M.res) — он и идёт в зачёт; «по расчёту» — только если 3D подвело до итога. Что сломалось — в журнал (ошибка в полёте не должна молча подменять результат)
-  try{FLY.err=String(e&&e.message||e).slice(0,160);}catch(_){}
-  if(M&&M.over&&M.res&&M.apply){try{M.apply();}catch(err){console.error(err);}try{save();render();}catch(_){}return;}
-  try{toast('3D-полёт прервался — результат по расчёту');}catch(_){}try{if(M&&M.fallback&&!M.applied)M.fallback();}catch(err){console.error(err);}try{save();render();}catch(_){}}
+  try{FLY.err=String(e&&e.message||e).slice(0,160);}catch(_){errQuiet(_);}
+  if(M&&M.over&&M.res&&M.apply){try{M.apply();}catch(err){console.error(err);}try{save();render();}catch(_){errQuiet(_);}return;}
+  try{toast('3D-полёт прервался — результат по расчёту');}catch(_){errQuiet(_);}try{if(M&&M.fallback&&!M.applied)M.fallback();}catch(err){console.error(err);}try{save();render();}catch(_){errQuiet(_);}}
 
 /* ---------- 0.39: бомбовый прицел — крестик там, куда упадёт бомба, сброшенная сейчас (прицел Райли Скотта, 1912) ---------- */
 function flyAimMark(){const el=document.getElementById('fAim'),M=FL.mi,me=FL.me;if(!el)return;const want=M&&M.bombs&&!M.over&&me&&!me.gnd&&!me.crash&&(M.bombsLeft||0)>0&&(!M.aimOn||M.aimOn());if(!want){el.hidden=true;return;}
@@ -301,4 +301,4 @@ function wxLine(me){const wx=FL.wx;if(!wx)return '';const W=flW(),agl=me.p[1]-Ma
 function wxThunder(d){const c=AU.ctx;if(!c||!AU.on.sfx||!FLY.au||!AU.noise)return;const vol=clamp(1.3-d/10000,0.12,1);
   setTimeout(()=>{if(!FL.on||!FLY.au)return;try{const src=c.createBufferSource();src.buffer=AU.noise;src.loop=true;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=90+vol*160;lp.Q.value=0.9;
     const g=c.createGain();const t=c.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*0.9,t+0.06+(1-vol)*0.4);g.gain.exponentialRampToValueAtTime(vol*0.35,t+0.8);g.gain.linearRampToValueAtTime(vol*0.6,t+1.3);g.gain.exponentialRampToValueAtTime(0.001,t+3.5+vol*2);
-    src.connect(lp);lp.connect(g);g.connect(AU.fx);src.start(t);src.stop(t+6.5);}catch(_){}},Math.min(12000,d/340*1000));}
+    src.connect(lp);lp.connect(g);g.connect(AU.fx);src.start(t);src.stop(t+6.5);}catch(_){errQuiet(_);}},Math.min(12000,d/340*1000));}

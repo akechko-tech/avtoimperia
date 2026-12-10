@@ -1,5 +1,6 @@
 # Звук в браузере: моторы в отдельном потоке (AudioWorklet), звуки мира, диктор — без ошибок. python3 test/ui_audio.py [ключ гонки]
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys
 race=sys.argv[1] if len(sys.argv)>1 else 'gpacf-1906'
 with sync_playwright() as p:
@@ -7,7 +8,7 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':820,'height':400})
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('C:'+m.type+': '+m.text) if m.type in('error','warning') and 'net::' not in m.text and 'Failed to load' not in m.text and 'willReadFrequently' not in m.text else None)
     pg.route(lambda u:not u.startswith('file:'),lambda r:r.abort())
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(500)
+    pg.goto(DIST_URL);pg.wait_for_timeout(500)
     js=lambda s:pg.evaluate(s)
     pg.mouse.click(10,10);pg.wait_for_timeout(300)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.wait_for_timeout(200);pg.click('[data-act=country][data-v=fr]');pg.click('[data-act=pion][data-v=renault]');pg.wait_for_timeout(150);pg.click('[data-act=startgame]');pg.wait_for_timeout(300)

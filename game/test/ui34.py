@@ -1,6 +1,7 @@
 # 0.34: «как посчитано» — всплывающие окна-таблицы (черты, итог, себестоимость) и кнопка «Передовая модель» в конструкторе.
 # python3 game/test/ui34.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/m34/ui/'
 os.makedirs(out,exist_ok=True)
@@ -13,7 +14,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('C:'+m.text) if m.type=='error' and 'net::' not in m.text and 'Failed to load' not in m.text else None)
     pg.route(lambda u:not u.startswith('file:'),lambda r:r.abort())
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(500)
+    pg.goto(DIST_URL);pg.wait_for_timeout(500)
     js=lambda s:pg.evaluate(s)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=pion][data-v=custom]');pg.click('[data-act=country][data-v=de]');pg.click('[data-act=startgame]');pg.wait_for_timeout(400)
     js("(()=>{for(let i=0;i<6;i++)closePaper();closeSheet();if(SAGAP)try{sagaStop();}catch(_){}G.pending=[];G.y=1920;G.m=4;G.cash=5e5;G.rd.lvl=3;render();})()")

@@ -1,5 +1,6 @@
 # Браузерная проверка: задний ход (подпись педали, «R» на приборе) и кнопка «Вернуться на трассу»
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/s19/'
 race='pbp-1895'
 with sync_playwright() as p:
@@ -7,7 +8,7 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':820,'height':400},device_scale_factor=1)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.route(lambda u:not u.startswith('file:'),lambda r:r.abort())
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(500)
+    pg.goto(DIST_URL);pg.wait_for_timeout(500)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.wait_for_timeout(200)
     pg.click('[data-act=country][data-v=fr]');pg.click('[data-act=pion][data-v=renault]');pg.wait_for_timeout(150)
     pg.click('[data-act=startgame]');pg.wait_for_timeout(300)

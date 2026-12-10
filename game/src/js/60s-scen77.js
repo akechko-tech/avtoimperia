@@ -4,7 +4,7 @@
    и в APK со страницы file:// тоже. Перед загрузкой текущая партия кладётся в свободный слот — своя партия автора не теряется.
    Пункт меню виден только в пробной сборке. Ответы автора идут в ТЗ 0.80 (claude/test-scenarii-0.77.md). ===== */
 window.SCEN_DATA=window.SCEN_DATA||{};
-function scenShown(){return /проба/.test(String(typeof GAME_VER!=='undefined'?GAME_VER:''))||!!window.SCEN_FORCE;}
+function scenShown(){return true;}   // 0.80 (8.53, решение 40): тестовые сценарии — в любой сборке, не только в пробной
 function scenById(id){return (typeof SCEN_LIST!=='undefined'?SCEN_LIST:[]).find(x=>x.id===id)||null;}
 function scenFetch(id,cb){if(window.SCEN_DATA[id]){cb(true);return;}if(typeof document==='undefined'||!document.head){cb(false);return;}
   let done=false;const fin=()=>{if(done)return;done=true;cb(!!window.SCEN_DATA[id]);};
@@ -32,8 +32,8 @@ function scenStart(id){const S=scenById(id);if(!S){toast('Сценарий не 
   scenFetch(S.file||id,ok=>{const x=window.SCEN_DATA[S.file||id];if(!ok||!x){toast('Файл сценария не загрузился');return;}
     const B=scenBackup();if(!B.ok){toast('Нет свободного слота для вашей партии — освободите один в «Загрузить»');return;}
     let g;try{g=migrate(JSON.parse(JSON.stringify(x)));}catch(e){toast('Сценарий не читается: '+(e&&e.message||e));return;}
-    G=g;try{racerBrandLink();}catch(_){}G.scen={id:S.id,at:Date.now()};G.pending=G.pending||[];G.pending.unshift(scenPaper(S));
-    closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;try{if(AU.pl&&AU.pl.length)musBuild(true);}catch(_){}
+    G=g;try{racerBrandLink();}catch(_){errQuiet(_);}G.scen={id:S.id,at:Date.now()};G.pending=G.pending||[];G.pending.unshift(scenPaper(S));
+    closeSheet();hideMainMenu();tab='plant';shownCash=null;lastDate='';save();render();AU.lastY=null;try{if(AU.pl&&AU.pl.length)musBuild(true);}catch(_){errQuiet(_);}
     toast(B.k?`Ваша партия — в слоте ${B.k}`:'Сценарий открыт');});}
 // задание — первой газетой партии (поверх газет первого дня); дальше его можно открыть из меню: «Тестовые сценарии»
 function scenPaper(S){const text=`${S.why}\nЗадание. ${S.task}\nНа что смотреть: ${S.look.join('; ')}.\nВопросы — в меню «Тестовые сценарии»; ответы пойдут в ТЗ 0.80.`;

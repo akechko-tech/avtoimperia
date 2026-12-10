@@ -22,8 +22,8 @@ function patForSale(x){return hashStr('pat|'+x.id)%100<60;}
 // сколько машин в год отрасль ставит с этим узлом
 function patUse(s,x){const k=patKof(x.id);if(!k)return 0;let n=0;const cs=Object.keys(COUNTRIES);
   Object.keys(RIVAL_CAR).forEach(kind=>{let r;try{r=rivalCar(kind,s.y);}catch(_){return;}if(!r||!r[2]||r[2][k]!==x.id)return;
-    if(SEG[kind])cs.forEach(c=>{try{n+=(segAnnual(c,kind,s)||0)*(1-(ghostShare(c,kind,s)||0));}catch(_){}});
-    else try{n+=(kindPool(kind,s)||0)*12;}catch(_){}});return n;}
+    if(SEG[kind])cs.forEach(c=>{try{n+=(segAnnual(c,kind,s)||0)*(1-(ghostShare(c,kind,s)||0));}catch(_){errQuiet(_);}});
+    else try{n+=(kindPool(kind,s)||0)*12;}catch(_){errQuiet(_);}});return n;}
 function patIncome(s,x){return patUse(s,x)*PAT_ADOPT/12*patBase(x,s)*PAT_ROY;}
 function patPrice(s,x){const left=Math.max(1,(patUntil(x)-mi(s))/12);return Math.max(ownPatCost(s),Math.round(patIncome(s,x)*12*left*0.75/1000)*1000);}
 // узел истории, сделанный в КБ раньше своего года, — патент ваш
@@ -40,7 +40,7 @@ function patSue(s,id){const m=s.pat&&s.pat.me&&s.pat.me[id],x=patPart(id),c=ownS
 /* ---------- узлы фирм ---------- */
 function patNodeNew(s,F,rnd){rnd=rnd||Math.random;const P=patInit(s),ks=['e','e','c','k','g'],k=ks[Math.floor(rnd()*ks.length)],arr=OWN_CAT[k].arr();
   const L=arr.filter(x=>!x.moto&&!x.trk&&!x.truck&&!x.own&&!x.air&&x.y<=s.y&&x.c>0).sort((a,b)=>b.y-a.y||b.q-a.q);const base=L[Math.floor(rnd()*Math.min(3,L.length))];if(!base)return null;
-  const goal=['power','light','econ','rel'].filter(g=>ownGoalOk(g,k)).sort(()=>rnd()-0.5)[0];if(!goal)return null;let x=null;try{x=ownBuild(s,{k,base:base.id,goal,gl:1,tech:[]});}catch(_){}if(!x)return null;
+  const goal=['power','light','econ','rel'].filter(g=>ownGoalOk(g,k)).sort(()=>rnd()-0.5)[0];if(!goal)return null;let x=null;try{x=ownBuild(s,{k,base:base.id,goal,gl:1,tech:[]});}catch(_){errQuiet(_);}if(!x)return null;
   P.n++;const nm=firmName(s,F);x.id='fn'+k+P.n;x.k=k;x.base=base.id;x.goal=goal;x.gl=1;x.name=`${OWN_CAT[k].n} ${nm} ${s.y}`;x.y=s.y;x.c=Math.round(x.c*(1+PAT_ROY));x.note=`Разработка фирмы ${nm} (${s.y}) на основе узла «${base.name}». В цене — отчисления держателю патента.`;
   const N={id:x.id,k,firm:nm,c:F.c,fk:(F.mo?'m:':'')+F.c+':'+F.i,t:mi(s),until:mi(s)+PAT_Y*12,share:rnd()<0.55,x,what:ownGoalName(goal,k)};P.fn.push(N);return N;}
 function patFirmDq(F,g,t){const P=typeof G!=='undefined'&&G&&G.pat;if(!P||!P.fn||!P.fn.length)return 0;const fk=(F.mo?'m:':'')+F.c+':'+F.i;let q=0;
@@ -71,7 +71,7 @@ function patMonth(s,r){const P=patInit(s),t=mi(s);
       pushEvent({own:1,noArt:1,kicker:'Суд',title:lose?`«${x.name}»: суд на стороне ${f.firm}`:`«${x.name}»: патент ${f.firm} признан недействительным`,
         text:lose?`Вы платите ${money(sum)} — отчисления и вдвое сверху. Узел остаётся у вас; дальше — лицензия или новый счёт через год.`:'Суд решил, что узел не нов. Отчислений за него больше не будет.',choices:[['Ясно','ok']]},true);}});
   // фирмы доводят свои узлы: раз в год в каждой стране — может быть, одна из трёх крупнейших марок
-  if(s.m===0&&s.firms&&typeof firmsOn==='function'&&firmsOn(s)){const by={};Object.values(s.firms).forEach(F=>{if(F.mo||F.kf||F.st==='dead')return;const cp=firmCp(F);if(!cp)return;let v=0;try{v=compVol(cp,s);}catch(_){}if(v>0)(by[F.c]=by[F.c]||[]).push([v,F]);});
+  if(s.m===0&&s.firms&&typeof firmsOn==='function'&&firmsOn(s)){const by={};Object.values(s.firms).forEach(F=>{if(F.mo||F.kf||F.st==='dead')return;const cp=firmCp(F);if(!cp)return;let v=0;try{v=compVol(cp,s);}catch(_){errQuiet(_);}if(v>0)(by[F.c]=by[F.c]||[]).push([v,F]);});
     Object.keys(by).forEach(c=>{const rnd=mulberry32(hashStr('pat|'+s.country+'|'+c+'|'+t));/* свой счётчик случая: ход фирм и рынок от патентов не зависят */if(P.fn.some(N=>N.c===c&&t-N.t<36)||rnd()>0.45)return;const top=by[c].sort((a,b)=>b[0]-a[0]).slice(0,3),F=top[Math.floor(rnd()*top.length)][1],N=patNodeNew(s,F,rnd);if(!N)return;
       const near=c===s.country||dealerCount(s,c)>0;if(near)pushEvent({noArt:1,kicker:'Соперники · своя разработка',title:`${N.firm}: ${N.x.name}`,deck:N.what,
         text:`${N.firm} довела собственный узел и взяла на него патент на ${PAT_Y} лет. Её машины с ним лучше прежних.\n${N.share?`Фирма готова делиться: лицензия — ${money(patLicFee(s))} и отчисления в цене узла.`:`Делиться фирма не намерена. Узел можно разобрать и повторить без спроса (${money(ownPatCost(s)*2)}) — но тогда ${N.firm} вправе потребовать плату или пойти в суд.`}\nРешить можно позже: «КБ» → «Патенты».`,

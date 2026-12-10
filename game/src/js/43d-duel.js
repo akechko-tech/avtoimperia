@@ -117,8 +117,8 @@ function trophyHTML(t){const s=G,md=t.carId!=null?s.models.find(m=>m.id===t.carI
     <div class="stack" style="margin-top:14px">${reel?`<button class="btn primary block" data-act="reel" data-k="${esc(reel)}">▶ Пересмотреть: кинохроника</button>`:''}${pi>=0?`<button class="btn ${reel?'':'primary '}block" data-act="reopenPaper" data-k="${pi}">📰 Пересмотреть: газета того дня</button>`:''}${lr?'<button class="btn block" data-act="troRace">🏁 Итоги гонки</button>':''}<button class="btn block" data-act="close">Закрыть</button></div>`;}
 function trophyReplay(i){const t=(G.trophies||[])[i];if(!t)return;
   // 0.41: повтор кубка гонки — с тем же призом и музыкой церемонии
-  let o=null;try{if(t.rk&&(t.kind==='cup'||t.kind==='medal')){const rc=raceByKey(t.rk),a=rc&&awardOf(rc,G);if(a)o={award:a,place:t.kind==='cup'?1:(+(t.title.match(/^(\d)-е/)||[])[1]||2)};}else if(t.ak){const ev=AIR_EV.find(e=>e.key===t.ak),a=ev&&airAwardOf(ev,G);if(a)o={award:a,place:t.place||1};}else if(t.sk){const a=showAwardOf(t.sk,t.sy||t.y,G);if(a)o={award:a,place:1};}}catch(_){}
-  try{celebrate(t.title,t.sub||'',TROPHY_ICON[t.kind]||'🏆',null,o);}catch(_){}openSheet(trophyHTML(t));}
+  let o=null;try{if(t.rk&&(t.kind==='cup'||t.kind==='medal')){const rc=raceByKey(t.rk),a=rc&&awardOf(rc,G);if(a)o={award:a,place:t.kind==='cup'?1:(+(t.title.match(/^(\d)-е/)||[])[1]||2)};}else if(t.ak){const ev=AIR_EV.find(e=>e.key===t.ak),a=ev&&airAwardOf(ev,G);if(a)o={award:a,place:t.place||1};}else if(t.sk){const a=showAwardOf(t.sk,t.sy||t.y,G);if(a)o={award:a,place:1};}}catch(_){errQuiet(_);}
+  try{celebrate(t.title,t.sub||'',TROPHY_ICON[t.kind]||'🏆',null,o);}catch(_){errQuiet(_);}openSheet(trophyHTML(t));}
 function trophyCabinetCard(s){const T=(s.trophies||[]).slice();if(!T.length)return `<section class="card trocab" id="sec-trophies"><h2>🏆 Кабинет трофеев</h2><p class="small muted" style="margin-top:6px">Пока пусто. Кубки гонок, медали, грамоты за выигранные пари, титулы года, рекорды продаж и газетные вырезки появятся здесь — с датой, снимком и историей.</p></section>`;
   const by={};T.forEach((t,i)=>{(by[t.y]=by[t.y]||[]).push([t,i]);});
   const shelves=Object.keys(by).sort((a,b)=>b-a).map(y=>`<div class="tro-shelf"><span class="label">${y}</span><div class="tro-row">${by[y].map(([t,i])=>`<button class="tro" data-act="trophy" data-k="${i}" title="${esc(t.title)}"><i>${TROPHY_ICON[t.kind]||'🏆'}</i><b>${esc(t.title)}</b><small>${MONTHS[t.m]||''}${t.sub?' · '+esc(t.sub):''}</small></button>`).join('')}</div></div>`).join('');
@@ -146,7 +146,7 @@ function stakeApply(s,C,H){const X=C.x;if(!X)return '';
   if(X.k==='eng'){s.rd.engUntil=Math.max(s.rd.engUntil||0,mi(s))+12;return 'инженер соперника переходит в ваше КБ: +15% к работе КБ на год';}
   if(X.k==='dealer'){const c=H.c&&COUNTRIES[H.c]?H.c:s.country;s.dealers[c]=(s.dealers[c]||0)+2;return `2 дилера ${c===s.country?'соперника':'в стране соперника ('+COUNTRIES[c].name+')'} переходят к вам`;}
   if(X.k==='drv'){const T=RACE_TEAMS.find(t=>t.n===C.mq&&t.from<=s.y&&t.to>=s.y),pool=T?teamDrivers(T,s.y,new Set(s.drivers||[])).filter(d=>!aiOut(s,d.id)):[];
-    if(pool.length&&(s.drivers||[]).length<3){const d=pool.sort((a,b)=>b.sk-a.sk)[0];(s.drivers=s.drivers||[]).push(d.id);moodAdd(s,d.id,10,'Перешёл из команды соперника');return `гонщик ${d.n} переходит в вашу команду`;}
+    if(pool.length&&teamSeats(s).free>0){const d=pool.sort((a,b)=>b.sk-a.sk)[0];(s.drivers=s.drivers||[]).push(d.id);moodAdd(s,d.id,10,'Перешёл из команды соперника');return `гонщик ${d.n} переходит в вашу команду`;}
     s.cash+=Math.round(C.stake*0.5);return 'вместо гонщика — ещё половина ставки деньгами';}
   return '';}
 // спрос в стране соперника: +4% на 3 месяца (проигрыш — минус)
@@ -231,7 +231,7 @@ function duelTrialHTML(T,mq){return `<p class="small" style="margin-top:6px">${e
 function duelMatchHTML(M,mq){const sp=v=>v?v+' км/ч':'—';
   return `<p class="small" style="margin-top:6px">${M.kind==='record'?'Скорость на заезде':'Средняя скорость'}: вы — <b>${M.dnfMe?'сход ('+esc(M.dnfMe)+')':sp(M.vMe)}</b>, ${esc(mq)}${M.drvTh?' ('+esc(M.drvTh)+')':''} — <b>${M.dnfTh?'сход ('+esc(M.dnfTh)+')':sp(M.vTh)}</b></p>${M.lsr?`<p class="small good" style="margin-top:4px">📈 Быстрее мирового рекорда (${M.lsr.old[1]} км/ч, ${esc(M.lsr.old[2])})!</p>`:''}`;}
 function duelShow(ev){openSheet(duelHTML(ev.duel)+`<div class="stack" style="margin-top:14px">${ev.choices.map((c,i)=>`<button class="btn ${i===0?'primary':''} block" data-act="choose" data-k="${c[1]}">${esc(c[0])}</button>`).join('')}</div>`);
-  if(!ev.thOn){ev.thOn=1;if(ev.duel.goal){if(!ev.duel.win&&ev.duel.mq)try{duelTheme(ev.duel.H.type,false,false);}catch(_){}}else try{duelTheme(ev.duel.H.type,ev.duel.win,ev.duel.race);}catch(_){}}}
+  if(!ev.thOn){ev.thOn=1;if(ev.duel.goal){if(!ev.duel.win&&ev.duel.mq)try{duelTheme(ev.duel.H.type,false,false);}catch(_){errQuiet(_);}}else try{duelTheme(ev.duel.H.type,ev.duel.win,ev.duel.race);}catch(_){errQuiet(_);}}}
 // тема соперника (4–5 с): гордый — фанфары, деловой — бойкое фортепиано, аристократ — струнный вальс, язвительный — кларнет с насмешкой.
 // Проиграли — торжествует тема соперника. 0.25: выиграли — звучат ваши победные фанфары (раньше — «сникшая» тема соперника,
 // а она звучала грустно, будто проиграли вы); музыка игры на это время приглушается (auCue → musDuck)
@@ -247,21 +247,21 @@ function duelTheme(type,win,race){if(!AU.ctx||!AU.on.sfx)return;const c=AU.ctx,d
   // 0.23: тема — оркестром (файл рядом с игрой, 50-audio.js auCue); нет файла — прежние семплы или синтезатор
   // 0.24: без файла — живые семплы инструмента; нет и их — тишина (никакого «пиканья» генератором)
   const synth=()=>{const t0=c.currentTime+0.02,useIns=typeof inst==='function'&&INS.idx&&INS.idx.inst&&INS.idx.inst[ins]&&INS.buf[ins];if(!useIns)return;
-    duelNotes(type,win).forEach(([n,d,l])=>{try{inst(ins,n,t0+d,l,0.5,dest);}catch(_){}});};
-  const fan=()=>{try{auCue('fanfare',0.8,()=>{});}catch(_){}};
+    duelNotes(type,win).forEach(([n,d,l])=>{try{inst(ins,n,t0+d,l,0.5,dest);}catch(_){errQuiet(_);}});};
+  const fan=()=>{try{auCue('fanfare',0.8,()=>{});}catch(_){errQuiet(_);}};
   setTimeout(()=>{try{if(win)auCue('win',0.8,fan);else auCue('duel_'+(DUEL_THEME[type]?type:'biz')+'_l',0.75,synth);}catch(_){if(!win)synth();}},race?100:950);
   // перед темой: телеграф «точка-тире» (на гонке вместо него — трибуны)
-  if(race){try{auSfx('cheer',win?0.8:0.4);}catch(_){}return;}
+  if(race){try{auSfx('cheer',win?0.8:0.4);}catch(_){errQuiet(_);}return;}
   // 0.24: телеграф — не «пищалка», а щелчки клопфера (якорь стучит по упору и отскакивает), как на почтамте эпохи
-  if(!AU.noise)return;[0,.09,.18,.42,.51,.75,.84].forEach(d=>{const tt=c.currentTime+0.02+d;try{vNoise(tt,0.018,0.32,'bandpass',2300,dest);vNoise(tt+0.002,0.03,0.2,'bandpass',900,dest);vNoise(tt+0.055,0.014,0.12,'bandpass',1700,dest);}catch(_){}});}
+  if(!AU.noise)return;[0,.09,.18,.42,.51,.75,.84].forEach(d=>{const tt=c.currentTime+0.02+d;try{vNoise(tt,0.018,0.32,'bandpass',2300,dest);vNoise(tt+0.002,0.03,0.2,'bandpass',900,dest);vNoise(tt+0.055,0.014,0.12,'bandpass',1700,dest);}catch(_){errQuiet(_);}});}
 /* ---------- витрина «Империя» на главном экране (ТЗ, раздел 3) ---------- */
 const MONTHS_P=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
 function whenTxt(rc,s){return rc.m===s.m&&rc.y===s.y?'в этом месяце':rc.y===s.y?'в '+MONTHS_P[rc.m]:`в ${MONTHS_P[rc.m]} ${rc.y}`;}
 // ближайшая цель — самая достижимая: место в наследии, титул года, цель года
-function nextGoal(s){const C=[];let t=null;try{t=legacyTable(s);}catch(_){}
+function nextGoal(s){const C=[];let t=null;try{t=legacyTable(s);}catch(_){errQuiet(_);}
   if(t&&t.place>1){const a=t.rows[t.place-2],need=Math.max(1,Math.ceil(a.L.total-t.me.total));C.push({k:'leg'+(t.place-1),icon:'🏛',sec:'sec-legacy',text:`До ${t.place-1}-го места в наследии (${a.n}) — ${fmtN(need)} ${plural(need,'очко','очка','очков')}`,pct:clamp(t.me.total/Math.max(1,a.L.total),0,0.99),tab:'log'});}
   try{titlesRace(s).forEach(r=>{if(r.you>=r.min&&r.you>r.them)return;if(!r.you&&!r.them)return;const target=Math.max(r.min,r.them+1);
-    C.push({k:'t'+r.k,icon:r.icon,sec:'sec-titles',text:`${r.t} ${s.y}: ${r.unit(r.you)}${r.themN?` · впереди ${r.themN}`:''}`,pct:clamp(r.you/Math.max(1,target),0,0.99),tab:'log'});});}catch(_){}
+    C.push({k:'t'+r.k,icon:r.icon,sec:'sec-titles',text:`${r.t} ${s.y}: ${r.unit(r.you)}${r.themN?` · впереди ${r.themN}`:''}`,pct:clamp(r.you/Math.max(1,target),0,0.99),tab:'log'});});}catch(_){errQuiet(_);}
   (s.goals||[]).filter(q=>q.y===s.y).forEach(q=>{const r=(()=>{try{return titlesRace(s).find(x=>x.k===q.k);}catch(_){return null;}})();
     C.push({k:'g'+q.k,icon:'🎯',sec:'sec-board',text:`Цель года: ${q.name}${r?` — ${r.unit(r.you)}`:''}`,pct:r?clamp(r.you/Math.max(1,Math.max(r.min,r.them+1)),0,0.99)+0.05:0.5,tab:'log'});});
   return C.sort((a,b)=>b.pct-a.pct)[0]||null;}
@@ -271,11 +271,11 @@ function nextStep(s){if(!s.over&&typeof airOnly==='function'&&airOnly(s))return 
   {const C=s.chal;if(C&&C.acc&&C.rc){const T=(C.rc.y-1895)*12+C.rc.m,t=mi(s);if(t>=T-1&&t<=T)return {icon:'⚔️',text:`${MATCH_ST[C.type]} с ${C.mq}: ${C.rc.venue} — выставьте машину${t===T?' (последний месяц!)':''}`,tab:'race',rk:C.rc.key};}}
   const rc=RACES.filter(r=>raceOpen(r,s)&&raceEligible(r,s)&&!raceWarBlocked(r,s)&&!s.cres[r.key]&&s.raceDone[r.key]===undefined).sort((a,b)=>a.m-b.m)[0];
   if(rc&&raceCarsFor(s,rc).length)return {icon:'🏁',text:`${rc.m===s.m?'Гонка в этом месяце':'Запись на гонку'}: «${rc.name}» — выставьте машину`,tab:'race',rk:rc.key};
-  if(!DIF().helper){try{const A=adviceList(s).slice().sort((a,b)=>b.p-a.p)[0];if(A&&A.p>=60)return {icon:A.icon||'💡',text:String(A.text).replace(/<[^>]+>/g,'').split(/(?<=[.!?])\s/)[0],tab:A.tab||'plant'};}catch(_){}}
+  if(!DIF().helper){try{const A=adviceList(s).slice().sort((a,b)=>b.p-a.p)[0];if(A&&A.p>=60)return {icon:A.icon||'💡',text:String(A.text).replace(/<[^>]+>/g,'').split(/(?<=[.!?])\s/)[0],tab:A.tab||'plant'};}catch(_){errQuiet(_);}}
   return {icon:'▶',text:'Жмите «Следующий месяц» — время идёт, машины продаются',tab:null};}
-function showcaseMonth(s){try{const t=legacyTable(s);s.legPrev=s.legNow===undefined?t.me.total:s.legNow;s.legNow=t.me.total;}catch(_){}}
+function showcaseMonth(s){try{const t=legacyTable(s);s.legPrev=s.legNow===undefined?t.me.total:s.legNow;s.legNow=t.me.total;}catch(_){errQuiet(_);}}
 let EC_FLASH=false;
-function empireStrip(s){EC_FLASH=false;if(!s)return '';let t=null;try{t=legacyTable(s);}catch(_){}
+function empireStrip(s){EC_FLASH=false;if(!s)return '';let t=null;try{t=legacyTable(s);}catch(_){errQuiet(_);}
   const L=sagaList(s),seen=((s.saga||{}).seen||[]).length,tit=(s.titles||[]).length,won=Object.values(s.rivalry||{}).reduce((a,r)=>a+r.w,0),tro=(s.trophies||[]).length;
   const dv=t&&s.legPrev!==undefined?Math.round(t.me.total-s.legPrev):0,G2=nextGoal(s),NS=nextStep(s),last=(s.trophies||[]).slice(-1)[0],C=s.chal&&s.chal.acc?s.chal:null;
   // цель достигнута (новое место в наследии или новый трофей) — карточка на миг вспыхивает золотом

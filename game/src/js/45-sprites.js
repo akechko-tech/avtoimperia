@@ -38,6 +38,6 @@ function modelSpec(md,prep,y,o){o=o||{};const p=parts(md),bid=bodyRoot(p.b.id),s
   // 0.33: мотоцикл — облик по деталям: мотор, рама, передача, шины; коляска справа (в Британии — слева)
   const mo=style==='moto'?{me:p.e.id,mf:p.c.id,mt:p.g.id,mw:p.w.id,sd:o.country==='uk'?-1:1}:null;
   // 0.61 (ТЗ, раздел 8): доработка видна — свой закрытый кузов, заметно обтекаемее исторического (сопротивление ниже на 7 % и больше), рисуется обтекаемым
-  let aero=0;try{const r0=p.b.own&&bid!==p.b.id?byId(BODIES,bid):null;if(r0&&style==='sedan'&&!prep&&r0.cd>0&&p.b.cd<=r0.cd*0.93)aero=1;}catch(_){}
+  let aero=0;try{const r0=p.b.own&&bid!==p.b.id?byId(BODIES,bid):null;if(r0&&style==='sedan'&&!prep&&r0.cd>0&&p.b.cd<=r0.cd*0.93)aero=1;}catch(_){errQuiet(_);}
   const cc=o.country||'';const key=['m',style,color,acc||'',num,wheel,mech?1:0,bid+(aero?'a':''),hpB,strip,lux,y,drv,cc].join('|')+(mo?'|'+[mo.me,mo.mf,mo.mt,mo.mw,mo.sd].join(','):'');
   return Object.assign({key,style,color,acc,y,wheel,mech,num,b:bid,hp:hpB,strip,lux,drv,cc,aero},mo||{});}

@@ -62,7 +62,7 @@ const LM_NAME={eiffel:'Париж, Эйфелева башня — старт у
   obelisk:'Обелиск на площади',round_tower:'Круглая башня',minaret:'Триполи: минарет',casino:'Монте-Карло: казино'};
 function filmFavorites(){const L=R.cars.filter(c=>!c.you).slice().sort((a,b)=>b.q-a.q).slice(0,2);return L.map(c=>`${c.drvName||c.label} · ${c.name}${c.label&&c.label!==c.name?' «'+c.label+'»':''}`);}
 function filmStart(){if(!R||!R.gl||R.mode==='sim'){driveTipsAtStart();return;}
-  let n=0;try{n=+localStorage.getItem('avt-film')||0;}catch(_){}
+  let n=0;try{n=+localStorage.getItem('avt-film')||0;}catch(_){errQuiet(_);}
   const T=R.trk,rc=R.rc,cfg=T.cfg,W=R.wx||{mood:'clear'},s0=T.startIdx,me=R.follow,poi=filmPOI(),shots=[];
   const sp=trkAt(s0,0),fw=[sp.t[0],0,sp.t[1]],side=[sp.n[0],0,sp.n[1]];
   // 0) настоящая местность: карта куска маршрута (стилизация под карту эпохи) и приметы впереди — высоко над стартом
@@ -92,13 +92,13 @@ function filmStart(){if(!R||!R.gl||R.mode==='sim'){driveTipsAtStart();return;}
   // всё, что попадёт в кадр, — построить заранее: иначе на пролёте кадры подвисают и камера идёт рывками
   const pre=(i0,i1)=>{const k0=Math.floor(i0/R3CH),k1=Math.floor(i1/R3CH);for(let k=k0;k<=k1;k++){const kk=T.closed?((k%R3.nCh)+R3.nCh)%R3.nCh:k;if(kk>=0&&kk<R3.nCh&&!R3.chunks[kk]){const ch=r3dChunk(kk);if(ch)R3.chunks[kk]=ch;}}};
   pre(s0-Math.round(170/T.step),s0+Math.round(90/T.step));if(poi)pre(poi.i-Math.round(100/T.step),poi.i+Math.round(60/T.step));
-  try{r3dTilesAround(sp.p[0],sp.p[2],320,400);if(poi){const q=T.pts[poi.i];r3dTilesAround(q[0],q[2],240,300);}}catch(_){}
+  try{r3dTilesAround(sp.p[0],sp.p[2],320,400);if(poi){const q=T.pts[poi.i];r3dTilesAround(q[0],q[2],240,300);}}catch(_){errQuiet(_);}
   const el=filmEl();el.hidden=false;el.className='r-film';el.innerHTML=`<div class="rf-bar top"></div><div class="rf-bar bot"></div><div class="rf-card" id="rfCard"></div><button class="rf-skip" id="rfSkip">Пропустить ▸▸</button>`;
   document.getElementById('raceScreen').classList.add('filming');document.getElementById('rfSkip').onclick=filmSkip;el.onclick=e=>{if(e.target===el)filmSkip();};
   auReelFanfare();
   // диктор: записанный голос — каждый раз; синтезатор устройства — только первые шесть гонок
   {const say=raceIntroText(rc);if(reelVoiceOn()&&(voiceDur(say,'aidar')||n<6))setTimeout(()=>{if(R&&R.film)voiceSay(say,'aidar',()=>{if(R&&R.film&&brief&&dB)setTimeout(()=>{if(R&&R.film)voiceSay(brief,'aidar');},250);});},500);}
-  try{localStorage.setItem('avt-film',n+1);}catch(_){}}
+  try{localStorage.setItem('avt-film',n+1);}catch(_){errQuiet(_);}}
 function filmCaption(c){const el=document.getElementById('rfCard');if(!el)return;
   el.classList.remove('in');void el.offsetWidth;
   el.innerHTML=(c.map?`<div class="rf-mapw">${c.map}</div>`:'')+(c.kick?`<div class="rf-kick">${esc(c.kick)}</div>`:'')+(c.big?`<div class="rf-big">${esc(c.big)}</div>`:'')+(c.mid?`<div class="rf-mid">${esc(c.mid)}</div>`:'')+(c.sub?`<div class="rf-sub">${esc(c.sub)}</div>`:'')+(c.list&&c.list.length?`<div class="rf-list">${c.list.map((x,i)=>`<div${i?'':' class="h"'}>${esc(x)}</div>`).join('')}</div>`:'');

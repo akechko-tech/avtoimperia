@@ -26,7 +26,7 @@ function hpTyp(g,y){const k=g+'|'+Math.round(y);if(HP_CACHE[k])return HP_CACHE[k
   if(g==='moto')v=tabAt(HP_MOTO,y);else if(g==='moside')v=tabAt(HP_MOTO,y)*1.25;
   else{const kind=g==='van'?'truck':g,L=RIVAL_CAR[kind]?kind:'middle';const r=rivalCar(L,y),e=byId(ENGINES,r[2].e);v=e?e.hp:10;}
   return HP_CACHE[k]=v;}
-function hpAir(role,t){const k='air|'+role+'|'+Math.round(t*2)/2;if(HP_CACHE[k])return HP_CACHE[k];let v=60;try{v=airStats(airRefMd(role,t),t).hpN||60;}catch(_){}return HP_CACHE[k]=v;}
+function hpAir(role,t){const k='air|'+role+'|'+Math.round(t*2)/2;if(HP_CACHE[k])return HP_CACHE[k];let v=60;try{v=airStats(airRefMd(role,t),t).hpN||60;}catch(_){errQuiet(_);}return HP_CACHE[k]=v;}
 // ---- имя компании: марки гонок, рынков и неба называются чуть по-разному — сводим к одной
 const CO_ALIAS={'fiat':'FIAT','mercedes':'Daimler','mercedes-benz':'Daimler','daimler-motoren-gesellschaft':'Daimler','benz':'Benz & Cie.','richard-brasier':'Brasier','brasier':'Brasier',
   'panhard':'Panhard et Levassor','de dion':'De Dion-Bouton','lorraine-dietrich':'De Dietrich','maxwell':'Maxwell / Chrysler','chrysler':'Maxwell / Chrysler','rambler (jeffery)':'Nash','ford (манчестер)':'Ford','buick (general motors)':'Buick',
@@ -58,7 +58,7 @@ function innovCos(who){const out=[];String(who||'').split(/ и /).forEach(p=>{co
     if(n&&INNOV_CO[n.toLowerCase()]!==undefined)n=INNOV_CO[n.toLowerCase()];if(n&&!out.includes(n))out.push(n);});return out;}
 let INNOV_LIST=null;
 // {key, hy — год (для перелётов — с месяцем), who — как в данных, cos — марки, n — название, kind: part|moto|tech|eq|air|flight}
-function innovLedger(){if(INNOV_LIST)return INNOV_LIST;const L=[],add=(key,hy,who,n,kind)=>L.push({key,hy,who:String(who||''),cos:innovCos(who),n,kind});const P={};try{ALL_PARTS().forEach(x=>P[x.id]=x);}catch(_){}
+function innovLedger(){if(INNOV_LIST)return INNOV_LIST;const L=[],add=(key,hy,who,n,kind)=>L.push({key,hy,who:String(who||''),cos:innovCos(who),n,kind});const P={};try{ALL_PARTS().forEach(x=>P[x.id]=x);}catch(_){errQuiet(_);}
   for(const id in PART_HIST)add('part:'+id,PART_HIST[id][0],PART_HIST[id][1],P[id]?P[id].name:id,/^m/.test(id)?'moto':'part');
   for(const k in TECH)(TECH[k].lv||[]).forEach((lv,i)=>{if(lv.hist)add('tech:'+k+':'+(i+1),lv.hist[0],lv.hist[1],lv.name,'tech');});
   if(typeof EQUIP!=='undefined')EQUIP.forEach(e=>{if(e.hist)add('eq:'+e.id,e.hist[0],e.hist[1],e.name,'eq');});
@@ -107,10 +107,10 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
   for(const n in W.co)W.co[n].r12*=11/12;W.my.r12=(W.my.r12||0)*11/12;
   if(W.my.m12==null)W.my.m12=milTurn0(s,W,r);W.my.m12=(W.my.m12||0)*11/12+Math.min(r.mil||0,(r.milMat||0)+(r.milLab||0)+(r.milOvh||0));   // 0.61: издержки военных заказов — не оборот для бюро (bizRev)
   // ---- вы
-  {let hp=0,hpC=0,nC=0,hpM=0,nM=0;s.models.forEach(md=>{if(md.status!=='prod')return;let h=10;try{h=engineHp(parts(md).e,md);}catch(_){}
+  {let hp=0,hpC=0,nC=0,hpM=0,nM=0;s.models.forEach(md=>{if(md.status!=='prod')return;let h=10;try{h=engineHp(parts(md).e,md);}catch(_){errQuiet(_);}
       const n=md.lastSold||0;hp+=n*h;if(isMoto(md)){hpM+=h;nM++;}else{hpC+=h;nC++;}});
     const avC=nC?hpC/nC:hpTyp('middle',y),avM=nM?hpM/nM:hpTyp('moto',y);hp+=((r.ordN||0)+(r.milN||0))*avC+(r.mordN||0)*avM;
-    const R=r.air;let hpA=0,unA=0;if(R&&(R.sold||R.ordN)){const L=(s.air.models||[]).filter(m=>m.status==='prod');let sum=0;L.forEach(m=>{try{sum+=airStats(m,t).hpN||0;}catch(_){}});unA=(R.sold||0)+(R.ordN||0);hpA=unA*(L.length?sum/L.length:hpAir('sport',t));}
+    const R=r.air;let hpA=0,unA=0;if(R&&(R.sold||R.ordN)){const L=(s.air.models||[]).filter(m=>m.status==='prod');let sum=0;L.forEach(m=>{try{sum+=airStats(m,t).hpN||0;}catch(_){errQuiet(_);}});unA=(R.sold||0)+(R.ordN||0);hpA=unA*(L.length?sum/L.length:hpAir('sport',t));}
     const rev=(r.rev||0)/Math.max(0.5,1-dMargin(s))+(r.mil||0)+(r.ord||0)+(r.dump||0)+(R?(R.rev||0)+(R.ord||0)+(R.lic||0):0);
     wMine(W,s.country,hp+hpA,rev,(r.ordN||0)+(r.milN||0)+(r.mordN||0)*CU_MOTO+unA);
     // по странам — для узнаваемости и доли: продано у покупателей (мотоцикл — за четверть)
@@ -149,7 +149,7 @@ function worldMonth(s,r){const W=s.world&&s.world.v?s.world:worldInit(s),y=yf(s)
       if(carW){W.sport+=pts;if(carW==='me')W.my.sport=(W.my.sport||0)+pts;else wco(W,concernLive(s,coKey(carW),t),(cr&&cr.c)||rc.c||'').sport+=pts;}
       if(motoW){W.sport+=mp;if(motoW==='me')W.my.sport=(W.my.sport||0)+mp;else wco(W,concernLive(s,coKey(motoW),t),'').sport+=mp;}});}
   // ---- небо: ваши победы и рекорды — как в наследии (airSportYears: событие 6/2, рекорд 4); чужие — по истории состязаний и рекордов, когда год прошёл
-  try{const mine=airSportYears(s).reduce((a,[y2,v])=>a+v,0);W.my.air=mine;}catch(_){}
+  try{const mine=airSportYears(s).reduce((a,[y2,v])=>a+v,0);W.my.air=mine;}catch(_){errQuiet(_);}
   if(typeof AIR_EV!=='undefined'){const A=s.air;AIR_EV.forEach(ev=>{const k='air|'+ev.key;if(W.sd[k]||ev.y>s.y-(ev.m!==undefined&&ev.m<=s.m?0:1))return;W.sd[k]=1;const pts=ev.open||ev.prize>=10000?RACE_W.major:RACE_W.normal;W.sport+=pts;
       const mineWin=A&&A.ev&&A.ev[ev.key]&&A.ev[ev.key].place===1;if(!mineWin&&ev.h&&ev.h[1])wco(W,concernLive(s,coKey(ev.h[1]),t),ev.c||'').sport+=pts;});
     if(typeof AIR_REC!=='undefined')for(const kind in AIR_REC)AIR_REC[kind].forEach((r,i)=>{const k='arec|'+kind+'|'+i;if(W.sd[k]||r[0]>y)return;W.sd[k]=1;W.sport+=4;const n=coKey(String(r[3]||'').split(/[ -]/)[0]);if(n&&n!==coKey(s.company))wco(W,n,'').sport+=4;});
@@ -231,7 +231,7 @@ function histEraCompute(y0,full){y0=clamp(Math.floor(y0||1895),1895,ERA_END-1);c
       R.co[n]=[Math.round(o.hp),Math.round(z.pk),Math.round(z.shY*100)/100,Object.keys(z.ab).filter(c=>z.ab[c]>=0.05).length,Math.round(z.spS),Math.round(peakVal[n]||0),Math.max(inn[n]||0,o.firsts||0),z.f,z.l,eraHome(n,o),Math.round(z.pkU||0)];}}
   return R;}
 // родина марки: по таблице настоящих компаний, иначе — страна, где она впервые встретилась в истории
-let ERA_HOME=null;function eraHome(n,o){if(!ERA_HOME){ERA_HOME={};try{HIST_CO.forEach(h=>{ERA_HOME[coKey(h.n)]=h.c;});}catch(_){}}return ERA_HOME[n]||(typeof CONCERN_BY!=='undefined'&&CONCERN_BY[n]?CONCERN_BY[n].c:'')||(o&&o.c)||'';}
+let ERA_HOME=null;function eraHome(n,o){if(!ERA_HOME){ERA_HOME={};try{HIST_CO.forEach(h=>{ERA_HOME[coKey(h.n)]=h.c;});}catch(_){errQuiet(_);}}return ERA_HOME[n]||(typeof CONCERN_BY!=='undefined'&&CONCERN_BY[n]?CONCERN_BY[n].c:'')||(o&&o.c)||'';}
 // рекорд эпохи по категории: {n, v}
 function histBest(s,k){const E=histEra(s);return E&&E.best[k]||null;}
 /* ---------- 0.46: победа — по двум категориям сразу ----------
@@ -277,7 +277,7 @@ function domBots(s){const W=s.world;if(!W||!W.v||!s.bots)return null;const me=wo
   // 0.51: как и у вас — доля за последние десять лет; рекорд эпохи — по итогу с начала
   const wv=(o,k)=>{const key=f[k],i=DOM_F.indexOf(key);return i>=0&&B?sub(o[key],cb[o.n][i]):o[key];};
   for(const o of L){if(!o.bot)continue;const got=[];
-    for(const k of DOM_K){const key=f[k],i=DOM_F.indexOf(key),win=i>=0&&!!B;if(tot[k]<DOM_FLOOR[k])continue;let hist=null;try{hist=histBest(s,k);}catch(_){}
+    for(const k of DOM_K){const key=f[k],i=DOM_F.indexOf(key),win=i>=0&&!!B;if(tot[k]<DOM_FLOOR[k])continue;let hist=null;try{hist=histBest(s,k);}catch(_){errQuiet(_);}
       const v=wv(o,k),mineW=win?sub(me[key],B.me[i]):me[key],worldW=win?Math.max(sub(tot[k],B.t[i]),mineW):tot[k],share=v/Math.max(1e-9,worldW);
       if(share<DOM_SHARE||v<=mineW)continue;if(L.some(q=>q!==o&&wv(q,k)>=v))continue;if(hist&&o[key]<=hist.v)continue;got.push({k,share});}
     if(got.length>=DOM_NEED)return {n:o.n,c:o.c,ks:got.map(x=>x.k),shares:got.map(x=>x.share),k:got[0].k,share:got[0].share};}
@@ -295,8 +295,8 @@ function domFmt(k,v){if(k==='brand')return fmtN(Math.round(v))+' клиенто�
 function domNames(ks){return (ks||[]).map(k=>DOM_N[k].toLowerCase()).join(' и ');}
 function domHistTxt(k,T){return T&&T.hist?` Рекорд всей эпохи ${histEra(G).y0}–${histEra(G).y1} — ${T.hist.n}: ${domFmt(k,T.hist.v)} — остался позади.`:'';}
 function domWin(s,ks,T){const names=domNames(ks),story=ks.map(k=>DOM_STORY[k](s,T[k])+domHistTxt(k,T[k])).join('\n');
-  try{celebrate('Господство!',`${names} — «${s.company}»`,'🏛','legacy');}catch(_){}
-  try{trophyAdd(s,{kind:'record',title:`Господство: ${names}`,sub:`${dstr(s)} · ${ks.map(k=>Math.round(T[k].share*100)+' % мира'+(T[k].flow?' за десять лет':'')).join(', ')}`,story,key:'dom|'+ks.join('+'),pt:'Господство!'});}catch(_){}
+  try{celebrate('Господство!',`${names} — «${s.company}»`,'🏛','legacy');}catch(_){errQuiet(_);}
+  try{trophyAdd(s,{kind:'record',title:`Господство: ${names}`,sub:`${dstr(s)} · ${ks.map(k=>Math.round(T[k].share*100)+' % мира'+(T[k].flow?' за десять лет':'')).join(', ')}`,story,key:'dom|'+ks.join('+'),pt:'Господство!'});}catch(_){errQuiet(_);}
   s.legBonus=(s.legBonus||0)+100;s.rep=clamp(s.rep+10,0,100);
   pushEvent({own:1,kicker:'Экстренный выпуск',title:`«${s.company}» господствует: ${names}`,deck:ks.map(k=>`${DOM_N[k].toLowerCase()} — ${Math.round(T[k].share*100)} % мира${T[k].flow?' за десять лет':''}${T[k].lead?` (ближайший соперник ${esc(T[k].lead.n)}, ${Math.round(T[k].leadShare*100)} %)`:''}`).join('; '),
     text:story+`\nКак в «Цивилизации», это победа: доминирующее положение в двух из шести категорий наследия — в каждой не меньше ${Math.round(DOM_SHARE*100)} % мира за последние десять лет и больше, чем у любого соперника, а итог с первого дня компании выше рекорда всей эпохи. Можно играть дальше — до ${END_Y} года и других категорий — или подвести итог эпохи.`,

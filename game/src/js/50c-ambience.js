@@ -112,7 +112,7 @@ function ambEmitters(T){const n=T.n,W=T.W,S=T.segT||new Uint8Array(n),cfg=T.cfg|
   if(seaP.length){for(let k=0;k<seaP.length;k+=40){const P=seaP.slice(k,k+40);let cx=0,cz=0;P.forEach(p=>{cx+=p[0];cz+=p[1];});cx/=P.length;cz/=P.length;
     const rad=Math.max(...P.map(p=>Math.hypot(p[0]-cx,p[1]-cz)));E.sea.push({P,x:cx,z:cz,rad,r0:6,id:id++});}}
   // 0.36: прибой — запись: на пляже — океанский накат, у озера и залива — мелкая волна, у дороги вдоль моря — морской
-  E.beach=cfg.terr==='beach';{let co='';try{co=(placeWater(T.rc||{},cfg.host)||{}).co||'';}catch(_){}// 0.37: «Wave (Gravity Sound)» (surf_big) оказалась мелодией, а не прибоем — на пляже теперь настоящий океанский накат (surf_ocean), пока он не скачан — морской
+  E.beach=cfg.terr==='beach';{let co='';try{co=(placeWater(T.rc||{},cfg.host)||{}).co||'';}catch(_){errQuiet(_);}// 0.37: «Wave (Gravity Sound)» (surf_big) оказалась мелодией, а не прибоем — на пляже теперь настоящий океанский накат (surf_ocean), пока он не скачан — морской
   E.seaRec=E.beach?'surf_ocean':/озер|залив/.test(co)?'surf_lake':'surf_sea';}
   // старт, финиш: громкоговоритель (рупор), оркестр
   const fi=T.finishIdx,si=T.startIdx,big=T.closed||(cfg.crowd||0)>0.3;
@@ -147,20 +147,20 @@ function ambBed(id,vol,dt,pan,lp){const B=AMB.beds[id]||(AMB.beds[id]={id,ch:nul
   if(vol>0.003&&!B.src&&!B.loading){const b=AMB.buf[id];if(b){const ch=ambChain(),s=c.createBufferSource();s.buffer=b;s.loop=true;s.connect(ch.g);s.start(0,Math.random()*b.duration);B.src=s;B.ch=ch;}
     else{B.loading=1;ambBuf(id).then(()=>{B.loading=0;});}}
   if(B.ch){const t=c.currentTime;B.ch.g.gain.setTargetAtTime(vol,t,0.25);B.ch.f.frequency.setTargetAtTime(clamp(lp||16000,300,18000),t,0.2);if(B.ch.p)B.ch.p.pan.setTargetAtTime(clamp(pan||0,-1,1),t,0.15);
-    if(vol<0.003){B.idle+=dt;if(B.idle>6){try{B.src.stop();}catch(_){}B.src=null;try{B.ch.g.disconnect();B.ch.f.disconnect();if(B.ch.p)B.ch.p.disconnect();}catch(_){}B.ch=null;B.idle=0;}}else B.idle=0;}}
+    if(vol<0.003){B.idle+=dt;if(B.idle>6){try{B.src.stop();}catch(_){errQuiet(_);}B.src=null;try{B.ch.g.disconnect();B.ch.f.disconnect();if(B.ch.p)B.ch.p.disconnect();}catch(_){errQuiet(_);}B.ch=null;B.idle=0;}}else B.idle=0;}}
 // разовый звук с места: pos — точка [x,z] или функция (движется — поезд); o: off/dur — кусок записи, fade, delay, trim, r0, force (играть, даже если пока не слышно)
 function ambTrack(inp,pos,L,o,t1,stopNode){const P=typeof pos==='function'?pos():pos;if(!P)return null;const h=ambHear(L,P[0],P[1],o.r0),trim=o.trim||1;
   if(h.g*trim<0.004&&!o.force)return null;
   if(AMB.shots.length>=12){let q=null;AMB.shots.forEach(s=>{if(!q||s.gv<q.gv)q=s;});if(!q||q.gv>h.g*trim)return null;ambShotEnd(q,0.15);}
   const ch=ambChain(),c=AU.ctx,t=c.currentTime;ch.g.gain.value=h.g*trim;ch.f.frequency.value=h.lp;if(ch.p)ch.p.pan.value=h.pan;inp.connect(ch.g);
   const S={ch,inp,pos,L,r0:o.r0,trim,gv:h.g*trim,t1,stop:stopNode};AMB.shots.push(S);return S;}
-function ambShotEnd(S,fade){const c=AU.ctx,t=c.currentTime;const i=AMB.shots.indexOf(S);if(i>=0)AMB.shots.splice(i,1);try{S.ch.g.gain.setTargetAtTime(0,t,fade||0.1);}catch(_){}
-  setTimeout(()=>{try{if(S.stop)S.stop.stop();}catch(_){}try{S.inp.disconnect();S.ch.g.disconnect();S.ch.f.disconnect();if(S.ch.p)S.ch.p.disconnect();}catch(_){}},Math.max(200,(fade||0.1)*5000));}
+function ambShotEnd(S,fade){const c=AU.ctx,t=c.currentTime;const i=AMB.shots.indexOf(S);if(i>=0)AMB.shots.splice(i,1);try{S.ch.g.gain.setTargetAtTime(0,t,fade||0.1);}catch(_){errQuiet(_);}
+  setTimeout(()=>{try{if(S.stop)S.stop.stop();}catch(_){errQuiet(_);}try{S.inp.disconnect();S.ch.g.disconnect();S.ch.f.disconnect();if(S.ch.p)S.ch.p.disconnect();}catch(_){errQuiet(_);}},Math.max(200,(fade||0.1)*5000));}
 function ambShot(id,pos,L,o){o=o||{};const b=AMB.buf[id];if(!b){ambBuf(id);return null;}if(!AU.ctx||!AMB.bus)return null;const c=AU.ctx;
   const off=clamp(o.off||0,0,Math.max(0,b.duration-0.5)),dur=Math.min(o.dur||b.duration,b.duration-off),fd=Math.min(o.fade||0.06,dur/3),t0=c.currentTime+(o.delay||0);
   const s=c.createBufferSource(),env=c.createGain();s.buffer=b;if(o.rate)s.playbackRate.value=o.rate;s.connect(env);
   env.gain.setValueAtTime(0,t0);env.gain.linearRampToValueAtTime(1,t0+fd);env.gain.setValueAtTime(1,t0+Math.max(fd,dur-fd));env.gain.linearRampToValueAtTime(0,t0+dur);
-  const S=ambTrack(env,pos,L,o,t0+dur,s);if(!S){try{s.disconnect();}catch(_){}return null;}S.id=id;
+  const S=ambTrack(env,pos,L,o,t0+dur,s);if(!S){try{s.disconnect();}catch(_){errQuiet(_);}return null;}S.id=id;
   s.start(t0,off,dur+0.05);s.onended=()=>{const i=AMB.shots.indexOf(S);if(i>=0)ambShotEnd(S,0.05);};return S;}
 // старые вызовы: звук без места (у самого гонщика)
 function ambOnce(id,vol,pan,rate){const b=AMB.buf[id];if(!b){ambBuf(id);return false;}const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=b;if(rate)s.playbackRate.value=rate;g.gain.value=vol;
@@ -224,7 +224,7 @@ function annVol(){const p=ambPA();return p?p.h.g:0;}
 function annCall(key,num){if(!R||!AMB.on)return;const p=ambPA();if(!p||p.h.g<0.03)return;
   const text=key==='go_n'?annGo(num):key==='lead'?annLead(num):key==='win'?annWin(num):ANN[key];if(text)annPlay(text,p.L,[p.e.x,p.e.z]);}
 // титры с голосом: рассказчик кинохроники (живой голос, если записан) — это закадровый голос, не звук трассы
-function annSay(text,kind){if(!R||R.mode==='sim'||!AU.on.sfx||!reelVoiceOn())return;try{const say=scnSpeech(text);if(voiceDur(say,'aidar')&&!(VOICE.cb))voiceSay(say,'aidar');}catch(_){}}
+function annSay(text,kind){if(!R||R.mode==='sim'||!AU.on.sfx||!reelVoiceOn())return;try{const say=scnSpeech(text);if(voiceDur(say,'aidar')&&!(VOICE.cb))voiceSay(say,'aidar');}catch(_){errQuiet(_);}}
 
 /* ---------- гонка: старт, такт, стоп ---------- */
 // слушатель — гонщик в кабине: где он, куда смотрит, какой шум вокруг
@@ -234,7 +234,7 @@ function ambListen(me,dt){const Ls=AMB.lis||(AMB.lis={x:0,z:0,fx:0,fz:1,rx:1,rz:
   let pw=Math.pow(10,ambNoise(me)/10);if(R&&R.cars)for(const c of R.cars){if(c===me||c.dnf)continue;const d=Math.hypot(c.x-me.x,c.z-me.z);if(d>40)continue;
     pw+=Math.pow(10,(54+13*clamp(c.rpm||0,0,1.1)+5*(c.thr||0)-20*Math.log10(Math.max(d,2)/2))/10);}
   Ls.N=10*Math.log10(pw)+5*Ls.tk;Ls.idx=me.idx;return Ls;}
-function ambStart(){if(!AU.ctx||!R||R.mode==='sim')return;ambIndex();const c=AU.ctx;if(AMB.bus){try{AMB.bus.disconnect();}catch(_){}}
+function ambStart(){if(!AU.ctx||!R||R.mode==='sim')return;ambIndex();const c=AU.ctx;if(AMB.bus){try{AMB.bus.disconnect();}catch(_){errQuiet(_);}}
   AMB.bus=c.createGain();AMB.bus.gain.value=1;AMB.bus.connect(AU.fx);AMB.beds={};AMB.shots=[];AMB.cd={};AMB.seen={};AMB.on=true;AMB.t=0;AMB.lastLead=null;AMB.lapSaid={};AMB.hPrev=undefined;AMB.lastPos=undefined;AMB.rainSaid=0;AMB.elP=undefined;
   try{AMB.E=ambEmitters(R.trk);}catch(e){console.warn('amb',e);AMB.E=null;}
   const me=R.follow||R.me;if(me)ambListen(me,0);
@@ -242,9 +242,9 @@ function ambStart(){if(!AU.ctx||!R||R.mode==='sim')return;ambIndex();const c=AU.
   const E=AMB.E,want=['rain'];if(E){if(E.stand.length)want.push('crowd_big','crowd_race','applause');if(E.crowd.length)want.push('crowd_murmur','crowd_race');if(E.farm.length)want.push('dog_bark');
     if(E.church.length)want.push('bells_village');if(E.river.length)want.push('stream');if(E.band.length)want.push('brass_parade');if(E.cart.length)want.push('horse_carriage');}
   if(R.trk.rails&&R.trk.rails.length)want.push('steam_train',R.trk.cfg.host==='us'?'steam_whistle_us':'steam_whistle');
-  want.forEach(id=>ambBuf(id));if(E&&E.sea.length){try{ambSurfBuf();}catch(_){}ambBuf(E.seaRec);if(E.seaRec!=='surf_sea')ambBuf('surf_sea');ambBuf('gulls');ambBuf('gull2');}
+  want.forEach(id=>ambBuf(id));if(E&&E.sea.length){try{ambSurfBuf();}catch(_){errQuiet(_);}ambBuf(E.seaRec);if(E.seaRec!=='surf_sea')ambBuf('surf_sea');ambBuf('gulls');ambBuf('gull2');}
   const L=[ANN.ready,ANN.count,ANN.go];if(R.me)L.push(annGo(R.me.num||1));L.forEach(t=>annBuf(t));}
-function ambStop(){AMB.on=false;const t=AU.ctx?AU.ctx.currentTime:0;Object.values(AMB.beds).forEach(B=>{if(B.ch){B.ch.g.gain.setTargetAtTime(0,t,0.3);const s=B.src;setTimeout(()=>{try{s.stop();}catch(_){}},1500);}});AMB.beds={};
+function ambStop(){AMB.on=false;const t=AU.ctx?AU.ctx.currentTime:0;Object.values(AMB.beds).forEach(B=>{if(B.ch){B.ch.g.gain.setTargetAtTime(0,t,0.3);const s=B.src;setTimeout(()=>{try{s.stop();}catch(_){errQuiet(_);}},1500);}});AMB.beds={};
   AMB.shots.slice().forEach(S=>ambShotEnd(S,0.3));AMB.shots=[];}
 function ambTick(dt){if(!AMB.on||!R||!AU.ctx)return;const T=R.trk,me=R.follow||R.me,E=AMB.E;if(!me||!E)return;AMB.t+=dt;const S=R.scn,y=R.rc.y,mon=(R.rc.m??5),t=AU.ctx.currentTime;
   const Ls=ambListen(me,dt),i=clamp(me.idx|0,0,T.n-1),sp=Math.abs(me.vx||0),rain=R.rainK||0;
@@ -331,7 +331,7 @@ function ambSpot(k){const T=R.trk,E=AMB.E,i=k==='start'?T.startIdx:T.finishIdx;l
 function ambTrainWhistle(rl){if(!AMB.on||!AU.ctx||!R)return false;const T=R.trk,us=T.cfg.host==='us',id=us&&AMB.buf.steam_whistle_us?'steam_whistle_us':'steam_whistle';
   const pos=()=>{const st=rl.st;if(!st||typeof railLine!=='function')return null;const Ln=railLine(T,rl),s=st.s-st.dir*6;return [Ln.p[0]+Ln.d[0]*s,Ln.p[2]+Ln.d[1]*s];};
   if(AMB.buf[id]){ambShot(id,pos,AMB_L.whistle,{dur:us?6:4.5,fade:0.2,force:1,r0:3});return true;}
-  ambBuf(id);const P=pos();if(!P)return false;const h=ambHear(AMB_L.whistle,P[0],P[1],3);try{auSfx('whistle',clamp(h.g*1.3,0,1));}catch(_){}return true;}
+  ambBuf(id);const P=pos();if(!P)return false;const h=ambHear(AMB_L.whistle,P[0],P[1],3);try{auSfx('whistle',clamp(h.g*1.3,0,1));}catch(_){errQuiet(_);}return true;}
 // авария соседа: удар слышно оттуда, где он (рядом — громко, вдали — глухо или никак); у трибун диктор объявит
 function ambCrash(c,imp,kind){if(!AMB.on||!AU.ctx||!AMB.lis||!R)return;const h=ambHear(108+Math.min(12,imp*0.4),c.x,c.z,2),v=clamp(h.g*1.4,0,1);
   if(v>0.015){auSfx('crash',v);if(kind==='tree'||kind==='fence'||kind==='cart')auSfx('wood',v);}if(imp>10&&ambCool('crashA',20))annCall('crash');}

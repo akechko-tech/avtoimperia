@@ -1169,3 +1169,8 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 @media (prefers-reduced-motion:reduce){.ach-pop.show{transition:none}}
 .now-card>.row{flex-wrap:wrap;gap:6px}.now-card>.row .pill{max-width:100%;white-space:normal;text-align:left}
 .ds-cup svg{filter:sepia(1) saturate(2.4) hue-rotate(-10deg) brightness(1.05)}
+
+/* 0.80: строка на месте карточки, которая не построилась, и журнал ошибок */
+.errstub{display:block;margin:8px 0;padding:8px 10px;border:1px dashed var(--bad,#b3402e);border-radius:8px;font-size:13px;line-height:1.35}
+.errcard{border:1px dashed var(--bad,#b3402e)}
+.errrow{padding-top:10px;border-top:1px solid var(--line,rgba(0,0,0,.12))}

@@ -262,7 +262,7 @@ function fwAdBalloon(mb,x,z,gy,ad,h){h=h||70;pBlob(mb,x,gy+h,z,4.2,4.6,4.2,'#d8c
    Числа (сколько корпусов и баков на какую мощность) — оценка игры. Авиакомпании как отдельного дела в игре пока нет: аэровокзал
    показывает, что фирма строит самолёты для линий. */
 function fwOwnLevel(){try{const s=typeof G!=='undefined'?G:null,A=s&&s.air;if(!A||!(A.lv>0))return null;const cap=A.cap||0,pl=Math.floor(cap/60),sh=Math.floor((cap-pl*60)/10),hg=Math.max(0,Math.round((cap-pl*60-sh*10)/1.5)),prod=(A.models||[]).filter(m=>m.status==='prod');
-    let sh2=1;try{sh2=airShifts(s);}catch(_){}
+    let sh2=1;try{sh2=airShifts(s);}catch(_){errQuiet(_);}
     return {cap,pl,sh,hg,line:A.line||1,sh2,liner:prod.some(m=>m.role==='pax'||m.role==='mail'),prod,made:A.made||0,tech:Object.keys(A.tech||{}).length,name:String(s.company||'')};}catch(_){return null;}}
 function fwOwnBase(mb,f,S,o,hx,gy,nH,rnd,U){const y=S.y,L=k=>txLay(k,1),gh=(x,z)=>fwHgt(S,x,z)-0.3,sp=y<1919?24:42,zs=f.z-(nH-1)/2*sp-sp/2,ze=f.z+(nH-1)/2*sp+sp/2,col=(x,z,r,h,why)=>FW.col.push({x,z,r,y0:gy-6,y1:gy+h,why});
   // сборочные и серийные цеха — кирпичные корпуса за ангарами
@@ -272,7 +272,7 @@ function fwOwnBase(mb,f,S,o,hx,gy,nH,rnd,U){const y=S.y,L=k=>txLay(k,1),gh=(x,z)
   const nP=Math.min(2,U.pl),px=hx-140;
   for(let i=0;i<nP;i++){const z=f.z+(i-(nP-1)/2)*160,g0=gh(px,z);fwHouse(mb,px,g0,z,0,72,136,15,5,'#9a8e7c','#4c5056',L('brick_wall'),L('roof_slate'));
     pCyl(mb,[px-46,g0,z+52],[px-46,g0+40,z+52],2.3,1.5,'#8a5a48',12,MID.matte);col(px,z,70,20,'врезался в корпус авиазавода');col(px-46,z+52,3,40,'врезался в заводскую трубу');}
-  if(U.name&&(nP||nS))try{fwAdSign(mb,hx+17,zs-16,gy,Math.PI/2,[U.name.toUpperCase().slice(0,22),nP?'АВИАЦИОННЫЙ ЗАВОД':'АВИАЦИОННЫЕ МАСТЕРСКИЕ','#22324e','#f1e6c8'],11,3.4);}catch(_){}
+  if(U.name&&(nP||nS))try{fwAdSign(mb,hx+17,zs-16,gy,Math.PI/2,[U.name.toUpperCase().slice(0,22),nP?'АВИАЦИОННЫЙ ЗАВОД':'АВИАЦИОННЫЕ МАСТЕРСКИЕ','#22324e','#f1e6c8'],11,3.4);}catch(_){errQuiet(_);}
   // вышка руководителя полётов
   if(y>=1930&&(U.cap>=10||y>=1940)){const tx=hx+12,tz=ze+14,th=y>=1945?16:11;pBox(mb,tx,gy,tz,2.3,th,2.3,'#d8d4c8',MID.paint);pBox(mb,tx,gy+th,tz,3.3,3.1,3.3,'#8fb4c8',MID.paint);pBox(mb,tx,gy+th+3.1,tz,3.7,0.4,3.7,'#5a5c60',MID.matte);col(tx,tz,4,th+5,'врезался в вышку');}
   // склад горючего: баки по мощности цеха
@@ -284,11 +284,11 @@ function fwOwnBase(mb,f,S,o,hx,gy,nH,rnd,U){const y=S.y,L=k=>txLay(k,1),gh=(x,z)
   if(y>=1936)pBox(mb,hx+44,gy+0.05,(zs+ze)/2,24,0.05,(ze-zs)/2+10,'#9a978e',MID.matte);
   {const P=U.prod.slice(0,3),n=P.length?Math.min(6,P.length+Math.floor(U.cap/12)):0;for(let k=0;k<n;k++){const md=P[k%P.length],z=zs+14+k*((ze-zs-28)/Math.max(1,n-1)),x=hx+50+(k%2)*9;FW.parked.push({md:{...md},x,z,y:gy,a:Math.PI/2+(rnd()-0.5)*0.35,c:o.c});FW.col.push({x,z,r:5,y0:gy-3,y1:gy+3,why:'врезался в стоящий аэроплан'});}}
   // аэровокзал — если фирма строит самолёты для линий
-  if(U.liner&&y>=1920){const x=hx+6,z=zs-(y>=1920?34+Math.min(5,1+Math.floor(U.cap/20))*13:0)-34;fwHouse(mb,x,gy-0.2,z,0,22,44,7.5,2.6,'#e2dccb','#6a5a50',L('stone_wall'),L('roof_slate'));try{fwAdSign(mb,x+12,z,gy,Math.PI/2,['АЭРОВОКЗАЛ','ПОЧТА · ПАССАЖИРЫ','#6a1a2a','#f4e6c8'],9,2.6);}catch(_){}col(x,z,24,10,'врезался в аэровокзал');}
+  if(U.liner&&y>=1920){const x=hx+6,z=zs-(y>=1920?34+Math.min(5,1+Math.floor(U.cap/20))*13:0)-34;fwHouse(mb,x,gy-0.2,z,0,22,44,7.5,2.6,'#e2dccb','#6a5a50',L('stone_wall'),L('roof_slate'));try{fwAdSign(mb,x+12,z,gy,Math.PI/2,['АЭРОВОКЗАЛ','ПОЧТА · ПАССАЖИРЫ','#6a1a2a','#f4e6c8'],9,2.6);}catch(_){errQuiet(_);}col(x,z,24,10,'врезался в аэровокзал');}
   // подъездная дорога (от ангаров на запад) и машины рабочих
   {const x0=hx-16,x1=f.x-f.r*1.7,zr=ze+58,n=Math.max(3,Math.ceil((x0-x1)/40));for(let k=0;k<n;k++){const xa=x0+(x1-x0)*k/n,xb=x0+(x1-x0)*(k+1)/n,xm=(xa+xb)/2;pBox(mb,xm,Math.max(gy,gh(xm,zr)+0.3)+0.06,zr,(xa-xb)/2+0.5,0.06,3.4,y>=1925?'#6e6c66':'#a89878',MID.matte);}
     pBox(mb,hx-16,gy+0.06,(ze+zr)/2,3.4,0.06,(zr-ze)/2+3,y>=1925?'#6e6c66':'#a89878',MID.matte);
-    try{fwCars(mb,hx-30,ze+10,ze+50,gy,Math.min(14,3+Math.round(U.cap/8)+(U.sh2>1?3:0)),rnd,y);}catch(_){}}
+    try{fwCars(mb,hx-30,ze+10,ze+50,gy,Math.min(14,3+Math.round(U.cap/8)+(U.sh2>1?3:0)),rnd,y);}catch(_){errQuiet(_);}}
   // железнодорожная ветка с вагонами — когда есть цех или завод
   if(nS||nP){const rx=hx-(nP?186:92),z0=f.z-f.r*0.9,z1=f.z+f.r*0.9,n=Math.ceil((z1-z0)/40);for(let k=0;k<n;k++){const za=z0+(z1-z0)*k/n,zm=za+(z1-z0)/n/2,g0=gh(rx,zm)+0.35;pBox(mb,rx,g0,zm,2.2,0.18,(z1-z0)/n/2+0.4,'#7a7468',MID.matte);pBox(mb,rx-0.72,g0+0.18,zm,0.06,0.12,(z1-z0)/n/2+0.4,'#3a3836',MID.metal);pBox(mb,rx+0.72,g0+0.18,zm,0.06,0.12,(z1-z0)/n/2+0.4,'#3a3836',MID.metal);}
     const nW=Math.min(7,2+nS+nP*2),g0=gh(rx,f.z)+0.65;for(let k=0;k<nW;k++){const z=f.z-nW*7+k*14;pBox(mb,rx,g0+0.5,z,1.45,k===0&&nP?3.4:2.7,6.2,k===0&&nP?'#2a2a2a':['#6a3a2a','#4a4a3a','#5a4030'][k%3],MID.paint);pBox(mb,rx,g0,z,1.2,0.5,5.4,'#1e1e1e',MID.metal);}

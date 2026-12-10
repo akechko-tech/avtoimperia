@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# «Прогнать всё» одной командой (ТЗ 0.80, раздел 2). Список наборов — game/test/suites.txt.
+#   python3 game/test/run_all.py                 — все наборы, по два сразу, итоговая таблица
+#   python3 game/test/run_all.py v77 ui          — только наборы, в имени которых есть одно из слов
+#   python3 game/test/run_all.py --group model   — группа: model (node), browser (playwright), sweep (обход разделов)
+#   python3 game/test/run_all.py --jobs 1 --list — по одному; только показать список
+# Вывод каждого набора — в game/test/out/<набор>.txt. Код возврата 1, если хоть один набор красный.
+# Набор красный, если: код возврата не ноль, вышло время или в выводе есть признак провала (ПРОВАЛ, FAIL, Traceback, «ошибок: N»).
+import os, re, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+OUT = os.path.join(HERE, 'out')
+BAD = re.compile(r'(?m)^\s*(?:ПРОВАЛ\b|FAIL\b|НЕ ПРОШЛ)|Traceback \(most recent|(?:Type|Reference|Range|Syntax)Error:|(?<![\w])(?:ОШИБОК|ошибок|провалов)[:\s]+[1-9]|\b[1-9]\d* ошиб(?:ок|ки|ка)\b|ВЫШЛО ВРЕМЯ')
+
+def suites():
+    res = []
+    group = 'model'
+    for ln in open(os.path.join(HERE, 'suites.txt'), encoding='utf-8'):
+        ln = ln.split('#')[0].strip()
+        if not ln:
+            continue
+        if ln.startswith('['):
+            group = ln.strip('[]').strip()
+            continue
+        p = ln.split()
+        env = dict(x.split('=', 1) for x in p[1:] if '=' in x and not x.startswith('t='))
+        t = next((int(x[2:]) for x in p[1:] if x.startswith('t=')), 300)
+        res.append(dict(file=p[0], group=group, timeout=t, env=env, name=p[0].rsplit('.', 1)[0] + (''.join('+' + k + v for k, v in env.items()))))
+    return res
+
+def run(s):
+    cmd = (['node'] if s['file'].endswith('.js') else [sys.executable]) + [os.path.join(HERE, s['file'])]
+    env = dict(os.environ, **s['env'])
+    env.setdefault('AVT_OUT', os.path.join(OUT, 'shots'))
+    t0 = time.time()
+    try:
+        r = subprocess.run(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=s['timeout'])
+        out, rc = r.stdout.decode('utf-8', 'replace'), r.returncode
+    except subprocess.TimeoutExpired as e:
+        out, rc = (e.stdout or b'').decode('utf-8', 'replace') + '\nВЫШЛО ВРЕМЯ: %d с' % s['timeout'], -9
+    dt = time.time() - t0
+    open(os.path.join(OUT, s['name'] + '.txt'), 'w', encoding='utf-8').write(out)
+    lines = [x for x in out.strip().split('\n') if x.strip()]
+    last = lines[-1].strip() if lines else ''
+    bad = rc != 0 or bool(BAD.search(out))
+    why = '' if not bad else ('время' if rc == -9 else 'код %d' % rc if rc != 0 else 'признак провала в выводе')
+    return dict(s, ok=not bad, sec=dt, last=last, why=why)
+
+def main():
+    a = sys.argv[1:]
+    jobs, group, only, show = 2, None, [], False
+    i = 0
+    while i < len(a):
+        if a[i] == '--jobs': jobs = int(a[i + 1]); i += 2
+        elif a[i] == '--group': group = a[i + 1]; i += 2
+        elif a[i] == '--list': show = True; i += 1
+        else: only.append(a[i]); i += 1
+    S = [s for s in suites() if (not group or s['group'] == group) and (not only or any(o in s['name'] for o in only))]
+    if show:
+        for s in S: print(s['group'].ljust(8), s['name'])
+        print(len(S), 'наборов'); return 0
+    os.makedirs(OUT, exist_ok=True)
+    t0 = time.time()
+    print('Прогон: %d наборов, по %d сразу' % (len(S), jobs), flush=True)
+    res = []
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        for r in ex.map(run, S):
+            res.append(r)
+            print(('  ok   ' if r['ok'] else '  КРАСНЫЙ ') + r['name'].ljust(22) + ('%4d с  ' % r['sec']) + r['last'][:90], flush=True)
+    bad = [r for r in res if not r['ok']]
+    w = max(len(r['name']) for r in res) if res else 10
+    print('\n' + 'Набор'.ljust(w) + '  Группа   Итог      Сек  Последняя строка')
+    for r in res:
+        print(r['name'].ljust(w) + '  ' + r['group'].ljust(8) + ' ' + ('ok' if r['ok'] else 'КРАСНЫЙ').ljust(8) + ('%5d' % r['sec']) + '  ' + (r['why'] + ': ' if r['why'] else '') + r['last'][:100])
+    print('\nИтог: %d из %d зелёные, %d красных, %d мин %02d с' % (len(res) - len(bad), len(res), len(bad), (time.time() - t0) // 60, (time.time() - t0) % 60))
+    if bad:
+        print('Красные: ' + ', '.join(r['name'] for r in bad))
+    return 1 if bad else 0
+
+if __name__ == '__main__':
+    sys.exit(main())

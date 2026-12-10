@@ -2,6 +2,7 @@
 # и «Зачем это нужно» в газете о детали и в справке конструктора, «Господство» с пояснением «как считается», путь к автомобилю
 # пройден покупкой автозавода. python3 game/test/ui42.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os, json
 out = '/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/ui42/'
 os.makedirs(out, exist_ok=True)
@@ -16,7 +17,7 @@ with sync_playwright() as p:
     pg.set_default_timeout(180000)
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route(lambda u: not u.startswith('file:'), lambda r: r.abort())
-    pg.goto('file:///home/claude/avtoimperia/docs/index.html'); pg.wait_for_timeout(1500)
+    pg.goto(GAME_URL); pg.wait_for_timeout(1500)
     js = lambda s: pg.evaluate(s)
     js("demoStop();hideMainMenu();")
     # 1) зачёт мотоциклов: приз гонки на празднике и в итогах

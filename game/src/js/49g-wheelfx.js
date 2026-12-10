@@ -28,4 +28,4 @@ function r3dWheelFx(c,st,fw,rt,v,dt,me,rain){if(R.mode==='sim'||v<2)return;const
     // дым резины: горит покрышка (спущенная на скорости) и остатки её на ободе
     if(v>(tp===2?4:9)&&Math.random()<dt*(tp===2?9:5)*Math.min(1,v/20))r3dPart(p[0],p[1]+0.25,p[2],(Math.random()-0.5)*0.8-fw[0]*v*0.08,0.5+Math.random()*0.6,(Math.random()-0.5)*0.8-fw[2]*v*0.08,0.3,1.6,1.1,tp===2?[150,150,152]:[205,205,205],tp===2?0.32:0.22);}
   // скрежет обода по камню — короткие звуки (своя машина)
-  if(me&&twRimN(c)&&v>3&&(SPARK_SURF[sk]||0)>0.4&&typeof ambCool==='function'&&ambCool('rimScr',0.45))try{auSfx('grind',Math.min(0.9,0.3+v/35));}catch(_){}}
+  if(me&&twRimN(c)&&v>3&&(SPARK_SURF[sk]||0)>0.4&&typeof ambCool==='function'&&ambCool('rimScr',0.45))try{auSfx('grind',Math.min(0.9,0.3+v/35));}catch(_){errQuiet(_);}}

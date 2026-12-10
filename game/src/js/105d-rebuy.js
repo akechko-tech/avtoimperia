@@ -12,7 +12,7 @@ function rbPrice(M){return Math.round(M.V*1.1/1000)*1000;}
 function rbList(s,c){const out=[];(COMPS[c]||[]).forEach((cp,i)=>{if(cp.imp||!compAlive(cp,s)||pkIs(cp,s))return;if((s.pastCos||[]).some(p=>p.bn===cp.n))return;
     const M=maStat(s,c,i);if(!M)return;out.push({c,i,cp,M,price:rbPrice(M)});});return out.sort((a,b)=>b.M.v-a.M.v);}
 // при продаже: прежняя компания — в архив (очки наследия на день продажи, годы, цена)
-function rbArchive(s,P,mine){let leg=0;try{leg=Math.round(playerLegacy(s).total);}catch(_){}
+function rbArchive(s,P,mine){let leg=0;try{leg=Math.round(playerLegacy(s).total);}catch(_){errQuiet(_);}
   (s.pastCos=s.pastCos||[]).push({n:s.company,c:s.country,bn:s.brandRef?s.brandRef.n:null,y0:typeof coFoundedY==='function'?coFoundedY(s):1895,y1:s.y,price:P,mine,leg,sold:typeof totalSold==='function'?totalSold(s):0,
     races:ownRaces(s).filter(r=>r.place===1).length,titles:(s.titles||[]).length});}
 // сохранения 0.30: компанию продали, а деньги легли в кассу (s.cash += цена) — это и есть ваши деньги; прежнюю компанию — в архив
@@ -54,7 +54,7 @@ function rbBuy(s,c,i){rbMigrate(s);const cp=(COMPS[c]||[])[i],M=cp&&maStat(s,c,i
   pushEvent({kicker:'Сделка',own:1,title:`Хозяин «${old}» купил «${nm}»`,deck:`${COUNTRIES[c].name} · ${money(price)} · ${fmtN(Math.round(v))} машин в год`,
     text:`Продав «${old}», вы не ушли из автомобильного дела: за ${money(price)} куплена «${nm}» — с заводами, дилерами, инженерами и машинами. Так Уильям Дюрант, потеряв в 1910 году General Motors, основал Chevrolet — и через шесть лет вернул себе GM.\nПрежняя компания осталась в истории: половина её очков наследия — в вашем зачёте.`,
     choices:[['За работу','ok']]},true);
-  try{managerPlan.c&&managerPlan.c.clear();}catch(_){}
+  try{managerPlan.c&&managerPlan.c.clear();}catch(_){errQuiet(_);}
   return true;}
 /* ---------- лист «Купить марку» ---------- */
 let RB_C=null;

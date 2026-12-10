@@ -2,6 +2,7 @@
 # (шейдер 'lit', фото-материалы, тень солнца, небо по фото), днём. Листы — в scratchpad/lmgal/.
 # python3 test/landmarks_gallery.py [лист,лист,…]   (без аргумента — все листы); SIZE=450x350 — размер клетки
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys, os, json, base64, time
 OUT = os.environ.get('OUT', '/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/lmgal')
 os.makedirs(OUT, exist_ok=True)
@@ -122,7 +123,7 @@ with sync_playwright() as p:
     # сетевые отказы (шрифты из интернета в песочнице) — отдельно: это не ошибки страницы
     pg.on('console', lambda m: (net if 'Failed to load resource' in m.text else errs).append(m.text) if m.type == 'error' or (m.type == 'warning' and 'lmMesh' in m.text) else None)
     pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false}))")
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html'); pg.wait_for_timeout(500)
+    pg.goto(DIST_URL); pg.wait_for_timeout(500)
     for name in want:
         items = SHEETS[name]
         if os.environ.get('ONLY'): items = [items[int(k)] for k in os.environ['ONLY'].split(',')]

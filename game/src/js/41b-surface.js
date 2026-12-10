@@ -109,10 +109,10 @@ function crashResolve(c){const K=c.crash;c.crash=null;if(!K||c.dnf||c.fin!==null
     else{const t=(tier===2?(soft?2+imp*0.15:3+(imp-7)*0.6):tier===3?10+(imp-11)*1.4:26+(imp-17)*0.9)*(kind==='train'?1.5:1)*(mech?0.7:1)*(kids?0.5:1)*aiK;
       c.stopT=Math.max(c.stopT||0,t);c.stopWhy=what;if(tier===3&&!soft&&Math.random()<0.5||tier===4)c.limp=true;
       if(c.you)rMsgT(`${who}${(tier===2?what:tier===3?'сильный '+what:'тяжёлая авария').toUpperCase()}! ${soft?'Выбираемся':mech?'Механик чинит':'Ремонт'} — ~${Math.round(t)} с`+(c.inj&&c.inj.sev===1?' · '+c.inj.txt:''),2.8);}}
-  if(me){R.shake=Math.min(1.2,0.3+imp*0.05*(tier>1?1:0.5));try{auSfx('crash',Math.min(1,imp/12)*(tier>1?1:0.5));if(kind==='tree'||kind==='fence'||kind==='cart'||kind==='soft')auSfx('wood',kind==='soft'?0.5:tier>1?1:0.5);}catch(_){}
-    try{if(c.player&&navigator.vibrate)navigator.vibrate(Math.min(400,imp*(tier>1?25:8)));}catch(_){}}
-  else try{ambCrash(c,imp,kind);}catch(_){}
-  if(typeof R3!=='undefined'&&R3.on&&tier>1)try{crashFx(c,K);}catch(_){}}
+  if(me){R.shake=Math.min(1.2,0.3+imp*0.05*(tier>1?1:0.5));try{auSfx('crash',Math.min(1,imp/12)*(tier>1?1:0.5));if(kind==='tree'||kind==='fence'||kind==='cart'||kind==='soft')auSfx('wood',kind==='soft'?0.5:tier>1?1:0.5);}catch(_){errQuiet(_);}
+    try{if(c.player&&navigator.vibrate)navigator.vibrate(Math.min(400,imp*(tier>1?25:8)));}catch(_){errQuiet(_);}}
+  else try{ambCrash(c,imp,kind);}catch(_){errQuiet(_);}
+  if(typeof R3!=='undefined'&&R3.on&&tier>1)try{crashFx(c,K);}catch(_){errQuiet(_);}}
 // Травмы: в тяжёлой аварии гонщик (и механик, если едет рядом) может пострадать.
 // sev 1 — ушибы (едет дальше), 2 — больница на 1–3 месяца, 3 — тяжёлая травма: полгода и больше, иногда — уход из гонок
 const INJ_TXT={1:['ушибы','разбито колено','вывих плеча'],2:['перелом руки','сломаны рёбра','сотрясение'],3:['тяжёлые переломы','травма спины','сильные ожоги']};
@@ -128,13 +128,13 @@ function waterCheck(c,trk,dt){if(c.dnf||c.fin!==null||c.inWater>=2)return;
   const lvl=waterAt(trk,c.x,c.z);if(lvl===null){c.inWater=0;return;}
   const g=c.v3&&c.v3.y!==null?c.v3.y:fH(c.x,c.z),depth=lvl-g;c.waterY=lvl;if(depth<0.2){c.inWater=0;return;}
   const me=c===R.follow;
-  if(!c.inWater){c.inWater=1;c.wetT=0;if(me){try{auSfx('splash',1);}catch(_){}R.shake=Math.max(R.shake,0.5);}if(typeof R3!=='undefined'&&R3.on)try{splashFx(c,lvl,Math.min(1.6,0.6+Math.abs(c.vx)/12));}catch(_){}}
+  if(!c.inWater){c.inWater=1;c.wetT=0;if(me){try{auSfx('splash',1);}catch(_){errQuiet(_);}R.shake=Math.max(R.shake,0.5);}if(typeof R3!=='undefined'&&R3.on)try{splashFx(c,lvl,Math.min(1.6,0.6+Math.abs(c.vx)/12));}catch(_){errQuiet(_);}}
   c.wetT=(c.wetT||0)+dt;c.vx*=Math.pow(depth>0.6?0.05:0.3,dt);c.vy*=Math.pow(0.1,dt);
   if(depth>0.55&&c.wetT>0.8){c.inWater=2;c.vx=0;c.vy=0;c.r=0;
     const kids=DIF().simple,t=(kids?12:28)*(c.st&&c.st.mech?0.8:1);c.dmg=Math.min(100,c.dmg+12);
     if(c.you)rMsgT(`${c.player?'':(c.drvName||c.label)+': '}В ВОДЕ! Мотор залило — машину вытаскивают (~${Math.round(t)} с)`,3.2);
     c.rescueT=t;c.rescueIdx=c.offIdx>=0?c.offIdx:c.idx;}}
-function rescueTick(c,dt){if(c.inWater!==2)return false;c.thr=0;c.brk=1;c.vx=0;c.vy=0;c.rescueT-=dt;if(c.rescueWhy==='fall')try{fallSlide(c,R.trk,dt);}catch(_){}
+function rescueTick(c,dt){if(c.inWater!==2)return false;c.thr=0;c.brk=1;c.vx=0;c.vy=0;c.rescueT-=dt;if(c.rescueWhy==='fall')try{fallSlide(c,R.trk,dt);}catch(_){errQuiet(_);}
   if(c.rescueT<=0){const fall=c.rescueWhy==='fall';c.inWater=0;c.rescueWhy='';c.fallen=0;respawnAt(c,c.rescueIdx,c.lap);if(!fall)c.flood=14;c.offIdx=-1;
     if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+(fall?'МАШИНА НА ДОРОГЕ — помята, но едет':'МАШИНА НА ДОРОГЕ — мотор ещё кашляет'),2);}
   return true;}
@@ -160,7 +160,7 @@ function trainCheck(c,trk){if(!trk.rails||!trk.rails.length||c.dnf||c.fin!==null
       let du=c.idx-(rl.i-2*sd);if(trk.closed)du=((du%trk.n)+trk.n*1.5)%trk.n-trk.n/2;const u=(du+(c.segT||0))*trk.step;
       if(u>-2.2&&u<0.6&&Math.abs(c.lat)<trk.W/2+0.8&&c.vx>0){
         if(c.vx>2.5||sd<0){rl.broken=rl.broken||[0,0];rl.broken[gi]=1;c.dmg=Math.min(100,c.dmg+5);c.vx*=0.55;
-          if(c===R.follow){R.shake=Math.max(R.shake,0.4);try{auSfx('wood',0.8);}catch(_){}}if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'ШЛАГБАУМ СНЕСЁН!',1.6);}
+          if(c===R.follow){R.shake=Math.max(R.shake,0.4);try{auSfx('wood',0.8);}catch(_){errQuiet(_);}}if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'ШЛАГБАУМ СНЕСЁН!',1.6);}
         else c.vx=0;}}}}
 // ИИ: у закрытого переезда — остановиться у шлагбаума и ждать поезд
 function aiGateStop(c,trk){if(!trk.rails||!trk.rails.length)return Infinity;let best=Infinity;

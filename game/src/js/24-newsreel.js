@@ -251,7 +251,7 @@ function yearRecord(s,y){const R=s.yrec=s.yrec||{};
   const pod=log.filter(r=>r.place>1&&r.place<=3).length,had=!!s.ytot,prevT=s.ytot||{},cur={};let best=null,bv=0,sum=0;
   s.models.forEach(m=>{const t=m.totalSold||0;cur[m.id]=t;const d=Math.max(0,t-(prevT[m.id]||0));sum+=d;if(d>bv){bv=d;best=m;}});s.ytot=cur;
   const sold=had?sum:(s.peakLast||0);if(!had)bv=Math.min(bv,sold);
-  let place=0,ahead='';try{const t=legacyTable(s);place=t.place;const a=t.rows[t.place-2];ahead=a?a.n:'';}catch(e){}
+  let place=0,ahead='';try{const t=legacyTable(s);place=t.place;const a=t.rows[t.place-2];ahead=a?a.n:'';}catch(e){errQuiet(e);}
   const flv=FLAVOR.filter(f=>f[0]===y&&flvFor(s,f)&&f[3]&&IMG[f[3]]).slice(-2).map(f=>f[2]);
   // 0.30: чемпионы года — марка (зачёт прессы, чемпионат мира, AAA) и гонщик года
   const champ=[];Object.keys(s.season||{}).forEach(k=>{const ch=s.season[k];if(!ch||!ch.done||!ch.win)return;const id=Object.keys(CHAMPS).find(q=>k===champKey(q,y));if(!id)return;champ.push({name:CHAMPS[id].name(y),win:ch.win,you:ch.win===s.company?1:0});});
@@ -296,7 +296,7 @@ function reelGet(id,s){if(id.startsWith('part:')&&REELS[id]){const R=REELS[id];r
 function paperReelId(o){if(o.reel)return o.reel;const c=(o.choices||[]).find(c=>/^reel:/.test(c[1]));return c?c[1].slice(5):'';}
 function reelPoster(R,s){for(const x of R.sh){if(x.v){const c=reelClip(x.v,0);if(c)return `<img src="film/${c}.jpg" alt="">`;}if(x.i&&IMG[x.i])return `<img src="${IMG[x.i].src}" alt="" referrerpolicy="no-referrer">`;}
   const c=R.sh.find(x=>x.car);if(c)return carArt(reelCar(c.car,s)||s.models[0],{w:360,yaw:c.yaw||0.62,pitch:0.28});
-  try{const v=plantImage(s);if(v&&v.url)return `<img src="${v.url}" alt="">`;}catch(e){}return '<em>КИНО</em>';}
+  try{const v=plantImage(s);if(v&&v.url)return `<img src="${v.url}" alt="">`;}catch(e){errQuiet(e);}return '<em>КИНО</em>';}
 function reelLen(R,s){return Math.round(R.sh.reduce((a,x)=>a+reelShotDur(x,s),2.6));}
 function paperReelHTML(id,s){const R=id&&reelGet(id,s);if(!R)return '';const d=reelLen(R,s);
   return `<button class="p-reel" data-act="reel" data-k="${esc(id)}" aria-label="Смотреть кинохронику"><span class="p-reel-f">${reelPoster(R,s)}<i>▶</i></span><span class="p-reel-t"><b>Кинохроника</b>${esc(reelFill(R.t,s))}<small>${d<60?d+' сек':'около '+Math.round(d/60)+' мин'} · смотреть</small></span></button>`;}
@@ -317,14 +317,14 @@ let TTS_VOICE=null;
 function ttsPick(){if(!window.speechSynthesis)return null;const V=speechSynthesis.getVoices()||[],ru=V.filter(v=>/^ru/i.test(v.lang));
   // лучшие голоса устройства: «улучшенные» и сетевые — живее встроенных
   return ru.find(v=>/premium|enhanced|natural|neural|wavenet|online/i.test(v.name))||ru.find(v=>/google|milena|yuri|irina|pavel|dmitr|svetlana/i.test(v.name))||ru[0]||null;}
-try{if(window.speechSynthesis){TTS_VOICE=ttsPick();speechSynthesis.onvoiceschanged=()=>{TTS_VOICE=ttsPick();};}}catch(e){}
-function ttsReady(){try{if(window.AndroidTTS&&AndroidTTS.ttsReady())return true;}catch(e){}return !!(window.speechSynthesis&&(TTS_VOICE=TTS_VOICE||ttsPick()));}
+try{if(window.speechSynthesis){TTS_VOICE=ttsPick();speechSynthesis.onvoiceschanged=()=>{TTS_VOICE=ttsPick();};}}catch(e){errQuiet(e);}
+function ttsReady(){try{if(window.AndroidTTS&&AndroidTTS.ttsReady())return true;}catch(e){errQuiet(e);}return !!(window.speechSynthesis&&(TTS_VOICE=TTS_VOICE||ttsPick()));}
 function ttsSay(text,onEnd){
   let fired=false;const done=()=>{if(!fired){fired=true;onEnd&&onEnd();}};
-  try{if(window.AndroidTTS&&AndroidTTS.ttsReady()){AndroidTTS.speak(text);const t0=Date.now(),iv=setInterval(()=>{let sp=true;try{sp=AndroidTTS.speaking();}catch(e){sp=false;}if((Date.now()-t0>700&&!sp)||Date.now()-t0>40000){clearInterval(iv);done();}},250);return true;}}catch(e){}
-  try{if(window.speechSynthesis&&(TTS_VOICE=TTS_VOICE||ttsPick())){const u=new SpeechSynthesisUtterance(text);u.lang=TTS_VOICE.lang||'ru-RU';u.voice=TTS_VOICE;u.rate=1.02;u.pitch=0.92;u.onend=done;u.onerror=done;speechSynthesis.cancel();speechSynthesis.speak(u);return true;}}catch(e){}
+  try{if(window.AndroidTTS&&AndroidTTS.ttsReady()){AndroidTTS.speak(text);const t0=Date.now(),iv=setInterval(()=>{let sp=true;try{sp=AndroidTTS.speaking();}catch(e){sp=false;}if((Date.now()-t0>700&&!sp)||Date.now()-t0>40000){clearInterval(iv);done();}},250);return true;}}catch(e){errQuiet(e);}
+  try{if(window.speechSynthesis&&(TTS_VOICE=TTS_VOICE||ttsPick())){const u=new SpeechSynthesisUtterance(text);u.lang=TTS_VOICE.lang||'ru-RU';u.voice=TTS_VOICE;u.rate=1.02;u.pitch=0.92;u.onend=done;u.onerror=done;speechSynthesis.cancel();speechSynthesis.speak(u);return true;}}catch(e){errQuiet(e);}
   return false;}
-function ttsStop(){try{if(window.AndroidTTS)AndroidTTS.stop();}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}}
+function ttsStop(){try{if(window.AndroidTTS)AndroidTTS.stop();}catch(e){errQuiet(e);}try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){errQuiet(e);}}
 /* ---------- проигрыватель: кадры, живой голос одной дорожкой, листание ◀◀ ▶▶, пауза, перемотка по шкале, свайп ---------- */
 let REEL=null;
 function reelFill(t,s){return String(t||'').replace(/\{co\}/g,s.company).replace(/\{city\}/g,cityOf(s)).replace(/\{y\}/g,s.y);}
@@ -362,14 +362,14 @@ function reelShotDur(sh,s){if(sh.leader)return 2.4;const say=sh.say?String(sh.sa
 const FILMS={p:null};
 function filmsLoad(){if(window.FILMS_INDEX)return Promise.resolve(window.FILMS_INDEX);if(FILMS.p)return FILMS.p;
   FILMS.p=new Promise(res=>{try{const e=document.createElement('script');e.src='film/index.js';e.async=true;e.onload=()=>res(window.FILMS_INDEX||null);e.onerror=()=>res(null);document.head.appendChild(e);}catch(_){res(null);}});return FILMS.p;}
-setTimeout(()=>{try{filmsLoad();}catch(_){}},1200);
+setTimeout(()=>{try{filmsLoad();}catch(_){errQuiet(_);}},1200);
 function playReel(id){
   const s=G,R0=s&&reelGet(id,s);if(!R0||REEL)return;
-  try{voiceUnlock();}catch(e){}
+  try{voiceUnlock();}catch(e){errQuiet(e);}
   if(!window.FILMS_INDEX&&!FILMS.waited){FILMS.waited=1;filmsLoad().then(()=>playReel(id));return;}
   reelUnlock(s,id);
   // Safari разрешает голос синтезатора только после нажатия: «разогреваем» его тихой фразой прямо в обработчике нажатия
-  try{if(reelVoiceOn()&&!window.AndroidTTS&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}}catch(e){}
+  try{if(reelVoiceOn()&&!window.AndroidTTS&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}}catch(e){errQuiet(e);}
   const el=document.createElement('div');el.id='reel';el.className='reel';
   el.innerHTML=`<div class="rl-title">Кинохроника · ${esc(reelFill(R0.t,s))}${R0.y&&!String(R0.t).includes(R0.y)?' · '+R0.y:''}</div>
     <div class="rl-frame"><div class="rl-shots"></div><canvas class="rl-grain" width="160" height="120"></canvas><i class="rl-scr"></i><i class="rl-scr b"></i><div class="rl-flick"></div><div class="rl-vig"></div><div class="rl-bar"></div></div>
@@ -384,7 +384,7 @@ function playReel(id){
   voiceLoad().then(()=>{if(REEL===Q)draw();});draw();
   el.addEventListener('click',e=>{const b=e.target.closest('[data-rl]');if(b){e.stopPropagation();const k=b.dataset.rl;
       if(k==='close')reelClose();else if(k==='next')reelGo(Q.i+1);else if(k==='prev')reelGo(Math.max(1,Q.i-1));else if(k==='pause')reelPause(!Q.paused);
-      else if(k==='voice'){const on=!reelVoiceOn();try{localStorage.setItem(REEL_VOICE_KEY,on?'1':'0');}catch(_){}b.textContent=on?'🔊':'🔇';if(!on)voiceStop();}return;}
+      else if(k==='voice'){const on=!reelVoiceOn();try{localStorage.setItem(REEL_VOICE_KEY,on?'1':'0');}catch(_){errQuiet(_);}b.textContent=on?'🔊':'🔇';if(!on)voiceStop();}return;}
     const seg=e.target.closest('.rl-bar span');if(seg){e.stopPropagation();reelGo(+seg.dataset.k);return;}
     if(e.target.closest('.rl-frame'))reelPause(!Q.paused);});
   // свайп по кадру: влево — дальше, вправо — назад
@@ -393,7 +393,7 @@ function playReel(id){
   el.addEventListener('click',e=>{if(Q.swiped&&performance.now()-Q.swiped<300){e.stopPropagation();e.preventDefault();}},true);
   reelAudio(true,R0.mus,R0,id);reelGo(0);reelFx();}
 function reelPause(on){const Q=REEL;if(!Q)return;Q.paused=on;const b=Q.el.querySelector('[data-rl=pause]');if(b)b.textContent=on?'▶':'❚❚';Q.el.classList.toggle('paused',on);
-  clearTimeout(Q.timer);Q.el.querySelectorAll('video').forEach(v=>{try{on?v.pause():v.play();}catch(_){}});
+  clearTimeout(Q.timer);Q.el.querySelectorAll('video').forEach(v=>{try{on?v.pause():v.play();}catch(_){errQuiet(_);}});
   if(on){voicePause(true);Q.left=Math.max(0.3,(Q.until||0)-performance.now()/1000);}
   else{voicePause(false);if(!Q.voiced)Q.timer=setTimeout(()=>reelGo(Q.i+1),Q.left*1000);else Q.until=performance.now()/1000+Q.left;}}
 function reelGo(i){const Q=REEL;if(!Q)return;clearTimeout(Q.timer);voiceStop();if(Q.paused)reelPause(false);
@@ -406,16 +406,16 @@ function reelGo(i){const Q=REEL;if(!Q)return;clearTimeout(Q.timer);voiceStop();i
   requestAnimationFrame(()=>div.classList.add('on'));
   [...box.children].forEach(c=>{if(c!==div){c.classList.remove('on');if(cut)c.classList.add('gone');setTimeout(()=>c.remove(),900);}});
   const say=reelSay(sh,s),dur=sh.end?3.2:reelShotDur(sh,s);
-  try{reelSfx(sh,dur,Q);}catch(_){}
+  try{reelSfx(sh,dur,Q);}catch(_){errQuiet(_);}
   // медленный наезд камеры по фото и машине (у каждого кадра — своё направление)
   const im=div.querySelector('.rl-img,.rl-car');if(im&&im.animate){const r=mulberry32(hashStr(Q.id+i)),z0=1.04+r()*0.06,z1=z0+0.08+r()*0.1,dx=(r()-0.5)*6,dy=(r()-0.5)*4;
-    try{im.animate([{transform:`translate(-50%,-50%) scale(${z0}) translate(${dx}%,${dy}%)`},{transform:`translate(-50%,-50%) scale(${z1}) translate(${-dx}%,${-dy}%)`}],{duration:(dur+1.5)*1000,fill:'forwards',easing:'linear'});}catch(_){}}
-  const vid=div.querySelector('video');if(vid){vid.onerror=()=>{const f=sh.i&&IMG[sh.i]?`<img class="rl-img" src="${IMG[sh.i].src}" alt="" referrerpolicy="no-referrer">`:'';if(f){vid.outerHTML=f;}};try{const p=vid.play();if(p&&p.catch)p.catch(()=>{});}catch(_){}}
+    try{im.animate([{transform:`translate(-50%,-50%) scale(${z0}) translate(${dx}%,${dy}%)`},{transform:`translate(-50%,-50%) scale(${z1}) translate(${-dx}%,${-dy}%)`}],{duration:(dur+1.5)*1000,fill:'forwards',easing:'linear'});}catch(_){errQuiet(_);}}
+  const vid=div.querySelector('video');if(vid){vid.onerror=()=>{const f=sh.i&&IMG[sh.i]?`<img class="rl-img" src="${IMG[sh.i].src}" alt="" referrerpolicy="no-referrer">`:'';if(f){vid.outerHTML=f;}};try{const p=vid.play();if(p&&p.catch)p.catch(()=>{});}catch(_){errQuiet(_);}}
   if(sh.leader){let n=3;const b=div.querySelector('b');const tick=()=>{if(!REEL||REEL.i!==i)return;n--;if(n>0){b.textContent=n;auReelTick();setTimeout(tick,800);}};setTimeout(tick,800);auReelFanfare();}
   const sub=Q.el.querySelector('.rl-sub');sub.textContent=say;sub.classList.toggle('on',!!say);
   Q.el.querySelectorAll('.rl-bar span').forEach((x,k)=>{x.classList.toggle('done',k<i);x.classList.toggle('cur',k===i);const f=x.querySelector('i');if(f){f.style.transition='none';f.style.width=k<i?'100%':'0%';if(k===i){void f.offsetWidth;f.style.transition=`width ${dur}s linear`;f.style.width='100%';}}});
   // голос: живая запись одной дорожкой — следующий кадр сразу, как договорит
-  Q.voiced=false;const next=Q.shots[i+1];if(next&&next.say)try{voicePreload(reelSay(next,s),'aidar');}catch(_){}
+  Q.voiced=false;const next=Q.shots[i+1];if(next&&next.say)try{voicePreload(reelSay(next,s),'aidar');}catch(_){errQuiet(_);}
   if(say){const d=voiceSay(say,'aidar',()=>{if(REEL===Q&&Q.i===i&&!Q.paused){clearTimeout(Q.timer);Q.timer=setTimeout(()=>reelGo(i+1),220);}});
     if(d){Q.voiced=true;Q.until=performance.now()/1000+d+6;Q.timer=setTimeout(()=>reelGo(i+1),(d+6)*1000);return;}}
   Q.until=performance.now()/1000+dur;Q.timer=setTimeout(()=>reelGo(i+1),dur*1000);}
@@ -423,21 +423,21 @@ function reelNext(){const Q=REEL;if(Q)reelGo(Q.i+1);}
 // Плёнка: зерно, царапины, мерцание
 function reelFx(){const Q=REEL;if(!Q)return;const cv=Q.el.querySelector('.rl-grain');if(!cv)return;const g=cv.getContext('2d'),sc=Q.el.querySelectorAll('.rl-scr'),fl=Q.el.querySelector('.rl-flick'),fr=Q.el.querySelector('.rl-frame');
   const id=g?g.createImageData(160,120):null;let last=0;
-  const loop=now=>{if(REEL!==Q)return;try{if(typeof diagTick==='function')diagTick(Q,now);}catch(_){}if(now-last>70&&!Q.paused){last=now;
+  const loop=now=>{if(REEL!==Q)return;try{if(typeof diagTick==='function')diagTick(Q,now);}catch(_){errQuiet(_);}if(now-last>70&&!Q.paused){last=now;
       if(id){const d=id.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.random()<0.5?40:0;}g.putImageData(id,0,0);}
       sc.forEach(x=>{if(Math.random()<0.35){x.style.left=(Math.random()*100)+'%';x.style.opacity=(0.15+Math.random()*0.35).toFixed(2);}else if(Math.random()<0.3)x.style.opacity='0';});
       fl.style.opacity=(Math.random()*0.09).toFixed(3);fr.style.transform=Math.random()<0.15?`translateY(${(Math.random()-0.5)*1.6}px)`:'';}
     Q.raf=requestAnimationFrame(loop);};
   Q.raf=requestAnimationFrame(loop);}
-function reelSfxStop(Q){try{if(Q&&Q.sfx){const c=AU.ctx,t=c.currentTime;Q.sfx.g.gain.setTargetAtTime(0,t,0.3);const src=Q.sfx.src;setTimeout(()=>{try{src.stop();}catch(_){}},1200);Q.sfx=null;}}catch(_){}}
-function reelClose(){try{reelSfxStop(REEL);}catch(_){}const Q=REEL;if(!Q)return;REEL=null;clearTimeout(Q.timer);cancelAnimationFrame(Q.raf);voiceStop();reelAudio(false);try{Q.el.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load();}catch(_){}});Q.el.classList.add('out');setTimeout(()=>{try{Q.el.remove();}catch(_){}},350);}catch(_){}}
+function reelSfxStop(Q){try{if(Q&&Q.sfx){const c=AU.ctx,t=c.currentTime;Q.sfx.g.gain.setTargetAtTime(0,t,0.3);const src=Q.sfx.src;setTimeout(()=>{try{src.stop();}catch(_){errQuiet(_);}},1200);Q.sfx=null;}}catch(_){errQuiet(_);}}
+function reelClose(){try{reelSfxStop(REEL);}catch(_){errQuiet(_);}const Q=REEL;if(!Q)return;REEL=null;clearTimeout(Q.timer);cancelAnimationFrame(Q.raf);voiceStop();reelAudio(false);try{Q.el.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load();}catch(_){errQuiet(_);}});Q.el.classList.add('out');setTimeout(()=>{try{Q.el.remove();}catch(_){errQuiet(_);}},350);}catch(_){errQuiet(_);}}
 // Звук: музыка эпохи тихо под диктора (свой танец у каждого ролика), трещит проектор; в начале — короткие фанфары
 // 0.19: музыка под кинохронику — настоящий оркестр по настроению ролика (гонка — галоп, завод — «деловая», итоги года — марш),
 // тише под голос диктора; без сети — прежний синтезатор
 function reelMood(id,R0){const t=((R0&&R0.t)||'')+' '+((R0&&R0.sh||[]).map(x=>x.say||'').join(' ').slice(0,600));
   if(/^race:/.test(id))return 'race';if(/^(tech|part):/.test(id))return 'industry';if(/^model:/.test(id))return 'lively';if(/^(year|show):/.test(id)||id==='intro')return 'triumph';
   if(/войн|погиб|гибел|катастроф|пожар|кризис|разорен|депресси|смерт|траур/i.test(t))return 'sad';if(/рекорд|побед|триумф|перв/i.test(t))return 'triumph';return R0&&R0.mus==='waltz'?'calm':'lively';}
-function reelAudio(on,mus,R0,id){try{if(on)try{orchLoad();}catch(_){}
+function reelAudio(on,mus,R0,id){try{if(on)try{orchLoad();}catch(_){errQuiet(_);}
   const tr=on&&AU.on.music&&typeof orchPick==='function'&&R0?orchPick(reelMood(id||'',R0),R0.y||(G?G.y:1900),id):null;
   AU.reelSty=null;   // 0.24: под кинохронику — только оркестр; без записей — тишина, без синтезатора
   {const a=AU.reelEl;clearInterval(AU.reelDuck);if(on&&tr){const e=a||(AU.reelEl=new Audio());e.loop=true;e.src=tr.src;e.volume=0;const p=e.play();if(p&&p.catch)p.catch(()=>{});
@@ -448,21 +448,21 @@ function reelAudio(on,mus,R0,id){try{if(on)try{orchLoad();}catch(_){}
   else{AU.reelHold=false;if(AU.reelWas){AU.reelWas=false;musicPlay();}}
   if(AU.ctx&&AU.mus){AU.mus.gain.setTargetAtTime(on?0.045:(AU.on.music?(R?0.07:0.16):0),AU.ctx.currentTime,0.3);}
   clearInterval(AU.proj);AU.proj=0;
-  if(on&&AU.ctx&&AU.on.sfx)AU.proj=setInterval(()=>{if(!REEL||!AU.ctx||REEL.paused)return;const t=AU.ctx.currentTime;for(let k=0;k<3;k++)vNoise(t+k/18,0.012,0.018,'bandpass',2600,AU.fx);},167);}catch(e){}}
+  if(on&&AU.ctx&&AU.on.sfx)AU.proj=setInterval(()=>{if(!REEL||!AU.ctx||REEL.paused)return;const t=AU.ctx.currentTime;for(let k=0;k<3;k++)vNoise(t+k/18,0.012,0.018,'bandpass',2600,AU.fx);},167);}catch(e){errQuiet(e);}}
 // 0.23: фанфара — оркестром (трубы, валторны, тромбоны, литавры; файл рядом с игрой), без файла — семплы корнета
 function auReelFanfare(){try{if(!AU.ctx||!AU.on.music)return;const synth=()=>{const t=AU.ctx.currentTime+0.05;[[67,0,0.18],[72,0.2,0.18],[76,0.4,0.18],[79,0.6,0.5],[76,1.15,0.16],[79,1.35,0.9]].forEach(([n,d,l])=>{inst('cornet',n-7,t+d,l,0.5);inst('trumpet',n-19,t+d,l,0.25);});};
-  auCue('fanfare',0.7,synth);}catch(e){}}
+  auCue('fanfare',0.7,synth);}catch(e){errQuiet(e);}}
 // 0.39: звук в кадре — по метке хроники или названию фото: гонка — рёв трибун, аэроплан — мотор, поезд — паровоз, улица — пролётки, парад — оркестр и колокола
 const REEL_SFX=[[/race_crowd|race_start|race_run|Grand Prix|Cup|Gordon Bennett|Vanderbilt|Indianapolis|Targa|Le Mans|Brooklands|race/i,'crowd_race',0.5],[/aviation|lindbergh|Bl[ée]riot|Wright|Farman|Curtiss|Sikorsky|Reims|aircraft|aero|airplane|Flyer|Spirit of St/i,'plane_prop',0.42],
   [/train_steam|railway|locomotive|station/i,'steam_train',0.45],[/horse_cart|street1900|street_ru|carriage|Velo|Voiturette|1895|1896|1897|1898|1899/i,'horse_carriage',0.4],[/armistice|parade|Armistice|victory/i,'brass_parade',0.45],
   [/motor_show|expo1900|michelin|exhibition|Salon|Show/i,'crowd_murmur',0.4],[/titanic|ship|harbour|harbor|port|Schneider|Monaco/i,'gulls',0.4],[/flood|rain|storm/i,'rain',0.5],[/sf1906|earthquake|fire/i,'bells_city',0.4],[/farm|tractor|country_road|village/i,'birds_town',0.35],
   [/factory|assembly_line|plant|works|Fabrik|Werk/i,'steam_train',0.18],[/street1910|street1920|bus_taxi|city|Paris|London|Berlin|New York|Detroit|Moscow|Petersburg/i,'crowd_murmur',0.32],[/cup|trophy|winner|champion|medal|подиум/i,'applause',0.45]];
 function reelSfx(sh,dur,Q){const c=AU.ctx;if(!c||!AU.on.sfx||typeof ambBuf!=='function')return;const key=[sh.v||'',sh.i||'',sh.cap||''].join(' ');let pick=null;for(const [re,id,v] of REEL_SFX){if(re.test(key)){pick=[id,v];break;}}
-  const cur=Q.sfx;if(cur){const g=cur.g,t=c.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,0.35);setTimeout(()=>{try{cur.src.stop();}catch(_){}},1500);}catch(_){}Q.sfx=null;}
+  const cur=Q.sfx;if(cur){const g=cur.g,t=c.currentTime;try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,0.35);setTimeout(()=>{try{cur.src.stop();}catch(_){errQuiet(_);}},1500);}catch(_){errQuiet(_);}Q.sfx=null;}
   if(!pick)return;const [id,vol]=pick,my=(Q.sfxN=(Q.sfxN||0)+1);
   ambBuf(id).then(b=>{if(!b||!REEL||REEL!==Q||Q.sfxN!==my)return;try{const src=c.createBufferSource();src.buffer=b;src.loop=true;const g=c.createGain();const t=c.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*0.55,t+0.9);
-      g.gain.setTargetAtTime(0,t+Math.max(1.2,dur-0.6),0.4);src.connect(g);g.connect(AU.fx);src.start(t,Math.random()*Math.max(0,b.duration-dur-1));src.stop(t+dur+2);Q.sfx={src,g};}catch(_){}});}
-function auReelTick(){try{if(AU.ctx&&AU.on.sfx)vNoise(AU.ctx.currentTime,0.05,0.08,'bandpass',1500,AU.fx);}catch(e){}}
+      g.gain.setTargetAtTime(0,t+Math.max(1.2,dur-0.6),0.4);src.connect(g);g.connect(AU.fx);src.start(t,Math.random()*Math.max(0,b.duration-dur-1));src.stop(t+dur+2);Q.sfx={src,g};}catch(_){errQuiet(_);}});}
+function auReelTick(){try{if(AU.ctx&&AU.on.sfx)vNoise(AU.ctx.currentTime,0.05,0.08,'bandpass',1500,AU.fx);}catch(e){errQuiet(e);}}
 /* ---------- кинохроника во вкладке «Империя»: все открытые ролики ---------- */
 function reelKind(id){return id.startsWith('tech:')?'завод':id.startsWith('part:')?'КБ':id.startsWith('model:')?'новая модель':id.startsWith('year:')?'итоги года':id.startsWith('race:')?'гонка':id.startsWith('show:')?'выставка':'история';}
 function reelsCard(s){const L=['intro',...(s.reels||[]).filter(id=>id!=='intro')].filter(id=>reelGet(id,s));

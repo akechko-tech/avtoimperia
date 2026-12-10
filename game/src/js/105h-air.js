@@ -238,7 +238,7 @@ function airMonth(s,r){const A=s.air;if(!A)return;const t=tNow(s),R={rev:0,ord:0
         pushEvent({own:1,noArt:1,kicker:'Авиацех · опытные работы',title:`${T.n}: можно строить`,deck:yrs>0?`На ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:'Опытная работа закончена',
           text:`${T.note}\nВ конструкторе аэропланов теперь есть: ${Gv.join(', ')}.\nКак построить: «Модели» → «Аэропланы» → «Новый аэроплан» и выберите новое в своих строках${F?` — схему «${F.name}»`:''}.${nm.length?` Этой схеме нужна конструкция «${String(nm[0]).replace(/[.]$/,'')}».`:''} Дальше — как с любым аэропланом: чертежи, опытный образец, испытания, серия.`,
           choices:[['Открыть конструктор','air:design'],['Позже','ok']]},true);}}catch(e){console.warn('air tech ev',e);}
-    if(yrs>0)try{recordFirst(s,'air_'+T.id,T.n,Math.floor(T.y),T.who,null,{noArt:1});}catch(_){}}return false;});
+    if(yrs>0)try{recordFirst(s,'air_'+T.id,T.n,Math.floor(T.y),T.who,null,{noArt:1});}catch(_){errQuiet(_);}}return false;});
   // проекты: чертежи и опытный образец; оснастка серии
   A.models.forEach(md=>{if(md.status==='dev'){md.devLeft--;if(md.devLeft<=0){md.status='proto';md.protoAt=mi(s);A.proto=(A.proto||[]).concat(md.id);}}
     else if(md.status==='tool'){md.toolLeft=(md.toolLeft||1)-1;if(md.toolLeft<=0){md.status='prod';md.launched=mi(s);addLog(`«${md.name}» пошёл в серию.`,'good');}}});
@@ -305,7 +305,7 @@ function airToolCost(s,md){return Math.round((airCost(md,tNow(s),s,0).unit*2+500
 function airTestRisk(s,md,P){const A=s.air,st=airStats(md,tNow(s));return clamp(0.03+(1-st.ease)*0.16+(st.vs>95?0.05:0)+(1-P.sk)*0.14+(md.role==='race'?0.05:0)-(A.flights||0)*0.004,0.02,0.4)*(DIF().bad||1);}
 function airTestAuto(s,md,pid){const P=airPilotList(s).find(p=>p.id===pid)||airBestPilot(s),risk=airTestRisk(s,md,P),r=Math.random();return airTestApply(s,md,P,r<risk*0.35?'crash':r<risk?'flaw':'ok');}
 // итог первого полёта: разбит (o.why — как), летает с изъяном, летает; o.self — летели сами в 3D (o.secs — сколько в воздухе)
-function airTestApply(s,md,P,kind,o){o=o||{};const A=s.air,t=tNow(s),st=airStats(md,t);A.flights=(A.flights||0)+1;try{xpAdd(s,'aero',1.5);xpAdd(s,'alloy',0.5);}catch(_){}/* 0.51, этап 7: лётные часы — опыт */let res;
+function airTestApply(s,md,P,kind,o){o=o||{};const A=s.air,t=tNow(s),st=airStats(md,t);A.flights=(A.flights||0)+1;try{xpAdd(s,'aero',1.5);xpAdd(s,'alloy',0.5);}catch(_){errQuiet(_);}/* 0.51, этап 7: лётные часы — опыт */let res;
   if(kind==='crash'){md.status='dev';md.devLeft=2;md.devT=2;const c=Math.round((md.devCost||2000)*0.4/50)*50;s.cash-=c;A.fame=Math.max(0,A.fame-3);
     if(P.hero)A.heroHurt=mi(s)+3;else if(P.id!=='test'){const p=(A.pil||[]).find(x=>x.id===P.id);if(p)p.hurt=mi(s)+3;}
     res={kind:'crash',text:`${o.why?`Аэроплан ${o.why}. `:`На разбеге «${md.name}» вильнул, задел крылом землю и скапотировал. `}${P.hero?'Вы отделались переломом — три месяца без полётов.':capF(P.n)+' в больнице: три месяца без полётов.'} Образец — в щепки: новый обойдётся в ${money(c)} и два месяца.`};}
@@ -387,7 +387,7 @@ function airMinistry(c,t,role){const sea=role==='sea';
   return 'Военное министерство';}
 function airResolve(s,key){const A=s.air;if(!A)return false;const [,cmd,id]=key.split(':'),md=id?A.models.find(m=>String(m.id)===id):null;
   if(cmd==='ev'){s.pending.shift();tab='race';save();render();try{openAirEv(key.slice(7));}catch(e){console.warn(e);}return true;}
-  if(cmd==='front'){s.pending.shift();tab='race';save();render();try{document.getElementById('sec-front').scrollIntoView();}catch(e){}return true;}
+  if(cmd==='front'){s.pending.shift();tab='race';save();render();try{document.getElementById('sec-front').scrollIntoView();}catch(e){errQuiet(e);}return true;}
   if(cmd==='design'){s.pending.shift();tab='models';save();render();try{openAirDesigner();}catch(e){console.warn(e);}return true;}
   if((cmd==='fly'||cmd==='test')&&md&&!airCanTest(md)){s.pending.shift();save();render();return true;}
   if(cmd==='fly'&&md){s.pending.shift();save();render();if(typeof flyTest==='function'&&flyTest(md))return true;const res=airTestAuto(s,md,airHeroFlies(s)?'hero':airBestPilot(s).id);airFlightNews(s,md,res);save();render();return true;}
@@ -410,14 +410,14 @@ function newAirGame(pioneer,country,company,diff,firstName){
   const P0=PIONEERS[pioneer],pk=P0&&P0.air?pioneer:'custom';newGame(pk,country,company||(P0&&P0.air?P0.co:'Авиамастерская'),diff,'');const g=G,P=PIONEERS[g.pioneer];
   const y=P.air?P.ay:(ASTART_C[country]||1909),m=P.air?(P.am||0):0;g.y=y;g.m=m;g.airStart=y+m/12;
   g.lines={car:0,moto:0,air:1};g.cap=0;g.capBuild=[];g.workers=0;g.models=[];g.dealers={};g.ad=0;g.wh=0;g.ui=g.ui||{};
-  g.fleet={};g.mkY={};for(const cc in COUNTRIES)g.fleet[cc]=fleetHist(cc,y);for(const cc in COUNTRIES){try{const R2=mkCountry(cc,g,[]);g.mkY[cc]=SEGK.reduce((a,gg)=>a+R2.segs[gg].inc,0)*12/SEASON[0];}catch(_){}}
+  g.fleet={};g.mkY={};for(const cc in COUNTRIES)g.fleet[cc]=fleetHist(cc,y);for(const cc in COUNTRIES){try{const R2=mkCountry(cc,g,[]);g.mkY[cc]=SEGK.reduce((a,gg)=>a+R2.segs[gg].inc,0)*12/SEASON[0];}catch(_){errQuiet(_);}}
   g.cash=Math.round(COUNTRIES[country].cash*(P.air?P.acash:0.5)*bn('cash')*DIF().cash/100)*100;
   const A=airInit(g);A.lv=1;A.cap=AIRSHOP.cap;A.wk=P.air&&P.sk<0.5?12:10;A.fame=P.air?P.afame:6;(P.atech||[]).forEach(id=>{A.tech[id]=1;});
   (P.pil||[]).forEach(id=>{const PL=AIR_PILOTS.find(x=>x.id===id);if(PL)A.pil=(A.pil||[]).concat({id,sal:airPilotSal(g,PL),at:mi(g)});});/* 0.39: герой, который сам не летает, начинает со своим лётчиком */
   const d0=P.air&&P.a1?P.a1:airStartDesign(country,y),nm=(firstName||'').trim()||d0.name,md=airNewModel(g,{...d0,name:nm},{status:'proto',flown:0,pk:d0.pk||1});
   if(d0.st==='prod'){md.status='prod';md.flown=1;md.launched=mi(g);md.price=0;}else A.proto=[md.id];
   g.plantVal=Math.round(3000*cpi(g));g.wh=0;
-  try{awInit(g,true);}catch(_){}
+  try{awInit(g,true);}catch(_){errQuiet(_);}
   g.log=[];addLog(`${P.air?P.name+' открыл':'Вы открыли'} авиамастерскую «${g.company}», ${cityOf(g)}. ${A.wk} мастеров, ангар на поле за городом, первый аэроплан — «${md.name}».`,'hist');
   return g;}
 function airIntroPapers(s){const A=s.air,md=A.models[0],t=tNow(s),st=airStats(md,t),P=PIONEERS[s.pioneer];

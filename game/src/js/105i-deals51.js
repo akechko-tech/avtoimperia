@@ -68,7 +68,7 @@ function shMonth(s,r){const t=mi(s),k=partnersShare(s);
   if(k<SH_MIN){s.shHoard=0;s.shSuit=null;return;}
   s.shHoard=shSurplus(s)>shRev12(s)*0.1?(s.shHoard||0)+1:0;
   const S=s.shSuit;if(S&&t>=S.at){s.shSuit=null;const D=Math.min(S.D,Math.max(0,Math.round(s.cash)));r.shDiv=(r.shDiv||0)+D;s.rep=clamp(s.rep-3,0,100);
-    addLog(`Суд встал на сторону совладельцев: «${s.company}» обязана выплатить им особый дивиденд — ${money(D)} с процентами и издержками. Газеты пишут об этом неделю.`,'bad');try{pendingToasts.push('⚖️ Суд: особый дивиденд совладельцам');}catch(_){}}}
+    addLog(`Суд встал на сторону совладельцев: «${s.company}» обязана выплатить им особый дивиденд — ${money(D)} с процентами и издержками. Газеты пишут об этом неделю.`,'bad');try{pendingToasts.push('⚖️ Суд: особый дивиденд совладельцам');}catch(_){errQuiet(_);}}}
 function shDemand(s){if(s.over||s.pending.length||s.shSuit||DIF().simple)return false;const t=mi(s),k=partnersShare(s);
   if(k<SH_MIN||(s.shHoard||0)<SH_HOARD||t-(s.shT??-999)<SH_GAP)return false;const D=shAsk(s);if(D<2000*cpi(s))return false;s.shT=t;s.shHoard=0;
   const who=(s.partners||[]).slice().sort((a,b)=>(b.sh||0)-(a.sh||0))[0],nm=who?who.n:'Совладельцы';

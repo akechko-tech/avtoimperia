@@ -1,5 +1,6 @@
 # Галерея 3D-моделей машин: все облики эпохи в нескольких ракурсах
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import base64,sys
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/'
 JS="""(args)=>{const [angs,pitch,ppm]=args;const styles=[['carriage',1897,'b1','wood'],['gp1901',1903,'b1','wood'],['gp1907',1908,'b1','wood'],['gp1912',1913,'b1','wire'],['gp1925',1926,'b1','alloy'],['runabout',1902,'b1','wood'],
@@ -14,7 +15,7 @@ JS="""(args)=>{const [angs,pitch,ppm]=args;const styles=[['carriage',1897,'b1','
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':400,'height':800})
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(400)
+    pg.goto(DIST_URL);pg.wait_for_timeout(400)
     r=pg.evaluate(JS,[[0,0.35,0.9,1.6,2.7],0.45,110])
     open(out+'gallery3d.png','wb').write(base64.b64decode(r['url'].split(',')[1]))
     print('ms per sprite',round(r['ms'],1),errs[:3])

@@ -85,7 +85,7 @@ function wxBirdsTick(dt,me){const wx=FL.wx;for(const b of wx.birds){b.a+=b.turn*
     if(d<b.r+me.gr.span*0.5&&me.V>9&&Math.random()<dt*0.9*Math.min(1.5,me.V/25)){b.hit=1;b.scat=6;const prop=Math.random()<0.6;
       if(prop){me.dmg.eng=Math.min(1,me.dmg.eng+0.3+Math.random()*0.25);flMsg(me,'Птица в винт! Мотор трясёт','bad');if(Math.random()<0.35){me.eng.run=0;me.eng.fail='мотор разбит';}}
       else{me.dmg.wing=Math.min(1,me.dmg.wing+0.12);flMsg(me,'Птица ударила в крыло — обшивка пробита','bad');}
-      if(typeof auSfx==='function'){try{auSfx('thud',0.7);}catch(_){}}}
+      if(typeof auSfx==='function'){try{auSfx('thud',0.7);}catch(_){errQuiet(_);}}}
     else if(d<b.r*3&&!b.scat&&me.V>9){b.scat=5;}}}
 // ---- что рисовать: грозовые облака (столбы с наковальней), завесы дождя под ячейками, птицы — пятнышки
 function wxPuffs(cam){const wx=FL.wx;if(!wx)return [];const L=[];const e=cam?cam.eye:[0,0,0];

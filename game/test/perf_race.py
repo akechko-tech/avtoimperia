@@ -1,12 +1,13 @@
 # Скорость отрисовки гонки: кадры в секунду на обычном и замедленном в 4 раза процессоре (как у среднего телефона)
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys
 keys=sys.argv[1].split(',') if len(sys.argv)>1 else ['gpacf-1906']
 rate=float(sys.argv[2]) if len(sys.argv)>2 else 4
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':400,'height':820},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(400)
+    pg.goto(DIST_URL);pg.wait_for_timeout(400)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=fr]');pg.click('[data-act=pion][data-v=renault]');pg.click('[data-act=startgame]');pg.wait_for_timeout(300)
     cdp=pg.context.new_cdp_session(pg);cdp.send('Emulation.setCPUThrottlingRate',{'rate':rate})
     for key in keys:

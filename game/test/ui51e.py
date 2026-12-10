@@ -1,8 +1,9 @@
 # 0.51, этап 10: в настройках — «Что сейчас звучит» (список и «Скопировать»); плейлист отодвигает слышанное в конец.
 # python3 game/test/ui51e.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os
-out = '/home/claude/work/ui51e/'
+out = OUT('ui51e')
 os.makedirs(out, exist_ok=True)
 fails = 0
 def ok(c, m):
@@ -15,7 +16,7 @@ with sync_playwright() as p:
     pg.set_default_timeout(120000)
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route(lambda u: not u.startswith('file:'), lambda r: r.abort())
-    pg.goto('file:///home/claude/avtoimperia/docs/index.html'); pg.wait_for_timeout(1500)
+    pg.goto(GAME_URL); pg.wait_for_timeout(1500)
     js = lambda s, a=None: pg.evaluate(s, a) if a is not None else pg.evaluate(s)
     js("localStorage.removeItem('avt-mushist');demoStop();hideMainMenu();newGame('ford','us','Форд Мотор','normal','Модель V');try{sagaStop();}catch(_){};G.pending=[];for(let i=0;i<8;i++)try{closePaper();}catch(_){}")
     js("try{auInit();}catch(_){};musBuild(true)"); pg.wait_for_timeout(1500)

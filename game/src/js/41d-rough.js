@@ -86,7 +86,7 @@ function potImpact(c,trk,p,dep,side,sp){const ai=!(c.player&&R.mode==='drive');i
   if(sp>16&&k>0.8&&!kids&&Math.random()<0.0022*(sp-14)*k*(ai?0.5:1)){const wk=(sg>0?0:1)+(Math.random()<0.65?0:2);
     if(!c.tp[wk]){twPunct(c,wk,trk,'hole');if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'КОЛЕСО ПРОБИТО В ЯМЕ: '+TW_NM[wk].toUpperCase()+'!',1.8);}}
   c.jolt=Math.min(1.6,(c.jolt||0)+0.3+0.35*e);c.joltSide=sg;c.potN=(c.potN||0)+1;
-  if(me){R.shake=Math.max(R.shake||0,Math.min(0.9,0.1+0.22*e));try{if(c.player&&navigator.vibrate&&e>0.5)navigator.vibrate(Math.min(90,18*e));}catch(_){}}}
+  if(me){R.shake=Math.max(R.shake||0,Math.min(0.9,0.1+0.22*e));try{if(c.player&&navigator.vibrate&&e>0.5)navigator.vibrate(Math.min(90,18*e));}catch(_){errQuiet(_);}}}
 /* ---------- звук и тряска: что сейчас под колёсами ---------- */
 // Пестрота покрытия вдоль пути (0…1): свежий щебень, укатанный грунт, заплаты — шорох шин меняется на ходу
 function roughTex(trk,s){const G=trk.rg,sd=G?G.seed:1;return clamp(rgNz(s/23,0.5,sd+11)*0.7+rgNz(s/6.7,1.5,sd+13)*0.3,0,1);}

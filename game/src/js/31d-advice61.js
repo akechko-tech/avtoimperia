@@ -6,12 +6,12 @@
    Прогноз на три года — те же таблицы на три года вперёд (без войн и кризисов, которые игра не обещает). */
 function advMarkets(s){return [s.country].concat(Object.keys(COUNTRIES).filter(c=>c!==s.country&&dealerCount(s,c)>0&&!warCut(s,c)));}
 function advSeg(s,g){const home=s.country,C=advMarkets(s),at=dy=>Object.assign({},s,{y:s.y+dy});let tot=0,est=0,fut=0;
-  C.forEach(c=>{let a=0,b=1,gh=0;try{a=segAnnual(c,g,s)||0;b=brandsN(c,g,s)||1;gh=ghostShare(c,g,s)||0;}catch(_){}const r=c===home?Math.max(reachOf(s,c),0.15):reachOf(s,c);
+  C.forEach(c=>{let a=0,b=1,gh=0;try{a=segAnnual(c,g,s)||0;b=brandsN(c,g,s)||1;gh=ghostShare(c,g,s)||0;}catch(_){errQuiet(_);}const r=c===home?Math.max(reachOf(s,c),0.15):reachOf(s,c);
     tot+=a;est+=a*(1-gh)*r/(b+1);try{fut+=segAnnual(c,g,at(3))||0;}catch(_){fut+=a;}});
   const mine=(s.models||[]).filter(m=>segOf(m)===g&&(m.status==='prod'||m.status==='sale')),L=s.last&&s.last.mk&&s.last.mk[home],z=L&&((L.segs||{})[g]||(L.msegs||{})[g]),
     share=z&&(z.size+z.you)>0?z.you/(z.size+z.you):0,price=prefP(g,home,s);
   // ваша маржа в классе — по вашим же моделям (цена дома минус себестоимость)
-  const mg=L=>{let p=0,c=0;L.forEach(m=>{try{const P=m.price||0,u=unitCost(m,s);if(P>0&&u>0){p+=P;c+=u;}}catch(_){}});return p>0?clamp((p-c)/p,-0.5,0.8):null;};
+  const mg=L=>{let p=0,c=0;L.forEach(m=>{try{const P=m.price||0,u=unitCost(m,s);if(P>0&&u>0){p+=P;c+=u;}}catch(_){errQuiet(_);}});return p>0?clamp((p-c)/p,-0.5,0.8):null;};
   const margin=mg(mine);   // только по своим моделям этого класса: чужой класс своей маржой не меряем
   return {g,name:(typeof KIND_NAME!=='undefined'&&KIND_NAME[g])||SEG[g].name,tot,home:segAnnual(home,g,s)||0,est,fut,grow:tot>0?fut/tot-1:0,brands:brandsN(home,g,s)||1,price,mine:mine.length,share,rev:est*price,margin,nC:C.length};}
 function advList(s){const G_=[];CARSEG.forEach(g=>{if(g!=='sport'||(typeof sportAny==='function'?sportAny(s):true))G_.push(g);});G_.push('truck');
@@ -22,10 +22,10 @@ function advList(s){const G_=[];CARSEG.forEach(g=>{if(g!=='sport'||(typeof sport
   return L.sort((a,b)=>b.rev-a.rev);}
 // что в моде: доля закрытых кузовов и тормозов на все колёса у покупателя (те же таблицы, что штрафуют устаревшую машину), свежие детали
 function advFashion(s){const t=yf(s),k=s.country==='us'?'us':'eu',out=[];
-  try{const sh=tabAt(CLOSED_SH[k],t);if(sh>=0.05&&sh<0.85)out.push(`закрытый кузов берут ${Math.round(sh*100)} % покупателей${sh>=0.5?' — открытая машина теряет продажи':''}`);else if(sh>=0.85)out.push('закрытый кузов — норма: открытую машину берут только как спортивную');}catch(_){}
-  try{const fb=tabAt(FWB_SH[k],t);if(fb>=0.05&&fb<0.85)out.push(`тормоза на все колёса — у ${Math.round(fb*100)} % новых машин`);else if(fb>=0.85)out.push('тормоза только на задние колёса покупатель уже не берёт');}catch(_){}
+  try{const sh=tabAt(CLOSED_SH[k],t);if(sh>=0.05&&sh<0.85)out.push(`закрытый кузов берут ${Math.round(sh*100)} % покупателей${sh>=0.5?' — открытая машина теряет продажи':''}`);else if(sh>=0.85)out.push('закрытый кузов — норма: открытую машину берут только как спортивную');}catch(_){errQuiet(_);}
+  try{const fb=tabAt(FWB_SH[k],t);if(fb>=0.05&&fb<0.85)out.push(`тормоза на все колёса — у ${Math.round(fb*100)} % новых машин`);else if(fb>=0.85)out.push('тормоза только на задние колёса покупатель уже не берёт');}catch(_){errQuiet(_);}
   if(t>=1926)out.push('яркая окраска продаёт (кроме люкса и грузовиков)');
-  const fresh=[];[[BODIES,'кузов'],[ENGINES,'мотор'],[GEARBOX,'коробка'],[BRAKES,'тормоза'],[CHASSIS,'шасси']].forEach(([A,nm])=>{try{unlockedP(A,s).filter(x=>x.y>=s.y-3&&x.y<=s.y&&!x.truck&&!x.own).slice(-2).forEach(x=>fresh.push(`${nm} «${x.name}» (${x.y})`));}catch(_){}});
+  const fresh=[];[[BODIES,'кузов'],[ENGINES,'мотор'],[GEARBOX,'коробка'],[BRAKES,'тормоза'],[CHASSIS,'шасси']].forEach(([A,nm])=>{try{unlockedP(A,s).filter(x=>x.y>=s.y-3&&x.y<=s.y&&!x.truck&&!x.own).slice(-2).forEach(x=>fresh.push(`${nm} «${x.name}» (${x.y})`));}catch(_){errQuiet(_);}});
   return {lines:out,fresh:fresh.slice(-5)};}
 function advHTML(s){let L=[];try{L=advList(s);}catch(e){console.warn('adv',e);}if(!L.length)return '';const F=advFashion(s),war=typeof isWar==='function'&&isWar(s.y,s.m,s.country),b=L[0];
   const row=x=>`<button class="krow" data-act="kkind" data-v="${x.g}"><b>${esc(x.name)}</b>

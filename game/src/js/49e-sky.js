@@ -3,7 +3,7 @@
    ночью горят фары и окна. Смена погоды — плавный переход между двумя фото неба и светом разных настроений. */
 function r3dEnvMood(m){const C=R3.envM||(R3.envM={});if(C[m])return C[m];const W=Object.assign({},R3.W,{mood:m,rain:m==='overcast'});return C[m]=r3dEnvBase(R3.T,W);}
 function r3dSkyWant(m){const tx=G3.cache&&G3.cache.tx;if(!tx||!m)return null;if(tx.sky[m])return tx.sky[m];const L=R3.skyLoading||(R3.skyLoading={});
-  if(!L[m]){L[m]=1;try{texSky(m).catch(()=>{});}catch(_){}}return null;}
+  if(!L[m]){L[m]=1;try{texSky(m).catch(()=>{});}catch(_){errQuiet(_);}}return null;}
 function r3dSkyRot(m,th){const S=TX.D&&TX.D.sky&&TX.D.sky[m];return S?((S.sun[0]/360-th/6.2832+10)%1):0;}
 // заранее — все небеса, что понадобятся по сценарию (погода и сумерки)
 function r3dSkyPreload(){const S=R.scn;if(!S||!S.wxP)return;const ms=new Set(S.wxP.map(x=>x[1]));

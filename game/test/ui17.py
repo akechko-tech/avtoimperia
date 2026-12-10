@@ -1,5 +1,6 @@
 # 0.17: новая игра → фильм о герое (глава 1) → вкладка «Империя» (наследие, титулы, вызовы, фильм)
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/'
 pion=sys.argv[1] if len(sys.argv)>1 else 'ford'
@@ -7,7 +8,7 @@ vp=(sys.argv[2] if len(sys.argv)>2 else '412x860').split('x')
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':int(vp[0]),'height':int(vp[1])},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('console: '+m.text) if m.type=='error' and 'TUNNEL' not in m.text else None)
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(500)
+    pg.goto(DIST_URL);pg.wait_for_timeout(500)
     pg.screenshot(path=out+'u17_menu.png')
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v='+{'benz':'de','maybach':'de','lanchester':'uk','bugatti':'fr','peugeot':'fr','durant':'us','rolls':'uk','renault':'fr','olds':'us','agnelli':'it'}.get(pion,'us')+']');pg.click(f'[data-act=pion][data-v={pion}]');pg.click('[data-act=startgame]');pg.wait_for_timeout(500)
     # газеты вступления — закрываем, пока не пойдёт фильм

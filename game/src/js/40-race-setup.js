@@ -36,7 +36,7 @@ function teamCount(s,entries){let c=0,m=0;(entries||[]).forEach(e=>{if(entryIsMo
 // 0.51 (повторный отзыв автора): у автобусов теперь свой кузов в 3D, у санитарной, почтовой, такси и штабной — фургон и автомобиль:
 // их в гонки записывать можно. Без своего вида остались тракторы, бронеавтомобиль и танк — они по-прежнему не записываются.
 const RACE_NO={tractor:1,crawler:1,armored:1,ltank:1};
-function raceKindOk(m){return isMoto(m)||!RACE_NO[bodyKind(byId(BODIES,m.b))];}
+function raceKindOk(m){return isMoto(m)||(!RACE_NO[bodyKind(byId(BODIES,m.b))]&&!milOnly(m));}   // 0.80 (8.38): военные виды 0.61 — танк, БТР, БМП, самоходка — в гонки не идут
 function raceCarsFor(s,rc){const mo=raceMoto(rc),noF=typeof formulaNeed==='function'&&formulaNeed(s,rc);/* 0.74: в Гран-при по формуле автомобиль допускают только формульный */return s.models.filter(m=>m.status==='prod'&&(!isMoto(m)||mo)&&raceKindOk(m)&&(isMoto(m)||!noF));}
 // 0.33: менеджер команды выставляет машины; мотоциклы — когда машин нет (у мотомастерской), и тогда шансы и призы — по классу мотоциклов
 function mgrCarsFor(s,rc){const L=raceCarsFor(s,rc),c=L.filter(m=>!isMoto(m));return c.length?c:L;}
@@ -63,7 +63,7 @@ function openRaceSetup(key){
   if(!raceCarsFor(s,rc).length&&typeof formulaNeed==='function'&&formulaNeed(s,rc)){toast(formulaNeedTxt(s,rc));return;}
   if(!raceCarsFor(s,rc).length){toast(s.models.some(m=>m.status==='prod'&&!raceKindOk(m))&&!s.models.some(m=>m.status==='prod'&&raceKindOk(m)&&!isMoto(m))?'Тракторы, бронеавтомобиль и танк в гонки не записывают':s.models.some(m=>m.status==='prod')?'В этой гонке едут только автомобили':'Нет машин в производстве');return;}
   // пока игрок выбирает машины и пилотов — фото-материалы гонки уже грузятся
-  try{texPrefetch();}catch(_){}
+  try{texPrefetch();}catch(_){errQuiet(_);}
   if(!RS||RS.key!==key)RS={key,entries:[defaultEntry(s,rc,[])],open:0,mode:'drive',more:false};
   renderRaceSetup();
 }
@@ -96,7 +96,7 @@ function renderRaceSetup(keepScroll){
         <div class="stat-grid"><div><span>Скорость</span><b>${Math.round(st.vmax*3.6)} км/ч</b></div><div><span>Разгон</span><b>${accText(st)}</b></div>
         <div><span>Мощность</span><b>${Math.round(st.hp)} л.с. · ${st.kg} кг</b></div><div><span>Тормоза</span><b>${brakeName(st.brk)}</b></div>
         <div><span>Надёжность</span><b>${Math.round(st.rel*100)}% · финиш ≈${Math.round(fc*100)}%</b></div><div><span>Ресурс шин</span><b class="${life<rc.km?'warn':''}">≈${fmtN(life)} км из ${fmtN(rc.km)}</b></div></div></div>
-      ${st.mech?(typeof injOf==='function'&&injOf(s,'mech')?`<p class="small warn" style="margin-top:6px">Механик команды в больнице до ${miDate(injOf(s,'mech').until)} — едет запасной: читает легенду, но чинит медленнее.</p>`:'<p class="small muted" style="margin-top:6px">В машине едет механик: он читает легенду трассы, чинит поломки и меняет колёса прямо на трассе.</p>'):''}
+      ${st.mech?(typeof injOf==='function'&&injOf(s,'mech')?`<p class="small warn" style="margin-top:6px">Механик команды в больнице ${miDateTill(injOf(s,'mech').until)} — едет запасной: читает легенду, но чинит медленнее.</p>`:'<p class="small muted" style="margin-top:6px">В машине едет механик: он читает легенду трассы, чинит поломки и меняет колёса прямо на трассе.</p>'):''}
       ${adviceHTML(rc,e,md,st,s,i)}
       <div class="label" style="margin-top:10px">Пилот</div><div class="chips">
         ${!taken.includes('me')?(meOut(s)?'':chip('me','Вы за рулём',PIONEERS[s.pioneer].name+' · мастерство '+Math.round(pioSk(s)*100))):''}
@@ -105,7 +105,11 @@ function renderRaceSetup(keepScroll){
         ${RS.more?pool.map(x=>chip(x.id,x.n,`мастерство ${Math.round(x.sk*100)} · на гонку ${money(driverRaceFee(x,s))}`)).join(''):''}
         ${pool.length?`<button class="chip" data-act="rMore">${RS.more?'Свернуть список':'Пригласить пилота на гонку ▾'}<small>${RS.more?'оставить выбранного':`свободных в ${rc.y}: ${pool.length}`}</small></button>`:''}
       </div>
-      ${(()=>{const out=[];if(meOut(s))out.push('вы — '+injNote(s,'me'));own.forEach(x=>{if(drvOut(s,x.id))out.push(x.n+' — '+injNote(s,x.id));});return out.length?`<p class="small muted" style="margin-top:4px">Не могут ехать: ${esc(out.join('; '))}.</p>`:'';})()}
+      ${(()=>{const out=[];if(meOut(s))out.push('вы — '+injNote(s,'me'));own.forEach(x=>{if(drvOut(s,x.id))out.push(x.n+' — '+injNote(s,x.id));});const none=(taken.includes('me')||meOut(s))&&!own.some(x=>!drvOut(s,x.id)&&!taken.includes(x.id))&&!pool.length&&!(d&&d.id);
+        return (out.length?`<p class="small muted" style="margin-top:4px">Не могут ехать: ${esc(out.join('; '))}.</p>`:'')
+          +(none?`<div style="margin-top:8px;padding:8px 10px;border:1px dashed var(--warn);border-radius:8px"><p class="small"><b>Посадить в эту машину некого.</b> Свободных пилотов в ${rc.y} году нет, свои — в больнице или уже в других машинах заявки.</p>
+            <p class="small" style="margin-top:4px">Что можно сделать: нанять пилота на сезон вместо того, кто лечится; ехать меньшим числом машин — снять этот экипаж; или отказаться от гонки.</p>
+            <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="rTeam">К команде: нанять пилота</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Снять этот экипаж</button>`:''}</div></div>`:'');})()}
       ${d&&d.id?`<div class="row" style="margin-top:6px;gap:10px;justify-content:flex-start">${drvPhoto(d)}<p class="small muted" style="flex:1">${esc(d.note||'')} <button class="linkbtn" data-act="drvBio" data-k="${d.id}">История ▸</button></p></div>`:''}
       ${e.drv==='me'&&(PIO_RACE[s.pioneer]||{}).note?`<p class="small muted" style="margin-top:6px">${esc(PIONEERS[s.pioneer].name)} за рулём: ${esc(PIO_RACE[s.pioneer].note)}${pioRacer(s)?'':' Опытный пилот проедет быстрее — а в режиме «за рулём» его машину ведёте вы.'}</p>`:''}
       ${e.prep===3&&typeof formulaCar==='function'&&formulaCar(s,rc.y)?`<div class="carbox" style="margin-top:10px">${carArt(md,{prep:3,y:rc.y,num:i+1})}</div><p class="small" style="margin-top:4px">🏎 В заявке — формульная машина <b>${esc(formulaName(s,formulaAt(rc.y)))}</b>: одноместная, открытые колёса${formulaLv(s,rc.y)?`, доводок ${formulaLv(s,rc.y)}`:''}. Ниже выбирается модель, с которой взяты мотор и узлы.</p>`:''}
@@ -121,7 +125,7 @@ function renderRaceSetup(keepScroll){
     ${champs.length||gb?`<div class="tags">${champs.map(c=>`<span class="pill warn">${esc(c)}</span>`).join('')}${gb?'<span class="pill good">Кубок наций: до 3 машин от страны</span>':''}</div>`:''}
     ${photoHTML(rc.img)}${rc.hist?`<div class="hist">${esc(rc.hist)}</div>`:''}
     ${scnSetupHTML(rc)}
-    ${(()=>{const rid=raceReelId(rc);if(rid)try{reelUnlock(s,rid);}catch(_){}return raceSetupMapHTML(s,rc);})()/* 0.60: вместо ролика хроники — схема трассы (40e-setupmap.js); ролик открыт в «Империи» */}
+    ${(()=>{const rid=raceReelId(rc);if(rid)try{reelUnlock(s,rid);}catch(_){errQuiet(_);}return raceSetupMapHTML(s,rc);})()/* 0.60: вместо ролика хроники — схема трассы (40e-setupmap.js); ролик открыт в «Империи» */}
     ${rc.match?matchSetupHTML(rc,s):`<p class="small muted" style="margin-top:8px">👥 ${esc(privRule(rc).txt)}</p>`}
     ${s.chal&&s.chal.acc&&s.chal.type==='race'&&s.chal.rk===rc.key?`<p class="small warn" style="margin-top:6px">⚔️ Вызов принят: ваша лучшая машина должна финишировать выше лучшей машины ${esc(s.chal.mq)}. Пари — ${money(s.chal.stake)}.</p>`:''}
     <div class="label" style="margin-top:16px">${rc.match?'Ваша машина и пилот':'Команда · '+teamHd}</div>
@@ -181,6 +185,7 @@ Object.assign(RACE_ACT,{
     e[k]=k==='drv'?d.v:k==='tyre'?d.v:+d.v;if(k==='drv'&&d.v==='me')RS.mode='drive';renderRaceSetup(true);},
   rAdd:d=>{const rc=raceByKey(RS.key);if(!rc||rc.match)return;const R=raceRule(rc),TC=teamCount(G,RS.entries),kind=d&&d.k==='moto'?'moto':'car';
     if(kind==='moto'?TC.m>=R.motos:TC.c>=R.cars)return;const e=defaultEntry(G,rc,RS.entries.map(x=>x.drv),kind);if(!e.car)return;RS.entries.push(e);RS.open=RS.entries.length-1;renderRaceSetup(true);},
+  rTeam:()=>{closeSheet();tab='race';try{if(typeof subSet==='function')subSet(G,'race','team');}catch(e){errQuiet(e);}TEAM_FREE=true;render();try{const el=document.getElementById('sec-team');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){errQuiet(e);}},   // 0.80 (8.38, п. 4): из заявки — к команде, нанять пилота
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
   raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(s.cash<tot.total||RS.entries.some(e=>!e.drv))return;

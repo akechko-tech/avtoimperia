@@ -1,8 +1,9 @@
 # 0.51, этап 8: главное в газете — крупно под заголовком; мелкая новость ложится в «Заметки месяца»; необязательное предложение —
 # строка в советах, а не окно; до первого хода газета ничего не прячет.  python3 game/test/ui51c.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os, json
-out = '/home/claude/work/ui51c/'
+out = OUT('ui51c')
 os.makedirs(out, exist_ok=True)
 fails = 0
 def ok(c, m):
@@ -15,7 +16,7 @@ with sync_playwright() as p:
     pg.set_default_timeout(120000)
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route(lambda u: not u.startswith('file:'), lambda r: r.abort())
-    pg.goto('file:///home/claude/avtoimperia/docs/index.html'); pg.wait_for_timeout(1500)
+    pg.goto(GAME_URL); pg.wait_for_timeout(1500)
     js = lambda s, a=None: pg.evaluate(s, a) if a is not None else pg.evaluate(s)
     js("demoStop();hideMainMenu();newGame('ford','us','Форд Мотор','normal','Модель V');try{sagaStop();}catch(_){}")
     # до первого хода: вступление — окнами, в заметках пусто

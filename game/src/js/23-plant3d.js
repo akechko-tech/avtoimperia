@@ -150,7 +150,7 @@ function plantHTML(s){if(typeof plgOK==='function'&&plgOK()){let inner='';if(!PL
     return `<div class="plant3d${PLG.ready?' live':''}" id="plantBox">${inner}</div>`;}
   try{const inner=plantInner2d(s);return inner?`<div class="plant3d">${inner}</div>`:factorySVG(s);}catch(e){return factorySVG(s);}}
 function plantInner2d(s){const key=JSON.stringify(plantState(s));let v=PLANT3D.get(key);
-  if(!v&&PLANT_LAST&&!PLANT_BUSY){PLANT_BUSY=true;v=PLANT_LAST;setTimeout(()=>{try{const nv=plantImage2d(G);PLANT_LAST=nv;const im=document.querySelector('.plant3d>img');if(im)im.src=nv.url;}catch(_){}PLANT_BUSY=false;},60);}
+  if(!v&&PLANT_LAST&&!PLANT_BUSY){PLANT_BUSY=true;v=PLANT_LAST;setTimeout(()=>{try{const nv=plantImage2d(G);PLANT_LAST=nv;const im=document.querySelector('.plant3d>img');if(im)im.src=nv.url;}catch(_){errQuiet(_);}PLANT_BUSY=false;},60);}
   else if(!v)v=PLANT_LAST&&PLANT_BUSY?PLANT_LAST:plantImage2d(s);
   if(!v)return '';PLANT_LAST=PLANT_LAST||v;if(PLANT3D.get(key))PLANT_LAST=v;
   const L=s.last,busy=L?clamp(capUtil(s),0,1):0.3,sm=busy>0.05?v.smoke.map((p,i)=>[0,1,2].map(k=>`<i class="pl-smoke" style="left:${p[0].toFixed(1)}%;top:${p[1].toFixed(1)}%;animation-delay:-${(k*1.1+i*0.4).toFixed(2)}s;--s:${(0.8+busy*0.6).toFixed(2)}"></i>`).join('')).join(''):'';
@@ -158,10 +158,10 @@ function plantInner2d(s){const key=JSON.stringify(plantState(s));let v=PLANT3D.g
   return `<img src="${v.url}" alt="Завод компании">${sm}${car}`;}
 // Машина едет по улице перед заводом: путь задан числами (анимация через Web Animations — без CSS-переменных в keyframes)
 function plantAnim(){document.querySelectorAll('.pl-car[data-r]').forEach(el=>{const r=el.dataset.r.split(',').map(Number);if(r.length<4||!el.animate)return;
-  try{el.animate([{left:r[0]+'%',top:r[1]+'%'},{left:r[2]+'%',top:r[3]+'%'}],{duration:14000,iterations:Infinity,delay:-(Date.now()%14000)});}catch(_){}});
+  try{el.animate([{left:r[0]+'%',top:r[1]+'%'},{left:r[2]+'%',top:r[3]+'%'}],{duration:14000,iterations:Infinity,delay:-(Date.now()%14000)});}catch(_){errQuiet(_);}});
   try{if(typeof plgMount==='function')plgMount();}catch(e){console.warn('plant live',e);}}
 // Картинка завода для кинохроники и газеты: кадр живой сцены, если она уже есть, иначе — рисованная
-function plantImage(s){try{const u=typeof plgStill==='function'?plgStill(s):null;if(u)return {url:u};}catch(e){}return plantImage2d(s);}
+function plantImage(s){try{const u=typeof plgStill==='function'?plgStill(s):null;if(u)return {url:u};}catch(e){errQuiet(e);}return plantImage2d(s);}
 function plantImage2d(s){const S=plantState(s),key=JSON.stringify(S);let v=PLANT3D.get(key);if(v)return v;
   const W=720,H=330,yaw=0.5,pitch=0.43,cv=mkCanvas(W,H),g=cv.getContext('2d'),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   const winter=S.sea==='w',autumn=S.sea==='a',rnd=mulberry32(hashStr(key));

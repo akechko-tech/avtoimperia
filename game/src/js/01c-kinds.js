@@ -49,6 +49,9 @@ const KIND_NEW={bus:{n:'Городской автобус'},coach:{n:'Между
   staff:{n:'Штабной автомобиль'},mamb:{n:'Военно-санитарный'},armored:{n:'Бронеавтомобиль'},ltank:{n:'Лёгкий танк'}};
 function kindGroup(kind){for(const g in KIND_GRP)if(KIND_GRP[g].kinds.includes(kind))return g;return 'car';}
 function kindIsNew(kind){return !!KIND_NEW[kind];}
+// 0.80 (8.38, 8.40, 8.44): военная техника — броневик, танки, БТР, БМП, самоходка, штабная и санитарная машина — продаётся только армии:
+// не выходит на гонки, не ставится на автосалон, не идёт в гражданские пари и пробеги
+function milOnly(m){const b=m&&byId(BODIES,m.b);return !!(b&&b.mil);}
 // Эталон соперников для новых видов: год, прототип из истории, детали (кузов — свой). С ним покупатель сравнивает вашу машину
 Object.assign(RIVAL_CAR,{
   bus:[[1905,'Milnes-Daimler',{e:'e3',g:'g2',c:'c3',k:'k2',b:'b14',w:'w1'}],[1910,'LGOC B-type',{e:'e4',g:'g5',c:'c4',k:'k2',b:'b14',w:'w1'}],[1920,'AEC K-type',{e:'e14',g:'g6',c:'c4',k:'k2',b:'b14',w:'w1'}],[1925,'Leyland Titan',{e:'e7',g:'g6',c:'c5',k:'k3',b:'b14',w:'w8'}]],

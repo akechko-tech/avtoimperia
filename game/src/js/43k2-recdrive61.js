@@ -47,17 +47,17 @@ function recAssist(me,D,dt){const T=R.trk,i=clamp(me.idx|0,0,T.n-1),tg=T.T[i],N=
   const y0=Math.atan2(tg[0],tg[1]),s=clamp(me.steer||0,-1,1),eT=s*Math.min(6/Math.max(v,1),0.12);
   let err=me.yaw-y0;err=Math.atan2(Math.sin(err),Math.cos(err));
   me.yaw=y0+err+(eT-err)*Math.min(1,dt*6);me.r*=1-Math.min(1,dt*8);me.vy*=1-Math.min(1,dt*5);me.delta=0;
-  const g=D.gusts[D.gi];if(g&&me.prog>=g.p){if(!g.t0){g.t0=R.time;try{const bch=T.cfg.terr==='beach';rMsg(g.w<0?(bch?'ПОРЫВ С МОРЯ — СНОСИТ К ДЮНАМ!':'ПОРЫВ ВЕТРА — СНОСИТ ВПРАВО!'):(bch?'ПОРЫВ С БЕРЕГА — СНОСИТ К ВОДЕ!':'ПОРЫВ ВЕТРА — СНОСИТ ВЛЕВО!'),1.6);}catch(_){}}
+  const g=D.gusts[D.gi];if(g&&me.prog>=g.p){if(!g.t0){g.t0=R.time;try{const bch=T.cfg.terr==='beach';rMsg(g.w<0?(bch?'ПОРЫВ С МОРЯ — СНОСИТ К ДЮНАМ!':'ПОРЫВ ВЕТРА — СНОСИТ ВПРАВО!'):(bch?'ПОРЫВ С БЕРЕГА — СНОСИТ К ВОДЕ!':'ПОРЫВ ВЕТРА — СНОСИТ ВЛЕВО!'),1.6);}catch(_){errQuiet(_);}}
     const ph=(R.time-g.t0)/g.dur;if(ph>=1)D.gi++;else{const w=g.w*Math.sin(Math.PI*ph);me.x+=N[0]*w*dt;me.z+=N[1]*w*dt;}}}
 function recTick(dt){const D=R&&R.rec,me=R&&(R.me||R.team[0]);if(!D||!me||R.t<=0)return;const v=Math.max(0,me.vx),p=me.prog,pp=D.pp===undefined?p:D.pp;D.pp=p;
   if(v>D.vMax)D.vMax=v;
-  if(me.player&&R.mode==='drive'&&me.fin===null&&!me.dnf&&v>3)try{recAssist(me,D,dt);}catch(_){}
-  if(D.failAt>0&&p>=D.failAt&&!me.dnf&&me.fin===null){D.failAt=-1;D.broke=1;me.dnf='мотор';me.thr=0;try{rMsg('МОТОР НЕ ВЫДЕРЖАЛ!',3);}catch(_){}return;}
-  if(D.tIn===null&&p>=D.p0){D.tIn=R.time-(p-D.p0)/Math.max(1,v);D.vIn=v;if(R.mode!=='sim')try{rMsg((D.trap<1500?'МЕРНЫЙ КИЛОМЕТР':'МЕРНАЯ МИЛЯ')+': ХРОНОМЕТР ПОШЁЛ!',2.2);}catch(_){}}
+  if(me.player&&R.mode==='drive'&&me.fin===null&&!me.dnf&&v>3)try{recAssist(me,D,dt);}catch(_){errQuiet(_);}
+  if(D.failAt>0&&p>=D.failAt&&!me.dnf&&me.fin===null){D.failAt=-1;D.broke=1;me.dnf='мотор';me.thr=0;try{rMsg('МОТОР НЕ ВЫДЕРЖАЛ!',3);}catch(_){errQuiet(_);}return;}
+  if(D.tIn===null&&p>=D.p0){D.tIn=R.time-(p-D.p0)/Math.max(1,v);D.vIn=v;if(R.mode!=='sim')try{rMsg((D.trap<1500?'МЕРНЫЙ КИЛОМЕТР':'МЕРНАЯ МИЛЯ')+': ХРОНОМЕТР ПОШЁЛ!',2.2);}catch(_){errQuiet(_);}}
   if(D.tIn!==null&&D.tOut===null&&p>=D.p1){D.tOut=R.time-(p-D.p1)/Math.max(1,v);D.v=D.trap/Math.max(0.05,D.tOut-D.tIn)*3.6;}
   if((me.fin!==null||me.dnf)&&!D.end){D.end=1;R.replayed=1;if(R.endT!==undefined)R.endT=Math.min(R.endT,1.6);}
   else if(D.end===1&&R.endT!==undefined){D.end=2;R.endT=Math.min(R.endT,1.6);}
-  if(R.mode!=='sim'&&D.tIn===null&&!D.said.h&&p>D.p0-Math.max(400,v*4)){D.said.h=1;try{rMsg('ВПЕРЕДИ ФЛАГИ — '+(D.trap<1500?'МЕРНЫЙ КИЛОМЕТР':'МЕРНАЯ МИЛЯ'),2);}catch(_){}}}
+  if(R.mode!=='sim'&&D.tIn===null&&!D.said.h&&p>D.p0-Math.max(400,v*4)){D.said.h=1;try{rMsg('ВПЕРЕДИ ФЛАГИ — '+(D.trap<1500?'МЕРНЫЙ КИЛОМЕТР':'МЕРНАЯ МИЛЯ'),2);}catch(_){errQuiet(_);}}}
 function recRunOutcome(quit){const D=R&&R.rec,me=R&&(R.me||R.team[0]);if(!D||!me)return null;
   const crash=!!(me.dnf&&!D.broke)&&((me.dmg||0)>=60||/авар|разбит|удар|перевер|ранен|обрыв/i.test(String(me.dnf)));
   if(D.v>0&&!me.dnf)return {played:1,v:Math.round(D.v*10)/10,vMax:Math.round(D.vMax*3.6)};
@@ -75,7 +75,7 @@ function recDrive(s,k){if(!REC_DRV[k]||recCan(s,k))return false;const sp=recRunS
   try{startRace({rc:recRunRc(s,k,sp,ctx),mode:'drive',entries:[{drv:'me',md:sp.md,prep:sp.prep,tyre:'hard',gear:1}]});REC_CTX=ctx;return true;}
   catch(e){console.warn('recDrive',e);REC_CTX=null;s.recRun=null;recEnd(s,ctx,recRoll(ctx));return false;}}
 let REC_CTX=null;
-function recAfterRace(rc,o,quit){const s=G;if(!s)return;try{closeSheet();}catch(_){}const ctx=REC_CTX;REC_CTX=null;s.recRun=null;
+function recAfterRace(rc,o,quit){const s=G;if(!s)return;try{closeSheet();}catch(_){errQuiet(_);}const ctx=REC_CTX;REC_CTX=null;s.recRun=null;
   if(!ctx){render();return;}
   if(!o||(o.res==='dnf'&&o.quit)){// сошли с прямой сами: попытка засчитана, машина цела
     pushEvent({own:1,noArt:1,kicker:'Попытка рекорда',title:`${ctx.C.n}: заезд прерван`,deck:`«${ctx.E.name}» · ${ctx.where}`,
@@ -84,5 +84,5 @@ function recAfterRace(rc,o,quit){const s=G;if(!s)return;try{closeSheet();}catch(
   if(ctx.k==='h24'&&o.res!=='dnf'&&Math.random()>clamp(0.5+0.5*ctx.E.rel,0.3,0.97))o={res:'dnf',crash:false};
   const out=recEnd(s,ctx,o.res==='dnf'?{res:'dnf',crash:!!o.crash}:{v:o.v});
   if(o.inj||o.mInj)try{injApply(s,rc,[{you:true,drvId:'me',drv:meName(s),name:s.company,label:ctx.E.name,inj:o.inj,mInj:o.mInj}]);}catch(e){console.warn('recInj',e);}
-  try{if(out&&out.res==='rec')celebrate('Мировой рекорд!',`${fmtN(out.v)} ${ctx.C.un} · ${ctx.where}`,'🏁','duel');}catch(_){}
+  try{if(out&&out.res==='rec')celebrate('Мировой рекорд!',`${fmtN(out.v)} ${ctx.C.un} · ${ctx.where}`,'🏁','duel');}catch(_){errQuiet(_);}
   save();render();}

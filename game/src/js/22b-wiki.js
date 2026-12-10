@@ -40,7 +40,7 @@ function partWiki(id){return PART_WIKI[id]||null;}
 // статья с сервера: русская Википедия, потом английская; начало статьи (до 5 предложений); в телефоне — хранится
 const WK_CACHE={};
 function wkKey(w){return 'wk:'+(w[0]||'')+'|'+(w[1]||'');}
-function wikiStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
+function wikiStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){errQuiet(_);}}
 function wikiLoad(k){if(WK_CACHE[k])return WK_CACHE[k];try{const v=JSON.parse(localStorage.getItem(k)||'null');if(v)WK_CACHE[k]=v;return v;}catch(_){return null;}}
 async function wikiFetch1(lang,title){const url=`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=extracts|info&inprop=url&exintro=1&explaintext=1&exsentences=5&titles=${encodeURIComponent(title)}`;
   const r=await fetch(url,{mode:'cors'});if(!r.ok)throw new Error('http '+r.status);const j=await r.json(),P=j.query&&j.query.pages;if(!P)return null;const pg=Object.values(P)[0];if(!pg||pg.missing||!pg.extract)return null;

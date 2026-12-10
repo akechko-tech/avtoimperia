@@ -71,7 +71,7 @@ function classTrapFresh(D){return !!(CT_CACHE&&CT_CACHE.key===D.key&&D.t-CT_CACH
 function classTrap(s){const D=classTrapDue(s);if(!D)return null;const {t,act,avg,key}=D;
   if(classTrapFresh(D))return CT_CACHE.r;
   const cur=[...new Set(act.map(m=>{try{return designKind(m);}catch(_){return segOf(m);}}))],val={};
-  for(const k of CT_KINDS){if(k==='sport'&&s.y<1905)continue;try{const d=autoDesign(k,s,null,{cap:true});if(d&&d.e)val[k]=designValue(d,s,designRoom(s,k));}catch(_){}}
+  for(const k of CT_KINDS){if(k==='sport'&&s.y<1905)continue;try{const d=autoDesign(k,s,null,{cap:true});if(d&&d.e)val[k]=designValue(d,s,designRoom(s,k));}catch(_){errQuiet(_);}}
   const vc=Math.max(-Infinity,...cur.map(k=>val[k]!=null?val[k]:-Infinity));let bk=null,bv=-Infinity;
   for(const k in val)if(!cur.includes(k)&&val[k]>bv){bv=val[k];bk=k;}
   const r=bk&&bv>0&&bv>Math.max(0,vc)*1.5+Math.abs(avg)*0.25?{k:bk,v:bv,cur:cur[0],vc:isFinite(vc)?vc:0,avg}:null;
@@ -80,16 +80,16 @@ function adviceList(s){
   const T=[],L=s.last,act=s.models.filter(m=>m.status==='prod'),dev=s.models.filter(m=>m.status==='dev'),lim=debtLimit(s),home=s.country;
   const add=(p,icon,text,btn,run,tab)=>T.push({p,icon,text,btn,run,tab});
   if(s.over)return T;
-  try{const at=typeof antiTip==='function'?antiTip(s):null;if(at)add(90,'⚖️',at,null,null,'market');}catch(_){}   // 0.72: антимонопольное расследование и суд
+  try{const at=typeof antiTip==='function'?antiTip(s):null;if(at)add(90,'⚖️',at,null,null,'market');}catch(_){errQuiet(_);}   // 0.72: антимонопольное расследование и суд
   // 0.61: война — что происходит с заводом и где это видно (вместо советов «постройте цех», «снимите модель»)
   try{if(typeof w2Quiet==='function'&&w2Quiet(s)&&L&&L.milCap>0){const W=w2Of(s),ban=w2Ban(s,W);add(58,'🎖',`Завод работает на армию: за ${L.label||'месяц'} оплачено ${money(L.mil||0)}, из них сверх издержек — ${money(L.milFee||0)}.${ban?' Легковые для частных покупателей запрещены — гражданские модели ждут мира.':''}`,'Что сдано армии',()=>{tab='plant';return 'sec-mil';},'plant');}}catch(e){console.warn('war advice',e);}
   // 0.61 (слово автора: «когда происходят боевые миссии, иметь возможность в них поучаствовать… эта функция в какой-то момент исчезла»):
   // вылеты никуда не делись — они в «Небе», внизу «Гонок»; в войну помощник ведёт туда сам
   // 0.61 (ТЗ 4.4): впереди Гран-при, а формульной машины нет
-  try{const ft=typeof formulaTip==='function'?formulaTip(s):null;if(ft)add(42,'🏎',`Впереди «${ft.rc.name}» (${MONTHS[ft.rc.m]} ${ft.rc.y}), а к Гран-при допускают только формульные машины: формула — ${ft.F.d}. Это особый проект КБ.`,'К формульной машине',()=>{tab='race';return 'sec-formula';},'race');}catch(_){}
+  try{const ft=typeof formulaTip==='function'?formulaTip(s):null;if(ft)add(42,'🏎',`Впереди «${ft.rc.name}» (${MONTHS[ft.rc.m]} ${ft.rc.y}), а к Гран-при допускают только формульные машины: формула — ${ft.F.d}. Это особый проект КБ.`,'К формульной машине',()=>{tab='race';return 'sec-formula';},'race');}catch(_){errQuiet(_);}
   // 0.61 (ТЗ 3.6): доска вызовов — автор не знал, что соперника можно вызвать: совет на три месяца в году, пока есть кого вызывать
-  try{const bo=typeof boardTip==='function'?boardTip(s):null;if(bo)add(44,'⚔️',`Соперника можно вызвать на пари: «${bo.title}»${bo.stake?' — ставка '+stakeText({stake:bo.stake,x:bo.C&&bo.C.x}):''}. Выигрыш — деньги и заголовки газет, проигрыш — ставка.`,'К доске вызовов',()=>{tab='log';try{subSet(s,'log','emp');}catch(_){}return 'sec-board';});}catch(_){}
-  try{if(s.air&&s.air.lv&&typeof frMissions==='function'&&typeof airWarOn==='function'&&(typeof frWarOn==='function'?frWarOn(s):airWarOn(s.country,tNow(s)))){const M=frMissions(s).filter(m=>!frStatus(s,m)&&frModels(s,typeof frRoles==='function'?frRoles(m):FR_T[m.k].role).length),go=()=>{tab=airOnly(s)?'race':'race';try{if(typeof airSwitchOn==='function'&&airSwitchOn(s))uiLine='air';}catch(_){}return 'sec-front';};
+  try{const bo=typeof boardTip==='function'?boardTip(s):null;if(bo)add(44,'⚔️',`Соперника можно вызвать на пари: «${bo.title}»${bo.stake?' — ставка '+stakeText({stake:bo.stake,x:bo.C&&bo.C.x}):''}. Выигрыш — деньги и заголовки газет, проигрыш — ставка.`,'К доске вызовов',()=>{tab='log';try{subSet(s,'log','emp');}catch(_){errQuiet(_);}return 'sec-board';});}catch(_){errQuiet(_);}
+  try{if(s.air&&s.air.lv&&typeof frMissions==='function'&&typeof airWarOn==='function'&&(typeof frWarOn==='function'?frWarOn(s):airWarOn(s.country,tNow(s)))){const M=frMissions(s).filter(m=>!frStatus(s,m)&&frModels(s,typeof frRoles==='function'?frRoles(m):FR_T[m.k].role).length),go=()=>{tab=airOnly(s)?'race':'race';try{if(typeof airSwitchOn==='function'&&airSwitchOn(s))uiLine='air';}catch(_){errQuiet(_);}return 'sec-front';};
       if(M.length)add(57,'⚔',`Фронт: ${M.length} ${plural(M.length,'боевое задание','боевых задания','боевых заданий')} в этом месяце — ${M.map(m=>m.h?frName(m):FR_T[m.k].n.toLowerCase()).join(', ')}. Лететь можно самому.`,'К вылетам',go,'race');
       else if(airWarOn(s.country,tNow(s))&&!frModels(s,['fight','recon','bomb']).length)add(40,'⚔','Война в воздухе, а военных аэропланов в серии у вас нет: штаб даёт боевые задания тем, кто строит истребители, разведчики и бомбардировщики.','К небу',go,'race');}}catch(e){console.warn('front advice',e);}
   try{if(typeof offerAdvice==='function')offerAdvice(s,add);}catch(e){console.warn('offer advice',e);}   // 0.51, этап 8: предложения ждут здесь, а не окном
@@ -121,7 +121,7 @@ function adviceList(s){
   // Совет появляется, когда новинке от четырёх месяцев до двух лет, а снятая не раньше чем два года назад машина давала заметно больше
   // 0.60, этап 5: у совладельцев крупная доля, прибыль есть, а в кассе лежат свободные деньги — совет выкупить часть дела
   try{const A=typeof bbAdvice==='function'?bbAdvice(s):null;
-    if(A)add(62,'🤝',`Совладельцам принадлежит ${Math.round(A.k*100)}% дела: за последний год им ушло около ${money(Math.round(A.out))} дивидендов. В кассе есть свободные деньги — ${A.part?'десятую часть дела':'их последнюю долю ('+Math.round(A.st*100)+'%)'} можно выкупить за ${money(A.c)}; при нынешней прибыли это окупится за ${A.yrs<1.5?'год':Math.round(A.yrs)+' '+plural(Math.round(A.yrs),'год','года','лет')}.`,'Совладельцы',()=>{openBuyback();});}catch(_){}
+    if(A)add(62,'🤝',`Совладельцам принадлежит ${Math.round(A.k*100)}% дела: за последний год им ушло около ${money(Math.round(A.out))} дивидендов. В кассе есть свободные деньги — ${A.part?'десятую часть дела':'их последнюю долю ('+Math.round(A.st*100)+'%)'} можно выкупить за ${money(A.c)}; при нынешней прибыли это окупится за ${A.yrs<1.5?'год':Math.round(A.yrs)+' '+plural(Math.round(A.yrs),'год','года','лет')}.`,'Совладельцы',()=>{openBuyback();});}catch(_){errQuiet(_);}
   try{const t=mi(s),old=s.models.filter(m=>(m.status==='off'||m.status==='sale')&&!isMoto(m)&&m.offAt!=null&&t-m.offAt<=24&&(m.pfOff||0)>0).sort((a,b)=>b.pfOff-a.pfOff)[0],
       nw=act.filter(m=>!isMoto(m)&&t-m.launched>=4&&t-m.launched<=24&&m.revAt==null).sort((a,b)=>b.launched-a.launched)[0],now=act.reduce((a,m)=>a+(m.pf6||0),0);
     if(old&&nw&&old.offAt>=nw.launched-12&&now<old.pfOff*0.6){const back=old.status==='off';
@@ -189,7 +189,7 @@ function adviceList(s){
         if(mine){const ans=mv.k==='model'?['Новая модель',()=>openDesigner(rivalKind(mine))]:mv.k==='cut'||mv.k==='line'?['К цене модели',()=>{tab='models';setOpen('md'+mine.id,true);return 'mdc'+mine.id;}]:['Соперники',()=>openRivals(home)];
           add(52,'⚔️',`${mv.t}. Это бьёт по «${mine.name}»: ${mv.k==='model'?'перевес вашей машины сократился — нужна модель лучше':mv.k==='cut'||mv.k==='line'?'у соперника машина стала дешевле — проверьте цену':mv.k==='fin'?'у соперника машину берут в рассрочку':'имя соперника стало громче'}.`,ans[0],ans[1],'models');}}}
     // модель приносит меньше, чем стоит конторе
-    {let w=null;act.forEach(md=>{if(act.length<2)return;let O=null;try{O=modelOffice(md,s,priceFc(md,s,md.price));}catch(_){}if(O&&O.cost>Math.max(1,O.contrib)&&(!w||O.cost-O.contrib>w.O.cost-w.O.contrib))w={md,O};});
+    {let w=null;act.forEach(md=>{if(act.length<2)return;let O=null;try{O=modelOffice(md,s,priceFc(md,s,md.price));}catch(_){errQuiet(_);}if(O&&O.cost>Math.max(1,O.contrib)&&(!w||O.cost-O.contrib>w.O.cost-w.O.contrib))w={md,O};});
       if(w)add(46,'🏢',`«${w.md.name}» приносит ${money(Math.max(0,w.O.contrib))} в месяц, а держать её в линейке стоит конторе ${money(w.O.cost)}. Снимите с производства или поднимите цену.`,'К модели',()=>{tab='models';setOpen('md'+w.md.id,true);return 'mdc'+w.md.id;},'models');}
   }catch(e){console.warn('advice 0.34',e);}
   // технологии завода
@@ -216,7 +216,7 @@ function adviceList(s){
     if(pr12.length>=6&&act.length&&(rdU>rdUpkeepBase(s,s.rd.lvl)||tmU>0)&&rdU+tmU>Math.max(0,pA)*0.35&&(s.rd.lvl>1||(s.rdept||0)>0)){const lab=rdU>=tmU&&s.rd.lvl>1,pct=pA>0?Math.round((rdU+tmU)/pA*100):0;
       add(46,'✂️',`Бюро и гоночный отдел стоят ${money(rdU+tmU)} в месяц${pct?` — ${pct} % прибыли`:' при убытке'}. Содержание растёт с оборотом фирмы: ступень можно сократить и вернуть позже.`,lab?'Сократить бюро':'Сократить отдел',()=>lab?ACT.rdDown():RACE_ACT.rdeptDown(),lab?'models':'race');}}
   // 0.39: дела авиацеха — в том же списке (одна система управления для авто, мото и аэро)
-  if(airOn(s)&&typeof airAdvice==='function')try{airAdvice(s).forEach(([i,txt,b,act,k],n)=>add(80-n*6,i,txt,b,()=>{try{uiLine='air';}catch(_){}const f=ACT[act];if(f)f(act==='tab'?{t:k}:{k:String(k)});},'plant'));}catch(_){}
+  if(airOn(s)&&typeof airAdvice==='function')try{airAdvice(s).forEach(([i,txt,b,act,k],n)=>add(80-n*6,i,txt,b,()=>{try{uiLine='air';}catch(_){errQuiet(_);}const f=ACT[act];if(f)f(act==='tab'?{t:k}:{k:String(k)});},'plant'));}catch(_){errQuiet(_);}
   // 0.51, этап 9: совет, от которого игрок отказался («✕»), год не показывается; советов без кнопки не остаётся
   const H=s.tipHide||{},now=mi(s);
   return T.filter(t=>!((H[tipKey(t)]||0)>now)).sort((a,b)=>b.p-a.p);
@@ -227,7 +227,7 @@ function tipHideKey(s,k,mo){s.tipHide=s.tipHide||{};s.tipHide[k]=mi(s)+(mo||12);
 // скрыть можно всё, кроме тревог (касса, долг, закрытие завода) и предложений, ждущих ответа
 function tipCanHide(t){return t.p<85&&t.icon!=='✉';}
 // 0.51: гонки сезона одной кнопкой — строка в «Делах»: включить, бюджет на год, что команда сделала в прошлом месяце
-function raceAutoLine(s){if(!s||s.mode==='racer'||typeof raceAutoOn!=='function')return '';let cars=0;try{cars=s.models.some(m=>m.status==='prod')&&RACES.some(r=>r.y===s.y)?1:0;}catch(_){}
+function raceAutoLine(s){if(!s||s.mode==='racer'||typeof raceAutoOn!=='function')return '';let cars=0;try{cars=s.models.some(m=>m.status==='prod')&&RACES.some(r=>r.y===s.y)?1:0;}catch(_){errQuiet(_);}
   if(!cars&&!raceAutoOn(s))return '';const T=s.tmMsg&&s.tmMsg.m===mi(s)-1?s.tmMsg.list:null,on=raceAutoOn(s);
   return `<div class="row" style="margin-top:8px;align-items:center;gap:6px;flex-wrap:wrap"><span class="small">🏁 Гонки сезона: ${on?`команда участвует сама — до <b class="num">${money(s.tm.cap)}</b> в год, осталось ${money(raceAutoLeft(s))}`:'по вашей заявке'}</span>
     ${on?`<span class="btnrow" style="gap:4px"><button class="btn small" data-act="raceAutoBud" data-k="-" aria-label="Уменьшить бюджет">−</button><button class="btn small" data-act="raceAutoBud" data-k="+" aria-label="Увеличить бюджет">+</button><button class="linkbtn small" data-act="raceAutoToggle">выключить</button></span>`:`<button class="linkbtn small" data-act="raceAutoToggle">поручить команде</button>`}</div>

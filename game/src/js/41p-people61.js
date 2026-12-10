@@ -22,7 +22,7 @@ function groundTilt(c,trk){if(typeof R3==='undefined'||!R3.on||!R3.F||R3.T!==trk
   const e=1.3,h=fH(c.x,c.z),gx=(fH(c.x+e,c.z)-fH(c.x-e,c.z))/(2*e),gz=(fH(c.x,c.z+e)-fH(c.x,c.z-e))/(2*e);return {sl:Math.hypot(gx,gz),dh:trk.pts[c.idx][1]-h,gx,gz};}
 // сорвались: пока поднимают, машина съезжает по склону вниз и разворачивается (а не висит у кромки)
 function fallSlide(c,trk,dt){if(!(c.slideT>0))return;c.slideT-=dt;const G=groundTilt(c,trk);if(G.sl<0.12)return;
-  const v=8*Math.min(1,c.slideT/1.2);c.x-=G.gx/G.sl*v*dt;c.z-=G.gz/G.sl*v*dt;c.yaw+=(c.slideDir||1)*1.4*dt*Math.min(1,c.slideT);try{trackLocal(trk,c);}catch(_){}}
+  const v=8*Math.min(1,c.slideT/1.2);c.x-=G.gx/G.sl*v*dt;c.z-=G.gz/G.sl*v*dt;c.yaw+=(c.slideDir||1)*1.4*dt*Math.min(1,c.slideT);try{trackLocal(trk,c);}catch(_){errQuiet(_);}}
 // застряли за обочиной: стоим на откосе или ниже дороги и не едем — счётчик; 2,5 с — маршалы возвращают на дорогу
 function hangTick(me,T,dt){const busy=me.wait||me.pitT>0||me.svc===2||me.dnf||me.fin!==null||me.inWater===2||R.t<=2;
   const off=Math.abs(me.lat)>T.W/2+1.2,still=Math.abs(me.vx)<1.5;

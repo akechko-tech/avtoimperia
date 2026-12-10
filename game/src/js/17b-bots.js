@@ -86,7 +86,7 @@ function botMA(s,B,y){if(y<1905||y-(B.maY||0)<4||B.cash<=0||(B.acq||[]).length>=
   if(!L.length)return null;const d=L[Math.floor(Math.random()*L.length)];B.cash-=d.V;B.maY=y;s.botAcq=s.botAcq||{};s.botAcq[d.cp.n]=B.n;B.acq.push(d.cp.n);
   return {w:4,t:`${B.n} покупает ${compName(d.cp,s)}`,txt:`${B.n} купила марку ${compName(d.cp,s)} за ${money(d.V)}: её заводы и покупатели теперь в зачёте ${B.n}. Так в 1908 году Дюрант собирал General Motors из Buick, Oldsmobile и Cadillac.`};}
 // 0.60, этап 6: в заметке о ходе марка названа так, как она звалась в этот год (Laurin & Klement в 1906-м, а не Škoda)
-function botNameNow(s,B,o){try{const X=botCp(s,B),nm=X?compName(X.cp,s):B.n;if(nm&&nm!==B.n)['t','txt','deck','title'].forEach(k=>{if(typeof o[k]==='string')o[k]=o[k].split(B.n).join(nm);});}catch(_){}return o;}
+function botNameNow(s,B,o){try{const X=botCp(s,B),nm=X?compName(X.cp,s):B.n;if(nm&&nm!==B.n)['t','txt','deck','title'].forEach(k=>{if(typeof o[k]==='string')o[k]=o[k].split(B.n).join(nm);});}catch(_){errQuiet(_);}return o;}
 function botLog(B,s,txt){B.log=B.log||[];B.log.unshift({t:mi(s),txt});if(B.log.length>8)B.log.length=8;}
 // месяц ботов — после рынка и мирового итога (13-turn.js): продажи, касса, цены, один большой ход, первенства и сделки
 /* 0.61, решение автора 6 декабря: «Если компьютерный игрок проиграл, то компьютер подбирает самую сильную свободную марку без игрока
@@ -99,7 +99,7 @@ function botStrength(s,cp,c){const W=s.world,o=W&&W.co&&W.co[cp.n];let v=0;if(o)
 function botLost(s,B,X){if(!X)return true;if(typeof acqHas==='function'&&acqHas(s,B.c,X.i))return true;if(s.botAcq&&s.botAcq[X.cp.n]&&s.botAcq[X.cp.n]!==B.n)return true;
   const KN=X.cp.fk||X.cp.n;if(s.dead&&s.dead[KN]!=null&&mi(s)>=s.dead[KN])return true;if(compAlive(X.cp,s))return false;
   // марка ещё не родилась или молчит в войну — соперник ждёт, как и раньше; проиграл, только если выпуска не будет уже до конца эпохи
-  for(let y=s.y+1;y<=END_Y;y++){let v=0;try{v=compVol(X.cp,{y,m:6,country:s.country,dead:s.dead});}catch(_){}if(v>0)return false;}return true;}
+  for(let y=s.y+1;y<=END_Y;y++){let v=0;try{v=compVol(X.cp,{y,m:6,country:s.country,dead:s.dead});}catch(_){errQuiet(_);}if(v>0)return false;}return true;}
 function botFree(s){const out=[],t=tNow(s);for(const c in COMPS)COMPS[c].forEach((cp,i)=>{if(cp.imp||cp.n!==coKey(cp.n)||pkIs(cp,s)||!compAlive(cp,s))return;
     const o=s.bots[cp.n];if(o&&!o.gone&&!(o.dead&&botLost(s,o,{cp,i})))return;if(o&&o.gone)return;/* выбывшая марка соперника назад не берётся */
     if(s.botAcq&&s.botAcq[cp.n])return;if(typeof holdOf==='function'&&holdOf(s,c,i))return;if(typeof concernLive==='function'&&concernLive(s,cp.n,t)!==cp.n)return;
@@ -109,7 +109,7 @@ function botFree(s){const out=[],t=tNow(s);for(const c in COMPS)COMPS[c].forEach
   const by={};out.forEach(x=>{if(!by[x.cp.n]||x.rev>by[x.cp.n].rev)by[x.cp.n]=x;});return Object.values(by).sort((a,b)=>b.rev-a.rev);}
 function botHeir(s,B){const L=botFree(s);if(!L.length)return null;const X=L[0],N={n:X.cp.n,c:X.c,i:Object.keys(s.bots).length,cash:0,pres:{},q:{},pk:{},capK:1,rd:0,race:0,goal:'scale',log:[],xs:{},xy:{},xp:{},sh:{},acq:[],mdY:{},xpY:{},born:mi(s),firsts:0,after:B.n};
   N.cash=botHistRev(s,N)*0.3;s.bots[N.n]=N;B.gone=1;B.dead=1;B.heir=N.n;const nm=compName(X.cp,s);
-  botLog(N,s,`Занял место выбывшей марки «${B.n}».`);try{addLog(`Живой соперник «${B.n}» выбыл. Его место заняла «${nm}» — сильнейшая из марок, за которую никто не играл.`,'warn');}catch(_){}
+  botLog(N,s,`Занял место выбывшей марки «${B.n}».`);try{addLog(`Живой соперник «${B.n}» выбыл. Его место заняла «${nm}» — сильнейшая из марок, за которую никто не играл.`,'warn');}catch(_){errQuiet(_);}
   return {B:N,w:3,t:`«${nm}» — новый живой соперник`,txt:`Марка «${B.n}» выбыла из игры. Её место среди живых соперников заняла «${nm}» — сильнейшая из свободных марок: теперь она строит заводы, выходит на чужие рынки и борется за категории, как и вы.`};}
 function botsMonth(s,r){if(!botsOn(s))return;if(!s.bots)botsInit(s);const D=botDif(),y=yf(s);let news=[];
   Object.values(s.bots).forEach((B,bi)=>{if(B.gone)return;const X=botCp(s,B);if(!X||!compAlive(X.cp,s)||(typeof acqHas==='function'&&acqHas(s,B.c,X.i))||(s.botAcq&&X&&s.botAcq[X.cp.n]&&s.botAcq[X.cp.n]!==B.n)){if(!B.dead){B.dead=1;B.deadT=mi(s);}

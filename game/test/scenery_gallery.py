@@ -1,12 +1,13 @@
 # Галерея декораций гонки: все деревья, дома, трибуны и зрители на одном листе
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/'
 which=sys.argv[1] if len(sys.argv)>1 else 'all'
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1600,'height':1200},device_scale_factor=1)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(300)
+    pg.goto(DIST_URL);pg.wait_for_timeout(300)
     t=pg.evaluate("""(which)=>{
       const groups={trees:['plane','poplar','cypress','olive','pine','fir','oak','elm','palm','birch','bush','hedge','vine','hay','rock','cliff'],
         props:['wall','fence','pole','km','sign','lamp','cart','billboard','banner','dune','sea'],

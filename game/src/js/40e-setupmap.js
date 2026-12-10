@@ -11,8 +11,8 @@ const SMAP_COL={0:'#d9c89a',1:'#c98a5a',2:'#c9a05a',3:'#6fae6a',4:'#8fbf6a',5:'#
 const HALO='style="paint-order:stroke;stroke:#10151f;stroke-width:3px;stroke-linejoin:round"';
 const SMAP_NAME={1:'город',2:'село',3:'лес',5:'мост',7:'серпантин',8:'у моря',10:'тоннель'};
 let SMAP=null;   // {key,vq,html}|{key,vq,wait:1}
-function smapVref(s,rc){let v=0;try{v=carStats(aiCarMd(rc.y),aiPrep(rc),rc.y).vmax;}catch(_){}
-  try{((typeof RS!=='undefined'&&RS&&RS.entries)||[]).forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(md)v=Math.max(v,carStats(md,e.prep,rc.y).vmax);});}catch(_){}
+function smapVref(s,rc){let v=0;try{v=carStats(aiCarMd(rc.y),aiPrep(rc),rc.y).vmax;}catch(_){errQuiet(_);}
+  try{((typeof RS!=='undefined'&&RS&&RS.entries)||[]).forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(md)v=Math.max(v,carStats(md,e.prep,rc.y).vmax);});}catch(_){errQuiet(_);}
   return v||30;}
 // схема по готовой трассе
 function smapSVG(T,rc){const P=T.pts,n=T.n,cl=!!T.closed,W=320,pad=14;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9;
@@ -61,7 +61,7 @@ function smapBuild(s,rc,vq){const T=buildTrack(rc,vq);return smapSVG(T,rc).html;
 function raceSetupMapHTML(s,rc){if(!rc||rc.dx)return '';const vq=Math.round(smapVref(s,rc)),head='<div class="label" style="margin-top:12px">Карта трассы</div>';
   if(SMAP&&SMAP.key===rc.key&&SMAP.vq===vq&&SMAP.html)return `${head}<div id="smapBox">${SMAP.html}</div>`;
   if(!(SMAP&&SMAP.key===rc.key&&SMAP.vq===vq&&SMAP.wait)){SMAP={key:rc.key,vq,wait:1};const job=SMAP,go=()=>{if(SMAP!==job)return;let h='';try{h=smapBuild(s,rc,vq);}catch(e){console.warn('smap',e);h='<p class="small muted">Схему трассы построить не удалось.</p>';}
-      SMAP={key:rc.key,vq,html:h};try{const b=document.getElementById('smapBox');if(b&&b.dataset&&b.dataset.k===rc.key)b.innerHTML=h;}catch(_){}};
+      SMAP={key:rc.key,vq,html:h};try{const b=document.getElementById('smapBox');if(b&&b.dataset&&b.dataset.k===rc.key)b.innerHTML=h;}catch(_){errQuiet(_);}};
     const run=()=>{try{if(typeof realLoad==='function')realLoad(rc,go);else go();}catch(_){go();}};
     if(typeof requestAnimationFrame==='function'&&typeof window!=='undefined'&&window.setTimeout)window.setTimeout(run,30);else run();}
   if(SMAP&&SMAP.key===rc.key&&SMAP.vq===vq&&SMAP.html)return `${head}<div id="smapBox">${SMAP.html}</div>`;   // построилась сразу

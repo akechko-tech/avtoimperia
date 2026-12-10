@@ -2,6 +2,7 @@
 # и с мужским голосом, «Рынок» (мотоциклы в продажах дома, дилеры выше, кнопки стран), карточка модели по разделам,
 # «Путь к автомобилю», таблица гонки, прибой на пляже.  python3 game/test/ui36.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os
 out = '/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/ui36/'
 os.makedirs(out, exist_ok=True)
@@ -16,7 +17,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=1)
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route(lambda u: not u.startswith('file:'), lambda r: r.abort())
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html')
+    pg.goto(DIST_URL)
     js = lambda s: pg.evaluate(s)
     # 1) 3D-заставка
     live = False

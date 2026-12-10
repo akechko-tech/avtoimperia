@@ -147,7 +147,7 @@ const TRIAL_ROUTES_LATE={us:[1950,'Нью-Йорк — Лос-Анджелес �
   kr:[1950,'Сеул — Пусан — Сеул',900,''],cn:[1950,'Пекин — Шанхай — Пекин',2600,''],in:[1950,'Бомбей — Дели — Калькутта — Бомбей',5000,'']};
 function trialRoute(c,y){if(y>=1950&&TRIAL_ROUTES_LATE[c])return TRIAL_ROUTES_LATE[c];const L=TRIAL_ROUTES[c]||TRIAL_ROUTES.fr;let r=L[0];L.forEach(x=>{if(x[0]<=y)r=x;});return r;}
 // ваша машина на пробег: самая надёжная серийная (грузовик — только против грузовика)
-function trialCars(s,g){return s.models.filter(m=>(m.status==='prod'||m.status==='sale')&&(g==='truck'?isTruck(m):!isTruck(m)&&segOf(m)===g));}
+function trialCars(s,g){return s.models.filter(m=>(m.status==='prod'||m.status==='sale')&&!milOnly(m)&&(g==='truck'?isTruck(m):!isTruck(m)&&segOf(m)===g));}   // 0.80 (8.47): боевая машина в гражданский пробег не идёт
 function trialPick(s,g){return trialCars(s,g).map(m=>({m,r:carBase(m,0,s.y).rel})).sort((a,b)=>b.r-a.r)[0];}
 function trialRival(s,C){const cp=(COMPS[s.country]||[])[C.ci],mdl=cp?compModel(cp,s):null,rv=rivalCar(RIVAL_CAR[C.g]?C.g:'people',s.y);
   return {md:{...rv[2],t:TRIM_OF[C.g]||'t1',paint:'#333',name:mdl?mdl[1]:rv[1],made:0,ai:1},name:mdl?String(mdl[1]).replace(/\s*«.*?»/g,''):rv[1]};}
@@ -238,7 +238,7 @@ function trialSim(s,C,md,rmd,rnd){rnd=rnd||Math.random;const y=s.y,n=clamp(Math.
   const road=y<1905?0.36:y<1915?0.42:0.48,hM=C.km/(me.vmax*3.6*road)+pM*1.3,hT=C.km/(th.vmax*3.6*road)+pT*1.3;
   return {rows,pM,pT,kmhM:Math.round(C.km/hM),kmhT:Math.round(C.km/hT),win:pM<pT||(pM===pT&&hM<hT)};}
 function trialResolve(s){const C=s.chal;s.chal=null;let md=s.models.find(m=>m.id===C.md&&(m.status==='prod'||m.status==='sale'));if(!md){const P=trialPick(s,C.g);md=P&&P.m;}
-  if(!md){s.cash-=C.stake;s.rep=clamp(s.rep-2,0,100);addLog(`Пробег ${C.route}: «${s.company}» не выставила машину — пари проиграно (−${money(C.stake)}).`,'bad');try{duelOutcome(s,C,false,{forfeit:1});}catch(e){}return;}
+  if(!md){s.cash-=C.stake;s.rep=clamp(s.rep-2,0,100);addLog(`Пробег ${C.route}: «${s.company}» не выставила машину — пари проиграно (−${money(C.stake)}).`,'bad');try{duelOutcome(s,C,false,{forfeit:1});}catch(e){errQuiet(e);}return;}
   const rv=trialRival(s,C),R=trialSim(s,C,md,rv.md);
   if(R.win){s.cash+=C.stake;s.rep=clamp(s.rep+2.5,0,100);md.raceBoost=Math.max(md.raceBoost||0,mi(s)+3);addLog(`⚔️ Пробег ${C.route} выигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}. +${money(C.stake)}.`,'good');}
   else{s.cash-=C.stake;s.rep=clamp(s.rep-1.5,0,100);addLog(`Пробег ${C.route} проигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}. −${money(C.stake)}.`,'bad');}
@@ -253,7 +253,7 @@ function matchField(rc,s,taken){const v=rc.rv||{},y=rc.y,t=RACE_TEAMS.find(x=>x.
     color:y>=1903&&COUNTRIES[t.c]?COUNTRIES[t.c].race:'#3a2a1c',pw:Math.pow(t.str||0.9,1.6)*boost,relK:Math.pow(t.str||0.9,0.6),tc:t.c}];}
 // машина соперника для карточки: мощность и скорость с поправкой на силу команды
 function matchRivalStats(rc){const v=rc.rv||{},st=carStats(aiCarMd(rc.y,v.n),aiPrep(rc),rc.y),pw=Math.pow(v.str||0.9,1.6)*DIF().race;return {hp:Math.round(st.hp*pw),kmh:Math.round(st.vmax*3.6*Math.cbrt(pw))};}
-function raceChalForfeit(s,rc,late){const C=s.chal;s.chal=null;let war=false;try{war=!!(rc&&raceWarBlocked(rc,s));}catch(_){}
+function raceChalForfeit(s,rc,late){const C=s.chal;s.chal=null;let war=false;try{war=!!(rc&&raceWarBlocked(rc,s));}catch(_){errQuiet(_);}
   if(!rc||war||late>2){addLog(`Пари с ${C.mq}${rc?` на гонке «${rc.name}»`:''} снято: ${war?'гонку отменила война':'срок давно вышел'}. Деньги остаются при вас.`);return 'void';}
   s.cash-=C.stake;s.rep=clamp(s.rep-2,0,100);addLog(`Вы приняли вызов ${C.mq}, но не выставили машину: «${rc.name}». Пари проиграно неявкой (−${money(C.stake)}).`,'bad');
   try{duelOutcome(s,C,false,{forfeit:1});}catch(e){console.warn('duel',e);}return 'forfeit';}
@@ -279,7 +279,7 @@ function matchResults(rc,res,mode,info){const s=G;if(!s)return;info=info||{};con
   addLog(`${rc.name}: ${win?'победа':me&&me.dnf?'сход ('+me.dnf+')':'второе место'}${vMe?` · ${vMe} км/ч`:''}${vTh?`, у ${rc.rv.n} — ${vTh} км/ч`:''}.`,win?'good':'bad');
   lastRace={rc,res,k,won,best:win?1:me&&!me.dnf?2:0,mode,cup:'',chal,inj,lsr,vMe,vTh};
   evHold=1;openRaceResult();
-  if(win){try{celebrate(lsr?'Быстрее мирового рекорда!':rc.kind==='record'?'Скорость ваша!':'Матч выигран!',`${rc.venue} · «${me.label}»${vMe?` · ${vMe} км/ч`:''}`,lsr?'📈':'⚔️');}catch(_){}}
+  if(win){try{celebrate(lsr?'Быстрее мирового рекорда!':rc.kind==='record'?'Скорость ваша!':'Матч выигран!',`${rc.venue} · «${me.label}»${vMe?` · ${vMe} км/ч`:''}`,lsr?'📈':'⚔️');}catch(_){errQuiet(_);}}
   checkAch();save();render();flushToasts();}
 /* ---------- карточки ---------- */
 function chalHeadRow(C,s){const h=C.h||rivalHead(C.mq,s.y);return h?`<div class="row chal-who" style="margin-top:6px;gap:10px;justify-content:flex-start">${headPhoto(h)}<div><b>${esc(h.n)}</b><br><small class="muted">${esc(h.role)}${String(h.role).toLowerCase().includes(String(C.mq).toLowerCase().split(/[\s-]/)[0])?'':' '+esc(C.mq)}</small></div></div>`:'';}

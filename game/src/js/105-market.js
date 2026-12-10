@@ -314,7 +314,7 @@ function eraPen(md,c,s){const E=eraParts(md,c,s);return E.body+E.brakes;}
 const TECH_OLD={free:6,k:0.045,max:1.6};
 function techYear(md){const p=parts(md);if(!p||!p.e||!p.c||!p.b)return null;const b0=byId(BODIES,bodyRoot(p.b.id))||p.b;
   return 0.3*(p.e.y||1900)+0.25*(p.c.y||1900)+0.25*(b0.y||1900)+0.1*((p.g&&p.g.y)||1900)+0.1*((p.k&&p.k.y)||1900);}
-function techGap(md,s){if(!md||isMoto(md)||md.ai)return null;const a=techYear(md);if(a==null)return null;let r=null;try{const ref=rivalRef(md,s.y);r=ref&&ref.md?techYear(ref.md):null;}catch(_){}
+function techGap(md,s){if(!md||isMoto(md)||md.ai)return null;const a=techYear(md);if(a==null)return null;let r=null;try{const ref=rivalRef(md,s.y);r=ref&&ref.md?techYear(ref.md):null;}catch(_){errQuiet(_);}
   return r==null?null:{a,r,gap:r-a};}
 function techOld(md,s){const t=yf(s);if(t<1961)return 0;const G=techGap(md,s);if(!G)return 0;return clamp((t-1961)/5,0,1)*Math.min(TECH_OLD.max,TECH_OLD.k*Math.max(0,G.gap-TECH_OLD.free));}
 // Репутация: плохая сильно отпугивает, хорошая помогает умеренно — у сильных конкурентов тоже есть имя (0.21)

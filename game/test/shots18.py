@@ -1,6 +1,7 @@
 # ТЗ 0.18, разделы 1 и 3: витрина «Империя» (портрет и горизонтально на Fold 7), сцена развязки пари, газета, кабинет трофеев.
 # python3 test/shots18.py  → снимки в scratchpad, в конце — высота витрины (должна быть ≤ 25% экрана в портрете)
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys, json
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/'
 SETUP="""
@@ -29,7 +30,7 @@ with sync_playwright() as p:
     for name,vp in [('port',(393,873)),('foldc',(384,896)),('fold',(1104,828))]:
         pg=b.new_page(viewport={'width':vp[0],'height':vp[1]},device_scale_factor=2)
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('console: '+m.text) if m.type=='error' and 'TUNNEL' not in m.text and 'Failed to load' not in m.text and 'ERR_' not in m.text else None)
-        pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(500)
+        pg.goto(DIST_URL);pg.wait_for_timeout(500)
         pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=fr]');pg.click('[data-act=pion][data-v=renault]');pg.click('[data-act=startgame]');pg.wait_for_timeout(500)
         close_all(pg,12)
         pg.evaluate("G.pending=[];SAGAP=null;const s=document.getElementById('sagaScreen');if(s)s.remove();closeSheet();closePaper();tab='plant';render();")

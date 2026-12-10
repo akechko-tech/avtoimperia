@@ -167,7 +167,7 @@ CK(END_Y===2000&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
     CK(SMAP&&SMAP.key===rc.key&&raceSetupMapHTML(s,rc)===h2,'схема строится один раз и берётся из памяти при каждой перерисовке окна');
     CK(String(renderRaceSetup).indexOf('paperReelHTML')<0&&String(renderRaceSetup).indexOf('raceSetupMapHTML')>0,'ролика хроники в настройке гонки больше нет — на его месте карта');}
   // 1) Монако: проверка геометрии — в v51 (раздел 26); здесь — стенка между встречными проходами и коридор у неё
-  {const TD='/home/claude/avtoimperia/docs/terrain/';require(TD+'monaco.js');const r0=RACES.find(r=>r.id==='monaco'),T=buildTrack(r0,40),n=T.n,W=T.W;let mn=1e9;
+  {const TD=__dirname+'/../../docs/terrain/';require(TD+'monaco.js');const r0=RACES.find(r=>r.id==='monaco'),T=buildTrack(r0,40),n=T.n,W=T.W;let mn=1e9;
     for(let i=0;i<n;i+=2)for(let j=i+30;j<n;j+=2){if(n-(j-i)<30)continue;const d=Math.hypot(T.pts[i][0]-T.pts[j][0],T.pts[i][2]-T.pts[j][2]);if(d<mn)mn=d;}
     const walls=T.col.filter(o=>o.median),L=branchLims(T);let open=0;for(let i=0;i<24;i++)if(L[i*2+1]<7&&!walls.some(o=>Math.hypot(o.x-(T.pts[i][0]-T.N[i][0]*(W/2+L[i*2+1])),o.z-(T.pts[i][2]-T.N[i][1]*(W/2+L[i*2+1])))<7))open++;
     CK(T.real&&mn>=12&&walls.length>=12&&open===0,'Монако: встречные проходы не ближе '+mn.toFixed(1)+' м и нигде не пересекаются; между ними '+walls.length+' звеньев каменной стенки, у старта разрывов нет');

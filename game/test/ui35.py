@@ -2,6 +2,7 @@
 # финансисты Дюрант и Роллс; мотоцикл — газ сплошной, «всё или ничего»; помощь (противобуксовка, АБС) работает молча — без надписей на кнопках;
 # лошадь впереди повозки на заводской улице; дым из выхлопной трубы по мотору; свой фильм у мотомастерской; деньги выбора в фильме — по масштабу
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/ui35/'
 os.makedirs(out,exist_ok=True)
@@ -14,7 +15,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.route(lambda u:not u.startswith('file:'),lambda r:r.abort())
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(500)
+    pg.goto(DIST_URL);pg.wait_for_timeout(500)
     js=lambda s:pg.evaluate(s)
     def clean(): js("(()=>{for(let i=0;i<8;i++)try{closePaper();}catch(_){};try{closeSheet();}catch(_){};if(typeof SAGAP!=='undefined'&&SAGAP)try{sagaStop();}catch(_){};G.pending=[];})()")
     # 1) 0.38: первый экран — направление, страна, герои этой страны (ярлык — атрибут героя); старые пути (ngPath) — для совместимости

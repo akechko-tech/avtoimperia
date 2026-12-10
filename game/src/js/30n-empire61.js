@@ -72,7 +72,7 @@ function achMedal(a,s){try{return awardSVG({kind:'medal',name:a.name,c:s.country
 function achPopShow(){if(!ACH_POP.length||typeof document==='undefined'||!G)return;const L=ACH_POP.splice(0,3);ACH_POP=[];let el=document.getElementById('achPop');
   if(!el){el=document.createElement('div');el.id='achPop';el.className='ach-pop';el.setAttribute('role','status');document.body.appendChild(el);}
   el.innerHTML=`<button class="ach-in" data-act="achOpen"><span class="ach-medal">${achMedal(L[0],G)}</span><span class="ach-tx"><small>Достижение${L.length>1?' · ещё '+(L.length-1):''}</small><b>${esc(L[0].name)}</b><i>${esc(L[0].desc)}${L.length>1?' · '+L.slice(1).map(a=>esc(a.name)).join(', '):''}</i><u>Медаль — в витрине трофеев ›</u></span></button>`;
-  el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');try{auSfx('cheer',0.6);}catch(_){}clearTimeout(ACH_T);ACH_T=setTimeout(achPopHide,typeof auto!=='undefined'&&auto?1800:6000);}
+  el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');try{auSfx('cheer',0.6);}catch(_){errQuiet(_);}clearTimeout(ACH_T);ACH_T=setTimeout(achPopHide,typeof auto!=='undefined'&&auto?1800:6000);}
 function achPopHide(){const el=typeof document!=='undefined'&&document.getElementById('achPop');if(el){el.classList.remove('show');el.hidden=true;}}
 // заметка в газете: достижения, заработанные после прошлого номера
 function achPaperHTML(o,s){const L=o.achs||[];if(!L.length)return '';

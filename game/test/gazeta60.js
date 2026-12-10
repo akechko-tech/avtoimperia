@@ -27,7 +27,10 @@ const us=by('us'),uk=by('uk'),jp=by('jp'),ru=by('ru'),cz=by('cz');
 CK(us.includes('flint37')&&us.includes('hwy56')&&!us.includes('suez56'),'США: '+us.join(', '));
 CK(uk.includes('pound49')&&uk.includes('suez56')&&uk.includes('marshall48'),'Британия: '+uk.join(', '));
 CK(jp.includes('miti55')&&!jp.includes('marshall48'),'Япония: '+jp.join(', '));
-CK(!ru.some(id=>W.find(w=>w.id===id).y>=1930&&!['lm55'].includes(id))&&!cz.includes('marshall48')&&!cz.includes('sputnik57'),'СССР и Чехословакия — без событий рынка: '+(ru.concat(cz).join(', ')||'нет'));
+// 0.80: правило — по годам плана, а не «ни одного после 1930-го»: в СССР план до 1991 года, в Чехословакии — 1948–1989; потом рынок и его события
+const yOf=id=>W.find(w=>w.id===id).y;
+CK(!ru.some(id=>yOf(id)>=1930&&yOf(id)<=1991&&id!=='lm55')&&!cz.some(id=>yOf(id)>=1948&&yOf(id)<=1989&&id!=='lm55'),'СССР (1930–1991) и Чехословакия (1948–1989) — без событий рынка: '+(ru.concat(cz).join(', ')||'нет'));
+CK(ru.includes('lm55')&&ru.includes('asia97')&&ru.includes('y2k')&&!ru.includes('oil73')&&!ru.includes('ussr91')&&cz.includes('eu93')&&!cz.includes('wall89')&&!cz.includes('oil79'),'после плана рынок и его события возвращаются; катастрофа в Ле-Мане — новость для всех');
 // решения работают: деньги, жалованье, забастовка, бонусы
 newGame('custom','us','Т','normal');G.y=1937;G.m=0;G.cash=1e7;G.last={rev:2e6,made:1000};G.wagePol='market';worldResolve(G,'w:flint37:wFlintYes');CK(G.wagePol==='good','признать профсоюз — жалованье выше рынка');
 G.strikeNext=false;worldResolve(G,'w:detroit50:wDetYear');CK(G.strikeNext===true,'торговаться каждый год — забастовка');

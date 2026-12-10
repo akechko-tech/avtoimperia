@@ -2,6 +2,7 @@
 # и цена кадра на настоящем рельефе против прежнего генератора (не хуже): cpu — работа кадра, p50/p95 — кадр целиком с ожиданием видеокарты.
 # python3 test/real3d.py [ключи]; MODES=real (без генератора), FRAMES=n, DAY=1 (без ночи и непогоды)
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys, os
 keys = sys.argv[1].split(',') if len(sys.argv) > 1 and sys.argv[1] else ['pm1903-1903', 'targa-1906', 'gpacf-1906', 'gb1903-1903', 'indy-1911']
 OUT = os.environ.get('OUT', '/tmp/real3d')
@@ -10,7 +11,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'])
     pg = b.new_page(viewport={'width': 400, 'height': 820}, device_scale_factor=1)
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html'); pg.wait_for_timeout(400)
+    pg.goto(DIST_URL); pg.wait_for_timeout(400)
     if os.environ.get('FRAMES'): pg.evaluate('window.__frames=%d' % int(os.environ['FRAMES']))
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]'); pg.click('[data-act=country][data-v=fr]');pg.click('[data-act=pion][data-v=renault]'); pg.click('[data-act=startgame]'); pg.wait_for_timeout(300)
     for key in keys:

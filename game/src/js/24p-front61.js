@@ -89,5 +89,5 @@ Object.assign(REELS,{
 // фотографии сводок и роликов — в общий список для загрузки
 try{FRONT_NEWS.forEach(n=>{if(n.img&&!HIST_PHOTOS.includes(n.img))HIST_PHOTOS.push(n.img);});['f:1914','f:1939','f:1941','f:1945'].forEach(id=>REELS[id].sh.forEach(x=>{if(x.i&&!HIST_PHOTOS.includes(x.i))HIST_PHOTOS.push(x.i);}));}catch(e){console.warn('front photos',e);}
 function frontNewsCheck(s){if(!s||s.over||s.mode==='racer')return;s.fnSeen=s.fnSeen||{};
-  FRONT_NEWS.forEach(n=>{if(n.y!==s.y||n.m!==s.m||s.fnSeen[n.id])return;s.fnSeen[n.id]=1;const rl=n.reel&&REELS[n.reel]?n.reel:null;if(rl)try{reelUnlock(s,rl);}catch(_){}
+  FRONT_NEWS.forEach(n=>{if(n.y!==s.y||n.m!==s.m||s.fnSeen[n.id])return;s.fnSeen[n.id]=1;const rl=n.reel&&REELS[n.reel]?n.reel:null;if(rl)try{reelUnlock(s,rl);}catch(_){errQuiet(_);}
     pushEvent({loud:1,kicker:'Сводка с фронта',img:n.img,sad:n.sad?1:0,title:n.title,deck:n.deck,text:n.text,choices:rl?[['Читать дальше','ok'],['▶ Кинохроника','reel:'+rl]]:[['Читать дальше','ok']]},true);});}

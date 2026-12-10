@@ -65,7 +65,7 @@ let PAPER_CUR=null;
 function showPaper(o,store=true){
   if(store){if(!o.also)o.also=flavorPick(G,G.y,G.m,2,G.papers.length+mi(G),true);if(!o.achs&&G.achNew&&G.achNew.length){o.achs=G.achNew.slice(-4);G.achNew=[];}
     G.papers.push({d:dstr(G),y:G.y,m:G.m,title:o.title,deck:o.deck||'',text:o.text,kicker:o.kicker||'',img:o.img||'',imgCap:o.imgCap||'',carId:o.carId||(o.car&&o.car.id)||null,airId:o.airId||(o.air&&o.air.id)||null,noArt:o.noArt?1:0,mark:o.mark?1:0,carOpt:o.carOpt||null,own:o.own?1:0,caption:o.caption||'',hist:o.hist||'',histCap:o.histCap||'',also:o.also,reel:paperReelId(o)||'',mean:o.mean||'',wk:o.wk||null,achs:o.achs||null});if(G.papers.length>40)G.papers.shift();save();}
-  PAPER_CUR=o;PW.innerHTML=paperHTML(o,G);PW.hidden=false;PW.scrollTop=0;auSfx('paper',1);try{if(typeof wikiFill==='function')wikiFill(PW);}catch(_){}
+  PAPER_CUR=o;PW.innerHTML=paperHTML(o,G);PW.hidden=false;PW.scrollTop=0;auSfx('paper',1);try{if(typeof wikiFill==='function')wikiFill(PW);}catch(_){errQuiet(_);}
 }
 function closePaper(){PW.hidden=true;PW.innerHTML='';}
 
@@ -88,7 +88,7 @@ const MILES=[[100,'Сотая машина','Сто машин — это сто
   [1000000,'Миллионная машина','Миллионный Ford T сошёл с конвейера в декабре 1915 года. Теперь и у вас миллион!']];
 function checkMilestones(s){const n=totalSold(s);s.ms=s.ms||0;const m=MILES[s.ms];if(!m||n<m[0])return;s.ms++;const prodM=s.models.filter(x=>x.status==='prod'),carsM=prodM.filter(x=>!isMoto(x)),top=(carsM.length?carsM:prodM).sort((a,b)=>(b.lastSold||0)-(a.lastSold||0))[0];/* 0.51: к «сотой машине» — машина, а не мотоцикл, даже если мотоциклов продано больше */
   pushEvent({own:1,cel:[m[1]+'!',`«${s.company}» · продано ${fmtN(m[0])} машин`,'🚗'],carId:top?top.id:null,kicker:'Рекорд',title:`${m[1]} «${s.company}»!`,deck:`${dstr(s)}: продано ${fmtN(m[0])} машин${top?`, лучше всех идёт «${top.name}»`:''}`,text:m[2]+`\nВ кассе ${money(s.cash)}, репутация ${Math.round(s.rep)} из 100. ${s.rep<50?'Поднимите репутацию надёжными машинами и победами в гонках.':'Покупатели доверяют вашей марке.'}`},true);
-  try{trophyAdd(s,{kind:'record',title:m[1],sub:`продано ${fmtN(m[0])} машин`,story:m[2],key:'ms|'+m[0],carId:top?top.id:null,pt:`${m[1]} «${s.company}»!`});}catch(_){}}
+  try{trophyAdd(s,{kind:'record',title:m[1],sub:`продано ${fmtN(m[0])} машин`,story:m[2],key:'ms|'+m[0],carId:top?top.id:null,pt:`${m[1]} «${s.company}»!`});}catch(_){errQuiet(_);}}
 // 0.34: цену сравниваем с ценой равного спроса (при ней новинка продаётся как машины соперников), а не с «типичной»;
 // и называем скрытый штраф, если он есть (открытый кузов в 1925 году, литые шины, слабый мотор…)
 function launchPaper(s,md){if(s.pending.length>1)return;const C=classCompare(md,s,s.country),ks=CHAR_K.filter(k=>C.W[k]>0),best=ks.slice().sort((a,b)=>C.by[b]-C.by[a])[0],worst=ks.slice().sort((a,b)=>C.by[a]-C.by[b])[0],EQ=eqPrice(md,s),ref=EQ?EQ.P:refPrice(md,s),pr=md.price/ref-1;
@@ -106,5 +106,5 @@ function yearReview(s){const home=s.country;if(!(s.homePrev>0))return;
   const title=rank===1?(prev===1?`«${s.company}» остаётся первой маркой ${C_GEN[home]}`:`«${s.company}» — первая марка ${C_GEN[home]}!`):rank<prev?`«${s.company}» поднялась на ${rank}-е место`:rank>prev&&prev<99?`«${s.company}» опустилась на ${rank}-е место`:`${y} год: «${s.company}» на ${rank}-м месте`;
   const text=`Продажи машин в стране за ${y} год: ${top}${rank>5?`… ${rank}. ${s.company} — ${fmtN(s.homePrev)}`:''}.\n`+(rank===1?`Отрыв от «${second?second.n:'—'}» — ${fmtN(s.homePrev-(second?second.v:0))} машин. Удержаться на вершине труднее, чем подняться: конкуренты ответят новыми моделями и ценами.`
     :`До лидера — «${lead.n}» — не хватает ${fmtN(lead.v-s.homePrev)} машин в год. ${rank<=3?'Ещё рывок — и марка станет первой!':'Новая модель, дилеры в каждом городе и победы в гонках помогут подняться.'}`);
-  if(rank===1)try{trophyAdd(s,{kind:'clip',title:`Первая марка ${C_GEN[home]} ${y}`,sub:`${fmtN(s.homePrev)} машин за год`,story:`Продажи машин в стране за ${y} год: ${top}.`,key:'lead|'+y,y,m:11,pt:title});}catch(_){}
+  if(rank===1)try{trophyAdd(s,{kind:'clip',title:`Первая марка ${C_GEN[home]} ${y}`,sub:`${fmtN(s.homePrev)} машин за год`,story:`Продажи машин в стране за ${y} год: ${top}.`,key:'lead|'+y,y,m:11,pt:title});}catch(_){errQuiet(_);}
   pushEvent({own:1,kicker:'Итоги года',title,deck:`Рынок ${C_GEN[home]}: ${fmtN(rows.reduce((a,r)=>a+r.v,0))} машин за ${y} год`,img:rank>1&&lead.img&&IMG[lead.img]?lead.img:'',imgCap:rank>1?`Лидер рынка: ${lead.n}`:'',text},true);}

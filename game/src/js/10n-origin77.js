@@ -68,7 +68,7 @@ function motoCarDesign(s){const cap=motoHpMax(s),R=designRoom(s,'people'),flt=(k
   const EN=unlockedP(ENGINES,s,false).filter(x=>x.hp<=cap&&!x.heavy&&(x.y||1895)>=s.y-35).sort((a,b)=>b.hp-a.hp);if(!EN.length)return null;
   let best=null,bv=-Infinity;const rd=rivalDesign('people',s.y);
   for(const E of [EN[0],EN[EN.length-1]]){let d=null;try{d=autoDesignRun('people',s,{...rd,e:E.id},R,flt);d=autoDesignRun('people',s,d,R,flt);}catch(_){d=null;}
-    if(!d||!d.e||byId(ENGINES,d.e).hp>cap)continue;let v=-Infinity;try{v=designValue(d,s,R);}catch(_){}if(isFinite(v)&&v>bv){bv=v;best=d;}}
+    if(!d||!d.e||byId(ENGINES,d.e).hp>cap)continue;let v=-Infinity;try{v=designValue(d,s,R);}catch(_){errQuiet(_);}if(isFinite(v)&&v>bv){bv=v;best=d;}}
   return best?{d:best,kind:'people',v:bv}:null;}
 {const sd0=startDesign;startDesign=function(s,kind){if(s&&s.origin==='moto'){let R=null;try{R=motoCarDesign(s);}catch(e){console.warn('motoCar',e);}if(R)return R;}return sd0(s,kind);};}
 // вторая техника прежнего дела — в производстве с первого дня; опыт рабочих — год выпуска (как у героя, который принимает завод на ходу)
@@ -82,15 +82,15 @@ function originSecond(s,kind,name){let d=null;
     stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,vol:0};
   try{if(!carStats(m,0,s.y))return null;}catch(_){return null;}
   m.price=Math.round(refPrice(m,s)/10)*10;s.models.push(m);
-  try{BP_CACHE.clear();const B=bestPriceFor(m,s);if(B&&B.price)m.price=B.price;}catch(_){}
-  let q=0;try{q=demandAt(m,s,m.price);}catch(_){}m.vol=Math.max(5,Math.round(q));m.made=Math.round(q*12);return m;}
+  try{BP_CACHE.clear();const B=bestPriceFor(m,s);if(B&&B.price)m.price=B.price;}catch(_){errQuiet(_);}
+  let q=0;try{q=demandAt(m,s,m.price);}catch(_){errQuiet(_);}m.vol=Math.max(5,Math.round(q));m.made=Math.round(q*12);return m;}
 function originSetup(s){const id=s.origin,O=ORIGINS[id],c=s.country,md=s.models[0];if(!O||!md)return;
   // бюро
-  if(id==='air')s.rd.lvl=ORIGIN_KB_AIR;else if(id!=='lic'){let v=0;try{v=capEff(s)*12;}catch(_){}s.rd.lvl=Math.max(s.rd.lvl||1,kbByVol(v));}
+  if(id==='air')s.rd.lvl=ORIGIN_KB_AIR;else if(id!=='lic'){let v=0;try{v=capEff(s)*12;}catch(_){errQuiet(_);}s.rd.lvl=Math.max(s.rd.lvl||1,kbByVol(v));}
   // имя
   if(id!=='lic'){s.aw=s.aw||{};s.aw[c]=Math.max(s.aw[c]||0,ORIGIN_AW);}
   // дилеры
-  if(id==='moto'){try{s.dealers[c]=Math.max(s.dealers[c]||1,startDealers(s,c));}catch(_){}}
+  if(id==='moto'){try{s.dealers[c]=Math.max(s.dealers[c]||1,startDealers(s,c));}catch(_){errQuiet(_);}}
   else if(id==='air')s.dealers[c]=10;
   // прежнее дело
   let m2=null;

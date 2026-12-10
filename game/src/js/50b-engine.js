@@ -234,7 +234,7 @@ function enEraType(y,race){return y<1896?'t2':y<1900?(race?'i4':'t2'):y<1912?(ra
 // Профиль звука машины гонки: для машин игрока — по его мотору (цилиндры, год, гильзы Найта), для соперников — по марке и году
 function enProfile(c,y){
   let t=null,cyl=0,sleeve=false,yr=y,eng=null;
-  try{if(c.md&&(c.you||c.spec)){eng=parts(c.md).e;cyl=eng.cyl||4;sleeve=!!eng.sleeve;yr=Math.min(y,Math.max(eng.y,y-8));}}catch(_){}
+  try{if(c.md&&(c.you||c.spec)){eng=parts(c.md).e;cyl=eng.cyl||4;sleeve=!!eng.sleeve;yr=Math.min(y,Math.max(eng.y,y-8));}}catch(_){errQuiet(_);}
   if(eng){t=cyl===1?(/Cadillac|Бенц|Benz/.test(eng.name)?'s1h':'s1'):cyl===2?'t2':cyl===6?(y>=1920?'i6r':'i6'):cyl===8?(/V8/.test(eng.name)?(y>=1923?'v8x':'v8f'):(y>=1924?'i8':'i8road')):(y<1906?'i4b':y<1920?'i4':'i4ohc');}
   else t=enMqType(c.name,y)||enEraType(y,true);
   const T=Object.assign({},EN_TYPE[t]||EN_TYPE.i4),F=enFire(T.c);
@@ -252,12 +252,12 @@ const EN={ok:false,loading:null,node:null,slots:new Map(),nid:1,fail:false};
 function enLoad(){if(EN.ok||EN.loading||EN.fail||!AU.ctx||!AU.ctx.audioWorklet||typeof AudioWorkletNode==='undefined')return;
   const src='('+avtEngineWorklet.toString()+')();';
   const tryUrl=u=>AU.ctx.audioWorklet.addModule(u);
-  let url=null;try{url=URL.createObjectURL(new Blob([src],{type:'application/javascript'}));}catch(_){}
+  let url=null;try{url=URL.createObjectURL(new Blob([src],{type:'application/javascript'}));}catch(_){errQuiet(_);}
   EN.loading=(url?tryUrl(url):Promise.reject()).catch(()=>tryUrl('data:application/javascript;charset=utf-8,'+encodeURIComponent(src)))
     .then(()=>{EN.ok=true;}).catch(e=>{EN.fail=true;console.warn('engine worklet',e);});}
 function enStart(dest){if(!EN.ok||!AU.ctx)return null;if(EN.node)enStop();try{
   const n=new AudioWorkletNode(AU.ctx,'avt-engine',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});n.connect(dest);EN.node=n;EN.slots.clear();return n;}catch(e){console.warn(e);return null;}}
-function enStop(){if(EN.node){try{EN.node.port.postMessage({t:'stop'});EN.node.disconnect();}catch(_){}EN.node=null;EN.slots.clear();}}
+function enStop(){if(EN.node){try{EN.node.port.postMessage({t:'stop'});EN.node.disconnect();}catch(_){errQuiet(_);}EN.node=null;EN.slots.clear();}}
 // обороты для звука: по скорости и передаче; стоим — холостые, с газом — «перегазовка» (сцепление выжато)
 function enRpm(c,p,thr){const r=clamp(c.rpm||0,0,1.12)*p.max;if(p.kind==='steam'||p.kind==='elec')return Math.max(0,Math.abs(c.vx||0)<0.3?0:r);
   const free=p.idle+thr*(0.62*p.max-p.idle);return Math.abs(c.vx||0)<1.6?Math.max(r,free):Math.max(r,p.idle*(c.shift>0?1.25:1));}

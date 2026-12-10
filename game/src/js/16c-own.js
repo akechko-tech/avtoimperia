@@ -81,7 +81,7 @@ function xpMonth(s,r){const lg=v=>Math.log2(1+Math.max(0,v)),cars=r.made||0,mo=r
   xpAdd(s,'susp',0.04*lg(cars/20)+0.05*lg(trucks/10));
   xpAdd(s,'brake',0.03*lg(cars/20)+0.03*lg(mo/20));
   // гонки месяца: тормоза, шины, подвеска и мотор на пределе; победа учит больше
-  try{RACES.forEach(rc=>{if(rc.y!==s.y||rc.m!==s.m)return;const p=s.raceDone&&s.raceDone[rc.key];if(p===undefined)return;const k=p===1?1.5:1;xpAdd(s,'brake',0.7*k);xpAdd(s,'susp',0.5*k);xpAdd(s,'eng',0.5*k);xpAdd(s,'aero',0.2*k);});}catch(_){}
+  try{RACES.forEach(rc=>{if(rc.y!==s.y||rc.m!==s.m)return;const p=s.raceDone&&s.raceDone[rc.key];if(p===undefined)return;const k=p===1?1.5:1;xpAdd(s,'brake',0.7*k);xpAdd(s,'susp',0.5*k);xpAdd(s,'eng',0.5*k);xpAdd(s,'aero',0.2*k);});}catch(_){errQuiet(_);}
   // опытные работы и рекорды авиацеха
   if(s.air){const nt=Object.keys(s.air.tech||{}).length,nr=Object.keys(s.air.rec||{}).length,X=s.xpA=s.xpA||{t:nt,r:nr};
     if(nt>X.t){xpAdd(s,'aero',3*(nt-X.t));xpAdd(s,'alloy',2*(nt-X.t));}if(nr>X.r){xpAdd(s,'aero',2*(nr-X.r));xpAdd(s,'eng',1*(nr-X.r));}X.t=nt;X.r=nr;}}
@@ -156,7 +156,7 @@ function ownDone(s,pj){const x=ownBuild(s,pj.sp);if(!x){addLog(`КБ не смо
   {const o=ownIntoOf(s,pj.sp);if(o){ownRefine(s,o,x,pj);ownSync(s);xpAdd(s,XP_CAT[o.k],2);addLog(`КБ закончило доводку: ${o.name} — доводка №${o.rev-1}, узел тот же.`,'good');pendingToasts.push('🧪 Доводка: '+o.name);return;}}s.ownId=(s.ownId||0)+1;x.id='x'+x.k+s.ownId;x.name=pj.name;x.made={y:s.y,m:s.m};
   x.note=`Своя разработка ${s.y} года.`;x.art=ownArticle(s,x);s.custom.push(x);ownSync(s);s.rd.upg[x.id]=Math.floor(upgL(x.base)/2);xpAdd(s,XP_CAT[x.k],3);
   const yrs=Math.max(0,x.yh-s.y),pc=ownPatCost(s);addLog(`КБ закончило свою разработку: ${x.name}${yrs>0?` — на ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:''}.`,'good');pendingToasts.push('🧪 Свой узел: '+x.name);
-  if(yrs>0)try{recordFirst(s,'own_'+x.id,x.name,x.yh,'отрасль пришла к такому узлу',null,{noArt:1});}catch(_){}
+  if(yrs>0)try{recordFirst(s,'own_'+x.id,x.name,x.yh,'отрасль пришла к такому узлу',null,{noArt:1});}catch(_){errQuiet(_);}
   pushEvent({own:1,noArt:1,kicker:'КБ · своя разработка',title:`«${s.company}»: ${x.name}`,deck:yrs>0?`На ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:'Узел, которого нет у поставщиков',
     text:`${x.art}\nПоставьте узел на новую модель: в конструкторе он стоит рядом с покупными. ${yrs>0?`Пока история до него не дошла, он дороже в серии и может выйти не таким, как задумано. `:''}Соперники разберут вашу машину и через год-два сделают похожий — патент даст право на иск или на лицензию.`,
     choices:[[`Запатентовать · ${money(pc)}`,'own:pat:'+x.id],['Без патента','ok']]},true);}
@@ -355,7 +355,7 @@ function aeStart(s,sp){const P=aePreview(s,sp);if(!P||P.why)return false;if(P.in
 function aeDone(s,pj){if(pj.sp&&pj.sp.into){aeRefineDone(s,pj);return;}const x=aeBuild(s,pj.sp);if(!x){addLog(`КБ не смогло закончить «${pj.name}».`,'bad');return;}s.aeng=s.aeng||[];s.ownId=(s.ownId||0)+1;x.id='xa'+s.ownId;x.name=pj.name;x.made={y:s.y,m:s.m};x.sale=1;
   const T1=AE_TYPE[x.type],yrs=Math.max(0,x.yh-s.y);x.note=`Свой авиамотор ${s.y} года: ${T1.n.toLowerCase()}, ${x.hp} л.с., ${x.kg} кг.`;s.aeng.push(x);ownSync(s);xpAdd(s,'eng',4);xpAdd(s,'alloy',2);
   addLog(`КБ закончило авиамотор: ${x.name} — ${x.hp} л.с., ${x.kg} кг${yrs>0?`, на ${yrs} ${plural(yrs,'год','года','лет')} раньше истории`:''}.`,'good');pendingToasts.push('✈ Авиамотор: '+x.name);
-  if(yrs>0)try{recordFirst(s,'own_'+x.id,x.name,x.yh,'отрасль пришла к такому мотору',null,{noArt:1});}catch(_){}
+  if(yrs>0)try{recordFirst(s,'own_'+x.id,x.name,x.yh,'отрасль пришла к такому мотору',null,{noArt:1});}catch(_){errQuiet(_);}
   const b=byId(ENGINES,x.base);
   pushEvent({own:1,noArt:1,kicker:'КБ · авиамотор',title:`«${s.company}» строит авиамоторы`,deck:`${x.hp} л.с., ${x.kg} кг`,
     text:`${x.name}: ${T1.n.toLowerCase()}. Основа — ${String(b?b.name:'свой автомобильный мотор').replace(/\.$/,'')}. ${T1.h}\nМотор стоит в конструкторе аэроплана рядом с покупными — без наценки поставщика${s.tech&&s.tech.foundry?' и со своей литейкой':''}, и в войну его у вас никто не отнимет. Авиазаводы страны уже спрашивают цену: продажа моторов пойдёт отдельной строкой в отчёте.`,
@@ -391,7 +391,7 @@ function aeLicOffer(s){const c=s.country,t=tNow(s);if(s.aeLic||s.aeLicNo||s.aeLi
 function aeLicResolve(s,yes){const A=s.aeLicAsk;s.aeLicAsk=null;if(!A)return;if(!yes){s.aeLicNo=1;addLog('Заказ министерства на авиамоторы отклонён.');return;}
   const e=byId(AIR_ENG,A.id);s.aeLic={id:A.id,n:A.n,until:mi(s)+30,made:0};addLog(`Заказ министерства принят: ${e?e.name:'авиамотор'} по лицензии, до ${fmtN(A.n)} в месяц.`,'good');}
 /* ---------- месяц: опыт, моторы, суды ---------- */
-function ownMonth(s,r){ownEnsure(s);try{ownTally(s);}catch(e){console.warn('tally',e);}try{aeMonth(s,r);}catch(e){console.warn('ae',e);r.aeP=0;}try{xpMonth(s,r);}catch(e){console.warn('xp',e);}try{ownSeries(s);}catch(_){}try{ownLegalMonth(s,r);}catch(e){console.warn('own legal',e);}try{aeLicOffer(s);}catch(e){console.warn('ae lic',e);}}
+function ownMonth(s,r){ownEnsure(s);try{ownTally(s);}catch(e){console.warn('tally',e);}try{aeMonth(s,r);}catch(e){console.warn('ae',e);r.aeP=0;}try{xpMonth(s,r);}catch(e){console.warn('xp',e);}try{ownSeries(s);}catch(_){errQuiet(_);}try{ownLegalMonth(s,r);}catch(e){console.warn('own legal',e);}try{aeLicOffer(s);}catch(e){console.warn('ae lic',e);}}
 function ownEvent(s,key){if(key==='own:aelic:yes')return aeLicResolve(s,true);if(key==='own:aelic:no')return aeLicResolve(s,false);return ownResolve(s,key);}
 /* ---------- что видит игрок ---------- */
 function xpLineHTML(s){const L=XP_KEYS.filter(k=>xpOf(s,k)>=1);return L.length?L.map(k=>`${XP_AREA[k].ic} ${XP_AREA[k].n.toLowerCase()} <b class="num">${Math.floor(xpOf(s,k))}</b>`).join(' · '):'пока нет — он копится выпуском, гонками и работами КБ';}
@@ -404,11 +404,11 @@ function xpRowsHTML(s){return XP_KEYS.map(k=>{const v=xpOf(s,k),T2=OWN_TECH.filt
       <div class="bar" style="margin-top:3px"><i style="width:${Math.max(2,Math.min(100,v))}%;background:var(--brass)"></i></div>`;}).join('');}
 let ownDraft=null;
 // название из поля ввода — в черновик (лист перерисовывается при каждом выборе)
-function ownKeep(){try{const e=document.getElementById('ownname');if(e&&ownDraft&&typeof e.value==='string'&&e.value.trim()&&e.value!==ownNextName(G,ownDraft.k))ownDraft.name=e.value.trim().slice(0,40);}catch(_){}}
+function ownKeep(){try{const e=document.getElementById('ownname');if(e&&ownDraft&&typeof e.value==='string'&&e.value.trim()&&e.value!==ownNextName(G,ownDraft.k))ownDraft.name=e.value.trim().slice(0,40);}catch(_){errQuiet(_);}}
 // перерисовать лист, не теряя место прокрутки и введённое название
-function ownRe(){ownKeep();let top=0;try{top=sb.scrollTop;}catch(_){}openOwn(ownDraft.k,ownDraft.moto);try{sb.scrollTop=top;}catch(_){}}
-function aeRe(){let top=0;try{top=sb.scrollTop;}catch(_){}openAeng();try{sb.scrollTop=top;}catch(_){}}
-function aeKeep(){try{const e=document.getElementById('aename');if(e&&aeDraft&&typeof e.value==='string')aeDraft.name=e.value.trim().slice(0,40);}catch(_){}}
+function ownRe(){ownKeep();let top=0;try{top=sb.scrollTop;}catch(_){errQuiet(_);}openOwn(ownDraft.k,ownDraft.moto);try{sb.scrollTop=top;}catch(_){errQuiet(_);}}
+function aeRe(){let top=0;try{top=sb.scrollTop;}catch(_){errQuiet(_);}openAeng();try{sb.scrollTop=top;}catch(_){errQuiet(_);}}
+function aeKeep(){try{const e=document.getElementById('aename');if(e&&aeDraft&&typeof e.value==='string')aeDraft.name=e.value.trim().slice(0,40);}catch(_){errQuiet(_);}}
 function ownDraftInit(s,k,moto,base){const B=ownBaseList(s,k,moto),b0=base&&B.some(x=>x.id===base)?base:B[0]?B[0].id:null;ownDraft={k,moto:!!moto,base:b0,tech:[],goal:'power',gl:1,name:'',into:1};return ownDraft;}
 function ownFuel(x){const v=x.fuel*100;return v<20?v.toFixed(1).replace('.',','):String(Math.round(v));}   // как в конструкторе: «расход 95»
 function ownFmt(v,d){return d===0?fmtN(Math.round(v)):v.toFixed(d).replace('.',',');}

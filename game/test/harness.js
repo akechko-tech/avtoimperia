@@ -3,7 +3,7 @@ const el=()=>new Proxy({style:{},classList:{add(){},remove(){},toggle(){},contai
 global.document={getElementById:()=>el(),addEventListener(){},querySelectorAll:()=>[],querySelector:()=>null,createElement:()=>el(),body:el()};
 global.window={matchMedia:()=>({matches:true}),scrollTo(){},devicePixelRatio:1,addEventListener(){},orientation:0};global.matchMedia=window.matchMedia;
 const store={};global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}};
-global.OFFERS_INBOX=false;/* 0.51, этап 8: в прогонах предложения идут окном, как раньше (бот отвечает на них сам); тест включает ящик сам */global.BOTS_OFF=true;global.START1895_TEST=!process.env.HIST_START;/* 0.60, этап 5: прежние наборы начинают в 1895 году; HIST_START=1 — старт героя по истории *//* 0.41: живые соперники выключены в прогонах, если тест не включит их сам (BOTS_OFF=false) */
+global.OFFERS_INBOX=false;/* 0.51, этап 8: в прогонах предложения идут окном, как раньше (бот отвечает на них сам); тест включает ящик сам */global.BOTS_OFF=true;global.STEP_SNAP=false;/* 0.80: снимок партии перед каждым ходом (13z-safe80.js) в прогонах выключен — проверка v80 включает его сама */global.START1895_TEST=!process.env.HIST_START;/* 0.60, этап 5: прежние наборы начинают в 1895 году; HIST_START=1 — старт героя по истории *//* 0.41: живые соперники выключены в прогонах, если тест не включит их сам (BOTS_OFF=false) */
 global.requestAnimationFrame=()=>0;global.cancelAnimationFrame=()=>{};global.performance={now:()=>Date.now()};
 global.setTimeout=()=>0;global.setInterval=()=>0;global.clearInterval=()=>{};global.fetch=()=>Promise.reject();global.Audio=function(){return el();};
 const fs=require('fs'),path=require('path');

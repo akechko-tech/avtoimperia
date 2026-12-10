@@ -1,5 +1,6 @@
 # 0.17: кинохроника в газете, праздник победы, итоги года, настройки графики
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import sys
 out='/tmp/claude-0/-home-claude/78ad6e73-468f-5068-9de0-30834cd44849/scratchpad/'
 vp=(sys.argv[1] if len(sys.argv)>1 else '412x860').split('x')
@@ -7,7 +8,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':int(vp[0]),'height':int(vp[1])},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append('console: '+m.text) if m.type=='error' and 'TUNNEL' not in m.text else None)
     pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false}))")
-    pg.goto('file:///home/claude/Avtoimperia-Android/game/dist/avtoimperia.html');pg.wait_for_timeout(500)
+    pg.goto(DIST_URL);pg.wait_for_timeout(500)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=fr]');pg.click('[data-act=pion][data-v=renault]');pg.click('[data-act=startgame]');pg.wait_for_timeout(1500)
     # первая газета — «Экипажи без лошадей» с кинохроникой прямо в номере
     print('paper:',pg.evaluate("document.querySelector('#paperWrap:not([hidden]) .p-head')?.textContent"),'reel block:',pg.evaluate("!!document.querySelector('#paperWrap .p-reel')"))

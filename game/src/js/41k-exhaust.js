@@ -8,7 +8,7 @@
    · Большой гоночный мотор под полным газом — тёмные клубы (смесь богатая, чтобы не перегреть клапаны); у мощных моторов
      с 1908 года выхлоп в гонке открытый, без глушителя: на сбросе газа на высоких оборотах в трубе хлопает вспышка.
    · Мотор изношен или побит — дым густеет и синеет (масло в цилиндрах). */
-function exhProfile(c){if(c.exhP)return c.exhP;let e=null;try{e=c.md?parts(c.md).e:c.e?byId(ENGINES,c.e):null;}catch(_){}e=e||{};
+function exhProfile(c){if(c.exhP)return c.exhP;let e=null;try{e=c.md?parts(c.md).e:c.e?byId(ENGINES,c.e):null;}catch(_){errQuiet(_);}e=e||{};
   // год: гонки — её год; на заводской улице (23c-plant-live.js) — год партии
   const ry=c.exhY||(typeof R!=='undefined'&&R&&R.rc&&R.rc.y)||1910,ey=e.y||ry,hp=(c.P||0)/745.7||e.hp||10,two=/Двухтакт/.test(e.name||''),cyl=e.cyl||4;let P;
   if(two)P={k:'two',col:[146,170,218],a:0.5,rate:12,size:0.15,grow:1.9,life:2.0};
@@ -37,7 +37,7 @@ function exhNote(e){if(!e)return '';const two=/Двухтакт/.test(e.name||''
 function exh2d(o,sx,sy,scale,me){if(o.dnf||!o.spec3)return;const P=exhProfile(o);if(!P.rate)return;const dt=R.fdt||0.016;
   const thr=Math.max(0,o.thr||0),rpm=clamp(o.rpm||0.3,0.15,1.1),dmg=clamp((o.dmg||0)/100,0,1);
   const h=o.ex2||(o.ex2={}),cnt=exhEmit(P,h,dt,thr,rpm,dmg,me?0.8:0.5);if(!cnt&&!(P.flame&&(h.thrP||0)>0.8&&thr<0.25))return h.thrP=thr;
-  let M=null;try{M=carModelFor(o.spec3,false);}catch(_){}const E=M&&M.exh&&M.exh.length?M.exh:[[0.4,0.3,((M&&M.len)||[-1.6])[0]+0.12]];
+  let M=null;try{M=carModelFor(o.spec3,false);}catch(_){errQuiet(_);}const E=M&&M.exh&&M.exh.length?M.exh:[[0.4,0.3,((M&&M.len)||[-1.6])[0]+0.12]];
   const yaw=(typeof ANG3!=='undefined'&&o.angI!==undefined?ANG3[o.angI]:0)||0,pit=o.angN?0.5:0.16,cy=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
   const at=e=>{const x=e[0]*cy+e[2]*sn,z=-e[0]*sn+e[2]*cy;return [sx+x*scale,sy-(e[1]*cp+z*sp)*scale,x];},kk=scale/40,v=Math.max(0,o.vx);
   // на картинке без 3D дым — плоские клубы без света: цвет ближе к серому, прозрачнее; дым остаётся позади и летит к камере тем быстрее,

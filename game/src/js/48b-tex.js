@@ -24,7 +24,7 @@ function texDecode(url){
   if(window.createImageBitmap&&window.fetch)return fetch(url).then(r=>r.blob()).then(b=>createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'})).catch(()=>texImg(url));
   return texImg(url);}
 function texImg(url){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url;});}
-const texClose=im=>{try{if(im&&im.close)im.close();}catch(_){}};
+const texClose=im=>{try{if(im&&im.close)im.close();}catch(_){errQuiet(_);}};
 function texPS(gl){gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);}
 // Картинка нужного размера (для «Экономно» — вдвое мельче)
 function texFit(im,S){if(im.width===S&&im.height===S)return im;const c=mkCanvas(S,S),g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,0,0,S,S);return c;}
@@ -34,7 +34,7 @@ function texAvg(im){const c=mkCanvas(8,8),g=c.getContext('2d');g.drawImage(im,0,
 // Всё в видеокарту: массивы слоёв и листва (один раз на контекст WebGL)
 // Сменили качество — слои другого размера: старые освобождаем, грузим заново
 function texFree(){const C=G3.cache,tx=C.tx,gl=G3.gl;C.tx=null;if(!tx||!gl)return;
-  try{[tx.alb,tx.dat,tx.fol,...Object.values(tx.sky).map(v=>v&&v.t)].forEach(t=>{if(t)gl.deleteTexture(t);});}catch(e){}}
+  try{[tx.alb,tx.dat,tx.fol,...Object.values(tx.sky).map(v=>v&&v.t)].forEach(t=>{if(t)gl.deleteTexture(t);});}catch(e){errQuiet(e);}}
 async function texUpload(){
   const C=G3.cache;if(C.tx&&C.tx.S!==gq().tex&&!C.txP)texFree();if(C.tx)return C.tx;if(C.txP)return C.txP;
   const run=async()=>{

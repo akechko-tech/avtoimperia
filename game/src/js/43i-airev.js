@@ -60,14 +60,14 @@ function airEvSim(s,ev,md,pil){const t=tNow(s),st=airStats(md,t),sk=pil.sk,r=()=
   else if(ev.kind==='loop'){const ok=st.g>=4.5&&sk>=0.8&&st.climb>150&&r()<0.4+0.5*sk;res.ok=ok;res.place=ok?1:0;res.txt=ok?'петля!':'не хватило скорости — аэроплан скользнул на крыло, лётчик выровнял у самой земли';}
   return res;}
 /* ---------- итог: приз, слава, газета ---------- */
-function airEvApply(s,ev,res){try{xpAdd(s,'aero',res&&res.place===1?2.5:1.2);xpAdd(s,'eng',0.6);}catch(_){}/* 0.51, этап 7: лётные часы состязаний — опыт */const A=s.air,md=A.models.find(m=>m.id===res.md),P=airPilotList(s).find(p=>p.id===res.pil)||{n:'лётчик'},who=P.hero?PIONEERS[s.pioneer].name:P.n,won=res.place===1;
+function airEvApply(s,ev,res){try{xpAdd(s,'aero',res&&res.place===1?2.5:1.2);xpAdd(s,'eng',0.6);}catch(_){errQuiet(_);}/* 0.51, этап 7: лётные часы состязаний — опыт */const A=s.air,md=A.models.find(m=>m.id===res.md),P=airPilotList(s).find(p=>p.id===res.pil)||{n:'лётчик'},who=P.hero?PIONEERS[s.pioneer].name:P.n,won=res.place===1;
   A.ev=A.ev||{};A.ev[ev.key]={place:res.place,txt:res.txt,md:res.md,who,y:s.y,m:s.m,v:res.v||res.d||res.a||res.q||0};
   const prizeK=ev.kind==='speed'||ev.kind==='trial'||ev.kind==='alt'||ev.kind==='dist'?[1,0.5,0.25][res.place-1]||0:won?1:0;const prize=Math.round(ev.prize*prizeK*cpi(s)/tabAt(CPI,ev.y)/10)*10;
   if(prize>0){s.cash+=prize;A.prizes=(A.prizes||0)+prize;}
   const fameG=(won?(ev.open?10:6):res.place===2?3:res.place===3?1:-1)*bn('airFame')*(ev.prize>20000?1.5:1);A.fame=clamp(A.fame+fameG,0,100);if(won)A.wins=(A.wins||0)+1;
   if(md&&won&&['sport','race','train'].includes(md.role)){md.boost=Math.min(2,(md.boost||1)+0.25);}
   // первые в мире: перелёт или петля раньше истории
-  if(won&&['cross','circle','loop'].includes(ev.kind)&&mi(s)<(ev.y-1895)*12+ev.m)try{recordFirst(s,'air_ev_'+ev.key,ev.name,ev.y,airEvMine(s,ev)?'вы сами в настоящей истории':ev.h[0],ev.m,md?{airId:md.id}:{noArt:1});/* 0.49: с месяцем события — без «+1 год» для второй половины года */}catch(_){}
+  if(won&&['cross','circle','loop'].includes(ev.kind)&&mi(s)<(ev.y-1895)*12+ev.m)try{recordFirst(s,'air_ev_'+ev.key,ev.name,ev.y,airEvMine(s,ev)?'вы сами в настоящей истории':ev.h[0],ev.m,md?{airId:md.id}:{noArt:1});/* 0.49: с месяцем события — без «+1 год» для второй половины года */}catch(_){errQuiet(_);}
   // военный конкурс: победителю — заказ армии
   // 0.38: в войну фронту нужно всё, что летает, — заказ поменьше получает и тот, кто не победил, но показал не хуже 0,9 от лучшего
   if(ev.mil&&md&&!res.dnf){const topQ=Math.max(0,...(res.field||[]).map(x=>x.q||0)),k=won?(0.6+0.4*Math.random()):res.place===2?0.4:res.place===3&&ev.mil.war?0.15:ev.mil.war&&(res.q||0)>=0.9*topQ?0.1:0,n=Math.round(ev.mil.n*k);
@@ -75,8 +75,8 @@ function airEvApply(s,ev,res){try{xpAdd(s,'aero',res&&res.place===1?2.5:1.2);xpA
   if(ev.dyn){A.trials=(A.trials||[]).filter(e=>e.key!==ev.key);}
   // 0.41: призовое место — праздник с призом этого состязания (кубок Шнейдера, чек «Дейли Мейл», кубок Гордона Беннетта…), кто вручал, гимн или марш
   let AWD=null;try{if(res.place>=1&&res.place<=3&&!res.dnf)AWD=airAwardOf(ev,s);}catch(e){console.warn('airAward',e);}
-  if(AWD)try{celebrate(won?'Победа в небе!':res.place===2?'Второе место!':'Третье место!',`${ev.name} · ${who} на «${md?md.name:''}»`,won?'✈️':res.place===2?'🥈':'🥉',won?'cup':'medal',{award:AWD,place:res.place});}catch(_){}
-  try{trophyAdd(s,{kind:'air',title:ev.name,sub:won?`Победа: ${who} на «${md?md.name:''}»`:`${res.place}-е место`,story:res.txt+(AWD?` ${won?'Приз':'Награда'} — ${AWD.cup}, ${won?'вручает':'награждает'} ${AWD.by}.`:''),ak:AWD?ev.key:null,place:res.place});}catch(_){}
+  if(AWD)try{celebrate(won?'Победа в небе!':res.place===2?'Второе место!':'Третье место!',`${ev.name} · ${who} на «${md?md.name:''}»`,won?'✈️':res.place===2?'🥈':'🥉',won?'cup':'medal',{award:AWD,place:res.place});}catch(_){errQuiet(_);}
+  try{trophyAdd(s,{kind:'air',title:ev.name,sub:won?`Победа: ${who} на «${md?md.name:''}»`:`${res.place}-е место`,story:res.txt+(AWD?` ${won?'Приз':'Награда'} — ${AWD.cup}, ${won?'вручает':'награждает'} ${AWD.by}.`:''),ak:AWD?ev.key:null,place:res.place});}catch(_){errQuiet(_);}
   const hist=airEvHist(s,ev);
   if(ev.dyn){const F=res.field||[],top=F.slice().sort((a,b)=>b.q-a.q)[0],ord=res.order?`${ev.mil.war?'Военный заказ':'Заказ'}: ${fmtN(res.order)} «${md.name}» по ${money(airMilPrice(s,md))}${res.adv?`, четверть суммы (${money(res.adv)}) — вперёд`:''}.`:'';
     pushEvent({own:1,airId:md?md.id:null,kicker:ev.mil.war?'Военный конкурс':'Конкурс министерства',title:won?`Конкурс выигран: «${md.name}» идёт в армию`:res.place<=3&&res.order?`Конкурс: ${res.place}-е место — и заказ`:`Конкурс проигран: комиссия предпочла ${top?top.n:'других'}`,
@@ -103,7 +103,7 @@ function airRecTry(s,k,md,P){const t=tNow(s),st=airStats(md,t),sk=P.sk,r=Math.ra
   return {v,txt};}
 function airRecApply(s,k,md,P,v,txt){const A=s.air,cur=airRecCur(s,k),who=P.hero?PIONEERS[s.pioneer].name:P.n;A.rtry=A.rtry||{};A.rtry[k]=mi(s);
   if(v>cur.v*1.005){A.rec=A.rec||{};A.rec[k]={v,who,plane:md.name,y:s.y,m:s.m};A.fame=clamp(A.fame+12*bn('airFame'),0,100);if(md.boost!==undefined||true)md.boost=Math.min(2,(md.boost||1)+0.3);
-    try{trophyAdd(s,{kind:'record',title:`${AIR_REC_N[k][0]}: ${txt}`,sub:`${who} на «${md.name}»`,story:`Прежний рекорд — ${fmtN(Math.round(cur.v))} ${AIR_REC_N[k][1]} (${cur.who}).`});}catch(_){}
+    try{trophyAdd(s,{kind:'record',title:`${AIR_REC_N[k][0]}: ${txt}`,sub:`${who} на «${md.name}»`,story:`Прежний рекорд — ${fmtN(Math.round(cur.v))} ${AIR_REC_N[k][1]} (${cur.who}).`});}catch(_){errQuiet(_);}
     pushEvent({own:1,airId:md?md.id:null,kicker:'Мировой рекорд',title:`${AIR_REC_N[k][0]}: ${txt}!`,deck:`${capF(who)} на «${md.name}»`,text:`Международная авиационная федерация засчитала рекорд: ${txt}. Прежний принадлежал ${cur.who}${cur.plane?' на «'+cur.plane+'»':''} — ${fmtN(Math.round(cur.v))} ${AIR_REC_N[k][1]}.\nРекорд — лучшая реклама: о «${s.company}» пишут газеты всего мира.`},true);return true;}
   pushEvent({own:1,airId:md?md.id:null,kicker:'Попытка рекорда',title:`${AIR_REC_N[k][0]}: не вышло`,deck:`${capF(who)} на «${md.name}» — ${txt}`,text:`До рекорда (${fmtN(Math.round(cur.v))} ${AIR_REC_N[k][1]}, ${cur.who}) не хватило. Нужен аэроплан быстрее, легче или выше — или лётчик смелее.`},true);return false;}
 function airRecQuick(k,mdId,pid){const s=G,md=s.air.models.find(m=>m.id===+mdId);if(!md)return;const P=airPilotList(s).find(p=>p.id===pid)||airBestPilot(s);const R=airRecTry(s,k,md,P);airRecApply(s,k,md,P,R.v,R.txt);closeSheet();save();render();}

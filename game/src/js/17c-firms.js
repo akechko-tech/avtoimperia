@@ -248,8 +248,12 @@ function firmInfo(s,c,i,mo){const F=firmGet(s,c,i,mo),cp=((mo?MCOMPS:COMPS)[c]||
 // чем соперники класса сейчас сильнее своей истории — строки для карточки модели и «как посчитано»
 function firmClassLines(s,c,g){const out=[];if(!s.firms||!firmsOn(s))return out;const t=mi(s),mo=isMotoSeg(g);
   ((mo?MCOMPS:COMPS)[c]||[]).forEach((cp,i)=>{const F=firmGet(s,c,i,mo);if(!F||F.st==='dead'||!cp.mix||!cp.mix[g]||!compAlive(cp,s))return;const du=firmDu(s,F,g);if(Math.abs(du)<0.05)return;const L=[],pk=F.pk[g]||1,dq=firmDq(F,g,t);
-    if(Math.abs(pk-1)>=0.02)L.push(`цена ${pk<1?'−':'+'}${Math.round(Math.abs(1-pk)*100)}%`);if(dq>0.03)L.push(`новая модель${F.md[g].name?` «${F.md[g].name}»`:''} +${Math.round((Math.exp(dq/AQ)-1)*100)}%`);if(firmFin(F,t))L.push('рассрочка');if(firmAd(F,t)>0.05)L.push('реклама и гонки');
-    out.push({n:compName(cp,s),i,du,sh:F.sh[g]||0,txt:L.join(', ')});});
+    if(Math.abs(pk-1)>=0.02)L.push(`цена ${pk<1?'−':'+'}${Math.round(Math.abs(1-pk)*100)}%`);/* 0.80 (8.37): прибавка качества — это и новая модель класса, и свой узел фирмы с патентом (0.61). Раньше обе шли строкой
+       «новая модель „…“», и у фирмы с узлом, но без модели в классе раздел «Рынок» падал целиком. Теперь у каждой — своя строка. */
+    {const M=F.md&&F.md[g],d0=firmDq0(F,g,t),dp=dq-d0,pc=q=>Math.round((Math.exp(q/AQ)-1)*100);
+      if(M&&d0>0.03)L.push(`новая модель${M.name?` «${M.name}»`:''} +${pc(d0)}%`);
+      if(dp>0.005&&pc(dp)>0)L.push(`свой узел с патентом +${pc(dp)}%`);}if(firmFin(F,t))L.push('рассрочка');if(firmAd(F,t)>0.05)L.push('реклама и гонки');
+    out.push({n:compName(cp,s),i,du,sh:F.sh[g]||0,txt:L.join(', ')||(du>0?'сильнее своей истории':'слабее своей истории')});});
   return out.sort((a,b)=>b.du*b.sh-a.du*a.sh);}
 function firmClassHTML(s,c,g){const L=firmClassLines(s,c,g).filter(o=>o.du>0&&o.sh>=0.02).slice(0,3);if(!L.length)return '';
   return `<p class="small warn" style="margin-top:6px">⚔️ Ходы соперников в классе: ${L.map(o=>`<b>${esc(o.n)}</b> — ${esc(o.txt)}`).join('; ')}. <button class="link" data-act="rivals" data-c="${c}">Соперники</button></p>`;}

@@ -2,8 +2,9 @@
 # и «сбил аэростат, вернулся, сел» («задание выполнено»), в газете — аэроплан; первый полёт: «Осмотреться» → «Выход» принимает итог,
 # второй первый полёт не предлагается; карточка «Мировые рекорды» в войну.  python3 game/test/ui49.py
 from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, DIST_URL, OUT
 import os, json, sys
-out = '/home/claude/work/ui49/'
+out = OUT('ui49')
 os.makedirs(out, exist_ok=True)
 fails = 0
 def ok(c, m):
@@ -18,7 +19,7 @@ with sync_playwright() as p:
     errs = []; pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)))
     pg.on('console', lambda m: errs.append('console.%s: %s' % (m.type, m.text[:300])) if m.type == 'error' and 'Failed to load' not in m.text and 'ERR_FAILED' not in m.text else None)
     pg.route(lambda u: not u.startswith('file:'), lambda r: r.abort())
-    pg.goto('file:///home/claude/avtoimperia/docs/index.html'); pg.wait_for_timeout(1500)
+    pg.goto(GAME_URL); pg.wait_for_timeout(1500)
     js = lambda s: pg.evaluate(s)
     js("demoStop();hideMainMenu();newAirGame('bleriot','fr','','normal','');"); pg.wait_for_timeout(1200)
     js("try{sagaStop();}catch(_){};for(let i=0;i<8;i++)try{closePaper();}catch(_){};G.pending=[];AU.on.flyHelp=1;")

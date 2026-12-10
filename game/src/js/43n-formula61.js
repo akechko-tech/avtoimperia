@@ -42,7 +42,7 @@ function formUpPreview(s){const F=formulaAt(s.y),c=formulaCar(s);if(!F||!c)retur
   let why='';if(lv>=FORM_LV_MAX)why='машина доведена до предела этой формулы';else if(formUpBusy(s))why='доводка уже идёт';else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(s.cash<cost)why='не хватает '+money(cost-s.cash);
   return {F,pj,cost,lv,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};}
 function formUpStart(s){const P=formUpPreview(s);if(!P||P.why)return false;return rdBegin(s,P.pj);}
-function formUpDone(s,pj){const c=s.formula&&s.formula[pj.f],F=FORMULAS.find(x=>x.id===pj.f);if(!c||!F)return;c.lv=Math.min(FORM_LV_MAX,(c.lv||0)+1);try{xpAdd(s,'eng',1);xpAdd(s,'aero',1);}catch(_){}
+function formUpDone(s,pj){const c=s.formula&&s.formula[pj.f],F=FORMULAS.find(x=>x.id===pj.f);if(!c||!F)return;c.lv=Math.min(FORM_LV_MAX,(c.lv||0)+1);try{xpAdd(s,'eng',1);xpAdd(s,'aero',1);}catch(_){errQuiet(_);}
   const d=formulaDonor(s),st=d?carStats(d,3,s.y):null;addLog(`Формульная машина ${formulaName(s,F)}: доводка ${c.lv} из ${FORM_LV_MAX}${st?` — ${Math.round(st.hp)} л. с., ${Math.round(st.vmax*3.6)} км/ч`:''}.`,'good');pendingToasts.push('🏎 Доводка формульной машины');}
 function formRdCost(pj,s){s=s||G;return Math.max(Math.round(ownRdCost(pj,s)*2/50)*50,Math.round(bizRev(s)*0.004/50)*50);}
 function formPreview(s,id){const F=FORMULAS.find(x=>x.id===id);if(!F)return null;const pj={kind:'form',id:'form-'+F.id,ck:'c',cat:'Формульная машина',name:'Формульная машина: '+F.n,need:20,yrs:0,pc:3000*cpi(s),f:F.id},cost=rdCost(pj,s);
@@ -50,7 +50,7 @@ function formPreview(s,id){const F=FORMULAS.find(x=>x.id===id);if(!F)return null
   else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(s.cash<cost)why='не хватает '+money(cost-s.cash);
   return {F,pj,cost,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};}
 function formStart(s,id){const P=formPreview(s,id);if(!P||P.why||formBusy(s,id)||(s.formula&&s.formula[id]))return false;return rdBegin(s,P.pj);}
-function formDone(s,pj){const F=FORMULAS.find(x=>x.id===pj.f);if(!F)return;s.formula=s.formula||{};s.formula[F.id]={y:s.y,m:s.m};try{xpAdd(s,'eng',4);xpAdd(s,'aero',3);}catch(_){}
+function formDone(s,pj){const F=FORMULAS.find(x=>x.id===pj.f);if(!F)return;s.formula=s.formula||{};s.formula[F.id]={y:s.y,m:s.m};try{xpAdd(s,'eng',4);xpAdd(s,'aero',3);}catch(_){errQuiet(_);}
   addLog(`КБ построило формульную машину под формулу «${F.n.replace(/[«»]/g,'')}».`,'good');
   pushEvent({own:1,kicker:'КБ',title:'Формульная машина готова',deck:`Формула Гран-при: ${F.d}`,text:`Из опытного цеха «${s.company}» выкатили одноместную машину с открытыми колёсами — под формулу Гран-при ${F.y} года (${F.d}).\nНа Гран-при${F.y>=1947?' и этапах чемпионата мира':''} она встаёт в заявку сама — подготовка «Формульная машина»; мотор и узлы берёт с вашей серийной модели. Смотреть и доводить её — «Гонки» → «Формульная машина». Машина годится, пока формула в силе.`,choices:[['К машине','formula:open'],['Понятно','ok']]},true);}
 // смена формулы: прежняя машина больше не допускается
