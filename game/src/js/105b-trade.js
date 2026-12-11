@@ -60,7 +60,7 @@ function fxOf(s,c){if(c===s.country||localMade(s,c))return 1;if(c==='de'&&s.y===
 // Налог на мощность в Европе: владелец платит каждый год за «налоговые лошадиные силы» — большие моторы невыгодны
 function hpTax(md,c,s){if(c==='us'||isTruck(md))return 0;const hp=engineHp(parts(md).e,md),h0=c==='uk'&&s.y>=1921?12:s.y>=1910?18:24;return hp>h0?0.3*Math.log(hp/h0):0;}
 // Местный патриотизм: первые годы чужую марку берут неохотно, потом привыкают
-function patriotK(s,c){const t0=s.impSince&&s.impSince[c];const yrs=t0!=null?(mi(s)-t0)/12:0;return clamp(1-0.05*yrs,0.5,1);}
+function patriotK(s,c){const t0=s.impSince&&s.impSince[c];const yrs=typeof yrsIn80==='function'?yrsIn80(s,c):t0!=null?(mi(s)-t0)/12:0;/* 0.80 (8.44): годы в стране — годы продаж (105s-cost80.js) */return clamp(1-0.05*yrs,0.5,1);}
 function foreignPen(s,c){if(c===s.country)return 0;if(intIn(s,c))return 0;if(licOn(s,c))return 0.05;return (impOf(s,c)||IMP_LV[1]).pen*patriotK(s,c);}
 // Вкус рынка (0.21): американцы берут свои машины — большие, дешёвые, с запчастями и мастерской в каждом городке;
 // европейская машина в Америке — диковинка для богатых. Свой завод в США помогает, но не до конца: машину делали не для этих дорог.

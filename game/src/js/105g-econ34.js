@@ -172,7 +172,7 @@ function netCut(s,c){const d=dealerCount(s,c);if(!s.last||d<10||warCut(s,c))retu
   if(k>1.01)return {how:'salon',NL,k,need,extra};return extra>=Math.max(2,d*0.05)?{how:'extra',NL,k,need,extra}:null;}
 function econNetHTML(s,c){const d=dealerCount(s,c);if(!d)return '';const X=netCut(s,c);if(!X)return '';const up=d*dealerUpkeep(s,c);
   return `<p class="small warn" style="margin-top:4px">Сеть продаёт меньше пятой части того, что может: ${fmtN(Math.round(X.NL.sold))} из ${fmtN(Math.round(X.NL.cap))} в месяц, а содержание — ${money(up)}. ${X.how==='salon'?'Салоны поменьше':`Дилеров больше, чем городов (~${fmtN(X.need)}): закройте ${fmtN(X.extra)} лишних`} — сеть станет дешевле, продажи не упадут.</p>`;}
-function plantRedundantHTML(s,c){const lv=impLv(s,c);if(lv<3||!intIn(s,c)||impBuilding(s,c))return '';const A=acqIn(s,c)[0],up=impUpkeep(s,c)-IMP_LV[2].up*cpi(s)*impK(s,c);
+function plantRedundantHTML(s,c){const lv=impLv(s,c);if(lv<3||!intIn(s,c)||impBuilding(s,c)||(typeof intShort80==='function'&&intShort80(s,c)))return '';const A=acqIn(s,c)[0],up=impUpkeep(s,c)-IMP_LV[2].up*cpi(s)*impK(s,c);
   return `<p class="small warn" style="margin-top:4px">🏭 ${lv>=4?'Свой завод':'Сборка'} здесь не ${lv>=4?'нужен':'нужна'}: заводы «${esc((A&&(A.nm||A.n))||'купленной марки')}» уже делают ваши машины без пошлины и «чужой марки». Содержание — ${money(up)} в месяц.</p>`;}
 // «Во Франции…»: где — для строк про страну
 const IN_C={de:'В Германии',fr:'Во Франции',uk:'В Британии',us:'В США',it:'В Италии',ru:'В России'};

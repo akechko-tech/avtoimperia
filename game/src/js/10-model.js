@@ -546,7 +546,7 @@ function buyDealers(s,c,n){if(warCut(s,c))return 0;const dc=dealerCost(s);n=Math
   pendingToasts.push(`🏪 +${fmtN(n)} ${plural(n,'дилер','дилера','дилеров')}${where}: покупателей видят ${Math.round(r1*100)}%`);
   return n;}
 // Представительство за границей: договор с импортёром → своё отделение → сборочный завод
-function impUp(s,c){const lv=impLv(s,c);if(c===s.country||lv>=4||impBuilding(s,c)||licOn(s,c)||(s.lic&&s.lic[c]))return false;if(lv>=2&&typeof intIn==='function'&&intIn(s,c))return false;/* 0.40: поглощённая марка уже строит на месте */const L=IMP_LV[lv+1],cost=impCost(s,c,lv+1);
+function impUp(s,c){const lv=impLv(s,c);if(c===s.country||lv>=4||impBuilding(s,c)||licOn(s,c)||(s.lic&&s.lic[c]))return false;if(lv>=2&&typeof intIn==='function'&&intIn(s,c)&&!(typeof intShort80==='function'&&intShort80(s,c)))return false;/* 0.40: поглощённая марка уже строит на месте; 0.80 (8.44): пока её завода хватает (105s-cost80.js) */const L=IMP_LV[lv+1],cost=impCost(s,c,lv+1);
   if(noPay(s,cost)||(L.y&&s.y<L.y)||warCut(s,c)||(lv+1<=2&&tradeBan(s,c)&&!(lv+1===2&&lv===1)))return false;
   // отделение, сборка и завод строятся месяцами (13b/105b): деньги сразу, уровень — когда достроят
   const mo=impMonths(s,c,lv+1);if(mo>0){s.cash-=cost;s.impB=s.impB||{};s.impB[c]={lv:lv+1,left:mo,t:mo};addLog(`${COUNTRIES[c].name}: ${lv+1===2?'открываем своё отделение':lv+1===3?'строим цех сборки из комплектов':'строим свой завод'} — ${money(cost)}, ${mo} мес.`,'good');return true;}

@@ -172,7 +172,7 @@ function adviceList(s){
   // 0.34 (ТЗ «экономика, которую видно»): лишние расходы и то, что мешает продажам
   try{
     // свой завод или сборка там, где уже есть поглощённая марка
-    {const PL=Object.keys(COUNTRIES).filter(c=>c!==home&&impLv(s,c)>=3&&intIn(s,c)&&!impBuilding(s,c)&&!warCut(s,c)).map(c=>({c,up:impUpkeep(s,c)-IMP_LV[2].up*cpi(s)*impK(s,c)})).sort((a,b)=>b.up-a.up);
+    {const PL=Object.keys(COUNTRIES).filter(c=>c!==home&&impLv(s,c)>=3&&intIn(s,c)&&!(typeof intShort80==='function'&&intShort80(s,c))/* 0.80 (8.44): завода купленной марки не хватает — свой завод не лишний */&&!impBuilding(s,c)&&!warCut(s,c)).map(c=>({c,up:impUpkeep(s,c)-IMP_LV[2].up*cpi(s)*impK(s,c)})).sort((a,b)=>b.up-a.up);
       if(PL.length){const c=PL[0].c,A=acqIn(s,c)[0],v=impSellValue(s,c),all=PL.reduce((a,x)=>a+x.up,0);
         add(58,'🏭',`${COUNTRIES[c].name}: свой ${impLv(s,c)>=4?'завод':'сборочный цех'} здесь не нужен — заводы «${(A&&(A.nm||A.n))||'купленной марки'}» уже делают ваши машины без пошлины. Содержание — ${money(PL[0].up)} в месяц.${PL.length>1?` То же — ${PL.slice(1).map(x=>COUNTRIES[x.c].name).join(', ')}: всего ${money(all)} в месяц.`:''}`,`Продать · ${money(v)}`,()=>{impSell(G,c);},'market');}}
     // сеть продаёт меньше пятой части того, что может

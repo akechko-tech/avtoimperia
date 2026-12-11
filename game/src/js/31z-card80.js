@@ -26,7 +26,7 @@ if(typeof adviceList==='function'){const f0=adviceList;adviceList=function(s){co
 function shiftTry80(s){if(!s||(s.shifts||1)>1||s.plan80)return null;let u=0;try{u=capUtil(s);}catch(e){errQuiet(e);}if(u<0.9)return null;
   const act=(s.models||[]).filter(m=>m.status==='prod');if(!act.length)return null;const keep={};act.forEach(m=>keep[m.id]=m.price);const b1=priceFirmFc(s);
   let r=null;try{s.shifts=2;try{BP_CACHE.clear();}catch(e){errQuiet(e);}try{BFC.clear();}catch(e){errQuiet(e);}
-    act.forEach(m=>{const bp=bestPriceFor(m,s);if(bp&&bp.price)m.price=bp.price;});const b2=priceFirmFc(s);if(b1&&b2&&b2.after>b1.after*1.03+1)r={a1:b1.after,a2:b2.after,c1:b1.cars,c2:b2.cars};}
+    act.forEach(m=>{const bp=bestPriceFor(m,s);if(bp&&bp.price)m.price=bp.price;});const b2=priceFirmFc(s);if(b1&&b2&&b2.after>b1.after*1.03+1&&b2.cars>=b1.cars/* 0.80 (8.44): продаж не прибавилось — выигрыш дала цена, а не вторая смена */)r={a1:b1.after,a2:b2.after,c1:b1.cars,c2:b2.cars};}
   finally{s.shifts=1;act.forEach(m=>m.price=keep[m.id]);try{BP_CACHE.clear();}catch(e){errQuiet(e);}try{BFC.clear();}catch(e){errQuiet(e);}}
   return r;}
 {const f0=priceAllApply;priceAllApply=function(s,kind){const Q=f0.apply(this,arguments);try{if(Q&&kind==='profit')Q.sh80=shiftTry80(s);}catch(e){errQuiet(e);}return Q;};}

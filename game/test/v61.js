@@ -220,14 +220,14 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   // 3.4: достижения — медаль и газета
   ACH_POP=[];s.achNew=[];const a0=ACH.find(a=>!s.ach[a.id]);const t0=a0.test;a0.test=()=>true;const tr0=(s.trophies||[]).length;checkAch();a0.test=t0;
   CK(s.ach[a0.id]&&ACH_POP.some(a=>a.id===a0.id)&&s.achNew.some(a=>a.id===a0.id),'достижение ушло в уведомление и в очередь газеты');
-  CK((s.trophies||[]).length>tr0,'медаль — в витрине трофеев');CK(/<svg/.test(achMedal(a0,s)),'у достижения — рисунок медали');
+  CK((s.trophies||[]).length===tr0,'0.80 (8.28): медаль достижения — в лестнице «Империи», а не в кабинете трофеев');CK(/<svg/.test(achMedal(a0,s)),'у достижения — рисунок медали');
   const o={title:'Проба',text:'Текст',kicker:'К'};const np=s.papers.length;showPaper(o,true);CK(o.achs&&o.achs.some(a=>a.id===a0.id)&&s.achNew.length===0,'ближайшая газета забирает достижения');
   CK(/p-ach/.test(paperHTML(o,s))&&paperHTML(o,s).indexOf(a0.name)>0&&s.papers[s.papers.length-1].achs,'в газете — заметка о достижении; хранится в архиве');
   CK(!/p-ach/.test(paperHTML({title:'Б',text:'т'},s)),'без достижений заметки нет');try{closePaper();}catch(_){}
   // 3.6: доска вызовов — совет помощника
   const co0=chalOffers;chalOffers=()=>[{id:'c1',title:'Пари: гонка',stake:500,C:{x:null}}];s.chal=null;s.ui.bt0=null;
-  const b1=boardTip(s);CK(b1&&b1.id==='c1','есть кого вызвать — совет есть');const A=adviceList(s);CK(A.some(x=>/вызвать на пари/.test(x.text)&&x.btn==='К доске вызовов'),'помощник: «Соперника можно вызвать на пари» с кнопкой');
-  const tip=A.find(x=>/вызвать на пари/.test(x.text));CK(tip.run()==='sec-board'&&tab==='log','кнопка ведёт к доске вызовов');tab='plant';
+  const b1=boardTip(s);CK(b1&&b1.id==='c1','есть кого вызвать — совет есть');const A=adviceList(s);CK(A.some(x=>(/вызвать на пари/.test(x.text)&&x.btn==='К доске вызовов')||(/Новый вызов/.test(x.text)&&x.btn==='Бросить вызов')),'помощник: «Соперника можно вызвать на пари» с кнопкой');
+  const tip=A.find(x=>/вызвать на пари|Новый вызов/.test(x.text));/* 0.80 (8.9): новый вызов — делом «Бросить вызов» вместо общего совета */CK(tip.run()==='sec-board'&&tab==='log','кнопка ведёт к доске вызовов');s.chal=null;tab='plant';
   s.ui.bt0=mi(s)-3;CK(boardTip(s)===null,'через три месяца совет молчит');s.ui.bt0=mi(s)-12;CK(boardTip(s)!==null,'через год напоминает снова');
   s.chal={acc:1};CK(boardTip(s)===null,'пари уже принято — совета нет');s.chal=null;chalOffers=()=>[];CK(boardTip(s)===null,'некого вызывать — совета нет');chalOffers=co0;}
 // ===== шаг 6 (ТЗ, раздел 6): оснащение служб после 1930 года =====
