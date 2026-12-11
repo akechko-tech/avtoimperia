@@ -91,5 +91,8 @@ require('./harness.js')(`{
    CK(has('BRM',1966,'Грэм Хилл')&&!has('Lotus',1966,'Грэм Хилл'),'1966: Хилл — в BRM');}
   // 8.47, п. 1: донор формульной машины — только легковая
   {const s3=migrate(__S.read('toyoda-1961-06'));G=s3;const D=formulaDonors(s3);CK(D.length>0&&D.every(m=>!milOnly(m)&&!['jeep','offroad'].includes(bodyKind(byId(BODIES,m.b)))),'Тоёда 1961: донор формульной машины — только легковые ('+D.map(m=>m.name).join(', ')+')');}
+  // 8.26, п. 1: на карточке вызова — «Еду сам»
+  {const s4=migrate(__S.read('tata-1961-05'));G=s4;const C={type:'race',rk:'x',mq:'Соперник'};CK(chalSelfOk80(s4,C)&&/За рулём можете сесть вы/.test(chalSelfLine80(s4,C)),'вызов на гонку: Тата (не гонщик) может сесть сам — с мастерством и риском');
+   s4.chal=Object.assign({},C);drvResolve(s4,'chalYesMe');CK(s4.chal&&s4.chal.acc===1&&s4.chal.self80===1,'«Еду сам» принимает вызов и сажает хозяина');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);

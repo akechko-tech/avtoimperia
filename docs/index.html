@@ -34980,6 +34980,12 @@ function meCtx80(rc,fn){const p=ME_RC80;ME_RC80=rc||p;try{return fn();}finally{M
 // строка паспорта героя: гонялся ли сам
 function ownerLine80(s){const k=ownerKind80(s),w=OWNER_WHY80[s&&s.pioneer];if(s&&s.racer)return '';
   return k==='pro'?`Хозяин — гонщик по ремеслу${w?': '+w:''}.`:k==='am'?`Хозяин гонялся любителем${w?': '+w:''}. За рулём — пока не попадёт в серьёзную аварию; в формульные и рекордные машины не садится.`:'Хозяин в истории сам не гонялся: в заявке за рулём — пилоты команды. В пари с «Доски вызовов» сесть за руль можно.';}
+// 8.26, п. 1: на карточке вызова — сразу «Еду сам», «Едет мой пилот», «Отказаться»; мастерство хозяина против соперника и риск
+function chalSelfOk80(s,C){return !!(s&&C&&['race','match','record'].includes(C.type)&&!s.racer&&!ownerStopped80(s)&&!(typeof meOut==='function'&&injOf(s,'me')));}
+function chalSelfLine80(s,C){if(!chalSelfOk80(s,C))return '';const me=Math.round(pioSk(s)*100),k=ownerKind80(s),D=recDriver(s),rv=C&&C.rv&&C.rv.sk?Math.round(C.rv.sk*100):null;
+  return ` За рулём можете сесть вы: мастерство ${me}${rv?` против ${rv} у соперника`:''}${D&&D.id?`; ваш лучший пилот — ${D.n} (${Math.round(D.sk*100)})`:''}. ${k==='pro'?'':'Риск: любитель чаще ошибается, а после серьёзной аварии за руль больше не сядет.'}`;}
+{const f0=drvResolve;drvResolve=function(s,key){if(key==='chalYesMe'){if(s.chal)s.chal.self80=1;return f0.call(this,s,'chalYes');}return f0.apply(this,arguments);};}
+{const f0=openRaceSetup;openRaceSetup=function(key){const r=f0.apply(this,arguments);try{const s=G,C=s&&s.chal;if(C&&C.self80&&C.rk===key&&typeof RS!=='undefined'&&RS&&RS.entries&&RS.entries[0]&&RS.entries[0].drv!=='me'&&meAllowed80(s,raceByKey(key)).ok){RS.entries[0].drv='me';RS.mode='drive';renderRaceSetup(true);}}catch(e){errQuiet(e);}return r;};}
 
 /* ===== 0.80, блок 7 (ТЗ 8.38, п. 1–2 и 4): круг пилотов — не только звёзды =====
    • Местные и крепкие пилоты — настоящие имена из протоколов гонок (паспорта: победители классов и не главных гонок года; PILOTS80,
@@ -35692,7 +35698,7 @@ function chalNews(s,o){const C=s.chal=Object.assign({},o.C,{stake:o.stake,acc:0}
   const H=rivalHero(C.mq,s),h=rivalHead(C.mq,s.y)||(C.ci!=null?rivalHead(((COMPS[C.c||s.country]||[])[C.ci]||{}).n,s.y):null);C.h=h;
   const roleMq=h?(String(h.role).toLowerCase().includes(String(C.mq).toLowerCase().split(/[\s-]/)[0])?h.role:h.role+' '+C.mq):'',who=h?`${h.n}, ${roleMq},`:`Глава марки ${C.mq}`,img=h&&h.wiki&&IMG[h.wiki]?h.wiki:'',cap=h?`${h.n} — ${roleMq}`:'',sc=rivalryScore(s,C.mq),xs=C.x?` А сверху — ${stakeXText(C)}.`:'';
   const T=chalNewsText(s,C,who,xs);
-  pushEvent({kicker:'Вызов',title:`${h?h.n+' ('+C.mq+')':C.mq} ${T.verb} ${coName(s,'dat')}`,deck:T.deck+(sc?` · счёт ${sc}`:''),img,imgCap:cap,text:T.text,choices:[['Принять вызов','chalYes'],['Отказаться','chalNo']]},true);}
+  pushEvent({kicker:'Вызов',title:`${h?h.n+' ('+C.mq+')':C.mq} ${T.verb} ${coName(s,'dat')}`,deck:T.deck+(sc?` · счёт ${sc}`:''),img,imgCap:cap,text:T.text+(typeof chalSelfLine80==='function'?chalSelfLine80(s,C):''),choices:typeof chalSelfOk80==='function'&&chalSelfOk80(s,C)?[['Еду сам','chalYesMe'],['Едет мой пилот','chalYes'],['Отказаться','chalNo']]:[['Принять вызов','chalYes'],['Отказаться','chalNo']]},true);}
 function chalNewsText(s,C,who,xs){const st=stakeText(C);
   if(C.type==='race'){const rc=RACES.find(r=>r.key===C.rk);
     return {verb:'бросает вызов',deck:`Пари на ${st}: чья машина будет выше в гонке «${rc.name}»`,

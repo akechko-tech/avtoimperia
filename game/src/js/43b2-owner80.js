@@ -51,3 +51,9 @@ function meCtx80(rc,fn){const p=ME_RC80;ME_RC80=rc||p;try{return fn();}finally{M
 // строка паспорта героя: гонялся ли сам
 function ownerLine80(s){const k=ownerKind80(s),w=OWNER_WHY80[s&&s.pioneer];if(s&&s.racer)return '';
   return k==='pro'?`Хозяин — гонщик по ремеслу${w?': '+w:''}.`:k==='am'?`Хозяин гонялся любителем${w?': '+w:''}. За рулём — пока не попадёт в серьёзную аварию; в формульные и рекордные машины не садится.`:'Хозяин в истории сам не гонялся: в заявке за рулём — пилоты команды. В пари с «Доски вызовов» сесть за руль можно.';}
+// 8.26, п. 1: на карточке вызова — сразу «Еду сам», «Едет мой пилот», «Отказаться»; мастерство хозяина против соперника и риск
+function chalSelfOk80(s,C){return !!(s&&C&&['race','match','record'].includes(C.type)&&!s.racer&&!ownerStopped80(s)&&!(typeof meOut==='function'&&injOf(s,'me')));}
+function chalSelfLine80(s,C){if(!chalSelfOk80(s,C))return '';const me=Math.round(pioSk(s)*100),k=ownerKind80(s),D=recDriver(s),rv=C&&C.rv&&C.rv.sk?Math.round(C.rv.sk*100):null;
+  return ` За рулём можете сесть вы: мастерство ${me}${rv?` против ${rv} у соперника`:''}${D&&D.id?`; ваш лучший пилот — ${D.n} (${Math.round(D.sk*100)})`:''}. ${k==='pro'?'':'Риск: любитель чаще ошибается, а после серьёзной аварии за руль больше не сядет.'}`;}
+{const f0=drvResolve;drvResolve=function(s,key){if(key==='chalYesMe'){if(s.chal)s.chal.self80=1;return f0.call(this,s,'chalYes');}return f0.apply(this,arguments);};}
+{const f0=openRaceSetup;openRaceSetup=function(key){const r=f0.apply(this,arguments);try{const s=G,C=s&&s.chal;if(C&&C.self80&&C.rk===key&&typeof RS!=='undefined'&&RS&&RS.entries&&RS.entries[0]&&RS.entries[0].drv!=='me'&&meAllowed80(s,raceByKey(key)).ok){RS.entries[0].drv='me';RS.mode='drive';renderRaceSetup(true);}}catch(e){errQuiet(e);}return r;};}

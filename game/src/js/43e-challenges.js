@@ -183,7 +183,7 @@ function chalNews(s,o){const C=s.chal=Object.assign({},o.C,{stake:o.stake,acc:0}
   const H=rivalHero(C.mq,s),h=rivalHead(C.mq,s.y)||(C.ci!=null?rivalHead(((COMPS[C.c||s.country]||[])[C.ci]||{}).n,s.y):null);C.h=h;
   const roleMq=h?(String(h.role).toLowerCase().includes(String(C.mq).toLowerCase().split(/[\s-]/)[0])?h.role:h.role+' '+C.mq):'',who=h?`${h.n}, ${roleMq},`:`Глава марки ${C.mq}`,img=h&&h.wiki&&IMG[h.wiki]?h.wiki:'',cap=h?`${h.n} — ${roleMq}`:'',sc=rivalryScore(s,C.mq),xs=C.x?` А сверху — ${stakeXText(C)}.`:'';
   const T=chalNewsText(s,C,who,xs);
-  pushEvent({kicker:'Вызов',title:`${h?h.n+' ('+C.mq+')':C.mq} ${T.verb} ${coName(s,'dat')}`,deck:T.deck+(sc?` · счёт ${sc}`:''),img,imgCap:cap,text:T.text,choices:[['Принять вызов','chalYes'],['Отказаться','chalNo']]},true);}
+  pushEvent({kicker:'Вызов',title:`${h?h.n+' ('+C.mq+')':C.mq} ${T.verb} ${coName(s,'dat')}`,deck:T.deck+(sc?` · счёт ${sc}`:''),img,imgCap:cap,text:T.text+(typeof chalSelfLine80==='function'?chalSelfLine80(s,C):''),choices:typeof chalSelfOk80==='function'&&chalSelfOk80(s,C)?[['Еду сам','chalYesMe'],['Едет мой пилот','chalYes'],['Отказаться','chalNo']]:[['Принять вызов','chalYes'],['Отказаться','chalNo']]},true);}
 function chalNewsText(s,C,who,xs){const st=stakeText(C);
   if(C.type==='race'){const rc=RACES.find(r=>r.key===C.rk);
     return {verb:'бросает вызов',deck:`Пари на ${st}: чья машина будет выше в гонке «${rc.name}»`,
