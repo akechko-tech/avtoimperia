@@ -78,7 +78,7 @@ function impDone(s,c,lv){s.imp=s.imp||{};s.imp[c]=lv;const C=COUNTRIES[c],cost=i
 /* ---------- лицензия и покупка местной марки ---------- */
 const LIC_ROY=0.05;
 function licCost(s,c){return Math.round(1500*cpi(s)/100)*100;}
-function licStart(s,c){if(c===s.country||impLv(s,c)>=2||(s.lic&&s.lic[c])||tradeBanHard(s,c))return false;const cost=licCost(s,c);if(s.cash<cost)return false;s.cash-=cost;
+function licStart(s,c){if(c===s.country||impLv(s,c)>=2||(s.lic&&s.lic[c])||tradeBanHard(s,c))return false;const cost=licCost(s,c);if(noPay(s,cost))return false;s.cash-=cost;
   s.lic=s.lic||{};s.lic[c]={at:mi(s)+6,t:mi(s)};s.imp=s.imp||{};if(!s.imp[c]){s.imp[c]=1;s.dealers[c]=Math.max(dealerCount(s,c),2);}(s.impSince=s.impSince||{})[c]=s.impSince[c]??mi(s);
   // утечка технологии: местные марки учатся на ваших чертежах
   const g=(s.models.find(m=>m.status==='prod')&&segOf(s.models.find(m=>m.status==='prod')))||'middle';try{firmLeak(s,c,g);}catch(_){errQuiet(_);}
@@ -95,13 +95,13 @@ function brandCands(s,c){const R=(COMPS[c]||[]).map((cp,i)=>({cp,i,v:compVol(cp,
   const tot=R.reduce((a,x)=>a+x.v,0)||1;return R.slice(2).filter(x=>x.v/tot<0.15&&!(BRAND_GROUP[x.cp.n]!=null&&s.y>=BRAND_GROUP[x.cp.n]));}
 function brandPrice(s,c,x){const P=prefP('middle',c,s);return Math.round(x.v*P*0.9*bn('deal')/1000)*1000;}
 function brandOfferOf(s,c){const O=s.brandOffer;return O&&O.c===c&&O.until>mi(s)?O:null;}
-function brandBuy(s,c,i){if(c===s.country||intIn(s,c)||warCut(s,c))return false;const x=brandCands(s,c).find(y=>y.i===i);if(!x)return false;const O=brandOfferOf(s,c),cost=O&&O.i===i?O.price:brandPrice(s,c,x);if(s.cash<cost)return false;
+function brandBuy(s,c,i){if(c===s.country||intIn(s,c)||warCut(s,c))return false;const x=brandCands(s,c).find(y=>y.i===i);if(!x)return false;const O=brandOfferOf(s,c),cost=O&&O.i===i?O.price:brandPrice(s,c,x);if(noPay(s,cost))return false;
   s.brandOffer=null;const h=maClose(s,c,i,{st:1,mode:'int',pay:'cash'},cost,'offer');return !!h;}
 // 0.30: доля поглощённой марки (уходит со временем) — boughtShare в 105c-deals.js
 /* ---------- Канада: сборка для стран Империи ---------- */
 function hubOn(s,h){const H=s.hub&&s.hub[h];return !!(H&&H.at<=mi(s));}
 function hubCost(s){return Math.round(120000*cpi(s)/1000)*1000;}
-function hubStart(s){if(s.country==='uk'||(s.hub&&s.hub.ca)||s.y<1904)return false;const c=hubCost(s);if(s.cash<c)return false;s.cash-=c;s.plantVal+=c*0.6;s.hub=s.hub||{};s.hub.ca={at:mi(s)+8};
+function hubStart(s){if(s.country==='uk'||(s.hub&&s.hub.ca)||s.y<1904)return false;const c=hubCost(s);if(noPay(s,c))return false;s.cash-=c;s.plantVal+=c*0.6;s.hub=s.hub||{};s.hub.ca={at:mi(s)+8};
   addLog(`Заложен сборочный завод в Канаде (${money(c)}, 8 мес.): машины из комплектов пойдут в Британию по льготной ставке для стран Империи.`,'good');return true;}
 /* ---------- национализация в войну ---------- */
 function atWar(a,b,y,m){if(a===b)return false;const t=y+m/12;if(!(a==='de'||b==='de'))return false;const o=a==='de'?b:a;

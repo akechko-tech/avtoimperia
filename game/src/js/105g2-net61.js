@@ -38,7 +38,7 @@ function netApply(s,c,kind){const L=c==='all'?netPlanAll(s,kind):[netPlan(s,c)].
 // 0.61 (слово автора 6 декабря 2026: «пусть кнопки по дилерам… будут видны не эпизодически, а постоянно»): полоса стоит всегда;
 // когда нанимать некого, кнопка серая и рядом сказано почему (раньше полоса пропадала целиком — казалось, что кнопок больше нет)
 function netQuickHTML(s,c){if(!s||!s.models)return '';const dc=dealerCost(s),sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x))),live=s.models.some(m=>m.status==='prod');
-  const btn=(kind,lab,add,cost,pri)=>add>0?`<button class="btn sm${pri?' primary':''}" data-act="${kind==='opt'?'netOpt':'netMax'}" data-c="${c}" ${s.cash<dc?'disabled':''}>${lab} · +${fmtN(add)} · ${money(cost)}</button>`:`<button class="btn sm" disabled>${lab} · нанимать некого</button>`;
+  const btn=(kind,lab,add,cost,pri)=>add>0?`<button class="btn sm${pri?' primary':''}" data-act="${kind==='opt'?'netOpt':'netMax'}" data-c="${c}" ${noPay(s,dc)?'disabled':''} ${crAttr(s,dc)}>${lab} · +${fmtN(add)} · ${money(cost)}</button>`:`<button class="btn sm" disabled>${lab} · нанимать некого</button>`;
   const idle=live?'':' Моделей в выпуске нет — дилерам нечего продавать.';
   if(c==='all'){const O=live?netPlanAll(s,'opt'):[],M=live?netPlanAll(s,'max'):[],so=(L,k,f)=>L.reduce((a,P)=>a+P[k][f],0);if(!netCountries(s).length)return '';
     const oa=so(O,'opt','add'),ma=so(M,'max','add');

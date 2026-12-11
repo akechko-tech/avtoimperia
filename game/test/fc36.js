@@ -6,7 +6,7 @@ const quiet=()=>{for(let i=0;i<8;i++)try{closePaper();}catch(_){};G.pending=[];}
 const rnd=seed=>{let a=seed;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
 function trial(label,setup,pick,ks){const res=[];
   for(const k of ks){rnd(4242);setup();quiet();G.pending=[];step();quiet();   // месяц разгона: план выпуска знает спрос (как у модели, что давно в продаже)
-    const md=pick();md.price=Math.round(md.price0*k/10)*10;md.plan='auto';
+    const md=pick();md.price=Math.round(md.price0*k/10)*10;md.plan='auto';G.lossOk=new Proxy({},{get:()=>1});   // 0.80 (8.43): здесь меряется прогноз продаж, а не правило «автоплан не делает в убыток на деталях» — убыточную цену разрешаем, как игрок кнопкой «Всё равно делать»
     const f=brandFc(md,G,md.price);const was=JSON.stringify(G.models.map(m=>m.totalSold));
     // месяц без событий: газеты и вызовы не мешают
     G.pending=[];rnd(777);step();quiet();const got=md.lastSold||0;

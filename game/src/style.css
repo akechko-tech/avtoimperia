@@ -272,6 +272,7 @@ button.race-item[disabled]{opacity:.5;cursor:default}button.race-item:active{bac
 .leg-row{display:grid;grid-template-columns:92px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin-top:6px}
 .leg-row .bar{height:8px}
 .leg-row b{text-align:right}
+table.pl.final td.n,table.pl.final th.n{padding-left:12px;white-space:nowrap}table.pl.final td:first-child{padding-right:6px;white-space:nowrap}
 table.pl tr.you td{color:var(--brass);font-weight:600}
 table.pl tr.mine td{color:var(--brass)}table.pl tr.mine td small{color:var(--brass);opacity:.85}
 table.pl td small{display:block;color:var(--muted);font-size:11px;font-weight:400;line-height:1.3}
@@ -1174,3 +1175,8 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 .errstub{display:block;margin:8px 0;padding:8px 10px;border:1px dashed var(--bad,#b3402e);border-radius:8px;font-size:13px;line-height:1.35}
 .errcard{border:1px dashed var(--bad,#b3402e)}
 .errrow{padding-top:10px;border-top:1px solid var(--line,rgba(0,0,0,.12))}
+
+/* 0.80 (8.34): кредит с кнопки и взносы на разработку */
+.cr80-in,.dev80{display:block;font-size:11px;line-height:1.25;font-weight:400;opacity:.9;margin-top:2px;white-space:normal}
+.btn.cr80{border-style:dashed}.chip .cr80-in{display:inline;margin-left:4px}
+.cr80-note{margin-top:6px}.loss80 .chips{flex-wrap:wrap}

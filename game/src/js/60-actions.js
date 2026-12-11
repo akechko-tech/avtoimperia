@@ -37,7 +37,7 @@ const ACT={
   workers:d=>{const k=Math.max(1,Math.round(G.workers*0.1));G.workers=Math.max(3,G.workers+k*(+d.d));if(+d.d>0){G.cash-=k*8*cpi(G);}rerender();},
   wagePol:d=>{const w=WAGE_POL[d.v];if(w.y&&G.y<w.y-techEarly(G))return;const was=G.wagePol;G.wagePol=d.v;
     if(d.v==='five'&&was!=='five'){addLog('Объявлена зарплата «пять долларов в день» — вдвое выше рынка. У ворот завода очередь из желающих.','good');if(G.y<1914)recordFirst(G,'wage:five','Зарплата «пять долларов в день»',1914,'Ford');G.rep=clamp(G.rep+4,0,100);flushToasts();}rerender();},
-  tech:d=>{const k=d.k,c=techCost(G,k);if(!techOpen(G,k)||G.techBuild||G.cash<c)return;G.cash-=c;G.plantVal+=c*0.7;G.techBuild={k,left:techMonths(G,k)};addLog(`Начато внедрение: ${techNext(G,k).name} (${money(c)}).`);rerender();},
+  tech:d=>{const k=d.k,c=techCost(G,k);if(!techOpen(G,k)||G.techBuild||noPay(G,c))return;G.cash-=c;G.plantVal+=c*0.7;G.techBuild={k,left:techMonths(G,k)};addLog(`Начато внедрение: ${techNext(G,k).name} (${money(c)}).`);rerender();},
   loan:d=>{const n=+d.n;if(!loanOpen(G)){toast(creditState(G).t);return;}if(G.loan+n<=maxLoan(G)){G.loan+=n;G.cash+=n;rerender();}},
   // 0.26: своя цена в стране — наценка или скидка к домашней
   pmk:d=>{const k=+d.v;G.pmk=G.pmk||{};if(Math.abs(k-1)<1e-6)delete G.pmk[d.c];else G.pmk[d.c]=k;addLog(`Цена в стране «${COUNTRIES[d.c].name}»: ${k===1?'как дома':(k>1?'+':'−')+Math.round(Math.abs(k-1)*100)+'% к домашней'}.`);rerender();},
@@ -54,13 +54,18 @@ const ACT={
   // модели
   // 0.33: ниже половины себестоимости цену не опустить — это уже раздача машин (и дилеры такую не возьмут)
   price:d=>{const md=G.models.find(m=>m.id===+d.id),st=Math.max(5,Math.round(md.price*0.05/5)*5);if(md.pPrevM!==mi(G)){md.pPrev=md.price;md.pPrevM=mi(G);}const lo=priceFloor(md,G),np=md.price+st*(+d.d);if(+d.d<0&&np<lo&&md.price<=lo){toast('Дешевле — уже раздача машин: не ниже половины себестоимости ('+money(lo)+')');return;}md.price=Math.max(lo,np);rerender();},
+  lossOk:d=>{G.lossOk=G.lossOk||{};G.lossOk[d.id+':'+d.c]=1;const md=G.models.find(m=>m.id===+d.id);addLog(`«${md?md.name:''}»: ${d.c===G.country?'делаем':'продаём — '+lc80(inC(d.c))} и в убыток на деталях — по вашему решению.`);save();rerender();},
+  lossPrice:d=>{const md=G.models.find(m=>m.id===+d.id);if(!md)return;md.price=lossPrice80(G,md);addLog(`Цена «${md.name}» поднята до ${money(md.price)} — детали окупаются.`);save();rerender();},
+  leanOff:()=>{G.lean80=0;addLog('Выпуск по окупаемости снят: автоплан снова может брать свободную ссуду и отсрочку у поставщиков — до красной линии.');save();rerender();},
+  growOff:()=>{G.growLoan=0;G.growHold=mi(G)+12;save();rerender();},
+  growOn:()=>{G.growLoan=mi(G)+12;G.growHold=0;addLog('Рост выпуска — на ссуду: год автоплан может брать под рост свободную ссуду банка — но не глубже красной линии.');save();rerender();},
   planManual:d=>{const md=G.models.find(m=>m.id===+d.id);if(md.plan==='auto'||md.plan===undefined)md.plan=autoPlan(md);rerender();},
   planAuto:d=>{const md=G.models.find(m=>m.id===+d.id);md.plan='auto';rerender();},
   plan:d=>{const md=G.models.find(m=>m.id===+d.id),base=md.plan==='auto'||md.plan===undefined?autoPlan(md):+md.plan;md.plan=Math.max(0,base+(+d.d));rerender();},
   retire:d=>{const md=G.models.find(m=>m.id===+d.id);md.pfOff=md.pf6||0;md.offAt=mi(G);if(md.stock>0){md.salePrev=md.price;md.price=Math.max(20,Math.round(md.price*0.7/10)*10);md.status='sale';md.plan='auto';md.backlog=0;addLog(`«${md.name}» снята с производства. Остаток ${fmtN(md.stock)} шт. распродаётся по ${money(md.price)} (−30%).`);}else{md.status='off';md.backlog=0;addLog(`«${md.name}» снята с производства.`);}rerender();},
   saleNow:d=>{const md=G.models.find(m=>m.id===+d.id),rev=Math.round(md.stock*md.price*0.5);G.cash+=rev;addLog(`Остаток «${md.name}» (${fmtN(md.stock)} шт.) отдан перекупщикам за ${money(rev)}.`);md.stock=0;md.status='off';rerender();},
   revive:d=>{const md=G.models.find(m=>m.id===+d.id);md.status='prod';md.launched=mi(G);if(md.salePrev){md.price=md.salePrev;md.salePrev=0;}md.revAt=mi(G);addLog(`«${md.name}» снова в производстве.`);rerender();},
-  design:()=>openDesigner(),
+  design:()=>openDesigner(),draftBack:()=>{if(!draftBack())openDesigner();},
   // 0.51: воронка конструктора — вид техники, назначение
   kgrp:d=>openKindStep(d.v||null),dall:()=>{draft.all=!draft.all;const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   kkind:d=>{if(d.lock){toast('Этого ещё не строят: кузов-прототип заказывают в КБ');return;}const g=kindGroup(d.v);if(!grpOk(g,G)){toast(g==='moto'?'Нужен мотоциклетный цех':'Нужен автомобильный цех');return;}openDesigner(d.v,d.b||null);},
@@ -101,8 +106,8 @@ const ACT={
   // что изменилось (итог, себестоимость, прототипы) — строкой под кнопками
   dfront:()=>{const base={};PART_KEYS.forEach(x=>base[x]=draft[x]);dApply(frontDesign(designKind(draft),G,base),'Передовая модель');},
   dauto:()=>{const base={};PART_KEYS.forEach(x=>base[x]=draft[x]);dApply(autoDesign(designKind(draft),G,base,{cap:true}),'Самая прибыльная');},
-  startdev:()=>{const md={...draft,eq:eqOf(draft).slice()},dc=devCost(md,G);if(G.cash<dc)return;G.cash-=dc;const nm=(draft.name||'').trim()||(typeof brandNextName==='function'&&brandNextName(G))||('Тип '+G.nextId);
-    const m={id:G.nextId++,name:nm,e:md.e,g:md.g,c:md.c,k:md.k,b:md.b,t:md.t,w:md.w,eq:eqOf(md).slice()/* 0.60, правки 28.11: оснащение из конструктора не терялось у новой модели */,paint:md.paint,price:0,plan:'auto',status:'dev',devLeft:devMonths(md),launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0};
+  startdev:()=>{const md={...draft,eq:eqOf(draft).slice()},dc=devCost(md,G);if(noPay(G,devNeed(dc,devMonths(md))))return;const nm=(draft.name||'').trim()||(typeof brandNextName==='function'&&brandNextName(G))||('Тип '+G.nextId);
+    const m={id:G.nextId++,name:nm,e:md.e,g:md.g,c:md.c,k:md.k,b:md.b,t:md.t,w:md.w,eq:eqOf(md).slice()/* 0.60, правки 28.11: оснащение из конструктора не терялось у новой модели */,paint:md.paint,price:0,plan:'auto',status:'dev',devLeft:devMonths(md),launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0};devBegin(G,m,dc);/* 0.80 (М2): бюджет разработки — по месяцам, первый взнос сейчас */
     {const nEq=typeof normFree==='function'&&G.y>=1961?normFree(G,m):0;if(nEq)addLog(`«${nm}»: оснащение, которого требует закон, добавлено в проект.`);}   // 0.71: новая модель сразу по нормам стран, где вы продаёте
     m.price=Math.round(refPrice(m,G)/10)*10;
     // 0.51, этап 4б: общий конвейер или своя линия — решает помощник (всегда); «Иначе» в конструкторе — решение игрока
@@ -131,14 +136,14 @@ const ACT={
   aeOpen:()=>{aeDraft=null;openAeng();},aeRefine:d=>{const o=(G.aeng||[]).find(x=>x.id===d.id);if(!o)return;aeDraft={into:o.id,type:o.type,goal:'power',gl:1,name:o.name};openAeng();},aeType:d=>{aeDraft.type=d.k;aeDraft.name='';aeRe();},aeGoal:d=>{aeDraft.goal=d.g;aeDraft.name='';aeRe();},aeGl:d=>{aeDraft.gl=+d.n;aeDraft.name='';aeRe();},
   aeStart:()=>{if(!aeDraft)return;aeKeep();if(aeStart(G,aeDraft)){aeDraft=null;closeSheet();save();render();}else toast('Проект начать не удалось');},
   aeSale:d=>{const x=(G.aeng||[]).find(q=>q.id===d.id);if(x){x.sale=x.sale?0:1;save();openOwn(null);}},
-  rdStart:d=>{const [kind,id]=d.k.split(':');const pj=rdProjects(G).find(x=>x.kind===kind&&x.id===id);if(pj&&!rdBegin(G,pj)&&G.cash<rdCost(pj,G))toast('Не хватает денег на опыты: '+money(rdCost(pj,G)));closeSheet();save();render();},
+  rdStart:d=>{const [kind,id]=d.k.split(':');const pj=rdProjects(G).find(x=>x.kind===kind&&x.id===id);if(pj&&!rdBegin(G,pj)&&noPay(G,rdCost(pj,G)))toast('Не хватает денег на опыты: '+money(rdCost(pj,G)));closeSheet();save();render();},
   rdW:d=>{const pj=G.rd.projs[+d.k];if(!pj)return;pj.w=clamp((pj.w||1)+(+d.d)*0.5,0.5,4);rerender();},
   reel:d=>{auInit();playReel(d.k);},
   rdStudy:d=>{if(studyStart(G,d.k)){closeSheet();checkAch();save();render();flushToasts();}},
   rdStop:d=>{const pj=G.rd.projs[+d.k];if(!pj)return;if(!confirmOnce('rdStop'+(+d.k),'Нажмите ещё раз: сделанное по проекту пропадёт'))return;G.rd.projs.splice(+d.k,1);addLog(`КБ остановило проект: ${pj.name}.`);rerender();},
   kitBuy:d=>{if(kitBuy(G,d.k)){checkAch();rerender();flushToasts();}},
   rdDown:()=>{if(G.rd.lvl<=1)return;const was=rdUpkeep(G);G.rd.lvl--;if(rdActive(G).length>rdSlots(G)){G.rd.lvl++;toast('Сначала завершите проекты: у бюро поменьше не хватит мест','bad');flushToasts();return;}addLog(`Конструкторское бюро сокращено: «${RD_LV[G.rd.lvl]}», ${G.rd.lvl}-й уровень. Содержание — ${money(rdUpkeep(G))} в месяц вместо ${money(was)}.`,'');rerender();flushToasts();},
-  rdUp:()=>{const c=rdUpCost(G);if(G.rd.lvl<RD_MAX&&G.cash>=c){G.cash-=c;G.rd.lvl++;addLog(`Конструкторское бюро выросло: «${RD_LV[G.rd.lvl]}», ${G.rd.lvl}-й уровень.`,'good');checkAch();rerender();flushToasts();}},
+  rdUp:()=>{const c=rdUpCost(G);if(G.rd.lvl<RD_MAX&&canPay(G,c)){G.cash-=c;G.rd.lvl++;addLog(`Конструкторское бюро выросло: «${RD_LV[G.rd.lvl]}», ${G.rd.lvl}-й уровень.`,'good');checkAch();rerender();flushToasts();}},
   mkC:d=>{G.ui=G.ui||{};G.ui.mkC=d.v;rerender();},
   fold:d=>{setOpen(d.k,!isOpen(d.k,d.def==='1'));if(!sheet.hidden&&draft===null&&sb.querySelector('[data-k="'+d.k+'"]')){const top=sb.scrollTop;openRD();sb.scrollTop=top;return;}rerender();},
   // рынок
@@ -148,7 +153,7 @@ const ACT={
   // 0.61: сеть двумя кнопками — оптимальная (пока дилер окупается) и полное покрытие; «all» — по всем рынкам
   netOpt:d=>{const n=netApply(G,d.c,'opt');if(!n)toast('Денег на дилеров не хватает');checkAch();rerender();flushToasts();},
   netMax:d=>{const n=netApply(G,d.c,'max');if(!n)toast('Денег на дилеров не хватает');checkAch();rerender();flushToasts();},
-  dealers:d=>{const n=Math.min(+d.n,dealerRoom(G,d.c));if(n<1||G.cash<n*dealerCost(G))return;buyDealers(G,d.c,n);checkAch();rerender();flushToasts();},
+  dealers:d=>{const n=Math.min(+d.n,dealerRoom(G,d.c));if(n<1||noPay(G,n*dealerCost(G)))return;buyDealers(G,d.c,n);checkAch();rerender();flushToasts();},
   impUp:d=>{if(impUp(G,d.c)){checkAch();save();rerender();flushToasts();}},
   licEnd:d=>{if(!confirmOnce('lic'+d.c,'Нажмите ещё раз: отозвать лицензию — местный завод перестанет делать ваши машины'))return;licEnd(G,d.c);rerender();},
   brandBuy:d=>{if(!confirmOnce('brand'+d.c,'Нажмите ещё раз: покупка марки — большие деньги'))return;if(brandBuy(G,d.c,+d.i)){checkAch();save();rerender();flushToasts();}},
@@ -253,7 +258,10 @@ if(typeof RB_ACT!=='undefined')Object.assign(ACT,RB_ACT);
 if(typeof W2_ACT!=='undefined')Object.assign(ACT,W2_ACT);   // 0.60, этап 7: доля военных заказов
 // 0.80 (раздел 3): ошибка в действии не пропадает молча — она в журнале, а игрок видит, что нажатие не сработало
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(!f)return;
-  try{f(b.dataset,b);}catch(err){const id=errNote(err,'действие «'+b.dataset.act+'»');try{toast('Действие не выполнено. Ошибка № '+id+' записана в журнал («Об игре»)');}catch(_){}}});
+  try{if(typeof crConfirm==='function'&&G&&b.dataset.cr&&!crConfirm(G,b.dataset,b.dataset.act))return;const c0=G?G.cash:0;PAY_ACT=G?{c0}:null;try{f(b.dataset,b);}finally{PAY_ACT=null;}
+    if(typeof creditAfter==='function'&&G&&creditAfter(G,c0)){try{save();if(typeof sheet!=='undefined'&&sheet.hidden)render();}catch(_){errQuiet(_);}}
+    try{if(typeof crDecorate==='function'){crDecorate(document.getElementById('view')||document.body);crDecorate(document.getElementById('sheetBody'));}}catch(_){errQuiet(_);}
+  }catch(err){const id=errNote(err,'действие «'+b.dataset.act+'»');try{toast('Действие не выполнено. Ошибка № '+id+' записана в журнал («Об игре»)');}catch(_){}}});
 ACT.errcopy=d=>errCopy(d&&d.i?+d.i:0);ACT.errclear=()=>{errClear();openSheet(errSheetHTML());};ACT.errlog=()=>openSheet(errSheetHTML());
 // Кнопка «Назад» на Android: закрываем окна по очереди
 window.androidBack=function(){

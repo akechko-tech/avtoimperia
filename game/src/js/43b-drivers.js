@@ -126,9 +126,9 @@ function drvResolve(s,key){
     pendingToasts.push('⚔️ Вызов принят');}
   if(key==='chalOk'||key==='chalRev'||key==='chalDealers'||key==='chalDealersNo'){duelResolve(s,key);return;}
   // 0.24: вызовов стало больше — отказ стоит полбалла репутации (газеты пошутят и забудут)
-  if(key==='chalNo'&&s.chal){const C=s.chal;s.chal=null;s.rep=clamp(s.rep-0.5,0,100);addLog(`Вы отказались от пари с ${C.mq}. Газеты шутят, что «${s.company}» испугалась.`,'bad');}
+  if(key==='chalNo'&&s.chal){const C=s.chal;s.chal=null;s.rep=clamp(s.rep-0.5,0,100);addLog(`Вы отказались от пари с ${C.mq}. Газеты шутят, что ${coName(s)} ${coPast(s,'испугался','испугалась')}.`,'bad');}
   if(key==='poachKeep'&&s.poachNow){const P=s.poachNow,d=DRIVERS.find(x=>x.id===P.id);s.poachNow=null;
-    if(s.cash>=P.cost){s.cash-=P.cost;moodAdd(s,P.id,40,'Прибавка к жалованью: остался в команде');addLog(`${d?d.n:'Пилот'} остаётся в команде: прибавка и премия ${money(P.cost)}.`,'good');}
+    if(canPay(s,P.cost)){s.cash-=P.cost;moodAdd(s,P.id,40,'Прибавка к жалованью: остался в команде');addLog(`${d?d.n:'Пилот'} остаётся в команде: прибавка и премия ${money(P.cost)}.`,'good');}
     else{s.drivers=s.drivers.filter(x=>x!==P.id);addLog(`Денег на прибавку не нашлось — ${d?d.n:'пилот'} ушёл в команду ${P.team}.`,'bad');}}
   if(key==='poachLet'&&s.poachNow){const P=s.poachNow,d=DRIVERS.find(x=>x.id===P.id);s.poachNow=null;s.drivers=s.drivers.filter(x=>x!==P.id);addLog(`${d?d.n:'Пилот'} ушёл в команду ${P.team}.`,'bad');}
 }

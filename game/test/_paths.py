@@ -2,7 +2,7 @@
 # ROOT — корень репозитория; GAME_URL — собранная игра; OUT(имя) — папка снимков (AVT_OUT или временная).
 import os, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-GAME_URL = 'file://' + os.path.join(ROOT, 'docs', 'index.html')
+GAME_URL = 'file://' + (os.environ.get('AVT_GAME') or os.path.join(ROOT, 'docs', 'index.html'))   # AVT_GAME — снимок сборки на время прогона (run_all.py --frozen)
 DIST_URL = 'file://' + os.path.join(ROOT, 'game', 'dist', 'avtoimperia.html')
 SAVES = os.path.join(ROOT, 'game', 'test', 'saves')
 def OUT(name):

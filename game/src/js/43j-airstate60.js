@@ -14,7 +14,7 @@ function airStWhy(s,md){const A=s.air,t=tNow(s);if(!A)return 'нет авиац�
   if(airStKnown(md))return 'армия уже знает эту машину';if(airStRun(s,md))return 'испытания уже идут';if(t<1910.9)return 'армия ещё не покупает аэропланы';
   if(s.country==='de'&&airVersailles(t)&&!A.abroad)return 'Германии запрещено строить аэропланы';return '';}
 function airStFee(s){return typeof trFee==='function'?trFee(s):Math.round(800*cpi(s)/50)*50;}
-function airStStart(s,id){const A=s.air,md=A&&A.models.find(m=>m.id===id);if(!md||airStWhy(s,md))return false;const fee=airStFee(s);if(s.cash<fee)return false;
+function airStStart(s,id){const A=s.air,md=A&&A.models.find(m=>m.id===id);if(!md||airStWhy(s,md))return false;const fee=airStFee(s);if(noPay(s,fee))return false;
   s.cash-=fee;(A.st=A.st||[]).push({md:md.id,at:mi(s)+AIR_ST_M});
   addLog(`«${md.name}» отправлен на государственные испытания (${money(fee)}): итог через ${AIR_ST_M} месяца.`);return true;}
 function airStMonth(s){const A=s.air;if(!A||!A.st||!A.st.length)return;const t=mi(s),D=A.st.filter(q=>q.at<=t);A.st=A.st.filter(q=>q.at>t);

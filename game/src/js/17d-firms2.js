@@ -47,14 +47,14 @@ function firmPoachEng(s,r,F,g){if(F.mo||DIF().simple||s.mode==='racer'||s.over||
     text:`${N} готовит ответ вашей машине и начала с людей: вашему главному конструктору предложили вдвое больше и свой отдел.\nУдержать его можно прибавкой и премией — ${money(cost)} сразу. Отпустите — проекты вашего КБ полтора года будут идти на ${Math.round((POACH_SLOW-1)*100)}% дольше, а новая модель ${N} переймёт заметно больше вашего перевеса.\nТак в 1922–1923 годах лучшие инженеры Fiat ушли к соперникам: Бертарионе и Беккиа — в Sunbeam («английский Фиат» выиграл Гран-при Франции 1923 года), Бацци и Яно — в Alfa Romeo. Яно получал 1800 лир в месяц; ему предложили 3500.`,
     choices:[[`Удержать: ${money(cost)}`,'eng:keep'],['Отпустить','eng:let']]},false);return true;}
 function engResolve(s,key){const P=s.poachEng;if(!P)return;s.poachEng=null;const F=firmGet(s,P.c,P.i);
-  if(key==='eng:keep'&&s.cash>=P.cost){s.cash-=P.cost;addLog(`Главный конструктор остаётся: прибавка и премия — ${money(P.cost)}.`,'good');return;}
+  if(key==='eng:keep'&&canPay(s,P.cost)){s.cash-=P.cost;addLog(`Главный конструктор остаётся: прибавка и премия — ${money(P.cost)}.`,'good');return;}
   buffSet(s,'devTime',POACH_SLOW,POACH_SLOW_M);
   if(F&&F.prog&&F.prog.k==='model'&&F.prog.you){const Pg=F.prog;Pg.frac=Math.min(0.95,Pg.frac+POACH_FRAC);Pg.q=clamp((Pg.q0||0)+(Pg.lq||0)*Pg.frac,0.05,1.2);Pg.poach=1;}
   addLog(`${key==='eng:keep'?'Денег на прибавку не нашлось — главный':'Главный'} конструктор ушёл в ${P.n}. Проекты КБ полтора года идут дольше; новая модель ${P.n} переймёт больше вашего перевеса.`,'bad');}
 // игрок переманивает инженера у фирмы (кнопка в карточке соперника)
 function rivPoachCost(s,F){return Math.round(Math.max(5000*cpi(s),poachCost(s)*1.5)/1000)*1000;}   // полтора «удержания»: девять месячных бюджетов своего КБ
 function rivPoachCan(s,F){return !!(F&&!F.mo&&F.st!=='dead'&&s.rd&&(s.rd.lvl||0)>=2&&mi(s)-(s.poachMyT??-999)>=POACH_GAP&&((F.prog&&F.prog.k==='model')||Object.values(F.md||{}).some(M=>M&&mi(s)<M.till)));}
-function rivPoach(s,c,i){const F=firmGet(s,c,i);if(!rivPoachCan(s,F))return false;const cost=rivPoachCost(s,F);if(s.cash<cost)return false;const t=mi(s),N=firmName(s,F);
+function rivPoach(s,c,i){const F=firmGet(s,c,i);if(!rivPoachCan(s,F))return false;const cost=rivPoachCost(s,F);if(noPay(s,cost))return false;const t=mi(s),N=firmName(s,F);
   s.cash-=cost;s.poachMyT=t;buffSet(s,'devTime',POACH_GAIN,POACH_GAIN_M);F.lostT=t;F.gr=Math.min(1,(F.gr||0)+0.35);F.grWhy=`переманили инженера, ${s.y}`;
   if(F.prog&&F.prog.k==='model'){F.prog.at+=6;F.prog.frac=Math.max(0.3,F.prog.frac-0.1);if(F.prog.q0!=null)F.prog.q=clamp(F.prog.q0+(F.prog.lq||0)*F.prog.frac,0.05,1.2);}
   addLog(`Ведущий инженер ${N} перешёл в ваше КБ за ${money(cost)}: два года проекты идут на ${Math.round((1-POACH_GAIN)*100)}% быстрее. Следующая модель ${N} задержится на полгода. Обиду там запомнят.`,'good');return true;}
@@ -75,7 +75,7 @@ function firmCardExtra(s,F,I,L,mo){const O=firmOwner(s,F);if(O)L.push(`Прин�
   if(F.gr>0.1)L.push(`<span class="warn">Помнит обиду</span>${F.grWhy?` (${esc(F.grWhy)})`:''}: дороже продаётся и раньше отвечает на ваши ходы`);
   if(F.prog&&F.prog.poach)L.push('Над новой моделью работает ваш бывший главный конструктор');}
 function firmCardBtn(s,F,I,mo){if(mo||!rivPoachCan(s,F))return '';const c=rivPoachCost(s,F);
-  return `<button class="btn sm" style="margin-top:6px" data-act="rivPoach" data-c="${F.c}" data-i="${F.i}" ${s.cash<c?'disabled':''}>Переманить инженера · ${money(c)}</button>`;}
+  return `<button class="btn sm" style="margin-top:6px" data-act="rivPoach" data-c="${F.c}" data-i="${F.i}" ${noPay(s,c)?'disabled':''} ${crAttr(s,c)}>Переманить инженера · ${money(c)}</button>`;}
 /* ---------- тракторные заводы: фирма и в «своём» пуле фермеров ----------
    На этапе 4 у тракторов соперник был «эталон из истории» — безымянный и неподвижный. Теперь у ведущего тракторного завода страны
    та же экономика, что у марок: цена, модель-ответ, завод, касса. Образец — тракторная война 1922 года: Форд снизил цену «Фордзона»

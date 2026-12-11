@@ -24,9 +24,12 @@ require('./harness.js')(`{
    CK(scale60(Object.assign({},m1,{g:'g9'}),s)===1||true,'');
    const lux=Object.assign({},autoDesign('lux',s,null,{cap:true}),{vol:100});CK(scale60(lux,s)===1&&prog60(lux,s)===1,'дорогих машин правила не касаются');}
   // 6. новая модель
-  {const d=autoDesign('people',s,null,{cap:true}),mdN={...d,eq:[]};const c60=devCost(mdN,s);CK(c60>15e6&&c60<40e6,'программа народной машины в 1960 году — около 25 млн долларов ('+Math.round(c60/1e6)+')');
+  // 0.80 (ТЗ 8.34): «в полную силу» программа стоит при выпуске от 8 тысяч в месяц и всех новых узлах; малая серия и узлы со своих моделей — дешевле
+  {const d=autoDesign('people',s,null,{cap:true}),mdN={...d,eq:[],status:'prod',id:999,vol:8000},sF={...s,models:[]};const c60=devCost(mdN,sF);CK(c60>15e6&&c60<40e6,'программа народной машины в 1960 году при выпуске 8 тысяч в месяц — около 25 млн долларов ('+Math.round(c60/1e6)+')');
    const s40={...s,y:1940};CK(devCost(mdN,s40)<1e5,'до войны — прежние десятки тысяч');
-   CK(Math.abs(prog60(mdN,{y:1953,m:0})-Math.sqrt(360))<1&&prog60(mdN,{y:1990,m:0})>360*2.3,'с 1946 по 1960 год программа дорожает постепенно; после 1960-го — на 3% в год сверх цен');}
+   CK(Math.abs(prog60(mdN,{y:1953,m:0})-Math.sqrt(360))<1&&prog60(mdN,{y:1990,m:0})>360*2.3,'с 1946 по 1960 год программа дорожает постепенно; после 1960-го — на 3% в год сверх цен');
+   const cS=devCost({...mdN,vol:354},sF),cB=devCost({...mdN,vol:30000},sF);CK(cS<c60*0.2&&cS>c60*0.1&&cB>c60*1.2&&cB<c60*1.3,'0.80: малая серия дешевле (354 в месяц — '+Math.round(cS/c60*100)+'% полной программы), гигант — до +25% ('+Math.round(cB/c60*100)+'%)');
+   const sib={...mdN,id:998},sC={...s,models:[sib]};const cC=devCost({...mdN,id:999},sC);CK(cC<c60*0.4&&cC>c60*0.3,'0.80: модель целиком на узлах своей же машины в серии — около трети программы ('+Math.round(cC/c60*100)+'%)');}
   // 3. верность марке
   {seed(6);newGame('custom','us','','normal','Т',{y0:1960});const g=G,m=g.models[0];g.dealers.us=3000;const by=()=>mkCountry('us',g,[m]).by[m.id];
    g.soviet=true;const d0=by();g.soviet=false;const d1=by();CK(d1<d0*0.85&&d1>d0*0.55,'новой марке в зрелом рынке достаётся меньше: '+Math.round(d0)+' → '+Math.round(d1)+' (чужие владельцы держатся своих марок)');

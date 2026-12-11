@@ -9,6 +9,7 @@
 // Годовая ставка в спокойное время; в кризисы — надбавка
 const LOAN_RATE={1895:0.055,1906:0.055,1908:0.05,1913:0.05,1914:0.06,1919:0.06,1920:0.075,1921:0.07,1922:0.055,1928:0.055,1929:0.06,1930:0.06,1931:0.055,1934:0.045,1946:0.04,1951:0.045,1956:0.05,1960:0.055};
 function creditState(s,y,m){y=y??s.y;m=m??s.m;
+  if(s&&s.plan80&&y===s.y&&typeof planEcon80==='function'&&planEcon80(s))return {k:'plan',add:0,lim:0,closed:true,t:'Плановая экономика: банка у завода нет, деньги даёт государство по плану'};   // 0.80 (8.48)
   // 0.36: Россия — после переворота банки закрыты и национализированы; при нэпе кредит даёт Госбанк — тресту и под план
   if(s&&s.country==='ru'){const t=y+m/12;if(t>=1917.83&&t<1921.25)return {k:'rev',add:0.03,lim:0.3,closed:true,t:'Банки национализированы: кредита нет'};
     if(t>=1921.25)return {k:'gos',add:0.02,lim:0.5,closed:false,t:'Госбанк даёт кредит тресту — под план и с отчётом'};}
@@ -27,17 +28,21 @@ function loanRate(s){const cs=creditState(s);return clamp(tabAt(LOAN_RATE,yf(s))
 function loanOpen(s){return !creditState(s).closed;}
 // 0.27: касса ушла в минус (траты в течение месяца, гонка, событие) — банк сразу покрывает его кредитом, пока есть лимит;
 // когда лимит исчерпан, минус — это долг поставщикам и рабочим (отсрочка), до предела банкротства
-function autoCredit(s){if(!s||s.over||!(s.cash<0)||!loanOpen(s))return 0;const room=Math.max(0,maxLoan(s)-(s.loan||0)),n=Math.min(room,Math.ceil(-s.cash/1000)*1000);if(n<=0)return 0;
+function autoCredit(s){if(!s||s.over||!(s.cash<0)||!loanOpen(s))return 0;if(typeof PAY_ACT!=='undefined'&&PAY_ACT&&typeof creditAfter==='function'){const n=creditAfter(s,PAY_ACT.c0);if(n)return n;}/* 0.80 (8.34): покупка с кнопки — в кредит, со своим сообщением */const room=Math.max(0,maxLoan(s)-(s.loan||0)),n=Math.min(room,Math.ceil(-s.cash/1000)*1000);if(n<=0)return 0;
   s.loan=(s.loan||0)+n;s.cash+=n;if(mi(s)-(s.odSaid??-99)>=3){s.odSaid=mi(s);addLog(`Касса ушла в минус — банк покрыл перерасход кредитом ${money(n)} (${pct(loanRate(s),1)} годовых).`,'bad');}return n;}
 // Банк требует вернуть кредит сверх лимита: в кризис — за 3 месяца, в спокойное время — понемногу за год
 // (0.21: в кризис банк решает один раз — лимит на первый месяц кризиса держится до конца: долг по частям не «уменьшает» требование)
-function loanRecall(s,r){const cs=creditState(s),hard=cs.k!=='ok'&&cs.k!=='war',held=hard&&s.recall&&s.recall.k===cs.k&&s.recall.lim!=null;
+function loanRecall(s,r){if(typeof planFirm==='function'&&planFirm(s))return;/* 0.80: у завода при плане банковской ссуды и её отзыва нет */const cs=creditState(s),hard=cs.k!=='ok'&&cs.k!=='war',held=hard&&s.recall&&s.recall.k===cs.k&&s.recall.lim!=null;
   const lim=held?Math.min(maxLoan(s),s.recall.lim):maxLoan(s),ex=s.loan-lim;if(ex<=Math.max(500,s.loan*0.02)){if(!held)s.recall=null;return;}
   const k=(DIF().recall??1);if(!k||(s.noRecall||0)>mi(s))return;const mo=cs.k==='crash'?2:3;
   if(!s.recall||s.recall.k!==cs.k){s.recall={k:cs.k,t:mi(s),lim:hard?lim:null};
     if(hard&&!s.pending.length)pushEvent({kicker:'Банк',title:'Банк требует вернуть кредит',deck:`${cs.t} · ${money(ex)} за ${mo===2?'два месяца':'три месяца'} — по ${money(Math.ceil(ex/mo/1000)*1000)} в месяц`,
       text:`${cs.t}. Залог — завод и склад — подешевел, и банк урезал лимит «${s.company}» до ${money(lim)}${s.loan>0&&levCut(s,cs)<1?' — тем, у кого долг велик по сравнению с прибылью, банки режут кредит сильнее':''}. Сверх него — ${money(ex)}: их нужно вернуть за ${mo===2?'два месяца':'три месяца'}, по ${money(Math.ceil(ex/mo/1000)*1000)} в месяц — деньги спишут со счёта сами.${s.inv&&((s.inv.st||0)>0||Object.values(s.inv.b||{}).some(v=>v>0))?' Если в кассе не хватит, казначей продаст облигации и акции.':''}\nЧто можно сделать: продать излишки склада со скидкой, сократить выпуск и расходы, отложить стройку. Если касса уйдёт в минус больше допустимого — кредиторы закроют завод.`,choices:[['Понятно','ok']]},false);}
-  const left=hard?Math.max(1,mo-(mi(s)-s.recall.t)):12,pay=Math.min(ex,Math.max(ex/left,300)*k);s.loan-=pay;s.cash-=pay;r.recall=pay;}
+  const left=hard?Math.max(1,mo-(mi(s)-s.recall.t)):12;let pay=Math.min(ex,Math.max(ex/left,300)*k);
+  // 0.80 (ТЗ 8.49, п. 7): в спокойное время банк не разоряет прибыльный завод — за месяц берёт не больше прибыли месяца и половины свободной кассы
+  // (у «Первого автозавода» за семь месяцев банк забрал $124 670 при прибыли $23 346 — и закрыл завод, который не был в убытке)
+  if(!hard)pay=Math.min(pay,Math.max(0,r.profit||0)+Math.max(0,s.cash)*0.5);
+  if(!(pay>0))return;s.loan-=pay;s.cash-=pay;r.recall=pay;}
 
 /* ---------- оборотные деньги ---------- */
 // Дилеры платят заводу не сразу: 55% выручки — через месяц, 45% — через два; с продажей в кредит — ещё дольше
@@ -45,15 +50,15 @@ function arSplit(s){const k=DIF().ar??1;if(!k)return [1];return techLv(s,'credit
 function arTotal(s){return (s.ar||[]).reduce((a,b)=>a+b,0);}
 // старое сохранение: часть кассы «в пути» от дилеров — стоимость компании не меняется
 function arMigrate(s){if(s.ar)return;s.ar=[];const R=s.last?(s.last.rev||0)+(s.last.ord||0):0;if(R>0&&mi(s)>0){const x=Math.max(0,Math.min(R,s.cash));const sp=arSplit(s);sp.forEach((f,i)=>s.ar[i]=x*f);s.cash-=x;}}
-function arCollect(s,R){if(!(DIF().ar??1)){const old=arTotal(s);s.ar=[];return R+old;}arMigrate(s);const A=s.ar,got=A.shift()||0,sp=arSplit(s);sp.forEach((f,i)=>A[i]=(A[i]||0)+R*f);return got;}
+function arCollect(s,R){if(!(DIF().ar??1)||s.plan80){/* 0.80 (8.48): при плане государство платит при сдаче — оборотные деньги завода не замораживаются */const old=arTotal(s);s.ar=[];return R+old;}arMigrate(s);const A=s.ar,got=A.shift()||0,sp=arSplit(s);sp.forEach((f,i)=>A[i]=(A[i]||0)+R*f);return got;}
 
 /* ---------- стройка ---------- */
 // Цех строится 6–12 месяцев: чем больше расширение, тем дольше
 function capMonths(s,n){return Math.max(1,Math.round(clamp(6+6*n/Math.max(1,s.cap),6,12)*(DIF().build??1)));}
-function capOrder(s,n,quiet){n=Math.max(1,Math.round(n));const c=n*capUnitCost(s);if(s.cash<c)return false;s.cash-=c;s.plantVal+=c;const left=capMonths(s,n);
+function capOrder(s,n,quiet){n=Math.max(1,Math.round(n));const c=n*capUnitCost(s);if(noPay(s,c))return false;s.cash-=c;s.plantVal+=c;const left=capMonths(s,n);
   (s.capBuild=s.capBuild||[]).push({units:n,left,t:left});if(!quiet)addLog(`Заложен новый цех: +${fmtN(n)} мест, ${money(c)}. Стройка — ${left} мес.`);return true;}
 function whMonths(s){return Math.max(1,Math.round(2*(DIF().build??1)));}
-function whOrder(s,n,quiet){n=Math.max(1,Math.round(n));const c=n*whUnitCost(s);if(s.cash<c)return false;s.cash-=c;s.plantVal+=c;(s.whBuild=s.whBuild||[]).push({units:n,left:whMonths(s)});
+function whOrder(s,n,quiet){n=Math.max(1,Math.round(n));const c=n*whUnitCost(s);if(noPay(s,c))return false;s.cash-=c;s.plantVal+=c;(s.whBuild=s.whBuild||[]).push({units:n,left:whMonths(s)});
   if(!quiet)addLog(`Строится склад на ${fmtN(n)} машин (${money(c)}), ${whMonths(s)} мес.`);return true;}
 // Движущийся конвейер ставят в работающем цеху: пока идёт перестройка, выпуск ниже на четверть
 function convRebuild(s){return !!(s.techBuild&&s.techBuild.k==='line'&&techLv(s,'line')===1);}
@@ -213,14 +218,15 @@ function econMonth(s,r){/* 0.73 (по следам аудита, STAFF-01): те
    предлагает деньги за долю прибыли — как Du Pont и J. P. Morgan в 1920 году спасли General Motors (Дюрант потерял компанию).
    Раз в десять лет; доля — по уровню сложности (на «Историке» — половина). Долю потом можно выкупить («Совладельцы»). */
 const RESCUE_SH={kids:0.15,easy:0.2,normal:0.3,hard:0.4,hist:0.5};
-function rescueNeed(s){return Math.round((-s.cash+3*(((s.last&&s.last.mat)||0)+((s.last&&s.last.wage)||0)))/1000)*1000;}
+// 0.80 (8.43): планка спасения не растёт вместе с выпуском — три месяца обычных расходов считаются по обороту года, а не по последнему (раздутому) месяцу
+function rescueNeed(s){const L=s.last||{},cur=(L.mat||0)+(L.wage||0),r12=typeof bizRev==='function'?bizRev(s):0,norm=r12>0?Math.min(cur,r12/12*0.8):cur;return Math.round((-s.cash+3*norm)/1000)*1000;}
 function rescueCan(s){if(s.over||s.pending.some(e=>e.rescue))return false;if(s.rescueY&&s.y-s.rescueY<10)return false;const sh=RESCUE_SH[s.diff||'normal']??0.3;
   return partnersShare(s)+sh<=0.75&&companyValue(s)>Math.max(200000*cpi(s),rescueNeed(s)*2.5);}
-function rescueOffer(s){const sh=RESCUE_SH[s.diff||'normal']??0.3,need=rescueNeed(s),who=s.country==='us'?'Du Pont и J. P. Morgan':s.country==='fr'?'Banque de Paris et des Pays-Bas':s.country==='de'?'Deutsche Bank':s.country==='uk'?'Barclays и Lloyds':'Banca Commerciale Italiana';
+function rescueOffer(s){const sh=RESCUE_SH[s.diff||'normal']??0.3,need=rescueNeed(s),who=typeof rescueWho==='function'?rescueWho(s):'Синдикат банков';
   s.pending.push({rescue:{sh,need},kicker:'Банк',title:'Банкиры предлагают спасение',deck:`${who} · ${money(need)} за ${Math.round(sh*100)}% дела`,
     text:`Касса «${s.company}» ушла в минус на ${money(-s.cash)} — больше, чем терпят поставщики и рабочие. Но компания стоит ${money(companyValue(s))}, и синдикат банкиров (${who}) готов закрыть долги и дать денег на три месяца работы: ${money(need)}. Взамен — ${Math.round(sh*100)}% дела: дивидендами им пойдёт около ${divPct(s,sh)}% прибыли (долю можно будет выкупить).\nТак в 1920 году Du Pont и Morgan спасли General Motors — а Уильям Дюрант потерял свою компанию.`,
     choices:[[`Принять: ${money(need)} за ${Math.round(sh*100)}% дела`,'rescueYes'],['Отказаться — банкротство','rescueNo']]});}
 function rescueResolve(s,key){const ev=s.pending[0],R=ev&&ev.rescue;if(!R)return;
   if(key==='rescueYes'){s.cash+=R.need;(s.partners=s.partners||[]).push({n:'Синдикат банкиров',sh:R.sh,t:mi(s)});s.rescueY=s.y;s.noRecall=mi(s)+12;s.rep=clamp(s.rep-5,0,100);
     addLog(`Банкиры спасли «${s.company}»: ${money(R.need)} в кассу, синдикат получает ${Math.round(R.sh*100)}% прибыли. Банк год не требует кредит назад.`,'bad');}
-  else{s.over=true;s.pending.push({title:'Банкротство',deck:`Компания «${s.company}» закрыта`,text:`Вы отказались от помощи банкиров. Кредиторы описали завод в ${dstr(s)}.`,paper:true,choices:[['Итоги','final']]});}}
+  else{s.over=true;s.bust={t:mi(s),why:typeof bustWhy80==='function'?bustWhy80(s):''};s.pending.push({title:'Банкротство',deck:`Компания «${s.company}» закрыта`,text:`Вы отказались от помощи банкиров${s.bust.why?' ('+s.bust.why+')':''}. Кредиторы описали завод ${miDateIn(mi(s))}.`,paper:true,choices:[['Итоги','final']]});}}

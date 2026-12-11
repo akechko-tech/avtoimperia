@@ -82,8 +82,8 @@ function heroHead(mq){const n=String(mq||'').toLowerCase();for(const k in HERO_H
 function rivalHero(mq,s){const pk=rivalPk(mq),P=pk&&PIONEERS[pk];const h=hashStr('rv|'+mq);
   const type=HERO_TYPE[pk]||['biz','proud','aristo','sharp'][h%4];
   // 0.22: глава марки в этот год — живой человек с портретом (RIVAL_HEADS), а не просто имя
-  const hd=typeof rivalHead==='function'?rivalHead(mq,s?s.y:1900):null,useP=P&&(!hd||hd.n===P.name);
-  return {pk,mq,type,name:useP?P.name:hd?hd.n:heroHead(mq)||`глава марки ${mq}`,role:hd?hd.role:'',wiki:useP?P.wiki:hd?hd.wiki:'',c:P?P.c:rivalCountry(mq,s)};}
+  const y=s?s.y:1900,hd=typeof rivalHead==='function'?rivalHead(mq,y):null,useP=P&&(!hd||hd.n===P.name)&&(typeof heroAlive!=='function'||heroAlive(P,y));   // 0.80 (8.51, п. 9): основатель говорит за марку, только пока жив и у дел (Мерози умер в 1956 году, а «говорил» в 1967-м)
+  return {pk,mq,type,name:useP?P.name:hd?hd.n:(y<=1929&&heroHead(mq))||`глава марки ${mq}`,role:hd?hd.role:'',wiki:useP?P.wiki:hd?hd.wiki:'',c:P?P.c:rivalCountry(mq,s)};}
 function rivalCountry(mq,s){for(const t of RACE_TEAMS)if(t.n===mq)return t.c;for(const c in COMPS)if(COMPS[c].some(cp=>cp.n===mq||compName(cp,s)===mq))return c;return s?s.country:'fr';}
 function heroPortrait(H){const im=H.wiki&&IMG[H.wiki];if(im)return `<div class="ph-oval duel-ph"><img src="${im.src}" alt="${esc(H.name)}" referrerpolicy="no-referrer"></div>`;
   const ini=String(H.mq).replace(/[^A-Za-zА-Яа-яЁё ]/g,'').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();return `<div class="ph-oval duel-ph duel-ini">${esc(ini||'?')}</div>`;}
@@ -135,8 +135,10 @@ function stakeXText(C){const X=C&&C.x;if(!X||!STAKE_X[X.k])return '';if(X.k!=='l
 // одно и то же в течение месяца (доска вызовов перерисовывается — ставка не должна прыгать)
 // 0.24: в деловых пари (продажи, пробег — их стало много) гонщика соперника не бывает, а очки наследия — реже
 function stakeExtra(s,mq,salt,biz){const r=(hashStr('sx|'+mq+'|'+mi(s)+'|'+(salt||''))%1000)/1000;if(r<0.45)return null;
-  if(biz)return {k:r<0.5?'legacy':r<0.67?'bp':r<0.86?'dealer':'eng',mq};
-  return {k:r<0.58?'legacy':r<0.7?'bp':r<0.8?'dealer':r<0.9?'eng':'drv',mq};}
+  if(typeof planFirm==='function'&&planFirm(s))return null;   // 0.80 (8.49, п. 4): заводу при плане чужие гонщики и дилеры ни к чему
+  const X=biz?{k:r<0.5?'legacy':r<0.67?'bp':r<0.86?'dealer':'eng',mq}:{k:r<0.58?'legacy':r<0.7?'bp':r<0.8?'dealer':r<0.9?'eng':'drv',mq};
+  if(X.k==='drv'&&!((s.rdept||0)>=1))X.k='legacy';   // гонщик соперника — только фирме с гоночным отделом
+  return X;}
 function stakeText(C){const t=stakeXText(C);return money(C.stake)+(t?` + ${t}`:'');}
 function stakeApply(s,C,H){const X=C.x;if(!X)return '';
   // очков наследия из пари — не больше 90 за игру (три выигрыша); дальше — половина ставки деньгами
@@ -153,7 +155,7 @@ function stakeApply(s,C,H){const X=C.x;if(!X)return '';
 function duelEffect(s,c){const L=s.duelFx;if(!L||!L.length)return 0;const t=mi(s);let u=0;for(const f of L)if(f.until>t&&f.c===c)u+=f.k;return u;}
 /* ---------- развязка пари ---------- */
 // итог пари → сцена, газета, спрос, счёт, трофей, реванш, дилеры. info: {me,them,carId,prep,num} для гонки, {you,them} для продаж, {forfeit}
-function duelOutcome(s,C,win,info){info=info||{};const H=rivalHero(C.mq,s),R=rivalryOf(s,C.mq),rc=C.type==='race'?RACES.find(r=>r.key===C.rk):(C.type==='match'||C.type==='record')?C.rc:null,ev=typeof chalEvName==='function'?chalEvName(s,C,rc):rc?rc.name:C.type==='sales'?`продажи класса «${SEG[C.g].name}»`:'';
+function duelOutcome(s,C,win,info){try{if(!win)blowNote80(s,'проигранное пари с '+C.mq,C.stake);}catch(_){errQuiet(_);}/* 0.80 (8.51, п. 10): если после этого придут кредиторы, итоги назовут причину */info=info||{};const H=rivalHero(C.mq,s),R=rivalryOf(s,C.mq),rc=C.type==='race'?RACES.find(r=>r.key===C.rk):(C.type==='match'||C.type==='record')?C.rc:null,ev=typeof chalEvName==='function'?chalEvName(s,C,rc):rc?rc.name:C.type==='sales'?`продажи класса «${SEG[C.g].name}»`:'';
   if(win){R.w++;R.st=R.st>0?R.st+1:1;}else{R.l++;R.st=R.st<0?R.st-1:-1;}R.last=mi(s);
   s.duelFx=(s.duelFx||[]).filter(f=>f.until>mi(s));s.duelFx.push({c:H.c||s.country,k:win?0.04:-0.04,until:mi(s)+3});
   const extra=win?stakeApply(s,C,H):'';
@@ -171,8 +173,9 @@ function duelOutcome(s,C,win,info){info=info||{};const H=rivalHero(C.mq,s),R=riv
       // 0.25: реванш просит тот, кто проиграл. Выиграли вы — соперник просит отыграться, вы решаете, дать ли ему шанс;
       // проиграли — отыграться можете вы (не после неявки)
       if(s.over)return [['Дальше','chalOk']];
-      if(win)return rev?[['Дальше','chalOk'],[`Дать ${C.mq} отыграться · ставка ${st}`,'chalRev']]:[['Дальше','chalOk']];
-      return info.forfeit?[['Дальше','chalOk']]:[['Дальше','chalOk'],[`Потребовать реванша · ставка ${st}`,'chalRev']];})()});
+      const st2=Math.round(C.stake*1.5/50)*50;   // 0.80 (8.51): на кнопке — ставка и касса; ставка больше кассы — «ва-банк»
+      if(win)return rev?[['Дальше','chalOk'],[revLabel80(s,C.mq,st2,false),'chalRev']]:[['Дальше','chalOk']];
+      return info.forfeit?[['Дальше','chalOk']]:[['Дальше','chalOk'],[revLabel80(s,C.mq,st2,true),'chalRev']];})()});
   pushEvent({kicker:'Спорт и дела',own:1,carId:best?best.id:null,carOpt:rc&&best?{prep:info.prep||1,num:info.num||0,country:s.country,y:s.y}:null,caption:best?`«${best.name}» компании «${s.company}»`:'',
     title:ptitle,deck:`Пари: ${stakeText(C)}${ev?' · '+ev:''}`,
     text:(win?`Пари выиграно — ${money(C.stake)} переходят в кассу «${s.company}»${extra?', а ещё '+extra:''}. ${H.name} сказал репортёрам: «${line}»`
@@ -189,8 +192,8 @@ function duelOutcome(s,C,win,info){info=info||{};const H=rivalHero(C.mq,s),R=riv
 // реванш: новое пари со ставкой в полтора раза выше — на ближайшую гонку или продажи этого (следующего) года
 function duelRevenge(s){const O=s.revOffer;s.revOffer=null;if(!O||s.chal)return false;
   if(O.base&&typeof chalRevenge==='function'){const r=chalRevenge(s,O);if(r!==null)return r;}
-  if(O.type==='race'){const now=mi(s),L=RACES.filter(rc=>{const d=(rc.y-1895)*12+rc.m-now;return d>=1&&d<=5&&!GBC_IDS.includes(rc.id)&&raceEligible(rc,s)&&!raceWarBlocked(rc,s)&&!s.cres[rc.key]&&s.raceDone[rc.key]===undefined;});
-    const rc=L.sort((a,b)=>(a.y-b.y)||(a.m-b.m))[0];if(!rc){addLog(`Реванш с ${O.mq} отложен: в ближайшие месяцы нет подходящей гонки.`);return false;}
+  if(O.type==='race'){const now=mi(s),L=RACES.filter(rc=>{const d=(rc.y-1895)*12+rc.m-now;return d>=1&&d<=5&&!GBC_IDS.includes(rc.id)&&raceEligible(rc,s)&&!raceWarBlocked(rc,s)&&!s.cres[rc.key]&&s.raceDone[rc.key]===undefined&&!!teamOf(O.mq,rc)&&canStart80(s,rc);});   /* 0.80 (8.51, п. 3): соперник должен стартовать (раньше Ferrari «проигрывала» неявкой в Индианаполисе) */
+    const rc=L.sort((a,b)=>(a.y-b.y)||(a.m-b.m))[0];if(!rc){addLog(`Реванш с ${O.mq} отложен: в ближайшие месяцы нет гонки, где стартуют и ${O.mq}, и вы.`);return false;}
     s.chal={type:'race',rk:rc.key,mq:O.mq,stake:O.stake,acc:1,x:stakeExtra(s,O.mq,'rev')};s.chalLast=mi(s);addLog(`⚔️ Реванш с ${O.mq}: «${rc.name}», ставка ${stakeText(s.chal)}. Заявите команду!`,'good');pendingToasts.push('⚔️ Реванш принят');return true;}
   s.revPending={mq:O.mq,stake:O.stake,g:O.g,ci:O.ci,y:s.m<=1?s.y:s.y+1};addLog(`⚔️ Реванш с ${O.mq} по продажам — в ${s.revPending.y} году, ставка ${money(O.stake)}.`,'good');pendingToasts.push('⚔️ Реванш принят');return true;}
 // реванш по продажам начинается сам, когда придёт его год

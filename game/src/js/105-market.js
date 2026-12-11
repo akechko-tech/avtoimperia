@@ -368,7 +368,7 @@ function modelExtrasP(md,c,s){const g=segOf(md),home=c===s.country,p=parts(md);
   return lookU(md,g,s)-3.5*weakHp(md,s,c)-(p.w.solid&&g!=='truck'&&s.y>=1905?1.5:0)+novelty(md,s)+scandalEffect(md,s)+(typeof eqU==='function'?eqU(md,g,s):0)-eraPen(md,c,s)-techOld(md,s)-usedPen(md,c,s)-hpTax(md,c,s)+relBonus(md,s)+(home?0:-tastePen(md,c,s))+Math.log(segBonus(g))-(overpower(md)?0.4:0);}
 function modelExtras(md,c,s){return modelExtrasB(md,c,s)+modelExtrasP(md,c,s);}
 // 0.26: своя цена в каждой стране — наценка или скидка к домашней (за границей рынок, налоги и доходы другие)
-const PMK=[[0.9,'−10%'],[1,'как дома'],[1.1,'+10%'],[1.25,'+25%']];
+const PMK=[[0.9,'−10%'],[1,'как дома'],[1.1,'+10%'],[1.25,'+25%'],[1.5,'+50%']];   /* 0.80 (8.43): +50 % — там, где пошлина и доставка съедают больше четверти цены */
 function pmkOf(s,c){return c===s.country?1:((s.pmk&&s.pmk[c])||1);}
 function priceIn(md,c,s,price){return (price??md.price)*pmkOf(s,c);}
 // Цена для покупателя: за границей — с пошлиной и доставкой

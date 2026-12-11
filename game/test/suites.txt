@@ -6,6 +6,10 @@
 [model]
 v80.js t=400
 split80.js t=900
+cash80.js t=600
+pay80.js t=300
+duel80.js t=300
+plan80.js t=600
 v77.js
 v76.js
 v75.js t=400
@@ -94,6 +98,7 @@ ui17.py
 ui37.py
 ui38.py t=300
 ui50.py
+ui_pay80.py t=300
 ui51air.py
 ui51b.py t=300
 ui51c.py

@@ -153,7 +153,7 @@ function worldCheck(s){s.wseen=s.wseen||{};WORLD.forEach(W=>{let y=W.y,m=W.m;if(
   (s.wnext||[]).filter(x=>x.at<=mi(s)).forEach(x=>{if(x.text)pushEvent({kicker:'Мир · месяц спустя',own:1,title:x.title,deck:x.deck,text:x.text.replace(/\{co\}/g,s.company)},true);});
   s.wnext=(s.wnext||[]).filter(x=>x.at>mi(s));wfxClean(s);}
 function worldResolve(s,key){const [,id,ch]=key.split(':');const W=WORLD.find(w=>w.id===id);if(!W||!W.res[ch])return;(s.wpick=s.wpick||{})[id]=ch;let txt='';try{txt=W.res[ch](s)||'';}catch(e){console.warn(e);}
-  const lab=(W.ch.find(c=>c[1]===ch)||[''])[0];addLog(`${W.title}: решение — ${lab.toLowerCase()}.`);
+  const lab=(W.ch.find(c=>c[1]===ch)||[''])[0];addLog(`${W.title}: решение — «${lab}».`);   /* 0.80: без «на всю европу» — названия не переводим в строчные */
   (s.wnext=s.wnext||[]).push({at:mi(s)+1,title:`${W.title}: ${lab.toLowerCase()}`,deck:'Что вышло из решения',text:txt});}
 // эффекты выбора, которые работают внутри модели
 function worldMat(s){return ((s.steelUntil||0)>mi(s)&&!s.military?1.15:1)*((s.steelCut||0)>mi(s)?0.95:1);}

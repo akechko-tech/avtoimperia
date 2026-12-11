@@ -62,7 +62,7 @@ function eqFitPlan(md,s){const g=segOf(md);if(g==='truck'||isTruck(md)||isMoto(m
   L=L.filter(id=>eqAvail(s,id));const add=L.filter(id=>!has.includes(id));if(!add.length)return null;
   const cost=Math.max(Math.round(200*cpi(s)/10)*10,Math.round((typeof devCost==='function'?devCost(md,s):0)/6/100)*100);
   return {L,add,cost};}
-function eqFit(s,md){const P=eqFitPlan(md,s);if(!P||s.cash<P.cost)return false;s.cash-=P.cost;md.eq=P.L;if(md.status==='prod')md.ramp=Math.max(md.ramp||0,1);
+function eqFit(s,md){const P=eqFitPlan(md,s);if(!P||noPay(s,P.cost))return false;s.cash-=P.cost;md.eq=P.L;if(md.status==='prod')md.ramp=Math.max(md.ramp||0,1);
   addLog(`«${md.name}»: поставлено оснащение — ${P.add.map(id=>EQ_BY[id].name.toLowerCase()).join(', ')} (${money(P.cost)}${md.status==='prod'?', месяц перехода':''}).`,'good');return true;}
 // разумный набор для машины класса (помощник и боты): всё, что ждут, и то, что окупается (прибавка больше цены)
 function eqAuto(md,g,s){if(g==='truck'||isTruck(md))return [];const y=yf(s),P=prefP(g,s.country,s),out=[];
@@ -100,11 +100,11 @@ function eqLine(md){const L=eqOf(md);return L.length?L.map(id=>EQ_BY[id].name.to
 const SPORT_BODIES=['b35'];
 function sportFixCost(md,s){return Math.max(Math.round(300*cpi(s)/10)*10,Math.round(devCost(md,s)/4/100)*100);}
 function sportFixable(md){return !!md&&md.t==='t2'&&SPORT_BODIES.includes(md.b)&&bodyOpen(md.b)&&(md.status==='prod'||md.status==='dev');}
-function sportFix(s,md){if(!sportFixable(md))return false;const c=sportFixCost(md,s);if(s.cash<c)return false;s.cash-=c;md.t='t3';if(md.status==='prod')md.ramp=Math.max(md.ramp||0,1);
+function sportFix(s,md){if(!sportFixable(md))return false;const c=sportFixCost(md,s);if(noPay(s,c))return false;s.cash-=c;md.t='t3';if(md.status==='prod')md.ramp=Math.max(md.ramp||0,1);
   addLog(`«${md.name}» переведена в спортивный класс (${money(c)}${md.status==='prod'?', месяц перехода':''}).`,'good');return true;}
 function sportFixLine(md,s){if(!sportFixable(md))return '';const c=sportFixCost(md,s);
-  return `<p class="small warn" style="margin-top:6px">🏎 Спортивный кузов, а отделка люксовая: машина идёт в класс «Люкс», и судят её покупатели люкса. <button class="btn sm" data-act="sportFix" data-id="${md.id}" ${s.cash<c?'disabled':''}>Перевести в спортивный класс · ${money(c)}</button></p>`;}
+  return `<p class="small warn" style="margin-top:6px">🏎 Спортивный кузов, а отделка люксовая: машина идёт в класс «Люкс», и судят её покупатели люкса. <button class="btn sm" data-act="sportFix" data-id="${md.id}" ${noPay(s,c)?'disabled':''} ${crAttr(s,c)}>Перевести в спортивный класс · ${money(c)}</button></p>`;}
 
 // строка в карточке модели — сразу под цифрами, а не в свёрнутом «Против соперников»: без оснащения продажи падают втрое
 function eqCardLine(md,s){if(!(md.status==='prod'||md.status==='dev'))return '';const M=eqMissing(md,s);if(!M.length)return '';const u=eqU(md,segOf(md),s);if(u>-0.1)return '';const P=eqFitPlan(md,s);
-  return `<p class="small warn" style="margin-top:6px">⚠️ Нет того, что ждут покупатели: ${M.map(e=>e.name.toLowerCase()).join(', ')} — продажи ×${Math.exp(u).toFixed(2).replace('.',',')}.${P?` <button class="btn sm" data-act="eqFit" data-id="${md.id}" ${s.cash<P.cost?'disabled':''}>Поставить оснащение · ${money(P.cost)}</button>`:''}</p>`;}
+  return `<p class="small warn" style="margin-top:6px">⚠️ Нет того, что ждут покупатели: ${M.map(e=>e.name.toLowerCase()).join(', ')} — продажи ×${Math.exp(u).toFixed(2).replace('.',',')}.${P?` <button class="btn sm" data-act="eqFit" data-id="${md.id}" ${noPay(s,P.cost)?'disabled':''} ${crAttr(s,P.cost)}>Поставить оснащение · ${money(P.cost)}</button>`:''}</p>`;}

@@ -23,7 +23,7 @@ function studyGain(c,s){const fut=[],ups=[];const rl=clamp(0.3*(s.y-c.y),0,2.5)+
   ['e','c','k','g','w','b'].forEach(k=>{const x=byId(PART_CATS.find(q=>q.k===k).arr(),c.md[k]);if(x&&ups.length<2&&upgL(x.id)<Math.floor(rl)&&upgL(x.id)<rdMaxUpg(s))ups.push(x);});
   return {fut,ups};}
 function studyStart(s,kind){const c=studyCar(kind,s.y);if(!c)return false;const L=studyList(s).find(o=>o.name===c.name);
-  if(!L||L.own||L.done||L.busy||rdActive(s).length>=rdSlots(s)||s.cash<L.price)return false;
+  if(!L||L.own||L.done||L.busy||rdActive(s).length>=rdSlots(s)||noPay(s,L.price))return false;
   s.cash-=L.price;s.rd.projs.push({kind:'study',id:kind,y:c.y,name:c.name,cat:'Машина конкурента',need:STUDY_NEED,prog:0});
   addLog(`Куплен ${c.name} (${money(L.price)}): КБ разбирает машину конкурента.`,'good');return true;}
 function studyDone(s,pj){

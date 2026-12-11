@@ -42,7 +42,7 @@ function dealersLeave(s,r,c,sold){s.dsl=s.dsl||{};const a=s.dsl[c];s.dsl[c]=a==n
   if(war||!(s.models||[]).some(m=>m.status==='prod'&&!isTruck(m)))return;
   const d=dealerCount(s,c),v=dealerLive(s),keep=Math.max(10,Math.ceil(s.dsl[c]/v));if(d<=keep)return;
   const n=Math.max(1,Math.round((d-keep)*0.03));s.dealers[c]=d-n;r.dlrLeft=(r.dlrLeft||0)+n;
-  if(mi(s)-(s.dlrGone||-99)>=12){s.dlrGone=mi(s);addLog(`Дилеры уходят: ${fmtN(n)} за месяц. На дилера приходится ${(s.dsl[c]/d).toFixed(1).replace('.',',')} машины в месяц, а чтобы жить, ему нужно ${String(v).replace('.',',')}. Сеть держится на продажах — не на договорах.`,'bad');}}
+  if(mi(s)-(s.dlrGone||-99)>=12){s.dlrGone=mi(s);addLog(`Дилеры уходят: ${fmtN(n)} за месяц. На дилера приходится ${(s.dsl[c]/d).toFixed(1).replace('.',',')} машины в месяц, а чтобы жить, ему нужно ${String(Math.round(v*10)/10).replace('.',',')}. Сеть держится на продажах — не на договорах.`,'bad');}}
 // во сколько раз малая серия дороже (массовые классы, с 1946 года; v — машин в месяц)
 function scale60(md,s){if(!md||isMoto(md))return 1;const g=segOf(md);if(g!=='people'&&g!=='middle'&&g!=='truck')return 1;const f=clamp((yf(s)-1946)/14,0,1);if(f<=0)return 1;
   return 1+0.3*f*clamp(Math.log10(20000/Math.max(1,modelVol(md))),0,1.3);}
@@ -57,7 +57,23 @@ function repPace(s){try{const c=s.country,pf=((s.pfleet&&s.pfleet[c])||0)+0.15*(
 // или небольшой фирмы, на порядок ниже программ гигантов. То же — у грузовиков. Дорогих и спортивных машин и мотоциклов правило не касается.
 const PROG_K=360;
 function prog60(md,s){if(!md||isMoto(md))return 1;const g=segOf(md);if(g!=='people'&&g!=='middle'&&g!=='truck')return 1;const t=yf(s);if(t<=1946)return 1;
-  return Math.pow(PROG_K,clamp((t-1946)/14,0,1))*Math.pow(1.03,Math.max(0,t-1960));}
+  const K=Math.pow(PROG_K,clamp((t-1946)/14,0,1))*Math.pow(1.03,Math.max(0,t-1960));
+  return 1+(K-1)*progSize80(md,s)*progNovel80(md,s);}
+/* 0.80 (ТЗ 8.34, «почему так дорого»): программа — по своему размеру и по доле новых узлов. Раньше сумма была одна — для 354 машин
+   в месяц и для 30 тысяч, с нуля и на готовых узлах: у Хонды в 1965 году седан на 354 машины в месяц стоил $44 млн разработки и
+   $73 млн оснастки — почти сто лет прибыли. Малая серия — малые штампы и меньше людей; узлы со своих моделей — дешевле
+   (Mustang построили на узлах Falcon). В полную силу программа стоит при выпуске от 8 тысяч машин в месяц (около ста тысяч в год);
+   меньше — дешевле по степени 0,6, больше — до +25 %. Показатель и точка отсчёта — оценка: бюджетов программ Mustang, Corolla,
+   Fiat 600, Mini и VW 1500 на разрешённых сайтах не нашлось (в ведомости — «не найдено по источникам»). */
+const PROG_V=8000;
+// выпуск, под который считается программа: у модели в серии — её выпуск, у новой — прогноз спроса по цене класса
+const PROG_MEMO={k:'',v:0};
+function progVol80(md,s){if(md.status==='prod'&&md.id>0&&md.vol>0)return md.vol;
+  try{const price=md.price>0?md.price:Math.round(refPrice(md,s)/10)*10,key=[mi(s),s.company,md.e,md.g,md.c,md.k,md.b,md.t,md.w,price,(s.models||[]).length].join('|');
+    if(PROG_MEMO.k===key)return PROG_MEMO.v;const v=Math.max(3,forecastDemand({...md,price,status:'prod',made:0,vol:Math.max(20,(s.last&&s.last.made)||20),launched:mi(s)},s));PROG_MEMO.k=key;PROG_MEMO.v=v;return v;}
+  catch(e){errQuiet(e);return md.vol>0?md.vol:200;}}
+function progSize80(md,s){return clamp(Math.pow(Math.max(1,progVol80(md,s))/PROG_V,0.6),0.03,1.25);}
+function progNovel80(md,s){let n=1;try{n=retoolNovelty(md,s);}catch(e){errQuiet(e);}return 0.35+0.65*n;}
 // Верность: сдвиг выбора «вы — соперники» у тех, кто меняет машину, по классам. OWN — ваша доля машин на дорогах страны;
 // H — сплочённость соперников класса (сумма квадратов их долей): владелец чужой марки держится её, а не «соперников вообще».
 // Точный счёт — три группы покупателей с разным выбором; здесь их средний сдвиг (рынок считается тысячи раз за ход).

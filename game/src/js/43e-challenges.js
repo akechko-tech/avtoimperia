@@ -161,14 +161,15 @@ function offerTrial(s){const r=chalRnd(s,'trial');if(isWar(s.y,s.m,s.country)||i
   return {id:'trial',kind:'trial',title:`Пробег на надёжность с ${nm}: ${rt[1]}`,sub:`${fmtN(rt[2])} км · по одной серийной машине класса «${SEG[g].name}» · судьи считают поломки`,stake,C};}
 /* ---------- пари на гонку календаря (как было) ---------- */
 function offerRace(s){const L=RACES.filter(rc=>rc.y===s.y&&rc.m>s.m&&rc.m<=s.m+4&&!GBC_IDS.includes(rc.id)&&raceEligible(rc,s)&&!raceWarBlocked(rc,s)&&!s.cres[rc.key]&&s.raceDone[rc.key]===undefined);
-  const rc=L.slice().sort((a,b)=>(b.major?1:0)-(a.major?1:0)||a.m-b.m)[0];if(!rc||!raceCarsFor(s).length)return null;
+  if(typeof raceBetOk80==='function'&&!raceBetOk80(s))return null;   /* 0.80 (8.49, п. 1 и 3): завод при плане и фирма без гонок пари на гонку не получают */
+  const rc=L.filter(rc=>typeof canStart80!=='function'||canStart80(s,rc)).sort((a,b)=>(b.major?1:0)-(a.major?1:0)||a.m-b.m)[0];if(!rc)return null;
   const T=fieldTeams(rc,s,3).filter(t=>t.mq&&t.mq.length),t=T.find(t=>t.c===s.country&&t.str>=0.95)||T.find(t=>t.c===s.country)||T[0];if(!t)return null;
   return {id:'race',kind:'race',title:`Пари с ${t.n}: «${rc.name}»`,sub:`${MONTHS[rc.m]} ${rc.y} · ваша лучшая машина должна финишировать выше лучшей ${t.n}`,stake:Math.max(100,Math.round(racePrize(rc)*0.6/50)*50),C:{type:'race',rk:rc.key,mq:t.n,x:stakeExtra(s,t.n,'b')}};}
 // все вызовы, что можно взять (доска) или получить из газет
 // 0.61 (слово автора 6 декабря 2026: «нелепы вызовы по производству автомобилей во время войны»): пока страна игрока воюет,
 // соперники пари не предлагают — ни по продажам, ни по гонкам, пробегам и конкурсам: заводы работают на армию
 function chalWar(s){try{return !!(s&&typeof isWar==='function'&&isWar(s.y,s.m,s.country));}catch(_){return false;}}
-function chalOffers(s){const out=[];if(!s||s.over||s.chal||chalWar(s))return out;
+function chalOffers(s){const out=[];if(!s||s.over||s.chal||chalWar(s))return out;if(typeof planOn==='function'&&planOn(s))return out;   /* 0.80 (8.49, п. 1): вместо пари — задание министерства и соревнование заводов */
   [()=>offerRace(s),()=>offerMatch(s,'match'),()=>offerMatch(s,'record'),()=>offerSales(s,false),()=>offerSales(s,true),()=>offerTrial(s),()=>offerEleg(s),()=>offerExped(s),()=>offerMrec(s)].forEach(f=>{try{const o=f();if(o)out.push(o);}catch(e){console.warn('offer',e);}});
   return out;}
 /* ---------- вызов из газеты: соперник сам предлагает пари ---------- */
@@ -182,7 +183,7 @@ function chalNews(s,o){const C=s.chal=Object.assign({},o.C,{stake:o.stake,acc:0}
   const H=rivalHero(C.mq,s),h=rivalHead(C.mq,s.y)||(C.ci!=null?rivalHead(((COMPS[C.c||s.country]||[])[C.ci]||{}).n,s.y):null);C.h=h;
   const roleMq=h?(String(h.role).toLowerCase().includes(String(C.mq).toLowerCase().split(/[\s-]/)[0])?h.role:h.role+' '+C.mq):'',who=h?`${h.n}, ${roleMq},`:`Глава марки ${C.mq}`,img=h&&h.wiki&&IMG[h.wiki]?h.wiki:'',cap=h?`${h.n} — ${roleMq}`:'',sc=rivalryScore(s,C.mq),xs=C.x?` А сверху — ${stakeXText(C)}.`:'';
   const T=chalNewsText(s,C,who,xs);
-  pushEvent({kicker:'Вызов',title:`${h?h.n+' ('+C.mq+')':C.mq} ${T.verb} «${s.company}»`,deck:T.deck+(sc?` · счёт ${sc}`:''),img,imgCap:cap,text:T.text,choices:[['Принять вызов','chalYes'],['Отказаться','chalNo']]},true);}
+  pushEvent({kicker:'Вызов',title:`${h?h.n+' ('+C.mq+')':C.mq} ${T.verb} ${coName(s,'dat')}`,deck:T.deck+(sc?` · счёт ${sc}`:''),img,imgCap:cap,text:T.text,choices:[['Принять вызов','chalYes'],['Отказаться','chalNo']]},true);}
 function chalNewsText(s,C,who,xs){const st=stakeText(C);
   if(C.type==='race'){const rc=RACES.find(r=>r.key===C.rk);
     return {verb:'бросает вызов',deck:`Пари на ${st}: чья машина будет выше в гонке «${rc.name}»`,

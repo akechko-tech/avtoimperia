@@ -44,30 +44,38 @@ function normLack(md,c,s){if(!md||isTruck(md)||isMoto(md)||md.ai||md.ref)return 
 function normBlock(md,c,s){return yf(s)>=1961&&normLack(md,c,s).length>0;}
 function normLine(md,s){if(!(md.status==='prod'||md.status==='dev'))return '';const cs=Object.keys(COUNTRIES).filter(c=>c===s.country||dealerCount(s,c)>0),L=[];
   cs.forEach(c=>{const k=normLack(md,c,s);if(k.length)L.push(`${COUNTRIES[c].name}: ${k.map(N=>N.n).join(', ')}`);});if(!L.length)return '';
-  const P=normPlan(s,md);return `<p class="small bad" style="margin:4px 0">⛔ Не по нормам, продавать нельзя — ${L.join('; ')}.${P?` <button class="btn sm" data-act="normFit" data-id="${md.id}" ${s.cash<P.cost?'disabled':''}>Поставить · ${money(P.cost)}</button>`:' Оснащение ещё не разработано — закажите его в КБ.'}</p>`;}
+  const P=normPlan(s,md);return `<p class="small bad" style="margin:4px 0">⛔ Не по нормам, продавать нельзя — ${L.join('; ')}.${P?` <button class="btn sm" data-act="normFit" data-id="${md.id}" ${noPay(s,P.cost)?'disabled':''} ${crAttr(s,P.cost)}>Поставить · ${money(P.cost)}</button>`:' Оснащение ещё не разработано — закажите его в КБ.'}</p>`;}
 // что поставить на модель, чтобы она прошла все нормы стран, где вы продаёте
 function normPlan(s,md){const cs=Object.keys(COUNTRIES).filter(c=>c===s.country||dealerCount(s,c)>0),L=eqOf(md).slice(),n0=L.length;
   const add=id=>{const e=EQ_BY[id];if(!e||L.includes(id))return;if(e.req)add(e.req);if(eqAvail(s,id))L.push(id);};
   cs.forEach(c=>normLack(md,c,s).forEach(N=>add(N.eq)));if(L.length===n0)return null;
   return {L,cost:Math.max(Math.round(200*cpi(s)/10)*10,Math.round((typeof devCost==='function'?devCost(md,s):0)/8/100)*100)};}
-function normFitOne(s,md){const P=normPlan(s,md);if(!P||s.cash<P.cost)return false;s.cash-=P.cost;md.eq=P.L;if(md.status==='prod')md.ramp=Math.max(md.ramp||0,1);addLog(`«${md.name}»: поставлено оснащение по нормам (${money(P.cost)}).`,'good');return true;}
+function normFitOne(s,md){const P=normPlan(s,md);if(!P||noPay(s,P.cost))return false;s.cash-=P.cost;md.eq=P.L;if(md.status==='prod')md.ramp=Math.max(md.ramp||0,1);addLog(`«${md.name}»: поставлено оснащение по нормам (${money(P.cost)}).`,'good');return true;}
 // за год до нормы и в день её прихода — событие с выбором (решает игрок; помощник делает сам, если ему поручено)
-function normFitAll(s,N){let n=0,cost=0;s.models.filter(m=>m.status==='prod'||m.status==='dev').forEach(md=>{if(isTruck(md)||isMoto(md)||eqHas(md,N.eq))return;
+/* 0.80 (6.13, 8.43): оснащение по нормам не ставится в долг без спроса. Помощник (by='auto') платит только своими деньгами сверх
+   запаса на два месяца расходов; игрок (выбор в событии) — кассой и свободной ссудой. На что денег не хватило — остаётся игроку.
+   Раньше помощник «Хёндэ» в мае 1969 года поставил ремни на одну модель за $5 975 100 при кассе $177 543 — и партия кончилась. */
+function normFitAll(s,N,by){let n=0,cost=0,skip=0;const auto=by==='auto',keep=auto?Math.max(3000*cpi(s),(typeof regOut80==='function'?regOut80(s.last):0)*2):0;
+  s.models.filter(m=>m.status==='prod'||m.status==='dev').forEach(md=>{if(isTruck(md)||isMoto(md)||eqHas(md,N.eq))return;
     if(N.eng){const e=byId(ENGINES,md.e);if(e&&(e.clean||e.diesel))return;}
     if(!eqAvail(s,N.eq))return;const L=eqOf(md).slice();const add=id=>{const e=EQ_BY[id];if(!e||L.includes(id))return;if(e.req)add(e.req);if(eqAvail(s,id))L.push(id);};add(N.eq);
-    const c=Math.max(Math.round(200*cpi(s)/10)*10,Math.round((typeof devCost==='function'?devCost(md,s):0)/8/100)*100);md.eq=L;if(md.status==='prod')md.ramp=Math.max(md.ramp||0,1);n++;cost+=c;});
-  if(n){s.cash-=cost;addLog(`Нормы: ${N.n} поставлены на ${n} ${plural(n,'модель','модели','моделей')} (${money(cost)}).`,'good');}return n;}
+    const c=Math.max(Math.round(200*cpi(s)/10)*10,Math.round((typeof devCost==='function'?devCost(md,s):0)/8/100)*100);
+    if(by!=='free'&&(auto?s.cash-cost-c<keep:noPay(s,cost+c))){skip++;return;}
+    md.eq=L;if(md.status==='prod')md.ramp=Math.max(md.ramp||0,1);n++;cost+=c;});
+  if(n){s.cash-=cost;addLog(`Нормы: ${N.n} поставлены на ${n} ${plural(n,'модель','модели','моделей')} (${money(cost)}).`,'good');}
+  if(skip&&mi(s)-((s.normSaid||{})[N.id]??-99)>=6){(s.normSaid=s.normSaid||{})[N.id]=mi(s);addLog(`Нормы: ${N.n} — на ${skip} ${plural(skip,'модель','модели','моделей')} денег не хватило${auto?' (помощник в долг не ставит)':''}. Без этого оснащения машину в странах с нормой не продать: поставьте его на карточке модели, когда будут деньги.`,'bad');}
+  s.normSkip=skip;return n;}
 function normsMonth(s,r){if(s.y<1961||!s.models)return;const t=yf(s);s.norm=s.norm||{};
   for(const N of NORMS)for(const c in N.law){const L=N.law[c],here=c===s.country||dealerCount(s,c)>0;if(!here)continue;
     const lack=()=>s.models.filter(md=>(md.status==='prod'||md.status==='dev')&&!isTruck(md)&&!isMoto(md)&&!eqHas(md,N.eq)&&!(N.eng&&(byId(ENGINES,md.e)||{}).clean)&&!(N.eng&&(byId(ENGINES,md.e)||{}).diesel));
     for(const [k,dt] of [['a',1],['b',0]]){const key=N.id+':'+c+':'+k;if(s.norm[key]||t<L[0]-dt-1e-6||t>L[0]+(dt?0:1.5))continue;s.norm[key]=1;const M=lack();if(!M.length)continue;
       const can=eqAvail(s,N.eq),when=dt?'Через год':'С этого месяца',auto=s.helper&&s.helper.on&&!s.helper.noEq;
-      if(auto&&can){normFitAll(s,N);continue;}
+      if(auto&&can){normFitAll(s,N,'auto');if(!s.normSkip)continue;}   /* 0.80: если помощнику не хватило своих денег — решает игрок, событием ниже */
       s.pending.push({kicker:'Нормы',title:`${COUNTRIES[c].name}: ${N.n} — обязательны`,text:`${when} в силе ${L[1]}: легковую машину без этого оснащения в стране не продать. ${plural(M.length,'Не готова','Не готовы','Не готовы')} ${M.length} ${plural(M.length,'модель','модели','моделей')}: ${M.slice(0,4).map(m=>'«'+m.name+'»').join(', ')}${M.length>4?' и другие':''}.${can?'':' Оснащение ещё не разработано — закажите его в КБ.'}`,
         choices:can?[['Поставить на все модели','norm:fit:'+N.id],['Решу сам','norm:skip']]:[['Понятно','norm:skip']]});}}
   // 0.71: помощник держит гамму в нормах всегда — и новую модель, и партию, начатую уже после закона (окно события давно прошло)
   if(s.helper&&s.helper.on&&!s.helper.noEq)for(const N of NORMS){let need=false;for(const c in N.law){if(!(c===s.country||dealerCount(s,c)>0)||!normLaw(N,c,t))continue;need=true;break;}
-    if(need&&eqAvail(s,N.eq))normFitAll(s,N);}
+    if(need&&eqAvail(s,N.eq))normFitAll(s,N,'auto');}
   // CAFE: счёт по продажам в США за год, штраф — в январе
   if(s.y>=1978){s.cafe=s.cafe||{y:s.y,n:0,gal:0};const C=s.cafe;if(C.y!==s.y){if(C.n>0)cafeBill(s,C);s.cafe={y:s.y,n:0,gal:0};}
     const here=s.country==='us'||dealerCount(s,'us')>0;if(here)s.models.forEach(md=>{const so=md.soldBy&&md.soldBy.us;if(!so||isTruck(md)||isMoto(md))return;s.cafe.n+=so;s.cafe.gal+=so/carMpg(md,s.y);});}}

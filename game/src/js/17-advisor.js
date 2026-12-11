@@ -263,7 +263,7 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   if(s.cash<0&&loanOpen(s)){const n=Math.max(0,Math.min(maxLoan(s)-s.loan,Math.ceil((-s.cash+reserve*0.5)/1000)*1000));if(n>0){s.loan+=n;s.cash+=n;msg.push('взял кредит '+money(n));}}
   else if(s.loan>0&&s.cash>reserve*2&&!s.helper.keepLoan){const n=Math.min(s.loan,Math.round((s.cash-reserve*1.5)/1000)*1000);if(n>0){s.loan-=n;s.cash-=n;msg.push('погасил кредит '+money(n));}}
   // цены — раз в квартал
-  if(s.m%3===0)act.forEach(md=>{if(!(md.lastSold||md.lastDem)&&!(md.price>refPrice(md,s)*1.1&&mi(s)-(md.launched||0)>=6))return;const bp=bestPriceFor(md,s);if(bp.gain>0.05&&bp.price!==md.price){md.price=bp.price;msg.push(`цена «${md.name}» ${money(bp.price)}`);}});
+  if(s.m%3===0&&!s.plan80)act.forEach(md=>{if(!(md.lastSold||md.lastDem)&&!(md.price>refPrice(md,s)*1.1&&mi(s)-(md.launched||0)>=6))return;const bp=bestPriceFor(md,s);if(bp.gain>0.05&&bp.price!==md.price){md.price=bp.price;msg.push(`цена «${md.name}» ${money(bp.price)}`);}});
   // цеха — по прогнозу спроса, заранее (стройка идёт полгода-год); в кризис и спад не строим
   if(L&&act.length&&calm&&econ(s.y,s.m,home).f>=0.9){const kC=techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap'),bld=(s.capBuild||[]).reduce((a,b)=>a+b.units,0)*kC;
     const need=act.reduce((a,m)=>a+((m.fc||0)*1.12+(m.backlog||0)*0.5)*complexity(m)*(isMoto(m)?motoCxK(s):1),0),have=capEff(s)+bld;

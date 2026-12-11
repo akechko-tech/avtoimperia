@@ -67,7 +67,7 @@ function hiddenHTML(md,s,inDesigner){if(isTruck(md))return '';const B=buyersPct(
   const mul=x=>'×'+(x.mul>=10?Math.round(x.mul):x.mul.toFixed(2).replace('.',',').replace(/0$/,''));
   // 0.60, правки 28.11: у строки «Нет того, что ждут покупатели» — кнопка доустановки (без новой модели)
   const fit=x=>{if(inDesigner||x.id!=='eq'||x.d>=0||!(md.id>0)||!s.models.includes(md))return '';const P=eqFitPlan(md,s);if(!P)return '';
-    return ` <button class="btn sm" data-act="eqFit" data-id="${md.id}" ${s.cash<P.cost?'disabled':''}>Поставить оснащение · ${money(P.cost)}</button>`;};
+    return ` <button class="btn sm" data-act="eqFit" data-id="${md.id}" ${noPay(s,P.cost)?'disabled':''} ${crAttr(s,P.cost)}>Поставить оснащение · ${money(P.cost)}</button>`;};
   return `<div class="hid">${show.map(x=>`<p class="small ${x.d<0?(inDesigner?'bad':'warn'):'good'}">${x.d<0?'⚠️':'➕'} ${esc(x.txt)} — продажи ${mul(x)}${fit(x)}</p>`).join('')}
     <p class="small"><b>Для покупателей ≈ ${Math.round(B.N*100)}% соперника</b> <span class="muted">(«% соперника» ${Math.round(B.S*100)}% с поправкой на то, что выше)</span></p></div>`;}
 
@@ -130,7 +130,7 @@ function capMix(s){const cap=capEff(s),act=s.models.filter(m=>m.status==='prod')
   return {cap,cars:cn?cap/(cw/cn):0,motos:mn?cap/(mw/mn):(motoVis(s)?cap/Math.max(0.01,motoCx(s)*motoCxK(s)):0)};}
 
 // строка карточки модели: модель приносит меньше, чем обходится конторе
-function officeLine(md,s){if(md.status!=='prod')return '';
+function officeLine(md,s){if(md.status!=='prod')return '';if(s&&s.plan80)return '';/* 0.80 (8.48): при плане совета «снимите модель или поднимите цену» нет — модель делают по заданию */
   // 0.61: в войну (весь завод на армию или запрет легковых) совет «снимите модель» вреден — модель не продаётся из-за войны
   if(typeof w2Quiet==='function'&&w2Quiet(s)&&!isTruck(md)){const W=w2Of(s),till=W&&W.ban&&w2Ban(s,W)?W.ban[1]:null;return `<p class="small muted" style="margin-top:6px">🎖 Война: ${till?`легковые для частных покупателей запрещены до ${MONTHS_G[till[1]]} ${till[0]} года`:'цеха заняты военными заказами'}. Модель не продаётся не из-за цены — снимать её незачем: после войны выпуск пойдёт снова.</p>`;}let O=null;try{O=modelOffice(md,s,priceFc(md,s,md.price));}catch(e){console.warn('office',e);return '';}
   if(!O||O.cost<=Math.max(1,O.contrib))return '';

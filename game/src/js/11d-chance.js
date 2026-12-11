@@ -93,7 +93,7 @@ const CHANCE=[
     mean:'Год покупатели дома чуть охотнее берут машины — и ваши тоже.',fx:s=>{wfxAdd(s,s.country,'*',0.12,12,'бензин в каждом городе');}}
 ];
 // раз в месяц: с небольшим шансом — карточка (в среднем раз в год, не чаще раза в 4 месяца), каждая — однажды
-function chanceCheck(s){if(s.over||s.pending.length||mi(s)<6||mi(s)-(s.ccLast||-99)<4||Math.random()>0.14)return;s.ccSeen=s.ccSeen||{};
+function chanceCheck(s){if(s.plan80)return;/* 0.80 (8.48): карточки случая — про банк, заказчиков и прессу частной фирмы; заводу при плане они не приходят */if(s.over||s.pending.length||mi(s)<6||mi(s)-(s.ccLast||-99)<4||Math.random()>0.14)return;s.ccSeen=s.ccSeen||{};
   const L=CHANCE.filter(c=>!s.ccSeen[c.id]&&s.y>=c.y0&&s.y<=c.y1&&(!c.cc||c.cc.split(',').includes(s.country))&&(!c.req||c.req(s)));if(!L.length)return;
   const tot=L.reduce((a,c)=>a+c.w,0);let x=Math.random()*tot,C=L[0];for(const c of L){x-=c.w;if(x<=0){C=c;break;}}
   s.ccSeen[C.id]=s.y;s.ccLast=mi(s);let got='';if(C.fx)try{const v=C.fx(s);if(typeof v==='number')got=`В кассу: ${money(v)}.`;else if(typeof v==='string')got=`Заказ: ${v}.`;}catch(e){console.warn('chance',e);}

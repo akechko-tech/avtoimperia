@@ -111,7 +111,7 @@ function drive(md,script,T,V0,win){startRace({rc,mode:'drive',entries:[{drv:'me'
   const h=monthSumCard(G);ok(/Автомобили/.test(h)&&/Мотоциклы/.test(h)&&/Аэропланы/.test(h)&&/Всего/.test(h),'три направления и итог');
   ok(/армии 2, по заказам 1/.test(h)&&/контракты 1/.test(h),'продано — с разбивкой: армии, по заказам, контракты');
   const ha=monthSumCard(G,{air:1});ok(/Слава/.test(ha)&&/Аэропланы/.test(ha),'в ангаре — та же сводка со славой');
-  ok(vPlant.toString().includes('monthSumCard(s)')&&airPlantView.toString().includes('monthSumCard(s,{air:1})'),'сводка стоит наверху «Завода» и «Ангара»');}
+  ok((vPlant.orig||vPlant).toString().includes('monthSumCard(s)')&&airPlantView.toString().includes('monthSumCard(s,{air:1})'),'сводка стоит наверху «Завода» и «Ангара»');}
 /* ---------- антураж: у крутого поворота без построек; Дворец изящных искусств — ротонда ---------- */
 {const M=lmMesh({k:'pagoda',n:'Дворец изящных искусств',l:67.4,w:58.3,h:48},'us',()=>0),b=lmkBox3(M);
   ok(M.F.length>600&&b[4]>40&&b[4]<50&&(b[3]-b[0])>60,'ротонда: '+M.F.length+' граней, высота '+b[4].toFixed(0)+' м, ширина '+(b[3]-b[0]).toFixed(0)+' м');

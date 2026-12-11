@@ -24,7 +24,7 @@ function carModels(s,st){return (s.models||[]).filter(m=>!isMoto(m)&&(!st||m.sta
 function mshopNext(s){const lv=motoLv(s);if(lv>=MSHOP_MAX)return 0;return lv===0?(s.y>=MSHOP.y?1:0):(s.y>=MSHOP_LV[lv+1].y-techEarly(s)?lv+1:0);}
 function mshopCost(s,lv){lv=lv||mshopNext(s)||1;return Math.round(MSHOP_LV[lv].c*cpi(s)/100)*100;}
 function mshopCan(s){return !s.mshopB&&mshopNext(s)>0;}
-function mshopStart(s){if(!mshopCan(s))return false;const lv=mshopNext(s),c=mshopCost(s,lv);if(s.cash<c)return false;s.cash-=c;s.plantVal+=c*0.7;
+function mshopStart(s){if(!mshopCan(s))return false;const lv=mshopNext(s),c=mshopCost(s,lv);if(noPay(s,c))return false;s.cash-=c;s.plantVal+=c*0.7;
   const mo=Math.max(1,Math.round(MSHOP_LV[lv].mo*(DIF().build??1)));s.mshopB={left:mo,t:mo,lv};
   if(lv>=3){addLog(`Мотоциклы: ставим «${MSHOP_LV[lv].n}» — ${money(c)}, ${mo} мес.: ${MSHOP_LV[lv].d}.`,'good');return true;}
   addLog(lv===2?`Ставим поток мотоциклов: ${money(c)}, ${mo} мес. — часов на мотоцикл станет на треть меньше.`:`Ставим мотоциклетный участок: ${money(c)}, ${mo} мес. Мотоциклы пойдут в тех же цехах и к тем же дилерам (и в велосипедные лавки).`,'good');return true;}
@@ -40,7 +40,7 @@ const CARSHOP={made:3000,yrs:5,kb:2,c:10000,mo:6,cap:3};
 function carShopCost(s){return Math.round((CARSHOP.c*cpi(s)+CARSHOP.cap*capUnitCost(s))/100)*100;}
 function carShopNeed(s){const L=[];const mm=motoMade(s),yrs=s.motoStart?yf(s)-s.motoStart:99;if(mm<CARSHOP.made)L.push(`выпустить ещё ${fmtN(CARSHOP.made-mm)} мотоциклов — рабочие учатся моторам, рамам и сборке`);
   if(yrs<CARSHOP.yrs){const left=Math.ceil((CARSHOP.yrs-yrs)*12);L.push(`мастерам — ещё ${left>=12?Math.ceil(left/12)+' '+plural(Math.ceil(left/12),'год','года','лет'):left+' мес.'} опыта (автомобиль — не мотоцикл: рама, коробка, подвеска)`);}
-  if((s.rd&&s.rd.lvl||1)<CARSHOP.kb)L.push(`КБ — «${RD_LV[CARSHOP.kb]}» (сейчас «${RD_LV[s.rd.lvl||1]}»)`);if(s.cash<carShopCost(s))L.push(`${money(carShopCost(s))} на оборудование`);return L;}
+  if((s.rd&&s.rd.lvl||1)<CARSHOP.kb)L.push(`КБ — «${RD_LV[CARSHOP.kb]}» (сейчас «${RD_LV[s.rd.lvl||1]}»)`);if(noPay(s,carShopCost(s)))L.push(`${money(carShopCost(s))} на оборудование`);return L;}
 function carShopCan(s){return !lineOn(s,'car')&&!s.carShopB&&!carShopNeed(s).length;}
 function carShopStart(s){if(!carShopCan(s))return false;const c=carShopCost(s);s.cash-=c;s.plantVal+=c*0.8;const mo=Math.max(2,Math.round(CARSHOP.mo*(DIF().build??1)));s.carShopB={left:mo,t:mo};
   addLog(`Ставим оборудование для автомобилей: ${money(c)}, ${mo} мес. Можно уже чертить первую машину.`,'good');pendingToasts.push('🏭 Оборудование для автомобилей');return true;}

@@ -62,7 +62,7 @@ function maHoldValue(s){return subList(s).reduce((a,h)=>{const M=maStat(s,h.c,h.
    а их нет (Packard в 1944 году предлагали за $3 000; Morris, Austin и Mercedes-Benz — немецкой и французской фирме под оккупацией).
    Пока страна марки или страна игрока воюет и полтора года после — марку не продают и не покупают. */
 function w2Shut(s,c){if(!s||s.y<1939||s.y>1947)return false;const k=s.y*12+s.m;for(const d of [0,6,12,18]){const q=k-d;if(q>=1939*12&&isWar(Math.floor(q/12),q%12,c))return true;}return false;}
-function dealBlock(s,c,i){const cp=(COMPS[c]||[])[i];if(!cp||cp.imp||pkIs(cp,s)||s.soviet)return 'нельзя';{const ab=typeof antiDealBlock==='function'?antiDealBlock(s,c):'';if(ab)return ab;}/* 0.72 */if(w2Shut(s,c)||w2Shut(s,s.country))return 'война: заводы работают на армию';if(s.seq)return 'секвестр: имуществом владельца распоряжается государство';if(s.botAcq&&s.botAcq[cp.n])return 'куплена: '+s.botAcq[cp.n];/* 0.41 */const h=holdOf(s,c,i);if(h&&(h.mode==='int'||h.st>=1))return 'ваша';if(!compAlive(cp,s))return 'закрылась';{const F=typeof firmGet==='function'?firmGet(s,c,i):null,O=F&&typeof firmOwner==='function'?firmOwner(s,F):null;if(O&&!h)return 'куплена: '+firmName(s,O);}
+function dealBlock(s,c,i){const cp=(COMPS[c]||[])[i];if(!cp||cp.imp||pkIs(cp,s)||s.soviet||s.plan80)return 'нельзя';{const ab=typeof antiDealBlock==='function'?antiDealBlock(s,c):'';if(ab)return ab;}/* 0.72 */if(w2Shut(s,c)||w2Shut(s,s.country))return 'война: заводы работают на армию';if(s.seq)return 'секвестр: имуществом владельца распоряжается государство';if(s.botAcq&&s.botAcq[cp.n])return 'куплена: '+s.botAcq[cp.n];/* 0.41 */const h=holdOf(s,c,i);if(h&&(h.mode==='int'||h.st>=1))return 'ваша';if(!compAlive(cp,s))return 'закрылась';{const F=typeof firmGet==='function'?firmGet(s,c,i):null,O=F&&typeof firmOwner==='function'?firmOwner(s,F):null;if(O&&!h)return 'куплена: '+firmName(s,O);}
   if(BRAND_GROUP[cp.n]!=null&&s.y>=BRAND_GROUP[cp.n])return 'в концерне';if(c!==s.country&&(warCut(s,c)||atWar(s.country,c,s.y,s.m)))return 'война';
   const t=(s.dealNo||{})[c+i];if(t&&t>mi(s))return 'пауза';return '';}
 // главный класс марки (не грузовики; спорт — где он уже есть)
@@ -100,7 +100,7 @@ function maSay(k,ask){const L=MA_SAY[k]||MA_SAY.low;return L[Math.floor(Math.ran
 /* ---------- сделка ---------- */
 function maClose(s,c,i,d,price,how){const M=maStat(s,c,i);if(!M)return null;const nm=M.nm,cp=M.cp;let h=holdOf(s,c,i);
   const tot=Math.min(1,d.st),had=h?h.st:0,add=Math.max(0,tot-had),intNow=d.mode==='int'&&tot>=1,icost=intNow?maIntCost(s,M):0,debt0=intNow?maDebtOf(s,c,i,M):0;
-  if(d.pay==='cash'&&s.cash<price+icost)return null;if(d.pay!=='cash'&&s.cash<icost)return null;
+  if(d.pay==='cash'&&noPay(s,price+icost))return null;if(d.pay!=='cash'&&noPay(s,icost))return null;
   if(d.pay==='cash')s.cash-=price;else{const me=Math.max(1,companyValue(s)),k=clamp(price/(price+me),0.01,0.6);(s.partners=s.partners||[]).push({n:nm,sh:+k.toFixed(3),t:mi(s)});}
   if(!h){h={c,i,n:cp.n,nm,mode:'sub',st:0,t:mi(s),paid:0,pay:d.pay,mood:65,inv:0,boost:0,how:how||'deal'};holdList(s).push(h);}
   h.st=Math.min(1,h.st+add);h.paid=(h.paid||0)+price;h.nm=nm;
@@ -176,7 +176,7 @@ function maSubEvents(s){if(s.pending.length)return false;const now=mi(s);
 const MA_INVESTORS={us:['Пьер Дюпон','банкирский дом J. P. Morgan & Co.','Dillon, Read & Co.'],fr:['Банк Парижа и Нидерландов','дом Ротшильдов','Лионский кредит'],
   uk:['Barclays','лорд Нафилд и компаньоны','Bank of England (через посредников)'],de:['Дойче банк','Дрезднер банк','дом Варбургов'],it:['Коммерческий банк Италии','Кредитный банк Италии','семья Перроне'],ru:['Азовско-Донской банк','Русско-Азиатский банк','братья Рябушинские']};
 function maWho(c,k){const L=MA_INVESTORS[c]||MA_INVESTORS.fr;return L[Math.floor(maRnd(k)*L.length)];}
-function maInbound(s){if(s.over||s.pending.length||s.y<1902||s.soviet||(s.country==='ru'&&!s.emig&&yf(s)>=1917.83))return;const now=mi(s);
+function maInbound(s){if(s.over||s.pending.length||s.y<1902||s.soviet||s.plan80||(s.country==='ru'&&!s.emig&&yf(s)>=1917.83))return;const now=mi(s);
   if(maFates(s))return;if(maSubEvents(s))return;if(maSqueeze(s))return;try{if(shDemand(s))return;}catch(e){console.warn('sh demand',e);}
   // 1) марка ищет покупателя (слабая или падающая; в кризис — чаще)
   const cs=creditState(s).k,crisis=cs==='panic'||cs==='tight'||cs==='crash'||Object.keys(COUNTRIES).some(c=>econ(s.y,s.m,c).f<0.88);
@@ -272,10 +272,10 @@ function holdingsHTML(s){const L=s.hold||[];if(!L.length)return '';
     if(h.mode==='int'){const ms=s.models.filter(m=>m.from===nm&&m.status!=='off'),cost=maModelCost(s,h);
       return `<div class="deal-row"><div style="flex:1"><b>${esc(nm)}</b> <span class="pill good">под вашим брендом</span><small class="muted">${where} · поглощена в ${1895+Math.floor((h.t||0)/12)} году${h.capAdd?` · заводы +${fmtN(h.capAdd)} машин в месяц`:''}${h.dlAdd?` · дилеры +${fmtN(h.dlAdd)}`:''} · её покупатели с вами: ${pct(maLoy(s,h),0)} былой доли</small>${maBurTxt(h)?`<small class="warn">${maBurTxt(h)}</small>`:''}
         <small>${ms.length?`🤝 Её модели — у вас в «Моделях»: ${ms.map(m=>`«${esc(m.name)}»`).join(', ')}`:'Своей марки больше нет: её заводы, дилеры и права на модели — ваши.'}</small>
-        ${ms.length?'':`<div class="btns" style="margin-top:6px"><button class="btn sm" data-act="maModel" data-k="${k}" ${s.cash<cost?'disabled':''}>Выпустить её модель под вашей маркой · ${money(cost)}</button></div>`}</div></div>`;}
+        ${ms.length?'':`<div class="btns" style="margin-top:6px"><button class="btn sm" data-act="maModel" data-k="${k}" ${noPay(s,cost)?'disabled':''} ${crAttr(s,cost)}>Выпустить её модель под вашей маркой · ${money(cost)}</button></div>`}</div></div>`;}
     if(!M)return '';const sell=Math.round(M.V*h.st*0.9/1000)*1000,inv=Math.max(2000,Math.round(M.V*0.12/1000)*1000),icost=maIntCost(s,M);
     return `<div class="deal-row"><div style="flex:1"><b>${esc(nm)}</b> <span class="pill">${Math.round(h.st*100)}%</span><small class="muted">${where} · ${fmtN(Math.round(M.v))} машин в год · прибыль ≈${money(Math.max(0,h.p12||M.profit))} в год · вам дивиденды ≈${money(Math.max(0,(h.p12||M.profit)*h.st*0.6))} · директора ${moodTxt(h.mood??60)}${(h.veto||0)>mi(s)?' · запрет на ваш класс':''}</small>
-      <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="maInv" data-k="${k}" data-v="${inv}" ${s.cash<inv?'disabled':''}>Вложить ${money(inv)}</button>${h.st<1?`<button class="btn sm" data-act="dealOpen" data-c="${h.c}" data-i="${h.i}" data-st="${h.st<0.5?0.51:1}">Докупить до ${h.st<0.5?'51':'100'}%</button>`:`<button class="btn sm" data-act="maMerge" data-k="${k}" ${s.cash<icost?'disabled':''}>Под ваш бренд · ${money(icost)}</button>`}<button class="btn sm" data-act="maSell" data-k="${k}" data-v="${sell}">Продать долю · ${money(sell)}</button></div></div></div>`;}).join('');
+      <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="maInv" data-k="${k}" data-v="${inv}" ${noPay(s,inv)?'disabled':''} ${crAttr(s,inv)}>Вложить ${money(inv)}</button>${h.st<1?`<button class="btn sm" data-act="dealOpen" data-c="${h.c}" data-i="${h.i}" data-st="${h.st<0.5?0.51:1}">Докупить до ${h.st<0.5?'51':'100'}%</button>`:`<button class="btn sm" data-act="maMerge" data-k="${k}" ${noPay(s,icost)?'disabled':''} ${crAttr(s,icost)}>Под ваш бренд · ${money(icost)}</button>`}<button class="btn sm" data-act="maSell" data-k="${k}" data-v="${sell}">Продать долю · ${money(sell)}</button></div></div></div>`;}).join('');
   return `<div class="label" style="margin-top:12px">Ваши компании</div>${rows}`;}
 function dealsCard(s){maMigrate(s);const sel=(s.ui&&s.ui.dealC)||s.country,cs=Object.keys(COUNTRIES);
   const L=(COMPS[sel]||[]).map((cp,i)=>({cp,i})).filter(o=>!o.cp.imp&&!pkIs(o.cp,s)&&compAlive(o.cp,s)).map(o=>{const M=maStat(s,sel,o.i),b=dealBlock(s,sel,o.i),h=holdOf(s,sel,o.i);return {...o,M,b,h};}).sort((a,b)=>b.M.v-a.M.v);
@@ -305,7 +305,7 @@ function renderDeal(){const s=G;if(!NEG)return;const {c,i,d}=NEG,M=maStat(s,c,i)
     :`<b>Дочерняя компания:</b> «${esc(nm)}» остаётся отдельной маркой со своими директорами и заводами — её продажи не ваши. Вам — ${Math.round(Math.min(1,d.st)*100)}% её прибыли дивидендами (≈${money(Math.max(0,M.profit*Math.min(1,d.st)*0.6))} в год сейчас)${d.st>=0.5?', право запретить ей выходить в ваш класс':''}; можно вкладывать деньги, докупить или продать долю, позже — поглотить. Директора независимы: будут просить денег и могут предложить выкупить вашу долю.`;
   const ks=[[0.8,'−20%'],[0.9,'−10%'],[1,'оценка'],[1.1,'+10%'],[1.2,'+20%'],[1.4,'+40%']].map(([k,lab])=>`<button class="chip ${Math.abs(NEG.k-k)<0.001?'on':''}" data-act="negK" data-v="${k}">${lab}</button>`).join('');
   const log=NEG.log.map(x=>`<div class="neg-say ${x.k}"><b>${x.who}:</b> ${esc(x.t)}</div>`).join('');
-  const over=NEG.done,need=(d.pay==='cash'?P:0)+icost,can=!over&&!s.pending.length&&s.cash>=need&&NEG.round<3;
+  const over=NEG.done,need=(d.pay==='cash'?P:0)+icost,can=!over&&!s.pending.length&&canPay(s,need)&&NEG.round<3;
   openSheet(`<div class="row"><div><span class="label">Переговоры · ${COUNTRIES[c].name}</span><h2 style="margin-top:2px">«${esc(nm)}»</h2></div><button class="iconbtn" data-act="negEnd" aria-label="Закрыть">×</button></div>
     ${ph?`<img class="cmp-ph" style="margin-top:8px;max-width:100%" src="${ph.src}" alt="" referrerpolicy="no-referrer">`:''}
     <p class="small" style="margin-top:8px">${fmtN(Math.round(M.v))} машин в год · доля рынка ${pct(M.sh,1)}${M.tr?` · ${M.tr>0?'растёт':'падает'} на ${Math.round(Math.abs(M.tr)*100)}%`:''}${m?` · модель — ${esc(m[1])}`:''}${have?` · у вас уже ${Math.round(have*100)}%`:''}.</p>
@@ -318,8 +318,8 @@ function renderDeal(){const s=G;if(!NEG)return;const {c,i,d}=NEG,M=maStat(s,c,i)
     <div class="label" style="margin-top:10px">Ваше предложение за ${Math.round(add*100)}%</div><div class="chips sm">${ks}</div>
     ${log?`<div class="neg-log" style="margin-top:10px">${log}</div>`:''}
     ${over==='yes'?`<p class="small good" style="margin-top:10px">Сделка закрыта.</p><button class="btn primary block" style="margin-top:8px" data-act="negEnd">Готово</button>`:over?`<p class="small warn" style="margin-top:10px">${esc(over)}</p><button class="btn block" style="margin-top:8px" data-act="negEnd">Закрыть</button>`
-      :`${NEG.ask?`<button class="btn primary block" style="margin-top:10px" data-act="negAsk" ${s.cash<(d.pay==='cash'?NEG.ask:0)+icost||s.pending.length?'disabled':''}>Согласиться на ${money(NEG.ask)}</button>`:''}
-    <button class="btn ${NEG.ask?'':'primary'} block" style="margin-top:8px" data-act="negGo" ${can?'':'disabled'}>${s.cash<need&&d.pay==='cash'?'Не хватает денег':NEG.round>=3?'Владельцы устали торговаться':`Предложить ${money(P)}${icost?` (+${money(icost)} переоформление)`:''}`}</button>
+      :`${NEG.ask?`<button class="btn primary block" style="margin-top:10px" data-act="negAsk" ${noPay(s,(d.pay==='cash'?NEG.ask:0)+icost)||s.pending.length?'disabled':''} ${crAttr(s,(d.pay==='cash'?NEG.ask:0)+icost)}>Согласиться на ${money(NEG.ask)}</button>`:''}
+    <button class="btn ${NEG.ask?'':'primary'} block" style="margin-top:8px" data-act="negGo" ${can?'':'disabled'}>${noPay(s,need)&&d.pay==='cash'?'Не хватает денег':NEG.round>=3?'Владельцы устали торговаться':`Предложить ${money(P)}${icost?` (+${money(icost)} переоформление)`:''}`}</button>
     <p class="small muted" style="margin-top:6px">Можно сделать до трёх предложений. ${Q&&!Q.refuse&&NEG.round===0?'':''}Уйдёте после встречной цены — она будет ждать вас полгода.</p>`}`);}
 function negGo(){const s=G;if(!NEG||NEG.done)return;const {c,i,d}=NEG,P=negPrice(s),A=maAnswer(s,c,i,d,P),nm=(maStat(s,c,i)||{}).nm||'';NEG.round++;
   NEG.log.push({who:'Вы',k:'me',t:`Предлагаем ${money(P)} за ${Math.round(Math.max(0,Math.min(1,d.st)-((holdOf(s,c,i)||{}).st||0))*100)}%${d.pay==='swap'?' акциями':''}${d.mode==='int'?', марка уходит под наш бренд':''}.`});
@@ -337,14 +337,14 @@ function negEnd(){const s=G;if(NEG&&!NEG.done&&NEG.ask){s.maOffer={c:NEG.c,i:NEG
 /* ---------- лист торгов ---------- */
 function openAuction(){const s=G,A=s.auc;if(!A){toast('Торгов сейчас нет');return;}const M=maStat(s,A.c,A.i);if(!M){s.auc=null;return;}
   const opts=[0.45,0.6,0.75,0.9,1.05,1.2].map(k=>Math.round(A.V*k/1000)*1000).filter(b=>b>=A.start);
-  const btn=b=>`<button class="btn" data-act="aucBid" data-v="${b}" ${s.cash<b?'disabled':''}>${money(b)}<small>шанс ≈${Math.round(aucWinP(A,b)*100)}%</small></button>`;
+  const btn=b=>`<button class="btn" data-act="aucBid" data-v="${b}" ${noPay(s,b)?'disabled':''} ${crAttr(s,b)}>${money(b)}<small>шанс ≈${Math.round(aucWinP(A,b)*100)}%</small></button>`;
   openSheet(`<div class="row"><div><span class="label">Торги · ${COUNTRIES[A.c].name}</span><h2 style="margin-top:2px">«${esc(A.nm)}»</h2></div><button class="iconbtn" data-act="close" aria-label="Закрыть">×</button></div>
     <p class="small" style="margin-top:8px">${esc(A.txt)}</p>
     <p class="small muted" style="margin-top:6px">Заводы на ${fmtN(Math.round(M.capU))} машин в месяц, ${fmtN(M.dl)} ${plural(M.dl,'дилер','дилера','дилеров')}, имя марки и права на модели. Оценка — ${money(A.V)}, стартовая цена — ${money(A.start)}. Претенденты: ${A.bids.map(b=>esc(b.who)).join(', ')} — их ставки тайные.</p>
     <div class="label" style="margin-top:10px">Ваша ставка</div><div class="btns deal-offers" style="margin-top:6px">${opts.map(btn).join('')}</div>
     <div class="label" style="margin-top:10px">Если выиграете</div><div class="chips sm">${['int','sub'].map(m=>`<button class="chip ${((s.ui&&s.ui.aucMode)||'int')===m?'on':''}" data-act="aucMode" data-v="${m}">${m==='int'?'Под ваш бренд':'Возродить марку (дочерняя)'}</button>`).join('')}</div>
     <p class="small muted" style="margin-top:6px">Проиграете — деньги останутся у вас. ${A.hist?`В истории марку купил ${esc(A.who)}.`:''}</p>`);}
-function aucBid(b){const s=G,A=s.auc;if(!A||s.cash<b)return;const best=Math.max(...A.bids.map(x=>x.b)),mode=(s.ui&&s.ui.aucMode)||'int';
+function aucBid(b){const s=G,A=s.auc;if(!A||noPay(s,b))return;const best=Math.max(...A.bids.map(x=>x.b)),mode=(s.ui&&s.ui.aucMode)||'int';
   if(b>best){const h=aucFinish(s,true,b,mode);closeSheet();if(h){pushEvent({kicker:'Торги',own:1,title:`«${s.company}» выиграла торги за «${A.nm}»`,deck:`${money(b)} · ${COUNTRIES[A.c].name}`,text:`Ставка «${s.company}» — ${money(b)} — оказалась выше всех (ближайшая — ${money(best)}). ${mode==='int'?`Заводы и дилеры «${A.nm}» переходят под ваш бренд, права на модели и технологии — ваши.`:`«${A.nm}» продолжит работу как ваша дочерняя компания — со своими директорами и дилерами.`}`},true);try{auFanfare('deal');}catch(_){errQuiet(_);}}}
   else{const who=(A.bids.find(x=>x.b===best)||{}).who||A.who;closeSheet();aucFinish(s,false);toast(`Торги выиграл ${who}: ${money(best)}`);}
   save();rerender();flushToasts();}
@@ -360,7 +360,7 @@ function maResolve(s,key){const p=key.split(':');const k2=p[2]==='Y'||p[2]==='N'
       s.pending.push({title:'Компания продана',deck:`«${s.company}» — новым хозяевам за ${money(P)}`,text:`Вы продали «${s.company}» за ${money(P)}${mine<P?` — вам ${money(mine)}, остальное совладельцам`:''}. Новые хозяева уже меняют вывески в конторе.\nНа эти деньги можно начать снова: купить действующую марку любой страны — с заводами, дилерами и машинами — и вести её до 1930 года. Или подвести итог: посмотреть, какой след остался.`,paper:true,own:1,choices:[['Купить другую марку','ma:rebuy'],['Сравнить с историей','final']]});save();render();return true;}return false;}
   if(p[1]==='rebuy'){s.pending.shift();save();render();openRebuy();return true;}
   const h=maByKey(s,k2);if(!h)return false;const M=maStat(s,h.c,h.i);
-  if(p[1]==='inv'){if(p[2]==='Y'){const amt=+p[4];if(s.cash>=amt&&M){s.cash-=amt;h.inv=(h.inv||0)+amt;h.boost=(h.boost||0)+amt/M.V*0.9;h.mood=clamp((h.mood??60)+10,0,100);addLog(`Вложено ${money(amt)} в «${h.nm||h.n}»: новый цех, директора довольны.`,'good');}else{h.mood-=10;addLog('Денег на вложение не хватило — директора недовольны.','bad');}}
+  if(p[1]==='inv'){if(p[2]==='Y'){const amt=+p[4];if(canPay(s,amt)&&M){s.cash-=amt;h.inv=(h.inv||0)+amt;h.boost=(h.boost||0)+amt/M.V*0.9;h.mood=clamp((h.mood??60)+10,0,100);addLog(`Вложено ${money(amt)} в «${h.nm||h.n}»: новый цех, директора довольны.`,'good');}else{h.mood-=10;addLog('Денег на вложение не хватило — директора недовольны.','bad');}}
     else{h.mood=clamp((h.mood??60)-15,0,100);addLog(`Вы отказали директорам «${h.nm||h.n}» в деньгах.`,'bad');}return false;}
   if(p[1]==='bb'){if(p[2]==='Y'){const P=+p[4];s.cash+=P;s.hold=s.hold.filter(x=>x!==h);addLog(`Доля в «${h.nm||h.n}» продана директорам за ${money(P)}.`,'good');}else h.mood=clamp((h.mood??60)-8,0,100);return false;}
   if(p[1]==='cmp'){if(p[2]==='Y'){h.veto=mi(s)+24;h.vetoG=p[4];h.mood=clamp((h.mood??60)-20,0,100);addLog(`Вы запретили «${h.nm||h.n}» выходить в ваш класс на два года. Директора обижены.`,'bad');}else h.mood=clamp((h.mood??60)+5,0,100);return false;}
@@ -372,10 +372,10 @@ const DEAL_ACT={
   negK:d=>{if(!NEG)return;NEG.k=+d.v;renderDeal();},
   negGo:()=>negGo(),negAsk:()=>negAsk(),negEnd:()=>negEnd(),
   aucOpen:()=>openAuction(),aucBid:d=>aucBid(+d.v),aucMode:d=>{G.ui=G.ui||{};G.ui.aucMode=d.v;openAuction();},
-  maInv:d=>{const s=G,h=maByKey(s,d.k),amt=+d.v,M=h&&maStat(s,h.c,h.i);if(!h||!M||s.cash<amt)return;s.cash-=amt;h.inv=(h.inv||0)+amt;h.boost=(h.boost||0)+amt/M.V*0.9;h.mood=clamp((h.mood??60)+6,0,100);addLog(`Вложено ${money(amt)} в «${h.nm||h.n}».`,'good');rerender();},
+  maInv:d=>{const s=G,h=maByKey(s,d.k),amt=+d.v,M=h&&maStat(s,h.c,h.i);if(!h||!M||noPay(s,amt))return;s.cash-=amt;h.inv=(h.inv||0)+amt;h.boost=(h.boost||0)+amt/M.V*0.9;h.mood=clamp((h.mood??60)+6,0,100);addLog(`Вложено ${money(amt)} в «${h.nm||h.n}».`,'good');rerender();},
   maSell:d=>{const s=G,h=maByKey(s,d.k);if(!h)return;if(!confirmOnce('maSell'+d.k,'Нажмите ещё раз: продать долю'))return;s.cash+=+d.v;s.hold=s.hold.filter(x=>x!==h);addLog(`Доля в «${h.nm||h.n}» продана за ${money(+d.v)}.`,'good');rerender();},
   // 0.34: поглощённая марка без своей модели в линейке — выпустить её модель (оснастка цеха под конструкцию)
-  maModel:d=>{const s=G,h=maByKey(s,d.k);if(!h||h.mode!=='int')return;const cp=(COMPS[h.c]||[])[h.i];if(!cp)return;const cost=maModelCost(s,h);if(s.cash<cost){toast('Не хватает денег');return;}
+  maModel:d=>{const s=G,h=maByKey(s,d.k);if(!h||h.mode!=='int')return;const cp=(COMPS[h.c]||[])[h.i];if(!cp)return;const cost=maModelCost(s,h);if(noPay(s,cost)){toast('Не хватает денег');return;}
     const M=maStat(s,h.c,h.i),md=maTakeModel(s,h.c,cp,M?M.v*0.5:100);if(!md)return;s.cash-=cost;md.from=h.nm||compName(cp,s);h.model=md.id;
     addLog(`«${md.name}» — модель поглощённой марки «${md.from}» — пошла в производство под маркой «${s.company}» (оснастка ${money(cost)}).`,'good');toast(`🤝 «${md.name}» — в «Моделях»`);save();rerender();},
-  maMerge:d=>{const s=G,h=maByKey(s,d.k),M=h&&maStat(s,h.c,h.i);if(!h||!M||h.st<1)return;const ic=maIntCost(s,M);if(s.cash<ic)return;if(!confirmOnce('maMerge'+d.k,'Нажмите ещё раз: марка исчезнет, всё — под ваш бренд'))return;s.cash-=ic;maIntegrate(s,h,M);addLog(`«${h.nm||h.n}» поглощена: заводы, дилеры, права на модели и технологии — под маркой «${s.company}».`,'good');try{auFanfare('deal');}catch(_){errQuiet(_);}rerender();}};
+  maMerge:d=>{const s=G,h=maByKey(s,d.k),M=h&&maStat(s,h.c,h.i);if(!h||!M||h.st<1)return;const ic=maIntCost(s,M);if(noPay(s,ic))return;if(!confirmOnce('maMerge'+d.k,'Нажмите ещё раз: марка исчезнет, всё — под ваш бренд'))return;s.cash-=ic;maIntegrate(s,h,M);addLog(`«${h.nm||h.n}» поглощена: заводы, дилеры, права на модели и технологии — под маркой «${s.company}».`,'good');try{auFanfare('deal');}catch(_){errQuiet(_);}rerender();}};

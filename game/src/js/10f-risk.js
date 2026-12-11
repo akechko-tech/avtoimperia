@@ -52,14 +52,14 @@ function dvCardHTML(md,s){if(!md||!md.dv)return '';const ks=Object.keys(md.dv);i
   const busy=rdActive(s).some(pj=>pj.kind==='fix'&&pj.md===md.id),fc=fixCost(s,md),f=dvFail(md);
   const L=ks.map(k=>`${RISK_NAME[k]} ${Math.round((dvNow(md,k)-1)*100)}%`).join(' · ');
   return `<div class="dvbox"><p class="small warn">⚙️ Не по ТЗ: ${L} — ломается чаще расчётного${f>1.05?` (×${(Math.round(f*10)/10).toString().replace('.',',')})`:''}. Отклонение тает само в серии; гонки ускоряют.</p>
-    ${busy?'<p class="small muted" style="margin-top:4px">КБ ведёт доводку.</p>':`<button class="btn sm" style="margin-top:6px" data-act="rdfixM" data-id="${md.id}" ${s.cash<fc?'disabled':''}>🔧 Доводка в КБ · ${money(fc)} · ${fixMonths(md)} мес.</button>`}</div>`;}
+    ${busy?'<p class="small muted" style="margin-top:4px">КБ ведёт доводку.</p>':`<button class="btn sm" style="margin-top:6px" data-act="rdfixM" data-id="${md.id}" ${noPay(s,fc)?'disabled':''} ${crAttr(s,fc)}>🔧 Доводка в КБ · ${money(fc)} · ${fixMonths(md)} мес.</button>`}</div>`;}
 function fixCost(s,md){const n=md.dv?Object.keys(md.dv).length:1;return Math.round((1500+1200*n)*cpi(s)/100)*100;}
 function fixMonths(md){const n=md.dv?Object.keys(md.dv).length:1;return 3+n;}
 // проект «Доводка»: КБ берёт модель с отклонениями и доводит до ТЗ
 function fixProject(s,md){return {kind:'fix',id:'fix'+md.id,md:md.id,name:`Доводка «${md.name}»`,need:Math.max(4,Math.round(rdPts(s)*fixMonths(md)*0.5))};}
 function rdPts(s){try{return rdTotal(s);}catch(_){return 6;}}
 function fixStart(s,id){const md=s.models.find(m=>m.id===+id);if(!md||!md.dv)return false;if(rdActive(s).some(p=>p.kind==='fix'&&p.md===md.id))return false;
-  if(rdActive(s).length>=rdSlots(s)){toast('КБ занято: все места для проектов заняты');return false;}const c=fixCost(s,md);if(s.cash<c){toast('Не хватает денег на доводку');return false;}
+  if(rdActive(s).length>=rdSlots(s)){toast('КБ занято: все места для проектов заняты');return false;}const c=fixCost(s,md);if(noPay(s,c)){toast('Не хватает денег на доводку');return false;}
   s.cash-=c;s.rdPaid=(s.rdPaid||0)+c;s.rd.projs.push({...fixProject(s,md),prog:0,cost:c});addLog(`КБ начало доводку «${md.name}» (${money(c)}).`);return true;}
 function fixDone(s,pj){const md=s.models.find(m=>m.id===pj.md);if(!md)return;delete md.dv;addLog(`КБ довело «${md.name}» до ТЗ: мотор, рама и тормоза — как в расчёте, ресурс восстановлен.`,'good');pendingToasts.push('🔧 Доводка: «'+md.name+'»');}
 // прототип на годы раньше истории: испытания могут выявить недостатки — проект дольше на 40% (один раз)

@@ -93,7 +93,7 @@ function invSell(s,kind,frac){const I=invOf(s);frac=clamp(frac||1,0,1);
   if(kind==='st'){if(!I.st||!stocksOpen(s))return false;const u=I.st*frac,v=u*djia(s)*0.99;I.st-=u;s.cash+=v;addLog(`Проданы акции на ${money(v)}.`);return true;}
   const u=(I.b[kind]||0)*frac;if(u<=0)return false;const v=u*bondV(kind,s)*0.995;I.b[kind]-=u;s.cash+=v;addLog(`Проданы облигации (${BOND[kind].n.toLowerCase()}) на ${money(v)}.`);return true;}
 function supBuy(s,k){const S=SUPPLY.find(x=>x.k===k);if(!S||s.y<S.y)return false;const I=invOf(s),u=I.sup[k],M=matSpend(s);
-  if(u&&u.cover>=M*1.6)return false;const cover=M*2,p=u?supPrice(s,S,cover-u.cover):supPrice(s,S,cover);if(s.cash<p)return false;s.cash-=p;
+  if(u&&u.cover>=M*1.6)return false;const cover=M*2,p=u?supPrice(s,S,cover-u.cover):supPrice(s,S,cover);if(noPay(s,p))return false;s.cash-=p;
   I.sup[k]={cover,val:(u?u.val:0)+p,t:u?u.t:mi(s)};addLog(`${u?'Расширен':'Куплен'}: ${S.n.toLowerCase()} (${money(p)}). Детали дешевле.`,'good');pendingToasts.push('🏭 '+S.n);return true;}
 function supSell(s,k){const I=invOf(s),u=I.sup[k];if(!u)return false;const v=Math.round(u.val*0.6);s.cash+=v;delete I.sup[k];addLog(`Продан${k==='rail'?'а':''} ${SUPPLY.find(x=>x.k===k).n.toLowerCase()} за ${money(v)}.`);return true;}
 
@@ -127,14 +127,14 @@ function promoCost(s,c,g,k){const P=PROMO[k];if(!P||P.disc)return 0;return Math.
 function promoActive(s,c,g,k){return (s.promo||[]).find(p=>p.c===c&&p.g===g&&(!k||p.k===k)&&p.until>mi(s));}
 function promoDisc(s,c,g){const p=promoActive(s,c,g,'disc');return p?PROMO.disc.disc:0;}
 function promoOk(s,c){return dealerCount(s,c)>0&&!(c!==s.country&&typeof warCut==='function'&&warCut(s,c));}
-function promoStart(s,c,g,k){const P=PROMO[k];if(!P||!promoOk(s,c)||promoActive(s,c,g,k))return false;const cost=promoCost(s,c,g,k);if(s.cash<cost)return false;
+function promoStart(s,c,g,k){const P=PROMO[k];if(!P||!promoOk(s,c)||promoActive(s,c,g,k))return false;const cost=promoCost(s,c,g,k);if(noPay(s,cost))return false;
   s.cash-=cost;s.promoPaid=(s.promoPaid||0)+cost;const t=mi(s);(s.promo=s.promo||[]).push({c,g,k,from:t,until:t+P.mo,cost});
   wfxAdd(s,c,g,P.u,P.mo,'спецакция: '+P.n.toLowerCase());const f=s.wfx[s.wfx.length-1];f.flat=1;f.promo=1;
   addLog(`${P.ic} Спецакция «${P.n}» — ${COUNTRIES[c].name}, класс «${SEG[g].name}», ${P.mo} мес.${cost?` (${money(cost)})`:' (7% цены каждой проданной машины)'}.`,'good');pendingToasts.push(P.ic+' '+P.n);return true;}
 function promoClean(s){if(s.promo)s.promo=s.promo.filter(p=>p.until>mi(s)-1);}
 // кнопки спецакций для страны и класса (рынок, карточка пари)
 function promoButtons(s,c,g,small){if(!promoOk(s,c))return '';return Object.keys(PROMO).map(k=>{const P=PROMO[k],on=promoActive(s,c,g,k),cost=promoCost(s,c,g,k);
-  return on?`<span class="pill good">${P.ic} ${esc(P.n)} · ещё ${on.until-mi(s)} мес.</span>`:`<button class="btn sm" data-act="promo" data-c="${c}" data-g="${g}" data-k="${k}" ${s.cash<cost?'disabled':''} title="${esc(P.d)}">${P.ic} ${esc(P.n)}${cost?' · '+money(cost):' · −7% цены'}</button>`;}).join('');}
+  return on?`<span class="pill good">${P.ic} ${esc(P.n)} · ещё ${on.until-mi(s)} мес.</span>`:`<button class="btn sm" data-act="promo" data-c="${c}" data-g="${g}" data-k="${k}" ${noPay(s,cost)?'disabled':''} ${crAttr(s,cost)} title="${esc(P.d)}">${P.ic} ${esc(P.n)}${cost?' · '+money(cost):' · −7% цены'}</button>`;}).join('');}
 function promoSheet(c){const s=G;if(!s)return;const segs=SEGK.filter(g=>g!=='sport'||sportOpen(s,c)),mk=s.last&&s.last.mk&&s.last.mk[c];
   openSheet(`<div class="row"><h2>Спецакции · ${esc(COUNTRIES[c].name)}</h2>${X}</div>
     <p class="small muted" style="margin-top:6px">Акция поднимает спрос на ваши машины одного класса в одной стране, пока длится. ${Object.values(PROMO).map(P=>`<b>${P.ic} ${esc(P.n)}</b> — ${esc(P.d)}.`).join(' ')}</p>

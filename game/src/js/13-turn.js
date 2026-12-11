@@ -11,14 +11,14 @@ function step(){
   const eHome=econ(s.y,s.m,s.country);
   const r={rev:0,mat:0,wage:0,ovh:0,dlr:0,ad:s.ad,sto:0,int:0,mil:0,milN:0,made:0,sold:0,demand:0,homeSold:0,tool:0,war:0,hire:0,fin:0,lostCap:0,lostDlr:0,team:0,ord:0,ordN:0,dump:0,dumpN:0,fine:0,mk:{}};
   // разработка и запуск моделей
-  s.models.forEach(md=>{if(md.status==='dev'){md.devLeft--;if(md.devLeft<=0){md.status='prod';md.launched=mi(s);md.fresh=1;md.ramp=techLv(s,'line')===2?2:1;md.plan=md.plan||'auto';
+  s.models.forEach(md=>{if(md.status==='dev'){md.devLeft--;try{devMonthPay(s,md,r,md.devLeft<=0);}catch(e){errNote(e,'взнос на разработку');}/* 0.80 (М2): бюджет разработки — по месяцам */if(md.devLeft<=0){md.status='prod';md.launched=mi(s);md.fresh=1;md.ramp=techLv(s,'line')===2?2:1;md.plan=md.plan||'auto';
     // 0.21: новая модель идёт на тот же завод — поставщики и рабочие уже есть: себестоимость считаем от половины выпуска прежних моделей
     {const prev=s.models.filter(m=>m!==md&&m.status==='prod'&&(m.vol||0)>0),g=segOf(md),same=prev.filter(m=>segOf(m)===g),src=same.length?same:prev;
       const v=src.reduce((a,m)=>Math.max(a,m.vol||0),0)*(same.length?0.6:0.35);if(v>(md.vol||0))md.vol=Math.round(v*10)/10;}
     const tc=toolingCost(md,s);s.cash-=tc;r.tool+=tc;try{markSeen(s,md);}catch(_){errQuiet(_);}/* 0.51: новинку в серии видят соперники */addLog(`Модель «${md.name}» пошла в серию. Оснастка обошлась в ${money(tc)}${tc>toolingBase(md,s)*1.5?' — завод переоснащён под новые узлы':''}.`,'good');checkFirstParts(md);try{eqFirsts(md);}catch(_){errQuiet(_);}if(md.legend)try{legendLaunch(s,md);}catch(e){console.warn(e);}else launchPaper(s,md);
     // 0.32: незрелые детали могли выйти не по ТЗ
     try{const dv=devRoll(s,md);if(dv.length)devNews(s,md,dv);}catch(e){console.warn('dev',e);}}}});
-  s.capBuild=(s.capBuild||[]).filter(b=>{b.left--;if(b.left<=0){s.cap+=b.units;addLog(`Новый цех введён в строй: мощность ${fmtN(Math.round(capEff(s)))} машин в месяц.`,'good');return false;}return true;});
+  s.capBuild=(s.capBuild||[]).filter(b=>{b.left--;if(b.left<=0){s.cap+=b.units;addLog(`Новый цех введён в строй: мощность — ${fmtN(Math.round(capEff(s)))} ${carsWord(Math.round(capEff(s)))} в месяц.`,'good');return false;}return true;});
   try{motoTick(s);}catch(e){console.warn('moto',e);}   // 0.32–0.33: оборудование для мотоциклов и (у «Мотомастерской») для автомобилей
   s.whBuild=(s.whBuild||[]).filter(b=>{b.left--;if(b.left<=0){s.wh=(s.wh||0)+b.units;addLog(`Новый склад готов: ${fmtN(s.wh)} мест для машин.`,'good');return false;}return true;});
   if(s.techBuild){s.techBuild.left--;if(s.techBuild.left<=0&&techCheck(s))s.techBuild.left=Math.max(1,s.techBuild.left);if(s.techBuild.left<=0){const k=s.techBuild.k;s.tech[k]=(s.tech[k]||0)+1;const lv=TECH[k].lv[s.tech[k]-1];addLog(`Внедрено: ${lv.name}.`,'good');
@@ -30,23 +30,29 @@ function step(){
   s.models.forEach(m=>{if(m.status==='sale'&&m.stock<=0){m.status='off';m.backlog=0;addLog(`Распродажа «${m.name}» закончена.`);}});
   const act=s.models.filter(m=>m.status==='prod'||m.status==='sale');
   // спрос
+  let planNow=false;try{planNow=planTick80(s);}catch(e){errNote(e,'плановая экономика');}   // 0.80 (8.48): план года, приговор прошлому году, задание министерства
   const D=demandAll(s),creditK=techLv(s,'credit')?1.15:1;
-  const dem=act.map(md=>{const o={};for(const c in D.by[md.id])o[c]=D.by[md.id][c]*creditK;return o;});
+  const dem=act.map(md=>{const o={};for(const c in D.by[md.id])o[c]=planNow?0:D.by[md.id][c]*creditK;return o;});   // при плане покупатель один — государство: рынка и дилеров у завода нет
   const tot=dem.map(o=>Object.values(o).reduce((a,b)=>a+b,0));
   // прогноз продаж: спрос за вычетом тех, кого дилеры в прошлом месяце не успели обслужить
   act.forEach((md,i)=>{const t=tot[i]*(md.dlrK??1);md.fc=md.fc>0?md.fc*0.55+t*0.45:t;});
+  // 0.80 (8.43): автоплан не делает в убыток — страны, где с машины остаётся меньше, чем стоят её детали (13y-cash80.js)
+  const lossC=act.map((md,i)=>{let o=null;try{o=lossMap(md,s,dem[i]);}catch(e){errNote(e,'автоплан: убыточные страны');}if(o)md.lossIn=o;else delete md.lossIn;return o;});
+  const okK=act.map((md,i)=>{if(!lossC[i]||!(tot[i]>0))return 1;let a=0;for(const c in lossC[i])a+=dem[i][c]||0;return Math.max(0,1-a/tot[i]);});
   // производство
   const cap=capEff(s);let milCap=0;const w2=typeof w2Share==='function'?w2Share(s):null;   // 0.60, этап 7: Вторая мировая — доля цехов по выбору игрока (11h-war60.js)
   if(w2!=null){if(w2>0&&act.length)milCap=Math.floor(cap*w2);}else if(eHome.war&&s.military&&act.length)milCap=Math.floor(cap*0.4);
   const capCiv=Math.max(0,cap-milCap);
   // заказы ведомств и фирм: их машины делаются сверх плана
   const ordNeed={};(s.orders||[]).forEach(o=>{ordNeed[o.md]=(ordNeed[o.md]||0)+Math.ceil(o.left/Math.max(1,o.due-mi(s)));});
-  const want=act.map(md=>md.status==='sale'?0:(md.plan==='auto'?Math.max(0,Math.round((md.fc*1.04+(md.backlog||0)-(md.stock-0.35*md.fc))*worldPlanK(s))):Math.max(0,Math.round(+md.plan||0)))+(ordNeed[md.id]||0));
+  const want=act.map((md,i)=>md.status==='sale'?0:(md.plan==='auto'?Math.max(0,Math.round((md.fc*okK[i]*1.04+(md.backlog||0)-(md.stock-0.35*md.fc*okK[i]))*worldPlanK(s))):Math.max(0,Math.round(+md.plan||0)))+(ordNeed[md.id]||0));
   if(typeof w2Want==='function')w2Want(s,act,want);if(typeof occWant==='function')occWant(s,act,want);   // 0.60, этап 7: запрет гражданских легковых, потолки Германии и квоты Японии после войны
   // «авто» не делает больше, чем поместится на складе
   {const stock0=act.reduce((a,m)=>a+m.stock*whW(m),0),exp=act.reduce((a,m,i)=>a+(want[i]-(m.fc||0)-(ordNeed[m.id]||0))*whW(m),0),over=stock0+exp-whCap(s);
     if(over>0){const autoW=act.reduce((a,m,i)=>a+(m.plan==='auto'?Math.max(0,want[i]-(ordNeed[m.id]||0))*whW(m):0),0);if(autoW>0){const kk=Math.max(0,1-over/autoW);r.whCut=kk<0.97;act.forEach((m,i)=>{if(m.plan==='auto'){const o=ordNeed[m.id]||0;want[i]=o+Math.round((want[i]-o)*kk);}});}}}
   const cx=act.map(complexity),hrs=act.map(md=>hoursPerCar(md,s)),hpw=hoursPerWorker(s),mo=act.map(isMoto);
+  // 0.80 (8.43): автоплан ведёт выпуск в пределах денег; рост больше чем в полтора раза — с вопросом (13y-cash80.js)
+  try{const nd=want.reduce((a,w,i)=>a+w*(mo[i]?cx[i]*motoCxK(s):cx[i]),0);cashPlan80(s,act,want,ordNeed,r,nd>0?Math.min(1,capCiv/nd):1,dem);}catch(e){errNote(e,'автоплан по деньгам');}
   // 0.33: завод один — машины и мотоциклы делят одни цеха (мотоцикл занимает место по своей трудоёмкости, на потоке мотоциклов —
   // на пятую часть меньше); рабочие общие. В 0.32 был отдельный мотоцех со своей мощностью.
   const cxU=act.map((m,i)=>mo[i]?cx[i]*motoCxK(s):cx[i]),carHrs=act.filter((m,i)=>!mo[i]).map(m=>hrs[act.indexOf(m)]);
@@ -64,10 +70,12 @@ function step(){
   // поставки по заказам — в первую очередь
   s.orders=(s.orders||[]).filter(o=>{const md=act.find(m=>m.id===o.md);const need=Math.ceil(o.left/Math.max(1,o.due-mi(s)));
     if(md){const n=Math.min(o.left,md.stock,need*2);if(n>0){md.stock-=n;o.left-=n;r.ord+=n*o.price;if(isMoto(md))r.mordN=(r.mordN||0)+n;else r.ordN+=n;md.totalSold+=n;md.ordSold=(md.ordSold||0)+n;}}
-    const shw=String(o.id).startsWith('show-');
-    if(o.left<=0){if(!shw){s.ordersDone=(s.ordersDone||0)+1;s.rep=clamp(s.rep+2,0,100);}if(typeof suPlanDone==='function')suPlanDone(s,o);addLog(`Заказ выполнен: ${o.who} получил все ${fmtN(o.n)} машин.`,'good');pendingToasts.push('📜 Заказ выполнен: '+o.who);return false;}
+    const shw=String(o.id).startsWith('show-'),pl80=typeof planIsOrder==='function'&&planIsOrder(o)&&!!s.plan80;
+    if(pl80&&o.left<=0){try{planXDone(s,o);}catch(_){errQuiet(_);}if(!/^planx-/.test(String(o.id)))addLog(`Строка плана закрыта: «${md?md.name:''}» — сданы все ${fmtN(o.n)}.`,'good');return false;}
+    if(pl80&&mi(s)>=o.due)return false;   // 0.80 (8.48): несданное по плану — в приговор года (11p-plan80.js), неустойки нет
+    if(o.left<=0){if(!shw){s.ordersDone=(s.ordersDone||0)+1;s.rep=clamp(s.rep+2,0,100);}if(typeof suPlanDone==='function')suPlanDone(s,o);addLog(`Заказ выполнен: ${o.who} — сданы все ${fmtN(o.n)} ${carsWord(o.n,md&&isMoto(md))}.`,'good');pendingToasts.push('📜 Заказ выполнен: '+o.who);return false;}
     if(mi(s)>=o.due&&typeof suPlanDone==='function')suPlanDone(s,o);
-    if(mi(s)>=o.due){const fine=Math.round(o.left*o.price*(shw?0.08:0.15));r.fine+=fine;s.rep=clamp(s.rep-(shw?2:4),0,100);addLog(`Сорван заказ: ${o.who} не получил ${fmtN(o.left)} машин. Неустойка ${money(fine)}.`,'bad');return false;}
+    if(mi(s)>=o.due){const fine=Math.round(o.left*o.price*(shw?0.08:0.15));r.fine+=fine;s.rep=clamp(s.rep-(shw?2:4),0,100);addLog(`Сорван заказ. ${o.who} — не сдано ${fmtN(o.left)} ${carsWord(o.left,md&&isMoto(md))}. Неустойка ${money(fine)}.`,'bad');return false;}
     return true;});
   // продажи: дилеры, склад, очередь
   const ship=shipCost(s),tp=dealerTP(s),dealerCap={},want_c={},want_m={},mdCap={};
@@ -78,7 +86,7 @@ function step(){
   const lostC={};
   act.forEach((md,i)=>{const mo=isMoto(md),dk=mo?1/MOTO_DLR:1;
     const d=dem[i],sumD=tot[i],bl=md.backlog||0;let req={};let reqT=0;
-    let lostD=0;for(const c in d){let q=d[c]+(sumD>0?bl*d[c]/sumD:0);const fc=mo?(want_m[c]>mdCap[c]?mdCap[c]/want_m[c]:1):(want_c[c]>dealerCap[c]?dealerCap[c]/want_c[c]:1);r.lostDlr+=q*(1-fc)*dk;lostD+=q*(1-fc);lostC[c]=(lostC[c]||0)+q*(1-fc)*dk;q*=fc;
+    md.demBy={};let lostD=0;for(const c in d){md.demBy[c]=Math.round(d[c]*10)/10;if(lossC[i]&&lossC[i][c]){r.lostLoss=(r.lostLoss||0)+d[c];continue;}/* 0.80 (8.43): в убыток автоплан не возит */let q=d[c]+(sumD>0?bl*d[c]/sumD:0);const fc=mo?(want_m[c]>mdCap[c]?mdCap[c]/want_m[c]:1):(want_c[c]>dealerCap[c]?dealerCap[c]/want_c[c]:1);r.lostDlr+=q*(1-fc)*dk;lostD+=q*(1-fc);lostC[c]=(lostC[c]||0)+q*(1-fc)*dk;q*=fc;
       // 0.21: квота на ввоз — сверх неё не продать, очередь дилеров сгорает
       const qt=mo?0:tradeQuota(s,c);if(qt>0){s.quotaY=s.quotaY||{};const left=Math.max(0,qt/12*(s.m+1)-(s.quotaY[c]||0));if(q>left){r.lostQuota=(r.lostQuota||0)+q-left;q=left;}}
       if(!mo&&s.y>=1961&&typeof normBlock==='function'&&normBlock(md,c,s)){r.lostNorm=(r.lostNorm||0)+q;q=0;}   /* игра до 2000 года: нормы стран (10e2-equip2000.js) */
@@ -209,24 +217,29 @@ function step(){
   s.myearSold=(s.myearSold||0)+(r.msold||0)+(r.mordN||0);if((s.myearSold||0)>(s.peak.myear||0))s.peak.myear=s.myearSold;
   for(const c in r.mk){const m=r.mk[c];if(m.size>0&&m.sold>0){const sh=m.sold/m.size;if(sh>(s.peak.share[c]||0))s.peak.share[c]=sh;}}
   if(s.strikeNow)addLog('Забастовка: выпуск упал вдвое.','bad');
-  if(!s.seq&&Math.random()<WAGE_POL[s.wagePol||'market'].strike*(s.workers>200?1.4:1)&&!s.pending.length&&s.workers>30)strikeThreat();/* под секвестром забастовок нет */
+  if(!s.seq&&!s.plan80&&Math.random()<WAGE_POL[s.wagePol||'market'].strike*(s.workers>200?1.4:1)&&!s.pending.length&&s.workers>30)strikeThreat();/* под секвестром забастовок нет */
   s.m++;
   if(s.m>11){endOfYear(s);}
+  try{planTick80(s);}catch(e){errNote(e,'плановая экономика: год');}   // 0.80 (8.48): на рубеже года — приговор прошлому плану и новый план (виден уже в январе)
   try{startFundsMonth(s);}catch(e){console.warn('funds',e);}   // 0.60, этап 5: взносы пайщиков по истории (10h-start60.js)
   RACES.forEach(rc=>{if(rc.y===s.y&&rc.m-1===s.m&&raceEligible(rc,s)&&!raceWarBlocked(rc,s))addLog(`Открыта запись на гонку «${rc.name}» (в ${MONTHS_P[rc.m]}). Приз ${money(racePrize(rc))}.`,'hist');});
   seasonTick(s);
+  try{duelMonth80(s);}catch(e){errNote(e,'пари: всё на кон');}   // 0.80 (8.51): перед гонкой ва-банк — газета «Всё на кон»
   checkAch();checkMilestones(s);
   // 0.21: перерасход покрывает банк — в пределах кредитного лимита (в кризис лимит урезан, а в панику кредит закрыт)
+  try{if(s.plan80){planCash80(s,r);planEvents80(s);}}catch(e){errNote(e,'плановая экономика: касса');}   // 0.80 (8.48): банка нет — перерасход покрывает министерство
   autoCredit(s);try{dealerFit(s);}catch(_){errQuiet(_);}
   if(s.cash<0&&s.cash>=-debtLimit(s))addLog(`Касса в минусе на ${money(-s.cash)}: ${loanOpen(s)?'кредитный лимит банка исчерпан':creditState(s).t.toLowerCase()} — это долг поставщикам и рабочим (до банкротства ${money(debtLimit(s)+s.cash)}). Сократите расходы и выпуск.`,'bad');
   // склад растёт — подсказка раз в полгода
   act.forEach(md=>{if(stockWarn(md)&&mi(s)-(md.stockSaid||-99)>=6){md.stockSaid=mi(s);addLog(`На складе «${md.name}» — ${fmtN(md.stock)} машин без покупателей. Снизьте выпуск или цену.`,'bad');pendingToasts.push('📦 Склад растёт: «'+md.name+'»');}});
   // до банкротства рукой подать — предупреждаем газетой один раз в год
   const lim=debtLimit(s);if(s.cash<-lim*0.5&&s.cash>=-lim&&mi(s)-(s.debtSaid||-99)>=12){s.debtSaid=mi(s);
-    pushEvent({title:'Банк предупреждает',deck:`До банкротства — ${money(lim+s.cash)}`,text:`Касса в минусе на ${money(-s.cash)}. Если долг превысит ${money(lim)}, кредиторы закроют завод. Возьмите кредит на экране «Завод», сократите рекламу, лишних дилеров и расходы КБ, продайте склад со скидкой — и проверьте, покупают ли ваши машины: цена и дилеры на экранах «Модели» и «Рынок».`,choices:[['Понятно','ok']]},false);}
+    pushEvent({title:'Банк предупреждает',deck:`До банкротства — ${money(lim+s.cash)}`,text:`Касса в минусе на ${money(-s.cash)}. Если долг превысит ${money(lim)}, кредиторы потребуют решения.${typeof debtWhy80==='function'?' '+debtWhy80(s,r):''} Возьмите кредит на экране «Завод», сократите рекламу, лишних дилеров и расходы КБ, продайте склад со скидкой — и проверьте, покупают ли ваши машины: цена и дилеры на экранах «Модели» и «Рынок».`,choices:typeof leanOn80==='function'&&!planFirm(s)&&!((s.lean80||0)>mi(s))?[['Делать столько, сколько окупается','c80:lean'],['Понятно','ok']]:[['Понятно','ok']]},false);}
   // 0.32: большую и ценную компанию в кризис спасают банкиры — за долю (как Du Pont и Morgan спасли General Motors в 1920 году)
-  if(s.cash<-debtLimit(s)&&rescueCan(s)){rescueOffer(s);}
-  else if(s.cash<-debtLimit(s)){s.over=true;s.pending.push({title:'Банкротство',deck:`Компания «${s.company}» закрыта`,text:`Долги превысили допустимый предел. Кредиторы описали завод в ${dstr(s)}.`,paper:true,choices:[['Итоги','final']]});}
+  // 0.80 (8.43): перед закрытием — экран с выходами (13y-cash80.js); времени или выходов нет — как раньше: банкиры за долю или закрытие
+  if(s.cash<-debtLimit(s)&&lastCall80(s)){}
+  else if(s.cash<-debtLimit(s)&&rescueCan(s)){rescueOffer(s);}
+  else if(s.cash<-debtLimit(s)){s.over=true;s.bust={t:mi(s),why:bustWhy80(s)};s.pending.push({title:'Банкротство',deck:`Компания «${s.company}» закрыта`,text:`Долги превысили допустимый предел${s.bust.why?' — '+s.bust.why:''}. Кредиторы описали завод ${miDateIn(mi(s))}.`,paper:true,choices:[['Итоги','final']]});}
   else if(s.y>=END_Y){s.over=true;finalResults(s);}
   else{checkEvents();
     /* 0.60, этап 13: уведомление 0.52 «Тридцатые: дальше — стройка» снято — годы 1930–1960 готовы все */
@@ -235,7 +248,7 @@ function step(){
 }
 // Сколько можно задолжать до банкротства: запас по сложности плюс месяц отсрочки у поставщиков (детали и зарплата)
 // сколько долгов по счетам терпят поставщики и рабочие: месяц закупок и зарплаты; в кредитный кризис — втрое меньше (все хотят денег сразу)
-function debtLimit(s){if(s.soviet&&yf(s)<1921.25)return 1e12;const L=s.last,k=(typeof creditState==='function'&&['tight','crash'].includes(creditState(s).k))?0.3:1;return DIF().debt*cpi(s)+(L?((L.mat||0)+(L.wage||0))*k:0);}
+function debtLimit(s){if(s.soviet&&yf(s)<1921.25)return 1e12;if(s.plan80)return 1e12;/* 0.80 (8.48): при плане банкротства нет */const L=s.last,k=(typeof creditState==='function'&&['tight','crash'].includes(creditState(s).k))?0.3:1;return DIF().debt*cpi(s)+(L?((L.mat||0)+(L.wage||0))*k:0)+(typeof arFree==='function'?arFree(s):0);}   /* 0.80 (8.43): долги дилеров — актив: та их часть, под которую банк ещё не дал ссуду */
 // 0.24: машин армии нужно не больше, чем ей нужно: нужда армии страны в месяц — грузовики, санитарные и штабные машины
 // (по истории: армия США к концу 1918 года — около 50 тысяч машин во Франции, британская — около 110 тысяч за войну,
 // французская — около 90 тысяч, германская — около 40 тысяч); вам — до 60% этого. Остальная мощность военного заказа —

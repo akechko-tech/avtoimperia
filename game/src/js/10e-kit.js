@@ -45,7 +45,7 @@ function kitUp(s,k){return Math.max(Math.round(k.up*cpi(s)),k.upS&&typeof bizRev
 function kitUpkeep(s,g){return kitOwned(s,g).reduce((a,k)=>a+kitUp(s,k),0);}
 function kitNeed(s,k){if(k.g==='kb')return k.lv&&s.rd.lvl<k.lv?`Нужно бюро ${k.lv}-го уровня («${RD_LV[k.lv]}»)`:'';
   const lv=k.lv||1;return (s.rdept||0)<lv?`Нужен гоночный отдел: «${RDEPT[lv].name}»`:'';}
-function kitBuy(s,id){const k=KIT_BY[id];if(!k||kitHas(s,id)||k.y>s.y||kitNeed(s,k))return false;const c=kitCost(s,k);if(s.cash<c)return false;
+function kitBuy(s,id){const k=KIT_BY[id];if(!k||kitHas(s,id)||k.y>s.y||kitNeed(s,k))return false;const c=kitCost(s,k);if(noPay(s,c))return false;
   s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.4;s.kit=s.kit||{};s.kit[id]=mi(s);
   addLog(`${k.g==='kb'?'Конструкторское бюро':'Гоночная команда'}: ${k.name} (${money(c)}). ${k.txt}.`,'good');
   try{if(typeof managerPlan==='function'&&managerPlan.c)managerPlan.c.clear();}catch(_){errQuiet(_);}
@@ -62,6 +62,6 @@ function kitHTML(s,g){if(!s||s.mode==='racer')return '';const L=KIT[g],own=kitOw
   if(!own.length&&!now.length&&!next)return '';const key='kit'+g,op=typeof isOpen==='function'?isOpen(key,false):true;
   const head=`${g==='kb'?'Оснащение бюро':'Оснащение команды'} · ${own.length} из ${L.length}`,sub=[now.length?`можно купить ${now.length}${now.length?' — от '+money(Math.min(...now.map(k=>kitCost(s,k)))):''}`:'',own.length?`содержание ${money(kitUpkeep(s,g))} в месяц`:'',!now.length&&next?`дальше — ${next.name.toLowerCase()} (${next.y})`:''].filter(Boolean).join(' · ');
   const body=(own.length?`<div class="kit-own">${own.map(k=>`<div>✓ <b>${esc(k.name)}</b> — ${esc(k.txt.charAt(0).toLowerCase()+k.txt.slice(1))}</div>`).join('')}</div>`:'')+
-    now.map(k=>{const c=kitCost(s,k),n=kitNeed(s,k);return `<div class="kit-row"><div><h3>${esc(k.name)}</h3><p class="small">${esc(k.txt)}.</p><p class="small muted">${esc(k.note)} Содержание ${money(kitUp(s,k))} в месяц.</p>${n?`<p class="small warn">${esc(n)}.</p>`:''}</div><button class="btn sm" data-act="kitBuy" data-k="${k.id}" ${n||s.cash<c?'disabled':''}>${money(c)}</button></div>`;}).join('')+
+    now.map(k=>{const c=kitCost(s,k),n=kitNeed(s,k);return `<div class="kit-row"><div><h3>${esc(k.name)}</h3><p class="small">${esc(k.txt)}.</p><p class="small muted">${esc(k.note)} Содержание ${money(kitUp(s,k))} в месяц.</p>${n?`<p class="small warn">${esc(n)}.</p>`:''}</div><button class="btn sm" data-act="kitBuy" data-k="${k.id}" ${n||noPay(s,c)?'disabled':''} ${crAttr(s,c)}>${money(c)}</button></div>`;}).join('')+
     (next?`<p class="small muted" style="margin-top:6px">Дальше по эпохе: ${esc(next.name)} — с ${next.y} года.</p>`:'');
   return `<div style="margin-top:12px">${fold(key,head,body,false,sub)}</div>`;}

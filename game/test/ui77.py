@@ -2,6 +2,9 @@
 # python3 game/test/ui77.py [папка для снимков]
 from playwright.sync_api import sync_playwright
 import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import GAME_URL
+import os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/ui77'
 os.makedirs(OUT,exist_ok=True)
@@ -15,7 +18,7 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':412,'height':860},device_scale_factor=2)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false,gfx:'2d'}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')")
-    pg.goto('file://'+ROOT+'/docs/index.html');pg.wait_for_timeout(600)
+    pg.goto(GAME_URL);pg.wait_for_timeout(600)
     CK(pg.evaluate("()=>GAME_VER").startswith('0.7'),'игра открылась')
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=de]');pg.click('[data-act=pion][data-v=custom]');pg.wait_for_timeout(100)
     CK(pg.locator('[data-act=sorigin]').count()==0,'1895 год: выбора происхождения нет')

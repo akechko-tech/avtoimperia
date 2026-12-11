@@ -41,7 +41,7 @@ function formulaDonor(s,y){const c=formulaCar(s,y),L=formulaDonors(s);if(!L.leng
 function formUpBusy(s){return rdActive(s).find(p=>p.kind==='formup')||null;}
 function formUpCost(pj,s){return Math.max(50,Math.round(formRdCost(pj,s||G)*0.25/50)*50);}
 function formUpPreview(s){const F=formulaAt(s.y),c=formulaCar(s);if(!F||!c)return null;const lv=c.lv||0,pj={kind:'formup',id:'formup-'+F.id+'-'+(lv+1),ck:'c',cat:'Формульная машина',name:`${formulaName(s,F)}: доводка ${lv+1}`,need:8,yrs:0,pc:3000*cpi(s),f:F.id},cost=rdCost(pj,s);
-  let why='';if(lv>=FORM_LV_MAX)why='машина доведена до предела этой формулы';else if(formUpBusy(s))why='доводка уже идёт';else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(s.cash<cost)why='не хватает '+money(cost-s.cash);
+  let why='';if(lv>=FORM_LV_MAX)why='машина доведена до предела этой формулы';else if(formUpBusy(s))why='доводка уже идёт';else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(noPay(s,cost))why='не хватает '+money(cost-s.cash);
   return {F,pj,cost,lv,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};}
 function formUpStart(s){const P=formUpPreview(s);if(!P||P.why)return false;return rdBegin(s,P.pj);}
 function formUpDone(s,pj){const c=s.formula&&s.formula[pj.f],F=FORMULAS.find(x=>x.id===pj.f);if(!c||!F)return;c.lv=Math.min(FORM_LV_MAX,(c.lv||0)+1);try{xpAdd(s,'eng',1);xpAdd(s,'aero',1);}catch(_){errQuiet(_);}
@@ -49,7 +49,7 @@ function formUpDone(s,pj){const c=s.formula&&s.formula[pj.f],F=FORMULAS.find(x=>
 function formRdCost(pj,s){s=s||G;return Math.max(Math.round(ownRdCost(pj,s)*2/50)*50,Math.round(bizRev(s)*0.004/50)*50);}
 function formPreview(s,id){const F=FORMULAS.find(x=>x.id===id);if(!F)return null;const pj={kind:'form',id:'form-'+F.id,ck:'c',cat:'Формульная машина',name:'Формульная машина: '+F.n,need:20,yrs:0,pc:3000*cpi(s),f:F.id},cost=rdCost(pj,s);
   let why='';if((s.rdept||0)<2)why='нужна заводская гоночная команда (гоночный отдел 2-й ступени)';else if(!s.models.some(m=>!isMoto(m)&&!isTruck(m)&&(m.status==='prod'||m.status==='sale')))why='нужна своя легковая модель в серии — мотор и узлы берут с неё';
-  else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(s.cash<cost)why='не хватает '+money(cost-s.cash);
+  else if(rdActive(s).length>=rdSlots(s))why='бюро занято — освободите место для проекта';else if(noPay(s,cost))why='не хватает '+money(cost-s.cash);
   return {F,pj,cost,mo:Math.max(1,Math.ceil(pj.need/Math.max(0.1,rdPoints(s)))),why};}
 function formStart(s,id){const P=formPreview(s,id);if(!P||P.why||formBusy(s,id)||(s.formula&&s.formula[id]))return false;return rdBegin(s,P.pj);}
 function formDone(s,pj){const F=FORMULAS.find(x=>x.id===pj.f);if(!F)return;s.formula=s.formula||{};s.formula[F.id]={y:s.y,m:s.m};try{xpAdd(s,'eng',4);xpAdd(s,'aero',3);}catch(_){errQuiet(_);}

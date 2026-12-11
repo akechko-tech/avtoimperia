@@ -52,8 +52,8 @@ const LEGENDS2000={
     {id:'tt_l312',name:'Tata-Mercedes-Benz',y:1954,kind:'truck',d:{e:'e70',g:'g7',c:'c5',k:'k4',b:'b8',w:'w8'},rep:4,wiki:'Tata Motors',fx:{appeal:1.2,ch:{rel:1.1}},t:'Tata-Mercedes-Benz (ноябрь 1954 года): дизельный грузовик на три–пять тонн из Джамшедпура — рабочая лошадь независимой Индии.'},
     {id:'tt_indica',name:'Indica',y:1998,kind:'people',d:{e:'e60',g:'g10',c:'c16',k:'k8',b:'b84',w:'w14'},rep:6,wiki:'Tata Indica',fx:{appeal:1.2,cost:0.85},t:'Tata Indica (декабрь 1998 года): первая легковая машина, целиком созданная в Индии.'}],
   rao:[
-    {id:'faw_ca10',name:'«Цзефан»',y:1956,kind:'truck',d:{e:'e71',g:'g7',c:'c5',k:'k4',b:'b8',w:'w8'},rep:4,wiki:'Jiefang CA-30',fx:{appeal:1.2,cost:0.9},t:'«Цзефан» CA10 (июль 1956 года): четырёхтонный грузовик по образцу ЗИС-150 — его делали тридцать лет.'},
-    {id:'faw_hongqi',name:'«Хунци»',y:1958,kind:'lux',d:{e:'e25',g:'g11',c:'c14',k:'k4',b:'b32',w:'w11'},rep:5,wiki:'Hongqi (marque)',fx:{appeal:1.15,ch:{comf:1.06}},t:'«Хунци» — «Красное знамя» (1958): лимузин для руководителей страны.'}],
+    {id:'faw_ca10',name:'Цзефан',y:1956,kind:'truck',d:{e:'e71',g:'g7',c:'c5',k:'k4',b:'b8',w:'w8'},rep:4,wiki:'Jiefang CA-30',fx:{appeal:1.2,cost:0.9},t:'«Цзефан» CA10 (июль 1956 года): четырёхтонный грузовик по образцу ЗИС-150 — его делали тридцать лет.'},
+    {id:'faw_hongqi',name:'Хунци',y:1958,kind:'lux',d:{e:'e25',g:'g11',c:'c14',k:'k4',b:'b32',w:'w11'},rep:5,wiki:'Hongqi (marque)',fx:{appeal:1.15,ch:{comf:1.06}},t:'«Хунци» — «Красное знамя» (1958): лимузин для руководителей страны.'}],
   lamborghini:[
     {id:'lb_350',name:'350 GT',y:1963,kind:'sport',d:{e:'e34',g:'g10',c:'c17',k:'k7',b:'b35',w:'w12'},rep:5,wiki:'Lamborghini 350 GT',fx:{appeal:1.2,ch:{perf:1.06,comf:1.06}},t:'Lamborghini 350 GT: первая машина марки — тише и удобнее Ferrari.'},
     {id:'lb_miura',name:'Miura',y:1966,kind:'sport',d:{e:'e34',g:'g10',c:'c18',k:'k9',b:'b73',w:'w12'},rep:9,wiki:'Lamborghini Miura',fx:{appeal:1.35,ch:{perf:1.1}},t:'Lamborghini Miura (Женева, 1966): V12 поперёк за сиденьями — первый суперкар.'},

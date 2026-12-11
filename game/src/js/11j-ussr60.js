@@ -45,8 +45,9 @@ const SU_EV=[
   {id:'snh',y:1957,m:4,title:'Совнархозы',deck:'Май 1957 года: министерства упразднены',text:'Промышленностью теперь управляют совнархозы — советы народного хозяйства по областям. Задание «{co}» даёт Московский совнархоз: план тот же, начальник новый.'},
   {id:'p7',y:1959,m:1,title:'Семилетка',deck:'1959–1965 годы',text:'Вместо шестой пятилетки — семилетний план. Горьковский завод с 1957 года выпускает «Волгу».'}];
 function suCheck(s){if(!s||!s.soviet||s.country!=='ru'||s.over||s.y<1931)return;s.soviet.ev=s.soviet.ev||{};const t=w2T(s);
-  if(s.m===0&&(s.soviet.plan||0)<s.y){suYear(s);if(s.over)return;s.soviet.plan=s.y;suPlan(s);}
-  suPlanFollow(s);
+  // 0.80 (8.48): план года по каждой модели, приговор и перевод задания ведёт 11p-plan80.js (planTick80) — здесь остаются события страны
+  if(!s.plan80){if(s.m===0&&(s.soviet.plan||0)<s.y){suYear(s);if(s.over)return;s.soviet.plan=s.y;suPlan(s);}
+  suPlanFollow(s);}
   SU_EV.forEach(E=>{if(!s.soviet)return;if(t===ymT([E.y,E.m])&&!s.soviet.ev[E.id]){s.soviet.ev[E.id]=1;if(E.run)E.run(s);pushEvent({kicker:'СССР',own:1,noArt:1,sad:E.sad,title:E.title,deck:E.deck,text:E.text.replace(/\{co\}/g,s.company)});}});}
 // 0.60, этап 13 (замер этапа 8): план года — на машину завода, а не на одну модель. Сменили модель — задание переходит на преемницу
 // того же рода (грузовик, легковая, мотоцикл); раньше в годы смены модели план срывался на треть — 40%

@@ -73,7 +73,9 @@ with sync_playwright() as p:
     if loaded:
         air = js("""(()=>{const me=FL.me,M=FL.mi,gy=FW.S.A?FW.S.A.y:0;FLY.thrT=1;for(let i=0;i<120*90&&(me.gnd||me.p[1]-gy<500);i++){flAuto(me,{hdg:flHdg(me),alt:gy+650,thr:1});flStep(me,1/120);FL.t+=1/120;}return Math.round(me.p[1]-gy)+' м, '+(me.gnd?'на земле':'в воздухе')+(me.crash?' РАЗБИТ':'');})()"""); pg.wait_for_timeout(1200)
         ok('в воздухе' in air and 'РАЗБИТ' not in air, 'взлетели: ' + air)
-        PUT = """const me=FL.me,M=FL.mi,f=M.foes[0],g=M.foes[1];const put=(a,fw,rt,up,hd)=>{a.p=[me.p[0]+me.fw[0]*fw+me.rt[0]*rt,me.p[1]+up,me.p[2]+me.fw[2]*fw+me.rt[2]*rt];const o=flCraft(a.md,tNow(G),{rnd:()=>0.3});flPlace(o,a.p[0],a.p[2],flHdg(me)+hd,{h:a.p[1],v:me.V,thr:1});
+        # 0.80 (2.5): метки считаются по матрице последнего нарисованного кадра — под нагрузкой кадр мог не успеть за самолётом
+        # («мигание стрелки» через раз). Перед расстановкой врагов рисуем три кадра с камерой, догнавшей самолёт.
+        PUT = """try{for(let i=0;i<3;i++){const cam=flyCam(0.6);fwRender(cam,flyItems(cam),0.016);}}catch(_){}const me=FL.me,M=FL.mi,f=M.foes[0],g=M.foes[1];const put=(a,fw,rt,up,hd)=>{a.p=[me.p[0]+me.fw[0]*fw+me.rt[0]*rt,me.p[1]+up,me.p[2]+me.fw[2]*fw+me.rt[2]*rt];const o=flCraft(a.md,tNow(G),{rnd:()=>0.3});flPlace(o,a.p[0],a.p[2],flHdg(me)+hd,{h:a.p[1],v:me.V,thr:1});
             ['p','v','fw','rt','up','q','w'].forEach(k=>{if(o[k]!==undefined)a[k]=Array.isArray(o[k])?o[k].slice():o[k];});a.ai.st='attack';};"""
         # враг впереди, второй — далеко справа за краем экрана
         r = json.loads(js("(()=>{" + PUT + """put(f,230,6,4,0);put(g,-300,2500,100,0);flyFoeMarks();const W=document.querySelector('.f-foes'),E=[...W.querySelectorAll('.f-foe')].filter(e=>!e.hidden);

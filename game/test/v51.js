@@ -105,14 +105,16 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   const E=ENGINES.filter(e=>!e.moto&&e.id!==md.e)[0],B=BODIES.filter(b=>!b.truck&&!b.moto&&b.id!==md.b)[0];
   const n1={...nw,e:E.id};CK(near(retoolNovelty(n1,G),0.35),'новый мотор — 35 % новизны');const n2={...nw,e:E.id,b:B.id};CK(near(retoolNovelty(n2,G),0.55),'мотор и кузов — 55 %');
   const full={...nw,e:'_e',c:'_c',b:'_b',g:'_g',k:'_k',w:'_w'};CK(near(retoolNovelty(full,G),1),'всё новое — 100 %');
-  const nP={...n1,status:'prod',vol:8000},t1=toolingCost(nP,G),sh=retoolShare(nP,G);CK(sh>0.5&&sh<=1&&t1===Math.round(0.18*40e6*0.35*sh/100)*100&&t1>1e6,'новый мотор на заводе в $40 млн: $'+t1+' при '+Math.round(sh*100)+' % мощностей (база $'+toolingBase(n1,G)+')');
-  const tS=toolingCost({...n1,status:'prod',vol:100},G);CK(tS<t1&&tS>=Math.round(0.18*40e6*0.35*0.1/100)*100,'малая серия — меньше, но не ниже десятой доли: $'+tS);
+  // 0.80 (ТЗ 8.34): оснастка — от цены мощностей под выпуск этой модели (выпуск × трудоёмкость × цена места в цехе), а не от стоимости всего завода
+  const nP={...n1,status:'prod',vol:3000},uN=toolingUnits(nP,G),t1=toolingCost(nP,G);CK(uN>0&&uN<=capEff(G)&&t1===Math.max(toolingBase(nP,G),Math.round(0.18*retoolTechK(G)*capUnitCost(G)*uN*0.35/100)*100)&&t1>toolingBase(n1,G)*20,'новый мотор, выпуск 3 000 в месяц: $'+t1+' — 18 % цены занятых мощностей × новизна 35 % (база $'+toolingBase(n1,G)+')');
+  const tS=toolingCost({...n1,status:'prod',vol:100},G);CK(tS<t1/10&&tS>=toolingBase(n1,G),'малая серия — во столько же раз меньше, «десятой доли завода» больше нет: $'+tS);
+  G.plantVal=400e6;CK(toolingCost(nP,G)===t1,'стоимость всего завода (склады, другие цеха, отделения) оснастку модели не меняет');G.plantVal=40e6;
   G.models=[{...m0,status:'off'}];CK(near(retoolNovelty(n1,G),1),'снятая модель оснастку не бережёт');
   // настоящая смена модели в ходе месяца: деньги списаны, в журнале — переоснащение
   newGame('custom','us','Тест','normal','Первая');G.helper=null;G.pending=[];for(let k=0;k<8;k++){G.pending=[];step();}
-  const a=G.models.find(m=>m.status==='prod');if(a){G.plantVal=30e6;G.cash=20e6;const E2=ENGINES.filter(e=>!e.moto&&e.id!==a.e&&(e.y||1895)<=G.y)[0]||ENGINES[1];
+  const a=G.models.find(m=>m.status==='prod');if(a){G.plantVal=30e6;G.cash=20e6;G.cap=5000;a.vol=3000;const E2=ENGINES.filter(e=>!e.moto&&e.id!==a.e&&(e.y||1895)<=G.y)[0]||ENGINES[1];
     const b={...a,id:G.nextId++,name:'Новая',e:E2.id,status:'dev',devLeft:1,launched:0,stock:0,made:0,totalSold:0,vol:0};G.models.push(b);const c0=G.cash;G.pending=[];step();
-    CK(b.status==='prod'&&G.last.tool>=Math.round(0.18*30e6*0.35*0.1/100)*100,'запуск в серию: оснастка в отчёте месяца $'+G.last.tool);CK(G.log.some(l=>/завод переоснащён под новые узлы/.test(l.t||l.text||l.msg||JSON.stringify(l))),'в журнале — «завод переоснащён под новые узлы»');}
+    CK(b.status==='prod'&&G.last.tool>toolingBase(b,G)*1.5&&G.last.tool>=Math.round(0.18*capUnitCost(G)*toolingUnits(b,G)*0.35/100)*100*0.8,'запуск в серию: оснастка в отчёте месяца $'+G.last.tool);CK(G.log.some(l=>/завод переоснащён под новые узлы/.test(l.t||l.text||l.msg||JSON.stringify(l))),'в журнале — «завод переоснащён под новые узлы»');}
   else CK(false,'нет модели в серии для проверки запуска');}
 // 14. советник: расширять бюро — когда новая ступень по силам; сократить — когда содержание съедает прибыль
 {Math.random=(()=>{let a=7;return()=>{a=(a*16807)%2147483647;return a/2147483647;};})();newGame('custom','fr','Тест','normal','Первая');G.helper={on:1};
@@ -1070,7 +1072,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     CK(!tipCanHide({p:95,icon:'💰',text:'Касса в минусе'})&&!tipCanHide({p:97,icon:'✉',text:'Вызов'})&&tipCanHide({p:46,icon:'🏢',text:'x'}),'тревогу о кассе и предложение скрыть нельзя');
     s.tipHide={};}
   // совет «к модели» возвращает адрес её карточки: второе нажатие — уже на ней
-  {const f=String(adviceList).replace(/\s+/g,' ');CK(f.indexOf("return 'mdc'+mine.id")>0&&f.indexOf("return 'mdc'+w.md.id")>0,'советы «К цене модели» и «К модели» ведут на карточку этой модели');}
+  {const f=String(adviceList.orig||adviceList).replace(/\s+/g,' ');   /* 0.80: поверх списка советов — обёртка плановой экономики; текст самой функции — в orig */CK(f.indexOf("return 'mdc'+mine.id")>0&&f.indexOf("return 'mdc'+w.md.id")>0,'советы «К цене модели» и «К модели» ведут на карточку этой модели');}
   // подразделы вкладок (0.60, правка автора 23 ноября: «Завод», «Модели», «Гонки» — снова одна страница; у «Империи» — два подраздела)
   s.ui={};CK(!SUB51.plant&&!SUB51.models&&!SUB51.race&&subSel(s,'plant')===''&&Object.keys(SUB51).join()==='log'&&SUB51.log.bar.length===2&&subSel(s,'log')==='emp','подразделы: «Завод», «Модели», «Гонки» листаются целиком; «Империя» — два подраздела');
   subSet(s,'log','film');CK(subSel(s,'log')==='film','выбор запоминается');subSet(s,'log','нет такого');CK(subSel(s,'log')==='emp','неизвестный подраздел — как по умолчанию');

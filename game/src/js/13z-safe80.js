@@ -20,6 +20,7 @@ function stepCheck(s){if(!s)return [];const bad=[],fix=(o,k,what)=>{const v=o[k]
   (s.models||[]).forEach(m=>{fix(m,'stock','склад «'+m.name+'»');fix(m,'backlog','заказы «'+m.name+'»');if(typeof m.price==='number'&&!isFinite(m.price)){bad.push('цена «'+m.name+'» = '+m.price);m.price=0;}});
   if(bad.length)errNote(new Error(bad.join('; ')),'проверка после хода');return bad;}
 {const step0=step;step=function(){const s=G;
+    if(arguments.length)return step0.apply(this,arguments);   /* ход месяца зовут без аргументов; с аргументами — чужая функция с тем же именем (проверка reverse.js объявляет свою step) */
     if(!s||s.mode==='racer'||s.over||(s.pending&&s.pending.length))return step0();
     let snap=null;if(STEP_SNAP){try{snap=JSON.stringify(s);}catch(e){errQuiet(e);}}
     try{const r=withSeed(s,step0);stepCheck(G);return r;}

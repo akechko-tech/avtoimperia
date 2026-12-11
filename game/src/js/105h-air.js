@@ -147,14 +147,14 @@ function airOnly(s){return airOn(s)&&!lineOn(s,'car')&&!lineOn(s,'moto');}
 function airInit(s){if(!s.air)s.air={lv:0,cap:0,capB:[],wk:0,wkAuto:true,models:[],nid:1,fame:8,rd:[],tech:{},orders:[],rec:{},ev:{},wins:0,prizes:0,made:0,sold:0,line:1,pil:[],hist:[],lastQ:{},y:{sold:0,rev:0}};return s.air;}
 function airShopCost(s){return Math.round(AIRSHOP.c*cpi(s)/100)*100;}
 function airShopCan(s){return !airOn(s)&&!(s.air&&s.air.b)&&tNow(s)>=AIRSHOP.y&&!s.soviet;}
-function airShopStart(s){if(!airShopCan(s))return false;const c=airShopCost(s);if(s.cash<c)return false;const A=airInit(s);s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.6;
+function airShopStart(s){if(!airShopCan(s))return false;const c=airShopCost(s);if(noPay(s,c))return false;const A=airInit(s);s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.6;
   const mo=Math.max(2,Math.round(AIRSHOP.mo*(DIF().build??1)));A.b={left:mo,t:mo};addLog(`Строим авиацех: ангар, стапели, швейная для полотна, стенд для мотора — ${money(c)}, ${mo} мес.`,'good');return true;}
 function airCapCost(s,k){const B=AIR_CAPB.find(b=>b.k===k);return Math.round(B.c*cpi(s)/100)*100;}
 function airCapCan(s,k){const B=AIR_CAPB.find(b=>b.k===k);return airOn(s)&&B&&tNow(s)>=B.y&&(s.air.capB||[]).length<3&&!(s.country==='de'&&airVersailles(tNow(s)));}
-function airCapStart(s,k){if(!airCapCan(s,k))return false;const B=AIR_CAPB.find(b=>b.k===k),c=airCapCost(s,k);if(s.cash<c)return false;s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.7;
+function airCapStart(s,k){if(!airCapCan(s,k))return false;const B=AIR_CAPB.find(b=>b.k===k),c=airCapCost(s,k);if(noPay(s,c))return false;s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.7;
   const mo=Math.max(1,Math.round(B.mo*(DIF().build??1)*(airWarOn(s.country,tNow(s))?0.75:1)));s.air.capB.push({k,left:mo,t:mo,add:B.add});addLog(`Авиацех: строим «${B.n}» — ${money(c)}, ${mo} мес.`);return true;}
 function airLineNext(s){const L=AIR_LINE[(s.air.line||1)+1];return L&&tNow(s)>=L.y?L:null;}
-function airLineStart(s){const L=airLineNext(s);if(!L||s.air.lineB)return false;const c=Math.round(L.c*cpi(s)/100)*100;if(s.cash<c)return false;s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.6;
+function airLineStart(s){const L=airLineNext(s);if(!L||s.air.lineB)return false;const c=Math.round(L.c*cpi(s)/100)*100;if(noPay(s,c))return false;s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.6;
   const mo=Math.max(1,Math.round(L.mo*(DIF().build??1)));s.air.lineB={lv:L.lv,left:mo,t:mo};addLog(`Авиацех: «${L.n}» — ${money(c)}, ${mo} мес.`);return true;}
 /* ---------- конструктор: доступные детали и проверка ---------- */
 // деталь доступна: по году (или своё изобретение раньше истории), в войну — без моторов врага (кроме лицензионных)
@@ -192,7 +192,7 @@ function airDevCost(s,d){const t=tNow(s),c=airCost(d,t,s,0);return Math.round((c
 function airNewModel(s,d,opt){const A=airInit(s),id=A.nid++;const md={id,name:(d.name||'').trim()||`Аэроплан ${id}`,role:d.role,f:d.f,m:d.m,e:d.e,n:d.n||1,c:d.c,g:d.g,p:d.p,a:d.a||'w0',k:d.k||'k1',w:d.w||'mid',
   paint:d.paint||'#d9cfb2',status:'dev',devLeft:0,devT:0,flown:0,vk:1,rk:1,price:0,plan:'auto',stock:0,made:0,sold:0,lastMade:0,lastSold:0,lastDem:0,fc:0,milRep:0,launched:null,born:mi(s)};
   Object.assign(md,opt||{});A.models.push(md);return md;}
-function airDesignStart(s,d){const E=airDesignErr(s,d);if(E.length)return false;const c=airDevCost(s,d);if(s.cash<c)return false;const A=airInit(s);
+function airDesignStart(s,d){const E=airDesignErr(s,d);if(E.length)return false;const c=airDevCost(s,d);if(noPay(s,c))return false;const A=airInit(s);
   if(airDevBusy(s)>=airDevSlots(s))return false;s.cash-=c;const mo=airDevMonths(s,d),md=airNewModel(s,d,{status:'dev',devLeft:mo,devT:mo,devCost:c});
   addLog(`Авиацех начал проект «${md.name}» (${AIR_ROLES[md.role].n.toLowerCase()}): ${money(c)} на чертежи и опытный образец, ${mo} мес.`);return md;}
 function airDevSlots(s){const A=s.air;return 1+((A.line||1)>=2?1:0)+(airWarOn(s.country,tNow(s))?1:0)+((A.cap||0)>=40?1:0);}
@@ -319,7 +319,7 @@ function airTestApply(s,md,P,kind,o){o=o||{};const A=s.air,t=tNow(s),st=airStats
 function airFlightNews(s,md,res){const ch=[];if(res.kind!=='crash'&&md.role!=='race'&&md.status==='proto')ch.push([`В серию (оснастка ${money(airToolCost(s,md))})`,'air:prod:'+md.id]);
   if(res.kind==='flaw')ch.push(['Доводка — месяц','air:fix:'+md.id]);ch.push(['Понятно','ok']);
   pushEvent({own:1,airId:md.id,kicker:'Первый полёт',title:res.kind==='crash'?`«${md.name}» разбит на испытаниях`:res.kind==='flaw'?`«${md.name}» летает — но не так, как задумано`:`«${md.name}» летает!`,deck:AIR_ROLES[md.role].n,text:res.text,choices:ch},true);}
-function airProdStart(s,md){if(!md||md.status!=='proto'||!md.flown)return false;const c=airToolCost(s,md);if(s.cash<c)return false;s.cash-=c;md.status='tool';md.toolLeft=1;md.toolCost=c;md.price=0;
+function airProdStart(s,md){if(!md||md.status!=='proto'||!md.flown)return false;const c=airToolCost(s,md);if(noPay(s,c))return false;s.cash-=c;md.status='tool';md.toolLeft=1;md.toolCost=c;md.price=0;
   addLog(`«${md.name}»: стапели и шаблоны для серии — ${money(c)}. Через месяц — первые серийные аэропланы.`);return true;}
 /* ---------- события авиацеха (из checkEvents) ---------- */
 const AIR_RIVAL_C={'Fokker E.III':'de','Albatros D.II':'de','Fokker D.VII':'de','Rumpler C.I':'de','Albatros B.II':'de','Gotha G.IV':'de','Junkers F 13':'de','Dornier Wal':'de',
@@ -403,7 +403,7 @@ function airResolve(s,key){const A=s.air;if(!A)return false;const [,cmd,id]=key.
 /* ---------- изобретения авиацеха ---------- */
 function airTechCost(s,T){return Math.round(T.c*cpi(s)*(1+Math.max(0,T.y-tNow(s))*0.25)*bn('airTech')/50)*50;}
 function airTechOpen(s){const t=tNow(s),A=s.air;return AIR_TECH.filter(T=>!A.tech[T.id]&&!(A.rd||[]).some(p=>p.id===T.id)&&T.y-t<=4&&T.y>t-0.01&&!(T.war&&!airWarOn(s.country,t)&&t<1915));}
-function airTechStart(s,id){const T=AIR_TECH.find(x=>x.id===id),A=s.air;if(!T||!airTechOpen(s).includes(T)||(A.rd||[]).length>=2)return false;const c=airTechCost(s,T);if(s.cash<c)return false;
+function airTechStart(s,id){const T=AIR_TECH.find(x=>x.id===id),A=s.air;if(!T||!airTechOpen(s).includes(T)||(A.rd||[]).length>=2)return false;const c=airTechCost(s,T);if(noPay(s,c))return false;
   s.cash-=c;A.rd=(A.rd||[]).concat({id,left:Math.max(2,Math.round(T.mo*bn('airDev'))),t:T.mo});addLog(`Авиацех: опытные работы «${T.n}» — ${money(c)}.`);return true;}
 /* ---------- старт пути «Авиатор» ---------- */
 function newAirGame(pioneer,country,company,diff,firstName){

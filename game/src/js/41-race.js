@@ -957,12 +957,8 @@ function startRace(setup){
 // Соперники: заводские команды своего года (те же, что и в зачёте сезона), с реальными пилотами
 function fieldTeams(rc,s,nTeam){
   const y=rc.y,intl=rc.c==='intl'||rc.major,host=COUNTRIES[rc.c]?rc.c:null;
-  let teams=RACE_TEAMS.filter(t=>t.from<=y&&t.to>=y&&!(t.gap&&y>=t.gap[0]&&y<=t.gap[1])&&!pkIs(t,s)&&(intl||t.c===host||(!host)));
-  // 0.60, этап 9: после 1929 года в Индианаполисе — американские машины; из европейцев — только те, кто туда ездил по истории (indy:[с,по])
-  if(rc.id==='indy'||rc.track==='board')teams=teams.filter(t=>t.c==='us'||(y<1930?t.str>=1.05:!!(t.indy&&y>=t.indy[0]&&y<=t.indy[1])));
-  // машины Индианаполиса (indyOnly) после 1929 года в другие гонки не ездят
-  else if(y>=1930)teams=teams.filter(t=>!t.indyOnly);
-  if(rc.t==='endurance'||rc.t==='rally'||rc.id==='mille')teams=teams.filter(t=>!['Miller','Duesenberg','Frontenac','Durant'].includes(t.n));
+  // 0.80 (8.51, п. 3): кто едет в эту гонку — одно правило teamRuns (43d2-duel80.js): годы, перерывы, «Индианаполис» (0.60, этап 9), виды гонок команды
+  let teams=RACE_TEAMS.filter(t=>teamRuns(t,rc)&&!pkIs(t,s)&&(intl||t.c===host||(!host)));
   teams.sort((a,b)=>b.str-a.str);
   if(/^gb\d/.test(rc.id)){const cnt={[s.country]:nTeam};teams=teams.filter(t=>['fr','de','uk','us','it'].includes(t.c)&&(cnt[t.c]=(cnt[t.c]||0)+1)<=3);}
   const want=clamp((rc.major?8:5)-nTeam+2,3,8),out=[];teams.forEach(t=>{if(out.length<want&&!out.some(p=>p.n===t.n))out.push(typeof botTeam==='function'?botTeam(s,t):t);});/* 0.41: команда бота сильнее на его бюджет гонок */

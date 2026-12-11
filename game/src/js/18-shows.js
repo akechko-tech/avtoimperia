@@ -52,7 +52,7 @@ const showMi=sh=>(sh.y-1895)*12+sh.m;
 function showFacts(sh,s){return (sh.alt&&sh.alt[s.pioneer])||sh.facts;}
 function showName(sh){return SHOW_HOST[sh.h].name+' '+sh.y;}
 // Приглашают на выставки дома, там, где есть дилеры, и на самые большие (Париж, Лондон, Нью-Йорк, Всемирная)
-function showRelevant(sh,s){const H=SHOW_HOST[sh.h];if(s.soviet&&H.c!==s.country)return false;return H.c===s.country||dealerCount(s,H.c)>0||H.w>=2.5;}
+function showRelevant(sh,s){const H=SHOW_HOST[sh.h];if((s.soviet||s.plan80)&&H.c!==s.country)return false;return H.c===s.country||dealerCount(s,H.c)>0||H.w>=2.5;}
 // Чужие выставки без своих дилеров зовут реже: не чаще раза в три года (Всемирная — всегда)
 function showAskOk(sh,s){const H=SHOW_HOST[sh.h];if(H.c===s.country||dealerCount(s,H.c)>0||sh.medals)return true;const t=(s.showAsk||{})[sh.h];return t===undefined||mi(s)-t>=34;}
 // 0.48 (отзыв: «три категории участия, расходы растут с масштабом компании»): малый стенд, большой стенд, павильон марки —
@@ -85,7 +85,7 @@ function showInvite(s,sh){const H=SHOW_HOST[sh.h],md=showModel(s),c1=standCost(s
     choices:[[`Павильон марки — ${money(c3)}`,'show3'],[`Большой стенд — ${money(c2)}`,'show2'],[`Малый стенд — ${money(c1)}`,'show1'],['Не участвовать','show0'],['Дальше пусть решает управляющий','showAuto']]},true);}
 function showBook(s,key){const id=s.showNow;s.showNow=null;const sh=SHOWS.find(x=>x.id===id);if(!sh)return;const e=s.shows[id]||(s.shows[id]={});
   if(key==='show0'){e.skip=1;addLog(`Вы не поехали на выставку: ${showName(sh)}.`);return;}
-  const tier=key==='show3'?3:key==='show2'?2:1,cost=standCost(sh,s,tier);if(s.cash<cost){e.skip=1;addLog(`Не хватило денег на стенд: ${showName(sh)}.`,'bad');pendingToasts.push('Не хватило денег на стенд');return;}
+  const tier=key==='show3'?3:key==='show2'?2:1,cost=standCost(sh,s,tier);if(noPay(s,cost)){e.skip=1;addLog(`Не хватило денег на стенд: ${showName(sh)}.`,'bad');pendingToasts.push('Не хватило денег на стенд');return;}
   s.cash-=cost;e.tier=tier;e.big=tier>=2?1:0;e.cost=cost;e.inv=0;addLog(`${tier===3?'Снят павильон марки':tier===2?'Снят большой стенд':'Снят малый стенд'}: ${showName(sh)} (${money(cost)}).`,'good');pendingToasts.push((tier===3?'🏛 Павильон марки на выставке: ':'🏛 Стенд на выставке: ')+SHOW_HOST[sh.h].name);}
 // День выставки: проверка в пути (Париж 1898), заказы, дилеры, интерес покупателей, медали; газета об итогах
 function showRun(s,sh,e){e.done=1;const H=SHOW_HOST[sh.h],c=H.c,home=c===s.country,md=(m0=>m0&&!milOnly(m0)?m0:null)(s.models.find(m=>m.id===e.md))||showModel(s);if(!md)return;

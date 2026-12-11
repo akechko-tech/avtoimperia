@@ -101,11 +101,23 @@ const LEG_NAMES={scale:'Масштаб',market:'Рынок',innov:'Иннова�
 // марка из истории, которую в этой партии основали вы (играя за Генри Форда, соревнуетесь и с «историческим Ford» — тем, что был на самом деле)
 const LEG_TWIN={ford:'Ford',benz:'Mercedes-Benz',renault:'Renault',peugeot:'Peugeot',bugatti:'Bugatti',agnelli:'FIAT',morris:'Morris',durant:'General Motors',rolls:'Rolls-Royce'};
 function legacyTable(s){
-  const me=playerLegacy(s),tw=s.brandRef?s.brandRef.n:LEG_TWIN[s.pioneer];const air=typeof airOnly==='function'&&airOnly(s);const rows=(air?AIR_HIST_CO:HIST_CO).map(h=>({n:h.n===tw?'исторический '+h.n:h.n,c:h.c,p29:histBestYear(h),val:h.val,note:h.note,L:histLegacy(h)}));if(!air)eraExtra().forEach(r=>rows.push(r));
+  const me=playerLegacy(s),tw=s.brandRef?s.brandRef.n:LEG_TWIN[s.pioneer];const air=typeof airOnly==='function'&&airOnly(s),late=!air&&typeof legacyRows80==='function'&&gameStartY(s)>1929;const rows=late?legacyRows80(s,tw):(air?AIR_HIST_CO:HIST_CO).map(h=>({n:h.n===tw?'исторический '+h.n:h.n,c:h.c,p29:histBestYear(h),val:h.val,note:h.note,L:histLegacy(h)}));if(!air&&!late)eraExtra().forEach(r=>rows.push(r));
   rows.push({n:s.company,c:s.country,you:1,p29:s.peak.year||0,val:companyValue(s),L:me});
   rows.sort((a,b)=>b.L.total-a.L.total);return {rows,me,place:rows.findIndex(r=>r.you)+1};
 }
+/* 0.80 (8.43, п. 7): герой, начавший после 1929 года, сравнивается с марками своего времени — теми, что работали в его годы, и со всеми
+   марками своей страны (раньше Тата 1954 года стоял в ряду с Bugatti, Duesenberg и Delage и их лучшими годами до 1929-го).
+   Очки марки — итог всей её истории в игре (среза «на год конца партии» в данных нет — это сказано под таблицей). */
+function legacyRows80(s,tw){const C=typeof HIST_ERA_DATA!=='undefined'&&HIST_ERA_DATA&&HIST_ERA_DATA.co,y0=gameStartY(s),y1=Math.max(y0,s.y),rows=[],seen={};if(!C)return rows;
+  const bad=n=>/^Импорт|^Новые заводы|и другие$|^Ввоз/.test(n);
+  HIST_CO.forEach(h=>{const e=eraCo(h.n);seen[coKey(h.n)]=1;if(!e||e.l<y0||e.f>y1)return;rows.push({n:h.n===tw?'исторический '+h.n:h.n,c:h.c,p29:histBestYear(h),val:h.val,note:h.note,L:histLegacy(h)});});
+  for(const n in C){if(seen[n]||bad(n))continue;const v=C[n],age=v[8]-v[7];if(age<5||v[8]<y0||v[7]>y1)continue;
+    rows.push({n:n===tw?'исторический '+n:n,c:v[9],p29:v[10],val:v[5],era:1,note:v[7]+'–'+v[8]+' · '+((COUNTRIES[v[9]]||{}).name||'мир'),L:legacyParts({peak:v[1]/LEG_HP,cum:v[0]/LEG_HP,shareYrs:v[2],abroad:v[3],firsts:v[6],techs:8,sportPts:v[4],val:v[5],rep:60,age,legend:0})});}
+  rows.sort((a,b)=>b.L.total-a.L.total);const home=rows.filter(r=>r.c===s.country).slice(0,14),rest=rows.filter(r=>r.c!==s.country).slice(0,Math.max(10,30-home.length));
+  return home.concat(rest);}
+function bustOf(s){return s&&s.over&&(s.bust||(s.cash<-debtLimit(s)?{t:mi(s)}:null));}
 function legacyTitle(t){if(G&&typeof airOnly==='function'&&airOnly(G))return airLegacyTitle(t);
+  {const B=bustOf(G);if(B)return [`«${G.company}» закрыта ${miDateIn(B.t)}`,`Банкротство ${miDateIn(B.t)}${B.why?': '+B.why:': долги превысили то, что готовы были ждать кредиторы'}. Марка осталась в истории такой, какой успела стать.`];}
   const me=t.me,cats=['scale','market','innov','sport','capital','brand'],norm=LEG_MAX;
   const top=cats.slice().sort((a,b)=>me[b]/norm[b]-me[a]/norm[a])[0];
   if(t.place===1)return ['Величайшая автоимперия эпохи','Ни одна настоящая компания эпохи не оставила такого следа.'];
@@ -121,10 +133,10 @@ function legacyTitle(t){if(G&&typeof airOnly==='function'&&airOnly(G))return air
 function finalResults(s,show){
   const t=legacyTable(s),[title,sub]=legacyTitle(t);
   s.final={place:t.place,total:Math.round(t.me.total),title};
-  if(!s.fameSaved){s.fameSaved=1;fameAdd({company:s.company,pioneer:s.pioneer,country:s.country,diff:s.diff,score:Math.round(t.me.total),place:t.place,title,year:s.y,from:gameStartY(s),sold:totalSold(s),bankrupt:!!(s.cash<-debtLimit(s))});}
+  if(!s.fameSaved){s.fameSaved=1;fameAdd({company:s.company,pioneer:s.pioneer,country:s.country,diff:s.diff,score:Math.round(t.me.total),place:t.place,title,year:s.y,from:gameStartY(s),sold:totalSold(s),bankrupt:!!bustOf(s)});}
   const text=`${sub}\nКомпания «${s.company}» заняла ${t.place}-е место среди ${t.rows.length} ${plural(t.rows.length,'автомобильной компании','автомобильных компаний','автомобильных компаний')} эпохи. Очки наследия: ${Math.round(t.me.total)}.\nПродано машин: ${totalSold(s).toLocaleString('ru-RU')}. Лучший год: ${fmtN(s.peak.year||0)} машин. Побед в гонках: ${s.raceLog.filter(x=>x.place===1).length}. Титулов: ${(s.titles||[]).length}. Первенств: ${Object.keys(s.firsts||{}).length}. Стоимость компании: ${money(companyValue(s))}.`;
   if(show){openFinal();return;}
-  s.pending.push({title:'Итоги эпохи: '+title,deck:`«${s.company}» встречает ${s.y} год`,text,paper:true,choices:[['Сравнить с историей','final']]});
+  s.pending.push({title:(bustOf(s)?'Итоги: ':'Итоги эпохи: ')+title,deck:bustOf(s)?`${gameStartY(s)}–${s.y}`:`«${s.company}» встречает ${s.y} год`,text,paper:true,choices:[['Сравнить с историей','final']]});
 }
 /* ---------- 0.26: наследие в людях — каждая N-я семья, фирма, лимузин, спортивная машина ---------- */
 // Ваши машины на дорогах по классам (все страны игры): прибавились проданные, ушли старые

@@ -2,6 +2,9 @@
 # python3 game/test/ui_accept60.py
 from playwright.sync_api import sync_playwright
 import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import GAME_URL
+import os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ok=0;bad=0
 def CK(c,m):
@@ -13,7 +16,7 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':412,'height':860},device_scale_factor=1)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')")
-    pg.goto('file://'+ROOT+'/docs/index.html');pg.wait_for_timeout(500)
+    pg.goto(GAME_URL);pg.wait_for_timeout(500)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=de]');pg.click('[data-act=pion][data-v=custom]');pg.wait_for_timeout(100)
     pg.click('[data-act=syear][data-v="1924"]');pg.wait_for_timeout(100);pg.click('[data-act=startgame]');pg.wait_for_timeout(1200)
     # восемь месяцев игры, затем полгода убытка в отчётах

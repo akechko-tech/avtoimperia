@@ -58,7 +58,7 @@ function trOpenList(s){const t=mi(s),out=[];TRIALS.forEach(T=>{if(s.y<T.y0||s.y>
     out.push({T,at,key,ent:E||null,best:trBest(s,T.grp,T.c),fee:trFee(s,T)});});return out;}
 // 0.60, правки 28.11: конкурсы, запись на которые откроется в ближайшие n месяцев (для совета заранее и карточки)
 function trSoonList(s,n){const t=mi(s),out=[];TRIALS.forEach(T=>{if(!trSells(s,T.c))return;for(const y of [s.y,s.y+1]){if(y<T.y0||y>T.y1)continue;const at=trWhen(T,y);if(at-t<=TR_OPEN||at-t>TR_OPEN+n)continue;out.push({T,y,at,best:trBest(s,T.grp,T.c)});break;}});return out.sort((a,b)=>a.at-b.at);}
-function trialEnter(s,id,mdId){const o=trOpenList(s).find(x=>x.T.id===id);if(!o||o.ent)return false;const md=mdId!=null?s.models.find(m=>m.id===mdId):o.best&&o.best.m;if(!md||s.cash<o.fee)return false;
+function trialEnter(s,id,mdId){const o=trOpenList(s).find(x=>x.T.id===id);if(!o||o.ent)return false;const md=mdId!=null?s.models.find(m=>m.id===mdId):o.best&&o.best.m;if(!md||noPay(s,o.fee))return false;
   s.cash-=o.fee;s.trials=s.trials||{};(s.trials.ent=s.trials.ent||{})[o.key]={md:md.id,fee:o.fee};addLog(`«${md.name}» заявлена: ${o.T.n} (${COUNTRIES[o.T.c].name}), ${MONTHS[o.T.m]} ${s.y}. Взнос ${money(o.fee)}.`);return true;}
 // соперники на конкурсе: марки страны (их сила — эталон вида и ход фирмы, если он есть)
 function trRivals(s,T){const out=[],c=T.c;
@@ -87,7 +87,7 @@ function trTestKind(md,s){if(trMil(md))return 'mil';const k=trKind(md);if(TR_GRP
 function trTestC(md,s,k){return k==='neb'?'us':s.country;}
 function trTestWhy(s,md){const k=trTestKind(md,s);if(!k)return 'этой технике испытания не нужны';if(!(md.status==='prod'||md.status==='sale'||md.status==='dev'))return 'модель не в серии и не в КБ';const c=trTestC(md,s,k);
   if((s.trials&&s.trials.q||[]).some(q=>q.md===md.id&&q.k===k))return 'испытания уже идут';const last=md.certT&&md.certT[c+':'+k];if(last!=null&&mi(s)-last<TR_RETEST)return `повторно — через ${TR_RETEST-(mi(s)-last)} мес.`;
-  if(k==='mil'&&typeof armyGone==='function'&&armyGone(c,s.y,s.m))return 'своей армии у страны сейчас нет';  if(k==='mil'&&isWar(s.y,s.m,c))return 'в войну армия берёт без испытаний';if(s.cash<trFee(s))return 'не хватает денег';return '';}
+  if(k==='mil'&&typeof armyGone==='function'&&armyGone(c,s.y,s.m))return 'своей армии у страны сейчас нет';  if(k==='mil'&&isWar(s.y,s.m,c))return 'в войну армия берёт без испытаний';if(noPay(s,trFee(s)))return 'не хватает денег';return '';}
 function trialTest(s,mdId){const md=s.models.find(m=>m.id===mdId);if(!md||trTestWhy(s,md))return false;const k=trTestKind(md,s),c=trTestC(md,s,k),fee=trFee(s);s.cash-=fee;s.trials=s.trials||{};(s.trials.q=s.trials.q||[]).push({md:md.id,k,c,at:mi(s)+(k==='neb'?2:3)});
   (md.certT=md.certT||{})[c+':'+k]=mi(s);addLog(`«${md.name}» отправлена на ${k==='neb'?'станцию испытаний тракторов (Небраска)':'полигон военного ведомства'}: итог через ${k==='neb'?2:3} мес. Взнос ${money(fee)}.`);return true;}
 // заказ за хороший итог испытаний: не меньше образца года — заказ тем больше, чем выше итог (и чем больше фирма); модель должна быть в серии
@@ -142,7 +142,7 @@ function openTrials(){const s=G,O=trOpenList(s),t=mi(s);
     ${O.length?O.map(o=>`<div class="race-item"><div class="row"><div><span class="mo">${COUNTRIES[o.T.c].name} · ${MONTHS[o.T.m]} ${s.y}</span><h3 style="margin-top:2px">${esc(o.T.n)}</h3></div><span class="pill ${o.ent?'good':'muted'}">${o.ent?'заявлены':'запись открыта'}</span></div>
       <p class="small muted" style="margin-top:4px">${esc(o.T.hist)}</p>
       ${o.ent?`<p class="small" style="margin-top:4px">Заявлена «${esc((s.models.find(m=>m.id===o.ent.md)||{}).name||'')}».</p>`:o.best?`<p class="small" style="margin-top:4px">Ваша лучшая машина — <b>«${esc(o.best.m.name)}»</b>: ${Math.round(o.best.sc*100)} к образцу года. Победителю — заказ и свидетельство${trSubOn(o.T,s.y)?` (покупателям — доплата казны, ${Math.round(o.T.sub*100)}% цены)`:''}.</p>
-        <button class="btn sm primary" style="margin-top:6px" data-act="trEnter" data-id="${o.T.id}" data-md="${o.best.m.id}" ${s.cash<o.fee?'disabled':''}>Заявить · ${money(o.fee)}</button>`:`<p class="small warn" style="margin-top:4px">Нужен ${TR_GRP[o.T.grp].n} в серии.</p>`}</div>`).join(''):'<p class="small muted" style="margin-top:8px">Сейчас запись на конкурсы закрыта.</p>'}
+        <button class="btn sm primary" style="margin-top:6px" data-act="trEnter" data-id="${o.T.id}" data-md="${o.best.m.id}" ${noPay(s,o.fee)?'disabled':''} ${crAttr(s,o.fee)}>Заявить · ${money(o.fee)}</button>`:`<p class="small warn" style="margin-top:4px">Нужен ${TR_GRP[o.T.grp].n} в серии.</p>`}</div>`).join(''):'<p class="small muted" style="margin-top:8px">Сейчас запись на конкурсы закрыта.</p>'}
     ${soon?`<div class="label" style="margin-top:10px">Конкурсы на ваших рынках</div>${soon}`:''}
     ${need?`<div class="label" style="margin-top:10px">Приёмка по заявке</div>${need}`:''}
     ${certs?`<div class="label" style="margin-top:10px">Свидетельства</div>${certs}`:''}`);}
@@ -150,7 +150,7 @@ function trialAdvice(s,add){if(s.mode==='racer')return;const t=mi(s);
   // 0.60, правки 28.11: в последний месяц записи совет выше; модели нет — что нужно (раньше совет молчал)
   trOpenList(s).forEach(o=>{if(o.ent)return;const last=trWhen(o.T,s.y)-t<=1,G2=TR_GRP[o.T.grp];
     if(!o.best){add(last?62:52,'🎖',`${o.T.n} (${COUNTRIES[o.T.c].name}, ${MONTHS_N[o.T.m]}): запись открыта${last?' — последний месяц':''}, а ${G2.n}а для заявки у вас нет. Победителю — заказ и свидетельство: нужен ${G2.n}.`,'Конструктор',()=>{openDesigner(o.T.grp==='farm'?'tractor':'truck');},'models');return;}
-    if(s.cash<o.fee)return;add(last?76:66,'🎖',`${o.T.n} (${COUNTRIES[o.T.c].name}, ${MONTHS_N[o.T.m]}): запись открыта${last?' — последний месяц':''}. «${o.best.m.name}» — ${Math.round(o.best.sc*100)} к образцу года; победителю — заказ и свидетельство.`,`Заявить · ${money(o.fee)}`,()=>{trialEnter(s,o.T.id,o.best.m.id);},'market');});
+    if(noPay(s,o.fee))return;add(last?76:66,'🎖',`${o.T.n} (${COUNTRIES[o.T.c].name}, ${MONTHS_N[o.T.m]}): запись открыта${last?' — последний месяц':''}. «${o.best.m.name}» — ${Math.round(o.best.sc*100)} к образцу года; победителю — заказ и свидетельство.`,`Заявить · ${money(o.fee)}`,()=>{trialEnter(s,o.T.id,o.best.m.id);},'market');});
   // заранее: запись откроется в ближайшие полгода
   trSoonList(s,6).forEach(o=>{const G2=TR_GRP[o.T.grp];add(34,'🗓',`${o.T.n} (${COUNTRIES[o.T.c].name}) — в ${MONTHS_P[o.T.m]} ${o.y}, запись за ${TR_OPEN} месяца. ${o.best?`Ваш лучший ${G2.n} — «${o.best.m.name}», ${Math.round(o.best.sc*100)} к образцу года.`:`${G2.n[0].toUpperCase()+G2.n.slice(1)}а у вас пока нет.`}`,o.best?'Испытания':'Конструктор',()=>{if(o.best)openTrials();else openDesigner(o.T.grp==='farm'?'tractor':'truck');},'models');});
   // в войну армия берёт военную технику без испытаний: если её нет — сказать

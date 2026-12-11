@@ -4,6 +4,7 @@
 #   python3 game/test/run_all.py v77 ui          — только наборы, в имени которых есть одно из слов
 #   python3 game/test/run_all.py --group model   — группа: model (node), browser (playwright), sweep (обход разделов)
 #   python3 game/test/run_all.py --jobs 1 --list — по одному; только показать список
+#   python3 game/test/run_all.py --frozen      — прогон на снимке: исходники и сборка копируются, правки во время прогона его не задевают
 # Вывод каждого набора — в game/test/out/<набор>.txt. Код возврата 1, если хоть один набор красный.
 # Набор красный, если: код возврата не ноль, вышло время или в выводе есть признак провала (ПРОВАЛ, FAIL, Traceback, «ошибок: N»).
 import os, re, subprocess, sys, time
@@ -49,18 +50,26 @@ def run(s):
 
 def main():
     a = sys.argv[1:]
-    jobs, group, only, show = 2, None, [], False
+    jobs, group, only, show, frozen = 2, None, [], False, False
     i = 0
     while i < len(a):
         if a[i] == '--jobs': jobs = int(a[i + 1]); i += 2
         elif a[i] == '--group': group = a[i + 1]; i += 2
         elif a[i] == '--list': show = True; i += 1
+        elif a[i] == '--frozen': frozen = True; i += 1
         else: only.append(a[i]); i += 1
     S = [s for s in suites() if (not group or s['group'] == group) and (not only or any(o in s['name'] for o in only))]
     if show:
         for s in S: print(s['group'].ljust(8), s['name'])
         print(len(S), 'наборов'); return 0
     os.makedirs(OUT, exist_ok=True)
+    if frozen:
+        # снимок: исходники — во временную папку (SRC читает harness.js), сборка — рядом с настоящей (чтобы открывались её файлы)
+        import shutil, tempfile
+        d = tempfile.mkdtemp(prefix='avt-src-'); shutil.copytree(os.path.join(ROOT, 'game', 'src', 'js'), os.path.join(d, 'js'))
+        run_html = os.path.join(ROOT, 'docs', '_run-%d.html' % os.getpid()); shutil.copyfile(os.path.join(ROOT, 'docs', 'index.html'), run_html)
+        os.environ['SRC'] = os.path.join(d, 'js'); os.environ['AVT_GAME'] = run_html
+        import atexit; atexit.register(lambda: (os.path.exists(run_html) and os.remove(run_html), shutil.rmtree(d, ignore_errors=True)))
     t0 = time.time()
     print('Прогон: %d наборов, по %d сразу' % (len(S), jobs), flush=True)
     res = []

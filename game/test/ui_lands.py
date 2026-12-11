@@ -2,6 +2,9 @@
 # python3 game/test/ui_lands.py [папка для снимков]
 from playwright.sync_api import sync_playwright
 import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import GAME_URL
+import os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SHOT=sys.argv[1] if len(sys.argv)>1 else ''
 ok=0;bad=0
@@ -16,11 +19,11 @@ with sync_playwright() as p:
         pg=b.new_page(viewport={'width':412,'height':860},device_scale_factor=1)
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')")
-        pg.goto('file://'+ROOT+'/docs/index.html');pg.wait_for_timeout(500)
+        pg.goto(GAME_URL);pg.wait_for_timeout(500)
         pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=%s]'%c);pg.click('[data-act=pion][data-v=custom]');pg.wait_for_timeout(150)
-        m=pg.evaluate("()=>{const h=document.querySelector('.sheet')?document.querySelector('.sheet').innerText:document.body.innerText;return {txt:h,sy:draft.sy,chips:[...document.querySelectorAll('[data-act=syear]')].map(x=>+x.dataset.v),rc:!!document.querySelector('[data-act=rpick][data-v=custom]'),n:document.querySelectorAll('[data-act=country]').length};}")
+        m=pg.evaluate("()=>{const h=document.querySelector('.sheet')?document.querySelector('.sheet').innerText:document.body.innerText;return {txt:h,sy:draft.sy,chips:[...document.querySelectorAll('[data-act=syear]')].map(x=>+x.dataset.v),rc:!!document.querySelector('[data-act=rpick][data-v=custom]'),n:document.querySelectorAll('[data-act=country]').length,nc:Object.keys(COUNTRIES).length};}")
         y0={'se':1905,'cz':1905,'jp':1910}[c]
-        CK(m['n']==9 and m['sy']==y0 and min(m['chips'])==y0 and not m['rc'] and 'undefined' not in m['txt'] and 'NaN' not in m['txt'],'%s: в меню девять стран, старт своего персонажа — с %d года, своего гонщика нет'%(NAMES[c],y0))
+        CK(m['n']==m['nc'] and m['n']>=12 and m['sy']==y0 and min(m['chips'])==y0 and not m['rc'] and 'undefined' not in m['txt'] and 'NaN' not in m['txt'],'%s: в меню все страны игры (с 0.61 их двенадцать), старт своего персонажа — с %d года, своего гонщика нет'%(NAMES[c],y0))
         if SHOT: pg.screenshot(path=os.path.join(SHOT,'menu_%s.png'%c),full_page=False)
         pg.click('[data-act=startgame]');pg.wait_for_timeout(1500)
         g=pg.evaluate("()=>({c:G.country,y:G.y,cash:G.cash,body:document.body.innerText.slice(0,4000)})")

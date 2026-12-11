@@ -42,7 +42,7 @@ function recBuild(s,sp){const B=recBase(s);if(!B)return null;const isAe=sp.eng==
 function recRdCost(pj,s){s=s||G;return Math.max(Math.round(ownRdCost(pj,s)*1.5/50)*50,Math.round(bizRev(s)*0.003/50)*50);}
 function recPreview(s,sp){const x=recBuild(s,sp);if(!x)return {why:'Нужна своя автомобильная модель — в серии или в КБ'};const E=REC_ENG[x.eng],Bd=REC_BODY[x.body],need=Math.round(12+E.need+Bd.need);
   const pj={kind:'rec',id:'rec',ck:'e',cat:'Рекордный образец',name:sp.name||'',need,yrs:0,pc:x.pc*4+1500*cpi(s),sp:{eng:x.eng,body:x.body,name:sp.name||''}},cost=recRdCost(pj,s),cur=recCur(s,'lsr');let why=recOptOk(s,'eng',x.eng)||recOptOk(s,'body',x.body);
-  if(!why&&rdActive(s).length>=rdSlots(s))why='В КБ нет свободного места для проекта';else if(!why&&s.cash<cost)why='Не хватает денег';
+  if(!why&&rdActive(s).length>=rdSlots(s))why='В КБ нет свободного места для проекта';else if(!why&&noPay(s,cost))why='Не хватает денег';
   return {x,pj,cost,need,why,cur,months:Math.max(1,Math.ceil(need/Math.max(0.01,rdTotal(s)/(rdActive(s).length+1)))),chance:recChance(x.v,cur.v,x.rel,0.8)};}
 function recStart(s,sp){const P=recPreview(s,sp);if(!P||P.why||!P.x)return false;s.recN=(s.recN||0)+1;P.pj.name=(sp.name||'').trim().slice(0,40)||`${s.company} Special № ${s.recN}`;P.pj.sp.name=P.pj.name;P.pj.id='rec'+s.recN;return rdBegin(s,P.pj);}
 function recDone(s,pj){const x=recBuild(s,pj.sp);if(!x){addLog(`КБ не смогло закончить «${pj.name}»: основы для образца больше нет.`,'bad');return;}s.recCars=s.recCars||[];
@@ -62,7 +62,7 @@ function recEntry(s,k){if(k==='lsr'){let b=null;(s.recCars||[]).forEach(c=>{if(!
       const rel=clamp(0.55*Math.sqrt(ch.mtbf/Math.max(0.1,rf.mtbf)),0.15,0.95),v=st.vmax*3.6*(0.66+0.2*rel);/* сутки на кольце с виражами: надёжной машине гонщик даёт идти ближе к пределу */if(!b||v*(0.4+rel)>b.v*(0.4+b.rel))b={v:Math.round(v*10)/10,rel:+rel.toFixed(2),name:m.name,md:m.id};});return b;}
   const M=mrecBest(s);return M?{v:Math.round(M.v*10)/10,rel:0.8,name:M.m.name,md:M.m.id}:null;}
 function recCan(s,k){const C=REC_CLS[k];if(!C||s.y<C.y0)return `с ${C.y0} года`;if(isWar(s.y,s.m,s.country))return 'в войну рекордов не ставят';const w=recWait(s,k);if(w)return `следующая попытка — через ${w} мес.`;
-  const E=recEntry(s,k);if(!E)return k==='mlsr'?'нужен мотоцикл в серии':'нужна машина в серии или рекордный образец';if(s.cash<recFee(s,k))return 'не хватает денег на выезд';return '';}
+  const E=recEntry(s,k);if(!E)return k==='mlsr'?'нужен мотоцикл в серии':'нужна машина в серии или рекордный образец';if(noPay(s,recFee(s,k)))return 'не хватает денег на выезд';return '';}
 // 0.61: попытка разбита на три шага — выезд (деньги, срок до следующей), сам заезд (расчёт или 3D за рулём, 43k2-recdrive61.js) и итог
 function recBegin(s,k){if(recCan(s,k))return null;const C=REC_CLS[k],E=recEntry(s,k),D=recDriver(s),cur=recCur(s,k),fee=recFee(s,k),t=mi(s);s.cash-=fee;(s.recTry=s.recTry||{})[k]=t;
   return {k,C,E,D,cur,fee,t,where:C.where(s.y)};}

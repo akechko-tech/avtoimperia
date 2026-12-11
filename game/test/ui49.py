@@ -89,8 +89,15 @@ with sync_playwright() as p:
         for k in range(60):
             r = run(300, AP)
             if 'ok' not in r: break
-        pg.wait_for_timeout(1500)
-        end = js("document.getElementById('fEnd').hidden?'':document.getElementById('fEnd').textContent")
+        # 0.80 (2.5): посадка и окно итога идут по часам страницы — под нагрузкой полутора секунд не хватало (срыв через раз); ждём само окно
+        end = ''
+        for k in range(80):
+            pg.wait_for_timeout(500)
+            end = js("document.getElementById('fEnd').hidden?'':document.getElementById('fEnd').textContent")
+            if end: break
+            if not js('FL.mi.over'):
+                r2 = run(120, AP)
+                if 'EXC' in r2: r = r2; break
         ok('EXC' not in r and js('FL.mi.over') and 'Осмотреться' in end, 'программа пройдена, окно итога: «%s»' % end[:70])
         ok(('Вы подняли' in end and 'пробыли' in end) or 'поднял' in end or 'слушается и садится' in end or 'взлетел, но тянет' in end, 'отчёт согласован в числе: «%s»' % end[end.find('»') + 1:][:60])
         js("document.getElementById('fEndLook').click()"); pg.wait_for_timeout(300)

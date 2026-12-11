@@ -87,9 +87,9 @@ function bbInvPrice(s){const I=s.investor;if(!I||mi(s)>=I.until)return 0;const l
 function bbHTML(s,sh){const P=s.partners||[],I=s.investor&&mi(s)<s.investor.until?s.investor:null;if(!P.length&&!I)return '';const A=sh?' data-sh="1"':'';
   return `<div class="label" style="margin-top:12px">Совладельцы вашей компании · ${Math.round((partnersShare(s)+(I?I.sh||0:0))*100)}% дела</div>${P.length?`<p class="small muted" style="margin:2px 0 6px">Совладельцам идут дивиденды — ${Math.round(divPayout(s)*100)}% их доли прибыли: сейчас это около ${divPct(s,partnersShare(s))}% прибыли фирмы. Остальное остаётся в деле.</p>`:''}${typeof shNoteHTML==='function'?shNoteHTML(s):''}`+
     P.map((p,k)=>{const c=bbPrice(s,p);return `<div class="deal-row"><div style="flex:1"><b>${esc(p.n)}</b> <span class="pill">${Math.round(p.sh*100)}%</span><small class="muted">дивидендами — около ${divPct(s,p.sh)}% прибыли${p.t!=null?'; с '+(1895+Math.floor(p.t/12))+' года':''}</small></div>
-      ${p.sh>BB_BIG?`<button class="btn sm" data-act="bbBuy" data-k="${k}" data-part="1"${A} ${s.cash<bbPartPrice(s,p)?'disabled':''}>10% · ${money(bbPartPrice(s,p))}</button>`:''}
-      <button class="btn sm" data-act="bbBuy" data-k="${k}"${A} ${s.cash<c?'disabled':''}>${p.sh>BB_BIG?'Всё':'Выкупить'} · ${money(c)}</button></div>`;}).join('')+
-    (I?(()=>{const c=bbInvPrice(s);return `<div class="deal-row"><div style="flex:1"><b>Партнёр-инвестор</b> <span class="pill">${Math.round((I.sh||0)*100)}%</span><small class="muted">его доля — до ${1895+Math.floor(I.until/12)} года</small></div><button class="btn sm" data-act="bbInv"${A} ${s.cash<c?'disabled':''}>Выкупить · ${money(c)}</button></div>`;})():'')+
+      ${p.sh>BB_BIG?`<button class="btn sm" data-act="bbBuy" data-k="${k}" data-part="1"${A} ${noPay(s,bbPartPrice(s,p))?'disabled':''} ${crAttr(s,bbPartPrice(s,p))}>10% · ${money(bbPartPrice(s,p))}</button>`:''}
+      <button class="btn sm" data-act="bbBuy" data-k="${k}"${A} ${noPay(s,c)?'disabled':''} ${crAttr(s,c)}>${p.sh>BB_BIG?'Всё':'Выкупить'} · ${money(c)}</button></div>`;}).join('')+
+    (I?(()=>{const c=bbInvPrice(s);return `<div class="deal-row"><div style="flex:1"><b>Партнёр-инвестор</b> <span class="pill">${Math.round((I.sh||0)*100)}%</span><small class="muted">его доля — до ${1895+Math.floor(I.until/12)} года</small></div><button class="btn sm" data-act="bbInv"${A} ${noPay(s,c)?'disabled':''} ${crAttr(s,c)}>Выкупить · ${money(c)}</button></div>`;})():'')+
     `<p class="small muted" style="margin-top:4px">Выкуп — по стоимости компании с премией 25%: совладельцы уступают долю, если платят сразу и больше рынка.</p>`;}
 // 0.31: совладельцы — отдельным листом (из отчёта о прибыли и из «Сделок»)
 function bbShare(s){const I=s.investor&&mi(s)<s.investor.until?s.investor:null;return partnersShare(s)+(I?I.sh||0:0);}
@@ -98,11 +98,11 @@ function openBuyback(){const s=G;if(!s)return;const h=bbHTML(s,true);
     ${h||'<p class="small muted" style="margin-top:8px">Совладельцев больше нет — вся прибыль компании ваша.</p>'}
     <p class="small muted" style="margin-top:8px">В кассе ${money(s.cash)}. Доли появляются, когда фирму финансируют пайщики, когда платите за сделку акциями или продаёте часть компании финансистам.</p>`);}
 function bbBuy(s,k,part){const p=(s.partners||[])[k];if(!p)return false;
-  if(part&&p.sh>BB_STEP+0.005){const c1=bbPartPrice(s,p);if(s.cash<c1)return false;s.cash-=c1;p.sh=+(p.sh-BB_STEP).toFixed(4);
+  if(part&&p.sh>BB_STEP+0.005){const c1=bbPartPrice(s,p);if(noPay(s,c1))return false;s.cash-=c1;p.sh=+(p.sh-BB_STEP).toFixed(4);
     addLog(`У «${p.n}» выкуплена десятая часть дела за ${money(c1)}: у них осталось ${Math.round(p.sh*100)}%.`,'good');return true;}
-  const c=bbPrice(s,p);if(s.cash<c)return false;s.cash-=c;s.partners.splice(k,1);
+  const c=bbPrice(s,p);if(noPay(s,c))return false;s.cash-=c;s.partners.splice(k,1);
   addLog(`Выкуплена доля «${p.n}» (${Math.round(p.sh*100)}%) за ${money(c)}: дивиденды с неё больше не уходят.`,'good');return true;}
-function bbInv(s){const c=bbInvPrice(s);if(!c||s.cash<c)return false;const sh=s.investor.sh;s.cash-=c;s.investor=null;addLog(`Выкуплена доля партнёра-инвестора (${Math.round(sh*100)}%) за ${money(c)}.`,'good');return true;}
+function bbInv(s){const c=bbInvPrice(s);if(!c||noPay(s,c))return false;const sh=s.investor.sh;s.cash-=c;s.investor=null;addLog(`Выкуплена доля партнёра-инвестора (${Math.round(sh*100)}%) за ${money(c)}.`,'good');return true;}
 const RB_ACT={
   rbOpen:()=>openRebuy(),
   rbC:d=>{RB_C=d.v;openRebuy();},

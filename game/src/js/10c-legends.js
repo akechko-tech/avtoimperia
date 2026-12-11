@@ -197,12 +197,12 @@ function openLegend(id){const s=G,L=LEGEND_BY[id];if(!L||legendState(s,L)!=='ope
     <label class="label" for="lname" style="display:block;margin-top:12px">Название</label><input type="text" id="lname" value="${esc(L.name)}" maxlength="24" style="margin-top:6px">
     <div class="row" style="margin-top:10px;align-items:center"><span class="label">Цвет</span><div class="btns">${PAINTS.map(c=>`<button class="swatch ${draft.paint===c.id?'on':''}" style="background:${c.id}" data-act="legPaint" data-v="${c.id}" aria-label="${c.name}"></button>`).join('')}</div></div>
     <p class="small muted" style="margin-top:4px">${esc(LEGEND_NOTE[L.id]||'Цвет — как у исторической машины; можно выбрать свой.')}</p>
-    <button class="btn primary block" style="margin-top:14px" data-act="legendStart" data-k="${L.id}" ${s.cash<dc?'disabled':''}>${s.cash<dc?'Не хватает денег на разработку':'Начать разработку · '+money(dc)}</button>`);
+    <button class="btn primary block" style="margin-top:14px" data-act="legendStart" data-k="${L.id}" ${noPay(s,devNeed(dc,legendDevMonths(L)))?'disabled':''} ${noPay(s,devNeed(dc,legendDevMonths(L)))?crAttr(s,devNeed(dc,legendDevMonths(L))):crAttr(s,devSplit(dc,legendDevMonths(L)).first)}>${noPay(s,devNeed(dc,legendDevMonths(L)))?'Не хватает денег на разработку · '+money(dc):devBtnText(dc,legendDevMonths(L))}</button>`);
   const inp=document.getElementById('lname');if(inp)inp.addEventListener('input',e=>{draft.name=e.target.value;});}
-function legendStart(s,id){const L=LEGEND_BY[id];if(!L||legendState(s,L)!=='open')return false;const dc=legendDevCost(s,L);if(s.cash<dc)return false;
-  s.cash-=dc;s.legends=s.legends||{};s.legends[L.id]={y:s.y,m:s.m};
+function legendStart(s,id){const L=LEGEND_BY[id];if(!L||legendState(s,L)!=='open')return false;const dc=legendDevCost(s,L);if(noPay(s,devNeed(dc,legendDevMonths(L))))return false;
+  s.legends=s.legends||{};s.legends[L.id]={y:s.y,m:s.m};
   const nm=((draft&&draft.legendDraft===id&&draft.name)||L.name).trim()||L.name;
-  const m={id:s.nextId++,name:nm,e:L.d.e,g:L.d.g,c:L.d.c,k:L.d.k,b:L.d.b,t:L.d.t,w:L.d.w,legend:L.id,paint:(draft&&draft.legendDraft===id&&draft.paint)||legendPaint(L,s.y)||PAINTS[0].id,price:0,plan:'auto',status:'dev',devLeft:legendDevMonths(L),launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0};
+  const m={id:s.nextId++,name:nm,e:L.d.e,g:L.d.g,c:L.d.c,k:L.d.k,b:L.d.b,t:L.d.t,w:L.d.w,legend:L.id,paint:(draft&&draft.legendDraft===id&&draft.paint)||legendPaint(L,s.y)||PAINTS[0].id,price:0,plan:'auto',status:'dev',devLeft:legendDevMonths(L),launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0};devBegin(s,m,dc);/* 0.80 (М2): бюджет разработки — по месяцам */
   try{m.eq=eqAuto(m,segOf(m),s);}catch(_){m.eq=[];}/* 0.60, правки 28.11: легенда — с оснащением, которого ждут покупатели класса */
   m.price=Math.round(refPrice(m,s)/10)*10;s.models.push(m);addLog(`Начата разработка легенды «${nm}» (${money(dc)}, ${m.devLeft} мес.).`,'good');return true;}
 // 0.43: легенда-ровесница старта становится первой моделью: та же базовая машина, но с именем, бонусами и местом среди двух легенд марки

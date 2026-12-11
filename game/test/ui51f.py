@@ -1,6 +1,9 @@
 # 0.51, тема 10 (вторая часть), в браузере: зрители по стране гонки и целиком в кадре атласа, объёмные люди у камеры,
 # трёхмерные модели новой техники в «студии» и в карточке. python3 game/test/ui51f.py
 from playwright.sync_api import sync_playwright
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import GAME_URL
 import time, os
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ok=0;bad=0
@@ -12,7 +15,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--use-gl=angle','--use-angle=swiftshader']);pg=b.new_page(viewport={'width':640,'height':400},device_scale_factor=1)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));warn=[];pg.on('console',lambda m:warn.append(m.text) if m.type in('warning','error') and ('p3d' in m.text or 'atlas' in m.text or 'studio' in m.text) else None)
     pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')")
-    pg.goto('file://'+ROOT+'/docs/index.html');pg.wait_for_timeout(500)
+    pg.goto(GAME_URL);pg.wait_for_timeout(500)
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=fr]');pg.click('[data-act=pion][data-v=renault]');pg.click('[data-act=startgame]');pg.wait_for_timeout(300)
     # 1. студия: новая техника — свои модели
     r=pg.evaluate("""()=>{const out={};['b24','b25','b29','b28','b17','b13'].forEach((b,i)=>{try{const md=JSON.parse(JSON.stringify(G.models[0]));const a=aiCarMd(1920);['e','g','c','k','w'].forEach(k=>md[k]=a[k]);md.b=b;md.id='u'+i;md.paint='#5a6a50';

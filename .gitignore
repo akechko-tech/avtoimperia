@@ -14,3 +14,4 @@ app/src/main/assets/film/
 app/src/main/assets/voice/
 __pycache__/
 game/test/out/
+docs/_run-*.html

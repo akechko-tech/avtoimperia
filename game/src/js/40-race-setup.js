@@ -135,7 +135,7 @@ function renderRaceSetup(keepScroll){
     ${!rc.match&&canMoto&&TC.m<RR.motos?`<button class="btn block" style="margin-top:8px" data-act="rAdd" data-k="moto">+ Ещё мотоцикл в команду</button>`:''}
     <div class="label" style="margin-top:16px">Как проведёте гонку</div><div class="chips">${modes.map(m=>`<button class="chip ${RS.mode===m[0]?'on':''}" data-act="rMode" data-v="${m[0]}" ${m[3]?'disabled':''}>${m[1]}<small>${m[3]?'нужен экипаж «Вы за рулём»':m[2]}</small></button>`).join('')}</div>
     <p class="small muted" style="margin-top:10px">${rc.match?`${tot.prep?`Подготовка ${money(tot.prep)}`:'Подготовка бесплатно'}${tot.hire?` · пилот ${money(tot.hire)}`:''}. Победителю — ставка пари${rc.purse?` и сбор с трибун ${money(rc.purse)}`:''}.`:`Взносы ${money(tot.fee)}${tot.prep?` · подготовка ${money(tot.prep)}`:''}${tot.hire?` · пилоты ${money(tot.hire)}`:''}. Призы: 1-е место — ${money(racePrize(rc))}, 2-е — ${money(racePrize(rc)*0.5)}, 3-е — ${money(racePrize(rc)*0.25)}.`}</p>
-    <button class="btn primary block" style="margin-top:12px" data-act="raceGo" ${missing>=0||s.cash<tot.total?'disabled':''}>${missing>=0?`Выберите пилота для экипажа №${missing+1}`:s.cash<tot.total?'Не хватает денег':(RS.mode==='drive'?'На старт':RS.mode==='manage'?'На старт: руковожу':'Провести гонку')+' · '+money(tot.total)}</button>`);
+    <button class="btn primary block" style="margin-top:12px" data-act="raceGo" ${missing>=0||noPay(s,tot.total)?'disabled':''} ${crAttr(s,tot.total)}>${missing>=0?`Выберите пилота для экипажа №${missing+1}`:noPay(s,tot.total)?'Не хватает денег':(RS.mode==='drive'?'На старт':RS.mode==='manage'?'На старт: руковожу':'Провести гонку')+' · '+money(tot.total)}</button>`);
   sb.scrollTop=top;drawSetupSprites();
 }
 // Глава гоночной команды: оценка заявки — шины против дистанции, передачи под трассу, подготовка, надёжность, машина и пилот
@@ -188,7 +188,7 @@ Object.assign(RACE_ACT,{
   rTeam:()=>{closeSheet();tab='race';try{if(typeof subSet==='function')subSet(G,'race','team');}catch(e){errQuiet(e);}TEAM_FREE=true;render();try{const el=document.getElementById('sec-team');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});}catch(e){errQuiet(e);}},   // 0.80 (8.38, п. 4): из заявки — к команде, нанять пилота
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
-  raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(s.cash<tot.total||RS.entries.some(e=>!e.drv))return;
+  raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(noPay(s,tot.total)||RS.entries.some(e=>!e.drv))return;
     s.cash-=tot.total;const n=RS.entries.length;rbudAdd(s,tot.total,0);
     addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
     const quiet=!!RS.quiet,setup={rc,mode:RS.mode,quiet,entries:RS.entries.map(e=>({drv:e.drv,md:s.models.find(m=>m.id===e.car),prep:e.prep,tyre:e.tyre,gear:e.gear}))};
@@ -209,7 +209,7 @@ function raceAutoMonth(s){if(!raceAutoOn(s)||R)return;let left=raceAutoLeft(s);
   RACES.forEach(rc=>{if(rc.y!==s.y||rc.m!==s.m||rc.match||rc.dx||s.raceDone[rc.key]!==undefined)return;let st=null;try{st=raceStatus(rc,s);}catch(_){return;}if(!st||!st[2])return;
     let M=null;try{M=managerPlan(s,rc);}catch(e){console.warn('raceAuto',e);}if(!M||!M.entries.length)return;
     const T=s.tmMsg&&s.tmMsg.m===mi(s)?s.tmMsg:(s.tmMsg={m:mi(s),list:[]});
-    if(M.cost>left){T.list.push(`«${rc.name}» — пропущена: бюджет года исчерпан`);return;}if(s.cash<M.cost)return;
+    if(M.cost>left){T.list.push(`«${rc.name}» — пропущена: бюджет года исчерпан`);return;}if(noPay(s,M.cost))return;
     const sp0=rbudOf(s).spent||0;RS={key:rc.key,entries:M.entries,open:0,mode:'calc',more:false,quiet:1};try{RACE_ACT.raceGo();}catch(e){console.warn('raceAuto go',e);RS=null;}
     left-=Math.max(0,(rbudOf(s).spent||0)-sp0);});}
 /* ---------- 0.29: менеджер команды — «Участвовать»: сам назначает пилотов и машины в пределах бюджета, итог — сразу ---------- */
@@ -236,7 +236,7 @@ function managerLineup(s,rc,pol){const P=TM_POL[pol||tmPol(s)],cars=mgrCarsFor(s
     if(!P.prep2&&e.prep>1)e.prep=1;if(!prepAllowed(e.prep,s,rc,md))e.prep=1;if(typeof formulaMust==='function'&&formulaMust(rc,md))e.prep=3;
     const c=entryCost(rc,e,s).total;
     // первая машина — если хватает денег; следующие — только в пределах бюджета политики
-    if(k===0?s.cash<c:total+c>budget)break;
+    if(k===0?noPay(s,c):total+c>budget)break;
     out.push(e);used.add(p.id);total+=c;if(!p.own)nh++;}
   return {entries:out,total,budget,pol:pol||tmPol(s)};}
 // 0.30: «УЧАСТВОВАТЬ» В ОДИН КЛИК. Менеджер сам перебирает составы — одна, две или три машины, свои пилоты или приглашённые,
