@@ -186,5 +186,12 @@ require('./harness.js')(`{
    START1895=true;newGame('custom','jp','','normal','Первая',{y0:1965,origin:'moto'});CK(G.models.some(m=>isMoto(m)&&m.status==='prod'),'5.6: у мотоциклетного завода мотоцикл — сразу в производстве');
    START1895=true;newGame('custom','it','','normal','Первая',{y0:1963,origin:'rich'});CK(G.origin==='rich'&&segOf(G.models[0])==='sport'&&G.models[0].legend==='org_rich_gt'&&ORIGINS.rich.ex==='Lamborghini','5.7: пятое происхождение — мастерская богатого основателя, первая машина — спортивная легенда');
    CK(!/NSU|Messerschmitt|DAF/.test(ORIGINS.moto.ex+ORIGINS.air.ex+ORIGINS.truck.ex)&&/Maruti/.test(ORIGINS.lic.ex),'5.15: примеры происхождений — победители (Honda, Subaru, Mazda, SEAT, Hyundai, Maruti, Proton)');}
+  // ================= Р7, М8, 8.22 (города), 8.23 (Хонда 1949, запрет авиации) =================
+  {START1895=false;newGame('volvo','se','','normal','Т');const s=G;s.y=1956;s.m=3;heroLeave80(s);CK(s.succ80&&s.succ80.name&&s.log.some(x=>/Во главе/.test(x.text||'')),'Р7: основатель уходит по истории — во главе преемник ('+(s.succ80&&s.succ80.name)+')');
+   const n=s.log.length;heroLeave80(s);CK(s.log.length===n,'смена во главе — один раз');
+   START1895=false;newGame('toyoda','jp','','normal','Т');const t=G;const c0=t.company;t.y=1937;t.m=7;toyotaName80(t);CK(c0==='Тоёда'&&t.company==='Тойота','М8: с августа 1937 года фирма Киитиро Тоёды — «Тойота»');
+   CK(heroCity('toyoda',1940)==='Коромо'&&heroCity('ford',1925)==='Дирборн'&&heroCity('volvo',1930)==='Гётеборг'&&Object.keys(HERO_CITY).length>=55,'города героев по годам — из паспортов ('+Object.keys(HERO_CITY).length+')');
+   CK(airBan80('jp',1950)&&!airBan80('jp',1953)&&airBan80('de',1950)&&!airBan80('de',1956)&&airBan80('de',1920)&&!airBan80('us',1950),'8.23, п. 3: запрет авиастроения — Япония 1945–1952, Германия 1945–1955 и 1919–1922');
+   START1895=false;newMotoGame('honda','jp','','normal','Т');const h=G;CK(h.models[0].name==='Dream D'&&isMoto(h.models[0])&&h.workers>=34,'8.23, п. 1–2: Хонда 1949 года — 34 работника, первая модель — Dream D');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

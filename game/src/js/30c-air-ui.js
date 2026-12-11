@@ -22,8 +22,8 @@ function airShopHTML(s){const A=s.air,L=A.last||{},t=tNow(s),hpw=hoursPerWorker(
   const act=A.models.filter(m=>m.status==='prod'),light=act.length?act.reduce((a,m)=>a+airStats(m,t).W,0)/act.length:450;
   const capB=(A.capB||[]).map(b=>{const B=AIR_CAPB.find(x=>x.k===b.k);return `<span class="pill warn">${B?B.n:'цех'}: ещё ${b.left} мес.</span>`;}).join(' ');
   const capBtns=AIR_CAPB.filter(B=>t>=B.y-0.01).map(B=>{const c=airCapCost(s,B.k),ok=airCapCan(s,B.k)&&canPay(s,c);return `<button class="btn sm ${ok?'':''}" data-act="airCap" data-k="${B.k}" ${ok?'':'disabled'}>+ ${B.n} (+${fmtN(B.add)} т) · ${money(c)}</button>`;}).join('');
-  const ban=s.country==='de'&&airVersailles(t)&&!A.abroad;
-  return `${ban?'<p class="small bad" style="margin-top:6px">Версальский договор: строить аэропланы в Германии запрещено до 1922 года.</p>':''}
+  const ban=airBan80(s.country,t)&&!A.abroad;
+  return `${ban?`<p class="small bad" style="margin-top:6px">${esc(airBanWhy80(s.country,t))}.</p>`:''}
     <div class="row" style="margin-top:8px"><div><h3><span class="num">${fmtN(Math.round(airCapEff(s)))}</span> т взлётного веса в месяц</h3><p class="small muted">≈ ${fmtN(Math.round(airCapEff(s)*1000/light))} ${act.length?'ваших аэропланов':'лёгких аэропланов'} в месяц · ${line.n}${airShifts(s)>1?` · две смены (ангары на ${fmtN(A.cap)} т)`:''}</p></div></div>
     <div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,(L.load||0)*100)}%;background:var(--${(L.load||0)>1?'warn':'brass'})"></i></div>
     <p class="small muted" style="margin-top:4px">Загрузка ангаров в прошлом месяце${(L.load||0)>1?' — мест не хватило: стройте ангары':''}.${capB?' '+capB:''}</p>

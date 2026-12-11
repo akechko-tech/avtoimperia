@@ -117,10 +117,15 @@ function airWarOn(c,t){if(t>=1930){const y=Math.floor(t+1e-9),m=Math.min(11,Math
 function airFoe(a,b,t){if(a===b)return false;if(t>=1930){if(!airWarOn(a,t)||!airWarOn(b,t))return false;return AIR_AXIS(a,t)!==AIR_AXIS(b,t);}if(!airWarOn(a,t)||!airWarOn(b,t))return false;return (a==='de')!==(b==='de');}
 // можно ли продавать в стране: враг — нет; Германия 1919–1922 — Версаль (только за границу); Советская Россия — только своя
 function airVersailles(t){return t>=1919.5&&t<1922.4;}
+/* 0.80 (8.23, п. 3): запреты на авиастроение — Версальский договор у Германии (1919–1922), запреты союзников после Второй мировой:
+   Япония — с сентября 1945 года до вступления в силу Сан-Францисского договора 28 апреля 1952 года; Германия — до Парижских
+   соглашений 5 мая 1955 года. */
+function airBan80(c,t){return c==='de'?(airVersailles(t)||(t>=1945.35&&t<1955.35)):c==='jp'?(t>=1945.67&&t<1952.33):false;}
+function airBanWhy80(c,t){return c==='jp'?'Японии запрещено строить самолёты: оккупация (до апреля 1952 года)':t>=1945?'Германии запрещено строить самолёты: решение союзников (до мая 1955 года)':'Германии запрещено строить аэропланы (Версальский договор)';}
 function airReach(s,c,seg){const t=tNow(s),home=c===s.country;if(airFoe(s.country,c,t))return 0;
   if(s.soviet&&!home)return 0;if(c==='ru'&&!home&&t>=1918&&t<1924)return 0;
-  if(home)return (s.country==='de'&&airVersailles(t)&&seg!=='line')?0:1;
-  if(c==='de'&&airVersailles(t))return seg==='line'?0.3:0;
+  if(home)return (airBan80(s.country,t)&&seg!=='line')?0:1;
+  if(airBan80(c,t))return seg==='line'?0.3:0;
   if(seg==='mil')return airWarOn(s.country,t)||airWarOn(c,t)?(airWarOn(c,t)&&airWarOn(s.country,t)?0.12:0.05):0.25;
   if(airWarOn(s.country,t)||airWarOn(c,t))return 0;return 0.22;}
 function airFameK(s){return 0.35+((s.air&&s.air.fame)||0)/55;}
@@ -150,7 +155,7 @@ function airShopCan(s){return !airOn(s)&&!(s.air&&s.air.b)&&tNow(s)>=AIRSHOP.y&&
 function airShopStart(s){if(!airShopCan(s))return false;const c=airShopCost(s);if(noPay(s,c))return false;const A=airInit(s);s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.6;
   const mo=Math.max(2,Math.round(AIRSHOP.mo*(DIF().build??1)));A.b={left:mo,t:mo};addLog(`Строим авиацех: ангар, стапели, швейная для полотна, стенд для мотора — ${money(c)}, ${mo} мес.`,'good');return true;}
 function airCapCost(s,k){const B=AIR_CAPB.find(b=>b.k===k);return Math.round(B.c*cpi(s)/100)*100;}
-function airCapCan(s,k){const B=AIR_CAPB.find(b=>b.k===k);return airOn(s)&&B&&tNow(s)>=B.y&&(s.air.capB||[]).length<3&&!(s.country==='de'&&airVersailles(tNow(s)));}
+function airCapCan(s,k){const B=AIR_CAPB.find(b=>b.k===k);return airOn(s)&&B&&tNow(s)>=B.y&&(s.air.capB||[]).length<3&&!(s.airBan80(s.country,tNow(s)));}
 function airCapStart(s,k){if(!airCapCan(s,k))return false;const B=AIR_CAPB.find(b=>b.k===k),c=airCapCost(s,k);if(noPay(s,c))return false;s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.7;
   const mo=Math.max(1,Math.round(B.mo*(DIF().build??1)*(airWarOn(s.country,tNow(s))?0.75:1)));s.air.capB.push({k,left:mo,t:mo,add:B.add});addLog(`Авиацех: строим «${B.n}» — ${money(c)}, ${mo} мес.`);return true;}
 function airLineNext(s){const L=AIR_LINE[(s.air.line||1)+1];return L&&tNow(s)>=L.y?L:null;}
@@ -248,7 +253,7 @@ function airMonth(s,r){const A=s.air;if(!A)return;const t=tNow(s),R={rev:0,ord:0
   act.forEach(md=>{const by=D.by[md.id]||{};let d=0;for(const c in by)d+=by[c]*airCivK(s,c);d=d/12*(airCivSeg(md.role)==='priv'?seas:1);md.dem=d;md.fc=md.fc>0?md.fc*0.6+d*0.4:d;md.byC=by;});
   for(const c in D.mk)R.mk[c]=D.mk[c];
   // производство: место в ангарах (тонны взлётного веса) и руки мастеров
-  const ban=s.country==='de'&&airVersailles(t)&&!A.abroad;
+  const ban=airBan80(s.country,t)&&!A.abroad;
   const ordNeed={};A.orders.forEach(o=>{ordNeed[o.md]=(ordNeed[o.md]||0)+Math.ceil(o.left/Math.max(1,o.due-mi(s)));});
   const C=act.map(md=>airCost(md,t,s,md.made)),kg=act.map(md=>airStats(md,t).W/1000);
   const want=act.map((md,i)=>{if(ban||md.status==='sale')return 0;const o=ordNeed[md.id]||0;return md.plan==='auto'?Math.max(0,Math.round(md.fc*1.05+o-Math.max(0,md.stock-0.5*md.fc))):Math.max(0,Math.round(+md.plan||0))+o;});
@@ -346,7 +351,7 @@ function airCheck(s){const A=s.air;if(!A||!A.lv||s.pending.length)return;const t
   // 0.38: первый заказ на модель — только через конкурс министерства (отзыв: «должны выполнять испытание для получения заказа,
   // и сравнивать нас будут с конкурентами»): министерство объявляет условия, участвуют фирмы страны, место решает заказ.
   // Повторные заказы на модель, уже прошедшую конкурс (или уже строившуюся для армии), приходят без конкурса, пока она не устарела.
-  const war=airWarOn(s.country,t);if(t>=1910.9&&((war&&s.m%3===1)||(!war&&(s.m===2||s.m===8)))&&!(s.country==='de'&&airVersailles(t)&&!A.abroad)){
+  const war=airWarOn(s.country,t);if(t>=1910.9&&((war&&s.m%3===1)||(!war&&(s.m===2||s.m===8)))&&!(airBan80(s.country,t)&&!A.abroad)){
     let best=null,trial=null;AIR_MIL_ROLES.forEach(role=>{const B=airBestFor(s,role);if(!B||B.q<0.6)return;if(A.orders.some(o=>o.md===B.md.id&&o.left>0&&o.due-T>2))return;
       const months=war?4:6;let n=Math.round(airMilWant(s,B.md,months)*(war?1:0.8)),c=s.country;
       if(n<1&&war===false&&!s.soviet){['fr','uk','ru','it','us','de'].forEach(cc=>{if(cc===s.country)return;const m2=Math.round(airMilWant(s,B.md,months,cc));if(m2>n){n=m2;c=cc;}});}

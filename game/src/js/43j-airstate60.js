@@ -12,7 +12,7 @@ function airStRun(s,md){return ((s.air&&s.air.st)||[]).find(q=>q.md===md.id)||nu
 function airStWhy(s,md){const A=s.air,t=tNow(s);if(!A)return 'нет авиацеха';if(!AIR_ST_ROLES.includes(md.role))return 'этой машине государственные испытания не нужны';
   if(!(md.status==='prod'||md.status==='tool'||md.status==='sale'||(md.status==='proto'&&md.flown)))return 'аэроплан ещё не облётан';
   if(airStKnown(md))return 'армия уже знает эту машину';if(airStRun(s,md))return 'испытания уже идут';if(t<1910.9)return 'армия ещё не покупает аэропланы';
-  if(s.country==='de'&&airVersailles(t)&&!A.abroad)return 'Германии запрещено строить аэропланы';return '';}
+  if(airBan80(s.country,t)&&!A.abroad)return airBanWhy80(s.country,t);return '';}
 function airStFee(s){return typeof trFee==='function'?trFee(s):Math.round(800*cpi(s)/50)*50;}
 function airStStart(s,id){const A=s.air,md=A&&A.models.find(m=>m.id===id);if(!md||airStWhy(s,md))return false;const fee=airStFee(s);if(noPay(s,fee))return false;
   s.cash-=fee;(A.st=A.st||[]).push({md:md.id,at:mi(s)+AIR_ST_M});
@@ -29,7 +29,7 @@ function airStMonth(s){const A=s.air;if(!A||!A.st||!A.st.length)return;const t=m
       choices:[['Понятно','ok']]},true);});}
 // когда министерство выбирает в следующий раз: в мирное время — в марте и сентябре, в войну — раз в квартал (как в 105h-air.js)
 function airMilNext(s){const war=airWarOn(s.country,tNow(s));for(let k=1;k<=12;k++){const m=(s.m+k)%12;if(war?m%3===1:(m===2||m===8))return {k,m,war};}return null;}
-function airTrialAdvice(s,add){const A=s.air;if(!A||!A.models||s.mode==='racer')return;const t=tNow(s);if(t<1910.9)return;if(s.country==='de'&&airVersailles(t)&&!A.abroad)return;
+function airTrialAdvice(s,add){const A=s.air;if(!A||!A.models||s.mode==='racer')return;const t=tNow(s);if(t<1910.9)return;if(airBan80(s.country,t)&&!A.abroad)return;
   const N=airMilNext(s);if(!N)return;const who=r=>airMinistry(s.country,t,r);let gap=null;
   AIR_ST_ROLES.forEach(role=>{const R=AIR_ROLES[role];if(!R||R.y>s.y)return;const M=airMktRole(s.country,role,t,'mil');if(!(M>0.01))return;const B=airBestFor(s,role);
     if(B&&B.q>=0.6){const md=B.md;if(airStKnown(md)||airStRun(s,md)||airStWhy(s,md))return;
