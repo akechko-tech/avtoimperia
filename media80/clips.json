@@ -180,5 +180,61 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pran_chai_chokkhu_na_chay_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
   "d": 100.2,
   "size": 1224090
+ },
+ "m80_in_porano": {
+  "key": "[\"File:Amaro porano jaha chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 240, 0, 0, \"v3\"]",
+  "title": "File:Amaro porano jaha chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amaro_porano_jaha_chay_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 240,
+  "size": 2937346
+ },
+ "m80_in_jibono": {
+  "key": "[\"File:Jibono moroner simana charaye (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 174, 0, 0, \"v3\"]",
+  "title": "File:Jibono moroner simana charaye (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jibono_moroner_simana_charaye_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 173.2,
+  "size": 2118705
+ },
+ "m80_in_hridoy": {
+  "key": "[\"File:Hridoy amar prokash holo (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 195, 0, 0, \"v3\"]",
+  "title": "File:Hridoy amar prokash holo (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hridoy_amar_prokash_holo_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 194.2,
+  "size": 2373099
+ },
+ "m80_jp_kimigayo": {
+  "key": "[\"File:Kimigayo and Kimigayo March 1909.opus\", 0, 202, 1, 0, \"v3\"]",
+  "title": "File:Kimigayo and Kimigayo March 1909.opus",
+  "page": "https://commons.wikimedia.org/wiki/File:Kimigayo_and_Kimigayo_March_1909.opus",
+  "d": 201.4,
+  "size": 1654330
+ },
+ "m80_kr_arirang_usas": {
+  "key": "[\"File:Arirang (USAS).ogg\", 0, 109, 0, 0, \"v3\"]",
+  "title": "File:Arirang (USAS).ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arirang_(USAS).ogg",
+  "d": 108.6,
+  "size": 1327284
+ },
+ "m80_kr_jindo": {
+  "key": "[\"File:Jindo Arirang.wav\", 0, 93, 0, 0, \"v3\"]",
+  "title": "File:Jindo Arirang.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Jindo_Arirang.wav",
+  "d": 92.2,
+  "size": 1129524
+ },
+ "m80_kr_gangwon": {
+  "key": "[\"File:Gangwondo Arirang.wav\", 0, 72, 0, 0, \"v3\"]",
+  "title": "File:Gangwondo Arirang.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Gangwondo_Arirang.wav",
+  "d": 72,
+  "size": 884147
+ },
+ "m80_kr_old": {
+  "key": "[\"File:Old Arirang.wav\", 0, 88, 0, 0, \"v3\"]",
+  "title": "File:Old Arirang.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_Arirang.wav",
+  "d": 87.4,
+  "size": 1073707
  }
 }
