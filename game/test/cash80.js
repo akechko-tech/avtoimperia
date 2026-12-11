@@ -6,7 +6,11 @@ require('./harness.js')(`{
   const S=__S;console.warn=function(){};console.error=function(){};BOTS_OFF=false;START1895=false;ERRLOG.mute=1;
   // партия: сохранение автора, выход в Японию; pick(P) — ответ на событие (или undefined — первое «нет»)
   const start=(seed)=>{G=migrate(S.read('tata-1961-05'));errClear();let k=seed||7;Math.random=()=>{k=(k*16807)%2147483647;return k/2147483647;};
-    const s=G;s.cash=Math.max(s.cash,185000);impUp(s,'jp');buyDealers(s,'jp',47);return s;};
+    const s=G;s.cash=Math.max(s.cash,185000);impUp(s,'jp');buyDealers(s,'jp',47);
+    // 0.80: сценарий — «дешёвый мотоцикл, на который в Японии большой спрос, но в убыток на деталях». С эталонами по странам и классом «Мопед»
+    // «T Ek» (50 см³) в Японии стал мопедом вдвое дороже Super Cub — спроса нет. Правила кассы проверяются на скачке спроса, а не на классах,
+    // поэтому здесь партия идёт по-старому: кузов мотоцикла и мировой эталон мотоцикла в Японии и Индии (DKW RT 125).
+    {const m=s.models.find(x=>x.name==='T Ek');if(m)m.b='mb0';if(REF80.jp)delete REF80.jp.moto;if(REF80.in)delete REF80.in.moto;}return s;};
   const seen={};
   const adv=(pick)=>{const t0=mi(G);for(let i=0;i<8&&mi(G)===t0&&!G.over;i++){let g=0;while(G.pending.length&&g++<40){const P=G.pending[0],n=G.pending.length,K=(P.choices||[]).map(x=>x[1]);
       if(P.grow80)seen.grow=P;if(P.last80)seen.last=P;if(/Банк предупреждает/.test(P.title))seen.bank=P;if(P.title==='Банкротство')seen.bust=P;
@@ -46,7 +50,7 @@ require('./harness.js')(`{
    const P=s.pending.find(e=>e.grow80),L=s.last;
    CK(!!P&&P.choices.length===3&&P.choices.map(c=>c[1]).join(' ').includes('c80:grow:loan')&&P.choices.some(c=>c[1]==='c80:grow:cash')&&P.choices.some(c=>/^c80:grow:price:/.test(c[1])),'Б: вопрос о росте пришёл — три ответа: ссуда, по кассе, цена');
    CK(!!P&&/В Японии появился спрос|Спрос в Японии вырос/.test(P.text)&&/на детали нужно ещё \\$[\\d  ]+/.test(P.text)&&/вернутся через 1–2 месяца/.test(P.text)&&!/undefined|NaN/.test(P.text+P.deck),'Б: в вопросе числа: '+(P?P.deck+' | '+P.text.slice(0,150):''));
-   CK(s.loan===loan0&&L.cashCut&&L.cashCut.jump===1&&L.cashCut.kg<1,'Б: вопрос — до оплаты: в месяц скачка ссуда не выросла ('+loan0+' → '+s.loan+'), прирост — только на свои деньги');
+   CK(s.loan-loan0<0.03*loan0/* 0.80: до 3 % — ссуда под обычный выпуск «как шло» (рынок Индии с классами мотороллера и мопеда пересчитан); под прирост — ни доллара */&&L.cashCut&&L.cashCut.jump===1&&L.cashCut.kg<1,'Б: вопрос — до оплаты: в месяц скачка ссуда не выросла ('+loan0+' → '+s.loan+'), прирост — только на свои деньги');
    CK(md.lastMade<3507*0.5&&md.lastMade>m0,'Б: выпуск вырос настолько, насколько хватило кассы: '+m0+' → '+md.lastMade+' (спрос просил 3 500)');
    // ответ «по кассе»: год автоплан в долг под рост не идёт
    let minOver=0,loanMax=0;const pick=(P,K)=>P.grow80?'c80:grow:cash':undefined;

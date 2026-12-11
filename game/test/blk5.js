@@ -77,6 +77,12 @@ require('./harness.js')(`{
    const RU=mkCountry('us',s,[sc],null,null,1);CK(RU.by[sc.id]>0&&RU.segs.moto.you>0&&!(RU.segs.scooter.you>0),'в США мотороллер продаётся на рынке мотоциклов');
    CK(MIX80_MISS.length===0,'у всех марок из таблицы смесей есть строка'+(MIX80_MISS.length?': нет '+MIX80_MISS.join(', '):''));
    CK(!!PART_WIKI.mb7&&!!PART_WIKI.me26&&!!byId(ENGINES,'me26').note&&!!byId(BODIES,'mb7').note,'у кузова и мотора мопеда есть статья и справка');}
+  // ================= 8.29. Старые партии: мотоцикл с мотором до 50 см³ становится мопедом =================
+  {const s=load('tata-1961-05'),md=s.models.find(m=>m.name==='T Ek'),act=s.models.filter(m=>m.status==='prod');
+   CK(md&&md.b==='mb7'&&segOf(md)==='moped'&&s.kinds80===1&&s.log.some(x=>/класс «Мопед»/.test(x.text||'')),'партия Таты 1961 года: «T Ek» с мотором Super Cub — теперь мопед, в журнале об этом строка');
+   const Ri=mkCountry('in',s,act),Ci=classCompare(md,s,'in');
+   CK(segIn80(md,'in',s)==='moto'&&/Super Cub/.test(Ci.ref.name)&&Ci.S>0.9&&Ri.by[md.id]>150,'в Индии мопеды от мотоциклов не отделены: «T Ek» продаётся на общем рынке, меряется по Super Cub ('+pct(Ci.S,0)+'), спрос '+Math.round(Ri.by[md.id])+' в месяц (без перевода в мопеды его мерили бы по Bullet 350 — 4 в месяц)');
+   md.b='mb0';delete s.kinds80;fix80(s);const again=md.b;fix80(s);md.b='mb0';fix80(s);CK(again==='mb7'&&md.b==='mb0','перевод — один раз на партию: вернул кузов мотоцикла руками — игра не спорит');}
   // ================= 8.39, п. 1. Своя марка героя нигде не соперник =================
   {CK(OWN_MISS80.length===0,'все строки-отделения из списка есть в таблицах соперников'+(OWN_MISS80.length?': нет '+OWN_MISS80.join(', '):''));
    const h=load('honda-1971-04');
