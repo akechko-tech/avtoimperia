@@ -1,0 +1,19 @@
+# Отчёт apply_patches.py (сухой прогон на 66ca2a6, 11 декабря)
+
+Правок: 848. Заполнено: 799. Совпало: 42. Спорит: 7. Ошибок: 0.
+
+| Файл правок | заполнено | совпало | спорит | ошибок |
+|---|---|---|---|---|
+| races-R1-distance.jsonl | 452 | 0 | 0 | 0 |
+| races-R5-hillclimbs.jsonl | 204 | 42 | 7 | 0 |
+| races-R5-montecarlo-dakar.jsonl | 143 | 0 | 0 | 0 |
+
+## Спорит с тем, что уже стоит (не перезаписано, записано в conflict паспорта)
+
+- shelsley-1907 — date.from: стоит «1907-07-14» / research-0.80, пачка 16: «1907-07-13» (https://www.goldenera.fi/hca6.htm)
+- shelsley-1907 — date.to: стоит «1907-07-14» / research-0.80, пачка 16: «1907-07-13» (https://www.goldenera.fi/hca6.htm)
+- shelsley-1921 — date.from: стоит «1921-09-10» / research-0.80, пачка 16: «1921-09-09» (https://www.goldenera.fi/hca6.htm)
+- shelsley-1921 — date.to: стоит «1921-09-10» / research-0.80, пачка 16: «1921-09-09» (https://www.goldenera.fi/hca6.htm)
+- shelsley-1922 — date.from: стоит «1922-08-29» / research-0.80, пачка 16: «1922-07-29» (https://www.goldenera.fi/hca6.htm)
+- shelsley-1922 — date.to: стоит «1922-08-29» / research-0.80, пачка 16: «1922-07-29» (https://www.goldenera.fi/hca6.htm)
+- klausen-1927 — date.from: стоит «1927-08-13» / research-0.80, пачка 16: «1927-08-14» (https://www.goldenera.fi/hca3.htm)
