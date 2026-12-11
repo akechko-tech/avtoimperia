@@ -2,7 +2,7 @@
    Прежний рисунок (carSVG) строит машину на раме с отдельными крыльями — так выглядели автомобили до тридцатых.
    У кузовов 1934–1959 годов свой силуэт: обтекаемый, понтонный, вагонный. Здесь — десять рисунков в том же поле
    (220×100, земля на 94, нос вправо), в цвете модели; колёса вращаются тем же классом .spin. */
-const ART60={b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b43:'pvan',b44:'fcvan',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank',b64:'mtank'};
+const ART60={b30:'stream',b31:'micro',b91:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b43:'pvan',b44:'fcvan',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank',b64:'mtank'};
 // 0.80 (ТЗ 8.41, раздел 2, п. 4): грузовик рисуется по году модели — с 1928 года с закрытой кабиной, с 1946-го — с цельнометаллической
 function artYear(md,opt){return (opt&&opt.y)||(md&&md.launched!=null&&md.status!=='dev'&&md.status!=='draft'?1895+Math.floor(md.launched/12):(typeof G!=='undefined'&&G?G.y:1895));}
 function truckArt80(md,p,opt){const b=byId(BODIES,bodyRoot(p.b.id))||p.b;if(!b||!b.truck||b.art||bodyKind(b)!=='truck'||(b.id!=='b7'&&b.id!=='b8'))return null;const y=artYear(md,opt);return y>=1946?'truck50':y>=1928?'truck30':null;}

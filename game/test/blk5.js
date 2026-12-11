@@ -36,7 +36,7 @@ require('./harness.js')(`{
    const ht=hiddenTerms({...md,e:'e21'},s,'de').L.find(x=>x.id==='hp');CK(!ht||/против 30 /.test(ht.txt),'в подписи «Мотор слабый» — мощность местного эталона'+(ht?': '+ht.txt.slice(0,60):''));
    // ряды целы: годы по возрастанию, у строки с именем есть мощность и конец, узлы эталона существуют
    let bad=[],n=0;for(const c of Object.keys(REF80))for(const k of Object.keys(REF80[c])){const T=REF80[c][k];let py=0;for(const r of T){if(r.y<=py)bad.push(c+':'+k+':'+r.y+' порядок');py=r.y;if(!r.n)continue;n++;
-       if(!(r.hp>0)||!(r.t>=r.y))bad.push(c+':'+k+':'+r.y+' '+r.n);if(RIVAL_CAR[k]){const rc=rivalCar(k,r.y,c);if(rc[1]!==r.n||!byId(ENGINES,rc[2].e)||!byId(BODIES,rc[2].b)||(byId(BODIES,rc[2].b).y||0)>r.y+1&&k!=='people')bad.push(c+':'+k+':'+r.y+' узлы');}}}
+       if(!(r.hp>0)||!(r.t>=r.y))bad.push(c+':'+k+':'+r.y+' '+r.n);const yy=k==='mini'?Math.max(r.y,1936):r.y;/* малолитражка — класс с 1936 года: строку ряда раньше проверяем на первом году класса */if(RIVAL_CAR[k]&&yy<=r.t+REF_TAIL){const rc=rivalCar(k,yy,c);if(rc[1]!==r.n||!byId(ENGINES,rc[2].e)||!byId(BODIES,rc[2].b)||(byId(BODIES,rc[2].b).y||0)>yy+1&&k!=='people')bad.push(c+':'+k+':'+r.y+' узлы');}}}
    CK(n>=350&&!bad.length,'строк эталонов '+n+', все целы'+(bad.length?': '+bad.slice(0,6).join('; '):''));
    // лестница классов (ТЗ 8.31, п. 2): народный не сильнее среднего, средний — люкса; допуск 15 % (Morris Eight и Austin Ten 1935 года — 24 и 21 л. с.)
    const lad=[];for(const c of Object.keys(REF80))for(let y=1900;y<=2000;y++){const h=k=>refRow80(k,y,c),a=h('people'),b=h('middle'),l=h('lux'),m=h('mini');
@@ -94,9 +94,55 @@ require('./harness.js')(`{
    CK(compsOf('uk',t).some(x=>x.n==='Ford (Манчестер)')&&compsOf('us',t).every(x=>x.n!=='Toyota (США)'),'у Тоёды «Ford (Манчестер)» — соперник, а «Toyota (США)» — своя');
    // доля героя в смешанной строке
    const cp=(MCOMPS.us||[]).find(x=>x.n==='Ввоз из Японии'),s2=load('honda-1971-04');
-   if(cp){const v0=compVol(cp,s2),g0=ghostShare('us','moto',s2);cp.hs={honda:0.6};const v1=compVol(cp,s2),g1=ghostShare('us','moto',s2);delete cp.hs;
+   if(cp){const hs0=cp.hs;cp.hs={};const v0=compVol(cp,s2),g0=ghostShare('us','moto',s2);cp.hs={honda:0.6};const v1=compVol(cp,s2),g1=ghostShare('us','moto',s2);cp.hs=hs0;
      CK(v0>0&&Math.abs(v1-v0*0.4)<1e-6*v0+1e-9&&g1>g0,'смешанная строка ввоза: доля героя вынута из соперника ('+Math.round(v0)+' → '+Math.round(v1)+') и стала свободным местом');}
    else CK(false,'нет строки «Ввоз из Японии» у мотоциклов США');
-   CK(ownOpen80().length>0&&ownOpen80().every(o=>o.hero&&o.row),'список пар «герой — строка» без доли: '+ownOpen80().length);}
+   CK(ownOpen80().length===0&&OWN_MIX80_MISS.length===0,'у всех пар «герой — смешанная строка» доля задана'+(ownOpen80().length?': нет у '+ownOpen80().slice(0,5).map(o=>o.hero+' — '+o.row).join('; '):''));
+   const hj=heroShare80(cp,s2);CK(hj>0.35&&hj<0.65,'Хонда 1971 года: в ввозе японских мотоциклов в США её доля — '+pct(hj,0)+' (по выпуску марок Японии)');
+   const fo=ownRow80('cars','fr','Ford и Opel (Франция)'),sf={...f,y:1960};CK(heroShare80(fo,sf)>0.4&&heroShare80(fo,sf)<0.8&&heroShare80(fo,{...sf,pioneer:'opel'})>0.2,'«Ford и Opel (Франция)»: доли Форда и Опеля — по выпуску в Европе ('+pct(heroShare80(fo,sf),0)+' и '+pct(heroShare80(fo,{...sf,pioneer:'opel'}),0)+')');
+   CK(heroShare80(ownRow80('cars','in','Premier Automobiles'),{...f,y:1960,pioneer:'agnelli'})===0&&heroShare80(ownRow80('moto','in','Hero Honda и TVS'),{...h,y:1990})===0,'лицензиаты и совместные заводы (Premier, Hero Honda) — чужие фирмы');}
+  // ================= 8.30, п. 3–7. Класс «Малолитражка», кэй-класс и «народный автомобиль» министерства =================
+  {START1895=false;newGame('custom','jp','','normal','Т',{y0:1960});const s=G;
+   CK(SEG.mini&&ALLSEG.includes('mini')&&CARSEG.includes('mini')&&kindOpen('mini',s)&&!kindOpen('mini',{...s,y:1930}),'класс «Малолитражка» есть и открыт с 1936 года');
+   const b=byId(BODIES,'b91');CK(b&&b.mini&&b.seats>=4&&b.y===1955&&!!PART_WIKI.b91,'кузов малолитражки на четверых — с 1955 года, со статьёй');
+   CK(/Chevrolet/.test(rivalCar('people',1955,'us')[1])&&!/Chevrolet|Ford|Plymouth/.test(rivalCar('people',1955,'jp')[1]),'1955 год: эталон народного в США — «'+rivalCar('people',1955,'us')[1]+'», в Японии — «'+rivalCar('people',1955,'jp')[1]+'»');
+   const md={...rivalDesign('mini',1956),id:-7,name:'Проба',status:'prod',launched:mi(s)-24,price:0};md.price=Math.round(prefP('mini','jp',s));
+   CK(byId(ENGINES,md.e).cc<=360&&byId(ENGINES,md.e).hp<=16&&segOf(md)==='mini'&&segIn80(md,'jp',s)==='mini','модель с отделкой «Малолитражка», 360 см³ и 15 л.с. — в своём классе');
+   const C=classCompare(md,{...s,y:1956},'jp'),Cp=classCompare({...md,t:'t0',price:Math.round(prefP('people','jp',{...s,y:1956}))},{...s,y:1956},'jp');
+   CK(/Suzulight/.test(C.ref.name)&&C.zone.perf==='norm'&&C.S>0.8&&C.S<1.25,'1956 год: против «'+C.ref.name+'» — '+pct(C.S,0)+' соперника, мощность в норме');
+   CK(Cp.zone.perf!=='norm'&&Cp.S<C.S,'та же машина в народном классе — против «'+Cp.ref.name+'», мощность ниже нормы ('+pct(Cp.S,0)+')');
+   const R0=mkCountry('jp',s,[]),R1=mkCountry('jp',s,[md],null,null,1),you=R1.by[md.id]*12,seg=R0.segs.mini.inc*12,sb=compWeights('jp','mini',s).find(x=>/Subaru/.test(x.cp.n));
+   CK(you>0.04*seg&&you<0.5*seg,'1960 год, полный охват: '+fmtN(Math.round(you))+' машин в год — '+pct(you/seg,0)+' рынка малолитражек (Subaru — '+pct(sb?sb.w:0,0)+')');
+   const s70={...s,y:1970},m70=segAnnual('jp','mini',s70),p70=segAnnual('jp','people',s70);
+   CK(m70>3e5&&m70/(m70+p70)>0.2&&m70/(m70+p70)<0.6,'Япония 1970 года: малолитражек '+fmtN(Math.round(m70))+' — '+pct(m70/(m70+p70),0)+' народного рынка');
+   CK(Math.abs(prefP('mini','jp',s)/prefP('people','jp',s)-MINI_PRICE_K)<1e-9,'цена класса — '+MINI_PRICE_K+' народного');
+   CK(segAnnual('se','mini',s)===0&&segIn80(md,'se',s)==='people','где долей нет (Швеция) — малолитражка продаётся в народном классе');
+   CK(MINI_MIX80_MISS.length===0&&compWeights('jp','mini',s70).some(x=>/Subaru/.test(x.cp.n))&&compWeights('jp','mini',s70).some(x=>/Suzuki/.test(x.cp.n))&&compWeights('it','mini',{...s,y:1965}).some(x=>x.cp.n==='FIAT')&&compWeights('ru','mini',{...s,y:1975}).some(x=>x.cp.n==='ЗАЗ'),'соперники класса — Subaru, Suzuki, FIAT, ЗАЗ'+(MINI_MIX80_MISS.length?'; нет строк: '+MINI_MIX80_MISS.join(', '):''));
+   const big={...md,e:'e20'};CK(hiddenTerms(big,s,'jp').L.some(x=>x.id==='kei')&&!hiddenTerms(md,s,'jp').L.some(x=>x.id==='kei')&&!hiddenTerms(big,s,'it').L.some(x=>x.id==='kei'),'кэй-класс: мотор больше предела закона в Японии — без льгот (скрытое условие), в Италии такого закона нет');
+   CK(keiLimit80(1960)===360&&keiLimit80(1980)===550&&keiLimit80(1995)===660,'предел закона: 360 см³ до 1976 года, 550 до 1990-го, потом 660');}
+  {START1895=false;newGame('custom','jp','','normal','Т',{y0:1955});const s=G;s.m=4;worldCheck(s);
+   CK(s.mvtp&&s.wseen.mvtp55,'май 1955 года: министерство объявило «народный автомобиль», задание открыто');
+   const m1={...rivalDesign('mini',1956),id:-8,name:'Кэй-проба',status:'prod',launched:mi(s),lastMade:100,price:1150};s.models.push(m1);
+   CK(mvtpMiss(m1,s,MVTP.t1).length===0&&mvtpMiss(m1,s).length===2,'кэй-кар на четверых за $1 150 — «как Subaru 360»; до требований министерства не хватает скорости и цены');
+   const c0=s.cash;mvtpCheck(s);const c1=s.cash;mvtpCheck(s);CK(s.mvtp.t1&&c1>c0&&s.cash===c1&&!s.mvtp.done,'первая ступень «раньше Subaru» — награда один раз');
+   CK(/Народный автомобиль/.test(boardCard(s)),'задание — на доске вызовов');
+   s.y=1966;s.m=0;mvtpCheck(s);CK(s.mvtp.over&&!mvtpCard(s),'после 1965 года задание снято');
+   START1895=false;newGame('custom','us','','normal','Т',{y0:1955});G.m=4;worldCheck(G);CK(!(G.wseen||{}).mvtp55,'игроку в США без дилеров в Японии события нет');}
+  // ================= 8.32. Налог на владение — по стране и году, с настоящим основанием =================
+  {START1895=false;newGame('custom','jp','','normal','Т',{y0:1959});const s=G;
+   const md={...rivalDesign('moside',1959),id:-11,name:'Коляска',status:'prod',launched:mi(s)-6,price:600};s.models.push(md);
+   const tj=hiddenTerms(md,s,'jp').L.find(x=>x.id==='tax'),tu=hiddenTerms(md,s,'us').L.find(x=>x.id==='tax');
+   CK(engCc80(byId(ENGINES,md.e))>250&&tj&&/250 см³/.test(tj.txt)&&!tu,'Хонда 1959, мотоцикл с коляской на '+engCc80(byId(ENGINES,md.e))+' см³: в Японии — техосмотр и налог по объёму мотора ('+(tj?tj.txt.slice(0,50):'нет')+'), в США налога нет');
+   CK(hpTax(md,'us',s)===0&&hpTax(md,'jp',s)>0,'продажи в США этим налогом не режутся, в Японии режутся');
+   const sm=ENGINES.find(e=>e.moto&&engCc80(e)<=250&&e.y<=1959);CK(sm&&hpTax({...md,e:sm.id},'jp',s)===0,'мотоцикл до 250 см³ в Японии — без техосмотра: штрафа нет');
+   const car=y=>({...rivalDesign('middle',y),id:-12,status:'prod',launched:0,price:2000}),at=y=>({...s,y}),tx=(y,c)=>ownTax80(car(y),c,at(y));
+   CK(tx(1930,'uk')&&!tx(1950,'uk'),'Британия: налог по налоговым л. с. до 1946 года, с 1948-го — одна ставка для всех');
+   CK(/CV/.test((tx(1960,'fr')||{}).txt||'')&&/CV/.test((tx(1960,'it')||{}).txt||'')&&/см³/.test((tx(1960,'de')||{}).txt||''),'Франция и Италия — налоговые л. с., Германия — объём мотора');
+   CK(!tx(1935,'de')&&!tx(1970,'jp')&&!tx(1960,'us')&&!tx(1960,'se'),'мотор налогом не штрафуется: Германия 1933–1946, Япония до 1979 года, США; Швеция — правил не нашли');
+   CK(engCc80(byId(ENGINES,'e26'))===4343&&engCc80(byId(ENGINES,'e68'))===2500&&engCc80(byId(ENGINES,'me15'))===98,'объём мотора — из каталога и названия (кубические дюймы, литры, см³)');
+   s.dealers={...(s.dealers||{}),us:5};const h=hiddenHTML(md,s);HIDC80[md.id]='us';const hu=hiddenHTML(md,s);delete HIDC80[md.id];
+   CK(/data-c="us"/.test(h)&&/Покупатели — Япония/.test(h)&&/Покупатели — США/.test(hu)&&!/250 см³/.test(hu),'карточка модели — по рынкам: переключатель стран, строки и итог для выбранной');
+   CK(taxNote80(md,s,'jp').some(t=>/250 см³/.test(t))&&/250 см³/.test(hiddenHTML({...md,id:undefined},s,true)),'подсказка о классах налога — в конструкторе');
+   CK(lookK80('us',1955)>lookK80('de',1955)&&lookK80('jp',1985)>1,'мода на цвет — по стране и десятилетию');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

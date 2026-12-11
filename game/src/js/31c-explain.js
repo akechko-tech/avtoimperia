@@ -25,7 +25,7 @@ function xRestNote(what,md,f){try{errQuiet(new RangeError('«Как посчит
 function xWeights(rows){const S=rows.reduce((a,r)=>a+(r.e!=null?Math.abs(r.e):0),0);if(S>0&&rows.filter(r=>r.e!=null).length>1)rows.forEach(r=>{if(r.e!=null)r.wt=Math.abs(r.e)/S;});return rows;}
 function xRow(l,va,vr,e,ta,tr,sa,sr){const f=t=>typeof t==='function'?t:null,fa=f(ta),fr=f(tr)||fa;
   return {l,va,vr,e,f:Math.pow(va/vr,e),ta:fa?fa(va):ta,tr:fr?fr(vr):(tr==null?ta:tr),sa:sa||'',sr:sr||''};}
-const X_TRIM={t0:'базовое',t1:'комфорт',t2:'люкс',t3:'спортивное'};
+const X_TRIM={t0:'базовое',t1:'комфорт',t2:'люкс',t3:'спортивное',t4:'малолитражное'};
 function xPartName(mo,k){return mo?({e:'Мотор',g:'Передача',c:'Рама и вилка',w:'Шины',k:'Тормоз',b:'Седло или коляска'})[k]:({e:'Мотор',g:'Коробка',c:'Рама',w:'Шины',k:'Тормоза',b:'Кузов'})[k];}
 // надёжность деталей (доля машин без серьёзной поломки) — множители, как в carBase
 function xRelParts(S){const p=S.p,cm=chassisMax(p.c,S.md),load=p.e.hp/Math.max(1,cm);

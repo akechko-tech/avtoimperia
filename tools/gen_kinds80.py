@@ -70,15 +70,30 @@ def main():
             T = out.get('it', {}).get(g)
             if T:
                 for y in [y for y in T if y >= min(A)]: del T[y]
+    # малолитражки: доля в продажах легковых (mini-shares.tsv); ноль — за пять лет до первого числа, в Японии — в 1955 году (первый кэй-кар, Suzulight)
+    MS = collections.OrderedDict(); fn = os.path.join(SRC, 'mini-shares.tsv')
+    if os.path.exists(fn):
+        for r in csv.DictReader(open(fn, encoding='utf-8'), delimiter='\t'):
+            sh = f(r.get('share'))
+            try: y = int(r['year'])
+            except (TypeError, ValueError): continue
+            if sh is None or not (0 < sh < 1): continue
+            MS.setdefault(r['country'], {})[y] = round(sh, 4)
+        for c, T in MS.items():
+            y0 = min(T); T[1955 if c == 'jp' else max(1936, y0 - 5)] = 0
+            MS[c] = collections.OrderedDict(sorted(T.items()))
     js = ['/* ================= 0.80, блок 5: ДОЛИ МОТОРОЛЛЕРОВ И МОПЕДОВ ПО СТРАНАМ И ГОДАМ — ДАННЫЕ =================',
           '   Собрано tools/gen_kinds80.py из research/0.80/refs/class-shares.tsv и ряда JAMA (moto-markets.jsonl). Руками не править.',
           '   scooter — доля мотороллеров в «мотоциклы + мотороллеры»; moped — мопедов (до 50 см³) на единицу «мотоциклы + мотороллеры»;',
           '   inc — входят ли мопеды в число игры «мотоциклов в год» (MKT_MOTO) с этого года. Стран без чисел здесь нет: там класс от мотоциклов не отделён. */',
           'Object.assign(MOTO_KIND,' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('"', '') + ');',
           '// регистрации по годам, штук: [мотоциклы (с колясками), мотороллеры, мопеды] — Италия, ANCMA',
-          'Object.assign(MOTO_ABS,' + json.dumps(ABS, ensure_ascii=False, separators=(',', ':')).replace('"', '') + ');', '']
+          'Object.assign(MOTO_ABS,' + json.dumps(ABS, ensure_ascii=False, separators=(',', ':')).replace('"', '') + ');',
+          '// доля малолитражек в продажах легковых (кэй-кары, микромобили, Fiat 500, 2CV, Mini, «Запорожец») — research/0.80/refs/mini-shares.tsv',
+          'Object.assign(MINI_SH,' + json.dumps(MS, ensure_ascii=False, separators=(',', ':')).replace('"', '').replace('},', '},\n  ') + ');', '']
     js[4] = js[4].replace('},', '},\n  ')
     open(OUT, 'w', encoding='utf-8').write('\n'.join(js))
+    for c, T in MS.items(): print(c, 'малолитражки:', dict(T))
     for c, T in ABS.items(): print(c, 'числа по годам:', min(T), '–', max(T), len(T))
     for c, o in out.items(): print(c, {g: '%d точек, %s–%s' % (len(T), min(T), max(T)) for g, T in o.items() if g != 'inc'})
 

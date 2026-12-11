@@ -87,6 +87,9 @@ const ACT={
     if(d.k==='b'&&draft.t==='t3'&&!bodyOpen(d.v)){draft.t='t2';dNote={txt:'⚠️ Спортивная отделка — только для открытых кузовов. С этим кузовом машина идёт в класс «Люкс»; для спортивной выберите открытый кузов.',sig:dSig(draft)};}
     if(d.k==='t'&&d.v==='t3'&&!bodyOpen(draft.b)){const b=unlockedP(BODIES,G).filter(x=>bodyOpen(x.id)).sort((a,c)=>a.y-c.y);const nb=b[b.length-1]||{id:'b1',name:'открытый'};draft.b=nb.id;
       dNote={txt:`⚠️ Спортивная отделка — только для открытых кузовов: кузов сменён на «${esc(byId(BODIES,nb.id)?byId(BODIES,nb.id).name:nb.name)}».`,sig:dSig(draft)};}
+    // 0.80: оснащение «Малолитражка» — только на маленьком кузове: большой кузов переводит машину в народный класс, а выбор оснащения ставит маленький кузов
+    if(d.k==='b'&&draft.t==='t4'&&!kindBodyOk('mini',byId(BODIES,d.v)||{})){draft.t='t0';dNote={txt:'⚠️ «Малолитражка» — только на маленьком кузове. С этим кузовом машина идёт в класс «Народный».',sig:dSig(draft)};}
+    if(d.k==='t'&&d.v==='t4'&&!kindBodyOk('mini',byId(BODIES,draft.b)||{})){const b=unlockedP(BODIES,G).filter(x=>kindBodyOk('mini',x)).sort((a,c)=>a.y-c.y),nb=b[b.length-1];if(nb){draft.b=nb.id;dNote={txt:`⚠️ «Малолитражка» — только на маленьком кузове: кузов сменён на «${esc(nb.name)}».`,sig:dSig(draft)};}else draft.t='t0';}
     const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   dsec:d=>{draft.open=draft.open===d.k?null:d.k;const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   // 0.61: патенты прямо в конструкторе — купить, запатентовать, взять узел фирмы; лист конструктора остаётся открытым
@@ -97,6 +100,7 @@ const ACT={
     if(isMotoSeg(k)!==isMoto(draft)){const nm=draft.name,pt=draft.paint;Object.assign(draft,rivalDesign(k,G.y),{name:nm,paint:pt,open:null});try{draft.eq=isMotoSeg(k)?[]:eqAuto(draft,kindIsTruck(k)?'truck':k,G);}catch(_){draft.eq=[];}if(!isMotoSeg(k)){draft.t=KIND_TRIM[k]||'t0';}const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;return;}
     if(isMotoSeg(k)){const b=unlockedP(BODIES,G,1).filter(x=>kindBodyOk(k,x)),keep=b.find(x=>x.id===draft.b);draft.b=(keep||b[b.length-1]||{id:k==='moside'?'mb1':k==='scooter'?'mb4':k==='moped'?'mb7':'mb0'}).id;draft.t='t0';const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;return;}
     if(kindIsTruck(k)!==kindIsTruck(was)||(kindIsTruck(k)&&k!==was))Object.assign(draft,rivalDesign(k,G.y));else draft.t=KIND_TRIM[k];
+    if(k==='mini'&&!kindBodyOk('mini',byId(BODIES,draft.b)||{})){const b=unlockedP(BODIES,G).filter(x=>kindBodyOk('mini',x)).sort((a,c)=>a.y-c.y);if(b.length)draft.b=b[b.length-1].id;}
     if(k==='sport'&&!bodyOpen(draft.b)){const b=unlockedP(BODIES,G).filter(x=>bodyOpen(x.id));draft.b=(b.find(x=>x.id==='b10')||b[b.length-1]||{id:'b1'}).id;}
     const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   eqToggle:d=>{const L=eqOf(draft),e=EQ_BY[d.v];if(!e)return;let out=L.includes(e.id)?L.filter(x=>x!==e.id&&!(EQ_BY[x].req===e.id)):L.concat([e.id]);if(!L.includes(e.id)){if(e.req&&!out.includes(e.req))out.push(e.req);if(e.sup)out=out.filter(x=>x!==e.sup);}draft.eq=out;const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},

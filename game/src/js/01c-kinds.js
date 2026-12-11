@@ -40,7 +40,7 @@ function bodyKind(b){if(!b)return '';if(b.kind)return b.kind;
 function isVanBody(id){const b=typeof id==='string'?(typeof byId==='function'?byId(BODIES,id):null):id;return !!b&&bodyKind(b)==='van';}
 // Группы видов — первый шаг конструктора. ic — значок, who — кто покупает
 const KIND_GRP={
-  car:{n:'Легковой автомобиль',ic:'🚗',who:'семьи, врачи, коммивояжёры, богачи',kinds:['people','middle','lux','sport','taxi']},
+  car:{n:'Легковой автомобиль',ic:'🚗',who:'семьи, врачи, коммивояжёры, богачи',kinds:['mini','people','middle','lux','sport','taxi']},
   cargo:{n:'Грузовик',ic:'🚚',who:'лавки, заводы, перевозчики',kinds:['van','truck']},
   bus:{n:'Автобус',ic:'🚌',who:'города, автобусные линии, школы',kinds:['bus','coach','school']},
   spec:{n:'Спецтехника',ic:'🚒',who:'города, почта, нефтяные компании, подрядчики',kinds:['fire','amb','mail','tank','dump','refuse']},

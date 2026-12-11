@@ -6,7 +6,7 @@ const yf=s=>s.y+s.m/12;
 const dstr=s=>MONTHS[s.m]+' '+s.y;
 const unlocked=(arr,s)=>arr.filter(x=>x.y<=s.y);
 const isTruck=md=>!!byId(BODIES,md.b).truck;
-const segOf=md=>isTruck(md)?'truck':isMoto(md)?motoSegOf(md):md.t==='t0'?'people':md.t==='t1'?'middle':md.t==='t3'?'sport':'lux';
+const segOf=md=>isTruck(md)?'truck':isMoto(md)?motoSegOf(md):md.t==='t0'?'people':md.t==='t1'?'middle':md.t==='t3'?'sport':md.t==='t4'?'mini':'lux';   /* 0.80: t4 — «Малолитражка» */
 // Спортивное оснащение — только на открытом кузове
 // 0.60, правки 28.11: открытый кузов — по данным кузова (не закрытый, не грузовой и не мотоциклетный), а не по списку кузовов
 // до 1930 года: «Спортивный родстер» 1948 года не попадал в список, и машина с ним уезжала в «Люкс»
@@ -211,6 +211,8 @@ const CHAR_HINT={perf:'лошадиных сил на тонну',rel:'реже 
 // народный класс считает, во что обходится километр на человека — бензин, ремонт, места в салоне; средний класс платит за комфорт;
 // люкс ждёт лучшего во всём, кроме экономии; спортивный — скорости, тормозов и яркой машины
 const CHAR_W={people:{perf:0.08,rel:0.22,comf:0.06,ease:0.12,safe:0.05,econ:0.32,cap:0.15},
+  // 0.80: малолитражку берут за цену, расход и простоту; мощность и вместимость весят меньше, чем у народной
+  mini:{perf:0.04,rel:0.22,comf:0.05,ease:0.16,safe:0.04,econ:0.41,cap:0.08},
   middle:{perf:0.17,rel:0.16,comf:0.32,ease:0.1,safe:0.1,econ:0.05,cap:0.1},
   lux:{perf:0.22,rel:0.16,comf:0.3,ease:0.1,safe:0.12,econ:0,cap:0.1},
   // спортивные: скорость и разгон, тормоза и сцепление, лёгкость управления; комфорт почти не важен
@@ -242,7 +244,7 @@ function carChar(md,y){
   const mtbf=1/Math.max(0.01,1-st.rel),smooth=engSmooth(p.e);
   const fuel=p.e.fuel*Math.pow(mass/1000,0.6)/eff;
   return {perf:st.hp*eff/mass*1000,rel:Math.sqrt(mtbf),
-    comf:p.c.ride*(1+0.03*U(p.c.id))*(p.w.ride||1)*(1+0.02*U(p.w.id))*(p.b.comf||1)*(1+0.04*U(p.b.id))*smooth*({t0:1,t1:1.25,t2:1.6,t3:0.95}[p.t.id]||1),
+    comf:p.c.ride*(1+0.03*U(p.c.id))*(p.w.ride||1)*(1+0.02*U(p.w.id))*(p.b.comf||1)*(1+0.04*U(p.b.id))*smooth*({t0:1,t1:1.25,t2:1.6,t3:0.95,t4:0.9}[p.t.id]||1),
     ease:p.g.ease*(1+0.04*U(p.g.id))*(0.6+0.4*p.k.ease)*(p.w.solid?0.85:1)*Math.pow(1000/Math.max(500,mass),0.2),
     safe:st.brk*st.grip*(p.b.closed?1.12:1),econ:Math.pow(1/fuel,0.8)*Math.pow((p.w.life||300)*(1+0.1*U(p.w.id)),0.05)*Math.pow(mtbf,0.1),
     cap:truck?pay:(p.b.seats||2),hp:st.hp,kg:st.kg,relP:st.rel,fuel,mtbf,vT:truck?truckSpeed(st,pay)*(p.b.trk?0.45:p.b.farm?0.6:1):0,seats:p.b.seats||2,trk:p.b.trk?1:0,arm:p.b.arm||0};
@@ -275,7 +277,7 @@ function rivalRef(md,y){const kind=rivalKind(md),r=rivalCar(kind,y),b=byId(BODIE
    следующая потеря стоит втрое дороже (циклокары 1913–1914 годов с 8–10 силами продавались два сезона). Итог — взвешенная сумма
    полезностей по весам класса (CHAR_W), S — её экспонента: у нормы S = 1, как и было, поэтому мир без игрока не меняется. */
 const CHAR_SAT_DEF={perf:1.5,rel:1.6,comf:1.6,ease:1.5,safe:1.5,econ:1.5,cap:1.3};
-const CHAR_SAT={people:{perf:1.35,comf:1.4},lux:{perf:1.7,rel:1.8,comf:2,econ:1.2},sport:{perf:2.5,safe:1.8,comf:1.3,econ:1.2},truck:{perf:1.3,comf:1.2,econ:1.6},moto:{perf:1.8},moside:{perf:1.4},
+const CHAR_SAT={mini:{perf:1.25,comf:1.3,econ:2.2},people:{perf:1.35,comf:1.4},lux:{perf:1.7,rel:1.8,comf:2,econ:1.2},sport:{perf:2.5,safe:1.8,comf:1.3,econ:1.2},truck:{perf:1.3,comf:1.2,econ:1.6},moto:{perf:1.8},moside:{perf:1.4},
   scooter:{perf:1.25,comf:1.8},moped:{perf:1.15,econ:2}};   // 0.80: мотороллеру сверх нормы мощность почти не нужна, зато удобство ценят долго; мопед берут за расход — его потолок выше
 const CHAR_THR_DEF={perf:0.6,rel:0.6,comf:0.5,ease:0.5,safe:0.6,econ:0.5,cap:0.5};
 const CHAR_THR={lux:{comf:0.7,rel:0.7},sport:{perf:0.75},truck:{perf:0.7,rel:0.7}};
@@ -328,15 +330,15 @@ function mq(md,s,c,g){return Math.max(0.05,QG[g||segOf(md)]*classScore(md,s,c));
 function modelR(md,s){return classScore(md,s);}
 // Грузоподъёмность: фургон стоит дешевле грузовика, трёхтонка — дороже
 function payK(md){const b=byId(BODIES,md.b);return b.truck?(b.pk||Math.pow((b.pay||1.5)/1.5,0.6)):1;}/* 0.51: pk — типичная цена нового вида против полуторатонки */
-const KIND_TRIM={people:'t0',middle:'t1',lux:'t2',sport:'t3',van:'t0',truck:'t0',moto:'t0',moside:'t0',scooter:'t0',moped:'t0'};
+const KIND_TRIM={mini:'t4',people:'t0',middle:'t1',lux:'t2',sport:'t3',van:'t0',truck:'t0',moto:'t0',moside:'t0',scooter:'t0',moped:'t0'};
 for(const k in KIND_NEW)KIND_TRIM[k]='t0';
-const KIND_NAME={people:'Народная',middle:'Средний класс',lux:'Люкс',sport:'Спортивная',van:'Фургон',truck:'Грузовик',moto:'Мотоцикл',moside:'Мотоцикл с коляской',scooter:'Мотороллер',moped:'Мопед'};
+const KIND_NAME={mini:'Малолитражка',people:'Народная',middle:'Средний класс',lux:'Люкс',sport:'Спортивная',van:'Фургон',truck:'Грузовик',moto:'Мотоцикл',moside:'Мотоцикл с коляской',scooter:'Мотороллер',moped:'Мопед'};
 for(const k in KIND_NEW)KIND_NAME[k]=KIND_NEW[k].n;
 // вид → класс рынка: всё «не легковое» покупают как технику для дела (рынок работ, 105-market.js)
 function kindSeg(kind){return kind==='van'||kind==='truck'||kindIsNew(kind)?'truck':kind;}
 function kindBodyOk(kind,b){if(isMotoSeg(kind))return !!b.moto&&motoBodyKind80(b)===kind;if(b.moto)return false;   // 0.80: кузов мотороллера — только в класс «Мотороллер», мопеда — в «Мопед»
   if(kindIsNew(kind))return bodyKind(b)===kind;
-  return kind==='van'?bodyKind(b)==='van':kind==='truck'?!!b.truck&&bodyKind(b)==='truck':kind==='sport'?bodyOpen(b.id):!b.truck;}
+  return kind==='van'?bodyKind(b)==='van':kind==='truck'?!!b.truck&&bodyKind(b)==='truck':kind==='sport'?bodyOpen(b.id):kind==='mini'?!!b.mini&&!b.truck:!b.truck;}
 // Конструкция соперника класса — отправная точка для новой модели
 function rivalDesign(kind,y){const r=rivalCar(kind,y);return {...r[2],t:KIND_TRIM[kind]};}
 // Подбор конструкции: по очереди меняем каждую деталь на лучшую для прибыли при подходящей цене
