@@ -20,3 +20,6 @@ ACT.cGo80=function(d){const s=G;if(cGo80(s,d.c,d.k)){try{BP_CACHE.clear();}catch
 
 // 8.5: у каждой карточки дел — свой список (несколько карточек на одном экране не путают кнопки)
 ['tip','tipHide'].forEach(a=>{const f0=ACT[a];if(!f0)return;ACT[a]=function(d){const m=/^([a-z]+):(\d+)$/.exec(String(d&&d.k||''));if(!m||!TIPS80[m[1]])return f0.apply(this,arguments);const keep=TIPS;TIPS=TIPS80[m[1]];try{return f0.call(this,{...d,k:m[2]});}finally{if(TIPS===TIPS80[m[1]])TIPS=keep;}};});
+
+// 8.6: реклама — три положения (31z4-ad80.js)
+ACT.adPol80=function(d){const s=G;if(!['max','eff','own'].includes(d.v))return;s.adPol80=d.v;adTick80(s);logTo80(s,`Реклама: ${d.v==='max'?'максимальная':d.v==='eff'?'эффективная':'своя сумма'} — ${money(s.ad||0)} в месяц.`);save();rerender();};

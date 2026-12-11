@@ -52,5 +52,12 @@ require('./harness.js')(`{
    const hm=advisorCard(s,'market');CK(per.market===0||(hm.match(/data-act="tip"/g)||[]).length===Math.min(3,adviceList(s).filter(t=>t.tab==='market'&&t.btn&&t.run).length),'наверху раздела — до трёх дел раздела ('+JSON.stringify(per)+')');
    let hl='',hr='';try{hl=vLog();}catch(e){hl=String(e);}try{hr=vRace();}catch(e){hr=String(e);}CK(!per.log||/Дела раздела/.test(hl),'«Империя» — свои дела наверху');CK(!per.race||/Дела раздела/.test(hr),'«Гонки» — свои дела наверху');
    const main=advisorCard(s);CK(/Дела и советы/.test(main),'«Дела» на «Заводе» — главные из всех разделов');}
+  // ================= 8.6. Реклама =================
+  {const s=load('toyoda-1961-06');CK(adPol80(s)==='own','8.6: у старой партии — «Своя сумма», как было');const E=adEff80(s);
+   CK(E&&E.max>=E.eff&&E.eff>=0,'эффективная и максимальная посчитаны: '+(E&&money(E.eff))+' / '+(E&&money(E.max))+' (сейчас '+money(s.ad||0)+')');
+   const R=AD80_K.map(k=>Math.round(adRef(s)*k/10)*10);CK(E&&E.effV>=E.cur.v-1,'«Эффективная» не хуже нынешней по прибыли марки');
+   s.adPol80='eff';adTick80(s);CK(s.ad===E.eff,'«Эффективная» ставит бюджет');s.adPol80='max';adTick80(s);CK(s.ad===E.max,'«Максимальная» — до насыщения');
+   s.adPol80='own';s.ad=0;adEff80.k=null;const T=adviceList(s).filter(t=>t.icon==='📰');CK(T.length<=1&&(!T.length||/Эффективная/.test(T[0].btn)),'помощник напоминает о перекосе — одним делом');
+   s.ui=s.ui||{};s.ui.mk9=s.country;const h=vMarket();const a=h.indexOf('id="fc-adc80"'),p=h.indexOf('id="fc-cprice80"');CK(a>0&&p>=0&&a>p&&h.indexOf('id="fc-adc"')<0,'карточка рекламы — сразу под ценой страны, старой внизу нет');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);
