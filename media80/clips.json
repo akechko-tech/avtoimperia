@@ -68,5 +68,61 @@
   "page": "https://commons.wikimedia.org/wiki/File:Frank_Ferera,_Helen_Louise_-_Hawaiian_Portuguese_Tango.ogg",
   "d": 189.1,
   "size": 1544788
+ },
+ "m80_de_kollo1": {
+  "key": "[\"File:Dacapo-lyrophon-20581.ogg\", 0, 174, 1, 0, \"v3\"]",
+  "title": "File:Dacapo-lyrophon-20581.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dacapo-lyrophon-20581.ogg",
+  "d": 173.6,
+  "size": 1427412
+ },
+ "m80_de_kollo2": {
+  "key": "[\"File:Dacapo-lyrophon-20580.ogg\", 0, 162, 1, 0, \"v3\"]",
+  "title": "File:Dacapo-lyrophon-20580.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dacapo-lyrophon-20580.ogg",
+  "d": 161.1,
+  "size": 1323026
+ },
+ "m80_de_boccaccio1": {
+  "key": "[\"File:Parlophon-p1923i-7986.ogg\", 0, 212, 1, 0, \"v3\"]",
+  "title": "File:Parlophon-p1923i-7986.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Parlophon-p1923i-7986.ogg",
+  "d": 211.0,
+  "size": 1733683
+ },
+ "m80_de_boccaccio2": {
+  "key": "[\"File:Parlophon-p1923ii-7987.ogg\", 0, 231, 1, 0, \"v3\"]",
+  "title": "File:Parlophon-p1923ii-7987.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Parlophon-p1923ii-7987.ogg",
+  "d": 230.6,
+  "size": 1894898
+ },
+ "m80_de_zinn2": {
+  "key": "[\"File:Die Parade der Zinnsoldaten - SMV - 78F 0148A.wav\", 0, 95, 0, 0, \"v3\"]",
+  "title": "File:Die Parade der Zinnsoldaten - SMV - 78F 0148A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Die_Parade_der_Zinnsoldaten_-_SMV_-_78F_0148A.wav",
+  "d": 94.5,
+  "size": 1148834
+ },
+ "m80_fr_lanciers1": {
+  "key": "[\"File:Quadrille des lanciers 1 - les tiroirs.ogg\", 0, 106, 0, 0, \"v3\"]",
+  "title": "File:Quadrille des lanciers 1 - les tiroirs.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Quadrille_des_lanciers_1_-_les_tiroirs.ogg",
+  "d": 105.1,
+  "size": 1262784
+ },
+ "m80_fr_lanciers2": {
+  "key": "[\"File:Quadrille des lanciers 2 - les lignes.ogg\", 0, 116, 0, 0, \"v3\"]",
+  "title": "File:Quadrille des lanciers 2 - les lignes.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Quadrille_des_lanciers_2_-_les_lignes.ogg",
+  "d": 115.4,
+  "size": 1412860
+ },
+ "m80_fr_lanciers3": {
+  "key": "[\"File:Quadrille des lanciers 3 - les moulinets.ogg\", 0, 109, 0, 0, \"v3\"]",
+  "title": "File:Quadrille des lanciers 3 - les moulinets.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Quadrille_des_lanciers_3_-_les_moulinets.ogg",
+  "d": 108.1,
+  "size": 1303409
  }
 }
