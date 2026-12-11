@@ -1,2 +1,11 @@
 == job wikitext
 wikitext 393 pages
+== job minjust
+get retry 1 https://minjust.gov.ru/uploaded/files/exportfsm.csv <HTTPError 403: 'Forbidden'>
+get retry 2 https://minjust.gov.ru/uploaded/files/exportfsm.csv <HTTPError 403: 'Forbidden'>
+get retry 3 https://minjust.gov.ru/uploaded/files/exportfsm.csv <HTTPError 403: 'Forbidden'>
+minjust fail https://minjust.gov.ru/uploaded/files/exportfsm.csv RuntimeError('get failed: https://minjust.gov.ru/uploaded/files/exportfsm.csv')
+get retry 1 https://minjust.gov.ru/ru/extremist-materials/?download=csv <HTTPError 403: 'Forbidden'>
+get retry 2 https://minjust.gov.ru/ru/extremist-materials/?download=csv <HTTPError 403: 'Forbidden'>
+get retry 3 https://minjust.gov.ru/ru/extremist-materials/?download=csv <HTTPError 403: 'Forbidden'>
+minjust fail https://minjust.gov.ru/ru/extremist-materials/?download=csv RuntimeError('get failed: https://minjust.gov.ru/ru/extremist-materials/?download=csv')
