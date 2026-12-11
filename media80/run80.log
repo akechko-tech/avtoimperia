@@ -42,3 +42,8 @@ cut m80_uk_hello 177 s 1457631
 cut m80_ru_yablochko 164 s 1350406
 cut m80_ru_sopki_bragin 149 s 1228608
 cut m80_ru_kolokolchiki 189 s 1553137
+== job publish
+published m80_us_boston.m4a
+published m80_us_connecticut.m4a
+published m80_us_threeoclock.m4a
+published total 317 of 39
