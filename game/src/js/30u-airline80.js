@@ -10,7 +10,7 @@
    Доходности — оценка игры (на проверку автору). */
 const AIRLINE80={us:['Pan American',1927],uk:['Imperial Airways',1924],de:['Lufthansa',1926],fr:['Air France',1933],in:['Air India',1946],it:['Alitalia',1946],se:['SAS',1946],jp:['Japan Air Lines',1951],kr:['Korean Air',1969]};
 function alOpen80(s){return s&&s.mode!=='racer'&&yf(s)>=1919;}
-function alRet80(s){const y=yf(s);let r=y<1930?0.002:y<1946?0.004:y<1958?0.006:y<1974?0.009:y<1980?0.004:0.007;try{if(isWar(s.y,s.m,s.country))r-=0.01;}catch(e){}try{const e=econ(s.y,s.m,s.country);if(e&&e.f<0.9)r-=0.006;}catch(e){}return r;}
+function alRet80(s){const y=yf(s);let r=y<1930?0.002:y<1946?0.004:y<1958?0.006:y<1974?0.009:y<1980?0.004:0.007;try{if(isWar(s.y,s.m,s.country))r-=0.01;}catch(e){errQuiet(e);}try{const e=econ(s.y,s.m,s.country);if(e&&e.f<0.9)r-=0.006;}catch(e){errQuiet(e);}return r;}
 function alBuyPrice80(s,c){const A=AIRLINE80[c];if(!A||yf(s)<A[1])return 0;return Math.round(300000*cpi(s)*Math.pow(1.06,Math.max(0,s.y-A[1]))/1000)*1000;}
 function alCreate80(s,amt){if(s.al80||!alOpen80(s))return false;amt=Math.round(amt/1000)*1000;if(amt<Math.round(50000*cpi(s))||noPay(s,amt))return false;s.cash-=amt;s.al80={n:`Авиалинии «${s.company}»`,cap:amt,t:mi(s),pay:0.5,pr:0,tot:0};logTo80(s,`Основана авиакомпания «${s.al80.n}»: капитал ${money(amt)}.`);return true;}
 function alBuy80(s){const A=AIRLINE80[s.country],p=alBuyPrice80(s,s.country);if(s.al80||!p||noPay(s,p))return false;s.cash-=p;s.al80={n:A[0],cap:p,t:mi(s),pay:0.5,pr:0,tot:0,hist:1};logTo80(s,`Куплена авиакомпания «${A[0]}» за ${money(p)}.`);return true;}
