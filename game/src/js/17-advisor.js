@@ -299,7 +299,7 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   // реклама — около 4% выручки (в кризис — вдвое меньше)
   if(L){/* 0.71: нижняя планка рекламы — не больше десятой доли выручки. Прежняя («15% от нормы для рынка страны») на рынке в миллионы машин
        съедала малую фирму целиком: мастерская 1973 года в США с выручкой 50 тысяч в месяц тратила на рекламу 90 тысяч и разорялась за год. */
-    const rv=L.rev||0,lo=Math.min(adRef(s)*0.15,Math.max(rv*0.1,30*cpi(s)));s.ad=Math.round(Math.min(adRef(s)*0.8,Math.max(lo,rv*(calm?0.04:0.02)))/10)*10;}
+    const rv=L.rev||0,lo=Math.min(adRef(s)*0.15,Math.max(rv*0.1,30*cpi(s)));s.ad=Math.round(Math.min(adRef(s)*0.8,Math.max(lo,rv*(calm?0.04:0.02)*(typeof adBigK80==='function'?adBigK80(s):1)))/10)*10;}
   try{airHelperMonth(s,msg,pay,reserve);}catch(e){console.warn('air helper',e);}   // 0.51, этап 7: помощник ведёт и авиацех
   try{trialHelper(s,msg);}catch(e){console.warn('trial helper',e);}   // 0.60: помощник сам отправляет машины на испытания ведомств
   s.helperMsg={m:mi(s)+1,list:msg};if(msg.length)addLog('Помощник: '+msg.join('; ')+'.');}

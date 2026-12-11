@@ -54,6 +54,7 @@ function whyLow80(s,c){const L=s.last,mk=L&&L.mk&&L.mk[c];if(c===s.country||!dea
   const lc=L&&L.lostCapC&&L.lostCapC[c]||0,so=mk?(mk.sold||0):0;if(lc>=1)R.push({k:'short',t:`не хватило машин — ${fmtN(Math.round(lc))} (${pctD80(so/Math.max(1,so+lc))})`,why:'склад пуст: спрос всех стран режется'});
   const ld=mk&&mk.lostDlr||0;if(ld>=1)R.push({k:'dlr',t:`дилеры не успели — ${fmtN(Math.round(ld))}`,why:''});
   const wh=weakHp(md,s,c);if(wh>0.02)R.push({k:'model',t:`модель не подходит стране: «${md.name}» — мотор слаб для класса (${pctD80(Math.exp(-3.5*wh))})`,why:''});
+  try{const sh=foreignCeil80(s,c);if(sh<1&&mk&&mk.size>0&&(mk.sold||0)/mk.size>0.85*sh)R.push({k:'ceil',t:`чужая марка: потолок доли — ${pct(sh,1)} рынка на ${Math.max(1,Math.round((mi(s)-(s.impSince&&s.impSince[c]!=null?s.impSince[c]:mi(s)))/12))}-й год в стране`,why:'доверие растёт с годами (как у Toyota и VW в США); купленная местная марка — без потолка'});}catch(e){errQuiet(e);}
   const q=tradeQuota(s,c);if(q>0)R.push({k:'quota',t:`квота на ввоз: ${fmtN(q)} в год — вам ≈ ${fmtN(Math.round(q/12))} в месяц`,why:''});
   return {md,R};}
 function pctD80(k){const v=Math.round((k-1)*100);return (v>0?'+':v<0?'−':'')+Math.abs(v)+'%';}
