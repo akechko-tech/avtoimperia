@@ -18,14 +18,27 @@ function refRow80(kind,y,c){const T=REF80[c]&&REF80[c][kind];if(!T||!T.length)re
   if(r.t&&y>r.t+REF_TAIL)return null;            // модель сошла, а следующей в исследовании нет: ещё REF_TAIL лет она на дорогах, дальше — мировой эталон
   return r;}
 const REF_TAIL=5;
-// марка героя партии — латиницей, как в названиях эталонов (то же правило, что у подписи «историческая машина вашей марки»)
-function ownBrand80(s){try{const P=s&&s.pioneer,hb=typeof HERO_BRAND!=='undefined'&&HERO_BRAND[P],p=typeof PIONEERS!=='undefined'&&PIONEERS[P];
-  const w=hb?String(hb[1]).split(/[\s/]/)[0]:p&&p.wiki?String(p.wiki).trim().split(/\s+/).pop():'';return w&&w.length>2?w:'';}catch(_){return '';}}
-function refIsOwn80(x,s){const w=ownBrand80(s);if(!w||!x)return false;return String(x.mk||'').toLowerCase()===w.toLowerCase()||String(x.n||'').startsWith(w);}
+// марки героя партии: его строка среди соперников дома и отделения за границей (pk, pks), переименования (ren), HERO_BRAND —
+// «Fiat» у Аньелли, «Daimler» и «Mercedes» у Майбаха, «Datsun» и «Nissan» у Хасимото. По ним узнаём «свою» машину в ряду эталонов.
+const OWN_BRAND_X={benz:['mercedes'],maybach:['mercedes'],rao:['faw','jiefang','hongqi','цзефан','хунци'],laurin:['l&k','laurin'],hashimoto:['datsun','dat'],tata:['tata'],harley:['harley'],durant:['buick'],dedion:['de dion']};
+const OWN_BRAND_C=new Map();
+function ownBrands80(P){if(!P||P==='custom')return [];if(OWN_BRAND_C.has(P))return OWN_BRAND_C.get(P);const S=new Set();
+  const add=n=>{String(n||'').split(' / ').forEach(x=>{x=x.replace(/\s*\([^)]*\)/g,'').replace(/[«»]/g,'').trim().toLowerCase();if(x.length>2&&/^[a-zà-ÿœšžčřěůñ&0-9 .\-]+$/i.test(x)){S.add(x);const w=x.split(/[\s]/)[0];if(w.length>3)S.add(w);}});};
+  try{const hb=typeof HERO_BRAND!=='undefined'&&HERO_BRAND[P];if(hb)add(hb[1]);
+    for(const T of [typeof COMPS!=='undefined'?COMPS:{},typeof MCOMPS!=='undefined'?MCOMPS:{}])for(const c in T)T[c].forEach(cp=>{if(cp.pk===P||(cp.pks&&cp.pks.includes(P))){if(cp.imp)return;add(cp.n);(cp.ren||[]).forEach(r=>add(r[1]));}});
+    (OWN_BRAND_X[P]||[]).forEach(x=>S.add(x));}catch(_){}
+  ['ввоз','импорт','shanghai','первый'].forEach(x=>S.delete(x));const L=[...S];OWN_BRAND_C.set(P,L);return L;}
+function ownBrand80(s){const L=ownBrands80(s&&s.pioneer);return L[0]||'';}
+function refIsOwn80(x,s){if(!x||!s)return false;const L=ownBrands80(s.pioneer);if(!L.length)return false;const mk=String(x.mk||'').toLowerCase(),n=String(x.n||'').toLowerCase();
+  return L.some(w=>mk===w||mk.startsWith(w+' ')||mk.startsWith(w+'-')||n.startsWith(w+' ')||n.startsWith(w+'-'));}
 // эталон без своей марки: сама строка → её запасной → ближайшие по годам строки того же ряда
 function refPick80(kind,y,c,s){const row=refRow80(kind,y,c);if(!row)return null;if(!s||!refIsOwn80(row,s))return row;
-  if(row.alt&&!refIsOwn80(row.alt,s))return {...row.alt,y:row.y,alt1:1};
-  const T=REF80[c][kind].filter(x=>x.n&&x.y<=y+3&&!refIsOwn80(x,s)).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y));return T[0]||null;}
+  if(row.alt&&!refIsOwn80(row.alt,s))return {...row.alt,y:row.y,t:row.t,alt1:1};
+  // запасного в данных нет: соседняя строка ряда — только если она близка по годам и мощности (не «Олдсмобиль 1901 года вместо Model T»);
+  // иначе эталоном остаётся своя историческая машина — с подписью, как до 0.80 (пары без запасного перечисляет refOwnGaps80)
+  const T=REF80[c][kind].filter(x=>x.n&&x.y<=y+3&&Math.abs(x.y-row.y)<=8&&x.hp<=row.hp*1.6&&x.hp>=row.hp/1.6&&!refIsOwn80(x,s)).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y));return T[0]||row;}
+// где у героя эталон — его собственная машина и запасного нет: [страна, класс, с какого года, по какой, модель]
+function refOwnGaps80(P){const s={pioneer:P},out=[];for(const c of Object.keys(REF80))for(const k of Object.keys(REF80[c]))for(const r of REF80[c][k]){if(!r.n||!refIsOwn80(r,s))continue;if(r.alt&&!refIsOwn80(r.alt,s))continue;out.push([c,k,r.y,r.t,r.n]);}return out;}
 // мотор эталона: ближайший по мощности из каталога к этому году (не старше 30 лет), того же рода, что у мирового эталона
 const REF_E_CACHE=new Map();
 function refEngine80(hp,y,baseE){const key=hp+'|'+y+'|'+(baseE?baseE.id:'');if(REF_E_CACHE.has(key))return REF_E_CACHE.get(key);

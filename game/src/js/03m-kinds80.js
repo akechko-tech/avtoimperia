@@ -32,7 +32,7 @@ motoSegOf=function(md){return motoBodyKind80(byId(BODIES,md.b));};
    (BSA Bantam, Harley-Davidson Hummer, Yamaha YA-1, «Москва» и «Минск»). */
 RIVAL_CAR.moto=RIVAL_CAR.moto.filter(r=>r[1]!=='Vespa 125'&&r[1]!=='Honda Super Cub');
 RIVAL_CAR.scooter=[[1946,'Vespa 98',{e:'me15',g:'mt6',c:'mf10',k:'mk3',b:'mb4',w:'mw3'}],[1951,'Lambretta LD 125',{e:'me14',g:'mt6',c:'mf10',k:'mk3',b:'mb4',w:'mw3'}],
-  [1958,'Lambretta Li 125',{e:'me14',g:'mt6',c:'mf10',k:'mk3',b:'mb4',w:'mw3'}],[1984,'Kinetic Honda DX',{e:'me22',g:'mt10',c:'mf10',k:'mk3',b:'mb4',w:'mw3'}]];
+  [1958,'Lambretta Li 125',{e:'me14',g:'mt6',c:'mf10',k:'mk3',b:'mb4',w:'mw3'}],[1985,'Kinetic Honda DX',{e:'me22',g:'mt10',c:'mf10',k:'mk3',b:'mb4',w:'mw3'}]];
 RIVAL_CAR.moped=[[1946,'VéloSoleX',{e:'me26',g:'mt1',c:'mf1',k:'mk1',b:'mb7',w:'mw1'}],
   [1953,'NSU Quickly',{e:'me26',g:'mt3',c:'mf2',k:'mk2',b:'mb7',w:'mw2'}],[1958,'Honda Super Cub',{e:'me17',g:'mt7',c:'mf7',k:'mk3',b:'mb7',w:'mw3'}]];
 /* ---------- цена класса, $ своего времени (оценки игры; к странам — прежний множитель PREF_MOTO_C) ----------

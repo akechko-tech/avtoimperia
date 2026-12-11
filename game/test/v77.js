@@ -50,7 +50,7 @@ require('./harness.js')(`{
   // правило 7: народная машина Европы — малосильная
   {const s={y:1960,m:0,country:'de'},md={e:'e19',g:'g7',c:'c9',k:'k5',b:'b9',t:'t0',w:'w11'};
    CK(weakHp(md,s,'de')===0&&weakHp(md,s,'jp')===0&&weakHp(md,s,'us')>1,'«Жук» в 24 силы: в Европе и Японии 1960 года — машина как машина, в США — слабая');
-   CK(weakHp(md,{y:1985,m:0,country:'de'},'de')>0&&weakHp({...md,b:'b1',t:'t1'},s,'de')===weakHp({...md,b:'b1',t:'t1'},s,'us'),'к 1985 году мерка выросла (Golf — 50 сил); средний класс меряется по-прежнему');}
+   CK(weakHp(md,{y:1985,m:0,country:'de'},'de')>0&&weakHp({...md,b:'b1',t:'t1'},s,'de')>0&&weakHp({...md,b:'b1',t:'t1'},s,'de')<weakHp({...md,b:'b1',t:'t1'},s,'us'),'к 1985 году мерка выросла (Golf — 55 сил); средний класс с 0.80 тоже меряется по своей стране: в Германии 1960 года — по Opel Rekord, в США — по Pontiac');}
   // правило 8: детали дешевеют с размером отрасли — как в США
   {const p=(c,y,o)=>partCountry(Object.assign({country:c,y,m:0},o||{}));
    CK(Math.abs(partVol(20)-0.95)<1e-9&&Math.abs(partVol(2500)-0.86)<1e-9&&Math.abs(partVol(11200)-0.80)<1e-9&&Math.abs(partVol(181000)-0.72)<1e-9&&partVol(5e6)===0.72&&partVol(0)===0.95,'лестница США: 0,95 → 0,86 → 0,80 → 0,72');

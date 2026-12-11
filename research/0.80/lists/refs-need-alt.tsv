@@ -1,0 +1,411 @@
+страна	класс	с	по	эталон сейчас	л.с.	чьи герои (их марка эталоном быть не может)
+us	people	1908	1927	Ford Model T	20	ford
+us	people	1928	1931	Ford Model A	40	ford
+us	people	1957	1957	Ford Custom/Fairlane/Crown Victoria	144	ford
+us	people	1974	1974	Ford Pinto	80	ford
+us	people	1982	1988	Ford Escort	68	ford
+us	people	1989	1989	Ford Escort	90	ford
+us	people	1992	1996	Ford Escort	88	ford
+us	middle	1989	1996	Ford Taurus	140	ford
+us	van	1961	1964	Ford Econoline	85	ford
+us	truck	1917	1927	Ford Model TT	20	ford
+us	truck	1928	1934	Ford Model AA	40	ford
+us	truck	1935	1936	Ford Model 51 truck	85	ford
+us	truck	1947	1952	Ford F-5	95	ford
+us	truck	1953	1956	Ford F-500	101	ford
+us	truck	1957	1965	Ford F-500	135	ford
+us	truck	1966	1967	Ford F-350	129	ford
+us	truck	1980	1990	Ford F-600	180	ford
+us	truck	1995	2000	Ford F-350	245	ford
+uk	people	1913	1923	Ford Model T	20	ford
+uk	people	1932	1934	Ford Model Y	22	ford
+uk	people	1982	1995	Ford Escort	69	ford
+uk	people	1996	2000	Ford Fiesta	75	ford
+uk	middle	1962	1966	Ford Cortina Mk I	60	ford
+uk	middle	1967	1970	Ford Cortina Mk II	57	ford
+uk	middle	1971	1971	Ford Cortina Mk III	57	ford
+uk	middle	1972	1981	Ford Cortina	75	ford
+uk	middle	1982	1982	Ford Cortina Mk V	75	ford
+uk	middle	1983	1983	Ford Sierra	75	ford
+uk	middle	1986	1989	Ford Sierra	75	ford
+uk	middle	1994	1998	Ford Mondeo	115	ford
+uk	van	1914	1927	Ford Model T Van	20	ford
+uk	van	1932	1937	Ford Model Y 5-cwt van	22	ford
+uk	van	1965	2000	Ford Transit	73	ford
+uk	truck	1911	1927	Ford Model T lorry	20	ford
+uk	truck	1957	1959	Ford Thames Trader	100	ford
+uk	truck	1987	1993	Ford Cargo	89	ford
+jp	people	1912	1927	Ford Model T	20	ford
+jp	people	1928	1931	Ford Model A	40	ford
+jp	people	1932	1935	Ford Model B	50	ford
+jp	truck	1924	1935	Ford TT	20	ford
+se	people	1908	1926	Ford Model T	20	ford
+se	people	1936	1946	Ford V8	60	ford
+us	people	1901	1907	Oldsmobile Curved Dash	5	olds
+us	people	1975	1981	Oldsmobile Cutlass	110	olds
+us	middle	1970	1971	Oldsmobile Cutlass	250	olds
+us	middle	1975	1983	Oldsmobile Cutlass	110	olds
+de	people	1895	1901	Benz Velo	1.5	benz
+de	middle	1974	1975	Mercedes-Benz 200 D	55	benz, maybach
+de	middle	1976	1985	Mercedes-Benz 240 D	65	benz, maybach
+de	middle	1986	1988	Mercedes-Benz 200/300	132	benz, maybach
+de	lux	1924	1929	Mercedes 24/100/140 PS	140	benz, maybach
+de	lux	1930	1938	Mercedes-Benz Typ 770 «Großer Mercedes»	200	benz, maybach
+de	lux	1951	1957	Mercedes-Benz 300	125	benz, maybach
+de	lux	1958	1961	Mercedes-Benz 300 d	160	benz, maybach
+de	lux	1962	1964	Mercedes-Benz 300 SE	160	benz, maybach
+de	lux	1965	1967	Mercedes-Benz 250 S	130	benz, maybach
+de	lux	1968	1972	Mercedes-Benz 280 SE	160	benz, maybach
+de	lux	1973	1985	Mercedes-Benz 280 SE	185	benz, maybach
+de	lux	1986	1991	Mercedes-Benz 300 SE	188	benz, maybach
+de	lux	1992	1998	Mercedes-Benz 300 SE	231	benz, maybach
+de	sport	1927	1935	Mercedes-Benz Typ SS	200	benz, maybach
+de	sport	1954	1954	Mercedes-Benz 300 SL	215	benz, maybach
+de	truck	1965	1983	Mercedes-Benz LP 608	80	benz, maybach
+de	truck	1984	1997	Mercedes-Benz 814	136	benz, maybach
+de	truck	1998	2000	Mercedes-Benz Atego 815	152	benz, maybach
+fr	people	1937	1939	Renault Juvaquatre	24	renault
+fr	people	1946	1948	Renault Juvaquatre	24	renault
+fr	people	1949	1956	Renault 4 CV	17	renault
+fr	people	1957	1961	Renault Dauphine	30	renault
+fr	people	1962	1965	Renault 4	28	renault
+fr	people	1967	1968	Renault 4	28	renault
+fr	people	1973	1977	Renault 5 TL	47	renault
+fr	people	1978	1983	Renault 5 TL	45	renault
+fr	people	1986	1989	Renault Supercinq	47	renault
+fr	people	1991	1994	Renault Clio I	49	renault
+fr	people	1995	1997	Renault Clio I	60	renault
+fr	people	1998	2000	Renault Clio II	60	renault
+fr	middle	1969	1977	Renault 12	54	renault
+fr	middle	1978	1983	Renault 18	64	renault
+fr	middle	1984	1985	Renault 9	60	renault
+fr	middle	1986	1989	Renault 21	90	renault
+fr	middle	1990	1990	Renault 21	92	renault
+fr	middle	1991	1995	Renault 19	80	renault
+fr	middle	1996	2000	Renault Mégane I	75	renault
+fr	lux	1985	1990	Renault 25	103	renault
+fr	van	1959	1961	Renault Estafette	32	renault
+fr	van	1962	1967	Renault Estafette	45	renault
+fr	van	1968	1980	Renault Estafette	43	renault
+fr	van	1981	2000	Renault Trafic I	48	renault
+fr	mini	1993	1996	Renault Twingo I	55	renault
+fr	mini	1997	2000	Renault Twingo I	60	renault
+fr	people	1913	1918	Peugeot Bébé	10	peugeot
+fr	people	1929	1936	Peugeot 201	23	peugeot
+fr	people	1969	1971	Peugeot 204	55	peugeot
+fr	people	1984	1985	Peugeot 205	50	peugeot
+fr	people	1990	1990	Peugeot 205	60	peugeot
+fr	middle	1961	1968	Peugeot 404	72	peugeot
+fr	lux	1970	1975	Peugeot 504	87	peugeot
+fr	lux	1991	2000	Peugeot 406	137	peugeot
+fr	sport	1984	1986	Peugeot 205 GTI 1.6	105	peugeot
+fr	sport	1987	1993	Peugeot 205 GTI 1.9	130	peugeot
+fr	sport	1994	1996	Peugeot 205 GTI 1.9	122	peugeot
+fr	moto	1928	1936	Peugeot P 107	8.5	peugeot
+de	mini	1982	1985	Fiat Panda 34	34	agnelli
+it	people	1908	1911	Fiat Tipo 1	16	agnelli
+it	people	1912	1915	Fiat Tipo Zero	19	agnelli
+it	people	1916	1918	Fiat Tipo 70	21	agnelli
+it	people	1919	1924	Fiat 501	23	agnelli
+it	people	1925	1928	Fiat 509 A	22	agnelli
+it	people	1929	1931	Fiat 514	28	agnelli
+it	people	1932	1936	Fiat 508 Balilla	20	agnelli
+it	people	1937	1952	Fiat 508 C	32	agnelli
+it	people	1953	1955	Fiat 1100/103	36	agnelli
+it	people	1956	1963	Fiat 600	22	agnelli
+it	people	1964	1971	Fiat 500	18	agnelli
+it	people	1972	1973	Fiat 128	55	agnelli
+it	people	1974	1982	Fiat 127	45	agnelli
+it	people	1983	1993	Fiat Uno 45	45	agnelli
+it	people	1994	1996	Fiat Punto 55	54	agnelli
+it	people	1997	2000	Fiat Punto 75	73	agnelli
+it	middle	1919	1925	Fiat 505	33	agnelli
+it	middle	1926	1927	Fiat 507	35	agnelli
+it	middle	1928	1930	Fiat 521	50	agnelli
+it	middle	1931	1934	Fiat 522	52	agnelli
+it	middle	1935	1949	Fiat 1500	45	agnelli
+it	middle	1950	1958	Fiat 1400	44	agnelli
+it	middle	1961	1965	Fiat 1500	72	agnelli
+it	middle	1966	1974	Fiat 124	60	agnelli
+it	middle	1975	1978	Fiat 131 Mirafiori	65	agnelli
+it	middle	1979	1987	Fiat Ritmo 60 CL	60	agnelli
+it	middle	1988	1994	Fiat Tipo 1.4	71	agnelli
+it	middle	1995	2000	Fiat Bravo/Brava 1.4	80	agnelli
+it	van	1951	1956	Fiat 615	39	agnelli
+it	van	1957	1966	Fiat 1100 T	38	agnelli
+it	van	1967	1980	Fiat 238	44	agnelli
+it	van	1981	1993	Fiat Ducato	69	agnelli
+it	truck	1911	1922	Fiat 15 Ter	40	agnelli
+it	truck	1929	1938	Fiat 621	44	agnelli
+it	truck	1939	1949	Fiat 626 N	70	agnelli
+it	mini	1936	1956	Fiat 500 «Topolino»	13	agnelli
+it	mini	1957	1971	Fiat Nuova 500	15	agnelli
+it	mini	1972	1975	Fiat 500 R	18	agnelli
+us	middle	1908	1914	Buick Model 10	40	durant
+us	middle	1923	1928	Standard Six	63	durant
+us	middle	1929	1935	Buick Series 40	80	durant
+us	middle	1936	1940	Buick Special	107	durant
+us	middle	1941	1949	Buick Special	115	durant
+us	middle	1950	1953	Buick Special	120	durant
+us	middle	1954	1954	Buick Special	143	durant
+us	middle	1955	1955	Buick Special	188	durant
+us	middle	1956	1956	Buick Special	220	durant
+us	middle	1957	1958	Buick Special	250	durant
+jp	middle	1925	1935	Buick	60	durant
+uk	lux	1906	1926	Silver Ghost	48	rolls
+uk	lux	1927	1929	Rolls-Royce Phantom I	95	rolls
+uk	lux	1946	1954	Silver Wraith	135	rolls
+uk	lux	1965	1967	Silver Shadow	172	rolls
+fr	people	1900	1904	De Dion-Bouton Vis-à-vis	3.8	dedion
+uk	people	1924	1926	Morris Cowley	27	morris
+uk	people	1935	1939	Morris Eight	24	morris
+uk	people	1946	1948	Morris Eight	30	morris
+uk	people	1949	1949	Morris Minor MM	27	morris
+uk	people	1950	1962	Morris Minor	28	morris
+uk	van	1938	1948	Morris Series Z 5-cwt van	28	morris
+jp	lux	1905	1935	Packard	85	packard
+us	lux	1909	1914	Cadillac Model 30	40	leland
+us	lux	1915	1928	Cadillac Type 51	70	leland
+us	lux	1929	1935	Cadillac V-16	165	leland
+us	lux	1936	1936	Cadillac Series 60	125	leland
+us	lux	1937	1940	Cadillac Series 60	135	leland
+us	lux	1941	1942	Cadillac Series 62	150	leland
+us	lux	1943	1945	Cadillac Series 60/62/75	150	leland
+us	lux	1946	1948	Cadillac Series 62	150	leland
+us	lux	1949	1953	Cadillac Series 62	160	leland
+us	lux	1954	1954	Cadillac Series 62	230	leland
+us	lux	1955	1956	Cadillac Series 62	250	leland
+us	lux	1957	1958	Cadillac Series 62	300	leland
+us	lux	1959	1964	Cadillac Series 6200	325	leland
+us	lux	1965	1967	Cadillac Fleetwood Sixty Special	340	leland
+us	lux	1968	1969	Cadillac Fleetwood	375	leland
+us	lux	1970	1971	Cadillac Sedan	375	leland
+us	lux	1972	1973	Cadillac Sedan	220	leland
+us	lux	1974	1975	Cadillac Sedan	205	leland
+us	lux	1976	1976	Cadillac Fleetwood Sixty Special Brougham	190	leland
+us	lux	1977	1979	Cadillac Sedan	180	leland
+us	lux	1980	1984	Cadillac Sedan	145	leland
+us	lux	1985	1989	Cadillac Sedan	135	leland
+us	lux	1990	1993	Cadillac Fleetwood	180	leland
+us	lux	1994	1996	Cadillac Fleetwood Brougham	264	leland
+us	lux	1997	2000	Cadillac DeVille Concours	300	leland
+us	middle	1915	1922	Dodge Brothers Model 30	35	dodge
+us	mini	1954	1962	Nash Metropolitan	42	nash
+de	people	1902	1908	Opel 9 PS «System Darracq»	9	opel
+de	people	1909	1913	Opel 4/8 PS «Doktorwagen»	8	opel
+de	people	1924	1930	Opel 4 PS «Laubfrosch»	12	opel
+de	people	1931	1934	Opel 1,2 Liter	22	opel
+de	people	1935	1937	Opel P4	23	opel
+de	people	1938	1940	Opel Kadett	23	opel
+de	middle	1924	1930	Opel 7/34 PS	40	opel
+de	middle	1931	1934	Opel 1,8 Liter	32	opel
+de	middle	1935	1937	Opel Olympia (1935)	24	opel
+de	middle	1938	1940	Opel Olympia (1938)	37	opel
+de	middle	1946	1949	Opel Olympia 1947	37	opel
+de	middle	1950	1952	Opel Olympia 1951	39	opel
+de	middle	1953	1956	Opel Olympia Rekord	40	opel
+de	middle	1957	1959	Opel Olympia Rekord P1	45	opel
+de	middle	1960	1962	Opel Rekord P2	50	opel
+de	middle	1963	1964	Opel Rekord A	55	opel
+de	middle	1965	1966	Opel Rekord B	60	opel
+de	middle	1967	1971	Opel Rekord C	60	opel
+de	middle	1972	1973	Opel Rekord D	66	opel
+de	van	1935	1949	Opel P4 Lieferwagen	23	opel
+de	truck	1925	1930	Opel 10/45 PS Lkw	45	opel
+de	truck	1936	1945	Opel Blitz 3,6-36	75	opel
+de	truck	1946	1951	Opel Blitz 1,5 t	55	opel
+de	truck	1952	1959	Opel Blitz 1,75 t	58	opel
+de	truck	1960	1964	Opel Blitz 1,9 t	70	opel
+uk	people	1927	1931	Austin Seven	10.5	austin
+uk	people	1963	1971	Austin 1100/1300	55	austin
+uk	middle	1921	1931	Austin Twelve	27	austin
+uk	middle	1932	1939	Austin Ten	21	austin
+uk	middle	1946	1947	Austin Ten	32	austin
+uk	middle	1948	1951	Austin A40 Devon	40	austin
+uk	middle	1952	1954	Austin A40 Somerset	40	austin
+uk	middle	1955	1958	Austin A50/A55 Cambridge	50	austin
+uk	middle	1959	1961	Austin A55 Cambridge Mk II	53	austin
+uk	van	1928	1931	Austin Seven van	10.5	austin
+uk	van	1949	1955	Austin J-type	36	austin
+uk	mini	1922	1932	Austin Seven	10.5	austin
+uk	mini	1933	1939	Austin Seven	17	austin
+it	sport	1927	1928	Alfa Romeo 6C 1500	44	merosi
+it	sport	1929	1933	Alfa Romeo 6C 1750	85	merosi
+it	sport	1934	1938	Alfa Romeo 6C 2300 B	95	merosi
+it	sport	1939	1951	Alfa Romeo 6C 2500	105	merosi
+it	sport	1955	1965	Alfa Romeo Giulietta Spider	65	merosi
+it	sport	1966	1969	Alfa Romeo Spider 1600 «Duetto»	109	merosi
+fr	people	1919	1921	Citroën Type A 10 HP	18	citroen
+fr	people	1922	1926	Citroën 5 CV Type C	11	citroen
+fr	people	1927	1928	Citroën B14	22	citroen
+fr	people	1966	1966	Citroën Ami 6	26	citroen
+fr	middle	1921	1926	Citroën B2	20	citroen
+fr	middle	1934	1939	Citroën Traction Avant 11	46	citroen
+fr	middle	1946	1955	Citroën Traction Avant 11	56	citroen
+fr	lux	1955	1960	Citroën DS 19	75	citroen
+fr	lux	1961	1969	Citroën ID/DS 19–21	83	citroen
+fr	lux	1976	1984	Citroën CX	106	citroen
+fr	van	1948	1958	Citroën Type H	48	citroen
+fr	truck	1935	1939	Citroën Type 23	42	citroen
+fr	truck	1940	1944	Citroën Type 23	48	citroen
+fr	truck	1945	1949	Citroën Type 23	50	citroen
+fr	mini	1949	1954	Citroën 2 CV A	9	citroen
+fr	mini	1955	1960	Citroën 2 CV AZ/AZL	12	citroen
+fr	mini	1961	1969	Citroën 2 CV AZLP	18	citroen
+fr	mini	1970	1990	Citroën 2 CV 6	28	citroen
+us	moto	1901	1908	Indian Single	1.8	hendee
+us	moto	1920	1928	Indian Scout	11	hendee
+us	moside	1920	1928	Indian Motocycle Chief 61/74 ci	34	hendee
+uk	moto	1915	1924	Triumph Model H	4	bettmann
+uk	moto	1938	1949	Triumph Speed Twin 5T	28	bettmann
+uk	moto	1959	1967	Triumph Bonneville T120	46	bettmann
+uk	moto	1968	1975	Triumph Trident T150	58	bettmann
+uk	moto	1976	1983	Triumph Bonneville T140	49	bettmann
+uk	moto	1984	1990	Triumph Bonneville T140	50	bettmann
+uk	moto	1991	2000	Triumph Thunderbird 900	70	bettmann
+us	moto	1909	1914	Harley-Davidson Model X8E	8	harley
+us	moto	1915	1919	Harley-Davidson Model J	11	harley
+us	moto	1929	1935	Harley-Davidson Model D	18	harley
+us	moto	1936	1947	Harley-Davidson EL Knucklehead	40	harley
+us	moto	1948	1956	Harley-Davidson FL Panhead	50	harley
+us	moto	1957	1964	Harley-Davidson XL Sportster 883	40	harley
+us	moto	1965	1977	Harley-Davidson FLH Electra Glide	60	harley
+us	moto	1978	1985	Harley-Davidson FLH-80 Electra Glide 1340	67	harley
+us	moto	1986	1992	Harley-Davidson XLH 883 Sportster	46	harley
+us	moto	1993	2000	Harley-Davidson XLH 883 Sportster	48	harley
+us	moside	1914	1919	Harley-Davidson Model 11F	11	harley
+jp	moto	1916	1921	Harley-Davidson 750/1000 cc	11	harley
+jp	moto	1933	1936	Harley-Davidson	29	harley
+se	people	1947	1949	Volvo PV444	40	volvo
+se	people	1976	1989	Volvo 343	70	volvo
+se	middle	1927	1935	Volvo ÖV4	28	volvo
+se	middle	1936	1946	Volvo PV51	86	volvo
+se	middle	1947	1958	Volvo PV444	44	volvo
+se	middle	1959	1964	Volvo PV544	60	volvo
+se	middle	1965	1967	Volvo Amazon	75	volvo
+se	middle	1968	1974	Volvo 140	75	volvo
+se	middle	1975	1984	Volvo 240	123	volvo
+se	middle	1985	1990	Volvo 740 GL	112	volvo
+se	middle	1991	1992	Volvo 940 GL	131	volvo
+se	middle	1993	1995	Volvo 850 2.0	143	volvo
+se	middle	1996	2000	Volvo V70 2.4	144	volvo
+se	lux	1938	1950	Volvo PV800-серия	90	volvo
+se	lux	1968	1981	Volvo 164	145	volvo
+se	sport	1961	1967	Volvo P1800	100	volvo
+se	sport	1968	1973	Volvo 1800 S	118	volvo
+se	van	1953	1959	Volvo Duett	40	volvo
+se	van	1960	1969	Volvo P210 Duett	60	volvo
+se	truck	1928	1931	Volvo LV 1	28	volvo
+se	truck	1932	1935	Volvo LV71	65	volvo
+se	truck	1936	1937	Volvo LV 76–97	75	volvo
+se	truck	1938	1955	Volvo LV 105/110 «Sharpnose»	90	volvo
+se	truck	1956	1966	Volvo L420 Snabbe	120	volvo
+se	truck	1967	1975	Volvo F82	80	volvo
+cz	people	1911	1923	L&K S	14	laurin
+cz	people	1933	1938	Škoda Popular	20	laurin
+cz	people	1939	1945	Škoda Popular 995 «Liduška»	22	laurin
+cz	people	1946	1952	Škoda 1101/1102 Tudor	32	laurin
+cz	people	1953	1958	Škoda 1200/1201	36	laurin
+cz	people	1959	1963	Škoda Octavia	40	laurin
+cz	people	1964	1968	Škoda 1000 MB	42	laurin
+cz	people	1969	1976	Škoda 100	42	laurin
+cz	people	1977	1989	Škoda 120 L	49	laurin
+cz	people	1990	1994	Škoda Favorit 136 L	62	laurin
+cz	people	1995	2000	Škoda Felicia 1.3	54	laurin
+cz	middle	1911	1925	L&K S	14	laurin
+cz	middle	1926	1932	Škoda 422	22	laurin
+cz	middle	1933	1946	Škoda Rapid	31	laurin
+cz	van	1968	2000	Škoda 1203	47	laurin
+cz	moto	1899	1910	Laurin & Klement Typ L	3.4	laurin
+cz	middle	1947	1952	Tatra 600 Tatraplan	52	ledwinka
+cz	lux	1934	1935	Tatra 77	60	ledwinka
+cz	lux	1936	1950	Tatra 87	75	ledwinka
+cz	lux	1956	1974	Tatra 603	98	ledwinka
+cz	lux	1975	1996	Tatra 613	167	ledwinka
+cz	moto	1929	1931	Jawa 500	17.9	janecek
+cz	moto	1932	1939	Jawa 175 Villiers	5.5	janecek
+cz	moto	1946	1953	Jawa 250 typ 10 «Pérák»	9	janecek
+cz	moto	1954	1963	Jawa-ČZ 250/353 «Kývačka»	12	janecek
+cz	moto	1964	1972	Jawa 350 typ 360 «Panelka»	18	janecek
+cz	moto	1973	1983	Jawa 350/634	19	janecek
+cz	moto	1984	1990	Jawa 350/638	26	janecek
+cz	moto	1991	2000	Jawa 350/640	23	janecek
+cz	moside	1973	1990	Jawa 350/634	19	janecek
+cz	moped	1967	1973	Jawa 50 typ 20	3.5	janecek
+cz	moped	1974	1980	Jawa 50 typ 23/20 Pionýr	3.5	janecek
+jp	people	1936	1944	Datsun Type 17	16	hashimoto
+jp	people	1945	1954	Datsun DB/DS	24	hashimoto
+jp	people	1955	1956	Datsun 110	25	hashimoto
+jp	people	1957	1958	Datsun 210	34	hashimoto
+jp	people	1959	1962	Datsun Bluebird 310	43	hashimoto
+jp	people	1963	1964	Datsun Bluebird 410	55	hashimoto
+jp	lux	1963	1965	Nissan Cedric Special	115	hashimoto
+jp	lux	1966	1967	Nissan President	180	hashimoto
+jp	sport	1952	1958	Datsun Sports DC-3	20	hashimoto
+jp	sport	1959	1961	Datsun Sports S211	34	hashimoto
+jp	sport	1962	1964	Datsun Fairlady 1500	71	hashimoto
+jp	sport	1965	1966	Datsun Fairlady 1600	90	hashimoto
+jp	sport	1967	1969	Datsun Fairlady 2000	145	hashimoto
+jp	sport	1970	1978	Nissan Fairlady Z	160	hashimoto
+jp	sport	1979	1984	Nissan Fairlady Z Z-L	130	hashimoto
+jp	van	1950	1966	Datsun Delivery Van DV-5	20	hashimoto
+jp	truck	1946	1953	Datsun Truck 4146/5147/6147	21	hashimoto
+us	middle	1997	2000	Toyota Camry	133	toyoda
+jp	people	1965	1968	Toyota Corona RT40	70	toyoda
+jp	people	1969	1970	Toyota Corolla E10	60	toyoda
+jp	people	1971	1973	Toyota Corolla E20	68	toyoda
+jp	people	1974	1978	Toyota Corolla E30/E50	71	toyoda
+jp	people	1979	1982	Toyota Corolla E70	72	toyoda
+jp	people	1983	1986	Toyota Corolla E80	75	toyoda
+jp	people	1987	1990	Toyota Corolla E90	73	toyoda
+jp	people	1991	1994	Toyota Corolla E100	105	toyoda
+jp	people	1995	2000	Toyota Corolla E110	100	toyoda
+jp	middle	1936	1948	Toyota Toyoda AA	65	toyoda
+jp	middle	1949	1952	Toyopet SD	27	toyoda
+jp	middle	1953	1954	Toyopet Super RH	48	toyoda
+jp	middle	1955	1961	Toyopet Crown RS	48	toyoda
+jp	middle	1962	1966	Toyopet Crown RS40	80	toyoda
+jp	middle	1967	1970	Toyota Crown MS50	105	toyoda
+jp	middle	1971	1973	Toyota Crown MS60	115	toyoda
+jp	middle	1974	1978	Toyota Crown MS80	115	toyoda
+jp	middle	1979	1982	Toyota Crown MS110	110	toyoda
+jp	middle	1983	1986	Toyota Crown MS120	125	toyoda
+jp	middle	1987	1990	Toyota Crown GS130	105	toyoda
+jp	middle	1991	1994	Toyota Crown GS131	135	toyoda
+jp	middle	1995	2000	Toyota Crown GS151	135	toyoda
+jp	lux	1968	1972	Toyota Century	150	toyoda
+jp	lux	1973	1988	Toyota Century	182	toyoda
+jp	lux	1989	2000	Toyota Celsior	260	toyoda
+jp	van	1967	1971	Toyota Hiace Delivery Van	65	toyoda
+jp	van	1972	2000	Toyota Hiace	80	toyoda
+jp	truck	1954	1960	Toyopet Light Truck SKB	30	toyoda
+us	people	1997	2000	Honda Civic	106	honda
+jp	mini	1967	1970	Honda N360	31	honda
+jp	moto	1949	1950	Honda Dream D	3.5	honda
+jp	moto	1951	1954	Honda Dream E	5.5	honda
+jp	moto	1959	1965	Honda Benly C92	11.5	honda
+jp	moto	1966	1976	Honda Benly CD125	12.5	honda
+jp	moto	1977	1979	Honda Benly CB125T-I	16	honda
+jp	moto	1980	1980	Honda Hawk CB250T	26	honda
+jp	moto	1982	1983	Honda CBX400F	48	honda
+jp	moto	1984	1985	Honda VT250F	40	honda
+jp	moto	1988	1989	Honda NSR250R	45	honda
+jp	moto	1993	1993	Honda Steed 400	30	honda
+jp	moto	1994	1994	Honda CB400 Super Four	53	honda
+jp	moto	1995	1995	Honda V-Twin Magna 250	27	honda
+jp	moped	1947	1957	Honda Cub F	1	honda
+jp	moped	1958	1966	Honda Super Cub C100	4.5	honda
+in	truck	1954	1968	Tata Mercedes-Benz TMB 312	90	tata
+in	truck	1969	1985	Tata L 1210/42	90	tata
+in	truck	1986	2000	Tata 407	70	tata
+cn	truck	1956	1985	Jiefang CA10	90	rao
+kr	people	1976	1984	Hyundai Pony	80	chung
+kr	people	1985	1991	Hyundai Pony Excel	87	chung
+kr	people	1992	2000	Hyundai Accent	96	chung
+kr	middle	1968	1975	Hyundai Cortina	75	chung
+kr	middle	1976	1982	Hyundai Cortina Mk3/Mk4	78	chung
+kr	middle	1983	1987	Hyundai Stella	92	chung
+kr	middle	1988	2000	Hyundai Sonata	120	chung
+kr	lux	1986	1992	Hyundai Grandeur	123	chung
+kr	truck	1971	1979	Kia Titan 1.4 т	55	chung
+kr	truck	1990	2000	Hyundai Porter	80	chung
