@@ -17504,7 +17504,7 @@ function showInvite(s,sh){const H=SHOW_HOST[sh.h],md=showModel(s),c1=standCost(s
   if(typeof showAutoInvite==='function'&&showAutoInvite(s,sh)){const rid0=REELS['show:'+sh.h]?'show:'+sh.h:'';if(rid0)reelUnlock(s,rid0);return;}
   const proto=md.status==='dev';
   const rid=REELS['show:'+sh.h]?'show:'+sh.h:'';if(rid)reelUnlock(s,rid);
-  pushEvent({kicker:'Приглашение на выставку',title:showName(sh),deck:`${sh.venue} · ${typeof showWhen80==='function'?showWhen80(sh):MONTHS_N[sh.m]+' '+sh.y}`,carId:md.id,reel:rid,
+  pushEvent({kicker:'Приглашение на выставку',title:showName(sh),img:sh.img||undefined,imgCap:sh.img80?(sh.img80.w||'')+(sh.img80.a?' · '+sh.img80.a:''):undefined,deck:`${sh.venue} · ${typeof showWhen80==='function'?showWhen80(sh):MONTHS_N[sh.m]+' '+sh.y}`,carId:md.id,reel:rid,
     text:`${showFacts(sh,s)?showFacts(sh,s)+'\n':''}Устроители предлагают «${s.company}» место на выставке. Малый стенд — машина на подиуме; большой — ещё и мотор в разрезе, продавцы, буклеты и пробные поездки; павильон марки — своё здание с оркестром, все модели, банкет для торговцев и прессы: заказов и дилеров втрое больше, чем с малого стенда, и больше шансов на награды. Плата растёт с размером компании.\n`
       +`Повезём ${proto?'прототип':'модель'} «${md.name}». На выставке ${proto?'покупатели узнают о новинке заранее':'подписывают заказы'}, о марке пишут газеты${home?'':`, а местные торговцы ищут, чьи машины продавать${dl?'':` — так можно открыть первых дилеров: ${COUNTRIES[H.c].name}`}`}.${sh.ver?'\nУсловие устроителей: машина должна своим ходом доехать из Парижа в Версаль и обратно. Ненадёжная может сломаться в пути — тогда вернут половину платы.':''}${sh.medals?'\nНа Всемирной выставке жюри раздаёт медали: чем лучше машина против соперников, тем выше шанс на золото.':''}`,
     choices:[[`Павильон марки — ${money(c3)}`,'show3'],[`Большой стенд — ${money(c2)}`,'show2'],[`Малый стенд — ${money(c1)}`,'show1'],['Не участвовать','show0'],['Дальше пусть решает управляющий','showAuto']]},true);}
@@ -38817,6 +38817,8 @@ function airshowCard80(s){if(!s||!s.air||!(typeof airOn==='function'&&airOn(s)))
     return `<div class="race-item"><div class="row"><div><span class="mo">${a.d?esc(a.d.split('-').reverse().join('.')):MONTHS[a.m]+' '+a.y}${a.city?' · '+esc(a.city):''}</span><h3 style="margin-top:2px">${esc(airshowName80(a))}</h3>${a.f&&a.f.length?`<p class="small muted">${esc(a.f[0])}</p>`:''}${done?`<p class="small good">Были: слава +${done.gain}</p>`:''}</div>${can?`<button class="btn sm primary" data-act="airsh80" data-k="${esc(a.k)}">Стенд · ${money(airshowCost80(s,a))}</button>`:''}</div></div>`;}).join('')}</section>`;}
 SUB51.race.of['sec-airsh80']='air';
 {const f0=airSkyCard;airSkyCard=function(s){const h=f0.apply(this,arguments);try{return h+airshowCard80(s);}catch(e){errQuiet(e);return h;}};}
+// 8.14: снимок своего года у выставки — файл Commons из паспорта (с автором и лицензией в паспорте); загрузчик фото берёт его как точный файл
+(function(){if(typeof SHOWS==='undefined'||typeof PHOTO_FILE==='undefined')return;SHOWS.forEach(sh=>{if(!sh.img80||!sh.img80.f)return;const k='show80:'+sh.id;PHOTO_FILE[k]=sh.img80.f;sh.img=k;});})();
 
 /* ================= SPRITES: cars from behind, crews, scenery (painted in code) ================= */
 const SPR={cache:{}};

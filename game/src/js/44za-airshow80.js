@@ -14,3 +14,5 @@ function airshowCard80(s){if(!s||!s.air||!(typeof airOn==='function'&&airOn(s)))
     return `<div class="race-item"><div class="row"><div><span class="mo">${a.d?esc(a.d.split('-').reverse().join('.')):MONTHS[a.m]+' '+a.y}${a.city?' · '+esc(a.city):''}</span><h3 style="margin-top:2px">${esc(airshowName80(a))}</h3>${a.f&&a.f.length?`<p class="small muted">${esc(a.f[0])}</p>`:''}${done?`<p class="small good">Были: слава +${done.gain}</p>`:''}</div>${can?`<button class="btn sm primary" data-act="airsh80" data-k="${esc(a.k)}">Стенд · ${money(airshowCost80(s,a))}</button>`:''}</div></div>`;}).join('')}</section>`;}
 SUB51.race.of['sec-airsh80']='air';
 {const f0=airSkyCard;airSkyCard=function(s){const h=f0.apply(this,arguments);try{return h+airshowCard80(s);}catch(e){errQuiet(e);return h;}};}
+// 8.14: снимок своего года у выставки — файл Commons из паспорта (с автором и лицензией в паспорте); загрузчик фото берёт его как точный файл
+(function(){if(typeof SHOWS==='undefined'||typeof PHOTO_FILE==='undefined')return;SHOWS.forEach(sh=>{if(!sh.img80||!sh.img80.f)return;const k='show80:'+sh.id;PHOTO_FILE[k]=sh.img80.f;sh.img=k;});})();
