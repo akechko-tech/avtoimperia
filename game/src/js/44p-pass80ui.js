@@ -1,0 +1,11 @@
+/* 0.80, блок 7 (ТЗ 1.3.1): паспорт гонки на карточке заявки; старт и час заезда — по паспорту этого года.
+   Движок знает старты grid / interval / pairs / rolling / lemans / solo: сбор из нескольких городов на игровом участке —
+   по одному с интервалом, общий старт толпой — как с решётки. */
+const PASS_ST_ENG80={grid:'grid',interval:'interval',rolling:'rolling',lemans:'lemans',multi:'interval',mass:'grid'};
+Object.assign(SCN_ST_NAME,{multi:PASS_ST80.multi,mass:PASS_ST80.mass});
+{const f0=scnFor;scnFor=function(rc){const o=f0.apply(this,arguments);try{const P=pass80(rc);if(P&&o){if(P.st&&PASS_ST_ENG80[P.st]){o.st=PASS_ST_ENG80[P.st];o.st80=P.st;}
+      if(P.t0){const t=P.t0.split(':').map(Number);if(t[0]>=0&&t[0]<24)o.h0=t[0]+(t[1]||0)/60;}}}catch(e){errQuiet(e);}return o;};}
+{const f0=scnSetupHTML;scnSetupHTML=function(rc){let h=f0.apply(this,arguments);try{const S=scnFor(rc);if(S&&S.st80&&S.st80!==S.st)h=h.replace(SCN_ST_NAME[S.st],SCN_ST_NAME[S.st80]);
+      return passHTML80(rc)+h;}catch(e){errQuiet(e);return h;}};}
+// 1.3.2 (часть): у кольца без настоящей карты круг — длины этого года по паспорту (до 15 км — целиком), а не «сколько влезет в заезд»
+{const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{const P=pass80(rc);if(c&&P&&P.lap&&c.closed&&!c.real&&!c.realLap&&!rc.recLen&&!rc.laps&&P.lap<=15&&P.lap>=0.8)c.realLap=Math.round(P.lap*1000);}catch(e){errQuiet(e);}return c;};}

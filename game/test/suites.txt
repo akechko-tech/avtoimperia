@@ -106,6 +106,7 @@ ui50.py
 ui_pay80.py t=300
 ui_blk4.py t=600
 ui_blk6.py t=600
+ui_blk7.py t=400
 ui51air.py
 ui51b.py t=300
 ui51c.py

@@ -129,7 +129,7 @@ function racerCosts(rc,s){if(RRS&&RRS.works)return {fee:0,prep:0,total:0};const 
 function racerRaceSheet(){const s=G,X=s.racer,rc=raceByKey(RRS.key),cfg=trackCfg(rc),w=racerWorksIn(rc,s),md=racerRaceMd(s,rc),st=carStats(md,RRS.prep,rc.y),cs=racerCosts(rc,s),sm=racerStartMoney(rc,s);
   const prize=racePrize(rc),wd=w?racerDeal(s,w.n):null,deal=RRS.works?racerDeal(s,RRS.works):null,share=deal?deal.sh:1;
   const chip=(k,v,label,sub,on,dis)=>`<button class="chip ${on?'on':''}" data-act="rxSet" data-k="${k}" data-v="${v}" ${dis?'disabled':''}>${label}<small>${sub}</small></button>`;
-  openSheet(`<div class="row"><div><span class="label">${MONTHS[rc.m]} ${rc.y} · ${hostName(rc.c)}</span><h2 style="margin-top:2px">${esc(rc.name)}</h2></div>${RX_CLOSE}</div>
+  openSheet(`<div class="row"><div><span class="label">${raceWhen80(rc)} · ${hostName(rc.c)}</span><h2 style="margin-top:2px">${esc(rc.name)}</h2></div>${RX_CLOSE}</div>
     <p class="small muted" style="margin-top:4px">${RTYPE[rc.t]} · ${rc.km.toLocaleString('ru-RU')} км · ${terrName(cfg)}${cfg.pits?' · боксы':''} · приз ${money(prize)}</p>
     ${photoHTML(rc.img)}${rc.hist?`<div class="hist">${esc(rc.hist)}</div>`:''}${scnSetupHTML(rc)}
     <p class="small muted" style="margin-top:8px">👥 ${esc(privRule(rc).txt)}</p>
@@ -423,7 +423,7 @@ function vRxRank(s){const X=s.racer,tb=dcarTable(s),me=tb.findIndex(r=>r.me),sho
     ${dchBlock(s,s.y)}`;}
 function vRxRaces(s){const y=s.y,cur=RACES.filter(r=>r.y===y),nxt=RACES.filter(r=>r.y===y+1&&r.m<3);
   const item=rc=>{const [st,tone,open]=racerStatus(rc,s),r=s.cres&&s.cres[rc.key],w=racerWorksIn(rc,s);
-    return `<div class="race-item"><div class="row"><div><span class="mo">${MONTHS[rc.m]} · ${hostName(rc.c)} · ${RTYPE[rc.t]} · ${rc.km.toLocaleString('ru-RU')} км</span><h3 style="margin-top:2px">${esc(rc.name)}${rc.major?' <span class="star" title="Большая гонка">★</span>':''}</h3></div><span class="pill ${tone}">${st}</span></div>
+    return `<div class="race-item"><div class="row"><div><span class="mo">${raceDay80(rc)} · ${hostName(rc.c)} · ${RTYPE[rc.t]} · ${rc.km.toLocaleString('ru-RU')} км</span><h3 style="margin-top:2px">${esc(rc.name)}${rc.major?' <span class="star" title="Большая гонка">★</span>':''}</h3></div><span class="pill ${tone}">${st}</span></div>
       ${r&&r.w&&!r.x?`<p class="small muted" style="margin-top:4px">Победа: ${esc(r.w)}${r.d?` (${esc(r.d)})`:''}</p>`:`<p class="small muted" style="margin-top:4px">Приз ${money(racePrize(rc))}${w?` · за ${esc(brandShort(w.n))}`:racerPrivOk(rc)?` · взнос ${money(racerFee(rc))}`:''}</p>`}
       ${open?`<button class="btn primary block" style="margin-top:8px" data-act="rxRace" data-k="${rc.key}" ${s.pending.length?'disabled':''}>${w?(s.racer.team&&s.racer.team.n===w.n?'Ехать за команду':'Ехать за завод'):'Заявиться частником'}</button>`:''}</div>`;};
   const hist=s.raceLog.slice(-12).reverse().map(r=>`<tr><td>${r.y}</td><td>${esc(r.name)}<small>${esc(r.model||'')}${r.works?' · '+esc(brandShort(r.works)):' · частник'}</small></td><td class="n ${r.place===1?'good':r.place?'':'bad'}">${r.place?r.place+'-е':'сход'}</td></tr>`).join('');
