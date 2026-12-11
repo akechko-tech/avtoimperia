@@ -26,6 +26,6 @@ const r=trial('три дилера — мотоцикл',few,()=>G.models.find(i
 // 3) автомобильная фирма 1925 года без мотоциклов
 function cars(){newGame('custom','de','Т','normal');G.y=1925;G.m=3;G.cash=2e6;G.cap=400;G.workers=900;G.rep=60;G.dealers.de=80;const m=G.models[0];
   m.e='e9';m.g='g6';m.c='c4';m.k='k5';m.b='b3';m.w='w7';m.t='t0';m.status='prod';m.price0=m.price=Math.round(refPrice(m,G)/10)*10;m.stock=0;}
-trial('машина 1925 года',cars,()=>G.models[0],[0.8,1,1.25]);
+trial('машина 1925 года',cars,()=>G.models[0],[0.9,1,1.25]);/* 0.80: эталон в Германии 1925 года — Opel в 12 сил, машина в 20 сил сильнее его: при −20 % спрос вырастает больше, чем завод делает за месяц; прогноз проверяем на −10 % */
 console.log(fails?'ОШИБОК: '+fails:'всё в порядке');
 `);

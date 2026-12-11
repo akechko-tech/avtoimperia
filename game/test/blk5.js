@@ -9,7 +9,7 @@ require('./harness.js')(`{
   // ================= 8.30, 8.31. Эталон класса — по стране и году (механизм) =================
   {START1895=false;newGame('custom','jp','','normal','Т',{y0:1955});const s=G,md={e:'e19',g:'g5',c:'c5',k:'k4',b:'b34',w:'w8',t:'t0',id:-3,status:'prod',launched:mi(s),price:2000};
    const KEEP={};for(const k of Object.keys(REF80)){KEEP[k]=REF80[k];delete REF80[k];}REF_E_CACHE.clear();const keep=null,C0=classCompare(md,s,'jp'),w0=weakHp(md,s,'jp');   // на время пробы рядов нет ни у одной страны
-   REF80.jp={people:[{y:1947,n:'Проба-15',hp:15,mk:'Nissan'},{y:1955,n:'Проба-25',hp:25,mk:'Nissan',alt:{n:'Проба-запасная',hp:28,mk:'Toyota'}}],middle:[{y:1955,n:'Проба-средняя',hp:48,mk:'Toyota'}]};
+   REF80.jp={people:[{y:1947,n:'Проба-15',hp:17,mk:'Nissan'},{y:1955,n:'Проба-25',hp:25,mk:'Nissan',alt:{n:'Проба-запасная',hp:28,mk:'Toyota'}}],middle:[{y:1955,n:'Проба-средняя',hp:48,mk:'Toyota'}]};
    const C1=classCompare(md,s,'jp'),Cu=classCompare(md,s,'us'),w1=weakHp(md,s,'jp');
    CK(C0.ref.name!==C1.ref.name&&C1.ref.name==='Проба-25'&&byId(ENGINES,C1.ref.md.e).hp<40&&byId(ENGINES,C0.ref.md.e).hp>100,'у страны со своим рядом эталон местный: «'+C1.ref.name+'», мотор '+byId(ENGINES,C1.ref.md.e).hp+' л.с. (без ряда — «'+C0.ref.name+'», '+byId(ENGINES,C0.ref.md.e).hp+' л.с.)');
    CK(C0.zone.perf==='low'&&C1.zone.perf!=='low'&&C1.by.perf>0.9,'мотор в 24 л.с. в Японии 1955 года: без ряда — «ниже порога», с рядом — '+ZONE_N[C1.zone.perf]);
@@ -19,7 +19,8 @@ require('./harness.js')(`{
    CK(rivalCar('people',1940,'jp')[1]===rivalCar('people',1940,'us')[1],'раньше первой строки ряда действует мировой эталон');
    CK(refLadder80('jp',1955)&&refMissing80().includes('jp:lux')&&!refMissing80().includes('jp:people'),'лестница «народный ≤ средний» и список пар без ряда');
    REF80.jp.people[1].mk='Honda';const p0=s.pioneer;s.pioneer='honda';CK(rivalCar('people',1955,'jp')[1]==='Проба-запасная','эталон — не своя модель героя: берётся запасной (8.39, п. 3)');
-   delete REF80.jp.people[1].alt;CK(rivalCar('people',1955,'jp')[1]==='Проба-15','нет запасного — соседняя строка ряда');s.pioneer=p0;
+   delete REF80.jp.people[1].alt;CK(rivalCar('people',1955,'jp')[1]==='Проба-15','нет запасного — соседняя строка ряда, если она близка по годам и мощности');
+   REF80.jp.people[0].hp=5;CK(rivalCar('people',1955,'jp')[1]==='Проба-25'&&refOwnGaps80('honda').some(g=>g[0]==='jp'&&g[1]==='people'),'соседняя строка далека по мощности — эталоном остаётся своя машина (с подписью), пара попадает в список «нужен запасной»');REF80.jp.people[0].hp=17;s.pioneer=p0;
    REF80.jp.people[1].d={b:'b31'};REF80.jp.people[1].mk='Nissan';CK(rivalCar('people',1955,'jp')[2].b==='b31','строка ряда может назвать узлы эталона (кузов)');
    delete REF80.jp;CK(classCompare(md,s,'jp').ref.name===C0.ref.name,'проба убрана');Object.assign(REF80,KEEP);}
   // ================= 8.30, 8.31. Эталоны из исследований (10o2-refs80-data.js) =================

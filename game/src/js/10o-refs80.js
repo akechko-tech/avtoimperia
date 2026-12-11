@@ -46,7 +46,9 @@ function refEngine80(hp,y,baseE){const key=hp+'|'+y+'|'+(baseE?baseE.id:'');if(R
   for(const e of ENGINES){if(e.own||!!e.moto!==mo||(e.y||1895)>y+1)continue;
     const d=Math.abs(Math.log(e.hp/hp))+0.008*Math.max(0,y-(e.y||1895)-12)+(!!e.heavy!==hv?0.2:0);if(d<bd){bd=d;best=e;}}
   const r=best?best.id:null;REF_E_CACHE.set(key,r);return r;}
-{const f0=rivalCar;rivalCar=function(kind,y,c){const base=f0(kind,y),cc=refLand(c),row=refPick80(kind,y,cc,typeof G!=='undefined'?G:null);if(!row)return base;
+let REF_OFF=0;        // >0 — считать по мировому ряду (тяжёлые грузовики, типовая мощность мира)
+function refWorld(fn){REF_OFF++;try{return fn();}finally{REF_OFF--;}}
+{const f0=rivalCar;rivalCar=function(kind,y,c){const base=f0(kind,y);if(REF_OFF>0)return base;const cc=refLand(c),row=refPick80(kind,y,cc,typeof G!=='undefined'?G:null);if(!row)return base;
     const d={...base[2]};if(row.hp>0){const e=refEngine80(row.hp,Math.max(row.y,Math.min(y,row.y+4)),byId(ENGINES,d.e));if(e)d.e=e;d.rhp=row.hp;}
     const rb=refBody80(kind,cc,y,row);if(rb)d.b=rb;
     if(row.d)Object.assign(d,row.d);   // строка может прямо назвать узлы (кузов, раму)
@@ -65,6 +67,12 @@ function refBody80(kind,c,y,row){
 {const f0=charOf,C=new Map();charOf=function(md,y){if(!(md&&md.ref&&md.rhp>0))return f0(md,y);
     const k=[md.e,md.g,md.c,md.k,md.b,md.t,md.w,y,md.rl||0,md.rhp].join('|');let v=C.get(k);if(!v){v=carChar(md,y);if(C.size>600)C.clear();C.set(k,v);}return v;};}
 {const f0=rivalDesign;rivalDesign=function(kind,y){const d=f0(kind,y);delete d.rhp;return d;};}   // в проект игрока и соперника пометка эталона не идёт
+/* Грузовик. Ряд страны — её самый ходовой лёгкий грузовик (полуторка: Ford TT и AA, Opel Blitz, ГАЗ-АА и ГАЗ-51). С ним сравнивают
+   грузовики до двух тонн. Трёхтонку, пятитонку и тягач меряют по-прежнему мировым рядом: мотор полуторки в 20–50 сил на пятитонке —
+   не эталон, а ошибка (так эталон перевозки «насыпной груз» в США 1925 года выходил восьмитонным тягачом с мотором Model TT). */
+const REF_TRUCK_PAY=2;
+{const f0=rivalRef;rivalRef=function(md,y){const b=md&&byId(BODIES,md.b);if(b&&b.truck&&!isVanBody(b)&&bodyKind(b)==='truck'&&(b.pay||1)>REF_TRUCK_PAY)return refWorld(()=>f0(md,y));return f0(md,y);};}
+if(typeof truckRef==='function'){const f0=truckRef;truckRef=function(u,y,c){const U=TRUCK_USE[u],heavy=U&&!U.kind&&(u==='bulk'||(u==='haul'&&y>=1920));return heavy?refWorld(()=>f0(u,y)):refWith(c,()=>f0(u,y));};}   // c — страна рынка: эталон перевозки — её грузовик
 function refHpOf(ref){const m=ref&&ref.md?ref.md:ref;if(!m)return 1;if(m.rhp>0)return m.rhp;const e=byId(ENGINES,m.e);return e?e.hp:1;}
 // что стоит на эталоне — считает для своей страны
 {const f0=classCompare;classCompare=function(md,s,c){const a=arguments;return refWith(c||(s&&s.country),()=>f0.apply(this,a));};}

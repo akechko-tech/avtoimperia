@@ -69,6 +69,18 @@ def fills():
             if num((x.get('engine') or {}).get('hp')): F[(x.get('country'), x.get('class'), int(x.get('from') or 0))] = x
     return F
 
+def alts():
+    """research/0.80/refs/alts-*.jsonl — запасной эталон другой марки: когда игрок сам играет маркой эталона (ТЗ 8.39, п. 3)"""
+    A = collections.defaultdict(list)
+    for fn in sorted(glob.glob(os.path.join(SRC, 'alts-*.jsonl'))):
+        for line in open(fn, encoding='utf-8'):
+            if not line.strip(): continue
+            try: x = json.loads(line)
+            except json.JSONDecodeError: continue
+            hp = num((x.get('engine') or {}).get('hp'))
+            if hp and x.get('model') and isinstance(x.get('from'), (int, float)): A[(x.get('country'), x.get('class'))].append(dict(x, _hp=hp, _f=os.path.basename(fn)))
+    return A
+
 def overrides():
     """research/0.80/refs/overrides.tsv: страна, класс, год «с», действие (drop | n=… | hp=…), почему — правки основного чата после сверки"""
     O = {}; fn = os.path.join(SRC, 'overrides.tsv')
@@ -79,7 +91,7 @@ def overrides():
     return O
 
 def main():
-    rows = load(); data = collections.OrderedDict(); skipped = []; used = 0; OV = overrides(); FILL = fills(); filled = 0
+    rows = load(); data = collections.OrderedDict(); skipped = []; used = 0; OV = overrides(); FILL = fills(); filled = 0; ALT = alts(); alted = 0
     for c in LANDS:
         for cls in CAR + MOTO:
             L = [x for x in rows if x.get('country') == c and x.get('class') == cls and isinstance(x.get('from'), (int, float)) and x.get('model')]
@@ -130,15 +142,29 @@ def main():
                 r['t'] = yy
                 if x.get('local') is False: r['imp'] = 1
                 out.append(r); used += 1
+            for r in out:                                   # запасной эталон: строка другой марки с наибольшим перекрытием лет
+                if 'n' not in r: continue
+                best = None; bo = 0; mk0 = (r.get('mk') or r['n']).split()[0].lower()
+                for x in ALT.get((c, cls), []):
+                    mk = (x.get('maker') or '').split('(')[0].split('/')[0].strip()
+                    if not mk or mk.split()[0].lower() == mk0: continue
+                    o = min(r['t'], int(x.get('to') or x['from'])) - max(r['y'], int(x['from'])) + 1
+                    if o > bo: bo = o; best = (x, mk)
+                if best:
+                    x, mk = best; nm = short(x['model'])
+                    if nm.split() and nm.split()[0].lower() not in KNOWN and not nm.lower().startswith(mk.split()[0].lower()) and not re.match(r'[А-ЯЁ«]', nm): nm = (mk + ' ' + nm)[:44]
+                    hp = x['_hp']; r['alt'] = collections.OrderedDict(n=nm, hp=round(hp, 1) if hp < 20 else int(round(hp)), mk=mk[:30]); alted += 1
             while out and 'n' not in out[-1]: out.pop()
             if any('n' in r for r in out): data.setdefault(c, collections.OrderedDict())[cls] = out
     js = ['/* ================= 0.80, блок 5: ЭТАЛОНЫ КЛАССОВ ПО СТРАНЕ И ГОДУ — ДАННЫЕ =================',
           '   Собрано tools/gen_refs80.py из исследований research/0.80/refs/ (у каждой строки там — источник на каждое число).',
           '   Руками не править: менять исследование или правила генератора. y — с какого года, n — модель, hp — мощность, mk — марка,',
           '   t — по какой год (потом ещё пять лет, дальше — мировой эталон),',
-          '   imp — ввозная (своего выпуска в классе не было); строка без n — пропуск: модель известна, мощность не найдена. */',
-          'Object.assign(REF80,' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('"y":', 'y:').replace('"n":', 'n:').replace('"hp":', 'hp:').replace('"mk":', 'mk:').replace('"d":', 'd:').replace('"b":', 'b:').replace('"imp":', 'imp:').replace('"t":', 't:') + ');', '']
-    js[5] = re.sub(r'"(%s)":' % '|'.join(LANDS + CAR + MOTO), lambda m: m.group(1) + ':', js[5]).replace('},{y:', '},\n    {y:').replace(']},', ']},\n ').replace('],', '],\n  ')
+          '   imp — ввозная (своего выпуска в классе не было); alt — запасной эталон другой марки (если игрок сам играет маркой эталона);',
+          '   строка без n — пропуск: модель известна, мощность не найдена. */',
+          'Object.assign(REF80,' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('"y":', 'y:').replace('"n":', 'n:').replace('"hp":', 'hp:').replace('"mk":', 'mk:').replace('"d":', 'd:').replace('"b":', 'b:').replace('"imp":', 'imp:').replace('"t":', 't:').replace('"alt":', 'alt:') + ');', '']
+    di = next(i for i, l in enumerate(js) if l.startswith('Object.assign(REF80,'))
+    js[di] = re.sub(r'"(%s)":' % '|'.join(LANDS + CAR + MOTO), lambda m: m.group(1) + ':', js[di]).replace('},{y:', '},\n    {y:').replace(']},', ']},\n ').replace('],', '],\n  ')
     open(OUT, 'w', encoding='utf-8').write('\n'.join(js))
     rep = ['# Эталоны классов: что вошло в игру и что нет', '', 'Собирает `tools/gen_refs80.py`. В игру: %d строк.' % used, '',
            '| Страна | ' + ' | '.join(CAR + MOTO) + ' |', '|---|' + '---|' * len(CAR + MOTO)]
@@ -147,7 +173,7 @@ def main():
     rep += ['', '## Строки без мощности или без названия модели (в игре на эти годы — мировой эталон)', '']
     rep += ['- %s, %s, %s–%s: %s — %s (`%s`)' % s for s in skipped]
     open(os.path.join(SRC, 'refs-report.md'), 'w', encoding='utf-8').write('\n'.join(rep) + '\n')
-    print('в игру строк:', used, '| из них с добранной мощностью:', filled, '| без мощности:', len(skipped), '| стран:', len(data))
+    print('в игру строк:', used, '| из них с добранной мощностью:', filled, '| с запасным эталоном:', alted, '| без мощности:', len(skipped), '| стран:', len(data))
     for c in data: sys.stdout.write('  %s %s\n' % (c, {k: sum(1 for r in v if 'n' in r) for k, v in data[c].items()}))
 
 if __name__ == '__main__':

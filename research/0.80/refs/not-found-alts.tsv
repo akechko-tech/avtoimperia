@@ -1,0 +1,29 @@
+us	truck	1980	1990	альтернатива Ford F-600 (Chevrolet C60/GMC 6000): мощность не найдена; искал GM Heritage/Wikipedia/web
+us	middle	1970	1971	альтернатива Oldsmobile Cutlass 250 л.с. (Dodge Coronet/Ford Torino/Plymouth): мощность по годам не получена
+us	middle	1957	1958	альтернатива Buick Special 250 hp (Dodge Coronet 325 Red Ram / Plymouth Belvedere): hp не найдена
+us	middle	1923	1928	альтернатива Standard Six 63 hp (Durant): Hudson-Essex/Willys-Overland/Dodge Brothers hp не найдена
+us	middle	1929	1935	альтернатива Buick Series 40 80 hp: Plymouth/Dodge/Hudson hp не найдена
+us	lux	1909	1914	альтернатива Cadillac: hp не найдена в источниках (Packard Model 30 / Lozier); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1941	1942	альтернатива Cadillac: hp не найдена в источниках (Lincoln Continental 292 V12 / Packard); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1943	1945	альтернатива Cadillac: hp не найдена в источниках (военный перерыв); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1946	1948	альтернатива Cadillac: hp не найдена в источниках (Lincoln Continental/Packard); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1949	1953	альтернатива Cadillac: hp не найдена в источниках (Lincoln Cosmopolitan / Packard); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1954	1954	альтернатива Cadillac: hp не найдена в источниках (Lincoln Capri / Packard); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1955	1956	альтернатива Cadillac: hp не найдена в источниках (Lincoln Capri/Packard); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1965	1967	альтернатива Cadillac: hp не найдена в источниках (Lincoln Continental 430/462); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1968	1969	альтернатива Cadillac: hp не найдена в источниках (Lincoln Continental 460); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1970	1971	альтернатива Cadillac: hp не найдена в источниках (Lincoln Continental 400/460); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1972	1973	альтернатива Cadillac: hp не найдена в источниках (Lincoln Continental); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1974	1975	альтернатива Cadillac: hp не найдена в источниках (Lincoln Continental); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1976	1976	альтернатива Cadillac: hp не найдена в источниках (Lincoln Continental); Wikipedia Lincoln Continental даёт только выпуск
+us	lux	1977	1979	альтернатива Cadillac: hp не найдена в источниках (Lincoln Continental); Wikipedia Lincoln Continental даёт только выпуск
+us	moto	1901	1908	альтернатива Indian Single: Harley-Davidson 1903–08 single 24.74 ci (405 cc) — мощность в источниках не названа (The Harley-Davidson Source Book)
+us	moto	1920	1928	альтернатива Indian Scout 11 hp: Harley-Davidson J/JD 61 ci / Excelsior Super X 45 ci (737 cc, 1925) — hp не найдена
+us	moside	1920	1928	альтернатива Indian Chief 34 hp: Harley-Davidson JD 74 / Excelsior — hp не найдена
+us	moto	1978	1985	альтернатива Harley FLH-80: Honda Gold Wing GL1000/GL1100 (1085 cc) — hp в найденных источниках (Honda Global, Rider) не названа
+us	moto	1986	1992	альтернатива Harley XLH 883: Honda Shadow / Kawasaki Vulcan — hp и рейтинг не найдены
+us	moto	1993	2000	альтернатива Harley XLH 883: Honda Shadow VT1100 / Kawasaki Vulcan — hp и рейтинг не найдены
+jp	people	1936-1944	соперник Datsun Type 17: Ohta N-7 (736 cc) в ja.wiki без мощности; Ford/Chevrolet — другие классы
+jp	people	1955-1956	малый соперник Datsun 110: Hino-Renault 4CV (748 cc), Isuzu Hillman PH10 — мощность в ja.wiki не названа
+jp	sport	1952-1958	соперников Datsun DC-3 нет (единственный серийный)
+jp	sport	1959-1961	соперников Datsun Sports S211 нет (единственный серийный)

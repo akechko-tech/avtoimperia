@@ -300,7 +300,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   // годные детали
   {G.y=1925;G.m=5;const t5={...rivalDesign('truck',1925),b:'b12',t:'t0',id:-9},pp={...rivalDesign('people',1925),t:'t0',id:-9},E=id=>byId(ENGINES,id);
     CK(partFit(t5,'e',E('e1'),s)==='low'&&partFit(t5,'e',E('e9'),s)==='low'&&partFit(t5,'e',E('e7'),s)!=='low','пятитонке мотор в 3 и в 20 сил не годится («трёхтонке нельзя ставить 3 или 10 сил»)');
-    CK(partFit(pp,'e',E('e9'),s)===''&&partFit(pp,'e',E('e6'),s)==='sat','народной машине мотор соперника годится, V8 — «с запасом»');
+    CK(partFit(pp,'e',E(pp.e),s)===''&&partFit(pp,'e',E('e6'),s)==='sat','народной машине мотор соперника годится, V8 — «с запасом»');   /* 0.80: мотор эталона своей страны (в Германии 1925 года — 11 сил, а не 20) */
     CK(!partDominated('e',E('e9'),s,false)&&partFit(pp,'c',byId(CHASSIS,'c1'),s)==='frame','дешёвый мотор — не «устаревший»; деревянная рама 1885 года мотор в 20 сил не выдержит');
     G.y=1900;CK(partFit({...rivalDesign('middle',1900),t:'t1',id:-9},'e',E('e2'),s)==='','в 1900 году мотор Daimler Phönix — годная деталь');G.y=1925;}
   // воронка: три шага
