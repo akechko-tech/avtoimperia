@@ -80,5 +80,9 @@ require('./harness.js')(`{
    CK(eu.length>0&&eu.every(r=>!raceShown80(r,s2)),'у Таты (Индия) европейские гонки вне её серий и рынков не приходят');
    const f1=RACES.find(r=>r.y===1961&&serOf80(r)&&regOf80(r.host||r.c)==='eu');s2.ser80={1961:{}};s2.ser80[1961][serOf80(f1)]=true;CK(raceShown80(f1,s2),'решили ехать в серию — её этапы приходят');
    CK(/Серии сезона/.test(serCard80(s2)),'карточка «Серии сезона» с ценой');}
+  // 8.38, п. 1–2, 4: круг пилотов
+  CK([1925,1955,1965,1975,1995].every(y=>DRIVERS.filter(d=>d.from<=y&&d.to>=y).length>=20),'в любом году свободных пилотов не меньше двадцати');
+  CK(DRIVERS.some(d=>d.nat==='Япония'&&d.from<=1960&&d.to>=1960),'японские пилоты есть с пятидесятых');
+  {const T=DRIVERS.find(d=>d.id==='tester80');CK(T&&T.sk===0.55&&drvHireable(T,G),'заводской испытатель — всегда есть кого посадить');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);

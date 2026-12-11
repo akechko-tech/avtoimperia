@@ -109,11 +109,40 @@ def main():
         u = (srcs.get(main_) or next(iter(srcs.values()), {}) or {}).get('url') if srcs else None
         if u: r['src'] = u
         out[k] = r
+    # 8.38, п. 1–2: круг пилотов по странам — настоящие имена из протоколов (победители классов и не главных гонок года).
+    # Победители больших гонок не берутся: звёзды уже есть в игре под русскими именами.
+    import csv
+    major = set()
+    for row in csv.DictReader(open(os.path.join(SRC, 'lists/races.tsv'), encoding='utf-8'), delimiter='\t'):
+        if row.get('major') == '1': major.add(row['key'])
+    star = set(); pil = {}
+    def one(n):
+        n = re.sub(r'\s*\(.*?\)', '', str(n or '')).strip()
+        return n if re.match(r'^[A-ZÀ-Ý][\w\'’.-]+( [A-Za-zÀ-ÿ\'’.-]+){1,3}$', n) and '/' not in n else None
+    for k, p in P.items():
+        res = p.get('result') or {}
+        for w in re.split(r'\s*/\s*', str(res.get('winner') or '')):
+            n = one(w)
+            if n and (k in major or (p.get('rules') or {}).get('championship')): star.add(n)
+    for k, p in P.items():
+        y = p.get('year'); c = ((p.get('venue') or {}).get('country') or (p.get('game') or {}).get('country') or '').lower()
+        names = []
+        if k not in major: names += [(x, 2) for x in re.split(r'\s*/\s*', str((p.get('result') or {}).get('winner') or ''))]
+        names += [(x, 1) for z in (p.get('prizes') or []) if isinstance(z, dict) for x in re.split(r'\s*/\s*', str(z.get('to') or ''))]
+        for x, w in names:
+            n = one(x)
+            if not n or n in star: continue
+            o = pil.setdefault(n, {'n': n, 'y0': y, 'y1': y, 'c': {}, 'w': 0, 'r': ''})
+            o['y0'] = min(o['y0'], y); o['y1'] = max(o['y1'], y); o['c'][c] = o['c'].get(c, 0) + 1; o['w'] += w
+            if not o['r']: o['r'] = f"{(p.get('game') or {}).get('name') or k} {y}"
+    PL = [{'n': o['n'], 'y0': o['y0'], 'y1': o['y1'], 'c': max(o['c'], key=o['c'].get) if o['c'] else '', 'w': o['w'], 'r': o['r']} for o in pil.values()]
+    PL.sort(key=lambda o: (o['y0'], o['n']))
     js = ('/* 0.80, блок 7 (ТЗ 1.3.1): паспорта заездов — сгенерировано tools/gen_pass80.py из паспортов research/0.80/races-R1…R5. Не править руками. */\n'
-          'const PASS80=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
+          'const PASS80=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
+          'const PILOTS80=' + json.dumps(PL, ensure_ascii=False, separators=(',', ':')) + ';\n')
     open(OUT, 'w', encoding='utf-8').write(js)
     held = sum(1 for r in out.values() if r.get('h0') != 0)
-    print(f'{len(out)} паспортов, проведено {held}, с датой {sum(1 for r in out.values() if r.get("d"))}, '
+    print(f'пилотов из протоколов: {len(PL)}');print(f'{len(out)} паспортов, проведено {held}, с датой {sum(1 for r in out.values() if r.get("d"))}, '
           f'с дистанцией {sum(1 for r in out.values() if r.get("km"))}, файл {len(js)//1024} КБ')
 
 
