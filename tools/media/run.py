@@ -1082,6 +1082,9 @@ def publish(): log('publish: голос и музыка уходят в рели
 
 JOBS = {'publish': publish, 'voice_probe2': voice_probe2, 'ru3_scan': ru3_scan, 'ru2_scan': ru2_scan, 'sfx2_scan': sfx2_scan, 'photos_scan': photos_scan, 'photos': photos, 'terrain': terrain, 'films_scan': films_scan, 'films_cut': films_cut, 'samples': samples, 'tex': tex, 'voice': voice,
         'anthem': anthem, 'music_scan': music_scan, 'sfx_scan': sfx_scan, 'voice_probe': voice_probe, 'voice5': voice5, 'music_cut': music_cut, 'sfx_cut': sfx_cut, 'faces': faces, 'hits_scan': hits_scan, 'world_scan': world_scan, 'world2_scan': world2_scan, 'fanfare_scan': fanfare_scan, 'm60_scan': m60_scan}
+try:
+    from voice80 import voice80; JOBS['voice80'] = voice80
+except Exception as e: log('voice80 import', e)
 
 if __name__ == '__main__':
     jobs = [l.strip() for l in open(os.path.join(TOOLS, 'jobs.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')]
