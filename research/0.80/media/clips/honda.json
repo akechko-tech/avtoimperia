@@ -41,8 +41,8 @@
      "https://global.honda/en/about/history-digest/75years-history/chapter1/section1",
      "https://en.wikipedia.org/wiki/Soichiro_Honda"
     ],
-    "img": null,
-    "img_what": null,
+    "img": "wiki:Soichiro Honda",
+    "img_what": "главное фото статьи — Соитиро Хонда (не проверено через страницу)",
     "img_year": null
    },
    {
@@ -137,14 +137,21 @@
    "src": [
     "https://global.honda/en/heritage/episodes/1949dtype.html"
    ],
-   "img": null,
-   "note": "Источник даёт реплику по-английски (перевод сайта Honda); японский оригинал не найден."
+   "img": "wiki:Soichiro Honda",
+   "note": "Источник даёт реплику по-английски (перевод сайта Honda); японский оригинал не найден.",
+   "img_what": "то же",
+   "img_year": null
   }
  },
  "not_found": [
   [
    "японский оригинал цитаты Хонды о «мечте»",
    "global.honda; найден только английский перевод"
+  ],
+  [
+   "кадры Commons для большинства кадров",
+   "очередь wk.py перегружена; кадры с img:null подберёт отдельный помощник"
   ]
- ]
+ ],
+ "note": "Спор: «Дрим» D — июль (Education About Asia) или август 1949 (Honda Global); Хонда и Фудзисава встретились в августе, Фудзисава вступил в октябре 1949."
 }

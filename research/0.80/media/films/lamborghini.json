@@ -1,0 +1,533 @@
+{
+ "hero": "lamborghini",
+ "chapters": [
+  {
+   "id": "lamborghini1",
+   "t": "Трактор против Феррари",
+   "y": 1963,
+   "when": "start",
+   "when_note": "старт героя в игре — осень 1963 года; фирма основана 7 мая 1963 (en: Lamborghini), 30 октября 1963 внесена в реестр (en: History of Lamborghini)",
+   "sc": [
+    {
+     "say": "Сант-Агата-Болоньезе, 1963 год. Ферруччо Ламборгини, сын виноградарей, с 1948 года делает тракторы, с 1959-го — горелки. Теперь он строит завод легковых машин.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini",
+      "https://en.wikipedia.org/wiki/Lamborghini"
+     ],
+     "img": "wiki:Ferruccio Lamborghini",
+     "img_what": "портрет Ферруччо Ламборгини (главное фото статьи en.wikipedia)",
+     "img_year": null
+    },
+    {
+     "say": "Ему нужен мотор для дороги, а не для гонки. V12 на 3,5 л делает Джотто Биццаррини, шасси — Даллара и Станцани, кузов — Франко Скальоне.",
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini",
+      "https://en.wikipedia.org/wiki/Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "В 1958 году Ламборгини купил Ferrari 250 GT. Машины хороши, но шумны и грубы, сцепление слабое. Свои претензии он отнёс самому Энцо Феррари.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "who": "Ферруччо Ламборгини",
+     "line": "«Феррари, ваши машины — дрянь!» — «Ламборгини, вы, может, и умеете водить трактор, но «Феррари» вам не освоить». Тогда я решил сделать совершенную машину.",
+     "orig": "'Ferrari, your cars are rubbish!' ... 'Lamborghini, you may be able to drive a tractor but you will never be able to handle a Ferrari properly.' This was the point when I finally decided to make a perfect car.",
+     "when": "рассказ самого Ламборгини в интервью журналу Thoroughbred & Classic Cars, 1991 год",
+     "src": [
+      "https://www.carscoops.com/2012/04/lamborghinis-humble-beginnings",
+      "https://www.lamborghini-talk.com/threads/interview-with-ferrucio-and-an-article-by-him.1974",
+      "https://www.autonext.co/news/lamborghini-ferrari-tractor-insult-myth-unproven"
+     ],
+     "note": "Это только версия Ламборгини: свидетелей нет, Феррари умер в 1988 году. Тест-пилот Бальбони и сын Тонино рассказывают иначе — слова, место и сцепление расходятся."
+    }
+   ],
+   "q": "Строить дорожный гран-туризмо лучше Ferrari — или повторить гоночную машину?",
+   "o": [
+    {
+     "t": "Утончённый дорожный гран-туризмо: тише, мягче, надёжнее",
+     "res": "Так и было: «идеальный» GT с отстроенным под дорогу V12 и без заводских гонок.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini",
+      "https://en.wikipedia.org/wiki/Lamborghini"
+     ]
+    },
+    {
+     "t": "Гоночная машина с дорожными номерами, как у Ferrari",
+     "res": "Вероятно, фирма вступила бы в прямой спор с Ferrari на её поле, где у неё нет ни опыта, ни команды, и потратила бы много на гонки.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "lamborghini2",
+   "t": "350 GTV и 350 GT",
+   "y": 1964,
+   "when": "firstProd",
+   "when_note": "первая своя серийная модель — 350 GT, Женева март 1964, серия с мая 1964",
+   "sc": [
+    {
+     "say": "Турин, 30 октября 1963 года. На салоне — 350 GTV Скальоне. Это статичный образец: подвеска прихвачена сваркой, гоночный мотор Биццаррини стоит рядом.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_350_GT"
+     ],
+     "img": null
+    },
+    {
+     "say": "Реакция вялая. Ламборгини откладывает выпуск. Даллара и Станцани уже готовят дорожную версию: степень сжатия 9,4 вместо 11, мокрый картер, обычные карбюраторы.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_350_GT"
+     ],
+     "img": null
+    },
+    {
+     "say": "Испытание 3 октября 1963 года: мотор на 270 л. с. и 254 км/ч. Кузов перерисовывает миланское ателье Touring.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_350_GT"
+     ],
+     "img": null
+    },
+    {
+     "say": "Женева, март 1964 года, — премьера 350 GT. Серия идёт с мая, но медленно: 10 машин в неделю не выходит, за 1964 год клиентам отдано меньше 25.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_350_GT"
+     ],
+     "img": null
+    },
+    {
+     "say": "За два года выпущено 120 штук. По одной версии, каждую продавали с убытком, чтобы держать цену рядом с Ferrari.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_350_GT",
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Выпускать машину по цене Ferrari — даже в убыток?",
+   "o": [
+    {
+     "t": "Держать цену рядом с Ferrari, пока фирма не встанет на ноги",
+     "res": "Так и было: по Wikipedia, каждый 350 GT продавали себе в убыток, всего сделано 120.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini",
+      "https://en.wikipedia.org/wiki/Lamborghini_350_GT"
+     ]
+    },
+    {
+     "t": "Поднять цену до покрытия затрат",
+     "res": "Вероятно, машин продали бы ещё меньше, чем и так немногих, но потери на каждой были бы меньше.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "lamborghini3",
+   "t": "Миура",
+   "y": 1966,
+   "when": "sold:120",
+   "when_note": "к концу выпуска 350 GT продано 120 (en: 350 GT); модель Miura — следующая за ней",
+   "sc": [
+    {
+     "say": "Сант-Агата, 1965 год. Даллара, Станцани и Боб Уоллес по вечерам, в свободное время, строят машину с мотором за спиной водителя. Ферруччо хочет спокойные GT, не гоночные.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Miura",
+      "https://en.wikipedia.org/wiki/Lamborghini"
+     ],
+     "img": "wiki:Lamborghini Miura",
+     "img_what": "Lamborghini Miura P400 SV, главное фото статьи (1971)",
+     "img_year": 1971
+    },
+    {
+     "say": "Узнав о проекте, он разрешает продолжать: машина станет рекламой фирмы. Но гоняться на ней не будут.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Miura",
+      "https://en.wikipedia.org/wiki/Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "Турин, ноябрь 1965 года. Голое шасси с мотором выставлено без кузова — и посетители уже оставляют заказы.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Miura"
+     ],
+     "img": null
+    },
+    {
+     "say": "Женева, март 1966 года. Кузов Бертоне, автор — Марчелло Гандини, готов за считаные дни. Мотор в отсек так и не вставили: там балласт, капот заперт.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Miura"
+     ],
+     "img": null
+    },
+    {
+     "say": "За 1966–1969 годы сделано 275 Miura P400, цена — 20 000 долларов (цена 1966 года). Всего до 1973 года — 764 машины.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Miura"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Позволить инженерам довести машину с мотором за спиной?",
+   "o": [
+    {
+     "t": "Да — как рекламу фирмы, но без гонок",
+     "res": "Так и было: Miura стала первой серийной дорожной машиной со средним задним мотором и самой быстрой серийной машиной мира.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Miura"
+     ]
+    },
+    {
+     "t": "Нет — оставаться при спокойных GT",
+     "res": "Вероятно, фирма осталась бы с одними двухдверными и четырёхместными GT и не получила бы мирового внимания, которое принесла Miura.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "lamborghini4",
+   "t": "Эспада",
+   "y": 1968,
+   "when": "yearSold:353",
+   "when_note": "в 1968 году фирма продала 353 машины (таблица продаж в en: Lamborghini; даётся по Jolliffe & Willard 2004, с. 40)",
+   "sc": [
+    {
+     "say": "Женева, март 1968 года. Рядом с Islero — новая Espada, четырёхместная машина с мотором V12 впереди. Название — по шпаге матадора.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Espada",
+      "https://www.lamborghini.com/en-en/history/espada"
+     ],
+     "img": "wiki:Lamborghini Espada",
+     "img_what": "Lamborghini Espada, серия II, главное фото статьи (1970)",
+     "img_year": 1970
+    },
+    {
+     "say": "Бертоне предлагал огромные двери-«крылья чайки». Ламборгини потребовал обычные.",
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "В 1968 году фирма продала 353 машины. Мотор — 3,9 л, 325 л. с. (по данным фирмы).",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini",
+      "https://www.lamborghini.com/en-en/history/espada"
+     ],
+     "img": null
+    },
+    {
+     "say": "В 1969 году рабочие — все в профсоюзе — устраивают часовые забастовки. Ферруччо, нередко вставший к станку сам, держит выпуск.",
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "Espada делали 10 лет, 1968–1978: 1 217 машин (Wikipedia, по книге Jolliffe & Willard). Цифры фирмы — 1 226, у Lamborghini.com — 1 217 по другой странице.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Espada",
+      "https://www.lamborghini.com/en-en/news/espada-celebrates-its-fifty-years-abbey-road"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Делать большой четырёхместный GT или ограничиться двумя местами?",
+   "o": [
+    {
+     "t": "Четырёхместный GT с обычными дверями",
+     "res": "Так и было: Espada стала самой массовой моделью фирмы до расширения выпуска Countach.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Espada",
+      "https://www.lamborghini.com/en-en/history/espada"
+     ]
+    },
+    {
+     "t": "Остаться при двухместных Miura и 400 GT",
+     "res": "Вероятно, у фирмы не было бы массовой модели, а доход шёл бы с малого числа дорогих купе.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "lamborghini5",
+   "t": "Каунтач",
+   "y": 1971,
+   "when": "sold:764",
+   "when_note": "преемника Miura начали в 1970 году, Miura к 1973 году — 764 машины (en: Miura)",
+   "sc": [
+    {
+     "say": "1970 год. Миуре уже мало: Ferrari выпустила Daytona. Станцани и Гандини начинают проект LP112 — преемника с мотором вдоль кузова.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Countach"
+     ],
+     "img": "wiki:Lamborghini Countach",
+     "img_what": "Lamborghini Countach LP5000 QV, главное фото статьи (1980-е)",
+     "img_year": null
+    },
+    {
+     "say": "Женева, март 1971 года. Прототип LP500 показан публике. Имя — от пьемонтского «contacc», возгласа изумления.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Countach",
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "Ферруччо любит спокойные GT, но признаёт цену такой машины и разрешает проект.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Countach"
+     ],
+     "img": null
+    },
+    {
+     "say": "Серийная LP400 — на женевском салоне 1974 года. Сразу 50 заказов. Мотор — 3,9 л, 375 л. с.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Countach"
+     ],
+     "img": null
+    },
+    {
+     "say": "За 1974–1990 годы — 1 983 машины (Wikipedia). По Louwman Museum — 2 049. Больше половины сделали за последние пять лет.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Countach",
+      "https://www.louwmanmuseum.nl/en/exhibitions/the-bulls-of-lamborghini"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Строить Miura-преемника с ещё более резкими формами?",
+   "o": [
+    {
+     "t": "Да — Countach, без оглядки на комфорт",
+     "res": "Так и было: LP500 в Женеве в 1971-м, серия с 1974-го; модель продержалась до 1990 года.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini_Countach"
+     ]
+    },
+    {
+     "t": "Только мягко обновить Miura",
+     "res": "Вероятно, фирма держала бы модель, которая уже уступала Ferrari Daytona, и выпуск нового флагмана отложился бы.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "lamborghini6",
+   "t": "Продажа фирмы",
+   "y": 1972,
+   "when": "cashLow",
+   "when_note": "трактора и фирма в кризисе: заказы отменены в 1971 году, фирма сдаётся в 1972–1974",
+   "sc": [
+    {
+     "say": "1971 год. Южноафриканский импортёр отменяет все заказы на тракторы, боливийская власть после переворота — крупный заказ. Уволить рабочих нельзя.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "В 1972 году Ферруччо продаёт все акции тракторной фирмы конкуренту SAME. Группа в долгах, разработка в Сант-Агата замедляется.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "Швейцарец Жорж-Анри Россетти, друг, покупает 51% автомобильной фирмы за 600 000 долларов. Ферруччо ещё работает на заводе.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini",
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "Нефтяной кризис 1973 года бьёт по спорткарам. В 1974 году Ферруччо продаёт остальные 49% Рене Леймеру, другу Россетти. Связь с машинами его имени разорвана.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini",
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Продать фирму, пока она хоть что-то стоит?",
+   "o": [
+    {
+     "t": "Продать Россетти и Леймеру",
+     "res": "Так и было: 51% в 1972 году, 49% в 1974 году; Ферруччо ушёл из автомобильного дела.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini",
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ]
+    },
+    {
+     "t": "Держаться и сокращать расходы",
+     "res": "Вероятно, пришлось бы сворачивать разработку и держать завод без заказов, а нефтяной кризис всё равно ударил бы по спросу.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "lamborghini7",
+   "t": "Уйти на виноградник?",
+   "y": 1974,
+   "when": "y:1974",
+   "when_note": "банкротство фирмы 1978 года — событие, не зависящее от игрока",
+   "sc": [
+    {
+     "say": "Озеро Тразимено, Умбрия. В истории в 1974 году Ферруччо уходит от дел в имение «Ла Фьорита»: охота, своё вино, поле для гольфа.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+     ],
+     "img": "wiki:Ferruccio Lamborghini",
+     "img_what": "портрет Ферруччо Ламборгини (главное фото статьи en.wikipedia)",
+     "img_year": null
+    },
+    {
+     "say": "В истории фирма без него в 1978 году банкротится, и управление берёт итальянский суд.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini",
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "С 1980 года ею управляют швейцарские братья Жан-Клод и Патрик Мимран; к 1984 году они выкупают её и вкладывают крупные деньги.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Lamborghini",
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "Появляются Jalpa и внедорожник LM002. Countach LP5000 QV 1984 года — 455 л. с.",
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini",
+      "https://en.wikipedia.org/wiki/Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "24 апреля 1987 года фирму с именем Ламборгини покупает Chrysler — за 25,2 млн долларов.",
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Отойти от дел или остаться во главе?",
+   "o": [
+    {
+     "t": "Отдать завод управляющим и уехать в Умбрию",
+     "res": "Так и было: Ламборгини до смерти жил в Умбрии и в автомобильное дело не вернулся.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini",
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ]
+    },
+    {
+     "t": "Остаться во главе завода",
+     "res": "Вероятно, фирма сохранила бы хозяина, но ей всё равно пришлось бы искать деньги после нефтяного кризиса.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "lamborghini8",
+   "t": "Диабло и новые хозяева",
+   "y": 1990,
+   "when": "y:1990",
+   "when_note": "выход Diablo и смена хозяев — внешние события",
+   "sc": [
+    {
+     "say": "Монте-Карло, 21 января 1990 года. В истории Chrysler показывает Diablo — сменщика Countach, 492 л. с. Дизайн Гандини переделала американская команда.",
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini",
+      "https://en.wikipedia.org/wiki/Lamborghini_Diablo"
+     ],
+     "img": "wiki:Lamborghini Diablo",
+     "img_what": "Lamborghini Diablo (главное фото статьи)",
+     "img_year": null
+    },
+    {
+     "say": "В 1991 году фирма выпускает 673 машины, в 1992-м — только 166: Diablo за 239 000 долларов в США продаётся плохо.",
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini",
+      "https://en.wikipedia.org/wiki/Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "Умбрия, 20 февраля 1993 года. Ферруччо Ламборгини умирает в больнице Перуджи, в 76 лет, через 15 дней после сердечного приступа. Похоронен в Ренаццо.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "В феврале 1994 года Chrysler продаёт фирму MegaTech за 40 млн долларов. В 1995 году владельцы меняются: V'Power и Mycom.",
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ],
+     "img": null
+    },
+    {
+     "say": "В 1997 году фирма впервые выходит на безубыточность: 209 машин. В сентябре 1998 года Audi (Volkswagen Group) покупает её примерно за 110 млн долларов.",
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini",
+      "https://en.wikipedia.org/wiki/Lamborghini"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Искать сильного хозяина или выстоять самим?",
+   "o": [
+    {
+     "t": "Найти крупного покупателя",
+     "res": "Так и было: Chrysler, MegaTech, V'Power и Mycom; в 1998 году — Audi.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+     ]
+    },
+    {
+     "t": "Выстоять своими силами",
+     "res": "Вероятно, марке пришлось бы жить на одной модели и малых сериях.",
+     "alt": true
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  [
+   "цены 350 GT/Espada/Countach в лирах и год",
+   "en.wikipedia статьи моделей; Miura — 20 000 долларов (год 1966) есть"
+  ],
+  [
+   "число работников завода Сант-Агата в 1963–1970",
+   "en: Ferruccio Lamborghini, History of Lamborghini"
+  ],
+  [
+   "дата перевода фирмы в Сант-Агата и её рабочая сила",
+   "то же"
+  ],
+  [
+   "снимки Commons с годом и подписью (350 GTV 1963, Miura 1966, Espada 1968, Ферруччо 1960-х): очередь wk.py перегружена",
+   "не проверено — img: null или wiki:<статья> по указанию основного чата"
+  ],
+  [
+   "годовые продажи 1994–1998 (кроме 1997 — 209)",
+   "en: Lamborghini (таблица)"
+  ]
+ ]
+}

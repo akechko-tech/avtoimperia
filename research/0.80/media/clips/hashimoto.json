@@ -41,8 +41,8 @@
     "src": [
      "https://ja.wikipedia.org/wiki/%E6%A9%8B%E6%9C%AC%E5%A2%97%E6%B2%BB%E9%83%8E"
     ],
-    "img": null,
-    "img_what": null,
+    "img": "Masujiro-Hashimoto-1.jpg",
+    "img_what": "портрет Масудзиро Хасимото (лицензия PD-Japan-oldphoto, по паспорту героя; file_info не проверялся из-за очереди)",
     "img_year": null
    },
    {
@@ -129,10 +129,16 @@
    "src": [
     "https://ja.wikipedia.org/wiki/%E6%A9%8B%E6%9C%AC%E5%A2%97%E6%B2%BB%E9%83%8E"
    ],
-   "img": null,
-   "img_what": null,
+   "img": "Masujiro-Hashimoto-1.jpg",
+   "img_what": "портрет Масудзиро Хасимото (лицензия PD-Japan-oldphoto, по паспорту героя; file_info не проверялся из-за очереди)",
    "img_year": null
   }
  },
- "not_found": []
+ "not_found": [
+  [
+   "кадры Commons для большинства кадров",
+   "очередь wk.py перегружена; кадры с img:null подберёт отдельный помощник"
+  ]
+ ],
+ "note": "Спор: «Кайсинся» основана 1 июля 1911 (ja-вики, паспорт) или в апреле 1911 (Университет Дзёсай). Первая машина DAT: октябрь 1913 (ja-вики) или 1914 (en-вики, Университет Дзёсай, Тиба). Число рабочих: 7 с Хасимото (Дзёсай) = «шесть» в игре."
 }

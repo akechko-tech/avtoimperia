@@ -40,8 +40,8 @@
      "https://en.wikipedia.org/wiki/Kiichiro_Toyoda",
      "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section2/item4.html"
     ],
-    "img": null,
-    "img_what": null,
+    "img": "wiki:Kiichiro Toyoda",
+    "img_what": "главное фото статьи — портрет Киитиро Тоёды",
     "img_year": null
    },
    {
@@ -49,8 +49,8 @@
     "src": [
      "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section2/item4.html"
     ],
-    "img": null,
-    "img_what": null,
+    "img": "wiki:Toyota G1",
+    "img_what": "главное фото статьи — реплика G1 в музее Toyota (реплика, не снимок 1935 года)",
     "img_year": null
    },
    {
@@ -129,8 +129,8 @@
    "src": [
     "https://gerpisa.org/ancien-gerpisa/actes/11/11-4.pdf"
    ],
-   "img": null,
-   "img_what": null,
+   "img": "wiki:Kiichiro Toyoda",
+   "img_what": "главное фото статьи — портрет",
    "img_year": null
   }
  },
@@ -138,6 +138,11 @@
   [
    "прямая цитата Киитиро Тоёды об амбиции (с оригиналом и датой)",
    "Parallel: Toyota 75 years, gerpisa; найден лишь пересказ цели"
+  ],
+  [
+   "кадры Commons для большинства кадров",
+   "очередь wk.py перегружена; кадры с img:null подберёт отдельный помощник"
   ]
- ]
+ ],
+ "note": "Спор: цена G1 3 200 иен (Toyota 75 лет); в паспорте — «3 млн иен прибавки капитала» не подтверждено."
 }

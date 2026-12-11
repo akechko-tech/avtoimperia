@@ -1,0 +1,84 @@
+{
+ "id": "hwy56",
+ "t": "Скоростные дороги через всю Америку",
+ "y": 1956,
+ "title": {
+  "c": "Скоростные дороги через всю Америку",
+  "s": "Вашингтон, 29 июня 1956 года"
+ },
+ "sh": [
+  {
+   "c": "Скоростные дороги через всю Америку",
+   "s": "Вашингтон, 29 июня 1956 года"
+  },
+  {
+   "say": "1919 год. Подполковник Дуайт Эйзенхауэр идёт с первой в истории армейской автоколонной через всю страну, из Вашингтона в Сан-Франциско. Путь занимает два месяца и убеждает участников: стране нужны дороги.",
+   "src": [
+    "https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/greatest-decade-1956-1966-part-1-essential",
+    "https://www.archives.gov/milestone-documents/national-interstate-and-defense-highways-act"
+   ]
+  },
+  {
+   "c": "Автобаны",
+   "s": "1945 год",
+   "say": "Во Вторую мировую войну Эйзенхауэр видит, какое преимущество давала Германии сеть автобанов. Он убеждён: Америке нужны первоклассные дороги.",
+   "src": [
+    "https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/interstate-frequently-asked-questions",
+    "https://www.archives.gov/milestone-documents/national-interstate-and-defense-highways-act"
+   ]
+  },
+  {
+   "say": "Когда Эйзенхауэр становится президентом, штаты достроили только 6 500 миль (около 10 500 км) системы. Попытки провести закон в 1954–1955 годах проваливаются: спорят, как делить расходы между казной и штатами.",
+   "src": [
+    "https://www.archives.gov/milestone-documents/national-interstate-and-defense-highways-act",
+    "https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/greatest-decade-1956-1966-part-1-essential"
+   ]
+  },
+  {
+   "say": "26 июня 1956 года Сенат одобряет закон 89 голосами против 1. Единственный против, сенатор Расселл Лонг, возражает против роста налога на бензин до 3 центов за галлон.",
+   "src": [
+    "https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/greatest-decade-1956-1966-part-1-essential"
+   ]
+  },
+  {
+   "img": "wiki:Dwight D. Eisenhower",
+   "img_what": "официальный портрет Эйзенхауэра (главное фото статьи)",
+   "img_year": null,
+   "cap": "Дуайт Эйзенхауэр",
+   "say": "29 июня, в больнице Уолтер Рид после операции, Эйзенхауэр без церемонии подписывает закон. Скоростных дорог — 41 000 миль (около 66 000 км); 25 млрд долларов на 1957–1969 годы; 90% платит федеральная казна.",
+   "src": [
+    "https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/greatest-decade-1956-1966-part-1-essential",
+    "https://en.wikipedia.org/wiki/Federal-Aid_Highway_Act_of_1956"
+   ]
+  },
+  {
+   "say": "Платить будет водитель: все сборы с водителей идут в новый Фонд автомобильных дорог. Налог на бензин — 3 цента за галлон.",
+   "src": [
+    "https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/moving-goods-interstate-era-begins",
+    "https://www.govinfo.gov/content/pkg/STATUTE-70/pdf/STATUTE-70-Pg374.pdf"
+   ]
+  },
+  {
+   "say": "Закон изменит облик страны: жизнь и расселение теперь строятся вокруг автомобиля, растут пригороды. Груз на новых трассах тоже уходит на колёса: спрос на перевозки по дорогам вырастет, предсказывает доклад.",
+   "src": [
+    "https://www.archives.gov/milestone-documents/national-interstate-and-defense-highways-act",
+    "https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/moving-goods-interstate-era-begins"
+   ]
+  },
+  {
+   "plant": 1,
+   "say": "Дорог будет много, а на них — всё больше машин. Расширять завод под будущий спрос сейчас или ждать, пока трассы построят, — как поступит ваш завод?"
+  }
+ ],
+ "note": "41 000 миль ≈ 66 000 км (1 миля = 1,609 км); 6 500 миль ≈ 10 460 км. «Тринадцать лет» — финансовые 1957–1969 годы (FHWA); Wikipedia пишет «10-year period». Расходы на бензин и налоги — 3 цента за галлон (закон 1956, раздел 205). Автомобильные ограничения на сборы с новых машин не упоминаются — источник не подтверждает.",
+ "not_found": [
+  [
+   "Кадры Commons: колонна 1919 года, стройка скоростной дороги 1956–1960, автобан",
+   "очередь wk.py"
+  ],
+  [
+   "Прямая цитата Эйзенхауэра о законе",
+   "не найдена: он подписал без заявления"
+  ]
+ ]
+}

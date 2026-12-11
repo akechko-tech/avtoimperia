@@ -22,8 +22,13 @@ def clean(t):
     t = re.sub(r'\s+', ' ', str(t or '')).strip()
     return t.replace('{', '(').replace('}', ')')
 
+PICK = {}
+for _p in glob.glob(os.path.join(MED, 'img-pick*.json')):
+    try: PICK.update(json.load(open(_p, encoding='utf-8')))
+    except Exception as _e: print('img-pick', _p, _e)
+
 def img(x, where):
-    f = x.get('img')
+    f = x.get('img') or PICK.get(clean(x.get('say') or x.get('line') or ''))
     if not f or not isinstance(f, str): return None
     if f.startswith('wiki:'): return f[5:]   # главная иллюстрация статьи Википедии (как у прежних кадров)
     f = re.sub(r'^(File|Файл):', '', f.strip()).replace('_', ' ')
@@ -98,6 +103,9 @@ def gen_reels():
         SH.append({'c': clean(T.get('c') or d.get('t')), 's': clean(T.get('s'))})
         for x in d.get('sh') or []:
             n += 1
+            if x.get('plant'):
+                if x.get('say'): d['plant'] = {'say': x.get('say')}
+                continue
             if x.get('c') is not None and not x.get('img'):
                 o = {'c': clean(x.get('c')), 's': clean(x.get('s'))}
                 t = clean(x.get('say'))

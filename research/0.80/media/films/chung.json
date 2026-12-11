@@ -1,0 +1,439 @@
+{
+ "hero": "chung",
+ "chapters": [
+  {
+   "id": "chung1",
+   "t": "Завод в Ульсане",
+   "y": 1968,
+   "when": "start",
+   "when_note": "старт героя в игре — октябрь 1968, Ульсан",
+   "sc": [
+    {
+     "say": "Сеул, декабрь 1967 года. Чон Чжу Ён и его брат Чон Се Ён основывают Hyundai Motor Company с капиталом 100 млн вон. Строительная фирма Чона берётся за автомобили.",
+     "src": [
+      "https://encykorea.aks.ac.kr/Article/E0063296",
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company"
+     ],
+     "img": "wiki:Chung Ju-yung",
+     "img_what": "портрет Чон Чжу Ёна (главное фото статьи Википедии, не проверено)",
+     "img_year": null
+    },
+    {
+     "say": "Ульсан, май 1968 года. На 200 тысячах пхён побережья закладывают завод — 3 500 машин в год. Прежде здесь соляные поля и рыбацкий промысел.",
+     "src": [
+      "https://encykorea.aks.ac.kr/Article/E0063296",
+      "https://www.hyundaimotorgroup.com/en/story/CONT0000000000152057"
+     ],
+     "img": null
+    },
+    {
+     "say": "Ноябрь 1968 года. Завод собирает первую машину — Ford Cortina. Корейских деталей в ней 21 %, остальное идёт комплектами из-за границы.",
+     "src": [
+      "https://encykorea.aks.ac.kr/Article/E0063296",
+      "https://www.koreaherald.com/article/2449637",
+      "https://www.hyundaimotorgroup.com/story/CONT0000000000168447"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Правительство требует растить долю своих деталей. Как строить автозавод?",
+   "o": [
+    {
+     "t": "Собирать Ford Cortina по соглашению с Ford",
+     "res": "Hyundai заключает с Ford соглашение о технологии и сборке; в ноябре 1968 года из Ульсана выходит первая Cortina с 21 % корейских деталей.",
+     "hist": true,
+     "src": [
+      "https://encykorea.aks.ac.kr/Article/E0063296",
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do"
+     ]
+    },
+    {
+     "t": "Остаться в строительстве и пока не браться за легковые",
+     "res": "Деньги и силы остались бы в стройке, а опыта сборки у Hyundai не появилось бы; автопром Кореи, вероятно, развивался бы медленнее.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "chung2",
+   "t": "Разрыв с Ford",
+   "y": 1973,
+   "when": "y:1973",
+   "when_note": "спор с Ford и дорогое собственное дело давят на кассу",
+   "sc": [
+    {
+     "say": "Ульсан, 1971 год. Hyundai предлагает Ford общее предприятие 50 на 50. Ford хочет больше половины и спорит об управлении и передаче технологий.",
+     "src": [
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do"
+     ],
+     "img": null
+    },
+    {
+     "say": "Рынок Кореи — около 18 000 машин в год. Чон решает: узким внутренним рынком автопром не прокормить, для вывоза нужна своя модель.",
+     "src": [
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do"
+     ],
+     "img": null
+    },
+    {
+     "say": "1973 год. Hyundai отменяет план общего предприятия и расстаётся с Ford. С марта идёт работа над собственной машиной.",
+     "src": [
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do",
+      "https://encykorea.aks.ac.kr/Article/E0063296"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Ford требует больше половины предприятия. Что отвечать?",
+   "o": [
+    {
+     "t": "Отказаться и делать свою модель",
+     "res": "В 1973 году Hyundai расстаётся с Ford и берётся за свою модель при капитале около 1,7 млрд вон и затратах свыше 100 млн долларов.",
+     "hist": true,
+     "src": [
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do",
+      "https://encykorea.aks.ac.kr/Article/E0063296"
+     ]
+    },
+    {
+     "t": "Согласиться на условия Ford",
+     "res": "Ford получил бы управление, сборка Cortina продолжалась бы; своя модель на вывоз, вероятно, появилась бы позже или не появилась вовсе.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "chung3",
+   "t": "«Пони» в Турине",
+   "y": 1974,
+   "when": "y:1974",
+   "when_note": "своя модель выходит из чертежа в металл",
+   "sc": [
+    {
+     "say": "Февраль 1974 года. Hyundai нанимает Джорджа Тёрнбулла — бывшего управляющего Austin Morris в British Leyland. Он ведёт разработку своей машины.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+      "https://www.hagerty.com/media/car-profiles/hyundai-pony"
+     ],
+     "img": null
+    },
+    {
+     "say": "1973–1974 годы. Стиль заказан Джуджаро (Italdesign) за 1,2 млн долларов; мотор и коробку даёт Mitsubishi.",
+     "src": [
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do",
+      "https://en.wikipedia.org/wiki/Hyundai_Pony"
+     ],
+     "img": null
+    },
+    {
+     "say": "Турин, 30 октября 1974 года. На автосалоне показан «Пони» — первая корейская машина своей модели. С начала работы прошло 1,5 года.",
+     "src": [
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do",
+      "https://www.hyundai.com/worldwide/en/footer/corporate/vehicle-history/1970/pony"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Своих инженеров нет. Откуда брать конструкцию?",
+   "o": [
+    {
+     "t": "Нанять иностранных мастеров и купить узлы",
+     "res": "Тёрнбулл с британской командой, Джуджаро и Mitsubishi дают «Пони»; в Турине его показывают через 1,5 года после начала работы.",
+     "hist": true,
+     "src": [
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do",
+      "https://www.hagerty.com/media/car-profiles/hyundai-pony",
+      "https://en.wikipedia.org/wiki/Hyundai_Pony"
+     ]
+    },
+    {
+     "t": "Купить лицензию на готовую модель",
+     "res": "Машина появилась бы быстрее, но чужой и с оговорками о вывозе; своей модели Hyundai, вероятно, не получил бы.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "chung4",
+   "t": "Серия и вывоз «Пони»",
+   "y": 1976,
+   "when": "yearSold:10726",
+   "when_note": "в 1976 году продано 10 726 «Пони» (Hyundai Motor Group)",
+   "sc": [
+    {
+     "say": "Ульсан, декабрь 1975 года. Завод на 100 000 машин в год начинает выпуск четырёхдверного «Пони». Заказы принимают с 26 января 1976 года.",
+     "src": [
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do",
+      "https://www.hyundai.com/worldwide/en/footer/corporate/vehicle-history/1970/pony"
+     ],
+     "img": null
+    },
+    {
+     "say": "1976 год. «Пони» стоит 2 273 270 вон. За год продано 10 726 машин — 43,6 % внутреннего рынка.",
+     "src": [
+      "https://www.fki-emuseum.or.kr/main/themeHall/incident_06.do",
+      "https://www.hyundaimotorgroup.com/story/CONT0000000000168447"
+     ],
+     "img": null
+    },
+    {
+     "say": "В 1976 году «Пони» отправляют в Эквадор, Аргентину, Колумбию и Египет — первый вывоз корейских легковых.",
+     "src": [
+      "https://www.hyundaimotorgroup.com/story/CONT0000000000168447",
+      "https://en.wikipedia.org/wiki/Hyundai_Pony"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Дорогая машина разошлась дома. Куда её продавать дальше?",
+   "o": [
+    {
+     "t": "Сразу на вывоз",
+     "res": "В 1976 году первые «Пони» уходят в Эквадор и другие страны; Корея становится страной-экспортёром легковых.",
+     "hist": true,
+     "src": [
+      "https://www.hyundaimotorgroup.com/story/CONT0000000000168447",
+      "https://en.wikipedia.org/wiki/Hyundai_Pony"
+     ]
+    },
+    {
+     "t": "Держать машину только для своего рынка",
+     "res": "Дома спрос рос, но завод зависел бы от узкого рынка; выручки от вывоза и опыта чужих рынков, вероятно, не было бы.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "chung5",
+   "t": "Канада",
+   "y": 1984,
+   "when": "sold:500000",
+   "when_note": "к 1984 году выпуск «Пони» перевалил за 500 тысяч (Энциклопедия Кореи; формулировка допускает двоякое чтение)",
+   "sc": [
+    {
+     "say": "США закрыты: «Пони» не проходит их нормы по выхлопу. Hyundai смотрит на Канаду, где Корея считается развивающейся страной и ввоз беспошлинный.",
+     "src": [
+      "https://www.hagerty.com/media/car-profiles/hyundai-pony",
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company"
+     ],
+     "img": null
+    },
+    {
+     "say": "Декабрь 1983 года. «Пони» модельного 1984 года идёт в Канаду. Базовая версия стоит 5 795 канадских долларов — ниже всех соперников.",
+     "src": [
+      "https://www.hagerty.com/media/car-profiles/hyundai-pony"
+     ],
+     "img": null
+    },
+    {
+     "say": "1984 год. Hyundai ждёт 5 000 машин, а за год в Канаде находят хозяев 25 123.",
+     "src": [
+      "https://www.hagerty.com/media/car-profiles/hyundai-pony",
+      "https://encykorea.aks.ac.kr/Article/E0063296"
+     ],
+     "img": null
+    }
+   ],
+   "q": "США закрыты, Канада открыта. С чего начинать Америку?",
+   "o": [
+    {
+     "t": "Начать с Канады",
+     "res": "План в 5 000 машин перекрыт в пять раз; Канада становится опорой для следующего шага на американский рынок.",
+     "hist": true,
+     "src": [
+      "https://www.hagerty.com/media/car-profiles/hyundai-pony",
+      "https://encykorea.aks.ac.kr/Article/E0063296"
+     ]
+    },
+    {
+     "t": "Переделать машину под США и ждать",
+     "res": "Переделка под нормы США съела бы годы; продаж и опыта североамериканского рынка к середине 1980-х, вероятно, не было бы.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "chung6",
+   "t": "«Эксел» для США",
+   "y": 1986,
+   "when": "sold:1000000",
+   "when_note": "миллионная машина — 1985 (en Википедия) или январь 1986 (Энциклопедия Кореи)",
+   "sc": [
+    {
+     "say": "1985 год. Hyundai выпускает миллионную машину, вводит «Эксел» и создаёт в США дочернюю фирму Hyundai Motor America.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+      "https://encykorea.aks.ac.kr/Article/E0063296",
+      "https://www.hyundai.com/worldwide/en/footer/corporate/history/1967-2000"
+     ],
+     "img": null
+    },
+    {
+     "say": "20 февраля 1986 года Hyundai Motor America начинает продавать в США одну модель — «Эксел», за доступную цену.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company"
+     ],
+     "img": null
+    },
+    {
+     "say": "За первый год в США продано 168 882 машины — рекорд для новой марки. Три года подряд «Эксел» — самый ходовой малый ввозной автомобиль.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+      "https://www.hyundai.com/worldwide/en/footer/corporate/history/1967-2000"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Выходить на самый строгий рынок мира?",
+   "o": [
+    {
+     "t": "Идти в США с одной дешёвой моделью",
+     "res": "«Эксел» берёт доступной ценой: 168 882 машины за первый год, три года подряд — лидер среди малых ввозных.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+      "https://www.hyundai.com/worldwide/en/footer/corporate/history/1967-2000"
+     ]
+    },
+    {
+     "t": "Остаться в Канаде и Европе",
+     "res": "Риск ниже, но самый большой рынок остался бы чужим; рост и известность марки, вероятно, шли бы медленнее.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "chung7",
+   "t": "Свой мотор «Альфа»",
+   "y": 1991,
+   "when": "sold:4000000",
+   "when_note": "четыре миллиона машин к весне 1990 (паспорт героя, по en Hyundai Motor Company); «Альфа» — 1991",
+   "sc": [
+    {
+     "say": "Ульсан, 1990 год. Hyundai выпустил около 4 миллионов машин, но моторы и коробки по-прежнему идут от Mitsubishi.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+      "https://www.hagerty.com/media/car-profiles/hyundai-pony"
+     ],
+     "img": null
+    },
+    {
+     "say": "1991 год. Hyundai создаёт первый собственный бензиновый мотор — четырёхцилиндровый «Альфа» — и собственную коробку передач.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+      "https://www.koreaherald.com/article/2449637"
+     ],
+     "img": null
+    },
+    {
+     "say": "Для фирмы, начавшей со сборки чужой Cortina, это шаг к технической независимости.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+      "https://www.koreaherald.com/article/2449637"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Дальше брать моторы у Mitsubishi или строить своё КБ?",
+   "o": [
+    {
+     "t": "Создать своё КБ и мотор",
+     "res": "В 1991 году появляются мотор «Альфа» и собственная трансмиссия — путь к технической независимости.",
+     "hist": true,
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+      "https://www.koreaherald.com/article/2449637"
+     ]
+    },
+    {
+     "t": "Продолжать покупать узлы у Mitsubishi",
+     "res": "Расходы на разработку остались бы малыми, но Hyundai зависел бы от поставщика, а своя техника появилась бы позже.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "chung8",
+   "t": "Kia и уход основателя",
+   "y": 1998,
+   "when": "y:1998",
+   "when_note": "азиатский кризис 1997 года и торги за Kia не зависят от игрока",
+   "sc": [
+    {
+     "say": "Сеул, 1997 год. Азиатский финансовый кризис. В июле Kia получает судебную отсрочку платежей, в октябре — внешнее управление.",
+     "src": [
+      "https://worldwide.kia.com/en/brand/our-brand/heritage/history/chapter-3"
+     ],
+     "img": null
+    },
+    {
+     "say": "Октябрь 1998 года. После трёх торгов право купить Kia и Asia Motors получает Hyundai Motor.",
+     "src": [
+      "https://worldwide.kia.com/en/brand/our-brand/heritage/history/chapter-3",
+      "https://www.wsj.com/articles/SB908084604983502000"
+     ],
+     "img": null
+    },
+    {
+     "say": "1 декабря 1998 года. Hyundai подписывает договор о покупке 51 % Kia и Asia Motors за 1,18 трлн вон — около 940 млн долларов.",
+     "src": [
+      "https://www.nytimes.com/1998/12/02/business/international-briefs-hyundai-completes-deal-for-takeover-of-kia.html",
+      "https://www.upi.com/Archives/1998/11/30/Hyundai-to-officially-takeover-Kia-Motors/4556912402000"
+     ],
+     "img": null
+    },
+    {
+     "say": "1999 год. Чон Чжу Ён передаёт руководство Hyundai Motor сыну Чон Мон Гу. Основатель умирает 21 марта 2001 года.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+      "https://en.yna.co.kr/view/AEN20010321007700315"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Kia разорена, торги открыты. Участвовать?",
+   "o": [
+    {
+     "t": "Купить Kia и Asia Motors",
+     "res": "Договор о покупке 51 % подписан 1 декабря 1998 года; Hyundai получает масштаб для борьбы с мировыми автогигантами.",
+     "hist": true,
+     "src": [
+      "https://www.nytimes.com/1998/12/02/business/international-briefs-hyundai-completes-deal-for-takeover-of-kia.html",
+      "https://worldwide.kia.com/en/brand/our-brand/heritage/history/chapter-3"
+     ]
+    },
+    {
+     "t": "Не участвовать в торгах",
+     "res": "Kia достался бы другому покупателю, возможно иностранному; Hyundai остался бы меньше по масштабу.",
+     "alt": true
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  [
+   "Прямая речь Чона с датой и обстоятельствами",
+   "Hyundai Europe heritage: фраза без даты и обстоятельств, отброшена; цитат нет"
+  ],
+  [
+   "Год миллионной машины",
+   "источники спорят: 1985 (en Википедия) и январь 1986 (Энциклопедия Кореи); в главе 6 оба"
+  ],
+  [
+   "Кадры Commons для глав",
+   "очередь wk.py перегружена; кадры не проверены, img: null; у главы 1 — wiki:Chung Ju-yung (портрет, год не указан)"
+  ],
+  [
+   "Мощность завода 1968: 3 500 или 5 000 машин в год",
+   "Энциклопедия Кореи — 3 500, Korea Herald — 5 000; взято 3 500 (по сценарию)"
+  ],
+  [
+   "Что значит 500 000 у «Пони» к 1984 году",
+   "только Энциклопедия Кореи, трактовка (только «Пони» или все модели) не уточнена"
+  ],
+  [
+   "Дата первой отправки в Эквадор",
+   "источники спорят: июнь 1976 (Hyundai/FKI подпись), июль 1976 (FKI текст); в главе — «в 1976 году»"
+  ]
+ ]
+}

@@ -1,2 +1,2 @@
 /* Сгенерировано tools/gen_media80.py — кадры 0.80 (файлы Wikimedia Commons) */
-Object.assign(MEDIA80_PHOTO,{});
+Object.assign(MEDIA80_PHOTO,{"Chung Ju-yung (Cropped).jpg":"Chung Ju-yung (Cropped).jpg","Edoardo Bianchi.jpg":"Edoardo Bianchi.jpg","Ferruccio Lamborghini.jpg":"Ferruccio Lamborghini.jpg","J.R.D. Tata (1955).jpg":"J.R.D. Tata (1955).jpg","Jiefang CA10 at PRC70 Exhibition (20191203152134).jpg":"Jiefang CA10 at PRC70 Exhibition (20191203152134).jpg","Masujiro-Hashimoto-1.jpg":"Masujiro-Hashimoto-1.jpg"});

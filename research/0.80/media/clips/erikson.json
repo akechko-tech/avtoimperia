@@ -1,0 +1,153 @@
+{
+ "hero": "erikson",
+ "y": 1897,
+ "m": 5,
+ "country": "se",
+ "parts": {
+  "situation": [
+   {
+    "say": "Сёдертелье, июнь 1897 года. В Швеции строили лишь паровые автомобили: братья Седерхольм, 1892 и 1894.",
+    "src": [
+     "https://digitalamodeller.cdn.triggerfish.cloud/daedalus/kapitel/Gustaf%20Eriksons%20akvagn.pdf",
+     "https://en.wikipedia.org/wiki/Automotive_industry_in_Sweden"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "«Вабис» — вагонная фабрика с декабря 1891 года. Железные дороги растут, вагоны нужны.",
+    "src": [
+     "https://traton.com/en/newsroom/current-topics/scania-a-look-at-the-company-history.html",
+     "https://truckinfocus.com/encyclopedia/history/the-scania-chronicle"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Эрикссон читает английский «Отомотор» и изучает заграничные машины.",
+    "src": [
+     "https://digitalamodeller.cdn.triggerfish.cloud/daedalus/kapitel/Gustaf%20Eriksons%20akvagn.pdf",
+     "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=15416"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Густаф Эрикссон, 37 лет, инженер-механик. С 1896 года нанят «Вабисом» строить моторные вагоны.",
+    "src": [
+     "https://digitalamodeller.cdn.triggerfish.cloud/daedalus/kapitel/Gustaf%20Eriksons%20akvagn.pdf",
+     "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=15416",
+     "https://traton.com/en/newsroom/current-topics/scania-a-look-at-the-company-history.html"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Хозяин — Surahammars Bruk, майор Пётр Петерссон. Он держит и «Вабис», и затею с автомобилем.",
+    "src": [
+     "https://truckinfocus.com/encyclopedia/history/the-scania-chronicle",
+     "https://digitalamodeller.cdn.triggerfish.cloud/daedalus/kapitel/Gustaf%20Eriksons%20akvagn.pdf",
+     "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=15416"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Чертят в Сёдертелье, строят в Сурахаммаре: другой мастерской для сборки нет.",
+    "src": [
+     "https://digitalamodeller.cdn.triggerfish.cloud/daedalus/kapitel/Gustaf%20Eriksons%20akvagn.pdf"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Опыта мало: керосиновые двигатели плохо смешивают топливо и перегреваются.",
+    "src": [
+     "https://www.gracesguide.co.uk/Vabis",
+     "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=15416"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Автомобиль — побочное дело вагонного завода; майор теряет терпение, ему нужен расчёт.",
+    "src": [
+     "https://truckinfocus.com/encyclopedia/history/the-scania-chronicle",
+     "https://traton.com/en/newsroom/current-topics/scania-a-look-at-the-company-history.html",
+     "https://digitalamodeller.cdn.triggerfish.cloud/daedalus/kapitel/Gustaf%20Eriksons%20akvagn.pdf"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Свой мотор в коляске",
+    "say": "Купить коляску за 450 крон и поставить свой двухцилиндровый мотор. Потом — грузовик.",
+    "hist": true,
+    "src": [
+     "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=15416",
+     "https://www.scania.com/group/en/home/about-scania/heritage/corporate-milestones/1897-first-completely-swedish-built-car.html",
+     "https://www.gracesguide.co.uk/Vabis"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Копировать «Бенц»",
+    "say": "Как завод в Нессельсдорфе: взять готовый «Бенц» за образец. Быстро, но без своих идей.",
+    "alt": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Паровая тяга",
+    "say": "Пар, как братья Седерхольм: путь известен, но машина тяжела и нужна вода.",
+    "alt": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/Automotive_industry_in_Sweden",
+     "https://digitalamodeller.cdn.triggerfish.cloud/daedalus/kapitel/Gustaf%20Eriksons%20akvagn.pdf"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "ambition": {
+   "say": "Эрикссон считает: его машина на четверых — 11,5 эре за километр, ввозные — 15–20. Он хочет дешевле.",
+   "src": [
+    "https://digitalamodeller.cdn.triggerfish.cloud/daedalus/kapitel/Gustaf%20Eriksons%20akvagn.pdf"
+   ],
+   "img": null,
+   "img_what": null
+  }
+ },
+ "notes": [
+  "Эрикссон поступил на Vabis в 1896 году (Traton), в SBL — «1898–1910 конструктор у Вабис»; взят Traton/Daedalus.",
+  "«Пар тяжёл и нужна вода» в подписи пути — вывод по общему устройству парового автомобиля; в источнике прямо не сказано (проверить или заменить)."
+ ],
+ "not_found": [
+  [
+   "прямая речь Эрикссона",
+   "Daedalus, SBL, Scania: цитат нет"
+  ],
+  [
+   "число автомобилей в Швеции 1897 года",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "ввозные соперники в Швеции 1897 года (Benz, Daimler) со ссылкой на Швецию",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "кадры (Commons-файлы)",
+   "очередь wk.py перегружена; указаны статьи Википедии с проверенным главным фото или null — кадры подберёт отдельный помощник"
+  ]
+ ]
+}

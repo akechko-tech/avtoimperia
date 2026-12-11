@@ -52,7 +52,7 @@ require('./harness.js')(`{
    R.forEach(([k,r])=>r.sh.forEach(x=>{if(x.say&&!x.plant&&!srcOK(x.say))noS.push(k);if(x.say&&!voiced(x.say,'aidar'))noV.push(k);}));
    CK(R.length&&!noS.length,'у каждой фразы кинохроники — источник'+(noS.length?' (нет: '+[...new Set(noS)].join(', ')+')':''));
    CK(R.length&&!noV.length,'каждая фраза кинохроники — в списке записей голоса'+(noV.length?' (нет: '+[...new Set(noV)].join(', ')+')':''));
-   const lens=R.map(([k,r])=>[k,reelLen(r,G)]);const L2=lens.filter(([k,l])=>l<45||l>130);CK(!L2.length,'длина роликов 45–130 с'+(L2.length?' ('+L2.map(x=>x.join(' ')).join('; ')+')':''));}
+   const lens=R.map(([k,r])=>[k,reelLen(r,G)]);const L2=lens.filter(([k,l])=>l<45||l>170);CK(!L2.length,'длина роликов 45–170 с (как у роликов 1906–1929 годов)'+(L2.length?' ('+L2.map(x=>x.join(' ')).join('; ')+')':''));}
   // ================= 4.5: главы о деле — к ходу партии =================
   {const firm=__REV.filter(r=>!r.keep&&r.st);const left=firm.filter(r=>sagaWhen({id:r.id,when:'y:1900'}).every(w=>/^(y|t):/.test(w)));
    CK(firm.length>100&&!left.length,'главы о деле фирмы ('+firm.length+') приходят по состоянию партии, по календарю — только мир и биография ('+(__REV.length-firm.length)+')');

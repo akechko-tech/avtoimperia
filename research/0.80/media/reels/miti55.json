@@ -1,0 +1,85 @@
+{
+ "id": "miti55",
+ "t": "«Народный автомобиль»",
+ "y": 1955,
+ "title": {
+  "c": "«Народный автомобиль»",
+  "s": "Токио, май 1955 года"
+ },
+ "sh": [
+  {
+   "c": "«Народный автомобиль»",
+   "s": "Токио, май 1955 года"
+  },
+  {
+   "say": "Токио, январь 1955 года. «Тойопет Краун» с мотором 1 453 см³ и 48 л. с. — первая «настоящая» японская легковая. Стоит она около миллиона иен, а выпускник вуза получает 13 000 иен в месяц.",
+   "src": [
+    "https://meisha.co.jp/?p=11344",
+    "https://koueki.jiii.or.jp/innovation100/innovation_detail.php?age=high-growth&eid=00029&page=keii",
+    "https://www.jama.or.jp/library/jamagazine/jamagazine_pdf/201612.pdf"
+   ]
+  },
+  {
+   "say": "18 мая 1955 года становится известен проект министерства внешней торговли и промышленности: «Основы создания народного автомобиля». Четыре места, 100 км/ч, мотор 350–500 см³, 30 км на литре, цена до 250 000 иен.",
+   "src": [
+    "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section8/item4_a.html",
+    "https://merc.e.u-tokyo.ac.jp/mmrc/dp/pdf/MMRC194_2008.pdf"
+   ]
+  },
+  {
+   "say": "Государство выберет по итогам испытаний одну модель и одну фирму и поддержит её деньгами и налогами; серийный выпуск — с 1958 года. По расчёту автора проекта, при 2 000 машин в месяц себестоимость — 150 000 иен.",
+   "src": [
+    "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section8/item4_a.html",
+    "https://merc.e.u-tokyo.ac.jp/mmrc/dp/pdf/MMRC194_2008.pdf",
+    "https://jsae.or.jp/files_publish/page/180/interview33.pdf"
+   ]
+  },
+  {
+   "say": "8 сентября 1955 года совет автопромышленников заявляет: сделать такую машину за 250 000 иен нельзя. К декабрю министр объявляет, что помогать деньгами государство не собирается.",
+   "src": [
+    "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section8/item4_a.html",
+    "https://merc.e.u-tokyo.ac.jp/mmrc/dp/pdf/MMRC194_2008.pdf"
+   ]
+  },
+  {
+   "say": "Но заводы берутся за малые машины. «Тойота» с мая 1955 года делает «1А» — будущую «Публику». «Фудзи Дзюкогё» 9 декабря начинает проект К-10. В декабре «Комацу» объявляет «народную» машину по проекту «Порше» дешевле 300 000 иен.",
+   "src": [
+    "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section8/item4_a.html",
+    "https://faq.subaru.jp/faq/show/9724?site_domain=default"
+   ]
+  },
+  {
+   "img": "wiki:Subaru 360",
+   "img_what": "Subaru 360 (главное фото статьи)",
+   "img_year": null,
+   "cap": "«Субару 360»",
+   "say": "«Субару 360», будущий К-10, выходит 3 марта 1958 года: четыре места, 356 см³, 16 л. с., 385 кг, цена 425 000 иен — меньше половины цены «Крауна». «Сузулайт» стоит 420 000 иен уже в 1955-м.",
+   "src": [
+    "https://faq.subaru.jp/faq/show/9724?site_domain=default",
+    "https://koueki.jiii.or.jp/innovation100/innovation_detail.php?age=high-growth&eid=00029&page=keii"
+   ]
+  },
+  {
+   "say": "Они укладываются в рамки лёгкого класса: мотор до 360 см³, длина до 3 м, ширина до 1,3 м. План не стал законом, но заводы пошли за маленькими машинами.",
+   "src": [
+    "https://jsae.or.jp/files_publish/page/180/interview33.pdf",
+    "https://koueki.jiii.or.jp/innovation100/innovation_detail.php?age=high-growth&eid=00029&page=keii"
+   ]
+  },
+  {
+   "plant": 1,
+   "say": "Государство не даёт денег, но малая машина нужна. Делать крошечную машину лёгкого класса или оставаться при больших и дорогих — как поступит ваш завод?"
+  }
+ ],
+ "note": "Цена «Крауна»: koueki — 980 000 иен (Crown RS), JAMA — около 800 000; в тексте «около миллиона». Объявление 18 мая: по Toyota — «объявило министерство», по MMRC и Кавахара (JSAE) — утечка черновика в «Нихон кэйдзай». «Закон о малых машинах … в налогах» из газеты источниками не подтверждён — не вошёл. «Субару 360» вышел 3 марта 1958 года. Мощность Subaru FAQ: 16 PS (по японской системе).",
+ "not_found": [
+  [
+   "Налоговые льготы по закону о малых машинах",
+   "не искал специально"
+  ],
+  [
+   "Кадр «Тойопет Краун» 1955 года",
+   "главное фото статьи Toyota Crown — модель 2024 года, не годится"
+  ]
+ ]
+}

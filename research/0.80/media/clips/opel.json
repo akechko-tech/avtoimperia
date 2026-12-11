@@ -1,0 +1,133 @@
+{
+ "hero": "opel",
+ "y": 1899,
+ "m": 0,
+ "country": "de",
+ "parts": {
+  "situation": [
+   {
+    "say": "Рюссельсхайм, январь 1899 года. Опель — швейные машины и велосипеды, около 600 работников.",
+    "src": [
+     "http://schwab-kolb.com/opel-100.htm",
+     "https://hlz.hessen.de/themen/detailansicht/21-januar-1899-125-jahrestag-des-produktionsbeginns-des-ersten-opel-patent-motorwagens-in-ruesselsheim"
+    ],
+    "note": "«Около 600» — оценка Opel без точного года (schwab-kolb.com).",
+    "img": null
+   },
+   {
+    "say": "В 1898 году продано 13 575 велосипедов — вдвое больше, чем в 1893-м, но рынок уже переполнен.",
+    "src": [
+     "https://www.opelpost.com/06/2022/rader-fur-die-welt",
+     "https://www.auto-medienportal.net/artikel/detail/47040"
+    ],
+    "img": null
+   },
+   {
+    "say": "Соперники: Benz — 434 машины за 1898 год — и Daimler; французские машины современнее.",
+    "src": [
+     "https://porschecarshistory.com/wp-content/old/biblio5/22/Carl%20Benz%20Gottlieb%20Daimler%20Wilhelm%20Maybach.pdf",
+     "https://www.lagis-hessen.de/de/subjects/drec/sn/edbx/mode/catchwords/lemma/Opel/current/0"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Вильгельму Опелю 27 лет. Фирмой после смерти Адама правят вдова Софи и пять сыновей.",
+    "src": [
+     "https://hlz.hessen.de/themen/detailansicht/21-januar-1899-125-jahrestag-des-produktionsbeginns-des-ersten-opel-patent-motorwagens-in-ruesselsheim",
+     "https://www.lagis-hessen.de/de/subjects/drec/sn/edbx/mode/catchwords/lemma/Opel/current/0",
+     "https://www.media.stellantis.com/de-de/opel/press/made-in-germany-seit-1899-opel-feiert-120-jahre-automobilbau"
+    ],
+    "img": null
+   },
+   {
+    "say": "Фридрих Лутцман, придворный слесарь из Дессау, с 1894 года строит моторные коляски по образцу Benz.",
+    "src": [
+     "https://www.auto-medienportal.net/artikel/detail/47040",
+     "https://www.auto-medienportal.net/artikel/detail/64121"
+    ],
+    "img": null
+   },
+   {
+    "say": "Лутцман приедет с примерно 20 рабочими и станками из Дессау; ему платят 8 000 марок в год.",
+    "src": [
+     "https://www.opelpost.com/wp-content/uploads/2024/01/Opel_Post_1999_1_Feb.pdf",
+     "https://de.wikipedia.org/wiki/Opel_Patentmotorwagen_%E2%80%9ESystem_Lutzmann%E2%80%9C"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Фабрика Лутцмана стоит 116 887 марок, а его машина — копия Benz, и французы уже впереди.",
+    "src": [
+     "https://www.auto-medienportal.net/artikel/detail/64121",
+     "https://www.auto-medienportal.net/artikel/detail/47040",
+     "https://www.lagis-hessen.de/de/subjects/drec/sn/edbx/mode/catchwords/lemma/Opel/current/0"
+    ],
+    "note": "Цена: 116 887 марок (Stellantis, auto-medienportal) и 116 687 (de.wikipedia) — взято 116 887.",
+    "img": "wiki:Opel Patent Motor Car",
+    "img_what": "главное фото статьи en.wikipedia «Opel Patent Motor Car» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "say": "Машина: 1 цилиндр, 3,5 л.с., 20 км/ч, 2 650–3 800 марок. Французы быстрее и современнее.",
+    "src": [
+     "https://historisk-opelklub.dk/wp-content/uploads/2012/06/Opel-Data_1899-1995.pdf",
+     "https://www.lagis-hessen.de/de/subjects/drec/sn/edbx/mode/catchwords/lemma/Opel/current/0"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Машина Лутцмана",
+    "say": "Купить завод Лутцмана и строить его машину: цех готов, но конструкция стареет. Сделано 65 штук.",
+    "hist": true,
+    "src": [
+     "https://www.lagis-hessen.de/de/subjects/drec/sn/edbx/mode/catchwords/lemma/Opel/current/0",
+     "https://historisk-opelklub.dk/wp-content/uploads/2012/06/Opel-Data_1899-1995.pdf"
+    ],
+    "img": null
+   },
+   {
+    "t": "Лицензия «Дарак»",
+    "say": "Взять лицензию француза Дарака: машины современнее, но своей конструкции нет (Опель так сделает в 1901-м).",
+    "alt": true,
+    "src": [
+     "https://www.opelpost.com/wp-content/uploads/2024/01/Opel_Post_1999_1_Feb.pdf",
+     "https://www.lagis-hessen.de/de/subjects/drec/sn/edbx/mode/catchwords/lemma/Opel/current/0"
+    ],
+    "img": null
+   },
+   {
+    "t": "Только велосипеды",
+    "say": "Остаться на велосипедах и швейных машинах: доход есть, но рынок забит.",
+    "alt": true,
+    "src": [
+     "https://www.auto-medienportal.net/artikel/detail/47040",
+     "https://www.opelpost.com/06/2022/rader-fur-die-welt"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Братья ищут новое дело: автомобиль привлёк их так же, как раньше швейная машина и велосипед.",
+   "src": [
+    "http://schwab-kolb.com/opel-100.htm",
+    "https://www.auto-medienportal.net/artikel/detail/64121"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "Прямая речь Вильгельма или Фрица Опеля об автомобиле 1898–1899 годов",
+   "Parallel Search (de/en): только пресс-тексты Opel без цитат"
+  ],
+  [
+   "Кадры Commons для всех кадров, кроме отмеченных wiki:",
+   "очередь wk.py перегружена; по поправке основного чата — img:null, подберёт отдельный помощник"
+  ]
+ ]
+}

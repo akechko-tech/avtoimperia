@@ -1,0 +1,150 @@
+{
+ "hero": "tata",
+ "y": 1954,
+ "m": 9,
+ "country": "in",
+ "parts": {
+  "situation": [
+   {
+    "say": "Индия, октябрь 1954 года. Сборщиков без своего производства не пускают: GM, Ford и Rootes уходят.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Automotive_industry_in_India",
+     "https://www.belfercenter.org/sites/default/files/pantheon_files/files/publication/2004_Sagar_Chandra.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Рынок мал: в 1950-м 61 модель делила 20 000 машин. В 1955-м допущены лишь шесть фирм.",
+    "src": [
+     "https://www.belfercenter.org/sites/default/files/pantheon_files/files/publication/2004_Sagar_Chandra.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "В 1954 году в стране продано 4 740 грузовиков; делают их «Хиндустан» и «Премьер».",
+    "src": [
+     "https://carsandracingstuff.com/library/reports/6714.pdf",
+     "https://www.belfercenter.org/sites/default/files/pantheon_files/files/publication/2004_Sagar_Chandra.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Дж. Р. Д. Тата, 50 лет, глава группы с 1938-го; первый индиец с лётной лицензией.",
+    "src": [
+     "http://www.tata.com/about-us/tata-group-our-heritage/tata-titans/jrd-tata"
+    ],
+    "img": "J.R.D. Tata (1955).jpg",
+    "img_what": "портрет Дж. Р. Д. Таты, PD-India (по паспорту героя)",
+    "img_year": 1955
+   },
+   {
+    "say": "TELCO в Джамшедпуре с 1945-го: 1 155 паровозов, 950 катков, 5 000 вагонов.",
+    "src": [
+     "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Сумант Мулгаокар ведёт дело; проект «Тата-Мерседес-Бенц» он открывает 23 октября.",
+    "src": [
+     "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Партнёр — Daimler-Benz: договор принят в мае 1954-го в Женеве; немцы берут 10% акций.",
+    "src": [
+     "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors",
+     "https://www.belfercenter.org/sites/default/files/pantheon_files/files/publication/2004_Sagar_Chandra.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "У TELCO один покупатель — железные дороги, и цены диктует он. Это слабое место.",
+    "src": [
+     "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Неру хочет больше государства в тяжёлой промышленности. Нужны лицензии и разрешения.",
+    "src": [
+     "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Грузовики с Daimler",
+    "say": "Строить грузовики Mercedes по договору. Плюс: немецкий стандарт. Минус: 15 лет привязки.",
+    "hist": true,
+    "src": [
+     "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors"
+    ],
+    "img": null
+   },
+   {
+    "t": "Паровозы и котлы",
+    "say": "Остаться на паровозах. Плюс: рынок есть. Минус: покупатель один — железные дороги.",
+    "alt": true,
+    "src": [
+     "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors"
+    ],
+    "img": null
+   },
+   {
+    "t": "Легковой автомобиль",
+    "say": "Как «Хиндустан» и «Премьер»: легковые. Плюс: спрос растёт. Минус: власти видят в них роскошь.",
+    "alt": true,
+    "src": [
+     "https://www.belfercenter.org/sites/default/files/pantheon_files/files/publication/2004_Sagar_Chandra.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "who": "Дж. Р. Д. Тата",
+   "line": "Я лишь обычный делец и гражданин, старавшийся продвинуть дело промышленного и экономического развития Индии.",
+   "orig": "I ... only [am] an ordinary businessman and citizen who has tried to make the best of his opportunities to advance the cause of India's industrial and economic development.",
+   "when": "13 сентября 1965, письмо учителю Бхансали",
+   "src": [
+    "http://14.139.209.82:8002/EResources//eBooks/CSR/Tata%20Stories%20by%20Harish%20Bhat.pdf"
+   ],
+   "img": "J.R.D. Tata (1955).jpg",
+   "note": "Слова — из письма 1965 года, позже старта; многоточие — сокращение текста письма.",
+   "img_what": "портрет Дж. Р. Д. Таты, PD-India (по паспорту героя)",
+   "img_year": 1955
+  }
+ },
+ "not_found": [
+  [
+   "рыночные данные Индии на сентябрь 1954 года по легковым",
+   "Parallel; найдены лишь итоги 1954–55 годов"
+  ],
+  [
+   "кадры Commons для большинства кадров",
+   "очередь wk.py перегружена; кадры с img:null подберёт отдельный помощник"
+  ]
+ ]
+}
