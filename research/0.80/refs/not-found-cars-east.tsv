@@ -1,0 +1,7 @@
+country	class	what	where_looked
+jp	people/middle	hp Datsun 110; цена, масса, скорость для Datsun 110/210/Bluebird/Corona RT40	Wikipedia Datsun Bluebird, webcg, gazoo, Toyota 75 лет
+jp	people	характеристики и цены Corolla 1971–2000 (E20..E110)	не собирались
+jp	middle	характеристики и цены Crown S40..S150	не собирались
+jp	truck	эталон среднего грузовика 1956–2000	Toyota 75 лет (регистрации Toyoace/Dyna) — нет подтверждения «самый массовый»
+jp	mini,lux,sport,van	все периоды	не начато
+ru,cz,in,cn,kr	people,middle,truck,mini,lux,sport,van	все периоды	не начато (лимит ресурса)
