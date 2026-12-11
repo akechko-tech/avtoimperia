@@ -1927,7 +1927,7 @@ STYLE80 = {
     'ru_romance': ('ballad', {66: 21, 11: 24}), 'ru_estrada': ('fox', {65: 21, 66: 21}), 'ru_waltz': ('waltz', {73: 21}),
     'se_hambo': ('musette', {21: 110, 105: 21}), 'se_dansband': ('twist', {}), 'cz_polka': ('cake', {105: 21}),
     'kr_trot': ('fox', {24: 107, 46: 107}), 'cn_shidai': ('fox', {65: 110, 46: 107}), 'cn_folk': ('ballad', {66: 110, 11: 107}),
-    'in_filmi': ('ballad', {66: 104, 0: 20, 11: 104}), 'in_ghazal': ('ballad', {66: 20, 11: 104}), 'in_disco': ('disco', {7: 104}),
+    'kr_waltz': ('waltz', {73: 107, 71: 77}), 'in_filmi': ('ballad', {66: 104, 0: 20, 11: 104}), 'in_ghazal': ('ballad', {66: 20, 11: 104}), 'in_disco': ('disco', {7: 104}),
 }
 BAND80 = {'jp_fox': 'танцевальный оркестр с сякухати и кото', 'jp_ondo': 'сямисэн, сякухати и духовые', 'jp_enka': 'сякухати, кото и струнные',
           'jp_mambo': 'оркестр мамбо', 'jp_kayo': 'эстрадный ансамбль с сякухати и кото', 'jp_gs': 'бит-группа', 'jp_citypop': 'саксофон, электропиано и бас',
@@ -1936,7 +1936,7 @@ BAND80 = {'jp_fox': 'танцевальный оркестр с сякухати
           'it_sanremo': 'оркестр и гитара', 'ru_romance': 'баян и гитара', 'ru_estrada': 'эстрадный оркестр с баяном', 'ru_waltz': 'оркестр с баяном',
           'se_hambo': 'скрипки и гармоника', 'se_dansband': 'данс-бэнд', 'cz_polka': 'духовой оркестр с аккордеоном', 'kr_trot': 'оркестр с каягымом',
           'cn_shidai': 'оркестр с эрху и гучжэном', 'cn_folk': 'эрху, гучжэн и струнные', 'in_filmi': 'ситар, фисгармония и струнные',
-          'in_ghazal': 'фисгармония и ситар', 'in_disco': 'диско-оркестр с ситаром'}
+          'in_ghazal': 'фисгармония и ситар', 'kr_waltz': 'оркестр с каягымом и тэгымом', 'in_disco': 'диско-оркестр с ситаром'}
 
 def era_chain(y):
     """звук записи своего десятилетия — без треска: только полоса и мягкость старой записи"""
@@ -1974,7 +1974,9 @@ def render80(tunes_path, out_dir, log=print, published=()):
         dur = float(sh(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', out]).strip() or 0)
         idx[tid] = {'key': key, 'cap': T['name'] + ' (' + BAND80.get(T['sty'], BAND2000.get(T['sty'], 'оркестр')) + ')', 'st': T.get('st') or base, 'y': T['y'], 'mood': T.get('mood', 'lively'),
                     'c': T.get('c', ''), 'd': round(dur, 1), 'lic': 'CC0 — сочинено для игры', 'page': '',
-                    'by': 'Мелодия «Автоимперии», ' + BAND80.get(T['sty'], 'оркестр') + ' (тембры ' + sfname.split(' (')[0] + ')', 'size': os.path.getsize(out)}
+                    'by': ('Народная мелодия, ' if T.get('kind') == 'orch' else 'Мелодия «Автоимперии», ') + BAND80.get(T['sty'], 'оркестр') + ' (тембры ' + sfname.split(' (')[0] + ')', 'size': os.path.getsize(out),
+                    'kind': T.get('kind', 'own'), 'src': T.get('src', '')}
+        if T.get('kind') == 'orch': idx[tid]['lic'] = 'мелодия — общественное достояние; оркестровка — CC0, сделана для игры'
         LOG('anthem80:', tid, T['sty'], round(dur, 1), 's', round(os.path.getsize(out) / 1024), 'KB')
         json.dump(idx, open(idxp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return idx

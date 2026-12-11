@@ -226,8 +226,21 @@ def render():
 
 JOBS = {'wikitext': wikitext, 'minjust': minjust, 'cut': cut, 'render': render, 'publish': publish}
 
+def git_sync(msg=None):
+    """в CI: описи прошлых запусков — из ветки (чтобы не резать и не сочинять заново то, что уже выложено); после задания — коммит описей"""
+    if not os.environ.get('GITHUB_ACTIONS'): return
+    br = os.environ.get('GITHUB_REF_NAME', 'wip-0.80-music')
+    if msg is None:
+        subprocess.run(['git', 'fetch', '-q', 'origin', br]); subprocess.run(['git', 'checkout', 'origin/' + br, '--', 'media80'])
+        return
+    subprocess.run('git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; '
+                   'git add -A media80 ":!media80/clips/*.m4a"; git commit -q -m "Музыка 0.80: %s" || true; '
+                   'for k in 1 2 3; do git pull -q --rebase -X theirs origin %s && git push -q origin HEAD:%s && break; sleep 5; done' % (msg, br, br), shell=True)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
+    git_sync()
     jobs = [j.strip() for j in open(os.path.join(HERE, 'jobs.txt'), encoding='utf-8') if j.strip() and not j.startswith('#')]
     for j in jobs:
         log('== job', j)
@@ -235,4 +248,6 @@ if __name__ == '__main__':
             JOBS[j]()
         except Exception as e:
             log('job failed', j, repr(e)[:400])
+        open(os.path.join(OUT, 'run80.log'), 'w', encoding='utf-8').write('\n'.join(LOGL) + '\n')
+        git_sync(j)
     open(os.path.join(OUT, 'run80.log'), 'w', encoding='utf-8').write('\n'.join(LOGL) + '\n')

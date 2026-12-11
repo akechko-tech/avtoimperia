@@ -112,8 +112,8 @@ def main():
     if os.path.exists(o80):
         for cid, v in json.load(open(o80, encoding='utf-8')).items():
             if (cid + '.m4a') not in pub: continue
-            add[cid] = {'cap': v['cap'], 'st': v['st'], 'y': v['y'], 'mood': v['mood'], 'c': v['c'], 'lic': v['lic'], 'page': '', 'by': v['by']}
-            meta[cid] = {'ry': None, 'rl': 'own', 'pf': v['by'], 'lic': v['lic'], 'src': '', 'c': v['c'], 'kind': 'own'}
+            add[cid] = {'cap': v['cap'], 'st': v['st'], 'y': v['y'], 'mood': v['mood'], 'c': v['c'], 'lic': v['lic'], 'page': (v.get('src') or '').split(' ')[0], 'by': v['by']}
+            meta[cid] = {'ry': None, 'rl': 'own', 'pf': v['by'], 'lic': v['lic'], 'src': v.get('src', ''), 'c': v['c'], 'kind': v.get('kind', 'own')}
             if mj_date and cid not in mj_hits: meta[cid]['mj'] = mj_date
     js = ('/* 0.80, блок 11: паспорт записей фонотеки — собирает tools/media/music80/gen_data.py; руками не править */\n'
           'var MUS80=' + json.dumps({'meta': meta, 'add': add, 'ban': ban, 'mj': mj_date}, ensure_ascii=False, separators=(',', ':')) + ';\n')

@@ -77,6 +77,27 @@ ST = {'us_fox': 'fox', 'us_swing': 'swing', 'us_croon': 'ballad', 'us_rnr': 'roc
       'kr_trot': 'fox', 'kr_ballad': 'pballad', 'kr_dance': 'dance', 'cn_shidai': 'fox', 'cn_folk': 'folk', 'cn_march': 'march', 'cn_pop': 'pballad',
       'in_filmi': 'ballad', 'in_ghazal': 'ballad', 'in_disco': 'disco'}
 
+# 8.15, п. 2: свободные народные мелодии в своей оркестровке — ноты из статей Википедии (разметка <score>, источник у каждой)
+FREE = {
+ 'm80_orch_kr_arirang': dict(name='«Ариран» (корейская народная песня)', c='kr', y=1926, st='folk', mood='sad', sty='kr_waltz', bpm=150, div=3, beats=3,
+   src='https://en.wikipedia.org/wiki/Arirang (нотный пример в статье)',
+   mel='C5 - - - - D5 C5 - D5 | F5 - - - - G5 F5 - G5 | A5 - - G5 A5 G5 F5 - D5 | C5 - - - - D5 C5 D5 . | F5 - - - - G5 F5 - G5 | A5 - G5 F5 - D5 C5 - D5 | F5 - - - - G5 F5 - - | F5 - - - - - . . . | '
+       'C6 - - - - - C6 - - | C6 - - A5 - - G5 - - | A5 - - G5 - A5 F5 - D5 | C5 - - - - D5 C5 D5 . | F5 - - - - G5 F5 - G5 | A5 - G5 F5 - D5 C5 - D5 | F5 - - - - G5 F5 - - | F5 - - - - - . . .',
+   ch='F F F C7 F Dm F F F F Dm C7 F Dm F F'),
+ 'm80_orch_ru_korobeiniki': dict(name='«Коробейники» (русская народная песня)', c='ru', y=1900, st='folk', mood='lively', sty='ru_estrada', bpm=132, div=2, beats=4,
+   src='https://en.wikipedia.org/wiki/Korobeiniki (нотный пример в статье)',
+   mel='E5 - - G#5 B5 - G#5 E5 | A5 - - C6 E6 - D6 C6 | B5 - - C6 D6 - E6 - | C6 - A5 - A5 - - - | E5 - - G#5 B5 - G#5 E5 | A5 - - C6 E6 - D6 C6 | B5 - - C6 D6 - E6 - | C6 - A5 - A5 - - - | '
+       'F5 - - G5 A5 - G5 F5 | E5 - - F5 E5 - D5 C5 | B4 - - C5 D5 - E5 - | C5 - A4 - A4 - - - | F5 - - G5 A5 - G5 F5 | E5 - - F5 E5 - D5 C5 | B4 - - C5 D5 - E5 - | C5 - A4 - A4 - - -',
+   ch='E7 Am E7 Am E7 Am E7 Am Dm Am E7 Am Dm Am E7 Am'),
+ 'm80_orch_jp_shabondama': dict(name='Накаяма Синпэй. «Мыльные пузыри» (1923)', c='jp', y=1923, st='folk', mood='calm', sty='jp_ondo', bpm=96, div=4, beats=4,
+   src='https://en.wikipedia.org/wiki/Shabondama (нотный пример в статье); Накаяма умер в 1944 году, песня издана в 1923-м',
+   mel='A4 - D5 D5 D5 - E5 - F#5 - A5 - A5 - . . | B5 - G5 - D6 - B5 - A5 - B5 - A5 - . . | F#5 - F#5 - E5 - D5 - E5 - A5 - A5 - . . | B5 - B5 - A5 - D5 - F#5 - E5 - D5 - . . | '
+       'A4 - D5 D5 D5 - E5 - F#5 - A5 - A5 - . . | B5 - G5 - D6 - B5 - A5 - B5 - A5 - . . | F#5 - F#5 - E5 - D5 - E5 - A5 - A5 - . . | B5 - B5 - A5 - D5 - F#5 - E5 - D5 - . . | '
+       'D6 - - D6 D6 - D6 - D6 - B5 - A5 - . . | D5 - D5 E5 F#5 - A5 - F#5 - E5 - D5 - . .',
+   ch='D G D A7 D G D A7 D D'),
+}
+EXTRA = [('jp', 1910, 'jp_ryukoka', 'Фонари Асакусы')]
+
 def main():
     out = {}; R = random.Random(80)
     for c, by in GENRES.items():
@@ -90,6 +111,7 @@ def main():
                 old = json.load(open(os.path.join(HERE, 'own_tunes.json'), encoding='utf-8'))
                 taken = set().union(*[grams(pitches(v['mel'])) for v in out.values()]) if out else set()
                 taken |= set().union(*[grams(pitches(v['mel'])) for v in old.values() if 'mel' in v]) | {tuple(v[:N]) for v in REF.values()}
+                taken |= set().union(*[grams(pitches(F['mel'])) for F in FREE.values()])
                 for attempt in range(3000):
                     T = compose(idi, seed + attempt * 104729)
                     if not (grams(pitches(T['mel'])) & taken): break
@@ -101,6 +123,17 @@ def main():
                 sty = IDIOM[idi]['sty']
                 T.update({'name': '«%s»' % name, 'sty': sty, 'y': y, 'c': c, 'st': ST.get(idi, 'fox'), 'mood': MOOD.get(kind, 'lively'), 'idiom': idi})
                 out[tid] = T
+    # дополнения после первой выкладки — в конце, чтобы прежние пьесы не менялись
+    for c, d, idi, name in EXTRA:
+        tid = 'm80_own_%s_%d_x' % (c, d); seed = sum(map(ord, tid)) * 7919
+        taken = set().union(*[grams(pitches(v['mel'])) for v in out.values()]) | {tuple(v[:N]) for v in REF.values()} | set().union(*[grams(pitches(F['mel'])) for F in FREE.values()])
+        for attempt in range(3000):
+            T = compose(idi, seed + attempt * 104729)
+            if not (grams(pitches(T['mel'])) & taken): break
+        T.update({'name': '«%s»' % name, 'sty': IDIOM[idi]['sty'], 'y': d + 5, 'c': c, 'st': ST.get(idi, 'fox'), 'mood': MOOD.get(idi.split('_', 1)[1], 'lively'), 'idiom': idi})
+        out[tid] = T
+    for tid, F in FREE.items():
+        out[tid] = dict(F, kind='orch', idiom='free')
     json.dump(out, open(os.path.join(HERE, 'tunes80.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('pieces', len(out))
 
