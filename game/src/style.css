@@ -1197,3 +1197,11 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 
 /* 0.80 (ТЗ 8.41): строка «Голос не загрузился» поверх ролика */
 .voicefail{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9500;display:none;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:rgba(20,22,28,.92);color:#f1ead8;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+
+/* 0.80 (ТЗ 8.7): сигнал «В БОКСЫ!» — красная мигающая строка над сообщениями гонки */
+.r-pit{position:absolute;left:0;right:0;top:41%;text-align:center;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1;padding:0 8px;color:#ff3b2f;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px #000;pointer-events:none}
+.r-pit.hot{animation:pitBlink .7s step-end infinite}
+.r-pit.far{font-size:17px;opacity:.92}
+.r-pit.lane{color:#ffd66b;font-size:22px}
+@keyframes pitBlink{50%{opacity:.12}}
+#raceScreen.filming .r-pit{visibility:hidden}
