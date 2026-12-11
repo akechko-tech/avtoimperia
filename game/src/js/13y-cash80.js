@@ -36,7 +36,10 @@ function regOut80(L){return L?(L.wage||0)+(L.ovh||0)+(L.dlr||0)+(L.ad||0)+(L.sto
 function regIn80(L){return L?(L.mil||0)+(L.lic||0)+(L.licIn||0)+(L.div||0)+(L.invInc||0)+(L.finInc||0)+(L.airP||0)+(L.aeP||0):0;}
 // ссуда без залога долгов дилеров и свободная часть этих долгов (та, под которую банк ещё не дал)
 function maxLoan0(s){const cs=creditState(s);return Math.round((0.6*(s.plantVal+stockValue(s))+15000*cpi(s))*cs.lim*levCut(s,cs)*bn('loan')/1000)*1000;}
-function arBank(s){return planFirm(s)?0:AR_BANK*arTotal(s);}
+// Индия с 1975 года — нормы комиссии Тандона (РБИ): банк даёт до 75 % оборотного разрыва, четверть — свои долгосрочные деньги
+// (claude/issledovanie-0.80-chatgpt.md, пачка 1, № 1). В игре оборотный разрыв — долги дилеров, поэтому доля банка — 75 %.
+function arBankK(s){return s&&s.country==='in'&&s.y>=1975?0.75:AR_BANK;}
+function arBank(s){return planFirm(s)?0:arBankK(s)*arTotal(s);}
 function arFree(s){if(planFirm(s))return 0;return Math.max(0,arBank(s)-Math.max(0,(s.loan||0)-maxLoan0(s)));}
 function redLine(s){return debtLimit(s)*0.5;}
 function freeLoan80(s){return loanOpen(s)?Math.max(0,maxLoan(s)-(s.loan||0)):0;}

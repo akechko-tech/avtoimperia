@@ -66,3 +66,12 @@ function whyLowHTML80(s,c){const W=whyLow80(s,c);if(!W||!W.R.length)return '';co
 {const f0=reachHTML;reachHTML=function(s,c){let h=f0.apply(this,arguments);try{h+=whyLowHTML80(s,c);}catch(e){errQuiet(e);}return h;};}
 // купленная мотомарка: что она даёт (п. 3) — для карточки сделки
 function motoBuyNote80(){return 'Купленная мотомарка делает «своими» только мотоциклы: её дилеры и покупатели — ваши, ввоз мотоциклов без пошлины. Ваши автомобили в этой стране остаются ввозными — с пошлиной, доставкой и вкусом покупателей.';}
+/* ---------- 8.43, п. 6: ввоз мотоциклов в Японию — по истории ----------
+   Валюту на ввоз мотоциклов государство не выделяло: до 250 см³ ввоз освобождён с апреля 1961 года, крупнее — в 1964 году
+   (Cycle World, июнь 1964; claude/issledovanie-0.80-chatgpt.md, пачка 1, № 5 — месяц для больших не найден, в игре — апрель).
+   Свой завод или купленная японская марка — машины местные, их это не касается. */
+function jpMotoShut80(md,c,s){if(c!=='jp'||s.country==='jp'||!isMoto(md)||localMade(s,'jp'))return '';const t=yf(s),cc=engCc80(parts(md).e);
+  if(t<1961.25)return 'Ввоз мотоциклов в Японию закрыт: валюту на них государство не выделяет (до апреля 1961 года)';
+  if(t<1964.25&&cc>250)return `Ввоз мотоциклов больше 250 см³ в Японию закрыт до 1964 года (у вас ≈ ${fmtN(cc)} см³)`;return '';}
+{const f0=modelExtrasP;modelExtrasP=function(md,c,s){const v=f0.apply(this,arguments);return jpMotoShut80(md,c,s)?v-30:v;};}
+{const f0=hiddenTerms;hiddenTerms=function(md,s,c){const H=f0.apply(this,arguments);try{const t=jpMotoShut80(md,c||s.country,s);if(t&&H&&H.L){H.L.push({id:'jpshut',d:-30,mul:Math.exp(-30),txt:t});H.D-=30;H.mul=Math.exp(H.D);}}catch(e){errQuiet(e);}return H;};}

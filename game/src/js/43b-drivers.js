@@ -185,7 +185,7 @@ const TECH_KING={1895:['Panhard et Levassor','«система Панара»: �
   1925:['Citroën','цельностальной кузов'],1926:['Delage','восьмицилиндровый мотор на 8000 оборотов'],1927:['Ford','Model A: безопасное стекло и тормоза на все колёса'],
   1928:['Cadillac','синхронизированная коробка передач'],1929:['Duesenberg','Model J — 265 сил']};
 function carsN(v){const n=Math.round(v),t=fmtN(n);return `${t} ${/тыс|млн/.test(t)?'машин':plural(n,'машина','машины','машин')}`;}
-const KING_SEG={people:'Народный король',middle:'Король среднего класса',lux:'Король люкса',sport:'Король спорткаров',truck:'Король грузовиков'};
+const KING_SEG={mini:'Король малолитражек',people:'Народный король',middle:'Король среднего класса',lux:'Король люкса',sport:'Король спорткаров',truck:'Король грузовиков'};
 function kingEffect(md,s){const K=s.kingFx;if(!K)return 0;const t=mi(s);let u=0;if((K.race||0)>t)u+=0.1;if((K.tech||0)>t)u+=0.12;if((K[segOf(md)]||0)>t)u+=0.12;if((K.dch||0)>t)u+=0.06;return u;}
 function yearAwards(s,y){
   if((s.awardsY||0)>=y||y<1895)return;s.awardsY=y;rivalsCopy(s);

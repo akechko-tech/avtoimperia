@@ -156,5 +156,24 @@ require('./harness.js')(`{
    CK(planTrade80(s,'ru')==='Внешторг'&&s2.imp.ru===1&&s2.log.some(x=>/Внешторг/.test(x.text||''))&&!planTrade80({...s,y:1995},'ru'),'СССР 1965 года: своего отделения у иностранной фирмы нет — ввоз через Внешторг (в 1995 году — уже обычный рынок)');
    const s3={...s,imp:{ru:1},dealers:{ru:10}};let tst=null;const t0=toast;toast=x=>{tst=x;};const up=impUp(s3,'ru');toast=t0;CK(up===false&&/Внешторг/.test(tst||''),'в плановой стране выше договора с государством не подняться');
    s.last={mk:{us:{sold:100,lostDlr:0}},lostCapC:{us:300}};const W=whyLow80(s,'us');CK(W&&W.R.some(x=>x.k==='taste')&&W.R.some(x=>x.k==='short')&&W.R.some(x=>x.k==='price'),'«почему продаж мало» — вкус, нехватка машин, пошлина и доставка: '+(W?W.R.map(x=>x.k).join(', '):'нет'));}
+  // ================= 8.39, п. 2, 4, 6; 8.19, п. 3, 5, 12; хвосты блока 5 =================
+  {START1895=false;newGame('custom','us','','normal','Т',{y0:1909});const s=G;s.pioneer='ford';s.cash=5e6;const i=BRANCH80.findIndex(b=>b.h==='ford'&&b.c==='uk'&&b.lv===2);const B=BRANCH80[i];s.y=B.y;s.m=B.m;worldCheck(s);
+   CK(i>=0&&s.wseen['br80-'+i],'Форд, '+(B?B.y:'?')+' год: газета «открыть отделение в Британии» — по истории, а не соперник');
+   worldResolve(s,'w:br80-'+i+':open');CK(impLv(s,'uk')>=1&&s.impB&&s.impB.uk&&s.impB.uk.lv===2,'«Открыть» — отделение строится');
+   CK(!BRANCH80.some(b=>/куплен|доля/i.test(b.n))&&BRANCH80.length>=50,'событий-отделений '+BRANCH80.length+', покупок чужих марок среди них нет');
+   const s2={...s,pioneer:'honda'};CK(!branchOk80(s2,B),'чужому герою событие Форда не приходит');}
+  {const L=legendsOf({pioneer:'honda'}).map(x=>x.name);CK(['Dream D','Dream E','Cub F','Benly J','Juno K','Super Cub C100','Benly CB92','Dream CB72','N360','Dream CB750 FOUR','Gold Wing GL1000','Accord (1976)'].every(n=>L.includes(n)),'легенды Хонды — её модели по истории ('+L.length+')');
+   const h=HM_LEG80.honda.find(x=>x.name==='Dream CB750 FOUR');CK(h&&h.d&&byId(ENGINES,h.d.e)&&byId(ENGINES,h.d.e).moto&&h.nostart,'узлы легенды из истории — из каталога (мотор мотоцикла по мощности)');
+   START1895=false;newGame('honda','jp','','normal','Т');const s=G,dev=s.models.filter(m=>m.status==='dev'&&m.hist80);
+   CK(dev.length>=2&&dev.some(m=>m.name==='Dream E')&&dev.every(m=>m.legend&&m.devLeft>=3),'старт Хонды: модели следующих лет — уже в разработке ('+dev.map(m=>m.name+' через '+m.devLeft+' мес.').join(', ')+')');
+   START1895=false;newGame('volvo','se','','normal','Т');const v=G;CK(v.patron80&&/SKF/.test(v.patron80.who)&&devCost({...v.models[0]},v)<devCost({...v.models[0]},{...v,patron80:null}),'«Вольво»: КБ с запасом от SKF — разработка дешевле первые пять лет');
+   setOpen('herop80',true);const hp=heroPassHTML80(v);CK(/Путь героя/.test(hp)&&/SKF/.test(hp),'карточка «Путь героя» — сильные и слабые стороны, партнёры, путь');}
+  {const s=load('honda-1971-04');const a=worldRank80(s,false),b=worldRank80(s,true);CK(a&&b&&a.place>=1&&b.place>=1,'место в мире по выпуску: автомобили — '+(a&&a.place)+'-е, мотоциклы — '+(b&&b.place)+'-е');
+   const s2={...s,m:11,first80:null,log:[]};const g0=G;G=s2;const f0=worldRank80;worldRank80=()=>({place:1,me:1e6,top:['Ford',9e5],n:30});try{firstCheck80(s2);}finally{worldRank80=f0;G=g0;}
+   CK(s2.first80&&s2.first80.car&&s2.log.some(x=>/первая в мире/.test(x.text||'')),'стала первой в мире — строка в журнале и трофей');}
+  {START1895=false;newGame('custom','in','','normal','Т',{y0:1960});const s=G;s.imp={jp:2};s.dealers={jp:50};const md={...rivalDesign('moped',1960),id:-30,status:'prod',launched:mi(s)-3,price:200};
+   CK(jpMotoShut80(md,'jp',s)&&!jpMotoShut80(md,'jp',{...s,y:1962})&&jpMotoShut80({...md,e:'me18'},'jp',{...s,y:1962})&&!jpMotoShut80({...md,e:'me18'},'jp',{...s,y:1965}),'Япония: ввоз мотоциклов до 250 см³ — с апреля 1961 года, крупнее — с 1964-го');
+   CK(arBankK({country:'in',y:1976})===0.75&&arBankK({country:'in',y:1970})===0.8&&arBankK({country:'us',y:1976})===0.8,'Индия с 1975 года — нормы Тандона: банк даёт 75 %');
+   CK(['Ford Model 51','Ford F-7 «Big Job»','Mercedes-Benz LP 1113','Scania LB 140','Volvo F12 Intercooler'].every(n=>RIVAL_CAR.truck.some(r=>r[1]===n))&&!RIVAL_CAR.truck.some(r=>/Грузовик /.test(r[1])),'эталоны грузовика 1936–1988 годов — настоящими именами');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

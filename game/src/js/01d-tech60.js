@@ -74,7 +74,9 @@ RIVAL_CAR.sport.push([1948,'Jaguar XK120',{e:'e22',g:'g7',c:'c14',k:'k4',b:'b35'
 // 0.80 (ТЗ 6.4): эталоны фургона — на кузовах своей эпохи. «Фургон тридцатых» назван по источнику: Ford V-8 Model 48 (1935–1936)
 // выпускался трёхдверным фургоном (en.wikipedia: Ford Model 48, карточка — body style «3-door van»)
 RIVAL_CAR.van.push([1928,'Ford Model A (1927–1931)',{e:'e14',g:'g6',c:'c5',k:'k5',b:'b43',w:'w8'}],[1936,'Ford V-8 Model 48',{e:'e16',g:'g7',c:'c5',k:'k4',b:'b43',w:'w8'}],[1950,'Volkswagen Type 2',{e:'e19',g:'g7',c:'c9',k:'k4',b:'b44',w:'w8'}]);RIVAL_CAR.van.sort((a,b)=>a[0]-b[0]);
-RIVAL_CAR.truck.push([1936,'Грузовик тридцатых',{e:'e16',g:'g7',c:'c5',k:'k4',b:'b7',w:'w8'}],[1950,'Грузовик пятидесятых',{e:'e23',g:'g7',c:'c14',k:'k4',b:'b7',w:'w11'}]);
+// 0.80 (8.41, блок 5): эталоны грузовика — настоящими именами по узлам: Ford Model 51 (1936, V8), Ford F-7 «Big Job» (1948–1952, V8 Lincoln),
+// Mercedes-Benz LP 1113 (1963, дизель), Scania LB 140 (1969, турбодизель V8 350 л.с.), Volvo F12 Intercooler (1985) — 01h-tech2000.js
+RIVAL_CAR.truck.push([1936,'Ford Model 51',{e:'e16',g:'g7',c:'c5',k:'k4',b:'b7',w:'w8'}],[1950,'Ford F-7 «Big Job»',{e:'e23',g:'g7',c:'c14',k:'k4',b:'b7',w:'w11'}]);
 Object.assign(RIVAL_CAR,{
   jeep:[[1941,'Willys Jeep',{e:'e7',g:'g6',c:'c10',k:'k4',b:'b36',w:'w8'}]],
   offroad:[[1948,'Land Rover',{e:'e7',g:'g7',c:'c10',k:'k4',b:'b37',w:'w8'}]],
