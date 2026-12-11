@@ -11,6 +11,7 @@ pay80.js t=300
 duel80.js t=300
 plan80.js t=600
 blk4.js t=400
+blk5.js t=400
 v77.js
 v76.js
 v75.js t=400
