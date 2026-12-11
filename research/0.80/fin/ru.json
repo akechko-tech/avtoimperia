@@ -1,0 +1,582 @@
+{
+"c": "ru",
+"yield": [
+[
+1895,
+4.0,
+"https://finlibrary.ru/files/original/dc933cfbdaaee78a4b5bd21f7ab1d14ca8319dca.pdf (билеты казначейства 3 % 1895-1904; облигации внутренних займов 4 %)"
+],
+[
+1914,
+4.0,
+"https://www.kommersant.ru/doc/3276495 (рента 1914 и билеты 1908-16 4 %)"
+],
+[
+1992,
+"GKO: нет",
+"нет"
+],
+[
+1999,
+"GKO-OFZ доходность 69 % годовых (конец декабря 1999)",
+"https://www.cbr.ru/collection/collection/file/8330/ar_2000_e.pdf"
+],
+[
+2000,
+"GKO-OFZ 24 % годовых (конец декабря 2000)",
+"https://www.cbr.ru/collection/collection/file/8330/ar_2000_e.pdf"
+]
+],
+"loans": [
+{
+"n": "Внутренние облигационные займы Российской империи 4 % (рента, билеты казначейства 3 % 1895-1904, 3,6 % 1904-06/1912-13, 4 % 1908-09/1914-16)",
+"cup": 4,
+"y0": 1895,
+"y1": 1917,
+"src": "https://finlibrary.ru/files/original/dc933cfbdaaee78a4b5bd21f7ab1d14ca8319dca.pdf"
+},
+{
+"n": "Заём Свободы 1917 (Временное правительство), 5 %, 49 лет, около 4 млрд руб.",
+"cup": 5,
+"y0": 1917,
+"y1": 1966,
+"src": "https://finlibrary.ru/files/original/dc933cfbdaaee78a4b5bd21f7ab1d14ca8319dca.pdf"
+},
+{
+"n": "Государственный внутренний заём индустриализации 1927 (выигрышный), 10 %",
+"cup": 10,
+"y0": 1927,
+"y1": 1937,
+"src": "https://historyrussia.org/tsekh-istorikov/finansovaya-udavka-dobrovolnye-zajmy-v-sssr.html"
+},
+{
+"n": "Займы 1-й и 2-й индустриализации и укрепления крестьянского хозяйства - 12 %, конвертированы в 1930 в заём 'Пятилетка в четыре года' 10 %",
+"cup": 12,
+"y0": 1927,
+"y1": 1930,
+"src": "https://historyrussia.org/tsekh-istorikov/finansovaya-udavka-dobrovolnye-zajmy-v-sssr.html"
+},
+{
+"n": "Заём 2-й пятилетки (3-й год) 7 %; с 1936 (4-й год) 4 %; срок 20 лет",
+"cup": 7,
+"y0": 1936,
+"y1": 1956,
+"src": "https://historyrussia.org/tsekh-istorikov/finansovaya-udavka-dobrovolnye-zajmy-v-sssr.html"
+},
+{
+"n": "Государственный внутренний выигрышный заём 1947, 3 %; 1948 конверсионный заём 2 %, 20 лет (обмен 3:1)",
+"cup": 3,
+"y0": 1947,
+"y1": 1968,
+"src": "https://www.kommersant.ru/doc/335995"
+},
+{
+"n": "Облигации краткосрочные 1925 5 %; 'гарантийные' внутренние займы 8 % (1923)",
+"cup": 8,
+"y0": 1923,
+"y1": 1928,
+"src": "https://cyberleninka.ru/article/n/gosudarstvennye-sberegatelnye-kassy-v-sssr-v-period-1917-1940-gg"
+}
+],
+"disc": [
+[
+"1885-90",
+6.1,
+"https://www.economics.utoronto.ca/munro5/27rusbnk.pdf (Санкт-Петербург, официальная ставка рефинансирования, 12-мес. векселя; средние за период)"
+],
+[
+"1890-95",
+5.95,
+"idem"
+],
+[
+"1895-1900",
+7.8,
+"idem (так в источнике)"
+],
+[
+"1900-05",
+5.9,
+"idem"
+],
+[
+"1908-12",
+5.1,
+"idem"
+],
+[
+1992,
+1,
+20,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1992,
+4,
+50,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1992,
+5,
+80,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1993,
+3,
+100,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1993,
+6,
+110,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1993,
+6,
+120,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1993,
+6,
+140,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1993,
+7,
+170,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1993,
+9,
+180,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1993,
+10,
+210,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1994,
+4,
+205,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1994,
+5,
+200,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1994,
+6,
+185,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1994,
+6,
+170,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1994,
+6,
+155,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1994,
+8,
+150,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1994,
+8,
+130,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1994,
+10,
+170,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1994,
+11,
+180,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1995,
+1,
+200,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1995,
+5,
+195,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1995,
+6,
+180,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1995,
+10,
+170,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1995,
+12,
+160,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1996,
+2,
+120,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1996,
+7,
+110,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1996,
+8,
+80,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1996,
+10,
+60,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1996,
+12,
+48,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1997,
+2,
+42,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1997,
+4,
+36,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1997,
+6,
+24,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1997,
+10,
+21,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1997,
+11,
+28,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1998,
+2,
+42,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1998,
+2,
+39,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1998,
+3,
+36,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1998,
+3,
+30,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1998,
+5,
+50,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1998,
+5,
+150,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1998,
+6,
+60,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1998,
+6,
+80,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1998,
+7,
+60,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+1999,
+6,
+55,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+2000,
+1,
+45,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+2000,
+3,
+38,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+2000,
+3,
+33,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+2000,
+7,
+28,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+],
+[
+2000,
+11,
+25,
+"https://www.cbr.ru/eng/statistics/idkp_br/refinancing_rates1"
+]
+],
+"disc_note": "Ставка рефинансирования ЦБ РФ (с 1992). Даты 1993 июнь - три изменения в июне (2, 22, 29), указан только месяц. Советский период: ставок Госбанка в выдержках нет.",
+"lend": [],
+"fx": {
+"base": [
+[
+1897,
+1.944,
+"расчёт: рубль 0.77 г золота (cbr.ru history) / доллар 1.5046 г — в Коммерсанте 'доллар 1914 = 1,94 руб': https://www.kommersant.ru/doc/5447983"
+],
+[
+1937,
+5.3,
+"https://www.kommersant.ru/doc/335995 (курс по доллару с июля 1937)"
+],
+[
+1950,
+4.0,
+"https://www.kommersant.ru/doc/335995"
+],
+[
+1961,
+0.9,
+"https://www.cbr.ru/eng/about_br/history"
+]
+],
+"steps": [
+{
+"y": 1897,
+"m": null,
+"from": null,
+"to": null,
+"what": "Денежная реформа Витте: золотой стандарт, рубль = 0,77 г чистого золота (в 1914 - 1,94 руб./долл.)",
+"src": "https://www.cbr.ru/eng/about_br/history"
+},
+{
+"y": 1922,
+"m": null,
+"from": null,
+"to": null,
+"what": "Червонец Госбанка (золотое обеспечение 25 %), 1 червонец = 7,74 г золота (как 10-рублёвая империал)",
+"src": "https://www.cbr.ru/eng/about_br/history"
+},
+{
+"y": 1923,
+"m": null,
+"from": null,
+"to": null,
+"what": "1 рубль 1923 = 100 рублей 1922; 1924 золотой рубль = 50 000 рублей 1923 (советские знаки)",
+"src": "https://www.cbr.ru/eng/about_br/history"
+},
+{
+"y": 1937,
+"m": 7,
+"from": null,
+"to": 5.3,
+"what": "С июля 1937 курс рубля рассчитывался от доллара: 5,30 руб./долл.",
+"src": "https://www.kommersant.ru/doc/335995"
+},
+{
+"y": 1947,
+"m": 12,
+"from": null,
+"to": null,
+"what": "Денежная реформа 1947 (обмен 10:1), конверсия займов в 2 % заём 1948",
+"src": "https://www.kommersant.ru/doc/335995"
+},
+{
+"y": 1950,
+"m": 3,
+"from": 5.3,
+"to": 4.0,
+"what": "Постановление СМ 28 февр. 1950: золотое содержание 0,222168 г, 4 руб. за доллар (расчёт покупательной способности давал 14, Сталин велел 4)",
+"src": "https://www.kommersant.ru/doc/335995"
+},
+{
+"y": 1961,
+"m": 1,
+"from": 4.0,
+"to": 0.9,
+"what": "Реформа 10:1, золотое содержание около 1 г (0,987 г), курс 90 коп. за доллар",
+"src": "https://www.cbr.ru/eng/about_br/history ; https://www.kommersant.ru/doc/5447983"
+},
+{
+"y": 1971,
+"m": null,
+"from": 0.9,
+"to": 0.83,
+"what": "После отказа США от золотого стандарта доллар падал: 83 коп., затем 64 коп. (1980-е), 56 коп. (без точных дат)",
+"src": "https://www.kommersant.ru/doc/5447983"
+},
+{
+"y": 1992,
+"m": 7,
+"from": null,
+"to": 0.1612,
+"what": "Июль 1992: официальный курс ЦБ РФ (конец месяца) 0,1612 руб./долл.; декабрь 0,4145",
+"src": "https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf"
+},
+{
+"y": 1998,
+"m": 8,
+"from": 6.238,
+"to": 7.905,
+"what": "Август 1998: дефолт и девальвация: конец июля 6,238 -> конец августа 7,905 -> сентябрь 16,0645 -> декабрь 20,65 (коридор 6,2 +-15 % рухнул)",
+"src": "https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf ; https://www.cbr.ru/Collection/Collection/File/8332/ar_1998_e.pdf"
+},
+{
+"y": 1998,
+"m": null,
+"from": null,
+"to": null,
+"what": "1 января 1998 деноминация 1000:1",
+"src": "НЕ ПОДТВЕРЖДЕНО в этом прогоне"
+}
+],
+"avg": [
+[
+1992,
+"июль-дек: 0.14-0.41 (мес. средние)",
+"https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf"
+],
+[
+1993,
+0.93,
+"https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf (среднее из 12 месячных средних, мой расчёт; рубли после деноминации 1998 в старых 1000:1)"
+],
+[
+1994,
+2.19,
+"https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf (среднее из 12 месячных средних, мой расчёт; рубли после деноминации 1998 в старых 1000:1)"
+],
+[
+1995,
+4.55,
+"https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf (среднее из 12 месячных средних, мой расчёт; рубли после деноминации 1998 в старых 1000:1)"
+],
+[
+1996,
+5.11,
+"https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf (среднее из 12 месячных средних, мой расчёт; рубли после деноминации 1998 в старых 1000:1)"
+],
+[
+1997,
+5.78,
+"https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf (среднее из 12 месячных средних, мой расчёт; рубли после деноминации 1998 в старых 1000:1)"
+],
+[
+1998,
+9.71,
+"https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf (среднее из 12 месячных средних, мой расчёт; рубли после деноминации 1998 в старых 1000:1)"
+],
+[
+1999,
+24.6,
+"https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf (среднее из 12 месячных средних, мой расчёт; рубли после деноминации 1998 в старых 1000:1)"
+],
+[
+2000,
+28.12,
+"https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf (среднее из 12 месячных средних, мой расчёт; рубли после деноминации 1998 в старых 1000:1)"
+]
+]
+},
+"stock": {
+"name": "Петербургская фондовая биржа (и Московская); после 1917 закрыты; в СССР нет; с 1990-92 биржи РФ (МТБ, ММВБ); РТС с 1995",
+"open": [],
+"closed": [
+{
+"y0": 1917,
+"y1": 1991,
+"what": "НЕ ПОДТВЕРЖДЕНО источниками этого прогона (даты закрытия фондовых бирж 1914/1917, НЭП-биржи 1921-30)",
+"src": "-"
+}
+],
+"index": "RTS (с 1 сент. 1995, база 100, в долларах); ММВБ (с 22 сент. 1997, база 100, в рублях)",
+"v": [],
+"src": "https://www.cbr.ru/Collection/Collection/File/59745/Bbs2602e.pdf"
+},
+"ctrl": [],
+"note": "Годовые значения yield до 1992 - только купоны гособлигаций. ctrl, значения РТС 1995-2000, биржи до 1917, ставки Госбанка СССР не найдены. Курс 1998: деноминация (1 янв. 1998 1000:1) не подтверждён - уточнить. Для 1992-1997 рубли - до деноминации."
+}

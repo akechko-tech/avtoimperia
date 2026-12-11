@@ -69,7 +69,7 @@ let VPLANT80=null;
 function vFin80(){const s=G,L=s.last,sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x))),ml=maxLoan(s),step=Math.max(1000,Math.round(ml/10/1000)*1000),own=ownShare80(s),V=companyValue(s);
   const can=Math.min(s.loan,Math.floor(Math.max(0,s.cash)));
   const head=`<section class="card" id="fc-finhead80"><div class="meta"><div>Касса<b class="${s.cash<0?'bad':''}">${moneyC(Math.round(s.cash))}</b></div><div>Прибыль за месяц<b class="${L&&L.profit<0?'bad':'good'}">${L?(L.profit>=0?'+':'−')+moneyC(Math.abs(Math.round(L.profit))):'—'}</b></div><div>Стоимость фирмы<b>${moneyC(Math.round(V))}</b></div></div>
-    ${spark80(s.cashH80)}${(s.cashH80||[]).length<2?'<p class="small muted">Кривая кассы появится через пару месяцев.</p>':''}
+    <span class="label" style="display:block;margin-top:6px">Касса по месяцам</span>${s.hist&&(s.hist.cash||[]).length>=2?spark(s.hist.cash.slice(-24)):spark80(s.cashH80)}${!(s.hist&&(s.hist.cash||[]).length>=2)&&(s.cashH80||[]).length<2?'<p class="small muted">Кривая кассы появится через пару месяцев.</p>':''}
     <div class="btns" style="margin-top:8px"><button class="btn" data-act="loan" data-n="${step}" ${s.loan+step>ml||!loanOpen(s)?'disabled':''}>Взять кредит · +${fmtN(step)}</button><button class="btn" data-act="repay" ${s.loan<1||can<Math.min(100,s.loan)?'disabled':''}>${s.loan>=1&&can>=s.loan?'Погасить всё':'Погасить'}${s.loan>=1?' · '+moneyC(Math.min(can,s.loan)):''}</button></div>
     <p class="small muted" style="margin-top:4px">Кредит ${money(s.loan)} из ${money(ml)} · ${pct(loanRate(s),1)} годовых${(s.bonds80||[]).length?` · облигации ${money(bondDebt80(s))}, купон ${money(Math.round(bondCoupon80(s)))} в месяц`:''}</p></section>`;
   const G6=L?finGroups80(L):[];let full='';try{const h=(VPLANT80||vPlant).call(this),m=/<section id="fc-fin"[\s\S]*?<\/section>/.exec(h);full=m?m[0].replace('id="fc-fin"','id="fc-finold80"'):'';}catch(e){errQuiet(e);}
@@ -90,6 +90,6 @@ function vFin80(){const s=G,L=s.last,sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.
     <p class="small muted" style="margin-top:6px">Своя цепочка поставок — в строке «Поставщики» выше; авиакомпания — в «Небе», когда открыт авиацех.</p></section>`;
   return advisorCard(s,'fin')+head+pnl+src+pow+inv;}
 // «Завод» без складки «Финансы» — она переехала во вкладку
-{const f0=vPlant;VPLANT80=f0;vPlant=function(){const h=f0.apply(this,arguments);try{return h.replace(/<section id="fc-fin"[\s\S]*?<\/section>/,'');}catch(e){errQuiet(e);return h;}};}
+{const f0=vPlant;VPLANT80=f0;vPlant=function(){const h=f0.apply(this,arguments);try{return h.replace(/<section id="fc-fin"[\s\S]*?<\/section>/,'').replace(/<section class="card"><div class="row"><span class="label">Касса по месяцам<\/span>[\s\S]*?<\/section>/,'');/* касса по месяцам — в «Финансах» (8.10) */}catch(e){errQuiet(e);return h;}};}
 // у гонщика-одиночки (s.mode==='racer') своей фирмы нет — вкладки «Финансы» тоже
 {const r0=render;render=function(){try{const b=document.querySelector('.tab[data-t=fin]'),s=G;if(b)b.hidden=!s||s.mode==='racer';if(s&&s.mode==='racer'&&tab==='fin')tab='plant';}catch(e){errQuiet(e);}return r0.apply(this,arguments);};}

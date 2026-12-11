@@ -1,0 +1,1055 @@
+{
+"c": "jp",
+"yield": [
+[
+1986,
+5.41,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1987,
+5.0,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1988,
+4.97,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1989,
+5.15,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1990,
+6.87,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1991,
+6.38,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1992,
+5.35,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1993,
+4.35,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1994,
+4.36,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1995,
+3.46,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1996,
+3.12,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1997,
+2.37,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1998,
+1.53,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+1999,
+1.74,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+],
+[
+2000,
+1.75,
+"https://narwhalapi.com/economics/japan/10-year-bond-yield (вторичный)"
+]
+],
+"yield_note": "yield 1986-2000: 10-летние JGB, годовое среднее (вторичный сайт). Данных до 1986 и купонов займов нет - см. not-found.",
+"loans": [],
+"disc": [
+[
+1955,
+8,
+7.3,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1957,
+3,
+7.67,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1957,
+5,
+8.4,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1958,
+6,
+7.67,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1958,
+9,
+7.3,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1959,
+2,
+6.94,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1959,
+12,
+7.3,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1960,
+8,
+6.94,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1961,
+1,
+6.57,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1961,
+7,
+6.94,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1961,
+9,
+7.3,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1962,
+10,
+6.94,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1962,
+11,
+6.57,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1963,
+3,
+6.21,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1963,
+4,
+5.84,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1964,
+3,
+6.57,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1965,
+1,
+6.21,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1965,
+4,
+5.84,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1965,
+6,
+5.48,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1967,
+9,
+5.84,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1968,
+1,
+6.21,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1968,
+8,
+5.84,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1969,
+9,
+6.25,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1970,
+10,
+6.0,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1971,
+1,
+5.75,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1971,
+5,
+5.5,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1971,
+7,
+5.25,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1971,
+12,
+4.75,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1972,
+6,
+4.25,
+"https://financevelix.com/en/central-banks/boj-discount-rate-history (вторичный, по таблицам BoJ)"
+],
+[
+1973,
+4,
+5.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1973,
+5,
+5.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1973,
+7,
+6.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1973,
+8,
+7.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1973,
+12,
+9.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1975,
+4,
+8.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1975,
+6,
+8.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1975,
+8,
+7.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1975,
+10,
+6.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1977,
+3,
+6.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1977,
+4,
+5.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1977,
+9,
+4.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1978,
+3,
+3.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1979,
+4,
+4.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1979,
+7,
+5.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1979,
+11,
+6.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1980,
+2,
+7.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1980,
+3,
+9.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1980,
+8,
+8.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1980,
+11,
+7.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1981,
+3,
+6.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1981,
+12,
+5.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1983,
+10,
+5.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1986,
+1,
+4.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1986,
+3,
+4.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1986,
+4,
+3.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1986,
+11,
+3.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1987,
+2,
+2.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1989,
+5,
+3.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1989,
+10,
+3.75,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1989,
+12,
+4.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1990,
+3,
+5.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1990,
+8,
+6.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1991,
+7,
+5.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1991,
+11,
+5.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1991,
+12,
+4.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1992,
+4,
+3.75,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1992,
+7,
+3.25,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1993,
+2,
+2.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1993,
+9,
+1.75,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1995,
+4,
+1.0,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+],
+[
+1995,
+9,
+0.5,
+"https://www.boj.or.jp/en/statistics/boj/other/discount/discount.htm"
+]
+],
+"disc_note": "1955-1972: вторичная таблица FinanceVelix по данным BoJ (до сент. 1969 ставка в сен/день, пересчитана в % годовых); 1970-72 сверено с MOF Table 1-2-1 (1970.5.15 6.25 в MOF vs 1970.10 6.00 FV: даты 1970-71 различаются). С 1973 - BoJ. После 1995 до 2000 включительно 0.50.",
+"lend": [
+[
+1955,
+10.22,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1960,
+9.13,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1965,
+8.7,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1970,
+8.5,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1972,
+7.7,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1973,
+8.6,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1974,
+9.9,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1975,
+9.2,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1976,
+9.2,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1977,
+7.6,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1978,
+7.1,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1979,
+8.2,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1980,
+8.8,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1981,
+8.6,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1982,
+8.6,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1983,
+8.2,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1984,
+7.6,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1985,
+7.2,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1986,
+6.2,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1987,
+5.7,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1988,
+5.7,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1989,
+6.5,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1990,
+8.1,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1991,
+6.9,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1992,
+5.5,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1993,
+3.5,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1994,
+4.9,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1995,
+2.6,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1996,
+2.5,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1997,
+2.3,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1998,
+2.2,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+1999,
+2.2,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+],
+[
+2000,
+2.1,
+"https://the-shashi.com/stats/interest-rates (по Статбюро Японии, 'Long-term statistical series')"
+]
+],
+"lend_note": "Долгосрочная prime rate банков (long-term prime rate), годовое значение; кратк. prime по BoJ: https://www.boj.or.jp/statistics/dl/loan/prime/primeold.htm (1970-05 6.25 ... 1988) и primeold2.htm (1989-2000: 1989-01 4.25, 1990-08 7.375, 1993-12 3.0, 1995-09 1.625, 1998-09 1.5, 1999-03 1.375).",
+"fx": {
+"base": [
+[
+1949,
+360,
+"https://www.bis.org/pages/historical-monetary-financial-statistics/hmfs-japan.pdf"
+],
+[
+1972,
+308,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026"
+]
+],
+"steps": [
+{
+"y": 1897,
+"m": 10,
+"from": null,
+"to": null,
+"what": "Переход с серебряного на золотой стандарт (1 иена = 0,5 долл. = 0,75 г золота) на китайскую контрибуцию",
+"src": "https://www.nomura.co.jp/fin-wing/column/economy-100years-4"
+},
+{
+"y": 1917,
+"m": 9,
+"from": null,
+"to": null,
+"what": "Запрет вывоза золота, золотой стандарт приостановлен",
+"src": "https://www.bis.org/pages/historical-monetary-financial-statistics/hmfs-japan.pdf"
+},
+{
+"y": 1930,
+"m": 1,
+"from": null,
+"to": null,
+"what": "Возврат к золоту (январь 1930)",
+"src": "https://www.bis.org/pages/historical-monetary-financial-statistics/hmfs-japan.pdf"
+},
+{
+"y": 1931,
+"m": 12,
+"from": null,
+"to": null,
+"what": "Новый запрет вывоза золота, выход из золотого стандарта; иена резко падает",
+"src": "https://www.bis.org/pages/historical-monetary-financial-statistics/hmfs-japan.pdf"
+},
+{
+"y": 1946,
+"m": 2,
+"from": null,
+"to": null,
+"what": "Замена иены на новую (новые иены), строгой преемственности с довоенной нет",
+"src": "https://www.nomura.co.jp/fin-wing/column/economy-100years-4"
+},
+{
+"y": 1949,
+"m": 4,
+"from": null,
+"to": 360,
+"what": "25 апреля 1949 единый курс 360 иен за доллар (линия Доджа), держался до краха Бреттон-Вудса",
+"src": "https://www.bis.org/pages/historical-monetary-financial-statistics/hmfs-japan.pdf"
+},
+{
+"y": 1971,
+"m": 8,
+"from": 360,
+"to": null,
+"what": "Шок Никсона: фиксированный курс приостановлен (28 авг. 1971)",
+"src": "https://www.nomura.co.jp/fin-wing/column/economy-100years-4"
+},
+{
+"y": 1971,
+"m": 12,
+"from": 360,
+"to": 308,
+"what": "Смитсоновское соглашение: ревальвация иены на 16,88 % до 308 (фикс. курс восстановлен 20 дек. 1971)",
+"src": "https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026"
+},
+{
+"y": 1973,
+"m": 2,
+"from": 308,
+"to": null,
+"what": "14 февраля 1973 переход на плавающий курс",
+"src": "https://www.bis.org/pages/historical-monetary-financial-statistics/hmfs-japan.pdf"
+}
+],
+"avg": [
+[
+1973,
+271.67,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1974,
+292.08,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1975,
+296.79,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1976,
+296.55,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1977,
+268.5,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1978,
+210.44,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1979,
+219.15,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1980,
+226.68,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1981,
+220.55,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1982,
+249.06,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1983,
+237.48,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1984,
+237.53,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1985,
+238.53,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1986,
+168.52,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1987,
+144.6,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1988,
+128.13,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1989,
+137.98,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1990,
+144.81,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1991,
+134.51,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1992,
+126.67,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1993,
+111.18,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1994,
+102.22,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1995,
+94.05,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1996,
+108.77,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1997,
+121.02,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1998,
+130.89,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+1999,
+113.85,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+],
+[
+2000,
+107.74,
+"https://fxtextbook.com/en/columns/usdjpy-yearly-history-1971-2026 (данные Токийского рынка, BoJ)"
+]
+]
+},
+"stock": {
+"name": "Токийская фондовая биржа (основана май 1878)",
+"open": [
+[
+1878,
+"https://www.goldmansachs.com/our-firm/history/moments/1949-tokyo-stock-exchange-reopens"
+],
+[
+1949,
+"возобновление 16 мая 1949 (Токио, Осака, Нагоя)"
+]
+],
+"closed": [
+{
+"y0": 1945,
+"y1": 1949,
+"what": "Биржа закрыта 10 авг. 1945 (MOF) / 1 авг. 1945 (Goldman Sachs); GHQ запретил торги, вне биржи - внебиржевые 'групповые' торги; открыта 16 мая 1949",
+"src": "https://www.mof.go.jp/english/pri/publication/policy_1945-1971/Full_edition1945-1971.pdf ; https://www.goldmansachs.com/our-firm/history/moments/1949-tokyo-stock-exchange-reopens"
+}
+],
+"index": "Nikkei 225 (среднее цен 225 акций, делитель; рассчитывается с 7 сент. 1950, пересчитан до 16 мая 1949: 176,21 иены; значения - закрытие года)",
+"v": [
+[
+1949,
+109.91,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1950,
+101.91,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1955,
+425.69,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1960,
+1356.71,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1965,
+1417.83,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1970,
+1987.14,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1975,
+4358.6,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1980,
+7116.38,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1985,
+13113.32,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1986,
+18701.3,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1987,
+21564.0,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1988,
+30159.0,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1989,
+38915.87,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1990,
+23848.71,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1991,
+22983.77,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1992,
+16924.95,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1993,
+17417.24,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1994,
+19723.06,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1995,
+19868.15,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1996,
+19361.35,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1997,
+15258.74,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1998,
+13842.17,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+1999,
+18934.34,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+],
+[
+2000,
+13785.69,
+"https://en.wikipedia.org/wiki/Nikkei_225 (через research/0.80/tools/wk.py)"
+]
+]
+},
+"ctrl": [],
+"note": "Sources: BoJ, MOF, BIS HMFS. Займы (loans) и yield до 1986 не найдены. Расхождение дат закрытия биржи в 1945 (1 vs 10 авг.). 1970-71 даты disc между MOF и FV расходятся."
+}

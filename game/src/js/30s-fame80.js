@@ -4,7 +4,7 @@
    • «Где вы сейчас»: наверху — две категории, где вы ближе всего к превосходству; в их строках — чего не хватает и совет с кнопкой.
    • Новый вызов — дело в тот же месяц: кого, на что, ставка, что можно выиграть, кнопка «Бросить вызов». */
 function pnameGet80(){try{return localStorage.getItem('avt-player80')||'';}catch(e){return '';}}
-function pnameHTML80(){return `<label class="label" for="pname80" style="display:block;margin-top:12px">Ваше имя</label><input type="text" id="pname80" value="${esc(pnameGet80())}" maxlength="28" style="margin-top:6px" placeholder="для «Зала славы»">`;}
+function pnameHTML80(){return (typeof tutAskHTML80==='function'?tutAskHTML80():'')+`<label class="label" for="pname80" style="display:block;margin-top:12px">Ваше имя</label><input type="text" id="pname80" value="${esc(pnameGet80())}" maxlength="28" style="margin-top:6px" placeholder="для «Зала славы»">`;}
 {const f0=fameAdd;fameAdd=function(e){try{if(e&&!e.name){const n=(G&&G.player80)||pnameGet80();if(n)e.name=n;}}catch(x){errQuiet(x);}return f0.apply(this,arguments);};}
 {const f0=finalResults;finalResults=function(s,show){const had=!!s.fameSaved,n0=(s.pending||[]).length;const r=f0.apply(this,arguments);
   try{const L=fameList(),i=L.findIndex(e=>e.company===s.company&&e.year===s.y&&e.score===(s.final&&s.final.total));const own=i>=0?i+1:null;s.final.own80=own;s.final.ownN80=L.length;

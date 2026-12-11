@@ -1,5 +1,7 @@
 # Автоимперия
 
+Автор — Алексей Кечко · © 2026. Все права защищены (см. `LICENSE`).
+
 **Скачать для Android:** https://github.com/akechko-tech/avtoimperia/releases/latest/download/avtoimperia.apk
 **Играть в браузере / на iPhone:** https://akechko-tech.github.io/avtoimperia/
 

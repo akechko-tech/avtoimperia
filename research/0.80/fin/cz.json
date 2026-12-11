@@ -1,0 +1,236 @@
+{
+"c": "cz",
+"yield": [],
+"loans": [],
+"disc": [
+[
+1990,
+1,
+4.0,
+"https://www.elibrary.imf.org/display/book/9781557752260/ch002.xml (учётная ставка при создании двухуровневой банковской системы 1 янв. 1990)"
+],
+[
+1990,
+12,
+8.5,
+"idem (к концу 1990 г.)"
+]
+],
+"lend": [
+[
+1990,
+"15-22.5 (ссуды банков к концу 1990)",
+"https://www.elibrary.imf.org/display/book/9781557752260/ch002.xml"
+]
+],
+"fx": {
+"base": [
+[
+1919,
+"~33-34.5 (1924-25)",
+"https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+],
+[
+1929,
+33.75,
+"https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+],
+[
+1934,
+23.92,
+"https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+],
+[
+1945,
+50,
+"https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+],
+[
+1953,
+7.2,
+"https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+]
+],
+"steps": [
+{
+"y": 1919,
+"m": 4,
+"from": null,
+"to": null,
+"what": "10 апр. 1919 закон 187/1919: чехословацкая крона (Kč) денежная единица; 3-9 марта 1919 штемпелевание банкнот (денежная реформа Рашина)",
+"src": "https://www.cnb.cz/export/sites/cnb/cs/o_cnb/.galleries/publikace/download/historie_soucasnost.pdf"
+},
+{
+"y": 1926,
+"m": 4,
+"from": null,
+"to": null,
+"what": "1 апр. 1926 Национальный банк ЧСР принимает управление кроной; обязанность держать курс 33-34,5 Kč/долл.",
+"src": "https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+},
+{
+"y": 1929,
+"m": 11,
+"from": null,
+"to": 33.75,
+"what": "7 нояб. 1929: золотодевизный стандарт, паритет 0,04458 г золота, 33,75 Kč/долл.",
+"src": "https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+},
+{
+"y": 1934,
+"m": 2,
+"from": 33.75,
+"to": 23.92,
+"what": "17 февр. 1934 первая девальвация: 0,03715 г золота; курс к доллару укрепился до 23,92 из-за более глубокого снижения золотого паритета доллара",
+"src": "https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+},
+{
+"y": 1936,
+"m": 10,
+"from": null,
+"to": null,
+"what": "9 окт. 1936 вторая девальвация: 0,03121 г золота",
+"src": "https://www.cnb.cz/export/sites/cnb/cs/o_cnb/.galleries/publikace/download/historie_soucasnost.pdf"
+},
+{
+"y": 1939,
+"m": 3,
+"from": null,
+"to": null,
+"what": "16 марта 1939 в протекторате введена имперская марка наряду с кроной",
+"src": "https://www.cnb.cz/export/sites/cnb/cs/o_cnb/.galleries/publikace/download/historie_soucasnost.pdf"
+},
+{
+"y": 1945,
+"m": 11,
+"from": 28.65,
+"to": 50,
+"what": "1 нояб. 1945 единая крона, курс 50 Kčs/долл. (0,01777343 г золота), рядом 1937 - 28,65",
+"src": "https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html ; https://nbs.sk/_img/documents/biatec/bia01_04/23_26.pdf"
+},
+{
+"y": 1953,
+"m": 6,
+"from": 50,
+"to": 7.2,
+"what": "1 июня 1953 денежная реформа: золотое содержание 0,123426 г, 7,20 Kčs/долл. (по образцу СССР 1947); курс к рублю 1,8, с 1961 - 8",
+"src": "https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html ; https://nbs.sk/_img/documents/biatec/bia01_04/23_26.pdf"
+},
+{
+"y": 1971,
+"m": 12,
+"from": 7.2,
+"to": 6.63,
+"what": "23 дек. 1971 6,63; 1 июня 1972 6,58; 13 февр. 1973 5,97 (только официальный курс)",
+"src": "https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+},
+{
+"y": 1990,
+"m": 1,
+"from": null,
+"to": 17,
+"what": "8 янв. 1990 единый курс 17 Kčs/долл. (коммерческий и некоммерческий, значительная девальвация)",
+"src": "https://www.elibrary.imf.org/display/book/9781557752260/ch002.xml"
+},
+{
+"y": 1990,
+"m": 10,
+"from": 17,
+"to": 24,
+"what": "15 окт. 1990 коммерческий курс девальвирован на 35 % до 24",
+"src": "https://www.elibrary.imf.org/display/book/9781557752260/ch002.xml"
+},
+{
+"y": 1991,
+"m": 1,
+"from": 24,
+"to": 28,
+"what": "После трёх девальваций 1990 курс зафиксирован на 28 Kčs/долл. (корзина с 1992: USD 49 %, DEM 36 % ...)",
+"src": "https://www.cnb.cz/export/sites/cnb/en/about_cnb/.galleries/publications/download/cnb_1993-2003_en.pdf ; http://ijes-journal.org/journal/article/download/129/127"
+},
+{
+"y": 1993,
+"m": 2,
+"from": null,
+"to": null,
+"what": "8 фев. 1993 разделение валют (1 CSK = 1 CZK = 1 SKK)",
+"src": "http://ijes-journal.org/journal/article/download/129/127"
+},
+{
+"y": 1997,
+"m": 5,
+"from": null,
+"to": null,
+"what": "27 мая 1997 отказ от фиксированного курса, управляемое плавание",
+"src": "https://www.cnb.cz/export/sites/cnb/cs/o_cnb/.galleries/publikace/download/historie_soucasnost.pdf"
+}
+],
+"avg": []
+},
+"stock": {
+"name": "Пражская биржа (с 17 апр. 1871; торги непрерывно до 27 июля 1914; возобновлена после образования ЧСР 1919; здание 6 апр. 1938)",
+"open": [
+[
+1871,
+"https://www.pse.cz/en/news/twenty-years-of-modern-trading"
+],
+[
+1919,
+"там же"
+],
+[
+1993,
+"первый торговый день 6 апр. 1993, настоящие торги с 22 июня 1993"
+]
+],
+"closed": [
+{
+"y0": 1914,
+"y1": 1919,
+"what": "Приостановлена 27 июля 1914 (война)",
+"src": "https://www.pse.cz/en/news/twenty-years-of-modern-trading"
+},
+{
+"y0": 1939,
+"y1": 1993,
+"what": "Закрыта при оккупации 1939; после войны не возобновлена; декрет Минфина от 15 апр. 1948 закрыл биржу, имущество конфисковано",
+"src": "https://www.pse.cz/en/news/twenty-years-of-modern-trading"
+}
+],
+"index": "PX (1993): значение 335,2 пункта в начале (1993); 877,53 в июне 2013",
+"v": [
+[
+1993,
+335.2,
+"https://www.pse.cz/en/news/twenty-years-of-modern-trading (начало торгов)"
+]
+]
+},
+"ctrl": [
+{
+"y0": 1919,
+"y1": 1929,
+"what": "Центральная валютная регуляция (Devizová ústředna) после 1919/1920",
+"src": "https://www.cnb.cz/export/sites/cnb/cs/o_cnb/.galleries/publikace/download/historie_soucasnost.pdf (26.4.1920 Bankovní úřad převzal Devizovou ústřednu)"
+},
+{
+"y0": 1929,
+"y1": 1931,
+"what": "Валютная регуляция отменена в 1929, восстановлена в 1931",
+"src": "https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html"
+},
+{
+"y0": 1931,
+"y1": 1989,
+"what": "Валютное хозяйство под контролем государства; закон о валютном хозяйстве 143/1970 с 1 янв. 1971",
+"src": "https://www.historie.cnb.cz/cs/menova_politika/prurezova_temata_menova_politika/3_kurzovy_vyvoj_a_zlata_mena.html ; https://www.cnb.cz/export/sites/cnb/cs/o_cnb/.galleries/publikace/download/historie_soucasnost.pdf"
+},
+{
+"y0": 1995,
+"y1": 2000,
+"what": "1 окт. 1995 валютный закон 219/1995: внешняя конвертируемость кроны",
+"src": "https://www.cnb.cz/export/sites/cnb/cs/o_cnb/.galleries/publikace/download/historie_soucasnost.pdf"
+}
+],
+"note": "Займы, доходность, ставка НБЧ 1926-38, ставка 1991-2000, средние курсы 1990-2000, значения PX 1993-2000, ставки кредитов - не найдены (отдельно искать на cnb.cz/historie.cnb.cz). 1 янв. 1989 золотое содержание де-юре отменено."
+}
