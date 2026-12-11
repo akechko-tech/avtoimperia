@@ -1,0 +1,155 @@
+{
+ "hero": "janecek",
+ "y": 1929,
+ "m": 9,
+ "country": "cz",
+ "parts": {
+  "situation": [
+   {
+    "say": "Прага, октябрь 1929 года. В стране 21 мотомарка (1928), серии — сотни; больше продают иностранных.",
+    "src": [
+     "https://www.jawa-50.cz/clanek/02_historie-jawy-bylo-rozhodnuti-spravne.html",
+     "https://www.icenicam.org.uk/articlesb/art0183.php"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Заказы на оружие падают: «Збройовка Брно» выпустила пулемёт образца 26 в 1928 году.",
+    "src": [
+     "https://www.motorkari.cz/clanky/veterani/jawa-jak-sel-uspesny-zivot-devadesatilete-babicky-1.dil-44974.html?kid=52475",
+     "https://www.icenicam.org.uk/articlesb/art0183.php"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "«Вандерер» с 1927 года делает 500-кубовую машину: хороша, но дорога и разоряет фирму.",
+    "src": [
+     "https://static.artforum.sk/media/products-files/a5/b2/120707-DB65774.pdf",
+     "https://www.icenicam.org.uk/articlesb/art0183.php",
+     "https://www.jawa-50.cz/clanek/03_historie-jawy-labuti-pisen-v-chemitzi-premiera-v-praze.html",
+     "https://www.jawa.eu/historicke-mezniky"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Франтишек Янечек, 51 год, инженер: десятки патентов, граната образца 21, пулемёты для армии.",
+    "src": [
+     "https://ct24.ceskatelevize.cz/clanek/archiv/znamou-znacku-jawa-zalozil-cesky-konstrukter-frantisek-janecek-144333",
+     "https://www.kudyznudy.cz/aktuality/ceske-znacky-jawa-a-frantisek-janecek"
+    ],
+    "img": "wiki:František Janeček",
+    "img_what": "портрет Франтишека Янечека, до 1925"
+   },
+   {
+    "say": "«Янечкарна» в Нусле с 1922 года, в 1923-м — 1 100 человек. Идею подсказал сын Франтишек Карел.",
+    "src": [
+     "https://www.motorkari.cz/clanky/veterani/jawa-jak-sel-uspesny-zivot-devadesatilete-babicky-1.dil-44974.html?kid=52475",
+     "https://www.kudyznudy.cz/aktuality/ceske-znacky-jawa-a-frantisek-janecek"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Соперники — «Прага», «Премьер», «Итар», «Чехия»: серии в сотни машин, крупнейший — «Премьер».",
+    "src": [
+     "https://www.jawa-50.cz/clanek/02_historie-jawy-bylo-rozhodnuti-spravne.html",
+     "https://www.garaz.cz/clanek/auta-historie-technika-dejiny-jawy-predvalecny-rozmach-znacky-ktera-vyrabela-kulomety-21007750",
+     "https://www.icenicam.org.uk/articlesb/art0183.php"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Цена первой «Явы» — 14 890 крон, как у малолитражки «Аэро 500». Мало кому по карману.",
+    "src": [
+     "https://www.icenicam.org.uk/articlesb/art0183.php",
+     "https://www.garaz.cz/clanek/auta-historie-technika-dejiny-jawy-predvalecny-rozmach-znacky-ktera-vyrabela-kulomety-21007750"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "«Вандерер» торопился, машину плохо испытали: у первых «Яв» ломается вилка.",
+    "src": [
+     "https://www.icenicam.org.uk/articlesb/art0183.php",
+     "https://static.artforum.sk/media/products-files/a5/b2/120707-DB65774.pdf"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Лицензия на «Вандерер 500»",
+    "say": "Лицензия, оснастка и опыт сразу, без своей разработки. Риск — тяжёлая и дорогая машина.",
+    "hist": true,
+    "src": [
+     "https://static.artforum.sk/media/products-files/a5/b2/120707-DB65774.pdf",
+     "https://www.jawa-50.cz/clanek/02_historie-jawy-bylo-rozhodnuti-spravne.html",
+     "https://www.garaz.cz/clanek/auta-historie-technika-dejiny-jawy-predvalecny-rozmach-znacky-ktera-vyrabela-kulomety-21007750"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Лёгкий дешёвый мотоцикл",
+    "say": "Лёгкий двухтактный мотоцикл на чужом моторе: дешевле, но нужен опыт, которого нет.",
+    "alt": true,
+    "src": [
+     "https://www.garaz.cz/clanek/auta-historie-technika-dejiny-jawy-predvalecny-rozmach-znacky-ktera-vyrabela-kulomety-21007750",
+     "https://www.icenicam.org.uk/articlesb/art0183.php"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Швейные машины",
+    "say": "Швейные машины и завод в Тынце над Сазавой: спрос шире, но дело новое.",
+    "alt": true,
+    "src": [
+     "https://www.motorkari.cz/clanky/veterani/jawa-jak-sel-uspesny-zivot-devadesatilete-babicky-1.dil-44974.html?kid=52475",
+     "https://ct24.ceskatelevize.cz/clanek/archiv/znamou-znacku-jawa-zalozil-cesky-konstrukter-frantisek-janecek-144333"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "ambition": {
+   "say": "Янечек мечтает о серийном производстве по образцу Бати и Форда, а не о штучном заказе.",
+   "src": [
+    "https://www.jawa-50.cz/clanek/02_historie-jawy-bylo-rozhodnuti-spravne.html"
+   ],
+   "img": "wiki:František Janeček",
+   "img_what": "портрет Франтишека Янечека, до 1925"
+  }
+ },
+ "notes": [
+  "Цена 14 890 крон — по icenicam; artforum даёт 14 000 для 1930 года (вторая серия).",
+  "Время основания «Явы» и цены — Zbrojovka Janeček; 27 535 JAWA 175 — после старта, в клип не вошли."
+ ],
+ "not_found": [
+  [
+   "прямая речь Янечека с оригиналом и датой",
+   "Parallel (цитата Janeček): подлинной цитаты не найдено"
+  ],
+  [
+   "число мотоциклов в Чехословакии 1929 года",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "цена «Тынца» и мощность соперников-«Праги»",
+   "не искалось"
+  ],
+  [
+   "кадры (Commons-файлы)",
+   "очередь wk.py перегружена; указаны статьи Википедии с проверенным главным фото или null — кадры подберёт отдельный помощник"
+  ]
+ ]
+}

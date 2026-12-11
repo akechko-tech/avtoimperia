@@ -1,0 +1,120 @@
+{
+ "hero": "agnelli",
+ "y": 1899,
+ "m": 6,
+ "country": "it",
+ "parts": {
+  "situation": [
+   {
+    "say": "Турин, июль 1899 года. На всю Италию — лишь 111 автомобилей; машина — удел богатых.",
+    "src": [
+     "https://brasscarera.com/italy"
+    ],
+    "img": null
+   },
+   {
+    "say": "Весной 1899-го вуатюретка «Веллейес» Чейрано, 3,5 л. с., 4 000 лир, имела успех. На ней строят дело.",
+    "src": [
+     "https://www.treccani.it/enciclopedia/giovanni-ceirano_%28Dizionario-Biografico%29"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Джованни Аньелли, 32 года, бывший кавалерист и помещик. Входит в дело в последний момент.",
+    "src": [
+     "https://siusa-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=51605&RicProgetto=imprese&TipoPag=prodente",
+     "https://www.media.stellantis.com/it-it/fiat/press/una-storia-lunga-cent-anni"
+    ],
+    "img": "wiki:Giovanni Agnelli (entrepreneur, born 1866)",
+    "img_what": "портрет Джованни Аньелли",
+    "img_year": null
+   },
+   {
+    "say": "Учредители — Бричерази, Скарфиотти и др. Капитал 800 000 лир; опора — банк «Сконто э Сете».",
+    "src": [
+     "https://www.treccani.it/enciclopedia/giovanni-ceirano_%28Dizionario-Biografico%29",
+     "https://siusa-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=51605&RicProgetto=imprese&TipoPag=prodente",
+     "https://bct.comune.torino.it/sites/default/files/bibliografie/2020-03/auto_incontri_civica.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Мастерскую Чейрано с «Веллейес» Fiat решает купить на первом заседании.",
+    "src": [
+     "https://www.treccani.it/enciclopedia/giovanni-ceirano_%28Dizionario-Biografico%29",
+     "https://siusa-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=51605&RicProgetto=imprese&TipoPag=prodente"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Рынок крошечный — 111 машин на страну, а 800 000 лир вложены до первой продажи.",
+    "src": [
+     "https://brasscarera.com/italy",
+     "https://siusa-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=51605&RicProgetto=imprese&TipoPag=prodente"
+    ],
+    "img": null
+   },
+   {
+    "say": "Дорогие штучные машины для знати или проще и для многих? Пайщики за первое, Аньелли за второе.",
+    "src": [
+     "https://bct.comune.torino.it/sites/default/files/bibliografie/2020-03/auto_incontri_civica.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Машина для многих",
+    "say": "Как было: сначала 3½ HP, с 1902 года — машина для многих и экспорт. Выпуск 50 (1900) — 268 (1904).",
+    "hist": true,
+    "src": [
+     "https://bct.comune.torino.it/sites/default/files/bibliografie/2020-03/auto_incontri_civica.pdf",
+     "https://sites.carloalberto.org/geuna/publications/Enrietti%20Geuna%20Nava%20Patrucco_The%20birth%20and%20development%20of%20the%20Italian%20automotive%20industry%20%281894-2015%29%20and%20the%20Turin%20car%20cluster%20%282021%29.pdf"
+    ],
+    "img": "wiki:Fiat 4 HP",
+    "img_what": "Fiat 4 HP (3½ HP), 1899–1900",
+    "img_year": null
+   },
+   {
+    "t": "Штучные для знати",
+    "say": "Штучные для знати: высокая цена, но малые тиражи и ремесленный завод.",
+    "alt": true,
+    "src": [
+     "https://bct.comune.torino.it/sites/default/files/bibliografie/2020-03/auto_incontri_civica.pdf"
+    ],
+    "img": null
+   },
+   {
+    "t": "Пробеги и реклама",
+    "say": "Пробеги и реклама: автопробег по Италии даст известность, но продаж сразу не будет.",
+    "alt": true,
+    "src": [
+     "https://www.media.stellantis.com/it-it/fiat/press/una-storia-lunga-cent-anni"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Аньелли — единственный с ясным планом: не мастерская, а большое автомобильное предприятие.",
+   "src": [
+    "https://www.treccani.it/enciclopedia/nascita-e-sviluppo-dell-industria-automobilistica_(Il-Contributo-italiano-alla-storia-del-Pensiero:-Tecnica)"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "цена первого Fiat 3½ HP 1899 в лирах",
+   "treccani, siusa, stellantis: цены Fiat нет (4 000 лир — цена «Веллейес»)"
+  ],
+  [
+   "цитата Аньелли 1899 года о цели",
+   "treccani, stellantis media, bct.comune.torino: прямой цитаты нет"
+  ]
+ ],
+ "note": "Дата подписания 11 июля 1899; сумма выкупа Чейрано: 30 000 лир (treccani, siusa) против 20 000 (it:Fiat в паспорте) — взято 30 000, в тексте не используется. Доля Аньелли: 150 акций по treccani Bricherasio — не использовано."
+}

@@ -1,0 +1,116 @@
+{
+ "hero": "leg:vw45",
+ "y": 1945,
+ "m": 5,
+ "country": "de",
+ "parts": {
+  "situation": [
+   {
+    "say": "Вольфсбург, июнь 1945 года. Британская военная администрация берёт завод под управление.",
+    "src": [
+     "https://www.vwpress.co.uk/releases/4244"
+    ],
+    "img": null
+   },
+   {
+    "say": "Германия разбита и поделена на зоны; Вольфсбург — в британской зоне.",
+    "src": [
+     "https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355"
+    ],
+    "img": null
+   },
+   {
+    "say": "На заводе 5 459 рабочих и 574 служащих; сырья и деталей не хватает.",
+    "src": [
+     "https://uploads.vw-mms.de/system/production/documents/cws/001/752/file_en/d583ca4f5af6eb0ab82a746d0feb8942f37706ab/HN07_Chronik_engl.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Майор Айвен Хёрст, британский офицер и инженер, отвечает за завод.",
+    "src": [
+     "https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355",
+     "https://en.wikipedia.org/wiki/Ivan_Hirst"
+    ],
+    "img": "wiki:Ivan Hirst",
+    "img_what": "Хёрст у сотого «Жука», 1946",
+    "img_year": 1946
+   },
+   {
+    "say": "Завод — бывшее оружейное предприятие в Вольфсбурге; филиал — в Брауншвейге.",
+    "src": [
+     "https://uploads.vw-mms.de/system/production/documents/cws/001/752/file_en/d583ca4f5af6eb0ab82a746d0feb8942f37706ab/HN07_Chronik_engl.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Модель — седан Type 1, «Жук». Серийного выпуска ещё нет: он начнётся 27 декабря.",
+    "src": [
+     "https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355",
+     "https://uploads.vw-mms.de/system/production/documents/cws/001/752/file_en/d583ca4f5af6eb0ab82a746d0feb8942f37706ab/HN07_Chronik_engl.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Цеха повреждены, сырья мало: в 1946 году потолок — 1 000 машин в месяц.",
+    "src": [
+     "https://uploads.vw-mms.de/system/production/documents/cws/001/752/file_en/d583ca4f5af6eb0ab82a746d0feb8942f37706ab/HN07_Chronik_engl.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Деньги почти не работают: торговля оживёт после денежной реформы 20 июня 1948 года.",
+    "src": [
+     "https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Работать на британцев",
+    "say": "Взять заказ британской армии: сбыт гарантирован, но решает военная администрация.",
+    "src": [
+     "https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355"
+    ],
+    "img": null,
+    "hist": true
+   },
+   {
+    "t": "Идти на вывоз",
+    "say": "Искать покупателей за рубежом: в 1947 году — 56 машин, в 1948 году — 4 385.",
+    "src": [
+     "https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355"
+    ],
+    "img": null,
+    "alt": true
+   },
+   {
+    "t": "Малый фургон",
+    "say": "Строить фургон Transporter: новые заказчики, но нужны новые станки.",
+    "src": [
+     "https://www.volkswagen-newsroom.com/en/stories/volkswagen-and-its-british-roots-5423"
+    ],
+    "img": null,
+    "alt": true
+   }
+  ],
+  "ambition": {
+   "say": "Хёрст добивался заказа: британцы дадут 20 000 «Жуков» 22 августа 1945 года — и завод получит работу.",
+   "src": [
+    "https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "касса Volkswagen на июнь 1945",
+   "passport 06-volkswagen.json (не найдена)"
+  ]
+ ]
+}

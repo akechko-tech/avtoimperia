@@ -1,0 +1,135 @@
+{
+ "hero": "horch",
+ "y": 1901,
+ "m": 0,
+ "country": "de",
+ "parts": {
+  "situation": [
+   {
+    "say": "Кёльн, январь 1901 года. Benz в Мангейме — крупнейший в мире: в 1900-м он построил 603 машины.",
+    "src": [
+     "https://www.welt.de/motor/news/article252362722/Wie-Carl-und-Clara-den-Vorlaeufer-der-A-Klasse-in-Fahrt-brachten-130-Jahre-erstes-Serien-Auto-Benz-Velo.html"
+    ],
+    "img": null
+   },
+   {
+    "say": "Цены кусаются: Benz «Комфортабль» — 2 800 марок, а будущий фаэтон Хорьха — 4 100.",
+    "src": [
+     "https://www.welt.de/motor/news/article252362722/Wie-Carl-und-Clara-den-Vorlaeufer-der-A-Klasse-in-Fahrt-brachten-130-Jahre-erstes-Serien-Auto-Benz-Velo.html",
+     "https://www.mdr.de/geschichte/weitere-epochen/neuzeit/august-horch-audi-100.html"
+    ],
+    "note": "Цена Benz — 1899 год.",
+    "img": null
+   },
+   {
+    "say": "Моторы одноцилиндровые, привод ремнём или цепью; Хорьх делает мотор без ударов и ставит карданный вал.",
+    "src": [
+     "https://www.horch-club.com/august-horch",
+     "https://www.dhm.de/lemo/biografie/august-horch",
+     "https://www.deutsche-biographie.de/gnd118553577.html"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Август Хорьх, 32 года, механик с Мозеля; в 1896-м Карл Бенц сделал его начальником автоотдела.",
+    "src": [
+     "https://www.dhm.de/lemo/biografie/august-horch",
+     "https://www.deutsche-biographie.de/gnd118553577.html"
+    ],
+    "img": "wiki:August Horch",
+    "img_what": "главное фото статьи en.wikipedia «August Horch» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "say": "Партнёр — сукноторговец Салли Герц. В мастерской на Венлоер-штрассе работают 15 человек.",
+    "src": [
+     "https://www.mdr.de/geschichte/weitere-epochen/neuzeit/august-horch-audi-100.html",
+     "https://www.horch-club.com/august-horch"
+    ],
+    "img": null
+   },
+   {
+    "say": "Капитал — 30 000 марок. Соперники: Benz и Daimler; из Франции давят «Пежо» и «Панар».",
+    "src": [
+     "https://www.dhm.de/lemo/biografie/august-horch",
+     "https://porschecarshistory.com/wp-content/old/biblio5/22/Carl%20Benz%20Gottlieb%20Daimler%20Wilhelm%20Maybach.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Первый «Хорьх» — четырёхместный фаэтон на 5 л.с., до 32 км/ч: красив, но дорог.",
+    "src": [
+     "https://www.dhm.de/lemo/biografie/august-horch",
+     "https://www.mdr.de/geschichte/weitere-epochen/neuzeit/august-horch-audi-100.html",
+     "https://www.horch-club.com/august-horch"
+    ],
+    "note": "Первый выезд: декабрь 1900 (horch-club.com) или январь 1901 (LeMO, NDB).",
+    "img": null
+   },
+   {
+    "say": "Конъюнктура в 1901-м ухудшается; фирма на грани краха — помощь придёт из Саксонии.",
+    "src": [
+     "https://www.deutsche-biographie.de/gnd118553577.html",
+     "https://www.mdr.de/geschichte/weitere-epochen/neuzeit/august-horch-audi-100.html"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "В Саксонию к вкладчикам",
+    "say": "Перенести дело к саксонским вкладчикам (Райхенбах, потом Цвиккау): деньги есть, власти меньше.",
+    "hist": true,
+    "src": [
+     "https://www.mdr.de/geschichte/weitere-epochen/neuzeit/august-horch-audi-100.html",
+     "https://saebi.isgv.de/biografie/August_Horch_%281868-1951%29"
+    ],
+    "img": null
+   },
+   {
+    "t": "Остаться в Кёльне",
+    "say": "Жить ремонтом машин в Кёльне: деньги надёжны, но своих машин не будет.",
+    "alt": true,
+    "src": [
+     "https://www.dhm.de/lemo/biografie/august-horch",
+     "https://saebi.isgv.de/biografie/August_Horch_%281868-1951%29"
+    ],
+    "img": null
+   },
+   {
+    "t": "Две модели сразу",
+    "say": "Выпустить обе задуманные модели — 5 и 10 л.с.: шире выбор, но дороже оснастка.",
+    "alt": true,
+    "src": [
+     "https://www.horch-club.com/august-horch"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "who": "Август Хорьх",
+   "orig": "…ich war unter allen Umständen bestrebt, nur große und gute Wagen aus erstklassigem Material zu bauen.",
+   "line": "Я во что бы то ни стало стремился строить только большие и хорошие машины из первоклассного материала.",
+   "when": "1937 (автобиография «Ich baute Autos»)",
+   "src": [
+    "https://www.mdr.de/barrierefreiheit/podcast-nachlesen/weltgeschichte-vor-haustuer/august-horch-entstehung-automobilindustrie-zwickau-100.pdf",
+    "https://www.zf.com/mobile/de/company/strategy/heritage_zf/stories/horch125years.html"
+   ],
+   "note": "Формулировка в источниках слегка расходится (ZF: «starke und gute Wagen»; DPMA: «große, starke und gute Autos»).",
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "Цитата Хорьха именно 1900–1901 годов",
+   "Parallel Search: есть только слова из автобиографии 1937 года"
+  ],
+  [
+   "Кадры Commons для всех кадров, кроме отмеченных wiki:",
+   "очередь wk.py перегружена; по поправке основного чата — img:null, подберёт отдельный помощник"
+  ]
+ ]
+}

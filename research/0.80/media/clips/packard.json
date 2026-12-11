@@ -1,0 +1,129 @@
+{
+ "hero": "packard",
+ "y": 1899,
+ "m": 10,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Уоррен, Огайо, ноябрь 1899 года. «Уинтон» продал в 1898-м 22 машины; цена — до 2 000 долларов.",
+    "src": [
+     "https://www.mcall.com/1999/07/04/packard-the-legend-and-the-lehigh-valley-historic-meeting-of-packard-and-weiss-set-course-of-motoring-history",
+     "https://case.edu/ech/articles/w/winton-motor-car-co"
+    ],
+    "img": null
+   },
+   {
+    "say": "Рэнсом Олдс с мая 1899 года строит машины в Детройте на деньги Смита.",
+    "src": [
+     "https://porschecarshistory.com/wp-content/old/biblio3/143/Early%20Automobiles%20A%20History%20in%20Advertising%20Line%20Art,%201890-1930.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Дорог с твёрдым покрытием в стране — около 200 миль, 320 км.",
+    "src": [
+     "https://www.chicagotribune.com/1997/08/17/a-century-of-riches-and-roadblocks"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Джеймс Уорд Паккард, 36 лет, инженер. С братом Уильямом с 1890 года делает электротовары.",
+    "src": [
+     "https://www.mcall.com/1999/07/04/packard-the-legend-and-the-lehigh-valley-historic-meeting-of-packard-and-weiss-set-course-of-motoring-history",
+     "https://packardmuseum.org/pages/brief-history-of-packard"
+    ],
+    "img": "wiki:James Ward Packard",
+    "img_what": "портрет Джеймса Уорда Паккарда (главное фото статьи en.wikipedia, File:JWPackard - photo.png)"
+   },
+   {
+    "say": "Партнёры: брат Уильям и Джордж Вайс — по 3 000 долларов каждый; детали Вайс возит из Кливленда.",
+    "src": [
+     "https://www.packardclub.org/history.php",
+     "https://www.mcall.com/1999/07/04/packard-the-legend-and-the-lehigh-valley-historic-meeting-of-packard-and-weiss-set-course-of-motoring-history"
+    ],
+    "img": null
+   },
+   {
+    "say": "Инженер — Уильям Хэтчер, бывший управляющий цехом «Уинтона». 6 ноября готова первая «Паккард».",
+    "src": [
+     "https://www.packardclub.org/history.php"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "«Уинтон» Паккарда ломался в пути, последние мили его тянули лошади. Нужна надёжность.",
+    "src": [
+     "https://www.mcall.com/1999/07/04/packard-the-legend-and-the-lehigh-valley-historic-meeting-of-packard-and-weiss-set-course-of-motoring-history",
+     "https://www.americanautohistory.com/Marques/Marque800.htm"
+    ],
+    "img": null
+   },
+   {
+    "say": "Денег немного: 3 × 3 000 долларов; мастерская — часть ламповой фабрики.",
+    "src": [
+     "https://www.packardclub.org/history.php"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Своя дорогая машина",
+    "say": "Надёжные дорогие машины: плюс — имя, минус — мало покупателей (2 600 против 650 у «Олдса»).",
+    "hist": true,
+    "src": [
+     "https://www.packardclub.org/history.php",
+     "https://en.wikipedia.org/wiki/Packard"
+    ],
+    "img": null
+   },
+   {
+    "t": "Остаться в электротехнике",
+    "say": "Лампы и трансформаторы стабильны; минус — упустить рождающийся рынок машин.",
+    "alt": true,
+    "src": [
+     "https://www.mcall.com/1999/07/04/packard-the-legend-and-the-lehigh-valley-historic-meeting-of-packard-and-weiss-set-course-of-motoring-history",
+     "https://nyheritage.org/exhibits/packard-family-legacy-innovation-and-philanthropy/packard-company-brief"
+    ],
+    "img": null
+   },
+   {
+    "t": "Электромобиль",
+    "say": "Электротяга: «Райкер» выиграл гонку 1896-го. Но Паккард искал машину без пара и электричества.",
+    "alt": true,
+    "src": [
+     "https://porschecarshistory.com/wp-content/old/biblio3/143/Early%20Automobiles%20A%20History%20in%20Advertising%20Line%20Art,%201890-1930.pdf",
+     "https://nyheritage.org/exhibits/packard-family-legacy-innovation-and-philanthropy/packard-company-brief"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Паккард хотел построить машину лучше «Уинтона» — бензиновую, без пара и электричества.",
+   "src": [
+    "https://www.americanautohistory.com/Marques/Marque800.htm",
+    "https://nyheritage.org/exhibits/packard-family-legacy-innovation-and-philanthropy/packard-company-brief"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Паккарда («I think I will» — анекдот)",
+   "mcall.com: в дневниках Паккарда этого нет — не взято как цитата"
+  ],
+  [
+   "число автомобилей в США в 1899 году и налоги/пошлины",
+   "поиск Parallel — нет страниц"
+  ],
+  [
+   "мощность первой «Паккард»: 12 л. с. (americanautohistory) или 7 л. с. (Harter)",
+   "спор источников — в подписях не указана"
+  ]
+ ]
+}

@@ -201,7 +201,7 @@ require('./harness.js')(`{
    const M=(c,y,m)=>{const e=motoEra80({y,m:m||0,country:c});return e?e[0]:null;};
    CK(M('fr',1895)===null&&M('us',1903)&&M('uk',1916)&&M('de',1925)&&M('jp',1949,7)!==M('us',1949,7)&&M('jp',1975)===M('us',1975),'газета мотомастерской — по эпохам; 1895 год — прежняя');
    // фильм: историческому герою без своего фильма — никакого; своему герою позднего старта — без глав раньше старта
-   const tt=first('tata');CK(tt&&sagaList(tt.s).length===0&&sagaCard(tt.s)==='','у «Таты» чужого фильма нет: глав — '+(tt?sagaList(tt.s).length:'?'));
+   const tt=first('tata');CK(tt&&(sagaList(tt.s).length===0||sagaList(tt.s)===SAGA.tata)&&!sagaList(tt.s).some(c=>SAGA.custom&&SAGA.custom.includes(c)),'у «Таты» чужого фильма нет (свой — медиа-сессия 0.80): глав — '+(tt?sagaList(tt.s).length:'?'));
    let seen0=0;if(tt){const s=tt.s;s.pending=[];BOTS_OFF=true;for(let i=0;i<14;i++){step();if((s.saga&&s.saga.seen||[]).length)seen0++;s.pending=s.pending.filter(e=>!e.saga);if(s.pending.length>6)s.pending=[];}CK(seen0===0&&!Object.keys(s.sagaB||{}).length,'за 14 месяцев партии «Таты» не пришло ни одной главы и ни одной прибавки из фильма');}
    CK(sagaList({pioneer:'custom',y0:1960,country:'us',y:1960}).every(c=>!(sagaWhenY(c,{country:'us'})>0&&sagaWhenY(c,{country:'us'})<1960))&&sagaList({pioneer:'custom',y0:1960,country:'us',y:1960}).length<sagaList({pioneer:'custom',country:'us',y:1895}).length,'у своего героя со стартом в 1960 году нет глав 1911, 1914, 1920, 1929, 1931 и 1948 годов');
    CK(sagaList({pioneer:'ford',country:'us',y:1899}).length>3&&sagaList({pioneer:'honda',country:'jp',y:1949,y0:1949.6}).length===SAGA.honda.length,'свои фильмы героев — как были');

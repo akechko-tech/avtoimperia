@@ -1,0 +1,126 @@
+{
+ "hero": "leg:ford08",
+ "y": 1908,
+ "m": 8,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Детройт, сентябрь 1908 года. На Пикетт-авеню Ford строит Model N; Model T выйдет 1 октября.",
+    "src": [
+     "https://www.fordpiquetteplant.org/about/history/",
+     "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/model-t"
+    ],
+    "img": "wiki:Ford Piquette Avenue Plant",
+    "img_what": "здание завода на Пикетт-авеню (современный снимок)"
+   },
+   {
+    "say": "Model T: 20 л. с., 850 долларов за туринг. Дешёвая Model N за 600 долларов была лидером продаж 1906 года.",
+    "src": [
+     "https://www.assemblymag.com/articles/85967-the-model-t-turns-100",
+     "https://www.thehenryford.org/explore/blog/henry-ford-case-study-of-an-innovator"
+    ],
+    "img": null
+   },
+   {
+    "say": "Автомобиль в 1908 году — ещё роскошь, игрушка богатых.",
+    "src": [
+     "https://www.thehenryford.org/explore/blog/henry-ford-case-study-of-an-innovator",
+     "https://www.gutenberg.org/cache/epub/7213/pg7213.html"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Генри Форд, 45 лет. Фирма основана в 1903 году; Model T — его главная ставка.",
+    "src": [
+     "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/ford-company-chronology",
+     "https://www.thehenryford.org/explore/blog/henry-ford-case-study-of-an-innovator"
+    ],
+    "img": "wiki:Henry Ford",
+    "img_what": "портрет Генри Форда, 1919"
+   },
+   {
+    "say": "Завод — Пикетт-авеню. Новый, Хайленд-Парк, строится с 1908 года.",
+    "src": [
+     "https://www.fordpiquetteplant.org/about/history/",
+     "https://corporate.ford.com/corporate/corporate/articles/history/highland-park"
+    ],
+    "img": null
+   },
+   {
+    "say": "Model N — дешёвая четырёхцилиндровая машина Ford: на ней фирма набрала силу.",
+    "src": [
+     "https://www.thehenryford.org/explore/blog/henry-ford-case-study-of-an-innovator",
+     "https://en.wikipedia.org/wiki/Ford_Model_N"
+    ],
+    "img": "wiki:Ford Model N",
+    "img_what": "Ford Model N Roadster 1906"
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Цена Model T — 850 долларов. Чтобы идти в массы, её надо снижать: к 1916 году — до 360.",
+    "src": [
+     "https://corporate.ford.com/corporate/corporate/articles/history/highland-park"
+    ],
+    "img": null
+   },
+   {
+    "say": "Доля Ford в США — около 15% (IEEE); другие оценки — от 10 до 44%.",
+    "src": [
+     "https://spectrum.ieee.org/august-1908-the-first-ford-model-t-completed-in-detroit"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Одна модель для всех",
+    "say": "Только Model T: дешевле и больше, но вся фирма держится на одной машине.",
+    "src": [
+     "https://www.gutenberg.org/cache/epub/7213/pg7213.html"
+    ],
+    "img": null,
+    "hist": true
+   },
+   {
+    "t": "Несколько моделей",
+    "say": "Держать линейку, как соперники: выбор шире, но выпуск мельче и дороже.",
+    "src": [
+     "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/model-t"
+    ],
+    "img": null,
+    "alt": true
+   },
+   {
+    "t": "Сначала новый завод",
+    "say": "Строить Хайленд-Парк: масштаб и поток, но деньги уйдут в стены.",
+    "src": [
+     "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/ford-company-chronology",
+     "https://corporate.ford.com/corporate/corporate/articles/history/highland-park"
+    ],
+    "img": "wiki:Highland Park Ford Plant",
+    "alt": true
+   }
+  ],
+  "ambition": {
+   "who": "Генри Форд",
+   "line": "Я построю автомобиль для широких масс — такой дешёвый, что его купит любой с хорошим жалованьем.",
+   "orig": "I will build a motor car for the great multitude… so low in price that no man making a good salary will be unable to own one",
+   "when": "1909 (по книге «My Life and Work», 1922)",
+   "src": [
+    "https://www.gutenberg.org/cache/epub/7213/pg7213.html",
+    "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/henry-ford-quotes"
+   ],
+   "img": "wiki:Henry Ford"
+  }
+ },
+ "not_found": [
+  [
+   "касса Ford на сентябрь 1908",
+   "passport 02-ford.json (не найдена)"
+  ]
+ ]
+}

@@ -1,0 +1,458 @@
+{
+ "hero": "tata",
+ "chapters": [
+  {
+   "id": "tata1",
+   "t": "Паровозы или грузовики",
+   "y": 1954,
+   "when": "start",
+   "when_note": "старт героя в игре: TELCO входит в грузовое дело",
+   "sc": [
+    {
+     "say": "Джамшедпур, 1945 год. Дж. Р. Д. Тата основывает Tata Locomotive and Engineering Company (TELCO): котлы, затем паровозы, затем машиностроение.",
+     "src": [
+      "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee",
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline",
+      "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors"
+     ],
+     "img": "wiki:JRD Tata",
+     "img_what": "портрет Дж. Р. Д. Таты (главное фото статьи)",
+     "img_year": null
+    },
+    {
+     "say": "К 1954 году завод построил 1 155 паровозов, 950 паровых катков и 5 000 вагонов. Но единственный заказчик — государственные железные дороги, и они сбивают цену как хотят.",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline",
+      "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors"
+     ],
+     "img": null
+    },
+    {
+     "say": "Женева, май 1954 года. Тата, юрист Дж. Д. Чокси и Сумант Мулгаокар договариваются с Daimler-Benz о грузовиках. Переговоры чуть не срываются.",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors",
+      "http://www.tata.com/newsroom/heritage/expanding-an-empire-jrd-tata"
+     ],
+     "img": null
+    },
+    {
+     "who": "Председатель Daimler-Benz",
+     "line": "Вы напишите проект соглашения, а мы его обсудим.",
+     "orig": "You draft the agreement and we'll discuss it.",
+     "when": "май 1954",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors"
+     ]
+    },
+    {
+     "say": "Проект Таты принят. 23 октября 1954 года Мулгаокар открывает проект Tata-Mercedes-Benz в Джамшедпуре.",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors",
+      "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee"
+     ],
+     "img": null
+    },
+    {
+     "who": "Сумант Мулгаокар",
+     "line": "Мы пустили паровозы под откос и встали на колею грузовиков. После этого мы не оглядывались.",
+     "orig": "We derailed the locos and got on the track with trucks. After that we never looked back.",
+     "when": "позже (дата в источнике не указана)",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors"
+     ]
+    }
+   ],
+   "q": "Железные дороги — единственный заказчик, и они сбивают цену. Что делает TELCO?",
+   "o": [
+    {
+     "t": "Взять лицензию Daimler-Benz и строить грузовики",
+     "res": "Соглашение подписано в 1954 году; в октябре в Джамшедпуре открыт проект Tata-Mercedes-Benz, первые грузовики сходят с конвейера в том же году. Мулгаокар: «Мы сошли с паровозов на колею грузовиков».",
+     "hist": true,
+     "src": [
+      "https://www.tata.com/newsroom/heritage/birth-of-a-giant-tata-motors",
+      "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee",
+      "https://www.capitalvia.com/stories/sumant-moolgaokar-biography-life-story/"
+     ]
+    },
+    {
+     "t": "Остаться при паровозах и котлах",
+     "res": "Завод по-прежнему зависел бы от одного покупателя — железных дорог, и от колебаний его заказов; грузовое дело пришлось бы начинать позже.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "tata2",
+   "t": "Из Женевы в Бомбей",
+   "y": 1955,
+   "when": "firstProd",
+   "when_note": "первая своя модель в выпуске: грузовик проходит испытание дорогой",
+   "sc": [
+    {
+     "say": "Женева — Бомбей, 1955 год. Три грузовика Tata проходят около 12 875 км через Швейцарию, Югославию, Турцию, Грецию и Иран.",
+     "src": [
+      "http://www.tata.com/newsroom/heritage/80-years-tata-motors",
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline"
+     ],
+     "img": null
+    },
+    {
+     "say": "Они приходят к Воротам Индии без единой поломки. Один из грузовиков от Стамбула ведёт брат Дж. Р. Д. Таты — Дараб.",
+     "src": [
+      "http://www.tata.com/newsroom/heritage/80-years-tata-motors",
+      "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee"
+     ],
+     "img": null
+    },
+    {
+     "say": "На решётке — знак Tata Mercedes-Benz. Грузовик называют «сделанным для индийской земли».",
+     "src": [
+      "http://www.tata.com/newsroom/heritage/80-years-tata-motors"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Грузовик готов. Как показать его рынку?",
+   "o": [
+    {
+     "t": "Отправить три грузовика в ралли Женева — Бомбей",
+     "res": "Три грузовика Tata в 1955 году прошли около 12 875 км без единой поломки.",
+     "hist": true,
+     "src": [
+      "http://www.tata.com/newsroom/heritage/80-years-tata-motors",
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline"
+     ]
+    },
+    {
+     "t": "Начать с обычной рекламы и без дальних пробегов",
+     "res": "Репутация складывалась бы дольше и зависела бы от первых покупателей; доказательства надёжности пришлось бы собирать на дорогах страны.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "tata3",
+   "t": "Свои детали вместо ввозных",
+   "y": 1965,
+   "when": "sold:100000",
+   "when_note": "100 000-й грузовик TELCO передан в 1965 году (tata.com)",
+   "sc": [
+    {
+     "say": "Бомбей, 1961 год. Первый грузовик Tata Mercedes-Benz грузят в Бомбее для отправки на Цейлон. Это первый экспорт.",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline",
+      "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee"
+     ],
+     "img": null
+    },
+    {
+     "say": "В 1965 году Мулгаокар вручает 100 000-й грузовик перевозчику из Дели — Сардару Картару Сингху.",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline",
+      "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee"
+     ],
+     "img": null
+    },
+    {
+     "say": "В 1966 году в Джамшедпуре открывается первый научно-исследовательский центр TELCO.",
+     "src": [
+      "https://www.tata.com/newsroom/business/tata-always-tata-motors",
+      "http://www.tata.com/newsroom/heritage/80-years-tata-motors"
+     ],
+     "img": null
+    },
+    {
+     "say": "К 1965 году, по словам Аруна Майры, грузовик на 99% индийский, а доля TELCO на рынке — 70%. К 1968 году выпущено более 175 000 машин — около половины грузовиков и автобусов страны.",
+     "src": [
+      "https://www.capitalvia.com/stories/sumant-moolgaokar-biography-life-story/",
+      "https://www.tata.com/newsroom/business/tata-always-tata-motors"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Ввозные узлы дорогие и зависят от лицензии. Что делать с поставщиками?",
+   "o": [
+    {
+     "t": "Заменять ввозные детали своими и развивать поставщиков",
+     "res": "К 1965 году грузовик на 99% индийский; в 1966 году открыт центр разработок. Это позже позволило выпускать машины без немецкой звезды.",
+     "hist": true,
+     "src": [
+      "https://www.capitalvia.com/stories/sumant-moolgaokar-biography-life-story/",
+      "https://www.tata.com/newsroom/business/tata-always-tata-motors",
+      "http://www.tata.com/newsroom/heritage/80-years-tata-motors"
+     ]
+    },
+    {
+     "t": "Продолжать ввозить узлы по лицензии",
+     "res": "Сборка осталась бы зависимой от поставок и валюты; свои конструкторы появились бы позже.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "tata4",
+   "t": "Звезда снята",
+   "y": 1969,
+   "when": "y:1969",
+   "when_note": "срок соглашения истекает в 1969 году — событие, не зависящее от игрока",
+   "sc": [
+    {
+     "say": "Джамшедпур, 1969 год. 15-летнее соглашение с Daimler-Benz, начатое 1 апреля 1954 года, подходит к концу.",
+     "src": [
+      "https://www.capitalvia.com/stories/sumant-moolgaokar-biography-life-story/",
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline"
+     ],
+     "img": null
+    },
+    {
+     "say": "С решётки снимают звезду. Первая партия машин со знаком «T» выходит с завода TELCO.",
+     "src": [
+      "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee",
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline"
+     ],
+     "img": null
+    },
+    {
+     "say": "Паровозная эпоха кончается год спустя: в 1970 году завод выпускает последний паровоз. Дело теперь — грузовики.",
+     "src": [
+      "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee",
+      "https://www.capitalvia.com/stories/sumant-moolgaokar-biography-life-story/"
+     ],
+     "img": null
+    },
+    {
+     "say": "Работа рядом с немецкими инженерами подтянула стандарты TELCO. Они задают качество на десятилетия, даже после конца партнёрства в 1969 году.",
+     "src": [
+      "http://www.tata.com/newsroom/heritage/expanding-an-empire-jrd-tata"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Срок соглашения с Daimler-Benz истёк. Что дальше?",
+   "o": [
+    {
+     "t": "Закончить сотрудничество и выпускать грузовики под знаком «T»",
+     "res": "В 1969 году звезду заменили на «T»; в 1970 году ушёл последний паровоз. Стандарты немецкой поры, по словам группы, определяли качество ещё много лет.",
+     "hist": true,
+     "src": [
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline",
+      "http://www.tata.com/newsroom/heritage/tata-motors-diamond-jubilee",
+      "http://www.tata.com/newsroom/heritage/expanding-an-empire-jrd-tata"
+     ]
+    },
+    {
+     "t": "Продлить лицензию Daimler-Benz",
+     "res": "Завод сохранил бы немецкие модели и знак, но своя конструкция и независимость от лицензии появились бы позже.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "tata5",
+   "t": "Лёгкий грузовик своей конструкции",
+   "y": 1986,
+   "when": "vol:1986",
+   "when_note": "точной цифры продаж к 1986 году нет в источниках; год выпуска 407 — 21 февраля 1986",
+   "sc": [
+    {
+     "say": "1986 год. TELCO выпускает Tata 407 — первый лёгкий грузовик собственной конструкции, для доставки до последней мили.",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/tata-motors-timeline",
+      "http://www.tata.com/newsroom/heritage/80-years-tata-motors",
+      "https://en.wikipedia.org/wiki/Tata_407"
+     ],
+     "img": null
+    },
+    {
+     "say": "Для кабины TELCO покупает прессовый инструмент: оснастку грузовиков Steyr 591/691, ведущих род от Hanomag F-серии 1967 года.",
+     "src": [
+      "https://en.wikipedia.org/wiki/Tata_407"
+     ],
+     "img": null
+    },
+    {
+     "say": "Грузовик грузоподъёмностью 2,25 т оказывается лучше индо-японских соперников: Eicher-Mitsubishi, CM Toyota, Swaraj Mazda и Allwyn-Nissan.",
+     "src": [
+      "https://www.tatamotors.com/our-history-new",
+      "https://en.wikipedia.org/wiki/Tata_407"
+     ],
+     "img": null
+    },
+    {
+     "say": "К 2011 году продано более 500 000 машин «407».",
+     "src": [
+      "https://en.wikipedia.org/wiki/Tata_407"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Рынок лёгких грузовиков держат индо-японские союзы. Как войти в него?",
+   "o": [
+    {
+     "t": "Сделать лёгкий грузовик самим и купить оснастку кабины",
+     "res": "Tata 407 вышел в 1986 году и, по сведениям Tata Motors, обошёл индо-японских соперников; к 2011 году продано более 500 000 штук.",
+     "hist": true,
+     "src": [
+      "https://www.tatamotors.com/our-history-new",
+      "https://en.wikipedia.org/wiki/Tata_407"
+     ]
+    },
+    {
+     "t": "Заключить союз с японским изготовителем, как соперники",
+     "res": "Фирма получила бы готовую модель быстрее, но платила бы за лицензию и зависела бы от партнёра, как после 1954 года.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "tata6",
+   "t": "Ратан принимает дело",
+   "y": 1991,
+   "when": "y:1991",
+   "when_note": "смена власти в группе (25 марта 1991) — биография героя, от игрока не зависит",
+   "sc": [
+    {
+     "say": "25 марта 1991 года. После 53 лет во главе группы Дж. Р. Д. Тата уходит с поста председателя Tata Sons. Преемник — Ратан Тата.",
+     "src": [
+      "https://www.tata.com/about-us/tata-group-our-heritage/Our-Timeline",
+      "https://www.tata.com/about-us/tata-group-our-heritage/jrd-tata-life-timeline",
+      "https://www.tata.com/about-us/tata-group-our-heritage/tata-titans/ratan-naval-tata"
+     ],
+     "img": "wiki:JRD Tata",
+     "img_what": "портрет Дж. Р. Д. Таты (главное фото статьи)",
+     "img_year": null
+    },
+    {
+     "say": "В 1991 году TELCO, прежде делавшая грузовики, выпускает первую легковую машину — Tata Sierra, первый индийский внедорожник, разработанный и построенный в стране.",
+     "src": [
+      "https://www.tata.com/about-us/tata-group-our-heritage/Our-Timeline",
+      "https://www.tatamotors.com/our-history-new"
+     ],
+     "img": "wiki:Tata Sierra",
+     "img_what": "Tata Sierra (главное фото статьи, не проверено)",
+     "img_year": null
+    },
+    {
+     "say": "В начале 1992 года Тата на заводе в Пуне встречает Tata Estate. Три часа он пожимает руки рабочим из открытой машины. Ему только что присвоен «Бхарат ратна».",
+     "src": [
+      "https://www.indiatoday.in/india-today-insight/story/from-the-india-today-archives-1993-jrd-tata-a-gentleman-of-substance-2958252-2026-07-28"
+     ],
+     "img": null
+    },
+    {
+     "say": "29 ноября 1993 года он умирает в Женеве и, как просил, будет похоронен в Париже на кладбище Пер-Лашез.",
+     "src": [
+      "https://www.indiatoday.in/india-today-insight/story/from-the-india-today-archives-1993-jrd-tata-a-gentleman-of-substance-2958252-2026-07-28",
+      "https://www.tata.com/about-us/tata-group-our-heritage/jrd-tata-life-timeline"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Рынок открывается для иностранных инвестиций. Идти ли грузовому заводу в легковые?",
+   "o": [
+    {
+     "t": "Выпустить легковой внедорожник собственной конструкции",
+     "res": "В 1991 году вышла Tata Sierra, в 1992-м — Tata Estate; это стало началом пассажирского дела TELCO.",
+     "hist": true,
+     "src": [
+      "https://www.tata.com/about-us/tata-group-our-heritage/Our-Timeline",
+      "https://www.tata.com/newsroom/business/tata-always-tata-motors"
+     ]
+    },
+    {
+     "t": "Остаться на коммерческих машинах",
+     "res": "Фирма удержала бы свою прочную нишу грузовиков, но пришла бы на рынок легковых позже, когда его уже занимали иностранные марки.",
+     "alt": true
+    }
+   ]
+  },
+  {
+   "id": "tata7",
+   "t": "Машина для Индии",
+   "y": 1998,
+   "when": "vol:1998",
+   "when_note": "нет данных о числе проданных машин к дате; год выхода Indica — 1998",
+   "sc": [
+    {
+     "say": "Нью-Дели, 15 января 1998 года. На автосалоне в Прагати-Майдан показывают Tata Indica — первую индийскую легковую машину собственной разработки. Название — от слов «India» и «car».",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/25-years-tata-indica"
+     ],
+     "img": "wiki:Tata Indica",
+     "img_what": "Tata Indica (главное фото статьи, не проверено)",
+     "img_year": null
+    },
+    {
+     "say": "Дизайн доработан вместе с итальянской I.DE.A; коробку передач разработали в самой фирме, а 98% из 3 885 деталей сделано в Индии.",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/25-years-tata-indica"
+     ],
+     "img": null
+    },
+    {
+     "say": "В 1998 году Indica дебютирует и на автосалоне в Женеве. Ратан Тата сам ведёт первую машину с конвейера.",
+     "src": [
+      "https://www.tatamotors.com/our-history-new",
+      "https://www.tata.com/newsroom/heritage/25-years-tata-indica"
+     ],
+     "img": null
+    },
+    {
+     "say": "За восемь дней после выхода — 115 000 полностью оплаченных заказов. Через два года Indica возглавляет рынок.",
+     "src": [
+      "https://www.tata.com/newsroom/heritage/25-years-tata-indica",
+      "https://www.tatamotors.com/our-history-new"
+     ],
+     "img": null
+    }
+   ],
+   "q": "Строить легковую машину целиком в Индии или собирать из ввозных узлов?",
+   "o": [
+    {
+     "t": "Разработать и сделать машину в Индии с итальянским дизайном",
+     "res": "98% деталей Indica — индийские; за 8 дней принято 115 000 оплаченных заказов; через два года модель — первая на рынке.",
+     "hist": true,
+     "src": [
+      "https://www.tata.com/newsroom/heritage/25-years-tata-indica",
+      "https://www.tatamotors.com/our-history-new"
+     ]
+    },
+    {
+     "t": "Собирать легковую из ввозных узлов по лицензии",
+     "res": "Выпуск начался бы быстрее, но машина осталась бы зависимой от иностранного партнёра, как грузовик до 1969 года.",
+     "alt": true
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  [
+   "координаты и число рабочих завода TELCO 1954",
+   "tata.com, tatamotors.com — не названы"
+  ],
+  [
+   "капитал TELCO / цена первого грузовика 1954",
+   "tata.com, capitalvia — нет"
+  ],
+  [
+   "число проданных Tata 407 к 1986–1990 (для sold:N)",
+   "Википедия en Tata 407, tata.com — только 500 000+ к 2011"
+  ],
+  [
+   "прямая речь Дж. Р. Д. Таты о грузовиках/Indica",
+   "tata.com — слов самого Таты о них не найдено; цитаты только председателя Daimler-Benz и Мулгаокара (у Мулгаокара пересказ, дата не указана)"
+  ],
+  [
+   "кадры Commons (wk.files/file_info перегружены) — кадры даны как wiki:статья или null",
+   "wk.py"
+  ],
+  [
+   "замена ввозных деталей своими: цифры по годам",
+   "tata.com: нет; 99% к 1965 только у capitalvia со ссылкой на А. Майру"
+  ],
+  [
+   "Tata Indica: число проданных машин 1998–1999",
+   "tata.com — только 115 000 заказов"
+  ]
+ ]
+}

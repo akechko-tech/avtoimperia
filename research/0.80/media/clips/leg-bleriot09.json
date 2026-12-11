@@ -1,0 +1,120 @@
+{
+ "hero": "leg:bleriot09",
+ "y": 1909,
+ "m": 6,
+ "country": "fr",
+ "parts": {
+  "situation": [
+   {
+    "say": "Франция, июль 1909 года. 4 июля Блерио держится в воздухе 50 минут 8 секунд у Жювизи.",
+    "src": [
+     "https://maisons-champagne.com/fr/encyclopedies/berceau-mondial-de-l-aviation/avions-constructeurs/article/bleriot-xi"
+    ],
+    "img": "wiki:Blériot XI",
+    "img_what": "Blériot XI, 1910",
+    "img_year": 1910
+   },
+   {
+    "say": "Daily Mail обещает £1 000 за первый перелёт через Ла-Манш — около 38 км.",
+    "src": [
+     "https://www.france-memoire.fr/la-traversee-de-la-manche-en-avion-25-juillet-1909"
+    ],
+    "img": null
+   },
+   {
+    "say": "Мотор Anzani в 25 л. с. стоит 3 000 франков; Blériot XI летит со скоростью 76 км/ч.",
+    "src": [
+     "https://www.thisdayinaviation.com/25-july-1909",
+     "https://www.france-memoire.fr/la-traversee-de-la-manche-en-avion-25-juillet-1909"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Луи Блерио, 37 лет, разбогател на автомобильных фарах. Аэропланы разорили его в 1908 году.",
+    "src": [
+     "https://maisons-champagne.com/fr/encyclopedies/berceau-mondial-de-l-aviation/avions-constructeurs/article/bleriot-xi",
+     "https://www.arts-et-metiers.net/sites/arts-et-metiers/files/2021-10/field_media_document-3389-dp_expo_lb_v12_single_bd.pdf"
+    ],
+    "img": "wiki:Louis Blériot",
+    "img_what": "портрет Блерио"
+   },
+   {
+    "say": "Blériot XI с мотором Anzani впервые взлетел в январе 1909 года в Исси.",
+    "src": [
+     "https://www.arts-et-metiers.net/sites/arts-et-metiers/files/2021-10/field_media_document-3389-dp_expo_lb_v12_single_bd.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Соперники — Юбер Латам, первым пытавшийся пересечь Ла-Манш, и Анри Фарман.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Hubert_Latham",
+     "https://en.wikipedia.org/wiki/Henri_Farman"
+    ],
+    "img": "wiki:Hubert Latham",
+    "img_what": "портрет Латама"
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Денег нет: он продал замок Сент-Мари и часть патентов на фары за 200 000 франков.",
+    "src": [
+     "https://maisons-champagne.com/fr/encyclopedies/berceau-mondial-de-l-aviation/avions-constructeurs/article/bleriot-xi"
+    ],
+    "img": null
+   },
+   {
+    "say": "Прототип стоил от 30 000 до 100 000 золотых франков; серии нет.",
+    "src": [
+     "https://maisons-champagne.com/fr/encyclopedies/berceau-mondial-de-l-aviation/avions-constructeurs/article/bleriot-xi"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Через Ла-Манш",
+    "say": "Перелёт ради £1 000: после него придут сотни заказов, но риск — жизнь.",
+    "src": [
+     "https://www.france-memoire.fr/la-traversee-de-la-manche-en-avion-25-juillet-1909",
+     "https://maisons-champagne.com/fr/encyclopedies/berceau-mondial-de-l-aviation/avions-constructeurs/article/bleriot-xi"
+    ],
+    "img": null,
+    "hist": true
+   },
+   {
+    "t": "Неделя в Реймсе",
+    "say": "Показать машину в августе в Реймсе: призы и заказы, но без перелёта слава меньше.",
+    "src": [
+     "http://www.hydroretro.net/etudegh/semaine_aviation_champagne_1909.pdf"
+    ],
+    "img": "wiki:Grande Semaine d'Aviation de la Champagne",
+    "alt": true
+   },
+   {
+    "t": "Заказ армии",
+    "say": "Продавать государству: надёжнее, но скромнее; позже оно закажет около 100 аппаратов.",
+    "src": [
+     "https://janinetissot.fdaf.org/BLERIOT_Louis.pdf"
+    ],
+    "img": null,
+    "alt": true
+   }
+  ],
+  "ambition": {
+   "say": "Блерио хотел первым перелететь Ла-Манш и взять £1 000 газеты Daily Mail.",
+   "src": [
+    "https://www.france-memoire.fr/la-traversee-de-la-manche-en-avion-25-juillet-1909"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прайс Blériot XI 1909",
+   "passport 25-bleriot.json (не найден)"
+  ]
+ ]
+}

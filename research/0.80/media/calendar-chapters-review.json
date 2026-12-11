@@ -1,0 +1,2178 @@
+[
+ {
+  "id": "ford5",
+  "hero": "ford",
+  "kind": "firm",
+  "why": "внедрение конвейера на заводе фирмы",
+  "st": [
+   "conv"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ford60a",
+  "hero": "ford",
+  "kind": "firm",
+  "why": "новая модель V8 фирмы",
+  "st": [
+   "vol:1932"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ford60b",
+  "hero": "ford",
+  "kind": "firm",
+  "why": "конфликт с профсоюзом на своём заводе",
+  "st": [
+   "vol:1937"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ford60c",
+  "hero": "ford",
+  "kind": "firm",
+  "why": "военный заказ фирме: бомбардировщики B-24",
+  "st": [
+   "y:1942",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ford60d",
+  "hero": "ford",
+  "kind": "firm",
+  "why": "фирма теряет деньги каждый месяц, спасение дела",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "olds5",
+  "hero": "olds",
+  "kind": "firm",
+  "why": "вход фирмы в концерн, сделка",
+  "st": [
+   "vol:1908"
+  ],
+  "keep": false
+ },
+ {
+  "id": "olds60a",
+  "hero": "olds",
+  "kind": "firm",
+  "why": "легковые не продаются, кризис самой фирмы",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "benz4",
+  "hero": "benz",
+  "kind": "firm",
+  "why": "падают продажи фирмы, спор о моделях",
+  "st": [
+   "vol:1903"
+  ],
+  "keep": false
+ },
+ {
+  "id": "benz5",
+  "hero": "benz",
+  "kind": "race",
+  "why": "гоночная машина фирмы, рекорды и продажа",
+  "st": [
+   "firstRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "benz60a",
+  "hero": "benz",
+  "kind": "race",
+  "why": "гоночная программа и деньги на гонки",
+  "st": [
+   "firstRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "benz60b",
+  "hero": "benz",
+  "kind": "race",
+  "why": "возвращение фирмы в гонки, победы",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "maybach4",
+  "hero": "maybach",
+  "kind": "firm",
+  "why": "крупный заказ на 36 машин",
+  "st": [
+   "backlog"
+  ],
+  "keep": false
+ },
+ {
+  "id": "maybach60a",
+  "hero": "maybach",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1930"
+  ],
+  "keep": false
+ },
+ {
+  "id": "maybach60b",
+  "hero": "maybach",
+  "kind": "firm",
+  "why": "военный заказ фирме: моторы для танков",
+  "st": [
+   "y:1939",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "lanchester4",
+  "hero": "lanchester",
+  "kind": "firm",
+  "why": "фирма под опекой кредиторов",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "renault60a",
+  "hero": "renault",
+  "kind": "firm",
+  "why": "новая модель 4CV, объём выпуска",
+  "st": [
+   "vol:1946"
+  ],
+  "keep": false
+ },
+ {
+  "id": "renault60b",
+  "hero": "renault",
+  "kind": "firm",
+  "why": "экспорт модели, продажи за океан",
+  "st": [
+   "vol:1956"
+  ],
+  "keep": false
+ },
+ {
+  "id": "peugeot4",
+  "hero": "peugeot",
+  "kind": "bio",
+  "why": "уход героя из семейного дела",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "peugeot5",
+  "hero": "peugeot",
+  "kind": "race",
+  "why": "гоночная программа фирмы",
+  "st": [
+   "firstRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "peugeot60a",
+  "hero": "peugeot",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1935"
+  ],
+  "keep": false
+ },
+ {
+  "id": "peugeot60b",
+  "hero": "peugeot",
+  "kind": "firm",
+  "why": "новая модель и объём выпуска",
+  "st": [
+   "vol:1948"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bugatti4",
+  "hero": "bugatti",
+  "kind": "firm",
+  "why": "сделка: продажа чертежа",
+  "st": [
+   "vol:1912"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bugatti6",
+  "hero": "bugatti",
+  "kind": "race",
+  "why": "провал в гонке, гоночная программа",
+  "st": [
+   "firstRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bugatti60a",
+  "hero": "bugatti",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1937"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bugatti60b",
+  "hero": "bugatti",
+  "kind": "bio",
+  "why": "гибель сына героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "ferrari2",
+  "hero": "ferrari",
+  "kind": "bio",
+  "why": "детство героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "ferrari3",
+  "hero": "ferrari",
+  "kind": "bio",
+  "why": "смерть отца и брата героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "ferrari4",
+  "hero": "ferrari",
+  "kind": "bio",
+  "why": "болезнь и безработица героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "ferrari5",
+  "hero": "ferrari",
+  "kind": "race",
+  "why": "победа героя в гонке",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ferrari6",
+  "hero": "ferrari",
+  "kind": "race",
+  "why": "гонки, роль героя в команде",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ferrari60a",
+  "hero": "ferrari",
+  "kind": "firm",
+  "why": "первая модель с именем фирмы",
+  "st": [
+   "firstProd"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ferrari60b",
+  "hero": "ferrari",
+  "kind": "race",
+  "why": "первая победа в чемпионате",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ferrari60c",
+  "hero": "ferrari",
+  "kind": "bio",
+  "why": "смерть сына героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "agnelli4",
+  "hero": "agnelli",
+  "kind": "bio",
+  "why": "суд над героем",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "agnelli60a",
+  "hero": "agnelli",
+  "kind": "firm",
+  "why": "новая модель и завод",
+  "st": [
+   "vol:1936"
+  ],
+  "keep": false
+ },
+ {
+  "id": "agnelli60b",
+  "hero": "agnelli",
+  "kind": "firm",
+  "why": "рост фирмы, новые модели",
+  "st": [
+   "vol:1946"
+  ],
+  "keep": false
+ },
+ {
+  "id": "custom60a",
+  "hero": "custom",
+  "kind": "world",
+  "why": "мировая депрессия",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "custom60b",
+  "hero": "custom",
+  "kind": "world",
+  "why": "послевоенный мир",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "moto4",
+  "hero": "moto",
+  "kind": "firm",
+  "why": "новая продукция фирмы",
+  "st": [
+   "vol:1908"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dedion4",
+  "hero": "dedion",
+  "kind": "world",
+  "why": "первый «Тур де Франс», событие мира",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "dedion5",
+  "hero": "dedion",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1910"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dedion60a",
+  "hero": "dedion",
+  "kind": "firm",
+  "why": "фирма прекращает выпуск легковых, нет денег",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "morris4",
+  "hero": "morris",
+  "kind": "firm",
+  "why": "большой заказ по чертежам",
+  "st": [
+   "backlog"
+  ],
+  "keep": false
+ },
+ {
+  "id": "morris6",
+  "hero": "morris",
+  "kind": "firm",
+  "why": "склады полны, кризис фирмы",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "morris60a",
+  "hero": "morris",
+  "kind": "bio",
+  "why": "щедрость героя, личное",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "morris60b",
+  "hero": "morris",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1948"
+  ],
+  "keep": false
+ },
+ {
+  "id": "wanderer3",
+  "hero": "wanderer",
+  "kind": "firm",
+  "why": "строительство нового завода",
+  "st": [
+   "vol:1907"
+  ],
+  "keep": false
+ },
+ {
+  "id": "wanderer4",
+  "hero": "wanderer",
+  "kind": "firm",
+  "why": "первая машина фирмы",
+  "st": [
+   "firstProd"
+  ],
+  "keep": false
+ },
+ {
+  "id": "wanderer60a",
+  "hero": "wanderer",
+  "kind": "firm",
+  "why": "слияние в Auto Union",
+  "st": [
+   "vol:1932"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bianchi3",
+  "hero": "bianchi",
+  "kind": "race",
+  "why": "участие фирмы в гонке",
+  "st": [
+   "firstRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bianchi6",
+  "hero": "bianchi",
+  "kind": "race",
+  "why": "гоночный мотоцикл фирмы",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bianchi60a",
+  "hero": "bianchi",
+  "kind": "race",
+  "why": "победы на велосипедах фирмы",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bianchi60b",
+  "hero": "bianchi",
+  "kind": "firm",
+  "why": "возвращение фирмы в автомобили",
+  "st": [
+   "vol:1955"
+  ],
+  "keep": false
+ },
+ {
+  "id": "durant3",
+  "hero": "durant",
+  "kind": "firm",
+  "why": "слияние марок в концерн",
+  "st": [
+   "vol:1908"
+  ],
+  "keep": false
+ },
+ {
+  "id": "durant4",
+  "hero": "durant",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1911"
+  ],
+  "keep": false
+ },
+ {
+  "id": "rolls2",
+  "hero": "rolls",
+  "kind": "race",
+  "why": "пробег и состязание",
+  "st": [
+   "firstRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "rolls3",
+  "hero": "rolls",
+  "kind": "firm",
+  "why": "сделка с Ройсом, слияние дел",
+  "st": [
+   "vol:1904"
+  ],
+  "keep": false
+ },
+ {
+  "id": "rolls4",
+  "hero": "rolls",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1907"
+  ],
+  "keep": false
+ },
+ {
+  "id": "rolls5",
+  "hero": "rolls",
+  "kind": "bio",
+  "why": "гибель Роллса, мечта героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "rolls60a",
+  "hero": "rolls",
+  "kind": "firm",
+  "why": "новый авиамотор и политика фирмы",
+  "st": [
+   "vol:1933"
+  ],
+  "keep": false
+ },
+ {
+  "id": "rolls60b",
+  "hero": "rolls",
+  "kind": "firm",
+  "why": "перенос завода, новая продажа",
+  "st": [
+   "vol:1946"
+  ],
+  "keep": false
+ },
+ {
+  "id": "frese3",
+  "hero": "frese",
+  "kind": "firm",
+  "why": "первый грузовик фирмы, армейские испытания",
+  "st": [
+   "vol:1902"
+  ],
+  "keep": false
+ },
+ {
+  "id": "frese4",
+  "hero": "frese",
+  "kind": "world",
+  "why": "революция 1905 года",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "frese5",
+  "hero": "frese",
+  "kind": "firm",
+  "why": "конкуренция, предложение слияния",
+  "st": [
+   "vol:1910"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ryab2",
+  "hero": "ryabush",
+  "kind": "firm",
+  "why": "вложение фирмы в институт",
+  "st": [
+   "vol:1904"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ryab3",
+  "hero": "ryabush",
+  "kind": "firm",
+  "why": "реклама своих машин",
+  "st": [
+   "vol:1907"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ryab5",
+  "hero": "ryabush",
+  "kind": "firm",
+  "why": "военный заказ фирме: грузовики и завод АМО",
+  "st": [
+   "y:1916",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ryab6",
+  "hero": "ryabush",
+  "kind": "world",
+  "why": "революция 1917 года",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "mel3",
+  "hero": "meller",
+  "kind": "air",
+  "why": "строить ли аэропланы, заказы авиаторов",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "mel4",
+  "hero": "meller",
+  "kind": "firm",
+  "why": "слава и продажи фирмы",
+  "st": [
+   "vol:1913"
+  ],
+  "keep": false
+ },
+ {
+  "id": "air4",
+  "hero": "air",
+  "kind": "air",
+  "why": "военный конкурс аэропланов",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "air6",
+  "hero": "air",
+  "kind": "air",
+  "why": "авиазавод и война",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "air8",
+  "hero": "air",
+  "kind": "world",
+  "why": "перелёт Линдберга и авиабум",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "air9",
+  "hero": "air",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "bl2",
+  "hero": "bleriot",
+  "kind": "air",
+  "why": "продажа аэропланов после перелёта",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bl3",
+  "hero": "bleriot",
+  "kind": "air",
+  "why": "лётная школа фирмы",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bl4",
+  "hero": "bleriot",
+  "kind": "air",
+  "why": "доработка проданных аэропланов",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bl5",
+  "hero": "bleriot",
+  "kind": "air",
+  "why": "покупка фирмы, сделка",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bl6",
+  "hero": "bleriot",
+  "kind": "air",
+  "why": "военный заказ: SPAD",
+  "st": [
+   "y:1916",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bl8",
+  "hero": "bleriot",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "bl60a",
+  "hero": "bleriot",
+  "kind": "bio",
+  "why": "смерть героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "fa2",
+  "hero": "farman",
+  "kind": "air",
+  "why": "авиационная неделя, состязание",
+  "st": [
+   "airRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "fa3",
+  "hero": "farman",
+  "kind": "air",
+  "why": "объединение фирмы братьев",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "fa5",
+  "hero": "farman",
+  "kind": "air",
+  "why": "пассажирская линия и аэроплан",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "fa6",
+  "hero": "farman",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "fa60a",
+  "hero": "farman",
+  "kind": "world",
+  "why": "национализация авиазаводов, закон",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "vo2",
+  "hero": "voisin",
+  "kind": "air",
+  "why": "заказчики недовольны, продажи",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "vo3",
+  "hero": "voisin",
+  "kind": "bio",
+  "why": "гибель брата героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "vo4",
+  "hero": "voisin",
+  "kind": "air",
+  "why": "военный заказ: бомбардировщики",
+  "st": [
+   "y:1914",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "vo6",
+  "hero": "voisin",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "vo60a",
+  "hero": "voisin",
+  "kind": "firm",
+  "why": "фирма переходит на автомобили",
+  "st": [
+   "vol:1934"
+  ],
+  "keep": false
+ },
+ {
+  "id": "wr2",
+  "hero": "wright",
+  "kind": "air",
+  "why": "показательные полёты во Франции",
+  "st": [
+   "airRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "wr3",
+  "hero": "wright",
+  "kind": "air",
+  "why": "армейские испытания аэроплана",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "wr4",
+  "hero": "wright",
+  "kind": "air",
+  "why": "защита патентов фирмы",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "wr5",
+  "hero": "wright",
+  "kind": "bio",
+  "why": "смерть героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "wr6",
+  "hero": "wright",
+  "kind": "air",
+  "why": "военный заказ и патентный пул",
+  "st": [
+   "y:1917",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "wr7",
+  "hero": "wright",
+  "kind": "bio",
+  "why": "судьба героя и «Флайера»",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "wr60a",
+  "hero": "wright",
+  "kind": "air",
+  "why": "военные моторы фирмы",
+  "st": [
+   "y:1941",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "cu2",
+  "hero": "curtiss",
+  "kind": "air",
+  "why": "авиационная неделя",
+  "st": [
+   "airRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "cu3",
+  "hero": "curtiss",
+  "kind": "air",
+  "why": "флотские заказы на аэропланы",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "cu4",
+  "hero": "curtiss",
+  "kind": "air",
+  "why": "заказ на летающую лодку",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "cu6",
+  "hero": "curtiss",
+  "kind": "air",
+  "why": "флотские летающие лодки",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "cu7",
+  "hero": "curtiss",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "cu60a",
+  "hero": "curtiss",
+  "kind": "air",
+  "why": "военный заказ: P-40",
+  "st": [
+   "y:1938",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "fo2",
+  "hero": "fokker",
+  "kind": "air",
+  "why": "военная машина фирмы",
+  "st": [
+   "y:1915",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "fo3",
+  "hero": "fokker",
+  "kind": "air",
+  "why": "военный заказ: D.VII",
+  "st": [
+   "y:1918",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "fo4",
+  "hero": "fokker",
+  "kind": "world",
+  "why": "Версальский договор, запрет",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "fo5",
+  "hero": "fokker",
+  "kind": "air",
+  "why": "пассажирский лайнер фирмы",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "fo6",
+  "hero": "fokker",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "fo60a",
+  "hero": "fokker",
+  "kind": "air",
+  "why": "истребители для армий",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ju2",
+  "hero": "junkers",
+  "kind": "air",
+  "why": "армейские заказы",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ju3",
+  "hero": "junkers",
+  "kind": "air",
+  "why": "объединение по требованию инспекции",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ju4",
+  "hero": "junkers",
+  "kind": "air",
+  "why": "продажа пассажирского аэроплана",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ju5",
+  "hero": "junkers",
+  "kind": "air",
+  "why": "авиалиния фирмы",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ju6",
+  "hero": "junkers",
+  "kind": "air",
+  "why": "трансатлантический перелёт",
+  "st": [
+   "airRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ju7",
+  "hero": "junkers",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "ju60a",
+  "hero": "junkers",
+  "kind": "air",
+  "why": "массовая модель авиалиний",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "so2",
+  "hero": "sopwith",
+  "kind": "air",
+  "why": "скоростной биплан и Кубок Шнейдера",
+  "st": [
+   "airRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "so3",
+  "hero": "sopwith",
+  "kind": "air",
+  "why": "военный заказ",
+  "st": [
+   "y:1916",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "so4",
+  "hero": "sopwith",
+  "kind": "air",
+  "why": "перелёт через Атлантику",
+  "st": [
+   "airRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "so5",
+  "hero": "sopwith",
+  "kind": "air",
+  "why": "налог, фирма в кризисе",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "so6",
+  "hero": "sopwith",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "so60a",
+  "hero": "sopwith",
+  "kind": "air",
+  "why": "заказ ВВС",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "so60b",
+  "hero": "sopwith",
+  "kind": "air",
+  "why": "военный истребитель, рекорд",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dh2",
+  "hero": "dehav",
+  "kind": "air",
+  "why": "военный конкурс",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dh3",
+  "hero": "dehav",
+  "kind": "air",
+  "why": "военный заказ",
+  "st": [
+   "y:1915",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dh4",
+  "hero": "dehav",
+  "kind": "air",
+  "why": "пассажирский рейс",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dh5",
+  "hero": "dehav",
+  "kind": "air",
+  "why": "новая фирма, продажи",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dh6",
+  "hero": "dehav",
+  "kind": "air",
+  "why": "массовая лёгкая модель",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dh7",
+  "hero": "dehav",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "dh60a",
+  "hero": "dehav",
+  "kind": "air",
+  "why": "военный заказ: «Москито»",
+  "st": [
+   "y:1940",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dh60b",
+  "hero": "dehav",
+  "kind": "air",
+  "why": "авария лайнера, проданные машины",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ca2",
+  "hero": "caproni",
+  "kind": "air",
+  "why": "бомбардировщик для армий",
+  "st": [
+   "y:1914",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ca4",
+  "hero": "caproni",
+  "kind": "air",
+  "why": "пассажирская лодка, катастрофа",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ca5",
+  "hero": "caproni",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "ca60a",
+  "hero": "caproni",
+  "kind": "air",
+  "why": "концерн и военные заказы",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "si2",
+  "hero": "sikorsky",
+  "kind": "air",
+  "why": "военный конкурс, предложение завода",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "si3",
+  "hero": "sikorsky",
+  "kind": "air",
+  "why": "новая большая машина",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "si4",
+  "hero": "sikorsky",
+  "kind": "air",
+  "why": "военный заказ: «Муромец»",
+  "st": [
+   "y:1914",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "si5",
+  "hero": "sikorsky",
+  "kind": "air",
+  "why": "военные эскадры",
+  "st": [
+   "y:1915",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "si6",
+  "hero": "sikorsky",
+  "kind": "bio",
+  "why": "эмиграция героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "si7",
+  "hero": "sikorsky",
+  "kind": "air",
+  "why": "новая фирма без денег",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "si8",
+  "hero": "sikorsky",
+  "kind": "world",
+  "why": "биржевой крах 1929",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "si60a",
+  "hero": "sikorsky",
+  "kind": "air",
+  "why": "пассажирские лодки для авиалиний",
+  "st": [
+   "airSold"
+  ],
+  "keep": false
+ },
+ {
+  "id": "si60b",
+  "hero": "sikorsky",
+  "kind": "air",
+  "why": "военный заказ: вертолёт",
+  "st": [
+   "y:1942",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ga2",
+  "hero": "gakkel",
+  "kind": "air",
+  "why": "военный конкурс",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ga3",
+  "hero": "gakkel",
+  "kind": "air",
+  "why": "пожар и убытки фирмы",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ga4",
+  "hero": "gakkel",
+  "kind": "air",
+  "why": "военные заказы",
+  "st": [
+   "y:1915",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ga5",
+  "hero": "gakkel",
+  "kind": "bio",
+  "why": "смена занятия героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "gr2",
+  "hero": "grigorovich",
+  "kind": "air",
+  "why": "флотские заказы",
+  "st": [
+   "y:1915",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "gr3",
+  "hero": "grigorovich",
+  "kind": "air",
+  "why": "флотские заказы",
+  "st": [
+   "y:1916",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "gr4",
+  "hero": "grigorovich",
+  "kind": "world",
+  "why": "революция 1917 года",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "gr5",
+  "hero": "grigorovich",
+  "kind": "air",
+  "why": "военный заказ ВВС",
+  "st": [
+   "airMil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "gr6",
+  "hero": "grigorovich",
+  "kind": "bio",
+  "why": "арест героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "packard2",
+  "hero": "packard",
+  "kind": "firm",
+  "why": "вход инвестора, развитие фирмы",
+  "st": [
+   "vol:1902"
+  ],
+  "keep": false
+ },
+ {
+  "id": "packard3",
+  "hero": "packard",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1915"
+  ],
+  "keep": false
+ },
+ {
+  "id": "packard4",
+  "hero": "packard",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1935"
+  ],
+  "keep": false
+ },
+ {
+  "id": "packard5",
+  "hero": "packard",
+  "kind": "firm",
+  "why": "военный заказ: моторы «Мерлин»",
+  "st": [
+   "y:1941",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "leland2",
+  "hero": "leland",
+  "kind": "firm",
+  "why": "состязание и слава фирмы",
+  "st": [
+   "vol:1908"
+  ],
+  "keep": false
+ },
+ {
+  "id": "leland3",
+  "hero": "leland",
+  "kind": "firm",
+  "why": "сделка о продаже фирмы",
+  "st": [
+   "vol:1909"
+  ],
+  "keep": false
+ },
+ {
+  "id": "leland4",
+  "hero": "leland",
+  "kind": "firm",
+  "why": "новое изобретение фирмы",
+  "st": [
+   "vol:1912"
+  ],
+  "keep": false
+ },
+ {
+  "id": "leland5",
+  "hero": "leland",
+  "kind": "firm",
+  "why": "военный заказ: моторы «Либерти»",
+  "st": [
+   "y:1917",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "leland6",
+  "hero": "leland",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1930"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dodge2",
+  "hero": "dodge",
+  "kind": "firm",
+  "why": "армейский заказ на машины",
+  "st": [
+   "y:1916",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dodge3",
+  "hero": "dodge",
+  "kind": "firm",
+  "why": "спор с Фордом о дивидендах",
+  "st": [
+   "vol:1916"
+  ],
+  "keep": false
+ },
+ {
+  "id": "dodge4",
+  "hero": "dodge",
+  "kind": "bio",
+  "why": "смерть братьев",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "dodge5",
+  "hero": "dodge",
+  "kind": "firm",
+  "why": "армейский заказ на машины",
+  "st": [
+   "y:1941",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "nash2",
+  "hero": "nash",
+  "kind": "world",
+  "why": "мировая депрессия",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "nash3",
+  "hero": "nash",
+  "kind": "firm",
+  "why": "новинка фирмы",
+  "st": [
+   "vol:1938"
+  ],
+  "keep": false
+ },
+ {
+  "id": "nash4",
+  "hero": "nash",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1950"
+  ],
+  "keep": false
+ },
+ {
+  "id": "chrysler2",
+  "hero": "chrysler",
+  "kind": "firm",
+  "why": "покупка другой фирмы",
+  "st": [
+   "vol:1928"
+  ],
+  "keep": false
+ },
+ {
+  "id": "chrysler3",
+  "hero": "chrysler",
+  "kind": "bio",
+  "why": "личное дело героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "chrysler4",
+  "hero": "chrysler",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1934"
+  ],
+  "keep": false
+ },
+ {
+  "id": "chrysler5",
+  "hero": "chrysler",
+  "kind": "firm",
+  "why": "военный заказ: танки",
+  "st": [
+   "y:1940",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "opel2",
+  "hero": "opel",
+  "kind": "firm",
+  "why": "новый завод после пожара",
+  "st": [
+   "vol:1911"
+  ],
+  "keep": false
+ },
+ {
+  "id": "opel3",
+  "hero": "opel",
+  "kind": "firm",
+  "why": "первый конвейер фирмы",
+  "st": [
+   "conv"
+  ],
+  "keep": false
+ },
+ {
+  "id": "opel4",
+  "hero": "opel",
+  "kind": "firm",
+  "why": "сделка о продаже фирмы",
+  "st": [
+   "vol:1929"
+  ],
+  "keep": false
+ },
+ {
+  "id": "opel5",
+  "hero": "opel",
+  "kind": "firm",
+  "why": "восстановление и новые модели",
+  "st": [
+   "vol:1946"
+  ],
+  "keep": false
+ },
+ {
+  "id": "horch2",
+  "hero": "horch",
+  "kind": "firm",
+  "why": "новая фирма героя",
+  "st": [
+   "vol:1909"
+  ],
+  "keep": false
+ },
+ {
+  "id": "horch3",
+  "hero": "horch",
+  "kind": "race",
+  "why": "гонки фирмы",
+  "st": [
+   "firstRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "horch4",
+  "hero": "horch",
+  "kind": "firm",
+  "why": "слияние в Auto Union",
+  "st": [
+   "vol:1932"
+  ],
+  "keep": false
+ },
+ {
+  "id": "austin3",
+  "hero": "austin",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1922"
+  ],
+  "keep": false
+ },
+ {
+  "id": "austin4",
+  "hero": "austin",
+  "kind": "bio",
+  "why": "титул и судьба героя",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "merosi2",
+  "hero": "merosi",
+  "kind": "firm",
+  "why": "военные заказы фирме",
+  "st": [
+   "y:1915",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "merosi3",
+  "hero": "merosi",
+  "kind": "race",
+  "why": "победа в гонке",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "merosi4",
+  "hero": "merosi",
+  "kind": "race",
+  "why": "гонки фирмы",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "merosi5",
+  "hero": "merosi",
+  "kind": "race",
+  "why": "чемпионский титул",
+  "st": [
+   "king"
+  ],
+  "keep": false
+ },
+ {
+  "id": "citroen2",
+  "hero": "citroen",
+  "kind": "firm",
+  "why": "рейды фирмы, вложения",
+  "st": [
+   "vol:1924"
+  ],
+  "keep": false
+ },
+ {
+  "id": "citroen3",
+  "hero": "citroen",
+  "kind": "firm",
+  "why": "рейды фирмы, вложения",
+  "st": [
+   "vol:1931"
+  ],
+  "keep": false
+ },
+ {
+  "id": "citroen4",
+  "hero": "citroen",
+  "kind": "firm",
+  "why": "не хватает денег на новую модель",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "citroen5",
+  "hero": "citroen",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1948"
+  ],
+  "keep": false
+ },
+ {
+  "id": "erikson2",
+  "hero": "erikson",
+  "kind": "firm",
+  "why": "рост дела, грузовик",
+  "st": [
+   "vol:1902"
+  ],
+  "keep": false
+ },
+ {
+  "id": "erikson3",
+  "hero": "erikson",
+  "kind": "firm",
+  "why": "слияние фирм",
+  "st": [
+   "vol:1911"
+  ],
+  "keep": false
+ },
+ {
+  "id": "erikson4",
+  "hero": "erikson",
+  "kind": "firm",
+  "why": "новый мотор фирмы",
+  "st": [
+   "vol:1936"
+  ],
+  "keep": false
+ },
+ {
+  "id": "volvo2",
+  "hero": "volvo",
+  "kind": "firm",
+  "why": "грузовик спасает фирму",
+  "st": [
+   "vol:1928"
+  ],
+  "keep": false
+ },
+ {
+  "id": "volvo3",
+  "hero": "volvo",
+  "kind": "firm",
+  "why": "заказов больше, чем успевает завод",
+  "st": [
+   "backlog"
+  ],
+  "keep": false
+ },
+ {
+  "id": "volvo4",
+  "hero": "volvo",
+  "kind": "firm",
+  "why": "изобретение фирмы",
+  "st": [
+   "vol:1959"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ledwinka2",
+  "hero": "ledwinka",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1923"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ledwinka3",
+  "hero": "ledwinka",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1934"
+  ],
+  "keep": false
+ },
+ {
+  "id": "ledwinka4",
+  "hero": "ledwinka",
+  "kind": "world",
+  "why": "национализация, плановая экономика",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "hashimoto2",
+  "hero": "hashimoto",
+  "kind": "firm",
+  "why": "армейская субсидия, военные заказы",
+  "st": [
+   "y:1918",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "hashimoto3",
+  "hero": "hashimoto",
+  "kind": "firm",
+  "why": "конвейер на заводе фирмы",
+  "st": [
+   "conv"
+  ],
+  "keep": false
+ },
+ {
+  "id": "hashimoto4",
+  "hero": "hashimoto",
+  "kind": "firm",
+  "why": "соглашение фирмы с партнёром",
+  "st": [
+   "vol:1952"
+  ],
+  "keep": false
+ },
+ {
+  "id": "toyoda2",
+  "hero": "toyoda",
+  "kind": "firm",
+  "why": "новый завод фирмы",
+  "st": [
+   "vol:1938"
+  ],
+  "keep": false
+ },
+ {
+  "id": "toyoda3",
+  "hero": "toyoda",
+  "kind": "firm",
+  "why": "кризис фирмы и забастовка",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "toyoda4",
+  "hero": "toyoda",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1955"
+  ],
+  "keep": false
+ },
+ {
+  "id": "hendee2",
+  "hero": "hendee",
+  "kind": "race",
+  "why": "победа в гонке",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "hendee3",
+  "hero": "hendee",
+  "kind": "firm",
+  "why": "армейский заказ на мотоциклы",
+  "st": [
+   "y:1917",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "hendee4",
+  "hero": "hendee",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1920"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bettmann3",
+  "hero": "bettmann",
+  "kind": "firm",
+  "why": "новая модель, конкурентная борьба фирмы",
+  "st": [
+   "vol:1936"
+  ],
+  "keep": false
+ },
+ {
+  "id": "bettmann4",
+  "hero": "bettmann",
+  "kind": "world",
+  "why": "бомбардировка Ковентри, война",
+  "st": null,
+  "keep": true
+ },
+ {
+  "id": "harley2",
+  "hero": "harley",
+  "kind": "firm",
+  "why": "армейский заказ",
+  "st": [
+   "y:1917",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "harley3",
+  "hero": "harley",
+  "kind": "firm",
+  "why": "выпуск падает, фирма в кризисе",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "harley4",
+  "hero": "harley",
+  "kind": "firm",
+  "why": "армейский заказ на мотоциклы",
+  "st": [
+   "y:1941",
+   "mil"
+  ],
+  "keep": false
+ },
+ {
+  "id": "laurin2",
+  "hero": "laurin",
+  "kind": "firm",
+  "why": "первая модель автомобиля",
+  "st": [
+   "firstProd"
+  ],
+  "keep": false
+ },
+ {
+  "id": "laurin3",
+  "hero": "laurin",
+  "kind": "firm",
+  "why": "нет денег после пожара, слияние",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "laurin4",
+  "hero": "laurin",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1934"
+  ],
+  "keep": false
+ },
+ {
+  "id": "janecek2",
+  "hero": "janecek",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1932"
+  ],
+  "keep": false
+ },
+ {
+  "id": "janecek3",
+  "hero": "janecek",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1946"
+  ],
+  "keep": false
+ },
+ {
+  "id": "janecek4",
+  "hero": "janecek",
+  "kind": "race",
+  "why": "победа в соревнованиях",
+  "st": [
+   "firstWin"
+  ],
+  "keep": false
+ },
+ {
+  "id": "honda2",
+  "hero": "honda",
+  "kind": "race",
+  "why": "выход фирмы на гонки",
+  "st": [
+   "firstRace"
+  ],
+  "keep": false
+ },
+ {
+  "id": "honda3",
+  "hero": "honda",
+  "kind": "firm",
+  "why": "кризис фирмы, долги",
+  "st": [
+   "cashLow"
+  ],
+  "keep": false
+ },
+ {
+  "id": "honda4",
+  "hero": "honda",
+  "kind": "firm",
+  "why": "новая модель фирмы",
+  "st": [
+   "vol:1958"
+  ],
+  "keep": false
+ }
+]

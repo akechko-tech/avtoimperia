@@ -1,0 +1,129 @@
+{
+ "hero": "austin",
+ "y": 1906,
+ "m": 0,
+ "country": "uk",
+ "parts": {
+  "situation": [
+   {
+    "say": "Бирмингем, январь 1906 года. В Британии 31 129 легковых машин и 34 706 мотоциклов (июнь 1905).",
+    "src": [
+     "https://www.gracesguide.co.uk/1905_Automotive_Facts_and_Figures"
+    ],
+    "img": null
+   },
+   {
+    "say": "Закон 1903 года: предел 20 миль/ч (32 км/ч), в тесных местах — 10; за водителями следит полиция.",
+    "src": [
+     "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Motor_Vehicles"
+    ],
+    "img": null
+   },
+   {
+    "say": "В 1905-м ввезли 5 622 машины, вывезли 1 079. «Уолсли» — крупнейший британский автозавод.",
+    "src": [
+     "https://www.gracesguide.co.uk/1905_Automotive_Facts_and_Figures",
+     "https://en.wikipedia.org/wiki/Longbridge_plant"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Герберт Остин, 39 лет, четыре года вёл «Уолсли»; в 1905-м поссорился с Виккерсами и ушёл.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Longbridge_plant",
+     "http://www.gracesguide.co.uk/Austin"
+    ],
+    "img": "wiki:Herbert Austin, 1st Baron Austin",
+    "img_what": "главное фото статьи en.wikipedia «Herbert Austin, 1st Baron Austin» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "say": "С ним ушли мастера Хэнкок, Дэвидж и Хауитт; деньги дают друзья — Кайзер и Дю Кро.",
+    "src": [
+     "http://www.gracesguide.co.uk/Austin",
+     "https://en.wikipedia.org/wiki/Longbridge_plant"
+    ],
+    "img": null
+   },
+   {
+    "say": "Фабрика в Лонгбридже — заброшенная типография; покупка 22 января 1906-го за 7 500 фунтов.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Longbridge_plant"
+    ],
+    "note": "Цена: 7 500 (Wikipedia Longbridge) и 7 750 (austinmotorcompany.com).",
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "На выставке в Олимпии (ноябрь 1905) он показал только чертежи и собрал заказы.",
+    "src": [
+     "https://motorarkiv.dk/brochurer/SLY305-201a24060410531.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "К концу марта нужна машина 25/30 л.с. за 650 фунтов; денег не хватит — понадобится второй хозяин.",
+    "src": [
+     "https://motorarkiv.dk/brochurer/SLY305-201a24060410531.pdf",
+     "https://www.aviationarchives.uk/Portal/AAAI/en-GB/RecordView/Index/1131168"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Дорогой «Остин» 25/30",
+    "say": "Класс люкс: 25/30 л.с., цепной привод, 650 фунтов. Высокая цена — риск для нового завода.",
+    "hist": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/Longbridge_plant",
+     "https://motorarkiv.dk/brochurer/SLY305-201a24060410531.pdf"
+    ],
+    "img": "wiki:Austin 25/30",
+    "img_what": "главное фото статьи en.wikipedia «Austin 25/30» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "t": "Младшая 15/20",
+    "say": "Младшая 15/20 л.с. с карданом: шире рынок, но тоньше прибыль.",
+    "alt": true,
+    "src": [
+     "https://www.gracesguide.co.uk/Austin:_Cars"
+    ],
+    "img": null
+   },
+   {
+    "t": "Остаться в «Уолсли»",
+    "say": "Не уходить от Виккерсов: стабильная должность, но без своей конструкции.",
+    "alt": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/Longbridge_plant"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Остин хотел строить машины высшего класса под своим именем, с гарантией материалов и сборки.",
+   "src": [
+    "https://motorarkiv.dk/brochurer/SLY305-201a24060410531.pdf",
+    "https://en.wikipedia.org/wiki/Longbridge_plant"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "Прямая речь Герберта Остина 1905–1906 годов",
+   "Parallel Search: не найдена в прочитанных страницах"
+  ],
+  [
+   "Капитал Остина: 37 000 фунтов (паспорт игры) против 20 000 (austinmotorcompany.com)",
+   "спор источников, в подписи не используется"
+  ],
+  [
+   "Кадры Commons для всех кадров, кроме отмеченных wiki:",
+   "очередь wk.py перегружена; по поправке основного чата — img:null, подберёт отдельный помощник"
+  ]
+ ]
+}

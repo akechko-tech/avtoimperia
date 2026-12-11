@@ -1,0 +1,108 @@
+{
+ "hero": "custom1895",
+ "y": 1895,
+ "m": 0,
+ "country": null,
+ "note": "клип старта 1895 года («своего героя» и героев при старте 1895): заря автомобиля, без соперников-гигантов; написан основным чатом медиа-сессии",
+ "parts": {
+  "situation": [
+   {
+    "say": "1895 год. Автомобиль — диковинка: его делают поштучно в мастерских Франции и Германии.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Paris%E2%80%93Bordeaux%E2%80%93Paris",
+     "https://en.wikipedia.org/wiki/Benz_Velo"
+    ],
+    "img": "wiki:Benz Patent-Motorwagen"
+   },
+   {
+    "say": "В июне Эмиль Левассор проехал 1 178 километров от Парижа до Бордо и обратно за 48 часов 48 минут.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Paris%E2%80%93Bordeaux%E2%80%93Paris"
+    ],
+    "img": "wiki:Paris–Bordeaux–Paris"
+   },
+   {
+    "say": "В Британии машину по закону водят трое, а за городом — не быстрее четырёх миль в час.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Locomotive_Acts"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Вы — хозяин небольшой мастерской: несколько рабочих, станки, первая машина.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Paris%E2%80%93Bordeaux%E2%80%93Paris"
+    ],
+    "img": null
+   },
+   {
+    "say": "«Панар и Левассор» в Париже ставят мотор впереди, под капот. Мотор у них — по лицензии Даймлера.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Panhard",
+     "https://en.wikipedia.org/wiki/Locomotives_on_Highways_Act_1896"
+    ],
+    "img": "wiki:Émile Levassor"
+   },
+   {
+    "say": "«Пежо» гонит машины к финишу тремя экипажами; в Мангейме Бенц строит лёгкий «Вело».",
+    "src": [
+     "https://en.wikipedia.org/wiki/Paris%E2%80%93Bordeaux%E2%80%93Paris",
+     "https://en.wikipedia.org/wiki/Benz_Velo"
+    ],
+    "img": "wiki:Carl Benz"
+   },
+   {
+    "say": "Де Дион и Бутон готовят мотор в 137 кубиков на 2 000 оборотов в минуту.",
+    "src": [
+     "https://en.wikipedia.org/wiki/De_Dion-Bouton"
+    ],
+    "img": "wiki:De Dion-Bouton"
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Дороги — для телег. Мотор капризен, шины рвутся: Мишлен на «Молнии» не уложился в срок.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Paris%E2%80%93Bordeaux%E2%80%93Paris"
+    ],
+    "img": null
+   },
+   {
+    "say": "Покупатель — богатый любитель. Ему надо доказать, что машина доедет.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Paris%E2%80%93Bordeaux%E2%80%93Paris"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Гонки как реклама",
+    "say": "Как Левассор: победа на дороге продаёт лучше объявлений. Риск — дорогие поломки.",
+    "hist": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/Paris%E2%80%93Bordeaux%E2%80%93Paris"
+    ],
+    "img": null
+   },
+   {
+    "t": "Моторы для других",
+    "say": "Как Де Дион: продавать моторы тем, кто строит машины. Риск — чужая слава.",
+    "src": [
+     "https://en.wikipedia.org/wiki/De_Dion-Bouton"
+    ],
+    "img": null
+   },
+   {
+    "t": "Прочная машина для дела",
+    "say": "Не скорость, а надёжность — для врачей и торговцев. Риск — медленный рост.",
+    "alt": true,
+    "src": [],
+    "img": null
+   }
+  ],
+  "ambition": null
+ }
+}

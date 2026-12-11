@@ -1,0 +1,124 @@
+{
+  "hero": "lanchester",
+  "y": 1895,
+  "m": 0,
+  "country": "uk",
+  "parts": {
+    "situation": [
+      {
+        "say": "Бирмингем, январь 1895 года. Впереди самоходной повозки идёт человек; скорость — 4 мили (6 км) в час.",
+        "src": [
+          "https://api.parliament.uk/historic-hansard/commons/1896/jun/30/locomotives-on-highways-bill",
+          "https://nationalmotormuseum.org.uk/story-of-motoring/motoring-topics/london-to-brighton-veteran-car-run"
+        ],
+        "img": null,
+        "note": "4 мили в час = около 6,4 км/ч; 2 мили = около 3,2 км/ч; человек шёл впереди на 20 ярдов (около 18 м) — по закону 1878 года без флага"
+      },
+      {
+        "say": "Британские машины — единицы в частных мастерских; Бенца и «Панара» ввозят из-за границы.",
+        "src": [
+          "https://nationalmotormuseum.org.uk/story-of-motoring/motoring-topics/london-to-brighton-veteran-car-run",
+          "https://www.ebsco.com/research-starters/history/frederick-william-lanchester"
+        ],
+        "img": null
+      }
+    ],
+    "who": [
+      {
+        "say": "Фредерик Ланчестер, 26 лет, инженер. Работал в «Форвард Газ Энджин», теперь — своя мастерская.",
+        "src": [
+          "https://www.gracesguide.co.uk/Frederick_William_Lanchester",
+          "https://discovery.nationalarchives.gov.uk/details/r/616a3dd3-360b-4d20-affb-a45615c07d7f"
+        ],
+        "img": null,
+        "note": "родился 23.10.1868 — в январе 1895 ему 26 лет (Britannica)"
+      },
+      {
+        "say": "Брат Джордж — инженер, Фрэнк позже станет секретарём фирмы. Деньги даёт синдикат Уитфилдов.",
+        "src": [
+          "https://discovery.nationalarchives.gov.uk/details/r/616a3dd3-360b-4d20-affb-a45615c07d7f",
+          "https://www.gracesguide.co.uk/Frederick_William_Lanchester",
+          "https://www.gracesguide.co.uk/Lanchester_Engine_Co"
+        ],
+        "img": null,
+        "note": "источники расходятся: паспорт героя — братья Пью (Pugh, Rudge-Whitworth); Graces Guide — синдикат Уитфилдов в 1894–1895 годах, Пью — директора с 1899 года; взято по Graces Guide"
+      },
+      {
+        "say": "Соперники — континентальные заводы; в Англии их модели копируют или переделывают.",
+        "src": [
+          "https://www.ebsco.com/research-starters/history/frederick-william-lanchester"
+        ],
+        "img": null
+      }
+    ],
+    "challenge": [
+      {
+        "say": "Норма — карета с мотором вместо лошади. Ланчестер хочет иначе, и это дороже.",
+        "src": [
+          "https://www.ebsco.com/research-starters/history/frederick-william-lanchester"
+        ],
+        "img": null
+      },
+      {
+        "say": "Первая машина слабая: на подъёмах её подталкивают. Мотор перестраивают полтора года.",
+        "src": [
+          "https://www.ebsco.com/research-starters/history/frederick-william-lanchester"
+        ],
+        "img": null
+      }
+    ],
+    "paths": [
+      {
+        "t": "Машина с нуля",
+        "say": "Как было: проект целиком, своё зажигание и коробка. Плюс — оригинальность. Риск — долго и дорого.",
+        "hist": true,
+        "src": [
+          "https://www.ebsco.com/research-starters/history/frederick-william-lanchester",
+          "https://discovery.nationalarchives.gov.uk/details/r/616a3dd3-360b-4d20-affb-a45615c07d7f"
+        ],
+        "img": null
+      },
+      {
+        "t": "Копия континентальной",
+        "say": "Повторить Бенца или «Панар». Плюс — готовый образец. Риск — идти вторым.",
+        "alt": true,
+        "src": [
+          "https://www.ebsco.com/research-starters/history/frederick-william-lanchester",
+          "https://nationalmotormuseum.org.uk/story-of-motoring/motoring-topics/london-to-brighton-veteran-car-run"
+        ],
+        "img": null
+      },
+      {
+        "t": "Моторы по заказу",
+        "say": "Брать заказы на моторы и лодки. Плюс — деньги сейчас. Риск — автомобиль не появится.",
+        "alt": true,
+        "src": [
+          "https://www.gracesguide.co.uk/Frederick_William_Lanchester"
+        ],
+        "img": null
+      }
+    ],
+    "ambition": {
+      "say": "Ланчестер хотел автомобиль как единое целое — вокруг водителя, а не «карету без лошади».",
+      "src": [
+        "https://www.ebsco.com/research-starters/history/frederick-william-lanchester",
+        "https://discovery.nationalarchives.gov.uk/details/r/616a3dd3-360b-4d20-affb-a45615c07d7f"
+      ],
+      "img": null
+    }
+  },
+  "not_found": [
+    [
+      "подлинная цитата Ланчестера о цели 1895 года",
+      "Parallel Search: EBSCO, Britannica, Graces Guide, National Archives — цитаты нет"
+    ],
+    [
+      "число автомобилей в Британии на январь 1895 года; цена машины",
+      "Parallel Search — есть только «14–15 к концу 1895»"
+    ],
+    [
+      "размер вклада синдиката в 1895 году",
+      "Graces Guide, паспорт героя — суммы нет"
+    ]
+  ]
+}

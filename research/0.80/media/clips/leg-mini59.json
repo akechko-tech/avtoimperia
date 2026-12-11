@@ -1,0 +1,123 @@
+{
+ "hero": "leg:mini59",
+ "y": 1959,
+ "m": 7,
+ "country": "uk",
+ "parts": {
+  "situation": [
+   {
+    "say": "Британия, август 1959 года. После Суэцкого кризиса 1956 года бензин дорог, в моде малые «пузыри».",
+    "src": [
+     "https://www.hagerty.co.uk/articles/the-full-english-1959-mini",
+     "https://en.wikipedia.org/wiki/Suez_Crisis"
+    ],
+    "img": "wiki:Suez Crisis",
+    "img_what": "Порт-Саид, 1956",
+    "img_year": 1956
+   },
+   {
+    "say": "Нижний класс: Ford Popular за £494, Anglia 105E за £610; в 1959 году вышел Triumph Herald.",
+    "src": [
+     "https://www.hagerty.co.uk/articles/the-full-english-1959-mini"
+    ],
+    "img": "wiki:Ford Anglia",
+    "img_what": "Ford Anglia 105E, 1960",
+    "img_year": 1960
+   },
+   {
+    "say": "Первый Mini сошёл с конвейера Longbridge 4 апреля; продажи начнутся 26 августа.",
+    "src": [
+     "https://www.press.bmwgroup.com/ireland/article/detail/T0300116EN/1959-%E2%80%93-2019-sixty-years-of-mini"
+    ],
+    "img": "wiki:Mini",
+    "img_what": "Morris Mini-Minor, 1959",
+    "img_year": 1959
+   }
+  ],
+  "who": [
+   {
+    "say": "Алек Иссигонис — автор Mini и Morris Minor: поперечный мотор, малые колёса.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Alec_Issigonis",
+     "https://www.hagerty.co.uk/articles/the-full-english-1959-mini"
+    ],
+    "img": "wiki:Alec Issigonis",
+    "img_what": "портрет Иссигониса"
+   },
+   {
+    "say": "BMC Леонарда Лорда: марки Austin и Morris, заводы Longbridge и Cowley.",
+    "src": [
+     "https://www.press.bmwgroup.com/ireland/article/detail/T0300116EN/1959-%E2%80%93-2019-sixty-years-of-mini",
+     "https://www.aronline.co.uk/cars/mini/essay-mini-production-many"
+    ],
+    "img": null
+   },
+   {
+    "say": "Mini: 848 см³, 34 л. с., £496 с налогом; De Luxe — £537.",
+    "src": [
+     "https://www.hagerty.co.uk/articles/the-full-english-1959-mini"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Цена — £496, почти как у Ford Popular за £494, а машина сложнее.",
+    "src": [
+     "https://www.hagerty.co.uk/articles/the-full-english-1959-mini"
+    ],
+    "img": null
+   },
+   {
+    "say": "За 1959 год сделают 19 749 машин: 7 800 уйдёт дома, 11 949 — за рубеж.",
+    "src": [
+     "https://www.aronline.co.uk/cars/mini/essay-mini-production-many"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Просто и дёшево",
+    "say": "Mini по £496: малая цена, четверо в салоне, но прибыль с машины тонкая.",
+    "src": [
+     "https://www.hagerty.co.uk/articles/the-full-english-1959-mini"
+    ],
+    "img": null,
+    "hist": true
+   },
+   {
+    "t": "Дороже и богаче",
+    "say": "Версия De Luxe за £537: прибыль выше, но покупателей меньше.",
+    "src": [
+     "https://www.hagerty.co.uk/articles/the-full-english-1959-mini"
+    ],
+    "img": null,
+    "alt": true
+   },
+   {
+    "t": "Ставка на вывоз",
+    "say": "Вывозить Mini: в 1960 году — 52 777 за рубеж против 63 900 дома.",
+    "src": [
+     "https://www.aronline.co.uk/cars/mini/essay-mini-production-many"
+    ],
+    "img": null,
+    "alt": true
+   }
+  ],
+  "ambition": {
+   "say": "Иссигонис ставил цель: малая машина с местом для четверых и поперечным мотором — по цене £496.",
+   "src": [
+    "https://www.hagerty.co.uk/articles/the-full-english-1959-mini",
+    "https://www.press.bmwgroup.com/ireland/article/detail/T0300116EN/1959-%E2%80%93-2019-sixty-years-of-mini"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "доля BMC на рынке 1959; касса; штат",
+   "passport 09-bmc-mini.json (не найдены)"
+  ]
+ ]
+}
