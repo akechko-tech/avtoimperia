@@ -36,7 +36,7 @@ Math.random=(()=>{let a=${seed}*7919%2147483647||1;return()=>{a=(a*16807)%214748
 const STYLE=${JSON.stringify(style)},CC=${JSON.stringify(country)},QUIET=!!process.env.QUIET;
 const FORD=/^ford/.test(STYLE),RACE=FORD&&!/norace/.test(STYLE),RDX=FORD&&!/nord/.test(STYLE),LOW=/low/.test(STYLE);
 globalThis.ERAK=+process.env.ERAK||1;   // ERAK=4 — замер: во сколько раз крупнее обычного старт своего персонажа
-newGame(${JSON.stringify(pio)},CC,'','${diff}','Первая',process.env.Y0?{y0:+process.env.Y0}:undefined);   // Y0=1905 — год старта своего персонажа
+if(process.env.LEG){START1895=false;legDiff='${diff}';legMake(legById(process.env.LEG));}else newGame(${JSON.stringify(pio)},CC,'','${diff}','Первая',process.env.Y0?{y0:+process.env.Y0}:undefined);   // LEG=ford08 — легендарный сценарий 8.20: бот «стилем автора» по пути к успеху   // Y0=1905 — год старта своего персонажа
 G.helper={on:1};
 // 0.60, этап 5: предложение пайщиков первого дня (в игре его приносят газеты первого дня)
 try{if(G.y0!=null){const HS0=HERO_START[G.pioneer];if(HS0&&HS0.funds)HS0.funds.forEach((f,k)=>{if(f.day0)fundOffer(G,k);});}}catch(_){}
@@ -166,6 +166,7 @@ for(let k=0;k<(END_Y-1895)*12+6&&G.y<ENDY;k++){
     for(const k in devA)devA[k]=0;
     if(!QUIET)console.log(G.y-1,'касса',(G.cash/1e6).toFixed(2),'выр12',(rev12/1e6).toFixed(2),'доля',Math.round(hs*100)+'%','КБ',G.rd.lvl,'гонки',wins+'/'+starts,'|',DOM_K.map(k=>k.slice(0,3)+' '+S[k].sh+'%/'+(S[k].hist===null?'—':S[k].hist+'%')+(S[k].ok?'✔':S[k].dom?'·':'')).join('  '));}
   if(G.over)break;
+  if(G.leg&&G.leg.done)break;
 }
-console.log(JSON.stringify({ct:ctN,stake:+(typeof heroStake==='function'?heroStake(G):0).toFixed(2),buys,buyY,style:STYLE,diff:'${diff}',seed:${seed},pio:${JSON.stringify(pio)},win:winAt,lost:lostAt,first,firstDom,cashRev1915,share1915,wins,majors,starts,spentRace:Math.round(spentRace),endY:G.y,over:!!G.over&&G.y<END_Y,value:Math.round(companyValue(G)),cash:Math.round(G.cash),rd:G.rd.lvl,rdept:G.rdept||0,trims,supN,supSpent:Math.round(supSpent),supK:+supK(G).toFixed(3),firsts:firstsLive(G),yr}));
+console.log(JSON.stringify({leg:G.leg?{id:G.leg.id,st:G.leg.st,y:G.leg.acc.y}:null,ct:ctN,stake:+(typeof heroStake==='function'?heroStake(G):0).toFixed(2),buys,buyY,style:STYLE,diff:'${diff}',seed:${seed},pio:${JSON.stringify(pio)},win:winAt,lost:lostAt,first,firstDom,cashRev1915,share1915,wins,majors,starts,spentRace:Math.round(spentRace),endY:G.y,over:!!G.over&&G.y<END_Y,value:Math.round(companyValue(G)),cash:Math.round(G.cash),rd:G.rd.lvl,rdept:G.rdept||0,trims,supN,supSpent:Math.round(supSpent),supK:+supK(G).toFixed(3),firsts:firstsLive(G),yr}));
 `);
