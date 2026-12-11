@@ -36,3 +36,6 @@ cut m80_uk_hello 177 s 1457631
 cut m80_ru_yablochko 164 s 1350406
 cut m80_ru_sopki_bragin 149 s 1228608
 cut m80_ru_kolokolchiki 189 s 1553137
+== job render
+anthem: download https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2
+anthem80: soundfont /home/runner/work/_temp/anthem80/MuseScore_General.sf2 MuseScore General (S. Christian Collins, MIT)
