@@ -41,7 +41,7 @@ function impMaxDealers80(s,c){try{return dealerMax({...s,imp:{...(s.imp||{}),[c]
 // старые партии: отделение, сборка или завод в плановой стране — договор с государством (раз на партию; деньги за стройку не возвращаются)
 function planTradeFix80(s){if(!s||s.planTr80)return;s.planTr80=1;for(const c in PLAN_TRADE80){const pt=planTrade80(s,c);if(!pt||impLv(s,c)<2||intIn(s,c))continue;
     s.imp[c]=1;const mx=impMaxDealers80(s,c);if(dealerCount(s,c)>mx)s.dealers[c]=mx;
-    try{addLog(`${COUNTRIES[c].name}: своего отделения у иностранной фирмы здесь быть не могло — ввоз «${s.company}» ведёт ${pt} по договору, сеть — его агенты в больших городах.`,'hist');}catch(_){errQuiet(_);}}}
+    try{logTo80(s,`${COUNTRIES[c].name}: своего отделения у иностранной фирмы здесь быть не могло — ввоз «${s.company}» ведёт ${pt} по договору, сеть — его агенты в больших городах.`,'hist');}catch(_){errQuiet(_);}}}
 if(typeof fix80==='function'){const f0=fix80;fix80=function(s){const r=f0.apply(this,arguments);try{planTradeFix80(s);}catch(e){errQuiet(e);}return r;};}
 
 /* ---------- «почему так мало»: разбор страны по причинам ---------- */

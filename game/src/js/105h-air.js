@@ -155,7 +155,7 @@ function airShopCan(s){return !airOn(s)&&!(s.air&&s.air.b)&&tNow(s)>=AIRSHOP.y&&
 function airShopStart(s){if(!airShopCan(s))return false;const c=airShopCost(s);if(noPay(s,c))return false;const A=airInit(s);s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.6;
   const mo=Math.max(2,Math.round(AIRSHOP.mo*(DIF().build??1)));A.b={left:mo,t:mo};addLog(`Строим авиацех: ангар, стапели, швейная для полотна, стенд для мотора — ${money(c)}, ${mo} мес.`,'good');return true;}
 function airCapCost(s,k){const B=AIR_CAPB.find(b=>b.k===k);return Math.round(B.c*cpi(s)/100)*100;}
-function airCapCan(s,k){const B=AIR_CAPB.find(b=>b.k===k);return airOn(s)&&B&&tNow(s)>=B.y&&(s.air.capB||[]).length<3&&!(s.airBan80(s.country,tNow(s)));}
+function airCapCan(s,k){const B=AIR_CAPB.find(b=>b.k===k);return airOn(s)&&B&&tNow(s)>=B.y&&(s.air.capB||[]).length<3&&!(airBan80(s.country,tNow(s)));}
 function airCapStart(s,k){if(!airCapCan(s,k))return false;const B=AIR_CAPB.find(b=>b.k===k),c=airCapCost(s,k);if(noPay(s,c))return false;s.cash-=c;s.plantVal=(s.plantVal||0)+c*0.7;
   const mo=Math.max(1,Math.round(B.mo*(DIF().build??1)*(airWarOn(s.country,tNow(s))?0.75:1)));s.air.capB.push({k,left:mo,t:mo,add:B.add});addLog(`Авиацех: строим «${B.n}» — ${money(c)}, ${mo} мес.`);return true;}
 function airLineNext(s){const L=AIR_LINE[(s.air.line||1)+1];return L&&tNow(s)>=L.y?L:null;}
