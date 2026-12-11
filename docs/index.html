@@ -31898,7 +31898,13 @@ function crashResolve(c){const K=c.crash;c.crash=null;if(!K||c.dnf||c.fin!==null
 // Травмы: в тяжёлой аварии гонщик (и механик, если едет рядом) может пострадать.
 // sev 1 — ушибы (едет дальше), 2 — больница на 1–3 месяца, 3 — тяжёлая травма: полгода и больше, иногда — уход из гонок
 const INJ_TXT={1:['ушибы','разбито колено','вывих плеча'],2:['перелом руки','сломаны рёбра','сотрясение'],3:['тяжёлые переломы','травма спины','сильные ожоги']};
-function crashInjury(c,tier,imp,kind){const base=tier===4?clamp(0.3+(imp-17)/30,0.3,0.75):clamp(0.06+(imp-11)/60,0.06,0.18),k=(kind==='fall'||kind==='train'?1.4:1)*(c.player?1:0.8);
+// 0.80 (8.38 п. 5): опасность — по эпохам и на всех одинаково (своим и чужим — одна мера). Гибелей на 1 000 стартов
+// (research/0.80/inj/rates.json): «Инди-500» — 1950-е 24, 1960-е 15, 1970-е 9, 1980-е 3, 1990-е 6; «Формула-1» — 2,6; 4,0; 2,2; 0,5; 0,5.
+// Среднее двух рядов к 1960-м: 1,12; 1,0; 0,58; 0,16; 0,27. До 1950 года — прежняя мера игры (1,0). Ремни — 1972, Nomex и медслужба — 1975,
+// краш-тесты FIA — 1985 (rates.json, safety): с ними опасность падает.
+const INJ_ERA80=[[1949,1],[1955,1.12],[1965,1],[1972,0.95],[1976,0.58],[1985,0.2],[1995,0.22],[1999,0.2]];
+function injEra80(y){if(y<=INJ_ERA80[0][0])return 1;for(let i=1;i<INJ_ERA80.length;i++){const a=INJ_ERA80[i-1],b=INJ_ERA80[i];if(y<=b[0])return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);}return INJ_ERA80[INJ_ERA80.length-1][1];}
+function crashInjury(c,tier,imp,kind){const yr=typeof R!=='undefined'&&R&&R.rc?R.rc.y:1930,base=(tier===4?clamp(0.3+(imp-17)/30,0.3,0.75):clamp(0.06+(imp-11)/60,0.06,0.18))*injEra80(yr),k=(kind==='fall'||kind==='train'?1.4:1)*0.9;
   const roll=who=>{if(Math.random()>=base*k)return null;const r=Math.random(),sev=tier===4?(r<0.35?1:r<0.8?2:3):(r<0.7?1:2);
     const months=sev===1?0:sev===2?1+Math.floor(Math.random()*3):5+Math.floor(Math.random()*6),retire=sev===3&&Math.random()<(who==='drv'?0.35:0.3);
     return {sev,months,retire,txt:pick(INJ_TXT[sev]),kind};};

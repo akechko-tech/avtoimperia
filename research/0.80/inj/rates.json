@@ -1,0 +1,531 @@
+{
+ "f1": [
+  {
+   "dec": 1900,
+   "deaths": null,
+   "starts": null,
+   "per1000": null,
+   "note": "нет списка/числа стартов до 1950 (довоенные Гран-при не найдены)",
+   "src": []
+  },
+  {
+   "dec": 1910,
+   "deaths": null,
+   "starts": null,
+   "per1000": null,
+   "note": "нет списка/числа стартов до 1950 (довоенные Гран-при не найдены)",
+   "src": []
+  },
+  {
+   "dec": 1920,
+   "deaths": null,
+   "starts": null,
+   "per1000": null,
+   "note": "нет списка/числа стартов до 1950 (довоенные Гран-при не найдены)",
+   "src": []
+  },
+  {
+   "dec": 1930,
+   "deaths": null,
+   "starts": null,
+   "per1000": null,
+   "note": "нет списка/числа стартов до 1950 (довоенные Гран-при не найдены)",
+   "src": []
+  },
+  {
+   "dec": 1940,
+   "deaths": null,
+   "starts": null,
+   "per1000": null,
+   "note": "нет списка/числа стартов до 1950 (довоенные Гран-при не найдены)",
+   "src": []
+  },
+  {
+   "dec": 1950,
+   "deaths": 4,
+   "starts": 1547,
+   "per1000": 2.59,
+   "races_nonIndy": 74,
+   "races_all": 84,
+   "avg_grid": 20.9,
+   "deaths_wikipedia_table_all": 15,
+   "note": "starts = ОЦЕНКА: гонок ЧМ без Инди (74) x средний состав 20.9 (f1report, считались гонки <=28 машин; для 1950-60-х занижено, т.к. гонки с >28 машин не вошли). deaths = погибшие пилоты в уикенде гонки ЧМ (гонка/практика/квалификация) БЕЗ Инди-500 1950-60, без тестов и внечемпионатных гонок; разметка моя по списку Wikipedia. В 'deaths_wikipedia_table_all' - все погибшие списка (с тестами, внечемп., Инди).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_Formula_One_fatalities (wk.raw en, 11.12.2026)",
+    "https://tracinginsights.com/stats/seasons/decade/1950s",
+    "https://f1report.net/blog/art-of-recovery"
+   ]
+  },
+  {
+   "dec": 1960,
+   "deaths": 8,
+   "starts": 2000,
+   "per1000": 4.0,
+   "races_nonIndy": 99,
+   "races_all": 100,
+   "avg_grid": 20.2,
+   "deaths_wikipedia_table_all": 14,
+   "note": "starts = ОЦЕНКА: гонок ЧМ без Инди (99) x средний состав 20.2 (f1report, считались гонки <=28 машин; для 1950-60-х занижено, т.к. гонки с >28 машин не вошли). deaths = погибшие пилоты в уикенде гонки ЧМ (гонка/практика/квалификация) БЕЗ Инди-500 1950-60, без тестов и внечемпионатных гонок; разметка моя по списку Wikipedia. В 'deaths_wikipedia_table_all' - все погибшие списка (с тестами, внечемп., Инди).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_Formula_One_fatalities (wk.raw en, 11.12.2026)",
+    "https://tracinginsights.com/stats/seasons/decade/1960s",
+    "https://f1report.net/blog/art-of-recovery"
+   ]
+  },
+  {
+   "dec": 1970,
+   "deaths": 8,
+   "starts": 3600,
+   "per1000": 2.22,
+   "races_nonIndy": 144,
+   "races_all": 144,
+   "avg_grid": 25.0,
+   "deaths_wikipedia_table_all": 12,
+   "note": "starts = ОЦЕНКА: гонок ЧМ без Инди (144) x средний состав 25.0 (f1report, считались гонки <=28 машин; для 1950-60-х занижено, т.к. гонки с >28 машин не вошли). deaths = погибшие пилоты в уикенде гонки ЧМ (гонка/практика/квалификация) БЕЗ Инди-500 1950-60, без тестов и внечемпионатных гонок; разметка моя по списку Wikipedia. В 'deaths_wikipedia_table_all' - все погибшие списка (с тестами, внечемп., Инди).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_Formula_One_fatalities (wk.raw en, 11.12.2026)",
+    "https://tracinginsights.com/stats/seasons/decade/1970s",
+    "https://f1report.net/blog/art-of-recovery"
+   ]
+  },
+  {
+   "dec": 1980,
+   "deaths": 2,
+   "starts": 4103,
+   "per1000": 0.49,
+   "races_nonIndy": 156,
+   "races_all": 156,
+   "avg_grid": 26.3,
+   "deaths_wikipedia_table_all": 4,
+   "note": "starts = ОЦЕНКА: гонок ЧМ без Инди (156) x средний состав 26.3 (f1report, считались гонки <=28 машин; для 1950-60-х занижено, т.к. гонки с >28 машин не вошли). deaths = погибшие пилоты в уикенде гонки ЧМ (гонка/практика/квалификация) БЕЗ Инди-500 1950-60, без тестов и внечемпионатных гонок; разметка моя по списку Wikipedia. В 'deaths_wikipedia_table_all' - все погибшие списка (с тестами, внечемп., Инди).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_Formula_One_fatalities (wk.raw en, 11.12.2026)",
+    "https://tracinginsights.com/stats/seasons/decade/1980s",
+    "https://f1report.net/blog/art-of-recovery"
+   ]
+  },
+  {
+   "dec": 1990,
+   "deaths": 2,
+   "starts": 3872,
+   "per1000": 0.52,
+   "races_nonIndy": 162,
+   "races_all": 162,
+   "avg_grid": 23.9,
+   "deaths_wikipedia_table_all": 2,
+   "note": "starts = ОЦЕНКА: гонок ЧМ без Инди (162) x средний состав 23.9 (f1report, считались гонки <=28 машин; для 1950-60-х занижено, т.к. гонки с >28 машин не вошли). deaths = погибшие пилоты в уикенде гонки ЧМ (гонка/практика/квалификация) БЕЗ Инди-500 1950-60, без тестов и внечемпионатных гонок; разметка моя по списку Wikipedia. В 'deaths_wikipedia_table_all' - все погибшие списка (с тестами, внечемп., Инди).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_Formula_One_fatalities (wk.raw en, 11.12.2026)",
+    "https://tracinginsights.com/stats/seasons/decade/1990s",
+    "https://f1report.net/blog/art-of-recovery"
+   ]
+  }
+ ],
+ "lemans": [
+  {
+   "dec": 1900,
+   "deaths": null,
+   "starts": null,
+   "per1000": null,
+   "note": "Ле-Ман начался в 1923",
+   "src": []
+  },
+  {
+   "dec": 1910,
+   "deaths": null,
+   "starts": null,
+   "per1000": null,
+   "note": "Ле-Ман начался в 1923",
+   "src": []
+  },
+  {
+   "dec": 1920,
+   "deaths": 2,
+   "starts": null,
+   "per1000": null,
+   "editions": 7,
+   "deaths_per_edition": 0.29,
+   "note": "starts=null: годовые числа стартовавших найдены лишь частично (ACO: всего 4237 стартов 1923-2018, макс 60 в 1950/51/53/55, мин 17 в 1930; 100 Years of Le Mans: 1923 33,1924 41,1925 49,1926 41,1927 22,1928 33,1929 25,1930 17,1931 26,1935 58,1937 49,1938 42,1950 60,1958 56,1960 55,1963 49,1965 51,1967 54,1968 54,1969 45,1970 51,1971 49,1974 49,1976 55,1977-82 55 (1983 51,1984 53,1985 49,1986 50),1990 49,1991 38,1993 49,1994 48,1995 48,1996 48,1998 47,1999 45). deaths по десятилетиям - из текста списка (включает Гильбера 1925 - ДТП по дороге на гонку, и 5 смертей на практике).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_24_Hours_of_Le_Mans_fatalities (wk.raw en)",
+    "https://assets.lemans.org/explorer/pdf/courses/2019/24-heures-du-mans/press-kit/uk/statistiques-historiques-en.pdf",
+    "https://porschecarshistory.com/wp-content/old/biblio6/90/24_Hours_100_Years_of_Le_Mans.pdf"
+   ]
+  },
+  {
+   "dec": 1930,
+   "deaths": 2,
+   "starts": null,
+   "per1000": null,
+   "editions": 9,
+   "deaths_per_edition": 0.22,
+   "note": "starts=null: годовые числа стартовавших найдены лишь частично (ACO: всего 4237 стартов 1923-2018, макс 60 в 1950/51/53/55, мин 17 в 1930; 100 Years of Le Mans: 1923 33,1924 41,1925 49,1926 41,1927 22,1928 33,1929 25,1930 17,1931 26,1935 58,1937 49,1938 42,1950 60,1958 56,1960 55,1963 49,1965 51,1967 54,1968 54,1969 45,1970 51,1971 49,1974 49,1976 55,1977-82 55 (1983 51,1984 53,1985 49,1986 50),1990 49,1991 38,1993 49,1994 48,1995 48,1996 48,1998 47,1999 45). deaths по десятилетиям - из текста списка (включает Гильбера 1925 - ДТП по дороге на гонку, и 5 смертей на практике).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_24_Hours_of_Le_Mans_fatalities (wk.raw en)",
+    "https://assets.lemans.org/explorer/pdf/courses/2019/24-heures-du-mans/press-kit/uk/statistiques-historiques-en.pdf",
+    "https://porschecarshistory.com/wp-content/old/biblio6/90/24_Hours_100_Years_of_Le_Mans.pdf"
+   ]
+  },
+  {
+   "dec": 1940,
+   "deaths": 1,
+   "starts": null,
+   "per1000": null,
+   "editions": 1,
+   "deaths_per_edition": 1.0,
+   "note": "starts=null: годовые числа стартовавших найдены лишь частично (ACO: всего 4237 стартов 1923-2018, макс 60 в 1950/51/53/55, мин 17 в 1930; 100 Years of Le Mans: 1923 33,1924 41,1925 49,1926 41,1927 22,1928 33,1929 25,1930 17,1931 26,1935 58,1937 49,1938 42,1950 60,1958 56,1960 55,1963 49,1965 51,1967 54,1968 54,1969 45,1970 51,1971 49,1974 49,1976 55,1977-82 55 (1983 51,1984 53,1985 49,1986 50),1990 49,1991 38,1993 49,1994 48,1995 48,1996 48,1998 47,1999 45). deaths по десятилетиям - из текста списка (включает Гильбера 1925 - ДТП по дороге на гонку, и 5 смертей на практике).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_24_Hours_of_Le_Mans_fatalities (wk.raw en)",
+    "https://assets.lemans.org/explorer/pdf/courses/2019/24-heures-du-mans/press-kit/uk/statistiques-historiques-en.pdf",
+    "https://porschecarshistory.com/wp-content/old/biblio6/90/24_Hours_100_Years_of_Le_Mans.pdf"
+   ]
+  },
+  {
+   "dec": 1950,
+   "deaths": 5,
+   "starts": null,
+   "per1000": null,
+   "editions": 10,
+   "deaths_per_edition": 0.5,
+   "note": "starts=null: годовые числа стартовавших найдены лишь частично (ACO: всего 4237 стартов 1923-2018, макс 60 в 1950/51/53/55, мин 17 в 1930; 100 Years of Le Mans: 1923 33,1924 41,1925 49,1926 41,1927 22,1928 33,1929 25,1930 17,1931 26,1935 58,1937 49,1938 42,1950 60,1958 56,1960 55,1963 49,1965 51,1967 54,1968 54,1969 45,1970 51,1971 49,1974 49,1976 55,1977-82 55 (1983 51,1984 53,1985 49,1986 50),1990 49,1991 38,1993 49,1994 48,1995 48,1996 48,1998 47,1999 45). deaths по десятилетиям - из текста списка (включает Гильбера 1925 - ДТП по дороге на гонку, и 5 смертей на практике).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_24_Hours_of_Le_Mans_fatalities (wk.raw en)",
+    "https://assets.lemans.org/explorer/pdf/courses/2019/24-heures-du-mans/press-kit/uk/statistiques-historiques-en.pdf",
+    "https://porschecarshistory.com/wp-content/old/biblio6/90/24_Hours_100_Years_of_Le_Mans.pdf"
+   ]
+  },
+  {
+   "dec": 1960,
+   "deaths": 6,
+   "starts": null,
+   "per1000": null,
+   "editions": 10,
+   "deaths_per_edition": 0.6,
+   "note": "starts=null: годовые числа стартовавших найдены лишь частично (ACO: всего 4237 стартов 1923-2018, макс 60 в 1950/51/53/55, мин 17 в 1930; 100 Years of Le Mans: 1923 33,1924 41,1925 49,1926 41,1927 22,1928 33,1929 25,1930 17,1931 26,1935 58,1937 49,1938 42,1950 60,1958 56,1960 55,1963 49,1965 51,1967 54,1968 54,1969 45,1970 51,1971 49,1974 49,1976 55,1977-82 55 (1983 51,1984 53,1985 49,1986 50),1990 49,1991 38,1993 49,1994 48,1995 48,1996 48,1998 47,1999 45). deaths по десятилетиям - из текста списка (включает Гильбера 1925 - ДТП по дороге на гонку, и 5 смертей на практике).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_24_Hours_of_Le_Mans_fatalities (wk.raw en)",
+    "https://assets.lemans.org/explorer/pdf/courses/2019/24-heures-du-mans/press-kit/uk/statistiques-historiques-en.pdf",
+    "https://porschecarshistory.com/wp-content/old/biblio6/90/24_Hours_100_Years_of_Le_Mans.pdf"
+   ]
+  },
+  {
+   "dec": 1970,
+   "deaths": 2,
+   "starts": null,
+   "per1000": null,
+   "editions": 10,
+   "deaths_per_edition": 0.2,
+   "note": "starts=null: годовые числа стартовавших найдены лишь частично (ACO: всего 4237 стартов 1923-2018, макс 60 в 1950/51/53/55, мин 17 в 1930; 100 Years of Le Mans: 1923 33,1924 41,1925 49,1926 41,1927 22,1928 33,1929 25,1930 17,1931 26,1935 58,1937 49,1938 42,1950 60,1958 56,1960 55,1963 49,1965 51,1967 54,1968 54,1969 45,1970 51,1971 49,1974 49,1976 55,1977-82 55 (1983 51,1984 53,1985 49,1986 50),1990 49,1991 38,1993 49,1994 48,1995 48,1996 48,1998 47,1999 45). deaths по десятилетиям - из текста списка (включает Гильбера 1925 - ДТП по дороге на гонку, и 5 смертей на практике).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_24_Hours_of_Le_Mans_fatalities (wk.raw en)",
+    "https://assets.lemans.org/explorer/pdf/courses/2019/24-heures-du-mans/press-kit/uk/statistiques-historiques-en.pdf",
+    "https://porschecarshistory.com/wp-content/old/biblio6/90/24_Hours_100_Years_of_Le_Mans.pdf"
+   ]
+  },
+  {
+   "dec": 1980,
+   "deaths": 2,
+   "starts": null,
+   "per1000": null,
+   "editions": 10,
+   "deaths_per_edition": 0.2,
+   "note": "starts=null: годовые числа стартовавших найдены лишь частично (ACO: всего 4237 стартов 1923-2018, макс 60 в 1950/51/53/55, мин 17 в 1930; 100 Years of Le Mans: 1923 33,1924 41,1925 49,1926 41,1927 22,1928 33,1929 25,1930 17,1931 26,1935 58,1937 49,1938 42,1950 60,1958 56,1960 55,1963 49,1965 51,1967 54,1968 54,1969 45,1970 51,1971 49,1974 49,1976 55,1977-82 55 (1983 51,1984 53,1985 49,1986 50),1990 49,1991 38,1993 49,1994 48,1995 48,1996 48,1998 47,1999 45). deaths по десятилетиям - из текста списка (включает Гильбера 1925 - ДТП по дороге на гонку, и 5 смертей на практике).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_24_Hours_of_Le_Mans_fatalities (wk.raw en)",
+    "https://assets.lemans.org/explorer/pdf/courses/2019/24-heures-du-mans/press-kit/uk/statistiques-historiques-en.pdf",
+    "https://porschecarshistory.com/wp-content/old/biblio6/90/24_Hours_100_Years_of_Le_Mans.pdf"
+   ]
+  },
+  {
+   "dec": 1990,
+   "deaths": 1,
+   "starts": null,
+   "per1000": null,
+   "editions": 10,
+   "deaths_per_edition": 0.1,
+   "note": "starts=null: годовые числа стартовавших найдены лишь частично (ACO: всего 4237 стартов 1923-2018, макс 60 в 1950/51/53/55, мин 17 в 1930; 100 Years of Le Mans: 1923 33,1924 41,1925 49,1926 41,1927 22,1928 33,1929 25,1930 17,1931 26,1935 58,1937 49,1938 42,1950 60,1958 56,1960 55,1963 49,1965 51,1967 54,1968 54,1969 45,1970 51,1971 49,1974 49,1976 55,1977-82 55 (1983 51,1984 53,1985 49,1986 50),1990 49,1991 38,1993 49,1994 48,1995 48,1996 48,1998 47,1999 45). deaths по десятилетиям - из текста списка (включает Гильбера 1925 - ДТП по дороге на гонку, и 5 смертей на практике).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_24_Hours_of_Le_Mans_fatalities (wk.raw en)",
+    "https://assets.lemans.org/explorer/pdf/courses/2019/24-heures-du-mans/press-kit/uk/statistiques-historiques-en.pdf",
+    "https://porschecarshistory.com/wp-content/old/biblio6/90/24_Hours_100_Years_of_Le_Mans.pdf"
+   ]
+  }
+ ],
+ "indy": [
+  {
+   "dec": 1900,
+   "deaths": 0,
+   "starts": null,
+   "per1000": null,
+   "races": 0,
+   "note": "Инди-500 с 1911",
+   "src": []
+  },
+  {
+   "dec": 1910,
+   "deaths": 2,
+   "starts": 231,
+   "per1000": 8.66,
+   "races": 7,
+   "note": "starts = 33 x число гонок (по заданию; Wikipedia 'Indianapolis 500': с 1912 поле ограничено 33; гонок нет в 1917-18 и 1942-45). Реально в 1930-33 стартовало 38-42 (1933: 42 по en-wiki), в 1979 35 - значит для 1930-х ставка завышена. deaths = ПИЛОТЫ, погибшие на Indy 500 (гонка+практика+квалификация), без ездовых механиков/зрителей/тестов; считано по таблице Wikipedia (практика в знаменателе не учтена - ставка завышена).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_fatalities_at_the_Indianapolis_Motor_Speedway (wk.raw en)",
+    "https://en.wikipedia.org/wiki/Indianapolis_500"
+   ]
+  },
+  {
+   "dec": 1920,
+   "deaths": 2,
+   "starts": 330,
+   "per1000": 6.06,
+   "races": 10,
+   "note": "starts = 33 x число гонок (по заданию; Wikipedia 'Indianapolis 500': с 1912 поле ограничено 33; гонок нет в 1917-18 и 1942-45). Реально в 1930-33 стартовало 38-42 (1933: 42 по en-wiki), в 1979 35 - значит для 1930-х ставка завышена. deaths = ПИЛОТЫ, погибшие на Indy 500 (гонка+практика+квалификация), без ездовых механиков/зрителей/тестов; считано по таблице Wikipedia (практика в знаменателе не учтена - ставка завышена).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_fatalities_at_the_Indianapolis_Motor_Speedway (wk.raw en)",
+    "https://en.wikipedia.org/wiki/Indianapolis_500"
+   ]
+  },
+  {
+   "dec": 1930,
+   "deaths": 10,
+   "starts": 330,
+   "per1000": 30.3,
+   "races": 10,
+   "note": "starts = 33 x число гонок (по заданию; Wikipedia 'Indianapolis 500': с 1912 поле ограничено 33; гонок нет в 1917-18 и 1942-45). Реально в 1930-33 стартовало 38-42 (1933: 42 по en-wiki), в 1979 35 - значит для 1930-х ставка завышена. deaths = ПИЛОТЫ, погибшие на Indy 500 (гонка+практика+квалификация), без ездовых механиков/зрителей/тестов; считано по таблице Wikipedia (практика в знаменателе не учтена - ставка завышена).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_fatalities_at_the_Indianapolis_Motor_Speedway (wk.raw en)",
+    "https://en.wikipedia.org/wiki/Indianapolis_500"
+   ]
+  },
+  {
+   "dec": 1940,
+   "deaths": 4,
+   "starts": 198,
+   "per1000": 20.2,
+   "races": 6,
+   "note": "starts = 33 x число гонок (по заданию; Wikipedia 'Indianapolis 500': с 1912 поле ограничено 33; гонок нет в 1917-18 и 1942-45). Реально в 1930-33 стартовало 38-42 (1933: 42 по en-wiki), в 1979 35 - значит для 1930-х ставка завышена. deaths = ПИЛОТЫ, погибшие на Indy 500 (гонка+практика+квалификация), без ездовых механиков/зрителей/тестов; считано по таблице Wikipedia (практика в знаменателе не учтена - ставка завышена).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_fatalities_at_the_Indianapolis_Motor_Speedway (wk.raw en)",
+    "https://en.wikipedia.org/wiki/Indianapolis_500"
+   ]
+  },
+  {
+   "dec": 1950,
+   "deaths": 8,
+   "starts": 330,
+   "per1000": 24.24,
+   "races": 10,
+   "note": "starts = 33 x число гонок (по заданию; Wikipedia 'Indianapolis 500': с 1912 поле ограничено 33; гонок нет в 1917-18 и 1942-45). Реально в 1930-33 стартовало 38-42 (1933: 42 по en-wiki), в 1979 35 - значит для 1930-х ставка завышена. deaths = ПИЛОТЫ, погибшие на Indy 500 (гонка+практика+квалификация), без ездовых механиков/зрителей/тестов; считано по таблице Wikipedia (практика в знаменателе не учтена - ставка завышена).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_fatalities_at_the_Indianapolis_Motor_Speedway (wk.raw en)",
+    "https://en.wikipedia.org/wiki/Indianapolis_500"
+   ]
+  },
+  {
+   "dec": 1960,
+   "deaths": 5,
+   "starts": 330,
+   "per1000": 15.15,
+   "races": 10,
+   "note": "starts = 33 x число гонок (по заданию; Wikipedia 'Indianapolis 500': с 1912 поле ограничено 33; гонок нет в 1917-18 и 1942-45). Реально в 1930-33 стартовало 38-42 (1933: 42 по en-wiki), в 1979 35 - значит для 1930-х ставка завышена. deaths = ПИЛОТЫ, погибшие на Indy 500 (гонка+практика+квалификация), без ездовых механиков/зрителей/тестов; считано по таблице Wikipedia (практика в знаменателе не учтена - ставка завышена).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_fatalities_at_the_Indianapolis_Motor_Speedway (wk.raw en)",
+    "https://en.wikipedia.org/wiki/Indianapolis_500"
+   ]
+  },
+  {
+   "dec": 1970,
+   "deaths": 3,
+   "starts": 330,
+   "per1000": 9.09,
+   "races": 10,
+   "note": "starts = 33 x число гонок (по заданию; Wikipedia 'Indianapolis 500': с 1912 поле ограничено 33; гонок нет в 1917-18 и 1942-45). Реально в 1930-33 стартовало 38-42 (1933: 42 по en-wiki), в 1979 35 - значит для 1930-х ставка завышена. deaths = ПИЛОТЫ, погибшие на Indy 500 (гонка+практика+квалификация), без ездовых механиков/зрителей/тестов; считано по таблице Wikipedia (практика в знаменателе не учтена - ставка завышена).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_fatalities_at_the_Indianapolis_Motor_Speedway (wk.raw en)",
+    "https://en.wikipedia.org/wiki/Indianapolis_500"
+   ]
+  },
+  {
+   "dec": 1980,
+   "deaths": 1,
+   "starts": 330,
+   "per1000": 3.03,
+   "races": 10,
+   "note": "starts = 33 x число гонок (по заданию; Wikipedia 'Indianapolis 500': с 1912 поле ограничено 33; гонок нет в 1917-18 и 1942-45). Реально в 1930-33 стартовало 38-42 (1933: 42 по en-wiki), в 1979 35 - значит для 1930-х ставка завышена. deaths = ПИЛОТЫ, погибшие на Indy 500 (гонка+практика+квалификация), без ездовых механиков/зрителей/тестов; считано по таблице Wikipedia (практика в знаменателе не учтена - ставка завышена).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_fatalities_at_the_Indianapolis_Motor_Speedway (wk.raw en)",
+    "https://en.wikipedia.org/wiki/Indianapolis_500"
+   ]
+  },
+  {
+   "dec": 1990,
+   "deaths": 2,
+   "starts": 330,
+   "per1000": 6.06,
+   "races": 10,
+   "note": "starts = 33 x число гонок (по заданию; Wikipedia 'Indianapolis 500': с 1912 поле ограничено 33; гонок нет в 1917-18 и 1942-45). Реально в 1930-33 стартовало 38-42 (1933: 42 по en-wiki), в 1979 35 - значит для 1930-х ставка завышена. deaths = ПИЛОТЫ, погибшие на Indy 500 (гонка+практика+квалификация), без ездовых механиков/зрителей/тестов; считано по таблице Wikipedia (практика в знаменателе не учтена - ставка завышена).",
+   "src": [
+    "https://en.wikipedia.org/wiki/List_of_fatalities_at_the_Indianapolis_Motor_Speedway (wk.raw en)",
+    "https://en.wikipedia.org/wiki/Indianapolis_500"
+   ]
+  }
+ ],
+ "f1_injuries_fia": {
+  "note": "Исследование отдела безопасности FIA, 5-летние периоды: тяжёлые травмы пилотов в гонках (не гибель). Это абсолют, не на старт; числа гонок - как в источнике (в нём 1968-72 = 59 гонок).",
+  "rows": [
+   {
+    "period": "1963-67",
+    "gp_races": 50,
+    "driver_injuries": 2,
+    "driver_fatalities": 3
+   },
+   {
+    "period": "1968-72",
+    "gp_races": 59,
+    "driver_injuries": 3,
+    "driver_fatalities": 4
+   },
+   {
+    "period": "1973-77",
+    "gp_races": 77,
+    "driver_injuries": 5,
+    "driver_fatalities": 5
+   },
+   {
+    "period": "1978-82",
+    "gp_races": 76,
+    "driver_injuries": 3,
+    "driver_fatalities": 3
+   },
+   {
+    "period": "1983-87",
+    "gp_races": 79,
+    "driver_injuries": 2,
+    "driver_fatalities": 0
+   },
+   {
+    "period": "1988-92",
+    "gp_races": 80,
+    "driver_injuries": 1,
+    "driver_fatalities": 0
+   },
+   {
+    "period": "1993-97",
+    "gp_races": 82,
+    "driver_injuries": 11,
+    "driver_fatalities": 2
+   }
+  ],
+  "src": [
+   "http://atlasf1.autosport.com/news/safety.html"
+  ]
+ },
+ "safety": [
+  {
+   "y": 1935,
+   "what": "Шлемы обязательны на Indy 500 (на 17 лет раньше европейских Гран-при)",
+   "src": "https://www.espn.com/f1/story/_/id/19438055/how-indy-500-changed-motor-racing-car-industry"
+  },
+  {
+   "y": 1952,
+   "what": "Жёсткие (открытые) шлемы обязательны в Гран-при/Ф-1; позже обязательны интегралы (год интегралов не найден)",
+   "src": "https://nl.motorsport.com/f1/news/hoe-veiligheid-f1-zich-door-jaren-heen-heeft-ontwikkeld/10644946"
+  },
+  {
+   "y": 1961,
+   "what": "Первые дуги безопасности (rollover bars) в Ф-1",
+   "src": "https://sidepodcast.com/post/f1-safety-how-safety-has-improved"
+  },
+  {
+   "y": 1963,
+   "what": "Шлем и комбинезон обязательны в Ф-1; FIA берёт на себя безопасность этапов (инспекции трасс)",
+   "src": "https://en.wikipedia.org/wiki/Safety_in_Formula_One ; http://atlasf1.autosport.com/news/safety.html"
+  },
+  {
+   "y": 1969,
+   "what": "Огнетушители (две системы) в машине",
+   "src": "https://sidepodcast.com/post/f1-safety-how-safety-has-improved ; http://atlasf1.autosport.com/news/safety.html"
+  },
+  {
+   "y": 1972,
+   "what": "Шеститочечные ремни обязательны; подголовник, красный задний фонарь, пена в баках",
+   "src": "https://en.wikipedia.org/wiki/Safety_in_Formula_One ; https://sportscardigest.com/a-brief-look-at-formula-1-safety"
+  },
+  {
+   "y": 1974,
+   "what": "Обязательны ограждения/защитные стены трасс (по sportscardigest); катч-фенсы+песок (atlasf1)",
+   "src": "https://sportscardigest.com/a-brief-look-at-formula-1-safety ; http://atlasf1.autosport.com/news/safety.html"
+  },
+  {
+   "y": 1975,
+   "what": "Стандарт FIA на огнестойкую одежду (Nomex-комбинезоны); обязательны медслужба, реанимационный пункт, посты маршалов",
+   "src": "https://en.wikipedia.org/wiki/Safety_in_Formula_One ; http://atlasf1.autosport.com/news/safety.html"
+  },
+  {
+   "y": 1977,
+   "what": "Шлемы по стандарту FIA; единые нормы гравийных ловушек",
+   "src": "https://sportscardigest.com/a-brief-look-at-formula-1-safety ; http://atlasf1.autosport.com/news/safety.html"
+  },
+  {
+   "y": 1978,
+   "what": "Суперлицензия/квалификационные требования к пилотам; перегородка за пилотом, передняя дуга",
+   "src": "https://sportscardigest.com/a-brief-look-at-formula-1-safety ; http://atlasf1.autosport.com/news/safety.html"
+  },
+  {
+   "y": 1980,
+   "what": "Обязательные постоянные медицинские центры на трассах",
+   "src": "https://sportscardigest.com/a-brief-look-at-formula-1-safety ; https://sidepodcast.com/post/f1-safety-how-safety-has-improved"
+  },
+  {
+   "y": 1981,
+   "what": "Усиленная 'ячейка выживания' (тут) до ступней пилота",
+   "src": "https://sportscardigest.com/a-brief-look-at-formula-1-safety"
+  },
+  {
+   "y": 1984,
+   "what": "Бак между пилотом и мотором; бетонные стены разрешены вместо отбойников",
+   "src": "https://en.wikipedia.org/wiki/History_of_Formula_One_regulations"
+  },
+  {
+   "y": 1985,
+   "what": "Первые краш-тесты FIA (фронтальный)",
+   "src": "https://en.wikipedia.org/wiki/Safety_in_Formula_One"
+  },
+  {
+   "y": 1986,
+   "what": "Обязательны медицинский вертолёт и постоянный медицинский инспектор FIA",
+   "src": "https://en.wikipedia.org/wiki/History_of_Formula_One_regulations"
+  },
+  {
+   "y": 1988,
+   "what": "Краш-тесты ячейки выживания и бака; постоянный директор гонки FIA",
+   "src": "https://sportscardigest.com/a-brief-look-at-formula-1-safety"
+  },
+  {
+   "y": 1992,
+   "what": "Более жёсткие краш-тесты (манекен 75 кг); Safety car введён",
+   "src": "http://atlasf1.autosport.com/news/safety.html"
+  },
+  {
+   "y": 1994,
+   "what": "После Имолы: 27 опасных поворотов, тест шинных барьеров, ужесточение шлемов",
+   "src": "https://www.fia.com/news/legacy-safety-how-fia-responded-tragedy-imola-1994-and-launched-drive-safer-racing"
+  },
+  {
+   "y": 1995,
+   "what": "Боковые краш-тесты",
+   "src": "https://sportscardigest.com/a-brief-look-at-formula-1-safety"
+  },
+  {
+   "y": 1997,
+   "what": "Регистраторы данных аварий (ADR); тест заднего удара",
+   "src": "https://sportscardigest.com/a-brief-look-at-formula-1-safety"
+  },
+  {
+   "y": 2003,
+   "what": "HANS обязателен в Ф-1 (вне периода игры)",
+   "src": "https://www.fia.com/news/legacy-safety-how-fia-responded-tragedy-imola-1994-and-launched-drive-safer-racing"
+  }
+ ],
+ "notes": "Ставки - 'погибших пилотов на 1000 машино-стартов'. Ф-1: деноминатор - ОЦЕНКА (гонки x средний состав); Инди: 33 x гонки (по заданию, 1930-33 занижено); Ле-Ман: стартов по десятилетиям нет (null), дана ставка на издание. Сравнимость сторон ограничена: Инди считает смерти на практике/квалификации, Ф-1 - тоже, Ле-Ман - тоже, но на старт приходится по 2 пилота в машине Ле-Мана (смертей на пилота-старт ниже). Довоенные Гран-при, интегралы-шлемы, отбойники до 1974 - не найдены."
+}
