@@ -80,6 +80,8 @@ const LEG80=[
          {k:'cum',v:250,by:[1910,11],t:'250 аэропланов к концу 1910 года'},
          {k:'noLoan',by:[1910,11],t:'Без кредита банка до конца 1910 года'}]}
 ];
+// уровень выбирается перед сценарием (Р5, развилка 5) и виден на карточке; мерка баланса — по нему
+let legDiff='normal';
 function legById(id){return LEG80.find(x=>x.id===id)||null;}
 function legP(L){return (typeof LEGP80!=='undefined'&&LEGP80[L.n])||null;}
 function legWhen(L){const P=legP(L),y=L.y!=null?L.y:P&&P.y,m=L.m!=null?L.m:P?P.m:0;return `${COUNTRIES[L.c]?COUNTRIES[L.c].name:''} · ${MONTHS[m]||''} ${y}`;}
@@ -95,7 +97,7 @@ function legStart(id){const L=legById(id);if(!L){toast('Сценарий не н
 function legMake(L){const o=L.over||{},HS0=HERO_START[L.hero],y=L.y,m=L.m;let tmp=null;
   if(y!=null&&(!HS0||HS0.y!==y||(HS0.m||0)!==m)){tmp={y,m,kind:o.kind||(HS0&&HS0.kind),moto:L.moto?1:undefined,rep:HS0&&HS0.rep};if(o.vol&&typeof heroBrand==='function'&&heroBrand(L.hero))tmp.vol=1;else tmp.cap=o.cap;if(o.cash)tmp.cash=o.cash;}
   if(tmp)HERO_START[L.hero]=tmp;
-  try{if(L.air)newAirGame(L.hero,L.c,L.co,'normal','');else if(L.moto)newMotoGame(L.hero,L.c,L.co||PIONEERS[L.hero].co,'normal','');else newGame(L.hero,L.c,L.co||PIONEERS[L.hero].co,'normal','',y!=null&&!HS0&&L.hero==='custom'?{y0:y,m0:m}:undefined);}
+  try{if(L.air)newAirGame(L.hero,L.c,L.co,legDiff,'');else if(L.moto)newMotoGame(L.hero,L.c,L.co||PIONEERS[L.hero].co,legDiff,'');else newGame(L.hero,L.c,L.co||PIONEERS[L.hero].co,legDiff,'',y!=null&&!HS0&&L.hero==='custom'?{y0:y,m0:m}:undefined);}
   finally{if(tmp){if(HS0)HERO_START[L.hero]=HS0;else delete HERO_START[L.hero];}}
   const s=G;if(L.air&&y!=null){s.y=y;s.m=m;s.airStart=y+m/12;}if(L.moto&&o.cap){s.cap=o.cap;s.workers=Math.max(s.workers,Math.round(o.cap*0.6));s.wh=Math.max(s.wh||0,Math.round(o.cap*0.5));s.cash=Math.max(s.cash,Math.round(o.cap*600*cpi(s)));}
   if(!L.moto&&!L.air&&o.cap){try{const e=capEff(s);if(e>0&&Math.abs(e-o.cap)/o.cap>0.15){const k=o.cap/e;s.cap=Math.max(1,s.cap*k);s.workers=Math.max(6,Math.round(s.workers*k));s.wh=Math.max(12,Math.round((s.wh||12)*k));}}catch(e){errQuiet(e);}}
@@ -110,7 +112,7 @@ function legMake(L){const o=L.over||{},HS0=HERO_START[L.hero],y=L.y,m=L.m;let tm
 function legBrief(L){const P=legP(L),s=G,g=L.goals;
   const have=`касса ${money(s.cash)}, мощность ${fmtN(Math.round(s.cap))} в месяц, рабочих ${fmtN(s.workers)}`;
   const text=`${L.story}\nЦель. ★ ${g[0].t}. ★★ ${g[1].t}. ★★★ ${g[2].t}.\nНа старте: ${have}. Звёзды считаются сами; ход цели — на «Заводе» и в «Империи».`;
-  return {title:legTitle(L),deck:legWhen(L),text,img:'',imgCap:'',kicker:'Легендарный сценарий',carId:null,airId:null,noArt:1,mark:0,own:1,carOpt:null,caption:'',hist:'',histCap:'',paper:true,choices:[['К партии','ok']],cel:null};}
+  return {title:legTitle(L),deck:legWhen(L),text,img:'',imgCap:'',kicker:'Легендарный сценарий · '+((DIFFS[s.diff]||{}).name||''),carId:null,airId:null,noArt:1,mark:0,own:1,carOpt:null,caption:'',hist:'',histCap:'',paper:true,choices:[['К партии','ok']],cel:null};}
 /* ---------- счёт ---------- */
 function legNow(s){return s.y*12+s.m;}
 function legByI(g){return g.by[0]*12+g.by[1];}
@@ -161,7 +163,7 @@ function legBarHTML(s){if(!s||!s.leg)return '';const L=legById(s.leg.id);if(!L)r
   const rows=L.goals.map((g,i)=>{const st=s.leg.st[i],p=st===1?1:legProg(s,g),end=g.by[0]+'.'+String(g.by[1]+1).padStart(2,'0');
     return `<div style="margin-top:6px"><div class="row small"><span>${'★'.repeat(i+1)} ${esc(g.t)}</span><span class="mo">${st===1?'взята':st===-1?'упущена':'до '+end}</span></div>
       ${p!=null&&st!==-1?`<div class="bar" style="height:4px;background:var(--line);border-radius:2px;margin-top:3px"><i style="display:block;height:4px;width:${Math.round(clamp(p,0,1)*100)}%;background:var(--brass);border-radius:2px"></i></div>`:''}</div>`;}).join('');
-  return `<div class="card" style="outline:1px solid var(--brass)"><div class="row"><div><div class="label">Легендарный сценарий · ${esc(legWhen(L))}</div><h3 style="margin-top:2px">${esc(legTitle(L))} <span class="mo">${legStars(legStarN(s))}</span></h3></div>
+  return `<div class="card" style="outline:1px solid var(--brass)"><div class="row"><div><div class="label">Легендарный сценарий · ${esc(legWhen(L))} · ${esc((DIFFS[s.diff]||{}).name||'')}</div><h3 style="margin-top:2px">${esc(legTitle(L))} <span class="mo">${legStars(legStarN(s))}</span></h3></div>
     <button class="btn sm" data-act="legPass" data-id="${L.id}">Паспорт</button></div>${rows}
     ${s.leg.done?`<div class="btns" style="margin-top:8px"><button class="btn sm" data-act="legEnd">Итог сценария</button></div>`:`<p class="small muted" style="margin-top:6px">${esc(legTip(s,L))}</p>`}</div>`;}
 // подсказка помощника по ближайшей невзятой цели
@@ -190,15 +192,18 @@ function legDate(pi){return pi==null?'':`${MONTHS[pi%12]} ${Math.floor(pi/12)}`;
 /* ---------- меню: список и паспорт ---------- */
 function legCardHTML(L){const P=legP(L),h=PIONEERS[L.hero],pic=L.hero!=='custom'&&h&&typeof portraitHTML==='function'?portraitHTML(L.hero):'';
   return `<div class="race-item" style="margin-top:10px"><div class="row" style="align-items:flex-start;gap:10px">${pic?`<div style="width:56px;flex:none">${pic}</div>`:''}
-    <div style="flex:1"><span class="mo">${esc(legWhen(L))} · ${esc(L.co||(h&&h.co)||'')}${L.easy?' · для начала':''}</span><h3 style="margin-top:2px">${esc(legTitle(L))}</h3>
+    <div style="flex:1"><span class="mo">${esc(legWhen(L))} · ${esc(L.co||(h&&h.co)||'')}${L.easy?' · для начала':''} · уровень: ${esc((DIFFS[legDiff]||{}).name||'')}</span><h3 style="margin-top:2px">${esc(legTitle(L))}</h3>
     <div class="small muted" style="margin-top:2px">${L.dirs.map(esc).join(' · ')} · сложность ${'●'.repeat(L.diff)}${'○'.repeat(3-L.diff)} · ${L.yrs} ${L.yrs<5?'года':'лет'}, около ${L.min} минут</div></div></div>
     <p class="small" style="margin-top:6px">${esc(L.story)}</p><p class="small" style="margin-top:4px"><b>Цель:</b> ${esc(L.goals[0].t)}.</p>
     <div class="btns" style="margin-top:6px"><button class="btn sm primary" data-act="legGo" data-id="${L.id}">Играть</button><button class="btn sm" data-act="legPass" data-id="${L.id}">Паспорт</button></div></div>`;}
 function openLeg(){const easy=LEG80.filter(L=>L.easy),rest=LEG80.filter(L=>!L.easy);
   openSheet(`<div class="row"><h2>Легендарные сценарии</h2>${G?X:'<button class="iconbtn" data-act="toMenu" aria-label="Назад">×</button>'}</div>
    <p class="small muted" style="margin-top:6px">Поворотные моменты истории моторов: вы — марка в тот самый день. Цель «как в истории» и три звезды; в конце — как было на самом деле. Ваша партия перед стартом сохранится в свободный слот.</p>
+   <div class="label" style="margin-top:12px">Уровень</div><div class="btns" style="margin-top:4px;flex-wrap:wrap">${Object.keys(DIFFS).map(k=>`<button class="btn sm ${k===legDiff?'primary':''}" data-act="legDiff" data-v="${k}">${esc(DIFFS[k].name)}</button>`).join('')}</div>
+   <p class="small muted" style="margin-top:4px">${esc(legDiffNote(legDiff))}</p>
    <div class="label" style="margin-top:12px">Для начала</div>${easy.map(legCardHTML).join('')}
    <div class="label" style="margin-top:14px">Все сценарии</div>${rest.map(legCardHTML).join('')}`);}
+function legDiffNote(k){return {kids:'Без мерки: помощник ведёт рутину, соперники мягкие.',easy:'Обогнать историю можно до трёх раз.',normal:'Обогнать историю — не больше чем в полтора раза или на пять лет раньше.',hard:'Вровень с историей: соперники отвечают быстро.',hist:'Догнать историю — уже победа.'}[k]||'';}
 function legPassHTML(L){const P=legP(L);if(!P)return `<p class="small">Паспорт не собран.</p>`;const src=u=>u?` <a class="mo" href="${esc(u)}" target="_blank" rel="noopener">↗</a>`:'';
   const st=Object.entries(P.start||{}).map(([k,v])=>{const N={workers:'рабочих',output_y:'выпуск за год',cash:'касса',models:'модели',plants:'заводы',dealers:'дилеры'};
     if(Array.isArray(v))return `<li>${N[k]||k}: ${v.map(x=>esc(x.n||'')+(x.note?' — '+esc(x.note):'')+src(x.src)).join('; ')}</li>`;
@@ -210,7 +215,7 @@ function legPassHTML(L){const P=legP(L);if(!P)return `<p class="small">Пасп�
    ${P.notes?`<p class="small muted" style="margin-top:8px">${esc(P.notes)}</p>`:''}`;}
 function openLegPass(id){const L=legById(id);if(!L)return;openSheet(`<div class="row"><h2>Паспорт сценария</h2>${X}</div><h3 style="margin-top:6px">${esc(legTitle(L))}</h3>${legPassHTML(L)}
   <div class="btns" style="margin-top:10px"><button class="btn sm" data-act="legOpen">Все сценарии</button></div>`);}
-Object.assign(ACT,{legOpen:()=>openLeg(),legGo:d=>legStart(d.id),legPass:d=>openLegPass(d.id),
+Object.assign(ACT,{legOpen:()=>openLeg(),legDiff:d=>{if(DIFFS[d.v])legDiff=d.v;openLeg();},legGo:d=>legStart(d.id),legPass:d=>openLegPass(d.id),
   legEnd:()=>{if(G&&G.leg)openSheet(legEndHTML(G));},legGoOn:()=>{if(G&&G.leg){G.leg.free=1;G.leg.show=0;}closeSheet();save();render();}});
 // ход сценария — после каждого месяца (рядом со взносами пайщиков: s.m уже следующий)
 {const f0=startFundsMonth;startFundsMonth=function(s){f0(s);try{leg80Month(s);}catch(e){errNote(e,'легендарный сценарий');}};}
