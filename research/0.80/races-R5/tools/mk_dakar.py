@@ -16,10 +16,12 @@ def cl(v):
     v = re.sub(r'\{\{(\d+)(?:re|er|e|ème)(?:\|([^{}]*))?\}\}', lambda m: m.group(1) + 'e' + (' ' + m.group(2) if m.group(2) else ''), v)
     v = re.sub(r'\{\{(?:drapeau|flagicon|Bandiera|pays)\|[^{}]*\}\}', '', v, flags=re.I)
     v = re.sub(r'\{\{[A-Z]{3}(?:[ -][^{}|]*)?\}\}', '', v)
+    v = re.sub(r'\{\{flagathlete\|((?:\[\[[^\]]*\]\]|[^{}|])*)\|[^{}]*\}\}', r'\1', v)
+    v = re.sub(r'\{\{abréviation discrète\|([^{}|]*)\|[^{}]*\}\}', r'\1', v)
     v = re.sub(r'\{\{nowrap\|([^{}]*)\}\}', r'\1', v)
     v = re.sub(r'\{\{[^{}]*\}\}', '', v)
     v = re.sub(r'</?center>', '', v)
-    v = re.sub(r"(?i)\b(?:align|colspan|rowspan|style|bgcolor|width)\s*=\s*(?:\"[^\"]*\"|[^\s|]+)\s*\|?", '', v)
+    v = re.sub(r"(?i)\b(?:align|colspan|rowspan|style|bgcolor|width|scope|class)\s*=\s*(?:\"[^\"]*\"|[^\s|]+)\s*\|?", '', v)
     return re.sub(r'\s+', ' ', wk.plain(v).replace('\xa0', ' ')).strip(' ;|')
 
 def fr_dates(s):
@@ -74,7 +76,7 @@ def stages(t):
     return out
 
 def autos(t):
-    for nm in ('Autos', 'Auto', 'Voitures', 'Autos/Camions', 'Classement autos'):
+    for nm in ('Autos', 'Auto', 'Voitures', 'Autos/Camions', 'Classement autos', 'Classement Auto'):
         s = r5.section(t, nm)
         if s:
             break
@@ -83,25 +85,33 @@ def autos(t):
     head = cl(s.split('{|')[0])
     i = s.find('{|'); j = s.find('\n|}', i)
     top = []; col = None
+    HK = (('n°', 'no'), ('numéro', 'no'), ('copilote', 'codriver'), ('co-pilote', 'codriver'), ('pilote', 'driver'), ('équipage', 'driver'), ('equipage', 'driver'), ('marque', 'car'), ('constructeur', 'car'),
+          ('véhicule', 'car'), ('vehicule', 'car'), ('voiture', 'car'), ('auto', 'car'), ('équipe', 'team'), ('temps', 'time'), ('écart', 'gap'), ('ecart', 'gap'), ('pays', None), ('pos', 'pos'), ('place', 'pos'), ('rang', 'pos'), ('no.', 'pos'))
     for r in rows(s[i:j] if i >= 0 else ''):
         c = [cl(re.sub(r'<br\s*/?>', ' / ', x)) for x in r]
         low = [x.lower() for x in c]
-        if col is None and any(x.startswith(('pos', 'no', 'n°', 'place', 'rang')) for x in low) and len(c) >= 3:
-            col = {}
-            for n, x in enumerate(low):
-                if x.startswith(('pilote', 'équipage', 'equipage')): col['crew'] = n
-                elif x.startswith(('auto', 'véhicule', 'voiture', 'marque', 'vehicule')): col['car'] = n
-                elif x.startswith('temps'): col['time'] = n
-                elif x.startswith(('écart', 'ecart')): col['gap'] = n
+        if col is None and len(c) >= 3 and any(x.startswith(('pilote', 'équipage', 'equipage')) for x in low):
+            col = []
+            for x in low:
+                k = '?'
+                for pref, key in HK:
+                    if x.startswith(pref): k = key; break
+                col.append(k)
+            if 'pos' not in col: col[0] = 'pos'
             continue
-        if c and re.match(r'^\d+$', c[0]) and len(c) >= 3:
-            cc = col or {'crew': 1, 'car': 2}
-            g = lambda k: c[cc[k]] if k in cc and cc[k] < len(c) else None
-            crew = re.sub(r'(\s*/\s*)+', ' / ', g('crew') or '').strip(' /')
-            e = {'pos': int(c[0]), 'crew': crew, 'car': g('car')}
-            if g('time'): e['time'] = g('time')
-            if g('gap'): e['gap'] = g('gap')
-            top.append(e)
+        if not c or not re.match(r"^'*\d+'*\.?$", c[0]) or len(c) < 3:
+            continue
+        cc = col or ['pos', 'driver', 'car']
+        e = {}
+        for k, v in zip(cc, c):
+            if k and k != '?' and v: e[k] = v.strip("'")
+        if 'driver' not in e: continue
+        crew = re.sub(r'(\s*/\s*)+', ' / ', e['driver']).strip(' /')
+        if e.get('codriver'): crew += ' / ' + e['codriver']
+        o = {'pos': int(re.sub(r'\D', '', e.get('pos', c[0]))), 'crew': crew, 'car': e.get('car')}
+        for k in ('no', 'team', 'time', 'gap'):
+            if e.get(k): o[k] = e[k]
+        top.append(o)
     return head, top
 
 def en_winners():
@@ -175,7 +185,7 @@ def main():
                 f['src']['result'] = 'S1+S2' if ew else 'S2'
             if head:
                 res['cars_note'] = head
-                m = re.search(r'(\d+) des (\d+) (?:voitures|autos)', head)
+                m = re.search(r'(\d+) des (\d+) (?:voitures|autos)', head) or re.search(r"(\d+) autos? à l'arrivée sur (\d+)", head)
                 if m: res['classified'] = int(m.group(1)); res['starters'] = int(m.group(2)); res['starters_note'] = 'только автомобили'
             intro = cl(t[t.find("'''"):t.find('\n==')])[:1500]
             f['intro_fr'] = None
@@ -211,7 +221,10 @@ def main():
             f['rules']['winner_by_note'] = 'раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей'
             f['src']['rules'] = 'S1'
         if res.get('top_cars') and any(x.get('time') for x in res['top_cars']):
+            f['rules']['winner_by'] = 'time'; f['src']['rules'] = 'S2'
+        elif y >= 1980:
             f['rules']['winner_by'] = 'time'
+            f['rules']['winner_by_note'] = (f['rules'].get('winner_by_note') or '') + '; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет'
         f['result'] = res; f['weather'] = None
         gm = int(g['game_month']); gk = float(g['km'])
         if d and int(d['from'][5:7]) != gm and int(d['to'][5:7]) != gm:

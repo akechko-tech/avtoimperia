@@ -49,7 +49,7 @@ def main():
         format='rally-stages', start={'type': 'interval', 'note': 'на скоростных испытаниях машины стартовали по одной'},
         schedule={'days': 10, 'stages': None, 'night': None, 'driver_changes': None, 'notes': 'два скоростных испытания: 9 км по равнине у Итцехо и 6 км в гору у Бахараха'},
         rules=rules_p, prizes=[dict(prize_p, to='Fritz Erle', car='Benz')],
-        result={'winner': 'Fritz Erle', 'car': 'Benz', 'starters': 129, 'second': 'Willy Pöge (Mercedes)'},
+        result={'winner': 'Fritz Erle', 'car': 'Benz', 'starters': 129, 'second': 'Pöge (Mercedes) — имя в источнике не названо'},
         not_applicable=NA, src=allsrc(), sources={'S1': SP})
     F['henry-1909'] = P(
         name={'orig': '2. Prinz-Heinrich-Fahrt', 'ru': None, 'organiser': 'Kaiserlicher Automobil-Club'}, date={'from': '1909-06-10', 'to': '1909-06-18'},
@@ -58,7 +58,7 @@ def main():
         format='rally-stages', start={'type': 'interval', 'note': 'на скоростных испытаниях — по одной машине'},
         schedule={'days': 9, 'stages': 6, 'night': None, 'driver_changes': None, 'notes': 'шесть ходовых дней, день отдыха в Будапеште и выставка в Вене'},
         rules=rules_p, prizes=[dict(prize_p, to='Wilhelm Opel', car='Opel')],
-        result={'winner': 'Wilhelm Opel', 'car': 'Opel', 'starters': 108, 'second': 'Willy Pöge (Mercedes)'},
+        result={'winner': 'Wilhelm Opel', 'car': 'Opel', 'starters': 108, 'second': 'Pöge (Mercedes) — имя в источнике не названо'},
         diff=['в игре 2200 км, в истории 1857 км'], not_applicable=NA, src=allsrc(), sources={'S1': SP})
     days = [('1910-06-02', 'Berlin — Braunschweig', 247.8, 'первое скоростное испытание у Гентина: прямая 6 км, 500 м разгона, зачётные 5,5 км с ходу'), ('1910-06-03', 'Braunschweig — Kassel', 322.1, None), ('1910-06-04', 'Kassel — Nürnberg', 334.0, None),
             ('1910-06-05', 'Nürnberg — день отдыха', 0, None), ('1910-06-06', 'Nürnberg — Straßburg', 356, None), ('1910-06-07', 'Straßburg — Metz', 334.8, 'второе скоростное испытание у Хайлигкройца (Эльзас): прямая 6 км, зачётные 5,5 км с ходу'), ('1910-06-08', 'Metz — Homburg v. d. H.', 349.8, None)]

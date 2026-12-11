@@ -1,37 +1,524 @@
-{"id":"ford","name":{"orig":"Henry Ford","ru":"Форд, Генри"},"born":"1863-07-30","died":"1947-04-07",
-"company":{"name":"Detroit Automobile Company","founded":"1899-08-05","city":"Detroit","country":"US",
- "names_by_year":[{"from":1899,"name":"Detroit Automobile Company (распущена в январе 1901)"},{"from":1901,"name":"Henry Ford Company (3 ноября 1901; Форд ушёл в 1902, фирма стала Cadillac 22 августа 1902)"},{"from":1902,"name":"Ford & Malcomson, Limited"},{"from":1903,"name":"Ford Motor Company (16 июня 1903)"}]},
-"start":{"year_in_game":1899,
- "history":"5 августа 1899 года основана Detroit Automobile Company: двенадцать пайщиков (мэр Детройта Уильям Мэйбери, Уильям Мёрфи и др.), оплаченный капитал 15 000 долларов; Форд управлял заводом на Касс-авеню, 1343 (жалованье 150 долларов в месяц после ухода из Detroit Edison). Первое изделие — развозной фургон (январь 1900 года; цена в сравнении из статьи — 1 000 долларов). Построено 20 машин, потеряно 86 000 долларов, фирма распущена в январе 1901-го. Дальше: гоночная машина в 26 л.с. (октябрь 1901, сам за рулём), Henry Ford Company (ноябрь 1901 — 1902), гоночная «999» (октябрь 1902, Барни Олдфилд), товарищество с угольным торговцем Александром Малкомсоном. 16 июня 1903 года — Ford Motor Company: 28 000 долларов наличными от двенадцати пайщиков (Малкомсон, братья Додж, Джон Грей — президент, Джеймс Казенс, Андерсон, Рэкхем); к продаже первой Model A (23 июля 1903) в банке оставалось 223,65 доллара.",
- "capital":{"value":15000,"currency":"USD","year":1899,"from":["12 пайщиков: William Maybury, William H. Murphy и др."],"later":[{"value":86000,"year":1901,"what":"всего вложено и потеряно в Detroit Automobile Company"},{"value":28000,"year":1903,"what":"Ford Motor Company, наличными от 12 пайщиков"}]},
- "plant":{"place":"1343 Cass Avenue, Detroit (1899); с 1903 — Mack Avenue (арендованное деревянное здание), затем Piquette Avenue","workers":null,"output_first_year":null,"output_note":"20 машин за 1899–1901; Model A — 1 750 за 1903–1904"},
- "models_first_3_years":[{"name":"развозной фургон Detroit Automobile Company","year":1900,"price":1000,"units":20,"units_note":"20 машин всех видов за время фирмы","engine":null,"s":"dac"},
-  {"name":"гоночная машина 26 л.с.","year":1901,"price":null,"units":1,"engine":"26 л.с.","s":"p"},{"name":"гоночная «999»","year":1902,"price":null,"units":null,"engine":"более 80 л.с.","s":"p"},
-  {"name":"Ford Model A","year":1903,"price":750,"units":1750,"units_note":"1 750 за 1903–1904; тонно — ещё 100 долларов; на 150 долларов дороже Curved Dash","engine":"оппозитный 2 цил., 8 л.с.; планетарная коробка","s":"a"}],
- "patents":[],"partners":[{"name":"William H. Murphy, William Maybury","what":"пайщики Detroit Automobile Company и Henry Ford Company","s":"dac"},{"name":"Alexander Malcomson","what":"угольный торговец: товарищество Ford & Malcomson, привёл пайщиков 1903 года","s":"p"},{"name":"John S. Gray","what":"банкир, первый президент Ford Motor Company","s":"c"},{"name":"James Couzens","what":"секретарь Малкомсона, пайщик; ему приписывают идею пятидолларового дня","s":"p"},{"name":"Barney Oldfield, Tom Cooper","what":"гонщики: «999» прославила имя Ford по стране","s":"p"}],
- "patron_design_office":null,"suppliers":[{"name":"Dodge Brothers","what":"механическая часть машин по подряду (1903); братья — пайщики","bought":"позже Ford перевёл производство деталей к себе (вертикальная интеграция, River Rouge)"}],"state_orders":[]},
-"strengths":[
- {"what":"массовое производство","years":"1913–1927","fact":"движущийся конвейер в Хайленд-Парке, 1913; выпуск Model T: 170 211 в 1913, 2 011 125 в 1923","s":"t"},
- {"what":"цена народной машины","years":"1909–1925","fact":"Model T: 825 долларов в 1909 году, 260 в 1925-м","s":"t"},
- {"what":"вертикальная интеграция","years":"1917–1941","fact":"River Rouge — крупнейший промышленный комплекс мира, своя сталь","s":"p"},
- {"what":"рабочие: высокая плата","years":"1914–","fact":"5 долларов в день с 5 января 1914 года вместо 2,34","s":"p"},
- {"what":"дешёвый V8","years":"1932–","fact":"первый недорогой восьмицилиндровый мотор (flathead V8, 1932)","s":"p"}],
-"weaknesses":[
- {"what":"люкс и средний класс","years":"1908–1939","fact":"GM Слоуна — «машина на любой кошелёк», Форд — только дешёвая","closed_by":"покупка Lincoln в 1922 году; Mercury в 1939-м","s":"c"},
- {"what":"поздняя смена модели","years":"1920–1927","fact":"Форд был против замены Model T; выпуск упал с 2,0 млн (1923) до 1,55 млн (1926), в 1927-м завод встал на переделку","closed_by":"Model A, декабрь 1927 года — более 4 млн до 1931-го","s":"p"},
- {"what":"отношения с пайщиками и профсоюзами","years":"1899–1941","fact":"две первые фирмы развалились из-за споров с пайщиками; сидячая стачка UAW в апреле 1941 года закрыла Руж","closed_by":"выкуп пайщиков; коллективный договор 1941 года","s":"p"}],
-"unique":"Движущийся конвейер и одна машина для всех: цена падает с каждым годом, выпуск — до двух миллионов в год.",
-"path":"1899–1902 — две неудачные фирмы и гоночная слава; 1903 — Ford Motor Company, Model A; 1908 — Model T; 1913 — конвейер; 1914 — пять долларов в день; 1922 — Lincoln; 1927 — Model A; 1932 — V8.",
-"racing":{"raced_himself":true,"years":"1901","facts":"в октябре 1901 года сам выиграл гонку на своей машине в 26 л.с.; «999» в октябре 1902-го вёл Барни Олдфилд"},
-"leaves":{"year":1919,"how":"президент с 1919 года — сын Эдсел (до смерти 26 мая 1943); Генри временно вернулся на пост и 21 сентября 1945 года передал его внуку Генри Форду II; умер 7 апреля 1947-го"},
-"successors":[
- {"name":{"orig":"John S. Gray","ru":null},"from":1903,"to":null,"role":"первый президент Ford Motor Company (банкир)","strengths":[],"weaknesses":[],"portrait":null,"s":"c"},
- {"name":{"orig":"Edsel Ford","ru":null},"from":1919,"to":1943,"role":"президент","strengths":["стиль и люкс: Lincoln (1922), Lincoln-Zephyr, Continental","основал марку Mercury"],"weaknesses":["отец отменял его решения; замену Model T не мог пробить до 1927 года"],"portrait":{"commons":"File:Edsel Bryant Ford.jpg","license":null},"s":"e"},
- {"name":{"orig":"Henry Ford II","ru":null},"from":1945,"to":1980,"role":"президент 1945–1960, CEO 1947–1979, председатель 1960–1980","strengths":["новая команда управленцев («Whiz Kids»), Ford 1949 года — от замысла до выпуска за 19 месяцев","акции на бирже с 1956 года"],"weaknesses":["провал марки Edsel (1958–1959)"],"portrait":{"commons":"File:Henry Ford II in Nederland om zijn jacht te bekijken. Hier op Schiphol, Bestanddeelnr 914-9054 (cropped).jpg","license":null},"s":"h2"},
- {"name":{"orig":"Jacques Nasser","ru":null},"from":null,"to":2001,"role":"CEO до 2001 года; с 1998-го исполнительный председатель — William Clay Ford Jr.","strengths":[],"weaknesses":[],"portrait":null,"s":"c"}],
-"portrait":{"commons":"File:Henry ford 1919.jpg","license":null},
-"history_check":[{"year":1904,"what":"Model A всего за 1903–1904","value":1750,"s":"a"},{"year":1909,"what":"выпуск Model T","value":10666,"s":"t"},{"year":1911,"what":"выпуск Model T","value":34858,"s":"t"},{"year":1913,"what":"выпуск Model T","value":170211,"s":"t"},{"year":1915,"what":"выпуск Model T","value":308162,"s":"t"},{"year":1917,"what":"выпуск Model T","value":735020,"s":"t"},{"year":1921,"what":"выпуск Model T","value":971610,"s":"t"},{"year":1923,"what":"выпуск Model T","value":2011125,"s":"t"},{"year":1925,"what":"выпуск Model T","value":1911705,"s":"t"},{"year":1926,"what":"выпуск Model T","value":1554465,"s":"t"},{"year":1927,"what":"выпуск Model T (до остановки)","value":399725,"s":"t"},{"year":1931,"what":"Model A всего за 1927–1931, более","value":4000000,"s":"p"}],
-"diff":["Игра: касса 15 000 долларов в августе 1899 года, 28 000 в июне 1903-го, 86 000 потеряно — сходится с en:Detroit Automobile Company и en:Ford Motor Company.","Игра (пример в задании): выпуск 1908 года 10 202 и 1913 года 168 220 — в таблице en:Ford Model T: 1909 — 10 666, 1913 — 170 211 (финансовые годы); сверить, какой ряд берёт игра.","Цена Model A: в en-статье — 750 долларов базовая (1903), 800–900 в 1904-м; в примере задания — 850."],
-"nf":[["start.plant.workers","числа рабочих на Касс-авеню и Мак-авеню в статьях нет"],["successors 1980–1999","Caldwell, Petersen, Poling, Trotman — в прочитанных разделах en:Ford Motor Company не названы; нужна en:History of Ford Motor Company"]],
-"src":{"born":"p","died":"p","company":["dac","hfc","c"],"start":["dac","p","a","c"],"leaves":["e","h2"],"racing":"p","portrait":"p","name.ru":"ll"},
-"pg":{"p":["en","Henry Ford"],"c":["en","Ford Motor Company"],"dac":["en","Detroit Automobile Company"],"hfc":["en","Henry Ford Company"],"a":["en","Ford Model A (1903–04)"],"t":["en","Ford Model T"],"e":["en","Edsel Ford"],"h2":["en","Henry Ford II"]}}
+{
+"id": "ford",
+"name": {
+"orig": "Henry Ford",
+"ru": "Форд, Генри",
+"ru_note": "из межъязыковых ссылок статьи en:Henry Ford"
+},
+"born": "1863-07-30",
+"died": "1947-04-07",
+"company": {
+"name": "Detroit Automobile Company",
+"founded": "1899-08-05",
+"city": "Detroit",
+"country": "US",
+"names_by_year": [
+{
+"from": 1899,
+"name": "Detroit Automobile Company (распущена в январе 1901)"
+},
+{
+"from": 1901,
+"name": "Henry Ford Company (3 ноября 1901; Форд ушёл в 1902, фирма стала Cadillac 22 августа 1902)"
+},
+{
+"from": 1902,
+"name": "Ford & Malcomson, Limited"
+},
+{
+"from": 1903,
+"name": "Ford Motor Company (16 июня 1903)"
+}
+]
+},
+"start": {
+"year_in_game": 1899,
+"history": "5 августа 1899 года основана Detroit Automobile Company: двенадцать пайщиков (мэр Детройта Уильям Мэйбери, Уильям Мёрфи и др.), оплаченный капитал 15 000 долларов; Форд управлял заводом на Касс-авеню, 1343 (жалованье 150 долларов в месяц после ухода из Detroit Edison). Первое изделие — развозной фургон (январь 1900 года; цена в сравнении из статьи — 1 000 долларов). Построено 20 машин, потеряно 86 000 долларов, фирма распущена в январе 1901-го. Дальше: гоночная машина в 26 л.с. (октябрь 1901, сам за рулём), Henry Ford Company (ноябрь 1901 — 1902), гоночная «999» (октябрь 1902, Барни Олдфилд), товарищество с угольным торговцем Александром Малкомсоном. 16 июня 1903 года — Ford Motor Company: 28 000 долларов наличными от двенадцати пайщиков (Малкомсон, братья Додж, Джон Грей — президент, Джеймс Казенс, Андерсон, Рэкхем); к продаже первой Model A (23 июля 1903) в банке оставалось 223,65 доллара.",
+"capital": {
+"value": 15000,
+"currency": "USD",
+"year": 1899,
+"from": [
+"12 пайщиков: William Maybury, William H. Murphy и др."
+],
+"later": [
+{
+"value": 86000,
+"year": 1901,
+"what": "всего вложено и потеряно в Detroit Automobile Company"
+},
+{
+"value": 28000,
+"year": 1903,
+"what": "Ford Motor Company, наличными от 12 пайщиков"
+}
+]
+},
+"plant": {
+"place": "1343 Cass Avenue, Detroit (1899); с 1903 — Mack Avenue (арендованное деревянное здание), затем Piquette Avenue",
+"workers": null,
+"output_first_year": null,
+"output_note": "20 машин за 1899–1901; Model A — 1 750 за 1903–1904"
+},
+"models_first_3_years": [
+{
+"name": "развозной фургон Detroit Automobile Company",
+"year": 1900,
+"price": 1000,
+"units": 20,
+"units_note": "20 машин всех видов за время фирмы",
+"engine": null,
+"s": "dac"
+},
+{
+"name": "гоночная машина 26 л.с.",
+"year": 1901,
+"price": null,
+"units": 1,
+"engine": "26 л.с.",
+"s": "p"
+},
+{
+"name": "гоночная «999»",
+"year": 1902,
+"price": null,
+"units": null,
+"engine": "более 80 л.с.",
+"s": "p"
+},
+{
+"name": "Ford Model A",
+"year": 1903,
+"price": 750,
+"units": 1750,
+"units_note": "1 750 за 1903–1904; тонно — ещё 100 долларов; на 150 долларов дороже Curved Dash",
+"engine": "оппозитный 2 цил., 8 л.с.; планетарная коробка",
+"s": "a"
+}
+],
+"patents": [],
+"partners": [
+{
+"name": "William H. Murphy, William Maybury",
+"what": "пайщики Detroit Automobile Company и Henry Ford Company",
+"s": "dac"
+},
+{
+"name": "Alexander Malcomson",
+"what": "угольный торговец: товарищество Ford & Malcomson, привёл пайщиков 1903 года",
+"s": "p"
+},
+{
+"name": "John S. Gray",
+"what": "банкир, первый президент Ford Motor Company",
+"s": "c"
+},
+{
+"name": "James Couzens",
+"what": "секретарь Малкомсона, пайщик; ему приписывают идею пятидолларового дня",
+"s": "p"
+},
+{
+"name": "Barney Oldfield, Tom Cooper",
+"what": "гонщики: «999» прославила имя Ford по стране",
+"s": "p"
+}
+],
+"patron_design_office": null,
+"suppliers": [
+{
+"name": "Dodge Brothers",
+"what": "механическая часть машин по подряду (1903); братья — пайщики",
+"bought": "позже Ford перевёл производство деталей к себе (вертикальная интеграция, River Rouge)"
+}
+],
+"state_orders": []
+},
+"strengths": [
+{
+"what": "массовое производство",
+"years": "1913–1927",
+"fact": "движущийся конвейер в Хайленд-Парке, 1913; выпуск Model T: 170 211 в 1913, 2 011 125 в 1923",
+"s": "t"
+},
+{
+"what": "цена народной машины",
+"years": "1909–1925",
+"fact": "Model T: 825 долларов в 1909 году, 260 в 1925-м",
+"s": "t"
+},
+{
+"what": "вертикальная интеграция",
+"years": "1917–1941",
+"fact": "River Rouge — крупнейший промышленный комплекс мира, своя сталь",
+"s": "p"
+},
+{
+"what": "рабочие: высокая плата",
+"years": "1914–",
+"fact": "5 долларов в день с 5 января 1914 года вместо 2,34",
+"s": "p"
+},
+{
+"what": "дешёвый V8",
+"years": "1932–",
+"fact": "первый недорогой восьмицилиндровый мотор (flathead V8, 1932)",
+"s": "p"
+}
+],
+"weaknesses": [
+{
+"what": "люкс и средний класс",
+"years": "1908–1939",
+"fact": "GM Слоуна — «машина на любой кошелёк», Форд — только дешёвая",
+"closed_by": "покупка Lincoln в 1922 году; Mercury в 1939-м",
+"s": "c"
+},
+{
+"what": "поздняя смена модели",
+"years": "1920–1927",
+"fact": "Форд был против замены Model T; выпуск упал с 2,0 млн (1923) до 1,55 млн (1926), в 1927-м завод встал на переделку",
+"closed_by": "Model A, декабрь 1927 года — более 4 млн до 1931-го",
+"s": "p"
+},
+{
+"what": "отношения с пайщиками и профсоюзами",
+"years": "1899–1941",
+"fact": "две первые фирмы развалились из-за споров с пайщиками; сидячая стачка UAW в апреле 1941 года закрыла Руж",
+"closed_by": "Эдсел настаивал на коллективном договоре с профсоюзом (исход в прочитанном не назван)",
+"s": "p"
+}
+],
+"unique": "Движущийся конвейер и одна машина для всех: цена падает с каждым годом, выпуск — до двух миллионов в год.",
+"path": "1899–1902 — две неудачные фирмы и гоночная слава; 1903 — Ford Motor Company, Model A; 1908 — Model T; 1913 — конвейер; 1914 — пять долларов в день; 1922 — Lincoln; 1927 — Model A; 1932 — V8.",
+"racing": {
+"raced_himself": true,
+"years": "1901",
+"facts": "в октябре 1901 года сам выиграл гонку на своей машине в 26 л.с.; «999» в октябре 1902-го вёл Барни Олдфилд"
+},
+"leaves": {
+"year": 1919,
+"how": "президент с 1919 года — сын Эдсел (до смерти 26 мая 1943); Генри временно вернулся на пост и 21 сентября 1945 года передал его внуку Генри Форду II; умер 7 апреля 1947-го"
+},
+"successors": [
+{
+"name": {
+"orig": "John S. Gray",
+"ru": null
+},
+"from": 1903,
+"to": null,
+"role": "первый президент Ford Motor Company (банкир)",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+},
+{
+"name": {
+"orig": "Edsel Ford",
+"ru": null
+},
+"from": 1919,
+"to": 1943,
+"role": "президент",
+"strengths": [
+"стиль и люкс: Lincoln (1922), Lincoln-Zephyr, Continental",
+"основал марку Mercury"
+],
+"weaknesses": [
+"отец отменял его решения; замену Model T не мог пробить до 1927 года"
+],
+"portrait": {
+"commons": "File:Edsel Bryant Ford.jpg",
+"license": null
+},
+"s": "e"
+},
+{
+"name": {
+"orig": "Henry Ford II",
+"ru": null
+},
+"from": 1945,
+"to": 1980,
+"role": "президент 1945–1960, CEO 1947–1979, председатель 1960–1980",
+"strengths": [
+"новая команда управленцев («Whiz Kids»), Ford 1949 года — от замысла до выпуска за 19 месяцев",
+"акции на бирже с 1956 года"
+],
+"weaknesses": [
+"провал марки Edsel (1958–1959)"
+],
+"portrait": {
+"commons": "File:Henry Ford II in Nederland om zijn jacht te bekijken. Hier op Schiphol, Bestanddeelnr 914-9054 (cropped).jpg",
+"license": null
+},
+"s": "h2"
+},
+{
+"name": {
+"orig": "Ernest Breech",
+"ru": null
+},
+"from": 1946,
+"to": null,
+"role": "нанят в 1946 году (из Bendix Aviation): первый исполнительный вице-президент, с 1955 — председатель совета",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "hf"
+},
+{
+"name": {
+"orig": "Robert McNamara",
+"ru": null
+},
+"from": 1960,
+"to": 1960,
+"role": "президент с 9 ноября 1960 года — первый глава не из семьи Форд; тогда же ушёл министром обороны",
+"strengths": [
+"планирование и финансовый анализ (в Ford с 1946)"
+],
+"weaknesses": [],
+"portrait": null,
+"s": "hf"
+},
+{
+"name": {
+"orig": "Philip Caldwell",
+"ru": null
+},
+"from": 1979,
+"to": 1985,
+"role": "председатель",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "hf"
+},
+{
+"name": {
+"orig": "Donald Petersen",
+"ru": null
+},
+"from": 1985,
+"to": 1990,
+"role": "председатель",
+"strengths": [
+"Taurus (1985–1986) с «аэро»-стилем — около 7 млн за всё время"
+],
+"weaknesses": [],
+"portrait": null,
+"s": "hf"
+},
+{
+"name": {
+"orig": "Harold Poling",
+"ru": null
+},
+"from": 1990,
+"to": 1993,
+"role": "председатель и CEO",
+"strengths": [
+"Taurus — самая продаваемая машина США в 1992 году"
+],
+"weaknesses": [],
+"portrait": null,
+"s": "hf"
+},
+{
+"name": {
+"orig": "Alex Trotman",
+"ru": null
+},
+"from": 1993,
+"to": 1998,
+"role": "председатель и CEO",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "hf"
+},
+{
+"name": {
+"orig": "Jacques Nasser",
+"ru": null
+},
+"from": 1999,
+"to": 2001,
+"role": "глава фирмы; с 1998 года исполнительный председатель — William Clay Ford Jr.",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "hf"
+}
+],
+"portrait": {
+"commons": "File:Henry ford 1919.jpg",
+"license": null
+},
+"history_check": [
+{
+"year": 1904,
+"what": "Model A всего за 1903–1904",
+"value": 1750,
+"s": "a"
+},
+{
+"year": 1909,
+"what": "выпуск Model T",
+"value": 10666,
+"s": "t"
+},
+{
+"year": 1911,
+"what": "выпуск Model T",
+"value": 34858,
+"s": "t"
+},
+{
+"year": 1913,
+"what": "выпуск Model T",
+"value": 170211,
+"s": "t"
+},
+{
+"year": 1915,
+"what": "выпуск Model T",
+"value": 308162,
+"s": "t"
+},
+{
+"year": 1917,
+"what": "выпуск Model T",
+"value": 735020,
+"s": "t"
+},
+{
+"year": 1921,
+"what": "выпуск Model T",
+"value": 971610,
+"s": "t"
+},
+{
+"year": 1923,
+"what": "выпуск Model T",
+"value": 2011125,
+"s": "t"
+},
+{
+"year": 1925,
+"what": "выпуск Model T",
+"value": 1911705,
+"s": "t"
+},
+{
+"year": 1926,
+"what": "выпуск Model T",
+"value": 1554465,
+"s": "t"
+},
+{
+"year": 1927,
+"what": "выпуск Model T (до остановки)",
+"value": 399725,
+"s": "t"
+},
+{
+"year": 1931,
+"what": "Model A всего за 1927–1931, более",
+"value": 4000000,
+"s": "p"
+},
+{
+"year": 1921,
+"what": "выпуск Ford — более 1 млн в год, почти вдесятеро больше Chevrolet",
+"value": 1000000,
+"s": "hf"
+},
+{
+"year": 1929,
+"what": "выпуск (вернул первенство), пик",
+"value": 1500000,
+"s": "hf"
+},
+{
+"year": 1973,
+"what": "выпуск марки Ford в США (рекорд)",
+"value": 2350000,
+"s": "hf"
+}
+],
+"diff": [
+"Игра: касса 15 000 долларов в августе 1899 года, 28 000 в июне 1903-го, 86 000 потеряно — сходится с en:Detroit Automobile Company и en:Ford Motor Company.",
+"Игра (пример в задании): выпуск 1908 года 10 202 и 1913 года 168 220 — в таблице en:Ford Model T: 1909 — 10 666, 1913 — 170 211 (финансовые годы); сверить, какой ряд берёт игра.",
+"Цена Model A: в en-статье — 750 долларов базовая (1903), 800–900 в 1904-м; в примере задания — 850."
+],
+"nf": [
+[
+"start.plant.workers",
+"числа рабочих на Касс-авеню и Мак-авеню в статьях нет"
+]
+],
+"src": {
+"born": "p",
+"died": "p",
+"company": [
+"dac",
+"hfc",
+"c"
+],
+"start": [
+"dac",
+"p",
+"a",
+"c"
+],
+"leaves": [
+"e",
+"h2"
+],
+"racing": "p",
+"portrait": "p",
+"name.ru": "p"
+},
+"pg": {
+"p": [
+"en",
+"Henry Ford"
+],
+"c": [
+"en",
+"Ford Motor Company"
+],
+"dac": [
+"en",
+"Detroit Automobile Company"
+],
+"hfc": [
+"en",
+"Henry Ford Company"
+],
+"a": [
+"en",
+"Ford Model A (1903–04)"
+],
+"t": [
+"en",
+"Ford Model T"
+],
+"e": [
+"en",
+"Edsel Ford"
+],
+"h2": [
+"en",
+"Henry Ford II"
+],
+"hf": [
+"en",
+"History of Ford Motor Company"
+]
+}
+}

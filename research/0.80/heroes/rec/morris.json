@@ -1,29 +1,227 @@
-{"id":"morris","name":{"orig":"William Morris, 1st Viscount Nuffield","ru":null},"born":"1877-10-10","died":"1963-08-22",
-"company":{"name":"The Morris Garage → W.R.M. Motors / Morris Motors Limited","founded":"1912","city":"Oxford (Longwall Street), завод — Cowley","country":"UK",
- "names_by_year":[{"from":1893,"name":"велосипедная мастерская Морриса (в 16 лет, сарай за домом родителей; затем лавка на High Street, 48)"},{"from":1902,"name":"гараж на Longwall Street: ремонт, такси, продажа и прокат машин (агент Arrol-Johnston, Belsize, Humber, Hupmobile, Singer, Standard, Wolseley)"},{"from":1912,"name":"автомобиль Morris «bullnose»; сборка в Каули"},{"from":1952,"name":"British Motor Corporation (слияние с Austin); марка Morris — до 1984"}]},
-"start":{"year_in_game":null,
- "history":"Моррис с 15 лет — ученик велосипедного мастера, с 16 — своя мастерская; собирал велосипеды «The Morris» и сам гонялся на них. С 1901 года — мотоциклы (Morris Motor Cycle), с 1902-го — гараж в Оксфорде и агентства семи марок. В 1912 году спроектировал «bullnose» Morris и начал сборку из покупных узлов (моторы и мосты — в том числе из США) в бывшем военном училище в Каули: мотор — White & Poppe, затем Continental (Детройт, 1 548 см³), после войны — копия от Hotchkiss (Ковентри).",
- "capital":{"value":null,"currency":"GBP","year":1912,"from":["доходы гаража и торговли"]},
- "plant":{"place":"Cowley, Oxford — бывшее военное училище","workers":null,"output_first_year":null},
- "models_first_3_years":[{"name":"Morris Oxford «bullnose»","year":1913,"price":null,"units":null,"engine":"White & Poppe","s":"c"},{"name":"Morris Cowley","year":1915,"price":null,"units":null,"engine":"Continental 1 548 см³","s":"c"}],
- "patents":[],"partners":[{"name":"White & Poppe; Continental (Detroit); Hotchkiss (Coventry)","what":"моторы","s":"c"},{"name":"Edward G. Budd","what":"совместная Pressed Steel Company (1926) — цельностальные кузова","s":"c"},{"name":"F. G. Woollard","what":"перевёл выпуск моторов с партий на поток","s":"c"}],
- "patron_design_office":null,"suppliers":[{"name":"Hotchkiss, Ковентри","what":"моторы","bought":"куплен в 1923 году — Morris Engines"},{"name":"Wolseley Motors","what":"марка и завод","bought":"куплена в феврале 1927 года за 730 000 фунтов (в личную собственность Морриса)"}],"state_orders":[]},
-"strengths":[
- {"what":"сборка из покупных узлов","years":"1912–1926","fact":"к 1926 году — 42 % британского выпуска автомобилей","s":"c"},
- {"what":"снижение цен при хорошем качестве","years":"1921–1926","fact":"в 1924 году обошёл Ford: крупнейший в стране, 51 % внутреннего рынка","s":"c"},
- {"what":"поток","years":"1923–1924","fact":"моторы: с менее чем 300 до 1 200 в неделю; завод — 2 000 машин в неделю к 1924 году","s":"c"},
- {"what":"выкуп поставщиков и марок","years":"1923–1927","fact":"Hotchkiss (1923), Pressed Steel (1926), Wolseley (1927) — из неё Morris Minor 1928 года","s":"p"}],
-"weaknesses":[
- {"what":"зависимость от поставщиков моторов","years":"1913–1923","fact":"White & Poppe не давали объёма; Continental после войны недоступен","closed_by":"покупка Hotchkiss (1923)","s":"c"},
- {"what":"малая машина появилась поздно","years":"1922–1928","fact":"ответ на Austin 7 — Morris Minor лишь в 1928 году (разработка Wolseley)","closed_by":"покупка Wolseley","s":"p"}],
-"unique":"Сборщик: проект свой, узлы — лучших поставщиков; цена падает, доля растёт, поставщиков потом выкупает.",
-"path":"1893 — велосипеды; 1902 — гараж; 1912–1913 — «bullnose» в Каули; 1923 — Hotchkiss; 1924 — первое место в Британии; 1926 — Pressed Steel; 1927 — Wolseley; 1928 — Minor; 1952 — BMC.",
-"racing":{"raced_himself":true,"years":"1890-е","facts":"гонялся на велосипедах своей сборки, выезжая до южного Лондона"},
-"leaves":{"year":1952,"how":"в 1952 году Morris слита с Austin в BMC; год ухода Морриса с постов в прочитанном не назван; умер 22 августа 1963 года"},
-"successors":[{"name":{"orig":"British Motor Corporation (Leonard Lord)","ru":null},"from":1952,"to":null,"role":"после слияния главным партнёром стала Austin (см. запись austin)","strengths":[],"weaknesses":[],"portrait":null,"s":"c"}],
-"portrait":{"commons":"File:WilliamMorris(c.1920).jpg","license":null},
-"history_check":[{"year":1924,"what":"доля внутреннего рынка, %","value":51,"s":"c"},{"year":1924,"what":"выпуск, машин в неделю","value":2000,"s":"c"},{"year":1926,"what":"доля британского выпуска, %","value":42,"s":"c"},{"year":1927,"what":"цена покупки Wolseley, фунтов","value":730000,"s":"p"}],
-"diff":["Игра: фирма «Моррис Гараж» — сходится с ранним именем дела (гараж на Longwall Street); года старта у героя в игре нет."],
-"nf":[["history_check","годового выпуска нет"],["leaves.year","нет"]],
-"src":{"born":"p","died":"p","company":["p","c"],"start":["p","c"],"racing":"p","portrait":"p"},
-"pg":{"p":["en","William Morris, 1st Viscount Nuffield"],"c":["en","Morris Motors"]}}
+{
+"id": "morris",
+"name": {
+"orig": "William Morris, 1st Viscount Nuffield",
+"ru": null
+},
+"born": "1877-10-10",
+"died": "1963-08-22",
+"company": {
+"name": "The Morris Garage → Morris Motors Limited",
+"founded": "1912",
+"city": "Oxford (Longwall Street), завод — Cowley",
+"country": "UK",
+"names_by_year": [
+{
+"from": 1893,
+"name": "велосипедная мастерская Морриса (в 16 лет, сарай за домом родителей; затем лавка на High Street, 48)"
+},
+{
+"from": 1902,
+"name": "гараж на Longwall Street: ремонт, такси, продажа и прокат машин (агент Arrol-Johnston, Belsize, Humber, Hupmobile, Singer, Standard, Wolseley)"
+},
+{
+"from": 1912,
+"name": "автомобиль Morris «bullnose»; сборка в Каули"
+},
+{
+"from": 1952,
+"name": "British Motor Corporation (слияние с Austin); марка Morris — до 1984"
+}
+]
+},
+"start": {
+"year_in_game": null,
+"history": "Моррис с 15 лет — ученик велосипедного мастера, с 16 — своя мастерская; собирал велосипеды «The Morris» и сам гонялся на них. С 1901 года — мотоциклы (Morris Motor Cycle), с 1902-го — гараж в Оксфорде и агентства семи марок. В 1912 году спроектировал «bullnose» Morris и начал сборку из покупных узлов (моторы и мосты — в том числе из США) в бывшем военном училище в Каули: мотор — White & Poppe, затем Continental (Детройт, 1 548 см³), после войны — копия от Hotchkiss (Ковентри).",
+"capital": {
+"value": null,
+"currency": "GBP",
+"year": 1912,
+"from": [
+"доходы гаража и торговли"
+]
+},
+"plant": {
+"place": "Cowley, Oxford — бывшее военное училище",
+"workers": null,
+"output_first_year": null
+},
+"models_first_3_years": [
+{
+"name": "Morris «bullnose» (Oxford)",
+"year": 1912,
+"price": null,
+"units": null,
+"engine": "White & Poppe; затем Continental 1 548 см³ (для Cowley и Oxford)",
+"s": "c"
+}
+],
+"patents": [],
+"partners": [
+{
+"name": "White & Poppe; Continental (Detroit); Hotchkiss (Coventry)",
+"what": "моторы",
+"s": "c"
+},
+{
+"name": "Edward G. Budd",
+"what": "совместная Pressed Steel Company (1926) — цельностальные кузова",
+"s": "c"
+},
+{
+"name": "F. G. Woollard",
+"what": "перевёл выпуск моторов с партий на поток",
+"s": "c"
+}
+],
+"patron_design_office": null,
+"suppliers": [
+{
+"name": "Hotchkiss, Ковентри",
+"what": "моторы",
+"bought": "куплен в 1923 году — Morris Engines"
+},
+{
+"name": "Wolseley Motors",
+"what": "марка и завод",
+"bought": "куплена в феврале 1927 года за 730 000 фунтов (в личную собственность Морриса)"
+}
+],
+"state_orders": []
+},
+"strengths": [
+{
+"what": "сборка из покупных узлов",
+"years": "1912–1926",
+"fact": "к 1926 году — 42 % британского выпуска автомобилей",
+"s": "c"
+},
+{
+"what": "снижение цен при хорошем качестве",
+"years": "1921–1926",
+"fact": "в 1924 году обошёл Ford: крупнейший в стране, 51 % внутреннего рынка",
+"s": "c"
+},
+{
+"what": "поток",
+"years": "1923–1924",
+"fact": "моторы: с менее чем 300 до 1 200 в неделю; завод — 2 000 машин в неделю к 1924 году",
+"s": "c"
+},
+{
+"what": "выкуп поставщиков и марок",
+"years": "1923–1927",
+"fact": "Hotchkiss (1923), Pressed Steel (1926), Wolseley (1927) — из неё Morris Minor 1928 года",
+"s": "p"
+}
+],
+"weaknesses": [
+{
+"what": "зависимость от поставщиков моторов",
+"years": "1913–1923",
+"fact": "White & Poppe не давали объёма; Continental после войны недоступен",
+"closed_by": "покупка Hotchkiss (1923)",
+"s": "c"
+},
+{
+"what": "малая машина появилась поздно",
+"years": "1922–1928",
+"fact": "малая 8-сильная машина с верхним распредвалом — Morris Minor — только в 1928 году (разработка купленной Wolseley)",
+"closed_by": "покупка Wolseley",
+"s": "p"
+}
+],
+"unique": "Сборщик: проект свой, узлы — лучших поставщиков; цена падает, доля растёт, поставщиков потом выкупает.",
+"path": "1893 — велосипеды; 1902 — гараж; 1912 — «bullnose» в Каули; 1923 — Hotchkiss; 1924 — первое место в Британии; 1926 — Pressed Steel; 1927 — Wolseley; 1928 — Minor; 1952 — BMC.",
+"racing": {
+"raced_himself": true,
+"years": "1890-е",
+"facts": "гонялся на велосипедах своей сборки, выезжая до южного Лондона"
+},
+"leaves": {
+"year": null,
+"how": "в 1952 году Morris слита с Austin в BMC; год ухода Морриса с постов в прочитанном не назван; умер 22 августа 1963 года"
+},
+"successors": [
+{
+"name": {
+"orig": "British Motor Corporation (Leonard Lord)",
+"ru": null
+},
+"from": 1952,
+"to": null,
+"role": "после слияния главным партнёром стала Austin (см. запись austin)",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+}
+],
+"portrait": {
+"commons": "File:WilliamMorris(c.1920).jpg",
+"license": null
+},
+"history_check": [
+{
+"year": 1924,
+"what": "доля внутреннего рынка, %",
+"value": 51,
+"s": "c"
+},
+{
+"year": 1924,
+"what": "выпуск, машин в неделю",
+"value": 2000,
+"s": "c"
+},
+{
+"year": 1926,
+"what": "доля британского выпуска, %",
+"value": 42,
+"s": "c"
+},
+{
+"year": 1927,
+"what": "цена покупки Wolseley, фунтов",
+"value": 730000,
+"s": "p"
+}
+],
+"diff": [
+"Игра: фирма «Моррис Гараж» — сходится с ранним именем дела (гараж на Longwall Street); года старта у героя в игре нет."
+],
+"nf": [
+[
+"history_check",
+"годового выпуска нет"
+],
+[
+"leaves.year",
+"нет"
+]
+],
+"src": {
+"born": "p",
+"died": "p",
+"company": [
+"p",
+"c"
+],
+"start": [
+"p",
+"c"
+],
+"racing": "p",
+"portrait": "p"
+},
+"pg": {
+"p": [
+"en",
+"William Morris, 1st Viscount Nuffield"
+],
+"c": [
+"en",
+"Morris Motors"
+]
+}
+}

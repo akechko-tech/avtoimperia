@@ -7,6 +7,15 @@ import cached, parse, seasons
 from gamewin import WIN
 from manual import MAN, YEAR_RULES
 from venues import VENUES
+try:
+    from manual import DE_ART
+except ImportError:
+    DE_ART = {}
+try:
+    from manual import FR_ART
+except ImportError:
+    FR_ART = {}
+FR_LINKS = json.load(open(BASE + '/tools/_fr_links_all.json')) if os.path.exists(BASE + '/tools/_fr_links_all.json') else {}
 CIRCUITS = [json.loads(l) for l in open(BASE + '/circuits.jsonl', encoding='utf-8')] if os.path.exists(BASE + '/circuits.jsonl') else []
 
 TODAY = time.strftime('%Y-%m-%d')
@@ -29,11 +38,15 @@ def hms(s):
     if m: return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3) or 0)
     m = re.match(r'^(\d+)[:h](\d{1,2})[:.m\'](\d{1,2}(?:\.\d+)?)s?$', s)
     if m: return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    m = re.match(r"^(\d+)\s*(?:h|:|')\s*(\d{1,2})\s*(?:m|min|:|\.|')\s*(\d{1,2}(?:\.\d+)?)\s*s?$", s)
+    if m: return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    m = re.match(r'^(\d{1,2}):(\d{2}(?:\.\d+)?)$', s)   # мм:сс
+    if m and int(m.group(1)) >= 20: return int(m.group(1)) * 60 + float(m.group(2))
     return None
 
 def season_date(s, year):
     if not s: return (None, None)
-    s = re.sub(r'\s*/.*', '', s)  # «21 Sep / 28 Sep» — берём первую, вторую покажем как расхождение
+    s = re.sub(r'^\(?(\d+\s+[A-Za-z]+)\)?\s*/.*', r'\1', s)  # «21 Sep / 28 Sep» — берём первую, вторую покажем как расхождение; «10/11 Jun» не трогаем
     return parse.parse_date(s, year)
 
 def setp(d, path, val):
@@ -84,9 +97,19 @@ def build_one(r, match):
         lang, t = man['article']; x = cached.raw(lang, t)
         if x: title, text = t, x
     box = parse.infobox_race(text) if text else {}
-    cl = parse.classification(text) if text else {}
+    if text:
+        _b = {k.lower(): v for k, v in box.items()}
+        _hint = parse.clean(_b.get('first_driver')) if _b.get('first_driver') else None
+        _laps = parse.num(_b.get('distance_laps')) if _b.get('distance_laps') and '&' not in _b['distance_laps'] else None
+        cl = parse.classification(text, _hint, int(_laps) if _laps else None)
+    else:
+        cl = {}
     if text:
         s1 = S(man['article'][0] if man.get('article') else 'en', title)
+        L = cached.ll('en', title) if not man.get('article') else None
+        if L and L.get('ru'):
+            P['name']['ru'] = L['ru']; P['src']['name.ru'] = s1; P['name']['ru_note'] = 'название русской статьи Википедии (межъязыковая ссылка)'
+        elif L is not None: P['name']['ru_note'] = 'русской статьи у статьи года нет (межъязыковые ссылки проверены)'
         B = {k.lower(): v for k, v in box.items()}
         g = lambda k: parse.clean(B.get(k)) if B.get(k) else None
         put('name.orig', g('official name'), s1)
@@ -97,19 +120,31 @@ def build_one(r, match):
             else: d1, d2 = parse.parse_date(ds, year)
             put('date.from', d1, s1); put('date.to', d2, s1)
         put('venue.place', g('location'), s1)
+        CC = {'france': 'FR', 'italy': 'IT', 'germany': 'DE', 'belgium': 'BE', 'switzerland': 'CH', 'monaco': 'MC', 'united kingdom': 'GB', 'uk': 'GB', 'spain': 'ES', 'libya': 'LY', 'italian libya': 'LY',
+              'czechoslovakia': 'CZ', 'netherlands': 'NL', 'sweden': 'SE', 'ireland': 'IE', 'isle of man': 'IM', 'tripolitania': 'LY', 'italian tripolitania': 'LY'}
+        if g('country') and g('country').lower() in CC: put('venue.country', CC[g('country').lower()], s1)
         c = g('course')
         if c and not re.search(r'^(road|street|permanent|temporary|converted|public|closed)', c, re.I): put('venue.name', c, s1)
         elif c: P['venue']['kind_in_source'] = c
         put('venue.lap_km', parse.num(B.get('course_km')) if not re.search(r'&', B.get('course_km') or '') else None, s1)
-        if not P['venue']['lap_km'] and B.get('course_length') and re.search(r'mi', B['course_length']) and parse.num(B['course_length']):
-            put('venue.lap_km', round(parse.num(B['course_length']) * 1.609344, 3), s1); P['venue']['lap_note'] = 'пересчёт из миль: ' + parse.clean(B['course_length'])
-        if B.get('distance_length') and re.search(r'mi', B['distance_length']) and parse.num(B['distance_length']) and not B.get('distance_km'):
-            put('venue.dist_km', round(parse.num(B['distance_length']) * 1.609344, 2), s1); P['venue']['dist_note'] = 'пересчёт из миль: ' + parse.clean(B['distance_length'])
         v = parse.num(B.get('distance_laps')) if not re.search(r'&', B.get('distance_laps') or '') else None; put('venue.laps', int(v) if v else None, s1)
+        cl_ = parse.clean(B.get('course_length')) if B.get('course_length') else ''
+        dl_ = parse.clean(B.get('distance_length')) if B.get('distance_length') else ''
+        if not P['venue']['lap_km'] and cl_ and parse.num(cl_):
+            if re.search(r'\bkm\b|kilomet', cl_): put('venue.lap_km', parse.num(cl_), s1)
+            elif re.search(r'\bmi(les?)?\b', cl_):
+                put('venue.lap_km', round(parse.num(cl_) * 1.609344, 3), s1); P['venue']['lap_note'] = 'пересчёт из миль: ' + cl_
         put('venue.dist_km', parse.num(B.get('distance_km')), s1)
+        if not P['venue']['dist_km'] and dl_ and parse.num(dl_):
+            if re.search(r'\bkm\b|kilomet', dl_): put('venue.dist_km', parse.num(dl_), s1)
+            elif re.search(r'\bmi(les?)?\b', dl_):
+                put('venue.dist_km', round(parse.num(dl_) * 1.609344, 2), s1); P['venue']['dist_note'] = 'пересчёт из миль: ' + dl_
+        if P['venue']['lap_km'] and P['venue']['lap_km'] > 300:
+            P['venue']['lap_km'] = P['venue']['lap_km'] / 1000.0; P['venue']['lap_note'] = 'в карточке статьи длина записана как «%s» — прочитано как километры с десятичной запятой' % parse.clean(B.get('course_km'))
+            if P['venue']['dist_km'] and P['venue']['dist_km'] > 5000: P['venue']['dist_km'] = round(P['venue']['dist_km'] / 1000.0, 3)
         put('weather', g('weather'), s1)
         if g('pole_driver'):
-            put('result.pole', g('pole_driver') + ((' (' + g('pole_team') + ')') if g('pole_team') else '') + ((', ' + g('pole_time')) if g('pole_time') else ''), s1)
+            put('result.pole', g('pole_driver') + ((' (' + g('pole_team') + ')') if g('pole_team') else '') + ((', ' + g('pole_time')) if g('pole_time') and not re.search(r'drawn|ballot', g('pole_time'), re.I) else ''), s1)
         if g('fast_driver'):
             put('result.fastest_lap', g('fast_driver') + ((' (' + g('fast_team') + ')') if g('fast_team') else '') + ((', ' + g('fast_time')) if g('fast_time') else ''), s1)
         w = g('first_driver')
@@ -119,10 +154,15 @@ def build_one(r, match):
             put('start.type', 'grid', s1); P['start']['grid_by'] = 'ballot'
         elif (g('grid_from_number') or '').lower() == 'true':
             put('start.type', 'grid', s1); P['start']['grid_by'] = 'car numbers'
+        elif g('pole_time') and re.search(r'drawn|ballot', g('pole_time'), re.I):
+            put('start.type', 'grid', s1); P['start']['grid_by'] = 'ballot'
         elif g('pole_time'):
             put('start.type', 'grid', s1); P['start']['grid_by'] = 'practice times'
-        if not P['start']['type'] and (re.search(r'^==+\s*(Starting grid|Grid|Starting positions)[^=\n]*==+', text, re.M | re.I) or cl.get('grid')):
+        if not P['start']['type'] and (re.search(r'^==+\s*(Starting grid|Grid|Starting positions)[^=\n]*==+', text, re.M | re.I) or cl.get('grid') or cl.get('has_grid')):
             put('start.type', 'grid', s1)
+        hh = parse.heats(text)
+        if hh and not P['schedule']['stages']:
+            P['schedule']['stages'] = hh; P['src']['schedule.stages'] = s1
         if cl.get('winner'):
             if not P['result']['winner']: put('result.winner', cl['winner'], s1)
             if cl.get('car'): put('result.car', cl['car'], s1)
@@ -133,6 +173,16 @@ def build_one(r, match):
                 if re.search(r'\d', rest): put('result.time', rest, s1)
             elif cl.get('time') and re.search(r'\d', cl['time']): put('result.time', cl['time'], s1)
             if not P['venue']['laps'] and cl.get('laps') and cl['laps'].isdigit(): put('venue.laps', int(cl['laps']), s1)
+            elif P['venue']['laps'] and cl.get('laps') and cl['laps'].isdigit() and int(cl['laps']) != P['venue']['laps']:
+                tl = int(cl['laps']); il = P['venue']['laps']; lk = P['venue']['lap_km']; sec_ = hms(cl.get('time') or '')
+                ok_i = bool(sec_ and lk and 30 <= il * lk / sec_ * 3600 <= 235); ok_t = bool(sec_ and lk and 30 <= tl * lk / sec_ * 3600 <= 235)
+                if ok_t and not ok_i:
+                    P['diff'].append('conflict: в карточке статьи года %d кругов (%s км), в итоговой таблице у победителя %d кругов; со временем победителя сходится таблица — в паспорт взято %d кругов' % (il, ('%g' % (P['venue']['dist_km'] or 0)).replace('.', ','), tl, tl))
+                    P['venue']['laps_infobox'] = il; P['venue']['dist_km_infobox'] = P['venue']['dist_km']
+                    P['venue']['laps'] = tl; P['venue']['dist_km'] = round(tl * lk, 3); P['venue']['dist_note'] = 'пересчёт: круги победителя по таблице × длина круга'
+                else:
+                    P['venue']['laps_table'] = tl
+                    P['diff'].append('conflict: в карточке статьи года %d кругов, в итоговой таблице у победителя — %d' % (il, tl))
         if cl.get('starters'):
             put('result.starters', cl['starters'], s1); put('result.classified', cl['classified'], s1)
             P['result']['count_note'] = 'подсчёт строк итоговой таблицы статьи'
@@ -162,7 +212,7 @@ def build_one(r, match):
         else:
             if not P['name']['orig']: put('name.orig', d.get('name'), s2)
             f, t2 = season_date(d.get('date'), year)
-            if d.get('date') and '/' in d['date']: P['date']['note'] = 'в статье сезона две даты: ' + d['date']
+            if d.get('date') and re.search(r'[A-Za-z]\)?\s*/', d['date']): P['date']['note'] = 'в статье сезона две даты: ' + d['date']
             if f and not P['date']['from']: put('date.from', f, s2); put('date.to', t2, s2)
             elif f and P['date']['from'] and not (P['date']['from'] <= f <= P['date']['to'] or P['date']['from'] <= t2 <= P['date']['to']):
                 P['date']['conflict'] = {'%s' % P['src'].get('date.from'): [P['date']['from'], P['date']['to']], s2: [f, t2]}
@@ -182,7 +232,8 @@ def build_one(r, match):
             if wd and not P['result']['winner']: put('result.winner', wd.replace(';', ' /'), s2)
             elif wd and P['result']['winner']:
                 a = fold(P['result']['winner']).split()[-1]
-                if a not in fold(wd): P['diff'].append('conflict: победитель в статье года «%s», в статье сезона «%s»' % (P['result']['winner'], wd))
+                import difflib as _dl
+                if a not in fold(wd) and not any(_dl.SequenceMatcher(None, a, w_).ratio() >= 0.84 for w_ in re.split(r'[^a-z]+', fold(wd))): P['diff'].append('conflict: победитель в статье года «%s», в статье сезона «%s»' % (P['result']['winner'], wd))
             wc = d.get('winning constructor')
             if wc and (not P['result']['car'] or len(wc) > len(P['result']['car']) and fold(P['result']['car']).split()[0] in fold(wc)):
                 put('result.car', wc.replace(';', ' '), s2)
@@ -205,9 +256,119 @@ def build_one(r, match):
                 put('rules.championship', "World Manufacturers' Championship %d (AIACR)" % year, s2)
             if (re.search(r'Grande?s? .preuves?', sec) or re.search(r'European Championship|Manufacturers', sec)) and (inch or year >= 1946):
                 P['rules']['status'] = 'Grande Épreuve'; P['src']['rules.status'] = s2
+            if dist and dist != '?' and not re.search(r'winner', dist) and not (tm and re.search(r'hour', tm)) and not (reg and re.search(r'handicap', reg, re.I)) and not P['rules']['winner_by']:
+                P['rules']['winner_by'] = 'time'; P['src']['rules.winner_by'] = s2; P['rules']['winner_by_note'] = 'гонка на заданную дистанцию (в таблице статьи сезона — дистанция, а не время)'
             if dist and re.search(r'winner', dist) and tm and re.search(r'hour', tm):
                 put('rules.winner_by', 'distance', s2); P['schedule']['notes'] = 'гонка на время: %s; путь победителя — %s' % (tm, dist.replace(';', ' '))
                 P['src']['schedule.notes'] = s2
+
+    # --- немецкая статья года: блок «Renndaten» (старт, финиш, погода, круг, время, средняя скорость, лучший круг)
+    dt = man.get('de_article') or DE_ART.get(key)
+    dx = cached.raw('de', dt) if dt else ''
+    if dx and P['held'] is not False:
+        sd = S('de', dt)
+        RD = {}
+        for m in re.finditer(r'^\*\s*([^:\n]{3,40}):\s*(.+)$', dx, re.M):
+            RD[m.group(1).strip()] = parse.clean(m.group(2))
+        def dnum(v):
+            m = re.search(r'\d+(?:[.,]\d+)?', (v or '').replace('.', '').replace(',', '.') if re.search(r'\d,\d', v or '') else (v or ''))
+            return float(m.group(0)) if m else None
+        def fill(path, val, note=None):
+            if val in (None, ''): return
+            cur = getp(P, path)
+            if cur in (None, '') or (path == 'result.time' and P['result'].get('time_note')) or (path == 'result.fastest_lap' and isinstance(cur, str) and not re.search(r'\d', cur) and re.search(r'\d', str(val))):
+                setp(P, path, val); P['src'][path] = sd
+                if path == 'result.time': P['result'].pop('time_note', None)
+            elif isinstance(cur, (int, float)) and isinstance(val, (int, float)) and abs(cur - val) > max(0.5, 0.01 * abs(cur)):
+                P.setdefault('alt_de', {})[path] = val
+        if RD.get('Gestartet') and dnum(RD['Gestartet']): fill('result.starters', int(dnum(RD['Gestartet'])))
+        if RD.get('Gewertet') and dnum(RD['Gewertet']): fill('result.classified', int(dnum(RD['Gewertet'])))
+        if RD.get('Gemeldet') and dnum(RD['Gemeldet']): P['result']['entries'] = int(dnum(RD['Gemeldet'])); P['src']['result.entries'] = sd
+        w = RD.get('Wetter am Renntag')
+        if w and not re.search(r'unbekannt', w): fill('weather', w)
+        if RD.get('Streckenlänge'): fill('venue.lap_km', dnum(RD['Streckenlänge']))
+        for kk in RD:
+            if kk.startswith('Fahrzeit') and RD[kk]: fill('result.time', re.sub(r'\s*h$', '', RD[kk]).replace(',', '.'))
+            if kk.startswith('Gesamtrunden') and dnum(RD[kk]): fill('venue.laps', int(dnum(RD[kk])))
+            if kk.startswith('Gesamtdistanz') and dnum(RD[kk]): fill('venue.dist_km', dnum(RD[kk]))
+        if RD.get('Siegerschnitt') and dnum(RD['Siegerschnitt']): fill('result.avg_kmh', dnum(RD['Siegerschnitt']))
+        fl = RD.get('Schnellste Rennrunde')
+        if fl and not re.search(r'unbekannt|keine', fl): fill('result.fastest_lap', fl)
+        pp = RD.get('Pole Position')
+        if pp and re.search(r'keine', pp): P['start']['pole_note'] = 'по статье de: поул-позиции не было'; P['src']['start.pole_note'] = sd
+        elif pp and not re.search(r'unbekannt', pp): fill('result.pole', pp)
+        if RD.get('Rennklassen') and not P['rules']['classes']: P['rules']['classes'] = 'классов: ' + RD['Rennklassen']; P['src']['rules.classes'] = sd
+        if RD.get('Zuschauer') and not re.search(r'unbekannt', RD['Zuschauer']): P['schedule']['spectators'] = RD['Zuschauer']; P['src']['schedule.spectators'] = sd
+        if RD.get('Rennserie'): P['rules']['series_de'] = RD['Rennserie']
+        if getp(P, 'result.starters') and P['src'].get('result.starters') == sd: P['result'].pop('count_note', None)
+
+    # --- французская статья года: карточка (круги, круг, дистанция, победитель, время, поул, лучший круг), число стартовавших и дата из текста
+    ft = FR_ART.get(key) or FR_LINKS.get(key)
+    fx = cached.raw('fr', ft) if ft else ''
+    FB = {k.lower(): v for k, v in wk.infobox(fx).items()} if fx else {}
+    if fx and FB.get('pilote vainqueur') and P['result']['winner']:
+        import difflib as _d2
+        fw = fold(parse.clean(re.sub(r'\{\{[^{}]*\}\}', '', FB['pilote vainqueur'])) or '')
+        a_ = fold(P['result']['winner']).replace('"', '').split('/')[0].split()
+        a_ = a_[-1] if a_ else ''
+        if fw and a_ and a_ not in fw and not any(_d2.SequenceMatcher(None, a_, w_).ratio() >= 0.8 for w_ in re.split(r'[^a-z]+', fw)):
+            P['diff'].append('conflict: победитель по статье fr «%s» — %s; по другим источникам — %s (данные статьи fr в паспорт не взяты)' % (ft, parse.clean(re.sub(r'\{\{[^{}]*\}\}', '', FB['pilote vainqueur'])), P['result']['winner']))
+            fx = ''
+    if fx and P['held'] is not False:
+        sf = S('fr', ft)
+        def fclean(v):
+            if not v: return None
+            v = re.sub(r'\{\{\s*heure\s*\|([^{}]*)\}\}', lambda m: ':'.join(x.strip() or '0' for x in m.group(1).split('|')[:3]).replace('0:', '', 1) if m.group(1).split('|')[0].strip() == '' else ':'.join(x.strip() for x in m.group(1).split('|')[:3]) + (('.' + m.group(1).split('|')[3].strip()) if len(m.group(1).split('|')) > 3 and m.group(1).split('|')[3].strip() not in ('', '0') else ''), v)
+            v = re.sub(r'\{\{\s*formatnum\s*:\s*([^{}]*)\}\}', r'\1', v)
+            v = re.sub(r'\{\{\s*unité\s*\|([^|{}]*)\|?([^|{}]*)[^{}]*\}\}', r'\1 \2', v)
+            v = re.sub(r'\{\{\s*[A-Z]{3}(-d)?\s*\}\}', '', v)
+            return parse.clean(v)
+        def fnum(v):
+            v = fclean(v)
+            m = re.search(r'\d+(?:[.,]\d+)?', (v or '').replace('\u00a0', '').replace(' ', ''))
+            return float(m.group(0).replace(',', '.')) if m else None
+        def ffill(path, val):
+            if val in (None, ''): return
+            cur = getp(P, path)
+            if cur in (None, '') or (path == 'result.time' and P['result'].get('time_note')) or (path == 'result.fastest_lap' and isinstance(cur, str) and not re.search(r'\d', cur) and re.search(r'\d', str(val))):
+                setp(P, path, val); P['src'][path] = sf
+                if path == 'result.time': P['result'].pop('time_note', None)
+            elif isinstance(cur, (int, float)) and isinstance(val, (int, float)) and abs(cur - val) > max(0.5, 0.01 * abs(cur)):
+                P.setdefault('alt_fr', {})[path] = val
+        def fk(*names):
+            for n in names:
+                if FB.get(n): return FB[n]
+            return None
+        ffill('venue.laps', int(fnum(fk('nombre de tours'))) if fnum(fk('nombre de tours')) else None)
+        ffill('venue.lap_km', fnum(fk('longueur du circuit km', 'longueur km')))
+        ffill('venue.dist_km', fnum(fk('distance de course km', 'distance km')))
+        ffill('result.winner', fclean(fk('pilote vainqueur')))
+        ffill('result.car', fclean(fk('écurie vainqueur', 'voiture vainqueur')))
+        tv = fclean(fk('temps total vainqueur', 'temps vainqueur')) or ''
+        mv = re.search(r'vitesse moyenne\s*:?\s*([\d.,]+)\s*km/h', tv)
+        tv0 = re.split(r'[;(]', tv)[0].strip()
+        if tv0 and re.search(r'\d', tv0): ffill('result.time', tv0)
+        if mv: ffill('result.avg_kmh', float(mv.group(1).replace(',', '.')))
+        if fnum(fk('vitesse moyenne vainqueur', 'moyenne vainqueur')): ffill('result.avg_kmh', fnum(fk('vitesse moyenne vainqueur', 'moyenne vainqueur')))
+        pp = fclean(fk('pilote en pole', 'pilote pole'))
+        if pp and not pp.startswith('?'):
+            tp = fclean(fk('temps pole')) or ''
+            ffill('result.pole', pp + ((' (' + fclean(fk('écurie pole')) + ')') if fk('écurie pole') and fclean(fk('écurie pole')) else '') + ((', ' + tp) if tp and not re.search(r'tirage|ballot|attribu', tp) else ''))
+            if re.search(r'tirage au sort|ballot', tp) and not P['start']['type'] and year >= 1922:
+                P['start']['type'] = 'grid'; P['start']['grid_by'] = 'ballot'; P['src']['start.type'] = sf
+            elif re.search(r'tirage au sort|ballot', tp):
+                P['start']['order_by'] = 'ballot (порядок старта — по жребию)'; P['src']['start.order_by'] = sf
+        fl = fclean(fk('pilote record tour', 'pilote meilleur tour'))
+        if fl and not fl.startswith('?'): ffill('result.fastest_lap', fl + ((' (' + fclean(fk('écurie record tour')) + ')') if fk('écurie record tour') and fclean(fk('écurie record tour')) else '') + ((', ' + re.sub(r';\s*\(vitesse moyenne\s*:?\s*', ' (', fclean(fk('temps record tour')))) if fk('temps record tour') and fclean(fk('temps record tour')) else ''))
+        if fk('météo', 'meteo') and fclean(fk('météo', 'meteo')): ffill('weather', fclean(fk('météo', 'meteo')))
+        ftxt = wk.plain(fx[:8000])
+        m = re.search(r'(\d+)\s+partants', ftxt)
+        if m: ffill('result.starters', int(m.group(1)))
+        if not P['date']['from']:
+            m = re.search(r'\{\{\s*date-?\s*\|\s*(\d{1,2})(?:er)?\s+([a-zéû]+)\s+(\d{4})', fx[:6000])
+            FRM = {'janvier': 1, 'février': 2, 'mars': 3, 'avril': 4, 'mai': 5, 'juin': 6, 'juillet': 7, 'août': 8, 'septembre': 9, 'octobre': 10, 'novembre': 11, 'décembre': 12}
+            if m and m.group(2) in FRM and int(m.group(3)) == year:
+                dd = '%d-%02d-%02d' % (year, FRM[m.group(2)], int(m.group(1))); ffill('date.from', dd); ffill('date.to', dd)
 
     # --- правила года (из раздела Regulations статьи сезона; записаны в manual.YEAR_RULES своими словами)
     yr = YEAR_RULES.get(year)
@@ -215,6 +376,10 @@ def build_one(r, match):
         s2 = S('en', '%d Grand Prix season' % year)
         P['rules']['year_formula'] = yr; P['src']['rules.year_formula'] = s2
 
+    # --- формула этапа чемпионата Европы, если в таблице сезона её нет: международная формула года
+    if not P['rules']['formula'] and P['rules']['championship'] and 'European Championship' in P['rules']['championship'] and yr:
+        s2 = S('en', '%d Grand Prix season' % year)
+        P['rules']['formula'] = 'AIACR (этап чемпионата Европы: международная формула года, см. rules.year_formula)'; P['src']['rules.formula'] = s2
     # --- очки чемпионата Европы (статья о чемпионате)
     if P['rules']['championship'] and 'European Championship' in P['rules']['championship'] and cached.raw('en', 'European Championship (auto racing)'):
         s3 = S('en', 'European Championship (auto racing)')
@@ -253,7 +418,9 @@ def build_one(r, match):
             V = P['venue']
             if V['name'] and fold(V['name']) != fold(cname): V['name_in_source'] = V['name']
             V['circuit'] = cname
+            if not V['name']: V['name'] = cname; P['src']['venue.name'] = 'tools/venues.py (трасса по статьям сезона и года)'
             cands = [c for c in CIRCUITS if c['circuit'] == cname and c.get('years') and c['years'][0] <= year <= c['years'][1]]
+            if man.get('variant_rx'): cands = [c for c in cands if re.search(man['variant_rx'], c['variant'])]
             pick = None
             if cands and V['lap_km']:
                 withlen = [c for c in cands if c.get('lap_km')]
@@ -262,15 +429,18 @@ def build_one(r, match):
                     if abs(best['lap_km'] - V['lap_km']) / V['lap_km'] <= 0.03: pick = best
                     else:
                         P['diff'].append('conflict: длина круга в статье о гонке %s км, в статье о трассе для варианта «%s» — %s км' % (('%g' % V['lap_km']).replace('.', ','), best['variant'], ('%g' % best['lap_km']).replace('.', ',')))
-                        if len(cands) == 1: pick = best
+                        if len(cands) == 1 and abs(best['lap_km'] - V['lap_km']) / V['lap_km'] <= 0.10: pick = best
+                        else: V['variant_note'] = 'вариант схемы не определён: длина круга гонки не совпадает ни с одним вариантом из статьи о трассе'
                 elif len(cands) == 1: pick = cands[0]
             elif len(cands) == 1: pick = cands[0]
             if pick:
                 cs = pick['sources'][0]; s = S(cs['lang'], cs['title'])
                 V['variant'] = pick['variant']; P['src']['venue.variant'] = s
                 if pick.get('country'): V['country'] = pick['country']
-                if pick.get('direction'): V['direction'] = pick['direction']; P['src']['venue.direction'] = s
-                if pick.get('direction_note'): V['direction_note'] = pick['direction_note']
+                if pick.get('direction') and not V.get('direction'):
+                    ds = pick['sources'][-1] if len(pick['sources']) > 1 else cs
+                    V['direction'] = pick['direction']; P['src']['venue.direction'] = S(ds['lang'], ds['title'])
+                if pick.get('direction_note') and not V.get('direction_note'): V['direction_note'] = pick['direction_note']
                 if not V['lap_km'] and pick.get('lap_km'):
                     V['lap_km'] = pick['lap_km']; P['src']['venue.lap_km'] = s; V['lap_note'] = 'длина круга — из статьи о трассе (вариант года), не из отчёта о гонке'
                 if not V['place'] and pick.get('place'): V['place'] = pick['place']
@@ -279,6 +449,9 @@ def build_one(r, match):
             if not V['country']:
                 cc = [c for c in CIRCUITS if c['circuit'] == cname]
                 if cc: V['country'] = cc[0]['country']
+            if not V['country']:
+                from circ_manual import COUNTRY
+                if COUNTRY.get(cname): V['country'] = COUNTRY[cname]
 
     if P['held'] is None:
         P['held'] = True if (P['result']['winner'] or P['date']['from']) else None
@@ -296,7 +469,16 @@ def build_one(r, match):
             V['dist_km_calc'] = round(V['lap_km'] * V['laps'], 2)
         sec = hms(P['result']['time']) if not P['result'].get('time_note') else None
         dk = V['dist_km'] or V.get('dist_km_calc')
-        if sec and dk: P['result']['avg_kmh_calc'] = round(dk / sec * 3600, 2)
+        if sec and dk:
+            a = round(dk / sec * 3600, 2)
+            if 30 <= a <= 235:
+                P['result']['avg_kmh_calc'] = a
+                b_ = P['result'].get('avg_kmh')
+                if b_ and abs(a - b_) / b_ > 0.03:
+                    P['diff'].append('conflict: средняя скорость в источнике %s км/ч, а пересчёт «дистанция / время» даёт %s км/ч — числа источников не сходятся%s' % (('%g' % b_).replace('.', ','), ('%g' % a).replace('.', ','), ' (гонка с гандикапом: дистанция победителя могла быть иной)' if P['rules'].get('winner_by') == 'handicap' or rid == 'tt' else ''))
+            else:
+                P['diff'].append('conflict: дистанция (%s км) и время победителя (%s) в источнике не сходятся — выходит %s км/ч; одно из чисел в статье ошибочно' % (('%g' % dk).replace('.', ','), P['result']['time'], ('%g' % a).replace('.', ',')))
+                P['result']['avg_note'] = 'пересчёт не записан: числа источника не сходятся'
         if P['format'] is None:
             if V['lap_km']:
                 P['format'] = 'road' if V['lap_km'] >= 30 else 'circuit'; P['src']['format'] = 'derived: venue.lap_km (см. notes.md)'
@@ -305,12 +487,24 @@ def build_one(r, match):
         if P['rules']['winner_by'] is None and V['laps'] and (V['dist_km'] or V['lap_km']) and P['result']['time']:
             P['rules']['winner_by'] = 'time'; P['src']['rules.winner_by'] = P['src'].get('venue.laps')
 
+    # --- расхождения с французской/немецкой статьёй года
+    for lg, ak in (('fr', 'alt_fr'), ('de', 'alt_de')):
+        for path, val in (P.get(ak) or {}).items():
+            cur = getp(P, path)
+            if isinstance(cur, (int, float)) and abs(cur - val) <= max(1.5, 0.004 * abs(cur)): continue
+            P['diff'].append('conflict: %s — %s (основной источник) или %s (статья года %s)' % (path, ('%g' % cur).replace('.', ',') if isinstance(cur, (int, float)) else cur, ('%g' % val).replace('.', ','), lg))
     # --- сверка с игрой
     G = P['game']
     if P['held']:
         if P['date']['from']:
             m1 = int(P['date']['from'][5:7]); d1 = int(P['date']['from'][8:10]); m2 = int(P['date']['to'][5:7]); d2 = int(P['date']['to'][8:10])
-            if G['month'] not in (m1, m2):
+            alt = set()
+            for v in (P['date'].get('conflict') or {}).values():
+                for dd in (v if isinstance(v, list) else [v]):
+                    if isinstance(dd, str) and len(dd) >= 7: alt.add(int(dd[5:7]))
+            if G['month'] not in (m1, m2) and G['month'] in alt:
+                P['diff'].append('месяц игры (%s) совпадает с одной из двух дат источников — см. conflict' % RU_MON[G['month']])
+            elif G['month'] not in (m1, m2):
                 ds = ('%d %s' % (d1, RU_MON_G[m1])) if P['date']['from'] == P['date']['to'] else ('%d %s — %d %s' % (d1, RU_MON_G[m1], d2, RU_MON_G[m2])) if m1 != m2 else ('%d–%d %s' % (d1, d2, RU_MON_G[m1]))
                 P['diff'].append('в игре месяц %s, в истории — %s %d года' % (RU_MON[G['month']], ds, year))
         dk = P['venue']['dist_km'] or P['venue'].get('dist_km_calc')
@@ -338,7 +532,9 @@ def build_one(r, match):
                 'rules.winner_by', 'rules.formula', 'result.winner', 'result.car', 'result.time', 'result.avg_kmh', 'result.starters', 'result.classified', 'result.pole', 'result.fastest_lap', 'weather']
         P['missing'] = [p for p in need if getp(P, p) in (None, '')]
         if not P['prizes']: P['missing'].append('prizes')
-        if not P['name']['ru']: P['missing'].append('name.ru')
+        if not P['name']['ru']:
+            if not text: P['name']['ru_note'] = 'статьи года в английской Википедии нет — русскую статью по межъязыковой ссылке искать негде'
+            if not P['name'].get('ru_note'): P['missing'].append('name.ru')
     elif P['held'] is None:
         P['missing'] = ['all']
     for k in ('_champ_hint', '_bold_in_season'):

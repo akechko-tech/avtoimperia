@@ -1,314 +1,314 @@
 {"h": "ny", "year": 1900, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "date": {"from": "1900-11-03", "to": "1900-11-10"}, "venue": {"name": "Madison Square Garden", "city": "New York", "country": "US"}, "organizer": "Automobile Club of America; National Association of Automobile Manufacturers (N.A.A.M.)", "_date_note": "в de-статье эти даты стоят с годом 1896 при том, что выставка, по ней же, существует с 1900 года; год 1900 — по счёту самой выставки"}, "add": {"facts": ["Первая «Нью-Йоркская автомобильная выставка» — в Мэдисон-сквер-гарден; устроители — Автомобильный клуб Америки и союз заводчиков N.A.A.M."]}}
 {"h": "ny", "year": 1900, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {"facts": ["Первая автомобильная выставка в Северной Америке; с тех пор проходит каждый год."]}}
-{"h": "ny", "year": 1903, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"}, "add": {}}
-{"h": "ny", "year": 1904, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"}, "add": {}}
-{"h": "ny", "year": 1905, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"}, "add": {}}
-{"h": "ny", "year": 1906, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"}, "add": {}}
-{"h": "ny", "year": 1907, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"}, "add": {}}
-{"h": "ny", "year": 1908, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"}, "add": {}}
-{"h": "ny", "year": 1909, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"}, "add": {}}
-{"h": "ny", "year": 1910, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"}, "add": {}}
-{"h": "ny", "year": 1911, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"}, "add": {}}
+{"h": "ny", "year": 1903, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)", "_era": true}, "add": {}}
+{"h": "ny", "year": 1904, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)", "_era": true}, "add": {}}
+{"h": "ny", "year": 1905, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)", "_era": true}, "add": {}}
+{"h": "ny", "year": 1906, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)", "_era": true}, "add": {}}
+{"h": "ny", "year": 1907, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)", "_era": true}, "add": {}}
+{"h": "ny", "year": 1908, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)", "_era": true}, "add": {}}
+{"h": "ny", "year": 1909, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)", "_era": true}, "add": {}}
+{"h": "ny", "year": 1910, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)", "_era": true}, "add": {}}
+{"h": "ny", "year": 1911, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)", "_era": true}, "add": {}}
 {"h": "ny", "year": 1903, "kind": "show", "src": "de:New York International Auto Show", "set": {}, "add": {"facts": ["С этого года выставку ведёт союз заводчиков с лицензией Селдена (A.L.A.M.); заводам без лицензии места не дают."]}}
-{"h": "ny", "year": 1905, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "Madison Square Garden", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1906, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "Madison Square Garden", "city": "New York", "country": "US"}}, "add": {}}
+{"h": "ny", "year": 1905, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "Madison Square Garden", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1906, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "Madison Square Garden", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
 {"h": "ny", "year": 1905, "kind": "show", "src": "de:New York International Auto Show", "set": {}, "add": {"facts": ["В январе A.L.A.M. заключила с хозяевами Мэдисон-сквер-гарден договор о выставке на два года.", "Заводы без лицензии Селдена, во главе с Генри Фордом, несколько лет держат свою, встречную выставку; в конце 1905 года они объединились в союз A.M.C.M.A., первым президентом стал Джеймс Казенс."]}}
 {"h": "ny", "year": 1911, "kind": "show", "src": "de:New York International Auto Show", "set": {}, "add": {"facts": ["Спор о патенте Селдена кончился решением второй инстанции — две раздельные выставки стали не нужны.", "Вместе с автомобильной в новом Гранд-Сентрал-Палас открылась Промышленная выставка аэропланов: в первый же день — 15 тысяч посетителей, многие видели самолёт впервые."]}}
 {"h": "ny", "year": 1914, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {"facts": ["В Гранд-Сентрал-Палас показан Great Western Forty с открытым кузовом работы Abresch."], "debuts": [{"car": "Great Western Forty (кузов Abresch)", "maker": "Great Western", "note": "показан на выставке"}], "images": [{"commons": "File:1914 Great Western Model 40 touring Abresch coachwork.jpg", "what": "Great Western Forty с кузовом Abresch — показан на выставке 1914 года в Гранд-Сентрал-Палас"}]}}
 {"h": "ny", "year": 1920, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {"facts": ["В вестибюле гостиницы «Коммодор» — тогда самом большом зале мира — во время выставки представлен Duesenberg Model A."], "debuts": [{"car": "Duesenberg Model A", "maker": "Duesenberg", "note": "показ в гостинице «Коммодор» во время выставки"}]}}
 {"h": "ny", "year": 1921, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {"facts": ["В гостинице «Коммодор» представлена новая марка Ace."], "debuts": [{"car": "Ace", "maker": "Ace", "note": "премьера марки в гостинице «Коммодор»"}]}}
 {"h": "ny", "year": 1924, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {"facts": ["В гостинице «Коммодор» — мировая премьера марки и модели: Chrysler B-70."], "debuts": [{"car": "Chrysler B-70", "maker": "Chrysler", "note": "мировая премьера марки, гостиница «Коммодор»"}]}}
-{"h": "ny", "year": 1930, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1931, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1932, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1933, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1934, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1935, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1936, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1937, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1938, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1939, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1940, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true}, "add": {}}
+{"h": "ny", "year": 1930, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1931, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1932, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1933, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1934, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1935, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1936, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1937, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1938, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1939, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1940, "kind": "show", "src": "de:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
 {"h": "ny", "year": 1930, "kind": "show", "src": "de:New York International Auto Show", "set": {}, "add": {"facts": ["Выставка не прерывалась и в годы Великой депрессии; пропущены только 1942–1945 годы, когда новых легковых машин не строили."]}}
-{"h": "ny", "year": 1956, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1957, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1958, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1959, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1960, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1961, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1962, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1963, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1964, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1965, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1966, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1967, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1968, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1969, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1970, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1971, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1972, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1973, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1974, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1975, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1976, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1977, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1978, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1979, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1980, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1981, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1982, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1983, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1984, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1985, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1986, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1987, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1988, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1989, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1990, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1991, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1992, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1993, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1994, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1995, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1996, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1997, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1998, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1999, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1987, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1988, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1989, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1990, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1991, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1992, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1993, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1994, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1995, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1996, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1997, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1998, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
-{"h": "ny", "year": 1999, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}}, "add": {}}
+{"h": "ny", "year": 1956, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1957, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1958, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1959, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1960, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1961, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1962, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1963, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1964, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1965, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1966, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1967, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1968, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1969, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1970, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1971, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1972, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1973, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1974, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1975, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1976, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1977, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1978, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1979, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1980, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1981, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1982, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1983, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1984, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1985, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1986, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1987, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1988, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1989, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1990, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1991, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1992, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1993, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1994, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1995, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1996, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1997, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1998, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1999, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "venue": {"name": "Jacob K. Javits Convention Center", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1987, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1988, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1989, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1990, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1991, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1992, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1993, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1994, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1995, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1996, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1997, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1998, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
+{"h": "ny", "year": 1999, "kind": "show", "src": "de:New York International Auto Show", "set": {"venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "_era": true}, "add": {}}
 {"h": "ny", "year": 1956, "kind": "show", "src": "de:New York International Auto Show", "set": {}, "add": {"facts": ["Автомобильной выставкой открылся только что построенный «Колизей» на площади Колумба.", "С пятидесятых годов снова всё больше европейских машин; британским заводам отвели свой отдел."]}}
 {"h": "ny", "year": 1977, "kind": "show", "src": "de:New York International Auto Show", "set": {}, "add": {"facts": ["Chevrolet показал Vega после испытательного пробега в 60 тысяч миль."], "images": [{"commons": "File:1976 Vega-1977 NY Auto Show.jpg", "what": "Chevrolet Vega после пробега 60 000 миль на выставке 1977 года"}]}}
 {"h": "ny", "year": 1987, "kind": "show", "src": "en:New York International Auto Show", "set": {}, "add": {"facts": ["По английской статье, с этого года выставка идёт в Центре Джейкоба Джавица (по немецкой — в «Колизее» до 2000 года)."]}}
 {"h": "chicago", "year": 1901, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "date": {"from": "1901-03-23", "to": null}, "venue": {"name": "Chicago Coliseum", "city": "Chicago", "country": "US"}, "organizer": "Samuel Miles", "vehicles": 10}, "add": {"facts": ["Первую «официальную» выставку устроил Сэмюэл Майлз, прежде — устроитель велосипедных выставок.", "В зале «Колизея» проложили дорожку для пробных поездок; машин всего десять: пять электрических, три паровые и две бензиновые."]}}
 {"h": "chicago", "year": 1902, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "vehicles": 100, "organizer": "Samuel Miles"}, "add": {"facts": ["Машин уже сто; дорожку для пробных поездок убрали — место понадобилось участникам."]}}
-{"h": "chicago", "year": 1903, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1904, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1905, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1906, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1907, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1908, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1909, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1910, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1911, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1912, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1913, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1914, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1915, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1916, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1917, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1918, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1919, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1920, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1921, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1922, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1923, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1924, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1925, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1926, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1927, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1928, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1929, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1930, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1931, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles"}, "add": {}}
-{"h": "chicago", "year": 1927, "kind": "show", "src": "en:Chicago Auto Show", "set": {}, "add": {"facts": ["К концу двадцатых малые заводы поглощены большими, а чикагскую выставку всё чаще называют «национальной»."]}}
-{"h": "chicago", "year": 1928, "kind": "show", "src": "en:Chicago Auto Show", "set": {}, "add": {"facts": ["К концу двадцатых малые заводы поглощены большими, а чикагскую выставку всё чаще называют «национальной»."]}}
-{"h": "chicago", "year": 1929, "kind": "show", "src": "en:Chicago Auto Show", "set": {}, "add": {"facts": ["К концу двадцатых малые заводы поглощены большими, а чикагскую выставку всё чаще называют «национальной»."]}}
+{"h": "chicago", "year": 1903, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1904, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1905, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1906, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1907, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1908, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1909, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1910, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1911, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1912, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1913, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1914, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1915, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1916, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1917, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1918, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1919, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1920, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1921, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1922, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1923, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1924, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1925, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1926, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1927, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1928, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1929, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1930, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1931, "kind": "show", "src": "en:Chicago Auto Show", "set": {"organizer": "Samuel Miles", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1927, "kind": "show", "src": "en:Chicago Auto Show", "set": {"_era": true}, "add": {"facts": ["К концу двадцатых малые заводы поглощены большими, а чикагскую выставку всё чаще называют «национальной»."]}}
+{"h": "chicago", "year": 1928, "kind": "show", "src": "en:Chicago Auto Show", "set": {"_era": true}, "add": {"facts": ["К концу двадцатых малые заводы поглощены большими, а чикагскую выставку всё чаще называют «национальной»."]}}
+{"h": "chicago", "year": 1929, "kind": "show", "src": "en:Chicago Auto Show", "set": {"_era": true}, "add": {"facts": ["К концу двадцатых малые заводы поглощены большими, а чикагскую выставку всё чаще называют «национальной»."]}}
 {"h": "chicago", "year": 1931, "kind": "show", "src": "en:Chicago Auto Show", "set": {}, "add": {"facts": ["Сэмюэл Майлз ушёл с поста главного управляющего выставки — после трёх десятилетий."]}}
 {"h": "chicago", "year": 1935, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "date": {"from": null, "to": null, "month": 1}, "organizer": "Chicago Automobile Trade Association (CATA)", "_slot": "a"}, "add": {"facts": ["Выставку взяла в свои руки Чикагская ассоциация автоторговцев (CATA).", "В этом году выставок две: январская — для моделей 1935 года, ноябрьская — для моделей 1936-го."]}}
 {"h": "chicago", "year": 1935, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "date": {"from": null, "to": null, "month": 11}, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_slot": "b"}, "add": {"facts": ["Вторая выставка года: по совету президента Рузвельта заводы сдвинули показ новых моделей на осень, на два месяца раньше.", "Выставка переехала в куда более просторный Международный амфитеатр."]}}
-{"h": "chicago", "year": 1936, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1937, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1938, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1939, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1940, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1950, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1951, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1952, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1953, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1954, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1955, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1956, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1957, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1958, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1959, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1960, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
+{"h": "chicago", "year": 1936, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1937, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1938, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1939, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1940, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1950, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1951, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1952, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1953, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1954, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1955, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1956, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1957, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1958, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1959, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1960, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
 {"h": "chicago", "year": 1950, "kind": "show", "src": "en:Chicago Auto Show", "set": {}, "add": {"facts": ["Первая выставка после перерыва: с 1941 по 1949 год её не проводили — заводы работали на оборону."]}}
-{"h": "chicago", "year": 1961, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1962, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1963, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1964, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1965, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1966, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
+{"h": "chicago", "year": 1961, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1962, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1963, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1964, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1965, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1966, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
 {"h": "chicago", "year": 1961, "kind": "show", "src": "en:Chicago Auto Show", "set": {}, "add": {"facts": ["Выставка переехала из Международного амфитеатра в «Маккормик-плейс»."]}}
-{"h": "chicago", "year": 1967, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1968, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1969, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1970, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
+{"h": "chicago", "year": 1967, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1968, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1969, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1970, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "International Amphitheatre", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
 {"h": "chicago", "year": 1967, "kind": "show", "src": "en:Chicago Auto Show", "set": {}, "add": {"facts": ["За месяц до выставки «Маккормик-плейс» сгорел — выставка вернулась в Международный амфитеатр."]}}
-{"h": "chicago", "year": 1971, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1972, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1973, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1974, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1975, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1976, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1977, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1978, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1979, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1980, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1981, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1982, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1983, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1984, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1985, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1986, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1987, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1988, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1989, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1990, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1991, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1992, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1993, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1994, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1995, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1996, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1997, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1998, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
-{"h": "chicago", "year": 1999, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)"}, "add": {}}
+{"h": "chicago", "year": 1971, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1972, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1973, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1974, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1975, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1976, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1977, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1978, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1979, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1980, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1981, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1982, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1983, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1984, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1985, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1986, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1987, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1988, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1989, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1990, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1991, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1992, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1993, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1994, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1995, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1996, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1997, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1998, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1999, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "venue": {"name": "McCormick Place", "city": "Chicago", "country": "US"}, "organizer": "Chicago Automobile Trade Association (CATA)", "_era": true}, "add": {}}
 {"h": "chicago", "year": 1971, "kind": "show", "src": "en:Chicago Auto Show", "set": {}, "add": {"facts": ["Выставка вернулась в «Маккормик-плейс» — в здание, построенное на месте сгоревшего."]}}
 {"h": "chicago", "year": 1992, "kind": "show", "src": "en:Chicago Auto Show", "set": {}, "add": {"facts": ["На выставке больше тысячи машин."]}}
-{"h": "chicago", "year": 1901, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1902, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1903, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1904, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1905, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1906, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1907, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1908, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1909, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1910, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1911, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1912, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1913, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1914, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1915, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1916, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1917, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1918, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1919, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1920, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1921, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1922, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1923, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1924, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1925, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1926, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1927, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1928, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1929, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1930, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1931, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1932, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1933, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1934, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1935, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1936, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1937, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1938, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1939, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "chicago", "year": 1940, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"}, "add": {}}
-{"h": "ny", "year": 1900, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1901, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1902, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1903, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1904, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1905, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1906, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1907, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1908, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1909, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1910, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1911, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1912, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1913, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1914, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1915, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1916, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1917, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1918, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1919, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1920, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1921, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1922, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1923, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1924, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1925, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1926, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1927, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1928, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1929, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1930, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1931, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1932, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1933, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1934, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1935, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1936, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1937, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1938, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1939, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1940, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года"}, "add": {}}
-{"h": "ny", "year": 1956, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1957, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1958, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1959, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1960, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1961, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1962, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1963, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1964, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1965, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1966, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1967, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1968, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1969, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1970, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1971, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1972, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1973, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1974, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1975, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1976, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1977, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1978, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1979, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1980, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1981, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1982, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1983, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1984, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1985, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1986, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1987, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1988, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1989, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1990, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1991, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1992, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1993, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1994, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1995, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1996, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1997, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1998, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
-{"h": "ny", "year": 1999, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true}, "add": {}}
+{"h": "chicago", "year": 1901, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1902, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1903, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1904, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1905, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1906, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1907, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1908, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1909, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1910, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1911, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1912, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1913, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1914, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1915, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1916, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1917, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1918, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1919, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1920, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1921, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1922, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1923, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1924, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1925, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1926, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1927, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1928, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1929, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1930, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1931, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1932, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1933, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1934, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1935, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1936, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1937, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1938, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1939, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "chicago", "year": 1940, "kind": "show", "src": "en:Chicago Auto Show", "set": {"held": true, "_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1900, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1901, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1902, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1903, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1904, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1905, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1906, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1907, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1908, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1909, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1910, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1911, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1912, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1913, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1914, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1915, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1916, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1917, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1918, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1919, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1920, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1921, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1922, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1923, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1924, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1925, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1926, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1927, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1928, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1929, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1930, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1931, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1932, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1933, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1934, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1935, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1936, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1937, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1938, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1939, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1940, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_rule": "по статье, выставка проходит ежегодно с 1900 года", "_era": true}, "add": {}}
+{"h": "ny", "year": 1956, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1957, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1958, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1959, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1960, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1961, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1962, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1963, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1964, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1965, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1966, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1967, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1968, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1969, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1970, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1971, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1972, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1973, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1974, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1975, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1976, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1977, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1978, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1979, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1980, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1981, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1982, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1983, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1984, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1985, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1986, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1987, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1988, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1989, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1990, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1991, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1992, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1993, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1994, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1995, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1996, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1997, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1998, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}
+{"h": "ny", "year": 1999, "kind": "show", "src": "en:New York International Auto Show", "set": {"held": true, "_era": true}, "add": {}}

@@ -269,28 +269,191 @@
    "found": 23,
    "new": 22,
    "at": "2026-12-11 00:59"
+  },
+  "it|icbsa": {
+   "q": "filetype:audio intitle:ICBSA",
+   "found": 118,
+   "new": 0,
+   "at": "2026-12-11 01:12"
+  },
+  "kr|gongu": {
+   "q": "filetype:audio insource:\"copyright.or.kr\"",
+   "found": 33,
+   "new": 0,
+   "at": "2026-12-11 01:13"
+  },
+  "jp|ndl": {
+   "q": "filetype:audio insource:\"dl.ndl.go.jp\"",
+   "found": 3,
+   "new": 0,
+   "at": "2026-12-11 01:13"
+  },
+  "xx|pdp-fox": {
+   "q": "filetype:audio hastemplate:Pdproject foxtrot OR \"fox trot\" OR \"fox-trot\" OR tango OR charleston OR \"one step\" OR rumba OR swing",
+   "found": 48,
+   "new": 21,
+   "at": "2026-12-11 01:13"
+  },
+  "xx|pdp-jazz": {
+   "q": "filetype:audio hastemplate:Pdproject jazz OR blues OR stomp OR rag OR \"dance orchestra\" OR \"dance band\" OR Tanzorchester",
+   "found": 36,
+   "new": 22,
+   "at": "2026-12-11 01:13"
+  },
+  "de|pdp-de": {
+   "q": "filetype:audio hastemplate:Pdproject Walzer OR Marsch OR Polka OR Schlager OR Operette OR Lincke OR Kollo OR Tauber OR \"Marek Weber\" OR Lehár OR Kálmán",
+   "found": 32,
+   "new": 14,
+   "at": "2026-12-11 01:13"
+  },
+  "fr|pdp-fr": {
+   "q": "filetype:audio hastemplate:Pdproject chanson OR valse OR java OR musette OR Chevalier OR Mistinguett OR Boyer OR Trenet OR Piaf OR Sablon OR Rossi",
+   "found": 45,
+   "new": 10,
+   "at": "2026-12-11 01:14"
+  },
+  "uk|stars": {
+   "q": "filetype:audio \"Harry Lauder\" OR \"Florrie Forde\" OR \"George Formby\" OR \"Gracie Fields\" OR \"Marie Lloyd\" OR \"Vesta Tilley\" OR \"Harry Champion\" OR \"Billy Williams\" OR \"Gus Elen\" OR \"Will Fyffe\" OR \"Jack Hylton\" OR \"Noel Gay\"",
+   "found": 12,
+   "new": 11,
+   "at": "2026-12-11 01:15"
+  },
+  "fr|stars": {
+   "q": "filetype:audio Mayol OR Fréhel OR Mistinguett OR \"Maurice Chevalier\" OR Fragson OR Dranem OR Polin OR \"Yvette Guilbert\" OR Bruant OR Damia OR \"Berthe Sylva\" OR Georgius OR musette OR \"Vincent Scotto\"",
+   "found": 362,
+   "new": 361,
+   "at": "2026-12-11 01:15"
+  },
+  "de|stars": {
+   "q": "filetype:audio Lincke OR \"Walter Kollo\" OR \"Otto Reutter\" OR \"Claire Waldoff\" OR \"Richard Tauber\" OR \"Comedian Harmonists\" OR \"Marek Weber\" OR \"Dajos Béla\" OR \"Paul Godwin\" OR Schlager OR \"Jean Gilbert\" OR \"Leo Fall\"",
+   "found": 54,
+   "new": 43,
+   "at": "2026-12-11 01:15"
+  },
+  "it|stars": {
+   "q": "filetype:audio \"canzone napoletana\" OR \"Gennaro Pasquariello\" OR \"Fernando De Lucia\" OR \"Elvira Donnarumma\" OR \"Torna a Surriento\" OR \"Core 'ngrato\" OR \"Santa Lucia\" OR \"Funiculì\" OR mandolino OR tarantella",
+   "found": 159,
+   "new": 155,
+   "at": "2026-12-11 01:16"
+  },
+  "ru|stars": {
+   "q": "filetype:audio Утёсов OR Дунаевский OR Чернецкий OR Юрьева OR Козин OR Вертинский OR Лещенко OR танго OR фокстрот OR Вяльцева OR Плевицкая OR Цфасман",
+   "found": 278,
+   "new": 273,
+   "at": "2026-12-11 01:16"
+  },
+  "us|lomax": {
+   "q": "filetype:audio deepcategory:\"John Lomax\" OR deepcategory:\"Alan Lomax\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 01:16"
+  },
+  "us|d1930b": {
+   "q": "filetype:audio hastemplate:\"PD-USGov\" swing OR \"big band\" OR jazz OR blues OR ragtime OR boogie",
+   "found": 21,
+   "new": 21,
+   "at": "2026-12-11 01:16"
+  },
+  "cz|names2": {
+   "q": "filetype:audio \"Slavonic Dance\" OR \"Humoresque\" OR \"Bartered Bride\" OR Polka OR \"Kmoch\" OR \"Škoda lásky\" OR \"Beer Barrel\"",
+   "found": 199,
+   "new": 168,
+   "at": "2026-12-11 01:17"
+  },
+  "se|names": {
+   "q": "filetype:audio Peterson-Berger OR Alfvén OR \"Ernst Rolf\" OR Jularbo OR Taube OR Bellman OR \"Sven-Olof Sandberg\" OR Stenhammar OR hambo OR schottis OR gammaldans",
+   "found": 500,
+   "new": 450,
+   "at": "2026-12-11 01:17"
+  },
+  "xx|c1920": {
+   "q": "filetype:audio incategory:\"1920s music\"",
+   "found": 91,
+   "new": 88,
+   "at": "2026-12-11 01:22"
+  },
+  "xx|c1930": {
+   "q": "filetype:audio incategory:\"1930s music\"",
+   "found": 173,
+   "new": 152,
+   "at": "2026-12-11 01:22"
+  },
+  "xx|c1940": {
+   "q": "filetype:audio incategory:\"1940s music\"",
+   "found": 37,
+   "new": 20,
+   "at": "2026-12-11 01:22"
+  },
+  "xx|c1950": {
+   "q": "filetype:audio incategory:\"1950s music\"",
+   "found": 10,
+   "new": 10,
+   "at": "2026-12-11 01:23"
+  },
+  "xx|c1960": {
+   "q": "filetype:audio incategory:\"1960s music\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 01:23"
+  },
+  "xx|c1970": {
+   "q": "filetype:audio incategory:\"1970s music\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 01:24"
+  },
+  "xx|c1980": {
+   "q": "filetype:audio incategory:\"1980s music\"",
+   "found": 1,
+   "new": 1,
+   "at": "2026-12-11 01:24"
+  },
+  "xx|c1990": {
+   "q": "filetype:audio incategory:\"1990s music\"",
+   "found": 2,
+   "new": 2,
+   "at": "2026-12-11 01:24"
+  },
+  "xx|c1910": {
+   "q": "filetype:audio incategory:\"1910s music\"",
+   "found": 48,
+   "new": 48,
+   "at": "2026-12-11 01:24"
+  },
+  "xx|c1900": {
+   "q": "filetype:audio incategory:\"1900s music\"",
+   "found": 42,
+   "new": 42,
+   "at": "2026-12-11 01:24"
+  },
+  "it|icbsa2": {
+   "q": "filetype:audio ICBSA -Verdi",
+   "found": 38,
+   "new": 0,
+   "at": "2026-12-11 01:24"
   }
  },
- "updated": "2026-12-11 01:06",
- "recordings_done": [
-  "jp",
-  "kr",
-  "cn",
-  "in"
- ],
+ "updated": "2026-12-11",
  "next": [
-  "se",
-  "cz",
-  "ru",
-  "it",
-  "fr",
-  "de",
-  "uk",
-  "us",
-  "compositions",
-  "styles",
-  "excluded",
-  "notes"
+  "Швеция: ещё ~900 полевых записей народной музыки (SMV — SVA BB …) не размечены",
+  "PDP (Public Domain Project): разобрать остальные записи эстрады 1920–1930-х",
+  "Италия: остальные файлы ICBSA",
+  "сверка с Федеральным списком Минюста",
+  "ноты: IMSLP"
  ],
- "how_to_resume": "tools/runq.py (поиск по tools/queries.tsv) -> sel/*.txt -> tools/fi.py (страницы файлов) -> ann/*.tsv (разметка руками) -> tools/build.py (recordings.jsonl). Статьи: tools/wp.py + tools/composers.py."
+ "how_to_resume": "tools/runq.py (поиск по tools/queries.tsv) -> sel/*.txt -> tools/fi.py (страницы файлов) -> ann/*.tsv (разметка руками) -> tools/build.py (recordings.jsonl). Статьи: tools/wp.py + tools/composers.py.",
+ "done": [
+  "recordings: все 12 стран (первый проход)",
+  "compositions: все 12 стран",
+  "styles: 60 из 60",
+  "excluded.tsv",
+  "need-sites.txt",
+  "not-found.tsv"
+ ],
+ "counts": {
+  "updated": "2026-12-11",
+  "recordings": 222,
+  "compositions": 132,
+  "styles": 60
+ }
 }

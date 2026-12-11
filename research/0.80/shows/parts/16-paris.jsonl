@@ -63,9 +63,9 @@
 {"h": "paris", "year": 1974, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1974-10-03", "to": null}, "number_de": 61, "held": true}, "add": {}}
 {"h": "paris", "year": 1975, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1975-10-02", "to": null}, "number_de": 62, "held": true}, "add": {}}
 {"h": "paris", "year": 1976, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1976-10-07", "to": "1976-10-17"}, "number_de": 63, "held": true}, "add": {}}
-{"h": "paris", "year": 1977, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": null, "to": null}, "number_de": 64, "_note_de": "Zweirad", "held": true}, "add": {}}
+{"h": "paris", "year": 1977, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"held": false, "_why": "по таблице салонов (de) в этом году шёл салон двухколёсных машин (№ 64), а не автомобильный", "_two_wheel": true}, "add": {}}
 {"h": "paris", "year": 1978, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1978-10-05", "to": "1978-10-15"}, "number_de": 65, "held": true}, "add": {}}
-{"h": "paris", "year": 1979, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1979-09-28", "to": "1979-10-07"}, "number_de": 66, "_note_de": "Zweirad", "held": true}, "add": {}}
+{"h": "paris", "year": 1979, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"held": false, "_why": "по таблице салонов (de) в этом году шёл салон двухколёсных машин (№ 66), а не автомобильный", "_two_wheel": true}, "add": {}}
 {"h": "paris", "year": 1980, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1980-10-02", "to": "1980-10-12"}, "number_de": 67, "held": true}, "add": {}}
 {"h": "paris", "year": 1982, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1982-10-07", "to": "1982-10-10"}, "held": true}, "add": {}}
 {"h": "paris", "year": 1994, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1994-10-06", "to": "1994-10-16"}, "held": true}, "add": {}}

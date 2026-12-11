@@ -1,29 +1,322 @@
-{"id":"ferrari","name":{"orig":"Enzo Ferrari","ru":null},"born":"1898-02-18","died":"1988-08-14",
-"company":{"name":"Scuderia Ferrari","founded":"1929","city":"Modena (с 1940-х — Maranello)","country":"IT",
- "names_by_year":[{"from":1929,"name":"Scuderia Ferrari — гоночная команда на Alfa Romeo"},{"from":1939,"name":"фирма Феррари (по en:Ferrari основана в 1939, первая машина — 1940)"},{"from":1945,"name":"имя Ferrari"},{"from":1947,"name":"Ferrari S.p.A.; дорожные машины и 125 S"},{"from":1960,"name":"публичная компания"},{"from":1969,"name":"50 % у Fiat (в начале статьи — «дочерняя фирма Fiat с 1963»: conflict); 90 % — после 1988"}]},
-"start":{"year_in_game":null,
- "history":"Феррари не взяли в Fiat; он стал испытателем миланской CMN (переделка грузовиков в легковые), затем гонщиком Alfa Romeo. В 1929 году основал Scuderia Ferrari — команду звёзд (Кампари, Нуволари), гоночное отделение Alfa Romeo. Собственную фирму основал в 1939 году, первая машина — 1940; с 1945-го — имя Ferrari; Ferrari S.p.A. и первая 125 S — 1947 год.",
- "capital":{"value":null,"currency":null,"year":null,"from":[]},
- "plant":{"place":"Modena / Maranello","workers":null,"output_first_year":null},
- "models_first_3_years":[{"name":"первая машина фирмы (1940)","year":1940,"price":null,"units":null,"engine":null,"s":"c"},{"name":"Ferrari 125 S","year":1947,"price":null,"units":null,"engine":"V12","s":"c"}],
- "patents":[],"partners":[{"name":"Alfa Romeo","what":"1920–1930-е: машины и деньги для Scuderia","s":"p"},{"name":"Fiat","what":"50 % акций в 1969 году — производство дорожных машин","s":"c"}],
- "patron_design_office":{"name":"Alfa Romeo","what":"до 1939 года — техника команды","s":"p"},"suppliers":[],"state_orders":[]},
-"strengths":[
- {"what":"гонки","years":"1929–","fact":"125 S — победы 1947 года; Ле-Ман 1949; Carrera Panamericana 1951; Mille Miglia, Targa Florio, чемпионаты спортивных машин","s":"c"},
- {"what":"хозяин — бывший гонщик","years":"1919–1931","fact":"41 Гран-при, 11 побед; Савио 1923; три победы в 1924 году, включая Кубок Ачербо","s":"p"},
- {"what":"имя и цена машин","years":"1950–","fact":"ранние Ferrari — среди самых дорогих машин на аукционах","s":"c"},
- {"what":"прибыль при малом тираже","years":"1991–2014","fact":"при Монтедземоло прибыльность дорожных машин выросла почти вдесятеро — шире гамма, ограниченный выпуск","s":"c"}],
-"weaknesses":[
- {"what":"производство дорожных машин","years":"1960–1969","fact":"искал партнёра для производства: Ford (1963, сорвалось), Fiat (1969)","closed_by":"Fiat — 50 % в 1969 году","s":"c"},
- {"what":"уход инженеров","years":"1961","fact":"«великий уход» ведущих сотрудников","closed_by":"Форгьери и новые машины с мотором сзади","s":"p"}],
-"unique":"Команда прежде завода: слава гонок продаёт немногие и очень дорогие дорожные машины.",
-"path":"1920–1931 — гонщик Alfa Romeo; 1929 — Scuderia Ferrari; 1939 — своя фирма; 1947 — 125 S; 1949 — Ле-Ман; 1960 — публичная компания; 1969 — Fiat.",
-"racing":{"raced_himself":true,"years":"1919–1931","facts":"Тарга Флорио 1919 (9-е место); первая победа — Савио 1923; 1924 — три победы, включая Кубок Ачербо; всего 41 Гран-при, 11 побед; ушёл из гонок после рождения сына в 1932 году"},
-"leaves":{"year":1988,"how":"умер 14 августа 1988 года в Маранелло; после этого Fiat довёл долю до 90 %"},
-"successors":[{"name":{"orig":"Luca di Montezemolo","ru":null},"from":1991,"to":2014,"role":"председатель","strengths":["прибыльность дорожных машин выросла почти вдесятеро","Шумахер и Тодт — подъём в Формуле-1","лицензии марки; F50, Enzo"],"weaknesses":[],"portrait":null,"s":"c"},{"name":{"orig":"Fiat S.p.A.","ru":null},"from":1969,"to":2000,"role":"владелец 50 % с 1969 года, 90 % с 1988-го","strengths":[],"weaknesses":[],"portrait":null,"s":"c"}],
-"portrait":{"commons":"File:Enzo Ferrari Monza 1967.jpg","license":null},
-"history_check":[],
-"diff":["Игра: «гонщик Alfa Romeo, в 1929 году основал Scuderia Ferrari» — сходится; в игре у героя нет года старта (альтернативная история).","Расхождение внутри en:Ferrari: «дочерняя фирма Fiat с 1963 по 2014» и «Fiat купил 50 % в 1969 году»."],
-"nf":[["history_check","годового выпуска нет"],["successors 1988–1991","нет"]],
-"src":{"born":"p","died":"p","company":["p","c"],"start":["p","c"],"leaves":"c","racing":"p","portrait":"p"},
-"pg":{"p":["en","Enzo Ferrari"],"c":["en","Ferrari"]}}
+{
+"id": "ferrari",
+"name": {
+"orig": "Enzo Ferrari",
+"ru": null
+},
+"born": "1898-02-18",
+"died": "1988-08-14",
+"company": {
+"name": "Scuderia Ferrari",
+"founded": "1929",
+"city": "Modena (с 1940-х — Maranello)",
+"country": "IT",
+"names_by_year": [
+{
+"from": 1929,
+"name": "Scuderia Ferrari — гоночная команда на Alfa Romeo"
+},
+{
+"from": 1939,
+"name": "фирма Феррари (по en:Ferrari основана в 1939, первая машина — 1940)"
+},
+{
+"from": 1945,
+"name": "имя Ferrari"
+},
+{
+"from": 1947,
+"name": "Ferrari S.p.A.; дорожные машины и 125 S"
+},
+{
+"from": 1960,
+"name": "публичная компания"
+},
+{
+"from": 1969,
+"name": "50 % у Fiat (в начале статьи — «дочерняя фирма Fiat с 1963»: conflict); 90 % — после 1988"
+}
+]
+},
+"start": {
+"year_in_game": null,
+"history": "Феррари не взяли в Fiat; он стал испытателем миланской CMN (переделка грузовиков в легковые), затем гонщиком Alfa Romeo. В 1929 году основал Scuderia Ferrari — команду звёзд (Кампари, Нуволари), гоночное отделение Alfa Romeo. Собственную фирму основал в 1939 году, первая машина — 1940; с 1945-го — имя Ferrari; Ferrari S.p.A. и первая 125 S — 1947 год.",
+"capital": {
+"value": null,
+"currency": null,
+"year": null,
+"from": []
+},
+"plant": {
+"place": "Modena / Maranello",
+"workers": null,
+"output_first_year": null
+},
+"models_first_3_years": [
+{
+"name": "первая машина фирмы (1940)",
+"year": 1940,
+"price": null,
+"units": null,
+"engine": null,
+"s": "c"
+},
+{
+"name": "Ferrari 125 S",
+"year": 1947,
+"price": null,
+"units": null,
+"engine": "V12",
+"s": "c"
+}
+],
+"patents": [],
+"partners": [
+{
+"name": "Alfa Romeo",
+"what": "1920–1930-е: машины и деньги для Scuderia",
+"s": "p"
+},
+{
+"name": "Fiat",
+"what": "50 % акций в 1969 году — производство дорожных машин",
+"s": "c"
+}
+],
+"patron_design_office": {
+"name": "Alfa Romeo",
+"what": "до 1939 года — техника команды",
+"s": "p"
+},
+"suppliers": [],
+"state_orders": []
+},
+"strengths": [
+{
+"what": "гонки",
+"years": "1929–",
+"fact": "125 S — победы 1947 года; Ле-Ман 1949; Carrera Panamericana 1951; Mille Miglia, Targa Florio, чемпионаты спортивных машин",
+"s": "c"
+},
+{
+"what": "хозяин — бывший гонщик",
+"years": "1919–1931",
+"fact": "41 Гран-при, 11 побед; Савио 1923; три победы в 1924 году, включая Кубок Ачербо",
+"s": "p"
+},
+{
+"what": "имя и цена машин",
+"years": "1950–",
+"fact": "ранние Ferrari — среди самых дорогих машин на аукционах",
+"s": "c"
+},
+{
+"what": "прибыль при малом тираже",
+"years": "1991–2014",
+"fact": "при Монтедземоло прибыльность дорожных машин выросла почти вдесятеро — шире гамма, ограниченный выпуск",
+"s": "c"
+}
+],
+"weaknesses": [
+{
+"what": "производство дорожных машин",
+"years": "1960–1969",
+"fact": "искал партнёра для производства: Ford (1963, сорвалось), Fiat (1969)",
+"closed_by": "Fiat — 50 % в 1969 году",
+"s": "c"
+},
+{
+"what": "уход инженеров",
+"years": null,
+"fact": "«великий уход» ведущих сотрудников (раздел The Great Walkout; год в выжимке не назван)",
+"closed_by": "Форгьери и новые машины с мотором сзади",
+"s": "p"
+}
+],
+"unique": "Команда прежде завода: слава гонок продаёт немногие и очень дорогие дорожные машины.",
+"path": "1920–1931 — гонщик Alfa Romeo; 1929 — Scuderia Ferrari; 1939 — своя фирма; 1947 — 125 S; 1949 — Ле-Ман; 1960 — публичная компания; 1969 — Fiat.",
+"racing": {
+"raced_himself": true,
+"years": "1919–1931",
+"facts": "Тарга Флорио 1919 (9-е место); первая победа — Савио 1923; 1924 — три победы, включая Кубок Ачербо; всего 41 Гран-при, 11 побед; ушёл из гонок после рождения сына в 1932 году"
+},
+"leaves": {
+"year": 1988,
+"how": "умер 14 августа 1988 года в Маранелло; после этого Fiat довёл долю до 90 %"
+},
+"successors": [
+{
+"name": {
+"orig": "Luca di Montezemolo",
+"ru": null
+},
+"from": 1991,
+"to": 2014,
+"role": "председатель",
+"strengths": [
+"прибыльность дорожных машин выросла почти вдесятеро",
+"Шумахер и Тодт — подъём в Формуле-1",
+"лицензии марки; F50, Enzo"
+],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+},
+{
+"name": {
+"orig": "Fiat S.p.A.",
+"ru": null
+},
+"from": 1969,
+"to": 2000,
+"role": "владелец 50 % с 1969 года, 90 % с 1988-го",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+}
+],
+"portrait": {
+"commons": "File:Enzo Ferrari Monza 1967.jpg",
+"license": null
+},
+"history_check": [
+{
+"year": 1955,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 61,
+"s": "c"
+},
+{
+"year": 1956,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 81,
+"s": "c"
+},
+{
+"year": 1957,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 113,
+"s": "c"
+},
+{
+"year": 1960,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 306,
+"s": "c"
+},
+{
+"year": 1963,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 598,
+"s": "c"
+},
+{
+"year": 1966,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 928,
+"s": "c"
+},
+{
+"year": 1969,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 619,
+"s": "c"
+},
+{
+"year": 1971,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 1246,
+"s": "c"
+},
+{
+"year": 1975,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 1337,
+"s": "c"
+},
+{
+"year": 1979,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 2221,
+"s": "c"
+},
+{
+"year": 1983,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 2366,
+"s": "c"
+},
+{
+"year": 1985,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 3051,
+"s": "c"
+},
+{
+"year": 1988,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 4001,
+"s": "c"
+},
+{
+"year": 1991,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 4487,
+"s": "c"
+},
+{
+"year": 1993,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 2345,
+"s": "c"
+},
+{
+"year": 1996,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 3350,
+"s": "c"
+},
+{
+"year": 1999,
+"what": "выпуск/поставки Ferrari (таблица en:Ferrari)",
+"value": 3775,
+"s": "c"
+}
+],
+"diff": [
+"Игра: «гонщик Alfa Romeo, в 1929 году основал Scuderia Ferrari» — сходится; в игре у героя нет года старта (альтернативная история).",
+"Расхождение внутри en:Ferrari: «дочерняя фирма Fiat с 1963 по 2014» и «Fiat купил 50 % в 1969 году»."
+],
+"nf": [
+[
+"successors 1988–1991",
+"нет"
+]
+],
+"src": {
+"born": "p",
+"died": "p",
+"company": [
+"p",
+"c"
+],
+"start": [
+"p",
+"c"
+],
+"leaves": "c",
+"racing": "p",
+"portrait": "p"
+},
+"pg": {
+"p": [
+"en",
+"Enzo Ferrari"
+],
+"c": [
+"en",
+"Ferrari"
+]
+}
+}

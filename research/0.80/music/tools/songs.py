@@ -28,6 +28,6 @@ for l in open(mu.D + '/tools/wp_songs.tsv', encoding='utf-8'):
          'genre': g('genre', 'Genre', 'form'), 'score_in_article': '<score' in tx, 'audio_files': files[:6], 'sheet_files': sheet[:3], 'lead': lead, 'source': mu.src(lang, t)}
     out[lang + ':' + t] = r
     if only in (None, c) and '-q' not in sys.argv:
-        print('%s:%s | pub=%s | wr=%s | comp=%s | lyr=%s | score=%s | aud=%s | %s' % (lang, t[:34], r['published'], r['written'], (r['composer'] or '')[:40], (r['lyricist'] or '')[:30], int(r['score_in_article']), ','.join(x[:40] for x in files[:2]), lead[:150]))
+        print('%s:%s | pub=%s | wr=%s | comp=%s | lyr=%s | score=%s | aud=%s | %s' % (lang, t[:34], r['published'], r['written'], (r['composer'] or '')[:40], (r['lyricist'] or '')[:30], int(r['score_in_article']), ','.join(x[:40] for x in files[:2]), lead[:120]))
 json.dump(out, open(mu.D + '/songs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('нет статьи:', [m for m in miss if only is None or True])

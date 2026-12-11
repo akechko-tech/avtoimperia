@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import sys
+sys.exit("ЗАКРЫТО 11 декабря: скрипт первого запуска ходит в api.php Википедии (отсюда закрыт, 429). Используйте tools/fetchq.py и общий research/0.80/tools/wk.py.")
 """Первый проход: какие статьи года есть в en-вики для заездов R2."""
 import sys, csv
 sys.path.insert(0, "/home/claude/avtoimperia/research/0.80/races-R2/tools")

@@ -12,6 +12,8 @@ for f in sorted(glob.glob(os.path.join(lib.ROOT, 'hand', '*.json'))):
         ys = range(r['years'][0], r['years'][1] + 1, r.get('step', 1)) if 'years' in r else [r['year']]     # «years»: [с, по] — правило на эпоху
         for y in ys:
             st = dict(r.get('set') or {})
+            if 'years' in r:
+                st['_era'] = True              # правило на эпоху, а не сведения о выставке года
             if r.get('slot'):
                 st['_slot'] = r['slot']          # какая из двух выставок года: a — первая, b — вторая
             P.add(r['h'], y, ids[r['src']], set=st, add=r.get('add'), kind='air' if r['h'].startswith('air-') else 'show')

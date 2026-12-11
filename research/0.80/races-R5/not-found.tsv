@@ -1479,11 +1479,9 @@ mcrally-1931	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; http
 mcrally-1931	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1931	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1931	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1931	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1931	rules.championship	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1931	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1931	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1931	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1931	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1931	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1931	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
@@ -1496,11 +1494,9 @@ mcrally-1932	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; http
 mcrally-1932	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1932	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1932	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1932	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1932	rules.championship	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1932	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1932	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1932	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1932	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1932	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1932	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
@@ -1648,43 +1644,43 @@ mcrally-1939	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; htt
 mcrally-1939	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1939	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1939	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	rules.championship	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1949	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	rules.championship	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1950	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	rules.championship	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1951	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	rules.championship	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1949	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1949_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	rules.championship	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1950	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1950_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	rules.championship	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1951	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1951_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1952	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1952	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1952	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
@@ -1701,247 +1697,182 @@ mcrally-1952	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; htt
 mcrally-1952	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1952	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1952	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1953	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1954	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1955	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1956	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1958	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1959	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1960	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1961	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1962	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1963	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1964	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1965	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1966	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1967	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	date	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	schedule.days	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1968	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1953	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1954	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1955	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1956	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1958	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1959	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1959_Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1960	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1961	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1962	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1963	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1964	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1965	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1966	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1966	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1966	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1966	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1966	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1966	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1966	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1966	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1966	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	rules.winner_by	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	result.time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1967	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
+mcrally-1968	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1969	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1969	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1969	schedule.stages	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1969	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1969	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1969	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1969	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
-mcrally-1969	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1969	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1969	result.starters	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
 mcrally-1969	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1969; https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo
@@ -1971,13 +1902,13 @@ mcrally-1972	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally;
 mcrally-1972	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1972
 mcrally-1972	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1972
 mcrally-1972	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1972
-mcrally-1973	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally
-mcrally-1973	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally
-mcrally-1973	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally
-mcrally-1973	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally
-mcrally-1973	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally
-mcrally-1973	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally
-mcrally-1973	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally
+mcrally-1973	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1973
+mcrally-1973	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1973
+mcrally-1973	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1973
+mcrally-1973	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1973
+mcrally-1973	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1973
+mcrally-1973	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1973
+mcrally-1973	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973; https://en.wikipedia.org/wiki/1973_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1973
 safari-1973	start.first_time	https://en.wikipedia.org/wiki/1973_Safari_Rally; https://en.wikipedia.org/wiki/Safari_Rally
 safari-1973	start.interval	https://en.wikipedia.org/wiki/1973_Safari_Rally; https://en.wikipedia.org/wiki/Safari_Rally
 safari-1973	rules.formula	https://en.wikipedia.org/wiki/1973_Safari_Rally; https://en.wikipedia.org/wiki/Safari_Rally
@@ -1994,13 +1925,13 @@ safari-1974	prizes	https://en.wikipedia.org/wiki/1974_Safari_Rally; https://en.w
 safari-1974	result.avg_kmh	https://en.wikipedia.org/wiki/1974_Safari_Rally; https://en.wikipedia.org/wiki/Safari_Rally
 safari-1974	weather	https://en.wikipedia.org/wiki/1974_Safari_Rally; https://en.wikipedia.org/wiki/Safari_Rally
 safari-1974	route.points	https://en.wikipedia.org/wiki/1974_Safari_Rally; https://en.wikipedia.org/wiki/Safari_Rally
-mcrally-1975	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally
-mcrally-1975	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally
-mcrally-1975	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally
-mcrally-1975	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally
-mcrally-1975	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally
-mcrally-1975	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally
-mcrally-1975	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally
+mcrally-1975	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1975
+mcrally-1975	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1975
+mcrally-1975	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1975
+mcrally-1975	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1975
+mcrally-1975	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1975
+mcrally-1975	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1975
+mcrally-1975	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1975; https://en.wikipedia.org/wiki/1975_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1975
 safari-1975	start.first_time	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1975
 safari-1975	start.interval	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1975
 safari-1975	rules.formula	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1975
@@ -2013,30 +1944,30 @@ safari-1975	result.starters	https://en.wikipedia.org/wiki/Safari_Rally; https://
 safari-1975	result.classified	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1975
 safari-1975	weather	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1975
 safari-1975	route.points	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1975
-mcrally-1976	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally
-mcrally-1976	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally
-mcrally-1976	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally
-mcrally-1976	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally
-mcrally-1976	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally
-mcrally-1976	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally
-mcrally-1976	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally
-mcrally-1976	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally
-mcrally-1977	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977
-mcrally-1977	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977
-mcrally-1977	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977
-mcrally-1977	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977
-mcrally-1977	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977
-mcrally-1977	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977
-mcrally-1977	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977
-mcrally-1977	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977
-mcrally-1978	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978
-mcrally-1978	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978
-mcrally-1978	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978
-mcrally-1978	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978
-mcrally-1978	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978
-mcrally-1978	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978
-mcrally-1978	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978
-mcrally-1978	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978
+mcrally-1976	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1976
+mcrally-1976	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1976
+mcrally-1976	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1976
+mcrally-1976	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1976
+mcrally-1976	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1976
+mcrally-1976	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1976
+mcrally-1976	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1976
+mcrally-1976	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1976; https://en.wikipedia.org/wiki/1976_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1976
+mcrally-1977	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1977
+mcrally-1977	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1977
+mcrally-1977	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1977
+mcrally-1977	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1977
+mcrally-1977	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1977
+mcrally-1977	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1977
+mcrally-1977	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1977
+mcrally-1977	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1977; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1977
+mcrally-1978	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1978
+mcrally-1978	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1978
+mcrally-1978	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1978
+mcrally-1978	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1978
+mcrally-1978	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1978
+mcrally-1978	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1978
+mcrally-1978	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1978
+mcrally-1978	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1978; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1978
 safari-1978	start.first_time	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1978
 safari-1978	start.interval	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1978
 safari-1978	rules.formula	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1978
@@ -2048,14 +1979,14 @@ safari-1978	result.avg_kmh	https://en.wikipedia.org/wiki/Safari_Rally; https://d
 safari-1978	result.starters	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1978
 safari-1978	result.classified	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1978
 safari-1978	route.points	https://en.wikipedia.org/wiki/Safari_Rally; https://de.wikipedia.org/wiki/Rallye_Safari_1978
-mcrally-1979	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979
-mcrally-1979	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979
-mcrally-1979	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979
-mcrally-1979	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979
-mcrally-1979	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979
-mcrally-1979	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979
-mcrally-1979	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979
-mcrally-1979	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979
+mcrally-1979	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1979
+mcrally-1979	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1979
+mcrally-1979	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1979
+mcrally-1979	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1979
+mcrally-1979	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1979
+mcrally-1979	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1979
+mcrally-1979	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1979
+mcrally-1979	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1979; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1979
 dakar-1979	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1979; https://en.wikipedia.org/wiki/1979_Paris%E2%80%93Dakar_Rally
 dakar-1979	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1979; https://en.wikipedia.org/wiki/1979_Paris%E2%80%93Dakar_Rally
 dakar-1979	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1979; https://en.wikipedia.org/wiki/1979_Paris%E2%80%93Dakar_Rally
@@ -2067,18 +1998,17 @@ dakar-1979	rules.team_scoring	https://en.wikipedia.org/wiki/Dakar_Rally; https:/
 dakar-1979	result.time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1979; https://en.wikipedia.org/wiki/1979_Paris%E2%80%93Dakar_Rally
 dakar-1979	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1979; https://en.wikipedia.org/wiki/1979_Paris%E2%80%93Dakar_Rally
 dakar-1979	weather	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1979; https://en.wikipedia.org/wiki/1979_Paris%E2%80%93Dakar_Rally
-mcrally-1980	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980
-mcrally-1980	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980
-mcrally-1980	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980
-mcrally-1980	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980
-mcrally-1980	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980
-mcrally-1980	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980
-mcrally-1980	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980
-mcrally-1980	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980
+mcrally-1980	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1980
+mcrally-1980	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1980
+mcrally-1980	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1980
+mcrally-1980	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1980
+mcrally-1980	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1980
+mcrally-1980	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1980
+mcrally-1980	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1980
+mcrally-1980	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1980; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1980
 dakar-1980	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
 dakar-1980	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
 dakar-1980	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
-dakar-1980	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
 dakar-1980	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
 dakar-1980	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
 dakar-1980	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
@@ -2086,18 +2016,17 @@ dakar-1980	rules.team_scoring	https://en.wikipedia.org/wiki/Dakar_Rally; https:/
 dakar-1980	result.time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
 dakar-1980	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
 dakar-1980	weather	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1980
-mcrally-1981	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981
-mcrally-1981	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981
-mcrally-1981	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981
-mcrally-1981	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981
-mcrally-1981	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981
-mcrally-1981	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981
-mcrally-1981	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981
-mcrally-1981	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981
+mcrally-1981	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1981
+mcrally-1981	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1981
+mcrally-1981	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1981
+mcrally-1981	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1981
+mcrally-1981	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1981
+mcrally-1981	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1981
+mcrally-1981	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1981
+mcrally-1981	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1981; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1981
 dakar-1981	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
 dakar-1981	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
 dakar-1981	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
-dakar-1981	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
 dakar-1981	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
 dakar-1981	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
 dakar-1981	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
@@ -2105,20 +2034,19 @@ dakar-1981	rules.team_scoring	https://en.wikipedia.org/wiki/Dakar_Rally; https:/
 dakar-1981	result.time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
 dakar-1981	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
 dakar-1981	weather	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1981
-mcrally-1982	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
-mcrally-1982	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
-mcrally-1982	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
-mcrally-1982	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
-mcrally-1982	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
-mcrally-1982	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
-mcrally-1982	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
-mcrally-1982	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
-mcrally-1982	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
-mcrally-1982	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982
+mcrally-1982	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
+mcrally-1982	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
+mcrally-1982	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
+mcrally-1982	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
+mcrally-1982	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
+mcrally-1982	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
+mcrally-1982	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
+mcrally-1982	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
+mcrally-1982	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
+mcrally-1982	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1982; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982
 dakar-1982	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
 dakar-1982	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
 dakar-1982	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
-dakar-1982	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
 dakar-1982	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
 dakar-1982	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
 dakar-1982	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
@@ -2128,20 +2056,19 @@ dakar-1982	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.
 dakar-1982	result.starters	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
 dakar-1982	result.classified	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
 dakar-1982	weather	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1982
-mcrally-1983	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
-mcrally-1983	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
-mcrally-1983	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
-mcrally-1983	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
-mcrally-1983	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
-mcrally-1983	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
-mcrally-1983	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
-mcrally-1983	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
-mcrally-1983	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
-mcrally-1983	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983
+mcrally-1983	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
+mcrally-1983	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
+mcrally-1983	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
+mcrally-1983	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
+mcrally-1983	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
+mcrally-1983	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
+mcrally-1983	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
+mcrally-1983	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
+mcrally-1983	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
+mcrally-1983	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1983; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983
 dakar-1983	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
 dakar-1983	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
 dakar-1983	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
-dakar-1983	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
 dakar-1983	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
 dakar-1983	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
 dakar-1983	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
@@ -2151,20 +2078,19 @@ dakar-1983	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.
 dakar-1983	result.starters	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
 dakar-1983	result.classified	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
 dakar-1983	weather	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1983
-mcrally-1984	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
-mcrally-1984	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
-mcrally-1984	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
-mcrally-1984	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
-mcrally-1984	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
-mcrally-1984	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
-mcrally-1984	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
-mcrally-1984	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
-mcrally-1984	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
-mcrally-1984	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984
+mcrally-1984	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
+mcrally-1984	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
+mcrally-1984	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
+mcrally-1984	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
+mcrally-1984	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
+mcrally-1984	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
+mcrally-1984	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
+mcrally-1984	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
+mcrally-1984	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
+mcrally-1984	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1984; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984
 dakar-1984	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
 dakar-1984	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
 dakar-1984	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
-dakar-1984	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
 dakar-1984	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
 dakar-1984	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
 dakar-1984	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
@@ -2174,20 +2100,19 @@ dakar-1984	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.
 dakar-1984	result.starters	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
 dakar-1984	result.classified	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
 dakar-1984	weather	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1984
-mcrally-1985	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
-mcrally-1985	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
-mcrally-1985	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
-mcrally-1985	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
-mcrally-1985	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
-mcrally-1985	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
-mcrally-1985	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
-mcrally-1985	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
-mcrally-1985	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
-mcrally-1985	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985
+mcrally-1985	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
+mcrally-1985	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
+mcrally-1985	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
+mcrally-1985	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
+mcrally-1985	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
+mcrally-1985	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
+mcrally-1985	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
+mcrally-1985	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
+mcrally-1985	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
+mcrally-1985	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1985; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985
 dakar-1985	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
 dakar-1985	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
 dakar-1985	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
-dakar-1985	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
 dakar-1985	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
 dakar-1985	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
 dakar-1985	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
@@ -2197,20 +2122,19 @@ dakar-1985	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.
 dakar-1985	result.starters	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
 dakar-1985	result.classified	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
 dakar-1985	weather	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1985
-mcrally-1986	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
-mcrally-1986	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
-mcrally-1986	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
-mcrally-1986	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
-mcrally-1986	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
-mcrally-1986	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
-mcrally-1986	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
-mcrally-1986	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
-mcrally-1986	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
-mcrally-1986	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986
+mcrally-1986	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
+mcrally-1986	start.interval	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
+mcrally-1986	rules.formula	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
+mcrally-1986	rules.classes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
+mcrally-1986	rules.points	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
+mcrally-1986	rules.team_scoring	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
+mcrally-1986	prizes	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
+mcrally-1986	result.avg_kmh	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
+mcrally-1986	result.classified	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
+mcrally-1986	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1986; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986
 dakar-1986	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1986
 dakar-1986	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1986
 dakar-1986	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1986
-dakar-1986	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1986
 dakar-1986	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1986
 dakar-1986	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1986
 dakar-1986	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1986
@@ -2233,7 +2157,6 @@ mcrally-1987	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr
 dakar-1987	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1987
 dakar-1987	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1987
 dakar-1987	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1987
-dakar-1987	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1987
 dakar-1987	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1987
 dakar-1987	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1987
 dakar-1987	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1987
@@ -2258,12 +2181,10 @@ mcrally-1988	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de
 dakar-1988	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
 dakar-1988	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
 dakar-1988	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
-dakar-1988	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
 dakar-1988	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
 dakar-1988	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
 dakar-1988	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
 dakar-1988	rules.team_scoring	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
-dakar-1988	result.time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
 dakar-1988	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
 dakar-1988	result.starters	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
 dakar-1988	result.classified	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1988
@@ -2283,12 +2204,10 @@ mcrally-1989	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de
 dakar-1989	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
 dakar-1989	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
 dakar-1989	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
-dakar-1989	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
 dakar-1989	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
 dakar-1989	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
 dakar-1989	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
 dakar-1989	rules.team_scoring	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
-dakar-1989	result.time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
 dakar-1989	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
 dakar-1989	result.starters	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
 dakar-1989	result.classified	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1989
@@ -2308,7 +2227,6 @@ mcrally-1990	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://de
 dakar-1990	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1990
 dakar-1990	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1990
 dakar-1990	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1990
-dakar-1990	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1990
 dakar-1990	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1990
 dakar-1990	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1990
 dakar-1990	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1990
@@ -2331,7 +2249,6 @@ mcrally-1991	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en
 dakar-1991	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1991
 dakar-1991	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1991
 dakar-1991	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1991
-dakar-1991	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1991
 dakar-1991	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1991
 dakar-1991	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1991
 dakar-1991	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1991
@@ -2353,7 +2270,6 @@ mcrally-1992	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en
 dakar-1992	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1992
 dakar-1992	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1992
 dakar-1992	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1992
-dakar-1992	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1992
 dakar-1992	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1992
 dakar-1992	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1992
 dakar-1992	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1992
@@ -2375,7 +2291,6 @@ mcrally-1993	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en
 dakar-1993	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1993
 dakar-1993	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1993
 dakar-1993	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1993
-dakar-1993	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1993
 dakar-1993	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1993
 dakar-1993	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1993
 dakar-1993	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1993
@@ -2397,15 +2312,12 @@ mcrally-1994	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en
 dakar-1994	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 dakar-1994	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 dakar-1994	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
-dakar-1994	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 dakar-1994	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 dakar-1994	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 dakar-1994	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 dakar-1994	rules.team_scoring	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 dakar-1994	result.time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 dakar-1994	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
-dakar-1994	result.starters	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
-dakar-1994	result.classified	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 dakar-1994	weather	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1994
 mcrally-1995	start.type	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1995_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1995; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo
 mcrally-1995	start.first_time	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en.wikipedia.org/wiki/1995_Monte_Carlo_Rally; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1995; https://de.wikipedia.org/wiki/Rallye_Monte_Carlo
@@ -2419,7 +2331,6 @@ mcrally-1995	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en
 dakar-1995	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1995
 dakar-1995	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1995
 dakar-1995	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1995
-dakar-1995	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1995
 dakar-1995	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1995
 dakar-1995	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1995
 dakar-1995	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1995
@@ -2461,12 +2372,10 @@ mcrally-1997	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://en
 dakar-1997	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
 dakar-1997	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
 dakar-1997	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
-dakar-1997	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
 dakar-1997	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
 dakar-1997	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
 dakar-1997	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
 dakar-1997	rules.team_scoring	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
-dakar-1997	result.time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
 dakar-1997	result.avg_kmh	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
 dakar-1997	result.starters	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
 dakar-1997	result.classified	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1997
@@ -2504,7 +2413,6 @@ mcrally-1999	weather	https://en.wikipedia.org/wiki/Monte_Carlo_Rally; https://fr
 dakar-1999	start.type	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1999
 dakar-1999	start.first_time	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1999
 dakar-1999	start.interval	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1999
-dakar-1999	rules.winner_by	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1999
 dakar-1999	rules.formula	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1999
 dakar-1999	rules.championship	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1999
 dakar-1999	rules.points	https://en.wikipedia.org/wiki/Dakar_Rally; https://fr.wikipedia.org/wiki/Rallye_Dakar_1999

@@ -4,8 +4,8 @@ import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import indy, wt, wk
 
-def season(y):
-    t = indy.cached('en', '%d AAA Championship Car season' % y)
+def season(y, title=None):
+    t = indy.cached('en', title or '%d AAA Championship Car season' % y)
     out = []
     if not t: return out
     for tb in wt.tables(t):

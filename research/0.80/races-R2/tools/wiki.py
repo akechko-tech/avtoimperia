@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import sys
+sys.exit("ЗАКРЫТО 11 декабря: скрипт первого запуска ходит в api.php Википедии (отсюда закрыт, 429). Используйте tools/fetchq.py и общий research/0.80/tools/wk.py.")
 """Загрузка вики-текста через API Википедии с кэшем на диске.
 
 Кэш: /home/claude/work/cache-0.80/races-R2/<lang>/<safe-title>.json

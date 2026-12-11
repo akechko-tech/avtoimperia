@@ -247,3 +247,230 @@ add('tt-1905', T5, {'name.orig': 'International Tourist Trophy', 'date.from': '1
 MAN['tt-1905'].setdefault('prizes', []).extend([
  {'name': '2-е место', 'to': 'Percy Northey', 'car': 'Rolls-Royce', 'by': None, 'source': T5},
  {'name': '3-е место', 'to': 'Norman Littlejohn', 'car': 'Vinot-Deguingand', 'by': None, 'source': T5}])
+
+# --- Старт и правила ранних Гран-при: статьи года en (прочитано в тексте)
+def _y(t): return ('en', t)
+add('gb1903-1903', G3, {'start.type': 'interval', 'start.interval': '7 min', 'start.place': 'перекрёсток Ballyshannon',
+    'schedule.neutralisation': 'в каждом городе — «контрольная зона»: машины идут за велосипедистом'})
+add('gpacf-1906', _y('1906 French Grand Prix'), {'start.type': 'interval', 'start.interval': '90 s', 'start.first_time': '06:00',
+    'start.day2': 'на второй день — в порядке и с отставанием первого дня: время первого дня задаёт час старта (Сиз, 5 ч 45 мин — старт в 5:45; Клеман — 6:11; Надзаро — 6:26)',
+    'schedule.stages': [{'day': 1, 'laps': 6}, {'day': 2, 'laps': 6}], 'rules.winner_by': 'time',
+    'rules.team_scoring': 'без ограничения числа машин от страны (в отличие от Кубка Гордона Беннетта)',
+    'venue.name': 'Circuit de la Sarthe (треугольник у Ле-Мана; старт у деревни Montfort)', 'venue.surface': 'грунтовые дороги, пропитанные гудроном; город Saint-Calais обойдён временной дорогой из досок',
+    'schedule.notes': 'организатор — ACF; жара плавила гудрон; Michelin дал съёмные ободья с шиной; лучший круг — Paul Baras (Brasier) на первом круге'})
+add('gpacf-1907', _y('1907 French Grand Prix'), {'start.type': 'interval', 'start.interval': '1 min', 'rules.formula': 'расход топлива не больше 30 л на 100 км', 'rules.winner_by': 'time',
+    'venue.name': 'Circuit de Dieppe (треугольник)', 'result.starters_text': '38 машин'})
+add('gpacf-1908', _y('1908 French Grand Prix'), {'rules.formula': 'формула Остенде 1907 года: масса не меньше 1100 кг, диаметр цилиндра не больше 155 мм; расход топлива не ограничен', 'rules.winner_by': 'time',
+    'venue.name': 'Circuit de Dieppe'})
+add('dieppe-1912', _y('1912 French Grand Prix'), {'start.type': 'interval', 'start.interval': '30 s', 'venue.name': 'Circuit de Dieppe',
+    'schedule.stages': [{'day': 1, 'laps': 10}, {'day': 2, 'laps': 10}], 'rules.winner_by': 'time', 'schedule.notes': 'два дня по 10 кругов, время складывается; первым стартовал Victor Rigal (Sunbeam); 47 машин; Bruce-Brown (Fiat) снят на 15-м круге за дозаправку вне боксов',
+    'rules.classes': 'вместе с машинами Гран-при шли машины Coupe de l\'Auto (до 3 л)'})
+MAN['dieppe-1912'].setdefault('prizes', []).append({'name': "Coupe de l'Auto (машины до 3 л, в той же гонке)", 'to': 'Victor Rigal', 'car': 'Sunbeam', 'by': "L'Auto", 'source': _y('1912 French Grand Prix'), 'note': 'второе место — Resta, третье — Medinger (оба Sunbeam)'})
+add('gpacf-1913', _y('1913 French Grand Prix'), {'rules.formula': 'масса 800–1100 кг; расход топлива — не меньше 14 миль на имперский галлон (около 20 л на 100 км)', 'rules.winner_by': 'time',
+    'venue.name': 'Amiens (дороги общего пользования)', 'schedule.notes': 'на круге — прямая 13 км (ныне D934); после этой гонки трассу не использовали'})
+add('lyon1914-1914', _y('1914 French Grand Prix'), {'start.type': 'interval', 'start.interval': '30 s', 'start.notes': 'впервые — парами, по порядку номеров',
+    'rules.formula': 'рабочий объём не больше 4,5 л; масса 800–1100 кг без жидкостей и инструмента; не больше пяти машин от марки; частные заявки не допущены', 'rules.winner_by': 'time',
+    'venue.direction': 'clockwise', 'venue.direction_note': 'en «1914 French Grand Prix»: дорожный круг южнее города, по часовой стрелке'})
+add('lm1921-1921', _y('1921 French Grand Prix'), {'start.type': 'interval', 'start.interval': '1 min', 'start.first_time': '09:00', 'start.notes': 'парами (не общий старт); первая пара — Émile Mathis и Ralph DePalma (Ballot); интервал 30 с в последнюю минуту заменили на минуту',
+    'rules.winner_by': 'time', 'schedule.notes': 'гонка в понедельник (накануне — мотоциклетная)'})
+add('gpacf-1922', _y('1922 French Grand Prix'), {'start.type': 'rolling', 'start.notes': 'первый Гран-при с общим стартом; старт с ходу', 'rules.winner_by': 'time'})
+add('gpacf-1923', _y('1923 French Grand Prix'), {'start.type': 'rolling', 'start.grid_by': 'ballot', 'start.notes': 'старт с ходу; в первом ряду — René Thomas (Delage) и Kenelm Lee Guinness (Sunbeam)', 'rules.winner_by': 'time'})
+add('europe1924-1924', _y('1924 French Grand Prix'), {'start.type': 'rolling', 'start.notes': 'старт с ходу; в первом ряду — Segrave (Sunbeam) и Divo (Delage)', 'rules.winner_by': 'time'})
+add('gpacf-1925', _y('1925 French Grand Prix'), {'start.type': 'rolling', 'start.grid_by': 'ballot', 'start.notes': 'старт с ходу за двумя машинами-лидерами (они ехали слишком медленно, старт вышел скомканным); 14 машин', 'rules.winner_by': 'time'})
+add('gpacf-1927', _y('1927 French Grand Prix'), {'start.grid_by': 'car numbers (жребий)'})
+
+add('gpacf-1906', _y('1906 French Grand Prix'), {'route': [{'place': 'Montfort', 'note': 'старт; первая сторона треугольника — на юго-запад к Ле-Ману'}, {'place': 'Fourche', 'note': 'шпилька, крутой левый, около 50 км/ч'}, {'place': 'Bouloire'}, {'place': 'Saint-Calais', 'note': 'город обойдён временной дощатой дорогой; дальше на север'}, {'place': 'Vibraye', 'note': 'дощатая дорога через лес в обход города'}, {'place': 'La Ferté-Bernard', 'note': 'окраина; серия левых поворотов, дальше на юго-запад'}, {'place': 'Connerré', 'note': 'извилистый участок на последней прямой'}, {'place': 'Montfort', 'note': 'конец круга, 103,18 км'}],
+    'schedule.neutralisation': 'нейтрализаций в городах нет: вместо них — дощатые объезды Сен-Кале и Вибре; вдоль трассы 65 км частокола'})
+
+add('lm1921-1921', _y('1921 French Grand Prix'), {'rules.formula': 'двигатель до 3 л — как в «500 милях Индианаполиса» (первый большой Гран-при после войны)'})
+add('itgp-1923', _y('1923 Italian Grand Prix'), {'rules.formula': 'двигатель до 2 л, масса не меньше 650 кг, дистанция 800 км'})
+add('gpacf-1925', _y('1925 French Grand Prix'), {'schedule.notes': 'правила чемпионата мира требовали не меньше 800 км; ACF назначил 1000 км'})
+add('itgp-1925', _y('1925 Italian Grand Prix'), {'rules.classes': 'вместе с машинами Гран-при — вуатюретки, со своим призом', 'schedule.notes': 'последняя гонка чемпионата мира среди марок 1925 года'})
+add('x87929-1926', _y('1926 Spanish Grand Prix'), {'rules.formula': 'Formula Libre (заводские Bugatti и Delage выставили двухлитровые машины 1925 года)'})
+add('itgp-1926', _y('1926 Italian Grand Prix'), {'rules.classes': 'два класса в одном заезде на разную дистанцию; длинная гонка (машины 1,5 л) — последняя в чемпионате мира среди марок 1926 года'})
+add('x30443-1927', _y('1927 British Grand Prix'), {'schedule.notes': 'пятая, последняя гонка чемпионата мира среди марок 1927 года'})
+add('nurb1927-1927', _y('1927 German Grand Prix'), {'venue.variant_note': 'по статье — объединённый круг Нордшляйфе + Зюдшляйфе',
+    'rules.classes': 'три класса: свыше 3000 см³; 1500–3000 см³; до 1500 см³', 'rules.formula': 'sports cars, три класса по рабочему объёму',
+    'schedule.notes': 'первый Гран-при Германии на только что открытом Нюрбургринге; в классе свыше 3 л первенствовали Mercedes; свои классы выиграли Junek (Bugatti) и Urban-Emmerich (Talbot)'})
+add('gpacf-1928', _y('1928 French Grand Prix'), {'rules.formula': 'sports cars (из-за нехватки заявок в 1926 и 1927 годах)', 'rules.winner_by': 'handicap', 'start.type': 'interval',
+    'start.notes': 'финал с гандикапом: группы уходят по очереди; победитель Уильямс стартовал последним, через 32 мин 8 с после первой группы',
+    'schedule.stages': [{'name': 'четыре отборочных заезда', 'laps': 10}, {'name': 'финал с гандикапом (гандикапы — по итогам заездов)', 'laps': 10}],
+    'venue.name': 'Saint-Gaudens (трасса Гран-при Комменжа)'})
+
+# --- Айфельреннен 1927–1929: статья de 'Eifelrennen'
+DE = ('de', 'Eifelrennen')
+add('eifel-1927', DE, {'name.orig': 'ADAC-Eifelrennen (Eröffnungsrennen)', 'date.from': '1927-06-18', 'date.to': '1927-06-19',
+    'venue.name': 'Nürburgring, Gesamtkurs', 'venue.laps': 12, 'venue.dist_km': 340.8, 'venue.country': 'DE',
+    'start.first_time': '10:00', 'rules.formula': 'Sportwagen über 5000 cm³ (главный заезд автомобилей)', 'rules.winner_by': 'time',
+    'rules.classes': 'суббота, 14:30 — мотоциклы (до 350 см³; до 1000 см³ вместе с колясками); воскресенье, 10:00 — спортивные автомобили свыше 5000 см³',
+    'result.winner': 'Rudolf Caracciola', 'result.car': 'Mercedes-Benz Typ S (с компрессором)', 'result.time': '3:33:21.0', 'result.avg_kmh': 96.5,
+    'schedule.notes': 'гонка открытия Нюрбургринга («Gebirgs- und Prüfstrecke»); автомобили — в воскресенье, 19 июня'})
+add('eifel-1928', DE, {'venue.name': 'Nürburgring, Südschleife', 'venue.country': 'DE', 'rules.formula': 'Sportwagen über 3000 cm³ (класс победителя)',
+    'venue.variant_note': 'по статье, в 1928–1931 годах Айфельреннен шёл на Зюдшляйфе', 'result.winner': 'Otto Spandel', 'result.car': 'Steyr'})
+add('eifel-1929', DE, {'venue.name': 'Nürburgring, Südschleife', 'venue.country': 'DE', 'rules.formula': 'Sportwagen bis 3000 cm³ (класс победителя по статье de)',
+    'venue.variant_note': 'по статье, в 1928–1931 годах Айфельреннен шёл на Зюдшляйфе',
+    'result.winner_conflict': {'de Eifelrennen': 'H. Metz (Imperia), Sportwagen bis 3000 cm³', 'en Eifelrennen': 'W. Bartsch (Amilcar), Sports car'}},
+    diff=['conflict: победитель Айфельреннен 1929 года — W. Bartsch на Amilcar (en) или H. Metz на Imperia (de); статьи называют победителей разных классов'])
+MAN['eifel-1927']['variant_rx'] = 'Gesamtstrecke'; MAN['eifel-1928']['variant_rx'] = 'Südschleife'; MAN['eifel-1929']['variant_rx'] = 'Südschleife'; MAN['nurb1927-1927']['variant_rx'] = 'Gesamtstrecke'
+
+# --- формула гонки по тексту статей года 1937–1949
+add('gpacf-1937', _y('1937 French Grand Prix'), {'rules.formula': 'sports cars (как и в 1936 году)'})
+add('tripoli-1939', _y('1939 Tripoli Grand Prix'), {'rules.formula': 'voiturettes, 1,5 л с наддувом (прежние Гран-при Триполи шли по формуле Гран-при: с 1938 года — 3 л с наддувом или 4,5 л без)'})
+add('monaco-1948', _y('1948 Monaco Grand Prix'), {'rules.formula': 'новая формула: 1,5 л с наддувом или 4,5 л без наддува (первая гонка по ней)'})
+add('nlgp-1948', _y('1948 Zandvoort Grand Prix'), {'rules.formula': 'Formula One (вне чемпионата)'})
+add('nlgp-1949', _y('1949 Zandvoort Grand Prix'), {'rules.formula': 'Formula One (вне чемпионата)'})
+add('bgp-1948', _y('1948 British Grand Prix'), {'rules.formula': 'Formula One (новые правила, сменившие довоенную формулу Гран-при)',
+    'venue.direction': 'clockwise', 'venue.direction_note': 'выведено из описания круга: со старта на север, правые повороты Woodcote и Copse',
+    'schedule.notes': 'RAC взял аэродром Силверстоун в аренду на год; трасса — по двум длинным полосам и рулёжной дороге, сужения из тюков соломы; больше 100 000 зрителей; в программе — гонка 500 см³'})
+MAN['bgp-1948'].setdefault('prizes', []).append({'name': 'RAC Silverstone Plaque — памятная плакетка всем, кто закончил Гран-при или гонку 500 см³', 'to': 'все финишировавшие', 'car': None, 'by': 'Royal Automobile Club', 'source': _y('1948 British Grand Prix')})
+add('itgp-1949', _y('1949 Italian Grand Prix'), {'rules.formula': 'Formula One', 'schedule.notes': 'последняя Grande Épreuve перед первым этапом чемпионата мира (Гран-при Великобритании 1950 года)'})
+
+# --- призы и особенности по статьям года
+M29 = _y('1929 Monaco Grand Prix')
+add('monaco-1929', M29, {'start.type': 'grid', 'start.grid_by': 'ballot', 'result.pole': 'Philippe Étancelin (по жребию)',
+    'schedule.notes': 'гонку устроил Антони Ногес (Automobile Club de Monaco) при поддержке князя Луи II; приглашены 20 гонщиков, стартовали 16; Широн уехал в Индианаполис; победитель записан в протоколе как «W. Williams»'})
+MAN['monaco-1929'].setdefault('prizes', []).append({'name': 'приз победителю — 100 000 французских франков', 'to': 'William Grover-Williams', 'car': 'Bugatti T35B', 'by': None, 'main': True, 'source': M29})
+D31 = _y('1931 German Grand Prix')
+add('degp-1931', D31, {'rules.classes': 'две гонки одновременно: класс I — машины Гран-при свыше 1100 см³, 22 круга; класс II — машины и циклкары 500–1100 см³, 18 кругов (дистанции подобраны под равное время)',
+    'rules.prize_note': 'призов за общие места нет — только по классам'})
+F33 = _y('1933 French Grand Prix')
+add('gpacf-1933', F33, {'schedule.notes': 'чтобы собрать заявки, ACF снизил взнос с 2000–3000 до 100 франков и поднял призовые'})
+MAN['gpacf-1933'].setdefault('prizes', []).extend([
+ {'name': 'призовые за первые три места: 100 000, 50 000 и 20 000 франков', 'to': 'первые трое', 'car': None, 'by': 'Automobile Club de France', 'main': True, 'source': F33},
+ {'name': 'премии гонщикам, прошедшим 10, 20 и 30 кругов', 'to': None, 'car': None, 'by': 'Automobile Club de France', 'source': F33}])
+B46 = _y('1946 Belgian Grand Prix')
+add('begp-1946', B46, {'venue.name': 'Bois de la Cambre', 'venue.place': 'Brussels (городской парк)', 'venue.country': 'BE', 'rules.formula': 'sports cars (гонка вне чемпионата)',
+    'result.fastest_lap': None, 'result.fastest_lap_note': 'в карточке статьи лучший круг приписан Leslie Johnson (1:58.6); сноска той же статьи говорит, что это круг из гонки Seaman Cup, а не Гран-при',
+    'schedule.notes': 'в программе две гонки поддержки: до 2000 см³ (1000 см³ с наддувом) — Seaman Cup; до 1100 см³'},
+    diff=['в игре «Гран-при Бельгии 1946» — 500 км на условной трассе; в истории это гонка спортивных машин в брюссельском парке Буа-де-ла-Камбр, 33 круга по 3,7 км'])
+MAN['begp-1946'].setdefault('prizes', []).extend([
+ {'name': 'Seaman Cup (гонка поддержки, до 2000 см³ / 1000 см³ с наддувом)', 'to': 'St John Horsfall', 'car': 'Aston Martin', 'by': None, 'source': B46},
+ {'name': 'Winston Churchill Cup — за лучший круг в гонке Seaman Cup', 'to': 'Leslie Johnson', 'car': 'Frazer Nash', 'by': None, 'source': B46},
+ {'name': 'гонка поддержки до 1100 см³', 'to': 'Franco Bertani', 'car': 'Stanguellini', 'by': None, 'source': B46}])
+
+add('ardennes-1906', _y('1906 Ardennes Circuit'), {'name.orig': 'Circuit des Ardennes', 'venue.lap_km': 86.1, 'venue.lap_note': 'в статье — круг 53,5 мили', 'venue.laps': 7, 'format': 'road'})
+
+# --- JCC 200 (1921): статья en 'Junior Car Club 200'
+JC = ('en', 'Junior Car Club 200')
+add('x59677-1921', JC, {'name.orig': 'Junior Car Club 200 Mile race', 'venue.name': 'Brooklands, Outer Circuit', 'venue.country': 'GB', 'venue.dist_km': 321.87, 'venue.dist_note': '200 миль',
+    'rules.formula': 'малолитражные гоночные машины (voiturettes)', 'rules.classes': 'два класса: до 1,5 л и до 1100 см³',
+    'date.conflict': {'en Junior Car Club 200 (подпись к снимку)': '1921-10-22', 'en 1921 Grand Prix season': '1921-11-22'}},
+    diff=['conflict: дата JCC 200 1921 года — 22 октября (статья о гонке) или 22 ноября (таблица статьи сезона); в игре — октябрь'])
+MAN['x59677-1921']['variant_rx'] = 'Outer'
+MAN['x59677-1921']['prizes'] = [{'name': 'класс до 1,5 л', 'to': 'Henry Segrave', 'car': 'Talbot-Darracq', 'by': None, 'source': JC}, {'name': 'класс до 1100 см³', 'to': 'Archibald Frazer-Nash', 'car': 'GN', 'by': None, 'source': JC}]
+# --- Турист Трофи в Ардсе (1928–1936): статья en 'Ards Circuit'
+AC = ('en', 'Ards Circuit')
+for y in (1928, 1929, 1930, 1932):
+    add('tt-%d' % y, AC, {'name.orig': 'RAC Tourist Trophy', 'venue.name': 'Ards Circuit', 'venue.place': 'County Down: Dundonald — Newtownards — Comber', 'venue.country': 'GB',
+        'venue.lap_km': 21.7, 'venue.laps': 30, 'venue.dist_km': 652.0, 'venue.dist_note': 'по статье о трассе: сначала гонки шли 30 кругов — 652 км (с 1933 года — 35 кругов, 760 км)',
+        'venue.direction': 'clockwise', 'start.first_time': '11:00', 'start.type': 'interval', 'start.notes': 'гандикап: малые машины уходят раньше (в 1934 году малые были на третьем круге, когда стартовали большие)',
+        'rules.winner_by': 'handicap', 'rules.formula': 'sports cars, гандикап по размеру и возможностям машин',
+        'schedule.notes': 'главное спортивное событие Северной Ирландии, зрителей больше 250 000; гонку помог устроить Гарри Фергюсон'})
+add('x2844-1914', ('en', 'Russian Grand Prix'), {'venue.name': 'Saint Petersburg (кольцо у города)', 'venue.country': 'RU', 'result.winner': 'Willy Scholl', 'result.car': 'Benz',
+    'schedule.notes': 'Гран-при России проводили дважды — в 1913 году (победил Георгий Суворин, Benz) и в 1914-м'})
+
+# --- Арденнский круг 1902–1903: статья fr 'Circuit automobile des Ardennes'
+FA = ('fr', 'Circuit automobile des Ardennes')
+add('ardennes-1902', FA, {'name.orig': 'Circuit des Ardennes', 'date.from': '1902-07-31', 'date.to': '1902-07-31', 'venue.lap_km': 85.4, 'venue.laps': 6, 'venue.dist_km': 512.4, 'format': 'road',
+    'route': [{'place': 'Bastogne', 'note': 'старт'}, {'place': 'Longlier'}, {'place': 'Hamipré'}, {'place': 'Habay-la-Neuve'}, {'place': 'Bastogne', 'note': 'конец круга, 85,4 км'}],
+    'start.type': 'interval', 'start.interval': '1 min', 'start.notes': 'первым ушёл барон де Кроэз, за ним ещё 55 участников по одному каждую минуту',
+    'rules.classes': 'пять категорий: тяжёлые машины, лёгкие машины, вуатюретки, мотоциклы трёхколёсные и двухколёсные; машины — 6 кругов, мотоциклы — 2',
+    'rules.formula': 'тяжёлые машины (voitures lourdes) — главный зачёт',
+    'result.car': 'Panhard & Levassor', 'result.time': '5:53:39', 'result.avg_kmh': 86.7, 'result.starters': 56, 'result.classified': 33,
+    'schedule.notes': 'четверг; организатор — Автомобильный клуб Бельгии (президент — барон Пьер де Кроэз); первая гонка по закрытому дорожному кругу; аварий мало (на первом круге лопнула шина у Женатци)'})
+add('ardennes-1903', FA, {'name.orig': 'Circuit des Ardennes', 'venue.lap_km': 85.4, 'format': 'road', 'venue.lap_note': 'по статье fr, маршрут тот же, что в 1902 году (85,4 км)',
+    'schedule.notes': 'понедельник, 22 июня 1903 года; через месяц после остановленной гонки Париж — Мадрид'})
+
+# --- Гран-при Рима и Гран-при Монцы: статьи серий en
+RG, MG = ('en', 'Rome Grand Prix'), ('en', 'Monza Grand Prix')
+add('x42022-1927', RG, {'venue.name': 'Parioli', 'venue.place': 'Roma', 'venue.country': 'IT', 'rules.classes': 'класс по таблице статьи: Formula Libre', 'name.note': 'в 1925–1932 годах гонка называлась Premio Reale di Roma'})
+add('x42022-1928', RG, {'venue.name': 'Tre Fontane', 'venue.place': 'Roma', 'venue.country': 'IT', 'rules.classes': 'класс по таблице статьи: Grand Prix', 'name.note': 'в 1925–1932 годах гонка называлась Premio Reale di Roma'})
+add('x42022-1929', RG, {'venue.name': 'Tre Fontane', 'venue.place': 'Roma', 'venue.country': 'IT', 'rules.classes': 'класс по таблице статьи: Grand Prix', 'name.note': 'в 1925–1932 годах гонка называлась Premio Reale di Roma'})
+add('x6663-1929', MG, {'venue.country': 'IT', 'rules.winner_by': 'time',
+    'schedule.stages': [{'name': 'три коротких заезда (около 30 минут) по рабочему объёму'}, {'name': 'утешительный заезд'}, {'name': 'финал (длиннее)'}],
+    'schedule.notes': 'Гран-при Монцы заменял Гран-при Италии, отменённый в 1929 и 1930 годах после аварии 1928 года (погибли Эмилио Матерасси и 27 зрителей); формат серии — заезды, утешительный заезд и финал'})
+add('itgp-1929', MG, {}, diff=['Гран-при Италии 1929 года отменён после аварии на Гран-при 1928 года (погибли Эмилио Матерасси и 27 зрителей); вместо него на автодроме провели Гран-при Монцы (в игре он есть: x6663-1929)'])
+
+# --- Гран-при Марны 1927 (en 'Grand Prix de la Marne'), Круг Савио 1923 (it 'Circuito del Savio')
+GM = ('en', 'Grand Prix de la Marne')
+add('x18018-1927', GM, {'name.orig': '3° Grand Prix de la Marne', 'date.from': '1927-07-10', 'date.to': '1927-07-10', 'venue.lap_km': 7.816, 'venue.laps': 50, 'venue.dist_km': 390.8,
+    'venue.dist_note': 'пересчёт: 50 кругов по 7,816 км (числа таблицы статьи о гонке)', 'rules.formula': 'Formula Libre', 'rules.winner_by': 'time',
+    'result.winner': 'Philippe Étancelin', 'result.car': 'Bugatti T35B', 'result.time': '3:26:20.2', 'result.avg_kmh': 116.32,
+    'schedule.notes': 'организатор — Automobile Club de Champagne; дороги общего пользования в 7,5 км западнее Реймса'})
+SV = ('it', 'Circuito del Savio')
+add('x95919-1923', SV, {'name.orig': 'Circuito del Savio', 'date.from': '1923-06-17', 'date.to': '1923-06-17', 'venue.name': 'Circuito del Savio', 'venue.place': 'Ravenna; старт и финиш перед базиликой Sant\'Apollinare in Classe', 'venue.country': 'IT',
+    'venue.lap_km': 44.6, 'venue.laps': 6, 'venue.dist_km': 267.6, 'format': 'road', 'rules.winner_by': 'time',
+    'result.winner': 'Enzo Ferrari', 'result.car': 'Alfa Romeo RL',
+    'schedule.notes': 'первая из пяти гонок (1923–1927); название — от двойного переезда реки Савио; с 1924 года круг 14,385 км, 25 кругов; по статье, после награждения родители лётчика Франческо Баракки подарили Феррари герб с гарцующим конём'})
+
+# --- Гран-при Испании 1929: в игре победитель — от другой гонки той же недели
+add('x87929-1929', ('en', '1929 Grand Prix season'), {'alt_event': {'name': "VII Gran Premio de San Sebastián (Nation's Cup)", 'date': '1929-07-25', 'circuit': 'Lasarte', 'formula': 'AIACR', 'weather': 'rain & sun',
+    'dist_round': '690 km', 'time_round': '5h 57m', 'winner': 'Louis Chiron', 'car': 'Bugatti Type 35B', 'fastest_lap': 'Louis Chiron (Bugatti)', 'status': 'в таблице Grandes Épreuves статьи сезона',
+    'note': 'этой гонке соответствует победитель, записанный в игре у «Гран-при Испании 1929»'},
+    'rules.formula': 'Sports (12 часов)', 'rules.winner_by': 'distance', 'format': 'endurance'})
+
+# --- немецкие статьи года (блок Renndaten) — ключ заезда -> статья de
+DE_ART = {'degp-%d' % y: 'Großer Preis von Deutschland %d' % y for y in (1928, 1929, 1931, 1932, 1934, 1935, 1936, 1937, 1938, 1939)}
+DE_ART['nurb1927-1927'] = 'Großer Preis von Deutschland 1927'
+D28 = ('de', 'Großer Preis von Deutschland 1928')
+add('degp-1928', D28, {'rules.formula': 'Sportwagen (гонка спортивных машин), три класса', 'rules.winner_by': 'time', 'venue.variant_note': 'по статье — Нордшляйфе и Зюдшляйфе вместе, круг 28,3 км',
+    'schedule.driver_changes': 'смены гонщиков были: получившего тепловой удар Караччолу сменил Вернер (его самого до того подменял Вальб)',
+    'schedule.notes': 'патрон гонки — обер-бургомистр Кёльна Конрад Аденауэр; первые смертельные аварии на Нюрбургринге (Ченек Юнек, участок Bergwerk; Эрнст фон Галле, Kesselchen); у Мерца на последнем круге у Брайдшайда лопнула шина, он второй с отставанием 1:38'})
+MAN['degp-1928']['variant_rx'] = 'Gesamtstrecke'; MAN.setdefault('degp-1929', {})['variant_rx'] = 'Gesamtstrecke'
+
+# --- Турист Трофи 1922 года: раздел статьи en 'Grand Prix Sunbeams 1921, 1922 TT'
+T22 = ('en', 'Grand Prix Sunbeams 1921, 1922 TT')
+add('tt-1922', T22, {'name.orig': 'R.A.C. Tourist Trophy', 'date.from': '1922-06-22', 'date.to': '1922-06-22', 'venue.name': 'Isle of Man Mountain Course', 'venue.lap_km': 60.75, 'venue.lap_note': '37,75 мили',
+    'venue.laps': 8, 'venue.dist_km': 486.0, 'venue.dist_note': '302 мили (8 кругов по 37,75 мили)', 'venue.surface': 'часть — макадам, часть — гудрон, часть — камень; против пыли — хлористый кальций (в дождь — грязь)',
+    'format': 'road', 'start.type': 'interval', 'start.interval': '1 min', 'start.first_time': '09:30',
+    'rules.winner_by': 'time', 'rules.formula': 'как формула Гран-при и Индианаполиса 1921 года: до 3 л, масса не меньше 1600 фунтов',
+    'rules.classes': 'в одном заезде — «International 1,500 Trophy» для вуатюреток до 1500 см³ (не легче 1000 фунтов с нагрузкой), 6 кругов — 226,5 мили',
+    'result.winner': 'Jean Chassagne', 'result.car': 'Sunbeam (TT, 3 л; № 7; механик Robert Laly)', 'result.time': '5:24:50', 'result.avg_kmh': 89.77, 'result.avg_note': 'в источнике 55.78 mph',
+    'result.starters': 8, 'result.classified': 5, 'result.fastest_lap': 'H. O. D. Segrave (Sunbeam), 57.3 mph', 'result.count_note': 'по тексту: девять заявок в главной гонке, одна не стартовала, финишировали пять',
+    'weather': 'ветер, сильный дождь, туман (видимость меньше 20 ярдов)',
+    'schedule.notes': 'первый Турист Трофи за восемь лет и последний автомобильный на острове Мэн; две недели тренировок на закрытых дорогах с 4:30 до 7:00'})
+MAN['tt-1922']['prizes'] = [
+ {'name': 'Team Award (командный приз главной гонки)', 'to': 'Bentley', 'car': 'Bentley 3 Litre', 'by': None, 'source': T22, 'note': 'единственная команда, финишировавшая полным составом'},
+ {'name': 'International 1,500 Trophy (вуатюретки, 6 кругов)', 'to': 'Sir Algernon Guinness', 'car': 'Talbot-Darracq', 'by': None, 'source': T22, 'note': '4:14:45.4, 53.3 mph; второй — Divo (Talbot-Darracq)'},
+ {'name': 'командный приз вуатюреток', 'to': 'Crossley-Bugatti', 'car': 'Bugatti', 'by': None, 'source': T22}]
+add('x24910-1922', T22, {'date.from': '1922-11-19', 'date.to': '1922-11-19', 'start.type': 'interval', 'start.interval': '5 min', 'rules.winner_by': 'time',
+    'venue.laps': 4, 'venue.laps_note': 'вычислено: 432 км при круге 108 км (обе цифры — статья Coppa Florio); в статье о Sunbeam — 268,43 мили, круг 69 миль',
+    'result.starters': 9, 'result.classified': 4, 'result.count_note': 'по тексту: девять стартовавших (2 Sunbeam, 2 Peugeot, 3 Diatto, 2 O.M.), финишировали четыре',
+    'venue.surface': 'неровная горная дорога, больше 1600 поворотов на круге',
+    'schedule.notes': 'старт на глазах бывшего короля Греции Константина; второе место — Segrave (Sunbeam), 8:15:07; первая смертельная авария на сицилийском круге (механик Мерегалли, Diatto)'})
+add('nlgp-1948', _y('1948 Zandvoort Grand Prix'), {'start.type': 'grid', 'start.grid_by': 'practice times', 'start.notes': 'квалификация определила решётку каждого заезда; два заезда и финал'})
+add('swissgp-1947', _y('1947 Swiss Grand Prix'), {'start.type': 'grid', 'start.notes': 'два заезда и финал; в статье названы поул-позиции заездов (Trossi — 2:42, Wimille — 2:47)'})
+SM = ('en', 'Snaefell Mountain Course')
+add('tt-1908', SM, {'venue.name': 'Four Inch Course', 'venue.lap_km': 60.35, 'venue.lap_note': '37,50 мили (круг сокращён: без петель Peel и Sandygate)', 'format': 'road',
+    'rules.formula': '«четырёхдюймовая» гонка: диаметр цилиндра не больше 4 дюймов (правила Royal Automobile Club 1908 года)'})
+add('x44688-1920', ('it', 'Circuito stradale del Mugello'), {'venue.country': 'IT', 'schedule.notes': 'организатор — Automobile Club di Firenze; гонка 1920 года — первая под названием «Circuito del Mugello» (предшественница 1914 года была гонкой на регулярность); Кампари на Alfa Romeo выиграл и в 1920-м, и в 1921 году'})
+add('itgp-1948', ('en', 'Parco del Valentino'), {'venue.name': 'Parco del Valentino (дороги парка)', 'venue.place': 'Torino', 'schedule.notes': 'гонки в парке в 1935–1955 годах обычно назывались Gran Premio del Valentino'})
+add('lyon1914-1914', _y('1914 French Grand Prix'), {'venue.name': 'Lyon (дорожный круг южнее города: Les Sept Chemins — Givors — Châteauneuf)', 'venue.surface': 'перед гонкой шпильки забетонированы, полотно уложено гранитной крошкой и полито хлористым кальцием от пыли',
+    'route': [{'place': 'старт и финиш', 'note': 'на RN 86 (ныне D386), в 800 м южнее шпильки Les Sept Chemins'}, {'place': 'Givors', 'note': 'между вокзалами — поворот на юго-запад, RN 88 (D488) вдоль реки Жье'}, {'place': 'Châteauneuf', 'note': 'поворот на северо-восток'},
+              {'place': 'прямая 12 км', 'note': 'Chemin de Grande Communication (ныне D342)'}, {'place': 'le piège de la mort', 'note': 'крутой спуск, связка правый — левый'}, {'place': 'Les Sept Chemins', 'note': 'шпилька, крутой правый; северная точка круга (Vourles)'}],
+    'schedule.notes': 'город Лион дал крупную субсидию; 37 стартовавших от 13 марок из шести стран; гонка — через неделю после убийства в Сараеве'})
+add('europe1924-1924', _y('1924 French Grand Prix'), {'venue.name': 'Lyon (укороченный вариант круга 1914 года)'})
+
+# --- призы и формулы ранних Гран-при (статьи года)
+F06 = _y('1906 French Grand Prix')
+add('gpacf-1906', F06, {'rules.formula': 'масса не больше 1000 кг без инструмента, обивки, крыльев и фонарей; ещё 7 кг — на магнето или динамо для зажигания'})
+MAN['gpacf-1906'].setdefault('prizes', []).append({'name': 'Grand Prix — «большой приз» победителю: 45 000 французских франков (по тогдашнему курсу — около 13 кг золота)', 'to': 'Ferenc Szisz', 'car': 'Renault', 'by': 'Automobile Club de France', 'main': True, 'source': F06})
+F14 = _y('1914 French Grand Prix')
+MAN['lyon1914-1914'].setdefault('prizes', []).append({'name': 'призовые победителя — 25 000 франков', 'to': 'Christian Lautenschlager', 'car': 'Mercedes', 'by': None, 'main': True, 'source': F14})
+MAN['tt-1905'].setdefault('prizes', []).append({'name': 'особые призы машинам, целиком построенным в Британии (решение организаторов; получатели в статье не названы)', 'to': None, 'car': None, 'by': 'Automobile Club of Great Britain and Ireland', 'source': T5})
+MAN['itgp-1925'].setdefault('prizes', []).append({'name': 'отдельный приз вуатюреток (в той же гонке; получатель в статье не назван)', 'to': None, 'car': None, 'by': None, 'source': _y('1925 Italian Grand Prix')})
+
+# --- французские статьи года (карточка) — ключ заезда -> статья fr
+FR_ART = {'x38020-1911': 'Grand Prix automobile de France 1911'}
+F11 = ('fr', 'Grand Prix automobile de France 1911')
+add('x38020-1911', F11, {'name.orig': 'Grand Prix de France (Grand Prix des Vieux Tacots)', 'venue.name': 'Circuit du Mans', 'rules.winner_by': 'time', 'format': 'road',
+    'schedule.notes': 'организатор — не ACF, а Автоклуб Сарты и Запада (ACSO, будущий ACO); 14 стартовавших; на шестом круге погибли Морис Фурнье (Corre La Licorne) и механик Жорж Лувель; прозвище «Гран-при старых колымаг»'})
+
+# --- Турист Трофи 1929/1930: статья fr (правило гандикапа кругами)
+for _yy in (1929, 1930):
+    add('tt-%d' % _yy, ('fr', 'RAC Tourist Trophy %d' % _yy), {'rules.winner_by': 'handicap',
+        'rules.classes': 'категории по рабочему объёму; у каждой — своё число кругов (до 30); побеждает тот, кто первым пройдёт положенное его категории число кругов',
+        'venue.place': 'Belfast (Ards), Северная Ирландия'})
+
+add('x6663-1929', ('fr', 'Grand Prix automobile de Monza 1929'), {'venue.name': 'Monza, скоростное кольцо (anneau de vitesse)', 'start.grid_by': 'ballot',
+    'schedule.stages': [{'name': 'первый заезд — вуатюретки', 'laps': 22, 'dist_km': 99.0, 'winner': 'Luigi Arcangeli (Talbot), 33:09.8, 179,11 км/ч'}, {'name': 'остальные заезды и финал', 'note': 'по карточке статьи fr: всего у победителя 44 круга (22 + 22), 198 км'}]})

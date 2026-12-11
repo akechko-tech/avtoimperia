@@ -1,33 +1,287 @@
-{"id":"leland","name":{"orig":"Henry M. Leland","ru":null},"born":"1843-02-16","died":"1932-03-26",
-"company":{"name":"Cadillac Automobile Company","founded":"1902-08-22","city":"Detroit (Cass Street / Amsterdam Avenue)","country":"US",
- "names_by_year":[{"from":"1902-08-22","name":"Cadillac Automobile Company (на заводе Henry Ford Company)"},{"from":1905,"name":"Cadillac Motor Company (слияние с Leland & Faulconer Manufacturing)"},{"from":"1909-07-29","name":"отделение General Motors (куплена за 4,5 млн долларов)"},{"from":1917,"name":"Lincoln Motor Company — вторая фирма Лиланда (с 1922 — у Ford)"}]},
-"start":{"year_in_game":1902,
- "history":"Лиланд — станочник и метролог, с 1870-х совладелец точной мастерской Leland & Faulconer; поставлял моторы Olds Motor. В 1902 году Уильям Мёрфи и пайщики Henry Ford Company (Форд ушёл в марте 1902-го) наняли его оценить завод перед ликвидацией; Лиланд отсоветовал ликвидацию и предложил строить машину с его одноцилиндровым мотором, сделанным для Oldsmobile. 22 августа 1902 года на заводе на Касс-стрит основана Cadillac Automobile Company. Первые Runabout и Tonneau собраны в октябре 1902-го (почти то же, что Ford Model A 1903 года, кроме мотора); на Нью-Йоркском салоне в январе 1903-го получено более 2 000 твёрдых заказов. В 1905 году Cadillac слита с Leland & Faulconer.",
- "capital":{"value":null,"currency":"USD","year":1902,"from":["William Murphy и пайщики бывшей Henry Ford Company"]},
- "plant":{"place":"Detroit, Cass Street и Amsterdam Avenue (завод Henry Ford Company)","workers":null,"output_first_year":null,"output_note":"более 2 000 твёрдых заказов на салоне в январе 1903 года"},
- "models_first_3_years":[{"name":"Cadillac Runabout / Tonneau","year":1902,"price":null,"units":null,"units_note":"заказов более 2 000 (январь 1903)","engine":"1 цил. Leland & Faulconer","s":"c"}],
- "patents":[{"what":"взаимозаменяемые детали в автостроении (приз Дьюара за 1908 год)","year":1908,"s":"p"},{"what":"электрический стартёр с Чарльзом Кеттерингом (второй приз Дьюара, 1913)","year":1912,"s":"p"}],
- "partners":[{"name":"William H. Murphy и пайщики","what":"деньги и завод бывшей фирмы Форда","s":"p"},{"name":"Leland & Faulconer Manufacturing","what":"своя точная мастерская: моторы и коробки; слита с Cadillac в 1905 году","s":"c"},{"name":"Wilfred Leland","what":"сын и соуправляющий","s":"p"},{"name":"Charles Kettering","what":"стартёр","s":"p"}],
- "patron_design_office":{"name":"Leland & Faulconer","what":"мотор и точные узлы","s":"p"},"suppliers":[],
- "state_orders":[{"who":"правительство США","year":1917,"what":"Lincoln Motor: военный контракт на 10 млн долларов на авиамоторы Liberty V12","s":"p"}]},
-"strengths":[
- {"what":"точность и взаимозаменяемость","years":"1902–1917","fact":"приз Дьюара RAC за испытание 1908 года — лозунг «Standard of the World»","s":"c"},
- {"what":"моторы и новшества","years":"1912–1949","fact":"стартёр (1912–1913), V8, V16 (1930), верхнеклапанный V8 1949 года","s":"c"},
- {"what":"люкс массовой выделки","years":"1905–","fact":"к 1909 году — одна из первых люксовых марок США; 100 000 машин в год в 1949–1951; свыше 192 000 в 1966-м","s":"c"},
- {"what":"сбыт с первого показа","years":"1903","fact":"более 2 000 заказов на салоне в январе 1903 года","s":"c"}],
-"weaknesses":[
- {"what":"не хозяин: фирма пайщиков, затем GM","years":"1902–1917","fact":"продал Cadillac GM в 1909 году, оставался управляющим до 1917-го","closed_by":"своя Lincoln Motor Company (1917)","s":"p"},
- {"what":"деньги второй фирмы","years":"1920–1922","fact":"Lincoln стала неплатёжеспособной и в 1922 году ушла Ford за 8 млн долларов при активах около 16 млн","closed_by":"не закрыта: Лиланды потеряли управление","s":"p"}],
-"unique":"Точность станочника: взаимозаменяемые детали и безупречная выделка сделали дорогую машину серийной.",
-"path":"1902 — Cadillac на заводе бывшей фирмы Форда; 1903 — 2 000 заказов; 1905 — слияние с Leland & Faulconer; 1908 — приз Дьюара; 1909 — продажа GM за 4,5 млн; 1912 — стартёр; 1917 — Lincoln; 1922 — Lincoln у Ford.",
-"racing":{"raced_himself":null,"years":null,"facts":"О гонках Лиланда в прочитанном нет; слава — испытания RAC на взаимозаменяемость (1908)."},
-"leaves":{"year":1917,"how":"продал Cadillac General Motors 29 июля 1909 года, оставался руководителем до 1917-го; основал Lincoln (1917), потерял её в 1922-м; умер 26 марта 1932 года"},
-"successors":[
- {"name":{"orig":"General Motors (отделение Cadillac)","ru":null},"from":1909,"to":2000,"role":"владелец марки; руководители отделения после 1917 года по именам не найдены (главы GM — см. запись durant)","strengths":["V16 (1930), V8 1949 года; миллионная машина 25 ноября 1949"],"weaknesses":[],"portrait":null,"s":"c"},
- {"name":{"orig":"Wilfred Leland","ru":null},"from":1917,"to":1922,"role":"сын, соуправляющий Lincoln","strengths":[],"weaknesses":[],"portrait":null,"s":"p"}],
-"portrait":{"commons":"File:Henry Leland.jpg","license":null},
-"history_check":[{"year":1903,"what":"твёрдых заказов на салоне, более","value":2000,"s":"c"},{"year":1909,"what":"цена продажи GM, долларов","value":4500000,"s":"p"},{"year":1949,"what":"продажи за год","value":100000,"s":"c"},{"year":1949,"what":"машин всего с 1902 года","value":1000000,"s":"c"},{"year":1966,"what":"продажи за год, более","value":192000,"s":"c"}],
-"diff":["Игра: годы жизни пусты — по en: 16 февраля 1843 — 26 марта 1932.","Игра: «капитал подняли до 300 000 долларов», «1895 машин за первый полный год», «производство с марта 1903 года» — в en:Leland и en:Cadillac этих чисел в прочитанном нет (не подтверждено); дата основания 22 августа 1902 года и октябрь 1902-го для первых машин — сходятся."],
-"nf":[["start.capital","нет"],["start.plant.workers","нет"],["models.price/units","статья en:Cadillac Runabout and Tonneau не загружена"],["history_check","годового выпуска 1903–1948 в прочитанном нет"]],
-"src":{"born":"p","died":"p","company":"c","start":["p","c"],"leaves":"p","portrait":"p"},
-"pg":{"p":["en","Henry M. Leland"],"c":["en","Cadillac"]}}
+{
+"id": "leland",
+"name": {
+"orig": "Henry M. Leland",
+"ru": null
+},
+"born": "1843-02-16",
+"died": "1932-03-26",
+"company": {
+"name": "Cadillac Automobile Company",
+"founded": "1902-08-22",
+"city": "Detroit (Cass Street / Amsterdam Avenue)",
+"country": "US",
+"names_by_year": [
+{
+"from": "1902-08-22",
+"name": "Cadillac Automobile Company (на заводе Henry Ford Company)"
+},
+{
+"from": 1905,
+"name": "Cadillac Motor Company (слияние с Leland & Faulconer Manufacturing)"
+},
+{
+"from": "1909-07-29",
+"name": "отделение General Motors (куплена за 4,5 млн долларов)"
+},
+{
+"from": 1917,
+"name": "Lincoln Motor Company — вторая фирма Лиланда (с 1922 — у Ford)"
+}
+]
+},
+"start": {
+"year_in_game": 1902,
+"history": "Лиланд — станочник и метролог, с 1870-х совладелец точной мастерской Leland & Faulconer; поставлял моторы Olds Motor. В 1902 году Уильям Мёрфи и пайщики Henry Ford Company (Форд ушёл в марте 1902-го) наняли его оценить завод перед ликвидацией; Лиланд отсоветовал ликвидацию и предложил строить машину с его одноцилиндровым мотором, сделанным для Oldsmobile. 22 августа 1902 года на заводе на Касс-стрит основана Cadillac Automobile Company. Первые Runabout и Tonneau собраны в октябре 1902-го (почти то же, что Ford Model A 1903 года, кроме мотора); на Нью-Йоркском салоне в январе 1903-го получено более 2 000 твёрдых заказов. В 1905 году Cadillac слита с Leland & Faulconer.",
+"capital": {
+"value": null,
+"currency": "USD",
+"year": 1902,
+"from": [
+"William Murphy и пайщики бывшей Henry Ford Company"
+]
+},
+"plant": {
+"place": "Detroit, Cass Street и Amsterdam Avenue (завод Henry Ford Company)",
+"workers": null,
+"output_first_year": 1895,
+"output_note": "производство с марта 1903 года: 1 895 машин за март 1903 — март 1904; 2 497 за 1903 год"
+},
+"models_first_3_years": [
+{
+"name": "Cadillac Runabout / Tonneau (Model A)",
+"year": 1902,
+"price": 750,
+"currency": "USD",
+"units": 1895,
+"units_note": "1 895 машин с марта 1903 по март 1904 года; за 1903 год — 2 497; на салоне проданы все три машины и принято 2 286 заказов с задатком 10 долларов; тонно — ещё 100 долларов",
+"engine": "1 цил., 98,2 куб. дюйма, 10 л.с. (в рекламе — 6½); конструкция Алансона Браша, постройка Leland & Faulconer",
+"s": "m"
+}
+],
+"patents": [
+{
+"what": "взаимозаменяемые детали в автостроении (приз Дьюара за 1908 год)",
+"year": 1908,
+"s": "p"
+},
+{
+"what": "электрический стартёр с Чарльзом Кеттерингом (второй приз Дьюара, 1913)",
+"year": 1912,
+"s": "p"
+}
+],
+"partners": [
+{
+"name": "William H. Murphy и пайщики",
+"what": "деньги и завод бывшей фирмы Форда",
+"s": "p"
+},
+{
+"name": "Leland & Faulconer Manufacturing",
+"what": "своя точная мастерская: моторы и коробки; слита с Cadillac в 1905 году",
+"s": "c"
+},
+{
+"name": "Wilfred Leland",
+"what": "сын и соуправляющий",
+"s": "p"
+},
+{
+"name": "Charles Kettering",
+"what": "стартёр",
+"s": "p"
+},
+{
+"name": "Alanson Partridge Brush",
+"what": "конструктор одноцилиндрового мотора",
+"s": "m"
+}
+],
+"patron_design_office": {
+"name": "Leland & Faulconer",
+"what": "мотор и точные узлы",
+"s": "p"
+},
+"suppliers": [],
+"state_orders": [
+{
+"who": "правительство США",
+"year": 1917,
+"what": "Lincoln Motor: военный контракт на 10 млн долларов на авиамоторы Liberty V12",
+"s": "p"
+}
+]
+},
+"strengths": [
+{
+"what": "точность и взаимозаменяемость",
+"years": "1902–1917",
+"fact": "приз Дьюара RAC за испытание 1908 года — лозунг «Standard of the World»",
+"s": "c"
+},
+{
+"what": "моторы и новшества",
+"years": "1912–1949",
+"fact": "стартёр (1912–1913), V8, V16 (1930), верхнеклапанный V8 1949 года",
+"s": "c"
+},
+{
+"what": "люкс массовой выделки",
+"years": "1905–",
+"fact": "к 1909 году — одна из первых люксовых марок США; 100 000 машин в год в 1949–1951; свыше 192 000 в 1966-м",
+"s": "c"
+},
+{
+"what": "сбыт с первого показа",
+"years": "1903",
+"fact": "более 2 000 заказов на салоне в январе 1903 года",
+"s": "c"
+}
+],
+"weaknesses": [
+{
+"what": "не хозяин: фирма пайщиков, затем GM",
+"years": "1902–1917",
+"fact": "продал Cadillac GM в 1909 году, оставался управляющим до 1917-го",
+"closed_by": "своя Lincoln Motor Company (1917)",
+"s": "p"
+},
+{
+"what": "деньги второй фирмы",
+"years": "1920–1922",
+"fact": "Lincoln стала неплатёжеспособной и в 1922 году ушла Ford за 8 млн долларов при активах около 16 млн",
+"closed_by": "не закрыта: Лиланды потеряли управление",
+"s": "p"
+}
+],
+"unique": "Точность станочника: взаимозаменяемые детали и безупречная выделка сделали дорогую машину серийной.",
+"path": "1902 — Cadillac на заводе бывшей фирмы Форда; 1903 — 2 000 заказов; 1905 — слияние с Leland & Faulconer; 1908 — приз Дьюара; 1909 — продажа GM за 4,5 млн; 1912 — стартёр; 1917 — Lincoln; 1922 — Lincoln у Ford.",
+"racing": {
+"raced_himself": null,
+"years": null,
+"facts": "О гонках Лиланда в прочитанном нет; слава — испытания RAC на взаимозаменяемость (1908)."
+},
+"leaves": {
+"year": 1917,
+"how": "продал Cadillac General Motors 29 июля 1909 года, оставался руководителем до 1917-го; основал Lincoln (1917), потерял её в 1922-м; умер 26 марта 1932 года"
+},
+"successors": [
+{
+"name": {
+"orig": "General Motors (отделение Cadillac)",
+"ru": null
+},
+"from": 1909,
+"to": 2000,
+"role": "владелец марки; руководители отделения после 1917 года по именам не найдены (главы GM — см. запись durant)",
+"strengths": [
+"V16 (1930), V8 1949 года; миллионная машина 25 ноября 1949"
+],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+},
+{
+"name": {
+"orig": "Wilfred Leland",
+"ru": null
+},
+"from": 1917,
+"to": 1922,
+"role": "сын, соуправляющий Lincoln",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "p"
+}
+],
+"portrait": {
+"commons": "File:Henry Leland.jpg",
+"license": null
+},
+"history_check": [
+{
+"year": 1903,
+"what": "выпуск за 1903 год",
+"value": 2497,
+"s": "m"
+},
+{
+"year": 1904,
+"what": "выпуск за март 1903 — март 1904",
+"value": 1895,
+"s": "m"
+},
+{
+"year": 1909,
+"what": "цена продажи GM, долларов",
+"value": 4500000,
+"s": "p"
+},
+{
+"year": 1949,
+"what": "продажи за год",
+"value": 100000,
+"s": "c"
+},
+{
+"year": 1949,
+"what": "машин всего с 1902 года",
+"value": 1000000,
+"s": "c"
+},
+{
+"year": 1966,
+"what": "продажи за год, более",
+"value": 192000,
+"s": "c"
+},
+{
+"year": 1903,
+"what": "заказов на салоне (январь 1903)",
+"value": 2286,
+"s": "m"
+}
+],
+"diff": [
+"Игра: годы жизни пусты — по en: 16 февраля 1843 — 26 марта 1932.",
+"Игра: «производство пошло с марта 1903 года — 1895 машин за первый полный год» — сходится с en:Cadillac Runabout and Tonneau (март 1903 — март 1904); дата основания 22 августа 1902 года и октябрь 1902-го — сходятся; «капитал подняли до 300 000 долларов» — в прочитанном нет.",
+"Расхождение источников: заказов на салоне — «более 2 000» (en:Cadillac) и 2 286 (en:Cadillac Runabout and Tonneau)."
+],
+"nf": [
+[
+"start.capital",
+"нет"
+],
+[
+"history_check",
+"годового выпуска 1903–1948 в прочитанном нет"
+]
+],
+"src": {
+"born": "p",
+"died": "p",
+"company": "c",
+"start": [
+"p",
+"c"
+],
+"leaves": "p",
+"portrait": "p"
+},
+"pg": {
+"p": [
+"en",
+"Henry M. Leland"
+],
+"c": [
+"en",
+"Cadillac"
+],
+"m": [
+"en",
+"Cadillac Runabout and Tonneau"
+]
+}
+}

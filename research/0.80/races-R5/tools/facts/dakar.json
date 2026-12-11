@@ -444,7 +444,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -454,7 +454,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Freddy Kottulinsky / Gerd Löffelmann",
@@ -735,7 +735,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -745,7 +745,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "René Metge / Bernard Giroux",
@@ -1018,7 +1018,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -1028,7 +1028,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Claude Marreau / Bernard Marreau",
@@ -1300,7 +1300,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -1310,7 +1310,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Jacky Ickx / Claude Brasseur",
@@ -1589,7 +1589,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -1599,7 +1599,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "René Metge / Dominique Lemoyne",
@@ -1890,7 +1890,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -1900,7 +1900,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Patrick Zaniroli / Jean da Silva",
@@ -2190,7 +2190,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -2200,7 +2200,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "René Metge / Dominique Lemoyne",
@@ -2493,7 +2493,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -2503,7 +2503,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Ari Vatanen / Bernard Giroux",
@@ -2593,7 +2593,7 @@
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
-   "rules": "S1"
+   "rules": "S2"
   },
   "diff": [
    "в игре «Париж — Дакар», в 1988 году старт — Versailles, финиш — Dakar"
@@ -2786,7 +2786,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -2801,7 +2801,7 @@
   "result": {
    "winner": "Juha Kankkunen / Juha Piironen",
    "car": "Peugeot 205 T16",
-   "time": null,
+   "time": "42 h 39 min 33 s",
    "avg_kmh": null,
    "starters": null,
    "classified": null,
@@ -2812,48 +2812,58 @@
    "top_cars": [
     {
      "pos": 1,
-     "crew": "Juha Kankkunen",
-     "car": "Juha Piironen"
+     "crew": "Juha Kankkunen / Juha Piironen",
+     "car": "Peugeot 205 T16",
+     "time": "42 h 39 min 33 s"
     },
     {
      "pos": 2,
-     "crew": "Kenjiro Shinozuka",
-     "car": "- Henri Magne"
+     "crew": "Kenjiro Shinozuka / - Henri Magne",
+     "car": "Mitsubishi Pajero",
+     "time": "+ 2 h 51 min 44 s"
+    },
+    {
+     "pos": 3,
+     "crew": "Patrick Tambay / Dominique Lemoyne",
+     "car": "Range Rover",
+     "time": "+ 5 h 03 min 16 s"
     },
     {
      "pos": 4,
-     "crew": "Malcolm Smith",
-     "car": "Alain Fieuw"
+     "crew": "Malcolm Smith / Alain Fieuw",
+     "car": "Range Rover",
+     "time": "+ 5 h 52 min 09 s"
     },
     {
      "pos": 5,
-     "crew": "Gerard Miller",
-     "car": "Marcel Sigi Siegenthaler"
+     "crew": "Gerard Miller / Marcel Sigi Siegenthaler",
+     "car": "Range Rover",
+     "time": "+ 7 h 01 min 55 s"
     },
     {
      "pos": 6,
-     "crew": "Alain Ambrosino",
-     "car": "Alain Guéhennec"
+     "crew": "Alain Ambrosino / Alain Guéhennec",
+     "car": "Peugeot 205 T16"
     },
     {
      "pos": 7,
-     "crew": "Jean-Jacques Ratet",
-     "car": "Michel Vantouroux"
+     "crew": "Jean-Jacques Ratet / Michel Vantouroux",
+     "car": "Toyota"
     },
     {
      "pos": 8,
-     "crew": "Kees Tijsterman",
-     "car": "Mieke Tijsterman"
+     "crew": "Kees Tijsterman / Mieke Tijsterman",
+     "car": "Mitsubishi Pajero"
     },
     {
      "pos": 9,
-     "crew": "Franz Deladriere",
-     "car": "Alain Berthuel"
+     "crew": "Franz Deladriere / Alain Berthuel",
+     "car": "Proto Euromarche"
     },
     {
      "pos": 10,
-     "crew": "Jérôme Rivière",
-     "car": "Claude Hervé"
+     "crew": "Jérôme Rivière / Claude Hervé",
+     "car": "Toyota"
     }
    ]
   },
@@ -2882,7 +2892,7 @@
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
-   "rules": "S1"
+   "rules": "S2"
   },
   "diff": [
    "старт дан в предыдущем году: 1988-12-25"
@@ -3058,7 +3068,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -3073,7 +3083,7 @@
   "result": {
    "winner": "Ari Vatanen / Bruno Berglund",
    "car": "Peugeot 405 T16",
-   "time": null,
+   "time": "26 h 25 min 40 s",
    "avg_kmh": null,
    "starters": null,
    "classified": null,
@@ -3084,53 +3094,63 @@
    "top_cars": [
     {
      "pos": 1,
-     "crew": "Ari Vatanen",
-     "car": "Bruno Berglund"
+     "crew": "Ari Vatanen / Bruno Berglund",
+     "car": "Peugeot 405 T16",
+     "time": "26 h 25 min 40 s"
     },
     {
      "pos": 2,
-     "crew": "Jacky Ickx",
-     "car": "Christian Tarin"
+     "crew": "Jacky Ickx / Christian Tarin",
+     "car": "Peugeot 405 T16",
+     "time": "+ 3 min 44 s"
     },
     {
      "pos": 3,
-     "crew": "Patrick Tambay",
-     "car": "Dominique Lemoyne"
+     "crew": "Patrick Tambay / Dominique Lemoyne",
+     "car": "Mitsubishi Pajero",
+     "time": "+ 3 h 55 min 34 s"
     },
     {
      "pos": 4,
-     "crew": "Guy Fréquelin",
-     "car": "Jean-Claude Morellet / (dit Fenouil)"
+     "crew": "Guy Fréquelin / Jean-Claude Morellet / (dit Fenouil)",
+     "car": "Peugeot 205 T16",
+     "time": "+ 5 h 43 min 44 s"
     },
     {
      "pos": 5,
-     "crew": "Meike Tijsterman",
-     "car": "Kees Tijsterman"
+     "crew": "Meike Tijsterman / Kees Tijsterman",
+     "car": "Mitsubishi Pajero",
+     "time": "+ 6 h 33 min 13 s"
     },
     {
      "pos": 6,
-     "crew": "Kenjirō Shinozuka",
-     "car": "- Henri Magne"
+     "crew": "Kenjirō Shinozuka / - Henri Magne",
+     "car": "Mitsubishi Pajero",
+     "time": "+ 7 h 0 min 28 s"
     },
     {
      "pos": 7,
-     "crew": "Jean-Pierre Fontenay",
-     "car": "Bruno Musmarra"
+     "crew": "Jean-Pierre Fontenay / Bruno Musmarra",
+     "car": "Mitsubishi Pajero",
+     "time": "+ 8 h 29 min 22 s"
     },
     {
      "pos": 8,
-     "crew": "Philippe Wambergue",
-     "car": "Alain Guéhennec"
+     "crew": "Philippe Wambergue / Alain Guéhennec",
+     "car": "Peugeot 205 T16",
+     "time": "+ 9 h 0 min 56 s"
     },
     {
      "pos": 9,
-     "crew": "Klaus Seppi",
-     "car": "Graziano Pelanconi"
+     "crew": "Klaus Seppi / Graziano Pelanconi",
+     "car": "Mercedes 600 GE",
+     "time": "+ 10 h 46 min 34 s"
     },
     {
      "pos": 10,
-     "crew": "Jean Da Silva",
-     "car": "Daniel Thomas"
+     "crew": "Jean Da Silva / Daniel Thomas",
+     "car": "Mitsubishi Pajero",
+     "time": "+ 13 h 34 min 33 s"
     }
    ]
   },
@@ -3155,7 +3175,7 @@
   },
   "src": {
    "held": "S1",
-   "result": "S1",
+   "result": "S1+S2",
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
@@ -3359,7 +3379,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -3369,7 +3389,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Ari Vatanen / Bruno Berglund",
@@ -3381,7 +3401,59 @@
    "pole": null,
    "fastest_lap": null,
    "route_en": "Paris–Tripoli–Dakar",
-   "participants_text": "465 au départ"
+   "participants_text": "465 au départ",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Ari Vatanen / Bruno Berglund",
+     "car": "Peugeot"
+    },
+    {
+     "pos": 2,
+     "crew": "Björn Waldegård / Jean-Claude Morellet / (dit Fenouil)",
+     "car": "Peugeot"
+    },
+    {
+     "pos": 3,
+     "crew": "Alain Ambrosino / Alain Baumgartner",
+     "car": "Peugeot"
+    },
+    {
+     "pos": 4,
+     "crew": "Andrew Cowan / Christian Delferier",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 5,
+     "crew": "Kenjirō Shinozuka / - Henri Magne",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 6,
+     "crew": "Jean-Jacques Ratet / Michel Vantouroux",
+     "car": "Toyota"
+    },
+    {
+     "pos": 7,
+     "crew": "Jacky Ickx / Christian Tarin",
+     "car": "Lada"
+    },
+    {
+     "pos": 8,
+     "crew": "Joan Porcar / Rossend Touriñan",
+     "car": "Nissan"
+    },
+    {
+     "pos": 9,
+     "crew": "Raoul Raymondis / Patrick Destaillats",
+     "car": "Range Rover"
+    },
+    {
+     "pos": 10,
+     "crew": "Hiroshi Masuoka / Jean-Paul Oligo",
+     "car": "Mitsubishi"
+    }
+   ]
   },
   "weather": null
  },
@@ -3404,7 +3476,7 @@
   },
   "src": {
    "held": "S1",
-   "result": "S1",
+   "result": "S1+S2",
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
@@ -3587,7 +3659,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -3597,7 +3669,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Ari Vatanen / Bruno Berglund",
@@ -3609,7 +3681,59 @@
    "pole": null,
    "fastest_lap": null,
    "route_en": "Paris–Tripoli–Dakar",
-   "participants_text": "406 au départ"
+   "participants_text": "406 au départ",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Ari Vatanen / Bruno Berglund",
+     "car": "Citroën"
+    },
+    {
+     "pos": 2,
+     "crew": "Pierre Lartigue / Patrick Destaillats",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 3,
+     "crew": "Jean-Pierre Fontenay / Bruno Musmarra",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 4,
+     "crew": "Kenneth Eriksson / Staffan Parmander",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 5,
+     "crew": "Hubert Auriol / Philippe Monnet",
+     "car": "Lada"
+    },
+    {
+     "pos": 6,
+     "crew": "Alain Ambrosino / Alain Guéhennec",
+     "car": "Citroën"
+    },
+    {
+     "pos": 7,
+     "crew": "Patrick Tambay / Dominique Lemoyne",
+     "car": "Lada"
+    },
+    {
+     "pos": 8,
+     "crew": "Jean Bouchet / Jean-Luc Leran",
+     "car": "Nissan"
+    },
+    {
+     "pos": 9,
+     "crew": "Gérard Sarrazin / Gérard Trouble",
+     "car": "Toyota"
+    },
+    {
+     "pos": 10,
+     "crew": "Jean-Jacques Ratet / Michel Vantouroux",
+     "car": "Toyota"
+    }
+   ]
   },
   "weather": null
  },
@@ -3632,7 +3756,7 @@
   },
   "src": {
    "held": "S1",
-   "result": "S1",
+   "result": "S1+S2",
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
@@ -3852,7 +3976,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -3862,7 +3986,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Hubert Auriol / Philippe Monnet",
@@ -3875,6 +3999,58 @@
    "fastest_lap": null,
    "route_en": "Paris–Sirte–Cape Town",
    "participants_text": "332",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Hubert Auriol / Philippe Monnet",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 2,
+     "crew": "Erwin Weber / Manfred Hiemer",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 3,
+     "crew": "Kenjirō Shinozuka / - Henri Magne",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 4,
+     "crew": "Björn Waldegård / Fred Gallagher",
+     "car": "Citroën"
+    },
+    {
+     "pos": 5,
+     "crew": "Ari Vatanen / Bruno Berglund",
+     "car": "Citroën"
+    },
+    {
+     "pos": 6,
+     "crew": "Jacky Ickx / Dominique Lemoyne",
+     "car": "Citroën"
+    },
+    {
+     "pos": 7,
+     "crew": "Pierre Lartigue / Patrick Destaillats",
+     "car": "Citroën"
+    },
+    {
+     "pos": 8,
+     "crew": "Salvador Servià / Jaume Puig",
+     "car": "Lada"
+    },
+    {
+     "pos": 9,
+     "crew": "Alain Ambrosino / Alain Guéhennec",
+     "car": "Citroën"
+    },
+    {
+     "pos": 10,
+     "crew": "Philippe Wambergue / Michel Vantouroux",
+     "car": "Toyota"
+    }
+   ],
    "cars_note": "thumb|Voitures participant au rallye lors de l'étape de Paris."
   },
   "weather": null
@@ -3898,7 +4074,7 @@
   },
   "src": {
    "held": "S1",
-   "result": "S1",
+   "result": "S1+S2",
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
@@ -4051,7 +4227,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -4061,7 +4237,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Bruno Saby / Dominique Serieys",
@@ -4073,7 +4249,59 @@
    "pole": null,
    "fastest_lap": null,
    "route_en": "Paris–Dakar",
-   "participants_text": "153"
+   "participants_text": "153",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Bruno Saby / Dominique Serieys",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 2,
+     "crew": "Pierre Lartigue / Michel Périn",
+     "car": "Citroën"
+    },
+    {
+     "pos": 3,
+     "crew": "Hubert Auriol / Gilles Picard",
+     "car": "Citroën"
+    },
+    {
+     "pos": 4,
+     "crew": "Erwin Weber / Manfred Hiemer",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 5,
+     "crew": "Kenjirō Shinozuka / - Henri Magne",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 6,
+     "crew": "Salvador Servià / Jaime Puig",
+     "car": "Lada"
+    },
+    {
+     "pos": 7,
+     "crew": "Alain Ambrosino / Alain Guéhennec",
+     "car": "Citroën"
+    },
+    {
+     "pos": 8,
+     "crew": "Ari Vatanen / Christian Delferier",
+     "car": "Citroën"
+    },
+    {
+     "pos": 9,
+     "crew": "Giacomo Vismara / Alain Guéhennec",
+     "car": "Land Rover"
+    },
+    {
+     "pos": 10,
+     "crew": "Jean-Pierre Fontenay / Bruno Musmarra",
+     "car": "Mitsubishi"
+    }
+   ]
   },
   "weather": null
  },
@@ -4285,7 +4513,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -4295,15 +4523,15 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Pierre Lartigue / Michel Périn",
    "car": "Citroën ZX",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 96,
+   "classified": 57,
    "pole": null,
    "fastest_lap": null,
    "route_en": "Paris–Dakar–Paris",
@@ -4359,7 +4587,8 @@
      "car": "Toyota"
     }
    ],
-   "cars_note": "57 autos à l'arrivée sur 96 inscrites."
+   "cars_note": "57 autos à l'arrivée sur 96 inscrites.",
+   "starters_note": "только автомобили"
   },
   "weather": null
  },
@@ -4542,7 +4771,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -4552,7 +4781,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Pierre Lartigue / Michel Périn",
@@ -4568,52 +4797,52 @@
     {
      "pos": 1,
      "crew": "Pierre Lartigue / Michel Périn",
-     "car": null
+     "car": "Citroën"
     },
     {
      "pos": 2,
      "crew": "Bruno Saby / Dominique Serieys",
-     "car": null
+     "car": "Mitsubishi"
     },
     {
      "pos": 3,
      "crew": "Kenjirō Shinozuka / - Henri Magne",
-     "car": null
+     "car": "Mitsubishi"
     },
     {
      "pos": 4,
      "crew": "Jean-Pierre Fontenay / Bruno Musmarra",
-     "car": null
+     "car": "Mitsubishi"
     },
     {
      "pos": 5,
      "crew": "Timo Salonen / Fred Gallagher",
-     "car": null
+     "car": "Citroën"
     },
     {
      "pos": 6,
      "crew": "Duarte Guedes / Jacky Dubois",
-     "car": null
+     "car": "Nissan"
     },
     {
      "pos": 7,
      "crew": "Thierry De Lavergne / Luis Arguelles",
-     "car": null
+     "car": "Nissan"
     },
     {
      "pos": 8,
      "crew": "Giacomo Vismara",
-     "car": null
+     "car": "Ssangyong"
     },
     {
      "pos": 9,
      "crew": "Siriwattanakun Pornsawan / Tull Suwannakit",
-     "car": null
+     "car": "Mitsubishi"
     },
     {
      "pos": 10,
      "crew": "Hiroshi Masuoka / Andreas Schulz",
-     "car": null
+     "car": "Mitsubishi"
     }
    ],
    "cars_note": "58 des 86 voitures inscrites ont terminé la course.",
@@ -4644,7 +4873,7 @@
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
-   "rules": "S1"
+   "rules": "S2"
   },
   "diff": [
    "старт дан в предыдущем году: 1995-12-29",
@@ -4906,62 +5135,81 @@
    "top_cars": [
     {
      "pos": 1,
-     "crew": "Pierre Lartigue",
+     "crew": "Pierre Lartigue / Michel Perin",
      "car": "Citroën",
+     "no": "201",
+     "team": "Citroën Sport",
      "time": "65:44:38"
     },
     {
      "pos": 2,
-     "crew": "Philippe Wambergue",
+     "crew": "Philippe Wambergue / Fred Gallagher",
      "car": "Citroën",
+     "no": "207",
+     "team": "Citroën Sport",
      "time": "+1:11:54"
     },
     {
      "pos": 3,
-     "crew": "Jean-Pierre Fontenay",
+     "crew": "Jean-Pierre Fontenay / Bruno Musmarra",
      "car": "Mitsubishi",
+     "no": "206",
+     "team": "Sonauto Mitsubishi",
      "time": "+1:42:13"
     },
     {
      "pos": 4,
-     "crew": "Ari Vatanen",
+     "crew": "Ari Vatanen / Gilles Picard",
      "car": "Citroën",
+     "no": "203",
+     "team": "Citroën Sport",
      "time": "+1:49:53"
     },
     {
      "pos": 5,
-     "crew": "Salvador Servià",
+     "crew": "Salvador Servià / Jaime Puig",
      "car": "Citroën",
+     "no": "205",
+     "team": "Citroën Sport",
      "time": "+3:16:45"
     },
     {
      "pos": 6,
-     "crew": "Hiroshi Masuoka",
+     "crew": "Hiroshi Masuoka / Andreas Schulz",
      "car": "Mitsubishi",
+     "no": "208",
+     "team": "Sonauto Mitsubishi",
      "time": "+6:26:20"
     },
     {
      "pos": 7,
-     "crew": "Bruno Saby",
+     "crew": "Bruno Saby / Dominique Serieys",
      "car": "Mitsubishi",
+     "no": "202",
+     "team": "Sonauto Mitsubishi",
      "time": "+11:06:06"
     },
     {
      "pos": 8,
-     "crew": "Giacomo Vismara",
+     "crew": "Giacomo Vismara / Mario Cambiaghi",
      "car": "Ssangyong",
+     "no": "216",
+     "team": "Ssangyong Motor",
      "time": "+20:22:40"
     },
     {
      "pos": 9,
-     "crew": "Thierry De Lavergne",
+     "crew": "Thierry De Lavergne / Luis Arguelles",
      "car": "Nissan",
+     "no": "209",
+     "team": "Team Dessoude",
      "time": "+21:17:09"
     },
     {
      "pos": 10,
-     "crew": "Jean-Pierre Strugo",
+     "crew": "Jean-Pierre Strugo / Bruno Catarelli",
      "car": "Mitsubishi",
+     "no": "212",
      "time": "+23:38:51"
     }
    ]
@@ -4991,15 +5239,12 @@
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
-   "rules": "S1"
+   "rules": "S2"
   },
   "diff": [
    "в игре «Париж — Дакар», в 1997 году старт — Dakar, финиш — Dakar"
   ],
   "held": true,
-  "conflict": [
-   "победитель (авто): S1 Kenjiro Shinozuka / Henri Magne, S2 205"
-  ],
   "prizes": [
    {
     "name": "зачёт мотоциклов",
@@ -5231,7 +5476,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -5246,7 +5491,7 @@
   "result": {
    "winner": "Kenjiro Shinozuka / Henri Magne",
    "car": "Mitsubishi Pajero Type 2",
-   "time": null,
+   "time": "61 h 56 min 31 s",
    "avg_kmh": null,
    "starters": null,
    "classified": null,
@@ -5256,53 +5501,73 @@
    "top_cars": [
     {
      "pos": 1,
-     "crew": "205",
-     "car": "Kenjiro Shinozuka"
+     "crew": "Kenjiro Shinozuka / - Henri Magne",
+     "car": "Mitsubishi",
+     "no": "205",
+     "time": "61 h 56 min 31 s"
     },
     {
      "pos": 2,
-     "crew": "200",
-     "car": "Jean-Pierre Fontenay"
+     "crew": "Jean-Pierre Fontenay / Bruno Musmarra",
+     "car": "Mitsubishi",
+     "no": "200",
+     "time": "+4 min 16 s"
     },
     {
      "pos": 3,
-     "crew": "202",
-     "car": "Bruno Saby"
+     "crew": "Bruno Saby / Dominique Serieys",
+     "car": "Mitsubishi",
+     "no": "202",
+     "time": "+9 min 12 s"
     },
     {
      "pos": 4,
-     "crew": "220",
-     "car": "Hiroshi Masuoka"
+     "crew": "Hiroshi Masuoka / Andreas Schulz",
+     "car": "Mitsubishi",
+     "no": "220",
+     "time": "+2 h 25 min 27 s"
     },
     {
      "pos": 5,
-     "crew": "206",
-     "car": "Jutta Kleinschmidt"
+     "crew": "Jutta Kleinschmidt / Jean Boutaire",
+     "car": "Schlesser",
+     "no": "206",
+     "time": "+4 h 35 min 51 s"
     },
     {
      "pos": 6,
-     "crew": "204",
-     "car": "Salvador Servià"
+     "crew": "Salvador Servià / Gilles Picard",
+     "car": "Nissan",
+     "no": "204",
+     "time": "+5 h 15 min 14 s"
     },
     {
      "pos": 7,
-     "crew": "216",
-     "car": "Jean-Pierre Strugo"
+     "crew": "Jean-Pierre Strugo / Bruno Catarelli",
+     "car": "Mitsubishi",
+     "no": "216",
+     "time": "+6 h 20 min 08 s"
     },
     {
      "pos": 8,
-     "crew": "208",
-     "car": "Duarte Guedes"
+     "crew": "Duarte Guedes / Jacky Dubois",
+     "car": "Nissan",
+     "no": "208",
+     "time": "+9 h 23 min 13 s"
     },
     {
      "pos": 9,
-     "crew": "268",
-     "car": "Edoardo Argazzi"
+     "crew": "Edoardo Argazzi / Riccardo Argazzi",
+     "car": "Nissan",
+     "no": "268",
+     "time": "+9 h 40 min 41 s"
     },
     {
      "pos": 10,
-     "crew": "224",
-     "car": "Carlos Sousa"
+     "crew": "Carlos Sousa / Philippe Rey",
+     "car": "Mitsubishi",
+     "no": "224",
+     "time": "+23 h 28 min 05 s"
     }
    ]
   },
@@ -5331,7 +5596,7 @@
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
-   "rules": "S1"
+   "rules": "S2"
   },
   "diff": [],
   "held": true,
@@ -5530,62 +5795,62 @@
    "top_cars": [
     {
      "pos": 1,
-     "crew": "Jean-Pierre Fontenay",
-     "car": null,
+     "crew": "Jean-Pierre Fontenay / Gilles Picard",
+     "car": "Mitsubishi",
      "time": "65 h 25 min 58 s"
     },
     {
      "pos": 2,
-     "crew": "Kenjiro Shinozuka",
-     "car": null,
+     "crew": "Kenjiro Shinozuka / - Henri Magne",
+     "car": "Mitsubishi",
      "time": "+1 h 45 min 44 s"
     },
     {
      "pos": 3,
-     "crew": "Bruno Saby",
-     "car": null,
+     "crew": "Bruno Saby / Dominique Serieys",
+     "car": "Mitsubishi",
      "time": "+1 h 59 min 01 s"
     },
     {
      "pos": 4,
-     "crew": "Hiroshi Masuoka",
-     "car": null,
+     "crew": "Hiroshi Masuoka / Andreas Schulz",
+     "car": "Mitsubishi",
      "time": "+5 h 55 min 27 s"
     },
     {
      "pos": 5,
-     "crew": "Jean-Louis Schlesser",
-     "car": null,
+     "crew": "Jean-Louis Schlesser / Anne-Chantal Pauwels",
+     "car": "Schlesser Aventures",
      "time": "+8 h 10 min 39 s"
     },
     {
      "pos": 6,
-     "crew": "Philippe Alliot",
-     "car": null,
+     "crew": "Philippe Alliot / Jacky Dubois",
+     "car": "Nissan",
      "time": "+11 h 39 min 43 s"
     },
     {
      "pos": 7,
-     "crew": "Dominique Housieaux",
-     "car": null,
+     "crew": "Dominique Housieaux / Maurizio Dominella",
+     "car": "Nissan",
      "time": "+13 h 20 min 24 s"
     },
     {
      "pos": 8,
-     "crew": "Thierry De Lavergne",
-     "car": null,
+     "crew": "Thierry De Lavergne / Luis Arguelles",
+     "car": "Nissan",
      "time": "+13 h 52 min 15 s"
     },
     {
      "pos": 9,
-     "crew": "Miguel Prieto",
-     "car": null,
+     "crew": "Miguel Prieto / Fernando Gil",
+     "car": "Mitsubishi",
      "time": "+17 h 42 min 50 s"
     },
     {
      "pos": 10,
-     "crew": "Bob Ten Harkel",
-     "car": null,
+     "crew": "Bob Ten Harkel / Hennie den Toom",
+     "car": "Mitsubishi",
      "time": "+23 h 28 min 05 s"
     }
    ]
@@ -5611,7 +5876,7 @@
   },
   "src": {
    "held": "S1",
-   "result": "S1",
+   "result": "S1+S2",
    "date": "S2",
    "route": "S2",
    "schedule": "S2",
@@ -5792,7 +6057,7 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": [
     "автомобили",
@@ -5802,7 +6067,7 @@
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей; способ зачёта — по общему описанию (S1: зачётные участки — хронометрируемые спецучастки); в таблице итогов этого года времени нет"
   },
   "result": {
    "winner": "Jean-Louis Schlesser / Philippe Monnet",
@@ -5814,7 +6079,59 @@
    "pole": null,
    "fastest_lap": null,
    "route_en": "Granada–Dakar",
-   "participants_text": "297"
+   "participants_text": "297",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Jean-Louis Schlesser / Philippe Monnet",
+     "car": "Schlesser-Renault"
+    },
+    {
+     "pos": 2,
+     "crew": "Miguel Prieto / Dominique Serieys",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 3,
+     "crew": "Jutta Kleinschmidt / Tina Thörner",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 4,
+     "crew": "Kenjiro Shinozuka / - Henri Magne",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 5,
+     "crew": "José Maria Servià / Thierry Delli-Zotti",
+     "car": "Schlesser-Renault"
+    },
+    {
+     "pos": 6,
+     "crew": "Hiroshi Masuoka / Andreas Schulz",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 7,
+     "crew": "Stéphane Peterhansel / Jean-Paul Cottret",
+     "car": "Nissan"
+    },
+    {
+     "pos": 8,
+     "crew": "Thierry De Lavergne / Jacky Dubois",
+     "car": "Nissan"
+    },
+    {
+     "pos": 9,
+     "crew": "Jean-Pierre Fontenay / Gilles Picard",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 10,
+     "crew": "Salvador Servià / Giorgio Albiero",
+     "car": "Nissan"
+    }
+   ]
   },
   "weather": null
  }

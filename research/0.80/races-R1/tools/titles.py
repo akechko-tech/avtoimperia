@@ -36,3 +36,15 @@ def title_ru(r):
 def season_title(year):
     y = int(year)
     return '%d Formula One season' % y
+
+
+GP_FR = {
+    'bgp': 'de Grande-Bretagne', 'itgp': "d'Italie", 'gpacf': 'de France', 'degp': "d'Allemagne", 'monaco': 'de Monaco', 'begp': 'de Belgique',
+    'usgp': 'des États-Unis', 'jpgp': 'du Japon', 'brgp': 'du Brésil', 'nlgp': 'des Pays-Bas', 'argp': "d'Argentine", 'swissgp': 'de Suisse',
+    'ptgp': 'du Portugal', 'esgp': "d'Espagne", 'magp': 'du Maroc',
+}
+
+
+def title_fr(r):
+    """Название статьи во французском разделе (образец — ссылки «grand prix précédent/suivant» в карточках fr-статей)."""
+    return 'Grand Prix automobile %s %s' % (GP_FR[r['id']], r['year'])

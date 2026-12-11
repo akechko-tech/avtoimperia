@@ -27,6 +27,9 @@ def winners_list():
                     if n not in names: names.append(n)
                 name = ' / '.join(names) if names else None
                 c[1] = re.sub(r'\{\{(?:Date table sorting|dts)\|([^}]*)\}\}', r'\1', c[1])
+                if y in out and name and name not in out[y]['driver']:
+                    out[y]['driver'] = out[y]['driver'] + ' / ' + name; out[y]['co_winner_row'] = c[5:8]
+                    continue
                 out[y] = {'rain': '*' in c[0], 'date': c[1], 'driver': name, 'no': c[4], 'team': c[5], 'car': c[6], 'tire': re.sub(r'\{\{tire\|(.*?)\}\}', r'\1', c[7]),
                           'laps': c[8], 'mi': c[9], 'time': c[11], 'mph': c[12], 'kmh': c[13]}
     return out
@@ -122,7 +125,7 @@ def build(row, WL, extra):
             if car1: r['car_box'] = car1
             if not r['car'] and car1: r['car'] = car1
             relief = [x for x in b['rows'] if re.search(r'\(.*(Laps?|laps?|relieved|Relief)', x[1] or '') or ';' in (x[1] or '')]
-            p['schedule']['driver_changes'] = ('сменщики разрешены: в итоговой таблице у %d машин указаны сменные гонщики' % len(relief)) if relief else None
+            p['schedule']['driver_changes'] = ('сменщики разрешены; машин со сменными гонщиками в итоговой таблице: %d' % len(relief)) if relief else None
         # старт
         p['start'] = {'type': 'rolling', 'first_time': None, 'interval': None, 'pace_car': ib.get('pace_car'), 'pace_driver': ib.get('pace_driver'), 'starter': ib.get('starter')}
         p['src']['start'] = 'S1'

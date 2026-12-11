@@ -1,0 +1,37 @@
+{
+ "File:Indianapolis Motor Speedway 1909-1956.svg": {
+  "exists": true,
+  "desc": "=={{int:filedesc}}== {{Information |description={{en|1=The layout of Indianapolis Motorspeedway from 1909 to 1956.}} |date=2023-09-24 |source=Modified version to reflect the historical layout of IMS. Based on: https://commons.wikimedia.org/wiki/File:Indianapolis_Oval_2007-2013.svg |author=Spyder Monkey |permission= |other versions= }} =={{int:license-header}}== {{cc-by-sa-3.0}} Category:Indianapolis Motor Speedway circuit maps",
+  "page": "https://commons.wikimedia.org/wiki/File%3AIndianapolis_Motor_Speedway_1909-1956.svg"
+ },
+ "File:Indianapolis Oval.svg": {
+  "exists": true,
+  "desc": "{{Information |description={{en|Map of the oval at the {{w|Indianapolis Motor Speedway}}.}} |source={{own based|Indianapolis Moto GP.svg|by=Sentoan}} |date=2012-08-04 |author={{U|Spyder_Monkey}} |permission={{self|GFDL|cc-by-3.0}} |other fields={{Igen|+|%v|s=m}} }} Category:Indianapolis Motor Speedway circuit maps",
+  "page": "https://commons.wikimedia.org/wiki/File%3AIndianapolis_Oval.svg"
+ },
+ "File:1915 San Francisco PPIE race course.jpg": {
+  "exists": true,
+  "desc": "== {{int:filedesc}} == {{Information |Description={{en|Part of course for the 1915 American Grand Prize and Vanderbilt Cup at the Panama-Pacific International Exposition in San Francisco}} |Source=[http://sflib1.sfpl.org:82/record=b1031324~S0 San Francisco Public Library] |Date=February or March 1915 |Author={{unknown|author}} |Permission={{PD-1923}} |other_versions= }} Category:1915 Panama-Pacific International Exposition auto races",
+  "page": "https://commons.wikimedia.org/wiki/File%3A1915_San_Francisco_PPIE_race_course.jpg"
+ },
+ "File:America's First Car Race Map.jpg": {
+  "exists": false,
+  "desc": "",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAmerica%27s_First_Car_Race_Map.jpg"
+ },
+ "File:Limp.track.jpg": {
+  "exists": true,
+  "desc": "== {{int:filedesc}} == {{Information |Description=Route of the Long Island Motor Parkway |Source=the route came from reading other maps and tracing remains on the USGS topo map |Date= |Author=RussNelson |Permission= |other_versions= }} == {{int:license-header}} == {{PD-USGov-USGS}} Category:History of New York (state) Category:County Route 67 (Suffolk County, New York) Category:Long Island Motor Parkway Category:Topographic maps of New York (state)",
+  "page": "https://commons.wikimedia.org/wiki/File%3ALimp.track.jpg"
+ },
+ "File:Pikes Peak Course.svg": {
+  "exists": true,
+  "desc": "== {{int:filedesc}} == {{Information |Description=Pikes Peak Hill Climb Course Map |Source={{own}} - derivate of [http://www.gtspirit.com/wp-content/uploads/2013/06/Pikes-Peak-Map.jpg PPM] |Date=2013-07-03 |Author=Maxxl2 | Permission = |other_versions= }} == {{int:license-header}} == {{self|GFDL|cc-by-sa-all|migration=redundant}} Category:Pikes Peak International Hill Climb Category:Hillclimbing races maps Category:Maps by User:MaxxL",
+  "page": "https://commons.wikimedia.org/wiki/File%3APikes_Peak_Course.svg"
+ },
+ "File:Indianapolis Oval 2007-2013.svg": {
+  "exists": true,
+  "desc": "=={{int:filedesc}}== {{Information |description={{en|1=The layout of Indianapolis Motor Speedway Oval Circuit (2007-2013)}} |date=2012-08-05 |source=It actually comes from this page: https://commons.wikimedia.org/wiki/File:Indianapolis_Oval.svg |author=Spyder Monkey |permission={{self|GFDL|cc-by-3.0}} |other versions= }} =={{int:license-header}}== This file shows the situation of oval circuit between 2007-2013. And it can be used separately within the pages of the speedway races between 2007-201",
+  "page": "https://commons.wikimedia.org/wiki/File%3AIndianapolis_Oval_2007-2013.svg"
+ }
+}

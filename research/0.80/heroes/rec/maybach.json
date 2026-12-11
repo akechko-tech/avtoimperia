@@ -1,36 +1,287 @@
-{"id":"maybach","name":{"orig":"Wilhelm Maybach","ru":null},"born":"1846-02-09","died":"1929-12-29",
-"company":{"name":"Daimler-Motoren-Gesellschaft (DMG)","founded":"1890-11","city":"Cannstatt (Stuttgart)","country":"DE",
- "names_by_year":[{"from":1890,"name":"Daimler-Motoren-Gesellschaft (DMG) — Майбах главный конструктор в 1895–1907"},{"from":1902,"name":"марка Mercedes (зарегистрирована DMG в 1902 году)"},{"from":1909,"name":"Luftfahrzeug-Motorenbau GmbH (основана 23 марта 1909, директор — Karl Maybach)"},{"from":1912,"name":"Maybach-Motorenbau GmbH, Friedrichshafen"},{"from":1960,"name":"куплена Daimler-Benz; позже MTU Friedrichshafen"}]},
-"start":{"year_in_game":1895,
- "history":"В 1895 году Майбах вернулся в DMG главным инженером и получил акций на 30 000 золотых марок по старому договору с Даймлером; в тот же год DMG собрала свой тысячный мотор. DMG основана в ноябре 1890 года в Каннштате (участок с корпусами на Людвигштрассе, 67, куплен Даймлером в 1887-м): Макс Дуттенхофер и Вильгельм Лоренц внесли по 200 000 марок, Даймлер — оборудование, патенты и имущество. С 1893 года DMG строит моторные дрезины и вагоны для Вюртемберга, Швейцарии и Венгрии; в 1896-м — первый грузовик с ДВС (поставлен в Англию). Лицензии: Daimler Motor Company в Ковентри (1896), Austro-Daimler (1899).",
- "capital":{"value":400000,"currency":"Mark","year":1890,"from":["Max Duttenhofer — 200 000","Wilhelm Lorenz — 200 000","Gottlieb Daimler — завод, патенты, имущество"],"note":"капитал при основании DMG; на 1895 год суммы нет; пай Майбаха — акции на 30 000 золотых марок (1895)"},
- "plant":{"place":"Cannstatt, Seelberg, Ludwigstraße 67","workers":null,"output_first_year":null},
- "models_first_3_years":[
-  {"name":"грузовик Daimler (первый грузовик с ДВС)","year":1896,"price":null,"units":null,"engine":null,"s":"dm"},
-  {"name":"мотор Phoenix и автомобили с ним","year":null,"price":null,"units":null,"engine":null,"s":"p"},
-  {"name":"Mercedes 35 hp","year":1901,"price":null,"units":36,"units_note":"заказ Эмиля Еллинека: 36 машин; сумма — 550 000 золотых марок (en:Wilhelm Maybach) или 500 000 марок (en:Mercedes 35 hp) — conflict","engine":"35 л.с. (26 кВт)","s":"m35"}],
- "patents":[{"what":"патенты Даймлера внесены в DMG при основании","year":1890,"s":"dm"}],
- "partners":[{"name":"Max Duttenhofer, Wilhelm Lorenz","what":"денежные пайщики DMG, по 200 000 марок","s":"dm"},{"name":"Emil Jellinek","what":"торговец и гонщик с Ривьеры: заказ 36 машин, имя Mercedes","s":"p"},{"name":"Ferdinand von Zeppelin / Luftschiffbau Zeppelin","what":"с 1900 года — моторы для дирижаблей; с 1909-го моторная фирма Майбахов — дочернее общество Luftschiffbau Zeppelin","s":"p"}],
- "patron_design_office":null,"suppliers":[],"state_orders":[]},
-"strengths":[
- {"what":"моторы: лёгкие быстроходные ДВС для суши, воды и воздуха","years":"1885–1907","fact":"тысячный мотор DMG в 1895 году; во Франции 1890-х его звали «королём конструкторов»","s":"p"},
- {"what":"первый «современный» автомобиль","years":"1901–1907","fact":"Mercedes 35 hp 1901 года: стальная рама по мерке, низкий центр тяжести; задуман как гоночный","s":"m35"},
- {"what":"авиационные и дирижабельные моторы","years":"1909–1929","fact":"Luftfahrzeug-Motorenbau, моторы для «Цеппелинов»; LZ 127 (1929) — пять Maybach V12 по 550 л.с.","s":"p"},
- {"what":"роскошные автомобили и тяжёлые дизели","years":"1921–1940","fact":"Maybach W3 показан в Берлине в 1921 году (5,7 л, 70 л.с.); дизели для судов и железных дорог","s":"mb"}],
-"weaknesses":[
- {"what":"не хозяин: зависимость от правления и пайщиков DMG","years":"1890–1907","fact":"в DMG его перевели в «бюро изобретателя», и в 1907 году он ушёл; на его место поставили Пауля Даймлера","closed_by":"своя фирма с сыном Карлом при Luftschiffbau Zeppelin (1909)","s":"p"},
- {"what":"малые тиражи люкса","years":"1921–1940","fact":"первых машин продано лишь несколько десятков из-за послевоенного кризиса","closed_by":"моторы для дирижаблей, судов, локомотивов; в войну — танковые моторы","s":"p"}],
-"unique":"Конструктор моторов мирового класса: мотор и машина Mercedes 1901 года задали схему автомобиля на десятилетия; далее — моторы для дирижаблей Цеппелина.",
-"path":"1890 — DMG (Майбах — конструктор); 1895 — возвращение главным инженером, тысячный мотор; 1896 — первый грузовик; 1901 — Mercedes 35 hp по заказу Еллинека; 1907 — уход из DMG; 1909 — моторная фирма с сыном Карлом при «Цеппелине»; 1921 — автомобили Maybach.",
-"racing":{"raced_himself":null,"years":null,"facts":"О гонках самого Майбаха в статьях нет; Mercedes 35 hp задуман как гоночная машина для Эмиля Еллинека."},
-"leaves":{"year":1907,"how":"ушёл из DMG в 1907 году; с 1909 года — своя моторная фирма с сыном Карлом; умер 29 декабря 1929 года"},
-"successors":[
- {"name":{"orig":"Paul Daimler","ru":null},"from":1907,"to":null,"role":"главный конструктор DMG после Майбаха","strengths":[],"weaknesses":[],"portrait":null,"s":"p"},
- {"name":{"orig":"Karl Maybach","ru":null},"from":1909,"to":null,"role":"директор Luftfahrzeug-Motorenbau / Maybach-Motorenbau","strengths":["моторы для дирижаблей, танков, тяжёлые дизели","роскошные автомобили 1921–1940 годов"],"weaknesses":["малые тиражи автомобилей"],"portrait":null,"s":"mb"},
- {"name":{"orig":"Daimler-Benz AG","ru":null},"from":1960,"to":2000,"role":"владелец Maybach-Motorenbau с 1960 года (фирма — MTU Friedrichshafen); DMG слилась с Benz & Cie. в 1926 году — председатели правления см. запись benz","strengths":[],"weaknesses":[],"portrait":null,"s":"mb"}],
-"portrait":{"commons":"File:Wilhelm-maybach-1900.jpg","license":null},
-"history_check":[{"year":1895,"what":"моторов DMG всего (тысячный мотор)","value":1000,"s":"p"},{"year":1901,"what":"заказ Еллинека, машин Mercedes 35 hp","value":36,"s":"m35"},{"year":1903,"what":"готовых Mercedes сгорело при пожаре в Каннштате","value":93,"s":"dm"}],
-"diff":["Игра: фирма героя — «Майбах Моторенбау» при старте в ноябре 1895 года; по источникам в 1895–1907 годах Майбах — главный инженер DMG, а Maybach-Motorenbau GmbH — имя с 1912 года (основана в 1909-м как Luftfahrzeug-Motorenbau GmbH).","Игра: «8 ноября 1895 года вернулся техническим директором» — в en-статье только год 1895 и должность Chief Engineer; дня нет.","Игра: «первую машину DMG продала в 1892-м» — в прочитанных статьях не найдено."],
-"nf":[["start.plant.workers","de:DMG — числа работников в 1895 году нет (есть 2 200 мест в Унтертюркхайме после 1904 года)"],["history_check","выпуска автомобилей DMG по годам в en/de статьях нет"]],
-"src":{"born":"p","died":"p","company":["dm","mb"],"start":["p","dm","m35"],"leaves":"p","racing":["p","m35"],"portrait":"p"},
-"pg":{"p":["en","Wilhelm Maybach"],"dm":["de","Daimler-Motoren-Gesellschaft"],"m35":["en","Mercedes 35 hp"],"mb":["en","Maybach"]}}
+{
+"id": "maybach",
+"name": {
+"orig": "Wilhelm Maybach",
+"ru": null
+},
+"born": "1846-02-09",
+"died": "1929-12-29",
+"company": {
+"name": "Daimler-Motoren-Gesellschaft (DMG)",
+"founded": "1890-11",
+"city": "Cannstatt (Stuttgart)",
+"country": "DE",
+"names_by_year": [
+{
+"from": 1890,
+"name": "Daimler-Motoren-Gesellschaft (DMG) — Майбах главный конструктор в 1895–1907"
+},
+{
+"from": 1902,
+"name": "марка Mercedes (зарегистрирована DMG в 1902 году)"
+},
+{
+"from": 1909,
+"name": "Luftfahrzeug-Motorenbau GmbH (основана 23 марта 1909, директор — Karl Maybach)"
+},
+{
+"from": 1912,
+"name": "Maybach-Motorenbau GmbH, Friedrichshafen"
+},
+{
+"from": 1960,
+"name": "куплена Daimler-Benz; позже MTU Friedrichshafen"
+}
+]
+},
+"start": {
+"year_in_game": 1895,
+"history": "В 1895 году Майбах вернулся в DMG главным инженером и получил акций на 30 000 золотых марок по старому договору с Даймлером; в тот же год DMG собрала свой тысячный мотор. DMG основана в ноябре 1890 года в Каннштате (участок с корпусами на Людвигштрассе, 67, куплен Даймлером в 1887-м): Макс Дуттенхофер и Вильгельм Лоренц внесли по 200 000 марок, Даймлер — оборудование, патенты и имущество. С 1893 года DMG строит моторные дрезины и вагоны для Вюртемберга, Швейцарии и Венгрии; в 1896-м — первый грузовик с ДВС (поставлен в Англию). Лицензии: Daimler Motor Company в Ковентри (1896), Austro-Daimler (1899). До возвращения, с конца 1892 года, Майбах вёл отдельную мастерскую в бальном зале бывшей гостиницы «Германн»: 17 работников, пятерых из них оплачивал Даймлер.",
+"capital": {
+"value": 400000,
+"currency": "Mark",
+"year": 1890,
+"from": [
+"Max Duttenhofer — 200 000",
+"Wilhelm Lorenz — 200 000",
+"Gottlieb Daimler — завод, патенты, имущество"
+],
+"note": "капитал при основании DMG; на 1895 год суммы нет; пай Майбаха — акции на 30 000 золотых марок (1895)"
+},
+"plant": {
+"place": "Cannstatt, Seelberg, Ludwigstraße 67",
+"workers": null,
+"output_first_year": null,
+"workers_note": "17 работников в мастерской Майбаха в гостинице «Германн» (конец 1892 года); по DMG на 1895 год числа нет"
+},
+"models_first_3_years": [
+{
+"name": "грузовик Daimler (первый грузовик с ДВС)",
+"year": 1896,
+"price": null,
+"units": null,
+"engine": null,
+"s": "dm"
+},
+{
+"name": "мотор Phoenix и автомобили с ним",
+"year": null,
+"price": null,
+"units": null,
+"engine": null,
+"s": "p"
+},
+{
+"name": "Mercedes 35 hp",
+"year": 1901,
+"price": null,
+"units": 36,
+"units_note": "заказ Эмиля Еллинека: 36 машин; сумма — 550 000 золотых марок (en:Wilhelm Maybach) или 500 000 марок (en:Mercedes 35 hp) — conflict",
+"engine": "35 л.с. (26 кВт)",
+"s": "m35"
+}
+],
+"patents": [
+{
+"what": "патенты Даймлера внесены в DMG при основании",
+"year": 1890,
+"s": "dm"
+}
+],
+"partners": [
+{
+"name": "Max Duttenhofer, Wilhelm Lorenz",
+"what": "денежные пайщики DMG, по 200 000 марок",
+"s": "dm"
+},
+{
+"name": "Emil Jellinek",
+"what": "торговец и гонщик с Ривьеры: заказ 36 машин, имя Mercedes",
+"s": "p"
+},
+{
+"name": "Ferdinand von Zeppelin / Luftschiffbau Zeppelin",
+"what": "с 1900 года — моторы для дирижаблей; с 1909-го моторная фирма Майбахов — дочернее общество Luftschiffbau Zeppelin",
+"s": "p"
+}
+],
+"patron_design_office": null,
+"suppliers": [],
+"state_orders": []
+},
+"strengths": [
+{
+"what": "моторы: лёгкие быстроходные ДВС для суши, воды и воздуха",
+"years": "1885–1907",
+"fact": "тысячный мотор DMG в 1895 году; во Франции 1890-х его звали «королём конструкторов»",
+"s": "p"
+},
+{
+"what": "первый «современный» автомобиль",
+"years": "1901–1907",
+"fact": "Mercedes 35 hp 1901 года: стальная рама по мерке, низкий центр тяжести; задуман как гоночный",
+"s": "m35"
+},
+{
+"what": "авиационные и дирижабельные моторы",
+"years": "1909–1929",
+"fact": "Luftfahrzeug-Motorenbau, моторы для «Цеппелинов»; LZ 127 (1929) — пять Maybach V12 по 550 л.с.",
+"s": "p"
+},
+{
+"what": "роскошные автомобили и тяжёлые дизели",
+"years": "1921–1940",
+"fact": "Maybach W3 показан в Берлине в 1921 году (5,7 л, 70 л.с.); дизели для судов и железных дорог",
+"s": "mb"
+}
+],
+"weaknesses": [
+{
+"what": "не хозяин: зависимость от правления и пайщиков DMG",
+"years": "1890–1907",
+"fact": "в DMG его перевели в «бюро изобретателя», и в 1907 году он ушёл; на его место поставили Пауля Даймлера",
+"closed_by": "своя фирма с сыном Карлом при Luftschiffbau Zeppelin (1909)",
+"s": "p"
+},
+{
+"what": "малые тиражи люкса",
+"years": "1921–1940",
+"fact": "первых машин продано лишь несколько десятков из-за послевоенного кризиса",
+"closed_by": "моторы для дирижаблей, судов, локомотивов; в войну — танковые моторы",
+"s": "p"
+}
+],
+"unique": "Конструктор моторов мирового класса: мотор и машина Mercedes 1901 года задали схему автомобиля на десятилетия; далее — моторы для дирижаблей Цеппелина.",
+"path": "1890 — DMG (Майбах — конструктор); 1895 — возвращение главным инженером, тысячный мотор; 1896 — первый грузовик; 1901 — Mercedes 35 hp по заказу Еллинека; 1907 — уход из DMG; 1909 — моторная фирма с сыном Карлом при «Цеппелине»; 1921 — автомобили Maybach.",
+"racing": {
+"raced_himself": null,
+"years": null,
+"facts": "О гонках самого Майбаха в статьях нет; Mercedes 35 hp задуман как гоночная машина для Эмиля Еллинека."
+},
+"leaves": {
+"year": 1907,
+"how": "ушёл из DMG в 1907 году; с 1909 года — своя моторная фирма с сыном Карлом; умер 29 декабря 1929 года"
+},
+"successors": [
+{
+"name": {
+"orig": "Paul Daimler",
+"ru": null
+},
+"from": 1907,
+"to": null,
+"role": "главный конструктор DMG после Майбаха",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "p"
+},
+{
+"name": {
+"orig": "Karl Maybach",
+"ru": null
+},
+"from": 1909,
+"to": null,
+"role": "директор Luftfahrzeug-Motorenbau / Maybach-Motorenbau",
+"strengths": [
+"моторы для дирижаблей, танков, тяжёлые дизели",
+"роскошные автомобили 1921–1940 годов"
+],
+"weaknesses": [
+"малые тиражи автомобилей"
+],
+"portrait": null,
+"s": "mb"
+},
+{
+"name": {
+"orig": "Daimler-Benz AG",
+"ru": null
+},
+"from": 1960,
+"to": 2000,
+"role": "владелец Maybach-Motorenbau с 1960 года (фирма — MTU Friedrichshafen); DMG слилась с Benz & Cie. в 1926 году — председатели правления см. запись benz",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "mb"
+}
+],
+"portrait": {
+"commons": "File:Wilhelm-maybach-1900.jpg",
+"license": null
+},
+"history_check": [
+{
+"year": 1895,
+"what": "моторов DMG всего (тысячный мотор)",
+"value": 1000,
+"s": "p"
+},
+{
+"year": 1901,
+"what": "заказ Еллинека, машин Mercedes 35 hp",
+"value": 36,
+"s": "m35"
+},
+{
+"year": 1903,
+"what": "готовых Mercedes сгорело при пожаре в Каннштате",
+"value": 93,
+"s": "dm"
+}
+],
+"diff": [
+"Игра: фирма героя — «Майбах Моторенбау» при старте в ноябре 1895 года; по источникам в 1895–1907 годах Майбах — главный инженер DMG, а Maybach-Motorenbau GmbH — имя с 1912 года (основана в 1909-м как Luftfahrzeug-Motorenbau GmbH).",
+"Игра: «8 ноября 1895 года вернулся техническим директором» — в en-статье только год 1895 и должность Chief Engineer; дня нет.",
+"Игра: «первую машину DMG продала в 1892-м» — в прочитанных статьях не найдено."
+],
+"nf": [
+[
+"start.plant.workers",
+"de:DMG — числа работников в 1895 году нет (есть 2 200 мест в Унтертюркхайме после 1904 года)"
+],
+[
+"history_check",
+"выпуска автомобилей DMG по годам в en/de статьях нет"
+]
+],
+"src": {
+"born": "p",
+"died": "p",
+"company": [
+"dm",
+"mb"
+],
+"start": [
+"p",
+"dm",
+"m35"
+],
+"leaves": "p",
+"racing": [
+"p",
+"m35"
+],
+"portrait": "p"
+},
+"pg": {
+"p": [
+"en",
+"Wilhelm Maybach"
+],
+"dm": [
+"de",
+"Daimler-Motoren-Gesellschaft"
+],
+"m35": [
+"en",
+"Mercedes 35 hp"
+],
+"mb": [
+"en",
+"Maybach"
+]
+}
+}

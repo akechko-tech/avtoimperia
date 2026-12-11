@@ -188,10 +188,34 @@ def entry_car(text, winner):
     return None, None
 
 
+def strip_template(text, name_re):
+    """Текст без первого шаблона с именем name_re (по балансу скобок)."""
+    m = re.search(r'\{\{\s*(?:' + name_re + r')', text, re.I)
+    if not m:
+        return text
+    i, d = m.end(), 1
+    while i < len(text) and d > 0:
+        two = text[i:i + 2]
+        if two == '{{':
+            d += 1; i += 2
+        elif two == '}}':
+            d -= 1; i += 2
+        else:
+            i += 1
+    return text[:m.start()] + text[i:]
+
+
+def lead_text(text):
+    """Вводная часть статьи без карточки, картинок и служебных шаблонов (чистый текст)."""
+    lead = strip_template(text, r'Infobox[^|}\n]*').split('\n==', 1)[0]
+    lead = re.sub(r'\[\[(?:File|Image):(?:[^\[\]]|\[\[[^\]]*\]\])*\]\]', '', lead)
+    lead = re.sub(r'\{\{(?:short description|Use [^}]*|Coord|As of|about|for|redirect|distinguish|F1 race report)[^{}]*\}\}', '', lead, flags=re.I)
+    return clean(lead)
+
+
 def lead_round(text):
     """Этап чемпионата из вводной части: (round, of, фраза)."""
-    lead = text.split('\n==', 1)[0]
-    lead = clean(re.sub(r'\{\{Infobox.*?\n\}\}', '', lead, flags=re.S))
+    lead = lead_text(text)
     ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9, 'tenth': 10, 'eleventh': 11,
            'twelfth': 12, 'thirteenth': 13, 'fourteenth': 14, 'fifteenth': 15, 'sixteenth': 16, 'seventeenth': 17, 'opening': 1}
     CARD = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12,
@@ -262,10 +286,7 @@ def parse_article(text, year):
     o['round'] = lead_round(text)
     w = (o['res'] or {}).get('winner') or o['first']
     o['car'], o['engine'] = entry_car(text, w)
-    lead = re.sub(r'\{\{Infobox.*?\n\}\}', '', text.split('\n==', 1)[0], flags=re.S)
-    lead = re.sub(r'\[\[(?:File|Image):(?:[^\[\]]|\[\[[^\]]*\]\])*\]\]', '', lead)
-    lead = re.sub(r'\{\{(?:short description|Use [^}]*|Coord|As of)[^}]*\}\}', '', lead, flags=re.I)
-    lead = clean(lead)
+    lead = lead_text(text)
     o['lead'] = lead[:900]
     return o
 

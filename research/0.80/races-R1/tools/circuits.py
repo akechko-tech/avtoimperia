@@ -13,7 +13,7 @@ TERRAIN = {'Street circuit': 'city', 'Race circuit': 'permanent', 'Road circuit'
 def years_of(s):
     """Все диапазоны лет из строки: [(a, b)], b=None — «по сей день»."""
     out = []
-    for m in re.finditer(r'(\d{4})\s*(?:[–\-—]|to)\s*(\d{4}|present|Present)|(?<![\d.])(\d{4})(?![\d.])', s):
+    for m in re.finditer(r'(\d{4})\s*(?:[–\-—]|to)\s*(?:[A-Z][a-z]+ )?(\d{4}|present|Present)|(?<![\d.])(\d{4})(?![\d.])', s):
         if m.group(1):
             out.append((int(m.group(1)), None if m.group(2).lower() == 'present' else int(m.group(2))))
         elif 1890 < int(m.group(3)) < 2030:
@@ -72,6 +72,21 @@ def history_maps(text):
     return out
 
 
+def gallery_maps(text):
+    """Подписанные схемы из галерей статьи о трассе (<gallery> и {{Gallery}}): [(подпись, файл)]."""
+    out = []
+    for m in re.finditer(r'<gallery[^>]*>(.*?)</gallery>', text, re.S | re.I):
+        for line in m.group(1).split('\n'):
+            mm = re.match(r'\s*(?:File|Image):([^|\n]+)\|(.*)', line)
+            if mm and re.search(r'\d{4}', mm.group(2)):
+                out.append((clean(mm.group(2)), mm.group(1).strip().replace('_', ' ')))
+    for m in re.finditer(r'\{\{Gallery(.*?)\n\}\}', text, re.S | re.I):
+        for mm in re.finditer(r'\|\s*(?:File|Image):([^|\n]+)\n?\s*\|\s*([^\n|]*)', m.group(1)):
+            if re.search(r'\d{4}', mm.group(2)):
+                out.append((clean(mm.group(2)), mm.group(1).strip().replace('_', ' ')))
+    return out
+
+
 def corners(text):
     """Названия поворотов из раздела с описанием круга (курсив и ссылки рядом со словами corner/curve/…). (раздел, [названия])."""
     m = re.search(r'\n(=+)\s*((?:A lap|Lap|The circuit|Circuit|Layout|Track|Corners|Description|Course)[^=\n]*)\1\s*\n', text)
@@ -93,6 +108,13 @@ def corners(text):
     return best or (None, None)
 
 
+def commons_state(name):
+    """True — страница файла на Commons есть; False — нет (файл может лежать только в en-разделе); None — не проверялось."""
+    if not pages.cached('commons', name):
+        return None
+    return bool(pages.get('commons', name)[0])
+
+
 def main():
     circ = H.load_circuits()
     # заезды по трассам: длина круга и файл схемы года из карточек статей о гонках
@@ -110,9 +132,15 @@ def main():
         art_title = 'Bugatti Circuit' if ck == 'Bugatti Circuit' else ck
         x, s = pages.get('en', art_title) if pages.cached('en', art_title) else ('', None)
         box = wk.infobox(x, r'(?:Infobox )?motorsport venue') if x else {}
+        if ck == 'Bugatti Circuit' and x:
+            # статья «Circuit de la Sarthe»: у кольца Бугатти своя карточка в разделе «Bugatti Circuit»
+            for nm, f in wk.templates(x, r'(?:Infobox )?motorsport venue'):
+                if 'Bugatti' in f.get('name', ''):
+                    box = f
         lat, lon = coords(box, x) if x else (None, None)
         lays = layouts(box) if box else []
         hmaps = history_maps(x) if x else []
+        gmaps = gallery_maps(x) if x else []
         chd, cnames = corners(x) if x else (None, None)
         lead = clean(x.split('\n==', 1)[0])[-3000:] if x else ''
         terrain = TERRAIN.get(c.get('type'))
@@ -153,6 +181,12 @@ def main():
                 if (L['lap_km'] and ('%.3f' % L['lap_km']) in cfg) and (not yr or not years_of(cfg) or years_of(cfg)[0][0] == yr[0][0]):
                     if not any(mm['commons'] == 'File:' + f for mm in maps):
                         maps.append({'commons': 'File:' + f, 'what': 'схема варианта из таблицы «Layout history» статьи о трассе: ' + cfg[:80]})
+            for cap, f in gmaps:
+                cy = years_of(cap)
+                w = ' '.join(L['name'].lower().split()[:2])
+                if yr and cy and cy[0] == tuple(yr[0]) and (w in cap.lower() or not re.search(r'[a-z]{4}', cap.lower().replace('present', ''))):
+                    if not any(mm['commons'] == 'File:' + f for mm in maps):
+                        maps.append({'commons': 'File:' + f, 'what': 'схема из галереи статьи о трассе: ' + cap[:80]})
             for p in mine:
                 f = p['venue'].get('map')
                 if f and not any(mm['commons'] == f for mm in maps):
@@ -186,6 +220,15 @@ def main():
                          'sources': [dict(ps[0]['sources']['S1'], what='карточка статьи о гонке')] + srcs})
         if not x:
             nf.append((ck, 'статья о трассе', 'en «%s» — не загружена (очередь сети)' % art_title))
+    ELEV = {'Circuit de Monaco': 'площадь Казино на 44 м выше самой низкой точки круга (описание нынешнего круга)',
+            'Circuit Zandvoort': 'перепад высот 8,9 м (нынешняя схема)'}
+    for r in rows:
+        if r['key'] in ELEV:
+            r['elev_m']['note'] = ELEV[r['key']]
+    # проверка файлов схем на Commons (страница файла: есть / нет / ещё не проверялась)
+    for r in rows:
+        for mm in r['maps']:
+            mm['on_commons'] = commons_state(mm['commons'])
     with open(os.path.join(pages.ROOT, 'circuits.jsonl.tmp'), 'w', encoding='utf-8') as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + '\n')
@@ -193,7 +236,7 @@ def main():
     json.dump(nf, open(os.path.join(pages.ROOT, 'circuits-not-found.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print('circuits.jsonl: %d строк, трасс %d, со статьёй %d' % (len(rows), len(by), len(by) - len(nf)))
     for r in rows:
-        if r['f1']:
+        if r['f1'] and '-v' in sys.argv:
             print('  %-32.32s %-58.58s %s км, заездов %d, схем %d, поворотов %s' % (r['key'], r['variant'], r['lap_km'], len(r['races']), len(r['maps']), len(r['corners']) if r['corners'] else '-'))
 
 

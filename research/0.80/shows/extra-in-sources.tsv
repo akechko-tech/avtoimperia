@@ -1,29 +1,14 @@
 h	year	what	src
-frankfurt	1971	выставки не было (и в игре её нет)	de:Internationale Automobil-Ausstellung
+frankfurt	1971	выставки не было (и в игре её нет): 45-ю выставку в последний момент отменили по хозяйственно-политическим причинам; вместо неё родилась «Автомеханика»	de:Internationale Automobil-Ausstellung
 frankfurt	1988	{"date": null, "venue": null, "debuts": ["Porsche 964 Speedster"]}	en:International Motor Show Germany
-london	1914	{"date": null, "venue": {"name": "Olympia", "city": "London", "country": "GB"}, "debuts": []}	en:British International Motor Show
-london	1915	{"date": null, "venue": {"name": "Olympia", "city": "London", "country": "GB"}, "debuts": []}	en:British International Motor Show
-london	1916	{"date": null, "venue": {"name": "Olympia", "city": "London", "country": "GB"}, "debuts": []}	en:British International Motor Show
-london	1917	{"date": null, "venue": {"name": "Olympia", "city": "London", "country": "GB"}, "debuts": []}	en:British International Motor Show
-london	1918	{"date": null, "venue": {"name": "Olympia", "city": "London", "country": "GB"}, "debuts": []}	en:British International Motor Show
-london	2000	{"date": {"from": null, "to": null, "month": 10}, "venue": {"name": "National Exhibition Centre", "city": "Birmingham", "country": "GB"}, "debuts": []}	en:British International Motor Show
-london	2002	{"date": null, "venue": {"name": "National Exhibition Centre", "city": "Birmingham", "country": "GB"}, "debuts": ["Bentley Continental GT", "Invicta S1", "MG SV", "TVR T350"]}	en:British International Motor Show
-london	2004	{"date": {"from": "2004-05-27", "to": "2004-06-06"}, "venue": null, "debuts": ["Farboud GTS", "Land Rover Discovery (International debut)", "Noble M400", "Peugeot 407 (United Kingdom Introduction)", "Peugeot 407 SW (United Kingdom Introduction)", "Renault Modus", "Rover 25/MG ZR facelift", "Rover 75 Long wheelbase (international debut)"]}	en:British International Motor Show
-ny	1902	{"date": null, "venue": null, "debuts": []}	en:New York International Auto Show
 ny	1950	{"date": null, "venue": null, "debuts": ["Aston Martin DB2"]}	en:New York International Auto Show
 ny	1957	{"date": null, "venue": null, "debuts": ["Rambler Rebel with Bendix Electrojector"]}	en:New York International Auto Show
-ny	1957	{"date": null, "venue": {"name": "New York Coliseum", "city": "New York", "country": "US"}, "debuts": []}	en:New York International Auto Show
-ny	1957	{"date": null, "venue": null, "debuts": []}	en:New York International Auto Show
 paris	1920	выставки не было (и в игре её нет)	en:Paris Motor Show
 paris	1925	выставки не было (и в игре её нет)	en:Paris Motor Show
-paris	1977	{"date": {"from": null, "to": null}, "venue": null, "debuts": []}	de:Mondial de l’Automobile
-paris	1979	{"date": {"from": "1979-09-28", "to": "1979-10-07"}, "venue": null, "debuts": []}	de:Mondial de l’Automobile
-paris	2020	выставки не было (и в игре её нет)	en:Paris Motor Show
+paris	1977	выставки не было (и в игре её нет): по таблице салонов (de) в этом году шёл салон двухколёсных машин (№ 64), а не автомобильный	de:Mondial de l’Automobile
+paris	1979	выставки не было (и в игре её нет): по таблице салонов (de) в этом году шёл салон двухколёсных машин (№ 66), а не автомобильный	de:Mondial de l’Automobile
 turin	1919	{"date": null, "venue": null, "debuts": ["Isotta Fraschini Tipo 8", "Fiat 501 (civilian version)"]}	en:Turin Auto Show
-turin	1923	{"date": null, "venue": null, "debuts": ["OM 665 \"Superba\"", "Fiat 519", "Itala 56", "Chiribiri Monza"]}	en:Turin Auto Show
-turin	1925	{"date": null, "venue": null, "debuts": ["Lancia Lambda", "Itala 61", "Alfa Romeo 6C", "Fiat 509"]}	en:Turin Auto Show
 turin	1947	{"date": null, "venue": null, "debuts": ["Grand Prix racing car prototype designed by Porsche"]}	en:Turin Auto Show
 turin	1949	{"date": null, "venue": null, "debuts": ["Porsche-Cisitalia racing cars"]}	en:Turin Auto Show
 turin	1975	{"date": null, "venue": null, "debuts": ["Alfa Romeo Eagle concept"]}	en:Turin Auto Show
 turin	1977	{"date": null, "venue": null, "debuts": ["Fiat 131", "Maserati Merak 2000 GT"]}	en:Turin Auto Show
-turin	2000	{"date": {"from": "2000-06-10", "to": "2000-06-18"}, "venue": {"name": "Lingotto", "city": "Torino", "country": "IT"}, "debuts": []}	it:Salone dell'automobile di Torino

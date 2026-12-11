@@ -1,0 +1,12 @@
+# Сайты, которые помогли бы закрыть пустые поля паспортов (через общий wk доступна только Википедия и Commons)
+https://www.volvogroup.com/en/about-us/history-and-r-d-milestones.html	Volvo: сумма акций и кредита SKF 1926–1927, цена ÖV4/PV4, выпуск по годам 1927–1935 (в en-статьях Википедии этих чисел нет)
+https://global.honda/en/heritage/	Honda: штат (34 работника) и дата основания, цена и выпуск Dream D, T360, S500 по годам
+https://www.toyota-global.com/company/history_of_toyota/75years/	Toyota: цены G1 и AA, выпуск 1935–1950 по годам, прибавка капитала под автомобили
+https://group.mercedes-benz.com/company/tradition/	Benz & Cie. и DMG: капитал 1890-х, цены Velo и Victoria, число рабочих DMG в 1895 году
+https://www.thehenryford.org/collections-and-research/	Ford: число рабочих на Касс-авеню и Мак-авеню, выпуск 1903–1908 по моделям
+https://www.gmheritagecenter.com/	Buick, Cadillac, Oldsmobile, Chevrolet: капитал при основании, выпуск по годам (статьи «U.S. Automobile Production Figures» в en-Википедии нет)
+https://www.stellantis.com/en/group/history	Peugeot, Citroën, Fiat, Alfa Romeo, Lancia, Maserati, Opel, Chrysler, Dodge: выпуск по годам и руководители
+https://www.scania.com/group/en/home/about-scania/history.html	Vabis и Scania-Vabis: Густаф Эриксон (даты жизни), выпуск по годам
+https://www.skoda-storyboard.com/en/history/	Laurin & Klement: число рабочих и выпуск мотоциклов 1899–1905
+https://www.jama.or.jp/	Япония: выпуск по маркам и годам (Nissan/Datsun, Toyota, Honda, Mazda, Subaru)
+https://www.harley-davidson.com/us/en/museum.html	Harley-Davidson: первый покупатель и первый дилер, президенты фирмы, выпуск по годам

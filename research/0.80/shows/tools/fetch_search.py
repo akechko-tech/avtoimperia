@@ -26,6 +26,30 @@ Q = {
  'air-ila': ['ILA {y}', '{y} ILA Berlin', 'ILA Berlin Air Show in {y}', '{y} Hanover Air Show', 'Hanover Air Show in {y}', '{y} Hannover Air Show', 'Hannover Air Show in {y}', '{y} Berlin Air Show'],
 }
 N = 80
+# поиск в местных разделах: (язык, площадка) → обороты
+QL = {
+ ('fr', 'paris'): ["Salon de Paris {y}", "Salon de l'automobile de Paris {y}", "Salon de Paris de {y}", "Salon de l'automobile {y}", "Salon de l'automobile de {y}", "Salon de Paris en {y}", "Mondial de l'automobile {y}", "Mondial de l'automobile de Paris {y}", "Salon de l'Auto {y}"],
+ ('it', 'turin'): ["Salone di Torino del {y}", "Salone dell'automobile di Torino del {y}", "Salone di Torino {y}", "Salone dell'automobile di Torino {y}", "Salone dell'auto di Torino del {y}", "Salone di Torino nel {y}", "Salone dell'Automobile di Torino nel {y}"],
+ ('it', 'milan'): ["Salone di Milano del {y}", "Salone dell'automobile di Milano del {y}", "Salone di Milano {y}", "Salone dell'automobile di Milano {y}", "Salone dell'auto di Milano del {y}", "Salone di Milano nel {y}", "Fiera di Milano del {y}"],
+ ('it', 'rome'): ["Salone di Roma del {y}", "Salone dell'automobile di Roma del {y}", "Salone di Roma {y}"],
+ ('de', 'berlin'): ["Berliner Automobilausstellung {y}", "IAA {y}", "Automobilausstellung in Berlin {y}", "Berliner Automobil-Ausstellung {y}", "IAMA {y}", "Berliner Autosalon {y}", "Automobilausstellung {y}", "Automobil-Ausstellung {y}", "Berliner Automobilausstellung im"],
+ ('de', 'frankfurt'): ["IAA {y}", "IAA in Frankfurt {y}", "Internationalen Automobil-Ausstellung {y}", "IAA im Jahr {y}", "Frankfurter IAA {y}", "IAA von {y}", "Automobilausstellung {y}"],
+}
+# снимки выставки года на Commons: площадка → запрос
+QC = {'paris': 'Salon automobile Paris {y}', 'london': 'Motor Show London {y}', 'ny': 'New York Auto Show {y}', 'chicago': 'Chicago Auto Show {y}', 'tokyo': 'Tokyo Motor Show {y}',
+      'frankfurt': 'IAA Frankfurt {y}', 'berlin': 'Automobilausstellung Berlin {y}', 'turin': 'Salone automobile Torino {y}', 'milan': 'Salone automobile Milano {y}',
+      'air-paris': 'Salon aéronautique Paris {y}', 'air-farnborough': 'Farnborough {y} SBAC', 'air-ila': 'ILA {y}', 'air-maks': 'MAKS {y}'}
+
+
+def lquery(lang, h, y):
+    out = ''
+    for p in QL[(lang, h)]:
+        nxt = out + (' OR ' if out else '') + '"' + p.format(y=y) + '"'
+        if len(nxt) > 295:
+            break
+        out = nxt
+    return out
+
 
 
 def query(h, y):

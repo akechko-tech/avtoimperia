@@ -9,13 +9,17 @@ SKIP = ('{{', '}}', '|', '[[File', '[[Image', '=')
 
 
 def year_sections(text, level):
-    """[(год, тело)] для заголовков вида ===1955=== нужного уровня (тело — до следующего заголовка того же или старшего уровня)."""
-    eq = '=' * level
+    """[(год, тело)] для заголовков вида ===1955=== нужного уровня (тело — до следующего заголовка того же или старшего уровня;
+    подразделы младшего уровня остаются в теле)."""
+    heads = []
+    for m in re.finditer(r'^(=+)[ \t]*([^=\n](?:[^\n]*[^=\n])?)[ \t]*(=+)[ \t]*$', text, re.M):
+        if len(m.group(1)) == len(m.group(3)):
+            heads.append((m.start(), m.end(), len(m.group(1)), m.group(2).strip()))
     out = []
-    ms = list(re.finditer(r'^(={2,%d})\s*(.*?)\s*\1\s*$' % level, text, re.M))
-    for n, m in enumerate(ms):
-        if len(m.group(1)) == level and re.fullmatch(r'\d{4}', m.group(2)):
-            out.append((int(m.group(2)), text[m.end():ms[n + 1].start() if n + 1 < len(ms) else len(text)]))
+    for n, (st, en, lv, title) in enumerate(heads):
+        if lv == level and re.fullmatch(r'\d{4}', title):
+            nxt = next((h[0] for h in heads[n + 1:] if h[2] <= level), len(text))
+            out.append((int(title), text[en:nxt]))
     return out
 
 
@@ -170,6 +174,9 @@ for row in tab.split('\n|-')[1:]:
     st = {'date': {'from': dm(c[2]), 'to': dm(c[3])}}
     if c[0].isdigit():
         st['number_de'] = int(c[0])
+    if note == 'Zweirad':                    # салон велосипедов и мотоциклов (1977, 1979): в счёт салонов входит, автомобильным не был
+        P.add('paris', y, SD, set={'held': False, '_why': 'по таблице салонов (de) в этом году шёл салон двухколёсных машин (№ %s), а не автомобильный' % c[0], '_two_wheel': True})
+        continue
     if note in ('Motorräder', 'Lastkraftwagen'):
         P.add('paris', y, SD, add={'side_shows': [{'what': {'Motorräder': 'мотоциклы', 'Lastkraftwagen': 'грузовики'}[note], 'date': st['date']}]})
         continue

@@ -60,6 +60,8 @@ def parse(title, year):
             m = re.search(r'(\d+)\.\s*(\w+\.?)', h)
             if m and m.group(2).rstrip('.') in ('Jan', 'Januar', 'Feb', 'Februar', 'März', 'Mär', 'April', 'Apr', 'Dez'): day = '%s. %s' % (m.group(1), m.group(2).rstrip('.'))
             elif re.match(r'^(?:WP\s*)?\d+\w?$', h): no = re.sub(r'^WP\s*', '', h)
+        if no is None and cells and re.match(r'^(?:WP\s*)?\d+\w?$', cells[0]):
+            no = re.sub(r'^WP\s*', '', cells[0]); cells = cells[1:]      # номер спецучастка стоит обычной ячейкой
         if no is None or len(cells) < 3 or not hdr: continue
         e = {'day': day, 'ss': no}
         for k, v in zip(hdr, cells):

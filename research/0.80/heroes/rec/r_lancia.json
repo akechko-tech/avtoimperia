@@ -1,0 +1,300 @@
+{
+"id": "r_lancia",
+"name": {
+"orig": "Vincenzo Lancia",
+"ru": null
+},
+"born": "1881-08-24",
+"died": "1937-02-15",
+"company": {
+"name": "Lancia & C. Fabbrica Automobili",
+"founded": "1906-11-27",
+"city": "Torino",
+"country": "IT",
+"names_by_year": [
+{
+"from": "1906-11-27",
+"name": "Lancia & C. (Винченцо Лянча и Клаудио Фоголин — оба гонщики Fiat)"
+},
+{
+"from": 1956,
+"name": "под контролем семьи Пезенти (Карло Пезенти, Italcementi)"
+},
+{
+"from": 1969,
+"name": "в составе Fiat"
+}
+]
+},
+"start": {
+"year_in_game": 1906,
+"history": "Лянча к 1900 году, в 19 лет, — главный контролёр и испытатель Fiat; его позвали в заводскую команду, первый успех — 1900 год (вторая гонка Fiat); в 1906-м выиграл Золотой кубок в Милане на Fiat 28-40 HP. 27 ноября 1906 года с другом Клаудио Фоголином основал в Турине Lancia & C. Первая машина — Tipo 51, или 12 HP (позже «Alfa»), построена в 1907-м, выпускалась в 1907–1908 годах.",
+"capital": {
+"value": null,
+"currency": "ITL",
+"year": 1906,
+"from": [
+"Vincenzo Lancia",
+"Claudio Fogolin"
+]
+},
+"plant": {
+"place": "Torino",
+"workers": null,
+"output_first_year": null
+},
+"models_first_3_years": [
+{
+"name": "Lancia Tipo 51 / 12 HP «Alfa»",
+"year": 1907,
+"price": null,
+"units": null,
+"engine": "12 HP",
+"s": "c"
+}
+],
+"patents": [
+{
+"what": "несущий кузов и независимая передняя подвеска «скользящая стойка» (Lambda, 1922)",
+"year": 1922,
+"s": "c"
+}
+],
+"partners": [
+{
+"name": "Claudio Fogolin",
+"what": "сооснователь",
+"s": "c"
+},
+{
+"name": "Fiat",
+"what": "прежний работодатель; гонялся за Fiat",
+"s": "p"
+}
+],
+"patron_design_office": null,
+"suppliers": [],
+"state_orders": []
+},
+"strengths": [
+{
+"what": "хозяин — гонщик и испытатель",
+"years": "1900–1908",
+"fact": "победы за Fiat с 1900 года; Золотой кубок 1906",
+"s": "p"
+},
+{
+"what": "технические новшества",
+"years": "1907–1950",
+"fact": "Lambda (1922–1931): несущий кузов, независимая подвеска; Aprilia (1937); пятиступенчатая коробка Ardea (1948)",
+"s": "c"
+},
+{
+"what": "ралли",
+"years": "1970–1992",
+"fact": "больше всех титулов производителей в чемпионате мира по ралли",
+"s": "c"
+}
+],
+"weaknesses": [
+{
+"what": "семейная фирма без денег на гонки и новые модели",
+"years": "1947–1955",
+"fact": "семья продала фирму Пезенти в 1955–1956 годах",
+"closed_by": "Пезенти (1956), Fiat (1969)",
+"s": "c"
+},
+{
+"what": "смерть основателя перед запуском модели",
+"years": "1937",
+"fact": "умер 15 февраля 1937 года, перед серией Aprilia",
+"closed_by": "вдова Адель и сын Джанни",
+"s": "p"
+}
+],
+"unique": "Гонщик-испытатель, который строит машины с техникой на годы вперёд — несущий кузов в 1922 году.",
+"path": "1900 — гонщик Fiat; 1906 — Lancia & C.; 1907 — 12 HP; 1922 — Lambda; 1937 — Aprilia; 1955 — продажа Пезенти; 1969 — Fiat.",
+"racing": {
+"raced_himself": true,
+"years": "1900–1908",
+"facts": "заводской гонщик Fiat: первый успех — 1900 год; Золотой кубок в Милане 1906 года на Fiat 28-40 HP"
+},
+"leaves": {
+"year": 1937,
+"how": "умер от сердечного приступа 15 февраля 1937 года"
+},
+"successors": [
+{
+"name": {
+"orig": "Adele Miglietti Lancia",
+"ru": null
+},
+"from": 1937,
+"to": 1947,
+"role": "вдова; управление фирмой с сыном",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+},
+{
+"name": {
+"orig": "Gianni Lancia",
+"ru": null
+},
+"from": 1947,
+"to": 1955,
+"role": "сын, инженер; президент",
+"strengths": [
+"пригласил Витторио Яно"
+],
+"weaknesses": [
+"фирма продана в 1955 году"
+],
+"portrait": null,
+"s": "c"
+},
+{
+"name": {
+"orig": "Carlo Pesenti",
+"ru": null
+},
+"from": 1956,
+"to": 1969,
+"role": "владелец (Italcementi)",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+},
+{
+"name": {
+"orig": "Fiat",
+"ru": null
+},
+"from": 1969,
+"to": 2000,
+"role": "владелец",
+"strengths": [
+"ралли: больше всех титулов производителей (до 1992 года)"
+],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+}
+],
+"portrait": {
+"commons": "File:Vincenzo Lancia.jpg",
+"license": null
+},
+"history_check": [
+{
+"year": 1990,
+"what": "выпуск легковых Lancia",
+"value": 300087,
+"s": "c"
+},
+{
+"year": 1991,
+"what": "выпуск легковых Lancia",
+"value": 265172,
+"s": "c"
+},
+{
+"year": 1992,
+"what": "выпуск легковых Lancia",
+"value": 223127,
+"s": "c"
+},
+{
+"year": 1993,
+"what": "выпуск легковых Lancia",
+"value": 163636,
+"s": "c"
+},
+{
+"year": 1994,
+"what": "выпуск легковых Lancia",
+"value": 163535,
+"s": "c"
+},
+{
+"year": 1995,
+"what": "выпуск легковых Lancia",
+"value": 162416,
+"s": "c"
+},
+{
+"year": 1996,
+"what": "выпуск легковых Lancia",
+"value": 159251,
+"s": "c"
+},
+{
+"year": 1997,
+"what": "выпуск легковых Lancia",
+"value": 176211,
+"s": "c"
+},
+{
+"year": 1998,
+"what": "выпуск легковых Lancia",
+"value": 175215,
+"s": "c"
+},
+{
+"year": 1999,
+"what": "выпуск легковых Lancia",
+"value": 161019,
+"s": "c"
+}
+],
+"game": {
+"name": "Винченцо Лянча",
+"company": "Lancia",
+"country": "it",
+"years": "1881–1937",
+"role": "racer-founder",
+"plus": [
+"Гонки +8%",
+"Спорт и средний класс +6%"
+],
+"minus": [
+"Народный класс −8%"
+],
+"racer_start": "1900, март",
+"brand_founded": 1906,
+"from": "19-racer.js"
+},
+"diff": [
+"Игра: «в ноябре 1906 года вместе с Клаудио Фоголином основал в Турине Lancia & C.» — сходится (27 ноября 1906); «ещё два года гонялся за FIAT» — в прочитанном нет."
+],
+"nf": [
+[
+"start.capital",
+"нет"
+]
+],
+"src": {
+"born": "p",
+"died": "p",
+"company": "c",
+"start": [
+"p",
+"c"
+],
+"leaves": "p",
+"racing": "p",
+"portrait": "p"
+},
+"pg": {
+"p": [
+"en",
+"Vincenzo Lancia"
+],
+"c": [
+"en",
+"Lancia"
+]
+}
+}

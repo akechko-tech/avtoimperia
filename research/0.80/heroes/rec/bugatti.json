@@ -1,33 +1,289 @@
-{"id":"bugatti","name":{"orig":"Ettore Bugatti","ru":null},"born":"1881-09-15","died":"1947-08-21",
-"company":{"name":"Automobiles E. Bugatti","founded":"1909","city":"Molsheim, Alsace (тогда Германская империя; с 1919 — Франция)","country":"DE→FR",
- "names_by_year":[{"from":1909,"name":"Automobiles E. Bugatti (Molsheim)"},{"from":1952,"name":"последний показ на Парижском салоне (октябрь 1952); дальше — авиадетали"},{"from":1963,"name":"продана Hispano-Suiza (с 1968 — Snecma; с 1977 — Messier-Bugatti)"},{"from":1987,"name":"Bugatti Automobili S.p.A. (Romano Artioli, Campogalliano) — до 1995"},{"from":1998,"name":"марка у Volkswagen (год — по общему ходу статьи; сверить)"}]},
-"start":{"year_in_game":1909,
- "history":"До своей фирмы Бугатти строил опытные машины вместе с кёльнской Deutz; в 1907 году стал у неё директором производства (Type 8/9), а в подвале своего дома построил лёгкий Type 10. В 1909 году основал Automobiles E. Bugatti в Мольсайме (Эльзас, тогда Германия). В 1910-м фирма сделала пять машин Type 13; в 1911-м маленький Bugatti занял второе место в Гран-при Франции в Ле-Мане после семи часов гонки. В 1913 году (в списке моделей — 1912) Бугатти спроектировал для Peugeot малолитражку Bébé (Type 19). Type 13/15/17/22/23 за 1910–1920 годы — 435 машин.",
- "capital":{"value":null,"currency":null,"year":1909,"from":[]},
- "plant":{"place":"Molsheim, Alsace","workers":null,"output_first_year":5},
- "models_first_3_years":[{"name":"Bugatti Type 13","year":1910,"price":null,"units":5,"units_note":"5 машин в 1910; Type 13/15/17/22/23 — 435 за 1910–1920","engine":"4 цил., 8 клапанов (у пяти гоночных — 16)","s":"m"},{"name":"Bugatti Type 15 (длинная база 2 400 мм)","year":1910,"price":null,"units":null,"engine":null,"s":"m"},{"name":"Peugeot Bébé (Type 19) — проект для Peugeot","year":1913,"price":null,"units":null,"engine":null,"s":"p"}],
- "patents":[],"partners":[{"name":"Deutz (Кёльн)","what":"прежний работодатель: директор производства с 1907 года","s":"p"},{"name":"Peugeot","what":"заказчик проекта Bébé","s":"p"}],
- "patron_design_office":null,"suppliers":[],"state_orders":[{"who":"железные дороги Франции","year":null,"what":"автомотриса Autorail Bugatti","s":"c"}]},
-"strengths":[
- {"what":"гонки","years":"1911–1930-е","fact":"2-е место в Гран-при Франции 1911; первые четыре места в Гран-при Брешии 1921; Type 35 (1924) — одна из самых успешных гоночных машин","s":"c"},
- {"what":"лёгкая малая машина с многоклапанным мотором","years":"1910–1926","fact":"Type 13 «Brescia» — 16 клапанов; серийный Brescia принёс нужные деньги","s":"m"},
- {"what":"люкс и спорт","years":"1926–1939","fact":"Type 41 Royale, Type 57 Atlantic, Type 55","s":"c"},
- {"what":"побочные заказы","years":"1930-е","fact":"автомотриса Autorail Bugatti; позже авиадетали","s":"c"}],
-"weaknesses":[
- {"what":"малый выпуск и деньги","years":"1909–1952","fact":"всего не более примерно 8 000 машин за всю историю; фирма финансово бедствовала","closed_by":"не закрыта: в 1952-м автомобильное дело остановилось","s":"c"},
- {"what":"дело держалось на семье","years":"1939–1947","fact":"сын Жан погиб 11 августа 1939 года на испытании Type 57; имущество в Эльзасе изъято после войны и возвращено 20 июня 1947-го; Этторе умер 21 августа 1947-го","closed_by":"не закрыта","s":"p"}],
-"unique":"Гоночная победа как реклама: лёгкая, тонко сделанная машина малой серии, которая бьёт больших.",
-"path":"1907 — Deutz и Type 10 в подвале; 1909 — фирма в Мольсайме; 1910 — Type 13; 1911 — 2-е место в Гран-при Франции; 1921 — Брешиа; 1924 — Type 35; 1926–1939 — Royale и Type 57.",
-"racing":{"raced_himself":null,"years":null,"facts":"О гонках самого Этторе в прочитанном нет; сын Жан погиб на испытании гоночной машины в 1939 году."},
-"leaves":{"year":1947,"how":"умер 21 августа 1947 года в Париже"},
-"successors":[
- {"name":{"orig":"Jean Bugatti","ru":null},"from":null,"to":1939,"role":"сын, наследник; погиб 11 августа 1939 года","strengths":[],"weaknesses":[],"portrait":null,"s":"p"},
- {"name":{"orig":"семья Bugatti (Roland Bugatti)","ru":null},"from":1947,"to":1963,"role":"после смерти Этторе дело угасало; в 1947–1952 — всего пять Type 73; в 1957–1962 — Type 252","strengths":[],"weaknesses":["нет денег и новых моделей"],"portrait":null,"s":"c"},
- {"name":{"orig":"Hispano-Suiza / Snecma","ru":null},"from":1963,"to":1987,"role":"владелец завода (авиадетали); автомобилей нет","strengths":[],"weaknesses":[],"portrait":null,"s":"c"},
- {"name":{"orig":"Romano Artioli","ru":null},"from":1987,"to":1995,"role":"президент Bugatti Automobili S.p.A. (завод в Кампогаллиано)","strengths":["возродил марку; в 1993 году купил Lotus Cars"],"weaknesses":["споры с инженерами (уход Станцани); фирма прожила до 1995 года"],"portrait":null,"s":"c"}],
-"portrait":{"commons":"File:Ettore Bugatti in 1932.jpg","license":null},
-"history_check":[{"year":1910,"what":"выпуск","value":5,"s":"m"},{"year":1920,"what":"Type 13/15/17/22/23 всего (1910–1920)","value":435,"s":"m"},{"year":1952,"what":"всего машин марки за 1909–1952, не более около","value":8000,"s":"c"},{"year":1947,"what":"Type 73 всего","value":5,"s":"c"}],
-"diff":["Игра: страна героя — Франция, старт 1909; по источникам Мольсайм в 1909 году — в Германской империи (до 1919), серийный выпуск — с 1910 года (5 машин).","Игра: «Люкс +15 %» с первого дня — по источникам до 1926 года марка — лёгкие спортивные малые машины (Type 13), люкс — позже (Royale, Type 57)."],
-"nf":[["start.capital","en:Ettore Bugatti, en:Bugatti — денег и заёмщиков 1909 года нет; нужна fr:Bugatti"],["start.plant.workers","нет"],["models.price","нет"],["history_check","годового выпуска нет"]],
-"src":{"born":"p","died":"p","company":"c","start":["p","m"],"leaves":"p","racing":"p","portrait":"p"},
-"pg":{"p":["en","Ettore Bugatti"],"c":["en","Bugatti"],"m":["en","Bugatti Type 13"]}}
+{
+"id": "bugatti",
+"name": {
+"orig": "Ettore Bugatti",
+"ru": null
+},
+"born": "1881-09-15",
+"died": "1947-08-21",
+"company": {
+"name": "Automobiles E. Bugatti",
+"founded": "1909",
+"city": "Molsheim, Alsace (тогда Германская империя; с 1919 — Франция)",
+"country": "DE→FR",
+"names_by_year": [
+{
+"from": 1909,
+"name": "Automobiles E. Bugatti (Molsheim)"
+},
+{
+"from": 1952,
+"name": "последний показ на Парижском салоне (октябрь 1952); дальше — авиадетали"
+},
+{
+"from": 1963,
+"name": "продана Hispano-Suiza (с 1968 — Snecma; с 1977 — Messier-Bugatti)"
+},
+{
+"from": 1987,
+"name": "Bugatti Automobili S.p.A. (Romano Artioli, Campogalliano) — до 1995"
+}
+]
+},
+"start": {
+"year_in_game": 1909,
+"history": "До своей фирмы Бугатти строил опытные машины вместе с кёльнской Deutz; в 1907 году стал у неё директором производства (Type 8/9), а в подвале своего дома построил лёгкий Type 10. В 1909 году основал Automobiles E. Bugatti в Мольсайме (Эльзас, тогда Германия). В 1910-м фирма сделала пять машин Type 13; в 1911-м маленький Bugatti занял второе место в Гран-при Франции в Ле-Мане после семи часов гонки. В 1913 году (в списке моделей — 1912) Бугатти спроектировал для Peugeot малолитражку Bébé (Type 19). Type 13/15/17/22/23 за 1910–1920 годы — 435 машин.",
+"capital": {
+"value": null,
+"currency": null,
+"year": 1909,
+"from": []
+},
+"plant": {
+"place": "Molsheim, Alsace",
+"workers": null,
+"output_first_year": 5
+},
+"models_first_3_years": [
+{
+"name": "Bugatti Type 13",
+"year": 1910,
+"price": null,
+"units": 5,
+"units_note": "5 машин в 1910; Type 13/15/17/22/23 — 435 за 1910–1920",
+"engine": "4 цил., 8 клапанов (у пяти гоночных — 16)",
+"s": "m"
+},
+{
+"name": "Bugatti Type 15 (длинная база 2 400 мм)",
+"year": 1910,
+"price": null,
+"units": null,
+"engine": null,
+"s": "m"
+},
+{
+"name": "Peugeot Bébé (Type 19) — проект для Peugeot",
+"year": 1913,
+"price": null,
+"units": null,
+"engine": null,
+"s": "p"
+}
+],
+"patents": [],
+"partners": [
+{
+"name": "Deutz (Кёльн)",
+"what": "прежний работодатель: директор производства с 1907 года",
+"s": "p"
+},
+{
+"name": "Peugeot",
+"what": "заказчик проекта Bébé",
+"s": "p"
+}
+],
+"patron_design_office": null,
+"suppliers": [],
+"state_orders": [
+{
+"who": "железные дороги Франции",
+"year": null,
+"what": "автомотриса Autorail Bugatti",
+"s": "c"
+}
+]
+},
+"strengths": [
+{
+"what": "гонки",
+"years": "1911–1930-е",
+"fact": "2-е место в Гран-при Франции 1911; первые четыре места в Гран-при Брешии 1921; Type 35 (1924) — одна из самых успешных гоночных машин",
+"s": "c"
+},
+{
+"what": "лёгкая малая машина с многоклапанным мотором",
+"years": "1910–1926",
+"fact": "Type 13 «Brescia» — 16 клапанов; серийный Brescia принёс нужные деньги",
+"s": "m"
+},
+{
+"what": "люкс и спорт",
+"years": "1926–1939",
+"fact": "Type 41 Royale, Type 57 Atlantic, Type 55",
+"s": "c"
+},
+{
+"what": "побочные заказы",
+"years": "1930-е",
+"fact": "автомотриса Autorail Bugatti; позже авиадетали",
+"s": "c"
+}
+],
+"weaknesses": [
+{
+"what": "малый выпуск и деньги",
+"years": "1909–1952",
+"fact": "всего не более примерно 8 000 машин за всю историю; фирма финансово бедствовала",
+"closed_by": "не закрыта: в 1952-м автомобильное дело остановилось",
+"s": "c"
+},
+{
+"what": "дело держалось на семье",
+"years": "1939–1947",
+"fact": "сын Жан погиб 11 августа 1939 года на испытании Type 57; имущество в Эльзасе изъято после войны и возвращено 20 июня 1947-го; Этторе умер 21 августа 1947-го",
+"closed_by": "не закрыта",
+"s": "p"
+}
+],
+"unique": "Гоночная победа как реклама: лёгкая, тонко сделанная машина малой серии, которая бьёт больших.",
+"path": "1907 — Deutz и Type 10 в подвале; 1909 — фирма в Мольсайме; 1910 — Type 13; 1911 — 2-е место в Гран-при Франции; 1921 — Брешиа; 1924 — Type 35; 1926–1939 — Royale и Type 57.",
+"racing": {
+"raced_himself": null,
+"years": null,
+"facts": "О гонках самого Этторе в прочитанном нет; сын Жан погиб на испытании гоночной машины в 1939 году."
+},
+"leaves": {
+"year": 1947,
+"how": "умер 21 августа 1947 года в Париже"
+},
+"successors": [
+{
+"name": {
+"orig": "Jean Bugatti",
+"ru": null
+},
+"from": null,
+"to": 1939,
+"role": "сын, наследник; погиб 11 августа 1939 года",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "p"
+},
+{
+"name": {
+"orig": "семья Bugatti",
+"ru": null
+},
+"from": 1947,
+"to": 1963,
+"role": "после смерти Этторе дело угасало; в 1947–1952 — всего пять Type 73; в 1957–1962 — Type 252",
+"strengths": [],
+"weaknesses": [
+"нет денег и новых моделей"
+],
+"portrait": null,
+"s": "c"
+},
+{
+"name": {
+"orig": "Hispano-Suiza / Snecma",
+"ru": null
+},
+"from": 1963,
+"to": 1987,
+"role": "владелец завода (авиадетали); автомобилей нет",
+"strengths": [],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+},
+{
+"name": {
+"orig": "Romano Artioli",
+"ru": null
+},
+"from": 1987,
+"to": 1995,
+"role": "президент Bugatti Automobili S.p.A. (завод в Кампогаллиано)",
+"strengths": [
+"возродил марку; в 1993 году купил Lotus Cars"
+],
+"weaknesses": [
+"споры с инженерами (уход Станцани); фирма прожила до 1995 года"
+],
+"portrait": null,
+"s": "c"
+}
+],
+"portrait": {
+"commons": "File:Ettore Bugatti in 1932.jpg",
+"license": null
+},
+"history_check": [
+{
+"year": 1910,
+"what": "выпуск",
+"value": 5,
+"s": "m"
+},
+{
+"year": 1920,
+"what": "Type 13/15/17/22/23 всего (1910–1920)",
+"value": 435,
+"s": "m"
+},
+{
+"year": 1952,
+"what": "всего машин марки за 1909–1952, не более около",
+"value": 8000,
+"s": "c"
+},
+{
+"year": 1947,
+"what": "Type 73 всего",
+"value": 5,
+"s": "c"
+}
+],
+"diff": [
+"Игра: страна героя — Франция, старт 1909; по источникам Мольсайм в 1909 году — в Германской империи (до 1919), серийный выпуск — с 1910 года (5 машин).",
+"Игра: «Люкс +15 %» с первого дня — по источникам до 1926 года марка — лёгкие спортивные малые машины (Type 13), люкс — позже (Royale, Type 57)."
+],
+"nf": [
+[
+"start.capital",
+"en:Ettore Bugatti, en:Bugatti — денег и заёмщиков 1909 года нет; нужна fr:Bugatti"
+],
+[
+"start.plant.workers",
+"нет"
+],
+[
+"models.price",
+"нет"
+],
+[
+"history_check",
+"годового выпуска нет"
+]
+],
+"src": {
+"born": "p",
+"died": "p",
+"company": "c",
+"start": [
+"p",
+"m"
+],
+"leaves": "p",
+"racing": "p",
+"portrait": "p"
+},
+"pg": {
+"p": [
+"en",
+"Ettore Bugatti"
+],
+"c": [
+"en",
+"Bugatti"
+],
+"m": [
+"en",
+"Bugatti Type 13"
+]
+}
+}

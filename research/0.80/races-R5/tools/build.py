@@ -22,6 +22,8 @@ def main():
             else:
                 facts[k] = v
     games = r5.games()
+    rp = os.path.join(r5.HERE, 'ru_titles.json')
+    RUT = json.load(open(rp, encoding='utf-8')) if os.path.exists(rp) else {}
     out, nf, stat = [], [], {'total': len(games), 'written': 0, 'with_source': 0, 'full': 0, 'not_held': 0, 'missing_by_field': {}, 'by_series': {}}
     for g in games:
         key = g['key']
@@ -30,9 +32,19 @@ def main():
         for fld in FIELDS:
             p[fld] = f.get(fld)
         gm = int(g['game_month'])              # в списке месяц уже с единицы (январь = 1)
+        RU = {'mcrally': 'en:Monte Carlo Rally', 'x51007': 'en:Monte Carlo Rally', 'dakar': 'en:Dakar Rally', 'safari': 'en:Safari Rally', 'peking': 'en:Peking to Paris',
+              'nyparis': 'en:1908 New York to Paris Race', 'brooklands': 'en:Brooklands'}
+        if g['id'] in RU and isinstance(p['name'], dict) and RUT.get(RU[g['id']], {}).get('ru'):
+            t = RUT[RU[g['id']]]['ru']
+            p['name']['ru_series'] = t          # название русской статьи о серии (межъязыковая ссылка)
+            p['name']['ru_series_url'] = 'https://ru.wikipedia.org/wiki/' + t.replace(' ', '_')
+            if g['id'] in ('peking', 'nyparis') and not p['name'].get('ru'): p['name']['ru'] = t
         p['game'] = {'month': gm, 'month_ru': MON[gm], 'km': float(g['km']) if g['km'] else None, 'type': g['type'],
                      'name': g['name'], 'winner': g['winner_in_game'] or None, 'major': g['major'] == '1'}
-        p['diff'] = f.get('diff', [])
+        dd = f.get('diff', [])
+        p['diff'] = [d for d in dd if not ('— верно' in d or 'совпадает' in d)]
+        ok = [d for d in dd if '— верно' in d or 'совпадает' in d]
+        if ok: p['confirmed'] = ok          # сверено и совпало с игрой — не расхождение
         miss = []
         if p['held'] is False:
             stat['not_held'] += 1

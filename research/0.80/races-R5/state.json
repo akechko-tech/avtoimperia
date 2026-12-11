@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 01:06 UTC",
+ "updated": "2026-12-11 01:25 UTC",
  "stats": {
   "total": 235,
   "written": 235,
@@ -10,21 +10,21 @@
    "weather": 212,
    "start.first_time": 199,
    "start.interval": 185,
-   "result.classified": 182,
-   "rules.formula": 168,
+   "rules.formula": 167,
+   "result.classified": 167,
    "result.avg_kmh": 163,
-   "result.starters": 161,
-   "rules.classes": 152,
+   "rules.classes": 150,
+   "result.starters": 146,
    "start.type": 145,
-   "prizes": 125,
-   "result.time": 124,
-   "schedule.days": 117,
-   "date": 113,
+   "prizes": 122,
+   "result.time": 119,
    "rules.team_scoring": 107,
+   "schedule.days": 103,
    "rules.points": 103,
-   "rules.winner_by": 69,
+   "date": 99,
    "schedule.stages": 59,
    "rules.championship": 55,
+   "rules.winner_by": 46,
    "result.car": 26,
    "result.winner": 24,
    "route.points": 12,
@@ -198,5 +198,316 @@
     "full": 0
    }
   }
- }
+ },
+ "summary": {
+  "passports": 235,
+  "with_source": 235,
+  "held_true": 214,
+  "held_false": 18,
+  "held_unknown": 3,
+  "core_complete_held": 70,
+  "strict_full_held": 0,
+  "with_diff": 161,
+  "with_conflict": 41,
+  "missing_among_held": {
+   "weather": 209,
+   "start.first_time": 196,
+   "start.interval": 182,
+   "rules.formula": 164,
+   "result.classified": 164,
+   "result.avg_kmh": 160,
+   "rules.classes": 147,
+   "result.starters": 143,
+   "start.type": 142,
+   "prizes": 119,
+   "result.time": 116,
+   "rules.team_scoring": 106,
+   "rules.points": 102,
+   "schedule.days": 100,
+   "date": 96,
+   "schedule.stages": 58,
+   "rules.championship": 54,
+   "rules.winner_by": 43,
+   "result.car": 23,
+   "result.winner": 21,
+   "route.points": 12,
+   "route.total_km": 4,
+   "date.to": 2,
+   "date.from": 1,
+   "venue.laps": 1,
+   "venue/route": 1
+  },
+  "by_series": {
+   "pbp": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "pmp": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "brighton": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 0,
+    "date": 1,
+    "winner": 0
+   },
+   "turbie": {
+    "n": 18,
+    "held": 7,
+    "not_held": 10,
+    "core": 1,
+    "date": 1,
+    "winner": 7
+   },
+   "pap": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "tdf": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "semmering": {
+    "n": 25,
+    "held": 20,
+    "not_held": 5,
+    "core": 1,
+    "date": 1,
+    "winner": 20
+   },
+   "thousand": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 0,
+    "date": 1,
+    "winner": 0
+   },
+   "gb1900": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "pb1901": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "pv1902": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "ventoux": {
+    "n": 21,
+    "held": 20,
+    "not_held": 1,
+    "core": 0,
+    "date": 0,
+    "winner": 20
+   },
+   "pm1903": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "herkomer": {
+    "n": 3,
+    "held": 3,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "shelsley": {
+    "n": 20,
+    "held": 19,
+    "not_held": 0,
+    "core": 16,
+    "date": 16,
+    "winner": 19
+   },
+   "x80901": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 0,
+    "date": 0,
+    "winner": 1
+   },
+   "peking": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "brooklands": {
+    "n": 18,
+    "held": 17,
+    "not_held": 0,
+    "core": 0,
+    "date": 1,
+    "winner": 0
+   },
+   "nyparis": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "x87575": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "henry": {
+    "n": 3,
+    "held": 3,
+    "not_held": 0,
+    "core": 3,
+    "date": 3,
+    "winner": 3
+   },
+   "alpen": {
+    "n": 5,
+    "held": 5,
+    "not_held": 0,
+    "core": 0,
+    "date": 0,
+    "winner": 5
+   },
+   "x51007": {
+    "n": 2,
+    "held": 2,
+    "not_held": 0,
+    "core": 0,
+    "date": 1,
+    "winner": 2
+   },
+   "x17567": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "jcc200": {
+    "n": 8,
+    "held": 8,
+    "not_held": 0,
+    "core": 0,
+    "date": 0,
+    "winner": 6
+   },
+   "klausen": {
+    "n": 8,
+    "held": 7,
+    "not_held": 1,
+    "core": 3,
+    "date": 3,
+    "winner": 7
+   },
+   "avus1926": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "bgp1926": {
+    "n": 1,
+    "held": 1,
+    "not_held": 0,
+    "core": 1,
+    "date": 1,
+    "winner": 1
+   },
+   "mcrally": {
+    "n": 60,
+    "held": 59,
+    "not_held": 1,
+    "core": 26,
+    "date": 48,
+    "winner": 59
+   },
+   "tamagawa": {
+    "n": 2,
+    "held": 2,
+    "not_held": 0,
+    "core": 0,
+    "date": 2,
+    "winner": 0
+   },
+   "safari": {
+    "n": 4,
+    "held": 4,
+    "not_held": 0,
+    "core": 4,
+    "date": 4,
+    "winner": 4
+   },
+   "dakar": {
+    "n": 21,
+    "held": 21,
+    "not_held": 0,
+    "core": 1,
+    "date": 21,
+    "winner": 21
+   }
+  }
+ },
+ "done": [
+  "все 235 строк списка R5 имеют паспорт с источником",
+  "circuits.jsonl: трассы подъёмов и треков по вариантам, маршруты по годам",
+  "notes.md, not-found.tsv, need-sites.txt"
+ ],
+ "next": [
+  "Монте-Карло 1930–1968: правила, призы и города старта года (Motor Sport, unblog.fr — см. need-sites.txt)",
+  "подъёмы: даты и время победителей по годам (таблицы Этцродта)",
+  "Дакар: число стартовавших и финишировавших после 1986 года",
+  "Бруклендс: выбрать настоящую гонку года",
+  "польские статьи Монте-Карло 1930–1933, 1911, 1912 не запрошены (за 1934–1939 и 1952 их нет)",
+  "русские названия серий (ru_titles.py) не запрошены для: pb1901, semmering, turbie, alpen, jcc200, pap, tamagawa; у 14 проверенных серий русской статьи нет"
+ ],
+ "how_to_rebuild": "cd tools && for m in mk_mcrally mk_dakar mk_hill mk_city mk_brit mk_trials mk_more mk_rus; do python3 $m.py; done && python3 build.py && python3 mk_circuits.py && python3 mk_notes.py && python3 stats.py  (сеть не нужна: всё берётся из общего кэша wk и fetched.tsv; новые статьи — строкой в queue.txt и python3 fetchq.py 440)"
 }

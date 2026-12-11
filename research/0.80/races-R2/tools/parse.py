@@ -70,7 +70,7 @@ def tables(text):
                     cells.append([kind, c.strip(), att])
             if not cells: continue
             if head is None and all(c[0] == '!' for c in cells):
-                head = [wk.plain(c[1]) for c in cells]
+                head = [(clean(c[1]) or '') for c in cells]
                 continue
             if head is None:
                 data.append(cells); continue
@@ -97,37 +97,37 @@ def tables(text):
         if head: out.append({'pos': m.start(), 'head': head, 'rows': data})
     return out
 
-def classification(text):
-    """Итоговая таблица: {'winner','car','time','laps','starters','classified','entrant'} — что нашлось."""
-    best = None
+def _sec(text, pos):
+    hs = re.findall(r'^==+\s*(.*?)\s*==+\s*$', text[:pos], re.M)
+    return hs[-1].strip() if hs else ''
+
+def _result_tables(text):
+    """Таблицы результатов: [(раздел, таблица)] — первый столбец «Pos/Place», есть Driver и Time/Laps."""
+    out = []
     for t in tables(text):
         h = [x.lower() for x in t['head']]
         if not h or not re.match(r'pos|place|rank|result|fin', h[0]): continue
         if not any('driver' in x for x in h): continue
         if not any(re.search(r'time|retire|gap|laps|status', x) for x in h): continue
-        # отсечь таблицы квалификации (есть Grid/Time, но нет Laps и не Time/Retired)
-        sec = text[:t['pos']].rsplit('\n==', 1)[-1][:60].lower() if '\n==' in text[:t['pos']] else ''
-        if re.search(r'qualif|practice|grid|entr', sec.split('\n')[0]) and not any('laps' in x for x in h): continue
-        sc = (2 if any(re.match(r'laps', x) for x in h) else 0) + (1 if re.search(r'classif|result|race', sec.split('\n')[0]) else 0)
-        if best is None or sc > best[0]: best = (sc, t)
-    if not best: return {}
-    best = best[1]
-    h = [x.lower() for x in best['head']]
+        out.append((_sec(text, t['pos']), t))
+    return out
+
+def _read(t):
+    h = [x.lower() for x in t['head']]
     def col(rx):
         for i, x in enumerate(h):
             if re.search(rx, x): return i
         return None
     ci = {'pos': 0, 'driver': col(r'driver'), 'car': col(r'^car|chassis|constructor|manufacturer|^make|vehicle'), 'entrant': col(r'entrant|team'),
-          'laps': col(r'^laps'), 'time': col(r'time|retire|gap|status'), 'grid': col(r'^grid')}
-    res = {'starters': 0, 'classified': 0}
-    first = True; ncols = len(h)
-    ci['no'] = col(r'^(no\.?|#|number|car no\.?)$'); seen_s, seen_c = set(), set()
-    for r in best['rows']:
+          'laps': col(r'^laps'), 'time': col(r'time|retire|gap|status'), 'grid': col(r'^grid'), 'no': col(r'^(no\.?|#|number|car no\.?)$')}
+    res = {'starters': 0, 'classified': 0, 'has_grid': ci['grid'] is not None}
+    first = True; ncols = len(h); seen_s, seen_c = set(), set()
+    for r in t['rows']:
         if len(r) < 3: continue
-        pos = wk.plain(r[0][1]).strip()
-        pl = pos.lower()
-        if len(r) < ncols - 1 and not re.match(r'^(\d+|ret|dns|dnq|dna|dsq|nc|dnf|wd|dnp|exc?)', pl): continue  # вторая строка общего экипажа
+        pos = wk.plain(r[0][1]).strip(); pl = pos.lower()
+        if len(r) < ncols - 1 and not re.match(r'^(\d+|ret|dns|dnq|dna|dsq|nc|dnf|wd|dnp|exc?)', pl): continue
         if re.match(r'^(dns|dna|dnq|wd|dnp|dnpq|dnc)', pl): continue
+        if not pl: continue
         no = clean(r[ci['no']][1]) if ci['no'] is not None and ci['no'] < len(r) else None
         if no:
             if no not in seen_s: seen_s.add(no); res['starters'] += 1
@@ -142,6 +142,42 @@ def classification(text):
                 return clean(r[i][1]) if i is not None and i < len(r) else None
             res['winner'] = g('driver'); res['car'] = g('car'); res['entrant'] = g('entrant'); res['laps'] = g('laps'); res['time'] = g('time'); res['grid'] = g('grid')
     return res
+
+def _fold(x):
+    import unicodedata
+    x = unicodedata.normalize('NFKD', x or '')
+    return ''.join(c for c in x if not unicodedata.combining(c)).lower()
+
+def classification(text, hint=None, laps=None):
+    """Итоговая таблица гонки: {'winner','car','time','laps','starters','classified','entrant','grid','has_grid','section'}.
+    Если гонка шла заездами (Heat/Final) — берётся таблица раздела Final; если таблиц несколько (классы) —
+    та, где победитель совпадает с победителем из карточки (hint) и/или число кругов — с карточкой (laps)."""
+    import difflib
+    best = None
+    hs = [w for w in re.split(r'[^a-z]+', _fold(hint)) if len(w) > 3] if hint else []
+    for sec, t in _result_tables(text):
+        h = [x.lower() for x in t['head']]; sl = sec.lower()
+        if re.search(r'qualif|practice|grid|entr', sl) and not any(re.match(r'laps', x) for x in h): continue
+        if re.search(r'^heat|repechage|qualif', sl): continue
+        sc = (2 if any(re.match(r'laps', x) for x in h) else 0) + (3 if re.match(r'final', sl) else 1 if re.search(r'classif|result|race', sl) else 0)
+        r = _read(t)
+        if hs and r.get('winner'):
+            ww = re.split(r'[^a-z]+', _fold(r['winner']))
+            if any(difflib.SequenceMatcher(None, a, b).ratio() >= 0.84 for a in hs for b in ww if len(b) > 3): sc += 5
+        if laps and r.get('laps') and r['laps'].isdigit() and int(r['laps']) == laps: sc += 2
+        if best is None or sc > best[0]: best = (sc, sec, r)
+    if not best: return {}
+    res = best[2]; res['section'] = best[1]
+    return res
+
+def heats(text):
+    """Заезды и финал: [{'name','winner','car','laps','time','starters'}] — если в статье есть разделы Heat/Final."""
+    out = []
+    for sec, t in _result_tables(text):
+        if re.match(r'(?i)heat|final|repechage|class\b|semi', sec):
+            r = _read(t)
+            if r.get('winner'): out.append({'name': sec, 'winner': r['winner'], 'car': r.get('car'), 'laps': r.get('laps'), 'time': r.get('time'), 'starters': r['starters']})
+    return out if any(re.match(r'(?i)heat|class', x['name']) for x in out) else []
 
 def infobox_race(text):
     return wk.infobox(text, r'Infobox (?:Grand Prix|motor|sports car|sportscar|WSC|Le Mans)[^|}\n]*')

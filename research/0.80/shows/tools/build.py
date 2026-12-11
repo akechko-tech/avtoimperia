@@ -47,6 +47,16 @@ def lic_of(desc):
         lic = re.sub(r'\s*\|\s*', ' | ', m.group(1).strip())[:90]
     if re.search(r'\{\{\s*Bild-Bundesarchiv|\{\{\s*Bundesarchiv', desc) and not lic:
         lic = 'cc-by-sa-3.0-de (Bundesarchiv)'
+    if not lic:
+        m = re.search(r'\|\s*License\s*=\s*([^\n|}]+)', desc)            # {{Credit line |License = CC-BY-SA-2.0}}
+        if m:
+            lic = m.group(1).strip()
+    if not lic:
+        # лицензия задана особым шаблоном источника ({{Geograph}}, {{LABW}}, {{RalfManteufel}}…): условия — на странице шаблона
+        STD = r'int:|Information|Photograph|Artwork|Creator|en$|de$|fr$|it$|nl$|ru$|ja$|es$|zh|nan$|Object location|Location|Camera location|Credit line|Gallery|original|transferred|Information field|Landesarchiv-bw-image|Check categories|Uncategorized|DEFAULTSORT|Extracted|Image extracted|Retouched|Assessments|QualityImage|Flickr|User|uv$|Taken on|Other date|ISOdate|date|Unknown|anonymous|LangSwitch|Institution|Wikidata|ID-|Kit|other versions|Derived|Detail|mld|Multilingual|Size|Technique|Inscription|Commonscat|Remove|rotate|igen|Convert|Bad|Should|Personality|Trademark|Insignia|FoP|De minimis'
+        cand = [t.strip() for t in re.findall(r'\{\{\s*([^|{}\n:]{2,40})\s*(?:\}\}|\|)', desc) if not re.match(STD, t.strip(), re.I)]
+        if cand:
+            lic = 'шаблон {{%s}} — условия на странице шаблона, не раскрыты' % cand[-1]
     if author and len(author) > 120:
         author = author[:117] + '…'
     return author, lic
@@ -172,7 +182,7 @@ def main():
                 elif k == 'awards':
                     P['awards'] += [dict(a, src=s) for a in v]
                 elif k == 'images':
-                    imgs += [dict(i, src=s) for i in v]
+                    imgs += [dict(i, src=s, _hand=r['_f'].startswith('20-hand'), _cimg=r['_f'].startswith('19-cimg')) for i in v]
                 elif k in ('incidents', 'orders', 'air_display'):
                     P['more'].setdefault(k, [])
                     P['more'][k] += [dict(i, src=s) for i in v]
@@ -223,10 +233,20 @@ def main():
         sp = P['more'].pop('stand_price', None)
         if isinstance(sp, dict):
             P['stand_price'] = sp
+        mn = pick('_month_note')
+        if mn and not P['date']['from'] and P['date'].get('month'):
+            P['more']['month_note'] = mn
         dn = pick('_date_note')
         if dn:
             P['more']['date_note'] = dn
         # снимок: первый из снимков источника, у которого на Commons свободная лицензия (страница файла — из кэша)
+        # порядок: снимок самой выставки (ручные выписки), затем машина, объявленная в месяц выставки этого года, затем прочие
+        EN = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+        smon = int(P['date']['from'][5:7]) if P['date']['from'] else (P['date'].get('month') or 0)
+        def rank(i):
+            w = i.get('what') or ''
+            return (0 if i.get('_hand') else 0.5 if i.get('_cimg') else 1 if smon and ('%s %d' % (EN[smon], y)) in w else 2 if str(y) in w else 3)
+        imgs.sort(key=rank)
         for i in imgs:
             desc = cached_commons(i['commons'])
             cand = {'commons': i['commons'], 'what': i.get('what'), 'license': None, 'author': None, 'src': i['src'], 'checked': desc is not None}
@@ -250,7 +270,7 @@ def main():
             P['in_game'] = False
             P['diff'].append('авиасалона в игре нет')
         elif sm and not (sm <= m + 1 <= (em or sm)):
-            P['diff'].append('месяц: в игре %s, по источнику %s%s' % (MRU[m + 1], MRU[sm], (' — ' + P['date']['from'] if P['date']['from'] else '')))
+            P['diff'].append('месяц: в игре %s, по источнику %s%s%s' % (MRU[m + 1], MRU[sm], (' — ' + P['date']['from'] if P['date']['from'] else ''), (' (слабое свидетельство: ' + P['more']['month_note'] + ')' if P['more'].get('month_note') else '')))
         gk, sv = GV.get(g['venue']), ((P['venue']['name'] or '') + ' ' + (P['venue']['city'] or '')).lower()
         if gk and P['venue']['name'] and gk not in sv:
             P['diff'].append('место: в игре «%s», по источнику %s' % (g['venue'], P['venue']['name']))
@@ -301,8 +321,10 @@ def main():
                 continue
             for r in L:
                 st = r['set']
+                if st.get('_era') or r['_f'].startswith(('18-names', '30-search')) or (h == 'turin' and any((hh, y) in used for hh in ('milan', 'rome'))) or y > 1999:
+                    continue
                 if st.get('held') is False:
-                    f.write('%s\t%d\tвыставки не было (и в игре её нет)\t%s\n' % (h, y, r['src']))
+                    f.write('%s\t%d\tвыставки не было (и в игре её нет)%s\t%s\n' % (h, y, ': ' + st['_why'] if st.get('_why') else '', r['src']))
                 elif st.get('date') or r['add'].get('debuts') or st.get('held'):
                     f.write('%s\t%d\t%s\t%s\n' % (h, y, json.dumps({'date': st.get('date'), 'venue': st.get('venue'), 'debuts': [d['car'] for d in r['add'].get('debuts', [])][:8]}, ensure_ascii=False), r['src']))
     stat = collections.Counter()
@@ -315,6 +337,10 @@ def main():
                 stat['held известно'] += 1
         if P['held'] is False:
             stat['не проводилась'] += 1
+        if P['image'] and (P['image'].get('license') or '').startswith('шаблон'):
+            stat['снимок: лицензия — особый шаблон, проверить'] += 1
+        if P['debuts'] and P['image'] and P['image'].get('license'):
+            stat['с премьерами и снимком'] += 1
         if P['debuts']:
             stat['с премьерами'] += 1; per[P['h']]['с премьерами'] += 1
         if P['facts']:

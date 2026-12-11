@@ -3,7 +3,7 @@
 Источники: en «Monte Carlo Rally» (таблицы победителей), fr «Rallye Monte-Carlo ГГГГ» (1969–1987, 1999),
 en «ГГГГ Monte Carlo Rally» (1949–1951, 1959, 1973, 1975, 1976, 1991–1999), fr «Rallye automobile Monte-Carlo»."""
 import re, json, os
-import r5, mc_fr, mc_de
+import r5, mc_fr, mc_de, mc_pl
 wk = r5.wk
 EN = r5.get('en', 'Monte Carlo Rally')
 MONTHS = {m: i + 1 for i, m in enumerate('January February March April May June July August September October November December'.split())}
@@ -328,6 +328,7 @@ def main():
     k = 'mcrally-1996'
     facts[k]['notes'].append('В 1996 году ралли не входило в чемпионат мира: первый этап чемпионата мира для двухлитровых машин (S3)')
     apply_de(facts)
+    apply_pl(facts)
     # --- чемпионаты по годам (общие статьи S1 en и S4 fr) и частные факты
     for key, f in facts.items():
         if not f.get('held'): continue
@@ -344,6 +345,15 @@ def main():
         if 1961 <= y <= 1964 and not f['rules'].get('winner_by'):
             f['rules']['winner_by_note'] = 'общее описание (S4): с начала 1960-х — скоростные спецучастки, но общий зачёт считали по «индексу» (коэффициент, уравнивающий слабые и мощные машины); зачёт по чистому времени — с середины 1960-х. Формула года в источниках не найдена'
             f['sources']['S4'] = S_FRM
+    for k in ('mcrally-1931', 'mcrally-1932'):
+        f = facts[k]; r = f['result']
+        if r['winner'] and r['winner'].startswith('Large cars:'):
+            r['winner'] = r['winner'].split(':', 1)[1].strip()
+            oc = (r.get('other_classifications') or [{}])[0].get('first', {})
+            m = re.match(r'(Small cars \([^)]*\)):?\s*(.*)', oc.get('crew', ''))
+            f['rules']['classes'] = ['Large cars', m.group(1) if m else 'Small cars']
+            f['rules']['winner_by_note'] = (f['rules'].get('winner_by_note') or '') + ' В %s году два зачёта: большие и малые машины (S1).' % k[-4:]
+            if m: f['prizes'].append({'name': m.group(1), 'to': m.group(2), 'car': oc.get('car'), 'started_from': oc.get('from'), 'by': None, 'src': 'S1'})
     k = 'mcrally-1961'
     facts[k]['rules']['winner_by'] = 'index'; facts[k]['src']['rules'] = 'S4'
     facts[k]['notes'] = facts[k].get('notes', []) + ['1961: лучшее суммарное время показали Рене Траутман и Жан-Клод Ожье (Citroën ID19), но по индексу они только 19-е; первые три места — Panhard PL 17 (S4, S1).']
@@ -356,6 +366,14 @@ def main():
     facts[k]['prizes'].append({'name': 'Coupe des Dames', 'to': 'Simone Louise des Forest', 'by': None, 'src': 'S4'}); facts[k]['sources']['S4'] = S_FRM
     k = 'mcrally-1966'
     facts[k]['prizes'].append({'name': 'Coupe des Dames', 'to': 'после дисквалификации Розмари Смит (Hillman Imp) — в источнике не назван', 'by': None, 'src': 'S1'})
+    k = 'mcrally-1966'
+    facts[k].setdefault('conflict', []).append('место Розмари Смит до дисквалификации: 6-е (S1) против 25-го (S4)')
+    facts[k]['notes'] = facts[k].get('notes', []) + ['По S4 дисквалифицированы три Mini (Мякинен, Аалтонен, Хопкирк — 1–3-е места), две Ford Cortina Lotus (Кларк — 4-й, Сёдерстрём — 8-й) и Hillman Imp Розмари Смит: свет фар не отвечал новым правилам группы 1; Тойвонен на финише был пятым.']
+    facts[k]['sources']['S4'] = S_FRM
+    k = 'mcrally-1969'
+    facts[k]['prizes'].append({'name': 'Rallye Méditerranée — отдельный зачёт для групп 4–6 на том же маршруте и в те же дни (13 экипажей)', 'to': 'Harry Källström / Gunnar Häggbom', 'car': 'Lancia Fulvia', 'note': '2-е место — Jean-Pierre Nicolas / Claude Roure (Alpine A110)', 'by': None, 'src': 'S4'})
+    facts[k]['rules']['formula'] = 'чемпионат Европы 1969 года — только группы 1, 2 и 3; для групп 4, 5, 6 организаторы один раз устроили отдельное «Ралли Средиземноморья» (S4)'
+    facts[k]['sources']['S4'] = S_FRM
     k = 'mcrally-1978'
     facts[k]['prizes'] = [p for p in facts[k]['prizes'] if p.get('name') != 'Coupe des Dames'] + [{'name': 'Coupe des Dames', 'to': 'Michèle Mouton / Françoise Conconi', 'car': 'Lancia Stratos HF', 'note': '7-е место в общем зачёте; третий Кубок дам Мутон', 'by': None, 'src': 'S2'}]
     for key, f in facts.items():
@@ -398,8 +416,11 @@ def apply_de(facts):
                 sch['stage_km'] = o['stage_km']
         if o.get('total_km'):
             route['total_km_de'] = o['total_km']
-            if not route.get('total_km'):
+            tk = route.get('total_km')
+            if not tk:
                 route['total_km'] = o['total_km']
+            elif isinstance(tk, dict) and tk.get('min') and not (tk['min'] * 0.9 <= o['total_km'] <= tk['max'] * 1.1):
+                f.setdefault('conflict', []).append('весь путь: S2 от %s до %s км (с путём сбора, по городу старта) против S5 %s км (что входит — в источнике не сказано)' % (tk['min'], tk['max'], o['total_km']))
         if o.get('stage_list'):
             route['stages'] = o['stage_list']
             days = []
@@ -439,6 +460,67 @@ def apply_de(facts):
     facts[k]['route']['start_cities_s6'] = ['Genf', 'Paris', 'Boulogne-sur-Mer', 'Berlin', 'Wien', 'Brüssel']
     facts[k]['date'] = {'from': '1911-01-21', 'to': None, 'note': 'день старта по S6; день финиша в источниках не назван'}
     facts[k]['src']['date'] = 'S6'
+
+def apply_pl(facts):
+    """Польские статьи года «Rajd Monte Carlo ГГГГ»: дни, число экипажей на старте и финише, первая десятка, этап чемпионата Европы."""
+    from datetime import date
+    for key, f in facts.items():
+        if f.get('held') is False: continue
+        y = int(key.split('-')[1]); title = 'Rajd Monte Carlo %d' % y
+        if not r5.have('pl', title): continue
+        o = mc_pl.parse(y)
+        if not o: continue
+        f['sources']['S7'] = r5.src('pl', title)
+        if o.get('dates'):
+            d2 = {'from': o['dates'][0], 'to': o['dates'][1]}
+            d = f.get('date')
+            if d and d.get('from') and d.get('to') and (d['from'], d['to']) != (d2['from'], d2['to']):
+                f.setdefault('conflict', []).append('date: %s…%s против S7 %s…%s' % (d['from'], d['to'], d2['from'], d2['to']))
+            elif not d or not d.get('to'):
+                if d and d.get('from') and d['from'] != d2['from']:
+                    f.setdefault('conflict', []).append('день старта: %s против S7 %s' % (d['from'], d2['from']))
+                f['date'] = d2; f['src']['date'] = 'S7'
+                a = date(*map(int, d2['from'].split('-'))); b = date(*map(int, d2['to'].split('-')))
+                f['schedule']['days'] = (b - a).days + 1
+        res = f['result']
+        for k_pl, k in (('starters', 'starters'), ('finishers', 'classified')):
+            if o.get(k_pl, '').isdigit():
+                v = int(o[k_pl])
+                if res.get(k) and res[k] != v: f.setdefault('conflict', []).append('%s: %s против S7 %s' % (k, res[k], v))
+                elif not res.get(k): res[k] = v; f['src']['result'] = (f['src'].get('result', '') + '+S7').strip('+')
+        if o.get('top'):
+            w = o['top'][0]
+            if res.get('winner') and w.get('driver') and w['driver'].split()[-1] not in res['winner']:
+                f.setdefault('conflict', []).append('победитель: %s против S7 %s' % (res['winner'], w['driver']))
+            kind = o.get('result_kind')
+            if not res.get('top10'):
+                res['top10_pl'] = o['top']
+                res['top10_pl_unit'] = {'points': 'очки (столбец «Punkty»; меньше — лучше)', 'time': 'время (столбец «Czas»; что именно суммировалось, источник не говорит)'}.get(kind)
+            sure_time = kind == 'time' and y >= 1966       # с 1966 года в таблице — полное время (часы:минуты:секунды)
+            if w.get('result'):
+                if sure_time and not res.get('time'):
+                    res['time'] = w['result']; res['time_note'] = 'по польской таблице (S7), столбец «Czas»'
+                elif kind == 'time':
+                    res['result_pl'] = w['result']
+                    res['result_pl_note'] = 'итог победителя в польской таблице (S7), столбец «Czas»; на полное время в пути не похоже (вероятно, штраф или сумма испытаний) — единица в источнике не названа'
+                elif kind == 'points':
+                    res['points'] = w['result']
+            if kind and not f['rules'].get('winner_by'):
+                if kind == 'points' or sure_time:
+                    f['rules']['winner_by'] = 'penalty-points' if kind == 'points' else 'time'
+                    f['rules']['winner_by_src_note'] = 'по виду итоговой таблицы S7: ' + ('итог в очках, победитель — с наименьшим числом' if kind == 'points' else 'итог — время')
+                    f['src']['rules'] = (f['src'].get('rules', '') + '+S7').strip('+')
+                else:
+                    f['rules']['winner_by_hint'] = 'в таблице S7 итог записан в столбце «Czas» (время), но величины малы (минуты) — способ зачёта года не установлен'
+        if o.get('erc_round') and 1953 <= y <= 1972:
+            ch = f['rules'].get('championship') or ''
+            f['rules']['championship'] = (ch + '; ' if ch else '') + 'Rajdowe Mistrzostwa Europy %d, этап %s (S7)' % (y, o['erc_round'])
+        if o.get('surface'): (f.get('route') or {}).setdefault('surface', o['surface'])
+        for k_pl, k in (('stages', 'stages'), ('stage_km', 'stage_km')):
+            v = o.get(k_pl, '').replace(',', '.')
+            try: v = float(v)
+            except ValueError: v = None
+            if v and not f['schedule'].get(k): f['schedule'][k] = int(v) if k == 'stages' else v
 
 if __name__ == '__main__':
     main()

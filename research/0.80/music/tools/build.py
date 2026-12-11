@@ -35,7 +35,7 @@ def rights(lic, rec_year, comp, comp_year):
 def main():
     out, nf, seen = [], [], set()
     for fn in sorted(os.listdir(D + '/ann')):
-        if not fn.endswith('.tsv') or fn.startswith('excl'): continue
+        if not fn.endswith('.tsv') or fn.startswith(('excl', 'comp', 'styles')): continue
         country = fn[:2]
         for ln, l in enumerate(open(D + '/ann/' + fn, encoding='utf-8'), 1):
             l = l.rstrip('\n')
@@ -45,6 +45,9 @@ def main():
             f, dec, title, comp, cy, perf, ry, kind, lang, genre, ok, why, wsrc, note = [x.strip() for x in c[:14]]
             name = f if f.startswith('File:') else 'File:' + f
             fi = FI.get(name)
+            if not fi and name.endswith('*'):
+                cand = [k for k in FI if k.startswith(name[:-1])]
+                if len(cand) == 1: name = cand[0]; fi = FI[name]
             if not fi or not fi.get('raw_len'):
                 print('!! нет страницы файла:', fn, ln, name[:80]); continue
             if not fi['lic']:
@@ -53,14 +56,18 @@ def main():
                 print('!! файл помечен:', fi['flag'], name[:80]); continue
             if (country, name) in seen: continue
             seen.add((country, name))
-            trad = dec in ('trad', 'nd')
-            decade = None if trad else int(dec)
+            trad = dec in ('trad', 'nd', 'old')
+            decade = 1890 if dec == 'old' else (None if trad else int(dec))
             comp_year = int(cy) if cy.isdigit() else None
             rec_year = int(ry) if ry.isdigit() else (ry or None)
             ci = None
+            mlife = re.search(r'\s*\[(\d{4}|\?)[–-](\d{4})\]', comp)
+            if mlife:
+                comp = (comp[:mlife.start()] + comp[mlife.end():]).strip()
+                ci = {'born': int(mlife.group(1)) if mlife.group(1) != '?' else None, 'died': int(mlife.group(2)), 'from': 'страница файла или статья из sources'}
             comp_name = comp or None
             for k in [comp] + re.findall(r'\(([^)]+)\)', comp):
-                if k in COMP: ci = COMP[k]; break
+                if k in COMP and COMP[k].get('died'): ci = COMP[k]; break
             srcs = [{'url': fi['page'], 'lang': 'commons', 'title': name, 'fetched': fi.get('fetched'), 'fields': 'license, author_credit, performer, rec_year, description'},
                     {'url': 'https://commons.wikimedia.org/w/index.php?search=' + urllib.parse.quote(name[5:]) + '&ns6=1', 'lang': 'commons', 'title': 'результат поиска Commons (data-durationhint)', 'fetched': fi.get('fetched'), 'fields': 'duration_s'}]
             for w in [x for x in wsrc.split(';') if ':' in x]:
@@ -69,7 +76,7 @@ def main():
                     s = mu.src(lg, t); s['fields'] = 'composer, year, composer life'; srcs.append(s)
                 else:
                     nf.append((country + '|' + name, 'статья-источник', lg + ':' + t + ' — статья не загружена или не существует'))
-            rec = {'country': country, 'decade': decade, 'fit': ('trad' if dec == 'trad' else 'undated' if dec == 'nd' else None),
+            rec = {'country': country, 'decade': decade, 'fit': ('trad' if dec == 'trad' else 'undated' if dec == 'nd' else 'older' if dec == 'old' else None),
                    'title': {'orig': title, 'ru': None},
                    'composer': comp_name, 'composer_life': ([ci.get('born'), ci.get('died')] if ci else None),
                    'year': comp_year, 'traditional': cy == 'trad',

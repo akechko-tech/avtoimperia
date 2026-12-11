@@ -24,20 +24,20 @@ def sid(lang, title):
     return lang + ':' + title
 
 
-def search_url(lang, q, n):
+def search_url(lang, q, n, ns=0):
     """Тот же адрес, что строит wk.search (для чтения страницы поиска из общего кэша)."""
-    return 'https://' + wk._host(lang) + '/w/index.php?' + urllib.parse.urlencode({'search': q, 'ns0': '1', 'fulltext': '1', 'limit': str(n)})
+    return 'https://' + wk._host(lang) + '/w/index.php?' + urllib.parse.urlencode({'search': q, 'ns%d' % ns: '1', 'fulltext': '1', 'limit': str(n)})
 
 
-def search_hits(lang, q, n=60, net=True):
+def search_hits(lang, q, n=60, net=True, ns=0):
     """[(название, текст выдержки)] со страницы поиска. net=False — только из кэша."""
     import hashlib, html
-    u = search_url(lang, q, n)
+    u = search_url(lang, q, n, ns)
     key = os.path.join(wk.CACHE, hashlib.sha1(u.encode()).hexdigest())
     if not os.path.exists(key + '.txt'):
         if not net:
             return None
-        wk.search(lang, q, n)
+        wk.search(lang, q, n, ns)
         if not os.path.exists(key + '.txt'):
             return None
     h = open(key + '.txt', encoding='utf-8').read()

@@ -1,198 +1,198 @@
 {"h": "paris", "year": 1898, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "date": {"from": "1898-06-13", "to": "1898-07-03"}, "name": {"orig": "Exposition Internationale d'Automobiles", "ru": null}, "venue": {"name": "Jardin des Tuileries", "city": "Paris", "country": "FR"}, "organizer": "Automobile Club de France", "visitors": 140000, "exhibitors": 269, "vehicles": 232, "car_makers": 77}, "add": {"facts": ["Первая в мире международная выставка автомобилей — в саду Тюильри, по почину Автомобильного клуба Франции.", "К показу допускали только машины, своим ходом одолевшие путь Париж — Версаль — Париж, около сорока километров.", "232 машины, 269 участников, из них 77 заводов — Peugeot, Panhard & Levassor, Benz, Daimler; 140 тысяч посетителей."]}}
 {"h": "paris", "year": 1899, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "venue": {"name": "Jardin des Tuileries", "city": "Paris", "country": "FR"}, "exhibitors": 405}, "add": {"facts": ["Вторая выставка в саду Тюильри: участников уже 405."]}}
 {"h": "paris", "year": 1901, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "name": {"orig": "Exposition internationale de l'automobile, du cycle et des sports", "ru": null}, "_slot": "a"}, "add": {"facts": ["Третья выставка прошла не в июне 1900 года, а в начале 1901-го: в 1900 году Париж был занят Всемирной выставкой.", "Салон впервые разместился в Гран-Пале и получил имя Международной выставки автомобиля, велосипеда и спорта; показывали и лодки, и аэростаты."]}}
-{"h": "paris", "year": 1901, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1902, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1903, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1904, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1905, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1906, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1907, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1908, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1909, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1910, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1911, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1912, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1913, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1914, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1915, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1916, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1917, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1918, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1919, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1920, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1921, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1922, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1923, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1924, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1925, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1926, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1927, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1928, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1929, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1930, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1931, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1932, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1933, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1934, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1935, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1936, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1937, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1938, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1939, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1940, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1941, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1942, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1943, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1944, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1945, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1946, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1947, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1948, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1949, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1950, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1951, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1952, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1953, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1954, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1955, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1956, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1957, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1958, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1959, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1960, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1961, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1962, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1963, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1964, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1965, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1966, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1967, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1968, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1969, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1970, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1971, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1972, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1973, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1974, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1975, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1976, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1977, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1978, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1979, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1980, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1981, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1982, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1983, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1984, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1985, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1986, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1987, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1988, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1989, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1990, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1991, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1992, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1993, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1994, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1995, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1996, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1997, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1998, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}}, "add": {}}
-{"h": "paris", "year": 1899, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1900, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1901, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1902, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1903, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1904, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1905, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1906, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1907, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1908, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1909, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1910, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1911, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1912, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1913, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)"}, "add": {}}
-{"h": "paris", "year": 1919, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1920, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1921, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1922, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1923, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1924, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1925, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1926, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1927, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1928, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1929, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1930, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1931, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1932, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1933, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1934, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1935, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1936, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1937, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1938, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1939, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1940, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1941, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1942, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1943, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1944, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1945, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1946, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1947, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1948, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1949, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1950, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1951, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1952, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1953, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1954, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1955, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1956, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1957, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet"}, "add": {}}
-{"h": "paris", "year": 1958, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard"}, "add": {}}
-{"h": "paris", "year": 1959, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard"}, "add": {}}
-{"h": "paris", "year": 1960, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard"}, "add": {}}
-{"h": "paris", "year": 1961, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard"}, "add": {}}
-{"h": "paris", "year": 1962, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard"}, "add": {}}
-{"h": "paris", "year": 1963, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard"}, "add": {}}
-{"h": "paris", "year": 1964, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard"}, "add": {}}
-{"h": "paris", "year": 1965, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard"}, "add": {}}
-{"h": "paris", "year": 1966, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard"}, "add": {}}
-{"h": "paris", "year": 1967, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1968, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1969, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1970, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1971, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1972, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1973, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1974, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1975, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1976, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1977, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1978, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1979, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1980, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1981, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1982, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1983, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1984, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1985, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1986, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1987, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1988, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard"}, "add": {}}
-{"h": "paris", "year": 1990, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)"}, "add": {}}
-{"h": "paris", "year": 1991, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)"}, "add": {}}
-{"h": "paris", "year": 1992, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)"}, "add": {}}
-{"h": "paris", "year": 1993, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)"}, "add": {}}
-{"h": "paris", "year": 1994, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)"}, "add": {}}
-{"h": "paris", "year": 1995, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)"}, "add": {}}
-{"h": "paris", "year": 1996, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)"}, "add": {}}
-{"h": "paris", "year": 1997, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)"}, "add": {}}
-{"h": "paris", "year": 1998, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)"}, "add": {}}
+{"h": "paris", "year": 1901, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1902, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1903, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1904, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1905, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1906, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1907, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1908, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1909, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1910, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1911, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1912, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1913, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1914, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1915, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1916, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1917, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1918, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1919, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1920, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1921, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1922, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1923, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1924, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1925, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1926, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1927, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1928, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1929, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1930, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1931, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1932, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1933, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1934, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1935, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1936, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1937, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1938, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1939, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1940, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1941, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1942, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1943, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1944, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1945, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1946, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1947, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1948, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1949, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1950, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1951, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1952, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1953, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1954, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1955, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1956, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1957, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1958, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1959, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1960, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1961, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Grand Palais", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1962, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1963, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1964, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1965, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1966, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1967, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1968, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1969, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1970, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1971, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1972, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1973, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1974, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1975, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1976, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1977, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1978, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1979, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1980, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1981, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1982, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1983, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1984, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1985, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1986, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1987, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1988, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1989, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1990, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1991, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1992, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1993, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1994, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1995, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1996, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1997, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1998, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"venue": {"name": "Parc des expositions de la porte de Versailles", "city": "Paris", "country": "FR"}, "_era": true}, "add": {}}
+{"h": "paris", "year": 1899, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1900, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1901, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1902, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1903, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1904, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1905, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1906, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1907, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1908, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1909, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1910, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1911, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1912, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1913, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "Automobile Club de France (président: baron Étienne van Zuylen van Nyevelt)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1919, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1920, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1921, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1922, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1923, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1924, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1925, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1926, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1927, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1928, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1929, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1930, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1931, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1932, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1933, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1934, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1935, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1936, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1937, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1938, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1939, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1940, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1941, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1942, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1943, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1944, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1945, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1946, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1947, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1948, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1949, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1950, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1951, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1952, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1953, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1954, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1955, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1956, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1957, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Charles Petiet", "_era": true}, "add": {}}
+{"h": "paris", "year": 1958, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1959, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1960, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1961, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1962, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1963, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1964, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1965, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1966, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Paul Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1967, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1968, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1969, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1970, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1971, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1972, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1973, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1974, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1975, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1976, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1977, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1978, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1979, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1980, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1981, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1982, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1983, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1984, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1985, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1986, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1987, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1988, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"president": "Jean Panhard", "_era": true}, "add": {}}
+{"h": "paris", "year": 1990, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1991, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1992, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1993, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1994, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1995, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1996, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1997, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)", "_era": true}, "add": {}}
+{"h": "paris", "year": 1998, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"organizer": "AMC Promotion (Auto Moto Cycle Promotion)", "president": "Thierry Hesse (commissaire général)", "_era": true}, "add": {}}
 {"h": "paris", "year": 1902, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"visitors_about": 230000}, "add": {"facts": ["Посетителей — около 230 тысяч."]}}
 {"h": "paris", "year": 1908, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {}, "add": {"facts": ["24 декабря президент республики открыл в Гран-Пале первую выставку, соединённую с воздухоплавательной; по другому источнику, это была отдельная выставка грузовиков, аэростатов, самолётов и лодок, а легковые показывали с 28 ноября по 13 декабря."]}}
 {"h": "paris", "year": 1911, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"held": false, "_why": "по таблице салонов: 12-й — 3–18 декабря 1910 года, 13-й — 7–22 декабря 1912 года; салона 1911 года в счёте нет (вывод из нумерации источника)"}, "add": {}}
@@ -234,15 +234,15 @@
 {"h": "paris", "year": 1990, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"visitors": 945421}, "add": {"facts": ["Устроителем выставки стало общество AMC Promotion; посетителей — 945 421."]}}
 {"h": "paris", "year": 1992, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {}, "add": {"facts": ["Renault показал Twingo."]}}
 {"h": "paris", "year": 1998, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"date": {"from": "1998-10-01", "to": "1998-10-10"}, "visitors_about": 1207000, "area_m2": {"exhibits": 250000}}, "add": {"facts": ["Столетие Парижского салона: 250 тысяч квадратных метров выставки, 1 207 000 посетителей."]}}
-{"h": "paris", "year": 1978, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1980, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1982, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1984, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1986, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1988, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1990, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1992, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1994, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1996, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "paris", "year": 1998, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам"}, "add": {}}
-{"h": "expo", "year": 1900, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "name": {"orig": "Exposition universelle de 1900", "ru": null}, "date": {"from": "1900-04-15", "to": "1900-11-12"}, "venue": {"name": null, "city": "Paris", "country": "FR"}}, "add": {"facts": ["Автомобильного салона в 1900 году не было: Париж принимал Всемирную выставку (по fr-статье о салоне — с 15 апреля по 12 ноября), к ней построили Гран-Пале; третий салон перенесли на начало 1901 года."], "diff": ["факт игры «14 апреля — 12 ноября»: по fr-статье о Парижском салоне Всемирная выставка шла с 15 апреля по 12 ноября; автомобильные конкурсы в Венсенне в прочитанных источниках не описаны"]}}
+{"h": "paris", "year": 1978, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1980, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1982, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1984, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1986, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1988, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1990, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1992, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1994, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1996, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "paris", "year": 1998, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "_rule": "с 1977 года салон проходит раз в два года, по чётным годам", "_era": true}, "add": {}}
+{"h": "expo", "year": 1900, "kind": "show", "src": "fr:Mondial de l'automobile de Paris", "set": {"held": true, "name": {"orig": "Exposition universelle de 1900", "ru": null}, "date": {"from": "1900-04-15", "to": "1900-11-12"}}, "add": {"facts": ["Автомобильного салона в 1900 году не было: Париж принимал Всемирную выставку (по fr-статье о салоне — с 15 апреля по 12 ноября), к ней построили Гран-Пале; третий салон перенесли на начало 1901 года."], "diff": ["факт игры «14 апреля — 12 ноября»: по fr-статье о Парижском салоне Всемирная выставка шла с 15 апреля по 12 ноября; автомобильные конкурсы в Венсенне в прочитанных источниках не описаны"]}}

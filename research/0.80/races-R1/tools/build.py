@@ -3,7 +3,7 @@
 Запуск: python3 build.py. Пересобирает файлы целиком — данные берутся из кэша, поэтому перезапуск безопасен."""
 import collections, csv, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pages, parse, season, titles, tables_hand as H
+import pages, parse, season, titles, frparse, tables_hand as H
 
 ROOT = pages.ROOT
 MON = ['', 'январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
@@ -30,6 +30,51 @@ def fmt_date(d):
 
 
 SEASON_CACHE = {}
+RU_CACHE = {}
+
+
+def _ru_links(x, t, d):
+    pat = re.escape(t).replace('\\ ', r'[\s_]+') + r'[\s_]+(\d{4})[\s_]+года'
+    for m in re.finditer(r'\[\[(' + pat + r')\s*[|\]]', x):
+        d.setdefault(int(m.group(2)), re.sub(r'[\s_]+', ' ', m.group(1)))
+
+
+def _ru_tpl(x, t, d):
+    # {{отчет о ГП|1950|Швейцарии}} — шаблон статьи сезона, который даёт ссылку на «Гран-при Швейцарии 1950 года»
+    gen = t.split(' ', 1)[1]
+    for m in re.finditer(r'\{\{отч[её]т о ГП\|\s*(\d{4})\s*\|\s*' + re.escape(gen) + r'\s*\}\}', x, re.I):
+        d.setdefault(int(m.group(1)), '%s %s года' % (t, m.group(1)))
+
+
+def ru_name(r):
+    """Русское название статьи о заезде — ссылка вида «Гран-при Монако 1955 года» в русском разделе:
+    в обзорной статье о Гран-при («Гран-при Монако») или в статье сезона («Формула-1 в сезоне 1955»)."""
+    t = titles.GP_RU[r['id']]
+    y = int(r['year'])
+    if t not in RU_CACHE:
+        RU_CACHE[t] = ({}, None)
+        if pages.cached('ru', t):
+            x, s = pages.get('ru', t)
+            if x:
+                d = {}
+                _ru_links(x, t, d)
+                RU_CACHE[t] = (d, s)
+    d, s = RU_CACHE[t]
+    if y in d:
+        return d[y], s
+    ts = 'Формула-1 в сезоне %d' % y
+    if ('S', ts) not in RU_CACHE:
+        RU_CACHE[('S', ts)] = ('', None)
+        if pages.cached('ru', ts):
+            RU_CACHE[('S', ts)] = pages.get('ru', ts)
+    x, s = RU_CACHE[('S', ts)]
+    if x:
+        d2 = {}
+        _ru_links(x, t, d2)
+        _ru_tpl(x, t, d2)
+        if y in d2:
+            return d2[y], s
+    return None, None
 
 
 def season_data(year):
@@ -104,6 +149,8 @@ def build(r, circ):
         v['type'] = art.get('course')
         if art.get('image'):
             v['map'] = 'File:' + re.sub(r'^(?:File:|Image:)', '', art['image']).replace('_', ' ').replace('%C3%BC', 'ü')
+            if pages.cached('commons', v['map']):
+                v['map_on_commons'] = bool(pages.get('commons', v['map'])[0])
         P['src']['venue'] = 'S1'
     if cal and not v['name']:
         v['name'] = cal['circuit'].split(',')[0].strip()
@@ -133,7 +180,7 @@ def build(r, circ):
         if lay and not lay['derived']:
             v['variant'] = lay['variant']
             P['src']['venue.variant'] = addsrc('S5', c['src'])
-            if lay.get('lap_km') and v['lap_km'] and abs(lay['lap_km'] - v['lap_km']) > 0.0005:
+            if lay.get('lap_km') and v['lap_km'] and abs(lay['lap_km'] - v['lap_km']) > 0.005:
                 P['notes'].append('длина круга: в статье о гонке %s км, в карточке статьи о трассе для варианта «%s» — %s км' % (v['lap_km'], lay['variant'], lay['lap_km']))
     P['venue'] = v
     # --- старт, распорядок
@@ -174,7 +221,7 @@ def build(r, circ):
         wc = False
     rules = {'winner_by': 'time', 'formula': None, 'classes': None, 'championship': None, 'points': None, 'best_results': None, 'team_scoring': None}
     f = H.formula(key, year, lead)
-    if f is None and wc and not art:
+    if f is None and wc:
         # статьи о гонке ещё нет, но гонка стоит в календаре чемпионата мира Формулы-1 (статья сезона)
         f = H.formula(key, year, 'was a Formula One')
         if f:
@@ -205,6 +252,8 @@ def build(r, circ):
          'pole': None, 'pole_time': None, 'fastest_lap': None, 'fastest_lap_time': None, 'second': None, 'third': None}
     if art:
         R['winner'] = (res or {}).get('winner') or art.get('first')
+        if art.get('first') and R['winner'] and R['winner'].split(' / ')[0] in art['first'] and len(art['first']) > len(R['winner']):
+            R['winner'] = art['first']  # общая машина: в карточке названы оба гонщика, в таблице второй стоит отдельной строкой
         R['car'] = (res or {}).get('constructor') or art.get('first_team')
         R['time'] = (res or {}).get('time')
         if res:
@@ -224,13 +273,19 @@ def build(r, circ):
         if sres and sres.get('winner') and R['winner'] and sres['winner'].split(' / ')[0].split()[-1] not in R['winner']:
             P['notes'].append('conflict: победитель в статье сезона — %s, в статье гонки — %s' % (sres['winner'], R['winner']))
         s = secs(R['time'])
-        if s and v['dist_km'] and v['laps'] and str((res or {}).get('laps')) == str(v['laps']):
+        consistent = True
+        if v['dist_km'] and v['laps'] and v['lap_km'] and abs(v['laps'] * v['lap_km'] - v['dist_km']) / v['dist_km'] > 0.01:
+            consistent = False
+            P['notes'].append('conflict: в карточке статьи круги × длина круга = %.3f км, а дистанция названа %s км — сверить' % (v['laps'] * v['lap_km'], v['dist_km']))
+        if res and str(res.get('laps') or '').isdigit() and v['laps'] and int(res['laps']) != v['laps']:
+            P['notes'].append('conflict: в карточке статьи %s кругов, в таблице гонки у победителя %s' % (v['laps'], res['laps']))
+        if s and v['dist_km'] and v['laps'] and str((res or {}).get('laps')) == str(v['laps']) and consistent:
             R['avg_kmh_calc'] = round(v['dist_km'] / s * 3600, 2)
     elif sres:
         R['winner'], R['car'], R['pole'], R['fastest_lap'] = sres['winner'], sres['constructor'], sres['pole'], sres['fastest']
         P['src']['result'] = 'S2'
-    if sd and R['winner'] and not R['car_model']:
-        ch = season.chassis(sd['text'], R['winner'], R['car'])
+    if sd and cal and R['winner'] and not R['car_model']:
+        ch = season.chassis(sd['text'], R['winner'], R['car'], rnd[0] if (rnd and cal) else None)
         if len(ch) == 1 and ' / ' not in ch[0]['chassis'] and ch[0]['chassis']:
             R['car_model'] = '%s %s' % (ch[0]['constructor'].split('-')[0], ch[0]['chassis'])
             R['engine'] = ch[0]['engine'] or None
@@ -246,8 +301,68 @@ def build(r, circ):
         P['attendance'] = art['attendance']
     if art and art.get('description'):
         P['notes'].append('в карточке статьи: ' + art['description'])
-    # --- ручные дополнения (prizes, ru, старт и пр.)
+    # --- русское название
+    rn, rs_ = ru_name(r)
+    if rn:
+        P['name']['ru'] = rn
+        P['src']['name.ru'] = addsrc('S7', rs_)
+    # --- французская статья: средняя скорость, погода, модель и шасси, час старта
+    tf = titles.title_fr(r)
+    if pages.cached('fr', tf):
+        xf, sf = pages.get('fr', tf)
+        fr = frparse.parse_fr(xf, R['winner']) if xf else {}
+        if fr:
+            addsrc('S8', sf)
+            P['name']['fr'] = sf['title']
+            if fr.get('avg_kmh'):
+                R['avg_kmh'] = fr['avg_kmh']
+                P['src']['result.avg_kmh'] = 'S8'
+            if fr.get('time'):
+                R['time_fr'] = fr['time']
+                s1 = secs(R['time'])
+                if s1 and fr.get('secs') and abs(s1 - fr['secs']) >= 0.05:
+                    P['notes'].append('conflict: время победителя — en %s, fr %s' % (R['time'], fr['time']))
+                if not R['time']:
+                    R['time'] = fr['time']
+                    P['src']['result.time'] = 'S8'
+            for k, nm in (('laps', 'кругов'), ('lap_km', 'длина круга, км'), ('dist_km', 'дистанция, км')):
+                a, c2 = v.get(k), fr.get(k)
+                if a is not None and c2 is not None and abs(a - c2) > (0.5 if k == 'laps' else 0.011 if k == 'lap_km' else 0.6):
+                    P['notes'].append('conflict: %s — en %s, fr %s' % (nm, a, ('%g' % c2)))
+                if a is None and c2 is not None:
+                    v[k] = int(c2) if k == 'laps' else c2
+                    P['src']['venue.' + k] = 'S8'
+                    P['notes'].append('%s взято из fr-статьи (в en-карточке нет)' % nm)
+            if fr.get('meteo') or fr.get('meteo_text'):
+                wf = fr.get('meteo') or ('по тексту: «%s»' % fr['meteo_text'])
+                if not P['weather']:
+                    P['weather'] = wf
+                    P['src']['weather'] = 'S8'
+                else:
+                    P['weather_fr'] = wf
+            e = fr.get('entry')
+            if e and e.get('model'):
+                if not R['car_model']:
+                    R['car_model'] = e['model']
+                    P['src']['result.car_model'] = 'S8'
+                elif not (set(re.findall(r'[A-Za-z/\-]*\d[\w/\-]*', R['car_model'])) & set(re.findall(r'[A-Za-z/\-]*\d[\w/\-]*', e['model']))):
+                    P['notes'].append('conflict: модель машины победителя — %s (en), %s (fr, таблица заявок)' % (R['car_model'], e['model']))
+                    R['car_model_fr'] = e['model']
+                R['chassis_no'] = e.get('chassis_no') or None
+                R['tyres'] = e.get('tyres') or None
+                if not R['engine'] and e.get('engine'):
+                    R['engine'] = e['engine']
+            if fr.get('start_time') and not P['start']['first_time']:
+                P['start']['first_time'] = fr['start_time']
+                P['start']['first_time_quote'] = fr['start_quote']
+                P['src']['start.first_time'] = 'S8'
+    # --- ручные дополнения (prizes, старт и пр.)
     H.patch(P, addsrc)
+    # время суток: только там, где источник называет час старта
+    mt = re.match(r'^(\d{1,2}):(\d{2})', P['start'].get('first_time') or '')
+    if mt and 8 <= int(mt.group(1)) <= 17:
+        P['schedule']['night'] = False
+        P['src']['schedule.night'] = P['src'].get('start.first_time')
     # --- сверка с игрой
     G = P['game']
     if P['date']:
@@ -265,6 +380,9 @@ def build(r, circ):
             P['diff'].append('в игре победитель «%s», в истории — %s (%s)' % (G['winner'], R['winner'], R['car']))
     if wc is False:
         P['diff'].append('в истории гонка этого года не входила в чемпионат мира (%s)' % (rules['formula'] or typ or 'см. notes'))
+    # расхождения источников — отдельным списком
+    P['conflict'] = [n[len('conflict: '):] for n in P['notes'] if n.startswith('conflict: ')]
+    P['notes'] = [n for n in P['notes'] if not n.startswith('conflict: ')]
     # --- чего нет
     miss = []
     if not P['name']['orig']: miss.append('name.orig')
@@ -316,6 +434,8 @@ def main():
           'core_complete': sum(1 for P in out if not any(m in core or m == 'all' for m in P['missing'])),
           'fully_complete': sum(1 for P in out if not P['missing']),
           'with_diff': sum(1 for P in out if P['diff']),
+          'with_conflict': sum(1 for P in out if P.get('conflict')),
+          'with_fr_article': sum(1 for P in out if 'S8' in P['sources']),
           'missing_by_field': dict(c.most_common()),
           'pending_race_articles': [titles.title(r) for r in rs if not pages.cached('en', titles.title(r))],
           'pending_seasons': sorted({titles.season_title(r['year']) for r in rs if not pages.cached('en', titles.season_title(r['year']))}),

@@ -7,11 +7,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import indy, wt, common as C, wk
 
 def variant(y):
-    if y <= 1961:
-        s = 'прямоугольный овал 2,5 мили, 4 поворота с уклоном 9°12′; покрытие — кирпич (уложен в 1909 году)'
-        if y >= 1936: s += '; после гибели 15 человек в 1931–1935 годах часть трассы перекрыта асфальтом, в 1935–1936 годах убрана внутренняя стена в поворотах и переставлена внешняя'
-        return s
-    return 'прямоугольный овал 2,5 мили, 4 поворота с уклоном 9°12′; с октября 1961 года весь круг под асфальтом, кроме полосы кирпича шириной три фута на линии старта — финиша'
+    """Вариант овала по годам (те же границы, что в circuits.jsonl; источники — статьи годов 1936, 1938, 1956, 1961, 1974, 1977, 1989, 1993, 1996 и статья о трассе)."""
+    base = 'прямоугольный овал 2,5 мили, 4 поворота с уклоном 9°12′; '
+    if y <= 1935: return base + '1911–1935: весь круг — кирпич 1909 года'
+    if y <= 1937: return base + '1936–1937: кирпич, отдельные участки под асфальтом; внутренняя стена местами убрана, внешние наклонены внутрь'
+    if y <= 1955: return base + '1938–1955: все четыре поворота под асфальтом, кирпич только на двух прямых'
+    if y <= 1961: return base + '1956–1961: почти весь круг под асфальтом, около 600 ярдов кирпича на главной прямой' + ('; с 1957 года пит-лейн отделён стеной' if y >= 1957 else '')
+    if y <= 1973: return base + '1962–1973: весь круг под асфальтом, кроме «ярда кирпича» на линии старта — финиша'
+    if y <= 1976: return base + '1974–1976: асфальт; пит-лейн расширен и удлинён к северу на 856 футов, стена у въезда отодвинута'
+    if y <= 1988: return base + '1977–1988: весь круг заново заасфальтирован летом 1976 года'
+    if y <= 1992: return base + '1989–1992: новый асфальт (лето 1988 года), ровный «фартук» у внутренней кромки за белой линией'
+    if y <= 1995: return base + '1993–1995: вместо «фартука» — отдельная полоса разгона; предел 100 миль/ч на пит-лейне'
+    return base + '1996–1999: новый асфальт перед гонкой 1996 года'
 
 # (текст, источник) — формула двигателя и машины
 F = {}
@@ -42,7 +49,7 @@ F[1988] = ('турбомоторы: давление наддува снижен
 F[1990] = ('шасси 1989 года и старше обязаны нести «диффузор», уменьшающий глубину тоннелей граунд-эффекта на 2 дюйма', 'S1')
 F[1994] = ('турбомоторы: четырёхвальные V8 — наддув 45 дюймов рт. ст.; штанговым («stock block») моторам USAC давал больший объём (209 куб. дюймов) и наддув 55 дюймов рт. ст.', 'S1')
 F[1995] = ('турбомоторы: специально построенным штанговым моторам 209 куб. дюймов наддув урезан до 48 дюймов рт. ст. (на 1996 год они запрещены)', 'S1')
-F[1996] = ('последний год турбоформулы (машины и моторы прежнего образца; четырёхвальные V8 2,65 л)', 'S1')
+F[1996] = ('последний год турбоформулы, державшейся в гонке с конца 1960-х годов', 'S1')
 F[1997] = ('новая формула IRL: атмосферные серийные по происхождению моторы V8 4,0 л с 32 клапанами (Oldsmobile Aurora, Nissan Infiniti), турбонаддув запрещён; новые шасси', 'S1')
 F[1998] = ('формула IRL с 1997 года: атмосферные моторы (в статье года — «самый быстрый круг с введения атмосферной формулы в 1997 году»)', 'S1')
 
@@ -90,13 +97,51 @@ W = {
  1970: 'утром короткая задержка из-за дождя; все 500 миль пройдены в тот же день',
  1973: 'гонка назначена на понедельник 28 мая; из-за дождей и аварий её завершили только в среду 30 мая и остановили дождём после 133 кругов',
  1975: 'на 174-м круге (435 миль) хлынул ливень — гонку сразу остановили',
- 1976: 'утром голубое небо, около 60–70 °F (16–21 °C); потом дождь — гонку остановили после 102 кругов, самая короткая в истории',
+ 1976: 'утром голубое небо, около 60–70 °F (16–21 °C); потом дождь — гонку остановили после 102 кругов',
  1977: 'жаркий день',
  1984: 'прохладно и ясно, 60–70 °F (16–21 °C); на последних 30 кругах морось, сильный дождь не начался',
  1985: 'солнечно и тепло',
+ 1986: 'гонку, назначенную на воскресенье 25 мая, дважды смыл дождь (25 и 26 мая); её перенесли на следующие выходные и провели в субботу 31 мая',
  1990: 'накануне дождь; в день гонки солнечно и тепло',
+ 1997: 'дождь: гонку перенесли с воскресенья 25 мая на понедельник 26 мая, остановили и закончили во вторник 27 мая',
  1991: 'утренний дождь задержал старт примерно на 55 минут; дальше без перерывов',
  1992: 'холодно: утром 48 °F (9 °C), ветер порывами до 23 миль/ч; накануне вечером морось',
+}
+
+_ROY = None
+def rookies():
+    """Rookie of the Year по списку (en, «Indianapolis 500 Rookie of the Year»): год -> [(имя, машина, место)]."""
+    global _ROY
+    if _ROY is not None: return _ROY
+    _ROY = {}
+    t = indy.cached('en', 'Indianapolis 500 Rookie of the Year')
+    if not t: return _ROY
+    for tb in wt.tables(t):
+        if tb['header'] and tb['header'][0] == 'Year' and len(tb['header']) > 8 and tb['header'][1].startswith('Winner(s)'):
+            for r in tb['rows']:
+                c = [wk.plain(x) for x in r]
+                m = re.match(r'(\d{4})', c[0])
+                if not m or len(c) < 8: continue
+                nm = re.findall(r'sortname\|([^|}]+)\|([^|}]+)', r[1])
+                name = ' '.join(nm[0]) if nm else re.sub(r'\{\{.*?\}\}', '', c[1]).strip()
+                _ROY.setdefault(int(m.group(1)), []).append((name, c[4], c[7]))
+    return _ROY
+
+# час старта — только там, где его называет статья года
+START = {
+ 1911: (None, 'организаторы рассчитали «окно» гонки с 10 утра до вечера — отсюда и дистанция в 500 миль'),
+ 1916: ('13:30', 'старт перенесён с 10:00 на 13:30 (вместе с сокращением дистанции до 300 миль)'),
+ 1919: ('11:00', 'старт назначен на 11:00 по местному времени'),
+ 1928: ('10:00', 'старт назначен на 10:00; дан вовремя, несмотря на угрозу дождя'),
+ 1931: (None, 'старт назначен на 10:00, из-за дождя задержан на два часа'),
+ 1932: ('10:00', None),
+ 1953: (None, 'команда запускать моторы — в 10:54'),
+ 1956: (None, 'команда запускать моторы — в 10:56'),
+ 1967: ('11:00', 'старт вовремя, в 11:00 EST; после остановки дождём гонку возобновили на следующий день в 10:00'),
+ 1976: (None, 'команда запускать моторы — в 10:53'),
+ 1991: (None, 'из-за утреннего дождя старт задержан на 55 минут; команда запускать моторы — в 11:46'),
+ 1992: (None, 'команда запускать моторы — в 10:51'),
+ 1994: (None, 'команда запускать моторы — вовремя, в 10:52'),
 }
 
 def champ(y, a):
@@ -125,7 +170,7 @@ def fastest(y, t, a):
                 for r in tb['rows']:
                     if re.search(r'\{\{(?:ref|note)', r[-1], re.I):
                         n = re.sub(r'\{\{.*?\}\}', '', r[di]); n = wk.plain(n).split(';')[0]
-                        n = re.sub(r'^(USA|United States)\s+', '', n).strip()
+                        n = re.sub(r'^(USA|United States)\s+', '', n).strip(' ✝†')
                         return n + ' (очко чемпионата мира за лучший круг в лидерах; время в статье не названо)'
     return None
 
@@ -154,6 +199,23 @@ def apply(p, y, a, t):
         for k in ('pole', 'most_laps_led', 'fastest_qualifier', 'rookie_of_year'):
             if r.get(k): r[k] = strip_cc(r[k])
         r['winner_ib'] = None; r.pop('winner_ib')
+    # русское название — если в русском разделе есть статья года
+    ru_t = '500 миль Индианаполиса %d' % y
+    ru = indy.cached('ru', ru_t)
+    if ru:
+        p['name']['ru'] = ru_t; S['Sru'] = C.src('ru', ru_t); p['src']['name.ru'] = 'Sru'
+        T = wk.templates(ru, r'Гран-при Формулы-1')
+        f = {k: re.sub(r'\{\{.*?\}\}', '', v).strip() for k, v in (T[0][1] if T else {}).items()}
+        f = {k: wk.plain(v) for k, v in f.items()}
+        on = re.search(r'lang-en\|([^}]+)\}\}', (T[0][1].get('оригинальное название', '') if T else ''))
+        if on: p['name']['orig_alt'] = on.group(1).strip() + ' (так в карточке русской статьи)'
+        if f.get('best_lap'):
+            fl = f['best_lap'] + (', ' + f['best_lap_time'] if f.get('best_lap_time') else '') + (', круг ' + f['best_lap_count'] if f.get('best_lap_count') else '')
+            r['fastest_lap_ru'] = fl
+        if f.get('weather'): p['weather_ru'] = f['weather']
+        if f.get('map'): p['venue']['map_ru_card'] = 'File:' + f['map']
+    elif indy.cached('ru', 'Индианаполис 500'):
+        p['name']['ru_series'] = 'Индианаполис 500'
     # формула и прочие правила
     if y in F:
         txt, s = F[y]
@@ -161,6 +223,11 @@ def apply(p, y, a, t):
         if 'S6' in s: S['S6'] = C.src('en', '%d Grand Prix season' % y)
         for m in re.finditer(r'S1\((\d{4})\)', s):
             S['S1(%s)' % m.group(1)] = C.src('en', '%s Indianapolis 500' % m.group(1))
+    else:
+        prev = [k for k in F if k < y]
+        if prev:
+            k = max(prev)
+            p['rules']['formula_last_known'] = {'year': k, 'text': F[k][0], 'note': 'формула этого года в прочитанных статьях не названа; это последняя названная — действовала ли она без изменений, источник не говорит'}
     if y in O: p['rules']['other'] = O[y]
     # чемпионат
     if a:
@@ -170,6 +237,21 @@ def apply(p, y, a, t):
         w = a.get('w') or {}
         if w.get('wdc') and 1950 <= y <= 1960:
             p['rules']['points'] = (p['rules']['points'] or '') + '; чемпионат мира: победителю в таблице статьи записано %s очк.' % re.sub(r'\D', '', w['wdc'])
+    if p['rules']['championship'] is None and y <= 1978:
+        org = 'AAA' if y <= 1955 else 'USAC'
+        try:
+            import aaa
+            rows = aaa.season(y, '%d %s Championship Car season' % (y, org))
+        except Exception:
+            rows = []
+        me = [d for d in rows if 'Indianapolis' in (d.get('track') or '') and re.search(r'500|Sweepstakes', d.get('name') or '')]
+        if me:
+            d = me[0]; rnd = (d.get('rnd') or '').strip()
+            nums = [int(x['rnd']) for x in rows if (x.get('rnd') or '').strip().isdigit()]
+            if rnd.isdigit(): p['rules']['championship'] = 'национальный чемпионат %s %d года: этап %s из %d' % (org, y, rnd, max(nums))
+            elif rnd == 'NC': p['rules']['championship'] = 'гонка %s %d года вне зачёта чемпионата' % (org, y)
+            else: p['rules']['championship'] = 'гонка календаря AAA %d года; очки национального чемпионата в этом году не начислялись' % y
+            S['S7'] = C.src('en', '%d %s Championship Car season' % (y, org)); p['src']['rules.championship'] = 'S7'
     if p['rules']['points'] is None and p['rules'].get('points_note'):
         p['rules']['points'] = p['rules'].pop('points_note')
     # лучший круг
@@ -178,15 +260,32 @@ def apply(p, y, a, t):
         if f: r['fastest_lap'] = f
     # погода
     if y in W: p['weather'] = W[y]; p['src']['weather'] = 'S1'
+    if p.get('weather_ru'):
+        wr = p.pop('weather_ru')
+        if p['weather']: p['weather'] += '; в карточке русской статьи: «%s»' % wr; p['src']['weather'] = 'S1+Sru'
+        else: p['weather'] = 'по карточке русской статьи: «%s»' % wr; p['src']['weather'] = 'Sru'
+    if r.get('fastest_lap_ru'):
+        if r['fastest_lap']: r['fastest_lap'] += '; в русской статье: ' + r['fastest_lap_ru']
+        else: r['fastest_lap'] = r['fastest_lap_ru'] + ' (по русской статье)'
+        p['src']['result.fastest_lap'] = 'S1+Sru'
     # досрочный финиш
     if p['venue']['laps'] and p['venue']['laps'] != 200:
         if y == 1916: p['rules']['winner_by_note'] = 'гонка была назначена на 300 миль (120 кругов)'
         else: p['rules']['winner_by_note'] = 'гонку остановили из-за дождя после %d кругов; победитель — лидер на момент остановки' % p['venue']['laps']
     # призы
     pr = []
-    if y >= 1936 and 'S5' in S:
-        pr.append({'name': 'Borg-Warner Trophy', 'to': r['winner'], 'car': r['car'], 'by': 'Borg-Warner (приз введён в 1936 году)', 'src': 'S5'})
-    if r.get('rookie_of_year'):
+    if y >= 1936 and indy.cached('en', 'Borg-Warner Trophy'):
+        S['S8'] = C.src('en', 'Borg-Warner Trophy')
+        by = 'Borg-Warner Automotive Company (серебряный кубок заказан в 1935 году, вручается победителю с 1936 года)'
+        if y >= 1988: by += '; победитель получает уменьшенную копию высотой 18 дюймов («Baby Borg»)' + (', с 1997 года вторую копию — владелец машины' if y >= 1997 else '')
+        pr.append({'name': 'Borg-Warner Trophy', 'to': r['winner'], 'car': r['car'], 'by': by, 'src': 'S8'})
+    ry = rookies().get(y) if y <= 1960 else None
+    if ry:
+        S['S9'] = C.src('en', 'Indianapolis 500 Rookie of the Year')
+        for name, car, fin in ry:
+            pr.append({'name': 'Rookie of the Year (лучший новичок; приз вручается с 1952 года)', 'to': name, 'car': car, 'by': None, 'finish': fin, 'src': 'S9'})
+        r['rookie_of_year'] = ' / '.join(x[0] for x in ry)
+    elif r.get('rookie_of_year'):
         pr.append({'name': 'Rookie of the Year', 'to': r['rookie_of_year'], 'car': None, 'by': None, 'src': 'S1'})
     if y == 1911: pr.append({'name': 'первый приз $10 000 (весь призовой фонд — $27 550)', 'to': 'Ray Harroun', 'car': 'Marmon Wasp', 'by': 'Indianapolis Motor Speedway', 'src': 'S1'})
     if y == 1912: pr.append({'name': 'первый приз $20 000 и дополнительные призы поставщиков (весь фонд — $50 000)', 'to': 'National (Joe Dawson)', 'car': 'National', 'by': 'Indianapolis Motor Speedway', 'src': 'S1'})
@@ -201,6 +300,11 @@ def apply(p, y, a, t):
     # сверка с игрой
     if y == 1911: p['diff'].append('в игре победитель «Рэй Харроун (Marmon Wasp)» — совпадает')
     p['venue']['direction'] = 'counterclockwise'; p['src']['venue.direction'] = 'S5'
-    p['src']['start.type'] = 'S1(1911)+S5'
+    p['src']['start.type'] = 'S1+S5' if y == 1911 else 'S1(1911)+S5'
     if y != 1911: S['S1(1911)'] = C.src('en', '1911 Indianapolis 500')
     p['start']['note'] = 'старт с ходу за машиной-лидером (впервые — в 1911 году); по традиции 33 машины в 11 рядов по три'
+    if y in START:
+        ft, nt = START[y]
+        if ft: p['start']['first_time'] = ft
+        if nt: p['start']['time_note'] = nt
+        p['src']['start.first_time'] = 'S1'

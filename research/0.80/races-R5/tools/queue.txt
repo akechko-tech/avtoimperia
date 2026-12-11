@@ -80,3 +80,50 @@ search:nl:Rally van Monte Carlo 1955
 search:fr:Coupe des dames rallye Monte-Carlo palmarès féminin
 search:en:Coupe des Dames Monte Carlo Rally ladies winners list
 search:cs:Rallye Monte Carlo 1955
+pl:Rajd Monte Carlo 1955
+es:Temporada 1955 del Campeonato de Europa de Rally
+pl:Rajd Monte Carlo
+pl:Rajd Monte Carlo 1953
+pl:Rajd Monte Carlo 1954
+pl:Rajd Monte Carlo 1956
+pl:Rajd Monte Carlo 1958
+pl:Rajd Monte Carlo 1959
+pl:Rajd Monte Carlo 1960
+pl:Rajd Monte Carlo 1961
+pl:Rajd Monte Carlo 1962
+pl:Rajd Monte Carlo 1963
+pl:Rajd Monte Carlo 1964
+pl:Rajd Monte Carlo 1965
+pl:Rajd Monte Carlo 1966
+pl:Rajd Monte Carlo 1967
+pl:Rajd Monte Carlo 1968
+pl:Rajd Monte Carlo 1949
+pl:Rajd Monte Carlo 1950
+pl:Rajd Monte Carlo 1951
+pl:Rajd Monte Carlo 1952
+pl:Rajd Monte Carlo 1939
+pl:Rajd Monte Carlo 1938
+pl:Rajd Monte Carlo 1937
+pl:Rajd Monte Carlo 1936
+pl:Rajd Monte Carlo 1935
+pl:Rajd Monte Carlo 1934
+# не запрошено (польских статей за 1934–1939 и 1952 годы нет): pl:Rajd Monte Carlo 1933
+# не запрошено (польских статей за 1934–1939 и 1952 годы нет): pl:Rajd Monte Carlo 1932
+# не запрошено (польских статей за 1934–1939 и 1952 годы нет): pl:Rajd Monte Carlo 1931
+# не запрошено (польских статей за 1934–1939 и 1952 годы нет): pl:Rajd Monte Carlo 1930
+# не запрошено (польских статей за 1934–1939 и 1952 годы нет): pl:Rajd Monte Carlo 1912
+# не запрошено (польских статей за 1934–1939 и 1952 годы нет): pl:Rajd Monte Carlo 1911
+
+de:Rallye Monte Carlo 1973
+de:Rallye Monte Carlo 1975
+de:Rallye Monte Carlo 1976
+de:Rallye Monte Carlo 1977
+de:Rallye Monte Carlo 1978
+de:Rallye Monte Carlo 1979
+de:Rallye Monte Carlo 1980
+de:Rallye Monte Carlo 1981
+de:Rallye Monte Carlo 1982
+de:Rallye Monte Carlo 1983
+de:Rallye Monte Carlo 1984
+de:Rallye Monte Carlo 1985
+de:Rallye Monte Carlo 1986

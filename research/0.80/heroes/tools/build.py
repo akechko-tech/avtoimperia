@@ -13,6 +13,7 @@ ORDER = ['benz','maybach','peugeot','lanchester','frese','olds','ford','renault'
  'late_honda_cars','late_mazda','late_subaru','late_kia','late_maruti','late_proton']
 game = json.load(open(H + '/game-data.json', encoding='utf-8'))
 PORT = json.load(open(H + '/portraits.json', encoding='utf-8')) if os.path.exists(H + '/portraits.json') else {}
+RUN = json.load(open(H + '/runames.json', encoding='utf-8')) if os.path.exists(H + '/runames.json') else {}
 def port(x):
     p = x.get('portrait')
     if p and p.get('commons') and p['commons'] in PORT:
@@ -70,6 +71,9 @@ for k in ORDER + sorted(have - set(ORDER)):
                      'plus': P.get('plus'), 'minus': P.get('minus'), 'air_year': P.get('ay'),
                      'start': ({x: S.get(x) for x in ('y', 'm', 'cap', 'cash', 'kind', 'rep', 'est', 'lead', 'vol', 'run', 'moto') if S.get(x) is not None} or None),
                      'funds': [{x: f.get(x) for x in ('y', 'm', 'sum', 'who') if f.get(x) is not None} for f in S.get('funds', [])] or None}
+    if k in RUN and isinstance(r.get('name'), dict) and not r['name'].get('ru') and RUN[k].get('ru'):
+        r['name']['ru'] = RUN[k]['ru']; r['name']['ru_note'] = 'название русской статьи по межъязыковым ссылкам ' + RUN[k]['from']
+        r['name']['other_wikis'] = RUN[k].get('native') or None
     port(r)
     for x in (r.get('successors') or []): port(x)
     r['hero_start_in_game'] = hs
@@ -77,7 +81,7 @@ for k in ORDER + sorted(have - set(ORDER)):
     r['sources'] = {key: hw.source(v[0], v[1]) for key, v in pg.items()}
     r['missing'] = missing(r, hs)
     r['full_start'] = full_start(r) if hs else None
-    for f in r['missing']: nf.append((k, f, '; '.join(s['url'] for s in r['sources'].values())[:900]))
+    for f in r['missing']: nf.append((k, f, '; '.join(s['lang'] + ':' + s['title'] for s in r['sources'].values())))
     for x in r.pop('nf', []): nf.append((k, x[0], x[1]))
     out.append(r); done.append(k)
     if r['full_start']: full.append(k)

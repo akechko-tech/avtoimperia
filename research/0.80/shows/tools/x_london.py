@@ -85,7 +85,22 @@ for n, m in enumerate(marks):
         deb.append(d)
     if deb:
         add['debuts'] = deb
-    imgs = [{'commons': 'File:' + a.strip(), 'what': wk.plain(b.split('|')[-1])} for a, b in re.findall(r'\[\[File:([^|\]]+)\|([^\]]*(?:\[\[[^\]]*\]\][^\]]*)*)\]\]', row)]
+    imgs = []
+    for fm in re.finditer(r'\[\[File:', row):
+        i, d = fm.end(), 1
+        while i < len(row) and d > 0:
+            if row[i:i + 2] == '[[':
+                d += 1; i += 2
+            elif row[i:i + 2] == ']]':
+                d -= 1; i += 2
+            else:
+                i += 1
+        body = row[fm.end():i - 2]
+        name, _, rest = body.partition('|')
+        cap = re.sub(r'^(?:thumb|right|left|upright[^|]*|\d+px)\|', '', rest)
+        while re.match(r'^(?:thumb|right|left|upright[^|]*|\d+px)\|', cap):
+            cap = re.sub(r'^(?:thumb|right|left|upright[^|]*|\d+px)\|', '', cap)
+        imgs.append({'commons': 'File:' + name.strip(), 'what': wk.plain(cap)})
     if imgs:
         add['images'] = imgs
     st['_note_en'] = re.sub(r'\s+', ' ', txt).strip()[:600]

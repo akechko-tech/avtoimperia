@@ -1,0 +1,652 @@
+{
+ "benz": {
+  "ru": "Бенц, Карл",
+  "from": "en:Carl Benz",
+  "native": {
+   "de": "Carl Benz",
+   "fr": "Carl Benz",
+   "it": "Karl Benz",
+   "ja": "カール・ベンツ",
+   "sv": "Carl Benz",
+   "cs": "Karl Benz",
+   "ko": "카를 벤츠",
+   "zh": "卡尔·本茨",
+   "nl": "Carl Benz"
+  }
+ },
+ "maybach": {
+  "ru": "Майбах, Вильгельм",
+  "from": "en:Wilhelm Maybach",
+  "native": {
+   "de": "Wilhelm Maybach",
+   "fr": "Wilhelm Maybach",
+   "it": "Wilhelm Maybach",
+   "ja": "ヴィルヘルム・マイバッハ",
+   "sv": "Wilhelm Maybach",
+   "cs": "Wilhelm Maybach",
+   "ko": "빌헬름 마이바흐",
+   "zh": "威廉·梅巴赫",
+   "nl": "Wilhelm Maybach"
+  }
+ },
+ "peugeot": {
+  "ru": "Пежо, Арман",
+  "from": "en:Armand Peugeot",
+  "native": {
+   "de": "Armand Peugeot",
+   "fr": "Armand Peugeot",
+   "it": "Armand Peugeot",
+   "ja": "アルマン・プジョー",
+   "cs": "Armand Peugeot",
+   "ko": "아르망 푀조"
+  }
+ },
+ "lanchester": {
+  "ru": "Ланчестер, Фредерик Уильям",
+  "from": "en:Frederick W. Lanchester",
+  "native": {
+   "de": "Frederick W. Lanchester",
+   "fr": "Frederick Lanchester",
+   "it": "Frederick Lanchester",
+   "ja": "フレデリック・ランチェスター",
+   "sv": "Frederick Lanchester"
+  }
+ },
+ "olds": {
+  "ru": "Олдс, Рэнсом",
+  "from": "en:Ransom E. Olds",
+  "native": {
+   "de": "Ransom Eli Olds",
+   "fr": "Ransom Eli Olds",
+   "it": "Ransom Eli Olds",
+   "ja": "ランサム・E・オールズ",
+   "sv": "Ransom Eli Olds",
+   "nl": "Ransom Eli Olds"
+  }
+ },
+ "renault": {
+  "ru": "Рено, Луи (промышленник)",
+  "from": "en:Louis Renault (industrialist)",
+  "native": {
+   "de": "Louis Renault (Autokonstrukteur)",
+   "fr": "Louis Renault (industriel)",
+   "it": "Louis Renault (imprenditore)",
+   "ja": "ルイ・ルノー (実業家)",
+   "sv": "Louis Renault (industriman)",
+   "cs": "Louis Renault",
+   "ko": "루이 르노 (기업인)",
+   "zh": "路易·雷诺",
+   "nl": "Louis Renault (industrieel)"
+  }
+ },
+ "agnelli": {
+  "ru": "Аньелли, Джованни",
+  "from": "en:Giovanni Agnelli (entrepreneur, born 1866)",
+  "native": {
+   "de": "Giovanni Agnelli senior",
+   "fr": "Giovanni Agnelli (1866-1945)",
+   "it": "Giovanni Agnelli (imprenditore 1866)",
+   "ja": "ジョヴァンニ・アニェッリ (シニア)",
+   "sv": "Giovanni Agnelli (1866–1945)",
+   "cs": "Giovanni Agnelli",
+   "ko": "조반니 아녤리",
+   "zh": "乔瓦尼·阿涅利",
+   "nl": "Giovanni Agnelli"
+  }
+ },
+ "durant": {
+  "ru": "Дюрант, Уильям Крапо",
+  "from": "en:William C. Durant",
+  "native": {
+   "de": "William Durant",
+   "fr": "William Crapo Durant",
+   "it": "William C. Durant",
+   "ja": "ウィリアム・C・デュラント",
+   "sv": "William C. Durant",
+   "ko": "윌리엄 듀란트",
+   "zh": "威廉·杜兰特",
+   "nl": "William Durant"
+  }
+ },
+ "rolls": {
+  "ru": "Роллс, Чарльз",
+  "from": "en:Charles Rolls",
+  "native": {
+   "de": "Charles Rolls",
+   "fr": "Charles Rolls",
+   "it": "Charles Rolls",
+   "ja": "チャールズ・ロールズ",
+   "sv": "Charles Stewart Rolls",
+   "cs": "Charles Rolls",
+   "zh": "查爾斯·勞斯",
+   "nl": "Charles Rolls"
+  }
+ },
+ "bugatti": {
+  "ru": "Бугатти, Этторе",
+  "from": "en:Ettore Bugatti",
+  "native": {
+   "de": "Ettore Bugatti",
+   "fr": "Ettore Bugatti",
+   "it": "Ettore Bugatti",
+   "ja": "エットーレ・ブガッティ",
+   "sv": "Ettore Bugatti",
+   "cs": "Ettore Bugatti",
+   "ko": "에토레 부가티",
+   "zh": "埃托雷·布加蒂",
+   "nl": "Ettore Bugatti"
+  }
+ },
+ "dedion": {
+  "ru": null,
+  "from": "en:Jules-Albert de Dion",
+  "native": {
+   "de": "Albert de Dion",
+   "fr": "Jules-Albert de Dion",
+   "it": "Jules-Albert De Dion",
+   "nl": "Jules-Albert de Dion"
+  }
+ },
+ "bianchi": {
+  "ru": null,
+  "from": "en:Edoardo Bianchi",
+  "native": {
+   "it": "Edoardo Bianchi"
+  }
+ },
+ "wanderer": {
+  "ru": null,
+  "from": "de:Johann Baptist Winklhofer",
+  "native": {}
+ },
+ "packard": {
+  "ru": null,
+  "from": "en:James Ward Packard",
+  "native": {
+   "de": "James Ward Packard",
+   "fr": "James Ward Packard",
+   "it": "James Ward Packard"
+  }
+ },
+ "leland": {
+  "ru": "Лиланд, Генри Мартин",
+  "from": "en:Henry M. Leland",
+  "native": {
+   "de": "Henry Leland",
+   "fr": "Henry M. Leland",
+   "ja": "ヘンリー・リーランド",
+   "sv": "Henry M. Leland",
+   "zh": "亨利·马丁·利兰"
+  }
+ },
+ "dodge": {
+  "ru": "Додж, Джон Фрэнсис",
+  "from": "en:John Francis Dodge",
+  "native": {
+   "de": "John Francis Dodge",
+   "fr": "John Francis Dodge",
+   "ja": "ジョン・フランシス・ダッジ",
+   "sv": "John Francis Dodge"
+  }
+ },
+ "nash": {
+  "ru": null,
+  "from": "en:Charles W. Nash",
+  "native": {
+   "de": "Charles W. Nash",
+   "ja": "チャールズ・W・ナッシュ",
+   "sv": "Charles W. Nash"
+  }
+ },
+ "chrysler": {
+  "ru": "Крайслер, Уолтер Перси",
+  "from": "en:Walter Chrysler",
+  "native": {
+   "de": "Walter Percy Chrysler",
+   "fr": "Walter Chrysler",
+   "it": "Walter Chrysler",
+   "ja": "ウォルター・クライスラー",
+   "sv": "Walter Chrysler",
+   "cs": "Walter Chrysler",
+   "ko": "월터 크라이슬러",
+   "zh": "沃爾特·克萊斯勒",
+   "nl": "Walter Chrysler"
+  }
+ },
+ "opel": {
+  "ru": "Опель, Вильгельм фон",
+  "from": "en:Wilhelm von Opel",
+  "native": {
+   "de": "Wilhelm von Opel",
+   "fr": "Wilhelm von Opel",
+   "it": "Wilhelm von Opel",
+   "sv": "Wilhelm von Opel"
+  }
+ },
+ "horch": {
+  "ru": "Хорьх, Август",
+  "from": "en:August Horch",
+  "native": {
+   "de": "August Horch",
+   "fr": "August Horch",
+   "it": "August Horch",
+   "sv": "August Horch",
+   "cs": "August Horch",
+   "ko": "아우구스트 호르히",
+   "zh": "奥古斯特·霍希",
+   "nl": "August Horch"
+  }
+ },
+ "austin": {
+  "ru": "Остин, Герберт",
+  "from": "en:Herbert Austin, 1st Baron Austin",
+  "native": {
+   "de": "Herbert Austin, 1. Baron Austin",
+   "fr": "Herbert Austin",
+   "it": "Herbert Austin",
+   "ja": "ハーバート・オースチン",
+   "sv": "Herbert Austin",
+   "nl": "Herbert Austin"
+  }
+ },
+ "merosi": {
+  "ru": "Мерози, Джузеппе",
+  "from": "en:Giuseppe Merosi",
+  "native": {
+   "de": "Giuseppe Merosi",
+   "fr": "Giuseppe Merosi",
+   "it": "Giuseppe Merosi",
+   "sv": "Giuseppe Merosi",
+   "cs": "Giuseppe Merosi",
+   "nl": "Giuseppe Merosi"
+  }
+ },
+ "citroen": {
+  "ru": "Ситроен, Андре Гюстав",
+  "from": "en:André Citroën",
+  "native": {
+   "de": "André Citroën",
+   "fr": "André Citroën",
+   "it": "André Citroën",
+   "ja": "アンドレ・シトロエン",
+   "sv": "André Citroën",
+   "cs": "André Citroën",
+   "ko": "앙드레 시트로엥",
+   "zh": "安德烈·雪铁龙",
+   "nl": "André Citroën"
+  }
+ },
+ "hendee": {
+  "ru": null,
+  "from": "en:George M. Hendee",
+  "native": {
+   "de": "George Mallory Hendee",
+   "nl": "George M. Hendee"
+  }
+ },
+ "bettmann": {
+  "ru": null,
+  "from": "en:Siegfried Bettmann",
+  "native": {
+   "de": "Siegfried Bettmann (Unternehmer)",
+   "nl": "Siegfried Bettmann"
+  }
+ },
+ "harley": {
+  "ru": "Харли, Уильям",
+  "from": "en:William S. Harley",
+  "native": {
+   "de": "William S. Harley",
+   "fr": "William Harley",
+   "ja": "ウィリアム・シルヴェスター・ハーレー",
+   "sv": "William S. Harley",
+   "zh": "威廉·哈雷"
+  }
+ },
+ "volvo": {
+  "ru": null,
+  "from": "en:Assar Gabrielsson",
+  "native": {
+   "de": "Assar Gabrielsson",
+   "ja": "アッサール・ガブリエルソン",
+   "sv": "Assar Gabrielsson",
+   "nl": "Assar Gabrielsson"
+  }
+ },
+ "laurin": {
+  "ru": null,
+  "from": "en:Václav Klement",
+  "native": {
+   "de": "Václav Klement",
+   "sv": "Václav Klement",
+   "cs": "Václav Klement"
+  }
+ },
+ "ledwinka": {
+  "ru": "Ледвинка, Ганс",
+  "from": "en:Hans Ledwinka",
+  "native": {
+   "de": "Hans Ledwinka",
+   "fr": "Hans Ledwinka",
+   "it": "Hans Ledwinka",
+   "ja": "ハンス・レドヴィンカ",
+   "sv": "Hans Ledwinka",
+   "cs": "Hans Ledwinka",
+   "nl": "Hans Ledwinka"
+  }
+ },
+ "janecek": {
+  "ru": null,
+  "from": "en:František Janeček",
+  "native": {
+   "fr": "František Janeček",
+   "cs": "František Janeček (konstruktér)"
+  }
+ },
+ "toyoda": {
+  "ru": "Тоёда, Киитиро",
+  "from": "en:Kiichiro Toyoda",
+  "native": {
+   "de": "Toyoda Kiichirō",
+   "fr": "Kiichirō Toyoda",
+   "it": "Kiichirō Toyoda",
+   "ja": "豊田喜一郎",
+   "ko": "토요다 기이치로",
+   "zh": "豐田喜一郎",
+   "nl": "Kiichiro Toyoda"
+  }
+ },
+ "honda": {
+  "ru": "Хонда, Соитиро",
+  "from": "en:Soichiro Honda",
+  "native": {
+   "de": "Honda Sōichirō",
+   "fr": "Soichiro Honda",
+   "it": "Sōichirō Honda",
+   "ja": "本田宗一郎",
+   "sv": "Soichiro Honda",
+   "cs": "Sóičiró Honda",
+   "ko": "혼다 소이치로",
+   "zh": "本田宗一郎",
+   "nl": "Soichiro Honda"
+  }
+ },
+ "tata": {
+  "ru": "Тата, Джехангир Ратанджи Дадабхой",
+  "from": "en:J. R. D. Tata",
+  "native": {
+   "de": "Jehangir Ratanji Dadabhoy Tata",
+   "fr": "Jehangir Ratanji Dadabhai Tata",
+   "ja": "ジャハンギール・ラタンジ・ダーダーバーイ・タタ",
+   "sv": "J.R.D. Tata",
+   "cs": "J. R. D. Tata",
+   "ko": "J. R. D. 타타",
+   "zh": "杰汉吉尔·拉坦吉·达达博伊·塔塔"
+  }
+ },
+ "lamborghini": {
+  "ru": "Ламборгини, Ферруччо",
+  "from": "en:Ferruccio Lamborghini",
+  "native": {
+   "de": "Ferruccio Lamborghini",
+   "fr": "Ferruccio Lamborghini",
+   "it": "Ferruccio Lamborghini",
+   "ja": "フェルッチオ・ランボルギーニ",
+   "sv": "Ferruccio Lamborghini",
+   "cs": "Ferruccio Lamborghini",
+   "ko": "페루치오 람보르기니",
+   "zh": "費魯喬·藍寶堅尼",
+   "nl": "Ferruccio Lamborghini"
+  }
+ },
+ "chung": {
+  "ru": "Чон Чжу-ён",
+  "from": "en:Chung Ju-yung",
+  "native": {
+   "de": "Chung Ju-yung",
+   "fr": "Chung Ju-yung",
+   "ja": "鄭周永",
+   "ko": "정주영",
+   "zh": "鄭周永"
+  }
+ },
+ "ferrari": {
+  "ru": "Феррари, Энцо",
+  "from": "en:Enzo Ferrari",
+  "native": {
+   "de": "Enzo Ferrari",
+   "fr": "Enzo Ferrari",
+   "it": "Enzo Ferrari",
+   "ja": "エンツォ・フェラーリ",
+   "sv": "Enzo Ferrari",
+   "cs": "Enzo Ferrari",
+   "ko": "엔초 페라리",
+   "zh": "恩佐·法拉利",
+   "nl": "Enzo Ferrari"
+  }
+ },
+ "morris": {
+  "ru": null,
+  "from": "en:William Morris, 1st Viscount Nuffield",
+  "native": {
+   "de": "William Morris, 1. Viscount Nuffield",
+   "fr": "William Richard Morris",
+   "it": "William Morris (imprenditore)",
+   "ja": "ウィリアム・モリス (初代ナフィールド子爵)",
+   "sv": "William Richard Morris",
+   "nl": "William Richard Morris"
+  }
+ },
+ "bleriot": {
+  "ru": "Блерио, Луи",
+  "from": "en:Louis Blériot",
+  "native": {
+   "de": "Louis Blériot",
+   "fr": "Louis Blériot",
+   "it": "Louis Blériot",
+   "ja": "ルイ・ブレリオ",
+   "sv": "Louis Blériot",
+   "cs": "Louis Blériot",
+   "ko": "루이 블레리오",
+   "zh": "路易·布莱里奥",
+   "nl": "Louis Blériot"
+  }
+ },
+ "farman": {
+  "ru": "Фарман, Анри",
+  "from": "en:Henri Farman",
+  "native": {
+   "de": "Henri Farman",
+   "fr": "Henri Farman",
+   "it": "Henri Farman",
+   "ja": "アンリ・ファルマン",
+   "sv": "Henri Farman",
+   "ko": "앙리 파르망",
+   "nl": "Henri Farman"
+  }
+ },
+ "voisin": {
+  "ru": "Вуазен, Габриель",
+  "from": "en:Gabriel Voisin",
+  "native": {
+   "de": "Gabriel Voisin",
+   "fr": "Gabriel Voisin",
+   "it": "Gabriel Voisin",
+   "ja": "ガブリエル・ヴォアザン",
+   "sv": "Gabriel Voisin",
+   "cs": "Gabriel Voisin",
+   "nl": "Gabriel Voisin"
+  }
+ },
+ "wright": {
+  "ru": "Братья Райт",
+  "from": "en:Wright brothers",
+  "native": {
+   "de": "Brüder Wright",
+   "fr": "Orville et Wilbur Wright",
+   "it": "Fratelli Wright",
+   "ja": "ライト兄弟",
+   "sv": "Bröderna Wright",
+   "cs": "Bratři Wrightové",
+   "ko": "라이트 형제",
+   "zh": "莱特兄弟",
+   "nl": "Gebroeders Wright"
+  }
+ },
+ "curtiss": {
+  "ru": "Кёртисс, Гленн Хаммонд",
+  "from": "en:Glenn Curtiss",
+  "native": {
+   "de": "Glenn Curtiss",
+   "fr": "Glenn Curtiss",
+   "it": "Glenn Curtiss",
+   "ja": "グレン・カーチス",
+   "sv": "Glenn Curtiss",
+   "cs": "Glenn Curtiss",
+   "ko": "글렌 커티스",
+   "zh": "格倫·柯蒂斯",
+   "nl": "Glenn Curtiss"
+  }
+ },
+ "fokker": {
+  "ru": "Фоккер, Антон",
+  "from": "en:Anthony Fokker",
+  "native": {
+   "de": "Anton Herman Gerard Fokker",
+   "fr": "Anthony Fokker",
+   "it": "Anthony Fokker",
+   "ja": "アントニー・フォッカー",
+   "sv": "Anthony Fokker",
+   "cs": "Anthony Fokker",
+   "ko": "안토니 포커",
+   "zh": "安东尼·福克",
+   "nl": "Anthony Fokker"
+  }
+ },
+ "junkers": {
+  "ru": "Юнкерс, Хуго",
+  "from": "en:Hugo Junkers",
+  "native": {
+   "de": "Hugo Junkers",
+   "fr": "Hugo Junkers",
+   "it": "Hugo Junkers",
+   "ja": "フーゴー・ユンカース",
+   "sv": "Hugo Junkers",
+   "cs": "Hugo Junkers",
+   "zh": "胡戈·容克斯",
+   "nl": "Hugo Junkers"
+  }
+ },
+ "sopwith": {
+  "ru": "Сопвич, Томас",
+  "from": "en:Thomas Sopwith",
+  "native": {
+   "de": "Thomas Sopwith",
+   "fr": "Thomas Sopwith",
+   "it": "Thomas Sopwith",
+   "cs": "Thomas Sopwith"
+  }
+ },
+ "dehav": {
+  "ru": "Де Хэвилленд, Джеффри",
+  "from": "en:Geoffrey de Havilland",
+  "native": {
+   "de": "Geoffrey de Havilland",
+   "fr": "Geoffrey de Havilland",
+   "it": "Geoffrey de Havilland",
+   "sv": "Geoffrey de Havilland",
+   "nl": "Geoffrey de Havilland"
+  }
+ },
+ "caproni": {
+  "ru": "Капрони, Джованни Баттиста",
+  "from": "en:Giovanni Battista Caproni",
+  "native": {
+   "de": "Giovanni Battista Caproni",
+   "fr": "Giovanni Battista Caproni",
+   "it": "Giovanni Battista Caproni",
+   "ja": "ジョヴァンニ・バッチスタ・カプロニ",
+   "sv": "Giovanni Battista Caproni",
+   "cs": "Gianni Caproni",
+   "ko": "조반니 바티스타 카프로니",
+   "zh": "喬瓦尼·巴蒂斯塔·卡普羅尼",
+   "nl": "Giovanni Battista Caproni"
+  }
+ },
+ "sikorsky": {
+  "ru": "Сикорский, Игорь Иванович",
+  "from": "en:Igor Sikorsky",
+  "native": {
+   "de": "Igor Iwanowitsch Sikorski",
+   "fr": "Igor Sikorsky",
+   "it": "Igor Sikorsky",
+   "ja": "イーゴリ・シコールスキイ",
+   "sv": "Igor Sikorsky",
+   "cs": "Igor Sikorskij",
+   "ko": "이고리 시코르스키",
+   "zh": "伊戈爾·西科斯基",
+   "nl": "Igor Sikorsky"
+  }
+ },
+ "r_lancia": {
+  "ru": "Лянча, Винченцо",
+  "from": "en:Vincenzo Lancia",
+  "native": {
+   "de": "Vincenzo Lancia",
+   "fr": "Vincenzo Lancia",
+   "it": "Vincenzo Lancia",
+   "sv": "Vincenzo Lancia",
+   "cs": "Vincenzo Lancia",
+   "nl": "Vincenzo Lancia"
+  }
+ },
+ "r_chevrolet": {
+  "ru": "Шевроле, Луи",
+  "from": "en:Louis Chevrolet",
+  "native": {
+   "de": "Louis Chevrolet",
+   "fr": "Louis Chevrolet",
+   "it": "Louis Chevrolet",
+   "ja": "ルイ・シボレー",
+   "sv": "Louis Chevrolet",
+   "cs": "Louis Chevrolet",
+   "ko": "루이 셰브럴레이",
+   "zh": "路易斯·雪佛兰",
+   "nl": "Louis Chevrolet"
+  }
+ },
+ "r_rickenbacker": {
+  "ru": "Рикенбакер, Эдди",
+  "from": "en:Eddie Rickenbacker",
+  "native": {
+   "de": "Edward Vernon Rickenbacker",
+   "fr": "Edward Vernon Rickenbacker",
+   "it": "Eddie Rickenbacker",
+   "sv": "Eddie Rickenbacker",
+   "cs": "Eddie Rickenbacker",
+   "zh": "埃迪·里肯巴克",
+   "nl": "Edward Rickenbacker"
+  }
+ },
+ "r_maserati": {
+  "ru": "Мазерати, Альфьери",
+  "from": "en:Alfieri Maserati",
+  "native": {
+   "de": "Alfieri Maserati",
+   "it": "Alfieri Maserati",
+   "sv": "Alfieri Maserati",
+   "cs": "Alfieri Maserati"
+  }
+ },
+ "late_mazda": {
+  "ru": "Мацуда, Дзюдзиро",
+  "from": "en:Jujiro Matsuda",
+  "native": {
+   "de": "Matsuda Jūjirō",
+   "fr": "Jūjirō Matsuda",
+   "ja": "松田重次郎",
+   "ko": "마쓰다 주지로",
+   "zh": "松田重次郎"
+  }
+ }
+}

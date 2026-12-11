@@ -21,11 +21,12 @@ air = {json.loads(l)['key'] for l in open(os.path.join(lib.ROOT, 'airshows.jsonl
 for g in lib.game_rows():
     if g['h'] in ru:
         P.sources['ru:' + ru[g['h']]] = {'url': 'https://ru.wikipedia.org/wiki/' + urllib.parse.quote(ru[g['h']].replace(' ', '_')), 'lang': 'ru', 'title': ru[g['h']], 'fetched': __import__('time').strftime('%Y-%m-%d'), 'via': 'межъязыковая ссылка со страницы en:' + M[g['h']]}
-        P.add(g['h'], int(g['y']), 'ru:' + ru[g['h']], set={'name': {'orig': None, 'ru': '%s %s года' % (ru[g['h']], g['y'])}})
+        clean = '(' not in ru[g['h']] and g['h'] not in ('berlin', 'frankfurt')      # «Международный автомобильный салон» без города — не имя выставки года
+        P.add(g['h'], int(g['y']), 'ru:' + ru[g['h']], set={'ru_article': ru[g['h']], **({'name': {'orig': None, 'ru': '%s %s года' % (ru[g['h']], g['y'])}} if clean else {})})
 for k in sorted(air):
     h, y = k.rsplit('-', 1)
     if h in ru:
         P.sources['ru:' + ru[h]] = {'url': 'https://ru.wikipedia.org/wiki/' + urllib.parse.quote(ru[h].replace(' ', '_')), 'lang': 'ru', 'title': ru[h], 'fetched': __import__('time').strftime('%Y-%m-%d'), 'via': 'межъязыковая ссылка со страницы en:' + M[h]}
-        P.add(h, int(y), 'ru:' + ru[h], set={'name': {'orig': None, 'ru': '%s %s года' % (ru[h], y)}}, kind='air-extra')
+        P.add(h, int(y), 'ru:' + ru[h], set={'ru_article': ru[h]}, kind='air-extra')
 P.save()
 print(ru)

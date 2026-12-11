@@ -59,3 +59,14 @@ us	lomax	filetype:audio deepcategory:"John Lomax" OR deepcategory:"Alan Lomax"
 us	d1930b	filetype:audio hastemplate:"PD-USGov" swing OR "big band" OR jazz OR blues OR ragtime OR boogie
 cz	names2	filetype:audio "Slavonic Dance" OR "Humoresque" OR "Bartered Bride" OR Polka OR "Kmoch" OR "Škoda lásky" OR "Beer Barrel"
 se	names	filetype:audio Peterson-Berger OR Alfvén OR "Ernst Rolf" OR Jularbo OR Taube OR Bellman OR "Sven-Olof Sandberg" OR Stenhammar OR hambo OR schottis OR gammaldans
+xx	c1920	filetype:audio incategory:"1920s music"
+xx	c1930	filetype:audio incategory:"1930s music"
+xx	c1940	filetype:audio incategory:"1940s music"
+xx	c1950	filetype:audio incategory:"1950s music"
+xx	c1960	filetype:audio incategory:"1960s music"
+xx	c1970	filetype:audio incategory:"1970s music"
+xx	c1980	filetype:audio incategory:"1980s music"
+xx	c1990	filetype:audio incategory:"1990s music"
+xx	c1910	filetype:audio incategory:"1910s music"
+xx	c1900	filetype:audio incategory:"1900s music"
+it	icbsa2	filetype:audio ICBSA -Verdi

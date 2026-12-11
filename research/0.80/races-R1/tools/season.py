@@ -72,9 +72,69 @@ def results(text):
     return out
 
 
-def chassis(text, driver, constructor=None):
-    """Шасси и мотор команды, за которую в сезоне выступал гонщик (блок таблицы «Teams and drivers»).
-    Возвращает список блоков [{'constructor','chassis','engine'}] — их может быть несколько."""
+def grid(body):
+    """Вики-таблица → прямоугольная сетка ячеек (сырой вики-текст) с раскрытыми rowspan/colspan."""
+    rows = []
+    for chunk in re.split(r'\n\|-[^\n]*', body):
+        cells = []
+        for line in chunk.split('\n'):
+            if line.startswith('{|') or line.startswith('|}') or line.startswith('|+'):
+                continue
+            if line.startswith('!') or line.startswith('|'):
+                for p in re.split(r'\|\||!!', line[1:]):
+                    segs = parse.wk._split_top(p)
+                    rs = cs = 1
+                    if len(segs) > 1 and re.search(r'(style|align|colspan|rowspan|class|scope|width|bgcolor|nowrap)\s*=?', segs[0], re.I):
+                        m = re.search(r'rowspan\s*=\s*"?(\d+)', segs[0], re.I)
+                        rs = int(m.group(1)) if m else 1
+                        m = re.search(r'colspan\s*=\s*"?(\d+)', segs[0], re.I)
+                        cs = int(m.group(1)) if m else 1
+                        p = '|'.join(segs[1:])
+                    cells.append([p.strip(), rs, cs])
+            elif cells:
+                cells[-1][0] += '\n' + line
+        if cells:
+            rows.append(cells)
+    out, pending = [], {}
+    for cells in rows:
+        row, c, it = [], 0, iter(cells)
+        cur = next(it, None)
+        while cur is not None or c in pending:
+            if c in pending:
+                txt, left = pending[c]
+                row.append(txt)
+                if left > 1:
+                    pending[c] = (txt, left - 1)
+                else:
+                    del pending[c]
+                c += 1
+                continue
+            txt, rs, cs = cur
+            for k in range(cs):
+                row.append(txt)
+                if rs > 1:
+                    pending[c] = (txt, rs - 1)
+                c += 1
+            cur = next(it, None)
+        out.append(row)
+    return out
+
+
+def _rounds(v):
+    """'All' → None (все этапы); '1–3, 5' → {1,2,3,5}."""
+    v = clean(v)
+    if not v or re.match(r'^all\b', v, re.I):
+        return None
+    s = set()
+    for a, b in re.findall(r'(\d+)(?:\s*[–\-—]\s*(\d+))?', v):
+        for k in range(int(a), int(b or a) + 1):
+            s.add(k)
+    return s or None
+
+
+def chassis(text, driver, constructor=None, rnd=None):
+    """Шасси и мотор победителя по таблице «Teams and drivers» статьи сезона: строки гонщика, у которых столбец Rounds включает этап rnd.
+    Возвращает список [{'constructor','chassis','engine'}] — разных вариантов может быть несколько."""
     body = None
     for m in re.finditer(r'\{\|.*?\n\|\}', text, re.S):
         head = m.group(0)[:700].lower()
@@ -83,31 +143,41 @@ def chassis(text, driver, constructor=None):
             break
     if body is None:
         return []
-    blocks, cur = [], None
-    for chunk in re.split(r'\n\|-[^\n]*', body)[1:]:
-        lines = [l for l in chunk.split('\n') if l.startswith('|') or l.startswith('!')]
-        cells = []
-        for l in lines:
-            for p in re.split(r'\|\||!!', l[1:]):
-                segs = parse.wk._split_top(p)
-                if len(segs) > 1 and re.search(r'(style|align|colspan|rowspan|class|scope|width|bgcolor|nowrap)\s*=?', segs[0], re.I):
-                    p = '|'.join(segs[1:])
-                cells.append((l[0], p.strip()))
-        hd = [k for k, (t, c) in enumerate(cells) if t == '!']
-        if hd and len(cells) > hd[0] + 2 and not clean(cells[0][1]).lower().startswith(('entrant', 'team')):
-            k = hd[0]
-            cur = {'constructor': clean(cells[k][1]), 'chassis': re.sub(r'\s*;\s*', ' / ', clean(cells[k + 1][1])), 'engine': clean(cells[k + 2][1]), 'text': chunk}
-            blocks.append(cur)
-        elif cur:
-            cur['text'] += '\n' + chunk
-    last = driver.split(' / ')[0].strip()
-    hits = [b for b in blocks if '[[' + last in b['text'] or last + ']]' in b['text'] or last in clean(b['text'])]
-    if constructor:
+    g = grid(body)
+    if not g:
+        return []
+    h0 = 0
+    for k in range(min(3, len(g))):
+        hh = [clean(c.lstrip('!')).lower() for c in g[k]]
+        if any(x.startswith('chassis') for x in hh):
+            h0 = k
+            break
+    h = [clean(c.lstrip('!')).lower() for c in g[h0]]
+    ic, ich, ie, idr, ir = col(h, 'constructor'), col(h, 'chassis'), col(h, 'engine'), col(h, 'driver'), col(h, 'rounds', 'round', 'rnd')
+    if None in (ic, ich, idr):
+        return []
+    name = driver.split(' / ')[0].strip()
+    if not any(name in clean(row[idr]) for row in g[h0 + 1:] if len(row) > idr):
+        name = name.split()[-1]  # «Nino Farina» в таблице гонки — «Giuseppe Farina» в таблице сезона
+    out = []
+    for row in g[h0 + 1:]:
+        if len(row) <= max(x for x in (ic, ich, idr, ie or 0, ir or 0)):
+            continue
+        if name not in clean(row[idr]):
+            continue
+        if ir is not None and rnd:
+            rr = _rounds(row[ir])
+            if rr is not None and rnd not in rr:
+                continue
+        d = {'constructor': clean(row[ic].lstrip('!')), 'chassis': re.sub(r'\s*;\s*', ' / ', clean(row[ich])), 'engine': clean(row[ie]) if ie is not None else None}
+        if d not in out:
+            out.append(d)
+    if constructor and len(out) > 1:
         c0 = constructor.split('-')[0].strip().lower()
-        h1 = [b for b in hits if b['constructor'].lower() == constructor.strip().lower()]
-        h2 = [b for b in hits if b['constructor'].lower().startswith(c0)]
-        hits = h1 or h2 or hits
-    return [{k: b[k] for k in ('constructor', 'chassis', 'engine')} for b in hits]
+        h1 = [b for b in out if b['constructor'].lower() == constructor.strip().lower()]
+        h2 = [b for b in out if b['constructor'].lower().startswith(c0)]
+        out = h1 or h2 or out
+    return out
 
 
 if __name__ == '__main__':
@@ -118,4 +188,4 @@ if __name__ == '__main__':
     r = results(x)
     print(json.dumps(r, ensure_ascii=False, indent=0))
     for g, v in r.items():
-        print(g, v['winner'], chassis(x, v['winner'], v['constructor']))
+        print(g, v['winner'], chassis(x, v['winner'], v['constructor'], int(calendar(x, y)[g]['round']) if g in calendar(x, y) else None))

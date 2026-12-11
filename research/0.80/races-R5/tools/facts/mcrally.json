@@ -373,15 +373,27 @@
   "rules": {
    "winner_by": null,
    "formula": null,
-   "classes": null,
+   "classes": [
+    "Large cars",
+    "Small cars (<1100cc)"
+   ],
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены"
+   "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены В 1931 году два зачёта: большие и малые машины (S1)."
   },
-  "prizes": [],
+  "prizes": [
+   {
+    "name": "Small cars (<1100cc)",
+    "to": "Victor E. Leverett (GB)",
+    "car": "Riley Nine Monaco Saloon (1087 cc)",
+    "started_from": "Stavanger",
+    "by": null,
+    "src": "S1"
+   }
+  ],
   "result": {
-   "winner": "Large cars: Donald Healey (GB) / Lewis Pearce / Humfrey E. Symons (GB) (3 travellers)",
+   "winner": "Donald Healey (GB) / Lewis Pearce / Humfrey E. Symons (GB) (3 travellers)",
    "car": "Invicta S-type 4.5 Litre (4467 cc)",
    "time": null,
    "avg_kmh": null,
@@ -496,15 +508,27 @@
   "rules": {
    "winner_by": null,
    "formula": null,
-   "classes": null,
+   "classes": [
+    "Large cars",
+    "Small cars (<1500 cc)"
+   ],
    "championship": null,
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены"
+   "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены В 1932 году два зачёта: большие и малые машины (S1)."
   },
-  "prizes": [],
+  "prizes": [
+   {
+    "name": "Small cars (<1500 cc)",
+    "to": "G. de Lavelette (F)/Charles de Cortanze (F)",
+    "car": "Peugeot 201C (1085 cc)",
+    "started_from": "Umeå",
+    "by": null,
+    "src": "S1"
+   }
+  ],
   "result": {
-   "winner": "Large cars: Maurice Vasselle (F) / François Duhamel (F)",
+   "winner": "Maurice Vasselle (F) / François Duhamel (F)",
    "car": "Hotchkiss AM 2 (2475 cc)",
    "time": null,
    "avg_kmh": null,
@@ -1260,6 +1284,13 @@
     "revid": 1383844622,
     "fetched": "2026-12-10"
    },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1949",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1949",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
     "lang": "fr",
@@ -1300,7 +1331,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt, śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -1378,9 +1410,75 @@
     "no": "#68; P 28797",
     "from": "Monte Carlo",
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Jean Trévoux",
+     "no": "36",
+     "car": "Hotchkiss 686 GS"
+    },
+    {
+     "pos": 2,
+     "driver": "Maurice Worms",
+     "no": "38",
+     "car": "Hotchkiss 686 GS"
+    },
+    {
+     "pos": 3,
+     "driver": "František Dobry",
+     "no": "68",
+     "car": "Bristol 400"
+    },
+    {
+     "pos": 4,
+     "driver": "Leonard Potter",
+     "no": "126",
+     "car": "Allard 3.6 L"
+    },
+    {
+     "pos": 5,
+     "driver": "Ken Wharton",
+     "no": "42",
+     "car": "Ford 3.6 L"
+    },
+    {
+     "pos": 6,
+     "driver": "Paul Vallée",
+     "no": "49",
+     "car": "Delahaye 135 MS"
+    },
+    {
+     "pos": 7,
+     "driver": "Jean Laroche",
+     "no": "22",
+     "car": "Salmson S4 E"
+    },
+    {
+     "pos": 8,
+     "driver": "Alan Godsal",
+     "no": "30",
+     "car": "Allard 3.6 L"
+    },
+    {
+     "pos": 9,
+     "driver": "Manuel Giró i Minguella",
+     "no": "177",
+     "car": "Ford V8"
+    },
+    {
+     "pos": 10,
+     "driver": "Salvador Fabregas Bas",
+     "no": "159",
+     "car": "Talbot 4L"
+    }
+   ],
+   "top10_pl_unit": null
   },
-  "weather": null
+  "weather": null,
+  "conflict": [
+   "starters: 230 против S7 204"
+  ]
  },
  "mcrally-1950": {
   "sources": {
@@ -1397,6 +1495,13 @@
     "title": "1950 Monte Carlo Rally",
     "revid": 1383844660,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1950",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1950",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -1438,7 +1543,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt, śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -1487,9 +1593,75 @@
     "no": "#224; 821 RU8",
     "from": "Monte Carlo",
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Marcel Becquart",
+     "no": "24",
+     "car": "Hotchkiss 686 GS"
+    },
+    {
+     "pos": 2,
+     "driver": "Maurice Gatsonides",
+     "no": "231",
+     "car": "Humber Snipe"
+    },
+    {
+     "pos": 3,
+     "driver": "Julio Quinlin",
+     "no": "224",
+     "car": "Simca 8"
+    },
+    {
+     "pos": 4,
+     "driver": "José Scaron",
+     "no": "221",
+     "car": "Simca 8"
+    },
+    {
+     "pos": 5,
+     "driver": "Marc Angelvin",
+     "no": "222",
+     "car": "Simca 8"
+    },
+    {
+     "pos": 6,
+     "driver": "Ingemar Wollert",
+     "no": "174",
+     "car": "Buick 4L"
+    },
+    {
+     "pos": 7,
+     "driver": "Sprenger van Eijk",
+     "no": "219",
+     "car": "Chevrolet Fleetmaster"
+    },
+    {
+     "pos": 8,
+     "driver": "Sydney Allard",
+     "no": "75",
+     "car": "Allard J2 Sport"
+    },
+    {
+     "pos": 9,
+     "driver": "Robert Manzon",
+     "no": "253",
+     "car": "Simca 8"
+    },
+    {
+     "pos": 10,
+     "driver": "Robert Nellemann",
+     "no": "138",
+     "car": "Ford Pilot"
+    }
+   ],
+   "top10_pl_unit": null
   },
-  "weather": null
+  "weather": null,
+  "conflict": [
+   "starters: 308 против S7 287"
+  ]
  },
  "mcrally-1951": {
   "sources": {
@@ -1506,6 +1678,13 @@
     "title": "1951 Monte Carlo Rally",
     "revid": 1383844697,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1951",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1951",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -1547,7 +1726,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt, śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -1596,9 +1776,75 @@
     "no": "#211; ZE 7445",
     "from": "Glasgow",
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "no": "277",
+     "driver": "Jean Trévoux",
+     "car": "Delahaye 175 S"
+    },
+    {
+     "pos": 2,
+     "no": "332",
+     "driver": "Comte de Monte Real",
+     "car": "Ford V8"
+    },
+    {
+     "pos": 3,
+     "no": "211",
+     "driver": "Cecil Vard",
+     "car": "Jaguar Mark V"
+    },
+    {
+     "pos": 4,
+     "no": "197",
+     "driver": "Gaston Gautruche",
+     "car": "Citroën 15/6"
+    },
+    {
+     "pos": 5,
+     "no": "114",
+     "driver": "Louis Chiron",
+     "car": "Delahaye 175 S"
+    },
+    {
+     "pos": 6,
+     "no": "267",
+     "driver": "R. F. Ellison",
+     "car": "Jowett Jupiter"
+    },
+    {
+     "pos": 306,
+     "no": "Ken Wharton",
+     "driver": "Ford 3.6L Pilot"
+    },
+    {
+     "pos": 8,
+     "no": "297",
+     "driver": "M. Nunes dos Santos",
+     "car": "BMW 340"
+    },
+    {
+     "pos": 9,
+     "no": "254",
+     "driver": "W. H. Waring",
+     "car": "Jaguar Mark V"
+    },
+    {
+     "pos": 10,
+     "no": "239",
+     "driver": "Gordon Wilkins",
+     "car": "Jowett Jupiter"
+    }
+   ],
+   "top10_pl_unit": null
   },
-  "weather": null
+  "weather": null,
+  "conflict": [
+   "date: 1951-01-23…1951-01-28 против S7 1951-01-22…1951-01-29",
+   "starters: 362 против S7 337"
+  ]
  },
  "mcrally-1952": {
   "sources": {
@@ -1718,6 +1964,13 @@
     "revid": 1388085161,
     "fetched": "2026-12-10"
    },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1953",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1953",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
     "lang": "fr",
@@ -1730,8 +1983,9 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
-   "rules": "S4"
+   "result": "S1+S7+S7",
+   "date": "S7",
+   "rules": "S7+S4"
   },
   "diff": [],
   "held": true,
@@ -1740,7 +1994,10 @@
    "ru": null,
    "edition": "XXIII"
   },
-  "date": null,
+  "date": {
+   "from": "1953-01-20",
+   "to": "1953-01-27"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -1751,7 +2008,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt/śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -1759,7 +2017,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 8,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -1767,13 +2025,13 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "penalty-points",
    "formula": null,
    "classes": null,
    "championship": "Championnat européen de Grand Tourisme (S4); по S1 — European Rally Championship с 1953 года",
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены"
+   "winner_by_src_note": "по виду итоговой таблицы S7: итог в очках, победитель — с наименьшим числом"
   },
   "prizes": [],
   "result": {
@@ -1781,8 +2039,8 @@
    "car": "Ford Zephyr (2262 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 404,
+   "classified": 346,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#365; VHK 194",
@@ -1800,7 +2058,76 @@
     "no": "",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Maurice Gatsonides",
+     "codriver": "Peter Worledge",
+     "car": "Ford Zephyr MK1",
+     "result": "2"
+    },
+    {
+     "pos": 2,
+     "driver": "Ian Appleyard",
+     "codriver": "Patricia Appleyard",
+     "car": "Jaguar MK7 3.4",
+     "result": "3"
+    },
+    {
+     "pos": 3,
+     "driver": "Roger Marion",
+     "codriver": "Jean Charmasson",
+     "car": "Citroën 15 Six",
+     "result": "3"
+    },
+    {
+     "pos": 4,
+     "driver": "Michel Grosgogeat",
+     "codriver": "Pierre Biagini",
+     "car": "Panhard Dyna X86",
+     "result": "4"
+    },
+    {
+     "pos": 5,
+     "driver": "Cecil Vard",
+     "codriver": "Arthur Jolley",
+     "car": "Jaguar MK5",
+     "result": "5"
+    },
+    {
+     "pos": 6,
+     "driver": "Stirling Moss",
+     "codriver": "John Cooper",
+     "car": "Sunbeam Talbot 90"
+    },
+    {
+     "pos": 7,
+     "driver": "Emillio Christillin",
+     "codriver": "Sandro Fiorio",
+     "car": "Lancia Aurelia B21"
+    },
+    {
+     "pos": 8,
+     "driver": "Donald Bennett",
+     "codriver": "Elsa Bennett",
+     "car": "Jaguar MK7 3.4"
+    },
+    {
+     "pos": 9,
+     "driver": "Sydney Herbert Allard",
+     "codriver": "Tom Allard",
+     "car": "Allard P1"
+    },
+    {
+     "pos": 10,
+     "driver": "Erado Matuella",
+     "codriver": "Roberto Piodi",
+     "car": "Lancia Aurelia B21"
+    }
+   ],
+   "top10_pl_unit": "очки (столбец «Punkty»; меньше — лучше)",
+   "points": "2"
   },
   "weather": null
  },
@@ -1812,6 +2139,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1954",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1954",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -1825,7 +2159,8 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
+   "result": "S1+S7+S7",
+   "date": "S7",
    "rules": "S4"
   },
   "diff": [],
@@ -1835,7 +2170,10 @@
    "ru": null,
    "edition": "XXIV"
   },
-  "date": null,
+  "date": {
+   "from": "1954-01-18",
+   "to": "1954-01-25"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -1846,7 +2184,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt/śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -1854,7 +2193,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 8,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -1876,8 +2215,8 @@
    "car": "Lancia Aurelia B20 GT (2451 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 363,
+   "classified": 329,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#69; 142843 TO",
@@ -1895,7 +2234,70 @@
     "no": "#394",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Louis Chiron",
+     "codriver": "Ciro Basadonna",
+     "car": "Lancia Aurelia B20 GT"
+    },
+    {
+     "pos": 2,
+     "driver": "Pierre David",
+     "codriver": "Paul Barbier",
+     "car": "Peugeot 203"
+    },
+    {
+     "pos": 3,
+     "driver": "André Blanchard",
+     "codriver": "Marcel Lecoq",
+     "car": "Panhard Dyna X86"
+    },
+    {
+     "pos": 4,
+     "driver": "Carsten Johansson",
+     "codriver": "Gunnar Jensen",
+     "car": "Renault 4 CV 1063"
+    },
+    {
+     "pos": 5,
+     "driver": "Jean Vial",
+     "codriver": "Gaston Panuel",
+     "car": "Renault 4 CV 1063"
+    },
+    {
+     "pos": 6,
+     "driver": "Ronnie Adams",
+     "codriver": "James Titterington",
+     "car": "Jaguar MK7 3.4"
+    },
+    {
+     "pos": 7,
+     "driver": "Madeleine Pochon",
+     "codriver": "Lise Renaud",
+     "car": "Renault 4 CV 1063"
+    },
+    {
+     "pos": 8,
+     "driver": "Cecil Vard",
+     "codriver": "Arthur Jolley",
+     "car": "Jaguar MK7 3.4"
+    },
+    {
+     "pos": 9,
+     "driver": "Paul Guiraud",
+     "codriver": "Henri Beau",
+     "car": "Peugeot 203"
+    },
+    {
+     "pos": 10,
+     "driver": "Georges Houel",
+     "codriver": "Julio Quinlin",
+     "car": "Alfa Romeo 1900"
+    }
+   ],
+   "top10_pl_unit": null
   },
   "weather": null
  },
@@ -1907,6 +2309,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1955",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1955",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -1920,7 +2329,8 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
+   "result": "S1+S7+S7",
+   "date": "S7",
    "rules": "S4"
   },
   "diff": [],
@@ -1930,7 +2340,10 @@
    "ru": null,
    "edition": "XXV"
   },
-  "date": null,
+  "date": {
+   "from": "1955-01-17",
+   "to": "1955-01-20"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -1949,7 +2362,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt/szuter"
   },
   "start": {
    "type": "multi-city",
@@ -1957,7 +2371,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 4,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -1971,6 +2385,7 @@
    "championship": "Championnat européen de Grand Tourisme (S4); по S1 — European Rally Championship с 1953 года",
    "points": null,
    "team_scoring": null,
+   "winner_by_hint": "в таблице S7 итог записан в столбце «Czas» (время), но величины малы (минуты) — способ зачёта года не установлен",
    "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены"
   },
   "prizes": [],
@@ -1979,8 +2394,8 @@
    "car": "Sunbeam-Talbot 90 Mk III (2267 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 319,
+   "classified": 272,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#201; A-68909",
@@ -1998,7 +2413,91 @@
     "no": "#255; H94-8070",
     "from": "Munich",
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Per Malling",
+     "codriver": "Gunnar Fadum",
+     "car": "Sunbeam MK III",
+     "result": "6:45"
+    },
+    {
+     "pos": 2,
+     "driver": "Georges Gillard",
+     "codriver": "Roger Dugat",
+     "car": "Panhard Dyna Z 850",
+     "result": "7:10",
+     "gap": "+25"
+    },
+    {
+     "pos": 3,
+     "driver": "Hanns Gerdum",
+     "codriver": "Joachim Kühling",
+     "car": "Mercedes-Benz 220",
+     "result": "7:22",
+     "gap": "+37"
+    },
+    {
+     "pos": 4,
+     "driver": "Gerry Burgess",
+     "codriver": "Peter Easton",
+     "car": "Ford Zephyr MK1",
+     "result": "7:40",
+     "gap": "+14"
+    },
+    {
+     "pos": 5,
+     "driver": "Walter Schock",
+     "codriver": "Rolf Moll",
+     "car": "Mercedes-Benz 220",
+     "result": "7:40",
+     "gap": "+55"
+    },
+    {
+     "pos": 6,
+     "driver": "Werner Lier",
+     "codriver": "Henri Ziegler",
+     "car": "Lancia Aurelia B21",
+     "result": "7:58",
+     "gap": "+1:13"
+    },
+    {
+     "pos": 7,
+     "driver": "Maurice Gatsonides",
+     "codriver": "Marcel Becquart",
+     "car": "Aston Martin DB2/4",
+     "result": "8:04",
+     "gap": "+1:19"
+    },
+    {
+     "pos": 8,
+     "driver": "Ronnie Adams",
+     "codriver": "Ernest McMillen",
+     "car": "Jaguar MK7 3.4",
+     "result": "8:14",
+     "gap": "+1:29"
+    },
+    {
+     "pos": 9,
+     "driver": "Peter Harper",
+     "codriver": "David Humphrey",
+     "car": "Sunbeam MK III",
+     "result": "8:33",
+     "gap": "+1:48"
+    },
+    {
+     "pos": 10,
+     "driver": "Henri Marang",
+     "codriver": "Diran Manoukian",
+     "car": "Citroën 15 Six",
+     "result": "9:15",
+     "gap": "+2:30"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "result_pl": "6:45",
+   "result_pl_note": "итог победителя в польской таблице (S7), столбец «Czas»; на полное время в пути не похоже (вероятно, штраф или сумма испытаний) — единица в источнике не названа"
   },
   "weather": null
  },
@@ -2010,6 +2509,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1956",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1956",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -2023,7 +2529,8 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
+   "result": "S1+S7+S7",
+   "date": "S7",
    "rules": "S4"
   },
   "diff": [],
@@ -2033,7 +2540,10 @@
    "ru": null,
    "edition": "XXVI"
   },
-  "date": null,
+  "date": {
+   "from": "1956-01-16",
+   "to": "1956-01-23"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -2044,7 +2554,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt/śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -2052,7 +2563,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 8,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -2066,6 +2577,7 @@
    "championship": "Championnat européen de Grand Tourisme (S4); по S1 — European Rally Championship с 1953 года",
    "points": null,
    "team_scoring": null,
+   "winner_by_hint": "в таблице S7 итог записан в столбце «Czas» (время), но величины малы (минуты) — способ зачёта года не установлен",
    "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены"
   },
   "prizes": [],
@@ -2074,8 +2586,8 @@
    "car": "Jaguar Mark VII (3442 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 308,
+   "classified": 233,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#164; PWK 700",
@@ -2093,7 +2605,91 @@
     "no": "#331; 845 DJ 06",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Ronnie Adams",
+     "codriver": "Frank Biggar",
+     "car": "Jaguar MK7 3.4",
+     "result": "3:33"
+    },
+    {
+     "pos": 2,
+     "driver": "Walter Schock",
+     "codriver": "Rolf Moll",
+     "car": "Mercedes-Benz 220 A",
+     "result": "3:39",
+     "gap": "+6"
+    },
+    {
+     "pos": 3,
+     "driver": "Peter Harper",
+     "codriver": "David Humphrey",
+     "car": "Sunbeam Alpine",
+     "result": "3:47",
+     "gap": "+14"
+    },
+    {
+     "pos": 4,
+     "driver": "Michel Grosgogeat",
+     "codriver": "Pierre Biagini",
+     "car": "DKW 3=6",
+     "result": "3:47",
+     "gap": "+14"
+    },
+    {
+     "pos": 5,
+     "driver": "Wolfgang Levy",
+     "codriver": "Georg Kokott",
+     "car": "Volkswagen Käfer Typ 122 1200",
+     "result": "3:49",
+     "gap": "+16"
+    },
+    {
+     "pos": 6,
+     "driver": "Walter Löffler",
+     "codriver": "Helmut Rathjen",
+     "car": "BMW 502",
+     "result": "3:50",
+     "gap": "+17"
+    },
+    {
+     "pos": 7,
+     "driver": "Pierre Courtes",
+     "codriver": "André Court-Payen",
+     "car": "Citroën DS 19",
+     "result": "3:51",
+     "gap": "+18"
+    },
+    {
+     "pos": 8,
+     "driver": "Maurice Gatsonides",
+     "codriver": "Marcel Becquart",
+     "car": "Standard Vanguard III",
+     "result": "3:53",
+     "gap": "+20"
+    },
+    {
+     "pos": 9,
+     "driver": "Per Malling",
+     "codriver": "Einar Jensen-Lund",
+     "car": "Panhard Dyna ZI",
+     "result": "3:54",
+     "gap": "+21"
+    },
+    {
+     "pos": 10,
+     "driver": "Jimmy Ray",
+     "codriver": "John Cutts",
+     "car": "Sunbeam Alpine",
+     "result": "3:56",
+     "gap": "+23"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "result_pl": "3:33",
+   "result_pl_note": "итог победителя в польской таблице (S7), столбец «Czas»; на полное время в пути не похоже (вероятно, штраф или сумма испытаний) — единица в источнике не названа"
   },
   "weather": null
  },
@@ -2124,6 +2720,13 @@
     "revid": 1388085161,
     "fetched": "2026-12-10"
    },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1958",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1958",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
     "lang": "fr",
@@ -2136,7 +2739,8 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
+   "result": "S1+S7+S7",
+   "date": "S7",
    "rules": "S4"
   },
   "diff": [],
@@ -2146,7 +2750,10 @@
    "ru": null,
    "edition": "XXVII"
   },
-  "date": null,
+  "date": {
+   "from": "1958-01-21",
+   "to": "1958-01-29"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -2157,7 +2764,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt"
   },
   "start": {
    "type": "multi-city",
@@ -2165,7 +2773,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 9,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -2179,6 +2787,7 @@
    "championship": "Championnat européen de Grand Tourisme (S4); по S1 — European Rally Championship с 1953 года",
    "points": null,
    "team_scoring": null,
+   "winner_by_hint": "в таблице S7 итог записан в столбце «Czas» (время), но величины малы (минуты) — способ зачёта года не установлен",
    "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены"
   },
   "prizes": [],
@@ -2187,8 +2796,8 @@
    "car": "Renault Dauphine Gordini R1091 (845 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 303,
+   "classified": 59,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#65; 9641 GN 75",
@@ -2206,7 +2815,91 @@
     "no": "#18; A 8052",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Guy Monraisse",
+     "codriver": "Jacques Feret",
+     "car": "Renault Dauphine",
+     "result": "25:20"
+    },
+    {
+     "pos": 2,
+     "driver": "Alexandre Gacon",
+     "codriver": "Leo Borsa",
+     "car": "Alfa Romeo Giulietta",
+     "result": "37:14",
+     "gap": "+11:54"
+    },
+    {
+     "pos": 3,
+     "driver": "Leif Vold-Johanssen",
+     "codriver": "Finn Huseby Kopperud",
+     "car": "DKW 896",
+     "result": "42:39",
+     "gap": "+17:19"
+    },
+    {
+     "pos": 4,
+     "driver": "Walter Löffler",
+     "codriver": "Carsten Johansson",
+     "car": "Volvo PV444",
+     "result": "48:27",
+     "gap": "+23:07"
+    },
+    {
+     "pos": 5,
+     "driver": "Peter Harper",
+     "codriver": "Peter Elbra",
+     "car": "Sunbeam Rapier",
+     "result": "48:48",
+     "gap": "+23:28"
+    },
+    {
+     "pos": 6,
+     "driver": "Maurice Gatsonides",
+     "codriver": "Marcel Becquart",
+     "car": "Triumph TR3A",
+     "result": "51:33",
+     "gap": "+26:13"
+    },
+    {
+     "pos": 7,
+     "driver": "Carl Spjuth",
+     "codriver": "Gino Anzil",
+     "car": "Alfa Romeo Giulietta",
+     "result": "52:32",
+     "gap": "+27:12"
+    },
+    {
+     "pos": 8,
+     "driver": "Henry Ziegler",
+     "codriver": "Julien Cots",
+     "car": "Sunbeam Rapier",
+     "result": "56:40",
+     "gap": "+31:20"
+    },
+    {
+     "pos": 9,
+     "driver": "Jean Maurin",
+     "codriver": "Michel Nicol",
+     "car": "Alfa Romeo Giulietta",
+     "result": "1:00:09",
+     "gap": "+34:49"
+    },
+    {
+     "pos": 10,
+     "driver": "Robert Nellemann",
+     "codriver": "Mogens Skarring",
+     "car": "Ford Zodiac",
+     "result": "1:03:20",
+     "gap": "+38:00"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "result_pl": "25:20",
+   "result_pl_note": "итог победителя в польской таблице (S7), столбец «Czas»; на полное время в пути не похоже (вероятно, штраф или сумма испытаний) — единица в источнике не названа"
   },
   "weather": null
  },
@@ -2225,6 +2918,13 @@
     "title": "1959 Monte Carlo Rally",
     "revid": 1325652683,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1959",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1959",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -2263,7 +2963,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt, śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -2285,6 +2986,7 @@
    "championship": "Championnat européen de Grand Tourisme (S4); по S1 — European Rally Championship с 1953 года",
    "points": null,
    "team_scoring": null,
+   "winner_by_hint": "в таблице S7 итог записан в столбце «Czas» (время), но величины малы (минуты) — способ зачёта года не установлен",
    "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены"
   },
   "prizes": [],
@@ -2312,9 +3014,97 @@
     "no": "",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "no": "176",
+     "driver": "Paul Coltelloni",
+     "car": "Citroën DS 19",
+     "result": "5:08"
+    },
+    {
+     "pos": 2,
+     "no": "211",
+     "driver": "André Thomas",
+     "car": "Simca Aronde",
+     "result": "5:30",
+     "gap": "+22"
+    },
+    {
+     "pos": 3,
+     "no": "158",
+     "driver": "Pierre Surles",
+     "car": "Panhard HBR 5",
+     "result": "7:58",
+     "gap": "+2:50"
+    },
+    {
+     "pos": 4,
+     "no": "187",
+     "driver": "Henri \"Ido\" Marang",
+     "car": "Citroën DS 19",
+     "result": "8:09",
+     "gap": "+3:01"
+    },
+    {
+     "pos": 5,
+     "no": "232",
+     "driver": "Ronnie Adams",
+     "car": "Sunbeam Rapier",
+     "result": "8:22",
+     "gap": "+3:14"
+    },
+    {
+     "pos": 6,
+     "no": "263",
+     "driver": "Gunnar Bengtsson",
+     "car": "Volvo 122",
+     "result": "8:57",
+     "gap": "+3:49"
+    },
+    {
+     "pos": 7,
+     "no": "132",
+     "driver": "Siegfried Eikelmann",
+     "car": "DKW 1000",
+     "result": "9:33",
+     "gap": "+4:25"
+    },
+    {
+     "pos": 8,
+     "no": "82",
+     "driver": "George Parkes",
+     "car": "Jaguar Mark 2",
+     "result": "9:59",
+     "gap": "+4:51"
+    },
+    {
+     "pos": 9,
+     "no": "111",
+     "driver": "Philip Walton",
+     "car": "Jaguar Mark 2",
+     "result": "10:01",
+     "gap": "+4:53"
+    },
+    {
+     "pos": 10,
+     "no": "208",
+     "driver": "Pat Moss-Carlsson",
+     "car": "Austin A35",
+     "result": "10:12",
+     "gap": "+5:04"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "result_pl": "5:08",
+   "result_pl_note": "итог победителя в польской таблице (S7), столбец «Czas»; на полное время в пути не похоже (вероятно, штраф или сумма испытаний) — единица в источнике не названа"
   },
-  "weather": null
+  "weather": null,
+  "conflict": [
+   "starters: 345 против S7 322",
+   "classified: 186 против S7 184"
+  ]
  },
  "mcrally-1960": {
   "sources": {
@@ -2324,6 +3114,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1960",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1960",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -2337,7 +3134,8 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
+   "result": "S1+S7+S7",
+   "date": "S7",
    "rules": "S4"
   },
   "diff": [],
@@ -2347,7 +3145,10 @@
    "ru": null,
    "edition": "XXIX"
   },
-  "date": null,
+  "date": {
+   "from": "1960-01-19",
+   "to": "1960-01-23"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -2358,7 +3159,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt/śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -2366,7 +3168,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 5,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -2380,6 +3182,7 @@
    "championship": "Championnat européen de Grand Tourisme (S4); по S1 — European Rally Championship с 1953 года",
    "points": null,
    "team_scoring": null,
+   "winner_by_hint": "в таблице S7 итог записан в столбце «Czas» (время), но величины малы (минуты) — способ зачёта года не установлен",
    "winner_by_note": "общее описание (S4): до начала 1960-х зачёт строился на регулярности — выдержать заданную среднюю скорость на пути сбора; экипажи разводили дополнительные испытания (манёвренность, круги по трассе Гран-при Монако, позже горный круг). Правила именно этого года в источниках не найдены"
   },
   "prizes": [],
@@ -2388,8 +3191,8 @@
    "car": "Mercedes-Benz 220SE (2195 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 311,
+   "classified": 152,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#128; S-JX 190",
@@ -2407,7 +3210,92 @@
     "no": "#135; S-JX 71",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Walter Schock",
+     "codriver": "Rolf Moll",
+     "car": "Mercedes-Benz 220 SE",
+     "result": "1:50",
+     "gap": "0.0"
+    },
+    {
+     "pos": 2,
+     "driver": "Eugen Böhringer",
+     "codriver": "Hermann Socher",
+     "car": "Mercedes-Benz 220 SE",
+     "result": "4:58",
+     "gap": "+3:08"
+    },
+    {
+     "pos": 3,
+     "driver": "Eberhard Mahle",
+     "codriver": "Roland Ott",
+     "car": "Mercedes-Benz 220 SE",
+     "result": "10:50",
+     "gap": "+9:00"
+    },
+    {
+     "pos": 4,
+     "driver": "Peter Harper",
+     "codriver": "Raymond Baxter",
+     "car": "Sunbeam Rapier III",
+     "result": "12:29",
+     "gap": "+10:39"
+    },
+    {
+     "pos": 5,
+     "driver": "Hans Tak",
+     "codriver": "Johan Swaab",
+     "car": "Mercedes-Benz 220 SE",
+     "result": "12:34",
+     "gap": "+10:44"
+    },
+    {
+     "pos": 6,
+     "driver": "Michael Sutcliffe",
+     "codriver": "George Philip Crabtree",
+     "car": "Ford Zephyr MK2",
+     "result": "13:35",
+     "gap": "+11:45"
+    },
+    {
+     "pos": 7,
+     "driver": "Werner Lier",
+     "codriver": "Heinrich Walter",
+     "car": "Sunbeam Rapier",
+     "result": "14:04",
+     "gap": "+12:14"
+    },
+    {
+     "pos": 8,
+     "driver": "Raymond Quilico",
+     "codriver": "Raphaël Michot",
+     "car": "DKW AU 1000 S",
+     "result": "14:23",
+     "gap": "+12:33"
+    },
+    {
+     "pos": 9,
+     "driver": "Carl-Otto Bremer",
+     "codriver": "Esko Väinölä",
+     "car": "Saab 93",
+     "result": "14:40",
+     "gap": "+12:50"
+    },
+    {
+     "pos": 10,
+     "driver": "Henri Marang",
+     "codriver": "Jacques Badoche",
+     "car": "Citroën DS 19",
+     "result": "15:28",
+     "gap": "+13:38"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "result_pl": "1:50",
+   "result_pl_note": "итог победителя в польской таблице (S7), столбец «Czas»; на полное время в пути не похоже (вероятно, штраф или сумма испытаний) — единица в источнике не названа"
   },
   "weather": null
  },
@@ -2419,6 +3307,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1961",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1961",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -2432,7 +3327,8 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
+   "result": "S1+S7+S7",
+   "date": "S7",
    "rules": "S4"
   },
   "diff": [],
@@ -2445,12 +3341,16 @@
    "ru": null,
    "edition": "XXX"
   },
-  "date": null,
+  "date": {
+   "from": "1961-01-21",
+   "to": "1961-01-28"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt/śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -2458,7 +3358,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 8,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -2472,6 +3372,7 @@
    "championship": "Championnat d'Europe des rallyes (S4, S1)",
    "points": null,
    "team_scoring": null,
+   "winner_by_hint": "в таблице S7 итог записан в столбце «Czas» (время), но величины малы (минуты) — способ зачёта года не установлен",
    "winner_by_note": "общее описание (S4): с начала 1960-х — скоростные спецучастки, но общий зачёт считали по «индексу» (коэффициент, уравнивающий слабые и мощные машины); зачёт по чистому времени — с середины 1960-х. Формула года в источниках не найдена"
   },
   "prizes": [],
@@ -2480,8 +3381,8 @@
    "car": "Panhard PL 17 Tigre (848 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 305,
+   "classified": 156,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#174; 9333 KJ 75",
@@ -2499,7 +3400,92 @@
     "no": "#220; 957 FC 45",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Maurice Martin",
+     "codriver": "Roger Bateau",
+     "car": "Panhard PL 17 Tigre",
+     "result": "45:01",
+     "gap": "0.0"
+    },
+    {
+     "pos": 2,
+     "driver": "Walter Löffler",
+     "codriver": "Hans-Joachim Walter",
+     "car": "Panhard PL 17 Tigre",
+     "result": "45:20",
+     "gap": "+18"
+    },
+    {
+     "pos": 3,
+     "driver": "Guy Jouanneaux",
+     "codriver": "Alain Coquillet",
+     "car": "Panhard PL 17 Tigre",
+     "result": "45:53",
+     "gap": "+52"
+    },
+    {
+     "pos": 4,
+     "driver": "Erik Carlsson",
+     "codriver": "Karl Erik Svensson",
+     "car": "Saab 94",
+     "result": "46:11",
+     "gap": "+1:09"
+    },
+    {
+     "pos": 5,
+     "driver": "Klaus Block",
+     "codriver": "Herbert Paul",
+     "car": "BMW 700",
+     "result": "46:16",
+     "gap": "+1:15"
+    },
+    {
+     "pos": 6,
+     "driver": "Esko Keinänen",
+     "codriver": "Rainer Eklund",
+     "car": "Škoda Octavia TS",
+     "result": "46:30",
+     "gap": "+1:28"
+    },
+    {
+     "pos": 7,
+     "driver": "Gérard Happel",
+     "codriver": "Jean Guichet",
+     "car": "Renault Ondine",
+     "result": "46:34",
+     "gap": "+1:33"
+    },
+    {
+     "pos": 8,
+     "driver": "José Behra",
+     "codriver": "Jean Bergès",
+     "car": "NSU Prinz Sport",
+     "result": "46:41",
+     "gap": "+1:39"
+    },
+    {
+     "pos": 9,
+     "driver": "Jacques Feret",
+     "codriver": "Guy Monraisse",
+     "car": "Renault Ondine",
+     "result": "47:02",
+     "gap": "+2:01"
+    },
+    {
+     "pos": 10,
+     "driver": "Paul von Metternich",
+     "codriver": "Hans Wencher",
+     "car": "BMW 700",
+     "result": "47:13",
+     "gap": "+2:11"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "result_pl": "45:01",
+   "result_pl_note": "итог победителя в польской таблице (S7), столбец «Czas»; на полное время в пути не похоже (вероятно, штраф или сумма испытаний) — единица в источнике не названа"
   },
   "weather": null
  },
@@ -2511,6 +3497,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1962",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1962",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -2524,7 +3517,8 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
+   "result": "S1+S7+S7",
+   "date": "S7",
    "rules": "S4"
   },
   "diff": [],
@@ -2534,7 +3528,10 @@
    "ru": null,
    "edition": "XXXI"
   },
-  "date": null,
+  "date": {
+   "from": "1962-01-20",
+   "to": "1962-01-25"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -2545,7 +3542,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt"
   },
   "start": {
    "type": "multi-city",
@@ -2553,7 +3551,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 6,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -2567,6 +3565,7 @@
    "championship": "Championnat d'Europe des rallyes (S4, S1)",
    "points": null,
    "team_scoring": null,
+   "winner_by_hint": "в таблице S7 итог записан в столбце «Czas» (время), но величины малы (минуты) — способ зачёта года не установлен",
    "winner_by_note": "общее описание (S4): с начала 1960-х — скоростные спецучастки, но общий зачёт считали по «индексу» (коэффициент, уравнивающий слабые и мощные машины); зачёт по чистому времени — с середины 1960-х. Формула года в источниках не найдена"
   },
   "prizes": [],
@@ -2575,8 +3574,8 @@
    "car": "Saab 96 (841 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 313,
+   "classified": 247,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#303; P 61444",
@@ -2594,7 +3593,92 @@
     "no": "#155; 5192 RW",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Erik Carlsson",
+     "codriver": "Gunnar Häggbom",
+     "car": "Saab 96",
+     "result": "48:00",
+     "gap": "0.0"
+    },
+    {
+     "pos": 2,
+     "driver": "Eugen Böhringer",
+     "codriver": "Peter Lang",
+     "car": "Mercedes-Benz 220 SE",
+     "result": "48:27",
+     "gap": "+27"
+    },
+    {
+     "pos": 3,
+     "driver": "Paddy Hopkirk",
+     "codriver": "Jack Scott",
+     "car": "Sunbeam Rapier",
+     "result": "49:12",
+     "gap": "+1:12"
+    },
+    {
+     "pos": 4,
+     "driver": "Peter Roderick Procter",
+     "codriver": "Graham Robson",
+     "car": "Sunbeam Rapier",
+     "result": "49:57",
+     "gap": "+1:57"
+    },
+    {
+     "pos": 5,
+     "driver": "Pierre Gele",
+     "codriver": "André Guilhaudin",
+     "car": "DKW Junior",
+     "result": "50:19",
+     "gap": "+2:19"
+    },
+    {
+     "pos": 6,
+     "driver": "Gunnar Andersson",
+     "codriver": "Walter Karlsson",
+     "car": "Volvo PV 544 Sport",
+     "result": "50:20",
+     "gap": "+2:20"
+    },
+    {
+     "pos": 7,
+     "driver": "Bob Neyret",
+     "codriver": "Jacques Terramorsi",
+     "car": "Citroën DS 19",
+     "result": "50:31",
+     "gap": "+2:31"
+    },
+    {
+     "pos": 8,
+     "driver": "Hermann Kühne",
+     "codriver": "Hans Wencher",
+     "car": "Mercedes-Benz 220 SE",
+     "result": "50:47",
+     "gap": "+2:47"
+    },
+    {
+     "pos": 9,
+     "driver": "Piero Frescobaldi",
+     "codriver": "Marcello De Luca",
+     "car": "Lancia Flavia",
+     "result": "50:57",
+     "gap": "+2:57"
+    },
+    {
+     "pos": 10,
+     "driver": "Graham Hill",
+     "codriver": "Peter Jopp",
+     "car": "Sunbeam Rapier IIIA",
+     "result": "50:58",
+     "gap": "+2:58"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "result_pl": "48:00",
+   "result_pl_note": "итог победителя в польской таблице (S7), столбец «Czas»; на полное время в пути не похоже (вероятно, штраф или сумма испытаний) — единица в источнике не названа"
   },
   "weather": null
  },
@@ -2606,6 +3690,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1963",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1963",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -2619,7 +3710,8 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
+   "result": "S1+S7+S7",
+   "date": "S7",
    "rules": "S4"
   },
   "diff": [],
@@ -2629,7 +3721,10 @@
    "ru": null,
    "edition": "XXXII"
   },
-  "date": null,
+  "date": {
+   "from": "1963-01-20",
+   "to": "1963-01-24"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -2640,7 +3735,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt"
   },
   "start": {
    "type": "multi-city",
@@ -2648,7 +3744,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 5,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -2662,6 +3758,7 @@
    "championship": "Championnat d'Europe des rallyes (S4, S1)",
    "points": null,
    "team_scoring": null,
+   "winner_by_hint": "в таблице S7 итог записан в столбце «Czas» (время), но величины малы (минуты) — способ зачёта года не установлен",
    "winner_by_note": "общее описание (S4): с начала 1960-х — скоростные спецучастки, но общий зачёт считали по «индексу» (коэффициент, уравнивающий слабые и мощные машины); зачёт по чистому времени — с середины 1960-х. Формула года в источниках не найдена"
   },
   "prizes": [],
@@ -2670,8 +3767,8 @@
    "car": "Saab 96 (841 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 296,
+   "classified": 96,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#283; P 77558",
@@ -2689,7 +3786,92 @@
     "no": "#288; 977 ARX",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Erik Carlsson",
+     "codriver": "Gunnar Palm",
+     "car": "Saab 96 Sport",
+     "result": "49:52",
+     "gap": "0.0"
+    },
+    {
+     "pos": 2,
+     "driver": "Pauli Toivonen",
+     "codriver": "Anssi Järvi",
+     "car": "Citroën DS 19",
+     "result": "50:14",
+     "gap": "+22"
+    },
+    {
+     "pos": 3,
+     "driver": "Rauno Aaltonen",
+     "codriver": "Tony Ambrose",
+     "car": "Morris Mini Cooper",
+     "result": "50:55",
+     "gap": "+1:03"
+    },
+    {
+     "pos": 4,
+     "driver": "Lucien Bianchi",
+     "codriver": "Jean-Claude Ogier",
+     "car": "Citroën DS 19",
+     "result": "51:41",
+     "gap": "+1:49"
+    },
+    {
+     "pos": 5,
+     "driver": "Bob Neyret",
+     "codriver": "Jacques Terramorsi",
+     "car": "Citroën DS 19",
+     "result": "51:46",
+     "gap": "+1:54"
+    },
+    {
+     "pos": 6,
+     "driver": "Paddy Hopkirk",
+     "codriver": "Jack Scott",
+     "car": "Morris Mini Cooper",
+     "result": "51:50",
+     "gap": "+1:58"
+    },
+    {
+     "pos": 7,
+     "driver": "Roger de Lageneste",
+     "codriver": "Carl du Genestoux",
+     "car": "Citroën DS 19",
+     "result": "52:42",
+     "gap": "+2:50"
+    },
+    {
+     "pos": 8,
+     "driver": "Olle Dahl",
+     "codriver": "Lars-Erik Haag",
+     "car": "Volvo 122",
+     "result": "53:02",
+     "gap": "+3:10"
+    },
+    {
+     "pos": 9,
+     "driver": "Gunnar Andersson",
+     "codriver": "Walter Karlsson",
+     "car": "Volvo 122",
+     "result": "53:38",
+     "gap": "+3:46"
+    },
+    {
+     "pos": 10,
+     "driver": "Guy Verrier",
+     "codriver": "Alec",
+     "car": "Citroën DS 19",
+     "result": "53:48",
+     "gap": "+3:56"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "result_pl": "49:52",
+   "result_pl_note": "итог победителя в польской таблице (S7), столбец «Czas»; на полное время в пути не похоже (вероятно, штраф или сумма испытаний) — единица в источнике не названа"
   },
   "weather": null
  },
@@ -2701,6 +3883,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1964",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1964",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -2714,8 +3903,9 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
-   "rules": "S4"
+   "result": "S1+S7+S7",
+   "date": "S7",
+   "rules": "S7+S4"
   },
   "diff": [],
   "held": true,
@@ -2724,7 +3914,10 @@
    "ru": null,
    "edition": "XXXIII"
   },
-  "date": null,
+  "date": {
+   "from": "1964-01-18",
+   "to": "1964-01-21"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -2735,7 +3928,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt, śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -2743,7 +3937,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 4,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -2751,13 +3945,13 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "penalty-points",
    "formula": null,
    "classes": null,
    "championship": "Championnat d'Europe des rallyes (S4, S1)",
    "points": null,
    "team_scoring": null,
-   "winner_by_note": "общее описание (S4): с начала 1960-х — скоростные спецучастки, но общий зачёт считали по «индексу» (коэффициент, уравнивающий слабые и мощные машины); зачёт по чистому времени — с середины 1960-х. Формула года в источниках не найдена"
+   "winner_by_src_note": "по виду итоговой таблицы S7: итог в очках, победитель — с наименьшим числом"
   },
   "prizes": [],
   "result": {
@@ -2765,8 +3959,8 @@
    "car": "Morris Mini Cooper S (1071 cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 299,
+   "classified": 163,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#37; 33 EJB",
@@ -2784,7 +3978,81 @@
     "no": "#131; P 44301",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Paddy Hopkirk",
+     "codriver": "Henry Liddon",
+     "car": "Morris Cooper S",
+     "result": "2536.27"
+    },
+    {
+     "pos": 2,
+     "driver": "Bo Ljungfeldt",
+     "codriver": "Fergus Sager",
+     "car": "Ford Falcon Sprint",
+     "result": "2566.71"
+    },
+    {
+     "pos": 3,
+     "driver": "Erik Carlsson",
+     "codriver": "Gunnar Palm",
+     "car": "Saab 96",
+     "result": "2573.77"
+    },
+    {
+     "pos": 4,
+     "driver": "Timo Mäkinen",
+     "codriver": "Patrick Vanson",
+     "car": "Morris Cooper S",
+     "result": "2593.86"
+    },
+    {
+     "pos": 5,
+     "driver": "Pat Moss-Carlsson",
+     "codriver": "Ursula Wirth",
+     "car": "Saab 96",
+     "result": "2596.97"
+    },
+    {
+     "pos": 6,
+     "driver": "Tom Trana",
+     "codriver": "Sune Lindström",
+     "car": "Volvo PV544",
+     "result": "2609.74"
+    },
+    {
+     "pos": 7,
+     "driver": "Rauno Aaltonen",
+     "codriver": "Tony Ambrose",
+     "car": "Morris Cooper S",
+     "result": "2619.55"
+    },
+    {
+     "pos": 8,
+     "driver": "Eugen Böhringer",
+     "codriver": "Klaus Kaiser",
+     "car": "Mercedes-Benz 300 SE",
+     "result": "2621.92"
+    },
+    {
+     "pos": 9,
+     "driver": "Carl-Magnus Skogh",
+     "codriver": "Lennart Berggren",
+     "car": "Volvo PV544",
+     "result": "2646.76"
+    },
+    {
+     "pos": 10,
+     "driver": "Pauli Toivonen",
+     "codriver": "Anssi Järvi",
+     "car": "Volkswagen 1500 S",
+     "result": "2685.21"
+    }
+   ],
+   "top10_pl_unit": "очки (столбец «Punkty»; меньше — лучше)",
+   "points": "2536.27"
   },
   "weather": null
  },
@@ -2804,6 +4072,13 @@
     "fetched": "2026-12-11",
     "revid": 0
    },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1965",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1965",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
     "lang": "fr",
@@ -2816,8 +4091,9 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
-   "rules": "S4"
+   "result": "S1+S7+S7",
+   "date": "S7",
+   "rules": "S7+S4"
   },
   "diff": [],
   "held": true,
@@ -2826,7 +4102,10 @@
    "ru": null,
    "edition": "XXXIV"
   },
-  "date": null,
+  "date": {
+   "from": "1965-01-16",
+   "to": "1965-01-25"
+  },
   "format": "rally-concentration",
   "venue": null,
   "route": {
@@ -2837,7 +4116,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt, śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -2845,7 +4125,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 10,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -2853,12 +4133,13 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "penalty-points",
    "formula": null,
    "classes": null,
    "championship": "Championnat d'Europe des rallyes (S4, S1)",
    "points": null,
-   "team_scoring": null
+   "team_scoring": null,
+   "winner_by_src_note": "по виду итоговой таблицы S7: итог в очках, победитель — с наименьшим числом"
   },
   "prizes": [
    {
@@ -2874,8 +4155,8 @@
    "car": "Mini Cooper S (1071cc)",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 237,
+   "classified": 35,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#52; AJB44B",
@@ -2893,7 +4174,81 @@
     "no": "#49; PA 12570",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Timo Mäkinen",
+     "codriver": "Paul Easter",
+     "car": "BMC Mini Cooper S",
+     "result": "5118"
+    },
+    {
+     "pos": 2,
+     "driver": "Eugen Böhringer",
+     "codriver": "Rolf Wütherich",
+     "car": "Porsche 904 Carrera GTS",
+     "result": "5613"
+    },
+    {
+     "pos": 3,
+     "driver": "Pat Moss",
+     "codriver": "Elisabeth Nyström",
+     "car": "Saab 96",
+     "result": "5871"
+    },
+    {
+     "pos": 4,
+     "driver": "Peter Jarper",
+     "codriver": "Jan Hall",
+     "car": "Sunbeam Tiger",
+     "result": "6193"
+    },
+    {
+     "pos": 5,
+     "driver": "Herbert Linge",
+     "codriver": "Peter Halk",
+     "car": "Porsche 911",
+     "result": "6655"
+    },
+    {
+     "pos": 6,
+     "driver": "Roger Clark",
+     "codriver": "Arnold Porter",
+     "car": "Rover 2000",
+     "result": "6728"
+    },
+    {
+     "pos": 7,
+     "driver": "Robert Neyret",
+     "codriver": "Jacques Terramorsi",
+     "car": "Citroën DS 19",
+     "result": "6883"
+    },
+    {
+     "pos": 8,
+     "driver": "Bengt Soderstrom",
+     "codriver": "So Svedberg",
+     "car": "Ford Cortina",
+     "result": "6911"
+    },
+    {
+     "pos": 9,
+     "driver": "Henry Taylor",
+     "codriver": "Brian Melia",
+     "car": "Ford Cortina",
+     "result": "6983"
+    },
+    {
+     "pos": 10,
+     "driver": "Hans Walter",
+     "codriver": "Werner Lier",
+     "car": "BMW 1800 Ti",
+     "result": "7145"
+    }
+   ],
+   "top10_pl_unit": "очки (столбец «Punkty»; меньше — лучше)",
+   "points": "5118"
   },
   "weather": null
  },
@@ -2905,6 +4260,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1966",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1966",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -2918,12 +4280,14 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
-   "rules": "S4"
+   "result": "S1+S7+S7",
+   "date": "S7",
+   "rules": "S7+S4"
   },
   "diff": [],
   "notes": [
-   "Первые четыре на финише (Мякинен, Аалтонен, Хопкирк на Mini Cooper и Р. Кларк на Ford Cortina) дисквалифицированы за лампы фар; всего дисквалифицировано 10 машин; победа перешла к Тойвонену (Citroën). Розмари Смит (Hillman Imp) лишена Кубка дам (S1)"
+   "Первые четыре на финише (Мякинен, Аалтонен, Хопкирк на Mini Cooper и Р. Кларк на Ford Cortina) дисквалифицированы за лампы фар; всего дисквалифицировано 10 машин; победа перешла к Тойвонену (Citroën). Розмари Смит (Hillman Imp) лишена Кубка дам (S1)",
+   "По S4 дисквалифицированы три Mini (Мякинен, Аалтонен, Хопкирк — 1–3-е места), две Ford Cortina Lotus (Кларк — 4-й, Сёдерстрём — 8-й) и Hillman Imp Розмари Смит: свет фар не отвечал новым правилам группы 1; Тойвонен на финише был пятым."
   ],
   "held": true,
   "name": {
@@ -2931,7 +4295,10 @@
    "ru": null,
    "edition": "XXXV"
   },
-  "date": null,
+  "date": {
+   "from": "1966-01-14",
+   "to": "1966-01-20"
+  },
   "format": "rally-stages",
   "venue": null,
   "route": {
@@ -2942,7 +4309,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt, śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -2950,7 +4318,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 7,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -2958,12 +4326,13 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": null,
    "championship": "Championnat d'Europe des rallyes (S4, S1)",
    "points": null,
-   "team_scoring": null
+   "team_scoring": null,
+   "winner_by_src_note": "по виду итоговой таблицы S7: итог — время"
   },
   "prizes": [
    {
@@ -2976,10 +4345,10 @@
   "result": {
    "winner": "Pauli Toivonen (FIN) / Ensio Mikander (FIN)",
    "car": "Citroën DS21 (2175 cc)",
-   "time": null,
+   "time": "3:39:54",
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 192,
+   "classified": 73,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#195; 8625 SC 75",
@@ -2997,9 +4366,95 @@
     "no": "#140; TO 756708",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Pauli Toivonen",
+     "codriver": "Ensio Mikander",
+     "car": "Citroën DS",
+     "result": "3:39:54"
+    },
+    {
+     "pos": 2,
+     "driver": "René Trautman",
+     "codriver": "Jean-Pierre Hanrioud",
+     "car": "Lancia Flavia",
+     "result": "3:40:40",
+     "gap": "+46"
+    },
+    {
+     "pos": 3,
+     "driver": "Ove Andersson",
+     "codriver": "Rolf Dahlgreen",
+     "car": "Lancia Flavia",
+     "result": "3:41:18",
+     "gap": "+1:24"
+    },
+    {
+     "pos": 4,
+     "driver": "Bob Neyret",
+     "codriver": "Jacques Terramorsi",
+     "car": "Citroën DS",
+     "result": "3:46:00",
+     "gap": "+6:06"
+    },
+    {
+     "pos": 5,
+     "driver": "Leo Cella",
+     "codriver": "Luciano Lombardini",
+     "car": "Lancia Flavia",
+     "result": "3:46:12",
+     "gap": "+6:18"
+    },
+    {
+     "pos": 6,
+     "driver": "Rob Slotemaker",
+     "codriver": "Robert Gorris",
+     "car": "BMW 1800",
+     "result": "3:46:59",
+     "gap": "+7:05"
+    },
+    {
+     "pos": 7,
+     "driver": "Guy Verrier",
+     "codriver": "Bernard Pasquier",
+     "car": "Citroën DS 21",
+     "result": "3:47:00",
+     "gap": "+7:06"
+    },
+    {
+     "pos": 8,
+     "driver": "Jorma Lusenius",
+     "codriver": "Jarvi",
+     "car": "Lancia Flavia Coupé",
+     "result": "3:49:01",
+     "gap": "+9:07"
+    },
+    {
+     "pos": 9,
+     "driver": "Claude Laurent",
+     "codriver": "Jacques Marché",
+     "car": "Citroën DS 21",
+     "result": "3:54:00",
+     "gap": "+14:06"
+    },
+    {
+     "pos": 10,
+     "driver": "Geoffrey Mabbs",
+     "codriver": "Jim Porter",
+     "car": "Rover 2000",
+     "result": "3:59:17",
+     "gap": "+19:23"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "time_note": "по польской таблице (S7), столбец «Czas»"
   },
-  "weather": null
+  "weather": null,
+  "conflict": [
+   "место Розмари Смит до дисквалификации: 6-е (S1) против 25-го (S4)"
+  ]
  },
  "mcrally-1967": {
   "sources": {
@@ -3009,6 +4464,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1967",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1967",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -3022,7 +4484,8 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
+   "result": "S1+S7+S7",
+   "date": "S7",
    "rules": "S4"
   },
   "diff": [],
@@ -3032,7 +4495,10 @@
    "ru": null,
    "edition": "XXXVI"
   },
-  "date": null,
+  "date": {
+   "from": "1967-01-14",
+   "to": "1967-01-20"
+  },
   "format": "rally-stages",
   "venue": null,
   "route": {
@@ -3043,7 +4509,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt, śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -3051,7 +4518,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 7,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -3072,8 +4539,8 @@
    "car": "Mini Cooper S",
    "time": null,
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 195,
+   "classified": 92,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#177; LBL 6D",
@@ -3091,7 +4558,70 @@
     "no": "",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Rauno Aaltonen",
+     "codriver": "Henry Liddon",
+     "car": "Mini Cooper S"
+    },
+    {
+     "pos": 2,
+     "driver": "Ove Andersson",
+     "codriver": "John Davenport",
+     "car": "Lancia Flavia 1.3 HF"
+    },
+    {
+     "pos": 3,
+     "driver": "Vic Elford",
+     "codriver": "David Stone",
+     "car": "Porsche 911 S"
+    },
+    {
+     "pos": 4,
+     "driver": "Leo Cella",
+     "codriver": "Luciano Lombardini",
+     "car": "Lancia Fulvia 1.3 HF"
+    },
+    {
+     "pos": 5,
+     "driver": "Sandro Munari",
+     "codriver": "George Harris",
+     "car": "Lancia Flavia 1.3 HF"
+    },
+    {
+     "pos": 6,
+     "driver": "Paddy Hopkirk",
+     "codriver": "Ron Crellin",
+     "car": "BMC Mini Cooper S"
+    },
+    {
+     "pos": 7,
+     "driver": "Jean François Piot",
+     "codriver": "Michel Karaky",
+     "car": "Renault 8 Gordini"
+    },
+    {
+     "pos": 8,
+     "driver": "Berndt Jansson",
+     "codriver": "Marianne Sengtsmann",
+     "car": "Renault 8 Gordini"
+    },
+    {
+     "pos": 9,
+     "driver": "Jean Vinatier",
+     "codriver": "Claude Roure",
+     "car": "Renault 8 Gordini"
+    },
+    {
+     "pos": 10,
+     "driver": "Raymond Joss",
+     "codriver": "Tony Fall",
+     "car": "BMC Mini Cooper S"
+    }
+   ],
+   "top10_pl_unit": null
   },
   "weather": null
  },
@@ -3103,6 +4633,13 @@
     "title": "Monte Carlo Rally",
     "revid": 1388085161,
     "fetched": "2026-12-10"
+   },
+   "S7": {
+    "url": "https://pl.wikipedia.org/wiki/Rajd_Monte_Carlo_1968",
+    "lang": "pl",
+    "title": "Rajd Monte Carlo 1968",
+    "fetched": "2026-12-11",
+    "revid": 0
    },
    "S4": {
     "url": "https://fr.wikipedia.org/wiki/Rallye_automobile_Monte-Carlo",
@@ -3116,8 +4653,9 @@
    "held": "S1",
    "route": "S1",
    "start": "S1",
-   "result": "S1",
-   "rules": "S4"
+   "result": "S1+S7+S7",
+   "date": "S7",
+   "rules": "S7+S4"
   },
   "diff": [],
   "held": true,
@@ -3126,7 +4664,10 @@
    "ru": null,
    "edition": "XXXVII"
   },
-  "date": null,
+  "date": {
+   "from": "1968-01-20",
+   "to": "1968-01-25"
+  },
   "format": "rally-stages",
   "venue": null,
   "route": {
@@ -3137,7 +4678,8 @@
     }
    ],
    "start_cities_full_list": null,
-   "finish": "Monte Carlo"
+   "finish": "Monte Carlo",
+   "surface": "asfalt, śnieg"
   },
   "start": {
    "type": "multi-city",
@@ -3145,7 +4687,7 @@
    "interval": null
   },
   "schedule": {
-   "days": null,
+   "days": 6,
    "stages": null,
    "stage_km": null,
    "night": null,
@@ -3153,21 +4695,22 @@
    "notes": null
   },
   "rules": {
-   "winner_by": null,
+   "winner_by": "time",
    "formula": null,
    "classes": null,
    "championship": "по S1 в 1968 и 1969 годах ралли не входило в чемпионат Европы",
    "points": null,
-   "team_scoring": null
+   "team_scoring": null,
+   "winner_by_src_note": "по виду итоговой таблицы S7: итог — время"
   },
   "prizes": [],
   "result": {
    "winner": "Vic Elford (GB)/ David Stone (GB)",
    "car": "Porsche 911T (1991 cc)",
-   "time": null,
+   "time": "3:55:16",
    "avg_kmh": null,
-   "starters": null,
-   "classified": null,
+   "starters": 200,
+   "classified": 79,
    "pole": null,
    "fastest_lap": null,
    "start_no": "#210; S-C9166",
@@ -3185,7 +4728,81 @@
     "no": "#18; ORX 7F",
     "from": null,
     "km": null
-   }
+   },
+   "top10_pl": [
+    {
+     "pos": 1,
+     "driver": "Vic Elford",
+     "codriver": "David Stone",
+     "car": "Porsche 911 T",
+     "result": "3:55:16"
+    },
+    {
+     "pos": 2,
+     "driver": "Pauli Toivonen",
+     "codriver": "Martti Tiukkanen",
+     "car": "Porsche 911 T",
+     "result": "3:56:32"
+    },
+    {
+     "pos": 3,
+     "driver": "Rauno Aaltonen",
+     "codriver": "Henry Liddon",
+     "car": "BMC Mini Cooper",
+     "result": "4:00:51"
+    },
+    {
+     "pos": 4,
+     "driver": "Tony Fall",
+     "codriver": "Mike Wood",
+     "car": "BMC Mini Cooper",
+     "result": "4:03:55"
+    },
+    {
+     "pos": 5,
+     "driver": "Paddy Hopkirk",
+     "codriver": "Ron Crellin",
+     "car": "BMC Mini Cooper",
+     "result": "4:04:12"
+    },
+    {
+     "pos": 6,
+     "driver": "Ove Andersson",
+     "codriver": "John Davenport",
+     "car": "Lancia Fulvia HF",
+     "result": "4:04:26"
+    },
+    {
+     "pos": 7,
+     "driver": "Jean Vinatie",
+     "codriver": "Jean-Francois Jacob",
+     "car": "Alpine-Renault A110 1300",
+     "result": "4:04:36"
+    },
+    {
+     "pos": 8,
+     "driver": "Leo Cella",
+     "codriver": "Alcide Paganelli",
+     "car": "Lancia Fulvia HF",
+     "result": "4:06:47"
+    },
+    {
+     "pos": 9,
+     "driver": "Hannu Mikkola",
+     "codriver": "Ainssi Jarvi",
+     "car": "Datsun 2000",
+     "result": "4:09:08"
+    },
+    {
+     "pos": 10,
+     "driver": "Björn Waldegård",
+     "codriver": "Lars Helmer",
+     "car": "Porsche 911 T",
+     "result": "4:11:43"
+    }
+   ],
+   "top10_pl_unit": "время (столбец «Czas»; что именно суммировалось, источник не говорит)",
+   "time_note": "по польской таблице (S7), столбец «Czas»"
   },
   "weather": null
  },
@@ -3259,14 +4876,23 @@
   },
   "rules": {
    "winner_by": "time",
-   "formula": null,
+   "formula": "чемпионат Европы 1969 года — только группы 1, 2 и 3; для групп 4, 5, 6 организаторы один раз устроили отдельное «Ралли Средиземноморья» (S4)",
    "classes": null,
    "championship": "по S1 в 1968 и 1969 годах ралли не входило в чемпионат Европы; по S2 — первый этап чемпионата Европы для марок 1969 года, но итоги в зачёт не пошли (ФИА: параллельно шло «Ралли Средиземноморья» для групп 4–6)",
    "points": null,
    "team_scoring": null,
    "winner_by_note": "сумма времени на спецучастках (в таблице итогов — время)"
   },
-  "prizes": [],
+  "prizes": [
+   {
+    "name": "Rallye Méditerranée — отдельный зачёт для групп 4–6 на том же маршруте и в те же дни (13 экипажей)",
+    "to": "Harry Källström / Gunnar Häggbom",
+    "car": "Lancia Fulvia",
+    "note": "2-е место — Jean-Pierre Nicolas / Claude Roure (Alpine A110)",
+    "by": null,
+    "src": "S4"
+   }
+  ],
   "result": {
    "winner": "Björn Waldegård / Lars Helmer (S)",
    "car": "Porsche 911S (1991 cc)",
@@ -4689,14 +6315,21 @@
     "title": "1973 Monte Carlo Rally",
     "revid": 1384192317,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1973",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1973",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -4880,7 +6513,170 @@
     "min": 4788,
     "max": 5060
    },
-   "liaison_km": null
+   "liaison_km": null,
+   "total_km_de": 4800.0,
+   "stages": [
+    {
+     "day": "21. Jan",
+     "ss": "1",
+     "name": "Col du Corobin",
+     "km": 17.0,
+     "start_time": "15:00",
+     "winner": "Sandro Munari; Hannu Mikkola",
+     "time": "13:29"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "2",
+     "name": "Pont des Miolans",
+     "km": 26.0,
+     "start_time": "10:36",
+     "winner": "Jean-Claude Andruet; Jean-Luc Thérier",
+     "time": "19:13"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "3",
+     "name": "Laborel",
+     "km": 20.0,
+     "start_time": "13:49",
+     "winner": "Hannu Mikkola",
+     "time": "15:45"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "4",
+     "name": "Burzet",
+     "km": 50.0,
+     "start_time": "17:11",
+     "winner": "Jean-Claude Andruet",
+     "time": "38:10"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "5",
+     "name": "Le Moulinon",
+     "km": 38.0,
+     "start_time": "19:22",
+     "winner": "Bernard Darniche",
+     "time": "27:46"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "6",
+     "name": "St. Bonnet le Froid",
+     "km": 20.0,
+     "start_time": "21:46",
+     "winner": "Sandro Munari",
+     "time": "14:51"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "7",
+     "name": "St. Jean-en-Royan",
+     "km": 36.0,
+     "start_time": "23:55",
+     "winner": "Jean-Claude Andruet",
+     "time": "27:37"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "8",
+     "name": "St. Barthelemy",
+     "km": 40.0,
+     "start_time": "03:28",
+     "winner": "Bernard Darniche",
+     "time": "30:55"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "9",
+     "name": "Savines",
+     "km": 20.0,
+     "start_time": "06:14",
+     "winner": "Bernard Darniche",
+     "time": "14:43"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "10",
+     "name": "Col de la Porte",
+     "km": 18.25,
+     "start_time": "11:10"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "11",
+     "name": "La Cabanette",
+     "km": 18.25,
+     "start_time": "11:31"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "12",
+     "name": "Col de la Madone – Col Banquettes",
+     "km": 18.0,
+     "start_time": "19:00",
+     "winner": "Ove Andersson",
+     "time": "15:22"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "13",
+     "name": "Le Moulinet – La Bollene",
+     "km": 23.0,
+     "start_time": "20:13",
+     "winner": "Harry Källström",
+     "time": "21:50"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "14",
+     "name": "St. Sauveur – Beuil 1",
+     "km": 24.0,
+     "start_time": "21:27",
+     "winner": "Timo Mäkinen",
+     "time": "18:40"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "15",
+     "name": "La Bollene – Le Moulinet 1",
+     "km": 23.0,
+     "start_time": "23:56",
+     "winner": "Jean-François Piot",
+     "time": "21:34"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "16",
+     "name": "St. Sauveur – Beuil 2",
+     "km": 24.0,
+     "start_time": "02:33",
+     "winner": "Jean-Claude Andruet; Jean-Pierre Nicolas",
+     "time": "18:24"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "17",
+     "name": "La Bollene – Le Moulinet 2",
+     "km": 23.0,
+     "start_time": "05:02",
+     "winner": "Timo Mäkinen",
+     "time": "21:26"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "18",
+     "name": "Col Banquettes – Col de la Modene",
+     "km": 18.0,
+     "start_time": "06:20",
+     "winner": "Jean-Claude Andruet",
+     "time": "15:11"
+    }
+   ],
+   "surface": "Asphalt (Eis/Schnee)",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -4888,16 +6684,31 @@
    "interval": null
   },
   "conflict": [
-   "число спецучастков: S1 18 (420.0 км), S2 16 (sur 18 prévues) (420 км)"
+   "число спецучастков: S1 18 (420.0 км), S2 16 (sur 18 prévues) (420 км)",
+   "число спецучастков: 16 против S5 18",
+   "длина спецучастков: 420 км против S5 456.5 км"
   ],
   "schedule": {
    "days": 8,
    "stages": 16,
    "stage_km": 420,
-   "night": null,
+   "night": true,
    "driver_changes": null,
    "notes": null,
-   "stages_note": "16 (sur 18 prévues)"
+   "stages_note": "16 (sur 18 prévues)",
+   "stage_days": [
+    "21. Jan",
+    "23. Jan",
+    "24. Jan",
+    "25. Jan",
+    "26. Jan"
+   ],
+   "first_stage": {
+    "day": "21. Jan",
+    "start_time": "15:00",
+    "name": "Col du Corobin"
+   },
+   "night_stages": 8
   },
   "rules": {
    "winner_by": "time",
@@ -5090,14 +6901,21 @@
     "title": "1975 Monte Carlo Rally",
     "revid": 1383845282,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1975",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1975",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S1",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -5111,7 +6929,9 @@
    "edition": "43e"
   },
   "conflict": [
-   "date: S1 1975-01-15…1975-01-23, S2 1975-01-15…1975-01-24"
+   "date: S1 1975-01-15…1975-01-23, S2 1975-01-15…1975-01-24",
+   "длина спецучастков: 538.5 км против S5 472.0 км",
+   "весь путь: S2 от 6708 до 6777 км (с путём сбора, по городу старта) против S5 2345.0 км (что входит — в источнике не сказано)"
   ],
   "date": {
    "from": "1975-01-15",
@@ -5247,7 +7067,10 @@
    "total_km": {
     "min": 6708,
     "max": 6777
-   }
+   },
+   "total_km_de": 2345.0,
+   "surface": "Asphalt (Eis/Schnee)",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -5454,14 +7277,21 @@
     "title": "1976 Monte Carlo Rally",
     "revid": 1385736057,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1976",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1976",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -5613,7 +7443,10 @@
    "total_km": {
     "min": 4277,
     "max": 4777
-   }
+   },
+   "total_km_de": 2670.0,
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -5796,7 +7629,11 @@
    ]
   },
   "weather": null,
-  "weather_hint": null
+  "weather_hint": null,
+  "conflict": [
+   "длина спецучастков: 525 км против S5 530.5 км",
+   "весь путь: S2 от 4277 до 4777 км (с путём сбора, по городу старта) против S5 2670.0 км (что входит — в источнике не сказано)"
+  ]
  },
  "mcrally-1977": {
   "sources": {
@@ -5813,14 +7650,21 @@
     "title": "Rallye Monte-Carlo 1977",
     "revid": 241153089,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1977",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1977",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -5995,7 +7839,10 @@
    "total_km": {
     "min": 4941,
     "max": 5367
-   }
+   },
+   "total_km_de": 4800.0,
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -6178,7 +8025,11 @@
    ]
   },
   "weather": null,
-  "weather_hint": null
+  "weather_hint": null,
+  "conflict": [
+   "число спецучастков: 26 против S5 27",
+   "длина спецучастков: 506 км против S5 540.5 км"
+  ]
  },
  "mcrally-1978": {
   "sources": {
@@ -6195,14 +8046,21 @@
     "title": "Rallye Monte-Carlo 1978",
     "revid": 241717339,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1978",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1978",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -6376,7 +8234,10 @@
    "total_km": {
     "min": 4322.5,
     "max": 4541.5
-   }
+   },
+   "total_km_de": 4600.0,
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -6384,7 +8245,10 @@
    "interval": null
   },
   "conflict": [
-   "число спецучастков: S1 29 (570.0 км), S2 25 (sur 29 prévues) (479,5 км)"
+   "число спецучастков: S1 29 (570.0 км), S2 25 (sur 29 prévues) (479,5 км)",
+   "date: 1978-01-21…1978-01-28 против S5 1978-01-20…1978-01-27",
+   "число спецучастков: 25 против S5 29",
+   "длина спецучастков: 479.5 км против S5 565.0 км"
   ],
   "schedule": {
    "days": 8,
@@ -6587,14 +8451,21 @@
     "title": "Rallye Monte-Carlo 1979",
     "revid": 241486378,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1979",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1979",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -6822,7 +8693,281 @@
    "total_km": {
     "min": 4680,
     "max": 5039
-   }
+   },
+   "total_km_de": 2554.0,
+   "stages": [
+    {
+     "day": "22. Jan",
+     "ss": "1",
+     "start_time": "03:32",
+     "name": "Burzet",
+     "km": 27.0,
+     "winner": "Hannu Mikkola",
+     "time": "20:55"
+    },
+    {
+     "day": "22. Jan",
+     "ss": "2",
+     "start_time": "04:42",
+     "name": "Le Cheylard",
+     "km": 31.0,
+     "winner": "Björn Waldegård",
+     "time": "22:41"
+    },
+    {
+     "day": "22. Jan",
+     "ss": "3",
+     "start_time": "07:34",
+     "name": "Saint-Nazaire-le-Désert 1",
+     "km": 23.0,
+     "winner": "Hannu Mikkola",
+     "time": "17:10"
+    },
+    {
+     "day": "22. Jan",
+     "ss": "4",
+     "start_time": "09:24",
+     "name": "Les Savoyons",
+     "km": 16.0,
+     "winner": "Walter Röhrl",
+     "time": "14:29"
+    },
+    {
+     "day": "22. Jan",
+     "ss": "5",
+     "start_time": "10:31",
+     "name": "Sisteron",
+     "km": 35.0,
+     "winner": "Hannu Mikkola",
+     "time": "29:41"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "6",
+     "start_time": "09:09",
+     "name": "Peira - Cava",
+     "km": 18.0,
+     "winner": "Bernard Darniche",
+     "time": "15:13"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "7",
+     "start_time": "11:00",
+     "name": "Pont des Miolans",
+     "km": 22.0,
+     "winner": "Bernard Darniche",
+     "time": "19:26"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "8",
+     "start_time": "13:27",
+     "name": "La Planas",
+     "km": 35.0,
+     "winner": "Hannu Mikkola",
+     "time": "27:46"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "9",
+     "start_time": "14:50",
+     "name": "Barcilonette",
+     "km": 16.0,
+     "winner": "Hannu Mikkola",
+     "time": "11:27"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "10",
+     "start_time": "18:37",
+     "name": "Pont du Fosse",
+     "km": 21.0,
+     "winner": "Björn Waldegård",
+     "time": "14:19"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "11",
+     "start_time": "20:56",
+     "name": "Circuit de Glace Serre-Chevalier",
+     "km": 6.0,
+     "winner": "Markku Alén",
+     "time": "02:01"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "12",
+     "start_time": "21:38",
+     "name": "Pont de l’Alp",
+     "km": 15.0,
+     "winner": "Markku Alén",
+     "time": "09:51"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "13",
+     "start_time": "23:06",
+     "name": "Saint-Barthélémy",
+     "km": 19.0,
+     "winner": "abgesagt"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "14",
+     "start_time": "00:30",
+     "name": "Saint-Michel",
+     "km": 37.0,
+     "winner": "Hannu Mikkola",
+     "time": "27:21"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "15",
+     "start_time": "02:57",
+     "name": "Saint-Jean-en-Royans",
+     "km": 38.0,
+     "winner": "Jean-Claude Andruet",
+     "time": "28:34"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "16",
+     "start_time": "05:18",
+     "name": "Saint-Nazaire-le-Désert 2",
+     "km": 23.0,
+     "winner": "Hannu Mikkola",
+     "time": "17:57"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "17",
+     "start_time": "06:43",
+     "name": "Montauban",
+     "km": 20.0,
+     "winner": "Björn Waldegård; Hannu Mikkola",
+     "time": "14:50"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "18",
+     "start_time": "11:08",
+     "name": "Col du Corobin",
+     "km": 16.0,
+     "winner": "Markku Alén",
+     "time": "12:42"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "19",
+     "start_time": "12:30",
+     "name": "Roquesteron",
+     "km": 18.0,
+     "winner": "Walter Röhrl",
+     "time": "14:51"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "20",
+     "start_time": "14:30",
+     "name": "Loda 1",
+     "km": 10.0,
+     "winner": "Bernard Darniche",
+     "time": "09:02"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "21",
+     "start_time": "18:34",
+     "name": "Col des Banquettes",
+     "km": 11.0,
+     "winner": "Bernard Darniche",
+     "time": "08:56"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "22",
+     "start_time": "19:54",
+     "name": "Moulinet - La Bollène 1",
+     "km": 22.0,
+     "winner": "Bernard Darniche",
+     "time": "20:06"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "23",
+     "start_time": "21:17",
+     "name": "Saint-Sauveur 1",
+     "km": 21.0,
+     "winner": "Bernard Darniche",
+     "time": "16:58"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "24",
+     "start_time": "22:25",
+     "name": "Villars 1",
+     "km": 13.0,
+     "winner": "Bernard Darniche",
+     "time": "13:01"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "25",
+     "start_time": "23:31",
+     "name": "Loda 2",
+     "km": 10.0,
+     "winner": "Bernard Darniche",
+     "time": "09:19"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "26",
+     "start_time": "01:26",
+     "name": "Peille",
+     "km": 18.0,
+     "winner": "Bernard Darniche",
+     "time": "15:07"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "27",
+     "start_time": "02:46",
+     "name": "Moulinet - La Bollène 2",
+     "km": 22.0,
+     "winner": "Bernard Darniche",
+     "time": "20:06"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "28",
+     "start_time": "04:09",
+     "name": "Saint-Sauveur 1",
+     "km": 21.0,
+     "winner": "Bernard Darniche",
+     "time": "16:21"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "29",
+     "start_time": "05:17",
+     "name": "Villars 2",
+     "km": 13.0,
+     "winner": "Bernard Darniche",
+     "time": "13:18"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "30",
+     "start_time": "06:25",
+     "name": "La Bollène - Moulinet",
+     "km": 22.0,
+     "winner": "Bernard Darniche",
+     "time": "19:50"
+    }
+   ],
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -6830,16 +8975,32 @@
    "interval": null
   },
   "conflict": [
-   "число спецучастков: S1 30 (619.0 км), S2 29 (sur 30 prévues) (600 км)"
+   "число спецучастков: S1 30 (619.0 км), S2 29 (sur 30 prévues) (600 км)",
+   "число спецучастков: 29 против S5 30",
+   "длина спецучастков: 600 км против S5 619.0 км",
+   "весь путь: S2 от 4680 до 5039 км (с путём сбора, по городу старта) против S5 2554.0 км (что входит — в источнике не сказано)"
   ],
   "schedule": {
    "days": 7,
    "stages": 29,
    "stage_km": 600,
-   "night": null,
+   "night": true,
    "driver_changes": null,
    "notes": null,
-   "stages_note": "29 (sur 30 prévues)"
+   "stages_note": "29 (sur 30 prévues)",
+   "stage_days": [
+    "22. Jan",
+    "23. Jan",
+    "24. Jan",
+    "25. Jan",
+    "26. Jan"
+   ],
+   "first_stage": {
+    "day": "22. Jan",
+    "start_time": "03:32",
+    "name": "Burzet"
+   },
+   "night_stages": 15
   },
   "rules": {
    "winner_by": "time",
@@ -7030,18 +9191,27 @@
     "title": "Rallye Monte-Carlo 1980",
     "revid": 241871822,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1980",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1980",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
-  "diff": [],
+  "diff": [
+   "в игре 3500 км, в истории весь путь 3063.3 км, из них спецучастки 695.3 км"
+  ],
   "held": true,
   "name": {
    "orig": "48ème Rallye Automobile de Monte-Carlo",
@@ -7230,7 +9400,10 @@
    "total_km": {
     "min": 3636,
     "max": 4028
-   }
+   },
+   "total_km_de": 3063.3,
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -7400,7 +9573,12 @@
    ]
   },
   "weather": null,
-  "weather_hint": null
+  "weather_hint": null,
+  "conflict": [
+   "число спецучастков: 30 против S5 33",
+   "длина спецучастков: 623 км против S5 695.3 км",
+   "весь путь: S2 от 3636 до 4028 км (с путём сбора, по городу старта) против S5 3063.3 км (что входит — в источнике не сказано)"
+  ]
  },
  "mcrally-1981": {
   "sources": {
@@ -7417,14 +9595,21 @@
     "title": "Rallye Monte-Carlo 1981",
     "revid": 216567967,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1981",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1981",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -7623,7 +9808,300 @@
    "total_km": {
     "min": 4225,
     "max": 4495
-   }
+   },
+   "total_km_de": 3923.0,
+   "stages": [
+    {
+     "day": "25. Jan",
+     "ss": "1",
+     "start_time": "21:57",
+     "name": "Véniper – La Feclaz",
+     "km": 14.0,
+     "winner": "Hannu Mikkola",
+     "time": "10:32"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "2",
+     "start_time": "22:49",
+     "name": "Bellecombette – Le Sappey–en-Chartreuse",
+     "km": 44.0,
+     "winner": "Hannu Mikkola",
+     "time": "36:16"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "3",
+     "start_time": "00:40",
+     "name": "Saint–Barthélémy de Sechilienne – Lavaldens",
+     "km": 19.0,
+     "winner": "Hannu Mikkola",
+     "time": "16:09"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "4",
+     "start_time": "02:39",
+     "name": "Pont du Fosse – Romette",
+     "km": 21.0,
+     "winner": "Hannu Mikkola",
+     "time": "16:01"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "5",
+     "start_time": "03:58",
+     "name": "Col des Garcinets – Bayons",
+     "km": 22.0,
+     "winner": "Hannu Mikkola",
+     "time": "20:46"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "6",
+     "start_time": "05:05",
+     "name": "Sisteron – Melan",
+     "km": 28.0,
+     "winner": "Hannu Mikkola",
+     "time": "25:53"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "7",
+     "start_time": "23:57",
+     "name": "Moulinet – La Bollène 1",
+     "km": 22.0,
+     "winner": "Bernard Darniche",
+     "time": "18:18"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "8",
+     "start_time": "01:54",
+     "name": "Pont des Miolans – Saint–Auban 1",
+     "km": 24.0,
+     "winner": "Bruno Saby",
+     "time": "16:20"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "9",
+     "start_time": "05:05",
+     "name": "Col de Faye",
+     "km": 13.0,
+     "winner": "Bruno Saby",
+     "time": "08:40"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "10",
+     "start_time": "06:00",
+     "name": "Laborel – Montauban",
+     "km": 20.0,
+     "winner": "Hannu Mikkola",
+     "time": "13:59"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "11",
+     "start_time": "07:22",
+     "name": "La Motte Chalancon – Saint–Nazaire–le–Désert",
+     "km": 23.0,
+     "winner": "Guy Fréquelin",
+     "time": "18:00"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "12",
+     "start_time": "09:38",
+     "name": "Le Moulinon – Antraigues",
+     "km": 38.0,
+     "winner": "Jean Ragnotti",
+     "time": "26:25"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "13",
+     "start_time": "14:15",
+     "name": "La Souche",
+     "km": 27.0,
+     "winner": "Jean Ragnotti",
+     "time": "19:35"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "14",
+     "start_time": "15:37",
+     "name": "Burzet – Mezilhac",
+     "km": 32.0,
+     "winner": "Jean-Luc Thérier",
+     "time": "21:10"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "15",
+     "start_time": "17:39",
+     "name": "Saint–Bonnet–le–Froid",
+     "km": 26.0,
+     "winner": "Guy Fréquelin",
+     "time": "19:59"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "16",
+     "start_time": "20:11",
+     "name": "Saint–Jean–en–Royans – La Chapelle en Vercors",
+     "km": 38.0,
+     "winner": "Jean Ragnotti",
+     "time": "27:54"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "17",
+     "start_time": "22:34",
+     "name": "Saint–Barthélémy – Saint–Michel–les–Portes",
+     "km": 37.0,
+     "winner": "Jean Ragnotti",
+     "time": "35:05"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "18",
+     "start_time": "00:32",
+     "name": "Les Savoyons – Barcillonnette",
+     "km": 16.0,
+     "winner": "Jean Ragnotti",
+     "time": "14:43"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "19",
+     "start_time": "05:04",
+     "name": "Chorges – Savines",
+     "km": 16.0,
+     "winner": "Jean-Luc Thérier",
+     "time": "13:12"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "20",
+     "start_time": "06:01",
+     "name": "Saint–Sauveur",
+     "km": 20.0,
+     "winner": "Jean Ragnotti",
+     "time": "18:50"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "21",
+     "start_time": "07:39",
+     "name": "Col des Garcinets",
+     "km": 22.0,
+     "winner": "Jean-Luc Thérier",
+     "time": "18:37"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "22",
+     "start_time": "09:41",
+     "name": "Col du Corobin 1",
+     "km": 16.0,
+     "winner": "Hannu Mikkola",
+     "time": "15:11"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "23",
+     "start_time": "11:04",
+     "name": "Trigance – Saint–Auban",
+     "km": 27.0,
+     "winner": "Jean-Luc Thérier",
+     "time": "19:39"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "24",
+     "start_time": "12:08",
+     "name": "Les Quatre Chemins 1",
+     "km": 16.0,
+     "winner": "Jacques Alméras",
+     "time": "9:13"
+    },
+    {
+     "day": "29. Jan",
+     "ss": "25",
+     "start_time": "18:57",
+     "name": "Moulinet – La Bollène 2",
+     "km": 12.0,
+     "winner": "Bernard Darniche",
+     "time": "17:42"
+    },
+    {
+     "day": "29. Jan",
+     "ss": "26",
+     "start_time": "20:20",
+     "name": "Saint–Sauveur – Beuil",
+     "km": 21.0,
+     "winner": "Bernard Darniche",
+     "time": "15:09"
+    },
+    {
+     "day": "29. Jan",
+     "ss": "27",
+     "start_time": "21:43",
+     "name": "Pont des Miolans – Saint–Auban 2",
+     "km": 24.0,
+     "winner": "Bernard Darniche",
+     "time": "15:48"
+    },
+    {
+     "day": "29. Jan",
+     "ss": "28",
+     "start_time": "23:09",
+     "name": "Annot – Pont de Villardon",
+     "km": 25.0,
+     "winner": "Guy Fréquelin",
+     "time": "15:49"
+    },
+    {
+     "day": "30. Jan",
+     "ss": "29",
+     "start_time": "00:59",
+     "name": "Saint–Jeannet",
+     "km": 18.0,
+     "winner": "Guy Fréquelin",
+     "time": "13:41"
+    },
+    {
+     "day": "30. Jan",
+     "ss": "30",
+     "start_time": "04:27",
+     "name": "Col du Corobin 2",
+     "km": 16.0,
+     "winner": "Jean Ragnotti",
+     "time": "14:27"
+    },
+    {
+     "day": "30. Jan",
+     "ss": "31",
+     "start_time": "05:50",
+     "name": "Trigance – Châteauvieux",
+     "km": 27.0,
+     "winner": "Bernard Darniche",
+     "time": "19:31"
+    },
+    {
+     "day": "30. Jan",
+     "ss": "32",
+     "start_time": "06:54",
+     "name": "Les Quatre Chemins 2",
+     "km": 16.0,
+     "winner": "Bernard Darniche",
+     "time": "09:16"
+    }
+   ],
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -7634,10 +10112,24 @@
    "days": 7,
    "stages": 32,
    "stage_km": 756,
-   "night": null,
+   "night": true,
    "driver_changes": null,
    "notes": null,
-   "stages_note": "32"
+   "stages_note": "32",
+   "stage_days": [
+    "25. Jan",
+    "26. Jan",
+    "27. Jan",
+    "28. Jan",
+    "29. Jan",
+    "30. Jan"
+   ],
+   "first_stage": {
+    "day": "25. Jan",
+    "start_time": "21:57",
+    "name": "Véniper – La Feclaz"
+   },
+   "night_stages": 19
   },
   "rules": {
    "winner_by": "time",
@@ -7806,7 +10298,10 @@
    ]
   },
   "weather": null,
-  "weather_hint": null
+  "weather_hint": null,
+  "conflict": [
+   "длина спецучастков: 756 км против S5 750.0 км"
+  ]
  },
  "mcrally-1982": {
   "sources": {
@@ -7823,14 +10318,21 @@
     "title": "Rallye Monte-Carlo 1982",
     "revid": 241153295,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1982",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1982",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -8034,7 +10536,300 @@
    "total_km": {
     "min": 3928,
     "max": 4141
-   }
+   },
+   "total_km_de": 4082.71,
+   "stages": [
+    {
+     "day": "17. Jan",
+     "ss": "1",
+     "start_time": "20:52",
+     "name": "Véniper – La Feclaz",
+     "km": 14.24,
+     "winner": "Guy Fréquelin",
+     "time": "7:58"
+    },
+    {
+     "day": "17. Jan",
+     "ss": "2",
+     "start_time": "21:44",
+     "name": "Bellecombette – Le Sappey–en–Chartreuse",
+     "km": 43.88,
+     "winner": "Walter Röhrl",
+     "time": "25:42"
+    },
+    {
+     "day": "17. Jan",
+     "ss": "3",
+     "start_time": "23:35",
+     "name": "Saint–Barthélémy de Sechilienne – Lavaldens",
+     "km": 19.36,
+     "winner": "Walter Röhrl",
+     "time": "11:16"
+    },
+    {
+     "day": "18. Jan",
+     "ss": "4",
+     "start_time": "01:34",
+     "name": "Pont du Fosse – Romette",
+     "km": 16.0,
+     "winner": "Walter Röhrl; Hannu Mikkola",
+     "time": "8:12"
+    },
+    {
+     "day": "18. Jan",
+     "ss": "5",
+     "start_time": "02:33",
+     "name": "Savines Gare - Jct. D41/D9",
+     "km": 16.3,
+     "winner": "Guy Fréquelin",
+     "time": "10:26"
+    },
+    {
+     "day": "18. Jan",
+     "ss": "6",
+     "start_time": "03:57",
+     "name": "Col des Garcinets",
+     "km": 22.87,
+     "winner": "Walter Röhrl",
+     "time": "16:03"
+    },
+    {
+     "day": "18. Jan",
+     "ss": "7",
+     "start_time": "07:09",
+     "name": "Trigance – Châteauvieux 1",
+     "km": 28.53,
+     "winner": "Walter Röhrl",
+     "time": "17:32"
+    },
+    {
+     "day": "18. Jan",
+     "ss": "8",
+     "start_time": "08:13",
+     "name": "Les Quatre Chemins 1",
+     "km": 15.48,
+     "winner": "Hannu Mikkola",
+     "time": "8:49"
+    },
+    {
+     "day": "18. Jan",
+     "ss": "9",
+     "start_time": "10:11",
+     "name": "Loda – Lucéram 1",
+     "km": 16.52,
+     "winner": "Walter Röhrl",
+     "time": "12:42"
+    },
+    {
+     "day": "19. Jan",
+     "ss": "10",
+     "start_time": "07:02",
+     "name": "Moulinet – La Bollène–Vésubie 1",
+     "km": 22.4,
+     "winner": "Michèle Mouton",
+     "time": "20:21"
+    },
+    {
+     "day": "19. Jan",
+     "ss": "11",
+     "start_time": "08:59",
+     "name": "Pont des Miolans – Saint–Auban 1",
+     "km": 24.28,
+     "winner": "Jean-Luc Thérier",
+     "time": "17:39"
+    },
+    {
+     "day": "19. Jan",
+     "ss": "12",
+     "start_time": "12:10",
+     "name": "Col de Faye",
+     "km": 11.78,
+     "winner": "Hannu Mikkola",
+     "time": "6:33"
+    },
+    {
+     "day": "19. Jan",
+     "ss": "13",
+     "start_time": "13:00",
+     "name": "Les Savoyons – Sigoyer",
+     "km": 31.88,
+     "winner": "Hannu Mikkola",
+     "time": "20:52"
+    },
+    {
+     "day": "19. Jan",
+     "ss": "14",
+     "start_time": "19:22",
+     "name": "Saint–Michel–les–Portes – Saint–Barthélémy du Gua",
+     "km": 36.63,
+     "winner": "Hannu Mikkola",
+     "time": "23:52"
+    },
+    {
+     "day": "19. Jan",
+     "ss": "15",
+     "start_time": "21:46",
+     "name": "Saint–Jean–en–Royans – La Chapelle–en–Vercors",
+     "km": 38.67,
+     "winner": "Walter Röhrl",
+     "time": "21:37"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "16",
+     "start_time": "01:00",
+     "name": "Saint–Bonnet–le–Froid – Saint–Bonnet–le–Froid",
+     "km": 25.72,
+     "winner": "Hannu Mikkola",
+     "time": "14:11"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "17",
+     "start_time": "02:59",
+     "name": "Le Moulinon – Antraigues",
+     "km": 36.97,
+     "winner": "Walter Röhrl",
+     "time": "26:21"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "18",
+     "start_time": "07:36",
+     "name": "La Souche – Jct. D239/N102",
+     "km": 27.4,
+     "winner": "Hannu Mikkola",
+     "time": "17:27"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "19",
+     "start_time": "08:58",
+     "name": "Burzet – Mezilhac",
+     "km": 33.11,
+     "winner": "Hannu Mikkola",
+     "time": "19:28"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "20",
+     "start_time": "11:55",
+     "name": "Saint–Nazaire–le–Désert – La Motte–Chalancon",
+     "km": 23.66,
+     "winner": "Hannu Mikkola",
+     "time": "16:05"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "21",
+     "start_time": "13:19",
+     "name": "Montauban–sur–l'Ouvèze – Laborel",
+     "km": 20.51,
+     "winner": "Walter Röhrl",
+     "time": "12:03"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "22",
+     "start_time": "15:27",
+     "name": "Col du Corobin 1",
+     "km": 16.27,
+     "winner": "Hannu Mikkola",
+     "time": "11:41"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "23",
+     "start_time": "18:42",
+     "name": "Col de la Madone – Col des Banquettes",
+     "km": 18.44,
+     "winner": "Walter Röhrl",
+     "time": "14:49"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "24",
+     "start_time": "20:02",
+     "name": "Moulinet – La Bollène–Vesubie 2",
+     "km": 22.4,
+     "winner": "Walter Röhrl",
+     "time": "19:21"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "25",
+     "start_time": "21:25",
+     "name": "Saint–Sauveur – Beuil",
+     "km": 21.91,
+     "winner": "Guy Fréquelin",
+     "time": "16:20"
+    },
+    {
+     "day": "20. Jan",
+     "ss": "26",
+     "start_time": "22:48",
+     "name": "Pont des Miolans – Saint–Auban 2",
+     "km": 24.28,
+     "winner": "Guy Fréquelin",
+     "time": "16:18"
+    },
+    {
+     "day": "21. Jan",
+     "ss": "27",
+     "start_time": "01:26",
+     "name": "Puimichel – Jct. D12/D17",
+     "km": 20.72,
+     "winner": "Walter Röhrl",
+     "time": "14:26"
+    },
+    {
+     "day": "21. Jan",
+     "ss": "28",
+     "start_time": "03:19",
+     "name": "Col du Corobin 2",
+     "km": 16.22,
+     "winner": "Guy Fréquelin",
+     "time": "11:46"
+    },
+    {
+     "day": "21. Jan",
+     "ss": "29",
+     "start_time": "04:42",
+     "name": "Trigance – Châteauvieux 2",
+     "km": 28.53,
+     "winner": "Jochi Kleint",
+     "time": "18:23"
+    },
+    {
+     "day": "21. Jan",
+     "ss": "30",
+     "start_time": "05:46",
+     "name": "Les Quatre Chemins 2",
+     "km": 15.48,
+     "winner": "Walter Röhrl; Jochi Kleint; Dany Snobeck",
+     "time": "9:18"
+    },
+    {
+     "day": "21. Jan",
+     "ss": "31",
+     "start_time": "06:48",
+     "name": "Bouyon – Roquesteron",
+     "km": 18.95,
+     "winner": "Jochi Kleint",
+     "time": "14:11"
+    },
+    {
+     "day": "21. Jan",
+     "ss": "32",
+     "start_time": "08:17",
+     "name": "Loda – Lucéram 2",
+     "km": 16.52,
+     "winner": "Jochi Kleint",
+     "time": "14:05"
+    }
+   ],
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -8045,10 +10840,23 @@
    "days": 7,
    "stages": 32,
    "stage_km": 747.91,
-   "night": null,
+   "night": true,
    "driver_changes": null,
    "notes": null,
-   "stages_note": "32"
+   "stages_note": "32",
+   "stage_days": [
+    "17. Jan",
+    "18. Jan",
+    "19. Jan",
+    "20. Jan",
+    "21. Jan"
+   ],
+   "first_stage": {
+    "day": "17. Jan",
+    "start_time": "20:52",
+    "name": "Véniper – La Feclaz"
+   },
+   "night_stages": 16
   },
   "rules": {
    "winner_by": "time",
@@ -8200,14 +11008,21 @@
     "title": "Rallye Monte-Carlo 1983",
     "revid": 241158500,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1983",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1983",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -8415,7 +11230,289 @@
    "total_km": {
     "min": 4154,
     "max": 4432
-   }
+   },
+   "total_km_de": 4196.8,
+   "stages": [
+    {
+     "day": "23. Jan",
+     "ss": "1",
+     "start_time": "21:00",
+     "name": "Le Sappey–en–Chartreuse",
+     "km": 44.0,
+     "winner": "Jean-Luc Thérier",
+     "time": "28:15"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "2",
+     "start_time": "22:32",
+     "name": "Uriage–les–Bains",
+     "km": 27.8,
+     "winner": "Stig Blomqvist",
+     "time": "18:25"
+    },
+    {
+     "day": "23. Jan",
+     "ss": "3",
+     "start_time": "23:38",
+     "name": "Saint–Barthélémy 1",
+     "km": 19.1,
+     "winner": "Stig Blomqvist",
+     "time": "11:24"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "4",
+     "start_time": "01:37",
+     "name": "Pont du Fosse",
+     "km": 21.0,
+     "winner": "Markku Alén",
+     "time": "11:49"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "5",
+     "start_time": "02:54",
+     "name": "Col des Garcinets",
+     "km": 22.7,
+     "winner": "Walter Röhrl",
+     "time": "15:16"
+    },
+    {
+     "day": "24. Jan",
+     "ss": "6",
+     "start_time": "06:09",
+     "name": "Pont des Miolans",
+     "km": 22.0,
+     "winner": "abgesagt"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "7",
+     "start_time": "02:40",
+     "name": "Entrevaux–Col de Laval",
+     "km": 24.0,
+     "winner": "Jean-Claude Andruet",
+     "time": "15:06"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "8",
+     "start_time": "04:58",
+     "name": "Burzet",
+     "km": 24.5,
+     "winner": "Walter Röhrl",
+     "time": "13:22"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "9",
+     "start_time": "06:57",
+     "name": "Col de Perty",
+     "km": 20.0,
+     "winner": "Walter Röhrl; Jean-Claude Andruet",
+     "time": "11:34"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "10",
+     "start_time": "08:19",
+     "name": "Saint–Nazaire",
+     "km": 23.5,
+     "winner": "Walter Röhrl",
+     "time": "14:48"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "11",
+     "start_time": "10:42",
+     "name": "Le Moulinon",
+     "km": 38.0,
+     "winner": "Walter Röhrl",
+     "time": "24:30"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "12",
+     "start_time": "15:19",
+     "name": "La Souche",
+     "km": 27.5,
+     "winner": "Markku Alén",
+     "time": "15:26"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "13",
+     "start_time": "16:41",
+     "name": "Burzet",
+     "km": 32.0,
+     "winner": "Walter Röhrl",
+     "time": "17:35"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "14",
+     "start_time": "18:43",
+     "name": "Saint–Bonnet–le–Froid",
+     "km": 26.0,
+     "winner": "Markku Alén",
+     "time": "16:32"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "15",
+     "start_time": "21:15",
+     "name": "Saint–Jean–en–Royans",
+     "km": 38.0,
+     "winner": "abgesagt"
+    },
+    {
+     "day": "25. Jan",
+     "ss": "16",
+     "start_time": "23:37",
+     "name": "Saint–Barthélémy 2",
+     "km": 37.0,
+     "winner": "Walter Röhrl",
+     "time": "25:43"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "17",
+     "start_time": "01:35",
+     "name": "Barcilonette",
+     "km": 32.0,
+     "winner": "Walter Röhrl",
+     "time": "20:51"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "18",
+     "start_time": "06:37",
+     "name": "Saint–Sauveur",
+     "km": 20.0,
+     "winner": "Henri Toivonen",
+     "time": "14:17"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "19",
+     "start_time": "08:13",
+     "name": "Seyne Col du Fanget",
+     "km": 14.7,
+     "winner": "Hannu Mikkola; Markku Alén; Henri Toivonen",
+     "time": "08:36"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "20",
+     "start_time": "10:28",
+     "name": "Trigance – Le Bourget",
+     "km": 33.0,
+     "winner": "Walter Röhrl",
+     "time": "20:27"
+    },
+    {
+     "day": "26. Jan",
+     "ss": "21",
+     "start_time": "11:44",
+     "name": "Les Quatre Chemins",
+     "km": 16.0,
+     "winner": "Walter Röhrl",
+     "time": "08:42"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "22",
+     "start_time": "17:42",
+     "name": "Col de la Madone 1",
+     "km": 18.0,
+     "winner": "Walter Röhrl",
+     "time": "15:07"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "23",
+     "start_time": "19:02",
+     "name": "Col de Turini 1",
+     "km": 22.4,
+     "winner": "Jean-Claude Andruet",
+     "time": "16:45"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "24",
+     "start_time": "20:25",
+     "name": "Saint–Sauveur 1",
+     "km": 22.0,
+     "winner": "Jean-Claude Andruet",
+     "time": "14:07"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "25",
+     "start_time": "21:56",
+     "name": "Col de Saint–Raphaël 1",
+     "km": 28.5,
+     "winner": "Jean-Claude Andruet",
+     "time": "20:03"
+    },
+    {
+     "day": "27. Jan",
+     "ss": "26",
+     "start_time": "23:24",
+     "name": "Col de Porte 1",
+     "km": 16.5,
+     "winner": "Jean-Claude Andruet",
+     "time": "13:27"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "27",
+     "start_time": "01:30",
+     "name": "Col de la Madone 2",
+     "km": 18.0,
+     "winner": "Henri Toivonen",
+     "time": "15:15"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "28",
+     "start_time": "02:50",
+     "name": "Col de Turini 2",
+     "km": 22.0,
+     "winner": "Jean-Claude Andruet",
+     "time": "16:47"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "29",
+     "start_time": "04:13",
+     "name": "Saint–Sauveur 2",
+     "km": 22.0,
+     "winner": "Jean-Claude Andruet",
+     "time": "14:27"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "30",
+     "start_time": "05:44",
+     "name": "Col de Saint–Raphaël 2",
+     "km": 28.5,
+     "winner": "Ari Vatanen",
+     "time": "20:42"
+    },
+    {
+     "day": "28. Jan",
+     "ss": "31",
+     "start_time": "07:12",
+     "name": "Col de Porte 2",
+     "km": 16.5,
+     "winner": "Hannu Mikkola; Jean Ragnotti",
+     "time": "13:40"
+    }
+   ],
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -8423,16 +11520,33 @@
    "interval": null
   },
   "conflict": [
-   "число спецучастков: S1 30 (709.0 км), S2 29 (716,8 км)"
+   "число спецучастков: S1 30 (709.0 км), S2 29 (716,8 км)",
+   "date: 1983-01-22…1983-01-29 против S5 1983-01-22…1983-01-28",
+   "число спецучастков: 29 против S5 31",
+   "длина спецучастков: 716.8 км против S5 776.8 км"
   ],
   "schedule": {
    "days": 8,
    "stages": 29,
    "stage_km": 716.8,
-   "night": null,
+   "night": true,
    "driver_changes": null,
    "notes": null,
-   "stages_note": "29"
+   "stages_note": "29",
+   "stage_days": [
+    "23. Jan",
+    "24. Jan",
+    "25. Jan",
+    "26. Jan",
+    "27. Jan",
+    "28. Jan"
+   ],
+   "first_stage": {
+    "day": "23. Jan",
+    "start_time": "21:00",
+    "name": "Le Sappey–en–Chartreuse"
+   },
+   "night_stages": 17
   },
   "rules": {
    "winner_by": "time",
@@ -8584,14 +11698,21 @@
     "title": "Rallye Monte-Carlo 1984",
     "revid": 241791956,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1984",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1984",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S1",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -8604,7 +11725,9 @@
   },
   "conflict": [
    "date: S1 1984-01-21…1984-01-27, S2 1984-01-22…1984-01-28",
-   "число спецучастков: S1 30 (722.0 км), S2 26 (652,6 км)"
+   "число спецучастков: S1 30 (722.0 км), S2 26 (652,6 км)",
+   "число спецучастков: 26 против S5 30",
+   "длина спецучастков: 652.6 км против S5 753.2 км"
   ],
   "date": {
    "from": "1984-01-21",
@@ -8818,7 +11941,10 @@
    "total_km": {
     "min": 3456,
     "max": 3865
-   }
+   },
+   "total_km_de": 3328.9,
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -8984,18 +12110,27 @@
     "title": "Rallye Monte-Carlo 1985",
     "revid": 235711543,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1985",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1985",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S1",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
-  "diff": [],
+  "diff": [
+   "в игре 3500 км, в истории весь путь 3999.0 км, из них спецучастки 851.1 км"
+  ],
   "held": true,
   "name": {
    "orig": "53ème Rallye Automobile de Monte-Carlo",
@@ -9139,7 +12274,11 @@
       "11 épreuves spéciales, 259,8 km"
      ]
     }
-   ]
+   ],
+   "total_km_de": 3999.0,
+   "total_km": 3999.0,
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",
@@ -9147,7 +12286,8 @@
    "interval": null
   },
   "conflict": [
-   "число спецучастков: S1 34 (852.0 км), S2 33 (851,7 км)"
+   "число спецучастков: S1 34 (852.0 км), S2 33 (851,7 км)",
+   "число спецучастков: 33 против S5 34"
   ],
   "schedule": {
    "days": 7,
@@ -9308,14 +12448,21 @@
     "title": "Rallye Monte-Carlo 1986",
     "revid": 241158585,
     "fetched": "2026-12-10"
+   },
+   "S5": {
+    "url": "https://de.wikipedia.org/wiki/Rallye_Monte_Carlo_1986",
+    "lang": "de",
+    "title": "Rallye Monte Carlo 1986",
+    "fetched": "2026-12-11",
+    "revid": 0
    }
   },
   "src": {
    "held": "S1",
    "date": "S2",
-   "route": "S2",
+   "route": "S2+S5",
    "start": "S2",
-   "schedule": "S2",
+   "schedule": "S2+S5",
    "rules": "S2",
    "result": "S1+S2"
   },
@@ -9479,7 +12626,10 @@
    "total_km": {
     "min": 3912,
     "max": 4139
-   }
+   },
+   "total_km_de": 3984.0,
+   "surface": "Asphalt/Schnee",
+   "finish": "Monaco"
   },
   "start": {
    "type": "multi-city",

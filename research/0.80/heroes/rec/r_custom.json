@@ -1,0 +1,4 @@
+{"id":"r_custom","name":{"orig":null,"ru":"Гонщик-основатель"},"born":null,"died":null,"not_historical":true,
+"note":"Запись игры «Гонщик-основатель» (свой гонщик, основавший марку) — не историческое лицо. Исторические образцы пути «гонщик → своя марка» — записи r_lancia, r_chevrolet, r_rickenbacker, r_maserati, ferrari; гонялись сами также renault, ford, olds, dedion, honda, lamborghini, curtiss, farman (см. поле racing).",
+"company":null,"start":null,"strengths":[],"weaknesses":[],"unique":null,"path":null,"racing":{"raced_himself":null},"leaves":{"year":null},"successors":[],"portrait":{"commons":null,"license":null},"history_check":[],
+"game":{"name":"Гонщик-основатель","company":"","country":"fr","years":"","role":"racer-founder","plus":["Гонки +5%"],"minus":[],"from":"19-racer.js"},"diff":[],"src":{},"pg":{}}

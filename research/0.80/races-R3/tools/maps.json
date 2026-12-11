@@ -1,0 +1,124 @@
+{
+ "ims": [
+  {
+   "commons": "File:Indianapolis Motor Speedway 1909-1956.svg",
+   "what": "схема овала 1909–1956 годов (историческая планировка; на Commons с 2023 года)",
+   "years": [
+    1911,
+    1956
+   ],
+   "checked": true
+  },
+  {
+   "commons": "File:Indianapolis Oval.svg",
+   "what": "схема овала (современная планировка, 2012 год)",
+   "years": [
+    1957,
+    1999
+   ],
+   "checked": true
+  },
+  {
+   "commons": "File:Indianapolis Oval 2007-2013.svg",
+   "what": "схема овала 2007–2013 годов (для сравнения)",
+   "years": [
+    1996,
+    1999
+   ],
+   "checked": true
+  },
+  {
+   "commons": "File:Indianapolis Motor Speedway.svg",
+   "what": "общая схема трассы (из статьи о трассе; описание файла не проверялось)",
+   "years": [
+    1962,
+    1999
+   ],
+   "checked": false
+  },
+  {
+   "commons": "File:Indianapolis Motor Speedway - loc.jpg",
+   "what": "фотография строительства трассы, 1909 год (из статьи о трассе)",
+   "years": [
+    1911,
+    1935
+   ],
+   "checked": false
+  }
+ ],
+ "vanderbilt": [
+  {
+   "commons": "File:Limp.track.jpg",
+   "what": "трасса шоссе Long Island Motor Parkway на топографической карте USGS (всё шоссе, не круг гонки)",
+   "years": [
+    1908,
+    1910
+   ],
+   "checked": true
+  }
+ ],
+ "sanfrancisco": [
+  {
+   "commons": "File:1915 San Francisco PPIE race course.jpg",
+   "what": "часть трассы «Большого приза» и кубка Вандербильта 1915 года на Панамо-Тихоокеанской выставке (фото, библиотека Сан-Франциско)",
+   "years": [
+    1915,
+    1915
+   ],
+   "checked": true
+  }
+ ],
+ "pikes": [
+  {
+   "commons": "File:Pikes Peak Course.svg",
+   "what": "схема трассы подъёма на Пайкс-Пик (современная, 2013 год)",
+   "years": [
+    1916,
+    null
+   ],
+   "checked": true
+  }
+ ],
+ "sheepshead": [
+  {
+   "commons": "File:Sheepshead Bay Speedway LCCN2007663533.tif",
+   "what": "фотография трека (Библиотека Конгресса); схемы нет",
+   "years": [
+    1915,
+    1919
+   ],
+   "checked": false
+  },
+  {
+   "commons": "File:Sheepshead Bay Race Track 1917.jpg",
+   "what": "автогонки на треке, около 1917–1919 годов (фото)",
+   "years": [
+    1915,
+    1919
+   ],
+   "checked": false
+  }
+ ],
+ "uniontown": [
+  {
+   "commons": "File:UniontownPennsylvaniaBoardTrack1916Construction.jpg",
+   "what": "строительство дощатого трека, 1916 год (фото); схемы нет",
+   "years": [
+    1916,
+    1922
+   ],
+   "checked": false
+  }
+ ],
+ "milwaukee": [
+  {
+   "commons": "File:Burman & Bragg - 1912 American Grand Prize Milwaukee.jpg",
+   "what": "фото с гонки 1912 года; схемы нет",
+   "years": [
+    1912,
+    1912
+   ],
+   "checked": false
+  }
+ ]
+}

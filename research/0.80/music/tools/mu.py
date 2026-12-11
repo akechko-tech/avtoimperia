@@ -53,16 +53,32 @@ def info(name):
         lic += [p.strip() for p in m.group(1).split('|') if p.strip() and '=' not in p]
     lic = [x for x in lic if x.lower() not in ('pd', 'cc') and not x.lower().startswith('pdproject/')]
     r['lic'] = sorted(set(lic), key=lic.index)
-    T = wk.templates(t, r'[Ii]nformation|[Mm]usical work|[Aa]udio|[Aa]rtwork|[Bb]ook|Infobox aviation')
+    T = wk.templates(t, r'[Ii]nformation|Musikverket-audio|[Mm]usical[ _]work|[Aa]rtwork|[Bb]ook')
     f = T[0][1] if T else {}
     g = lambda *ks: next((wk.plain(f[k])[:400] for k in ks if f.get(k)), None)
     r['author'] = g('author', 'Author', 'artist', 'composer', 'performer')
     r['performer'] = g('performer', 'performers', 'Performer')
     r['composer'] = g('composer', 'Composer')
     r['date'] = g('date', 'Date', 'performance_date', 'recording date', 'composition date')
+    r['label'] = g('record_label', 'label')
+    r['rec_title'] = g('title', 'Title')
     r['source'] = g('source', 'Source')
     r['desc'] = g('description', 'Description', 'title', 'Title')
     r['perm'] = g('permission', 'Permission')
+    # страницы Public Domain Project (PDP-CH, CC0-CH): сведения лежат строками «Ключ: значение» в описании
+    dd = f.get('description') or f.get('Description') or ''
+    if 'Title/Work:' in dd or 'Titel:' in dd:
+        pd = {}
+        dd2 = re.sub(r'<br\s*/?>', '\n', dd)
+        for k, key in (('title', r'(?:Title/Work|Titel)'), ('genre', r'Genre(?:\(s\))?'), ('composer', r'(?:Author\(s\)/\(?Composer\(s\)|Composer(?:\(s\))?|Komponist)'), ('arranger', r'Music arranger\(s\)'), ('lyricist', r'Lyricist(?:\(s\))?'),
+                       ('performer', r'(?:Performer(?:\(s\))?|Interpret(?:\(en\))?(?: 1)?)'), ('conductor', r'(?:Conductor|Dirigent|Leitung)'), ('place', r'Place of recording'), ('released', r'(?:(?:1st|First) release date|Erstveröffentlichung)'), ('recorded', r'(?:(?:1st|First) recording date|Aufnahmedatum)'), ('vocal', r'Vocal range')):
+            m = re.search(r'(?:^|\n|\{\{(?:en|de)\|1=|\|)\s*' + key + r'\s*:\s*([^\n]*)', dd2)
+            v = wk.plain(re.sub(r'\}\}\s*$', '', m.group(1))).strip() if m else ''
+            pd[k] = None if v.lower() in ('', 'none', 'unknown') else v
+        r['pdp'] = pd
+        r['desc'] = ' / '.join('%s' % v for v in (pd['title'], pd['genre']) if v)
+        r['composer'] = pd['composer']; r['performer'] = '; '.join(x for x in (pd['performer'], pd['conductor']) if x) or None
+        r['author'] = r['performer']; r['date'] = pd['recorded'] or pd['released']
     r['cats'] = [c.strip() for c in re.findall(r'\[\[\s*Category\s*:\s*([^\]|]+)', t)]
     nd = re.search(r'\{\{\s*(delete|Delete|Copyvio|copyvio|No permission|no permission|No license|Deletion request|speedy|Speedy|No source|OP)', t)
     r['flag'] = nd.group(1) if nd else None

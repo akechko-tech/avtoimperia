@@ -1,0 +1,233 @@
+{
+"id": "r_chevrolet",
+"name": {
+"orig": "Louis Chevrolet",
+"ru": null
+},
+"born": "1878-12-25",
+"died": "1941-06-06",
+"company": {
+"name": "Chevrolet Motor Car Company",
+"founded": "1911-11-03",
+"city": "Detroit",
+"country": "US",
+"names_by_year": [
+{
+"from": "1911-11-03",
+"name": "Chevrolet Motor Car Company (основана 3 ноября, зарегистрирована 8 ноября 1911; Луи и Артур Шевроле, Уильям Дюрант и др.)"
+},
+{
+"from": 1916,
+"name": "Frontenac Motor Corporation — фирма братьев Шевроле (гоночные детали для Ford Model T)"
+},
+{
+"from": "1918-05-02",
+"name": "Chevrolet — отделение General Motors (обратное слияние)"
+}
+]
+},
+"start": {
+"year_in_game": 1911,
+"history": "Шевроле — швейцарец, механик и гонщик: первая победа — 1905 год, на Fiat в Моррис-Парке; затем гонщик Buick и приятель Дюранта; без формального образования выучился конструировать у Buick, с 1909 года проектировал свой мотор; один из трёх авторов гоночного Buick 60 Special («Buick Bug», 1910). 3 ноября 1911 года с братом Артуром, Дюрантом и пайщиками основал Chevrolet Motor Car Company. В 1911–1912 годах серийных машин не было — один опытный образец; модель 1913 года показана осенью 1912-го на Нью-Йоркском салоне. Разойдясь с Дюрантом во взглядах на машину, Луи продал ему свою долю (1914 — по en:Chevrolet; 1915 — по en:Louis Chevrolet). Дешёвая Series 490 к 1916 году дала Дюранту деньги на возврат General Motors.",
+"capital": {
+"value": null,
+"currency": "USD",
+"year": 1911,
+"from": [
+"William C. Durant и пайщики"
+]
+},
+"plant": {
+"place": "Detroit",
+"workers": null,
+"output_first_year": null,
+"output_note": "1911–1912: один опытный образец"
+},
+"models_first_3_years": [
+{
+"name": "Chevrolet (модель 1913 года; Classic Six)",
+"year": 1913,
+"price": null,
+"units": null,
+"engine": "6 цил.",
+"s": "c"
+},
+{
+"name": "Chevrolet серии H (Royal Mail, Baby Grand) и L (Light Six)",
+"year": 1914,
+"price": null,
+"units": null,
+"engine": null,
+"s": "c"
+},
+{
+"name": "Chevrolet Series 490",
+"year": 1915,
+"price": null,
+"units": null,
+"engine": null,
+"s": "c"
+}
+],
+"patents": [],
+"partners": [
+{
+"name": "William C. Durant",
+"what": "деньги и сбыт; хозяин фирмы",
+"s": "c"
+},
+{
+"name": "Arthur Chevrolet",
+"what": "брат, сооснователь",
+"s": "p"
+}
+],
+"patron_design_office": null,
+"suppliers": [],
+"state_orders": []
+},
+"strengths": [
+{
+"what": "хозяин — гонщик и конструктор моторов",
+"years": "1905–1920",
+"fact": "победы с 1905 года; Buick Bug (1910); гоночные Frontenac",
+"s": "p"
+},
+{
+"what": "деньги и сбыт Дюранта",
+"years": "1911–1918",
+"fact": "Series 490 — прибыль, на которую куплен контроль над GM",
+"s": "c"
+},
+{
+"what": "производство при GM",
+"years": "1922–",
+"fact": "Уильям Кнудсен (бывший производственник Ford Model T) — вице-президент по производству",
+"s": "c"
+}
+],
+"weaknesses": [
+{
+"what": "спор о машине: дорогая или дешёвая",
+"years": "1911–1915",
+"fact": "Луи хотел иной машины, чем Дюрант, и продал долю",
+"closed_by": "Дюрант сделал дешёвую 490",
+"s": "c"
+},
+{
+"what": "имя осталось у фирмы, не у основателя",
+"years": "1915–1941",
+"fact": "после ухода — Frontenac и гонки",
+"closed_by": "—",
+"s": "p"
+}
+],
+"unique": "Имя знаменитого гонщика на машине, которую делает и продаёт делец: слава — его, фирма — чужая.",
+"path": "1905 — первая победа; 1909–1910 — Buick; 1911 — Chevrolet Motor; 1913 — первая серийная модель; 1914–1915 — продал долю; 1916 — Frontenac; 1918 — Chevrolet в GM.",
+"racing": {
+"raced_himself": true,
+"years": "1905–1920",
+"facts": "победа 1905 года на Fiat (Моррис-Парк); гонщик Buick; подъём Giants Despair 1909; Индианаполис-500 1915 года — 20-е место на Cornelian"
+},
+"leaves": {
+"year": 1915,
+"how": "продал Дюранту свою долю в 1914 или 1915 году (источники расходятся); умер 6 июня 1941 года"
+},
+"successors": [
+{
+"name": {
+"orig": "William C. Durant",
+"ru": null
+},
+"from": 1915,
+"to": 1920,
+"role": "хозяин Chevrolet; с 1918 года марка — отделение GM",
+"strengths": [
+"дешёвая Series 490"
+],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+},
+{
+"name": {
+"orig": "William S. Knudsen",
+"ru": null
+},
+"from": null,
+"to": null,
+"role": "вице-президент по производству Chevrolet (бывший производственник Ford Model T); позже президент GM (1937–1940, см. запись durant)",
+"strengths": [
+"производство"
+],
+"weaknesses": [],
+"portrait": null,
+"s": "c"
+}
+],
+"portrait": {
+"commons": "File:1919 Tacoma Speedway Louis Chevrolet Marvin D Boland Collection BOLANDB2009.jpg",
+"license": null
+},
+"history_check": [],
+"game": {
+"name": "Луи Шевроле",
+"company": "Chevrolet",
+"country": "us",
+"years": "1878–1941",
+"role": "racer-founder",
+"plus": [
+"Гонки +8%",
+"Народный класс +5%"
+],
+"minus": [
+"Люкс −8%"
+],
+"racer_start": "1905, апрель",
+"brand_founded": 1911,
+"from": "19-racer.js"
+},
+"diff": [
+"Игра: «в 1905 году обыграл Барни Олдфилда» — в прочитанном: первая победа 1905 года в Моррис-Парке (имя соперника в выжимке не названо); 1911 год основания — сходится.",
+"Игра: плюс «народный класс +5 %» — по источнику дешёвая машина (490) — замысел Дюранта, с которым Луи как раз не согласился."
+],
+"nf": [
+[
+"start.capital",
+"нет"
+],
+[
+"models.price/units",
+"нет"
+],
+[
+"history_check",
+"выпуска Chevrolet по годам в прочитанном нет"
+]
+],
+"src": {
+"born": "p",
+"died": "p",
+"company": "c",
+"start": [
+"p",
+"c"
+],
+"leaves": [
+"p",
+"c"
+],
+"racing": "p",
+"portrait": "p"
+},
+"pg": {
+"p": [
+"en",
+"Louis Chevrolet"
+],
+"c": [
+"en",
+"Chevrolet"
+]
+}
+}

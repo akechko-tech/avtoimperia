@@ -20,7 +20,7 @@ def main():
         schedule={'days': 9, 'stages': 7, 'night': None, 'driver_changes': None, 'notes': 'семь этапов за девять дней (дни без этапа — 18 и 20 июля); взвешивание 19 машин — 15 июля; через города — нейтрализация'},
         rules={'winner_by': 'time', 'formula': None, 'classes': ['автомобили', 'вуатюретки', 'мотоциклы (отдельный зачёт)']},
         prizes=[{'name': 'мотоциклы', 'to': 'Georges Teste', 'car': 'De Dion-Bouton', 'by': None}, {'name': 'вуатюретки', 'to': 'Fernand Gabriel', 'car': 'Decauville', 'by': None}],
-        result={'winner': 'René de Knyff', 'car': 'Panhard & Levassor', 'time': '44:43:39', 'avg_kmh': 49.5, 'starters': 19, 'classified': 9,
+        result={'winner': 'René de Knyff', 'car': 'Panhard & Levassor', 'time': '44:43:39', 'avg_kmh': 49.5, 'starters': 19, 'classified': 9, 'starters_note': '19 автомобилей прошли взвешивание 15 июля; до финиша дошли девять',
                 'top': [['1', 'René de Knyff', 'Panhard & Levassor', '44:43:39'], ['2', 'Léonce Girardot', 'Panhard & Levassor', '49:37:39'], ['3', 'Gaston de Chasseloup-Laubat', 'Panhard & Levassor', '49:44:18'], ['4', 'Arthur Pinson', 'Panhard & Levassor', '52:34:17'], ['5', 'Emmanuel Boileau de Castelnau', 'Amédée Bollée Fils', '53:29:07']]},
         conflict=['длина: 2216 км, 2172,5 км или около 2500 км — в одной статье названы три оценки', 'в списке этапов у де Книффа четыре победы, в тексте раздела «Course» — три'],
         diff=['в игре 2200 км, в истории 2216 км (есть и другие оценки)'], not_applicable=NA1, missing_extra=['start.type', 'rules.formula'],
@@ -79,8 +79,8 @@ def main():
         route={'total_km': 5300, 'base': 'Nairobi, Kenya', 'points': None, 'note': 'около 5300 км гравийных дорог в центральной Кении; 56 пунктов контроля времени; отдельных спецучастков нет — зачётен весь путь'},
         schedule={'days': 5, 'stages': None, 'night': None, 'driver_changes': None, 'notes': 'зачёт — по сумме штрафного времени за опоздания на пункты контроля; классов и групп нет, только общий зачёт'},
         rules={'winner_by': 'penalty-points', 'formula': None, 'classes': None, 'championship': '1973 World Rally Championship, этап 4', 'points': 'победителю (марке) — 20, третьему — 12 (по таблице итогов)', 'team_scoring': 'очки чемпионата мира получали только марки'},
-        result={'winner': 'Shekhar Mehta / Lofty Drews', 'car': 'Datsun 240Z (№ 1)', 'time': 'штраф 6 ч 46 мин', 'avg_kmh': None, 'starters': 89, 'classified': 18,
-                'time_note': 'в таблице источника — «6 m : 46 s»; у второго места тот же штраф',
+        result={'winner': 'Shekhar Mehta / Lofty Drews', 'car': 'Datsun 240Z (№ 1)', 'time': 'штраф «6 m : 46 s» (так в таблице источника)', 'avg_kmh': None, 'starters': 89, 'classified': 18,
+                'time_note': 'единицы — как в источнике («m : s»); у второго места тот же штраф',
                 'top': [['1', '1', 'Shekhar Mehta / Lofty Drews', 'Datsun 240Z', '6:46'], ['2', '9', 'Harry Källström / Claes Billstam', 'Datsun 1800 SSS', '6:46'], ['3', '7', 'Ove Andersson / Jean Todt', 'Peugeot 504', '8:47'], ['4', '19', 'Tony Fall / Mike Wood', 'Datsun 1800 SSS', '9:14'], ['5', '28', 'Peter Huth / John McConnell', 'Peugeot 504', '12:07']]},
         diff=['в игре 5000 км, в истории около 5300 км', 'в игре зачёт по времени; в истории — по штрафному времени на пунктах контроля, без спецучастков'],
         src=allsrc(), sources={'S1': S73, 'S2': SM})
@@ -105,7 +105,7 @@ def main():
             schedule={'days': 5, 'stages': None, 'night': None, 'driver_changes': None, 'notes': None},
             rules={'winner_by': 'penalty-points', 'formula': None, 'classes': None, 'championship': 'Rallye-Weltmeisterschaft %d, этап 3' % y, 'points': None, 'team_scoring': None},
             result={'winner': en_w, 'car': en_car or o['top'][0]['car'], 'time': o['top'][0]['time'] + ' (ч:мин, штрафное время)', 'avg_kmh': None, 'starters': None, 'classified': None, 'top_de': top},
-            diff=['в игре 5000 км, в истории %s км' % int(o['total_km'])] if abs(o['total_km'] - 5000) > 250 else [],
+            diff=(['в игре 5000 км, в истории %s км' % int(o['total_km'])] if abs(o['total_km'] - 5000) > 250 else []) + ['в игре месяц 4 (апрель), в истории — %s — %s' % en_dates],
             src={'held': 'S1', 'name': 'S1', 'date': 'S1+S2', 'route': 'S2', 'format': 'S2', 'start': 'S2', 'schedule': 'S2', 'rules': 'S2', 'result': 'S1+S2'}, sources={'S1': SM, 'S2': SD})
         f['missing_extra'] += ['result.starters', 'result.classified', 'rules.points']
         f['rules']['winner_by_note'] = 'по S1 (общая статья) и статьям 1973–1974 годов зачёт «Сафари» в эти годы шёл по штрафному времени; для %d года правило отдельно не описано' % y
