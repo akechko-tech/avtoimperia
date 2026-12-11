@@ -75,5 +75,10 @@ require('./harness.js')(`{
   // 1.3.3: Монте-Карло лет сбора — город старта
   {const mc=RACES.find(r=>r.id==='mcrally'&&r.y===1955);CK(mc&&mcConc80(mc)&&mcCities80(mc).some(c=>c[0]==='Осло'),'Монте-Карло 1955 — сбор, среди городов старта есть Осло');
    s=migrate(__S.read('ford-1957-06'));G=s;s.mc80={};s.mc80[mc.key]='Осло';CK(mcPick80(s,mc)[0]==='Осло'&&/Город старта/.test(mcSetHTML80(s,mc)),'выбранный город старта — на карточке');}
+  // Р4 (решение 45): гонки по месту и по технике, решение по сериям
+  {const s2=migrate(__S.read('tata-1961-05'));G=s2;const eu=RACES.filter(r=>r.y===1961&&regOf80(r.host||r.c)==='eu'&&!mkHere80(s2,r.host||r.c)&&!serJoined80(s2,1961,serOf80(r)));
+   CK(eu.length>0&&eu.every(r=>!raceShown80(r,s2)),'у Таты (Индия) европейские гонки вне её серий и рынков не приходят');
+   const f1=RACES.find(r=>r.y===1961&&serOf80(r)&&regOf80(r.host||r.c)==='eu');s2.ser80={1961:{}};s2.ser80[1961][serOf80(f1)]=true;CK(raceShown80(f1,s2),'решили ехать в серию — её этапы приходят');
+   CK(/Серии сезона/.test(serCard80(s2)),'карточка «Серии сезона» с ценой');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);

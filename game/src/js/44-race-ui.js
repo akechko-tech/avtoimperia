@@ -53,7 +53,7 @@ function teamCard(s){
   </section>`;
 }
 function vRace(){
-  const s=G,y=s.y,cur=RACES.filter(r=>r.y===y),ch=champsOf(y),prevCh=s.m<2?champsOf(y-1).filter(id=>s.season[champKey(id,y-1)]):[];
+  const s=G,y=s.y,cur=RACES.filter(r=>r.y===y&&(typeof raceShown80!=='function'||raceShown80(r,s))),ch=champsOf(y),prevCh=s.m<2?champsOf(y-1).filter(id=>s.season[champKey(id,y-1)]):[];
   const wins=s.raceLog.filter(r=>r.place===1).length,pod=s.raceLog.filter(r=>r.place>0&&r.place<=3).length;
   const hist=s.raceLog.slice(-12).reverse().map(r=>`<tr><td>${r.y}</td><td>${esc(r.name)}<small>${esc(r.model||'')}${r.drv?' · '+esc(r.drv):''}</small></td><td class="n ${r.place===1?'good':r.place?'':'bad'}">${r.place?r.place+'-е':'сход'}</td></tr>`).join('');
   const nextMaj=RACES.filter(r=>r.y===y+1&&r.major);

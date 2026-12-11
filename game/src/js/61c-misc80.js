@@ -81,3 +81,4 @@ ACT.priv80=function(){const s=G;if(privJoin80(s)){save();render();}flushToasts()
 ACT.rivBuy80=function(d){const s=G;if(rivBuy80(s,d.k)){save();render();}flushToasts();};
 ACT.rh80=function(d){const s=G;rhSet80(s,d.k,d.v==='1');save();render();};
 ACT.mc80=function(d){const s=G;s.mc80=s.mc80||{};s.mc80[d.k]=d.v;save();try{renderRaceSetup(true);}catch(e){errQuiet(e);render();}};
+ACT.ser80=function(d){const s=G;s.ser80=s.ser80||{};s.ser80[+d.y]=s.ser80[+d.y]||{};s.ser80[+d.y][d.k]=d.v==='1';save();render();};
