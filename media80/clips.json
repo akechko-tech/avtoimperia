@@ -292,5 +292,61 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bakmes_(J%C3%A4mtland)_Hambo_-_SMV_-_78F_0356.wav",
   "d": 145.6,
   "size": 1197119
+ },
+ "m80_se_frisell": {
+  "key": "[\"File:Frisells vals - SMV - 78F 0105A.wav\", 0, 169, 1, 0, \"v3\"]",
+  "title": "File:Frisells vals - SMV - 78F 0105A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Frisells_vals_-_SMV_-_78F_0105A.wav",
+  "d": 168.4,
+  "size": 1385086
+ },
+ "m80_se_mockfjard": {
+  "key": "[\"File:Mockfj\\u00e4rdspolska - SMV - 78F 0105B.wav\", 0, 144, 1, 0, \"v3\"]",
+  "title": "File:Mockfjärdspolska - SMV - 78F 0105B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Mockfj%C3%A4rdspolska_-_SMV_-_78F_0105B.wav",
+  "d": 143.3,
+  "size": 1178596
+ },
+ "m80_se_bondbrollop": {
+  "key": "[\"File:Bondbr\\u00f6llop - SMV - 78F 0822A.wav\", 0, 171, 1, 0, \"v3\"]",
+  "title": "File:Bondbröllop - SMV - 78F 0822A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Bondbr%C3%B6llop_-_SMV_-_78F_0822A.wav",
+  "d": 170.4,
+  "size": 1401071
+ },
+ "m80_se_tjossan": {
+  "key": "[\"File:Tjossan hambo - SMV - 78F 0702B.wav\", 0, 173, 1, 0, \"v3\"]",
+  "title": "File:Tjossan hambo - SMV - 78F 0702B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Tjossan_hambo_-_SMV_-_78F_0702B.wav",
+  "d": 172.5,
+  "size": 1420185
+ },
+ "m80_se_skutta": {
+  "key": "[\"File:Skuttapolka - SMV - 78F 0709B.wav\", 0, 182, 1, 0, \"v3\"]",
+  "title": "File:Skuttapolka - SMV - 78F 0709B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Skuttapolka_-_SMV_-_78F_0709B.wav",
+  "d": 181.9,
+  "size": 1495680
+ },
+ "m80_se_oschi": {
+  "key": "[\"File:Oschi danji (rysk bostonvals) - SMV - 78F 0213A.wav\", 0, 184, 1, 0, \"v3\"]",
+  "title": "File:Oschi danji (rysk bostonvals) - SMV - 78F 0213A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Oschi_danji_(rysk_bostonvals)_-_SMV_-_78F_0213A.wav",
+  "d": 183.8,
+  "size": 1512109
+ },
+ "m80_se_koss": {
+  "key": "[\"File:K\\u00f6ssvalsen - SMV - 78F 0719A.wav\", 0, 180, 1, 0, \"v3\"]",
+  "title": "File:Kössvalsen - SMV - 78F 0719A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:K%C3%B6ssvalsen_-_SMV_-_78F_0719A.wav",
+  "d": 179.6,
+  "size": 1476483
+ },
+ "m80_se_franke": {
+  "key": "[\"File:Frankes polka - SMV - 78F 0724B.wav\", 0, 153, 1, 0, \"v3\"]",
+  "title": "File:Frankes polka - SMV - 78F 0724B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Frankes_polka_-_SMV_-_78F_0724B.wav",
+  "d": 152.0,
+  "size": 1235032
  }
 }
