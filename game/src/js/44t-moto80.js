@@ -17,13 +17,15 @@ function mrDay80(r){if(!r.d)return `${MONTHS[r.m]} (день — оценка)`;
   return `${a[2]}${b&&b[1]===a[1]?'–'+b[2]:''} ${MON_S80[a[1]-1]}${b&&b[1]!==a[1]?` — ${b[2]} ${MON_S80[b[1]-1]}`:''}`;}
 function specHp80(y,race){const v=y<=1910?25:y<=1950?25+(y-1910)*85/40:y<=1990?110+(y-1950)*90/40:200;return race?v:v*0.65;}
 function bikeCc80(md,y){const e=byId(ENGINES,md.e);if(!e)return 0;return Math.round(e.hp/specHp80(Math.min(y,e.y||y),false)*1000);}
-function clsCc80(c){const m=/^(\d+)/.exec(String(c||''));return m?+m[1]:c==='sidecar'||/side/i.test(c)?600:0;}
+// (классы Турист Трофи записаны словами — «lightweight-tt-125cc», «senior-tt-500-cc»: объём стоит не в начале; без второй проверки в ТТ не допускали ни один мотоцикл)
+function clsCc80(c){const m=/^(\d+)/.exec(String(c||''))||/(\d+)-?cc/i.exec(String(c||''));return m?+m[1]:c==='sidecar'||/side/i.test(c)?600:0;}
 function mrClassFor80(r,md){const cc=bikeCc80(md,r.y);const L=r.cl.map(q=>[q,clsCc80(q[0])]).filter(x=>x[1]>0&&x[1]<600).sort((a,b)=>a[1]-b[1]);const f=L.find(x=>cc<=x[1]*1.05);return f?f[0][0]:null;}
 const MR_PTS80=[[1949,[10,8,7,6,5]],[1950,[8,6,4,3,2,1]],[1969,[15,12,10,8,6,5,4,3,2,1]],[1988,[20,17,15,13,11,10,9,8,7,6,5,4,3,2,1]],[1992,[20,15,12,10,8,6,4,3,2,1]],[1993,[25,20,16,13,11,10,9,8,7,6,5,4,3,2,1]]];
 function mrPts80(y,pos){let P=null;MR_PTS80.forEach(x=>{if(y>=x[0])P=x[1];});return P&&pos>=1&&pos<=P.length?P[pos-1]:0;}
 function mrBikes80(s){return s.models.filter(m=>m.status==='prod'&&isMoto(m));}
 // итог мотоцикла в классе: мощность против гоночной машины класса, надёжность, гонщик
-function mrResult80(s,r,q,md){const st=carStats(md,2,r.y),e=byId(ENGINES,md.e),cc=clsCc80(q[0]),ref=cc/1000*specHp80(r.y,true),hp=(e?e.hp:5)*1.25,D=recDriver(s);
+function mrResult80(s,r,q,md){const st=carStats(md,2,r.y),e=byId(ENGINES,md.e),cc=clsCc80(q[0]),ref=cc/1000*specHp80(r.y,true),hp=(e?e.hp:5)*1.25*(RDEPT[s.rdept||0].pw||1),D=recDriver(s);   // мощность гоночного отдела (43-season.js: «мощность +3…10 %») — без неё первое место не выходило ни при каком мотоцикле и гонщике: 1,25 × 0,65 × 1,05 × 1,15 = 0,98 от машины класса
+  
   const ratio=clamp(hp/Math.max(1,ref),0.2,1.6)*(0.85+0.3*(D.sk||0.6)),dnf=Math.random()>clamp((st.rel||0.8)*1.05,0.3,0.97);
   if(dnf)return {pos:0,dnf:1};const pos=Math.max(1,Math.round(1+(1.08-ratio)*28+(Math.random()-0.5)*4));return {pos};}
 function mrPrize80(s,r){return Math.round(400*cpi(s)/100/10)*10;}
