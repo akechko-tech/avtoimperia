@@ -1,0 +1,270 @@
+table	country	brand	from	to	note
+cars	de	Benz & Cie.			{"people":0.3,"middle":0.57,"lux":0.08,"sport":0.05}
+cars	de	Daimler			{"middle":0.4,"lux":0.52,"sport":0.08}
+cars	de	Opel			{"people":0.6,"middle":0.3,"truck":0.1}
+cars	de	Horch			{"middle":0.4,"lux":0.6}
+cars	de	Adler			{"people":0.3,"middle":0.5,"truck":0.2}
+cars	de	Brennabor			{"people":0.7,"middle":0.3}
+cars	de	Импорт из США			{"people":0.7,"middle":0.25,"truck":0.05}
+cars	de	DKW / Auto Union			{"people":0.85,"middle":0.15}
+cars	de	Hanomag			{"people":0.7,"middle":0.3}
+cars	de	Ford (Кёльн)			{"people":0.6,"middle":0.4}
+cars	de	Volkswagen			{"people":0.9,"truck":0.1}
+cars	de	Lloyd / Borgward			{"people":0.6,"middle":0.4}
+cars	de	NSU			{"people":1}
+cars	de	Renault и Fiat (Германия)			{"people":1}
+cars	de	BMW			{"middle":0.7,"lux":0.2,"sport":0.1}
+cars	de	Импорт из Японии			{"people":0.9,"middle":0.1}
+cars	fr	Panhard et Levassor			{"middle":0.47,"lux":0.47,"sport":0.06}
+cars	fr	Peugeot			{"people":0.4,"middle":0.6}
+cars	fr	De Dion-Bouton			{"people":0.6,"middle":0.4}
+cars	fr	Mors			{"middle":0.45,"lux":0.45,"sport":0.1}
+cars	fr	Renault			{"people":0.3,"middle":0.5,"truck":0.2}
+cars	fr	De Dietrich			{"middle":0.36,"lux":0.54,"sport":0.1}
+cars	fr	Berliet			{"middle":0.5,"truck":0.5}
+cars	fr	Delage			{"middle":0.4,"lux":0.45,"sport":0.15}
+cars	fr	Citroën			{"people":0.8,"middle":0.15,"truck":0.05}
+cars	fr	Bugatti			{"lux":0.35,"sport":0.65}
+cars	fr	Amilcar			{"people":0.4,"sport":0.6}
+cars	fr	Simca			{"people":0.8,"middle":0.2}
+cars	fr	Ford France			{"middle":1}
+cars	fr	Fiat (Франция)			{"people":1}
+cars	fr	Volkswagen (Франция)			{"people":0.85,"middle":0.15}
+cars	fr	Ford и Opel (Франция)			{"people":0.7,"middle":0.3}
+cars	fr	Импорт из Японии			{"people":1}
+cars	uk	Daimler (Coventry)			{"middle":0.3,"lux":0.7}
+cars	uk	Humber			{"middle":1}
+cars	uk	Wolseley			{"middle":1}
+cars	uk	Lanchester			{"lux":1}
+cars	uk	Rover			{"middle":1}
+cars	uk	Singer			{"people":0.6,"middle":0.4}
+cars	uk	Rolls-Royce			{"lux":1}
+cars	uk	Austin			{"people":0.6,"middle":0.35,"truck":0.05}
+cars	uk	Ford (Манчестер)			{"people":0.9,"truck":0.1}
+cars	uk	Morris			{"people":0.7,"middle":0.3}
+cars	uk	Bentley			{"lux":0.5,"sport":0.5}
+cars	uk	Vauxhall			{"middle":0.6,"lux":0.25,"sport":0.15}
+cars	uk	MG			{"middle":0.3,"sport":0.7}
+cars	uk	Standard			{"people":0.5,"middle":0.5}
+cars	uk	Hillman (Rootes)			{"people":0.6,"middle":0.4}
+cars	uk	Volkswagen (Британия)			{"people":0.85,"middle":0.15}
+cars	uk	Renault (Британия)			{"people":1}
+cars	uk	Nissan (Британия)			{"people":0.9,"middle":0.1}
+cars	uk	Toyota и Honda (Британия)			{"people":0.8,"middle":0.2}
+cars	us	Duryea			{"middle":1}
+cars	us	Winton			{"middle":0.6,"lux":0.4}
+cars	us	Oldsmobile			{"people":0.5,"middle":0.5}
+cars	us	Packard			{"middle":0.2,"lux":0.8}
+cars	us	Stanley			{"middle":1}
+cars	us	Cadillac			{"middle":0.4,"lux":0.6}
+cars	us	Ford			{"people":0.92,"truck":0.08}
+cars	us	Buick			{"middle":1}
+cars	us	Maxwell / Chrysler			{"people":0.4,"middle":0.5,"lux":0.1}
+cars	us	Nash			{"middle":1}
+cars	us	Studebaker			{"middle":1}
+cars	us	Pierce-Arrow			{"lux":1}
+cars	us	Willys-Overland			{"people":0.6,"middle":0.4}
+cars	us	Hudson-Essex			{"people":0.4,"middle":0.6}
+cars	us	Chevrolet			{"people":0.95,"truck":0.05}
+cars	us	Dodge Brothers			{"middle":0.8,"truck":0.2}
+cars	us	Duesenberg			{"lux":1}
+cars	us	Stutz			{"middle":0.2,"lux":0.3,"sport":0.5}
+cars	us	Mercer			{"lux":0.3,"sport":0.7}
+cars	us	Pontiac			{"people":0.3,"middle":0.7}
+cars	us	Mercury			{"middle":1}
+cars	us	Lincoln			{"lux":1}
+cars	us	Kaiser-Frazer			{"middle":1}
+cars	us	Volkswagen (США)			{"people":1}
+cars	us	Mercedes-Benz (США)			{"lux":1}
+cars	us	Toyota (США)			{"people":0.8,"middle":0.2}
+cars	us	Nissan (США)			{"people":0.8,"middle":0.15,"sport":0.05}
+cars	us	BMW (США)			{"middle":0.6,"lux":0.4}
+cars	us	Mazda и Subaru (США)			{"people":0.85,"sport":0.15}
+cars	us	Honda (США)			{"people":0.75,"middle":0.25}
+cars	us	Hyundai (США)			{"people":1}
+cars	us	Saturn			{"people":1}
+cars	it	FIAT			{"people":0.55,"middle":0.3,"truck":0.15}
+cars	it	Bianchi			{"people":0.5,"middle":0.5}
+cars	it	Isotta Fraschini			{"lux":1}
+cars	it	Itala			{"middle":0.5,"lux":0.4,"sport":0.1}
+cars	it	Lancia			{"middle":0.65,"lux":0.25,"sport":0.1}
+cars	it	Alfa Romeo			{"middle":0.3,"lux":0.4,"sport":0.3}
+cars	it	Volkswagen (Италия)			{"people":0.85,"middle":0.15}
+cars	it	Innocenti			{"people":1}
+cars	it	Renault (Италия)			{"people":1}
+cars	it	Ford и Opel (Италия)			{"people":0.8,"middle":0.2}
+cars	it	Peugeot и Citroën (Италия)			{"people":0.8,"middle":0.2}
+cars	ru	Фрезе и Ко			{"middle":0.35,"lux":0.15,"truck":0.5}
+cars	ru	Лесснер			{"middle":0.4,"lux":0.2,"truck":0.4}
+cars	ru	Руссо-Балт			{"middle":0.5,"lux":0.3,"sport":0.1,"truck":0.1}
+cars	ru	Пузырёв			{"middle":0.6,"lux":0.4}
+cars	ru	Импорт из Германии			{"middle":0.45,"lux":0.4,"sport":0.05,"truck":0.1}
+cars	ru	Импорт из Франции			{"people":0.15,"middle":0.5,"lux":0.3,"truck":0.05}
+cars	ru	Импорт из Америки			{"people":0.6,"middle":0.3,"truck":0.1}
+cars	ru	АМО			{"truck":1}
+cars	ru	НАМИ			{"people":1}
+cars	ru	ГАЗ			{"middle":0.3,"truck":0.7}
+cars	ru	Москвич			{"people":1}
+cars	ru	ЗАЗ			{"people":1}
+cars	ru	ВАЗ			{"people":0.85,"middle":0.15}
+cars	ru	КамАЗ			{"truck":1}
+cars	ru	Иномарки			{"people":0.4,"middle":0.4,"lux":0.2}
+cars	jp	Импорт из Америки			{"people":0.3,"middle":0.4,"lux":0.1,"truck":0.2}
+cars	jp	Nissan			{"middle":0.5,"truck":0.5}
+cars	jp	Isuzu			{"truck":1}
+cars	jp	Hakuyosha			{"people":1}
+cars	jp	Ford-Japan			{"people":0.35,"middle":0.2,"truck":0.45}
+cars	jp	GM-Japan			{"people":0.3,"middle":0.25,"truck":0.45}
+cars	jp	Toyota			{"middle":0.2,"truck":0.8}
+cars	jp	Mazda (Toyo Kogyo)			{"people":0.9,"sport":0.1}
+cars	jp	Mitsubishi			{"people":0.8,"middle":0.2}
+cars	jp	Subaru (Fuji)			{"people":1}
+cars	jp	Suzuki и Daihatsu			{"people":1}
+cars	jp	Prince			{"middle":1}
+cars	jp	Импорт из Европы и Америки			{"middle":0.5,"lux":0.5}
+cars	jp	Honda			{"people":0.85,"sport":0.15}
+cars	se	Scania-Vabis			{"middle":0.4,"lux":0.1,"truck":0.5}
+cars	se	Импорт из Германии			{"people":0.2,"middle":0.5,"lux":0.25,"truck":0.05}
+cars	se	Tidaholm			{"truck":1}
+cars	se	Импорт из Америки			{"people":0.5,"middle":0.4,"lux":0.05,"truck":0.05}
+cars	se	Thulin			{"middle":1}
+cars	se	Volvo			{"middle":0.55,"truck":0.45}
+cars	se	Импорт из Британии			{"people":0.7,"middle":0.3}
+cars	se	Saab			{"people":1}
+cars	se	Импорт из Франции и Италии			{"people":1}
+cars	se	Импорт из Японии			{"people":0.9,"middle":0.1}
+cars	cz	Tatra			{"middle":0.5,"lux":0.2,"truck":0.3}
+cars	cz	Импорт из Франции и Америки			{"people":0.3,"middle":0.45,"lux":0.2,"truck":0.05}
+cars	cz	Škoda			{"middle":0.6,"lux":0.1,"truck":0.3}
+cars	cz	Praga			{"people":0.35,"middle":0.35,"truck":0.3}
+cars	cz	Walter			{"middle":0.5,"lux":0.3,"sport":0.2}
+cars	cz	Zbrojovka			{"people":1}
+cars	cz	Wikov			{"middle":0.7,"sport":0.3}
+cars	cz	Aero			{"people":1}
+cars	cz	Jawa			{"people":1}
+cars	cz	Volkswagen и Opel (импорт)			{"people":0.7,"middle":0.3}
+cars	cz	Renault и Fiat (импорт)			{"people":1}
+cars	kr	Импорт из Америки и Японии			{"middle":0.4,"lux":0.2,"truck":0.4}
+cars	kr	Sibal			{"middle":1}
+cars	kr	Saenara			{"people":0.5,"middle":0.5}
+cars	kr	Kia			{"truck":1}
+cars	kr	Hyundai			{"people":0.6,"middle":0.3,"truck":0.1}
+cars	cn	Импорт из Америки			{"middle":0.4,"lux":0.2,"truck":0.4}
+cars	cn	Импорт из СССР			{"middle":0.3,"truck":0.7}
+cars	cn	Первый автозавод (FAW)			{"truck":0.95,"lux":0.05}
+cars	cn	Shanghai			{"middle":1}
+cars	cn	Beijing			{"truck":1}
+cars	cn	Второй автозавод (Dongfeng)			{"truck":1}
+cars	cn	Импорт из Японии и Европы			{"middle":0.6,"lux":0.4}
+cars	cn	Tianjin Xiali			{"people":1}
+cars	cn	Shanghai GM			{"middle":0.6,"lux":0.4}
+cars	in	Импорт из Британии и Америки			{"people":0.3,"middle":0.4,"lux":0.2,"truck":0.1}
+cars	in	Hindustan Motors			{"middle":1}
+cars	in	Premier Automobiles			{"people":1}
+cars	in	Standard (Мадрас)			{"people":0.7,"middle":0.3}
+cars	in	Mahindra & Mahindra			{"truck":1}
+cars	in	TELCO (Tata)			{"truck":1}
+cars	in	Ashok Leyland			{"truck":1}
+cars	in	Maruti			{"people":1}
+cars	in	Новые заводы: Hyundai, Daewoo, Honda, Ford			{"people":0.7,"middle":0.3}
+moto	us	Indian			{"moto":0.85,"moside":0.15}
+moto	us	Harley-Davidson			{"moto":0.85,"moside":0.15}
+moto	us	Excelsior-Henderson			{"moto":0.85,"moside":0.15}
+moto	us	Cushman			{"moto":1}
+moto	us	Ввоз из Британии			{"moto":0.9,"moside":0.1}
+moto	us	Ввоз из Японии			{"moto":1}
+moto	us	Ввоз из Европы			{"moto":0.9,"moside":0.1}
+moto	uk	Triumph			{"moto":0.7,"moside":0.3}
+moto	uk	BSA			{"moto":0.65,"moside":0.35}
+moto	uk	Douglas			{"moto":0.75,"moside":0.25}
+moto	uk	Norton			{"moto":0.85,"moside":0.15}
+moto	uk	Brough Superior			{"moto":0.8,"moside":0.2}
+moto	uk	Matchless и AJS			{"moto":0.9,"moside":0.1}
+moto	uk	Royal Enfield			{"moto":0.9,"moside":0.1}
+moto	uk	Ariel			{"moto":0.9,"moside":0.1}
+moto	uk	Velocette			{"moto":0.9,"moside":0.1}
+moto	uk	Vincent			{"moto":0.9,"moside":0.1}
+moto	uk	Ввоз мотороллеров из Италии			{"moto":1}
+moto	uk	Ввоз из Японии			{"moto":0.9,"moside":0.1}
+moto	uk	Ввоз из Европы			{"moto":0.9,"moside":0.1}
+moto	fr	De Dion-Bouton			{"moto":1}
+moto	fr	Werner			{"moto":1}
+moto	fr	Peugeot			{"moto":0.9,"moside":0.1}
+moto	fr	René Gillet			{"moto":0.6,"moside":0.4}
+moto	fr	Terrot			{"moto":0.85,"moside":0.15}
+moto	fr	Motobécane			{"moto":0.95,"moside":0.05}
+moto	fr	Gnome et Rhône			{"moto":0.9,"moside":0.1}
+moto	fr	VéloSoleX			{"moto":1}
+moto	fr	ACMA (Vespa по лицензии)			{"moto":1}
+moto	fr	Ввоз из Японии			{"moto":0.9,"moside":0.1}
+moto	fr	Ввоз из Италии и Германии			{"moto":0.9,"moside":0.1}
+moto	de	NSU			{"moto":0.85,"moside":0.15}
+moto	de	Wanderer			{"moto":0.85,"moside":0.15}
+moto	de	DKW			{"moto":0.95,"moside":0.05}
+moto	de	BMW			{"moto":0.8,"moside":0.2}
+moto	de	Zündapp			{"moto":0.9,"moside":0.1}
+moto	de	Adler			{"moto":0.9,"moside":0.1}
+moto	de	Horex			{"moto":0.9,"moside":0.1}
+moto	de	Heinkel			{"moto":1}
+moto	de	Kreidler и Hercules			{"moto":1}
+moto	de	Ввоз из Японии			{"moto":0.9,"moside":0.1}
+moto	de	Ввоз из Италии			{"moto":1}
+moto	it	Frera			{"moto":0.85,"moside":0.15}
+moto	it	Bianchi			{"moto":0.9,"moside":0.1}
+moto	it	Gilera			{"moto":0.9,"moside":0.1}
+moto	it	Moto Guzzi			{"moto":0.9,"moside":0.1}
+moto	it	Benelli			{"moto":0.9,"moside":0.1}
+moto	it	MV Agusta			{"moto":0.9,"moside":0.1}
+moto	it	Piaggio (Vespa)			{"moto":1}
+moto	it	Innocenti (Lambretta)			{"moto":1}
+moto	it	Ducati			{"moto":1}
+moto	it	Aprilia и Cagiva			{"moto":0.9,"moside":0.1}
+moto	it	Ввоз из Японии			{"moto":0.9,"moside":0.1}
+moto	ru	Дукс			{"moto":0.9,"moside":0.1}
+moto	ru	Ввоз из Европы			{"moto":0.85,"moside":0.15}
+moto	ru	Ввоз из Америки			{"moto":0.6,"moside":0.4}
+moto	ru	Ижмаш			{"moto":0.85,"moside":0.15}
+moto	ru	«Красный Октябрь» (Л-300)			{"moto":0.9,"moside":0.1}
+moto	ru	Таганрогский завод			{"moto":0.9,"moside":0.1}
+moto	ru	Подольский завод			{"moto":0.9,"moside":0.1}
+moto	ru	ИМЗ (Ирбит)			{"moto":0.1,"moside":0.9}
+moto	ru	ММЗ (Москва)			{"moto":1}
+moto	ru	Минский завод			{"moto":1}
+moto	ru	Ковровский завод			{"moto":1}
+moto	ru	Вятско-Полянский завод			{"moto":1}
+moto	ru	Jawa и ČZ (ввоз)			{"moto":0.9,"moside":0.1}
+moto	ru	Ввоз из Японии			{"moto":0.9,"moside":0.1}
+moto	jp	Импорт: Harley-Davidson и Indian			{"moto":0.7,"moside":0.3}
+moto	jp	Rikuo			{"moto":0.5,"moside":0.5}
+moto	jp	Meguro			{"moto":1}
+moto	jp	Fuji Rabbit			{"moto":1}
+moto	jp	Honda			{"moto":1}
+moto	jp	Tohatsu			{"moto":1}
+moto	jp	Suzuki			{"moto":1}
+moto	jp	Yamaha			{"moto":1}
+moto	jp	Kawasaki			{"moto":0.9,"moside":0.1}
+moto	jp	Bridgestone и другие			{"moto":0.9,"moside":0.1}
+moto	se	Husqvarna			{"moto":0.85,"moside":0.15}
+moto	se	Импорт: британские и германские			{"moto":0.85,"moside":0.15}
+moto	se	Rex			{"moto":1}
+moto	se	Monark			{"moto":1}
+moto	se	Импорт из Японии			{"moto":0.9,"moside":0.1}
+moto	cz	Laurin & Klement			{"moto":0.8,"moside":0.2}
+moto	cz	Импорт: германские и британские			{"moto":0.85,"moside":0.15}
+moto	cz	Walter			{"moto":0.6,"moside":0.4}
+moto	cz	BD / Praga			{"moto":1}
+moto	cz	Jawa			{"moto":0.85,"moside":0.15}
+moto	cz	ČZ			{"moto":1}
+moto	cz	Импорт из Японии и Италии			{"moto":0.9,"moside":0.1}
+moto	kr	Импорт: японские мотоциклы			{"moto":1}
+moto	kr	Kia-Honda			{"moto":1}
+moto	kr	Hyosung			{"moto":1}
+moto	cn	Импорт			{"moto":0.7,"moside":0.3}
+moto	cn	«Синфу» и «Чанцзян»			{"moto":0.6,"moside":0.4}
+moto	cn	Jialing			{"moto":1}
+moto	cn	Qingqi, Jincheng, Lifan и другие			{"moto":1}
+moto	in	Импорт: BSA, Triumph, Norton			{"moto":0.9,"moside":0.1}
+moto	in	Enfield India			{"moto":1}
+moto	in	Bajaj			{"moto":1}
+moto	in	Ideal Jawa и Escorts			{"moto":1}
+moto	in	Hero Honda и TVS			{"moto":1}
