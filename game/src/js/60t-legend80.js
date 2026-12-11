@@ -44,7 +44,7 @@ const LEG80=[
   goals:[{k:'win',keys:['lemans-1966'],by:[1966,5],t:'Победа в «24 часах Ле-Мана» 1966 года — как в истории'},
          {k:'win',keys:['lemans-1965'],by:[1965,5],t:'Победа в Ле-Мане уже в 1965 году'},
          {k:'winAll',keys:['lemans-1966','lemans-1967'],by:[1967,5],t:'Две победы подряд — 1966 и 1967'}]},
- {id:'vaz66',n:13,hero:'custom',c:'ru',co:'Волжский автозавод',y:1966,m:7,over:{cap:60,kind:'people'},dirs:['плановая экономика','завод по лицензии'],diff:2,yrs:8,min:80,
+ {id:'vaz66',n:13,hero:'polyakov',c:'ru',dirs:['плановая экономика','завод по лицензии'],diff:2,yrs:8,min:80,
   story:'Август 1966 года. Подписан договор с ФИАТом: под Тольятти встанет завод на 660 тысяч машин в год, модель — «Фиат-124», переделанный для русских дорог. План — первые машины к 1970 году.',
   goals:[{k:'outY',v:21530,by:[1970,11],t:'21 тысяча «Жигулей» за 1970 год — как в истории'},
          {k:'cum',v:1000000,by:[1973,5],t:'Миллион машин к лету 1973 года'},
@@ -102,6 +102,8 @@ function legMake(L){const o=L.over||{},HS0=HERO_START[L.hero],y=L.y,m=L.m;let tm
   const s=G;if(L.air&&y!=null){s.y=y;s.m=m;s.airStart=y+m/12;}if(L.moto&&o.cap){s.cap=o.cap;s.workers=Math.max(s.workers,Math.round(o.cap*0.6));s.wh=Math.max(s.wh||0,Math.round(o.cap*0.5));s.cash=Math.max(s.cash,Math.round(o.cap*600*cpi(s)));}
   if(!L.moto&&!L.air&&o.cap){try{const e=capEff(s);if(e>0&&Math.abs(e-o.cap)/o.cap>0.15){const k=o.cap/e;s.cap=Math.max(1,s.cap*k);s.workers=Math.max(6,Math.round(s.workers*k));s.wh=Math.max(12,Math.round((s.wh||12)*k));}}catch(e){errQuiet(e);}}
   if(o.cash)s.cash=Math.max(s.cash,o.cash);
+  // СССР после 1931 года: завод государственный — плановая экономика (11p-plan80.js), как у советского героя после национализации
+  if(L.c==='ru'&&s.y>=1931&&!s.soviet){s.soviet={t:mi(s),sub:0,c:'ru',peace:1};s.loan=0;}
   // заказы по истории на старте (у «Фольксвагена» 1945 года — 20 тысяч «Жуков» британской армии)
   for(const q of L.orders||[]){const md=s.models.find(m=>m.status==='prod')||s.models[0];if(!md)break;s.orders=s.orders||[];s.orders.push({id:'leg-'+L.id,md:md.id,n:q.n,left:q.n,price:Math.round(md.price*q.k/10)*10,due:mi(s)+q.mo,who:q.who,start:mi(s)});}
   s.leg={id:L.id,st:[0,0,0],at:[null,null,null],acc:{y:{},m:{},rv:{},mk:{},ex:{},md:{},cum:0,pr:{}},t0:s.y*12+s.m};

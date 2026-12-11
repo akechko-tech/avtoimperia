@@ -1,0 +1,166 @@
+{
+ "polyakov": {
+  "name_ru": "Виктор Николаевич Поляков",
+  "name_note": "в задании «В. Н.»; имя — Виктор (не Василий)",
+  "born": "1915-03-03 (18.02 ст. ст.), Томск",
+  "died": "2004-06-01, Москва",
+  "src_bio": [
+   "https://warheroes.ru/hero/hero.asp?Hero_id=15249",
+   "https://autolada.ru/topic/355082-viktor-polyakov-quot-papa-quot-avtovaza/"
+  ],
+  "before": "1930 ученик слесаря; 1938 окончил МАДИ (вечернее); 1938–46 в РККА, инженер-майор; 1946–58 инженер…главный инженер МЗМА; 1958–63 директор МЗМА; 1963–65 Московский совнархоз (с июня 1965 председатель); с 1965 замминистра автопрома СССР",
+  "src_before": "https://ru.wikipedia.org/wiki/Поляков,_Виктор_Николаевич",
+  "appointed": "август 1966 (warheroes, madi); nashi-avto.ru: 8 сентября 1966 — источники расходятся",
+  "appointed_src": [
+   "https://warheroes.ru/hero/hero.asp?Hero_id=15249",
+   "https://nashi-avto.ru/ru/vaz/s/%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B2%D0%B0%D0%B7.html"
+  ],
+  "day_one": {
+   "construction": "стройки ещё нет: котлован начат 14.01.1967 (контракт с Fiat 15.08.1966, решение о заводе 20.07.1966)",
+   "capacity_design": "660 000 автомобилей в год, срок стройки по плану 3 года",
+   "capacity_src": "https://abw.by/news/industry/2016/07/20/avtovazu--pyatdesyat-put-glavnogo-avtozavoda-rossii-ot-vaz2101-do-lada-vesta",
+   "budget": "общая стоимость проекта примерно $900 млн (оценка, Ведомости); рублёвая смета не найдена",
+   "budget_src": "https://www.vedomosti.ru/auto/galleries/2026/07/20/1214887-istoriya-avtovaza-skvoz-desyatiletiya",
+   "workers": null,
+   "cash": null
+  },
+  "first_car": {
+   "model": "ВАЗ-2101 «Жигули»",
+   "date": "1970-04-19",
+   "note": "первые 6 пилотных машин; серийно ~50/день с 1.08.1970 (autolada); продажи с 18.08.1970; 1970 выпущено 21 500",
+   "src": [
+    "https://nashi-avto.ru/ru/vaz/s/%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B2%D0%B0%D0%B7.html",
+    "https://www.vedomosti.ru/auto/galleries/2025/04/19/1104515-zhiguli-kopeika-istoriya-vaz-2101"
+   ]
+  },
+  "career_facts": [
+   {
+    "date": "1958",
+    "fact": "директор МЗМА (Москвич) до 1963",
+    "src": "https://ru.wikipedia.org/wiki/Поляков,_Виктор_Николаевич"
+   },
+   {
+    "date": "1966-08",
+    "fact": "замминистра назначен генеральным директором строящегося ВАЗ (первый «генеральный» директор завода в СССР)",
+    "src": "https://autolada.ru/topic/355082-viktor-polyakov-quot-papa-quot-avtovaza/"
+   },
+   {
+    "date": "1971-03-24",
+    "fact": "госкомиссия приняла первую очередь ВАЗ, 220 тыс. машин в год; 16.07.1971 — 100-тысячный автомобиль",
+    "src": "https://warheroes.ru/hero/hero.asp?Hero_id=15249"
+   },
+   {
+    "date": "1971-04-05",
+    "fact": "Герой Социалистического Труда",
+    "src": "https://warheroes.ru/hero/hero.asp?Hero_id=15249"
+   },
+   {
+    "date": "1975-07-17",
+    "fact": "министр автомобильной промышленности СССР до 18.10.1986; к 1974 ВАЗ вышел на проектную мощность 660 тыс.; 29.12.1976 подписал акт приёмки первой очереди КамАЗа",
+    "src": "https://warheroes.ru/hero/hero.asp?Hero_id=15249"
+   }
+  ],
+  "strengths": [
+   "огромное трудолюбие, честность, скромность, эрудиция (Г. К. Мирзоев, гл. конструктор ВАЗ)",
+   "выбивал недостающие средства в Москве, жёстко вёл переговоры с Fiat",
+   "воспитал плеяду руководителей ВАЗ"
+  ],
+  "strengths_src": [
+   "https://autolada.ru/topic/355082-viktor-polyakov-quot-papa-quot-avtovaza/",
+   "https://1737.tltsu.ru/?p=623",
+   "https://www.madi.ru/7566-viktor-nikolaevich-polyakov.html"
+  ],
+  "weaknesses": [
+   "стиль — постоянный аврал и нажим на подчинённых ('бесконечно подгонял')",
+   "первые машины 19.04.1970 собраны из итальянских комплектующих и отчасти напоказ; реальный серийный выпуск только с 1.08.1970",
+   "как министр: рост себестоимости КамАЗа (13,5 тыс. руб. против проектных 9,5) — слова самого Полякова 1983, к нему лично не относится"
+  ],
+  "weaknesses_src": [
+   "https://autolada.ru/topic/355082-viktor-polyakov-quot-papa-quot-avtovaza/",
+   "https://5koleso.ru/avtopark/ekskurs/pod-kolpakom-czru-kak-amerikanczy-pomogali-stroit-zavod-kamaz-i-chego-oni-boyalis"
+  ],
+  "portrait_commons": null,
+  "portrait_note": "Polyakov_VN.jpg — файл ru.wikipedia, на Commons не найден; на Commons есть только 'File:Viktor Polyakov's grave.JPG' (могила, лицензия не проверена)"
+ },
+ "vasiliev": {
+  "name_ru": "Лев Борисович Васильев",
+  "name_note": "в задании «Л. Б.» — имя Лев (не Леонид)",
+  "born": "1925-02-07, Москва",
+  "died": "2023-08-21, Москва",
+  "src_bio": [
+   "https://ru.wikipedia.org/wiki/Васильев,_Лев_Борисович"
+  ],
+  "before": "1941 грузчик/шофёр; 1943–45 рядовой, тяжело ранен; 1949 пришёл на МЗМА, от инженера-инспектора до директора (с 1963); 1959 окончил Московский автомеханический институт (вечернее); с 1968 замминистра автопрома СССР",
+  "appointed": "1969-09-30",
+  "appointed_src": [
+   "https://nashi-avto.ru/ru/kamaz.html",
+   "https://kamazkamaz.kz/article?id=11"
+  ],
+  "day_one": {
+   "construction": "чистое поле: «Поле чистое, кибитка какая-то стоит… больше ничего нет» (слова Васильева); постановление 14.08.1969; первый ковш 13.12.1969; жили в Набережных Челнах ~27 тыс. чел.",
+   "capacity_design": "150 тыс. большегрузных автомобилей и 250 тыс. двигателей в год",
+   "capacity_src": "https://kamaz.ru/about/history",
+   "budget": "смета на старте не найдена; в январе 1970 разрешено строить без утверждённых техпроектов и смет; итоговая оценка ~7 млрд руб. + >1 млрд валюты (5koleso, по реплике Полякова 1983, вторичный источник)",
+   "budget_src": "https://5koleso.ru/avtopark/ekskurs/pod-kolpakom-czru-kak-amerikanczy-pomogali-stroit-zavod-kamaz-i-chego-oni-boyalis",
+   "workers": "1.11.1969 приехала первая группа рабочих-строителей; пик >100 тыс. на стройплощадке за весь период",
+   "workers_src": "https://kamazkamaz.kz/article?id=11",
+   "cash": null
+  },
+  "first_car": {
+   "model": "КАМАЗ-5320",
+   "date": "1976-02-16",
+   "note": "первый серийный бортовой, в наладочном режиме; 8 т, дизель 210 л. с.; 1977 план 15 тыс. выполнен",
+   "src": [
+    "https://kamaz.ru/about/history",
+    "https://www.vedomosti.ru/auto/galleries/2026/02/16/1176276-gruzovik-kamaz"
+   ]
+  },
+  "career_facts": [
+   {
+    "date": "1963",
+    "fact": "директор МЗМА (Москвич)",
+    "src": "https://ru.wikipedia.org/wiki/Васильев,_Лев_Борисович"
+   },
+   {
+    "date": "1969-09-30",
+    "fact": "назначен генеральным директором КамАЗа",
+    "src": "https://nashi-avto.ru/ru/kamaz.html"
+   },
+   {
+    "date": "1976-12-29",
+    "fact": "сдана первая очередь КамАЗа",
+    "src": "https://kamaz.ru/about/history"
+   },
+   {
+    "date": "1977-04-15",
+    "fact": "Герой Социалистического Труда",
+    "src": "https://nashi-avto.ru/ru/kamaz.html"
+   },
+   {
+    "date": "1981-02",
+    "fact": "сданы мощности второй очереди; с 1981 Васильев ушёл с КамАЗа (до 1983 — ПО «Москвич»/АЗЛК), 1983 — зампред Госплана, 18.05.1984–24.02.1988 министр машиностроения для лёгкой и пищевой промышленности",
+    "src": "https://ru.wikipedia.org/wiki/Васильев,_Лев_Борисович"
+   }
+  ],
+  "strengths": [
+   "собрал команду единомышленников из лучших специалистов страны",
+   "строил завод и город одновременно (жильё, трамвай, ТЭЦ) — «КамАЗ строили для жизни»",
+   "завод вышел на 150-тысячный грузовик за 4 года после пуска (апрель 1980)"
+  ],
+  "strengths_src": [
+   "https://vestnik.icdc.ru/world/5099-kamaz-kak-v-tatarstane-sozdali-kompaniyu-mirovogo-urovnya",
+   "https://kamaz.ru/about/history"
+  ],
+  "weaknesses": [
+   "прямых источников о личных слабостях не найдено; проект в целом: срок стройки 6 лет вместо 4, себестоимость грузовика выше проектной (13,5 тыс. вместо 9,5 тыс. руб. — по словам Полякова 1983, вторичный источник) — к лично Васильеву не отнесено"
+  ],
+  "weaknesses_src": [
+   "https://5koleso.ru/avtopark/ekskurs/pod-kolpakom-czru-kak-amerikanczy-pomogali-stroit-zavod-kamaz-i-chego-oni-boyalis"
+  ],
+  "portrait_commons": {
+   "file": "File:Lev Vasilyev (2020-01-15).jpg",
+   "license": "шаблон {{tatarstan.ru}} = CC BY 4.0 (tatarstan.ru), автор Марсель Бадыкшин",
+   "page": "https://commons.wikimedia.org/wiki/File:Lev_Vasilyev_(2020-01-15).jpg"
+  }
+ }
+}

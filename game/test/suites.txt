@@ -18,6 +18,7 @@ blk7eng.js t=300
 blk8.js t=300
 leg80.js t=900
 jv80.js t=200
+su80.js t=400
 rkb80.js t=400
 lap80.js t=300
 look80.js t=300
