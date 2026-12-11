@@ -10,7 +10,7 @@ require('./harness.js')(`{
   {const lim=dealerSign(s,'us'),cap=capEff(s);CK(lim>=10&&lim<=Math.ceil(0.6*cap/8)+1&&lim<dealerMax(s,'us')/5,'новому заводу верят на 60% мощности: договор подпишут '+lim+' дилеров, а не вся страна ('+dealerMax(s,'us')+')');
    CK(dealerRoom(s,'us')===Math.max(0,lim-dealerCount(s,'us')),'мест для найма — до этого предела');
    s.cash=1e9;const d0=dealerCount(s,'us');const n=buyDealers(s,'us',5000);CK(dealerCount(s,'us')===Math.max(d0,lim)&&n===Math.max(0,lim-d0),'нанять всю страну разом нельзя: '+d0+' → '+dealerCount(s,'us'));
-   CK(dealerSign(s,'de')===Infinity,'за границей правило не действует');}
+   CK(dealerSign(s,'de')!==Infinity&&dealerSign(s,'de')>=3,'0.80 (5.5): за границей — та же мера (105t-econ80.js), проверка — econ80.js');}
   {const t={country:'us',y:1965,m:0,dealers:{us:3000},dsl:{us:2000},dsm:{us:2000},hist:{sales:new Array(60).fill(2000)},models:[{status:'prod',e:md.e,g:md.g,c:md.c,k:md.k,b:md.b,t:md.t,w:md.w}],pending:[]},r={};
    CK(dealerSign(t,'us')===Math.ceil(2000/(2*dealerLive(t)))&&dealerSign(t,'us')>180&&dealerSign(t,'us')<260,'фирма с продажами 2 000 в месяц: договор подпишут '+dealerSign(t,'us')+' дилеров (каждому — вдвое больше, чем нужно, чтобы выжить)');
    const log0=(G.log||[]).length;dealersLeave(t,r,'us',2000);CK(t.dealers.us<3000&&t.dealers.us>=2900&&r.dlrLeft>0,'у 3 000 дилеров на 2 000 машин в месяц лишние уходят: '+t.dealers.us);

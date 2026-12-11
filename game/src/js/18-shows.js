@@ -125,13 +125,8 @@ function showAwards(s,sh,md,big,S,hadMedal,tier){const H=SHOW_HOST[sh.h],y=sh.y,
     try{trophyAdd(s,{kind:'medal',title:`${title}: ${showName(sh)}`,sub:`«${md.name}»`,story:txt,key:'aw|'+k+'|'+sh.id,carId:md.id,pt:title,sk:sh.h,sy:sh.y});}catch(_){errQuiet(_);}};
   // лучшая машина выставки (если медаль жюри уже есть — это она)
   if(!hadMedal&&!sh.ver){const pb=clamp((S-0.95)*1.8+(pav?0.2:big?0.12:0)+(s.rep-50)/250,0.02,0.7)*(major?0.8:1);if(R()<pb)add('best',major?'Приз прессы «Лучшая машина салона»':'Приз «Лучшая машина выставки»',`Журналисты и жюри назвали «${md.name}» лучшей машиной: ${showName(sh)}.`,2.5,0.05);}
-  // техническая новинка: свежие детали, новинки оснащения, первенства
-  const fresh=PART_KEYS.filter(k=>(p[k].y||1895)>=y-1).length,eqn=eqOf(md).filter(id=>{const e=EQ_BY[id];return e&&y<=e.hist[0]+3;}).length,
-    firsts=Object.keys(s.firsts||{}).filter(k=>(k.startsWith('part:')&&PART_KEYS.some(q=>md[q]===k.slice(5)))||(k.startsWith('eq:')&&eqHas(md,k.slice(3)))).length;
-  // 0.80 (5.11): награда за технику — не на каждой выставке: потолок 0,5, а модели, уже получившей её за последний год, — в пять раз реже (те же новинки жюри уже видело)
-  const techAgain=(s.awards||[]).some(a=>a.k==='tech'&&a.md===md.name&&a.y>=y-1);
-  const pt=clamp(0.1*fresh+0.14*eqn+0.25*firsts+(pav?0.1:big?0.06:0),0,0.5)*(techAgain?0.2:1);
-  if(R()<pt)add('tech',y>=1906&&H.c==='uk'?'Кубок Дьюара — за техническое достижение':'Золотая медаль за технику',firsts?`Жюри отметило то, чего ещё нет ни у кого: ${Object.keys(s.firsts).filter(k=>(k.startsWith('part:')&&PART_KEYS.some(q=>md[q]===k.slice(5)))||(k.startsWith('eq:')&&eqHas(md,k.slice(3)))).map(k=>s.firsts[k].name).slice(0,2).join(', ')}.`:eqn?`Жюри отметило новинки «${md.name}»: ${eqOf(md).filter(id=>y<=EQ_BY[id].hist[0]+3).map(id=>EQ_BY[id].name.toLowerCase()).join(', ')}.`:`Жюри отметило новейшие узлы «${md.name}».`,3,0.06);
+  // техническая новинка — 0.80 (5.11): только за настоящую новинку, один раз за каждую и не чаще, чем раз в четыре выставки (showTech80 — 105t-econ80.js)
+  {const T=showTech80(s,sh,md,tier);if(R()<T.p){showTechWon80(s,T);add('tech',y>=1906&&H.c==='uk'?'Кубок Дьюара — за техническое достижение':'Золотая медаль за технику',T.txt,3,0.06);}}
   // элегантность кузова (конкурсы элегантности — с 1920-х)
   if(y>=1920&&!isTruck(md)){const pe=clamp(0.08+(p.b.closed?0.12:0)+(p.t.id==='t2'?0.15:0)+0.25*(paintBright(md.paint)-0.4),0,0.45);if(R()<pe)add('style','Приз конкурса элегантности',`Кузов и цвет «${md.name}» покорили жюри конкурса элегантности.`,1.5,0.04);}
   // надёжность (проверочные поездки и испытания)

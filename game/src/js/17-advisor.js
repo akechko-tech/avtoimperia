@@ -267,8 +267,8 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   // цеха — по прогнозу спроса, заранее (стройка идёт полгода-год); в кризис и спад не строим
   if(L&&act.length&&calm&&econ(s.y,s.m,home).f>=0.9){const kC=techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap'),bld=(s.capBuild||[]).reduce((a,b)=>a+b.units,0)*kC;
     const need=act.reduce((a,m)=>a+((m.fc||0)*1.12+(m.backlog||0)*0.5)*complexity(m)*(isMoto(m)?motoCxK(s):1),0),have=capEff(s)+bld;
-    s.helper.capN=need>have*1.05?(s.helper.capN||0)+1:0;
-    if(s.helper.capN>=2){const n=Math.max(2,Math.min(Math.round(s.cap*1.0),Math.ceil((need*1.1-have)/kC),Math.round(s.cap*0.2)>2?Math.max(Math.round(s.cap*0.2),Math.ceil((need*1.1-have)/kC)):Math.ceil((need*1.1-have)/kC))),c=n*capUnitCost(s);
+    /* 0.80 (5.8): цех — когда завод три месяца подряд загружен на 85 % и спрос больше мощности (helperCapOk80 — 105t-econ80.js); раньше — по одному прогнозу */
+    if(helperCapOk80(s,need,have)){const n=Math.max(2,Math.min(Math.round(s.cap*1.0),Math.ceil((need*1.1-have)/kC),Math.round(s.cap*0.2)>2?Math.max(Math.round(s.cap*0.2),Math.ceil((need*1.1-have)/kC)):Math.ceil((need*1.1-have)/kC))),c=n*capUnitCost(s);
       if(room()>c&&pay(c)&&capOrder(s,n,true)){msg.push(`заложил цех +${fmtN(n)} (${capMonths(s,n)} мес.)`);s.helper.capN=0;}}}
   // 0.33: мотоциклы делаются в тех же цехах — помощник расширяет общий завод (выше)
   // склад
@@ -288,10 +288,11 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   // КБ: проекты и рост
   // 0.22: проекты КБ — только из своих денег, без кредита, и когда касса в несколько раз больше цены проекта
   // 0.28: в «Юном магнате» проекты КБ выбирает сам игрок (советник подскажет кнопкой) — помощник их не ставит
+  helperRdEarly80(s,msg,{lean,calm,room:room(),reserve});   /* 0.80 (5.10): опытные работы по размеру выручки — 105t-econ80.js */
   if(!DIF().simple)while(rdActive(s).length<rdSlots(s)){const pj=suggestProject(s);if(!pj)break;const c=rdCost(pj,s);if(s.cash-c<reserve*(lean?1:0.5)||!rdBegin(s,pj))break;msg.push('КБ: '+pj.name);}
   if(s.rd.lvl<5&&!lean&&pAvg>rdUpkeep(s)*2&&room()>rdUpCost(s)*5){const c=rdUpCost(s);s.cash-=c;s.rd.lvl++;msg.push('КБ расширено');}
   // 0.80 (5.10): большая фирма после войны тратит на развитие 6–15 % выручки (мера ТЗ, источников нет) — помощник растит бюро дальше пятой ступени, пока его содержание меньше 6 % выручки
-  else if(s.y>=1946&&s.rd.lvl>=5&&s.rd.lvl<RD_LV.length&&!lean&&calm){const rev=(s.last&&s.last.rev)||0;if(rev>0&&rdUpkeep(s)<0.06*rev&&pAvg>rdUpkeep(s)*1.5&&room()>rdUpCost(s)*4){const c=rdUpCost(s);s.cash-=c;s.rd.lvl++;msg.push('КБ расширено');}}
+  else if(helperRdUp80(s,{lean,calm,pAvg,room:room()})){const c=rdUpCost(s);s.cash-=c;s.rd.lvl++;msg.push('КБ расширено');}   /* не выше RD_MAX и не раньше года ступени — 105t-econ80.js */
   // 0.30: оснащение бюро по эпохе — когда денег в несколько раз больше цены, а прибыль покрывает содержание
   if(!lean&&calm){const k=KIT.kb.find(k=>!kitHas(s,k.id)&&k.y<=s.y&&!kitNeed(s,k)&&room()>kitCost(s,k)*6&&pAvg>kitUp(s,k)*5);if(k&&kitBuy(s,k.id))msg.push('КБ: '+k.name.charAt(0).toLowerCase()+k.name.slice(1));}
   // технологии завода
