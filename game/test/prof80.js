@@ -13,4 +13,5 @@ require('./harness.js')(`{let ok=0,bad=0;const CK=(c,n)=>{if(c)ok++;else{bad++;c
   CK(/вычет снят/.test(pathHTML80('ford')),'в «Пути» — вычет снят');
   s.hold=[];startFundsMonth(s);CK(PB().seg.lux===0.85&&s.log.some(l=>/вернулся/.test(l.text)),'продали марку — вычет вернулся');
   newGame('lamborghini','it','','normal','');CK(PB().seg.people<1,'Ламборгини: народный — минус');
+  newGame('honda','jp','','normal','');G.y=1949;COMP_CLK=1949;const ni=COMPS.jp.find(c=>c.n==='Nissan');CK(/грузовики 70/.test(compTruckTag80(ni)),'8.23 п. 5: Nissan 1949 — «грузовики 70 % выпуска»: '+compTruckTag80(ni));
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));}`);

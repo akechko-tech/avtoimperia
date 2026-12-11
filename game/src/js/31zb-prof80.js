@@ -19,3 +19,6 @@ function profFixHTML80(k){const P=PIONEERS[k],sg=P&&P.b&&P.b.seg;if(!sg)return '
   const done=G&&G.pioneer===k&&G.pfx80||{};
   return `<div class="small" style="margin-top:4px">${gs.map(g=>done[g]?`<span class="p">«${SEG[g].name}»: вычет снят — марка ${esc(done[g])}</span>`:`Слабость «${SEG[g].name}» можно закрыть: купить марку этого класса (поглощение или от 51 %) — вычет снимется.`).join('<br>')}</div>`;}
 {const f0=pathHTML80;pathHTML80=function(k){const h=f0.apply(this,arguments);if(!h)return h;try{const x=profFixHTML80(k);return x?h.replace(/<\/div>$/,x+'</div>'):h;}catch(e){return h;}};}
+/* 0.80, 8.23 п. 5: соперник подписан легковой моделью, а объём у него грузовой (Nissan 1949 — 70 % грузовики, Toyota — 90 %):
+   в таблице соперников к модели — доля грузовиков в его выпуске этого года, когда их половина и больше. */
+function compTruckTag80(cp){try{const t=(cp&&cp.mix&&cp.mix.truck)||0;return t>=0.5&&t<1?` · грузовики ${Math.round(t*100)} % выпуска`:'';}catch(_){return '';}}

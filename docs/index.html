@@ -28305,7 +28305,7 @@ function vMarket(){
   const top=s.models.filter(m=>m.status==='prod').sort((a,b)=>b.lastSold-a.lastSold)[0],full=(s.homePrev||0)>0||(s.comps[home]||[]).some(o=>(o.prev||0)>0);
   // продажи за прошлый год (в первый год — с начала года) и перемена к позапрошлому
   const val=o=>full?(o.prev||0):(o.yr||0),tr=o=>full&&(o.prev2||0)>0?o.prev/o.prev2-1:null;
-  const rows=[{name:s.company,color:'var(--brass)',sales:full?(s.homePrev||0):(s.homeY||0),trend:full&&(s.homePrev2||0)>0?s.homePrev/s.homePrev2-1:null,you:1,model:top?top.name:''},...(COMPS[home]||[]).map((cp,i)=>({cp,i})).filter(o=>!pkIs(o.cp,s)&&compAlive(o.cp,s)).map(o=>{const m=compModel(o.cp,s),st=(s.comps[home]||[])[o.i]||{};return {name:compName(o.cp,s),color:st.color||'#888',sales:val(st),trend:tr(st),model:m?m[1]:'',img:m&&m[2],cp:o.cp,ci:o.i};})].sort((a,b)=>b.sales-a.sales);
+  const rows=[{name:s.company,color:'var(--brass)',sales:full?(s.homePrev||0):(s.homeY||0),trend:full&&(s.homePrev2||0)>0?s.homePrev/s.homePrev2-1:null,you:1,model:top?top.name:''},...(COMPS[home]||[]).map((cp,i)=>({cp,i})).filter(o=>!pkIs(o.cp,s)&&compAlive(o.cp,s)).map(o=>{const m=compModel(o.cp,s),st=(s.comps[home]||[])[o.i]||{};return {name:compName(o.cp,s),color:st.color||'#888',sales:val(st),trend:tr(st),model:m?m[1]+compTruckTag80(o.cp):'',img:m&&m[2],cp:o.cp,ci:o.i};})].sort((a,b)=>b.sales-a.sales);
   const place=rows.findIndex(r=>r.you)+1,shown=rows.slice(0,10);if(place>10)shown.push(rows[place-1]);
   const mx=Math.max(1,...rows.map(r=>r.sales)),arrow=t=>t===null?'':t>0.05?`<small class="good">▲${Math.round(t*100)}%</small>`:t<-0.05?`<small class="bad">▼${Math.round(-t*100)}%</small>`:'<small class="muted">≈</small>';
   // у каждой марки — снимок эпохи или рисунок её типичной машины; нажмите — история марки
@@ -30257,6 +30257,9 @@ function profFixHTML80(k){const P=PIONEERS[k],sg=P&&P.b&&P.b.seg;if(!sg)return '
   const done=G&&G.pioneer===k&&G.pfx80||{};
   return `<div class="small" style="margin-top:4px">${gs.map(g=>done[g]?`<span class="p">«${SEG[g].name}»: вычет снят — марка ${esc(done[g])}</span>`:`Слабость «${SEG[g].name}» можно закрыть: купить марку этого класса (поглощение или от 51 %) — вычет снимется.`).join('<br>')}</div>`;}
 {const f0=pathHTML80;pathHTML80=function(k){const h=f0.apply(this,arguments);if(!h)return h;try{const x=profFixHTML80(k);return x?h.replace(/<\/div>$/,x+'</div>'):h;}catch(e){return h;}};}
+/* 0.80, 8.23 п. 5: соперник подписан легковой моделью, а объём у него грузовой (Nissan 1949 — 70 % грузовики, Toyota — 90 %):
+   в таблице соперников к модели — доля грузовиков в его выпуске этого года, когда их половина и больше. */
+function compTruckTag80(cp){try{const t=(cp&&cp.mix&&cp.mix.truck)||0;return t>=0.5&&t<1?` · грузовики ${Math.round(t*100)} % выпуска`:'';}catch(_){return '';}}
 
 /* ================= MAIN MENU ================= */
 const GAME_VER='0.77';
