@@ -1,0 +1,43 @@
+id	model	year	missing	where_searched
+ford_tt	Ford Model TT	1917	len,hgt	en.wikipedia, blueovaltrucks, henryford (длина/высота зависят от кузова)
+olds_ltd	Oldsmobile Limited	1910	wid	supercars.net, ultimatecarpage, en.wikipedia
+daimler_lkw	Daimler Motor-Lastwagen	1896	hgt,wb	de/en.wikipedia, Daimler Truck press
+peugeot_bebe	Peugeot BP1 Bebe	1913	wb	fr/de.wikipedia
+peugeot_l76	Peugeot L76	1912	len,wid,hgt	supercars.net, fr/cs.wikipedia
+lanch_10	Lanchester 10 hp	1901	len,wid,hgt	en.wikipedia, jaguarheritage, motorsportmagazine
+lanch_40	Lanchester 40 hp	1919	len,wid,hgt	en.wikipedia, motorsportmagazine, classiccarclub
+bug_57	Bugatti Type 57	1934	len,wid,hgt	en.wikipedia
+alfa_p2	Alfa Romeo P2	1924	len,wid,hgt	en.wikipedia
+alfa_6c	Alfa Romeo 6C 1750	1929	len,wid,hgt	en.wikipedia
+fiat_zero	Fiat Zero	1912	hgt,wb	en.wikipedia
+fiat_501	Fiat 501	1919	wid,hgt	de.wikipedia (Fiat-Modelle bis 1945)
+rr_ghost	Rolls-Royce Silver Ghost	1907	len,wid,hgt	en.wikipedia
+rr_phantom	Rolls-Royce Phantom I	1925	len,wid,hgt	en.wikipedia
+chev_490	Chevrolet 490	1915	len,wid,hgt	en.wikipedia
+dur_490	Chevrolet 490 (Durant)	1915	len,wid,hgt	то же, что chev_490
+c_490	Chevrolet 490	1915	len,wid,hgt	то же, что chev_490
+lancia_alfa	Lancia Alfa	1908	hgt	fr.wikipedia
+lancia_lambda	Lancia Lambda	1922	len,wid,hgt	en.wikipedia
+c_lambda	Lancia Lambda	1922	len,wid,hgt	то же, что lancia_lambda
+lancia_dilambda	Lancia Dilambda	1929	len,wid,hgt	en.wikipedia
+chev_six	Chevrolet Classic Six	1912	len,wid,hgt	en/de.wikipedia, oldcarsweekly
+rick_six	Rickenbacker Six	1922	len,wid,hgt	hemmings, en.wikipedia
+rick_eight	Rickenbacker Vertical Eight	1925	len,wid,hgt	hemmings, en.wikipedia
+mas_v4	Maserati V4	1929	hgt	en.wikipedia
+pk_120	Packard 120	1935	len,wid,hgt	en.wikipedia
+pk_clipper	Packard Clipper	1941	len,wid,hgt	en.wikipedia
+dg_30	Dodge Model 30	1914	len,wid,hgt	en.wikipedia
+dg_pw	Dodge Power Wagon	1946	len,wid,hgt	en.wikipedia
+ch_six	Chrysler Six	1924	wid,hgt,wb	en.wikipedia
+ch_airflow	Chrysler Airflow	1934	len,wid,hgt	en.wikipedia
+op_laub	Opel Laubfrosch	1924	len,wid,hgt	en/de.wikipedia
+c_laub	Opel Laubfrosch	1924	len,wid,hgt	то же, что op_laub
+ci_ta	Citroen Traction Avant	1934	len,wid,hgt	en.wikipedia (есть только диапазон по всему семейству)
+sv_diesel	Scania-Vabis дизельный грузовик (335/345)	1936	len,wid,hgt,wb	en.wikipedia (Scania-Vabis 335: база 3.3-5.0 м для всей серии), scania.com
+sv_140	Scania 140	1969	all	en/de.wikipedia (404), scania.com (в выдержках только описание)
+tt_l312	Tata-Mercedes-Benz L312	1954	all	не искал отдельно (нет времени/объёма)
+vo_ov4	Volvo OV4	1927	len,wid,hgt	de.wikipedia
+vo_444	Volvo PV444	1944	hgt	de.wikipedia
+c_3litre	Bentley 3 Litre	1921	len,wid,hgt	en.wikipedia
+c_bearcat	Stutz Bearcat	1912	len,wid,hgt	en.wikipedia
+c_d8	Delage D8	1929	len,wid,hgt	en.wikipedia

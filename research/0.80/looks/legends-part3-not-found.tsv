@@ -1,0 +1,28 @@
+id	поле	где искал
+ci_2cv	photo	Commons: поиск Citroen 2CV 1948, снимков 1946-1950 нет
+al_158	photo.view, paint, front, rear, details	снимок не открывался
+ci_ta	len/wid/hgt, trk, tyre	вики даёт диапазон для семейства
+ci_ds	trk, tyre	не искал
+vo_ov4	len/wid/hgt/trk/tyre	en.wikipedia Volvo ÖV 4 (карточка)
+vo_444	len/wid/hgt/wb/trk/tyre	en.wikipedia Volvo PV444 (выдержка без размеров)
+ta_815	len/wid/hgt/wb/trk/tyre по конкретной версии	en.wikipedia Tatra 815
+dt_datsun	hgt/trk/tyre; Commons-поиск 'Datsun Type 11 1932' пуст	wk.files, en.wikipedia
+ty_crown	trk/tyre	en.wikipedia Toyota Crown
+ty_corolla	trk/tyre	en.wikipedia Toyota Corolla (E10)
+ty_ls400	trk/tyre	en.wikipedia Lexus LS
+faw_hongqi	wid/hgt/wb/trk/tyre	en.wikipedia Hongqi (marque)
+hy_pony	trk/tyre	en.wikipedia Hyundai Pony
+lb_countach	trk	en.wikipedia Countach
+tt_l312	все размеры, фото 1954 (Tata-Mercedes truck, Commons пуст)	en.wikipedia Tata Motors; wk.files
+c_horch8	все размеры (len/wid/hgt/wb/trk/tyre)	en.wikipedia Horch_8 (404)
+c_typea	hgt/trk/tyre	en.wikipedia Citroën Type A
+c_d8	len/wid/hgt/trk/tyre; wb по конкретному кузову	en.wikipedia Delage D8
+c_3litre	len/wid/hgt/trk/tyre	en.wikipedia Bentley 3 Litre
+c_490	len/wid/hgt/trk/tyre; снимок 1913–1917	en.wikipedia Chevrolet Series 490; wk.files
+c_bearcat	len/wid/hgt/trk/tyre	en.wikipedia Stutz Bearcat
+c_lambda	len/wid/hgt/trk/tyre; снимок 1920–1924	en.wikipedia Lancia Lambda; wk.files
+c_rl	len/wid/hgt для родстера	en.wikipedia Alfa Romeo RL
+c_rb24	len/wid/hgt для С24-30	uncle-vova.com, alternathistory.ru
+sv_diesel	все размеры, фото 1934–1938	wk.files; web_search Scania-Vabis 1936
+sv_140	len/wid/hgt/wb/trk/tyre; год снимка	web_search Scania LB140; wk.files
+faw_ca10	len/wid/hgt/wb/trk/tyre	truck-encyclopedia.com; en.wikipedia Jiefang_CA10 (404)

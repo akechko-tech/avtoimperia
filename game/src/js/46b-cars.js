@@ -157,6 +157,7 @@ function mqLook(S){const d={rad:null,hood:1,tank:'xcyl',spare:2,tail:'point',sol
     const h=hashStr(S.mq),p=(a,k)=>a[(h>>>k)%a.length];v={rad:p(['honey','vert','round','vee'],1),tank:p(['xcyl','zcyl','box'],4),spare:p([0,1,2],7),tail:p(['point','round','boat'],10),hood:0.92+((h>>>13)%9)*0.025,exh:(h>>>17)&1?1:-1};}
   return Object.assign(d,v);}
 function carModel(S){
+  if(S.lg&&!S._lg&&typeof legendShape==='function')return legendShape(carModel(Object.assign({},S,{_lg:1})),S);   // 0.80, блок 12: облик легенды по паспорту
   MLOD=S.lod==='lo'?0:1;const hi=MLOD===1,M=new Mesh(),st=S.style,y=S.y,K=carKit(S),col=K.col,n=hi?3:1,crew=S.crew!==0&&S.crew!==false;
   let wt=S.wheel==='alloy'?'alloy':S.wheel==='wire'?'wire':S.wheel==='disc'?'disc':'wood';
   M.wheels=[];
@@ -294,6 +295,9 @@ function carModel(S){
     else [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>P.push([c[0]+(u[0]*a*w+v[0]*b*h)/2,c[1]+(u[1]*a*w+v[1]*b*h)/2,c[2]+(u[2]*a*w+v[2]*b*h)/2]));
     const f=mFace(M,P,'#f2efe6','paint',[c[0]-nrm[0],c[1]-nrm[1],c[2]-nrm[2]]);f.deco=numDeco(S.num,c,u,v,h*0.62);};
   // ================= облики =================
+  // 0.80, блок 12: облики 1960–2000, формульные и гоночные машины по эпохам, военная техника, мотороллер и мопед — 46j-work80.js, 46k-formula80.js
+  {const wk=typeof workKind80==='function'?workKind80(S):'';if(wk){const X={M,S,K,hi,y,col,crew,B,tube,WH,chassis,radiator,hood,headlamp,sideLamp,tailLamp,windscreen,steer,seat,tub,cabin,spare,drvF,mechF,eyeAt,plate,setWt:v=>{wt=v;}};
+      const r=workModel80(wk,X);if(r){if(!M.exh)M.exh=[[0.42,0.26,r.len[0]+0.12]];M.len=r.len;M.track=r.track;if(r.lean){M.lean=1;M.foot=[-0.3,0.3,r.len[0]+0.05,r.len[1]-0.05];}return M;}}}
   if(st==='moto'){wt='wire';motoModel3(M,S,K,{WH,tube,plate,headlamp,crew,hi});return M;}   // 0.33: мотоцикл — 46d-moto3d.js
   const hk=S.hp===undefined?0:([-0.1,-0.05,0,0.1,0.22,0.36][S.hp]||0),strip=!!S.strip,lux=K.lux;
   const r0=y<1901?0.46:y<1906?0.44:y<1914?0.42:y<1922?0.39:0.355,tw0=y<1906?0.08:y<1914?0.095:y<1922?0.11:0.14;

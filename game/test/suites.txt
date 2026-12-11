@@ -13,6 +13,7 @@ plan80.js t=600
 blk4.js t=400
 blk5.js t=400
 blk6.js t=400
+look80.js t=300
 v77.js
 v76.js
 v75.js t=400
@@ -95,6 +96,7 @@ world18.js
 sweep80.js t=900 MONTHS=3
 ui_sweep80.py t=600
 [browser]
+ui_look80.py t=300
 ui80.py t=400
 ui1.py
 ui17.py

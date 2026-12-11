@@ -1,0 +1,48 @@
+id	hero	src	name	y	kind	body	wiki	body_name	text
+al_158	merosi	LEGENDS	Альфетта	1938	sport	b10	Alfa Romeo 158/159 Alfetta	Родстер	Alfa Romeo 158 «Альфетта» (1938): маленькая восьмицилиндровая гоночная машина — она выиграет первые два чемпионата мира.
+ci_a	citroen	LEGENDS	Тип A	1919	people	b3	Citroën Type A	Фаэтон	Citroën Type A (1919): первая европейская машина большой серии — продаётся готовой, с фарами, стартёром и запаской.
+ci_ta	citroen	LEGENDS	Траксьон Авант	1934	middle	b4	Citroën Traction Avant	Закрытый седан	Citroën Traction Avant (1934): несущий кузов и передний привод — машина сидит низко и держит дорогу, как никакая другая.
+ci_2cv	citroen	LEGENDS	2CV	1948	people	b34	Citroën 2CV	Малый седан, 4 места	Citroën 2CV (1948): «четыре колеса под зонтиком» — двухцилиндровая машина для крестьян, которую будут делать сорок лет.
+ci_ds	citroen	LEGENDS	DS	1955	lux	b32	Citroën DS	Понтонный седан	Citroën DS (1955): гидропневматическая подвеска, дисковые тормоза. Двенадцать тысяч заказов за первый день.
+sv_diesel	erikson	LEGENDS	Дизель	1936	truck	b8	Scania-Vabis	Грузовик 3 т	Грузовик «Скания-Вабис» с дизелем (1936): дороже бензинового, зато возить на нём дешевле.
+sv_140	erikson	LEGENDS	Scania 140	1969	truck	b86	Scania 110	Магистральный тягач, 20 т	Scania 140 (1969): V8 в 350 сил — «король дороги».
+vo_ov4	volvo	LEGENDS	ÖV4	1927	middle	b3	Volvo ÖV 4	Фаэтон	Volvo ÖV4 «Якоб» (1927): открытая машина из шведской стали — с неё началась марка.
+vo_444	volvo	LEGENDS	PV444	1944	people	b34	Volvo PV444	Малый седан, 4 места	Volvo PV444 (1944): маленькая машина с несущим кузовом по цене первого «Якоба». После войны — очередь на годы.
+vo_144	volvo	LEGENDS	144	1966	middle	b70	Volvo 140 Series	Компактный седан	Volvo 144 (1966): зоны смятия, двухконтурные тормоза на всех колёсах, ремни — «самая безопасная машина».
+ta_11	ledwinka	LEGENDS	Tatra 11	1923	people	b3	Tatra 11	Фаэтон	Tatra 11 (1923): центральная труба-«хребет» и качающиеся полуоси — держит любую дорогу.
+ta_87	ledwinka	LEGENDS	Tatra 87	1936	lux	b30	Tatra 87	Обтекаемый седан	Tatra 87 (1936): обтекаемая машина с мотором воздушного охлаждения сзади — быстрее и экономнее многих машин куда сильнее её.
+ta_815	ledwinka	LEGENDS	Tatra 815	1983	truck	b86	Tatra 815	Магистральный тягач, 20 т	Tatra 815 (1983): хребтовая рама и качающиеся полуоси — грузовик, выигрывавший «Дакар».
+dt_datsun	hashimoto	LEGENDS	Датсун	1932	people	b9	Datsun Type 11	Дешёвый закрытый «коуч»	«Датсун» (1932): маленькая машина «сын DAT» — с неё начнётся «Ниссан».
+dt_240z	hashimoto	LEGENDS	240Z	1969	sport	b71	Nissan Fairlady Z (S30)	Купе «пони-кар»	Datsun 240Z (1969): спортивное купе с рядной «шестёркой» за полцены европейских.
+ty_aa	toyoda	LEGENDS	Model AA	1936	middle	b30	Toyota AA	Обтекаемый седан	Toyota Model AA (1936): первая легковая Toyota — обтекаемая, с шестицилиндровым мотором.
+ty_crown	toyoda	LEGENDS	Тойопет Краун	1955	middle	b32	Toyota Crown	Понтонный седан	Toyopet Crown (1955): первая легковая Toyota целиком своей конструкции, с мягкой подвеской для японских дорог.
+ty_corolla	toyoda	LEGENDS	Corolla	1966	people	b70	Toyota Corolla (E10)	Компактный седан	Toyota Corolla (ноябрь 1966 года): самая продаваемая модель в истории.
+ty_ls400	toyoda	LEGENDS	Lexus LS 400	1989	lux	b78	Lexus LS (XF10)	Обтекаемый седан	Lexus LS 400 (1989): тише и надёжнее немецких — и на треть дешевле.
+ty_prius	toyoda	LEGENDS	Prius	1997	people	b84	Toyota Prius (XW10)	Компактный хэтчбек девяностых	Toyota Prius (декабрь 1997 года): первый серийный гибрид — «как раз к двадцать первому веку».
+sk_favorit	laurin	LEGENDS	Favorit	1987	people	b72	Škoda Favorit	Хэтчбек	Škoda Favorit (1987): передний привод и кузов Bertone — машина, ради которой Volkswagen купит завод.
+hn_civic	honda	LEGENDS	Civic CVCC	1973	people	b72	Honda Civic (first generation)	Хэтчбек	Honda Civic CVCC (1973): проходит американские нормы выхлопа без нейтрализатора.
+tt_l312	tata	LEGENDS	Tata-Mercedes-Benz	1954	truck	b8	Tata Motors	Грузовик 3 т	Tata-Mercedes-Benz (ноябрь 1954 года): дизельный грузовик на три–пять тонн из Джамшедпура — рабочая лошадь независимой Индии.
+tt_indica	tata	LEGENDS	Indica	1998	people	b84	Tata Indica	Компактный хэтчбек девяностых	Tata Indica (декабрь 1998 года): первая легковая машина, целиком созданная в Индии.
+faw_ca10	rao	LEGENDS	Цзефан	1956	truck	b8	Jiefang CA-30	Грузовик 3 т	«Цзефан» CA10 (июль 1956 года): четырёхтонный грузовик по образцу ЗИС-150 — его делали тридцать лет.
+faw_hongqi	rao	LEGENDS	Хунци	1958	lux	b32	Hongqi (marque)	Понтонный седан	«Хунци» — «Красное знамя» (1958): лимузин для руководителей страны.
+lb_350	lamborghini	LEGENDS	350 GT	1963	sport	b35	Lamborghini 350 GT	Спортивный родстер	Lamborghini 350 GT: первая машина марки — тише и удобнее Ferrari.
+lb_miura	lamborghini	LEGENDS	Miura	1966	sport	b73	Lamborghini Miura	Клиновидное купе	Lamborghini Miura (Женева, 1966): V12 поперёк за сиденьями — первый суперкар.
+lb_countach	lamborghini	LEGENDS	Countach	1974	sport	b73	Lamborghini Countach	Клиновидное купе	Lamborghini Countach (1974): клин с дверями, открывающимися вверх, — плакат над кроватью целого поколения.
+hy_cortina	chung	LEGENDS	Hyundai Cortina	1968	people	b70	Ford Cortina	Компактный седан	Hyundai Cortina (ноябрь 1968 года): Ford Cortina, собранный в Ульсане.
+hy_pony	chung	LEGENDS	Pony	1975	people	b72	Hyundai Pony	Хэтчбек	Hyundai Pony (1975): первая корейская модель — кузов Джуджаро, мотор Mitsubishi.
+hy_excel	chung	LEGENDS	Excel	1985	people	b72	Hyundai Excel	Хэтчбек	Hyundai Excel (1985): за первый год в Америке — 168 882 машины, рекорд для привозной марки.
+c_laub	de	LEGENDS_C	Лягушка	1924	people	b1	Opel 4 PS	Открытый двухместный	По мотивам зелёного Opel «Лаубфрош» (1924): первая немецкая машина с конвейера.
+c_horch8	de	LEGENDS_C	Восьмёрка	1927	lux	b11	Horch 8	Лимузин с шофёрским местом	По мотивам Horch 8: первая немецкая рядная «восьмёрка» для богатых покупателей.
+c_typea	fr	LEGENDS_C	Тип A	1919	people	b3	Citroën Type A	Фаэтон	По мотивам Citroën Type A (1919): первая европейская машина большой серии, продаётся готовой — с фарами и запаской.
+c_d8	fr	LEGENDS_C	D8	1929	lux	b11	Delage D8	Лимузин с шофёрским местом	По мотивам Delage D8: низкая элегантная «восьмёрка» лучших кузовщиков Парижа.
+c_seven	uk	LEGENDS_C	Семёрка	1922	people	b1	Austin 7	Открытый двухместный	По мотивам Austin Seven (1922): маленькая машина, которая посадила за руль всю Британию.
+c_3litre	uk	LEGENDS_C	3 литра	1921	sport	b3	Bentley 3 Litre	Фаэтон	По мотивам Bentley 3 Litre: победы в Ле-Мане 1924 и 1927.
+c_490	us	LEGENDS_C	Модель 490	1915	people	b3	Chevrolet Series 490	Фаэтон	По мотивам Chevrolet 490: цена на 490 долларов — прямой вызов «Модели T».
+c_bearcat	us	LEGENDS_C	Беркэт	1912	sport	b10	Stutz Bearcat	Родстер	По мотивам Stutz Bearcat: родстер для богатой молодёжи, мечта всей Америки 1910-х.
+c_lambda	it	LEGENDS_C	Лямбда	1922	middle	b3	Lancia Lambda	Фаэтон	По мотивам Lancia Lambda (1922): несущий кузов и независимая передняя подвеска — на десятилетия раньше других.
+c_rl	it	LEGENDS_C	РЛ	1922	sport	b10	Alfa Romeo RL	Родстер	По мотивам Alfa Romeo RL: Тарга Флорио 1923.
+c_rb24	ru	LEGENDS_C	С24	1909	middle	b3	x:ru-rb-c24-40	Фаэтон	По мотивам «Руссо-Балта» С24 (1909): прочный фаэтон Русско-Балтийского завода. В 1912 году Андрей Нагель на спортивном «Руссо-Балте» своим ходом дошёл из Петерб
+c_nami1	ru	LEGENDS_C	НАМИ-1	1927	people	b3	x:ru-nami-1	Фаэтон	По мотивам НАМИ-1 (1927): первая советская малолитражка — мотор воздушного охлаждения, хребтовая рама и высокий просвет для русских дорог.
+c_pv	se	LEGENDS_C	Маленький седан	1944	people	b34	Volvo PV444	Малый седан, 4 места	По мотивам Volvo PV444 (1944): маленький седан с несущим кузовом для шведских дорог.
+c_dat	jp	LEGENDS_C	Малолитражка	1932	people	b9	Datsun Type 11	Дешёвый закрытый «коуч»	По мотивам «Датсуна» (1932): маленькая машина для японских улиц.
+c_pop	cz	LEGENDS_C	Популяр	1934	people	b4	Škoda Popular	Закрытый седан	По мотивам «Шкоды Популяр» (1934): маленькая дешёвая машина на хребтовой раме.

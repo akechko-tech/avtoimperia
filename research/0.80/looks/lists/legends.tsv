@@ -1,0 +1,408 @@
+id	hero	src	name	y	kind	body	wiki	body_name	text
+h80_ford_115	ford	LEGENDS	Ford Model A (1903)	1903	people	b1		Открытый двухместный	Первая машина Ford Motor Company.
+ford_t	ford	LEGENDS	Модель T	1908	people	b3	Ford Model T	Фаэтон	«Машина для великого множества»: ванадиевая сталь, планетарная коробка, высокая посадка для сельских дорог. В истории — 15 миллионов штук за 19 лет.
+ford_tt	ford	LEGENDS	Модель TT	1917	truck	b7	Ford Model TT	Грузовик 1,5 т	Грузовик на агрегатах «Модели T»: дёшев, прост, его чинит любой фермер.
+h80_ford_117	ford	LEGENDS	Fordson Model F	1917	tractor	b24		Трактор колёсный	Массовый лёгкий трактор (в производстве с 1917; опытный образец 1907).
+ford_a	ford	LEGENDS	Модель A	1927	people	b9	Ford Model A (1927–1931)	Дешёвый закрытый «коуч»	Наследница «Модели T»: четыре тормоза, три передачи, закрытый кузов — и снова для всех.
+ford_v8	ford	LEGENDS	V8	1932	people	b9	Ford Model 18	Дешёвый закрытый «коуч»	Ford V8 (1932): восемь цилиндров одним блоком за пятьсот долларов — сила дорогой машины для всех.
+h80_ford_120	ford	LEGENDS	Ford Anglia (E04A)	1939	people	b9		Дешёвый закрытый «коуч»	Ford Anglia (E04A) — модель марки 1939 года.
+h80_ford_121	ford	LEGENDS	Ford Cortina	1962	middle	b32		Понтонный седан	Ford Cortina — модель марки 1962 года.
+fd_mustang	ford	LEGENDS	Mustang	1964	middle	b71	Ford Mustang (first generation)	Купе «пони-кар»	Ford Mustang (апрель 1964 года): спортивный облик на узлах семейного Falcon — 400 тысяч машин за первый год.
+h80_ford_122	ford	LEGENDS	Ford Mustang (1964)	1964	sport	b35		Спортивный родстер	«пони-кар»: новый класс (pony car).
+h80_ford_123	ford	LEGENDS	Ford Transit	1965	van	b88		Развозной фургон с несущим кузовом	Единая платформа для Ford Британии и ФРГ (проект «Redcap», 1963).
+fd_gt40	ford	LEGENDS	GT40	1966	sport	b73	Ford GT40	Клиновидное купе	Ford GT40: высота сорок дюймов. В 1966 году три таких машины финишировали в Ле-Мане первой, второй и третьей.
+h80_ford_124	ford	LEGENDS	Ford Escort (Mk I, Европа)	1967	people	b70		Компактный седан	Ford Escort (Mk I, Европа) — модель марки 1967 года.
+h80_ford_125	ford	LEGENDS	Ford Pinto	1970	people	b70		Компактный седан	Ford Pinto — модель марки 1970 года.
+fd_fiesta	ford	LEGENDS	Fiesta	1976	people	b72	Ford Fiesta (first generation)	Хэтчбек	Ford Fiesta (1976): первый переднеприводный малыш Ford — ответ на нефтяной кризис.
+fd_taurus	ford	LEGENDS	Taurus	1986	middle	b78	Ford Taurus (first generation)	Обтекаемый седан	Ford Taurus (1986): обтекаемый «обмылок» вместо коробки — машина, которая вернула Ford прибыль.
+fd_explorer	ford	LEGENDS	Explorer	1990	middle	b77	Ford Explorer	Комфортабельный вездеход	Ford Explorer (1990): вездеход как семейная машина — с него Америка пересела на «спорт-ютилити».
+fd_focus	ford	LEGENDS	Focus	1998	people	b84	Ford Focus (first generation)	Компактный хэтчбек девяностых	Ford Focus (1998): многорычажная подвеска в народном классе и острый рисунок кузова.
+olds_cd	olds	LEGENDS	Кёрвд Дэш	1901	people	b1	Oldsmobile Curved Dash	Открытый двухместный	Лёгкий двухместный «изогнутый передок» — первый в мире автомобиль большой серии: детали везут поставщики, сборка идёт потоком.
+olds_ltd	olds	LEGENDS	Лимитед	1910	lux	b11	Oldsmobile Limited	Лимузин с шофёрским местом	Огромный роскошный «Лимитед» с колёсами выше человеческого роста обгонял на картинах экспресс «Двадцатый век».
+h80_olds_273	olds	LEGENDS	Oldsmobile с Hydra-Matic (Series 60/70/90, модельный год 1940)	1939	middle	b30		Обтекаемый седан	Hydra-Matic — первая в мире серийная полностью автоматическая коробка (1940, опция 57 USD; 4 ступени, планетарная).
+h80_olds_274	olds	LEGENDS	Oldsmobile 88 (Rocket 88)	1949	middle	b32		Понтонный седан	Rocket V8 — первый высокосжатый верхнеклапанный V8 серийный (1949, совместно с Cadillac).
+h80_olds_275	olds	LEGENDS	Oldsmobile Cutlass	1961	middle	b32		Понтонный седан	Oldsmobile Cutlass — модель марки 1961 года.
+h80_olds_276	olds	LEGENDS	Oldsmobile F-85 Jetfire	1962	sport	b35		Спортивный родстер	Первый серийный американский автомобиль с турбонаддувом (1962).
+h80_olds_277	olds	LEGENDS	Oldsmobile Toronado	1965	lux	b33		Хардтоп — купе без средней стойки	Первый современный американский серийный переднеприводный автомобиль (1966); Motor Trend — машина года 1966.
+h80_benz_16	benz	LEGENDS	Benz Patent-Motorwagen (Typ 1)	1886	people	b1		Открытый двухместный	Первый автомобиль: патент DRP 37435 от 29 января 1886; одноцилиндровый четырёхтактный мотор, электрическое зажигание со свечой, испарительное охлаждение, диффер
+h80_benz_17	benz	LEGENDS	Benz Victoria	1893	people	b1		Открытый двухместный	Первый автомобиль Benz с поворотными цапфами (Achsschenkellenkung; патент 1893) — решение для управляемых колёс.
+benz_velo	benz	LEGENDS	Вело	1895	people	b1	Benz Velo	Открытый двухместный	«Вело» (1894) — первый серийный автомобиль мира: около 1200 машин, лёгких и надёжных для своего времени.
+h80_benz_19	benz	LEGENDS	Benz-омнибус и грузовик	1895	bus	b14		Городской автобус	Первые автобус (1895) и грузовик (с 1896/97) завода Benz.
+h80_benz_20	benz	LEGENDS	Benz Contra (оппозитный мотор)	1897	people	b1		Открытый двухместный	Первый оппозитный двигатель («Contra-Motor»): патент 1896; устанавливался сзади до 1900; до 16 л. с..
+benz_blitzen	benz	LEGENDS	Блитцен-Бенц	1909	sport	b1	Blitzen Benz	Открытый двухместный	«Молния»: в 1911 году Боб Бёрман разогнал её до 228 км/ч — быстрее самолётов и поездов. Рекорды скорости — слава марке.
+benz_300sl	benz	LEGENDS	300 SL	1954	sport	b35	Mercedes-Benz 300 SL	Спортивный родстер	Mercedes-Benz 300 SL (1954): двери «крыло чайки» и впрыск бензина — дорожная машина с гоночной трассы.
+mb_600	benz	LEGENDS	600	1964	lux	b33	Mercedes-Benz 600	Хардтоп — купе без средней стойки	Mercedes-Benz 600 (1963): лимузин королей, президентов и диктаторов — гидравлика двигает стёкла, сиденья и крышку багажника.
+mb_w116	benz	LEGENDS	S-класс	1972	lux	b74	Mercedes-Benz W116	Большой седан с клеткой безопасности	Mercedes-Benz S-класса (1972): первый «особый класс»; с 1978 года на нём впервые в серии — антиблокировочная система.
+mb_190	benz	LEGENDS	190	1982	middle	b78	Mercedes-Benz W201	Обтекаемый седан	Mercedes-Benz 190 (1982): «маленький Мерседес» с многорычажной задней подвеской.
+h80_maybach_241	maybach	LEGENDS	Daimler Stahlradwagen (Daimler Motor-Quadricycle)	1889	people	b1		Открытый двухместный	Первый автомобиль независимой конструкции Daimler; V-образный двухцилиндровый мотор, зубчатая коробка передач; Всемирная выставка Париж 1889.
+daimler_lkw	maybach	LEGENDS	Моторный грузовик	1896	van	b6	Daimler Motor-Lastwagen	Фургон	Первый в мире грузовой автомобиль (1896): полторы тонны груза вместо лошади.
+h80_maybach_242	maybach	LEGENDS	Daimler Phönix (1900)	1899	sport	b1		Открытый двухместный	Daimler Phönix (1900) — модель марки 1899 года.
+h80_maybach_243	maybach	LEGENDS	Mercedes 35 PS	1900	sport	b1		Открытый двухместный	Первый автомобиль независимой конструкции без каретных черт; сотовый радиатор, штампованная рама, магналиевые подшипники и алюминиевый картер; рождение марки Me
+mercedes35	maybach	LEGENDS	Мерседес 35 PS	1901	lux	b2	Mercedes 35 hp	Тонно, 4 места	Первый по-настоящему современный автомобиль: низкая рама из штампованной стали, сотовый радиатор, лёгкий мощный мотор.
+h80_maybach_244	maybach	LEGENDS	Mercedes 12/16 PS	1901	people	b1		Открытый двухместный	Mercedes 12/16 PS — модель марки 1901 года.
+h80_maybach_245	maybach	LEGENDS	Maybach W3 (22/70 PS)	1921	lux	b4		Закрытый седан	Первый автомобиль Maybach; шестицилиндровый мотор, тормоза на четыре колеса, новая коробка передач.
+h80_maybach_246	maybach	LEGENDS	Maybach W5	1927	lux	b11		Лимузин с шофёрским местом	Maybach W5 — модель марки 1927 года.
+zeppelin	maybach	LEGENDS	Цеппелин	1929	lux	b11	Maybach Zeppelin	Лимузин с шофёрским местом	Двенадцать цилиндров и имя дирижаблей: самый роскошный немецкий автомобиль своего времени.
+renault_a	renault	LEGENDS	Вуатюретка Тип A	1899	people	b1	Renault Voiturette	Открытый двухместный	Прямая передача и карданный вал вместо цепей: тише, проще, надёжнее. Патент на прямую передачу приносил Рено деньги со всего мира.
+renault_ag	renault	LEGENDS	Тип AG «Такси»	1905	middle	b2	Renault AG1	Тонно, 4 места	Парижское такси, которое в 1914 году увезло солдат на Марну. Таксопарки покупают его сотнями.
+renault_40cv	renault	LEGENDS	40 CV	1921	lux	b11	Renault 40 CV	Лимузин с шофёрским местом	Машина президентов Франции и рекордов на треке Монлери.
+renault_4cv	renault	LEGENDS	4CV	1946	people	b34	Renault 4CV	Малый седан, 4 места	Renault 4CV (1946): маленький мотор сзади, четыре двери. Первая французская машина, которую сделают больше миллиона.
+h80_renault_325	renault	LEGENDS	Dauphine	1956	people	b32		Понтонный седан	Dauphine — модель марки 1956 года.
+h80_renault_326	renault	LEGENDS	Estafette	1959	van	b44		Бескапотный фургон	Фургон для ремесленников и торговцев.
+h80_renault_327	renault	LEGENDS	Renault 4	1961	people	b32		Понтонный седан	Первый переднеприводный Renault; пятидверный хэтчбек с большой задней дверью (по Renault Deutschland — первый в мире компактный с таким салоном).
+h80_renault_328	renault	LEGENDS	Renault 8	1962	people	b70		Компактный седан	Первая крупносерийная модель с четырьмя дисковыми тормозами (по Renault Deutschland).
+rn_16	renault	LEGENDS	Renault 16	1965	middle	b72	Renault 16	Хэтчбек	Renault 16 (1965): пятая дверь у машины среднего класса — хэтчбек становится приличным.
+rn_5	renault	LEGENDS	Renault 5	1972	people	b72	Renault 5	Хэтчбек	Renault 5 (1972): городской малыш с пластиковыми бамперами — самая продаваемая машина Франции.
+rn_espace	renault	LEGENDS	Espace	1984	middle	b76	Renault Espace	Минивэн	Renault Espace (1984): однообъёмный кузов и семь кресел, которые можно переставлять.
+h80_renault_331	renault	LEGENDS	Espace	1984	van	b88		Развозной фургон с несущим кузовом	Первый европейский минивэн (MPV); разработан с Matra.
+h80_renault_332	renault	LEGENDS	Twingo	1992	people	b84		Компактный хэтчбек девяностых	Одно-объёмный городской автомобиль; сдвижное заднее сиденье.
+h80_peugeot_293	peugeot	LEGENDS	Peugeot Type 2 (квадрицикл с мотором Daimler)	1890	people	b1		Открытый двухместный	Peugeot Type 2 (квадрицикл с мотором Daimler) — модель марки 1890 года.
+h80_peugeot_294	peugeot	LEGENDS	Peugeot Type 3	1891	people	b1		Открытый двухместный	Первый в мире серийный автомобиль по словам Peugeot (64 экземпляра); в 1893 доехал до Италии.
+peugeot_l76	peugeot	LEGENDS	L76	1912	sport	b1	Peugeot L76	Открытый двухместный	Два распредвала в головке и четыре клапана на цилиндр: схема гоночного мотора на десятилетия. Гран-при Франции 1912.
+peugeot_bebe	peugeot	LEGENDS	Бебе	1913	people	b1	Peugeot Bébé	Открытый двухместный	Малыш, придуманный молодым Этторе Бугатти: дешёвый, экономичный — «народная» машина Франции.
+peugeot_201	peugeot	LEGENDS	201	1929	middle	b5	Peugeot 201	Цельнометаллический седан	Первая «Пежо» с нулём в середине имени: недорогой закрытый седан для всей Франции.
+h80_peugeot_295	peugeot	LEGENDS	Peugeot 201	1929	people	b9		Дешёвый закрытый «коуч»	Первое в мире «число с нулём посередине» в названии; независимая передняя подвеска серийно (с 1931 по Peugeot UK, MM указывает 1929).
+peugeot_203	peugeot	LEGENDS	203	1948	middle	b32	Peugeot 203	Понтонный седан	Peugeot 203 (1948): несущий кузов и полусферические камеры сгорания. Одна модель на всё — как у американцев.
+h80_peugeot_297	peugeot	LEGENDS	Peugeot 404	1960	middle	b32		Понтонный седан	Первая серийная французская машина с впрыском топлива (1962); дизайн Pininfarina; наклонный на 45 градусов мотор; передние дисковые тормоза в 1969.
+h80_peugeot_298	peugeot	LEGENDS	Peugeot 504	1968	middle	b33		Хардтоп — купе без средней стойки	Европейская машина года 1969.
+pg_205	peugeot	LEGENDS	205	1983	people	b72	Peugeot 205	Хэтчбек	Peugeot 205 (1983): «священный номер» — малыш, который спас марку; его GTI стал иконой.
+h80_lanchester_210	lanchester	LEGENDS	Lanchester Five (опытный, 1895)	1895	people	b1		Открытый двухместный	Первый британский четырёхколёсный бензиновый автомобиль, спроектированный как автомобиль, а не как безлошадная повозка; два коленвала вращаются в противоположны
+h80_lanchester_211	lanchester	LEGENDS	Lanchester Ten (первая серийная модель)	1900	people	b1		Открытый двухместный	Червячный задний мост Lanchester, предварительный выбор передачи, компаундные планетарные передачи (1900 по DLOC); в 1902 — первые в мире серийные дисковые торм
+lanch_10	lanchester	LEGENDS	10 л.с.	1901	middle	b2	Lanchester Motor Company	Тонно, 4 места	Уравновешенный мотор, планетарная коробка и мягкий ход: машина инженера, у которой всё продумано.
+h80_lanchester_212	lanchester	LEGENDS	Lanchester 20 hp (вертикальный четырёхцилиндровый)	1904	middle	b2		Тонно, 4 места	Балансирные валы для плавности хода (изобретены для этой модели).
+h80_lanchester_213	lanchester	LEGENDS	Lanchester 38 hp	1910	lux	b11		Лимузин с шофёрским местом	Демпфер крутильных колебаний коленвала (1910).
+lanch_40	lanchester	LEGENDS	40 л.с.	1919	lux	b11	Lanchester 40	Лимузин с шофёрским местом	Шесть цилиндров с верхним распредвалом: роскошь, которую выбирали индийские махараджи и британский король.
+h80_lanchester_215	lanchester	LEGENDS	Lanchester Thirty (Straight Eight)	1928	lux	b5		Цельнометаллический седан	Lanchester Thirty (Straight Eight) — модель марки 1928 года.
+bug_13	bugatti	LEGENDS	Тип 13 «Брешиа»	1910	sport	b1	Bugatti Type 13	Открытый двухместный	Крошечная лёгкая машина, которая в 1911 году пришла второй в Гран-при Франции среди гигантов, а в 1921-м заняла четыре первых места в Брешии.
+h80_bugatti_43	bugatti	LEGENDS	Bébé Peugeot (проект Bugatti, 1911)	1912	people	b3		Фаэтон	Прототип малолитражки Эторе Бугатти для Peugeot (предложен сначала Wanderer в Хемнице).
+bug_35	bugatti	LEGENDS	Тип 35	1924	sport	b1	Bugatti Type 35	Открытый двухместный	Самая побеждающая гоночная машина в истории: больше тысячи побед, литые алюминиевые колёса, рядная «восьмёрка».
+bug_41	bugatti	LEGENDS	Тип 41 «Руаяль»	1927	lux	b11	Bugatti Royale	Лимузин с шофёрским местом	Самый большой и дорогой автомобиль мира, «королевский»: шесть машин для королей и миллионеров — и бессмертная слава марки.
+bug_57	bugatti	LEGENDS	Тип 57	1934	lux	b30	Bugatti Type 57	Обтекаемый седан	Bugatti Type 57 (1934): машина Жана Бугатти — обтекаемый «Танк» выиграет Ле-Ман 1937 и 1939 годов.
+alfa_p2	ferrari	LEGENDS	P2	1924	sport	b1	Alfa Romeo P2	Открытый двухместный	Гоночная машина Витторио Яно с нагнетателем: победа в первой же гонке, Гран-при Европы 1924 и первый чемпионат мира 1925.
+alfa_6c	ferrari	LEGENDS	6C 1750	1929	sport	b10	Alfa Romeo 6C	Родстер	Лёгкий спортивный шестицилиндровый: Милле Милья 1929 и 1930.
+h80_ferrari_103	ferrari	LEGENDS	125 S	1947	sport	b10		Родстер	Первый автомобиль с именем Ferrari; мотор V12 (60°) Колоумбо/Буссо/Баци; первая победа — Гран-при Рима 20 мая 1947.
+h80_ferrari_104	ferrari	LEGENDS	250 GTO	1962	sport	b35		Спортивный родстер	Гоночный GT, разрешённый для дорог (омологация); чемпион GT 1962–1964.
+h80_ferrari_105	ferrari	LEGENDS	Dino 206 GT	1967	sport	b73		Клиновидное купе	Dino 206 GT — модель марки 1967 года.
+h80_ferrari_106	ferrari	LEGENDS	365 GTB/4 Daytona	1968	sport	b73		Клиновидное купе	365 GTB/4 Daytona — модель марки 1968 года.
+h80_ferrari_107	ferrari	LEGENDS	365 GT4 BB	1971	sport	b73		Клиновидное купе	Первый заднемоторный 12-цилиндровый Ferrari GT.
+fe_308	ferrari	LEGENDS	308 GTB	1975	sport	b73	Ferrari 308 GTB/GTS	Клиновидное купе	Ferrari 308 GTB (Париж, 1975): V8 за спиной и кузов Pininfarina.
+h80_ferrari_109	ferrari	LEGENDS	Testarossa	1984	sport	b73		Клиновидное купе	Оппозитный 12-цилиндровый мотор (flat-twelve), впервые с 4 клапанами на цилиндр.
+fe_f40	ferrari	LEGENDS	F40	1987	sport	b81	Ferrari F40	Суперкар из композитов	Ferrari F40 (1987): последняя машина, которую одобрил сам Энцо Феррари, — к сорокалетию марки.
+fiat_zero	agnelli	LEGENDS	Зеро	1912	people	b3	FIAT Zero	Фаэтон	Первая массовая машина FIAT: недорогой торпедо для итальянских врачей, инженеров и коммерсантов.
+fiat_18bl	agnelli	LEGENDS	18BL	1914	truck	b7	FIAT 18 BL	Грузовик 1,5 т	Военный грузовик Первой мировой: тысячи машин для армий Италии, Франции и Британии.
+fiat_501	agnelli	LEGENDS	501	1919	middle	b4	Fiat 501	Закрытый седан	Самая популярная итальянская машина 1920-х: почти 70 тысяч штук с Линготто.
+fiat_805	agnelli	LEGENDS	805	1923	sport	b1	Fiat 805	Открытый двухместный	Первая победа машины с нагнетателем в Гран-при (Монца, 1923).
+h80_agnelli_0	agnelli	LEGENDS	508 Balilla	1934	people	b9		Дешёвый закрытый «коуч»	Малолитражка «tariffa minima» (8 л/100 км); по лицензии: Polski Fiat, Simca, NSU-Fiat.
+fiat_topolino	agnelli	LEGENDS	Тополино	1936	people	b31	Fiat 500 "Topolino"	Микролитражка, 2 места	Fiat 500 «Тополино» (1936): два места и крошечный мотор — одна из самых маленьких машин в мире.
+h80_agnelli_1	agnelli	LEGENDS	500 Topolino	1936	mini	b31		Микролитражка, 2 места	Самая маленькая серийная малолитражка мира; конструктор Данте Джакоза.
+h80_agnelli_2	agnelli	LEGENDS	1100	1937	middle	b30		Обтекаемый седан	В Индии — Premier Padmini (до 2001).
+fiat_600	agnelli	LEGENDS	600	1955	people	b34	Fiat 600	Малый седан, 4 места	Fiat 600 (1955): мотор сзади, четыре места — Италия пересаживается с мотороллера в машину.
+h80_agnelli_3	agnelli	LEGENDS	600	1955	mini	b31		Микролитражка, 2 места	Первая настоящая массовая малолитражка Италии; лицензии в Германии, Испании (SEAT 600), Югославии (Zastava 600).
+h80_agnelli_4	agnelli	LEGENDS	Nuova 500	1957	mini	b91		Лёгкий несущий кузов на четверых	Самый массовый Fiat до Uno; награда «Золотой циркуль» Джакозе 1959.
+fiat_124	agnelli	LEGENDS	Fiat 124	1966	people	b70	Fiat 124	Компактный седан	Fiat 124 (1966): «автомобиль года»; по его лицензии в Тольятти начнут делать «Жигули».
+h80_agnelli_5	agnelli	LEGENDS	124	1966	middle	b33		Хардтоп — купе без средней стойки	Лицензия на ВАЗ (Lada), SEAT 124, Tofaş.
+fiat_127	agnelli	LEGENDS	Fiat 127	1971	people	b72	Fiat 127	Хэтчбек	Fiat 127 (апрель 1971 года): восемьдесят процентов площади пола — людям и багажу; «автомобиль года» 1972-го.
+h80_agnelli_6	agnelli	LEGENDS	127	1971	mini	b75		Микроавтомобиль на четверых	127 — модель марки 1971 года.
+h80_agnelli_7	agnelli	LEGENDS	Panda	1979	mini	b75		Микроавтомобиль на четверых	Panda — модель марки 1979 года.
+fiat_uno	agnelli	LEGENDS	Uno	1983	people	b72	Fiat Uno	Хэтчбек	Fiat Uno (1983): высокий кузов Джуджаро, роботы на сварке — девять миллионов машин.
+dur_10	durant	LEGENDS	Модель 10	1908	middle	b3	Buick Model 10	Фаэтон	Лёгкий быстрый «Бьюик» с верхними клапанами: в 1908 году Buick — первая марка Америки по продажам, и на её деньги Дюрант собрал General Motors.
+h80_durant_89	durant	LEGENDS	Chevrolet Series C Classic Six	1911	lux	b11		Лимузин с шофёрским местом	Первая модель Chevrolet; создана на славе Луи Шевроле.
+dur_490	durant	LEGENDS	Модель 490	1915	people	b3	Chevrolet Series 490	Фаэтон	«Шевроле» по цене «Модели T»: на прибыль Chevrolet Дюрант скупил акции и в 1916 году вернул себе General Motors.
+h80_durant_92	durant	LEGENDS	Durant Model A-22 (Durant Four)	1921	middle	b4		Закрытый седан	Первая модель Durant Motors; предзаказов более 30 000 на 31 млн USD после показа 4 августа 1921.
+h80_durant_93	durant	LEGENDS	Star (Durant Motors)	1922	people	b3		Фаэтон	Дешёвая марка Durant Motors против Ford Model T; в Канаде — 13 507 машин за 1922.
+gm_stingray	durant	LEGENDS	Corvette Sting Ray	1963	sport	b35	Chevrolet Corvette (C2)	Спортивный родстер	Chevrolet Corvette Sting Ray (1963): независимая задняя подвеска и кузов из стеклопластика.
+gm_camaro	durant	LEGENDS	Camaro	1966	middle	b71	Chevrolet Camaro (first generation)	Купе «пони-кар»	Chevrolet Camaro (осень 1966 года): ответ General Motors на Mustang.
+rr_ghost	rolls	LEGENDS	Серебряный призрак	1907	lux	b11	Rolls-Royce Silver Ghost	Лимузин с шофёрским местом	40/50 л.с. Генри Ройса: в 1907 году прошёл 15 тысяч миль почти без остановок — «лучшая машина в мире».
+h80_rolls_334	rolls	LEGENDS	Rolls-Royce 20 hp	1922	middle	b4		Закрытый седан	Rolls-Royce 20 hp — модель марки 1922 года.
+rr_phantom	rolls	LEGENDS	Фантом	1925	lux	b11	Rolls-Royce Phantom I	Лимузин с шофёрским местом	Наследник «Призрака»: верхние клапаны и тормоза на все четыре колеса — машина королей и махараджей.
+h80_rolls_336	rolls	LEGENDS	Rolls-Royce Phantom III	1936	lux	b11		Лимузин с шофёрским местом	Первый V12 Rolls-Royce.
+rr_shadow	rolls	LEGENDS	Silver Shadow	1965	lux	b33	Rolls-Royce Silver Shadow	Хардтоп — купе без средней стойки	Rolls-Royce Silver Shadow (1965): первый Rolls-Royce с несущим кузовом и дисковыми тормозами.
+frese_yak	frese	LEGENDS	Яковлев и Фрезе	1896	people	b1	x:ru-yakovlev-1896	Открытый двухместный	Первый русский автомобиль: одноцилиндровый мотор Евгения Яковлева на экипаже Фрезе. Летом 1896 года его показали на Всероссийской выставке в Нижнем Новгороде.
+h80_frese_128	frese	LEGENDS	Фрезе и Ко: автомобиль-омнибус и троллейбус	1902	bus	b14		Городской автобус	Первый в России троллейбус и автомобиль-омнибус; единственный заказ военного ведомства — 8 механических экипажей для манёвров под Курском.
+h80_frese_129	frese	LEGENDS	Фрезе: 14 автомобилей для Петербургского почтамта	1903	van	b6		Фургон	Заказ почтового ведомства.
+h80_ryabush_338	ryabush	LEGENDS	Fiat 15 Ter, сборка АМО (из итальянских комплектов)	1917	truck	b7		Грузовик 1,5 т	Первые грузовики завода АМО — сборка из итальянских комплектов Fiat.
+amo_f15	ryabush	LEGENDS	Ф-15	1924	truck	b7	x:ru-amo-f15	Грузовик 1,5 т	АМО-Ф-15 — первый советский грузовик: полторы тонны, 35 сил, по образцу «Фиата 15 Тер», который АМО собирало ещё в 1917 году. 7 ноября 1924 года первые десять м
+h80_ryabush_340	ryabush	LEGENDS	АМО-2 / АМО-3	1931	truck	b7		Грузовик 1,5 т	Первые отечественные машины с батарейным зажиганием, компрессором для шин; АМО-3 — первый в стране с механическими тормозами на всех четырёх колёсах; запуск пер
+lancia_alfa	r_lancia	LEGENDS	Альфа	1908	middle	b3	Lancia Alfa	Фаэтон	Первая Lancia (Турин, 1908): лёгкая и быстрая — 2,5 литра, 28 л.с., до 90 км/ч, когда соседи по классу едва делали 70. Лянча строил машины так же, как гонялся: 
+h80_r_lancia_305	r_lancia	LEGENDS	Lancia Alfa (12 HP / tipo 51)	1908	lux	b11		Лимузин с шофёрским местом	Первая серийная машина Lancia (вал вместо цепей); с 1919 имена по греческому алфавиту.
+h80_r_lancia_307	r_lancia	LEGENDS	Lancia Beta / Gamma	1909	lux	b11		Лимузин с шофёрским местом	Beta 1909: монобло́чный мотор — один из первых; формула Lancia: лёгкий шасси + мотор.
+lancia_theta	r_lancia	LEGENDS	Тета	1913	lux	b11	Lancia Theta	Лимузин с шофёрским местом	Theta (1913) — первая европейская машина с полным электрооборудованием в стандарте: электростартер и электрические фары. Заводить рукояткой больше не нужно.
+lancia_lambda	r_lancia	LEGENDS	Лямбда	1922	middle	b3	Lancia Lambda	Фаэтон	Lambda (1922): несущий кузов вместо рамы и независимая передняя подвеска — низкая, лёгкая и устойчивая. Её изучали конструкторы всех марок мира.
+lancia_dilambda	r_lancia	LEGENDS	Дилямбда	1929	lux	b4	Lancia Dilambda	Закрытый седан	Dilambda (1929): V8 на четыре литра для богатых покупателей Европы и Америки — тихая, быстрая, с той же независимой подвеской.
+h80_r_lancia_309	r_lancia	LEGENDS	Lancia Aprilia	1936	middle	b30		Обтекаемый седан	Аэродинамический кузов без стоек и независимая подвеска всех колёс (V4).
+h80_r_lancia_310	r_lancia	LEGENDS	Lancia Aurelia	1950	sport	b35		Спортивный родстер	Одна из первых серийных V6 (1950); Aurelia B20 GT, B24 Spider.
+chev_six	r_chevrolet	LEGENDS	Классик Сикс	1912	lux	b3	Chevrolet Series C Classic Six	Фаэтон	Первая Chevrolet (1912): большой шестицилиндровый фаэтон Луи Шевроле — 65 миль в час и цена 2150 долларов.
+chev_490	r_chevrolet	LEGENDS	490	1915	people	b3	Chevrolet Series 490	Фаэтон	Модель «490» (1915): цена — 490 долларов, ровно как у «Модели T», но с электрическими фарами и стартером. Прямой вызов Форду.
+h80_r_chevrolet_302	r_chevrolet	LEGENDS	Chevrolet Superior	1923	people	b3		Фаэтон	Chevrolet Superior — модель марки 1923 года.
+chev_six29	r_chevrolet	LEGENDS	Интернэшнл Сикс	1929	people	b9	Chevrolet International	Дешёвый закрытый «коуч»	«Шестёрка по цене четвёрки» (1929): шестицилиндровый мотор в народной машине — Chevrolet обходит Ford.
+h80_r_chevrolet_304	r_chevrolet	LEGENDS	Chevrolet Corvette (1953)	1953	sport	b35		Спортивный родстер	Первый американский стеклопластиковый серийный спорткар Chevrolet; показан на Motorama в январе 1953.
+rick_six	r_rickenbacker	LEGENDS	Шестёрка	1922	middle	b4	Rickenbacker (automobile)	Закрытый седан	Rickenbacker (1922): одна из первых американских машин с тормозами на все четыре колеса — «машина, достойная своего имени».
+rick_eight	r_rickenbacker	LEGENDS	Вертикальная восьмёрка	1925	lux	b4	Rickenbacker (automobile)	Закрытый седан	Vertical Eight Super Sport (1925): рядная «восьмёрка» с маховиками на обоих концах вала — мягкая и быстрая.
+h80_r_maserati_311	r_maserati	LEGENDS	Maserati Tipo 26	1926	sport	b10		Родстер	Первый автомобиль под маркой Maserati (Alfieri Maserati, 1926; название по году); логотип «Трезубец» Марио Мазерати (1920).
+mas_v4	r_maserati	LEGENDS	V4	1929	sport	b1	Maserati V4	Открытый двухместный	V4 (1929): два «восьмёрочных» мотора рядом — шестнадцать цилиндров. Бачонин Борцаккини проехал на ней 10 км со скоростью 246 км/ч — мировой рекорд.
+h80_r_maserati_312	r_maserati	LEGENDS	Maserati 8CTF (Boyle Special)	1938	sport	b10		Родстер	Победа на Indianapolis 500 в 1939 и 1940 годах (Уилбур Шоу).
+h80_r_maserati_313	r_maserati	LEGENDS	Maserati A6 1500	1947	sport	b10		Родстер	Первый дорожный автомобиль Maserati (не для гонок), кузов Pininfarina; первый с завода на Viale Ciro Menotti в Модене.
+h80_r_maserati_314	r_maserati	LEGENDS	Maserati 3500 GT	1957	sport	b35		Спортивный родстер	Первая серийная Maserati; в 1959 дисковые тормоза, в 1961 впрыск Lucas.
+h80_packard_286	packard	LEGENDS	Packard Model A	1899	people	b1		Открытый двухместный	Packard Model A — модель марки 1899 года.
+h80_packard_287	packard	LEGENDS	Packard Model F (Old Pacific)	1903	middle	b2		Тонно, 4 места	Packard Model F (Old Pacific) — модель марки 1903 года.
+h80_packard_288	packard	LEGENDS	Packard Model K (Thirty)	1903	lux	b2		Тонно, 4 места	Packard Model K (Thirty) — модель марки 1903 года.
+h80_packard_289	packard	LEGENDS	Packard Twin Six (1-25/1-35)	1915	lux	b4		Закрытый седан	Первый в мире серийный автомобиль с V12 (1915) и первый в отрасли с алюминиевыми поршнями.
+h80_packard_290	packard	LEGENDS	Packard Single Eight / Eight	1924	lux	b4		Закрытый седан	Первый Packard с рядной восьмёркой (1924); барабанные тормоза на все колёса, гипоидный дифференциал.
+pk_120	packard	LEGENDS	Сто двадцатый	1935	middle	b4	Packard One-Twenty	Закрытый седан	Packard One-Twenty (1935): рядная «восьмёрка» и имя марки люкса — за тысячу долларов. Продажи Packard в депрессию растут в разы.
+pk_clipper	packard	LEGENDS	Клиппер	1941	lux	b30	Packard Clipper	Обтекаемый седан	Packard Clipper (1941): обтекаемый кузов, крылья заодно с боками — так будут выглядеть машины после войны.
+h80_packard_291	packard	LEGENDS	Packard Clipper (1941)	1941	middle	b30		Обтекаемый седан	Современный дизайн с вписанными в крылья фарами; задал облик Packard на послевоенные годы.
+h80_packard_292	packard	LEGENDS	Packard Caribbean	1953	lux	b33		Хардтоп — купе без средней стойки	Packard Caribbean — модель марки 1953 года.
+h80_leland_234	leland	LEGENDS	Cadillac Model A (одноцилиндровый, 1903)	1903	people	b1		Открытый двухместный	Cadillac Model A (одноцилиндровый, 1903) — модель марки 1903 года.
+h80_leland_235	leland	LEGENDS	Cadillac Type 51 (первый серийный V8)	1914	lux	b4		Закрытый седан	Первый массовый серийный V8 (1914); термостат системы охлаждения; блок двигатель-сцепление-коробка.
+h80_leland_236	leland	LEGENDS	Cadillac Type 57 (армейский седан)	1918	lux	b4		Закрытый седан	Cadillac Type 57 (армейский седан) — модель марки 1918 года.
+h80_leland_237	leland	LEGENDS	Lincoln Model L	1920	lux	b4		Закрытый седан	Liberty-опыт Лиланда; V8 с 60-градусным развалом.
+cad_v16	leland	LEGENDS	V-16	1930	lux	b11	Cadillac V-16	Лимузин с шофёрским местом	Cadillac V-16 (1930): шестнадцать цилиндров Оуэна Накера — тише часов и сильнее всех. Машина президентов и кинозвёзд.
+h80_leland_239	leland	LEGENDS	Lincoln-Zephyr	1935	middle	b30		Обтекаемый седан	Обтекаемый кузов, первый среднеценовой Lincoln; V12 на базе Ford V8.
+h80_leland_240	leland	LEGENDS	Lincoln Zephyr Continental	1939	lux	b11		Лимузин с шофёрским местом	Lincoln Zephyr Continental — модель марки 1939 года.
+cad_dv	leland	LEGENDS	Купе де Вилль	1949	lux	b33	Cadillac Coupe de Ville	Хардтоп — купе без средней стойки	Cadillac Coupe de Ville (1949): новый V8 с верхними клапанами, «Гидраматик» и кузов-хардтоп без средней стойки.
+cad_eldo	leland	LEGENDS	Eldorado	1968	lux	b33	Cadillac Eldorado	Хардтоп — купе без средней стойки	Cadillac Eldorado конца шестидесятых: огромное купе с передним приводом и мотором в семь с лишним литров.
+dg_30	dodge	LEGENDS	Модель 30	1914	middle	b3	Dodge Brothers	Фаэтон	Dodge Model 30 (1914): кузов из стали вместо дерева, электрика на двенадцать вольт. Прочнее любой машины своей цены.
+h80_dodge_87	dodge	LEGENDS	Dodge Brothers screen-side delivery (первый грузовик Dodge)	1917	truck	b7		Грузовик 1,5 т	Dodge Brothers screen-side delivery (первый грузовик Dodge) — модель марки 1917 года.
+h80_dodge_88	dodge	LEGENDS	Dodge Brothers Business Coupe (первый цельностальной закрытый кузов отрасли)	1922	middle	b4		Закрытый седан	По allpar — первое в отрасли цельностальное закрытое купе (Business Coupe); в 1922 расширением завода — до 600 машин в день; алюминиевые поршни вместо чугунных.
+dg_pw	dodge	LEGENDS	Пауэр Вэгон	1946	truck	b7	Dodge Power Wagon	Грузовик 1,5 т	Dodge Power Wagon (1946): армейский полноприводный грузовик с лебёдкой — для ферм, лесов и стройки.
+dg_viper	dodge	LEGENDS	Viper	1992	sport	b80	Dodge Viper	Лёгкий родстер	Dodge Viper (1992): огромный мотор, два места и ничего лишнего — ни боковых стёкол, ни ручек снаружи.
+h80_nash_266	nash	LEGENDS	Nash Model 671	1917	middle	b3		Фаэтон	Первая машина под именем Nash; верхнеклапанная шестёрка конструкции Нильса Эрика Вальберга.
+ns_600	nash	LEGENDS	Нэш 600	1941	middle	b4	Nash 600	Закрытый седан	Nash 600 (1941): первая массовая американская машина с несущим кузовом, шестьсот миль на одном баке.
+ns_rambler	nash	LEGENDS	Рамблер	1950	people	b34	Nash Rambler	Малый седан, 4 места	Nash Rambler (1950): небольшая богато оснащённая машина. К концу пятидесятых «Рамблер» — третья марка Америки.
+h80_nash_269	nash	LEGENDS	Nash-Healey	1951	sport	b35		Спортивный родстер	Шасси, подвеска и алюминиевый кузов Healey (Англия) на силовой установке Nash Ambassador; Pininfarina — дизайн.
+h80_nash_270	nash	LEGENDS	Nash Metropolitan	1953	mini	b31		Микролитражка, 2 места	Американский малолитражный бренд, строившийся по контракту в Англии (Austin, Longbridge); кузова Fisher & Ludlow.
+ns_cherokee	nash	LEGENDS	Cherokee	1984	middle	b77	Jeep Cherokee (XJ)	Комфортабельный вездеход	Jeep Cherokee (1984): компактный вездеход с несущим кузовом — на двадцать лет вперёд.
+ch_six	chrysler	LEGENDS	Шесть	1924	middle	b4	Chrysler	Закрытый седан	Chrysler Six (1924): высокое сжатие и гидравлические тормоза на всех колёсах — тридцать с лишним тысяч машин в первый год.
+ch_airflow	chrysler	LEGENDS	Эйрфлоу	1934	middle	b30	Chrysler Airflow	Обтекаемый седан	Chrysler Airflow (1934): обтекаемый кузов из аэродинамической трубы, пассажиры между осями. Ездить мягче всех, но публика к ней не готова.
+h80_chrysler_53	chrysler	LEGENDS	Chrysler New Yorker	1938	lux	b11		Лимузин с шофёрским местом	Chrysler New Yorker — модель марки 1938 года.
+h80_chrysler_54	chrysler	LEGENDS	Chrysler Valiant R-series (Австралия)	1962	middle	b32		Понтонный седан	Chrysler Valiant R-series (Австралия) — модель марки 1962 года.
+ch_minivan	chrysler	LEGENDS	Voyager	1983	middle	b76	Chrysler minivans (S)	Минивэн	Dodge Caravan и Plymouth Voyager (ноябрь 1983 года): минивэн, который спас Chrysler.
+h80_opel_278	opel	LEGENDS	Opel Patentmotorwagen System Lutzmann	1899	people	b1		Открытый двухместный	Первый Opel (покупка фабрики Лутцманна 21 января 1899).
+h80_opel_279	opel	LEGENDS	Opel Motorwagen 9 PS (System Darracq)	1902	people	b1		Открытый двухместный	Opel Motorwagen 9 PS (System Darracq) — модель марки 1902 года.
+h80_opel_280	opel	LEGENDS	Opel 4/8 PS «Doktorwagen»	1909	people	b3		Фаэтон	Окончательный прорыв Opel; половина цены роскошных конкурентов; с 1910 — модульная система (Baukasten).
+op_laub	opel	LEGENDS	Лягушка	1924	people	b1	Opel 4 PS	Открытый двухместный	Opel 4/12 PS «Лаубфрош» (1924): первая германская машина с конвейера.
+h80_opel_282	opel	LEGENDS	Opel Blitz	1930	truck	b7		Грузовик 1,5 т	Opel Blitz — модель марки 1930 года.
+h80_opel_283	opel	LEGENDS	Opel 1,2 Liter («первый настоящий Volks-Wagen»)	1931	people	b9		Дешёвый закрытый «коуч»	Opel 1,2 Liter («первый настоящий Volks-Wagen») — модель марки 1931 года.
+op_olympia	opel	LEGENDS	Олимпия	1935	people	b4	Opel Olympia	Закрытый седан	Opel Olympia (1935): первая германская серийная машина с несущим кузовом — легче и дешевле в стали.
+op_kadett	opel	LEGENDS	Kadett	1962	people	b70	Opel Kadett A	Компактный седан	Opel Kadett (1962): простой и просторный соперник «Жука» с завода в Бохуме.
+h80_horch_185	horch	LEGENDS	Horch Typ 2 (10–12 PS, первый Horch)	1901	people	b1		Открытый двухместный	Один из первых в Германии серийных автомобилей с карданным валом; алюминиевое литьё мотора и корпусов (Audi: «первым в Германии»).
+h80_horch_186	horch	LEGENDS	Audi Typ A 10/22 PS	1910	people	b3		Фаэтон	Audi Typ A 10/22 PS — модель марки 1910 года.
+h80_horch_187	horch	LEGENDS	Audi Typ C 14/35 PS «Alpensieger»	1912	sport	b10		Родстер	Три победы подряд на Австрийской Альпийской поездке 1912–1914.
+hr_8	horch	LEGENDS	Восьмёрка	1927	lux	b11	Horch 8	Лимузин с шофёрским местом	Horch 8 (1927): первая германская рядная «восьмёрка» — машина для фабрикантов и генералов.
+h80_horch_189	horch	LEGENDS	Horch 12 (V12)	1931	lux	b5		Цельнометаллический седан	Horch 12 (V12) — модель марки 1931 года.
+h80_horch_190	horch	LEGENDS	Horch 8 с V8 (Fiedler, 1933)	1933	lux	b5		Цельнометаллический седан	Horch 8 с V8 (Fiedler, 1933) — модель марки 1933 года.
+hr_853	horch	LEGENDS	853	1935	lux	b10	Horch 853	Родстер	Horch 853 (1935): длинный капот, независимая подвеска — один из самых красивых кабриолетов тридцатых.
+au_quattro	horch	LEGENDS	quattro	1980	sport	b71	Audi Quattro	Купе «пони-кар»	Audi quattro (Женева, 1980): постоянный полный привод и турбина — раллийный мир перевернулся.
+au_100	horch	LEGENDS	Audi 100	1982	middle	b78	Audi 100 (C3)	Обтекаемый седан	Audi 100 (1982): самый обтекаемый серийный седан своего времени.
+h80_austin_9	austin	LEGENDS	Austin Twenty	1919	middle	b4		Закрытый седан	Austin Twenty — модель марки 1919 года.
+h80_austin_10	austin	LEGENDS	Austin Twelve	1921	middle	b4		Закрытый седан	Массовый размер для британского рынка (по T&F).
+au_seven	austin	LEGENDS	Семёрка	1922	people	b1	Austin 7	Открытый двухместный	Austin Seven (1922): маленькая машина, которая посадила за руль всю Британию и стала первым автомобилем BMW.
+h80_austin_12	austin	LEGENDS	Austin Ten	1932	people	b9		Дешёвый закрытый «коуч»	Austin Ten — модель марки 1932 года.
+h80_austin_13	austin	LEGENDS	Austin Eight	1939	people	b9		Дешёвый закрытый «коуч»	Austin Eight — модель марки 1939 года.
+au_a40	austin	LEGENDS	A40 Девон	1947	people	b34	Austin A40 Devon	Малый седан, 4 места	Austin A40 Devon (1947): послевоенная машина на вывоз — её продавали в Америке и по всему Содружеству.
+h80_austin_14	austin	LEGENDS	Austin A40 Devon	1947	middle	b30		Обтекаемый седан	Austin A40 Devon — модель марки 1947 года.
+h80_austin_15	austin	LEGENDS	Austin A30	1951	people	b32		Понтонный седан	Первая модель Longbridge с несущим (unitary) кузовом (по Historic Vehicles); мотор серии «A».
+au_mini	austin	LEGENDS	Mini Cooper	1962	people	b34	Mini	Малый седан, 4 места	Mini Cooper (1961): три метра длины, диски спереди — и три победы в ралли Монте-Карло.
+h80_merosi_251	merosi	LEGENDS	A.L.F.A. 24 HP	1910	middle	b3		Фаэтон	Первая машина марки (создана раньше самой фирмы); моноблок 4 цилиндра, одна карданная передача.
+h80_merosi_252	merosi	LEGENDS	A.L.F.A. 20-30 HP / 20-30 ES Sport	1914	middle	b3		Фаэтон	ES Sport 1921–22 — первая машина с маркой Alfa Romeo.
+al_rl	merosi	LEGENDS	RL	1922	sport	b10	Alfa Romeo RL	Родстер	Alfa Romeo RL (1922): первая большая машина Мерози. На ней Уго Сивокки выиграл «Тарга Флорио» 1923 года — с четырёхлистником на капоте.
+h80_merosi_254	merosi	LEGENDS	Alfa Romeo 6C 1500	1927	sport	b10		Родстер	1928 — 1500 Sport, первая дорожная Alfa Romeo с двумя верхними распредвалами (DOHC); проект Йано, замена RL (Мерози уходит в 1926).
+h80_merosi_255	merosi	LEGENDS	Alfa Romeo 8C 2300	1931	sport	b10		Родстер	Восьмицилиндровый мотор (гоночный мотор проектировал Витторио Йано).
+al_158	merosi	LEGENDS	Альфетта	1938	sport	b10	Alfa Romeo 158/159 Alfetta	Родстер	Alfa Romeo 158 «Альфетта» (1938): маленькая восьмицилиндровая гоночная машина — она выиграет первые два чемпионата мира.
+h80_merosi_256	merosi	LEGENDS	Alfa Romeo Giulietta (750/101)	1954	middle	b32		Понтонный седан	Первая серийная Alfa Romeo массового класса с двухвальным (Twin Cam) алюминиевым мотором; Berlina с 1955; на Giulietta Rudolf Hruska провёл индустриализацию.
+h80_merosi_257	merosi	LEGENDS	Alfa Romeo Alfasud	1971	people	b70		Компактный седан	Первая Alfa Romeo с передним приводом; дизайн Джуджаро; оппозитная четвёрка; завод в Помильяно (Alfasud S.p.A.) на юге Италии.
+h80_merosi_258	merosi	LEGENDS	Alfa Romeo Arna	1983	people	b72		Хэтчбек	Первая совместная западно-японская модель (Alfa Romeo + Nissan); кузов Nissan Pulsar/Cherry, механика Alfasud.
+h80_merosi_259	merosi	LEGENDS	Alfa Romeo 155	1992	middle	b78		Обтекаемый седан	1993 — 155 V6 TI выиграла DTM.
+ci_a	citroen	LEGENDS	Тип A	1919	people	b3	Citroën Type A	Фаэтон	Citroën Type A (1919): первая европейская машина большой серии — продаётся готовой, с фарами, стартёром и запаской.
+h80_citroen_64	citroen	LEGENDS	Type C 5HP (Trèfle)	1922	people	b3		Фаэтон	3-местный «клеверный лист»; малый автомобиль для молодёжи.
+h80_citroen_65	citroen	LEGENDS	B10	1924	middle	b5		Цельнометаллический седан	Первый в Европе автомобиль с цельнометаллическим кузовом (по Citroën UK).
+h80_citroen_66	citroen	LEGENDS	B14	1926	middle	b5		Цельнометаллический седан	Массовая машина с роскошным оснащением.
+ci_ta	citroen	LEGENDS	Траксьон Авант	1934	middle	b4	Citroën Traction Avant	Закрытый седан	Citroën Traction Avant (1934): несущий кузов и передний привод — машина сидит низко и держит дорогу, как никакая другая.
+h80_citroen_68	citroen	LEGENDS	Type H	1947	van	b43		Развозной фургон с закрытым кузовом	Первый серийный переднеприводный фургон; ровный пол, скользящая боковая дверь.
+ci_2cv	citroen	LEGENDS	2CV	1948	people	b34	Citroën 2CV	Малый седан, 4 места	Citroën 2CV (1948): «четыре колеса под зонтиком» — двухцилиндровая машина для крестьян, которую будут делать сорок лет.
+ci_ds	citroen	LEGENDS	DS	1955	lux	b32	Citroën DS	Понтонный седан	Citroën DS (1955): гидропневматическая подвеска, дисковые тормоза. Двенадцать тысяч заказов за первый день.
+h80_citroen_71	citroen	LEGENDS	Ami 6	1960	people	b32		Понтонный седан	Ami 6 — модель марки 1960 года.
+h80_citroen_72	citroen	LEGENDS	Méhari	1968	people	b70		Компактный седан	Кузов из пластика, внедорожный универсал на механике 2CV.
+h80_citroen_73	citroen	LEGENDS	GS	1970	people	b70		Компактный седан	GS — модель марки 1970 года.
+h80_erikson_94	erikson	LEGENDS	Vabis A-Car (первый шведский автомобиль)	1897	people	b1		Открытый двухместный	Первый целиком построенный в Швеции автомобиль; четырёхместный; первая поездка в начале 1898 с Густафом Эрикссоном за рулём; сохранён в Tekniska museet, Стокгол
+h80_erikson_95	erikson	LEGENDS	Vabis первый грузовик (1902)	1902	truck	b7		Грузовик 1,5 т	Двухцилиндровый оппозитный мотор; грузоподъёмность 1,5 т; показан на Стокгольмской выставке 1903.
+h80_erikson_96	erikson	LEGENDS	Scania-Vabis грузовик типа E (24 л. с.)	1909	truck	b7		Грузовик 1,5 т	1909 — рейс 520 км Мальмё – Стокгольм.
+sv_diesel	erikson	LEGENDS	Дизель	1936	truck	b8	Scania-Vabis	Грузовик 3 т	Грузовик «Скания-Вабис» с дизелем (1936): дороже бензинового, зато возить на нём дешевле.
+h80_erikson_97	erikson	LEGENDS	Scania-Vabis L75 / L76	1958	truck	b7		Грузовик 1,5 т	L76 и автобус B76 (1963, Бразилия) с мотором 195 HP и первый в стране гидроусилитель руля; первый бразильский Scania L75 собран в 1958 при 35% локализации.
+sv_140	erikson	LEGENDS	Scania 140	1969	truck	b86	Scania 110	Магистральный тягач, 20 т	Scania 140 (1969): V8 в 350 сил — «король дороги».
+vo_ov4	volvo	LEGENDS	ÖV4	1927	middle	b3	Volvo ÖV 4	Фаэтон	Volvo ÖV4 «Якоб» (1927): открытая машина из шведской стали — с неё началась марка.
+h80_volvo_368	volvo	LEGENDS	Volvo ÖV4 (Jakob)	1927	people	b9		Дешёвый закрытый «коуч»	Первая серийная Volvo; первая вышла 14.04.1927 с завода Lundby в Гётеборге; боковые клапаны.
+vo_444	volvo	LEGENDS	PV444	1944	people	b34	Volvo PV444	Малый седан, 4 места	Volvo PV444 (1944): маленькая машина с несущим кузовом по цене первого «Якоба». После войны — очередь на годы.
+h80_volvo_369	volvo	LEGENDS	Volvo PV444	1947	people	b9		Дешёвый закрытый «коуч»	Первая малая Volvo с несущим кузовом и верхнеклапанным мотором; ламинированное лобовое стекло и «клетка» безопасности; показана сентябрь 1944, 2300 заказов за д
+h80_volvo_370	volvo	LEGENDS	Volvo Amazon (120/121/122S)	1956	middle	b32		Понтонный седан	Первая Volvo с понтонным кузовом; 1964 — передние дисковые тормоза на всех Amazon; первый миллионный автомобиль Volvo (1964) — Amazon.
+h80_volvo_371	volvo	LEGENDS	Volvo PV544	1958	people	b32		Понтонный седан	1959 — трёхточечный ремень Нильса Болина в серии (патент Volvo открыла для всех).
+h80_volvo_372	volvo	LEGENDS	Volvo P1800	1961	sport	b35		Спортивный родстер	Дизайн Пелле Петтерсона; сборка 1961–63 в Великобритании (Jensen, Вест-Бромвич; кузова Pressed Steel), с 1963 в Гётеборге; известна по сериалу «Святой».
+vo_144	volvo	LEGENDS	144	1966	middle	b70	Volvo 140 Series	Компактный седан	Volvo 144 (1966): зоны смятия, двухконтурные тормоза на всех колёсах, ремни — «самая безопасная машина».
+h80_volvo_374	volvo	LEGENDS	Volvo 240/260	1974	middle	b33		Хардтоп — купе без средней стойки	Самая массовая Volvo (2 685 171 × 240 и 177 402 × 260); 245 Turbo — первый серийный универсал с бензиновым турбомотором; 1979 — шестицилиндровый дизель совместн
+h80_volvo_375	volvo	LEGENDS	Volvo 850	1991	middle	b78		Обтекаемый седан	1991: поперечный пятицилиндровый мотор, SIPS (боковая защита), саморегулирующиеся катушки ремней, подвеска Delta-link; первая большая Volvo с передним приводом.
+h80_ledwinka_223	ledwinka	LEGENDS	Nesselsdorf Präsident	1897	people	b1		Открытый двухместный	Первый автомобиль Nesselsdorf, показан в Вене 1897 (Ledwinka и Rumpler); за два года ещё 9 улучшенных машин.
+ta_11	ledwinka	LEGENDS	Tatra 11	1923	people	b3	Tatra 11	Фаэтон	Tatra 11 (1923): центральная труба-«хребет» и качающиеся полуоси — держит любую дорогу.
+h80_ledwinka_225	ledwinka	LEGENDS	Tatra 12	1926	people	b9		Дешёвый закрытый «коуч»	Тормоза на все четыре колеса (у 11 только задние).
+h80_ledwinka_226	ledwinka	LEGENDS	Tatra 30 / Austro-Tatra	1926	middle	b5		Цельнометаллический седан	Оппозитная воздушная четвёрка; шестиместный.
+h80_ledwinka_227	ledwinka	LEGENDS	Tatra 57	1931	people	b9		Дешёвый закрытый «коуч»	Хребтовая рама с качающимися полуосями; по лицензии выпускались Röhr Junior (Германия), Greif-Junior; Austro-Tatra в Вене.
+h80_ledwinka_228	ledwinka	LEGENDS	Tatra 77	1934	lux	b11		Лимузин с шофёрским местом	Первый в мире серийный автомобиль с аэродинамическим кузовом (лицензия Паула Яре); воздушный V8 из алюминия сзади; заднее расположение мотора.
+ta_87	ledwinka	LEGENDS	Tatra 87	1936	lux	b30	Tatra 87	Обтекаемый седан	Tatra 87 (1936): обтекаемая машина с мотором воздушного охлаждения сзади — быстрее и экономнее многих машин куда сильнее её.
+h80_ledwinka_229	ledwinka	LEGENDS	Tatra 97	1936	middle	b30		Обтекаемый седан	Заднемоторный оппозитный четырёхцилиндровый — предмет иска Tatra к VW; VW выплатила 3 млн марок в 1961.
+h80_ledwinka_231	ledwinka	LEGENDS	Tatra 600 Tatraplan	1948	middle	b30		Обтекаемый седан	Воздушный оппозитный четырёхцилиндровый двигатель сзади; первая машина вышла 24.06.1948; экспорт с июня 1949 в 17 стран (60% выпуска).
+h80_ledwinka_232	ledwinka	LEGENDS	Tatra 603 (1-я серия)	1956	lux	b33		Хардтоп — купе без средней стойки	Алюминиевый воздушный V8 2,5 л сзади.
+ta_815	ledwinka	LEGENDS	Tatra 815	1983	truck	b86	Tatra 815	Магистральный тягач, 20 т	Tatra 815 (1983): хребтовая рама и качающиеся полуоси — грузовик, выигрывавший «Дакар».
+h80_ledwinka_233	ledwinka	LEGENDS	Tatra T700	1996	lux	b78		Обтекаемый седан	Последний легковой Tatra, воздушный V8 сзади.
+h80_hashimoto_145	hashimoto	LEGENDS	DAT (Datto-go, «Беглый заяц»)	1914	people	b3		Фаэтон	Первый автомобиль Kwaishinsha (Хасимото); название DAT = Den, Aoyama, Takeuchi (инвесторы); бронзовая медаль на выставке Тайсё 1914.
+h80_hashimoto_146	hashimoto	LEGENDS	DAT 41	1919	middle	b4		Закрытый седан	Первый в Японии 4-цилиндровый мотор с моноблоком (цельноотлитый блок цилиндров); в 1924 получил субсидию «закона о военных автомобилях».
+dt_datsun	hashimoto	LEGENDS	Датсун	1932	people	b9	Datsun Type 11	Дешёвый закрытый «коуч»	«Датсун» (1932): маленькая машина «сын DAT» — с неё начнётся «Ниссан».
+h80_hashimoto_148	hashimoto	LEGENDS	Datsun Model 14	1935	people	b9		Дешёвый закрытый «коуч»	Первая в Японии массовая машина, собранная на цельном конвейере Йокогамского завода; завод Yokohama построен 1935 на участке 66 000 м².
+h80_hashimoto_149	hashimoto	LEGENDS	Datsun Sedan 110	1955	people	b32		Понтонный седан	Первая послевоенная новая конструкция Nissan; первая со штампованными панелями кузова; дизайн Сато Сёдзо; наследие технической кооперации с Austin (1952).
+h80_hashimoto_150	hashimoto	LEGENDS	Datsun Bluebird 310	1959	middle	b32		Понтонный седан	Независимая подвеска передних колёс; «Bluebird» — первое имя; 1960-07 — первый в Японии estate wagon; 1962 у Datsun Bluebird первая полностью синхронизированная
+h80_hashimoto_151	hashimoto	LEGENDS	Datsun Sunny 1000 (B10)	1966	people	b70		Компактный седан	Начало эпохи личных автомобилей в Японии; название выбрано из 8,48 млн предложений; 30 000 проданных за 5 месяцев; мотор A10 новой серии.
+dt_240z	hashimoto	LEGENDS	240Z	1969	sport	b71	Nissan Fairlady Z (S30)	Купе «пони-кар»	Datsun 240Z (1969): спортивное купе с рядной «шестёркой» за полцены европейских.
+ty_aa	toyoda	LEGENDS	Model AA	1936	middle	b30	Toyota AA	Обтекаемый седан	Toyota Model AA (1936): первая легковая Toyota — обтекаемая, с шестицилиндровым мотором.
+h80_toyoda_358	toyoda	LEGENDS	Toyoda Model AA	1936	people	b9		Дешёвый закрытый «коуч»	Первая серийная легковая машина Тойоты (Toyoda Automatic Loom Works, автомобильный отдел).
+ty_crown	toyoda	LEGENDS	Тойопет Краун	1955	middle	b32	Toyota Crown	Понтонный седан	Toyopet Crown (1955): первая легковая Toyota целиком своей конструкции, с мягкой подвеской для японских дорог.
+h80_toyoda_360	toyoda	LEGENDS	Toyopet Corona (T10)	1957	people	b32		Понтонный седан	Первый монокок в легковых Тойоты.
+h80_toyoda_361	toyoda	LEGENDS	Toyota 2000GT (MF10)	1965	sport	b35		Спортивный родстер	Мотор 3M с DOHC; кузовные работы и сборка у Yamaha Motor.
+h80_toyoda_362	toyoda	LEGENDS	Toyota Sports 800 (UP15)	1965	sport	b35		Спортивный родстер	Малолёгкий кузов из алюминия, оппозитный 2-цилиндровый воздушный мотор, съёмная крыша-тарга.
+ty_corolla	toyoda	LEGENDS	Corolla	1966	people	b70	Toyota Corolla (E10)	Компактный седан	Toyota Corolla (ноябрь 1966 года): самая продаваемая модель в истории.
+h80_toyoda_364	toyoda	LEGENDS	Toyota 1600GT (RT55)	1967	sport	b73		Клиновидное купе	Серийный мотор 9R с двойным верхним распредвалом (DOHC).
+ty_ls400	toyoda	LEGENDS	Lexus LS 400	1989	lux	b78	Lexus LS (XF10)	Обтекаемый седан	Lexus LS 400 (1989): тише и надёжнее немецких — и на треть дешевле.
+ty_prius	toyoda	LEGENDS	Prius	1997	people	b84	Toyota Prius (XW10)	Компактный хэтчбек девяностых	Toyota Prius (декабрь 1997 года): первый серийный гибрид — «как раз к двадцать первому веку».
+h80_laurin_216	laurin	LEGENDS	L&K Slavia Type A (мотоцикл)	1899	moto	mb0		Одиночка, седло	Первый мотоцикл фирмы; мотор в раме (ниже центр тяжести) — позже мировой стандарт; собственное электрозажигание и карбюратор Лаурина; ремённый привод.
+h80_laurin_217	laurin	LEGENDS	L&K Slavia Type B (мотоцикл)	1899	moto	mb0		Одиночка, седло	L&K Slavia Type B (мотоцикл) — модель марки 1899 года.
+h80_laurin_218	laurin	LEGENDS	L&K CCCC (четырёхцилиндровый мотоцикл)	1904	moto	mb0		Одиночка, седло	Один из первых мотоциклов в мире с четырёхцилиндровым мотором; к 1905 — общий коленвал и цепной привод; победа в неофициальном чемпионате мира в Дуртане (Франци
+h80_laurin_219	laurin	LEGENDS	L&K Voiturette A	1905	people	b1		Открытый двухместный	Первый автомобиль Млада-Болеслав; V2 55° жидкостного охлаждения; мотор показан в Праге в апреле 1905.
+h80_laurin_220	laurin	LEGENDS	L&K FF (8 цилиндров рядный)	1907	lux	b11		Лимузин с шофёрским местом	Первый рядный восьмицилиндровый автомобиль в Европе (по Škoda Storyboard 2020).
+h80_laurin_221	laurin	LEGENDS	Škoda Octavia (1959)	1959	middle	b32		Понтонный седан	Škoda Octavia (1959) — модель марки 1959 года.
+h80_laurin_222	laurin	LEGENDS	Škoda 1000 MB	1964	people	b70		Компактный седан	Первый в Европе мотор, отлитый из алюминия под давлением в стальные формы; лицензия на технологию продана Renault (мотор R16); заднемоторная схема.
+sk_favorit	laurin	LEGENDS	Favorit	1987	people	b72	Škoda Favorit	Хэтчбек	Škoda Favorit (1987): передний привод и кузов Bertone — машина, ради которой Volkswagen купит завод.
+h80_honda_165	honda	LEGENDS	Dream D	1949	moto	mb0		Одиночка, седло	Первый мотоцикл Хонды целиком своей постройки — рама и мотор.
+h80_honda_166	honda	LEGENDS	Dream E	1951	moto	mb0		Одиночка, седло	Первый четырёхтактный мотор Хонды.
+h80_honda_167	honda	LEGENDS	Cub F	1952	moped	mb7		Мопед: лёгкая рама, мотор до 50 см³	Моторчик к велосипеду: продан через велосипедные лавки по всей Японии.
+h80_honda_168	honda	LEGENDS	Benly J	1953	moto	mb0		Одиночка, седло	Лёгкий четырёхтактный мотоцикл.
+h80_honda_169	honda	LEGENDS	Juno K	1954	scooter	mb4		Мотороллер: щиток для ног и закрытый мотор	Первый мотороллер Хонды; дорогой и перегревался — продавался плохо.
+h80_honda_170	honda	LEGENDS	Super Cub C100	1958	moped	mb7		Мопед: лёгкая рама, мотор до 50 см³	4-тактный мотор 49 см³ для массовой модели и автоматическое центробежное сцепление (1958).
+h80_honda_171	honda	LEGENDS	Benly CB92	1959	moto	mb0		Одиночка, седло	Спортивный «Бенли» — двухцилиндровый 125 см³.
+h80_honda_172	honda	LEGENDS	Dream CB72	1960	moto	mb0		Одиночка, седло	250 см³ с верхним распредвалом — с ним Хонда пришла на рынки Европы и США.
+h80_honda_173	honda	LEGENDS	T360	1963	truck	b7		Грузовик 1,5 т	Первый серийный автомобиль Хонды; DOHC четырёхцилиндровый мотор AK250E в малолитражном грузовике.
+h80_honda_174	honda	LEGENDS	S500	1963	sport	b35		Спортивный родстер	Первый легковой автомобиль Хонды (DOHC, 44 л. с. при 8000).
+h80_honda_175	honda	LEGENDS	Dream CB450	1965	moto	mb0		Одиночка, седло	Первая серийная модель Хонды с DOHC (двухвальная головка), 100 л. с./л; первый «большой» мотоцикл Хонды.
+h80_honda_176	honda	LEGENDS	N360	1967	mini	b75		Микроавтомобиль на четверых	N360AT (август 1968) — первый кей-кар с автоматической коробкой (Hondamatic).
+h80_honda_177	honda	LEGENDS	Dream CB750 FOUR	1969	moto	mb0		Одиночка, седло	Первый серийный мотоцикл с рядным четырёхцилиндровым SOHC мотором и гидравлическим дисковым передним тормозом (1969).
+hn_civic	honda	LEGENDS	Civic CVCC	1973	people	b72	Honda Civic (first generation)	Хэтчбек	Honda Civic CVCC (1973): проходит американские нормы выхлопа без нейтрализатора.
+h80_honda_180	honda	LEGENDS	Gold Wing GL1000	1974	moto	mb0		Одиночка, седло	Первый японский серийный мотоцикл с четырёхтактным мотором жидкостного охлаждения; оппозитный четырёхцилиндровый.
+h80_honda_181	honda	LEGENDS	Accord (1976)	1976	middle	b33		Хардтоп — купе без средней стойки	1982: первый автомобиль японской марки, собранный в США (Мэрисвилл, 1 ноября 1982).
+h80_honda_182	honda	LEGENDS	NSX (NA1)	1990	sport	b81		Суперкар из композитов	Суперкар со среднемоторной компоновкой и V6 (корни — концепт HP-X 1984).
+h80_honda_184	honda	LEGENDS	Insight (первое поколение)	1999	people	b84		Компактный хэтчбек девяностых	Первый гибрид Хонды; в Японии продажи с ноября 1999.
+tt_l312	tata	LEGENDS	Tata-Mercedes-Benz	1954	truck	b8	Tata Motors	Грузовик 3 т	Tata-Mercedes-Benz (ноябрь 1954 года): дизельный грузовик на три–пять тонн из Джамшедпура — рабочая лошадь независимой Индии.
+h80_tata_351	tata	LEGENDS	Tata 1210 (S 1210)	1964	truck	b7		Грузовик 1,5 т	Tata 1210 (S 1210) — модель марки 1964 года.
+h80_tata_352	tata	LEGENDS	Tata 407 (LCV)	1986	truck	b7		Грузовик 1,5 т	Лёгкий коммерческий автомобиль, вытеснил Eicher-Mitsubishi, CM Toyota, Swaraj Mazda, Allwyn-Nissan.
+h80_tata_353	tata	LEGENDS	Tata Sierra	1991	middle	b78		Обтекаемый седан	Первый местный пассажирский автомобиль (SUV), спроектированный и построенный в Индии целиком.
+h80_tata_354	tata	LEGENDS	Tata Estate	1992	middle	b78		Обтекаемый седан	Tata Estate — модель марки 1992 года.
+h80_tata_355	tata	LEGENDS	Tata Sumo	1994	middle	b78		Обтекаемый седан	Многоцелевая машина (MUV), названа по имени директора Сумант Мулгаокар.
+tt_indica	tata	LEGENDS	Indica	1998	people	b84	Tata Indica	Компактный хэтчбек девяностых	Tata Indica (декабрь 1998 года): первая легковая машина, целиком созданная в Индии.
+h80_tata_356	tata	LEGENDS	Tata Safari	1998	middle	b78		Обтекаемый седан	Первый индийский SUV (в источнике — «mid-size, 4WD»).
+h80_tata_357	tata	LEGENDS	Tata Indica	1998	middle	b78		Обтекаемый седан	Первая полностью индийская легковая машина; показана в Женеве 1998; рекламный лозунг «More car per car»; Индия — одна из 10 стран со своей машиной.
+faw_ca10	rao	LEGENDS	Цзефан	1956	truck	b8	Jiefang CA-30	Грузовик 3 т	«Цзефан» CA10 (июль 1956 года): четырёхтонный грузовик по образцу ЗИС-150 — его делали тридцать лет.
+faw_hongqi	rao	LEGENDS	Хунци	1958	lux	b32	Hongqi (marque)	Понтонный седан	«Хунци» — «Красное знамя» (1958): лимузин для руководителей страны.
+h80_rao_319	rao	LEGENDS	Dongfeng CA71	1958	middle	b32		Понтонный седан	Первая китайская легковая машина (прототип 12 мая 1958); шасси и мотор по Mercedes 190, кузов по Simca Vedette.
+h80_rao_321	rao	LEGENDS	Hongqi CA770	1965	lux	b33		Хардтоп — купе без средней стойки	Новый V8 по образцу Cadillac и 2-ступенчатый автомат.
+h80_rao_322	rao	LEGENDS	Jiefang CA141	1986	truck	b7		Грузовик 1,5 т	Смена 30-летней одномодельной линии; переоборудование без остановки производства.
+lb_350	lamborghini	LEGENDS	350 GT	1963	sport	b35	Lamborghini 350 GT	Спортивный родстер	Lamborghini 350 GT: первая машина марки — тише и удобнее Ferrari.
+lb_miura	lamborghini	LEGENDS	Miura	1966	sport	b73	Lamborghini Miura	Клиновидное купе	Lamborghini Miura (Женева, 1966): V12 поперёк за сиденьями — первый суперкар.
+h80_lamborghini_206	lamborghini	LEGENDS	Espada	1968	lux	b33		Хардтоп — купе без средней стойки	Самый быстрый четырёхместный в мире своего времени (245 км/ч).
+lb_countach	lamborghini	LEGENDS	Countach	1974	sport	b73	Lamborghini Countach	Клиновидное купе	Lamborghini Countach (1974): клин с дверями, открывающимися вверх, — плакат над кроватью целого поколения.
+h80_lamborghini_208	lamborghini	LEGENDS	LM002	1986	sport	b73		Клиновидное купе	Один из первых «супер-SUV»; происходит от военного проекта Cheetah.
+h80_lamborghini_209	lamborghini	LEGENDS	Diablo	1990	sport	b81		Суперкар из композитов	Преемник Countach; полный привод в версии VT (1993).
+hy_cortina	chung	LEGENDS	Hyundai Cortina	1968	people	b70	Ford Cortina	Компактный седан	Hyundai Cortina (ноябрь 1968 года): Ford Cortina, собранный в Ульсане.
+h80_chung_55	chung	LEGENDS	Hyundai Cortina	1968	middle	b33		Хардтоп — купе без средней стойки	Первая машина Hyundai (британский Ford Cortina Mk II по лицензии; 21% корейских деталей).
+hy_pony	chung	LEGENDS	Pony	1975	people	b72	Hyundai Pony	Хэтчбек	Hyundai Pony (1975): первая корейская модель — кузов Джуджаро, мотор Mitsubishi.
+hy_excel	chung	LEGENDS	Excel	1985	people	b72	Hyundai Excel	Хэтчбек	Hyundai Excel (1985): за первый год в Америке — 168 882 машины, рекорд для привозной марки.
+h80_chung_58	chung	LEGENDS	Sonata (1985)	1985	middle	b74		Большой седан с клеткой безопасности	Sonata (1985) — модель марки 1985 года.
+h80_chung_59	chung	LEGENDS	Grandeur	1986	lux	b74		Большой седан с клеткой безопасности	Grandeur — модель марки 1986 года.
+h80_chung_60	chung	LEGENDS	Scoupe (Alpha engine)	1990	sport	b81		Суперкар из композитов	Alpha — первый двигатель, созданный в Корее (проект с сентября 1983 при участии Ricardo; выпуск 1991; турбо-вариант — первый в Корее).
+h80_chung_61	chung	LEGENDS	Accent	1994	people	b84		Компактный хэтчбек девяностых	Accent — модель марки 1994 года.
+h80_chung_62	chung	LEGENDS	Santro (Atos)	1998	people	b84		Компактный хэтчбек девяностых	Первый автомобиль Hyundai в Индии, мировой дебют в Индии.
+h80_bettmann_21	bettmann	LEGENDS	Triumph No. 1 (с мотором Minerva)	1902	moto	mb0		Одиночка, седло	Первый мотоцикл Triumph — велосипед с бельгийским мотором Minerva; конструктор Mauritz Schulte; продано больше 500 в 1903.
+h80_bettmann_22	bettmann	LEGENDS	Triumph 1905 (первый собственный двигатель)	1905	moto	mb0		Одиночка, седло	Первый мотоцикл полностью собственной конструкции (Schulte, Hathaway); 5 штук в неделю.
+h80_bettmann_23	bettmann	LEGENDS	Triumph Model H «Trusty»	1915	moto	mb0		Одиночка, седло	Часто называют первым современным мотоциклом; снабжение британской и союзной армий (30 000 за войну).
+h80_bettmann_24	bettmann	LEGENDS	Triumph Ricardo (4-клапанный)	1921	sport	b3		Фаэтон	Четырёхклапанная головка Ricardo — новый стандарт для 500-кубовых мотоциклов (комиссия Triumph 1921).
+h80_bettmann_25	bettmann	LEGENDS	Triumph Super Seven	1928	people	b9		Дешёвый закрытый «коуч»	Первый успех Triumph в автомобилях; затем Super Eight.
+h80_bettmann_26	bettmann	LEGENDS	Triumph Speed Twin 5T	1937	moto	mb0		Одиночка, седло	Первый вертикальный твин, продававшийся массово; основа всех твинов Triumph до 1980-х; конструктор Edward Turner.
+h80_bettmann_27	bettmann	LEGENDS	Triumph Tiger 100 (T100)	1939	sport	b10		Родстер	Первая победа — Manx Grand Prix 1946 (Ernie Lyons); до 100 миль/ч.
+h80_bettmann_28	bettmann	LEGENDS	Triumph T120 Bonneville	1959	moto	mb0		Одиночка, седло	Самый продаваемый британский твин всех времён (по Triumph); два карбюратора Amal; название в честь солончака Bonneville.
+h80_bianchi_29	bianchi	LEGENDS	Bianchi моторизованный трицикл/квадрицикл (De Dion 2,25 HP)	1900	people	b1		Открытый двухместный	Первые моторизованные машины Бьянки; с 1897 — опыт с мотором на велосипеде.
+h80_bianchi_30	bianchi	LEGENDS	Bianchi C 75 (мотоцикл 500 cc)	1914	moto	mb0		Одиночка, седло	Большая серия, снабжала итальянскую армию в Первую мировую.
+h80_bianchi_31	bianchi	LEGENDS	Bianchi Tipo 15	1919	middle	b4		Закрытый седан	Bianchi Tipo 15 — модель марки 1919 года.
+h80_bianchi_32	bianchi	LEGENDS	Bianchi B2N «Freccia Celeste» (350 cc)	1925	moto	mb0		Одиночка, седло	Верхние клапаны с двойной штангой; Nuvolari гонял на Freccia Celeste 350 в 1924–27 (Bialbero).
+h80_bianchi_33	bianchi	LEGENDS	Bianchi P 175	1925	moto	mb0		Одиночка, седло	Закон от 2.12.1928 № 3179 уравнял налог на мотоциклы до 175 см³ с велосипедным.
+h80_bianchi_34	bianchi	LEGENDS	Bianchi Tipo 20	1925	middle	b5		Цельнометаллический седан	Bianchi Tipo 20 — модель марки 1925 года.
+h80_bianchi_35	bianchi	LEGENDS	Bianchi S4 / S5	1925	people	b9		Дешёвый закрытый «коуч»	«народная» модель; S5 1927–34, с 1931/32 мотор 1452–1500 см³.
+h80_bianchi_36	bianchi	LEGENDS	Bianchi S8	1930	lux	b5		Цельнометаллический седан	Bianchi S8 — модель марки 1930 года.
+h80_bianchi_37	bianchi	LEGENDS	Bianchi S9	1934	people	b9		Дешёвый закрытый «коуч»	Последняя крупносерийная Bianchi; конкурент Lancia Augusta и Aprilia.
+h80_bianchi_38	bianchi	LEGENDS	Autobianchi Bianchina (110 B)	1957	mini	b91		Лёгкий несущий кузов на четверых	Первая машина Autobianchi (Bianchi + Fiat + Pirelli); механика Fiat 500 (Dante Giacosa), кузов Luigi Rapi.
+h80_bianchi_39	bianchi	LEGENDS	Autobianchi A112	1969	mini	b75		Микроавтомобиль на четверых	Передний привод Fiat-группы; предшественник Fiat 127; заменила Bianchina.
+h80_dedion_76	dedion	LEGENDS	De Dion-Bouton одноцилиндровый мотор и трицикл (1895)	1895	moto	mb0		Одиночка, седло	Высокооборотный мотор (1500 об/мин при современниках 240–750); высоковольтное зажигание с прерывателем; поставлялся более чем 150 маркам.
+h80_dedion_77	dedion	LEGENDS	De Dion-Bouton Type D «Vis-à-vis»	1899	people	b1		Открытый двухместный	Первый серийный автомобиль «в большом числе»; мост De Dion (патент 1893), карданная передача, водяное охлаждение.
+h80_dedion_78	dedion	LEGENDS	De Dion-Bouton Populaire	1903	people	b1		Открытый двухместный	Мотор спереди; успех без прецедента, 27 версий.
+h80_dedion_79	dedion	LEGENDS	De Dion-Bouton Type S (двухцилиндровый)	1903	people	b1		Открытый двухместный	De Dion-Bouton Type S (двухцилиндровый) — модель марки 1903 года.
+h80_dedion_80	dedion	LEGENDS	De Dion-Bouton V8 (Type CJ)	1910	lux	b11		Лимузин с шофёрским местом	Первый успешно серийный V8 в мире (Турин, 1910); потом CN 3534 см3 (1912), 7,8 л и 14,7 л для США.
+h80_harley_135	harley	LEGENDS	Harley-Davidson первая серийная (Single)	1903	moto	mb0		Одиночка, седло	Первая серийная модель Harley-Davidson; F-head одноцилиндровый, разработан с Оле Эвинрудом.
+h80_harley_138	harley	LEGENDS	Model EL Knucklehead	1936	moto	mb0		Одиночка, седло	Первый верхнеклапанный (OHV) мотор Harley-Davidson, 61 cu in; архитектура всех будущих воздушных V-twin.
+h80_harley_139	harley	LEGENDS	Panhead (FL/EL, 1948)	1948	moto	mb0		Одиночка, седло	Алюминиевые головки, гидравлические толкатели; на 8 фунтов легче Knucklehead; с 1949 Hydra-Glide — первые гидравлические передние вилки.
+h80_harley_140	harley	LEGENDS	XL Sportster	1957	moto	mb0		Одиночка, седло	На базе K (1952) с верхними клапанами; в 1967 — электростартер; XR-750 (1970) на детюнингованном моторе Sportster.
+h80_harley_141	harley	LEGENDS	Harley-Davidson Sprint 250 (Model C, Aermacchi)	1961	moto	mb0		Одиночка, седло	Первая модель партнёрства с Aermacchi — горизонтальный одноцилиндровый OHV 250 cc; рама-хребет, переключение «1 вверх, 3 вниз»; в 1969 объём увеличен до 344–350
+h80_harley_142	harley	LEGENDS	FL Electra Glide	1965	moto	mb0		Одиночка, седло	Первый гражданский Harley-Davidson с электростартером; 1972 — первые гидравлические дисковые передние тормоза.
+h80_harley_143	harley	LEGENDS	FX Super Glide	1971	moto	mb0		Одиночка, седло	Первый «круизер» — раму и силовую часть FL с передней частью XL.
+h80_harley_144	harley	LEGENDS	Evolution (Softail), 1984	1984	moto	mb5		Обтекатель и сиденье-«ступенька»	Evolution V-twin — первый мотор Harley, спроектированный с помощью CAD; алюминиевые цилиндры и головки; первая модель Softail.
+h80_hendee_153	hendee	LEGENDS	Indian Single (1902)	1902	moto	mb0		Одиночка, седло	Ремённый привод, обтекаемый стиль; карбюратор Хедстрома (патент).
+h80_hendee_154	hendee	LEGENDS	Indian V-twin (1907)	1907	moto	mb0		Одиночка, седло	Первый американский серийный V-twin.
+h80_hendee_155	hendee	LEGENDS	Indian Scout	1920	moto	mb0		Одиночка, седло	Indian Scout — модель марки 1920 года.
+h80_hendee_156	hendee	LEGENDS	Indian Chief	1922	moto	mb0		Одиночка, седло	В 1940 — обтекатели крыльев («fender skirts»).
+h80_hendee_157	hendee	LEGENDS	Indian Ace	1927	moto	mb0		Одиночка, седло	Indian Ace — модель марки 1927 года.
+h80_hendee_158	hendee	LEGENDS	Indian 101 Scout	1928	moto	mb0		Одиночка, седло	Улучшенный Scout: сниженная посадка и больший наклон вилки — лучшая управляемость; Scout 45 ci (745 cc) с 1927.
+h80_hendee_159	hendee	LEGENDS	Indian Four (после 1930)	1928	moto	mb0		Одиночка, седло	1940 — большие юбочные крылья и плунжерная подвеска; 1941 — 16-дюймовые колёса; 1936–37 опыт с «перевёрнутыми» головками; 1937 два карбюратора; в 2006 марка США
+h80_hendee_160	hendee	LEGENDS	Indian Pony / Junior Scout («Thirty-Fifty»)	1933	moto	mb0		Одиночка, седло	Indian Pony / Junior Scout («Thirty-Fifty») — модель марки 1933 года.
+h80_hendee_161	hendee	LEGENDS	Indian Sport Scout	1934	sport	b10		Родстер	Лёгкая рама, алюминиевые головки цилиндров, улучшенная карбюрация; победа в первом Daytona 200 в 1937 (Ed Kretz).
+h80_hendee_162	hendee	LEGENDS	Indian Chief 1940 (юбочные крылья, подрессоренная рама)	1940	moto	mb0		Одиночка, седло	Большие юбочные крылья — фирменный знак; подрессоренная (plunger) задняя рама, лучше нерессорного Harley; в 1940 Indian продавала почти столько же, сколько Harl
+h80_hendee_163	hendee	LEGENDS	Indian 149 Arrow / 249 Scout (лёгкие)	1949	moto	mb0		Одиночка, седло	Попытка Ralph Rogers уйти в лёгкие мотоциклы; ненадёжность первой партии; 249 Scout — 440 cc двухцилиндровый.
+h80_hendee_164	hendee	LEGENDS	Indian Chief 1950 (80 ci, телескопические вилки)	1950	moto	mb0		Одиночка, седло	80 ci = 1300 cc, телескопические вилки; в 1949 Chief не выпускался; производство всех моделей прекращено в 1953.
+h80_janecek_192	janecek	LEGENDS	Jawa 500 OHV («Rumpál»)	1929	moto	mb0		Одиночка, седло	Лицензионный Wanderer 500 OHV (конструкция Алекса фон Новикова); карданный привод заднего колеса; название JAWA = JAneček + WAnderer.
+h80_janecek_193	janecek	LEGENDS	Jawa 175 Villiers	1932	moto	mb0		Одиночка, седло	«народный мотоцикл по народной цене» — в три раза дешевле конкурентов; сперва моторы Villiers и коробки Albion, потом по лицензии; штампованная рама.
+h80_janecek_194	janecek	LEGENDS	Jawa 700 (по лицензии DKW Meisterklasse)	1933	people	b9		Дешёвый закрытый «коуч»	Первый автомобиль Jawa; лицензия DKW Meisterklasse 701; кузова в Квасинах, сборка в Тынце-над-Сазавой.
+h80_janecek_195	janecek	LEGENDS	Jawa 350 SV	1934	moto	mb0		Одиночка, седло	Первый мотоцикл с мотором собственной конструкции (с Patchett); цепной привод.
+h80_janecek_196	janecek	LEGENDS	Jawa 250/350 Pérák (тип 11)	1946	moto	mb0		Одиночка, седло	Двухтактный; разработан тайно во время войны (Frei, Jozíf); задняя подвеска; серия стала одной из самых современных в мире.
+h80_janecek_197	janecek	LEGENDS	Jawa-ČZ 250/350 Kývačka (353/354)	1954	moto	mb0		Одиночка, седло	Маятниковая задняя вилка; экспорт в 112 (по jawamotorcycles.com — 120) стран; лицензионная сборка (Индия, и др.).
+h80_janecek_198	janecek	LEGENDS	Jawa 50 Pionýr	1955	moped	mb7		Мопед: лёгкая рама, мотор до 50 см³	Jawa 50 Pionýr — модель марки 1955 года.
+h80_janecek_199	janecek	LEGENDS	Jawa 350 2xOHC (гоночная, 1960)	1960	sport	b35		Спортивный родстер	Четырёхтактный двухцилиндровый OHC 347,6 см³ 36 кВт (49 PS) при 10 300; 1961 — Франтишек Штястны вице-чемпион мира.
+h80_meller_248	meller	LEGENDS	Дукс электрический омнибус (на 10 человек)	1902	bus	b14		Городской автобус	Электробус для доставки пассажиров от вокзала до гостиниц; рассчитан на 10 человек.
+h80_morris_260	morris	LEGENDS	Morris Oxford «Bullnose»	1913	people	b3		Фаэтон	Первая машина Morris; комплектная сборка из покупных узлов (мотор White & Poppe, оси Wrigley, колёса Sankey, кузов Raworth).
+h80_morris_261	morris	LEGENDS	Morris Cowley (Bullnose)	1915	people	b3		Фаэтон	Американские комплектующие (мотор Continental, коробка Detroit); серия цен-снижений 1921–1925: двухместник 465 → 162,5 фунта.
+h80_morris_262	morris	LEGENDS	Morris Minor (1928)	1928	people	b9		Дешёвый закрытый «коуч»	Первый четырёхколёсный автомобиль по цене 100 фунтов (по en.wikipedia); мотор OHC от Wolseley — основа MG Midget.
+h80_morris_263	morris	LEGENDS	Morris Eight	1934	people	b9		Дешёвый закрытый «коуч»	Series I — двухтонная окраска, ориентир на Ford Eight; в 1948 заменён Minor.
+h80_morris_264	morris	LEGENDS	Morris Minor MM (Issigonis)	1948	people	b9		Дешёвый закрытый «коуч»	Алек Иссигонис; торсионы, независимая передняя подвеска; первая британская машина с тиражом свыше миллиона.
+h80_morris_265	morris	LEGENDS	Morris Oxford III (серия 1956)	1956	middle	b32		Понтонный седан	Оснастка и конструкция проданы Hindustan Motors (1957) и стали Hindustan Ambassador.
+h80_wanderer_376	wanderer	LEGENDS	Wanderer Motorrad (первое, 1902)	1902	moto	mb0		Одиночка, седло	Wanderer Motorrad (первое, 1902) — модель марки 1902 года.
+h80_wanderer_377	wanderer	LEGENDS	Wanderer W1 5/12 PS «Puppchen»	1911	people	b3		Фаэтон	Первый серийный автомобиль Wanderer; двухместный тандем (сиденья одно за другим).
+h80_wanderer_378	wanderer	LEGENDS	Wanderer W10 (6/30 PS)	1926	people	b9		Дешёвый закрытый «коуч»	Левый руль, рычаг КП в центре, четырёхколёсные тормоза, сухое многодисковое сцепление, блок мотор-КП.
+h80_wanderer_379	wanderer	LEGENDS	Wanderer W11	1928	middle	b5		Цельнометаллический седан	Первый шестицилиндровый Wanderer, ориентир на американские образцы.
+h80_wanderer_380	wanderer	LEGENDS	Wanderer W25 K (Kompressor)	1936	sport	b10		Родстер	Алюминиевый 6-цил. Порше с компрессором Roots; соперник BMW 328.
+h80_wanderer_381	wanderer	LEGENDS	Wanderer W24	1937	people	b9		Дешёвый закрытый «коуч»	Wanderer W24 — модель марки 1937 года.
+h80_wanderer_382	wanderer	LEGENDS	Wanderer W23 / W26 (6-цил. 2651 см3)	1937	middle	b30		Обтекаемый седан	Wanderer W23 / W26 (6-цил. 2651 см3) — модель марки 1937 года.
+c_laub	de	LEGENDS_C	Лягушка	1924	people	b1	Opel 4 PS	Открытый двухместный	По мотивам зелёного Opel «Лаубфрош» (1924): первая немецкая машина с конвейера.
+c_horch8	de	LEGENDS_C	Восьмёрка	1927	lux	b11	Horch 8	Лимузин с шофёрским местом	По мотивам Horch 8: первая немецкая рядная «восьмёрка» для богатых покупателей.
+c_typea	fr	LEGENDS_C	Тип A	1919	people	b3	Citroën Type A	Фаэтон	По мотивам Citroën Type A (1919): первая европейская машина большой серии, продаётся готовой — с фарами и запаской.
+c_d8	fr	LEGENDS_C	D8	1929	lux	b11	Delage D8	Лимузин с шофёрским местом	По мотивам Delage D8: низкая элегантная «восьмёрка» лучших кузовщиков Парижа.
+c_seven	uk	LEGENDS_C	Семёрка	1922	people	b1	Austin 7	Открытый двухместный	По мотивам Austin Seven (1922): маленькая машина, которая посадила за руль всю Британию.
+c_3litre	uk	LEGENDS_C	3 литра	1921	sport	b3	Bentley 3 Litre	Фаэтон	По мотивам Bentley 3 Litre: победы в Ле-Мане 1924 и 1927.
+c_490	us	LEGENDS_C	Модель 490	1915	people	b3	Chevrolet Series 490	Фаэтон	По мотивам Chevrolet 490: цена на 490 долларов — прямой вызов «Модели T».
+c_bearcat	us	LEGENDS_C	Беркэт	1912	sport	b10	Stutz Bearcat	Родстер	По мотивам Stutz Bearcat: родстер для богатой молодёжи, мечта всей Америки 1910-х.
+c_lambda	it	LEGENDS_C	Лямбда	1922	middle	b3	Lancia Lambda	Фаэтон	По мотивам Lancia Lambda (1922): несущий кузов и независимая передняя подвеска — на десятилетия раньше других.
+c_rl	it	LEGENDS_C	РЛ	1922	sport	b10	Alfa Romeo RL	Родстер	По мотивам Alfa Romeo RL: Тарга Флорио 1923.
+c_rb24	ru	LEGENDS_C	С24	1909	middle	b3	x:ru-rb-c24-40	Фаэтон	По мотивам «Руссо-Балта» С24 (1909): прочный фаэтон Русско-Балтийского завода. В 1912 году Андрей Нагель на спортивном «Руссо-Балте» своим ходом дошёл из Петерб
+c_nami1	ru	LEGENDS_C	НАМИ-1	1927	people	b3	x:ru-nami-1	Фаэтон	По мотивам НАМИ-1 (1927): первая советская малолитражка — мотор воздушного охлаждения, хребтовая рама и высокий просвет для русских дорог.
+c_pv	se	LEGENDS_C	Маленький седан	1944	people	b34	Volvo PV444	Малый седан, 4 места	По мотивам Volvo PV444 (1944): маленький седан с несущим кузовом для шведских дорог.
+c_dat	jp	LEGENDS_C	Малолитражка	1932	people	b9	Datsun Type 11	Дешёвый закрытый «коуч»	По мотивам «Датсуна» (1932): маленькая машина для японских улиц.
+c_pop	cz	LEGENDS_C	Популяр	1934	people	b4	Škoda Popular	Закрытый седан	По мотивам «Шкоды Популяр» (1934): маленькая дешёвая машина на хребтовой раме.
