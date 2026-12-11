@@ -27,8 +27,16 @@ for _p in glob.glob(os.path.join(MED, 'img-pick*.json')):
     try: PICK.update(json.load(open(_p, encoding='utf-8')))
     except Exception as _e: print('img-pick', _p, _e)
 
+CHECK = {}
+for _p in glob.glob(os.path.join(MED, 'img-check*.json')):
+    try: CHECK.update(json.load(open(_p, encoding='utf-8')))
+    except Exception as _e: print('img-check', _p, _e)
+
 def img(x, where):
-    f = x.get('img') or PICK.get(clean(x.get('say') or x.get('line') or ''))
+    f = x.get('img')
+    if isinstance(f, str) and f.startswith('wiki:') and (CHECK.get(f) or {}).get('ok') is False:
+        REPORT.append(f'{where}: «{f}» — главное фото статьи не подходит ({(CHECK.get(f) or {}).get("why", "")}), убран'); f = None
+    f = f or PICK.get(clean(x.get('say') or x.get('line') or ''))
     if not f or not isinstance(f, str): return None
     if f.startswith('wiki:'): return f[5:]   # главная иллюстрация статьи Википедии (как у прежних кадров)
     f = re.sub(r'^(File|Файл):', '', f.strip()).replace('_', ' ')

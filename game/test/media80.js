@@ -35,6 +35,9 @@ require('./harness.js')(`{
    CK(!short.length,'11–15 кадров, около 60–100 секунд'+(short.length?' ('+short.slice(0,6).join('; ')+')':''));
    CK(!dups.length,'ни одна фраза не повторяется у разных героев'+(dups.length?' ('+dups.slice(0,3).map(x=>x[1]).join('; ')+')':''));
    CK(!noV.length,'каждая фраза клипа — в списке записей голоса (voice_lines.json)'+(noV.length?' (нет у: '+[...new Set(noV)].join(', ')+')':''));}
+  {const LEG=['ford08','chev21','vw45','toyota49','mini59','gt40','vaz66','honda58','bleriot09'],no=LEG.filter(id=>{const C=CLIP80['leg:'+id];return !C||!C.parts.situation.length||!C.parts.paths.length||!C.parts.ambition||clip80Frames(C).length<11;});
+   CK(!no.length,'легендарные сценарии (8.20): клип-бриф у 9 сценариев, которые не совпадают с героем по году'+(no.length?' (нет: '+no.join(', ')+')':''));
+   newGame('ford','us','Ф','normal');quiet();G.leg={id:'ford08'};CK(clip80Of(G)===CLIP80['leg:ford08'],'в сценарии — клип сценария по s.leg.id');delete G.leg;G.y0=1908;CK(clip80Of(G)===null,'исторический герой не в свой год без сценария — без клипа');}
   {newGame('volvo','se','Вольво','normal');quiet();const L=sagaList(G);
    CK(!clip80Want(G),'клип ждёт первую главу фильма (ролик старта)');
    sagaDone(L[0].id,0);const q=G.clip80&&G.clip80.seen||G.pending.some(p=>p.saga==='clip80');CK(q,'после первой главы — клип (в очереди фильма)');

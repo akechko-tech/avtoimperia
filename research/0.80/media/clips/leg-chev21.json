@@ -1,0 +1,129 @@
+{
+ "hero": "leg:chev21",
+ "y": 1921,
+ "m": 0,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "США, январь 1921 года. Кризис: склады General Motors забиты, акции упали с 27,6 до 13,25 доллара.",
+    "src": [
+     "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Ford в 1921 году продаёт около 900 тысяч машин, примерно 55–60% рынка; у GM — 193 тысячи, 12,7%.",
+    "src": [
+     "https://americanbusinesshistory.org/wp-content/uploads/2018/09/Automobile-Industry-History-Data.pdf",
+     "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Chevrolet в 1921 году — 61 717 машин, около 4% рынка США.",
+    "src": [
+     "https://americanbusinesshistory.org/wp-content/uploads/2018/09/Automobile-Industry-History-Data.pdf",
+     "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+    ],
+    "img": "wiki:Chevrolet Series 490",
+    "img_what": "Chevrolet 490 Touring, 1922",
+    "img_year": 1922
+   }
+  ],
+  "who": [
+   {
+    "say": "Уильям Дюрант создал GM; в конце 1920 года его отстранили от руководства.",
+    "src": [
+     "https://gazoo.com/feature/gazoo-museum/car-history/15/05/01_1",
+     "https://en.wikipedia.org/wiki/William_C._Durant"
+    ],
+    "img": "wiki:William C. Durant",
+    "img_what": "портрет Дюранта"
+   },
+   {
+    "say": "Альфред Слоун берётся за реформу GM: машины — по ценовым ступеням.",
+    "src": [
+     "https://gazoo.com/feature/gazoo-museum/car-history/15/05/01_1",
+     "https://blas.com/wp-content/uploads/2019/06/My-Years-With-General-Motors-by-Alfred-P.-Sloan.pdf"
+    ],
+    "img": "wiki:Alfred P. Sloan",
+    "img_what": "портрет Слоуна"
+   },
+   {
+    "say": "Марку основал в 1911 году гонщик Луи Шевроле; Chevrolet — главная дешёвая марка GM.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Louis_Chevrolet",
+     "https://blas.com/wp-content/uploads/2019/06/My-Years-With-General-Motors-by-Alfred-P.-Sloan.pdf"
+    ],
+    "img": "wiki:Louis Chevrolet",
+    "img_what": "Луи Шевроле, 1919",
+    "img_year": 1919
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Цены Chevrolet FB, Oakland и Olds почти совпадают: марки GM отнимают рынок друг у друга.",
+    "src": [
+     "https://blas.com/wp-content/uploads/2019/06/My-Years-With-General-Motors-by-Alfred-P.-Sloan.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Запасы GM выросли на 25% до 209 млн долларов; нужны деньги и порядок.",
+    "src": [
+     "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Лестница цен",
+    "say": "Машина на каждый кошелёк, без дублей между марками. Риск — Ford всё равно дешевле.",
+    "src": [
+     "https://blas.com/wp-content/uploads/2019/06/My-Years-With-General-Motors-by-Alfred-P.-Sloan.pdf",
+     "https://gazoo.com/feature/gazoo-museum/car-history/15/05/01_1"
+    ],
+    "img": null,
+    "hist": true
+   },
+   {
+    "t": "Цена вровень с Ford",
+    "say": "Сбить цену Chevrolet к Model T: рынок растёт, но прибыль с машины тоньше.",
+    "src": [
+     "https://www.hemmings.com/stories/americas-car-chevrolet"
+    ],
+    "img": null,
+    "alt": true
+   },
+   {
+    "t": "Медный воздушный",
+    "say": "Воздушное охлаждение: машина без воды, но в 1923 году проект провалится.",
+    "src": [
+     "https://www.hemmings.com/stories/americas-car-chevrolet"
+    ],
+    "img": "wiki:Chevrolet Series M Copper-Cooled",
+    "img_what": "Chevrolet с медным воздушным охлаждением",
+    "alt": true
+   }
+  ],
+  "ambition": {
+   "who": "Альфред Слоун",
+   "line": "Машина на каждый кошелёк и на каждую цель.",
+   "orig": "a car for every purse and purpose",
+   "when": "политика GM сформулирована в 1921 году; слова — из книги 1963 года",
+   "src": [
+    "https://blas.com/wp-content/uploads/2019/06/My-Years-With-General-Motors-by-Alfred-P.-Sloan.pdf",
+    "http://en.wikiquote.org/wiki/Alfred_P._Sloan"
+   ],
+   "img": "wiki:Alfred P. Sloan"
+  }
+ },
+ "not_found": [
+  [
+   "касса и штат Chevrolet на январь 1921",
+   "passport 03-chevrolet.json (не найдены)"
+  ]
+ ]
+}

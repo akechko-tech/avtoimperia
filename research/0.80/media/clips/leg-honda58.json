@@ -1,0 +1,120 @@
+{
+ "hero": "leg:honda58",
+ "y": 1958,
+ "m": 7,
+ "country": "jp",
+ "parts": {
+  "situation": [
+   {
+    "say": "Япония, август 1958 года. Super Cub C100 в продаже: 55 000 иен при стартовой зарплате около 8 500.",
+    "src": [
+     "https://global.honda/en/Cub/history/stories/vol3/p2.html"
+    ],
+    "img": "wiki:Honda Super Cub",
+    "img_what": "Honda Super Cub 1-го поколения, 1958",
+    "img_year": 1958
+   },
+   {
+    "say": "Мотоциклов в Японии — около 42 000 в месяц; соперники — скутеры Silver Pigeon и Rabbit.",
+    "src": [
+     "https://global.honda/en/newsroom/news/2002/c021217-eng.html",
+     "https://global.honda/jp/guide/history-digest/75years-history/chapter3/section1_1"
+    ],
+    "img": null
+   },
+   {
+    "say": "В США — около 60 000 мотоциклов в год, в основном свыше 500 см³: Harley-Davidson, Triumph, BSA.",
+    "src": [
+     "https://global.honda/en/about/history-digest/75years-history/chapter1/section1/page3.html",
+     "https://global.honda/en/Cub/history/stories/vol3/p2.html"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Соитиро Хонда — инженер, основал Honda Motor в 1948 году.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Soichiro_Honda"
+    ],
+    "img": "wiki:Soichiro Honda",
+    "img_what": "портрет Соитиро Хонды, 1964"
+   },
+   {
+    "say": "Такео Фудзисава — партнёр Хонды по финансам и сбыту.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Takeo_Fujisawa"
+    ],
+    "img": null
+   },
+   {
+    "say": "Super Cub: 49 см³, четырёхтактный мотор, центробежное сцепление; Фудзисава ждёт 30 000 в месяц.",
+    "src": [
+     "https://global.honda/en/newsroom/news/2002/c021217-eng.html",
+     "https://global.honda/en/Cub/history/stories/vol3/p2.html"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Завод в Судзуке ещё не работает: он начнёт в апреле 1960 года.",
+    "src": [
+     "https://global.honda/en/about/history-digest/75years-history/chapter1/section1/page3.html"
+    ],
+    "img": null
+   },
+   {
+    "say": "Для США нужен капитал: Минфин разрешит вывезти 250 000 долларов лишь в апреле 1959 года.",
+    "src": [
+     "https://global.honda/en/heritage/episodes/1959establishingamericanhonda.html"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Cub для Америки",
+    "say": "Выйти в США с лёгким мотоциклом: другой покупатель, но к 1961 году — 1 000 в месяц.",
+    "src": [
+     "https://global.honda/en/heritage/episodes/1959establishingamericanhonda.html"
+    ],
+    "img": null,
+    "hist": true
+   },
+   {
+    "t": "Только Япония",
+    "say": "Оставаться дома: спрос велик, но без вывоза потолок близко.",
+    "src": [
+     "https://global.honda/en/newsroom/news/2002/c021217-eng.html"
+    ],
+    "img": null,
+    "alt": true
+   },
+   {
+    "t": "Остров Мэн",
+    "say": "Гонки TT: имя марки и победы, но дорого; Honda дебютирует там в 1959 году.",
+    "src": [
+     "https://global.honda/en/about/history-digest/75years-history/chapter1/section1/page2.html"
+    ],
+    "img": null,
+    "alt": true
+   }
+  ],
+  "ambition": {
+   "say": "Хонда и Фудзисава ставили цель: Super Cub для всех, выход в США и победа на острове Мэн.",
+   "src": [
+    "https://global.honda/en/about/history-digest/75years-history/chapter1/section1/page2.html",
+    "https://global.honda/en/heritage/episodes/1959establishingamericanhonda.html",
+    "https://global.honda/en/newsroom/news/2002/c021217-eng.html"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "касса, штат Honda на август 1958",
+   "passport 23-honda.json (не найдены)"
+  ]
+ ]
+}

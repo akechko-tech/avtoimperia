@@ -1,0 +1,112 @@
+{
+ "hero": "leg:gt40",
+ "y": 1964,
+ "m": 3,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Апрель 1964 года. Переговоры Ford с Ferrari сорвались 22 мая 1963 года.",
+    "src": [
+     "https://corporate.ford.com/corporate/corporate/articles/history/ford-gt40-origins"
+    ],
+    "img": "wiki:Enzo Ferrari",
+    "img_what": "портрет Энцо Феррари, 1967"
+   },
+   {
+    "say": "Ford оценивал покупку Ferrari в 18 млн долларов; Феррари отверг контроль Ford над гоночным бюджетом.",
+    "src": [
+     "https://sportscardigest.com/cars/ford-gt40/",
+     "https://corporate.ford.com/corporate/corporate/articles/history/ford-gt40-origins"
+    ],
+    "img": null
+   },
+   {
+    "say": "GT40 показана в Нью-Йорке перед премьерой Mustang.",
+    "src": [
+     "https://corporate.ford.com/corporate/corporate/articles/history/ford-gt40-origins"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Генри Форд II, глава Ford, решает побить Ferrari в Ле-Мане.",
+    "src": [
+     "https://corporate.ford.com/corporate/corporate/articles/history/ford-gt40-origins",
+     "https://en.wikipedia.org/wiki/Henry_Ford_II"
+    ],
+    "img": "wiki:Henry Ford II",
+    "img_what": "Генри Форд II"
+   },
+   {
+    "say": "GT40 строят в Слау, Англия; помогают Kar Kraft и Holman-Moody.",
+    "src": [
+     "https://corporate.ford.com/corporate/corporate/articles/history/ford-gt40-origins",
+     "https://www.motorsportmagazine.com/archive/article/october-2004/48/american-evolution"
+    ],
+    "img": null
+   },
+   {
+    "say": "Мотор — алюминиевый V8 от Fairlane: 4,2 л, затем 4,7 л.",
+    "src": [
+     "https://corporate.ford.com/corporate/corporate/articles/history/ford-gt40-origins"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "На тестах в Ле-Мане Шлессер разбивает прототип: на скорости машина неустойчива.",
+    "src": [
+     "https://www.motorsportmagazine.com/archive/article/october-2004/48/american-evolution"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Отдать Шелби",
+    "say": "Передать программу Shelby American: опыт гонок, но контроль уходит.",
+    "src": [
+     "https://corporate.ford.com/corporate/corporate/articles/history/ford-gt40-origins"
+    ],
+    "img": "wiki:Carroll Shelby",
+    "hist": true
+   },
+   {
+    "t": "Семь литров",
+    "say": "Поставить 427 на 7 л: мощнее, но машину придётся долго доводить.",
+    "src": [
+     "https://corporate.ford.com/corporate/corporate/articles/history/ford-gt40-origins",
+     "https://www.motorsportmagazine.com/archive/article/october-2004/48/american-evolution"
+    ],
+    "img": null,
+    "alt": true
+   },
+   {
+    "t": "Дайтона и Себринг",
+    "say": "Целить в американские гонки: победы раньше, но Ле-Ман не взят.",
+    "src": [
+     "https://sportscardigest.com/cars/ford-gt40/"
+    ],
+    "img": null,
+    "alt": true
+   }
+  ],
+  "ambition": {
+   "say": "Генри Форд II хотел побить Ferrari в Ле-Мане. В 1966 году Ford займёт там первые три места.",
+   "src": [
+    "https://corporate.ford.com/corporate/corporate/articles/history/ford-gt40-origins",
+    "https://www.motorsportmagazine.com/archive/article/october-2004/48/american-evolution"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "бюджет программы GT40",
+   "passport 12-ford-gt40.json (не опубликован)"
+  ]
+ ]
+}
