@@ -93,7 +93,7 @@ function trialTest(s,mdId){const md=s.models.find(m=>m.id===mdId);if(!md||trTest
 // заказ за хороший итог испытаний: не меньше образца года — заказ тем больше, чем выше итог (и чем больше фирма); модель должна быть в серии
 function trOrder(s,md,q,v){if(!md||md.status!=='prod'||!(v>=1))return null;const t=mi(s),scale=(1+trTierOf(s)/10)*(q.c==='us'?1.8:1),k=Math.min(2.5,1+3*(v-1)),neb=q.k==='neb';
   const n=Math.max(Math.round((neb?15+25*Math.random():10+20*Math.random())*scale*k),Math.round((md.lastSold||0)*(neb?0.5:0.25)*k)),price=Math.round(refPrice(md,s)*1.05/10)*10;if(!(n>0))return null;
-  s.orders=s.orders||[];s.orders.push({id:'tr-'+q.k+'-'+md.id+'-'+t,md:md.id,n,left:n,price,due:t+8,who:neb?'Фермерские кооперативы Среднего Запада':`Военное министерство (${COUNTRIES[q.c].name})`,start:t});return {n,price};}
+  s.orders=s.orders||[];s.orders.push({id:'tr-'+q.k+'-'+md.id+'-'+t,md:md.id,n,left:n,price,due:t+8,who:neb?'Фермерские кооперативы Среднего Запада':(typeof milWho80==='function'?milWho80(q.c,t/12+1895):`Военное министерство (${COUNTRIES[q.c].name})`),start:t});return {n,price};}
 // прибавка к привлекательности за итог (она же — в trU): чтобы сказать игроку числом
 function trBonus(k,sc){return k==='neb'?(sc>=1?Math.min(0.35,0.1+0.5*(sc-1)):sc<0.8?-0.1:0):(sc>1?Math.min(0.3,0.6*(sc-1)):0);}
 function trBonusTxt(k,sc){const b=trBonus(k,sc);return b>0.005?`спрос ${k==='neb'?'фермеров':'армии'} выше примерно на ${Math.round((Math.exp(b)-1)*100)}%`:b<-0.005?'покупателей меньше':'';}
