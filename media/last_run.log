@@ -1,5 +1,5 @@
 == job voice80
-== job voice80 took 5215 s
+== job voice80 took 749 s
 == job publish
 publish: голос и музыка уходят в релизы отдельным шагом workflow (tools/media/publish.py)
 == job publish took 0 s
