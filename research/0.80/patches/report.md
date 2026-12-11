@@ -1,10 +1,11 @@
 # Отчёт apply_patches.py (сухой прогон на 66ca2a6, 11 декабря)
 
-Правок: 1279. Заполнено: 1221. Совпало: 51. Спорит: 7. Ошибок: 0.
+Правок: 1351. Заполнено: 1259. Совпало: 84. Спорит: 8. Ошибок: 0.
 
 | Файл правок | заполнено | совпало | спорит | ошибок |
 |---|---|---|---|---|
 | races-R1-distance.jsonl | 452 | 0 | 0 | 0 |
+| races-R2-R4-goldenera.jsonl | 38 | 33 | 1 | 0 |
 | races-R2-grandprix.jsonl | 260 | 9 | 0 | 0 |
 | races-R2-more.jsonl | 111 | 0 | 0 | 0 |
 | races-R4-start.jsonl | 22 | 0 | 0 | 0 |
@@ -14,6 +15,7 @@
 
 ## Спорит с тем, что уже стоит (не перезаписано, записано в conflict паспорта)
 
+- acerbo-1930 — venue.dist_km: стоит «250.0» / research-0.80, пачка 17: «255.0» (https://www.goldenera.fi/gp3009.htm)
 - shelsley-1907 — date.from: стоит «1907-07-14» / research-0.80, пачка 16: «1907-07-13» (https://www.goldenera.fi/hca6.htm)
 - shelsley-1907 — date.to: стоит «1907-07-14» / research-0.80, пачка 16: «1907-07-13» (https://www.goldenera.fi/hca6.htm)
 - shelsley-1921 — date.from: стоит «1921-09-10» / research-0.80, пачка 16: «1921-09-09» (https://www.goldenera.fi/hca6.htm)

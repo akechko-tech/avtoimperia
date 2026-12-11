@@ -1,0 +1,72 @@
+{"key": "ardennes-1902", "field": "date.from", "value": "1902-07-31", "src": "https://www.goldenera.fi/ard02.htm", "conf": "high", "batch": "17", "note": "goldenera, отчёт о гонке"}
+{"key": "ardennes-1902", "field": "date.to", "value": "1902-07-31", "src": "https://www.goldenera.fi/ard02.htm", "conf": "high", "batch": "17", "note": "goldenera, отчёт о гонке"}
+{"key": "ardennes-1902", "field": "venue.lap_km", "value": 85.4, "src": "https://www.goldenera.fi/ard02.htm", "conf": "high", "batch": "17", "note": "6 кругов по 85,4 км"}
+{"key": "ardennes-1902", "field": "venue.laps", "value": 6, "src": "https://www.goldenera.fi/ard02.htm", "conf": "high", "batch": "17", "note": "6 кругов по 85,4 км"}
+{"key": "ardennes-1902", "field": "venue.dist_km", "value": 512.4, "src": "https://www.goldenera.fi/ard02.htm", "conf": "high", "batch": "17", "note": "6 кругов по 85,4 км"}
+{"key": "ardennes-1903", "field": "venue.lap_km", "value": 85.34, "src": "http://www.dlg.speedfreaks.org/archive/gen/upto1903/1903.html", "conf": "high", "batch": "17", "note": "6 кругов по 85,34 км"}
+{"key": "ardennes-1903", "field": "venue.laps", "value": 6, "src": "http://www.dlg.speedfreaks.org/archive/gen/upto1903/1903.html", "conf": "high", "batch": "17", "note": "6 кругов по 85,34 км"}
+{"key": "ardennes-1903", "field": "venue.dist_km", "value": 512.05, "src": "http://www.dlg.speedfreaks.org/archive/gen/upto1903/1903.html", "conf": "high", "batch": "17", "note": "6 кругов по 85,34 км"}
+{"key": "ardennes-1904", "field": "date.from", "value": "1904-07-25", "src": "https://www.goldenera.fi/gpw1.htm", "conf": "high", "batch": "17", "note": "список победителей Гран-при 1895–1949"}
+{"key": "ardennes-1904", "field": "date.to", "value": "1904-07-25", "src": "https://www.goldenera.fi/gpw1.htm", "conf": "high", "batch": "17", "note": "список победителей Гран-при 1895–1949"}
+{"key": "ardennes-1905", "field": "date.from", "value": "1905-08-07", "src": "https://www.goldenera.fi/gpw1.htm", "conf": "high", "batch": "17", "note": "список победителей Гран-при 1895–1949"}
+{"key": "ardennes-1905", "field": "date.to", "value": "1905-08-07", "src": "https://www.goldenera.fi/gpw1.htm", "conf": "high", "batch": "17", "note": "список победителей Гран-при 1895–1949"}
+{"key": "ardennes-1905", "field": "venue.lap_km", "value": 118.251, "src": "http://www.dlg.speedfreaks.org/archive/gen/1905/1905.html", "conf": "high", "batch": "17", "note": "5 кругов по 118,251 км (удлинённый круг 1904–1905 годов)"}
+{"key": "ardennes-1905", "field": "venue.laps", "value": 5, "src": "http://www.dlg.speedfreaks.org/archive/gen/1905/1905.html", "conf": "high", "batch": "17", "note": "5 кругов по 118,251 км (удлинённый круг 1904–1905 годов)"}
+{"key": "ardennes-1905", "field": "venue.dist_km", "value": 591.255, "src": "http://www.dlg.speedfreaks.org/archive/gen/1905/1905.html", "conf": "high", "batch": "17", "note": "5 кругов по 118,251 км (удлинённый круг 1904–1905 годов)"}
+{"key": "ardennes-1906", "field": "venue.lap_km", "value": 86.1, "src": "https://en.wikipedia.org/wiki/1906_Circuit_des_Ardennes", "conf": "medium", "batch": "17", "note": "7 кругов по 53,5 мили (86,1 км) — статья о гонке; итог пересчитан"}
+{"key": "ardennes-1906", "field": "venue.laps", "value": 7, "src": "https://en.wikipedia.org/wiki/1906_Circuit_des_Ardennes", "conf": "medium", "batch": "17", "note": "7 кругов по 53,5 мили (86,1 км) — статья о гонке; итог пересчитан"}
+{"key": "ardennes-1906", "field": "venue.dist_km", "value": 602.7, "src": "https://en.wikipedia.org/wiki/1906_Circuit_des_Ardennes", "conf": "medium", "batch": "17", "note": "7 кругов по 53,5 мили (86,1 км) — статья о гонке; итог пересчитан"}
+{"key": "ardennes-1907", "field": "date.from", "value": "1907-07-27", "src": "https://www.goldenera.fi/gpw1.htm", "conf": "high", "batch": "17", "note": "гонка по формуле Гран-при; 25 июля — отдельная гонка по формуле Кайзерпрайс"}
+{"key": "ardennes-1907", "field": "date.to", "value": "1907-07-27", "src": "https://www.goldenera.fi/gpw1.htm", "conf": "high", "batch": "17", "note": "гонка по формуле Гран-при; 25 июля — отдельная гонка по формуле Кайзерпрайс"}
+{"key": "acerbo-1925", "field": "date.from", "value": "1925-06-21", "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "список Гран-при 1918–1940"}
+{"key": "acerbo-1925", "field": "date.to", "value": "1925-06-21", "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "список Гран-при 1918–1940"}
+{"key": "acerbo-1925", "field": "venue.lap_km", "value": 25.5, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "20 кругов, 510 км"}
+{"key": "acerbo-1925", "field": "venue.laps", "value": 20, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "20 кругов, 510 км"}
+{"key": "acerbo-1925", "field": "venue.dist_km", "value": 510.0, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "20 кругов, 510 км"}
+{"key": "acerbo-1926", "field": "date.from", "value": "1926-08-07", "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "список Гран-при 1918–1940"}
+{"key": "acerbo-1926", "field": "date.to", "value": "1926-08-07", "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "список Гран-при 1918–1940"}
+{"key": "acerbo-1926", "field": "venue.lap_km", "value": 25.5, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "20 кругов, 510 км"}
+{"key": "acerbo-1926", "field": "venue.laps", "value": 20, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "20 кругов, 510 км"}
+{"key": "acerbo-1926", "field": "venue.dist_km", "value": 510.0, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "20 кругов, 510 км"}
+{"key": "acerbo-1927", "field": "date.from", "value": "1927-08-06", "src": "https://www.goldenera.fi/gp2707.htm", "conf": "high", "batch": "17", "note": "goldenera, отчёт"}
+{"key": "acerbo-1927", "field": "date.to", "value": "1927-08-06", "src": "https://www.goldenera.fi/gp2707.htm", "conf": "high", "batch": "17", "note": "goldenera, отчёт"}
+{"key": "acerbo-1927", "field": "venue.lap_km", "value": 25.5, "src": "https://www.goldenera.fi/gp2707.htm", "conf": "high", "batch": "17", "note": "свыше 1100 см³: 20 кругов по 25,5 км; класс 1100 см³ — 16 кругов"}
+{"key": "acerbo-1927", "field": "venue.laps", "value": 20, "src": "https://www.goldenera.fi/gp2707.htm", "conf": "high", "batch": "17", "note": "свыше 1100 см³: 20 кругов по 25,5 км; класс 1100 см³ — 16 кругов"}
+{"key": "acerbo-1927", "field": "venue.dist_km", "value": 510.0, "src": "https://www.goldenera.fi/gp2707.htm", "conf": "high", "batch": "17", "note": "свыше 1100 см³: 20 кругов по 25,5 км; класс 1100 см³ — 16 кругов"}
+{"key": "acerbo-1927", "field": "start.type", "value": "grid", "src": "https://www.goldenera.fi/gp2707.htm", "conf": "medium", "batch": "17", "note": "в отчёте — расстановка на решётке"}
+{"key": "acerbo-1928", "field": "date.from", "value": "1928-08-04", "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "список Гран-при 1918–1940"}
+{"key": "acerbo-1928", "field": "date.to", "value": "1928-08-04", "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "список Гран-при 1918–1940"}
+{"key": "acerbo-1928", "field": "venue.lap_km", "value": 25.5, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "20 кругов, 510 км"}
+{"key": "acerbo-1928", "field": "venue.laps", "value": 20, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "20 кругов, 510 км"}
+{"key": "acerbo-1928", "field": "venue.dist_km", "value": 510.0, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "17", "note": "20 кругов, 510 км"}
+{"key": "acerbo-1930", "field": "date.from", "value": "1930-08-17", "src": "https://www.goldenera.fi/gp3009.htm", "conf": "high", "batch": "17", "note": "goldenera, отчёт"}
+{"key": "acerbo-1930", "field": "date.to", "value": "1930-08-17", "src": "https://www.goldenera.fi/gp3009.htm", "conf": "high", "batch": "17", "note": "goldenera, отчёт"}
+{"key": "acerbo-1930", "field": "venue.lap_km", "value": 25.5, "src": "https://www.goldenera.fi/gp3009.htm", "conf": "high", "batch": "17", "note": "класс свыше 1100 см³: 10 кругов по 25,5 км"}
+{"key": "acerbo-1930", "field": "venue.laps", "value": 10, "src": "https://www.goldenera.fi/gp3009.htm", "conf": "high", "batch": "17", "note": "класс свыше 1100 см³: 10 кругов по 25,5 км"}
+{"key": "acerbo-1930", "field": "venue.dist_km", "value": 255.0, "src": "https://www.goldenera.fi/gp3009.htm", "conf": "high", "batch": "17", "note": "класс свыше 1100 см³: 10 кругов по 25,5 км"}
+{"key": "acerbo-1930", "field": "start.type", "value": "grid", "src": "http://goldenera.fi/gp3009.htm", "conf": "high", "batch": "17", "note": "20 машин на решётке в порядке номеров"}
+{"key": "acerbo-1939", "field": "date.from", "value": "1939-08-13", "src": "https://it.wikipedia.org/wiki/Coppa_Acerbo_1939", "conf": "high", "batch": "17", "note": "карточка статьи"}
+{"key": "acerbo-1939", "field": "date.to", "value": "1939-08-13", "src": "https://it.wikipedia.org/wiki/Coppa_Acerbo_1939", "conf": "high", "batch": "17", "note": "карточка статьи"}
+{"key": "acerbo-1939", "field": "venue.lap_km", "value": 25.8, "src": "https://it.wikipedia.org/wiki/Coppa_Acerbo_1939", "conf": "high", "batch": "17", "note": "14 кругов по 25,8 км"}
+{"key": "acerbo-1939", "field": "venue.laps", "value": 14, "src": "https://it.wikipedia.org/wiki/Coppa_Acerbo_1939", "conf": "high", "batch": "17", "note": "14 кругов по 25,8 км"}
+{"key": "acerbo-1939", "field": "venue.dist_km", "value": 361.2, "src": "https://it.wikipedia.org/wiki/Coppa_Acerbo_1939", "conf": "high", "batch": "17", "note": "14 кругов по 25,8 км"}
+{"key": "eifel-1927", "field": "date.from", "value": "1927-06-19", "src": "https://www.nordschleife1927.de/rennsport/eifelrennen", "conf": "medium", "batch": "17", "note": "автомобильная гонка в воскресенье 19 июня (уик-энд 17–19 июня)"}
+{"key": "eifel-1927", "field": "date.to", "value": "1927-06-19", "src": "https://www.nordschleife1927.de/rennsport/eifelrennen", "conf": "medium", "batch": "17", "note": "автомобильная гонка в воскресенье 19 июня (уик-энд 17–19 июня)"}
+{"key": "eifel-1928", "field": "date.from", "value": "1928-05-28", "src": "https://www.nordschleife1927.de/rennsport/eifelrennen", "conf": "high", "batch": "17", "note": "список Эйфельреннен"}
+{"key": "eifel-1928", "field": "date.to", "value": "1928-05-28", "src": "https://www.nordschleife1927.de/rennsport/eifelrennen", "conf": "high", "batch": "17", "note": "список Эйфельреннен"}
+{"key": "eifel-1929", "field": "date.from", "value": "1929-05-24", "src": "https://www.nordschleife1927.de/rennsport/eifelrennen", "conf": "medium", "batch": "17", "note": "уик-энд 24–26 мая"}
+{"key": "eifel-1929", "field": "date.to", "value": "1929-05-26", "src": "https://www.nordschleife1927.de/rennsport/eifelrennen", "conf": "medium", "batch": "17", "note": "уик-энд 24–26 мая"}
+{"key": "eifel-1927", "field": "format", "value": "circuit", "src": "https://en.wikipedia.org/wiki/Eifelrennen", "conf": "high", "batch": "17", "note": "с 1927 года — на Нюрбургринге (1928–1931 — Южная петля)"}
+{"key": "eifel-1928", "field": "format", "value": "circuit", "src": "https://en.wikipedia.org/wiki/Eifelrennen", "conf": "high", "batch": "17", "note": "с 1927 года — на Нюрбургринге (1928–1931 — Южная петля)"}
+{"key": "eifel-1929", "field": "format", "value": "circuit", "src": "https://en.wikipedia.org/wiki/Eifelrennen", "conf": "high", "batch": "17", "note": "с 1927 года — на Нюрбургринге (1928–1931 — Южная петля)"}
+{"key": "targa-1938", "field": "date.from", "value": "1938-05-22", "src": "https://www.goldenera.fi/gp3803.htm", "conf": "high", "batch": "17", "note": "goldenera"}
+{"key": "targa-1938", "field": "date.to", "value": "1938-05-22", "src": "https://www.goldenera.fi/gp3803.htm", "conf": "high", "batch": "17", "note": "goldenera"}
+{"key": "targa-1938", "field": "venue.lap_km", "value": 5.718, "src": "https://www.goldenera.fi/gp3803.htm", "conf": "high", "batch": "17", "note": "вуатюретки 1500 см³, парк Фаворита: 30 кругов по 5,718 км"}
+{"key": "targa-1938", "field": "venue.laps", "value": 30, "src": "https://www.goldenera.fi/gp3803.htm", "conf": "high", "batch": "17", "note": "вуатюретки 1500 см³, парк Фаворита: 30 кругов по 5,718 км"}
+{"key": "targa-1938", "field": "venue.dist_km", "value": 171.6, "src": "https://www.goldenera.fi/gp3803.htm", "conf": "high", "batch": "17", "note": "вуатюретки 1500 см³, парк Фаворита: 30 кругов по 5,718 км"}
+{"key": "targa-1940", "field": "date.from", "value": "1940-05-23", "src": "https://www.goldenera.fi/gp401.htm", "conf": "high", "batch": "17", "note": "goldenera"}
+{"key": "targa-1940", "field": "date.to", "value": "1940-05-23", "src": "https://www.goldenera.fi/gp401.htm", "conf": "high", "batch": "17", "note": "goldenera"}
+{"key": "targa-1940", "field": "venue.lap_km", "value": 5.7, "src": "https://www.goldenera.fi/gp401.htm", "conf": "high", "batch": "17", "note": "вуатюретки, парк Фаворита: 40 кругов по 5,7 км"}
+{"key": "targa-1940", "field": "venue.laps", "value": 40, "src": "https://www.goldenera.fi/gp401.htm", "conf": "high", "batch": "17", "note": "вуатюретки, парк Фаворита: 40 кругов по 5,7 км"}
+{"key": "targa-1940", "field": "venue.dist_km", "value": 228.0, "src": "https://www.goldenera.fi/gp401.htm", "conf": "high", "batch": "17", "note": "вуатюретки, парк Фаворита: 40 кругов по 5,7 км"}
+{"key": "daytona24-1970", "field": "start.type", "value": "grid", "src": "https://en.wikipedia.org/wiki/24_hours_of_Daytona", "conf": "high", "batch": "17", "note": "1970 — стоячий старт, гонщики уже пристёгнуты в машинах; с 1971 года — с ходу"}
