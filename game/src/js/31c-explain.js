@@ -81,6 +81,7 @@ function xCharData(md,s,k){const y=s.y,C=classCompare(md,s,s.country),A=xSide(md
   else{out.rows=xCharRows(k,A,R);xWeights(out.rows);let tot=out.rows.reduce((a,r)=>a*r.f,1);
     if(LC&&LC[k]){tot*=LC[k];out.extra.push({l:'Легенда марки',f:LC[k],ta:xk(LC[k]),tr:'—'});}
     out.tot=tot;}
+  if(k==='rel'&&typeof outsrcK==='function'){const ok=outsrcK(md,s,'rel');if(ok!==1){out.tot*=ok;out.extra.push({l:'Приёмка узлов поставщиков',f:ok,ta:xk(ok),tr:'—'});}}   // 0.80 (8.19, п. 6): «шведский аутсорсинг»
   // предел сравнения (×0,25…×4) и сверка с расчётом игры: «прочее» — если разбор разошёлся с формулой
   const by=C.by[k],cl=clamp(out.tot,0.25,4);if(Math.abs(cl/out.tot-1)>1e-9)out.extra.push({l:'Предел сравнения',f:cl/out.tot,ta:xk(cl/out.tot),tr:''});
   const rest=by/cl;if(Math.abs(rest-1)>0.002){out.extra.push({l:X_REST,f:rest,ta:xk(rest),tr:'',rest:1});xRestNote('черта '+k,md,rest);}
@@ -164,7 +165,7 @@ function xCostData(md,s){const p=parts(md),tc=s.tech||{},mo=isMoto(md),L=[];let 
   const D=[];let c=base;
   if(tc.foundry){const d=partCost(p.e,s)*0.18;c-=d;D.push({l:'Своя литейка',s:'мотор −18%',v:-d});}
   if(tc.press&&!isTruck(md)){const d=partCost(p.b,s)*0.15;c-=d;D.push({l:'Кузовной пресс',s:'кузов −15%',v:-d});}
-  const M=[],vol=modelVol(md),mul=(l,f,sub)=>{if(Math.abs(f-1)>0.004)M.push({l,s:sub||'',f});return f;};
+  const M=[],vol=typeof outsrcVol==='function'?outsrcVol(md,s):modelVol(md),/* 0.80: поставщики «Вольво» считают по своей серии */mul=(l,f,sub)=>{if(Math.abs(f-1)>0.004)M.push({l,s:sub||'',f});return f;};
   const K=mul('Объём',volFactor(vol,s),`≈ ${fmtD(vol)} в месяц: ${volFactor(vol,s)>1?'мало — поставщики берут дороже':'скидка поставщиков'}`)*mul('Опыт',learn(md),`сделано ${fmtN(md.made||0)}`)*mul('Основатель',bn('matCost'))*mul('Малая серия массового класса',typeof scale60==='function'?scale60(md,s):1,'с 1946 года: меньше 20 тысяч в месяц — детали дороже')
     *mul('Перебои поставок',s.supplyNow||1)*mul('Цены на сталь',worldMat(s))*mul('Легенда',md.legend?legendK(md,'cost'):1)*mul('Свои поставщики',typeof supK==='function'?supK(s):1);
   const mat=Math.max(10,c*K),h=hoursPerCar(md,s),hw=hoursPerWorker(s),wg=wageNow(s),lab=h/hw*wg,uc=unitCost(md,s),rest=uc-(mat+lab);if(Math.abs(rest)>=1&&Math.abs(rest)>uc*0.002)xRestNote('себестоимость',md,uc/Math.max(1,mat+lab));

@@ -100,7 +100,7 @@ function showGain80(s){const c0=s.showFx&&Object.keys(s.showFx).sort((a,b)=>s.sh
     if(add)h=h.replace(/(<\/section>\s*)$/,add+'$1');}catch(e){errQuiet(e);}return h;};}
 // ---------- сборка вкладки ----------
 MK9.map['sec-mkw80']=1;MK9.map['fc-anti80']=1;MK9.net['fc-anti80']='h';MK9.net['fc-cprice80']=1;
-{const f0=vMarket;vMarket=function(){const s=G;let h=f0.apply(this,arguments);try{if(subOn(s)){const c=mk9C(s);h=(typeof antiCardHTML80==='function'&&(c==='world'||c===s.country)?antiCardHTML80(s):'')+(c==='world'?mkWorldHTML80(s):cPriceHTML80(s,c))+h;
+{const f0=vMarket;vMarket=function(){const s=G;let h=f0.apply(this,arguments);try{if(subOn(s)&&!s.plan80){const c=mk9C(s);h=(typeof antiCardHTML80==='function'&&(c==='world'||c===s.country)?antiCardHTML80(s):'')+(c==='world'?mkWorldHTML80(s):cPriceHTML80(s,c))+h;
       h=h.replace('Оптимальная сеть ·','Оптимальная сеть везде ·').replace('Максимальное покрытие ·','Максимальное покрытие везде ·');}}catch(e){errQuiet(e);}return h;};}
 // после отрисовки: наценка страны — в карточке цены (не дублируем в сети); конкуренты и выставки — вниз, свёрнутыми
 {const f0=subApply;subApply=function(s){const r=f0.apply(this,arguments);try{if(tab!=='market'||!subOn(s))return r;const V=document.getElementById('view');if(!V)return r;

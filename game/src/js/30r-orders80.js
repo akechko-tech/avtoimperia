@@ -9,7 +9,7 @@
 function ordNew80(s,o){return !o.ok80&&mi(s)-(o.start!=null?o.start:mi(s))<=1;}
 function ordRisk80(s,o){const md=(s.models||[]).find(m=>m.id===o.md),left=o.due-mi(s);if(!md||left>2||o.left<=0)return false;return o.left>(md.stock||0)+(md.lastMade||0)*Math.max(0,left-1)*0.5;}
 function ordWho80(o){return String(o.who||'Заказчик');}
-function ordersCard80(s){const L=(s.orders||[]).filter(o=>o.left>0);if(!L.length||s.mode==='racer')return '';const pl=!!s.plan80;
+function ordersCard80(s){const L=(s.orders||[]).filter(o=>o.left>0);if(!L.length||s.mode==='racer'||s.plan80)return '';const pl=!!s.plan80;
   return `<section class="card" id="fc-orders80"><div class="row"><span class="label">📜 Заказы</span><span class="small muted">${L.length} · сдано в прошлом месяце ${fmtN((s.last&&(s.last.ordN||0)+(s.last.mordN||0))||0)}</span></div>
     ${L.map((o,i)=>{const md=(s.models||[]).find(m=>m.id===o.md),done=o.n-o.left,nw=ordNew80(s,o),risk=ordRisk80(s,o),k=s.orders.indexOf(o),due=o.due;
       return `<div class="plan-row" style="margin-top:8px"><div class="row"><div><h3>${nw?'<span class="pill warn">новый</span> ':''}${esc(ordWho80(o))}</h3><p class="small muted">«${esc(md?md.name:'?')}» · ${fmtN(o.n)} шт. по ${money(o.price)} · до ${MONTHS[(due%12+12)%12].toLowerCase()} ${1895+Math.floor(due/12)}${o.rush80?' · <b>вперёд дилеров</b>':''}</p></div><span class="num">${fmtN(done)}/${fmtN(o.n)}</span></div>

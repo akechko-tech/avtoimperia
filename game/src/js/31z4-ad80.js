@@ -21,7 +21,7 @@ function adEff80(s){if(!s||!s.models)return null;const key=mi(s)+'|'+(s.models||
 function adTarget80(s){const p=adPol80(s);if(p==='own')return null;const E=adEff80(s);if(!E)return null;return p==='max'?E.max:E.eff;}
 function adTick80(s){const t=adTarget80(s);if(t!=null)s.ad=t;}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length&&s.mode!=='racer')adTick80(s);}catch(e){errQuiet(e);}return r;};}
-function adCardHTML80(s){if(!s||s.mode==='racer')return '';const p=adPol80(s),E=adEff80(s),R=adRef(s),sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x)));
+function adCardHTML80(s){if(!s||s.mode==='racer'||s.plan80)return '';const p=adPol80(s),E=adEff80(s),R=adRef(s),sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x)));
   if(DIF().simple&&helperOn(s))return '';
   const chip=(k,lab,sub)=>`<button class="chip ${p===k?'on':''}" data-act="adPol80" data-v="${k}">${lab}<small>${sub}</small></button>`;
   const line=E?`<p class="small" style="margin-top:6px">Сейчас ${money(s.ad||0)} в месяц${E.cur?` — продажи ≈ ${fmtD(E.cur.cars)}`:''}. Эффективная — <b>${money(E.eff)}</b>${E.cur&&Math.abs(E.eff-(s.ad||0))>R*0.05?` (прибыль марки ${sg(E.effV-E.cur.v)} в месяц к нынешней)`:''}; максимальная — ${money(E.max)}.</p>`:'';
