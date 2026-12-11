@@ -96,7 +96,7 @@ FREE = {
        'D6 - - D6 D6 - D6 - D6 - B5 - A5 - . . | D5 - D5 E5 F#5 - A5 - F#5 - E5 - D5 - . .',
    ch='D G D A7 D G D A7 D D'),
 }
-EXTRA = [('jp', 1910, 'jp_ryukoka', 'Фонари Асакусы')]
+EXTRA = [('jp', 1910, 'jp_ryukoka', 'Фонари Асакусы'), ('se', 1900, 'se_hambo', 'Свадьба в Мура'), ('se', 1910, 'se_hambo', 'Ярмарка в Упсале'), ('in', 1900, 'in_ghazal', 'Сумерки в Лакхнау')]
 
 def main():
     out = {}; R = random.Random(80)
