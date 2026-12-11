@@ -9999,10 +9999,10 @@ TECH.qc.max=(TECH.qc.max||TECH.qc.lv.length)+1;
 TECH.qc.lv.push({y:1963,name:'Кружки качества и статистический контроль',def:0.008,F:150000,v:200,hist:[1962,'японские заводы']});
 TECH.lean={name:'Бережливое производство',max:2,lv:[
     {y:1964,name:'«Точно вовремя»: детали приходят к сборке без склада',hrs:0.94,mat:0.97,F:200000,v:300,need:{line:2},hist:[1963,'Toyota (канбан)']},
-    {y:1985,name:'Гибкий конвейер и команды рабочих',hrs:0.93,F:600000,v:600,hist:[1984,'Toyota и General Motors (NUMMI)']}],
+    {y:1985,name:'Гибкий конвейер и команды рабочих',hrs:0.93,F:600000,v:600,hist:[1974,'Volvo, Кальмар (сборка бригадами на тележках вместо конвейера)']}],
   desc:'Деталь делают тогда, когда она нужна следующему участку: меньше запасов и брака. Любой рабочий может остановить конвейер, чтобы дефект не ушёл дальше.'};
 TECH.cad={name:'Вычислительная техника',max:2,lv:[
-    {y:1966,name:'ЭВМ считает раскрой, запасы и план',mat:0.98,hrs:0.98,F:300000,v:200,hist:[1964,'General Motors и IBM']},
+    {y:1966,name:'ЭВМ считает раскрой, запасы и план',mat:0.98,hrs:0.98,F:300000,v:200,hist:[1964,'Black & Decker (система MRP Джозефа Орлицки из IBM)']},
     {y:1983,name:'Станки с ЧПУ в одной сети с КБ',hrs:0.95,F:900000,v:500,hist:[1981,'Dassault (CATIA)']}],
   desc:'Сначала машина считает то, что считали конторы; потом чертёж из КБ уходит прямо на станок.'};
 TECH_ORDER.splice(TECH_ORDER.indexOf('auto')+1,0,'lean','cad');
@@ -16985,7 +16985,7 @@ function patPrice(s,x){const left=Math.max(1,(patUntil(x)-mi(s))/12);return Math
 // узел истории, сделанный в КБ раньше своего года, — патент ваш
 function patCanClaim(s,x){return !!(patKof(x.id)!=='b'&&s.rd&&s.rd.early&&s.rd.early.includes(x.id)&&x.y>s.y&&!(s.pat&&s.pat.me&&s.pat.me[x.id]));}
 function patClaim(s,id){const x=patPart(id),c=ownPatCost(s);if(!x||!patCanClaim(s,x)||noPay(s,c))return false;const P=patInit(s);s.cash-=c;P.me[id]={t:mi(s),until:mi(s)+PAT_Y*12,mode:'open',first:1,acc:0};
-  addLog(`Патент на «${x.name}» ваш: вы сделали узел на ${x.y-s.y} ${plural(x.y-s.y,'год','года','лет')} раньше отрасли. Патент действует ${PAT_Y} лет (${money(c)}).`,'good');return true;}
+  addLog(`Патент на «${patNm80(s,x)}» ваш: вы сделали узел на ${x.y-s.y} ${plural(x.y-s.y,'год','года','лет')} раньше отрасли. Патент действует ${PAT_Y} лет (${money(c)}).`,'good');return true;}
 function patBuy(s,id){const x=patPart(id);if(!x)return false;const H=patHolder(s,x);if(!H||!H.anon||!patForSale(x))return false;const c=patPrice(s,x);if(noPay(s,c))return false;const P=patInit(s);s.cash-=c;
   P.me[id]={t:mi(s),until:patUntil(x),mode:'open',bought:c,acc:0};addLog(`Куплен патент на «${x.name}» за ${money(c)}: узел вам дешевле на ${Math.round(PAT_ROY*100)} %, отрасль платит отчисления вам — до ${1895+Math.floor(patUntil(x)/12)} года.`,'good');return true;}
 function patMode(s,id){const m=s.pat&&s.pat.me&&s.pat.me[id];if(!m)return;m.mode=m.mode==='open'?'closed':'open';}
@@ -17057,10 +17057,10 @@ function patCardHTML(s){const P=patInit(s),t=mi(s),yEnd=u=>1895+Math.floor(u/12)
   const fn=P.fn.filter(N=>t<N.until);
   const sum=[`ваших ${mine.length}`,inc>0?`отчисления ${money(Math.round(inc))} в месяц`:'',TD.claim.length?`можно взять ${TD.claim.length}`:'',TD.due.length?`долг нарушителей — ${TD.due.length}`:'',sale.length?`продаётся ${Math.min(4,sale.length)}`:'',fn.length?`узлов соперников ${fn.length}`:''].filter(Boolean).join(' · ');
   const todo=[];
-  TD.claim.forEach(x=>todo.push(`<div class="row small" style="margin-top:6px;gap:6px;align-items:center"><span style="flex:1"><b>${esc(x.name)}</b> — вы первые: в истории с ${x.y} года</span><button class="btn sm primary" data-act="patClaim" data-k="${x.id}" ${noPay(s,ownPatCost(s))?'disabled':''} ${crAttr(s,ownPatCost(s))}>Запатентовать · ${money(ownPatCost(s))}</button></div>`));
+  TD.claim.forEach(x=>todo.push(`<div class="row small" style="margin-top:6px;gap:6px;align-items:center"><span style="flex:1"><b>${esc(patNm80(s,x))}</b> — вы первые: в истории с ${x.y} года</span><button class="btn sm primary" data-act="patClaim" data-k="${x.id}" ${noPay(s,ownPatCost(s))?'disabled':''} ${crAttr(s,ownPatCost(s))}>Запатентовать · ${money(ownPatCost(s))}</button></div>`));
   TD.due.forEach(([x,m])=>todo.push(`<div class="row small" style="margin-top:6px;gap:6px;align-items:center;flex-wrap:wrap"><span style="flex:1"><b>${esc(x.name)}</b> — ставят без спроса, накопилось ${money(Math.round(m.acc))}</span><button class="btn sm primary" data-act="patAsk" data-k="${x.id}">Потребовать</button><button class="btn sm" data-act="patSue" data-k="${x.id}">В суд · втрое, через год</button></div>`));
   const all=isOpen('patall',false),rowsM=(all?mine:mine.slice(0,PAT_ROWS)).map(([x,m])=>{const i=patIncome(s,x),suit=P.suits.some(q=>q.id===x.id);
-    return `<div class="row small" style="margin-top:4px;gap:6px;align-items:center"><span style="flex:1">${esc(x.name)} <span class="muted">· до ${yEnd(m.until)} · ${m.mode==='open'?(i>0?money(Math.round(i))+' в мес.':'отрасль пока не ставит'):'не делитесь'}${suit?' · иск в суде':''}</span></span><button class="linkbtn small" data-act="patMode" data-k="${x.id}">${m.mode==='open'?'не делиться':'делиться'}</button></div>`;}).join('');
+    return `<div class="row small" style="margin-top:4px;gap:6px;align-items:center"><span style="flex:1">${esc(m.first?patNm80(s,x):x.name)} <span class="muted">· до ${yEnd(m.until)} · ${m.mode==='open'?(i>0?money(Math.round(i))+' в мес.':'отрасль пока не ставит'):'не делитесь'}${suit?' · иск в суде':''}</span></span><button class="linkbtn small" data-act="patMode" data-k="${x.id}">${m.mode==='open'?'не делиться':'делиться'}</button></div>`;}).join('');
   const rowsS=sale.slice(0,4).map(([x,i])=>{const c=patPrice(s,x);return `<div class="row small" style="margin-top:4px;gap:6px;align-items:center"><span style="flex:1">${esc(x.name)} <span class="muted">· до ${yEnd(patUntil(x))} · ${used.has(x.id)?'стоит на ваших машинах · ':''}${money(Math.round(i))} в мес. (оценка игры)</span></span><button class="btn sm" data-act="patBuy" data-k="${x.id}" ${noPay(s,c)?'disabled':''} ${crAttr(s,c)}>Купить · ${money(c)}</button></div>`;}).join('');
   const rowsF=fn.slice().reverse().sort((a,b)=>(patNodeMine(s,b)?1:0)-(patNodeMine(s,a)?1:0)).slice(0,6).map(N=>{/* сначала те, что уже стоят у вас, потом новые */const x=patNodeMine(s,N),f=x&&x.f61;return `<div class="row small" style="margin-top:4px;gap:6px;align-items:center"><span style="flex:1">${esc(N.x.name)} <span class="muted">· ${esc(N.firm)} · ${N.share?'делится':'не делится'} · до ${yEnd(N.until)}${f?(f.how==='lic'?' · у вас по лицензии':f.free?' · патент недействителен, узел ваш':` · у вас без лицензии, долг ${money(Math.round(f.acc||0))}${f.court?', дело в суде':''}`):''}</span></span>${x?'':N.share?`<button class="btn sm" data-act="patLic" data-k="${N.id}">Лицензия · ${money(patLicFee(s))}</button>`:`<button class="btn sm" data-act="patCopy" data-k="${N.id}">Скопировать · ${money(ownPatCost(s)*2)}</button>`}</div>`;}).join('');
   const body=`<p class="small muted" style="margin-top:6px">Узел первые ${PAT_Y} лет под патентом; отчисления держателю (${Math.round(PAT_ROY*100)} % цены узла) уже в его цене. Патент у того, кто первый. Чей патент на узел и что с ним можно сделать — в конструкторе модели, под выбранным узлом.</p>
@@ -30260,6 +30260,17 @@ function profFixHTML80(k){const P=PIONEERS[k],sg=P&&P.b&&P.b.seg;if(!sg)return '
 /* 0.80, 8.23 п. 5: соперник подписан легковой моделью, а объём у него грузовой (Nissan 1949 — 70 % грузовики, Toyota — 90 %):
    в таблице соперников к модели — доля грузовиков в его выпуске этого года, когда их половина и больше. */
 function compTruckTag80(cp){try{const t=(cp&&cp.mix&&cp.mix.truck)||0;return t>=0.5&&t<1?` · грузовики ${Math.round(t*100)} % выпуска`:'';}catch(_){return '';}}
+/* 0.80, 8.47 п. 8: свой узел — под своим именем. КБ игрока сделало узел раньше истории и взяло патент, а узел назывался
+   по марке, которая сделала его в истории («Ford Kent, 4 цил. 1,5 л, 60 л.с.» у «Тоёды» в 1960 году). Теперь у своего патента —
+   вид узла и марка игрока, характеристики после запятой и в скобках — чей это узел в истории. */
+const PAT_BRANDS80=['Ford','Mercedes-Benz','Mercedes','Benz','Daimler','Chevrolet','Chrysler','Dodge','Plymouth','Pontiac','Buick','Cadillac','Oldsmobile','Lincoln','Packard','Studebaker','Hudson','Nash','GM','General Motors','Toyota','Nissan','Datsun','Honda','Mazda','Mitsubishi','Subaru','Isuzu','BMW','Volkswagen','VW','Porsche','Audi','NSU','Opel','Fiat','Lancia','Alfa Romeo','Ferrari','Maserati','Renault','Peugeot','Citroën','Panhard','Bugatti','Jaguar','Rolls-Royce','Bentley','Austin','Morris','Rover','Triumph','Volvo','Saab','Scania','Hyundai','Kia','Tata','Lamborghini','Bosch','Dunlop','Michelin','Goodyear','Firestone','Pirelli','Continental','ZF','Borg-Warner','Hydra-Matic','Duesenberg','Hispano-Suiza','Lotus','Cosworth','Coventry Climax','BRM'];
+function patNm80(s,x){try{const nm=String(x.name||''),own=String(s.company||'').replace(/[«»"]/g,'').trim();
+    const b=PAT_BRANDS80.filter(t=>nm.indexOf(t)===0&&!/[A-Za-zА-Яа-я]/.test(nm.charAt(t.length)||' ')).sort((a,c)=>c.length-a.length)[0];
+    let hb='';try{hb=((typeof heroBrand==='function'&&heroBrand(s.pioneer))||{}).n||'';}catch(_){}const wk=((PIONEERS[s.pioneer]||{}).wiki)||'';
+    if(!b||(own&&own.indexOf(b)===0)||hb.indexOf(b)===0||wk.indexOf(b)>=0)return nm;   // своя марка героя (Форд — Ford) — имя прежнее
+    let k=null;for(const c in OWN_CAT)if((OWN_CAT[c].arr()||[]).some(q=>q.id===x.id)){k=c;break;}
+    const kind=k?OWN_CAT[k].n:'Узел',i=nm.indexOf(','),spec=i>0?nm.slice(i+1).trim():'';
+    return `${kind} «${own||'вашей марки'}»${spec?', '+spec:''} (в истории — ${nm}, ${x.y})`;}catch(e){return x&&x.name||'';}}
 
 /* ================= MAIN MENU ================= */
 const GAME_VER='0.77';

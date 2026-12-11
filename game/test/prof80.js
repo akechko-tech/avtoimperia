@@ -14,4 +14,6 @@ require('./harness.js')(`{let ok=0,bad=0;const CK=(c,n)=>{if(c)ok++;else{bad++;c
   s.hold=[];startFundsMonth(s);CK(PB().seg.lux===0.85&&s.log.some(l=>/вернулся/.test(l.text)),'продали марку — вычет вернулся');
   newGame('lamborghini','it','','normal','');CK(PB().seg.people<1,'Ламборгини: народный — минус');
   newGame('honda','jp','','normal','');G.y=1949;COMP_CLK=1949;const ni=COMPS.jp.find(c=>c.n==='Nissan');CK(/грузовики 70/.test(compTruckTag80(ni)),'8.23 п. 5: Nissan 1949 — «грузовики 70 % выпуска»: '+compTruckTag80(ni));
+  {const g=G;g.company='Тоёда';const e=ENGINES.find(x=>/^Ford Kent/.test(x.name)),n=e?patNm80(g,e):'нет Ford Kent';CK(n.indexOf('Мотор «Тоёда», ')===0&&n.indexOf('в истории — Ford Kent')>0,'8.47 п. 8: свой патент — «'+n+'»');
+   g.company='Форд Мотор';g.pioneer='ford';CK(patNm80(g,e)===e.name,'у Форда свой мотор — под прежним именем');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));}`);

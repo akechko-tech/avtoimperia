@@ -22,3 +22,14 @@ function profFixHTML80(k){const P=PIONEERS[k],sg=P&&P.b&&P.b.seg;if(!sg)return '
 /* 0.80, 8.23 п. 5: соперник подписан легковой моделью, а объём у него грузовой (Nissan 1949 — 70 % грузовики, Toyota — 90 %):
    в таблице соперников к модели — доля грузовиков в его выпуске этого года, когда их половина и больше. */
 function compTruckTag80(cp){try{const t=(cp&&cp.mix&&cp.mix.truck)||0;return t>=0.5&&t<1?` · грузовики ${Math.round(t*100)} % выпуска`:'';}catch(_){return '';}}
+/* 0.80, 8.47 п. 8: свой узел — под своим именем. КБ игрока сделало узел раньше истории и взяло патент, а узел назывался
+   по марке, которая сделала его в истории («Ford Kent, 4 цил. 1,5 л, 60 л.с.» у «Тоёды» в 1960 году). Теперь у своего патента —
+   вид узла и марка игрока, характеристики после запятой и в скобках — чей это узел в истории. */
+const PAT_BRANDS80=['Ford','Mercedes-Benz','Mercedes','Benz','Daimler','Chevrolet','Chrysler','Dodge','Plymouth','Pontiac','Buick','Cadillac','Oldsmobile','Lincoln','Packard','Studebaker','Hudson','Nash','GM','General Motors','Toyota','Nissan','Datsun','Honda','Mazda','Mitsubishi','Subaru','Isuzu','BMW','Volkswagen','VW','Porsche','Audi','NSU','Opel','Fiat','Lancia','Alfa Romeo','Ferrari','Maserati','Renault','Peugeot','Citroën','Panhard','Bugatti','Jaguar','Rolls-Royce','Bentley','Austin','Morris','Rover','Triumph','Volvo','Saab','Scania','Hyundai','Kia','Tata','Lamborghini','Bosch','Dunlop','Michelin','Goodyear','Firestone','Pirelli','Continental','ZF','Borg-Warner','Hydra-Matic','Duesenberg','Hispano-Suiza','Lotus','Cosworth','Coventry Climax','BRM'];
+function patNm80(s,x){try{const nm=String(x.name||''),own=String(s.company||'').replace(/[«»"]/g,'').trim();
+    const b=PAT_BRANDS80.filter(t=>nm.indexOf(t)===0&&!/[A-Za-zА-Яа-я]/.test(nm.charAt(t.length)||' ')).sort((a,c)=>c.length-a.length)[0];
+    let hb='';try{hb=((typeof heroBrand==='function'&&heroBrand(s.pioneer))||{}).n||'';}catch(_){}const wk=((PIONEERS[s.pioneer]||{}).wiki)||'';
+    if(!b||(own&&own.indexOf(b)===0)||hb.indexOf(b)===0||wk.indexOf(b)>=0)return nm;   // своя марка героя (Форд — Ford) — имя прежнее
+    let k=null;for(const c in OWN_CAT)if((OWN_CAT[c].arr()||[]).some(q=>q.id===x.id)){k=c;break;}
+    const kind=k?OWN_CAT[k].n:'Узел',i=nm.indexOf(','),spec=i>0?nm.slice(i+1).trim():'';
+    return `${kind} «${own||'вашей марки'}»${spec?', '+spec:''} (в истории — ${nm}, ${x.y})`;}catch(e){return x&&x.name||'';}}
