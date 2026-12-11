@@ -25,7 +25,7 @@ function flCraft(md,y,o){o=o||{};const st=airStats(md,y),A=st.A,P=A.P,gr=air3dGe
     ctl:{sx:0,sy:0,rd:0,thr:0,brk:0},brakes:['g3','g5','g6'].includes(P.g.id),ovs:0,starts:0,pm:Math.max(40,st.roll*1.5)*Math.PI/180,tractor:!(P.f.id==='fp'||P.f.id==='fc'),
     tau:0.08+Math.min(0.22,A.W/20000),kA:o.kA||4.6,trimK:o.trimK===undefined?1.4:o.trimK,lvlK:o.lvlK===undefined?1.1:o.lvlK,
     name:md.name,dist:0,air:0,t:0,rnd:o.rnd||Math.random,ai:o.ai||null,team:o.team||0,id:o.id||0,dif:o.dif||flDif()};
-  ac.thMax=gr.gp>0.05?gr.gp:0.14;ac.burn=A.hpN*A.P.e.sfc/3600;ac.haz=-Math.log(clamp(st.rel,0.2,0.9999))/3600;return ac;}
+  ac.heli=!!P.f.heli;ac.thMax=gr.gp>0.05?gr.gp:0.2;/* 0.80: носовое колесо — поворот на отрыв до 11° (было 8°: тяжёлым машинам не хватало угла, и они бежали по полю километры) */ac.flapAuto=st.A&&['fa','ff','fh','fj','fsw','fjl','fwb','fsst','f4g'].includes(P.f.id)&&y>=1935;ac.burn=A.hpN*A.P.e.sfc/3600;ac.haz=-Math.log(clamp(st.rel,0.2,0.9999))/3600;return ac;}
 // высота центра тяжести над землёй на колёсах при угле тангажа th (хвост на земле — при th = gp)
 function flHcg(ac,th){const g=ac.gr,c=Math.cos(th),s=Math.sin(th);return Math.max(g.gearY*c-g.wheelZ*s,g.skidY*c-g.skidZ*s);}
 // поставить: на землю (gnd) — по курсу hdg; в воздух — на высоте и скорости
@@ -45,7 +45,7 @@ function flBank(ac){return Math.atan2(-ac.rt[1],ac.up[1]);}
 function flHdg(ac){return Math.atan2(ac.fw[0],ac.fw[2]);}
 function flPitch(ac){return Math.asin(clamp(ac.fw[1],-1,1));}
 /* ---------- шаг физики ---------- */
-function flStep(ac,dt){if(ac.crash)return;const W=flW(),A=ac.A,c=ac.ctl,D=ac.dif||FLY_DIF0,h=Math.max(0,ac.p[1]),gH=Math.max(W.H(ac.p[0],ac.p[2]),0),agl=ac.p[1]-gH,rho=RHO0*airSig(h)*(FL.wx?FL.wx.sig:1),S=A.S,m=ac.m;ac.t+=dt;/* 0.39: плотность — ещё и по температуре дня */
+function flStep(ac,dt){if(ac.crash)return;if(ac.heli){flHeli80(ac,dt);return;}/* 0.80, блок 10 (ТЗ 4.15): вертолёт — свой расчёт */const W=flW(),A=ac.A,c=ac.ctl,D=ac.dif||FLY_DIF0,h=Math.max(0,ac.p[1]),gH=Math.max(W.H(ac.p[0],ac.p[2]),0),agl=ac.p[1]-gH,rho=RHO0*airSig(h)*(FL.wx?FL.wx.sig:1),S=A.S,m=ac.m;ac.t+=dt;/* 0.39: плотность — ещё и по температуре дня */
   // мотор: газ — с запаздыванием; повреждён — тянет хуже; кончился бензин или отказал — стоит
   const run=ac.eng.run&&ac.fuel>0;ac.thr+=(clamp(c.thr,0,1)-ac.thr)*Math.min(1,dt*2.2);
   const pw=run?ac.thr*(1-ac.dmg.eng*0.75):0;
@@ -54,11 +54,11 @@ function flStep(ac,dt){if(ac.crash)return;const W=flW(),A=ac.A,c=ac.ctl,D=ac.dif
   const u=d3(va,ac.fw),vn=d3(va,ac.up),vr=d3(va,ac.rt);
   const al=V>0.5?Math.atan2(-vn,u):0,be=V>0.5?Math.asin(clamp(vr/V,-1,1)):0;ac.al=al;ac.be=be;
   const qd=0.5*rho*V*V,vh=V>0.3?[va[0]/V,va[1]/V,va[2]/V]:ac.fw;
-  const CL=flCL(ac,al)*(1-ac.dmg.wing*0.45),sw=clamp((Math.abs(al)-ac.as+0.02)/0.15,0,1);
+  const flp=flFlap80(ac,V,agl),CL=flCL(ac,al)*(1-ac.dmg.wing*0.45)*(1+flp)/* 0.80: закрылки — вручную (43l2-arms80.js) или сами на взлёте и посадке */,sw=clamp((Math.abs(al)-ac.as+0.02)/0.15,0,1);
   // подушка у земли: индуктивное сопротивление меньше, когда до земли меньше размаха
   const gb=Math.max(0.5,agl)/ac.gr.span,ge=gb<1?(16*gb*gb)/(1+16*gb*gb):1;
   // винт на малом газу «мельница» — тормозит (крутое планирование без мотора)
-  const CD=A.cd0*(typeof airMachK==='function'?airMachK(A,V,rho):1)*(1+ac.dmg.wing*0.6+ac.dmg.tail*0.3)+CL*CL/(Math.PI*A.ar*A.e)*ge+1.25*Math.pow(Math.sin(al),2)*sw+0.5*Math.pow(Math.sin(be),2)+(pw<0.2?ac.gr.propA*0.22*(1-pw/0.2)/S:0);
+  const CD=A.cd0*(typeof airMachK==='function'?airMachK(A,V,rho):1)*(1+ac.dmg.wing*0.6+ac.dmg.tail*0.3)+CL*CL/(Math.PI*A.ar*A.e)*ge+1.25*Math.pow(Math.sin(al),2)*sw+0.5*Math.pow(Math.sin(be),2)+(pw<0.2?ac.gr.propA*0.22*(1-pw/0.2)/S:0)+(ac.cdX||0)+flp*0.06/* 0.80: тормозные щитки и закрылки */;
   let ld=v3x(vh,ac.rt);const ll=l3(ld)||1;ld=[ld[0]/ll,ld[1]/ll,ld[2]/ll];
   const T=pw>0?airThrust(A,Math.max(0,u),h,pw)*(FL.wx?FL.wx.sig:1):0;
   const Lf=qd*S*CL,Df=qd*S*CD,Yf=-qd*S*0.25*Math.sin(be);
@@ -176,7 +176,7 @@ function flGround(ac,dt,F,Lf,ld,Df,T,pw,qd,V){const c=ac.ctl,m=ac.m,s=flSurf(ac.
   if(!water)ac.wa=((ac.wa||0)+vg*dt/Math.max(0.2,ac.gr.wheelR||0.35))%6.2832;/* 0.39: колёса крутятся по путевой скорости */
   const N=Math.max(0,m*FLG-Lf*ld[1]);
   // сопротивление качению: трава, пашня, вода (горб у глиссирования), полозья
-  let mu=ac.rail?0.35:s.k==='field'?0.11:0.07;if(ac.gr.gp>0.05)mu+=0.06*clamp(ac.th/ac.gr.gp,0,1)*(1+0.8*clamp(c.sy,0,1));/* костыль на хвосте пашет землю, ручка на себя — глубже */
+  let mu=ac.rail?0.35:s.k==='field'?0.11:flOnRw80(ac.p[0],ac.p[2])?0.03:0.07;/* 0.80, блок 10: по бетонной полосе — 0,03 (трава — 0,07) */const skid={g1:1,g2:1,g3:0.5}[ac.P.g.id]||0;if(ac.gr.gp>0.05&&skid)mu+=0.06*skid*clamp(ac.th/ac.gr.gp,0,1)*(1+0.8*clamp(c.sy,0,1));/* костыль пашет землю (у хвостового колеса — нет) *//* костыль на хвосте пашет землю, ручка на себя — глубже */
   if(ac.brakes&&c.brk>0&&!water)mu+=0.28*clamp(c.brk,0,1)*(FL.wx&&FL.wx.rain>0.3?0.6:1);/* 0.39: колёсные тормоза (шасси 1925 года); по мокрой траве хуже */
   if(FL.wx&&FL.wx.rain>0.3&&!water)mu*=0.8;/* мокрое поле — пробег длиннее */if(water){const r=V/Math.max(5,ac.Vs);mu=0.045+0.09*Math.exp(-Math.pow((r-0.5)/0.28,2));}
   if(ac.rail&&ac.cat>0){ac.cat-=vg*dt;T+=m*FLG*0.55;mu=0.02;}
@@ -198,7 +198,7 @@ function flGround(ac,dt,F,Lf,ld,Df,T,pw,qd,V){const c=ac.ctl,m=ac.m,s=flSurf(ac.
   const ob=flW().obst(ac.p[0],ac.p[1],ac.p[2],ac.gr.span*0.35);if(ob){flCrash(ac,ob);return;}
   if(ac.th<-0.08&&nv>5){flCrash(ac,'скапотировал — нос в землю');return;}
   // отрыв
-  const al=ac.th,CL=flCL(ac,al),Lv=qd*ac.A.S*CL*Math.cos(al);
+  const al=ac.th,CL=flCL(ac,al)*(1+flFlap80(ac,V,0)),Lv=qd*ac.A.S*CL*Math.cos(al);
   if(Lv>m*FLG*1.01&&nv>ac.Vs*0.8){ac.gnd=0;ac.lift=(ac.lift||0)+1;ac.liftT=ac.t;flSetGnd(ac,hdg,ac.th,s2.y);ac.v[1]=0.4;ac.p[1]+=0.05;
     const q=0.5*RHO0*airSig(ac.p[1])*V*V;ac.tr=clamp(ac.a0+m*FLG/Math.max(1,q*ac.A.S*ac.CLa),ac.an,ac.as-0.02);return;}
   flSetGnd(ac,hdg,ac.th,s2.y);}
@@ -277,3 +277,30 @@ function flKinStep(k,dt){const P=k.wp;if(!P||!P.length)return;const t=P[k.i];con
 // оси соперника для отрисовки
 function flKinAxes(k){const s=Math.sin(k.psi),c=Math.cos(k.psi),cp=Math.cos(k.pit),sp=Math.sin(k.pit),fw=[s*cp,sp,c*cp],rt0=[c,0,-s],up0=v3x(fw,rt0),cb=Math.cos(k.phi),sb=Math.sin(k.phi);
   const up=[up0[0]*cb+rt0[0]*sb,up0[1]*cb+rt0[1]*sb,up0[2]*cb+rt0[2]*sb],rt=v3x(up,fw);return {fw,up,rt:v3n(rt)};}
+
+// 0.80, блок 10 (ТЗ 8.13): закрылки — выпущены вручную (кнопка «Закрылки»), а у машин с закрылками (монопланы с 1935 года) лётчик выпускает
+// их на взлёте и посадке сам: у земли и на малой скорости — четверть прибавки подъёмной силы. Полоса — бетон, а не трава (FW.rw80 — 49j-air3d.js)
+function flFlap80(ac,V,agl){if(ac.flapK>0)return ac.flapK;return ac.flapAuto&&V<ac.Vs*1.5&&agl<300?0.25:0;}
+function flOnRw80(x,z){if(FL.rwSim80)return true;const R=typeof FW!=='undefined'&&FW&&FW.rw80;if(!R)return false;for(const r of R)if(Math.abs(x-r.x)<r.hw&&Math.abs(z-r.z)<r.hl)return true;return false;}
+
+/* ---------- 0.80, блок 10 (ТЗ 4.15): ПОЛЁТ НА ВЕРТОЛЁТЕ ----------
+   Было: «Полёт на вертолёте пока не показывается — только расчёт». Стало — простой расчёт вертолёта:
+   газ — общий шаг (тяга несущего винта вверх по оси машины; висение — когда тяга равна весу, запас тяги — 35 %, оценка);
+   ручка наклоняет винт: от себя — нос вниз и вперёд, вбок — крен и разворот; педали (Q/E) — поворот на месте;
+   сопротивление — так, чтобы с ручкой от себя до упора выйти на наибольшую скорость машины (её расчёт — 105h-air.js);
+   на землю — мягко: снижение медленнее 3 м/с и скорость меньше 10 м/с — посадка, иначе — авария. Вертолёт садится где угодно. */
+function flHeli80(ac,dt){const W=flW(),m=ac.m,c=ac.ctl,gy=Math.max(W.H(ac.p[0],ac.p[2]),0),run=ac.eng.run&&ac.fuel>0;ac.t+=dt;
+  ac.thr+=(clamp(c.thr,0,1)-ac.thr)*Math.min(1,dt*1.8);const pw=run?ac.thr*(1-ac.dmg.eng*0.75):0;
+  ac.hp80=ac.hp80||{p:0,r:0,y:flHdg(ac)};const H=ac.hp80,vmax=Math.max(20,ac.st.v/3.6);
+  // наклон диска за ручкой: тангаж до 25°, крен до 35°; поворот — педалями и креном на скорости
+  const pT=-clamp(c.sy,-1,1)*0.44,rT=clamp(c.sx,-1,1)*0.6;H.p+=(pT-H.p)*Math.min(1,dt*2.4);H.r+=(rT-H.r)*Math.min(1,dt*2.6);
+  const Vh=Math.hypot(ac.v[0],ac.v[2]);H.y+=(c.rd*0.9+Math.sin(H.r)*Math.min(1,Vh/15)*0.7)*dt*(ac.gnd?0:1);
+  const cy=Math.cos(H.y),sy=Math.sin(H.y),cp=Math.cos(H.p),sp=Math.sin(H.p),cr=Math.cos(H.r),sr=Math.sin(H.r);
+  const fw0=[sy,0,cy],rt0=[cy,0,-sy];ac.fw=v3n([fw0[0]*cp,-sp,fw0[2]*cp]);ac.up=v3n([fw0[0]*sp*cr+rt0[0]*(-sr),cp*cr,fw0[2]*sp*cr+rt0[2]*(-sr)]);ac.rt=v3x(ac.up,ac.fw);
+  const T=pw*1.35*m*FLG,kD=1.35*m*FLG*Math.sin(0.44)/(vmax*vmax);
+  const F=[ac.up[0]*T-ac.v[0]*Math.hypot(...ac.v)*kD,ac.up[1]*T-m*FLG-ac.v[1]*Math.abs(ac.v[1])*kD*4,ac.up[2]*T-ac.v[2]*Math.hypot(...ac.v)*kD];
+  if(ac.gnd){if(F[1]<=0){ac.v=[0,0,0];ac.p[1]=gy+flHcg(ac,0);flBurn(ac,dt,pw,run);ac.V=0;ac.Vg=0;return;}ac.gnd=0;ac.lift=(ac.lift||0)+1;ac.liftT=ac.t;}
+  for(let i=0;i<3;i++)ac.v[i]+=F[i]/m*dt;for(let i=0;i<3;i++)ac.p[i]+=ac.v[i]*dt;ac.V=Math.hypot(...ac.v);ac.Vg=ac.V;ac.dist+=Vh*dt;ac.stall=0;ac.n=T/(m*FLG);ac.T=T;
+  const h0=gy+flHcg(ac,0);if(ac.p[1]<=h0){const hard=ac.v[1]<-3||Vh>10||Math.abs(H.r)>0.35;ac.p[1]=h0;if(hard){flCrash(ac,ac.v[1]<-3?'вертолёт ударился о землю':'вертолёт опрокинулся на посадке');return;}ac.v=[0,0,0];ac.gnd=1;H.p=0;H.r=0;}
+  const ob=W.obst?W.obst(ac.p[0],ac.p[1],ac.p[2],ac.gr.span*0.4):null;if(ob&&!ac.gnd){flCrash(ac,ob);return;}
+  flBurn(ac,dt,pw,run);}

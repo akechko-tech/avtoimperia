@@ -46,7 +46,7 @@ function fwSeaS(S,x,z){// > 0 — море, < 0 — суша (метры от б
   if(S.sea){const c=Math.cos(S.sea.a),s=Math.sin(S.sea.a),w=(fbm2(x/2400,z/2400,S.seed+21,3)-0.5)*2*S.sea.warp;let d=x*c+z*s-S.sea.off+w;
     if(S.isl){const di=Math.abs(z-S.isl.z)-S.isl.w*0.5+(fbm2(x/1800,z/1800,S.seed+29,3)-0.5)*900;d=Math.min(d,di);}return d;}
   return -1e5;}
-function fwHraw(S,x,z){let h=S.h0+(fbm2(x/2800,z/2800,S.seed,4)-0.5)*2*S.hill+(fbm2(x/650,z/650,S.seed+5,2)-0.5)*S.hill*0.35;
+function fwHraw(S,x,z){if(S.bio==='th')return fwHth(S,x,z);/* 0.80, блок 10: театр (49j2-sky80.js) */let h=S.h0+(fbm2(x/2800,z/2800,S.seed,4)-0.5)*2*S.hill+(fbm2(x/650,z/650,S.seed+5,2)-0.5)*S.hill*0.35;
   if(S.bio==='mount'){const r=1-Math.abs(fbm2(x/4200,z/4200,S.seed+11,5)*2-1),pass=Math.exp(-Math.pow(z/2600,2))*0.45+0.55;
     const ends=sstep(9000,6500,Math.abs(x));h=S.base+S.mtn*Math.pow(r,1.9)*pass*(1-ends*0.85)+(fbm2(x/900,z/900,S.seed+13,3)-0.5)*180;}
   if(S.bio==='lake'){const d=Math.abs(x-S.lake.x+(fbm2(z/3000,1.3,S.seed+3,2)-0.5)*900);h=S.h0+S.hill*sstep(S.lake.w*0.6,S.lake.w*4,d)+(fbm2(x/700,z/700,S.seed+5,2)-0.5)*25;if(d<S.lake.w)h=-3-(S.lake.w-d)*0.02;}
@@ -65,14 +65,15 @@ function fwHgt(S,x,z){let h=fwHraw(S,x,z);for(const a of S.fields){if(a.sea)cont
 function fwBuild(key,o){o=o||{};const B=FW_SC[key]||FW_SC.reims,y=o.y||1912;
   const S=Object.assign({key,seed:hashStr('fw|'+key+'|'+(o.seed||0))%100000,h0:B.bio==='mount'?B.base:B.bio==='front'?60:40,hill:20},B);S.hill=B.hill===undefined?20:B.hill;
   S.y=y;S.st=FW_ST[B.st]||FW_ST.fr;S.stB=B.stB?FW_ST[B.stB]:S.st;S.month=o.m===undefined?6:o.m;S.fields=[];
-  const A=o.A||[0,0],Bp=o.B||null,seaStart=!!o.sea;
+  S.rwB80=o.rwB80||null;if(B.bio==='th'){if(o.th)Object.assign(S,o.th);if(S.river)S.river=Object.assign({A:600,L:2800},S.river);S.h0=S.base||0;S.snow=fwThSnow(S);if(S.trench)S.front={z:3500};S.carrier=!!o.carrier;}   // 0.80, блок 10: театр — река у цели, зима, окопы, авианосец
+  const A=o.A||[0,0],Bp=o.B||null,seaStart=!!o.sea||!!o.carrier;
   // аэродромы: старт и (у перелёта) место посадки; гидроаэропланы — у берега (гавань)
   const af=(x,z,sea)=>{const r=sea?0:Math.max(380,o.afR||450);const f={x,z,r,sea,y:0};f.y=sea?0:Math.max(2,fwHraw(S,x,z));S.fields.push(f);return f;};
   S.A=af(A[0],A[1],seaStart);if(Bp)S.B=af(Bp[0],Bp[1],seaStart&&!o.landB);
   // 0.38: просеки задания — база рекорда, трасса по пилонам, круг посадки без леса (отзыв: «база в деревьях, как туда сесть?»)
   S.clear=(o.objs||[]).filter(x=>x.k==='clear');(o.objs||[]).forEach(x=>{if(x.k==='pylon'||x.k==='gate'||x.k==='ring')S.clear.push({a:[x.x,x.z],b:[x.x,x.z],w:x.k==='gate'?(x.w||100)*0.7+40:90});});
   FW={S,key,H:(x,z)=>fwHgt(S,x,z),surf:(x,z)=>fwSurf(x,z),obst:(x,y2,z,r)=>fwObst(x,y2,z,r),nodes:new Map(),tiles:new Map(),queue:new Map(),tq:[],frame:0,objs:[],col:[],hot:[],extra:o.objs||[],
-    sea:S.bio==='coast'||S.bio==='strait'||S.bio==='lagoon'||!!S.river||S.bio==='lake',ready:false,mood:o.mood||'clear',y};
+    sea:S.bio==='coast'||S.bio==='strait'||S.bio==='lagoon'||!!S.river||S.bio==='lake'||(S.bio==='th'&&!!(S.ocean||S.sea||S.canal)),ready:false,mood:o.mood||'clear',y};
   fwSites(S,o);fwMaps(S);
   return FW;}
 // где что стоит: деревни и города (кварталы, улицы), дороги между ними, лесополосы, приметы, объекты задания
@@ -134,6 +135,7 @@ function fwMap(S,x0,z0,x1,z1,SZ,det){const wx=x1-x0,kx=SZ/wx,G=det?256:160,gs=wx
     if(fz!==null){const d=Math.abs(z-fz),b=1-sstep(800,1300,d);if(b>0){t=t.map((c,i)=>fwL(c,[112,100,86][i],b*0.8));dirt=Math.max(dirt,b*0.75);alt*=1-b;F*=1-b*0.85;}}
     // белые скалы Дувра: мел на обрыве
     if(S.cliffB&&x>0&&h>2){const sd=fwSeaS(S,x,z);if(sd>-160&&sd<0){const k=sstep(-160,-30,sd);t=t.map((c,i)=>fwL(c,[250,250,242][i],k));cov=Math.max(cov,k*0.55);}}
+    if(S.bio==='th'){const O={F,alt,dirt};t=fwThTint(S,x,z,h,t,O);F=O.F;alt=O.alt;}
     if(h<0)t=[60,72,70];
     const ao=255-F*120;
     const put=(i,a,b,c)=>{const d=sm[i].id.data;d[o]=a;d[o+1]=b;d[o+2]=c;d[o+3]=255;};
@@ -142,16 +144,17 @@ function fwMap(S,x0,z0,x1,z1,SZ,det){const wx=x1-x0,kx=SZ/wx,G=det?256:160,gs=wx
   const X=x=>(x-x0)*kx,Z=z=>(z-z0)*kx;
   const fd=(x,z)=>{const k=clamp(Math.floor((x-x0)/gs),0,G-1),j=clamp(Math.floor((z-z0)/gs),0,G-1),o=(j*G+k)*4;return sm[4].id.data[o];};
   // поля: пшеница (сухая трава), пашня (земля), луг, виноградник, у русских — полосы, у американцев — квадраты
-  if(det){const area=wx*wx,avg=S.st.strip?60*500:S.st.grid?380*380:S.st.hedge?170*150:240*200,nF=Math.min(16000,Math.round(area/avg*0.55));
+  if(det){const area=wx*wx,avg=S.st.strip?60*500:S.st.grid?380*380:S.st.hedge?170*150:240*200,nF=S.st.desert||S.st.bare?0:Math.min(16000,Math.round(area/avg*0.55));
     for(let f=0;f<nF;f++){const x=x0+rnd()*wx,z=z0+rnd()*wx,h=fwHgt(S,x,z);if(h<1.5||fd(x,z)>60)continue;if(S.bio==='mount'&&h>1300)continue;
       if(S.fields.some(a=>!a.sea&&Math.hypot(x-a.x,z-a.z)<a.r+120))continue;if(S.towns.some(t=>Math.hypot(x-t.x,z-t.z)<t.r*0.7))continue;if(fz!==null&&Math.abs(z-fz)<1150)continue;
       const st=S.bio==='strait'&&x>0?S.stB:S.st;let w,hh,a;
       if(st.strip){w=40+rnd()*40;hh=300+rnd()*500;a=0.35+(rnd()-0.5)*0.2;}else if(st.grid){w=hh=360+rnd()*60;a=0;}else{w=90+rnd()*220;hh=70+rnd()*180;a=rnd()*3.14;}
-      const q=rnd(),type=S.vine&&q<0.12&&h>60?'vine':q<0.3?'wheat':q<0.5?'plow':q<0.78?'meadow':'fallow';
+      const q=rnd(),type=st.paddy&&q<0.62?'paddy':S.vine&&q<0.12&&h>60?'vine':q<0.3?'wheat':q<0.5?'plow':q<0.78?'meadow':'fallow';
       const rect=(g,style,al)=>{g.save();g.translate(X(x),Z(z));g.rotate(a);g.globalAlpha=al;g.fillStyle=style;g.fillRect(-w*kx/2,-hh*kx/2,w*kx,hh*kx);g.restore();};
       if(type==='wheat'){rect(gL,'#fff',0.7);rect(gT,'rgb(150,140,98)',0.55);rect(gD,'#000',0.6);}
       else if(type==='plow'){rect(gD,'#fff',0.9);rect(gT,'rgb(120,104,88)',0.65);rect(gL,'#000',0.9);}
       else if(type==='meadow'){rect(gT,'rgb(104,140,96)',0.55);rect(gL,'#000',0.7);rect(gD,'#000',0.5);}
+      else if(type==='paddy'){rect(gT,'rgb(96,132,96)',0.6);rect(gL,'#000',0.85);rect(gD,'#000',0.4);rect(gC,'#fff',0.25);}   // 0.80: рисовое поле — зелень по воде
       else if(type==='vine'){rect(gD,'#fff',0.6);rect(gT,'rgb(128,120,96)',0.5);}
       else{rect(gL,'#fff',0.45);rect(gT,'rgb(140,134,104)',0.4);}
       if(st.hedge){gT.save();gT.translate(X(x),Z(z));gT.rotate(a);gT.globalAlpha=0.55;gT.strokeStyle='rgb(70,96,58)';gT.lineWidth=Math.max(1,kx*5);gT.strokeRect(-w*kx/2,-hh*kx/2,w*kx,hh*kx);gT.restore();}}
@@ -292,7 +295,8 @@ function fwOwnBase(mb,f,S,o,hx,gy,nH,rnd,U){const y=S.y,L=k=>txLay(k,1),gh=(x,z)
   // железнодорожная ветка с вагонами — когда есть цех или завод
   if(nS||nP){const rx=hx-(nP?186:92),z0=f.z-f.r*0.9,z1=f.z+f.r*0.9,n=Math.ceil((z1-z0)/40);for(let k=0;k<n;k++){const za=z0+(z1-z0)*k/n,zm=za+(z1-z0)/n/2,g0=gh(rx,zm)+0.35;pBox(mb,rx,g0,zm,2.2,0.18,(z1-z0)/n/2+0.4,'#7a7468',MID.matte);pBox(mb,rx-0.72,g0+0.18,zm,0.06,0.12,(z1-z0)/n/2+0.4,'#3a3836',MID.metal);pBox(mb,rx+0.72,g0+0.18,zm,0.06,0.12,(z1-z0)/n/2+0.4,'#3a3836',MID.metal);}
     const nW=Math.min(7,2+nS+nP*2),g0=gh(rx,f.z)+0.65;for(let k=0;k<nW;k++){const z=f.z-nW*7+k*14;pBox(mb,rx,g0+0.5,z,1.45,k===0&&nP?3.4:2.7,6.2,k===0&&nP?'#2a2a2a':['#6a3a2a','#4a4a3a','#5a4030'][k%3],MID.paint);pBox(mb,rx,g0,z,1.2,0.5,5.4,'#1e1e1e',MID.metal);}
-    if(nP)pCyl(mb,[rx,g0+3.9,f.z-nW*7-3],[rx,g0+5.2,f.z-nW*7-3],0.45,0.55,'#1a1a1a',8,MID.metal);}}
+    if(nP)pCyl(mb,[rx,g0+3.9,f.z-nW*7-3],[rx,g0+5.2,f.z-nW*7-3],0.45,0.55,'#1a1a1a',8,MID.metal);}
+  try{fwOwnBase80(mb,f,S,o,hx,gy,U);}catch(e){errQuiet(e);}/* 0.80, блок 10: КБ, стенд, труба, склад, поточная линия, сталь и стекло, своя авиакомпания (49j2-sky80.js) */}
 // аэродром: ангары (по эпохе), трибуны и зрители, флаги, «колдунчик», вышка судей
 function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f.x+','+f.z)),gy=f.y,hx=f.x-f.r*0.82,L=k=>txLay(k,1);
   const OWN=o.home&&typeof fwOwnLevel==='function'?fwOwnLevel():null,nH=(y<1914?5:y<1919?6:3)+(OWN?Math.min(3,OWN.hg+(OWN.sh?1:0)):0);for(let i=0;i<nH;i++){const z=f.z+(i-(nH-1)/2)*(y<1919?24:42);
@@ -306,7 +310,7 @@ function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f
     FW.col.push({x:hx,z,r:13,y0:gy-5,y1:gy+9,why:'врезался в ангар'});}
   // 0.61 (слово автора 7 декабря 2026: «взлётно-посадочную полосу добавь на аэродром»): с середины тридцатых — бетонная полоса
   // через всё поле, между ангарами и трибунами: осевой пунктир, «зебра» порогов. Раньше — лётное поле без полосы, как и было в истории
-  if(y>=1936){const RL=f.r*1.8,RW_=y>=1945?40:30,ry=gy+0.07;pBox(mb,f.x,ry,f.z,RW_/2,0.05,RL/2,y>=1945?'#8d8f8c':'#9a978e',MID.matte);
+  if(y>=1936){const RL=f.r*1.8,RW_=y>=1945?40:30,ry=gy+0.07;(FW.rw80||(FW.rw80=[])).push({x:f.x,z:f.z,hw:RW_/2,hl:RL/2});if(f===S.A&&S.rwB80){const E=S.rwB80.to-RL;if(E>0)fwRwBuild80(mb,f,gy,RL,E,RW_);}/* 0.80, блок 10: полоса — бетон (трение 0,03); стройка удлинения видна */pBox(mb,f.x,ry,f.z,RW_/2,0.05,RL/2,y>=1945?'#8d8f8c':'#9a978e',MID.matte);
     for(let k=-Math.floor(RL/2/40)+1;k<Math.floor(RL/2/40);k++)pBox(mb,f.x,ry+0.04,f.z+k*40,0.35,0.03,9,'#e8e6de',MID.matte);
     [-1,1].forEach(sg=>{for(let k=-3;k<=3;k++){if(!k)continue;pBox(mb,f.x+k*RW_/9,ry+0.04,f.z+sg*(RL/2-22),RW_/44,0.03,13,'#e8e6de',MID.matte);}});
     FW.rwy={x:f.x,z:f.z,w:RW_,l:RL};}
@@ -369,7 +373,7 @@ function fwMission(objs,S){const mb=new MB(),hot=[];
   const g=g3Mesh(mb);FW.hot=hot;return g?{m:g,c:[0,0,0],r:1e6,all:1}:null;}
 // все постройки сцены (один раз, при загрузке)
 function fwObjects(o){const S=FW.S;FW.objs=[];FW.col=[];
-  for(const f of S.fields){if(f.sea){const mb=new MB(),x=f.x-60,z=f.z,gy=Math.max(1.5,fwHgt(S,x-60,z));fwHouse(mb,x-70,gy-0.5,z,0,18,24,6,3,'#b89a74','#5c5a56',txLay('wood_wall',1),txLay('roof_slate',1));
+  for(const f of S.fields){if(f.sea&&S.carrier)continue;if(f.sea){const mb=new MB(),x=f.x-60,z=f.z,gy=Math.max(1.5,fwHgt(S,x-60,z));fwHouse(mb,x-70,gy-0.5,z,0,18,24,6,3,'#b89a74','#5c5a56',txLay('wood_wall',1),txLay('roof_slate',1));
       pBox(mb,x-25,0,z,30,0.8,4,'#7a6a58',MID.wood);const g=g3Mesh(mb);if(g)FW.objs.push({m:g,c:[x,5,z],r:120});continue;}
     const a=fwAirfield(f,S,{stands:o.stands&&f===S.A,crowd:o.crowd,parked:f===S.A?o.parked:[],c:o.c,home:f===S.A&&!o.noOwn});if(a)FW.objs.push(a);}
   for(const t of S.towns){const m=fwTown(t,S);if(m)FW.objs.push(m);}
