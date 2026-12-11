@@ -118,6 +118,8 @@ with sync_playwright() as p:
     load(pg, 'ford-1957-06')
     pg.evaluate("()=>{G.anti={st:'watch',n:4,t0:mi(G)-4};G.ui=G.ui||{};G.ui.mk9=G.country;tab='market';render();}"); pg.wait_for_timeout(400)
     CK(pg.evaluate("()=>!!document.getElementById('fc-anti80')&&/средней за 12 месяцев/.test(document.getElementById('fc-anti80').textContent)"), '6.1: карточка расследования наверху «Рынка» с правилом')
+    # кнопка — под карточкой с семью способами, на экране 412×860 она лежит под нижней полосой «Следующий месяц» (fixed): игрок прокручивает — и проверка тоже
+    pg.evaluate("()=>document.querySelector('#fc-anti80 [data-k=anti80f]').scrollIntoView({block:'center'})"); pg.wait_for_timeout(200)
     pg.click('#fc-anti80 [data-k=anti80f]'); pg.wait_for_timeout(600)
     t = pg.evaluate("()=>document.getElementById('fc-anti80').textContent")
     CK('прибыль' in t and 'доля в месяц' in t, 'по кнопке — что даст каждый способ')

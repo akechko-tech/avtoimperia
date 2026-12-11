@@ -24,11 +24,14 @@ with sync_playwright() as p:
     pg.click('[data-act=syear][data-v="1924"]');pg.wait_for_timeout(100);pg.click('[data-act=startgame]');pg.wait_for_timeout(1200)
     pg.evaluate("()=>{try{closePaper();}catch(_){}try{closeSheet();}catch(_){}try{sagaClose();}catch(_){}try{document.getElementById('sagaScreen').hidden=true;}catch(_){}G.pending=[];G.cash=5e8;G.rdept=2;G.y=1950;G.m=2;render();}")
     # патенты: двенадцать своих — карточка всё равно свёрнута и стоит ниже моделей и КБ
+    # 0.80 (ТЗ 8.1): патенты — внутри «КБ» (отдельная кнопка вверху «Моделей»); на «Автомобилях» их не видно
     r=pg.evaluate("""()=>{const s=G,P=patInit(s),ids=[];for(const k of ['e','c','k','g'])OWN_CAT[k].arr().forEach(x=>{if(ids.length<12&&!x.moto&&!x.own&&x.y<=s.y&&x.y>1930)ids.push(x.id);});
-      ids.forEach(id=>{P.me[id]={t:mi(s),until:mi(s)+120,mode:'open',first:1,acc:0};});tab='models';render();
-      const pc=document.getElementById('fc-pat'),rd=document.getElementById('fc-rdcard'),mc=[...document.querySelectorAll('.mcard')].pop();
-      return {n:ids.length,pc:!!pc,folded:pc&&pc.classList.contains('folded'),h:pc?pc.offsetHeight:0,below:pc&&rd&&mc?pc.getBoundingClientRect().top>rd.getBoundingClientRect().bottom&&pc.getBoundingClientRect().top>mc.getBoundingClientRect().bottom:false,inRd:rd?/Патенты/.test(rd.innerText):null,old:!!document.getElementById('sec-pat')};}""")
-    CK(r['pc'] and r['folded'] and r['h']<130 and r['below'] and not r['inRd'] and not r['old'],'патенты (своих %d): свёрнутая карточка высотой %d px, ниже КБ и моделей; в КБ их нет'%(r['n'],r['h']))
+      ids.forEach(id=>{P.me[id]={t:mi(s),until:mi(s)+120,mode:'open',first:1,acc:0};});tab='models';s.ui=s.ui||{};s.ui.sub=s.ui.sub||{};s.ui.sub.models='car';render();
+      const hiddenOnCar=document.getElementById('fc-pat')?document.getElementById('fc-pat').offsetHeight===0:true;
+      s.ui.sub.models='kb';render();
+      const pc=document.getElementById('fc-pat'),rd=document.getElementById('fc-rdcard');
+      return {n:ids.length,hiddenOnCar,pc:!!pc,folded:pc&&pc.classList.contains('folded'),h:pc?pc.offsetHeight:0,below:pc&&rd?pc.getBoundingClientRect().top>=rd.getBoundingClientRect().bottom-1:false,inRd:rd?/Патенты/.test(rd.innerText):null,old:!!document.getElementById('sec-pat')};}""")
+    CK(r['hiddenOnCar'] and r['pc'] and r['folded'] and 0<r['h']<130 and r['below'] and not r['inRd'] and not r['old'],'патенты (своих %d): в «КБ» свёрнутая карточка высотой %d px, ниже карточки КБ; на «Автомобилях» её нет; в карточке КБ их нет'%(r['n'],r['h']))
     pg.evaluate("()=>{document.querySelector('#fc-pat .card-h').click();}");pg.wait_for_timeout(200)
     r=pg.evaluate("()=>{const pc=document.getElementById('fc-pat');return {open:!pc.classList.contains('folded'),rows:pc.querySelectorAll('[data-act=patMode]').length,more:/показать все 12/.test(pc.innerText)};}")
     CK(r['open'] and r['rows']==8 and r['more'],'раскрыта по нажатию: 8 строк и «показать все 12»')
@@ -48,7 +51,7 @@ with sync_playwright() as p:
     t=race('indy-1952','indy52');CK('асфальт' in t and 'Фишер' not in t and '~4 ч' in t and 'Круг 4,0 км' in t,'Индианаполис 1952: асфальт, ~4 ч, без Карла Фишера, круг 4,0 км')
     t=race('targa-1952','targa52');CK('576 км' in t and 'семьдесят два' in t and 'участок круга (весь круг в 1952 году — 72 км)' in t and t.count('мост через реку')<=2,'Тарга 1952: 576 км, круг 72 км, заезд — участок круга; мосты одной строкой')
     t=race('lemans-1949','lemans49');CK('3 178 км' in t and 'участок круга' in t and 'бегом к машинам' in t,'Ле-Ман 1949: 3 178 км, заезд — участок круга')
-    t=race('mille-1952','mille52');CK('~12 ч' in t and 'участок маршрута (вся гонка — 1 600 км)' in t,'Милле Милья 1952: ~12 ч, заезд — участок маршрута')
+    t=race('mille-1952','mille52');CK('~12 ч' in t and '1 574 км' in t and 'Дистанция: 1 574 км' in t and 'участок маршрута (вся гонка — 1 574 км)' in t,'Милле Милья 1952: паспорт (дистанция 1 574 км), ~12 ч, заезд — участок маршрута')
     CK(not errs,'ошибок страницы нет'+((': '+'; '.join(errs[:3])) if errs else ''))
     b.close()
 print('FAILED %d'%bad if bad else 'ok %d'%ok)

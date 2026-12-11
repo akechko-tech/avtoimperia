@@ -33,16 +33,24 @@ with sync_playwright() as p:
     ok(not r.get('err') and r.get('y') == 1912 and not r.get('over'), 'партия доведена до 1912 года: %s' % r)
     # «Завод», «Модели», «Гонки» — одна страница без полосы кнопок: все карточки на месте, сворачиваются как раньше
     # 0.80 (8.1, слово автора): у «Моделей» снова полоса — автомобили, мотоциклы, авиация, КБ (проверка — ui_blk6.py)
-    for t, ids in [('plant', ['fc-cap', 'fc-staffc', 'fc-techc', 'fc-fin', 'fc-wh']), ('race', ['fc-rcal', 'sec-team', 'sec-recs'])]:
-        js(RESET); js("tab='%s';render();window.scrollTo(0,0)" % t); pg.wait_for_timeout(300)
-        h = js("({bar:!!document.getElementById('subbar'),sub:document.querySelectorAll('[data-act=sub]').length,nofold:document.querySelectorAll('#view .card.nofold').length,screens:Math.round(document.documentElement.scrollHeight/915*10)/10})")
-        sh = js(SHOWN, ids)
-        ok(not h['bar'] and h['sub'] == 0 and h['nofold'] == 0 and all(v == 'видна' for v in sh.values()), '«%s»: полосы подразделов нет, все карточки на одной странице (%s экр.) — %s' % ({'plant': 'Завод', 'models': 'Модели', 'race': 'Гонки'}[t], h['screens'], sh))
+    # 0.80 (8.10): «Финансы» — отдельная вкладка, на «Заводе» карточки «Финансов» нет; у «Завода» полосы нет
+    js(RESET); js("tab='plant';render();window.scrollTo(0,0)"); pg.wait_for_timeout(300)
+    h = js("({bar:!!document.getElementById('subbar'),sub:document.querySelectorAll('[data-act=sub]').length,nofold:document.querySelectorAll('#view .card.nofold').length,screens:Math.round(document.documentElement.scrollHeight/915*10)/10})")
+    sh = js(SHOWN, ['fc-cap', 'fc-staffc', 'fc-techc', 'fc-wh', 'fc-fin'])
+    ok(not h['bar'] and h['sub'] == 0 and h['nofold'] == 0 and all(sh[k] == 'видна' for k in ['fc-cap', 'fc-staffc', 'fc-techc', 'fc-wh']) and sh['fc-fin'] == 'нет', '«Завод»: полосы подразделов нет, карточки на одной странице (%s экр.), «Финансов» тут нет (своя вкладка, 8.10) — %s' % (h['screens'], sh))
+    # 0.80 (8.7): у «Гонок» — полоса «Команда / Авто / Мото / Авиа» (мото и авиа — когда у фирмы есть такое дело); по умолчанию — «Авто»
+    js(RESET); js("tab='race';render();window.scrollTo(0,0)"); pg.wait_for_timeout(300)
+    h = js("({chips:[...document.querySelectorAll('#subbar [data-act=sub]')].map(b=>b.textContent.trim()),sel:subSel(G,'race'),moto:motoVis(G),air:airOn(G)})")
+    exp = ['👥 Команда', '🏁 Авто'] + (['🏍 Мото'] if h['moto'] else []) + (['✈ Авиа'] if h['air'] else [])
+    sh = js(SHOWN, ['fc-rcal', 'sec-recs', 'sec-team'])
+    ok(h['chips'] == exp and h['sel'] == 'car' and sh['fc-rcal'] == 'видна' and sh['sec-recs'] == 'видна' and sh['sec-team'] == 'спрятана', '«Гонки»: полоса «Команда / Авто…» %s, открыто «Авто»: календарь и рекорды видны, команда спрятана — %s %s' % (h['chips'], h, sh))
+    js(TAP, '[data-act=sub][data-t=race][data-k="team"]'); pg.wait_for_timeout(300); sh = js(SHOWN, ['fc-rcal', 'sec-team'])
+    ok(sh['sec-team'] == 'видна' and sh['fc-rcal'] == 'спрятана', '«Гонки → Команда»: команда видна, календарь авто спрятан — %s' % sh)
     js(RESET); js("tab='plant';render()"); pg.wait_for_timeout(200); pg.screenshot(path=out + 'zavod.png')
-    # карточку можно свернуть и развернуть
-    js("setOpen('fin',true);render()"); pg.wait_for_timeout(200); a = js("!document.getElementById('fc-fin').classList.contains('folded')")
-    js(TAP, '#fc-fin > .card-h'); pg.wait_for_timeout(300); c2 = js("document.getElementById('fc-fin').classList.contains('folded')")
-    ok(a and c2, '«Финансы» на «Заводе» сворачиваются нажатием на заголовок, как до 0.51')
+    # карточку можно свернуть и развернуть (на «Заводе» — «Мощности»)
+    js("setOpen('cap',true);render()"); pg.wait_for_timeout(200); a = js("!document.getElementById('fc-cap').classList.contains('folded')")
+    js(TAP, '#fc-cap > .card-h'); pg.wait_for_timeout(300); c2 = js("document.getElementById('fc-cap').classList.contains('folded')")
+    ok(a and c2, '«Мощности» на «Заводе» сворачиваются нажатием на заголовок, как до 0.51')
     # «Империя»: два подраздела
     js(RESET); js("tab='log';render();window.scrollTo(0,0)"); pg.wait_for_timeout(300)
     h = js("({chips:[...document.querySelectorAll('#subbar [data-act=sub]')].map(b=>b.textContent.trim()),sel:subSel(G,'log')})"); sh = js(SHOWN, ['sec-legacy', 'sec-titles', 'sec-trophies', 'sec-saga', 'fc-log'])
@@ -68,8 +76,8 @@ with sync_playwright() as p:
     js(RESET); js("ACT.tab({t:'log',sec:'sec-saga'})"); pg.wait_for_timeout(300)
     h = js("({sub:subSel(G,'log'),vis:!document.getElementById('sec-saga').hidden})")
     ok(h['sub'] == 'film' and h['vis'], 'ссылка на фильм из другой вкладки открывает «Империя → Фильм и хроника» — %s' % h)
-    js(RESET); js("ACT.go({t:'plant',id:'fc-fin'})"); pg.wait_for_timeout(300)
-    ok(js("tab==='plant'&&!document.getElementById('fc-fin').hidden"), 'ссылка на «Финансы» ведёт на «Завод», карточка на месте')
+    js(RESET); js("ACT.go({t:'plant',id:'fc-cap'})"); pg.wait_for_timeout(300)
+    ok(js("tab==='plant'&&!document.getElementById('fc-cap').hidden"), 'ссылка на «Мощности» ведёт на «Завод», карточка на месте')
     js(RESET); js("tab='market';mk9Set(G,'world');render();ACT.go({t:'market',id:'fc-dealers'})"); pg.wait_for_timeout(300)
     ok(js("mk9C(G)===G.country&&!document.getElementById('fc-dealers').hidden"), 'ссылка на дилеров из «Обзора» открывает свою страну')
     # хроника по частям
