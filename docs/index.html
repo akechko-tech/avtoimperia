@@ -38945,7 +38945,15 @@ function mrRun80(s,r){const E=s.mr80&&s.mr80[r.k];if(!E||E.done)return;const md=
   if(R.pos===1){s.rep=clamp(s.rep+1*bn('raceRep'),0,100);md.raceBoost=Math.max(md.raceBoost||0,mi(s)+4);try{trophyAdd(s,{kind:'cup',title:nm,story:`Победа «${md.name}» в классе ${q[0]} см³ (${r.y}). В истории в этот день выиграл ${q[4]} на ${q[5]}.`,key:'mr|'+r.k+'|'+q[0],carId:md.id,prep:2,rk:r.k});}catch(e){errQuiet(e);}}
   else if(R.pos&&R.pos<=3)md.raceBoost=Math.max(md.raceBoost||0,mi(s)+2);
   s.raceLog.push({y:r.y,key:'mr|'+r.k,name:nm,model:md.name,place:R.pos||0,drv:recDriver(s).n,major:false,team:[R.pos||0],cls:'moto'});
-  addLog(`${nm}: «${md.name}» — ${R.pos?R.pos+'-е место':'сход'}${won?`, призовые ${money(won)}`:''}${E.pts?`, очки чемпионата мира: ${E.pts}`:''}. В истории победил ${q[4]} (${q[5]}).`,R.pos===1?'good':R.pos?'':'bad');}
+  addLog(`${nm}: «${md.name}» — ${R.pos?R.pos+'-е место':'сход'}${won?`, призовые ${money(won)}`:''}${E.pts?`, очки чемпионата мира: ${E.pts}`:''}. ${mrProto80(s,r,q,md,R)}`,R.pos===1?'good':R.pos?'':'bad');}
+// 8.24 п. 2: протокол — соперники по маркам этапа: первые три машины из паспорта гонки года (победитель — по имени), дальше — марки,
+// побеждавшие в этом классе на других этапах того же года; ваш мотоцикл встаёт на своё место
+function mrCc80(id){const m=/(\d+)\s*cc/i.exec(String(id||''));return m?+m[1]:/side/i.test(id)?'side':String(id);}
+function mrField80(r,q){const cc=mrCc80(q[0]),out=[];MRACES80.forEach(x=>{if(x.y!==r.y||x===r)return;(x.cl||[]).forEach(c=>{if(mrCc80(c[0])===cc&&c[5]&&!out.includes(c[5]))out.push(c[5]);});});return out;}
+function mrProto80(s,r,q,md,R){const L=[[q[4]||'',q[5]||'']];if(q[6])L.push(['',q[6]]);if(q[7])L.push(['',q[7]]);
+  mrField80(r,q).forEach(b=>{if(L.length<6)L.push(['',b]);});const me=[recDriver(s).n||'ваш гонщик',md.name+' · '+s.company];
+  if(R.pos>=1&&R.pos<=6)L.splice(R.pos-1,0,me);const T=L.slice(0,6).map((x,i)=>`${i+1}. ${x===me?x[0]+' («'+md.name+'», вы)':(x[0]?x[0]+' ('+x[1]+')':x[1])}`);
+  return `Протокол: ${T.join(' · ')}${R.pos>6?` · … ${R.pos}. ${me[0]} («${md.name}», вы)`:R.pos?'':' · вы — сход'}. В истории победил ${q[4]} (${q[5]}).`;}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length&&s.mr80){const now=mi(s);
       for(const k in s.mr80){const R=mrByKey80(k);if(R&&mrT80(R)<now)mrRun80(s,R);}}}catch(e){errQuiet(e);}return r;};}
 function mrJoin80(s,k,mdId){const r=mrByKey80(k),md=s.models.find(m=>m.id===+mdId);if(!r||!md)return false;const c=mrClassFor80(r,md);if(!c){toast('Для этого мотоцикла в гонке нет класса');return false;}
