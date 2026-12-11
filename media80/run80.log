@@ -178,3 +178,6 @@ get retry 2 https://upload.wikimedia.org/wikipedia/commons/1/13/Hakonehachiri_-_
 get retry 3 https://upload.wikimedia.org/wikipedia/commons/1/13/Hakonehachiri_-_japanese_song.ogg?utm_source=commons.wikimedia.org&u <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
 cut m80_jp_hakone 141 s 1725684
 cut m80_in_gauhar 216 s 1772686
+== job render
+anthem: download https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2
+anthem80: soundfont /home/runner/work/_temp/anthem80/MuseScore_General.sf2 MuseScore General (S. Christian Collins, MIT)
