@@ -31,8 +31,8 @@ function airArtSVG(md,o){o=o||{};const y=o.y||1912,P=airParts(md),f=P.f.id,col=m
   const tailT=(xT,yy,big)=>{const h=big?14:10;Pp(`M${xT+18} ${yy} L${xT+2} ${yy-1.5} L${xT} ${yy+1} L${xT+16} ${yy+1.8}Z`,col,dk,0.7);
     const rd=mk.rud&&marked;Pp(`M${xT+12} ${yy} L${xT+4} ${yy-h} Q${xT-1} ${yy-h} ${xT-1} ${yy-h+4} L${xT} ${yy+1}Z`,rd?'#fff':col,dk,0.7);
     if(rd){const w=(xT+12-(xT-1))/3;mk.rud.forEach((c,i)=>out.push(`<path d="M${xT+12-w*(i)} ${yy} L${xT+12-w*(i+1)} ${yy} L${xT+12-w*(i+1)-2} ${yy-h+3} L${xT+12-w*i-2} ${yy-h+2}Z" fill="${c}" opacity=".95"/>`));}};
-  const mark=(x,yy,r)=>{if(!marked)return;if(mk.cross){Pp(`M${x-r} ${yy-r} h${2*r} v${2*r} h-${2*r}Z`,'#fff','none');const a=r*0.3;Pp(`M${x-a} ${yy-r} h${2*a} v${r-a} h${r-a} v${2*a} h-${r-a} v${r-a} h-${2*a} v-${r-a} h-${r-a} v-${2*a} h${r-a}Z`,'#111','none');return;}
-    if(mk.star){C(x,yy,r,'#fff','none');out.push(`<path d="${starPath(x,yy,r*0.9)}" fill="#c8102e"/>`);return;}mk.ring.forEach((c,i)=>C(x,yy,r*(1-i*0.33),c,'none'));};
+  const mark=(x,yy,r)=>{if(!marked)return;if(mk.k80){out.push(airMarkSvg80(mk,x,yy,r));return;}if(mk.cross){Pp(`M${x-r} ${yy-r} h${2*r} v${2*r} h-${2*r}Z`,'#fff','none');const a=r*0.3;Pp(`M${x-a} ${yy-r} h${2*a} v${r-a} h${r-a} v${2*a} h-${r-a} v${r-a} h-${2*a} v-${r-a} h-${r-a} v-${2*a} h${r-a}Z`,'#111','none');return;}
+    if(mk.star){C(x,yy,r,'#fff','none');out.push(`<path d="${starPath(x,yy,r*0.9)}" fill="#c8102e"/>`);return;}mk.ring.forEach((c,i)=>C(x,yy,r*(mk.rr?mk.rr[i]:1-i*0.33),c,'none'));};
   const gearW=(x,yy,r,top)=>{if(sea)return;if(P.g.rail){Pp(`M${x-28} ${yy} L${x+18} ${yy} Q${x+24} ${yy} ${x+26} ${yy-5}`,'none',wood,2);L(x-10,top,x-14,yy,1,wood);L(x+8,top,x+10,yy,1,wood);return;}
     L(x-4,top,x,yy,1.1,wood);L(x+6,top,x,yy,1.1,wood);wheel(x,yy,r);};
   const floats=(x0,x1,top,fy2)=>{if(!P.g.sea||P.f.boat)return;const yy=fy2||top+24;Pp(`M${x0} ${yy} L${x1-10} ${yy} Q${x1} ${yy} ${x1+4} ${yy-6} L${x0+6} ${yy-6} Q${x0} ${yy-5} ${x0} ${yy}Z`,'#d6d2c4','#5a5a52',0.7);

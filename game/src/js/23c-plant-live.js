@@ -185,6 +185,7 @@ function* plgBuildGen(s,out){
   // вдали — городок с церковью и чужими трубами
   const set=SCEN_SETS[host],town=(set.town||set.houses).filter(t=>BLD[t]);if(town.length)for(let k=0;k<22;k++){const x=-260+rnd()*620,z=460+rnd()*180;try{lit.add(pBld(town[k%town.length],k%3),X3(rnd()<0.5?0:Math.PI/2,1,[x,0,z]));}catch(e){errQuiet(e);}}
   try{const ch=BLD[set.church]?set.church:'church';lit.add(pBld(ch,0),X3(0,1.2,[60,0,520]));}catch(e){errQuiet(e);}
+  try{S.hills80=plgHills80(lit,s,S,host,rnd);}catch(e){errQuiet(e);}/* 0.80, блок 10 (8.22): горы на горизонте по городу (23d-hills80.js) */
   const far=[];for(let k=0;k<3;k++){const x=-200+k*190+rnd()*60,z=560+rnd()*120,c=pChimney(x,z,30,1.2,S);mbFromMesh(lit,c.M,{lift:0.03,tex:true,lay});far.push({p:c.top,k:0.7});}
   yield;
   // надписи
