@@ -62,3 +62,7 @@ ACT.helpGo80=function(d){try{closeSheet();}catch(e){errQuiet(e);}ACT.tab({t:d.t,
 
 // 6.6: патент на новую версию узла (16e-patv80.js)
 ACT.patV80=function(d){const s=G;if(patVerDo80(s,d.id)){save();try{openOwn(null);}catch(e){errQuiet(e);}rerender();flushToasts();}};
+
+// 6.7: карточка чужого узла (16f-forn80.js)
+ACT.fnCard80=function(d){fnSheet80(G,d.id);};
+ACT.fnTake80=function(d){const s=G;if(patNodeTake(s,d.id,d.v)){closeSheet();save();rerender();flushToasts();}else toast('Не хватает денег');};

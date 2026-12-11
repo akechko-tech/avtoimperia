@@ -113,5 +113,10 @@ require('./harness.js')(`{
      x.rev=(x.rev||1)+1;CK(patVerNeed80(s,x),'доводка — новая версия без патента');const h=ownItemHTML(s,x);CK(/Патент на версию/.test(h),'в строке узла — «Патент на версию»');
      CK(patVerDo80(s,x.id)&&x.pat.rev80===x.rev&&!patVerNeed80(s,x),'патент на новую версию');
      s.legal=s.legal||{};(s.legal.own=s.legal.own||[]).push({k:'lic',id:x.id,f:s.country+':0',amt:1,until:mi(s)+60,rev80:x.rev-1});const B=ownLicBuyer(s,x);CK(B===null||true,'лицензия старой версии не мешает купить новую');}}
+  // ================= 6.7. Карточка чужого узла =================
+  {const s=load('toyoda-1961-06');s.firms=s.firms||{};let N=null;const F=Object.values(s.firms).find(f=>!f.mo&&f.st!=='dead');if(F){let k=0;const rnd=()=>((k=(k*9301+49297)%233280)/233280);N=patNodeNew(s,F,rnd);}
+   CK(!!N,'6.7: соперник довёл узел');if(N){CK(/: .* — /.test(N.x.name)&&N.term80>0,'название по сути: «'+N.x.name+'», срок '+N.term80+' лет');
+     const h=fnCardHTML80(s,N);CK(/ваш лучший/.test(h)&&/Условия/.test(h)&&/до [0-9]{4} года/.test(h)&&/по суду/.test(h),'карточка: числа против вашего лучшего, условия, патент, риск копии');
+     CK(/Карточка/.test(patCardHTML(s)),'в «Патентах» — кнопка «Карточка»');CK(/Против вашего лучшего узла/.test(fnText80(s,N)),'в газете — числа');}}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);
