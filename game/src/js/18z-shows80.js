@@ -31,3 +31,8 @@ function showPass80HTML(sh){const P=showP80(sh);if(!P)return '';
 // М4: заказы выставки — не больше половины выпуска модели за пять месяцев поставки
 {const f0=showRun;showRun=function(s,sh,e){const n0=(s.orders||[]).length;const r=f0.apply(this,arguments);try{const O=(s.orders||[]).find(o=>o.id==='show-'+sh.id);if(O){const md=s.models.find(m=>m.id===O.md);
       const cap=Math.max(2,Math.round(((md&&(md.vol||md.fc))||4)*0.5*5));if(O.n>cap){const cut=O.n-cap;O.n=cap;O.left=Math.max(0,O.left-cut);if(e&&e.res)e.res.orders=cap;}}}catch(err){errQuiet(err);}return r;};}
+// ярмарки и выставки Индии, Кореи, Китая, Швеции, Чехословакии, России, Японии (8.41: «индийские ярмарки» и др.) — в общий календарь выставок
+(function nat80(){if(typeof NATSHOWS80==='undefined')return;const C={in:'in',cn:'cn',cz:'cz',ru:'ru',jp:'jp',se:'se',kr:'kr'};
+  NATSHOWS80.forEach(r=>{const c=C[r.c];if(!c||!r.y)return;if(!SHOW_HOST[r.hk])SHOW_HOST[r.hk]={c,name:r.hn,w:0.8};const id=r.hk+'-'+r.y+'-'+r.m;if(SHOWS.some(x=>x.id===id))return;
+    SHOWS.push({id,h:r.hk,y:r.y,m:r.m,venue:[r.v,r.city].filter(Boolean).join(', ')||r.hn,facts:(r.f||[])[0]||'',nat80:1});SHOWP80[id]=r;});
+  SHOWS.sort((a,b)=>a.y-b.y||a.m-b.m);})();

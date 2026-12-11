@@ -11,5 +11,6 @@ require('./harness.js')(`{
   const s=migrate(__S.read('ford-1957-06'));G=s;CK(standCost(p52,s,3)<500000&&standCost(p52,s,3)/standCost(p52,s,1)<=8.01,'павильон Форда в Париже — сотни тысяч, а не $4,35 млн');
   CK(airshowsYear80(1957).length>=2&&airshowsYear80(1909).some(a=>/Парижский/.test(airshowName80(a))),'авиасалоны: Париж 1909, Фарнборо и другие по годам');
   CK(AIRSHOWS80.length>=100,'105 авиасалонов по паспортам');
+  CK(SHOWS.filter(x=>x.nat80&&SHOW_HOST[x.h].c==='in').length>=5&&SHOWS.some(x=>x.nat80&&SHOW_HOST[x.h].c==='cn'),'ярмарки Индии и выставки Китая — в календаре (8.41)');
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);

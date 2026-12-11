@@ -71,9 +71,23 @@ def main():
         if not d: r['e'] = 1
         A.append(r)
     A.sort(key=lambda r: (r['y'] or 0, r['m']))
+    # ярмарки и выставки Индии, Кореи, Китая, Швеции, Чехословакии, России, Японии (national.jsonl)
+    N = []
+    for l in open(os.path.join(SRC, 'national.jsonl'), encoding='utf-8'):
+        if not l.strip(): continue
+        p = json.loads(l)
+        if p.get('held') is False: continue
+        r = conv(p); d = r.get('d'); c = (p.get('country') or '').lower()
+        nm = (p.get('name') or {}).get('ru') or (p.get('name') or {}).get('orig') or p['key']
+        base = re.sub(r'\s*\d{4}\s*(года)?', ' ', nm); base = re.sub(r'^(Перв(ый|ая|ое)|Втор(ой|ая)|\d+-(й|я))\s+', '', base); base = re.sub(r',\s*\)', ')', base); base = re.sub(r'\(\s*\)', '', base); base = re.sub(r'\s+', ' ', base).strip(' ,'); base = base[:1].upper() + base[1:]
+        slug = re.sub(r'[^a-z]+', '', ((p.get('name') or {}).get('orig') or nm).lower())[:12] or 'fair'
+        r.update({'k': p['key'], 'c': c, 'y': p.get('year'), 'm': int(d[5:7]) - 1 if d else 9, 'hn': short(base, 60), 'hk': 'n_' + c + '_' + slug})
+        if not d: r['e'] = 1
+        N.append(r)
     js = ('/* 0.80, блок 8 (ТЗ 8.14, Р3): паспорта выставок и авиасалонов — сгенерировано tools/gen_shows80.py из research/0.80/shows. Не править руками. */\n'
           'const SHOWP80=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
-          'const AIRSHOWS80=' + json.dumps(A, ensure_ascii=False, separators=(',', ':')) + ';\n')
+          'const AIRSHOWS80=' + json.dumps(A, ensure_ascii=False, separators=(',', ':')) + ';\n'
+          'const NATSHOWS80=' + json.dumps(N, ensure_ascii=False, separators=(',', ':')) + ';\n')
     open(OUT, 'w', encoding='utf-8').write(js)
     print(f'выставок {len(out)} (с датой {sum(1 for r in out.values() if r.get("d"))}, с фактами {sum(1 for r in out.values() if r.get("f"))}, '
           f'с премьерами {sum(1 for r in out.values() if r.get("deb"))}, с картинкой {sum(1 for r in out.values() if r.get("img"))}); авиасалонов {len(A)}; {len(js)//1024} КБ')
