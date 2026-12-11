@@ -19,7 +19,7 @@ with sync_playwright() as p:
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script("localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false,gfx:'2d'}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')")
     pg.goto(GAME_URL);pg.wait_for_timeout(600)
-    CK(pg.evaluate("()=>GAME_VER").startswith('0.7'),'игра открылась')
+    CK(pg.evaluate("()=>GAME_VER").startswith(('0.7','0.8')),'игра открылась')
     pg.click('[data-act=newgame]');pg.click('[data-act=ngDir][data-v=car]');pg.click('[data-act=country][data-v=de]');pg.click('[data-act=pion][data-v=custom]');pg.wait_for_timeout(100)
     CK(pg.locator('[data-act=sorigin]').count()==0,'1895 год: выбора происхождения нет')
     pg.click('[data-act=syear][data-v="1946"]');pg.wait_for_timeout(100)

@@ -2,7 +2,7 @@
 require('./harness.js')(`{
   const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
   let ok=0,bad=0;const CK=(c,n)=>{if(c){ok++;}else{bad++;console.log('  ✗ '+n);}};
-  CK(/^0\\.7[5-9]/.test(GAME_VER),'версия 0.75 и новее');
+  CK(/^0\\.(7[5-9]|8[0-9])/.test(GAME_VER),'версия 0.75 и новее');
   const L=FR_HIST.filter(h=>h.late),ids=new Set(FR_HIST.map(h=>h.id));
   CK(L.length===33&&ids.size===FR_HIST.length,'операций после Кореи — 33, имена не повторяются: '+L.length);
   CK(L.every(h=>h.y>=1956&&h.y<=1999&&FR_T[h.k]&&h.n&&h.d.length>60&&h.after.length>60&&new RegExp(String(h.y)).test(h.w)),'у каждой — вид, название, задача, «как было» и свой год в дате');

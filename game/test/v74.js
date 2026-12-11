@@ -4,7 +4,7 @@ require('./harness.js')(`{
   console.warn=function(){};let bad=0,ok=0;const CK=(c,n)=>{if(c)ok++;else{bad++;console.log('FAIL',n);}};
   const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
   const R=(id,y)=>RACES.find(r=>r.id===id&&r.y===y),area=T=>{let A=0;const P=T.pts,n=T.n;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];A+=a[0]*b[2]-b[0]*a[2];}return A/2;};
-  CK(/^0\\.7[4-9]/.test(GAME_VER),'версия 0.74 и новее');
+  CK(/^0\\.(7[4-9]|8[0-9])/.test(GAME_VER),'версия 0.74 и новее');
   // ---------- автодромы с очертанием: круг настоящей длины ----------
   {const z=R('nlgp',1952),T=buildTrack(z,60),L=T.n*T.step;CK(trackCfg(z).realLap===4193&&T.closed&&Math.abs(L-4193)<60,'Зандворт: круг 4,19 км (в игре '+Math.round(L)+' м)');
     CK(area(T)<0,'Зандворт: по часовой стрелке (как в жизни)');

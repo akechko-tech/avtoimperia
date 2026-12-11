@@ -13,7 +13,7 @@ function jumpSheetHTML(s){return `<div class="row"><h2>Быстрый перех
 function openJump(){openSheet(jumpSheetHTML(G));}
 function jumpTo(s,t,k,mk){tab=t;
   /* 0.80: «Финансы» — своя вкладка (8.10); разделы «Моделей»/«Гонок» лежат на своих кнопках подразделов (8.1, 8.7) */
-  if(t==='plant'&&k==='fin'&&typeof vFin80==='function'&&s.mode!=='racer'){tab='fin';save();render();try{window.scrollTo(0,0);}catch(_){}return;}
+  if(t==='plant'&&k==='fin'&&typeof vFin80==='function'&&s.mode!=='racer'){tab='fin';save();render();try{window.scrollTo(0,0);}catch(_){errQuiet(_);}return;}
   try{const D=typeof SUB51!=='undefined'&&SUB51[t];if(D&&D.of&&typeof subSet==='function'){const sk=D.of['fc-'+k]||D.of['sec-'+k]||D.of[k]||(D.old&&D.old[k]);if(sk)subSet(s,t,sk);}}catch(_){errQuiet(_);}
   if(t==='log'&&typeof subSet==='function'&&(k==='emp'||k==='film')){try{subSet(s,'log',k);}catch(_){errQuiet(_);}}
   else{setOpen(k,true);if(t==='market'&&typeof mk9Set==='function'){try{mk9Set(s,mk==='world'?'world':s.country);}catch(_){errQuiet(_);}}}

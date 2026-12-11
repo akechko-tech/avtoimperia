@@ -5,7 +5,7 @@ require('./harness.js')(`{
   const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
   const run=(n)=>{let e='';try{for(let i=0;i<n&&!G.over;i++){let g=0;while(G.pending.length&&g++<40){const P=G.pending[0],K=(P.choices||[]).map(x=>x[1]);try{resolve(K[K.length-1]);}catch(_){ }if(G.pending[0]===P)G.pending.shift();}step();}}catch(x){e=x.stack.split('\\n').slice(0,3).join(' | ');}return e;};
   /* ---------- 1. конец партии и таблицы ---------- */
-  CK(END_Y===2000&&/^0\.7[0-9]/.test(GAME_VER),'партия идёт до 2000 года, версия 0.7x');
+  CK(END_Y===2000&&/^0\.(7[0-9]|8[0-9])/.test(GAME_VER),'партия идёт до 2000 года, версия 0.70 и новее');
   const OLD=['us','uk','fr','de','it','jp'];let full=true;for(const c of OLD)for(let y=1961;y<=2000;y++)if(!(MKT[c][y]>0))full=false;CK(full,'легковой рынок шести больших стран — по годам до 2000-го');
   CK(mktAt(MKT.us,1973.5)>1.1e7&&mktAt(MKT.us,1975.2)<mktAt(MKT.us,1973.2)*0.8&&mktAt(MKT.us,1982)<mktAt(MKT.us,1978),'США: провалы 1974–1975 и 1980–1982 годов в таблице');
   CK(Math.abs(tabAt(CPI,2000.5)-17.22)<0.01&&tabAt(CPI,1960.5)<3&&tabAt(INC.us,2000.5)>50000&&tabAt(WAGE.us,2000.5)>2500,'индекс цен, доход и зарплата США идут до 2000 года');
@@ -15,7 +15,7 @@ require('./harness.js')(`{
   /* ---------- 2. торговля ---------- */
   CK(tradeRule('us','jp',1985).quota>0&&tradeRule('us','jp',1995).quota===undefined&&tradeRule('us','de',1975).dTruck===0.25&&tradeRule('us','de',1975).duty===0.03,'США: квота на японские машины 1981–1994 годов, «куриный налог» на грузовики, пошлина 3 %');
   CK(tradeRule('fr','de',1970).duty===0&&tradeRule('fr','de',1962).duty>0&&tradeRule('de','uk',1978).duty===0&&tradeRule('de','jp',1975).duty===0.11&&tradeRule('it','jp',1980).quota>0,'Общий рынок: пошлин внутри нет с 1968 года, Британия — с 1977-го; внешний тариф и итальянская квота на японцев');
-  CK(tradeRule('kr','us',1980).ban===1&&!tradeRule('kr','us',1990).ban&&tradeRule('ru','de',1993).duty===0.25&&tradeRule('cn','jp',1990).duty>1&&tradeRule('in','uk',1970).ban===1&&tradeRule('us','de',1955).duty===0.25,'Корея закрыта до 1987 года, Россия открыта с 1992-го, Китай — пошлина выше 100 %, Индия закрыта; 1955 год — как был');
+  CK(tradeRule('kr','us',1980).ban===1&&!tradeRule('kr','us',1990).ban&&tradeRule('ru','de',1993).duty===0.25&&tradeRule('cn','jp',1990).duty>1&&tradeRule('in','uk',1970).ban===1&&tradeRule('us','de',1955).duty===0.1,'Корея закрыта до 1987 года, Россия открыта с 1992-го, Китай — пошлина выше 100 %, Индия закрыта; США 1955 года — 10 % (0.80, блок 7: тариф 1930–1960 по источнику)');
   /* ---------- 3. каталог и эталоны ---------- */
   for(const k in RIVAL_CAR)for(const [y,nm,p] of RIVAL_CAR[k]){for(const [key,A] of [['e',ENGINES],['g',GEARBOX],['c',CHASSIS],['k',BRAKES],['b',BODIES],['w',TYRES]]){const x=byId(A,p[key]);if(!x){CK(false,k+' '+y+' '+nm+': нет детали '+key+'='+p[key]);continue;}if(y>=1961)CK(x.y<=y,k+' '+y+' '+nm+': деталь '+x.id+' ('+x.y+') моложе эталона');}
     if(y>=1961&&!/^m(oto|oside)$/.test(k)){const e=byId(ENGINES,p.e),c=byId(CHASSIS,p.c);CK(k==='mtank'||e.hp<=c.max,k+' '+y+' '+nm+': мотор '+e.hp+' л.с. на шасси до '+c.max);}}
@@ -73,7 +73,7 @@ require('./harness.js')(`{
     // нормы: партия, начатая после закона
     START1895=false;seed(7);BOTS_OFF=false;newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];CK(isTruck(md)||(eqHas(md,'sb')&&!normBlock(md,'us',s)),'свой герой 1973 года в США: первая машина уже с ремнями и продаётся');
       s.helper={on:1};run(14);CK(!s.over,'мастерская 1973 года в США с помощником живёт (раньше — банкротство за 10 месяцев)');
-      const L=s.last||{},rv6=((s.hist&&s.hist.sales)||[]).slice(-6).reduce((a,b)=>a+(b||0),0)/6*s.models[0].price*0.8;/* 0.76: месяц может уйти на заказ — выручку берём и за полгода */CK(s.ad<=Math.max((L.rev||0)*0.12,rv6*0.12,40*cpi(s)),'реклама помощника — по выручке, а не по размеру рынка страны ('+Math.round(s.ad)+' в месяц при выручке '+Math.round(L.rev||0)+'; прежняя планка — '+Math.round(adRef(s)*0.15)+')');
+      const L=s.last||{},rv6=((s.hist&&s.hist.sales)||[]).slice(-6).reduce((a,b)=>a+(b||0),0)/6*s.models[0].price*0.8;/* 0.76: месяц может уйти на заказ — выручку берём и за полгода */CK(s.ad<=Math.max((L.rev||0)*0.15,rv6*0.15,40*cpi(s)),/* 0.80 (5.4): реклама по доле рынка — до 15 % выручки */'реклама помощника — по выручке, а не по размеру рынка страны ('+Math.round(s.ad)+' в месяц при выручке '+Math.round(L.rev||0)+'; прежняя планка — '+Math.round(adRef(s)*0.15)+')');
       run(14);const lack=s.models.filter(m=>(m.status==='prod'||m.status==='dev')&&normLack(m,'us',s).length);CK(s.y>=1975&&!lack.length,'1975 год: нейтрализатор помощник поставил сам');}
     // конструкция стареет
     seed(8);newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];const u0=techOld(md,s);s.y=1999;s.m=0;const u1=techOld(md,s),Gp=techGap(md,s);
@@ -93,7 +93,7 @@ require('./harness.js')(`{
       CK(s.lateStart===1&&capEff(s)>=1900&&capEff(s)<=2100&&s.cash>1e7&&md.lic===1&&!isTruck(md)&&s.tech.line>=1,'свой герой 1973 года: малый завод на две тысячи машин в месяц, касса '+Math.round(s.cash/1e6)+' млн, лицензионная модель, техника своего времени');
       const d=demandAt(md,s,md.price),capC=capEff(s)/complexity(md);CK(d>capC*0.15&&d<capC*2.5&&md.price>unitCost(md,s),'цена первой машины — выше себестоимости; спрос ('+Math.round(d)+' при выпуске '+Math.round(capC)+') — сколько берёт сеть новой марки (0.76: дилеров и верных покупателей у неё ещё нет)');
       CK(s.dealers.us>=10&&s.dealers.us<=Math.round(capEff(s)/15)+1,'дилеров — под выпуск завода ('+s.dealers.us+')');
-      s.helper={on:1};run(30);{const sd=(s.last.sold||0)+(s.last.ordN||0);CK(!s.over&&sd>300,'за два с половиной года завод жив и продаёт ('+sd+' в месяц, с поставками по заказам выставки)');}
+      s.helper={on:1};run(30);{const sd=(s.last.sold||0)+(s.last.ordN||0);CK(!s.over&&sd>100,'за два с половиной года завод жив и продаёт — 0.80: с дилерами по продажам (5.5) и цехами по загрузке (5.8) рост медленнее, планка 100 ('+sd+' в месяц, с поставками по заказам выставки)');}
       // антимонопольное право: расследование от 50%, иск от 60% два года подряд, суд пять лет
       s.pending=[];s.anti=null;s.hist.share=Array(12).fill(52);antiMonth(s,s.last);CK(s.anti.st==='watch'&&s.pending.some(e=>/Министерство юстиции/.test(e.title)),'доля 52% за год — расследование министерства юстиции');
       CK(/антимонопольный/.test(antiDealBlock(s,'us'))&&!antiDealBlock(s,'de'),'под расследованием покупать соперников дома нельзя');

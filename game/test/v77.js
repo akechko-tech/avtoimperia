@@ -3,7 +3,7 @@ require('./harness.js')(`{
   let ok=0,bad=0;const CK=(c,n)=>{if(c)ok++;else{bad++;console.log('ПРОВАЛ: '+n);}};
   const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};
   console.warn=function(){};START1895=false;BOTS_OFF=false;
-  CK(/^0\\.7[7-9]/.test(GAME_VER),'версия 0.77 и новее');
+  CK(/^0\\.(7[7-9]|8[0-9])/.test(GAME_VER),'версия 0.77 и новее');
   CK(ORIGIN_IDS.join()==='lic,moto,air,truck,rich'&&ORIGIN_IDS.every(k=>ORIGINS[k].n&&ORIGINS[k].t&&ORIGINS[k].has&&ORIGINS[k].no&&ORIGINS[k].ex),'пять происхождений (0.80, 5.7: «мастерская богатого основателя»), у каждого — рассказ, «есть» и «нет»');
   CK(!originOk('gt')&&originDef('de')==='moto'&&originDef('jp')==='moto'&&originDef('se')==='air'&&originDef('us')==='lic','мастерской основателя нет; путь страны по умолчанию');
   // план старта

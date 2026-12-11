@@ -3,7 +3,7 @@
 require('./harness.js')(`{
   const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};};console.warn=function(){};
   let ok=0,bad=0;const CK=(c,n)=>{if(c){ok++;}else{bad++;console.log('  ✗ '+n);}};
-  CK(/^0\\.7[6-9]/.test(GAME_VER),'версия 0.76 и новее');
+  CK(/^0\\.(7[6-9]|8[0-9])/.test(GAME_VER),'версия 0.76 и новее');
   START1895=false;BOTS_OFF=false;seed(5);newGame('custom','us','','normal','Т',{y0:1960});const s=G,md=s.models[0];
   // 1. дилеры
   CK(dealerLive({y:1895,m:0})===0.25&&dealerLive({y:1929,m:0})===1.5&&dealerLive({y:1960,m:0})===4&&dealerLive({y:1985,m:0})===6.5,'сколько машин в месяц нужно дилеру: 0,25 в 1895-м, 1,5 в 1929-м, 4 в 1960-м, 6,5 с 1980-го');

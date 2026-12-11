@@ -29117,7 +29117,7 @@ function jumpSheetHTML(s){return `<div class="row"><h2>Быстрый перех
 function openJump(){openSheet(jumpSheetHTML(G));}
 function jumpTo(s,t,k,mk){tab=t;
   /* 0.80: «Финансы» — своя вкладка (8.10); разделы «Моделей»/«Гонок» лежат на своих кнопках подразделов (8.1, 8.7) */
-  if(t==='plant'&&k==='fin'&&typeof vFin80==='function'&&s.mode!=='racer'){tab='fin';save();render();try{window.scrollTo(0,0);}catch(_){}return;}
+  if(t==='plant'&&k==='fin'&&typeof vFin80==='function'&&s.mode!=='racer'){tab='fin';save();render();try{window.scrollTo(0,0);}catch(_){errQuiet(_);}return;}
   try{const D=typeof SUB51!=='undefined'&&SUB51[t];if(D&&D.of&&typeof subSet==='function'){const sk=D.of['fc-'+k]||D.of['sec-'+k]||D.of[k]||(D.old&&D.old[k]);if(sk)subSet(s,t,sk);}}catch(_){errQuiet(_);}
   if(t==='log'&&typeof subSet==='function'&&(k==='emp'||k==='film')){try{subSet(s,'log',k);}catch(_){errQuiet(_);}}
   else{setOpen(k,true);if(t==='market'&&typeof mk9Set==='function'){try{mk9Set(s,mk==='world'?'world':s.country);}catch(_){errQuiet(_);}}}
@@ -30423,7 +30423,7 @@ function pathHTML80(k,y){const P=typeof HERO_PATH80!=='undefined'&&HERO_PATH80[k
 function profFix80(s){if(!s||!s.hold||!s.hold.length)return null;const P=PIONEERS[s.pioneer];const sg=P&&P.b&&P.b.seg;if(!sg)return null;
   const key=s.y*12+s.m+':'+s.hold.length+':'+s.hold.map(h=>h.mode+(h.st||0)).join(',');if(s._pf80&&s._pf80.k===key)return s._pf80.v;
   let v=null;for(const g in sg){if(!(sg[g]<1))continue;for(const h of s.hold){if(!(h.mode==='int'||(h.mode==='sub'&&(h.st||0)>=0.51)))continue;
-    const cp=(COMPS[h.c]||[])[h.i];let mc=null;try{mc=cp?maMainClass(cp,s,h.c):null;}catch(_){}if(mc===g){(v||(v={}))[g]=cp.n;break;}}}
+    const cp=(COMPS[h.c]||[])[h.i];let mc=null;try{mc=cp?maMainClass(cp,s,h.c):null;}catch(_){errQuiet(_);}if(mc===g){(v||(v={}))[g]=cp.n;break;}}}
   Object.defineProperty(s,'_pf80',{value:{k:key,v},writable:true,configurable:true,enumerable:false});return v;}
 {const f0=PB;PB=function(){const b=f0.apply(this,arguments);try{const F=G&&profFix80(G);if(!F)return b;const seg={...b.seg};for(const g in F)seg[g]=1;return {...b,seg};}catch(e){return b;}};}
 // журнал: снятая или вернувшаяся слабость — одной строкой
@@ -30445,14 +30445,14 @@ function compTruckTag80(cp){try{const t=(cp&&cp.mix&&cp.mix.truck)||0;return t>=
 const PAT_BRANDS80=['Ford','Mercedes-Benz','Mercedes','Benz','Daimler','Chevrolet','Chrysler','Dodge','Plymouth','Pontiac','Buick','Cadillac','Oldsmobile','Lincoln','Packard','Studebaker','Hudson','Nash','GM','General Motors','Toyota','Nissan','Datsun','Honda','Mazda','Mitsubishi','Subaru','Isuzu','BMW','Volkswagen','VW','Porsche','Audi','NSU','Opel','Fiat','Lancia','Alfa Romeo','Ferrari','Maserati','Renault','Peugeot','Citroën','Panhard','Bugatti','Jaguar','Rolls-Royce','Bentley','Austin','Morris','Rover','Triumph','Volvo','Saab','Scania','Hyundai','Kia','Tata','Lamborghini','Bosch','Dunlop','Michelin','Goodyear','Firestone','Pirelli','Continental','ZF','Borg-Warner','Hydra-Matic','Duesenberg','Hispano-Suiza','Lotus','Cosworth','Coventry Climax','BRM'];
 function patNm80(s,x){try{const nm=String(x.name||''),own=String(s.company||'').replace(/[«»"]/g,'').trim();
     const b=PAT_BRANDS80.filter(t=>nm.indexOf(t)===0&&!/[A-Za-zА-Яа-я]/.test(nm.charAt(t.length)||' ')).sort((a,c)=>c.length-a.length)[0];
-    let hb='';try{hb=((typeof heroBrand==='function'&&heroBrand(s.pioneer))||{}).n||'';}catch(_){}const wk=((PIONEERS[s.pioneer]||{}).wiki)||'';
+    let hb='';try{hb=((typeof heroBrand==='function'&&heroBrand(s.pioneer))||{}).n||'';}catch(_){errQuiet(_);}const wk=((PIONEERS[s.pioneer]||{}).wiki)||'';
     if(!b||(own&&own.indexOf(b)===0)||hb.indexOf(b)===0||wk.indexOf(b)>=0)return nm;   // своя марка героя (Форд — Ford) — имя прежнее
     let k=null;for(const c in OWN_CAT)if((OWN_CAT[c].arr()||[]).some(q=>q.id===x.id)){k=c;break;}
     const kind=k?OWN_CAT[k].n:'Узел',i=nm.indexOf(','),spec=i>0?nm.slice(i+1).trim():'';
     return `${kind} «${own||'вашей марки'}»${spec?', '+spec:''} (в истории — ${nm}, ${x.y})`;}catch(e){return x&&x.name||'';}}
 
 /* ================= MAIN MENU ================= */
-const GAME_VER='0.77';
+const GAME_VER='0.80';
 const MS=document.getElementById('menuScreen');
 function showMainMenu(){
   stopAuto&&stopAuto();closeSheet();closePaper();document.querySelector('.wrap').hidden=true;document.querySelector('.bar-nav').hidden=true;
