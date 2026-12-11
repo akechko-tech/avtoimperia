@@ -476,7 +476,7 @@ function render(){
   });
   // 0.37: авиатор (только аэропланы) — свои вкладки; у автомобильной фирмы — раздел авиацеха на каждой вкладке
   errStep('вид раздела',()=>{airNav();try{if(tab==='market'&&typeof subOn==='function'&&subOn(s))mk9Sync(s);}catch(_){errQuiet(_);}
-    let h;try{h=airOnly(s)?airView(tab):airSwitchOn(s)&&tab!=='log'?lineSwitchHTML(s)+(uiLine==='air'?airSubView(s,tab):tab==='plant'?vPlant():tab==='models'?vModels():tab==='market'?vMarket():vRace()):tab==='plant'?vPlant()+airPlantCard(s):tab==='models'?vModels()+airModelsCard(s):tab==='market'?vMarket()+airMarketCard(s):tab==='race'?vRace()+airSkyCard(s):vLog();}catch(e){h=tabErrHTML(tab,errNote(e,'раздел «'+tabTitle(tab)+'»'));}
+    let h;try{h=tab==='fin'&&typeof vFin80==='function'&&s.mode!=='racer'?vFin80():airOnly(s)?airView(tab):airSwitchOn(s)&&tab!=='log'?lineSwitchHTML(s)+(uiLine==='air'?airSubView(s,tab):tab==='plant'?vPlant():tab==='models'?vModels():tab==='market'?vMarket():vRace()):tab==='plant'?vPlant()+airPlantCard(s):tab==='models'?vModels()+airModelsCard(s):tab==='market'?vMarket()+airMarketCard(s):tab==='race'?vRace()+airSkyCard(s):vLog();}catch(e){h=tabErrHTML(tab,errNote(e,'раздел «'+tabTitle(tab)+'»'));}
     document.getElementById('view').innerHTML=h;try{if(typeof crDecorate==='function')crDecorate(document.getElementById('view'));}catch(_){errQuiet(_);}
   try{subApply(s);}catch(e){console.warn('sub',e);}   // 0.51, этап 9: сверху выбор подраздела, ниже только выбранное (30e-sub51.js)
   });

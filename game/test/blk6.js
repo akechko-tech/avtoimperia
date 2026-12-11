@@ -59,5 +59,15 @@ require('./harness.js')(`{
    s.adPol80='eff';adTick80(s);CK(s.ad===E.eff,'«Эффективная» ставит бюджет');s.adPol80='max';adTick80(s);CK(s.ad===E.max,'«Максимальная» — до насыщения');
    s.adPol80='own';s.ad=0;adEff80.k=null;const T=adviceList(s).filter(t=>t.icon==='📰');CK(T.length<=1&&(!T.length||/Эффективная/.test(T[0].btn)),'помощник напоминает о перекосе — одним делом');
    s.ui=s.ui||{};s.ui.mk9=s.country;const h=vMarket();const a=h.indexOf('id="fc-adc80"'),p=h.indexOf('id="fc-cprice80"');CK(a>0&&p>=0&&a>p&&h.indexOf('id="fc-adc"')<0,'карточка рекламы — сразу под ценой страны, старой внизу нет');}
+  // ================= 8.10. «Финансы» — отдельная вкладка =================
+  {const s=load('toyoda-1961-06');const h=vFin80();CK(['fc-finhead80','fc-finpl80','fc-finsrc80','fc-finown80','fc-fininv80'].every(id=>h.includes('id="'+id+'"')),'8.10: «Финансы» — касса, доходы и расходы, где взять деньги, совладельцы, вложения');
+   CK(!/id="fc-fin"/.test(vPlant()),'на «Заводе» складки «Финансы» больше нет');
+   const G6=finGroups80(s.last),sum=G6.reduce((a,r)=>a+r[1],0);CK(Math.abs(sum-s.last.profit)<1,'шесть строк сходятся с итогом месяца');
+   const c0=s.cash,V=companyValue(s),b=bondIssue80(s,V*0.1);CK(b>0&&s.cash===c0+b&&(s.bonds80||[]).length===1,'облигации: деньги в кассе');const cp=bondCoupon80(s),c1=s.cash;bondTick80(s);CK(Math.abs(c1-s.cash-Math.round(cp))<1,'купон каждый месяц');
+   const own0=ownShare80(s),c2=s.cash;CK(ipoDo80(s,0.1)&&s.jsc80&&s.cash>c2&&Math.abs(ownShare80(s)-own0*0.9)<0.01,'выход на биржу: 10 % — деньги, доля ×0,9');
+   stakeAsk80(s,0.1);const c3=s.cash;s.stakeQ80.t=mi(s);stakeTick80(s);CK(s.cash>c3&&!s.stakeQ80,'продажа доли партнёру — через три месяца');
+   s.partners=[{n:'А',sh:0.4,t:0}];CK(!coBlock80(s,'capSell')===false&&/против/.test(coBlock80(s,'maSell')),'доля 60 %: совладельцы блокируют продажу марки');
+   s.partners=[{n:'А',sh:0.6,t:0}];s.m=0;delete s.coPlan80;coPlanTick80(s);CK(s.coPlan80&&s.coPlan80.y===s.y&&s.coPlan80.no.length>0,'доля 40 %: план совладельцев на год — '+(s.coPlan80&&s.coPlan80.no.join(',')));
+   s.partners=[];CK(coBlock80(s,'maSell')==='','своё дело — решения ваши');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

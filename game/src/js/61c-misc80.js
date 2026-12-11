@@ -23,3 +23,14 @@ ACT.cGo80=function(d){const s=G;if(cGo80(s,d.c,d.k)){try{BP_CACHE.clear();}catch
 
 // 8.6: реклама — три положения (31z4-ad80.js)
 ACT.adPol80=function(d){const s=G;if(!['max','eff','own'].includes(d.v))return;s.adPol80=d.v;adTick80(s);logTo80(s,`Реклама: ${d.v==='max'?'максимальная':d.v==='eff'?'эффективная':'своя сумма'} — ${money(s.ad||0)} в месяц.`);save();rerender();};
+
+// 8.10: «Финансы» — облигации, акции, доля (30q-fin80.js)
+ACT.bond80=function(d){const s=G;if(bondIssue80(s,+d.n)){save();rerender();flushToasts();}};
+ACT.ipo80=function(d){const s=G,k=+d.k;if(!confirmOnce('ipo'+k+mi(s),`Продать ${Math.round(k*100)} % дела на бирже? Акционеры будут получать свою долю прибыли.`))return;if(ipoDo80(s,k)){save();rerender();flushToasts();}};
+ACT.stake80=function(d){const s=G;if(stakeAsk80(s,+d.k)){save();rerender();}};
+['raceSetup','raceQuick'].forEach(a=>{const f0=ACT[a];if(!f0)return;ACT[a]=function(){try{if(coRaceBan80(G)){toast(`План совладельцев на ${G.y} год: без гонок.`);return;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};});
+
+// 8.10: власть совладельцев (30q-fin80.js)
+['capSell','impSell','leaveCountry','maSell','maMerge','loan','capAdd'].forEach(a=>{const f0=ACT[a];if(!f0)return;ACT[a]=function(d){const s=G;try{const k=a==='capAdd'?'cap':a;
+    const P=s.coPlan80&&s.coPlan80.y===s.y&&ownShare80(s)<0.5?s.coPlan80:null;if(P&&P.no.includes(k)){toast(`План совладельцев на ${s.y} год: ${CO_PLAN80[k]}.`);return;}
+    if(a!=='capAdd'){const why=coBlock80(s,a);if(why&&(a!=='loan'||s.loan+(+d.n||0)>=companyValue(s)*0.3)){toast(why);return;}}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};});
