@@ -39,3 +39,49 @@ cut m80_ru_kolokolchiki 189 s 1553137
 == job render
 anthem: download https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2
 anthem80: soundfont /home/runner/work/_temp/anthem80/MuseScore_General.sf2 MuseScore General (S. Christian Collins, MIT)
+== job publish
+publish failed m80_in_hridoy.m4a release not found
+
+publish failed m80_in_pran.m4a release not found
+
+publish failed m80_in_tor.m4a release not found
+
+publish failed m80_it_angelare.m4a release not found
+
+publish failed m80_it_funiculi.m4a release not found
+
+publish failed m80_it_graziella.m4a release not found
+
+publish failed m80_it_luna.m4a release not found
+
+publish failed m80_it_marenara.m4a release not found
+
+publish failed m80_kr_doraji.m4a release not found
+
+publish failed m80_kr_gunbam.m4a release not found
+
+publish failed m80_kr_jindo.m4a release not found
+
+publish failed m80_ru_kolokolchiki.m4a release not found
+
+publish failed m80_ru_sopki_bragin.m4a release not found
+
+publish failed m80_ru_vorot.m4a release not found
+
+publish failed m80_ru_yablochko.m4a release not found
+
+publish failed m80_uk_daisy.m4a release not found
+
+publish failed m80_uk_hello.m4a release not found
+
+publish failed m80_uk_naughty.m4a release not found
+
+publish failed m80_uk_tilley1.m4a release not found
+
+publish failed m80_us_comemay.m4a release not found
+
+publish failed m80_us_rubber.m4a release not found
+
+publish failed m80_us_valley.m4a release not found
+
+published total 0 of 22
