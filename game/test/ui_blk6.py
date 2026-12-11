@@ -123,6 +123,13 @@ with sync_playwright() as p:
     CK('прибыль' in t and 'доля в месяц' in t, 'по кнопке — что даст каждый способ')
     pg.screenshot(path=out + 'anti.png', full_page=False)
     CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (6.1): ' + '; '.join(errs[:2]))
+    # ---------- 6.2: заказы на «Заводе» ----------
+    load(pg, 'toyoda-1961-06')
+    pg.evaluate("()=>{const md=G.models.find(m=>m.status==='prod');G.orders=[{id:'t1',md:md.id,n:100,left:100,price:1000,due:mi(G)+6,who:'Почта',start:mi(G)}];tab='plant';render();}"); pg.wait_for_timeout(300)
+    pg.click('#fc-orders80 [data-v=ok]'); pg.wait_for_timeout(300)
+    CK(pg.evaluate("()=>G.orders[0].ok80===1&&!!document.querySelector('#fc-orders80 [data-v=rush]')"), '6.2: «Принять» — у заказа кнопки «Поднять цену», «Вперёд дилеров», «Отказать»')
+    pg.screenshot(path=out + 'orders.png')
+    CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (6.2): ' + '; '.join(errs[:2]))
     ctx.close(); b.close()
 print(('OK' if not bad else 'ОШИБКИ') + ': %d из %d' % (ok, ok + bad))
 sys.exit(1 if bad else 0)

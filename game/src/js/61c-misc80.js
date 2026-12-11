@@ -37,3 +37,6 @@ ACT.stake80=function(d){const s=G;if(stakeAsk80(s,+d.k)){save();rerender();}};
 
 // 6.1: антимонопольное расследование — семь кнопок (11m2-anti80.js)
 ACT.anti80=function(d){const s=G;if((d.k==='split'||d.k==='settle')&&!confirmOnce('anti'+d.k,d.k==='split'?'Выделить самое большое отделение в отдельную фирму?':'Подписать мировое соглашение: пять лет без покупок соперников дома и с долей у 59 %?'))return;if(antiGo80(s,d.k)){save();rerender();flushToasts();}};
+
+// 6.2: заказы — кнопки (30r-orders80.js)
+ACT.ord80=function(d){const s=G;if(d.v==='drop'&&!confirmOnce('ord'+d.k,'Расторгнуть заказ? Неустойка — 10 % остатка, репутация −3.'))return;const m=ordDo80(s,+d.k,d.v);if(m){logTo80(s,m);toast(m);save();rerender();}};

@@ -78,5 +78,13 @@ require('./harness.js')(`{
    const L=O.find(o=>o.id==='lic');CK(L&&L.F&&L.F.sh<(s.last.share||1),'«Лицензии соперникам» отдают часть покупателей');
    const p0=s.models.filter(m=>m.status==='prod'&&!isMoto(m)).map(m=>m.price);antiGo80(s,'raise');const p1=s.models.filter(m=>m.status==='prod'&&!isMoto(m)).map(m=>m.price);CK(p1.some((v,i)=>v>p0[i]),'«Поднять цены» поднимает цены дома');
    antiGo80(s,'settle');CK(s.anti.st==='sup'&&s.anti.decree80&&!!antiDealBlock(s,s.country),'мировое соглашение: иск снят, покупки соперников дома запрещены');}
+  // ================= 6.2. Заказы =================
+  {const s=load('toyoda-1961-06'),md=s.models.find(m=>m.status==='prod');s.orders=[{id:'t1',md:md.id,n:100,left:100,price:1000,due:mi(s)+6,who:'Почта',start:mi(s)},{id:'t2',md:md.id,n:50,left:50,price:900,due:mi(s)+1,who:'Армия',start:mi(s)-5,ok80:1}];
+   const h=vPlant(),a=h.indexOf('id="fc-orders80"');CK(a>0&&!/id="fc-orders"/.test(vModels()),'6.2: карточка «Заказы» на «Заводе», в «Моделях» её нет');
+   CK(/Принять/.test(h)&&/Поднять цену/.test(h)&&/Вперёд дилеров/.test(h)&&/Почта/.test(h)&&/Армия/.test(h),'кнопки «Принять», «Отказать», «Поднять цену», «Вперёд дилеров»');
+   const T=adviceList(s).filter(t=>t.icon==='📜');CK(T.length>=1,'помощник говорит о новом заказе');
+   ordDo80(s,0,'ok');CK(s.orders[0].ok80,'«Принять»');const p0=s.orders[1].price;ordDo80(s,1,'up');CK(s.orders[1].ask80&&(s.orders[1].price===p0||s.orders[1].price>p0),'«Поднять цену» — один раз');
+   ordDo80(s,0,'rush');CK(s.orders[0].rush80===1,'«Вперёд дилеров»');const c0=s.cash;ordDo80(s,1,'drop');CK(s.orders.length===1&&s.cash<c0,'«Отказать» у принятого — неустойка');
+   md.stock=(md.stock||0)+500;const l0=s.orders[0].left;G=s;step();CK(s.orders.length===0||s.orders[0].left<l0-l0/6,'«Вперёд дилеров» сдаёт больше обычного графика: осталось '+(s.orders[0]?s.orders[0].left:0)+' из '+l0);}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);
