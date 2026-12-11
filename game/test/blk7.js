@@ -72,5 +72,8 @@ require('./harness.js')(`{
   s=migrate(__S.read('honda-1971-04'));G=s;s.rdept=Math.max(1,s.rdept||0);rhSet80(s,'car',true);CK(rhOn80(s,'car')&&s.tm.auto,'«Помощник» включается для авто');
   s.rdeal80={k:'car',who:'Rob Walker Racing',price:40000,t:mi(s)};s.rdeal80b=1;{rhTick80(s);CK(!s.rdeal80&&s.rsold80&&s.rsold80[s.y]>=1,'помощник сам продаёт машину частнику');}
   s.rdeal80={k:'team',who:'X',price:1e6,t:mi(s)};rhTick80(s);CK(s.rdeal80&&s.rdeal80.k==='team','продажа команды — развилка игроку, помощник её не трогает');
+  // 1.3.3: Монте-Карло лет сбора — город старта
+  {const mc=RACES.find(r=>r.id==='mcrally'&&r.y===1955);CK(mc&&mcConc80(mc)&&mcCities80(mc).some(c=>c[0]==='Осло'),'Монте-Карло 1955 — сбор, среди городов старта есть Осло');
+   s=migrate(__S.read('ford-1957-06'));G=s;s.mc80={};s.mc80[mc.key]='Осло';CK(mcPick80(s,mc)[0]==='Осло'&&/Город старта/.test(mcSetHTML80(s,mc)),'выбранный город старта — на карточке');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
