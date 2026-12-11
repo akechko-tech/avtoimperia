@@ -34,8 +34,6 @@ laurin	заграничные отделения L&K (кроме лицензи�
 olds	заграничные сборочные заводы Oldsmobile/Olds Motor Works	Parallel Search: motortrend, outrightolds, hemmings	кроме факта экспорта 1904 в 18 стран отделения за рубежом не найдены
 olds	Curved Dash: вес, цена и скорость есть, тираж по годам частично; made_total 19000 — по en.wikipedia	выдержка	
 olds	Jetfire: мощность л.с.	motortrend.com oldsmobile-1	в выдержке только объём 215 куб. дюймов
-olds	заграничные сборочные заводы Oldsmobile/Olds Motor Works	Parallel Search: motortrend, outrightolds, hemmings	кроме факта экспорта 1904 в 18 стран отделения за рубежом не найдены
-olds	Curved Dash: вес, цена и скорость есть, тираж по годам частично; made_total 19000 — по en.wikipedia	выдержка	
 ledwinka	Tatra 603: тираж, цена; Tatra 87/77 цены	velocetoday, historicvehicles
 ledwinka	Tatra: заграничные лицензии (Röhr, Steyr 50): годы и тиражи	prewarcar, voz.co.at
 packard	Twin Six/Eight: вес и макс. скорость; тираж Eight	Parallel Search	нет в выдержках
@@ -68,3 +66,39 @@ chrysler	Chrysler HEMI V8 1951: мощность и объём	Parallel Search	�
 chrysler	год выхода C-300 и Dodge Caravan	Parallel Search: RACT	годы не в выдержке; launched=null
 opel	Opel Blitz, Olympia, Kapitän, Rekord, GT 1968: мощность, цена, тираж	Parallel Search	выдержек нет; оставлены без чисел
 opel	Opel заграничные заводы (Vauxhall, Opel Polska и др.)	Parallel Search	найдено только Darracq и Берлин; зарубежные заводы GM-периода не искались
+meller	Дукс паромобиль: год начала выпуска, мощность, цена	mr.moscow, avia.ru
+meller	Дукс: заграничные отделения; даты лицензий Блерио/Фарман	mr.moscow, ru.wikipedia, aviaru
+frese	Фрезе: характеристики моделей 1900–1910-х, цены; заграничные отделения	cyberleninka — только перечень заказов
+ryabush	АМО-3: число цилиндров; цена; автобусы АМО	amo-zil.ru legendavto
+maybach	Mercedes 35 PS цена и тираж	Parallel Search	цена в источниках не найдена; Йеллинек заказал 36 за 550000 золотых марок
+maybach	Maybach DS8 Zeppelin: цена, тираж	Parallel Search	нет
+maybach	Daimler Phönix: масса	Parallel Search	не найдена
+hendee	101 Scout: hp, цена, тираж	carsofdreams, endscuoio, wikipedia
+hendee	Indian Four 1930–42: cc, hp, цена, тираж	wikipedia, classic-motorcycle-build, historicvehicles
+hendee	Indian: заграничные отделения (Канада, Англия, Австралия) до 1950	wikipedia, historicvehicles, carsofdreams — нет
+harley	Sprint 250/350: цена в USD, тираж	harley-davidson.com, harleysite.de, jalopnik
+horch	Horch/Audi цены 1900–1939	Parallel Search	цены в выдержках не найдены
+horch	Horch: заграничные отделения и лицензии	Parallel Search: audi.com	не найдены (кроме экспорта около 300 машин в 1932)
+horch	Audi Front UW (1933)	Parallel Search	выдержек нет, не добрано
+wanderer	Wanderer: цены моделей	Parallel Search	цен нет в выдержках
+wanderer	Wanderer: мотоцикл 1902 — мотор и вес	Parallel Search	нет
+morris	Morris Oxford/Cowley/Eight: мощность Cowley, тираж Cowley и Morris Eight	Parallel Search	не найдены
+morris	Morris Minor 1928: тираж	Parallel Search	не найден
+morris	Morris Motors Australia (Zetland), Morris-Léon Bollée	Parallel Search	в выдержках нет — искать отдельно
+rolls	Silver Ghost: цена шасси 1907	Parallel Search	нет
+rolls	Phantom I/III, Silver Shadow: цена, мощность	Parallel Search	нет
+rolls	Silver Shadow: мотор, тираж	Parallel Search	нет
+rolls	Bentley и Rolls-Royce за рубежом кроме Спрингфилда	Parallel Search	не найдены
+lanchester	Lanchester: цены 1900–1914, вес, скорость	Parallel Search	нет
+lanchester	Lanchester: лицензии за рубежом	Parallel Search	не найдены
+peugeot	Peugeot 201/203/204: цены	Parallel Search	нет
+peugeot	Peugeot Type 3: мощность, цена	Parallel Search	нет
+peugeot	Peugeot 203: рабочий объём и мощность	Parallel Search: largus, museematra	не найдены; поля null
+bugatti	Type 13/35/57: цены новых машин	Parallel Search	нет
+bugatti	Type 35: итоговый тираж	Parallel Search	источники расходятся: 340 / 460 / 630–640
+bugatti	Bugatti Type 41: цена в франках	Parallel Search	только 100000 RM; everyeye пишет 650000 «sterline» — нелепо, не использовано
+fokker	годы и названия филиалов Фоккера в Бельгии, Чехословакии, Дании, Польше	erih.net (только перечень стран)
+fokker	Fokker F.III/F.VIII/F.XII, C.V: года, тираж, цена	не искал (ограничение объёма)
+fokker	цены самолётов	в прочитанных страницах нет
+dedion	De Dion-Bouton: цена Type D, Type CJ	Parallel Search	Type CJ ~ 11500 франков по rmw.lv — нет явной привязки модели/года; не записано
+dedion	Vis-à-vis 1900: вес	Parallel Search	нет

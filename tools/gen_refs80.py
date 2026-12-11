@@ -48,13 +48,24 @@ def named(model):
 def load():
     rows = []
     for fn in sorted(glob.glob(os.path.join(SRC, 'cars-*.jsonl')) + glob.glob(os.path.join(SRC, 'moto-refs*.jsonl'))):
-        base = os.path.basename(fn); own = bool(re.fullmatch(r'cars-(%s)\.jsonl' % '|'.join(LANDS), base))
+        base = os.path.basename(fn); own = bool(re.fullmatch(r'cars-(%s)(-\d+)?\.jsonl' % '|'.join(LANDS), base))
         for i, line in enumerate(open(fn, encoding='utf-8'), 1):
             if not line.strip(): continue
             try: x = json.loads(line)
             except json.JSONDecodeError: continue
             x['_f'] = base; x['_own'] = own; rows.append(x)
     return rows
+
+def fills():
+    """research/0.80/refs/fill-*.jsonl — добор мощности к строкам, где первый помощник назвал модель, но не нашёл числа"""
+    F = {}
+    for fn in sorted(glob.glob(os.path.join(SRC, 'fill-*.jsonl'))):
+        for line in open(fn, encoding='utf-8'):
+            if not line.strip(): continue
+            try: x = json.loads(line)
+            except json.JSONDecodeError: continue
+            if num((x.get('engine') or {}).get('hp')): F[(x.get('country'), x.get('class'), int(x.get('from') or 0))] = x
+    return F
 
 def overrides():
     """research/0.80/refs/overrides.tsv: страна, класс, год «с», действие (drop | n=… | hp=…), почему — правки основного чата после сверки"""
@@ -66,7 +77,7 @@ def overrides():
     return O
 
 def main():
-    rows = load(); data = collections.OrderedDict(); skipped = []; used = 0; OV = overrides()
+    rows = load(); data = collections.OrderedDict(); skipped = []; used = 0; OV = overrides(); FILL = fills(); filled = 0
     for c in LANDS:
         for cls in CAR + MOTO:
             L = [x for x in rows if x.get('country') == c and x.get('class') == cls and isinstance(x.get('from'), (int, float)) and x.get('model')]
@@ -77,6 +88,11 @@ def main():
             out = []
             for x in L:
                 y = int(x['from']); to = int(x.get('to') or y); e = x.get('engine') or {}; hp = num(e.get('hp')); model = x['model']
+                f = FILL.get((c, cls, y))
+                if f and (not hp or not named(model)):
+                    hp = num(f['engine']['hp']); filled += 1
+                    if f.get('model') and not named(model): model = f['model']
+                    if f.get('maker'): x = dict(x, maker=f['maker'])
                 acts = OV.get((c, cls, y), [])
                 if 'drop' in acts: continue
                 for a in acts:
@@ -118,7 +134,7 @@ def main():
     rep += ['', '## Строки без мощности или без названия модели (в игре на эти годы — мировой эталон)', '']
     rep += ['- %s, %s, %s–%s: %s — %s (`%s`)' % s for s in skipped]
     open(os.path.join(SRC, 'refs-report.md'), 'w', encoding='utf-8').write('\n'.join(rep) + '\n')
-    print('в игру строк:', used, '| без мощности:', len(skipped), '| стран:', len(data))
+    print('в игру строк:', used, '| из них с добранной мощностью:', filled, '| без мощности:', len(skipped), '| стран:', len(data))
     for c in data: sys.stdout.write('  %s %s\n' % (c, {k: sum(1 for r in v if 'n' in r) for k, v in data[c].items()}))
 
 if __name__ == '__main__':
