@@ -1,0 +1,96 @@
+{
+ "id": "may68",
+ "t": "Франция остановилась",
+ "y": 1968,
+ "title": {
+  "c": "Франция остановилась",
+  "s": "Франция, май — июнь 1968 года"
+ },
+ "sh": [
+  {
+   "img": null,
+   "cap": "Париж, 13 мая 1968 года",
+   "say": "Париж, 13 мая 1968 года. Студенты Латинского квартала выходят на улицы, к ним присоединяются профсоюзы: по стране — суточная забастовка. Через день заводы начинают занимать сами рабочие.",
+   "src": [
+    "https://nvo.fr/mai-68-par-ceux-qui-lont-vecu-se-prononcer-dans-chaque-entreprise?logout",
+    "https://www.larousse.fr/encyclopedie/divers/%C3%A9v%C3%A9nements_de_mai_1968/131140"
+   ]
+  },
+  {
+   "c": "14 — 16 мая",
+   "s": "Сюд-Авиасьон, Клеон, Флен, Бийанкур",
+   "say": "14 мая рабочие «Сюд-Авиасьон» под Нантом занимают завод. 15 и 16 мая забастовка приходит на заводы «Рено» — в Клеоне, Сандувиле, Флене и Бийанкуре.",
+   "src": [
+    "https://www.larousse.fr/encyclopedie/divers/%C3%A9v%C3%A9nements_de_mai_1968/131140"
+   ]
+  },
+  {
+   "img": null,
+   "cap": "Завод «Рено» в Бийанкуре",
+   "say": "Бийанкур — самый большой завод страны: 31 800 человек. Говорят: когда Бийанкур чихает, Франция простужается. Его занимают на 33 дня и 34 ночи.",
+   "src": [
+    "https://www.lesutopiques.org/jeunesse-dans-la-greve-mai-juin-1968-aux-usines-renault",
+    "https://www.lepoint.fr/societe/mai-68-a-renault-billancourt-l-aube-d-un-nouveau-rapport-de-force-12-04-2018-2210196_23.php"
+   ]
+  },
+  {
+   "c": "7 — 10 миллионов",
+   "s": "бастующих к 22 мая",
+   "say": "К 22 мая в стране 7 миллионов заявленных забастовщиков, по другим подсчётам — до 10 миллионов. Встали «Ситроен» и «Пежо» в Сошо; из предприятий крупнее 500 человек не бастует одна «Симка».",
+   "src": [
+    "https://www.larousse.fr/encyclopedie/divers/%C3%A9v%C3%A9nements_de_mai_1968/131140",
+    "https://histoire.ftm-cgt.fr/explorer/terrain/lutter/greves_1968",
+    "https://journal.lutte-ouvriere.org/journal/article/2008-05-21-25-27-mai-1968-le-protocole-de-grenelle-les-travailleurs-le-rejettent-et-continuent-la-greve_17708.html"
+   ]
+  },
+  {
+   "c": "25 — 27 мая",
+   "s": "Гренельские соглашения",
+   "say": "25 — 27 мая на улице Гренель правительство Помпиду, профсоюзы и хозяева договариваются: минимальная зарплата растёт на 35% — с 385 до 519 франков в месяц, остальные зарплаты — на 10% (7% с 1 июня и 3% в октябре).",
+   "src": [
+    "https://www.ina.fr/ina-eclaire-actu/25-27-mai-1968-les-accords-de-grenelle",
+    "https://journal.lutte-ouvriere.org/journal/article/2008-05-21-25-27-mai-1968-le-protocole-de-grenelle-les-travailleurs-le-rejettent-et-continuent-la-greve_17708.html"
+   ]
+  },
+  {
+   "img": null,
+   "cap": "Митинг в Бийанкуре, 27 мая",
+   "say": "На острове Сеген в Бийанкуре рабочие встречают итоги Гренеля свистом и продолжают забастовку. Работа на заводе возобновляется только после голосования 17 июня: за — 78%.",
+   "src": [
+    "https://journal.lutte-ouvriere.org/journal/article/2008-05-21-25-27-mai-1968-le-protocole-de-grenelle-les-travailleurs-le-rejettent-et-continuent-la-greve_17708.html",
+    "https://www.lepoint.fr/societe/mai-68-a-renault-billancourt-l-aube-d-un-nouveau-rapport-de-force-12-04-2018-2210196_23.php"
+   ]
+  },
+  {
+   "c": "12,9% и 4,3%",
+   "s": "зарплаты и цены в 1968 году",
+   "say": "За месяцы после Гренеля зарплаты в среднем растут на 12,9%, минимальная — на 35%. Но цены за 1968 год вырастают на 4,3% — в ФРГ на 1,8%; к концу года инфляция съедает почти все прибавки.",
+   "src": [
+    "https://www.cambridge.org/core/journals/contemporary-european-history/article/may-1968-and-the-origins-of-the-single-currency-a-connected-history-of-european-integration/7860E298C7798903EF23F61BB193AA83"
+   ]
+  },
+  {
+   "c": "На заводах",
+   "s": "что осталось после мая",
+   "say": "Для заводов эти недели — недели простоя, а потом новые права рабочих: по закону от 27 декабря 1968 года на предприятиях от 50 человек создают профсоюзную секцию. По словам бывших рабочих, 33 дня оккупации Бийанкура надолго изменили расстановку сил на заводе.",
+   "src": [
+    "https://www.ina.fr/ina-eclaire-actu/25-27-mai-1968-les-accords-de-grenelle",
+    "https://www.lepoint.fr/societe/mai-68-a-renault-billancourt-l-aube-d-un-nouveau-rapport-de-force-12-04-2018-2210196_23.php"
+   ]
+  }
+ ],
+ "plant": {
+  "say": "Цехи стоят, рабочие требуют прибавки, а зарплата уже растёт. Уступить сразу или держаться дольше — как поступит ваш завод?"
+ },
+ "note": "Число бастующих спорно: Larousse — 7 млн (по 22 мая), Lutte ouvrière — 10 млн, NVO — 8–9 млн с 17 мая; даны 7 и до 10. Дата Гренеля: переговоры 25–27 мая, подписан «протокол» (констатация) утром 27 мая (INA); газета: «в конце мая» — согласуется. В газете «минимальная зарплата выше на треть» — источники дают 35% (385 → 519 франков, Lutte ouvrière); прибавка остальным 10% включает уже данные с 1 января (LO). Дата выхода Бийанкура: Le Point — голосование 17 июня за возобновление 78%; Les Utopiques — соглашение 15 июня (цифры голосования 2950/964 — вероятно другой завод), взяты Le Point. Закон о профсоюзной секции — закон от 27 декабря 1968 (INA). Снимки не искались: img null.",
+ "not_found": [
+  [
+   "потери выпуска автомобилей Renault/Peugeot/Citroën за май–июнь 1968 (число машин)",
+   "Parallel Search: нет числа в выдаче"
+  ],
+  [
+   "снимок Commons: Renault Billancourt май 1968",
+   "wk.files не опрошен (очередь перегружена)"
+  ]
+ ]
+}

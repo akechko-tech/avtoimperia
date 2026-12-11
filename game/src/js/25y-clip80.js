@@ -51,7 +51,10 @@ function clip80Img(k){if(!k)return '';const im=IMG[k];return im&&im.src?im.src:'
 // клип героя по истории; у «своего героя» и старта 1895 года — из записанных строк по стране, десятилетию и происхождению
 function clip80Of(s){if(!s)return null;const k=s.pioneer,C=CLIP80[k];let y0=s.y;try{y0=gameStartY(s);}catch(_){errQuiet(_);}
   // клип героя написан на его год старта по истории; партия героя с 1895 года (старт 1895) — клип зари автомобиля
-  if(typeof sagaHist==='function'&&sagaHist(s)&&C&&Math.abs((C.y||y0)-y0)<=1)return C;return clip80Own(s);}
+  // легендарный сценарий (8.20, 60t-legend80.js основного чата: s.leg.id): клип сценария — его бриф; нет своего — клип героя, если год тот же
+  if(s.leg&&s.leg.id){const L=CLIP80['leg:'+s.leg.id];if(L)return L;}
+  if(typeof sagaHist==='function'&&sagaHist(s)){if(C&&Math.abs((C.y||y0)-y0)<=1)return C;return y0<1900&&CLIP80.custom1895?CLIP80.custom1895:null;}   // исторический герой не в свой год: в 1895 году — клип зари автомобиля, иначе без клипа
+  return clip80Own(s);}
 function clip80Own(s){try{if(CLIP80.custom1895&&s.y<1900)return CLIP80.custom1895;const P=[],y=s.y,c=s.country,C=COUNTRIES[c]||{},O=(typeof ORIGINS!=='undefined'&&s.origin&&ORIGINS[s.origin])||null;
   const E=typeof startEra80==='function'?startEra80(s):null,era=(typeof START_ERA_T!=='undefined'?START_ERA_T.filter(x=>x[0]<=y).pop():null);
   const sit=[],e0=E||(era?[y,era[1],era[2]]:(typeof START_ERA_T!=='undefined'?[y,START_ERA_T[0][1],START_ERA_T[0][2]]:null));if(e0)sit.push({say:e0[1]+'. '+e0[2]+'.',img:null});
