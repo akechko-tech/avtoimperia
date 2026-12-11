@@ -1,0 +1,710 @@
+id	field	where_searched
+benz	racing.raced_himself	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	portrait.license	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	name.ru	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	start.capital.value	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	start.plant.workers	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Julius Ganß].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Georg Diehl / Fritz Erle].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Wilhelm Kissel].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Wilhelm Haspel].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Heinrich Wagner].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Fritz Koenecke].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Walter Hitzinger].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Joachim Zahn].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Gerhard Prinz].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Werner Breitschwerdt].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Edzard Reuter].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	successors[Jürgen Schrempp].portrait	https://en.wikipedia.org/wiki/Carl_Benz; https://de.wikipedia.org/wiki/Benz_%26_Cie.; https://en.wikipedia.org/wiki/Benz_Velo; https://en.wikipedia.org/wiki/Mercedes-Benz_Group; https://de.wikipedia.org/wiki/Daimler-Benz
+benz	start.capital	в en/de статьях о Бенце и Benz & Cie. суммы капитала 1890-х нет
+benz	models.price	цены Velo и Victoria в статьях нет
+maybach	racing.raced_himself	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	portrait.license	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	name.ru	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	start.plant.workers	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	start.plant.output_first_year	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	successors[Paul Daimler].portrait	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	successors[Karl Maybach].portrait	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	successors[Daimler-Benz AG].portrait	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	history_check(<8)	https://en.wikipedia.org/wiki/Wilhelm_Maybach; https://de.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft; https://en.wikipedia.org/wiki/Mercedes_35_hp; https://en.wikipedia.org/wiki/Maybach
+maybach	start.plant.workers	de:DMG — числа работников в 1895 году нет (есть 2 200 мест в Унтертюркхайме после 1904 года)
+maybach	history_check	выпуска автомобилей DMG по годам в en/de статьях нет
+peugeot	racing.raced_himself	https://en.wikipedia.org/wiki/Armand_Peugeot; https://fr.wikipedia.org/wiki/Armand_Peugeot; https://en.wikipedia.org/wiki/Peugeot
+peugeot	portrait.license	https://en.wikipedia.org/wiki/Armand_Peugeot; https://fr.wikipedia.org/wiki/Armand_Peugeot; https://en.wikipedia.org/wiki/Peugeot
+peugeot	name.ru	https://en.wikipedia.org/wiki/Armand_Peugeot; https://fr.wikipedia.org/wiki/Armand_Peugeot; https://en.wikipedia.org/wiki/Peugeot
+peugeot	start.capital.value	https://en.wikipedia.org/wiki/Armand_Peugeot; https://fr.wikipedia.org/wiki/Armand_Peugeot; https://en.wikipedia.org/wiki/Peugeot
+peugeot	start.plant.workers	https://en.wikipedia.org/wiki/Armand_Peugeot; https://fr.wikipedia.org/wiki/Armand_Peugeot; https://en.wikipedia.org/wiki/Peugeot
+peugeot	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Armand_Peugeot; https://fr.wikipedia.org/wiki/Armand_Peugeot; https://en.wikipedia.org/wiki/Peugeot
+peugeot	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Armand_Peugeot; https://fr.wikipedia.org/wiki/Armand_Peugeot; https://en.wikipedia.org/wiki/Peugeot
+peugeot	successors[PSA Peugeot Citroën].portrait	https://en.wikipedia.org/wiki/Armand_Peugeot; https://fr.wikipedia.org/wiki/Armand_Peugeot; https://en.wikipedia.org/wiki/Peugeot
+peugeot	history_check(<8)	https://en.wikipedia.org/wiki/Armand_Peugeot; https://fr.wikipedia.org/wiki/Armand_Peugeot; https://en.wikipedia.org/wiki/Peugeot
+peugeot	successors	en:Peugeot — имён руководителей 1915–2000 в прочитанных разделах нет; нужны fr:Peugeot, fr:Robert Peugeot
+lanchester	racing.raced_himself	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	portrait.commons	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	portrait.license	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	name.ru	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	start.capital.value	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	start.plant.workers	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	start.plant.output_first_year	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	successors[George Lanchester].portrait	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	successors[Frank Lanchester].portrait	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	successors[Thomas Hamilton Barnsley].portrait	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	successors[BSA Group / The Daimler Company].portrait	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	history_check(<8)	https://en.wikipedia.org/wiki/Frederick_W._Lanchester; https://en.wikipedia.org/wiki/Lanchester_Motor_Company
+lanchester	start.capital	суммы денег братьев Пью нет
+lanchester	history_check	годового выпуска нет: только 6 (1900), ~350 (1900–1904), 126 (модель 1928)
+lanchester	portrait	портрета в en-статье нет; искать на Commons
+frese	racing.raced_himself	https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D0%B5%D0%B7%D0%B5%2C_%D0%9F%D1%91%D1%82%D1%80_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87
+frese	portrait.license	https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D0%B5%D0%B7%D0%B5%2C_%D0%9F%D1%91%D1%82%D1%80_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87
+frese	start.plant.workers	https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D0%B5%D0%B7%D0%B5%2C_%D0%9F%D1%91%D1%82%D1%80_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87
+frese	successors[Автомобильный отдел Русско-Балтийского вагонного завода].portrait	https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D0%B5%D0%B7%D0%B5%2C_%D0%9F%D1%91%D1%82%D1%80_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87
+frese	history_check(<8)	https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D0%B5%D0%B7%D0%B5%2C_%D0%9F%D1%91%D1%82%D1%80_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87
+frese	start.capital (1896)	ru:Фрезе — только капитал АО 1899 года
+frese	history_check	годового выпуска нет — только суммы за периоды
+olds	portrait.license	https://en.wikipedia.org/wiki/Ransom_E._Olds; https://en.wikipedia.org/wiki/Oldsmobile; https://en.wikipedia.org/wiki/Oldsmobile_Curved_Dash; https://en.wikipedia.org/wiki/REO_Motor_Car_Company
+olds	name.ru	https://en.wikipedia.org/wiki/Ransom_E._Olds; https://en.wikipedia.org/wiki/Oldsmobile; https://en.wikipedia.org/wiki/Oldsmobile_Curved_Dash; https://en.wikipedia.org/wiki/REO_Motor_Car_Company
+olds	start.capital.value	https://en.wikipedia.org/wiki/Ransom_E._Olds; https://en.wikipedia.org/wiki/Oldsmobile; https://en.wikipedia.org/wiki/Oldsmobile_Curved_Dash; https://en.wikipedia.org/wiki/REO_Motor_Car_Company
+olds	start.plant.workers	https://en.wikipedia.org/wiki/Ransom_E._Olds; https://en.wikipedia.org/wiki/Oldsmobile; https://en.wikipedia.org/wiki/Oldsmobile_Curved_Dash; https://en.wikipedia.org/wiki/REO_Motor_Car_Company
+olds	start.plant.output_first_year	https://en.wikipedia.org/wiki/Ransom_E._Olds; https://en.wikipedia.org/wiki/Oldsmobile; https://en.wikipedia.org/wiki/Oldsmobile_Curved_Dash; https://en.wikipedia.org/wiki/REO_Motor_Car_Company
+olds	successors[Frederic L. Smith].portrait	https://en.wikipedia.org/wiki/Ransom_E._Olds; https://en.wikipedia.org/wiki/Oldsmobile; https://en.wikipedia.org/wiki/Oldsmobile_Curved_Dash; https://en.wikipedia.org/wiki/REO_Motor_Car_Company
+olds	successors[General Motors (отделение Oldsmobile)].portrait	https://en.wikipedia.org/wiki/Ransom_E._Olds; https://en.wikipedia.org/wiki/Oldsmobile; https://en.wikipedia.org/wiki/Oldsmobile_Curved_Dash; https://en.wikipedia.org/wiki/REO_Motor_Car_Company
+olds	successors[Richard H. Scott].portrait	https://en.wikipedia.org/wiki/Ransom_E._Olds; https://en.wikipedia.org/wiki/Oldsmobile; https://en.wikipedia.org/wiki/Oldsmobile_Curved_Dash; https://en.wikipedia.org/wiki/REO_Motor_Car_Company
+olds	start.capital	en:Ransom E. Olds, en:Oldsmobile — сумм 1897 и 1899 годов нет
+olds	start.plant.workers	нет
+olds	successors (GM)	руководители отделения Oldsmobile по годам — нет
+ford	portrait.license	https://en.wikipedia.org/wiki/Henry_Ford; https://en.wikipedia.org/wiki/Ford_Motor_Company; https://en.wikipedia.org/wiki/Detroit_Automobile_Company; https://en.wikipedia.org/wiki/Henry_Ford_Company; https://en.wikipedia.org/wiki/Ford_Model_A_%281903%E2%80%9304%29; https://en.wikipedia.org/wiki/Ford_Model_T; https://en.wikipedia.org/wiki/Edsel_Ford; https://en.wikipedia.org/wiki/Henry_Ford_II
+ford	start.plant.workers	https://en.wikipedia.org/wiki/Henry_Ford; https://en.wikipedia.org/wiki/Ford_Motor_Company; https://en.wikipedia.org/wiki/Detroit_Automobile_Company; https://en.wikipedia.org/wiki/Henry_Ford_Company; https://en.wikipedia.org/wiki/Ford_Model_A_%281903%E2%80%9304%29; https://en.wikipedia.org/wiki/Ford_Model_T; https://en.wikipedia.org/wiki/Edsel_Ford; https://en.wikipedia.org/wiki/Henry_Ford_II
+ford	start.plant.output_first_year	https://en.wikipedia.org/wiki/Henry_Ford; https://en.wikipedia.org/wiki/Ford_Motor_Company; https://en.wikipedia.org/wiki/Detroit_Automobile_Company; https://en.wikipedia.org/wiki/Henry_Ford_Company; https://en.wikipedia.org/wiki/Ford_Model_A_%281903%E2%80%9304%29; https://en.wikipedia.org/wiki/Ford_Model_T; https://en.wikipedia.org/wiki/Edsel_Ford; https://en.wikipedia.org/wiki/Henry_Ford_II
+ford	successors[John S. Gray].portrait	https://en.wikipedia.org/wiki/Henry_Ford; https://en.wikipedia.org/wiki/Ford_Motor_Company; https://en.wikipedia.org/wiki/Detroit_Automobile_Company; https://en.wikipedia.org/wiki/Henry_Ford_Company; https://en.wikipedia.org/wiki/Ford_Model_A_%281903%E2%80%9304%29; https://en.wikipedia.org/wiki/Ford_Model_T; https://en.wikipedia.org/wiki/Edsel_Ford; https://en.wikipedia.org/wiki/Henry_Ford_II
+ford	successors[Jacques Nasser].portrait	https://en.wikipedia.org/wiki/Henry_Ford; https://en.wikipedia.org/wiki/Ford_Motor_Company; https://en.wikipedia.org/wiki/Detroit_Automobile_Company; https://en.wikipedia.org/wiki/Henry_Ford_Company; https://en.wikipedia.org/wiki/Ford_Model_A_%281903%E2%80%9304%29; https://en.wikipedia.org/wiki/Ford_Model_T; https://en.wikipedia.org/wiki/Edsel_Ford; https://en.wikipedia.org/wiki/Henry_Ford_II
+ford	start.plant.workers	числа рабочих на Касс-авеню и Мак-авеню в статьях нет
+ford	successors 1980–1999	Caldwell, Petersen, Poling, Trotman — в прочитанных разделах en:Ford Motor Company не названы; нужна en:History of Ford Motor Company
+renault	portrait.license	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	name.ru	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	start.plant.output_first_year	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	successors[Pierre Lefaucheux].portrait	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	successors[Georges Besse].portrait	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	successors[Raymond Lévy].portrait	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	successors[Louis Schweitzer].portrait	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	history_check(<8)	https://en.wikipedia.org/wiki/Louis_Renault_%28industrialist%29; https://fr.wikipedia.org/wiki/Louis_Renault_%28industriel%29; https://en.wikipedia.org/wiki/Renault_Voiturette; https://en.wikipedia.org/wiki/Renault
+renault	models.price	цены вуатюретки в en/fr статьях нет
+renault	history_check	годового выпуска 1899–1907 и после 1908 в прочитанном нет; нужна fr:Histoire de l'entreprise Renault
+renault	successors.years	годы Dreyfus, Vernier-Palliez, Hanon, Schweitzer в прочитанном не названы
+agnelli	racing.raced_himself	https://en.wikipedia.org/wiki/Giovanni_Agnelli_%28entrepreneur%2C_born_1866%29; https://en.wikipedia.org/wiki/Fiat_S.p.A.; https://en.wikipedia.org/wiki/Fiat_4_HP
+agnelli	portrait.license	https://en.wikipedia.org/wiki/Giovanni_Agnelli_%28entrepreneur%2C_born_1866%29; https://en.wikipedia.org/wiki/Fiat_S.p.A.; https://en.wikipedia.org/wiki/Fiat_4_HP
+agnelli	name.ru	https://en.wikipedia.org/wiki/Giovanni_Agnelli_%28entrepreneur%2C_born_1866%29; https://en.wikipedia.org/wiki/Fiat_S.p.A.; https://en.wikipedia.org/wiki/Fiat_4_HP
+agnelli	start.capital.value	https://en.wikipedia.org/wiki/Giovanni_Agnelli_%28entrepreneur%2C_born_1866%29; https://en.wikipedia.org/wiki/Fiat_S.p.A.; https://en.wikipedia.org/wiki/Fiat_4_HP
+agnelli	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Giovanni_Agnelli_%28entrepreneur%2C_born_1866%29; https://en.wikipedia.org/wiki/Fiat_S.p.A.; https://en.wikipedia.org/wiki/Fiat_4_HP
+agnelli	successors[Vittorio Valletta].portrait	https://en.wikipedia.org/wiki/Giovanni_Agnelli_%28entrepreneur%2C_born_1866%29; https://en.wikipedia.org/wiki/Fiat_S.p.A.; https://en.wikipedia.org/wiki/Fiat_4_HP
+agnelli	successors[Gianni Agnelli].portrait	https://en.wikipedia.org/wiki/Giovanni_Agnelli_%28entrepreneur%2C_born_1866%29; https://en.wikipedia.org/wiki/Fiat_S.p.A.; https://en.wikipedia.org/wiki/Fiat_4_HP
+agnelli	successors[Cesare Romiti].portrait	https://en.wikipedia.org/wiki/Giovanni_Agnelli_%28entrepreneur%2C_born_1866%29; https://en.wikipedia.org/wiki/Fiat_S.p.A.; https://en.wikipedia.org/wiki/Fiat_4_HP
+agnelli	successors[Paolo Fresco / Paolo Cantarella].portrait	https://en.wikipedia.org/wiki/Giovanni_Agnelli_%28entrepreneur%2C_born_1866%29; https://en.wikipedia.org/wiki/Fiat_S.p.A.; https://en.wikipedia.org/wiki/Fiat_4_HP
+agnelli	start.capital	en-статьи: капитала общества нет (известно только «400 долларов» доли Аньелли); нужна it:Fiat
+agnelli	models.price	нет
+durant	racing.raced_himself	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	portrait.license	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	name.ru	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	start.capital.value	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	start.plant.workers	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	start.models_first_3_years.price	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[James J. Storrow / Thomas Neal].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Charles W. Nash].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Pierre S. du Pont].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Alfred P. Sloan Jr.].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Charles E. Wilson].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Harlow H. Curtice].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Frederic G. Donner].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[James M. Roche].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Richard C. Gerstenberg].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Thomas A. Murphy].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Roger B. Smith].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[Robert C. Stempel].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	successors[John F. "Jack" Smith Jr.].portrait	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	history_check(<8)	https://en.wikipedia.org/wiki/William_C._Durant; https://en.wikipedia.org/wiki/Buick; https://en.wikipedia.org/wiki/History_of_General_Motors
+durant	start.capital	en:William C. Durant, en:Buick — сумм капитала 1904 года нет
+durant	models.price	цен Model B и C в прочитанном нет
+durant	history_check	Buick после 1908 и GM по годам — нет; нужна en:U.S. Automobile Production Figures
+rolls	racing.raced_himself	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	portrait.license	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	name.ru	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	start.plant.workers	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	start.plant.output_first_year	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	successors[Claude Johnson].portrait	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	successors[Henry Royce].portrait	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	successors[Basil Johnson].portrait	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	successors[Arthur Sidgreaves].portrait	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	successors[Edward Goulding / Lord Herbert Scott].portrait	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	successors[Rolls-Royce Motors (Vickers с 1980)].portrait	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	history_check(<8)	https://en.wikipedia.org/wiki/Charles_Rolls; https://en.wikipedia.org/wiki/Rolls-Royce_Limited; https://en.wikipedia.org/wiki/Rolls-Royce_10_hp
+rolls	racing	en:Charles Rolls — строк об автогонках не найдено выжимкой
+rolls	history_check	годового выпуска нет
+rolls	successors 1930–2000	Hives и руководители Rolls-Royce Motors — не прочитано
+bugatti	racing.raced_himself	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	portrait.license	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	name.ru	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	start.capital.value	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	start.plant.workers	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	successors[Jean Bugatti].portrait	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	successors[семья Bugatti (Roland Bugatti)].portrait	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	successors[Hispano-Suiza / Snecma].portrait	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	successors[Romano Artioli].portrait	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	history_check(<8)	https://en.wikipedia.org/wiki/Ettore_Bugatti; https://en.wikipedia.org/wiki/Bugatti; https://en.wikipedia.org/wiki/Bugatti_Type_13
+bugatti	start.capital	en:Ettore Bugatti, en:Bugatti — денег и заёмщиков 1909 года нет; нужна fr:Bugatti
+bugatti	start.plant.workers	нет
+bugatti	models.price	нет
+bugatti	history_check	годового выпуска нет
+ryabush	racing.raced_himself	https://ru.wikipedia.org/wiki/%D0%A0%D1%8F%D0%B1%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87; https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D1%91%D0%B2%D0%B0
+ryabush	portrait.license	https://ru.wikipedia.org/wiki/%D0%A0%D1%8F%D0%B1%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87; https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D1%91%D0%B2%D0%B0
+ryabush	start.capital.value	https://ru.wikipedia.org/wiki/%D0%A0%D1%8F%D0%B1%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87; https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D1%91%D0%B2%D0%B0
+ryabush	start.plant.workers	https://ru.wikipedia.org/wiki/%D0%A0%D1%8F%D0%B1%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87; https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D1%91%D0%B2%D0%B0
+ryabush	start.models_first_3_years.price	https://ru.wikipedia.org/wiki/%D0%A0%D1%8F%D0%B1%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87; https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D1%91%D0%B2%D0%B0
+ryabush	successors[Дмитрий Дмитриевич Бондарев].portrait	https://ru.wikipedia.org/wiki/%D0%A0%D1%8F%D0%B1%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87; https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D1%91%D0%B2%D0%B0
+ryabush	successors[государство (ВСНХ, Автотрест, ЦУГАЗ)].portrait	https://ru.wikipedia.org/wiki/%D0%A0%D1%8F%D0%B1%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87; https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D1%91%D0%B2%D0%B0
+ryabush	successors[Иван Алексеевич Лихачёв].portrait	https://ru.wikipedia.org/wiki/%D0%A0%D1%8F%D0%B1%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87; https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D1%91%D0%B2%D0%B0
+ryabush	history_check(<8)	https://ru.wikipedia.org/wiki/%D0%A0%D1%8F%D0%B1%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%2C_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87; https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D1%91%D0%B2%D0%B0
+ryabush	start.capital	ru:ЗИЛ — суммы капитала товарищества и суммы договора нет (только доля аванса 32,5 %)
+ryabush	start.plant.workers	нет
+ryabush	history_check 1930–2000	годового выпуска ЗИС/ЗИЛ в прочитанном нет
+ryabush	successors	директора после Лихачёва — не прочитано
+dedion	leaves.year	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	portrait.commons	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	portrait.license	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	name.ru	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	start.capital.value	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	start.plant.workers	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	start.plant.output_first_year	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	successors[Georges Bouton].portrait	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	successors[(после 1932 — без известных по статье руководителей)].portrait	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	history_check(<8)	https://en.wikipedia.org/wiki/Jules-Albert_de_Dion; https://en.wikipedia.org/wiki/De_Dion-Bouton
+dedion	start.capital	нет
+dedion	models.price	нет
+dedion	leaves.year	нет
+dedion	portrait	нужен поиск на Commons
+dedion	history_check	после 1904 года чисел нет
+bianchi	racing.raced_himself	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	portrait.commons	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	portrait.license	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	name.ru	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	start.capital.value	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	start.plant.workers	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	start.plant.output_first_year	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	successors[(преемник после 1946 года в прочитанном не назван)].portrait	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	successors[Lino Tonti].portrait	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	history_check(<8)	https://en.wikipedia.org/wiki/Edoardo_Bianchi; https://en.wikipedia.org/wiki/Bianchi_%28company%29
+bianchi	start.capital	нет
+bianchi	start.plant.workers	нет
+bianchi	models.price/units	нет
+bianchi	successors	кто вёл фирму после 1946 года — нет; нужна it:Bianchi (azienda)
+bianchi	portrait	в en-статье о Бьянки карточки нет
+bianchi	history_check	только одна точка около 1914 года
+wanderer	racing.raced_himself	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	portrait.commons	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	portrait.license	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	name.ru	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	start.capital.value	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	start.plant.workers	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	start.plant.output_first_year	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	start.models_first_3_years.price	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	start.models_first_3_years.units	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	successors[(директора Wanderer после 1902 года в прочитанном не названы)].portrait	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	successors[Auto Union AG].portrait	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	successors[František Janeček (Jawa)].portrait	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	history_check(<8)	https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer; https://de.wikipedia.org/wiki/Wanderer-Werke
+wanderer	start.capital	de:Wanderer — акционерного капитала нет
+wanderer	start.plant.workers	нет
+wanderer	models.price/units	нет
+wanderer	history_check	выпуска велосипедов, мотоциклов и автомобилей по годам в прочитанном нет (в статье есть таблица регистраций 1933–1938 — не разобрана)
+wanderer	portrait	в de-статье о Винкльхофере карточки с фото нет
+meller	born	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	died	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	racing.raced_himself	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	portrait.commons	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	portrait.license	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	name.ru	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	start.plant.output_first_year	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	start.models_first_3_years.price	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	start.models_first_3_years.units	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	successors[Государственный авиационный завод № 1 (ГАЗ № 1)].portrait	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	history_check(<8)	https://ru.wikipedia.org/wiki/%D0%94%D1%83%D0%BA%D1%81_%28%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%29
+meller	born/died	ru:Дукс (завод) — нет; статья ru:Меллер, Юлий Александрович не загружена
+meller	models.price/units	нет
+meller	history_check	выпуска велосипедов и мотоциклов нет (суммы дохода 1904 года в статье есть, но числа срезаны шаблоном)
+meller	portrait	нет
+packard	racing.raced_himself	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	leaves.year	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	portrait.license	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	name.ru	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	start.capital.value	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	start.plant.workers	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	start.plant.output_first_year	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	start.models_first_3_years.price	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	start.models_first_3_years.units	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	successors[Henry Bourne Joy].portrait	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	successors[James Alvan Macauley].portrait	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	successors[George T. Christopher].portrait	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	successors[Hugh Ferry].portrait	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	successors[James J. Nance].portrait	https://en.wikipedia.org/wiki/James_Ward_Packard; https://en.wikipedia.org/wiki/Packard
+packard	start.capital	нет сумм 1899–1902 годов
+packard	start.plant.workers	нет
+packard	models.price	цена первой модели не названа (только «от 2 600 долларов» для первых лет)
+packard	leaves.year	нет
+leland	racing.raced_himself	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	portrait.license	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	name.ru	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	start.capital.value	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	start.plant.workers	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	start.plant.output_first_year	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	successors[General Motors (отделение Cadillac)].portrait	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	successors[Wilfred Leland].portrait	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	history_check(<8)	https://en.wikipedia.org/wiki/Henry_M._Leland; https://en.wikipedia.org/wiki/Cadillac
+leland	start.capital	нет
+leland	start.plant.workers	нет
+leland	models.price/units	статья en:Cadillac Runabout and Tonneau не загружена
+leland	history_check	годового выпуска 1903–1948 в прочитанном нет
+dodge	racing.raced_himself	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	portrait.license	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	name.ru	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	start.capital.value	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	start.plant.workers	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	start.plant.output_first_year	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	start.models_first_3_years.price	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	start.models_first_3_years.units	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	successors[Frederick Haynes].portrait	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	successors[Dillon, Read & Co. (E. G. Wilmer)].portrait	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	successors[Chrysler Corporation].portrait	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	history_check(<8)	https://en.wikipedia.org/wiki/John_Francis_Dodge; https://en.wikipedia.org/wiki/Dodge
+dodge	start.capital	нет
+dodge	start.plant.workers	нет
+dodge	models.price/units	статья en:Dodge 30-35 не загружена
+dodge	history_check	годового выпуска нет
+nash	racing.raced_himself	https://en.wikipedia.org/wiki/Charles_W._Nash; https://en.wikipedia.org/wiki/Nash_Motors
+nash	portrait.license	https://en.wikipedia.org/wiki/Charles_W._Nash; https://en.wikipedia.org/wiki/Nash_Motors
+nash	name.ru	https://en.wikipedia.org/wiki/Charles_W._Nash; https://en.wikipedia.org/wiki/Nash_Motors
+nash	start.plant.workers	https://en.wikipedia.org/wiki/Charles_W._Nash; https://en.wikipedia.org/wiki/Nash_Motors
+nash	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Charles_W._Nash; https://en.wikipedia.org/wiki/Nash_Motors
+nash	successors[George W. Mason].portrait	https://en.wikipedia.org/wiki/Charles_W._Nash; https://en.wikipedia.org/wiki/Nash_Motors
+nash	successors[American Motors Corporation].portrait	https://en.wikipedia.org/wiki/Charles_W._Nash; https://en.wikipedia.org/wiki/Nash_Motors
+nash	history_check(<8)	https://en.wikipedia.org/wiki/Charles_W._Nash; https://en.wikipedia.org/wiki/Nash_Motors
+nash	start.plant.workers	нет
+nash	models.price	нет
+nash	successors после 1954	Romney и др. — статья AMC не загружена
+chrysler	racing.raced_himself	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	leaves.year	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	portrait.license	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	name.ru	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	start.capital.value	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	start.plant.workers	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	start.plant.output_first_year	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	successors[Lee Iacocca].portrait	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	successors[Robert (Bob) Eaton].portrait	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	history_check(<8)	https://en.wikipedia.org/wiki/Walter_Chrysler; https://en.wikipedia.org/wiki/Chrysler
+chrysler	start.capital	нет
+chrysler	start.plant.workers	нет
+chrysler	models.price/units	выпуск и цена Chrysler 1924 года в прочитанном не названы (нужна en:Chrysler Six)
+chrysler	leaves.year	нет
+chrysler	successors 1935–1978	Keller, Colbert, Townsend, Riccardo — в прочитанных разделах en:Chrysler не названы
+chrysler	history_check	годового выпуска нет; нужна en:U.S. Automobile Production Figures
+opel	racing.raced_himself	https://en.wikipedia.org/wiki/Wilhelm_von_Opel; https://en.wikipedia.org/wiki/Opel
+opel	portrait.license	https://en.wikipedia.org/wiki/Wilhelm_von_Opel; https://en.wikipedia.org/wiki/Opel
+opel	name.ru	https://en.wikipedia.org/wiki/Wilhelm_von_Opel; https://en.wikipedia.org/wiki/Opel
+opel	start.capital.value	https://en.wikipedia.org/wiki/Wilhelm_von_Opel; https://en.wikipedia.org/wiki/Opel
+opel	start.plant.workers	https://en.wikipedia.org/wiki/Wilhelm_von_Opel; https://en.wikipedia.org/wiki/Opel
+opel	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Wilhelm_von_Opel; https://en.wikipedia.org/wiki/Opel
+opel	successors[General Motors (Adam Opel AG)].portrait	https://en.wikipedia.org/wiki/Wilhelm_von_Opel; https://en.wikipedia.org/wiki/Opel
+opel	successors[Fritz von Opel].portrait	https://en.wikipedia.org/wiki/Wilhelm_von_Opel; https://en.wikipedia.org/wiki/Opel
+opel	history_check(<8)	https://en.wikipedia.org/wiki/Wilhelm_von_Opel; https://en.wikipedia.org/wiki/Opel
+opel	start.capital	суммы покупки фабрики Лутцмана в en-статьях нет; нужна de:Opel
+opel	start.plant.workers	нет
+opel	models.price	нет
+opel	history_check	годового выпуска 1902–2000 в прочитанном нет
+opel	successors	директора Opel при GM — нет
+horch	racing.raced_himself	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	portrait.license	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	name.ru	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	start.capital.value	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	start.plant.workers	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	start.plant.output_first_year	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	start.models_first_3_years.price	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	start.models_first_3_years.units	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	successors[Paul Daimler].portrait	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	successors[Auto Union AG].portrait	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	history_check(<8)	https://en.wikipedia.org/wiki/August_Horch; https://en.wikipedia.org/wiki/Horch
+horch	start.capital	нет; нужна de:Horch или de:August Horch
+horch	start.plant.workers	нет
+horch	models.price/units	нет
+horch	history_check	годового выпуска нет
+austin	racing.raced_himself	https://en.wikipedia.org/wiki/Herbert_Austin%2C_1st_Baron_Austin; https://en.wikipedia.org/wiki/Austin_Motor_Company
+austin	portrait.license	https://en.wikipedia.org/wiki/Herbert_Austin%2C_1st_Baron_Austin; https://en.wikipedia.org/wiki/Austin_Motor_Company
+austin	name.ru	https://en.wikipedia.org/wiki/Herbert_Austin%2C_1st_Baron_Austin; https://en.wikipedia.org/wiki/Austin_Motor_Company
+austin	successors[Ernest Payton].portrait	https://en.wikipedia.org/wiki/Herbert_Austin%2C_1st_Baron_Austin; https://en.wikipedia.org/wiki/Austin_Motor_Company
+austin	successors[Leonard Lord].portrait	https://en.wikipedia.org/wiki/Herbert_Austin%2C_1st_Baron_Austin; https://en.wikipedia.org/wiki/Austin_Motor_Company
+austin	successors[British Leyland / Rover Group].portrait	https://en.wikipedia.org/wiki/Herbert_Austin%2C_1st_Baron_Austin; https://en.wikipedia.org/wiki/Austin_Motor_Company
+austin	history_check 1919–1951	годового выпуска после 1913 года в прочитанном нет
+merosi	racing.raced_himself	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	portrait.commons	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	portrait.license	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	name.ru	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	start.capital.value	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	start.plant.workers	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	successors[Nicola Romeo].portrait	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	successors[Vittorio Jano].portrait	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	successors[IRI (государство)].portrait	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	successors[Fiat Group].portrait	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	history_check(<8)	https://en.wikipedia.org/wiki/Giuseppe_Merosi; https://en.wikipedia.org/wiki/Alfa_Romeo
+merosi	start.capital	нет; нужна it:Alfa Romeo
+merosi	start.plant.workers	нет
+merosi	models.price	нет
+merosi	history_check	годового выпуска нет
+merosi	portrait	в en-статье о Мерози карточки нет
+citroen	racing.raced_himself	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	portrait.license	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	name.ru	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	start.capital.value	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	start.plant.workers	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	successors[Pierre Michelin].portrait	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	successors[Pierre-Jules Boulanger].portrait	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	successors[(1950–1976 — в прочитанном не названы)].portrait	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	successors[PSA Peugeot Citroën].portrait	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	history_check(<8)	https://en.wikipedia.org/wiki/Andr%C3%A9_Citro%C3%ABn; https://en.wikipedia.org/wiki/Citro%C3%ABn
+citroen	start.capital	нет
+citroen	start.plant.workers	нет
+citroen	models.price	цены Type A в прочитанном нет; нужна en:Citroën Type A или fr:Citroën
+citroen	history_check	после 1920 года чисел нет
+citroen	successors 1950–1976	Bercot и др. — не прочитано
+hendee	portrait.license	https://en.wikipedia.org/wiki/George_M._Hendee; https://en.wikipedia.org/wiki/Indian_Motorcycle
+hendee	name.ru	https://en.wikipedia.org/wiki/George_M._Hendee; https://en.wikipedia.org/wiki/Indian_Motorcycle
+hendee	start.capital.value	https://en.wikipedia.org/wiki/George_M._Hendee; https://en.wikipedia.org/wiki/Indian_Motorcycle
+hendee	start.plant.workers	https://en.wikipedia.org/wiki/George_M._Hendee; https://en.wikipedia.org/wiki/Indian_Motorcycle
+hendee	start.models_first_3_years.price	https://en.wikipedia.org/wiki/George_M._Hendee; https://en.wikipedia.org/wiki/Indian_Motorcycle
+hendee	successors[Charles Franklin].portrait	https://en.wikipedia.org/wiki/George_M._Hendee; https://en.wikipedia.org/wiki/Indian_Motorcycle
+hendee	successors[E. Paul du Pont (Du Pont Motors)].portrait	https://en.wikipedia.org/wiki/George_M._Hendee; https://en.wikipedia.org/wiki/Indian_Motorcycle
+hendee	successors[(после 1945 года — не прочитано)].portrait	https://en.wikipedia.org/wiki/George_M._Hendee; https://en.wikipedia.org/wiki/Indian_Motorcycle
+hendee	history_check(<8)	https://en.wikipedia.org/wiki/George_M._Hendee; https://en.wikipedia.org/wiki/Indian_Motorcycle
+hendee	start.capital	нет
+hendee	start.plant.workers	нет
+hendee	models.price	нет
+hendee	history_check	годового выпуска после 1913 года в прочитанном нет
+hendee	successors	руководители 1916–1953 по именам и годам — не прочитано
+bettmann	racing.raced_himself	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	portrait.commons	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	portrait.license	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	name.ru	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	start.capital.value	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	start.plant.workers	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	successors[Jack Sangster].portrait	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	successors[Edward Turner].portrait	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	successors[BSA Group].portrait	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	successors[Triumph Motorcycles Ltd (Hinckley)].portrait	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	history_check(<8)	https://en.wikipedia.org/wiki/Siegfried_Bettmann; https://en.wikipedia.org/wiki/Triumph_Engineering
+bettmann	start.capital	нет
+bettmann	start.plant.workers	нет
+bettmann	models.price	нет
+bettmann	portrait	в карточке en-статьи фото нет
+bettmann	history_check	годового выпуска после 1907 года нет
+harley	racing.raced_himself	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	portrait.license	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	name.ru	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	start.capital.value	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	start.plant.workers	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	start.plant.output_first_year	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	start.models_first_3_years.price	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	successors[семьи Davidson и Harley (второе поколение)].portrait	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	successors[AMF (American Machine and Foundry)].portrait	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	successors[Vaughn Beals].portrait	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	successors[Jeffrey Bleustein].portrait	https://en.wikipedia.org/wiki/William_S._Harley; https://en.wikipedia.org/wiki/Harley-Davidson
+harley	start.capital	нет
+harley	start.plant.workers	нет
+harley	models.price	нет
+harley	successors	президенты 1907–1969 (Уолтер Дэвидсон и др.) — в прочитанном не названы
+erikson	born	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	died	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	racing.raced_himself	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	leaves.year	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	portrait.commons	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	portrait.license	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	name.ru	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	start.capital.value	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	start.plant.workers	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	successors[Per Alfred Nordeman].portrait	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	successors[Stockholms Enskilda Bank (семья Wallenberg)].portrait	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	history_check(<8)	https://en.wikipedia.org/wiki/Vabis; https://en.wikipedia.org/wiki/Scania_AB
+erikson	born/died	en:Vabis — нет; sv-статья о Густафе Эриксоне не загружена
+erikson	start.capital	нет
+erikson	start.plant.workers	нет
+erikson	models.price	нет
+erikson	leaves	нет
+erikson	portrait	нет
+erikson	history_check	выпуска Scania-Vabis по годам в прочитанном нет
+volvo	racing.raced_himself	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	portrait.license	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	name.ru	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	start.capital.value	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	start.plant.workers	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	start.plant.output_first_year	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	successors[Gunnar Engellau].portrait	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	successors[Pehr G. Gyllenhammar].portrait	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	successors[Ford Motor Company (Premier Automotive Group)].portrait	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	history_check(<8)	https://en.wikipedia.org/wiki/Assar_Gabrielsson; https://en.wikipedia.org/wiki/Volvo_Cars
+volvo	start.capital	в en:Assar Gabrielsson сумм SKF нет
+volvo	start.plant.workers	нет
+volvo	models.price/units	статья en:Volvo ÖV 4 не загружена
+volvo	history_check	годового выпуска нет
+volvo	successors	годы Энгеллау и Юлленхаммара не прочитаны
+laurin	racing.raced_himself	https://en.wikipedia.org/wiki/Laurin_%26_Klement; https://en.wikipedia.org/wiki/V%C3%A1clav_Klement
+laurin	portrait.license	https://en.wikipedia.org/wiki/Laurin_%26_Klement; https://en.wikipedia.org/wiki/V%C3%A1clav_Klement
+laurin	name.ru	https://en.wikipedia.org/wiki/Laurin_%26_Klement; https://en.wikipedia.org/wiki/V%C3%A1clav_Klement
+laurin	start.capital.value	https://en.wikipedia.org/wiki/Laurin_%26_Klement; https://en.wikipedia.org/wiki/V%C3%A1clav_Klement
+laurin	start.plant.workers	https://en.wikipedia.org/wiki/Laurin_%26_Klement; https://en.wikipedia.org/wiki/V%C3%A1clav_Klement
+laurin	start.plant.output_first_year	https://en.wikipedia.org/wiki/Laurin_%26_Klement; https://en.wikipedia.org/wiki/V%C3%A1clav_Klement
+laurin	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Laurin_%26_Klement; https://en.wikipedia.org/wiki/V%C3%A1clav_Klement
+laurin	successors[Škoda Works (Plzeň)].portrait	https://en.wikipedia.org/wiki/Laurin_%26_Klement; https://en.wikipedia.org/wiki/V%C3%A1clav_Klement
+laurin	history_check(<8)	https://en.wikipedia.org/wiki/Laurin_%26_Klement; https://en.wikipedia.org/wiki/V%C3%A1clav_Klement
+laurin	born/died Лаурина	статья en:Václav Laurin не прочитана
+laurin	start.capital	нет
+laurin	start.plant.workers	нет
+laurin	models.price	нет
+laurin	history_check	годового выпуска нет; нужна cs:Laurin & Klement
+laurin	successors	Škoda 1925–2000 — не прочитано
+ledwinka	racing.raced_himself	https://en.wikipedia.org/wiki/Hans_Ledwinka; https://en.wikipedia.org/wiki/Tatra_%28company%29
+ledwinka	portrait.license	https://en.wikipedia.org/wiki/Hans_Ledwinka; https://en.wikipedia.org/wiki/Tatra_%28company%29
+ledwinka	name.ru	https://en.wikipedia.org/wiki/Hans_Ledwinka; https://en.wikipedia.org/wiki/Tatra_%28company%29
+ledwinka	start.capital.value	https://en.wikipedia.org/wiki/Hans_Ledwinka; https://en.wikipedia.org/wiki/Tatra_%28company%29
+ledwinka	start.plant.workers	https://en.wikipedia.org/wiki/Hans_Ledwinka; https://en.wikipedia.org/wiki/Tatra_%28company%29
+ledwinka	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Hans_Ledwinka; https://en.wikipedia.org/wiki/Tatra_%28company%29
+ledwinka	successors[Erich Ledwinka].portrait	https://en.wikipedia.org/wiki/Hans_Ledwinka; https://en.wikipedia.org/wiki/Tatra_%28company%29
+ledwinka	successors[Tatra, národní podnik (государство)].portrait	https://en.wikipedia.org/wiki/Hans_Ledwinka; https://en.wikipedia.org/wiki/Tatra_%28company%29
+ledwinka	history_check(<8)	https://en.wikipedia.org/wiki/Hans_Ledwinka; https://en.wikipedia.org/wiki/Tatra_%28company%29
+ledwinka	start.capital	нет
+ledwinka	start.plant.workers	нет
+ledwinka	models.price/units	нет
+ledwinka	history_check	годового выпуска нет
+ledwinka	successors	директора 1945–2000 — нет
+janecek	racing.raced_himself	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	portrait.license	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	name.ru	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	start.capital.value	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	start.plant.workers	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	start.plant.output_first_year	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	successors[Karel Janeček].portrait	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	successors[(государство — национализация после 1945 года; в прочитанном прямо не названа)].portrait	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	successors[JAWA Moto spol. s r. o.].portrait	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	history_check(<8)	https://en.wikipedia.org/wiki/Franti%C5%A1ek_Jane%C4%8Dek; https://en.wikipedia.org/wiki/Jawa_Moto
+janecek	start.capital	нет
+janecek	start.plant.workers	нет
+janecek	models.price	«дорогой», числа нет
+janecek	history_check	годового выпуска нет — только юбилейные машины
+janecek	successors	руководители 1945–1997 — нет
+hashimoto	born	https://en.wikipedia.org/wiki/Datsun
+hashimoto	died	https://en.wikipedia.org/wiki/Datsun
+hashimoto	racing.raced_himself	https://en.wikipedia.org/wiki/Datsun
+hashimoto	leaves.year	https://en.wikipedia.org/wiki/Datsun
+hashimoto	portrait.commons	https://en.wikipedia.org/wiki/Datsun
+hashimoto	portrait.license	https://en.wikipedia.org/wiki/Datsun
+hashimoto	name.ru	https://en.wikipedia.org/wiki/Datsun
+hashimoto	start.capital.value	https://en.wikipedia.org/wiki/Datsun
+hashimoto	start.plant.workers	https://en.wikipedia.org/wiki/Datsun
+hashimoto	start.plant.output_first_year	https://en.wikipedia.org/wiki/Datsun
+hashimoto	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Datsun
+hashimoto	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Datsun
+hashimoto	successors[Yoshisuke Ayukawa (Aikawa)].portrait	https://en.wikipedia.org/wiki/Datsun
+hashimoto	successors[Yutaka Katayama («Mr. K»)].portrait	https://en.wikipedia.org/wiki/Datsun
+hashimoto	history_check(<8)	https://en.wikipedia.org/wiki/Datsun
+hashimoto	born/died	статьи en нет; ja:橋本増治郎 не загружена
+hashimoto	start.capital	нет
+hashimoto	start.plant.workers	нет
+hashimoto	models.price/units	нет
+hashimoto	leaves	нет
+hashimoto	portrait	нет
+hashimoto	history_check	годового выпуска Nissan нет; статья en:Nissan не загружена
+hashimoto	successors	президенты Nissan 1945–2000 — не прочитано
+toyoda	racing.raced_himself	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	portrait.license	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	name.ru	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	start.capital.value	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	start.plant.workers	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	start.plant.output_first_year	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	successors[Taizo Ishida].portrait	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	successors[Shotaro Kamiya].portrait	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	successors[Eiji Toyoda].portrait	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	history_check(<8)	https://en.wikipedia.org/wiki/Kiichiro_Toyoda; https://en.wikipedia.org/wiki/History_of_Toyota
+toyoda	start.capital	нет; нужны en:Toyota G1, en:Toyota AA или ja-статья
+toyoda	start.plant.workers	нет
+toyoda	models.price/units	нет
+toyoda	history_check	годового выпуска нет
+toyoda	successors	годы Эйдзи и последующих (Сёитиро Тоёда, Окуда) — не прочитано
+honda	portrait.license	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	name.ru	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	start.plant.workers	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	start.plant.output_first_year	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	successors[Kiyoshi Kawashima].portrait	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	successors[Tadashi Kume].portrait	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	successors[Nobuhiko Kawamoto].portrait	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	successors[Hiroyuki Yoshino].portrait	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	history_check(<8)	https://en.wikipedia.org/wiki/Soichiro_Honda; https://en.wikipedia.org/wiki/Honda
+honda	start.plant.workers	в en-статьях нет (34 — по истории Honda, см. ТЗ)
+honda	models.price/units	нет; нужна en:Honda D-Type
+honda	history_check	годового выпуска нет
+tata	racing.raced_himself	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	portrait.license	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	name.ru	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	start.capital.value	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	start.plant.workers	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	start.plant.output_first_year	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	start.models_first_3_years.price	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	start.models_first_3_years.units	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	successors[Ratan Tata].portrait	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	history_check(<8)	https://en.wikipedia.org/wiki/JRD_Tata; https://en.wikipedia.org/wiki/Tata_Motors
+tata	start.capital	нет
+tata	start.plant.workers	нет
+tata	models.price/units	нет
+tata	history_check	годового выпуска нет
+tata	successors	руководители TELCO (Moolgaokar) — в прочитанном не названы
+rao	born	https://en.wikipedia.org/wiki/FAW_Group
+rao	died	https://en.wikipedia.org/wiki/FAW_Group
+rao	racing.raced_himself	https://en.wikipedia.org/wiki/FAW_Group
+rao	leaves.year	https://en.wikipedia.org/wiki/FAW_Group
+rao	portrait.commons	https://en.wikipedia.org/wiki/FAW_Group
+rao	portrait.license	https://en.wikipedia.org/wiki/FAW_Group
+rao	name.ru	https://en.wikipedia.org/wiki/FAW_Group
+rao	start.capital.value	https://en.wikipedia.org/wiki/FAW_Group
+rao	start.plant.workers	https://en.wikipedia.org/wiki/FAW_Group
+rao	start.plant.output_first_year	https://en.wikipedia.org/wiki/FAW_Group
+rao	start.models_first_3_years.price	https://en.wikipedia.org/wiki/FAW_Group
+rao	start.models_first_3_years.units	https://en.wikipedia.org/wiki/FAW_Group
+rao	successors[(директора FAW 1960–2000 в прочитанном не названы)].portrait	https://en.wikipedia.org/wiki/FAW_Group
+rao	history_check(<8)	https://en.wikipedia.org/wiki/FAW_Group
+rao	born/died/leaves/portrait	статьи en нет; zh:饶斌 не загружена
+rao	start.capital	нет
+rao	start.plant.workers	нет
+rao	models.price/units	нет
+rao	history_check	годового выпуска нет
+rao	successors	нет
+lamborghini	portrait.license	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	name.ru	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	start.capital.value	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	start.plant.workers	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	start.plant.output_first_year	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	successors[Georges-Henri Rossetti; René Leimer].portrait	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	successors[(внешнее управление)].portrait	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	successors[Patrick Mimran].portrait	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	successors[Chrysler Corporation].portrait	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	successors[MegaTech; V'Power и Mycom Setdco].portrait	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	successors[Audi AG (Volkswagen Group)].portrait	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	history_check(<8)	https://en.wikipedia.org/wiki/Ferruccio_Lamborghini; https://en.wikipedia.org/wiki/Lamborghini
+lamborghini	start.capital	нет
+lamborghini	start.plant.workers	нет
+lamborghini	models.price/units	статья en:Lamborghini 350 GT не загружена
+lamborghini	history_check	годового выпуска нет вовсе
+chung	racing.raced_himself	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	portrait.license	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	name.ru	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	start.capital.value	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	start.plant.workers	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	start.plant.output_first_year	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	start.models_first_3_years.price	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	start.models_first_3_years.units	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	successors[Chung Se-yung].portrait	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	successors[Chung Mong-koo].portrait	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	history_check(<8)	https://en.wikipedia.org/wiki/Chung_Ju-yung; https://en.wikipedia.org/wiki/Hyundai_Motor_Company
+chung	start.capital	нет
+chung	start.plant.workers	нет
+chung	models.price/units	нет
+chung	history_check	годового выпуска нет — только накопленные итоги
+ferrari	portrait.license	https://en.wikipedia.org/wiki/Enzo_Ferrari; https://en.wikipedia.org/wiki/Ferrari
+ferrari	name.ru	https://en.wikipedia.org/wiki/Enzo_Ferrari; https://en.wikipedia.org/wiki/Ferrari
+ferrari	successors[Luca di Montezemolo].portrait	https://en.wikipedia.org/wiki/Enzo_Ferrari; https://en.wikipedia.org/wiki/Ferrari
+ferrari	successors[Fiat S.p.A.].portrait	https://en.wikipedia.org/wiki/Enzo_Ferrari; https://en.wikipedia.org/wiki/Ferrari
+ferrari	history_check(<8)	https://en.wikipedia.org/wiki/Enzo_Ferrari; https://en.wikipedia.org/wiki/Ferrari
+ferrari	history_check	годового выпуска нет
+ferrari	successors 1988–1991	нет
+morris	portrait.license	https://en.wikipedia.org/wiki/William_Morris%2C_1st_Viscount_Nuffield; https://en.wikipedia.org/wiki/Morris_Motors
+morris	name.ru	https://en.wikipedia.org/wiki/William_Morris%2C_1st_Viscount_Nuffield; https://en.wikipedia.org/wiki/Morris_Motors
+morris	successors[British Motor Corporation (Leonard Lord)].portrait	https://en.wikipedia.org/wiki/William_Morris%2C_1st_Viscount_Nuffield; https://en.wikipedia.org/wiki/Morris_Motors
+morris	history_check(<8)	https://en.wikipedia.org/wiki/William_Morris%2C_1st_Viscount_Nuffield; https://en.wikipedia.org/wiki/Morris_Motors
+morris	history_check	годового выпуска нет
+morris	leaves.year	нет
+bleriot	portrait.license	https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot; https://en.wikipedia.org/wiki/Bl%C3%A9riot_A%C3%A9ronautique
+bleriot	name.ru	https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot; https://en.wikipedia.org/wiki/Bl%C3%A9riot_A%C3%A9ronautique
+bleriot	successors[André Herbemont].portrait	https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot; https://en.wikipedia.org/wiki/Bl%C3%A9riot_A%C3%A9ronautique
+bleriot	successors[SNCASO (государство)].portrait	https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot; https://en.wikipedia.org/wiki/Bl%C3%A9riot_A%C3%A9ronautique
+bleriot	history_check(<8)	https://en.wikipedia.org/wiki/Louis_Bl%C3%A9riot; https://en.wikipedia.org/wiki/Bl%C3%A9riot_A%C3%A9ronautique
+bleriot	start.capital	нет
+bleriot	history_check	выпуска самолётов по годам в прочитанном нет
+farman	portrait.license	https://en.wikipedia.org/wiki/Henri_Farman; https://en.wikipedia.org/wiki/Farman_Aviation_Works
+farman	name.ru	https://en.wikipedia.org/wiki/Henri_Farman; https://en.wikipedia.org/wiki/Farman_Aviation_Works
+farman	weaknesses(<2)	https://en.wikipedia.org/wiki/Henri_Farman; https://en.wikipedia.org/wiki/Farman_Aviation_Works
+farman	successors[SNCAC (государство)].portrait	https://en.wikipedia.org/wiki/Henri_Farman; https://en.wikipedia.org/wiki/Farman_Aviation_Works
+farman	successors[Marcel Farman].portrait	https://en.wikipedia.org/wiki/Henri_Farman; https://en.wikipedia.org/wiki/Farman_Aviation_Works
+farman	history_check(<8)	https://en.wikipedia.org/wiki/Henri_Farman; https://en.wikipedia.org/wiki/Farman_Aviation_Works
+farman	start (деньги, завод, первые модели)	в прочитанных выжимках нет
+farman	weaknesses(<2)	в прочитанном одна
+farman	history_check	нет
+voisin	portrait.license	https://en.wikipedia.org/wiki/Gabriel_Voisin; https://en.wikipedia.org/wiki/Voisin_%28aircraft%29
+voisin	name.ru	https://en.wikipedia.org/wiki/Gabriel_Voisin; https://en.wikipedia.org/wiki/Voisin_%28aircraft%29
+voisin	successors[Avions Voisin (автомобили)].portrait	https://en.wikipedia.org/wiki/Gabriel_Voisin; https://en.wikipedia.org/wiki/Voisin_%28aircraft%29
+voisin	history_check(<8)	https://en.wikipedia.org/wiki/Gabriel_Voisin; https://en.wikipedia.org/wiki/Voisin_%28aircraft%29
+voisin	start.capital	нет
+voisin	history_check	нет
+voisin	strengths(<3)	—
+wright	portrait.commons	https://en.wikipedia.org/wiki/Wright_brothers; https://en.wikipedia.org/wiki/Wright_Company
+wright	portrait.license	https://en.wikipedia.org/wiki/Wright_brothers; https://en.wikipedia.org/wiki/Wright_Company
+wright	name.ru	https://en.wikipedia.org/wiki/Wright_brothers; https://en.wikipedia.org/wiki/Wright_Company
+wright	successors[Wright-Martin Company].portrait	https://en.wikipedia.org/wiki/Wright_brothers; https://en.wikipedia.org/wiki/Wright_Company
+wright	history_check(<8)	https://en.wikipedia.org/wiki/Wright_brothers; https://en.wikipedia.org/wiki/Wright_Company
+wright	start.capital	суммы нет
+wright	portrait	в карточке статьи файлов-портретов нет в выжимке
+wright	history_check	по годам нет
+curtiss	portrait.license	https://en.wikipedia.org/wiki/Glenn_Curtiss; https://en.wikipedia.org/wiki/Curtiss_Aeroplane_and_Motor_Company
+curtiss	name.ru	https://en.wikipedia.org/wiki/Glenn_Curtiss; https://en.wikipedia.org/wiki/Curtiss_Aeroplane_and_Motor_Company
+curtiss	successors[Clement Keys].portrait	https://en.wikipedia.org/wiki/Glenn_Curtiss; https://en.wikipedia.org/wiki/Curtiss_Aeroplane_and_Motor_Company
+curtiss	successors[Curtiss-Wright Corporation].portrait	https://en.wikipedia.org/wiki/Glenn_Curtiss; https://en.wikipedia.org/wiki/Curtiss_Aeroplane_and_Motor_Company
+curtiss	history_check(<8)	https://en.wikipedia.org/wiki/Glenn_Curtiss; https://en.wikipedia.org/wiki/Curtiss_Aeroplane_and_Motor_Company
+curtiss	start.capital	нет
+curtiss	models	первые серийные машины 1909–1911 годов в выжимке не названы
+curtiss	history_check	по годам нет
+fokker	portrait.license	https://en.wikipedia.org/wiki/Anthony_Fokker; https://en.wikipedia.org/wiki/Fokker
+fokker	name.ru	https://en.wikipedia.org/wiki/Anthony_Fokker; https://en.wikipedia.org/wiki/Fokker
+fokker	successors[(руководители после 1939 года в прочитанном не названы)].portrait	https://en.wikipedia.org/wiki/Anthony_Fokker; https://en.wikipedia.org/wiki/Fokker
+fokker	history_check(<8)	https://en.wikipedia.org/wiki/Anthony_Fokker; https://en.wikipedia.org/wiki/Fokker
+fokker	start.capital	нет
+fokker	history_check	по годам нет
+junkers	racing.raced_himself	https://en.wikipedia.org/wiki/Hugo_Junkers; https://en.wikipedia.org/wiki/Junkers
+junkers	portrait.license	https://en.wikipedia.org/wiki/Hugo_Junkers; https://en.wikipedia.org/wiki/Junkers
+junkers	name.ru	https://en.wikipedia.org/wiki/Hugo_Junkers; https://en.wikipedia.org/wiki/Junkers
+junkers	successors[государство (Junkers Flugzeug- und Motorenwerke AG)].portrait	https://en.wikipedia.org/wiki/Hugo_Junkers; https://en.wikipedia.org/wiki/Junkers
+junkers	successors[Junkers GmbH → Messerschmitt → MBB].portrait	https://en.wikipedia.org/wiki/Hugo_Junkers; https://en.wikipedia.org/wiki/Junkers
+junkers	history_check(<8)	https://en.wikipedia.org/wiki/Hugo_Junkers; https://en.wikipedia.org/wiki/Junkers
+junkers	start.capital	нет
+junkers	history_check	выпуска по годам нет
+sopwith	portrait.license	https://en.wikipedia.org/wiki/Thomas_Sopwith; https://en.wikipedia.org/wiki/Sopwith_Aviation_Company
+sopwith	name.ru	https://en.wikipedia.org/wiki/Thomas_Sopwith; https://en.wikipedia.org/wiki/Sopwith_Aviation_Company
+sopwith	successors[H. G. Hawker Engineering / Hawker Aircraft (председатель — Thomas Sopwith)].portrait	https://en.wikipedia.org/wiki/Thomas_Sopwith; https://en.wikipedia.org/wiki/Sopwith_Aviation_Company
+sopwith	history_check(<8)	https://en.wikipedia.org/wiki/Thomas_Sopwith; https://en.wikipedia.org/wiki/Sopwith_Aviation_Company
+sopwith	start.capital 1912	нет
+sopwith	history_check	по годам нет

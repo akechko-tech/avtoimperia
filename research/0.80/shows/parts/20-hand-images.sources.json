@@ -1,0 +1,38 @@
+{
+ "fr:Mondial de l'automobile de Paris": {
+  "url": "https://fr.wikipedia.org/wiki/Mondial_de_l%27Auto_Paris",
+  "lang": "fr",
+  "title": "Mondial de l'Auto Paris",
+  "fetched": "2026-12-11"
+ },
+ "en:Paris Motor Show": {
+  "url": "https://en.wikipedia.org/wiki/Paris_Motor_Show",
+  "lang": "en",
+  "title": "Paris Motor Show",
+  "fetched": "2026-12-11"
+ },
+ "de:Internationale Automobil-Ausstellung": {
+  "url": "https://de.wikipedia.org/wiki/Internationale_Automobil-Ausstellung",
+  "lang": "de",
+  "title": "Internationale Automobil-Ausstellung",
+  "fetched": "2026-12-11"
+ },
+ "en:International Motor Show Germany": {
+  "url": "https://en.wikipedia.org/wiki/International_Motor_Show_Germany",
+  "lang": "en",
+  "title": "International Motor Show Germany",
+  "fetched": "2026-12-11"
+ },
+ "it:Salone dell'automobile di Torino": {
+  "url": "https://it.wikipedia.org/wiki/Salone_dell%27automobile_di_Torino",
+  "lang": "it",
+  "title": "Salone dell'automobile di Torino",
+  "fetched": "2026-12-11"
+ },
+ "en:Tokyo Motor Show": {
+  "url": "https://en.wikipedia.org/wiki/Tokyo_Motor_Show",
+  "lang": "en",
+  "title": "Tokyo Motor Show",
+  "fetched": "2026-12-11"
+ }
+}

@@ -1,0 +1,21 @@
+"""Победители, как записано в игре (races.tsv), в латинской записи — ТОЛЬКО для сверки с источником (поле diff). Не источник."""
+WIN = {
+ 'gb1903-1903': (['Jenatzy'], 'Mercedes'), 'gb1904-1904': (['Thery'], 'Brasier'), 'gb1905-1905': (['Thery'], 'Brasier'),
+ 'tt-1905': (['Napier'], 'Arrol-Johnston'), 'gpacf-1906': (['Szisz'], 'Renault'), 'kaiser-1907': (['Nazzaro'], 'Fiat'),
+ 'x24910-1907': (['Minoia'], 'Isotta'), 'x69903-1907': (['Cagno'], 'Itala'), 'x24910-1908': (['Nazzaro'], 'Fiat'),
+ 'x38020-1911': (['Hemery'], 'Fiat'), 'dieppe-1912': (['Boillot'], 'Peugeot'), 'x13597-1912': (['Goux'], 'Peugeot'),
+ 'x87929-1913': (['Salamanca'], 'Rolls-Royce'), 'x38020-1913': (['Bablot'], 'Delage'), 'x2844-1914': (['Scholl'], 'Benz'),
+ 'x24910-1914': (['Nazzaro'], 'Nazzaro'), 'lyon1914-1914': (['Lautenschlager'], 'Mercedes'), 'x44688-1920': (['Campari'], 'Alfa Romeo'),
+ 'lm1921-1921': (['Murphy'], 'Duesenberg'), 'brescia-1921': (['Goux'], 'Ballot'), 'x15626-1921': (['Friderich'], 'Bugatti'),
+ 'x59677-1921': (['Segrave'], 'Talbot'), 'monza1922-1922': (['Bordino'], 'Fiat'), 'x24910-1922': (['Boillot'], 'Peugeot'),
+ 'x95919-1923': (['Ferrari'], 'Alfa Romeo'), 'x79680-1923': (['Guyot'], 'Rolland-Pilain'), 'x87929-1923': (['Divo'], 'Sunbeam'),
+ 'europe1924-1924': (['Campari'], 'Alfa Romeo'), 'x79680-1924': (['Segrave'], 'Sunbeam'), 'x80394-1925': (['Ascari'], 'Alfa Romeo'),
+ 'x79680-1925': (['Divo', 'Morel'], 'Delage'), 'x81442-1926': (['Goux'], 'Bugatti'), 'x87929-1926': (['Costantini'], 'Bugatti'),
+ 'nurb1927-1927': (['Merz'], 'Mercedes'), 'x24910-1927': (['Laly'], 'Aries'), 'x42022-1927': (['Nuvolari'], 'Bugatti'),
+ 'x79680-1927': (['Materassi'], 'Bugatti'), 'x87929-1927': (['Benoist'], 'Delage'), 'x30443-1927': (['Benoist'], 'Delage'),
+ 'x18018-1927': (['Etancelin'], 'Bugatti'), 'x38768-1928': (['Nuvolari'], 'Bugatti'), 'x42022-1928': (['Chiron'], 'Bugatti'),
+ 'x79680-1928': (['Chiron'], 'Bugatti'), 'monaco-1929': (['Williams'], 'Bugatti'), 'x42022-1929': (['Varzi'], 'Alfa Romeo'),
+ 'x87929-1929': (['Chiron'], 'Bugatti'), 'x6663-1929': (['Varzi'], 'Alfa Romeo'), 'x22765-1929': (['Ivanowski'], 'Alfa Romeo'),
+ 'czgp-1930': (['Morgen', 'Leiningen'], 'Bugatti'), 'tripoli-1933': (['Varzi'], 'Bugatti'), 'segp-1933': (['Brivio'], 'Alfa Romeo'),
+ 'swissgp-1934': (['Stuck'], 'Auto Union'), 'nlgp-1948': (['Bira'], 'Maserati'), 'bgp-1948': (['Villoresi'], 'Maserati'),
+}

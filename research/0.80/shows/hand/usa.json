@@ -1,0 +1,614 @@
+{
+"sources": {
+"en": [
+"en",
+"New York International Auto Show"
+],
+"de": [
+"de",
+"New York International Auto Show"
+],
+"chi": [
+"en",
+"Chicago Auto Show"
+]
+},
+"rows": [
+{
+"h": "ny",
+"year": 1900,
+"src": "de",
+"set": {
+"held": true,
+"date": {
+"from": "1900-11-03",
+"to": "1900-11-10"
+},
+"venue": {
+"name": "Madison Square Garden",
+"city": "New York",
+"country": "US"
+},
+"organizer": "Automobile Club of America; National Association of Automobile Manufacturers (N.A.A.M.)",
+"_date_note": "в de-статье эти даты стоят с годом 1896 при том, что выставка, по ней же, существует с 1900 года; год 1900 — по счёту самой выставки"
+},
+"add": {
+"facts": [
+"Первая «Нью-Йоркская автомобильная выставка» — в Мэдисон-сквер-гарден; устроители — Автомобильный клуб Америки и союз заводчиков N.A.A.M."
+]
+}
+},
+{
+"h": "ny",
+"year": 1900,
+"src": "en",
+"set": {
+"held": true
+},
+"add": {
+"facts": [
+"Первая автомобильная выставка в Северной Америке; с тех пор проходит каждый год."
+]
+}
+},
+{
+"h": "ny",
+"years": [
+1903,
+1911
+],
+"src": "de",
+"set": {
+"held": true,
+"organizer": "Association of Licensed Automobile Manufacturers (A.L.A.M.)"
+},
+"add": {}
+},
+{
+"h": "ny",
+"year": 1903,
+"src": "de",
+"add": {
+"facts": [
+"С этого года выставку ведёт союз заводчиков с лицензией Селдена (A.L.A.M.); заводам без лицензии места не дают."
+]
+}
+},
+{
+"h": "ny",
+"years": [
+1905,
+1906
+],
+"src": "de",
+"set": {
+"venue": {
+"name": "Madison Square Garden",
+"city": "New York",
+"country": "US"
+}
+},
+"add": {}
+},
+{
+"h": "ny",
+"year": 1905,
+"src": "de",
+"add": {
+"facts": [
+"В январе A.L.A.M. заключила с хозяевами Мэдисон-сквер-гарден договор о выставке на два года.",
+"Заводы без лицензии Селдена, во главе с Генри Фордом, несколько лет держат свою, встречную выставку; в конце 1905 года они объединились в союз A.M.C.M.A., первым президентом стал Джеймс Казенс."
+]
+}
+},
+{
+"h": "ny",
+"year": 1911,
+"src": "de",
+"set": {},
+"add": {
+"facts": [
+"Спор о патенте Селдена кончился решением второй инстанции — две раздельные выставки стали не нужны.",
+"Вместе с автомобильной в новом Гранд-Сентрал-Палас открылась Промышленная выставка аэропланов: в первый же день — 15 тысяч посетителей, многие видели самолёт впервые."
+]
+}
+},
+{
+"h": "ny",
+"year": 1914,
+"src": "de",
+"set": {
+"held": true
+},
+"add": {
+"facts": [
+"В Гранд-Сентрал-Палас показан Great Western Forty с открытым кузовом работы Abresch."
+],
+"debuts": [
+{
+"car": "Great Western Forty (кузов Abresch)",
+"maker": "Great Western",
+"note": "показан на выставке"
+}
+],
+"images": [
+{
+"commons": "File:1914 Great Western Model 40 touring Abresch coachwork.jpg",
+"what": "Great Western Forty с кузовом Abresch — показан на выставке 1914 года в Гранд-Сентрал-Палас"
+}
+]
+}
+},
+{
+"h": "ny",
+"year": 1920,
+"src": "de",
+"set": {
+"held": true
+},
+"add": {
+"facts": [
+"В вестибюле гостиницы «Коммодор» — тогда самом большом зале мира — во время выставки представлен Duesenberg Model A."
+],
+"debuts": [
+{
+"car": "Duesenberg Model A",
+"maker": "Duesenberg",
+"note": "показ в гостинице «Коммодор» во время выставки"
+}
+]
+}
+},
+{
+"h": "ny",
+"year": 1921,
+"src": "de",
+"set": {
+"held": true
+},
+"add": {
+"facts": [
+"В гостинице «Коммодор» представлена новая марка Ace."
+],
+"debuts": [
+{
+"car": "Ace",
+"maker": "Ace",
+"note": "премьера марки в гостинице «Коммодор»"
+}
+]
+}
+},
+{
+"h": "ny",
+"year": 1924,
+"src": "de",
+"set": {
+"held": true
+},
+"add": {
+"facts": [
+"В гостинице «Коммодор» — мировая премьера марки и модели: Chrysler B-70."
+],
+"debuts": [
+{
+"car": "Chrysler B-70",
+"maker": "Chrysler",
+"note": "мировая премьера марки, гостиница «Коммодор»"
+}
+]
+}
+},
+{
+"h": "ny",
+"years": [
+1930,
+1940
+],
+"src": "de",
+"set": {
+"held": true
+},
+"add": {}
+},
+{
+"h": "ny",
+"year": 1930,
+"src": "de",
+"add": {
+"facts": [
+"Выставка не прерывалась и в годы Великой депрессии; пропущены только 1942–1945 годы, когда новых легковых машин не строили."
+]
+}
+},
+{
+"h": "ny",
+"years": [
+1956,
+1986
+],
+"src": "en",
+"set": {
+"held": true,
+"venue": {
+"name": "New York Coliseum",
+"city": "New York",
+"country": "US"
+}
+},
+"add": {}
+},
+{
+"h": "ny",
+"years": [
+1987,
+1999
+],
+"src": "en",
+"set": {
+"held": true,
+"venue": {
+"name": "Jacob K. Javits Convention Center",
+"city": "New York",
+"country": "US"
+}
+},
+"add": {}
+},
+{
+"h": "ny",
+"years": [
+1987,
+1999
+],
+"src": "de",
+"set": {
+"venue": {
+"name": "New York Coliseum",
+"city": "New York",
+"country": "US"
+}
+},
+"add": {}
+},
+{
+"h": "ny",
+"year": 1956,
+"src": "de",
+"add": {
+"facts": [
+"Автомобильной выставкой открылся только что построенный «Колизей» на площади Колумба.",
+"С пятидесятых годов снова всё больше европейских машин; британским заводам отвели свой отдел."
+]
+}
+},
+{
+"h": "ny",
+"year": 1977,
+"src": "de",
+"add": {
+"facts": [
+"Chevrolet показал Vega после испытательного пробега в 60 тысяч миль."
+],
+"images": [
+{
+"commons": "File:1976 Vega-1977 NY Auto Show.jpg",
+"what": "Chevrolet Vega после пробега 60 000 миль на выставке 1977 года"
+}
+]
+}
+},
+{
+"h": "ny",
+"year": 1987,
+"src": "en",
+"add": {
+"facts": [
+"По английской статье, с этого года выставка идёт в Центре Джейкоба Джавица (по немецкой — в «Колизее» до 2000 года)."
+]
+}
+},
+{
+"h": "chicago",
+"year": 1901,
+"src": "chi",
+"set": {
+"held": true,
+"date": {
+"from": "1901-03-23",
+"to": null
+},
+"venue": {
+"name": "Chicago Coliseum",
+"city": "Chicago",
+"country": "US"
+},
+"organizer": "Samuel Miles",
+"vehicles": 10
+},
+"add": {
+"facts": [
+"Первую «официальную» выставку устроил Сэмюэл Майлз, прежде — устроитель велосипедных выставок.",
+"В зале «Колизея» проложили дорожку для пробных поездок; машин всего десять: пять электрических, три паровые и две бензиновые."
+]
+}
+},
+{
+"h": "chicago",
+"year": 1902,
+"src": "chi",
+"set": {
+"held": true,
+"vehicles": 100,
+"organizer": "Samuel Miles"
+},
+"add": {
+"facts": [
+"Машин уже сто; дорожку для пробных поездок убрали — место понадобилось участникам."
+]
+}
+},
+{
+"h": "chicago",
+"years": [
+1903,
+1931
+],
+"src": "chi",
+"set": {
+"organizer": "Samuel Miles"
+},
+"add": {}
+},
+{
+"h": "chicago",
+"years": [
+1927,
+1929
+],
+"src": "chi",
+"set": {},
+"add": {
+"facts": [
+"К концу двадцатых малые заводы поглощены большими, а чикагскую выставку всё чаще называют «национальной»."
+]
+}
+},
+{
+"h": "chicago",
+"year": 1931,
+"src": "chi",
+"set": {},
+"add": {
+"facts": [
+"Сэмюэл Майлз ушёл с поста главного управляющего выставки — после трёх десятилетий."
+]
+}
+},
+{
+"h": "chicago",
+"year": 1935,
+"src": "chi",
+"slot": "a",
+"set": {
+"held": true,
+"date": {
+"from": null,
+"to": null,
+"month": 1
+},
+"organizer": "Chicago Automobile Trade Association (CATA)"
+},
+"add": {
+"facts": [
+"Выставку взяла в свои руки Чикагская ассоциация автоторговцев (CATA).",
+"В этом году выставок две: январская — для моделей 1935 года, ноябрьская — для моделей 1936-го."
+]
+}
+},
+{
+"h": "chicago",
+"year": 1935,
+"src": "chi",
+"slot": "b",
+"set": {
+"held": true,
+"date": {
+"from": null,
+"to": null,
+"month": 11
+},
+"venue": {
+"name": "International Amphitheatre",
+"city": "Chicago",
+"country": "US"
+},
+"organizer": "Chicago Automobile Trade Association (CATA)"
+},
+"add": {
+"facts": [
+"Вторая выставка года: по совету президента Рузвельта заводы сдвинули показ новых моделей на осень, на два месяца раньше.",
+"Выставка переехала в куда более просторный Международный амфитеатр."
+]
+}
+},
+{
+"h": "chicago",
+"years": [
+1936,
+1940
+],
+"src": "chi",
+"set": {
+"held": true,
+"venue": {
+"name": "International Amphitheatre",
+"city": "Chicago",
+"country": "US"
+},
+"organizer": "Chicago Automobile Trade Association (CATA)"
+},
+"add": {}
+},
+{
+"h": "chicago",
+"years": [
+1950,
+1960
+],
+"src": "chi",
+"set": {
+"held": true,
+"venue": {
+"name": "International Amphitheatre",
+"city": "Chicago",
+"country": "US"
+},
+"organizer": "Chicago Automobile Trade Association (CATA)"
+},
+"add": {}
+},
+{
+"h": "chicago",
+"year": 1950,
+"src": "chi",
+"add": {
+"facts": [
+"Первая выставка после перерыва: с 1941 по 1949 год её не проводили — заводы работали на оборону."
+]
+}
+},
+{
+"h": "chicago",
+"years": [
+1961,
+1966
+],
+"src": "chi",
+"set": {
+"held": true,
+"venue": {
+"name": "McCormick Place",
+"city": "Chicago",
+"country": "US"
+},
+"organizer": "Chicago Automobile Trade Association (CATA)"
+},
+"add": {}
+},
+{
+"h": "chicago",
+"year": 1961,
+"src": "chi",
+"add": {
+"facts": [
+"Выставка переехала из Международного амфитеатра в «Маккормик-плейс»."
+]
+}
+},
+{
+"h": "chicago",
+"years": [
+1967,
+1970
+],
+"src": "chi",
+"set": {
+"held": true,
+"venue": {
+"name": "International Amphitheatre",
+"city": "Chicago",
+"country": "US"
+},
+"organizer": "Chicago Automobile Trade Association (CATA)"
+},
+"add": {}
+},
+{
+"h": "chicago",
+"year": 1967,
+"src": "chi",
+"add": {
+"facts": [
+"За месяц до выставки «Маккормик-плейс» сгорел — выставка вернулась в Международный амфитеатр."
+]
+}
+},
+{
+"h": "chicago",
+"years": [
+1971,
+1999
+],
+"src": "chi",
+"set": {
+"held": true,
+"venue": {
+"name": "McCormick Place",
+"city": "Chicago",
+"country": "US"
+},
+"organizer": "Chicago Automobile Trade Association (CATA)"
+},
+"add": {}
+},
+{
+"h": "chicago",
+"year": 1971,
+"src": "chi",
+"add": {
+"facts": [
+"Выставка вернулась в «Маккормик-плейс» — в здание, построенное на месте сгоревшего."
+]
+}
+},
+{
+"h": "chicago",
+"year": 1992,
+"src": "chi",
+"add": {
+"facts": [
+"На выставке больше тысячи машин."
+]
+}
+},
+{
+"h": "chicago",
+"years": [
+1901,
+1940
+],
+"src": "chi",
+"set": {
+"held": true,
+"_rule": "карточка статьи: выставка шла в 1901–1940 годах и с 1950 года"
+},
+"add": {}
+},
+{
+"h": "ny",
+"years": [
+1900,
+1940
+],
+"src": "en",
+"set": {
+"held": true,
+"_rule": "по статье, выставка проходит ежегодно с 1900 года"
+},
+"add": {}
+},
+{
+"h": "ny",
+"years": [
+1956,
+1999
+],
+"src": "en",
+"set": {
+"held": true
+},
+"add": {}
+}
+]
+}

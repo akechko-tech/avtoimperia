@@ -1,0 +1,701 @@
+{
+ "herkomer-1905": {
+  "held": true,
+  "name": {
+   "orig": "Herkomer-Konkurrenz (1905)",
+   "ru": null,
+   "organiser": "Bayerischer Automobil-Club"
+  },
+  "date": null,
+  "venue": null,
+  "route": {
+   "total_km": 937.1,
+   "points": null
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "points",
+   "formula": "туристские машины: не меньше четырёх удобных мест со спинками, капот, крылья, освещение, защита от дождя, инструмент, место для багажа; в каждой машине едет контролёр",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "очки ставила комиссия; нарушения и даже проколы шин — штрафные очки"
+  },
+  "prizes": [
+   {
+    "name": "Herkomer-Trophäe — серебряный кубок 40 кг работы Губерта фон Геркомера и портрет победителя его кисти",
+    "by": "Hubert von Herkomer",
+    "to": null
+   }
+  ],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": 91,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "winner_note": "по рекламному объявлению, I приз получил 45-сильный Metallurgique Виклера с кузовом Kruck; общим победителем трёх конкурсов (1905–1907) назван Эдгар Ладенбург"
+  },
+  "weather": null,
+  "diff": [
+   "в игре победитель 1905 года — Эдгар Ладенбург (Mercedes); источник называет Ладенбурга общим победителем всех трёх конкурсов, а про 1905 год приводит объявление о I призе машине Metallurgique — победителя 1905 года источник прямо не называет",
+   "в игре 1500 км, в истории 937,1 км",
+   "в игре месяц 6; по заголовкам газет в ссылках статьи итог был в августе 1905 года (точные дни в статье не названы)"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "route": "S1",
+   "format": "S1",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Herkomer-Konkurrenz",
+    "lang": "de",
+    "title": "Herkomer-Konkurrenz",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "conflict": [
+   "победитель 1905: I приз — Metallurgique (объявление), общий победитель трёх лет — Ладенбург"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "start.interval",
+   "start.first_time"
+  ],
+  "missing_extra": [
+   "date",
+   "route.points",
+   "result.winner"
+  ],
+  "searched": "https://de.wikipedia.org/wiki/Herkomer-Konkurrenz"
+ },
+ "herkomer-1906": {
+  "held": true,
+  "name": {
+   "orig": "Herkomer-Konkurrenz (1906)",
+   "ru": null,
+   "organiser": "Bayerischer Automobil-Club"
+  },
+  "date": {
+   "from": "1906-06-06",
+   "to": "1906-06-12"
+  },
+  "venue": null,
+  "route": {
+   "total_km": 1700,
+   "points": [
+    {
+     "place": "Frankfurt"
+    },
+    {
+     "place": "München"
+    },
+    {
+     "place": "Linz"
+    },
+    {
+     "place": "Wien"
+    },
+    {
+     "place": "Klagenfurt"
+    },
+    {
+     "place": "Innsbruck"
+    },
+    {
+     "place": "München (Forstenrieder Park)"
+    }
+   ]
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 7,
+   "stages": 6,
+   "night": null,
+   "driver_changes": null,
+   "notes": "шесть этапов"
+  },
+  "rules": {
+   "winner_by": "points",
+   "formula": "туристские машины: не меньше четырёх удобных мест со спинками, капот, крылья, освещение, защита от дождя, инструмент, место для багажа; в каждой машине едет контролёр",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "очки ставила комиссия; нарушения и даже проколы шин — штрафные очки"
+  },
+  "prizes": [
+   {
+    "name": "Herkomer-Trophäe — серебряный кубок 40 кг работы Губерта фон Геркомера и портрет победителя его кисти",
+    "by": "Hubert von Herkomer",
+    "to": "Rudolf Stöss",
+    "car": "Horch 18/20"
+   }
+  ],
+  "result": {
+   "winner": "Dr. Rudolf Stöss",
+   "car": "Horch 18/20",
+   "time": null,
+   "avg_kmh": null,
+   "starters": 159,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 1500 км, в истории 1700 км"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "route": "S1",
+   "format": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Herkomer-Konkurrenz",
+    "lang": "de",
+    "title": "Herkomer-Konkurrenz",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "start.interval",
+   "start.first_time"
+  ]
+ },
+ "herkomer-1907": {
+  "held": true,
+  "name": {
+   "orig": "Herkomer-Konkurrenz (1907)",
+   "ru": null,
+   "organiser": "Bayerischer Automobil-Club"
+  },
+  "date": null,
+  "venue": null,
+  "route": {
+   "total_km": 1818.7,
+   "points": null
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": "добавлены зрелищные испытания: на километр, в гору и на скорость"
+  },
+  "rules": {
+   "winner_by": "points",
+   "formula": "туристские машины: не меньше четырёх удобных мест со спинками, капот, крылья, освещение, защита от дождя, инструмент, место для багажа; в каждой машине едет контролёр",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "очки ставила комиссия; нарушения и даже проколы шин — штрафные очки"
+  },
+  "prizes": [
+   {
+    "name": "Herkomer-Trophäe — серебряный кубок 40 кг работы Губерта фон Геркомера и портрет победителя его кисти",
+    "by": "Hubert von Herkomer",
+    "to": "Edgar Ladenburg (общий победитель трёх конкурсов)"
+   },
+   {
+    "name": "золотая плакетка 1907",
+    "to": "Prinzessin von Isenburg",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": 161,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "winner_note": "общий победитель трёх конкурсов — Эдгар Ладенбург (Мюнхен); победителя именно 1907 года источник отдельно не называет"
+  },
+  "weather": null,
+  "diff": [
+   "в игре 1500 км, в истории 1818,7 км",
+   "в игре месяц 2 (февраль) — даты 1907 года в источнике нет; в 1906 году конкурс шёл 6–12 июня"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "route": "S1",
+   "format": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Herkomer-Konkurrenz",
+    "lang": "de",
+    "title": "Herkomer-Konkurrenz",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "start.interval",
+   "start.first_time"
+  ],
+  "missing_extra": [
+   "date",
+   "route.points",
+   "result.winner"
+  ],
+  "searched": "https://de.wikipedia.org/wiki/Herkomer-Konkurrenz"
+ },
+ "henry-1908": {
+  "held": true,
+  "name": {
+   "orig": "1. Prinz-Heinrich-Fahrt",
+   "ru": null,
+   "organiser": "Kaiserlicher Automobil-Club"
+  },
+  "date": {
+   "from": "1908-06-09",
+   "to": "1908-06-18"
+  },
+  "venue": null,
+  "route": {
+   "total_km": 2200,
+   "points": [
+    {
+     "place": "Berlin"
+    },
+    {
+     "place": "Stettin"
+    },
+    {
+     "place": "Kiel"
+    },
+    {
+     "place": "Hamburg"
+    },
+    {
+     "place": "Hannover"
+    },
+    {
+     "place": "Köln"
+    },
+    {
+     "place": "Trier"
+    },
+    {
+     "place": "Frankfurt a. M."
+    }
+   ],
+   "tests": [
+    {
+     "type": "Flachrennen",
+     "place": "Itzehoe",
+     "km": 9,
+     "winner": "Fritz Erle"
+    },
+    {
+     "type": "Bergrennen",
+     "place": "Bacharach am Rhein",
+     "km": 6,
+     "winner": "Fritz Erle",
+     "time": "4:27"
+    }
+   ]
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "на скоростных испытаниях машины стартовали по одной"
+  },
+  "schedule": {
+   "days": 10,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": "два скоростных испытания: 9 км по равнине у Итцехо и 6 км в гору у Бахараха"
+  },
+  "rules": {
+   "winner_by": "points",
+   "formula": "только четырёхместные туристские машины с тремя людьми на борту; гоночные не допускались; в каждой машине — контролёр",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "длинные перегоны и скоростные испытания на закрытой дороге (старт по одному); в источнике формула подсчёта не приведена"
+  },
+  "prizes": [
+   {
+    "name": "приз принца Генриха — серебряная модель туристской машины, 13,5 кг",
+    "by": "Prinz Heinrich von Preußen",
+    "to": "Fritz Erle",
+    "car": "Benz"
+   }
+  ],
+  "result": {
+   "winner": "Fritz Erle",
+   "car": "Benz",
+   "time": null,
+   "avg_kmh": null,
+   "starters": 129,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "second": "Willy Pöge (Mercedes)"
+  },
+  "weather": null,
+  "diff": [],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "route": "S1",
+   "format": "S1",
+   "start": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Prinz-Heinrich-Fahrt",
+    "lang": "de",
+    "title": "Prinz-Heinrich-Fahrt",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "start.interval",
+   "start.first_time"
+  ]
+ },
+ "henry-1909": {
+  "held": true,
+  "name": {
+   "orig": "2. Prinz-Heinrich-Fahrt",
+   "ru": null,
+   "organiser": "Kaiserlicher Automobil-Club"
+  },
+  "date": {
+   "from": "1909-06-10",
+   "to": "1909-06-18"
+  },
+  "venue": null,
+  "route": {
+   "total_km": 1857,
+   "points": [
+    {
+     "place": "Berlin",
+     "day": 1
+    },
+    {
+     "place": "Breslau",
+     "day": 1
+    },
+    {
+     "place": "Tatranská Lomnica (Tatrafüred)",
+     "day": 2
+    },
+    {
+     "place": "Budapest",
+     "day": 3,
+     "note": "воскресенье — день отдыха и выставка"
+    },
+    {
+     "place": "Wien",
+     "day": 5,
+     "note": "на следующий день — выставка машин"
+    },
+    {
+     "place": "Salzburg",
+     "day": 7
+    },
+    {
+     "place": "München",
+     "day": 8
+    }
+   ],
+   "tests": [
+    {
+     "type": "Flachrennen",
+     "place": "Guben — Krossen",
+     "km": 6,
+     "winner": "Wilhelm Opel",
+     "time": "3:39"
+    },
+    {
+     "type": "Flachrennen",
+     "place": "Forstenrieder Park, München",
+     "km": 5.5
+    }
+   ]
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "на скоростных испытаниях — по одной машине"
+  },
+  "schedule": {
+   "days": 9,
+   "stages": 6,
+   "night": null,
+   "driver_changes": null,
+   "notes": "шесть ходовых дней, день отдыха в Будапеште и выставка в Вене"
+  },
+  "rules": {
+   "winner_by": "points",
+   "formula": "только четырёхместные туристские машины с тремя людьми на борту; гоночные не допускались; в каждой машине — контролёр",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "длинные перегоны и скоростные испытания на закрытой дороге (старт по одному); в источнике формула подсчёта не приведена"
+  },
+  "prizes": [
+   {
+    "name": "приз принца Генриха — серебряная модель туристской машины, 13,5 кг",
+    "by": "Prinz Heinrich von Preußen",
+    "to": "Wilhelm Opel",
+    "car": "Opel"
+   }
+  ],
+  "result": {
+   "winner": "Wilhelm Opel",
+   "car": "Opel",
+   "time": null,
+   "avg_kmh": null,
+   "starters": 108,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "second": "Willy Pöge (Mercedes)"
+  },
+  "weather": null,
+  "diff": [
+   "в игре 2200 км, в истории 1857 км"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "route": "S1",
+   "format": "S1",
+   "start": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Prinz-Heinrich-Fahrt",
+    "lang": "de",
+    "title": "Prinz-Heinrich-Fahrt",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "start.interval",
+   "start.first_time"
+  ]
+ },
+ "henry-1910": {
+  "held": true,
+  "name": {
+   "orig": "3. Prinz-Heinrich-Fahrt",
+   "ru": null,
+   "organiser": "Kaiserlicher Automobil-Club"
+  },
+  "date": {
+   "from": "1910-06-02",
+   "to": "1910-06-08",
+   "note": "9 июня — банкет и вручение призов в Хомбурге"
+  },
+  "venue": null,
+  "route": {
+   "total_km": 1944.6,
+   "stages": [
+    {
+     "day": 1,
+     "date": "1910-06-02",
+     "route": "Berlin — Braunschweig",
+     "km": 247.8,
+     "note": "первое скоростное испытание у Гентина: прямая 6 км, 500 м разгона, зачётные 5,5 км с ходу"
+    },
+    {
+     "day": 2,
+     "date": "1910-06-03",
+     "route": "Braunschweig — Kassel",
+     "km": 322.1
+    },
+    {
+     "day": 3,
+     "date": "1910-06-04",
+     "route": "Kassel — Nürnberg",
+     "km": 334.0
+    },
+    {
+     "day": 4,
+     "date": "1910-06-05",
+     "route": "Nürnberg — день отдыха",
+     "km": 0
+    },
+    {
+     "day": 5,
+     "date": "1910-06-06",
+     "route": "Nürnberg — Straßburg",
+     "km": 356
+    },
+    {
+     "day": 6,
+     "date": "1910-06-07",
+     "route": "Straßburg — Metz",
+     "km": 334.8,
+     "note": "второе скоростное испытание у Хайлигкройца (Эльзас): прямая 6 км, зачётные 5,5 км с ходу"
+    },
+    {
+     "day": 7,
+     "date": "1910-06-08",
+     "route": "Metz — Homburg v. d. H.",
+     "km": 349.8
+    }
+   ]
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "на скоростных испытаниях — по одной машине: старт с места, 500 м разгона, затем 5,5 км с ходу"
+  },
+  "schedule": {
+   "days": 7,
+   "stages": 6,
+   "night": null,
+   "driver_changes": null,
+   "notes": "шесть ходовых дней и день отдыха в Нюрнберге"
+  },
+  "rules": {
+   "winner_by": "points",
+   "formula": "только четырёхместные туристские машины с тремя людьми на борту; гоночные не допускались; в каждой машине — контролёр; правила 1910 года выгодны длинноходным высокооборотным моторам больших машин",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "длинные перегоны и скоростные испытания на закрытой дороге (старт по одному); в источнике формула подсчёта не приведена"
+  },
+  "prizes": [
+   {
+    "name": "приз принца Генриха — серебряная модель туристской машины, 13,5 кг",
+    "by": "Prinz Heinrich von Preußen",
+    "to": "Ferdinand Porsche — и за 1910 год, и по жребию за все три года (у каждого из трёх победителей по одной победе)",
+    "car": "Austro-Daimler"
+   }
+  ],
+  "result": {
+   "winner": "Ferdinand Porsche",
+   "car": "Austro-Daimler",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "note": "первые три места — Austro-Daimler"
+  },
+  "weather": null,
+  "diff": [
+   "в игре 2200 км, в истории 1944,6 км"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "route": "S1",
+   "format": "S1",
+   "start": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Prinz-Heinrich-Fahrt",
+    "lang": "de",
+    "title": "Prinz-Heinrich-Fahrt",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "start.interval",
+   "start.first_time"
+  ],
+  "missing_extra": [
+   "result.starters"
+  ]
+ }
+}

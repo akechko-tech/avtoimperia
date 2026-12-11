@@ -1,0 +1,82 @@
+# очередь загрузки R5 (дополняется по ходу; сделанное пропускается по fetched.tsv)
+fr:Rallye Dakar 1995
+fr:Rallye Dakar 1996
+fr:Rallye Dakar 1997
+fr:Rallye Dakar 1998
+fr:Rallye Dakar 1999
+en:1898 Paris–Amsterdam–Paris
+en:1902 Gordon Bennett Cup
+search:fr:Course de côte du Semmering
+search:fr:Course de côte du Klausen
+search:fr:Paris-Berlin 1901 course automobile
+search:fr:Paris-Vienne 1902 course automobile
+search:fr:Tour de France automobile 1899
+en:London to Brighton Veteran Car Run
+search:en:Thousand Mile Trial 1900
+de:Herkomer-Konkurrenz
+de:Prinz-Heinrich-Fahrt
+de:Österreichische Alpenfahrt
+en:Russian Grand Prix
+search:ru:гонка Санкт-Петербург Москва 1907 1908 автомобильная
+search:en:Tamagawa Speedway
+de:Rallye Safari 1975
+de:Rallye Safari 1978
+de:Rallye Monte Carlo 1988
+de:Rallye Monte Carlo 1989
+de:Rallye Monte Carlo 1990
+de:Rallye Monte Carlo 1987
+fr:Course de côte du Semmering
+fr:Course de côte du col du Klausen
+fr:Course automobile Paris-Vienne
+fr:Paris-Berlin
+fr:Tour de France automobile
+search:en:"Thousand Miles Trial" 1900
+search:de:Semmering-Rennen Bergrennen 1899
+search:de:Alpenfahrt 1910 1914 Österreichische Automobil-Club
+ja:多摩川スピードウェイ
+search:ru:Гран-при России 1913 Суворин Benz
+en:Victor Hémery
+en:Arthur Duray
+ru:История развития спорта в Санкт-Петербурге до 1917 года
+de:Rallye Monte Carlo 1991
+de:Rallye Monte Carlo 1992
+de:Rallye Monte Carlo 1993
+de:Rallye Monte Carlo 1994
+de:Rallye Monte Carlo 1995
+de:Rallye Monte Carlo 1996
+de:Rallye Monte Carlo 1997
+de:Rallye Monte Carlo 1998
+search:en:Austrian Alpine Trial 1913 Rolls-Royce Radley
+search:de:Alpenfahrt Automobil 1912 Alpenwanderpreis
+search:en:1000 Mile Trial 1900 Automobile Club of Great Britain
+ru:Гран-при Санкт-Петербургского автоклуба 1913 года
+ru:Международная автомобильная выставка в Санкт-Петербурге (1907)
+ru:Международная автомобильная выставка в Москве (1908)
+en:Rallying
+en:James Radley
+search:de:Alpenfahrt
+search:fr:Coupe des Alpes autrichienne 1912 Alpenfahrt
+de:Alpenfahrt
+fr:Rallye autrichien des Alpes
+files:Klausenrennen
+files:Semmering-Rennen
+files:Shelsley Walsh
+files:Ventoux course de côte
+files:Nice-La Turbie course
+files:Rallye Monte-Carlo carte parcours
+files:Paris-Madrid 1903
+files:Pékin-Paris 1907 itinéraire
+files:Paris - Dakar route
+files:AVUS 1926
+files:Brooklands circuit map
+files:Safari Rally map
+files:Paris-Bordeaux-Paris 1895 carte
+files:Paris-Vienne 1902 carte
+files:Prinz-Heinrich-Fahrt Karte
+search:it:Rally di Monte Carlo 1955
+search:es:Rally de Montecarlo de 1955
+search:pl:Rajd Monte Carlo 1955
+search:nl:Rally van Monte Carlo 1955
+search:fr:Coupe des dames rallye Monte-Carlo palmarès féminin
+search:en:Coupe des Dames Monte Carlo Rally ladies winners list
+search:cs:Rallye Monte Carlo 1955

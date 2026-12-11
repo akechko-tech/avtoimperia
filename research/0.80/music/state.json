@@ -1,0 +1,296 @@
+{
+ "queries_done": {
+  "se|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of Sweden\"",
+   "found": 500,
+   "new": 500,
+   "at": "2026-12-11 00:44"
+  },
+  "se|cat2": {
+   "q": "filetype:audio deepcategory:\"Music of Sweden\"",
+   "found": 500,
+   "new": 429,
+   "at": "2026-12-11 00:45"
+  },
+  "se|lic": {
+   "q": "filetype:audio hastemplate:\"PD-Sweden\"",
+   "found": 2,
+   "new": 2,
+   "at": "2026-12-11 00:45"
+  },
+  "cz|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of the Czech Republic\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 00:46"
+  },
+  "cz|cat2": {
+   "q": "filetype:audio deepcategory:\"Music of the Czech Republic\"",
+   "found": 500,
+   "new": 500,
+   "at": "2026-12-11 00:46"
+  },
+  "cz|names": {
+   "q": "filetype:audio Fučík OR Kmoch OR Hašler OR Ježek OR Nedbal OR Vejvoda OR Vacek OR Fucik",
+   "found": 23,
+   "new": 14,
+   "at": "2026-12-11 00:48"
+  },
+  "kr|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of South Korea\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 00:48"
+  },
+  "kr|cat2": {
+   "q": "filetype:audio deepcategory:\"Music of Korea\"",
+   "found": 99,
+   "new": 99,
+   "at": "2026-12-11 00:48"
+  },
+  "kr|lic": {
+   "q": "filetype:audio hastemplate:\"PD-South Korea\"",
+   "found": 14,
+   "new": 2,
+   "at": "2026-12-11 00:49"
+  },
+  "jp|lic": {
+   "q": "filetype:audio hastemplate:\"PD-Japan-audio\"",
+   "found": 17,
+   "new": 0,
+   "at": "2026-12-11 00:49"
+  },
+  "cn|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of China\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 00:49"
+  },
+  "cn|cat2": {
+   "q": "filetype:audio deepcategory:\"Music of China\"",
+   "found": 256,
+   "new": 256,
+   "at": "2026-12-11 00:49"
+  },
+  "cn|lic": {
+   "q": "filetype:audio hastemplate:\"PD-China\"",
+   "found": 32,
+   "new": 17,
+   "at": "2026-12-11 00:50"
+  },
+  "in|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of India\"",
+   "found": 75,
+   "new": 75,
+   "at": "2026-12-11 00:50"
+  },
+  "in|lic": {
+   "q": "filetype:audio hastemplate:\"PD-India\"",
+   "found": 308,
+   "new": 257,
+   "at": "2026-12-11 00:50"
+  },
+  "ru|milru": {
+   "q": "filetype:audio hastemplate:\"Mil.ru\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 00:50"
+  },
+  "ru|lic": {
+   "q": "filetype:audio hastemplate:\"PD-Russia\"",
+   "found": 29,
+   "new": 29,
+   "at": "2026-12-11 00:51"
+  },
+  "ru|lic2": {
+   "q": "filetype:audio hastemplate:\"PD-RusEmpire\"",
+   "found": 53,
+   "new": 53,
+   "at": "2026-12-11 00:53"
+  },
+  "ru|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of the Soviet Union\"",
+   "found": 6,
+   "new": 5,
+   "at": "2026-12-11 00:53"
+  },
+  "ru|cat2": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of Russia\"",
+   "found": 208,
+   "new": 197,
+   "at": "2026-12-11 00:54"
+  },
+  "jp|lic2": {
+   "q": "filetype:audio hastemplate:\"PD-Japan\"",
+   "found": 34,
+   "new": 0,
+   "at": "2026-12-11 00:54"
+  },
+  "jp|cat2": {
+   "q": "filetype:audio deepcategory:\"Music of Japan\" -train -railway",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 00:54"
+  },
+  "xx|d1930": {
+   "q": "filetype:audio incategory:\"Music in 1930|Music in 1931|Music in 1932|Music in 1933|Music in 1934|Music in 1935|Music in 1936|Music in 1937|Music in 1938|Music in 1939\"",
+   "found": 207,
+   "new": 207,
+   "at": "2026-12-11 00:54"
+  },
+  "xx|d1940": {
+   "q": "filetype:audio incategory:\"Music in 1940|Music in 1941|Music in 1942|Music in 1943|Music in 1944|Music in 1945|Music in 1946|Music in 1947|Music in 1948|Music in 1949\"",
+   "found": 100,
+   "new": 100,
+   "at": "2026-12-11 00:55"
+  },
+  "xx|d1950": {
+   "q": "filetype:audio incategory:\"Music in 1950|Music in 1951|Music in 1952|Music in 1953|Music in 1954|Music in 1955|Music in 1956|Music in 1957|Music in 1958|Music in 1959\"",
+   "found": 26,
+   "new": 26,
+   "at": "2026-12-11 00:55"
+  },
+  "xx|d1960": {
+   "q": "filetype:audio incategory:\"Music in 1960|Music in 1961|Music in 1962|Music in 1963|Music in 1964|Music in 1965|Music in 1966|Music in 1967|Music in 1968|Music in 1969\"",
+   "found": 7,
+   "new": 7,
+   "at": "2026-12-11 00:55"
+  },
+  "xx|d1970": {
+   "q": "filetype:audio incategory:\"Music in 1970|Music in 1971|Music in 1972|Music in 1973|Music in 1974|Music in 1975|Music in 1976|Music in 1977|Music in 1978|Music in 1979\"",
+   "found": 4,
+   "new": 4,
+   "at": "2026-12-11 00:55"
+  },
+  "xx|d1980": {
+   "q": "filetype:audio incategory:\"Music in 1980|Music in 1981|Music in 1982|Music in 1983|Music in 1984|Music in 1985|Music in 1986|Music in 1987|Music in 1988|Music in 1989\"",
+   "found": 10,
+   "new": 10,
+   "at": "2026-12-11 00:55"
+  },
+  "xx|d1990": {
+   "q": "filetype:audio incategory:\"Music in 1990|Music in 1991|Music in 1992|Music in 1993|Music in 1994|Music in 1995|Music in 1996|Music in 1997|Music in 1998|Music in 1999\"",
+   "found": 27,
+   "new": 27,
+   "at": "2026-12-11 00:55"
+  },
+  "xx|pdpch-dance": {
+   "q": "filetype:audio intitle:\"PDP-CH\" foxtrot OR \"fox-trot\" OR \"fox trot\" OR tango OR slowfox OR \"one-step\" OR Tanzorchester",
+   "found": 27,
+   "new": 16,
+   "at": "2026-12-11 00:56"
+  },
+  "de|pdpch-de": {
+   "q": "filetype:audio intitle:\"PDP-CH\" Walzer OR Marsch OR Polka OR Schlager OR Operette OR Lincke OR Kollo OR Tauber OR Weber",
+   "found": 18,
+   "new": 18,
+   "at": "2026-12-11 00:56"
+  },
+  "fr|pdpch-fr": {
+   "q": "filetype:audio intitle:\"PDP-CH\" chanson OR valse OR java OR musette OR Chevalier OR Mistinguett OR Boyer OR Baker OR Trenet",
+   "found": 35,
+   "new": 35,
+   "at": "2026-12-11 00:56"
+  },
+  "it|pdpch-it": {
+   "q": "filetype:audio intitle:\"PDP-CH\" canzone OR napoletana OR Caruso OR Schipa OR \"O sole mio\" OR tarantella OR serenata",
+   "found": 32,
+   "new": 32,
+   "at": "2026-12-11 00:56"
+  },
+  "xx|cc0ch": {
+   "q": "filetype:audio intitle:\"CC0-CH\" -Butterfly -Symphony -Sinfonie",
+   "found": 22,
+   "new": 19,
+   "at": "2026-12-11 00:56"
+  },
+  "uk|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of the United Kingdom\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 00:57"
+  },
+  "fr|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of France\"",
+   "found": 27,
+   "new": 27,
+   "at": "2026-12-11 00:57"
+  },
+  "de|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of Germany\"",
+   "found": 54,
+   "new": 54,
+   "at": "2026-12-11 00:57"
+  },
+  "it|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of Italy\"",
+   "found": 125,
+   "new": 125,
+   "at": "2026-12-11 00:57"
+  },
+  "us|cat": {
+   "q": "filetype:audio deepcategory:\"Audio files of music of the United States\" -Sousa",
+   "found": 500,
+   "new": 500,
+   "at": "2026-12-11 00:58"
+  },
+  "uk|hall": {
+   "q": "filetype:audio \"music hall\" OR \"music-hall\"",
+   "found": 15,
+   "new": 15,
+   "at": "2026-12-11 00:58"
+  },
+  "it|nap": {
+   "q": "filetype:audio deepcategory:\"Canzone napoletana\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 00:58"
+  },
+  "fr|chanson": {
+   "q": "filetype:audio deepcategory:\"Chanson\"",
+   "found": 0,
+   "new": 0,
+   "at": "2026-12-11 00:58"
+  },
+  "us|bands": {
+   "q": "filetype:audio \"Airmen of Note\" OR \"Army Blues\" OR \"Jazz Ambassadors\" OR \"Navy Commodores\" OR \"Glenn Miller\"",
+   "found": 51,
+   "new": 51,
+   "at": "2026-12-11 00:58"
+  },
+  "se|78f": {
+   "q": "filetype:audio intitle:\"SMV\" intitle:\"78F\"",
+   "found": 275,
+   "new": 257,
+   "at": "2026-12-11 00:59"
+  },
+  "se|mm78": {
+   "q": "filetype:audio intitle:\"SMV\" intitle:\"MM78\"",
+   "found": 23,
+   "new": 22,
+   "at": "2026-12-11 00:59"
+  }
+ },
+ "updated": "2026-12-11 01:06",
+ "recordings_done": [
+  "jp",
+  "kr",
+  "cn",
+  "in"
+ ],
+ "next": [
+  "se",
+  "cz",
+  "ru",
+  "it",
+  "fr",
+  "de",
+  "uk",
+  "us",
+  "compositions",
+  "styles",
+  "excluded",
+  "notes"
+ ],
+ "how_to_resume": "tools/runq.py (поиск по tools/queries.tsv) -> sel/*.txt -> tools/fi.py (страницы файлов) -> ann/*.tsv (разметка руками) -> tools/build.py (recordings.jsonl). Статьи: tools/wp.py + tools/composers.py."
+}

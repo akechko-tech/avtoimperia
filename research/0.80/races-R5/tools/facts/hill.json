@@ -1,0 +1,7860 @@
+{
+ "shelsley-1905": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 6, в истории — 12 August 1905",
+   "в игре дистанция 1 км; в истории 907 м (992 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1905-08-12",
+   "to": "1905-08-12"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "1905–1906 (992 yd)",
+   "length_km": 0.907,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.907
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "index",
+   "formula": "туристские машины с полной загрузкой пассажиров; машины от 20 л. с. — четырёхместные",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "победитель «по формуле»: время в секундах × мощность (л. с.) ÷ полная масса с водителем, пассажирами и балластом; лучшее время отмечалось отдельно"
+  },
+  "prizes": [
+   {
+    "name": "Fastest time",
+    "to": "E.M.C. Instone",
+    "car": "Daimler 35 hp",
+    "time_s": 77.6,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "G.F. Heath",
+   "car": "De Dion",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "fastest_time": {
+    "driver": "E.M.C. Instone",
+    "car": "Daimler 35 hp",
+    "time_s": 77.6
+   }
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Первый заезд — суббота, 12 августа 1905 года; рекорд холма 77,6 с (42,08 км/ч). Время зрителям не объявляли."
+  ]
+ },
+ "shelsley-1906": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре дистанция 1 км; в истории 907 м (992 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1906-06-16",
+   "to": "1906-06-16"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "1905–1906 (992 yd)",
+   "length_km": 0.907,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.907
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "index",
+   "formula": "туристские машины с полной загрузкой пассажиров; машины от 20 л. с. — четырёхместные",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "победитель «по формуле»: время в секундах × мощность (л. с.) ÷ полная масса с водителем, пассажирами и балластом; лучшее время отмечалось отдельно"
+  },
+  "prizes": [
+   {
+    "name": "Fastest time",
+    "to": "F.A. Coleman",
+    "car": "White",
+    "time_s": 80.6,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "T.W. Husband",
+   "car": "Alldays",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "fastest_time": {
+    "driver": "F.A. Coleman",
+    "car": "White",
+    "time_s": 80.6
+   }
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1907": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 10, в истории — 14 July 1907",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1907-07-14",
+   "to": "1907-07-14"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "index",
+   "formula": "туристские машины с полной загрузкой пассажиров; машины от 20 л. с. — четырёхместные",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "победитель «по формуле»: время в секундах × мощность (л. с.) ÷ полная масса с водителем, пассажирами и балластом; лучшее время отмечалось отдельно"
+  },
+  "prizes": [
+   {
+    "name": "Fastest time",
+    "to": "J.E. Hutton",
+    "car": "Berliet",
+    "time_s": 67.2,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "T.W. Bowen",
+   "car": "Talbot",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "fastest_time": {
+    "driver": "J.E. Hutton",
+    "car": "Berliet",
+    "time_s": 67.2
+   }
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1908": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "index",
+   "formula": "туристские машины с полной загрузкой пассажиров; машины от 20 л. с. — четырёхместные",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "победитель «по формуле»: время в секундах × мощность (л. с.) ÷ полная масса с водителем, пассажирами и балластом; лучшее время отмечалось отдельно"
+  },
+  "prizes": [
+   {
+    "name": "Fastest time",
+    "to": "S.F. Edge",
+    "car": "Napier",
+    "time_s": 65.4,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "P.C. Kidner",
+   "car": "Vauxhall",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "fastest_time": {
+    "driver": "S.F. Edge",
+    "car": "Napier",
+    "time_s": 65.4
+   }
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "shelsley-1909": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "index",
+   "formula": "туристские машины с полной загрузкой пассажиров; машины от 20 л. с. — четырёхместные",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "победитель «по формуле»: время в секундах × мощность (л. с.) ÷ полная масса с водителем, пассажирами и балластом; лучшее время отмечалось отдельно"
+  },
+  "prizes": [
+   {
+    "name": "Fastest time",
+    "to": "H.C. Holder",
+    "car": "Daimler",
+    "time_s": 68.4,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "P.C. Kidner",
+   "car": "Vauxhall",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "fastest_time": {
+    "driver": "H.C. Holder",
+    "car": "Daimler",
+    "time_s": 68.4
+   }
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "shelsley-1910": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "index",
+   "formula": "туристские машины с полной загрузкой пассажиров; машины от 20 л. с. — четырёхместные",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "победитель «по формуле»: время в секундах × мощность (л. с.) ÷ полная масса с водителем, пассажирами и балластом; лучшее время отмечалось отдельно"
+  },
+  "prizes": [
+   {
+    "name": "Fastest time",
+    "to": "O.S. Thompson",
+    "car": "Austin",
+    "time_s": 70.2,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "R. Lisle",
+   "car": "Star",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "fastest_time": {
+    "driver": "O.S. Thompson",
+    "car": "Austin",
+    "time_s": 70.2
+   }
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "shelsley-1911": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1911-06-10",
+   "to": "1911-06-10"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "index",
+   "formula": "туристские машины с полной загрузкой пассажиров; машины от 20 л. с. — четырёхместные",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "победитель «по формуле»: время в секундах × мощность (л. с.) ÷ полная масса с водителем, пассажирами и балластом; лучшее время отмечалось отдельно"
+  },
+  "prizes": [
+   {
+    "name": "Fastest time",
+    "to": "H.C. Holder",
+    "car": "Daimler",
+    "time_s": 63.4,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "P.C. Kidner",
+   "car": "Vauxhall",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "fastest_time": {
+    "driver": "H.C. Holder",
+    "car": "Daimler",
+    "time_s": 63.4
+   }
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1912": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1912-06-22",
+   "to": "1912-06-22"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "index",
+   "formula": "туристские машины с полной загрузкой пассажиров; машины от 20 л. с. — четырёхместные",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "победитель «по формуле»: время в секундах × мощность (л. с.) ÷ полная масса с водителем, пассажирами и балластом; лучшее время отмечалось отдельно"
+  },
+  "prizes": [
+   {
+    "name": "Fastest time",
+    "to": "J. Higginson",
+    "car": "La Buire",
+    "time_s": 68.8,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "C. Bianchi",
+   "car": "Crossley",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "fastest_time": {
+    "driver": "J. Higginson",
+    "car": "La Buire",
+    "time_s": 68.8
+   }
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1913": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 2, в истории — 7 June 1913",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1913-06-07",
+   "to": "1913-06-07"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Cyclecar",
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х; в зачёт шла только первая попытка"
+  },
+  "prizes": [
+   {
+    "name": "Open, formula",
+    "to": "H.G. Day",
+    "car": "Talbot",
+    "time_s": null,
+    "by": null
+   },
+   {
+    "name": "Cyclecar, time",
+    "to": "W.D. South",
+    "car": "Morgan",
+    "time_s": 91.4,
+    "by": null
+   },
+   {
+    "name": "Cyclecar, formula",
+    "to": "G.W. Hands",
+    "car": "Calthorpe",
+    "time_s": null,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "L. Hands",
+   "car": "Talbot",
+   "time": "57.2 s",
+   "avg_kmh": 57.52,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 57.2 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "С 1913 года ограничения на машины сняты — допущены гоночные. Хиггинсон показал 55,2 с в третьей попытке, но в зачёт шла только первая."
+  ]
+ },
+ "shelsley-1914": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1914 года есть; в таблице победителей источника этого года нет (после 7 июня 1913 года заезды возобновились в июле 1920-го)"
+  ],
+  "held": null,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb"
+ },
+ "shelsley-1920": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 6, в истории — 3 July 1920",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1920-07-03",
+   "to": "1920-07-03"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Closed",
+    "Light Car",
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [
+   {
+    "name": "Open, formula",
+    "to": "L.T. Kings",
+    "car": "Austin",
+    "time_s": null,
+    "by": null
+   },
+   {
+    "name": "Closed, time",
+    "to": "G.D. Pearce-Jones",
+    "car": "Vauxhall",
+    "time_s": 60.2,
+    "by": null
+   },
+   {
+    "name": "Closed, formula",
+    "to": "J.A. Barber-Lomax",
+    "car": "Vauxhall",
+    "time_s": null,
+    "by": null
+   },
+   {
+    "name": "Light Car, time",
+    "to": "A. Frazer-Nash",
+    "car": "G.N.",
+    "time_s": 60.2,
+    "by": null
+   },
+   {
+    "name": "Light Car, formula",
+    "to": "C.C. Ash",
+    "car": "Hillman",
+    "time_s": null,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "C.A. Bird",
+   "car": "Sunbeam",
+   "time": "58.6 s",
+   "avg_kmh": 56.15,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 58.6 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Первый заезд после войны — июль 1920 года."
+  ]
+ },
+ "shelsley-1921": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 6, в истории — 10 September 1921",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1921-09-10",
+   "to": "1921-09-10"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Closed",
+    "Light Car",
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [
+   {
+    "name": "Open, formula",
+    "to": "A. Waite",
+    "car": "Austin",
+    "time_s": null,
+    "by": null
+   },
+   {
+    "name": "Light Car, time",
+    "to": "A. Frazer-Nash",
+    "car": "G.N.",
+    "time_s": 54.8,
+    "by": null
+   },
+   {
+    "name": "Light Car, formula",
+    "to": "W.F. Milward",
+    "car": "Charron-Laycock",
+    "time_s": null,
+    "by": null
+   },
+   {
+    "name": "Closed, time",
+    "to": "G.A. Vandervell",
+    "car": "Talbot",
+    "time_s": 63.0,
+    "by": null
+   },
+   {
+    "name": "Closed, formula",
+    "to": "J.A. Barber-Lomax",
+    "car": "Vauxhall",
+    "time_s": null,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "C.A. Bird",
+   "car": "Sunbeam",
+   "time": "52.2 s",
+   "avg_kmh": 63.03,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 52.2 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1922": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 6, в истории — 29 August 1922",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1922-08-29",
+   "to": "1922-08-29"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Closed",
+    "Light Car",
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [
+   {
+    "name": "Open, formula",
+    "to": "L. King",
+    "car": "Austin",
+    "time_s": null,
+    "by": null
+   },
+   {
+    "name": "Closed, time",
+    "to": "H.W. Cook",
+    "car": "Vauxhall",
+    "time_s": 56.8,
+    "by": null
+   },
+   {
+    "name": "Closed, formula",
+    "to": "H.W. Cook",
+    "car": "Vauxhall",
+    "time_s": null,
+    "by": null
+   },
+   {
+    "name": "Light Car, time",
+    "to": "H.K. Moir",
+    "car": "Aston Martin",
+    "time_s": 57.2,
+    "by": null
+   },
+   {
+    "name": "Light Car, formula",
+    "to": "L. Martin",
+    "car": "Aston Martin",
+    "time_s": null,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "M.C. Park",
+   "car": "Vauxhall",
+   "time": "53.8 s",
+   "avg_kmh": 61.16,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 53.8 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1923": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 6, в истории — 8 September 1923",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1923-09-08",
+   "to": "1923-09-08"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Closed",
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [
+   {
+    "name": "Closed, time",
+    "to": "R. Mays",
+    "car": "Bugatti",
+    "time_s": 52.4,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "R. Mays",
+   "car": "Bugatti",
+   "time": "52.4 s",
+   "avg_kmh": 62.79,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 52.4 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "С 1923 года — много призов по классам (сперва по объёму двигателя). Мейс позже в тот же день показал 51,9 с — неофициально."
+  ]
+ },
+ "shelsley-1924": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 6, в истории — 19 July 1924",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1924-07-19",
+   "to": "1924-07-19"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [],
+  "result": {
+   "winner": "C. Paul",
+   "car": "Beardmore",
+   "time": "50.5 s",
+   "avg_kmh": 65.16,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 50.5 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1925": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 4, в истории — 23 May 1925",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1925-05-23",
+   "to": "1925-05-23"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [],
+  "result": {
+   "winner": "H.O.D. Segrave",
+   "car": "Sunbeam",
+   "time": "53.8 s",
+   "avg_kmh": 61.16,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 53.8 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1926": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 6, в истории — 4 September 1926",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1926-09-04",
+   "to": "1926-09-04"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Closed (July)",
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [
+   {
+    "name": "Closed (July), time",
+    "to": "E.R. Hall",
+    "car": "Vauxhall",
+    "time_s": 56.6,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "B.H. Davenport",
+   "car": "Frazer Nash",
+   "time": "48.8 s",
+   "avg_kmh": 67.43,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 48.8 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "С 1926 года два заезда в год: закрытый (для членов клуба) раньше, открытый позже. В июле из-за дождя гоночные машины без ограничения объёма время не показали — их заезд перенесён на сентябрь."
+  ]
+ },
+ "shelsley-1927": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 2, в истории — 24 September 1927",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1927-09-24",
+   "to": "1927-09-24"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Closed (2 July)",
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [
+   {
+    "name": "Closed (2 July), time",
+    "to": "B.H. Davenport",
+    "car": "Frazer Nash",
+    "time_s": 50.0,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "B.H. Davenport",
+   "car": "Frazer Nash",
+   "time": "47.8 s",
+   "avg_kmh": 68.84,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 47.8 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1928": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 4, в истории — 28 July 1928",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1928-07-28",
+   "to": "1928-07-28"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Closed (5 May)",
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [
+   {
+    "name": "Closed (5 May), time",
+    "to": "B.H. Davenport",
+    "car": "Frazer Nash",
+    "time_s": 46.8,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "B.H. Davenport",
+   "car": "Frazer Nash",
+   "time": "46.2 s",
+   "avg_kmh": 71.22,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 46.2 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "shelsley-1929": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Shelsley_Walsh_Speed_Hill_Climb",
+    "lang": "en",
+    "title": "Shelsley Walsh Speed Hill Climb",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "venue": "S1",
+   "held": "S1",
+   "date": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "prizes": "S1"
+  },
+  "diff": [
+   "в игре месяц 6, в истории — 14 September 1929",
+   "в игре дистанция 1 км; в истории 914 м (1000 ярдов), перепад 100 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Shelsley Walsh Speed Hill Climb",
+   "ru": null,
+   "organiser": "Midland Automobile Club"
+  },
+  "date": {
+   "from": "1929-09-14",
+   "to": "1929-09-14"
+  },
+  "venue": {
+   "name": "Shelsley Walsh",
+   "place": "Shelsley Walsh, Worcestershire",
+   "country": "GB",
+   "variant": "с 1907 (1000 yd)",
+   "length_km": 0.914,
+   "climb_m": 100,
+   "avg_gradient_pct": 10.9,
+   "max_gradient_pct": 16,
+   "min_width_m": 3.66,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 0.914
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "note": "по одному"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "ограничения на машины сняты с 1913 года (допущены гоночные)",
+   "classes": [
+    "Closed (May)",
+    "Open"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "лучшее время дня; зачёт «по формуле» сохранялся до начала 1920-х"
+  },
+  "prizes": [
+   {
+    "name": "Closed (May), time",
+    "to": "B.H. Davenport",
+    "car": "Frazer Nash",
+    "time_s": 46.2,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "R. Mays",
+   "car": "Vauxhall-Villiers",
+   "time": "45.6 s",
+   "avg_kmh": 72.16,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 914 м за 45.6 с"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "ventoux-1902": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Paul Chauchard",
+   "car": "Panhard et Levassor 70 HP",
+   "time": "27:17",
+   "avg_kmh": 47.501,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1903": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Jean Danjean",
+   "car": "Richard-Brasier 40 HP",
+   "time": "25:25",
+   "avg_kmh": 50.9,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 25:25"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1904": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Henri Rougier",
+   "car": "Turcat-Méry",
+   "time": "21:12.6",
+   "avg_kmh": 60.99,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 21:12.6"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1905": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Alessandro Cagno",
+   "car": "Fiat",
+   "time": "19:30",
+   "avg_kmh": 66.34,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 19:30"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1906": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Joseph Collomb",
+   "car": "Rochet-Schneider",
+   "time": "24:40",
+   "avg_kmh": 52.44,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 24:40"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1907": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Henri Rougier",
+   "car": "Lorraine-Dietrich",
+   "time": "20:14",
+   "avg_kmh": 63.93,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 20:14"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1908": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Paul Bablot",
+   "car": "Brasier 120 HP",
+   "time": "19:08.8",
+   "avg_kmh": 67.56,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 19:08.8"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "В 1908 году, кроме скоростного заезда, прошла гонка «в линию» для туристских машин (суббота; скоростные — на следующий день), её выиграл Виктор Верморель на машине своей постройки."
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1909": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Paul Bablot",
+   "car": "Brasier 120 HP",
+   "time": "18:41",
+   "avg_kmh": 69.24,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 18:41"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1910": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Georges Boillot",
+   "car": "Peugeot Lion",
+   "time": "21:30.4",
+   "avg_kmh": 60.15,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 21:30.4"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1911": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Georges Deydier",
+   "car": "Cottin et Desgouttes",
+   "time": "21:10.6",
+   "avg_kmh": 65.598,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "В 1911 году свой класс выиграл Жюль Гу."
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1912": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Georges Boillot",
+   "car": "Peugeot L76",
+   "time": "17:46",
+   "avg_kmh": 72.81,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 17:46"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1913": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Georges Boillot",
+   "car": "Peugeot",
+   "time": "17:38",
+   "avg_kmh": 73.36,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 17:38"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1921": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Paul Bablot",
+   "car": "Voisin 3.0 L",
+   "time": "20:27.6",
+   "avg_kmh": 63.23,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 20:27.6"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1922": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "René Thomas",
+   "car": "Delage Sprint",
+   "time": "18:58",
+   "avg_kmh": 68.2,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 18:58"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1923": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "René Thomas",
+   "car": "Delage Sprint",
+   "time": "18:18",
+   "avg_kmh": 70.69,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 18:18"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1924": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Albert Divo",
+   "car": "Delage DH",
+   "time": "18:17.8",
+   "avg_kmh": 70.7,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 18:17.8"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1925": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Albert Divo",
+   "car": "Delage Sprint II",
+   "time": "17:23.2",
+   "avg_kmh": 74.4,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 17:23.2"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1926": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1926 года есть, в истории гонка не проводилась (Épreuve non disputée)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "ventoux-1927": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Jourdan",
+   "car": "Salmson 1100",
+   "time": "19:52.6",
+   "avg_kmh": 65.08,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 19:52.6"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1928": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "René Lamy",
+   "car": "Bugatti Type 35C",
+   "time": "16:45.2",
+   "avg_kmh": 77.21,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 16:45.2"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "ventoux-1929": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Mont_Ventoux",
+    "lang": "fr",
+    "title": "Course de côte du Mont Ventoux",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре 22 км; в истории 21,56 км от Бедуэна до обсерватории, перепад более 1600 м"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte du Mont Ventoux",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Mont Ventoux",
+   "place": "Bédoin — observatoire du sommet, Vaucluse",
+   "country": "FR",
+   "variant": "1902–1936 (старт в Бедуэне)",
+   "length_km": 21.56,
+   "climb_m": 1600,
+   "climb_note": "перепад более 1600 м; дорога открыта в 1882 году, асфальт — только в 1934-м",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.56
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Marcel Lanciano",
+   "car": "Bugatti Type 37A",
+   "time": "18:38.4",
+   "avg_kmh": 69.4,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,56 км за 18:38.4"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "turbie-1897": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "start": "S1"
+  },
+  "diff": [
+   "в игре месяц 3, в истории — 1897-01-31"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte Nice - La Turbie",
+   "ru": null,
+   "organiser": "Automobile Club de Nice"
+  },
+  "date": {
+   "from": "1897-01-31",
+   "to": "1897-01-31"
+  },
+  "venue": {
+   "name": "Nice — La Turbie",
+   "place": "Nice — La Turbie (Grande Corniche), Alpes-Maritimes",
+   "country": "FR",
+   "variant": "1897–1903: из центра Ниццы по Генуэзской дороге (Большой Карниз) мимо обсерватории Мон-Гро до въезда в Ла-Тюрби",
+   "length_km": 16.6,
+   "finish_alt_m": 450,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 16.6
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "старт с места (départ arrêté)"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "André Michelin",
+   "car": "De Dion (паровой брек 15 hp, на пневматических шинах)",
+   "time": "31:50",
+   "avg_kmh": 31.29,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 16,6 км за 31:50"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "3-й этап гонки Марсель — Ницца — Ла-Тюрби; первая гонка в гору в мире"
+  ]
+ },
+ "turbie-1898": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1898 года есть; в списке победителей источника этого года нет"
+  ],
+  "held": null,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "searched": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie"
+ },
+ "turbie-1899": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "start": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Course de côte Nice - La Turbie",
+   "ru": null,
+   "organiser": "Automobile Club de Nice"
+  },
+  "date": null,
+  "venue": {
+   "name": "Nice — La Turbie",
+   "place": "Nice — La Turbie (Grande Corniche), Alpes-Maritimes",
+   "country": "FR",
+   "variant": "1897–1903: из центра Ниццы по Генуэзской дороге (Большой Карниз) мимо обсерватории Мон-Гро до въезда в Ла-Тюрби",
+   "length_km": 16.19,
+   "finish_alt_m": 450,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 16.19
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "старт с места (départ arrêté)"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Albert Lemaître",
+   "car": "Peugeot 17 hp",
+   "time": "24:23",
+   "avg_kmh": 39.84,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 16,19 км за 24:23"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "turbie-1900": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "start": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Course de côte Nice - La Turbie",
+   "ru": null,
+   "organiser": "Automobile Club de Nice"
+  },
+  "date": null,
+  "venue": {
+   "name": "Nice — La Turbie",
+   "place": "Nice — La Turbie (Grande Corniche), Alpes-Maritimes",
+   "country": "FR",
+   "variant": "1897–1903: из центра Ниццы по Генуэзской дороге (Большой Карниз) мимо обсерватории Мон-Гро до въезда в Ла-Тюрби",
+   "length_km": 16.6,
+   "finish_alt_m": 450,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 16.6
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "старт с места (départ arrêté)"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Alfred Levegh (Alfred Velghe)",
+   "car": "Mors 28 hp",
+   "time": "19:02",
+   "avg_kmh": 52.33,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 16,6 км за 19:02"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "категория «спорт»; в категории «туризм» (19,6 км) — E.T. Stead, Phoenix-Daimler, 32 мин. В 1900 году погиб Вильгельм Бауэр (Daimler)"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "turbie-1901": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "start": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Course de côte Nice - La Turbie",
+   "ru": null,
+   "organiser": "Automobile Club de Nice"
+  },
+  "date": null,
+  "venue": {
+   "name": "Nice — La Turbie",
+   "place": "Nice — La Turbie (Grande Corniche), Alpes-Maritimes",
+   "country": "FR",
+   "variant": "1897–1903: из центра Ниццы по Генуэзской дороге (Большой Карниз) мимо обсерватории Мон-Гро до въезда в Ла-Тюрби",
+   "length_km": 15.5,
+   "finish_alt_m": 450,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 15.5
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "старт с места (départ arrêté)"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Wilhelm Werner",
+   "car": "Mercedes 35 hp",
+   "time": "18:06.8",
+   "avg_kmh": 51.34,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 15,5 км за 18:06.8"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "второй — Эмиль Еллинек на такой же Mercedes 35 hp"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "turbie-1902": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "start": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Course de côte Nice - La Turbie",
+   "ru": null,
+   "organiser": "Automobile Club de Nice"
+  },
+  "date": null,
+  "venue": {
+   "name": "Nice — La Turbie",
+   "place": "Nice — La Turbie (Grande Corniche), Alpes-Maritimes",
+   "country": "FR",
+   "variant": "1897–1903: из центра Ниццы по Генуэзской дороге (Большой Карниз) мимо обсерватории Мон-Гро до въезда в Ла-Тюрби",
+   "length_km": 15.5,
+   "finish_alt_m": 450,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 15.5
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "старт с места (départ arrêté)"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "E.T. Stead",
+   "car": "Mercedes Simplex 40 hp",
+   "time": "16:37.6",
+   "avg_kmh": 55.93,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 15,5 км за 16:37.6"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "turbie-1903": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "start": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Course de côte Nice - La Turbie",
+   "ru": null,
+   "organiser": "Automobile Club de Nice"
+  },
+  "date": null,
+  "venue": {
+   "name": "Nice — La Turbie",
+   "place": "Nice — La Turbie (Grande Corniche), Alpes-Maritimes",
+   "country": "FR",
+   "variant": "1897–1903: из центра Ниццы по Генуэзской дороге (Большой Карниз) мимо обсерватории Мон-Гро до въезда в Ла-Тюрби",
+   "length_km": 15.5,
+   "finish_alt_m": 450,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 15.5
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "старт с места (départ arrêté)"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Otto Hieronimus",
+   "car": "Spitz",
+   "time": "14:26.8",
+   "avg_kmh": 64.37,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 15,5 км за 14:26.8"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "в гонке погиб граф Элиот Зборовски (Mercedes); после этого гонку не проводили до 1909 года"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "turbie-1904": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1904 года есть, в истории гонка не проводилась (1904–1908: Non couru (после гибели Зборовски в 1903 году))"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "turbie-1905": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1905 года есть, в истории гонка не проводилась (1904–1908: Non couru (после гибели Зборовски в 1903 году))"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "turbie-1906": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1906 года есть, в истории гонка не проводилась (1904–1908: Non couru (после гибели Зборовски в 1903 году))"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "turbie-1907": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1907 года есть, в истории гонка не проводилась (1904–1908: Non couru (после гибели Зборовски в 1903 году))"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "turbie-1908": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1908 года есть, в истории гонка не проводилась (1904–1908: Non couru (после гибели Зборовски в 1903 году))"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "turbie-1909": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "start": "S1"
+  },
+  "diff": [
+   "в игре 16 км, в истории 6,3 км"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Course de côte Nice - La Turbie",
+   "ru": null,
+   "organiser": "Automobile Club de Nice"
+  },
+  "date": null,
+  "venue": {
+   "name": "Nice — La Turbie",
+   "place": "Nice — La Turbie (Grande Corniche), Alpes-Maritimes",
+   "country": "FR",
+   "variant": "с 1909: 6,3 км",
+   "length_km": 6.3,
+   "finish_alt_m": null,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 6.3
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": null,
+   "note": "старт с места (départ arrêté)"
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Otto Lindpaintner",
+   "car": "Sizaire-Naudin",
+   "time": "6:00.4",
+   "avg_kmh": 62.93,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 6,3 км за 6:00.4"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "с 1909 года трасса укорочена до 6,3 км: от въезда на Большой Карниз до Кондамина (Вильфранш-сюр-Мер)"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "turbie-1910": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1910 года есть, в истории гонка не проводилась (1910–1919: Non couru)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "turbie-1911": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1911 года есть, в истории гонка не проводилась (1910–1919: Non couru)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "turbie-1912": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1912 года есть, в истории гонка не проводилась (1910–1919: Non couru)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "turbie-1913": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1913 года есть, в истории гонка не проводилась (1910–1919: Non couru)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "turbie-1914": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_Nice_-_La_Turbie",
+    "lang": "fr",
+    "title": "Course de côte Nice - La Turbie",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1914 года есть, в истории гонка не проводилась (1910–1919: Non couru)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "klausen-1922": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_col_du_Klausen",
+    "lang": "fr",
+    "title": "Course de côte du col du Klausen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://de.wikipedia.org/wiki/Klausenrennen",
+    "lang": "de",
+    "title": "Klausenrennen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1+S2",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1+S2",
+   "date": "S2"
+  },
+  "diff": [
+   "в игре 21 км; в истории 21,5 км, перепад 1237 м, 136 поворотов"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Internationales Klausenrennen (Grosser Bergpreis der Schweiz)",
+   "ru": null,
+   "organiser": "Sektion Zürich des Automobil Club der Schweiz"
+  },
+  "date": {
+   "from": "1922-08-27",
+   "to": "1922-08-27"
+  },
+  "venue": {
+   "name": "Klausenpass",
+   "place": "Linthal (кантон Гларус) — перевал Клаузен (кантон Ури)",
+   "country": "CH",
+   "variant": "1922–1934",
+   "length_km": 21.5,
+   "climb_m": 1237,
+   "corners": 136,
+   "hairpins": 57,
+   "surface": "узкая грунтовая (щебёночная) дорога",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.5,
+   "landmarks": [
+    "Linthal (старт)",
+    "Urnerboden (плато, скорости выше 200 км/ч)",
+    "Klausenpasshöhe (финиш)"
+   ]
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Josef Nieth",
+   "car": "Hispano-Suiza",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Первая гонка — 27 августа 1922 года (S2)."
+  ],
+  "missing_extra": [
+   "result.time"
+  ]
+ },
+ "klausen-1923": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_col_du_Klausen",
+    "lang": "fr",
+    "title": "Course de côte du col du Klausen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://de.wikipedia.org/wiki/Klausenrennen",
+    "lang": "de",
+    "title": "Klausenrennen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1+S2",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1+S2",
+   "date": "S1"
+  },
+  "diff": [
+   "в игре месяц 8, в истории — 1923-07-29",
+   "в игре 21 км; в истории 21,5 км, перепад 1237 м, 136 поворотов"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Internationales Klausenrennen (Grosser Bergpreis der Schweiz)",
+   "ru": null,
+   "organiser": "Sektion Zürich des Automobil Club der Schweiz"
+  },
+  "date": {
+   "from": "1923-07-29",
+   "to": "1923-07-29"
+  },
+  "venue": {
+   "name": "Klausenpass",
+   "place": "Linthal (кантон Гларус) — перевал Клаузен (кантон Ури)",
+   "country": "CH",
+   "variant": "1922–1934",
+   "length_km": 21.5,
+   "climb_m": 1237,
+   "corners": 136,
+   "hairpins": 57,
+   "surface": "узкая грунтовая (щебёночная) дорога",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.5,
+   "landmarks": [
+    "Linthal (старт)",
+    "Urnerboden (плато, скорости выше 200 км/ч)",
+    "Klausenpasshöhe (финиш)"
+   ]
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Hermann Rützler",
+   "car": "Steyr VI",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "result.time"
+  ]
+ },
+ "klausen-1924": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_col_du_Klausen",
+    "lang": "fr",
+    "title": "Course de côte du col du Klausen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://de.wikipedia.org/wiki/Klausenrennen",
+    "lang": "de",
+    "title": "Klausenrennen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1+S2",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1+S2"
+  },
+  "diff": [
+   "в игре месяц 11; в истории гонка шла в августе (кроме 1923 года — 29 июля)",
+   "в игре 21 км; в истории 21,5 км, перепад 1237 м, 136 поворотов"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Internationales Klausenrennen (Grosser Bergpreis der Schweiz)",
+   "ru": null,
+   "organiser": "Sektion Zürich des Automobil Club der Schweiz"
+  },
+  "date": null,
+  "venue": {
+   "name": "Klausenpass",
+   "place": "Linthal (кантон Гларус) — перевал Клаузен (кантон Ури)",
+   "country": "CH",
+   "variant": "1922–1934",
+   "length_km": 21.5,
+   "climb_m": 1237,
+   "corners": 136,
+   "hairpins": 57,
+   "surface": "узкая грунтовая (щебёночная) дорога",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.5,
+   "landmarks": [
+    "Linthal (старт)",
+    "Urnerboden (плато, скорости выше 200 км/ч)",
+    "Klausenpasshöhe (финиш)"
+   ]
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Otto Merz",
+   "car": "Mercedes-Benz",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "klausen-1925": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_col_du_Klausen",
+    "lang": "fr",
+    "title": "Course de côte du col du Klausen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://de.wikipedia.org/wiki/Klausenrennen",
+    "lang": "de",
+    "title": "Klausenrennen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1+S2",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1+S2"
+  },
+  "diff": [
+   "в игре месяц 11; в истории гонка шла в августе (кроме 1923 года — 29 июля)",
+   "в игре 21 км; в истории 21,5 км, перепад 1237 м, 136 поворотов"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Internationales Klausenrennen (Grosser Bergpreis der Schweiz)",
+   "ru": null,
+   "organiser": "Sektion Zürich des Automobil Club der Schweiz"
+  },
+  "date": null,
+  "venue": {
+   "name": "Klausenpass",
+   "place": "Linthal (кантон Гларус) — перевал Клаузен (кантон Ури)",
+   "country": "CH",
+   "variant": "1922–1934",
+   "length_km": 21.5,
+   "climb_m": 1237,
+   "corners": 136,
+   "hairpins": 57,
+   "surface": "узкая грунтовая (щебёночная) дорога",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.5,
+   "landmarks": [
+    "Linthal (старт)",
+    "Urnerboden (плато, скорости выше 200 км/ч)",
+    "Klausenpasshöhe (финиш)"
+   ]
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Giulio Masetti",
+   "car": "Sunbeam 2 L Grand Prix 135 HP",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "klausen-1926": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_col_du_Klausen",
+    "lang": "fr",
+    "title": "Course de côte du col du Klausen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://de.wikipedia.org/wiki/Klausenrennen",
+    "lang": "de",
+    "title": "Klausenrennen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1+S2",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1+S2"
+  },
+  "diff": [
+   "в игре месяц 11; в истории гонка шла в августе (кроме 1923 года — 29 июля)",
+   "в игре 21 км; в истории 21,5 км, перепад 1237 м, 136 поворотов"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Internationales Klausenrennen (Grosser Bergpreis der Schweiz)",
+   "ru": null,
+   "organiser": "Sektion Zürich des Automobil Club der Schweiz"
+  },
+  "date": null,
+  "venue": {
+   "name": "Klausenpass",
+   "place": "Linthal (кантон Гларус) — перевал Клаузен (кантон Ури)",
+   "country": "CH",
+   "variant": "1922–1934",
+   "length_km": 21.5,
+   "climb_m": 1237,
+   "corners": 136,
+   "hairpins": 57,
+   "surface": "узкая грунтовая (щебёночная) дорога",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.5,
+   "landmarks": [
+    "Linthal (старт)",
+    "Urnerboden (плато, скорости выше 200 км/ч)",
+    "Klausenpasshöhe (финиш)"
+   ]
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Josef Kessler",
+   "car": "Alfa Romeo P2",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "klausen-1927": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_col_du_Klausen",
+    "lang": "fr",
+    "title": "Course de côte du col du Klausen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://de.wikipedia.org/wiki/Klausenrennen",
+    "lang": "de",
+    "title": "Klausenrennen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1+S2",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1+S2",
+   "date": "S1"
+  },
+  "diff": [
+   "в игре 21 км; в истории 21,5 км, перепад 1237 м, 136 поворотов"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Internationales Klausenrennen (Grosser Bergpreis der Schweiz)",
+   "ru": null,
+   "organiser": "Sektion Zürich des Automobil Club der Schweiz"
+  },
+  "date": {
+   "from": "1927-08-13",
+   "to": "1927-08-14",
+   "note": "13 августа — национальный заезд, 14 августа — международный"
+  },
+  "venue": {
+   "name": "Klausenpass",
+   "place": "Linthal (кантон Гларус) — перевал Клаузен (кантон Ури)",
+   "country": "CH",
+   "variant": "1922–1934",
+   "length_km": 21.5,
+   "climb_m": 1237,
+   "corners": 136,
+   "hairpins": 57,
+   "surface": "узкая грунтовая (щебёночная) дорога",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.5,
+   "landmarks": [
+    "Linthal (старт)",
+    "Urnerboden (плато, скорости выше 200 км/ч)",
+    "Klausenpasshöhe (финиш)"
+   ]
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "национальный заезд 13 августа",
+    "to": "Adolf Rosenberger",
+    "car": "Mercedes-Benz",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "Louis Chiron",
+   "car": "Bugatti T35B",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "missing_extra": [
+   "result.time"
+  ]
+ },
+ "klausen-1928": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_col_du_Klausen",
+    "lang": "fr",
+    "title": "Course de côte du col du Klausen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://de.wikipedia.org/wiki/Klausenrennen",
+    "lang": "de",
+    "title": "Klausenrennen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1928 года есть, в истории гонка не проводилась (1928: Non disputée)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "klausen-1929": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_col_du_Klausen",
+    "lang": "fr",
+    "title": "Course de côte du col du Klausen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://de.wikipedia.org/wiki/Klausenrennen",
+    "lang": "de",
+    "title": "Klausenrennen",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1+S2",
+   "result": "S1+S2",
+   "rules": "S1",
+   "name": "S1+S2"
+  },
+  "diff": [
+   "в игре 21 км; в истории 21,5 км, перепад 1237 м, 136 поворотов"
+  ],
+  "held": true,
+  "name": {
+   "orig": "Internationales Klausenrennen (Grosser Bergpreis der Schweiz)",
+   "ru": null,
+   "organiser": "Sektion Zürich des Automobil Club der Schweiz"
+  },
+  "date": null,
+  "venue": {
+   "name": "Klausenpass",
+   "place": "Linthal (кантон Гларус) — перевал Клаузен (кантон Ури)",
+   "country": "CH",
+   "variant": "1922–1934",
+   "length_km": 21.5,
+   "climb_m": 1237,
+   "corners": 136,
+   "hairpins": 57,
+   "surface": "узкая грунтовая (щебёночная) дорога",
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 21.5,
+   "landmarks": [
+    "Linthal (старт)",
+    "Urnerboden (плато, скорости выше 200 км/ч)",
+    "Klausenpasshöhe (финиш)"
+   ]
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Louis Chiron",
+   "car": "Bugatti T35B",
+   "time": "16:42.4",
+   "avg_kmh": 77.21,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "avg_kmh_note": "посчитано: 21,5 км за 16:42,4"
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Рекорд трассы 1929 года — 16:42,4 (Широн), S2. Абсолютный рекорд — Караччиола, 1934: 15:22,2 (83,9 км/ч)."
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "semmering-1899": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Arnold Spitz",
+   "car": "De Dion-Bouton tricycle 2¼ hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Первая гонка названа «Bergwertungsfahrt»; месяц её проведения источник не называет (все последующие — в сентябре)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1900": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Jakob Dietrich",
+   "car": "De Dion-Bouton tricycle 2¼ hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1901": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Richard von Stern",
+   "car": "Mercedes 35 hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1902": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Wilhelm Werner",
+   "car": "Mercedes 40 hp Simplex",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1903": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Hermann Braun",
+   "car": "Mercedes 60 hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1904": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Hermann Braun",
+   "car": "Mercedes 90 hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1905": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Hermann Braun",
+   "car": "Mercedes 100 hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1906": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1",
+   "date": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": {
+   "from": "1906-09-23",
+   "to": "1906-09-23"
+  },
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Hermann Braun",
+   "car": "Mercedes 120 hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года).",
+   "10 июня 1906 года на Земмеринге прошёл ещё и горный этап второго конкурса Геркомера — его выиграл Вилли Пёге (Mercedes 60 hp)."
+  ],
+  "missing_extra": [
+   "result.time"
+  ]
+ },
+ "semmering-1907": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Willy Pöge",
+   "car": "Mercedes 120 hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1908": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Otto Salzer",
+   "car": "Mercedes Semmering",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1909": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Otto Salzer",
+   "car": "Mercedes Semmering",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года).",
+   "Довоенный рекорд подъёма — 7:07, Отто Зальцер (год рекорда в источнике не назван)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1910": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1910 года есть, в истории гонка не проводилась (1910–1912: Non disputée)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "semmering-1911": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1911 года есть, в истории гонка не проводилась (1910–1912: Non disputée)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "semmering-1912": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1912 года есть, в истории гонка не проводилась (1910–1912: Non disputée)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "semmering-1913": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Vasile Sfetescu",
+   "car": "Phänomobil 10 hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1914": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1914 года есть, в истории гонка не проводилась (1914–1919: Suspendue)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "semmering-1921": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Ferdinand Lanner",
+   "car": "Fiat 2.2 L",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1922": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Franz Hörner",
+   "car": "Benz 200 hp",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1923": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Hermann Rützler",
+   "car": "Steyr",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1924": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Christian Werner",
+   "car": "Mercedes",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1925": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1"
+  },
+  "diff": [
+   "в игре заезд 1925 года есть, в истории гонка не проводилась (1925: Non disputée)"
+  ],
+  "held": false,
+  "name": null,
+  "date": null,
+  "venue": null,
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ]
+ },
+ "semmering-1926": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Rudolf Caracciola",
+   "car": "Mercedes-Benz K 4.5 L",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1927": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Adolf Rosenberger и Fritz von Zsolnay (ex æquo)",
+   "car": "Gräf & Stift 5 L и Mercedes-Benz S",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1928": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Rudolf Caracciola",
+   "car": "Mercedes-Benz SSK",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ },
+ "semmering-1929": {
+  "sources": {
+   "S1": {
+    "url": "https://fr.wikipedia.org/wiki/Course_de_c%C3%B4te_du_Semmering",
+    "lang": "fr",
+    "title": "Course de côte du Semmering",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "result": "S1",
+   "rules": "S1",
+   "name": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "name": {
+   "orig": "Semmering-Bergrennen (Course de côte du Semmering)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Semmering",
+   "place": "перевал Земмеринг (935 м), между Нижней Австрией и Штирией",
+   "country": "AT",
+   "variant": null,
+   "length_km": 10.0,
+   "summit_alt_m": 935,
+   "lap_km": null,
+   "laps": null,
+   "dist_km": 10.0,
+   "note": "все заезды 1899–1933 годов — ровно 10 км; позже трассу и покрытие меняли (год в источнике не назван)"
+  },
+  "route": null,
+  "format": "hillclimb",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Hans Stuck",
+   "car": "Austro-Daimler ADM-R 3 L",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "not_applicable": [
+   "schedule.stages",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.championship"
+  ],
+  "notes": [
+   "Гонку проводили в сентябре (кроме первой, 1899 года)."
+  ],
+  "missing_extra": [
+   "date",
+   "result.time"
+  ]
+ }
+}

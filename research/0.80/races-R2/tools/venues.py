@@ -1,0 +1,27 @@
+"""Какой заезд на какой трассе (по столбцу Circuit статей сезонов и полю Location статей года — см. passports: venue.name/place).
+(шаблон id, год с, год по, трасса в circuits.jsonl). Первое совпадение выигрывает."""
+VENUES = [
+ ('monaco', 1929, 1948, 'Circuit de Monaco'),
+ ('itgp', 1937, 1937, 'Montenero Circuit'), ('itgp', 1947, 1947, 'Milano, Fiera Campionaria'), ('itgp', 1948, 1948, 'Parco del Valentino'),
+ ('itgp|monza1922|x6663', 1922, 1949, 'Autodromo Nazionale di Monza'),
+ ('brescia|x15626', 1921, 1921, 'Circuito di Montichiari'),
+ ('degp|nurb1927|eifel', 1927, 1939, 'Nürburgring'),
+ ('begp', 1946, 1946, 'Bois de la Cambre'), ('begp|x80394', 1925, 1949, 'Circuit de Spa-Francorchamps'),
+ ('gpacf', 1906, 1906, 'Le Mans (Grand Prix 1906)'), ('gpacf|dieppe', 1907, 1912, 'Circuit de Dieppe'), ('gpacf', 1913, 1913, 'Amiens'),
+ ('lyon1914|europe1924', 1914, 1924, 'Lyon'), ('lm1921|gpacf', 1921, 1921, 'Circuit de la Sarthe'), ('gpacf', 1922, 1922, 'Strasbourg'),
+ ('gpacf', 1923, 1923, 'Tours'), ('gpacf', 1926, 1926, 'Autodrome de Miramas'), ('gpacf', 1928, 1928, 'Saint-Gaudens (Grand Prix du Comminges)'),
+ ('gpacf', 1929, 1929, 'Circuit de la Sarthe'), ('gpacf', 1930, 1930, 'Circuit de Pau'), ('gpacf', 1932, 1932, 'Circuit de Reims-Gueux'), ('gpacf', 1938, 1939, 'Circuit de Reims-Gueux'),
+ ('gpacf', 1948, 1949, 'Circuit de Reims-Gueux'), ('gpacf', 1947, 1947, 'Lyon-Parilly'), ('gpacf', 1925, 1937, 'Autodrome de Linas-Montlhéry'),
+ ('x18018', 1927, 1927, 'Circuit de Reims-Gueux'),
+ ('swissgp', 1934, 1949, 'Circuit Bremgarten'), ('czgp', 1930, 1949, 'Masaryk Circuit'), ('tripoli', 1933, 1940, 'Mellaha Lake'), ('x38768', 1928, 1928, 'Tagiura'),
+ ('x79680|x81442', 1923, 1928, 'Circuito Lasarte'), ('x87929', 1926, 1929, 'Circuito Lasarte'), ('x87929', 1923, 1923, 'Autódromo de Sitges-Terramar'), ('x87929', 1913, 1913, 'Guadarrama'),
+ ('bgp', 1948, 1949, 'Silverstone Circuit'), ('nlgp', 1948, 1949, 'Circuit Zandvoort'), ('x30443|x59677', 1921, 1927, 'Brooklands'),
+ ('tt', 1905, 1905, 'Isle of Man: Highlands Course'), ('tt', 1906, 1907, "Isle of Man: 'Short' Highlands Course"), ('tt', 1908, 1908, 'Isle of Man: Four Inch Course'),
+ ('tt', 1914, 1922, 'Isle of Man Mountain Circuit'), ('tt', 1928, 1936, 'Ards Circuit'), ('tt', 1937, 1938, 'Donington Park'),
+ ('gb1903', 1903, 1903, "County Kildare & Queen's County (Gordon Bennett 1903)"), ('gb1904|kaiser', 1904, 1907, 'Taunus'), ('gb1905', 1905, 1905, "Circuit d'Auvergne"),
+ ('ardennes', 1902, 1907, 'Circuit de Bastogne'), ('x24910|x69903', 1907, 1907, 'Circuito di Brescia (1907)'), ('x24910', 1908, 1908, 'Circuito di Bologna'),
+ ('x24910', 1914, 1922, 'Circuito delle Madonie'), ('x24910', 1927, 1927, 'Saint-Brieuc'), ('x38020|x13597', 1911, 1913, 'Le Mans (Grand Prix de France 1911–1913)'),
+ ('x2844', 1914, 1914, 'St Petersburg'), ('x44688', 1920, 1920, 'Circuito del Mugello'), ('x95919', 1923, 1923, 'Circuito del Savio (Ravenna)'),
+ ('x42022', 1927, 1927, 'Parioli (Roma)'), ('x42022', 1928, 1929, 'Tre Fontane (Roma)'), ('x22765', 1929, 1929, 'Phoenix Park'),
+ ('segp', 1933, 1933, 'Vram'), ('segp', 1949, 1949, 'Skarpnäck'),
+]

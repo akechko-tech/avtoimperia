@@ -1,0 +1,177 @@
+{
+ "updated": "2026-12-11T01:01:55",
+ "passports": 232,
+ "by_series": {
+  "targa": {
+   "n": 56,
+   "held": 56,
+   "full": 0,
+   "core_full": 47,
+   "with_diff": 20,
+   "conflict": 12
+  },
+  "lemans": {
+   "n": 67,
+   "held": 67,
+   "full": 0,
+   "core_full": 66,
+   "with_diff": 1,
+   "conflict": 25
+  },
+  "spa24": {
+   "n": 6,
+   "held": 6,
+   "full": 0,
+   "core_full": 0,
+   "with_diff": 6,
+   "conflict": 1
+  },
+  "mille": {
+   "n": 24,
+   "held": 24,
+   "full": 0,
+   "core_full": 18,
+   "with_diff": 12,
+   "conflict": 17
+  },
+  "panam": {
+   "n": 5,
+   "held": 5,
+   "full": 0,
+   "core_full": 0,
+   "with_diff": 1,
+   "conflict": 4
+  },
+  "sebring": {
+   "n": 9,
+   "held": 9,
+   "full": 0,
+   "core_full": 9,
+   "with_diff": 0,
+   "conflict": 1
+  },
+  "nurb1000": {
+   "n": 15,
+   "held": 15,
+   "full": 0,
+   "core_full": 6,
+   "with_diff": 12,
+   "conflict": 1
+  },
+  "segp": {
+   "n": 3,
+   "held": 3,
+   "full": 0,
+   "core_full": 0,
+   "with_diff": 3,
+   "conflict": 0
+  },
+  "daytona24": {
+   "n": 32,
+   "held": 32,
+   "full": 0,
+   "core_full": 9,
+   "with_diff": 24,
+   "conflict": 8
+  },
+  "acerbo1924": {
+   "n": 1,
+   "held": 1,
+   "full": 0,
+   "core_full": 0,
+   "with_diff": 0,
+   "conflict": 1
+  },
+  "acerbo": {
+   "n": 10,
+   "held": 9,
+   "full": 0,
+   "core_full": 0,
+   "with_diff": 9,
+   "conflict": 2
+  },
+  "x79977": {
+   "n": 1,
+   "held": 1,
+   "full": 0,
+   "core_full": 0,
+   "with_diff": 1,
+   "conflict": 0
+  },
+  "sewinter": {
+   "n": 3,
+   "held": 3,
+   "full": 0,
+   "core_full": 0,
+   "with_diff": 3,
+   "conflict": 1
+  }
+ },
+ "missing_by_field": {
+  "name.ru": 231,
+  "start.first_time": 181,
+  "schedule.driver_changes": 169,
+  "venue.direction": 148,
+  "schedule.night": 95,
+  "result.fastest_lap": 65,
+  "rules.points": 55,
+  "result.pole": 50,
+  "start.type": 49,
+  "start.interval": 48,
+  "weather": 34,
+  "result.classified": 34,
+  "route.km": 33,
+  "result.avg_kmh": 31,
+  "result.starters": 31,
+  "rules.classes": 29,
+  "prizes": 29,
+  "rules.formula": 14,
+  "rules.championship": 14,
+  "venue.laps": 14,
+  "name.orig": 10,
+  "result.time": 7,
+  "venue.dist_km": 6,
+  "date": 4,
+  "venue.lap_km": 3,
+  "route": 3
+ },
+ "rebuild": "python3 tools/build.py (из кэша, без сети)",
+ "task": "R4: паспорта гонок на выносливость и дорожных марафонов (232 заезда)",
+ "status": "все 232 паспорта записаны; circuits.jsonl — 49 вариантов; notes.md, not-found.tsv, need-sites.txt готовы",
+ "series_done": [
+  "targa",
+  "lemans",
+  "spa24",
+  "mille",
+  "panam",
+  "sebring",
+  "nurb1000",
+  "segp",
+  "daytona24",
+  "acerbo1924",
+  "acerbo",
+  "x79977",
+  "sewinter"
+ ],
+ "layers": [
+  "de статья года (Renndaten, Klassensieger, Schlussklassement)",
+  "en статья года",
+  "статьи серий и трасс (en, it, es, fr)",
+  "en статьи сезонов (Grand Prix season — Ачербо и Зимний Гран-при; World Sportscar Championship — очки)",
+  "ручной слой tools/curated.py"
+ ],
+ "network": {
+  "tool": "только research/0.80/tools/wk.py",
+  "log": "fetch-log.tsv",
+  "queues": "tools/queue1.tsv … queue5.tsv",
+  "season_pages_not_fetched_yet": []
+ },
+ "next": [
+  "докачать статьи сезонов чемпионата мира спортивных машин, если остались (поле rules.points): python3 tools/fetch_queue.py tools/queue5.tsv 450; затем python3 tools/build.py && python3 tools/build_circuits.py && python3 tools/make_notes.py",
+  "вид и час старта там, где null (Спа 1924–1929, Дейтона 1966–1970, Нюрбургринг 9 лет, Тарга 1938–1940 и «Джиро», Каррера) — нужны сайты из need-sites.txt",
+  "Коппа Ачербо 1939, 1947, 1948 и Каррера 1951: в Википедии только победитель — нужны racingsportscars.com / kolumbus.fi",
+  "направление движения по трассам (venue.direction): в карточках en его нет; найдено только для Мадоние (против часовой) и Кристианстада (по часовой)",
+  "километраж контрольных пунктов Милле Мильи и этапов Карреры 1951–1954"
+ ],
+ "state_written": "2026-12-11T01:01:55"
+}

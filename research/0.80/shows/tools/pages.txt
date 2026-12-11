@@ -1,0 +1,12 @@
+fr	Salon international de l'aéronautique et de l'espace de Paris-Le Bourget
+de	Internationale Luft- und Raumfahrtausstellung
+en	ILA Berlin Air Show
+en	MAKS (air show)
+search	ru	Международная автомобильная выставка Санкт-Петербург 1907 Михайловский манеж
+search	en	Olympia Aero Show 1910 International Aero Exhibition
+search	en	SBAC Display Farnborough 1952
+search	it	Salone dell'automobile Milano Fiera Campionaria 1925
+search	fr	Salon de l'automobile de Paris 1934 édition
+en	New York Auto Show
+search	en	Chicago Auto Show history Coliseum 1920s
+search	en	London Motorfair Earls Court 1977

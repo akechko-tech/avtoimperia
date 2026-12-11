@@ -1,0 +1,1098 @@
+{
+ "x80901-1907": {
+  "held": true,
+  "name": {
+   "orig": "Автогонка Москва — Санкт-Петербург (при I Международной автомобильной выставке)",
+   "ru": "Автогонка Москва — Санкт-Петербург 1907 года",
+   "organiser": "комитет выставки, Санкт-Петербургский автомобиль-клуб и Московский автомобильный клуб"
+  },
+  "date": null,
+  "venue": null,
+  "route": {
+   "total_km": null,
+   "points": [
+    {
+     "place": "Москва"
+    },
+    {
+     "place": "Санкт-Петербург"
+    }
+   ]
+  },
+  "format": "city-to-city",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "Императорский приз — 1500 рублей",
+    "to": "Arthur Duray (А. Дюрэ)",
+    "car": "Lorraine-Dietrich",
+    "by": "император"
+   }
+  ],
+  "result": {
+   "winner": "Arthur Duray",
+   "car": "Lorraine-Dietrich (S1); De Dietrich 60 hp (S2)",
+   "time": "10:02",
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "margin": "второй пришёл более чем на 7 часов позже"
+  },
+  "weather": null,
+  "diff": [
+   "в игре месяц 4 (апрель); дата гонки в источнике не названа — гонку устроили при выставке, открытой 19 мая — 4 июня 1907 года (стиль дат в источнике не указан)",
+   "в игре 700 км — длина пути в источнике на 1907 год не названа (в 1908 году обратный маршрут — 686,5 км)"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "route": "S1",
+   "format": "S1",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B2%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D0%B2_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5_%281907%29",
+    "lang": "ru",
+    "title": "Международная автомобильная выставка в Санкт-Петербурге (1907)",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Arthur_Duray",
+    "lang": "en",
+    "title": "Arthur Duray",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring"
+  ],
+  "missing_extra": [
+   "date",
+   "route.total_km",
+   "start.type",
+   "result.starters",
+   "result.classified"
+  ],
+  "searched": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B2%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D0%B2_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5_%281907%29"
+ },
+ "x87575-1908": {
+  "held": true,
+  "name": {
+   "orig": "Автогонка Петербург — Москва (при II Международной автомобильной выставке в Москве)",
+   "ru": "Автогонка Санкт-Петербург — Москва 1908 года"
+  },
+  "date": {
+   "from": "1908-05-19",
+   "to": "1908-05-19",
+   "note": "дата как в источнике (стиль не указан; выставка шла 3–20 мая 1908 года); награждение — 20 мая на Красной площади"
+  },
+  "venue": null,
+  "route": {
+   "total_km": 686.5,
+   "points": [
+    {
+     "place": "Санкт-Петербург",
+     "km": 0
+    },
+    {
+     "place": "Москва",
+     "km": 686.5
+    }
+   ]
+  },
+  "format": "city-to-city",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 1,
+   "stages": 1,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Victor Hémery (Виктор Эмери)",
+   "car": "Benz",
+   "time": "8:33:48",
+   "avg_kmh": 80.2,
+   "starters": 27,
+   "classified": 10,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре месяц 4 (апрель), в истории — 19 мая 1908 года (по источнику)",
+   "в игре 700 км, в истории 686,5 км"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "route": "S1",
+   "format": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B2%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D0%B2_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5_%281908%29",
+    "lang": "ru",
+    "title": "Международная автомобильная выставка в Москве (1908)",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Victor_H%C3%A9mery",
+    "lang": "en",
+    "title": "Victor Hémery",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring"
+  ],
+  "missing_extra": [
+   "start.type",
+   "prizes",
+   "rules.formula"
+  ]
+ },
+ "x17567-1913": {
+  "held": true,
+  "name": {
+   "orig": "Гран-при Санкт-Петербургского автоклуба (СПАК) 1913 года",
+   "ru": "Гран-при Санкт-Петербургского автоклуба 1913 года",
+   "en": "Russian Grand Prix (1913)"
+  },
+  "date": {
+   "from": "1913-06-07",
+   "to": "1913-06-07",
+   "note": "дата как в источнике (стиль не указан)"
+  },
+  "venue": {
+   "name": "кольцо под Санкт-Петербургом",
+   "place": "Красное Село — Лигово — станция Александрово",
+   "country": "RU",
+   "variant": "1913",
+   "lap_km": 30.5,
+   "direction": null,
+   "laps": 7,
+   "dist_km": 213.5,
+   "note": "замкнутый четырёхугольник по дорогам общего пользования; длину не измеряли, заявлено 30,5 км; контролёры через каждые 1,5 версты; дистанция посчитана: 7 × 30,5 км"
+  },
+  "route": null,
+  "format": "road",
+  "start": {
+   "type": "interval",
+   "first_time": "11:30",
+   "interval": "1 мин"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": false,
+   "driver_changes": null,
+   "notes": "в Красном Селе — пункт десятиминутной нейтрализации на каждом круге"
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "зачёт по средней скорости на круге",
+    "to": "Гребенщиков",
+    "car": "Hupmobile",
+    "by": null,
+    "note": "2-й — Дюрей, 3-й — Риетти"
+   },
+   {
+    "name": "зачёт двигателей (масса машины, средняя скорость, число цилиндров, диаметр и ход поршня)",
+    "to": "Дюрей (Arthur Duray)",
+    "car": "Metallurgique 15/20",
+    "by": null,
+    "note": "2-й — Иванов, 3-й — Нотомб"
+   }
+  ],
+  "result": {
+   "winner": "Георгий Суворин",
+   "car": "Benz 29/60 PS (№ 5)",
+   "time": "2:23:54.6",
+   "avg_kmh": 89.01,
+   "starters": 18,
+   "classified": 8,
+   "pole": null,
+   "fastest_lap": "Иванов (Russo-Baltique) — дважды лучшее время круга",
+   "avg_kmh_note": "посчитано: 213,5 км за 2:23:54,6 (нейтрализация в это время, судя по описанию, не входит)",
+   "entrants": 21,
+   "top": [
+    [
+     "1",
+     "5",
+     "Суворин",
+     "Benz 29/60PS",
+     "2:23:54.6"
+    ],
+    [
+     "2",
+     "9",
+     "Иванов",
+     "Russo-Baltique C24/58",
+     "+2:56.4"
+    ],
+    [
+     "3",
+     "8",
+     "Нотомб (René Nothombe)",
+     "Metallurgique 27/80",
+     "+5:24.4"
+    ],
+    [
+     "4",
+     "18",
+     "Дюрай",
+     "Metallurgique 15/20",
+     "+26:21.8"
+    ],
+    [
+     "5",
+     "13",
+     "Эффрон",
+     "Vauxhall A",
+     "+41:15.4"
+    ]
+   ]
+  },
+  "weather": "со второго круга — сильный дождь (S1)",
+  "diff": [
+   "в игре 700 км и тип «дорожная гонка между городами»; в истории — 7 кругов по кольцу 30,5 км под Петербургом, около 213,5 км"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "venue": "S1",
+   "format": "S1",
+   "start": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1",
+   "weather": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D0%BD-%D0%BF%D1%80%D0%B8_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B0%D0%B2%D1%82%D0%BE%D0%BA%D0%BB%D1%83%D0%B1%D0%B0_1913_%D0%B3%D0%BE%D0%B4%D0%B0",
+    "lang": "ru",
+    "title": "Гран-при Санкт-Петербургского автоклуба 1913 года",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Russian_Grand_Prix",
+    "lang": "en",
+    "title": "Russian Grand Prix",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "Русская статья помечена «нет источников» (2009); время и тройка призёров совпадают с английской статьёй (S2)."
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "schedule.stages"
+  ],
+  "missing_extra": [
+   "rules.formula"
+  ]
+ },
+ "thousand-1900": {
+  "held": true,
+  "name": {
+   "orig": "Thousand Mile Trial",
+   "ru": null,
+   "organiser": "Automobile Club of Great Britain and Ireland"
+  },
+  "date": {
+   "from": "1900-04",
+   "to": "1900-05",
+   "note": "апрель — май 1900 года, 15 дней; точные дни в источнике не названы"
+  },
+  "venue": null,
+  "route": {
+   "total_km": null,
+   "points": null,
+   "note": "кольцо через главные города Великобритании; 13 этапов (самый короткий — 43 мили); шесть подъёмов на холм или скоростных испытаний"
+  },
+  "format": "stage-marathon",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 15,
+   "stages": 13,
+   "night": null,
+   "driver_changes": null,
+   "notes": "в дни отдыха и на обеденных остановках машины показывали публике в выставочных залах"
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": "испытание на надёжность: средняя скорость на этапах — не выше законного предела 12 миль/ч",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": 70,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "starters_note": "семьдесят машин, большей частью от торговых фирм"
+  },
+  "weather": null,
+  "diff": [
+   "в игре месяц 4 — совпадает (апрель — май 1900 года)",
+   "в игре 1600 км — в источнике длина названа только в названии (тысяча миль)"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "route": "S1",
+   "format": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Rallying",
+    "lang": "en",
+    "title": "Rallying",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "result.winner",
+   "result.car",
+   "result.time",
+   "result.avg_kmh",
+   "rules.winner_by",
+   "start.interval"
+  ],
+  "missing_extra": [
+   "date.from",
+   "route.points",
+   "route.total_km",
+   "prizes",
+   "start.type",
+   "result.classified"
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Rallying ; поиск en «Thousand Mile Trial 1900», «Thousand Miles Trial», «1000 Mile Trial» — отдельной статьи нет"
+ },
+ "alpen-1910": {
+  "held": true,
+  "name": {
+   "orig": "Österreichische Alpenfahrt",
+   "ru": null,
+   "en": "Austrian Alpine Trial",
+   "organiser": "k. k. Österreichischer Automobil-Club"
+  },
+  "date": null,
+  "venue": null,
+  "route": {
+   "total_km": null,
+   "total_km_note": null,
+   "points": null,
+   "passes": null,
+   "passes_note": null
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": false,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "penalty-points",
+   "formula": "туристские машины под строгим надзором",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "испытание на безотказность: штраф за остановки и опоздания; формула по годам в источниках не приведена"
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Fritz Roth",
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "winner_note": "«Sports Classe»"
+  },
+  "weather": null,
+  "diff": [
+   "в игре 2500 км — длина гонки 1910 года в источниках не названа",
+   "в игре месяц 6 — дата в источниках не названа"
+  ],
+  "src": {
+   "held": "S1+S2",
+   "name": "S1",
+   "route": "S1",
+   "format": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "result": "S2"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Alpenfahrt",
+    "lang": "de",
+    "title": "Alpenfahrt",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes",
+    "lang": "fr",
+    "title": "Rallye autrichien des Alpes",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S3": {
+    "url": "https://en.wikipedia.org/wiki/Rallying",
+    "lang": "en",
+    "title": "Rallying",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S4": {
+    "url": "https://en.wikipedia.org/wiki/James_Radley",
+    "lang": "en",
+    "title": "James Radley",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "conflict": [
+   "год первой гонки: 1910 (S1 de, S2 fr) против 1909 (S3 en «Rallying»)"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "start.first_time"
+  ],
+  "missing_extra": [
+   "date",
+   "route.points",
+   "prizes",
+   "result.starters",
+   "result.classified",
+   "start.type",
+   "result.car",
+   "route.total_km",
+   "schedule.days"
+  ],
+  "searched": "https://de.wikipedia.org/wiki/Alpenfahrt ; https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes"
+ },
+ "alpen-1911": {
+  "held": true,
+  "name": {
+   "orig": "Österreichische Alpenfahrt",
+   "ru": null,
+   "en": "Austrian Alpine Trial",
+   "organiser": "k. k. Österreichischer Automobil-Club"
+  },
+  "date": null,
+  "venue": null,
+  "route": {
+   "total_km": 3000,
+   "total_km_note": "около 3000 км примерно за 8 ходовых дней, около 400 км в день (общее описание 1911–1914 годов, S1)",
+   "points": null,
+   "passes": [
+    "Katschberg",
+    "Kreuzberg",
+    "Turracher Höhe",
+    "Loiblpass",
+    "Wurzenpass",
+    "Pordoijoch",
+    "Rollepass",
+    "Broconpass",
+    "Falzaregopass",
+    "Mendelpass",
+    "Jaufenpass"
+   ],
+   "passes_note": "перечень перевалов — общий для 1911–1914 годов, по годам не разделён"
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 8,
+   "stages": null,
+   "night": false,
+   "driver_changes": null,
+   "notes": "мотор нельзя глушить с утра до вечера — даже при смене шин и ободов; ночью машины стоят под открытым небом и утром должны завестись за одну минуту (S1, о 1911–1914 годах)"
+  },
+  "rules": {
+   "winner_by": "penalty-points",
+   "formula": "туристские машины под строгим надзором",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "испытание на безотказность: штраф за остановки и опоздания; формула по годам в источниках не приведена"
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Fritz Roth",
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "winner_note": "в источнике в скобках стоит «BMW 328» — явная ошибка: такой машины в 1911 году не было"
+  },
+  "weather": null,
+  "diff": [
+   "в игре 2500 км; по источнику — около 3000 км за восемь дней",
+   "в игре месяц 6 — дата в источниках не названа"
+  ],
+  "src": {
+   "held": "S1+S2",
+   "name": "S1",
+   "route": "S1",
+   "format": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "result": "S2"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Alpenfahrt",
+    "lang": "de",
+    "title": "Alpenfahrt",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes",
+    "lang": "fr",
+    "title": "Rallye autrichien des Alpes",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S3": {
+    "url": "https://en.wikipedia.org/wiki/Rallying",
+    "lang": "en",
+    "title": "Rallying",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S4": {
+    "url": "https://en.wikipedia.org/wiki/James_Radley",
+    "lang": "en",
+    "title": "James Radley",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "conflict": [
+   "год первой гонки: 1910 (S1 de, S2 fr) против 1909 (S3 en «Rallying»)"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "start.first_time"
+  ],
+  "missing_extra": [
+   "date",
+   "route.points",
+   "prizes",
+   "result.starters",
+   "result.classified",
+   "start.type",
+   "result.car"
+  ],
+  "searched": "https://de.wikipedia.org/wiki/Alpenfahrt ; https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes"
+ },
+ "alpen-1912": {
+  "held": true,
+  "name": {
+   "orig": "Österreichische Alpenfahrt",
+   "ru": null,
+   "en": "Austrian Alpine Trial",
+   "organiser": "k. k. Österreichischer Automobil-Club"
+  },
+  "date": null,
+  "venue": null,
+  "route": {
+   "total_km": 3000,
+   "total_km_note": "около 3000 км примерно за 8 ходовых дней, около 400 км в день (общее описание 1911–1914 годов, S1)",
+   "points": null,
+   "passes": [
+    "Katschberg",
+    "Kreuzberg",
+    "Turracher Höhe",
+    "Loiblpass",
+    "Wurzenpass",
+    "Pordoijoch",
+    "Rollepass",
+    "Broconpass",
+    "Falzaregopass",
+    "Mendelpass",
+    "Jaufenpass"
+   ],
+   "passes_note": "перечень перевалов — общий для 1911–1914 годов, по годам не разделён"
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 8,
+   "stages": null,
+   "night": false,
+   "driver_changes": null,
+   "notes": "мотор нельзя глушить с утра до вечера — даже при смене шин и ободов; ночью машины стоят под открытым небом и утром должны завестись за одну минуту (S1, о 1911–1914 годах)"
+  },
+  "rules": {
+   "winner_by": "penalty-points",
+   "formula": "туристские машины под строгим надзором",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "испытание на безотказность: штраф за остановки и опоздания; формула по годам в источниках не приведена"
+  },
+  "prizes": [],
+  "result": {
+   "winner": "August Horch",
+   "car": "Audi Type C «Alpensieger» 14/35",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "winner_note": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 2500 км; по источнику — около 3000 км за восемь дней",
+   "в игре месяц 6 — дата в источниках не названа"
+  ],
+  "src": {
+   "held": "S1+S2",
+   "name": "S1",
+   "route": "S1",
+   "format": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "result": "S2"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Alpenfahrt",
+    "lang": "de",
+    "title": "Alpenfahrt",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes",
+    "lang": "fr",
+    "title": "Rallye autrichien des Alpes",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S3": {
+    "url": "https://en.wikipedia.org/wiki/Rallying",
+    "lang": "en",
+    "title": "Rallying",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S4": {
+    "url": "https://en.wikipedia.org/wiki/James_Radley",
+    "lang": "en",
+    "title": "James Radley",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "conflict": [
+   "год первой гонки: 1910 (S1 de, S2 fr) против 1909 (S3 en «Rallying»)"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "start.first_time"
+  ],
+  "missing_extra": [
+   "date",
+   "route.points",
+   "prizes",
+   "result.starters",
+   "result.classified",
+   "start.type"
+  ],
+  "searched": "https://de.wikipedia.org/wiki/Alpenfahrt ; https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes",
+  "notes": [
+   "Джеймс Рэдли выступал на Rolls-Royce Silver Ghost в 1912 и 1913 годах (S4)."
+  ]
+ },
+ "alpen-1913": {
+  "held": true,
+  "name": {
+   "orig": "Österreichische Alpenfahrt",
+   "ru": null,
+   "en": "Austrian Alpine Trial",
+   "organiser": "k. k. Österreichischer Automobil-Club"
+  },
+  "date": null,
+  "venue": null,
+  "route": {
+   "total_km": 3000,
+   "total_km_note": "около 3000 км примерно за 8 ходовых дней, около 400 км в день (общее описание 1911–1914 годов, S1)",
+   "points": null,
+   "passes": [
+    "Katschberg",
+    "Kreuzberg",
+    "Turracher Höhe",
+    "Loiblpass",
+    "Wurzenpass",
+    "Pordoijoch",
+    "Rollepass",
+    "Broconpass",
+    "Falzaregopass",
+    "Mendelpass",
+    "Jaufenpass"
+   ],
+   "passes_note": "перечень перевалов — общий для 1911–1914 годов, по годам не разделён"
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 8,
+   "stages": null,
+   "night": false,
+   "driver_changes": null,
+   "notes": "мотор нельзя глушить с утра до вечера — даже при смене шин и ободов; ночью машины стоят под открытым небом и утром должны завестись за одну минуту (S1, о 1911–1914 годах)"
+  },
+  "rules": {
+   "winner_by": "penalty-points",
+   "formula": "туристские машины под строгим надзором",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "испытание на безотказность: штраф за остановки и опоздания; формула по годам в источниках не приведена"
+  },
+  "prizes": [],
+  "result": {
+   "winner": "August Horch",
+   "car": "Audi Type C «Alpensieger» 14/35",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "winner_note": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 2500 км; по источнику — около 3000 км за восемь дней",
+   "в игре месяц 4 — дата в источниках не названа"
+  ],
+  "src": {
+   "held": "S1+S2",
+   "name": "S1",
+   "route": "S1",
+   "format": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "result": "S2"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Alpenfahrt",
+    "lang": "de",
+    "title": "Alpenfahrt",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes",
+    "lang": "fr",
+    "title": "Rallye autrichien des Alpes",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S3": {
+    "url": "https://en.wikipedia.org/wiki/Rallying",
+    "lang": "en",
+    "title": "Rallying",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S4": {
+    "url": "https://en.wikipedia.org/wiki/James_Radley",
+    "lang": "en",
+    "title": "James Radley",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "conflict": [
+   "год первой гонки: 1910 (S1 de, S2 fr) против 1909 (S3 en «Rallying»)"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "start.first_time"
+  ],
+  "missing_extra": [
+   "date",
+   "route.points",
+   "prizes",
+   "result.starters",
+   "result.classified",
+   "start.type"
+  ],
+  "searched": "https://de.wikipedia.org/wiki/Alpenfahrt ; https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes",
+  "notes": [
+   "Джеймс Рэдли выступал на Rolls-Royce Silver Ghost в 1912 и 1913 годах (S4)."
+  ]
+ },
+ "alpen-1914": {
+  "held": true,
+  "name": {
+   "orig": "Österreichische Alpenfahrt",
+   "ru": null,
+   "en": "Austrian Alpine Trial",
+   "organiser": "k. k. Österreichischer Automobil-Club"
+  },
+  "date": null,
+  "venue": null,
+  "route": {
+   "total_km": 3000,
+   "total_km_note": "около 3000 км примерно за 8 ходовых дней, около 400 км в день (общее описание 1911–1914 годов, S1)",
+   "points": null,
+   "passes": [
+    "Katschberg",
+    "Kreuzberg",
+    "Turracher Höhe",
+    "Loiblpass",
+    "Wurzenpass",
+    "Pordoijoch",
+    "Rollepass",
+    "Broconpass",
+    "Falzaregopass",
+    "Mendelpass",
+    "Jaufenpass"
+   ],
+   "passes_note": "перечень перевалов — общий для 1911–1914 годов, по годам не разделён"
+  },
+  "format": "rally-stages",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 8,
+   "stages": null,
+   "night": false,
+   "driver_changes": null,
+   "notes": "мотор нельзя глушить с утра до вечера — даже при смене шин и ободов; ночью машины стоят под открытым небом и утром должны завестись за одну минуту (S1, о 1911–1914 годах)"
+  },
+  "rules": {
+   "winner_by": "penalty-points",
+   "formula": "туристские машины под строгим надзором",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "испытание на безотказность: штраф за остановки и опоздания; формула по годам в источниках не приведена"
+  },
+  "prizes": [
+   {
+    "name": "отмечен источником",
+    "to": "James Radley / «Tubby» Ward (механик)",
+    "car": "Rolls-Royce Silver Ghost «Alpine Eagle»",
+    "by": null,
+    "src": "S3+S4"
+   }
+  ],
+  "result": {
+   "winner": "August Horch",
+   "car": "Audi Type C «Alpensieger» 14/35",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "winner_note": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 2500 км; по источнику — около 3000 км за восемь дней",
+   "в игре месяц 6 — дата в источниках не названа"
+  ],
+  "src": {
+   "held": "S1+S2",
+   "name": "S1",
+   "route": "S1",
+   "format": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "result": "S2"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://de.wikipedia.org/wiki/Alpenfahrt",
+    "lang": "de",
+    "title": "Alpenfahrt",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes",
+    "lang": "fr",
+    "title": "Rallye autrichien des Alpes",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S3": {
+    "url": "https://en.wikipedia.org/wiki/Rallying",
+    "lang": "en",
+    "title": "Rallying",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S4": {
+    "url": "https://en.wikipedia.org/wiki/James_Radley",
+    "lang": "en",
+    "title": "James Radley",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "conflict": [
+   "год первой гонки: 1910 (S1 de, S2 fr) против 1909 (S3 en «Rallying»)",
+   "победитель 1914: S2 (fr) — August Horch (Audi); S4 (en «James Radley») — Джеймс Рэдли (Rolls-Royce) «won in 1914»; S3 — «звёздное выступление» Рэдли на Rolls-Royce Alpine Eagle"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "start.first_time"
+  ],
+  "missing_extra": [
+   "date",
+   "route.points",
+   "result.starters",
+   "result.classified",
+   "start.type"
+  ],
+  "searched": "https://de.wikipedia.org/wiki/Alpenfahrt ; https://fr.wikipedia.org/wiki/Rallye_autrichien_des_Alpes"
+ }
+}

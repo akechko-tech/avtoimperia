@@ -1,0 +1,5821 @@
+{
+ "dakar-1979": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1979",
+    "lang": "fr",
+    "title": "Rallye Dakar 1979",
+    "revid": 241122654,
+    "fetched": "2026-12-10"
+   },
+   "S3": {
+    "url": "https://en.wikipedia.org/wiki/1979_Paris%E2%80%93Dakar_Rally",
+    "lang": "en",
+    "title": "1979 Paris–Dakar Rally",
+    "revid": 1369492437,
+    "fetched": "2026-12-10"
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S3",
+   "start": "S3"
+  },
+  "diff": [
+   "старт дан в предыдущем году: 1978-12-26",
+   "в игре победитель — Ален Женестье (Range Rover); в истории общий зачёт выиграл мотоциклист Сирил Невё (Yamaha), экипаж Женестье — лучший из автомобилей, 4-е место в общем зачёте"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "Coupe des dames / первая женщина",
+    "text": "La motarde Martine de Cortanze, onzième du classement moto et dix-neuvième du général, s'adjuge la Coupe des dames {{lien web",
+    "src": "S2"
+   },
+   {
+    "name": "Coupe des dames",
+    "to": "Martine de Cortanze (мотоцикл), 19-е место в общем зачёте",
+    "src": "S2"
+   }
+  ],
+  "map": "File:Paris - Dakar route (1979) ru.svg",
+  "name": {
+   "orig": "Paris-Dakar 1979",
+   "ru": null,
+   "edition": "1e"
+  },
+  "date": {
+   "from": "1978-12-26",
+   "to": "1979-01-14"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "26 décembre 1978",
+     "from": "Paris",
+     "to": "Montlhéry",
+     "km": null
+    },
+    {
+     "stage": "1",
+     "date": "27 décembre 1978",
+     "from": "Montlhéry",
+     "to": "Marseille",
+     "km": null
+    },
+    {
+     "rest_or_transfer": " 28 – 30 décembre 1978 Transport vers l'Afrique"
+    },
+    {
+     "stage": "2",
+     "date": "31 décembre 1978",
+     "from": "Alger",
+     "to": "Reggane",
+     "km": "960"
+    },
+    {
+     "stage": "2",
+     "date": "1 janvier 1979",
+     "from": "Reggane",
+     "to": "In Salah",
+     "km": "270"
+    },
+    {
+     "stage": "2",
+     "date": "2 janvier 1979",
+     "from": "In Salah",
+     "to": "Tamanrasset",
+     "km": null
+    },
+    {
+     "stage": "3",
+     "date": "3 janvier 1979",
+     "from": "Tamanrasset",
+     "to": "In Guezzam",
+     "km": "373"
+    },
+    {
+     "stage": "3",
+     "date": "4 janvier 1979",
+     "from": "Assamaka",
+     "to": "Arlit",
+     "km": "230"
+    },
+    {
+     "stage": "3",
+     "date": "5 janvier 1979",
+     "from": "Arlit",
+     "to": "Agadez",
+     "km": "231"
+    },
+    {
+     "stage": "4",
+     "date": "6 janvier 1979",
+     "from": "Agadez",
+     "to": "Niamey",
+     "km": "920"
+    },
+    {
+     "stage": "5",
+     "date": "7 janvier 1979",
+     "from": "Niamey",
+     "to": "Gao",
+     "km": "448 (annulé)"
+    },
+    {
+     "rest_or_transfer": " 8 janvier 1979 Jour de repos à Gao"
+    },
+    {
+     "stage": "6",
+     "date": "9 janvier 1979",
+     "from": "Gao",
+     "to": "Mopti",
+     "km": "600"
+    },
+    {
+     "stage": "6",
+     "date": "10 janvier 1979",
+     "from": "Mopti",
+     "to": "Bamako",
+     "km": "650"
+    },
+    {
+     "stage": "7",
+     "date": "11 janvier 1979",
+     "from": "Bamako",
+     "to": "Nioro du Sahel",
+     "km": "417"
+    },
+    {
+     "stage": "8",
+     "date": "12 janvier 1979",
+     "from": "Nioro du Sahel",
+     "to": "Kayes",
+     "km": "270"
+    },
+    {
+     "stage": "8",
+     "date": "13 janvier 1979",
+     "from": "Kayes",
+     "to": "Bakel",
+     "km": "69"
+    },
+    {
+     "stage": "8",
+     "date": "14 janvier 1979",
+     "from": "Bakel",
+     "to": "Dakar",
+     "km": "96"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 5534,
+   "total_km": 10000,
+   "total_km_text": "10 000 km (3 168 chronométrés)"
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null,
+   "place": "Place du Trocadéro, Paris"
+  },
+  "schedule": {
+   "days": 20,
+   "stages": 16,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "один общий зачёт для мотоциклов, автомобилей и грузовиков; раздельные зачёты — со следующих гонок (S3, S2)"
+  },
+  "result": {
+   "winner": "Alain Génestier / Joseph Terbiaut / Jean Lemordant",
+   "car": "Range Rover",
+   "time": null,
+   "avg_kmh": null,
+   "starters": 182,
+   "classified": 74,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Dakar",
+   "participants_text": "182 véhicules engagés,; 74 à l'arrivée",
+   "cars_note": "* Range Rover : Jacky Privé, René Metge et Christophe Neveu-Gilles Gaignault * Toyota : Team Fougerrousse, Harrewynn-Delannoy et Pichot-Vandekerkhove * Toyota privée : Jean-François Piot, Christine Beckers, Claude Neveu * Renault 4 Sinpar : Frères Claude et Bernard Marreau * Renault 30 TS : Georges Houél et Christian Pouchelon",
+   "starters_note": "182 экипажа: 80 автомобилей, 90 мотоциклов, 12 грузовиков; на финише 74 (S2, S3)",
+   "overall_winner": "Cyril Neveu (Yamaha XT500, мотоцикл)",
+   "best_car_overall_pos": 4
+  },
+  "weather": null
+ },
+ "dakar-1980": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1980",
+    "lang": "fr",
+    "title": "Rallye Dakar 1980",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "prizes": [
+   {
+    "name": "Coupe des dames / первая женщина",
+    "text": "Christine Beckers; (1e féminine) ; Thierry Gérin ; Marc Stinglhamber",
+    "src": "S2"
+   },
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Cyril Neveu",
+    "car": "Yamaha XT500",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Miloud Ataouat / Hadj Daou Boukrif / Mahiedine Kaloua",
+    "car": "Sonacome M210",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "map": "File:Paris - Dakar route (1980) ru.svg",
+  "name": {
+   "orig": "Paris-Dakar 1980",
+   "ru": null,
+   "edition": "2e"
+  },
+  "date": {
+   "from": "1980-01-01",
+   "to": "1980-01-23"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1 janvier 1980",
+     "from": "Paris",
+     "to": "Olivet",
+     "km": null
+    },
+    {
+     "stage": "2",
+     "date": "2 janvier 1980",
+     "from": "Olivet",
+     "to": "Marseille",
+     "km": null
+    },
+    {
+     "rest_or_transfer": " 3 – 5 janvier 1980 Transport vers l'Afrique"
+    },
+    {
+     "stage": "3",
+     "date": "6 janvier 1980",
+     "from": "Alger",
+     "to": "In Salah",
+     "km": "957"
+    },
+    {
+     "stage": "4",
+     "date": "7 janvier 1980",
+     "from": "In Salah",
+     "to": "Reggane",
+     "km": "270"
+    },
+    {
+     "stage": "5",
+     "date": "8 janvier 1980",
+     "from": "Reggane",
+     "to": "Bordj Badji Mokhtar",
+     "km": "630"
+    },
+    {
+     "stage": "6",
+     "date": "9 janvier 1980",
+     "from": "Bordj Badji Mokhtar",
+     "to": "Gao",
+     "km": "675"
+    },
+    {
+     "rest_or_transfer": " 10 janvier 1980 Jour de repos à Gao"
+    },
+    {
+     "stage": "7",
+     "date": "11 janvier 1980",
+     "from": "Gao",
+     "to": "Mopti",
+     "km": "595"
+    },
+    {
+     "stage": "8",
+     "date": "12 janvier 1980",
+     "from": "Mopti",
+     "to": "Niono",
+     "km": null
+    },
+    {
+     "stage": "9",
+     "date": "13 janvier 1980",
+     "from": "Niono",
+     "to": "Tombouctou",
+     "km": "570"
+    },
+    {
+     "stage": "10",
+     "date": "14 janvier 1980",
+     "from": "Tombouctou",
+     "to": "Gao",
+     "km": "424"
+    },
+    {
+     "stage": "11",
+     "date": "15 janvier 1980",
+     "from": "Gao",
+     "to": "Bobo-Dioulasso",
+     "km": "1300"
+    },
+    {
+     "stage": "12",
+     "date": "16 janvier 1980",
+     "from": "Bobo-Dioulasso",
+     "to": "Kolokani",
+     "km": "120"
+    },
+    {
+     "rest_or_transfer": " 17 janvier 1980 Jour de repos à Kolokani"
+    },
+    {
+     "stage": "13",
+     "date": "18 janvier 1980",
+     "from": "Kolokani",
+     "to": "Nioro du Sahel",
+     "km": "280"
+    },
+    {
+     "stage": "14",
+     "date": "19 janvier 1980",
+     "from": "Nioro du Sahel",
+     "to": "Kayes",
+     "km": "247"
+    },
+    {
+     "stage": "15",
+     "date": "20 janvier 1980",
+     "from": "Kayes",
+     "to": "Bakel",
+     "km": "68"
+    },
+    {
+     "stage": "16",
+     "date": "21 janvier 1980",
+     "from": "Bakel",
+     "to": "Linguère",
+     "km": "370"
+    },
+    {
+     "stage": "17",
+     "date": "22 janvier 1980",
+     "from": "Linguère",
+     "to": "Lompoul",
+     "km": "87"
+    },
+    {
+     "stage": "18",
+     "date": "23 janvier 1980",
+     "from": "Lompoul",
+     "to": "Dakar",
+     "km": "120"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 6713,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 23,
+   "stages": 18,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Freddy Kottulinsky / Gerd Löffelmann",
+   "car": "Volkswagen Iltis",
+   "time": null,
+   "avg_kmh": null,
+   "starters": 116,
+   "classified": 49,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Freddy Kottulinsky / Gerd Löffelmann",
+     "car": "Volkswagen ILTIS"
+    },
+    {
+     "pos": 2,
+     "crew": "Patrick Zaniroli / Philippe Colesse",
+     "car": "Volkswagen ILTIS"
+    },
+    {
+     "pos": 3,
+     "crew": "Claude Marreau / Bernard Marreau",
+     "car": "Renault 4 SINPAR"
+    },
+    {
+     "pos": 4,
+     "crew": "Jean Ragnotti / Georges Vaills",
+     "car": "Volkswagen ILTIS"
+    },
+    {
+     "pos": 5,
+     "crew": "Christophe Neveu / Rémy Bourgoin",
+     "car": "Range Rover V8"
+    },
+    {
+     "pos": 6,
+     "crew": "Claude Bourgoignie / Jean-pierre Tasiaux / Maurice Gierst",
+     "car": "Range Rover V8"
+    },
+    {
+     "pos": 7,
+     "crew": "Christine Beckers / (1e féminine) / Thierry Gérin / Marc Stinglhamber",
+     "car": "Range Rover V8"
+    },
+    {
+     "pos": 8,
+     "crew": "Jacques Delefortrie / Pierre Delefortrie / Patrick Prat",
+     "car": "Toyota BJ 43"
+    },
+    {
+     "pos": 9,
+     "crew": "Roland Gumpert / Eder Alois",
+     "car": "Volkswagen ILTIS"
+    },
+    {
+     "pos": 10,
+     "crew": "Claude Guermonprez / Jean-claude Ravez",
+     "car": "Range Rover V8"
+    }
+   ],
+   "cars_note": "49 des 116 voitures inscrites ont terminé la course",
+   "starters_note": "только автомобили"
+  },
+  "weather": null
+ },
+ "dakar-1981": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1981",
+    "lang": "fr",
+    "title": "Rallye Dakar 1981",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "prizes": [
+   {
+    "name": "Coupe des dames / первая женщина",
+    "text": "Christine Martin; (1e féminine)",
+    "src": "S2"
+   },
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Hubert Auriol",
+    "car": "BMW R80G/S",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Adrien Villette / Henri Gabrelle / Alain Voillereau",
+    "car": "ill|ALM/ACMAT",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "map": "File:Paris - Dakar route (1981) ru.svg",
+  "name": {
+   "orig": "Paris-Dakar 1981",
+   "ru": null,
+   "edition": "3e"
+  },
+  "date": {
+   "from": "1981-01-01",
+   "to": "1981-01-20"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1er janvier",
+     "from": "Paris",
+     "to": "Olivet",
+     "km": "environ 120"
+    },
+    {
+     "stage": "2",
+     "date": "2 janvier",
+     "from": "Olivet",
+     "to": "Sète",
+     "km": "environ 625"
+    },
+    {
+     "rest_or_transfer": " 3 janvier Transport vers l'Afrique"
+    },
+    {
+     "stage": "3",
+     "date": "4 janvier",
+     "from": "Alger",
+     "to": "Moudjebara",
+     "km": "300"
+    },
+    {
+     "stage": "4",
+     "date": "5 janvier",
+     "from": "Moudjebara",
+     "to": "Bordj Omar Driss",
+     "km": "949"
+    },
+    {
+     "stage": "5",
+     "date": "6 janvier",
+     "from": "Bordj Omar Driss",
+     "to": "Mésange",
+     "km": "605"
+    },
+    {
+     "stage": "6",
+     "date": "7 janvier",
+     "from": "Mésange",
+     "to": "Timiaouine",
+     "km": "540"
+    },
+    {
+     "stage": "7",
+     "date": "8 janvier",
+     "from": "Timeaouine",
+     "to": "Gao",
+     "km": "740"
+    },
+    {
+     "rest_or_transfer": " 9 janvier Jour de repos à Gao"
+    },
+    {
+     "stage": "8",
+     "date": "10 janvier",
+     "from": "Gao",
+     "to": "Tombouctou",
+     "km": "412"
+    },
+    {
+     "stage": "9",
+     "date": "11 janvier",
+     "from": "Tombouctou",
+     "to": "Niono",
+     "km": "570"
+    },
+    {
+     "stage": "9",
+     "date": "dix",
+     "from": "12 janvier",
+     "to": "Niono",
+     "km": "Bobo-Dioulasso",
+     "more": [
+      "1080"
+     ]
+    },
+    {
+     "stage": "11",
+     "date": "13 janvier",
+     "from": "Bobo-Dioulasso",
+     "to": "Bouna",
+     "km": "828"
+    },
+    {
+     "stage": "12",
+     "date": "14 janvier",
+     "from": "Bouna",
+     "to": "Korhogo",
+     "km": "326"
+    },
+    {
+     "stage": "13",
+     "date": "15 janvier",
+     "from": "Korhogo",
+     "to": "Kolokani",
+     "km": "310"
+    },
+    {
+     "rest_or_transfer": " 16 janvier Jour de repos à Kolokani"
+    },
+    {
+     "stage": "14",
+     "date": "17 janvier",
+     "from": "Kolokani",
+     "to": "Nioro du Sahel",
+     "km": "297"
+    },
+    {
+     "stage": "15",
+     "date": "18 janvier",
+     "from": "Nioro du Sahel",
+     "to": "Bakel",
+     "km": "325"
+    },
+    {
+     "stage": "16",
+     "date": "19 janvier",
+     "from": "Bakel",
+     "to": "Louga",
+     "km": "143"
+    },
+    {
+     "stage": "17",
+     "date": "20 janvier",
+     "from": "Louga",
+     "to": "Dakar",
+     "km": "96"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 6441,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 20,
+   "stages": 17,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "René Metge / Bernard Giroux",
+   "car": "Range Rover",
+   "time": null,
+   "avg_kmh": null,
+   "starters": 170,
+   "classified": 60,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "René Metge / Bernard Giroux",
+     "car": "Range Rover V8"
+    },
+    {
+     "pos": 2,
+     "crew": "Hervé Cotel / Claude Corbetta",
+     "car": "Buggy COTEL"
+    },
+    {
+     "pos": 3,
+     "crew": "Jean-Claude Briavoine / André Deliaire",
+     "car": "Lada Niva"
+    },
+    {
+     "pos": 4,
+     "crew": "Jean-Pierre Simon / Étienne Boulanger",
+     "car": "Range Rover V8"
+    },
+    {
+     "pos": 5,
+     "crew": "Bruno Groine / Laurent Nogrette",
+     "car": "Mercedes 300 GD"
+    },
+    {
+     "pos": 6,
+     "crew": "Patrick Zaniroli / Dominique Lemoyne",
+     "car": "Range Rover V8"
+    },
+    {
+     "pos": 7,
+     "crew": "Jacques Delefortrie / Pierre Delefortrie",
+     "car": "Toyota BJ 43"
+    },
+    {
+     "pos": 8,
+     "crew": "Yvan Lahaye / Pierre Coquant / Alain Gaeremynck",
+     "car": "Toyota BJ"
+    },
+    {
+     "pos": 9,
+     "crew": "Christian Barruel / Denis Cerou",
+     "car": "Mercedes 240 CD"
+    },
+    {
+     "pos": 10,
+     "crew": "Philippe Simonin / André Korotkevitch",
+     "car": "Mercedes 230 G"
+    }
+   ],
+   "cars_note": "60 des 170 voitures inscrites ont terminé la course",
+   "starters_note": "только автомобили"
+  },
+  "weather": null
+ },
+ "dakar-1982": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1982",
+    "lang": "fr",
+    "title": "Rallye Dakar 1982",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Cyril Neveu",
+    "car": "Honda XR550",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Georges Groine / Thierry de Saulieu / Bernard Malferiol",
+    "car": "Mercedes-Benz U 1700 L",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "map": "File:Paris - Dakar route (1982) ru.svg",
+  "name": {
+   "orig": "Paris-Dakar 1982",
+   "ru": null,
+   "edition": "4e"
+  },
+  "date": {
+   "from": "1982-01-01",
+   "to": "1982-01-20"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1er janvier",
+     "from": "Paris",
+     "to": "Olivet",
+     "km": "4"
+    },
+    {
+     "stage": "2",
+     "date": "2 janvier",
+     "from": "Olivet",
+     "to": "Sète",
+     "km": "7,5"
+    },
+    {
+     "rest_or_transfer": " 3 janvier Transport vers l'Afrique"
+    },
+    {
+     "stage": "3",
+     "date": "4 janvier",
+     "from": "Alger",
+     "to": "Ouled Djellal",
+     "km": "470"
+    },
+    {
+     "stage": "4",
+     "date": "5 janvier",
+     "from": "Ouled Djellal",
+     "to": "Hassi Messaoud",
+     "km": "177"
+    },
+    {
+     "stage": "5",
+     "date": "6 janvier",
+     "from": "Hassi Messaoud",
+     "to": "Bordj Omar Driss",
+     "km": "414"
+    },
+    {
+     "stage": "6",
+     "date": "7 janvier",
+     "from": "Bordj Omar Driss",
+     "to": "Mésange",
+     "km": "568"
+    },
+    {
+     "stage": "7",
+     "date": "8 janvier",
+     "from": "Mésange",
+     "to": "Timiaouine",
+     "km": "538"
+    },
+    {
+     "stage": "8",
+     "date": "9 janvier",
+     "from": "Timiaouine",
+     "to": "Gao",
+     "km": "740"
+    },
+    {
+     "rest_or_transfer": " 10 janvier Jour de repos à Gao"
+    },
+    {
+     "stage": "9",
+     "date": "11 janvier",
+     "from": "Gao",
+     "to": "Mopti",
+     "km": "538"
+    },
+    {
+     "stage": "10",
+     "date": "12 janvier",
+     "from": "Mopti",
+     "to": "Gao",
+     "km": "570"
+    },
+    {
+     "rest_or_transfer": " 13 janvier Jour de repos à Gao"
+    },
+    {
+     "stage": "11",
+     "date": "14 janvier",
+     "from": "Gao",
+     "to": "Tombouctou",
+     "km": "424"
+    },
+    {
+     "stage": "12",
+     "date": "15 janvier",
+     "from": "Tombouctou",
+     "to": "Niono",
+     "km": "558"
+    },
+    {
+     "stage": "13",
+     "date": "16 janvier",
+     "from": "Niono",
+     "to": "Nioro du Sahel",
+     "km": "517"
+    },
+    {
+     "stage": "14",
+     "date": "17 janvier",
+     "from": "Nioro du Sahel",
+     "to": "Tambacounda",
+     "km": "310"
+    },
+    {
+     "stage": "15",
+     "date": "18 janvier",
+     "from": "Tambacounda",
+     "to": "Dara",
+     "km": "306"
+    },
+    {
+     "stage": "16",
+     "date": "19 janvier",
+     "from": "Dara",
+     "to": "Tiougoune",
+     "km": "250"
+    },
+    {
+     "stage": "17",
+     "date": "20 janvier",
+     "from": "Tiougoune",
+     "to": "Dakar",
+     "km": "100"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 6491,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 20,
+   "stages": 17,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Claude Marreau / Bernard Marreau",
+   "car": "Renault 20 Turbo 4X4",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris-Alger–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Claude Marreau / Bernard Marreau",
+     "car": "Renault"
+    },
+    {
+     "pos": 2,
+     "crew": "Jean-Claude Briavoine / André Deliaire",
+     "car": "Lada"
+    },
+    {
+     "pos": 3,
+     "crew": "Jean-Pierre Jaussaud / Michel Brière",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 4,
+     "crew": "Pierre Lartigue / Patrick Destaillats",
+     "car": "Range Rover"
+    },
+    {
+     "pos": 5,
+     "crew": "Jacky Ickx / Claude Brasseur",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 6,
+     "crew": "Georges Debussy / Roland Bertranne",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 7,
+     "crew": "Patrick Zaniroli / Dominique Lemoyne",
+     "car": "Range Rover"
+    },
+    {
+     "pos": 8,
+     "crew": "Médéric Simbille / Annick Simbille",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 9,
+     "crew": "Max Schachenmann / Jean-Michel Pouget",
+     "car": "Toyota Hilux"
+    },
+    {
+     "pos": 10,
+     "crew": "Gérard Planson / Claude Berry",
+     "car": "Mercedes"
+    }
+   ]
+  },
+  "weather": null
+ },
+ "dakar-1983": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1983",
+    "lang": "fr",
+    "title": "Rallye Dakar 1983",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Hubert Auriol",
+    "car": "BMW R80G/S",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Georges Groine / Thierry de Saulieu / Bernard Malferiol",
+    "car": "Mercedes-Benz 1936 AK",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "map": "File:Paris - Dakar route (1983) ru.svg",
+  "name": {
+   "orig": "Paris-Dakar 1983",
+   "ru": null,
+   "edition": "5e"
+  },
+  "date": {
+   "from": "1983-01-01",
+   "to": "1983-01-20"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1er janvier",
+     "from": "Paris",
+     "to": "Olivet ; (Circuit de la Grémuse)",
+     "km": "3,6"
+    },
+    {
+     "stage": "2",
+     "date": "2 janvier",
+     "from": "Olivet",
+     "to": "Garrigues",
+     "km": "10"
+    },
+    {
+     "rest_or_transfer": " 3 et 4 janvier Transport vers l'Afrique  "
+    },
+    {
+     "stage": "3",
+     "date": "5 janvier",
+     "from": "Alger",
+     "to": "Touggourt",
+     "km": "771"
+    },
+    {
+     "stage": "4",
+     "date": "6 janvier",
+     "from": "Touggourt",
+     "to": "Ouargla",
+     "km": "171"
+    },
+    {
+     "stage": "5",
+     "date": "7 janvier",
+     "from": "Ouargla",
+     "to": "Chebaba",
+     "km": "442"
+    },
+    {
+     "stage": "6",
+     "date": "8 janvier",
+     "from": "Chebaba",
+     "to": "Bordj Omar Driss",
+     "km": "459"
+    },
+    {
+     "stage": "7",
+     "date": "9 janvier",
+     "from": "Bordj Omar Driss",
+     "to": "Illizi",
+     "km": "320"
+    },
+    {
+     "stage": "8",
+     "date": "10 janvier",
+     "from": "Illizi",
+     "to": "Djanet",
+     "km": "401"
+    },
+    {
+     "stage": "9",
+     "date": "11 janvier",
+     "from": "Djanet",
+     "to": "Chirfa",
+     "km": "532"
+    },
+    {
+     "stage": "10",
+     "date": "12 janvier",
+     "from": "Chirfa",
+     "to": "Dirkou",
+     "km": "240"
+    },
+    {
+     "stage": "11",
+     "date": "13 janvier",
+     "from": "Dirkou",
+     "to": "Agadez",
+     "km": "617"
+    },
+    {
+     "stage": "12",
+     "date": "14 janvier",
+     "from": "Agadez",
+     "to": "Ingall",
+     "km": "115"
+    },
+    {
+     "stage": "13",
+     "date": "15 janvier",
+     "from": "Ingall",
+     "to": "Nara",
+     "km": "canc."
+    },
+    {
+     "stage": "14",
+     "date": "16 janvier",
+     "from": "Nara",
+     "to": "Timbedra",
+     "km": "162"
+    },
+    {
+     "stage": "15",
+     "date": "17 janvier",
+     "from": "Timbedra",
+     "to": "Kiffa",
+     "km": null
+    },
+    {
+     "stage": "16",
+     "date": "18 janvier",
+     "from": "Kiffa",
+     "to": "Kaédi",
+     "km": "307"
+    },
+    {
+     "stage": "17",
+     "date": "19 janvier",
+     "from": "Kaédi",
+     "to": "Tiougoune",
+     "km": "470"
+    },
+    {
+     "stage": "18",
+     "date": "20 janvier",
+     "from": "Tiougoune",
+     "to": "Dakar",
+     "km": "130"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 5150,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 20,
+   "stages": 18,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Jacky Ickx / Claude Brasseur",
+   "car": "Mercedes 280 GE",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris-Alger–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Jacky Ickx / Claude Brasseur",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 2,
+     "crew": "André Trossat / Éric Briavoine",
+     "car": "Lada"
+    },
+    {
+     "pos": 3,
+     "crew": "Pierre Lartigue / Patrick Destaillats",
+     "car": "Land Rover"
+    },
+    {
+     "pos": 4,
+     "crew": "Gérard Sarrazin / Pierre Bouille",
+     "car": "Land Rover"
+    },
+    {
+     "pos": 5,
+     "crew": "Médéric Simbille / Annick Simbille",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 6,
+     "crew": "Guy Colsoul / Alain Lopes",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 7,
+     "crew": "Jean-Jacques Ratet / Daniel Jacquemard",
+     "car": "Toyota"
+    },
+    {
+     "pos": 8,
+     "crew": "Gérard Planson / Frédéric Planson",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 9,
+     "crew": "Claude Marreau / Bernard Marreau",
+     "car": "Renault"
+    },
+    {
+     "pos": 10,
+     "crew": "Jean-Pierre Kurrer / Pierre Zanone",
+     "car": "Portaro"
+    }
+   ]
+  },
+  "weather": null
+ },
+ "dakar-1984": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1984",
+    "lang": "fr",
+    "title": "Rallye Dakar 1984",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Gaston Rahier",
+    "car": "BMW R80G/S",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Pierre Laleu / Daniel Durce / Patrick Venturini",
+    "car": "Mercedes-Benz 1936 AK",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "map": "File:Paris - Dakar route (1984) ru.svg",
+  "name": {
+   "orig": "Paris-Dakar 1984",
+   "ru": null,
+   "edition": "6e"
+  },
+  "date": {
+   "from": "1984-01-01",
+   "to": "1984-01-20"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1 janvier",
+     "from": "Paris",
+     "to": "Marseille",
+     "km": null
+    },
+    {
+     "rest_or_transfer": " 2 janvier Transport vers l'Afrique  "
+    },
+    {
+     "stage": "2",
+     "date": "3 janvier",
+     "from": "Alger",
+     "to": "El-Goléa",
+     "km": "925"
+    },
+    {
+     "stage": "3",
+     "date": "4 janvier",
+     "from": "El-Goléa",
+     "to": "In Salah",
+     "km": "500"
+    },
+    {
+     "stage": "4",
+     "date": "5 janvier",
+     "from": "In Salah",
+     "to": "Tamanrasset",
+     "km": "666"
+    },
+    {
+     "stage": "5",
+     "date": "6 janvier",
+     "from": "Tamanrasset",
+     "to": "Iférouane",
+     "km": "600"
+    },
+    {
+     "stage": "6",
+     "date": "7 janvier",
+     "from": "Iférouane",
+     "to": "Chirfa",
+     "km": "559"
+    },
+    {
+     "stage": "7",
+     "date": "8 janvier",
+     "from": "Chirfa",
+     "to": "Dirkou",
+     "km": "238"
+    },
+    {
+     "stage": "8",
+     "date": "9 janvier",
+     "from": "Dirkou",
+     "to": "Agadez",
+     "km": "617"
+    },
+    {
+     "stage": "9",
+     "date": "10 janvier",
+     "from": "Agadez",
+     "to": "Niamey",
+     "km": "848"
+    },
+    {
+     "stage": "10",
+     "date": "11 janvier",
+     "from": "Niamey",
+     "to": "Ouagadougou; Haute-Volta",
+     "km": "674"
+    },
+    {
+     "stage": "11",
+     "date": "12 janvier",
+     "from": "Ouagadougou; Haute-Volta",
+     "to": "Bouna",
+     "km": "553"
+    },
+    {
+     "stage": "12",
+     "date": "13 janvier",
+     "from": "Bouna",
+     "to": "Yamoussoukro",
+     "km": "673"
+    },
+    {
+     "stage": "13",
+     "date": "14 janvier",
+     "from": "Yamoussoukro",
+     "to": "Touba",
+     "km": "343"
+    },
+    {
+     "stage": "14",
+     "date": "15 janvier",
+     "from": "Touba",
+     "to": "Kissidougou",
+     "km": "523"
+    },
+    {
+     "stage": "15",
+     "date": "16 janvier",
+     "from": "Kissidougou",
+     "to": "Freetown",
+     "km": "581"
+    },
+    {
+     "stage": "16",
+     "date": "17 janvier",
+     "from": "Freetown",
+     "to": "Labé",
+     "km": "647 (liaison)"
+    },
+    {
+     "stage": "17",
+     "date": "18 janvier",
+     "from": "Labé",
+     "to": "Tambacounda",
+     "km": "457"
+    },
+    {
+     "stage": "18",
+     "date": "19 janvier",
+     "from": "Tambacounda",
+     "to": "Saly Portudal",
+     "km": "408"
+    },
+    {
+     "stage": "19",
+     "date": "20 janvier",
+     "from": "Saly Portudal",
+     "to": "Dakar",
+     "km": "168"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 9980,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 20,
+   "stages": 19,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "René Metge / Dominique Lemoyne",
+   "car": "Porsche 911 (953)",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris-Alger–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "René Metge / Dominique Lemoyne",
+     "car": "Porsche"
+    },
+    {
+     "pos": 2,
+     "crew": "Patrick Zaniroli / Jean da Silva",
+     "car": "Range Rover"
+    },
+    {
+     "pos": 3,
+     "crew": "Andrew Cowan / Johnstone Syer",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 4,
+     "crew": "Guy Colsoul / Alain Lopes",
+     "car": "Opel"
+    },
+    {
+     "pos": 5,
+     "crew": "Claude Marreau / Bernard Marreau",
+     "car": "Renault"
+    },
+    {
+     "pos": 6,
+     "crew": "Jacky Ickx / Claude Brasseur",
+     "car": "Porsche"
+    },
+    {
+     "pos": 7,
+     "crew": "Hubert Rigal / Patrick Fourticq",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 8,
+     "crew": "Marc Lacaze / Pierre Bouille",
+     "car": "Citroën"
+    },
+    {
+     "pos": 9,
+     "crew": "Gèrard Planson / Frédéric Planson",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 10,
+     "crew": "Pierre Fougerouse / Henri Braquet",
+     "car": "Toyota"
+    }
+   ],
+   "cars_note": "* Georges Houel participe en voiture comme pilote à l'âge de 70 ans sur Renault Fuego turbo 4x4."
+  },
+  "weather": null
+ },
+ "dakar-1985": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1985",
+    "lang": "fr",
+    "title": "Rallye Dakar 1985",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре «Париж — Дакар», в 1985 году старт — Versailles, финиш — Dakar"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Gaston Rahier",
+    "car": "BMW R80G/S",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Karl-Friedrich Capito / Jost Capito / Klaus Schweikarl",
+    "car": "Mercedes-Benz 1936 AK",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Paris-Dakar 1985",
+   "ru": null,
+   "edition": "7e"
+  },
+  "date": {
+   "from": "1985-01-01",
+   "to": "1985-01-22"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1 janvier",
+     "from": "Versailles",
+     "to": "Marseille",
+     "km": null
+    },
+    {
+     "rest_or_transfer": " 2 janvier Transport vers l'Afrique  "
+    },
+    {
+     "stage": "2",
+     "date": "3 janvier",
+     "from": "Alger",
+     "to": "El-Goléa",
+     "km": "1039"
+    },
+    {
+     "stage": "3",
+     "date": "4 janvier",
+     "from": "El-Goléa",
+     "to": "In Salah",
+     "km": "500"
+    },
+    {
+     "stage": "4",
+     "date": "5 janvier",
+     "from": "In Salah",
+     "to": "In Amguel",
+     "km": "667"
+    },
+    {
+     "stage": "5",
+     "date": "6 janvier",
+     "from": "In Amguel",
+     "to": "Tamanrasset",
+     "km": "239"
+    },
+    {
+     "stage": "6",
+     "date": "7 janvier",
+     "from": "Tamanrasset",
+     "to": "Iférouane",
+     "km": "649"
+    },
+    {
+     "stage": "7",
+     "date": "8 janvier",
+     "from": "Iférouane",
+     "to": "Agadez",
+     "km": "350"
+    },
+    {
+     "stage": "8",
+     "date": "9 janvier",
+     "from": "Agadez",
+     "to": "Dirkou",
+     "km": "627"
+    },
+    {
+     "stage": "9",
+     "date": "10 janvier",
+     "from": "Dirkou",
+     "to": "Iférouane",
+     "km": "790"
+    },
+    {
+     "stage": "10",
+     "date": "11 janvier",
+     "from": "Iférouane",
+     "to": "Agadez",
+     "km": "316"
+    },
+    {
+     "rest_or_transfer": " 12 janvier Jour de repos  "
+    },
+    {
+     "stage": "11",
+     "date": "13 janvier",
+     "from": "Agadez",
+     "to": "Tahoua",
+     "km": "466"
+    },
+    {
+     "stage": "12",
+     "date": "14 janvier",
+     "from": "Tahoua",
+     "to": "Gao",
+     "km": "778"
+    },
+    {
+     "stage": "13",
+     "date": "15 janvier",
+     "from": "Gao",
+     "to": "Tombouctou",
+     "km": "418"
+    },
+    {
+     "stage": "14",
+     "date": "16 janvier",
+     "from": "Tombouctou",
+     "to": "Néma",
+     "km": "702"
+    },
+    {
+     "stage": "15",
+     "date": "17 janvier",
+     "from": "Néma",
+     "to": "Tichitt",
+     "km": "500"
+    },
+    {
+     "stage": "16",
+     "date": "18 janvier",
+     "from": "Tichitt",
+     "to": "Kiffa",
+     "km": "671"
+    },
+    {
+     "stage": "17",
+     "date": "19 janvier",
+     "from": "Kiffa",
+     "to": "Kayes",
+     "km": "300"
+    },
+    {
+     "stage": "18",
+     "date": "20 janvier",
+     "from": "Kayes",
+     "to": "Kédougou",
+     "km": "393"
+    },
+    {
+     "stage": "19",
+     "date": "21 janvier",
+     "from": "Kédougou",
+     "to": "Tambacounda",
+     "km": "343"
+    },
+    {
+     "stage": "20",
+     "date": "22 janvier",
+     "from": "Tambacounda",
+     "to": "Dakar",
+     "km": "536"
+    }
+   ],
+   "start": "Versailles",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 10284,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 22,
+   "stages": 20,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Patrick Zaniroli / Jean da Silva",
+   "car": "Mitsubishi Pajero Evolution",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris-Alger–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Patrick Zaniroli / Jean da Silva",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 2,
+     "crew": "Andrew Cowan / Johnstone Syer",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 3,
+     "crew": "Pierre Fougerouse / Daniel Jacquemard",
+     "car": "Toyota"
+    },
+    {
+     "pos": 4,
+     "crew": "Jean-Jacques Ratet / Anne-marie De Belabre",
+     "car": "Toyota"
+    },
+    {
+     "pos": 5,
+     "crew": "Claude Marreau / Bernard Marreau",
+     "car": "Renault"
+    },
+    {
+     "pos": 6,
+     "crew": "Gérard Marcy / Luc Janssens",
+     "car": "Range Rover"
+    },
+    {
+     "pos": 7,
+     "crew": "Claude Tezekdjan / Robert Dolla",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 8,
+     "crew": "Michel de Deyne / Lucien Beckers",
+     "car": "Land Rover"
+    },
+    {
+     "pos": 9,
+     "crew": "Stéphane Bosteels / Georges Vanelslande",
+     "car": "Toyota"
+    },
+    {
+     "pos": 10,
+     "crew": "Jean Bouchet / Jacques Villepigue",
+     "car": "Mercedes"
+    }
+   ]
+  },
+  "weather": null
+ },
+ "dakar-1986": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1986",
+    "lang": "fr",
+    "title": "Rallye Dakar 1986",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре «Париж — Дакар», в 1986 году старт — Versailles, финиш — Dakar"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Cyril Neveu",
+    "car": "Honda NXR750V",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Giacomo Vismara / Giulio Minelli",
+    "car": "Mercedes-Benz U 1300 L",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Paris-Alger-Dakar 1986",
+   "ru": null,
+   "edition": "8e"
+  },
+  "date": {
+   "from": "1986-01-01",
+   "to": "1986-01-22"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1 janvier",
+     "from": "Versailles",
+     "to": "Sète",
+     "km": "1.100"
+    },
+    {
+     "rest_or_transfer": " 2 janvier Transport vers l'Afrique  "
+    },
+    {
+     "stage": "2",
+     "date": "3 janvier",
+     "from": "Alger",
+     "to": "Ghardaia",
+     "km": "660"
+    },
+    {
+     "stage": "3",
+     "date": "4 janvier",
+     "from": "Ghardaia",
+     "to": "El Golea",
+     "km": "580"
+    },
+    {
+     "stage": "4",
+     "date": "5 janvier",
+     "from": "El Golea",
+     "to": "In Salah",
+     "km": "550"
+    },
+    {
+     "stage": "5",
+     "date": "6 janvier",
+     "from": "In Salah",
+     "to": "Tamanrasset",
+     "km": "649"
+    },
+    {
+     "stage": "6",
+     "date": "7 janvier",
+     "from": "Tamanrasset",
+     "to": "Iférouane",
+     "km": "549"
+    },
+    {
+     "stage": "7",
+     "date": "8 janvier",
+     "from": "Iférouane",
+     "to": "Agadez",
+     "km": "279"
+    },
+    {
+     "stage": "8",
+     "date": "9 janvier",
+     "from": "Agadez",
+     "to": "Dirkou",
+     "km": "645"
+    },
+    {
+     "stage": "9",
+     "date": "10 janvier",
+     "from": "Dirkou",
+     "to": "Agadem",
+     "km": "285"
+    },
+    {
+     "stage": "10",
+     "date": "11 janvier",
+     "from": "Agadem",
+     "to": "Zinder",
+     "km": "910"
+    },
+    {
+     "stage": "11",
+     "date": "12 janvier",
+     "from": "Zinder",
+     "to": "Niamey",
+     "km": "915"
+    },
+    {
+     "rest_or_transfer": " 13 janvier Jour de repos  "
+    },
+    {
+     "stage": "12",
+     "date": "14 janvier",
+     "from": "Niamey",
+     "to": "Gourma-Rharous",
+     "km": "814"
+    },
+    {
+     "stage": "13",
+     "date": "15 janvier",
+     "from": "Gourma-Rharous",
+     "to": "Bamako",
+     "km": null
+    },
+    {
+     "stage": "14",
+     "date": "16 janvier",
+     "from": "Bamako",
+     "to": "Labé",
+     "km": "986"
+    },
+    {
+     "stage": "15",
+     "date": "17 janvier",
+     "from": "Labé",
+     "to": "Kayes",
+     "km": "600"
+    },
+    {
+     "stage": "16",
+     "date": "18 janvier",
+     "from": "Kayes",
+     "to": "Kiffa",
+     "km": null
+    },
+    {
+     "stage": "17",
+     "date": "19 janvier",
+     "from": "Kiffa",
+     "to": "Boutilimit",
+     "km": null
+    },
+    {
+     "stage": "18",
+     "date": "20 janvier",
+     "from": "Boutilimit",
+     "to": "Saint-Louis",
+     "km": "314"
+    },
+    {
+     "stage": "19",
+     "date": "21 janvier",
+     "from": "Saint-Louis",
+     "to": "Saly Portudal",
+     "km": "620"
+    },
+    {
+     "stage": "20",
+     "date": "22 janvier",
+     "from": "Saly Portudal",
+     "to": "Dakar",
+     "km": "200"
+    }
+   ],
+   "start": "Versailles",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 10656,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 22,
+   "stages": 20,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "René Metge / Dominique Lemoyne",
+   "car": "Porsche 959",
+   "time": null,
+   "avg_kmh": null,
+   "starters": 282,
+   "classified": 100,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris-Alger–Dakar",
+   "participants_text": "486",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "René Metge / Dominique Lemoyne",
+     "car": "Porsche"
+    },
+    {
+     "pos": 2,
+     "crew": "Jacky Ickx / Claude Brasseur",
+     "car": "Porsche"
+    },
+    {
+     "pos": 3,
+     "crew": "Hubert Rigal / Bernard Maingret",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 4,
+     "crew": "Pierre Lartigue / Bernard Giroux",
+     "car": "Lada"
+    },
+    {
+     "pos": 5,
+     "crew": "Andrew Cowan / Johnstone Syer",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 6,
+     "crew": "Roland Kussmaul / Wolf-Hendrik Unger",
+     "car": "Porsche"
+    },
+    {
+     "pos": 7,
+     "crew": "Patrick Zaniroli / Jean da Silva",
+     "car": "Mitsubishi"
+    },
+    {
+     "pos": 8,
+     "crew": "Jean-Pierre Gabreau / Dominique Pipat",
+     "car": "Range Rover"
+    },
+    {
+     "pos": 9,
+     "crew": "Jean Bouchet / Jacques Villepigue",
+     "car": "Toyota"
+    },
+    {
+     "pos": 10,
+     "crew": "Maurice Gierst / Frédéric Bouvy",
+     "car": "Range Rover"
+    }
+   ],
+   "cars_note": "100 des 282 voitures inscrites ont terminé la course.",
+   "starters_note": "только автомобили"
+  },
+  "weather": null
+ },
+ "dakar-1987": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1987",
+    "lang": "fr",
+    "title": "Rallye Dakar 1987",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре «Париж — Дакар», в 1987 году старт — Versailles, финиш — Dakar"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Cyril Neveu",
+    "car": "Honda NXR750V",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Jan de Rooy / Yvo Geusens / Theo van de Rijt",
+    "car": "DAF TurboTwin II",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Paris-Dakar 1987",
+   "ru": null,
+   "edition": "9e"
+  },
+  "date": {
+   "from": "1987-01-01",
+   "to": "1987-01-20"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1er janvier",
+     "from": "Versailles",
+     "to": "Barcelone",
+     "km": "1.200"
+    },
+    {
+     "rest_or_transfer": " 2 janvier Transport vers l'Afrique  "
+    },
+    {
+     "stage": "2",
+     "date": "3 janvier",
+     "from": "Alger",
+     "to": "Ghardaïa",
+     "km": "623"
+    },
+    {
+     "stage": "3",
+     "date": "4 janvier",
+     "from": "Ghardaïa",
+     "to": "El-Goléa",
+     "km": "455"
+    },
+    {
+     "stage": "4",
+     "date": "5 janvier",
+     "from": "El-Goléa",
+     "to": "In Salah",
+     "km": "679"
+    },
+    {
+     "stage": "5",
+     "date": "6 janvier",
+     "from": "In Salah",
+     "to": "Tamanrasset",
+     "km": "819"
+    },
+    {
+     "stage": "6",
+     "date": "7 janvier",
+     "from": "Tamanrasset",
+     "to": "Arlit",
+     "km": "705"
+    },
+    {
+     "stage": "7",
+     "date": "8 janvier",
+     "from": "Arlit",
+     "to": "Arbre Thierry Sabine",
+     "km": "712"
+    },
+    {
+     "stage": "8",
+     "date": "9 janvier",
+     "from": "Arbre Thierry Sabine",
+     "to": "Dirkou",
+     "km": "506"
+    },
+    {
+     "stage": "9",
+     "date": "10 janvier",
+     "from": "Dirkou",
+     "to": "Agadez",
+     "km": "702"
+    },
+    {
+     "rest_or_transfer": " 11 janvier Jour de repos  "
+    },
+    {
+     "stage": "10",
+     "date": "12 janvier",
+     "from": "Agadez",
+     "to": "Tahoua",
+     "km": "518"
+    },
+    {
+     "stage": "11",
+     "date": "13 janvier",
+     "from": "Tahoua",
+     "to": "Niamey",
+     "km": "600"
+    },
+    {
+     "stage": "12",
+     "date": "14 janvier",
+     "from": "Niamey",
+     "to": "Gao",
+     "km": "645"
+    },
+    {
+     "stage": "13",
+     "date": "15 janvier",
+     "from": "Gao",
+     "to": "Tombouctou",
+     "km": "418"
+    },
+    {
+     "stage": "14",
+     "date": "16 janvier",
+     "from": "Tombouctou",
+     "to": "Néma",
+     "km": "590"
+    },
+    {
+     "stage": "15",
+     "date": "17 janvier",
+     "from": "Néma",
+     "to": "Tidjikdja",
+     "km": "735"
+    },
+    {
+     "stage": "16",
+     "date": "18 janvier",
+     "from": "Tidjikdja",
+     "to": "Atar",
+     "km": "458"
+    },
+    {
+     "stage": "17",
+     "date": "19 janvier",
+     "from": "Atar",
+     "to": "Nouadhibou",
+     "km": "571"
+    },
+    {
+     "stage": "18",
+     "date": "20 janvier",
+     "from": "Nouadhibou",
+     "to": "Richard-Toll",
+     "km": "716"
+    },
+    {
+     "stage": "19",
+     "date": "21 janvier",
+     "from": "Richard-Toll",
+     "to": "Saint-Louis",
+     "km": "357"
+    },
+    {
+     "stage": "20",
+     "date": "22 janvier",
+     "from": "Saint-Louis",
+     "to": "Dakar",
+     "km": "250"
+    }
+   ],
+   "start": "Versailles",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 12259,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 20,
+   "stages": 20,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Ari Vatanen / Bernard Giroux",
+   "car": "Peugeot 205 T16",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris-Alger–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Ari Vatanen / Bernard Giroux",
+     "car": "Peugeot 205 Turbo 16"
+    },
+    {
+     "pos": 2,
+     "crew": "Patrick Zaniroli / Alain Lopes",
+     "car": "Range Rover"
+    },
+    {
+     "pos": 3,
+     "crew": "Kenjirō Shinozuka / Jean-Claude Morellet / (dit Fenouil)",
+     "car": "Mitsubishi Pajero"
+    },
+    {
+     "pos": 4,
+     "crew": "Jean-Jacques Ratet / Michel Vantouroux",
+     "car": "Toyota Land Cruiser"
+    },
+    {
+     "pos": 5,
+     "crew": "Shekhar Mehta / Mike Doughty",
+     "car": "Peugeot 205 Turbo 16"
+    },
+    {
+     "pos": 6,
+     "crew": "Klaus Seppi / Maurizio Arrivabene",
+     "car": "Mercedes 280 GE"
+    },
+    {
+     "pos": 7,
+     "crew": "Salvador Cañellas / Domènec Ferran",
+     "car": "Range Rover"
+    },
+    {
+     "pos": 8,
+     "crew": "Andrew Cowan / Johnstone Syer",
+     "car": "Mitsubishi Pajero"
+    },
+    {
+     "pos": 9,
+     "crew": "Miguel Prieto / Ramon Termens",
+     "car": "Nissan Patrol"
+    },
+    {
+     "pos": 10,
+     "crew": "Joan Porcar / Rosendo Tourinan",
+     "car": "Range Rover"
+    }
+   ]
+  },
+  "weather": null
+ },
+ "dakar-1988": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1988",
+    "lang": "fr",
+    "title": "Rallye Dakar 1988",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре «Париж — Дакар», в 1988 году старт — Versailles, финиш — Dakar"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Edi Orioli",
+    "car": "Honda NXR800V",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Karel Loprais / Radomir Stachura / Tomas Muck",
+    "car": "Tatra 815",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Paris - Alger - Dakar 1988",
+   "ru": null,
+   "edition": "10e"
+  },
+  "date": {
+   "from": "1988-01-01",
+   "to": "1988-01-22"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1 janvier",
+     "from": "Versailles",
+     "to": "Versailles",
+     "km": null
+    },
+    {
+     "rest_or_transfer": " 2 – 3 janvier Transport vers l'Afrique  "
+    },
+    {
+     "stage": "2",
+     "date": "4 janvier",
+     "from": "Argel",
+     "to": "El Oued",
+     "km": "600"
+    },
+    {
+     "stage": "3",
+     "date": "5 janvier",
+     "from": "El Oued",
+     "to": "Hassi Messaoud",
+     "km": "594"
+    },
+    {
+     "stage": "4",
+     "date": "6 janvier",
+     "from": "Hassi Messaoud",
+     "to": "Bordj Omar Driss",
+     "km": "608"
+    },
+    {
+     "stage": "5",
+     "date": "7 janvier",
+     "from": "Bordj Omar Driss",
+     "to": "Tamanrasset",
+     "km": "987"
+    },
+    {
+     "stage": "6",
+     "date": "8 janvier",
+     "from": "Tamanrasset",
+     "to": "Djanet",
+     "km": "637"
+    },
+    {
+     "stage": "7",
+     "date": "9 janvier",
+     "from": "Djanet",
+     "to": "Djado",
+     "km": "742"
+    },
+    {
+     "stage": "8",
+     "date": "10 janvier",
+     "from": "Djado",
+     "to": "Agadez",
+     "km": "746"
+    },
+    {
+     "rest_or_transfer": " 11 janvier Jour de repos  "
+    },
+    {
+     "stage": "9",
+     "date": "12 janvier",
+     "from": "Agadez",
+     "to": "Niamey",
+     "km": "819"
+    },
+    {
+     "stage": "10",
+     "date": "13 janvier",
+     "from": "Niamey",
+     "to": "Kidal",
+     "km": "646"
+    },
+    {
+     "stage": "11",
+     "date": "14 janvier",
+     "from": "Kidal",
+     "to": "Tessalit",
+     "km": "450"
+    },
+    {
+     "stage": "12",
+     "date": "15 janvier",
+     "from": "Tessalit",
+     "to": "Lemjebir",
+     "km": "698"
+    },
+    {
+     "stage": "13",
+     "date": "16 janvier",
+     "from": "Lemjebir",
+     "to": "Tombouctou",
+     "km": "630"
+    },
+    {
+     "stage": "14",
+     "date": "17 janvier",
+     "from": "Tombouctou",
+     "to": "Bamako",
+     "km": "676"
+    },
+    {
+     "stage": "15",
+     "date": "18 janvier",
+     "from": "Bamako",
+     "to": "Kayes",
+     "km": "531"
+    },
+    {
+     "stage": "16",
+     "date": "19 janvier",
+     "from": "Kayes",
+     "to": "Moudjeria",
+     "km": "530"
+    },
+    {
+     "stage": "17",
+     "date": "20 janvier",
+     "from": "Moudjeria",
+     "to": "Nouakchott",
+     "km": "647"
+    },
+    {
+     "stage": "18",
+     "date": "21 janvier",
+     "from": "Nouakchott",
+     "to": "Richard-Toll",
+     "km": "510"
+    },
+    {
+     "stage": "19",
+     "date": "22 janvier",
+     "from": "Richard-Toll",
+     "to": "Dakar",
+     "km": "300"
+    }
+   ],
+   "start": "Versailles",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 11351,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 22,
+   "stages": 19,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Juha Kankkunen / Juha Piironen",
+   "car": "Peugeot 205 T16",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Alger–Dakar",
+   "participants_text": "603",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Juha Kankkunen",
+     "car": "Juha Piironen"
+    },
+    {
+     "pos": 2,
+     "crew": "Kenjiro Shinozuka",
+     "car": "- Henri Magne"
+    },
+    {
+     "pos": 4,
+     "crew": "Malcolm Smith",
+     "car": "Alain Fieuw"
+    },
+    {
+     "pos": 5,
+     "crew": "Gerard Miller",
+     "car": "Marcel Sigi Siegenthaler"
+    },
+    {
+     "pos": 6,
+     "crew": "Alain Ambrosino",
+     "car": "Alain Guéhennec"
+    },
+    {
+     "pos": 7,
+     "crew": "Jean-Jacques Ratet",
+     "car": "Michel Vantouroux"
+    },
+    {
+     "pos": 8,
+     "crew": "Kees Tijsterman",
+     "car": "Mieke Tijsterman"
+    },
+    {
+     "pos": 9,
+     "crew": "Franz Deladriere",
+     "car": "Alain Berthuel"
+    },
+    {
+     "pos": 10,
+     "crew": "Jérôme Rivière",
+     "car": "Claude Hervé"
+    }
+   ]
+  },
+  "weather": null
+ },
+ "dakar-1989": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1989",
+    "lang": "fr",
+    "title": "Rallye Dakar 1989",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "старт дан в предыдущем году: 1988-12-25"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Gilles Lalay",
+    "car": "Honda NXR800V",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Paris - Tunis - Dakar 1989",
+   "ru": null,
+   "edition": "11e"
+  },
+  "date": {
+   "from": "1988-12-25",
+   "to": "1989-01-13"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "25 décembre 1988-",
+     "from": "Paris",
+     "to": "Barcelone",
+     "km": "1120"
+    },
+    {
+     "stage": "2",
+     "date": "26 décembre 1988-",
+     "from": "Barcelone",
+     "to": "Barcelone",
+     "km": null
+    },
+    {
+     "stage": "3",
+     "date": "27 décembre 1988-",
+     "from": "Tunis",
+     "to": "Tozeur",
+     "km": "647"
+    },
+    {
+     "stage": "4",
+     "date": "28 décembre 1988-",
+     "from": "Tozeur",
+     "to": "Ghadamès",
+     "km": "724"
+    },
+    {
+     "stage": "5",
+     "date": "29 décembre 1988-",
+     "from": "Ghadamès",
+     "to": "Sabha",
+     "km": "819"
+    },
+    {
+     "stage": "6",
+     "date": "30 décembre 1988-",
+     "from": "Sabha",
+     "to": "Tummu",
+     "km": "620"
+    },
+    {
+     "stage": "7",
+     "date": "31 décembre 1988-",
+     "from": "Tummu",
+     "to": "Dirkou",
+     "km": "577"
+    },
+    {
+     "stage": "8",
+     "date": "1 janvier 1989-",
+     "from": "Dirkou",
+     "to": "Termit",
+     "km": "582"
+    },
+    {
+     "stage": "9",
+     "date": "2 janvier 1989-",
+     "from": "Termit",
+     "to": "Agadez",
+     "km": "535"
+    },
+    {
+     "rest_or_transfer": " 3 janvier 1989- Jour de repos"
+    },
+    {
+     "stage": "10",
+     "date": "4 janvier 1989-",
+     "from": "Agadez",
+     "to": "Tahoua",
+     "km": "541"
+    },
+    {
+     "stage": "11",
+     "date": "5 janvier 1989-",
+     "from": "Tahoua",
+     "to": "Niamey",
+     "km": "427"
+    },
+    {
+     "stage": "12",
+     "date": "6 janvier 1989-",
+     "from": "Niamey",
+     "to": "Gao",
+     "km": "641"
+    },
+    {
+     "stage": "13",
+     "date": "7 janvier 1989-",
+     "from": "Gao",
+     "to": "Tombouctou",
+     "km": "611"
+    },
+    {
+     "stage": "14",
+     "date": "8 janvier 1989-",
+     "from": "Tombouctou",
+     "to": "Bamako",
+     "km": "881"
+    },
+    {
+     "stage": "15",
+     "date": "9 janvier 1989-",
+     "from": "Bamako",
+     "to": "Labé",
+     "km": "852"
+    },
+    {
+     "stage": "16",
+     "date": "10 janvier 1989-",
+     "from": "Labé",
+     "to": "Tambacounda",
+     "km": "448"
+    },
+    {
+     "stage": "17",
+     "date": "11 janvier 1989-",
+     "from": "Tambacounda",
+     "to": "Saint-Louis",
+     "km": "512"
+    },
+    {
+     "stage": "18",
+     "date": "12 janvier 1989-",
+     "from": "Saint-Louis",
+     "to": "Dakar",
+     "km": "257"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 10794,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 20,
+   "stages": 18,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Ari Vatanen / Bruno Berglund",
+   "car": "Peugeot 405 T16",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Tunis–Dakar",
+   "participants_text": "473",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Ari Vatanen",
+     "car": "Bruno Berglund"
+    },
+    {
+     "pos": 2,
+     "crew": "Jacky Ickx",
+     "car": "Christian Tarin"
+    },
+    {
+     "pos": 3,
+     "crew": "Patrick Tambay",
+     "car": "Dominique Lemoyne"
+    },
+    {
+     "pos": 4,
+     "crew": "Guy Fréquelin",
+     "car": "Jean-Claude Morellet / (dit Fenouil)"
+    },
+    {
+     "pos": 5,
+     "crew": "Meike Tijsterman",
+     "car": "Kees Tijsterman"
+    },
+    {
+     "pos": 6,
+     "crew": "Kenjirō Shinozuka",
+     "car": "- Henri Magne"
+    },
+    {
+     "pos": 7,
+     "crew": "Jean-Pierre Fontenay",
+     "car": "Bruno Musmarra"
+    },
+    {
+     "pos": 8,
+     "crew": "Philippe Wambergue",
+     "car": "Alain Guéhennec"
+    },
+    {
+     "pos": 9,
+     "crew": "Klaus Seppi",
+     "car": "Graziano Pelanconi"
+    },
+    {
+     "pos": 10,
+     "crew": "Jean Da Silva",
+     "car": "Daniel Thomas"
+    }
+   ]
+  },
+  "weather": null
+ },
+ "dakar-1990": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1990",
+    "lang": "fr",
+    "title": "Rallye Dakar 1990",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "старт дан в предыдущем году: 1989-12-25"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Edi Orioli",
+    "car": "Cagiva Elefant",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Giorgio Villa / Giorgio Delfino / Claudio Vinante",
+    "car": "Perlini 105F",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Paris-Dakar 1990",
+   "ru": null,
+   "edition": "12e"
+  },
+  "date": {
+   "from": "1989-12-25",
+   "to": "1990-01-16"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "25 décembre",
+     "from": "Paris",
+     "to": "Chevilly",
+     "km": null
+    },
+    {
+     "stage": "2",
+     "date": "26 décembre",
+     "from": "Chevilly",
+     "to": "Marseille",
+     "km": null
+    },
+    {
+     "rest_or_transfer": " 27 - 28 décembre Transport vers l'Afrique  "
+    },
+    {
+     "stage": "3",
+     "date": "29 décembre",
+     "from": "Trípoli",
+     "to": "Ghadamès",
+     "km": "539"
+    },
+    {
+     "stage": "4",
+     "date": "30 décembre",
+     "from": "Ghadamès",
+     "to": "Ghat",
+     "km": "707"
+    },
+    {
+     "stage": "5",
+     "date": "31 décembre",
+     "from": "Ghat",
+     "to": "Sebha",
+     "km": "687"
+    },
+    {
+     "stage": "6",
+     "date": "1 janvier",
+     "from": "Sebha",
+     "to": "Tummu",
+     "km": "641"
+    },
+    {
+     "stage": "7",
+     "date": "2 janvier",
+     "from": "Tummu",
+     "to": "Dirkou",
+     "km": "504"
+    },
+    {
+     "stage": "8",
+     "date": "3 janvier",
+     "from": "Dirkou",
+     "to": "Ngourti",
+     "km": "497"
+    },
+    {
+     "stage": "9",
+     "date": "4 janvier",
+     "from": "Ngourti",
+     "to": "Yamena",
+     "km": "647"
+    },
+    {
+     "stage": "10",
+     "date": "5 janvier",
+     "from": "Yamena",
+     "to": "Nguigmi",
+     "km": "483"
+    },
+    {
+     "stage": "11",
+     "date": "6 de enero",
+     "from": "Nguigmi",
+     "to": "Agadez",
+     "km": "780"
+    },
+    {
+     "rest_or_transfer": " 7 janvier Jour de repos  "
+    },
+    {
+     "stage": "12",
+     "date": "8 janvier",
+     "from": "Agadez",
+     "to": "Tahoua",
+     "km": "483"
+    },
+    {
+     "stage": "13",
+     "date": "9 janvier",
+     "from": "Tahoua",
+     "to": "Niamey",
+     "km": "431"
+    },
+    {
+     "stage": "14",
+     "date": "10 janvier",
+     "from": "Niamey",
+     "to": "Gao",
+     "km": "638"
+    },
+    {
+     "stage": "15",
+     "date": "11 janvier",
+     "from": "Gao",
+     "to": "Tombouctou",
+     "km": "412"
+    },
+    {
+     "stage": "16",
+     "date": "12 janvier",
+     "from": "Tombouctou",
+     "to": "Néma",
+     "km": "674"
+    },
+    {
+     "stage": "17",
+     "date": "13 janvier",
+     "from": "Néma",
+     "to": "Tidjikja",
+     "km": "738"
+    },
+    {
+     "stage": "18",
+     "date": "14 janvier",
+     "from": "Tidjikja",
+     "to": "Kayes",
+     "km": "685"
+    },
+    {
+     "stage": "19",
+     "date": "15 janvier",
+     "from": "Kayes",
+     "to": "Saint-Louis",
+     "km": "838"
+    },
+    {
+     "stage": "20",
+     "date": "16 janvier",
+     "from": "Saint-Louis",
+     "to": "Dakar",
+     "km": "227"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 10611,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 23,
+   "stages": 20,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Ari Vatanen / Bruno Berglund",
+   "car": "Peugeot 405 T16",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Tripoli–Dakar",
+   "participants_text": "465 au départ"
+  },
+  "weather": null
+ },
+ "dakar-1991": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1991",
+    "lang": "fr",
+    "title": "Rallye Dakar 1991",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "старт дан в предыдущем году: 1990-12-29"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Stéphane Peterhansel",
+    "car": "Yamaha YZE 750T",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Jacques Houssat / Thierry de Saulieu / Danilo Bottaro",
+    "car": "Perlini 105F",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Rallye Dakar 1991",
+   "ru": null,
+   "edition": "13e"
+  },
+  "date": {
+   "from": "1990-12-29",
+   "to": "1991-01-17"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "29 décembre",
+     "from": "Paris",
+     "to": "Clermont-Ferrand",
+     "km": null
+    },
+    {
+     "stage": "2",
+     "date": "30 de diciembre",
+     "from": "Clermont-Ferrand",
+     "to": "Marseille",
+     "km": null
+    },
+    {
+     "rest_or_transfer": " 31 décembre -; 1 janvier Transport vers l'Afrique  "
+    },
+    {
+     "stage": "3",
+     "date": "2 janvier",
+     "from": "Tripoli",
+     "to": "Ghadamès",
+     "km": "604"
+    },
+    {
+     "stage": "4",
+     "date": "3 janvier",
+     "from": "Ghadamès",
+     "to": "Idri",
+     "km": "594"
+    },
+    {
+     "stage": "5",
+     "date": "4 janvier",
+     "from": "Idri",
+     "to": "Ghat",
+     "km": "501"
+    },
+    {
+     "stage": "6",
+     "date": "5 janvier",
+     "from": "Ghat",
+     "to": "Tummu",
+     "km": "681"
+    },
+    {
+     "stage": "7",
+     "date": "6 janvier",
+     "from": "Tummu",
+     "to": "Dirkou",
+     "km": "601"
+    },
+    {
+     "stage": "8",
+     "date": "7 janvier",
+     "from": "Dirkou",
+     "to": "Gossololom",
+     "km": "350"
+    },
+    {
+     "stage": "9",
+     "date": "8 janvier",
+     "from": "Gossololom",
+     "to": "Agadez",
+     "km": "490"
+    },
+    {
+     "rest_or_transfer": " 9 janvier Jour de repos  "
+    },
+    {
+     "stage": "10",
+     "date": "10 janvier",
+     "from": "Agadez",
+     "to": "Tillia",
+     "km": "516"
+    },
+    {
+     "stage": "11",
+     "date": "11 janvier",
+     "from": "Tillia",
+     "to": "Gao",
+     "km": "630"
+    },
+    {
+     "stage": "12",
+     "date": "12 janvier",
+     "from": "Gao",
+     "to": "Tombouctou",
+     "km": "410"
+    },
+    {
+     "stage": "13",
+     "date": "13 janvier",
+     "from": "Tombouctou",
+     "to": "Néma",
+     "km": "672"
+    },
+    {
+     "stage": "14",
+     "date": "14 janvier",
+     "from": "Néma",
+     "to": "Tichitt",
+     "km": "482"
+    },
+    {
+     "stage": "15",
+     "date": "15 janvier",
+     "from": "Tichitt",
+     "to": "Kiffa",
+     "km": "532"
+    },
+    {
+     "stage": "16",
+     "date": "16 janvier",
+     "from": "Kiffa",
+     "to": "Tambacounda",
+     "km": "572"
+    },
+    {
+     "stage": "17",
+     "date": "17 janvier",
+     "from": "Tambacounda",
+     "to": "Dakar",
+     "km": "536"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 8171,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 20,
+   "stages": 17,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Ari Vatanen / Bruno Berglund",
+   "car": "Citroën ZX",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Tripoli–Dakar",
+   "participants_text": "406 au départ"
+  },
+  "weather": null
+ },
+ "dakar-1992": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1992",
+    "lang": "fr",
+    "title": "Rallye Dakar 1992",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "старт дан в предыдущем году: 1991-12-25",
+   "в игре «Париж — Дакар», в 1992 году старт — Rouen, финиш — Le Cap"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Stéphane Peterhansel",
+    "car": "Yamaha YZE 850T",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Francesco Perlini / Giorgio Albiero / Claudio Vinante",
+    "car": "Perlini 105F",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "map": "File:Paris-Sirte-Cape Town 1992 Official Route Map.jpg",
+  "name": {
+   "orig": "Rallye Dakar 1992",
+   "ru": null,
+   "edition": "14e"
+  },
+  "date": {
+   "from": "1991-12-25",
+   "to": "1992-01-16"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "24 décembre",
+     "from": "Rouen",
+     "to": "Paris",
+     "km": "130 km"
+    },
+    {
+     "stage": "2",
+     "date": "25 décembre",
+     "from": "Paris",
+     "to": "Sète",
+     "km": "820 km"
+    },
+    {
+     "stage": "3",
+     "date": "26 décembre",
+     "from": "Misrata",
+     "to": "Syrte",
+     "km": "653 km"
+    },
+    {
+     "stage": "4",
+     "date": "27 décembre",
+     "from": "Syrte",
+     "to": "Sebha",
+     "km": "375 km"
+    },
+    {
+     "stage": "5",
+     "date": "28 décembre",
+     "from": "Sebha",
+     "to": "Waw al-Kabir",
+     "km": "546 km"
+    },
+    {
+     "stage": "6",
+     "date": "29 décembre",
+     "from": "Waw al-Kabir",
+     "to": "Tummo",
+     "km": "520 km"
+    },
+    {
+     "stage": "7",
+     "date": "30 décembre",
+     "from": "Tummo",
+     "to": "Dirkou",
+     "km": "738 km"
+    },
+    {
+     "stage": "8",
+     "date": "31 décembre",
+     "from": "Dirkou",
+     "to": "N’Guigmi",
+     "km": "601 km"
+    },
+    {
+     "stage": "9",
+     "date": "1e janvier",
+     "from": "N’Guigmi",
+     "to": "N'Djaména",
+     "km": "438 km"
+    },
+    {
+     "stage": "10",
+     "date": "2 janvier",
+     "from": "N'Djaména",
+     "to": "Sarh",
+     "km": "695 km"
+    },
+    {
+     "stage": "11",
+     "date": "3 janvier",
+     "from": "Sarh",
+     "to": "Bouar",
+     "km": "663 km"
+    },
+    {
+     "stage": "12",
+     "date": "4 janvier",
+     "from": "Bouar",
+     "to": "Yaoundé",
+     "km": "660 km"
+    },
+    {
+     "stage": "13",
+     "date": "5 janvier",
+     "from": "Yaoundé",
+     "to": "Oyem",
+     "km": "400 km"
+    },
+    {
+     "stage": "14",
+     "date": "6 janvier",
+     "from": "Oyem",
+     "to": "Franceville",
+     "km": "793 km"
+    },
+    {
+     "stage": "15",
+     "date": "7 janvier",
+     "from": "Franceville",
+     "to": "Pointe-Noire",
+     "km": "677 km"
+    },
+    {
+     "rest_or_transfer": " 8 janvier Journée de repos"
+    },
+    {
+     "rest_or_transfer": " 9 janvier Journée de repos"
+    },
+    {
+     "stage": "16",
+     "date": "10 janvier",
+     "from": "Lobito",
+     "to": "Namibe",
+     "km": "500 km"
+    },
+    {
+     "stage": "17",
+     "date": "11 janvier",
+     "from": "Namibe",
+     "to": "Ruacana",
+     "km": "517 km"
+    },
+    {
+     "stage": "18",
+     "date": "12 janvier",
+     "from": "Ruacana",
+     "to": "Grootfontein",
+     "km": "600 km"
+    },
+    {
+     "stage": "19",
+     "date": "13 janvier",
+     "from": "Grootfontein",
+     "to": "Gobabis",
+     "km": "450 km"
+    },
+    {
+     "stage": "20",
+     "date": "14 janvier",
+     "from": "Gobabis",
+     "to": "Keetmanshoop",
+     "km": "600 km"
+    },
+    {
+     "stage": "21",
+     "date": "15 janvier",
+     "from": "Keetmanshoop",
+     "to": "Springbok",
+     "km": "450 km"
+    },
+    {
+     "stage": "22",
+     "date": "16 janvier",
+     "from": "Springbok",
+     "to": "Le Cap",
+     "km": "611 km"
+    }
+   ],
+   "start": "Rouen",
+   "finish": "Le Cap",
+   "sum_of_listed_stage_km": 12437,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 23,
+   "stages": 22,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Hubert Auriol / Philippe Monnet",
+   "car": "Mitsubishi Pajero Evolution",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Sirte–Cape Town",
+   "participants_text": "332",
+   "cars_note": "thumb|Voitures participant au rallye lors de l'étape de Paris."
+  },
+  "weather": null
+ },
+ "dakar-1993": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1993",
+    "lang": "fr",
+    "title": "Rallye Dakar 1993",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Stéphane Peterhansel",
+    "car": "Yamaha YZE 850T",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Francesco Perlini / Giorgio Albiero / Claudio Vinante",
+    "car": "Perlini 105F",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Rallye Dakar 1993",
+   "ru": null,
+   "edition": "15e"
+  },
+  "date": {
+   "from": "1993-01-01",
+   "to": "1993-01-16"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1 janvier",
+     "from": "Paris",
+     "to": "Chailley",
+     "km": null
+    },
+    {
+     "rest_or_transfer": " 2 janvier -; 3 janvier Transfert en Afrique  "
+    },
+    {
+     "stage": "2",
+     "date": "4 janvier",
+     "from": "Tanger",
+     "to": "Fès",
+     "km": "295"
+    },
+    {
+     "stage": "3",
+     "date": "5 janvier",
+     "from": "Fès",
+     "to": "Beni Ounif",
+     "km": "761"
+    },
+    {
+     "stage": "4",
+     "date": "6 janvier",
+     "from": "Beni Ounif",
+     "to": "El Golea",
+     "km": "550"
+    },
+    {
+     "stage": "5",
+     "date": "7 janvier",
+     "from": "El Golea",
+     "to": "Bordj Omar Driss",
+     "km": "653"
+    },
+    {
+     "stage": "6",
+     "date": "8 janvier",
+     "from": "Bordj Omar Driss",
+     "to": "Tamanrasset",
+     "km": "570"
+    },
+    {
+     "stage": "7",
+     "date": "9 janvier",
+     "from": "Tamanrasset",
+     "to": "Adrar",
+     "km": "801"
+    },
+    {
+     "rest_or_transfer": " 10 janvier Jour de repos  "
+    },
+    {
+     "stage": "8",
+     "date": "11 janvier",
+     "from": "Adrar",
+     "to": "Chenachène",
+     "km": "626"
+    },
+    {
+     "stage": "9",
+     "date": "12 janvier",
+     "from": "Chenachène",
+     "to": "Bir Amrane",
+     "km": "650"
+    },
+    {
+     "stage": "10",
+     "date": "13 janvier",
+     "from": "Bir Amrane",
+     "to": "Atar",
+     "km": null
+    },
+    {
+     "stage": "11",
+     "date": "14 janvier",
+     "from": "Atar",
+     "to": "Atar",
+     "km": "224"
+    },
+    {
+     "stage": "12",
+     "date": "15 janvier",
+     "from": "Atar",
+     "to": "Nouakchott",
+     "km": "533"
+    },
+    {
+     "stage": "13",
+     "date": "16 janvier",
+     "from": "Nouakchott",
+     "to": "Dakar",
+     "km": "517"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 6180,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 16,
+   "stages": 13,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Bruno Saby / Dominique Serieys",
+   "car": "Mitsubishi Pajero Evolution",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Dakar",
+   "participants_text": "153"
+  },
+  "weather": null
+ },
+ "dakar-1994": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1994",
+    "lang": "fr",
+    "title": "Rallye Dakar 1994",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "route": "S2",
+   "schedule": "S2",
+   "date": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "старт дан в предыдущем году: 1993-12-29",
+   "в игре «Париж — Дакар», в 1994 году финиш — Parc Disneyland"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Edi Orioli",
+    "car": "Cagiva Elefant",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Karel Loprais / Radomir Stachura / Josef Kalina",
+    "car": "Tatra 815",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Paris-Dakar-Paris 1994",
+   "ru": null,
+   "edition": "16e"
+  },
+  "date": {
+   "from": "1993-12-29",
+   "to": "1994-01-16",
+   "note": "по датам первого и последнего этапов в таблице"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "29 décembre",
+     "from": "Paris",
+     "to": "Paris",
+     "km": null
+    },
+    {
+     "stage": "2",
+     "date": "30 décembre",
+     "from": "Bordeaux",
+     "to": "Granada",
+     "km": null
+    },
+    {
+     "stage": "3",
+     "date": "31 décembre",
+     "from": "Granada",
+     "to": "Rabat",
+     "km": "615"
+    },
+    {
+     "stage": "4",
+     "date": "1 janvier",
+     "from": "Rabat",
+     "to": "Agadir",
+     "km": "655"
+    },
+    {
+     "stage": "5",
+     "date": "2 janvier",
+     "from": "Agadir",
+     "to": "Tan-Tan",
+     "km": "558"
+    },
+    {
+     "stage": "6",
+     "date": "3 janvier",
+     "from": "Tan-Tan",
+     "to": "Villa Cisneros; Sahara Occidental",
+     "km": "953"
+    },
+    {
+     "stage": "7",
+     "date": "4 janvier",
+     "from": "Villa Cisneros; Sahara Occidental",
+     "to": "Nouadhibou",
+     "km": "570"
+    },
+    {
+     "stage": "8",
+     "date": "5 janvier",
+     "from": "Nouadhibou",
+     "to": "Nouakchott",
+     "km": "485"
+    },
+    {
+     "stage": "9",
+     "date": "6 janvier",
+     "from": "Nouakchott",
+     "to": "Dakar",
+     "km": "476"
+    },
+    {
+     "rest_or_transfer": " 7 janvier Jour de repos  "
+    },
+    {
+     "stage": "10",
+     "date": "8 janvier",
+     "from": "Dakar",
+     "to": "Boutilimit",
+     "km": "566"
+    },
+    {
+     "stage": "11",
+     "date": "9 janvier",
+     "from": "Boutilimit",
+     "to": "Atar",
+     "km": "491"
+    },
+    {
+     "stage": "12",
+     "date": "10 janvier",
+     "from": "Atar",
+     "to": "Nouadhibou",
+     "km": "680"
+    },
+    {
+     "stage": "13",
+     "date": "11 janvier",
+     "from": "Nouadhibou",
+     "to": "Bir Anzarane",
+     "km": null
+    },
+    {
+     "stage": "14",
+     "date": "12 janvier",
+     "from": "Bir Anzarane",
+     "to": "Tan-Tan",
+     "km": "702"
+    },
+    {
+     "stage": "15",
+     "date": "13 janvier",
+     "from": "Tan-Tan",
+     "to": "Ouarzazate",
+     "km": null
+    },
+    {
+     "stage": "16",
+     "date": "14 janvier",
+     "from": "Ouarzazate",
+     "to": "Melilla",
+     "km": "913"
+    },
+    {
+     "stage": "17",
+     "date": "15 janvier",
+     "from": "Motril",
+     "to": "Château Lastours",
+     "km": "1230"
+    },
+    {
+     "stage": "18",
+     "date": "16 janvier",
+     "from": "Château Lastours",
+     "to": "Parc Disneyland",
+     "km": null
+    }
+   ],
+   "start": "Paris",
+   "finish": "Parc Disneyland",
+   "sum_of_listed_stage_km": 8894,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 19,
+   "stages": 18,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Pierre Lartigue / Michel Périn",
+   "car": "Citroën ZX",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Dakar–Paris",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Pierre Lartigue",
+     "car": "Citroën ZX Rallye-raid"
+    },
+    {
+     "pos": 2,
+     "crew": "Hubert Auriol",
+     "car": "Citroën ZX Rallye-raid"
+    },
+    {
+     "pos": 3,
+     "crew": "Philippe Wambergue",
+     "car": "Buggy Bourgoin"
+    },
+    {
+     "pos": 4,
+     "crew": "Hiroshi Masuoka",
+     "car": "Mitsubishi Pajero"
+    },
+    {
+     "pos": 5,
+     "crew": "Francesco Germanetti",
+     "car": "Nissan Terrano"
+    },
+    {
+     "pos": 6,
+     "crew": "Jérôme Rivière",
+     "car": "Buggy Bourgoin"
+    },
+    {
+     "pos": 7,
+     "crew": "Giacomo Vismara",
+     "car": "SsangYong Korando"
+    },
+    {
+     "pos": 8,
+     "crew": "Ramón Dalmau",
+     "car": "Mercedes"
+    },
+    {
+     "pos": 9,
+     "crew": "Bob Ten Harkel",
+     "car": "Mitsubishi Pajero"
+    },
+    {
+     "pos": 10,
+     "crew": "Jean-Claude van Cauwenberge",
+     "car": "Toyota"
+    }
+   ],
+   "cars_note": "57 autos à l'arrivée sur 96 inscrites."
+  },
+  "weather": null
+ },
+ "dakar-1995": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1995",
+    "lang": "fr",
+    "title": "Rallye Dakar 1995",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "route": "S2",
+   "schedule": "S2",
+   "date": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре «Париж — Дакар», в 1995 году старт — Grenade, финиш — Dakar"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Stéphane Peterhansel",
+    "car": "Yamaha XTR850R",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Karel Loprais / Radomir Stachura / Tomas Tomecek",
+    "car": "Tatra 815",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Rallye Dakar 1995",
+   "ru": null,
+   "edition": "18e"
+  },
+  "date": {
+   "from": "1995-01-01",
+   "to": "1995-01-15",
+   "note": "по датам первого и последнего этапов в таблице"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1 janvier",
+     "from": "Grenade",
+     "to": "Motril",
+     "km": "275"
+    },
+    {
+     "stage": "2",
+     "date": "2 janvier",
+     "from": "Nador",
+     "to": "Er Rachidia",
+     "km": "619"
+    },
+    {
+     "stage": "3",
+     "date": "3 janvier",
+     "from": "Er Rachidia",
+     "to": "Ouarzazate",
+     "km": "574"
+    },
+    {
+     "stage": "4",
+     "date": "4 janvier",
+     "from": "Ouarzazate",
+     "to": "Goulimine",
+     "km": "646"
+    },
+    {
+     "stage": "5",
+     "date": "5 janvier",
+     "from": "Goulimine",
+     "to": "Smara; Sahara Occidental",
+     "km": "486"
+    },
+    {
+     "stage": "6",
+     "date": "6 janvier",
+     "from": "Smara; Sahara Occidental",
+     "to": "Aousserd; Sahara Occidental",
+     "km": "585"
+    },
+    {
+     "stage": "7",
+     "date": "7 janvier",
+     "from": "Aousserd; Sahara Occidental",
+     "to": "Zouerate",
+     "km": "628"
+    },
+    {
+     "rest_or_transfer": " 8 janvier Jour de repos  "
+    },
+    {
+     "stage": "8",
+     "date": "9 janvier",
+     "from": "Zouerate",
+     "to": "Chinguetti",
+     "km": "514"
+    },
+    {
+     "stage": "9",
+     "date": "10 janvier",
+     "from": "Chinguetti",
+     "to": "Tidjikja",
+     "km": "348"
+    },
+    {
+     "stage": "10",
+     "date": "11 janvier",
+     "from": "Tidjikja",
+     "to": "Aïoun El Atrouss",
+     "km": "429"
+    },
+    {
+     "stage": "11",
+     "date": "12 janvier",
+     "from": "Aïoun El Atrouss",
+     "to": "Bakel",
+     "km": null
+    },
+    {
+     "stage": "12",
+     "date": "13 janvier",
+     "from": "Bakel",
+     "to": "Labé",
+     "km": "632"
+    },
+    {
+     "stage": "13",
+     "date": "14 janvier",
+     "from": "Labé",
+     "to": "Tambacounda",
+     "km": "820"
+    },
+    {
+     "stage": "14",
+     "date": "15 janvier",
+     "from": "Tambacounda",
+     "to": "Dakar",
+     "km": "565"
+    }
+   ],
+   "start": "Grenade",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 7121,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 15,
+   "stages": 14,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Pierre Lartigue / Michel Périn",
+   "car": "Citroën ZX",
+   "time": null,
+   "avg_kmh": null,
+   "starters": 86,
+   "classified": 58,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Granada–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Pierre Lartigue / Michel Périn",
+     "car": null
+    },
+    {
+     "pos": 2,
+     "crew": "Bruno Saby / Dominique Serieys",
+     "car": null
+    },
+    {
+     "pos": 3,
+     "crew": "Kenjirō Shinozuka / - Henri Magne",
+     "car": null
+    },
+    {
+     "pos": 4,
+     "crew": "Jean-Pierre Fontenay / Bruno Musmarra",
+     "car": null
+    },
+    {
+     "pos": 5,
+     "crew": "Timo Salonen / Fred Gallagher",
+     "car": null
+    },
+    {
+     "pos": 6,
+     "crew": "Duarte Guedes / Jacky Dubois",
+     "car": null
+    },
+    {
+     "pos": 7,
+     "crew": "Thierry De Lavergne / Luis Arguelles",
+     "car": null
+    },
+    {
+     "pos": 8,
+     "crew": "Giacomo Vismara",
+     "car": null
+    },
+    {
+     "pos": 9,
+     "crew": "Siriwattanakun Pornsawan / Tull Suwannakit",
+     "car": null
+    },
+    {
+     "pos": 10,
+     "crew": "Hiroshi Masuoka / Andreas Schulz",
+     "car": null
+    }
+   ],
+   "cars_note": "58 des 86 voitures inscrites ont terminé la course.",
+   "starters_note": "только автомобили"
+  },
+  "weather": null
+ },
+ "dakar-1996": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1996",
+    "lang": "fr",
+    "title": "Rallye Dakar 1996",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "старт дан в предыдущем году: 1995-12-29",
+   "в игре «Париж — Дакар», в 1996 году старт — Granada, финиш — Dakar"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Edi Orioli",
+    "car": "Yamaha XTR850R",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Viktor Moskovskikh / Anatoli Kouzmine / Nail Bagavetdinov",
+    "car": "Kamaz 49252",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Rallye Dakar 1996",
+   "ru": null,
+   "edition": "18e"
+  },
+  "date": {
+   "from": "1995-12-29",
+   "to": "1996-01-14"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "P",
+     "date": "29 décembre",
+     "from": "Granada",
+     "to": "0.3",
+     "km": "J. Arcarons",
+     "more": [
+      "K. Shinozuka"
+     ]
+    },
+    {
+     "stage": "1",
+     "date": "30 décembre",
+     "from": "Granada",
+     "to": "Malaga",
+     "km": "4",
+     "more": [
+      "K. Tiainen",
+      "B. Saby"
+     ]
+    },
+    {
+     "stage": "2",
+     "date": "31 décembre",
+     "from": "Nador",
+     "to": "Oujda",
+     "km": "149",
+     "more": [
+      "H. Kinigadner",
+      "A. Vatanen"
+     ]
+    },
+    {
+     "stage": "3",
+     "date": "1e janvier",
+     "from": "Oujda",
+     "to": "Er-Rachidia",
+     "km": "328",
+     "more": [
+      "S. Peterhansel",
+      "A. Vatanen"
+     ]
+    },
+    {
+     "stage": "4",
+     "date": "2 janvier",
+     "from": "Er-Rachidia",
+     "to": "Fam El Hisn",
+     "km": "540",
+     "more": [
+      "S. Peterhansel",
+      "P. Wambergue"
+     ]
+    },
+    {
+     "stage": "5",
+     "date": "3 janvier",
+     "from": "Fam El Hisn",
+     "to": "Smara",
+     "km": "474",
+     "more": [
+      "S. Peterhansel",
+      "P. Lartigue"
+     ]
+    },
+    {
+     "stage": "6",
+     "date": "4 janvier",
+     "from": "Smara",
+     "to": "Zouerat",
+     "km": "603",
+     "more": [
+      "E. Orioli",
+      "J-P. Fontenay"
+     ]
+    },
+    {
+     "stage": "7",
+     "date": "5 Janvier",
+     "from": "Zouerat",
+     "to": "Atar",
+     "km": "365",
+     "more": [
+      "T. Magnaldi",
+      "A. Vatanen"
+     ]
+    },
+    {
+     "stage": "8",
+     "date": "6 janvier",
+     "from": "Atar",
+     "to": "Zouerat",
+     "km": "511",
+     "more": [
+      "F. Meoni",
+      "H. Masuoka"
+     ]
+    },
+    {
+     "stage": null,
+     "date": "7 janvier",
+     "from": "Zouerat",
+     "to": "Jour de pause",
+     "km": null
+    },
+    {
+     "stage": "9",
+     "date": "8 janvier",
+     "from": "Zouerat",
+     "to": "El Mreiti",
+     "km": "629",
+     "more": [
+      "J. Arcarons",
+      "P. Wambergue"
+     ]
+    },
+    {
+     "stage": "10",
+     "date": "9 janvier",
+     "from": "El Mreiti",
+     "to": "Tichit",
+     "km": "632",
+     "more": [
+      "D. Trolli",
+      "A. Vatanen"
+     ]
+    },
+    {
+     "stage": "11",
+     "date": "10 janvier",
+     "from": "Tichit",
+     "to": "Kiffa",
+     "km": "530",
+     "more": [
+      "E. Orioli",
+      "J-P. Fontenay"
+     ]
+    },
+    {
+     "stage": "12",
+     "date": "11 janvier",
+     "from": "Kiffa",
+     "to": "Kayes",
+     "km": "275",
+     "more": [
+      "D. Trolli",
+      "P. Wambergue"
+     ]
+    },
+    {
+     "stage": "13",
+     "date": "12 janvier",
+     "from": "Kayes",
+     "to": "Labe",
+     "km": "516",
+     "more": [
+      "F. Meoni",
+      "A. Vatanen"
+     ]
+    },
+    {
+     "stage": "14",
+     "date": "13 janvier",
+     "from": "Labe",
+     "to": "Tambacounda",
+     "km": "620",
+     "more": [
+      "F. Meoni",
+      "A. Vatanen"
+     ]
+    },
+    {
+     "stage": "15",
+     "date": "14 janvier",
+     "from": "Tambacounda",
+     "to": "Dakar",
+     "km": "20",
+     "more": [
+      "J. Arcarons",
+      "A. Vatanen"
+     ]
+    }
+   ],
+   "start": "Granada",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 6196,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 17,
+   "stages": 17,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Pierre Lartigue / Michel Périn",
+   "car": "Citroën ZX",
+   "time": "65:44:38",
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Granada–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Pierre Lartigue",
+     "car": "Citroën",
+     "time": "65:44:38"
+    },
+    {
+     "pos": 2,
+     "crew": "Philippe Wambergue",
+     "car": "Citroën",
+     "time": "+1:11:54"
+    },
+    {
+     "pos": 3,
+     "crew": "Jean-Pierre Fontenay",
+     "car": "Mitsubishi",
+     "time": "+1:42:13"
+    },
+    {
+     "pos": 4,
+     "crew": "Ari Vatanen",
+     "car": "Citroën",
+     "time": "+1:49:53"
+    },
+    {
+     "pos": 5,
+     "crew": "Salvador Servià",
+     "car": "Citroën",
+     "time": "+3:16:45"
+    },
+    {
+     "pos": 6,
+     "crew": "Hiroshi Masuoka",
+     "car": "Mitsubishi",
+     "time": "+6:26:20"
+    },
+    {
+     "pos": 7,
+     "crew": "Bruno Saby",
+     "car": "Mitsubishi",
+     "time": "+11:06:06"
+    },
+    {
+     "pos": 8,
+     "crew": "Giacomo Vismara",
+     "car": "Ssangyong",
+     "time": "+20:22:40"
+    },
+    {
+     "pos": 9,
+     "crew": "Thierry De Lavergne",
+     "car": "Nissan",
+     "time": "+21:17:09"
+    },
+    {
+     "pos": 10,
+     "crew": "Jean-Pierre Strugo",
+     "car": "Mitsubishi",
+     "time": "+23:38:51"
+    }
+   ]
+  },
+  "weather": null
+ },
+ "dakar-1997": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1997",
+    "lang": "fr",
+    "title": "Rallye Dakar 1997",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "в игре «Париж — Дакар», в 1997 году старт — Dakar, финиш — Dakar"
+  ],
+  "held": true,
+  "conflict": [
+   "победитель (авто): S1 Kenjiro Shinozuka / Henri Magne, S2 205"
+  ],
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Stéphane Peterhansel",
+    "car": "Yamaha XTR850R",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Peter Reif / Johann Deinhofer",
+    "car": "Hino Ranger",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Rallye Dakar 1997",
+   "ru": null,
+   "edition": "19e"
+  },
+  "date": {
+   "from": "1997-01-04",
+   "to": "1997-01-19"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "4 janvier",
+     "from": "Dakar",
+     "to": "Tambacounda",
+     "km": "587",
+     "more": [
+      "S. Peterhansel",
+      "J-P. Fontenay",
+      "E. Pelichet"
+     ]
+    },
+    {
+     "stage": "2",
+     "date": "5 janvier",
+     "from": "Tambacounda",
+     "to": "Kayes",
+     "km": "594",
+     "more": [
+      "S. Peterhansel",
+      "J-L. Schlesser",
+      "P. Reif"
+     ]
+    },
+    {
+     "stage": "3",
+     "date": "6 janvier",
+     "from": "Kayes",
+     "to": "Nara",
+     "km": "592",
+     "more": [
+      "S. Peterhansel",
+      "K. Shinozuka",
+      "P. Reif"
+     ]
+    },
+    {
+     "stage": "4",
+     "date": "7 janvier",
+     "from": "Nara",
+     "to": "Tombouctou",
+     "km": "658",
+     "more": [
+      "S. Peterhansel",
+      "B. Saby",
+      "M. Korený"
+     ]
+    },
+    {
+     "stage": "5",
+     "date": "8 janvier",
+     "from": "Tombouctou",
+     "to": "Gao",
+     "km": "482",
+     "more": [
+      "T. Magnaldi",
+      "J-P. Fontenay",
+      "P. Reif"
+     ]
+    },
+    {
+     "stage": "6",
+     "date": "9 janvier",
+     "from": "Gao",
+     "to": "Ménaka",
+     "km": "332",
+     "more": [
+      "S. Peterhansel",
+      "K. Shinozuka",
+      "B. Sklenovský"
+     ]
+    },
+    {
+     "stage": "7",
+     "date": "10 janvier",
+     "from": "Ménaka",
+     "to": "Tahoua",
+     "km": "396",
+     "more": [
+      "C. Sotelo",
+      "J-P. Fontenay",
+      "K. Loprais"
+     ]
+    },
+    {
+     "stage": "8",
+     "date": "11 janvier",
+     "from": "Tahoua",
+     "to": "Agadez",
+     "km": "820",
+     "more": [
+      "S. Peterhansel",
+      "K. Shinozuka",
+      "K. Loprais"
+     ]
+    },
+    {
+     "rest_or_transfer": " 12 janvier Agadez Jour de repos"
+    },
+    {
+     "stage": "9",
+     "date": "13 janvier",
+     "from": "Agadez",
+     "to": "Oclan",
+     "km": "460",
+     "more": [
+      "T. Magnaldi",
+      "J. Kleinschmidt",
+      "P. Reif"
+     ]
+    },
+    {
+     "stage": "10",
+     "date": "14 janvier",
+     "from": "Oclan",
+     "to": "Kidal",
+     "km": "537",
+     "more": [
+      "J. Arcarons",
+      "D. Guedes",
+      "P. Reif"
+     ]
+    },
+    {
+     "stage": "11",
+     "date": "15 janvier",
+     "from": "Kidal",
+     "to": "Tombouctou",
+     "km": "577",
+     "more": [
+      "J. Lewis",
+      "J-P. Strugo",
+      "P. Reif"
+     ]
+    },
+    {
+     "stage": "12",
+     "date": "16 janvier",
+     "from": "Tombouctou",
+     "to": "Néma",
+     "km": "588",
+     "more": [
+      "S. Peterhansel",
+      "J-P. Fontenay",
+      "P. Reif"
+     ]
+    },
+    {
+     "stage": "13",
+     "date": "17 janvier",
+     "from": "Néma",
+     "to": "Kiffa",
+     "km": "604",
+     "more": [
+      "É. Bernard",
+      "H. Masuoka",
+      "P. Reif"
+     ]
+    },
+    {
+     "stage": "14",
+     "date": "18 janvier",
+     "from": "Kiffa",
+     "to": "Saint-Louis",
+     "km": "751",
+     "more": [
+      "P. Marques",
+      "J-P. Fontenay",
+      "P. Reif"
+     ]
+    },
+    {
+     "stage": "15",
+     "date": "19 janvier",
+     "from": "Saint-Louis",
+     "to": "Dakar",
+     "km": "255",
+     "more": [
+      "J. Brucy",
+      "J. Kleinschmidt",
+      "J. Petit"
+     ]
+    }
+   ],
+   "start": "Dakar",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 8233,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 16,
+   "stages": 15,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Kenjiro Shinozuka / Henri Magne",
+   "car": "Mitsubishi Pajero Type 2",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Dakar–Agades–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "205",
+     "car": "Kenjiro Shinozuka"
+    },
+    {
+     "pos": 2,
+     "crew": "200",
+     "car": "Jean-Pierre Fontenay"
+    },
+    {
+     "pos": 3,
+     "crew": "202",
+     "car": "Bruno Saby"
+    },
+    {
+     "pos": 4,
+     "crew": "220",
+     "car": "Hiroshi Masuoka"
+    },
+    {
+     "pos": 5,
+     "crew": "206",
+     "car": "Jutta Kleinschmidt"
+    },
+    {
+     "pos": 6,
+     "crew": "204",
+     "car": "Salvador Servià"
+    },
+    {
+     "pos": 7,
+     "crew": "216",
+     "car": "Jean-Pierre Strugo"
+    },
+    {
+     "pos": 8,
+     "crew": "208",
+     "car": "Duarte Guedes"
+    },
+    {
+     "pos": 9,
+     "crew": "268",
+     "car": "Edoardo Argazzi"
+    },
+    {
+     "pos": 10,
+     "crew": "224",
+     "car": "Carlos Sousa"
+    }
+   ]
+  },
+  "weather": null
+ },
+ "dakar-1998": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1998",
+    "lang": "fr",
+    "title": "Rallye Dakar 1998",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1+S2",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Stéphane Peterhansel",
+    "car": "Yamaha XTR850R",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Karel Loprais / Radomir Stachura / Jan Cermak",
+    "car": "Tatra 815",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Rallye Dakar 1998",
+   "ru": null,
+   "edition": "20e"
+  },
+  "date": {
+   "from": "1998-01-01",
+   "to": "1998-01-18"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "1",
+     "date": "1 janvier",
+     "from": "Paris",
+     "to": "Narbonne",
+     "km": "937"
+    },
+    {
+     "stage": "2",
+     "date": "2 janvier",
+     "from": "Narbonne",
+     "to": "Grenade",
+     "km": "1182"
+    },
+    {
+     "stage": "3",
+     "date": "3 janvier",
+     "from": "Grenade",
+     "to": "Almería",
+     "km": "234"
+    },
+    {
+     "stage": "4",
+     "date": "4 janvier",
+     "from": "Nador",
+     "to": "Er Rachidia",
+     "km": "613"
+    },
+    {
+     "stage": "5",
+     "date": "5 janvier",
+     "from": "Er Rachidia",
+     "to": "Ouarzazate",
+     "km": "577"
+    },
+    {
+     "stage": "6",
+     "date": "6 janvier",
+     "from": "Ouarzazate",
+     "to": "Smara",
+     "km": "1050"
+    },
+    {
+     "stage": "7",
+     "date": "7 janvier",
+     "from": "Smara",
+     "to": "Zouerate",
+     "km": "614"
+    },
+    {
+     "stage": "8",
+     "date": "8 janvier",
+     "from": "Zouerate",
+     "to": "El Mreïti",
+     "km": "684"
+    },
+    {
+     "stage": "9",
+     "date": "9 janvier",
+     "from": "El Mreïti",
+     "to": "Taoudeni",
+     "km": "478"
+    },
+    {
+     "stage": "10",
+     "date": "10 janvier",
+     "from": "Taoudeni",
+     "to": "Gao",
+     "km": "918"
+    },
+    {
+     "rest_or_transfer": " 11 janvier Jour de repos"
+    },
+    {
+     "stage": "11",
+     "date": "12 janvier",
+     "from": "Gao",
+     "to": "Tombouctou",
+     "km": "420"
+    },
+    {
+     "stage": "12",
+     "date": "13 janvier",
+     "from": "Tombouctou",
+     "to": "Néma",
+     "km": "566"
+    },
+    {
+     "stage": "13",
+     "date": "14 janvier",
+     "from": "Néma",
+     "to": "Tidjikja",
+     "km": "749"
+    },
+    {
+     "stage": "14",
+     "date": "15 janvier",
+     "from": "Tidjikja",
+     "to": "Atar",
+     "km": "394"
+    },
+    {
+     "stage": "15",
+     "date": "16 janvier",
+     "from": "Atar",
+     "to": "Boutilimit",
+     "km": "490"
+    },
+    {
+     "stage": "16",
+     "date": "17 janvier",
+     "from": "Boutilimit",
+     "to": "Saint-Louis",
+     "km": "422"
+    },
+    {
+     "stage": "17",
+     "date": "18 janvier",
+     "from": "Saint-Louis",
+     "to": "Dakar",
+     "km": "265"
+    }
+   ],
+   "start": "Paris",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 10593,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 18,
+   "stages": 17,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Jean-Pierre Fontenay / Gilles Picard",
+   "car": "Mitsubishi Pajero Evolution",
+   "time": "65 h 25 min 58 s",
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Paris–Granada–Dakar",
+   "top_cars": [
+    {
+     "pos": 1,
+     "crew": "Jean-Pierre Fontenay",
+     "car": null,
+     "time": "65 h 25 min 58 s"
+    },
+    {
+     "pos": 2,
+     "crew": "Kenjiro Shinozuka",
+     "car": null,
+     "time": "+1 h 45 min 44 s"
+    },
+    {
+     "pos": 3,
+     "crew": "Bruno Saby",
+     "car": null,
+     "time": "+1 h 59 min 01 s"
+    },
+    {
+     "pos": 4,
+     "crew": "Hiroshi Masuoka",
+     "car": null,
+     "time": "+5 h 55 min 27 s"
+    },
+    {
+     "pos": 5,
+     "crew": "Jean-Louis Schlesser",
+     "car": null,
+     "time": "+8 h 10 min 39 s"
+    },
+    {
+     "pos": 6,
+     "crew": "Philippe Alliot",
+     "car": null,
+     "time": "+11 h 39 min 43 s"
+    },
+    {
+     "pos": 7,
+     "crew": "Dominique Housieaux",
+     "car": null,
+     "time": "+13 h 20 min 24 s"
+    },
+    {
+     "pos": 8,
+     "crew": "Thierry De Lavergne",
+     "car": null,
+     "time": "+13 h 52 min 15 s"
+    },
+    {
+     "pos": 9,
+     "crew": "Miguel Prieto",
+     "car": null,
+     "time": "+17 h 42 min 50 s"
+    },
+    {
+     "pos": 10,
+     "crew": "Bob Ten Harkel",
+     "car": null,
+     "time": "+23 h 28 min 05 s"
+    }
+   ]
+  },
+  "weather": null
+ },
+ "dakar-1999": {
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Dakar_Rally",
+    "lang": "en",
+    "title": "Dakar Rally",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://fr.wikipedia.org/wiki/Rallye_Dakar_1999",
+    "lang": "fr",
+    "title": "Rallye Dakar 1999",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "src": {
+   "held": "S1",
+   "result": "S1",
+   "date": "S2",
+   "route": "S2",
+   "schedule": "S2",
+   "rules": "S1"
+  },
+  "diff": [
+   "старт дан в предыдущем году: 1998-12-31",
+   "в игре «Париж — Дакар», в 1999 году старт — Grenade, финиш — Dakar"
+  ],
+  "held": true,
+  "prizes": [
+   {
+    "name": "зачёт мотоциклов",
+    "to": "Richard Sainct",
+    "car": "BMW F650RR",
+    "by": null,
+    "src": "S1"
+   },
+   {
+    "name": "зачёт грузовиков",
+    "to": "Karel Loprais / Radomir Stachura / Josef Kalina",
+    "car": "Tatra 815",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "name": {
+   "orig": "Rallye Dakar 1999",
+   "ru": null,
+   "edition": "21e"
+  },
+  "date": {
+   "from": "1998-12-31",
+   "to": "1999-01-17"
+  },
+  "venue": null,
+  "route": {
+   "stages": [
+    {
+     "stage": "Prologue",
+     "date": "31 décembre",
+     "from": "Grenade",
+     "to": "5 km",
+     "km": null
+    },
+    {
+     "stage": "1",
+     "date": "1 janvier",
+     "from": "Grenade",
+     "to": "Rabat",
+     "km": "5 km"
+    },
+    {
+     "stage": "2",
+     "date": "2 janvier",
+     "from": "Rabat",
+     "to": "Agadir",
+     "km": "100 km"
+    },
+    {
+     "stage": "3",
+     "date": "3 janvier",
+     "from": "Agadir",
+     "to": "Tan-Tan",
+     "km": "230 km"
+    },
+    {
+     "stage": "4",
+     "date": "4 janvier",
+     "from": "Tan-Tan",
+     "to": "Bir Moghrein",
+     "km": "451 km"
+    },
+    {
+     "stage": "5",
+     "date": "5 janvier",
+     "from": "Bir Moghrein",
+     "to": "Atar",
+     "km": "624 km"
+    },
+    {
+     "stage": "6",
+     "date": "6 janvier",
+     "from": "Atar",
+     "to": "Tidjikja",
+     "km": "458 km"
+    },
+    {
+     "stage": "7",
+     "date": "7 janvier",
+     "from": "Tidjikja",
+     "to": "Nioro",
+     "km": "434 km"
+    },
+    {
+     "stage": "8",
+     "date": "8 janvier",
+     "from": "Nioro",
+     "to": "Bobo Dioulasso",
+     "km": "434 km"
+    },
+    {
+     "rest_or_transfer": " 9 janvier Bobo Dioulasso Journée de repos"
+    },
+    {
+     "stage": "9",
+     "date": "10 janvier",
+     "from": "Bobo Dioulasso",
+     "to": "Mopti",
+     "km": "295 km"
+    },
+    {
+     "stage": "10",
+     "date": "11 janvier",
+     "from": "Mopti",
+     "to": "Tombouctou",
+     "km": "460 km"
+    },
+    {
+     "stage": "11",
+     "date": "12 janvier",
+     "from": "Tombouctou",
+     "to": "Néma",
+     "km": "539 km"
+    },
+    {
+     "stage": "12",
+     "date": "13 janvier",
+     "from": "Néma",
+     "to": "Tichitt",
+     "km": "490 km"
+    },
+    {
+     "stage": "13",
+     "date": "14 janvier",
+     "from": "Tichitt",
+     "to": "Atar",
+     "km": "579 km"
+    },
+    {
+     "stage": "14",
+     "date": "15 janvier",
+     "from": "Atar",
+     "to": "Nouakchott",
+     "km": "433 km"
+    },
+    {
+     "stage": "15",
+     "date": "16 janvier",
+     "from": "Nouakchott",
+     "to": "Saint-Louis",
+     "km": "151 km"
+    },
+    {
+     "stage": "16",
+     "date": "17 janvier",
+     "from": "Saint-Louis",
+     "to": "Dakar",
+     "km": "20 km"
+    }
+   ],
+   "start": "Grenade",
+   "finish": "Dakar",
+   "sum_of_listed_stage_km": 5703,
+   "total_km": null
+  },
+  "format": "rally-raid",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": 18,
+   "stages": 17,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": [
+    "автомобили",
+    "мотоциклы",
+    "грузовики"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null,
+   "winner_by_note": "раздельные зачёты автомобилей, мотоциклов и грузовиков (S1); паспорт — по зачёту автомобилей"
+  },
+  "result": {
+   "winner": "Jean-Louis Schlesser / Philippe Monnet",
+   "car": "Buggy Schlesser - Renault",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null,
+   "route_en": "Granada–Dakar",
+   "participants_text": "297"
+  },
+  "weather": null
+ }
+}

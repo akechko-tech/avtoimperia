@@ -1,0 +1,20 @@
+{
+ "en:New York International Auto Show": {
+  "url": "https://en.wikipedia.org/wiki/New_York_International_Auto_Show",
+  "lang": "en",
+  "title": "New York International Auto Show",
+  "fetched": "2026-12-11"
+ },
+ "de:New York International Auto Show": {
+  "url": "https://de.wikipedia.org/wiki/New_York_International_Auto_Show",
+  "lang": "de",
+  "title": "New York International Auto Show",
+  "fetched": "2026-12-11"
+ },
+ "en:Chicago Auto Show": {
+  "url": "https://en.wikipedia.org/wiki/Chicago_Auto_Show",
+  "lang": "en",
+  "title": "Chicago Auto Show",
+  "fetched": "2026-12-11"
+ }
+}

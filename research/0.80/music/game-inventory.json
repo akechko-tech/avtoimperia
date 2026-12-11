@@ -1,0 +1,2503 @@
+{
+"n_index": 326,
+"n_own": 32,
+"table": {
+"-|1840": 1,
+"-|1860": 2,
+"-|1870": 4,
+"-|1880": 4,
+"-|1890": 29,
+"-|1900": 33,
+"-|1910": 55,
+"-|1920": 49,
+"-|1930": 2,
+"-|1940": 2,
+"-|1950": 2,
+"-|1960": 4,
+"-|1970": 3,
+"-|1980": 3,
+"-|1990": 2,
+"cz|1900": 1,
+"cz|1930": 1,
+"de|1840": 5,
+"de|1850": 1,
+"de|1860": 7,
+"de|1880": 4,
+"de|1890": 1,
+"de|1900": 2,
+"de|1910": 3,
+"de|1920": 1,
+"de|1940": 1,
+"fr|1850": 2,
+"fr|1870": 2,
+"fr|1880": 2,
+"fr|1900": 5,
+"fr|1910": 2,
+"fr|1920": 1,
+"fr|1930": 2,
+"it|1820": 1,
+"it|1900": 7,
+"it|1910": 3,
+"jp|1900": 1,
+"ru|1840": 1,
+"ru|1870": 7,
+"ru|1880": 4,
+"ru|1890": 9,
+"ru|1900": 12,
+"ru|1910": 19,
+"ru|1920": 5,
+"ru|1930": 1,
+"se|1900": 1,
+"uk|1900": 3,
+"uk|1910": 7,
+"us|1910": 4,
+"us|1930": 1,
+"us|1940": 2
+},
+"files": [
+{
+"id": "stars_stripes",
+"c": "",
+"y": 1896,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa%27s_%22The_Stars_and_Stripes_Forever%22_-_United_States_Marine_Band_(2017).ogg",
+"cap": "Сауза. «Звёзды и полосы навсегда»"
+},
+{
+"id": "washington_post",
+"c": "",
+"y": 1889,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa%27s_%22The_Washington_Post%22_-_United_States_Marine_Band_(2017).mp3",
+"cap": "Сауза. «Вашингтон пост»"
+},
+{
+"id": "liberty_bell",
+"c": "",
+"y": 1893,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa_The_Liberty_Bell_United_States_Marine_Band.ogg",
+"cap": "Сауза. «Колокол свободы»"
+},
+{
+"id": "el_capitan",
+"c": "",
+"y": 1896,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa%27s_%22El_Capitan%22_-_United_States_Marine_Band_(2017).ogg",
+"cap": "Сауза. «Эль Капитан»"
+},
+{
+"id": "hands_sea",
+"c": "",
+"y": 1899,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa%27s_%22Hands_Across_The_Sea%22_-_United_States_Marine_Band_(2018).ogg",
+"cap": "Сауза. «Руки через океан»"
+},
+{
+"id": "fairest_fair",
+"c": "",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa_The_Fairest_of_the_Fair_United_States_Marine_Band.ogg",
+"cap": "Сауза. «Прекраснейшая на ярмарке»"
+},
+{
+"id": "minnesota",
+"c": "",
+"y": 1927,
+"page": "https://commons.wikimedia.org/wiki/File:The_Minnesota_March_by_John_Philip_Sousa_(1927)_performed_by_the_U.S._Marine_Band.ogg",
+"cap": "Сауза. «Миннесота»"
+},
+{
+"id": "gladiators",
+"c": "de",
+"y": 1897,
+"page": "https://commons.wikimedia.org/wiki/File:Julius_Fu%C4%8D%C3%ADk%27s_%22Entrance_of_the_Gladiators%22,_performed_by_the_United_States_Marine_Band.flac",
+"cap": "Фучик. «Выход гладиаторов»"
+},
+{
+"id": "florentiner",
+"c": "de",
+"y": 1907,
+"page": "https://commons.wikimedia.org/wiki/File:Florentiner_March_-_U.S._Air_Force_Band.ogg",
+"cap": "Фучик. «Флорентийский марш»"
+},
+{
+"id": "lassus",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:Lassus_Trombone_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "Филлмор. «Лассус-тромбон»"
+},
+{
+"id": "melody_shop",
+"c": "",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:The_Melody_Shop_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "Кинг. «Музыкальная лавка»"
+},
+{
+"id": "robinson",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Robinson%27s_Grand_Entry_March_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+"cap": "Кинг. «Большой выход Робинсона» (цирковой марш)"
+},
+{
+"id": "radetzky",
+"c": "de",
+"y": 1848,
+"page": "https://commons.wikimedia.org/wiki/File:STRAUSS_Radetzky_March_-_%22The_President%27s_Own%22_U.S._Marine_Band.opus",
+"cap": "Штраус. Марш Радецкого"
+},
+{
+"id": "genevieve",
+"c": "fr",
+"y": 1859,
+"page": "https://commons.wikimedia.org/wiki/File:Galop_from_Genevieve_de_Brabant_-_transcribed_by_J._R._Bourgeois_-_U.S._Marine_Band.ogg",
+"cap": "Оффенбах. Галоп из «Женевьевы Брабантской»"
+},
+{
+"id": "light_cavalry",
+"c": "de",
+"y": 1866,
+"page": "https://commons.wikimedia.org/wiki/File:Overture_to_Light_Cavalry_-_U.S._Marine_Band.ogg",
+"cap": "Зуппе. «Лёгкая кавалерия», увертюра"
+},
+{
+"id": "furiant",
+"c": "",
+"y": 1866,
+"page": "https://commons.wikimedia.org/wiki/File:Three_Dances_from_the_Bartered_Bride_-_II._Furiant_-_U.S._Marine_Band.ogg",
+"cap": "Сметана. Фуриант из «Проданной невесты»"
+},
+{
+"id": "polka_bride",
+"c": "",
+"y": 1866,
+"page": "https://commons.wikimedia.org/wiki/File:Three_Dances_from_the_Bartered_Bride_-_I._Polka_-_U.S._Marine_Band.ogg",
+"cap": "Сметана. Полька из «Проданной невесты»"
+},
+{
+"id": "bumblebee",
+"c": "ru",
+"y": 1900,
+"page": "https://commons.wikimedia.org/wiki/File:Flight_of_the_Bumblebee_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3",
+"cap": "Римский-Корсаков. «Полёт шмеля»"
+},
+{
+"id": "gypsy_baron",
+"c": "de",
+"y": 1885,
+"page": "https://commons.wikimedia.org/wiki/File:Overture_to_The_Gypsy_Baron_-_U.S._Marine_Band.ogg",
+"cap": "Штраус. «Цыганский барон», увертюра"
+},
+{
+"id": "marek_weber",
+"c": "de",
+"y": 1869,
+"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_Marek_Weber_and_his_Orchestra_-_Marek_Weber_-_Wein,_Weib_und_Gesang_,_Op._333_-_Johann_Strauss_II_-_Hmv-eh55-4-040558.flac",
+"cap": "Штраус. «Вино, женщины и песни» — оркестр Марека Вебера"
+},
+{
+"id": "maple_leaf",
+"c": "",
+"y": 1899,
+"page": "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+"cap": "Джоплин. «Рэг кленового листа»"
+},
+{
+"id": "sunflower",
+"c": "",
+"y": 1901,
+"page": "https://commons.wikimedia.org/wiki/File:%22Sunflower_Slow_Drag%22_performed_by_the_United_States_Marine_Band_in_May_1994.mp3",
+"cap": "Джоплин. «Подсолнух»"
+},
+{
+"id": "entertainer",
+"c": "",
+"y": 1902,
+"page": "https://commons.wikimedia.org/wiki/File:The_Entertainer_by_Kevin_MacLeod.ogg",
+"cap": "Джоплин. «Артист»"
+},
+{
+"id": "golliwog",
+"c": "fr",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:Debussy_-_Golliwog%27s_Cake_Walk_(Children%27s_Corner)_(Piano_Performance_by_eld%C3%BCendes%C3%BCarez).wav",
+"cap": "Дебюсси. «Кукольный кекуок»"
+},
+{
+"id": "panama",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Panama_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "Тайерс. «Панама»"
+},
+{
+"id": "clarinet_marmalade",
+"c": "",
+"y": 1918,
+"page": "https://commons.wikimedia.org/wiki/File:Clarinet_Marmalade_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "«Кларнетный мармелад» (диксиленд)"
+},
+{
+"id": "tiger_rag",
+"c": "",
+"y": 1917,
+"page": "https://commons.wikimedia.org/wiki/File:Tiger_Rag_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "«Тигровый рэг» (диксиленд)"
+},
+{
+"id": "after_gone",
+"c": "",
+"y": 1918,
+"page": "https://commons.wikimedia.org/wiki/File:After_You%27ve_Gone_-_U.S._Coast_Guard_Band.ogg",
+"cap": "«После того, как ты ушла» (диксиленд)"
+},
+{
+"id": "dada_strain",
+"c": "",
+"y": 1922,
+"page": "https://commons.wikimedia.org/wiki/File:That_Da-Da_Strain_-_Dixie_Players_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "«Та-да-мотив» (диксиленд)"
+},
+{
+"id": "rhapsody_blue",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:Paul_Whiteman_Concert_Orchestra_-_Rhapsody_in_Blue_Part_01.mp3",
+"cap": "Гершвин. «Рапсодия в стиле блюз» — оркестр Пола Уайтмена, 1924"
+},
+{
+"id": "adios_bsas",
+"c": "",
+"y": 1917,
+"page": "https://commons.wikimedia.org/wiki/File:Arolas-AdiosBsAs-(1917).ogg",
+"cap": "Ароляс. «Прощай, Буэнос-Айрес» — танго, запись 1917"
+},
+{
+"id": "san_lorenzo",
+"c": "",
+"y": 1902,
+"page": "https://commons.wikimedia.org/wiki/File:San_Lorenzo_-_U.S._Marine_Band.ogg",
+"cap": "Сильва. «Сан-Лоренсо» (аргентинский марш)"
+},
+{
+"id": "mercury",
+"c": "uk",
+"y": 1916,
+"page": "https://commons.wikimedia.org/wiki/File:Holst_The_Planets_Mercury.ogg",
+"cap": "Холст. «Меркурий» из «Планет»"
+},
+{
+"id": "guarany",
+"c": "",
+"y": 1870,
+"page": "https://commons.wikimedia.org/wiki/File:Overture_to_Il_Guarany_-_U.S._Marine_Band.ogg",
+"cap": "Гомес. «Гуарани», увертюра"
+},
+{
+"id": "mogul",
+"c": "uk",
+"y": 1912,
+"page": "https://commons.wikimedia.org/wiki/File:The_Crown_of_India_Suite,_5._March_of_the_Mogul_Emperors_-_U.S._Marine_Band.ogg",
+"cap": "Элгар. «Марш императоров Великих Моголов»"
+},
+{
+"id": "pomp",
+"c": "uk",
+"y": 1901,
+"page": "https://commons.wikimedia.org/wiki/File:ELGAR_Pomp_and_Circumstance_in_D,_Opus_39,_No._1_-_United_States_Marine_Band.mp3",
+"cap": "Элгар. «Торжественный и церемониальный марш» № 1"
+},
+{
+"id": "hungarian4",
+"c": "de",
+"y": 1869,
+"page": "https://commons.wikimedia.org/wiki/File:Hungarian_Dance_No._4_Brahms_US_Air_Force_Bands.ogg",
+"cap": "Брамс. Венгерский танец № 4"
+},
+{
+"id": "aase",
+"c": "",
+"y": 1875,
+"page": "https://commons.wikimedia.org/wiki/File:Peer_Gynt_Suite_No._1,_Op._46_-_II._Aase%27s_Death.ogg",
+"cap": "Григ. «Смерть Озе»"
+},
+{
+"id": "anitra",
+"c": "",
+"y": 1875,
+"page": "https://commons.wikimedia.org/wiki/File:Grieg,_Peer_Gynt_Suite_No._1,_Op._46_-_III._Anitra%27s_Dance.ogg",
+"cap": "Григ. «Танец Анитры»"
+},
+{
+"id": "brahms3",
+"c": "de",
+"y": 1883,
+"page": "https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._3_in_F_Major,_Op._90_-_III._Poco_allegretto.ogg",
+"cap": "Брамс. Симфония № 3, третья часть"
+},
+{
+"id": "dvorak9",
+"c": "",
+"y": 1893,
+"page": "https://commons.wikimedia.org/wiki/File:Anton%C3%ADn_Dvo%C5%99%C3%A1k_Symphony_no._9_1st_movement_excerpt.mp3",
+"cap": "Дворжак. Симфония «Из Нового Света»"
+},
+{
+"id": "gymnopedie",
+"c": "fr",
+"y": 1888,
+"page": "https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_No_1_performed_by_Michael_Laucke.flac",
+"cap": "Сати. Гимнопедия № 1"
+},
+{
+"id": "chopin_waltz",
+"c": "",
+"y": 1847,
+"page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._7_in_C-sharp_minor,_Op._64_No._2_(Olga_Gurevich).flac",
+"cap": "Шопен. Вальс до-диез минор"
+},
+{
+"id": "look_busy",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:Look_Busy_(ISRC_USUAN1100172).mp3",
+"cap": "Кевин Маклауд. «Делай вид, что занят» (в духе немого кино)"
+},
+{
+"id": "hand_trolley",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:Hand_Trolley_(ISRC_USUAN1100211).mp3",
+"cap": "Кевин Маклауд. «Дрезина» (в духе немого кино)"
+},
+{
+"id": "plucky_daisy",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:Plucky_Daisy_(ISRC_USUAN1100110).mp3",
+"cap": "Кевин Маклауд. «Отважная Дейзи» (в духе немого кино)"
+},
+{
+"id": "olde_timey",
+"c": "",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Olde_Timey_(ISRC_USUAN1100126).mp3",
+"cap": "Кевин Маклауд. «Старые добрые времена» (в духе немого кино)"
+},
+{
+"id": "keystone",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:Keystone_Deluge_(ISRC_USUAN1100434).mp3",
+"cap": "Кевин Маклауд. «Кистоунский потоп» (погоня немого кино)"
+},
+{
+"id": "semper_fidelis",
+"c": "",
+"y": 1888,
+"page": "https://commons.wikimedia.org/wiki/File:Semper_Fidelis_March_-_U.S._Navy_Band.ogg",
+"cap": "Сауза. «Всегда верен» (Semper Fidelis)"
+},
+{
+"id": "thunderer",
+"c": "",
+"y": 1889,
+"page": "https://commons.wikimedia.org/wiki/File:The_Thunderer_-_U.S._Army_Band.ogg",
+"cap": "Сауза. «Громовержец»"
+},
+{
+"id": "manhattan_1923",
+"c": "",
+"y": 1893,
+"page": "https://commons.wikimedia.org/wiki/File:Manhattan_Beach_march_(1923_sound_recording).mp3",
+"cap": "Сауза. «Манхэттен-Бич» — запись 1923 года"
+},
+{
+"id": "king_cotton",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa%27s_%22King_Cotton%22_-_United_States_Marine_Band_(2017).ogg",
+"cap": "Сауза. «Король Хлопок»"
+},
+{
+"id": "invincible_eagle",
+"c": "",
+"y": 1901,
+"page": "https://commons.wikimedia.org/wiki/File:The_Invincible_Eagle_-_U.S._Army_Band.ogg",
+"cap": "Сауза. «Непобедимый орёл»"
+},
+{
+"id": "national_emblem",
+"c": "",
+"y": 1906,
+"page": "https://commons.wikimedia.org/wiki/File:National_Emblem_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+"cap": "Бэгли. «Национальный герб»"
+},
+{
+"id": "gallant_seventh",
+"c": "",
+"y": 1922,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa%27s_%22The_Gallant_Seventh%22_-_United_States_Marine_Band_(2019).mp3",
+"cap": "Сауза. «Доблестный Седьмой»"
+},
+{
+"id": "grandioso",
+"c": "",
+"y": 1901,
+"page": "https://commons.wikimedia.org/wiki/File:March_Grandioso.ogg",
+"cap": "Зейц. «Марш грандиозо»"
+},
+{
+"id": "slavianka",
+"c": "ru",
+"y": 1912,
+"page": "https://commons.wikimedia.org/wiki/File:Farewell_of_Slavianka.ogg",
+"cap": "Агапкин. «Прощание славянки»"
+},
+{
+"id": "yankee_navy",
+"c": "",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:%22The_Glory_of_the_Yankee_Navy%22_performed_by_the_U.S._Navy_Band.oga",
+"cap": "Сауза. «Слава флота янки»"
+},
+{
+"id": "school_cadets",
+"c": "",
+"y": 1890,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa_The_High_School_Cadets_United_States_Marine_Band.ogg",
+"cap": "Сауза. «Кадеты»"
+},
+{
+"id": "imperial_edward",
+"c": "",
+"y": 1902,
+"page": "https://commons.wikimedia.org/wiki/File:%22Imperial_Edward%22_(1902)_by_John_Philip_Sousa,_performed_by_the_U.S._Marine_Band_directed_by_Col._Jason_K._Fettig.ogg",
+"cap": "Сауза. «Император Эдуард»"
+},
+{
+"id": "american_patrol",
+"c": "",
+"y": 1885,
+"page": "https://commons.wikimedia.org/wiki/File:American_Patrol_Meacham_United_States_Marine_Band.ogg",
+"cap": "Мичем. «Американский патруль»"
+},
+{
+"id": "notre_dame_1925",
+"c": "",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:Notre_Dame_Victory_March_(1925)_-_Victor_19932-A.oga",
+"cap": "«Марш победы Нотр-Дама» — запись 1925 года"
+},
+{
+"id": "circus_bee",
+"c": "",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:The_Circus_Bee.ogg",
+"cap": "Филлмор. «Цирковая пчела»"
+},
+{
+"id": "poet_peasant",
+"c": "de",
+"y": 1846,
+"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_Staatskapelle_Berlin_-_Dichter_und_Bauer_-_Ouverture_-_Part_2_-_Franz_von_Supp%C3%A9_-_Parlophon-p9213-20602.flac",
+"cap": "Зуппе. «Поэт и крестьянин» — Берлинская капелла"
+},
+{
+"id": "vienna_day",
+"c": "de",
+"y": 1844,
+"page": "https://commons.wikimedia.org/wiki/File:Morning,_Noon,_and_Night_in_Vienna_-_U.S._Marine_Band.ogg",
+"cap": "Зуппе. «Утро, день и вечер в Вене», финал"
+},
+{
+"id": "tritsch",
+"c": "de",
+"y": 1858,
+"page": "https://commons.wikimedia.org/wiki/File:7_-_Tritsch_Tratsch_Polka,_STRAUSS_(final)_(DKn2WcgTOo4).opus",
+"cap": "Штраус. Полька «Трич-трач»"
+},
+{
+"id": "thunder_polka",
+"c": "de",
+"y": 1868,
+"page": "https://commons.wikimedia.org/wiki/File:Johann_Strauss_II_-_Thunder_and_Lightning_Polka_Op.324.ogg",
+"cap": "Штраус. Полька «Гром и молния»"
+},
+{
+"id": "rixdorf_1914",
+"c": "de",
+"y": 1914,
+"page": "https://commons.wikimedia.org/wiki/File:Gustav_Sch%C3%B6nwald_-_Rixdorfer_Bauern-Polka_-_Homokord_1914_-_Eugen_Philippi.flac",
+"cap": "«Риксдорфская крестьянская полька» — запись 1914 года"
+},
+{
+"id": "post_horn",
+"c": "de",
+"y": 1844,
+"page": "https://commons.wikimedia.org/wiki/File:04-United_States_Navy_Band-Victory_at_Sea-New_Post_Horn_Galop.mp3",
+"cap": "Кёниг. «Галоп почтового рожка»"
+},
+{
+"id": "blue_danube",
+"c": "de",
+"y": 1866,
+"page": "https://commons.wikimedia.org/wiki/File:%22An_der_sch%C3%B6nen,_blauen_Donau%22_performed_by_the_U.S._Marine_Band.flac",
+"cap": "Штраус. «На прекрасном голубом Дунае»"
+},
+{
+"id": "kaiserwalzer",
+"c": "de",
+"y": 1889,
+"page": "https://commons.wikimedia.org/wiki/File:Strauss,_Kaiserwalzer.ogg",
+"cap": "Штраус. «Императорский вальс»"
+},
+{
+"id": "swan_waltz",
+"c": "ru",
+"y": 1876,
+"page": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_Swan_Lake_Op.20_No.2.Waltz.ogg",
+"cap": "Чайковский. Вальс из «Лебединого озера»"
+},
+{
+"id": "flowers_waltz",
+"c": "ru",
+"y": 1892,
+"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_National_Symphony_Orchestra_of_London_-_Stanford_Robinson,_conductor_-_The_Nutcracker_Suite,_Op._71_-_Waltz_of_the_Flowers_-_Tchaikovsky_-_Decca-k1144-ar9080.flac",
+"cap": "Чайковский. «Вальс цветов»"
+},
+{
+"id": "cancan",
+"c": "fr",
+"y": 1858,
+"page": "https://commons.wikimedia.org/wiki/File:Offenbach_-_Orpheus_in_the_Underworld_-_Overture,_Can_Can_section.ogg",
+"cap": "Оффенбах. Канкан из «Орфея в аду»"
+},
+{
+"id": "tell_finale",
+"c": "it",
+"y": 1829,
+"page": "https://commons.wikimedia.org/wiki/File:Gioachino_Rossini,_William_Tell_Overture_(military_band_version,_2000).ogg",
+"cap": "Россини. «Вильгельм Телль», финал увертюры"
+},
+{
+"id": "hungarian1",
+"c": "de",
+"y": 1869,
+"page": "https://commons.wikimedia.org/wiki/File:Hungarian_Dance_No._1_Brahms_US_Air_Force_Bands.ogg",
+"cap": "Брамс. Венгерский танец № 1"
+},
+{
+"id": "hd5_nikisch",
+"c": "de",
+"y": 1869,
+"page": "https://commons.wikimedia.org/wiki/File:Brahms_nikisch_hd5.ogg",
+"cap": "Брамс. Венгерский танец № 5 — дирижёр Артур Никиш"
+},
+{
+"id": "czardas",
+"c": "ru",
+"y": 1876,
+"page": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_Swan_Lake_Op.20_No.20._Hungarian_Dance-Czardas.ogg",
+"cap": "Чайковский. Чардаш из «Лебединого озера»"
+},
+{
+"id": "mountain_king",
+"c": "",
+"y": 1875,
+"page": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_IV._In_the_Hall_of_the_Mountain_King_(Musopen_Symphony).flac",
+"cap": "Григ. «В пещере горного короля»"
+},
+{
+"id": "steppes",
+"c": "ru",
+"y": 1880,
+"page": "https://commons.wikimedia.org/wiki/File:Borodin_-_In_the_Steppes_of_Central_Asia_(Musopen_Symphony).flac",
+"cap": "Бородин. «В Средней Азии»"
+},
+{
+"id": "danse_slave",
+"c": "fr",
+"y": 1887,
+"page": "https://commons.wikimedia.org/wiki/File:Danse_Slave_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+"cap": "Шабрие. «Славянский танец»"
+},
+{
+"id": "princesses",
+"c": "fr",
+"y": 1876,
+"page": "https://commons.wikimedia.org/wiki/File:Marches_des_Princesses_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+"cap": "Массне. «Марш принцесс»"
+},
+{
+"id": "jupiter",
+"c": "uk",
+"y": 1916,
+"page": "https://commons.wikimedia.org/wiki/File:Holst_The_Planets_Jupiter.ogg",
+"cap": "Холст. «Юпитер» из «Планет»"
+},
+{
+"id": "first_suite",
+"c": "uk",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:First_Suite_in_E-flat_for_Military_Band_-_III._March_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "Холст. Первая сюита для духового оркестра, марш"
+},
+{
+"id": "warriors_dance",
+"c": "uk",
+"y": 1912,
+"page": "https://commons.wikimedia.org/wiki/File:The_Crown_of_India_Suite,_3._Warriors%27_Dance_-_U.S._Marine_Band.ogg",
+"cap": "Элгар. «Корона Индии», танец воинов"
+},
+{
+"id": "marionette_1903",
+"c": "fr",
+"y": 1872,
+"page": "https://commons.wikimedia.org/wiki/File:FuneralMarchOfAMarionetteBySousasBand1903.ogg",
+"cap": "Гуно. «Похоронный марш марионетки» — оркестр Саузы, 1903"
+},
+{
+"id": "humoresque",
+"c": "",
+"y": 1894,
+"page": "https://commons.wikimedia.org/wiki/File:Dvo%C5%99%C3%A1k_-_Humoresque_Op._101_No._7.ogg",
+"cap": "Дворжак. Юмореска"
+},
+{
+"id": "ruslan",
+"c": "ru",
+"y": 1842,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%B2%D0%B5%D1%80%D1%82%D1%8E%D1%80%D0%B0_%D0%BA_%D0%BE%D0%BF%D0%B5%D1%80%D0%B5_%22%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD_%D0%B8_%D0%9B%D1%8E%D0%B4%D0%BC%D0%B8%D0%BB%D0%B0%22.oga",
+"cap": "Глинка. Увертюра к «Руслану и Людмиле»"
+},
+{
+"id": "easy_winners",
+"c": "",
+"y": 1901,
+"page": "https://commons.wikimedia.org/wiki/File:The_Easy_Winners_by_Scott_Joplin_(1901).opus",
+"cap": "Джоплин. «Лёгкие победители»"
+},
+{
+"id": "pine_apple",
+"c": "",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:%22Pine_Apple_Rag%22_(1908),_by_Scott_Joplin.oga",
+"cap": "Джоплин. «Ананасовый рэг»"
+},
+{
+"id": "gladiolus_1914",
+"c": "",
+"y": 1907,
+"page": "https://commons.wikimedia.org/wiki/File:Gladiolus_Rag-Scott_Joplin,_Pathe_Dance_Orchestra_1914.opus",
+"cap": "Джоплин. «Гладиолус» — оркестр «Пате», 1914"
+},
+{
+"id": "original_rags",
+"c": "",
+"y": 1899,
+"page": "https://commons.wikimedia.org/wiki/File:%22Original_Rags%22,_by_Scott_Joplin_(1899).mp3",
+"cap": "Джоплин. «Оригинальные рэги»"
+},
+{
+"id": "widow_rag",
+"c": "",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:%22Merry_Widow_Rag%22,_by_E._Clinton_Keithley_(1908).oga",
+"cap": "Кейтли. «Рэг весёлой вдовы»"
+},
+{
+"id": "wall_street_1910",
+"c": "",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:Wall_Street_Rag_-Scott_Joplin,_Zonophone_Concert_Orchestra_1910.oga",
+"cap": "Джоплин. «Рэг Уолл-стрит» — запись 1910 года"
+},
+{
+"id": "cakewalk_sky",
+"c": "",
+"y": 1899,
+"page": "https://commons.wikimedia.org/wiki/File:The_Cakewalk_in_the_sky-Victor_C-6882-Victor_Dance_Orchestra.mp3",
+"cap": "Харни. «Кекуок в небесах» — танцевальный оркестр Victor"
+},
+{
+"id": "reindeer",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:Joseph_Lamb_-_Reindeer_Ragtime_Two_Step_(1915).ogg",
+"cap": "Лэмб. «Северный олень»"
+},
+{
+"id": "popcorn",
+"c": "",
+"y": 1899,
+"page": "https://commons.wikimedia.org/wiki/File:%22Pop-Corn_Cake_Walk_and_Two_Step%22,_by_May_Summerbelle_(1899).oga",
+"cap": "Саммербелл. «Кекуок воздушной кукурузы»"
+},
+{
+"id": "margie",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:Margie_-_Original_Dixieland_Jazz_Band.flac",
+"cap": "«Марджи» — Original Dixieland Jazz Band, 1920"
+},
+{
+"id": "palesteena",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:Palesteena_-_Original_Dixieland_Jazz_Band.flac",
+"cap": "«Палестина» — Original Dixieland Jazz Band, 1920"
+},
+{
+"id": "somebody_loves",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:Somebody_Loves_Me-Victor_19414-Paul_Whiteman_Orchestra.mp3",
+"cap": "Гершвин. «Кто-то любит меня» — оркестр Пола Уайтмена, 1924"
+},
+{
+"id": "livery_1917",
+"c": "",
+"y": 1917,
+"page": "https://commons.wikimedia.org/wiki/File:ODJB_Livery_Stable_Blues_1917.ogg",
+"cap": "«Блюз платной конюшни» — первая джазовая пластинка, 1917"
+},
+{
+"id": "choclo_1916",
+"c": "",
+"y": 1903,
+"page": "https://commons.wikimedia.org/wiki/File:El_Choclo_(1916).mp3",
+"cap": "Вильольдо. «Эль чокло» — оркестр маримб, 1916"
+},
+{
+"id": "sonambula",
+"c": "",
+"y": 1912,
+"page": "https://commons.wikimedia.org/wiki/File:Juan_Maglio_Pacho_-_La_son%C3%A1mbula.ogg",
+"cap": "«Лунатичка» — оркестр Хуана Маглио «Пачо»"
+},
+{
+"id": "carolina_morning",
+"c": "",
+"y": 1922,
+"page": "https://commons.wikimedia.org/wiki/File:Carolina_in_The_Morning_-_Marion_Harris.flac",
+"cap": "«Каролина утром» — Мэрион Харрис, 1922"
+},
+{
+"id": "california_here",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:California,_Here_I_Come_-_Golden_Gate_Orchestra.flac",
+"cap": "«Калифорния, я еду!» — Golden Gate Orchestra, 1924"
+},
+{
+"id": "steamboat_bill",
+"c": "",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Steamboat_Bill_-_Arthur_Collins.flac",
+"cap": "«Пароходный Билл» — Артур Коллинз, 1910"
+},
+{
+"id": "aint_nobody",
+"c": "",
+"y": 1916,
+"page": "https://commons.wikimedia.org/wiki/File:I_Ain%27t_Got_Nobody_Marion_Harris.flac",
+"cap": "«У меня никого нет» — Мэрион Харрис, 1916"
+},
+{
+"id": "whos_sorry",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Who%27s_Sorry_Now_-_Isham_Jones_Orchestra.flac",
+"cap": "«Кто теперь жалеет?» — оркестр Ишэма Джонса, 1923"
+},
+{
+"id": "swingin_lane",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Swingin%27_Down_The_Lane_-_Isham_Jones_Orchestra.flac",
+"cap": "«Вниз по аллее» — оркестр Ишэма Джонса, 1923"
+},
+{
+"id": "bubbles",
+"c": "",
+"y": 1919,
+"page": "https://commons.wikimedia.org/wiki/File:I%27m_Forever_Blowing_Bubbles_-_Selvin%27s_Novelty_Orchestra.flac",
+"cap": "«Я всё пускаю пузыри» — оркестр Бена Селвина, 1919"
+},
+{
+"id": "bananas",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Yes!_We_Have_No_Bananas,_Billy_Jones.flac",
+"cap": "«Да! Бананов у нас нет» — Билли Джонс, 1923"
+},
+{
+"id": "had_to_be",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:IT_HAD_TO_BE_YOU_-_MARION_HARRIS_-_Phil_Ohman.flac",
+"cap": "«Это должна была быть ты» — Мэрион Харрис, 1924"
+},
+{
+"id": "dippermouth",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Dippermouth_Blues_-_KING_OLIVER%27S_JAZZ_BAND.flac",
+"cap": "«Диппермаут-блюз» — Кинг Оливер и Луи Армстронг, 1923"
+},
+{
+"id": "wooden_soldiers",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Parade_of_the_Wooden_Soldiers_-_Paul_Whiteman_and_His_Orchestra.flac",
+"cap": "«Парад деревянных солдатиков» — Пол Уайтмен, 1923"
+},
+{
+"id": "old_gang",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:That_Old_Gang_of_Mine_-_Billy_Murray,_Ed_Smalle.flac",
+"cap": "«Моя старая компания» — Билли Мюррей и Эд Смолл, 1923"
+},
+{
+"id": "oo_long",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:So_Long_Oo-Long_(How_Long_You_Gonna_Be_Gone%3F)_-_Van_Eps_Quartet.flac",
+"cap": "«Пока, У-Лонг» — квартет Ван Эпса, 1920"
+},
+{
+"id": "infanta",
+"c": "",
+"y": 1914,
+"page": "https://commons.wikimedia.org/wiki/File:Infanta_March_-_Fred_Van_Eps_-_Gregory.flac",
+"cap": "«Марш инфанты» — банджо Фреда Ван Эпса, 1914"
+},
+{
+"id": "sandman",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:%22The_Japanese_Sandman%22_(1920),_by_Paul_Whiteman_and_His_Ambassador_Orchestra.mp3",
+"cap": "«Японский песочный человечек» — Пол Уайтмен, 1920"
+},
+{
+"id": "whispering",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:Paul_Whiteman_and_His_Ambassador_Orchestra_-_Whispering.flac",
+"cap": "«Шёпот» — Пол Уайтмен, 1920"
+},
+{
+"id": "avalon",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:Art_Hickman%27s_Orchestra_-_Avalon_(1920).wav",
+"cap": "«Авалон» — оркестр Арта Хикмана, 1920"
+},
+{
+"id": "ballgame_1908",
+"c": "",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:Take_me_out_to_the_ball_game-Master-mbrsrs-mbrsjukebox-ucsb_col_3917_01_t3917_02-ucsb_col_3917_01_t3917_02.wav",
+"cap": "«Своди меня на бейсбол» — Эдвард Микер, 1908"
+},
+{
+"id": "green_river",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:Billy_Murray_-_I%27ve_Been_Floating_Down_the_Old_Green_River.wav",
+"cap": "«Плыву по старой Зелёной реке» — Билли Мюррей, 1915"
+},
+{
+"id": "my_buddy",
+"c": "",
+"y": 1922,
+"page": "https://commons.wikimedia.org/wiki/File:My_Buddy_(1922_sound_recording)_(Burr,_Pasternack,_Bourdon).wav",
+"cap": "«Мой друг» — Генри Бёрр, 1922"
+},
+{
+"id": "high_society",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:High_Society_(1911_recording).wav",
+"cap": "«Высшее общество» — военный оркестр Принса, 1911"
+},
+{
+"id": "leave_world",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:When_I_Leave_the_World_Behind_(Recorded_1915).flac",
+"cap": "Ирвинг Берлин. «Когда я оставлю этот мир», 1915"
+},
+{
+"id": "sammy_1905",
+"c": "",
+"y": 1905,
+"page": "https://commons.wikimedia.org/wiki/File:Sammy_(1905,_Burr)_sound_recording.wav",
+"cap": "«Сэмми» — Генри Бёрр, 1905"
+},
+{
+"id": "st_louis_1925",
+"c": "",
+"y": 1925,
+"page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_and_Louis_Armstrong_-_The_St._Louis_Blues_(1925).mp3",
+"cap": "«Сент-Луис блюз» — Бесси Смит и Луи Армстронг, 1925"
+},
+{
+"id": "memphis_1923",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Memphis_Blues-Columbia_A3813-Ted_Lewis_Jazz_Band.mp3",
+"cap": "«Мемфис-блюз» — джаз-бэнд Теда Льюиса, 1923"
+},
+{
+"id": "afghanistan",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:%22Afghanistan%22_fox-trot_by_Charles_A._Prince%27s_Dance_Orchestra_(1920).mp3",
+"cap": "«Афганистан», фокстрот — оркестр Принса, 1920"
+},
+{
+"id": "back_porch",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Last_Night_on_the_Back_Porch_(I_loved_her_best_of_all)-Victor_19139-Paul_Whiteman_Orchestra.mp3",
+"cap": "«Вчера на заднем крыльце» — Пол Уайтмен, 1923"
+},
+{
+"id": "prisoners_song",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:The_Prisoner%27s_Song-Victor_19427-Vernon_Dalhart.mp3",
+"cap": "«Песня узника» — Вернон Далхарт, 1924"
+},
+{
+"id": "wreck_97",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:The_Wreck_on_the_Old_Southern_97-Edison_51361-Vernon_Dalhart.mp3",
+"cap": "«Крушение 97-го» — Вернон Далхарт, 1924"
+},
+{
+"id": "tin_roof",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Tin_Roof_Blues_-_Victor_19170_-_The_Original_Memphis_Five.mp3",
+"cap": "«Блюз жестяной крыши» — Original Memphis Five, 1923"
+},
+{
+"id": "big_bad_bill",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:Big_Bad_Bill_(Is_Sweet_William_now)-Victor_19503-Billy_Murray.mp3",
+"cap": "«Большой злой Билл» — Билли Мюррей, 1924"
+},
+{
+"id": "twelfth_street",
+"c": "",
+"y": 1921,
+"page": "https://commons.wikimedia.org/wiki/File:Twelfth_Street_Rag.ogg",
+"cap": "«Рэг Двенадцатой улицы» — Imperial Marimba Band, 1921"
+},
+{
+"id": "mill_stream",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Down_by_the_Old_Mill_Stream_(1911_recording).mp3",
+"cap": "«У старой мельничной речки» — Brunswick Quartette, 1911"
+},
+{
+"id": "silver_lining",
+"c": "",
+"y": 1921,
+"page": "https://commons.wikimedia.org/wiki/File:Look_for_the_silver_lining_(1921_recording).mp3",
+"cap": "Керн. «Ищи светлую сторону», 1921"
+},
+{
+"id": "moonlight_bay",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Moonlight_Bay_(1911_sound_recording).mp3",
+"cap": "«Лунный залив», 1911"
+},
+{
+"id": "school_days",
+"c": "",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:School_days_(1908_sound_recording).mp3",
+"cap": "«Школьные дни» — Альберт Кэмпбелл, 1908"
+},
+{
+"id": "billy_dream",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Billy_(I_Always_Dream_of_Bill)_(1911_sound_recording).mp3",
+"cap": "«Билли» — Ада Джонс, 1911"
+},
+{
+"id": "hot_time",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:There%27ll_be_a_hot_time_in_the_old_town_to-night_(1915_sound_recording).mp3",
+"cap": "«Жаркая ночка в старом городе» — оркестр Принса, 1915"
+},
+{
+"id": "rainbows",
+"c": "",
+"y": 1918,
+"page": "https://commons.wikimedia.org/wiki/File:Harry_Fox_with_Arthur_Fields_And_Peerless_Quartette_%E2%80%93_I%27m_Always_Chasing_Rainbows_(1918_sound_recording).mp3",
+"cap": "«Я всегда гоняюсь за радугой» — Гарри Фокс, 1918"
+},
+{
+"id": "louisville_lou",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Louisville_Lou_(The_Vampin%27_Lady)_1923_recording.mp3",
+"cap": "«Луисвилльская Лу» — Рут Рой, 1923"
+},
+{
+"id": "sheltering_palms",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:Down_among_the_sheltering_palms_(1915).mp3",
+"cap": "«Под сенью пальм» — Lyric Quartet, 1915"
+},
+{
+"id": "devil_town",
+"c": "",
+"y": 1914,
+"page": "https://commons.wikimedia.org/wiki/File:He%27s_a_devil_in_his_own_home_town_(1914_recording).mp3",
+"cap": "Ирвинг Берлин. «Чертёнок в родном городке», 1914"
+},
+{
+"id": "runnin_wild",
+"c": "",
+"y": 1922,
+"page": "https://commons.wikimedia.org/wiki/File:Runnin%27_Wild!_(1922).mp3",
+"cap": "«Без удержу!» — джаз-бэнд Теда Льюиса, 1922"
+},
+{
+"id": "sophie_1922",
+"c": "",
+"y": 1922,
+"page": "https://commons.wikimedia.org/wiki/File:Sophie_(1922_Recording,_Eddie_Cantor).mp3",
+"cap": "«Софи» — Эдди Кантор, 1922"
+},
+{
+"id": "charleston_1925",
+"c": "",
+"y": 1925,
+"page": "https://commons.wikimedia.org/wiki/File:Charleston_(1925)_-_Edison_51542-R.ogg",
+"cap": "«Чарльстон» — запись Edison, 1925"
+},
+{
+"id": "georgia_brown",
+"c": "",
+"y": 1925,
+"page": "https://commons.wikimedia.org/wiki/File:1925_(USA)_Archives_1925_03_19_Ben_Bernie_Orchestra_-_Sweet_Georgia_Brown.mp3",
+"cap": "«Милая Джорджия Браун» — оркестр Бена Берни, 1925"
+},
+{
+"id": "moaning_sax",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:Tom_Brown_%26_Harry_Cook_-_That_Moaning_Saxophone_Rag_(1915).ogg",
+"cap": "«Стонущий саксофон», рэг — Том Браун и Гарри Кук, 1915"
+},
+{
+"id": "downhearted",
+"c": "",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Bessie_Smith_-_Downhearted_Blues_(1923).ogg",
+"cap": "«Блюз разбитого сердца» — Бесси Смит, 1923"
+},
+{
+"id": "rainy_blues",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:Rainy_weather_blues-Columbia_14037-D-Bessie_Smith.mp3",
+"cap": "«Блюз дождливой погоды» — Бесси Смит, 1924"
+},
+{
+"id": "russian_rag",
+"c": "ru",
+"y": 1919,
+"page": "https://commons.wikimedia.org/wiki/File:Victor_18743B_Russian_Rag.ogg",
+"cap": "Кобб. «Русский рэг» (по прелюдии Рахманинова), 1919"
+},
+{
+"id": "hesitation",
+"c": "",
+"y": 1916,
+"page": "https://commons.wikimedia.org/wiki/File:Hesitation_blues_-_Victor_Military_Band.ogg",
+"cap": "«Блюз нерешительности» — Victor Military Band, 1916"
+},
+{
+"id": "maple_1906",
+"c": "",
+"y": 1906,
+"page": "https://commons.wikimedia.org/wiki/File:1906_-_Scott_Joplin%27s_Maple_Leaf_Rag_(1899)_played_by_the_United_States_Marine_Band.ogg",
+"cap": "Джоплин. «Кленовый лист» — оркестр морской пехоты, запись 1906"
+},
+{
+"id": "joplin_1916",
+"c": "",
+"y": 1916,
+"page": "https://commons.wikimedia.org/wiki/File:Maple_leaf_rag_-_played_by_Scott_Joplin_1916_V2.ogg",
+"cap": "Джоплин играет «Кленовый лист» сам — валик пианолы, 1916"
+},
+{
+"id": "tiger_1918",
+"c": "",
+"y": 1918,
+"page": "https://commons.wikimedia.org/wiki/File:Tiger_Rag_ODJB.ogg",
+"cap": "«Тигровый рэг» — Original Dixieland Jass Band, 1918"
+},
+{
+"id": "royal_garden",
+"c": "",
+"y": 1919,
+"page": "https://commons.wikimedia.org/wiki/File:Royal_Garden_Blues_by_Clarence_%26_Spencer_Williams_(1919,_Blues_piano).opus",
+"cap": "«Блюз Ройял-Гарден» — Кларенс Уильямс, 1919"
+},
+{
+"id": "morocha",
+"c": "",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:Villoldo-Saborido-Membrives-La_Morocha_(1909).ogg",
+"cap": "Вильольдо. Танго «Ла Мороча», 1909"
+},
+{
+"id": "gaucha_manuela",
+"c": "",
+"y": 1912,
+"page": "https://commons.wikimedia.org/wiki/File:JuanMaglio_Pacho-LaGauchaManuela-(1912).ogg",
+"cap": "Танго «Гаучо Мануэла» — Хуан Маглио «Пачо», 1912"
+},
+{
+"id": "kalinka",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%BA%D0%B0._%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82_%D0%AF%D0%BD%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_(IA_78_kalinka_albert-janpolski_gbia0420126a).flac",
+"cap": "«Калинка» — Альберт Янпольский, запись Victor"
+},
+{
+"id": "ukhnem",
+"c": "ru",
+"y": 1912,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%B9,_%D1%83%D1%85%D0%BD%D0%B5%D0%BC._%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82_%D0%AF%D0%BD%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_(IA_78_ei-uchnam-barge-song_albert-janpolski_gbia0420591b).flac",
+"cap": "«Эй, ухнем» — Альберт Янпольский, запись Victor"
+},
+{
+"id": "kurgan",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0_%D1%81%D1%82%D0%B0%D1%80%D0%BE%D0%BC_%D0%BA%D1%83%D1%80%D0%B3%D0%B0%D0%BD%D0%B5._%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82_%D0%AF%D0%BD%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_(IA_78_na-starom-kurganie-wail-for-freedom_albert-janpolski-kalinnikow_gbia0420126b).flac",
+"cap": "«На старом кургане» — Альберт Янпольский, запись Victor"
+},
+{
+"id": "mondnacht",
+"c": "de",
+"y": 1913,
+"page": "https://commons.wikimedia.org/wiki/File:Mondnacht_auf_der_Alster.flac",
+"cap": "Фетрас. «Лунная ночь на Альстере», вальс"
+},
+{
+"id": "faded_picture",
+"c": "uk",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:%27Tis_a_faded_picture_by_Florrie_Forde.mp3",
+"cap": "«Выцветший портрет» — Флорри Форд, 1910"
+},
+{
+"id": "any_old_time",
+"c": "uk",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:Call_around_any_old_time_and_make_yourself_at_home_1908.mp3",
+"cap": "«Заходите в любое время» — Виктория Монкс, 1908"
+},
+{
+"id": "tipperary",
+"c": "uk",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:Albert_Farrington_-_It%27s_a_Long_Long_Way_to_Tipperary_-_1915_-_remastered.oga",
+"cap": "«Долог путь до Типперэри» — Альберт Фаррингтон, 1915"
+},
+{
+"id": "over_there",
+"c": "",
+"y": 1917,
+"page": "https://commons.wikimedia.org/wiki/File:Over_There_(1917).mp3",
+"cap": "Кохан. «Там, за океаном», 1917"
+},
+{
+"id": "katy",
+"c": "",
+"y": 1918,
+"page": "https://commons.wikimedia.org/wiki/File:Billy_Murray_-_K-K-K-Katy.ogg",
+"cap": "«К-К-К-Кэти» — Билли Мюррей, 1918"
+},
+{
+"id": "farm_paree",
+"c": "",
+"y": 1918,
+"page": "https://commons.wikimedia.org/wiki/File:%22How_Ya_Gonna_Keep_%E2%80%98Em_Down_On_The_Farm_(After_They%E2%80%99ve_Seen_Paree)%22_(1918),_by_Nora_Bayes.oga",
+"cap": "«Как удержать их на ферме (после Парижа)?» — Нора Бейс, 1918"
+},
+{
+"id": "alexanders",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Arthur_Collins_and_Byron_Harlan_-_Alexander%27s_Ragtime_Band_-_1911.ogg",
+"cap": "Берлин. «Оркестр регтайма Александра» — Коллинз и Харлан, 1911"
+},
+{
+"id": "these_days",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Some_of_These_Days_-_Sophie_Tucker_(1911).mp3",
+"cap": "«Однажды на днях» — Софи Такер, 1911"
+},
+{
+"id": "harvest_moon",
+"c": "",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:Ada_Jones_and_Billy_Murray_-_Shine_On,_Harvest_Moon.ogg",
+"cap": "«Свети, луна урожая» — Ада Джонс и Билли Мюррей, 1909"
+},
+{
+"id": "hello_baby",
+"c": "",
+"y": 1899,
+"page": "https://commons.wikimedia.org/wiki/File:Arthur_Collins,_Hello_Ma_Baby.ogg",
+"cap": "«Алло, моя крошка» — Артур Коллинз, 1899"
+},
+{
+"id": "grand_old_flag",
+"c": "",
+"y": 1906,
+"page": "https://commons.wikimedia.org/wiki/File:Billy_Murray_-_You%27re_a_Grand_Old_Flag.ogg",
+"cap": "Кохан. «Ты — славный старый флаг» — Билли Мюррей, 1906"
+},
+{
+"id": "sweetheart",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Let_Me_Call_You_Sweetheart_(1911).ogg",
+"cap": "«Позволь звать тебя милой», 1911"
+},
+{
+"id": "nellie",
+"c": "",
+"y": 1905,
+"page": "https://commons.wikimedia.org/wiki/File:Wait_%27Till_the_Sun_Shines,_Nellie_-_Harry_Tally.ogg",
+"cap": "«Подожди, Нелли, пока выглянет солнце» — Гарри Тэлли, 1905"
+},
+{
+"id": "beautiful_ohio",
+"c": "",
+"y": 1919,
+"page": "https://commons.wikimedia.org/wiki/File:Beautiful_Ohio_-_Henry_Burr_%26_Ruth_Lenox,_1919.ogg",
+"cap": "«Прекрасное Огайо» — Генри Бёрр и Рут Ленокс, 1919"
+},
+{
+"id": "got_fun",
+"c": "",
+"y": 1921,
+"page": "https://commons.wikimedia.org/wiki/File:Ain%27t_we_got_fun_-_Billy_Jones.ogg",
+"cap": "«Разве нам не весело?» — Билли Джонс, 1921"
+},
+{
+"id": "april_showers",
+"c": "",
+"y": 1921,
+"page": "https://commons.wikimedia.org/wiki/File:April_Showers_(1921,_Paul_Whiteman).mp3",
+"cap": "«Апрельские ливни» — Пол Уайтмен, 1921"
+},
+{
+"id": "tea_for_two",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:Tea_for_Two-Victor-Helen_Clark_%26_Lewis_James.mp3",
+"cap": "«Чай для двоих» — Хелен Кларк и Льюис Джеймс, 1924"
+},
+{
+"id": "daisy_bell",
+"c": "",
+"y": 1894,
+"page": "https://commons.wikimedia.org/wiki/File:%27Daisy_Bell%27_-_Original_1894_Phonograph_Recording_with_Lyrics.opus",
+"cap": "«Дейзи Белл» («Велосипед на двоих»), запись 1894"
+},
+{
+"id": "after_ball",
+"c": "",
+"y": 1893,
+"page": "https://commons.wikimedia.org/wiki/File:After_The_Ball_-_George_J._Gaskin_(1893).opus",
+"cap": "«После бала» — Джордж Гаскин, 1893"
+},
+{
+"id": "bill_bailey",
+"c": "",
+"y": 1903,
+"page": "https://commons.wikimedia.org/wiki/File:%22Bill_Bailey%22_by_Bob_Roberts_with_Ragtime_piano_by_Fred_Hylands,_c.1903.opus",
+"cap": "«Билл Бейли, вернись домой» — Боб Робертс, 1903"
+},
+{
+"id": "swanee",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:Al_Jolson,_George_Gershwin,_Irving_Caesar,_Swanee_1920.ogg",
+"cap": "Гершвин. «Суони» — Эл Джолсон, 1920"
+},
+{
+"id": "one_i_love",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:The_One_I_Love_(Belongs_to_Somebody_Else)_-_(Edison,_1924).flac",
+"cap": "«Та, кого люблю, — с другим» — оркестр Гарри Радермана, 1924"
+},
+{
+"id": "manhattan_1925",
+"c": "",
+"y": 1925,
+"page": "https://commons.wikimedia.org/wiki/File:Manhattan_(1925)_The_Knickerbockers_-_Columbia_422-D.mp3",
+"cap": "«Манхэттен» — The Knickerbockers, 1925"
+},
+{
+"id": "venice_1924",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:So_this_is_Venice!-Victor_19252-Paul_Whiteman_Orchestra_featuring_Ed_Smalle.mp3",
+"cap": "«Так это Венеция!» — Пол Уайтмен, 1924"
+},
+{
+"id": "italian_street",
+"c": "",
+"y": 1916,
+"page": "https://commons.wikimedia.org/wiki/File:Italian_Street_Song_(1916_sound_recording).mp3",
+"cap": "Херберт. «Итальянская уличная песенка» — Люси Гейтс, 1916"
+},
+{
+"id": "love_california",
+"c": "",
+"y": 1913,
+"page": "https://commons.wikimedia.org/wiki/File:%22I_Love_You,_California%22,_by_Knickerbocker_Quartet_and_Elizabeth_Spencer_(cusb-cyl5053d).oga",
+"cap": "«Я люблю тебя, Калифорния» — Knickerbocker Quartet, 1913"
+},
+{
+"id": "colonel_bogey",
+"c": "uk",
+"y": 1914,
+"page": "https://commons.wikimedia.org/wiki/File:Colonel_Bogey.ogg",
+"cap": "Элфорд. Марш «Полковник Боги», 1914"
+},
+{
+"id": "field_artillery",
+"c": "",
+"y": 1917,
+"page": "https://commons.wikimedia.org/wiki/File:The_United_States_Field_Artillery_-_U.S._Marine_Band.ogg",
+"cap": "Сауза. «Полевая артиллерия США» (на мотив «Зарядных ящиков»), 1917"
+},
+{
+"id": "jack_tar",
+"c": "",
+"y": 1903,
+"page": "https://commons.wikimedia.org/wiki/File:Jack_Tar_-_U.S._Marine_Band.ogg",
+"cap": "Сауза. «Джек Тар», 1903"
+},
+{
+"id": "diplomat",
+"c": "",
+"y": 1904,
+"page": "https://commons.wikimedia.org/wiki/File:Sousa%27s_%22The_Diplomat%22_-_United_States_Marine_Band_(2018).ogg",
+"cap": "Сауза. «Дипломат», 1904"
+},
+{
+"id": "sabre_spurs",
+"c": "",
+"y": 1918,
+"page": "https://commons.wikimedia.org/wiki/File:Sabre_and_Spurs_-_U.S._Marine_Band.ogg",
+"cap": "Сауза. «Сабля и шпоры», 1918"
+},
+{
+"id": "jersey_shore",
+"c": "",
+"y": 1904,
+"page": "https://commons.wikimedia.org/wiki/File:On_Jersey_Shore_-_U.S._Marine_Band.ogg",
+"cap": "Прайор. «На берегу Джерси», 1904"
+},
+{
+"id": "miss_trombone",
+"c": "",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Fillmore,_Henry_-_Miss_Trombone_(1911).ogg",
+"cap": "Филлмор. «Мисс Тромбон», 1911"
+},
+{
+"id": "pathfinder",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:%22The_Pathfinder_of_Panama%22_(1915),_performed_by_the_United_States_Marine_Band.oga",
+"cap": "Сауза. «Первопроходец Панамы», 1915"
+},
+{
+"id": "st_louis_march",
+"c": "",
+"y": 1914,
+"page": "https://commons.wikimedia.org/wiki/File:St._Louis_Blues_March_-_Shades_of_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3",
+"cap": "Хэнди. «Сент-Луис блюз», марш — оркестр ВВС США"
+},
+{
+"id": "ny_hippodrome",
+"c": "",
+"y": 1915,
+"page": "https://commons.wikimedia.org/wiki/File:New_York_Hippodrome_-_U.S._Marine_Band.ogg",
+"cap": "Сауза. «Нью-йоркский ипподром», 1915"
+},
+{
+"id": "navy_blue",
+"c": "",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:Who%27s_Who_in_Navy_Blue_-_U.S._Marine_Band.ogg",
+"cap": "Сауза. «Кто есть кто во флотском синем», 1920"
+},
+{
+"id": "man_i_love",
+"c": "",
+"y": 1924,
+"page": "https://commons.wikimedia.org/wiki/File:Gershwin-The_Man_I_Love.ogg",
+"cap": "Гершвин. «Человек, которого я люблю», 1924"
+},
+{
+"id": "core_ngrato",
+"c": "it",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Core_%27ngrato_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3",
+"cap": "Кардилло. «Неблагодарное сердце» (Core 'ngrato), 1911"
+},
+{
+"id": "clair_de_lune",
+"c": "fr",
+"y": 1905,
+"page": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg",
+"cap": "Дебюсси. «Лунный свет», 1905"
+},
+{
+"id": "heliotrope",
+"c": "",
+"y": 1907,
+"page": "https://commons.wikimedia.org/wiki/File:Louis_Chauvin_and_Scott_Joplin%27s_%22Heliotrope_Bouquet%22_(1907),_performed_by_John_Robson_on_piano_c._2007.flac",
+"cap": "Шовен и Джоплин. «Букет гелиотропов», 1907"
+},
+{
+"id": "fig_leaf",
+"c": "",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:Fig_Leaf_Rag_(SCOTT_JOPLIN,_1908).flac",
+"cap": "Джоплин. «Рэг фигового листка», 1908"
+},
+{
+"id": "paragon",
+"c": "",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:Paragon_Rag_-_Scott_Joplin_-_1909.ogg",
+"cap": "Джоплин. «Парагон-рэг», 1909"
+},
+{
+"id": "vyaltseva_troika",
+"c": "ru",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:Steinberg_Gai-da_troyka_Vyaltseva_(1909).ogg",
+"cap": "«Гай да тройка» — Анастасия Вяльцева, 1909"
+},
+{
+"id": "vyaltseva_pytaesh",
+"c": "ru",
+"y": 1901,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%8B_%D0%BA%D0%B0%D0%B6%D0%B4%D1%8B%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%BC%D0%B5%D0%BD%D1%8F_%D0%BF%D1%8B%D1%82%D0%B0%D0%B5%D1%88%D1%8C._%D0%90%D0%BD%D0%B0%D1%81%D1%82%D0%B0%D1%81%D0%B8%D1%8F_%D0%92%D1%8F%D0%BB%D1%8C%D1%86%D0%B5%D0%B2%D0%B0_(IA_1901-gramophone-concert-records-g.-23111).flac",
+"cap": "«Ты каждый день меня пытаешь» — Анастасия Вяльцева, 1901"
+},
+{
+"id": "vyaltseva_leti",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Steinberg_Leti,_leti_(Vyaltseva-1910).ogg",
+"cap": "«Лети, лети, мечта любви» — Анастасия Вяльцева, 1910"
+},
+{
+"id": "panina_molody",
+"c": "ru",
+"y": 1907,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D1%80%D0%B2%D0%B0%D1%80%D0%B0_%D0%9F%D0%B0%D0%BD%D0%B8%D0%BD%D0%B0._%D0%9C%D1%8B_%D0%B1%D1%8B%D0%BB%D0%B8_%D0%BC%D0%BE%D0%BB%D0%BE%D0%B4%D1%8B_%D1%81_%D1%82%D0%BE%D0%B1%D0%BE%D0%B9.flac",
+"cap": "«Мы были молоды с тобой» — Варя Панина, 1907"
+},
+{
+"id": "plevitskaya_hazbulat",
+"c": "ru",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%B0%D0%B7%D1%8A-%D0%91%D1%83%D0%BB%D0%B0%D1%82%D1%8A,_%D1%87%D0%B5%D1%80%D0%BA%D0%B5%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%B0%D0%BB%D0%BB%D0%B0%D0%B4%D0%B0_(%D0%B8%D1%81%D0%BF._%D0%9D.%D0%92._%D0%9F%D0%BB%D0%B5%D0%B2%D0%B8%D1%86%D0%BA%D0%B0%D1%8F).mp3",
+"cap": "«Хаз-Булат удалой» — Надежда Плевицкая, 1909"
+},
+{
+"id": "medov_nikolaev",
+"c": "ru",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%BE%D0%B4_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2,_%D0%94%D0%B0%D0%B2%D0%B8%D0%B4_%D0%9C%D0%B5%D0%B4%D0%BE%D0%B2,_%D0%B0%D0%BA%D0%BA._%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80,_Columbia,_1923.ogg",
+"cap": "«Город Николаев» — Давид Медов, 1923"
+},
+{
+"id": "manchuria_1909",
+"c": "ru",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:On_the_Hills_of_Manchuria_-_Zonophone_-_1909.ogg",
+"cap": "Шатров. «На сопках Маньчжурии», вальс — оркестр гренадерской артиллерийской бригады, 1909"
+},
+{
+"id": "raisova_zhdu",
+"c": "ru",
+"y": 1903,
+"page": "https://commons.wikimedia.org/wiki/File:Steinberg_Miliy_ya_zhdu_Raisova_(1903).oga",
+"cap": "«Милый, я жду» — Раиса Раисова, 1903"
+},
+{
+"id": "chaliapin_ukhnem",
+"c": "ru",
+"y": 1902,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%B9,_%D1%83%D1%85%D0%BD%D0%B5%D0%BC!_-_%D0%A4%D1%91%D0%B4%D0%BE%D1%80_%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD.ogg",
+"cap": "«Эй, ухнем!» — Фёдор Шаляпин"
+},
+{
+"id": "chaliapin_dubinushka",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%94%D1%83%D0%B1%D0%B8%D0%BD%D1%83%D1%88%D0%BA%D0%B0_-_%D0%A4%D1%91%D0%B4%D0%BE%D1%80_%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD.ogg",
+"cap": "«Дубинушка» — Фёдор Шаляпин"
+},
+{
+"id": "dni_zhizni",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Zonophone_14605b_(Dni_nashey_zhizni).ogg",
+"cap": "Чернецкий. «Дни нашей жизни», марш — оркестр Сумского гусарского полка, 1910"
+},
+{
+"id": "funiculi_1903",
+"c": "it",
+"y": 1903,
+"page": "https://commons.wikimedia.org/wiki/File:Victor_C-2404_(Ferruccio_Giannini).wav",
+"cap": "«Фуникули-фуникула» — Ферруччо Джаннини, 1903"
+},
+{
+"id": "mattinata_1904",
+"c": "it",
+"y": 1904,
+"page": "https://commons.wikimedia.org/wiki/File:Tosti_-_Melba_-_Mattinata_-_1904.ogg",
+"cap": "Тости. «Маттината» — Нелли Мельба, 1904"
+},
+{
+"id": "carmela_1909",
+"c": "it",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:Carmela_(1909)_-_Tenore_Fernando_De_Lucia.ogg",
+"cap": "«Кармела» — Фернандо Де Лючия, 1909"
+},
+{
+"id": "mamma_mia_1911",
+"c": "it",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Fernando_de_lucia,_mamma_mia_che_vo_sape%27.(nutile,_russo_).ogg",
+"cap": "«Мамма мия, что тебе знать?» — Фернандо Де Лючия, 1911"
+},
+{
+"id": "caruso_donna",
+"c": "it",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:La_Donna_E_Mobile_Rigoletto.ogg",
+"cap": "Верди. «Сердце красавиц» — Энрико Карузо"
+},
+{
+"id": "caruso_questa_1902",
+"c": "it",
+"y": 1902,
+"page": "https://commons.wikimedia.org/wiki/File:Questa_o_quella_(1902).ogg",
+"cap": "Верди. «Та или эта» — Энрико Карузо, Милан, 1902"
+},
+{
+"id": "caruso_giubba",
+"c": "it",
+"y": 1907,
+"page": "https://commons.wikimedia.org/wiki/File:Vesti_La_Giubba.ogg",
+"cap": "Леонкавалло. «Смейся, паяц» — Энрико Карузо"
+},
+{
+"id": "donnarumma_sole",
+"c": "it",
+"y": 1912,
+"page": "https://commons.wikimedia.org/wiki/File:Ho_detto_al_sole_-_Elvira_Donnarumma_-_M._A._Mancini_-_Giuseppe_Capaldo.ogg",
+"cap": "«Я сказал солнцу» — Эльвира Доннарумма"
+},
+{
+"id": "aida_marina_1906",
+"c": "it",
+"y": 1906,
+"page": "https://commons.wikimedia.org/wiki/File:Musica_della_R._Marina_Italiana_Aida_(Verdi)_Gran_Marcia_trionfale.mp3",
+"cap": "Верди. Триумфальный марш из «Аиды» — оркестр Королевского флота Италии, 1906"
+},
+{
+"id": "bruant_nini",
+"c": "fr",
+"y": 1905,
+"page": "https://commons.wikimedia.org/wiki/File:Aristide_Bruant_Nini,_peau_d%27chien_1905.ogg",
+"cap": "«Нини — Собачья Шкура» — Аристид Брюан, 1905"
+},
+{
+"id": "fragson_amis",
+"c": "fr",
+"y": 1902,
+"page": "https://commons.wikimedia.org/wiki/File:Les_Amis_de_Monsieur.mp3",
+"cap": "«Друзья месье» — Гарри Фрагсон, около 1902"
+},
+{
+"id": "sambre_meuse",
+"c": "fr",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Odeon-303278.ogg",
+"cap": "Планкет. «Полк Самбры и Мааса», марш — оркестр Odeon, около 1910"
+},
+{
+"id": "marche_lorraine",
+"c": "fr",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Odeon-303277.ogg",
+"cap": "Ганн. «Лотарингский марш» — оркестр Odeon, около 1910"
+},
+{
+"id": "pistonette_1902",
+"c": "fr",
+"y": 1902,
+"page": "https://commons.wikimedia.org/wiki/File:Gramophone-30227-424f.ogg",
+"cap": "Конор. «Пистонетта», полька — оркестр Республиканской гвардии, 1902"
+},
+{
+"id": "mon_homme",
+"c": "fr",
+"y": 1921,
+"page": "https://commons.wikimedia.org/wiki/File:Mon_Homme_(My_Man).ogg",
+"cap": "Ивен. «Мой мужчина» — танцевальный оркестр, 1921"
+},
+{
+"id": "kleine_gasse",
+"c": "de",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Gramophone-14678-b45141.ogg",
+"cap": "«Прощай, маленькая улочка» — квартет Небе, 1910"
+},
+{
+"id": "jaeger_abschied",
+"c": "de",
+"y": 1905,
+"page": "https://commons.wikimedia.org/wiki/File:Zonophone-x28011-10409u.ogg",
+"cap": "Умлауф. «Прощание охотника» — берлинский квартет корнетов, около 1905"
+},
+{
+"id": "tauber_1923",
+"c": "de",
+"y": 1923,
+"page": "https://commons.wikimedia.org/wiki/File:Tosca-_Und_es_blitzen_die_Sterne_(E_lucevan_le_stelle)_(Recorded_1923).opus",
+"cap": "Пуччини. «И сверкали звёзды» (по-немецки) — Рихард Таубер, 1923"
+},
+{
+"id": "fan_win",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:First_Call_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "Фанфара победы: «Первый сигнал» (горн ипподрома)"
+},
+{
+"id": "fan_cup",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:Four_Ruffles_and_Flourishes,_Grandioso_of_Stars_and_Stripes_Forever_-_U.S._Army_Band.ogg",
+"cap": "Фанфара кубка: барабаны и трубы, «Грандиозо»"
+},
+{
+"id": "fan_title",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:Aida-Trompeten.ogg",
+"cap": "Фанфара титула: трубы триумфального марша «Аиды»"
+},
+{
+"id": "fan_record",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:Adjutant%27s_Call_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+"cap": "Фанфара рекорда: «Сигнал адъютанта»"
+},
+{
+"id": "fan_first",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:To_the_Colors_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+"cap": "Фанфара первенства: «К знамени»"
+},
+{
+"id": "fan_medal",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:Four_Ruffles_and_Flourishes_-_U.S._Army_Band.ogg",
+"cap": "Фанфара медали: барабанная дробь и туш"
+},
+{
+"id": "fan_deal",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:Assembly_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "Фанфара сделки: «Сбор»"
+},
+{
+"id": "fan_legacy",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:CC0-CH_-_London_Brass_Players_-_A_Trumpet_Voluntary_-_Jeremiah_Clarke_-_Columbia-dx1536-cax10357.flac",
+"cap": "Фанфара наследия: Кларк, «Труба добровольца»"
+},
+{
+"id": "fan_duel",
+"c": "",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:Charge_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"cap": "Фанфара дуэли: «В атаку!»"
+},
+{
+"id": "sarmatov_avto",
+"c": "ru",
+"y": 1909,
+"page": "https://commons.wikimedia.org/wiki/File:Stanislav_Sarmatov._Gay_da_troyka-1909_sirene.ogg",
+"cap": "Сарматов. «Автомобиль» — куплеты на мотив «Гай да тройка», 1909"
+},
+{
+"id": "chaliapin_flea",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Feodor_Chaliapin_-_Song_of_the_Flea_-_Victor_14901B.ogg",
+"cap": "Мусоргский. «Песня о блохе» — Фёдор Шаляпин"
+},
+{
+"id": "chaliapin_vanya",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Feodor_Chaliapin_-_Ach_ty,_Wania!_-_%D0%93OCT_5289-56.ogg",
+"cap": "«Ах ты, Ваня» — Фёдор Шаляпин"
+},
+{
+"id": "chaliapin_ochi",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Ochi_chernie.ogg",
+"cap": "«Очи чёрные» — Фёдор Шаляпин"
+},
+{
+"id": "chaliapin_smotr",
+"c": "ru",
+"y": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B8%D0%BD%D0%BA%D0%B0_%D0%9D%D0%BE%D1%87%D0%BD%D0%BE%D0%B9_%D1%81%D0%BC%D0%BE%D1%82%D1%80_(%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD).ogg",
+"cap": "Глинка. «Ночной смотр» — Фёдор Шаляпин"
+},
+{
+"id": "chaliapin_prophet",
+"c": "ru",
+"y": 1928,
+"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_Feodor_Chaliapin_-_The_Prophet,_Op._49_-_Rimsky-Korsakov_-_Pushkin_-_Gramophone-db1103-2-022043.flac",
+"cap": "Римский-Корсаков. «Пророк» — Фёдор Шаляпин, 1928"
+},
+{
+"id": "korobushka_1927",
+"c": "ru",
+"y": 1927,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%80%D0%BE%D0%B1%D1%83%D1%88%D0%BA%D0%B0,_%D0%94%D0%B0%D0%B2%D0%B8%D0%B4_%D0%9C%D0%B5%D0%B4%D0%BE%D0%B2,_%D0%B0%D0%BA%D0%BA._%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80,_Victor,_1927.ogg",
+"cap": "«Коробушка» — Давид Медов, 1927"
+},
+{
+"id": "onegin_1905",
+"c": "ru",
+"y": 1905,
+"page": "https://commons.wikimedia.org/wiki/File:Victor_31463-Eugene_Onegin-Aria.ogg",
+"cap": "Чайковский. Ария Ленского из «Евгения Онегина» — Альберт Янпольский, 1905"
+},
+{
+"id": "tsar_hymn",
+"c": "ru",
+"y": 1895,
+"page": "https://commons.wikimedia.org/wiki/File:Bozhe,_tsarya_khrani!.ogg",
+"cap": "Львов. «Боже, царя храни!» — хор и оркестр Петербургского филармонического общества, 1915"
+},
+{
+"id": "worker_marseillaise",
+"c": "ru",
+"y": 1917,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B8%D0%BC%D0%BD_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%A0%D0%94%D0%A4%D0%A0_(%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B0%D1%8F-%D0%9C%D0%B0%D1%80%D1%81%D0%B5%D0%BB%D1%8C%D0%B5%D0%B7%D0%B0).oga",
+"cap": "«Рабочая Марсельеза» — гимн Российской республики, 1917"
+},
+{
+"id": "nutcracker_ov",
+"c": "ru",
+"y": 1892,
+"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_American_Symphony_Orchestra_-_Casse-Noisette_Suite_-_a_Overture_miniature,_b_Danse_Chinoise_-_Pyotr_Ilyich_Tchaikovsky_-_Edison-80594r-6250.flac",
+"cap": "Чайковский. «Щелкунчик»: увертюра и китайский танец"
+},
+{
+"id": "nutcracker_dragee",
+"c": "ru",
+"y": 1892,
+"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_American_Symphony_Orchestra_-_Casse-Noisette_Suite_-_a_Danse_de_la_F%C3%A9e_Drag%C3%A9e,_b_Danse_des_Mirlitons_-_Pyotr_Ilyich_Tchaikovsky_-_Edison-80594l-6252.flac",
+"cap": "Чайковский. «Щелкунчик»: танец Феи Драже и танец пастушков"
+},
+{
+"id": "swan_scene",
+"c": "ru",
+"y": 1877,
+"page": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_-_Swan_Lake_Op.20_-_Act_II_Pt.1.ogg",
+"cap": "Чайковский. «Лебединое озеро»: сцена у озера"
+},
+{
+"id": "swan_finale",
+"c": "ru",
+"y": 1877,
+"page": "https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky-_Swan_Lake-_Extract_from_Act_4.flac",
+"cap": "Чайковский. «Лебединое озеро»: финал"
+},
+{
+"id": "sleeping_waltz",
+"c": "ru",
+"y": 1890,
+"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_Marek_Weber,_piano_-_The_Sleeping_Beauty_Waltz_-_Tchaikovsky_-_Hmv-fkx110-2b4657.flac",
+"cap": "Чайковский. Вальс из «Спящей красавицы» (фортепиано)"
+},
+{
+"id": "igor_dance",
+"c": "ru",
+"y": 1890,
+"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_Staatskapelle_Berlin_-_Leo_Blech_-_Prince_Igor_-_Alexander_Borodin_-_Dance_No._8_-_Electrola-ej609-62-788.flac",
+"cap": "Бородин. Половецкая пляска из «Князя Игоря»"
+},
+{
+"id": "igor_march",
+"c": "ru",
+"y": 1890,
+"page": "https://commons.wikimedia.org/wiki/File:PDP-CH_-_Staatskapelle_Berlin_-_Leo_Blech_-_Prince_Igor_-_Alexander_Borodin_-_March_-_Electrola-ej609-62-789.flac",
+"cap": "Бородин. Марш из «Князя Игоря»"
+},
+{
+"id": "rach_prelude",
+"c": "ru",
+"y": 1892,
+"page": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_performs_Rachmaninoff%27s_Prelude_in_C_sharp_minor,_Op._3.ogg",
+"cap": "Рахманинов. Прелюдия до-диез минор — играет автор"
+},
+{
+"id": "rach_concerto2",
+"c": "ru",
+"y": 1901,
+"page": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_i._moderato.ogg",
+"cap": "Рахманинов. Второй фортепианный концерт"
+},
+{
+"id": "kiev_gate",
+"c": "ru",
+"y": 1874,
+"page": "https://commons.wikimedia.org/wiki/File:Modest_Mussorgsky_-_pictures_at_an_exhibition_-_x._la_grande_porte_de_kiev_-_allegro_alla_breve._maestoso._con_grandezza.ogg",
+"cap": "Мусоргский. «Богатырские ворота» из «Картинок с выставки»"
+},
+{
+"id": "promenade",
+"c": "ru",
+"y": 1874,
+"page": "https://commons.wikimedia.org/wiki/File:Modest_Mussorgsky_-_pictures_at_an_exhibition_-_promenade_-_allegro_giusto,_nel_modo_russico_senza_allegrezza,_ma.ogg",
+"cap": "Мусоргский. «Прогулка» из «Картинок с выставки»"
+},
+{
+"id": "scheherazade",
+"c": "ru",
+"y": 1888,
+"page": "https://commons.wikimedia.org/wiki/File:Rimsky-Korsakov._Scheherazade,_Symphonic_Suite,_Op._35_-_01_The_Sea_And_Sinbads_Ship.ogg",
+"cap": "Римский-Корсаков. «Шехеразада»: море и корабль Синдбада"
+},
+{
+"id": "overture_1812",
+"c": "ru",
+"y": 1880,
+"page": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_-_Op.49_Ouverture_solennelle_1812.ogg",
+"cap": "Чайковский. Увертюра «1812 год», финал"
+},
+{
+"id": "bald_mountain",
+"c": "ru",
+"y": 1886,
+"page": "https://commons.wikimedia.org/wiki/File:Modest_Mussorgsky_-_night_on_bald_mountain.ogg",
+"cap": "Мусоргский. «Ночь на Лысой горе»"
+},
+{
+"id": "josephine_1910",
+"c": "us",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Come,_Josephine_in_my_flying_machine_(1910,_Ring).mp3",
+"cap": "«Джозефина, садись в мой аэроплан» — Блэнш Ринг, 1910"
+},
+{
+"id": "aeroplane_rag",
+"c": "us",
+"y": 1912,
+"page": "https://commons.wikimedia.org/wiki/File:Aeroplane_Rag_by_Vanasek_%26_Koerner_(1912,_Ragtime_piano).opus",
+"cap": "Ванасек и Кёрнер. «Аэроплан-рэг», 1912"
+},
+{
+"id": "aeroplane_glogau",
+"c": "us",
+"y": 1913,
+"page": "https://commons.wikimedia.org/wiki/File:The_Aeroplane_by_Jack_Glogau_(1913).opus",
+"cap": "Джек Глогау. «Аэроплан», 1913"
+},
+{
+"id": "aeroplane_randall",
+"c": "us",
+"y": 1911,
+"page": "https://commons.wikimedia.org/wiki/File:Berte_C._Randall_-_That_Aeroplane_Rag_(1911).ogg",
+"cap": "Берт Рэндалл. «Тот самый аэроплан-рэг», 1911"
+},
+{
+"id": "chaliapin_volga",
+"c": "ru",
+"y": 1922,
+"page": "https://commons.wikimedia.org/wiki/File:Feodor_Chaliapin_-_Song_of_the_Volga_Boatmen_-_Victor_14901A.ogg",
+"cap": "«Эй, ухнем!» (Песня волжских бурлаков) — Фёдор Шаляпин, Victor"
+},
+{
+"id": "chaliapin_doubt",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Glinka_Chaliapine_Le_doute.ogg",
+"cap": "Глинка. «Сомнение» — Фёдор Шаляпин"
+},
+{
+"id": "dvuglav_march",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%B4_%D0%B4%D0%B2%D1%83%D0%B3%D0%BB%D0%B0%D0%B2%D1%8B%D0%BC_%D0%BE%D1%80%D0%BB%D0%BE%D0%BC.oga",
+"cap": "Й. Ф. Вагнер. «Под двуглавым орлом», марш — русский военный оркестр"
+},
+{
+"id": "ne_vecher",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B9_%D0%B4%D0%B0_%D0%BD%D0%B5_%D0%B2%D0%B5%D1%87%D0%B5%D1%80_-_Oy,_to_ne_vecher.ogg",
+"cap": "«Ой, то не вечер» — казачья песня"
+},
+{
+"id": "free_russia_hymn",
+"c": "ru",
+"y": 1917,
+"page": "https://commons.wikimedia.org/wiki/File:The_hymn_of_free_Russia_-_%D0%93%D0%B8%D0%BC%D0%BD_%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8_(text_and_music_-_1917).ogg",
+"cap": "Гречанинов. «Гимн свободной России», 1917"
+},
+{
+"id": "vavich_troika",
+"c": "ru",
+"y": 1908,
+"page": "https://commons.wikimedia.org/wiki/File:Troyka_Mikhail_Vavitch_1908.ogg",
+"cap": "«Тройка мчится» — Михаил Вавич, 1908"
+},
+{
+"id": "morfessy_tumanno",
+"c": "ru",
+"y": 1913,
+"page": "https://commons.wikimedia.org/wiki/File:Steinberg_Tumanno,_tumanno_Morfessy_(1913).oga",
+"cap": "«Туманно, туманно» — Юрий Морфесси, 1913"
+},
+{
+"id": "sarmatov_pochki",
+"c": "ru",
+"y": 1910,
+"page": "https://commons.wikimedia.org/wiki/File:Stanislav_Sarmatov._Noyut_pochki-1910.ogg",
+"cap": "Сарматов. «Ноют почки» — куплеты, 1910"
+},
+{
+"id": "swan_cygnes",
+"c": "ru",
+"y": 1877,
+"page": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_Swan_Lake_Op.20_No.13._Danses_des_cygnes_V.ogg",
+"cap": "Чайковский. «Лебединое озеро»: танцы лебедей"
+},
+{
+"id": "nutcracker_flowers",
+"c": "ru",
+"y": 1892,
+"page": "https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_Valzer_dei_fiori.ogg",
+"cap": "Чайковский. Вальс цветов из «Щелкунчика»"
+},
+{
+"id": "danube_1914",
+"c": "",
+"y": 1914,
+"page": "https://commons.wikimedia.org/wiki/File:Ion_Ivanovici_-_Waves_of_the_Danube_(Zonophone,_1914).oga",
+"cap": "Иванович. «Дунайские волны», 1914"
+},
+{
+"id": "plevitskaya_sinichka",
+"c": "ru",
+"y": 1912,
+"page": "https://commons.wikimedia.org/wiki/File:Nadezhda_Plevitskaya_Za_morem_sinichka.ogg",
+"cap": "«За морем синичка» — Надежда Плевицкая"
+},
+{
+"id": "roses_south",
+"c": "de",
+"y": 1880,
+"page": "https://commons.wikimedia.org/wiki/File:Strauss,_Rosen_aus_dem_S%C3%BCden.ogg",
+"cap": "Штраус. «Розы с юга»"
+},
+{
+"id": "merry_wives",
+"c": "de",
+"y": 1849,
+"page": "https://commons.wikimedia.org/wiki/File:Overture_to_The_Merry_Wives_of_Windsor_-_U.S._Marine_Band.ogg",
+"cap": "Николаи. «Виндзорские проказницы», увертюра"
+},
+{
+"id": "patrol_miller",
+"c": "us",
+"y": 1943,
+"page": "https://commons.wikimedia.org/wiki/File:Meacham%27s_%22American_Patrol%22,_performed_by_Glenn_Miller.oga",
+"cap": "Мичем. «Американский патруль» — оркестр ВВС армии США Гленна Миллера, 1944"
+},
+{
+"id": "anchors_miller",
+"c": "us",
+"y": 1943,
+"page": "https://commons.wikimedia.org/wiki/File:%22Anchors_Aweigh%22,_performed_by_Glenn_Miller.mp3",
+"cap": "Циммерман. «Поднять якоря» — оркестр ВВС армии США Гленна Миллера, 1944"
+},
+{
+"id": "stardust_army",
+"c": "us",
+"y": 1937,
+"page": "https://commons.wikimedia.org/wiki/File:US_Army_Blues_-_05_-_Stardust.ogg",
+"cap": "Кармайкл. «Звёздная пыль» (1927) — джаз-оркестр армии США Army Blues, запись 2013"
+},
+{
+"id": "bugatti_step",
+"c": "cz",
+"y": 1931,
+"page": "https://commons.wikimedia.org/wiki/File:Jarolslav_Jezek_Orchestra_Bugatti_Step_1931.ogg",
+"cap": "Ежек. «Бугатти-степ» — оркестр Ярослава Ежека, 1931"
+},
+{
+"id": "berliner_luft",
+"c": "de",
+"y": 1941,
+"page": "https://commons.wikimedia.org/wiki/File:Berliner_Luft_(Paul_Lincke)_Lizzi_Waldm%C3%BCller.ogg",
+"cap": "Линке. «Берлинский воздух» — поёт Лиззи Вальдмюллер, 1941"
+},
+{
+"id": "malt_shop",
+"c": "",
+"y": 1957,
+"page": "https://commons.wikimedia.org/wiki/File:Malt_Shop_Bop_(ISRC_USUAN1100496).mp3",
+"cap": "«Бибоп в кафе-мороженом» — Кевин Маклауд, в духе 1950-х (CC BY)"
+},
+{
+"id": "duet_musette",
+"c": "fr",
+"y": 1935,
+"page": "https://commons.wikimedia.org/wiki/File:Duet_Musette_(ISRC_USUAN1100250).mp3",
+"cap": "«Мюзет вдвоём» — Кевин Маклауд, в духе парижских балов (CC BY)"
+},
+{
+"id": "own_avto",
+"c": "",
+"y": 1895,
+"page": "",
+"cap": "«Автоимперия», марш (духовой оркестр)"
+},
+{
+"id": "own_reel",
+"c": "",
+"y": 1899,
+"page": "",
+"cap": "«Кинохроника», регтайм (фортепиано)"
+},
+{
+"id": "own_valse",
+"c": "",
+"y": 1895,
+"page": "",
+"cap": "«Вальс гонщиков» (оркестр)"
+},
+{
+"id": "own_tango",
+"c": "",
+"y": 1913,
+"page": "",
+"cap": "«Танго мотора» (оркестр)"
+},
+{
+"id": "own_jazz",
+"c": "",
+"y": 1917,
+"page": "",
+"cap": "«Гаражный джаз» (оркестр)"
+},
+{
+"id": "own_cake",
+"c": "",
+"y": 1898,
+"page": "",
+"cap": "«Кекуок клаксонов» (фортепиано и банджо)"
+},
+{
+"id": "own_fox",
+"c": "",
+"y": 1914,
+"page": "",
+"cap": "«Фокстрот на набережной» (оркестр)"
+},
+{
+"id": "own_charl",
+"c": "",
+"y": 1923,
+"page": "",
+"cap": "Чарльстон «Полный газ» (оркестр)"
+},
+{
+"id": "own_aero",
+"c": "",
+"y": 1909,
+"page": "",
+"cap": "«Авиационный марш» (духовой оркестр)"
+},
+{
+"id": "own_pole",
+"c": "",
+"y": 1910,
+"page": "",
+"cap": "«Вальс над полем» (оркестр)"
+},
+{
+"id": "own_polka",
+"c": "cz",
+"y": 1900,
+"page": "",
+"cap": "«Полька из Болеслава» (духовой оркестр)"
+},
+{
+"id": "own_vals_se",
+"c": "se",
+"y": 1905,
+"page": "",
+"cap": "«Вальс у Гёта-Эльв» (оркестр)"
+},
+{
+"id": "own_march_jp",
+"c": "jp",
+"y": 1900,
+"page": "",
+"cap": "«Марш Иокогамы» (духовой оркестр)"
+},
+{
+"id": "own_swing",
+"c": "",
+"y": 1936,
+"page": "",
+"cap": "«Свинг сборочной линии» (биг-бэнд)"
+},
+{
+"id": "own_boogie",
+"c": "",
+"y": 1938,
+"page": "",
+"cap": "«Буги-вуги ремонтной ямы» (фортепиано)"
+},
+{
+"id": "own_musette",
+"c": "fr",
+"y": 1934,
+"page": "",
+"cap": "«Мюзет у заставы» (аккордеон)"
+},
+{
+"id": "own_ballad",
+"c": "",
+"y": 1947,
+"page": "",
+"cap": "«Огни шоссе», баллада (тенор-саксофон и струнные)"
+},
+{
+"id": "own_rock",
+"c": "",
+"y": 1955,
+"page": "",
+"cap": "«Рок-н-ролл на автостраде» (ансамбль)"
+},
+{
+"id": "own_march_su",
+"c": "ru",
+"y": 1932,
+"page": "",
+"cap": "«Марш автозавода» (духовой оркестр)"
+},
+{
+"id": "own_vals_war",
+"c": "",
+"y": 1942,
+"page": "",
+"cap": "«Вальс в затемнённом городе» (оркестр)"
+},
+{
+"id": "own_twist",
+"c": "",
+"y": 1961,
+"page": "",
+"cap": "«Твист у бензоколонки» (саксофон и орган)"
+},
+{
+"id": "own_bossa",
+"c": "",
+"y": 1963,
+"page": "",
+"cap": "«Босса-нова у моря» (флейта и гитара)"
+},
+{
+"id": "own_beat",
+"c": "",
+"y": 1965,
+"page": "",
+"cap": "«Четыре цилиндра», бит (бит-квартет)"
+},
+{
+"id": "own_soul",
+"c": "",
+"y": 1967,
+"page": "",
+"cap": "«Соул третьей смены» (соул-оркестр)"
+},
+{
+"id": "own_hard",
+"c": "",
+"y": 1972,
+"page": "",
+"cap": "«Восемь цилиндров», рок (рок-группа)"
+},
+{
+"id": "own_via",
+"c": "",
+"y": 1975,
+"page": "",
+"cap": "«Песня о новой машине» (ВИА)"
+},
+{
+"id": "own_disco",
+"c": "",
+"y": 1977,
+"page": "",
+"cap": "«Ночная автострада», диско (диско-оркестр)"
+},
+{
+"id": "own_theme",
+"c": "",
+"y": 1982,
+"page": "",
+"cap": "«Гран-при», тема (медь и рок-группа)"
+},
+{
+"id": "own_synth",
+"c": "",
+"y": 1984,
+"page": "",
+"cap": "«Неон на приборной доске» (синтезаторы)"
+},
+{
+"id": "own_pballad",
+"c": "",
+"y": 1987,
+"page": "",
+"cap": "«Последний круг», баллада (саксофон, гитара и струнные)"
+},
+{
+"id": "own_dance",
+"c": "",
+"y": 1993,
+"page": "",
+"cap": "«Турбо» (синтезаторы)"
+},
+{
+"id": "own_chill",
+"c": "",
+"y": 1996,
+"page": "",
+"cap": "«Дождь на автобане» (труба с сурдиной и электропиано)"
+}
+],
+"own": {
+"own_avto": {
+"y": 1895,
+"c": "",
+"cap": "«Автоимперия», марш (духовой оркестр)"
+},
+"own_aero": {
+"y": 1909,
+"c": "",
+"cap": "«Авиационный марш» (духовой оркестр)"
+},
+"own_pole": {
+"y": 1910,
+"c": "",
+"cap": "«Вальс над полем» (салонный оркестр)"
+},
+"own_reel": {
+"y": 1899,
+"c": "",
+"cap": "«Кинохроника», регтайм (фортепиано)"
+},
+"own_valse": {
+"y": 1895,
+"c": "",
+"cap": "«Вальс гонщиков» (оркестр)"
+},
+"own_tango": {
+"y": 1913,
+"c": "",
+"cap": "«Танго мотора» (оркестр)"
+},
+"own_cake": {
+"y": 1898,
+"c": "",
+"cap": "«Кекуок клаксонов» (фортепиано и банджо)"
+},
+"own_fox": {
+"y": 1914,
+"c": "",
+"cap": "«Фокстрот на набережной» (оркестр)"
+},
+"own_jazz": {
+"y": 1917,
+"c": "",
+"cap": "«Гаражный джаз» (джаз-бэнд)"
+},
+"own_charl": {
+"y": 1923,
+"c": "",
+"cap": "Чарльстон «Полный газ» (оркестр)"
+},
+"own_polka": {
+"y": 1900,
+"c": "cz",
+"cap": "«Полька из Болеслава» (духовой оркестр)"
+},
+"own_vals_se": {
+"y": 1905,
+"c": "se",
+"cap": "«Вальс у Гёта-Эльв» (оркестр)"
+},
+"own_march_jp": {
+"y": 1900,
+"c": "jp",
+"cap": "«Марш Иокогамы» (духовой оркестр)"
+},
+"own_swing": {
+"y": 1936,
+"c": "",
+"cap": "«Свинг сборочной линии» (биг-бэнд)"
+},
+"own_boogie": {
+"y": 1938,
+"c": "",
+"cap": "«Буги-вуги ремонтной ямы» (фортепиано)"
+},
+"own_musette": {
+"y": 1934,
+"c": "fr",
+"cap": "«Мюзет у заставы» (аккордеон)"
+},
+"own_ballad": {
+"y": 1947,
+"c": "",
+"cap": "«Огни шоссе», баллада (тенор-саксофон и струнные)"
+},
+"own_rock": {
+"y": 1955,
+"c": "",
+"cap": "«Рок-н-ролл на автостраде» (ансамбль)"
+},
+"own_march_su": {
+"y": 1932,
+"c": "ru",
+"cap": "«Марш автозавода» (духовой оркестр)"
+},
+"own_vals_war": {
+"y": 1942,
+"c": "",
+"cap": "«Вальс в затемнённом городе» (оркестр)"
+},
+"own_twist": {
+"y": 1961,
+"c": "",
+"cap": "«Твист у бензоколонки» (саксофон и орган)"
+},
+"own_bossa": {
+"y": 1963,
+"c": "",
+"cap": "«Босса-нова у моря» (флейта и гитара)"
+},
+"own_beat": {
+"y": 1965,
+"c": "",
+"cap": "«Четыре цилиндра», бит (бит-квартет)"
+},
+"own_soul": {
+"y": 1967,
+"c": "",
+"cap": "«Соул третьей смены» (соул-оркестр)"
+},
+"own_hard": {
+"y": 1972,
+"c": "",
+"cap": "«Восемь цилиндров», рок (рок-группа)"
+},
+"own_via": {
+"y": 1975,
+"c": "ru",
+"cap": "«Песня о новой машине» (ВИА)"
+},
+"own_disco": {
+"y": 1977,
+"c": "",
+"cap": "«Ночная автострада», диско (диско-оркестр)"
+},
+"own_theme": {
+"y": 1982,
+"c": "",
+"cap": "«Гран-при», тема (медь и рок-группа)"
+},
+"own_synth": {
+"y": 1984,
+"c": "",
+"cap": "«Неон на приборной доске» (синтезаторы)"
+},
+"own_pballad": {
+"y": 1987,
+"c": "",
+"cap": "«Последний круг», баллада (саксофон, гитара и струнные)"
+},
+"own_dance": {
+"y": 1993,
+"c": "",
+"cap": "«Турбо» (синтезаторы)"
+},
+"own_chill": {
+"y": 1996,
+"c": "",
+"cap": "«Дождь на автобане» (труба с сурдиной и электропиано)"
+}
+}
+}

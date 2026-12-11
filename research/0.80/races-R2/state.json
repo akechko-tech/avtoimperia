@@ -1,0 +1,43 @@
+{
+ "updated": "2026-12-11 01:07:36",
+ "total": 168,
+ "with_data": 167,
+ "held_false": [
+  "itgp-1929"
+ ],
+ "no_data_yet": [
+  "nurb1927-1927"
+ ],
+ "core_complete": 0,
+ "missing_by_field": {
+  "name.ru": 166,
+  "venue.direction": 164,
+  "result.avg_kmh": 161,
+  "prizes": 144,
+  "venue.variant": 111,
+  "result.pole": 102,
+  "start.type": 100,
+  "weather": 91,
+  "result.starters": 90,
+  "result.classified": 90,
+  "venue.dist_km": 86,
+  "venue.laps": 84,
+  "result.fastest_lap": 82,
+  "rules.winner_by": 79,
+  "venue.lap_km": 74,
+  "format": 71,
+  "rules.formula": 53,
+  "result.time": 36,
+  "date.from": 15,
+  "name.orig": 14,
+  "venue.name": 4,
+  "all": 1
+ },
+ "with_year_article": 135,
+ "diff_count": 105,
+ "log": [
+  "00:47 — загружены статьи сезонов 1930–1939 и 18 статей года; первая сборка паспортов (108 заездов с данными)",
+  "01:08 — загружены сезоны 1906–1914, 1921–1939, 1946–1949, статьи чемпионатов, 12 статей серий, около 60 статей года 1930–1949, 8 статей о трассах; собраны паспорта 167 из 168 (нет данных — nurb1927-1927), первая сборка circuits.jsonl (23 варианта 8 трасс). Сессия прерывалась в 01:07 и возобновлена."
+ ],
+ "next": "очередь tools/queue.tsv (статьи года 1938–1949 и 1906–1929, оставшиеся трассы), затем: tools/seasons.py, tools/circuits.py, tools/build.py; дописать circ_manual.py (трассы из статей о гонках, файлы схем), прочитать правила старта у Гран-при 1906–1914"
+}

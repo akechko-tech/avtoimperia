@@ -1,0 +1,61 @@
+se	cat	filetype:audio deepcategory:"Audio files of music of Sweden"
+se	cat2	filetype:audio deepcategory:"Music of Sweden"
+se	lic	filetype:audio hastemplate:"PD-Sweden"
+cz	cat	filetype:audio deepcategory:"Audio files of music of the Czech Republic"
+cz	cat2	filetype:audio deepcategory:"Music of the Czech Republic"
+cz	names	filetype:audio Fučík OR Kmoch OR Hašler OR Ježek OR Nedbal OR Vejvoda OR Vacek OR Fucik
+kr	cat	filetype:audio deepcategory:"Audio files of music of South Korea"
+kr	cat2	filetype:audio deepcategory:"Music of Korea"
+kr	lic	filetype:audio hastemplate:"PD-South Korea"
+jp	lic	filetype:audio hastemplate:"PD-Japan-audio"
+cn	cat	filetype:audio deepcategory:"Audio files of music of China"
+cn	cat2	filetype:audio deepcategory:"Music of China"
+cn	lic	filetype:audio hastemplate:"PD-China"
+in	cat	filetype:audio deepcategory:"Audio files of music of India"
+in	lic	filetype:audio hastemplate:"PD-India"
+ru	milru	filetype:audio hastemplate:"Mil.ru"
+ru	lic	filetype:audio hastemplate:"PD-Russia"
+ru	lic2	filetype:audio hastemplate:"PD-RusEmpire"
+ru	cat	filetype:audio deepcategory:"Audio files of music of the Soviet Union"
+ru	cat2	filetype:audio deepcategory:"Audio files of music of Russia"
+jp	lic2	filetype:audio hastemplate:"PD-Japan"
+jp	cat2	filetype:audio deepcategory:"Music of Japan" -train -railway
+xx	d1930	filetype:audio incategory:"Music in 1930|Music in 1931|Music in 1932|Music in 1933|Music in 1934|Music in 1935|Music in 1936|Music in 1937|Music in 1938|Music in 1939"
+xx	d1940	filetype:audio incategory:"Music in 1940|Music in 1941|Music in 1942|Music in 1943|Music in 1944|Music in 1945|Music in 1946|Music in 1947|Music in 1948|Music in 1949"
+xx	d1950	filetype:audio incategory:"Music in 1950|Music in 1951|Music in 1952|Music in 1953|Music in 1954|Music in 1955|Music in 1956|Music in 1957|Music in 1958|Music in 1959"
+xx	d1960	filetype:audio incategory:"Music in 1960|Music in 1961|Music in 1962|Music in 1963|Music in 1964|Music in 1965|Music in 1966|Music in 1967|Music in 1968|Music in 1969"
+xx	d1970	filetype:audio incategory:"Music in 1970|Music in 1971|Music in 1972|Music in 1973|Music in 1974|Music in 1975|Music in 1976|Music in 1977|Music in 1978|Music in 1979"
+xx	d1980	filetype:audio incategory:"Music in 1980|Music in 1981|Music in 1982|Music in 1983|Music in 1984|Music in 1985|Music in 1986|Music in 1987|Music in 1988|Music in 1989"
+xx	d1990	filetype:audio incategory:"Music in 1990|Music in 1991|Music in 1992|Music in 1993|Music in 1994|Music in 1995|Music in 1996|Music in 1997|Music in 1998|Music in 1999"
+xx	pdpch-dance	filetype:audio intitle:"PDP-CH" foxtrot OR "fox-trot" OR "fox trot" OR tango OR slowfox OR "one-step" OR Tanzorchester
+de	pdpch-de	filetype:audio intitle:"PDP-CH" Walzer OR Marsch OR Polka OR Schlager OR Operette OR Lincke OR Kollo OR Tauber OR Weber
+fr	pdpch-fr	filetype:audio intitle:"PDP-CH" chanson OR valse OR java OR musette OR Chevalier OR Mistinguett OR Boyer OR Baker OR Trenet
+it	pdpch-it	filetype:audio intitle:"PDP-CH" canzone OR napoletana OR Caruso OR Schipa OR "O sole mio" OR tarantella OR serenata
+xx	cc0ch	filetype:audio intitle:"CC0-CH" -Butterfly -Symphony -Sinfonie
+uk	cat	filetype:audio deepcategory:"Audio files of music of the United Kingdom"
+fr	cat	filetype:audio deepcategory:"Audio files of music of France"
+de	cat	filetype:audio deepcategory:"Audio files of music of Germany"
+it	cat	filetype:audio deepcategory:"Audio files of music of Italy"
+us	cat	filetype:audio deepcategory:"Audio files of music of the United States" -Sousa
+uk	hall	filetype:audio "music hall" OR "music-hall"
+it	nap	filetype:audio deepcategory:"Canzone napoletana"
+fr	chanson	filetype:audio deepcategory:"Chanson"
+us	bands	filetype:audio "Airmen of Note" OR "Army Blues" OR "Jazz Ambassadors" OR "Navy Commodores" OR "Glenn Miller"
+se	78f	filetype:audio intitle:"SMV" intitle:"78F"
+se	mm78	filetype:audio intitle:"SMV" intitle:"MM78"
+it	icbsa	filetype:audio intitle:ICBSA
+kr	gongu	filetype:audio insource:"copyright.or.kr"
+jp	ndl	filetype:audio insource:"dl.ndl.go.jp"
+xx	pdp-fox	filetype:audio hastemplate:Pdproject foxtrot OR "fox trot" OR "fox-trot" OR tango OR charleston OR "one step" OR rumba OR swing
+xx	pdp-jazz	filetype:audio hastemplate:Pdproject jazz OR blues OR stomp OR rag OR "dance orchestra" OR "dance band" OR Tanzorchester
+de	pdp-de	filetype:audio hastemplate:Pdproject Walzer OR Marsch OR Polka OR Schlager OR Operette OR Lincke OR Kollo OR Tauber OR "Marek Weber" OR Lehár OR Kálmán
+fr	pdp-fr	filetype:audio hastemplate:Pdproject chanson OR valse OR java OR musette OR Chevalier OR Mistinguett OR Boyer OR Trenet OR Piaf OR Sablon OR Rossi
+uk	stars	filetype:audio "Harry Lauder" OR "Florrie Forde" OR "George Formby" OR "Gracie Fields" OR "Marie Lloyd" OR "Vesta Tilley" OR "Harry Champion" OR "Billy Williams" OR "Gus Elen" OR "Will Fyffe" OR "Jack Hylton" OR "Noel Gay"
+fr	stars	filetype:audio Mayol OR Fréhel OR Mistinguett OR "Maurice Chevalier" OR Fragson OR Dranem OR Polin OR "Yvette Guilbert" OR Bruant OR Damia OR "Berthe Sylva" OR Georgius OR musette OR "Vincent Scotto"
+de	stars	filetype:audio Lincke OR "Walter Kollo" OR "Otto Reutter" OR "Claire Waldoff" OR "Richard Tauber" OR "Comedian Harmonists" OR "Marek Weber" OR "Dajos Béla" OR "Paul Godwin" OR Schlager OR "Jean Gilbert" OR "Leo Fall"
+it	stars	filetype:audio "canzone napoletana" OR "Gennaro Pasquariello" OR "Fernando De Lucia" OR "Elvira Donnarumma" OR "Torna a Surriento" OR "Core 'ngrato" OR "Santa Lucia" OR "Funiculì" OR mandolino OR tarantella
+ru	stars	filetype:audio Утёсов OR Дунаевский OR Чернецкий OR Юрьева OR Козин OR Вертинский OR Лещенко OR танго OR фокстрот OR Вяльцева OR Плевицкая OR Цфасман
+us	lomax	filetype:audio deepcategory:"John Lomax" OR deepcategory:"Alan Lomax"
+us	d1930b	filetype:audio hastemplate:"PD-USGov" swing OR "big band" OR jazz OR blues OR ragtime OR boogie
+cz	names2	filetype:audio "Slavonic Dance" OR "Humoresque" OR "Bartered Bride" OR Polka OR "Kmoch" OR "Škoda lásky" OR "Beer Barrel"
+se	names	filetype:audio Peterson-Berger OR Alfvén OR "Ernst Rolf" OR Jularbo OR Taube OR Bellman OR "Sven-Olof Sandberg" OR Stenhammar OR hambo OR schottis OR gammaldans

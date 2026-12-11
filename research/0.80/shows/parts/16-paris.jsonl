@@ -1,0 +1,175 @@
+{"h": "paris", "year": 1898, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1898-06-15", "to": "1898-07-03"}, "number_de": 1, "held": true}, "add": {}}
+{"h": "paris", "year": 1899, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1899-06-15", "to": "1899-07-09"}, "number_de": 2, "held": true}, "add": {}}
+{"h": "paris", "year": 1901, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1901-01-21", "to": "1901-02-10"}, "number_de": 3, "_slot": "early", "held": true}, "add": {}}
+{"h": "paris", "year": 1901, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1901-12-10", "to": "1901-12-25"}, "number_de": 4, "held": true}, "add": {}}
+{"h": "paris", "year": 1902, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1902-12-10", "to": "1902-12-25"}, "number_de": 5, "held": true}, "add": {}}
+{"h": "paris", "year": 1903, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1903-12-10", "to": "1903-12-25"}, "number_de": 6, "held": true}, "add": {}}
+{"h": "paris", "year": 1904, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1904-12-09", "to": "1904-12-25"}, "number_de": 7, "held": true}, "add": {}}
+{"h": "paris", "year": 1905, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1905-12-08", "to": "1905-12-24"}, "number_de": 8, "held": true}, "add": {}}
+{"h": "paris", "year": 1906, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1906-12-07", "to": "1906-12-23"}, "number_de": 9, "held": true}, "add": {}}
+{"h": "paris", "year": 1907, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": null, "to": null}, "number_de": 10, "held": true}, "add": {}}
+{"h": "paris", "year": 1908, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1908-11-28", "to": "1908-12-13"}, "number_de": 11, "held": true}, "add": {}}
+{"h": "paris", "year": 1910, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1910-12-03", "to": "1910-12-18"}, "number_de": 12, "held": true}, "add": {}}
+{"h": "paris", "year": 1912, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1912-12-07", "to": "1912-12-22"}, "number_de": 13, "held": true}, "add": {}}
+{"h": "paris", "year": 1919, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1919-10-09", "to": "1919-10-19"}, "number_de": 15, "held": true}, "add": {}}
+{"h": "paris", "year": 1921, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1921-10-05", "to": "1921-10-16"}, "number_de": 16, "held": true}, "add": {}}
+{"h": "paris", "year": 1922, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1922-10-04", "to": "1922-10-15"}, "number_de": 17, "held": true}, "add": {}}
+{"h": "paris", "year": 1923, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1923-10-04", "to": "1923-10-14"}, "number_de": 18, "held": true}, "add": {}}
+{"h": "paris", "year": 1924, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1924-10-02", "to": "1924-10-12"}, "number_de": 19, "held": true}, "add": {}}
+{"h": "paris", "year": 1926, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1926-10-07", "to": "1926-10-17"}, "number_de": 20, "held": true}, "add": {}}
+{"h": "paris", "year": 1927, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1927-10-06", "to": "1927-10-16"}, "number_de": 21, "held": true}, "add": {}}
+{"h": "paris", "year": 1928, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1928-10-04", "to": "1928-10-14"}, "number_de": 22, "held": true}, "add": {}}
+{"h": "paris", "year": 1929, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1929-10-03", "to": "1929-10-13"}, "number_de": 23, "held": true}, "add": {}}
+{"h": "paris", "year": 1929, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {}, "add": {"side_shows": [{"what": "мотоциклы", "date": {"from": "1929-10-23", "to": "1929-11-04"}}]}}
+{"h": "paris", "year": 1929, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {}, "add": {"side_shows": [{"what": "грузовики", "date": {"from": "1929-11-14", "to": "1929-11-24"}}]}}
+{"h": "paris", "year": 1930, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1930-10-02", "to": "1930-10-12"}, "number_de": 24, "held": true}, "add": {}}
+{"h": "paris", "year": 1931, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1931-10-01", "to": "1931-10-11"}, "number_de": 25, "held": true}, "add": {}}
+{"h": "paris", "year": 1931, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {}, "add": {"side_shows": [{"what": "грузовики", "date": {"from": "1931-11-28", "to": "1931-12-06"}}]}}
+{"h": "paris", "year": 1932, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1932-10-06", "to": "1932-10-16"}, "number_de": 26, "held": true}, "add": {}}
+{"h": "paris", "year": 1933, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1933-10-05", "to": null}, "number_de": 27, "held": true}, "add": {}}
+{"h": "paris", "year": 1934, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1934-10-04", "to": "1934-10-14"}, "number_de": 28, "held": true}, "add": {}}
+{"h": "paris", "year": 1935, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1935-10-03", "to": "1935-10-13"}, "number_de": 29, "held": true}, "add": {}}
+{"h": "paris", "year": 1936, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1936-10-01", "to": null}, "number_de": 30, "held": true}, "add": {}}
+{"h": "paris", "year": 1937, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1937-10-07", "to": "1937-10-17"}, "number_de": 31, "held": true}, "add": {}}
+{"h": "paris", "year": 1938, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1938-10-13", "to": null}, "number_de": 32, "held": true}, "add": {}}
+{"h": "paris", "year": 1946, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1946-10-03", "to": null}, "number_de": 33, "held": true}, "add": {}}
+{"h": "paris", "year": 1947, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1947-10-23", "to": "1947-11-05"}, "number_de": 34, "held": true}, "add": {}}
+{"h": "paris", "year": 1948, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1948-10-07", "to": "1948-10-17"}, "number_de": 35, "held": true}, "add": {}}
+{"h": "paris", "year": 1949, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1949-10-06", "to": "1949-10-16"}, "number_de": 36, "held": true}, "add": {}}
+{"h": "paris", "year": 1950, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1950-10-05", "to": "1950-10-15"}, "number_de": 37, "_note_de": "Auch Motorräder", "held": true}, "add": {}}
+{"h": "paris", "year": 1951, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1951-10-04", "to": null}, "number_de": 38, "held": true}, "add": {}}
+{"h": "paris", "year": 1952, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1952-10-02", "to": "1952-10-12"}, "number_de": 39, "held": true}, "add": {}}
+{"h": "paris", "year": 1953, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1953-10-01", "to": null}, "number_de": 40, "held": true}, "add": {}}
+{"h": "paris", "year": 1954, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1954-10-07", "to": "1954-10-17"}, "number_de": 41, "held": true}, "add": {}}
+{"h": "paris", "year": 1955, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1955-10-06", "to": null}, "number_de": 42, "held": true}, "add": {}}
+{"h": "paris", "year": 1956, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": null, "to": null}, "number_de": 43, "held": true}, "add": {}}
+{"h": "paris", "year": 1957, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1957-10-03", "to": "1957-10-13"}, "number_de": 44, "held": true}, "add": {}}
+{"h": "paris", "year": 1958, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1958-10-02", "to": "1958-10-12"}, "number_de": 45, "held": true}, "add": {}}
+{"h": "paris", "year": 1959, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1959-10-01", "to": null}, "number_de": 46, "held": true}, "add": {}}
+{"h": "paris", "year": 1960, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": null, "to": null}, "number_de": 47, "held": true}, "add": {}}
+{"h": "paris", "year": 1961, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1961-10-05", "to": "1961-10-15"}, "number_de": 48, "held": true}, "add": {}}
+{"h": "paris", "year": 1962, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1962-10-04", "to": null}, "number_de": 49, "held": true}, "add": {}}
+{"h": "paris", "year": 1963, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1963-10-03", "to": "1963-10-13"}, "number_de": 50, "held": true}, "add": {}}
+{"h": "paris", "year": 1964, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1964-10-01", "to": "1964-10-11"}, "number_de": 51, "held": true}, "add": {}}
+{"h": "paris", "year": 1965, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1965-10-07", "to": "1965-10-17"}, "number_de": 52, "held": true}, "add": {}}
+{"h": "paris", "year": 1966, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": null, "to": null}, "number_de": 53, "held": true}, "add": {}}
+{"h": "paris", "year": 1967, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1967-10-06", "to": null}, "number_de": 54, "held": true}, "add": {}}
+{"h": "paris", "year": 1968, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1968-10-03", "to": null}, "number_de": 55, "held": true}, "add": {}}
+{"h": "paris", "year": 1969, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1969-10-02", "to": "1969-10-12"}, "number_de": 56, "held": true}, "add": {}}
+{"h": "paris", "year": 1970, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1970-10-01", "to": "1970-10-11"}, "number_de": 57, "held": true}, "add": {}}
+{"h": "paris", "year": 1971, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1971-10-07", "to": "1971-10-17"}, "number_de": 58, "held": true}, "add": {}}
+{"h": "paris", "year": 1972, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1972-10-05", "to": "1972-10-15"}, "number_de": 59, "held": true}, "add": {}}
+{"h": "paris", "year": 1973, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1973-10-04", "to": "1973-10-14"}, "number_de": 60, "held": true}, "add": {}}
+{"h": "paris", "year": 1974, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1974-10-03", "to": null}, "number_de": 61, "held": true}, "add": {}}
+{"h": "paris", "year": 1975, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1975-10-02", "to": null}, "number_de": 62, "held": true}, "add": {}}
+{"h": "paris", "year": 1976, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1976-10-07", "to": "1976-10-17"}, "number_de": 63, "held": true}, "add": {}}
+{"h": "paris", "year": 1977, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": null, "to": null}, "number_de": 64, "_note_de": "Zweirad", "held": true}, "add": {}}
+{"h": "paris", "year": 1978, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1978-10-05", "to": "1978-10-15"}, "number_de": 65, "held": true}, "add": {}}
+{"h": "paris", "year": 1979, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1979-09-28", "to": "1979-10-07"}, "number_de": 66, "_note_de": "Zweirad", "held": true}, "add": {}}
+{"h": "paris", "year": 1980, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1980-10-02", "to": "1980-10-12"}, "number_de": 67, "held": true}, "add": {}}
+{"h": "paris", "year": 1982, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1982-10-07", "to": "1982-10-10"}, "held": true}, "add": {}}
+{"h": "paris", "year": 1994, "kind": "show", "src": "de:Mondial de l’Automobile", "set": {"date": {"from": "1994-10-06", "to": "1994-10-16"}, "held": true}, "add": {}}
+{"h": "paris", "year": 1898, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 1, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1913, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 14, "_title_en": "\"Salon de l'Automobile\""}, "add": {}}
+{"h": "paris", "year": 1919, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 15, "_title_en": "\"Salon de l'Automobile\" (Model Year 1920) The first \"Salon\" since 1913."}, "add": {}}
+{"h": "paris", "year": 1919, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1919-10-09", "to": null}}, "add": {}}
+{"h": "paris", "year": 1919, "kind": "show", "src": "en:Paris Motor Show", "set": {"exhibitors": 118, "french_car_makers": 65}, "add": {}}
+{"h": "paris", "year": 1920, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": false, "_why_en": ""}, "add": {}}
+{"h": "paris", "year": 1921, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 16, "_title_en": "\"Salon de l'Automobile\" (Model Year 1922)"}, "add": {}}
+{"h": "paris", "year": 1922, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 17, "_title_en": "\"Salon de l'Automobile\" (Model Year 1923)"}, "add": {}}
+{"h": "paris", "year": 1922, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1922-10-04", "to": null}}, "add": {}}
+{"h": "paris", "year": 1922, "kind": "show", "src": "en:Paris Motor Show", "set": {"exhibitors": 113, "french_car_makers": 81}, "add": {}}
+{"h": "paris", "year": 1923, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 18, "_title_en": "\"Salon de l'Automobile\" (Model Year 1924)"}, "add": {}}
+{"h": "paris", "year": 1924, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 19, "_title_en": "\"Salon de l'Automobile\" (Model Year 1925)"}, "add": {}}
+{"h": "paris", "year": 1924, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1924-10-02", "to": null}}, "add": {}}
+{"h": "paris", "year": 1924, "kind": "show", "src": "en:Paris Motor Show", "set": {"exhibitors": 116, "french_car_makers": 78}, "add": {}}
+{"h": "paris", "year": 1925, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": false, "_why_en": "due to the venue having been allocated to an Exhibition of Decorative Arts"}, "add": {}}
+{"h": "paris", "year": 1926, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 20, "_title_en": "\"Salon de l'Automobile\" (Model Year 1927)"}, "add": {}}
+{"h": "paris", "year": 1926, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1926-10-07", "to": null}}, "add": {}}
+{"h": "paris", "year": 1926, "kind": "show", "src": "en:Paris Motor Show", "set": {"exhibitors": 126, "french_car_makers": 81}, "add": {}}
+{"h": "paris", "year": 1927, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 21, "_title_en": "\"Salon de l'Automobile\" (Model Year 1928)"}, "add": {}}
+{"h": "paris", "year": 1928, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 22, "_title_en": "\"Salon de l'Automobile\" (Model Year 1929)"}, "add": {}}
+{"h": "paris", "year": 1929, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 23, "_title_en": "\"Salon de l'Automobile\" (Model Year 1930)"}, "add": {}}
+{"h": "paris", "year": 1930, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 24, "_title_en": "\"Salon de l'Automobile\" (Model Year 1931)"}, "add": {}}
+{"h": "paris", "year": 1930, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1930-10-02", "to": null}}, "add": {}}
+{"h": "paris", "year": 1930, "kind": "show", "src": "en:Paris Motor Show", "set": {"exhibitors": 92, "french_car_makers": 46}, "add": {}}
+{"h": "paris", "year": 1931, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 25, "_title_en": "\"Salon de l'Automobile\" (Model Year 1932)"}, "add": {}}
+{"h": "paris", "year": 1931, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1931-10-01", "to": null}}, "add": {}}
+{"h": "paris", "year": 1931, "kind": "show", "src": "en:Paris Motor Show", "set": {"exhibitors": 79, "french_car_makers": 39}, "add": {}}
+{"h": "paris", "year": 1932, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 26, "_title_en": "\"Salon de l'Automobile\" (Model Year 1933)"}, "add": {}}
+{"h": "paris", "year": 1933, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 27, "_title_en": "\"Salon de l'Automobile\" (Model Year 1934)"}, "add": {}}
+{"h": "paris", "year": 1933, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1933-10-05", "to": null}}, "add": {}}
+{"h": "paris", "year": 1933, "kind": "show", "src": "en:Paris Motor Show", "set": {"french_car_makers": 26}, "add": {}}
+{"h": "paris", "year": 1934, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 28, "_title_en": "\"Salon de l'Automobile\" (Model Year 1935)"}, "add": {}}
+{"h": "paris", "year": 1935, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 29, "_title_en": "\"Salon de l'Automobile\" (Model Year 1936)"}, "add": {}}
+{"h": "paris", "year": 1936, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 30, "_title_en": "\"Salon de l'Automobile\" (Model Year 1937)"}, "add": {}}
+{"h": "paris", "year": 1937, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 31, "_title_en": "\"Salon de l'Automobile\" (Model Year 1938)"}, "add": {}}
+{"h": "paris", "year": 1937, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1937-10-07", "to": null}}, "add": {}}
+{"h": "paris", "year": 1937, "kind": "show", "src": "en:Paris Motor Show", "set": {"french_car_makers": 22}, "add": {}}
+{"h": "paris", "year": 1938, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 32, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1946, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 33, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1947, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 34, "_title_en": "\"Salon de l'Automobile\" (Model Year 1948)"}, "add": {}}
+{"h": "paris", "year": 1947, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1947-10-23", "to": null}}, "add": {}}
+{"h": "paris", "year": 1947, "kind": "show", "src": "en:Paris Motor Show", "set": {"french_car_makers": 27}, "add": {}}
+{"h": "paris", "year": 1948, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 35, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1949, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 36, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1950, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 37, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1951, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 38, "_title_en": "\"Salon de l'Automobile\" (Model Year 1952)"}, "add": {}}
+{"h": "paris", "year": 1951, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1951-10-04", "to": null}}, "add": {}}
+{"h": "paris", "year": 1951, "kind": "show", "src": "en:Paris Motor Show", "set": {"french_car_makers": 23}, "add": {}}
+{"h": "paris", "year": 1952, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 39, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1953, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 40, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1953, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Inter Autoscooter", "article": "Inter Autoscooter", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1954, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 41, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1954, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Facel Vega", "article": "Facel Vega", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1955, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 42, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1955, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Citroën DS", "article": "Citroën DS", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1955, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Alfa Romeo Giulietta Spider", "article": "Alfa Romeo Giulietta (1954)"}]}}
+{"h": "paris", "year": 1955, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Continental Mark II", "article": "Continental Mark II", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1955, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "VELAM Isetta", "article": "VELAM"}]}}
+{"h": "paris", "year": 1956, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 43, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1956, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Facel Vega Excellence", "article": "Facel Vega Excellence", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1957, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 44, "_title_en": "\"Salon de l'Automobile\" (Model Year 1958)"}, "add": {}}
+{"h": "paris", "year": 1957, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1957-10-03", "to": null}}, "add": {}}
+{"h": "paris", "year": 1957, "kind": "show", "src": "en:Paris Motor Show", "set": {"french_car_makers": 24}, "add": {}}
+{"h": "paris", "year": 1958, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 45, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1959, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 46, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1959, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Facel Vega Facellia", "article": "Facel Vega"}]}}
+{"h": "paris", "year": 1960, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 47}, "add": {}}
+{"h": "paris", "year": 1960, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Panhard PL 17 Cabriolet", "article": "Panhard PL 17"}]}}
+{"h": "paris", "year": 1960, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Triumph Italia", "article": "Triumph Italia"}]}}
+{"h": "paris", "year": 1961, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 48, "_title_en": "\"Salon de l'Automobile\" (Model Year 1962)"}, "add": {}}
+{"h": "paris", "year": 1961, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1961-10-05", "to": null}}, "add": {}}
+{"h": "paris", "year": 1961, "kind": "show", "src": "en:Paris Motor Show", "set": {"french_car_makers": 9}, "add": {}}
+{"h": "paris", "year": 1962, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 49, "_title_en": "Salon"}, "add": {}}
+{"h": "paris", "year": 1962, "kind": "show", "src": "en:Paris Motor Show", "set": {"_note_en": "This was the first year the show was held at the Porte de Versailles on the outskirts of Paris."}, "add": {}}
+{"h": "paris", "year": 1962, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Buick Riviera", "article": "Buick Riviera", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1963, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 50, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1964, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 51, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1965, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 52, "_title_en": "\"Salon de l'Automobile\" (Model Year 1966)"}, "add": {}}
+{"h": "paris", "year": 1965, "kind": "show", "src": "en:Paris Motor Show", "set": {"_note_en": "October 1965"}, "add": {}}
+{"h": "paris", "year": 1965, "kind": "show", "src": "en:Paris Motor Show", "set": {"french_car_makers": 9}, "add": {}}
+{"h": "paris", "year": 1966, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 53, "_title_en": ""}, "add": {}}
+{"h": "paris", "year": 1967, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 54, "_title_en": "\"Salon de l'Automobile\" (Model Year 1968)"}, "add": {}}
+{"h": "paris", "year": 1967, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1967-10-06", "to": null}}, "add": {}}
+{"h": "paris", "year": 1967, "kind": "show", "src": "en:Paris Motor Show", "set": {"french_car_makers": 8}, "add": {}}
+{"h": "paris", "year": 1967, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Citroën Dyane", "article": "Citroën Dyane", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1968, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 55, "_title_en": "\"Salon de l'Automobile\" (Model Year 1969)"}, "add": {}}
+{"h": "paris", "year": 1969, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 56, "_title_en": "\"Salon de l'Automobile\" (Model Year 1970)"}, "add": {}}
+{"h": "paris", "year": 1969, "kind": "show", "src": "en:Paris Motor Show", "set": {"_note_en": "last year that Automobiles Hotchkiss exhibited"}, "add": {}}
+{"h": "paris", "year": 1970, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 57, "_title_en": "\"Salon de l'Automobile\" (Model Year 1971)"}, "add": {}}
+{"h": "paris", "year": 1970, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Berliem TR300", "article": "Berliet GR/TR"}]}}
+{"h": "paris", "year": 1974, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 61, "_title_en": "\"Salon de l'Automobile\" (Model Year 1975)"}, "add": {}}
+{"h": "paris", "year": 1974, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Citroën CX", "article": "Citroën CX", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1974, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Porsche 911 Turbo", "article": "Porsche 911 (930)", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1976, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 63, "_title_en": "\"Salon de l'Automobile\" (Model Year 1977) known as a \"Salon de Sobriété\""}, "add": {}}
+{"h": "paris", "year": 1976, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Ferrari 400", "article": "Ferrari 400", "note": "мировая премьера"}]}}
+{"h": "paris", "year": 1978, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 64, "_title_en": "\"Salon de l'Automobile\" (Model Year 1979)"}, "add": {}}
+{"h": "paris", "year": 1978, "kind": "show", "src": "en:Paris Motor Show", "set": {"date": {"from": "1978-10-15", "to": null}}, "add": {}}
+{"h": "paris", "year": 1988, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 73, "_title_en": "edition"}, "add": {}}
+{"h": "paris", "year": 1992, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true, "number_en": 75, "_title_en": "edition"}, "add": {}}
+{"h": "paris", "year": 1992, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Renault Twingo", "article": "Renault Twingo"}]}}
+{"h": "paris", "year": 1998, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": true}, "add": {}}
+{"h": "paris", "year": 1998, "kind": "show", "src": "en:Paris Motor Show", "set": {}, "add": {"debuts": [{"car": "Audi TT", "article": "Audi TT"}]}}
+{"h": "paris", "year": 1998, "kind": "show", "src": "en:Paris Motor Show", "set": {"_note_en": "Renault Vel Satis concept"}, "add": {}}
+{"h": "paris", "year": 2020, "kind": "show", "src": "en:Paris Motor Show", "set": {"held": false, "_why_en": "due to the COVID-19 pandemic"}, "add": {}}

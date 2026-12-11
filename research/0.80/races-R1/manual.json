@@ -1,0 +1,101 @@
+{
+ "degp-1950": {
+  "prizes": [
+   {
+    "name": "Silbernes Lorbeerblatt (Серебряный лавровый лист — высшая спортивная награда Германии)",
+    "to": "Alberto Ascari",
+    "car": "Ferrari",
+    "by": null,
+    "src": "S1"
+   }
+  ],
+  "notes": [
+   "в тексте статьи: стартовало 37 машин, зрителей 400 000; в таблице гонки 36 строк с результатом и одна с неизвестным"
+  ]
+ },
+ "usgp-1959": {
+  "prizes": [
+   {
+    "name": "призовые деньги и несколько акров земли у озера Sebring Lake",
+    "to": "Bruce McLaren",
+    "car": "Cooper-Climax",
+    "by": null,
+    "src": "S1"
+   }
+  ]
+ },
+ "usgp-1966": {
+  "prizes": [
+   {
+    "name": "призовые деньги вместо стартовых: от $20,000 за 1-е место до $2,800 за 20-е (первый год такой системы)",
+    "to": "все финишировавшие по местам",
+    "car": null,
+    "by": "Watkins Glen Grand Prix Corporation",
+    "src": "S1"
+   }
+  ]
+ },
+ "usgp-1971": {
+  "prizes": [
+   {
+    "name": "призовой фонд $267,000 (в статье назван самым большим в Формуле-1)",
+    "to": "по местам",
+    "car": null,
+    "by": null,
+    "src": "S1"
+   }
+  ]
+ },
+ "usgp-1972": {
+  "prizes": [
+   {
+    "name": "призовой фонд $275,000",
+    "to": "по местам",
+    "car": null,
+    "by": null,
+    "src": "S1"
+   }
+  ]
+ },
+ "bgp-1973": {
+  "set": {
+   "start.first_time": "14:00 (British Summer Time)"
+  },
+  "src": {
+   "start.first_time": "S1"
+  }
+ },
+ "argp-1958": {
+  "set": {
+   "weather": "очень жарко; из-за жары дистанцию сократили с 400 до 313 км"
+  },
+  "src": {
+   "weather": "S1"
+  }
+ },
+ "bgp-1950": {
+  "set": {
+   "name.honorary": "Grand Prix d'Europe (входит в официальное название)"
+  }
+ },
+ "gpacf-1951": {
+  "set": {
+   "name.honorary": "European Grand Prix (почётный титул)"
+  }
+ },
+ "monaco-1955": {
+  "set": {
+   "name.honorary": "Grand Prix d'Europe (почётный титул)"
+  }
+ },
+ "degp-1961": {
+  "set": {
+   "name.honorary": "21st European Grand Prix (почётный титул)"
+  }
+ },
+ "bgp-1964": {
+  "set": {
+   "name.honorary": "European Grand Prix (почётный титул)"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "de:Mondial de l’Automobile": {
+  "url": "https://de.wikipedia.org/wiki/Pariser_Autosalon",
+  "lang": "de",
+  "title": "Pariser Autosalon",
+  "fetched": "2026-12-11"
+ },
+ "en:Paris Motor Show": {
+  "url": "https://en.wikipedia.org/wiki/Paris_Motor_Show",
+  "lang": "en",
+  "title": "Paris Motor Show",
+  "fetched": "2026-12-11"
+ }
+}

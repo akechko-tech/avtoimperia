@@ -1,0 +1,202 @@
+{
+ "updated": "2026-12-11 01:06 UTC",
+ "stats": {
+  "total": 235,
+  "written": 235,
+  "with_source": 235,
+  "full": 18,
+  "not_held": 18,
+  "missing_by_field": {
+   "weather": 212,
+   "start.first_time": 199,
+   "start.interval": 185,
+   "result.classified": 182,
+   "rules.formula": 168,
+   "result.avg_kmh": 163,
+   "result.starters": 161,
+   "rules.classes": 152,
+   "start.type": 145,
+   "prizes": 125,
+   "result.time": 124,
+   "schedule.days": 117,
+   "date": 113,
+   "rules.team_scoring": 107,
+   "rules.points": 103,
+   "rules.winner_by": 69,
+   "schedule.stages": 59,
+   "rules.championship": 55,
+   "result.car": 26,
+   "result.winner": 24,
+   "route.points": 12,
+   "route.total_km": 4,
+   "held": 3,
+   "date.to": 2,
+   "venue/route": 2,
+   "name": 1,
+   "date.from": 1,
+   "venue.laps": 1
+  },
+  "by_series": {
+   "pbp": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "pmp": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "brighton": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "turbie": {
+    "n": 18,
+    "src": 18,
+    "full": 10
+   },
+   "pap": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "tdf": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "semmering": {
+    "n": 25,
+    "src": 25,
+    "full": 5
+   },
+   "thousand": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "gb1900": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "pb1901": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "pv1902": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "ventoux": {
+    "n": 21,
+    "src": 21,
+    "full": 1
+   },
+   "pm1903": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "herkomer": {
+    "n": 3,
+    "src": 3,
+    "full": 0
+   },
+   "shelsley": {
+    "n": 20,
+    "src": 20,
+    "full": 0
+   },
+   "x80901": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "peking": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "brooklands": {
+    "n": 18,
+    "src": 18,
+    "full": 0
+   },
+   "nyparis": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "x87575": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "henry": {
+    "n": 3,
+    "src": 3,
+    "full": 0
+   },
+   "alpen": {
+    "n": 5,
+    "src": 5,
+    "full": 0
+   },
+   "x51007": {
+    "n": 2,
+    "src": 2,
+    "full": 0
+   },
+   "x17567": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "jcc200": {
+    "n": 8,
+    "src": 8,
+    "full": 0
+   },
+   "klausen": {
+    "n": 8,
+    "src": 8,
+    "full": 1
+   },
+   "avus1926": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "bgp1926": {
+    "n": 1,
+    "src": 1,
+    "full": 0
+   },
+   "mcrally": {
+    "n": 60,
+    "src": 60,
+    "full": 1
+   },
+   "tamagawa": {
+    "n": 2,
+    "src": 2,
+    "full": 0
+   },
+   "safari": {
+    "n": 4,
+    "src": 4,
+    "full": 0
+   },
+   "dakar": {
+    "n": 21,
+    "src": 21,
+    "full": 0
+   }
+  }
+ }
+}

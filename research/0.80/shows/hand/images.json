@@ -1,0 +1,22 @@
+{"sources": {"frp": ["fr", "Mondial de l'automobile de Paris"], "enp": ["en", "Paris Motor Show"], "iaa": ["de", "Internationale Automobil-Ausstellung"], "iaaen": ["en", "International Motor Show Germany"], "it": ["it", "Salone dell'automobile di Torino"], "tok": ["en", "Tokyo Motor Show"]},
+ "rows": [
+ {"h":"paris","year":1898,"src":"frp","add":{"images":[{"commons":"File:Première exposition automobile internationale (aux Tuileries en 1898, par l'A.C.F.).jpg","what":"Международная выставка автомобилей 1898 года в саду Тюильри"},{"commons":"File:Autosalon Parijs 1898.jpg","what":"афиша выставки 1898 года"}]}},
+ {"h":"paris","year":1901,"src":"frp","add":{"images":[{"commons":"File:Salon de l'automobile, du cycle, et des sports (1901).jpg","what":"Салон автомобиля, велосипеда и спорта 1901 года"}]}},
+ {"h":"paris","year":1910,"src":"enp","add":{"images":[{"commons":"File:12eSalondelAutomobile.jpg","what":"афиша 12-го салона, 3–18 декабря 1910 года, Гран-Пале (Гастон Симоэс де Фонсека)"}]}},
+ {"h":"paris","year":1927,"src":"frp","add":{"images":[{"commons":"File:1927, Salon de l'auto (vue générale des stands à l'intérieur du Grand Palais) - btv1b531901013.jpg","what":"салон 1927 года: общий вид стендов в Гран-Пале"}]}},
+ {"h":"paris","year":1935,"src":"enp","add":{"images":[{"commons":"File:Geparkeerde auto's voor het Grand Palais tijdens de 29ste Salon de l' automobil, Bestanddeelnr 191-0382.jpg","what":"машины у Гран-Пале во время 29-го салона, 1935 год"}]}},
+ {"h":"paris","year":1946,"src":"enp","add":{"images":[{"commons":"File:Salon de l'Automobile de Paris 1946.jpg","what":"Парижский салон 1946 года"}]}},
+ {"h":"berlin","year":1906,"src":"iaa","add":{"images":[{"commons":"File:7. internationale Automobilausstellung in Berlin 1906.jpg","what":"кайзер Вильгельм II осматривает бронеавтомобиль; имя файла — 1906 год, подпись в статье — выставка 1907 года"}]}},
+ {"h":"berlin","year":1907,"src":"iaa","add":{"images":[{"commons":"File:IAA Berlin 1907 NAMAG.jpg","what":"выставка 1907 года в Берлине: стенд NAMAG"}]}},
+ {"h":"berlin","year":1924,"src":"iaa","add":{"images":[{"commons":"File:Bundesarchiv Bild 102-00894, Berlin, Eröffnung der Automobil-Ausstellung.jpg","what":"выставка 1924 года на Кайзердамм: стенд Maybach"},{"commons":"File:Bundesarchiv Bild 102-00893, Berlin, Eröffnung der Automobil-Ausstellung.jpg","what":"выставка 1924 года: зал грузовых машин"}]}},
+ {"h":"berlin","year":1928,"src":"iaa","add":{"images":[{"commons":"File:Bundesarchiv Bild 102-06820, Berlin, Internationale Automobilausstellung.jpg","what":"21-я выставка, 1928 год: стенд Brennabor"},{"commons":"File:Bundesarchiv Bild 102-06825, Berlin, Internationale Automobilausstellung.jpg","what":"Opel «Регент» на 21-й выставке"}]}},
+ {"h":"berlin","year":1931,"src":"iaa","add":{"images":[{"commons":"File:Bundesarchiv Bild 102-11251, Berlin, Eröffnung der Automobilausstellung.jpg","what":"22-я выставка, 1931 год: стенд Wanderer"}]}},
+ {"h":"berlin","year":1933,"src":"iaa","add":{"images":[{"commons":"File:HitleryGoeringEnElSalónDElAutomóvilDeBerlín1933.jpeg","what":"23-я выставка (IAMA), февраль 1933 года"}]}},
+ {"h":"berlin","year":1934,"src":"iaa","add":{"images":[{"commons":"File:Tatra T77 engine and Hitler.jpg","what":"24-я выставка, 1934 год: Ганс Ледвинка показывает Гитлеру шасси Tatra 77"}]}},
+ {"h":"frankfurt","year":1999,"src":"iaaen","add":{"images":[{"commons":"File:VW Concept D (IAA 1999) 1.jpg","what":"Volkswagen Concept D на Франкфуртской выставке 1999 года"}]}},
+ {"h":"turin","year":1955,"src":"it","add":{"images":[{"commons":"File:1955-04-20 Salone Torino Fiat 600 Einaudi Agnelli.jpg","what":"показ Fiat 600 на Туринском салоне 1955 года (Эйнауди, Аньелли)"}],"facts":["На салоне показан Fiat 600."]}},
+ {"h":"milan","year":1932,"src":"it","add":{"images":[{"commons":"File:1932-04-15 Torino Alfa Romeo 8C 2300.jpg","what":"стенд Alfa Romeo на салоне 1932 года, миланский Дворец спорта"}]}},
+ {"h":"turin","year":1957,"src":"it","add":{"images":[{"commons":"File:Barbi al Salone dell'Automobile di Torino 1950.jpg","what":"автобус кузовной фирмы Barbi; подпись в статье — салон 1957 года, имя файла — 1950"}]}},
+ {"h":"turin","year":1974,"src":"it","add":{"images":[{"commons":"File:1974 Turin Auto Show.jpg","what":"общий вид Туринского салона 1974 года"}]}},
+ {"h":"tokyo","year":1981,"src":"tok","add":{"images":[{"commons":"File:Tokyo Motor Show 1981-01.jpg","what":"вход на Токийскую выставку 1981 года"}]}}
+ ]}

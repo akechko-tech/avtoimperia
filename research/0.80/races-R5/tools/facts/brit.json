@@ -1,0 +1,2723 @@
+{
+ "brooklands-1907": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": {
+   "from": "1907-07-06",
+   "to": "1907-07-06"
+  },
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "мировой рекорд за 24 часа (28–29 июня 1907)",
+    "to": "Selwyn F. Edge",
+    "car": "Napier",
+    "distance_mi": 1581.74,
+    "avg_mph": 65.91,
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1907 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1",
+   "date": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя.",
+   "Трек открыт 17 июня 1907 года (завтрак и парад 43 машин). 28–29 июня — первый в мире 24-часовой заезд: С. Ф. Эдж на Napier прошёл 1581,74 мили (65,91 мили/ч); трек освещали более 300 красных железнодорожных фонарей. Первый гоночный день — 6 июля 1907 года, более 10 000 зрителей."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1908": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1908 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1909": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1909 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1910": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1910 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1911": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1911 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1912": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1912 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1913": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1913 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя.",
+   "15 февраля 1913 года Перси Ламберт на Talbot 4,5 л первым прошёл более 100 миль за час (103 мили 1470 ярдов — 167,1 км)."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1914": {
+  "held": null,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1914 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)",
+   "1914: источник говорит лишь, что в Первую мировую трек закрыт для гонок; были ли гонки до августа 1914 года — не сказано"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1920": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1920 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя.",
+   "Гонки возобновились в 1920 году после большого ремонта трека."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1921": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1921 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1922": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1922 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1923": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1923 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1924": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1924 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1925": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1925 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1926": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1926 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя.",
+   "7 августа 1926 года на Бруклендсе прошёл первый Гран-при Великобритании (у игры — отдельная запись bgp1926). С 1926 года — «искусственные» трассы с шиканами."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1927": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1927 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя.",
+   "В 1927 году на Бруклендсе прошёл второй Гран-при Великобритании."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1928": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1928 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "brooklands-1929": {
+  "held": true,
+  "name": {
+   "orig": "Brooklands (race meetings)",
+   "ru": null
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": null,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": null,
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре — безымянная гонка 450 км; в источнике нет гонки такой длины за 1929 год — нужен выбор настоящей гонки (например, дни BARC; JCC 200 миль с 1921 года; 500 миль BRDC — с 1929 года, по источнику не проверено)"
+  ],
+  "src": {
+   "held": "S1",
+   "venue": "S1",
+   "name": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "В игре запись «Бруклендс» не называет гонку года (450 км, овал). В источнике — только общая история трека: гонку года, дату, победителя по этой статье установить нельзя."
+  ],
+  "searched": "https://en.wikipedia.org/wiki/Brooklands"
+ },
+ "jcc200-1921": {
+  "held": true,
+  "name": {
+   "orig": "Junior Car Club 200 Mile Race",
+   "ru": null,
+   "organiser": "Junior Car Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": 321.87,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах",
+   "dist_note": "200 миль по названию гонки; число кругов в источнике не дано"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "лёгкие гоночные машины (вуатюретки): до 1,5 л и до 1100 см³",
+   "classes": [
+    "1.5L",
+    "1100cc"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "класс 1.5L",
+    "to": "Henry Segrave (Talbot-Darracq)",
+    "by": null
+   },
+   {
+    "name": "класс 1100cc",
+    "to": "Archibald Frazer-Nash (GN)",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "Henry Segrave",
+   "car": "Talbot-Darracq",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 322 км — совпадает с 200 милями (321,9 км)"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "venue": "S1+S2",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/JCC_200_Mile_race",
+    "lang": "en",
+    "title": "JCC 200 Mile race",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "schedule.stages"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "jcc200-1922": {
+  "held": true,
+  "name": {
+   "orig": "Junior Car Club 200 Mile Race",
+   "ru": null,
+   "organiser": "Junior Car Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": 321.87,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах",
+   "dist_note": "200 миль по названию гонки; число кругов в источнике не дано"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "лёгкие гоночные машины (вуатюретки): до 1,5 л и до 1100 см³",
+   "classes": [
+    "1.5L",
+    "1100cc"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "класс 1.5L",
+    "to": "Kenelm Lee Guinness (Talbot-Darracq)",
+    "by": null
+   },
+   {
+    "name": "класс 1100cc",
+    "to": "Robert Benoist (Salmson)",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 322 км — совпадает с 200 милями (321,9 км)",
+   "в 1922 году общего победителя не было: классы ехали отдельно"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "venue": "S1+S2",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/JCC_200_Mile_race",
+    "lang": "en",
+    "title": "JCC 200 Mile race",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "классы ехали отдельными гонками, общего победителя нет"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "schedule.stages",
+   "result.winner",
+   "result.car",
+   "result.time",
+   "result.avg_kmh"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "jcc200-1923": {
+  "held": true,
+  "name": {
+   "orig": "Junior Car Club 200 Mile Race",
+   "ru": null,
+   "organiser": "Junior Car Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": 321.87,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах",
+   "dist_note": "200 миль по названию гонки; число кругов в источнике не дано"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "лёгкие гоночные машины (вуатюретки): до 1,5 л и до 1100 см³",
+   "classes": [
+    "1.5L",
+    "1100cc"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "класс 1.5L",
+    "to": "Maurice Harvey (Alvis 12/50)",
+    "by": null
+   },
+   {
+    "name": "класс 1100cc",
+    "to": "R. Bueno (Salmson)",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 322 км — совпадает с 200 милями (321,9 км)",
+   "в 1923 году общего победителя не было: классы ехали отдельно"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "venue": "S1+S2",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/JCC_200_Mile_race",
+    "lang": "en",
+    "title": "JCC 200 Mile race",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "классы ехали отдельными гонками, общего победителя нет; приезжала заводская команда FIAT"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "schedule.stages",
+   "result.winner",
+   "result.car",
+   "result.time",
+   "result.avg_kmh"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "jcc200-1924": {
+  "held": true,
+  "name": {
+   "orig": "Junior Car Club 200 Mile Race",
+   "ru": null,
+   "organiser": "Junior Car Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Outer Circuit (1907–1939)",
+   "lap_km": 4.453,
+   "lap_mi": 2.767,
+   "direction": null,
+   "laps": null,
+   "dist_km": 321.87,
+   "surface": "бетон",
+   "banking_deg": 30,
+   "width_ft": 100,
+   "note": "с финишной прямой — 3,369 мили, из них 1,25 мили на виражах",
+   "dist_note": "200 миль по названию гонки; число кругов в источнике не дано"
+  },
+  "route": null,
+  "format": "oval",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "лёгкие гоночные машины (вуатюретки): до 1,5 л и до 1100 см³; с 1924 года — и до 750 см³",
+   "classes": [
+    "1.5L",
+    "1100cc",
+    "750cc"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "класс 1.5L",
+    "to": "Kenelm Lee Guinness (Darracq)",
+    "by": null
+   },
+   {
+    "name": "класс 1100cc",
+    "to": "O. Wilson-Jones (Salmson)",
+    "by": null
+   },
+   {
+    "name": "класс 750cc",
+    "to": "G. England (Austin)",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "Kenelm Lee Guinness",
+   "car": "Darracq",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 322 км — совпадает с 200 милями (321,9 км)"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "venue": "S1+S2",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/JCC_200_Mile_race",
+    "lang": "en",
+    "title": "JCC 200 Mile race",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "с 1924 года добавлен класс 750 см³"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "schedule.stages"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "jcc200-1925": {
+  "held": true,
+  "name": {
+   "orig": "Junior Car Club 200 Mile Race",
+   "ru": null,
+   "organiser": "Junior Car Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "First artificial circuit (1925)",
+   "lap_km": null,
+   "direction": null,
+   "laps": null,
+   "dist_km": 321.87,
+   "dist_note": "200 миль по названию гонки; число кругов в источнике не дано"
+  },
+  "route": null,
+  "format": "circuit",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "лёгкие гоночные машины (вуатюретки): до 1,5 л и до 1100 см³; с 1924 года — и до 750 см³",
+   "classes": [
+    "1.5L",
+    "1100cc",
+    "750cc"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "класс 1.5L",
+    "to": "Henry Segrave (Darracq)",
+    "by": null
+   },
+   {
+    "name": "класс 1100cc",
+    "to": "J. Goutte (Salmson)",
+    "by": null
+   },
+   {
+    "name": "класс 750cc",
+    "to": "G. England (Austin)",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "Henry Segrave",
+   "car": "Darracq",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 322 км — совпадает с 200 милями (321,9 км)",
+   "в игре овал; в истории с 1925 года — «искусственная» трасса с шпильками и шиканами"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "venue": "S1+S2",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/JCC_200_Mile_race",
+    "lang": "en",
+    "title": "JCC 200 Mile race",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "первая «искусственная» трасса: после виража Байфлит у развилки — влево, шпилька, обратно ко второй шпильке у развилки и на вираж Members"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "schedule.stages"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "jcc200-1926": {
+  "held": true,
+  "name": {
+   "orig": "Junior Car Club 200 Mile Race",
+   "ru": null,
+   "organiser": "Junior Car Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Second artificial circuit (1926–1928)",
+   "lap_km": null,
+   "direction": null,
+   "laps": null,
+   "dist_km": 321.87,
+   "dist_note": "200 миль по названию гонки; число кругов в источнике не дано"
+  },
+  "route": null,
+  "format": "circuit",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "лёгкие гоночные машины (вуатюретки): до 1,5 л и до 1100 см³; с 1924 года — и до 750 см³",
+   "classes": [
+    "1.5L",
+    "1100cc",
+    "750cc"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "класс 1.5L",
+    "to": "Henry Segrave (Talbot)",
+    "by": null
+   },
+   {
+    "name": "класс 1100cc",
+    "to": "Charles Martin (Amilcar)",
+    "by": null
+   },
+   {
+    "name": "класс 750cc",
+    "to": "G. England (Austin)",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "Henry Segrave",
+   "car": "Talbot",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 322 км — совпадает с 200 милями (321,9 км)",
+   "в игре овал; в истории с 1925 года — «искусственная» трасса с шпильками и шиканами"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "venue": "S1+S2",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/JCC_200_Mile_race",
+    "lang": "en",
+    "title": "JCC 200 Mile race",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "шпилька на подходе к виражу Members, возврат к развилке, вторая шпилька на финишную прямую с двумя шиканами; Talbot заняли 1-е и 2-е места"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "schedule.stages"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "jcc200-1927": {
+  "held": true,
+  "name": {
+   "orig": "Junior Car Club 200 Mile Race",
+   "ru": null,
+   "organiser": "Junior Car Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Second artificial circuit (1926–1928)",
+   "lap_km": null,
+   "direction": null,
+   "laps": null,
+   "dist_km": 321.87,
+   "dist_note": "200 миль по названию гонки; число кругов в источнике не дано"
+  },
+  "route": null,
+  "format": "circuit",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "лёгкие гоночные машины (вуатюретки): до 1,5 л и до 1100 см³; с 1924 года — и до 750 см³",
+   "classes": [
+    "1.5L",
+    "1100cc",
+    "750cc"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "класс 1.5L",
+    "to": "Malcolm Campbell (Bugatti)",
+    "by": null
+   },
+   {
+    "name": "класс 1100cc",
+    "to": "André Morel (Amilcar)",
+    "by": null
+   },
+   {
+    "name": "класс 750cc",
+    "to": "C. Chase (Austin)",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "Malcolm Campbell",
+   "car": "Bugatti",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 322 км — совпадает с 200 милями (321,9 км)",
+   "в игре овал; в истории с 1925 года — «искусственная» трасса с шпильками и шиканами"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "venue": "S1+S2",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/JCC_200_Mile_race",
+    "lang": "en",
+    "title": "JCC 200 Mile race",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "заводские команды не приехали; Кэмпбелл едва опередил три Amilcar 1100 см³"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "schedule.stages"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "jcc200-1928": {
+  "held": true,
+  "name": {
+   "orig": "Junior Car Club 200 Mile Race",
+   "ru": null,
+   "organiser": "Junior Car Club"
+  },
+  "date": null,
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Second artificial circuit (1926–1928)",
+   "lap_km": null,
+   "direction": null,
+   "laps": null,
+   "dist_km": 321.87,
+   "dist_note": "200 миль по названию гонки; число кругов в источнике не дано"
+  },
+  "route": null,
+  "format": "circuit",
+  "start": {
+   "type": null,
+   "first_time": null,
+   "interval": null
+  },
+  "schedule": {
+   "days": null,
+   "stages": null,
+   "night": null,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "лёгкие гоночные машины (вуатюретки): до 1,5 л и до 1100 см³; с 1924 года — и до 750 см³",
+   "classes": [
+    "1.5L",
+    "1100cc",
+    "750cc"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "класс 1.5L",
+    "to": "Malcolm Campbell (Delage)",
+    "by": null
+   },
+   {
+    "name": "класс 1100cc",
+    "to": "Vernon Balls (Amilcar)",
+    "by": null
+   },
+   {
+    "name": "класс 750cc",
+    "to": "H. Spero (Austin)",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "Malcolm Campbell",
+   "car": "Delage",
+   "time": null,
+   "avg_kmh": null,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": null
+  },
+  "weather": null,
+  "diff": [
+   "в игре 322 км — совпадает с 200 милями (321,9 км)",
+   "в игре овал; в истории с 1925 года — «искусственная» трасса с шпильками и шиканами"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "venue": "S1+S2",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/JCC_200_Mile_race",
+    "lang": "en",
+    "title": "JCC 200 Mile race",
+    "fetched": "2026-12-11",
+    "revid": 0
+   },
+   "S2": {
+    "url": "https://en.wikipedia.org/wiki/Brooklands",
+    "lang": "en",
+    "title": "Brooklands",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "мало участников и зрителей; с 1929 года гонку заменили на Double Twelve"
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "start.interval",
+   "schedule.stages"
+  ],
+  "missing_extra": [
+   "date"
+  ]
+ },
+ "bgp1926-1926": {
+  "held": true,
+  "name": {
+   "orig": "Grand Prix of the Royal Automobile Club",
+   "ru": null,
+   "organiser": "Royal Automobile Club"
+  },
+  "date": {
+   "from": "1926-08-07",
+   "to": "1926-08-07"
+  },
+  "venue": {
+   "name": "Brooklands",
+   "place": "Weybridge, Surrey",
+   "country": "GB",
+   "variant": "Grand Prix circuit 1926: от развилки (The Fork) прямо по финишной прямой с двумя песчаными шиканами, без участка за холмом Members",
+   "lap_km": 4.21,
+   "lap_mi": 2.61,
+   "direction": null,
+   "laps": 110,
+   "dist_km": 463.1,
+   "dist_note": "в тексте статьи — 462 км: старт был в верхней части финишной прямой, первый круг неполный и с одной шиканой; в карточке — 463,10 км"
+  },
+  "route": null,
+  "format": "circuit",
+  "start": {
+   "type": "grid",
+   "first_time": null,
+   "interval": null,
+   "note": "на старт вышли девять машин"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": false,
+   "driver_changes": "победившую Delage вели Сенешаль и Вагнер; третью — Бенуа и Дюбонне",
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "международная формула 1926 года: 1,5 л",
+   "classes": null,
+   "championship": "World Manufacturers' Championship 1926, этап 4 из 5 (гонка короче положенных 600 км, но в зачёт вошла)",
+   "points": null,
+   "team_scoring": "чемпионат марок"
+  },
+  "prizes": [],
+  "result": {
+   "winner": "Robert Sénéchal / Louis Wagner",
+   "car": "Delage 15 S 8 (№ 14)",
+   "time": "4:00:56.6",
+   "avg_kmh": 115.32,
+   "starters": 9,
+   "classified": 3,
+   "pole": null,
+   "fastest_lap": "Henry Segrave (Talbot), 1:49.5",
+   "avg_kmh_note": "посчитано: 463,10 км за 4:00:56,6",
+   "top": [
+    [
+     "1",
+     "14",
+     "Robert Sénéchal / Louis Wagner",
+     "Delage 15 S 8",
+     "4:00:56.6"
+    ],
+    [
+     "2",
+     "7",
+     "Malcolm Campbell",
+     "Bugatti 39A",
+     "4:10:44.2"
+    ],
+    [
+     "3",
+     "2",
+     "Robert Benoist / André Dubonnet",
+     "Delage 15 S 8",
+     "4:13:08.4"
+    ]
+   ]
+  },
+  "weather": null,
+  "diff": [
+   "в игре 462 км и овал; в истории — трасса с шиканами по финишной прямой, 110 кругов по 4,21 км (463,10 км по карточке, 462 км по тексту)"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "venue": "S1",
+   "format": "S1",
+   "start": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "result": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/1926_British_Grand_Prix",
+    "lang": "en",
+    "title": "1926 British Grand Prix",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "conflict": [
+   "дистанция: 463,10 км (карточка) и 462 км (текст) в одной статье"
+  ],
+  "not_applicable": [
+   "start.interval",
+   "schedule.stages"
+  ],
+  "missing_extra": [
+   "rules.points"
+  ]
+ },
+ "avus1926-1926": {
+  "held": true,
+  "name": {
+   "orig": "I Großer Preis von Deutschland",
+   "ru": null
+  },
+  "date": {
+   "from": "1926-07-11",
+   "to": "1926-07-11"
+  },
+  "venue": {
+   "name": "AVUS",
+   "place": "Berlin",
+   "country": "DE",
+   "variant": "1921–1936 (19,573 км)",
+   "lap_km": 19.573,
+   "lap_mi": 12.162,
+   "direction": null,
+   "laps": 20,
+   "dist_km": 392.29
+  },
+  "route": null,
+  "format": "circuit",
+  "start": {
+   "type": "interval",
+   "first_time": null,
+   "interval": "2 мин между классами",
+   "note": "старт по классам: сначала D, затем E, затем F"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": null,
+   "night": false,
+   "driver_changes": null,
+   "notes": null
+  },
+  "rules": {
+   "winner_by": "time",
+   "formula": "не формула Гран-при: допущены «спортивные машины» трёх классов",
+   "classes": [
+    "D: 2–3 л",
+    "E: 1,5–2 л",
+    "F: 1,1–1,5 л"
+   ],
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [
+   {
+    "name": "класс D",
+    "to": "Christian Riecken",
+    "car": "NAG",
+    "by": null
+   },
+   {
+    "name": "класс F",
+    "to": "Georg Klöbe",
+    "car": "NSU",
+    "by": null
+   }
+  ],
+  "result": {
+   "winner": "Rudolf Caracciola",
+   "car": "Mercedes «Monza» (№ 14, класс E)",
+   "time": "2:54:12.8",
+   "avg_kmh": 135.11,
+   "starters": null,
+   "classified": null,
+   "pole": null,
+   "fastest_lap": "Ferdinando Minoia (OM 665), 7:17.6",
+   "avg_kmh_note": "посчитано: 392,29 км за 2:54:12,8",
+   "top": [
+    [
+     "1",
+     "14",
+     "E",
+     "Rudolf Caracciola",
+     "Mercedes",
+     "2:54:12.8"
+    ],
+    [
+     "2",
+     "5",
+     "D",
+     "Christian Riecken",
+     "NAG",
+     "2:57:33.2"
+    ],
+    [
+     "3",
+     "7",
+     "D",
+     "Willy Cleer",
+     "Alfa Romeo RLSS",
+     "3:00:16.8"
+    ],
+    [
+     "4",
+     "20",
+     "E",
+     "Pierre Clause",
+     "Bignan",
+     "3:02:07.4"
+    ],
+    [
+     "5",
+     "32",
+     "F",
+     "Georg Klöbe",
+     "NSU",
+     "3:07:27.0"
+    ]
+   ]
+  },
+  "weather": "сильный дождь (S1)",
+  "diff": [
+   "в игре месяц 3 (март), в истории — 11 июля 1926 года",
+   "в игре тип «овал»; АФУС — две прямые с двумя поворотами, круг 19,573 км"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "venue": "S1",
+   "format": "S1",
+   "start": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "prizes": "S1",
+   "result": "S1",
+   "weather": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/1926_German_Grand_Prix",
+    "lang": "en",
+    "title": "1926 German Grand Prix",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "notes": [
+   "Авария Адольфа Розенбергера: машина врезалась в будку судей, трое погибших."
+  ],
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "schedule.stages"
+  ],
+  "missing_extra": [
+   "result.starters",
+   "result.classified"
+  ]
+ },
+ "brighton-1896": {
+  "held": true,
+  "name": {
+   "orig": "The Emancipation Run",
+   "ru": null,
+   "organiser": "Harry J. Lawson, Motor Car Club"
+  },
+  "date": {
+   "from": "1896-11-14",
+   "to": "1896-11-14"
+  },
+  "venue": null,
+  "route": {
+   "total_km": null,
+   "points": [
+    {
+     "place": "London, Metropole Hotel (завтрак — Charing Cross Hotel)"
+    },
+    {
+     "place": "Brighton"
+    }
+   ]
+  },
+  "format": "city-to-city",
+  "start": {
+   "type": "mass",
+   "first_time": "10:30",
+   "interval": null,
+   "note": "первая машина ушла в 10:30; перед стартом лорд Уинчилси символически разорвал красный флаг"
+  },
+  "schedule": {
+   "days": 1,
+   "stages": 1,
+   "night": false,
+   "driver_changes": null,
+   "notes": "праздничный пробег в честь закона Locomotives on Highways Act 1896 (предел скорости поднят до 14 миль/ч)"
+  },
+  "rules": {
+   "winner_by": null,
+   "formula": "пробег, а не гонка",
+   "classes": null,
+   "championship": null,
+   "points": null,
+   "team_scoring": null
+  },
+  "prizes": [],
+  "result": {
+   "winner": null,
+   "car": null,
+   "time": null,
+   "avg_kmh": null,
+   "starters": 33,
+   "classified": 17,
+   "pole": null,
+   "fastest_lap": null,
+   "first_to_arrive": "Duryea Motor Wagon — на полчаса раньше Леона Болле на гоночном трицикле"
+  },
+  "weather": "дождливая суббота (S1)",
+  "diff": [
+   "в игре месяц 11 — верно (14 ноября 1896 года)",
+   "в игре 87 км — длина пути в источнике не названа"
+  ],
+  "src": {
+   "held": "S1",
+   "name": "S1",
+   "date": "S1",
+   "route": "S1",
+   "format": "S1",
+   "start": "S1",
+   "schedule": "S1",
+   "rules": "S1",
+   "result": "S1",
+   "weather": "S1"
+  },
+  "sources": {
+   "S1": {
+    "url": "https://en.wikipedia.org/wiki/London_to_Brighton_Veteran_Car_Run",
+    "lang": "en",
+    "title": "London to Brighton Veteran Car Run",
+    "fetched": "2026-12-11",
+    "revid": 0
+   }
+  },
+  "not_applicable": [
+   "rules.championship",
+   "rules.points",
+   "rules.team_scoring",
+   "rules.winner_by",
+   "rules.classes",
+   "result.winner",
+   "result.car",
+   "result.time",
+   "result.avg_kmh",
+   "start.interval",
+   "prizes"
+  ],
+  "missing_extra": [
+   "route.total_km"
+  ]
+ }
+}
