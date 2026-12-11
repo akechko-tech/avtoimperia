@@ -16,15 +16,19 @@ function raceBig80(rc){const P=pass80(rc);return !!(rc.major||PASS_KEEP80[rc.id]
     if(P.km>0)rc.km=Math.max(1,Math.round(P.km));
     if(P.d){const mo=+P.d.slice(5,7)-1;if(mo>=0&&mo<12){rc.m=mo;delete rc.m0;}}});
   RACES.forEach(rc=>{if(rc.m0!==undefined){rc.m=rc.m0;delete rc.m0;}});   // сдвиг 0.61 отменён: календарь раскладывается заново ниже
-  {const n={};RACES.forEach(r=>{const k=r.y+'|'+(r.host||r.c);n[k]=(n[k]||0)+1;});RACES.forEach(r=>{if(n[r.y+'|'+(r.host||r.c)]===1)RACE_SOLO80.add(r.key);});}
+  {const n={};RACES.forEach(r=>{const k=r.y+'|'+(r.host||r.c);n[k]=(n[k]||0)+1;});RACES.forEach(r=>{if(n[r.y+'|'+(r.host||r.c)]<=2)RACE_SOLO80.add(r.key);});}   /* 0.80: одна-две гонки страны в году — для игрока этой страны главные (Петербург — Москва 1907 года с призом императора не убирается) */
   // календарь: две гонки в месяц, третья — только значимая; проходная — в соседний месяц или прочь
   const MAX=2,HARD=3,years={};RACES.forEach(r=>{if(r.match||r.dx)return;(years[r.y]=years[r.y]||[]).push(r);});
   const pr=r=>(PASS_KEEP80[r.id]||0)*1000+(raceBig80(r)?100:0)+(r.p80?1:0);
   Object.values(years).forEach(L=>{const by=m=>L.filter(r=>r.m===m&&!RACE_OFF80.has(r.key));
     for(let m=0;m<12;m++){const M=by(m);if(M.length<=MAX)continue;M.sort((a,b)=>pr(b)-pr(a));
-      M.slice(MAX).forEach(r=>{const big=raceBig80(r);if(big&&by(m).length<=HARD)return;   // значимая — третьей в своём месяце
+      M.slice(MAX).forEach(r=>{const big=raceBig80(r);if(PASS_KEEP80[r.id])return;/* Инди, Ле-Ман, Монако, Милле Милья — всегда в свой месяц */if(big&&by(m).length<=HARD)return;   // значимая — третьей в своём месяце
         const to=[m+1,m-1].filter(x=>x>=0&&x<=11&&by(x).length<(big?HARD:MAX))[0];
         if(to!==undefined){r.m0=m;r.m=to;}else if(!big){RACE_OFF80.add(r.key);}else{r.m0=m;r.m=[m+1,m-1,m+2,m-2].filter(x=>x>=0&&x<=11).sort((a,b)=>by(a).length-by(b).length)[0];}});}});
+  // второй проход: в месяце больше трёх — лишняя (наименее значимая) уходит в ближайший месяц, где меньше трёх (до трёх месяцев в сторону)
+  Object.values(years).forEach(L=>{const by=m=>L.filter(r=>r.m===m&&!RACE_OFF80.has(r.key));
+    for(let m=0;m<12;m++){let M=by(m);while(M.length>HARD){M.sort((a,b)=>pr(b)-pr(a));const r=M.filter(x=>!PASS_KEEP80[x.id]).pop();if(!r)break;const to=[1,-1,2,-2,3,-3].map(d=>m+d).filter(x=>x>=0&&x<=11&&by(x).length<HARD)[0];
+        if(to===undefined){if(!raceBig80(r))RACE_OFF80.add(r.key);break;}if(r.m0==null)r.m0=m;r.m=to;M=by(m);}}});
   for(let i=RACES.length-1;i>=0;i--)if(RACE_OFF80.has(RACES[i].key))RACES.splice(i,1);
   RACES.sort((a,b)=>a.y-b.y||a.m-b.m);
 })();

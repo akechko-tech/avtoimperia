@@ -3740,15 +3740,19 @@ function raceBig80(rc){const P=pass80(rc);return !!(rc.major||PASS_KEEP80[rc.id]
     if(P.km>0)rc.km=Math.max(1,Math.round(P.km));
     if(P.d){const mo=+P.d.slice(5,7)-1;if(mo>=0&&mo<12){rc.m=mo;delete rc.m0;}}});
   RACES.forEach(rc=>{if(rc.m0!==undefined){rc.m=rc.m0;delete rc.m0;}});   // сдвиг 0.61 отменён: календарь раскладывается заново ниже
-  {const n={};RACES.forEach(r=>{const k=r.y+'|'+(r.host||r.c);n[k]=(n[k]||0)+1;});RACES.forEach(r=>{if(n[r.y+'|'+(r.host||r.c)]===1)RACE_SOLO80.add(r.key);});}
+  {const n={};RACES.forEach(r=>{const k=r.y+'|'+(r.host||r.c);n[k]=(n[k]||0)+1;});RACES.forEach(r=>{if(n[r.y+'|'+(r.host||r.c)]<=2)RACE_SOLO80.add(r.key);});}   /* 0.80: одна-две гонки страны в году — для игрока этой страны главные (Петербург — Москва 1907 года с призом императора не убирается) */
   // календарь: две гонки в месяц, третья — только значимая; проходная — в соседний месяц или прочь
   const MAX=2,HARD=3,years={};RACES.forEach(r=>{if(r.match||r.dx)return;(years[r.y]=years[r.y]||[]).push(r);});
   const pr=r=>(PASS_KEEP80[r.id]||0)*1000+(raceBig80(r)?100:0)+(r.p80?1:0);
   Object.values(years).forEach(L=>{const by=m=>L.filter(r=>r.m===m&&!RACE_OFF80.has(r.key));
     for(let m=0;m<12;m++){const M=by(m);if(M.length<=MAX)continue;M.sort((a,b)=>pr(b)-pr(a));
-      M.slice(MAX).forEach(r=>{const big=raceBig80(r);if(big&&by(m).length<=HARD)return;   // значимая — третьей в своём месяце
+      M.slice(MAX).forEach(r=>{const big=raceBig80(r);if(PASS_KEEP80[r.id])return;/* Инди, Ле-Ман, Монако, Милле Милья — всегда в свой месяц */if(big&&by(m).length<=HARD)return;   // значимая — третьей в своём месяце
         const to=[m+1,m-1].filter(x=>x>=0&&x<=11&&by(x).length<(big?HARD:MAX))[0];
         if(to!==undefined){r.m0=m;r.m=to;}else if(!big){RACE_OFF80.add(r.key);}else{r.m0=m;r.m=[m+1,m-1,m+2,m-2].filter(x=>x>=0&&x<=11).sort((a,b)=>by(a).length-by(b).length)[0];}});}});
+  // второй проход: в месяце больше трёх — лишняя (наименее значимая) уходит в ближайший месяц, где меньше трёх (до трёх месяцев в сторону)
+  Object.values(years).forEach(L=>{const by=m=>L.filter(r=>r.m===m&&!RACE_OFF80.has(r.key));
+    for(let m=0;m<12;m++){let M=by(m);while(M.length>HARD){M.sort((a,b)=>pr(b)-pr(a));const r=M.filter(x=>!PASS_KEEP80[x.id]).pop();if(!r)break;const to=[1,-1,2,-2,3,-3].map(d=>m+d).filter(x=>x>=0&&x<=11&&by(x).length<HARD)[0];
+        if(to===undefined){if(!raceBig80(r))RACE_OFF80.add(r.key);break;}if(r.m0==null)r.m0=m;r.m=to;M=by(m);}}});
   for(let i=RACES.length-1;i>=0;i--)if(RACE_OFF80.has(RACES[i].key))RACES.splice(i,1);
   RACES.sort((a,b)=>a.y-b.y||a.m-b.m);
 })();
@@ -12251,7 +12255,8 @@ function tenderResolve(s,key){const o=s.tenderNow;s.tenderNow=null;if(!o||key===
 function yearlyCompetitors(s){
   for(const c in COMPS)COMPS[c].forEach((cp,i)=>{
     if(pkIs(cp,s))return;const home=c===s.country||dealerCount(s,c)>0;if(!home)return;
-    if(Math.floor(cp.since)===s.y&&s.y>1895)addLog(`На рынок страны «${COUNTRIES[c].name}» вышла новая марка — «${compName(cp,s)}».`,'bad');
+    // 0.80 (8.47 п. 7): «новая марка» — только о настоящем новичке; марки, которые игра подгружает блоком (1930, 1961 год), появляются молча; страна 1922–1991 — СССР
+    if(Math.floor(cp.since)===s.y&&s.y>1895&&!(cp.new2000&&cp.since<=1961)&&!(cp.new60&&!cp.new2000&&cp.since<=1930))addLog(`На рынок страны «${c==='ru'&&s.y>=1922&&s.y<1992?'СССР':COUNTRIES[c].name}» вышла новая марка — «${compName(cp,s)}».`,'bad');
     if(cp.until&&cp.until===s.y)addLog(`Марка «${cp.n}» прекратила выпуск автомобилей.`,'good');
     const nm=(cp.models||[]).find(x=>x[0]===s.y);if(nm&&s.y>1895&&compVol(cp,s)>0)addLog(`«${compName(cp,s)}» представила ${nm[1]}.`,'bad');
   });
@@ -18357,9 +18362,12 @@ function showPass80HTML(sh){const P=showP80(sh);if(!P)return '';
       const cap=Math.max(2,Math.round(((md&&(md.vol||md.fc))||4)*0.5*5));if(O.n>cap){const cut=O.n-cap;O.n=cap;O.left=Math.max(0,O.left-cut);if(e&&e.res)e.res.orders=cap;}}}catch(err){errQuiet(err);}return r;};}
 // ярмарки и выставки Индии, Кореи, Китая, Швеции, Чехословакии, России, Японии (8.41: «индийские ярмарки» и др.) — в общий календарь выставок
 (function nat80(){if(typeof NATSHOWS80==='undefined')return;const C={in:'in',cn:'cn',cz:'cz',ru:'ru',jp:'jp',se:'se',kr:'kr'};
-  NATSHOWS80.forEach(r=>{const c=C[r.c];if(!c||!r.y)return;if(!SHOW_HOST[r.hk])SHOW_HOST[r.hk]={c,name:r.hn,w:0.8};const id=r.hk+'-'+r.y+'-'+r.m;if(SHOWS.some(x=>x.id===id))return;
+  NATSHOWS80.forEach(r=>{const c=C[r.c];if(!c||!r.y||r.y>=END_Y)return;if(!SHOW_HOST[r.hk])SHOW_HOST[r.hk]={c,name:r.hn,w:0.8};const id=r.hk+'-'+r.y+'-'+r.m;if(SHOWS.some(x=>x.id===id))return;
     SHOWS.push({id,h:r.hk,y:r.y,m:r.m,venue:[r.v,r.city].filter(Boolean).join(', ')||r.hn,facts:(r.f||[])[0]||'',nat80:1});SHOWP80[id]=r;});
   SHOWS.sort((a,b)=>a.y-b.y||a.m-b.m);})();
+
+// партия кончается в декабре 1999 года: выставок 2000 года в календаре нет
+for(let i=SHOWS.length-1;i>=0;i--)if(SHOWS[i].y>=END_Y)SHOWS.splice(i,1);
 
 /* ================= 0.28: ПУТЬ ГОНЩИКА — карьера пилота, контракты, рейтинг эпохи и своё дело ================= */
 // Так начинали многие марки: Винченцо Лянча (испытатель и гонщик FIAT → Lancia, 1906), Феличе Надзаро (FIAT → Nazzaro, 1911),
@@ -36990,12 +36998,15 @@ function trialSim(s,C,md,rmd,rnd){rnd=rnd||Math.random;const y=s.y,n=clamp(Math.
     rows.push([i+1,bm?TRIAL_BREAK[Math.floor(rnd()*TRIAL_BREAK.length)]:'',bt?TRIAL_BREAK[Math.floor(rnd()*TRIAL_BREAK.length)]:'']);}
   // средняя скорость на дорогах эпохи: около 40% наибольшей, поломка — минус час с лишним
   const road=y<1905?0.36:y<1915?0.42:0.48,hM=C.km/(me.vmax*3.6*road)+pM*1.3,hT=C.km/(th.vmax*3.6*road)+pT*1.3;
-  return {rows,pM,pT,kmhM:Math.round(C.km/hM),kmhT:Math.round(C.km/hT),win:pM<pT||(pM===pT&&hM<hT)};}
+  return {rows,pM,pT,hM,hT,kmhM:Math.round(C.km/hM),kmhT:Math.round(C.km/hT),win:pM<pT||(pM===pT&&hM<hT)};}
+// 0.80 (8.47 п. 5): в итоге пробега — и время в пути: при равных поломках решает оно
+function trialHrs80(h){const H=Math.floor(h),M=Math.round((h-H)*60);return `${H} ч ${String(M).padStart(2,'0')} мин`;}
+function trialWhy80(R){return `; в пути ${trialHrs80(R.hM)} против ${trialHrs80(R.hT)}${R.pM===R.pT?' — при равных поломках решило время':''}`;}
 function trialResolve(s){const C=s.chal;s.chal=null;let md=s.models.find(m=>m.id===C.md&&(m.status==='prod'||m.status==='sale'));if(!md){const P=trialPick(s,C.g);md=P&&P.m;}
   if(!md){s.cash-=C.stake;s.rep=clamp(s.rep-2,0,100);addLog(`Пробег ${C.route}: «${s.company}» не выставила машину — пари проиграно (−${money(C.stake)}).`,'bad');try{duelOutcome(s,C,false,{forfeit:1});}catch(e){errQuiet(e);}return;}
   const rv=trialRival(s,C),R=trialSim(s,C,md,rv.md);
-  if(R.win){s.cash+=C.stake;s.rep=clamp(s.rep+2.5,0,100);md.raceBoost=Math.max(md.raceBoost||0,mi(s)+3);addLog(`⚔️ Пробег ${C.route} выигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}. +${money(C.stake)}.`,'good');}
-  else{s.cash-=C.stake;s.rep=clamp(s.rep-1.5,0,100);addLog(`Пробег ${C.route} проигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}. −${money(C.stake)}.`,'bad');}
+  if(R.win){s.cash+=C.stake;s.rep=clamp(s.rep+2.5,0,100);md.raceBoost=Math.max(md.raceBoost||0,mi(s)+3);addLog(`⚔️ Пробег ${C.route} выигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}${trialWhy80(R)}. +${money(C.stake)}.`,'good');}
+  else{s.cash-=C.stake;s.rep=clamp(s.rep-1.5,0,100);addLog(`Пробег ${C.route} проигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}${trialWhy80(R)}. −${money(C.stake)}.`,'bad');}
   try{duelOutcome(s,C,R.win,{carId:md.id,trial:{rows:R.rows,pM:R.pM,pT:R.pT,kmhM:R.kmhM,kmhT:R.kmhT,md:md.name,rv:rv.name,route:C.route,km:C.km}});}catch(e){console.warn('duel',e);}
   return R;}
 /* ---------- матч-гонка и спор о скорости: соперник на трассе, итоги ---------- */
