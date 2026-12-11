@@ -24,7 +24,7 @@ const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/21474836
 /* ---------- выставки: три категории, плата по масштабу ---------- */
 {seed(9);newGame('custom','fr','Проба4','normal','Ласточка');G.cash=5e6;const sh=SHOWS.find(x=>x.h==='paris'&&x.y>=1902);
   const c1=standCost(sh,G,1),c2=standCost(sh,G,2),c3=standCost(sh,G,3);ok(c3>c2*2&&c2>c1*2.5,'Парижский салон '+sh.y+': малый стенд '+money(c1)+', большой '+money(c2)+', павильон марки '+money(c3));
-  G.world=G.world||worldInit(G);G.world.my.r12=5e6;const k1=standCost(sh,G,1);G.world.my.r12=1e8;const k2=standCost(sh,G,1);ok(k1>c1*3&&k2>k1*3,'плата растёт с размером компании: при выручке $5 млн в год — '+money(k1)+', при $100 млн — '+money(k2));
+  G.world=G.world||worldInit(G);G.world.my.r12=5e6;const k1=standCost(sh,G,1);G.world.my.r12=1e8;const k2=standCost(sh,G,1);ok(k1>c1&&k2>=k1&&k2<=c1*3.01,'0.80 (8.14): плата растёт с размером компании, но не больше чем втрое: при выручке $5 млн в год — '+money(k1)+', при $100 млн — '+money(k2));
   G.world.my.r12=0;G.y=sh.y;G.m=sh.m-1;G.shows={};G.showNow=null;showInvite(G,sh);const ev=G.pending.find(e=>/Приглашение на выставку/.test(e.kicker||''));
   ok(!!ev&&ev.choices.length===5&&ev.choices[4][1]==='showAuto'&&/Павильон марки/.test(ev.choices[0][0])&&/павильон марки — своё здание/.test(ev.text),'приглашение: павильон марки, большой стенд, малый стенд, не участвовать');
   const cash0=G.cash;showBook(G,'show3');const e=G.shows[sh.id];ok(e&&e.tier===3&&e.big===1&&cash0-G.cash===c3,'павильон снят: списано '+money(c3));
@@ -47,7 +47,7 @@ const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/21474836
   /* 0.51: лестница та же, мера — 8,4 м/с² вместо 6,2 */ok(a.dec<3.8&&a.dec>3.2&&b.dec>4.3&&b.dec<4.9&&d.dec>5.7&&e.dec>6.9&&e.dec<7.6,'замедление по эпохе на сухом: лента '+a.dec.toFixed(1)+' м/с², задние барабаны '+b.dec.toFixed(1)+', четыре колеса '+d.dec.toFixed(1)+', гидравлика '+e.dec.toFixed(1));
   /* 0.51: с переносом веса задние барабаны упираются в сцепление разгруженной задней оси — путь как у ленты; четыре колеса — вдвое короче */ok(a.dist>35&&a.dist<47&&b.dist>33&&b.dist<45&&b.dist<=a.dist+1&&d.dist>18&&d.dist<27&&e.dist>16&&e.dist<24&&e.dist<d.dist&&[a,b,d,e].every(x=>x.maxR<0.15),'с 60 км/ч по прямой: лента '+a.dist.toFixed(0)+' м, барабаны '+b.dist.toFixed(0)+', четыре колеса '+d.dist.toFixed(0)+', гидравлика '+e.dist.toFixed(0)+' — без разворота');
   const f=trial('k2',0.12),g=trial('k4',0.12);
-  ok(f.maxR<1.6&&f.dist>17&&f.c.vx<0.5,'задние барабаны с рулём на тормозе: помощь водителя отпускает тормоз до двух третей сцепления задней оси — машина скользит, но не разворачивается (max рыскание '+f.maxR.toFixed(2)+' рад/с, '+f.dist.toFixed(0)+' м)');
+  ok(f.maxR<2.0/* 0.80 (8.7): «руки» пилота — у хозяина-любителя «держалка» слабее, рыскание до 2 рад/с */&&f.dist>17&&f.c.vx<0.5,'задние барабаны с рулём на тормозе: помощь водителя отпускает тормоз до двух третей сцепления задней оси — машина скользит, но не разворачивается (max рыскание '+f.maxR.toFixed(2)+' рад/с, '+f.dist.toFixed(0)+' м)');
   ok(g.maxR>0.3&&g.maxR<1.2,'тормоза на четыре колеса с рулём: машина поворачивает на тормозе (рыскание '+g.maxR.toFixed(2)+' рад/с), а не идёт по рельсам');
   carStep=origStep;}
 console.log(bad?'ОШИБОК: '+bad:'всё в порядке');process.exit(bad?1:0);}`);

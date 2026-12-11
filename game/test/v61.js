@@ -281,9 +281,9 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(['lemans','indy','monaco','targa','mcrally'].every(id=>RACES.filter(r=>r.id===id&&r.y>=1949).length>=7)&&RACES.filter(r=>r.id==='mille'&&r.y>=1947).length>=10,'Ле-Ман, Индианаполис, Монако, Тарга Флорио, Монте-Карло, «Тысяча миль» — на месте');
   CK(R('acerbo',1957)&&WC_IDS[1957].includes('acerbo'),'Пескара 1957 года (этап чемпионата) не убрана');
   // мотогонки вернулись
-  const M=RACES.filter(r=>r.y>=1949&&raceMoto(r));CK(M.length>=24&&[1949,1952,1955,1958,1960].every(y=>M.some(r=>r.y===y)),'мотоциклетный зачёт в 1949–1960 годах есть каждый год ('+M.length+' гонок)');
-  CK(raceMoto(R('swissgp',1949))&&!raceMoto(R('swissgp',1950))&&raceMoto(R('swissgp',1954))&&raceMoto(R('begp',1955))&&raceMoto(R('itgp',1960))&&!raceMoto(R('begp',1947)),'Спа и Монца — с 1949 года, Бремгартен — 1949 и 1951–1954');
-  const rr=raceRule(R('begp',1955));CK(rr.cars===4&&rr.motos===3&&/мотогонкам/.test(rr.txt)&&raceRule(R('bgp',1955)).motos===0,'заявка: четыре машины и три мотоцикла; в Британии мотоциклетного зачёта нет');
+  /* 0.80 (8.24, блок 7): мотогонки — отдельно от Гран-при, со своими датами и классами (02h-moto80-data.js) */const M=MRACES80.filter(r=>r.y>=1949&&r.y<=1960&&r.s==='wc');CK(M.length>=24&&[1949,1952,1955,1958,1960].every(y=>M.some(r=>r.y===y)),'мотоциклетный зачёт в 1949–1960 годах есть каждый год ('+M.length+' этапов чемпионата мира)');
+  CK(!raceMoto(R('begp',1955))&&MRACES80.some(r=>r.y===1955&&r.c==='be')&&MRACES80.some(r=>r.y===1949&&r.c==='ch'),'0.80: мотоэтапы Бельгии и Швейцарии — свои гонки, а не зачёт на Гран-при');
+  const rr=raceRule(R('begp',1955));CK(rr.cars===4&&!rr.motos&&raceRule(R('bgp',1955)).motos===0,'заявка: четыре машины; мотоциклы — на своих мотогонках (0.80)');
   // трассы пятидесятых — разные
   const tc=id=>trackCfg(R(id,1958)||R(id,1954)),sig=id=>{const c=tc(id);return [c.curvy,c.hilly,c.len,c.width||0].join('/');},ids=['bgp','nlgp','begp','gpacf','swissgp','esgp','ptgp','magp','argp'];
   CK(new Set(ids.map(sig)).size===ids.length,'у девяти трасс девять разных характеров: '+ids.map(id=>id+' '+sig(id)).join(', '));
@@ -448,7 +448,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   // чистый быстрый истребитель с 1800 метров: скорость гасится до круга, посадка без поломки
   {const e=airRefEntry('fight',1943),md={...e[2],role:'fight',name:e[1]},ac=flCraft(md,1943,{rnd:()=>0.3});ac.A.cd0*=0.55;flPlace(ac,-7000,-5000,Math.PI/4,{h:1800,v:ac.st.v/3.6*0.9,thr:1});ac.ld=null;
     let st='',T=0,vtd=0,air=true;while(T<600&&!ac.crash){st=flAutoLand(ac,[0,0],30,dt);flStep(ac,dt);T+=dt;if(air&&ac.gnd){air=false;vtd=ac.V;}if(st==='done')break;}
-    CK(!ac.crash&&st==='done'&&vtd<ac.Vs*1.35&&Math.hypot(ac.p[0],ac.p[2])<400,'«Сесть» на чистом истребителе 1943 года с 1800 м: '+(ac.crash||st)+', касание '+Math.round(vtd*3.6)+' км/ч при посадочной '+Math.round(ac.Vs*3.6)+', кругов '+((ac.ld&&ac.ld.go)||0));}
+    CK(!ac.crash&&st==='done'&&vtd<ac.Vs*1.35&&Math.hypot(ac.p[0],ac.p[2])<900/* 0.80 (8.13): полоса и база по физике разбега — длиннее */,'«Сесть» на чистом истребителе 1943 года с 1800 м: '+(ac.crash||st)+', касание '+Math.round(vtd*3.6)+' км/ч при посадочной '+Math.round(ac.Vs*3.6)+', кругов '+((ac.ld&&ac.ld.go)||0));}
   FW=null;}
 /* ================= правки 6 декабря 2026 (третья часть): вызовы в войну, исторические вылеты, сводки с фронта ================= */
 {seed(31);BOTS_OFF=true;newGame('custom','us','','normal','Т',{y0:1940});const s=G;run(3);airInit(s);const A=s.air;A.lv=1;A.cap=60;

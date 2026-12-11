@@ -38,7 +38,7 @@ newGame('renault','fr','Рено','normal');at(1899,1);G.cash=1e5;const mr=G.mod
 const orc=chalOffers(G).find(o=>o.kind==='record');ok(!!orc&&/Ашер/.test(orc.title)&&!/Гайон/.test(orc.title),'Рено, 1899: спор о скорости — «'+(orc&&orc.title)+'» (трёхсильную машину в гору не зовут)');
 boardTake(G,'record');const C4=G.chal,T4=(C4.rc.y-1895)*12+C4.rc.m;while(mi(G)<T4-1){G.pending=[];step();}
 G.pending=[];const R4=runMatch();ok(R4&&R4.L.rc.kind==='record'&&R4.L.res.length===2,'заезд на время проведён: '+R4.L.res.map(r=>(r.you?'вы':r.name)+' '+(r.dnf?'сход':Math.round(C4.rc.km/(r.fin*R4.L.k/3600))+' км/ч')).join(', '));
-ok(R4.L.vMe>20&&R4.L.vMe<200,'скорость на заезде правдоподобна: '+R4.L.vMe+' км/ч');
+{const me4=R4.L.res.find(r=>r.you);ok((me4&&me4.dnf)||(R4.L.vMe>20&&R4.L.vMe<200),'скорость на заезде правдоподобна: '+(me4&&me4.dnf?'сход (0.80: трёхсильная машина 1899 года может не доехать)':R4.L.vMe+' км/ч'));}
 const lsr=lsrAt(1899,5);ok(lsr&&lsr[1]===105.88,'мировой рекорд к маю 1899: '+(lsr&&lsr[1])+' км/ч — '+(lsr&&lsr[2]));
 // ---------- 5. продажи класса: помесячный счёт, итог в срок ----------
 Math.random=(()=>{let a=2024;return()=>{a=(a*16807)%2147483647;return a/2147483647;};})();/* 0.51: своё зерно — раздел не зависит от того, сколько случайных чисел съели заезды выше */
