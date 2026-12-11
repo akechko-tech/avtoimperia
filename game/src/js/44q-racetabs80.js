@@ -20,10 +20,6 @@ function raceBar80(s){return SUB51.race.bar.filter(x=>x[0]==='moto'?motoVis(s):x
 function recCard80(s,keys,id,title){if(!s||s.mode==='racer'||s.y<1898)return '';const L=keys.filter(k=>REC_CLS[k]&&s.y>=REC_CLS[k].y0).map(k=>{const c=recCur(s,k);return `${REC_CLS[k].ic} ${esc(REC_CLS[k].n)}: ${fmtN(Math.round(c.v))} ${esc(REC_CLS[k].un)}${c.mine?' — <b class="good">ваш</b>':''}`;});
   if(!L.length)return '';return `<section class="card" id="${id}"><div class="row"><div><h2>${title}</h2><p class="small muted">${L.join('<br>')}</p></div><button class="btn sm" data-act="recOpen">Открыть</button></div></section>`;}
 {const f0=recCardHTML;recCardHTML=function(s){try{if(subOn(s))return recCard80(s,['lsr','h24'],'sec-recs','Мировые рекорды')+recCard80(s,['mlsr'],'sec-recm80','Рекорд мотоцикла');}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
-// «Мото»: гонки года, куда можно записать мотоцикл
-function motoRaceCard80(s){if(!motoVis(s)||s.mode==='racer')return '';const y=s.y,L=RACES.filter(r=>r.y===y&&raceMoto(r));
-  const rows=L.map(rc=>{try{return raceItem(rc,s);}catch(e){errQuiet(e);return '';}}).join('');
-  return `<section class="card" id="sec-moto80"><h2>🏍 Мотогонки ${y} года</h2>${rows||`<p class="small muted" style="margin-top:6px">В ${y} году гонок с мотоциклетным зачётом нет.</p>`}
-    <p class="small muted" style="margin-top:6px">Мотоцикл в заявке едет в своём классе. Свои мотогонки — Турист Трофи на острове Мэн, этапы чемпионата мира с 1949 года, большие национальные гонки — со своими датами и классами года.</p></section>`;}
+// «Мото»: карточка мотогонок — 44t-moto80.js (motoRaceCard80)
 {const f0=vRace;vRace=function(){const h=f0.apply(this,arguments);try{return h+motoRaceCard80(G);}catch(e){errQuiet(e);return h;}};}
 {const f0=airSkyCard;airSkyCard=function(s){const h=f0.apply(this,arguments);return h?`<div id="sec-sky80">${h}</div>`:h;};}

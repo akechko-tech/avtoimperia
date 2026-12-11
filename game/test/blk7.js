@@ -44,5 +44,14 @@ require('./harness.js')(`{
   CK(jf&&jf.b==='b92'&&jf.c==='c15'&&jf.w==='w11','«Цзефан» — кузов «Грузовик 4 т», рама и шины пятидесятых');
   const C=classCompare(jf,s,'cn');CK(/ЗИС-150/.test(C.ref.name)&&C.S>0.9&&C.S<1.1,'«Цзефан» против ЗИС-150 — около 100 %: '+C.ref.name+' '+C.S.toFixed(2));
   CK(!/V8|Rocket/.test(byId(ENGINES,C.ref.md.e).name),'в эталоне грузовика нет легкового V8');
+  // 4.17, 8.24: мотогонки — свои гонки
+  const be=mrByKey80('wc-be-1951');CK(be&&be.d==='1951-07-01'&&be.cl.map(q=>q[0]).join(',')==='500,350,sidecar','мото-Гран-при Бельгии 1951 — 1 июля, 500, 350 и коляски');
+  CK(be&&be.cl[0][4]==='Geoff Duke'&&be.cl[0][5]==='Norton','Бельгия 1951, 500 см³ — Дьюк на «Нортоне»');
+  CK(!raceMoto(RACES.find(x=>x.id==='begp'&&x.y===1951)||{}),'мотоциклетного класса при автомобильном Гран-при Бельгии больше нет');
+  CK(mrYear80(1959).some(r=>r.k==='tt-1959'),'Турист Трофи 1959 — в календаре мотогонок');
+  CK(MOTO_CH80[1951]&&MOTO_CH80[1951]['500'],'чемпионы мира 1951 года по классам');
+  s=migrate(__S.read('honda-1971-04'));G=s;const mb=mrBikes80(s),mr=mrYear80(1971).find(r=>mb.some(m=>mrClassFor80(r,m)));s.cash+=1e7;
+  CK(mr&&mrJoin80(s,mr.k,mb.find(m=>mrClassFor80(mr,m)).id),'Хонда 1971 заявляет мотоцикл в мотогонку своего класса');
+  {const E=s.mr80[mr.k];mrRun80(s,mr);CK(E.done&&(E.pos>0||E.pos===0),'итог мотогонки посчитан');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
