@@ -270,17 +270,17 @@ ne_vecher			lic	0	True
 free_russia_hymn	1926	паспорт: https://commons.wikimedia.org/wiki/File:The_hymn_of_free_Russia_-_%D0%93%D0%B8%D	year	2027	True
 vavich_troika	1908	паспорт: https://commons.wikimedia.org/wiki/File:Troyka_Mikhail_Vavitch_1908.ogg | Date 3	year	2022	True
 morfessy_tumanno	1913	паспорт: https://commons.wikimedia.org/wiki/File:Steinberg_Tumanno,_tumanno_Morfessy_(191	year	2022	True
-sarmatov_pochki	1910	паспорт: https://commons.wikimedia.org/wiki/File:Stanislav_Sarmatov._Noyut_pochki-1910.og	year	2022	False
-swan_cygnes	1933	паспорт: https://commons.wikimedia.org/wiki/File:Tchaikovsky_Swan_Lake_Op.20_No.13._Danse	year	2034	False
-nutcracker_flowers	2012	паспорт: https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_Valzer_dei_fior	lic	0	False
-danube_1914	1914	паспорт: https://commons.wikimedia.org/wiki/File:Ion_Ivanovici_-_Waves_of_the_Danube_(Zon	year	2022	False
-plevitskaya_sinichka			year	9999	False
-roses_south			lic	0	False
-merry_wives	1993	паспорт: https://commons.wikimedia.org/wiki/File:Overture_to_The_Merry_Wives_of_Windsor_-	gov	0	False
-patrol_miller	1944	подпись игры	year	2045	False
-anchors_miller	1944	подпись игры	year	2045	False
-stardust_army			gov	0	False
-bugatti_step	1931	паспорт: https://commons.wikimedia.org/wiki/File:Jarolslav_Jezek_Orchestra_Bugatti_Step_1	year	2032	False
-berliner_luft	1941	паспорт: https://commons.wikimedia.org/wiki/File:Berliner_Luft_(Paul_Lincke)_Lizzi_Waldm%	year	2042	False
-malt_shop	2008	паспорт: https://commons.wikimedia.org/wiki/File:Malt_Shop_Bop_(ISRC_USUAN1100496).mp3 | 	lic	0	False
-duet_musette	2007	паспорт: https://commons.wikimedia.org/wiki/File:Duet_Musette_(ISRC_USUAN1100250).mp3 | D	lic	0	False
+sarmatov_pochki	1910	паспорт: https://commons.wikimedia.org/wiki/File:Stanislav_Sarmatov._Noyut_pochki-1910.og	year	2022	True
+swan_cygnes	1933	паспорт: https://commons.wikimedia.org/wiki/File:Tchaikovsky_Swan_Lake_Op.20_No.13._Danse	year	2034	True
+nutcracker_flowers	2012	паспорт: https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_Valzer_dei_fior	lic	0	True
+danube_1914	1914	паспорт: https://commons.wikimedia.org/wiki/File:Ion_Ivanovici_-_Waves_of_the_Danube_(Zon	year	2022	True
+plevitskaya_sinichka			year	9999	True
+roses_south			lic	0	True
+merry_wives	1993	паспорт: https://commons.wikimedia.org/wiki/File:Overture_to_The_Merry_Wives_of_Windsor_-	gov	0	True
+patrol_miller	1944	подпись игры	year	2045	True
+anchors_miller	1944	подпись игры	year	2045	True
+stardust_army	2013	\|\s*date\s*=\s*([^\n|]{0,60})	gov	0	True
+bugatti_step	1931	паспорт: https://commons.wikimedia.org/wiki/File:Jarolslav_Jezek_Orchestra_Bugatti_Step_1	year	2032	True
+berliner_luft	1941	паспорт: https://commons.wikimedia.org/wiki/File:Berliner_Luft_(Paul_Lincke)_Lizzi_Waldm%	year	2042	True
+malt_shop	2008	паспорт: https://commons.wikimedia.org/wiki/File:Malt_Shop_Bop_(ISRC_USUAN1100496).mp3 | 	lic	0	True
+duet_musette	2007	паспорт: https://commons.wikimedia.org/wiki/File:Duet_Musette_(ISRC_USUAN1100250).mp3 | D	lic	0	True

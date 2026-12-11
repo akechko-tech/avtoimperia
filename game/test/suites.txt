@@ -69,6 +69,7 @@ line32.js
 look60.js
 moto60.js
 music.js
+music80.js
 nav30.js
 occ60.js
 racer28.js t=400
@@ -104,6 +105,7 @@ ui50.py
 ui_pay80.py t=300
 ui_blk4.py t=600
 ui_blk6.py t=600
+ui_music80.py t=300
 ui51air.py
 ui51b.py t=300
 ui51c.py
