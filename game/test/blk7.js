@@ -84,5 +84,10 @@ require('./harness.js')(`{
   CK([1925,1955,1965,1975,1995].every(y=>DRIVERS.filter(d=>d.from<=y&&d.to>=y).length>=20),'в любом году свободных пилотов не меньше двадцати');
   CK(DRIVERS.some(d=>d.nat==='Япония'&&d.from<=1960&&d.to>=1960),'японские пилоты есть с пятидесятых');
   {const T=DRIVERS.find(d=>d.id==='tester80');CK(T&&T.sk===0.55&&drvHireable(T,G),'заводской испытатель — всегда есть кого посадить');}
+  // 8.50, п. 4: составы по годам после 1960 года
+  {const T=n=>({n,mq:[n]}),has=(t,y,nm)=>teamDrivers(T(t),y,new Set()).some(d=>d.n===nm);
+   CK(has('Brabham',1966,'Денни Халм')&&!has('McLaren',1966,'Денни Халм'),'1966: Халм — в Brabham, а не в McLaren');
+   CK(has('Cooper',1966,'Йохен Риндт')&&!has('Brabham',1966,'Йохен Риндт'),'1966: Риндт — в Cooper');
+   CK(has('BRM',1966,'Грэм Хилл')&&!has('Lotus',1966,'Грэм Хилл'),'1966: Хилл — в BRM');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
