@@ -288,7 +288,7 @@ function pioneerK(s){return 1+2*clamp((1906-yf(s))/8,0,1);}
 function raceEffect(md,s){return (((md.raceBoost||0)>mi(s)?0.25:0)+((s.titleBoost||0)>mi(s)?0.3:0))*pioneerK(s)+kingEffect(md,s)+(s.rec?recBoostU(md,s):0);}   // 0.51, этап 6: слава мирового рекорда
 // Всё, кроме цены и качества: мощность, шины, репутация, реклама, новизна, гонки, чужая страна
 // Слишком слабый мотор отпугивает (в Европе с налогом на лошадиные силы маленький мотор народной машины — норма)
-function weakHp(md,s,c){const p=parts(md),ref=rivalRef(md,s.y),hpr=engineHp(p.e,md)/Math.max(1,byId(ENGINES,ref.md.e).hp),thr=c&&c!=='us'&&segOf(md)==='people'?0.45:0.65;return Math.max(0,Math.log(thr/hpr));}
+function weakHp(md,s,c){const p=parts(md),ref=rivalRef(md,s.y),hpr=engineHp(p.e,md)/Math.max(1,refHpOf(ref)),thr=c&&c!=='us'&&segOf(md)==='people'?0.45:0.65;return Math.max(0,Math.log(thr/hpr));}
 // 0.21: мода эпохи. В 1920-х покупатели хотят закрытый кузов (в США в 1919 году закрытых машин 10%, в 1927-м — 85%)
 // и тормоза на все четыре колеса; открытая машина с тормозами «как у кареты» в 1929 году почти не продаётся
 const CLOSED_SH={us:{1912:0,1915:0.02,1919:0.1,1922:0.3,1924:0.43,1926:0.72,1927:0.85,1929:0.9},eu:{1915:0,1919:0.05,1922:0.15,1925:0.35,1927:0.55,1929:0.7}};

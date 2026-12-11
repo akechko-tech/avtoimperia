@@ -8,3 +8,63 @@ harley	Aermacchi: город (Варезе) и годы	не в выписке
 hendee	заграничные отделения Indian до 2000	не найдено в прочитанных страницах
 hendee	Indian модели 1930–1953 (Four, Scout 101, Chief 1940), цены, тиражи	не собрано
 rao	цены и объёмы выпуска Jiefang CA10/CA141, объём CA770, рабочий объём двигателей	не найдено в источниках
+merosi	20-30 HP: мотор cc/hp, цена	выдержки en.wikipedia ALFA_24_HP не содержат
+merosi	цена Alfa Romeo RL	en/fr/it wikipedia, Stellantis Media
+merosi	8C 2300: hp, тираж, цена	alfaromeo159.com, tuttorally
+merosi	Giulietta: цена в лирах	en/fr wikipedia, museoalfaromeo.com
+merosi	Alfasud: hp, тираж общий, цена	alfaromeo159.com, cittamotori, tuttorally
+merosi	155: все технические данные	aroc-uk.com
+bianchi	Bianchi 1900: цена, тираж	registrostoricobianchi.it, treccani
+bianchi	C 75: hp, тираж, цена	treccani
+bianchi	S4/S5: тираж, цена	treccani, registrostoricobianchi, mini.43
+bianchi	A112: мотор, тираж	thesahb.com
+bianchi	заграничные отделения и лицензии Bianchi	treccani, registrostoricobianchi, autobianchi.org, bianchi.com — не упомянуты
+volvo	P1800 цена	volvocars.com media
+volvo	850: cc, hp, цена, тираж	heritage page, volvocars press 1927–2007
+volvo	Volvo: США (Chesapeake) завод, Австралия/Малайзия: год открытия	в прочитанных выдержках нет
+volvo	P1800 британская сборка: годы точнее 1961–63	volvocars media: общий период, без месяцев
+erikson	A-Car: мотор, мощность	scania.com, truckinfocus, traton
+erikson	тип E: cc, тираж	scania.com milestones
+erikson	Scania Angers (Франция) 1980	поиск не вернул страницу
+erikson	Scania-Vabis легковые модели 1903–1929: cc/hp/цены	scania.com, traton, truckinfocus — нет
+laurin	Voiturette A: цена, тираж, вес	skoda-auto.com, skoda-storyboard
+laurin	FF: cc, hp, тираж	skoda-storyboard
+laurin	1000 MB: цена; тираж только 1000 MB	skoda-storyboard
+laurin	заграничные отделения L&K (кроме лицензии Germania) и экспорт, год открытия	skoda-storyboard, skoda-auto.com; сказано лишь про экспорт «десятки рынков» до 1914 (без списка)
+olds	заграничные сборочные заводы Oldsmobile/Olds Motor Works	Parallel Search: motortrend, outrightolds, hemmings	кроме факта экспорта 1904 в 18 стран отделения за рубежом не найдены
+olds	Curved Dash: вес, цена и скорость есть, тираж по годам частично; made_total 19000 — по en.wikipedia	выдержка	
+olds	Jetfire: мощность л.с.	motortrend.com oldsmobile-1	в выдержке только объём 215 куб. дюймов
+olds	заграничные сборочные заводы Oldsmobile/Olds Motor Works	Parallel Search: motortrend, outrightolds, hemmings	кроме факта экспорта 1904 в 18 стран отделения за рубежом не найдены
+olds	Curved Dash: вес, цена и скорость есть, тираж по годам частично; made_total 19000 — по en.wikipedia	выдержка	
+ledwinka	Tatra 603: тираж, цена; Tatra 87/77 цены	velocetoday, historicvehicles
+ledwinka	Tatra: заграничные лицензии (Röhr, Steyr 50): годы и тиражи	prewarcar, voz.co.at
+packard	Twin Six/Eight: вес и макс. скорость; тираж Eight	Parallel Search	нет в выдержках
+packard	Packard Light Eight/One-Twenty (1935): мотор, цена, тираж	Parallel Search	выдержек нет
+packard	заграничные сборочные отделения Packard (Canada, UK)	Parallel Search: packardinfo, autocar, wikipedia	кроме строки «Australia» в карточке Clipper не найдены
+leland	Cadillac Model A: мощность в л.с. по годам, вес, макс. скорость	uniquecarsandparts, myautoworld	мощность 7→10 л.с. дана без привязки к модели
+leland	Lincoln Model L: рабочий объём, тираж	Parallel Search	объём в выдержках нет; поле cc в строке неподтверждено
+leland	заграничные отделения Cadillac/Lincoln (сборка)	Parallel Search	не найдено; найден только британский импортёр Frederick Bennett
+janecek	Jawa 500 OHV: hp, цена в Kč	jawa.eu, garaz.cz
+janecek	Pérák: hp, тираж, цена	garaz.cz, motorkari.cz
+janecek	Pionýr: hp, цена, тираж	motorkari.cz
+janecek	заграничные заводы Jawa (СССР, Польша, Куба и др.) и лицензия Jawa-Minarelli	в прочитанных страницах не названы
+janecek	Jawa общий тираж моделей	jawa.eu, garaz.cz
+dodge	Model 30-35: коробка передач, точный вес, итоговый тираж	Parallel Search: allpar, fcagroup.pl, thewhig	нет
+dodge	Dodge Brothers Series 1925–1928, Victory Six, Senior Six: мотор, цена, тираж	Parallel Search	выдержек нет
+hashimoto	DAT 1914: cc, цена, тираж	nissan-global.com history
+hashimoto	DAT 41: cc, hp, цена	nissan-global.com, mikipress
+hashimoto	Datsun Model 10-12: число цилиндров	nissan-global 1930s, mikipress
+hashimoto	Nissan: Datsun Sunny B10 тираж; Z-car cc; Bluebird 310 конец	nissan-global heritage
+nash	Nash Ambassador/Airflyte/Statesman: мотор, цена, тираж	Parallel Search	выдержек нет
+nash	Nash Metropolitan: дата окончания выпуска (made_to)	Parallel Search	Graces Guide даёт только «1954-56», период спорный
+nash	Nash Model 671: мощность, цена	Parallel Search	нет
+hashimoto	города заводов Nissan в Мексике, Испании, Великобритании	nissan-global heritage 1980s; usa.nissannews
+bettmann	Triumph Super Seven: мотор, цена, тираж; автомобили Triumph 1930–36	en.wikipedia Triumph Engineering — только название
+bettmann	Bonneville: тираж, цена, годы выпуска	triumphmotorcycles.com timeline, princeton pdf
+bettmann	лицензиат Triumph в США, годы	en.wikipedia Triumph Engineering — без имён
+chrysler	Chrysler Six 1924: рабочий объём, мощность, вес	Parallel Search: stellantis media, britannica	нет в выдержках
+chrysler	Plymouth (1928) первая модель: цена, мотор, тираж	Parallel Search	выдержки нет
+chrysler	Chrysler HEMI V8 1951: мощность и объём	Parallel Search	нет
+chrysler	год выхода C-300 и Dodge Caravan	Parallel Search: RACT	годы не в выдержке; launched=null
+opel	Opel Blitz, Olympia, Kapitän, Rekord, GT 1968: мощность, цена, тираж	Parallel Search	выдержек нет; оставлены без чисел
+opel	Opel заграничные заводы (Vauxhall, Opel Polska и др.)	Parallel Search	найдено только Darracq и Берлин; зарубежные заводы GM-периода не искались

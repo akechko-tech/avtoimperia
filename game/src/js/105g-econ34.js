@@ -45,7 +45,7 @@ function eqPriceLine(md,s,cls){const E=eqPrice(md,s);if(!E)return '';
 const ERA_YEAR=y=>y>=1929?1929:y;
 function hiddenTerms(md,s,c){c=c||s.country;const g=segOf(md),p=parts(md),L=[],y=s.y,hp=Math.round(engineHp(p.e,md));
   const add=(id,d,txt)=>{if(Math.abs(d)>1e-9)L.push({id,d,mul:Math.exp(d),txt});};
-  {const wh=weakHp(md,s,c);if(wh>0){const ref=rivalRef(md,s.y),hr=Math.round(byId(ENGINES,ref.md.e).hp);
+  {const wh=weakHp(md,s,c);if(wh>0){const ref=rivalRef(md,s.y),hr=Math.round(refHpOf(ref));
     add('hp',-3.5*wh,`Мотор слабый: ${hp} л.с. против ${hr} у соперника — для класса «${SEG[g].name.toLowerCase()}» мало`);}}
   if(p.w.solid&&g!=='truck'&&s.y>=1905)add('solid',-1.5,'Литые шины: с 1905 года покупатели хотят пневматики');
   {const E=eraParts(md,c,s);

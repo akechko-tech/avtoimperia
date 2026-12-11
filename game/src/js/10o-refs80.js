@@ -13,7 +13,11 @@ let REFC=null;        // страна, для которой сейчас идё
 function refLand(c){return c||REFC||(typeof G!=='undefined'&&G&&G.country)||'us';}
 function refWith(c,fn){const p=REFC;REFC=c||p;try{return fn();}finally{REFC=p;}}
 // строка ряда на год; раньше первой строки — нет
-function refRow80(kind,y,c){const T=REF80[c]&&REF80[c][kind];if(!T||!T.length)return null;let r=null;for(const x of T){if(x.y<=y)r=x;else break;}return r&&r.n?r:null;}
+function refRow80(kind,y,c){const T=REF80[c]&&REF80[c][kind];if(!T||!T.length)return null;let r=null;for(const x of T){if(x.y<=y)r=x;else break;}
+  if(!r||!r.n)return null;                       // раньше первой строки или строка-пропуск (модель известна, мощность не найдена) — мировой эталон
+  if(r.t&&y>r.t+REF_TAIL)return null;            // модель сошла, а следующей в исследовании нет: ещё REF_TAIL лет она на дорогах, дальше — мировой эталон
+  return r;}
+const REF_TAIL=5;
 // марка героя партии — латиницей, как в названиях эталонов (то же правило, что у подписи «историческая машина вашей марки»)
 function ownBrand80(s){try{const P=s&&s.pioneer,hb=typeof HERO_BRAND!=='undefined'&&HERO_BRAND[P],p=typeof PIONEERS!=='undefined'&&PIONEERS[P];
   const w=hb?String(hb[1]).split(/[\s/]/)[0]:p&&p.wiki?String(p.wiki).trim().split(/\s+/).pop():'';return w&&w.length>2?w:'';}catch(_){return '';}}
@@ -26,12 +30,29 @@ function refPick80(kind,y,c,s){const row=refRow80(kind,y,c);if(!row)return null;
 const REF_E_CACHE=new Map();
 function refEngine80(hp,y,baseE){const key=hp+'|'+y+'|'+(baseE?baseE.id:'');if(REF_E_CACHE.has(key))return REF_E_CACHE.get(key);
   const mo=!!(baseE&&baseE.moto),hv=!!(baseE&&baseE.heavy);let best=null,bd=1e9;
-  for(const e of ENGINES){if(e.own||!!e.moto!==mo||!!e.heavy!==hv||(e.y||1895)>y+1||(e.y||1895)<y-30)continue;const d=Math.abs(Math.log(e.hp/hp))+0.004*Math.abs((e.y||1895)-y);if(d<bd){bd=d;best=e;}}
-  const r=best&&bd<0.6?best.id:null;REF_E_CACHE.set(key,r);return r;}
+  for(const e of ENGINES){if(e.own||!!e.moto!==mo||(e.y||1895)>y+1)continue;
+    const d=Math.abs(Math.log(e.hp/hp))+0.008*Math.max(0,y-(e.y||1895)-12)+(!!e.heavy!==hv?0.2:0);if(d<bd){bd=d;best=e;}}
+  const r=best?best.id:null;REF_E_CACHE.set(key,r);return r;}
 {const f0=rivalCar;rivalCar=function(kind,y,c){const base=f0(kind,y),cc=refLand(c),row=refPick80(kind,y,cc,typeof G!=='undefined'?G:null);if(!row)return base;
-    const d={...base[2]};if(row.hp>0){const e=refEngine80(row.hp,Math.max(row.y,Math.min(y,row.y+4)),byId(ENGINES,d.e));if(e)d.e=e;}
+    const d={...base[2]};if(row.hp>0){const e=refEngine80(row.hp,Math.max(row.y,Math.min(y,row.y+4)),byId(ENGINES,d.e));if(e)d.e=e;d.rhp=row.hp;}
+    const rb=refBody80(kind,cc,y,row);if(rb)d.b=rb;
     if(row.d)Object.assign(d,row.d);   // строка может прямо назвать узлы (кузов, раму)
     return [row.y,row.n,d,row];};}
+// Кузов эталона. Мировой ряд послевоенных лет — американский седан на шестерых; народная машина Европы и Японии меньше:
+// малый седан на четверых (1946), компактный седан (1960, если мотор от 45 л. с.), хэтчбек (1975), компактный хэтчбек девяностых.
+// Малолитражка — микролитражка на двоих (1936) и микроавтомобиль на четверых (1967). Кузов берётся только из уже существующих в этом году.
+function refBody80(kind,c,y,row){
+  if(kind==='mini')return y>=1967?'b75':y>=1936?'b31':null;
+  if(kind==='people'&&c!=='us'&&!(row&&row.big)){if(y>=1991)return 'b84';if(y>=1975)return 'b72';if(y>=1960)return row&&row.hp>=45?'b70':'b34';if(y>=1946)return 'b34';}
+  return null;}
+// Мощность эталона — ровно та, что в источнике (rhp), а не мощность ближайшего мотора каталога: в каталоге между 24 и 45 л. с.
+// у автомобилей и между 10 и 27 у мотоциклов пусто, и «Жук» в 30 л. с. выходил бы то слабее, то сильнее настоящего.
+// Действует только на эталон (md.ref): проект игрока и машины соперников считаются по своим моторам, как раньше.
+{const f0=engineHp;engineHp=function(e,md){return md&&md.ref&&md.rhp>0&&md.e===e.id?md.rhp:f0(e,md);};}
+{const f0=charOf,C=new Map();charOf=function(md,y){if(!(md&&md.ref&&md.rhp>0))return f0(md,y);
+    const k=[md.e,md.g,md.c,md.k,md.b,md.t,md.w,y,md.rl||0,md.rhp].join('|');let v=C.get(k);if(!v){v=carChar(md,y);if(C.size>600)C.clear();C.set(k,v);}return v;};}
+{const f0=rivalDesign;rivalDesign=function(kind,y){const d=f0(kind,y);delete d.rhp;return d;};}   // в проект игрока и соперника пометка эталона не идёт
+function refHpOf(ref){const m=ref&&ref.md?ref.md:ref;if(!m)return 1;if(m.rhp>0)return m.rhp;const e=byId(ENGINES,m.e);return e?e.hp:1;}
 // что стоит на эталоне — считает для своей страны
 {const f0=classCompare;classCompare=function(md,s,c){const a=arguments;return refWith(c||(s&&s.country),()=>f0.apply(this,a));};}
 {const f0=weakHp;weakHp=function(md,s,c){const a=arguments;return refWith(c||(s&&s.country),()=>f0.apply(this,a));};}

@@ -101,7 +101,7 @@ const HP_EU={1946:25,1954:30,1965:40,1970:44,1974:50,1990:60};
 const PART_VOL=[[20,0.95],[2500,0.86],[11200,0.80],[181000,0.72]];   // машин в год на рынке США в годы таблицы PART_US (1895, 1899, 1903, 1910) — и цена узлов
 function partVol(v){const L=PART_VOL;if(!(v>L[0][0]))return L[0][1];for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i];if(v<=b[0])return a[1]+(b[1]-a[1])*Math.log(v/a[0])/Math.log(b[0]/a[0]);}return L[L.length-1][1];}
 {const w0=weakHp;weakHp=function(md,s,c){const t=yf(s);if(!c||c==='us'||t<=1946||segOf(md)!=='people'||isMoto(md))return w0(md,s,c);
-    const p=parts(md),ref=rivalRef(md,s.y),h0=Math.max(1,byId(ENGINES,ref.md.e).hp),f=clamp((t-1946)/8,0,1),hn=h0+(Math.min(h0,tabAt(HP_EU,t))-h0)*f;
+    const p=parts(md),ref=rivalRef(md,s.y),h0=Math.max(1,refHpOf(ref)),f=clamp((t-1946)/8,0,1),hn=h0+(Math.min(h0,tabAt(HP_EU,t))-h0)*f;
     return Math.max(0,Math.log(0.45/(engineHp(p.e,md)/hn)));};
  const p0=partCountry;partCountry=function(s){const k=p0(s),c=s.country,t=yf(s);if(c==='us'||t<=1946||s.soviet||!MKT[c]||PREF_LAND[c])return k;
     let v=0;try{v=mktAt(MKT[c],t);}catch(_){errQuiet(_);}const tg=Math.min(k,partVol(v));return k+(tg-k)*clamp((t-1946)/14,0,1);};}

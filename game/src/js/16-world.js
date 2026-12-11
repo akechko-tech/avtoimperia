@@ -24,7 +24,7 @@ const VAL_K=1.5;   // стоимость марки по истории — по
 const HP_CACHE={},HP_MOTO={1895:1.5,1900:2.2,1905:3.5,1910:5,1915:7,1920:9,1925:12,1929:16};
 function hpTyp(g,y){const k=g+'|'+Math.round(y);if(HP_CACHE[k])return HP_CACHE[k];let v;
   if(g==='moto')v=tabAt(HP_MOTO,y);else if(g==='moside')v=tabAt(HP_MOTO,y)*1.25;
-  else{const kind=g==='van'?'truck':g,L=RIVAL_CAR[kind]?kind:'middle';const r=rivalCar(L,y),e=byId(ENGINES,r[2].e);v=e?e.hp:10;}
+  else{const kind=g==='van'?'truck':g,L=RIVAL_CAR[kind]?kind:'middle';const r=refWith('us',()=>rivalCar(L,y)),e=byId(ENGINES,r[2].e);v=e?e.hp:10;}   /* 0.80: типовая мощность мира — по мировому ряду, не по стране игрока */
   return HP_CACHE[k]=v;}
 function hpAir(role,t){const k='air|'+role+'|'+Math.round(t*2)/2;if(HP_CACHE[k])return HP_CACHE[k];let v=60;try{v=airStats(airRefMd(role,t),t).hpN||60;}catch(_){errQuiet(_);}return HP_CACHE[k]=v;}
 // ---- имя компании: марки гонок, рынков и неба называются чуть по-разному — сводим к одной

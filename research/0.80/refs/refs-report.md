@@ -1,24 +1,25 @@
 # Эталоны классов: что вошло в игру и что нет
 
-Собирает `tools/gen_refs80.py`. В игру: 362 строк.
+Собирает `tools/gen_refs80.py`. В игру: 408 строк.
 
 | Страна | people | middle | lux | sport | van | truck | mini | moto | moside | scooter | moped |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| us | 8 (1901–) | 5 (1908–) | — | — | — | 2 (1917–) | — | 10 (1901–) | 2 (1914–) | — | — |
-| uk | 8 (1913–) | 12 (1921–) | — | — | — | — | — | 7 (1915–) | — | — | — |
-| fr | 24 (1913–) | 13 (1934–) | 9 (1955–) | — | 7 (1948–) | 6 (1950–) | 6 (1949–) | 3 (1921–) | 1 (1938–) | — | — |
-| de | 16 (1895–) | 17 (1924–) | 6 (1965–) | 1 (1955–) | 6 (1950–) | 9 (1925–) | 3 (1950–) | 8 (1923–) | 1 (1957–) | 2 (1953–) | 1 (1953–) |
-| it | 16 (1908–) | 12 (1919–) | — | — | — | 9 (1911–) | — | 9 (1921–) | — | 2 (1951–) | — |
-| ru | — | — | — | — | — | — | — | 9 (1930–) | 5 (1934–) | — | 2 (1981–) |
-| jp | 19 (1912–) | 13 (1936–) | — | — | — | 3 (1946–) | 6 (1955–) | 9 (1942–) | 2 (1935–) | 3 (1946–) | 2 (1947–) |
-| se | — | — | — | — | — | — | — | 6 (1900–) | 1 (1914–) | — | — |
-| cz | 12 (1911–) | 3 (1911–) | — | — | — | 3 (1933–) | — | 9 (1899–) | 1 (1973–) | 1 (1967–) | 3 (1967–) |
-| kr | — | — | — | — | — | — | — | — | — | — | — |
-| cn | — | — | — | — | — | — | — | 2 (1958–) | 1 (1979–) | — | — |
-| in | — | — | — | — | — | — | — | 4 (1958–) | — | 2 (1967–) | — |
+| us | 7 (1901–2000) | 5 (1908–1988) | — | 1 (1953–1962) | 1 (1961–1967) | 2 (1917–1934) | — | 10 (1901–1985) | 2 (1914–1928) | — | — |
+| uk | 8 (1913–1971) | 12 (1921–2000) | — | 1 (1946–1952) | 3 (1932–2000) | 6 (1911–1993) | 1 (1949–1979) | 7 (1915–2000) | — | — | — |
+| fr | 21 (1900–2000) | 9 (1921–2000) | 6 (1955–2000) | — | 4 (1948–1980) | 2 (1935–1977) | 3 (1949–1990) | 3 (1921–1955) | 1 (1938–1945) | — | — |
+| de | 15 (1895–2000) | 17 (1924–2000) | 5 (1965–1998) | 1 (1955–1964) | 6 (1935–2000) | 8 (1925–2000) | 2 (1950–1969) | 8 (1923–2000) | 1 (1951–1969) | 2 (1953–1962) | 1 (1953–1962) |
+| it | 16 (1908–2000) | 12 (1919–2000) | — | — | — | 9 (1911–2000) | — | 9 (1921–2000) | — | 2 (1946–1966) | — |
+| ru | 8 (1927–2000) | 8 (1909–2000) | — | — | — | 5 (1924–1993) | — | 9 (1930–2000) | 5 (1934–1991) | — | 2 (1975–1990) |
+| jp | 18 (1912–2000) | 13 (1925–2000) | 4 (1905–2000) | 6 (1952–1978) | 2 (1950–1971) | 3 (1924–1969) | 6 (1955–2000) | 9 (1909–2000) | 2 (1935–1960) | 3 (1946–1968) | 2 (1947–1966) |
+| se | 6 (1908–1989) | 10 (1927–2000) | — | — | — | 2 (1932–1975) | — | 6 (1900–1960) | 1 (1914–1936) | — | — |
+| cz | 12 (1911–2000) | 3 (1911–1952) | — | — | — | 3 (1926–1990) | — | 9 (1899–2000) | 1 (1973–1990) | 1 (1967–1973) | 3 (1967–1990) |
+| kr | 2 (1955–1984) | — | — | — | — | — | — | — | — | — | — |
+| cn | 1 (1964–1984) | 1 (1964–1984) | — | — | — | 1 (1953–1985) | — | 2 (1953–1991) | 1 (1958–2000) | — | — |
+| in | 2 (1948–2000) | 1 (1958–2000) | — | — | — | — | — | 4 (1950–2000) | — | 2 (1967–1990) | — |
 
-## Строки без мощности (в игру не вошли)
+## Строки без мощности или без названия модели (в игре на эти годы — мировой эталон)
 
+- us, people, 1946–1948: серия 216 cuin six (названия серий не проверены) — не название модели (`cars-west.jsonl`)
 - us, people, 1955–1956: Bel Air — нет мощности (`cars-west.jsonl`)
 - us, people, 1957–1957: Custom/Fairlane/Crown Victoria — нет мощности (`cars-west.jsonl`)
 - us, people, 1958–1969: Bel Air/Impala (full-size) — нет мощности (`cars-west.jsonl`)
@@ -34,10 +35,11 @@
 - us, middle, 1970–1983: Cutlass — нет мощности (`cars-us.jsonl`)
 - us, middle, 1989–1996: Taurus — нет мощности (`cars-west.jsonl`)
 - us, middle, 1997–2000: Camry — нет мощности (`cars-west.jsonl`)
-- us, truck, 1935–1946: лёгкие грузовики (серии AC–AK) — нет мощности (`cars-us.jsonl`)
+- us, truck, 1935–1946: лёгкие грузовики (серии AC–AK) — не название модели (`cars-us.jsonl`)
 - us, truck, 1947–1955: Advance-Design — нет мощности (`cars-us.jsonl`)
 - us, truck, 1956–1976: Task Force / C-K — нет мощности (`cars-us.jsonl`)
 - us, truck, 1977–2000: F-Series (F-150) — нет мощности (`cars-us.jsonl`)
+- us, mini, 1954–1962: Metropolitan — нет мощности (`cars-us.jsonl`)
 - us, moto, 1986–1992: XLH 883 Sportster (Evolution) — нет мощности (`moto-refs-2.jsonl`)
 - us, moto, 1993–2000: XLH 883 Sportster — нет мощности (`moto-refs-2.jsonl`)
 - uk, people, 1950–1962: Minor — нет мощности (`cars-west.jsonl`)
@@ -49,6 +51,18 @@
 - uk, middle, 1982–1982: Cortina Mk V — нет мощности (`cars-uk.jsonl`)
 - uk, middle, 1984–1985: Cavalier Mk II — нет мощности (`cars-uk.jsonl`)
 - uk, middle, 1990–1993: Cavalier Mk III — нет мощности (`cars-uk.jsonl`)
+- uk, lux, 1906–1926: Silver Ghost (40/50 hp) — нет мощности (`cars-uk.jsonl`)
+- uk, lux, 1968–2000: XJ6 (Series 1 далее XJ) — нет мощности (`cars-uk.jsonl`)
+- uk, sport, 1953–1961: MGA / Austin-Healey Sprite — нет мощности (`cars-uk.jsonl`)
+- uk, sport, 1962–1980: MGB — нет мощности (`cars-uk.jsonl`)
+- uk, sport, 1995–2000: F — нет мощности (`cars-uk.jsonl`)
+- uk, van, 1949–1955: J-type — нет мощности (`cars-uk.jsonl`)
+- uk, van, 1956–1964: CA — нет мощности (`cars-uk.jsonl`)
+- uk, truck, 1940–1950: O series (OS/OL) — нет мощности (`cars-uk.jsonl`)
+- uk, truck, 1960–1980: TK — нет мощности (`cars-uk.jsonl`)
+- uk, truck, 1994–2000: Eurocargo — нет мощности (`cars-uk.jsonl`)
+- uk, mini, 1949–1958: Minicar — нет мощности (`cars-uk.jsonl`)
+- uk, mini, 1980–2000: Mini 1000 — нет мощности (`cars-uk.jsonl`)
 - uk, moto, 1925–1937: Model N 500 cc (и Model P 1925) — нет мощности (`moto-refs-2.jsonl`)
 - uk, moto, 1955–1959: Tiger 100 / T110 (500/650 cc twin) — нет мощности (`moto-refs.jsonl`)
 - uk, moto, 1984–1990: Bonneville T140 (Les Harris) — нет мощности (`moto-refs-2.jsonl`)
@@ -81,11 +95,12 @@
 - de, truck, 1931–1935: Opel Blitz 3,5-134 / 3,5-157 — нет мощности (`cars-de.jsonl`)
 - de, moside, 1951–1957: KS 601 'Grüner Elefant' (с коляской) — нет мощности (`moto-refs.jsonl`)
 - it, scooter, 1946–1950: Vespa 98 (затем Vespa 125, 1948) — нет мощности (`moto-refs.jsonl`)
+- ru, truck, 1994–2000: ГАЗ-3307 — нет мощности (`cars-ru.jsonl`)
 - ru, moped, 1975–1980: Верховина-6 (и 6-Спорт) — нет мощности (`moto-refs-3.jsonl`)
-- jp, people, 1982–2000: Corolla (E70–E110) — нет мощности (`cars-east.jsonl`)
 - jp, middle, 1925–1935: Buick (серия не указана) — нет мощности (`cars-jp.jsonl`)
-- jp, middle, 1973–1981: Crown (S80/S110) — нет мощности (`cars-east.jsonl`)
-- jp, middle, 1982–2000: Crown (S120–S150) — нет мощности (`cars-east.jsonl`)
+- jp, lux, 1905–1935: Packard (импорт) — нет мощности (`cars-jp.jsonl`)
+- jp, lux, 1973–1988: Century (VG20/VG30/VG45) — нет мощности (`cars-jp.jsonl`)
+- jp, van, 1972–2000: Hiace (H20–H100) — нет мощности (`cars-jp.jsonl`)
 - jp, truck, 1924–1935: Ford TT / Model AA — нет мощности (`cars-jp.jsonl`)
 - jp, truck, 1970–1974: Isuzu Elf — нет мощности (`cars-jp.jsonl`)
 - jp, truck, 1975–1983: Isuzu Elf — нет мощности (`cars-jp.jsonl`)
@@ -96,21 +111,45 @@
 - jp, moto, 1922–1932: Triumph, Sunbeam, Norton среднего класса — нет мощности (`moto-refs-5.jsonl`)
 - jp, moto, 1933–1936: Harley-Davidson (V-twin, ввоз) — нет мощности (`moto-refs-5.jsonl`)
 - jp, moto, 1937–1941: Asahi AA 175 cc 2-такт (Miyata) — нет мощности (`moto-refs-5.jsonl`)
+- se, people, 1927–1935: американские народные (Chevrolet, Ford A) — не название модели (`cars-se.jsonl`)
+- se, people, 1990–2000: Golf (Mk3) — нет мощности (`cars-se.jsonl`)
+- se, middle, 1936–1946: PV51 / PV52 — нет мощности (`cars-se.jsonl`)
+- se, truck, 1932–1935: LV71 / LV72 — нет мощности (`cars-se.jsonl`)
 - se, moto, 1946–1951: Husqvarna 24 / 30 «Black-Mill» (118–120 cc, 2-такт) — нет мощности (`moto-refs-5.jsonl`)
-- se, moto, 1961–1976: японские мотоциклы (Honda, Yamaha, Suzuki, Kawasaki) — нет мощности (`moto-refs-5.jsonl`)
-- se, moto, 1977–2000: японские и американские мотоциклы — нет мощности (`moto-refs-5.jsonl`)
+- se, moto, 1961–1976: японские мотоциклы (Honda, Yamaha, Suzuki, Kawasaki) — не название модели (`moto-refs-5.jsonl`)
+- se, moto, 1977–2000: японские и американские мотоциклы — не название модели (`moto-refs-5.jsonl`)
 - cz, middle, 1926–1932: Škoda 422 — нет мощности (`cars-cz.jsonl`)
 - cz, truck, 1926–1932: Praga MN / LN — нет мощности (`cars-cz.jsonl`)
+- kr, people, 1955–1961: Sibal (시발) — нет мощности (`cars-kr.jsonl`)
+- kr, people, 1962–1968: Saenara (새나라) — сборка Nissan Bluebird (CKD) — нет мощности (`cars-kr.jsonl`)
+- kr, people, 1969–1974: Shinjin Corona (Toyota Corona, CKD) — нет мощности (`cars-kr.jsonl`)
+- kr, people, 1985–1991: Hyundai Pony Excel / Excel (X-car) — нет мощности (`cars-kr.jsonl`)
+- kr, people, 1992–2000: Hyundai Accent (с 1994; Excel до 1994), Kia Pride, Kia Avella, Daewoo Tico/Matiz — нет мощности (`cars-kr.jsonl`)
+- kr, middle, 1968–1975: Hyundai Cortina / Ford 20M (CKD) — нет мощности (`cars-kr.jsonl`)
+- kr, middle, 1976–1982: Hyundai Cortina Mk3/Mk4 (Ford licence) — нет мощности (`cars-kr.jsonl`)
+- kr, middle, 1983–1987: Hyundai Stella — нет мощности (`cars-kr.jsonl`)
+- kr, middle, 1988–2000: Hyundai Sonata (Y2 1988, Y3 1993, EF 1998) — нет мощности (`cars-kr.jsonl`)
+- kr, truck, 1971–1979: Kia Titan 1.4 т / Brisa Pickup, Hyundai Porter (1977) — нет мощности (`cars-kr.jsonl`)
+- kr, truck, 1980–1989: Kia Bongo (с 1980, дизель 1981) — нет мощности (`cars-kr.jsonl`)
+- kr, truck, 1990–2000: Hyundai Porter (1 т) — нет мощности (`cars-kr.jsonl`)
 - kr, moto, 1962–1967: Kia-Honda C-100 — нет мощности (`moto-refs-5.jsonl`)
 - kr, moto, 1968–1981: Kia-Honda S90 (90 cc) — нет мощности (`moto-refs-5.jsonl`)
 - kr, moto, 1982–1986: Daelim DH88 — нет мощности (`moto-refs-5.jsonl`)
 - kr, moto, 1987–2000: Daelim Citi100 (затем Citi Plus 1997) — нет мощности (`moto-refs-5.jsonl`)
 - kr, scooter, 1987–1995: Daelim City 100 — нет мощности (`moto-refs-3.jsonl`)
 - kr, moped, 1967–1980: Kia Honda C-100 (Super Cub-тип) — нет мощности (`moto-refs-3.jsonl`)
+- cn, people, 1985–2000: Volkswagen Santana (Shanghai) — нет мощности (`cars-cn.jsonl`)
+- cn, middle, 1985–2000: Volkswagen Santana (Shanghai) — нет мощности (`cars-cn.jsonl`)
+- cn, truck, 1953–1955: ввозные советские ЗИС-150/ГАЗ-51 и чехословацкие Tatra 111 (Чехословакия отправила в КНР 2368 шт. Tatra 111) — не название модели (`cars-cn.jsonl`)
+- cn, truck, 1986–2000: Dongfeng EQ140 (5 т) — нет мощности (`cars-cn.jsonl`)
 - cn, moto, 1953–1957: М-72 (Москва/ИМЗ) и Jawa 250 — нет мощности (`moto-refs-5.jsonl`)
 - cn, moto, 1980–1984: Jialing CJ50 «红公鸡» — нет мощности (`moto-refs-5.jsonl`)
 - cn, moto, 1992–2000: Jialing JH125 (Honda-класс 125 см³) — нет мощности (`moto-refs-5.jsonl`)
 - cn, moside, 1958–1978: Chang Jiang 750 (长江750, копия М-72) — нет мощности (`moto-refs-5.jsonl`)
 - cn, moped, 1979–1985: Jialing CJ50 «Красный петух» (Honda PA50-тип) — нет мощности (`moto-refs-3.jsonl`)
+- in, people, 1948–1957: Hindustan 10 / Landmaster (Morris Oxford II) — нет мощности (`cars-in.jsonl`)
+- in, truck, 1954–1968: Tata Mercedes-Benz TMB 312 — нет мощности (`cars-in.jsonl`)
+- in, truck, 1969–1985: Tata L 1210/42 (7½ т) — нет мощности (`cars-in.jsonl`)
+- in, truck, 1986–2000: Tata 407 — нет мощности (`cars-in.jsonl`)
 - in, moto, 1950–1957: Royal Enfield Bullet 350 — нет мощности (`moto-refs-5.jsonl`)
 - in, moped, 1975–1990: TVS 50 — нет мощности (`moto-refs-3.jsonl`)

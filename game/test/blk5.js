@@ -22,6 +22,29 @@ require('./harness.js')(`{
    delete REF80.jp.people[1].alt;CK(rivalCar('people',1955,'jp')[1]==='Проба-15','нет запасного — соседняя строка ряда');s.pioneer=p0;
    REF80.jp.people[1].d={b:'b31'};REF80.jp.people[1].mk='Nissan';CK(rivalCar('people',1955,'jp')[2].b==='b31','строка ряда может назвать узлы эталона (кузов)');
    delete REF80.jp;CK(classCompare(md,s,'jp').ref.name===C0.ref.name,'проба убрана');Object.assign(REF80,KEEP);}
+  // ================= 8.30, 8.31. Эталоны из исследований (10o2-refs80-data.js) =================
+  {START1895=false;newGame('custom','de','','normal','Т',{y0:1955});const s=G,md={e:'e19',g:'g5',c:'c5',k:'k4',b:'b34',w:'w8',t:'t0',id:-3,status:'prod',launched:mi(s),price:2000};
+   const D=classCompare(md,s,'de'),J=classCompare(md,s,'jp'),U=classCompare(md,s,'us'),F=classCompare(md,s,'fr'),I=classCompare(md,s,'it');
+   CK(/Käfer/.test(D.ref.name)&&refHpOf(D.ref)===30&&Math.abs(charOf(D.ref.md,s.y).hp-30)<0.01,'Германия, 1955: эталон народного — «'+D.ref.name+'», '+refHpOf(D.ref)+' л. с. — ровно как в источнике');
+   CK(/Datsun 110/.test(J.ref.name)&&refHpOf(J.ref)===25,'Япония, 1955: эталон — «'+J.ref.name+'», '+refHpOf(J.ref)+' л. с.');
+   CK(/4 CV/.test(F.ref.name)&&/Fiat/.test(I.ref.name),'Франция — «'+F.ref.name+'», Италия — «'+I.ref.name+'»');
+   CK(refHpOf(U.ref)>=85&&U.zone.perf==='low'&&D.zone.perf!=='low'&&J.zone.perf!=='low','мотор в 24 л. с.: в США 1955 года «ниже порога», в Германии и Японии — нет');
+   CK(weakHp(md,s,'de')===0&&weakHp(md,s,'jp')===0&&weakHp(md,s,'us')>0,'штраф «Мотор слабый»: в Германии и Японии его нет, в США есть');
+   CK(byId(BODIES,D.ref.md.b).seats===4&&byId(BODIES,U.ref.md.b).seats>=5,'кузов эталона: в Германии малый седан на четверых, в США большой');
+   const rd=refWith('de',()=>rivalDesign('people',1955));CK(rd.rhp===undefined&&!!byId(ENGINES,rd.e),'в проект игрока пометка эталона не идёт');
+   const ht=hiddenTerms({...md,e:'e21'},s,'de').L.find(x=>x.id==='hp');CK(!ht||/против 30 /.test(ht.txt),'в подписи «Мотор слабый» — мощность местного эталона'+(ht?': '+ht.txt.slice(0,60):''));
+   // ряды целы: годы по возрастанию, у строки с именем есть мощность и конец, узлы эталона существуют
+   let bad=[],n=0;for(const c of Object.keys(REF80))for(const k of Object.keys(REF80[c])){const T=REF80[c][k];let py=0;for(const r of T){if(r.y<=py)bad.push(c+':'+k+':'+r.y+' порядок');py=r.y;if(!r.n)continue;n++;
+       if(!(r.hp>0)||!(r.t>=r.y))bad.push(c+':'+k+':'+r.y+' '+r.n);if(RIVAL_CAR[k]){const rc=rivalCar(k,r.y,c);if(rc[1]!==r.n||!byId(ENGINES,rc[2].e)||!byId(BODIES,rc[2].b)||(byId(BODIES,rc[2].b).y||0)>r.y+1&&k!=='people')bad.push(c+':'+k+':'+r.y+' узлы');}}}
+   CK(n>=350&&!bad.length,'строк эталонов '+n+', все целы'+(bad.length?': '+bad.slice(0,6).join('; '):''));
+   // лестница классов (ТЗ 8.31, п. 2): народный не сильнее среднего, средний — люкса; допуск 15 % (Morris Eight и Austin Ten 1935 года — 24 и 21 л. с.)
+   const lad=[];for(const c of Object.keys(REF80))for(let y=1900;y<=2000;y++){const h=k=>refRow80(k,y,c),a=h('people'),b=h('middle'),l=h('lux'),m=h('mini');
+     if(a&&b&&a.hp>b.hp*1.15)lad.push(c+' '+y+' '+a.n+' > '+b.n);if(b&&l&&b.hp>l.hp*1.15)lad.push(c+' '+y+' '+b.n+' > '+l.n);if(m&&a&&m.hp>a.hp*1.15)lad.push(c+' '+y+' '+m.n+' > '+a.n);}
+   CK(!lad.length,'лестница мощности «малолитражка ≤ народный ≤ средний ≤ люкс» во всех странах и годах'+(lad.length?': '+lad.slice(0,4).join('; '):''));
+   // модель сошла, новой в исследовании нет: пять лет хвоста, дальше мировой эталон
+   const T=REF80.fr.truck.filter(r=>r.n),last=T[T.length-1];CK(rivalCar('truck',last.t+3,'fr')[1]===last.n&&rivalCar('truck',last.t+8,'fr')[1]!==last.n,'после конца ряда: ещё пять лет «'+last.n+'», потом мировой эталон');
+   CK(rivalCar('people',1960,'us')[3]===undefined&&refRow80('people',1960,'us')===null,'строка-пропуск (модель известна, мощности нет) — мировой эталон');
+   CK(refMissing80().length<60,'пар «страна — класс» без своего ряда: '+refMissing80().length+' ('+refMissing80().slice(0,8).join(', ')+'…)');}
   // ================= 8.39, п. 1. Своя марка героя нигде не соперник =================
   {CK(OWN_MISS80.length===0,'все строки-отделения из списка есть в таблицах соперников'+(OWN_MISS80.length?': нет '+OWN_MISS80.join(', '):''));
    const h=load('honda-1971-04');
