@@ -79,3 +79,4 @@ ACT.spon80=function(d){const s=G;if(sponAct80(s,d.v)){save();render();}flushToas
 ACT.rdeal80=function(d){const s=G;if(rdealAct80(s,d.v)){save();render();}flushToasts();};
 ACT.priv80=function(){const s=G;if(privJoin80(s)){save();render();}flushToasts();};
 ACT.rivBuy80=function(d){const s=G;if(rivBuy80(s,d.k)){save();render();}flushToasts();};
+ACT.rh80=function(d){const s=G;rhSet80(s,d.k,d.v==='1');save();render();};

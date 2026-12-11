@@ -68,5 +68,9 @@ require('./harness.js')(`{
   CK(Object.keys(s.rivDrv80).length>0&&availDrivers(s).length<a0,'в январе гоночные марки подписывают лучших пилотов — игроку они недоступны');
   {const id=Object.keys(s.rivDrv80)[0];s.cash+=1e8;s.drivers=[];CK(rivBuy80(s,id)&&s.drivers.includes(id),'пилота у соперника можно перекупить');}
   s.raceLog=[1,1,1,1,1].map(()=>({y:s.y-1,place:1,name:'т'}));s.m=0;delete s.dom80;const h0=raceHeat(s);rivMarket80(s);CK(s.dom80===s.y&&raceHeat(s)>h0,'после года побед соперники сильнее');
+  // 8.7: отдел на помощнике
+  s=migrate(__S.read('honda-1971-04'));G=s;s.rdept=Math.max(1,s.rdept||0);rhSet80(s,'car',true);CK(rhOn80(s,'car')&&s.tm.auto,'«Помощник» включается для авто');
+  s.rdeal80={k:'car',who:'Rob Walker Racing',price:40000,t:mi(s)};s.rdeal80b=1;{rhTick80(s);CK(!s.rdeal80&&s.rsold80&&s.rsold80[s.y]>=1,'помощник сам продаёт машину частнику');}
+  s.rdeal80={k:'team',who:'X',price:1e6,t:mi(s)};rhTick80(s);CK(s.rdeal80&&s.rdeal80.k==='team','продажа команды — развилка игроку, помощник её не трогает');
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
