@@ -151,5 +151,6 @@ require('./harness.js')(`{
      const r={};patMonth(s,r);CK(r.licIn>0&&Math.abs(r.licIn-Math.round(patIncome(s,sale)))<=1,'отчисления идут: '+money(r.licIn)+' в месяц');
      s.y=sale.y+PAT_LIC_Y;s.m=1;const r2={};patMonth(s,r2);CK(!(r2.licIn>0),'через десять лет после появления узла отчисления кончаются');}
    else NOTE('в 1955 году нет патента на продажу с двумя годами договора впереди');}
+  {CK(capCostK80(1960)===1&&Math.abs(capCostK80(1982)-1.47)<1e-9&&capCostK80(1999)===1.6,'5.3: цена завода до 1966 года — прежняя, к 1982 году ×1,47, потолок ×1,6');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);
