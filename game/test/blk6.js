@@ -69,5 +69,14 @@ require('./harness.js')(`{
    s.partners=[{n:'А',sh:0.4,t:0}];CK(!coBlock80(s,'capSell')===false&&/против/.test(coBlock80(s,'maSell')),'доля 60 %: совладельцы блокируют продажу марки');
    s.partners=[{n:'А',sh:0.6,t:0}];s.m=0;delete s.coPlan80;coPlanTick80(s);CK(s.coPlan80&&s.coPlan80.y===s.y&&s.coPlan80.no.length>0,'доля 40 %: план совладельцев на год — '+(s.coPlan80&&s.coPlan80.no.join(',')));
    s.partners=[];CK(coBlock80(s,'maSell')==='','своё дело — решения ваши');}
+  // ================= 6.1. Антимонопольное расследование =================
+  {const s=load('ford-1957-06');s.anti={st:'watch',n:4,t0:mi(s)-4};const h=antiCardHTML80(s);
+   CK(/средней за 12 месяцев/.test(h)&&/чтобы иска не было, ниже 60/.test(h),'6.1: правило в карточке — средняя за 12 месяцев и срок');
+   CK((h.match(/data-act="anti80"/g)||[]).length>=5,'кнопки способов: '+(h.match(/data-act="anti80"/g)||[]).length);
+   CK(/Чтобы иска не было/.test(antiTip(s)||''),'строка в «Делах» говорит правило');const T=adviceList(s).find(t=>t.icon==='⚖️');CK(T&&T.btn&&T.run,'дело «К расследованию» — с кнопкой');
+   const O=antiOpts80(s),R=O.find(o=>o.id==='raise');CK(R&&R.F&&R.F.sh<=0.6&&R.when,'«Поднять цены до 59 %»: доля в месяц '+(R&&R.F&&R.F.sh.toFixed(3))+', прибыль '+(R&&R.F&&Math.round(R.F.dP)));
+   const L=O.find(o=>o.id==='lic');CK(L&&L.F&&L.F.sh<(s.last.share||1),'«Лицензии соперникам» отдают часть покупателей');
+   const p0=s.models.filter(m=>m.status==='prod'&&!isMoto(m)).map(m=>m.price);antiGo80(s,'raise');const p1=s.models.filter(m=>m.status==='prod'&&!isMoto(m)).map(m=>m.price);CK(p1.some((v,i)=>v>p0[i]),'«Поднять цены» поднимает цены дома');
+   antiGo80(s,'settle');CK(s.anti.st==='sup'&&s.anti.decree80&&!!antiDealBlock(s,s.country),'мировое соглашение: иск снят, покупки соперников дома запрещены');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

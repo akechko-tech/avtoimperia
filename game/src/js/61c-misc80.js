@@ -34,3 +34,6 @@ ACT.stake80=function(d){const s=G;if(stakeAsk80(s,+d.k)){save();rerender();}};
 ['capSell','impSell','leaveCountry','maSell','maMerge','loan','capAdd'].forEach(a=>{const f0=ACT[a];if(!f0)return;ACT[a]=function(d){const s=G;try{const k=a==='capAdd'?'cap':a;
     const P=s.coPlan80&&s.coPlan80.y===s.y&&ownShare80(s)<0.5?s.coPlan80:null;if(P&&P.no.includes(k)){toast(`План совладельцев на ${s.y} год: ${CO_PLAN80[k]}.`);return;}
     if(a!=='capAdd'){const why=coBlock80(s,a);if(why&&(a!=='loan'||s.loan+(+d.n||0)>=companyValue(s)*0.3)){toast(why);return;}}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};});
+
+// 6.1: антимонопольное расследование — семь кнопок (11m2-anti80.js)
+ACT.anti80=function(d){const s=G;if((d.k==='split'||d.k==='settle')&&!confirmOnce('anti'+d.k,d.k==='split'?'Выделить самое большое отделение в отдельную фирму?':'Подписать мировое соглашение: пять лет без покупок соперников дома и с долей у 59 %?'))return;if(antiGo80(s,d.k)){save();rerender();flushToasts();}};

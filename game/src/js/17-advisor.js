@@ -80,7 +80,7 @@ function adviceList(s){
   const T=[],L=s.last,act=s.models.filter(m=>m.status==='prod'),dev=s.models.filter(m=>m.status==='dev'),lim=debtLimit(s),home=s.country;
   const add=(p,icon,text,btn,run,tab)=>T.push({p,icon,text,btn,run,tab});
   if(s.over)return T;
-  try{const at=typeof antiTip==='function'?antiTip(s):null;if(at)add(90,'⚖️',at,null,null,'market');}catch(_){errQuiet(_);}   // 0.72: антимонопольное расследование и суд
+  try{const at=typeof antiTip==='function'?antiTip(s):null;if(at)add(90,'⚖️',at,typeof antiCardHTML80==='function'?'К расследованию':null,typeof antiCardHTML80==='function'?()=>{mk9Set(s,s.country);tab='market';return 'fc-anti80';}:null,'market');/* 0.80 (6.1): кнопка — к карточке с семью способами */}catch(_){errQuiet(_);}   // 0.72: антимонопольное расследование и суд
   // 0.61: война — что происходит с заводом и где это видно (вместо советов «постройте цех», «снимите модель»)
   try{if(typeof w2Quiet==='function'&&w2Quiet(s)&&L&&L.milCap>0){const W=w2Of(s),ban=w2Ban(s,W);add(58,'🎖',`Завод работает на армию: за ${L.label||'месяц'} оплачено ${money(L.mil||0)}, из них сверх издержек — ${money(L.milFee||0)}.${ban?' Легковые для частных покупателей запрещены — гражданские модели ждут мира.':''}`,'Что сдано армии',()=>{tab='plant';return 'sec-mil';},'plant');}}catch(e){console.warn('war advice',e);}
   // 0.61 (слово автора: «когда происходят боевые миссии, иметь возможность в них поучаствовать… эта функция в какой-то момент исчезла»):
