@@ -277,7 +277,7 @@ function placeScenery(trk,rnd){
   // ограды у сёл и полей — как принято в стране
   const fenceT={uk:'hedge',ie:'wall',fr:'wall',it:'wall',es:'wall',mc:'wall',ly:'wall',ru:'fence_ru',other:'fence_ru'}[cfg.host]||'fence';
   const forestT=(set.mount||cfg.terr==='mount'||cfg.uphill)?['fir','fir','pine','birch']:set.trees.filter(t=>t!=='palm'&&t!=='olive'&&t!=='cactus');
-  let alley=0,church=0,lastPole=null;const PL=poleLine(trk,mulberry32(hashStr('poles|'+trk.rc.key)));
+  let alley=0,church=0,lastPole=null;const PL=trk.cfg&&trk.cfg.park?null:poleLine(trk,mulberry32(hashStr('poles|'+trk.rc.key)));/* 0.80 (8.50 п. 6): автодром в парке — без телеграфных столбов */
   for(let i=0;i<n;i++){
     // тоннель: внутри — стены свода (ничего не ставим), у порталов — чисто
     if(trk.tunAt&&trk.tunAt[i]){trk.bar[i]={L:W/2-0.25,R:W/2-0.25};continue;}
