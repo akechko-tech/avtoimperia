@@ -14,6 +14,7 @@ blk4.js t=400
 blk5.js t=400
 blk6.js t=400
 blk7.js t=400
+rkb80.js t=400
 lap80.js t=300
 look80.js t=300
 v77.js

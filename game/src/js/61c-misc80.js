@@ -82,3 +82,8 @@ ACT.rivBuy80=function(d){const s=G;if(rivBuy80(s,d.k)){save();render();}flushToa
 ACT.rh80=function(d){const s=G;rhSet80(s,d.k,d.v==='1');save();render();};
 ACT.mc80=function(d){const s=G;s.mc80=s.mc80||{};s.mc80[d.k]=d.v;save();try{renderRaceSetup(true);}catch(e){errQuiet(e);render();}};
 ACT.ser80=function(d){const s=G;s.ser80=s.ser80||{};s.ser80[+d.y]=s.ser80[+d.y]||{};s.ser80[+d.y][d.k]=d.v==='1';save();render();};
+// 0.80 (8.7): гоночное КБ — машина по узлам (43n3-rkb80.js): доработка узла, покупка узла у поставщика, продажа узлов другим командам
+ACT.rkbUp80=function(d){const s=G;if(!rkbStart80(s,d.k))toast('Доработку начать нельзя');else save();rerender();flushToasts();};
+ACT.rkbBuy80=function(d){const s=G;if(!rkbBuy80(s,d.k,+d.v))toast('Купить нельзя');else save();rerender();flushToasts();};
+ACT.rkbBuyOff80=function(d){const s=G;if(rkbBuyOff80(s,d.k))save();rerender();flushToasts();};
+ACT.rkbSell80=function(d){const s=G;if(rkbSellAct80(s,d.v)){save();render();}flushToasts();};

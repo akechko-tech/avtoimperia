@@ -18,19 +18,19 @@ const s=G;s.y=1947;s.m=2;s.cash=9e8;s.pending=[];s.rdept=3;
 {s.formula={f47:{y:1946,m:8}};const F=formulaAt(s.y),d=formulaDonor(s),car=formulaCar(s);
   CK(F&&F.id==='f47'&&car&&d,'формула 1947 года и машина под неё есть, основа — '+(d&&d.name));
   CK(carStyle(d,3,1947,true)==='gp1925'&&carStyle(d,2,1947,true)!=='moto','формульная машина в гонке и на карточке — одноместная с открытыми колёсами');
-  const a=carStats(d,3,1947);car.lv=3;const b=carStats(d,3,1947);car.lv=0;
+  const a=carStats(d,3,1947);car.lv=3;const b=carStats(d,3,1947);car.u.e=0;car.u.b=0;   // 0.80 (8.7): ступень lv переводится в уровни узлов — мотор и кузов (43n3-rkb80.js)
   CK(b.hp>a.hp*1.08&&b.kg<a.kg&&b.vmax>a.vmax,'три доводки: мощность '+Math.round(a.hp)+' → '+Math.round(b.hp)+' л. с., вес '+a.kg+' → '+b.kg+' кг, скорость растёт');
   CK(carStats(d,2,1947).hp<a.hp,'формульная быстрее того же шасси с гоночным кузовом');
-  s.rd.projects=[];const U=formUpPreview(s);const B0=formPreview(s,'f47');CK(U&&!U.why&&U.cost>0&&B0&&U.cost<B0.cost*0.35&&U.mo>=1,'доводка стоит около четверти постройки: '+U.cost+' против '+(B0&&B0.cost));
+  s.rd.projects=[];const U=formUpPreview(s);const B0=formPreview(s,'f47');CK(U&&!U.why&&U.cost>0&&B0&&U.cost<B0.cost*0.35&&U.mo>=1,'доработка узла (мотор) стоит меньше четверти постройки: '+U.cost+' против '+(B0&&B0.cost));
   const c0=s.cash;CK(formUpStart(s)===true&&rdActive(s).some(p=>p.kind==='formup')&&formUpBusy(s),'доводка уходит в КБ отдельным проектом');
-  CK(formUpStart(s)===false,'вторая доводка, пока идёт первая, не запускается');
-  const pj=rdActive(s).find(p=>p.kind==='formup');formUpDone(s,pj);s.rd.projects=s.rd.projects.filter(p=>p!==pj);CK(car.lv===1&&!s.pending.length&&/доводка 1 из 6/.test(((s.log||[]).slice(-1)[0]||{}).text||''),'доводка закончена: ступень 1, запись в журнале (без газеты на каждый шаг)');s.pending=[];
-  car.lv=FORM_LV_MAX;const U2=formUpPreview(s);CK(U2&&U2.why,'после шестой ступени доводок больше нет: '+(U2&&U2.why));car.lv=1;
+  CK(formUpStart(s)===false,'вторая доработка того же узла, пока идёт первая, не запускается');
+  const pj=rdActive(s).find(p=>p.kind==='formup');formUpDone(s,pj);s.rd.projects=s.rd.projects.filter(p=>p!==pj);CK(car.u.e===1&&!s.pending.length&&/мотор — уровень 1/.test(((s.log||[]).slice(-1)[0]||{}).text||''),'доработка закончена: мотор — уровень 1, запись в журнале (без газеты на каждый шаг)');s.pending=[];
+  car.u.e=rkbCap80('e',s.y,F);const U2=formUpPreview(s);CK(U2&&U2.why,'на потолке узла доработок больше нет: '+(U2&&U2.why));car.u.e=1;
   const L=formulaDonors(s);if(L.length>1){const other=L.find(x=>x.id!==d.id);car.base=other.id;CK(formulaDonor(s).id===other.id,'основу (мотор и узлы) выбирает игрок');car.base=null;}
   const rc=RACES.find(r=>formulaRace(r)&&r.y===1947);CK(!!rc,'Гран-при 1947 года в календаре есть');
   formulaTally(s,rc,[{you:true,prep:3,pos:1,dnf:null},{you:false,prep:3,pos:2}]);formulaTally(s,rc,[{you:true,prep:3,pos:4,dnf:null}]);formulaTally(s,rc,[{you:true,prep:2,pos:1}]);
   CK(car.st===2&&car.w===1,'счёт машины: два старта, одна победа (заезд не на формульной не в счёт)');
-  const h=txt(formulaCardHTML(s));CK(/F-47/.test(h)&&/Доводка 2 из 6/.test(h)&&/стартов: 2, побед: 1/.test(h)&&/Мотор и узлы — с модели/.test(h),'карточка: имя машины, ступень доводки, основа, счёт');
+  const h=txt(formulaCardHTML(s));CK(/F-47/.test(h)&&/Мотор уровень 1 из 4/.test(h)&&/Доработать/.test(h)&&/стартов: 2, побед: 1/.test(h)&&/Мотор и узлы — с модели/.test(h),'карточка: имя машины, ступень доводки, основа, счёт');
   s.pending=[{title:'т',choices:[['К машине','formula:open']]}];tab='plant';resolve('formula:open');CK(tab==='race','«К машине» из газеты ведёт в «Гонки»');s.pending=[];}
 
 /* ---------- рекорд скорости за рулём ---------- */
