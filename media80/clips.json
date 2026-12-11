@@ -460,5 +460,61 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kungl._S%C3%B6dermanlands_Reg_-_s_paradmarsch_-_SMV_-_78F_1294B.wav",
   "d": 141.7,
   "size": 1165983
+ },
+ "m80_se_kellna": {
+  "key": "[\"File:Polka - SMV - MM78 1929B.wav\", 0, 170, 1, 0, \"v3\"]",
+  "title": "File:Polka - SMV - MM78 1929B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Polka_-_SMV_-_MM78_1929B.wav",
+  "d": 169.1,
+  "size": 1390212
+ },
+ "m80_se_potpurri1": {
+  "key": "[\"File:Polka potpurri - SMV - 78F 0679A.wav\", 0, 154, 1, 0, \"v3\"]",
+  "title": "File:Polka potpurri - SMV - 78F 0679A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Polka_potpurri_-_SMV_-_78F_0679A.wav",
+  "d": 153.6,
+  "size": 1263460
+ },
+ "m80_se_potpurri2": {
+  "key": "[\"File:Polka-potpurri - SMV - 78F 0687B.wav\", 0, 154, 1, 0, \"v3\"]",
+  "title": "File:Polka-potpurri - SMV - 78F 0687B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Polka-potpurri_-_SMV_-_78F_0687B.wav",
+  "d": 153.8,
+  "size": 1266112
+ },
+ "m80_uk_lovenest": {
+  "key": "[\"File:Love Nest.ogg\", 0, 179, 1, 0, \"v3\"]",
+  "title": "File:Love Nest.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Love_Nest.ogg",
+  "d": 178.7,
+  "size": 1498165
+ },
+ "m80_uk_idol": {
+  "key": "[\"File:Idol Of Mine.ogg\", 0, 181, 1, 0, \"v3\"]",
+  "title": "File:Idol Of Mine.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Idol_Of_Mine.ogg",
+  "d": 180.0,
+  "size": 1481742
+ },
+ "m80_us_connecticut": {
+  "key": "[\"File:Busy-bee-d47-3259.ogg\", 0, 165, 1, 0, \"v3\"]",
+  "title": "File:Busy-bee-d47-3259.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Busy-bee-d47-3259.ogg",
+  "d": 164.6,
+  "size": 1355254
+ },
+ "m80_us_boston": {
+  "key": "[\"File:Busy-bee-d47-87.ogg\", 0, 175, 1, 0, \"v3\"]",
+  "title": "File:Busy-bee-d47-87.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Busy-bee-d47-87.ogg",
+  "d": 174.7,
+  "size": 1437267
+ },
+ "m80_us_threeoclock": {
+  "key": "[\"File:Vocalion-b14287-8401.ogg\", 0, 185, 1, 0, \"v3\"]",
+  "title": "File:Vocalion-b14287-8401.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vocalion-b14287-8401.ogg",
+  "d": 184.0,
+  "size": 1512788
  }
 }
