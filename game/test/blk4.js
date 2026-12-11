@@ -85,7 +85,7 @@ require('./harness.js')(`{
    CK(!recOptOk(s,'eng','jet')&&J&&xj&&xj.jet&&xj.v>750&&xj.v<1150&&/тяга/.test(recPow(xj)),'1966 год: реактивная машина — '+(xj?xj.v+' км/ч, '+recPow(xj)+', '+xj.ae:'нет')+' (в истории 1965 года — 966,6)');
    s.y=1999;const xj2=recBuild(s,{eng:'jet',body:'full'});CK(xj2&&xj2.v<1500,'1999 год: реактивная машина не улетает за разумное: '+(xj2&&xj2.v)+' км/ч (в истории — 1 228)');
    // больница: на кнопке — срок
-   s.y=1952;s.inj=s.inj||[];if(typeof meOut==='function'){const o={who:'me',until:mi(s)+4};try{s.inj.push(o);}catch(e){}const r3=recRowHTML(s,'lsr');CK(!meOut(s)||/Вы лечитесь: за руль — с /.test(r3),'экран рекордов: в больнице на кнопке стоит срок');}}
+   s.y=1952;s.inj=s.inj||[];if(typeof meOut==='function'){const o={who:'me',until:mi(s)+4};try{s.inj.push(o);}catch(e){}const r3=recRowHTML(s,'lsr');CK(!meOut(s)||(recDriver(s).id&&/Еду сам/.test(r3))||/Вы лечитесь: за руль — с /.test(r3),'экран рекордов: в больнице на кнопке стоит срок (0.80: есть пилот команды — едет он)');}}
   // ================= 6.11. Цена расширения бюро =================
   {const s=load('toyoda-1961-06');
    CK(rdAheadK(0)===1&&Math.abs(rdAheadK(1)-1.6)<1e-9&&Math.abs(rdAheadK(3)-1.8)<1e-9&&rdAheadK(5)===2&&rdAheadK(13)===2&&rdAheadK(30)===2,'наценка за ступень раньше срока: год — +60 %, дальше +10 % за год, не больше чем вдвое (13 лет — ×'+rdAheadK(13)+', было ×8,8)');
