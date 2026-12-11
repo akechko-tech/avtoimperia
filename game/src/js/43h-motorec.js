@@ -19,21 +19,21 @@ function offerMrec(s){if(s.y<1903||!lineOn(s,'moto'))return null;const P=mrecBes
   if(isWar(s.y,s.m,c)||(c==='ru'&&s.y>=1917))return null;const L=(MCOMPS[c]||[]).map((cp,i)=>({cp,i,v:compVol(cp,s)})).filter(x=>x.v>0&&!x.cp.imp&&!ownComp(x.cp,s)).sort((a,b)=>b.v-a.v).slice(0,3);if(!L.length)return null;
   const R=L[Math.floor(r()*L.length)],nm=compName(R.cp,s),Ls=s.last,stake=Math.round(clamp(((Ls&&Ls.rev)||0)*0.03,80*cpi(s),6000*cpi(s))/50)*50;
   const C={type:'mrec',c,ci:R.i,mq:nm,venue:MREC_VENUE[c],md:P.m.id,end:mi(s)+2,x:stakeExtra(s,nm,'mr',1)};
-  return {id:'mrec',kind:'mrec',title:`Мерная миля: «${s.company}» против ${nm}`,sub:`${MREC_VENUE[c]} · чей мотоцикл быстрее · мировой рекорд ${Math.round(mrecWR(s.y))} км/ч`,stake,C};}
+  return {id:'mrec',kind:'mrec',title:`${mrecTitle80(MREC_VENUE[c])}: «${s.company}» против ${nm}`,sub:`${MREC_VENUE[c]} · чей мотоцикл быстрее · мировой рекорд ${Math.round(mrecWR(s.y))} км/ч`,stake,C};}
 function mrecNewsText(s,C,who,xs,st){const md=s.models.find(m=>m.id===C.md);
   return {verb:'спорит о скорости с',deck:`Мотоциклы: ${C.venue} · ставка ${st}`,
     text:`${who} заявил газетам: «Мотоциклы "${s.company}" хороши для почтальонов. Самый быстрый мотоцикл — наш. ${C.venue}: каждый едет один, с хода, судьи с секундомерами». Пари на ${money(C.stake)}.${xs}\nОт «${s.company}» поедет «${md?md.name:'—'}»: облегчённый, без фары и крыльев, гонщик лёжа на баке. Решают мотор, вес и обтекаемость. Мировой рекорд сейчас — ${Math.round(mrecWR(s.y))} км/ч: побить его — слава во всех газетах.`};}
 function mrecAccept(s,C){const md=s.models.find(m=>m.id===C.md);addLog(`Вызов принят: мерная миля (${C.venue}) — «${md?md.name:''}» против ${C.mq}. Заезды — через два месяца. Пари ${money(C.stake)}.`,'good');return true;}
 function mrecResolve(s){const C=s.chal;s.chal=null;let md=s.models.find(m=>m.id===C.md&&(m.status==='prod'||m.status==='sale'));if(!md){const P=mrecBest(s);md=P&&P.m;}
   if(!md){s.cash-=C.stake;addLog(`Мерная миля: у «${s.company}» нет мотоцикла — пари проиграно.`,'bad');try{duelOutcome(s,C,false,{forfeit:1});}catch(_){errQuiet(_);}return;}
-  const me=mrecSpeed(md,s.y)*(0.96+Math.random()*0.07),rv=mrecSpeed(mrecRival(s.y),s.y)*(0.95+Math.random()*0.07),win=me>rv,wr=mrecWR(s.y),rec=win&&me>wr;
+  const me=mrecSpeed(md,s.y)*(0.96+Math.random()*0.07),rv=mrecSpeed(mrecRival(s.y,C),s.y)*(0.95+Math.random()*0.07),win=me>rv,wr=mrecWR(s.y),rec=win&&me>wr;
   if(win){s.cash+=C.stake;s.rep=clamp(s.rep+(rec?4:2),0,100);wfxAdd(s,rec?'*':C.c,'moto',rec?0.25:0.15,rec?10:6,rec?'мировой рекорд скорости':'победа на мерной миле');
     addLog(`⚔️ Мерная миля (${C.venue}): «${md.name}» — ${Math.round(me)} км/ч, у ${C.mq} — ${Math.round(rv)}.${rec?` Это мировой рекорд (был ${Math.round(wr)} км/ч)!`:''} +${money(C.stake)}.`,'good');
     if(rec){s.firsts=s.firsts||{};const k='mrec:'+s.y;if(!s.firsts[k])s.firsts[k]={y:s.y,name:`мировой рекорд скорости мотоцикла: ${Math.round(me)} км/ч`,who:'рекордсмены эпохи',hy:s.y};}
     try{trophyAdd(s,{kind:'medal',title:rec?`Мировой рекорд: ${Math.round(me)} км/ч`:`Мерная миля: ${C.venue}`,sub:`«${md.name}» · против ${C.mq}`,story:`На мерной миле (${C.venue}) «${md.name}» показал ${Math.round(me)} км/ч против ${Math.round(rv)} у ${C.mq}.${rec?' Быстрее мирового рекорда своего года.':''}`,key:'mrec|'+mi(s),carId:md.id,pt:rec?'Мировой рекорд':'Мерная миля'});}catch(_){errQuiet(_);}}
   else{s.cash-=C.stake;s.rep=clamp(s.rep-0.5,0,100);addLog(`Мерная миля (${C.venue}): ${C.mq} быстрее — ${Math.round(rv)} км/ч против ${Math.round(me)} у «${md.name}». −${money(C.stake)}.`,'bad');}
   try{duelOutcome(s,C,win,{carId:md.id});}catch(e){console.warn('duel',e);}}
-function mrecCard(s,C,scT){const md=s.models.find(m=>m.id===C.md),moto=s.models.filter(m=>(m.status==='prod'||m.status==='sale')&&isMoto(m)&&segOf(m)==='moto'),rv=Math.round(mrecSpeed(mrecRival(s.y),s.y));
+function mrecCard(s,C,scT){const md=s.models.find(m=>m.id===C.md),moto=s.models.filter(m=>(m.status==='prod'||m.status==='sale')&&isMoto(m)&&segOf(m)==='moto'),rv=Math.round(mrecSpeed(mrecRival(s.y,C),s.y));
   return `<section class="card chal"><div class="row"><span class="label">⚔️ Мерная миля</span><span class="pill warn">${esc(stakeText(C))}</span></div>${chalHeadRow(C,s)}
     <h3 style="margin-top:4px">«${esc(s.company)}» против ${esc(C.mq)}${scT}</h3>
     <p class="small" style="margin-top:4px">${esc(C.venue)} · заезды — в ${MONTHS_P[C.end%12]} · мировой рекорд ${Math.round(mrecWR(s.y))} км/ч</p>
