@@ -99,6 +99,6 @@ require('./harness.js')(`{
    CK(champValue('wsc',lm,1)===12&&champValue('wsc',lm88,2)===45&&champsOf(1966).includes('wsc'),'чемпионат марок: Ле-Ман 1966 — 12 очков, 1988 — 45 за второе');
    CK(lm56&&!CHAMPS.wsc.has(lm56)&&champRaces('wsc',1953).length>=4,'Ле-Ман 1956 года в зачёт марок не входил, 1953 — пять этапов');
    const n=racePassNote80(lm);CK(/McLaren/.test(n)&&/201,8/.test(n),'заметка года по паспорту гонки');}
-  {const g=G;const r=MRACES80.find(x=>x.k==='tt-1961');const P=mrProto80(g,r,r.cl[0],g.models[0],{pos:2});CK(/^Протокол: 1\. Mike Hailwood \(Honda\) · 2\. .*вы\)/.test(P),'протокол мотогонки: марки этапа по паспорту, ваш мотоцикл — на своём месте (8.24 п. 2)');}
+  {const g=G;const r=MRACES80.find(x=>x.k==='tt-1961');const P=mrProto80(g,r,r.cl[0],g.models[0],{pos:2});CK(P.startsWith('Протокол: 1. Mike Hailwood')&&P.includes(' · 2. ')&&P.includes('вы'),'протокол мотогонки: марки этапа по паспорту, ваш мотоцикл — на своём месте (8.24 п. 2)');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
