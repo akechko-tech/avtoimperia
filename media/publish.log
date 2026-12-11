@@ -1,20 +1,92 @@
-    1s limits start core 5000/5000 reset in 3599 s graphql 5000/5000 reset in 3599 s integration_manifest 5000/5000 reset in 3599 s
-    2s limits voice-0 core 4998/5000 reset in 3599 s graphql 5000/5000 reset in 3599 s integration_manifest 5000/5000 reset in 3599 s
-    4s voice-0 uploaded 1 of 1 | 6.6/s
-    5s limits voice-1 core 4996/5000 reset in 3598 s graphql 4995/5000 reset in 3595 s integration_manifest 5000/5000 reset in 3599 s
-    6s voice-1 uploaded 2 of 2 | 9.2/s
-    9s limits voice-2 core 4989/5000 reset in 3594 s graphql 4992/5000 reset in 3591 s integration_manifest 5000/5000 reset in 3599 s
-   10s voice-2 uploaded 1 of 1 | 8.3/s
-   12s limits voice-4 core 4984/5000 reset in 3591 s graphql 4988/5000 reset in 3588 s integration_manifest 5000/5000 reset in 3599 s
-   13s voice-4 uploaded 1 of 1 | 8.2/s
-   15s limits voice-7 core 4977/5000 reset in 3587 s graphql 4983/5000 reset in 3584 s integration_manifest 5000/5000 reset in 3599 s
-   17s voice-7 uploaded 5 of 5 | 8.2/s
-   24s limits voice-9 core 4993/5000 reset in 3577 s graphql 4999/5000 reset in 3598 s integration_manifest 5000/5000 reset in 3599 s
-   25s voice-9 uploaded 1 of 1 | 8.8/s
-   27s limits voice-b core 4961/5000 reset in 3576 s graphql 4976/5000 reset in 3573 s integration_manifest 5000/5000 reset in 3599 s
-   28s voice-b uploaded 1 of 1 | 7.3/s
-   30s limits voice-d core 4955/5000 reset in 3572 s graphql 4972/5000 reset in 3569 s integration_manifest 5000/5000 reset in 3599 s
-   31s voice-d uploaded 1 of 1 | 8.1/s
-   33s limits voice-e core 4950/5000 reset in 3570 s graphql 4969/5000 reset in 3567 s integration_manifest 5000/5000 reset in 3599 s
-   34s voice-e uploaded 1 of 1 | 8.7/s
-   35s published: new or changed 14 | music 296 voice 5554 | not yet in releases 0 | 35 s
+    0s limits start core 4336/5000 reset in 1419 s graphql 4779/5000 reset in 1418 s integration_manifest 5000/5000 reset in 3599 s
+    2s limits voice-0 core 4334/5000 reset in 1417 s graphql 4779/5000 reset in 1416 s integration_manifest 5000/5000 reset in 3599 s
+  114s voice-0 uploaded 100 of 398 | 2.6/s
+  236s voice-0 uploaded 200 of 398 | 1.8/s
+  353s voice-0 uploaded 300 of 398 | 3.1/s
+  473s voice-0 uploaded 398 of 398 | 3.2/s
+  481s limits voice-1 core 3098/5000 reset in 938 s graphql 4769/5000 reset in 937 s integration_manifest 5000/5000 reset in 3599 s
+  592s voice-1 uploaded 100 of 342 | 3.4/s
+  712s voice-1 uploaded 200 of 342 | 3.4/s
+  832s voice-1 uploaded 300 of 342 | 3.5/s
+  891s voice-1 uploaded 342 of 342 | 5.7/s
+  893s limits voice-2 core 2035/5000 reset in 526 s graphql 4758/5000 reset in 525 s integration_manifest 5000/5000 reset in 3599 s
+ 1004s voice-2 uploaded 100 of 341 | 3.7/s
+ 1124s voice-2 uploaded 200 of 341 | 3.5/s
+ 1244s voice-2 uploaded 300 of 341 | 3.6/s
+ 1302s voice-2 uploaded 341 of 341 | 6.6/s
+ 1304s limits voice-3 core 694/5000 reset in 116 s graphql 4668/5000 reset in 115 s integration_manifest 5000/5000 reset in 3599 s
+ 1414s voice-3 uploaded 100 of 335 | 3.8/s
+ 1534s voice-3 uploaded 200 of 335 | 3.5/s
+ 1655s voice-3 uploaded 300 of 335 | 3.2/s
+ 1701s voice-3 uploaded 335 of 335 | 5.9/s
+ 1707s limits voice-4 core 4236/5000 reset in 3316 s graphql 4991/5000 reset in 3339 s integration_manifest 5000/5000 reset in 3598 s
+ 1819s voice-4 uploaded 100 of 353 | 2.6/s
+ 1938s voice-4 uploaded 200 of 353 | 3.4/s
+ 2058s voice-4 uploaded 300 of 353 | 3.2/s
+ 2128s voice-4 uploaded 353 of 353 | 6.2/s
+ 2132s limits voice-5 core 3115/5000 reset in 2892 s graphql 4982/5000 reset in 2915 s integration_manifest 5000/5000 reset in 3599 s
+ 2243s voice-5 uploaded 100 of 350 | 3.2/s
+ 2363s voice-5 uploaded 200 of 350 | 3.4/s
+ 2482s voice-5 uploaded 300 of 350 | 3.5/s
+ 2543s voice-5 uploaded 350 of 350 | 3.2/s
+ 2553s limits voice-6 core 2025/5000 reset in 2470 s graphql 4974/5000 reset in 2493 s integration_manifest 5000/5000 reset in 3598 s
+ 2664s voice-6 uploaded 100 of 319 | 3.6/s
+ 2784s voice-6 uploaded 200 of 319 | 3.8/s
+ 2904s voice-6 uploaded 300 of 319 | 3.4/s
+ 2928s voice-6 uploaded 319 of 319 | 3.7/s
+ 2937s limits voice-7 core 989/5000 reset in 2087 s graphql 4961/5000 reset in 2110 s integration_manifest 5000/5000 reset in 3599 s
+ 3048s voice-7 uploaded 100 of 354 | 3.7/s
+ 3168s voice-7 uploaded 200 of 354 | 3.2/s
+ 3288s voice-7 uploaded 300 of 354 | 3.7/s
+ 3299s gh retry release upload voice-7 1 wait 900 s: 17:30:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (https://uploads.github.com/repos/akechko-tech/avtoimperia/releases/415677012/assets?label=&name=7d98daa2.mp3)
+ 3300s limits after error core 0/5000 reset in 1724 s graphql 4954/5000 reset in 1747 s integration_manifest 5000/5000 reset in 3599 s
+ 3300s core limit nearly spent — wait 1739 s
+ 5991s voice-7 uploaded 354 of 354 | 5.8/s
+ 5995s limits voice-8 core 4799/5000 reset in 2654 s graphql 4994/5000 reset in 2709 s integration_manifest 5000/5000 reset in 3599 s
+ 6106s voice-8 uploaded 100 of 345 | 3.6/s
+ 6226s voice-8 uploaded 200 of 345 | 3.8/s
+ 6346s voice-8 uploaded 300 of 345 | 3.6/s
+ 6405s voice-8 uploaded 345 of 345 | 6.0/s
+ 6411s limits voice-9 core 3673/5000 reset in 2239 s graphql 4977/5000 reset in 2294 s integration_manifest 5000/5000 reset in 3599 s
+ 6521s voice-9 uploaded 100 of 333 | 3.7/s
+ 6641s voice-9 uploaded 200 of 333 | 3.7/s
+ 6762s voice-9 uploaded 300 of 333 | 3.5/s
+ 6809s voice-9 uploaded 333 of 333 | 5.0/s
+ 6811s limits voice-a core 2510/5000 reset in 1838 s graphql 4939/5000 reset in 1893 s integration_manifest 5000/5000 reset in 3599 s
+ 6922s voice-a uploaded 100 of 319 | 3.7/s
+ 7042s voice-a uploaded 200 of 319 | 3.6/s
+ 7162s voice-a uploaded 300 of 319 | 3.7/s
+ 7186s voice-a uploaded 319 of 319 | 3.6/s
+ 7196s limits voice-b core 1516/5000 reset in 1454 s graphql 4927/5000 reset in 1509 s integration_manifest 5000/5000 reset in 3599 s
+ 7307s voice-b uploaded 100 of 368 | 3.3/s
+ 7426s voice-b uploaded 200 of 368 | 3.5/s
+ 7447s gh retry release upload voice-b 1 wait 60 s: HTTP 502: Server Error (https://api.github.com/repos/akechko-tech/avtoimperia/releases/assets/809689469)
+ 7447s limits after error core 867/5000 reset in 1203 s graphql 4919/5000 reset in 1258 s integration_manifest 5000/5000 reset in 3599 s
+ 7609s voice-b uploaded 300 of 368 | 3.7/s
+ 7693s voice-b uploaded 368 of 368 | 3.4/s
+ 7701s limits voice-c core 322/5000 reset in 948 s graphql 4910/5000 reset in 1003 s integration_manifest 5000/5000 reset in 3598 s
+ 7812s gh retry release upload voice-c 1 wait 900 s: 4D4 and timestamp 2026-12-11 18:45:40 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (https://api.github.com/repos/akechko-tech/avtoimperia/releases/assets/650285068)
+ 7812s limits after error core 0/5000 reset in 838 s graphql 4906/5000 reset in 893 s integration_manifest 5000/5000 reset in 3599 s
+ 7812s core limit nearly spent — wait 853 s
+ 9568s voice-c uploaded 100 of 377 | 0.0/s
+ 9679s voice-c uploaded 200 of 377 | 3.1/s
+ 9799s voice-c uploaded 300 of 377 | 3.2/s
+ 9895s voice-c uploaded 377 of 377 | 3.8/s
+ 9902s limits voice-d core 4112/5000 reset in 3264 s graphql 4990/5000 reset in 3266 s integration_manifest 5000/5000 reset in 3599 s
+10021s gh retry release upload voice-d 1 wait 60 s: HTTP 502: Server Error (https://api.github.com/repos/akechko-tech/avtoimperia/releases/assets/809698779)
+10021s limits after error core 3827/5000 reset in 3145 s graphql 4986/5000 reset in 3147 s integration_manifest 5000/5000 reset in 3599 s
+10083s voice-d uploaded 100 of 321 | 0.1/s
+10194s voice-d uploaded 200 of 321 | 3.8/s
+10314s voice-d uploaded 300 of 321 | 3.8/s
+10349s voice-d uploaded 321 of 321 | 6.5/s
+10350s limits voice-e core 3113/5000 reset in 2815 s graphql 4977/5000 reset in 2817 s integration_manifest 5000/5000 reset in 3599 s
+10461s voice-e uploaded 100 of 335 | 3.7/s
+10581s voice-e uploaded 200 of 335 | 3.8/s
+10701s voice-e uploaded 300 of 335 | 3.8/s
+10748s voice-e uploaded 335 of 335 | 6.1/s
+10753s limits voice-f core 2072/5000 reset in 2412 s graphql 4966/5000 reset in 2414 s integration_manifest 5000/5000 reset in 3599 s
+10864s voice-f uploaded 100 of 336 | 3.6/s
+10984s voice-f uploaded 200 of 336 | 3.8/s
+11104s voice-f uploaded 300 of 336 | 3.6/s
+11152s voice-f uploaded 336 of 336 | 4.1/s
+11157s published: new or changed 5526 | music 296 voice 5554 | not yet in releases 0 | 11157 s

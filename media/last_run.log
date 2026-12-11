@@ -1,49 +1,5 @@
-== job anthem
-anthem: download https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2
-anthem: soundfont /home/runner/work/_temp/anthem/MuseScore_General.sf2 MuseScore General (S. Christian Collins, MIT)
-anthem: avto march 164.8 s 2298 KB
-anthem: reel rag 94.7 s 1309 KB
-anthem: valse waltz 125.6 s 1742 KB
-anthem: tango tango 111.8 s 1554 KB
-anthem: jazz jazz 102.4 s 1423 KB
-anthem: cake cake 90.9 s 1256 KB
-anthem: fox fox 137.2 s 1907 KB
-anthem: charl charl 86.4 s 1203 KB
-anthem: aero march 159.5 s 2228 KB
-anthem: pole waltz 124.0 s 1721 KB
-anthem: hymn_uk hymn 35.5 s 477 KB
-anthem: hymn_fr hymn 28.6 s 380 KB
-anthem: hymn_us hymn 26.2 s 348 KB
-anthem: polka march 156.9 s 2187 KB
-anthem: vals_se waltz 130.7 s 1813 KB
-anthem: march_jp march 170.6 s 2376 KB
-anthem: swing swing 110.3 s 1543 KB
-anthem: boogie boogie 108.2 s 1511 KB
-anthem: musette musette 91.4 s 1271 KB
-anthem: ballad ballad 151.7 s 2106 KB
-anthem: rock rock 97.2 s 1369 KB
-anthem: march_su march 159.5 s 2223 KB
-anthem: vals_war waltz 142.2 s 1974 KB
-anthem: twist twist 101.9 s 1456 KB
-anthem: bossa bossa 101.3 s 1405 KB
-anthem: beat beat 105.7 s 1516 KB
-anthem: soul soul 126.9 s 1830 KB
-anthem: hard hard 131.5 s 1879 KB
-anthem: via via 122.3 s 1737 KB
-anthem: disco disco 129.5 s 1811 KB
-anthem: theme theme 109.9 s 1567 KB
-anthem: synth synth 129.1 s 1842 KB
-anthem: pballad pballad 125.3 s 1737 KB
-anthem: dance dance 115.4 s 1623 KB
-anthem: chill chill 123.8 s 1754 KB
-anthem: cue fanfare 2.7 s 51 KB
-anthem: cue win 2.8 s 53 KB
-anthem: cue duel_proud_l 4.2 s 71 KB
-anthem: cue duel_proud_w 5.3 s 83 KB
-anthem: cue duel_biz_l 4.1 s 68 KB
-anthem: cue duel_biz_w 5.1 s 81 KB
-anthem: cue duel_aristo_l 4.6 s 75 KB
-anthem: cue duel_aristo_w 5.8 s 88 KB
-anthem: cue duel_sharp_l 4.1 s 69 KB
-anthem: cue duel_sharp_w 5.1 s 81 KB
-== job anthem took 280 s
+== job voice80
+== job voice80 took 5215 s
+== job publish
+publish: голос и музыка уходят в релизы отдельным шагом workflow (tools/media/publish.py)
+== job publish took 0 s
