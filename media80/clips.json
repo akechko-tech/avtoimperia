@@ -348,5 +348,61 @@
   "page": "https://commons.wikimedia.org/wiki/File:Frankes_polka_-_SMV_-_78F_0724B.wav",
   "d": 152.0,
   "size": 1235032
+ },
+ "m80_se_hupfata": {
+  "key": "[\"File:A Hupfata - SMV - 78F 0688B.wav\", 0, 180, 1, 0, \"v3\"]",
+  "title": "File:A Hupfata - SMV - 78F 0688B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Hupfata_-_SMV_-_78F_0688B.wav",
+  "d": 179.7,
+  "size": 1479326
+ },
+ "m80_se_fjallnas": {
+  "key": "[\"File:Fj\\u00e4lln\\u00e4s-polska - SMV - 78F 0658B.wav\", 0, 140, 1, 0, \"v3\"]",
+  "title": "File:Fjällnäs-polska - SMV - 78F 0658B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Fj%C3%A4lln%C3%A4s-polska_-_SMV_-_78F_0658B.wav",
+  "d": 139.1,
+  "size": 1145239
+ },
+ "m80_se_vastgota": {
+  "key": "[\"File:V\\u00e4stg\\u00f6ta-polska - SMV - 78F 0657B.wav\", 0, 213, 1, 0, \"v3\"]",
+  "title": "File:Västgöta-polska - SMV - 78F 0657B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:V%C3%A4stg%C3%B6ta-polska_-_SMV_-_78F_0657B.wav",
+  "d": 212.3,
+  "size": 1747201
+ },
+ "m80_se_trekarl": {
+  "key": "[\"File:Trekarls-Polska - SMV - 78F 0654B.wav\", 0, 147, 1, 0, \"v3\"]",
+  "title": "File:Trekarls-Polska - SMV - 78F 0654B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Trekarls-Polska_-_SMV_-_78F_0654B.wav",
+  "d": 146.1,
+  "size": 1202277
+ },
+ "m80_se_vallat": {
+  "key": "[\"File:Vall\\u00e5t - G\\u00e5sl\\u00e5ten - SMV - 78F 0104A.wav\", 0, 142, 1, 0, \"v3\"]",
+  "title": "File:Vallåt - Gåslåten - SMV - 78F 0104A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Vall%C3%A5t_-_G%C3%A5sl%C3%A5ten_-_SMV_-_78F_0104A.wav",
+  "d": 141.7,
+  "size": 1166398
+ },
+ "m80_se_ostgota": {
+  "key": "[\"File:\\u00d6stg\\u00f6tapolska - SMV - 78F 0660B.wav\", 0, 147, 1, 0, \"v3\"]",
+  "title": "File:Östgötapolska - SMV - 78F 0660B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%96stg%C3%B6tapolska_-_SMV_-_78F_0660B.wav",
+  "d": 146.3,
+  "size": 1205634
+ },
+ "m80_se_hamberg": {
+  "key": "[\"File:Hambo af B. Hamberg - SMV - 78F 0231B.wav\", 0, 175, 1, 0, \"v3\"]",
+  "title": "File:Hambo af B. Hamberg - SMV - 78F 0231B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Hambo_af_B._Hamberg_-_SMV_-_78F_0231B.wav",
+  "d": 174.3,
+  "size": 1432699
+ },
+ "m80_se_schottis": {
+  "key": "[\"File:Stockholmsschottis - SMV - 78F 0732B.wav\", 0, 161, 1, 0, \"v3\"]",
+  "title": "File:Stockholmsschottis - SMV - 78F 0732B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Stockholmsschottis_-_SMV_-_78F_0732B.wav",
+  "d": 160.5,
+  "size": 1321009
  }
 }
