@@ -5,7 +5,8 @@ research/0.80/refs/cars-*.jsonl и moto-refs*.jsonl в game/src/js/10o2-refs80-d
 Правила:
   * строка идёт в игру, только если у неё есть модель и мощность мотора (л. с.); остальные — в отчёт (refs-report.md);
   * пустой период (война, нет данных) не обрывает ряд: действует предыдущая строка;
-  * файл страны (cars-de.jsonl) главнее общего (cars-west.jsonl, cars-east.jsonl), если периоды пересекаются;
+  * на каждый год берётся строка из самого «старшего» файла: файл страны (cars-de.jsonl) главнее общего (cars-west.jsonl),
+    поздний номер главнее раннего (cars-us-3.jsonl > cars-us-2.jsonl > cars-us.jsonl; moto-refs-6 > moto-refs-2);
   * узлы эталона — «как у всех в этом году» (мировой ряд), мотор — ближайший по мощности, кузов малых машин — правилом в игре (refBody80).
 Запуск из корня репозитория: python3 tools/gen_refs80.py
 """
@@ -53,7 +54,8 @@ def load():
             if not line.strip(): continue
             try: x = json.loads(line)
             except json.JSONDecodeError: continue
-            x['_f'] = base; x['_own'] = own; rows.append(x)
+            m = re.search(r'-(\d+)\.jsonl$', base); num_ = int(m.group(1)) if m else (1 if base.startswith('moto-refs') else 0)
+            x['_f'] = base; x['_own'] = own; x['_own2'] = bool(own and m); x['_prio'] = (2 if own else 1, num_); rows.append(x)
     return rows
 
 def fills():
@@ -82,27 +84,38 @@ def main():
         for cls in CAR + MOTO:
             L = [x for x in rows if x.get('country') == c and x.get('class') == cls and isinstance(x.get('from'), (int, float)) and x.get('model')]
             if not L: continue
-            own = [x for x in L if x['_own']]; cover = [(int(x['from']), int(x.get('to') or x['from'])) for x in own]
-            L = own + [x for x in L if not x['_own'] and not any(a <= int(x.get('to') or x['from']) and int(x['from']) <= b for a, b in cover)]
-            L.sort(key=lambda x: x['from'])
-            out = []
+            # подготовка строк: добор мощности, правки основного чата
+            P = []
             for x in L:
                 y = int(x['from']); to = int(x.get('to') or y); e = x.get('engine') or {}; hp = num(e.get('hp')); model = x['model']
                 f = FILL.get((c, cls, y))
-                if f and (not hp or not named(model)):
+                if f and (not hp or not named(model)) and not x['_own2']:
                     hp = num(f['engine']['hp']); filled += 1
                     if f.get('model') and not named(model): model = f['model']
                     if f.get('maker'): x = dict(x, maker=f['maker'])
-                acts = OV.get((c, cls, y), [])
-                if 'drop' in acts: continue
+                acts = OV.get((c, cls, y), []); drop = False
                 for a in acts:
-                    if a.startswith('n='): model = a[2:]
-                    if a.startswith('hp='): hp = float(a[3:])
-                if out and out[-1]['y'] == y: continue
+                    if a == 'drop' or a == 'drop@' + x['_f']: drop = True
+                    elif a.startswith('drop@'): pass
+                    elif '@' in a and not a.endswith('@' + x['_f']): pass
+                    elif a.startswith('n='): model = a[2:].split('@')[0]
+                    elif a.startswith('hp='): hp = float(a[3:].split('@')[0])
+                if drop: continue
+                P.append(dict(x, _y=y, _to=max(to, y), _hp=hp, _model=model))
+            # на каждый год — строка из самого «старшего» файла (файл страны главнее общего, поздний номер главнее раннего)
+            pick = {}
+            for x in sorted(P, key=lambda x: (x['_prio'], x['_y'])):
+                for yy in range(x['_y'], x['_to'] + 1): pick[yy] = x
+            out = []; prev = None
+            for yy in sorted(pick):
+                x = pick[yy]
+                if x is prev and out and out[-1]['t'] == yy - 1: out[-1]['t'] = yy; continue
+                prev = x; hp = x['_hp']; model = x['_model']
                 if not named(model) or not hp or hp <= 0:
-                    skipped.append((c, cls, y, to, model, 'нет мощности' if named(model) else 'не название модели', x['_f']))
-                    if not (out and 'n' not in out[-1]): out.append(collections.OrderedDict(y=y, t=to))     # пропуск: с этого года — мировой эталон
-                    else: out[-1]['t'] = to
+                    if not any(k[:4] == (c, cls, x['_y'], x['_f']) for k in skipped): skipped.append((c, cls, x['_y'], x['_to'], model, 'нет мощности' if named(model) else 'не название модели', x['_f']))
+                    if out and 'n' not in out[-1] and out[-1]['t'] == yy - 1: out[-1]['t'] = yy
+                    else: out.append(collections.OrderedDict(y=yy, t=yy))     # пропуск: с этого года — мировой эталон
+                    prev = None if not out else prev
                     continue
                 mk = (x.get('maker') or '').split('(')[0].split('/')[0].strip()
                 nm = short(model); first = nm.split()[0].lower() if nm.split() else ''
@@ -111,10 +124,10 @@ def main():
                     nm = re.sub(r'^(Планета|Юпитер)', r'Иж \1', nm)
                 elif mk and first not in KNOWN and not nm.lower().startswith(mk.split()[0].lower()): nm = (mk + ' ' + nm)[:44]
                 hpv = round(hp, 1) if hp < 20 else int(round(hp))
-                if out and out[-1].get('n') == nm and out[-1].get('hp') == hpv: out[-1]['t'] = to; continue    # тот же эталон, период продлён
-                r = collections.OrderedDict(y=y, n=nm, hp=hpv)
+                if out and out[-1].get('n') == nm and out[-1].get('hp') == hpv and out[-1]['t'] == yy - 1: out[-1]['t'] = yy; continue    # тот же эталон, период продлён
+                r = collections.OrderedDict(y=yy, n=nm, hp=hpv)
                 if mk: r['mk'] = mk[:30]
-                r['t'] = to
+                r['t'] = yy
                 if x.get('local') is False: r['imp'] = 1
                 out.append(r); used += 1
             while out and 'n' not in out[-1]: out.pop()

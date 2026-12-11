@@ -10,3 +10,17 @@ us	lux	1895–2000 (кроме Cadillac 1903–04)	не сделано
 us	sport	1895–1952, 1963–2000	не сделано
 us	van	1895–1960, 1968–2000	не сделано
 us	mini	кроме Nash Metropolitan 1954–62	не сделано
+us	lux	1902–1914 представительский класс: Cadillac Model A (1609 cc, ~7 л.с., $750-850) — дешёвый runabout, не люкс; люкс-эталон до Model 30 не выбран	motortrend.com, detroitnews.com
+us	lux	1954–1964 эталон Cadillac (Series 62/Fleetwood): мощность, цена	не найдено в выдаче поиска; нужен отдельный запрос
+us	lux	1977–1989 эталон Cadillac (DeVille/Fleetwood/Brougham после даунсайзинга): мощность	не найдено в выдаче поиска
+us	sport	1920–1934 эталон (Stutz DV-32 Bearcat 1931–33, Duesenberg, Chrysler/Packard speedster): мощность	в выдаче нет hp для Bearcat DV-32; Stutz 1915–19 годы выпуска не проверены
+us	sport	1937–1952 эталон: спорт-класса в США практически не было (до Corvette 1953); Cord 812, Ford/Crosley Hot Shot, Nash-Healey не проверены	не искал
+us	sport	1953–1962 уже есть в cars-us.jsonl (не дублировал)	—
+us	van	1920–1934 фургон (Ford Model TT/AA panel, Chevrolet): мощность, цена	в выдаче нет
+us	van	1947–1959 Chevrolet Advance-Design/Task Force panel: мощность, масса, цена	не искал отдельно
+us	van	1968–1995 фургон (Chevy Van/Econoline/Dodge Tradesman): мощность по годам	выдача содержит только 1964–65 и 1996
+us	truck	1937–1946 Ford/Chevrolet 1,5 т: мощность, модель	в выдаче: 1937 — Ford 75/77 V8 60 или 85 hp (таблица неполная); не разобрано
+us	truck	1953–1965 Ford F-350/Chevrolet 3600 Task Force: мощность, модель	в выдаче нет (кроме 1954 Ford F-Series 6-цил. 115 hp / Y-block V8 130 hp, Hemmings — без указания класса 1,5 т)
+us	truck	1968–1972 мощность/модель	в выдаче нет
+us	truck	1977–1986 F-Series/C30: мощность по годам	в выдаче нет; 1977 Ford 460 — 220 hp, 351 — 160, 400 — 169 (Hagerty) — для F-100/150, не 1-тонный
+us	mini	1900–1938, 1963–2000 малолитражка ниже народного класса в США	не найдено; класс появляется только как Crosley (1939–52) и Nash Metropolitan (1954–62); Crosley 1939–48 мощность не искал

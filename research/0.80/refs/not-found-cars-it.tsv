@@ -15,3 +15,13 @@ truck	1895-1910	серийные грузовики	web search
 truck	1923-1928	эталон (502F/505F/509F найдены, массовость нет)	Wikipedia list, web search
 truck	1929-2000	цены в лирах, массы; ряд продаж по годам (UNRAE) — не найден	web search
 truck	1939-1949	объём мотора и выпуск Fiat 626 N; эталон 1946-1949	wikiital
+it	lux	1900–1918 эталон представительского класса (Isotta Fraschini Tipo KM, Fiat 60 hp, Itala)	не искал
+it	lux	1932–1949 эталон (Alfa Romeo 6C 2300/2500, Lancia Astura/Aprilia, Fiat 2800)	не искал
+it	lux	1956–1963 эталон (Lancia Flaminia 1957, Fiat 2300 1961): мощность, цена	не искал
+it	lux	1972–1978 эталон (Fiat 130 1969–76, Lancia Gamma 1976)	Fiat 130 искал, в выдаче не оказалось
+it	lux	1995–2000 эталон (Lancia Kappa 1994, Alfa Romeo 166 1998, Maserati Quattroporte IV 1994)	не искал
+it	sport	1920–1921 эталон; Alfa RL 1922–27 — мощность из слабого источника (33gears: 70 hp)	не верифицировано по второму источнику
+it	sport	1952–1954 эталон (Alfa 1900 Sprint 115 hp; Lancia Aurelia B20 — hp в одном листе 33gears, не проверено)	1900 Sprint 2.0 л 115 hp только по 33gears
+it	sport	1970–2000 Alfa Spider 2000/1.6/2.0 и Fiat X1/9, Ferrari, Lancia Fulvia/Stratos: мощность	в выдаче нет (кроме 1750 Veloce 118 hp 1967-69); X1/9 поиск ничего не дал
+it	mini	1976–2000 Fiat 126 (hp), Panda 1980, Cinquecento 1992, Seicento 1998: мощность, масса, цена	в выдаче только общая история; hp/цены не найдены
+it	van	1930–1950 фургон (Fiat 508 Balilla Furgone, Fiat 1100 E, 500 Furgone на базе Topolino)	не искал; Topolino Furgone упомянут в it.wikipedia, данных нет

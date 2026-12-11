@@ -1,3 +1,10 @@
 # страна	класс	год «с»	действие (drop | n=… | hp=…)	почему
 us	lux	1903	drop	пробная строка помощника: одноцилиндровый Cadillac Model A — не представительский класс
 cz	scooter	1957	n=ČZ Čezeta 502	короткое имя
+us	people	1970	hp=155	строка 1970–1973 делится: 1970–71 — шестёрка 250, 155 л. с. gross (fill-A, примечание); 1972–73 — отдельной строкой (cars-us-3.jsonl)
+us	people	1975	hp=110	базовая версия, как в остальных строках ряда: 260 V8 — 110 л. с. net (fill-A, примечание); 170 — у мотора 350
+kr	people	1969	hp=70	Shinjin Corona: 82 л. с. в корейских источниках — gross; у Toyota 70 PS net (fill-C, примечание) — как у остальных строк ряда
+us	truck	1935	drop@cars-us.jsonl	в классе «Грузовик» эталон — полуторка (cars-us-2: Ford Model 51, F-5, F-350, C30), а не пикап в полтонны
+us	truck	1947	drop@cars-us.jsonl	то же: пикап Advance-Design — не грузовик класса
+us	truck	1956	drop@cars-us.jsonl	то же: пикап Task Force / C10
+us	truck	1977	drop@cars-us.jsonl	то же: пикап F-150

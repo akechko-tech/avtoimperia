@@ -20,3 +20,12 @@ sport	1961-1975	самая продаваемая версия A110, цена	н
 sport	1976-2000	sport: 1976-2000	ряд не искался (Alpine A310/GTA, Matra-Simca Bagheera/Murena, Peugeot 205 GTI, Renault Clio Williams)
 van	1895-1947	van: 1895-1947	развозной фургон до 1948: ряд не искал (Citroën T23, Renault Juvaquatre-фургон, Peugeot)
 van	1981-2000	van: 1981-2000	ряд не найден (Renault Trafic/Master, Citroën C25/Jumper, Peugeot J5/Boxer, Renault Express)
+sport	1900-1960	Bugatti/Delahaye/Talbot-Lago серийный эталон + мощность	не успел
+sport	1961-1975	A110: мощность — уже есть в cars-fr.jsonl (None)	не искал
+sport	1976-1983	цена Alpine A310 V6	нет в выдержках
+sport	1997-2000	эталон	нет
+lux	1900-1954	Hispano-Suiza/Delage/Delahaye/Panhard/Citroën 15-Six: мощность, цена	не успел/не найдено в выдержках
+van	1895-1947	эталон	не найден
+van	1981-2000	объём, масса Trafic I; hp самой ходовой версии	не найдено
+truck	1895-1934	эталон	не найден
+truck	1982-2000	Renault B70/B90/Messenger мощность	не найдено

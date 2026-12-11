@@ -1,1 +1,25 @@
 kr	people	1955-1961	Sibal (시발)	мощность не названа: hotcars.com ("no official horsepower figures"), sedaily, ko.wikipedia, motoya; объём 1323 или 2195 cc - источники спорят
+kr	truck	1971-1979	Kia Titan 1.4 т (E-2000/1.4t)	мощность дизелей XB 2.7/XA 2.5 не названа: namu.wiki Kia Titan, ko.wikipedia Kia Brisa
+uk	truck	1940	1950	O series (OS/OL)	Graces Guide Bedford O Series, Parallel Search: только RAC-рейтинг 28 hp и объём 3.5/3.4 л, bhp нет
+uk	truck	1960	1980	TK	Wikipedia, Commercial Motor 09.1960, truck-encyclopedia: двигатели 214/300 cu in названы, bhp для петрол. 214 не найдено (только дизель «базовый 90 hp» у военной MK — другая версия)
+uk	moto	1925	1937	Model N 500 cc (и Model P 1925)	Wikipedia List of Triumph motorcycles, Parallel Search, Triumph book 1937-Today: Model P 494 cc sv, цена £42 17s 6d, bhp не названа
+uk	moside	1938	1939	6S 600 side-valve	seven13productions (Ian Chadwick list), Parallel Search: bhp для 6S не найдена
+fr	moto	1956	1961	125 EMS 1 (EDL/EDV)	terrot.dijon.free.fr/125ccB.html (мощность не названа, цена 130 000 F старых; EDL 160 000), Parallel Search
+fr	moped	1946	1953	VéloSolex 45 cc (S-45 / 330)	solexin.free.fr/fiche/330 даёт для 330 (49 cc, 1953-55) 0,6 CV @3000, для 45 cc мощность не найдена; Parallel Search
+de	truck	1931	1935	Opel Blitz 3,5-134 / 3,5-157	kfzderwehrmacht.de (список: 1931-37, 15 799 шт., без мощности в выдержке), Parallel Search: bhp/PS не найдены
+se	moto	1946	1951	Husqvarna 24 / 30 «Black-Mill» (118–120 cc, 2-такт)	Parallel Search: нет страницы с мощностью (прежняя строка ссылалась на husqvarna-motorcycles.com и kullen1.se)
+se	moto	1961	1976	японские мотоциклы (Honda, Yamaha, Suzuki, Kawasaki)	не название модели; в источниках, прочитанных в этой части, нет шведской статистики регистраций по моделям
+se	moto	1977	2000	японские и американские мотоциклы	не название модели; шведской статистики по моделям не найдено
+jp	moto	1909	1921	Triumph 500 SV (3.5 hp)	motorcycletimeline, cycleworld 1966, murrays-timeline; тормозная мощность 1909 не найдена (только номинал 3.5 hp, 476->499 cc), Parallel Search
+cn	moto	1980	1991	Jialing CJ50	dfz.cq.gov.cn, autohome, sohu, 36kr; известны 49 cc 2T, 53 кг, ~600 CNY (36kr; себестоимость >3000), мощность в л.с./кВт не найдена, Parallel Search
+cn	moped	1979	1991	Jialing CJ50 (moped)	те же источники, что для moto 1980; мощность не найдена, Parallel Search
+in	moped	1975	1985	TVS 50	mototechindia, Wikipedia (en: страницы нет); 50 cc 2T, 60-70 кг, Rs 5000, выпуск с 1980; мощность не найдена, Parallel Search
+us	lux	1977	1989	Cadillac DeVille/Series 62	цена и масса 1977–79 и 1985–89, масса 1980–84 не найдены; Parallel Search
+us	truck	1977	1979	Ford F-600 / Chevrolet C50-C60	базовый мотор и hp не найдены; Parallel Search
+us	truck	1991	1994	Ford F-600 (429 V8)	мощность не найдена; Chevrolet C50/C60 1973–94 и International не охвачены
+us	truck	1937	1965	Ford/Chevrolet 1.5-2 t	цены и массы не найдены; Ford F-500 1957–62 hp 223 six принята по 1963; Chevrolet 1953–65 нет
+us	sport	1924	1925	Stutz Bearcat/Vertical Eight	данных нет в найденных источниках; 1938–48 модели нет (Cord/Auburn прекращены)
+us	van	1968	1970	Chevy Van G10 / Ford Econoline	hp базового мотора, цена, масса не найдены
+us	van	1982	1991	Ford Econoline E-150 (300 six)	hp, цена, масса не найдены; Chevy 1982–89 не найден
+jp	moto	1959	1979	Honda Benly/CD125	продаж по моделям нет (только доли классов); цена C92, данные CD125 1966–68/1970–76, kg CD125 и CBX400F не найдены
+jp	moto	1983	1997	лидер 400/250 (TZR250 1986, 1983, CB400SF/XJR400 1995–97)	техданные и счётчики не собраны; Parallel Search

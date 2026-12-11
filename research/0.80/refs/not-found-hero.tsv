@@ -102,3 +102,48 @@ fokker	Fokker F.III/F.VIII/F.XII, C.V: года, тираж, цена	не ис�
 fokker	цены самолётов	в прочитанных страницах нет
 dedion	De Dion-Bouton: цена Type D, Type CJ	Parallel Search	Type CJ ~ 11500 франков по rmw.lv — нет явной привязки модели/года; не записано
 dedion	Vis-à-vis 1900: вес	Parallel Search	нет
+wright	тираж Model B; цена Model B	в прочитанных страницах нет
+wright	Wright Flyer 1903 (мотор 12 л. с., вес, скорость)	не искал: единичная машина
+curtiss	Robin: мотор, скорость, цена, годы	в прочитанных страницах нет
+curtiss	NC-4 (1919), Model D, P-40, Hawk, Seagull: данные	не искал (ограничение объёма)
+curtiss	Curtiss: лицензии за рубежом (Япония, Британия, Caproni)	кроме Канады не найдено
+junkers	Junkers Ju 87: год первого полёта	в прочитанных страницах нет
+junkers	Junkers G 24, G 38, W 33: данные	не искал (ограничение объёма)
+junkers	цены самолётов Junkers	в прочитанных страницах нет
+junkers	лицензии Junkers (Япония Mitsubishi/Mitsui, Швеция AB Flygindustri годы закрытия)	не найдено
+sopwith	Sopwith Pup, Triplane, Snipe: двигатель, скорость, тираж	не искал (ограничение объёма)
+sopwith	Hawker Hurricane: первый полёт, л. с., скорость	в прочитанных страницах нет
+sopwith	Sopwith Tabloid: мотор, тираж	в прочитанных страницах нет
+sopwith	заграничные лицензии Sopwith: Япония, Бельгия и др.	не найдено
+dehav	тяга/л. с. Mosquito, Comet, Vampire; скорость DH.60, DH.82	в прочитанных страницах нет
+dehav	индийское отделение de Havilland: год, город	dehavillandmuseum.co.uk (только перечень стран)
+dehav	цены самолётов de Havilland	не найдены
+caproni	Ca.1 (1910) первый самолёт: мотор и скорость	отрывки без точных чисел
+caproni	Caproni Campini N.1, Ca.309 и др. поздние модели	не искал
+caproni	цены самолётов Caproni	не найдены
+sikorsky	Sikorsky R-4 (первый серийный вертолёт): данные	не читал
+sikorsky	цены самолётов Сикорского	кроме оценки проекта VS-300 не найдены
+sikorsky	год вступления Сикорского в РБВЗ	в прочитанных страницах нет; поле opened РБВЗ — без источника
+gakkel	заграничные отделения, лицензии	в источниках нет
+gakkel	цены самолётов Гаккеля	не найдены
+grigorovich	заграничные отделения и лицензии (Григорович с 1920-х во Франции)	в прочитанных страницах нет
+grigorovich	И-2, ДИ-1, ПБ, М-24: данные	не искал
+grigorovich	цены самолётов	не найдены
+r_lancia	другие заграничные отделения Lancia (Великобритания, Австрия, Германия, Испания)	в прочитанных страницах нет
+r_lancia	лицензии на автомобили Lancia (Lambda и др.)	не искал
+r_lancia	Lancia Fulvia, Stratos, Beta, Delta, Thema 1960-1990-е: данные	не искал (ограничение объёма)
+r_lancia	цена Aprilia, Aurelia	не найдено
+r_chevrolet	Chevrolet Германия (Opel), Япония (Осака 1927), Австралия, Бразилия: годы	в прочитанных страницах нет
+r_chevrolet	Chevrolet: цены Superior, Stovebolt, Corvette; тираж Classic Six, Corvette 1953	в прочитанных страницах нет
+r_chevrolet	Frontenac: модели и тираж	не искал
+r_rickenbacker	заграничные отделения Rickenbacker	в источниках нет; фирма работала только в Детройте 1922-1927
+r_rickenbacker	мотор «boat-tail»; цена Vertical Eight; Rickenbacker Six: объём цилиндров	в прочитанных страницах нет
+r_maserati	заграничные отделения Maserati до 2000 (кроме Пруденшиал/Citroën)	в источниках нет; в прочитанных страницах только Болонья и Модена
+r_maserati	Maserati Quattroporte, Ghibli, Bora, Biturbo: данные	не искал (ограничение объёма)
+r_maserati	цены и тираж 3500 GT, A6	в прочитанных страницах нет
+bleriot	Blériot XI: цена самолёта	нет в прочитанных страницах
+bleriot	SPAD S.XIII мотор, скорость; Blériot 5190 Santos-Dumont и др.	не искал
+farman	цены самолётов Farman; Farman II, Farman автомобили Farman A6 (1919)	не искал
+farman	заграничные заводы Farman (кроме лицензий)	не найдены
+voisin	Voisin автомобили (Voisin C-series, C28 Aérodyne) — класс car: не входил в задание (авиа)	не искал
+voisin	Voisin: цена самолётов; заводы за границей кроме лицензий	не найдены
