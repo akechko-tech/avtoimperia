@@ -63,12 +63,15 @@ function startDesign(s,kind){const L=[];if(kind&&kind!=='van')L.push(kind);START
   for(const k of L){let d=null,v=-Infinity;try{d=autoDesign(k,s,null,{cap:true});v=designValue(d,s,designRoom(s,k));}catch(_){d=null;}
     if(!d||!d.e||!isFinite(v))continue;if(k===kind&&v>0)v*=START_OWN_K;if(v>bv){bv=v;best=d;bk=k;}}
   return best?{d:best,kind:bk,v:bv}:null;}
+// 0.80 (613): первая машина — с оснащением, которого ждут покупатели класса (как у легенды, выпущенной в ходе партии, 10c-legends.js),
+// и с пометкой сборки из машинокомплектов (HERO_START[k].kit): узлы идут с большого завода хозяина лицензии — надбавки малой серии нет (10m-econ76.js, scale60)
+function startFit80(s,m,ST){try{m.eq=eqAuto(m,segOf(m),s);}catch(_){errQuiet(_);m.eq=[];}if(ST&&ST.HS&&ST.HS.kit)m.kit=1;}
 function startModel(s,ST,firstName){const m=s.models[0];m.launched=mi(s);
   const L=startLegendPick(s,ST.kind);
   if(L&&!(s.legends&&s.legends[L.id])){Object.assign(m,{name:(firstName||'').trim()||L.name,e:L.d.e,g:L.d.g,c:L.d.c,k:L.d.k,b:L.d.b,t:startTrim(s,L.d.t||KIND_TRIM[L.kind]||m.t),w:L.d.w,legend:L.id,paint:legendPaint(L,s.y)||m.paint});
-    s.legends=s.legends||{};s.legends[L.id]={y:s.y,m:s.m,start:1};return L;}
+    s.legends=s.legends||{};s.legends[L.id]={y:s.y,m:s.m,start:1};startFit80(s,m,ST);return L;}
   const R=startDesign(s,ST.kind);
-  if(R){const d=R.d;Object.assign(m,{e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t||KIND_TRIM[R.kind]||'t1',w:d.w});if(ST.late)m.lic=1;/* 0.72: модель малого завода — лицензионная: самая выгодная для своей страны машина из узлов, что уже продаются */if(!(firstName||'').trim()&&START_NAME[R.kind])m.name=START_NAME[R.kind];}
+  if(R){const d=R.d;Object.assign(m,{e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t||KIND_TRIM[R.kind]||'t1',w:d.w});if(ST.late)m.lic=1;/* 0.72: модель малого завода — лицензионная: самая выгодная для своей страны машина из узлов, что уже продаются */if(!(firstName||'').trim()&&START_NAME[R.kind])m.name=START_NAME[R.kind];startFit80(s,m,ST);}
   return null;}
 // цена первой машины: не ниже выгодной по расчёту помощника — у маленькой фирмы себестоимость выше, чем у завода, и «цена класса» может оказаться ниже неё
 function startPrice(s,md,big){let p=refPrice(md,s),bp=0;try{const B=bestPriceFor(md,s);bp=(B&&B.price)||0;}catch(_){errQuiet(_);}

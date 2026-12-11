@@ -44,7 +44,7 @@ function dealersLeave(s,r,c,sold){s.dsl=s.dsl||{};const a=s.dsl[c];s.dsl[c]=a==n
   const n=Math.max(1,Math.round((d-keep)*0.03));s.dealers[c]=d-n;r.dlrLeft=(r.dlrLeft||0)+n;
   if(mi(s)-(s.dlrGone||-99)>=12){s.dlrGone=mi(s);addLog(`Дилеры уходят: ${fmtN(n)} за месяц. На дилера приходится ${(s.dsl[c]/d).toFixed(1).replace('.',',')} машины в месяц, а чтобы жить, ему нужно ${String(Math.round(v*10)/10).replace('.',',')}. Сеть держится на продажах — не на договорах.`,'bad');}}
 // во сколько раз малая серия дороже (массовые классы, с 1946 года; v — машин в месяц)
-function scale60(md,s){if(!md||isMoto(md))return 1;const g=segOf(md);if(g!=='people'&&g!=='middle'&&g!=='truck')return 1;const f=clamp((yf(s)-1946)/14,0,1);if(f<=0)return 1;
+function scale60(md,s){if(!md||isMoto(md)||md.kit)return 1;/* kit — сборка из машинокомплектов хозяина лицензии (Hyundai Cortina, Tata-Mercedes-Benz) */const g=segOf(md);if(g!=='people'&&g!=='middle'&&g!=='truck')return 1;const f=clamp((yf(s)-1946)/14,0,1);if(f<=0)return 1;
   return 1+0.3*f*clamp(Math.log10(20000/Math.max(1,modelVol(md))),0,1.3);}
 // 5. МОЛВА ИДЁТ ОТ ВЛАДЕЛЬЦЕВ. Репутацию делают машины на дорогах: пока ваших машин меньше 3 % парка страны (та же мера,
 // что у узнаваемости марки), репутация меняется медленнее — до вчетверо. В первые годы автомобиля парк мал, и правило не действует.

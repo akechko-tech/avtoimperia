@@ -589,7 +589,7 @@ Object.assign(REF80,{us:{people:[{y:1901,n:"Oldsmobile Curved Dash",hp:5.0,mk:"O
     {y:1965,n:"Volkswagen Typ 1 1300",hp:40,mk:"Volkswagen",t:1975,imp:1},
     {y:1976,n:"Volvo 343",hp:70,mk:"Volvo",t:1989,alt:{n:"Volkswagen Golf I 1.3",hp:60,mk:"Volkswagen"}},
     {y:1990,n:"Volkswagen Golf",hp:75,mk:"Volkswagen",t:2000,imp:1}],
-  middle:[{y:1927,n:"Volvo ÖV4",hp:28,mk:"Volvo",t:1935},
+  middle:[{y:1927,n:"Volvo ÖV4",hp:28,mk:"Volvo",t:1935,alt:{n:"Chevrolet Capitol",hp:26,mk:"Chevrolet"}},
     {y:1936,n:"Volvo PV51",hp:86,mk:"Volvo",t:1946,alt:{n:"Ford V8",hp:60,mk:"Ford"}},
     {y:1947,n:"Volvo PV444",hp:44,mk:"Volvo",t:1958,alt:{n:"Volkswagen Typ 1 1200",hp:30,mk:"Volkswagen"}},
     {y:1959,n:"Volvo PV544",hp:60,mk:"Volvo",t:1964,alt:{n:"Volkswagen Typ 1 1200",hp:30,mk:"Volkswagen"}},

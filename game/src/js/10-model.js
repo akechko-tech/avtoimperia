@@ -196,11 +196,14 @@ function labLearn(md){return Math.max(0.45,Math.pow(1+(md.made||0)/150,-0.14));}
 // Разделение труда: большой поток — у каждого рабочего своя операция; штучная сборка — мастера делают всё
 function labRate(v){return clamp(1.15-0.075*Math.log10(1+Math.max(0,v)),0.85,1.15);}
 function modelVol(md){return md.vol||md.lastMade||1;}
+// 0.80 (613): сборка из машинокомплектов хозяина лицензии (Hyundai — Ford Cortina, 1968; TELCO — Mercedes-Benz L 312, 1954): узлы сделаны
+// на большом заводе, цена — как при массовой серии (20 тысяч в месяц), плюс упаковка, фрахт и наценка хозяина (оценка игры: 15 %)
+const KIT_VOL=20000,KIT_SHIP=1.15;
 // 0.33: нижняя граница цены — половина себестоимости (кнопка «−» дальше не опускает)
 function priceFloor(md,s){try{return Math.max(20,Math.round(unitCost(md,s)*0.5/5)*5);}catch(_){return 20;}}
 function matCost(md,s){const p=parts(md),tc=s.tech||{};let c=baseCost(md,s);
   if(tc.foundry)c-=partCost(p.e,s)*0.18;if(tc.press&&!isTruck(md))c-=partCost(p.b,s)*0.15;
-  return Math.max(10,c*volFactor(modelVol(md),s)*(typeof scale60==='function'?scale60(md,s):1)*learn(md)*bn('matCost')*(s.supplyNow||1)*worldMat(s)*(md.legend?legendK(md,'cost'):1)*(typeof supK==='function'?supK(s):1));}
+  return Math.max(10,c*(md.kit?volFactor(KIT_VOL,s)*KIT_SHIP:volFactor(modelVol(md),s))*(typeof scale60==='function'?scale60(md,s):1)*learn(md)*bn('matCost')*(s.supplyNow||1)*worldMat(s)*(md.legend?legendK(md,'cost'):1)*(typeof supK==='function'?supK(s):1));}
 function complexity(md){const p=parts(md);return p.e.cx*p.g.cx*p.c.cx*p.k.cx*p.b.cx*p.t.cx*(typeof eqCx==='function'?eqCx(md):1);}
 /* ---------- характеристики машины глазами покупателя ---------- */
 const CHAR_K=['perf','rel','comf','ease','safe','econ','cap'];
@@ -645,6 +648,9 @@ function newGame(pioneer,country,company,diff,firstName,opt){
   if(!ST.legacy&&ST.known){try{const q=heroVolCap(pioneer,ST.y,ST.m);if(q>0){md.vol=q;if(ST.HS.run)md.made=Math.round(q*12);}}catch(e){console.warn('startRun',e);}}
   if(!ST.legacy&&ST.cashEst){try{G.cash=Math.round(startCashEst(G,md)*bn('cash')*DIF().cash/1000)*1000;}catch(e){console.warn('startCash',e);}}
   if(!ST.legacy&&ST.big){try{G.workers=Math.max(6,Math.ceil(hoursPerCar(md,G)*capEff(G)*START_STAFF_K/hoursPerWorker(G)));}catch(e){console.warn('startStaff',e);}}
+  // 0.80 (613): цех героя с первого дня работает на свою мощность — себестоимость и цену первой машины считаем при этом выпуске,
+  // а не при одной машине в месяц (иначе надбавки малой серии поднимали цену выше цены класса: Hyundai 1968, Tata 1954)
+  if(!ST.legacy&&!md.vol){try{md.vol=Math.max(1,Math.round(capEff(G)/Math.max(0.2,complexity(md))));}catch(e){console.warn('startVol',e);}}
   md.price=ST.legacy?Math.round(refPrice(md,G)/10)*10:startPrice(G,md,ST.big);
   G.dealers[country]=ST.legacy?Math.max(1,Math.round(dealerNeed(country,G)/3)):startDealers(G,country);
   if(ST.late){try{G.dealers[country]=Math.max(10,Math.min(G.dealers[country],Math.round(capEff(G)/15)));}catch(_){errQuiet(_);}}   // 0.72: дилеров — под выпуск завода (около пятнадцати машин на дилера в месяц), а не под кассу

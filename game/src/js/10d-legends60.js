@@ -76,7 +76,7 @@ const LEGENDS60={
   toyoda:[
     {id:'ty_aa',name:'Model AA',y:1936,kind:'middle',nostart:1/* в ноябре 1935 года первой была не она, а грузовик G1 */,d:{e:'e12',g:'g7',c:'c5',k:'k4',b:'b30',w:'w8'},rep:4,wiki:'Toyota AA',fx:{appeal:1.15,ch:{comf:1.06}},
      t:'Toyota Model AA (1936): первая легковая Toyota — обтекаемая, с шестицилиндровым мотором.'},
-    {id:'ty_crown',name:'Краун',y:1955,kind:'middle',d:{e:'e20',g:'g7',c:'c11',k:'k4',b:'b32',w:'w8'},rep:5,wiki:'Toyota Crown',fx:{appeal:1.2,ch:{comf:1.1,rel:1.08}},
+    {id:'ty_crown',name:'Тойопет Краун',y:1955,kind:'middle',d:{e:'e7',g:'g7',c:'c11',k:'k4',b:'b32',w:'w8'},rep:5,wiki:'Toyota Crown',fx:{appeal:1.2,ch:{comf:1.1,rel:1.08}},
      t:'Toyopet Crown (1955): первая легковая Toyota целиком своей конструкции, с мягкой подвеской для японских дорог.'}]};
 // у прежних героев — легенды 1930–1960 годов
 const LEGENDS60_OLD={

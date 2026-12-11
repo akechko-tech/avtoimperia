@@ -53,7 +53,7 @@ require('./harness.js')(`{
     CK(formulaAt(1970).id==='f66'&&formulaAt(1990).id==='f89'&&formulaAt(1955).id==='f54','формулы по годам');
     CK(RACE_TEAMS.some(t=>t.n==='Williams'&&t.from===1977)&&DRIVERS.some(d=>d.id==='senna'&&d.from===1984&&d.to===1994)&&DRIVERS.filter(d=>d.from<=1975&&d.to>=1975).length>=12,'команды и гонщики 1961–1999');
     CK(SHOWS.filter(x=>x.y===1975).length>=5&&SHOWS.some(x=>x.h==='frankfurt'&&x.y===1999)&&!SHOWS.some(x=>x.h==='frankfurt'&&x.y===1998),'выставки: Франкфурт — по нечётным годам');
-    const W2=WORLD.filter(w=>w.y>=1961);CK(W2.length===13&&W2.every(W=>W.ch.length===2&&W.ch.every(c=>typeof W.res[c[1]]==='function')&&W.text.length>200&&W.mean),'тринадцать событий мира 1961–1999 годов: у каждого два решения и итог');
+    const W2=WORLD.filter(w=>w.y>=1961&&!/^br80-/.test(w.id));/* 0.80: события-отделения героев (11q3-branch80.js) — свои, им проверка в blk5 */CK(W2.length===13&&W2.every(W=>W.ch.length===2&&W.ch.every(c=>typeof W.res[c[1]]==='function')&&W.text.length>200&&W.mean),'тринадцать событий мира 1961–1999 годов: у каждого два решения и итог');
     seed(3);newGame('ford','us','','normal','Т');const s=G;s.cash=1e8;s.last={rev:5e6};let e='';try{for(const W of W2)for(const c of W.ch){const t=W.res[c[1]](s);if(typeof t!=='string'||/undefined|NaN/.test(t))e+=W.id+':'+c[1]+' ';}}catch(x){e+=x.message;}CK(!e,'решения событий отрабатывают без ошибок '+e);}
   /* ---------- 8. завод, КБ, мотоциклы, авиация ---------- */
   CK(TECH.auto.lv.length===4&&TECH.lean&&TECH.cad&&TECH_ORDER.includes('lean')&&RD_MAX===17&&RD_Y[17]===1982,'завод: роботы, бережливое производство, ЭВМ; КБ — 17 ступеней');

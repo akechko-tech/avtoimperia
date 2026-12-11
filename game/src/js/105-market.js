@@ -331,7 +331,7 @@ function awTarget(s,c){const pf=((s.pfleet&&s.pfleet[c])||0)+0.15*((s.mfleet&&s.
   // дома марку знают хотя бы в своём городе и в округе — не меньше трети
   return clamp(Math.max(base,0.3*r,c===s.country?0.25:0)+0.12*ad*r+(c===s.country?0.1:0),0,1);}
 function awInit(s,fresh){s.aw={};for(const c in COUNTRIES){if(fresh){const pio=PIONEERS[s.pioneer]||{},known=s.racer?clamp(0.2+(s.racer.fame||0)/250,0.2,0.55):pio.name&&pio.name!=='Свой персонаж'?0.5:0.35;s.aw[c]=c===s.country?known:s.racer?clamp((s.racer.fame||0)/600,0,0.15):0;}else s.aw[c]=+awTarget(s,c).toFixed(4);}}
-function awMonth(s){if(!s.aw)awInit(s,!(s.hist&&s.hist.sales&&s.hist.sales.length>2));for(const c in COUNTRIES){const a=awOf(s,c),T=awTarget(s,c);s.aw[c]=+clamp(a+(T-a)*(T>a?0.06:0.015),0,1).toFixed(4);}}
+function awMonth(s){if(!s.aw)awInit(s,!(s.hist&&s.hist.sales&&s.hist.sales.length>2));for(const c in COUNTRIES){const a=awOf(s,c),T=awTarget(s,c);s.aw[c]=+clamp(a+(T-a)*(T>a?0.06*bn('awUp'):0.015),0,1).toFixed(4);}}
 // 0.30: СЛАВА НЕ СКЛАДЫВАЕТСЯ БЕЗ ПРЕДЕЛА: репутация, реклама, выставки, гонки и пари вместе дают не больше ≈ +1,3 к привлекательности
 // (раньше всё сразу давало до +2,5 — лучшая машина эпохи забирала почти весь класс)
 const FAME_CAP=1.3;
