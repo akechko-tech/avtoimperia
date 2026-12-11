@@ -1,0 +1,143 @@
+set	key	year	name	game_name	venue	need
+R2	ardennes-1904	1904		Арденнский круг	Circuit de Bastogne	distance
+R2	ardennes-1907	1907	VI Ardennes Circuit	Арденнский круг	Circuit de Bastogne	distance
+R2	tt-1907	1907		Турист Трофи	'Short' Highlands Course	date.from
+R2	x69903-1907	1907	I Coppa della Velocità	Кубок скорости (Coppa della Velocità)	Brescia	distance
+R2	x13597-1912	1912	II Grand Prix de France; (Coupe de la Sarthe)	Кубок Сарты	Le Mans	distance
+R2	x87929-1913	1913	Gran Premio del RACE (RACE Grand Prix)	Гран-при Испании	Guadarrama (дорожный круг у Мадрида, на дороге в Вальядолид)	distance
+R2	x38020-1913	1913	III Grand Prix de France	Гран-при Франции (Автоклуб Сарты)	Le Mans	distance
+R2	x2844-1914	1914	II Russian Grand Prix	Гран-при России	Saint Petersburg (кольцо у города)	distance
+R2	tt-1914	1914	Tourist Trophy	Турист Трофи	Isle of Man Mountain Circuit	distance
+R2	x44688-1920	1920	I Circuito di Mugello	Круг Муджелло	Mugello	distance
+R2	x15626-1921	1921	I Gran Premio della Vetturette	Гран-при вуатюреток	Montichiari	distance
+R2	x59677-1921	1921	Junior Car Club 200 Mile race	JCC 200 миль	Brooklands, Outer Circuit	start.type
+R2	x87929-1923	1923	I Gran Premio de España	Гран-при Испании	Autódromo de Sitges-Terramar	distance
+R2	x24910-1927	1927	X Coppa Florio	Кубок Флорио	Saint-Brieuc	format,distance
+R2	eifel-1928	1928		Айфельреннен	Nürburgring, Südschleife	distance
+R2	x87929-1929	1929	V Gran Premio de España	Гран-при Испании	Circuito Lasarte	distance
+R2	eifel-1929	1929		Айфельреннен	Nürburgring, Südschleife	distance
+R2	x22765-1929	1929	Irish International Grand Prix	Гран-при Ирландии	Phoenix Park	start.type
+R2	tt-1932	1932	RAC Tourist Trophy	Турист Трофи	Ards Circuit	date.from
+R2	tt-1938	1938		Турист Трофи	Donington Park	start.type
+R2	segp-1949	1949		Гран-при Швеции	Skarpnäck	date.from,format,distance
+R3	vanderbilt-1904	1904	Vanderbilt Cup	Кубок Вандербильта	дороги общего пользования округа Нассо	distance
+R3	vanderbilt-1905	1905	Vanderbilt Cup	Кубок Вандербильта	дороги общего пользования округа Нассо	start.type,distance
+R3	vanderbilt-1906	1906	Кубок Вандербильта 1906 года	Кубок Вандербильта	дороги общего пользования на Лонг-Айленде	start.type
+R3	vanderbilt-1908	1908	IV Vanderbilt Cup	Кубок Вандербильта	Long Island Motor Parkway (частично) и дороги округа Нассо	start.type
+R3	vanderbilt-1909	1909	V William K. Vanderbilt Cup	Кубок Вандербильта	Long Island Motor Parkway	start.type
+R3	vanderbilt-1910	1910	VI William K. Vanderbilt Cup	Кубок Вандербильта	Long Island Motor Parkway	start.type
+R3	vanderbilt-1911	1911	VII William K. Vanderbilt Cup	Кубок Вандербильта	Savannah-Effingham Raceway (дороги общего пользования)	start.type
+R3	x30184-1911	1911	III American Grand Prize	Американский Гран-при	Savannah-Effingham Raceway (дороги общего пользования)	start.type
+R3	x30184-1912	1912	IV American Grand Prix	Американский Гран-при	Wauwatosa Road Race Course	start.type
+R3	x30184-1914	1914	V American Grand Prize	Американский Гран-при	Santa Monica Road Race Course	start.type
+R3	x30184-1915	1915	VI American Grand Prize	Американский Гран-при	временная трасса на территории Панамо-Тихоокеанской выставки	start.type
+R3	x30184-1916	1916	VII American Grand Prize	Американский Гран-при	Santa Monica Road Race Course	start.type
+R3	ormond-1903	1903	Ormond–Daytona Beach speed tournament	Скоростная неделя Ормонд-Бич	пляж Ормонд — Дейтона (плотный песок)	date.from,result.winner,distance
+R3	ormond-1904	1904	Ormond–Daytona Beach speed tournament	Скоростная неделя Ормонд-Бич	пляж Ормонд — Дейтона (плотный песок)	date.from,distance
+R3	ormond-1905	1905	Ormond–Daytona Beach speed tournament	Скоростная неделя Ормонд-Бич	пляж Ормонд — Дейтона (плотный песок)	distance
+R3	glidden-1905	1905	Glidden Tour (AAA National Reliability Run)	Тур Глиддена	дороги общего пользования США (иногда с заездом в Канаду)	date.from,start.type,distance
+R3	ormond-1906	1906	Ormond–Daytona Beach speed tournament	Скоростная неделя Ормонд-Бич	пляж Ормонд — Дейтона (плотный песок)	distance
+R3	glidden-1906	1906	Glidden Tour (AAA National Reliability Run)	Тур Глиддена	дороги общего пользования США (иногда с заездом в Канаду)	date.from,start.type,result.winner,distance
+R3	ormond-1907	1907	Ormond–Daytona Beach speed tournament	Скоростная неделя Ормонд-Бич	пляж Ормонд — Дейтона (плотный песок)	distance
+R3	glidden-1907	1907	Glidden Tour (AAA National Reliability Run)	Тур Глиддена	дороги общего пользования США (иногда с заездом в Канаду)	date.from,start.type,result.winner,distance
+R3	ormond-1908	1908	Ormond–Daytona Beach speed tournament	Скоростная неделя Ормонд-Бич	пляж Ормонд — Дейтона (плотный песок)	date.from,result.winner,distance
+R3	glidden-1908	1908	Glidden Tour (AAA National Reliability Run)	Тур Глиддена	дороги общего пользования США (иногда с заездом в Канаду)	date.from,start.type,result.winner,distance
+R3	ormond-1909	1909	Ormond–Daytona Beach speed tournament	Скоростная неделя Ормонд-Бич	пляж Ормонд — Дейтона (плотный песок)	date.from,result.winner,distance
+R3	santamonica-1909	1909	Santa Monica Road Races: Dick Ferris Trophy / Leon Shettler Trophy (202.42 miles each)	Санта-Моника	Santa Monica Road Race Course	start.type
+R3	glidden-1909	1909	Glidden Tour (AAA National Reliability Run)	Тур Глиддена	дороги общего пользования США (иногда с заездом в Канаду)	date.from,start.type,result.winner,distance
+R3	ormond-1910	1910	Ormond–Daytona Beach speed tournament	Скоростная неделя Ормонд-Бич	пляж Ормонд — Дейтона (плотный песок)	distance
+R3	santamonica-1910	1910	Free-For-All Race (Santa Monica)	Санта-Моника	Santa Monica Road Race Course	start.type
+R3	glidden-1910	1910	Glidden Tour (AAA National Reliability Run)	Тур Глиддена	дороги общего пользования США (иногда с заездом в Канаду)	date.from,start.type,result.winner,distance
+R3	elgin-1910	1910	Elgin National Trophy Race (300 miles)	Элгин	Elgin Road Race Course	start.type
+R3	santamonica-1911	1911	Dick Ferris Trophy Race (200 miles)	Санта-Моника	Santa Monica Road Race Course	start.type
+R3	glidden-1911	1911	Glidden Tour (AAA National Reliability Run)	Тур Глиддена	дороги общего пользования США (иногда с заездом в Канаду)	date.from,start.type,result.winner,distance
+R3	elgin-1911	1911	Elgin National Trophy Race (305 miles)	Элгин	Elgin Road Race Course	start.type
+R3	santamonica-1912	1912	Dick Ferris Trophy Race (303 miles)	Санта-Моника	Santa Monica Road Race Course	start.type
+R3	glidden-1912	1912	Glidden Tour (AAA National Reliability Run)	Тур Глиддена	дороги общего пользования США (иногда с заездом в Канаду)	date.from,start.type,result.winner,distance
+R3	elgin-1912	1912	Elgin National Trophy Race (305 miles)	Элгин	Elgin Road Race Course	start.type
+R3	santamonica-1913	1913	Santa Monica Road Race (445 miles)	Санта-Моника	Santa Monica Road Race Course	start.type
+R3	glidden-1913	1913	Glidden Tour (AAA National Reliability Run)	Тур Глиддена	дороги общего пользования США (иногда с заездом в Канаду)	date.from,start.type,result.winner,distance
+R3	elgin-1913	1913	Elgin National Trophy Race (302 miles)	Элгин	Elgin Road Race Course	start.type
+R3	santamonica-1914	1914	IX William K. Vanderbilt Cup	Санта-Моника	Santa Monica Road Race Course	start.type
+R3	elgin-1914	1914	Elgin National Trophy Race (301 miles)	Элгин	Elgin Road Race Course	start.type
+R3	x49337-1915	1915	Chicago Race (500 miles)	Чикаго-500 (открытие трека Мэйвуд)	Speedway Park	start.type
+R3	elgin-1915	1915	Elgin National Trophy Race (300 miles)	Элгин	Elgin Road Race Course	start.type
+R3	x20757-1915	1915	Astor Cup (350 miles)	Кубок Астора	Sheepshead Bay Speedway	start.type
+R3	santamonica-1916	1916	XI William K. Vanderbilt Cup	Санта-Моника	Santa Monica Road Race Course	start.type
+R3	pikes-1916	1916	Pikes Peak Hill Climb (Penrose Trophy)	Пайкс-Пик	Pikes Peak Highway	date.from,distance
+R3	x55729-1917	1917	Sharonville Sweepstakes (250 miles)	Шаронвилльский приз	Cincinnati Motor Speedway	start.type
+R3	x73534-1917	1917	War Derby (250 miles)	«Военное дерби»	Speedway Park	start.type
+R3	x57075-1918	1918	Liberty Sweepstakes Main (27 miles)	«Либерти Свипстейкс»	Uniontown Speedway	start.type
+R3	x60423-1918	1918	International Sweepstakes Race 3 (50 miles)	Международные заезды Шипсхед-Бэй	Sheepshead Bay Speedway	start.type
+R3	santamonica-1919	1919	Santa Monica Race (250 miles)	Санта-Моника	Santa Monica Road Race Course	start.type
+R3	elgin-1919	1919	Elgin National Trophy Race (302 miles)	Элгин	Elgin Road Race Course	start.type
+R3	elgin-1920	1920	Elgin National Trophy (255 miles)	Элгин	Elgin Road Race Course	start.type
+R3	x78542-1920	1920	Beverly Hills Race 5 (250 miles)	Беверли-Хиллз 250	Beverly Hills Speedway (Los Angeles Motor Speedway)	start.type
+R3	board1-1921	1921	Beverly Hills Main (50 miles)	Дощатый трек Беверли-Хиллз	Beverly Hills Speedway (Los Angeles Motor Speedway)	start.type
+R3	board0-1923	1923	Altoona Race (200 miles)	Дощатый трек Алтуна	Altoona Speedway	start.type
+R3	board1-1924	1924	Altoona Race (250 miles)	Дощатый трек Алтуна	Altoona Speedway	start.type
+R3	board1-1925	1925	Autumn Classic (250 miles)	Дощатый трек Сейлем	Rockingham Park	start.type
+R3	board0-1925	1925	Fresno Race (150 miles)	Дощатый трек Фресно	Fresno Speedway	start.type
+R3	board1-1926	1926	Fresno Race (50 miles)	Дощатый трек Фресно	Fresno Speedway	start.type
+R3	board0-1926	1926	Culver City Race (250 miles)	Дощатый трек Калвер-Сити	Culver City Speedway	start.type
+R3	board0-1927	1927	Charlotte Main (100 miles)	Дощатый трек Шарлотт	Charlotte Speedway	start.type
+R3	board1-1927	1927	Culver City Race (250 miles)	Дощатый трек Калвер-Сити	Culver City Speedway	start.type
+R4	spa24-1924	1924	Belgian Touring Car Grand Prix, 24 heures de Spa	24 часа Спа	Circuit de Spa-Francorchamps	start.type
+R4	spa24-1925	1925	Belgian Touring Car Grand Prix, 24 heures de Spa	24 часа Спа	Circuit de Spa-Francorchamps	start.type
+R4	spa24-1926	1926	Belgian Touring Car Grand Prix, 24 heures de Spa	24 часа Спа	Circuit de Spa-Francorchamps	start.type
+R4	spa24-1927	1927	Belgian Touring Car Grand Prix, 24 heures de Spa	24 часа Спа	Circuit de Spa-Francorchamps	start.type
+R4	spa24-1928	1928	Belgian Touring Car Grand Prix, 24 heures de Spa	24 часа Спа	Circuit de Spa-Francorchamps	start.type
+R4	spa24-1929	1929	Belgian Touring Car Grand Prix, 24 heures de Spa	24 часа Спа	Circuit de Spa-Francorchamps	start.type
+R4	panam-1951	1951		Каррера Панамерикана	Carretera Panamericana (México)	date.from
+R4	panam-1952	1952		Каррера Панамерикана	Carretera Panamericana (México)	date.from
+R4	segp-1955	1955		Гран-при Швеции	Råbelövsbanan	distance
+R4	segp-1956	1956	Sveriges Grand Prix, Råbelövsbanan, Kristianstad	Гран-при Швеции	Råbelövsbanan	start.type
+R4	segp-1957	1957	Sveriges GP, 6 Hours, Rabelöf, Kristianstad	Гран-при Швеции	Råbelövsbanan	start.type
+R4	daytona24-1967	1967	6th Annual Daytona Continental 24 Hours, Daytona International Speedway	24 часа Дайтоны	Daytona International Speedway (road course)	start.type
+R4	daytona24-1968	1968	Seventh Annual 24 Hours of Daytona, International Road Race, Daytona International Speedway	24 часа Дайтоны	Daytona International Speedway (road course)	start.type
+R4	daytona24-1969	1969	8th Annual World’s Championship 24 Hours of Daytona International Road Race, Daytona International Speedway, Daytona Beach, Florida	24 часа Дайтоны	Daytona International Speedway (road course)	start.type
+R4	x79977-1929	1929	Junior Car Club Double Twelve Hour Race (Brooklands Double 12)	«Двойная двенадцатка» (Double Twelve)	Brooklands	distance
+R4	sewinter-1936	1936	IV Sveriges Vinter Grand Prix	Зимний Гран-при Швеции	Rämen (ледовая трасса у озера Рэмен)	start.type
+R4	acerbo-1947	1947	XVI Circuito di Pescara	Гран-при Пескары	Circuito di Pescara	date.from,start.type,distance
+R4	acerbo-1948	1948	XVII Circuito di Pescara	Гран-при Пескары	Circuito di Pescara	date.from,start.type,distance
+R5	brighton-1896	1896	The Emancipation Run	Лондон — Брайтон «Пробег эмансипации»		rules.winner_by,result.winner,distance
+R5	turbie-1898	1898		Подъём на Ла-Тюрби		date.from,start.type,rules.winner_by,result.winner,distance
+R5	thousand-1900	1900	Thousand Mile Trial	Испытание «Тысяча миль»		start.type,rules.winner_by,result.winner,distance
+R5	pm1903-1903	1903	Course Paris–Madrid	Париж — Мадрид		distance
+R5	herkomer-1905	1905	Herkomer-Konkurrenz (1905)	Приз Геркомера		date.from,result.winner
+R5	herkomer-1907	1907	Herkomer-Konkurrenz (1907)	Приз Геркомера		date.from,result.winner
+R5	x80901-1907	1907	Автогонка Москва — Санкт-Петербург 1907 года	Гонка Москва — Санкт-Петербург		date.from,distance
+R5	alpen-1910	1910	Österreichische Alpenfahrt	Альпийское ралли		date.from,distance
+R5	x51007-1911	1911	I Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	alpen-1911	1911	Österreichische Alpenfahrt	Альпийское ралли		date.from
+R5	x51007-1912	1912	II Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		date.from,rules.winner_by,distance
+R5	alpen-1912	1912	Österreichische Alpenfahrt	Альпийское ралли		date.from
+R5	alpen-1913	1913	Österreichische Alpenfahrt	Альпийское ралли		date.from
+R5	shelsley-1914	1914	Shelsley Walsh Speed Hill Climb	Шелсли-Уолш	Shelsley Walsh	date.from,start.type,rules.winner_by,result.winner
+R5	alpen-1914	1914	Österreichische Alpenfahrt	Альпийское ралли		date.from
+R5	mcrally-1936	1936	XV Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	tamagawa-1936	1936	第1回全国自動車競走大会 (1-й Всеяпонский автомобильный гоночный турнир)	Гонки на Тамагаве	多摩川スピードウェイ (Tamagawa Speedway, «Olympia Speedway»)	start.type,rules.winner_by,result.winner,distance
+R5	mcrally-1937	1937	XVI Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1938	1938	XVII Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	tamagawa-1938	1938	第4回全国自動車競走大会 (4-й Всеяпонский автомобильный гоночный турнир)	Гонки на Тамагаве	多摩川スピードウェイ (Tamagawa Speedway, «Olympia Speedway»)	start.type,rules.winner_by,result.winner,distance
+R5	mcrally-1949	1949	XIX Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1950	1950	XX Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1951	1951	XXI Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1952	1952	XXII Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1953	1953	XXIII Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1954	1954	XXIV Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1955	1955	XXV Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1956	1956	XXVI Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1958	1958	XXVII Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1960	1960	XXIX Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1961	1961	XXX Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1962	1962	XXXI Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1963	1963	XXXII Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1964	1964	XXXIII Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1965	1965	XXXIV Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1966	1966	XXXV Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1967	1967	XXXVI Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1968	1968	XXXVII Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1969	1969	XXXVIII Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1971	1971	XL Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance
+R5	mcrally-1972	1972	XLI Rallye Automobile de Monte-Carlo	Ралли Монте-Карло		distance

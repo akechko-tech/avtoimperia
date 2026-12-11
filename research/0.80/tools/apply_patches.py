@@ -138,6 +138,10 @@ def apply_one(p, patch):
         return 'filled', None
     if same(cur, val):
         return 'same', None
+    # спор уже разобран чатом разработки (resolve_conflicts.py, поле resolved): заново не поднимается
+    for r in p.get('resolved') or []:
+        if isinstance(r, dict) and r.get('field') == field and (same(r.get('other'), val) if r.get('kept') else same(r.get('was'), val) or same(r.get('took'), val)):
+            return 'same', None
     line = '%s: стоит «%s» / research-0.80, пачка %s: «%s» (%s)' % (
         field, json.dumps(cur, ensure_ascii=False) if not isinstance(cur, str) else cur,
         patch.get('batch'), json.dumps(val, ensure_ascii=False) if not isinstance(val, str) else val,
