@@ -14,9 +14,9 @@ const s=G;s.y=1950;s.m=5;s.cash=9e8;s.pending=[];s.rdept=3;patInit(s);
   CK(patHolder(s,old)===null&&patHolder(s,fut)===null,'старше 15 лет — патент истёк; ещё не изобретён — патента нет');
   const an=[];for(const k in OWN_CAT)OWN_CAT[k].arr().forEach(x=>{const H=patHolder(s,x);if(H&&H.anon)an.push(x);});
   CK(an.length>5&&an.some(patForSale)&&an.some(x=>!patForSale(x)),'у остальных держатель — безымянный изобретатель; часть патентов продаётся, часть нет');
-  CK(patUse(s,e23)>patUse(s,e24)&&patIncome(s,e23)>0&&Math.abs(patIncome(s,e23)-patUse(s,e23)*0.2/12*patBase(e23,s)*0.06)<1,'отчисления — 6 % цены узла с пятой части машин отрасли, где он стоит');
+  CK(patUse(s,e23)>patUse(s,e24)&&[e23,e24].every(q=>Math.abs(patIncome(s,q)-(mi(s)>=patLicEnd80(s,q)?0:patFlow80(s,q).v*PAT_ADOPT/12))<1),'отчисления — с пятой части машин отрасли, 10 лет с появления узла (0.80, 5.12: 105t-econ80.js)');
   // покупка
-  const x=an.filter(q=>patForSale(q)&&patIncome(s,q)>0).sort((a,b)=>patIncome(s,b)-patIncome(s,a))[0],c0=partCost(x,s),pr=patPrice(s,x),cash=s.cash;
+  s.imp=Object.assign(s.imp||{},{de:2,fr:2,it:2,uk:2});/* отделения в Европе: там узлы изобретателей уже ставят */const x=an.filter(q=>patForSale(q)&&patIncome(s,q)>0).sort((a,b)=>patIncome(s,b)-patIncome(s,a))[0],/* 0.80 (5.12): отчисления — только в своей стране; в США 1950 года узлы изобретателей ещё не ставят */c0=partCost(x,s),pr=patPrice(s,x),cash=s.cash;
   CK(!patBuy(s,'e23')&&patBuy(s,x.id)&&Math.abs(cash-s.cash-pr)<1&&patHolder(s,x).me,'патент фирмы не продаётся; патент изобретателя куплен за '+pr+' («'+x.name+'»)');
   CK(Math.abs(partCost(x,s)/c0-0.94)<0.001,'узел держателю дешевле на 6 %');
   const r={};patMonth(s,r);CK(r.licIn>0&&Math.abs(r.licIn-Math.round(patIncome(s,x)))<=1,'делитесь — отчисления приходят каждый месяц: '+r.licIn);

@@ -73,7 +73,7 @@ CK(END_Y===2000&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
       const sf=[...Array(12).keys()].reduce((a,mm)=>a+SEASON[mm]*econ(y,mm,c).f,0);
       for(let m=0;m<12;m++){s.y=y;s.m=m;const fm=SEASON[m]*econ(y,m,c).f*12/sf,R=mkCountry(c,s,[]);ALLSEG.forEach(g=>{sold[g]+=R.segs[g].inc;tgt[g]+=segAnnual(c,g,s)/12*fm;});
         const cars=CARSEG.reduce((a,g)=>a+R.segs[g].inc,0);s.fleet[c]+=cars-s.fleet[c]/(12*tabAt(CAR_LIFE,yf(s)));}
-      if(y>=1930)for(const g of ALLSEG){if(!(tgt[g]>=2000))continue;n++;const d=Math.abs(sold[g]/tgt[g]-1);if(d>0.05)over++;if(d>worst){worst=d;wl=c+' '+y+' '+g;}}}}
+      if(y>=1930&&y<1960)for(const g of ALLSEG){if(!(tgt[g]>=2000))continue;n++;   /* как в названии проверки — 1930–1959; после 1960 года классы двухколёсных у марок идут долями марки (03m-kinds80.js), а не таблицей страны */const d=Math.abs(sold[g]/tgt[g]-1);if(d>0.05)over++;if(d>worst){worst=d;wl=c+' '+y+' '+g;}}}}
   console.log('   мир без игрока, 1930–1959: '+n+' пар «страна–год–класс», вне допуска 5 % — '+over+', худшая — '+wl+', '+(worst*100).toFixed(1)+' %');
   CK(n>900&&over===0,'без игрока продажи 1930–1959 годов по странам и классам совпадают с историей в пределах 5 %: проверено '+n+' пар «страна–год–класс», вне допуска '+over+', худшая '+wl+' '+(worst*100).toFixed(1)+' %');}
 /* ================= этап 3: техника 1930–1960 ================= */

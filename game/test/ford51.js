@@ -36,7 +36,7 @@ Math.random=(()=>{let a=${seed}*7919%2147483647||1;return()=>{a=(a*16807)%214748
 const STYLE=${JSON.stringify(style)},CC=${JSON.stringify(country)},QUIET=!!process.env.QUIET;
 const FORD=/^ford/.test(STYLE),RACE=FORD&&!/norace/.test(STYLE),RDX=FORD&&!/nord/.test(STYLE),LOW=/low/.test(STYLE);
 globalThis.ERAK=+process.env.ERAK||1;   // ERAK=4 — замер: во сколько раз крупнее обычного старт своего персонажа
-if(process.env.LEG){START1895=false;legDiff='${diff}';legMake(legById(process.env.LEG));}else newGame(${JSON.stringify(pio)},CC,'','${diff}','Первая',process.env.Y0?{y0:+process.env.Y0}:undefined);   // LEG=ford08 — легендарный сценарий 8.20: бот «стилем автора» по пути к успеху   // Y0=1905 — год старта своего персонажа
+if(process.env.LEG){START1895=false;legDiff='${diff}';legMake(legById(process.env.LEG));}else newGame(${JSON.stringify(pio)},CC,'','${diff}','Первая',process.env.Y0?{y0:+process.env.Y0,...(process.env.ORG?{origin:process.env.ORG}:{})}:undefined);   // ORG=truck|moto|air|lic|rich — происхождение новой фирмы (0.80, 5.13)   // LEG=ford08 — легендарный сценарий 8.20: бот «стилем автора» по пути к успеху   // Y0=1905 — год старта своего персонажа
 G.helper={on:1};
 // 0.60, этап 5: предложение пайщиков первого дня (в игре его приносят газеты первого дня)
 try{if(G.y0!=null){const HS0=HERO_START[G.pioneer];if(HS0&&HS0.funds)HS0.funds.forEach((f,k)=>{if(f.day0)fundOffer(G,k);});}}catch(_){}
@@ -142,7 +142,7 @@ function snap(){const T=domTable(G);if(!T)return null;const o={};DOM_K.forEach(k
 let cashRev1915=null,share1915=null,winAt=null,lostAt=null;const yrS={sold:0,size:0};
 // 0.51, этап 2: мера «доля выручки, уходящая в развитие» — бюро, команда и пилоты, оснастка, дилеры, реклама и прирост завода за год
 const devA={dev:0,rev:0,rd:0,team:0,tool:0,capex:0,profit:0,tax:0};let pv0=0;
-const INFO=+process.env.INFO||0,accI={};   // INFO=3 — раз в три года: завод, качество и цена главной модели, суммы отчёта месяца
+const INFO=+process.env.INFO||0,accI={},accK={n:0,tr:0,ts:0,mo:0,ms:0,air:0,rev:0};   // INFO=3 — раз в три года: завод, качество и цена главной модели, суммы отчёта месяца
 const ENDY=+process.env.END||END_Y+1,SW=process.env.SWITCH?process.env.SWITCH.split(':'):null;
 for(let k=0;k<(END_Y-1895)*12+6&&G.y<ENDY;k++){
   let guard=0;while(G.pending.length&&guard++<50){const ev=G.pending[0];if(ev.choices[0][1]==='final'||ev.choices[0][1]==='restart')break;resolve(pickChoice(ev));}
@@ -158,6 +158,8 @@ for(let k=0;k<(END_Y-1895)*12+6&&G.y<ENDY;k++){
   if(INFO){const L=G.last||{};for(const k in L)if(typeof L[k]==='number')accI[k]=(accI[k]||0)+L[k];
     if(G.m===0&&G.y%INFO===0){const md=G.models.filter(m=>m.status==='prod'&&!m.racer).sort((a,b)=>b.lastSold-a.lastSold)[0];let Sq=0,pr=0,by='';if(md){const C=classCompare(md,G);Sq=C.S;pr=offerPrice(md,G.country,G)/(prefP(segOf(md),G.country,G)*payK(md));by=CHAR_K.filter(k=>C.W[k]).map(k=>k+' '+C.by[k].toFixed(2)).join(' ');}
       console.log('  ['+(G.y-1)+'] завод $'+(G.plantVal/1e6).toFixed(1)+'М мощн '+G.cap+' | качество '+Sq.toFixed(2)+' цена/класс '+pr.toFixed(2)+' | '+by+'\\n       за '+INFO+' г., $М: '+Object.keys(accI).filter(k=>Math.abs(accI[k])>=5e4).sort((a,b)=>Math.abs(accI[b])-Math.abs(accI[a])).slice(0,26).map(k=>k+' '+(accI[k]/1e6).toFixed(1)).join(' '));for(const k in accI)accI[k]=0;}}
+  if(process.env.K13){const L=G.last||{},mk=(L.mk||{})[G.country]||{},t=mk.segs&&mk.segs.truck;accK.n++;accK.tr+=t?t.you||0:0;accK.ts+=t?t.size||0:0;accK.mo+=mk.msold||0;accK.ms+=mk.msize||0;accK.air+=L.airP||0;accK.rev+=L.rev||0;
+    if(G.m===0){console.log('  [5.13] '+(G.y-1)+' грузовики '+Math.round(accK.tr)+' из '+Math.round(accK.ts)+' ('+(accK.ts?Math.round(accK.tr/accK.ts*1000)/10:0)+' %) · мото '+Math.round(accK.mo)+' из '+Math.round(accK.ms)+' ('+(accK.ms?Math.round(accK.mo/accK.ms*1000)/10:0)+' %) · авиа $'+Math.round(accK.air/1e6)+' млн · выручка $'+Math.round(accK.rev/1e6)+' млн');for(const k in accK)accK[k]=0;}}
   if(G.dom&&!winAt){winAt={y:G.dom.y,m:G.dom.m,ks:G.dom.ks||[G.dom.k]};if(!QUIET)console.log('*** ПОБЕДА',dstr(G),winAt.ks.join('+'),JSON.stringify(S));}
   if(G.domLost&&!lostAt){lostAt={y:G.domLost.y,n:G.domLost.n,ks:G.domLost.ks};if(!QUIET)console.log('*** победил соперник',dstr(G),JSON.stringify(lostAt));}
   if(G.m===0&&S){const L=G.last||{},rev12=(G.world&&G.world.my&&G.world.my.r12)||0;yrS.sold+=0;const hs=yrS.size>0?yrS.sold/yrS.size:0;yrS.sold=0;yrS.size=0;
