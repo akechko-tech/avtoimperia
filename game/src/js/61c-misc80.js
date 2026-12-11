@@ -40,3 +40,11 @@ ACT.anti80=function(d){const s=G;if((d.k==='split'||d.k==='settle')&&!confirmOnc
 
 // 6.2: заказы — кнопки (30r-orders80.js)
 ACT.ord80=function(d){const s=G;if(d.v==='drop'&&!confirmOnce('ord'+d.k,'Расторгнуть заказ? Неустойка — 10 % остатка, репутация −3.'))return;const m=ordDo80(s,+d.k,d.v);if(m){logTo80(s,m);toast(m);save();rerender();}};
+
+// 8.9: имя игрока и советы «Где вы сейчас» (30s-fame80.js)
+{const f0=ACT.startgame;if(f0)ACT.startgame=function(){let n='';try{const e=document.getElementById('pname80');n=e?String(e.value||'').trim().slice(0,28):'';if(n)localStorage.setItem('avt-player80',n);}catch(x){errQuiet(x);}const r=f0.apply(this,arguments);try{if(G&&n)G.player80=n;}catch(x){errQuiet(x);}return r;};}
+ACT.nowGo80=function(d){const s=G,T=NOW_TIP80[d.k];if(!T)return;const a=T[1];
+  if(a.startsWith('tab:')){tab=a.slice(4);render();window.scrollTo(0,0);return;}
+  if(a==='capAdd'){tab='plant';render();const e=subGo('fc-cap');if(e)e.scrollIntoView({block:'start'});return;}
+  if(a==='priceAll'){tab='models';render();const e=subGo('sec-priceq');if(e)e.scrollIntoView({block:'start'});return;}
+  if(a==='ad'){s.adPol80='max';adTick80(s);logTo80(s,`Реклама: максимальная — ${money(s.ad||0)} в месяц.`);save();tab='market';render();const e=subGo('fc-adc80');if(e)e.scrollIntoView({block:'start'});}};

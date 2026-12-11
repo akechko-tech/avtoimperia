@@ -86,5 +86,12 @@ require('./harness.js')(`{
    ordDo80(s,0,'ok');CK(s.orders[0].ok80,'«Принять»');const p0=s.orders[1].price;ordDo80(s,1,'up');CK(s.orders[1].ask80&&(s.orders[1].price===p0||s.orders[1].price>p0),'«Поднять цену» — один раз');
    ordDo80(s,0,'rush');CK(s.orders[0].rush80===1,'«Вперёд дилеров»');const c0=s.cash;ordDo80(s,1,'drop');CK(s.orders.length===1&&s.cash<c0,'«Отказать» у принятого — неустойка');
    md.stock=(md.stock||0)+500;const l0=s.orders[0].left;G=s;step();CK(s.orders.length===0||s.orders[0].left<l0-l0/6,'«Вперёд дилеров» сдаёт больше обычного графика: осталось '+(s.orders[0]?s.orders[0].left:0)+' из '+l0);}
+  // ================= 8.9. «Империя»: путь к победе, вызовы, имя, два места =================
+  {const s=load('honda-1971-04');const N=nowNear80(s),h=nowCard(s);CK(N.length===2&&/ближе всего к победе/.test(h)&&(h.match(/data-act="nowGo80"/g)||[]).length===2,'8.9: две ближайшие к победе категории — с советом и кнопкой ('+N.map(x=>x.k).join(',')+')');
+   const i1=h.indexOf('data-k="'+N[0].k+'"'),rows=[...h.matchAll(/data-act="nowRow" data-k="([a-z]+)"/g)].map(m=>m[1]);CK(rows[0]===N[0].k&&rows[1]===N[1].k,'эти две строки — наверху таблицы');
+   const O=typeof chalOffers==='function'?chalOffers(s):[];s.chalSeen80={};const T=adviceList(s).filter(t=>t.icon==='⚔️'&&/Новый вызов/.test(t.text));CK(!O.length||T.length>0&&T[0].btn==='Бросить вызов','новый вызов — делом в тот же месяц ('+O.length+' вызовов)');
+   s.player80='Алексей';let saved=null;const fl=fameList;try{const st={};global.localStorage=global.localStorage||{getItem:k=>st[k]||null,setItem:(k,v)=>{st[k]=v;}};}catch(e){}
+   s.over=true;s.fameSaved=0;const n0=s.pending.length;finalResults(s);const P=s.pending[n0];CK(P&&/Два места/.test(P.text)&&/среди ваших партий/.test(P.text),'итоги партии — два места');
+   const L=fameList();CK(L.some(e=>e.name==='Алексей'),'имя игрока — в «Зале славы»');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

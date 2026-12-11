@@ -241,7 +241,7 @@ function openNewGame(){
   openSheet(`<div class="row"><h2>Новая игра</h2>${G?X:'<button class="iconbtn" data-act="toMenu" aria-label="В главное меню">×</button>'}</div>
     ${dirs}${countries}${heroes}
     <p class="small muted" style="margin-top:10px">${goal}</p>
-    ${fields}
+    ${typeof pnameHTML80==='function'?pnameHTML80():''}${fields}
     <div class="label" style="margin-top:14px">Сложность</div>
     <div class="country" style="margin-top:6px">${Object.entries(DIFFS).map(([k,x])=>`<button class="chip ${d.diff===k?'on':''}" data-act="diff" data-v="${k}">${x.name}<small>${isRacer&&k==='kids'?'Соперники слабее, аварии мягче':x.desc}</small></button>`).join('')}</div>
     ${isRacer?'':`<p class="small muted" style="margin-top:10px">Соперники живые: двенадцать марок играют сами — цены, модели, заводы, экспорт, гонки, покупки — и стремятся к господству; остальные идут по истории.</p>`}
@@ -339,7 +339,7 @@ function openFinal(){
 function openFame(){
   const L=fameList();
   openSheet(`<div class="row"><h2>Зал славы</h2>${G?X:'<button class="iconbtn" data-act="toMenu" aria-label="Назад">×</button>'}</div>
-    ${L.length?`<table class="pl" style="margin-top:10px"><tr><th></th><th>Компания</th><th class="n">Очки</th></tr>${L.map((e,i)=>`<tr><td>${i+1}.</td><td>${esc(e.company)}<small>${esc(e.title)} · ${e.place}-е место · ${COUNTRIES[e.country]?COUNTRIES[e.country].name:''} · ${DIFFS[e.diff]?DIFFS[e.diff].name:''}${e.from&&e.year?` · ${e.from}–${e.year}`:''}${e.bankrupt?' · банкротство':''}</small></td><td class="n">${e.score}</td></tr>`).join('')}</table>`:'<p class="small muted" style="margin-top:10px">Здесь появятся ваши завершённые партии — с местом среди реальных компаний эпохи.</p>'}`);
+    ${L.length?`<table class="pl" style="margin-top:10px"><tr><th></th><th>Компания</th><th class="n">Очки</th></tr>${L.map((e,i)=>`<tr><td>${i+1}.</td><td>${esc(e.company)}${e.name?` · <b>${esc(e.name)}</b>`:''}<small>${esc(e.title)} · ${e.place}-е место · ${COUNTRIES[e.country]?COUNTRIES[e.country].name:''} · ${DIFFS[e.diff]?DIFFS[e.diff].name:''}${e.from&&e.year?` · ${e.from}–${e.year}`:''}${e.bankrupt?' · банкротство':''}</small></td><td class="n">${e.score}</td></tr>`).join('')}</table>`:'<p class="small muted" style="margin-top:10px">Здесь появятся ваши завершённые партии — с местом среди реальных компаний эпохи.</p>'}`);
 }
 
 // Рассказ об основателе: открывается нажатием на портрет
