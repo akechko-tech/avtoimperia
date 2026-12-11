@@ -18,7 +18,9 @@ const lat=/[A-Za-zÀ-ÿ]/;
 for(const id of ids){const D=window.REAL_TRACKS[id];if(!D)continue;
   console.log('== '+id+' — '+D.name+' ('+D.year+')');
   ok(SZ[id+'.js']<=300*1024,'размер '+Math.round(SZ[id+'.js']/1024)+' КБ ≤ 300 КБ');
-  const rcs=RACES.filter(r=>realIdOf(r)===id),rc=rcs[0];ok(!!rc,'гонки: '+[...new Set(rcs.map(r=>r.name))].join(', ')+' ('+rcs.map(r=>r.y).join(', ')+')');if(!rc)continue;
+  const rcs=RACES.filter(r=>realIdOf(r)===id),rc=rcs.find(r=>realData(r))||rcs[0];/* 0.80 (1.3.2, 44p-pass80ui.js): realData отдаёт карту, только если её круг сходится с кругом года по паспорту в пределах 10 % (Монца 1922: 10 км по паспорту против 5,75 км карты — там заезд идёт по обычному кругу нужной длины); проверяем гонку, у которой карта идёт в заезд */ok(!!rc,'гонки: '+[...new Set(rcs.map(r=>r.name))].join(', ')+' ('+rcs.map(r=>r.y).join(', ')+')');if(!rc)continue;
+  // 0.80: ни у одной гонки на этой карте круг по паспорту не сходится с картой (Монлери: 12,5 км карты против 2,5 км овала) — заезд идёт по обычному кругу, карта ждёт задания «Рельеф»; её данные проверены выше
+  if(!realData(rc)){console.log('   (0.80) карта не идёт в заезд: круг по паспорту расходится с картой больше чем на 10 %');continue;}
   // год: данные отмотаны к году первой гонки на этой трассе (или раньше)
   ok(D.era&&D.era.year<=rc.y&&D.year===D.era.year,'отмотка к году: '+(D.era&&D.era.year));
   ok((D.era.rail_years||[]).every(y=>y<=D.year),'железные дороги — построенные к '+D.year+' году'+(D.era.rail_years&&D.era.rail_years.length?' (самая новая — '+Math.max(...D.era.rail_years)+')':''));

@@ -28343,7 +28343,7 @@ function brandFc(md,s,p){const r=demandAll(s,{id:md.id,price:p}),cr=techLv(s,'cr
   const cx=act.map(m=>isMoto(m)?complexity(m)*motoCxK(s):complexity(m)),cap=capEff(s)*(1-milK),need=dem.reduce((a,d,i)=>a+(act[i].status==='sale'||banned(act[i])?0:d*cx[i]),0),kC=need>0?Math.min(1,cap/need):1;
   // 0.34: и выручка (для конторы), машины без мотоциклов (для её ставки), гарантия — чтобы считать прибыль после всех расходов
   let tot=0,self=null,oth=0,rev=0,cars=0,war=0;act.forEach((m,i)=>{const pp=m.id===md.id?p:m.price,sold=m.status==='sale'||banned(m)?Math.min(dem[i],Math.max(0,m.stock)):dem[i]*kC+Math.min(Math.max(0,m.stock)/4,dem[i]*(1-kC));
-    const uc=unitCost({...m,vol:Math.max(1,sold)},s),mg=pp*(1-dMargin(s))-uc,pr=sold*mg,rv=sold*pp*(1-dMargin(s));tot+=pr;rev+=rv;if(!isMoto(m))cars+=sold;war+=sold*defectRate(s)*pp*0.25*(typeof dvFail==='function'?dvFail(m):1);
+    /* 0.80: часы на машину в ходе месяца считаются по сглаженному выпуску модели на начало месяца (md.vol, 13-turn.js), а не по объёму этого месяца: пока выпуск растёт или падает, прогноз был на 3–5 % дешевле итога (штутгартская партия, econ34) */const uc=unitCost({...m,vol:m.vol>0?m.vol:Math.max(1,sold)},s),mg=pp*(1-dMargin(s))-uc,pr=sold*mg,rv=sold*pp*(1-dMargin(s));tot+=pr;rev+=rv;if(!isMoto(m))cars+=sold;war+=sold*defectRate(s)*pp*0.25*(typeof dvFail==='function'?dvFail(m):1);
     if(m.id===md.id)self={d:sold,want:wantM[i],uc,m:mg,pr,selfRev:rv};else oth+=sold;});
   const F=isMoto(md)?fcM:fcC;
   return Object.assign(self||{d:0,want:0,uc:0,m:0,pr:0,selfRev:0},{brand:tot,oth,rev,cars,war,lim:kC<0.98?'plant':Object.keys(r.by[md.id]||{}).some(c=>(F[c]??1)<0.98)?'dealers':''});}

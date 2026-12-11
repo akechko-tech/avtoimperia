@@ -20,9 +20,15 @@ ok(/слава авиатора \\+3/.test(sagaFxText({afame:3},G))&&/военн
 {newAirGame('fokker','de','','normal','');G.y=1919;G.m=9;sagaApply(G,{abroad:1});ok(G.air.abroad===1,'«Вывезти завод в Голландию»: сборка за границей, Версаль не остановит авиацех');}
 // главы приходят по порядку и вовремя у каждого героя; у своего авиатора в России — советские варианты
 for(const h of heroes.concat(['custom'])){newAirGame(h,h==='custom'?'ru':PIONEERS[h].c,'','normal','');const s=G,L=sagaList(s);let order=[],guard=0;
-  while(s.y<1960&&guard++<1000){   /* 0.60: главы идут до 1960 года */sagaCheck(s);const p=s.pending.find(x=>x.saga);if(p){order.push(p.saga);sagaAuto(s,p.saga);}s.m++;if(s.m>11){s.m=0;s.y++;}
+  while(s.y<1960&&guard++<1000){   /* 0.60: главы идут до 1960 года */
+    /* 0.80 (ТЗ 4.5, 25x-saga80-when.js): глава о военном заказе («mil») и о первом авиасостязании («airRace») приходит по делам фирмы, а не по календарю, и без них не приходит вовсе. Бот только листает месяцы, поэтому «получает» заказ армии и «участвует» в состязании в год такой главы */
+    L.forEach(c=>{if(c.y>0&&s.y>=c.y){const W=sagaWhen(c);if(W.includes('mil'))s.milTotal=1;if(W.includes('airRace')){s.air=s.air||{};s.air.ev=Object.assign({},s.air.ev,{bot:{}});}}});
+    sagaCheck(s);const p=s.pending.find(x=>x.saga);if(p){order.push(p.saga);sagaAuto(s,p.saga);}s.m++;if(s.m>11){s.m=0;s.y++;}
     if(h==='sikorsky'&&s.y===1918&&s.m===0&&!s.emig&&!s.soviet)s.emig={from:'ru',to:'us',y:1918,m:0};if(h==='custom'&&s.y===1918&&s.m===6&&!s.soviet)s.soviet={t:mi(s),sub:0};}
-  const want=L.map(c=>c.id).join(',');ok(order.join(',')===want,h+': все главы по порядку ('+order.length+' из '+L.length+')');
+  /* 0.80: ролик-погружение «clip80» идёт через очередь фильма, но главой не считается. Главы о деле фирмы (airSold, airMil, airRace, mil — по масштабу и событиям партии) могут прийти раньше соседей по списку, и порядок у них — по ходу партии, а не по списку (у Райта первая продажа раньше военного заказа); по порядку списка идут главы по календарю (год, первая машина, война, мир, 1929) */
+  const ch=order.filter(x=>x!=='clip80'),cal=id=>{const c=L.find(q=>q.id===id);return sagaWhen(c).every(w=>/^(start|finale|war|crisis|airWar|airPeace|t:[\d.]+|y:\d+)$/.test(w));};
+  const calGot=ch.filter(cal).join(','),calWant=L.map(c=>c.id).filter(cal).join(','),all=[...ch].sort().join(',')===L.map(c=>c.id).sort().join(',');
+  ok(all&&calGot===calWant,h+': все главы пришли по одному разу, календарные — по порядку ('+ch.length+' из '+L.length+')');
   if(h==='custom'){const v=sagaChapter(s,SAGA.air.find(c=>c.id==='air9'),false);ok(v.t==='Великий перелом','свой авиатор остался в Советской России — 1929 год: «'+v.t+'»');}}
 {newAirGame('sikorsky','ru','','normal','');G.y=1923;G.m=6;G.emig={from:'ru',to:'fr',y:1918,m:1};const c=sagaChapter(G,SAGA.sikorsky.find(c=>c.id==='si7'),false);ok(c.t==='На чужбине','Сикорский уехал во Францию — не Лонг-Айленд, а «'+c.t+'»');
   G.emig.to='us';G.saga.var={};const c2=sagaChapter(G,SAGA.sikorsky.find(c=>c.id==='si7'),false);ok(c2.t==='Ферма на Лонг-Айленде','Сикорский в Америке — «'+c2.t+'»');}
