@@ -30,3 +30,17 @@
 
 Герои — все из `heroes.tsv`, у которых была марка машин, мотоциклов или самолётов. Порядок: ford, honda, toyoda, durant, citroen, renault, agnelli, benz, austin, morris (если есть), porsche (если есть),
 ferrari, lamborghini, harley, hendee, tata, chung, rao — затем остальные по списку. Сохраняй после каждого героя.
+
+## Продолжение (11 декабря, 06:50 UTC)
+
+Первый помощник сделал 16 героев: ford, honda, toyoda, durant, citroen, renault, agnelli, austin, benz, ferrari, lamborghini, harley, hendee, tata, chung, rao
+(`hero-branches.jsonl` — 152 строки, `hero-models.jsonl` — 130). Прочти по два-три примера строк, чтобы держать ту же схему. Остальные герои поделены на три части;
+каждая пишет в свои файлы `hero-branches-<часть>.jsonl` и `hero-models-<часть>.jsonl` (часть — B, C или D, названа в запуске), «не найдено» — в `not-found-hero.tsv` (дописывать).
+
+- **B** (США, Германия, Британия, Франция): olds, packard, leland (Cadillac, Lincoln), dodge, nash, chrysler, opel, maybach (Daimler, Mercedes), horch (Horch, Audi), wanderer, morris, rolls, lanchester, peugeot, bugatti, dedion.
+- **C** (Италия, Швеция, Чехословакия, Япония, Россия, мотоциклы): merosi (Alfa Romeo), bianchi, volvo, erikson (Scania-Vabis), laurin (Laurin & Klement, Škoda), ledwinka (Tatra), janecek (Jawa), hashimoto (DAT, Datsun, Nissan),
+  bettmann (Triumph), meller (Дукс), frese (Фрезе), ryabush (АМО), а также пробелы у hendee (Indian: модели 1930–1953 и заграничные отделения) и harley (Aermacchi).
+- **D** (авиация и гонщики): bleriot, farman, voisin, wright, curtiss, fokker, junkers, sopwith (Sopwith, Hawker), dehav (de Havilland), caproni, sikorsky, gakkel, grigorovich — у них «модели» — самолёты
+  (class: "aircraft", мотор — л. с., скорость, тираж), «отделения» — заводы и лицензии за границей; затем r_lancia (Lancia), r_chevrolet (Chevrolet, Frontenac), r_rickenbacker (Rickenbacker), r_maserati (Maserati).
+
+На героя — 3–12 главных моделей и все заграничные отделения, какие найдутся за два-три запроса; не застревай. Сохраняй после каждого героя.
