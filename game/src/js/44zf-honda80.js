@@ -3,9 +3,11 @@
    та же строка — в HERO_START.honda.lead). П. 8 — Такэо Фудзисава: познакомились в августе 1949 года, в фирму пришёл в октябре
    1949 года, ведёт сбыт и деньги; в 1952 году к мотору Cub F разослал письма примерно 50 000 велосипедных лавок, и Cub F
    продавали около 15 000 лавок (история Honda). В игре: событие октября 1949 года и, если Фудзисава в фирме, — сбыт через
-   велосипедные лавки в 1952 году: дилеров в Японии — до половины предела страны. */
+   велосипедные лавки в 1952 году. П. 4 — стартовые технологии мотоциклетного героя по году (startTech): дилеров в Японии — до половины предела страны. */
 HERO_START.honda.wk=34;
-{const f0=newMotoGame;newMotoGame=function(pioneer){const r=f0.apply(this,arguments);try{const HS=HERO_START[pioneer],s=G;if(HS&&HS.wk&&s&&s.y===HS.y)s.workers=Math.max(s.workers||0,HS.wk);}catch(e){errQuiet(e);}return r;};}
+{const f0=newMotoGame;newMotoGame=function(pioneer){const r=f0.apply(this,arguments);try{const HS=HERO_START[pioneer],s=G;if(HS&&HS.wk&&s&&s.y===HS.y)s.workers=Math.max(s.workers||0,HS.wk);
+    // п. 4: мотоциклетный герой после 1895 года — не «завод с нуля»: что в его время стало обычным (станки, электричество, контроль), уже есть
+    if(HS&&s&&HS.y>1900&&!Object.keys(s.tech||{}).length&&typeof startTech==='function')startTech(s,s.y,false);}catch(e){errQuiet(e);}return r;};}
 WORLD.push({id:'fuji49',y:1949,m:9,pk:'honda',req:s=>!s.brandRef&&!s.over,title:'Фудзисава — в «Хонде»',deck:'Октябрь 1949 года: торговец лесом берёт на себя сбыт и деньги',
   text:'Соитиро Хонда познакомился с Такэо Фудзисавой в августе. Уговор простой: Хонда строит машины, Фудзисава продаёт их и ведёт деньги фирмы.',
   mean:'С Фудзисавой сбыт пойдёт через тех, кто уже продаёт велосипеды по всей стране.',
