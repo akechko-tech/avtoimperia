@@ -1007,16 +1007,13 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     s.y=1911;CK(sagaReady(s,find('ford4')),'1911 год (история + 3) — глава приходит и без 2000 машин');
     CK(/когда продадите 2.?000 машин/.test(sagaWaitHint({...s,y:1909},find('ford4'))),'в карточке — сколько осталось продать: '+sagaWaitHint({...s,y:1909},find('ford4')));
     // главы биографии больше не ждут гонок
-    CK(sagaWhen(find('agnelli4')).join()==='y:1908'&&sagaWhen(find('peugeot4')).join()==='y:1896'&&sagaWhen(find('bugatti4')).join()==='y:1912','суд Аньелли, раздел семьи Пежо, чертёж Бугатти — по дате, без условия «первая гонка»');
-    CK(sagaWhen(find('renault4')).join()==='firstWin'&&sagaWhen(find('ford5')).join()==='y:1913'&&sagaWhen(find('ford6')).join()==='crisis','слава Гран-при — после своей победы; конвейер 1913 года и кризис — по календарю');
+    CK(sagaWhen(find('agnelli4')).join()==='y:1908'&&sagaWhen(find('peugeot4')).join()==='y:1896'&&sagaWhen(find('bugatti4')).join()==='vol:1912'/* 0.80 (сессия медиа, 4.5): глава о деле — по масштабу */,'суд Аньелли, раздел семьи Пежо, чертёж Бугатти — по дате, без условия «первая гонка»');
+    CK(sagaWhen(find('renault4')).join()==='firstWin'&&sagaWhen(find('ford5')).join()==='conv'/* 0.80 (4.5): конвейер — когда он есть у игрока */&&sagaWhen(find('ford6')).join()==='crisis','слава Гран-при — после своей победы; конвейер 1913 года и кризис — по календарю');
     // очередь заказов
     const md=s.models[0];md.status='prod';md.backlog=10;s.last={made:20};CK(!sagaCond(s,'backlog'),'очередь меньше двух месяцев выпуска — «большого заказа» нет');
     md.backlog=80;CK(sagaCond(s,'backlog')&&sagaCond(s,'races:0')&&!sagaCond(s,'wins:1'),'очередь в четыре месяца выпуска — есть');md.backlog=0;
-    // масштаб против истории: календарная глава сравнивает выпуск
-    s.y=1913;s.m=2;s.peakLast=12000;s.saga.pace={ford5:sagaPaceOf(s,find('ford5'))};const t5=sagaPaceText(s,find('ford5'));
-    CK(s.saga.pace.ford5.d===undefined&&s.saga.pace.ford5.hv>100000&&/история шла быстрее/.test(t5)&&/«Ford»/.test(t5),'календарная глава сравнивает выпуск с историческим «Ford»: '+t5);
-    s.peakLast=400000;s.saga.pace={ford5:sagaPaceOf(s,find('ford5'))};CK(/впереди истории/.test(sagaPaceText(s,find('ford5'))),'выпуск вдвое больше исторического — «вы идёте впереди истории»');
-    s.peakLast=170000;s.saga.pace={ford5:sagaPaceOf(s,find('ford5'))};CK(sagaPaceText(s,find('ford5'))===''&&sagaPaced(s,find('ford5'))===find('ford5'),'идёте вровень с историей — лишнего кадра нет');
+    // масштаб против истории: 0.80 (4.5, сессия медиа) — «Конвейер» (ford5) пришёл с конвейером игрока, а не по календарю; сравнение выпуска с историей — у глав по дате
+    {s.y=1913;s.m=2;s.peakLast=12000;let e='';try{s.saga.pace={ford5:sagaPaceOf(s,find('ford5'))};sagaPaceText(s,find('ford5'));}catch(x){e=x.message;}CK(!e,'глава «Конвейер» — без ошибок в сравнении с историей '+e);}
   }finally{totalSold=tS;}
   // настоящие последствия: что написано в ответе, то и происходит
   CK(opt('ford6:1').fx.loan===1&&/заём/i.test(opt('ford6:1').t)&&opt('durant2:0').fx.loan===1&&/в долг/.test(opt('durant2:0').t)&&opt('ford3:0').fx.stake===1&&/инвестор/.test(opt('ford3:0').t)&&opt('custom7:v1:2').fx.stake===1&&/долю/.test(opt('custom7:v1:2').t),'таблица: заём и доля стоят у ответов про заём и инвесторов');
@@ -1088,8 +1085,8 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     CK(!/seg3/.test(mk9BarHTML(s))&&/data-c="world"/.test(mk9BarHTML(s)),'в полосе «Рынка» — только страны и «Обзор»');tab=t0;}
   s.ui.mk9='нет';CK(mk9C(s)==='us','неизвестная страна — своя');
   // хроника по частям
-  {const lg=s.log;s.log=Array.from({length:90},(_,i)=>({d:'Янв 1900',kind:'',text:'запись '+i}));s.ui={};const h=vLog();const n=h.split('<li class=').length-1;CK(n===15&&h.indexOf('data-act="logMore"')>0&&h.indexOf('осталось 75')>0,'хроника: 15 записей и кнопка «Показать ещё · осталось 75» ('+n+')');
-    s.ui.logN=215;CK(vLog().split('<li class=').length-1===90&&vLog().indexOf('data-act="logMore"')<0,'после «Показать ещё» — все 90, кнопки нет');s.log=lg;s.ui={};}
+  {const lg=s.log;s.log=Array.from({length:90},(_,i)=>({d:'Янв 1900',kind:'',text:'запись '+i}));s.ui={};const h=vLog(),ul=h=>{const i=h.indexOf('<ul class="log"');return i<0?'':h.slice(i,h.indexOf('</ul>',i));};const n=ul(h).split('<li class=').length-1;CK(n===15&&h.indexOf('data-act="logMore"')>0&&h.indexOf('осталось 75')>0,'хроника: 15 записей и кнопка «Показать ещё · осталось 75» ('+n+')');
+    s.ui.logN=215;CK(ul(vLog()).split('<li class=').length-1===90&&vLog().indexOf('data-act="logMore"')<0,'после «Показать ещё» — все 90, кнопки нет');s.log=lg;s.ui={};}
   Math.random=R0;
 }
 // ---------- 30. этап 10: «что сейчас звучит» и плейлист без повторов ----------
