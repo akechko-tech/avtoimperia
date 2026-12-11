@@ -11,6 +11,7 @@ function showMainMenu(){
     <div class="stack menu-btns">
       ${cont?`<button class="btn primary block" data-act="continue"><b>Продолжить</b><small>${esc(cont.company)} · ${MONTHS[cont.m]} ${cont.y}${cont.over?' · итоги':''}</small></button>`:''}
       <button class="btn ${cont?'':'primary'} block" data-act="newgame">Новая игра</button>
+      <button class="btn block" data-act="legOpen">Легендарные сценарии</button>
       <div class="menu-sec"><button class="btn block" data-act="loadOpen">Загрузить</button>
       ${cont?'<button class="btn block" data-act="slotCode" data-k="auto">Код последней партии</button>':''}
       <button class="btn block" data-act="scenOpen">Тестовые сценарии</button>
