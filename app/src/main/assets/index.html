@@ -5958,6 +5958,18 @@ Object.assign(MINI_SH,{jp:{1955:0,1965:0.16,1967:0.2385,1970:0.3145,1975:0.0597,
 BODIES.push({id:'b92',name:'Грузовик 4 т',y:1947,q:31,c:560,kg:1900,cd:2.4,cg:1.0,cx:1.5,truck:true,seats:2,pay:4,comf:1.05,
   note:'Как ЗИС-150 (1947) и его копия «Цзефан» CA10 (1956): четыре тонны, цельнометаллическая кабина, рама из швеллера'});
 
+/* 0.80, блок 5 (8.23 п. 2): Honda Dream D (август 1949 года) — своя конструкция, а не DKW RT 125 1939 года.
+   Honda Collection Hall (apps.mobilityland.co.jp/hch, экспонат 378): двухтактный одноцилиндровый с золотниковым впуском, 98 см³,
+   3 л.с. при 5 000 об/мин, 50 км/ч, сухой вес 80 кг, рама — штампованный стальной швеллер (у всех японских мотоциклов — трубы);
+   коробка — двухступенчатая полуавтоматическая: сцепление — в педали передач, первая на мотоцикле (en.wikipedia, Honda D-Type).
+   Числа игры (качество, цена, вес узла) — продолжение рядов каталога (оценка). */
+ENGINES.push({id:'me49',name:'Двухтактный 98 см³, 3 л.с. (Honda Dream D)',y:1949,hp:3,q:5,c:22,kg:15,rel:0.86,fuel:0.07,cx:0.28,cyl:1,moto:1,
+  note:'Honda Dream D (1949): первый мотор Хонды целиком своей конструкции — 98 см³, 3 л.с. при 5 000 об/мин.'});
+GEARBOX.push({id:'mt49',name:'Две передачи, сцепление в педали (Honda Dream D)',y:1949,q:4,c:24,kg:9,eff:0.9,ease:1.12,relK:0.96,cx:0.5,moto:1,
+  note:'Honda Dream D (1949): рычага сцепления нет — педаль передач выжимает его сама; педаль держат ногой, иначе — нейтраль.'});
+CHASSIS.push({id:'mf49',name:'Рама из штампованного швеллера (Honda Dream D)',y:1949,max:8,q:7,c:22,kg:30,ride:1.05,wb:1.26,cx:0.42,moto:1,
+  note:'Honda Dream D (1949): рама из штампованной стали — меньше сварки и одинаковая от машины к машине; не ломалась на плохих дорогах, как трубчатые.'});
+
 /* ================= MODEL ================= */
 let G=null,tab='plant',draft=null,auto=null;
 const T=s=>(s.y-1895)+s.m/12;
@@ -19481,6 +19493,7 @@ const PART_WIKI={
   me12:['','Harley-Davidson Knucklehead engine'],me13:['','Triumph Speed Twin'],me14:['','DKW RT 125'],me15:['Vespa','Vespa'],
   me16:['','Vincent Black Shadow'],me17:['Honda Super Cub','Honda Super Cub'],me18:['','Triumph Bonneville'],mt6:['','Velocette KTT'],mt7:['Honda Super Cub','Honda Super Cub'],
   mf7:['','Motorcycle fork'],mf8:['','Swingarm'],mf9:['','Vincent Motorcycles'],mf10:['Vespa','Vespa'],mf11:['','Featherbed frame'],mb4:['Мотороллер','Scooter (motorcycle)'],mb7:['Мопед','Moped'],me26:['Мопед','Moped'],
+  me49:['','Honda D-Type'],mt49:['','Honda D-Type'],mf49:['','Honda D-Type'],/* 0.80 (8.23 п. 2): Dream D */
   /* 0.80 (блок 5, 8.29, 8.44): новые детали мотороллера и грузовика 4 т */me27:['Honda Juno','Honda Juno'],mt9v:['Вариатор','Continuously variable transmission'],mw4:['Мотороллер','Scooter (motorcycle)'],b92:['Грузовой автомобиль','Truck'],
   // технологии завода (TECH) и новинки оснащения (EQ)
   'tech:tools':['Металлорежущий станок','Machine tool'],'tech:elec':['Электрификация','Electrification'],'tech:parts':['Взаимозаменяемость','Interchangeable parts'],'tech:line':['Конвейерное производство','Assembly line'],
@@ -39772,7 +39785,9 @@ function parkTrack80(rc){return !!rc&&(rc.track==='monza'||/^monza/.test(rc.id||
 HERO_START.honda.wk=34;
 {const f0=newMotoGame;newMotoGame=function(pioneer){const r=f0.apply(this,arguments);try{const HS=HERO_START[pioneer],s=G;if(HS&&HS.wk&&s&&s.y===HS.y)s.workers=Math.max(s.workers||0,HS.wk);
     // п. 4: мотоциклетный герой после 1895 года — не «завод с нуля»: что в его время стало обычным (станки, электричество, контроль), уже есть
-    if(HS&&s&&HS.y>1900&&!Object.keys(s.tech||{}).length&&typeof startTech==='function')startTech(s,s.y,false);}catch(e){errQuiet(e);}return r;};}
+    if(HS&&s&&HS.y>1900&&!Object.keys(s.tech||{}).length&&typeof startTech==='function')startTech(s,s.y,false);
+    // п. 2: первая модель Хонды 1949 года — Dream D своей конструкции (03m3-dream80.js)
+    if(pioneer==='honda'&&s&&s.y===1949&&s.models&&s.models[0]){const md=s.models[0];md.e='me49';md.g='mt49';md.c='mf49';if(/^Мото 1$/.test(md.name))md.name='Dream D';}}catch(e){errQuiet(e);}return r;};}
 WORLD.push({id:'fuji49',y:1949,m:9,pk:'honda',req:s=>!s.brandRef&&!s.over,title:'Фудзисава — в «Хонде»',deck:'Октябрь 1949 года: торговец лесом берёт на себя сбыт и деньги',
   text:'Соитиро Хонда познакомился с Такэо Фудзисавой в августе. Уговор простой: Хонда строит машины, Фудзисава продаёт их и ведёт деньги фирмы.',
   mean:'С Фудзисавой сбыт пойдёт через тех, кто уже продаёт велосипеды по всей стране.',

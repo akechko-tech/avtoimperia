@@ -7,7 +7,9 @@
 HERO_START.honda.wk=34;
 {const f0=newMotoGame;newMotoGame=function(pioneer){const r=f0.apply(this,arguments);try{const HS=HERO_START[pioneer],s=G;if(HS&&HS.wk&&s&&s.y===HS.y)s.workers=Math.max(s.workers||0,HS.wk);
     // п. 4: мотоциклетный герой после 1895 года — не «завод с нуля»: что в его время стало обычным (станки, электричество, контроль), уже есть
-    if(HS&&s&&HS.y>1900&&!Object.keys(s.tech||{}).length&&typeof startTech==='function')startTech(s,s.y,false);}catch(e){errQuiet(e);}return r;};}
+    if(HS&&s&&HS.y>1900&&!Object.keys(s.tech||{}).length&&typeof startTech==='function')startTech(s,s.y,false);
+    // п. 2: первая модель Хонды 1949 года — Dream D своей конструкции (03m3-dream80.js)
+    if(pioneer==='honda'&&s&&s.y===1949&&s.models&&s.models[0]){const md=s.models[0];md.e='me49';md.g='mt49';md.c='mf49';if(/^Мото 1$/.test(md.name))md.name='Dream D';}}catch(e){errQuiet(e);}return r;};}
 WORLD.push({id:'fuji49',y:1949,m:9,pk:'honda',req:s=>!s.brandRef&&!s.over,title:'Фудзисава — в «Хонде»',deck:'Октябрь 1949 года: торговец лесом берёт на себя сбыт и деньги',
   text:'Соитиро Хонда познакомился с Такэо Фудзисавой в августе. Уговор простой: Хонда строит машины, Фудзисава продаёт их и ведёт деньги фирмы.',
   mean:'С Фудзисавой сбыт пойдёт через тех, кто уже продаёт велосипеды по всей стране.',
