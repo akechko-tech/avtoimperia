@@ -76,3 +76,5 @@ ACT.lot80=function(d){const s=G;let ok=false;if(d.v==='buy')ok=lotBuy80(s,+d.n);
 ACT.season80=function(d){const s=G;if(seasonJoin80(s,+d.v)){save();render();}flushToasts();};
 ACT.mr80=function(d){const s=G;if(mrJoin80(s,d.k,d.v)){save();render();}flushToasts();};
 ACT.spon80=function(d){const s=G;if(sponAct80(s,d.v)){save();render();}flushToasts();};
+ACT.rdeal80=function(d){const s=G;if(rdealAct80(s,d.v)){save();render();}flushToasts();};
+ACT.priv80=function(){const s=G;if(privJoin80(s)){save();render();}flushToasts();};

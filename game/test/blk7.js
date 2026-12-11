@@ -58,5 +58,10 @@ require('./harness.js')(`{
   s=migrate(__S.read('honda-1971-04'));G=s;s.rdept=Math.max(1,s.rdept||0);for(let i=0;i<20;i++)s.raceLog.push({y:s.y,place:1,name:'т'});s.m=0;s.spon80=null;sponTick80(s);
   CK(s.sponOff80&&s.sponOff80.sum>0,'в январе приходит предложение спонсора');{const c0=s.cash;sponAct80(s,'ok');s.m=1;sponTick80(s);CK(s.spon80&&s.cash>c0,'подписали — деньги каждый месяц');}
   s.y=1960;s.country='fr';CK(!sponOpen80(s),'до 1968 года вне США спонсоров нет');
+  // 8.7: продажа машины, отступные, частник
+  CK(rcarPrice80(G,1954)>10000&&rcarPrice80(G,1971)>rcarPrice80(G,1954),'цена гоночной машины для частника — по годам (250F 1954, 917K 1971)');
+  s=migrate(__S.read('honda-1971-04'));G=s;s.rdept=Math.max(1,s.rdept||0);s.rdeal80={k:'car',who:'Rob Walker Racing',price:50000,t:mi(s)};{const c0=s.cash,h0=raceHeat(s);rdealAct80(s,'ok');CK(s.cash===c0+50000&&raceHeat(s)>h0,'продали машину — деньги, а соперники быстрее');}
+  {const c0=s.cash;CK(privJoin80(s)&&s.cash<c0&&s.priv80.y===s.y,'машины частнику на сезон — за деньги');}
+  CK(/Сделки команды/.test(rdealCard80(s)),'в «Команде» — карточка сделок');
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
