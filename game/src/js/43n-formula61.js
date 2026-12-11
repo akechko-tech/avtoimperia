@@ -34,7 +34,7 @@ function formulaLv(s,y){const c=formulaCar(s,y);return c?Math.min(FORM_LV_MAX,c.
 function formulaName(s,F){return `${s.company} ${F.y>=1947?'F':'GP'}-${String(F.y).slice(2)}`;}
 // 0.80 (8.47): имя машины в заявке и в итогах — формульная машина фирмы, а не серийная модель, от которой взяты узлы
 function entryLabel(s,rc,e,md){md=md||e.md;try{if(e&&e.prep===3&&md&&!isMoto(md)&&formulaCar(s,rc.y)){const F=formulaAt(rc.y);if(F)return formulaName(s,F);}}catch(err){errQuiet(err);}return md?md.name:'';}
-function formulaDonors(s){return s.models.filter(m=>!isMoto(m)&&!isTruck(m)&&(m.status==='prod'||m.status==='sale'));}
+function formulaDonors(s){return s.models.filter(m=>!isMoto(m)&&!isTruck(m)&&(m.status==='prod'||m.status==='sale')&&!(typeof milOnly==='function'&&milOnly(m))&&!['jeep','offroad','minibus','tractor','van','staff'].includes(bodyKind(byId(BODIES,m.b))));}   // 0.80 (8.47, п. 1): донор — только легковая машина: джип, грузовик и военная техника донорами не бывают
 // модель-донор: выбранная игроком или та, с чьими узлами формульная машина быстрее
 function formulaDonor(s,y){const c=formulaCar(s,y),L=formulaDonors(s);if(!L.length)return null;const pick=c&&c.base!=null&&L.find(m=>m.id===c.base);if(pick)return pick;
   return L.map(m=>[m,carStats(m,3,y||s.y).vmax]).sort((a,b)=>b[1]-a[1])[0][0];}

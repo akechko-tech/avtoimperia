@@ -89,5 +89,7 @@ require('./harness.js')(`{
    CK(has('Brabham',1966,'Денни Халм')&&!has('McLaren',1966,'Денни Халм'),'1966: Халм — в Brabham, а не в McLaren');
    CK(has('Cooper',1966,'Йохен Риндт')&&!has('Brabham',1966,'Йохен Риндт'),'1966: Риндт — в Cooper');
    CK(has('BRM',1966,'Грэм Хилл')&&!has('Lotus',1966,'Грэм Хилл'),'1966: Хилл — в BRM');}
+  // 8.47, п. 1: донор формульной машины — только легковая
+  {const s3=migrate(__S.read('toyoda-1961-06'));G=s3;const D=formulaDonors(s3);CK(D.length>0&&D.every(m=>!milOnly(m)&&!['jeep','offroad'].includes(bodyKind(byId(BODIES,m.b)))),'Тоёда 1961: донор формульной машины — только легковые ('+D.map(m=>m.name).join(', ')+')');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
