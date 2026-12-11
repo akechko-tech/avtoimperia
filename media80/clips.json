@@ -691,5 +691,75 @@
   "page": "https://commons.wikimedia.org/wiki/File:Thumari_By_Gauhar_Jaan_Recorded_in_1905.ogg",
   "d": 215.7,
   "size": 1772686
+ },
+ "m80_in_tor": {
+  "key": "[\"File:Tor apon jone chharbe tore (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 204, 0, 0, \"v3\"]",
+  "title": "File:Tor apon jone chharbe tore (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tor_apon_jone_chharbe_tore_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 204,
+  "size": 2494634
+ },
+ "m80_in_pran": {
+  "key": "[\"File:Pran chai chokkhu na chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 101, 0, 0, \"v3\"]",
+  "title": "File:Pran chai chokkhu na chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pran_chai_chokkhu_na_chay_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 100.2,
+  "size": 1224090
+ },
+ "m80_in_hridoy": {
+  "key": "[\"File:Hridoy amar prokash holo (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 195, 0, 0, \"v3\"]",
+  "title": "File:Hridoy amar prokash holo (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hridoy_amar_prokash_holo_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 194.2,
+  "size": 2373099
+ },
+ "m80_kr_jindo": {
+  "key": "[\"File:Jindo Arirang.wav\", 0, 93, 0, 0, \"v3\"]",
+  "title": "File:Jindo Arirang.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Jindo_Arirang.wav",
+  "d": 92.2,
+  "size": 1129524
+ },
+ "m80_kr_doraji": {
+  "key": "[\"File:Doraji Taryeong.wav\", 0, 102, 0, 0, \"v3\"]",
+  "title": "File:Doraji Taryeong.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Doraji_Taryeong.wav",
+  "d": 101.5,
+  "size": 1245579
+ },
+ "m80_kr_gunbam": {
+  "key": "[\"File:Gunbam Taryeong.wav\", 0, 61, 0, 0, \"v3\"]",
+  "title": "File:Gunbam Taryeong.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Gunbam_Taryeong.wav",
+  "d": 60.3,
+  "size": 741327
+ },
+ "m80_ru_vorot": {
+  "key": "[\"File:Kak u nashix u vorot.ogg\", 0, 121, 0, 0, \"v3\"]",
+  "title": "File:Kak u nashix u vorot.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kak_u_nashix_u_vorot.ogg",
+  "d": 120.9,
+  "size": 1480672
+ },
+ "m80_it_luna": {
+  "key": "[\"File:ICBSA Anonimo - La luna chiena.ogg\", 0, 176, 1, 0, \"v3\"]",
+  "title": "File:ICBSA Anonimo - La luna chiena.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:ICBSA_Anonimo_-_La_luna_chiena.ogg",
+  "d": 175.9,
+  "size": 1447481
+ },
+ "m80_uk_naughty": {
+  "key": "[\"File:Hold your hand out, naughty boy.mp3\", 0, 240, 1, 0, \"v3\"]",
+  "title": "File:Hold your hand out, naughty boy.mp3",
+  "page": "https://commons.wikimedia.org/wiki/File:Hold_your_hand_out,_naughty_boy.mp3",
+  "d": 240,
+  "size": 1975694
+ },
+ "m80_ru_kolokolchiki": {
+  "key": "[\"File:Steinberg Kolokolciki-Bubenciki Dulkevitch (1914).ogg\", 0, 190, 1, 0, \"v3\"]",
+  "title": "File:Steinberg Kolokolciki-Bubenciki Dulkevitch (1914).ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Steinberg_Kolokolciki-Bubenciki_Dulkevitch_(1914).ogg",
+  "d": 189.0,
+  "size": 1553137
  }
 }
