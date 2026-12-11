@@ -9,3 +9,9 @@ Object.assign(SCN_ST_NAME,{multi:PASS_ST80.multi,mass:PASS_ST80.mass});
       return passHTML80(rc)+h;}catch(e){errQuiet(e);return h;}};}
 // 1.3.2 (часть): у кольца без настоящей карты круг — длины этого года по паспорту (до 15 км — целиком), а не «сколько влезет в заезд»
 {const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{const P=pass80(rc);if(c&&P&&P.lap&&c.closed&&!c.real&&!c.realLap&&!rc.recLen&&!rc.laps&&P.lap<=15&&P.lap>=0.8)c.realLap=Math.round(P.lap*1000);}catch(e){errQuiet(e);}return c;};}
+/* 8.12: переезд — только где он мог быть: на дорогах дорожных гонок, марафонов и ралли, и не в каждой гонке. На кольцах, овалах,
+   автодромах и в гонках на выносливость — никогда (и у настоящих карт: рельсы на них — с сегодняшних улиц). Паспорта поля «переезд»
+   пока не знают — у дорожной гонки он бывает примерно в каждой третьей (оценка; на проверку автору). Дуэль с экспрессом — как была. */
+function railOk80(rc,cfg,real){if(!rc)return true;if(rc.dx==='train')return true;const P=pass80(rc),f=P&&P.f;
+  if((cfg&&(cfg.closed||cfg.oval))||['circuit','oval','endurance','hill','sprint'].includes(rc.t)||['circuit','endurance','oval','hillclimb','sprint','record'].includes(f))return false;
+  if(real)return true;return (hashStr('rail80|'+rc.key)%3)===0;}

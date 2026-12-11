@@ -143,7 +143,7 @@ function realPlan(trk){const R=trk.real,D=R.d,S=trk.segT,list=trk.seg,n=trk.n,a=
   (D.bridges||[]).forEach(b=>{const i=map(b.i);if(!inW(i)||i<6||i>n-6)return;const span=Math.max(9,Math.min(24,(b.i1-b.i0+2)));const nm=b.name&&b.name!=='—'?b.name:'';
     put(RSEG.bridge,i-span,i+span,{cap:nm?`Мост через реку ${nm}`:'Мост через реку',alt:34,w:3});for(let q=i-span;q<=i+span;q++)if(inW(q))trk.bridge[q]=1;
     trk.rivers.push({i,w:14+rnd()*10,d:4.5+rnd()*2,ph:rnd()*6.28,name:nm||'реку'});});
-  (D.rails||[]).forEach(r=>{const i=map(r.i);if(!inW(i)||i<8||i>n-8)return;put(RSEG.rail,i-6,i+6,{cap:r.name?`Переезд: ${r.name}`:'Железнодорожный переезд: смотрите на шлагбаум',alt:26,w:2});trk.rails.push({i,ang:clamp(r.ang||0,-0.6,0.6)});});
+  (typeof railOk80!=='function'||railOk80(trk.rc,trk.cfg,1)?(D.rails||[]):[]).forEach(r=>{const i=map(r.i);if(!inW(i)||i<8||i>n-8)return;put(RSEG.rail,i-6,i+6,{cap:r.name?`Переезд: ${r.name}`:'Железнодорожный переезд: смотрите на шлагбаум',alt:26,w:2});trk.rails.push({i,ang:clamp(r.ang||0,-0.6,0.6)});});
   (D.coast||[]).forEach(c=>{const i0=map(c.i0),i1=map(c.i1);if(i1<0||i0>=n)return;put(RSEG.coast,Math.max(0,i0),Math.min(n-1,i1),{cap:'Дорога вдоль моря',alt:40,w:4,side:c.side});trk.coast.push({i0:Math.max(0,i0),i1:Math.min(n-1,i1),side:c.side,sea:-R.dy-1.2});});
   // серпантин из данных (два крутых поворота и уклон) — горный, со скалой и обрывом, только среди гор (перепад рельефа вокруг ≥ 60 м, Мадоние);
   // в мягких холмах (Сарта) это просто подъём или спуск с поворотами — без скал и тумб

@@ -251,7 +251,9 @@ function r3dTrainMesh(y){const C=G3.cache,key='train'+(y<1905?0:1);if(C[key])ret
 function r3dTrainTick(dt){const T=R3.T;if(!T.rails||!T.rails.length)return;const F=R.follow;
   T.rails.forEach(rl=>{if(rl.duel)return;const st=rl.st||(rl.st={state:0,s:0,v:17});
     const dist=(rl.i-F.idx)*T.step*(T.closed?1:1);
-    if(st.state===0&&R.t>0&&dist>180&&dist<420){const vc=Math.max(14,F.vx),tc=dist/vc,Lt=48;if(tc>7){st.state=1;st.dir=Math.random()<0.5?1:-1;st.s=-st.dir*(T.W+Lt+st.v*(tc-3.5)-Lt);st.whistle=0;}}
+    /* 0.80 (ТЗ 8.12): поезд идёт по своему расписанию, а не подгадан под игрока — один раз за гонку, в случайную минуту заезда */
+    if(st.state===0&&st.at===undefined){const est=Math.max(60,(T.n*T.step*Math.max(1,(T.cfg&&T.cfg.laps)||1))/22);st.at=20+Math.random()*est*0.8;}
+    if(st.state===0&&R.t>=st.at){const Lt=48;st.state=1;st.dir=Math.random()<0.5?1:-1;st.s=-st.dir*(T.W+Lt+st.v*14);st.whistle=0;}
     if(st.state===1){st.s+=st.dir*st.v*dt;const head=st.s*st.dir;if(!st.whistle&&head>-160){st.whistle=1;try{if(!(typeof ambTrainWhistle==='function'&&ambTrainWhistle(rl)))auSfx('whistle',1);}catch(_){errQuiet(_);}}
       if(head>600)st.state=2;
       // дым из трубы

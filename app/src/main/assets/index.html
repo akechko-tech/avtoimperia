@@ -29703,7 +29703,7 @@ function planRoute(trk,rnd){
   // 0.30: дуэль с экспрессом — рельсы пересекают шоссе на двух третях пути (переезд со шлагбаумом)
   if(dxT){const j0=s0+Math.round((f0-s0)*0.66),span=Math.round((f0-s0)*0.12);let jb=j0;for(let d=0;d<span;d++){let hit=false;for(const sg of [1,-1]){const j=j0+sg*d;if(j<s0+60||j>f0-60||curvy(j-15,30)>1/200)continue;let ok=true;for(let a=j-25;a<=j+25;a++)if(S[a]===RSEG.town||S[a]===RSEG.bridge)ok=false;if(ok){jb=j;hit=true;break;}}if(hit)break;}
     put(RSEG.rail,jb-6,jb+6,{cap:'Переезд: рельсы пересекают шоссе — кто первым, паровоз или вы?',alt:26,w:2});trk.rails.push({i:jb,ang:0,duel:1});}
-  else if(rc.y>=1880&&!hill&&n>380){for(let t=0;t<40;t++){const j=(closed?s0+60:s0+60)+Math.floor(r()*((closed?n-120:f0-s0-120)));
+  else if(rc.y>=1880&&!hill&&n>380&&(typeof railOk80!=='function'||railOk80(rc,cfg))){for(let t=0;t<40;t++){const j=(closed?s0+60:s0+60)+Math.floor(r()*((closed?n-120:f0-s0-120)));
       if(j<2||j>n-30||curvy(j-15,30)>1/200)continue;let ok=true;for(let a=j-25;a<=j+25;a++)if(a<0||a>=n||S[a]===RSEG.town||S[a]===RSEG.bridge||S[a]===RSEG.serp)ok=false;if(!ok)continue;
       put(RSEG.rail,j-6,j+6,{cap:'Железнодорожный переезд: смотрите на шлагбаум',alt:26,w:2});trk.rails.push({i:j,ang:(r()-0.5)*0.5});break;}}
   // 5) берег моря: дорога вдоль воды (Ривьера, Сицилия, Испания, Ла-Манш)
@@ -29910,7 +29910,7 @@ function realPlan(trk){const R=trk.real,D=R.d,S=trk.segT,list=trk.seg,n=trk.n,a=
   (D.bridges||[]).forEach(b=>{const i=map(b.i);if(!inW(i)||i<6||i>n-6)return;const span=Math.max(9,Math.min(24,(b.i1-b.i0+2)));const nm=b.name&&b.name!=='—'?b.name:'';
     put(RSEG.bridge,i-span,i+span,{cap:nm?`Мост через реку ${nm}`:'Мост через реку',alt:34,w:3});for(let q=i-span;q<=i+span;q++)if(inW(q))trk.bridge[q]=1;
     trk.rivers.push({i,w:14+rnd()*10,d:4.5+rnd()*2,ph:rnd()*6.28,name:nm||'реку'});});
-  (D.rails||[]).forEach(r=>{const i=map(r.i);if(!inW(i)||i<8||i>n-8)return;put(RSEG.rail,i-6,i+6,{cap:r.name?`Переезд: ${r.name}`:'Железнодорожный переезд: смотрите на шлагбаум',alt:26,w:2});trk.rails.push({i,ang:clamp(r.ang||0,-0.6,0.6)});});
+  (typeof railOk80!=='function'||railOk80(trk.rc,trk.cfg,1)?(D.rails||[]):[]).forEach(r=>{const i=map(r.i);if(!inW(i)||i<8||i>n-8)return;put(RSEG.rail,i-6,i+6,{cap:r.name?`Переезд: ${r.name}`:'Железнодорожный переезд: смотрите на шлагбаум',alt:26,w:2});trk.rails.push({i,ang:clamp(r.ang||0,-0.6,0.6)});});
   (D.coast||[]).forEach(c=>{const i0=map(c.i0),i1=map(c.i1);if(i1<0||i0>=n)return;put(RSEG.coast,Math.max(0,i0),Math.min(n-1,i1),{cap:'Дорога вдоль моря',alt:40,w:4,side:c.side});trk.coast.push({i0:Math.max(0,i0),i1:Math.min(n-1,i1),side:c.side,sea:-R.dy-1.2});});
   // серпантин из данных (два крутых поворота и уклон) — горный, со скалой и обрывом, только среди гор (перепад рельефа вокруг ≥ 60 м, Мадоние);
   // в мягких холмах (Сарта) это просто подъём или спуск с поворотами — без скал и тумб
@@ -37859,6 +37859,12 @@ Object.assign(SCN_ST_NAME,{multi:PASS_ST80.multi,mass:PASS_ST80.mass});
       return passHTML80(rc)+h;}catch(e){errQuiet(e);return h;}};}
 // 1.3.2 (часть): у кольца без настоящей карты круг — длины этого года по паспорту (до 15 км — целиком), а не «сколько влезет в заезд»
 {const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{const P=pass80(rc);if(c&&P&&P.lap&&c.closed&&!c.real&&!c.realLap&&!rc.recLen&&!rc.laps&&P.lap<=15&&P.lap>=0.8)c.realLap=Math.round(P.lap*1000);}catch(e){errQuiet(e);}return c;};}
+/* 8.12: переезд — только где он мог быть: на дорогах дорожных гонок, марафонов и ралли, и не в каждой гонке. На кольцах, овалах,
+   автодромах и в гонках на выносливость — никогда (и у настоящих карт: рельсы на них — с сегодняшних улиц). Паспорта поля «переезд»
+   пока не знают — у дорожной гонки он бывает примерно в каждой третьей (оценка; на проверку автору). Дуэль с экспрессом — как была. */
+function railOk80(rc,cfg,real){if(!rc)return true;if(rc.dx==='train')return true;const P=pass80(rc),f=P&&P.f;
+  if((cfg&&(cfg.closed||cfg.oval))||['circuit','oval','endurance','hill','sprint'].includes(rc.t)||['circuit','endurance','oval','hillclimb','sprint','record'].includes(f))return false;
+  if(real)return true;return (hashStr('rail80|'+rc.key)%3)===0;}
 
 /* ===== 0.80, блок 7 (ТЗ 8.7): «Гонки» — четыре кнопки наверху: «Команда», «Авто», «Мото», «Авиа» =====
    Слово автора: «Наверху сделать то же самое, что в моделях… отдельно гоночный цех или гоночная команда, авто, мото, авиа… И всё, что
@@ -43036,7 +43042,7 @@ function r3dVeg(i0,i1){const T=R3.T,cfg=T.cfg,A=R3.veg,n=T.n,W=T.W;if(!A||cfg.te
   for(let ii=i0;ii<i1;ii++){const i=ii%n;if(R3.town[i]||tunNear(T,i,3))continue;const r=mulberry32(i*7919+13),p=T.pts[i],nn=T.N[i],t=T.T[i];
     for(const sd of [1,-1]){if(cfg.terr==='beach'&&sd>0)continue;
       const lim=typeof branchLims==='function'?branchLims(T)[i*2+(sd>0?0:1)]:14;/* 0.51: трава не растёт на соседней ветке дороги */
-      for(let k=0;k<per;k++){const a=0.9+Math.pow(r(),1.8)*13,off=sd*(W/2+a),al=r()*T.step,x=p[0]+nn[0]*off+t[0]*al,z=p[2]+nn[1]*off+t[1]*al;if(a>lim){r();r();r();r();continue;}const y=groundAt(i,off)-0.04;
+      for(let k=0;k<per;k++){const a=0.9+Math.pow(r(),1.8)*13,off=sd*(W/2+a),al=r()*T.step,x=p[0]+nn[0]*off+t[0]*al,z=p[2]+nn[1]*off+t[1]*al;if(a>lim){r();r();r();r();continue;}if(typeof nearTrack==='function'&&T.cgrid&&nearTrack(T,x,z,W/2+1,i)){r();r();r();r();continue;}/* 0.80 (8.12): не ближе метра к любой ветке дороги — во внутренней стороне шпильки пучок падал на полотно */const y=groundAt(i,off)-0.04;
         const q=r(),L2=dryland?(q<0.6?dry:q<0.9?gr:fl):mnt?(q<0.35?dry:q<0.85?gr:fe):(q<0.1?fl:q<0.2?dry:q<0.27&&a>4?fe:gr),sp=L2[Math.floor(r()*L2.length)],k2=(0.75+r()*0.6)*(a<3?0.9:1.1);
         out.push(x,y,z,sp.w*k2,sp.h*k2,sp.u,sp.v,sp.du,sp.dv,0,0.78+r()*0.3,sp.sway);}}}
   return out.length?new Float32Array(out):null;}
@@ -44069,7 +44075,9 @@ function r3dTrainMesh(y){const C=G3.cache,key='train'+(y<1905?0:1);if(C[key])ret
 function r3dTrainTick(dt){const T=R3.T;if(!T.rails||!T.rails.length)return;const F=R.follow;
   T.rails.forEach(rl=>{if(rl.duel)return;const st=rl.st||(rl.st={state:0,s:0,v:17});
     const dist=(rl.i-F.idx)*T.step*(T.closed?1:1);
-    if(st.state===0&&R.t>0&&dist>180&&dist<420){const vc=Math.max(14,F.vx),tc=dist/vc,Lt=48;if(tc>7){st.state=1;st.dir=Math.random()<0.5?1:-1;st.s=-st.dir*(T.W+Lt+st.v*(tc-3.5)-Lt);st.whistle=0;}}
+    /* 0.80 (ТЗ 8.12): поезд идёт по своему расписанию, а не подгадан под игрока — один раз за гонку, в случайную минуту заезда */
+    if(st.state===0&&st.at===undefined){const est=Math.max(60,(T.n*T.step*Math.max(1,(T.cfg&&T.cfg.laps)||1))/22);st.at=20+Math.random()*est*0.8;}
+    if(st.state===0&&R.t>=st.at){const Lt=48;st.state=1;st.dir=Math.random()<0.5?1:-1;st.s=-st.dir*(T.W+Lt+st.v*14);st.whistle=0;}
     if(st.state===1){st.s+=st.dir*st.v*dt;const head=st.s*st.dir;if(!st.whistle&&head>-160){st.whistle=1;try{if(!(typeof ambTrainWhistle==='function'&&ambTrainWhistle(rl)))auSfx('whistle',1);}catch(_){errQuiet(_);}}
       if(head>600)st.state=2;
       // дым из трубы
