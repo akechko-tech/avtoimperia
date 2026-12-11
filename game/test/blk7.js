@@ -53,5 +53,10 @@ require('./harness.js')(`{
   s=migrate(__S.read('honda-1971-04'));G=s;const mb=mrBikes80(s),mr=mrYear80(1971).find(r=>mb.some(m=>mrClassFor80(r,m)));s.cash+=1e7;
   CK(mr&&mrJoin80(s,mr.k,mb.find(m=>mrClassFor80(mr,m)).id),'Хонда 1971 заявляет мотоцикл в мотогонку своего класса');
   {const E=s.mr80[mr.k];mrRun80(s,mr);CK(E.done&&(E.pos>0||E.pos===0),'итог мотогонки посчитан');}
+  // 8.7: спонсор
+  CK(sponBase80(1968)===2e5&&Math.round(sponBase80(1990))===1.3e7,'суммы спонсоров по опорным точкам: 1968 — $200 тыс., 1990 — $13 млн');
+  s=migrate(__S.read('honda-1971-04'));G=s;s.rdept=Math.max(1,s.rdept||0);for(let i=0;i<20;i++)s.raceLog.push({y:s.y,place:1,name:'т'});s.m=0;s.spon80=null;sponTick80(s);
+  CK(s.sponOff80&&s.sponOff80.sum>0,'в январе приходит предложение спонсора');{const c0=s.cash;sponAct80(s,'ok');s.m=1;sponTick80(s);CK(s.spon80&&s.cash>c0,'подписали — деньги каждый месяц');}
+  s.y=1960;s.country='fr';CK(!sponOpen80(s),'до 1968 года вне США спонсоров нет');
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
