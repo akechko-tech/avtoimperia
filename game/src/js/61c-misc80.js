@@ -48,3 +48,6 @@ ACT.nowGo80=function(d){const s=G,T=NOW_TIP80[d.k];if(!T)return;const a=T[1];
   if(a==='capAdd'){tab='plant';render();const e=subGo('fc-cap');if(e)e.scrollIntoView({block:'start'});return;}
   if(a==='priceAll'){tab='models';render();const e=subGo('sec-priceq');if(e)e.scrollIntoView({block:'start'});return;}
   if(a==='ad'){s.adPol80='max';adTick80(s);logTo80(s,`Реклама: максимальная — ${money(s.ad||0)} в месяц.`);save();tab='market';render();const e=subGo('fc-adc80');if(e)e.scrollIntoView({block:'start'});}};
+
+// 8.9: лестница достижений (30t-ach80.js)
+ACT.ach80=function(d){if(ACH80_K[d.k])achSheet80(G,d.k);};
