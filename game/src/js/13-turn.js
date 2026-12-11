@@ -42,6 +42,7 @@ function step(){
   // производство
   const cap=capEff(s);let milCap=0;const w2=typeof w2Share==='function'?w2Share(s):null;   // 0.60, этап 7: Вторая мировая — доля цехов по выбору игрока (11h-war60.js)
   if(w2!=null){if(w2>0&&act.length)milCap=Math.floor(cap*w2);}else if(eHome.war&&s.military&&act.length)milCap=Math.floor(cap*0.4);
+  if(milCap>0&&typeof milCeil80==='function')milCap=Math.min(milCap,milCeil80(s));/* 0.80 (5.9): у армии есть потолок заказа */
   const capCiv=Math.max(0,cap-milCap);
   // заказы ведомств и фирм: их машины делаются сверх плана
   const ordNeed={};(s.orders||[]).forEach(o=>{ordNeed[o.md]=(ordNeed[o.md]||0)+Math.ceil(o.left/Math.max(1,o.due-mi(s)));});

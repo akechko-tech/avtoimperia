@@ -61,4 +61,4 @@ if(typeof boardCard==='function'){const f0=boardCard;boardCard=function(s){let h
 if(typeof adviceList==='function'){const f0=adviceList;adviceList=function(s){const T=f0.apply(this,arguments);
     try{if(mvtpOpen(s)&&!s.over&&s.country==='jp'&&lineOn(s,'car')&&kindOpen('mini',s)&&!(s.models||[]).some(m=>(m.status==='prod'||m.status==='dev')&&!isMoto(m)&&!isTruck(m)&&segOf(m)==='mini'))
         T.push({p:21,icon:'🏛',text:'Министерство ждёт «народный автомобиль»: малолитражка на четверых с мотором до 500 см³ и ценой до 250 000 иен. Кэй-кар покупают вместо мотороллера — и у него льготный налог.',btn:'Новая малолитражка',run:()=>{try{openKind('mini');}catch(_){try{ACT.newModel&&ACT.newModel({});}catch(e){errQuiet(e);}}},tab:'models'});}catch(e){errQuiet(e);}
-    return T;};}
+    return T;};adviceList.orig=f0.orig||f0;}

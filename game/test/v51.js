@@ -360,7 +360,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     F0.ck=0.8;F0.ckTill=t+60;CK(firmPriceOpt(F0,'people',0.3,1,t,0.6)<0.85,'поток (себестоимость −20 %) уходит в цену');BOTS_OFF=true;G.firms={};}
   // партия: игрок сильный — фирмы ходят после него; ходы видны; без вычетов
   {BOTS_OFF=false;rnd(515);newGame('ford','us','Тест','normal','Первая');G.helper={on:1};G.cash=5e6;G.y=1912;G.m=0;G.dealers.us=Math.round(dealerNeed('us',G)*0.8);G.rep=75;G.cap=4000;G.workers=6000;
-    const md={...rivalDesign('people',1916),id:G.nextId++,name:'Т',status:'prod',launched:mi(G)-6,price:0,stock:0,made:5000,vol:3000,paint:'#333',eq:[],plan:'auto',backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,fc:0};md.price=Math.round(refPrice(md,G)*0.75/10)*10;G.models=[md];
+    const md={...refWorld(()=>rivalDesign('people',1916)),id:G.nextId++,name:'Т',status:'prod',launched:mi(G)-6,price:0,stock:0,made:5000,vol:3000,paint:'#333',eq:[],plan:'auto',backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,fc:0};md.price=Math.round(refPrice(md,G)*0.75/10)*10;G.models=[md];
     const kinds={};let err='',mx=0,seenStrip=false;try{for(let k=0;k<54;k++){G.pending=[];G.cash=Math.max(G.cash,2e6);step();(G.last.riv||[]).forEach(n=>{if(n.c==='us')kinds[n.k]=(kinds[n.k]||0)+1;});if(!seenStrip&&rivStrip(G))seenStrip=true;
       const z=G.last.mk.us.segs.people;mx=Math.max(mx,z.you/Math.max(1,z.size));}}catch(e){err=e.stack.split('\\n').slice(0,3).join(' | ');}
     CK(!err,'четыре с половиной года партии с фирмами — без ошибок '+err);

@@ -94,7 +94,7 @@ function originSetup(s){const id=s.origin,O=ORIGINS[id],c=s.country,md=s.models[
   else if(id==='air')s.dealers[c]=10;
   // прежнее дело
   let m2=null;
-  if(id==='moto'){const lv=motoLvAt(s.y);if(lv>0){s.lines=s.lines||{car:1};s.lines.moto=Math.max(motoLv(s),lv);}}
+  if(id==='moto'){const lv=motoLvAt(s.y);if(lv>0){s.lines=s.lines||{car:1};s.lines.moto=Math.max(motoLv(s),lv);m2=originSecond(s,'moto','');}}   /* 0.80 (5.6): мотоцикл мотоциклетного завода — сразу в производстве */
   if(id==='truck')m2=originSecond(s,'truck','');
   if(m2)s.org2=m2.id;
   // чужие деньги: доля пайщиков

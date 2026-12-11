@@ -175,5 +175,16 @@ require('./harness.js')(`{
    CK(jpMotoShut80(md,'jp',s)&&!jpMotoShut80(md,'jp',{...s,y:1962})&&jpMotoShut80({...md,e:'me18'},'jp',{...s,y:1962})&&!jpMotoShut80({...md,e:'me18'},'jp',{...s,y:1965}),'Япония: ввоз мотоциклов до 250 см³ — с апреля 1961 года, крупнее — с 1964-го');
    CK(arBankK({country:'in',y:1976})===0.75&&arBankK({country:'in',y:1970})===0.8&&arBankK({country:'us',y:1976})===0.8,'Индия с 1975 года — нормы Тандона: банк даёт 75 %');
    CK(['Ford Model 51','Ford F-7 «Big Job»','Mercedes-Benz LP 1113','Scania LB 140','Volvo F12 Intercooler'].every(n=>RIVAL_CAR.truck.some(r=>r[1]===n))&&!RIVAL_CAR.truck.some(r=>/Грузовик /.test(r[1])),'эталоны грузовика 1936–1988 годов — настоящими именами');}
+  // ================= раздел 5: экономика и баланс (5.2–5.11, 5.15, 5.16) =================
+  {START1895=false;newGame('custom','de','','normal','Т',{y0:1964});const s=G;const k=partCountry(s),ku=partCountry({...s,country:'us'});
+   CK(k<ku*0.85&&k>ku*0.6,'5.16: детали в Германии 1964 года дешевле американских по уровню цен страны: '+k.toFixed(2)+' против '+ku.toFixed(2));
+   CK(partCountry({...s,country:'jp'})===partCountry({...s,country:'jp',y:1964})&&partCountry({...s,y:1930})===partCountry({...s,country:'de',y:1930}),'Япония и годы до войны — как было');
+   CK(modelCap80('us',{...s,y:1965})===1.1e6&&modelCap80('us',{...s,y:1923})===2e6&&modelCap80('de',s)<=0.8e6,'5.2: потолок одной модели — 2 млн в США до 1930 года, 1,1 млн потом, 0,8 млн в других странах');
+   CK(milCeil80({...s,country:'us'})>50000&&milCeil80({...s,country:'it'})<20000,'5.9: армия берёт у фирмы не больше 30 % довоенного рынка страны в год');
+   const s2={...s,last:{mk:{de:{size:100000,sold:12000}}}},s3={...s,last:{mk:{de:{size:100000,sold:100}}}};CK(adRef(s2,'de')>10*adRef(s3,'de'),'5.4: у фирмы с 12 % рынка мерка рекламы в десятки раз выше, чем у новичка');
+   CK(TECH.auto.lv.find(x=>/сварке/.test(x.name)).y===1970,'5.8: роботы на сварке кузова — с 1970 года (GM, Лордстаун, 1969)');
+   START1895=true;newGame('custom','jp','','normal','Первая',{y0:1965,origin:'moto'});CK(G.models.some(m=>isMoto(m)&&m.status==='prod'),'5.6: у мотоциклетного завода мотоцикл — сразу в производстве');
+   START1895=true;newGame('custom','it','','normal','Первая',{y0:1963,origin:'rich'});CK(G.origin==='rich'&&segOf(G.models[0])==='sport'&&G.models[0].legend==='org_rich_gt'&&ORIGINS.rich.ex==='Lamborghini','5.7: пятое происхождение — мастерская богатого основателя, первая машина — спортивная легенда');
+   CK(!/NSU|Messerschmitt|DAF/.test(ORIGINS.moto.ex+ORIGINS.air.ex+ORIGINS.truck.ex)&&/Maruti/.test(ORIGINS.lic.ex),'5.15: примеры происхождений — победители (Honda, Subaru, Mazda, SEAT, Hyundai, Maruti, Proton)');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

@@ -283,16 +283,19 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   if(s.m%6===2&&act.length&&calm&&!s.helper.noExp){Object.keys(COUNTRIES).forEach(c=>{if(c===home)return;const lv=impLv(s,c),d=dealerCount(s,c),pot=marketPotential(s,c);
     if(!lv){if(pot>2&&(!lean||pot>3&&pot>2*marketPotential(s,home))&&room()>impCost(s,c,1)*2.5&&impUp(s,c))msg.push('импортёр: '+COUNTRIES[c].name);return;}
     if(lv<4&&impPayback(s,c)<[0,18,24,30][lv]&&room()>impCost(s,c,lv+1)*2&&impUp(s,c)){msg.push((lv===1?'отделение: ':lv===2?'сборка из комплектов: ':'свой завод: ')+COUNTRIES[c].name);return;}
-    const n=d?dealerGain(s,c):0;if(n>0&&room()>dc*n*2){s.cash-=n*dc;s.dealers[c]=d+n;}});}
+    /* 0.80 (5.5): за границей — столько дилеров, сколько окупается по продажам («Оптимальная сеть», 105g2-net61.js), и не сверх квоты */
+    if(tradeQuota(s,c)>0&&dealerCapOf(s,c)>=tradeQuota(s,c)/12)return;let n=0;try{const P=d?netPlan(s,c):null;n=P?Math.max(0,Math.min(P.opt.add,dealerGain(s,c))):0;}catch(e){errQuiet(e);}if(n>0&&room()>dc*n*2){s.cash-=n*dc;s.dealers[c]=d+n;}});}
   // КБ: проекты и рост
   // 0.22: проекты КБ — только из своих денег, без кредита, и когда касса в несколько раз больше цены проекта
   // 0.28: в «Юном магнате» проекты КБ выбирает сам игрок (советник подскажет кнопкой) — помощник их не ставит
   if(!DIF().simple)while(rdActive(s).length<rdSlots(s)){const pj=suggestProject(s);if(!pj)break;const c=rdCost(pj,s);if(s.cash-c<reserve*(lean?1:0.5)||!rdBegin(s,pj))break;msg.push('КБ: '+pj.name);}
   if(s.rd.lvl<5&&!lean&&pAvg>rdUpkeep(s)*2&&room()>rdUpCost(s)*5){const c=rdUpCost(s);s.cash-=c;s.rd.lvl++;msg.push('КБ расширено');}
+  // 0.80 (5.10): большая фирма после войны тратит на развитие 6–15 % выручки (мера ТЗ, источников нет) — помощник растит бюро дальше пятой ступени, пока его содержание меньше 6 % выручки
+  else if(s.y>=1946&&s.rd.lvl>=5&&s.rd.lvl<RD_LV.length&&!lean&&calm){const rev=(s.last&&s.last.rev)||0;if(rev>0&&rdUpkeep(s)<0.06*rev&&pAvg>rdUpkeep(s)*1.5&&room()>rdUpCost(s)*4){const c=rdUpCost(s);s.cash-=c;s.rd.lvl++;msg.push('КБ расширено');}}
   // 0.30: оснащение бюро по эпохе — когда денег в несколько раз больше цены, а прибыль покрывает содержание
   if(!lean&&calm){const k=KIT.kb.find(k=>!kitHas(s,k.id)&&k.y<=s.y&&!kitNeed(s,k)&&room()>kitCost(s,k)*6&&pAvg>kitUp(s,k)*5);if(k&&kitBuy(s,k.id))msg.push('КБ: '+k.name.charAt(0).toLowerCase()+k.name.slice(1));}
   // технологии завода
-  if(!s.techBuild&&calm&&!lean){const k=TECH_ORDER.find(k=>techOpen(s,k)&&room()>techCost(s,k)*2);if(k){const c=techCost(s,k);if(pay(c)){s.cash-=c;s.plantVal+=c*0.7;s.techBuild={k,left:techMonths(s,k)};msg.push('внедряет: '+techNext(s,k).name);}}}
+  if(!s.techBuild&&calm&&!lean){const k=TECH_ORDER.find(k=>techOpen(s,k)&&((techNext(s,k)||{}).y||0)<=s.y&&room()>techCost(s,k)*2);/* 0.80 (5.8): помощник не обгоняет историю — роботов раньше их года не покупает */if(k){const c=techCost(s,k);if(pay(c)){s.cash-=c;s.plantVal+=c*0.7;s.techBuild={k,left:techMonths(s,k)};msg.push('внедряет: '+techNext(s,k).name);}}}
   // реклама — около 4% выручки (в кризис — вдвое меньше)
   if(L){/* 0.71: нижняя планка рекламы — не больше десятой доли выручки. Прежняя («15% от нормы для рынка страны») на рынке в миллионы машин
        съедала малую фирму целиком: мастерская 1973 года в США с выручкой 50 тысяч в месяц тратила на рекламу 90 тысяч и разорялась за год. */
