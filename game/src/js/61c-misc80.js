@@ -8,3 +8,8 @@ ACT.shortPri=d=>{if(!SHORT_PRI80[d.v])return;G.shortPri=d.v;save();render();};
 // 0.80 (8.2): очередь доводки в КБ и отмена разработки
 ACT.fixQ80=d=>{const id=+d.id;G.fixQ80=(G.fixQ80||[]).filter(x=>x!==id);if(d.v==='1')G.fixQ80.push(id);save();render();};
 ACT.devCancel80=d=>{if(typeof confirm==='function'&&!confirm('Отменить разработку? Уплаченное не вернуть.'))return;if(devCancel80(G,d.id)){save();render();}};
+
+// 8.3: «Заменить» в строке узла (31z2-swap83.js)
+ACT.swap83=function(d){const s=G,md=(s.models||[]).find(m=>m.id===+d.id);if(md)swapSheet83(s,md,d.k);};
+ACT.swap83do=function(d){const s=G,md=(s.models||[]).find(m=>m.id===+d.id);if(!md)return;const why=swapWhy(s,md,d.k,d.x);if(why){toast(capF(why));return;}
+  if(swapDo(s,md,d.k,d.x)){closeSheet();save();rerender();flushToasts();}};
