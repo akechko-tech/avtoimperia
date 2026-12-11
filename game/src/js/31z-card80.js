@@ -32,3 +32,24 @@ function shiftTry80(s){if(!s||(s.shifts||1)>1||s.plan80)return null;let u=0;try{
 {const f0=priceAllApply;priceAllApply=function(s,kind){const Q=f0.apply(this,arguments);try{if(Q&&kind==='profit')Q.sh80=shiftTry80(s);}catch(e){errQuiet(e);}return Q;};}
 {const f0=priceQuickHTML;priceQuickHTML=function(s){let h=f0.apply(this,arguments);try{const Q=s.ui&&s.ui.pq&&s.ui.pq.m===mi(s)?s.ui.pq:null,R=Q&&Q.sh80;
     if(R&&(s.shifts||1)===1){const sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x)));h=h.replace(/<\/section>\s*$/,`<p class="small good" style="margin-top:6px">Завод почти полон: с двумя сменами продажи ≈ ${fmtD(R.c1)} → <b>${fmtD(R.c2)}</b> в месяц, после всех расходов ${sg(R.a1)} → <b>${sg(R.a2)}</b>. <button class="btn sm" data-act="shifts" data-v="2">Перейти на две смены</button> — потом нажмите «Максимальная прибыль» ещё раз.</p></section>`);}}catch(e){errQuiet(e);}return h;};}
+/* ---------- 8.2: прибыль всей марки рядом с ценой ----------
+   Слово автора: «Снижение цены по одной модели может каннибализировать модели этого класса в моём же предприятии».
+   Три строки при цене −10 % · сейчас · +10 %: эта модель (до конторы и сети), остальные ваши модели (они теряют или
+   возвращают покупателей) и итог компании после всех расходов. Счёт — тот же прогноз месяца (priceFc, кэш). */
+function priceTri80(md,s){if(!md||md.status!=='prod')return '';const many=(s.models||[]).filter(m=>m.status==='prod'||m.status==='sale').length>1;
+  const R=[0.9,1,1.1].map(k=>{const p=k===1?md.price:Math.round(md.price*k/10)*10,f=priceFc(md,s,p),N=modelNet(md,s,f),A=fcAfter(s,f);return {k,p,m:N.gross,o:(f.brand||0)-N.gross,t:A.after};});
+  const b=R.reduce((a,x)=>x.t>a.t+1?x:a,R[1]),c=(v,now)=>`<td class="n${now?' you':''}"><span class="${v<0?'bad':''}">${money(Math.round(v))}</span></td>`;
+  const row=(lab,f)=>`<tr><td>${lab}</td>${R.map(x=>c(f(x),x.k===1)).join('')}</tr>`;
+  return `<table class="pl ptab80" style="margin-top:8px"><tr><th>В месяц</th>${R.map(x=>`<th class="n">${money(x.p)}<small>${x.k===1?'сейчас':x.k<1?'−10%':'+10%'}</small></th>`).join('')}</tr>
+    ${row('Эта модель',x=>x.m)}${many?row('Остальные ваши',x=>x.o):''}${row('Итог компании',x=>x.t)}</table>
+    <p class="small muted" style="margin-top:2px">${b.k===1?'Нынешняя цена — лучшая из трёх для всей компании.':`Компании выгоднее ${b.k<1?'дешевле':'дороже'} на 10 %: итог ${money(Math.round(b.t-R[1].t))} в месяц.`}${many?' «Остальные ваши» — сколько приносят другие модели: дешёвая эта отнимает у них покупателей.':''} Модель и остальные — до конторы и сети; итог — после всех расходов.</p>`;}
+{const f0=priceLine;priceLine=function(md,s){let h=f0.apply(this,arguments);try{if(h)h=h.replace(/(<\/div>)(\s*<details class="how">)/,(m,a,b)=>a+priceTri80(md,s)+b);}catch(e){errQuiet(e);}return h;};}
+/* ---------- 8.2: «почему 100 %» — потолок говорится прямо ----------
+   Слово автора: «Арифметически я понимаю, что у меня должен быть хороший результат, а оценка равна ста процентам. Почему — загадка».
+   Под таблицей итога: какие черты уже «с запасом» (выше порога насыщения покупатель лишнее не ценит — их множитель почти 1),
+   и какие тянут вниз. Тот же разбор открывается и из конструктора новой модели (xpopScore общий). */
+function satNote80(md,s){let C=null;try{C=classCompare(md,s,s.country);}catch(e){errQuiet(e);return '';}const sat=[],low=[];
+  CHAR_K.forEach(k=>{if(!C.W[k])return;if(C.zone[k]==='sat'&&C.by[k]>1.02)sat.push(`${CHAR_NAMES[k].toLowerCase()} (${xpc(C.by[k])})`);else if(C.zone[k]==='low'||C.zone[k]==='below')low.push(CHAR_NAMES[k].toLowerCase());});
+  if(!sat.length&&!low.length)return '';
+  return `<p class="small" style="margin-top:6px">${sat.length?`<b>Выше порога покупатель лишнее не ценит:</b> ${sat.join(', ')} — эти черты лучше, чем у соперника, но итог почти не поднимают. `:''}${low.length?`Тянут вниз: ${low.join(', ')}.`:''}${sat.length&&C.S<1.08?' Поэтому итог около 100 %: поднять его могут только черты ниже нормы или те, что ещё не «с запасом».':''}</p>`;}
+{const f0=xpopScore;xpopScore=function(md,s){let h=f0.apply(this,arguments);try{h=h.replace('</table>','</table>'+satNote80(md,s));}catch(e){errQuiet(e);}return h;};}

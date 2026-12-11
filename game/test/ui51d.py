@@ -32,7 +32,8 @@ with sync_playwright() as p:
     r = js(FF, 1912)
     ok(not r.get('err') and r.get('y') == 1912 and not r.get('over'), 'партия доведена до 1912 года: %s' % r)
     # «Завод», «Модели», «Гонки» — одна страница без полосы кнопок: все карточки на месте, сворачиваются как раньше
-    for t, ids in [('plant', ['fc-cap', 'fc-staffc', 'fc-techc', 'fc-fin', 'fc-wh']), ('models', ['fc-planlist', 'fc-rdcard']), ('race', ['fc-rcal', 'sec-team', 'sec-recs'])]:
+    # 0.80 (8.1, слово автора): у «Моделей» снова полоса — автомобили, мотоциклы, авиация, КБ (проверка — ui_blk6.py)
+    for t, ids in [('plant', ['fc-cap', 'fc-staffc', 'fc-techc', 'fc-fin', 'fc-wh']), ('race', ['fc-rcal', 'sec-team', 'sec-recs'])]:
         js(RESET); js("tab='%s';render();window.scrollTo(0,0)" % t); pg.wait_for_timeout(300)
         h = js("({bar:!!document.getElementById('subbar'),sub:document.querySelectorAll('[data-act=sub]').length,nofold:document.querySelectorAll('#view .card.nofold').length,screens:Math.round(document.documentElement.scrollHeight/915*10)/10})")
         sh = js(SHOWN, ids)
@@ -49,11 +50,11 @@ with sync_playwright() as p:
     js(TAP, '[data-act=sub][data-k="film"]'); pg.wait_for_timeout(300); sh = js(SHOWN, ['sec-legacy', 'sec-saga', 'fc-log'])
     ok(sh['sec-saga'] == 'видна' and sh['fc-log'] == 'видна' and sh['sec-legacy'] == 'спрятана', '«Фильм и хроника»: фильм, газеты и хроника — %s' % sh)
     # «Рынок»: одна полоса стран, под страной — всё подряд
-    js(RESET); js("tab='market';render()"); pg.wait_for_timeout(300)
-    h = js("({bar:!!document.querySelector('#subbar [data-act=mk9][data-c=de]'),seg:document.querySelectorAll('#subbar .seg3 button').length,inner:[...document.querySelectorAll('.inner-cc,#fc-dealers .cc-chips')].filter(e=>e.offsetParent!==null).length})")
+    js(RESET); js("tab='market';mk9Set(G,G.country);render()"); pg.wait_for_timeout(300)   # 0.80 (8.4): открыт «Весь мир», своя страна — кнопкой
+    h = js("({bar:!!document.querySelector('#subbar [data-act=mk9][data-c=world]'),seg:document.querySelectorAll('#subbar .seg3 button').length,inner:[...document.querySelectorAll('.inner-cc,#fc-dealers .cc-chips')].filter(e=>e.offsetParent!==null).length})")
     sh = js(SHOWN, ['fc-mkhome', 'fc-dealers', 'fc-deals', 'sec-world'])
     ok(h['bar'] and h['seg'] == 0 and h['inner'] == 0 and sh['fc-mkhome'] == 'видна' and sh['fc-dealers'] == 'видна' and sh['fc-deals'] == 'видна' and sh['sec-world'] == 'спрятана', '«Рынок», своя страна: вверху только полоса стран; продажи, сеть и сделки — подряд на одной странице — %s %s' % (h, sh))
-    js(TAP, C('de')); pg.wait_for_timeout(300)
+    js("ACT.mk9({c:'de'})"); pg.wait_for_timeout(300)   # 0.80 (8.4): страны без вас — через «Новая страна»; выбор тот же
     js("setOpen('dealers',true);setOpen('deals',true);render()"); pg.wait_for_timeout(200)   # 0.60, правки 28.11: сеть и сделки — свёрнутые строки, раскрываются нажатием
     h = js("({c:G.ui.mk9,d:G.ui.dlrC,m:G.ui.mkC,l:G.ui.dealC,txt:document.getElementById('fc-dealers').textContent.includes('Германия'),de:/Opel|Benz|Adler|Daimler/.test(document.getElementById('fc-deals').textContent),screens:Math.round(document.documentElement.scrollHeight/915*10)/10})")
     sh = js(SHOWN, ['fc-mkhome', 'fc-dealers', 'fc-deals', 'fc-shares'])

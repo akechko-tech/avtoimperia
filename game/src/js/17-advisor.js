@@ -17,11 +17,11 @@ function bestPriceFor(md,s){const key=md.id+'|'+mi(s)+'|'+md.price+'|'+PART_KEYS
   const ship=shipCost(s),ck=techLv(s,'credit')?1.15:1,oth=act.filter(m=>m.id!==md.id).map(m=>({m,uc:unitCost(m,s)})),dm=dMargin(s);
   // 0.18: прибыль всей марки — дешёвая модель забирает покупателей у ваших же моделей (каннибализация)
   // 0.21: за границей — своя доставка, доля импортёра, курс; по лицензии — только доля цены
-  const netOf=(pp,c,ucc)=>{pp*=pmkOf(s,c);if(c===s.country)return pp*(1-dm)-ucc;if(licOn(s,c))return pp*LIC_ROY;const IL=impOf(s,c);return (pp*(1-dm-(IL&&IL.cut||0))-shipCostTo(s,c)*shipK(s,c)*shipW(md))*fxOf(s,c)-ucc;};
+  const netOf=(pp,c,ucc,mm)=>{mm=mm||md;if(c!==s.country&&typeof pkM80==='function'){if(HOME80&&HOME80[mm.id]!=null)pp=HOME80[mm.id];pp*=pkM80(mm,c,s);}pp*=pmkOf(s,c);/* 0.80 (8.4): своя цена модели в стране и «дома — без заграницы» */if(c===s.country)return pp*(1-dm)-ucc;if(licOn(s,c))return pp*LIC_ROY;const IL=impOf(s,c);return (pp*(1-dm-(IL&&IL.cut||0))-shipCostTo(s,c)*shipK(s,c)*shipW(md))*fxOf(s,c)-ucc;};
   const exp=(md.soldBy&&md.lastSold)?1-(md.soldBy[s.country]||0)/md.lastSold:0;
   const prof=p=>{const A=demandAll(s,{id:md.id,price:p}).by,by=A[md.id]||{};let q=0;for(const c in by)q+=by[c]*ck;
     const uc=ucAtVol(md,s,Math.min(q,Math.max(1,capM*1.3),lim)),fl=(uc+exp*ship*shipW(md))/(1-dm)*1.04;let v=0;for(const c in by)v+=by[c]*ck*netOf(p,c,uc);
-    let o=0;oth.forEach(x=>{const b2=A[x.m.id]||{};for(const c in b2)o+=b2[c]*ck*netOf(x.m.price,c,x.uc);});return {v:(q>lim?v*lim/q:v)+o,ok:p>=fl,fl};};
+    let o=0;oth.forEach(x=>{const b2=A[x.m.id]||{};for(const c in b2)o+=b2[c]*ck*netOf(x.m.price,c,x.uc,x.m);});return {v:(q>lim?v*lim/q:v)+o,ok:p>=fl,fl};};
   const P0=prof(md.price),p0=P0.v;let best={price:md.price,v:P0.ok?p0:-Infinity};
   // кроме шагов от нынешней цены — и цены вокруг рыночной: иначе завышенная цена без покупателей так и не опустится
   const rp=refPrice(md,s),cand=[0.8,0.9,1.1,1.2,1.35,1.6].map(k=>md.price*k).concat([0.9,1,1.1].map(k=>rp*k));

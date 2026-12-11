@@ -26,5 +26,22 @@ require('./harness.js')(`{
    let html='';const os=openSheet;openSheet=x=>{html=x;};try{swapSheet83(s,md,'e');}finally{openSheet=os;}CK(/4 недели/.test(html)&&/прибыли/.test(html)&&/data-act="swap83do"/.test(html),'лист замены: цена, срок и потеря выпуска до замены');
    const c0=s.cash,o=Le[0];s.cash=Math.max(s.cash,o.c*3);const c1=s.cash;CK(swapDo(s,md,'e',o.x.id)&&md.e===o.x.id&&md.halt>0&&Math.round(c1-s.cash)===o.c,'замена мотора: узел стоит, линия встала, деньги списаны');
    CK(/Заменить/.test(swapRowsHTML83(md,s))&&/disabled/.test(swapRowsHTML83(md,s)),'пока идёт переналадка — вторую не начать');}
+  // ================= 8.4. «Рынок»: весь мир и страна =================
+  {const s=load('ford-1957-06');s.ui=s.ui||{};delete s.ui.mk9;CK(mk9C(s)==='world','8.4: «Весь мир» открыт сразу');
+   const cs=mkOrder80(s),bar=mk9BarHTML(s);CK(cs[0]===s.country&&cs.every(c=>mkHere80(s,c))&&/Весь мир/.test(bar)&&bar.indexOf('Весь мир')<bar.indexOf(COUNTRIES[s.country].name),'полоса: мир, дома, потом страны, где вы есть ('+cs.join(',')+')');
+   const no=Object.keys(COUNTRIES).filter(c=>!mkHere80(s,c));CK(no.every(c=>!bar.includes('data-c="'+c+'"'))&&(!no.length||/Новая страна/.test(bar)),'страны без вас — только через «Новая страна» ('+no.join(',')+')');
+   const W=mkWorldHTML80(s);CK((W.match(/class="mkw80-row"/g)||[]).length===cs.length&&/Прибыль с продаж/.test(W),'сводка мира: строка на страну — рынок, доля, продажи, дилеры, прибыль');
+   const tot=cs.reduce((a,c)=>a+mkSold80(s,c),0);CK(tot>0&&W.includes(fmtN(tot)),'итог мира — сумма стран: '+tot);
+   const L=mkNewList80(s);CK(L.length===no.length,'список новых стран с прикидкой продаж');
+   const ab=cs.find(c=>c!==s.country&&dealerCount(s,c)>0&&!tradeBan(s,c));CK(!!ab,'есть страна за границей с дилерами: '+ab);
+   if(ab){const hp=cPriceHTML80(s,ab),hh=cPriceHTML80(s,s.country);CK(/Взять долю/.test(hp)&&/Держать 59/.test(hp)&&/Максимум прибыли/.test(hp)&&/data-act="pmk"/.test(hp),'цена страны: три цели и наценка');CK(/Взять долю/.test(hh)&&!/data-act="pmk"/.test(hh),'цена дома — тоже есть (цены моделей)');
+     const B=cBest80(s,ab,'profit'),F1=cFc80(s,ab,null);CK(B&&F1&&B.F.p>=F1.p-1,'«Максимум прибыли» в стране не хуже нынешней цены: '+Math.round(F1.p)+' → '+Math.round(B.F.p)+' (×'+B.k+')');
+     const S2=cBest80(s,ab,'share');CK(S2&&S2.F.n>=B.F.n-0.5,'«Взять долю» продаёт не меньше: '+Math.round(S2.F.n)+' против '+Math.round(B.F.n));
+     const pr0=s.models.filter(m=>m.status==='prod').map(m=>m.price).join();cGo80(s,ab,'profit');CK(Math.abs(pmkOf(s,ab)-B.k)<1e-6&&s.models.filter(m=>m.status==='prod').map(m=>m.price).join()===pr0,'цена страны не трогает цены дома');
+     const pIn=()=>s.models.filter(m=>m.status==='prod').map(m=>Math.round(priceIn(m,ab,s))).join();const pa=pIn();cGo80(s,s.country,'profit');const pb=pIn();
+     const ra=pa.split(',').map(Number),rb=pb.split(',').map(Number),dev=Math.max(...ra.map((v,i)=>Math.abs(rb[i]/v-1)));CK(dev<0.2,'дома «Максимум прибыли»: цены за границей почти прежние (сдвиг до '+Math.round(dev*100)+' %)');
+     cGo80(s,ab,'hold');CK(cHoldOn80(s,ab),'«Держать 59 %» включается');const k1=pmkOf(s,ab);s.last.mk[ab].sold=s.last.mk[ab].size*0.7;cHoldTick80(s);CK(pmkOf(s,ab)>k1,'доля 70 % — цена в стране поднимается');cGo80(s,ab,'hold');CK(!cHoldOn80(s,ab),'и выключается');}
+   s.ui.mk9=ab;const all=(s.hold||[]).length,hh=holdingsHTML(s);CK(!all||!(s.hold||[]).filter(h=>h.c!==ab).some(h=>hh.includes(esc(h.nm||h.n||'@@'))),'купленные марки — только выбранной страны ('+all+' всего)');
+   const sc=showsCard(s);CK(sc===''||/Последняя выставка|Выставки/.test(sc),'выставки: что дала последняя');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

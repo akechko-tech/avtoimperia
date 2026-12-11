@@ -1077,9 +1077,9 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   s.ui={};CK(!SUB51.plant&&!SUB51.race&&subSel(s,'plant')===''&&Object.keys(SUB51).sort().join()==='log,models'&&SUB51.log.bar.length===2&&subSel(s,'log')==='emp'&&SUB51.models.bar.length===4,'подразделы: «Завод» и «Гонки» листаются целиком; «Империя» — два подраздела; «Модели» — четыре кнопки (0.80, ТЗ 8.1)');
   subSet(s,'log','film');CK(subSel(s,'log')==='film','выбор запоминается');subSet(s,'log','нет такого');CK(subSel(s,'log')==='emp','неизвестный подраздел — как по умолчанию');
   subSet(s,'log','troph');CK(subSel(s,'log')==='emp','подраздел из сохранения 0.51 («Вызовы и трофеи») — теперь «Империя»');subSet(s,'log','log');CK(subSel(s,'log')==='film','«Хроника» из 0.51 — теперь «Фильм и хроника»');
-  CK(Object.keys(SUB51).every(t=>SUB51[t].bar.length<=3&&SUB51[t].bar.some(b=>b[0]===SUB51[t].def)&&Object.values(SUB51[t].of).every(k=>SUB51[t].bar.some(b=>b[0]===k))),'подразделов не больше трёх, у каждой карточки из таблицы есть свой');
+  CK(Object.keys(SUB51).every(t=>SUB51[t].bar.length<=(t==='models'?4:3)&&SUB51[t].bar.some(b=>b[0]===SUB51[t].def)&&Object.values(SUB51[t].of).every(k=>SUB51[t].bar.some(b=>b[0]===k))),'подразделов не больше трёх (у «Моделей» — четыре, ТЗ 0.80, 8.1), у каждой карточки из таблицы есть свой');
   // «Рынок»: одна полоса стран, под страной — всё подряд
-  s.ui={};CK(mk9C(s)==='us'&&mk9Key(s)==='c'&&typeof mk9S==='undefined','«Рынок» открывается на своей стране; кнопок «Продажи / Сеть / Сделки» нет');
+  s.ui={};CK(mk9C(s)==='world'&&mk9Key(s)==='world'&&typeof mk9S==='undefined','«Рынок» открывается на «Весь мир» (ТЗ 0.80, 8.4); кнопок «Продажи / Сеть / Сделки» нет');s.ui={mk9:'us'};
   s.dealers={us:40,uk:5};mk9Set(s,'uk');CK(s.ui.dlrC==='uk'&&s.ui.mkC==='uk'&&s.ui.dealC==='uk','выбрали Британию — дилеры, доли и сделки о Британии');
   {const el=(id,adv)=>({id,classList:{contains:c=>adv&&c==='advisor'}}),k=id=>subKeyOf(s,'market',el(id));const t0=tab;tab='market';
     CK(k('fc-dealers')===null&&k('fc-deals')===null&&k('fc-shares')===null&&k('fc-mkhome')==='__no'&&k('sec-world')==='__no','под чужой страной — её доли, сеть и сделки подряд; домашних карточек и карты мира нет');
