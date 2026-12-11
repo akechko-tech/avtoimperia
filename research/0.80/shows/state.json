@@ -284,5 +284,6 @@
     "участники": 33
    }
   }
- }
+ },
+ "web_pass_note": "national.jsonl создан (52 шоу); после build.py запускать tools/apply_web.py; notes.md обновлён"
 }
