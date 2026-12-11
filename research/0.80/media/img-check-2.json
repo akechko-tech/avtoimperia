@@ -1,0 +1,337 @@
+{
+ "wiki:Alec Issigonis": {
+  "ok": true,
+  "file": "Thinktank_Birmingham_-_Issigonis_A.jpg",
+  "why": "портрет"
+ },
+ "wiki:Alfred P. Sloan": {
+  "ok": true,
+  "file": "Alfred_P_Sloan_Bachrach_portrait_(cropped)(2).png",
+  "why": "портрет"
+ },
+ "wiki:André Citroën": {
+  "ok": true,
+  "file": "AndreCitroen.jpg",
+  "why": "портрет"
+ },
+ "wiki:Assar Gabrielsson": {
+  "ok": true,
+  "file": "Assar_Gabrielsson_Volvo_1960.jpg",
+  "why": "портрет"
+ },
+ "wiki:Austin 25/30": {
+  "ok": false,
+  "file": "",
+  "why": "статьи нет: адрес ведёт на служебную страницу Wikipedia:Featured articles"
+ },
+ "wiki:Benz Patent-Motorwagen": {
+  "ok": true,
+  "file": "Benz_Patent-Motorwagen_Nr_2.jpg",
+  "why": "машина"
+ },
+ "wiki:Blériot XI": {
+  "ok": true,
+  "file": "Bleriot_XI_Thulin_A_1910_a.jpg",
+  "why": "самолёт 1910"
+ },
+ "wiki:Bugatti Type 13": {
+  "ok": false,
+  "file": "",
+  "why": "у статьи нет главного фото"
+ },
+ "wiki:Buick Model B": {
+  "ok": false,
+  "file": "Buick_Model_14.jpg",
+  "why": "на фото Buick Model 14, а не Model B; сомнительно"
+ },
+ "wiki:Cadillac Runabout and Tonneau": {
+  "ok": true,
+  "file": "Cadillac_Model_A_1902_(6829587611).jpg",
+  "why": "Cadillac Model A 1902"
+ },
+ "wiki:Carroll Shelby": {
+  "ok": true,
+  "file": "CarrollShelbyVIR2007.jpg",
+  "why": "портрет 2007"
+ },
+ "wiki:Charles W. Nash": {
+  "ok": true,
+  "file": "Charles_Williams_Nash.jpg",
+  "why": "портрет"
+ },
+ "wiki:Chevrolet Corvair": {
+  "ok": true,
+  "file": "Flickr_-_DVS1mn_-_64_Chevrolet_Corvair_Monza_(3)_(cropped).jpg",
+  "why": "Corvair Monza 1964"
+ },
+ "wiki:Chevrolet Series 490": {
+  "ok": true,
+  "file": "1922_Chevrolet_490_Touring.jpg",
+  "why": "машина"
+ },
+ "wiki:Chevrolet Series M Copper-Cooled": {
+  "ok": true,
+  "file": "Chevrolet_cooper_cooled_car.jpg",
+  "why": "машина"
+ },
+ "wiki:De Dion-Bouton": {
+  "ok": false,
+  "file": "Emblème_De_Dion-Bouton.jpg",
+  "why": "эмблема/логотип"
+ },
+ "wiki:Enzo Ferrari": {
+  "ok": true,
+  "file": "Enzo_Ferrari_Monza_1967.jpg",
+  "why": "портрет 1967"
+ },
+ "wiki:Fiat 124": {
+  "ok": true,
+  "file": "Fiat124Luc106.jpg",
+  "why": "машина"
+ },
+ "wiki:Fiat 4 HP": {
+  "ok": true,
+  "file": "Fiat_3,5hp_1899.jpg",
+  "why": "Fiat 3,5 HP 1899, предшественник; годится"
+ },
+ "wiki:Ford Anglia": {
+  "ok": true,
+  "file": "1960_Ford_105E_Anglia,_licence_AL-17-79,_pic6.JPG",
+  "why": "Anglia 105E"
+ },
+ "wiki:Ford Model N": {
+  "ok": true,
+  "file": "06_Ford_Model_N_Roadster_(6031905013).jpg",
+  "why": "машина"
+ },
+ "wiki:Ford Piquette Avenue Plant": {
+  "ok": true,
+  "file": "Ford_Piquette_Avenue_Plant_-_Front_Exterior.jpg",
+  "why": "сохранившийся исторический завод (современный снимок того же здания)"
+ },
+ "wiki:GAZ-21": {
+  "ok": true,
+  "file": "2018-08-26._Авто-мото_экзотика_20.jpg",
+  "why": "Волга ГАЗ-21, снимок 2018 с ретро-выставки"
+ },
+ "wiki:General Motors EV1": {
+  "ok": true,
+  "file": "EV1A014_(1)_cropped.jpg",
+  "why": "машина"
+ },
+ "wiki:Georges Bouton": {
+  "ok": true,
+  "file": "Georges_Bouton.jpg",
+  "why": "портрет"
+ },
+ "wiki:Gerald Ford": {
+  "ok": true,
+  "file": "Gerald_Ford_presidential_portrait_(cropped).jpg",
+  "why": "портрет"
+ },
+ "wiki:Gianni Agnelli": {
+  "ok": true,
+  "file": "Gianni_Agnelli_01_(cropped).jpg",
+  "why": "портрет"
+ },
+ "wiki:Grande Semaine d'Aviation de la Champagne": {
+  "ok": true,
+  "file": "Grande-Semaine-poster.jpg",
+  "why": "афиша 1909, не фото; годится как запасной вариант"
+ },
+ "wiki:Gustaf Larson": {
+  "ok": true,
+  "file": "Gustaf_Larson_1950-55.jpg",
+  "why": "портрет"
+ },
+ "wiki:Henry Ford II": {
+  "ok": true,
+  "file": "Henry_Ford_II_in_Nederland_om_zijn_jacht_te_bekijken._Hier_op_Schiphol,_Bestanddeelnr_914-9054_(cropped).jpg",
+  "why": "портрет"
+ },
+ "wiki:Henry Royce": {
+  "ok": true,
+  "file": "Henry_Royce.jpg",
+  "why": "портрет"
+ },
+ "wiki:Herbert Austin, 1st Baron Austin": {
+  "ok": true,
+  "file": "Thinktank_Birmingham_-_Austin_H(2).jpg",
+  "why": "портрет"
+ },
+ "wiki:Highland Park Ford Plant": {
+  "ok": true,
+  "file": "Farm_Mechanics_1922_Ford_Highland_Park_cropped.png",
+  "why": "иллюстрация 1922 с видом завода"
+ },
+ "wiki:Honda Accord": {
+  "ok": false,
+  "file": "2023_Honda_Accord_LX,_front_left,_07-13-2023.jpg",
+  "why": "современное поколение 2023, не модель 1976-2000"
+ },
+ "wiki:Honda Super Cub": {
+  "ok": true,
+  "file": "Honda_super_cub,_1st_Gen._1958,_Left_side.jpg",
+  "why": "Super Cub 1958"
+ },
+ "wiki:Hongqi CA72": {
+  "ok": true,
+  "file": "Hongqi_CA72_1959.jpg",
+  "why": "машина"
+ },
+ "wiki:Hubert Latham": {
+  "ok": true,
+  "file": "Latham1large.jpg",
+  "why": "портрет"
+ },
+ "wiki:Isle of Man TT": {
+  "ok": false,
+  "file": "Isle_of_Man_TT_Races,_Tourist_Trophy_-_Logo.jpg",
+  "why": "логотип"
+ },
+ "wiki:Ivan Hirst": {
+  "ok": true,
+  "file": "100th-beetle.jpg",
+  "why": "фото с жуком Volkswagen"
+ },
+ "wiki:JRD Tata": {
+  "ok": true,
+  "file": "J.R.D._Tata_(1955).jpg",
+  "why": "портрет 1955"
+ },
+ "wiki:James Ward Packard": {
+  "ok": true,
+  "file": "JWPackard_-_photo.png",
+  "why": "портрет"
+ },
+ "wiki:Joseph Dodge": {
+  "ok": true,
+  "file": "Hayato_Ikeda_meets_Joseph_Dodge.jpg",
+  "why": "историческое фото с Доджем"
+ },
+ "wiki:Korean War": {
+  "ok": true,
+  "file": "Chosin.jpg",
+  "why": "фото войны"
+ },
+ "wiki:Lamborghini Countach": {
+  "ok": true,
+  "file": "Lamborghini_Countach_-_Flickr_-_exfordy_(2)_(cropped-2).jpg",
+  "why": "машина"
+ },
+ "wiki:Lamborghini Diablo": {
+  "ok": true,
+  "file": "1995_Lamborghini_Diablo_SE_30.jpg",
+  "why": "машина"
+ },
+ "wiki:Lamborghini Espada": {
+  "ok": true,
+  "file": "1970_Lamborghini_Espada_S2.jpg",
+  "why": "машина"
+ },
+ "wiki:Lamborghini Miura": {
+  "ok": true,
+  "file": "1971_Lamborghini_Miura_P400_SV.jpg",
+  "why": "машина"
+ },
+ "wiki:Louis Blériot": {
+  "ok": true,
+  "file": "Louis_Bleriot.jpg",
+  "why": "портрет"
+ },
+ "wiki:Louis Chevrolet": {
+  "ok": true,
+  "file": "1919_Tacoma_Speedway_Louis_Chevrolet_Marvin_D_Boland_Collection_BOLANDB2009.jpg",
+  "why": "историческое фото на гонке"
+ },
+ "wiki:Marcel Renault": {
+  "ok": true,
+  "file": "Buste_de_Marcel_Renault_au_6e_Salon_de_l'Automobile,_Grand-Palais,_10-_25_décembre_1903.jpg",
+  "why": "бюст 1903 на салоне; не фото человека, но допустимо"
+ },
+ "wiki:Mini": {
+  "ok": true,
+  "file": "Morris_Mini-Minor_1959_(621_AOK).jpg",
+  "why": "Mini 1959"
+ },
+ "wiki:Mohammad Reza Pahlavi": {
+  "ok": true,
+  "file": "Mohammad_Reza_Pahlavi_1973_portrait_(4x5_cropped).jpg",
+  "why": "портрет"
+ },
+ "wiki:NW Präsident": {
+  "ok": true,
+  "file": "PresidentFirstCar.jpg",
+  "why": "адрес ведёт на статью Präsident (автомобиль); фото машины"
+ },
+ "wiki:Opel Patent Motor Car": {
+  "ok": true,
+  "file": "OpelLutzmann.jpg",
+  "why": "машина"
+ },
+ "wiki:Oscar Hedstrom": {
+  "ok": true,
+  "file": "IndianHedstrom.jpg",
+  "why": "историческое фото с мотоциклом Indian"
+ },
+ "wiki:Paris–Bordeaux–Paris": {
+  "ok": false,
+  "file": "Monument_à_Levassor_1907.jpg",
+  "why": "главное фото — памятник Левассору, не гонка"
+ },
+ "wiki:Ralph Nader": {
+  "ok": true,
+  "file": "Ralph_Nader_Headshot_2000.jpg",
+  "why": "портрет 2000"
+ },
+ "wiki:Rolls-Royce 10 hp": {
+  "ok": true,
+  "file": "Rolls-Royce_1011288360.jpg",
+  "why": "машина"
+ },
+ "wiki:Subaru 360": {
+  "ok": true,
+  "file": "1958_Subaru_360_01.jpg",
+  "why": "машина"
+ },
+ "wiki:Suez Crisis": {
+  "ok": true,
+  "file": "Port_Said_from_air.jpg",
+  "why": "Порт-Саид 1956 с воздуха"
+ },
+ "wiki:Tata Indica": {
+  "ok": true,
+  "file": "2000_Tata_Indica_blue.JPG",
+  "why": "машина"
+ },
+ "wiki:Tata Sierra": {
+  "ok": true,
+  "file": "Tata_Sierra_Turbo_GJ10DA0696_(cropped).jpg",
+  "why": "Sierra Turbo первого поколения"
+ },
+ "wiki:Toyota G1": {
+  "ok": true,
+  "file": "1935_Toyoda_Model_G1_Truck_01.jpg",
+  "why": "грузовик"
+ },
+ "wiki:Toyota Prius (XW10)": {
+  "ok": true,
+  "file": "1998_Toyota_Prius_NHW10_Silver_Strara_Metallic_(front).jpg",
+  "why": "машина"
+ },
+ "wiki:Trabant 601": {
+  "ok": true,
+  "file": "1988_VEB_Sachenring_Trabant_P601S_Beige_(1_bearb_Sp)_(cropped).jpg",
+  "why": "машина"
+ },
+ "wiki:Václav Klement": {
+  "ok": true,
+  "file": "Václav_Klement.jpg",
+  "why": "портрет"
+ },
+ "wiki:Václav Laurin": {
+  "ok": true,
+  "file": "Václav_Laurin.jpg",
+  "why": "портрет"
+ }
+}
