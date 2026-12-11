@@ -31,7 +31,7 @@ def get(url, tries=5, timeout=90, raw=False):
             return r if raw else r.decode('utf-8', 'replace')
         except Exception as e:
             log('get retry', k + 1, url[:120], repr(e)[:160])
-            time.sleep(5 * (k + 1))
+            time.sleep((30 if '429' in repr(e) else 5) * (k + 1))
     raise RuntimeError('get failed: ' + url)
 
 
@@ -149,13 +149,13 @@ def cut():
     titles = sorted({e['title'] for e in L})
     info = {}
     for i in range(0, len(titles), 40):
-        d = capi(action='query', prop='imageinfo', iiprop='url|size|mime|extmetadata', titles='|'.join(titles[i:i + 40]))
+        d = capi(action='query', prop='videoinfo', viprop='url|size|mime|derivatives', titles='|'.join(titles[i:i + 40]))
         norm = {n['from']: n['to'] for n in d['query'].get('normalized', [])}
         by = {p['title']: p for p in d['query'].get('pages', [])}
         for t in titles[i:i + 40]:
             p = by.get(norm.get(t, t))
-            if p and p.get('imageinfo'):
-                info[t] = p['imageinfo'][0]
+            if p and (p.get('videoinfo') or p.get('imageinfo')):
+                info[t] = (p.get('videoinfo') or p.get('imageinfo'))[0]
     tmp = '/tmp/_m80_src.bin'
     for e in L:
         cid = e['id']
@@ -168,7 +168,13 @@ def cut():
             log('cut: no info', cid, e['title'])
             continue
         try:
-            open(tmp, 'wb').write(get(v['url'], raw=True, timeout=300))
+            # большой оригинал (wav, flac) — берём mp3-перекодировку Commons: быстрее и без лимита на объём
+            url = v['url']
+            if (v.get('size') or 0) > 25e6:
+                mp3 = [x.get('src') for x in (v.get('derivatives') or []) if 'mp3' in (x.get('transcodekey') or x.get('type') or '')]
+                if mp3: url = mp3[0]
+            open(tmp, 'wb').write(get(url, raw=True, timeout=300))
+            time.sleep(1.0)
             dur = float(sh(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', tmp]).strip() or 0)
             d = min(e.get('d') or dur, dur)
             t0 = e.get('t', 0)
