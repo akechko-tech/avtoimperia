@@ -911,10 +911,14 @@ function dnfTarget(y,t){const base=y<1900?0.5:y<1906?0.45:y<1912?0.38:y<1920?0.3
 function wearSetup(c,trk,rc){
   const tr=TERR[trk.cfg.terr]||TERR.dirt,p=parts(c.md),km=Math.max(20,rc.km);
   const life=p.w.life*(tr.tyre||1)*(1+0.1*upgOf(c.md,p.w.id));
-  const lifeFrac=clamp(life/km,0.7,3);c.tyreRate=100/(lifeFrac*trk.raceLen);c.tyreSurf0=TYRE_SURF[trk.cfg.terr]||1;
+  // 0.80: кольцо с пит-лейном, а гонка — один круг (круг года по паспорту длинный: Монца 1922 — 10 км): боксы на последнем круге закрыты
+  // (pitOpen), заехать некуда — значит, бака и шин должно хватать до финиша. Раньше расход считался «с остановкой»: бак кончался на 55 %
+  // дистанции, шины стирались до проколов к 83 % — и все, игрок и соперники, дважды стояли с канистрой и доезжали на ободах
+  const noStop=!!(trk.pit&&trk.cfg.laps<=1);
+  const lifeFrac=noStop?clamp(life/km,1.8,3):clamp(life/km,0.7,3);c.tyreRate=100/(lifeFrac*trk.raceLen);c.tyreSurf0=TYRE_SURF[trk.cfg.terr]||1;
   const expP=clamp(km*p.w.punct*(tr.rough||1)/1100,0,1.4);c.punctRate=expP/trk.raceLen;
   // бака почти хватает на всю гонку — механики заливают с запасом, чтобы доехать без заправки; иначе нужна остановка
-  if(trk.cfg.pits){const range=280/(p.e.fuel||1),f0=range/km,frac=f0>=0.9?clamp(Math.max(f0,1.15),1.15,1.6):clamp(f0,0.55,0.9);c.fuelRate=100/(frac*trk.raceLen);}else c.fuelRate=0;
+  if(trk.cfg.pits){const range=280/(p.e.fuel||1),f0=range/km,frac=f0>=0.9||noStop?clamp(Math.max(f0,1.15),1.15,1.6):clamp(f0,0.55,0.9);c.fuelRate=100/(frac*trk.raceLen);}else c.fuelRate=0;
   twInit(c,rc.y);
   c.wheelChange=(trk.cfg.dur||110)*(p.w.pit?0.022*p.w.pit/0.35:rc.y<1906?0.055:0.042)*(c.st.mech?(c.subMech?1.15:1):1.4)*(c.pitK||1);
 }
