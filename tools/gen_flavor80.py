@@ -11,9 +11,9 @@ keep = []   # старые заметки, подтверждённые помо
 ck = os.path.join(D, 'check-old.tsv')
 if os.path.exists(ck):
     for r in csv.DictReader(open(ck), delimiter='\t'):
-        st = (r.get('status') or r.get('verdict') or '').strip().lower()
-        if st in ('ok', 'верно', 'да'):
-            keep.append((r.get('title') or r.get('t') or '').strip())
+        st = (r.get('верно/неверно') or r.get('status') or '').strip().lower()
+        if st in ('ok', 'верно', 'да') and int(r.get('год') or 0) >= 1961:
+            keep.append((r.get('текст') or r.get('title') or '').strip())
 out = []
 seen = set()
 for r in rows:
@@ -25,6 +25,8 @@ for r in rows:
     if r.get('heroes'):
         item += [0, r['heroes']]
     out.append(item)
+newt = {x[2] for x in out}
+keep = [k for k in keep if k not in newt]
 js = ('/* 0.80, блок 8 (4.19): «Также в номере» 1961–1999 — по источникам (tools/gen_flavor80.py ← research/0.80/paper/flavor.jsonl).\n'
       '   Заметки 0.74 этих лет (по памяти) убираются, кроме подтверждённых. Не править руками. */\n'
       '{const KEEP80=' + json.dumps(keep, ensure_ascii=False) + ';for(let i=FLAVOR.length-1;i>=0;i--){const x=FLAVOR[i];if(x[0]>=1961&&x[0]<=1999&&!x[3]&&!KEEP80.includes(x[2]))FLAVOR.splice(i,1);}}\n'
