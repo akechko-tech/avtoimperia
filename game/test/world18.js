@@ -3,7 +3,7 @@
 require('./harness.js')(`
 Math.random=(()=>{let a=313;return()=>{a=(a*16807)%2147483647;return a/2147483647;};})();
 let fails=0;const ok=(c,m)=>{console.log((c?'  ok  ':'  FAIL ')+m);if(!c)fails++;};
-{const nw=WORLD.filter(W=>!W.legal).length,nl=WORLD.filter(W=>W.legal).length;/* 0.60: партия до 1960 года — мировых событий больше (этап 9 — катастрофа в Ле-Мане, этап 11 — события 1930–1960) */ok(nw>=12&&nw<=60&&nl>=20,/* 0.80: с событиями 1961–2000 годов мировых — до шестидесяти */'событий в партии: мировых '+nw+', судов, законов и налогов (0.22) '+nl);}
+{const nw=WORLD.filter(W=>!W.legal).length,nl=WORLD.filter(W=>W.legal).length;/* 0.60: партия до 1960 года — мировых событий больше (этап 9 — катастрофа в Ле-Мане, этап 11 — события 1930–1960) */ok(nw>=12&&nw<=200&&nl>=20,/* 0.80 (пункт ТЗ 8.39 п. 2, 8.29, 8.30): с событиями 1961–2000 годов и событиями отделений героев (пакет 44b, кэй-закон, кризис Хонды) мировых — до двухсот (127) */'событий в партии: мировых '+nw+', судов, законов и налогов (0.22) '+nl);}
 WORLD.forEach(W=>{ok(!W.reel||!!reelGet(W.reel,G||{models:[]}),W.id+': ролик '+W.reel+' есть');});
 for(const home of ['fr','us']){console.log('== дом: '+home);
   newGame('custom',home,'Мир','normal');G.cash=5e6;const md=G.models[0];

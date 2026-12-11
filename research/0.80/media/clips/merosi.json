@@ -1,0 +1,126 @@
+{
+ "hero": "merosi",
+ "y": 1910,
+ "m": 5,
+ "country": "it",
+ "parts": {
+  "situation": [
+   {
+    "say": "Милан, июнь 1910 года. В Италии мало машин и невысокие доходы; в 1909-м пришёл кризис.",
+    "src": [
+     "https://www.media.stellantis.com/em-en/alfa-romeo/press/storie-alfa-romeo-episode-one-driving-on-board-the-24-hp-from-the-origins-to-the-first-international-victories-1906-1925",
+     "https://www.museoalfaromeo.com/it-it/news/Pages/110Anniversario-collection/24hp.aspx"
+    ],
+    "img": null
+   },
+   {
+    "say": "Лидер — «Фиат»: 1 698 машин в 1910-м, 3 500 рабочих; у «Бьянки» — 450, у «Итала» — 320.",
+    "src": [
+     "https://porschecarshistory.com/wp-content/old/biblio5/53/FIAT.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "«Фиат» строит большие дорогие машины для знати; всё малое и дешёвое ввозят.",
+    "src": [
+     "https://porschecarshistory.com/wp-content/old/biblio5/53/FIAT.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Джузеппе Мерози, 37 лет, землемер из Пьяченцы; осенью 1909-го Стелла заказал ему две машины.",
+    "src": [
+     "https://www.media.stellantis.com/em-en/alfa-romeo/press/storie-alfa-romeo-episode-one-driving-on-board-the-24-hp-from-the-origins-to-the-first-international-victories-1906-1925",
+     "https://www.museoalfaromeo.com/it-it/news/Pages/110Anniversario-collection/24hp.aspx"
+    ],
+    "img": "wiki:Giuseppe Merosi",
+    "img_what": "главное фото статьи en.wikipedia «Giuseppe Merosi» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "say": "Кавалер Уго Стелла выкупает «Даррак» в Портелло с ломбардскими финансистами и гарантией банка.",
+    "src": [
+     "https://www.museoalfaromeo.com/it-it/news/Pages/110Anniversario-collection/24hp.aspx"
+    ],
+    "img": null
+   },
+   {
+    "say": "На заводе больше 200 рабочих «Даррака»; Стелла берёт их всех обратно.",
+    "src": [
+     "https://www.museoalfaromeo.com/it-it/news/Pages/110Anniversario-collection/24hp.aspx"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "«Даррак» не пошёл: лёгкие дешёвые машины не нравились и не тянули на холмах; в 1909-м — ликвидация.",
+    "src": [
+     "https://www.media.stellantis.com/em-en/alfa-romeo/press/storie-alfa-romeo-episode-one-driving-on-board-the-24-hp-from-the-origins-to-the-first-international-victories-1906-1925",
+     "https://porschecarshistory.com/wp-content/old/biblio5/53/FIAT.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "«Фиат» втрое богаче ближайшего соперника «Изотты»: новой фирме нужны покупатели.",
+    "src": [
+     "https://porschecarshistory.com/wp-content/old/biblio5/53/FIAT.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "24 HP для состоятельных",
+    "say": "24 HP: 4 л, 42 л.с., 100 км/ч, 12 000 лир — около двух лет жалованья служащего. Узкий рынок.",
+    "hist": true,
+    "src": [
+     "https://www.media.stellantis.com/em-en/alfa-romeo/press/storie-alfa-romeo-episode-one-driving-on-board-the-24-hp-from-the-origins-to-the-first-international-victories-1906-1925",
+     "https://www.media.stellantis.com/it-it/alfa-romeo/press/alfa-romeo-compie-90-anni-una-storia-italiana"
+    ],
+    "img": null
+   },
+   {
+    "t": "Лёгкие «Даррак»",
+    "say": "Дальше собирать лёгкие «Даррак»: техника понятна, но покупатели их уже отвергли.",
+    "alt": true,
+    "src": [
+     "https://www.media.stellantis.com/em-en/alfa-romeo/press/storie-alfa-romeo-episode-one-driving-on-board-the-24-hp-from-the-origins-to-the-first-international-victories-1906-1925",
+     "https://porschecarshistory.com/wp-content/old/biblio5/53/FIAT.pdf"
+    ],
+    "img": null
+   },
+   {
+    "t": "Начать с малой 12 HP",
+    "say": "Начать с младшей из двух заказанных Стеллой машин — 12 HP, а 24 HP отложить.",
+    "alt": true,
+    "src": [
+     "https://www.media.stellantis.com/em-en/alfa-romeo/press/storie-alfa-romeo-episode-one-driving-on-board-the-24-hp-from-the-origins-to-the-first-international-victories-1906-1925"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Мерози хотел машину под вкус Италии: мощнее «Даррака», с рамой под дорогие кузова.",
+   "src": [
+    "https://www.media.stellantis.com/em-en/alfa-romeo/press/storie-alfa-romeo-episode-one-driving-on-board-the-24-hp-from-the-origins-to-the-first-international-victories-1906-1925"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "Прямая речь Джузеппе Мерози 1909–1910 годов",
+   "Parallel Search (it/en): цитат не найдено"
+  ],
+  [
+   "Число машин в Италии на 1910 год",
+   "источники дают только «несколько тысяч» (Stellantis, про 1906–1909)"
+  ],
+  [
+   "Кадры Commons для всех кадров, кроме отмеченных wiki:",
+   "очередь wk.py перегружена; по поправке основного чата — img:null, подберёт отдельный помощник"
+  ]
+ ]
+}

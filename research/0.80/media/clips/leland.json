@@ -1,0 +1,135 @@
+{
+ "hero": "leland",
+ "y": 1902,
+ "m": 7,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Детройт, август 1902 года. «Олдсмобиль» — 650 долларов: 425 машин в 1901-м, 3 299 в 1902-м.",
+    "src": [
+     "https://porschecarshistory.com/wp-content/old/biblio3/143/Early%20Automobiles%20A%20History%20in%20Advertising%20Line%20Art,%201890-1930.pdf",
+     "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Машина — редкость: в штате Нью-Йорк зарегистрировано меньше 1 000 автомобилей.",
+    "src": [
+     "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Дорог с твёрдым покрытием — около 200 миль на всю страну.",
+    "src": [
+     "https://www.chicagotribune.com/1997/08/17/a-century-of-riches-and-roadblocks"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Генри Лиланд, 59 лет, станочник; с сыном Уилфредом держит «Лиланд и Фолконер».",
+    "src": [
+     "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/leland-henry-m"
+    ],
+    "img": "wiki:Henry M. Leland",
+    "img_what": "портрет Генри Лиланда, 1909 год (главное фото статьи en.wikipedia)",
+    "img_year": 1909
+   },
+   {
+    "say": "Фирма поставляет «Олдсу» около 2 000 моторов: 3,7 л. с. против 3,0 у моторов братьев Додж.",
+    "src": [
+     "https://www.motortrend.com/news/on-this-day-cadillac-born-from-the-ashes-of-fords-failure-in-1902-165069",
+     "https://www.hagerty.com/media/people/american-frenemies-cadillac-and-lincoln-were-launched-by-the-same-man"
+    ],
+    "img": null
+   },
+   {
+    "say": "Деньги и завод — у Мёрфи и пайщиков фирмы Форда; Форд ушёл, идёт оценка для ликвидации.",
+    "src": [
+     "https://www.motortrend.com/news/on-this-day-cadillac-born-from-the-ashes-of-fords-failure-in-1902-165069",
+     "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Фирма Форда «Детройт Аутомобил» продержалась 16 месяцев; «Генри Форд Компани» на грани.",
+    "src": [
+     "https://www.hagerty.com/media/people/american-frenemies-cadillac-and-lincoln-were-launched-by-the-same-man"
+    ],
+    "img": null
+   },
+   {
+    "say": "Рынок держит «Олдс»: 3 299 машин в 1902-м. К январскому салону нужны две машины.",
+    "src": [
+     "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf",
+     "https://www.hagerty.com/media/people/american-frenemies-cadillac-and-lincoln-were-launched-by-the-same-man"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Машина с мотором Лиланда",
+    "say": "Мотор «Малый Геркулес»: 10,25 л. с. с 1,6 литра. Плюс — мощность, цена; минус — вы не хозяин.",
+    "hist": true,
+    "src": [
+     "https://www.hagerty.com/media/people/american-frenemies-cadillac-and-lincoln-were-launched-by-the-same-man",
+     "https://www.motortrend.com/news/on-this-day-cadillac-born-from-the-ashes-of-fords-failure-in-1902-165069"
+    ],
+    "img": "wiki:Cadillac Runabout and Tonneau",
+    "img_what": "«Кадиллак» Runabout образца 1903 года, построен осенью 1902 (главное фото статьи en.wikipedia, File:Cadillac Model A 1902)",
+    "img_year": 1902
+   },
+   {
+    "t": "Остаться поставщиком",
+    "say": "Поставлять «Олдсу» моторы и коробки. Плюс — заказ; минус — зависимость от одного покупателя.",
+    "alt": true,
+    "src": [
+     "https://www.motortrend.com/news/on-this-day-cadillac-born-from-the-ashes-of-fords-failure-in-1902-165069",
+     "https://www.hagerty.com/media/people/american-frenemies-cadillac-and-lincoln-were-launched-by-the-same-man"
+    ],
+    "img": null
+   },
+   {
+    "t": "Ставка на скорость",
+    "say": "Путь Форда: гоночные машины. Плюс — имя; минус — пайщикам нужна обычная, рыночная машина.",
+    "alt": true,
+    "src": [
+     "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf",
+     "https://www.hagerty.com/media/people/american-frenemies-cadillac-and-lincoln-were-launched-by-the-same-man"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "who": "Генри Лиланд",
+   "line": "Наш мотор втрое мощнее олдсовского. Его детали взаимозаменяемы.",
+   "orig": "The engine we worked out at L&F has three times the power of an Olds engine. Its parts are interchangeable",
+   "when": "август 1902 года, перед пайщиками",
+   "src": [
+    "https://www.hagerty.com/media/people/american-frenemies-cadillac-and-lincoln-were-launched-by-the-same-man"
+   ],
+   "note": "Цитата дана Hagerty в пересказе; первичный источник не назван; начало цитаты, без конца.",
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "цены и налоги на автомобили в США 1902",
+   "поиск Parallel — страницы не найдены"
+  ],
+  [
+   "цитата-источник Hagerty первичный (Hendry, Cadillac: The Complete History)",
+   "страница Hagerty не называет страницу книги"
+  ],
+  [
+   "дата основания: 22 августа (Pound, MotorTrend, Hagerty-текст пишет 27 августа и 22 августа); в подписях не приводится",
+   "Hagerty, Detroit Historical Society"
+  ]
+ ]
+}

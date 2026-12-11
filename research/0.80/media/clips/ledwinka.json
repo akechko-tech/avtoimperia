@@ -1,0 +1,148 @@
+{
+ "hero": "ledwinka",
+ "y": 1897,
+ "m": 5,
+ "country": "cz",
+ "parts": {
+  "situation": [
+   {
+    "say": "Нессельсдорф, июнь 1897 года. В Австро-Венгрии известен лишь прототип Маркуса 1888 года.",
+    "src": [
+     "https://de.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Вагонный завод с 1850 года, теперь акционерное общество. Главное дело — вагоны.",
+    "src": [
+     "https://de.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft",
+     "https://en.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Барон Либих проехал на «Бенце» около 1 000 км и убеждает директора строить автомобили.",
+    "src": [
+     "https://www.auto-histories.org/tatra-featured-car/tatra-the-beginning",
+     "https://en.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Гансу Ледвинке 19 лет: венский слесарь по выучке, учится в ремесленной школе.",
+    "src": [
+     "https://www.voz.co.at/VKMA/Oe_K_P_u_K/LEDWINKA_Hans/Index.html"
+    ],
+    "img": "wiki:Hans Ledwinka",
+    "img_what": "портрет Ганса Ледвинки, 1942"
+   },
+   {
+    "say": "Директор Гуго Фишер фон Рёслерштамм, инженер-железнодорожник, решает строить автомобиль.",
+    "src": [
+     "https://de.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft",
+     "https://en.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Инженеры Румплер и Заге, мастер Свитак. Образец — «Бенц», мотор добыл Либих.",
+    "src": [
+     "https://de.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft",
+     "https://www.auto-histories.org/tatra-featured-car/tatra-the-beginning"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Автомобиль — побочная затея; опыта с бензиновым мотором нет, придётся копировать «Бенц».",
+    "src": [
+     "https://en.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft",
+     "https://www.auto-histories.org/tatra-featured-car/tatra-the-beginning"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "К 1905 году в Австро-Венгрии не больше восьми автозаводов; серии — сотни машин.",
+    "src": [
+     "https://encyclopedia.1914-1918-online.net/article/automobile-industry-austria-hungary/"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Копия «Бенца» на кузове коляски",
+    "say": "«Президент» по образцу «Бенца» в кузове коляски: хорош для показа, но тяжёл.",
+    "hist": true,
+    "src": [
+     "https://de.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft",
+     "https://www.auto-histories.org/tatra-featured-car/tatra-the-beginning"
+    ],
+    "img": "wiki:NW Präsident",
+    "img_what": "Нессельсдорф «Президент», 1897"
+   },
+   {
+    "t": "Электромобиль, как у Лонера",
+    "say": "Электромобиль, как у венской фирмы Лонер: тихо и просто, но дальность мала.",
+    "alt": true,
+    "src": [
+     "https://de.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Паровая тяга",
+    "say": "Паровая тяга: завод построит паровой автобус в 1900 году. Риск — тяжесть и подготовка пара.",
+    "alt": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/Nesselsdorfer_Wagenbau-Fabriks-Gesellschaft",
+     "https://www.auto-histories.org/tatra-featured-car/tatra-the-beginning"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "ambition": {
+   "say": "Ледвинку взяли чертить вагоны, но он сам напросился на первый автомобиль: его цель — машины.",
+   "src": [
+    "https://www.voz.co.at/VKMA/Oe_K_P_u_K/LEDWINKA_Hans/Index.html",
+    "https://www.auto-histories.org/tatra-featured-car/tatra-the-beginning"
+   ],
+   "img": "wiki:Hans Ledwinka",
+   "img_what": "портрет Ганса Ледвинки, 1942"
+  }
+ },
+ "notes": [
+  "Ледвинка вступил в должность 1 сентября 1897 года (voz.co.at), то есть позже июня старта в игре; в подписях «кто есть кто» указано только то, что было до старта (возраст, выучка). Стоит сверить HERO_START.",
+  "«Дальность мала» в подписи электромобиля — общее суждение, в источнике прямо не названо (проверить или смягчить)."
+ ],
+ "not_found": [
+  [
+   "прямая речь Ледвинки с оригиналом",
+   "voz.co.at, auto-histories: цитаты нет"
+  ],
+  [
+   "число автомобилей и цена автомобиля в Австро-Венгрии 1897 года",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "число рабочих завода в 1897 году",
+   "Parallel: в выдаче нет (5 650 — на 1914 год)"
+  ],
+  [
+   "кадры (Commons-файлы)",
+   "очередь wk.py перегружена; указаны статьи Википедии с проверенным главным фото или null — кадры подберёт отдельный помощник"
+  ]
+ ]
+}

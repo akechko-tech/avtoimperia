@@ -149,6 +149,7 @@ with sync_playwright() as p:
     t = js("document.getElementById('sheetBody').textContent")
     ok('Опыт компании' in t and 'Шаг 1. Тип узла' in t and 'массовое производство' in t and 'Авиамотор' in t and 'undefined' not in t and 'NaN' not in t, 'лист «Своя разработка»: шесть областей опыта и выбор узла')
     pg.click('#sheetBody [data-act=ownCat][data-k=e]'); pg.wait_for_timeout(300)
+    if pg.locator('#sheetBody [data-act=ownBase]').count(): pg.click('#sheetBody [data-act=ownBase][data-id^=e] >> nth=0'); pg.wait_for_timeout(250)   # 0.77: шаг «какой узел берём за основу»
     pg.click('#sheetBody [data-act=ownTech][data-id=ohc]'); pg.wait_for_timeout(250)
     pg.click('#sheetBody [data-act=ownGoal][data-g=power]'); pg.wait_for_timeout(250)
     r = js("({t:document.getElementById('sheetBody').textContent,dis:document.querySelector('#sheetBody [data-act=ownStart]').disabled,n:document.querySelectorAll('#sheetBody .chip.on').length})")
@@ -196,7 +197,7 @@ with sync_playwright() as p:
     ok(js("!!document.querySelector('[data-act=recOpen]')"), 'во вкладке «Гонки» — карточка «Мировые рекорды»')
     pg.click('[data-act=recOpen]'); pg.wait_for_timeout(300)
     t = js("document.getElementById('sheetBody').textContent")
-    ok('Рекорд скорости на суше' in t and 'Суточный рекорд' in t and 'Держит:' in t and 'undefined' not in t and 'NaN' not in t, 'лист «Мировые рекорды»: строки рекордов и кто их держит')
+    ok('Рекорд скорости на суше' in t and ('Суточный рекорд' in t or 'за 24 часа' in t) and 'Держит:' in t and 'undefined' not in t and 'NaN' not in t, 'лист «Мировые рекорды»: строки рекордов и кто их держит')
     pg.click('#sheetBody [data-act=recBuild]'); pg.wait_for_timeout(300)
     pg.click('#sheetBody [data-act=recOpt][data-v=two]'); pg.wait_for_timeout(250)
     r = js("({t:document.getElementById('sheetBody').textContent,dis:document.querySelector('#sheetBody [data-act=recStart]').disabled})")

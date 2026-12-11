@@ -1,0 +1,125 @@
+{
+ "hero": "renault",
+ "y": 1899,
+ "m": 0,
+ "country": "fr",
+ "parts": {
+  "situation": [
+   {
+    "say": "Париж, январь 1899 года. За 1898 год во Франции собрано 1 631 автомобиль — игрушка богатых.",
+    "src": [
+     "https://fr.wikipedia.org/wiki/Industrie_automobile_fran%C3%A7aise"
+    ],
+    "img": null
+   },
+   {
+    "say": "Цена вуатюретки — 3 500 франков, десять лет зарплаты рабочего. У Луи вал вместо цепи.",
+    "src": [
+     "https://lautomobileancienne.com/renault-type-a",
+     "https://www.planeterenault.com/15-histoire/18-entreprise/5387-1-debuts-louis-renault-sa-voiturette-1898-1914"
+    ],
+    "img": "wiki:Renault Voiturette",
+    "img_what": "Renault Voiturette 1898–1903",
+    "img_year": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Луи Рено, 21 год, сын торговца тканями. В 1898-м он переделал трицикл «Де Дион-Бутон» в вуатюретку.",
+    "src": [
+     "https://www.planeterenault.com/15-histoire/18-entreprise/5387-1-debuts-louis-renault-sa-voiturette-1898-1914",
+     "https://chateaudecompiegne.fr/collection/periode/naissance-et-evolution-de-lautomobile"
+    ],
+    "img": "wiki:Louis Renault (industrialist)",
+    "img_what": "портрет Луи Рено",
+    "img_year": null
+   },
+   {
+    "say": "Братья Марсель и Фернанд дадут деньги: «Рено Фрер», 60 000 франков, основана 25 февраля.",
+    "src": [
+     "https://fr.wikipedia.org/wiki/Marcel_Renault",
+     "https://sites.google.com/view/associationrenaulthistoire/un-peu-d-histoire/chronique-renault/a-i-la-periode-louis-renault-1898-1944/1-des-debuts-dynamiques-1898---1914"
+    ],
+    "img": "wiki:Marcel Renault",
+    "img_what": "портрет Марселя Рено",
+    "img_year": null
+   },
+   {
+    "say": "Соперники: «Пежо» — 156 машин в 1898 году, «Панар» — 240 в 1897-м. У Рено 6 рабочих.",
+    "src": [
+     "https://fr.wikipedia.org/wiki/Industrie_automobile_fran%C3%A7aise",
+     "https://presse.renault.de/womit-alles-begann?lang=deu"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Денег мало: 60 000 франков и 2 года срока. Братья ждут не больше 30 машин.",
+    "src": [
+     "https://www.planeterenault.com/15-histoire/18-entreprise/5387-1-debuts-louis-renault-sa-voiturette-1898-1914",
+     "https://presse.renault.de/womit-alles-begann?lang=deu",
+     "https://www.lalsace.fr/magazine-automobile/2021/09/25/louis-renault-le-destin-controverse-d-un-genie-industriel"
+    ],
+    "img": null
+   },
+   {
+    "say": "Марку никто не знает: на Салоне в июне 1899-го вуатюретка пройдёт незамеченной.",
+    "src": [
+     "https://sites.google.com/view/associationrenaulthistoire/un-peu-d-histoire/chronique-renault/a-i-la-periode-louis-renault-1898-1944/1-des-debuts-dynamiques-1898---1914"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Гонки между городами",
+    "say": "Как было: гонки между городами. Победы в Париж — Трувиль дают известность; риск — жизнь пилотов.",
+    "hist": true,
+    "src": [
+     "https://sites.google.com/view/associationrenaulthistoire/un-peu-d-histoire/chronique-renault/a-i-la-periode-louis-renault-1898-1944/1-des-debuts-dynamiques-1898---1914",
+     "https://www.planeterenault.com/15-histoire/18-entreprise/5387-1-debuts-louis-renault-sa-voiturette-1898-1914",
+     "http://histoire-image.org/etudes/voitures-renault"
+    ],
+    "img": null
+   },
+   {
+    "t": "Продавать патент",
+    "say": "Продавать патент: лицензию на прямую передачу купят все. Деньги без завода, но без своей марки.",
+    "alt": true,
+    "src": [
+     "https://www.lalsace.fr/magazine-automobile/2021/09/25/louis-renault-le-destin-controverse-d-un-genie-industriel"
+    ],
+    "img": null
+   },
+   {
+    "t": "Только Салон и каталог",
+    "say": "Только Салон и каталог: спокойно, но в 1899 году Салон прошёл незамеченным.",
+    "alt": true,
+    "src": [
+     "https://sites.google.com/view/associationrenaulthistoire/un-peu-d-histoire/chronique-renault/a-i-la-periode-louis-renault-1898-1944/1-des-debuts-dynamiques-1898---1914"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "В гонках Луи видит способ показать качества своих машин: победа — лучшая реклама.",
+   "src": [
+    "https://www.lalsace.fr/magazine-automobile/2021/09/25/louis-renault-le-destin-controverse-d-un-genie-industriel",
+    "https://presse.renault.de/womit-alles-begann?lang=deu"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Луи Рено о цели фирмы 1899 года",
+   "planeterenault.com, lalsace.fr, presse.renault.de, histoire-image.org: цитаты нет"
+  ],
+  [
+   "число проданных машин на рынке Франции на январь 1899 по классам",
+   "fr.wikipedia Industrie automobile française: только общий выпуск 1898 — 1 631"
+  ]
+ ],
+ "note": "1 631 — выпуск 1898 по fr.wikipedia; у Panhard за 1898 в таблице пусто (240 — 1897). 71 или 76 машин в 1899 — источники спорят (не использовано)."
+}

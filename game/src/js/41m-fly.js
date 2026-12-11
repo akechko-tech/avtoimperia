@@ -11,7 +11,7 @@ function flyEl(){if(FLY.el)return FLY.el;const d=document.createElement('div');d
   <div class="f-ins" id="fIns"></div><div class="f-msg" id="fMsg"></div><div class="f-mark" id="fMark" hidden><i></i><b></b></div><div class="f-aim" id="fAim" hidden><i></i><b></b></div><div class="f-warn" id="fWarn" hidden></div>
   <div class="f-thr" id="fThr"><div class="f-thr-bar"><i id="fThrI"></i><em id="fThrK"></em></div><b>ГАЗ</b></div>
   <div class="f-stick" id="fStick"><div class="f-base" id="fBase"><div class="f-knob" id="fKnob"></div></div></div><button class="f-hold" id="fHold" aria-label="Что делает отпущенная ручка">ручка: держит</button>
-  <button class="f-fire" id="fFire" hidden>ОГОНЬ</button><button class="f-bomb" id="fBomb" hidden>БОМБЫ</button><button class="f-brake" id="fBrake" hidden>ТОРМОЗ</button>
+  <button class="f-fire" id="fFire" hidden>ОГОНЬ</button><button class="f-bomb" id="fBomb" hidden>БОМБЫ</button><button class="f-brake" id="fBrake" hidden>ТОРМОЗ</button><button class="f-msl80" id="fMsl" hidden>РАКЕТА</button><button class="f-flr80" id="fFlr" hidden>ЛОВУШКИ</button><div class="f-tog80" id="fTog80" hidden><button id="fAB80" hidden>Форсаж</button><button id="fAbk80" hidden>Щитки</button><button id="fFlap80" hidden>Закрылки</button><button id="fAlt80" hidden>Держать высоту</button></div>
   <div class="f-eng" id="fEng" hidden></div><div class="f-skip" id="fSkipBox" hidden></div><div class="f-rain" id="fRain" hidden></div><div class="f-flash" id="fFlash"></div>
   <div class="f-load" id="fLoad"><b id="fLoadT">Выкатываем аэроплан…</b><span id="fLoadS"></span></div>
   <div class="f-help" id="fHelpBox" hidden></div><div class="f-end" id="fEnd" hidden></div>`;
@@ -24,7 +24,8 @@ function flyBind(){const $=id=>document.getElementById(id),st=FLY.st;
   const up=e=>{if(e.pointerId!==st.id)return;st.id=null;st.x=0;st.y=0;knob.style.transform='';stick.classList.remove('on');};stick.addEventListener('pointerup',up);stick.addEventListener('pointercancel',up);
   const thr=$('fThr');let tid=null;const setT=e=>{const b=thr.querySelector('.f-thr-bar').getBoundingClientRect();FLY.thrT=clamp(1-(e.clientY-b.top)/b.height,0,1);if(FL.on&&FL.me&&!FLY.auto)FL.me.ctl.thr=FLY.thrT;};
   thr.addEventListener('pointerdown',e=>{tid=e.pointerId;try{thr.setPointerCapture(e.pointerId);}catch(_){errQuiet(_);}setT(e);e.preventDefault();});thr.addEventListener('pointermove',e=>{if(e.pointerId===tid)setT(e);});thr.addEventListener('pointerup',()=>{tid=null;});thr.addEventListener('pointercancel',()=>{tid=null;});
-  const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{FLY[k]=true;b.classList.add('down');e.preventDefault();});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>{FLY[k]=false;b.classList.remove('down');}));};hold('fFire','fire');hold('fBomb','bomb');
+  const hold=(id,k)=>{const b=$(id);b.addEventListener('pointerdown',e=>{FLY[k]=true;b.classList.add('down');e.preventDefault();});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>{FLY[k]=false;b.classList.remove('down');}));};hold('fFire','fire');hold('fBomb','bomb');hold('fMsl','msl80');hold('fFlr','flr80');/* 0.80, блок 10: ракеты, ловушки и переключатели по эпохе (43l2-arms80.js) */
+  [['fAB80','ab80','Форсаж'],['fAbk80','abk80','Тормозные щитки'],['fFlap80','flap80','Закрылки'],['fAlt80','alt80','Автопилот держит высоту']].forEach(([id,k,n])=>{const b=$(id);if(b)b.onclick=()=>{FLY[k]=!FLY[k];b.classList.toggle('on',!!FLY[k]);flToast(n+(FLY[k]?': включено':': выключено'));};});
   // 0.61: что делает отпущенная ручка — держит наклон и крен (по умолчанию) или выравнивает аэроплан, как раньше; выбор помнится
   $('fHold').onclick=()=>{flyHoldSet(!FLY.hold);flToast(FLY.hold?'Ручка держит: отпустили — аэроплан идёт, как шёл':'Ручка ровняет: отпустили — лётчик выводит в горизонт');};
   $('fCam').onclick=()=>{FLY.cam=(FLY.cam+1)%4;FLY.ce=null;flToast(['Вид сзади','Из кабины','Издали','С земли'][FLY.cam]);};
@@ -129,7 +130,7 @@ function flyHUD(dt,cam){FLY.hudT-=dt;const me=FL.me,M=FL.mi;flyMark(cam);if(FLY.
   $('fClock').textContent=M&&M.clock?M.clock():'';if(M&&M.goal)$('fGoal').innerHTML=M.goal()+(FL.wx?'<em class="wx">'+wxLine(me)+'</em>':'');
   if(FL.wx){const r=$('fRain');r.hidden=!(FL.wx.rain>0.05);if(!r.hidden)r.style.opacity=(0.25+FL.wx.rain*0.6)*(cam.cock?1.2:1);const f=$('fFlash');f.style.opacity=FL.wx.flash>0?FL.wx.flash*0.55:0;}{const b=M&&M.board?M.board():'';$('fBoard').innerHTML=b;$('fBoard').hidden=!b;}/* 0.49: у задания без таблицы (первый полёт) в углу висела пустая серая плашка — или таблица прошлого полёта */
   $('fAuto').hidden=!(M&&M.auto&&!me.gnd);$('fLand').hidden=!(M&&M.land&&(FLY.landing||M.canLand&&M.canLand()));$('fLand').textContent=FLY.landing?'Сам':'Сесть';$('fLand').classList.toggle('on',!!FLY.landing);$('fWarp').textContent='×'+FLY.warp;
-  $('fFire').hidden=!(M&&M.guns);$('fBomb').hidden=!(M&&M.bombs);}
+  $('fFire').hidden=!(M&&M.guns);$('fBomb').hidden=!(M&&M.bombs);arms80Hud($,M,me);}
 // метка цели: на экране — кружок с расстоянием, за экраном — стрелка у края
 function flyMark(cam){const el=document.getElementById('fMark'),M=FL.mi,tg=M&&M.target?M.target():null;flyAimMark();flyFoeMarks();if(!tg){el.hidden=true;return;}
   const VP=FWR.VPf;if(!VP)return;const p=[tg[0],tg[1]===undefined?FL.me.p[1]:tg[1],tg[2]],cw=VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15];let x=(VP[0]*p[0]+VP[4]*p[1]+VP[8]*p[2]+VP[12])/cw,y=(VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13])/cw;
@@ -150,7 +151,7 @@ function flyFront(m,md,P){if(!flyCan())return false;return flyStart({kind:'war',
 function flApplyOnce(M){const ap=M.apply;M.apply=()=>{if(M.applied)return;M.applied=1;if(ap)ap();};return M;}
 function flyStart(cfg){if(FL.on)return true;const s=G;let M;
   /* 0.60, этап 10: полёт на вертолёте пока не показывается — только расчёт */
-  if(cfg&&cfg.md&&typeof airParts==='function'&&airParts(cfg.md).f.heli){try{pendingToasts.push('🚁 Полёт на вертолёте пока не показывается');}catch(_){errQuiet(_);}return false;}try{M=flMission(cfg);}catch(e){console.error(e);return false;}
+  /* 0.80, блок 10 (ТЗ 4.15): вертолёт летает — свой расчёт flHeli80 (41l-flight.js) */try{M=flMission(cfg);}catch(e){console.error(e);return false;}
   flApplyOnce(M);
   const el=flyEl(),cv=document.getElementById('rgl');if(!cv)return false;let ok=false;try{ok=g3Init(cv);}catch(e){ok=false;}if(!ok)return false;
   FL.on=true;FL.cfg=cfg;FL.mi=M;FL.paused=false;FL.t=0;FL.k=1;FL.noFail=false;FL.wind=[0,0,0];FL.wx=null;FL.fire=false;FL.bomb=false;
@@ -165,7 +166,8 @@ function flyStart(cfg){if(FL.on)return true;const s=G;let M;
     setTimeout(()=>{if(!FL.on||FL.mi!==M)return;try{flySetup(mood);}catch(e){console.error(e);flyFail(e);}},30);});
   return true;}
 function flySetup(mood){const s=G,M=FL.mi,cfg=FL.cfg,t=tNow(s),md=cfg.md;
-  fwBuild(M.place,{y:t,m:s.m,A:M.A,B:M.B,sea:!!M.st.sea,objs:M.objs,mood,seed:s.y});
+  const rw80=typeof rwFly80==='function'?rwFly80(M):null;/* 0.80, блок 10: своё поле — длиной своей полосы, стройка видна (105h2-rw80.js) */
+  fwBuild(M.place,{y:t,m:M.m80!=null?M.m80:s.m,A:M.A,B:M.B,sea:!!M.st.sea,objs:M.objs,mood,seed:s.y,th:M.th80,carrier:!!M.carrier,afR:rw80&&!M.B?rw80.afR:undefined,rwB80:rw80&&rw80.build});
   FW.objOpt={stands:M.stands,crowd:M.crowd,parked:M.parked,c:s.country};FW.sunAz=1.9+(hashStr(M.place+s.y)%100)/100*1.2;FW.loading=true;
   fwPrepare(mood);FWR.sky=G3.cache.tx&&G3.cache.tx.sky[mood];FWR.postOn=!!(G3.postOK&&gq().post&&!(AU.on&&AU.on.post===false));FWR.scale=1;FWR.lowQ=false;
   FL.k=M.kind==='cross'?M.kd:1;
@@ -181,6 +183,7 @@ function flySetup(mood){const s=G,M=FL.mi,cfg=FL.cfg,t=tNow(s),md=cfg.md;
   if(!AU.on.flyHelp){try{AU.on.flyHelp=1;localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){errQuiet(_);}setTimeout(()=>{if(FL.on)flyHelp();},400);}
   else if(FL.mi&&FL.mi.guns&&!AU.on.frHelp51){try{AU.on.frHelp51=1;localStorage.setItem('avt-audio',JSON.stringify(AU.on));}catch(_){errQuiet(_);}setTimeout(()=>{if(FL.on)flyHelp();},400);}/* 0.51: первый боевой вылет — показать, что значат метки и прицел */
   else flToast(M.kind==='test'?'Газ — до отказа!':'Удачи!');
+  {const w=typeof rwWarn80==='function'?rwWarn80(M,md,t):'';if(w)setTimeout(()=>{if(FL.on)flToast(w,'bad');},600);}/* 0.80, блок 10: полосы не хватает — до разбега, а не на краю поля */
   setTimeout(()=>{if(FW)FW.loading=false;},2500);
   cancelAnimationFrame(FLY.raf);FLY.raf=requestAnimationFrame(flyLoop);}
 function flyLoop(now){if(!FL.on)return;FLY.raf=requestAnimationFrame(flyLoop);const dtR=Math.min(0.05,Math.max(0.001,(now-(FLY.last||now))/1000));FLY.last=now;

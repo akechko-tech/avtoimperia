@@ -1,0 +1,13 @@
+section	what	where_searched	note
+takeoff	F-86F разбег при полном весе (ground run feet)	web_search (aircraftinformation.info, wiki, DCS manual): только вес, разбег не дан; записано лишь: -40 крыло срезало 800 ft разбега	нужна карточка SAC F-86F на generalstaff.org
+takeoff	Vickers Vimy измеренная взлётная дистанция	aircraftinvestigation.info (расчётная 229-236 м)	измеренной нет
+takeoff	Comet 1 реальная потребная длина ВПП	aircraftinvestigation.info (расчёт 2128 м)	
+takeoff	F-104 полный вес, F-104G	migflug (только F-104C 15000 lb)	
+insignia	Египет 1945-58 (цвета колец), Сирия 1949-58 / 1961-63, Ливия 1951-69 / 1969-77 (цвета)	crwflags, wiki, cocardes.monde.online.fr — только картинки	цвета не в тексте
+insignia	Израиль по годам (1948 первый знак)	en.wiki IAF	только текущий знак
+insignia	Пакистан: какой круг снаружи	crwflags	нет
+weapons	flares_chaff на истребителях (первые тепловые ловушки/дипольные), airbrakes (тормозные щитки на истребителе — первые), flaps (закрылки на истребителе), radio_rt одноместный 1914-18	web_search один запрос	не найдено; найдено только: A-36 Apache — Mustang с тормозными щитками (Fighter-bomber en.wiki); Window на бомбардировщиках
+weapons	AIM-9L в строю (год: 1977/78)	en.wiki AIM-9, IWM	год поступления не назван; найден только первый бой 1981 и Фолкленды 1982
+weapons	СРД-1 на МиГ-15 (в строю)	avvakul.ru	только СРД-1М на МиГ-17 после 1953
+runways	Жуковский (ЛИИ) длина, Эдвардс; Темпельхоф/Кройдон первые бетонные в Европе	не искал в этот заход	остаток
+runways	типичная длина военной ВПП СССР 1950-60-х	не искал	

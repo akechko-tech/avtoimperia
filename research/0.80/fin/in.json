@@ -1,0 +1,866 @@
+{
+"c": "in",
+"yield": [
+[
+1946,
+2.83,
+"https://rbidocs.rbi.org.in/rdocs/content/PDFs/89654.pdf"
+],
+[
+1950,
+3.23,
+"https://rbidocs.rbi.org.in/rdocs/content/PDFs/89654.pdf"
+],
+[
+1951,
+3.7,
+"https://documents1.worldbank.org/curated/en/559561468267325071/pdf/multi0page.pdf"
+],
+[
+1962,
+4.3,
+"https://documents1.worldbank.org/curated/en/559561468267325071/pdf/multi0page.pdf"
+],
+[
+1983,
+9.29,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1984,
+9.98,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1985,
+11.08,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1986,
+11.38,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1987,
+11.25,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1988,
+11.4,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1989,
+11.49,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1990,
+11.41,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1991,
+11.78,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1992,
+12.46,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1993,
+12.63,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1994,
+11.9,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1995,
+13.75,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1996,
+13.69,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1997,
+12.01,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1998,
+11.86,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+],
+[
+1999,
+11.77,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=15909"
+]
+],
+"loans": [
+{
+"n": "3 % заём правительства Индии, 7 лет (август 1951)",
+"cup": 3,
+"y0": 1951,
+"y1": 1958,
+"src": "https://rbidocs.rbi.org.in/rdocs/content/PDFs/90022.pdf"
+},
+{
+"n": "3,5 % National Plan Bonds (2-я серия) 1965, выпуск 1 июля 1955, цена 98-8, доходность к погашению 3,68 %",
+"cup": 3.5,
+"y0": 1955,
+"y1": 1965,
+"src": "http://rbidocs.rbi.org.in/rdocs/content/PDFs/90010.pdf"
+},
+{
+"n": "4 % заём 1967 (август 1955, 12 лет)",
+"cup": 4,
+"y0": 1955,
+"y1": 1967,
+"src": "http://rbidocs.rbi.org.in/rdocs/content/PDFs/90010.pdf"
+},
+{
+"n": "3,75 % десятилетний заём и 4 % заём до 1972 (август 1957)",
+"cup": 3.75,
+"y0": 1957,
+"y1": 1967,
+"src": "https://rbidocs.rbi.org.in/rdocs/content/PDFs/90022.pdf"
+},
+{
+"n": "5,5 % заём на 30 лет, по номиналу (апрель 1969)",
+"cup": 5.5,
+"y0": 1969,
+"y1": 1999,
+"src": "https://rbidocs.rbi.org.in/rdocs/content/PDFs/90076.pdf"
+},
+{
+"n": "4,75 % заём на 7 лет (июль 1969)",
+"cup": 4.75,
+"y0": 1969,
+"y1": 1976,
+"src": "https://rbidocs.rbi.org.in/rdocs/content/PDFs/90076.pdf"
+},
+{
+"n": "Выпуски 1977-78: 10 лет 6 %, 17 лет 6,25 %, 28 лет 6,75 % (макс. купон 6,5 -> 6,75)",
+"cup": 6,
+"y0": 1977,
+"y1": 1987,
+"src": "https://rbidocs.rbi.org.in/rdocs/content/PDFs/90076.pdf"
+},
+{
+"n": "Макс. купон на займы центра 11,5 % к 1985-86 (в 1977-78 было 6,5 %); 5 лет 10 %, 20 лет 11,5 % в 1990",
+"cup": 11.5,
+"y0": 1985,
+"y1": 1992,
+"src": "https://rbidocs.rbi.org.in/rdocs/content/PDFs/Chapter15_04122018.pdf"
+},
+{
+"n": "Аукционные займы 1992-93: 5 лет 12,0 %, 10 лет 12,75 %",
+"cup": 12.75,
+"y0": 1992,
+"y1": 2002,
+"src": "https://rbidocs.rbi.org.in/rdocs/content/PDFs/RBIvol404122018_PartB.pdf"
+}
+],
+"disc": [
+[
+1935,
+7,
+3.5,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1935,
+11,
+3,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1951,
+11,
+3.5,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1957,
+5,
+4,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1963,
+1,
+4.5,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1964,
+9,
+5,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1965,
+2,
+6,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1968,
+3,
+5,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1971,
+1,
+6,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1973,
+5,
+7,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1974,
+7,
+9,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1981,
+7,
+10,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1991,
+7,
+11,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1991,
+10,
+12,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1997,
+4,
+11,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1997,
+6,
+10,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1997,
+10,
+9,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1998,
+1,
+11,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1998,
+3,
+10.5,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1998,
+4,
+10,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1998,
+4,
+9,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+1999,
+3,
+8,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+2000,
+4,
+7,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+],
+[
+2000,
+7,
+8,
+"https://www.rbi.org.in/SCRIPTs/chro_bankrate.aspx"
+]
+],
+"lend": [
+[
+1970,
+"7.00-8.50",
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1971,
+8.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1972,
+8.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1973,
+"8.50-9.00",
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1974,
+"9.00-13.50",
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1975,
+14,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1976,
+14,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1977,
+13,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1978,
+13,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1979,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1980,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1981,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1982,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1983,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1984,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1985,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1986,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1987,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1988,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1989,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1990,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1991,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1992,
+19,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1993,
+19,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1994,
+15,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1995,
+16.5,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1996,
+"14.50",
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1997,
+14,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1998,
+"12.00-14.00",
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1999,
+12,
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+],
+[
+1975,
+"ceiling 16.5",
+"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11659"
+]
+],
+"fx": {
+"base": [
+[
+1947,
+3.3085,
+"http://en.wikipedia.org/wiki/Exchange_rate_history_of_the_Indian_rupee"
+],
+[
+1949,
+4.76,
+"https://documents1.worldbank.org/curated/en/962181468033534646/pdf/multi0page.pdf"
+],
+[
+1966,
+7.5,
+"https://documents1.worldbank.org/curated/en/962181468033534646/pdf/multi0page.pdf"
+],
+[
+1972,
+"float (mid-1972)",
+"https://documents1.worldbank.org/curated/en/962181468033534646/pdf/multi0page.pdf"
+],
+[
+1993,
+"market-determined (1 Mar 1993)",
+"https://aitimeline.in/rupee-depreciation-india-dollar-timeline-14607/"
+]
+],
+"steps": [
+{
+"y": 1947,
+"m": 8,
+"from": null,
+"to": 3.3085,
+"what": "Независимость: 1 рупия = 1 ш. 6 п., 13,33 руп. за фунт; доллар 3,3085 (3,30)",
+"src": "http://en.wikipedia.org/wiki/Exchange_rate_history_of_the_Indian_rupee"
+},
+{
+"y": 1949,
+"m": 9,
+"from": 3.3,
+"to": 4.76,
+"what": "Девальвация фунта (19 сент. 1949 по одному источнику) до 2,80 долл.; рупия к фунту не менялась, доллар 4,76",
+"src": "https://currency-core.com/usd-to-inr-history/1949 ; https://aitimeline.in/rupee-depreciation-india-dollar-timeline-14607/"
+},
+{
+"y": 1966,
+"m": 6,
+"from": 4.76,
+"to": 7.5,
+"what": "6 июня 1966 девальвация на 36,5 % по рупии (+57,5 % по доллару) под нажимом МВФ/Всемирного банка после засухи и войн",
+"src": "https://documents1.worldbank.org/curated/en/962181468033534646/pdf/multi0page.pdf ; https://aitimeline.in/rupee-depreciation-india-dollar-timeline-14607/"
+},
+{
+"y": 1971,
+"m": 12,
+"from": 7.5,
+"to": 7.28,
+"what": "Середина декабря 1971 - конец июня 1972: 7,28 (после смитсоновского соглашения)",
+"src": "https://documents1.worldbank.org/curated/en/962181468033534646/pdf/multi0page.pdf"
+},
+{
+"y": 1972,
+"m": 7,
+"from": 7.28,
+"to": null,
+"what": "После конца июня 1972 плавающий курс (привязка к фунту до 1975)",
+"src": "https://documents1.worldbank.org/curated/en/962181468033534646/pdf/multi0page.pdf"
+},
+{
+"y": 1975,
+"m": 9,
+"from": null,
+"to": null,
+"what": "Отвязка от фунта, привязка к корзине валют торговых партнёров",
+"src": "https://premium.capitalmind.in/2018/09/chart-the-history-of-the-rupee-dollar-exchange-rate-since-1966"
+},
+{
+"y": 1991,
+"m": 7,
+"from": 21.14,
+"to": 25.77,
+"what": "Две девальвации в июле 1991 (кризис платёжного баланса): конец июня 21,14, конец июля 25,77 (спот-курс продажи РБИ)",
+"src": "https://documents1.worldbank.org/curated/en/962181468033534646/pdf/multi0page.pdf ; https://www.thomascook.in/blog/forex/1-usd-to-inr-from-1947-to-till-now/"
+},
+{
+"y": 1993,
+"m": 3,
+"from": null,
+"to": null,
+"what": "С 1 марта 1993 курс определяется рынком (частичное плавание с 1992)",
+"src": "https://aitimeline.in/rupee-depreciation-india-dollar-timeline-14607/"
+}
+],
+"avg": [
+[
+"1971/72",
+7.44,
+"WB"
+],
+[
+"1972/73",
+7.71,
+"WB"
+],
+[
+"1973/74",
+7.79,
+"WB"
+],
+[
+"1974/75",
+7.98,
+"WB"
+],
+[
+"1975/76",
+8.65,
+"WB"
+],
+[
+"1976/77",
+8.94,
+"WB"
+],
+[
+"1977/78",
+8.56,
+"WB"
+],
+[
+"1978/79",
+8.21,
+"WB"
+],
+[
+"1979/80",
+8.08,
+"WB"
+],
+[
+"1980/81",
+7.89,
+"WB"
+],
+[
+"1981/82",
+8.93,
+"WB"
+],
+[
+"1982/83",
+9.63,
+"WB"
+],
+[
+"1983/84",
+10.31,
+"WB"
+],
+[
+"1984/85",
+11.89,
+"WB"
+],
+[
+"1985/86",
+12.24,
+"WB"
+],
+[
+"1986/87",
+12.79,
+"WB"
+],
+[
+"1987/88",
+12.97,
+"WB"
+],
+[
+"1988/89",
+14.48,
+"WB"
+],
+[
+"1989/90",
+16.66,
+"WB"
+],
+[
+"1990/91",
+17.95,
+"WB"
+],
+[
+1987,
+12.9552,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1990,
+17.4992,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1991,
+22.689,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1992,
+25.9206,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1993,
+31.4458,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1994,
+31.3742,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1995,
+32.4232,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1996,
+35.4294,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1997,
+36.3196,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1998,
+41.2677,
+"https://rbi.org.in/SCRIPTs/PublicationsView.aspx?id=23957"
+],
+[
+1999,
+43.06,
+"https://www.bookmyforex.com/blog/1-usd-inr-1947-till-now (вторичный)"
+],
+[
+2000,
+44.94,
+"https://www.bookmyforex.com/blog/1-usd-inr-1947-till-now ; thomascook.in (вторичный)"
+]
+],
+"note": "WB = https://documents1.worldbank.org/curated/en/962181468033534646/pdf/multi0page.pdf (МВФ IFS, фин. год апрель-март). Календарные средние РБИ ниже."
+},
+"stock": {
+"name": "Бомбейская фондовая биржа (BSE; основана 1875 как Native Share and Stock Brokers' Association)",
+"open": [
+[
+1875,
+"https://rpc.cfainstitute.org/sites/default/files/-/media/documents/article/rf-brief/rfbr-apac-capital-markets-india.pdf"
+],
+[
+1957,
+"признана по Securities Contracts (Regulation) Act 1956 с 31 авг. 1957: https://www.business-standard.com/article/specials/india-at-75-18-biggest-moments-for-indian-markets-from-1947-to-1993-122081001546_1.html"
+]
+],
+"closed": [],
+"index": "Sensex (30 акций; база 1978/79 = 100; запущен 2 января 1986; значения до 1986 пересчитаны назад)",
+"v": [
+[
+1979,
+118.76,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1980,
+148.25,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1981,
+227.72,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1982,
+235.83,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1983,
+252.92,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1984,
+271.87,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1985,
+527.36,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1987,
+442.17,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1989,
+778.64,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1993,
+3346.06,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1994,
+3926.9,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1995,
+3110.49,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1996,
+3085.2,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1997,
+3658.98,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1998,
+3055.41,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+1999,
+5005.82,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+],
+[
+2000,
+3972.12,
+"https://sensexindia.in/indices/BSE-Sensex-30-Returns.aspx"
+]
+],
+"note": "Значения - конец декабря (месячные закрытия, источник по данным Yahoo). 1986, 1988, 1990-92 не взяты (в выдержке нет). 25 июля 1990 Sensex впервые закрылся выше 1001 (PIB https://www.pib.gov.in/newsite/erelcontent.aspx?relid=56659); в марте 1992 выше 4000."
+},
+"ctrl": [
+{
+"y0": 1939,
+"y1": 1947,
+"what": "Валютный контроль введён 3 сент. 1939 по Defence of India Rules (временно)",
+"src": "https://rbi.org.in/scripts/FS_Overview.aspx?fn=5"
+},
+{
+"y0": 1947,
+"y1": 1973,
+"what": "FERA 1947: законная основа валютного контроля",
+"src": "https://rbi.org.in/scripts/FS_Overview.aspx?fn=5"
+},
+{
+"y0": 1973,
+"y1": 1993,
+"what": "FERA 1973: платежи за границу, вывоз валюты и слитков, перевод ценных бумаг, покупка зарубежных ценных бумаг и недвижимости - по разрешению РБИ/правительства",
+"src": "https://rbi.org.in/scripts/FS_Overview.aspx?fn=5"
+},
+{
+"y0": 1993,
+"y1": 2000,
+"what": "Смягчение после 1991: Foreign Exchange Regulation (Amendment) Act 1993; FEMA принят 29 дек. 1999, в силу с 1 июня 2000, FERA отменён",
+"src": "https://rbi.org.in/scripts/FS_Overview.aspx?fn=5 ; https://www.rbi.org.in/SCRIPTs/BS_FemaNotifications.aspx?Id=183"
+}
+],
+"note": "Годы yield и lend для фин. лет (апрель-март) помечены годом начала (1985 = 1985-86). yield 1983-1999 - средневзвешенный купон/отсечка новых займов центра (RBI), 1946/1950/1951/1962 - рыночная доходность 3 % rupee paper / займа 1986+ (до налога/после в WB-таблице не уточнено; в 1962 заявлено 'about 4.3'). Яркие ряды 1952-1982 по годам не найдены - см. loans. lend: ставка SBI advance rate (RBI Handbook Table 74), диапазоны строкой; ceiling 16.5 действовал 1975-1986 (19.5 макс. 1980-82). Bank rate 1998: 17 янв 11, 19 мар 10.5, 3 апр 10, 29 апр 9. Источники расходятся: дата девальвации 1949 (19 сент.) только у стороннего сайта; курс 1947 3.30 vs 3.3085."
+}

@@ -15,9 +15,9 @@ CK(V('Douglas DC-3')>290&&V('Douglas DC-3')<380,'DC-3 — '+Math.round(V('Dougla
 // волновой кризис: прямое крыло не уходит за звук, стреловидное — ближе к нему
 {const A=airAero(RF('Messerschmitt Me 262').md,1945),B=airAero(RF('North American F-86 Sabre').md,1950);CK(airMachK(A,330,RHO0)>2&&airMachK(B,330,RHO0)<1.3&&airMachK(A,150,RHO0)===1,'волновой кризис: у скорости звука сопротивление прямого крыла — больше вдвое, у стреловидного — на треть');}
 {const o=RF('Boeing 707'),A=airAero(o.md,1959);CK(A.jet&&Math.abs(airThrust(A,200,0,1)-4*4500*AG)<1,'у «Боинга 707» форсажа нет: тяга — 4 × 4500 кгс');}
-// вертолёт: посадочная скорость 0, наибольшая — не больше 150 км/ч, в полёт не пускается
+// вертолёт: посадочная скорость 0, наибольшая — не больше 150 км/ч; с 0.80 (блок 10, ТЗ 4.15) летает своим расчётом — висит на общем шаге
 {const md={f:'fhe',m:'m5',e:'a41',c:'c4',g:'g2',p:'p4',k:'k2',a:'w0',w:'mid',role:'recon'},st=airStats(md,1945);CK(st.vs===0&&st.v<=150.5&&st.climb>0,'вертолёт: садится без пробега, скорость '+Math.round(st.v)+' км/ч');
-  G.pending=[];const r=flyStart({md});CK(r===false,'полёт на вертолёте пока не показывается');}
+  const ac=flCraft(md,1945);ac.p=[0,0,0];ac.v=[0,0,0];ac.gnd=true;ac.ctl.th=1;for(let i=0;i<200;i++)flStep(ac,0.05);CK(ac.heli&&ac.p[1]>5&&!ac.crash,'вертолёт летит: за 10 с на полном шаге поднялся на '+Math.round(ac.p[1])+' м');}
 // правила проекта
 G.y=1950;G.m=6;G.air=G.air||{models:[],tech:{}};
 CK(airDesignErr(G,{f:'fsw',m:'m5',e:'b46',c:'c4',g:'g6',p:'p5',k:'k1',a:'w12',w:'mid',role:'fight'}).some(e=>/реактивный мотор/.test(e))&&airDesignErr(G,{f:'ff',m:'m5',e:'j3',c:'c4',g:'g5',p:'p5',k:'k1',a:'w12',w:'mid',role:'fight'}).some(e=>/реактивную схему/.test(e)),'реактивная схема — только с реактивным мотором, и наоборот');

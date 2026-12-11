@@ -30,6 +30,8 @@ const PART_WIKI={
   me12:['','Harley-Davidson Knucklehead engine'],me13:['','Triumph Speed Twin'],me14:['','DKW RT 125'],me15:['Vespa','Vespa'],
   me16:['','Vincent Black Shadow'],me17:['Honda Super Cub','Honda Super Cub'],me18:['','Triumph Bonneville'],mt6:['','Velocette KTT'],mt7:['Honda Super Cub','Honda Super Cub'],
   mf7:['','Motorcycle fork'],mf8:['','Swingarm'],mf9:['','Vincent Motorcycles'],mf10:['Vespa','Vespa'],mf11:['','Featherbed frame'],mb4:['Мотороллер','Scooter (motorcycle)'],mb7:['Мопед','Moped'],me26:['Мопед','Moped'],
+  me49:['','Honda D-Type'],mt49:['','Honda D-Type'],mf49:['','Honda D-Type'],/* 0.80 (8.23 п. 2): Dream D */
+  /* 0.80 (блок 5, 8.29, 8.44): новые детали мотороллера и грузовика 4 т */me27:['Honda Juno','Honda Juno'],mt9v:['Вариатор','Continuously variable transmission'],mw4:['Мотороллер','Scooter (motorcycle)'],b92:['Грузовой автомобиль','Truck'],
   // технологии завода (TECH) и новинки оснащения (EQ)
   'tech:tools':['Металлорежущий станок','Machine tool'],'tech:elec':['Электрификация','Electrification'],'tech:parts':['Взаимозаменяемость','Interchangeable parts'],'tech:line':['Конвейерное производство','Assembly line'],
   'tech:school':['Профессиональное образование','Apprenticeship'],'tech:qc':['Контроль качества','Quality control'],'tech:foundry':['Литейное производство','Foundry'],'tech:press':['Штамповка','Stamping (metalworking)'],

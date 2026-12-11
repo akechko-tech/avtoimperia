@@ -28,15 +28,15 @@ const s=G;s.y=1950;s.m=5;s.cash=9e8;s.pending=[];s.rdept=3;patInit(s);
   s.y=1970;CK(patHolder(s,x)===null&&Math.abs(partCost(x,s)/(partCost(x,s)))===1,'по истечении срока патент кончается');s.y=1950;}
 
 /* ---------- вы были первыми ---------- */
-{const fut=byId(ENGINES,'e25');s.rd.early=s.rd.early.filter(i=>i!=='e25');CK(!patCanClaim(s,fut),'узел не сделан — патентовать нечего');
+/* 0.80 (8.40, 8.38, эталоны по стране и году): соперники 1952 года уже не ставят «Крайслер FirePower» e25 (1951) — отрасль берёт e23/e28; платёж отрасли проверен на втором узле первых — e28 (1954), его ставят с 1954 года */{const fut=byId(ENGINES,'e25'),f28=byId(ENGINES,'e28');s.rd.early=s.rd.early.filter(i=>i!=='e25');CK(!patCanClaim(s,fut),'узел не сделан — патентовать нечего');
   s.rd.early.push('e25');CK(patCanClaim(s,fut)&&patClaim(s,'e25')&&s.pat.me.e25.first&&!patCanClaim(s,fut),'узел сделан в КБ раньше истории — патент ваш');
-  const r={};patMonth(s,r);const inc0=r.licIn||0;s.y=1952;const r1={};patMonth(s,r1);CK(patIncome(s,fut)>0,'с года по истории отрасль ставит узел — и платит вам: '+Math.round(patIncome(s,fut))+' в месяц');
+  const r={};patMonth(s,r);const inc0=r.licIn||0;s.rd.early.push('e28');patClaim(s,'e28');s.y=1956;const r1={};patMonth(s,r1);CK(patIncome(s,f28)>0,'с года по истории отрасль ставит узел — и платит вам: '+Math.round(patIncome(s,f28))+' в месяц');
   s.y=1950;G.ui=G.ui||{};G.ui.f=G.ui.f||{};CK(/folded/.test(patCardHTML(s))&&/ваших \\d/.test(txt(patCardHTML(s))),'0.73: карточка «Патенты» свёрнута, пока игрок сам не откроет');G.ui.f.pat=true;const h=txt(patCardHTML(s));CK(/Ваши патенты/.test(h)&&/до 19\\d\\d/.test(h)&&/не делиться/.test(h),'карточка «Патенты»: ваш патент, срок, режим (0.73 — по строке на узел)');}
 
 /* ---------- узлы фирм ---------- */
 {const F=Object.values(s.firms).find(f=>!f.mo&&!f.kf&&f.c==='us'&&f.st!=='dead'),g=Object.keys((firmCp(F)||{}).mix||{people:1})[0],q0=firmDq(F,g,mi(s));
   seed(5);let N=null;for(let i=0;i<20&&!(N&&!N.share);i++)N=patNodeNew(s,F);let S=null;for(let i=0;i<20&&!(S&&S.share);i++)S=patNodeNew(s,F);
-  CK(N&&S&&N.x&&N.x.c>0&&/^fn/.test(N.id)&&N.until===mi(s)+180,'фирма довела узел и взяла патент на 15 лет: '+N.x.name);
+  CK(N&&S&&N.x&&N.x.c>0&&/^fn/.test(N.id)&&N.until===mi(s)+patTerm80(N.c,yf(s))*12/* 0.80 (6.6): срок патента — по закону страны и года (США до 1995 — 17 лет) */,'фирма довела узел и взяла патент на 15 лет: '+N.x.name);
   CK(firmDq(F,g,mi(s))>q0+0.03&&firmDq(F,g,mi(s)+70)<=q0+1e-9,'её машины с узлом лучше — пять лет, с затуханием');
   CK(!patNodeTake(s,N.id,'lic')&&patNodeTake(s,S.id,'lic'),'закрытый узел по лицензии не купить; открытый — куплен');
   const k=S.k;CK(unlockedP(OWN_CAT[k].arr(),s).some(x=>x.id===S.id)&&!ownPatent(s,S.id),'узел по лицензии стоит в конструкторе; запатентовать чужое нельзя');

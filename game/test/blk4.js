@@ -85,7 +85,7 @@ require('./harness.js')(`{
    CK(!recOptOk(s,'eng','jet')&&J&&xj&&xj.jet&&xj.v>750&&xj.v<1150&&/тяга/.test(recPow(xj)),'1966 год: реактивная машина — '+(xj?xj.v+' км/ч, '+recPow(xj)+', '+xj.ae:'нет')+' (в истории 1965 года — 966,6)');
    s.y=1999;const xj2=recBuild(s,{eng:'jet',body:'full'});CK(xj2&&xj2.v<1500,'1999 год: реактивная машина не улетает за разумное: '+(xj2&&xj2.v)+' км/ч (в истории — 1 228)');
    // больница: на кнопке — срок
-   s.y=1952;s.inj=s.inj||[];if(typeof meOut==='function'){const o={who:'me',until:mi(s)+4};try{s.inj.push(o);}catch(e){}const r3=recRowHTML(s,'lsr');CK(!meOut(s)||/Вы лечитесь: за руль — с /.test(r3),'экран рекордов: в больнице на кнопке стоит срок');}}
+   s.y=1952;s.inj=s.inj||[];if(typeof meOut==='function'){const o={who:'me',until:mi(s)+4};try{s.inj.push(o);}catch(e){}const r3=recRowHTML(s,'lsr');CK(!meOut(s)||(recDriver(s).id&&/Еду сам/.test(r3))||/Вы лечитесь: за руль — с /.test(r3),'экран рекордов: в больнице на кнопке стоит срок (0.80: есть пилот команды — едет он)');}}
   // ================= 6.11. Цена расширения бюро =================
   {const s=load('toyoda-1961-06');
    CK(rdAheadK(0)===1&&Math.abs(rdAheadK(1)-1.6)<1e-9&&Math.abs(rdAheadK(3)-1.8)<1e-9&&rdAheadK(5)===2&&rdAheadK(13)===2&&rdAheadK(30)===2,'наценка за ступень раньше срока: год — +60 %, дальше +10 % за год, не больше чем вдвое (13 лет — ×'+rdAheadK(13)+', было ×8,8)');
@@ -201,7 +201,7 @@ require('./harness.js')(`{
    const M=(c,y,m)=>{const e=motoEra80({y,m:m||0,country:c});return e?e[0]:null;};
    CK(M('fr',1895)===null&&M('us',1903)&&M('uk',1916)&&M('de',1925)&&M('jp',1949,7)!==M('us',1949,7)&&M('jp',1975)===M('us',1975),'газета мотомастерской — по эпохам; 1895 год — прежняя');
    // фильм: историческому герою без своего фильма — никакого; своему герою позднего старта — без глав раньше старта
-   const tt=first('tata');CK(tt&&sagaList(tt.s).length===0&&sagaCard(tt.s)==='','у «Таты» чужого фильма нет: глав — '+(tt?sagaList(tt.s).length:'?'));
+   const tt=first('tata');CK(tt&&(sagaList(tt.s).length===0||sagaList(tt.s)===SAGA.tata)&&!sagaList(tt.s).some(c=>SAGA.custom&&SAGA.custom.includes(c)),'у «Таты» чужого фильма нет (свой — медиа-сессия 0.80): глав — '+(tt?sagaList(tt.s).length:'?'));
    let seen0=0;if(tt){const s=tt.s;s.pending=[];BOTS_OFF=true;for(let i=0;i<14;i++){step();if((s.saga&&s.saga.seen||[]).length)seen0++;s.pending=s.pending.filter(e=>!e.saga);if(s.pending.length>6)s.pending=[];}CK(seen0===0&&!Object.keys(s.sagaB||{}).length,'за 14 месяцев партии «Таты» не пришло ни одной главы и ни одной прибавки из фильма');}
    CK(sagaList({pioneer:'custom',y0:1960,country:'us',y:1960}).every(c=>!(sagaWhenY(c,{country:'us'})>0&&sagaWhenY(c,{country:'us'})<1960))&&sagaList({pioneer:'custom',y0:1960,country:'us',y:1960}).length<sagaList({pioneer:'custom',country:'us',y:1895}).length,'у своего героя со стартом в 1960 году нет глав 1911, 1914, 1920, 1929, 1931 и 1948 годов');
    CK(sagaList({pioneer:'ford',country:'us',y:1899}).length>3&&sagaList({pioneer:'honda',country:'jp',y:1949,y0:1949.6}).length===SAGA.honda.length,'свои фильмы героев — как были');
@@ -225,7 +225,7 @@ require('./harness.js')(`{
    const tm=SUPPLY.find(x=>x.k==='timber');
    CK(supOffer(tm,us(1925))&&!supOffer(tm,us(1956))&&!/1920 году/.test(supNote(tm,us(1905)))&&/1920 году/.test(supNote(tm,us(1925)))&&SUPPLY.every(S=>!/19[2-9]\\d/.test(supNote(S,us(1905)))),'лес предлагают до 1936 года; пример из истории — только когда он уже случился (в 1905 году — ни одного года вперёд)');
    const s=load('tata-1961-05');const fo=isOpen;isOpen=()=>true;const h=invHTML(s);isOpen=fo;
-   CK(!/займы свободы|Леса и лесопилки|осень 1929-го|Форд купил огромные леса/.test(h)&&/Джамшедпур/.test(h)&&/Индийские облигации/.test(h)&&h.indexOf('Индийские облигации')<h.indexOf('Облигации США'),'«Финансы» у «Таты» в 1961 году: свои облигации первыми, без «займов свободы», лесопилок и «осени 1929-го»');
+   CK(!/займы свободы|Леса и лесопилки|осень 1929-го|Форд купил огромные леса/.test(h)&&/Джамшедпур/.test(h)&&/Индийские облигации|Заём Индия/.test(h)&&Math.max(h.indexOf('Индийские облигации'),h.indexOf('Заём Индия'))<(h.indexOf('Облигации США')<0?1e9:h.indexOf('Облигации США'))/* 0.80 (8.42): заём своей страны */,'«Финансы» у «Таты» в 1961 году: свои облигации первыми, без «займов свободы», лесопилок и «осени 1929-го»');
    const c0=s.cash;s.cash=5e6;CK(supBuy(s,'timber')===false&&!supOf(s).timber,'лес в 1961 году купить нельзя');s.cash=c0;
    const s2=load('toyoda-1961-06');const k0=supK(s2);invOf(s2).sup.timber={cover:matSpend(s2)*2,val:100000};const f0=isOpen;isOpen=()=>true;const h2=invHTML(s2);isOpen=f0;CK(Math.abs(supK(s2)-k0)<1e-9&&/пользы больше нет/.test(h2),'лес, купленный раньше, в 1961 году деталей уже не удешевляет — и об этом сказано');delete s2.inv.sup.timber;
    const s3=load('ford-1944-bot');s3.y=1930;s3.m=0;const ka=supK(s3),tb=s3.inv.sup.timber;delete s3.inv.sup.timber;const kb=supK(s3);s3.inv.sup.timber=tb;s3.y=1944;const kc=supK(s3);CK(tb&&ka<kb-0.004&&kc>ka+0.003&&kc<kb,'в 1930 году свой лес удешевляет детали, как раньше; к 1944 году его польза уходит');}

@@ -21,7 +21,9 @@ function setupRender2d(full){
   const T=R.trk,F=R.follow;R.cam={lat:F?F.lat:0,psi:0,y:F?F.y:0,sky:0,phaseT:0,phase:0};
   const mc=document.getElementById('rMap');const g=mc.getContext('2d');const W=mc.width=180,H=mc.height=180;let mnx=1e9,mxx=-1e9,mnz=1e9,mxz=-1e9;T.pts.forEach(p=>{mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mnz=Math.min(mnz,p[2]);mxz=Math.max(mxz,p[2]);});
   const scl=Math.min((W-20)/(mxx-mnx||1),(H-20)/(mxz-mnz||1));R.map={g,W,H,f:(x,z)=>[10+(x-mnx)*scl+((W-20)-(mxx-mnx)*scl)/2,H-10-(z-mnz)*scl-((H-20)-(mxz-mnz)*scl)/2]};
-  const off=document.createElement('canvas');off.width=W;off.height=H;const og=off.getContext('2d');og.strokeStyle='rgba(255,255,255,.85)';og.lineWidth=3;og.beginPath();T.pts.forEach((p,i)=>{const [x,y]=R.map.f(p[0],p[2]);i?og.lineTo(x,y):og.moveTo(x,y);});if(T.closed)og.closePath();og.stroke();R.map.bg=off;
+  const off=document.createElement('canvas');off.width=W;off.height=H;const og=off.getContext('2d');og.strokeStyle='rgba(255,255,255,.85)';og.lineWidth=3;og.beginPath();T.pts.forEach((p,i)=>{const [x,y]=R.map.f(p[0],p[2]);i?og.lineTo(x,y):og.moveTo(x,y);});if(T.closed)og.closePath();og.stroke();
+  if(T.pit)try{og.strokeStyle='#ff9a3c';og.lineWidth=2;og.beginPath();for(let k=T.pit.k0;k<=T.pit.k1;k++){const j=((k%T.n)+T.n)%T.n,p=T.pts[j],nn=T.N[j],o=T.pit.sd*(T.W/2+T.pitX[j]*3),q=R.map.f(p[0]+nn[0]*o,p[2]+nn[1]*o);k===T.pit.k0?og.moveTo(q[0],q[1]):og.lineTo(q[0],q[1]);}og.stroke();}catch(_){errQuiet(_);}   // 0.80: пит-лейн на карте
+  R.map.bg=off;
   if(full===false)return;const set=SCEN_SETS[T.cfg.host];R.bg=mkBackdrop(set,T.cfg);
   car3dQueue(raceVisCars().map(c=>c.spec3),F&&F.spec3);scenQueue(T);
 }
@@ -81,6 +83,7 @@ function renderRace(dt){
     if(tr.line&&alt)quad(a.sx,a.sy,w1/36,b.sx,b.sy,w2/36,tr.line);
     if(tr.planks&&a.z<120&&k%1===0){c.globalAlpha=0.25;quad(a.sx,a.sy,w1,a.sx,a.sy-Math.max(0.6,(a.sy-b.sy)*0.12),w1,'#5a4128');c.globalAlpha=1;}
     if(tr.bricks&&a.z<90&&alt){c.globalAlpha=0.12;quad(a.sx,a.sy,w1,b.sx,b.sy,w2,'#2a1208');c.globalAlpha=1;}
+    if(T.pitX){const pa=T.pitX[a.j],pb=T.pitX[b.j],sp=T.pit.sd;if(pa>0||pb>0){quad(a.sx-sp*(HW+pa/2)*a.scale,a.sy,pa/2*a.scale,b.sx-sp*(HW+pb/2)*b.scale,b.sy,pb/2*b.scale,night?'#23272e':alt?'#8f8d87':'#99968f');if(pa>4&&pb>4)quad(a.sx-sp*HW*a.scale,a.sy,Math.max(0.6,0.08*a.scale),b.sx-sp*HW*b.scale,b.sy,Math.max(0.5,0.08*b.scale),'#f1ede0');}}   // 0.80: полоса пит-лейна
     if(!night)roadDetail(c,a,b,tr,HW);
     if(a.j===T.finishIdx){const q=8;for(let i=0;i<q*2;i++){c.fillStyle=i%2?'#111':'#fff';const u=-w1+i*(w1*2/(q*2)),v=-w2+i*(w2*2/(q*2));c.beginPath();c.moveTo(a.sx+u,a.sy);c.lineTo(a.sx+u+w1/q,a.sy);c.lineTo(b.sx+v+w2/q,b.sy);c.lineTo(b.sx+v,b.sy);c.fill();}}
     if(fog>0.02){c.fillStyle=night?`rgba(6,10,20,${fog*0.85})`:`rgba(222,228,234,${fog*0.55})`;c.fillRect(0,y2,W,y1-y2+1);}
@@ -182,7 +185,7 @@ function raceHUD(){
   // педаль тормоза подсказывает задний ход: на месте — «держи — назад», включён — «НАЗАД ◀»
   {const b=document.querySelector('#rCtrl .brk'),m=R.me;if(b&&m){const st=m.rev?2:Math.abs(m.vx)<0.5&&R.t>0.8&&m.fin===null&&!m.dnf?1:0;
     if(b.dataset.l!==String(st)){b.dataset.l=String(st);b.classList.toggle('rev',st===2);b.innerHTML=st===2?'НАЗАД ◀':st===1?'ТОРМОЗ<small>держи — назад</small>':'ТОРМОЗ';}}}
-  svcHUD();try{dxHUD(F);}catch(_){errQuiet(_);}try{recHUD(F);}catch(_){errQuiet(_);}
+  svcHUD();try{pitHUD();}catch(_){errQuiet(_);}try{dxHUD(F);}catch(_){errQuiet(_);}try{recHUD(F);}catch(_){errQuiet(_);}
   raceFrontRec();
   // 0.36: таблица гонки говорит, что происходит: первые трое, а дальше — вы и ваши соседи (кто впереди и сзади и на сколько секунд),
   // цвет команды, гонщик и марка, кто в боксах, на ремонте, на спущенном колесе, кто сошёл. Отзыв: «лидерборд ни о чём не говорит»
@@ -211,7 +214,15 @@ function raceHUD(){
 function svcHUD(){const b=document.getElementById('rSvc'),m=R.me,on=!!(m&&R.mode==='drive'&&!m.dnf&&m.fin===null&&R.t>0);
   let lab='Сервис',hot=false;if(on){if(m.svc)lab=m.svc===2?Math.ceil(m.svcT)+' с':'стоп…';else{const tl=100-Math.min(100,m.tyre);
     if(m.punct){lab=m.flat?'Дотяните':'Колесо';hot=!m.flat;}else if(m.fuelRate&&(m.fuel<12||(m.fuel<32&&m.fuel<fuelNeed(m,R.trk)))){lab='Бензин';hot=true;}else if(m.tyre>=80){lab='Шины';hot=true;}else if(m.dmg>55||m.limp){lab='Ремонт';hot=true;}}}
+  // 0.80: на кольце с боксами кнопка не заправляет и не меняет стёртые шины — это в пит-лейне
+  if(on&&R.trk.pit&&!m.svc&&(lab==='Бензин'||lab==='Шины'||(lab==='Колесо'&&!(m.st&&m.st.mech&&m.spares>0)))){lab='В боксы';hot=false;}
   const sig=(on?1:0)+lab+hot;if(b.dataset.s===sig)return;b.dataset.s=sig;b.hidden=!on;b.classList.toggle('hot',hot);b.classList.toggle('busy',!!(m&&m.svc));b.lastChild.textContent=lab;}
+// 0.80 (ТЗ 8.7): сигнал «В БОКСЫ!» — красная мигающая строка с расстоянием до съезда; в пит-лейне — ограничение скорости
+function pitHUD(){const el=document.getElementById('rPit');if(!el)return;const S=R.pitSig,m=R.me;let t='',cls='';
+  if(m&&m.pitRail&&R.mode==='drive'){if(m.pitRail!==2){t='ПИТ-ЛЕЙН · не больше '+Math.round(pitVLim(m)*3.6)+' км/ч';cls='lane';}}
+  else if(S){const near=S.dist<Math.max(600,R.trk.len*0.35)||S.why.includes('ПРОКОЛ');cls=near?'hot':'far';
+    t='В БОКСЫ! '+S.why.join(', ')+' · въезд '+S.side+(S.now?' — СЕЙЧАС':' через '+(S.dist>=1000?(S.dist/1000).toFixed(1).replace('.',',')+' км':Math.round(S.dist/10)*10+' м'));}
+  if(el.dataset.s===t+cls)return;el.dataset.s=t+cls;el.hidden=!t;el.textContent=t;el.className='r-pit '+cls;}
 /* ---------- подсказки водителю: ближайший поворот и его скорость, сцепление шин ---------- */
 // Ближайший поворот впереди: сторона, скорость, с которой шины его удержат, расстояние, нужно ли тормозить
 // 0.51 (отзыв: «быстрые машины при торможении не поворачивают, идут как по рельсам; хуже всего на Монце и в горах»). Замер роботом,

@@ -1,0 +1,25 @@
+what	where_searched
+types: hover OGE (висение вне влияния земли) for all 16 helicopters	en.wikipedia infoboxes (field absent); not searched elsewhere
+types: rotor diameter R-4, Mi-4, H-19, Mi-8	en.wikipedia (only rotor area given; diameter not stated)
+types: max speed km/h MiG-29 (Mach 2.3+ only), MiG-21bis, MiG-23, F/A-18A, Mirage 2000C, Gripen (Mach 2 only), F-5E, Mi-24 (cruise only), AH-64	en.wikipedia infobox
+types: empty weight MiG-23 (gross 14840 kg only), Gripen A/C (6800 given), Viggen ok; Gripen gross; F-117 gross	en.wikipedia infobox
+types: armament missiles lists (AIM-7/AIM-9/R-27/R-73 etc.) for MiG-29, Su-27, F-14, F/A-18, Mirage 2000, Tornado, MiG-21, MiG-23, Mirage III/F1(partly), F-5E, F-4E, F-117	en.wikipedia hardpoint fields (empty or br)
+types: Panavia Tornado ADV variant; number built	en.wikipedia (ubli template not parsed)
+types: F-4E, F-5E, MiG-21bis, MiG-23MLD, Mirage IIIC, Mirage 2000C, Su-27 variant-specific first flight/service dates (article gives type-level dates)	en.wikipedia infobox
+types: F-14A (TF30-P-412) engine thrust in the type row	en.wikipedia F-14 spec is F-14D (F110); TF30 given in engines.jsonl
+types: Tu-144 RD-36-51 dry thrust	en.wikipedia (only 240 kN)
+types: Lynx original-engine (Gem) data; Mi-8T original TV2-117 data	en.wikipedia main spec lists later engines
+engines: Soloviev D-30 thrust/weight/SFC	en.wikipedia infobox empty
+engines: service years for NK-144, RD-36-51, TF30, F110, F404, RB199, M53, AL-31F, RD-33, R-25, R-29, Pegasus, Spey, NK-8, D-18T, PS-90, JT3D, CFM56, T58, T53, TV2-117, TV3-117, T700, D-136	en.wikipedia infoboxes (only first-run dates)
+engines: SFC for TF30, F110, F404, RB199, M53, AL-31F, RB211, CF6, JT8D(unit tsfc), JT9D, F100	en.wikipedia infobox (empty or tsfc not kg/kgf h)
+engines: TV2-117 power; T58/T700 mass	en.wikipedia infobox
+engines requested but not made: none missing from the list (Olympus 593, NK-144, RD-36-51, TF30, F110, F404, RB199, M53, AL-31F, RD-33, R-25, R-29, Pegasus, Spey, RB211, CF6, D-30, NK-8, JT8D, D-18T, PS-90 + JT3D JT9D F100 CFM56 + helicopter T58 T53 TV2-117 TV3-117 T700 D-136)	-
+trials: Mirage III vs Trident and Durandal; Swedish competitions; USSR T-10 vs...; India; Japan F-X 1969/F-15J; 1940s US (P-80 etc.) and USN competitions; Eurofighter (EFA)	not searched (budget)
+trials: first-order quantities for TFX, VFX, FX, A-X, AAH	en.wikipedia/other extracts did not state
+trials: FX/F-15 exact date and the other bidders; Sale of the Century decision date (June 1975); TSR-2 cancellation date and OR.343 date	extracts did not state
+contests: prize and distance for Thompson, Bendix, Schneider, Coupe Deutsch (all years), Challenge, Reno	en.wikipedia tables (only prize for some Thompson years); Reno source has no prize
+contests: aircraft types for Reno Unlimited winners 1965-1999	air-racing-history.com table has pilot and speed only
+contests: Challenge 1932 aircraft, 1934 winner names and aircraft, 1929 aircraft	en.wikipedia Challenge articles (extracts)
+contests: 1959 Bleriot Anniversary Race second source	only Grokipedia found; no Wikipedia article
+contests: MacRobertson average speed; Schlesinger distance/time/start; Coupe Deutsch 1935 winner average; England-Australia 1969 second source for winner	extracts did not state
+contests: Thompson 1929 skipped (brief starts 1930); Thompson 1940-45, Bendix 1940-45 not held	-

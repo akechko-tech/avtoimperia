@@ -1,0 +1,149 @@
+{
+ "hero": "bettmann",
+ "y": 1902,
+ "m": 0,
+ "country": "uk",
+ "parts": {
+  "situation": [
+   {
+    "say": "Ковентри, январь 1902 года. Мотоцикл — новинка; на дорогах Англии предел 12 миль в час (19 км/ч).",
+    "src": [
+     "https://motorcycletimeline.com/1903-2",
+     "https://www.minerva-motocyclettes.com/history.html"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Бельгийская «Минерва» продаёт мотор для любого велосипеда; его берут «Хамбер», BSA, «Ройал Энфилд».",
+    "src": [
+     "https://www.minerva-motocyclettes.com/history.html"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "В 1902 году «Хамбер» с «Минервой» стоит 45–55 фунтов, «Ариэль» — 45.",
+    "src": [
+     "https://motorcycletimeline.com/1902-2"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Зигфрид Беттман, 38 лет, уроженец Нюрнберга. Triumph Cycle Company — его имя с 1886 года.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Siegfried_Bettmann",
+     "https://www.runmotorun.com/triumph/history"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Мориц Шульте, инженер, партнёр с 1887 года: уговорил самим строить велосипеды в Ковентри.",
+    "src": [
+     "https://specs.motorcycles/triumph-engineering",
+     "https://en.wikipedia.org/wiki/Siegfried_Bettmann"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Деньги — «Данлоп Пневматик Тайр» и семьи. Фабрики в Ковентри (1889) и Нюрнберге (1896).",
+    "src": [
+     "https://specs.motorcycles/triumph-engineering",
+     "https://en.wikipedia.org/wiki/Siegfried_Bettmann"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Первые мотоциклы ненадёжны: публике не хватает безотказности и мощи.",
+    "src": [
+     "https://magazine.cycleworld.com/article/1966/3/1/triumph-history"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Моторы бельгийские, конструкции чужие. Своё придётся создавать с нуля — раньше соперников.",
+    "src": [
+     "https://specs.motorcycles/triumph-engineering",
+     "https://www.runmotorun.com/triumph/history"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Велосипед с «Минервой»",
+    "say": "Усиленный велосипед с «Минервой» 2¼ силы: быстро и дёшево. Риск — чужой мотор.",
+    "hist": true,
+    "src": [
+     "https://www.gracesguide.co.uk/Triumph:_Motorcycles",
+     "https://specs.motorcycles/triumph-engineering",
+     "https://www.runmotorun.com/triumph/history"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Сразу свой мотор",
+    "say": "Сразу свой британский мотор, как «Сингер»: дольше и дороже, зато без чужих лицензий.",
+    "alt": true,
+    "src": [
+     "https://motorcycletimeline.com/1902-2"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Моторные трёхколёски",
+    "say": "Моторные трёхколёски, как у «Хамбера»: Беттман пробовал их около 1901 года, без успеха.",
+    "alt": true,
+    "src": [
+     "https://www.runmotorun.com/triumph/history",
+     "https://motorcycletimeline.com/1903-2"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "ambition": {
+   "say": "Беттман хочет сделать из велосипедной фирмы мотоциклетную; к 1905 году цель — целиком своя конструкция.",
+   "src": [
+    "https://specs.motorcycles/triumph-engineering",
+    "https://www.runmotorun.com/triumph/history"
+   ],
+   "img": null,
+   "img_what": null
+  }
+ },
+ "notes": [
+  "Цены «Хамбер/Ариэль» взяты из обзора выставки 1902 года (месяц выставки на странице не указан).",
+  "Мощность первого Triumph: 2¼ л. с. (Graces Guide) или 2,2 л. с. (Triumph); взята 2¼."
+ ],
+ "not_found": [
+  [
+   "прямая речь Беттмана (цитата с датой)",
+   "runmotorun.com (ссылается на мемуары Беттмана через Гордона Мэйкока), Parallel: подлинной цитаты с оригиналом не найдено"
+  ],
+  [
+   "число мотоциклов и покупателей в Англии 1902",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "капитал фирмы 1902",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "кадры (Commons-файлы)",
+   "очередь wk.py перегружена; указаны статьи Википедии с проверенным главным фото или null — кадры подберёт отдельный помощник"
+  ]
+ ]
+}

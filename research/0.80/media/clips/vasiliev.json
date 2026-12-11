@@ -1,0 +1,117 @@
+{
+ "hero": "vasiliev",
+ "y": 1969,
+ "m": 8,
+ "country": "ru",
+ "parts": {
+  "situation": [
+   {
+    "say": "Сентябрь 1969 года. Постановление 14 августа: на Каме, у Набережных Челнов, строят завод большегрузов.",
+    "src": [
+     "https://nashi-avto.ru/ru/kamaz.html",
+     "https://kamazkamaz.kz/article?id=11"
+    ],
+    "img": null
+   },
+   {
+    "say": "Проект — 150 тысяч грузовиков и 250 тысяч дизелей в год.",
+    "src": [
+     "https://kamaz.ru/about/history"
+    ],
+    "img": null
+   },
+   {
+    "say": "В Набережных Челнах живут около 27 тысяч человек; первый ковш стройки вынут 13 декабря.",
+    "src": [
+     "https://kamazkamaz.kz/article?id=11"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Лев Васильев, 44 года: шофёр в сорок первом, рядовой, тяжело ранен на войне.",
+    "src": [
+     "https://ru.wikipedia.org/wiki/Васильев,_Лев_Борисович"
+    ],
+    "img": null
+   },
+   {
+    "say": "С 1949 года — на «Москвиче», с 1963-го — его директор, с 1968-го — замминистра.",
+    "src": [
+     "https://ru.wikipedia.org/wiki/Васильев,_Лев_Борисович"
+    ],
+    "img": null
+   },
+   {
+    "say": "30 сентября 1969 года он — генеральный директор КамАЗа.",
+    "src": [
+     "https://nashi-avto.ru/ru/kamaz.html"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "«Поле чистое, кибитка какая-то стоит… больше ничего нет», — вспоминал Васильев.",
+    "src": [
+     "https://kamazkamaz.kz/article?id=11"
+    ],
+    "img": null
+   },
+   {
+    "say": "С января 1970 года строят без утверждённых проектов и смет: людей и машины шлёт вся страна.",
+    "src": [
+     "https://5koleso.ru/avtopark/ekskurs/pod-kolpakom-czru-kak-amerikanczy-pomogali-stroit-zavod-kamaz-i-chego-oni-boyalis"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Завод и город сразу",
+    "say": "Строить завод и город вместе, всей страной. Плюс: срок. Минус: хаос большой стройки.",
+    "hist": true,
+    "src": [
+     "https://kamazkamaz.kz/article?id=11"
+    ],
+    "img": null
+   },
+   {
+    "t": "Станки с Запада",
+    "say": "Заказать оборудование за границей. Плюс: техника лучше. Минус: валюта и зависимость.",
+    "alt": true,
+    "src": [
+     "https://5koleso.ru/avtopark/ekskurs/pod-kolpakom-czru-kak-amerikanczy-pomogali-stroit-zavod-kamaz-i-chego-oni-boyalis"
+    ],
+    "img": null
+   },
+   {
+    "t": "Малая серия раньше",
+    "say": "Пустить малую серию до конца стройки. Плюс: опыт. Минус: план — 150 тысяч в год.",
+    "alt": true,
+    "src": [
+     "https://kamaz.ru/about/history"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Цель — первый КамАЗ в середине семидесятых: в истории он вышел 16 февраля 1976 года.",
+   "src": [
+    "https://kamaz.ru/about/history"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "портрет 1969 года",
+   "на Commons — снимок 2020 года (CC BY 4.0), в клип не взят"
+  ],
+  [
+   "кадры стройки 1969–1970 годов",
+   "свободных снимков не нашлось"
+  ]
+ ]
+}

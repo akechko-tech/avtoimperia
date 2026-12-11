@@ -10,6 +10,7 @@ function setup(home,y,m){newGame('custom',home,'Экспорт','normal');at(y,m
 {const md=setup('us',1916,6);const P=md.price,off=offerPrice(md,'uk',G),sh=shipCostTo(G,'uk');
   ok(Math.abs(tariffOf(md,'uk',G)-0.333)<0.001,'США → Британия 1916: пошлина Маккенны 33⅓% ('+Math.round(tariffOf(md,'uk',G)*1000)/10+'%)');
   ok(Math.abs(off-(P*1.333+sh))<1,'цена для покупателя: $'+P+' × 1,333 + доставка $'+Math.round(sh)+' = $'+Math.round(off));
+  /* 0.80 (пункт ТЗ 8.40, 8.44): потолок доли чужой марки (0,05 % рынка в первый год в стране) срезал бы спрос и с пошлиной, и без неё — для проверки пошлины даём стране двадцать лет присутствия марки */G.pres80=G.pres80||{};G.pres80.uk=240;
   const D=demandAll(G).by[md.id].uk,D0=demandAll(G,{id:md.id,price:Math.round(P/1.333)}).by[md.id].uk;
   ok(D<D0*0.85,'спрос с пошлиной ниже: '+D.toFixed(1)+' против '+D0.toFixed(1)+' в месяц без неё');
   at(1914,6);ok(tariffOf(md,'uk',G)===0,'до сентября 1915 — свободная торговля');

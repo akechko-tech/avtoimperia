@@ -1074,12 +1074,12 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   // совет «к модели» возвращает адрес её карточки: второе нажатие — уже на ней
   {const f=String(adviceList.orig||adviceList).replace(/\s+/g,' ');   /* 0.80: поверх списка советов — обёртка плановой экономики; текст самой функции — в orig */CK(f.indexOf("return 'mdc'+mine.id")>0&&f.indexOf("return 'mdc'+w.md.id")>0,'советы «К цене модели» и «К модели» ведут на карточку этой модели');}
   // подразделы вкладок (0.60, правка автора 23 ноября: «Завод», «Модели», «Гонки» — снова одна страница; у «Империи» — два подраздела)
-  s.ui={};CK(!SUB51.plant&&!SUB51.race&&subSel(s,'plant')===''&&Object.keys(SUB51).sort().join()==='log,models'&&SUB51.log.bar.length===2&&subSel(s,'log')==='emp'&&SUB51.models.bar.length===4,'подразделы: «Завод» и «Гонки» листаются целиком; «Империя» — два подраздела; «Модели» — четыре кнопки (0.80, ТЗ 8.1)');
+  s.ui={};/* 0.80 (пункты ТЗ 8.1, 8.7): у «Гонок» теперь четыре подраздела — Команда / Авто / Мото / Авиа (44q-racetabs80.js) */CK(!SUB51.plant&&subSel(s,'plant')===''&&Object.keys(SUB51).sort().join()==='log,models,race'&&SUB51.log.bar.length===2&&subSel(s,'log')==='emp'&&SUB51.models.bar.length===4&&SUB51.race.bar.length===4,'подразделы: «Завод» листается целиком; «Империя» — два подраздела; «Модели» и «Гонки» — по четыре кнопки (0.80, ТЗ 8.1, 8.7)');
   subSet(s,'log','film');CK(subSel(s,'log')==='film','выбор запоминается');subSet(s,'log','нет такого');CK(subSel(s,'log')==='emp','неизвестный подраздел — как по умолчанию');
   subSet(s,'log','troph');CK(subSel(s,'log')==='emp','подраздел из сохранения 0.51 («Вызовы и трофеи») — теперь «Империя»');subSet(s,'log','log');CK(subSel(s,'log')==='film','«Хроника» из 0.51 — теперь «Фильм и хроника»');
-  CK(Object.keys(SUB51).every(t=>SUB51[t].bar.length<=3&&SUB51[t].bar.some(b=>b[0]===SUB51[t].def)&&Object.values(SUB51[t].of).every(k=>SUB51[t].bar.some(b=>b[0]===k))),'подразделов не больше трёх, у каждой карточки из таблицы есть свой');
+  CK(Object.keys(SUB51).every(t=>SUB51[t].bar.length<=(t==='models'||t==='race'?4:3)&&SUB51[t].bar.some(b=>b[0]===SUB51[t].def)&&Object.values(SUB51[t].of).every(k=>SUB51[t].bar.some(b=>b[0]===k))),'подразделов не больше трёх (у «Моделей» — четыре, ТЗ 0.80, 8.1), у каждой карточки из таблицы есть свой');
   // «Рынок»: одна полоса стран, под страной — всё подряд
-  s.ui={};CK(mk9C(s)==='us'&&mk9Key(s)==='c'&&typeof mk9S==='undefined','«Рынок» открывается на своей стране; кнопок «Продажи / Сеть / Сделки» нет');
+  s.ui={};CK(mk9C(s)==='world'&&mk9Key(s)==='world'&&typeof mk9S==='undefined','«Рынок» открывается на «Весь мир» (ТЗ 0.80, 8.4); кнопок «Продажи / Сеть / Сделки» нет');s.ui={mk9:'us'};
   s.dealers={us:40,uk:5};mk9Set(s,'uk');CK(s.ui.dlrC==='uk'&&s.ui.mkC==='uk'&&s.ui.dealC==='uk','выбрали Британию — дилеры, доли и сделки о Британии');
   {const el=(id,adv)=>({id,classList:{contains:c=>adv&&c==='advisor'}}),k=id=>subKeyOf(s,'market',el(id));const t0=tab;tab='market';
     CK(k('fc-dealers')===null&&k('fc-deals')===null&&k('fc-shares')===null&&k('fc-mkhome')==='__no'&&k('sec-world')==='__no','под чужой страной — её доли, сеть и сделки подряд; домашних карточек и карты мира нет');
@@ -1112,7 +1112,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
       AU.el.paused=true;AU.synth=null;T=auNowList();CK(!/одновременно/.test(T[0])&&!T.some(x=>/^музыка, запись/.test(x)),'запись на паузе в список не попадает');
       const txt=auNowText();CK(/Сейчас звучит:/.test(txt)&&/Последние звуковые события:/.test(txt)&&/событие 59/.test(txt)&&txt.split('\\n').length>=6,'текст для отправки: что звучит и последние события');
     }finally{AU.el=a0;AU.synth=s0;AU.cue=c0;AU.nowPlaying=n0;VOICE.el=v0;Object.assign(CUE,cu);}}
-  CK(/id="auNow"/.test(auNowHTML())&&/data-act="auNowCopy"/.test(auNowHTML())&&/Что сейчас звучит/.test(auNowHTML()),'в настройках — блок «Что сейчас звучит» с кнопкой «Скопировать»');
+  /* 0.80 (пункт ТЗ 8.16, М9): служебное («Что сейчас звучит») — только в пробе (isTrial); в обычной игре блока нет */const trial0=isTrial;isTrial=()=>true;const auH=auNowHTML();isTrial=()=>false;const auN=auNowHTML();isTrial=trial0;CK(auN===''&&/id="auNow"/.test(auH)&&/data-act="auNowCopy"/.test(auH)&&/Что сейчас звучит/.test(auH),'в настройках — блок «Что сейчас звучит» с кнопкой «Скопировать»');
   MUS_HIST=[];localStorage.removeItem('avt-mushist');AU_LOG.length=0;
   // фонотека: исправленная подпись
   CK(typeof MUS_TO==='object'&&MUS_TO.tsar_hymn===1917&&MUS_TO.worker_marseillaise===1918,'гимны 1917 года звучат только в своё время');

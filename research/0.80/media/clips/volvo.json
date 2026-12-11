@@ -1,0 +1,155 @@
+{
+ "hero": "volvo",
+ "y": 1927,
+ "m": 3,
+ "country": "se",
+ "parts": {
+  "situation": [
+   {
+    "say": "Гётеборг, апрель 1927 года. В Швеции 70 485 легковых (1926); в год ввозят около 14 500, почти все из США.",
+    "src": [
+     "https://sv.wikipedia.org/wiki/%C3%96V_4",
+     "https://www.volvocars.com/intl/media/press-releases/33C27609B1603EE7",
+     "https://www.autoweek.com/news/a2106361/1927-volvo-pv4-first-boxy-volvo"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "За городом — гравий и ямы, зимой лёд. Машина должна выдержать и то и другое.",
+    "src": [
+     "https://www.autoweek.com/news/a2106361/1927-volvo-pv4-first-boxy-volvo",
+     "https://www.motor.no/historisk/volvo---unnfanget-i-et-krepselag/128244"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "«Форд Т» стоит 290 долларов; у Ford с 1924 года своя фирма в Стокгольме.",
+    "src": [
+     "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=11027"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Ассар Габриэльссон, 35 лет, директор по сбыту SKF. Десять опытных машин оплатил сам.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Assar_Gabrielsson",
+     "https://en.wikipedia.org/wiki/Volvo_Cars"
+    ],
+    "img": "wiki:Assar Gabrielsson",
+    "img_what": "портрет Ассара Габриэльссона"
+   },
+   {
+    "say": "Густаф Ларсон, 39 лет, инженер: проект машины и завода. Технический директор «Вольво».",
+    "src": [
+     "https://en.wikipedia.org/wiki/Gustaf_Larson",
+     "https://en.wikipedia.org/wiki/Assar_Gabrielsson"
+    ],
+    "img": "wiki:Gustaf Larson",
+    "img_what": "портрет Густафа Ларсона, 1950-е"
+   },
+   {
+    "say": "SKF даёт имя, корпуса на Хисингене и гарантии на 1 000 машин. Моторы — «Пентаверкен».",
+    "src": [
+     "https://www.volvocars.com/intl/media/press-releases/33C27609B1603EE7",
+     "https://digitalamodeller.cdn.triggerfish.cloud/daedalus/kapitel/Bjorn-Eric%20Lindh.%20Volvos%20tidiga%20ar.pdf"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "«Форд Т» — 290 долларов, «Якоб» — 4 800 крон. Малая серия дорога, марка новая, покупатель не верит.",
+    "src": [
+     "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=11027",
+     "https://www.volvocars.com/intl/media/press-releases/B6C0C388A0157722",
+     "https://en.wikipedia.org/wiki/Volvo_%C3%96V_4",
+     "https://www.motor.no/historisk/volvo---unnfanget-i-et-krepselag/128244"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Деньги SKF не бесконечны. В 1927 году Ford даёт новую модель, а GM собирает машины в Стокгольме.",
+    "src": [
+     "https://www.volvocars.com/intl/media/press-releases/33C27609B1603EE7",
+     "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=11027"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Грузовики и прочность",
+    "say": "Своя прочная машина для шведских дорог, с 1928 года — грузовик. Грузовики кормят, легковая убыточна.",
+    "hist": true,
+    "src": [
+     "https://www.volvocars.com/intl/media/press-releases/33C27609B1603EE7",
+     "https://www.autoweek.com/news/a2106361/1927-volvo-pv4-first-boxy-volvo",
+     "https://www.motor.no/historisk/volvo---unnfanget-i-et-krepselag/128244"
+    ],
+    "img": "wiki:Volvo ÖV 4",
+    "img_what": "Volvo ÖV 4, 1928 год"
+   },
+   {
+    "t": "Собирать из каталожных деталей",
+    "say": "Собирать из каталожных узлов: быстро и дёшево, но качество низкое, и такие марки быстро исчезали.",
+    "alt": true,
+    "src": [
+     "https://www.volvocars.com/intl/media/press-releases/33C27609B1603EE7",
+     "https://www.autoweek.com/news/a2106361/1927-volvo-pv4-first-boxy-volvo"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Сборка американских машин",
+    "say": "Собирать американские машины в Стокгольме, как Ford и GM: верный сбыт, но своей марки не будет.",
+    "alt": true,
+    "src": [
+     "https://sok.riksarkivet.se/sbl/Presentation.aspx?id=11027"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "ambition": {
+   "who": "Густаф Ларсон",
+   "line": "Автомобиль ведут люди. Основа всей конструкторской работы — безопасность.",
+   "orig": "En automobil framför och framföres av människor. Grundprincipen för allt konstruktionsarbete är och måste vara: säkerhet.",
+   "when": "1936, торговое руководство «Вольво» (по Volvo Group); Volvo Cars датирует тот же принцип 1927 годом",
+   "src": [
+    "https://www.volvogroup.com/en/about-us/heritage/three-point-safety-belt.html",
+    "https://www.worldofvolvo.com/sv/utstallning/in-case-of-emergency",
+    "https://www.media.volvocars.com/global/en-gb/media/pressreleases/5033"
+   ],
+   "note": "Слова одни и те же во всех версиях; спор — только в дате и в авторе (Volvo Group: основатели, 1936; World of Volvo: Густаф Ларсон; Volvo Cars и ряд сайтов: Габриэльссон и Ларсон, 1927). Взята датировка Volvo Group как более близкая к документу (торговое руководство). Шведский текст — с World of Volvo, перевод — с английского текста Volvo Group.",
+   "img": "wiki:Gustaf Larson",
+   "img_what": "портрет Густафа Ларсона, 1950-е"
+  }
+ },
+ "notes": [
+  "ТЗ: «ввозные Ford и Chevrolet дешевле и мощнее» — мощность не подтверждена: у ÖV4 28 л. с. (Volvo Cars), у «Т» около 20 л. с. не проверено в источниках этого задания; поэтому в подписях только цена: «Т» 290 долларов (SBL) против 4 800 крон за «Якоба» — разные валюты, перевод не делался.",
+  "Число машин: 70 485 — на конец 1926 года (sv.wikipedia по Statistisk årsbok 1927); на конец 1927 года — 81 465."
+ ],
+ "not_found": [
+  [
+   "мощность и цена в кронах ввозных Ford и Chevrolet в Швеции 1927 года",
+   "поиск Parallel (цена Chevrolet Sverige 1927): в выдаче нет"
+  ],
+  [
+   "курс кроны к доллару 1927 (для перевода 290 долларов)",
+   "не искалось: перевод не делался"
+  ],
+  [
+   "кадры (Commons-файлы)",
+   "очередь wk.py перегружена; указаны статьи Википедии с проверенным главным фото или null — кадры подберёт отдельный помощник"
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+scen	field	what	where
+2	start.cash	Ford cash 1908	searched general web
+2	start.dealers	number of dealers 1908	general web
+3	start.cash,workers,plants,dealers	Chevrolet/GM Jan 1921 assets	general web
+4	start.workers,dealers,share_se	Volvo April 1927	web
+6	start.cash	VW cash 1945	web
+7	start.cash(yen),output_y 1949	Toyota Dec 1949	toyota.co.jp 75 years pages read only partly
+7	rivals share	Nissan/Isuzu shares 1949	-
+9	start.cash,workers,dealers,BMC share 1959	-	web
+12	start.cash budget GT40	programme budget	sportscardigest says never published
+12	workers,output,dealers	-	-
+13	start.workers,dealers,cash in rubles	VAZ 1966	web
+15	start.workers,output 1968	Hyundai	web
+23	start.cash,workers,plants,dealers	Honda 1958	web
+26	start.cash,workers,dealers	RR 1914	web
+28	start.cash,workers,output 1940 by month	RR 1940	web
+10	start.cash,workers(1963),Ferrari output 1963-68,share_it	Lamborghini 1963	web
+16	start.cash,workers,dealers,share_in by year 1954-64,truck price	TELCO 1954	web
+17	output 1956,1958,1959(total),1960; share_cn,dealers	FAW 1956	web
+25	start.cash,workers,price Bleriot XI list 1909,output_y 1909 calendar,dealers	Bleriot 1909	web

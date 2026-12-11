@@ -13,6 +13,16 @@ plan80.js t=600
 blk4.js t=400
 blk5.js t=400
 blk6.js t=400
+blk7.js t=400
+blk7eng.js t=300
+blk8.js t=300
+leg80.js t=900
+jv80.js t=200
+su80.js t=400
+rkb80.js t=400
+lap80.js t=300
+look80.js t=300
+sky80.js t=600
 v77.js
 v76.js
 v75.js t=400
@@ -55,6 +65,8 @@ events29.js
 explain34.js
 fc36.js
 filmy60.js
+media80.js t=300
+ui_media80.py t=300
 fin25.js
 fix60.js
 gazeta60.js
@@ -96,6 +108,8 @@ world18.js
 sweep80.js t=900 MONTHS=3
 ui_sweep80.py t=600
 [browser]
+ui_look80.py t=300
+ui_sky80.py t=1500
 ui80.py t=400
 ui1.py
 ui17.py
@@ -105,6 +119,7 @@ ui50.py
 ui_pay80.py t=300
 ui_blk4.py t=600
 ui_blk6.py t=600
+ui_blk7.py t=400
 ui_music80.py t=300
 ui51air.py
 ui51b.py t=300

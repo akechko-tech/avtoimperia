@@ -1,0 +1,131 @@
+{
+ "hero": "chrysler",
+ "y": 1924,
+ "m": 0,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Нью-Йорк, январь 1924 года. В США 11,9 млн легковых машин; в 1923-м выпущено рекордные 3,69 млн.",
+    "src": [
+     "https://www.loc.gov/resource/sn86072160/1924-06-22/ed-1?sp=19"
+    ],
+    "img": null
+   },
+   {
+    "say": "Больше половины машин года стоят до 500 долларов; закрытых кузовов делают втрое больше, чем в 1921-м.",
+    "src": [
+     "https://www.loc.gov/resource/sn85035720/1924-10-11/ed-2?sp=10"
+    ],
+    "img": null
+   },
+   {
+    "say": "Форд выпустил за 1923 год 2 млн «Моделей Т»; «Максвелл» продал около 67 000 машин.",
+    "src": [
+     "https://fordmodelt.net/model-t-production-years.php",
+     "https://profectusmag.com/walter-chrysler-workingmans-friend-and-industry-disruptor/"
+    ],
+    "note": "Продажи «Максвелла» 1923: 67 000 (profectusmag) и ~83 000 (fasterthannormal.co) — источники спорят; взято 67 000 с «около».",
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Уолтер Крайслер, 48 лет: бывший глава «Бьюика», спасал «Виллис», с 1921 года правит больным «Максвеллом».",
+    "src": [
+     "https://www.britannica.com/biography/Walter-P-Chrysler",
+     "https://www.hagerty.com/media/automotive-history/100-years-of-chrysler-the-original-recipe-and-the-early-days",
+     "https://en.wikipedia.org/wiki/Walter_Chrysler"
+    ],
+    "img": "wiki:Walter Chrysler",
+    "img_what": "главное фото статьи en.wikipedia «Walter Chrysler» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "say": "Инженеры Зедер, Скелтон и Брир — «три мушкетёра» — готовят ему шестицилиндровую машину.",
+    "src": [
+     "https://www.hagerty.com/media/automotive-history/100-years-of-chrysler-the-original-recipe-and-the-early-days",
+     "https://www.motales.com/years/1924.php"
+    ],
+    "img": null
+   },
+   {
+    "say": "Заводы: «Максвелл» и бывший «Чалмерс» в Детройте. Соперники — «Форд», «Дженерал моторс», «Додж».",
+    "src": [
+     "https://en.wikipedia.org/wiki/Maxwell_Motor_Company",
+     "https://profectusmag.com/walter-chrysler-workingmans-friend-and-industry-disruptor/"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "За несколько месяцев до салона банки отказались взять облигации «Максвелла» на 6 млн долларов.",
+    "src": [
+     "https://www.fadedpage.com/link.php?file=20090709-a5.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Правила нью-йоркского салона не пускают машины, которых ещё не продавали: «Крайслер» в зал не попал.",
+    "src": [
+     "https://www.fadedpage.com/link.php?file=20090709-a5.pdf",
+     "https://www.wardsauto.com/news/archive-wards-chrysler-the-cat-with-nine-lives/762233"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Шесть цилиндров, четыре тормоза",
+    "say": "Дорогая техника по цене среднего класса: мотор высокого сжатия, гидротормоза. Риск — деньги.",
+    "hist": true,
+    "src": [
+     "https://www.britannica.com/biography/Walter-P-Chrysler",
+     "https://www.hagerty.com/media/automotive-history/100-years-of-chrysler-the-original-recipe-and-the-early-days"
+    ],
+    "img": "wiki:Chrysler Six",
+    "img_what": "главное фото статьи en.wikipedia «Chrysler Six» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "t": "Улучшать «Максвелл»",
+    "say": "Чинить «хороший Максвелл» без новой марки: меньше риска, но рынок слабый.",
+    "alt": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/Maxwell_Motor_Company",
+     "https://profectusmag.com/walter-chrysler-workingmans-friend-and-industry-disruptor/"
+    ],
+    "img": null
+   },
+   {
+    "t": "Слияние со «Студебекером»",
+    "say": "Братья Брэди искали сделку со «Студебекером»: Крайслеру там не нашлось бы места.",
+    "alt": true,
+    "src": [
+     "https://www.fadedpage.com/link.php?file=20090709-a5.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "who": "Уолтер Крайслер",
+   "orig": "I have been convinced for years that the public has a definite idea of a real quality light car — one not extravagantly large and heavy for one or two people, but adequately roomy for five; economical to own and to operate.",
+   "line": "Я годами убеждён: публике нужна настоящая лёгкая машина высокого качества — для пятерых и экономичная.",
+   "when": "1925 (рекламное «интервью» с Крайслером)",
+   "src": [
+    "https://www.motales.com/years/1924.php"
+   ],
+   "note": "Цитата — из рекламного материала 1925 года по сайту motales.com; подлинник журнала не проверен. Цитату из автобиографии 1937 года («creative joy that only poets are supposed to know») см. Britannica.",
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "Фраза Крайслера января 1924 года с точной датой",
+   "motales.com, Britannica, Wards — только рекламное «интервью» 1925 года"
+  ],
+  [
+   "Кадры Commons для всех кадров, кроме отмеченных wiki:",
+   "очередь wk.py перегружена; по поправке основного чата — img:null, подберёт отдельный помощник"
+  ]
+ ]
+}

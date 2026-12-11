@@ -687,7 +687,7 @@ Object.assign(REF80,{us:{people:[{y:1901,n:"Oldsmobile Curved Dash",hp:5.0,mk:"O
   middle:[{y:1964,n:"Shanghai SH760",hp:90,mk:"Shanghai Automobile",t:1984},
     {y:1985,n:"Shanghai Volkswagen Volkswagen Santana",hp:87,mk:"Shanghai Volkswagen",t:2000}],
   truck:[{y:1953,n:"ZIS-150",hp:95,mk:"ZIS",t:1955,imp:1},
-    {y:1956,n:"Jiefang CA10",hp:90,mk:"FAW",t:1985,alt:{n:"Nanjing Yuejin NJ130",hp:82,mk:"Nanjing Auto"}},
+    {y:1956,n:"Jiefang CA10",hp:90,mk:"FAW",t:1985,alt:{n:"ЗИС-150",hp:90,mk:"ЗИС"}},
     {y:1986,n:"Dongfeng EQ140",hp:135,mk:"Dongfeng",t:2000}],
   moto:[{y:1953,n:"М-72",hp:22,mk:"IMZ",t:1957,imp:1},
     {y:1958,n:"Xingfu 250",hp:10.0,mk:"Shanghai Motorcycle Factory",t:1979},

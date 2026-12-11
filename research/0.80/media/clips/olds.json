@@ -1,0 +1,123 @@
+{
+  "hero": "olds",
+  "y": 1897,
+  "m": 7,
+  "country": "us",
+  "parts": {
+    "situation": [
+      {
+        "say": "Лансинг, август 1897 года. Бензиновые, электрические и паровые машины строят примерно поровну.",
+        "src": [
+          "https://pammack.sites.clemson.edu/lec122/auto.htm"
+        ],
+        "img": null
+      },
+      {
+        "say": "Крупнейший производитель США 1896 года — Дюрайя: 13 машин ручной сборки.",
+        "src": [
+          "http://www.theautochannel.com/mania/industry/history/chap14.html",
+          "https://www.gutenberg.org/files/66607/66607-h/66607-h.htm"
+        ],
+        "img": null,
+        "note": "Поуп: в 1897 году электромобили не нашли рынка в США (Barber)"
+      }
+    ],
+    "who": [
+      {
+        "say": "Рэнсом Олдс, 33 года. Основа — прибыльный завод газовых моторов, полученный от отца.",
+        "src": [
+          "https://www.americanautohistory.com/Marques/Marque790.htm",
+          "https://www.c-span.org/program/american-history-tv/re-olds-and-lansings-automobile-industry/532496"
+        ],
+        "img": null,
+        "note": "родился 3 июня 1864 — в августе 1897 ему 33 года"
+      },
+      {
+        "say": "Вкладчики, среди них Эдвард Спэрроу, поручают построить один экипаж «как можно совершеннее».",
+        "src": [
+          "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/olds-ransom-e",
+          "https://www.americanautohistory.com/Marques/Marque790.htm"
+        ],
+        "img": null
+      },
+      {
+        "say": "Соперники: Дюрайя, Уинтон, Стэнли с паром и Поуп с электромобилями.",
+        "src": [
+          "https://porschecarshistory.com/wp-content/old/biblio3/143/Early%20Automobiles%20A%20History%20in%20Advertising%20Line%20Art,%201890-1930.pdf",
+          "https://www.mckinsey.com/industries/automotive-and-assembly/our-insights/the-125th-anniversary-of-the-little-engine-that-couldnt"
+        ],
+        "img": null,
+        "note": "Уинтон: 33,3 мили в час = около 53,6 км/ч, 30 мая 1897"
+      }
+    ],
+    "challenge": [
+      {
+        "say": "Технология не выбрана: бензин шумен, пар требует ухода, у электромобиля малый ход.",
+        "src": [
+          "https://pammack.sites.clemson.edu/lec122/auto.htm"
+        ],
+        "img": null
+      },
+      {
+        "say": "Лансинг мал: не хватает рабочих и жилья. Позже придётся искать завод в Детройте.",
+        "src": [
+          "https://www.americanautohistory.com/Marques/Marque790.htm"
+        ],
+        "img": null
+      }
+    ],
+    "paths": [
+      {
+        "t": "Бензиновый экипаж",
+        "say": "Как было: одноцилиндровый бензиновый экипаж. Плюс — простота. Риск — вкладчики ждут скорого результата.",
+        "hist": true,
+        "src": [
+          "https://www.americanautohistory.com/Marques/Marque790.htm",
+          "https://www.c-span.org/program/american-history-tv/re-olds-and-lansings-automobile-industry/532496"
+        ],
+        "img": null
+      },
+      {
+        "t": "Паровая машина",
+        "say": "Пар, как у Стэнли. Плюс — сила. Риск — много воды и ухода, публика боится котлов.",
+        "alt": true,
+        "src": [
+          "https://pammack.sites.clemson.edu/lec122/auto.htm",
+          "https://www.mckinsey.com/industries/automotive-and-assembly/our-insights/the-125th-anniversary-of-the-little-engine-that-couldnt"
+        ],
+        "img": null
+      },
+      {
+        "t": "Электромобиль",
+        "say": "Электрическая машина, как у Поупа. Плюс — тишина. Риск — малый ход и мало покупателей.",
+        "alt": true,
+        "src": [
+          "https://pammack.sites.clemson.edu/lec122/auto.htm",
+          "https://www.gutenberg.org/files/66607/66607-h/66607-h.htm"
+        ],
+        "img": null
+      }
+    ],
+    "ambition": {
+      "say": "Олдс мечтал строить цельные самоходные машины ещё с 1887 года.",
+      "src": [
+        "https://www.americanautohistory.com/Marques/Marque790.htm"
+      ],
+      "img": null
+    }
+  },
+  "not_found": [
+    [
+      "подлинная цитата Олдса о цели 1897 года",
+      "Parallel Search: americanautohistory, Detroit Historical, C-SPAN — цитаты нет, только резолюция совета директоров"
+    ],
+    [
+      "число автомобилей и цены в США в 1897 году, налоги, дороги",
+      "Parallel Search — есть данные 1896, 1899, 1900, но не 1897"
+    ],
+    [
+      "капитал и состав вкладчиков: источники различаются",
+      "americanautohistory: 50 000 долларов, фирма создана в сентябре 1897 года; игра и паспорт: 21 августа 1897 года; Detroit Historical: Эдвард Спэрроу как помощник"
+    ]
+  ]
+}

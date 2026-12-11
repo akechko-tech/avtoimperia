@@ -55,7 +55,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{for(let i=0;i<8&&G.y*12+G.m===%d&&!G.over;i++){let g=0;while(G.pending.length&&g++<40){const P=G.pending[0],K=(P.choices||[]).map(x=>x[1]);try{resolve(K[K.length-1]);}catch(e){}if(G.pending[0]===P)G.pending.shift();}try{closeSheet();}catch(e){}doStep();}}" % d0); pg.wait_for_timeout(600)
     r = pg.evaluate("()=>({t:G.y*12+G.m,date:document.getElementById('date').innerText,y:G.y})")
     CK(r['t'] == d0 + 1 and str(r['y']) in r['date'], 'месяц проходит и при сломанном разделе; шапка показывает новый месяц (%s)' % r['date'].replace('\n', ' '))
-    pg.evaluate("()=>{vMarket=window.__v0;errClear();try{closeSheet();}catch(e){}G.pending=[];render();}")
+    pg.evaluate("()=>{vMarket=window.__v0;errClear();try{closeSheet();}catch(e){}for(let i=0;i<4;i++)try{closePaper();}catch(e){}G.pending=[];render();}")   # газета месяца не должна закрывать «Об игре»
     # ---------- журнал ошибок в «Об игре» ----------
     pg.evaluate("()=>{errNote(new Error('проверочная запись'),'проверка листа');openAbout();}"); pg.wait_for_timeout(200)
     CK(pg.locator('[data-act=errlog]').count() == 1 and '1' in pg.locator('[data-act=errlog]').inner_text(), '«Об игре»: кнопка «Журнал ошибок» со счётчиком')

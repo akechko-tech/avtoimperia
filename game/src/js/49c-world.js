@@ -66,7 +66,7 @@ function r3dMaps(T,F,W){
   ch(0,0,gAlt);ch(0,1,gD);
   // 2) поля: пшеница (сухая трава, жёлтый), пашня (земля, борозды), луг (зеленее), виноградник (земля полосами)
   // 0.36: в заставке меню полей втрое меньше — мир строится быстрее (издалека разницы не видно)
-  const nF=snowy||sandy?0:Math.round(wx*wz/8000*(typeof R!=='undefined'&&R&&R.demo?0.35:1));
+  const nF=snowy||sandy||cfg.park?0:Math.round(wx*wz/8000*(typeof R!=='undefined'&&R&&R.demo?0.35:1));
   for(let f=0;f<nF;f++){const x=F.x0+rnd()*wx,z=F.z0+rnd()*wz;const d=fSample(F,F.D,x,z);if(d<26)continue;if(RD){const cv=realCover(T,x,z);if(cv===1||cv===2||cv===3)continue;if(T.real.wm&&realWet(T,x,z)>0.05)continue;}const hx=fSample(F,F.H,x+8,z)-fSample(F,F.H,x-8,z),hz=fSample(F,F.H,x,z+8)-fSample(F,F.H,x,z-8);if(Math.hypot(hx,hz)/16>0.3)continue;
     const w=40+rnd()*120,h=30+rnd()*95,a=rnd()*3.14,q=rnd(),type=q<0.3?'wheat':q<0.52?'plow':q<0.8?'meadow':dry?'vine':'fallow';
     const rect=(g,style,al)=>{g.save();g.translate(X(x),Z(z));g.rotate(a);g.globalAlpha=al;g.fillStyle=style;g.fillRect(-w*kx/2,-h*kz/2,w*kx,h*kz);g.restore();};
@@ -82,6 +82,10 @@ function r3dMaps(T,F,W){
   // 3) лес: подстилка, темнее и в тени (деревья ставятся по этим же пятнам)
   R3.forest=[];const nW=Math.round(wx*wz/60000*(set.flat?0.6:1)*(sandy||set.dry?0.2:1)*(snowy?0.7:1)*(cfg.terr==='salt'?0:1));
   // лесные участки дороги: роща продолжается вглубь с обеих сторон
+  // 0.80 (8.50 п. 6): автодром в парке (Монца) — старый парк вокруг всей трассы, полей нет
+  if(cfg.park)for(let i=0;i<T.n;i+=10){const p=T.pts[i],nn=T.N[i];[1,-1].forEach(sd=>{const o=sd*(T.W/2+26+rnd()*30),x=p[0]+nn[0]*o,z=p[2]+nn[1]*o,r=24+rnd()*20;R3.forest.push([x,z,r]);
+    const blob=(g,c0,c1)=>{const gr=g.createRadialGradient(X(x),Z(z),0,X(x),Z(z),r*kx*1.1);gr.addColorStop(0,c0);gr.addColorStop(0.75,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(X(x),Z(z),r*kx*1.1,0,7);g.fill();};
+    blob(gF,'rgba(255,255,255,.9)','rgba(255,255,255,0)');blob(gA,'rgba(130,130,130,.6)','rgba(130,130,130,0)');});}
   (T.seg||[]).forEach(sg=>{if(sg.type!==RSEG.forest&&sg.type!==RSEG.serp)return;for(let i=sg.i0;i<=sg.i1;i+=12){const p=T.pts[i],nn=T.N[i];[1,-1].forEach(sd=>{if(sg.type===RSEG.serp&&rnd()<0.5)return;const o=sd*(T.W/2+42+rnd()*25),x=p[0]+nn[0]*o,z=p[2]+nn[1]*o,r=30+rnd()*22;R3.forest.push([x,z,r]);
     const blob=(g,c0,c1)=>{const gr=g.createRadialGradient(X(x),Z(z),0,X(x),Z(z),r*kx*1.1);gr.addColorStop(0,c0);gr.addColorStop(0.75,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(X(x),Z(z),r*kx*1.1,0,7);g.fill();};
     blob(gF,'rgba(255,255,255,.9)','rgba(255,255,255,0)');blob(gA,'rgba(130,130,130,.6)','rgba(130,130,130,0)');});}});
@@ -251,7 +255,9 @@ function r3dTrainMesh(y){const C=G3.cache,key='train'+(y<1905?0:1);if(C[key])ret
 function r3dTrainTick(dt){const T=R3.T;if(!T.rails||!T.rails.length)return;const F=R.follow;
   T.rails.forEach(rl=>{if(rl.duel)return;const st=rl.st||(rl.st={state:0,s:0,v:17});
     const dist=(rl.i-F.idx)*T.step*(T.closed?1:1);
-    if(st.state===0&&R.t>0&&dist>180&&dist<420){const vc=Math.max(14,F.vx),tc=dist/vc,Lt=48;if(tc>7){st.state=1;st.dir=Math.random()<0.5?1:-1;st.s=-st.dir*(T.W+Lt+st.v*(tc-3.5)-Lt);st.whistle=0;}}
+    /* 0.80 (ТЗ 8.12): поезд идёт по своему расписанию, а не подгадан под игрока — один раз за гонку, в случайную минуту заезда */
+    if(st.state===0&&st.at===undefined){const est=Math.max(60,(T.n*T.step*Math.max(1,(T.cfg&&T.cfg.laps)||1))/22);st.at=20+Math.random()*est*0.8;}
+    if(st.state===0&&R.t>=st.at){const Lt=48;st.state=1;st.dir=Math.random()<0.5?1:-1;st.s=-st.dir*(T.W+Lt+st.v*14);st.whistle=0;}
     if(st.state===1){st.s+=st.dir*st.v*dt;const head=st.s*st.dir;if(!st.whistle&&head>-160){st.whistle=1;try{if(!(typeof ambTrainWhistle==='function'&&ambTrainWhistle(rl)))auSfx('whistle',1);}catch(_){errQuiet(_);}}
       if(head>600)st.state=2;
       // дым из трубы

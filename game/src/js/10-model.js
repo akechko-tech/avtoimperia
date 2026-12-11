@@ -203,7 +203,7 @@ const KIT_VOL=20000,KIT_SHIP=1.15;
 function priceFloor(md,s){try{return Math.max(20,Math.round(unitCost(md,s)*0.5/5)*5);}catch(_){return 20;}}
 function matCost(md,s){const p=parts(md),tc=s.tech||{};let c=baseCost(md,s);
   if(tc.foundry)c-=partCost(p.e,s)*0.18;if(tc.press&&!isTruck(md))c-=partCost(p.b,s)*0.15;
-  return Math.max(10,c*(md.kit?volFactor(KIT_VOL,s)*KIT_SHIP:volFactor(modelVol(md),s))*(typeof scale60==='function'?scale60(md,s):1)*learn(md)*bn('matCost')*(s.supplyNow||1)*worldMat(s)*(md.legend?legendK(md,'cost'):1)*(typeof supK==='function'?supK(s):1));}
+  return Math.max(10,c*(md.kit?volFactor(KIT_VOL,s)*KIT_SHIP:volFactor(outsrcVol(md,s),s))*(typeof scale60==='function'?scale60(md,s):1)*learn(md)*bn('matCost')*(s.supplyNow||1)*worldMat(s)*(md.legend?legendK(md,'cost'):1)*(typeof supK==='function'?supK(s):1));}
 function complexity(md){const p=parts(md);return p.e.cx*p.g.cx*p.c.cx*p.k.cx*p.b.cx*p.t.cx*(typeof eqCx==='function'?eqCx(md):1);}
 /* ---------- характеристики машины глазами покупателя ---------- */
 const CHAR_K=['perf','rel','comf','ease','safe','econ','cap'];
@@ -303,7 +303,8 @@ const ZONE_N={low:'ниже порога',below:'ниже нормы',norm:'но
 // Во сколько раз машина лучше типичной машины соперников класса (1 — такая же), по каждой черте и в сумме
 function classCompare(md,s,c){const y=s.y,g=kindKey(md),ref=rivalRef(md,y),A0=charOf(md,y),R=charOf(ref.md,y),W=charW(g,c||s.country,s),by={},u={},zone={};let lnS=0;
   // 0.22: у легендарной модели марки — свои сильные черты и громкое имя
-  const LC=md.legend?legendCh(md):null,A=LC?Object.assign({},A0):A0;if(LC)for(const k in LC)if(A[k])A[k]*=LC[k];
+  const LC=md.legend?legendCh(md):null;let A=LC?Object.assign({},A0):A0;if(LC)for(const k in LC)if(A[k])A[k]*=LC[k];
+  {const ok=outsrcK(md,s,'rel');if(ok!==1){if(A===A0)A=Object.assign({},A0);A.rel*=ok;}}   // 0.80 (8.19, п. 6): строгая приёмка узлов поставщиков (10p-outsrc80.js)
   CHAR_K.forEach(k=>{const r=clamp(A[k]/R[k],0.25,4),th=charThr(g,k),sa=charSat(g,k);by[k]=r;u[k]=traitU(r,th,sa);zone[k]=traitZone(r,th,sa);if(W[k])lnS+=W[k]*u[k];});
   // 0.26: люкс — машина без слабых мест: худшая черта (кроме экономичности) тянет вниз всю оценку
   if(g==='lux'){let lo=0;CHAR_K.forEach(k=>{if(W[k]>0.05)lo=Math.min(lo,u[k]);});lnS+=0.35*lo;}
@@ -474,7 +475,7 @@ function defectRate(s){const l=techLv(s,'qc'),d=l?TECH.qc.lv[l-1].def:0.08;retur
 function hoursPerCar(md,s,pen){const conv=techLv(s,'line')===2,mo=isMoto(md),mk=mo&&typeof motoHrsK==='function'?motoHrsK(s):1;
   const pk=pen!=null?pen:1;   // 0.60: штрафа за число моделей нет — каждая модель собирается в своём цехе (13c-lines.js)
   // в Америке станков на рабочего больше: машина требует меньше часов
-  return Math.max(60*complexity(md),4500*(s.country==='us'?0.66:1)*complexity(md)*Math.pow(techMul(s,'hrs'),0.72)*pk*labLearn(md)*labRate(modelVol(md))*(typeof scale60==='function'?scale60(md,s):1)*(md.ramp>0?1.5:1)*(s.hrsK||1)*mk);}
+  return Math.max(60*complexity(md),4500*(s.country==='us'?0.66:1)*complexity(md)*Math.pow(techMul(s,'hrs'),0.72)*pk*labLearn(md)*labRate(modelVol(md))*(typeof scale60==='function'?scale60(md,s):1)*(md.ramp>0?1.5:1)*(s.hrsK||1)*mk*outsrcK(md,s,'hrs'));}
 function hoursPerWorker(s){return (s.y<1915?250:s.y<1921?235:215)*WAGE_POL[s.wagePol||'market'].prod*bn('workerEff')*(s.strikeNow?0.5:1)*(s.green>0?1-GREEN_K*s.green:1);}   // 0.76: новички у конвейера (10m-econ76.js)
 function capEff(s){return s.cap*techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap')*(convRebuild(s)?0.75:1)*techTroubleK(s)*(typeof w2CapK==='function'?w2CapK(s):1)*(typeof suCapK==='function'?suCapK(s):1);}
 // 0.33: завод один — мотоциклы делают в тех же цехах (места мотоцикл занимает в 7–10 раз меньше машины)
@@ -482,7 +483,7 @@ function mcapEff(s){return capEff(s);}
 // загрузка завода в прошлом месяце: занятые места (машины и мотоциклы — по трудоёмкости, военная продукция) к мощности
 function capUtil(s){const L=s&&s.last;if(!L)return 0;return Math.min(1,(L.capUsed!=null?L.capUsed:L.made||0)/Math.max(1,capEff(s)));}
 // станки, конвейер и электромоторы делают цех производительнее — но и дороже: место в цеху стоит больше
-function capUnitCost(s){return Math.round(1500*cpi(s)*(1+0.12*techLv(s,'tools')+0.08*techLv(s,'elec'))*Math.pow(techMul(s,'cap'),0.6)*bn('lineCost')*worldCapK(s));}
+function capUnitCost(s){return Math.round(1500*cpi(s)*(1+0.12*techLv(s,'tools')+0.08*techLv(s,'elec'))*Math.pow(techMul(s,'cap'),0.6)*bn('lineCost')*outsrcS(s,'cap')*worldCapK(s));}
 function plantOverhead(s){return s.plantVal*0.009+30*cpi(s)*(1+s.workers/150);}
 /* ---------- sales network ---------- */
 // Дилер — независимый торговец в своём городе: покупает у завода машины со скидкой (16% цены), продаёт их,
@@ -545,7 +546,7 @@ function buyDealers(s,c,n){if(warCut(s,c))return 0;const dc=dealerCost(s);n=Math
   pendingToasts.push(`🏪 +${fmtN(n)} ${plural(n,'дилер','дилера','дилеров')}${where}: покупателей видят ${Math.round(r1*100)}%`);
   return n;}
 // Представительство за границей: договор с импортёром → своё отделение → сборочный завод
-function impUp(s,c){const lv=impLv(s,c);if(c===s.country||lv>=4||impBuilding(s,c)||licOn(s,c)||(s.lic&&s.lic[c]))return false;if(lv>=2&&typeof intIn==='function'&&intIn(s,c))return false;/* 0.40: поглощённая марка уже строит на месте */const L=IMP_LV[lv+1],cost=impCost(s,c,lv+1);
+function impUp(s,c){const lv=impLv(s,c);if(c===s.country||lv>=4||impBuilding(s,c)||licOn(s,c)||(s.lic&&s.lic[c]))return false;if(lv>=2&&typeof intIn==='function'&&intIn(s,c)&&!(typeof intShort80==='function'&&intShort80(s,c)))return false;/* 0.40: поглощённая марка уже строит на месте; 0.80 (8.44): пока её завода хватает (105s-cost80.js) */const L=IMP_LV[lv+1],cost=impCost(s,c,lv+1);
   if(noPay(s,cost)||(L.y&&s.y<L.y)||warCut(s,c)||(lv+1<=2&&tradeBan(s,c)&&!(lv+1===2&&lv===1)))return false;
   // отделение, сборка и завод строятся месяцами (13b/105b): деньги сразу, уровень — когда достроят
   const mo=impMonths(s,c,lv+1);if(mo>0){s.cash-=cost;s.impB=s.impB||{};s.impB[c]={lv:lv+1,left:mo,t:mo};addLog(`${COUNTRIES[c].name}: ${lv+1===2?'открываем своё отделение':lv+1===3?'строим цех сборки из комплектов':'строим свой завод'} — ${money(cost)}, ${mo} мес.`,'good');return true;}
@@ -585,8 +586,8 @@ function companyValue(s){const pr=(s.hist.profit||[]).slice(-12),avg=pr.length?p
 function levCut(s,cs){if(cs.k!=='tight'&&cs.k!=='crash'||!(s.loan>0))return 1;const pr=((s.hist&&s.hist.profit)||[]).slice(-12),py=Math.max(1,pr.reduce((a,b)=>a+b,0)),lev=s.loan/py;
   return lev>1?clamp(1-0.25*(lev-1),0.35,1):1;}
 function maxLoan(s){const cs=creditState(s);return Math.round((0.6*(s.plantVal+stockValue(s))+(typeof arBank==='function'?arBank(s):0)+15000*cpi(s))*cs.lim*levCut(s,cs)*bn('loan')/1000)*1000;}   /* 0.80 (8.43): банк даёт и под долги дилеров — лимит растёт вместе с оборотом (13y-cash80.js) */   // bn('loan') — 0.35: финансисту банки дают больше
-function devCost(md,s){s=s||G;return Math.round(((isMoto(md)?400:1500)+designEffort(md)*35)*cpi(s)*(1+T(s)*0.03)*bn('devCost')*(studyIns(md,s)?0.8:1)*(typeof prog60==='function'?prog60(md,s):1)/100)*100;}   // 0.76: штампы и линии массовой машины (10m-econ76.js)
-function devMonths(md){return Math.max(1,Math.round((2+Math.ceil(designEffort(md)/32))*bn('devTime')*kitK(G,'dev'))-(studyIns(md)?1:0));}
+function devCost(md,s){s=s||G;return Math.round(((isMoto(md)?400:1500)+designEffort(md)*35)*cpi(s)*(1+T(s)*0.03)*bn('devCost')*outsrcK(md,s,'dev')*(studyIns(md,s)?0.8:1)*(typeof prog60==='function'?prog60(md,s):1)/100)*100;}   // 0.76: штампы и линии массовой машины (10m-econ76.js)
+function devMonths(md){return Math.max(1,Math.round((2+Math.ceil(designEffort(md)/32))*bn('devTime')*outsrcK(md,G,'dev')*kitK(G,'dev'))-(studyIns(md)?1:0));}
 /* 0.51: оснастка — по масштабу завода и по новизне модели (ТЗ 0.51, тема 2: «смена модели стоит заводу переоснащения»).
    Раньше оснастка стоила тысячи долларов при заводе в десятки миллионов, и новая модель каждый год была почти бесплатной. В истории
    переход Ford с Model T на Model A (1927) — полгода без выпуска и $100–250 млн. Теперь у оснастки есть нижняя планка: RETOOL_K

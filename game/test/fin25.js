@@ -11,7 +11,7 @@ newGame('ford','us','Форд Мотор','normal');G.cash+=40000;
 for(let i=0;i<12*24;i++){G.pending=[];botMonth('grow');G.chal=null;if(G.cash<-3000)G.cash+=30000;step();}
 G.tech.credit=1;G.cash=Math.max(G.cash,5e6);G.pending=[];botMonth('grow');step();
 let L=G.last;ok(L.fin>0&&L.finCr>0,dstr(G)+': рассрочка через банки — комиссия '+money(L.fin)+' с '+money(L.finCr)+' продаж в рассрочку ('+pct(L.fin/Math.max(1,L.rev),1)+' выручки)');
-setOpen('fin',true);setOpen('pl',true);setOpen('finc',true);let h=vPlant();ok(/комиссия банкам/.test(h)&&/около 6% суммы/.test(h),'в отчёте — что это за строка и почему она в минусе');
+setOpen('fin',true);setOpen('pl',true);setOpen('finc',true);setOpen('finall80',true);let h=vFin80();/* 0.80 (8.10): финансы — своя вкладка */ok(/комиссия банкам/.test(h)&&/около 6% суммы/.test(h),'в отчёте — что это за строка и почему она в минусе');
 ok(/Своя кредитная компания/.test(h)&&/data-act="finPol"/.test(h),'выбор: банки или своя кредитная компания');
 G.finPol='own';let prof0=0,inc=0,bad=0,out=0,back=0;for(let i=0;i<14;i++){G.pending=[];botMonth('grow');step();L=G.last;inc+=L.finInc;bad+=L.finBad;out+=L.finOut;back+=L.finIn;}
 ok(L.fin===0&&inc>0&&out>0&&back>0,'своя кредитная компания: комиссии нет, за 14 мес. выдано '+money(out)+', вернулось '+money(back)+', проценты +'+money(inc)+', невозвраты −'+money(bad));
@@ -40,7 +40,7 @@ G.cash=Math.max(G.cash,2e7);const md=G.models.find(m=>m.status==='prod'),c0=matC
 ok(supBuy(G,'steel')&&matCost(md,G)<c0*0.97,dstr(G)+': куплен сталелитейный завод за '+money(p)+' — деталь «'+md.name+'» '+money(c0)+' → '+money(matCost(md,G)));
 ok(supValue(G)>=p*0.99,'завод — в стоимости компании ('+money(supValue(G))+')');
 ok(supBuy(G,'rubber')&&supK(G)>0.9,'каучуковая плантация — риск: даёт меньше обещанного (поставщики вместе: детали дешевле на '+pct(1-supK(G),1)+')');
-setOpen('inv',true);h=vPlant();ok(/Вложения свободных денег/.test(h)&&/Облигации США/.test(h)&&/Доу-Джонса/.test(h)&&/Сталелитейный/.test(h),'вкладка «Завод» → «Финансы»: облигации, акции, поставщики');
+setOpen('inv',true);setOpen('finall80',true);h=vFin80();ok(/Вложения свободных денег/.test(h)&&/Облигации США|Заём США/.test(h)&&/Доу-Джонса/.test(h)&&/Сталелитейный/.test(h),'вкладка «Финансы»: облигации, акции, поставщики (0.80, 8.10)');
 // ---------- 4. спецакции ----------
 newGame('custom','uk','Т','normal');G.cash+=40000;for(let i=0;i<12*20;i++){G.pending=[];botMonth('grow');G.chal=null;step();}
 const g=segOf(G.models.find(m=>m.status==='prod')),dem0=demandAll(G).tot||0;G.cash=Math.max(G.cash,1e6);

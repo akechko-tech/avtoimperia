@@ -16,6 +16,10 @@ RACES.forEach(rc=>add(raceIntroText(rc),'aidar'));
 // 0.19: исторические сценарии (рассказ перед стартом и титры с голосом) и диктор с трибуны
 for(const id in SCN){const S=SCN[id];if(S.b)add(S.b,'aidar');(S.ev||[]).forEach(e=>{if(e.v)add(scnSpeech(e.t),'aidar');});}
 annLines().forEach(t=>add(t,'eugene'));
+// 0.80 (медиа-сессия, ТЗ 8.21): погружение-клип — кадры героев, вопросы, клип «своего героя» по стране, году и происхождению
+if(typeof CLIP80!=='undefined'){for(const k in CLIP80)clip80Frames(CLIP80[k]).forEach(f=>add(clip80Text(f),clip80Voice(f)));
+  add('К чему стремитесь вы?',SAGA_NARR);add('Какой путь выберете?',SAGA_NARR);
+  for(const c in COUNTRIES)for(let y=1895;y<=1999;y++)for(const o of [null].concat(typeof ORIGINS!=='undefined'?Object.keys(ORIGINS):[])){const C=clip80Own({y,m:0,country:c,origin:o,pioneer:'custom'});if(C)clip80Frames(C).forEach(f=>add(clip80Text(f),clip80Voice(f)));}}
 // 0.30: механик рядом с гонщиком — крик в открытой машине (голос eugene, своя обработка: nav)
 navLines().forEach(t=>add(t,'nav'));
 const by={};out.forEach(o=>{by[o.v]=(by[o.v]||0)+o.s.split(' ').length;});

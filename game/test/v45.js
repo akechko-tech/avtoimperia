@@ -27,6 +27,7 @@ for(let k=0;k<12*15;k++){while(G.pending.length)resolve(G.pending[0].choices[0][
   const me=worldMine(G),cl=Object.values(W.my.cu).reduce((a,v)=>a+v,0);ok(me.cl===cl&&cl>0&&me.val===Math.max(0,companyValue(G))&&W.my.r12>0,'ваш капитал — оценка банкиров ('+money(me.val)+'; выручка за год '+money(W.my.r12)+' — у марок истории полторы такие), бренд — клиенты ('+fmtN(Math.round(cl))+' покупателей)');
   const T=domTable(G);ok(T.brand.world>=worldClients(W)&&T.brand.hist.n==='General Motors'&&/клиентов/.test(domFmt('brand',T.brand.mine))&&(G.ui=G.ui||{},G.ui.now='brand',nowCard(G).replace(/<[^>]+>/g,'').includes('Рекорд эпохи 1895–2000 — General Motors: '+nowFmt('brand',T.brand.hist.v))),'категория «Бренд» — клиенты: вы '+domFmt('brand',T.brand.mine)+', мир '+domFmt('brand',T.brand.world)+', рекорд эпохи General Motors '+domFmt('brand',T.brand.hist.v));}
 /* ---------- две категории ---------- */
+/* 0.80 (блок 3, «что разоряет игрока»): пассивный помощник за 15 лет разоряется и партия кончается (G.over) — domCheck при конце партии молчит; проверке нужна идущая партия */G.over=false;
 {const W=G.world,T0=domTable(G);ok(domHeld(T0).length===0&&!G.dom,'пассивный игрок в '+G.y+' году: ни одной категории');
   // одна категория — ещё не победа
   const hv=T0.scale.hist.v;W.my.hp=Math.max(hv*1.01,W.hp);W.hp=W.my.hp/0.6;const T1=domTable(G);ok(T1.scale.ok&&domHeld(T1).length===1,'масштаб: больше половины мира и больше рекорда эпохи — категория ваша');

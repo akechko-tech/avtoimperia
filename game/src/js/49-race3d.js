@@ -80,6 +80,7 @@ function roadY0(i,off){const T=R3.T,W=T.W,p=T.pts[i];const o=clamp(off,-W/2,W/2)
 function roadY(i,off){const T=R3.T;return roadY0(i,off)+(T.rg?roughGeoY(T,i,i*T.step,clamp(off,-T.W/2,T.W/2)):0);}
 // Обочина: a — метры за краем дороги; в городе — тротуар с бордюром
 function shoulderY(i,sd,a,x,z){const T=R3.T,e=roadY(i,sd*T.W/2);
+  if(T.pitX&&T.pitX[i]&&sd===T.pit.sd){const px=T.pitX[i];if(a<=px)return e;a-=px;}   // 0.80: полоса пит-лейна — ровная, на уровне края дороги; обочина начинается за ней
   if(R3.town[i]){if(a<0.1)return e+a*1.4;if(a<=3)return e+0.15;return e+0.15+(fH(x,z)-e-0.15)*sstep(3,11,a);}
   if(a<=1.5)return e-0.1*a/1.5;return e-0.1+(fH(x,z)-0.02-(e-0.1))*sstep(1.5,9,a);}
 // Земля под предметом у дороги
@@ -340,7 +341,7 @@ function r3dVeg(i0,i1){const T=R3.T,cfg=T.cfg,A=R3.veg,n=T.n,W=T.W;if(!A||cfg.te
   for(let ii=i0;ii<i1;ii++){const i=ii%n;if(R3.town[i]||tunNear(T,i,3))continue;const r=mulberry32(i*7919+13),p=T.pts[i],nn=T.N[i],t=T.T[i];
     for(const sd of [1,-1]){if(cfg.terr==='beach'&&sd>0)continue;
       const lim=typeof branchLims==='function'?branchLims(T)[i*2+(sd>0?0:1)]:14;/* 0.51: трава не растёт на соседней ветке дороги */
-      for(let k=0;k<per;k++){const a=0.9+Math.pow(r(),1.8)*13,off=sd*(W/2+a),al=r()*T.step,x=p[0]+nn[0]*off+t[0]*al,z=p[2]+nn[1]*off+t[1]*al;if(a>lim){r();r();r();r();continue;}const y=groundAt(i,off)-0.04;
+      for(let k=0;k<per;k++){const a=0.9+Math.pow(r(),1.8)*13,off=sd*(W/2+a),al=r()*T.step,x=p[0]+nn[0]*off+t[0]*al,z=p[2]+nn[1]*off+t[1]*al;if(a>lim||(T.pitX&&sd===T.pit.sd&&a<Math.max(T.pitX[i],T.pitX[(i+1)%n])+1)){r();r();r();r();continue;}/* 0.80: на полосе пит-лейна трава не растёт */if(typeof nearTrack==='function'&&T.cgrid&&nearTrack(T,x,z,W/2+1,i)){r();r();r();r();continue;}/* 0.80 (8.12): не ближе метра к любой ветке дороги — во внутренней стороне шпильки пучок падал на полотно */const y=groundAt(i,off)-0.04;
         const q=r(),L2=dryland?(q<0.6?dry:q<0.9?gr:fl):mnt?(q<0.35?dry:q<0.85?gr:fe):(q<0.1?fl:q<0.2?dry:q<0.27&&a>4?fe:gr),sp=L2[Math.floor(r()*L2.length)],k2=(0.75+r()*0.6)*(a<3?0.9:1.1);
         out.push(x,y,z,sp.w*k2,sp.h*k2,sp.u,sp.v,sp.du,sp.dv,0,0.78+r()*0.3,sp.sway);}}}
   return out.length?new Float32Array(out):null;}
@@ -392,6 +393,10 @@ function r3dChunk(k){
       if(A.town&&aa[0]===0&&m>=3){const L=txLay(T.rc.y>=1920?'concrete':'cobble',0),Lc=txLay('stone_wall',0);lit.e[3]=Lc;mbGrid(lit,[a.slice(0,2),b.slice(0,2)],null,[176,170,160],MID.stone);lit.e[3]=L;mbGrid(lit,[a.slice(1,3),b.slice(1,3)],null,[200,196,186],MID.stone);lit.e[3]=0;
         a=a.slice(2);b=b.slice(2);aa=aa.slice(2);m=Math.min(a.length,b.length);if(m<2)return;}
       mbGrid(gnd,[a.slice(0,m),b.slice(0,m)],null,(r,c)=>{const v=A.town?0:verge(aa[c]),w=A.town?0.3:tramp(aa[c]);return beach?[0,0,255,0]:[v*255|0,0,0,w*255|0];},MID.matte);});
+    // 0.80 (ТЗ 8.7): пит-лейн — своя полоса у боксов: съезд, плиты вдоль боксов, выезд; белая линия отделяет её от трассы
+    if(T.pitX&&(T.pitX[A.i]>0||T.pitX[B.i]>0))try{const sp=T.pit.sd,row=(q,a0,a1,dy)=>{const i=q.i,p=T.pts[i],nn=T.N[i],e=roadY(i,sp*W/2)+dy,x=T.pitX[i];return [a0,(a0+a1)/2,a1].map(f=>{const o=sp*(W/2-0.05+x*f);return [p[0]+nn[0]*o,e,p[2]+nn[1]*o];});};
+      lit.e[3]=txLay(T.rc.y>=1920?'concrete':'cobble',0);mbGrid(lit,[row(A,0,1,0.035),row(B,0,1,0.035)],null,[168,165,158],MID.stone);lit.e[3]=0;
+      if(T.pitX[A.i]>=T.pit.w*0.97&&T.pitX[B.i]>=T.pit.w*0.97)mbGrid(lit,[row(A,0.01,0.045,0.05),row(B,0.01,0.045,0.05)],null,[238,234,222],MID.matte);}catch(_){errQuiet(_);}
     mb.e[1]=0;gnd.e[1]=0;lit.e[1]=0;}
   r3dChunkExtras(S,lit);
   const people=[];
@@ -478,10 +483,10 @@ function r3dAd(v,x,y,z,face){const ads=[['ШИНЫ','#1f3f7a','#f1e6c8','ПРО�
   const s=r3dLabel('ad'+v,400,172,(g,w,h)=>{g.fillStyle='#e8e0cc';g.fillRect(0,0,w,h);g.fillStyle=ads[1];g.fillRect(8,8,w-16,h-16);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(8,8,w-16,50);g.fillStyle=ads[2];g.textAlign='center';g.font='bold 74px Impact,"Arial Black",sans-serif';g.fillText(ads[0],w/2,100);g.font='bold 22px sans-serif';g.fillText(ads[3],w/2,146);});
   if(!s)return;const X=X3(face,1,[x,y,z]),q=(a,b,c)=>r3dXf(X,[a,b,c]),nw=r3dXf({r:X.r,s:1,t:[0,0,0]},[1,0,0]);r3dSignQuad(s,q(0.1,2.35,3.9),q(0.1,2.35,-3.9),q(0.1,5.75,3.9),nw);}
 // Растяжка над дорогой: два столба и полотнище «ФИНИШ»/«СТАРТ»
-function r3dBanner(i,mb,text){const T=R3.T,p=T.pts[i],nn=T.N[i],t=T.T[i],W=T.W,ry=Math.atan2(t[0],t[1]),H=5.6,sp=W/2+1.4;
-  [1,-1].forEach(sd=>{const x=p[0]+nn[0]*sd*sp,z=p[2]+nn[1]*sd*sp,y=groundAt(i,sd*sp);pTrunk(mb,x,y,z,x,y+H+1.1,z,0.16,0.12,'#5a4632',6,MID.wood);});
+function r3dBanner(i,mb,text){const T=R3.T,p=T.pts[i],nn=T.N[i],t=T.T[i],W=T.W,ry=Math.atan2(t[0],t[1]),H=5.6,sp0=W/2+1.4,so=sd=>sp0+(sd===1&&T.pit&&i===T.finishIdx?T.pit.w+0.4:0);/* 0.80: у пит-лейна столб растяжки — за полосой */
+  [1,-1].forEach(sd=>{const sp=so(sd),x=p[0]+nn[0]*sd*sp,z=p[2]+nn[1]*sd*sp,y=groundAt(i,sd*sp);pTrunk(mb,x,y,z,x,y+H+1.1,z,0.16,0.12,'#5a4632',6,MID.wood);});
   const s=r3dLabel('ban'+text,512,64,(g,w,h)=>{g.fillStyle='#f1ece0';g.fillRect(0,0,w,h);for(let k=0;k<32;k++){g.fillStyle=k%2?'#111':'#f1ece0';g.fillRect(k*16,h-12,16,12);g.fillStyle=k%2?'#f1ece0':'#111';g.fillRect(k*16,0,16,10);}g.fillStyle='#1c1406';g.font='bold 38px Impact,"Arial Black",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2,h/2+1);});
-  if(!s)return;const y0=p[1]+H,P=(sd,dy,dz)=>[p[0]+nn[0]*sd*sp+t[0]*dz,y0+dy,p[2]+nn[1]*sd*sp+t[1]*dz];const n3=[t[0],0,t[1]];
+  if(!s)return;const y0=p[1]+H,P=(sd,dy,dz)=>[p[0]+nn[0]*sd*so(sd)+t[0]*dz,y0+dy,p[2]+nn[1]*sd*so(sd)+t[1]*dz];const n3=[t[0],0,t[1]];
   r3dSignQuad(s,P(1,0,-0.03),P(-1,0,-0.03),P(1,1.1,-0.03),[-n3[0],0,-n3[2]]);r3dSignQuad(s,P(-1,0,0.03),P(1,0,0.03),P(-1,1.1,0.03),n3);}
 // Точка в пятне приметы (там не растут деревья)
 function lmNear(x,z){const L=R3.T&&R3.T.lm;if(!L||!L.length)return false;for(const q of L)if(q.off&&Math.hypot(x-q.x,z-q.z)<q.r+3)return true;return false;}

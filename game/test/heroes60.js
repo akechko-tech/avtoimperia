@@ -26,7 +26,7 @@ seed(181);newGame('toyoda','jp','','normal','');{const s=G,md=s.models[0];CK(s.c
 for(const k of ['erikson','ledwinka']){seed(181);newGame(k,PIONEERS[k].c,'','normal','');CK(G.cash===Math.round(60000*bn('cash')*DIF().cash),k+': касса вагонного завода — $60 000 (оценка)');}
 {const F=HERO_START.hashimoto.funds;CK(F&&F.length===1&&F[0].y===1918&&F[0].sum===300000,'Хасимото: в 1918 году пайщики «Кайсинся» предлагают 600 000 иен ($300 000) — за долю');}
 // ловушка класса (17-advisor.js, classTrap): полгода убытка — помощник называет класс, где «Самая прибыльная» окупается
-seed(181);newGame('volvo','se','','normal','');{const s=G,md=s.models[0];md.launched=mi(s)-8;s.hist.profit=[-5000,-6000,-4000,-7000,-5000,-6000];CT_CACHE=null;
+seed(181);newGame('volvo','se','','normal','');{const s=G,md=s.models[0];/* 0.80 (баланс блока 5, 8.40/8.44, потолки по стране и году): «средний» класс Вольво 1927 года стал стоить заметно больше (4,7 тыс. против 7,7 тыс. у «люкса»), и порог «в полтора раза лучше» уже не берётся; убыточной в пробе сделана малолитражка — тогда совет о классе выходит как задумано */Object.assign(md,autoDesign('people',s));md.launched=mi(s)-8;s.hist.profit=[-5000,-6000,-4000,-7000,-5000,-6000];CT_CACHE=null;
   const R=classTrap(s),T=adviceList(s).find(t=>t.icon==='🧭');
   CK(R&&R.k!==segOf(md)&&R.v>0&&T&&/не окупаются/.test(T.text)&&T.btn==='Конструктор','Вольво 1927 года в убытке: помощник советует другой класс ('+(R&&R.k)+', ~'+(R&&Math.round(R.v))+' в месяц)');
   s.hist.profit=[5000,6000,4000,7000,5000,6000];CT_CACHE=null;CK(!classTrap(s)&&!adviceList(s).some(t=>t.icon==='🧭'),'фирма в прибыли — совета о классе нет');

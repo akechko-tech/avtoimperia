@@ -1,0 +1,129 @@
+{
+ "hero": "citroen",
+ "y": 1919,
+ "m": 5,
+ "country": "fr",
+ "parts": {
+  "situation": [
+   {
+    "say": "Париж, июнь 1919 года. Война кончилась семь месяцев назад; рынок остыл после продажи военных излишков.",
+    "src": [
+     "https://www.aefr.eu/fr/article/58-industrie-et-finance-histoire-d-un-desamour-peugeot-1919-1939"
+    ],
+    "img": null
+   },
+   {
+    "say": "Довоенные модели не берут; самая дешёвая машина вдвое дороже обещанных Ситроеном 7 250 франков.",
+    "src": [
+     "https://lautomobileancienne.com/citroen-type-a-1919-1921",
+     "https://www.aefr.eu/fr/article/58-industrie-et-finance-histoire-d-un-desamour-peugeot-1919-1939"
+    ],
+    "img": null
+   },
+   {
+    "say": "«Рено» и «Пежо» застигнуты врасплох: быстрого перехода к серии они не готовили.",
+    "src": [
+     "https://www.aefr.eu/fr/article/58-industrie-et-finance-histoire-d-un-desamour-peugeot-1919-1939"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Андре Ситроен, 41 год, политехник: за войну его завод Жавель выпустил 24 млн снарядов.",
+    "src": [
+     "https://gallica.bnf.fr/accueil/fr/html/andre-citroen"
+    ],
+    "note": "24 млн (Gallica) и 23 млн (valgirardin.fr).",
+    "img": "wiki:André Citroën",
+    "img_what": "главное фото статьи en.wikipedia «André Citroën» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "say": "Инженер Жюль Саломон проектирует «Тип А» с 1916 года; Ситроен купил и «Морс», который возглавлял.",
+    "src": [
+     "https://lautomobileancienne.com/citroen-type-a-1919-1921",
+     "https://www.challenges.fr/automobile/100-ans-de-citroen-un-peu-d-amerique-et-beaucoup-de-french-flair_640801"
+    ],
+    "img": null
+   },
+   {
+    "say": "Завод Жавель к 1918-му вырос до 130 000 м²; Ситроен обещает до 100 машин в день одной модели.",
+    "src": [
+     "https://francearchives.gouv.fr/pages_histoire/39356",
+     "https://www.aefr.eu/fr/article/58-industrie-et-finance-histoire-d-un-desamour-peugeot-1919-1939"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Цена 7 950 франков едва покрывает кредиты на завод; в 1920-м она вырастет до 12 500.",
+    "src": [
+     "https://lautomobileancienne.com/citroen-type-a-1919-1921"
+    ],
+    "img": null
+   },
+   {
+    "say": "За май собрано 4 машины, за июнь — 11, а обращений 16 000: до сотни в день ещё далеко.",
+    "src": [
+     "https://lautomobileancienne.com/citroen-type-a-1919-1921"
+    ],
+    "note": "16 000 — «demandes de renseignement» (lautomobileancienne.com); ebsco.com называет их заказами.",
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Одна модель, поточная линия",
+    "say": "Один тип на поточной линии Жавеля: дёшево и быстро, но кредиты и сбои — риск.",
+    "hist": true,
+    "src": [
+     "https://lautomobileancienne.com/citroen-type-a-1919-1921",
+     "https://gallica.bnf.fr/accueil/fr/html/andre-citroen"
+    ],
+    "img": "wiki:Citroën Type A",
+    "img_what": "главное фото статьи en.wikipedia «Citroën Type A» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "t": "Кустарная лёгкая",
+    "say": "Лёгкая машина кустарной сборки, как «Квадрилетт» «Пежо»: проще начать, но выпуск медленный.",
+    "alt": true,
+    "src": [
+     "https://www.aefr.eu/fr/article/58-industrie-et-finance-histoire-d-un-desamour-peugeot-1919-1939"
+    ],
+    "img": null
+   },
+   {
+    "t": "Грузовики и тракторы",
+    "say": "Заводу — грузовики, автобусы и тракторы: рынок известен, но это не «машина для всех».",
+    "alt": true,
+    "src": [
+     "https://gallica.bnf.fr/accueil/fr/html/andre-citroen"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "who": "Андре Ситроен",
+   "orig": "Là où l'on a vu faire des obus, on verra bientôt se construire des automobiles.",
+   "line": "Там, где делали снаряды, скоро будут строить автомобили.",
+   "when": "ноябрь 1918 – январь 1919",
+   "src": [
+    "https://www.aefr.eu/fr/article/58-industrie-et-finance-histoire-d-un-desamour-peugeot-1919-1939",
+    "https://www.challenges.fr/automobile/100-ans-de-citroen-un-peu-d-amerique-et-beaucoup-de-french-flair_640801"
+   ],
+   "note": "Дата: 11 ноября 1918 (AEFR) или январь 1919 (Challenges) — источники спорят.",
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "Число легковых машин во Франции на 1919 год",
+   "Parallel Search: не найдено"
+  ],
+  [
+   "Кадры Commons для всех кадров, кроме отмеченных wiki:",
+   "очередь wk.py перегружена; по поправке основного чата — img:null, подберёт отдельный помощник"
+  ]
+ ]
+}

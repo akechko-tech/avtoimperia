@@ -40,7 +40,7 @@ function errCopy(id){const t=errText(id),ok=()=>{try{toast(id?'Ошибка ск
 function errClear(){ERRLOG.list=[];ERRLOG.quiet=[];errSave();}
 // строка на месте того, что не построилось
 function errStubHTML(id){return `<span class="errstub">⚠️ Эта карточка не открылась. Ошибка записана в журнал. <button class="link" data-act="errcopy" data-i="${id}">Скопировать ошибку</button></span>`;}
-const TAB_TITLE={plant:'Завод',models:'Модели',market:'Рынок',race:'Гонки',log:'Империя'};
+const TAB_TITLE={plant:'Завод',fin:'Финансы',models:'Модели',market:'Рынок',race:'Гонки',log:'Империя'};
 function tabTitle(t){return TAB_TITLE[t]||t;}
 function tabErrHTML(t,id){const r=ERRLOG.list.find(x=>x.id===id)||{};
   return `<section class="card errcard"><h2>Раздел «${tabTitle(t)}» не открылся</h2><p class="small" style="margin-top:6px">Ошибка записана в журнал. Остальные разделы, ход месяца и события работают как обычно.</p>

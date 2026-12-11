@@ -1,0 +1,151 @@
+{
+ "hero": "laurin",
+ "y": 1899,
+ "m": 10,
+ "country": "cz",
+ "parts": {
+  "situation": [
+   {
+    "say": "Прага, ноябрь 1899 года. Большинство ставит мотор над передним колесом и греет зажигание огнём.",
+    "src": [
+     "https://www.skoda-storyboard.com/cs/tiskove-zpravy-archiv/prvni-motocykly-z-mlade-boleslavi-se-predstavily-pred-125-lety",
+     "http://www.motorkari.cz/clanky/veterani/125-let-ceskeho-motocyklu.-v-roce-1899-se-predstavily-motorove-dvoukolky-laurin-klement-52367.html"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Велосипед «Славия» стоит квартал заработка ремесленника; фирма продаёт в рассрочку.",
+    "src": [
+     "https://www.reflex.cz/clanek/causy/74027/laurin-klement-pribeh-podnikaveho-dua-ktere-stvorilo-slavnou-automobilku.html",
+     "https://www.skoda-storyboard.com/cs/skoda-svet-cs/od-bicyklu-k-autu-aneb-prvnich-deset-let-lk"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "«Славия» A — 184 см³, 460 золотых; B — 240 см³, 500 золотых. Ремень, 30–40 км/ч.",
+    "src": [
+     "https://www.skoda-storyboard.com/cs/tiskove-zpravy-archiv/prvni-motocykly-z-mlade-boleslavi-se-predstavily-pred-125-lety"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Вацлав Лаурин, 34 года, механик: мотор в раму, зажигание и карбюратор — свои.",
+    "src": [
+     "https://www.skoda-storyboard.com/cs/tiskove-zpravy-archiv/prvni-motocykly-z-mlade-boleslavi-se-predstavily-pred-125-lety",
+     "https://www.skoda-storyboard.com/en/press-releases/125-years-ago-vaclav-laurin-and-vaclav-klement-laid-the-foundation-stone-for-skoda-auto"
+    ],
+    "img": "wiki:Václav Laurin",
+    "img_what": "портрет Вацлава Лаурина, 1893"
+   },
+   {
+    "say": "Вацлав Клемент, 31 год, книготорговец: в 1898 году в Париже купил «Вернер» и решил делать своё.",
+    "src": [
+     "https://www.reflex.cz/clanek/causy/74027/laurin-klement-pribeh-podnikaveho-dua-ktere-stvorilo-slavnou-automobilku.html",
+     "https://www.skoda-storyboard.com/cs/tiskove-zpravy-archiv/prvni-motocykly-z-mlade-boleslavi-se-predstavily-pred-125-lety",
+     "https://zpravy.aktualne.cz/ekonomika/auto/vaclav-klement-skoda-auto/r~9c70ad62a02511e989de0cc47ab5f122",
+     "http://www.motorkari.cz/clanky/veterani/125-let-ceskeho-motocyklu.-v-roce-1899-se-predstavily-motorove-dvoukolky-laurin-klement-52367.html"
+    ],
+    "img": "wiki:Václav Klement",
+    "img_what": "портрет Вацлава Клемента, 1894"
+   },
+   {
+    "say": "С 1898 года фабрика у Млада-Болеслава: 32 рабочих, шесть учеников, три служащих.",
+    "src": [
+     "https://www.skoda-storyboard.com/cs/skoda-svet-cs/od-bicyklu-k-autu-aneb-prvnich-deset-let-lk"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Мотоцикл ненадёжен: Лаурин при пробной езде выбил себе передние зубы.",
+    "src": [
+     "https://zpravy.aktualne.cz/ekonomika/auto/vaclav-klement-skoda-auto/r~9c70ad62a02511e989de0cc47ab5f122",
+     "https://www.reflex.cz/clanek/causy/74027/laurin-klement-pribeh-podnikaveho-dua-ktere-stvorilo-slavnou-automobilku.html"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Чужие смотрят свысока: в 1894 году дрезденцы велели Клементу писать на понятном им языке.",
+    "src": [
+     "https://zpravy.aktualne.cz/ekonomika/auto/vaclav-klement-skoda-auto/r~9c70ad62a02511e989de0cc47ab5f122",
+     "https://www.reflex.cz/clanek/causy/74027/laurin-klement-pribeh-podnikaveho-dua-ktere-stvorilo-slavnou-automobilku.html"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Мотор в раме и на экспорт",
+    "say": "Мотор в раме, цель — заказы из Германии и Англии. Риск — чужие рынки.",
+    "hist": true,
+    "src": [
+     "https://www.skoda-storyboard.com/cs/tiskove-zpravy-archiv/prvni-motocykly-z-mlade-boleslavi-se-predstavily-pred-125-lety",
+     "https://www.reflex.cz/clanek/causy/74027/laurin-klement-pribeh-podnikaveho-dua-ktere-stvorilo-slavnou-automobilku.html"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Вспомогательный мотор",
+    "say": "Продавать мотор-набор для велосипеда, как с весны 1899 года: просто, но марки мотоцикла нет.",
+    "alt": true,
+    "src": [
+     "https://www.skoda-storyboard.com/cs/tiskove-zpravy-archiv/prvni-motocykly-z-mlade-boleslavi-se-predstavily-pred-125-lety"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Копия «Вернера»",
+    "say": "Копия «Вернера» с мотором над колесом: быстро, но машину трудно водить.",
+    "alt": true,
+    "src": [
+     "https://www.skoda-storyboard.com/cs/tiskove-zpravy-archiv/prvni-motocykly-z-mlade-boleslavi-se-predstavily-pred-125-lety",
+     "http://www.motorkari.cz/clanky/veterani/125-let-ceskeho-motocyklu.-v-roce-1899-se-predstavily-motorove-dvoukolky-laurin-klement-52367.html"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "ambition": {
+   "say": "Клемент хочет мотоцикл мирового уровня; Лаурин — чтобы он слушался руля и не обжигал руки.",
+   "src": [
+    "https://www.skoda-storyboard.com/cs/tiskove-zpravy-archiv/prvni-motocykly-z-mlade-boleslavi-se-predstavily-pred-125-lety",
+    "https://www.reflex.cz/clanek/causy/74027/laurin-klement-pribeh-podnikaveho-dua-ktere-stvorilo-slavnou-automobilku.html"
+   ],
+   "img": null,
+   "img_what": null
+  }
+ },
+ "notes": [
+  "Рядом с ценой «золотых» (гульденов); перевод в кроны не делался.",
+  "Девиз «Jen to nejlepší, co můžeme udělat, jest pro naše zákazníky dobré» (Reflex) дан без автора и даты — не взят как цитата."
+ ],
+ "not_found": [
+  [
+   "прямая речь Клемента или Лаурина с датой и оригиналом",
+   "Reflex, Aktuálně, Škoda Storyboard: цитаты без даты/автора; прямой подписанной цитаты нет"
+  ],
+  [
+   "число мотоциклов в Австро-Венгрии 1899 года",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "чешские соперники-мотоциклисты 1899 года",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "кадры (Commons-файлы)",
+   "очередь wk.py перегружена; указаны статьи Википедии с проверенным главным фото или null — кадры подберёт отдельный помощник"
+  ]
+ ]
+}

@@ -176,7 +176,7 @@ function legendFxText(L){const f=L.fx,p=[];if(f.appeal>1)p.push(`покупат�
 // карточка на вкладке «Модели»: открытые легенды — кнопка, закрытые — чего не хватает
 function legendCardHTML(s){const L=legendsOf(s);if(!L.length)return '';
   const open=L.filter(x=>legendState(s,x)==='open'),done=L.filter(x=>legendState(s,x)==='done');
-  const row=x=>{const st=legendState(s,x),ms=st==='locked'?legendMissing(s,x):[],im=x.wiki&&IMG[x.wiki];
+  const row=x=>{const st=legendState(s,x),ms=st==='locked'?legendMissing(s,x):[],im=(typeof legendImg==='function'&&legendImg(x))||(x.wiki&&IMG[x.wiki]);
     return `<div class="race-item legend ${st}"><div class="row" style="gap:10px;align-items:flex-start">${im?`<img class="cmp-ph" src="${im.src}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<div style="flex:1"><span class="mo">${esc(KIND_NAME[x.kind])} · в истории ${x.y} г.</span><h3 style="margin-top:2px">★ ${esc(x.name)}</h3>
       <p class="small muted" style="margin-top:2px">${esc(x.t)}</p><p class="small good" style="margin-top:4px">${esc(legendFxText(x))}</p>
       ${st==='locked'?`<p class="small warn" style="margin-top:4px">Нужно: ${ms.map(m=>esc(m.name)+(m.y>s.y?` (${m.y} г.${m.part?' или прототип в КБ':''})`:'')).join(', ')}</p>`:''}</div></div>
@@ -186,10 +186,10 @@ function legendCardHTML(s){const L=legendsOf(s);if(!L.length)return '';
     `<p class="small muted" style="margin-top:4px">Исторические модели марки. Открываются, когда у вас есть все их детали (КБ может построить прототипы раньше истории) и нужные технологии завода. Разработка — дольше и дороже, зато у легенды особые бонусы. <b>Легенд у марки — не больше двух</b>${used?`: выбрано ${used} из ${LEGEND_MAX}`:''} — выбирайте, какие станут её именем.</p>${L.map(row).join('')}`,
     open.length?open.map(x=>x.name).join(', '):L.map(x=>x.name).join(', '));}
 function openLegend(id){const s=G,L=LEGEND_BY[id];if(!L||legendState(s,L)!=='open')return;
-  const md=legendModel(s,L),dc=legendDevCost(s,L),dm=legendDevMonths(L),st=carStats(md,0,s.y),im=L.wiki&&IMG[L.wiki];
+  const md=legendModel(s,L),dc=legendDevCost(s,L),dm=legendDevMonths(L),st=carStats(md,0,s.y),im=(typeof legendImg==='function'&&legendImg(L))||(L.wiki&&IMG[L.wiki]);
   draft={legendDraft:id,name:L.name,paint:legendPaint(L,s.y)||PAINTS[s.models.length%PAINTS.length].id};
   openSheet(`<div class="row"><h2>★ ${esc(L.name)}</h2>${X}</div>
-    ${im?`<figure class="photo" style="margin-top:8px"><img src="${im.src}" alt="" referrerpolicy="no-referrer">${credit(im)}</figure>`:''}
+    ${im?`<figure class="photo" style="margin-top:8px"><img src="${im.src}" alt="" referrerpolicy="no-referrer">${credit(im)}</figure>`:''}${typeof legendLook3d==='function'?legendLook3d(L,s):''}
     <p style="margin-top:8px">${esc(L.t)}</p><p class="small good" style="margin-top:6px">${esc(legendFxText(L))}</p>
     <p class="spec" style="margin-top:8px">${specLine(md,s)}</p>
     <div class="meta"><div>Скорость<b>${Math.round(st.vmax*3.6)} км/ч</b></div><div>Разработка<b>${dm} мес.</b></div><div>Бюджет<b>${money(dc)}</b></div><div>Класс<b>${esc(KIND_NAME[L.kind])}</b></div></div>

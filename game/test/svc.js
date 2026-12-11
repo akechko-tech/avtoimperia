@@ -12,14 +12,17 @@ function drive(sec,keys,every){const me=R.me,dt=1/60;let out=[];for(let f=0;f<se
 let bad=0;const ok=(c,msg)=>{console.log((c?'OK  ':'FAIL')+' '+msg);if(!c)bad++;};
 // 1) прокол → кнопка → остановка → шины
 let rc=start(r=>r.t==='circuit'&&r.y>=1906&&r.y<1914);let me=R.me;drive(6);
-respawn(me);me.vx=10;trackLocal(R.trk,me);me.tw=[70,70,70,70];twSync(me);twPunct(me,3,R.trk,'nail');me.flat=false;const v0=me.vx;me.svc=1;let t=0;while(me.svc&&t<30){drive(0.1);t+=0.1;}
-ok(!me.punct&&me.tyre<1&&t<30,'прокол: сервис за '+t.toFixed(1)+' с (скорость была '+Math.round(v0*3.6)+' км/ч), шины '+me.tyre);
+// 0.80 (ТЗ 8.7): на кольце с боксами 🔧 на трассе ставит только запасное колесо вместо пробитого (механик в машине, 1906–1914);
+// стёртые шины и бензин — только в пит-лейне (раньше кнопка меняла все шины и заливала бак где угодно — см. blk7eng.js)
+me.idx=Math.round(R.trk.n*0.4);respawn(me);me.vx=10;trackLocal(R.trk,me);me.tw=[70,70,70,70];twSync(me);twPunct(me,3,R.trk,'nail');me.flat=false;me.fuel=50;const v0=me.vx;me.svc=1;let t=0;while(me.svc&&t<30){drive(0.1);t+=0.1;}
+ok(!me.punct&&me.tw[3]<1&&me.tyre>60&&me.fuel<=50&&t<30,'прокол на кольце: запасное колесо за '+t.toFixed(1)+' с (скорость была '+Math.round(v0*3.6)+' км/ч), остальные шины '+Math.round(me.tyre)+'% — как были, бензин '+Math.round(me.fuel)+'% — не добавлен');
 drive(4);ok(me.vx>4,'после сервиса едет: '+Math.round(me.vx*3.6)+' км/ч');
 // 2) бензин кончился → сам останавливается и доливает
 // 0.40: машина без руля успевает уйти с дороги в лес — перед проверкой бензина ставим её на дорогу
-respawn(me);me.vx=8;me.fuel=0.3;t=0;let sawSvc=false;while(t<40){drive(0.1);t+=0.1;if(me.svc)sawSvc=true;if(sawSvc&&!me.svc)break;}
-ok(sawSvc&&me.fuel>=99,'пустой бак: сервис сам, бензин '+Math.round(me.fuel)+'%, за '+t.toFixed(1)+' с');
-respawn(me);me.vx=0;const vA=me.vx;drive(5);ok(me.vx>vA+2,'с полным баком разгоняется: '+Math.round(vA*3.6)+' → '+Math.round(me.vx*3.6)+' км/ч');
+// 0.80 (ТЗ 8.7): пустой бак на кольце — механик доливает из канистры (15–35 % бака, до боксов), полный бак — только в боксах
+respawn(me);me.vx=8;me.fuel=0.3;t=0;let sawCan=false;while(t<60){drive(0.1);t+=0.1;if(me.stopT>0)sawCan=true;if(sawCan&&!(me.stopT>0))break;}
+ok(sawCan&&!me.dnf&&me.fuel>=10&&me.fuel<=36&&me.canN===1,'пустой бак на кольце: канистра, бензин '+Math.round(me.fuel)+'% (не полный бак), за '+t.toFixed(1)+' с');
+respawn(me);me.vx=0;const vA=me.vx;drive(5);ok(me.vx>vA+2,'после канистры разгоняется: '+Math.round(vA*3.6)+' → '+Math.round(me.vx*3.6)+' км/ч');
 finishRace(true);closeSheet();closePaper();G.pending=[];
 // 3) уклон: подъём на горе медленнее, чем по ровному
 rc=start(r=>r.t==='hill'&&r.y>=1905&&r.y<1912);me=R.me;

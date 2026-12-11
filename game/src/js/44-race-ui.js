@@ -27,7 +27,7 @@ function champBlock(s,id,y){
 function shortRace(r){return r.name.replace(/^(Гран-при|Кубок|Гонка)\s+/,'').split(/[(:—]/)[0].trim().slice(0,22);}
 function raceItem(rc,s){
   const [st,tone,open]=raceStatus(rc,s),r=s.cres&&s.cres[rc.key],C=s.chal,tags=raceChamps(rc).map(id=>CHAMPS[id].short).concat(GBC_IDS.includes(rc.id)?['Кубок наций']:[],C&&C.acc&&C.type==='race'&&C.rk===rc.key?['⚔️ Вызов: '+C.mq]:[],raceMoto(rc)?['🏍 и мотоциклы — свой зачёт']:[]);
-  return `<div class="race-item" id="rc-${esc(rc.key)}"><div class="row"><div><span class="mo">${MONTHS[rc.m]} · ${hostName(rc.c)} · ${RTYPE[rc.t]} · ${rc.km.toLocaleString('ru-RU')} км</span><h3 style="margin-top:2px">${esc(rc.name)}${rc.major?' <span class="star" title="Большая гонка">★</span>':''}</h3></div><span class="pill ${tone}">${st}</span></div>
+  return `<div class="race-item" id="rc-${esc(rc.key)}"><div class="row"><div><span class="mo">${raceDay80(rc)} · ${hostName(rc.c)} · ${RTYPE[rc.t]} · ${rc.km.toLocaleString('ru-RU')} км</span><h3 style="margin-top:2px">${esc(rc.name)}${rc.major?' <span class="star" title="Большая гонка">★</span>':''}</h3></div><span class="pill ${tone}">${st}</span></div>
     ${tags.length?`<div class="tags">${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
     ${r&&r.w&&!r.x?`<p class="small ${r.w===s.company?'good':'muted'}" style="margin-top:4px">Победа: ${esc(r.w)}${r.d?` (${esc(r.d)})`:''}${r.pv?' · частник':''}</p>`:`<p class="small muted" style="margin-top:4px">Приз ${money(racePrize(rc))} · взнос ${money(raceFee(rc))} с машины</p>`}
     ${open?`<div class="btns" style="margin-top:8px"><button class="btn primary" data-act="raceSetup" data-k="${rc.key}" ${s.pending.length?'disabled':''}>Заявить команду</button>${(()=>{let M=null;try{M=managerPlan(s,rc);}catch(e){console.warn('mgr',e);}const mo=M&&M.entries.length&&M.entries.every(e=>{const m=s.models.find(x=>x.id===e.car);return m&&isMoto(m);}),n=M?M.entries.length:0;
@@ -53,7 +53,7 @@ function teamCard(s){
   </section>`;
 }
 function vRace(){
-  const s=G,y=s.y,cur=RACES.filter(r=>r.y===y),ch=champsOf(y),prevCh=s.m<2?champsOf(y-1).filter(id=>s.season[champKey(id,y-1)]):[];
+  const s=G,y=s.y,cur=RACES.filter(r=>r.y===y&&(typeof raceShown80!=='function'||raceShown80(r,s))),ch=champsOf(y),prevCh=s.m<2?champsOf(y-1).filter(id=>s.season[champKey(id,y-1)]):[];
   const wins=s.raceLog.filter(r=>r.place===1).length,pod=s.raceLog.filter(r=>r.place>0&&r.place<=3).length;
   const hist=s.raceLog.slice(-12).reverse().map(r=>`<tr><td>${r.y}</td><td>${esc(r.name)}<small>${esc(r.model||'')}${r.drv?' · '+esc(r.drv):''}</small></td><td class="n ${r.place===1?'good':r.place?'':'bad'}">${r.place?r.place+'-е':'сход'}</td></tr>`).join('');
   const nextMaj=RACES.filter(r=>r.y===y+1&&r.major);
@@ -73,7 +73,7 @@ function vRace(){
     ${s.kings&&s.kings.lines&&s.kings.lines.length?`<div class="label" style="margin-top:12px">Короли ${s.kings.y} года по версии прессы</div><ul class="kings">${s.kings.lines.map(l=>`<li class="${l.includes('«'+s.company+'»')?'good':''}">${esc(l)}</li>`).join('')}</ul>`:''}
     <p class="small muted" style="margin-top:4px">Подиумов: ${pod}. Гонок: ${s.raceLog.length}.</p>
     ${hist?`<table class="pl" style="margin-top:8px"><tr><th>Год</th><th>Гонка</th><th class="n">Место</th></tr>${hist}</table>`:''}`,`подиумов ${pod} · гонок ${s.raceLog.length}`)}
-  ${nextMaj.length?foldCard('annc',false,`<h2>Анонс ${y+1}</h2>`,`<div style="margin-top:6px">${nextMaj.map(r=>`<div class="race-item"><span class="mo">${MONTHS[r.m]} · ${hostName(r.c)} · ${RTYPE[r.t]}</span><h3>${esc(r.name)}</h3></div>`).join('')}</div>`,nextMaj.map(r=>esc(r.name)).slice(0,3).join(' · ')):''}`;
+  ${nextMaj.length?foldCard('annc',false,`<h2>Анонс ${y+1}</h2>`,`<div style="margin-top:6px">${nextMaj.map(r=>`<div class="race-item"><span class="mo">${raceDay80(r)} · ${hostName(r.c)} · ${RTYPE[r.t]}</span><h3>${esc(r.name)}</h3></div>`).join('')}</div>`,nextMaj.map(r=>esc(r.name)).slice(0,3).join(' · ')):''}`;
 }
 Object.assign(RACE_ACT,{
   hire:d=>{const s=G,dr=DRIVERS.find(x=>x.id===d.k),f=driverFee(dr,s);if(!dr||noPay(s,f)||teamSeats(s).free<=0)return;s.cash-=f;s.drivers.push(dr.id);s.dmood=s.dmood||{};s.dmood[dr.id]={v:70,why:'Новый контракт',m:mi(s)};addLog(`${dr.n} подписал контракт с «${s.company}» (${money(f)}, жалованье ${money(driverSalary(dr,s))} в месяц).`,'good');checkAch();rerender();flushToasts();},

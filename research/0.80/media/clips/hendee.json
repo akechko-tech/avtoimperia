@@ -1,0 +1,135 @@
+{
+ "hero": "hendee",
+ "y": 1901,
+ "m": 4,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Спрингфилд, май 1901 года. К 1897-му почти 300 фирм завалили рынок велосипедов, цены падают.",
+    "src": [
+     "http://www.sfomuseum.org/sites/default/files/2025-11/Early-American-Motorcycles-Ed-Prog.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Мотоцикл — новинка: «Ориент» ставит рекорды, «Томас» продаёт «Авто-Би», журналы сомневаются.",
+    "src": [
+     "https://motorcycletimeline.com/1901-2"
+    ],
+    "img": null
+   },
+   {
+    "say": "Моторы пока делают для гоночных пейсеров: Хедстром собрал такой в 1900 году на «Де Дионе».",
+    "src": [
+     "http://www.sfomuseum.org/sites/default/files/2025-11/Early-American-Motorcycles-Ed-Prog.pdf",
+     "https://nysm.nysed.gov/sites/default/files/motorcycle_industry_in_nys-geoff_stein.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Джордж Хенди, 34 года, бывший чемпион-велогонщик; в Спрингфилде делает велосипеды «Индиан».",
+    "src": [
+     "http://www.sfomuseum.org/sites/default/files/2025-11/Early-American-Motorcycles-Ed-Prog.pdf",
+     "https://www.indianmotorcycle.com/en-us/history/becoming-legendary",
+     "https://ridermagazine.com/a-two-wheeled-history-tour/"
+    ],
+    "img": "wiki:George M. Hendee",
+    "img_what": "главное фото статьи en.wikipedia «George M. Hendee» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "say": "Оскар Хедстром, 30 лет, швед из Бруклина, гонщик и конструктор; строит прототип в Мидлтауне.",
+    "src": [
+     "https://nysm.nysed.gov/sites/default/files/motorcycle_industry_in_nys-geoff_stein.pdf",
+     "http://www.sfomuseum.org/sites/default/files/2025-11/Early-American-Motorcycles-Ed-Prog.pdf",
+     "https://ridermagazine.com/the-early-history-of-indian-part-3-indian-motocycle-is-born"
+    ],
+    "img": "wiki:Oscar Hedstrom",
+    "img_what": "главное фото статьи en.wikipedia «Oscar Hedstrom» (проверено по странице, файл не сверен через wk)"
+   },
+   {
+    "say": "Прототип собирают в бывшей мастерской «Вустер Сайкл» за доллар в день; соперники — «Ориент» и «Томас».",
+    "src": [
+     "https://thevintagent.com/2018/09/02/the-early-history-of-indian-part-3-the-indian-motorcycle-is-born",
+     "https://ridermagazine.com/the-early-history-of-indian-part-3-indian-motocycle-is-born",
+     "https://motorcycletimeline.com/1901-2"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Денег мало: даже в августе Хенди ещё ищет капитал, а продажи начнутся только в 1902-м.",
+    "src": [
+     "https://ridermagazine.com/the-early-history-of-indian-part-3-indian-motocycle-is-born"
+    ],
+    "img": null
+   },
+   {
+    "say": "Моторы придётся заказывать у «Ауроры» в Иллинойсе: годными бывают около 40 % цилиндров.",
+    "src": [
+     "https://ridermagazine.com/the-early-history-of-indian-part-3-indian-motocycle-is-born",
+     "http://www.sfomuseum.org/sites/default/files/2025-11/Early-American-Motorcycles-Ed-Prog.pdf"
+    ],
+    "note": "40 % — слова президента «Ауроры» 1904 года.",
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Мотоцикл с мотором «Аурора»",
+    "say": "Хедстром проектирует, «Аурора» отливает моторы: быстро, но зависимость от поставщика.",
+    "hist": true,
+    "src": [
+     "https://ridermagazine.com/the-early-history-of-indian-part-3-indian-motocycle-is-born",
+     "http://www.sfomuseum.org/sites/default/files/2025-11/Early-American-Motorcycles-Ed-Prog.pdf"
+    ],
+    "img": null
+   },
+   {
+    "t": "Пейсеры для гонок",
+    "say": "Продолжать делать моторные пейсеры для велогонок: клиенты есть, рынок мал.",
+    "alt": true,
+    "src": [
+     "http://www.sfomuseum.org/sites/default/files/2025-11/Early-American-Motorcycles-Ed-Prog.pdf",
+     "https://nysm.nysed.gov/sites/default/files/motorcycle_industry_in_nys-geoff_stein.pdf"
+    ],
+    "img": null
+   },
+   {
+    "t": "Только велосипеды",
+    "say": "Остаться на велосипедах: около 4 000 в год, но цены падают.",
+    "alt": true,
+    "src": [
+     "https://ridermagazine.com/a-two-wheeled-history-tour/",
+     "http://www.sfomuseum.org/sites/default/files/2025-11/Early-American-Motorcycles-Ed-Prog.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Цель — надёжная машина без громких обещаний: Хедстром показал её на самом крутом холме города.",
+   "src": [
+    "https://motorcycletimeline.com/1901-2",
+    "https://ridermagazine.com/the-early-history-of-indian-part-3-indian-motocycle-is-born"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "Прямая речь Хенди или Хедстрома 1901 года о цели дела",
+   "Parallel Search: не найдена"
+  ],
+  [
+   "Дата первого показа: 10 мая (newenglandhistoricalsociety.com), 1 июня (Rider, Vintagent, Bicycle World) — взято 1 июня, но в подписях не используется",
+   "спор источников"
+  ],
+  [
+   "Кадры Commons для всех кадров, кроме отмеченных wiki:",
+   "очередь wk.py перегружена; по поправке основного чата — img:null, подберёт отдельный помощник"
+  ]
+ ]
+}

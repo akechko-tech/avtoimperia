@@ -1,0 +1,124 @@
+{
+ "hero": "leg:toyota49",
+ "y": 1949,
+ "m": 11,
+ "country": "jp",
+ "parts": {
+  "situation": [
+   {
+    "say": "Япония, декабрь 1949 года. Тоёте нужно 200 млн иен, чтобы дожить до нового года.",
+    "src": [
+     "https://jacoh.or.jp/articles/toyota-museum/"
+    ],
+    "img": null
+   },
+   {
+    "say": "«Линия Доджа» душит деньги; 85–87% грузовиков Тоёта продаёт в рассрочку.",
+    "src": [
+     "https://jacoh.or.jp/articles/toyota-museum/",
+     "https://en.wikipedia.org/wiki/Joseph_Dodge"
+    ],
+    "img": "wiki:Joseph Dodge",
+    "img_what": "Додж и Хаято Икэда"
+   },
+   {
+    "say": "В 1949 году в Японии сделали 25 622 грузовика и всего 1 008 легковых.",
+    "src": [
+     "https://www.almendron.com/tribuna/wp-content/uploads/2021/12/toyota-production-system-beyond-large-scale-production.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Киитиро Тоёда — основатель автодела Тоёты, президент. Его цель — догнать Америку.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Kiichiro_Toyoda",
+     "https://toyotatimes.jp/toyota_news/1117.html"
+    ],
+    "img": "wiki:Kiichiro Toyoda",
+    "img_what": "портрет Киитиро Тоёды"
+   },
+   {
+    "say": "Заём 24 банков — 188,2 млн иен. Профсоюз согласен на зарплату −10% без увольнений.",
+    "src": [
+     "https://www.toyota.co.jp/jpn/company/history/75years/data/overall_chronological_table/1941.html"
+    ],
+    "img": null
+   },
+   {
+    "say": "Грузовики BM и легковая SD с ноября 1949 года; заводы — Кария, Камата и Сибаура.",
+    "src": [
+     "https://www.toyota.co.jp/jpn/company/history/75years/data/overall_chronological_table/1941.html"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Убыток декабря — 198,76 млн иен; банки требуют сокращений.",
+    "src": [
+     "https://jacoh.or.jp/articles/toyota-museum/",
+     "https://www.toyota.co.jp/jpn/company/history/75years/data/overall_chronological_table/1941.html"
+    ],
+    "img": null
+   },
+   {
+    "say": "Станков 4 700, 53% старые; Ford делает 8 000 машин в день, Тоёта — 40.",
+    "src": [
+     "https://jacoh.or.jp/articles/toyota-museum/"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Сократить штат",
+    "say": "Как банкам нужно: уйдут 2 146 человек, останется 5 994. Тоёта выживет, но с потерями.",
+    "src": [
+     "https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter2/section6/item6_d.html"
+    ],
+    "img": null,
+    "hist": true
+   },
+   {
+    "t": "Держать людей",
+    "say": "Урезать зарплаты, не людей: доверие цело, но без займов банков денег нет.",
+    "src": [
+     "https://www.toyota.co.jp/jpn/company/history/75years/data/overall_chronological_table/1941.html"
+    ],
+    "img": null,
+    "alt": true
+   },
+   {
+    "t": "Заказы армии США",
+    "say": "Торги на 100 грузовиков для Окинавы выиграны; летом — заказ на 1 000 BM.",
+    "src": [
+     "https://www.toyota.co.jp/jpn/company/history/75years/data/overall_chronological_table/1941.html",
+     "https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter2/section7/item2.html"
+    ],
+    "img": "wiki:Korean War",
+    "img_what": "Чосин, Корейская война, 1950",
+    "img_year": 1950,
+    "alt": true
+   }
+  ],
+  "ambition": {
+   "who": "Киитиро Тоёда",
+   "line": "Догнать Америку за три года. Иначе японская автомобильная промышленность не выживет.",
+   "orig": "3年でアメリカに追いつけ。そうでないと日本の自動車産業は成り立たんぞ",
+   "when": "1945 год, после капитуляции",
+   "src": [
+    "https://toyotatimes.jp/toyota_news/1117.html",
+    "https://en.wikiquote.org/wiki/Toyoda_Kiichiro"
+   ],
+   "img": "wiki:Kiichiro Toyoda"
+  }
+ },
+ "not_found": [
+  [
+   "касса Тоёты на декабрь 1949 (остаток)",
+   "passport 07-toyota.json (не найден)"
+  ]
+ ]
+}

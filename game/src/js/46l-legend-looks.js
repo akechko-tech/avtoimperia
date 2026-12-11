@@ -1,0 +1,36 @@
+/* ================= 0.80, блок 12 (ТЗ 8.46, п. 1 и 5): ОБЛИК И ФОТО ЛЕГЕНДЫ — ПО ЕЁ ПАСПОРТУ =================
+   Было: своей 3D-модели не было ни у одной из 143 легенд — легенда рисовалась общей формой своего кузова (18 легенд на «фаэтоне»
+   были одной и той же машиной); на фото — заглавная картинка статьи о всей линейке (у «Краун» — Crown S170 1999 года).
+   Теперь у легенды — паспорт облика (данные — 46l2-legend-looks-data.js, собирает tools/gen_looks80.py из исследований
+   research/0.80/looks/*.jsonl, у каждого числа — адрес источника):
+     - размеры: длина, ширина, высота, база — модель общей формы кузова растягивается под них (колёса и экипаж — без искажения);
+     - снимок: файл Commons с машиной того же поколения, год на снимке — год модели ±2 (ключ фото — «L80 <id>»).
+   Модель игрока, начатая с легенды, рисуется по паспорту, пока у неё тот же кузов. Вид в 3D — и на карточке легенды. */
+function legendLook(id){return (typeof LEGEND_LOOK80!=='undefined'&&id&&LEGEND_LOOK80[id])||null;}
+// какой паспорт у модели: легенда и тот же кузов, что у исторической машины
+function legendLookOf(md,p){try{if(!md||!md.legend)return '';const L=LEGEND_BY[md.legend],P=legendLook(md.legend);if(!L||!P||!(P.len||P.wb))return '';return (p||parts(md)).b.id===L.d.b?md.legend:'';}catch(e){errQuiet(e);return '';}}
+// растянуть готовую модель под размеры паспорта: кузов — по осям; колёса и люди — целиком, без искажения
+function legendShape(M,S){const P=legendLook(S.lg);if(!P||!M||!M.F.length)return M;
+  let a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{for(let i=0;i<3;i++){if(q[i]<a[i])a[i]=q[i];if(q[i]>b[i])b[i]=q[i];}});});
+  const cl=(v,d)=>v&&d>0?Math.max(0.72,Math.min(1.38,v/1000/d)):1,sx=cl(P.wid,b[0]-a[0]),sy=cl(P.hgt,b[1]),sz=cl(P.len,b[2]-a[2]),cz=(a[2]+b[2])/2;
+  // база: колёса ставим по паспорту, если она есть, иначе — растяжением
+  const wbNow=(()=>{const W=M.wheels||[];if(W.length<2)return 0;const zs=W.map(w=>w[2]);return Math.max(...zs)-Math.min(...zs);})(),swb=P.wb&&wbNow>0?Math.max(0.72,Math.min(1.38,P.wb/1000/wbNow)):sz;
+  const szz=P.len?sz:swb;/* только база — длина растёт вместе с ней */const T=q=>[q[0]*sx,q[1]*sy,cz+(q[2]-cz)*szz],nT=n=>{const v=[n[0]/sx,n[1]/sy,n[2]/szz],l=Math.hypot(...v)||1;return v.map(x=>x/l);};
+  // группы, которые переносим целиком: каждое колесо и экипаж
+  const grp={};M.F.forEach(f=>{const k=f.w?'w'+f.w:f.l===3?'c':'';if(!k)return;const g=grp[k]||(grp[k]={n:0,c:[0,0,0]});f.p.forEach(q=>{g.c[0]+=q[0];g.c[1]+=q[1];g.c[2]+=q[2];g.n++;});});
+  for(const k in grp){const g=grp[k];g.c=g.c.map(v=>v/g.n);const w=k[0]==='w'?M.wheels[+k.slice(1)-1]:null;
+    g.to=w?[w[0]*sx,w[1]*sy,cz+(w[2]-cz)*swb]:[g.c[0]*sx,g.c[1]*sy,cz+(g.c[2]-cz)*szz];if(w)g.c=[w[0],w[1],w[2]];g.k=sy;}
+  M.F.forEach(f=>{const k=f.w?'w'+f.w:f.l===3?'c':'';if(k){const g=grp[k];f.p=f.p.map(q=>[g.to[0]+(q[0]-g.c[0])*g.k,g.to[1]+(q[1]-g.c[1])*g.k,g.to[2]+(q[2]-g.c[2])*g.k]);}
+    else{f.p=f.p.map(T);f.n=nT(f.n);}
+    if(f.deco)f.deco.forEach(d=>{if(d.a)d.a=k?d.a:T(d.a);if(d.b)d.b=k?d.b:T(d.b);});});
+  if(M.wheels)M.wheels=M.wheels.map(w=>[w[0]*sx,w[1]*sy,cz+(w[2]-cz)*swb,w[3]*sy]);
+  if(M.lamps)M.lamps=M.lamps.map(T);if(M.exh)M.exh=M.exh.map(T);if(M.eye)M.eye=grp.c?[M.eye[0]-grp.c.c[0]+grp.c.to[0],M.eye[1]-grp.c.c[1]+grp.c.to[1],M.eye[2]-grp.c.c[2]+grp.c.to[2]]:T(M.eye);
+  if(M.len)M.len=[cz+(M.len[0]-cz)*szz,cz+(M.len[1]-cz)*szz];if(M.track)M.track*=sx;M.lg=S.lg;return M;}
+// фото легенды: снимок того же поколения по паспорту, иначе — прежнее (статья)
+function legendImg(L){if(!L)return null;const P=legendLook(L.id);return (P&&P.ph&&IMG['L80 '+L.id])||null;}
+function legendPhotoTitles(){if(typeof LEGEND_LOOK80==='undefined')return [];return Object.keys(LEGEND_LOOK80).filter(id=>LEGEND_LOOK80[id].ph).map(id=>'L80 '+id);}
+// вид в 3D на карточке легенды: рисунок модели в ¾ спереди
+function legendLook3d(L,s){try{if(typeof renderModel!=='function'||typeof document==='undefined'||!document.createElement('canvas').getContext)return '';
+  const md=legendModel(s,L),sp=modelSpec(Object.assign({},md,{paint:legendPaint(L,s.y)||md.paint||'#23427a'}),0,s.y,{country:s.country}),M=carModel(Object.assign({},sp,{key:'leg3d|'+sp.key,crew:false}));
+  const im=renderModel(M,2.55,0.32,60).img;if(!im||!im.toDataURL)return '';
+  return `<figure class="photo leg3d" style="margin-top:8px;background:#d9d3c2"><img src="${im.toDataURL('image/png')}" alt="${esc(L.name)} — трёхмерная модель" style="width:100%;height:auto"><figcaption class="small muted">3D по паспорту облика${legendLook(L.id)&&legendLook(L.id).len?'':' (размеры — общие для кузова)'}</figcaption></figure>`;}catch(e){errQuiet(e);return '';}}

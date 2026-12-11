@@ -17,11 +17,11 @@ function bestPriceFor(md,s){const key=md.id+'|'+mi(s)+'|'+md.price+'|'+PART_KEYS
   const ship=shipCost(s),ck=techLv(s,'credit')?1.15:1,oth=act.filter(m=>m.id!==md.id).map(m=>({m,uc:unitCost(m,s)})),dm=dMargin(s);
   // 0.18: прибыль всей марки — дешёвая модель забирает покупателей у ваших же моделей (каннибализация)
   // 0.21: за границей — своя доставка, доля импортёра, курс; по лицензии — только доля цены
-  const netOf=(pp,c,ucc)=>{pp*=pmkOf(s,c);if(c===s.country)return pp*(1-dm)-ucc;if(licOn(s,c))return pp*LIC_ROY;const IL=impOf(s,c);return (pp*(1-dm-(IL&&IL.cut||0))-shipCostTo(s,c)*shipK(s,c)*shipW(md))*fxOf(s,c)-ucc;};
+  const netOf=(pp,c,ucc,mm)=>{mm=mm||md;if(c!==s.country&&typeof pkM80==='function'){if(HOME80&&HOME80[mm.id]!=null)pp=HOME80[mm.id];pp*=pkM80(mm,c,s);}pp*=pmkOf(s,c);/* 0.80 (8.4): своя цена модели в стране и «дома — без заграницы» */if(c===s.country)return pp*(1-dm)-ucc;if(licOn(s,c))return pp*LIC_ROY;const IL=impOf(s,c);return (pp*(1-dm-(IL&&IL.cut||0))-shipCostTo(s,c)*shipK(s,c)*shipW(md))*fxOf(s,c)-ucc;};
   const exp=(md.soldBy&&md.lastSold)?1-(md.soldBy[s.country]||0)/md.lastSold:0;
   const prof=p=>{const A=demandAll(s,{id:md.id,price:p}).by,by=A[md.id]||{};let q=0;for(const c in by)q+=by[c]*ck;
     const uc=ucAtVol(md,s,Math.min(q,Math.max(1,capM*1.3),lim)),fl=(uc+exp*ship*shipW(md))/(1-dm)*1.04;let v=0;for(const c in by)v+=by[c]*ck*netOf(p,c,uc);
-    let o=0;oth.forEach(x=>{const b2=A[x.m.id]||{};for(const c in b2)o+=b2[c]*ck*netOf(x.m.price,c,x.uc);});return {v:(q>lim?v*lim/q:v)+o,ok:p>=fl,fl};};
+    let o=0;oth.forEach(x=>{const b2=A[x.m.id]||{};for(const c in b2)o+=b2[c]*ck*netOf(x.m.price,c,x.uc,x.m);});return {v:(q>lim?v*lim/q:v)+o,ok:p>=fl,fl};};
   const P0=prof(md.price),p0=P0.v;let best={price:md.price,v:P0.ok?p0:-Infinity};
   // кроме шагов от нынешней цены — и цены вокруг рыночной: иначе завышенная цена без покупателей так и не опустится
   const rp=refPrice(md,s),cand=[0.8,0.9,1.1,1.2,1.35,1.6].map(k=>md.price*k).concat([0.9,1,1.1].map(k=>rp*k));
@@ -80,7 +80,7 @@ function adviceList(s){
   const T=[],L=s.last,act=s.models.filter(m=>m.status==='prod'),dev=s.models.filter(m=>m.status==='dev'),lim=debtLimit(s),home=s.country;
   const add=(p,icon,text,btn,run,tab)=>T.push({p,icon,text,btn,run,tab});
   if(s.over)return T;
-  try{const at=typeof antiTip==='function'?antiTip(s):null;if(at)add(90,'⚖️',at,null,null,'market');}catch(_){errQuiet(_);}   // 0.72: антимонопольное расследование и суд
+  try{const at=typeof antiTip==='function'?antiTip(s):null;if(at)add(90,'⚖️',at,typeof antiCardHTML80==='function'?'К расследованию':null,typeof antiCardHTML80==='function'?()=>{mk9Set(s,s.country);tab='market';return 'fc-anti80';}:null,'market');/* 0.80 (6.1): кнопка — к карточке с семью способами */}catch(_){errQuiet(_);}   // 0.72: антимонопольное расследование и суд
   // 0.61: война — что происходит с заводом и где это видно (вместо советов «постройте цех», «снимите модель»)
   try{if(typeof w2Quiet==='function'&&w2Quiet(s)&&L&&L.milCap>0){const W=w2Of(s),ban=w2Ban(s,W);add(58,'🎖',`Завод работает на армию: за ${L.label||'месяц'} оплачено ${money(L.mil||0)}, из них сверх издержек — ${money(L.milFee||0)}.${ban?' Легковые для частных покупателей запрещены — гражданские модели ждут мира.':''}`,'Что сдано армии',()=>{tab='plant';return 'sec-mil';},'plant');}}catch(e){console.warn('war advice',e);}
   // 0.61 (слово автора: «когда происходят боевые миссии, иметь возможность в них поучаствовать… эта функция в какой-то момент исчезла»):
@@ -167,12 +167,12 @@ function adviceList(s){
   if(act.length&&s.cash>dc*8){const hd=homeDemand(s);let bestC=null,bestP=0;Object.keys(COUNTRIES).forEach(c=>{if(c===home||impLv(s,c))return;const p=marketPotential(s,c)*Math.pow(IMP_LV[1].cap,0.7);if(p>bestP){bestP=p;bestC=c;}});
     if(bestC&&bestP>Math.max(1.5,hd*0.25)){const c1=impCost(s,bestC,1);if(s.cash>c1*3)add(45,'🌍',`В стране «${COUNTRIES[bestC].name}» ваши машины брали бы ≈ ${fmtD(bestP)} в месяц. Найдите импортёра: он возьмёт ${Math.round(IMP_LV[1].cut*100)}% цены и откроет агентов в больших городах.`,`Импортёр · ${money(c1)}`,()=>{impUp(G,bestC);},'market');}}
   // своё отделение и сборочный завод — когда окупятся
-  {let bc=null,bp=1e9;Object.keys(COUNTRIES).forEach(c=>{if(c===home)return;const pb=impPayback(s,c);if(pb<bp){bp=pb;bc=c;}});
+  {let bc=null,bp=1e9;Object.keys(COUNTRIES).forEach(c=>{if(c===home)return;if(typeof planTrade80==='function'&&planTrade80(s,c)&&impLv(s,c)>=1)return;/* 0.80 (8.33, п. 8): в плановой стране выше договора не подняться */const pb=impPayback(s,c);if(pb<bp){bp=pb;bc=c;}});
     if(bc&&bp<36){const lv=impLv(s,bc),c2=impCost(s,bc,lv+1);if(s.cash>c2*1.5)add(42,lv===1?'🏢':'🏭',lv===1?`В стране «${COUNTRIES[bc].name}» импортёр забирает ${Math.round(IMP_LV[1].cut*100)}% цены. Своё отделение окупится за ≈ ${Math.max(1,Math.round(bp))} мес. и откроет дилеров по всей стране.`:`В стране «${COUNTRIES[bc].name}» пошлина ${Math.round(tariffAt(bc,s)*100)}% и дорогая доставка. Сборочный завод окупится за ≈ ${Math.max(1,Math.round(bp))} мес.`,`${lv===1?'Отделение':'Завод'} · ${money(c2)}`,()=>{impUp(G,bc);},'market');}}
   // 0.34 (ТЗ «экономика, которую видно»): лишние расходы и то, что мешает продажам
   try{
     // свой завод или сборка там, где уже есть поглощённая марка
-    {const PL=Object.keys(COUNTRIES).filter(c=>c!==home&&impLv(s,c)>=3&&intIn(s,c)&&!impBuilding(s,c)&&!warCut(s,c)).map(c=>({c,up:impUpkeep(s,c)-IMP_LV[2].up*cpi(s)*impK(s,c)})).sort((a,b)=>b.up-a.up);
+    {const PL=Object.keys(COUNTRIES).filter(c=>c!==home&&impLv(s,c)>=3&&intIn(s,c)&&!(typeof intShort80==='function'&&intShort80(s,c))/* 0.80 (8.44): завода купленной марки не хватает — свой завод не лишний */&&!impBuilding(s,c)&&!warCut(s,c)).map(c=>({c,up:impUpkeep(s,c)-IMP_LV[2].up*cpi(s)*impK(s,c)})).sort((a,b)=>b.up-a.up);
       if(PL.length){const c=PL[0].c,A=acqIn(s,c)[0],v=impSellValue(s,c),all=PL.reduce((a,x)=>a+x.up,0);
         add(58,'🏭',`${COUNTRIES[c].name}: свой ${impLv(s,c)>=4?'завод':'сборочный цех'} здесь не нужен — заводы «${(A&&(A.nm||A.n))||'купленной марки'}» уже делают ваши машины без пошлины. Содержание — ${money(PL[0].up)} в месяц.${PL.length>1?` То же — ${PL.slice(1).map(x=>COUNTRIES[x.c].name).join(', ')}: всего ${money(all)} в месяц.`:''}`,`Продать · ${money(v)}`,()=>{impSell(G,c);},'market');}}
     // сеть продаёт меньше пятой части того, что может

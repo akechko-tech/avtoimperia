@@ -6,7 +6,7 @@ function filmEl(){return document.getElementById('rFilm');}
 // Загрузка (первая гонка — фото-материалы ≈8 МБ; дальше — только постройка трассы)
 function raceLoadUI(on){const el=filmEl();if(!el||!R)return;const rc=R.rc;
   if(on){el.hidden=false;el.className='r-film loading';el.innerHTML=`<div class="rf-bar top"></div><div class="rf-bar bot"></div>
-    <div class="rf-card"><div class="rf-kick">${esc(hostName(rc.c))} · ${MONTHS[rc.m]} ${rc.y}</div><div class="rf-big">${esc(rc.name)}</div>
+    <div class="rf-card"><div class="rf-kick">${esc(hostName(rc.c))} · ${esc(raceWhen80(rc))}</div><div class="rf-big">${esc(rc.name)}</div>
     <div class="rf-load"><i></i></div><div class="rf-sub">${TX.st===2?'Готовим трассу…':'Первая гонка: загружаем фото-материалы — минутку'}</div></div>`;
     document.getElementById('raceScreen').classList.add('filming');}
   else{el.hidden=true;el.innerHTML='';document.getElementById('raceScreen').classList.remove('filming');}}
@@ -70,7 +70,7 @@ function filmStart(){if(!R||!R.gl||R.mode==='sim'){driveTipsAtStart();return;}
     cam:u=>{const e=ease(u),a=trkSmooth(s0,-260+60*e,-60),look=trkSmooth(s0,160);return {eye:[a.p[0],a.p[1]+210-40*e,a.p[2]],look:[look.p[0],look.p[1],look.p[2]],fov:0.9};}});}
   // 1) над стартом: высоко сзади — плавно вниз к машинам
   const brief=typeof scnBrief==='function'?scnBrief():'',dIn=voiceDur(raceIntroText(rc),'aidar'),dB=brief?voiceDur(brief,'aidar'):0;
-  shots.push({d:4.6,cap:{kick:`${hostName(rc.c)} · ${MONTHS[rc.m]} ${rc.y}${R.scn?' · '+scnClockTxt():''}`,big:rc.name,sub:`${fmtN(rc.km)} км · ${terrName(cfg)} · ${WX_NAME[W.mood]||''}${W.rain?', дождь':''}`},
+  shots.push({d:4.6,cap:{kick:`${hostName(rc.c)} · ${raceWhen80(rc)}${R.scn?' · '+scnClockTxt():''}`,big:rc.name,sub:`${fmtN(rc.km)} км · ${terrName(cfg)} · ${WX_NAME[W.mood]||''}${W.rain?', дождь':''}`},
     cam:u=>{const e=ease(u),a=trkSmooth(s0,-150+70*e,-40+25*e),look=trkSmooth(s0,40+30*e);return {eye:[a.p[0],a.p[1]+95-60*e,a.p[2]],look:[look.p[0],look.p[1]+2,look.p[2]],fov:0.85};}});
   // 2) самое интересное впереди: пролёт вдоль дороги
   if(poi){const i=poi.i;shots.push({d:4.2,cap:{kick:poi.at,mid:poi.cap},poi:i,

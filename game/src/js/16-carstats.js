@@ -24,7 +24,7 @@ function aeroGrip(prep,y){return y<1961?0:prep===3?tabAt(AERO_GRIP,y):prep===2?0
 // Вес, мощность, тормоза, сцепление и надёжность — без расчёта разгона (быстро, для рынка)
 function carBase(md,prep,y){
   const p=parts(md),U=id=>upgOf(md,id),kc=kitCarK(md);prep=prep||0;y=y||(G?G.y:1895);
-  let bodyKg=p.b.kg*(1-0.03*U(p.b.id)),cd=p.b.cd,cg=p.b.cg,hpK=1,relK=1;
+  let bodyKg=p.b.kg*(1-0.03*U(p.b.id)),cd=p.b.cd,cg=p.b.cg,hpK=1,relK=1,FU=null;
   if(p.t.id==='t2')bodyKg+=40;else if(p.t.id==='t1')bodyKg+=15;
   // спортивное оснащение: облегчённый кузов, настроенный мотор (чуть меньше запас прочности)
   if(p.t.id==='t3'){bodyKg*=0.85;hpK=1.08;relK=0.98;}
@@ -39,23 +39,28 @@ function carBase(md,prep,y){
   if(prep===1){bodyKg*=p.b.truck?0.9:0.72;cd*=0.88;hpK*=1.05;relK*=0.98;cg-=0.03;}
   if(prep===2){bodyKg=50+0.4*p.b.kg+(y<1905?40:0);cd=Math.min(cd,(y>=1961?tabAt(SPORT_CD,y):racingCd(y))*(0.9+0.12*Math.min(5,p.b.seats||2)/5));cg=0.6+0.04*(Math.min(5,p.b.seats||2)-2)/3;hpK=1.25;relK=0.93;}
   // 0.61: формульная машина — одно место, открытые колёса, мотор доведён до предела формулы (числа — оценка игры)
-  if(prep===3){const fl=typeof formulaLv==='function'?formulaLv(G,y):0;   // доводки: +3 % мощности, −2 % веса кузова, −1,5 % сопротивления за ступень
-    bodyKg=(40+0.25*p.b.kg)*(1-0.02*fl);cd=(y>=1961?tabAt(FORM_CD,y)*0.84:Math.min(cd,racingCd(y)*0.84))*(1-0.015*fl);cg=0.52;hpK=1.4*(1+0.03*fl);relK=0.9;}}
+  // 0.80 (8.7, гоночное КБ): вместо шести общих ступеней — уровни узлов машины (43n3-rkb80.js, rkbK80): мотор, коробка, рама, тормоза, шины, кузов, топливо
+  if(prep===3){FU=typeof rkbK80==='function'?rkbK80(md,y):null;
+    bodyKg=(40+0.25*p.b.kg)*(FU?FU.bKg:1);cd=(y>=1961?tabAt(FORM_CD,y)*0.84:Math.min(cd,racingCd(y)*0.84))*(FU?FU.cd:1);cg=0.52;hpK=1.4*(FU?FU.hp:1);relK=0.9;}}
   if(kc)cd*=kc.cd;   // 0.30: аэродинамическая труба
-  const mo=!!p.b.moto,hp=Math.min(engineHp(p.e,md)*hpK*(1+Math.min(RP_MAX,md.rp||0)),p.b.moto?1e9:raceHpCap(prep,y)*(prep===3?1+0.03*(typeof formulaLv==='function'?formulaLv(G,y):0):1)),crew=mo?75:75+(mechanicEra(y)?70:0),fw=x=>(x.kg||0)*flawK(x,G,'kg');
+  const mo=!!p.b.moto,hp=FU&&FU.hpAbs?FU.hpAbs:Math.min(engineHp(p.e,md)*hpK*(1+Math.min(RP_MAX,md.rp||0)),p.b.moto?1e9:raceHpCap(prep,y)*(FU?FU.hp:1)),crew=mo?75:75+(mechanicEra(y)?70:0),fw=x=>(x.kg||0)*flawK(x,G,'kg');
   // 0.32: мотоцикл — гонщик без механика, бензина и инструмента меньше
-  const m=fw(p.e)+fw(p.g)+fw(p.k)+fw(p.c)*(1-0.04*U(p.c.id))*(kc?kc.cKg:1)+bodyKg*flawK(p.b,G,'kg')+fw(p.w)+crew+(mo?10:40)+motoKg;
+  const eKg=FU&&FU.eKgAbs?FU.eKgAbs:fw(p.e),gKg=FU&&FU.gKgAbs?FU.gKgAbs:fw(p.g)*(FU?FU.gKg:1),cKg=fw(p.c)*(1-0.04*U(p.c.id))*(kc?kc.cKg:1)*(FU?FU.cKg:1),bKg=bodyKg*flawK(p.b,G,'kg');
+  let m=eKg+gKg+fw(p.k)+cKg+bKg+fw(p.w)+crew+(mo?10:40)+motoKg,bal=0;
+  if(FU&&FU.minKg&&m-crew-40<FU.minKg){bal=FU.minKg-(m-crew-40);m+=bal;}   // 0.80: формула задаёт наименьший вес машины — легче нельзя, довешивают балластом
   // передача: КПД коробки (прямая передача и кардан теряют меньше, чем ремни и цепи)
-  const eff=p.g.eff*(1+0.01*U(p.g.id))*(md.dv?dvNow(md,'g'):1),P=hp*745.7*0.82*eff/0.9,kd=0.5*1.2*cd,crr=p.w.solid?0.03:0.016;
+  const eff=FU&&FU.effAbs?FU.effAbs:p.g.eff*(1+0.01*U(p.g.id))*(md.dv?dvNow(md,'g'):1)*(FU?FU.eff:1),P=hp*745.7*0.82*eff/0.9,kd=0.5*1.2*cd,crr=p.w.solid?0.03:0.016;
   // 0.32: шины и тормоза могли выйти не по ТЗ (10f-risk.js)
-  const grip=(p.w.grip||1)*(1+0.06*U(p.w.id))*(md.dv?dvNow(md,'w'):1)*(1+(p.b.moto?0:aeroGrip(prep,y))),brk=p.k.brk*(1+0.05*U(p.k.id))*(md.dv?dvNow(md,'k'):1);
+  const grip=(p.w.grip||1)*(1+0.06*U(p.w.id))*(md.dv?dvNow(md,'w'):1)*(1+(p.b.moto?0:aeroGrip(prep,y)))*(FU?FU.grip:1),brk=p.k.brk*(1+0.05*U(p.k.id))*(md.dv?dvNow(md,'k'):1)*(FU?FU.brk:1);
   // надёжность: мотор, коробка, запас прочности рамы, проколы
   const load=p.e.hp/Math.max(1,chassisMax(p.c,md)),durK=1.02-0.06*clamp(load-0.5,0,0.5);
   // 0.33: деталь, вышедшая не по ТЗ, ломается чаще — через частоту поломок (10f-risk.js, dvFail), а не через «процент надёжности»
   const rel0=clamp(relSoft(p.e.rel*(1+0.02*U(p.e.id))*p.g.relK*(1+0.01*U(p.g.id))*durK*(1-0.03*(p.w.punct||0))/0.99*relK*(kc?kc.rel:1)*(overpower(md)?0.75:1)),0.3,0.995);
   // 0.36: модель, доведённая гонками (гоночная команда находит и устраняет слабые места), ломается реже — до трети поломок меньше
   const rel1=md.dv?clamp(1-(1-rel0)*dvFail(md),0.3,0.99):rel0,rel=md.rr?clamp(1-(1-rel1)*(1-Math.min(RR_MAX,md.rr)),0.3,0.995):rel1;
-  return {hp,kg:Math.round(m),P,kd,crr,cd,cg,brk,grip,rel,wb:p.c.wb+(p.e.hp>40?0.3:0),wire:!!p.w.wire,mech:!mo&&mechanicEra(y),hpKg:hp/m*1000};
+  const R={hp,kg:Math.round(m),P,kd,crr,cd,cg,brk,grip,rel,wb:p.c.wb+(p.e.hp>40?0.3:0),wire:!!p.w.wire,mech:!mo&&mechanicEra(y),hpKg:hp/m*1000};
+  if(prep===3)R.fx={eKg,gKg,cKg,bKg,eff,bal,car:m-crew-40};   // 0.80: числа узлов формульной машины — для карточки гоночного КБ
+  return R;
 }
 function carStats(md,prep,y){
   y=y||(G?G.y:1895);const st=carBase(md,prep,y),{P,kd,crr}=st,m=st.kg,p=parts(md),g=9.81;

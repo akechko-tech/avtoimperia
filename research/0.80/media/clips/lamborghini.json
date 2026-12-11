@@ -1,0 +1,161 @@
+{
+ "hero": "lamborghini",
+ "y": 1963,
+ "m": 9,
+ "country": "it",
+ "parts": {
+  "situation": [
+   {
+    "say": "Италия, октябрь 1963 года. Экономическое чудо: Fiat с 1959-го по 1963-й удваивает выпуск.",
+    "src": [
+     "https://unitesi.unive.it/retrieve/9e91f9e8-fa09-4ba4-ac59-78a72cbaab0b/832417-1189710.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Но машина дорога: «Фиат-500» стоит в месяц 30 000 лир, а средняя зарплата — 27 000.",
+    "src": [
+     "https://u-pad.unimc.it/retrieve/4e21585a-d827-4d41-a69c-4e627006dc14/2016%20ZHUANGSHI%20JOURNAL.docx%20N.%208%20B.PDF"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Спорткары — единицы: Maserati 3500 GT за 1957–64 — 2 226, Ferrari 250 GTE — 955.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Maserati_3500_GT",
+     "https://jtcars.net/posts/articles/news/ferrari-production-numbers/43678"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Ферруччо Ламборгини, 47 лет, сын виноградарей. С 1948 года делает тракторы, затем горелки.",
+    "src": [
+     "https://www.treccani.it/enciclopedia/ferruccio-lamborghini_(Dizionario-Biografico)",
+     "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+    ],
+    "img": "Ferruccio Lamborghini.jpg",
+    "img_what": "портрет Ферруччо Ламборгини (по паспорту героя)",
+    "img_year": null
+   },
+   {
+    "say": "Купленный Ferrari разочаровал его: слабое сцепление. Энцо Феррари отослал его к тракторам.",
+    "src": [
+     "https://it.motor1.com/news/654309/lamborghini-350-gtv-prototipo-storia"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Команда: Биццаррини — V12, Даллара и Станцани — шасси, Скальоне — кузов.",
+    "src": [
+     "https://www.lamborghini.com/history/milestones",
+     "https://www.allcarcentral.com/Lamborghini_pdf/lamborghini_history_2011.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Завод в Сант-Агата-Болоньезе почти готов: 20 октября прессе показывают 350 GTV на его фоне.",
+    "src": [
+     "https://media.lamborghini.com/english/heritage/all/automobili-lamborghini--factory-and-production-turn-60/s/7a0063f8-3c6b-49f1-b333-ecc1b3a4b81d"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Времени мало: от решения до показа — месяцы. V12 должен превзойти мотор Ferrari.",
+    "src": [
+     "https://www.allcarcentral.com/Lamborghini_pdf/lamborghini_history_2011.pdf",
+     "https://www.treccani.it/enciclopedia/ferruccio-lamborghini_(Dizionario-Biografico)"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Кузов Скальоне эффектен, но для серии непрактичен: узкий багажник, как у шоу-кара.",
+    "src": [
+     "https://www.allcarcentral.com/Lamborghini_pdf/lamborghini_history_2011.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Безупречный GT",
+    "say": "Построить безупречный GT с V12. Плюс: класс Ferrari. Минус: дорогой завод, первая модель — риск.",
+    "hist": true,
+    "src": [
+     "https://www.allcarcentral.com/Lamborghini_pdf/lamborghini_history_2011.pdf",
+     "https://www.treccani.it/enciclopedia/ferruccio-lamborghini_(Dizionario-Biografico)"
+    ],
+    "img": null
+   },
+   {
+    "t": "Только тракторы",
+    "say": "Остаться при тракторах и горелках. Плюс: проверенный рынок. Минус: свой автомобиль не появится.",
+    "alt": true,
+    "src": [
+     "https://www.treccani.it/enciclopedia/ferruccio-lamborghini_(Dizionario-Biografico)"
+    ],
+    "img": null
+   },
+   {
+    "t": "Доработка Ferrari",
+    "say": "Дорабатывать чужие Ferrari, как свою 250 GT. Плюс: дёшево. Минус: своей марки не будет.",
+    "alt": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "who": "Ферруччо Ламборгини",
+   "line": "Хочу сделать машину без недостатков — не технический шедевр, а обычную, традиционную, но безупречную.",
+   "orig": "Voglio produrre un'automobile senza difetti, non una bomba tecnica. Molto normale, molto convenzionale, ma perfetta.",
+   "when": "1963, заявление журналисту Атосу Эванджелисти",
+   "src": [
+    "https://www.motorwebmuseum.it/luoghi/santagata-bolognese/la-nascita-dello-stabilimento-lamborghini-la-casa-del-toro",
+    "https://www.allcarcentral.com/Lamborghini_pdf/lamborghini_history_2011.pdf"
+   ],
+   "img": "Ferruccio Lamborghini.jpg",
+   "img_what": "портрет Ферруччо Ламборгини (по паспорту героя)",
+   "img_year": null
+  }
+ },
+ "not_found": [
+  [
+   "цены Ferrari/Maserati в лирах на 1963 год",
+   "Parallel: Maserati, Ferrari, Treccani; цен нет"
+  ],
+  [
+   "число машин в Италии на 1963 год",
+   "Parallel; найден только рост выпуска Fiat"
+  ],
+  [
+   "дата показа: 26 или 30 октября/ноябрь",
+   "источники спорят: lamborghini.com — пресса 20 октября, салон 30 октября; Treccani — ноябрь; allcarcentral — начало ноября"
+  ],
+  [
+   "кадры Commons для большинства кадров",
+   "очередь wk.py перегружена; кадры с img:null подберёт отдельный помощник"
+  ]
+ ],
+ "note": "Спор: завод построен за 8 месяцев (lamborghini.com) или за 5 (Treccani); показ — пресса 20 октября, Туринский салон 30 октября (lamborghini.com) или ноябрь (Treccani, allcarcentral)."
+}

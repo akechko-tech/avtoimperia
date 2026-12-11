@@ -44,7 +44,7 @@ function planRoute(trk,rnd){
   // 0.30: дуэль с экспрессом — рельсы пересекают шоссе на двух третях пути (переезд со шлагбаумом)
   if(dxT){const j0=s0+Math.round((f0-s0)*0.66),span=Math.round((f0-s0)*0.12);let jb=j0;for(let d=0;d<span;d++){let hit=false;for(const sg of [1,-1]){const j=j0+sg*d;if(j<s0+60||j>f0-60||curvy(j-15,30)>1/200)continue;let ok=true;for(let a=j-25;a<=j+25;a++)if(S[a]===RSEG.town||S[a]===RSEG.bridge)ok=false;if(ok){jb=j;hit=true;break;}}if(hit)break;}
     put(RSEG.rail,jb-6,jb+6,{cap:'Переезд: рельсы пересекают шоссе — кто первым, паровоз или вы?',alt:26,w:2});trk.rails.push({i:jb,ang:0,duel:1});}
-  else if(rc.y>=1880&&!hill&&n>380){for(let t=0;t<40;t++){const j=(closed?s0+60:s0+60)+Math.floor(r()*((closed?n-120:f0-s0-120)));
+  else if(rc.y>=1880&&!hill&&n>380&&(typeof railOk80!=='function'||railOk80(rc,cfg))){for(let t=0;t<40;t++){const j=(closed?s0+60:s0+60)+Math.floor(r()*((closed?n-120:f0-s0-120)));
       if(j<2||j>n-30||curvy(j-15,30)>1/200)continue;let ok=true;for(let a=j-25;a<=j+25;a++)if(a<0||a>=n||S[a]===RSEG.town||S[a]===RSEG.bridge||S[a]===RSEG.serp)ok=false;if(!ok)continue;
       put(RSEG.rail,j-6,j+6,{cap:'Железнодорожный переезд: смотрите на шлагбаум',alt:26,w:2});trk.rails.push({i:j,ang:(r()-0.5)*0.5});break;}}
   // 5) берег моря: дорога вдоль воды (Ривьера, Сицилия, Испания, Ла-Манш)

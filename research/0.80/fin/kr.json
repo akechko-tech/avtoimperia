@@ -1,0 +1,370 @@
+{
+"c": "kr",
+"yield": [],
+"loans": [],
+"yield_note": "доходность гособлигаций Кореи не найдена",
+"disc": [
+[
+1964,
+1,
+10.22,
+"https://fred.stlouisfed.org/data/INTDSRKRM193N (МВФ IFS)"
+],
+[
+1964,
+3,
+10.5,
+"https://fred.stlouisfed.org/data/INTDSRKRM193N"
+],
+[
+1965,
+11,
+21.0,
+"https://fred.stlouisfed.org/data/INTDSRKRM193N"
+],
+[
+1965,
+12,
+28.0,
+"https://fred.stlouisfed.org/data/INTDSRKRM193N"
+],
+[
+1989,
+11,
+7.0,
+"https://fred.stlouisfed.org/data/INTDSRKRM193N"
+],
+[
+1994,
+7,
+5.0,
+"https://fred.stlouisfed.org/data/INTDSRKRM193N"
+],
+[
+1988,
+12,
+8.0,
+"https://fred.stlouisfed.org/data/INTDSRKRM193N"
+],
+[
+1990,
+1,
+7.0,
+"https://fred.stlouisfed.org/data/INTDSRKRM193N"
+]
+],
+"disc_note": "Выдержка FRED показала лишь отдельные месяцы; ряд 1966-1988 и изменения 1989-1994 не выгружены (на 1988-12 было 8.0; 1989-10 8.0; 1990-1991 7.0; 1994-95-96-97(март) 5.0). Остальные изменения - в not-found.",
+"lend": [
+[
+"1961-1965",
+18,
+"https://www.sje.ac.kr/xml/28424/28424.pdf (Seoul J. Econ.; общие кредиты 18 % годовых)"
+],
+[
+"1966-1972",
+23,
+"https://www.sje.ac.kr/xml/28424/28424.pdf (общие кредиты 23 %)"
+],
+[
+"экспортные до 1964",
+8,
+"https://www.sje.ac.kr/xml/28424/28424.pdf (экспортные кредиты 8 -> 6.5 -> 6 к 1967)"
+],
+[
+1967,
+6,
+"https://www.sje.ac.kr/xml/28424/28424.pdf (экспортные кредиты 6 %)"
+]
+],
+"fx": {
+"base": [
+[
+1957,
+50,
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N"
+],
+[
+1962,
+130,
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N"
+]
+],
+"steps": [
+{
+"y": 1953,
+"m": 2,
+"from": null,
+"to": null,
+"what": "Денежная реформа 15 февр. 1953: 100 вон = 1 хван (на деле вторая реформа; BoK называет её третьей в нумерации)",
+"src": "https://www.bok.or.kr/eng/main/contents.do?menuNo=400117"
+},
+{
+"y": 1960,
+"m": 2,
+"from": 50,
+"to": 65,
+"what": "Две девальвации в феврале и октябре 1960; по FRED: февр. 1960 57,5 -> март 65; (по ЕКЛАК две раунда 1960)",
+"src": "https://fred.stlouisfed.org/data/CCUSMA02KRM618N ; https://www.files.ethz.ch/isn/179905/11571_2.pdf"
+},
+{
+"y": 1961,
+"m": 3,
+"from": 65,
+"to": 130,
+"what": "Девальвация до 130 вон/долл. (янв. 82,5, февр. 115, март 130 по FRED/OECD)",
+"src": "https://fred.stlouisfed.org/data/CCUSMA02KRM618N ; https://www.sje.ac.kr/xml/28424/28424.pdf"
+},
+{
+"y": 1962,
+"m": 6,
+"from": null,
+"to": null,
+"what": "10 июня 1962 денежная реформа: 10 хван = 1 вон (вон снова введён)",
+"src": "https://www.bok.or.kr/eng/main/contents.do?menuNo=400118"
+},
+{
+"y": 1964,
+"m": 5,
+"from": 130,
+"to": 255,
+"what": "Май 1964: единый переменный курс, девальвация с 130 до 255 (256,5 по другим данным); FRED: апр. 1964 193, июль 256",
+"src": "https://www.files.ethz.ch/isn/179905/11571_2.pdf ; https://fred.stlouisfed.org/data/CCUSMA02KRM618N"
+},
+{
+"y": 1965,
+"m": 3,
+"from": null,
+"to": null,
+"what": "Март 1965: единый плавающий курс (ежедневное объявление BoK по ценам валютных сертификатов); ползучая девальвация с 1968",
+"src": "https://www.files.ethz.ch/isn/179905/11571_2.pdf"
+},
+{
+"y": 1971,
+"m": 6,
+"from": null,
+"to": 370,
+"what": "К концу июня 1971 курс продажи банка 370 вон за доллар (резкая девальвация 1971)",
+"src": "https://documents1.worldbank.org/curated/en/936181468273025212/txt/multi0page.txt"
+},
+{
+"y": 1974,
+"m": 12,
+"from": null,
+"to": 484,
+"what": "Декабрь 1974 девальвация до 484, без изменений до конца 1979",
+"src": "https://www.federalreserve.gov/pubs/ifdp/1992/434/ifdp434.pdf ; https://www.files.ethz.ch/isn/179905/11571_2.pdf"
+},
+{
+"y": 1980,
+"m": 1,
+"from": 484,
+"to": 580,
+"what": "12 января 1980 девальвация 484 -> 580 (около 17 %); с марта 1980 корзинная привязка (SDR + торговая корзина)",
+"src": "https://archives.kdischool.ac.kr/bitstream/11125/41955/1/%282012%29%20Modularization%20of%20Korea%27s%20development%20experience_Korea%27s%20stabilization%20policies%20in%20the%201980s.PDF ; https://www.bok.or.kr/eng/main/contents.do?menuNo=400186"
+},
+{
+"y": 1990,
+"m": 3,
+"from": null,
+"to": null,
+"what": "2 марта 1990: система рыночного среднего курса (MARS), коридор +-0,4 %; расширение до +-2,25 % к дек. 1995",
+"src": "https://www.bok.or.kr/eng/main/contents.do?menuNo=400186"
+},
+{
+"y": 1997,
+"m": 12,
+"from": 1170,
+"to": 1964.8,
+"what": "16 дек. 1997 дневной лимит отменён, свободное плавание; 24 дек. 1964,8, конец года 1415,2 (на 1 дек. 1170)",
+"src": "https://openknowledge.worldbank.org/server/api/core/bitstreams/a9a49391-8b6f-5070-9cc6-253c9d300ccc/content"
+}
+],
+"avg": [
+[
+1970,
+"~306-315 (кв. средние)",
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N"
+],
+[
+1975,
+484,
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N (484 с дек 1974)"
+],
+[
+1980,
+"570-651 (кв. средние 571/594/613/651)",
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N"
+],
+[
+1981,
+"667-690 (кв.)",
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N"
+],
+[
+1982,
+"710-745 (кв.)",
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N"
+],
+[
+1983,
+"753-795 (кв.)",
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N"
+],
+[
+1984,
+"797-820 (кв.)",
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N"
+],
+[
+1985,
+"840-891 (кв.)",
+"https://fred.stlouisfed.org/data/CCUSMA02KRQ618N"
+],
+[
+1997,
+"конец года 1415.2",
+"https://openknowledge.worldbank.org/server/api/core/bitstreams/a9a49391-8b6f-5070-9cc6-253c9d300ccc/content"
+],
+[
+1998,
+"конец года 1207.8",
+"https://openknowledge.worldbank.org/server/api/core/bitstreams/77019c81-838e-5b7b-b58d-2df21ff9a80f/content"
+]
+],
+"note": "Годовые средние 1986-1996 и 1999-2000 не получены."
+},
+"stock": {
+"name": "Корейская фондовая биржа (KSE), основана в марте 1956 (до неё - биржи 1931 г. и др.)",
+"open": [
+[
+1956,
+"http://eng.kofia.or.kr/brd/m_20/down.do?data_tp=A&file_seq=1&seq=12"
+]
+],
+"closed": [],
+"index": "KOSPI (база 4 янв. 1980 = 100; введён 1983)",
+"v": [
+[
+1981,
+131.3,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1982,
+128.99,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1983,
+121.21,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1984,
+142.46,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1985,
+163.37,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1986,
+272.61,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1987,
+525.11,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1988,
+907.2,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1989,
+909.72,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1990,
+696.11,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1991,
+610.92,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1992,
+678.44,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1993,
+866.18,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1994,
+1027.37,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1995,
+882.94,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1996,
+651.22,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1997,
+376.31,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1998,
+562.46,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+1999,
+1028.07,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+],
+[
+2000,
+504.62,
+"http://en.wikipedia.org/wiki/KOSPI (через Parallel; сверить через wk)"
+]
+]
+},
+"ctrl": [
+{
+"y0": 1945,
+"y1": 1961,
+"what": "Валютный контроль после освобождения: курс по соглашению Кореи и США, все валютные операции только через уполномоченных",
+"src": "https://www.files.ethz.ch/isn/179905/11571_2.pdf"
+},
+{
+"y0": 1961,
+"y1": 1990,
+"what": "Foreign Exchange Control Act 1961: в принципе все внешние операции запрещены, разрешённые перечисляет Минфин; вывоз капитала по разрешению; FEC-система отменена в начале 1980",
+"src": "https://www.federalreserve.gov/pubs/ifdp/1992/434/ifdp434.pdf"
+},
+{
+"y0": 1990,
+"y1": 1997,
+"what": "Рыночный средний курс с 1990, постепенная либерализация (OECD-вступление)",
+"src": "https://www.bok.or.kr/eng/main/contents.do?menuNo=400186"
+}
+],
+"note": "Займы и доходность облигаций, ставка рефинансирования 1966-1988, KSE: закрытия в войну - не найдены. KOSPI-значения взяты из выдержки Википедии в ответе Parallel (не через wk): основному чату сверить."
+}

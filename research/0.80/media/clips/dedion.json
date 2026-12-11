@@ -1,0 +1,123 @@
+{
+ "hero": "dedion",
+ "y": 1895,
+ "m": 0,
+ "country": "fr",
+ "parts": {
+  "situation": [
+   {
+    "say": "Париж, январь 1895 года. За 1894-й во Франции собрано около 100 автомобилей; в 1895-м — около 200.",
+    "src": [
+     "https://fr.wikipedia.org/wiki/Industrie_automobile_fran%C3%A7aise"
+    ],
+    "img": null
+   },
+   {
+    "say": "22 июля 1894-го паровой «Де Дион» первым пришёл в Руан, но приз получили «Пежо» и «Панар».",
+    "src": [
+     "https://mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/First-automobile-race-Paris--Rouen.xhtml?oid=7419"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Маркиз де Дион, 38 лет, богач и автомобилист; мечтает о настоящей гонке.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Jules-Albert_de_Dion",
+     "http://mini.43.free.fr/4009acf.html"
+    ],
+    "img": "wiki:Jules-Albert de Dion",
+    "img_what": "портрет маркиза де Диона",
+    "img_year": null
+   },
+   {
+    "say": "Жорж Бутон делает быстроходный бензиновый мотор: около 2 000 об/мин против 600 у соперников.",
+    "src": [
+     "https://puteaux.fr/wp-content/uploads/2024/03/Puteaux-et-De-Dion-Bouton-.pdf"
+    ],
+    "img": "wiki:Georges Bouton",
+    "img_what": "портрет Жоржа Бутона",
+    "img_year": null
+   },
+   {
+    "say": "Шарль Трепарду, создатель паровых котлов и «моста де Дион», ушёл: он не принял бензин.",
+    "src": [
+     "https://puteaux.fr/wp-content/uploads/2024/03/Puteaux-et-De-Dion-Bouton-.pdf",
+     "https://www.dedionboutonclub.co.uk/company-history"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Фирма живёт паром. Перейти на бензин — рискнуть опытом; из-за этого ушёл Трепарду.",
+    "src": [
+     "https://puteaux.fr/wp-content/uploads/2024/03/Puteaux-et-De-Dion-Bouton-.pdf",
+     "https://www.dedionboutonclub.co.uk/company-history"
+    ],
+    "img": null
+   },
+   {
+    "say": "Руанские правила требовали четырёхместный экипаж: паровой тягач был первым, но без приза.",
+    "src": [
+     "https://mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/First-automobile-race-Paris--Rouen.xhtml?oid=7419"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Бензиновый мотор для всех",
+    "say": "Как было: мотор и трицикл для всех. 1900 год — 400 машин и 3 200 моторов; мотор берут 150 марок.",
+    "hist": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/De_Dion-Bouton",
+     "https://www.universalis.fr/encyclopedie/albert-dion"
+    ],
+    "img": "wiki:De Dion-Bouton",
+    "img_what": "De Dion-Bouton, автомобили и моторы",
+    "img_year": null
+   },
+   {
+    "t": "Остаться на паре",
+    "say": "Остаться на паре: тягачи и автобусы, опыт большой, но пар останется лишь для тяжёлых машин.",
+    "alt": true,
+    "src": [
+     "https://puteaux.fr/wp-content/uploads/2024/03/Puteaux-et-De-Dion-Bouton-.pdf",
+     "https://en.wikipedia.org/wiki/De_Dion-Bouton"
+    ],
+    "img": null
+   },
+   {
+    "t": "Гонки и автоклуб",
+    "say": "Гонки и автоклуб: Париж — Бордо — Париж и Автомобильный клуб Франции; пар в гонке проиграет.",
+    "alt": true,
+    "src": [
+     "http://mini.43.free.fr/4009acf.html",
+     "https://fr.wikipedia.org/wiki/Paris-Bordeaux-Paris",
+     "https://gallica.bnf.fr/accueil/fr/html/paris-bordeaux-paris-la-premiere-course-automobile-de-lhistoire"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Де Дион убеждён: гонки и клуб полезны новому транспорту; после Руана ему нужна настоящая гонка.",
+   "src": [
+    "http://mini.43.free.fr/4009acf.html"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "цена трицикла De Dion-Bouton 1896 в франках",
+   "в найденных источниках нет (перечислено в puteaux, dedionboutonclub)"
+  ],
+  [
+   "прямая цитата маркиза де Диона 1895 года",
+   "universalis, mini.43.free.fr, gallica: цитат нет"
+  ]
+ ],
+ "note": "Скорость мотора: 2 000 об/мин (puteaux) против 3 500 (паспорт). Выпуск 1900: 400 машин и 3 200 моторов — по паспорту (en:De Dion-Bouton). Живой клуб ACF учреждён в ноябре 1895 — в тексте ситуации не упоминается."
+}

@@ -37,8 +37,9 @@ function dealerLive(s){return tabAt(DEALER_LIVE,yf(s));}
 function dealerSign(s,c){if(c!==s.country||s.soviet)return Infinity;const v=dealerLive(s),sm=Math.max((s.dsl&&s.dsl[c])||0,(s.dsm&&s.dsm[c])||0),n=((s.hist&&s.hist.sales)||[]).length;let cap=0;
   if(n<36){try{cap=0.6*capEff(s)*clamp((36-n)/12,0,1);}catch(_){errQuiet(_);}}
   return Math.max(10,Math.ceil(Math.max(sm,cap)/(2*v)));}
+// 0.80: полтора года сеть не трогают — считаем от начала партии, а не от 1895 года (mi(s)<18): у героя 1927 года дилеры уходили с первого месяца
 function dealersLeave(s,r,c,sold){s.dsl=s.dsl||{};const a=s.dsl[c];s.dsl[c]=a==null?sold:a*11/12+sold/12;
-  if(c!==s.country||s.soviet||mi(s)<18||!((s.hist&&s.hist.sales)||[]).length)return;let war=false;try{war=!!econ(s.y,s.m,c).war;}catch(_){errQuiet(_);}
+  if(c!==s.country||s.soviet||((s.hist&&s.hist.sales)||[]).length<18)return;let war=false;try{war=!!econ(s.y,s.m,c).war;}catch(_){errQuiet(_);}
   if(war||!(s.models||[]).some(m=>m.status==='prod'&&!isTruck(m)))return;
   const d=dealerCount(s,c),v=dealerLive(s),keep=Math.max(10,Math.ceil(s.dsl[c]/v));if(d<=keep)return;
   const n=Math.max(1,Math.round((d-keep)*0.03));s.dealers[c]=d-n;r.dlrLeft=(r.dlrLeft||0)+n;

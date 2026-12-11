@@ -1,0 +1,125 @@
+{
+  "hero": "ford",
+  "y": 1899,
+  "m": 7,
+  "country": "us",
+  "parts": {
+    "situation": [
+      {
+        "say": "Детройт, август 1899 года. В США около 60 начинающих автозаводов; впереди «Паккард» и «Олдс».",
+        "src": [
+          "https://www.history.com/this-day-in-history/august-15/henry-ford-leaves-edison-to-start-automobile-company"
+        ],
+        "img": null
+      },
+      {
+        "say": "К 1899 году 30 фирм продают около 2 500 машин; электрические и паровые идут вровень с бензиновыми.",
+        "src": [
+          "https://pammack.sites.clemson.edu/lec122sts/lienhard8.html",
+          "https://pammack.sites.clemson.edu/lec122/auto.htm"
+        ],
+        "img": null
+      }
+    ],
+    "who": [
+      {
+        "say": "Генри Форд, 36 лет, главный инженер «Эдисон Иллюминейтинг». Две машины он построил в сарае.",
+        "src": [
+          "https://corporate.ford.com/articles/history/henry-ford-biography.htm",
+          "https://hfha.org/the-ford-story/the-birth-of-ford-motor-company"
+        ],
+        "img": null,
+        "note": "родился 30.07.1863; на должность главного инженера в разных источниках назначен в 1893 или в середине 1894 года"
+      },
+      {
+        "say": "«Квадрицикл» 1896 года он продал за 200 долларов. Эдисон одобрил его бензиновую идею.",
+        "src": [
+          "https://www.thehenryford.org/collections/explore/sets/detail/lesson-henry-ford?AssetId=THF101679",
+          "https://hfha.org/the-ford-story/the-birth-of-ford-motor-company"
+        ],
+        "img": null
+      },
+      {
+        "say": "Деньги — у лесного торговца Уильяма Мёрфи; с ним Форда свёл мэр Мэйбери.",
+        "src": [
+          "https://hfha.org/the-ford-story/the-birth-of-ford-motor-company",
+          "https://ia801608.us.archive.org/19/items/henryfordhislife00simo/henryfordhislife00simo.pdf"
+        ],
+        "img": null
+      }
+    ],
+    "challenge": [
+      {
+        "say": "Форд не строил больше одной машины зараз, а пайщики торопят с прибылью.",
+        "src": [
+          "https://hfha.org/the-ford-story/the-birth-of-ford-motor-company",
+          "https://www.pbs.org/wgbh/americanexperience/features/henryford"
+        ],
+        "img": null
+      },
+      {
+        "say": "Верную работу бросать страшно: у Эдисона ему предлагают 1 900 долларов в год.",
+        "src": [
+          "https://www.history.com/this-day-in-history/august-15/henry-ford-leaves-edison-to-start-automobile-company",
+          "https://hfha.org/the-ford-story/the-birth-of-ford-motor-company"
+        ],
+        "img": null,
+        "note": "1 900 долларов в год против 150 долларов в месяц (1 800 в год)"
+      }
+    ],
+    "paths": [
+      {
+        "t": "Фирма с пайщиками",
+        "say": "Как было: завод на деньги детройтцев. Плюс — своё дело. Риск — торопливые вкладчики.",
+        "hist": true,
+        "src": [
+          "https://hfha.org/the-ford-story/the-birth-of-ford-motor-company"
+        ],
+        "img": null
+      },
+      {
+        "t": "Гоночная машина",
+        "say": "Сначала быстрая машина и громкая победа. Плюс — внимание. Риск — серийной нет.",
+        "alt": true,
+        "src": [
+          "https://hfha.org/the-ford-story/the-birth-of-ford-motor-company",
+          "https://corporate.ford.com/articles/history/henry-ford-biography.htm"
+        ],
+        "img": null,
+        "note": "так Форд поступил в 1901 году (Sweepstakes); как возможность, обсуждаемая в 1899-м, источника нет"
+      },
+      {
+        "t": "Остаться у Эдисона",
+        "say": "Опыты по вечерам. Плюс — спокойный доход. Риск — рынок займут другие.",
+        "alt": true,
+        "src": [
+          "https://www.history.com/this-day-in-history/august-15/henry-ford-leaves-edison-to-start-automobile-company",
+          "https://hfha.org/the-ford-story/the-birth-of-ford-motor-company"
+        ],
+        "img": null
+      }
+    ],
+    "ambition": {
+      "say": "Форд хотел строить бензиновые автомобили ещё со службы у Эдисона.",
+      "src": [
+        "https://www.history.com/this-day-in-history/august-15/henry-ford-leaves-edison-to-start-automobile-company",
+        "https://ia801608.us.archive.org/19/items/henryfordhislife00simo/henryfordhislife00simo.pdf"
+      ],
+      "img": null
+    }
+  },
+  "not_found": [
+    [
+      "подлинная цитата Форда о цели 1899 года",
+      "Parallel Search: Ford Corporate, hfha, history.com, Simonds — нашлась реплика Эдисона Форду (1896), а слов самого Форда нет"
+    ],
+    [
+      "цена и число машин детройтского рынка 1899 года; налоги, дороги, пошлины",
+      "Parallel Search — не найдено"
+    ],
+    [
+      "дата встречи с Эдисоном",
+      "источники расходятся: 12 августа 1896 года (Simonds, Ford Corporate) и лето 1899 года (hfha); взят 1896"
+    ]
+  ]
+}

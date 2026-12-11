@@ -1,0 +1,151 @@
+{
+ "hero": "chung",
+ "y": 1968,
+ "m": 10,
+ "country": "kr",
+ "parts": {
+  "situation": [
+   {
+    "say": "Корея, ноябрь 1968 года. В 1967-м в стране зарегистрировано лишь около 60 000 машин.",
+    "src": [
+     "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000093060"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Закон 1962 года ограничивает ввоз готовых машин и требует всё больше местных деталей.",
+    "src": [
+     "https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=007360&sitePage"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Сборщиков трое: «Синджин» с Toyota, «Асия» и «Хёндэ». У лидера местных деталей меньше 30%.",
+    "src": [
+     "https://journal.kci.go.kr/japs/archive/articlePdf?artiId=ART002663602",
+     "https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=007360&sitePage"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Чон Чжу Ён — сын крестьянина. Начал с ремонта машин, теперь строит дороги и плотины.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Chung_Ju-yung",
+     "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000093060"
+    ],
+    "img": "Chung Ju-yung (Cropped).jpg",
+    "img_what": "портрет Чон Чжу Ёна, PD-USGov (по паспорту героя)",
+    "img_year": null
+   },
+   {
+    "say": "Hyundai Motor основана в декабре 1967-го с братом Чон Се Ёном. Завод в Ульсане — 5 000 машин в год.",
+    "src": [
+     "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000093060",
+     "https://www.koreaherald.com/article/2449637"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Партнёр — Ford: «Кортина» с мотором 1 598 см³ и 75 л. с.; местных деталей — 21%.",
+    "src": [
+     "http://www.motorian.kr/?p=5391",
+     "https://www.koreaherald.com/article/2449637"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Соперник — «Синджин» с «Короной» Toyota: машина популярна, собирается с 1966 года.",
+    "src": [
+     "http://www.motorian.kr/?p=5391",
+     "https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=007360&sitePage"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Дороги с покрытием — около 20%, а «Кортина» создана для европейских дорог.",
+    "src": [
+     "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000093060"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Своих деталей и чертежей нет: Ford даёт чужую конструкцию, а страна ждёт своего.",
+    "src": [
+     "https://www.koreaherald.com/article/2449637",
+     "https://cdn.ymaws.com/www.dmi.org/resource/resmgr/pdf_files/Hyundai_Case_Study3d.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Сборка с Ford",
+    "say": "Собирать «Кортину» и учиться у Ford. Плюс: машина и опыт сразу. Минус: чужие детали.",
+    "hist": true,
+    "src": [
+     "https://cdn.ymaws.com/www.dmi.org/resource/resmgr/pdf_files/Hyundai_Case_Study3d.pdf",
+     "https://www.koreaherald.com/article/2449637"
+    ],
+    "img": null
+   },
+   {
+    "t": "Союз с японцами",
+    "say": "Как «Синджин»: комплекты Toyota. Плюс: «Корона» популярна. Минус: до своей модели далеко.",
+    "alt": true,
+    "src": [
+     "http://www.motorian.kr/?p=5391"
+    ],
+    "img": null
+   },
+   {
+    "t": "Грузовики и автобусы",
+    "say": "Как «Киа» с T-2000. Плюс: хорошо покупают. Минус: легковая — далеко.",
+    "alt": true,
+    "src": [
+     "https://contents.history.go.kr/mobile/km/view.do?levelId=km_004_0060_0010_0020_0010"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Он считал дороги сосудами страны, а машины — кровью в них, и хотел делать корейские автомобили.",
+   "src": [
+    "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000093060"
+   ],
+   "img": "Chung Ju-yung (Cropped).jpg",
+   "img_what": "портрет Чон Чжу Ёна, PD-USGov (по паспорту героя)",
+   "img_year": null,
+   "note": "Источник пересказывает его мысль; прямой цитаты с оригиналом не найдено."
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Чон Чжу Ёна об автомобилях (оригинал, дата)",
+   "Parallel: Hyundai Motor Group, DMI, Korea Herald; найден только пересказ"
+  ],
+  [
+   "кадры Commons для большинства кадров",
+   "очередь wk.py перегружена; кадры с img:null подберёт отдельный помощник"
+  ]
+ ]
+}

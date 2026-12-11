@@ -1,0 +1,122 @@
+{
+  "hero": "maybach",
+  "y": 1895,
+  "m": 10,
+  "country": "de",
+  "parts": {
+    "situation": [
+      {
+        "say": "Каннштат, ноябрь 1895 года. Моторы Даймлера продают от Нью-Йорка до Москвы.",
+        "src": [
+          "https://en.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft",
+          "https://mbpassion.de/2022/06/wer-war-gottlieb-daimler"
+        ],
+        "img": null
+      },
+      {
+        "say": "Во Франции славятся моторы «Даймлер-Феникс»: их строит «Панар и Левассор».",
+        "src": [
+          "https://www.deutsche-biographie.de/pnd118579517.html?language=en"
+        ],
+        "img": null
+      }
+    ],
+    "who": [
+      {
+        "say": "Вильгельм Майбах, 49 лет. В бывшем отеле «Германн» он сделал «Феникс» и форсуночный карбюратор.",
+        "src": [
+          "https://mbpassion.de/2022/08/wer-war-wilhelm-maybach/",
+          "https://www.deutsche-biographie.de/pnd118579517.html?language=en"
+        ],
+        "img": null,
+        "note": "родился 09.02.1846 — в ноябре 1895 ему 49 лет (en:Wilhelm Maybach)"
+      },
+      {
+        "say": "Готлиб Даймлер, выдавленный из фирмы в 1894 году, возвращается генеральным инспектором.",
+        "src": [
+          "https://mbpassion.de/2022/06/wer-war-gottlieb-daimler"
+        ],
+        "img": null
+      },
+      {
+        "say": "Англичанин Симмс платит 350 000 марок за британскую лицензию — если Даймлер вернётся.",
+        "src": [
+          "https://mbpassion.de/2022/06/wer-war-gottlieb-daimler",
+          "https://www.mb-portal.net/v/fahrzeuge-geschichte/27/1261429308.html"
+        ],
+        "img": null,
+        "note": "en:DMG называет другую сумму сделки с Лоусоном (£35 000 / £17 100 для DMG) — источники различаются; взята немецкая сумма 350 000 марок"
+      }
+    ],
+    "challenge": [
+      {
+        "say": "Технических успехов нет, денег всё меньше: надо вернуть фирме конкурентоспособность.",
+        "src": [
+          "https://mbpassion.de/2022/06/wer-war-gottlieb-daimler",
+          "https://mbpassion.de/2022/08/wer-war-wilhelm-maybach/"
+        ],
+        "img": null
+      },
+      {
+        "say": "Совет принял Даймлера и Майбаха ради английских денег. Доверие надо заработать быстро.",
+        "src": [
+          "https://mbpassion.de/2022/06/wer-war-gottlieb-daimler"
+        ],
+        "img": null,
+        "note": "«zähneknirschend akzeptiert der Aufsichtsrat»; вторая фраза — вывод для игрока"
+      }
+    ],
+    "paths": [
+      {
+        "t": "Феникс и свои машины",
+        "say": "Как было: моторы «Феникс», легковые и грузовые машины. Плюс — своё лицо. Риск — мало денег.",
+        "hist": true,
+        "src": [
+          "https://www.deutsche-biographie.de/pnd118579517.html?language=en"
+        ],
+        "img": null
+      },
+      {
+        "t": "Лицензии за границу",
+        "say": "Продавать лицензии Англии и Франции. Плюс — быстрые деньги. Риск — марку заберут лицензиаты.",
+        "alt": true,
+        "src": [
+          "https://mbpassion.de/2022/06/wer-war-gottlieb-daimler",
+          "https://www.deutsche-biographie.de/pnd118579517.html?language=en"
+        ],
+        "img": null
+      },
+      {
+        "t": "Автобусы и грузовики",
+        "say": "Коммерческий транспорт: для парижских омнибусов уже есть 10-сильный мотор. Риск — медленный рост.",
+        "alt": true,
+        "src": [
+          "https://www.deutsche-biographie.de/pnd118579517.html?language=en"
+        ],
+        "img": null
+      }
+    ],
+    "ambition": {
+      "say": "Майбах хотел вернуть фирме силу: надёжными передовыми изделиями восстановить её позиции.",
+      "src": [
+        "https://mbpassion.de/2022/08/wer-war-wilhelm-maybach/",
+        "https://www.mb-portal.net/v/fahrzeuge-geschichte/27/1261429308.html"
+      ],
+      "img": null
+    }
+  },
+  "not_found": [
+    [
+      "подлинная цитата Майбаха о цели 1895 года",
+      "Parallel Search: страницы Mercedes-Benz, LeMO, NDB — цитаты нет"
+    ],
+    [
+      "число автомобилей в Германии, налоги, пошлины на 1895 год",
+      "Parallel Search — не найдено"
+    ],
+    [
+      "выпуск автомобилей DMG за 1895 год",
+      "Parallel Search — не найдено"
+    ]
+  ]
+}

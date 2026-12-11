@@ -136,7 +136,8 @@ function tenderResolve(s,key){const o=s.tenderNow;s.tenderNow=null;if(!o||key===
 function yearlyCompetitors(s){
   for(const c in COMPS)COMPS[c].forEach((cp,i)=>{
     if(pkIs(cp,s))return;const home=c===s.country||dealerCount(s,c)>0;if(!home)return;
-    if(Math.floor(cp.since)===s.y&&s.y>1895)addLog(`На рынок страны «${COUNTRIES[c].name}» вышла новая марка — «${compName(cp,s)}».`,'bad');
+    // 0.80 (8.47 п. 7): «новая марка» — только о настоящем новичке; марки, которые игра подгружает блоком (1930, 1961 год), появляются молча; страна 1922–1991 — СССР
+    if(Math.floor(cp.since)===s.y&&s.y>1895&&!(cp.new2000&&cp.since<=1961)&&!(cp.new60&&!cp.new2000&&cp.since<=1930))addLog(`На рынок страны «${c==='ru'&&s.y>=1922&&s.y<1992?'СССР':COUNTRIES[c].name}» вышла новая марка — «${compName(cp,s)}».`,'bad');
     if(cp.until&&cp.until===s.y)addLog(`Марка «${cp.n}» прекратила выпуск автомобилей.`,'good');
     const nm=(cp.models||[]).find(x=>x[0]===s.y);if(nm&&s.y>1895&&compVol(cp,s)>0)addLog(`«${compName(cp,s)}» представила ${nm[1]}.`,'bad');
   });

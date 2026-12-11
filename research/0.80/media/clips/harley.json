@@ -1,0 +1,150 @@
+{
+ "hero": "harley",
+ "y": 1903,
+ "m": 0,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Милуоки, 1903 год. «Индиан» из Спрингфилда — первый крупный завод: в 1902 году около 140 машин.",
+    "src": [
+     "https://ridermagazine.com/the-early-history-of-indian-part-3-indian-motocycle-is-born",
+     "https://www.rideapart.com/features/246554/12-american-bikes-that-changed-everything"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Дорог мало: в США 3 784 км дорог первого класса, из них с покрытием — 328 км.",
+    "src": [
+     "https://www.moah.org/archivedexhibits/030797-062297-motorcycle-mania-the-early-years"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Мотоцикл — спорт и поделка. Многие собирают из чужих деталей; в Милуоки — Джозеф Меркель.",
+    "src": [
+     "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1/",
+     "https://www.rideapart.com/features/246554/12-american-bikes-that-changed-everything"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Уильям Харли, 22 года, чертёжник, и друг детства Артур Дэвидсон, 21 год, модельщик.",
+    "src": [
+     "https://www.harley-davidson.com/us/en/content/expert-advice/harley-davidson-early-history.",
+     "https://en.wikipedia.org/wiki/William_S._Harley"
+    ],
+    "img": "wiki:William S. Harley",
+    "img_what": "портрет Уильяма Харли"
+   },
+   {
+    "say": "Генри Мелк даёт токарный станок, Оле Эвинруд помогает с карбюратором. Нужны руки брата Уолтера.",
+    "src": [
+     "https://www.harley-davidson.com/us/en/experiences/museum/archives/historicstories/earlyyears.html",
+     "https://www.harley-davidson.com/us/en/content/expert-advice/harley-davidson-early-history."
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Соперники — «Индиан», «Меркель», «Маш»: все ставят на скорость, а не на прочность.",
+    "src": [
+     "https://www.rideapart.com/features/246554/12-american-bikes-that-changed-everything"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Первый мотор слаб: на подъёмах крутят педали. Нужны мотор и рама, сделанные вместе.",
+    "src": [
+     "https://api.pageplace.de/preview/DT0400.9780760361917_A42834626/preview-9780760361917_A42834626.pdf",
+     "https://www.harley-davidson.com/us/en/experiences/museum/archives/historicstories/earlyyears.html"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "say": "Денег мало, дилеров нет; «Индиан» к 1906 году построит сеть и около 1 600 машин.",
+    "src": [
+     "https://www.harley-davidson.com/us/en/experiences/museum/archives/historicstories/earlyyears.html",
+     "https://www.harley-davidson.com/us/en/content/expert-advice/harley-davidson-early-history.",
+     "https://www.rideapart.com/features/246554/12-american-bikes-that-changed-everything"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Прочный одноцилиндровый",
+    "say": "Большой одноцилиндровый мотор в петлевой раме: тишина и надёжность, а не гонки.",
+    "hist": true,
+    "src": [
+     "https://api.pageplace.de/preview/DT0400.9780760361917_A42834626/preview-9780760361917_A42834626.pdf",
+     "https://www.rideapart.com/features/246554/12-american-bikes-that-changed-everything",
+     "https://www.sfomuseum.org/sites/default/files/2025-11/Early-American-Motorcycles-Ed-Prog.pdf"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Скоростные гоночные машины",
+    "say": "Скоростные машины, как «Меркель» и «Маш»: слава в гонках, но дорогая доводка.",
+    "alt": true,
+    "src": [
+     "https://www.rideapart.com/features/246554/12-american-bikes-that-changed-everything"
+    ],
+    "img": null,
+    "img_what": null
+   },
+   {
+    "t": "Сборка из чужих деталей",
+    "say": "Сборка из чужих деталей, как сотни фирм: быстро, но без своей конструкции.",
+    "alt": true,
+    "src": [
+     "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1/"
+    ],
+    "img": null,
+    "img_what": null
+   }
+  ],
+  "ambition": {
+   "say": "Харли и Дэвидсон хотят свой мотоцикл, а не велосипед с мотором: мотор и раму вместе.",
+   "src": [
+    "https://www.harley-davidson.com/us/en/experiences/museum/archives/historicstories/earlyyears.html",
+    "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1/"
+   ],
+   "img": null,
+   "img_what": null
+  }
+ },
+ "notes": [
+  "Выпуск «Индиан» 1902 года: 143 (Smithsonian, Rider), 137 (Rider), 377 (RideApart) — взято «около 140».",
+  "Месяц старта Харли (est в HERO_START) — январь по умолчанию; факты ситуации взяты по 1902–1903 годам."
+ ],
+ "not_found": [
+  [
+   "прямая речь Харли или Дэвидсона 1903 года с оригиналом",
+   "Parallel (quote search): подлинной цитаты не найдено"
+  ],
+  [
+   "число мотоциклов в США 1903 года",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "цена мотоцикла 1903 года в долларах",
+   "Parallel: в выдаче нет"
+  ],
+  [
+   "кадры (Commons-файлы)",
+   "очередь wk.py перегружена; указаны статьи Википедии с проверенным главным фото или null — кадры подберёт отдельный помощник"
+  ]
+ ]
+}

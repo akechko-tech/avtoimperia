@@ -1,0 +1,153 @@
+{
+ "hero": "rao",
+ "y": 1956,
+ "m": 6,
+ "country": "cn",
+ "parts": {
+  "situation": [
+   {
+    "say": "Чанчунь, июль 1956 года. 13 июля с конвейера сходит первый грузовик «Цзефан» CA10.",
+    "src": [
+     "http://en.sasac.gov.cn/2020/07/13/c_1869.htm",
+     "https://www.studytimes.cn/dsgs/202606/t20260611_88491.html"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Своей автопромышленности в Китае не было: все 100 000 машин страны — ввозные.",
+    "src": [
+     "https://museum.cmes.org/machinery/search/detail/a916a94aa22e427f8496ad4e37a28cd0"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Покупатель один — государство: оборона, стройки, ведомства. Рынка нет.",
+    "src": [
+     "https://dspace.mit.edu/bitstream/handle/1721.1/14381/20099229-MIT.pdf?sequence=2"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Жао Бинь — партийный работник, бывший вице-мэр Харбина; с января 1953-го директор завода.",
+    "src": [
+     "https://zh.wikipedia.org/wiki/%E9%A5%B6%E6%96%8C",
+     "https://www.studytimes.cn/dsgs/202606/t20260611_88491.html"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "СССР дал проект завода, чертежи и станки; вложено 600 млн юаней.",
+    "src": [
+     "https://museum.cmes.org/machinery/search/detail/a916a94aa22e427f8496ad4e37a28cd0"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "CA10 — копия ЗИС-150: 4 тонны, 90 л. с. Завод рассчитан на 30 000 грузовиков в год.",
+    "src": [
+     "http://en.sasac.gov.cn/2020/07/13/c_1869.htm",
+     "https://museum.cmes.org/machinery/search/detail/a916a94aa22e427f8496ad4e37a28cd0"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Мао Цзэдун дал заводу имя «Первый», а грузовику — имя «Цзефан» («Освобождение»).",
+    "src": [
+     "https://www.studytimes.cn/dsgs/202606/t20260611_88491.html",
+     "https://museum.cmes.org/machinery/search/detail/a916a94aa22e427f8496ad4e37a28cd0"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "На 30 июня из 409 деталей от других заводов годны 404; для пяти — замены.",
+    "src": [
+     "http://www.jl.xinhuanet.com/20230708/13882dd9ac2f4d158bb76f5ee42799b0/c.html"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Советская помощь не включает разработку: развивать машину дальше придётся самим.",
+    "src": [
+     "https://museum.cmes.org/machinery/search/detail/a916a94aa22e427f8496ad4e37a28cd0"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Копия ЗИС-150",
+    "say": "Выпускать один грузовик по советским чертежам. Плюс: надёжно и просто. Минус: модель стоит на месте.",
+    "hist": true,
+    "src": [
+     "https://museum.cmes.org/machinery/search/detail/a916a94aa22e427f8496ad4e37a28cd0",
+     "http://jds.cssn.cn/newzxdt/202101/t20210128_5298447.shtml"
+    ],
+    "img": null
+   },
+   {
+    "t": "Своя доработка",
+    "say": "Улучшать CA10 самим: перегрев, тяжёлый руль. Плюс: машина лучше. Минус: на новую модель нет средств.",
+    "alt": true,
+    "src": [
+     "http://jds.cssn.cn/newzxdt/202101/t20210128_5298447.shtml"
+    ],
+    "img": null
+   },
+   {
+    "t": "Вездеход для армии",
+    "say": "Вездеход на узлах CA10, заказчик — армия. Плюс: сбыт обеспечен. Минус: гражданские грузовики ждут.",
+    "alt": true,
+    "src": [
+     "https://museum.cmes.org/machinery/search/detail/a916a94aa22e427f8496ad4e37a28cd0"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Его задача — выполнить указание партии: за три года построить завод и дать стране первый грузовик.",
+   "src": [
+    "https://www.studytimes.cn/dsgs/202606/t20260611_88491.html"
+   ],
+   "img": null,
+   "img_what": null,
+   "img_year": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Жао Биня о цели (с оригиналом и датой)",
+   "Parallel: studytimes, cmes, wiki zh; найдена только поставленная партией задача"
+  ],
+  [
+   "русская передача имени и названия завода",
+   "принята как в паспорте героя"
+  ],
+  [
+   "кадры Commons для большинства кадров",
+   "очередь wk.py перегружена; кадры с img:null подберёт отдельный помощник"
+  ]
+ ],
+ "note": "Портрета Жао Биня на Commons по паспорту нет; кадры не подобраны."
+}

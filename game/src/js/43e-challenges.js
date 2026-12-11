@@ -183,7 +183,7 @@ function chalNews(s,o){const C=s.chal=Object.assign({},o.C,{stake:o.stake,acc:0}
   const H=rivalHero(C.mq,s),h=rivalHead(C.mq,s.y)||(C.ci!=null?rivalHead(((COMPS[C.c||s.country]||[])[C.ci]||{}).n,s.y):null);C.h=h;
   const roleMq=h?(String(h.role).toLowerCase().includes(String(C.mq).toLowerCase().split(/[\s-]/)[0])?h.role:h.role+' '+C.mq):'',who=h?`${h.n}, ${roleMq},`:`Глава марки ${C.mq}`,img=h&&h.wiki&&IMG[h.wiki]?h.wiki:'',cap=h?`${h.n} — ${roleMq}`:'',sc=rivalryScore(s,C.mq),xs=C.x?` А сверху — ${stakeXText(C)}.`:'';
   const T=chalNewsText(s,C,who,xs);
-  pushEvent({kicker:'Вызов',title:`${h?h.n+' ('+C.mq+')':C.mq} ${T.verb} ${coName(s,'dat')}`,deck:T.deck+(sc?` · счёт ${sc}`:''),img,imgCap:cap,text:T.text,choices:[['Принять вызов','chalYes'],['Отказаться','chalNo']]},true);}
+  pushEvent({kicker:'Вызов',title:`${h?h.n+' ('+C.mq+')':C.mq} ${T.verb} ${coName(s,'dat')}`,deck:T.deck+(sc?` · счёт ${sc}`:''),img,imgCap:cap,text:T.text+(typeof chalSelfLine80==='function'?chalSelfLine80(s,C):''),choices:typeof chalSelfOk80==='function'&&chalSelfOk80(s,C)?[['Еду сам','chalYesMe'],['Едет мой пилот','chalYes'],['Отказаться','chalNo']]:[['Принять вызов','chalYes'],['Отказаться','chalNo']]},true);}
 function chalNewsText(s,C,who,xs){const st=stakeText(C);
   if(C.type==='race'){const rc=RACES.find(r=>r.key===C.rk);
     return {verb:'бросает вызов',deck:`Пари на ${st}: чья машина будет выше в гонке «${rc.name}»`,
@@ -237,12 +237,15 @@ function trialSim(s,C,md,rmd,rnd){rnd=rnd||Math.random;const y=s.y,n=clamp(Math.
     rows.push([i+1,bm?TRIAL_BREAK[Math.floor(rnd()*TRIAL_BREAK.length)]:'',bt?TRIAL_BREAK[Math.floor(rnd()*TRIAL_BREAK.length)]:'']);}
   // средняя скорость на дорогах эпохи: около 40% наибольшей, поломка — минус час с лишним
   const road=y<1905?0.36:y<1915?0.42:0.48,hM=C.km/(me.vmax*3.6*road)+pM*1.3,hT=C.km/(th.vmax*3.6*road)+pT*1.3;
-  return {rows,pM,pT,kmhM:Math.round(C.km/hM),kmhT:Math.round(C.km/hT),win:pM<pT||(pM===pT&&hM<hT)};}
+  return {rows,pM,pT,hM,hT,kmhM:Math.round(C.km/hM),kmhT:Math.round(C.km/hT),win:pM<pT||(pM===pT&&hM<hT)};}
+// 0.80 (8.47 п. 5): в итоге пробега — и время в пути: при равных поломках решает оно
+function trialHrs80(h){const H=Math.floor(h),M=Math.round((h-H)*60);return `${H} ч ${String(M).padStart(2,'0')} мин`;}
+function trialWhy80(R){return `; в пути ${trialHrs80(R.hM)} против ${trialHrs80(R.hT)}${R.pM===R.pT?' — при равных поломках решило время':''}`;}
 function trialResolve(s){const C=s.chal;s.chal=null;let md=s.models.find(m=>m.id===C.md&&(m.status==='prod'||m.status==='sale'));if(!md){const P=trialPick(s,C.g);md=P&&P.m;}
   if(!md){s.cash-=C.stake;s.rep=clamp(s.rep-2,0,100);addLog(`Пробег ${C.route}: «${s.company}» не выставила машину — пари проиграно (−${money(C.stake)}).`,'bad');try{duelOutcome(s,C,false,{forfeit:1});}catch(e){errQuiet(e);}return;}
   const rv=trialRival(s,C),R=trialSim(s,C,md,rv.md);
-  if(R.win){s.cash+=C.stake;s.rep=clamp(s.rep+2.5,0,100);md.raceBoost=Math.max(md.raceBoost||0,mi(s)+3);addLog(`⚔️ Пробег ${C.route} выигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}. +${money(C.stake)}.`,'good');}
-  else{s.cash-=C.stake;s.rep=clamp(s.rep-1.5,0,100);addLog(`Пробег ${C.route} проигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}. −${money(C.stake)}.`,'bad');}
+  if(R.win){s.cash+=C.stake;s.rep=clamp(s.rep+2.5,0,100);md.raceBoost=Math.max(md.raceBoost||0,mi(s)+3);addLog(`⚔️ Пробег ${C.route} выигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}${trialWhy80(R)}. +${money(C.stake)}.`,'good');}
+  else{s.cash-=C.stake;s.rep=clamp(s.rep-1.5,0,100);addLog(`Пробег ${C.route} проигран: «${md.name}» — поломок ${R.pM}, у ${C.mq} — ${R.pT}${trialWhy80(R)}. −${money(C.stake)}.`,'bad');}
   try{duelOutcome(s,C,R.win,{carId:md.id,trial:{rows:R.rows,pM:R.pM,pT:R.pT,kmhM:R.kmhM,kmhT:R.kmhT,md:md.name,rv:rv.name,route:C.route,km:C.km}});}catch(e){console.warn('duel',e);}
   return R;}
 /* ---------- матч-гонка и спор о скорости: соперник на трассе, итоги ---------- */

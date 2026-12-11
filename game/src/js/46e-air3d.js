@@ -5,7 +5,7 @@
 const AIR3D_CACHE=new Map(),AIR3G_CACHE=new Map();
 function air3dKey(md,y,c){return [md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.paint,Math.floor(y),c||''].join('|');}
 function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.p,Math.floor(y*4)].join('|');let G=AIR3G_CACHE.get(key);if(G)return G;
-  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk','fa','ff','fh','fj','fsw','fjl','fhe'].includes(f)?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
+  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk','fa','ff','fh','fj','fsw','fjl','fhe','fwb','fsst','f4g'].includes(f)/* 0.80, блок 10: широкофюзеляжный лайнер рисовался бипланом; сверхзвуковой лайнер и четвёртое поколение */?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
   const wS=A.S/nW,b=Math.max(5,Math.sqrt(wS*P.f.ar)*(nW===2?1.03:1)),ch=wS/b;
   const L=f==='fp'||f==='fc'?Math.max(7,b*0.82):f==='fw'?clamp(b*0.62+3,8,22):nW>=2?clamp(b*0.68+0.8,5,24):clamp(b*0.74+1.6,5.2,24);
   const fwd=big?clamp(Math.sqrt(A.W)/30,1.3,2.6):clamp(0.62+A.W/3500,0.7,1.15),fh=big?fwd*1.25:fwd*1.18,gap=clamp(ch*1.05,1.2,2.6),e=P.e,hp=e.hp;
@@ -36,7 +36,7 @@ function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md
   G.gear={gearY,wheelZ,skidY,skidZ,gp,span:b,len:L,zNose:G.zNose,propA:G.props.reduce((a,p)=>a+Math.PI*p.r*p.r,0)};
   if(AIR3G_CACHE.size>200)AIR3G_CACHE.clear();AIR3G_CACHE.set(key,G);return G;}
 // 0.60, этап 12: новые схемы 1933–1952 годов — свободнонесущий моноплан; sw — стреловидность крыла, dih — поперечное V
-const AIR_MONO60={fa:{dih:0.04},ff:{dih:0.035},fh:{dih:0.03},fj:{dih:0.03},fsw:{sw:0.55,dih:0.02},fjl:{sw:0.5,dih:0.045},fhe:{dih:0}};
+const AIR_MONO60={fa:{dih:0.04},ff:{dih:0.035},fh:{dih:0.03},fj:{dih:0.03},fsw:{sw:0.55,dih:0.02},fjl:{sw:0.5,dih:0.045},fhe:{dih:0},fwb:{sw:0.55,dih:0.05},fsst:{sw:1.15,dih:0},f4g:{sw:0.6,dih:0}};
 function air3dGear(md,y){return air3dGeo(md,y).gear;}
 // матрица винта: поворот вокруг оси винта в его точке (в осях аэроплана M)
 function air3dPropMat(o,M,pp,ang){const c=Math.cos(ang),s=Math.sin(ang),L=m4();L[0]=c;L[1]=s;L[4]=-s;L[5]=c;L[12]=pp.x;L[13]=pp.y;L[14]=pp.z;return m4mul(o,M,L);}
@@ -48,12 +48,13 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
   const skinM=metalSkin?MID.metal:mono?MID.paint:MID.cloth,lod=1,R5=()=>0.5;
   // знак: кокарда (кольца), крест или звезда; n — куда смотрит поверхность
   const disk=(x,yy,z,r,n)=>{const Q=(dx,dz,off)=>n[1]!==0?[x+dx,yy+n[1]*off,z+dz]:[x+n[0]*off,yy+dz,z+dx];
+    if(mk.k80&&airMark3d80(mb,mk,Q,r,n))return;   // 0.80, блок 10: звезда США по годам, звезда СССР с каймой (49j2-sky80.js)
     if(mk.cross){const a=r*0.95,w=r*0.3;mb.poly([Q(-a,-a,0.004),Q(a,-a,0.004),Q(a,a,0.004),Q(-a,a,0.004)],n,hex2rgb('#f4f2ea'),MID.paint);
       mb.poly([Q(-w,-a*0.9,0.008),Q(w,-a*0.9,0.008),Q(w,a*0.9,0.008),Q(-w,a*0.9,0.008)],n,hex2rgb('#141414'),MID.paint);mb.poly([Q(-a*0.9,-w,0.008),Q(a*0.9,-w,0.008),Q(a*0.9,w,0.008),Q(-a*0.9,w,0.008)],n,hex2rgb('#141414'),MID.paint);return;}
     if(mk.star){const pts=[];if(mk.disc){const dp=[];for(let k=0;k<18;k++){const a=k/18*6.2832;dp.push(Q(Math.cos(a)*r*1.12,Math.sin(a)*r*1.12,0.004));}mb.poly(dp,n,hex2rgb(mk.disc),MID.paint);}   // 0.75: звезда на круге (Северный Вьетнам)
       for(let k=0;k<10;k++){const a=k/10*6.2832-Math.PI/2,rr=k%2?r*0.4:r;pts.push(Q(Math.cos(a)*rr,Math.sin(a)*rr,0.006));}
       const cc=hex2rgb(typeof mk.star==='string'?mk.star:'#c8102e');for(let k=0;k<10;k+=2){mb.poly([Q(0,0,0.006),pts[(k+9)%10],pts[k],pts[k+1]],n,cc,MID.paint);}return;}
-    mk.ring.forEach((cc,i)=>{const rr=r*(1-i*0.33),pts=[];for(let k=0;k<18;k++){const a=k/18*6.2832;pts.push(Q(Math.cos(a)*rr,Math.sin(a)*rr,0.004*(i+1)));}mb.poly(pts,n,hex2rgb(cc),MID.paint);});};
+    mk.ring.forEach((cc,i)=>{const rr=r*(mk.rr?mk.rr[i]:1-i*0.33),pts=[];for(let k=0;k<18;k++){const a=k/18*6.2832;pts.push(Q(Math.cos(a)*rr,Math.sin(a)*rr,0.004*(i+1)));}mb.poly(pts,n,hex2rgb(cc),MID.paint);});};
   // крыло: профиль с изгибом и толщиной, нервюры полосками; x0..x1 — по размаху от оси, z — передняя кромка, yy — высота, dih — поперечное V
   // 0.39: рули и колёса — отдельными деталями, чтобы двигались (элероны, руль высоты, руль направления — за ручкой; колёса крутятся на разбеге)
   const WL=[],RUD={},WH=[];let inTail=false;

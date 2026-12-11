@@ -1,0 +1,110 @@
+id	поле	где искал / причина
+fiat_600	photo.view	ракурс не проверен
+fiat_600	paint	не искал
+fiat_124	paint	не искал
+fiat_124	front/rear/roof	не искал
+fiat_127	photo.view	ракурс не проверен
+fiat_127	paint	не искал
+fiat_uno	photo.view	ракурс не проверен
+fiat_uno	paint	не искал
+dur_10	dims:hgt	не найдено в карточках Википедии/каталогах
+dur_10	photo.view	ракурс не проверен
+dur_10	front/rear/roof	не искал
+dur_490	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+dur_490	photo.view	ракурс не проверен
+dur_490	paint	не искал
+dur_490	front/rear/roof	не искал
+chev_490	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+chev_490	photo.view	ракурс не проверен
+chev_490	paint	не искал
+chev_490	front/rear/roof	не искал
+gm_stingray	dims:trk,tyre	не найдено в карточках Википедии/каталогах
+gm_stingray	photo.view	ракурс не проверен
+gm_stingray	paint	не искал
+gm_stingray	front/rear/roof	не искал
+gm_camaro	dims:trk,tyre	не найдено в карточках Википедии/каталогах
+gm_camaro	photo.view	ракурс не проверен
+gm_camaro	paint	не искал
+gm_camaro	front/rear/roof	не искал
+rr_ghost	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+rr_ghost	photo	Commons не проверен (очередь wk 429)
+rr_ghost	front/rear/roof	не искал
+rr_shadow	dims:trk,tyre	не найдено в карточках Википедии/каталогах
+rr_shadow	photo	Commons не проверен (очередь wk 429)
+rr_shadow	paint	не искал
+rr_shadow	front/rear/roof	не искал
+rr_phantom	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+rr_phantom	photo	Commons не проверен (очередь wk 429)
+rr_phantom	paint	не искал
+rr_phantom	front/rear/roof	не искал
+lancia_lambda	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+lancia_lambda	photo	Commons не проверен (очередь wk 429)
+lancia_lambda	paint	не искал
+lancia_lambda	front/rear/roof	не искал
+lancia_dilambda	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+lancia_dilambda	photo	Commons не проверен (очередь wk 429)
+lancia_dilambda	paint	не искал
+lancia_dilambda	front/rear/roof	не искал
+lancia_alfa	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+lancia_alfa	photo	Commons не проверен (очередь wk 429)
+lancia_alfa	paint	не искал
+lancia_alfa	front/rear/roof	не искал
+lancia_theta	dims:hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+lancia_theta	photo	Commons не проверен (очередь wk 429)
+lancia_theta	paint	не искал
+lancia_theta	front/rear/roof	не искал
+chev_six	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+chev_six	photo	Commons не проверен (очередь wk 429)
+chev_six	front/rear/roof	не искал
+chev_six29	dims:wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+chev_six29	photo	Commons не проверен (очередь wk 429)
+chev_six29	paint	не искал
+chev_six29	front/rear/roof	не искал
+pk_120	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+pk_120	photo	Commons не проверен (очередь wk 429)
+pk_120	paint	не искал
+pk_120	front/rear/roof	не искал
+pk_clipper	dims:len,wid,hgt,trk,tyre	не найдено в карточках Википедии/каталогах
+pk_clipper	photo	Commons не проверен (очередь wk 429)
+pk_clipper	paint	не искал
+pk_clipper	front/rear/roof	не искал
+au_quattro	dims:trk	не найдено в карточках Википедии/каталогах
+au_quattro	photo	Commons не проверен (очередь wk 429)
+au_quattro	paint	не искал
+au_quattro	front/rear/roof	не искал
+op_kadett	dims:trk,tyre	не найдено в карточках Википедии/каталогах
+op_kadett	photo	Commons не проверен (очередь wk 429)
+op_kadett	paint	не искал
+op_kadett	front/rear/roof	не искал
+ns_cherokee	dims:trk,tyre	не найдено в карточках Википедии/каталогах
+ns_cherokee	photo	Commons не проверен (очередь wk 429)
+ns_cherokee	paint	не искал
+ns_cherokee	front/rear/roof	не искал
+dg_viper	dims:len,wid,hgt,wb,trk,tyre	не найдено в карточках Википедии/каталогах
+dg_viper	photo	Commons не проверен (очередь wk 429)
+dg_viper	paint	не искал
+dg_viper	front/rear/roof	не искал
+frese_yak	вся запись	не обработана (не хватило объёма)
+amo_f15	вся запись	не обработана (не хватило объёма)
+rick_six	вся запись	не обработана (не хватило объёма)
+rick_eight	вся запись	не обработана (не хватило объёма)
+mas_v4	вся запись	не обработана (не хватило объёма)
+cad_v16	вся запись	не обработана (не хватило объёма)
+cad_dv	вся запись	не обработана (не хватило объёма)
+cad_eldo	вся запись	не обработана (не хватило объёма)
+dg_30	вся запись	не обработана (не хватило объёма)
+dg_pw	вся запись	не обработана (не хватило объёма)
+ns_600	вся запись	не обработана (не хватило объёма)
+ns_rambler	вся запись	не обработана (не хватило объёма)
+ch_six	вся запись	не обработана (не хватило объёма)
+ch_airflow	вся запись	не обработана (не хватило объёма)
+ch_minivan	вся запись	не обработана (не хватило объёма)
+op_laub	вся запись	не обработана (не хватило объёма)
+op_olympia	вся запись	не обработана (не хватило объёма)
+hr_8	вся запись	не обработана (не хватило объёма)
+hr_853	вся запись	не обработана (не хватило объёма)
+au_100	вся запись	не обработана (не хватило объёма)
+au_seven	вся запись	не обработана (не хватило объёма)
+au_a40	вся запись	не обработана (не хватило объёма)
+au_mini	вся запись	не обработана (не хватило объёма)
+al_rl	вся запись	не обработана (не хватило объёма)

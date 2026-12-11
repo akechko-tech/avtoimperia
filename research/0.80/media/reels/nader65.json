@@ -1,0 +1,111 @@
+{
+ "id": "nader65",
+ "t": "«Опасен на любой скорости»",
+ "y": 1965,
+ "title": {
+  "c": "«Опасен на любой скорости»",
+  "s": "Америка, 30 ноября 1965 года"
+ },
+ "sh": [
+  {
+   "img": "wiki:Ralph Nader",
+   "cap": "Ральф Нейдер",
+   "say": "Америка, 30 ноября 1965 года. Издательство «Гроссман» выпускает книгу юриста Ральфа Нейдера «Опасен на любой скорости: заложенные в американский автомобиль опасности».",
+   "src": [
+    "https://www.fhwa.dot.gov/highwayhistory/moment/highway_safety_breakthrough.cfm",
+    "https://nader.org/books/unsafe-at-any-speed"
+   ]
+  },
+  {
+   "c": "Не «псих за рулём»",
+   "s": "виноват завод, а не водитель",
+   "say": "Нейдер считает: беда не в «психе за рулём», как любят говорить в отрасли, а в машинах, небезопасных по замыслу. Снаружи — при первом ударе, внутри — когда людей бросает о салон при втором.",
+   "src": [
+    "https://highways.dot.gov/highway-history/general-highway-history/moment-time-highway-safety-breakthrough",
+    "https://nader.org/books/unsafe-at-any-speed"
+   ]
+  },
+  {
+   "img": "wiki:Chevrolet Corvair",
+   "cap": "«Шевроле Корвейр», 1964 год",
+   "say": "Главная глава — о «Корвейре» «Дженерал моторс». Нейдер пишет о задней подвеске: машина может сорваться в занос и перевернуться. Против «Дженерал моторс» подано больше ста исков из-за аварий с «Корвейрами».",
+   "src": [
+    "https://nader.org/books/unsafe-at-any-speed",
+    "https://www.theatlantic.com/magazine/archive/1966/10/the-politics-of-auto-safety/660743"
+   ]
+  },
+  {
+   "c": "1965–1966",
+   "s": "сенатская комиссия Рибикоффа",
+   "say": "С 22 марта 1965 года сенатская подкомиссия Авраама Рибикоффа проводит слушания о роли государства в безопасности на дорогах. Нейдер выступает перед ней 10 февраля 1966 года.",
+   "src": [
+    "https://levin-center.org/abraham-ribicoff-and-the-traffic-safety-hearings",
+    "https://highways.dot.gov/highway-history/general-highway-history/president-dwight-d-eisenhower-and-federal-role-highway"
+   ],
+   "quote": {
+    "orig": "A civilized society should want to protect even the nut behind the wheel from paying the ultimate penalty for a moment's carelessness, not to mention protecting the innocent people who get in his way.",
+    "line": "Цивилизованное общество должно хотеть защитить даже «психа за рулём» от высшей платы за минутную неосторожность — не говоря уже о невинных людях у него на пути.",
+    "who": "Ральф Нейдер",
+    "when": "10 февраля 1966 года, слушания Сената",
+    "src": [
+     "https://www.fhwa.dot.gov/highwayhistory/moment/highway_safety_breakthrough.cfm"
+    ]
+   }
+  },
+  {
+   "c": "9 марта 1966",
+   "s": "«Дженерал моторс» признаёт проверку",
+   "say": "Выясняется, что «Дженерал моторс» наняла сыскную фирму, чтобы найти что-нибудь против Нейдера. 9 марта 1966 года компания признаёт «обычную проверку» через юристов. Передачу слушания показывают по телевидению.",
+   "src": [
+    "https://www.fhwa.dot.gov/highwayhistory/moment/highway_safety_breakthrough.cfm",
+    "https://highways.dot.gov/highway-history/general-highway-history/moment-time-highway-safety-breakthrough"
+   ]
+  },
+  {
+   "c": "22 марта 1966",
+   "s": "извинение президента GM",
+   "say": "22 марта 1966 года президент «Дженерал моторс» Джеймс Роуч приносит извинения Нейдеру и подкомиссии. Книга, вышедшая почти без шума, становится бестселлером.",
+   "src": [
+    "https://nader.org/books/unsafe-at-any-speed",
+    "https://levin-center.org/abraham-ribicoff-and-the-traffic-safety-hearings"
+   ],
+   "quote": {
+    "orig": "To the extent that General Motors bears responsibility, I want to apologize here and now to the members of this subcommittee and Mr. Nader.",
+    "line": "В той мере, в какой ответственность лежит на «Дженерал моторс», я хочу извиниться здесь и сейчас перед членами подкомиссии и мистером Нейдером.",
+    "who": "Джеймс Роуч, президент «Дженерал моторс»",
+    "when": "22 марта 1966 года, Сенат США",
+    "src": [
+     "https://nader.org/books/unsafe-at-any-speed"
+    ]
+   }
+  },
+  {
+   "c": "9 сентября 1966",
+   "s": "закон о безопасности движения и автомобилей",
+   "say": "9 сентября 1966 года президент Джонсон подписывает закон о безопасности автомобилей. Сенат голосует 76 — 0, Палата — 365 — 0. Министерство торговли вводит нормы, а заводы обязаны сообщать владельцам о найденных дефектах.",
+   "src": [
+    "https://levin-center.org/abraham-ribicoff-and-the-traffic-safety-hearings",
+    "https://highways.dot.gov/highway-history/general-highway-history/moment-time-highway-safety-breakthrough"
+   ]
+  },
+  {
+   "c": "700 долларов",
+   "s": "что дают ежегодные переделки облика",
+   "say": "Нейдер подсчитал: ежегодные косметические переделки добавляют к цене новой машины в среднем около 700 долларов. Продажи «Корвейра» падают, и в 1966 году его выпуск — 103 743 машины; Шевроле решает его не развивать.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Unsafe_at_Any_Speed",
+    "https://en.wikipedia.org/wiki/Chevrolet_Corvair"
+   ]
+  }
+ ],
+ "plant": {
+  "say": "Книгу читает вся страна, закон о безопасности готов. Ставить защитные устройства до норм или ждать, что потребуют, — как поступит ваш завод?"
+ },
+ "note": "Газета пишет «Сенат готовит слушания»: по источникам подкомиссия слушает с 22.03.1965, Нейдер дал показания 10.02.1966; закон — 09.09.1966, как в газете. Дата книги: 30 ноября 1965 (nader.org, FHWA); газета — «ноябрь». Срок «с машин 1968 года» из газеты источниками не проверен. Версию NHTSA 1972 (опровергает претензии к Corvair) в ролик не клали — это позже. Размер расходов 700 долларов — оценка Нейдера из книги, по Википедии. Поле quote — настоящие цитаты (orig/line/who/when). Снимки: wiki:Ralph Nader (портрет, любой год), wiki:Chevrolet Corvair (главное фото — Corvair Monza 1964, проверено на странице статьи).",
+ "not_found": [
+  [
+   "номер модельного года, с которого действуют нормы (1968) — источник",
+   "FHWA, Levin Center: нет в выдаче"
+  ]
+ ]
+}

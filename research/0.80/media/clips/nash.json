@@ -1,0 +1,127 @@
+{
+ "hero": "nash",
+ "y": 1916,
+ "m": 7,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Кеноша, август 1916 года. В США 2 123 818 машин и грузовиков на 1 января 1916-го.",
+    "src": [
+     "https://www.loc.gov/resource/sn85042344/1916-04-02/ed-1?sp=49"
+    ],
+    "img": null
+   },
+   {
+    "say": "За год до июня 1915-го в стране выпущено 703 527 машин; автозаводов — 448.",
+    "src": [
+     "https://www.loc.gov/resource/sn85040310/1916-03-09/ed-1?sp=6"
+    ],
+    "img": null
+   },
+   {
+    "say": "Армия США брала полноприводные грузовики «Квад» против Вильи в 1915-м; в Европе идёт война.",
+    "src": [
+     "https://www.innovatekin.org/post/kenosha-s-auto-making-past-a-decade-by-decade-look-back"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Чарльз Нэш, 52 года, ушёл с поста президента GM; за три года поднял прибыль с 7,5 до 29 млн долларов.",
+    "src": [
+     "https://www.loc.gov/resource/77618337/1941-01-13/ed-1?sp=22"
+    ],
+    "img": "wiki:Charles W. Nash",
+    "img_what": "портрет Чарльза Нэша (главное фото статьи en.wikipedia, File:Charles Williams Nash.jpg)"
+   },
+   {
+    "say": "С банком «Ли, Хиггинсон» он купил фирму «Томас Б. Джеффери» в Кеноше за 5 млн долларов.",
+    "src": [
+     "https://www.loc.gov/resource/77618337/1941-01-13/ed-1?sp=22",
+     "https://www.innovatekin.org/post/kenosha-s-auto-making-past-a-decade-by-decade-look-back",
+     "https://www.reuters.com/article/markets/us/kenosha-wisconsin-in-auto-history-idUSN11120780"
+    ],
+    "img": null
+   },
+   {
+    "say": "Завод — один из десяти крупнейших в США; пик 1914 года — 13 513 машин. Вы — новый хозяин и директор.",
+    "src": [
+     "https://www.reuters.com/article/markets/us/kenosha-wisconsin-in-auto-history-idUSN11120780",
+     "https://www.loc.gov/resource/sn83045433/1916-08-20/ed-1?sp=18"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Имя «Джеффери» уйдёт: первая машина с именем «Нэш» выйдет в 1917-м, нужен новый проект.",
+    "src": [
+     "https://www.americanautohistory.com/Marques/Marque781.htm"
+    ],
+    "img": null
+   },
+   {
+    "say": "«Форд» ждёт 750 000 – 1 млн машин, GM — около 200 000: рынок делят гиганты.",
+    "src": [
+     "https://www.loc.gov/resource/sn83016689/1916-08-31/ed-1?sp=11"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "«Джеффери», потом «Нэш»",
+    "say": "Выпускать «Джеффери» под новой вывеской и готовить свою машину. Плюс — завод; минус — нужен капитал.",
+    "hist": true,
+    "src": [
+     "https://www.americanautohistory.com/Marques/Marque781.htm"
+    ],
+    "img": null
+   },
+   {
+    "t": "Грузовики для армии",
+    "say": "Ставка на «Квад». Плюс — большой военный заказ; минус — спрос кончится вместе с войной.",
+    "alt": true,
+    "src": [
+     "https://www.loc.gov/resource/77618337/1941-01-13/ed-1?sp=22",
+     "https://www.americanautohistory.com/Marques/Marque781.htm"
+    ],
+    "img": null
+   },
+   {
+    "t": "Рост без спешки",
+    "say": "Расти не быстрее, чем позволяет качество. Плюс — марка; минус — гиганты удваивают выпуск.",
+    "alt": true,
+    "src": [
+     "https://www.loc.gov/resource/sn83045433/1916-08-20/ed-1?sp=18",
+     "https://www.loc.gov/resource/sn83016689/1916-08-31/ed-1?sp=11"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Нэш ушёл из GM, чтобы строить автомобиль своего имени — и расти так быстро, как позволит качество.",
+   "src": [
+    "https://www.loc.gov/resource/77618337/1941-01-13/ed-1?sp=22",
+    "https://www.loc.gov/resource/sn83045433/1916-08-20/ed-1?sp=18"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Нэша об амбициях",
+   "LOC (Chronicling America), Automotive News 1941 — только пересказ"
+  ],
+  [
+   "налоги и пошлины 1916; цены на сталь",
+   "поиск Parallel — нет"
+  ],
+  [
+   "дата покупки: 13 июля / 16 августа 1916; цена 5 млн (в паспорте — «по другим сведениям 9 млн»)",
+   "loc.gov, nhm.org, americanautohistory.com"
+  ]
+ ]
+}

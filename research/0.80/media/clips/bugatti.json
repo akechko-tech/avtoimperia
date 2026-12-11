@@ -1,0 +1,124 @@
+{
+ "hero": "bugatti",
+ "y": 1909,
+ "m": 0,
+ "country": "de",
+ "parts": {
+  "situation": [
+   {
+    "say": "Кёльн, январь 1909 года. Бугатти — директор производства «Дойц»; в подвале дома строит лёгкую машину.",
+    "src": [
+     "https://www.bugatti.com/the-bugatti-heritage/chronicles",
+     "https://newsroom.bugatti.com/en/press-releases/the-genius-of-ettore-bugatti"
+    ],
+    "img": null
+   },
+   {
+    "say": "Мода — большие машины. Тип 10: мотор 1,2 л, 365 кг, до 80 км/ч — против моды.",
+    "src": [
+     "https://newsroom.bugatti.com/en/press-releases/the-genius-of-ettore-bugatti"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Этторе Бугатти, 27 лет, миланец; проектировал для «Де Дитрих», Матиса, с 1907 года — для «Дойц».",
+    "src": [
+     "https://www.alsace-histoire.org/netdba/bugatti-ettore",
+     "https://www.bugatti.com/the-bugatti-heritage/chronicles"
+    ],
+    "img": "wiki:Ettore Bugatti",
+    "img_what": "портрет Этторе Бугатти",
+    "img_year": null
+   },
+   {
+    "say": "Друг-покровитель де Визкайя, акционер «Дармштедтер банка»: к концу года даст кредит на 10 машин.",
+    "src": [
+     "https://www.bugatti.com/the-bugatti-heritage/chronicles",
+     "https://www.bugattirevue.com/revue73/centenaire/chronology.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Правая рука — Эрнест Фридерих, давний помощник и будущий гонщик фирмы.",
+    "src": [
+     "https://www.bugatti.com/the-bugatti-heritage/chronicles",
+     "https://newsroom.bugatti.com/en/press-releases/the-genius-of-ettore-bugatti"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Контракт с «Дойц» не сработался: построено около 50 машин. Бугатти без заказчика.",
+    "src": [
+     "https://www.deutz.com/en/company/our-history/striking-heads/"
+    ],
+    "img": null
+   },
+   {
+    "say": "Нужен свой завод: красильня в Мольсхайме, аренда с 1 января 1910-го, оборудование с нуля.",
+    "src": [
+     "https://newsroom.bugatti.com/en/press-releases/the-bugatti-type-10-ettore-s-first-car-how-everything-began",
+     "https://www.bugatti.com/the-bugatti-heritage/chronicles"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Свой завод в Мольсхайме",
+    "say": "Как было: пять Тип 13 в 1910-м и второе место в Гран-при Франции 1911-го. Риск — долг банку.",
+    "hist": true,
+    "src": [
+     "https://www.bugatti.com/the-bugatti-heritage/chronicles",
+     "https://newsroom.bugatti.com/en/press-releases/the-genius-of-ettore-bugatti",
+     "https://www.treccani.it/enciclopedia/ettore-bugatti_%28Dizionario-Biografico%29"
+    ],
+    "img": "wiki:Bugatti Type 13",
+    "img_what": "Bugatti Type 13, 1910",
+    "img_year": null
+   },
+   {
+    "t": "Продать проект «Дойц»",
+    "say": "Продать проект «Дойц»: лицензия и зарплата, но чужая марка.",
+    "alt": true,
+    "src": [
+     "https://www.deutz.com/en/company/our-history/striking-heads/",
+     "https://www.bugatti.com/the-bugatti-heritage/chronicles"
+    ],
+    "img": null
+   },
+   {
+    "t": "Большие мощные машины",
+    "say": "Большие мощные машины, как для «Дойц»: модно и дорого, но не его идея.",
+    "alt": true,
+    "src": [
+     "https://www.treccani.it/enciclopedia/ettore-bugatti_%28Dizionario-Biografico%29",
+     "https://newsroom.bugatti.com/en/press-releases/the-genius-of-ettore-bugatti"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Бугатти хотел машину лёгкую, мощную, лучшую по всем статьям — под своим именем.",
+   "src": [
+    "https://newsroom.bugatti.com/en/press-releases/the-bugatti-type-10-ettore-s-first-car-how-everything-began",
+    "https://porschecarshistory.com/wp-content/old/biblio5/86/Bugatti.%20Evolution%20of%20a%20Style.pdf"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Бугатти 1909 года о цели нового завода",
+   "bugatti.com, newsroom.bugatti.com, porschecarshistory pdf: цитата «nothing is too beautiful» не найдена с датой и источником"
+  ],
+  [
+   "рыночные цифры автомобилей в Германии 1909",
+   "поиск не выполнялся — нет в найденных источниках"
+  ]
+ ],
+ "note": "Имя де Визкайя: «Пьер» (bugatti.com) против «Августин» (ami-hebdo). Дата основания: 15 декабря 1909 (ami-hebdo), «к Рождеству 1909» (bugattirevue), аренда с 1.1.1910 (newsroom). Начало работы Бугатти в Deutz — 1 сентября 1907."
+}
