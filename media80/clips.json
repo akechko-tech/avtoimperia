@@ -74,14 +74,14 @@
   "title": "File:Dacapo-lyrophon-20581.ogg",
   "page": "https://commons.wikimedia.org/wiki/File:Dacapo-lyrophon-20581.ogg",
   "d": 173.6,
-  "size": 1428466
+  "size": 1427412
  },
  "m80_de_kollo2": {
   "key": "[\"File:Dacapo-lyrophon-20580.ogg\", 0, 162, 1, 0, \"v3\"]",
   "title": "File:Dacapo-lyrophon-20580.ogg",
   "page": "https://commons.wikimedia.org/wiki/File:Dacapo-lyrophon-20580.ogg",
-  "d": 161.0,
-  "size": 1323161
+  "d": 161.1,
+  "size": 1323026
  },
  "m80_de_boccaccio1": {
   "key": "[\"File:Parlophon-p1923i-7986.ogg\", 0, 212, 1, 0, \"v3\"]",
@@ -153,6 +153,13 @@
   "d": 88.1,
   "size": 1078415
  },
+ "m80_in_tor": {
+  "key": "[\"File:Tor apon jone chharbe tore (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 204, 0, 0, \"v3\"]",
+  "title": "File:Tor apon jone chharbe tore (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tor_apon_jone_chharbe_tore_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 204,
+  "size": 2494634
+ },
  "m80_in_dariye": {
   "key": "[\"File:Dariye achho tumi amar (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 171, 0, 0, \"v3\"]",
   "title": "File:Dariye achho tumi amar (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
@@ -165,14 +172,21 @@
   "title": "File:Amar mukti aloy aloy (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
   "page": "https://commons.wikimedia.org/wiki/File:Amar_mukti_aloy_aloy_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
   "d": 216.7,
-  "size": 2649366
+  "size": 2646652
+ },
+ "m80_in_pran": {
+  "key": "[\"File:Pran chai chokkhu na chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 101, 0, 0, \"v3\"]",
+  "title": "File:Pran chai chokkhu na chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pran_chai_chokkhu_na_chay_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 100.2,
+  "size": 1224090
  },
  "m80_in_porano": {
   "key": "[\"File:Amaro porano jaha chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 240, 0, 0, \"v3\"]",
   "title": "File:Amaro porano jaha chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
   "page": "https://commons.wikimedia.org/wiki/File:Amaro_porano_jaha_chay_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
   "d": 240,
-  "size": 2937619
+  "size": 2937346
  },
  "m80_in_jibono": {
   "key": "[\"File:Jibono moroner simana charaye (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 174, 0, 0, \"v3\"]",
@@ -180,6 +194,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Jibono_moroner_simana_charaye_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
   "d": 173.2,
   "size": 2118705
+ },
+ "m80_in_hridoy": {
+  "key": "[\"File:Hridoy amar prokash holo (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 195, 0, 0, \"v3\"]",
+  "title": "File:Hridoy amar prokash holo (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hridoy_amar_prokash_holo_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 194.2,
+  "size": 2373099
  },
  "m80_jp_kimigayo": {
   "key": "[\"File:Kimigayo and Kimigayo March 1909.opus\", 0, 202, 1, 0, \"v3\"]",
@@ -195,40 +216,61 @@
   "d": 108.6,
   "size": 1327284
  },
+ "m80_kr_jindo": {
+  "key": "[\"File:Jindo Arirang.wav\", 0, 93, 0, 0, \"v3\"]",
+  "title": "File:Jindo Arirang.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Jindo_Arirang.wav",
+  "d": 92.2,
+  "size": 1129524
+ },
  "m80_kr_gangwon": {
   "key": "[\"File:Gangwondo Arirang.wav\", 0, 72, 0, 0, \"v3\"]",
   "title": "File:Gangwondo Arirang.wav",
   "page": "https://commons.wikimedia.org/wiki/File:Gangwondo_Arirang.wav",
   "d": 72,
-  "size": 885268
+  "size": 884147
  },
  "m80_kr_old": {
   "key": "[\"File:Old Arirang.wav\", 0, 88, 0, 0, \"v3\"]",
   "title": "File:Old Arirang.wav",
   "page": "https://commons.wikimedia.org/wiki/File:Old_Arirang.wav",
   "d": 87.4,
-  "size": 1073492
+  "size": 1073707
+ },
+ "m80_kr_doraji": {
+  "key": "[\"File:Doraji Taryeong.wav\", 0, 102, 0, 0, \"v3\"]",
+  "title": "File:Doraji Taryeong.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Doraji_Taryeong.wav",
+  "d": 101.5,
+  "size": 1245579
  },
  "m80_kr_ganggang": {
   "key": "[\"File:Ganggangsullae.wav\", 0, 73, 0, 0, \"v3\"]",
   "title": "File:Ganggangsullae.wav",
   "page": "https://commons.wikimedia.org/wiki/File:Ganggangsullae.wav",
   "d": 72.3,
-  "size": 886512
+  "size": 885123
  },
  "m80_kr_dongdaemun": {
   "key": "[\"File:Dongdaemun nori.wav\", 0, 87, 0, 0, \"v3\"]",
   "title": "File:Dongdaemun nori.wav",
   "page": "https://commons.wikimedia.org/wiki/File:Dongdaemun_nori.wav",
   "d": 86.8,
-  "size": 1054196
+  "size": 1053906
+ },
+ "m80_kr_gunbam": {
+  "key": "[\"File:Gunbam Taryeong.wav\", 0, 61, 0, 0, \"v3\"]",
+  "title": "File:Gunbam Taryeong.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Gunbam_Taryeong.wav",
+  "d": 60.3,
+  "size": 741327
  },
  "m80_kr_baen": {
   "key": "[\"File:Baennorae.wav\", 0, 131, 0, 0, \"v3\"]",
   "title": "File:Baennorae.wav",
   "page": "https://commons.wikimedia.org/wiki/File:Baennorae.wav",
   "d": 130.7,
-  "size": 1595249
+  "size": 1592970
  },
  "m80_ru_toska": {
   "key": "[\"File:\\u0412\\u0430\\u043b\\u044c\\u0441 \\\"\\u0422\\u043e\\u0441\\u043a\\u0430\\\" (\\\"\\u041d\\u0430 \\u043c\\u0443\\u0440\\u043e\\u043c\\u0441\\u043a\\u043e\\u0439 \\u0434\\u043e\\u0440\\u043e\\u0436\\u043a\\u0435\\\"), \\u041e\\u0440\\u043a\\u0435\\u0441\\u0442\\u0440 \\\"\\u0417\\u043e\\u043d\\u043e\\u0444\\u043e\\u043d\\\", 1908.ogg\", 0, 160, 1, 0, \"v3\"]",
@@ -236,6 +278,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D0%BB%D1%8C%D1%81_%22%D0%A2%D0%BE%D1%81%D0%BA%D0%B0%22_(%22%D0%9D%D0%B0_%D0%BC%D1%83%D1%80%D0%BE%D0%BC%D1%81%D0%BA%D0%BE%D0%B9_%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BA%D0%B5%22),_%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80_%22%D0%97%D0%BE%D0%BD%D0%BE%D1%84%D0%BE%D0%BD%22,_1908.ogg",
   "d": 159.0,
   "size": 1307099
+ },
+ "m80_ru_vorot": {
+  "key": "[\"File:Kak u nashix u vorot.ogg\", 0, 121, 0, 0, \"v3\"]",
+  "title": "File:Kak u nashix u vorot.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kak_u_nashix_u_vorot.ogg",
+  "d": 120.9,
+  "size": 1480672
  },
  "m80_se_bakmes": {
   "key": "[\"File:Bakmes (J\\u00e4mtland) Hambo - SMV - 78F 0356.wav\", 0, 146, 1, 0, \"v3\"]",
@@ -451,22 +500,22 @@
   "key": "[\"File:Busy-bee-d47-3259.ogg\", 0, 165, 1, 0, \"v3\"]",
   "title": "File:Busy-bee-d47-3259.ogg",
   "page": "https://commons.wikimedia.org/wiki/File:Busy-bee-d47-3259.ogg",
-  "d": 164.5,
-  "size": 1364938
+  "d": 164.6,
+  "size": 1355254
  },
  "m80_us_boston": {
   "key": "[\"File:Busy-bee-d47-87.ogg\", 0, 175, 1, 0, \"v3\"]",
   "title": "File:Busy-bee-d47-87.ogg",
   "page": "https://commons.wikimedia.org/wiki/File:Busy-bee-d47-87.ogg",
-  "d": 174.6,
-  "size": 1443263
+  "d": 174.7,
+  "size": 1437267
  },
  "m80_us_threeoclock": {
   "key": "[\"File:Vocalion-b14287-8401.ogg\", 0, 185, 1, 0, \"v3\"]",
   "title": "File:Vocalion-b14287-8401.ogg",
   "page": "https://commons.wikimedia.org/wiki/File:Vocalion-b14287-8401.ogg",
   "d": 184.0,
-  "size": 1513858
+  "size": 1512788
  },
  "m80_us_charleston": {
   "key": "[\"File:Arthur Gibbs and His Gang - Charleston.mp3\", 0, 240, 1, 0, \"v3\"]",
@@ -487,7 +536,7 @@
   "title": "File:US Army Jazz Ambassadors Sweet Georgia Brown.ogg",
   "page": "https://commons.wikimedia.org/wiki/File:US_Army_Jazz_Ambassadors_Sweet_Georgia_Brown.opus",
   "d": 240,
-  "size": 2966667
+  "size": 2967287
  },
  "m80_us_crows": {
   "key": "[\"File:Crows Nest - Dimensions in Blue - United States Air Force Band of the West.mp3\", 0, 208, 0, 0, \"v3\"]",
@@ -552,6 +601,13 @@
   "d": 146.2,
   "size": 1203747
  },
+ "m80_it_luna": {
+  "key": "[\"File:ICBSA Anonimo - La luna chiena.ogg\", 0, 176, 1, 0, \"v3\"]",
+  "title": "File:ICBSA Anonimo - La luna chiena.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:ICBSA_Anonimo_-_La_luna_chiena.ogg",
+  "d": 175.9,
+  "size": 1447481
+ },
  "m80_it_marenara": {
   "key": "[\"File:ICBSA Donizetti - Canzona marenara.ogg\", 0, 192, 1, 0, \"v3\"]",
   "title": "File:ICBSA Donizetti - Canzona marenara.ogg",
@@ -573,6 +629,13 @@
   "d": 142.2,
   "size": 1173847
  },
+ "m80_uk_naughty": {
+  "key": "[\"File:Hold your hand out, naughty boy.mp3\", 0, 240, 1, 0, \"v3\"]",
+  "title": "File:Hold your hand out, naughty boy.mp3",
+  "page": "https://commons.wikimedia.org/wiki/File:Hold_your_hand_out,_naughty_boy.mp3",
+  "d": 240,
+  "size": 1975694
+ },
  "m80_uk_hello": {
   "key": "[\"File:Hello! Hello! Who's Your Lady Friend? - Stanley Kirkby.flac\", 0, 177, 1, 0, \"v3\"]",
   "title": "File:Hello! Hello! Who's Your Lady Friend? - Stanley Kirkby.flac",
@@ -593,6 +656,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Alexander_Bragin_-_On_the_Hills_of_Manchuria_-_1911.ogg",
   "d": 148.9,
   "size": 1228608
+ },
+ "m80_ru_kolokolchiki": {
+  "key": "[\"File:Steinberg Kolokolciki-Bubenciki Dulkevitch (1914).ogg\", 0, 190, 1, 0, \"v3\"]",
+  "title": "File:Steinberg Kolokolciki-Bubenciki Dulkevitch (1914).ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Steinberg_Kolokolciki-Bubenciki_Dulkevitch_(1914).ogg",
+  "d": 189.0,
+  "size": 1553137
  },
  "m80_se_rolf1": {
   "key": "[\"File:Ett bra medel mot kalla f\\u00f6tter - SMV - 78F 0569A.wav\", 0, 128, 1, 0, \"v3\"]",
