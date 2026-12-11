@@ -49,7 +49,7 @@ function refEngine80(hp,y,baseE){const key=hp+'|'+y+'|'+(baseE?baseE.id:'');if(R
 let REF_OFF=0;        // >0 — считать по мировому ряду (тяжёлые грузовики, типовая мощность мира)
 function refWorld(fn){REF_OFF++;try{return fn();}finally{REF_OFF--;}}
 {const f0=rivalCar;rivalCar=function(kind,y,c){const base=f0(kind,y);if(REF_OFF>0)return base;const cc=refLand(c),row=refPick80(kind,y,cc,typeof G!=='undefined'?G:null);if(!row)return base;
-    const d={...base[2]};if(row.hp>0){const e=refEngine80(row.hp,Math.max(row.y,Math.min(y,row.y+4)),byId(ENGINES,d.e));if(e)d.e=e;d.rhp=row.hp;}
+    const d={...base[2]};if(row.hp>0){const be=byId(ENGINES,d.e),e=refEngine80(row.hp,Math.max(row.y,Math.min(y,row.y+4)),be);if(e)d.e=e;d.rhp=Math.min(row.hp,refMaxHp80(y,!!(be&&be.moto)));}
     const rb=refBody80(kind,cc,y,row);if(rb)d.b=rb;
     if(row.d)Object.assign(d,row.d);   // строка может прямо назвать узлы (кузов, раму)
     return [row.y,row.n,d,row];};}
@@ -73,6 +73,10 @@ function refBody80(kind,c,y,row){
 const REF_TRUCK_PAY=2;
 {const f0=rivalRef;rivalRef=function(md,y){const b=md&&byId(BODIES,md.b);if(b&&b.truck&&!isVanBody(b)&&bodyKind(b)==='truck'&&(b.pay||1)>REF_TRUCK_PAY)return refWorld(()=>f0(md,y));return f0(md,y);};}
 if(typeof truckRef==='function'){const f0=truckRef;truckRef=function(u,y,c){const U=TRUCK_USE[u],heavy=U&&!U.kind&&(u==='bulk'||(u==='haul'&&y>=1920));return heavy?refWorld(()=>f0(u,y)):refWith(c,()=>f0(u,y));};}   // c — страна рынка: эталон перевозки — её грузовик
+// Потолок: эталон не сильнее самого мощного мотора каталога, доступного в этом году. Настоящие флагманы бывали сильнее всего, что
+// есть в игре (Mercedes с компрессором — 140 и 200 сил в 1929 году при лучшем моторе каталога в 90): такой эталон игрок не догнал бы ничем.
+const REF_MAXHP=new Map();
+function refMaxHp80(y,moto){const k=y+'|'+(moto?1:0);if(REF_MAXHP.has(k))return REF_MAXHP.get(k);let v=1;for(const e of ENGINES){if(e.own||!!e.moto!==moto||e.heavy||(e.y||1895)>y)continue;if(e.hp>v)v=e.hp;}REF_MAXHP.set(k,v);return v;}
 function refHpOf(ref){const m=ref&&ref.md?ref.md:ref;if(!m)return 1;if(m.rhp>0)return m.rhp;const e=byId(ENGINES,m.e);return e?e.hp:1;}
 // что стоит на эталоне — считает для своей страны
 {const f0=classCompare;classCompare=function(md,s,c){const a=arguments;return refWith(c||(s&&s.country),()=>f0.apply(this,a));};}

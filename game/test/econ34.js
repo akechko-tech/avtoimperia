@@ -40,10 +40,11 @@ const mk=(kind,y,extra)=>Object.assign({...rivalDesign(kind,y),id:500,name:'X',p
 // ---------- 3. прогноз «после всех расходов» — итог следующего месяца (±10%, без склада) ----------
 function stuttgart(){seed(13);newGame('custom','de','Моторные мастерские','hist');G.pending=[];G.y=1929;G.m=0;G.cash=2e8;G.lines={car:1,moto:1};G.rep=70;G.ad=20000;
   G.models=[];['people','middle','lux','sport','truck','van','moto','moside'].forEach((k,i)=>{const d=autoDesign(k,G);const m={...d,id:100+i,name:k,paint:'#8a1c1c',plan:'auto',status:'prod',launched:mi(G)-30,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,vol:200};m.price=Math.round(refPrice(m,G)/10)*10;G.models.push(m);});
+  G.lossOk={};G.models.forEach(m=>['de','fr','uk','us','it'].forEach(c=>{G.lossOk[m.id+':'+c]=1;}));   /* 0.80: «всё равно продавать» — решение игрока по всем странам: с эталонами по странам «цена равного спроса» немецкой народной машины вышла ниже стоимости деталей, а в убыток на деталях автоплан с 0.80 не возит; проверка — о прогнозе, а не об этом правиле */
   G.cap=16000;G.plantVal=16000*capUnitCost(G)*0.6;G.staffAuto=true;G.workers=20000;
   G.dealers={de:2600,fr:700,uk:600,us:900,it:250};G.dcap={de:3.5,fr:3.5,uk:3.5,us:3.5,it:3.5};G.imp={fr:4,uk:4,us:4,it:4};G.impSince={fr:mi(G)-200,uk:mi(G)-200,us:mi(G)-200,it:mi(G)-200};
   const nm={fr:'Mors',uk:'Lanchester',us:'Mercer',it:'Itala'};G.hold=Object.keys(nm).map(c=>{const i=(COMPS[c]||[]).findIndex(cp=>cp.n===nm[c]);return {c,i,n:nm[c],nm:nm[c],mode:'int',st:1,t:mi(G)-60,sh0:{},paid:1,pay:'cash',mood:65};}).filter(h=>h.i>=0);}
-{stuttgart();for(let k=0;k<3;k++){G.pending=[];step();}let worst=0,n=0;const L=[];
+{stuttgart();for(let k=0;k<5;k++){G.pending=[];step();}let worst=0,n=0;const L=[];   /* 0.80: разгон пять месяцев вместо трёх — спрос на немецкие машины с эталонами по странам выше, завод догоняет его дольше */
   for(let k=0;k<4&&!G.over;k++){const md=G.models[0],A=fcAfter(G,priceFc(md,G,md.price)),st0=G.models.map(m=>m.stock);G.pending=[];step();
     let adj=0;G.models.forEach((m,i)=>{adj+=(m.stock-st0[i])*unitCost({...m,vol:Math.max(1,m.lastMade||1)},G);});const act=G.last.profit+adj,e=A.after/act-1;worst=Math.max(worst,Math.abs(e));n++;L.push(Math.round(e*1000)/10+'%');}
   ok(n===4&&worst<0.1,'штутгартская партия («Историк», 1929, 8 моделей, 4 страны, салоны ×3,5): прогноз после всех расходов против итога месяца без склада — '+L.join(', '));

@@ -24,7 +24,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   s.cash=5e8;const A=netPlanAll(s,'opt');CK(A.every(p=>dealerMax(s,p.c)>0&&p.opt.add>0),'«по всем рынкам»: только страны, где сеть можно нанимать ('+A.map(p=>p.c+'+'+p.opt.add).join(',')+')');
   const s2={models:[],dealers:{us:5},country:'us',cash:1e6};CK(netQuickHTML(s2,'us')==='','без моделей в выпуске полосы нет');}
 /* ---------- цены всех моделей двумя кнопками ---------- */
-{seed(12);BOTS_OFF=true;newGame('custom','us','','normal','Т',{y0:1924});run(10);const s=G;s.models.forEach(m=>{if(m.status==='dev'){m.status='prod';m.launched=mi(s)-3;}});run(3);
+{seed(12);BOTS_OFF=true;newGame('ford','us','Тест','normal','Т');run(10);const s=G;s.models.forEach(m=>{if(m.status==='dev'){m.status='prod';m.launched=mi(s)-3;}});run(3);   /* 0.80: партия, где машина продаётся (у «своего героя» 1924 года первая модель стоит вдвое дороже класса и не продаётся вовсе — кнопке нечего менять; сам старт — в списке баланса блока 5) */
   const act=()=>s.models.filter(m=>m.status==='prod');CK(act().length>=1,'есть модели в выпуске');
   act().forEach(m=>{m.price=Math.round(m.price*1.5/10)*10;});BFC.clear();BP_CACHE.clear();const p0=act().map(m=>m.price);
   const Q=priceAllApply(s,'profit');CK(Q&&Q.a.after>=Q.b.after-1&&Q.n>=1,'«Максимальная прибыль»: после всех расходов '+Math.round(Q.b.after)+' → '+Math.round(Q.a.after)+', изменено '+Q.n);
