@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=John Philip Sousa's 1908 march "The Fairest of the Fair" as performed by the United States Marine Band. Track 66 from the band's 2018 album entitled ''The Complete Marches of John Philip Sousa: Vol. 4 (1899-1916)''. Conductor: Lieutenant Colonel Jason K. Fettig}}
+|date=2018-01-01
+|source=https://www.marineband.marines.mil/Audio-Resources/The-Complete-Marches-of-John-Philip-Sousa/The-Fairest-of-the-Fair-March/
+|author=Performance/Recording: United States Marine Band; Composition: {{Creator:John Philip Sousa}}
+|permission=
+|other versions=[[:File:Sousa's "The Fairest of the Fair" - United States Marine Band (2018).mp3]] (mp3 original, higher quality)
+}}
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|1932}}
+;Performance/Recording{{PD-USGov-Military-Marines}}
+
+[[Category:Compositions by John Philip Sousa]]
+[[Category:The Complete Marches of John Philip Sousa: Vol. 4 (1899-1916)]]

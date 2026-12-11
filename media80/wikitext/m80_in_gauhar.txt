@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=[[:en:Thumri|Thumari]] by [[:en:Gauhar Jaan|Gauhar Jaan]] (1873–1930), Indian singer, recorded in 1905}}
+|date=1905
+|source=personal collection
+|author=Gauhar Jaan
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-India}}{{PD-old-70}}
+
+[[Category:Audio files of Hindustani music]]
+[[Category:Songs of India]]
+[[Category:Audio files of female vocalists]]
+[[Category:Gauhar Jaan]]

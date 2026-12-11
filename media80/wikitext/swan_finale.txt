@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Swan Lake, Op. 20, Act 4: No. 29, Finale}}
+|date=1938
+|source=https://archive.org/details/Columbia_Masterworks_MM-349/%5B1938%5D+Tchaikovsky%2C+Antal+Dorati%2C+LPO+-+The+Swan+Lake+Excerpts+%5BColumbia+Masterworks+MM-349%5D/%5BH1%5D+Tchaikovsky%2C+Dorati%2C+LPO+-+Finale+(Final+Scene).flac
+|author=Pyotr Ilyich Tchaikovsky; Antal Dorati; London Philharmonic Orchestra
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-EU-audio}}
+
+[[Category:Classical musicians from Russia]]
+[[Category:Audio files of Swan Lake]]

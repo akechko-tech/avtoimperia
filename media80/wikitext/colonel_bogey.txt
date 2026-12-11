@@ -1,0 +1,24 @@
+=={{int:filedesc}}==
+{{Musical work
+|composer= [[:w:Frederick Joseph Ricketts|Frederick Joseph Ricketts]]
+|lyrics_writer=
+|title="Colonel Bogey March"
+|performer=United States Navy Band
+|Description    ={{en|1=[[:w:Colonel Bogey March|"Colonel Bogey March"]], performed by the United States Navy Band.}}
+|composition_date=1914
+|performance_date=1992
+|notes=
+|references=
+|Source         = https://web.archive.org/web/20030827163410/http://www.navyband.navy.mil:80/anthems/Honors%20Music/Marches/Colonel%20Bogey.MP3
+|permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+;Performance
+{{PD-USGov-Military-Navy}}
+;Composition
+{{PD/1923|1945}}
+
+[[Category:Audio files of music]]
+[[Category:Colonel Bogey March]]

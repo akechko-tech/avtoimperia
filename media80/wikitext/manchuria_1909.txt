@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=На сопкахъ Манчжурiи
+вальсъ Шатрова
+Орк. 1-ой Гренад. Артиллер. бриг.
+подъ упр. В.Ф.Беккера.
+МОСКВА
+X-60223}}
+|date=1909
+|source=http://www.russian-records.com/details.php?image_id=7047&l=russian
+|author={{unknown|author}}
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+;Performance
+{{PD-US-record-expired}}
+{{PD-RusEmpire}}
+;Composition
+{{PD-RusEmpire}}
+
+[[Category:On the Hills of Manchuria]]

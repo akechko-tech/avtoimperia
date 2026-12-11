@@ -1,0 +1,20 @@
+<!--This file was moved here using FileImporter from https://en.wikipedia.org/wiki/File:%22Imperial_Edward%22_(1902)_by_John_Philip_Sousa,_performed_by_the_U.S._Marine_Band_directed_by_Col._Jason_K._Fettig.ogg-->
+== {{int:filedesc}} ==
+{{Musical work
+|title={{title|en=Imperial Edward}}
+|composer = {{Creator:John Philip Sousa}}
+|source=https://www.marineband.marines.mil/Audio-Resources/The-Complete-Marches-of-John-Philip-Sousa/Imperial-Edward-March/
+|performer = U.S. Marine Band directed by Col. Jason K. Fettig
+|composition_date = 1902
+|other_versions = [[:File:Sousa's "Imperial Edward" - United States Marine Band (2018).mp3]] (mp3 original, higher quality)
+}}
+
+== {{int:license-header}} ==
+Recording:
+{{PD-USGov-Military-Marines}}
+
+Musical composition:
+{{PD-US-expired}}
+
+[[Category:Compositions by John Philip Sousa]]
+[[Category:The Complete Marches of John Philip Sousa: Vol. 4 (1899-1916)]]

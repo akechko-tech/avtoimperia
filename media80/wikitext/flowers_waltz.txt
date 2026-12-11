@@ -1,0 +1,117 @@
+=={{int:filedesc}}==
+
+{{Musical_work
+ | composer = {{Creator:Pyotr Ilyich Tchaikovsky}} | composition_date = 
+ | description = Label: Decca Records
+
+Cat. no.: K 1144
+
+Order number: AR 9080
+
+Matrix/StamperID: AR 9080-2
+
+1st release date: September 1945
+
+1st recording date: 18 January 1945
+
+Place of recording: [[Wikipedia:Kingsway Hall|Kingsway Hall]], London (United Kingdom) (printed on record)
+
+Author(s)/Composer(s): [[Wikipedia:Pyotr Ilyich Tchaikovsky|Pyotr Ilyich Tchaikovsky]] (1840-1893)
+
+Lyricist(s): none
+
+Music arranger(s): none
+
+Conductor: [[Wikipedia:Stanford Robinson|Stanford Robinson]] (1904-1984)
+
+Performer(s): [[Wikipedia:National Symphony Orchestra of London|National Symphony Orchestra of London]]
+
+Vocal range: instrumental
+
+Title/Work: [[Wikipedia:The Nutcracker|Casse-Noisette]] Suite, Op. 71 (&#34;Nutcracker-Suite&#34;)
+
+Content: Valse des fleurs (Waltz of the flowers)
+
+Genre(s): Ballet music
+
+Comments: ELP
+ | image = 
+ | lyrics_writer =  | notes = 
+ | other_fields = 
+ | other_versions = 
+ | performance_date = 1945
+ | performer =  | permission = {{Pdproject}} {{PD-old-70}}
+ | record_ID = 
+ | references = 
+ | source = {{Pdproject/source_url|Decca-k1144-ar9080}}
+ | title = 
+}}
+
+{{Uploaded with GWToolset
+ | gwtoolset-title = PDP-CH - National Symphony Orchestra of London - Stanford Robinson, conductor - The Nutcracker Suite, Op. 71 - Waltz of the Flowers - Tchaikovsky - Decca-k1144-ar9080
+ | gwtoolset-url-to-the-media-file = http://pool.publicdomainproject.org/audio/flac/genres/dance_music/ballet/national_symphony_orchestra/decca-k1144-ar9080.flac
+}}
+
+
+
+<!-- <metadata_mapped_json>{"composer":"{{Creator:Pyotr Ilyich Tchaikovsky}}","composition_date":null,"description":"Label: Decca Records\n\nCat. no.: K 1144\n\nOrder number: AR 9080\n\nMatrix\/StamperID: AR 9080-2\n\n1st release date: September 1945\n\n1st recording date: 18 January 1945\n\nPlace of recording: [[Wikipedia:Kingsway Hall|Kingsway Hall]], London (United Kingdom) (printed on record)\n\nAuthor(s)\/Composer(s): [[Wikipedia:Pyotr Ilyich Tchaikovsky|Pyotr Ilyich Tchaikovsky]] (1840-1893)\n\nLyricist(s): none\n\nMusic arranger(s): none\n\nConductor: [[Wikipedia:Stanford Robinson|Stanford Robinson]] (1904-1984)\n\nPerformer(s): [[Wikipedia:National Symphony Orchestra of London|National Symphony Orchestra of London]]\n\nVocal range: instrumental\n\nTitle\/Work: [[Wikipedia:The Nutcracker|Casse-Noisette]] Suite, Op. 71 (&#34;Nutcracker-Suite&#34;)\n\nContent: Valse des fleurs (Waltz of the flowers)\n\nGenre(s): Ballet music\n\nComments: ELP","image":null,"lyrics_writer":null,"notes":null,"other_fields":null,"other_versions":null,"performance_date":"1945","performer":null,"permission":"{{Pdproject}} {{PD-old-70}}","record_ID":null,"references":null,"source":"{{Pdproject\/source_url|Decca-k1144-ar9080}}","title":null,"gwtoolset-title":"PDP-CH - National Symphony Orchestra of London - Stanford Robinson, conductor - The Nutcracker Suite, Op. 71 - Waltz of the Flowers - Tchaikovsky - Decca-k1144-ar9080","gwtoolset-url-to-the-media-file":"http:\/\/pool.publicdomainproject.org\/audio\/flac\/genres\/dance_music\/ballet\/national_symphony_orchestra\/decca-k1144-ar9080.flac"}</metadata_mapped_json> -->
+
+<!-- <metadata_raw>
+&lt;record&gt;
+
+&lt;description&gt;
+
+Label: Decca Records
+
+Cat. no.: K 1144
+
+Order number: AR 9080
+
+Matrix/StamperID: AR 9080-2
+
+1st release date: September 1945
+
+1st recording date: 18 January 1945
+
+Place of recording: [[Wikipedia:Kingsway Hall|Kingsway Hall]], London (United Kingdom) (printed on record)
+
+Author(s)/Composer(s): [[Wikipedia:Pyotr Ilyich Tchaikovsky|Pyotr Ilyich Tchaikovsky]] (1840-1893)
+
+Lyricist(s): none
+
+Music arranger(s): none
+
+Conductor: [[Wikipedia:Stanford Robinson|Stanford Robinson]] (1904-1984)
+
+Performer(s): [[Wikipedia:National Symphony Orchestra of London|National Symphony Orchestra of London]]
+
+Vocal range: instrumental
+
+Title/Work: [[Wikipedia:The Nutcracker|Casse-Noisette]] Suite, Op. 71 (&quot;Nutcracker-Suite&quot;)
+
+Content: Valse des fleurs (Waltz of the flowers)
+
+Genre(s): Ballet music
+
+Comments: ELP
+
+&lt;/description&gt;
+
+
+&lt;date&gt;1945&lt;/date&gt;
+
+&lt;source&gt;{{Pdproject/source_url|Decca-k1144-ar9080}}&lt;/source&gt;
+
+&lt;author&gt;{{Creator:Pyotr Ilyich Tchaikovsky}}&lt;/author&gt;
+
+&lt;permission&gt;{{Pdproject}} {{PD-old-70}}&lt;/permission&gt;
+
+&lt;url&gt;http://pool.publicdomainproject.org/audio/flac/genres/dance_music/ballet/national_symphony_orchestra/decca-k1144-ar9080.flac&lt;/url&gt;
+
+&lt;title&gt;PDP-CH - National Symphony Orchestra of London - Stanford Robinson, conductor - The Nutcracker Suite, Op. 71 - Waltz of the Flowers - Tchaikovsky - Decca-k1144-ar9080&lt;/title&gt;
+
+&lt;/record&gt;
+</metadata_raw> -->
+
+
+[[Category:The Nutcracker (Robinson, 1945)]]

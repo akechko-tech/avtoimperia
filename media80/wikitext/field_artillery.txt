@@ -1,0 +1,26 @@
+=={{int:filedesc}}==
+{{Musical work
+|composer=John Philip Sousa
+|lyrics_writer=
+|performer=United States Marine Band
+|title="The United States Field Artillery"
+|description={{en|John Philip Sousa's march "The United States Field Artillery", performed by the United States Marine Band at the Center for the Arts Concert Hall at George Mason University.}}
+|composition_date=1917
+|performance_date=2004-01-18
+|notes=
+|references=
+|source=http://marineband.usmc.mil/audio_resources/web_exclusives/index.htm
+|permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+;Composition
+{{PD-US-1923}}
+;Performance
+{{PD-USGov-Military-Marines}}
+
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Audio files of music by John Philip Sousa]]
+[[Category:The Army Goes Rolling Along]]
+[[Category:January 2004 in Virginia]]

@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description={{fr|1=Concert de l'Orchestre Métropolitain de Rennes le dimanche 28 Octobre 2018 dans l'orangerie du château des Pères à Piré-sur-Seiche   Concert organisé par le château et le groupe LEGENDRE intitulé « Révisons nos classiques »  Le Château des Pères vous propose de réviser vos classiques avec l’Orchestre Métropolitain de Rennes. Moment de musicalité pour cette inauguration.}}
+|date=2018-10-28
+|source={{From YouTube|1=DKn2WcgTOo4|2=https://www.youtube.com/watch?v=DKn2WcgTOo4}}
+|author=Orchestre Métropolitain de Rennes
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{YouTube CC-BY}}
+
+[[Category:Johann Strauss]]
+[[Category:Tritsch-Tratsch-Polka]]

@@ -1,0 +1,35 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = [[w:Spencer Williams|Spencer Williams]]
+ |lyrics_writer    = [[w:Roger A. Graham|Roger A. Graham]]
+ |performer        = [[w: Marion Harris| Marion Harris]]
+ |title            = I Ain't Got Nobody
+ |description      = {{en|"''[[w:I Ain't Got Nobody|I Ain't Got Nobody]]''" (sometimes referred to as "''I'm So Sad and Lonely''" or "''I Ain't Got Nobody Much''") is a popular song copyrighted in 1915. Roger A. Graham (1885–1938) wrote the lyrics, Spencer Williams composed it and Roger Graham Music Publishing published it. It was first recorded by Marion Harris, and became a perennial standard, recorded many times over following generations, in styles ranging from pop to jazz to country music.}}
+ |composition_date = 1921
+ |performance_date = 1921
+ |notes={{en|1=Digitized at 78 revolutions per minute. Four stylii were used to transfer this record. They are 3.8mil truncated conical, 2.3mil truncated conical, 2.8mil truncated conical, 3.3mil truncated conical. These were recorded flat and then also equalized with Turnover: 500.0.}}
+ |record_ID        ='''Matrix number''': 79134
+'''Catalog number''': A3371
+ |image            = I Ain't Got Nobody Marion Harris.png
+ |references       =
+ |source           = {{Internet Archive link|78_i-aint-got-nobody_marion-harris-warfield_gbia0315230a}}
+ |permission       =
+ |other_versions   =
+ |other_fields     = {{Information field |name=B-Side |value=''[https://archive.org/details/78_where-is-my-daddy-now-blues_marion-harris-motzan-and-olman_gbia0315230b Where is my Daddy Now Blues]''}}
+{{Information field |name=Boxid |value=IA1608206}}
+{{Information field |name=Collection-catalog-number |value=GBIA0315230B}}
+{{Information field |name=Condition |value=Poor}}
+{{Information field |name=External-identifier |value=[https://archive.org/search?query=external-identifier%3A%22urn%3Amatrix_no%3A79451%22 uurn:matrix_no:79451]}}
+{{Information field |name=Genre |value=Popular Music}}
+{{Information field |name=Identifier |value=Identifier 78_where-is-my-daddy-now-blues_marion-harris-motzan-and-olman_gbia0315230b}}
+{{Information field |name=Location |value=USA}}
+{{Information field |name=Scanner |value=Internet Archive Python library 1.9.9}}
+{{Information field |name=Scanningcenter |value=George Blood, L.P.}}
+}}
+
+=={{int:license-header}}==
+
+{{Template:PD-US-record-expired}}
+
+[[Category:Spencer Williams I Ain't Got Nobody]]
+[[Category:Audio files of Marion Harris]]

@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=I've Been Floating Down the Old Green River, performed by Billy Murray (recorded March 11, 1915)}}
+|date=1915-03-11
+|source={{From YouTube|1=1SVEZsD4vJE|2=Billy Murray sings "Floating down the old green river." 1915}}
+|author=Bert Kalmar, music by Joe Cooper, sung by Billy Murray
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired}}
+
+[[Category:Music in 1915]]
+[[Category:Audio files of Billy Murray]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files of 1915]]

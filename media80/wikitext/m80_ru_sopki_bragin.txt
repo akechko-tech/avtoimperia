@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=На сопках Манджурии, вальс
+исп. А.М. Брагин
+артист имп. Мариинской оперы
+№ 10340}}
+|date=1911
+|source=http://www.russian-records.com/details.php?image_id=4367&l=russian
+|author={{unknown|author}}
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-RusEmpire}}
+
+[[Category:Alexander Bragin]]
+[[Category:On the Hills of Manchuria]]

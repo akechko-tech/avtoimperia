@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description=Download and print in PDF or MIDI free sheet music for Piano (Solo)
+|date=1909
+|source=[https://musescore.com/user/58480/scores/1950776 Paragon Rag - Scott Joplin - 1909 - MuseScore]
+|author=Scott Joplin, perf. by James Brigham
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD/1923|1917}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of piano music]]

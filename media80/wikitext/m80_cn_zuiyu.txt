@@ -1,0 +1,22 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=*Name of piece: 《醉漁唱晚》 Zuiyu Changwan [The Evening Song of the Drunken Fisherman]
+*Original source of score: 【天聞閣琴譜】 Tianwen Ge Qinpu (1876)
+*Instrument: Guqin (with nylon strings)
+*Musician: [[User:CharlieHuang|Charlie Huang]] (Charles R Tsua)
+*Recording location: Shaoyun Xuan, Birmingham, United Kingdom
+*Recording time: 6 Oct 2013
+
+}}
+|date=2013-10-06
+|source={{own}}
+|author=[[User:CharlieHuang|CharlieHuang]]
+|permission=
+|other_versions=https://www.youtube.com/watch?v=lkZNNKY8VEw
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{self|cc-by-sa-3.0}}
+
+[[Category:Guqin music]]

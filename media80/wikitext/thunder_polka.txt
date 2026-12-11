@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=[[Johann Strauss II]] (1825-1899) Thunder and Lightning Polka / Unter Donner und Blitz (Polka Schnell), Op.324 (1868)}}
+|date=April 26, 2019
+|source={{From YouTube|nd2wLV5GgK0|Johann Strauss II - Thunder and Lightning Polka, Op.324 {{!}} Free Music Sheet {{!}} 4K}}
+|author=Chiayi Symphony Orchestra
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+;Interpretation
+{{YouTube CC-BY|1= Paul Tien-Chi LIN: [https://www.youtube.com/watch?v=nd2wLV5GgK0 Johann Strauss II - Thunder and Lightning Polka, Op.324 {{!}} Free Music Sheet {{!}} 4K]}}
+; Polka
+{{PD-old-100-1923}}
+
+[[Category:Audio files of music by Johann Strauss II]]
+[[Category:Audio files of polka music]]

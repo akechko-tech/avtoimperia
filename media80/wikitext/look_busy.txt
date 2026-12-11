@@ -1,0 +1,25 @@
+== {{int:filedesc}} ==
+{{Information
+| description = {{en|1=Look Busy
+<br>Almost New Orleans-style; almost march. This is the faster embellished version of the piano solo "Breaktime".}}
+| date = 2007-01-01
+| author =  Kevin MacLeod
+| source = mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Look%20Busy.mp3
+<br>Info: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100172
+| permission = 
+https://creativecommons.org/licenses/by/3.0/
+| other fields = 
+{{Information field|name=Instruments|value=Piano, Bass, Kit, Clarinet, Tuba, Trumpet}}
+{{Information field|name=Feel|value=Bouncy, Bright, Uplifting}}
+{{Information field|name=Tempo|value=100 bpm}}
+{{Information field|name=Genre|value=Silent Film Score}}
+{{Information field|name=Length|value=1:47}}
+{{Information field|name=Instruments|value=Piano, Bass, Kit, Clarinet, Tuba, Trumpet}}
+{{Information field|name=ISRC|value=USUAN1100172}}}}
+
+== {{int:license-header}} ==
+{{CC-BY-3.0|1=Look Busy Kevin MacLeod (incompetech.com)}}
+
+
+[[Category:Music files uploaded by Fæ]]
+[[Category:Silent film score music from Incompetech]]

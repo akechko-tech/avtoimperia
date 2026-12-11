@@ -1,0 +1,23 @@
+{{Original|File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_(1917)_alternate_edit.ogg}}
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|1="Livery Stable Blues" by the Original Dixieland Jass Band, recorded on 26 February 1917. It was released on the Victor label on 7 March 1917, and was the first released jazz recording. 78RPM, transferred to .ogg from a .mp3 file from The Internet Archive.}}
+|Source=[https://archive.org/details/OriginalDixielandJassBand The Internet Archive]
+|Author=Original Dixieland Jass Band (performer); Ray Lopez, Alcide Nunez (composers)
+|Date=1917-02-26
+|Permission=
+|other_versions=
+*[[:File:Original Dixieland Jass Band - Livery Stable Blues (1917) with hiss reduction.ogg]] - reduced hiss.
+*[[:File:Original_Dixieland_Jass_Band_-_Livery_Stable_Blues_(1917)_alternate_edit.ogg]] - Final edit.
+}}
+
+== {{int:license-header}} ==
+===Composition copyright===
+{{PD-US}}
+
+===Recording copyright===
+{{PD-US-record-expired}}
+
+[[Category:Livery Stable Blues]]
+[[Category:Original Dixieland Jass Band]]
+[[Category:Audio files of jazz music]]

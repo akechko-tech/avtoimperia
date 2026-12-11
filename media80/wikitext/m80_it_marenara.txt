@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Musical work
+|composer = {{Creator:Gaetano Donizetti}}
+|lyrics_writer = {{Anonymous}}
+|performer = {{Creator:Domenico Fiorentino}}
+|title = ''Canzona marenara''
+|description = Recorded by La voce del padrone
+|composition_date = {{other date|?}}
+|performance_date = 1956
+|record_ID = IT-DDS0000062282001000
+|image = ICBSA Antologia della canzone napoletana, volume 3, lato B.jpg
+|source = {{Institution:ICBSA}}
+}}
+
+=={{int:license-header}}==
+{{cc-by-sa-4.0}}
+
+[[Category:Audio files from Istituto centrale per i beni sonori ed audiovisivi]]
+[[Category:Audio files of music by Gaetano Donizetti]]
+[[Category:Domenico Fiorentino]]
+[[Category:Uploaded with pattypan]]

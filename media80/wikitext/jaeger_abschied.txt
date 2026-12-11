@@ -1,0 +1,18 @@
+{{Information
+|Description    ={{de|1=Interpret: Cornet-Quartett-Berlin<br>
+Titel: Jäger's Abschied<br>
+Komponist: Carl Ignaz Franz Umlauf (1824-1902)<br>
+Aufnahmedatum: um 1905<br>
+Erstveröffentlichung: um 1905}}
+|Source         =[http://pool.publicdomainproject.org/index.php/Zonophone-x28011-10409u Public Domain Projekt]
+|Author         =[[User:Pdproject|Carl Flisch]]
+|Date           =2012-04-15
+|Permission     =
+|other_versions =
+}}
+{{Pdproject-wmde}}
+{{PD-old-70-1923}} 
+[[Category:Zonophone]]
+[[Category:1900s music]]
+[[Category:Swiss Foundation Public Domain]]
+[[Category:Karl J. F. Umlauf]]

@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Information
+|description=05-Glenn Miller--American Patrol
+|date={{Before|1944-12}}
+|source=[https://www.allmusic.com/album/stars-and-stripes-forever-vol-2-mw0000598804 ''Stars and Stripes Forever, Vol. 2''] CD rip
+|author=Glenn Miller
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+;Composition
+{{PD-old-auto|1909}}
+;Performance
+{{PD-old-auto|1944}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:Glenn Miller]]
+[[Category:Audio files of jazz music]]

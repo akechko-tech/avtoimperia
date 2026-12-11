@@ -1,0 +1,23 @@
+== {{int:filedesc}} ==
+{{Musical work
+|composer         =
+|lyrics_writer    =
+|performer        = {{Creator:Feodor Chaliapin}}
+|title            = {{pl|Ach ty, Wania!}}{{ru|Зх ты Baня!}}
+|description      =
+|composition_date =
+|performance_date = 
+|image            = Feodor Chaliapin - Ach ty, Wania! - ГOCT 5289-56 - 9703.jpg
+|record_ID        = Published by Soviet Ministry of Culture. ID: ГOCT 5289-56 (9703)
+|notes            = 
+|references       =
+|source           = [[:File:Record_Digitization_Studio.jpg|Digitized]] by [[user:Jarekt]]
+|permission       = 
+|other_versions   = Side A: [[:File:Feodor Chaliapin - Ej, Uchniem! - ГOCT 5289-56.ogg]]
+}}
+
+== {{int:license-header}} ==
+{{PD-old-auto|deathyear=1938}}{{PD-US-record}}
+
+[[Category:Audio files of Feodor Chaliapin]]
+[[Category:Propaganda of the Soviet Union]]

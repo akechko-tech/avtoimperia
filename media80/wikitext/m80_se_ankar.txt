@@ -1,0 +1,38 @@
+{{Musikverket-audio
+| title = Ankarvalsen
+| description = {{sv|1='''Medverkande''': Hilmer Borgeling (ack. Paul Godwins orkester)
+
+'''Matrisnummer''': 1389 BT III -- 1389½ BT III
+
+'''Samling''': Hilmer Borgelings skivsamling
+
+'''Anmärkning''': Två tagningar. Endast matrisnr 1389½ BT III utgiven enligt SMDB.}}
+| performance_date = 1931-01-26
+| performance_place = Berlin
+| performer = {{Q|Q5582456}}; {{Q|Q521738}}
+| composer = {{Q|Q6013037}}; Waldemar Dahlquist
+| record_label = {{Q|Q107621274}} (provskiva)
+| ID = 78F_1683A
+| source =
+
+[https://katalog.visarkiv.se/lib/views/rec/ShowRecord.aspx?id=1494097 78F_1683A]
+{{Visarkivet cooperation project}}
+| permission = {{Cc-zero-Musikverket|url=https://urn.kb.se/resolve?urn=urn:nbn:se:statensmusikverk-56467|date=2023-11-17}}
+| notes = {{sv|1='''Inspelningsformat''': Grammofonskiva 78 rpm, 25 cm
+
+'''Digitaliseringsdatum''': 2024-09-24
+
+'''Digitaliseringsformat''': Arkivfil: 96 kHz, 24 bit mono wave
+
+'''Digitaliserare''': Svenskt visarkiv / Enheten för ljud och rörlig bild
+
+'''Digitaliseringsutrustning''': OS: Windows 11 Enterprise 23H2. Ljudkort/ AD-Omvandlare: Lynx Hilo USB.<br />Grammofon: Technics SL-1000MKIIP, nålmikrofon: Stanton AT-VMN95SP. Förförstärkare Sentec EQ10 off/250/8000Hz. Programvara: Adobe Audition 2024
+
+'''Digitaliseringskommentar''': Grammofon: Technics SL-1000MKIIP, nålmikrofon: Shure M97/SS35C 2.8CT. Förförstärkare Sentec EQ10 off/200/8000Hz. Programvara: Adobe Audition 2024}}
+}}
+
+[[Category:Media contributed by the Swedish Performing Arts Agency: 2026-11]]
+[[Category:Paul Godwin]]
+[[Category:Sten Njurling]]
+[[Category:Uploaded with OpenRefine]]
+[[Category:Audio files of 1931]]

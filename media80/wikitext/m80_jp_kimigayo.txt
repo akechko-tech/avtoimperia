@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|Kimigayo and Kimigayo March}}
+|source     ={{url|https://www.youtube.com/watch?v=iTDbcSzQ7UY|君が代 , 君が代行進曲 (明治42年) 帝國海軍軍楽隊 { SPレコード }}}
+|author= Japan Naval military band 1909 (Music: Kozu Yoshimoto 1909)
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD-Japan}}
+{{PD-US}}
+{{LicenseReview}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:Audio files of 2024]]

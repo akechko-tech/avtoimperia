@@ -1,0 +1,21 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{de|Ausschnitt aus dem Triumphmarsch in Verdis Oper [[:de:Aida (Oper)|Aida]]. Zu hören sind die [[:de:Aida-Trompete|Aida-Trompeten]].}}
+|Source={{extracted from|Triumphal March from Aida.ogg}}
+|Date={{LangSwitch|de=Aufnahme|en=Recording}}: 2002 / {{LangSwitch|de=Oper|en=Opera}}: 1871
+|Author={{LangSwitch|de=Guiseppe Verdi, gespielt von der United States Marine Corps Band unter Chefdirigent Timothy Foley|en=Giuseppe Verdi, performed by the [[w:United States Marine Corps Band|United States Marine Corps Band]], Timothy Foley, Director}}
+
+{{LangSwitch|de=Bearbeitung (Ausschnitt):|en=editing (extract):}} Christoph Waghubinger ({{U|Lewenstein}})
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+{{PD-USGov-Military-Marines}}
+
+{{LangSwitch|de=Bearbeitung|en=Editing}}
+{{CC-zero}}
+
+[[Category:Audio files of Aida]]
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:Aida trumpets]]

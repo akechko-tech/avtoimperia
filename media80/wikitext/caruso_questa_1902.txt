@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Information
+|description=Aria from ''Rigoletto'' sung by Enrico Caruso, accompanied by Salvatore Cottone on piano.
+|date=1902-04-11
+|source={{From YouTube|1=wFb80eJaSjs}}
+|author=Giuseppe Verdi
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD-old-70-1923}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:Frederick William Gaisberg]]
+[[Category:Gramophone & Typewriter]]
+[[Category:Audio files of classical music by Enrico Caruso]]
+[[Category:Audio files of Rigoletto]]
+[[Category:Music in 1902]]

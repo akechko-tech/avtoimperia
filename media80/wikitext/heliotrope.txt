@@ -1,0 +1,28 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = {{creator|wikidata=Q718370}}{{creator|wikidata=Q191499}}
+ |lyrics_writer    =
+ |performer        = John Robson
+ |title            = "Heliotrope Bouquet"
+|description={{en|1=Louis Chauvin and Scott Joplin's "Heliotrope Bouquet" (1907), performed by John Robson ca. 2007.}}
+ |composition_date = {{circa|1907}}
+ |performance_date = {{circa|2007}}
+ |notes            =
+ |record_ID        =
+ |image            =
+ |references       =
+|source=https://imslp.org/wiki/Heliotrope_Bouquet_(Joplin,_Scott)
+ |permission       =
+ |other_versions   =
+}}
+
+=={{int:license-header}}==
+;Composition
+{{PD/1923|1917}}
+;Performance
+{{cc-by-sa-4.0}}
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of piano music]]
+[[Category:Audio files of bluegrass and old-time music]]
+[[Category:Heliotrope Bouquet]]
+[[Category:Audio files of music by Scott Joplin]]

@@ -1,0 +1,36 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=From the National Jukebox.
+
+Recording Repository
+Department of Special Collections, Davidson Library, University of California, Santa Barbara
+Rights Advisory
+Inclusion of the recording in the National Jukebox, courtesy of Sony Music Entertainment or EMI Music
+
+Recording Label
+Columbia
+Recording Catalog Number
+3745}}
+|date=1908-02-29
+|source=[https://www.loc.gov/item/jukebox-730044/ Library of Congress]
+|author=Recording: Albert Campbell
+
+Composition: Gus Edwards
+
+Lyrics: Will D. Cobb
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+Recording {{PD-old-auto-record-expired|country=US|deathyear=1947}} Composition {{PD-old-auto-expired|country=US|deathyear=1945}} Lyrics {{PD-old-auto-expired|country=US|deathyear=1930}}
+
+[[Category:School Days (Will D. Cobb and Gus Edwards song)]]
+[[Category:Audio files uploaded by SDudley]]
+[[Category:Audio files of 1908]]
+[[Category:Albert Campbell (singer)]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from New York (state)]]
+[[Category:Audio files from Columbia Records]]
+[[Category:1908-02-29]]

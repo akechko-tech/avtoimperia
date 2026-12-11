@@ -1,0 +1,41 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         =[[w:Ren Shields|Ren Shields]]
+ |lyrics_writer    =
+ |performer        =[[w:Arthur Collins (singer)|Arthur Collins]]
+ |title            = Steamboat Bill
+ |description      = {{en|"[[w:Steamboat Bill|Steamboat Bill]]" is a 1910 song with music by the vaudeville group The Leighton Brothers and lyrics by Ren Shields which became one of the first hit recordings in the United States through its 1911 recording by [[w:Arthur Collins (singer)|Arthur Collins]], and used as the music in the 1928 short film Steamboat Willie.}}
+ |composition_date =
+ |performance_date = 1911
+ |notes={{en|1=Baritone solo by; Orchestra Accompaniment.
+
+Digitized at 78 revolutions per minute. Four stylii were used to transfer this record. They are 3.8mil truncated conical, 2.3mil truncated conical, 2.8mil truncated conical, 3.3mil truncated conical.}}
+ |record_ID        ='''Matrix number''': 19280-1-35
+'''Catalog number''': A1005
+ |image            = Steamboat Bill - Arthur Collins (Label).png
+ |references       =
+ |source           ={{Internet Archive link|78_steamboat-bill_arthur-collins_gbia0340716b}}
+ |permission       =
+ |other_versions   =
+ |other_fields     = {{Information field |name=B-Side |value=''[https://archive.org/details/78_the-mississippi-dippy-dip_collins-and-harlan_gbia0340716a The Mississippi Dippy Dip]''}}
+{{Information field |name=Technical Notes |value=Acoustic}}
+{{Information field |name=Addeddate |value=2021-08-25 11:38:29}}
+{{Information field |name=Boxid |value=IA1202242}}
+{{Information field |name=Collection-catalog-number |value=GBIA0340716B}}
+{{Information field |name=Condition |value=Poor}}
+{{Information field |name=External-identifier |value=[https://archive.org/search.php?query=external-identifier%3A%22urn%3Amatrix_no%3A19280-1-35%22  urn:matrix_no:19280-1-35]}}
+{{Information field |name=Genre |value=Vocal}}
+{{Information field |name=Identifier |value=78_steamboat-bill_arthur-collins_gbia0340716b}}
+{{Information field |name=Location |value=USA}}
+{{Information field |name=Scanner |value=Internet Archive Python library 2.0.3}}
+{{Information field |name=Scanningcenter |value=George Blood, L.P.}}
+}}
+
+=={{int:license-header}}==
+{{PD-old-auto-record-expired|deathyear=1964}}
+
+[[Category:Arthur Collins (singer)]]
+[[Category:Steamboat Bill]]
+[[Category:Audio files of the United States]]
+[[Category:Audio files of 1911]]
+[[Category:Ren Shields]]

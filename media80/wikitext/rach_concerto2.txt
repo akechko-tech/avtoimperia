@@ -1,0 +1,24 @@
+=={{int:filedesc}}==
+{{Information
+|Description=Piano concerto no. 2 in c minor, op. 18 - i. moderato
+|Source=http://www.musopen.com
+|Date=
+|Author=Composer {{Creator:Sergei Rachmaninoff}}
+|Permission=See also: {{PermissionTicket|id=2008012110017088}}
+|other_versions=
+}}
+=={{int:license-header}}==
+Music: {{PD-RusEmpire}}
+Performance: {{PD-Author|MusOpen}}
+''Q: What restrictions are there for the music downloaded from this site, can I edit it? Share it? Use it for a film project? A: The music on this site is given a public domain license, therefore, there are technically no restrictions on what you do with it. We do ask, out of courtesy, two things. One, that you do not directly sell our recordings for profit, as a great amount of work has been donated to this project, and for the benefit of the public, not profit. Two, we ask that any commerical or derived works attribute Musopen somewhere, to give credit to this project. And for all the film students emailing, yes you may use it in your film, you can then sell the film, containing our music. It's in the public domain afterall. '' -- http://www.musopen.com/faq.html
+{{attribution}}
+Musopen has requested in-line attribution in any article this file is used in.
+
+==See also==
+[[File:Sergei Rachmaninoff - piano concerto no. 2 in c minor, op. 18 - ii. adagio sostenuto.ogg|left|→ 2nd movement]]
+
+[[Category:Piano concertos by Sergei Rachmaninoff|Concerto 2, 1]]
+[[Category:Compositions in C minor]]
+[[Category:Musopen]]
+[[Category:Audio files of classical music for piano]]
+[[Category:Audio files of music by Sergei Rachmaninoff]]

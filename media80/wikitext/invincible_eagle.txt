@@ -1,0 +1,16 @@
+{{Information
+|Description={{en|1=John Philip Sousa's "The Invincible Eagle", the interim march of the [[United States Space Force]], performed by the U.S. Army Band}}
+|Source=http://www.usarmyband.com/Audio/ceremonial_music_guide.html
+|Date=*Composition: 1901
+|Author=*Composition: [[:en:John Philip Sousa|John Philip Sousa]]
+*Performance: U.S. Army Band
+|Permission=;Composition
+{{PD-old-auto-expired|deathyear=1932}}
+;Performance
+{{PD-USGov-Army}}
+|other_versions=
+}}
+
+[[Category:Audio files of music by the United States Army Band]]
+[[Category:Audio files of music by John Philip Sousa]]
+[[Category:The Invincible Eagle]]

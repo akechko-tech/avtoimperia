@@ -1,0 +1,13 @@
+{{Information
+|Description={{en|[[:en:Franz von Suppé|Franz von Suppé]]'s overture to the opera ''[[:en:Leichte Kavallerie|Leichte Kavallerie]]'' (''Light Cavalry''), played by the United States Marine Band for the album ''Overtures, Volume Two''.}}
+|Source=''[http://www.marineband.usmc.mil/audio_resources/discography/overtures2.htm Overtures, Volume Two]''
+|Date=*Composition: 1866
+*Performance: 1993
+|Author=*Composition: Franz von Suppé
+*Performance: United States Marine Band
+|Permission=;Composition{{PD-old-100}}
+;Performance{{PD-USGov-Military-Marines}}
+|other_versions=
+}}
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:Audio files of music by Franz von Suppé]]

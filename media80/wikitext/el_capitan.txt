@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer = {{Creator:John Philip Sousa}}
+ |lyrics_writer = 
+ |performer = United States Marine Band
+ |title = "El Capitan"
+ |description = John Philip Sousa's "El Capitan" (1896) as performed by the United States Marine Band. Track 52 from the band's 2017 album ''The Complete Marches of John Philip Sousa: Vol. 3 (1889-1898)''. Conducted by Lieutenant Colonel Jason K. Fettig.
+ |composition_date = 1896
+ |performance_date = 2017
+ |notes = 
+ |record_ID = 
+ |image = 
+ |references = 
+ |source = https://www.marineband.marines.mil/Audio-Resources/The-Complete-Marches-of-John-Philip-Sousa/
+ |permission = 
+ |other_versions = [[:File:Sousa&#39;s &#34;El Capitan&#34; - United States Marine Band (2017).mp3]] (mp3 original, higher quality)
+}}
+
+=={{int:license-header}}==
+;Composition{{PD-old-auto-expired|1932}} 
+;Performance/Recording{{PD-USGov-Military-Marines}}
+
+[[Category:The Complete Marches of John Philip Sousa: Vol. 3 (1889-1898)]]
+
+[[Category:Uploaded with pattypan]]

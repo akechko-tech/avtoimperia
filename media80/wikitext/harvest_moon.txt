@@ -1,0 +1,31 @@
+{{Assessments|enwiki=3}}
+{{Information
+|Description="Shine On, Harvest Moon", by husband-and-wife songwriting team Jack Norworth and Nora Bayes was one of the big hits of the 1908 Ziegfield Follies, and remains well-known to this day. This recording from 1909 features two of the biggest stars of early-twentieth-century America, Ada Jones and Billy Murray.
+
+Produced by Edison Records, this is Edison Standard Record #10134.
+
+|Source=[http://cylinders.library.ucsb.edu/search.php?queryType=@attr%201=1016&query=Shine%20on%20Harvest%20moon&num=1&start=2&sortBy=&sortOrder=ia University of California Santa Barbara Cylinder Preservation and Digitization Project]. Unrestored file which they do not claim copyright on was used, then restored by myself
+|Date=1909
+|Author=Jack Norworth, Nora Bayes, Ada Jones, and Billy Murray
+|Permission=
+While the original file is public domain, this restorer lives in the United Kingdom, where sweat of brow is sufficient to create a new copyright. Hence:
+
+Original:
+{{PD-Edison Records}}
+
+Restored:
+{{Attribution|User:Adam Cuerden|Adam Cuerden|text='''All uses of this file outside of the Wikimedia Foundation must credit http://commons.wikimedia.org and Adam Cuerden.'''}}
+|other_versions=[[:Image:Ada_Jones_and_Billy_Murray_-_Shine_On,_Harvest_Moon (unrestored).ogg|Original, unrestored file]]
+}}
+{{retouched|Noise reduction, click and pop removal, other general cleanup.}}
+
+[[Category:Audio files of music]]
+[[Category:Audio files of Billy Murray]]
+[[Category:Ada Jones]]
+[[Category:Jack Norworth]]
+[[Category:Nora Bayes]]
+[[Category:Music in 1908]]
+[[Category:Music in 1909]]
+[[Category:Shine On Harvest Moon]]
+[[Category:Edison Records]]
+[[Category:Audio files of 1909]]

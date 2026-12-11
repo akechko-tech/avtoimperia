@@ -1,0 +1,26 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer = traditional
+ |lyrics_writer = 
+ |performer = United States Air Force Heritage of America Band, Concert Band
+ |title = Charge
+ |description = "Charge" performed by the Concert Band of the United States Air Force Heritage of America Band. Track 27 from disc 1 of ''Ceremonial Music'' (2005).
+ |composition_date = 
+ |performance_date = 2005
+ |notes = This file is provided based on the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not been independently verified, and it may be incorrect.
+ |record_ID = 
+ |image = 
+ |references = 
+ |source = https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+ |permission = 
+ |other_versions = 
+}}
+
+=={{int:license-header}}==
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+[[Category:Audio files of music by the United States Air Force Heritage of America Band]]
+
+[[Category:Uploaded with pattypan]]
+[[Category:Bugle calls]]

@@ -1,0 +1,28 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Original listing and sheet music here: https://musescore.com/user/36482158/scores/13487686?from=youtube_share 
+ Jacob "Jack" Glogau was a successful songwriter from New York City who also wrote a variety of other things, including this interesting rag. The aeroplane (eventually came to be spelled "airplane") was a fairly new and fascinating invention at that time and was used in the titles of a number of compositions back then. This one was published by Will Rossiter in Chicago in 1913.
+
+Original score source was from the Charles Templeton Sheet Music Collection at Mississippi State University at this link:
+https://scholarsjunction.msstate.edu/cht-sheet-music/12692/
+This is a reproduction of the original score. Added a sharp to the final right-hand G at measure 19 and a natural to the E at measure 61.
+
+Thank you to Musescore's JohnJ1995 for the interesting suggestion.
+
+My YouTube channel is here:
+https://www.youtube.com/@compukats/featured
+
+#ragtime #ragtimepiano}}
+|date=1913
+|source={{From YouTube|1=NCfNzrlwAec|2=The Aeroplane by Jack Glogau (1913)}}
+|author=Jack Glogau 
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD/1923|1953}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:Audio files of ragtime music]]

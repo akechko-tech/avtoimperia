@@ -1,0 +1,28 @@
+=={{int:filedesc}}==
+{{Information
+| description    = {{en|1="[[:en:Daisy Bell|Daisy Bell]]" sung by [[:en:Edward M. Favor|Edward M. Favor]] (1856–1936). Click removal (default settings) and light noise removal (using last 0.5 second as sample, settings 12db/5.0/2 bands) applied in Audacity 3.1.2.<!-- You are more than welcome to use the original file and do your own noise removal to overwrite and improve upon this file! Just remember to change the description of the methodology here. -->}}
+| source         = {{DF|Daisy Bell sung by Edward M. Favor.ogg}}
+| author         = '''Composition''': [[:en:Harry Dacre|Harry Dacre]]; '''Performance''': [[:en:Edward M. Favor|Edward M. Favor]]; '''Denoising''': [[User:Artoria2e5]]
+| date           = 1894
+| permission     =
+| other_fields   = {{Created with Audacity}}
+}}
+
+=={{int:license-header}}==
+
+===Song===
+{{PD-old}}
+
+===Performance===
+{{PD-US}}
+{{PD-US-record-expired}}
+
+[[Category:Edward M. Favor]]
+[[Category:Music in 1894]]
+[[Category:Songs of England]]
+[[Category:Audio files of music of England]]
+[[Category:Music hall songs]]
+[[Category:Audio files of phonograph cylinder recordings]]
+[[Category:Daisy Bell]]
+
+{{Closed captions}}

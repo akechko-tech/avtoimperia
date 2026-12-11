@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Grieg - Peer Gynt Suite No. 1, Op. 46 - IV. In the Hall of the Mountain King}}
+movements: {{flatlist|
+*[[:File:Grieg - Peer Gynt Suite No. 1, Op. 46 - I. Morning Mood (Musopen Symphony).flac|I. Morning Mood]]
+*[[:File:Grieg - Peer Gynt Suite No. 1, Op. 46 - II. The Death of Aase (Musopen Symphony).flac|II. The Death of Aase]]
+*[[:File:Grieg - Peer Gynt Suite No. 1, Op. 46 - III. Anitra's Dance (Musopen Symphony).flac|III. Anitra's Dance]]
+*[[:File:Grieg - Peer Gynt Suite No. 1, Op. 46 - IV. In the Hall of the Mountain King (Musopen Symphony).flac|IV. In the Hall of the Mountain King]]
+}}
+|date=2012
+|source={{Musopen|https://musopen.org/music/777-peer-gynt-suite-no-1-op-46/}}
+https://archive.org/details/MusopenCollectionAsFlac
+|author=Composer: {{Creator:Edvard Grieg}}
+Artists: Musopen Symphony
+|permission=
+|other versions={{fl|Musopen - In the Hall Of The Mountain King.ogg}}
+}}
+
+=={{int:license-header}}==
+
+{{Copyright information |recording={{PD-author|[https://musopen.org/ Musopen]}} |musical composition={{PD-old-auto-expired|deathyear=1907}} }}
+
+[[Category:Peer Gynt (Grieg)]]
+[[Category:Audio files of music by Edvard Grieg]]
+[[Category:Musopen Kickstarter Project]]

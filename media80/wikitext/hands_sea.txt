@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer = {{Creator:John Philip Sousa}}
+ |lyrics_writer = 
+ |performer = United States Marine Band
+ |title = "Hands Across The Sea"
+ |description = John Philip Sousa's "Hands Across The Sea" (1899) as performed by the United States Marine Band. Track 56 from the band's 2018 album ''The Complete Marches of John Philip Sousa: Vol. 4 (1899-1916)''. Conducted by Lieutenant Colonel Jason K. Fettig.
+ |composition_date = 1899
+ |performance_date = 2018
+ |notes = 
+ |record_ID = 
+ |image = 
+ |references = 
+ |source = https://www.marineband.marines.mil/Audio-Resources/The-Complete-Marches-of-John-Philip-Sousa/
+ |permission = 
+ |other_versions = [[:File:Sousa&#39;s &#34;Hands Across The Sea&#34; - United States Marine Band (2018).mp3]] (mp3 original, higher quality)
+}}
+
+=={{int:license-header}}==
+;Composition{{PD-old-auto-expired|1932}} 
+;Performance/Recording{{PD-USGov-Military-Marines}}
+
+[[Category:The Complete Marches of John Philip Sousa: Vol. 4 (1899-1916)]]
+
+[[Category:Uploaded with pattypan]]

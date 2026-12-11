@@ -1,0 +1,26 @@
+{{Assessments|enwiki=3}}
+=={{int:filedesc}}==
+{{Information
+|Description=Al Jolson's recording of George Gershwin's "Swanee". Composed in 1919, Al Jolson recorded for Columbia Records in January 1920, and it became a runaway hit
+|Source=https://web.archive.org/web/20080507032118/http://al-jolson-swanee-1920-a-mp3-download.kohit.net/_/136421
+|Date=1920
+|Author=
+*Sung by Al Jolson (1886–1950)
+{{Creator:George Gershwin}}
+*Lyrics by Irving Caesar (1895–1996)
+|Permission=
+|other_versions=
+}}
+{{retouched|minor hiss reduction, pop removal}}
+
+=={{int:license-header}}==
+{{PD-old-auto-record-expired|deathyear=1996}}
+
+[[Category:1919 works in the United States]]
+[[Category:1920 works in the United States]]
+[[Category:Al Jolson in 1920]]
+[[Category:Audio files of music by George Gershwin]]
+[[Category:Audio files of music of the United States]]
+[[Category:Irving Caesar]]
+[[Category:Sinbad (1918 musical)]]
+[[Category:Audio files of Al Jolson]]

@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=«[[:ru:Яблочко|Яблочко]]», один из вариантов народной песни в исполнении [[:ru:Вавич, Михаил Иванович|Михаила Вавича]], с аккомпанементом оркестра}}
+|date=1923
+|source=archives de --[[User:Финитор|Finitor]] <br>вероятно (так я предполагаю), запись с пластинки фирмы «Viktor», апрель 1923 г. ( № 73909-A ), исполняет [[:ru:Вавич, Михаил Иванович|Михаил Иванович Вавич]] с аккомпанементом оркестра, дирижёр Натаниэль Шилкрет, <br>дата записи 09-04-1923
+|author=''песня народная'', исполняет [[:ru:Вавич, Михаил Иванович|Михаил Вавич]]
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-auto-record-expired|deathyear=1930}}
+
+[[Category:Mikhail Vavich]]
+[[Category:Yablochko]]
+[[Category:Audio files of music of Russia]]
+[[Category:Nat Shilkret]]
+[[Category:1923 in music of Russia]]

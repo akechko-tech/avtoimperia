@@ -1,0 +1,64 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=About this Item
+Title
+
+    Take me out to the ball game
+
+Summary
+
+    Male vocal solo, with orchestra
+
+Names
+
+    Von Tilzer, Albert -- Composer -- Composer
+    Norworth, Jack -- Lyricist -- Lyricist
+    Hindermyer, Harvey -- Vocalist -- Tenor Vocal
+
+Media Size
+
+    10-in.
+
+Recording Label
+
+    Columbia
+
+Recording Catalog Number
+
+    3917
+
+Recording Matrix Number
+
+    3917 (Matrix ID)
+
+Recording Take Number
+
+    2
+
+Recording Date
+
+    1908-07-31
+
+Recording Location
+
+    New York, New York
+
+Recording Repository
+
+    Source of original recording: Department of Special Collections, Davidson Library, University of California, Santa Barbara.
+
+Rights Advisory
+
+    Inclusion of the recording in the National Jukebox, courtesy of Sony Music Entertainment or EMI Music}}
+|date=1908
+|source=Library of Congress National Jukebox, https://www.loc.gov/item/jukebox-730655/
+|author=Von Tilzer, Albert -- Composer -
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired}}
+
+[[Category:Take Me Out to the Ball Game]]
+[[Category:Audio files from Columbia Records]]

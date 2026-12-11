@@ -1,0 +1,21 @@
+{{Information
+|Description    ={{en|1=Performer: [[Wikipedia:de:Nebe-Quartett|Nebe-Quartett]]<br>
+Title/Work: Nun leb' wohl du kleine Gasse<br>
+Composer: [[Wikipedia:Friedrich Silcher|Friedrich Silcher]] (1789-1860)<br>
+Lyricist: [[Wikipedia:de:Albert von Schlippenbach|Albert von Schlippenbach]] (1800-1886)<br>
+Genre: Folk song (Germany)<br>
+First recording date: 15 November 1910<br>
+First release date: 1911}}
+|Source         =http://pool.publicdomainproject.org/index.php/Gramophone-14678-b45141
+|Author         =[[User:Pdproject|Carl Flisch]]
+|Date           =2012-11-26
+|Permission     =
+|other_versions =
+}}
+{{Pdproject-wmde}}
+{{PD-old-70-1923}}
+[[Category:Gramophone Company]]
+[[Category:1910s music]]
+[[Category:Swiss Foundation Public Domain]]
+[[Category:Albert von Schlippenbach]]
+[[Category:Friedrich Silcher]]

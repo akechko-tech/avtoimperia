@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Debussy: "Golliwog's Cake Walk" (''Children's Corner'') (piano performance by eldüendesüarez)}}
+|date=2023-12-21
+|source=(Piano performance by eldüendesüarez)
+|author=Debussy
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{cc-by-4.0}}
+
+[[Category:Children's Corner (Debussy)|Golliwog]]
+[[Category:Audio files of music by Claude Debussy|Childrens Corner, 6]]
+[[Category:Audio files of piano music|Debussy, Childrens Corner, 6]]

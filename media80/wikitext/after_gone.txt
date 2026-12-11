@@ -1,0 +1,14 @@
+{{Information
+|Description    ={{en|1=[[:en:After You've Gone (song)|After You've Gone]], played by the U.S. Coast Guard Band's Dixieland Jazz Band ensemble for the album "South".}}
+|Source         =[http://uscg.mil/band/recordings.asp U.S. Coast Guard Band Recordings] ([https://web.archive.org/web/20120128021031/http://uscg.mil/band/recordings.asp 2012 Archive]), [http://uscg.mil/band/sounds/4%20After%20You%27ve%20Gone.mp3 file] ([https://web.archive.org/web/20120203143637/http://www.uscg.mil/band/sounds/4%20After%20You%27ve%20Gone.mp3 2012 Archive])
+|Author         =*Performance: Dixieland Jazz Band, U.S. Coast Guard Band
+*Composition: Turner Layton
+|Date           =*Composition: 1918
+|Permission     =;Composition{{PD-1923}}
+;Performance{{PD-USCG}}
+|other_versions =
+}}
+
+[[Category:Audio files of music by the United States Coast Guard Band]]
+[[Category:Audio files of jazz music]]
+[[Category:After You've Gone]]

@@ -1,0 +1,29 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Digitized at 78 revolutions per minute. Four stylii were used to transfer this record. They are 3.8 mil truncated conical, 2.3 mil truncated conical, 2.8 mil truncated conical, 3.3 mil truncated conical.
+
+The preferred versions suggested by an audio engineer at George Blood, L.P. have been copied to have the more friendly filenames.
+
+Matrix number: 2438B
+Catalog number: 2438-B}}
+|date=1923-05-03
+|source=[https://archive.org/details/78_whos-sorry-now_isham-jones-orchestra-kalmar-ruby-snyder_gbia0005244b Internet Archive]
+|author=Isham Jones Orchestra (recording); Bert Kalmar and Harry Ruby (lyrics); Ted Snyder (music)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{Copyright information
+|recording = {{PD-US-record-expired|country=US}}
+|musical composition = {{PD-old-auto-expired|deathyear=1965}}
+|lyrics = {{PD-old-auto-expired|deathyear=1974|hide_us_warning=1}}
+}}
+
+[[Category:Who's Sorry Now? (song)]]
+[[Category:Audio files of 1923]]
+[[Category:FLAC files]]
+[[Category:Audio files from the Internet Archive]]
+[[Category:Audio files of the United States]]
+[[Category:Isham Jones]]
+[[Category:Audio files uploaded by SDudley]]

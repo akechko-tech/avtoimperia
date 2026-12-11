@@ -1,0 +1,17 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|1="Miss Trombone" (composed 1908), ragtime by Henry Fillmore. Played by The Indestructible Military Band.}}
+|Source=[http://cylinders.library.ucsb.edu/search.php?query=trombone&queryType=@attr%201=1016&num=1&sortBy=&sortOrder=ia&start=6 Cylinder Preservation and Digitization Project], Univ. of California, Santa Barbara
+|Author=composed by [[:Category:Henry Fillmore|Henry Fillmore]];<br>recorded on phonograph cylinder (Indestructible Record 1473) by The Indestructible Record Company;<br>denoised by impy4ever.
+|Date=1911
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+{{PD-US}}
+
+[[Category:Henry Fillmore]]
+[[Category:Trombone music]]
+[[Category:Music in 1911]]
+[[Category:Audio files of ragtime music]]

@@ -1,0 +1,22 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=[https://adp.library.ucsb.edu/index.php/matrix/detail/2000156389 Recorded] and [https://www.discogs.com/release/32207727-Nathan-Glantz-And-His-Orchestra-Harry-Radermans-Dance-Orchestra-Monavanna-The-One-I-Love-Belongs-to-?srsltid=AfmBOoqcELFVgHHdbrUy27wx_TZ65y0Jj3al0dBnKsCE-OXeFZAuqtz5 released] in 1924.
+
+Edison Records – 51317}}
+|date=1924-03-05
+|source=[https://archive.org/details/edison-51317_01_9402 Archive.org]
+|author=Recording: Harry Raderman's Dance Orchestra
+
+Composition: Isham Jones
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+Recording {{PD-US-record-expired|country=US}} Composition: {{PD-old-auto-expired|country=US|deathyear=1956}}
+
+[[Category:Audio files uploaded by SDudley]]
+[[Category:Audio files of 1924]]
+[[Category:The One I Love (Belongs to Somebody Else)]]
+[[Category:Audio files from Edison Records]]
+[[Category:FLAC files]]

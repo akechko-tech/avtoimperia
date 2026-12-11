@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=A popular recording}}
+|date=1923
+|source=https://archive.org/details/78_parade-of-the-wooden-soldiers_paul-whiteman-and-his-orchestra-leon-jessel_gbia0015574a
+|author=Paul Whiteman and His Orchestra
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired}}
+
+[[Category:Parade der Zinnsoldaten]]
+[[Category:Music in 1923]]
+[[Category:Audio files of 1923]]

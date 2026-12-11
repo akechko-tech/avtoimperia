@@ -1,0 +1,26 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Some of These Days"<br>
+Written by Shelton Brooks<br>
+Performed by Sophie Tucker<br>
+Edison Domestic Series 691<br>
+Recorded Feb or Mar 1911<br>
+David Giovannoni Collection}}
+|date=1911
+|source=https://i78s.org/preview/00837cb299a23424a4a31c876afe8fc9
+|author=Performer: Sophie Tucker; Composer: Shelton Brooks
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired}}
+
+[[Category:Audio files of songs of the United States]]
+[[Category:Audio files of songs in English]]
+[[Category:Audio files of popular music]]
+[[Category:Audio files of vocal music]]
+[[Category:Audio files of music of the United States]]
+[[Category:Audio files of female vocalists]]
+[[Category:Sophie Tucker]]

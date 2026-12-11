@@ -1,0 +1,19 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=[[:w:Vasily Agapkin|Vasily Agapkin]]'s [[:w:Farewell of Slavianka|Farewell of Slavianka]] recorded by the [[:w:United States Coast Guard Band|United States Coast Guard Band]] on the 2006 album ''The Russian Connection'', Commander Kenneth W. Megan, conductor.}}
+|Source         =http://www.uscg.mil/band/audioplayer.asp
+|Author         =Vasily Agapkin 
+|Date           =1912
+|Permission     =
+|other_versions =[[:File:Farewell of Slavianka clear.ogg]], [[:File:Farewell of Slavianka (USCGB).ogg]], [[:File:Farewell of Slavianka (stereo).ogg]]
+}}
+
+== {{int:license-header}} ==
+;Performance
+{{PD-USCG}}
+;Composition
+{{PD-RusEmpire}}
+
+[[Category:Audio files of music of Russia]]
+[[Category:Farewell of Slavianka]]
+[[Category:Audio files of music by the United States Coast Guard Band]]

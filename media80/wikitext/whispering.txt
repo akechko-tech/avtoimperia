@@ -1,0 +1,20 @@
+== {{int:filedesc}} ==
+{{Musical work
+ |composer         = John Schonberger
+ |performer        = Paul Whiteman and His Ambassador Orchestra
+ |title            = "Whispering"
+ |description      =
+ |performance_date = 1920
+ |notes            = Recorded at 33⅓ rpm then digitally adjusted to 78 rpm and equalized using 630N-16.
+ |record_label     = Victor
+ |record_ID        = 18690
+ |image            = Whispering Paul Whiteman 18690A 1920.jpg
+ |source           = {{Internet Archive link|victor-18690-a-whispering}}
+}}
+
+== {{int:license-header}} ==
+{{PD-US-record-expired|country=US}}
+
+[[Category:Audio files of songs of the United States]]
+[[Category:Audio files of the Paul Whiteman Orchestra]]
+[[Category:Whispering (song)]]

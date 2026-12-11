@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Hello! Hello! Who's Your Lady Friend?" sung by Stanley Kirkby}}
+|date=1914-10
+|source={{IA|78_hello-hello-whos-your-lady-friend_stanley-kirkby-david-lee-fragson_gbia0537887b}}
+|author={{creator:Stanley Kirkby}}
+{{creator:Ernest Worton David}}
+{{creator:Bert Lee}}
+{{creator:Harry Fragson}}
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired|deathyear=1949|country=UK}}
+
+[[Category:Hello! Hello! Who's Your Lady Friend?]]
+[[Category:Stanley Kirkby]]

@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Victor recording from May 29, 1916. Matrix B-17760. "Hawaiian Portuguese tango" by Louise and Ferera. Guitar duet.}}
+|date=1916-05-29
+|source=1916 recording of instrumental tango, on 78 rpm disc recorded into my computer
+|author=Frank Ferera, Helen Louise Greenus
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{Copyright information
+ |recording={{PD-US-record-expired|country=US}}
+ |musical composition={{PD-US-expired|country=US}}
+}}
+
+[[Category:Music of Hawaii]]
+[[Category:Audio files of tango music]]
+[[Category:Audio files of instrumental music]]
+[[Category:Audio files of waltzes]]

@@ -1,0 +1,24 @@
+=={{int:filedesc}}==
+{{Information
+|Description={{en|"[[:w:en:Over There|Over There]]" a 1917 song written by [[:w:en:George M. Cohan|George M. Cohan]], sung in 1917 by [[:w:en:Billy Murray (singer)|Billy Murray]]}}
+{{uk|1=«Over There» — пісня, написана {{wu|Джордж Кохан|Джорджем Коханом}}, яку вперше виконав Біллі Мюррей у 1917 році.}}
+|Source=[https://www.loc.gov/item/ihas.100010567/ Library of Congress, Music Division]
+|Date=1917
+|Author={{Creator:George M. Cohan}}
+|Permission=
+|other_versions=
+}}
+
+== {{Assessment}} ==
+{{Media of the day|2022|07|28}}
+
+== {{int:license-header}} ==
+{{PD-old-auto-record-expired|deathyear=1954}}
+
+[[Category:1917 works in the United States]]
+[[Category:Audio files from Edison Records]]
+[[Category:Audio files of Billy Murray]]
+[[Category:Audio files of songs in English]]
+[[Category:Audio files of songs of the United States]]
+[[Category:Music in 1917]]
+[[Category:Over There]]

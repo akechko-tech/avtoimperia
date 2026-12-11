@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=[https://adp.library.ucsb.edu/index.php/matrix/detail/2000030530 Recorded] on July 15, 1925. Released later in 1925.}}
+|date=1925-07-15
+|source=[https://archive.org/download/TheKnickerbockersCollection1925-1935DirectedByBenSelvin Archive.org]
+|author=The Knickerbockers (Ben Selvin Orchestra)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-auto-record-expired|country=US|deathyear=1980}}
+
+[[Category:Manhattan (1925 song)]]
+[[Category:Audio files uploaded by SDudley]]
+[[Category:Ben Selvin]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files of 1925]]

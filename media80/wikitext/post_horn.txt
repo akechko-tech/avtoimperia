@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=United States Navy Band-Victory at Sea CD}}
+|date={{Before|1999}}, 1944
+|source=https://open.spotify.com/album/6eJKf9ogCLdwV19FPbIkgw
+|author=United States Navy Band / Roger Barsotti
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}== 
+;Performance {{PD-USGov-Military-Navy}}
+;Composition 
+{{PD-old-auto|1980}}
+{{PD-US-not renewed}}
+
+[[Category:Audio files of music by the United States Navy Band]]

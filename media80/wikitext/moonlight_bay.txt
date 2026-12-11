@@ -1,0 +1,27 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=This is a sound recording of the song published in 1912.
+Recording Catalog Number
+17034
+Recording Matrix Number
+B-11381 (Matrix ID)
+|Source=[https://www.loc.gov/item/jukebox-131251/ Library of Congress]
+|Date=1911-12-15
+|Author=Lyrics: Edward Madden
+Composition: Percy Wenrich
+Recording: American Quartet
+|Permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+Composition and Lyrics{{PD-old-auto-expired|country=US|deathyear=1952}}
+Recording {{PD-US-record-expired|country=US}}
+
+[[Category:American Quartet]]
+[[Category:Moonlight Bay (1912 composition)]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files of 1911]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files from New Jersey]]
+[[Category:Audio files uploaded by SDudley]]

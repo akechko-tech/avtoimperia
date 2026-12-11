@@ -1,0 +1,25 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{mld
+|en=Movement III of "The Planets" by Gustav Holst, ''Mercury, the Winged Messenger''. Performed by the U.S. Air Force Heritage of America Band in a transcription by Merlin Patterson, edited by Capt. Lang and MSgt Aldo Forte for their 1998 C.D. ''Frontiers''
+|fr= Troisième mouvement des ''[[:w:fr:Les Planètes|Planètes]]'', ''Mercure, le messager ailé'', composé par [[:w:fr:Gustav Holst|Gustav Holst]]. Performance du ''US Air Force Heritage of America Band'' selon une transcription de Merlin Patterson, éditée par les Capt. Lang et MSgt Aldo Forte lors de la publication en 1998 de leur CD ''Frontiers''. (Durée : 4 m 23 s)
+}}
+|Source         =http://www.heritageofamericaband.af.mil/recordings/frontiers.asp
+|Author         =*Performance: United States Air Force Band
+*Composition: [[:en:Gustav Holst|Gustav Holst]]
+|Date           =*Composition: 1914–16
+*Performance: 1998
+|Permission     =;Performance
+{{PD-USGov-Military-Air Force}}
+;Composition
+{{PD-old-auto-expired|deathyear=1934}}
+|other_versions =
+}}
+
+{{Media of the day|year=2011|month=07|day=26}}
+
+[[Category:The Planets Suite]]
+[[Category:Audio files of music by Gustav Holst]]
+[[Category:Audio files of 1998]]
+[[Category:Music in 1916]]
+[[Category:Audio files of music by the United States Air Force Heritage of America Band]]

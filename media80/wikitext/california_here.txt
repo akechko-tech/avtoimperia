@@ -1,0 +1,20 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=A sound recording from 1924.
+|Source=[https://archive.org/details/78_california-here-i-come_golden-gate-orchestra-jolson-de-sylva-myer_gbia3021155a Internet Archive]
+|Date=[https://www.discogs.com/release/27859131-Jack-Clarke-2-And-John-Ryan-14-Ernest-Hare-California-Here-I-Come-So-I-Took-The-Fifty-Thousand-Dolla?srsltid=AfmBOoopGXnxOwOcwJQ-0JoFcQvHj2H9-zi5BBUY8aaMahKVTh2-AWF5 1924]
+|Author=Recording:  Golden Gate Orchestra
+
+Song: Buddy DeSylva and Joseph Meyer
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+Song {{PD-old-auto-expired|country=US|deathyear=1987}}
+Recording {{PD-US-record-expired|country=US}}
+
+[[Category:Audio files of 1924]]
+[[Category:Audio files uploaded by SDudley]]
+[[Category:California, Here I Come]]
+[[Category:FLAC files]]

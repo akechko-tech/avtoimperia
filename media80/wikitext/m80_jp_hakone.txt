@@ -1,0 +1,16 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{ja|1=平成28年（2016）1月23日（土）歌声喫茶「うたランドF」（司会・歌声リーダー：臼井克侑&栗田晴；ピアノ伴奏：道志郎）のうたごえが「スタジオF」にて開催された。}}
+{{en|1=Hakone hachiri}}
+|source={{From YouTube|1=_5JuNrax52Q|2=https://www.youtube.com/watch?v=_5JuNrax52Q}}
+|Author         =clenty yt
+|Date           =2016-01-23
+|Permission     ={{YouTube CC-BY |1=clenty yt }}
+|other_versions =
+}}
+
+[[Category:Audio files of music of Japan]]
+[[Category:Hakone Hachiri]]
+[[Category:Audio files of songs of Japan]]
+== {{int:license-header}} ==
+{{cc-by-3.0}}

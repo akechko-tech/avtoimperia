@@ -1,0 +1,36 @@
+== {{int:filedesc}} ==
+{{Musical work
+ |composer         = [[w:Ray Henderson|Ray Henderson]]
+ |lyrics_writer    = [[w:Billy Rose|Billy Rose]] and [[w:Mort Dixon|Mort Dixon]]
+ |performer        = [[w:Billy Murray (singer)|Billy Murray]] and Ed Smalle
+ |title            = ''That Old Gang of Mine''
+ |description      = {{en|"'''That Old Gang of Mine'''" is a 1923 popular song composed by [[w:Ray Henderson|Ray Henderson]] with lyrics by [[w:Billy Rose|Billy Rose]] and [[w:Mort Dixon|Mort Dixon]], and published by Irving Berlin, Inc. It was introduced in the [[w:Ziegfeld Follies|Ziegfeld Follies]] of 1923 by the [[w:vaudeville|vaudeville]] duo [[w:Van and Schenck|Van and Schenck]].<ref name=Tyler2007/> The song became a million-seller.<ref name=Billbd1950/>
+<br />
+The song was recorded by many artists in 1923. On June 5, [[w:Billy Murray (singer)|Billy Murray]] and Ed Smalle recorded the most popular version of "That Old Gang of Mine" ([[w:Victor Records|Victor]] 19095), which went to #1 on US charts.<ref name=MurraySmalle/>}}
+ |composition_date = 1923
+ |performance_date = 1923
+ |notes={{en|1=Digitized at 78 revolutions per minute. Four stylii were used to transfer this record. They are 3.8 mil truncated eliptical, 2.3 mil truncated conical, 2.8 mil truncated conical, 3.3 mil truncated eliptical.}}
+ |record_ID        ='''Matrix number''': 19095A
+'''Catalog number''': 19095-A
+ |image            = That Old Gang of Mine - Billy Murray, Ed Smalle.png
+ |references       =
+ |source           = {{Internet Archive link|78_that-old-gang-of-mine_billy-murray-ed-smalle-rose-dixon-henderson_gbia0016003a}}
+ |permission       =
+ |other_versions   =
+ |other_fields     = {{Information field |name=B-Side |value=''[https://archive.org/details/78_hi-lee-hi-lo_billy-murray-ed-smalle-eugene-west-ira-schuster_gbia0016003b Hi Lee Hi Lo]''}}
+{{Information field |name=Boxid |value= IA1501215}}
+{{Information field |name=Collection-catalog-number |value=GBIA0016003A}}
+{{Information field |name=Identifier |value=78_that-old-gang-of-mine_billy-murray-ed-smalle-rose-dixon-henderson_gbia0016003a}}
+{{Information field |name=Genre |value=Popular Music}}
+{{Information field |name=Location |value=USA}}
+{{Information field |name=References |value= {{Reflist|refs=<ref name=Tyler2007>{{cite book |last=Tyler |first=Don |title=Hit Songs, 1900–1955: American Popular Music of the Pre-Rock Era |url=https://books.google.com/books?id=hSCfBQAAQBAJ&pg=PA130 |year=2007 |publisher=McFarland |isbn=978-0-7864-2946-2 |page=130}}</ref>
+<ref name=MurraySmalle>For the recording date, see {{cite web |work=Discography of American Historical Recordings |title=Victor matrix B-27997, 'That Old Gang of Mine' / Billy Murray; Ed Smalle |accessdate=2015-03-21 |url=http://adp.library.ucsb.edu/index.php/matrix/detail/800002007/B-27997-That_old_gang_of_mine}}<br>For the chart position, see {{cite web |title=That Old Gang of Mine / Billy Murray and Ed Smalle |website=Music VF |url=http://www.musicvf.com/song.php?title=That+Old+Gang+of+Mine+by+Billy+Murray+%26+Ed+Smalle&id=105665 |accessdate=2015-03-22}}</ref>
+<ref name=Billbd1950>{{cite journal |last=Burton |first=Jack |journal=Billboard |url=https://books.google.com/books?id=zB0EAAAAMBAJ&pg=PA39 |date=December 16, 1950 |volume=62 |issue=50 |page=39 |title=No. 81, Billy Rose |issn=0006-2510}}</ref>}}}}
+}}
+
+=={{int:license-header}}==
+
+{{Template:PD-US-record-expired}}
+
+[[Category:That Old Gang of Mine]]
+[[Category:Audio files of Billy Murray]]

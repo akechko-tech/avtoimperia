@@ -1,0 +1,14 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=Final Can Can section from the overture to Jacques Offenbach's opera ''Orpheus in the Underworld''}}
+|Source         ={{Musopen|https://musopen.org/music/1382/jacques-offenbach/famous-overtures-no3/}}
+|Author         =Musopen
+|Date           =1858
+|Permission     =
+|other_versions =
+}}
+
+[[Category:Orphée aux Enfers]]
+[[Category:Audio files of music by Jacques Offenbach]]
+== {{int:license-header}} ==
+{{Cc-pd}}

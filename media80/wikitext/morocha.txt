@@ -1,0 +1,22 @@
+=={{int:filedesc}}==
+{{Information
+|Description    ={{en|1="La Morocha", tango composed by Ángel Villoldo (lyrics) and Enrique Saborido (music) in 1905. This record is from 1909. The singer is Lola Membrives, the pianist Antonio Reynoso.}}
+{{es|1="La Morocha", tango compuesto por Ángel Villoldo (letra) y Enrique Saborido (musica) en 1905. Esta grabación es de 1909. La cantante es Lola Membrives, el pianista es Antonio Reynoso.}}
+|Source         ={{own}}
+|Author         ={{Creator|wikidata=Q3268448}}{{Creator|wikidata=Q5379818}}
+|Date           =1909
+|Permission     =
+|other_versions =
+}}
+
+=={{int:license-header}}==
+{{Copyright information
+ |recording={{PD-US-record-expired|PD-AR-Music|country=AR|used-with-US=true}}
+ |musical composition={{PD-old-auto-expired|deathyear=1941}}
+ |lyrics={{PD-old-auto-expired|deathyear=1919}}
+}}
+
+[[Category:Guardia Vieja Tangos]]
+[[Category:Female vocalists of tango (audio files)]]
+[[Category:Ángel Villoldo]]
+[[Category:Enrique Saborido]]

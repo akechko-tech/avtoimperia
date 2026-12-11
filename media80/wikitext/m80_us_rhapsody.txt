@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=George Gershwin's Rhapsody in Blue, orchestrated by Ferde Grofé, 1924 Jazz Band Version. Bramwell Tovey, piano soloist. Performed by the United States Marine Band. 
+
+On July 10, 2018, guest conductor, composer, and pianist Bramwell Tovey joined the Marine Band for a special 220th Anniversary Gala Concert. The performance took place at The Music Center at Strathmore in North Bethesda, Md., and featured works by iconic American and British composers.}}
+|date=2018-07-10
+|source={{From YouTube|1=plK3e51XkKI|2=https://www.youtube.com/watch?v=plK3e51XkKI}}
+|author=The United States Marine Band
+|permission=
+|other versions=
+}}
+{{Location|39.031541|-77.103818}}
+
+=={{int:license-header}}==
+
+;Composition
+{{PD/1923|1937}}
+;Performance/Recording
+{{PD-USGov-Military-Marine Corps}}
+
+[[Category:Audio files of Rhapsody in Blue (Gershwin)]]
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Bramwell Tovey]]

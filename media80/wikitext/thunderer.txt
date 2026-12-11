@@ -1,0 +1,15 @@
+{{Information
+|Description={{en|[[:en:John Philip Sousa|John Philip Sousa]]'s [[:en:The Thunderer|The Thunderer]], played by the [[:en:United States Army Band|United States Army Band]]}}
+|Source=http://www.usarmyband.com/Audio/ceremonial_music_guide.html
+|Date=*Composition: 1889
+|Author=*Composition: [[:en:John Philip Sousa|John Philip Sousa]]
+*Performance: United States Army Band
+|Permission=;Composition
+{{PD-US}}
+;Performance
+{{PD-USGov-Army}}
+|other_versions=
+}}
+[[Category:Audio files of music by the United States Army Band]]
+[[Category:The Thunderer]]
+[[Category:1889 compositions]]

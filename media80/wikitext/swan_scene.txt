@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description = {{en|Tchaikovsky - Swan Lake Op.20 - Act II Pt.1}}
+|date = {{other date|unknown}}
+|source = {{Musopen|https://musopen.org/music/1500/pyotr-ilyich-tchaikovsky/swan-lake-op20/}}
+|author = European Archive
+|permission = 
+|other_versions = 
+}}
+
+=={{int:license-header}}==
+{{PD-old}}
+
+[[Category:Audio files of Swan Lake]]
+[[Category:Uploaded with VicuñaUploader]]

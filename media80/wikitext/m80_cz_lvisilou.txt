@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=“Lví silou”, Turner's March, "With Lion's Strength") is an 1882 [[w:march|march]] song composed by [[w:František Josef Pelz|František Josef Pelz]] (March 23, 1848 – December 30, 1922), later reedited by Czech conductor [[w:František Kmoch|František Kmoch]] (August 1, 1848 – April 30, 1912) which became anthem of Czech gymnastics organization [[w:Sokol|Sokol]]. This version was published in the United States an Victor Records phonograph cylinder in 1911. It was recorded by Kryl's Bohemian Band of [[w:Bohumir Kryl|Bohumir Kryl]] (May 3, 1875 – August 7, 1961). Recording was digitalized for [[w:Internet Archive|Internet Archive]] on George Blood, L.P. audio device. As on: https://adp.library.ucsb.edu/index.php/objects/detail/40284}}
+|date=May 15, 1911
+|source= Victor (63303-B) https://archive.org/details/78_lvi-silou-pochod-turners-march-with-lions-strength_kryls-bohemian-band-fr_gbia0420109b
+|author=*[[w:František Josef Pelz|František Josef Pelz]] (1848–1922)
+*[[w:František Kmoch|František Kmoch]] (1848–1912)
+*[[w:Bohumir Kryl|Bohumir Kryl]] (1875–1961)
+|permission=
+|other versions=
+}}
+
+== Copyrights ==
+===Composition copyright===
+{{PD-old-60-expired}}
+
+===Recording copyright===
+{{PD-US-record-expired}}
+
+[[Category:František Josef Pelz]]
+[[Category:František Kmoch]]
+[[Category:Bohumir Kryl]]
+[[Category:Audio files of music]]
+[[Category:Music in 1911]]
+[[Category:Audio files from Victor Records]]

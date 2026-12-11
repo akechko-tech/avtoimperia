@@ -1,0 +1,13 @@
+{{Information
+|Description="Ain't We Got Fun" sound file, restored by [[User:Adam Cuerden|Adam Cuerden]] from original unrestored version
+|Source=University of California, Santa Barbara: Cylinder Preservation and Digitization Project[http://cylinders.library.ucsb.edu/search.php?queryType=@attr%201=1016&query=4309&num=1&start=1&sortBy=&sortOrder=id]
+|Date=1921 (composition and recording)
+|Author=Music by Richard A. Whiting (1891-1938), lyrics by Raymond B. Egan (1890-1952) and Gus Kahn (1886-1941).  Performed by [[w:Billy Jones (singer)|Billy Jones]] (1889-1940)
+|Permission=
+|other_versions=
+}}
+{{PD-retouched-user|Adam Cuerden}}
+{{Pd/1923|1952}}
+{{PD-Edison Records}}{{PD-US-record-expired}}
+[[Category:Audio files of 1921]]
+[[Category:Billy Jones (actor)]]

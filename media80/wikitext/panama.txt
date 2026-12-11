@@ -1,0 +1,28 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Panama" performed by the Dixie Players of the United States Air Force Heritage of America Band. Track 12 from ''Dixie Parade'' (2002). Recorded May 2002 at Windmark Studios in Virginia Beach and mastered by Alan Silverman of New York. }}
+|date=2002
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+|author=Composition: [[:en:William H. Tyers|William H. Tyers]]; Transcription: Newman (possibly Al?); Performance: United States Air Force Heritage of America Band, Dixie Players; Recording: United States Air Force
+|permission=
+|other versions=
+}}
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|deathyear=1924}}
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+[[Category:1910 compositions]]
+[[Category:Ragtime compositions]]
+[[Category:Jazz standards]]
+[[Category:Audio files of music by the United States Air Force Heritage of America Band]]
+[[Category:Audio files of jazz music]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of jazz music]]
+[[Category:Music in 2002]]
+[[Category:Audio files of 2002]]
+[[Category:A-flat major]]

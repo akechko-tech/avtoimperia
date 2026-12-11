@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Sousa's "The High School Cadets" (1890) as performed by the United States Marine Band. Track 40 from the band's album ''The Complete Marches of John Philip Sousa: Vol. 3 (1889-1898)''. Conducted by Lieutenant Col. Jason K. Fettig.}}
+|date={{other date|?}}
+|source=https://www.marineband.marines.mil/Audio-Resources/The-Complete-Marches-of-John-Philip-Sousa/The-High-School-Cadets-March/
+|author=Performance/Recording: United States Marine Band; Composition: John Philip Sousa
+|permission=
+|other versions=[[:File:Sousa's "The High School Cadets" - United States Marine Band (2017).mp3]] (mp3 original, higher quality)
+}}
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|1932}}
+;Performance/Recording{{PD-USGov-Military-Marines}}
+
+[[Category:Compositions by John Philip Sousa]]
+[[Category:The Complete Marches of John Philip Sousa: Vol. 3 (1889-1898)]]

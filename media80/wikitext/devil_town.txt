@@ -1,0 +1,32 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=From the Library of Congress' National Jukebox.
+
+Recording Catalog Number
+A1525
+
+Recording Matrix Number
+39288 (Matrix ID)}}
+|date=1914-03-18
+|source=[https://www.loc.gov/item/jukebox-649821/ Library of Congress]
+|author=Recording: Ed Morton
+
+Lyrics: Grant Clarke and {{Creator:Irving Berlin}}
+
+Composition: {{Creator:Irving Berlin}}
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+Recording{{PD-old-auto-record-expired|country=US|deathyear=1938}}Composition{{PD-old-auto-expired|country=US|deathyear=1989}}
+
+[[Category:He's a Devil in His Own Home Town]]
+[[Category:1914-03-18]]
+[[Category:Ed Morton]]
+[[Category:Audio files of 1914]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files of the United States]]
+[[Category:Audio files uploaded by SDudley]]

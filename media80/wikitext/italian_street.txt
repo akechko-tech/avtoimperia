@@ -1,0 +1,31 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=From the operetta, Naughty Marietta.
+
+Recording Catalog Number
+A2132
+Recording Matrix Number
+47082 (Matrix ID)}}
+|date=1916-10-18
+|source=[https://www.loc.gov/item/jukebox-712902/ Library of Congress]
+|author=Recording:
+Lucy Gates
+Composition:
+Victor Herbert
+Lyrics:
+Rida Johnson Young
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+Recording{{PD-old-auto-record-expired|country=US|deathyear=1951}}Composition{{PD-old-auto-expired|country=US|deathyear=1924}}Lyrics{{PD-old-auto-expired|country=US|deathyear=1926}}
+
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files of 1916]]
+[[Category:Italian Street Song (1910 composition)]]
+[[Category:Emma Lucy Ann Gates Bowen]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from New York (state)]]
+[[Category:Audio files uploaded by SDudley]]

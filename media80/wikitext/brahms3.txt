@@ -1,0 +1,14 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=Symphony No. 3 in F Major, Op. 90 - III. Poco allegretto}}
+|Source         ={{Musopen|http://www.musopen.org/music/piece/1588}}
+|Author         =Musopen Symphony Orchestra
+|Date           =
+|Permission     =
+|other_versions ={{fl|Brahms - Symphony No. 3 in F major, Op. 90 - III. Poco allegretto (Musopen Symphony).flac}}
+}}
+
+[[Category:Symphony No. 3 (Brahms)]]
+[[Category:Audio files of music by Johannes Brahms]]
+== {{int:license-header}} ==
+{{Cc-zero}}

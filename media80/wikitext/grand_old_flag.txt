@@ -1,0 +1,28 @@
+=={{int:filedesc}}==
+{{Information
+|Description={{en|1=Billy Murray sings "You're a Grand Old Flag". This recording contains the second of three sets of lyrics written for the song. ("You're a grand old flag, tho' you're torn to a rag...")}}
+|Source=Recorded live from an Edison "Gold Moulded" cylinder, catalog number 9256, using an Edison Home Phonograph. Background hiss and clicks removed with Adobe Audition 3.0.
+|Date=1906
+|Author=
+Music and lyrics: {{Creator:George M. Cohan}}
+Performer:
+*Billy Murray (1877-1954) 
+|Permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+Recording{{PD-old-auto-record-expired|country=US|deathyear=1954}}
+Composition{{PD-old-auto-expired|country=US|deathyear=1942}}
+
+
+[[Category:Audio files about flags]]
+[[Category:Audio files of 1906]]
+[[Category:Audio files of music]]
+[[Category:Audio files of phonograph cylinder recordings]]
+[[Category:Audio files of Billy Murray]]
+[[Category:Edison Records]]
+[[Category:Music in 1906]]
+[[Category:You're a Grand Old Flag]]
+
+{{Closed captions}}

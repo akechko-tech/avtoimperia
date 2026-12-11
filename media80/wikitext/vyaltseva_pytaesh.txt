@@ -1,0 +1,50 @@
+== {{int:filedesc}} ==
+{{Information
+|wikidata=
+|Description={{ru|1=Песня "Ты каждый день меня пытаешь", исполненная Анастасией Вяльцевой. Музыка Эрика Мейер-Гельмунда.
+Слова песни:
+
+Ты каждый день меня пытаешь<br>
+И всякий раз узнать желаешь:<br>
+Люблю ли я тебя, дитя?<br>
+Ужели ты не веришь?<br>
+Мою любовь и месяц знает.<br>
+Он счастья мне с тобой желает;<br>
+Поди, спроси ты у него,<br>
+Как искренно люблю я!<br>
+А если месяц не ответит,<br>
+Так могут звёзды рассказать:<br>
+Они подметили, наверно,<br>
+Как о тебе я всё мечтаю.<br>
+Мой друг, не спрашивай, люблю ли я!<br>
+Я повторю одно и то же:<br>
+Люблю тебя, ты жизнь моя,<br>
+Ты мне всего дороже!<br>
+Но нет, зачем искать на небе нам<br>
+Того, что сердце затаило,<br>
+Ты всё прочтёшь в моих глазах,<br>
+Чего не могут знать светила.<br>
+
+Взято с https://vyalceva.net/text/slova/%D0%A2%D0%AB%20%D0%9A%D0%90%D0%96%D0%94%D0%AB%D0%99%20%D0%94%D0%95%D0%9D%D0%AC%20%D0%9C%D0%95%D0%9D%D0%AF%20%D0%9F%D0%AB%D0%A2%D0%90%D0%95%D0%A8%D0%AC.txt }} 
+{{De|Das Lied „Ты каждый день меня пытаешь“, vorgetragen von {{W|Anastassija Dmitrijewna Wjalzewa||de}}. Deutscher Text und Musik von {{W|Erik Meyer-Helmund||de}}, Opus 5 Nr. 5, deutscher Titel "Du fragst mich täglich".}}
+|source={{IA|1901-gramophone-concert-records-g.-23111}}
+|date=1901
+|author=Gramophone Concert Records, {{Creator|wikidata=Q4130411}}, {{Creator|wikidata=Q1354035}}
+|permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+;Composition
+{{PD-old-auto-expired|deathyear=1932}}
+;Performance
+{{PD-old-auto-record-expired|deathyear=1913}}
+{{PD-RusEmpire}}
+
+[[Category:Anastasia Vyaltseva]]
+[[Category:Audio files of songs in Russian]]
+[[Category:Audio files of female vocalists]]
+[[Category:Audio files of 1901]]
+[[Category:Gramophone records of Russia]]
+[[Category:Erik Meyer-Helmund]]
+[[Category:Gramophone Company]]

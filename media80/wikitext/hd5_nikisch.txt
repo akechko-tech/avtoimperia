@@ -1,0 +1,17 @@
+== {{int:filedesc}} ==
+
+{{information
+| description    = {{en|1=Artur Nikisch (1855–1922) plays Johannes Brahms: Hungarian Dance No. 5. Recorded February 9 1906 for Welte-Mignon reproducing piano.}} {{de|Artur Nikisch (1878-1936) spielt Johannes Brahms: Ungarischer Tanz No. 5.}}
+| author         = [[user:Gerhard51]]
+| source         = {{own}}
+| date           = {{de|Aufgenommen}} {{date|1906|02|09}}
+| permission     = 
+| other_versions = 
+}}
+== {{int:license-header}} ==
+{{PD-old}}
+
+[[Category:Audio files of music by Johannes Brahms]]
+[[Category:Audio files of classical music for piano]]
+[[Category:Audio files of classical music by Arthur Nikisch]]
+[[Category:Welte-Mignon]]

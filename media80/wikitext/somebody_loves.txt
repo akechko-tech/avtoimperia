@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1924 instrumental sound recording of George Gershwin's ''Somebody Loves Me'' performed by the Paul Whiteman Orchestra, released by Victor}}
+|date=1924
+|source=https://adp.library.ucsb.edu/index.php/matrix/detail/800004530/B-30380-Somebody_loves_me
+|author=George Gershwin (composer);
+
+Paul Whiteman Orchestra (Musical group)	
+Nathaniel Shilkret (instrumentalist : celeste)	
+Paul Whiteman (leader)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired}}
+
+[[Category:1924 compositions]]
+[[Category:Compositions by George Gershwin]]
+[[Category:Audio files of the Paul Whiteman Orchestra]]
+[[Category:Audio files of 1924]]
+[[Category:Audio files from Victor Records]]

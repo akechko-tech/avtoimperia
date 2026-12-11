@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{fr|1=Quadrille des lanciers 2 - les lignes}}{{de|1=Quadrille des lanciers 2 - die Linien}}
+|date=2013-01-22 00:13:05
+|source={{own}}
+|author=[[User:Arnoledix|Arnoledix]]
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{self|cc-by-sa-3.0}}
+
+[[Category:Ballroom dance]]
+[[Category:Quadrille]]

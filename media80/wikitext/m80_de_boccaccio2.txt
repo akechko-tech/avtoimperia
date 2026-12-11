@@ -1,0 +1,21 @@
+{{Information
+|Description    ={{en|1=Performer: Edith-Lorand-Orchester (Edith Lorand (1898-1960)<br>
+Vocal range: Instrumental<br>
+Title/Work: Boccaccio (operetta)<br>
+Content: Potpourri II<br>
+Composer: Franz von Suppé (1819-1895)<br>
+Music arrangers: Camillo Walzel (1829-1895) and Richard Genée (1823-1895)<br>
+Genre: Operetta terminology (Potpourri)<br>
+First recording date: 11 March 1925<br>
+First release date: 1926}}
+|Source         =http://pool.publicdomainproject.org/index.php/Parlophon-p1923ii-7987
+|Author         =[[User:Pdproject|Carl Flisch]]
+|Date           =2012-10-12
+|Permission     =
+|other_versions =
+}}
+{{Pdproject-wmde}}
+{{PD-old-70}}
+[[Category:Parlophone]]
+[[Category:1920s music]]
+[[Category:Swiss Foundation Public Domain]]

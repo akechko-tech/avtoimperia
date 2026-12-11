@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Information
+|description={{nap|1=Chest'è 'a canzona 'e Carmela. [[:File:Carmela %281894%29.djvu|Se trova na pubbrecazione 'e chesta dint' 'o 1894]], scritta 'a G.B. De Curtis (1856-1914). L'interpretazione è fatta 'a Fernando De Lucia (1860-1925) int'o 1909.}}
+|date=1909-05-21
+|source= Carmela;G&T 2-52773, Matress 13337b, Date 1909 05 21, 74, tone G, 2:56
+|author=Fernando De Lucia / G. B. de Curtis
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+===Composition===
+{{PD-old-70-expired}}
+
+===Recording===
+{{PD-US-record-expired}}
+
+[[Category:1909 works in Italy]]
+[[Category:Audio files in Neapolitan]]
+[[Category:1909 music in Naples]]

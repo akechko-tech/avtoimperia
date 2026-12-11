@@ -1,0 +1,14 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Audio recording of Gershwin's own piano transcription of "The Man I Love", performed by Constantin Stephan}}
+|date=2020-03-18
+|source={{own}}
+|author=Constantin Stephan, piano
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{self|cc-by-sa-4.0}}
+
+[[Category:Audio files of music by George Gershwin]]

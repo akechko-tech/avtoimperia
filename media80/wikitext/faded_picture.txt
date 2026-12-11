@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1='Tis a faded picture by [[:en:Florrie Forde|Florrie Forde]]}}
+|date=1910-01-02
+|source=http://cylinders.library.ucsb.edu/detail.php?query_type=mms_id&query=990034923270203776&r=1&of=462
+|author=Florrie Forde (16 August 1875 – 18 April 1940[1]), born Flora May Augusta Flannagan, was an Australian popular singer and vaudevillian entertainer
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-70-1923}}
+
+[[Category:Florrie Forde]]
+[[Category:Audio files of songs]]

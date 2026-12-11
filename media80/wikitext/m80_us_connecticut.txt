@@ -1,0 +1,19 @@
+{{Information
+|Description    ={{en|1=Performer: Unknown artist (band)<br>
+Vocal range: Instrumental<br>
+Title/Work: Second Regiment Connecticut National Guard March (1888)<br>
+Composer: [[Wikipedia:David Wallis Reeves|David Wallis Reeves]] (1838-1900)<br>
+Genre: March music<br>
+First recording date: 1907<br>
+First release date: 1907}}
+|Source         =http://pool.publicdomainproject.org/index.php/Busy-bee-d47-3259
+|Author         =[[User:Pdproject|Carl Flisch]]
+|Date           =2013-06-25
+|Permission     =
+|other_versions =
+}}
+{{Pdproject}}
+{{PD-old-70-1923}}
+[[Category:Busy-Bee Records]]
+[[Category:1900s music]]
+[[Category:Swiss Foundation Public Domain]]

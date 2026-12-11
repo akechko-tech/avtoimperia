@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Edward Elgar's Pomp and Circumstance in D, Opus 39, No. 1 performed by the United States Marine Band}}
+|date={{Other date|?}}
+|source=https://www.marineband.marines.mil/Portals/175/Docs/Audio/Web_Exclusives/web_exclusives/pomp-and-circumstance1988.mp3?ver=2020-05-28-080627-740
+|author=United States Marine Band
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+;Composition{{pd-old-auto-expired|1934}}
+;Performance/Recording{{PD-USGov-Marines}}
+
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Audio files of music by Edward Elgar]]
+[[Category:Pomp and Circumstance Marches]]

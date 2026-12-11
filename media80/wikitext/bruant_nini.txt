@@ -1,0 +1,19 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|1=Aristide Bruant:Nini,peau d'chien}}
+{{hu|1=Aristide Bruant:Nini,peau d'chien}}
+|Source=PD
+|Author={{Creator:Aristide Bruant}}
+|Date=1905
+|Permission=
+|other_versions=
+}}
+
+[[Category:Aristide Bruant]]
+[[Category:Songs of France]]
+[[Category:20th-century songs]]
+[[Category:Audio files of songs in French]]
+[[Category:Music in 1905]]
+
+== {{int:license-header}} ==
+{{PD-old-auto-expired|deathyear=1925}}

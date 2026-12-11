@@ -1,0 +1,26 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = {{Creator:John Philip Sousa}}
+ |lyrics_writer    =
+ |performer        = United States Marine Band
+ |title            = "The Pathfinder of Panama"
+|description={{en|1=John Philip Sousa's "Pathfinder of Panama" performed by the USMC Band}}
+ |composition_date = [http://windliterature.org/2010/11/24/the-pathfinder-of-panama-by-john-philip-sousa/ 1915]
+ |performance_date = 2012
+ |notes            =
+ |record_ID        =
+ |image            =
+|references=http://www.marineband.marines.mil/Portals/175/Docs/Sousa%20By%20Request/Pathfinder%20of%20Panama%20Program%20Note.pdf
+|source={{From YouTube|1=-zktT3j8J3w|2=https://www.youtube.com/watch?v=-zktT3j8J3w}}
+ |permission       =
+ |other_versions   =
+}}
+
+== {{int:license-header}} ==
+;Performance
+{{PD-USGov-Military-Marines}}
+;Composition
+{{PD-old-70-1923}}
+
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Audio files of music by John Philip Sousa]]

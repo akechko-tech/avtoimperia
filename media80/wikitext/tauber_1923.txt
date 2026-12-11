@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{af|1=Tosca: Und es blitzen die Sterne (E lucevan le stelle) (Recorded 1923)}}
+|date=1923
+|source={{From YouTube|1=XbzkLgiQLfw|2=Tosca: Und es blitzen die Sterne (E lucevan le stelle) (Recorded 1923)}}
+|author= Berlin State Opera Chorus · Berlin State Opera Orchestra · Orchestra of the Schauspielhaus, Berlin · Staatskapelle Berlin · Richard Tauber · Giacomo Puccini · Dr Carl Besl
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD/1923|1948}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:1923 events in Berlin]]

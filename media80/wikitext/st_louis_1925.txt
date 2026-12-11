@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1925 recording of St. Louis Blues sung by Bessie Smith and Louis Armstrong, is famous for being elected into the Grammy Hall Of Fame in 1993, late PD Day 2026 upload.}}
+|date=1925-04-10
+|source=Mp3 I found 
+|author=Louis Armstrong, Bessie Smith, W. C. Handy
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired|country=US}}
+
+[[Category:Audio files of 1925]]
+[[Category:Media uploaded for Public Domain Day 2026]]
+[[Category:St. Louis Blues (song)]]
+[[Category:Audio files of Bessie Smith]]

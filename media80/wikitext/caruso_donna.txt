@@ -1,0 +1,20 @@
+== {{int:filedesc}} ==
+{{Information
+|description=[[Enrico Caruso]] singing ''"[[:en:La donna è mobile|La donna è mobile]]"'', from [[Giuseppe Verdi]]'s opera ''[[:en:Rigoletto|Rigoletto]]''.
+|source=From English Wikipedia
+|date={{other date|~|1908}}
+|author={{w|Giuseppe Verdi}} & {{w|Francesco Maria Piave}}
+|other_versions=
+|other_fields=
+}}
+{{Closed captions}}
+
+== {{int:license-header}} ==
+{{PD-old}}
+
+=={{Assessment}}==
+{{Media of the day|year=2010|month=07|day=01}}
+{{Media of the day|year=2010|month=03|day=17}}
+
+[[Category:Audio files of classical music by Enrico Caruso]]
+[[Category:Audio files of La donna è mobile]]

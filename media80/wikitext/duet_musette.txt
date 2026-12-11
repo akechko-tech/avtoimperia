@@ -1,0 +1,25 @@
+== {{int:filedesc}} ==
+{{Information
+| description = {{en|1=Duet Musette
+<br>Folk sounds from the continent. This is not a traditional anything, just improvisation in two chords.}}
+| date = 2007-01-01
+| author={{Creator:Kevin MacLeod}}
+| source = mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Duet%20Musette.mp3
+<br>Info: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100250
+| permission = 
+https://creativecommons.org/licenses/by/3.0/
+| other fields = 
+{{Information field|name=Instruments|value=Accordion, Violin}}
+{{Information field|name=Feel|value=Dark, Mysterious}}
+{{Information field|name=Tempo|value=60 bpm}}
+{{Information field|name=Genre|value=World}}
+{{Information field|name=Length|value=2:20}}
+{{Information field|name=Instruments|value=Accordion, Violin}}
+{{Information field|name=ISRC|value=USUAN1100250}}}}
+
+== {{int:license-header}} ==
+{{CC-BY-3.0|1=Duet Musette Kevin MacLeod (incompetech.com)}}
+
+
+[[Category:Music files uploaded by Fæ]]
+[[Category:World music from Incompetech]]

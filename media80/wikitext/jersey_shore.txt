@@ -1,0 +1,13 @@
+{{Information
+|Description={{en|The march "On Jersey Shore" by Arthur Pryor (1904), performed by the United States Marine Band. Recorded Thursday, November 7, 2002 at the University of Massachusetts-Amherst Fine Arts Center Concert Hall as part of the 2002 National Concert Tour. Colonel Timothy W. Foley, conducting.}}
+|Source=http://marineband.usmc.mil/audio_resources/web_exclusives/index.htm
+|Date=*Composition: 1904
+*Performance: {{ISOdate|2002-11-07}}
+|Author=*Composition: Arthur Pryor
+*Performance: United States Marine Band
+|Permission=;Composition{{PD-1923}}
+;Performance{{PD-USGov-Military-Marines}}
+|other_versions=
+}}
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Arthur Pryor]]

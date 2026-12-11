@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1905 recording of Eugen Philippi's "Der Rixdorfer" (1889), arranged by Max Büchner, without the original lyrics by Oskar Klein, but with a comedic skit written by Martin Bendix and performed by the Büchner-Kapelle with Gustav Schönwald, rereleased in 1914 as "Rixdorfer Bauern-Polka"}}
+|date=1889 (creation), 1895 (official publication), 1905 (Bendix' text/dialog & Büchner's arrangement), 1905 (Edison cylinder recording), 1914 (Homokord rerelease)
+|source=https://archive.org/details/78_rixdorfer-bauern_gbia3020330a
+|author=traditional Bohemian polka, adapted by Benjamin Bilse (ca. 1871) and reworked by Eugen Philippi (1899, original copyright holder as composer, officially published in 1895, op. 18, died 1920); arrangement by Max Büchner (died 1906); text/dialog by Martin Bendix (died 1915); performed by the Büchner-Kapelle with Gustav Schönwald (died 1919) / recorded in 1905 (Edison Gold Walze 15 250); rereleased in Germany by Homokord (1914)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-100}}{{PD-US-expired}}{{PD-EU-audio}}{{PD-US-record-expired}}
+
+[[Category:Music of Germany]]
+[[Category:Music of Berlin]]

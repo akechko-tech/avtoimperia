@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=«Тройка» («...[https://ru.wikipedia.org/wiki/Ямщик#Влияние_на_культуру Вот мчится тройка почтовая]»), народная песня в исполнении [[:ru:Вавич, Михаил Иванович|Михаила Вавича]] с аккомпанементом оркестра}}
+|date=1908-07-03
+|source=archives de --[[User:Финитор|Finitor]] <br>вероятно, запись с пластинки фирмы «Патé Рекордъ», ~ 1908 г. ( № 27633 ) <br>состояние фонограммы оставляет желать лучшего, кое-как удалось подреставрировать
+|author=''песня народная'' (одна из многих на эту тему), исполняет, опять же, [[:ru:Вавич, Михаил Иванович|Михаил Вавич]], ''после всего''
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-old}}
+
+[[Category:Mikhail Vavich]]
+[[Category:Troikas in art]]
+[[Category:Romances (music)]]
+[[Category:Vot mchitsa troyka pochtovaya]]

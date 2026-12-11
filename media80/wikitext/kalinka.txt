@@ -1,0 +1,18 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{ru|1=Песня "Калинка", исполненная Альбертом Янпольским.}}
+{{en|1=Kalinka performed by Albert Janpolski.}}
+{{fr|La chanson ''Kalinka'', interprétée par Albert Yanpolsky.}}
+|Source={{IA|78_kalinka_albert-janpolski_gbia0420126a}}
+|Date=1910
+|Author=Victor Records
+|Permission=
+|other_versions=
+}}
+
+{{PD-US-record-expired}}
+
+[[Category:Kalinka]]
+[[Category:Audio files of male vocalists]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files of songs in Russian]]

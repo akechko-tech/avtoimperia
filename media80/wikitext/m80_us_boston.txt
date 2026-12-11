@@ -1,0 +1,19 @@
+{{Information
+|Description    ={{en|1=Performer: Unknown artist (band)<br>
+Vocal range: Instrumental<br>
+Title/Work: Boston Commandery March (1892)<br>
+Composer: [[Wikipedia:Thomas Morrill Carter|Thomas Morrill Carter]] (1841-1934)<br>
+Genre: March music<br>
+First recording date: 1907<br>
+First release date: 1907}}
+|Source         =http://pool.publicdomainproject.org/index.php/Busy-bee-d47-87
+|Author         =[[User:Pdproject|Carl Flisch]]
+|Date           =2013-06-25
+|Permission     =
+|other_versions =
+}}
+{{Pdproject}}
+{{PD-old-70-1923}}
+[[Category:1900s music]]
+[[Category:Busy-Bee Records]]
+[[Category:Swiss Foundation Public Domain]]

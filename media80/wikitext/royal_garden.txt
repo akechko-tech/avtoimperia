@@ -1,0 +1,24 @@
+=={{int:filedesc}}==
+{{Information
+|description=[[:en:Royal Garden Blues|Royal Garden Blues]] by Clarence Williams and Spencer Williams 1919
+|date=1919
+|source={{From YouTube|1=62rgpXi1E6w|2=Royal Garden Blues by Clarence & Spencer Williams (1919, Blues piano)}}
+|author={{c|Clarence Williams}} (1889/1893/1898 - 1965) and [[:en:Spencer Williams|Spencer Williams]] (1889 - 1965) 
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD-old}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:Gardens in art]]
+[[Category:Clarence Williams]]
+[[Category:1919 compositions]]
+[[Category:Jazz standards]]
+[[Category:Audio files of 1919]]
+[[Category:Audio files of jazz music]]
+[[Category:Audio files of blues]]
+[[Category:Audio files of piano music]]
+[[Category:B-flat major]]

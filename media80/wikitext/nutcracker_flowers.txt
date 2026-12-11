@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|Description={{it|Lavoro da me ottenuto tramite sintetizzatore virtuale con banco Giant SoundFont 1.0.sf2 (262 MB) e SynthFont 1.613. Post elaborazione (GoldWave 5.58): Reverb time: 0,500 s; Volume: -21 db; Delay scale: 1.}}
+|Source={{transferred from|it.wikipedia|}}
+|Date={{Original upload date|2012-07-10}}
+|Author={{Creator:Pyotr Ilyich Tchaikovsky}}
+{{user at project|Pracchia-78|wikipedia|it}}
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+{{PD-user-it|Pracchia-78}}
+
+== {{Original upload log}} ==
+{{original description|it.wikipedia|Pyotr_Ilyich_Tchaikovsky_Valzer_dei_fiori.ogg}}
+* 2012-07-10 15:56 [[:it:User:Pracchia-78|Pracchia-78]] 0×0× (12839339 bytes) ''<nowiki>Lavoro da me ottenuto tramite sintetizzatore virtuale con banco Giant SoundFont 1.0.sf2 (262 MB) e SynthFont 1.613. Post elaborazione (GoldWave 5.58): Reverb time: 0,500 s; Volume: -21 db; Delay scale: 1.</nowiki>''
+
+[[Category:Audio files of the Nutcracker]]

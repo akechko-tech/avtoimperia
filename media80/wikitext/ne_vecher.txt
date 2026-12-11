@@ -1,0 +1,14 @@
+<!--This file was moved here using FileImporter from https://it.wikipedia.org/wiki/File:%D0%9E%D0%B9_%D0%B4%D0%B0_%D0%BD%D0%B5_%D0%B2%D0%B5%D1%87%D0%B5%D1%80_-_Oy,_to_ne_vecher.ogg-->
+== {{int:filedesc}} ==
+{{Information
+|Description={{it|Ой да не_вечер - Oy, to ne vecher. File da me creato tramite sintetizzatore virtuale con banco audio AirFont 380 GM Final.sf2 (263 MB) e strumento 029{{=}}Overdriven Guitar del banco audio Titanic 200 GS 1.2.sf2 (275 MB). Post elaborazione: sofware Linux MultiMedia Studio 0.4.15.}}
+|Date= 
+|Source= {{own}} 
+|Author= Pracchia-78
+|Permission=
+|Other versions=
+}}
+== {{int:license-header}} ==
+{{PD-self}}
+
+[[Category:Russian traditional songs]]

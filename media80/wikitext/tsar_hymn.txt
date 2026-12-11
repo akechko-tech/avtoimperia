@@ -1,0 +1,17 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|1=God Save The Tsar! Russian national anthem 1833 to 1917. Recorded in 1915. Performed by the chorus and orchestra of St. Petersburg Philharmonic Society}}
+|Source= Russian Anthems Museum (http://www.hymn.ru/index-en.html)
+|Author= Alexei Lvov & Vasily Zhukovsky
+|Date=1915
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+{{PD-US-record-expired}}
+{{PD-old}}
+
+[[Category:God Save the Tsar!]]
+
+{{Closed captions}}

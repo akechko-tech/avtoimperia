@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1="Чешская полька". Исполняет хор гармонистов под управлением В.С.Варшавского}}
+|date=1908
+|source=Российский государственный архив фонодокументов. Фонд № 35. Фирма «Зонофон Рекорд». URL: http://ргафд.рф/nauchno-spravochnyi-apparat/obzor-fondov/fondy-do-1917-fond-35-zonofon-rekord.shtml
+|author=Народная музыка
+|permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-100}}
+
+{{RGAFD-voice}}
+[[Category:Audio files of polka music]]
+[[Category:WikiMusic project]]

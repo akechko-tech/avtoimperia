@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="The President's Own" United States Marine Band presents Johann Strauss I's Radetzky March. Conducted by Col. John R. Bourgeois. From the album "Sound Off," recorded in 1992. http://www.marineband.marines.mil/
+
+Liner notes: http://www.marineband.marines.mil/Portals/175/Docs/Audio/Educational_Series/sound_off/sound_off.pdf
+Listen to the album: https://www.youtube.com/playlist?list=PLA7no0L9zTk70Zp--i7lsJaTx1PP3cMHf}}
+|date=1992
+|source={{From YouTube|1=Co7oK70zdRg|2=STRAUSS Radetzky March - "The President's Own" U.S. Marine Band}}
+|author=[https://www.youtube.com/@usmarineband United States Marine Band]
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD-USMC}}
+;Composition
+{{PD/1923|1849}}
+[[Category:Uploaded with video2commons]]
+[[Category:Radetzky March]]
+[[Category:Audio files of music by the military bands of the United States Marine Corps]]

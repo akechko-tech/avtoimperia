@@ -1,0 +1,22 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1924 sound recording of ''The Wreck on the Old Southern 97'' released by Edison and performed by Vernon Dalhart}}
+|date=1924
+|source=https://adp.library.ucsb.edu/index.php/matrix/detail/2000156500/9514-The_wreck_on_the_Southern_Old_97
+|author=Henry Whittier (lyricist and composer);
+
+Vernon Dalhart (vocalist : tenor vocal)	
+Frank Ferera (instrumentalist : guitar)	
+Vernon Dalhart (instrumentalist : harmonica)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired}}
+
+[[Category:Country music of the United States]]
+[[Category:Vernon Dalhart]]
+[[Category:Songs about trains]]
+[[Category:Audio files of 1924]]

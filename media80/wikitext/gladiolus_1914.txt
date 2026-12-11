@@ -1,0 +1,27 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = Scott Joplin
+ |lyrics_writer    =
+ |performer        = Pathé Dance Orchestra 
+ |title            = "Gladiolus Rag"
+|description={{en|1=This track of Scott Joplin's Gladiolus Rag was recorded by the Pathé Dance Orchestra (Record‎– B.5054). It was Recorded in 1914.}}
+ |composition_date =[https://web.archive.org/web/19980120122121/http://www.trachtman.org/ragtime/index.htm  {{before|1917-01-01}}]
+ |performance_date = 1914
+ |notes            =
+ |record_ID        =
+ |image            = 
+ |references       =
+|source={{From YouTube|1=IhBCCQtz6fU|2=Gladiolus Rag-Scott Joplin, Pathe Dance Orchestra 1914}}
+ |permission       =
+ |other_versions=}}
+
+=={{int:license-header}}==
+;Composition
+{{PD/1923|1917}}
+;Performance
+{{PD-US-record-expired}}
+
+
+
+[[Category:Uploaded with video2commons]]
+[[Category:Audio files of ragtime music]]

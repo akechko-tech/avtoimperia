@@ -1,0 +1,11 @@
+{{Information
+|Description=Дубинушка - Фёдор Шаляпин
+|Source=http://www.sovmusic.ru/download.php?fname=dubina
+|Date={{other date|<|1917}}
+|Author=Фёдор Шаляпин
+|Permission={{PD-RusEmpire}}
+|other_versions=
+}}
+[[Category:Audio files of Feodor Chaliapin]]
+[[Category:Audio files of songs of Russia]]
+[[Category:The Song of the Volga Boatmen]]

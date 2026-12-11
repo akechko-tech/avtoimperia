@@ -1,0 +1,13 @@
+{{Information
+|Description={{en|Four [[:en:ruffles and flourishes|ruffles and flourishes]], followed by the Grandioso of [[:en:The Stars and Stripes Forever|The Stars and Stripes Forever]] (its last 32 measures), performed by the U.S. Army Band. This combination is used to provide musical honors to senior civilian government officials.}}
+|Source=http://www.usarmyband.com/Audio/ceremonial_music_guide.html
+|Date=
+|Author=*Performance: U.S. Army Band
+|Permission=;Performance
+{{PD-USGov-Army}}
+;Composition (Stars and Stripes Forever)
+{{PD-US}}
+|other_versions=
+}}
+[[Category:Audio files of music by the United States Army Band]]
+[[Category:Audio files of the Stars and Stripes Forever]]

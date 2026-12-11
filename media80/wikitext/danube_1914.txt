@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1="Дунайские волны", вальс}}
+|date=1914
+|source=Российский государственный архив фонодокументов. Фонд № 35. Фирма «Зонофон Рекорд». URL: http://ргафд.рф/nauchno-spravochnyi-apparat/obzor-fondov/fondy-do-1917-fond-35-zonofon-rekord.shtml
+|author=Автор: И.Иванович, исполнитель: Духовой оркестр общ-ва "Зонофон"
+|permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-100}}
+
+{{RGAFD-voice}}
+
+[[Category:WikiMusic project]]
+[[Category:Audio files of music of Russia]]
+[[Category:Danube in art]]
+[[Category:Music in 1914]]
+[[Category:Waves of the Danube]]

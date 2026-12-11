@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Twelfth Street Rag}}
+|date=1921
+|source=https://www.library.ucsb.edu/OBJID/Cylinder1383
+|author=Imperial Marimba Band
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+;Composition
+{{PD-old-auto-expired|deathyear=1949}}
+
+;Recording
+{{PD-US-record-expired|country=US}}
+
+[[Category:Jazz standards]]
+[[Category:Euday Louis Bowman]]

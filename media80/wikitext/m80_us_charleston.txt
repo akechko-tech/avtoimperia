@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = Cecil Mack {{and}} James P. Johnson
+ |performer        = Arthur Gibbs and His Gang
+ |title            = "Charleston"
+ |description      =
+ |performance_date = 1923
+ |record_label     = Victor
+ |record_ID        = 19165
+ |source           = https://adp.library.ucsb.edu/index.php/matrix/detail/800002770/B-28729-Charleston
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired|country=US}}
+
+[[Category:Audio files of songs of the United States]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files of 1923]]

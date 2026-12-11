@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1923 sound recording of ''Last Night on the Back Porch'' by the Paul Whiteman Orchestra.}}
+|date=1923-10-19
+|source=https://adp.library.ucsb.edu/index.php/matrix/detail/800002561/B-28529-Last_night_on_the_back_porch_I_loved_her_best_of_all
+|author=Carl Schraubstader and Lew Brown (composition); Paul Whiteman Orchestra and American Quartet (performance)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired|country=US}}
+
+[[Category:Audio files of the Paul Whiteman Orchestra]]
+[[Category:Last Night on the Back Porch]]
+[[Category:American Quartet]]
+[[Category:Audio files of 1923]]

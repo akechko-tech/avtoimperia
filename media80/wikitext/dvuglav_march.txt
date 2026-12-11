@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1="Под двуглавым орлом". Исполняет Военный оркестр под управлением Ф.Ф.Шоллера}}
+|date={{other date|before|1915}}
+|source=Российский государственный архив фонодокументов. Фонд № 35. Фирма «Зонофон Рекорд». URL: http://ргафд.рф/nauchno-spravochnyi-apparat/obzor-fondov/fondy-do-1917-fond-35-zonofon-rekord.shtml
+|author={{Creator:Richard Wagner}}
+|permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-100}}
+
+{{RGAFD-voice}}
+[[Category:Audio files of operas by Richard Wagner]]
+[[Category:Audio files of opera music]]
+[[Category:Audio files of music by Richard Wagner]]
+[[Category:WikiMusic project]]

@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|Description    = {{en|{{w|Gioachino Rossini}}'s ''{{w|William Tell Overture}}'' (1829) on the ''Grand Scenes'' (2000) album performed by the {{w|United States Marine Corps Band}}, recorded June 5–9, 2000, at the Center for the Arts, {{w|George Mason University}}, {{w|Fairfax, Virginia|Fairfax}}, {{w|Virginia}}. {{w|Ranz des Vaches}} begins at 5:14 and finale at 7:30.}}
+|Source         = https://web.archive.org/web/1/www.marineband.usmc.mil/downloads/audio/overture_to_william_tell.mp3.
+|Author         = Gioachino Rossini, transcribed by Wenzel Sedlak; performed by the United States Marine Corps Band (director: Timothy Foley).
+|Date           = Original work 1829; transcription ''c.'' 2000.
+}}
+
+== {{int:license-header}} ==
+{{PD-USGov-Military-Marines}}
+{{PD-old-100}}
+
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:Audio files of William Tell]]
+[[Category:Ranz des vaches]]

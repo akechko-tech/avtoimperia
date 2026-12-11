@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Swan Lake Op.20 No.2.Waltz}}
+|date=1933-07-22
+|source=[http://charm.rhul.ac.uk/ CHARM] - HMV
+|author={{Creator:Pyotr Ilyich Tchaikovsky}}<br/>John Barbirolli conducting the London Philharmonic Orchestra
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-EU-audio}}
+
+[[Category:Audio files of Swan Lake]]
+[[Category:PD EU Audio]]
+[[Category:Audio files of 1933]]

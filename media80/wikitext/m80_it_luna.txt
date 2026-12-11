@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Musical work
+|composer = {{Anonymous}}
+|lyrics_writer = {{Anonymous}}
+|performer = {{Creator:Domenico Fiorentino}}
+|title = ''La luna chiena''
+|description = Recorded by La voce del padrone
+|composition_date = {{other date|?}}
+|performance_date = 1956
+|record_ID = IT-DDS0000062282000500
+|image = ICBSA Antologia della canzone napoletana, volume 3, lato A.jpg
+|source = {{Institution:ICBSA}}
+}}
+
+=={{int:license-header}}==
+{{cc-by-sa-4.0}}
+
+[[Category:Audio files from Istituto centrale per i beni sonori ed audiovisivi]]
+[[Category:Domenico Fiorentino]]
+[[Category:Uploaded with pattypan]]

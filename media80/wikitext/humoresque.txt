@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|Description= Humoresque Op. 101 No. 7, arranged for piano and viola by Elias Goldstein
+|Source = The Al Goldstein collection in the [http://music.ibiblio.org/pub/multimedia/pandora/vorbis/index.html Pandora Music] repository at ibiblio.org in the [http://music.ibiblio.org/pub/multimedia/pandora/vorbis/contrib/Goldstein_string_duo/index.html Goldstein string duo directory].
+|Date =
+|Author ={{Creator:Antonín Dvořák}}
+Elias Goldstein (viola) and Monica Pavel (piano)
+
+|Permission = The [http://music.ibiblio.org/pub/multimedia/pandora/vorbis/Read.html license information] states that this file is "available for free download subject to the [[EFF OAL]]" (Open Audio License), which in turn [https://web.archive.org/web/20040803083103/http://www.eff.org/IP/Open_licenses/eff_oal.html is interchangeable] with the [[CC-BY-SA-2.0]].
+}}
+== {{int:license-header}} ==
+{{cc-by-sa-2.0}}
+
+[[Category:Audio files of music by Antonín Dvořák]]
+[[Category:Pandora Music]]
+[[Category:Viol music]]
+[[Category:Humoresque (Dvořák)]]

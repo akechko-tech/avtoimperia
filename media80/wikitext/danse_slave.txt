@@ -1,0 +1,26 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=''Le roi malgre lui'' (''The King in Spite of Himself''): "Danse Slave" performed by the Concert Band of the United States Air Force Band. Track 1 from ''French Impressions'' (2000).<ref>https://www.naxos.com/catalogue/item.asp?item_code=75442260492</ref><ref>https://kjos.com/person/view?id=874</ref>}}
+|date=2000
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+
+|author=Composition: Emmanuel Chabrier; Arrangement: Lawrence Odom; Performance: United States Air Force Band, Concert Band; Recording: United States Air Force
+|permission=
+|other versions=
+}}
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|deathyear=1894}}
+;Arrangement{{PD-USGov-Military-Air Force}}
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+== References ==
+{{reflist}}
+
+[[Category:Audio files of music by the United States Air Force Band]]
+[[Category:Emmanuel Chabrier]]
+[[Category:Audio files of opera music]]

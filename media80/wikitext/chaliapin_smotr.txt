@@ -1,0 +1,14 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=The Night Parade: written by Mikhail Glinka, sung by Feodor Chaliapin}}
+|date={{other date|s|1920}}
+|source=https://rusklarom.narod.ru/glinka.htm
+|author=Mikhail Glinka (composer), Feodor Chaliapin (singer)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-70-expired}}
+
+[[Category:Audio files of music by Mikhail Glinka]]

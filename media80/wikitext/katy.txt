@@ -1,0 +1,22 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|"[[:en:K-K-K-Katy|K-K-K-Katy]]" by [[:w:en:Geoffrey O'Hara|Geoffrey O'Hara]]. Singer is [[:w:en:Billy Murray (singer)|Billy Murray]].}}
+|Source=https://www.firstworldwar.com/audio/katy.htm
+|Author=singer Billy Murray (1877-1954), lyrics and music Geoffrey O'Hara (1882–1967)
+|Date=1918
+|Permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+Recording{{PD-old-auto-record-expired|country=US|deathyear=1954}}
+Composition{{PD-old-auto-expired|country=US|deathyear=1967}}
+
+[[Category:Audio files of 1918]]
+[[Category:Audio files of music]]
+[[Category:Audio files of Billy Murray]]
+[[Category:Geoffrey O'Hara]]
+[[Category:K-K-K-Katy]]
+[[Category:Music in 1918]]
+
+{{Closed captions}}

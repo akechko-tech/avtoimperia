@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1924 sound recording of ''Big Bad Bill (Is Sweet William now)'' performed by Billy Murray}}
+|date=1924
+|source=https://adp.library.ucsb.edu/index.php/matrix/detail/800005303/B-31095-Big_Bad_Bill_Is_Sweet_William_now
+|author=Composition: Jack Yellen (lyrics); Milton Ager (music)
+
+Performance: Billy Murray (vocalist); Nathaniel Shilkret (conductor)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired}}
+
+[[Category:Big Bad Bill (Is Sweet William Now)]]
+[[Category:Audio files of Billy Murray]]
+[[Category:Media uploaded for Public Domain Day 2025]]

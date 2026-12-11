@@ -1,0 +1,35 @@
+{{Musikverket-audio
+| title = Bondbröllop
+| description = {{sv|1='''Medverkande''': O.W. Sundkvist, Handklaver
+
+'''Matrisnummer''': 49102
+
+'''Samling''': Stig Petterssons samling (Svenskt visarkiv)
+
+'''Anmärkning''': Skivan tvättad med Project WashIt innan digitiseringen.}}
+| performance_date = 1909
+| performer = Oscar Sundquist
+| composer = Trad.
+| record_label = {{Q|Q58164391}}: 49102 / 49103
+| ID = 78F_0822A
+| source =
+
+[https://katalog.visarkiv.se/lib/views/rec/ShowRecord.aspx?id=622698 78F_0822A]
+{{Visarkivet cooperation project}}
+| permission = {{Cc-zero-Musikverket|url=https://urn.kb.se/resolve?urn=urn:nbn:se:statensmusikverk-56467|date=2023-11-17}}
+| notes = {{sv|1='''Inspelningsformat''': Grammofonskiva 78 rpm, 25 cm
+
+'''Digitaliseringsdatum''': 2026-04-22
+
+'''Digitaliseringsformat''': Arkivfil: 96 kHz, 24 bit mono wave
+
+'''Digitaliserare''': Svenskt visarkiv / Enheten för ljud och rörlig bild
+
+'''Digitaliseringsutrustning''': OS: Windows 11 Enterprise 23H2. AD-Omvandlare: Lynx Hilo, Ljudkort: Motu 24Ai.<br />Grammofon: Technics SL-1000MKIIP, nålmikrofon: Shure M97/SS35C 3.3 CT. Förförstärkare Sentec EQ10 200Hz/8000Hz. Programvara: Adobe Audition 2024
+
+'''Digitaliseringskommentar''': Två arkivfiler sparade: en via EQ en utan EQ: R1. Lyssningsfilen automatiskt klickrensad.}}
+}}
+
+[[Category:Media contributed by the Swedish Performing Arts Agency: 2026-11]]
+[[Category:Uploaded with OpenRefine]]
+[[Category:Audio files of 1909]]

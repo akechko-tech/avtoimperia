@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Sweet Georgia Brown by Ben Bernie Orchestra}}
+|date=1925-03-19
+|source=https://archive.org/details/1925-USA-Archives-1925-03-19-Ben-Bernie-Orch-Sweet-Georgia-Brown
+|author=Ben Bernie Orchestra
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired}}
+
+[[Category:Music in 1925]]
+[[Category:Ben Bernie]]
+[[Category:Audio files of 1925]]
+[[Category:Undeleted in 2026]]

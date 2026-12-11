@@ -1,0 +1,14 @@
+{{Information
+|Description={{en|[[:en:Johann Strauss II|Johann Strauss II]]'s overture to the opera ''[[:en:The Gypsy Baron|The Gypsy Baron]]'', played by the U.S. Marine Band for the album ''Overtures''.}}
+|Source=''[http://www.marineband.usmc.mil/audio_resources/discography/overtures.htm Overtures]'' [https://web.archive.org/web/20121019075118/http://www.marineband.usmc.mil/audio_resources/discography/overtures.htm 2012 Archive]
+|Date=*Composition: 1885
+*Performance: 1991
+|Author=*Composition: Johann Strauss II
+*Performance: United States Marine Band
+|Permission=;Composition{{PD-old-100}}
+;Performance{{PD-USGov-Military-Marines}}
+|other_versions=
+}}
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:Audio files of music by Johann Strauss II]]
+[[Category:Der Zigeunerbaron]]

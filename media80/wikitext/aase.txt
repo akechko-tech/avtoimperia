@@ -1,0 +1,14 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=Peer Gynt Suite No. 1, Op. 46 - II. Aase's Death}}
+|Source         ={{Musopen|http://www.musopen.org/music/piece/1568}}
+|Author         =Musopen Symphony Orchestra
+|Date           =
+|Permission     =
+|other_versions ={{fl|Grieg - Peer Gynt Suite No. 1, Op. 46 - II. The Death of Aase (Musopen Symphony).flac}}
+}}
+== {{int:license-header}} ==
+{{Cc-zero}}
+
+[[Category:Peer Gynt (Grieg)]]
+[[Category:Audio files of music by Edvard Grieg]]

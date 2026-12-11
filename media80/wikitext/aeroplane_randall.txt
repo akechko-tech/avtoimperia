@@ -1,0 +1,22 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Berte C. Randall - That Aeroplane Rag (1911)}}
+|date=2026-02-17
+|source={{own}}
+|author=[[User:Gnissah|Gnissah]]
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+;Composition
+{{PD/1923}}
+;Performance
+{{self|Cc-by-sa-3.0}}
+
+[[Category:Audio files of music of the United States]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of piano music]]
+[[Category:Piano music]]
+[[Category:Ragtime]]
+[[Category:Berte C. Randall]]

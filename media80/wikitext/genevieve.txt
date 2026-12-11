@@ -1,0 +1,16 @@
+{{Information
+|Description={{en|The galop from the operetta ''[[:en:Geneviève de Brabant|Geneviève de Brabant]]'' by [[:en:Jacques Offenbach|Jacques Offenbach]], transcribed by [[:en:John R. Bourgeois|John R. Bourgeois]], and played by the United States Marine Band under Bourgeois's direction. This piece is an instrumental version of the "Gendarmes' Duet", and formed the basis of the "[[:en:Marines' Hymn|Marines' Hymn]]".}}
+|Source=[http://www.marineband.usmc.mil/audio_resources/discography/fife_drum.htm From Fife and Drum]
+|Date=*Composition: 1867
+*Performance: 1988
+|Author=*Composition: Jacques Offenbach (1819–1880)
+*Performance: United States Marine Band
+|Permission=;Composition{{PD-old-100}}
+;Performance{{PD-USGov-Military-Marines}}
+|other_versions=
+}}
+
+[[Category:Audio files of music by Jacques Offenbach]]
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:Geneviève de Brabant (Offenbach)]]
+[[Category:Galop]]

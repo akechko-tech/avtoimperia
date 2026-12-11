@@ -1,0 +1,30 @@
+=={{int:filedesc}}==
+{{Musical work
+|composer=Scott Joplin and Scott Hayden, arranged by Colonel John R. Bourgeois.
+|lyrics_writer    =
+|performer= [[:w:United States Marine Corps Band|United States Marine Corps Band]]
+ |title            =  
+|Description    ={{en|1="[[:w:Sunflower Slow Drag|Sunflower Slow Drag]]" is a [[:w:ragtime|ragtime]] composition by [[:w:Scott Joplin|Scott Joplin]] and [[:w:Scott Hayden|Scott Hayden]], performed as a wind band arrangement of a piano original. Recorded between May 23 and 27, 1994 by the [[:w:United States Marine Corps Band|United States Marine Corps Band]] at the Center for the Arts at [[:w:George Mason University|George Mason University]] in Fairfax County, Virginia.}}
+|composition_date  = {{Circa|1901}}
+ |performance_date = 1994-05
+ |notes            =
+ |record_ID        =
+ |image            =
+ |references       =
+|Source         =https://web.archive.org/web/20121020073342im_/http://www.marineband.usmc.mil/downloads/audio/sunflower_slow_drag.mp3
+ |permission       =
+ |other_versions   =
+}}
+
+== {{int:license-header}} ==
+;Performance
+{{PD-USGov-Military-Marines}}
+;Composition
+{{PD/1923|1917}}
+
+[[Category:1901 works in the United States]]
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Music in 1901]]
+[[Category:Audio files of music by Scott Joplin]]
+[[Category:Audio files of ragtime music]]
+[[Category:Scott Hayden]]

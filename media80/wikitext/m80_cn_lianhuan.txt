@@ -1,0 +1,10 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{zh|1=高胡独奏 广东音乐 连环扣}}
+|Source         ={{own}}
+|Author         =Composed by 嚴老烈, record by: [[User:David290|David290]], performed by :Zhang Peijian
+|Date           =Composed in early 20 century [http://dragons-music.net/index.php?route=product/product&product_id=198]
+|permission = {{PermissionTicket|id=2019040110006084|user=廣九直通車}}{{cc-by-sa-4.0|张沛坚{{en|1=Zhang Peijian}}}}
+|other_versions =
+}}
+[[Category:Erhu]]

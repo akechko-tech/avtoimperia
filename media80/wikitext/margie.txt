@@ -1,0 +1,35 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = {{q|Q443047}}, {{q|Q1676392}}, {{q|Q1261089}}
+ |lyrics_writer    =
+ |performer        = [[w:Original Dixieland Jass Band|Original Dixieland Jass Band]]
+ |title            = Margie - Medley Fox Trot
+ |description      = {{en|"'''[[w:Margie|Margie]]'''", also known as "'''My Little Margie'''", is a 1920 popular song composed in collaboration by vaudeville performer and pianist [[w:Con Conrad|Con Conrad]] and ragtime pianist [[w:J. Russel Robinson|J. Russel Robinson]], a member of the [[Original Dixieland Jazz Band]].}}
+ |composition_date = 1920
+ |performance_date = 1920
+ |notes={{en|1=Digitized at 78 revolutions per minute. Four stylii were used to transfer this record. They are 3.8mil truncated eliptical, 2.3mil truncated conical, 2.8mil truncated conical, 3.3mil truncated eliptical.}}
+ |record_ID        ='''Matrix number''': 18717A
+'''Catalog number''': 18717-A
+ |image            = Margie - Original Dixieland Jazz Band - Label.png
+ |references       =
+ |source           = {{Internet Archive link|78_margie_original-dixieland-jazz-band-con-conrad-j-r-robinson_gbia0014641a}}
+ |permission       =
+ |other_versions   =
+ |other_fields     = {{Information field |name=B-Side |value=''[https://archive.org/details/78_palesteena_original-dixieland-jazz-band-j-r-robinson-con-conrad_gbia0014641b Palesteena]''}}
+{{Information field |name=Boxid |value= IA1608618<br />IA1501125}}
+{{Information field |name=Collection-catalog-number |value=GBIA0014641A}}
+{{Information field |name=Condition |value=Good}}
+{{Information field |name=External-identifier |value=[https://archive.org/search.php?query=external-identifier%3A%22urn%3Amatrix_no%3A18717A%22 urn:matrix_no:18717A]}}
+{{Information field |name=Genre |value= Dance}}
+{{Information field |name=Identifier |value=78_margie_original-dixieland-jazz-band-con-conrad-j-r-robinson_gbia0014641a}}
+{{Information field |name=Location |value=USA}}
+{{Information field |name=Scanner |value= Internet Archive Python library 1.7.1}}
+{{Information field |name=Scanningcenter |value=George Blood, L.P.}}
+}}
+
+=={{int:license-header}}==
+
+{{Template:PD-US-record-expired|country=US}}
+
+[[Category:Margie (song)]]
+[[Category:Original Dixieland Jass Band]]

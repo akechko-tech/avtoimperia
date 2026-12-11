@@ -1,0 +1,25 @@
+{{Media of the day|year=2011|month=1|day=30}}
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|"[[:w:en:It's a Long Way to Tipperary|It's a Long Way to Tipperary]]" is a British music hall and marching song written by [[:w:en:Jack Judge|Jack Judge]] that, allegedly, was written for a 5 shilling bet in Stalybridge, on 30 January 1912 and performed the next night at the local music hall.}}
+{{es|"Es un largo camino a Tipperary" es un music hall británico y canción de marcha escrita por Jack Judge que, supuestamente, fue escrito por una apuesta de cinco chelines en Stalybridg el 30 de enero de 1912 y tocada la noche siguiente en una sala de música local.}}
+{{fr|[[:fr:It's a Long Way to Tipperary|"It's a Long Way to Tipperary"]] ''(La route est longue jusqu'à Tipperary)'' est une chanson de music-hall (et un chant de marche) britannique, composée par Jack Judge à Stalybridge, le 30 janvier 1912, et interprétée la nuit suivante dans le music-hall local.}}
+|Source=[https://archive.org/details/AlbertFarrington Internet Archive: Free Download: It's a Long, Long Way to Tipperary (1915)]
+|Date=*Composed 1912
+*Recorded 1915
+|Author=*Written by Jack Judge
+*Performed by Albert Farrington
+|Permission=
+|other_versions=*Original MP3 file available at source
+*[[:File:AlbertFarrington-ItsaLongLongWaytoTipperary1915a.ogg]] (original MP3 converted to OGG, no other changes)
+*File:AlbertFarrington-ItsaLongLongWaytoTipperary1915b.ogg (static removed, snipped dead time at end)
+}}
+
+== {{int:license-header}} ==
+===Composition copyright===
+{{PD-old-80-expired}}
+
+===Recording copyright===
+{{PD-US-record-expired}}{{PD-UK-audio}}
+
+[[Category:It's a Long Way to Tipperary]]

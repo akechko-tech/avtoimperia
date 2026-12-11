@@ -1,0 +1,30 @@
+== {{int:filedesc}} ==
+{{Information
+|Description='''''A Night on the Bare Mountain''''', commonly referred to as '''''Night on Bald Mountain'''''.
+|Source=http://www.musopen.com 
+<small>''Source might be http://musopen.org/music/piece/178''</small>
+|Date=Composition: 1886
+|Author=
+*Composer:{{Creator:Modest Mussorgsky}}
+*<small>Performer might be Skidmore College Orchestra</small>
+*Recorder : <small>''not specified''</small>
+|Permission={{PermissionTicket|id=2008012110017088}}
+|other_versions=
+}}
+
+=={{int:license-header}}==
+Music: {{PD-old-100}}
+
+Recording: {{PD-author|[http://musopen.com Musopen]}}
+Public domain music from Musopen
+
+''Q: What restrictions are there for the music downloaded from this site, can I edit it? Share it? Use it for a film project? A: The music on this site is given a public domain license, therefore, there are technically no restrictions on what you do with it. We do ask, out of courtesy, two things. One, that you do not directly sell our recordings for profit, as a great amount of work has been donated to this project, and for the benefit of the public, not profit. Two, we ask that any commerical or derived works attribute Musopen somewhere, to give credit to this project. And for all the film students emailing, yes you may use it in your film, you can then sell the film, containing our music. It's in the public domain afterall. '' -- http://www.musopen.com/faq.html
+
+Musopen has requested in-line attribution in any article this file is used in. 
+
+[[Category:Audio files of music by Modest Mussorgsky|Night on Bald Mountain]]
+[[Category:Music in 1886]]
+[[Category:Musopen]]
+[[Category:Symphonic works]]
+[[Category:Skidmore College Orchestra]]
+[[Category:Night on Bald Mountain]]

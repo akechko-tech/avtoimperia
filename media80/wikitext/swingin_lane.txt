@@ -1,0 +1,43 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = [[w:Isham Jones|Isham Jones]]
+ |lyrics_writer    = [[w:Gus Kahn|Gus Kahn]]
+ |performer        = [[w:Isham Jones|Isham Jones' Orchestra]]
+ |title            = ''Swingin' Down the Lane''
+ |description      = {{en|"''Swingin' Down the Lane''" is a 1923 song composed by [[w:Isham Jones|Isham Jones]] with lyrics by [[w:Gus Kahn|Gus Kahn]].<ref>{{cite web
+ | last =
+ | first =
+ | author-link =
+ | title = Swingin' Down the Lane. An Old-Fashioned Song With a Fox Trot Swing.
+ | publisher = Johns Hopkins University, Lester S. Levy Collection of Sheet Music
+ | date =
+ | url = http://jhir.library.jhu.edu/handle/1774.2/7760 
+ | format =
+ | doi =
+ | accessdate = 2012-11-06}}</ref> Jones' instrumental version was  second to "[[W:March of the Wooden Soldiers|March of the Wooden Soldiers]]" in the list of top songs for 1923. Other popular versions in 1923 were by [[w:Ben Bernie|Ben Bernie]], and The Columbians.<ref>{{cite book|last1=Whitburn|first1=Joel|title=Joel Whitburn's Pop Memories 1890-1954|date=1986|publisher=Record Research Inc|location=Wisconsin, USA|isbn=0-89820-083-0|page=[https://archive.org/details/joelwpopmemories00whit/page/588 588]|url-access=registration|url=https://archive.org/details/joelwpopmemories00whit/page/588}}</ref>}}
+ |composition_date = 1923
+ |performance_date = May 4, 1923
+ |notes={{en|1=Digitized at 78 revolutions per minute. Four stylii were used to transfer this record. They are 3.8 mil truncated conical, 2.3 mil truncated conical, 2.8 mil truncated conical, 3.3 mil truncated conical.}}
+ |record_ID        ='''Matrix number''': 2438A
+'''Catalog number''': 2438-A
+ |image            = Swingin' Down The Lane - Isham Jones Orchestra.png
+ |references       =
+ |source           = {{Internet Archive link|78_swingin-down-the-lane_isham-jones-orchestra-kahn-isham-jones_gbia0005244a}}
+ |permission       =
+ |other_versions   =
+ |other_fields     = {{Information field |name=B-Side |value=''[https://archive.org/details/78_whos-sorry-now_isham-jones-orchestra-kalmar-ruby-snyder_gbia0005244b Who's Sorry Now]''}}
+{{Information field |name=Boxid |value=  IA1440107<br />IA1608803<br />IA1569417}}
+{{Information field |name=Collection-catalog-number |value=GBIA0005244A}}
+{{Information field |name=Identifier |value=78_swingin-down-the-lane_isham-jones-orchestra-kahn-isham-jones_gbia0005244a}}
+{{Information field |name=Genre |value=Popular Music}}
+{{Information field |name=Location |value=USA}}
+{{Information field |name=Scanner |value= Internet Archive Python library 1.6.0.dev1}}
+{{Information field |name=References |value= {{Reflist}}}}
+}}
+
+=={{int:license-header}}==
+
+{{Template:PD-US-record-expired}}
+
+[[Category:Swingin' Down the Lane]]
+[[Category:Isham Jones]]

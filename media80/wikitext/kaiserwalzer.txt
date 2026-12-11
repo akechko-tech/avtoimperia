@@ -1,0 +1,14 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=Emperor waltz by Strauss (section)}}
+|Source         ={{Musopen|https://musopen.org/music/43943-klange-im-walzertakt-mit/}}
+|Author         ={{unknown|author}}
+|Date           =
+|Permission     =
+|other_versions =
+}}
+== {{int:license-header}} ==
+{{Cc-zero}}
+
+[[Category:Kaiserwalzer]]
+[[Category:Audio files of music by Johann Strauss II]]

@@ -1,0 +1,31 @@
+
+
+=={{int:filedesc}}== 
+{{Musical work
+|description={{en|1=Original listing and sheet music here: https://musescore.com/user/36482158/scores/12096733?from=youtube_share 
+ Ernest Clinton Keithley was a musician and singer, best remembered as a songwriter, who lived in Louisville, Kentucky and later Chicago. He wrote several ragtime compositions, starting with this one in 1908. Not to be confused with Eubie Blake's "Merry Widow Rag" which might date from the same period. Franz Lehar's famous Merry Widow Waltz dates from 1905. This rag was self-published by Keithley's own Keith Music Co. in Louisville in 1908.
+
+Original score source was from the Charles Templeton Sheet Music Collection at Mississippi State University at this link:
+https://scholarsjunction.msstate.edu/cht-sheet-music/12804/
+This is a reproduction of the original score, several corrections were made.
+
+ }}
+ |composer         =  Ernest Clinton Keithley 
+ |lyrics_writer    = 
+ |performer        =  
+ |title            = 
+ |composition_date = 1908
+ |performance_date =  
+ |notes            =
+ |record_ID        =
+ |image            =
+ |references       = 
+|source={{From YouTube|1=GsC1wc8agCo|2=Merry Widow Rag by E. Clinton Keithley (1908)}}
+ |permission       =
+ |other_versions   =
+}}
+
+=={{int:license-header}}==
+{{PD/1923|1955}}
+
+[[Category:Uploaded with video2commons]]

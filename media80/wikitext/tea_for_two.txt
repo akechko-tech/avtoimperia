@@ -1,0 +1,22 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1924 sound recording of ''Tea for two'' from No, No, Nanette by Helen Clark & Lewis James}}
+|date=1924
+|source=https://www.loc.gov/item/jukebox-71398/
+|author=  James, Lewis -- Vocalist -- Tenor Vocal
+  Prince, Charles Adams -- Conductor -- Conductor
+  Caesar, Irving -- Lyricist -- Lyricist
+  Youmans, Vincent -- Composer -- Composer
+  Clark, Helen -- Vocalist -- Soprano Vocal
+
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired}}
+
+[[Category:Tea for Two (song)]]
+[[Category:Helen Clark (singer)]]
+[[Category:Lewis Lyman James]]
+[[Category:Audio files of 1924]]

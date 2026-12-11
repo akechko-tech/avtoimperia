@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1905 recording of Harry Tally singing "Wait 'Till the Sun Shines, Nellie" accompanied by an orchestra (Victor 4551)}}
+|date=1905-12-08
+|source={{From YouTube|1=gBNo55cahOE|2=https://www.youtube.com/watch?v=gBNo55cahOE}}
+|author=Harry Tally
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired|country=US}}
+
+[[Category:Harry Tally]]
+[[Category:Music in 1905]]
+[[Category:Audio files of music]]
+[[Category:Audio files from Victor Records]]
+[[Category:Wait 'Till the Sun Shines, Nellie]]
+[[Category:Audio files of 1905]]

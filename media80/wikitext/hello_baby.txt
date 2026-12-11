@@ -1,0 +1,20 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=Arthur Collins' original 1899 recording of "Hello Ma Baby" by Joseph E. Howard and Ida Emerson. 
+|Source=[https://archive.org/details/ArthurCollins-OneOfAmericasFirstTopHitSingers The Internet Archive], restoration by the uploader
+|Date=1899
+|Author=Joseph E. Howard and Ida Emerson
+|Permission=
+|other_versions=
+}}
+{{Restored|click removal, hiss reduction}}
+
+== {{int:license-header}} ==
+{{PD-US-record-expired}}
+
+[[Category:Arthur Collins (singer)]]
+[[Category:Audio files with lyrics]]
+[[Category:Hello! Ma Baby]]
+[[Category:Music in 1899]]
+
+{{Closed captions}}

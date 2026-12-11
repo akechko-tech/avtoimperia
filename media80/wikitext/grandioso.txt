@@ -1,0 +1,13 @@
+{{Information
+|Description    =[[File:World Class Marches album cover.jpg|100x100px|right]]{{en|1=[[:en:Roland F. Seitz|Roland F. Seitz]]'s 1909 ''March Grandioso'', recorded by the U. S. Navy Band for the album "World Class Marches"}}
+|Source         =[http://www.navyband.navy.mil/sounds.shtml] – [http://www.navyband.navy.mil/Sounds/Concert%20Band/WorldClassMarches/March%20Grandioso.mp3]
+|Author         =*Composition: [[:en:Roland F. Seitz|Roland F. Seitz]] (1867–1946)
+*Performance: U.S. Navy Band
+|Date           =*Composition: 1909
+*Album: {{date|2006|09}}
+|Permission     =;Composition{{PD-US}}
+;Performance{{PD-USGov-Navy}}
+|other_versions =
+}}
+[[Category:Military marches]]
+[[Category:Audio files of music by the United States Navy Band]]

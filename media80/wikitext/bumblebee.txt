@@ -1,0 +1,27 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=''Tale of Tsar Saltan'', Op. 57: "Flight of the Bumblebee" performed by the Concert Band of the United States Air Force Band of the Rockies. Track 6 from ''Hands Across the Sea'' (2007).<ref>https://www.naxos.com/catalogue/item.asp?item_code=75442260442</ref><ref>https://en.wikipedia.org/wiki/Nikolai_Rimsky-Korsakov</ref><ref>http://music.utsa.edu/index.php/faculty_page/gary-poffenbarger-tuba</ref>}}
+|date=2007
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+|author=Composition: {{Creator:Nikolai Rimsky-Korsakov}}
+Arrangement: Gary Poffenbarger; Performance: United States Air Force Band of the Rockies, Concert Band; Recording: United States Air Force
+|permission=
+|other versions=
+}}
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|deathyear=1908}}
+;Arrangement{{PD-USGov-Military-Air Force}}
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+==References==
+{{reflist}}
+
+[[Category:Audio files of music by Nikolai Rimsky-Korsakov]]
+[[Category:The Tale of Tsar Saltan (opera)]]
+[[Category:Music in 2007]]
+[[Category:Audio files of music by the United States Air Force Band of the Rockies]]

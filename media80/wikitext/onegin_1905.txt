@@ -1,0 +1,14 @@
+{{Information
+|Description=Victor 31463 image, Eugene Onegin : Aria composed by Peter Ilich Tchaikovsky, performed by Albert Janpolski
+|Source={{LOC-music|857}}https://www.loc.gov/jukebox/recordings/detail/id/857
+|Date=1905-10-20
+|Author=Victor Records
+|Permission={{PD-US-record-expired}}
+|other_versions=[[File:Victor 31463-Eugene Onegin-Aria.jpg|thumb|left]]
+}}
+
+[[Category:Audio files of Eugen Onegin]]
+[[Category:Albert Janpolski]]
+[[Category:Audio files of 1905]]
+[[Category:Audio files of male vocalists]]
+[[Category:Audio files from Victor Records]]

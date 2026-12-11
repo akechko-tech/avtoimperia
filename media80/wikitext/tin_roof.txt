@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1923 sound recording of The Original Memphis Five performing "Tin Roof Blues", a song by the New Orleans Rhythm Kings}}
+|date=11-16-1923
+|source=https://adp.library.ucsb.edu/index.php/matrix/detail/800002758/B-28718-Tin_roof_blues
+|author=Leon Roppolo (composer), Ben Pollack (composer), Paul Mares (composer), G. Mares (composer), Mel Stitzel (composer); The Original Memphis Five (performers)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired}}
+
+[[Category:Tin Roof Blues]]
+[[Category:Victor Records artists]]
+[[Category:Jazz standards]]

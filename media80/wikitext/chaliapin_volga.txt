@@ -1,0 +1,24 @@
+== {{int:filedesc}} ==
+{{Musical work
+|composer         =
+|lyrics_writer    = traditional
+|performer        = {{Creator:Feodor Chaliapin}}
+|title            = {{en|Ej, uhnem! (Song of the Volga Boatmen)}}{{ru|Эй, ухнем!}}
+|description      =
+|composition_date =
+|performance_date = 
+|image            = Feodor Chaliapin - Song of the Volga Boatmen - Victor 14901A.jpg
+|record_ID        = Victor 14901A
+|notes            = 
+|references       =
+|source           = [[:File:Record_Digitization_Studio.jpg|Digitized]] by [[user:Jarekt]]
+|permission       = 
+|other_versions   = Side B: [[:File:Feodor Chaliapin - Song of the Flea - Victor 14901B.ogg]]
+}}
+
+== {{int:license-header}} ==
+{{PD-old-auto|deathyear=1938}}{{PD-US-record}}
+
+[[Category:Audio files of Feodor Chaliapin]]
+[[Category:The Song of the Volga Boatmen]]
+[[Category:Folk songs of Russia]]

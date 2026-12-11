@@ -1,0 +1,72 @@
+{
+ "m80_cn_yuda": {
+  "key": "[\"File:\\u96e8\\u6253\\u82ad\\u8549.ogg\", 0, 240, 0, 0, \"v3\"]",
+  "title": "File:雨打芭蕉.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E9%9B%A8%E6%89%93%E8%8A%AD%E8%95%89.ogg",
+  "d": 240,
+  "size": 2931019
+ },
+ "m80_cn_lianhuan": {
+  "key": "[\"File:\\u8fde\\u73af\\u6263.ogg\", 0, 226, 0, 0, \"v3\"]",
+  "title": "File:连环扣.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E8%BF%9E%E7%8E%AF%E6%89%A3.ogg",
+  "d": 225.4,
+  "size": 2754963
+ },
+ "m80_cn_erquan": {
+  "key": "[\"File:\\u4e8c\\u6cc9\\u6620\\u6708.ogg\", 0, 240, 0, 0, \"v3\"]",
+  "title": "File:二泉映月.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E6%B3%89%E6%98%A0%E6%9C%88.ogg",
+  "d": 240,
+  "size": 2926323
+ },
+ "m80_cn_yangguan": {
+  "key": "[\"File:Guqin-Yangguan Sandie.ogg\", 0, 240, 0, 0, \"v3\"]",
+  "title": "File:Guqin-Yangguan Sandie.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Guqin-Yangguan_Sandie.ogg",
+  "d": 240,
+  "size": 2960712
+ },
+ "m80_cn_zuiyu": {
+  "key": "[\"File:Guqin-Zuiyu Changwan.ogg\", 0, 240, 0, 0, \"v3\"]",
+  "title": "File:Guqin-Zuiyu Changwan.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Guqin-Zuiyu_Changwan.ogg",
+  "d": 240,
+  "size": 2969976
+ },
+ "m80_cz_slavonic2": {
+  "key": "[\"File:Slavonic Dance No. 2 - Strolling Strings - United States Air Force Band.mp3\", 0, 209, 0, 0, \"v3\"]",
+  "title": "File:Slavonic Dance No. 2 - Strolling Strings - United States Air Force Band.mp3",
+  "page": "https://commons.wikimedia.org/wiki/File:Slavonic_Dance_No._2_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+  "d": 208.1,
+  "size": 2504807
+ },
+ "m80_cz_smetana": {
+  "key": "[\"File:Smetana - polka a minor op 12.ogg\", 0, 177, 0, 0, \"v3\"]",
+  "title": "File:Smetana - polka a minor op 12.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Smetana_-_polka_a_minor_op_12.ogg",
+  "d": 176.0,
+  "size": 2143983
+ },
+ "m80_cz_polka1908": {
+  "key": "[\"File:\\u0427\\u0435\\u0448\\u0441\\u043a\\u0430\\u044f \\u043f\\u043e\\u043b\\u044c\\u043a\\u0430.oga\", 0, 111, 1, 0, \"v3\"]",
+  "title": "File:Чешская полька.oga",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%88%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%BE%D0%BB%D1%8C%D0%BA%D0%B0.oga",
+  "d": 110.2,
+  "size": 906153
+ },
+ "m80_cz_lvisilou": {
+  "key": "[\"File:Lv\\u00ed silou March 1911.ogg\", 0, 155, 1, 0, \"v3\"]",
+  "title": "File:Lví silou March 1911.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lv%C3%AD_silou_March_1911.ogg",
+  "d": 154.0,
+  "size": 1267875
+ },
+ "m80_us_hawaii": {
+  "key": "[\"File:Frank Ferera, Helen Louise - Hawaiian Portuguese Tango.ogg\", 0, 190, 1, 0, \"v3\"]",
+  "title": "File:Frank Ferera, Helen Louise - Hawaiian Portuguese Tango.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Frank_Ferera,_Helen_Louise_-_Hawaiian_Portuguese_Tango.ogg",
+  "d": 189.1,
+  "size": 1544788
+ }
+}

@@ -1,0 +1,17 @@
+{{Information
+|Description    ={{en|1="La gaucha Manuela", tango, by Juan Maglio (Pacho) Cuartet. Maglio (bandoneon), Luciano Rios (guitar), Jose "Pepino" Bonano (violin), and Carlos "Hernani" Macchi (flute). Recorded 1912.}}
+{{es|1="La gaucha Manuela", tango, por el Cuarteto de Juan Maglio (Pacho): Maglio (bandoneón),  Luciano Ríos (guitarra), José "Pepino" Bonano (violín corneta) y Carlos "Hernani" Macchi, (flauta). Grabado 1912.}}
+{{it|1="La gaucha Manuela", tango, eseguito da Cuarteto de Juan Maglio (Pacho): Maglio (bandoneón),  Luciano Ríos (chitarra), José "Pepino" Bonano (violín corneta) e Carlos "Hernani" Macchi, (flauto). Registrazione 1912.}}
+|Source         ={{own}}
+|Author         =Juan Maglio (died 1934)
+|Date           =1912
+|Permission     = [http://infoleg.mecon.gov.ar/infolegInternet/anexos/40000-44999/42755/texact.htm Argentina Law 11.723]. ART 5: copyright of the author: 70 years from his/her death. ART 5º bis, included by Law nº 26.570, rules that interpretation rights ended at 70 years from the publication date. "La propiedad intelectual sobre sus interpretaciones o ejecuciones fijadas en fonogramas corresponde a los artistas intérpretes por el plazo de SETENTA (70) años contados a partir del 1º de enero del año siguiente al de su publicación".  
+|other_versions =
+}}
+{{Copyright information
+ |recording={{PD-US-record-expired|PD-AR-Music|country=AR|used-with-US=true}}
+ |musical composition={{PD-old-auto-expired|deathyear=1934}}
+ |lyrics={{PD-old-auto-expired|deathyear=1934}}
+}}
+[[Category:Guardia Vieja Tangos]]
+[[Category:Juan Maglio]]

@@ -1,0 +1,18 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=Traditional American blues performed by the Victor Military Band
+|Source=[https://www.youtube.com/watch?v=DoPo9bdMWcg YouTube]
+|Date=1916
+|Author=performed by the Victor Military Band
+|Permission={{PD-Traditional}} {{PD-US-record-expired}}
+|other_versions=
+}}
+
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files of 1916]]
+[[Category:Music in 1916]]
+[[Category:Jazz ensembles from the United States]]
+[[Category:Audio files of jazz music]]
+[[Category:Audio files of blues]]
+[[Category:Hesitation blues]]
+[[Category:E major]]

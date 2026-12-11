@@ -1,0 +1,15 @@
+{{Information
+|Description    ={{en|1="La sonámbula", tango by Juan Maglio (Pacho). Record in 1912.}}
+|Source         =Columbia Record T 658, 1912
+|Author         =Pascual Cardarópoli (dead 1929)
+|Date           =1912-12-31
+|Permission     = [http://infoleg.mecon.gov.ar/infolegInternet/anexos/40000-44999/42755/texact.htm Argentina Law 11.723]. ART 5: copyright of the author: 70 years from his/her death. ART 5º bis, included by Law nº 26.570, rules that interpretation rights ended at 70 years from the publication date. "La propiedad intelectual sobre sus interpretaciones o ejecuciones fijadas en fonogramas corresponde a los artistas intérpretes por el plazo de SETENTA (70) años contados a partir del 1º de enero del año siguiente al de su publicación".
+|other_versions =
+}}
+{{Copyright information
+ |recording={{PD-US-record-expired|PD-AR-Music|country=AR|used-with-US=true}}
+ |musical composition={{PD-old-auto-expired|deathyear=1934}}
+ |lyrics={{PD-old-auto-expired|deathyear=1934}}
+}}
+[[Category:Guardia Vieja Tangos]]
+[[Category:Juan Maglio]]

@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Information
+|description={{de|1=Interpret: Odeon-Orchester <br>
+Komponist: Louis Ganne<br>
+Titel: Lothringer-Marsch (Marche Lorraine)<br>
+Erstveröffentlichung: um 1910}}
+|date=2011-11-11
+|source=[http://de.publicdomainproject.org/index.php/PD:RAKO-SD25-00001 Public Domain Projekt]
+|author=[[User:Pdproject|Carl Flisch]]
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{Pdproject-wmde}}
+{{PD-old-70-1923}}
+
+[[Category:Odeon (record label)]]
+[[Category:1910s music]]
+[[Category:Swiss Foundation Public Domain]]

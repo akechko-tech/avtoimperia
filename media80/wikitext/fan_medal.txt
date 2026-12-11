@@ -1,0 +1,10 @@
+{{Information
+|Description    ={{en|1=Four ruffles and flourishes, played by the United States Army Band}}
+|Source         =http://www.usarmyband.com/Audio/ceremonial_music_guide.html
+|Author         =United States Army Band
+|Date           =
+|Permission     ={{PD-USGov-Army}}
+|other_versions =
+}}
+
+[[Category:Audio files of music by the United States Army Band]]

@@ -1,0 +1,26 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer = {{Creator:John Philip Sousa}}
+ |lyrics_writer = 
+ |performer = United States Marine Band
+ |title = "The Washington Post"
+ |description = John Philip Sousa's "The Washington Post" (1889) as performed by the United States Marine Band. Track 38 from the band's 2017 album ''The Complete Marches of John Philip Sousa: Vol. 3 (1889-1898)''. Conducted by Lieutenant Colonel Jason K. Fettig.
+ |composition_date = 1889
+ |performance_date = 2017
+ |notes = 
+ |record_ID = 
+ |image = 
+ |references = 
+ |source = https://www.marineband.marines.mil/Audio-Resources/The-Complete-Marches-of-John-Philip-Sousa/
+ |permission = 
+ |other_versions = [[:File:Sousa's "The Washington Post" - United States Marine Band (2017).ogg]] (ogg version, lower quality)
+}}
+
+=={{int:license-header}}==
+;Composition{{PD-old-auto-expired|1932}} 
+;Performance/Recording{{PD-USGov-Military-Marines}}
+
+[[Category:The Complete Marches of John Philip Sousa: Vol. 3 (1889-1898)]]
+[[Category:The Washington Post (march)]]
+
+[[Category:Uploaded with pattypan]]

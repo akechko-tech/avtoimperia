@@ -1,0 +1,15 @@
+{{Information
+|Description={{en|The Polka from [[:en:Bedřich Smetana|Bedřich Smetana]]'s ''[[:en:The Bartered Bride|The Bartered Bride]]'', played in an transcription by the U.S. Marine Band for the album ''Courtly Dances''.}}
+|Source=''[http://marineband.usmc.mil/audio_resources/discography/courtly_dances.htm Courtly Dances]''
+|Date=*Composition: 1860s
+*Performance: 1994
+|Author=*Composition: Bedřich Smetana
+*Transcription: Lt. Col. Jack Kline, United States Marine Band
+*Performance: United States Marine Band
+|Permission={{PD-USGov-Military-Marines}}
+;Composition{{PD-old-100}}
+|other_versions=
+}}
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:Audio files of music by Bedřich Smetana]]
+[[Category:The Bartered Bride]]

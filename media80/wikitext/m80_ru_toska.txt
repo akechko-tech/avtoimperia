@@ -1,0 +1,14 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=Вальс "Тоска" ("На муромской дорожке"), Оркестр "Зонофон", 1908}}
+|date=1908
+|source=https://www.russian-records.com/details.php?image_id=16707
+|author=Михаил Георгиевич Обычайко, Оркестр "Зонофон", 1908
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-RusEmpire}}
+
+[[Category:On the Murom path]]

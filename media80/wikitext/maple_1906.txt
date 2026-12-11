@@ -1,0 +1,32 @@
+=={{int:filedesc}}==
+{{Musical work
+|composer={{creator:Scott Joplin}}
+|lyrics_writer=
+|performer=United States Marine Corps Band
+|title="Maple Leaf Rag"
+|description={{en|1=A 1906 recording of American composer Scott Joplin's Maple Leaf Rag (1899) played by the United States Marine Band. This is one of the earliest known recordings of this work by Joplin (according to a discography of 78rpm recordings of Joplin works compiled by David A Jasen in "Scott Joplin - Collected Piano Works" 1981). Converted from MP3 to Ogg Vorbis with a slight trim of the beginning and end by Major Bloodnok.
+
+The discography of Joplin's work on 78 rpm records compiled by David A Jasen in "Complete works of Scott Joplin" indicates this is the third known recording of the Maple Leaf Rag. Edward A Berlin's book "King of Ragtime" in a note on p310 indicates that the recording of 1902 listed by Jasen is not infact the work by Joplin, making the 1906 recording the second existing record. Edwards's [http://www.perfessorbill.com/ragtime3_alt.shtml web-page] and [http://www.redhotjazz.com/wswbnd.html this page] demonstrate that there are no known existing copies of the 1903 cylinder recording by Wilbur Sweatman and His Band.}}
+
+|composition_date=1899
+|performance_date=1906-10
+|notes=
+|references= 
+|source=https://archive.org/details/UnitedStatesMarineBand
+*{{cite book | last= Berlin |first= Edward A. |year= 1994 |title= King of Ragtime: Scott Joplin and His Era |publisher= Oxford Univ. Press |isbn=0195101081}}
+*{{cite book |last= Jasen |first=David A. |editor1-last=Lawrence |editor1-first=Vera Brodsky |title=Scott Joplin Complete Piano Works |chapter= Discography of 78 rpm Records of Joplin Works |year= 1981 |publisher=New York Public Library |isbn=087104272X}}
+*{{cite web |url= http://www.perfessorbill.com/ragtime3_alt.shtml |title= "Perfessor" Bill's guide to notable Ragtime Era Composers |last= Edwards |first= "Perfessor" Bill |year= 2010 |accessdate= 28 July 2011 |archivedate= 2011-09-27 |archiveurl= https://web.archive.org/web/20110927095521/http://www.perfessorbill.com/ragtime3_alt.shtml }}
+*{{cite web | url = http://www.redhotjazz.com/wswbnd.html | title = Wilbur Sweatman and His Band | author = RedHotJazz | accessdate = 25 July 2011 | archive-date = 2013-06-21 | archive-url = https://web.archive.org/web/20130621043521/http://www.redhotjazz.com/wswbnd.html }}
+|permission={{PD-old-70-expired}}
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-USGov-Military-Marine Corps}}
+{{PD-US-record-expired}}
+
+[[Category:1899 works in the United States]]
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Audio files of ragtime music]]
+[[Category:Maple Leaf Rag]]
+[[Category:Audio files of music by Scott Joplin]]

@@ -1,0 +1,107 @@
+=={{int:filedesc}}==
+
+{{Musical_work
+ | composer = Jeremiah Clarke | composition_date = 
+ | description = Title/Work: A Trumpet Voluntary 
+
+Content: -
+
+Genre(s): Chamber music
+
+Author(s)/(Composer(s): Henry Purcell (1659-1695) (in fact the work of Jeremiah Clarke (1674-1707))
+
+Music arranger(s): none
+
+Lyricist(s): none
+
+Performer(s): London Brass Players; Trumpet: Harry Mortimer (1902-1992); Organ: Reginald Foort (1893-1980)
+
+Conductor: George Weldon (1908-1963)
+
+Place of recording: EMI Studio No. 1, Abbey Road, London (United Kingdom)
+
+1st release date: 1949
+
+1st recording date: 8 November 1948
+ | image = 
+ | lyrics_writer =  | notes = 
+ | other_fields = 
+ | other_versions = 
+ | performance_date = 1949
+ | performer =  | permission = {{Cc-zero-project}} {{Pd-old-70}}
+ | record_ID = 
+ | references = 
+ | source = {{Pdproject/source_url|Columbia-dx1536-cax10357}}
+ | title = 
+}}
+
+{{Uploaded with GWToolset
+ | gwtoolset-title = CC0-CH - London Brass Players - A Trumpet Voluntary - Jeremiah Clarke - Columbia-dx1536-cax10357
+ | gwtoolset-url-to-the-media-file = http://pool.publicdomainproject.org/audio/flac/columbia/columbia-dx1536-cax10357.flac
+}}
+
+
+
+<!-- <metadata_mapped_json>{"composer":"Jeremiah Clarke","composition_date":null,"description":"Title\/Work: A Trumpet Voluntary \n\nContent: -\n\nGenre(s): Chamber music\n\nAuthor(s)\/(Composer(s): Henry Purcell (1659-1695) (in fact the work of Jeremiah Clarke (1674-1707))\n\nMusic arranger(s): none\n\nLyricist(s): none\n\nPerformer(s): London Brass Players; Trumpet: Harry Mortimer (1902-1992); Organ: Reginald Foort (1893-1980)\n\nConductor: George Weldon (1908-1963)\n\nPlace of recording: EMI Studio No. 1, Abbey Road, London (United Kingdom)\n\n1st release date: 1949\n\n1st recording date: 8 November 1948","image":null,"lyrics_writer":null,"notes":null,"other_fields":null,"other_versions":null,"performance_date":"1949","performer":null,"permission":"{{Cc-zero-project}} {{Pd-old-70}}","record_ID":null,"references":null,"source":"{{Pdproject\/source_url|Columbia-dx1536-cax10357}}","title":null,"gwtoolset-title":"CC0-CH - London Brass Players - A Trumpet Voluntary - Jeremiah Clarke - Columbia-dx1536-cax10357","gwtoolset-url-to-the-media-file":"http:\/\/pool.publicdomainproject.org\/audio\/flac\/columbia\/columbia-dx1536-cax10357.flac"}</metadata_mapped_json> -->
+
+<!-- <metadata_raw>
+&lt;record&gt;
+
+&lt;description&gt;
+
+Title/Work: A Trumpet Voluntary 
+
+Content: -
+
+Genre(s): Chamber music
+
+Author(s)/(Composer(s): Henry Purcell (1659-1695) (in fact the work of Jeremiah Clarke (1674-1707))
+
+Music arranger(s): none
+
+Lyricist(s): none
+
+Performer(s): London Brass Players; Trumpet: Harry Mortimer (1902-1992); Organ: Reginald Foort (1893-1980)
+
+Conductor: George Weldon (1908-1963)
+
+Place of recording: EMI Studio No. 1, Abbey Road, London (United Kingdom)
+
+1st release date: 1949
+
+1st recording date: 8 November 1948
+
+&lt;/description&gt;
+
+&lt;date&gt;1949&lt;/date&gt;
+
+&lt;source&gt;{{Pdproject/source_url|Columbia-dx1536-cax10357}}&lt;/source&gt;
+
+&lt;author&gt;Jeremiah Clarke&lt;/author&gt;
+
+&lt;permission&gt;{{Cc-zero-project}} {{Pd-old-70}}&lt;/permission&gt;
+
+&lt;url&gt;http://pool.publicdomainproject.org/audio/flac/columbia/columbia-dx1536-cax10357.flac&lt;/url&gt;
+
+&lt;title&gt;CC0-CH - London Brass Players - A Trumpet Voluntary - Jeremiah Clarke - Columbia-dx1536-cax10357&lt;/title&gt;
+
+&lt;/record&gt;
+</metadata_raw> -->
+
+
+
+[[Category:CC-Zero-Project]]
+[[Category:Media contributed by the CC-ZERO-PROJECT]]
+[[Category:Music in 1949]]
+[[Category:Prince of Denmark's March]]
+[[Category:Audio files of music by Jeremiah Clarke]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files of music by Henry Purcell]]
+[[Category:George Weldon]]
+[[Category:London Brass Players]]
+[[Category:Harry Mortimer]]
+[[Category:Reginald Foort]]
+[[Category:Brass recording in the Abbey Road Studios]]
+[[Category:November 1948 in London]]
+[[Category:Abbey Road Studios (flat list)]]
+[[Category:Files by Namrood]]

@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=Дни нашей жизни, маршъ Чернецкаго. Орк. 1-го Сумск. Гусарск. полка подъ упр. А.К.Марквардта}}
+|date=1910-08-16
+|source=http://www.russian-records.com/details.php?image_id=5206
+|author=Л.С. Чернецкий, Орк. 1-го Сумск. Гусарск. полка под упр. А.К.Марквардта
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-RusEmpire}}
+
+[[Category:Military marches]]
+[[Category:Lev Chernetsky]]

@@ -1,0 +1,22 @@
+== {{int:filedesc}} ==
+{{Musical work
+|composer         =
+|lyrics_writer    = 
+|performer        = {{Creator:Feodor Chaliapin}}
+|title            = {{en|Song of the Flea}}
+|description      =
+|composition_date =
+|performance_date = 
+|image            = Feodor Chaliapin - Song of the Flea - Victor 14901B.jpg
+|record_ID        = Victor 14901B
+|notes            = 
+|references       =
+|source           = [[:File:Record_Digitization_Studio.jpg|Digitized]] by [[user:Jarekt]]
+|permission       = 
+|other_versions   = Side B: [[:File:Feodor Chaliapin - Song of the Volga Boatmen - Victor 14901A.ogg]]
+}}
+
+== {{int:license-header}} ==
+{{PD-old-auto|deathyear=1938}}{{PD-US-record}}
+
+[[Category:Audio files of Feodor Chaliapin]]
