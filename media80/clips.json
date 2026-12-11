@@ -404,5 +404,61 @@
   "page": "https://commons.wikimedia.org/wiki/File:Stockholmsschottis_-_SMV_-_78F_0732B.wav",
   "d": 160.5,
   "size": 1321009
+ },
+ "m80_se_hammarby": {
+  "key": "[\"File:Hammarby-polka - SMV - 78F 0666B.wav\", 0, 188, 1, 0, \"v3\"]",
+  "title": "File:Hammarby-polka - SMV - 78F 0666B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Hammarby-polka_-_SMV_-_78F_0666B.wav",
+  "d": 187.7,
+  "size": 1544367
+ },
+ "m80_se_sundsvall": {
+  "key": "[\"File:Sundsvallsvalsen - SMV - 78F 0703B.wav\", 0, 182, 1, 0, \"v3\"]",
+  "title": "File:Sundsvallsvalsen - SMV - 78F 0703B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Sundsvallsvalsen_-_SMV_-_78F_0703B.wav",
+  "d": 181.7,
+  "size": 1496758
+ },
+ "m80_se_grasko": {
+  "key": "[\"File:Gr\\u00e4sk\\u00f6valsen - SMV - 78F 0842A.wav\", 0, 167, 1, 0, \"v3\"]",
+  "title": "File:Gräskövalsen - SMV - 78F 0842A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%A4sk%C3%B6valsen_-_SMV_-_78F_0842A.wav",
+  "d": 166.7,
+  "size": 1372151
+ },
+ "m80_se_bagskytt": {
+  "key": "[\"File:B\\u00e5gskytten - SMV - 78F 0676A.wav\", 0, 168, 1, 0, \"v3\"]",
+  "title": "File:Bågskytten - SMV - 78F 0676A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:B%C3%A5gskytten_-_SMV_-_78F_0676A.wav",
+  "d": 168,
+  "size": 1382140
+ },
+ "m80_se_varmland": {
+  "key": "[\"File:V\\u00e4rmlandshambo - SMV - 78F 0692B.wav\", 0, 181, 1, 0, \"v3\"]",
+  "title": "File:Värmlandshambo - SMV - 78F 0692B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:V%C3%A4rmlandshambo_-_SMV_-_78F_0692B.wav",
+  "d": 180.9,
+  "size": 1487949
+ },
+ "m80_se_medhenne": {
+  "key": "[\"File:Med henne, hambo av H\\u00e4ggbom - SMV - 78F 0116B.wav\", 0, 147, 1, 0, \"v3\"]",
+  "title": "File:Med henne, hambo av Häggbom - SMV - 78F 0116B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Med_henne,_hambo_av_H%C3%A4ggbom_-_SMV_-_78F_0116B.wav",
+  "d": 146.4,
+  "size": 1204676
+ },
+ "m80_se_amorin": {
+  "key": "[\"File:Det bor i varje hj\\u00e4rta en liten amorin - SMV - 78F 2103A.wav\", 0, 178, 1, 0, \"v3\"]",
+  "title": "File:Det bor i varje hjärta en liten amorin - SMV - 78F 2103A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Det_bor_i_varje_hj%C3%A4rta_en_liten_amorin_-_SMV_-_78F_2103A.wav",
+  "d": 177.7,
+  "size": 1461531
+ },
+ "m80_se_parad": {
+  "key": "[\"File:Kungl. S\\u00f6dermanlands Reg - s paradmarsch - SMV - 78F 1294B.wav\", 0, 142, 1, 0, \"v3\"]",
+  "title": "File:Kungl. Södermanlands Reg - s paradmarsch - SMV - 78F 1294B.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Kungl._S%C3%B6dermanlands_Reg_-_s_paradmarsch_-_SMV_-_78F_1294B.wav",
+  "d": 141.7,
+  "size": 1165983
  }
 }
