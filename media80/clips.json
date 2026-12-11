@@ -572,5 +572,61 @@
   "page": "https://commons.wikimedia.org/wiki/File:Valley_of_Yah_-_Dimensions_in_Blue_-_United_States_Air_Force_Band_of_the_West.mp3",
   "d": 240,
   "size": 2937162
+ },
+ "m80_us_rubber": {
+  "key": "[\"File:Rubber Grommets and Liquor - Dimensions in Blue - United States Air Force Band of the West.mp3\", 0, 240, 0, 0, \"v3\"]",
+  "title": "File:Rubber Grommets and Liquor - Dimensions in Blue - United States Air Force Band of the West.mp3",
+  "page": "https://commons.wikimedia.org/wiki/File:Rubber_Grommets_and_Liquor_-_Dimensions_in_Blue_-_United_States_Air_Force_Band_of_the_West.mp3",
+  "d": 240,
+  "size": 2944795
+ },
+ "m80_it_funiculi": {
+  "key": "[\"File:Funicul\\u00ec Funicul\\u00e0 Daddi 3569e.ogg\", 0, 143, 1, 0, \"v3\"]",
+  "title": "File:Funiculì Funiculà Daddi 3569e.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Funicul%C3%AC_Funicul%C3%A0_Daddi_3569e.ogg",
+  "d": 142.3,
+  "size": 1173916
+ },
+ "m80_it_graziella": {
+  "key": "[\"File:ICBSA Anonimo - Graziella.ogg\", 0, 240, 1, 0, \"v3\"]",
+  "title": "File:ICBSA Anonimo - Graziella.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:ICBSA_Anonimo_-_Graziella.ogg",
+  "d": 240,
+  "size": 1979636
+ },
+ "m80_it_angelare": {
+  "key": "[\"File:ICBSA Anonimo - Angelar\\u00e8.ogg\", 0, 147, 1, 0, \"v3\"]",
+  "title": "File:ICBSA Anonimo - Angelarè.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:ICBSA_Anonimo_-_Angelar%C3%A8.ogg",
+  "d": 146.2,
+  "size": 1203747
+ },
+ "m80_it_luna": {
+  "key": "[\"File:ICBSA Anonimo - La luna chiena.ogg\", 0, 176, 1, 0, \"v3\"]",
+  "title": "File:ICBSA Anonimo - La luna chiena.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:ICBSA_Anonimo_-_La_luna_chiena.ogg",
+  "d": 175.9,
+  "size": 1447481
+ },
+ "m80_it_marenara": {
+  "key": "[\"File:ICBSA Donizetti - Canzona marenara.ogg\", 0, 192, 1, 0, \"v3\"]",
+  "title": "File:ICBSA Donizetti - Canzona marenara.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:ICBSA_Donizetti_-_Canzona_marenara.ogg",
+  "d": 191.7,
+  "size": 1578985
+ },
+ "m80_uk_daisy": {
+  "key": "[\"File:Daisy Bell sung by Edward M. Favor denoised.ogg\", 0, 135, 1, 0, \"v3\"]",
+  "title": "File:Daisy Bell sung by Edward M. Favor denoised.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Daisy_Bell_sung_by_Edward_M._Favor_denoised.ogg",
+  "d": 134.5,
+  "size": 1111540
+ },
+ "m80_uk_tilley1": {
+  "key": "[\"File:Vesta Tilley song 01.mp3\", 0, 143, 1, 0, \"v3\"]",
+  "title": "File:Vesta Tilley song 01.mp3",
+  "page": "https://commons.wikimedia.org/wiki/File:Vesta_Tilley_song_01.mp3",
+  "d": 142.2,
+  "size": 1173847
  }
 }
