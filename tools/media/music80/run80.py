@@ -128,6 +128,17 @@ def minjust():
     log('minjust rows', len(rows), 'checked', len(names), 'hits', len(hits))
 
 
+def release_assets():
+    r = subprocess.run(['gh', 'release', 'view', 'music', '--json', 'assets'], capture_output=True, text=True)
+    return {a['name']: a['size'] for a in json.loads(r.stdout).get('assets', [])} if r.returncode == 0 else {}
+
+
+def upload(path):
+    r = subprocess.run(['gh', 'release', 'upload', 'music', path, '--clobber'], capture_output=True, text=True)
+    if r.returncode != 0: log('publish failed', os.path.basename(path), (r.stderr or '')[-200:])
+    return r.returncode == 0
+
+
 def PUBLISHED():
     p = os.path.join(OUT, 'published.json')
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
@@ -157,11 +168,15 @@ def cut():
             if p and (p.get('videoinfo') or p.get('imageinfo')):
                 info[t] = (p.get('videoinfo') or p.get('imageinfo'))[0]
     tmp = '/tmp/_m80_src.bin'
+    t_start = time.time(); budget = float(os.environ.get('CUT_MINUTES', '110')) * 60; done_n = 0
+    pubp = os.path.join(OUT, 'published.json'); pub = PUBLISHED()
     for e in L:
+        if time.time() - t_start > budget:
+            log('cut: время вышло — остальное в следующий запуск'); break
         cid = e['id']
         out = os.path.join(D, cid + '.m4a')
         key = json.dumps([e['title'], e.get('t', 0), e.get('d'), e.get('hist', 0), e.get('kb', 0), 'v3'])
-        if man.get(cid, {}).get('key') == key and (os.path.exists(out) or (cid + '.m4a') in PUBLISHED()):
+        if man.get(cid, {}).get('key') == key and (os.path.exists(out) or (cid + '.m4a') in pub):
             continue
         v = info.get(e['title'])
         if not v:
@@ -191,6 +206,11 @@ def cut():
                 '-c:a', 'aac', '-b:a', '%dk' % kb, '-movflags', '+faststart', '-y', out])
             man[cid] = {'key': key, 'title': e['title'], 'page': v.get('descriptionurl'), 'd': round(d, 1), 'size': os.path.getsize(out)}
             log('cut', cid, round(d), 's', os.path.getsize(out))
+            if upload(out):
+                pub[cid + '.m4a'] = os.path.getsize(out); json.dump(pub, open(pubp, 'w', encoding='utf-8'), indent=1)
+            done_n += 1
+            if done_n % 8 == 0:
+                json.dump(man, open(manp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); git_sync('cut ' + str(done_n))
         except Exception as ex:
             log('cut error', cid, repr(ex)[:300])
         json.dump(man, open(manp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -201,9 +221,8 @@ def cut():
 def publish():
     D = os.path.join(OUT, 'clips')
     files = sorted(f for f in os.listdir(D) if f.endswith('.m4a') and f.startswith('m80_')) if os.path.isdir(D) else []
-    r = subprocess.run(['gh', 'release', 'view', 'music', '--json', 'assets'], capture_output=True, text=True)
-    have = {a['name']: a['size'] for a in json.loads(r.stdout).get('assets', [])} if r.returncode == 0 else {}
-    pub = {k: v for k, v in PUBLISHED().items() if have.get(k) == v}
+    have = release_assets()
+    pub = {k: v for k, v in have.items() if k.startswith('m80_')}   # опись — по самому релизу
     for f in files:
         p = os.path.join(D, f)
         if have.get(f) == os.path.getsize(p):

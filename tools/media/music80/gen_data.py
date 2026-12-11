@@ -74,7 +74,22 @@ def main():
     mj = json.load(open(os.path.join(M80, 'minjust.json'), encoding='utf-8')) if os.path.exists(os.path.join(M80, 'minjust.json')) else {}
     mj_date = mj.get('fetched', '')[:10] if mj.get('ok') else ''
     mj_hits = set((mj.get('hits') or {}).keys())
+    # выборочная сверка по одному названию через поиск (список целиком из рабочей среды и CI не открывается): minjust80.json
+    MJ = json.load(open(os.path.join(HERE, 'minjust80.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'minjust80.json')) else {}
+    MJN = MJ.get('names', {})
+    def mj_ok(names):
+        names = [n for n in names if n and len(n) >= 4]
+        if not names or not MJ: return ''
+        if all(MJN.get(n, {}).get('verified') and not MJN.get(n, {}).get('hit') for n in names): return MJ.get('checked', '')
+        return ''
+    T80 = json.load(open(os.path.join(HERE, 'tunes80.json'), encoding='utf-8'))
     pub = json.load(open(os.path.join(M80, 'published.json'), encoding='utf-8')) if os.path.exists(os.path.join(M80, 'published.json')) else {}
+    try:   # опись выложенного — по самому релизу (GitHub API без ключа), если он доступен
+        import urllib.request
+        rel = json.loads(urllib.request.urlopen(urllib.request.Request('https://api.github.com/repos/akechko-tech/avtoimperia/releases/tags/music', headers={'User-Agent': 'avtoimperia-gen'}), timeout=30).read())
+        pub = {a['name']: a['size'] for a in rel.get('assets', []) if a['name'].startswith('m80_')}
+    except Exception as ex:
+        print('релиз не прочитан, опись из published.json:', repr(ex)[:80])
     meta, add, ban, report = {}, {}, {}, []
     for cid, m in idx.items():
         if cid.startswith('own_') or m.get('cue'): continue
@@ -107,14 +122,19 @@ def main():
         if gate > 2026: e['gate'] = gate
         if n.get('hold'): e['hold'] = 1; e['lyr'] = n.get('lyr')
         if mj_date and cid not in mj_hits: e['mj'] = mj_date
+        else:
+            d = mj_ok(re.findall(r'«([^»]+)»', n['cap']) + [n['perf'].split('(')[0].split(',')[0].strip()])
+            if d: e['mj'] = d
         meta[cid] = e
     o80 = os.path.join(M80, 'own80.json')
     if os.path.exists(o80):
         for cid, v in json.load(open(o80, encoding='utf-8')).items():
             if (cid + '.m4a') not in pub: continue
+            if cid in T80: v = dict(v, cap=T80[cid]['name'] + v['cap'][v['cap'].find(' ('):] if ' (' in v['cap'] else T80[cid]['name'])
             add[cid] = {'cap': v['cap'], 'st': v['st'], 'y': v['y'], 'mood': v['mood'], 'c': v['c'], 'lic': v['lic'], 'page': (v.get('src') or '').split(' ')[0], 'by': v['by']}
             meta[cid] = {'ry': None, 'rl': 'own', 'pf': v['by'], 'lic': v['lic'], 'src': v.get('src', ''), 'c': v['c'], 'kind': v.get('kind', 'own')}
             if mj_date and cid not in mj_hits: meta[cid]['mj'] = mj_date
+            elif mj_ok(re.findall(r'«([^»]+)»', v['cap'])): meta[cid]['mj'] = mj_ok(re.findall(r'«([^»]+)»', v['cap']))
     js = ('/* 0.80, блок 11: паспорт записей фонотеки — собирает tools/media/music80/gen_data.py; руками не править */\n'
           'var MUS80=' + json.dumps({'meta': meta, 'add': add, 'ban': ban, 'mj': mj_date}, ensure_ascii=False, separators=(',', ':')) + ';\n')
     open(OUTJS, 'w', encoding='utf-8').write(js)

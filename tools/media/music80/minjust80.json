@@ -1,0 +1,1877 @@
+{
+ "checked": "2026-12-11",
+ "method": "PARTIAL: Parallel web_fetch excerpt mode on exportfsm.csv, one name per search_query (5/call; tool ignores extra queries; multi-name queries return noise). Unverified names have hit=null.",
+ "verified_count": 34,
+ "names": {
+  "\"Queen's\" Dance Orchestra": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Arnoledix": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Arthur Gibbs and His Gang": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Bar Harbor Society Orchestra": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Bernhard Jansson": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Bröderna Oscar och Ragnar Sundquist": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Bröderna Oskar och Ragnar Sundkvist": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Bröderna Pettersson & Co": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Bröderna Sundkvist": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Bröderna Sundquist": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Charlie Huang": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Dacapo-Lyrophon-Orchester": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Dala Trion": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Dimensions in Blue": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Dixieland Band": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Domenico Fiorentino": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Edith-Lorand-Orchester": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Edward M. Favor": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Ernst Rolf": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Florrie Forde": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Francesco Daddi": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Frank Ferera": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Gauhar Jaan": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Gnosandes": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Hilmer Borgeling": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Hjort Anders Olsson": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Jack Hylton's Jazz Band": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Japan Naval military band": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Kapellet Bruno Hamberg & Co.": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Kellna-trion": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Korea Copyright Commission": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Kungl. Svea livgardes musikkår": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "O. W. Sundkvist": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Orkester Dajos Béla": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Oscar Sundquist": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Paramanu Sarkar": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Ragge Sundquist": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Ragnar Sundquist": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ragnar Sundquists utställningskvintett": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Sebastian di Zazzo & Porelli": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Sergio Bruni": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Stanley Kirkby": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Strolling Strings": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Tanz-Orchester": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ture Hedberg": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "United States Army Strings": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "United States Marine Band": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Unknown artist": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Uttringe Gubbarne": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Veronika Ptáčková": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Vesta Tilley": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Zhang Peijian": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "А хупфата": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "А. М. Брагин": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Автобан на юг": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Автомагистраль": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Аккордеон у заставы": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Алло, алло, кто твоя подружка?": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Амар мукти алой алой": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Амаро порано джаха чай": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Анджеларе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ариран": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Базар в Дели": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Бакмес": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Бал на окраине": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Бар-Харбор": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Баян у гаража": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Безумная графиня": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Белая ночь в Стокгольме": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Белые ночи": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Бензин по десять центов": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Блестящий кузов": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Боккаччо": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Бостонская командория": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Бульвар Вудворд": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Бульвар Распай": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "В каждом сердце живёт амурчик": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вальс Фризелля": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вальс на набережной": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вальс над Невой": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вальс над Рейном": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вермландский хамбу": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Весна в Тэгу": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Весна в Чанчуне": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Весна на Тверской": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вестгётская полска": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вечер в Гётеборге": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вечер в Маранелло": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вечер в Монмартре": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вечер в Пльзене": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вечер у Ханган": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Вечерняя песня пьяного рыбака": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Визиты": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Воронье гнездо": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Воскресенье в Штутгарте": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Воспоминаний о Чехии": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Гавайско-португальское танго": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Гараж в Вольфсбурге": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Гаражный бит": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Голубой «Жук": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Гонка через Альпы": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Горная дорога в Хаконэ": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Горная тропа": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Город на Каме": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Городской ветер": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Грациелла": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Грэскё-вальс": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Гусиная": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дакапо": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дала-трио": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дарие аччхо туми амар": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Двигатель и сердце": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Двухэтажный автобус": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дейзи Белл (велосипед на двоих)": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дживоно мороне симана": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дождь в Бирмингеме": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дождь в Иокогаме": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дождь на Елисейских полях": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дождь стучит по банановым листьям": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Долина Ях": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога в Пекин": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога в Пуну": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога в Сеул": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога вдоль моря": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога на Брайтон": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога на Горький": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога на Ле-Ман": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога на Сорренто": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога на Тролльхеттан": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Дорога через Шумаву": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Драйв-ин под звёздами": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Задний ход": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Звёздный рейс": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Зонофон": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Иди один": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кабриолет и шарф": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кабриолет на Мейн-стрит": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Как должно быть": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Как у наших у ворот": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Канвондо Ариран": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кангансуллэ": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Каникулы на Балтике": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Каникулы на трассе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Карловарский вальс": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кассета в машине": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кафе у бензоколонки": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Квинс": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Келльна-трио": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кельнский карнавал": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кимигаё": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Колокольчики-бубенчики": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Колонна идёт на север": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кольцевая М25": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Конвейер в три смены": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Коробейники": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Кофе на автостраде": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кофейня у станции": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Красный болид": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Красный фонарь": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Крестьянская свадьба": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кунбам тарён": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Кёсс-вальс": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Лансье": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ленинградский проспект": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Летний дождь в Тольятти": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Летний танец в Даларне": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Летний фестиваль": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Лето в Баварии": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ливерпульский причал": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Линии": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Лондонский таксист": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Луна в источнике Эрцюань": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Луна над Бунд": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Луна над Неаполем": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Луна над Хамамацу": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Лучник": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Львиной силой": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Любовное гнёздышко": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Маленький «Ситроен": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мандолина у гаража": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Марш Кимигаё": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Межштатная": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мельницы": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мерсисайдский рок": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Миланский туман": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Милая Джорджия Браун": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мини на Карнаби-стрит": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Михаил Вавич": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мой кумир": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Московские окна": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мост Александра Третьего": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мост через Влтаву": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мост через Сумиду": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мотель у дороги": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мотороллер в Сохо": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мотороллер и море": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мотороллер на набережной": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мотоцикл до Киото": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мощность под капотом": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Мыльные пузыри": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "На Муромской дорожке": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "На сопках Маньчжурии": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Набережная Сены": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Неон Синдзюку": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Нина Дулькевич": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночная Ривьера": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночной Париж": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночной Шанхай": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночной диджей": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночной поезд в Берлин": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночной поезд в Мадрас": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночной поезд на север": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночной трамвай в Осаке": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночной экспресс": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночь в Детройте": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночь в Турине": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночь в Ульсане": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночь на Нюрбургринге": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ночь у переправы": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Обеденный перерыв в Ривер-Руж": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Овальная трасса": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Гамбурга": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Гинзы": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Гуанчжоу": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Калькутты": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Лас-Вегаса": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Мальмё": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Мёндона": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Нагои": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Пигаля": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни Праги": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огни заводской проходной": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Огоньки «Москвича": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Оркестр «Зонофон»": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Очи данжи": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Парад оловянных солдатиков": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Парижское кольцо": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Песня о новом шоссе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Песня рикши": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Песня рыбаков": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Песня рыбаков Генуи": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Пивной сад": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Пикник у Бруклендса": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Плавники и хвосты": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Площадь в Модене": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Поезд на юг": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Полная луна": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Полска из Мокфьярда": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Полска из Фьелльнеса": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Полска трёх парней": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Полуторка в степи": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Полька Франке": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Полька из Млада-Болеслава": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Полька у бензоколонки": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Порт Кобе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Порт Пусан": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Последний автобус": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Последний автобус на Палермо": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Последний круг": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Последний поезд в Лион": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Последний поезд в Мокпхо": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Последняя электричка": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Пражский свинг": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Праздник урожая": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Пран чай чоккху на чай": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Приходи, май": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Пробег по Шварцвальду": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Пробка на Фривэе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Протяни-ка руку, шалун": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Прощание на причале": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Пхуле пхуле дхоле дхоле": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Пыль Апеннин": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Пэнноре": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ралли по пустыне": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Рапсодия в стиле блюз": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Рассвет над Янцзы": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Резиновые втулки и ликёр": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Река Ганг": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Римские каникулы на трассе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Рокеры у кафе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Рыжие листья Булонского леса": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "С ней": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Сакура у завода": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Свадьба в Провансе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Свет Капри": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Свидание у фонтана": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Свинг на шоссе Линкольна": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Связанные кольца": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Сделано в Детройте": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Северное шоссе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Сезон дождей": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Сердце мотора": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Серпантин Тарги": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Сила внушения": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Синий автобус": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Синий трамвай": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Синкансэн на рассвете": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Синтетический рассвет": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Синяя «Волга": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Сицилийский ветер": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Скорость и дождь": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Скутта-полька": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Славянский танец": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Служба у полисмена такая": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Слёзы у Тэдонгана": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Снег в Саппоро": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Солнце Лазурного берега": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Солнце над Монцей": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Сосны у дороги": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Стальной блеск": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Старый Ариран": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Стокгольмский шоттис": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Сундсвалльский вальс": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Сухой закон и мокрый асфальт": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Танец в Мюнхене": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Танцы в гараже": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Тарантелла механиков": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Татра в горах": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Таёжный тракт": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Тондэмун нори": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Тор апон джоне": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Тораджи тарён": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Тоска": {
+   "hit": false,
+   "near": "4791: Фильм «Тоска по Сталину» (different work); 4504 text 'На сердце тоска'",
+   "verified": true
+  },
+  "Три старые коробки": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Три часа ночи": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Тридцать километров тишины": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Трижды у заставы Янгуань": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Туман над Темзой": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Тысяча миль": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Тьоссан": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Тюнинг на заднем дворе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Уланы": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Улица Омотэсандо": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Улица без названия": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Улыбка механика": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Утро в Джамшедпуре": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Утро в Ковентри": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Утро на Волге": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Утро на заводе": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Уттринге": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Фары на Шестьдесят шестой": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Фиат на пьяцце": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Флорентийская серенада": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Фонари Асакусы": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Фуникули, фуникула": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Хайвей на закат": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Хаконэ хатири": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Хамбу у озера": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Хаммарби-полька": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Хорошее средство от холодных ног": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Хридой амар прокаш холо": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Хромированный бампер": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Цветы у реки": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Чай на автодроме": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Чайная остановка": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Чайные холмы": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Чайный домик у трассы": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Чарльстон": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Чемпион Сильверстоуна": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Чешская полька": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Чиндо Ариран": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Шесть часов утра в Бийанкуре": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Шоссе Мэйсин": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Шоссе в Альпах": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Шотландский серпантин": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Шофёрский вальс": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Экла чало ре": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Эстгётская полска": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Яблочко": {
+   "hit": false,
+   "near": null,
+   "verified": true
+  },
+  "Якорный вальс": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ярмарка в Ганновере": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "Ящики": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "любительский хор «Uta-land F»": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  },
+  "хор гармонистов": {
+   "hit": null,
+   "near": null,
+   "verified": false
+  }
+ }
+}
