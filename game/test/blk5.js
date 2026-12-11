@@ -144,5 +144,17 @@ require('./harness.js')(`{
    CK(/data-c="us"/.test(h)&&/Покупатели — Япония/.test(h)&&/Покупатели — США/.test(hu)&&!/250 см³/.test(hu),'карточка модели — по рынкам: переключатель стран, строки и итог для выбранной');
    CK(taxNote80(md,s,'jp').some(t=>/250 см³/.test(t))&&/250 см³/.test(hiddenHTML({...md,id:undefined},s,true)),'подсказка о классах налога — в конструкторе');
    CK(lookK80('us',1955)>lookK80('de',1955)&&lookK80('jp',1985)>1,'мода на цвет — по стране и десятилетию');}
+  // ================= 8.33. Продажи за границей =================
+  {START1895=false;newGame('custom','jp','','normal','Т',{y0:1965});const s=G;s.imp={us:2};s.impSince={us:mi(s)};s.dealers={us:500};
+   const md={...rivalDesign('people',1965),id:-20,status:'prod',launched:mi(s),price:1600};s.models.push(md);
+   const t65=tastePen(md,'us',s),s75={...s,y:1975,dealers:{us:3000}},t75=tastePen(md,'us',s75),s75p={...s75,imp:{us:4}};
+   CK(t65>1.2&&t75<0.7*t65&&tastePen(md,'us',s75p)<0.6*t75,'«вкус США» уходит по делу: 1965 год — '+t65.toFixed(2)+', 1975-й с сетью — '+t75.toFixed(2)+', со своим заводом — '+tastePen(md,'us',s75p).toFixed(2));
+   const mo={...rivalDesign('moto',1965),id:-21,status:'prod',launched:mi(s),price:300};CK(tastePen(mo,'us',s)===0,'у мотоциклов «вкуса» нет');
+   const F=shortSplit80({country:'jp',shortPri:'home'},{jp:100,us:100},200,120),E=shortSplit80({country:'jp'},{jp:100,us:100},200,120);
+   CK(F.jp===1&&Math.abs(F.us-0.2)<1e-9&&E.jp===E.us,'нехватка машин: «сначала дома» — дом получает всё, «поровну» — как было');
+   const s2={...s,country:'jp',y:1965,imp:{ru:2},dealers:{ru:40},log:[],planTr80:0};{const g0=G;G=s2;planTradeFix80(s2);G=g0;}
+   CK(planTrade80(s,'ru')==='Внешторг'&&s2.imp.ru===1&&s2.log.some(x=>/Внешторг/.test(x.text||''))&&!planTrade80({...s,y:1995},'ru'),'СССР 1965 года: своего отделения у иностранной фирмы нет — ввоз через Внешторг (в 1995 году — уже обычный рынок)');
+   const s3={...s,imp:{ru:1},dealers:{ru:10}};let tst=null;const t0=toast;toast=x=>{tst=x;};const up=impUp(s3,'ru');toast=t0;CK(up===false&&/Внешторг/.test(tst||''),'в плановой стране выше договора с государством не подняться');
+   s.last={mk:{us:{sold:100,lostDlr:0}},lostCapC:{us:300}};const W=whyLow80(s,'us');CK(W&&W.R.some(x=>x.k==='taste')&&W.R.some(x=>x.k==='short')&&W.R.some(x=>x.k==='price'),'«почему продаж мало» — вкус, нехватка машин, пошлина и доставка: '+(W?W.R.map(x=>x.k).join(', '):'нет'));}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

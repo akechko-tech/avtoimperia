@@ -26,7 +26,7 @@ function ownBrands80(P){if(!P||P==='custom')return [];if(OWN_BRAND_C.has(P))retu
   const add=n=>{String(n||'').split(' / ').forEach(x=>{x=x.replace(/\s*\([^)]*\)/g,'').replace(/[«»]/g,'').trim().toLowerCase();if(x.length>2&&/^[a-zà-ÿœšžčřěůñ&0-9 .\-]+$/i.test(x)){S.add(x);const w=x.split(/[\s]/)[0];if(w.length>3)S.add(w);}});};
   try{const hb=typeof HERO_BRAND!=='undefined'&&HERO_BRAND[P];if(hb)add(hb[1]);
     for(const T of [typeof COMPS!=='undefined'?COMPS:{},typeof MCOMPS!=='undefined'?MCOMPS:{}])for(const c in T)T[c].forEach(cp=>{if(cp.pk===P||(cp.pks&&cp.pks.includes(P))){if(cp.imp)return;add(cp.n);(cp.ren||[]).forEach(r=>add(r[1]));}});
-    (OWN_BRAND_X[P]||[]).forEach(x=>S.add(x));}catch(_){}
+    (OWN_BRAND_X[P]||[]).forEach(x=>S.add(x));}catch(_){errQuiet(_);}
   ['ввоз','импорт','shanghai','первый'].forEach(x=>S.delete(x));const L=[...S];OWN_BRAND_C.set(P,L);return L;}
 function ownBrand80(s){const L=ownBrands80(s&&s.pioneer);return L[0]||'';}
 function refIsOwn80(x,s){if(!x||!s)return false;const L=ownBrands80(s.pioneer);if(!L.length)return false;const mk=String(x.mk||'').toLowerCase(),n=String(x.n||'').toLowerCase();

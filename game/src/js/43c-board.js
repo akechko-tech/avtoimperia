@@ -39,7 +39,7 @@ function boardOffers(s){const out=[];if(s.over)return out;
   // цели года: без ставки, награда — деньги и репутация (провал — лишь немного репутации)
   const G2=s.goals||[],has=k=>G2.some(q=>q.k===k&&q.y===s.y);
   if(s.m<=9&&!has('race')&&RACES.filter(r=>r.y===s.y&&r.m>=s.m&&raceEligible(r,s)).length>=2)out.push({id:'goal:race',title:`Цель: Король гонок ${s.y}`,sub:'выиграть не меньше двух гонок за год — и больше всех',reward:Math.round(1500*cpi(s)/50)*50,goal:{k:'race'}});
-  const mk2=s.last&&s.last.mk&&s.last.mk[s.country];if(s.m<=6&&mk2&&mk2.segs){const g=SEGK.filter(g=>(mk2.segs[g].you||0)>=5).sort((a,b)=>mk2.segs[b].you-mk2.segs[a].you)[0];
+  const mk2=s.last&&s.last.mk&&s.last.mk[s.country];if(s.m<=6&&mk2&&mk2.segs){const g=SEGK.filter(g=>(mk2.segs[g]&&mk2.segs[g].you||0)>=5).sort((a,b)=>mk2.segs[b].you-mk2.segs[a].you)[0];
     if(g&&!has(g))out.push({id:'goal:'+g,title:`Цель: ${KING_SEG[g]} ${s.y}`,sub:`продать в стране больше всех машин класса «${SEG[g].name}» за год`,reward:Math.round(2500*cpi(s)/50)*50,goal:{k:g}});}
   if(!has('tech')&&s.m<=9)out.push({id:'goal:tech',title:`Цель: Король технологий ${s.y}`,sub:'первенство раньше истории или машина на 20% лучше соперников класса',reward:Math.round(1200*cpi(s)/50)*50,goal:{k:'tech'}});
   return out;}

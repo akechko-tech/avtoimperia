@@ -26,7 +26,7 @@ function mvtpOpen(s){return !!(s&&s.mvtp&&!s.mvtp.done&&!s.mvtp.over);}
 // чего не хватает модели до требований: [] — выполнены все. T — ступень (MVTP — требования министерства, MVTP.t1 — «как Subaru 360»)
 function mvtpMiss(md,s,T){T=T||MVTP;const L=[],b=byId(BODIES,md.b),e=byId(ENGINES,md.e);if(isTruck(md)||isMoto(md)||segOf(md)!=='mini'){L.push('класс «Малолитражка»');return L;}
   if(!b||(b.seats||2)<MVTP.seats)L.push('4 места');if(!e||!e.cc||e.cc>T.cc)L.push(`мотор до ${T.cc} см³`);
-  let v=0;try{v=carStats(md,0,s.y).vmax*3.6;}catch(_){}if(v<T.kmh)L.push(`скорость ${Math.round(v)} из ${T.kmh} км/ч`);
+  let v=0;try{v=carStats(md,0,s.y).vmax*3.6;}catch(_){errQuiet(_);}if(v<T.kmh)L.push(`скорость ${Math.round(v)} из ${T.kmh} км/ч`);
   const P=md.price||0,cap=T.yen/MVTP.rate;if(!(P>0)||P>cap)L.push(`цена ${money(P)} при пределе ${money(Math.round(cap))}`);return L;}
 function mvtpBest(s,T){let best=null;(s.models||[]).forEach(m=>{if(m.status!=='prod'&&m.status!=='dev')return;let L;try{L=mvtpMiss(m,s,T);}catch(_){return;}if(!best||L.length<best.L.length)best={m,L};});return best;}
 function mvtpCheck(s){if(!mvtpOpen(s))return;const now=s.y*12+s.m,made=T=>(s.models||[]).find(m=>m.status==='prod'&&(m.lastMade||0)>0&&mvtpMiss(m,s,T).length===0);
@@ -36,7 +36,7 @@ function mvtpCheck(s){if(!mvtpOpen(s))return;const now=s.y*12+s.m,made=T=>(s.mod
       try{trophyAdd(s,{kind:'goal',title:'Раньше Subaru',sub:`«${w.name}», ${s.y} год`,story:'Четыре места, мотор в 360 кубиков, восемьдесят километров в час и цена не выше 425 тысяч иен. В истории такой машиной в марте 1958 года стала Subaru 360. У вас она появилась раньше.',key:'mvtp1',y:s.y,m:s.m});}catch(e){errQuiet(e);}}}
   if(now>MVTP.till[0]*12+MVTP.till[1]){s.mvtp.over=1;addLog('«Народный автомобиль» по всем требованиям министерства так никто и не построил: они оказались строже техники своего времени.','hist');return;}
   const win=made(MVTP);if(!win)return;
-  s.mvtp.done=mi(s);s.mvtp.md=win.id;const g=Math.round(MVTP.grant*cpi(s)/1000)*1000;s.cash+=g;s.rep=clamp(s.rep+MVTP.rep,0,100);try{wfxAdd(s,'jp','mini',0.2,36,'«народный автомобиль» министерства');}catch(_){}
+  s.mvtp.done=mi(s);s.mvtp.md=win.id;const g=Math.round(MVTP.grant*cpi(s)/1000)*1000;s.cash+=g;s.rep=clamp(s.rep+MVTP.rep,0,100);try{wfxAdd(s,'jp','mini',0.2,36,'«народный автомобиль» министерства');}catch(_){errQuiet(_);}
   addLog(`🏛 «${win.name}» — первый «народный автомобиль» по требованиям министерства: ${money(g)} от государства, о машине пишут все газеты Японии.`,'good');
   try{trophyAdd(s,{kind:'goal',title:'Народный автомобиль МВТП',sub:`«${win.name}», ${s.y} год`,story:'В мае 1955 года министерство описало машину для каждой японской семьи: четыре места, сто километров в час, мотор до полулитра и цена в четверть миллиона иен. В истории её не построил никто. Вы — построили.',key:'mvtp',y:s.y,m:s.m});}catch(e){errQuiet(e);}
   try{pushEvent({kicker:'Япония',title:'Народный автомобиль построен',deck:`«${win.name}» отвечает требованиям министерства 1955 года`,text:`Четыре места, сто километров в час, мотор до пятисот кубиков — и цена не выше 250 000 иен. Министерство внешней торговли и промышленности описало машину, которой не было ни у кого. Теперь она сходит с конвейера «${s.company}».`,mean:`Государство даёт ${money(g)}; спрос на малолитражки в Японии на три года выше.`,choices:[['Понятно','ok']]},true);}catch(e){errQuiet(e);}}
@@ -46,7 +46,7 @@ WORLD.push({id:'mvtp55',y:MVTP.y,m:MVTP.m,req:s=>s.country==='jp'||((s.dealers&&
   text:'Министерство внешней торговли и промышленности назвало требования к машине, которую готово поддержать: четыре места, не меньше ста километров в час, мотор от 350 до 500 кубиков, тридцать километров на литре бензина, не тяжелее четырёхсот килограммов, сто тысяч километров без большого ремонта — и цена не выше 250 000 иен. Datsun стоит втрое дороже, годовой доход на человека — 76 тысяч иен.',
   mean:'Япония: на доске вызовов — задание министерства «Народный автомобиль» (до конца 1965 года). Выполнившему — деньги государства и слава; спрос на малолитражки вырастет.',
   fx:s=>{s.mvtp={from:mi(s)};},ch:[['Понятно','wMvtpOk'],['Поручить конструкторам','wMvtpGo']],
-  res:{wMvtpOk:s=>'Требования министерства лежат на столе у главного конструктора «{co}».',wMvtpGo:s=>{try{s.rep=clamp(s.rep+1,0,100);}catch(_){}return 'Конструкторы «{co}» взялись за «народный автомобиль»: о замысле написали газеты.';}}});
+  res:{wMvtpOk:s=>'Требования министерства лежат на столе у главного конструктора «{co}».',wMvtpGo:s=>{try{s.rep=clamp(s.rep+1,0,100);}catch(_){errQuiet(_);}return 'Конструкторы «{co}» взялись за «народный автомобиль»: о замысле написали газеты.';}}});
 // доска вызовов: карточка задания со строкой «чего не хватает»
 function mvtpCard(s){if(!s||!s.mvtp)return '';const cap=money(Math.round(MVTP.yen/MVTP.rate)),cap1=money(Math.round(MVTP.t1.yen/MVTP.rate));
   if(s.mvtp.done){const m=(s.models||[]).find(x=>x.id===s.mvtp.md);return `<section class="card chal"><div class="row"><span class="label">🏛 Задание министерства</span><span class="pill good">выполнено</span></div><h3 style="margin-top:4px">Народный автомобиль${m?': «'+esc(m.name)+'»':''}</h3></section>`;}

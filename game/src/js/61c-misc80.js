@@ -3,3 +3,5 @@ ACT.voiceRetry=()=>{try{voiceRetry80();}catch(e){errQuiet(e);}};   // ТЗ 8.41,
 
 // 0.80 (ТЗ 8.32, п. 1): страна в карточке скрытых условий модели (105q-tax80.js)
 ACT.hidC=d=>{HIDC80[d.id]=d.c;render();};
+// 0.80 (8.33, п. 5): нехватка машин — кому в первую очередь
+ACT.shortPri=d=>{if(!SHORT_PRI80[d.v])return;G.shortPri=d.v;save();render();};
