@@ -125,7 +125,7 @@ const ACT={
   digestRead:d=>digestRead(d.i),showPol:d=>{if(SHOW_POL[d.v]){G.showPol=d.v;save();render();}},/* 0.51, этап 8 */
   ownBase:d=>{if(!ownDraft)return;ownDraft.base=d.id;OWN_UI.pick=false;ownRe();},
   /* 0.60, правки 28.11: своя разработка в три шага */
-  ownXp:()=>{OWN_UI.xp=!OWN_UI.xp;if(ownDraft)ownRe();else openOwn(null);},ownPick:()=>{OWN_UI.pick=true;ownRe();},ownAll:()=>{OWN_UI.all=true;ownRe();},
+  ownXp:()=>{OWN_UI.xp=!OWN_UI.xp;if(ownDraft)ownRe();else openOwn(null);},ownPick:()=>{OWN_UI.pick=true;ownRe();},ownAll:()=>{OWN_UI.all=true;ownRe();},ownSort:d=>{OWN_UI.sort=d.k;if(ownDraft){OWN_UI.pick=true;ownRe();}},
   ownFromMd:d=>{OWN_UI.md=+d.id;ownDraft=null;openOwn(null);},ownInto:d=>{if(!ownDraft)return;ownDraft.into=d.v==='1'?1:0;ownRe();},
   ownRefine:d=>{const x=ownGet(G,d.id);if(!x||x.k==='ae')return;ownDraftInit(G,x.k,!!x.moto,x.id);ownDraft.base=x.id;ownDraft.into=1;OWN_UI.pick=false;openOwn(x.k,!!x.moto);},/* 0.51: доводка своего узла */
   ownTech:d=>{if(!ownDraft)return;const T=ownDraft.tech,i=T.indexOf(d.id);if(i>=0)T.splice(i,1);else{if(T.length>=2)T.shift();T.push(d.id);}ownRe();},

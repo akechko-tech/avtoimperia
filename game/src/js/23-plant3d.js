@@ -37,11 +37,12 @@ function pFlag(x,z,S){const M=new Mesh(),H=13,w=4.2,h=2.8,y1=H-0.25,y0=y1-h,x0=x
   pCylM(M,x,0,z,H,0.07,'#d8d6d0');
   const q=(a,b,c,d,col)=>mFace(M,[[a,c,zz],[b,c,zz],[b,d,zz],[a,d,zz]],col,'paint',null,true);
   const V=cols=>cols.forEach((c,i)=>q(x0+w*i/cols.length,x0+w*(i+1)/cols.length,y0,y1,c)),Hz=cols=>cols.forEach((c,i)=>q(x0,x1,y1-h*(i+1)/cols.length,y1-h*i/cols.length,c));
-  const c=S.c,y=S.y||1900;
+  const c=S.c,y=S.y||1900,fk=S.fl||flagOf(c,y+0.5);
+  if(flagDraw80(M,fk,{x0,x1,y0,y1,w,h,zz,paint:(S.pa&&S.pa[0]&&S.pa[0]!=='#1b1d22'?S.pa[0]:'#2f4f7a')})){M.foot=[x-0.4,x1,z-0.4,z+0.4];return M;}   // 0.80 (ТЗ 8.22): флаги шести стран, республика Италии, флаг фирмы
   if(c==='fr')V(['#2b4f9a','#f4f2ec','#c8322a']);
   else if(c==='it'){V(['#2f7a45','#f4f2ec','#c8322a']);const cx=x0+w/2,cy=(y0+y1)/2,r=0.32;q(cx-r,cx+r,cy-r*1.2,cy+r,'#c8322a');q(cx-0.06,cx+0.06,cy-r*0.9,cy+r*0.8,'#f4f2ec');q(cx-r*0.8,cx+r*0.8,cy-0.06,cy+0.06,'#f4f2ec');}
-  else if(c==='de')Hz(y>=1919?['#1c1c1c','#c8322a','#e8c24a']:['#1c1c1c','#f4f2ec','#c8322a']);
-  else if(c==='ru'){const fl=S.fl||(y>=1918?'ru2':'ru1');if(fl==='ru1')Hz(['#f4f2ec','#2b4f9a','#c8322a']);else{q(x0,x1,y0,y1,'#c8322a');const g='#e8c24a',zf=zz,Q=(a,b,c2,d)=>mFace(M,[[a,c2,zf],[b,c2,zf],[b,d,zf],[a,d,zf]],g,'paint',null,true);
+  else if(c==='de')Hz(fk==='de2'?['#1c1c1c','#c8322a','#e8c24a']:['#1c1c1c','#f4f2ec','#c8322a']);
+  else if(c==='ru'){const fl=fk;if(fl==='ru1')Hz(['#f4f2ec','#2b4f9a','#c8322a']);else{q(x0,x1,y0,y1,'#c8322a');const g='#e8c24a',zf=zz,Q=(a,b,c2,d)=>mFace(M,[[a,c2,zf],[b,c2,zf],[b,d,zf],[a,d,zf]],g,'paint',null,true);
       // РСФСР — золотые буквы в крыже (полосками-литерами), СССР — звезда, серп и молот
       if(fl==='ru3'){for(let i=0;i<5;i++){const lx=x0+0.25+i*0.36;Q(lx,lx+0.08,y1-0.95,y1-0.3);Q(lx,lx+0.24,y1-0.38,y1-0.3);Q(lx,lx+0.24,y1-0.95,y1-0.87);}}
       else if(fl==='ru4'){const sx=x0+0.75,sy=y1-0.45;Q(sx-0.12,sx+0.12,sy-0.12,sy+0.12);

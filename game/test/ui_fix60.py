@@ -53,7 +53,7 @@ with sync_playwright() as p:
     js("()=>{ACT.ownOpen();}"); pg.wait_for_timeout(200); pg.screenshot(path=out + 'own1.png')
     ok(js("()=>/Шаг 1\\. Тип узла/.test(document.getElementById('sheetBody')?document.getElementById('sheetBody').textContent:document.body.innerText)"), 'своя разработка: шаг 1 — тип узла')
     js("()=>{document.querySelector('[data-act=ownCat][data-k=e]').click();}"); pg.wait_for_timeout(200); pg.screenshot(path=out + 'own2.png')
-    js("()=>{document.querySelector('[data-act=ownPick]').click();}"); pg.wait_for_timeout(200); pg.screenshot(path=out + 'own3.png', full_page=False)
+    js("()=>{const b=document.querySelector('[data-act=ownPick]');if(b)b.click();}"); pg.wait_for_timeout(200); pg.screenshot(path=out + 'own3.png', full_page=False)
     ok(js("()=>document.querySelectorAll('[data-act=ownBase]').length>5"), 'шаг 2: больше пяти моторов на выбор')
     js("()=>{closeSheet();}")
     ok(not errs, 'ошибок страницы нет: %s' % errs[:3])

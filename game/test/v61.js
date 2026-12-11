@@ -336,7 +336,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   // танк не предлагается основой легкового кузова
   const B=ownBaseList(s,'b',false),kinds=new Set(B.map(x=>bodyKind(x)));const GR=ownBaseGroups(s,'b',false);
   CK(GR.length>=2&&GR.every(g=>g.n),'основы кузова разложены по видам техники ('+GR.map(g=>g.n).join(', ').slice(0,90)+')');
-  ownDraftInit(s,'b',false);const b0=byId(BODIES,ownDraft.base);CK(b0&&!['ltank','mtank','armored','crawler','tractor'].includes(bodyKind(b0)),'основа по умолчанию — не танк и не трактор: '+(b0&&b0.name));
+  ownDraftInit(s,'b',false);const b0=byId(BODIES,ownBestId(s,'b',false));CK(ownDraft.base===null&&b0&&!['ltank','mtank','armored','crawler','tractor'].includes(bodyKind(b0)),'0.80: основу выбирает игрок; пометка «лучший» — не танк и не трактор: '+(b0&&b0.name));
   delete OWN_MAP.ownb901;delete OWN_MAP.ownb902;delete OWN_MAP.ownb903;}
 // ===== концерны (решение автора 6 декабря): марка — в зачёт концерна с года вступления; независимая марка — отдельный игрок =====
 {const C=HIST_ERA_DATA.co,E=HIST_ERA_DATA.best;

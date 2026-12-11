@@ -20,8 +20,8 @@ function voiceUnlock(){if(VOICE.unlocked)return;try{const a=VOICE.el||(VOICE.el=
 // Сказать строку. Возвращает длительность в секундах (0 — голоса нет); onEnd — когда договорит
 function voiceSay(text,spk,onEnd){voiceStop();const t=String(text||'').trim();if(!t||!reelVoiceOn())return 0;const d=voiceDur(t,spk);
   if(d){const a=VOICE.el||(VOICE.el=new Audio());a.preload='auto';let done=false;const fin=()=>{if(done)return;done=true;a.onended=a.onerror=null;if(VOICE.cb===fin)VOICE.cb=null;onEnd&&onEnd();};
-    a.onended=fin;a.onerror=()=>{if(ttsSay(t,onEnd)){done=true;return;}fin();};a.src=voiceUrl(t,spk);a.volume=1;VOICE.cb=fin;VOICE.t=performance.now();
-    const p=a.play();if(p&&p.catch)p.catch(()=>setTimeout(fin,d*1000));return d;}
+    a.onended=fin;a.onerror=()=>{if(ttsSay(t,onEnd)){done=true;return;}voiceFail80(t,spk,'load');fin();};a.src=voiceUrl(t,spk);a.volume=1;VOICE.cb=fin;VOICE.t=performance.now();
+    const p=a.play();if(p&&p.catch)p.catch(e=>{if(!e||e.name!=='AbortError')voiceFail80(t,spk,e&&e.name==='NotAllowedError'?'block':'load');setTimeout(fin,d*1000);});return d;}
   if(ttsSay(t,onEnd))return Math.max(2.5,t.length/13);return 0;}
 // 0.36: строка по частям («1903 год.» + остальное): все части записаны — живой голос читает их подряд; иначе 0 (решает вызывающий)
 function voiceSayParts(parts,spk,onEnd){const P=(parts||[]).map(p=>String(p||'').trim()).filter(Boolean);if(P.length<2)return P.length&&voiceDur(P[0],spk)?voiceSay(P[0],spk,onEnd):0;
@@ -35,3 +35,12 @@ function voicePause(on){try{if(VOICE.el&&VOICE.el.src&&!VOICE.el.src.startsWith(
 const VOICE_FEM=/^(Алиса|Ольга|Раймонда|Эми(?= )|Кэтрин|Тимина|Лётчица|Клара|Барбара|Адальджиза|Графиня|Паолина|Баронесса|Княгиня|Королева|Берта|Мерседес|Мари|Мария|Жанна|Анна|Элиза|Эмма|Люси|Джейн|Роза|Кристина|Луиза|Катарина|Жозефина|Маргарита|Эдит|Ирэн|Изабель|Элен|Сюзанна|Аделаида|Каролина|Лаура|Лиза|Софи|Мадлен|Мать|Мама|Жена|Дочь|Сестра|Бабушка|Вдова|Госпожа|Мадам|Миссис|Синьора|Фрау|Хозяйка|Секретарша|Продавщица|Горничная|Служанка|Учительница|Журналистка|Медсестра|Работница|Девушка|Женщина|Дама)/i;
 function voiceOfWho(who){return VOICE_FEM.test(String(who||'').trim())?'xenia':'eugene';}
 try{setTimeout(()=>voiceLoad(),1500);}catch(e){errQuiet(e);}
+
+/* 0.80 (ТЗ 8.41, п. 4, слово автора: «почему-то в клипе не было голоса»): ролик не молчит молча. Запись не загрузилась, а синтезатора
+   в телефоне нет — на экране строка «Голос не загрузился» и кнопка «Повторить». Если звук запретил сам браузер (до первого
+   нажатия) — так и сказано. Строка одна на экран, исчезает сама. */
+function voiceFail80(t,spk,why){try{VOICE.fail={t,spk,why,at:Date.now()};if(typeof document==='undefined'||!document.body)return;let el=document.getElementById('voicefail');
+    if(!el){el=document.createElement('div');el.id='voicefail';el.className='voicefail';document.body.appendChild(el);}
+    el.innerHTML=`<span>${why==='block'?'Браузер не дал включить голос':'Голос не загрузился'}</span><button class="btn sm" data-act="voiceRetry">Повторить</button>`;el.style.display='flex';
+    clearTimeout(VOICE.failT);VOICE.failT=setTimeout(()=>{try{el.style.display='none';}catch(_){errQuiet(_);}},9000);}catch(e){errQuiet(e);}}
+function voiceRetry80(){const F=VOICE.fail;try{const el=document.getElementById('voicefail');if(el)el.style.display='none';}catch(_){errQuiet(_);}if(!F)return;VOICE.fail=null;try{voiceUnlock();}catch(_){errQuiet(_);}voiceSay(F.t,F.spk,null);}

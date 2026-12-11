@@ -16,7 +16,7 @@
      wagon    — цельнометаллический универсал (1949): понтонный кузов с крышей до самой кормы.
    Гоночные облики (prep 2 у соперников) не трогаем: workKind60 отвечает только серийным стилям. */
 function workKind60(S){if(!S||!S.b||S.style==='moto'||/^gp|^carriage/.test(S.style||''))return '';
-  return {b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank',b64:'mtank',b70:'pontoon',b71:'hardtop',b72:'wagon',b84:'wagon',b73:'roadster',b81:'roadster',b80:'roadster',b75:'micro',b77:'offroad',b79:'offroad',b74:'pontoon',b78:'pontoon',b76:'minibus',b88:'minibus'}[S.b]||(S.aero&&S.style==='sedan'?'stream':'');}
+  return {b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b44:'minibus',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank',b64:'mtank',b70:'pontoon',b71:'hardtop',b72:'wagon',b84:'wagon',b73:'roadster',b81:'roadster',b80:'roadster',b75:'micro',b77:'offroad',b79:'offroad',b74:'pontoon',b78:'pontoon',b76:'minibus',b88:'minibus'}[S.b]||(S.aero&&S.style==='sedan'?'stream':'');}
 // тёмная арка над колесом на гладком борту: полукруг чуть шире шины
 function w60Arch(X,x,r,z){const sd=x>=0?1:-1;mLathe(X.M,[x+sd*0.004,r,z],'x',[[r+0.075,0],[0,sd*0.002]],X.hi?14:8,'#0c0c0e','paint',{a0:0,a1:Math.PI,two:true});}
 // хромированный бампер: полоса с загнутыми концами
@@ -111,12 +111,13 @@ function workModel60(kind,X){const {M,S,K,hi,y,col,B,tube}=X,n=hi?3:1,chrome=(x0
     X.seat(0.3,-0.1,yf+0.3,0.22,0.4,0.36,{col:dk});X.seat(-0.3,-0.1,yf+0.3,0.22,0.4,0.36,{col:dk});X.steer(0.3,yf+0.66,0.3,0.18,0.8);X.drvF(0.3,yf+0.27,-0.1,0.3,yf+0.66);X.eyeAt(0.3,yf+0.27,-0.1);
     if(S.num)X.plate([-0.4,0.72,zr-0.03],[0,0,-1],[1,0,0],0.24,0.16);
     X.tailLamp(0.52,0.78,zr-0.02);M.exh=[[0.4,0.3,zr]];return {len:[zr-(jp?0.3:0.1),zf+0.08],track:t};}
-  if(kind==='minibus'){const wb=2.4,t=1.37,r=0.33,tw=0.15,w=0.84,zf=wb/2+0.85,zr=-wb/2-0.95,top=shade(col,0.6);
+  if(kind==='minibus'){const blind=S.b==='b44'||S.b==='b88',/* 0.80 (ТЗ 6.4): фургон — тот же вагонный кузов, но борт глухой и крыша в цвет */wb=2.4,t=1.37,r=0.33,tw=0.15,w=0.84,zf=wb/2+0.85,zr=-wb/2-0.95,top=blind?col:shade(col,0.6);
     w60Body(X,{wb,t,r,tw,yb:0.3,tumble:0.97,st:[[zf,0.56,1.1,0.52,0.3],[zf-0.1,0.78,1.14,0.36,0.14],[zf-0.3,w,1.16,0.3,0.06],[zr+0.2,w,1.16,0.3,0.06],[zr,0.76,1.12,0.36,0.14]]});
     // верх другого тона: от пояса до крыши, со скруглённым лбом
     const U=(z,ww,yt,rt)=>({z,p:rsec(ww,ww*0.9,1.13,yt,0.02,rt,n,'o')}),T=[U(zf-0.08,0.72,1.74,0.2),U(zf-0.32,w-0.02,1.9,0.22),U(zr+0.3,w-0.01,1.92,0.2),U(zr+0.02,0.74,1.84,0.2)];
     mLoft2(M,T,top,'paint',{wrap:true});mCap(M,T[0],top,'paint',1);mCap(M,T[3],top,'paint',-1);
-    const ya=1.24,yb2=1.62,za0=zr+0.35,L=zf-0.75-za0;for(let k=0;k<5;k++){const za=za0+L*k/5+0.04,zb=za0+L*(k+1)/5-0.04;[-1,1].forEach(sd=>B(sd*(w+0.0)-0.008,ya,za,sd*(w+0.0)+0.008,yb2,zb,'#1e2a33','glass'));}
+    const ya=1.24,yb2=1.62,za0=zr+0.35,L=zf-0.75-za0;for(let k=blind?4:0;k<5;k++){const za=za0+L*k/5+0.04,zb=za0+L*(k+1)/5-0.04;[-1,1].forEach(sd=>B(sd*(w+0.0)-0.008,ya,za,sd*(w+0.0)+0.008,yb2,zb,'#1e2a33','glass'));}
+    if(blind)[-1,1].forEach(sd=>{for(let k=0;k<4;k++)B(sd*w-0.012,0.62+k*0.16,za0,sd*w+0.012,0.635+k*0.16,za0+L*0.78,shade(col,-0.25),'paint');});   // рёбра жёсткости на глухом борту
     [-1,1].forEach(sd=>{mFace(M,[[sd*0.05,1.24,zf-0.072],[sd*0.62,1.24,zf-0.072],[sd*0.6,1.6,zf-0.072],[sd*0.05,1.6,zf-0.072]],'#1e2a33','glass',[0,1.4,zf-1.5]);   // разрезное лобовое
       X.headlamp(sd*0.52,0.82,zf-0.1,0.09,'bowl');X.tailLamp(sd*0.6,0.7,zr+0.02);tube([[0,1.08,zf+0.012],[sd*0.6,1.1,zf-0.12],[sd*0.78,1.12,zf-0.28]],0.012,K.bright,K.brightMat,3);tube([[0,0.6,zf+0.03],[sd*0.3,0.9,zf+0.0],[sd*0.6,1.1,zf-0.12]],0.012,K.bright,K.brightMat,3);});
     mLathe(M,[0,0.86,zf+0.02],'z',[[0.11,0],[0.1,0.012],[0,0.02]],hi?14:8,K.bright,K.brightMat);B(-0.5,1.3,zr-0.004,0.5,1.6,zr+0.012,'#1e2a33','glass');

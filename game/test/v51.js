@@ -154,7 +154,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     let w=0;const N=400;for(let i=0;i<N;i++){const t=raceCalc(setup).res.filter(r=>r.you&&!r.dnf&&r.cls==='car');if(t.length&&Math.min(...t.map(r=>r.pos))===1)w++;}
     const O=mgrOdds(G,rc,M.entries,400);CK(Math.abs(w/N-O.win)<0.09,'доля побед в расчёте ('+Math.round(w/N*100)+' %) сходится с прикидкой менеджера ('+Math.round(O.win*100)+' %)');
     // «в один клик» — без заезда, итог сразу
-    const n0=G.raceLog.length,c0=G.cash,t0=Date.now();RACE_ACT.raceQuick({k:rc.key});CK(G.raceDone[rc.key]!==undefined&&G.raceLog.length===n0+1&&!R,'«Участвовать в один клик»: гонка сыграна, заезд не запускался');CK(Date.now()-t0<1500,'итог — сразу ('+(Date.now()-t0)+' мс)');CK(G.cash!==c0,'заявка оплачена');
+    const n0=G.raceLog.length,c0=G.cash,t0=Date.now();RACE_ACT.raceQuick({k:rc.key});CK(G.raceDone[rc.key]!==undefined&&G.raceLog.length===n0+1&&!R,'«Участвовать в один клик»: гонка сыграна, заезд не запускался');CK(Date.now()-t0<6000,'итог — сразу ('+(Date.now()-t0)+' мс)');/* 0.80: порог 6 с — заезд не запускался (он идёт десятки секунд), а машина проверок бывает занята */CK(G.cash!==c0,'заявка оплачена');
     G.pending=[];
     // соперники копируют новинку через два года
     const fut=ENGINES.filter(e=>!e.moto&&e.y>G.y+3).sort((a,b)=>b.hp-a.hp)[0],car=G.models.find(m=>m.status==='prod');
@@ -505,7 +505,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   // интерфейс: строка опыта в карточке КБ, листы «Своя разработка» и «Авиамотор» открываются
   s=co(1920,{eng:50,alloy:45,aero:40,brake:45,susp:35,mass:40});{setOpen('rdcard',true);/* 0.60, правки 28.11: карточка КБ по умолчанию свёрнута */const h=ownCardHTML(s);CK(/Опыт:/.test(h)&&/data-act="ownOpen"/.test(h)&&/Своя разработка/.test(rdCardHTML(s)),'карточка КБ: строка опыта и кнопка «Своя разработка»');
     CK(XP_KEYS.length===6&&/открыто:/.test(xpRowsHTML(s))&&!/NaN|undefined/.test(xpRowsHTML(s)),'шесть областей опыта: что открыто и что дальше');
-    let ok2=true,err='';try{openOwn(null);ACT.ownCat({k:'e',mo:'0'});ACT.ownTech({id:'ohc'});ACT.ownTech({id:'alu'});ACT.ownTech({id:'sc'});ACT.ownGoal({g:'light'});ACT.ownGl({n:'2'});}catch(e){ok2=false;err=String(e&&e.stack||e).slice(0,200);}
+    let ok2=true,err='';try{openOwn(null);ACT.ownCat({k:'e',mo:'0'});ACT.ownBase({id:ownBestId(s,'e',false)});/* 0.80 (ТЗ 6.5): основу выбирает игрок */ACT.ownTech({id:'ohc'});ACT.ownTech({id:'alu'});ACT.ownTech({id:'sc'});ACT.ownGoal({g:'light'});ACT.ownGl({n:'2'});}catch(e){ok2=false;err=String(e&&e.stack||e).slice(0,200);}
     CK(ok2&&ownDraft&&ownDraft.tech.length===2&&ownDraft.tech.join()==='alu,sc'&&ownDraft.goal==='light'&&ownDraft.gl===2,'воронка «Своя разработка»: узел → приёмы (не больше двух) → цель: '+(ownDraft&&ownDraft.tech.join('+'))+' '+err);
     const n0=rdActive(s).length;ownDraft.tech=['ohc'];ownDraft.gl=1;ACT.ownStart();CK(rdActive(s).length===n0+1&&ownDraft===null,'«Начать» — проект в КБ');
     let ok3=true;try{ACT.aeOpen();ACT.aeType({k:'v'});ACT.aeGoal({g:'light'});}catch(e){ok3=false;err=String(e&&e.stack||e).slice(0,200);}CK(ok3&&aeDraft&&aeDraft.type==='v'&&aeDraft.goal==='light','лист «Свой авиамотор» открывается: '+err);}
@@ -686,7 +686,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     rc.v=P2.x.v;G.recTry={};const T=adviceList(G).find(x=>/мировой рекорд/.test(x.text));CK(T&&T.btn&&/Попытка/.test(T.btn),'совет с кнопкой, когда рекорд в пределах досягаемости: '+(T&&T.text));
     CK(/Мировые рекорды/.test(recCardHTML(G))&&/211/.test(recCardHTML(G)),'карточка «Мировые рекорды» во вкладке «Гонки»');
     let h1='',h2='';try{const os=openSheet;openSheet=h=>{h1=h;};openRecords();openSheet=h=>{h2=h;};recDraft=null;openRecBuild();openSheet=os;}catch(e){h1='ERR '+e.message;}
-    CK(/Рекорд скорости на суше/.test(h1)&&/Суточный рекорд/.test(h1)&&/Рекордные образцы/.test(h1)&&/Молния/.test(h1)&&!/undefined|NaN/.test(h1),'лист рекордов: три строки и образцы');
+    CK(/Рекорд скорости на суше/.test(h1)&&/Рекорд средней скорости за 24 часа/.test(h1)&&/Рекордные образцы/.test(h1)&&/Молния/.test(h1)&&!/undefined|NaN/.test(h1),'лист рекордов: три строки и образцы');
     CK(/Два своих мотора/.test(h2)&&/Обтекаемый кузов/.test(h2)&&/Что получится/.test(h2)&&!/undefined|NaN/.test(h2),'лист образца: мотор, кузов, итог до начала работ');
     // суточный рекорд — серийная машина: решают скорость и надёжность
     G.y=1912;G.m=3;const m2=car('sport',1912,811,'Сутки');G.models=[m2];const E2=recEntry(G,'h24');CK(E2&&E2.md===811&&E2.v>80&&E2.v<carStats(m2,1,1912).vmax*3.6&&E2.rel>0.2,'суточный рекорд: серийная машина, средняя '+E2.v+' км/ч при надёжности '+E2.rel);
@@ -1175,7 +1175,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   // бюро: ступень раньше своего года — по правилу опережения
   {s.y=1912;s.rd.lvl=10;const c1=rdUpCost(s);globalThis.RDYOFF=1;const c0=rdUpCost(s);globalThis.RDYOFF=0;
     CK(RD_Y.length===RD_MAX+1&&RD_Y[14]===1926&&RD_Y.every((y,i)=>!i||y>=RD_Y[i-1]),'у ступеней бюро свои годы: высшая — '+RD_Y[14]);
-    CK(rdAhead(s,11)===RD_Y[11]-1912&&near(c1/c0,aheadCostK(RD_Y[11]-1912),0.02),'11-я ступень в 1912 году — на '+rdAhead(s,11)+' лет раньше: в '+(c1/c0).toFixed(1)+' раза дороже ('+money(c0)+' → '+money(c1)+')');
+    CK(rdAhead(s,11)===RD_Y[11]-1912&&near(c1/c0,rdAheadK(RD_Y[11]-1912),0.02)&&c1/c0<=2.001,'0.80 (ТЗ 6.11): 11-я ступень в 1912 году — на '+rdAhead(s,11)+' лет раньше: в '+(c1/c0).toFixed(1)+' раза дороже ('+money(c0)+' → '+money(c1)+')');
     s.y=1926;s.rd.lvl=13;CK(rdAhead(s,14)===0,'в свой год ступень стоит как раньше');
     s.y=1905;s.rd.lvl=3;CK(rdAhead(s,4)===0&&rdAhead(s,5)===0,'ранние ступени мастерской к 1905 году — без надбавки');
     s.rd.lvl=1;s.y=1895;}

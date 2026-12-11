@@ -370,14 +370,21 @@ function carModel(S){
     if(S.num&&hi){const f=mFace(M,[[-0.2,top-0.1,-1.02],[0.2,top-0.1,-1.02],[0.2,top-0.1,-0.72],[-0.2,top-0.1,-0.72]],col,'paint',[0,0,0]);}}
   else if(st==='van'||st==='truck'||st==='bus'){
     const bus=st==='bus',truck=st==='truck',big=S.b==='b8'||bus,wb=bus?(S.b==='b15'?3.9:3.4):truck?(big?3.6:3.2):2.55,t=1.45,rF=truck||bus?0.46:0.44,rR=truck||bus?0.5:0.44,solid=truck&&y<1926,yf=rR+0.16;
-    if(truck||y<1912)wt='wood';chassis(wb,t,rF,rR,truck||bus?0.12:0.08,{dual:big,solid,yf,fw:0.42,zEng0:wb/2-0.9,zEng1:wb/2});
+    // 0.80 (ТЗ 8.41, раздел 2, п. 4: «грузовик 1954 года нарисован машиной 1910-х годов»): облик грузовика — по году модели.
+    // До 1928 года — открытая кабина и деревянные колёса; с 1928-го — закрытая кабина с дверями и дисковые колёса (Ford AA, 1927; Opel Blitz, 1930);
+    // с 1946-го — цельнометаллическая кабина в цвет кузова, фары на крыльях, бампер (ЗИС-150, 1947; Mercedes-Benz L 3250, 1949).
+    const tera=truck?(y>=1946?2:y>=1928?1:0):0;
+    if((truck&&!tera)||y<1912)wt='wood';else if(truck)wt='disc';chassis(wb,t,rF,rR,truck||bus?0.12:0.08,{dual:big||tera===2,solid,yf,fw:0.42,zEng0:wb/2-0.9,zEng1:wb/2});
     const zr=wb/2+0.3,zd=wb/2-0.5,yt=yf+0.62;radiator(zr,0.34,yf,yt,y<1906?'honey':'vert',{apron:true});hood(zr-0.04,zd,0.36,0.4,yf,yt,yt+0.02,{louv:hi?6:0});
-    headlamp(0.42,yt-0.05,zr-0.15,0.1,y<1920?'drum':'bowl');headlamp(-0.42,yt-0.05,zr-0.15,0.1,y<1920?'drum':'bowl');
+    if(tera===2){[-1,1].forEach(sd=>headlamp(sd*0.6,yf+0.36,zr-0.2,0.09,'bowl'));B(-0.92,yf-0.16,zr+0.1,0.92,yf-0.04,zr+0.16,'#cfd3da','chrome');}
+    else{headlamp(0.42,yt-0.05,zr-0.15,0.1,y<1920?'drum':'bowl');headlamp(-0.42,yt-0.05,zr-0.15,0.1,y<1920?'drum':'bowl');}
     // кабина: открытая спереди с крышей на стойках
     const zc0=zd,zc1=zd-0.75,yb=yf+0.05,cw=0.62;tub([[zc0,cw,yt+0.05],[zc1,cw,yt+0.05]],yb,{floor:yb+0.1});
     seat(0,zc1+0.5,yb+0.38,0.55,0.4,0.42,{});steer(0.25,yt+0.28,zc0-0.22,0.19,0.8);drvF(0.25,yb+0.35,zc1+0.5,zc0-0.26,yt+0.28);if(S.mech)mechF(-0.25,yb+0.35,zc1+0.5);eyeAt(0.25,yb+0.35,zc1+0.5);
     const yr=yt+1.0;[-1,1].forEach(sd=>{tube([[sd*cw,yt+0.05,zc0-0.02],[sd*cw,yr,zc0-0.06]],0.025,K.dark,'paint',4);});
-    mRBox(M,-cw-0.06,yr,zc1-0.1,cw+0.06,yr+0.06,zc0+0.08,0.03,K.dark,'paint');windscreen(zc0-0.02,cw-0.04,yt+0.08,yr-0.08,{lean:0.03});
+    if(tera===2)mRBox(M,-cw-0.04,yr-0.02,zc1-0.04,cw+0.04,yr+0.1,zc0+0.04,0.07,col,'paint');else mRBox(M,-cw-0.06,yr,zc1-0.1,cw+0.06,yr+0.06,zc0+0.08,0.03,K.dark,'paint');windscreen(zc0-0.02,cw-0.04,yt+0.08,yr-0.08,{lean:0.03});
+    if(tera){B(-cw,yb+0.08,zc1-0.02,cw,yr,zc1+0.02,col);B(-cw*0.55,yt+0.5,zc1-0.03,cw*0.55,yr-0.14,zc1-0.018,'#1e2a33','glass');}   // задняя стенка кабины с окном
+    if(S.b==='b43'||tera)[-1,1].forEach(sd=>{B(sd*cw-0.02,yb+0.08,zc1,sd*cw+0.02,yt+0.36,zc0-0.03,col);B(sd*cw-0.012,yt+0.42,zc1+0.1,sd*cw+0.012,yr-0.1,zc0-0.12,'#1e2a33','glass');B(sd*cw-0.02,yr-0.08,zc1,sd*cw+0.02,yr,zc0-0.03,col);B(sd*cw-0.02,yt+0.36,zc1,sd*cw+0.02,yr-0.08,zc1+0.08,col);});   // 0.80 (ТЗ 6.4): у фургона конца двадцатых кабина закрыта — двери со стеклом
     const z1=zc1-0.05,z0=truck?-wb/2-0.95:bus?-wb/2-1.45:-wb/2-0.55;
     if(truck){const by=Math.max(yf,rR*2+0.04);[-1,1].forEach(sd=>B(sd*0.4-0.05,yf-0.05,z0+0.1,sd*0.4+0.05,by,z1-0.1,K.chassis,'paint'));B(-0.98,by,z0,0.98,by+0.1,z1,'#6a4a2c','wood');
       [-1,1].forEach(sd=>{B(sd*0.98-0.04,by+0.1,z0,sd*0.98+0.04,by+0.5,z1,'#8a6a44','wood');for(let k=0;k<=4;k++){const z=z0+(z1-z0)*k/4;B(sd*0.98-0.05,by+0.1,z-0.04,sd*0.98+0.05,by+0.56,z+0.04,'#5a4028','wood');}});

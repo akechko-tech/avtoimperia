@@ -48,6 +48,8 @@ function step(){
   const want=act.map((md,i)=>md.status==='sale'?0:(md.plan==='auto'?Math.max(0,Math.round((md.fc*okK[i]*1.04+(md.backlog||0)-(md.stock-0.35*md.fc*okK[i]))*worldPlanK(s))):Math.max(0,Math.round(+md.plan||0)))+(ordNeed[md.id]||0));
   if(typeof w2Want==='function')w2Want(s,act,want);if(typeof occWant==='function')occWant(s,act,want);   // 0.60, этап 7: запрет гражданских легковых, потолки Германии и квоты Японии после войны
   // «авто» не делает больше, чем поместится на складе
+  // 0.80 (ТЗ 8.27): переналадка под новый узел — выпуск модели стоит часть месяца (16c2-swap80.js)
+  act.forEach((md,i)=>{if(md.halt>0){want[i]=Math.round(want[i]*Math.max(0,1-md.halt));md.haltWas={t:mi(s),k:md.halt};md.halt=0;}});
   {const stock0=act.reduce((a,m)=>a+m.stock*whW(m),0),exp=act.reduce((a,m,i)=>a+(want[i]-(m.fc||0)-(ordNeed[m.id]||0))*whW(m),0),over=stock0+exp-whCap(s);
     if(over>0){const autoW=act.reduce((a,m,i)=>a+(m.plan==='auto'?Math.max(0,want[i]-(ordNeed[m.id]||0))*whW(m):0),0);if(autoW>0){const kk=Math.max(0,1-over/autoW);r.whCut=kk<0.97;act.forEach((m,i)=>{if(m.plan==='auto'){const o=ordNeed[m.id]||0;want[i]=o+Math.round((want[i]-o)*kk);}});}}}
   const cx=act.map(complexity),hrs=act.map(md=>hoursPerCar(md,s)),hpw=hoursPerWorker(s),mo=act.map(isMoto);

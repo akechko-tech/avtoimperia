@@ -15,8 +15,16 @@ function xStar(S,id){const u=S.U(id);return u>0.04?' ★'+xn(u,Math.abs(u-Math.r
 function xSide(md,y){const p=parts(md),U=id=>upgOf(md,id),st=carBase(md,0,y),truck=!!p.b.truck,pay=truck?(p.b.pay||1)*(1+0.05*U(p.b.id)):0;
   return {md,p,U,st,truck,pay,mass:st.kg+pay*500,eff:p.g.eff*(1+0.01*U(p.g.id)),kc:kitCarK(md),mo:!!p.b.moto};}
 // строка таблицы: va, vr — множители черты у вас и у соперника; e — степень; ta, tr — что показать (текст или функция значения)
+/* 0.80 (ТЗ 8.36, слова автора: «Что такое прочее???» и «у меня ресурс шин в 2 раза больше!!!!»):
+   • строки «Прочее» у игрока не бывает: у каждого множителя расчёта — своя строка. Если разбор не сошёлся с расчётом больше чем
+     на 0,2 %, это ошибка программы: строка называется «Не сошлось с расчётом», а запись идёт в журнал ошибок;
+   • у строки окна черты — вес: доля её степени в формуле. Шины в экономичности — 2 % (степень 0,05 из 2,23): вдвое больший ресурс
+     даёт ×1,04 — теперь это видно. */
+const X_REST='Не сошлось с расчётом';
+function xRestNote(what,md,f){try{errQuiet(new RangeError('«Как посчитано»: '+what+' — разбор разошёлся с расчётом ×'+(+f).toFixed(3)+' ('+((md&&md.name)||'модель')+')'));}catch(_){/* журнал недоступен */}}
+function xWeights(rows){const S=rows.reduce((a,r)=>a+(r.e!=null?Math.abs(r.e):0),0);if(S>0&&rows.filter(r=>r.e!=null).length>1)rows.forEach(r=>{if(r.e!=null)r.wt=Math.abs(r.e)/S;});return rows;}
 function xRow(l,va,vr,e,ta,tr,sa,sr){const f=t=>typeof t==='function'?t:null,fa=f(ta),fr=f(tr)||fa;
-  return {l,va,vr,f:Math.pow(va/vr,e),ta:fa?fa(va):ta,tr:fr?fr(vr):(tr==null?ta:tr),sa:sa||'',sr:sr||''};}
+  return {l,va,vr,e,f:Math.pow(va/vr,e),ta:fa?fa(va):ta,tr:fr?fr(vr):(tr==null?ta:tr),sa:sa||'',sr:sr||''};}
 const X_TRIM={t0:'базовое',t1:'комфорт',t2:'люкс',t3:'спортивное'};
 function xPartName(mo,k){return mo?({e:'Мотор',g:'Передача',c:'Рама и вилка',w:'Шины',k:'Тормоз',b:'Седло или коляска'})[k]:({e:'Мотор',g:'Коробка',c:'Рама',w:'Шины',k:'Тормоза',b:'Кузов'})[k];}
 // надёжность деталей (доля машин без серьёзной поломки) — множители, как в carBase
@@ -28,7 +36,7 @@ function xCharRows(k,A,R){const a=A.p,r=R.p,nm=(S,x)=>x.name+xStar(S,x.id),L=[],
     L.push(xRow(P('e'),A.st.hp,R.st.hp,1,v=>xn(v,v<10?1:0)+' л.с.',null,nm(A,a.e),nm(R,r.e)));
     L.push(xRow(P('g'),A.eff,R.eff,1,v=>'КПД '+Math.round(v*100)+'%',null,nm(A,a.g),nm(R,r.g)));
     L.push(xRow(A.truck?'Масса с полгрузом':'Масса',A.mass,R.mass,-1,v=>fmtN(v)+' кг'));}
-  else if(k==='comf'){const sm=S=>({1:0.75,2:0.85,4:1,6:1.15,8:1.25}[S.p.e.cyl]||1)*(S.p.e.sleeve?1.1:1),TK={t0:1,t1:1.25,t2:1.6,t3:0.95},cy=e=>(e.cyl||1)+' цил.'+(e.sleeve?', гильзы':'');
+  else if(k==='comf'){const sm=S=>engSmooth(S.p.e)/* 0.80 (ТЗ 8.36): та же функция, что в расчёте — у V12 и V16 строки расходились с итогом */,TK={t0:1,t1:1.25,t2:1.6,t3:0.95},cy=e=>(e.cyl||1)+' цил.'+(e.sleeve?', гильзы':'');
     L.push(xRow(A.mo?P('c'):'Рама и рессоры',a.c.ride*(1+0.03*A.U(a.c.id)),r.c.ride*(1+0.03*R.U(r.c.id)),1,v=>'ход '+Math.round(v*100),null,nm(A,a.c),nm(R,r.c)));
     L.push(xRow(P('w'),(a.w.ride||1)*(1+0.02*A.U(a.w.id)),(r.w.ride||1)*(1+0.02*R.U(r.w.id)),1,xk,null,nm(A,a.w),nm(R,r.w)));
     L.push(xRow(P('b'),(a.b.comf||1)*(1+0.04*A.U(a.b.id)),(r.b.comf||1)*(1+0.04*R.U(r.b.id)),1,xk,null,nm(A,a.b),nm(R,r.b)));
@@ -47,7 +55,7 @@ function xCharRows(k,A,R){const a=A.p,r=R.p,nm=(S,x)=>x.name+xStar(S,x.id),L=[],
     L.push(xRow(P('e')+': расход',a.e.fuel,r.e.fuel,-0.8,v=>'расход '+Math.round(v*100),null,nm(A,a.e),nm(R,r.e)));
     L.push(xRow(A.truck?'Масса с полгрузом':'Масса',A.mass,R.mass,-0.48,v=>fmtN(v)+' кг'));
     L.push(xRow(P('g'),A.eff,R.eff,0.8,v=>'КПД '+Math.round(v*100)+'%',null,nm(A,a.g),nm(R,r.g)));
-    L.push(xRow(P('w')+': ресурс',(a.w.life||300)*(1+0.1*A.U(a.w.id)),(r.w.life||300)*(1+0.1*R.U(r.w.id)),0.05,v=>fmtN(v)+' км',null,nm(A,a.w),nm(R,r.w)));
+    L.push(xRow(P('w')+': ресурс в гонке',(a.w.life||300)*(1+0.1*A.U(a.w.id)),(r.w.life||300)*(1+0.1*R.U(r.w.id)),0.05,v=>fmtN(v)+' км',null,nm(A,a.w),nm(R,r.w)));
     L.push(xRow('Ремонт',mt(A),mt(R),0.1,v=>'ломается '+Math.round(100/v)+' из 100'));}
   else if(k==='cap'){
     if(A.truck||R.truck)L.push(xRow('Груз',A.pay||0.01,R.pay||0.01,1,v=>xn(v,1)+' т',null,nm(A,a.b),nm(R,r.b)));
@@ -70,12 +78,12 @@ function xCharData(md,s,k){const y=s.y,C=classCompare(md,s,s.country),A=xSide(md
     out.relSum={pa,pr,dv,fa:100*(1-pa),fr:100*(1-pr)};
     if(LC&&LC.rel){tot*=LC.rel;out.extra.push({l:'Легенда марки',f:LC.rel,ta:xk(LC.rel),tr:'—'});}
     out.tot=tot;}
-  else{out.rows=xCharRows(k,A,R);let tot=out.rows.reduce((a,r)=>a*r.f,1);
+  else{out.rows=xCharRows(k,A,R);xWeights(out.rows);let tot=out.rows.reduce((a,r)=>a*r.f,1);
     if(LC&&LC[k]){tot*=LC[k];out.extra.push({l:'Легенда марки',f:LC[k],ta:xk(LC[k]),tr:'—'});}
     out.tot=tot;}
   // предел сравнения (×0,25…×4) и сверка с расчётом игры: «прочее» — если разбор разошёлся с формулой
   const by=C.by[k],cl=clamp(out.tot,0.25,4);if(Math.abs(cl/out.tot-1)>1e-9)out.extra.push({l:'Предел сравнения',f:cl/out.tot,ta:xk(cl/out.tot),tr:''});
-  const rest=by/cl;if(Math.abs(rest-1)>0.002)out.extra.push({l:'Прочее',f:rest,ta:xk(rest),tr:'',rest:1});
+  const rest=by/cl;if(Math.abs(rest-1)>0.002){out.extra.push({l:X_REST,f:rest,ta:xk(rest),tr:'',rest:1});xRestNote('черта '+k,md,rest);}
   out.by=by;return out;}
 // грузовик фирмы выбирают по цене тонно-километра (105-market.js, truckMarket): привлекательность для фирм по видам перевозок при цене P
 // (совет сравнивает детали при одной цене: лучше ли машина для фирм, а не дороже ли она)
@@ -103,7 +111,7 @@ function xpopTable(rows,extra,rn,tot,totTxt,preTot){const tone=f=>f>1.005?'good'
   // деталь у вас и у соперника — отдельной строкой под цифрами (только если детали разные): цифры не теснятся
   const relT=r=>r.ta===r.tr?['muted','=']:r.va>r.vr?['good','лучше']:['bad','хуже'];
   const tr=r=>{const sub=r.sa!==r.sr&&(r.sa||r.sr),[rc,rt]=r.rel?relT(r):[tone(r.f),xk(r.f)];
-    return `<tr${sub?' class="xp-has"':''}><td>${esc(r.l)}</td><td>${esc(String(r.ta))}</td><td>${esc(String(r.tr))}</td><td class="${rc}">${rt}</td></tr>${sub?`<tr class="xp-sub"><td colspan="4">вы: ${esc(r.sa||'—')} · ${esc(rn)}: ${esc(r.sr||'—')}</td></tr>`:''}`;};
+    return `<tr${sub?' class="xp-has"':''}><td>${esc(r.l)}${r.wt!=null?` <small class="muted">вес ${Math.round(r.wt*100)} %</small>`:''}</td><td>${esc(String(r.ta))}</td><td>${esc(String(r.tr))}</td><td class="${rc}">${rt}</td></tr>${sub?`<tr class="xp-sub"><td colspan="4">вы: ${esc(r.sa||'—')} · ${esc(rn)}: ${esc(r.sr||'—')}</td></tr>`:''}`;};
   return `<table class="xp-t"><tr><th></th><th>Вы</th><th>${esc(rn)}</th><th>→</th></tr>${rows.map(tr).join('')}${preTot||''}${extra.map(r=>`<tr${r.rest?' class="muted"':''}><td>${esc(r.l)}</td><td>${esc(r.ta)}</td><td>${esc(r.tr||'')}</td><td class="${tone(r.f)}">${xk(r.f)}</td></tr>`).join('')}
     <tr class="xp-tot"><td>Итого</td><td colspan="2">${totTxt||''}</td><td class="${tot>=1.05?'good':tot<0.95?'bad':'muted'}">${xpc(tot)}</td></tr></table>`;}
 function xpopChar(md,s,k,tip){const D=xCharData(md,s,k),C=D.C,w=C.W[k]||0,mo=isMoto(md),rn=C.ref.name;
@@ -125,7 +133,7 @@ function xScoreData(md,s){const C=classCompare(md,s,s.country),L=[];
   const q=bn('quality');if(Math.abs(q-1)>1e-9)X.push({l:'Конструктор-основатель',f:q});
   if(overpower(md))X.push({l:'Рама не держит мотор',f:0.85});
   const la=md.legend?legendK(md,'appeal'):1;if(Math.abs(la-1)>1e-9)X.push({l:'Имя легенды',f:la});
-  const prod=L.concat(X).reduce((a,r)=>a*r.f,1),rest=C.S/prod;if(Math.abs(rest-1)>0.002)X.push({l:'Прочее',f:rest,rest:1});
+  const prod=L.concat(X).reduce((a,r)=>a*r.f,1),rest=C.S/prod;if(Math.abs(rest-1)>0.002){X.push({l:X_REST,f:rest,rest:1});xRestNote('итог',md,rest);}
   return {C,L,X,S:C.S};}
 function xpopScore(md,s,tip){const D=xScoreData(md,s),tone=f=>f>1.005?'good':f<0.995?'bad':'muted',qt=qLabel(D.S)[1];
   return `<div class="xp-h"><b>Итог против соперника · <span class="${qt}">${xpc(D.S)}</span></b><button class="iconbtn xp-x" data-act="xpopClose" aria-label="Закрыть">×</button></div>
@@ -157,9 +165,9 @@ function xCostData(md,s){const p=parts(md),tc=s.tech||{},mo=isMoto(md),L=[];let 
   if(tc.foundry){const d=partCost(p.e,s)*0.18;c-=d;D.push({l:'Своя литейка',s:'мотор −18%',v:-d});}
   if(tc.press&&!isTruck(md)){const d=partCost(p.b,s)*0.15;c-=d;D.push({l:'Кузовной пресс',s:'кузов −15%',v:-d});}
   const M=[],vol=modelVol(md),mul=(l,f,sub)=>{if(Math.abs(f-1)>0.004)M.push({l,s:sub||'',f});return f;};
-  const K=mul('Объём',volFactor(vol,s),`≈ ${fmtD(vol)} в месяц: ${volFactor(vol,s)>1?'мало — поставщики берут дороже':'скидка поставщиков'}`)*mul('Опыт',learn(md),`сделано ${fmtN(md.made||0)}`)*mul('Основатель',bn('matCost'))
+  const K=mul('Объём',volFactor(vol,s),`≈ ${fmtD(vol)} в месяц: ${volFactor(vol,s)>1?'мало — поставщики берут дороже':'скидка поставщиков'}`)*mul('Опыт',learn(md),`сделано ${fmtN(md.made||0)}`)*mul('Основатель',bn('matCost'))*mul('Малая серия массового класса',typeof scale60==='function'?scale60(md,s):1,'с 1946 года: меньше 20 тысяч в месяц — детали дороже')
     *mul('Перебои поставок',s.supplyNow||1)*mul('Цены на сталь',worldMat(s))*mul('Легенда',md.legend?legendK(md,'cost'):1)*mul('Свои поставщики',typeof supK==='function'?supK(s):1);
-  const mat=Math.max(10,c*K),h=hoursPerCar(md,s),hw=hoursPerWorker(s),wg=wageNow(s),lab=h/hw*wg,uc=unitCost(md,s),rest=uc-(mat+lab);
+  const mat=Math.max(10,c*K),h=hoursPerCar(md,s),hw=hoursPerWorker(s),wg=wageNow(s),lab=h/hw*wg,uc=unitCost(md,s),rest=uc-(mat+lab);if(Math.abs(rest)>=1&&Math.abs(rest)>uc*0.002)xRestNote('себестоимость',md,uc/Math.max(1,mat+lab));
   return {L,base,D,M,mat,h,hw,wg,lab,uc,rest};}
 function xpopCost(md,s){const D=xCostData(md,s),mo=isMoto(md),row=(l,sub,v,cls)=>`<tr${cls?` class="${cls}"`:''}><td>${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</td><td>${v}</td></tr>`;
   return `<div class="xp-h"><b>Себестоимость · ${money(D.uc)}</b><button class="iconbtn xp-x" data-act="xpopClose" aria-label="Закрыть">×</button></div>
@@ -169,7 +177,7 @@ function xpopCost(md,s){const D=xCostData(md,s),mo=isMoto(md),row=(l,sub,v,cls)=
     ${D.D.map(r=>row(r.l,r.s,'−'+money(-r.v))).join('')}${D.M.map(r=>row(r.l,r.s,`<span class="${r.f<1?'good':'bad'}">${xk(r.f)}</span>`)).join('')}
     ${row('Материалы','',money(D.mat),'xp-sum')}
     ${row('Работа',`${fmtN(D.h)} ч — ${xn(D.h/D.hw,1)} мес. рабочего × ${money(D.wg)} в месяц`,money(D.lab))}
-    ${Math.abs(D.rest)>=1?row('Прочее','',money(D.rest),'muted'):''}
+    ${Math.abs(D.rest)>=1&&Math.abs(D.rest)>D.uc*0.002?row(X_REST,'',money(D.rest),'muted'):''}
     ${row('Итого','',money(D.uc),'xp-tot')}</table>`;}
 // 0.34: «Контора» в финансах — из чего складывается доля выручки (отзыв «не понимаю, почему контора так дорого стоит»)
 function xpopAdm(s){const L=s.last||{},P=L.admP||admParts(s,L),rev=(L.rev||0)+(L.ord||0),k=P.k||1,dn=(DIFFS[s.diff]||{}).name||'',pp=f=>xn(f*100,1)+'%',

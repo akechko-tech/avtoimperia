@@ -27,7 +27,7 @@ function airShopHTML(s){const A=s.air,L=A.last||{},t=tNow(s),hpw=hoursPerWorker(
     <div class="row" style="margin-top:8px"><div><h3><span class="num">${fmtN(Math.round(airCapEff(s)))}</span> т взлётного веса в месяц</h3><p class="small muted">≈ ${fmtN(Math.round(airCapEff(s)*1000/light))} ${act.length?'ваших аэропланов':'лёгких аэропланов'} в месяц · ${line.n}${airShifts(s)>1?` · две смены (ангары на ${fmtN(A.cap)} т)`:''}</p></div></div>
     <div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,(L.load||0)*100)}%;background:var(--${(L.load||0)>1?'warn':'brass'})"></i></div>
     <p class="small muted" style="margin-top:4px">Загрузка ангаров в прошлом месяце${(L.load||0)>1?' — мест не хватило: стройте ангары':''}.${capB?' '+capB:''}</p>
-    <div class="btns" style="margin-top:8px;flex-wrap:wrap">${capBtns}</div>
+    <div class="btns" id="air-cap" style="margin-top:8px;flex-wrap:wrap">${capBtns}</div>
     <div class="label" style="margin-top:10px">Смены авиацеха</div><div class="chips"><button class="chip ${airShifts(s)>1?'':'on'}" data-act="airShift" data-v="1">Одна<small>обычная ставка</small></button><button class="chip ${airShifts(s)>1?'on':''}" data-act="airShift" data-v="2">Две<small>мощность ×1,85, зарплата +8%, содержание +10%</small></button></div>
     ${ln?`<div class="tech-row"><div class="row"><div><h3>${ln.n}</h3><p class="small muted">${ln.d}</p></div>${A.lineB?`<span class="pill warn">${A.lineB.left} мес.</span>`:`<button class="btn sm" data-act="airLine" ${canPay(s,Math.round(ln.c*cpi(s)/100)*100)?'':'disabled'}>${money(Math.round(ln.c*cpi(s)/100)*100)}</button>`}</div></div>`:''}
     <div class="row" style="margin-top:10px"><div><h3><span class="num">${fmtN(A.wk)}</span> мастеров</h3><p class="small muted">${money(airWage(s))} в месяц на человека · ${Math.round(hpw)} ч в месяц</p></div>
@@ -73,6 +73,8 @@ function airCarShopHTML(s){const t=tNow(s);if(lineOn(s,'car')||s.soviet)return '
 function airMotoShopHTML(s){const t=tNow(s);if(lineOn(s,'moto')||s.soviet)return '';const c=Math.round((MSHOP.c*cpi(s)*1.4+1.5*capUnitCost(s))/100)*100,ok=t>=MSHOP.y+7;
   return `<div class="tech-row${ok?'':' off'}"><div class="row"><div><h3>🏍 Мотоциклетная мастерская</h3><p class="small muted">Лёгкие авиамоторы ставили и на мотоциклы (ABC, Douglas, «Гном» на треке Бруклендса): небольшой цех со стендами для моторов и рам, сбыт — через велосипедные лавки. ${Math.max(1,Math.round(MSHOP.mo*(DIF().build??1)))} мес. стройки${ok?'':' — с '+(MSHOP.y+7)+' года'}.</p></div><button class="btn sm" data-act="airMotoShop" ${ok&&canPay(s,c)&&!s.mshopB?'':'disabled'}>${s.mshopB?s.mshopB.left+' мес.':money(c)}</button></div></div>`;}
 // советник авиатора: что сделать сейчас
+// самое большое помещение, которое сейчас можно заказать и оплатить (кредит с кнопки учитывается)
+function airCapPick(s){const t=tNow(s);let b=null;AIR_CAPB.forEach(B=>{if(t<B.y-0.01||!airCapCan(s,B.k)||!canPay(s,airCapCost(s,B.k)))return;if(!b||B.add>b.add)b=B;});return b;}
 function airAdvice(s){const A=s.air,t=tNow(s),T=[];
   const proto=A.models.find(m=>m.status==='proto'&&!m.flown);if(proto)T.push(['✈',`«${proto.name}» ждёт первого полёта.`,'Лететь','airFlyBtn',proto.id]);
   const flown=A.models.find(m=>m.status==='proto'&&m.flown);if(flown)T.push(['🏭',`«${flown.name}» облетан — пора в серию (оснастка ${money(airToolCost(s,flown))}).`,'В серию','airProd',flown.id]);
@@ -84,10 +86,14 @@ function airAdvice(s){const A=s.air,t=tNow(s),T=[];
     if(o)T.push(['🏆',o.dyn?`${o.name}: запись открыта, победителю — заказ на ${fmtN(o.mil.n)} машин.`:`${o.name}: запись открыта, приз ${money(Math.round(o.prize*cpi(s)/tabAt(CPI,o.y)/10)*10)}.`,'К состязанию','airEv',o.key]);
     else if(n&&!A.models.some(m=>m.status==='dev'||m.status==='proto')){const w=Math.max(0,(n.y-1895)*12+n.m-mi(s));T.push(['🏆',`${n.name} — ${w>0?`через ${w} мес.`:'в этом месяце'}: лететь не на чем, нужен облётанный ${n.sea?'гидроаэроплан':'аэроплан'}.`,'Конструктор','airDesign']);}}
   const old=A.models.find(m=>m.status==='prod'&&airQ(m,t).q<0.75);if(old)T.push(['⚠',`«${old.name}» устарел (оценка ${airQ(old,t).q.toFixed(2).replace('.',',')}) — покупатели уходят к новым.`,'Конструктор','airDesign']);
-  if((A.last&&A.last.load||0)>1.05)T.push(['🔨','Ангары переполнены — заказы не успевают.','Ангар','tab','plant']);
+  /* 0.80 (ТЗ 8.5, слово автора: «если мне нужны новые ангары… я нажимаю — и меня никуда не переводят»): кнопка совета делает дело —
+     заказывает самое большое помещение, на которое хватает денег, — или ведёт к кнопкам ангаров и подсвечивает их. */
+  if((A.last&&A.last.load||0)>1.05){const B=airCapPick(s),bld=(A.capB||[]).length;
+    if(B)T.push(['🔨',`Ангары переполнены — заказы не успевают.${bld?' Одно помещение уже строится.':''}`,`+ ${B.n} · ${money(airCapCost(s,B.k))}, ${B.mo} мес.`,'airCap',B.k]);
+    else T.push(['🔨',`Ангары переполнены — заказы не успевают.${bld>=3?' Строятся сразу три помещения — больше нельзя.':' На новое помещение сейчас не хватает денег.'}`,'К ангарам','go','air-cap']);}
   if(airWarOn(s.country,t)&&!A.models.some(m=>m.role==='fight')&&t>=1915.3)T.push(['⚔','Фронту нужны истребители: скорость, подъём и пулемёт через винт.','Конструктор','airDesign']);
   return T.slice(0,3);}
-function airAdviceCard(s){const T=airAdvice(s);if(!T.length)return '';return `<section class="card advisor"><span class="label">Совет</span>${T.map(([i,txt,b,act,k])=>`<div class="row" style="margin-top:6px;align-items:center"><p class="small" style="flex:1">${i} ${esc(txt)}</p><button class="btn sm" data-act="${act}" ${act==='tab'?`data-t="${k}"`:k!==undefined?`data-k="${k}"`:''}>${b}</button></div>`).join('')}</section>`;}
+function airAdviceCard(s){const T=airAdvice(s);if(!T.length)return '';return `<section class="card advisor"><span class="label">Совет</span>${T.map(([i,txt,b,act,k])=>`<div class="row" style="margin-top:6px;align-items:center"><p class="small" style="flex:1">${i} ${esc(txt)}</p><button class="btn sm" data-act="${act}" ${act==='tab'?`data-t="${k}"`:act==='go'?`data-t="plant" data-open="airShop" data-id="${k}"`:k!==undefined?`data-k="${k}"`:''}>${b}</button></div>`).join('')}</section>`;}
 /* ---------- аэропланы ---------- */
 function airModelsCard(s){if(s.mode==='racer'||!airOn(s))return '';const A=s.air,L=A.models.filter(m=>m.status!=='off'),off=A.models.filter(m=>m.status==='off');
   return `<section class="card" id="sec-airm"><div class="row"><h2>✈ Аэропланы</h2><button class="btn sm primary" data-act="airDesign" ${airDevBusy(s)>=airDevSlots(s)?'disabled':''}>+ Новый</button></div>
@@ -150,8 +156,8 @@ function airSalesExplain(s,md){const A=s.air,t=tNow(s),q=airQ(md,t).q,seg=airCiv
     <div class="label" style="margin-top:8px">Рычаги</div>
     ${md.price>0||pr>rp*1.02?lever('💰',`Цена: сейчас ${money(pr)}${pr>rp*1.02?' — дороже типичной, часть покупателей уходит':''}.`,'Дешевле','airPrice',md.id,'data-d="-1"'):lever('💰',`Цена ${money(pr)} — по оценке; ниже ${money(Math.round(airCost(md,t,s,md.made).unit*1.15/50)*50)} продавать себе в убыток.`,'Дешевле','airPrice',md.id,'data-d="-1"')}
     ${q<1.05?lever('📐',`Оценка ${q.toFixed(2).replace('.',',')}: новая модель с оценкой 1,2 дала бы спрос в ${Math.round(Math.exp(3.5*(1.2-q))*10)/10} раза больше.`,'Конструктор','airDesign'):lever('📐',`Оценка ${q.toFixed(2).replace('.',',')} — выше типичной: покупатели идут к вам.`)}
-    ${lever('🏆',`Слава ${Math.round(A.fame||0)}: победы на митингах, рекорды и перелёты (+3…+8 за победу); слава ${fameNeed} дала бы ×${(0.35+fameNeed/55).toFixed(2).replace('.',',')}.`,airOnly(s)?'В «Гонки»':'В «Гонки»','tab',undefined,'data-t="race"')}
-    ${load>0.9?lever('🏗',`Ангары почти полны (${pct(load,0)}): новый ангар или цех даст место.`,'В «Завод»','tab',undefined,'data-t="plant"'):''}
+    ${lever('🏆',`Слава ${Math.round(A.fame||0)}: победы на митингах, рекорды и перелёты (+3…+8 за победу); слава ${fameNeed} дала бы ×${(0.35+fameNeed/55).toFixed(2).replace('.',',')}.`,'К состязаниям','go',undefined,'data-t="race" data-id="sec-sky"')}
+    ${load>0.9?lever('🏗',`Ангары почти полны (${pct(load,0)}): новый ангар или цех даст место.`,'К ангарам','go',undefined,'data-t="plant" data-open="airShop" data-id="air-cap"'):''}
     ${md.plan!=='auto'?lever('🔧',`План выпуска задан вручную (${fmtN(+md.plan||0)}); по спросу было бы ${fmtN(Math.round((md.fc||0)*1.05))}.`,'План по спросу','airPlanAuto',md.id):''}`;
   const homeM=airMktRole(s.country,md.role,t,'civ'),homeShare=(()=>{if(homeM<=0.01)return null;const c=s.country,comps=airComps(c,md.role,t,s),W=comps.reduce((a,o)=>a+o.w,0)+Math.max(0,homeM*0.15),a=airAttr(s,md,c,seg,t,q,comps);return a>0?Math.min(0.9,a/(a+W)):0;})();
   return `<div style="margin-top:8px">${fold('aex'+md.id,'Как посчитано: спрос и продажи',body,false,homeShare===null?'частных покупателей нет — только контракты':`${fmtD(tot/12)} в месяц · доля дома ${pct(homeShare,0)}`)}</div>`;}

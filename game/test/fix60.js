@@ -83,7 +83,7 @@ const at=(s,y,m)=>{s.y=y;s.m=m||0;};
 {seed(288);newGame('ford','us','','normal','Разработка');const s=G;s.pending=[];at(s,1928,7);s.cash=1e9;ownEnsure(s);
   const H=[];const os=openSheet;openSheet=h=>{H.push(h);};
   openOwn(null);CK(/Шаг 1\. Тип узла/.test(H[0])&&/data-act="ownCat" data-k="e"/.test(H[0])&&/Опыт компании:/.test(H[0])&&!/xp-row|Лёгкие сплавы · открыто/.test(H[0]),'шаг 1: плитки типов, опыт свёрнут в строку');
-  ACT.ownCat({k:'e',mo:'0'});const h1=H[H.length-1];CK(/Шаг 2\./.test(h1)&&/Другой узел/.test(h1)&&/Шаг 3\. Что делаем/.test(h1),'шаг 2 свёрнут на лучшем узле, шаг 3 открыт');
+  ACT.ownCat({k:'e',mo:'0'});const h1=H[H.length-1];CK(/Шаг 2\. Какой узел берём/.test(h1)&&!/Другой узел/.test(h1)&&/data-act="ownSort"/.test(h1)&&/class="good">лучший</.test(h1)&&!/Шаг 3\. Что делаем/.test(h1)&&ownDraft.base===null,'0.80 (ТЗ 6.5): шаг 2 — сразу список с сортировкой, основу выбирает игрок; «лучший» — пометкой');
   ACT.ownPick();const h2=H[H.length-1];const G0=ownBaseGroups(s,'e',false),n=G0.reduce((a,g)=>a+g.L.length,0);
   CK(/У поставщиков/.test(h2)&&n>5,'шаг 2: все доступные моторы — '+n+' (раньше — не больше пяти)');
   const cat=G0.find(g=>g.n==='У поставщиков').L[0].x;ACT.ownBase({id:cat.id});CK(ownDraft.base===cat.id&&!OWN_UI.pick,'основа — любой узел поставщика, шаг 2 свернулся');

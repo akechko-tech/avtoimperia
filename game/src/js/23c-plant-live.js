@@ -76,7 +76,7 @@ function plgQuad(mb,x0,z0,x1,z1,y,col,m,nz){plgPolyC(mb,[[x0,y,z0],[x1,y,z0],[x1
 // Многоугольник с цветом в каждой вершине (пятна по шуму nz, м): обход — как у MB.poly
 function plgPolyC(mb,P,n,col,m,nz){const g=newell(P),rev=g[0]*n[0]+g[1]*n[1]+g[2]*n[2]<0,k=P.length,i0=mb.n;
   for(let i=0;i<k;i++){const q=P[rev?k-1-i:i],v=nz?0.86+0.28*fbm2(q[0]/nz,q[2]/nz,11,3):1;mb.v(q[0],q[1],q[2],n[0],n[1],n[2],cMul(col,v),m);}for(let i=1;i<k-1;i++)mb.tri(i0,i0+i,i0+i+1);}
-function plgGround(mb,S,L){const snow=S.sea==='w',aut=S.sea==='a',dry=['it','es','ly'].includes(S.c),tl=(k,f)=>txLay(texLi(k)>=0?k:f,1);
+function plgGround(mb,S,L){const snow=S.sea==='w',aut=S.sea==='a',dry=['it','es','ly'].includes(S.c)||!!S.dry,tl=(k,f)=>txLay(texLi(k)>=0?k:f,1);
   const LY={meadow:tl('meadow','grass'),dry:tl('meadow_dry','dry_grass'),plow:txLay('dirt',1),grass:txLay('grass',1),snow:txLay('snow',1)};
   const C={meadow:aut?[132,128,78]:dry?[140,136,88]:[98,124,66],dry:aut?[168,140,84]:[184,160,96],plow:[104,84,62],grass:aut?[120,118,70]:[88,116,60],snow:[214,220,228]};
   const X0=L.X0-12,X1=L.X1+12,Z1=L.zMax+14;
@@ -233,7 +233,7 @@ function plgSpawn(sc,kind){const L=sc.L,r=Math.random,S=sc.S,yard=-1.3;
     const cart=S.y<1920&&r()<(S.era===0?0.4:0.18),v=cart?3.2:S.era===0?7:S.era===1?9:11,lz=plgLaneZ(dir)+(cart?(plgLaneZ(dir)<-10?-1.5:1.1):0);sc.lane[key]=sc.t+(cart?1.5:4.5);
     const x0=cart?-dir*230:-dir*420,pa=plgPath([[x0,lz],[-x0,lz]],0);sc.cars.push(cart?{cart:1,pa,s:0,v,vmax:v,spin:0,dir,lz,cl:1}:{m:plgCar(plgStreetSpec(S.y,r),true),pa,s:0,v,vmax:v,spin:0,dir,lz,exhY:S.y});return;}
   if(kind==='truck'){// грузовик: привозит детали к цеху или увозит машины
-    const g=L.gates[Math.floor(r()*L.gates.length)],dir=r()<0.5?-1:1,lz=plgLaneZ(-dir),sp=plgStreetSpec(Math.max(1909,S.y),()=>0.01);sp.style='truck';sp.b='b7';sp.key+='|t';
+    const g=L.gates[Math.floor(r()*L.gates.length)],dir=r()<0.5?-1:1,lz=plgLaneZ(-dir),sp=plgStreetSpec(Math.max(1909,S.y),()=>0.01);if(!sp.s80){sp.style='truck';sp.b='b7';}/* 0.80 (ТЗ 8.22): с 1924 года во двор едет грузовик своей эпохи */sp.key+='|t';
     const pa=plgPath([[dir*420,lz],[L.gx,lz],[L.gx,yard-1.2],[g[0]+1.2,yard-1.2],[g[0]+1.2,11]],3.6);sc.cars.push({m:plgCar(sp,true),pa,s:0,v:8,vmax:8,slowAt:pa.len-60,spin:0,exhY:Math.max(1909,S.y)});return;}
   if(kind==='walk'){const D=L.doors.concat(L.gates.map(g=>[g[0]-1,g[1]])),a=D[Math.floor(r()*D.length)],gate=r()<0.3;let b=D[Math.floor(r()*D.length)];if(b===a&&!gate)return;
     const zl=-3.6+r()*2.4,pts=[[a[0],a[1]+1.4],[a[0],zl]];

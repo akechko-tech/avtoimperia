@@ -79,7 +79,7 @@ function recAfterRace(rc,o,quit){const s=G;if(!s)return;try{closeSheet();}catch(
   if(!ctx){render();return;}
   if(!o||(o.res==='dnf'&&o.quit)){// сошли с прямой сами: попытка засчитана, машина цела
     pushEvent({own:1,noArt:1,kicker:'Попытка рекорда',title:`${ctx.C.n}: заезд прерван`,deck:`«${ctx.E.name}» · ${ctx.where}`,
-      text:`Вы ушли с прямой, не пройдя мерный участок до второго флага. Машина цела, рекорд остался прежним: ${fmtN(Math.round(ctx.cur.v))} ${ctx.C.un} (${ctx.cur.who}).\nВыезд стоил ${money(ctx.fee)}; следующая попытка — через ${ctx.C.cool} мес.`,choices:[['Ясно','ok']]},true);save();render();return;}
+      text:`Вы ушли с прямой, не пройдя мерный участок до второго флага. Машина цела, рекорд остался прежним: ${fmtN(Math.round(ctx.cur.v))} ${ctx.C.un} — ${ctx.cur.who}.\nВыезд стоил ${money(ctx.fee)}; следующая попытка — через ${ctx.C.cool} мес.`,choices:[['Ясно','ok']]},true);save();render();return;}
   // 0.74: суточный рекорд — смена пройдена, но сутки машина должна выдержать сама (та же вероятность, что у попытки без вас)
   if(ctx.k==='h24'&&o.res!=='dnf'&&Math.random()>clamp(0.5+0.5*ctx.E.rel,0.3,0.97))o={res:'dnf',crash:false};
   const out=recEnd(s,ctx,o.res==='dnf'?{res:'dnf',crash:!!o.crash}:{v:o.v});

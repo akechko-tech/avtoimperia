@@ -22,7 +22,7 @@ const OWN_CAT={e:{n:'Мотор',arr:()=>ENGINES},g:{n:'Коробка пере�
    моторами каталога — по прямой (lin), иначе шаг от 1922 года вёл бы сразу в 1936-й. В таблице сравнения её нет (hide) — там строка
    «расход топлива». */
 const OWN_MEAS={e:[['л.с. на кг',x=>x.hp/x.kg,2],['надёжность',x=>x.rel,2],['экономичность',x=>Math.pow(x.hp,0.75)/x.fuel,1,{lin:1,hide:1}]],g:[['КПД',x=>x.eff,3],['лёгкость',x=>x.ease,2]],c:[['л.с. на кг рамы',x=>x.max/x.kg,2],['мягкость хода',x=>x.ride,2]],
-  w:[['сцепление',x=>x.grip,2],['ресурс, км',x=>x.life,0]],k:[['сила',x=>x.brk,2],['лёгкость педали',x=>x.ease,2]],b:[['обтекаемость',x=>1/x.cd,2],['лёгкость',x=>100/x.kg,2]]};
+  w:[['сцепление',x=>x.grip,2],['ресурс в гонке, км',x=>x.life,0]],k:[['сила',x=>x.brk,2],['лёгкость педали',x=>x.ease,2]],b:[['обтекаемость',x=>1/x.cd,2],['лёгкость',x=>100/x.kg,2]]};
 /* Приёмы — переносы опыта между областями. a — область опыта и xp — сколько его нужно; eff — множители черт; yh — год, когда так
    сделали в серийном автомобиле (для статьи; «год по истории» узла считается по чертам). Годы сверены — см. исследование. */
 const OWN_TECH=[
@@ -409,7 +409,9 @@ function ownKeep(){try{const e=document.getElementById('ownname');if(e&&ownDraft
 function ownRe(){ownKeep();let top=0;try{top=sb.scrollTop;}catch(_){errQuiet(_);}openOwn(ownDraft.k,ownDraft.moto);try{sb.scrollTop=top;}catch(_){errQuiet(_);}}
 function aeRe(){let top=0;try{top=sb.scrollTop;}catch(_){errQuiet(_);}openAeng();try{sb.scrollTop=top;}catch(_){errQuiet(_);}}
 function aeKeep(){try{const e=document.getElementById('aename');if(e&&aeDraft&&typeof e.value==='string')aeDraft.name=e.value.trim().slice(0,40);}catch(_){errQuiet(_);}}
-function ownDraftInit(s,k,moto,base){const B=ownBaseList(s,k,moto),b0=base&&B.some(x=>x.id===base)?base:B[0]?B[0].id:null;ownDraft={k,moto:!!moto,base:b0,tech:[],goal:'power',gl:1,name:'',into:1};return ownDraft;}
+/* 0.80 (ТЗ 6.5, слово автора: «Он сразу же сам выбирает… не даёт мне перечень всех этих узлов, не сортирует… Я бы сам хотел сделать
+   этот выбор»): основу выбирает игрок. Заранее она стоит, только когда игрок пришёл от модели или от своего узла. */
+function ownDraftInit(s,k,moto,base){const U=unlockedP(OWN_CAT[k].arr(),s,moto),b0=base&&U.some(x=>x.id===base)?base:null;ownDraft={k,moto:!!moto,base:b0,tech:[],goal:'power',gl:1,name:'',into:1};return ownDraft;}
 function ownFuel(x){const v=x.fuel*100;return v<20?v.toFixed(1).replace('.',','):String(Math.round(v));}   // как в конструкторе: «расход 95»
 function ownFmt(v,d){return d===0?fmtN(Math.round(v)):v.toFixed(d).replace('.',',');}
 function ownPreviewHTML(s,P){if(!P)return '';const x=P.x,rows=P.cmp.map(c=>`<tr><td>${esc(c.n)}</td><td class="num">${ownFmt(c.base,c.d)}</td><td class="num ${c.mine>c.base*1.005?'good':c.mine<c.base*0.995?'bad':''}"><b>${ownFmt(c.mine,c.d)}</b></td><td class="num muted">${ownFmt(c.best,c.d)}</td></tr>`).join('');
@@ -431,17 +433,27 @@ function ownTypeTiles(s){const mv=lineOn(s,'moto')||s.mshopB,cv=lineOn(s,'car')|
   const car=cv?Object.keys(OWN_CAT).map(q=>tile(q,false)).join(''):'',mot=mv?['e','c','w','k'].map(q=>tile(q,true)).join(''):'',ae=aeCan(s)?`<button class="chip" data-act="aeOpen">✈ Авиамотор<small>своих: ${(s.aeng||[]).length}</small></button>`:'';
   return `${car?`<div class="chips">${car}</div>`:''}${mot?`<div class="chips" style="margin-top:4px">${mot}</div>`:''}${ae?`<div class="chips" style="margin-top:4px">${ae}</div>`:''}`;}
 // все узлы типа, к которым у фирмы есть доступ, — группами (раньше — только стоящие на моделях, и не больше пяти)
+// сортировки шага 2: главные черты узла, вес, цена в серии, год; dir −1 — «больше — выше», 1 — «меньше — выше»
+function ownSorts(k){const M=k==='e'?[['hp','мощность',x=>x.hp,-1],['rel','надёжность',x=>x.rel,-1]]:(OWN_MEAS[k]||[]).filter(m=>!(m[3]&&m[3].hide)).slice(0,2).map((m,i)=>['m'+i,m[0],x=>m[1](x),-1]);
+  return M.concat([['kg','вес',x=>x.kg,1],['c','цена',(x,s)=>partCost(x,s),1],['y','год',x=>x.y||1895,-1]]);}
+function ownSortOf(k){const L=ownSorts(k);return L.find(o=>o[0]===OWN_UI.sort)||L[L.length-1];}
+function ownBestId(s,k,moto){return (ownBaseList(s,k,moto)[0]||{}).id||null;}
 function ownBaseGroups(s,k,moto){const cat=OWN_CAT[k];if(!cat)return [];const U=unlockedP(cat.arr(),s,moto),used=new Set();(s.models||[]).forEach(m=>{if(m.status!=='off')used.add(m[k]);});
   const early=(s.rd&&s.rd.early)||[],G2=[['Свои узлы',x=>x.own],['На ваших моделях',x=>!x.own&&used.has(x.id)],['Прототипы КБ',x=>!x.own&&!used.has(x.id)&&early.includes(x.id)],['У поставщиков',x=>!x.own&&!used.has(x.id)&&!early.includes(x.id)]];
   const kindN=x=>{if(k!=='b')return '';const kd=bodyKind(x);return !kd?'легковой':(KIND_NEW[kd]&&KIND_NEW[kd].n)||(kd==='truck'||kd==='van'?'грузовой':kd);};
-  return G2.map(([n,f])=>({n,L:U.filter(f).sort((a,b)=>(b.y||0)-(a.y||0)||(b.q||0)-(a.q||0)).map(x=>({x,kn:kindN(x)}))})).filter(g=>g.L.length);}
+  const so=ownSortOf(k),val=x=>{const v=so[2](x,s);return Number.isFinite(v)?v:0;};
+  // у кузовов сначала вид техники (легковой, грузовой, автобус…), внутри — выбранная сортировка
+  return G2.map(([n,f])=>({n,L:U.filter(f).map(x=>({x,kn:kindN(x)})).sort((a,b)=>(k==='b'?a.kn.localeCompare(b.kn,'ru'):0)||so[3]*(val(a.x)-val(b.x))||(b.x.y||0)-(a.x.y||0)||(b.x.q||0)-(a.x.q||0))})).filter(g=>g.L.length);}
 function ownNums(k,x){const M=OWN_MEAS[k]||[];const L=k==='e'?[`${Math.round(x.hp)} л.с.`,`${fmtN(Math.round(x.kg))} кг`,`надёжность ${(x.rel||0).toFixed(2).replace('.',',')}`]:M.filter(m=>!(m[3]&&m[3].hide)).slice(0,2).map(m=>`${m[0]} ${ownFmt(m[1](x),m[2])}`);
   return L.concat(x.y?[`${x.y} г.`]:[]).join(' · ');}
-function ownBaseRows(s,k,moto,d){const best=(ownBaseList(s,k,moto)[0]||{}).id,GR=ownBaseGroups(s,k,moto);let out='';
-  GR.forEach(g=>{const many=g.n==='У поставщиков'&&g.L.length>6&&!OWN_UI.all,L=many?g.L.slice(0,6):g.L;let lastKn=null;
-    out+=`<div class="label" style="margin-top:8px">${g.n}</div>`+L.map(o=>{const x=o.x,on=d.base===x.id,kn=k==='b'&&o.kn!==lastKn?(lastKn=o.kn,`<p class="small muted" style="margin-top:4px">${esc(o.kn)}</p>`):'';
-      return `${kn}<button class="race-item${on?' on':''}" data-act="ownBase" data-id="${x.id}" style="display:block;width:100%;text-align:left;margin-top:4px${on?';outline:1px solid var(--brass)':''}"><h3 style="margin:0">${x.own?'🧪 ':''}${esc(x.name)}${upgL(x.id)?' ★'+upgL(x.id):''}${x.id===best?' <small class="good">лучший</small>':''}</h3><p class="small muted">${ownNums(k,x)}</p></button>`;}).join('')
-      +(many?`<button class="linkbtn" data-act="ownAll">показать все: ${g.L.length}</button>`:'');});
+// строка узла в списке шага 2: главные числа, вес, цена в серии, год
+function ownRowNums(s,k,x){const L=k==='e'?[`${Math.round(x.hp)} л.с.`,`надёжность ${(x.rel||0).toFixed(2).replace('.',',')}`]:(OWN_MEAS[k]||[]).filter(m=>!(m[3]&&m[3].hide)).slice(0,2).map(m=>`${m[0]} ${ownFmt(m[1](x),m[2])}`);
+  return L.concat([`${fmtN(Math.round(x.kg))} кг`,`${money(Math.round(partCost(x,s)))} в серии`]).concat(x.y?[`${x.y} г.`]:[]).join(' · ');}
+function ownBaseRows(s,k,moto,d){const best=ownBestId(s,k,moto),GR=ownBaseGroups(s,k,moto),so=ownSortOf(k);
+  let out=`<div class="chips" id="ownsort" style="margin-top:6px"><span class="small muted" style="align-self:center">Сортировать:</span>${ownSorts(k).map(o=>`<button class="chip${o[0]===so[0]?' on':''}" data-act="ownSort" data-k="${o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+  GR.forEach(g=>{let lastKn=null;
+    out+=`<div class="label" style="margin-top:8px">${g.n} · ${g.L.length}</div>`+g.L.map(o=>{const x=o.x,on=d.base===x.id,kn=k==='b'&&o.kn!==lastKn?(lastKn=o.kn,`<p class="small muted" style="margin-top:4px">${esc(o.kn)}</p>`):'';
+      return `${kn}<button class="race-item${on?' on':''}" data-act="ownBase" data-id="${x.id}" style="display:block;width:100%;text-align:left;margin-top:4px${on?';outline:1px solid var(--brass)':''}"><h3 style="margin:0">${x.own?'🧪 ':''}${esc(x.name)}${upgL(x.id)?' ★'+upgL(x.id):''}${x.id===best?' <small class="good">лучший</small>':''}</h3><p class="small muted">${ownRowNums(s,k,x)}</p></button>`;}).join('');});
   return out;}
 function ownMineHTML(s){const mine=ownParts(s).concat(s.aeng||[]);if(!mine.length)return '';
   return `<div class="label" style="margin-top:14px">Свои узлы</div>${mine.map(x=>ownItemHTML(s,x)).join('')}`;}
@@ -458,6 +470,7 @@ function openOwn(k,moto){const s=G;ownEnsure(s);
   const step1=`<div class="row" style="margin-top:12px"><span class="small"><b>Шаг 1.</b> ${d.moto?'🏍 ':''}${OWN_CAT[k].n}</span><button class="btn sm" data-act="ownOpen">Другой тип</button></div>`;
   const step2=OWN_UI.pick||!bx?`<div class="label" style="margin-top:12px">Шаг 2. Какой узел берём за основу</div>${ownBaseRows(s,k,d.moto,d)}`
     :`<div class="row" style="margin-top:8px"><span class="small"><b>Шаг 2.</b> ${bx.own?'🧪 ':''}${esc(bx.name)}${upgL(bx.id)?' ★'+upgL(bx.id):''} <span class="muted">· ${ownNums(k,bx)}</span></span><button class="btn sm" data-act="ownPick">Другой узел</button></div>`;
+  if(!bx)return openSheet(`${head}${step1}${step2}<p class="small muted" style="margin-top:12px">Шаг 3 — что делаем с узлом — откроется, когда выберете основу.</p>`);
   openSheet(`${head}${step1}${step2}
     <div class="label" style="margin-top:12px">Шаг 3. Что делаем</div>
     ${bo?`<div class="chips" id="owninto">${chip(!!d.into,'ownInto','data-v="1"','Доработать этот узел<small>тот же узел: имя, патент и машины остаются</small>')}${chip(!d.into,'ownInto','data-v="0"','Новый узел на его основе<small>отдельное имя и отдельный патент</small>')}</div>`:''}

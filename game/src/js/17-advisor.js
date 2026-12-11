@@ -216,7 +216,7 @@ function adviceList(s){
     if(pr12.length>=6&&act.length&&(rdU>rdUpkeepBase(s,s.rd.lvl)||tmU>0)&&rdU+tmU>Math.max(0,pA)*0.35&&(s.rd.lvl>1||(s.rdept||0)>0)){const lab=rdU>=tmU&&s.rd.lvl>1,pct=pA>0?Math.round((rdU+tmU)/pA*100):0;
       add(46,'✂️',`Бюро и гоночный отдел стоят ${money(rdU+tmU)} в месяц${pct?` — ${pct} % прибыли`:' при убытке'}. Содержание растёт с оборотом фирмы: ступень можно сократить и вернуть позже.`,lab?'Сократить бюро':'Сократить отдел',()=>lab?ACT.rdDown():RACE_ACT.rdeptDown(),lab?'models':'race');}}
   // 0.39: дела авиацеха — в том же списке (одна система управления для авто, мото и аэро)
-  if(airOn(s)&&typeof airAdvice==='function')try{airAdvice(s).forEach(([i,txt,b,act,k],n)=>add(80-n*6,i,txt,b,()=>{try{uiLine='air';}catch(_){errQuiet(_);}const f=ACT[act];if(f)f(act==='tab'?{t:k}:{k:String(k)});},'plant'));}catch(_){errQuiet(_);}
+  if(airOn(s)&&typeof airAdvice==='function')try{airAdvice(s).forEach(([i,txt,b,act,k],n)=>add(80-n*6,i,txt,b,()=>{try{uiLine='air';}catch(_){errQuiet(_);}if(act==='go'){tab='plant';setOpen('airShop',true);return k;}/* 0.80 (ТЗ 8.5): к карточке ведёт сама кнопка «Дел» — прокрутит и подсветит */const f=ACT[act];if(f)f(act==='tab'?{t:k}:{k:String(k)});},'plant'));}catch(_){errQuiet(_);}
   // 0.51, этап 9: совет, от которого игрок отказался («✕»), год не показывается; советов без кнопки не остаётся
   const H=s.tipHide||{},now=mi(s);
   return T.filter(t=>!((H[tipKey(t)]||0)>now)).sort((a,b)=>b.p-a.p);

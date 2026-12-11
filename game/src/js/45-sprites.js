@@ -15,7 +15,7 @@ function carStyle(md,prep,y,own){
   if(p.b.moto)return 'moto';   // 0.33: мотоцикл в 3D (трицикл, одиночка, с коляской — по деталям)
   // 0.51 (отзыв автора, дважды: «междугородный автобус в гонке — обычный грузовик»): у автобуса свой кузов с окнами; санитарная и
   // почтовая машины — фургон; таксомотор — закрытый автомобиль, штабная машина — фаэтон; остальная рабочая техника — грузовик
-  if(p.b.truck){const k=typeof bodyKind==='function'?bodyKind(p.b):'';return k==='bus'||k==='coach'||k==='school'||k==='minibus'?'bus':k==='taxi'?'sedan':k==='staff'||k==='jeep'||k==='offroad'?'tourer':b==='b6'||k==='amb'||k==='mail'||k==='mamb'?'van':'truck';}
+  if(p.b.truck){const k=typeof bodyKind==='function'?bodyKind(p.b):'';return k==='bus'||k==='coach'||k==='school'||k==='minibus'?'bus':k==='taxi'?'sedan':k==='staff'||k==='jeep'||k==='offroad'?'tourer':k==='van'||k==='amb'||k==='mail'||k==='mamb'?'van':'truck';}
   // своя спортивная модель и в заводской подготовке остаётся спортивной (без фар, с номерами)
   const sport=b==='b10'||b==='b35'||(b==='b1'&&md.t==='t3'&&y>=1910);
   // 0.51 (отзыв автора: «моя модель закрытая, а в гонке её показывают открытой»): своя закрытая модель и с заводской гоночной

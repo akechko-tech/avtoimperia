@@ -2,8 +2,11 @@
    Прежний рисунок (carSVG) строит машину на раме с отдельными крыльями — так выглядели автомобили до тридцатых.
    У кузовов 1934–1959 годов свой силуэт: обтекаемый, понтонный, вагонный. Здесь — десять рисунков в том же поле
    (220×100, земля на 94, нос вправо), в цвете модели; колёса вращаются тем же классом .spin. */
-const ART60={b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank',b64:'mtank'};
-function carSVG60(md,opt){opt=opt||{};let p;try{p=parts(md);}catch(_){return null;}const k=p&&p.b?ART60[bodyRoot(p.b.id)]:null;if(!k)return null;
+const ART60={b30:'stream',b31:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b43:'pvan',b44:'fcvan',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank',b64:'mtank'};
+// 0.80 (ТЗ 8.41, раздел 2, п. 4): грузовик рисуется по году модели — с 1928 года с закрытой кабиной, с 1946-го — с цельнометаллической
+function artYear(md,opt){return (opt&&opt.y)||(md&&md.launched!=null&&md.status!=='dev'&&md.status!=='draft'?1895+Math.floor(md.launched/12):(typeof G!=='undefined'&&G?G.y:1895));}
+function truckArt80(md,p,opt){const b=byId(BODIES,bodyRoot(p.b.id))||p.b;if(!b||!b.truck||b.art||bodyKind(b)!=='truck'||(b.id!=='b7'&&b.id!=='b8'))return null;const y=artYear(md,opt);return y>=1946?'truck50':y>=1928?'truck30':null;}
+function carSVG60(md,opt){opt=opt||{};let p;try{p=parts(md);}catch(_){return null;}const k=p&&p.b?(ART60[bodyRoot(p.b.id)]||truckArt80(md,p,opt)):null;if(!k)return null;
   const paint=md.paint||'#1b1d22',dark='#15161a',glass='#a9c6db',chrome='#cfd3da',lite=typeof shade==='function'?shade(paint,0.55):'#e8e4d8',deep=typeof shade==='function'?shade(paint,-0.25):dark,GY=94,lux=md.t==='t2';
   const wheel=(cx,R,o)=>{o=o||{};const wy=GY-R;let w=`<circle cx="${cx}" cy="${wy}" r="${R}" fill="${dark}"${o.knob?' stroke="#2c2d31" stroke-width="2.4" stroke-dasharray="2.2 2"':''}/>`;
     if(lux&&!o.knob)w+=`<circle cx="${cx}" cy="${wy}" r="${R-2.2}" fill="none" stroke="#e8e6df" stroke-width="1.8"/>`;
@@ -54,6 +57,33 @@ function carSVG60(md,opt){opt=opt||{};let p;try{p=parts(md);}catch(_){return nul
     else{b+=r(40,32,80,24,top,2)+r(38,29,84,4,top,2)+r(46,37,26,15,glass,1)+r(78,37,34,15,glass,1);}
     b+=`<circle cx="33" cy="62" r="9" fill="${dark}"/><circle cx="33" cy="62" r="4" fill="${deep}"/><circle cx="168" cy="62" r="2.6" fill="#f4eccc" stroke="${dark}" stroke-width="1"/>`;
     w=wheel(rx,R,{knob:1,hub:deep})+wheel(fx,R,{knob:1,hub:deep});sh=[106,90];}
+  else if(k==='truck30'){const R=13,rx=62,fx=166,big=bodyRoot(p.b.id)==='b8';   // 0.80: грузовик тридцатых — закрытая кабина с дверью, капот с жалюзи, отдельные крылья, дисковые колёса
+    b+=r(22,72,170,5,dark)+`<path d="M${fx-19},78 Q${fx-17},56 ${fx},55 Q${fx+19},56 ${fx+25},75 H${fx+16} Q${fx+12},63 ${fx},63 Q${fx-12},63 ${fx-14},78Z" fill="${dark}"/>`;
+    b+=r(20,50,96,22,'#7a5a36',1)+r(18,48,100,3,'#5a4028');for(let i=1;i<6;i++)b+=r(20+i*16,50,1.4,22,'#5a4028',0,0.8);b+=r(20,60,96,1.2,'#5a4028',0,0.7);
+    b+=`<path d="M120,74 V34 Q120,28 126,28 H146 Q151,28 152,33 L154,48 V74Z" fill="${paint}"/>`+r(117,25,38,4,deep,2)+`<path d="M127,33 H146 L148,47 H127Z" fill="${glass}"/><path d="M124,50 V73 M151,50 V73" stroke="${deep}" stroke-width="1"/>`+r(143,55,6,1.6,chrome);
+    b+=`<path d="M154,74 V50 Q154,47 158,47 H184 Q188,47 188,51 V74Z" fill="${paint}"/>`;for(let i=0;i<6;i++)b+=r(159+i*4.4,53,1.5,14,deep,0,0.6);
+    b+=r(187,45,5,29,chrome,1.5)+r(189,49,1.6,21,dark,0,0.5)+`<circle cx="194" cy="57" r="4" fill="#f4eccc" stroke="${chrome}" stroke-width="1.2"/>`+r(193,72,9,3,chrome,1.5)+r(20,64,2.5,5,'#b8322a',1);
+    w=(big?wheel(rx-9,R,{hub:deep}):'')+wheel(rx,R,{hub:deep})+wheel(fx,R,{hub:deep});sh=[110,98];}
+  else if(k==='truck50'){const R=13,rx=62,fx=166,big=bodyRoot(p.b.id)==='b8';   // 0.80: грузовик конца сороковых — цельнометаллическая кабина, округлый капот, фары на крыльях, бампер
+    b+=r(20,72,170,5,dark);
+    b+=r(18,46,100,26,'#6f5434',1)+r(16,44,104,3,'#4f3b24');for(let i=1;i<5;i++)b+=r(18+i*20,46,1.4,26,'#4f3b24',0,0.8);b+=r(18,58,100,1.2,'#4f3b24',0,0.7);
+    b+=`<path d="M121,76 V36 Q121,27 131,27 H144 Q151,27 154,34 L159,48 H178 Q191,49 196,58 Q200,64 200,72 V76Z" fill="${paint}"/>`;
+    b+=`<path d="M128,33 H144 Q148,34 150,38 L154,48 H128Z" fill="${glass}"/><path d="M125,50 V75 M156,50 V75" stroke="${deep}" stroke-width="1"/>`+r(147,56,6,1.6,chrome);
+    for(let i=0;i<5;i++)b+=r(163+i*5,53,1.5,9,deep,0,0.6);
+    b+=`<path d="M${fx-20},78 Q${fx-18},60 ${fx+2},59 Q${fx+26},60 ${fx+34},76 H${fx+17} Q${fx+13},65 ${fx},65 Q${fx-13},65 ${fx-15},78Z" fill="${deep}"/>`;
+    b+=`<circle cx="196" cy="65" r="3.4" fill="#f4eccc" stroke="${chrome}" stroke-width="1"/>`+r(196,75,9,4,chrome,1.5);for(let i=0;i<4;i++)b+=r(197.5,52+i*2.6,3.4,1.3,chrome);b+=r(18,62,2.5,5,'#b8322a',1);
+    w=(big?wheel(rx-9,R):'')+wheel(rx,R)+wheel(fx,R);sh=[110,98];}
+  else if(k==='pvan'){const R=12,rx=58,fx=162;   // 0.80 (ТЗ 6.4): развозной фургон конца двадцатых — капот, отдельные крылья, кабина и кузов под одной крышей
+    b+=r(30,73,152,5,dark)+`<path d="M${fx-19},77 Q${fx-17},57 ${fx},56 Q${fx+19},57 ${fx+24},74 H${fx+15} Q${fx+11},64 ${fx},64 Q${fx-11},64 ${fx-13},77Z" fill="${dark}"/><path d="M${rx-17},77 Q${rx-15},59 ${rx},58 Q${rx+15},59 ${rx+17},77 H${rx+12} Q${rx+9},66 ${rx},66 Q${rx-9},66 ${rx-12},77Z" fill="${dark}"/>`;
+    b+=`<path d="M26,75 V32 Q26,26 33,26 H133 Q139,26 139,32 V75Z" fill="${paint}"/>`+r(23,23,122,4.5,deep,2)+r(30,52,78,1.4,deep)+r(30,34,78,1.2,deep,0,0.5)+`<path d="M110,31 V75" stroke="${deep}" stroke-width="1.3"/>`+r(114,34,21,16,glass,2)+r(116,58,6,1.6,chrome);
+    b+=`<path d="M139,75 V51 Q139,47 144,47 H182 Q186,47 186,51 V75Z" fill="${paint}"/>`;for(let i=0;i<6;i++)b+=r(147+i*5.5,53,1.6,15,deep,0,0.6);
+    b+=r(184,45,6,30,chrome,1.5)+r(186,49,2,22,dark,0,0.5)+`<circle cx="192" cy="57" r="4.2" fill="#f4eccc" stroke="${chrome}" stroke-width="1.2"/>`+r(192,73,9,3,chrome,1.5)+r(26,60,2.5,5,'#b8322a',1)+`<circle cx="143" cy="42" r="1.6" fill="${chrome}"/>`;
+    w=wheel(rx,R,{hub:deep})+wheel(fx,R,{hub:deep});sh=[110,96];}
+  else if(k==='fcvan'){const R=11,rx=64,fx=154;   // 0.80 (ТЗ 6.4): бескапотный фургон 1947–1950 годов — водитель над осью, глухой борт с рёбрами
+    b+=`<path d="M28,80 V36 Q28,28 38,28 H170 Q186,28 191,42 L198,60 Q202,68 202,80Z" fill="${paint}"/>`;for(let i=0;i<5;i++)b+=r(36,38+i*7,98,1.2,deep,0,0.5);
+    b+=`<path d="M146,35 H170 Q180,36 184,44 L188,54 H146Z" fill="${glass}"/><path d="M141,32 V79" stroke="${deep}" stroke-width="1.3"/><path d="M90,32 V79" stroke="${deep}" stroke-width="1" opacity=".6"/>`+r(146,60,6,1.6,chrome);
+    b+=`<circle cx="197" cy="67" r="3.2" fill="#f4eccc" stroke="${chrome}" stroke-width="1"/>`+r(200,76,6,3.5,chrome,1.5)+r(24,76,6,3.5,chrome,1.5)+r(28,62,2.5,4,'#b8322a',1);
+    b+=arch(rx,R)+arch(fx,R);w=wheel(rx,R)+wheel(fx,R);sh=[112,96];}
   else if(k==='minibus'){const R=11,rx=66,fx=150;
     b+=`<path d="M28,80 V42 Q28,28 42,28 H176 Q192,28 196,44 L200,62 Q202,70 202,80Z" fill="${paint}"/><path d="M28,56 V42 Q28,28 42,28 H176 Q192,28 196,44 L199,56Z" fill="${typeof shade==='function'?shade(paint,0.84):'#e9e6da'}"/>`;
     for(let i=0;i<5;i++)b+=r(38+i*26,36,22,15,glass,2);b+=`<path d="M172,36 H184 Q190,37 192,44 L195,52 H172Z" fill="${glass}"/>`;

@@ -25,7 +25,7 @@ function planLeap80(s){const L=s&&PLAN_LEAP[s.country];return !!(L&&s.plan80&&s.
 function planEcon80(s){if(!s||!s.country||s.mode==='racer')return false;try{if(typeof airOnly==='function'&&airOnly(s))return false;}catch(_){return false;}
   if(s.soviet)return s.y>=1931;const P=PLAN_ECON[s.country];return !!P&&s.y>=P[0]&&s.y<=P[1]&&!s.emig;}
 function planOn(s){return !!(s&&s.plan80&&planEcon80(s));}
-function planWho80(s){if(s.soviet&&typeof suWho==='function'&&(s.country==='ru'||!s.soviet.c||s.soviet.c==='ru'))return suWho(s.y);return s.country==='cn'?'Министерство машиностроения':'Министерство';}
+function planWho80(s){if(s.soviet&&typeof suWho==='function'&&(s.country==='ru'||!s.soviet.c||s.soviet.c==='ru'))return suWho(s.y);return s.country==='cn'?'Первое министерство машиностроения'/* 0.80: по исследованию вне Википедии (claude/issledovanie-0.80-chatgpt.md, пачка 1, п. 3): 第一机械工业部 */:'Министерство';}
 function planTo80(s){return s.country==='cn'?'транспортным управлениям, стройкам, армии, почте и селу':'наркоматам и ведомствам — по разнарядке';}
 function planKind80(md){return isMoto(md)?'moto':isTruck(md)?'truck':'car';}
 function planWeight80(md){const g=segOf(md);if(isMoto(md))return 2;if(typeof milOnly==='function'&&milOnly(md))return 1;if(isTruck(md))return 6;return g==='lux'?0.15:g==='sport'?0.1:2;}

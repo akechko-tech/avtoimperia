@@ -93,7 +93,7 @@ require('./harness.js')(`{
       CK(s.lateStart===1&&capEff(s)>=1900&&capEff(s)<=2100&&s.cash>1e7&&md.lic===1&&!isTruck(md)&&s.tech.line>=1,'свой герой 1973 года: малый завод на две тысячи машин в месяц, касса '+Math.round(s.cash/1e6)+' млн, лицензионная модель, техника своего времени');
       const d=demandAt(md,s,md.price),capC=capEff(s)/complexity(md);CK(d>capC*0.15&&d<capC*2.5&&md.price>unitCost(md,s),'цена первой машины — выше себестоимости; спрос ('+Math.round(d)+' при выпуске '+Math.round(capC)+') — сколько берёт сеть новой марки (0.76: дилеров и верных покупателей у неё ещё нет)');
       CK(s.dealers.us>=10&&s.dealers.us<=Math.round(capEff(s)/15)+1,'дилеров — под выпуск завода ('+s.dealers.us+')');
-      s.helper={on:1};run(30);CK(!s.over&&(s.last.sold||0)>300,'за два с половиной года завод жив и продаёт ('+(s.last.sold||0)+' в месяц)');
+      s.helper={on:1};run(30);{const sd=(s.last.sold||0)+(s.last.ordN||0);CK(!s.over&&sd>300,'за два с половиной года завод жив и продаёт ('+sd+' в месяц, с поставками по заказам выставки)');}
       // антимонопольное право: расследование от 50%, иск от 60% два года подряд, суд пять лет
       s.pending=[];s.anti=null;s.hist.share=Array(12).fill(52);antiMonth(s,s.last);CK(s.anti.st==='watch'&&s.pending.some(e=>/Министерство юстиции/.test(e.title)),'доля 52% за год — расследование министерства юстиции');
       CK(/антимонопольный/.test(antiDealBlock(s,'us'))&&!antiDealBlock(s,'de'),'под расследованием покупать соперников дома нельзя');

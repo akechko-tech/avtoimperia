@@ -169,7 +169,7 @@ function rdCardHTML(s){const rd=s.rd,L=rdActive(s),tot=rdTotal(s),slots=rdSlots(
     ${rows}${!L.length?'<p class="small warn" style="margin-top:10px">Бюро простаивает — выберите проект.</p>':''}
     ${typeof ownCardHTML==='function'?ownCardHTML(s):''}
     <div class="btns" style="margin-top:10px">${free>0?`<button class="btn ${L.length?'':'primary'}" data-act="rdPick">+ Проект</button>`:''}<button class="btn" data-act="rdUp" ${rd.lvl>=RD_MAX||noPay(s,rdUpCost(s))?'disabled':''} ${crAttr(s,rdUpCost(s))}>${rd.lvl>=RD_MAX?'Высший уровень':'Расширить · '+money(rdUpCost(s))}</button>${rd.lvl>1?`<button class="btn" data-act="rdDown" title="На ступень ниже: содержание меньше">Сократить</button>`:''}</div>
-    ${rd.lvl<RD_MAX?`<p class="small muted" style="margin-top:6px">Уровень ${rd.lvl+1} — «${RD_LV[rd.lvl+1]}»: больше инженеров${rdSlots({rd:{lvl:rd.lvl+1}})>slots?', ещё один проект одновременно':''}${rd.lvl+1>=5&&rd.lvl<5?', улучшения до ★4':rd.lvl+1>=7&&rd.lvl<7?', улучшения до ★5':''}, прототипы дальше в будущее.${rdAhead(s,rd.lvl+1)>0?` <span class="warn">Такие бюро появились около ${RD_Y[rd.lvl+1]} года: на ${rdAhead(s,rd.lvl+1)} ${plural(rdAhead(s,rd.lvl+1),'год','года','лет')} раньше — в ${aheadCostK(rdAhead(s,rd.lvl+1)).toFixed(1).replace('.',',')} раза дороже.</span>`:''}</p>`:''}${kitHTML(s,'kb')}`,`${rd.lvl}/${RD_MAX} · ${sum}`);}
+    ${rd.lvl<RD_MAX?`<p class="small muted" style="margin-top:6px">Уровень ${rd.lvl+1} — «${RD_LV[rd.lvl+1]}»: больше инженеров${rdSlots({rd:{lvl:rd.lvl+1}})>slots?', ещё один проект одновременно':''}${rd.lvl+1>=5&&rd.lvl<5?', улучшения до ★4':rd.lvl+1>=7&&rd.lvl<7?', улучшения до ★5':''}, прототипы дальше в будущее.${rdAhead(s,rd.lvl+1)>0?` <span class="warn">Такие бюро появились около ${RD_Y[rd.lvl+1]} года: на ${rdAhead(s,rd.lvl+1)} ${plural(rdAhead(s,rd.lvl+1),'год','года','лет')} раньше — дороже на ${Math.round((rdAheadK(rdAhead(s,rd.lvl+1))-1)*100)} % (за ступень раньше срока — не больше чем вдвое).</span>`:''}</p>${typeof rdRefHTML==='function'?rdRefHTML(s):''}`:''}${kitHTML(s,'kb')}`,`${rd.lvl}/${RD_MAX} · ${sum}`);}
 // 0.36: коротко об устройстве — в заголовке свёрнутого раздела
 function specShort(md,s){try{const p=parts(md);return [p.e&&p.e.name,p.b&&p.b.name].filter(Boolean).join(' · ');}catch(_){return '';}}
 function specLine(md,s){const p=parts(md),st=x=>upgL(x.id)?' ★'+upgL(x.id):'',eq=typeof eqLine==='function'?eqLine(md):'';return PART_KEYS.map(k=>p[k].name+st(p[k])).join(' · ')+' · '+trimName(p.t,s)+(eq?' · '+eq:'');}
@@ -327,6 +327,14 @@ function sharesCard(s){const cs=Object.keys(COUNTRIES),sel=(s.ui&&s.ui.mkC)||'wo
     <p class="small" style="margin-top:6px">Вы — <b>${place||'—'}-е</b> ${sel==='world'?'в мире':'на этом рынке'}: ${fmtN(me.v)} из ${fmtN(D.tot)} машин (${pct(me.v/tot,me.v/tot<0.1?1:0)}).</p>${sel==='world'?marketSizesHTML(s):''}`;
   const wd=sharesData(s,'world'),wme=wd.L.find(r=>r.you)||{v:0},wpl=wd.L.filter(r=>!r.rest).findIndex(r=>r.you)+1;
   return foldCard('shares',true,`<h2>Доли рынка</h2><span class="pill ${wpl&&wpl<=3?'good':'muted'}">мир: ${wpl||'—'}-е</span>`,body,`мир: вы ${wpl||'—'}-е, ${pct(wme.v/Math.max(1,wd.tot),1)} · ${cs.filter(c=>((D.full?(s.cPrev||{}):(s.cY||{}))[c]||0)>0).map(c=>{const d=sharesData(s,c),m=d.L.find(r=>r.you)||{v:0};return COUNTRIES[c].name+' '+pct(m.v/Math.max(1,d.tot),1);}).join(' · ')}`);}
+/* 0.80 (ТЗ 6.12, снимок автора: «Покупатели: семей 48,2 млн, с машиной 100,0 %» в США 1955 года). Строка делила машины на дорогах
+   на число семей и обрезала на 100 %: это не доля семей с машиной, а машин на семью (у части семей их две). Теперь строка так и
+   называется — «Машин на 100 семей». Доля семей с машиной показана там, где есть источник: США, 1950 — 59 %, 1955 — 70 %, 1960 — 77 %,
+   1965 — 79 %, 1970 — 82 % (Historical Statistics of the United States, Df330–338; сверено чатом «ТЗ по партиям автора» 11 декабря,
+   claude/issledovanie-0.80-chatgpt.md). Европа и Япония — не найдено. */
+const HH_OWN={us:{1950:0.59,1955:0.70,1960:0.77,1965:0.79,1970:0.82}};
+function hhOwnShare(c,y){const T=HH_OWN[c];if(!T)return null;const K=Object.keys(T).map(Number);return y>=K[0]&&y<=K[K.length-1]?tabAt(T,y):null;}
+function hhCarsTxt(fleet,H){const v=H>0?fleet/H*100:0;return v<10?v.toFixed(1).replace('.',','):String(Math.round(v));}
 function vMarket(){
   const s=G,home=s.country,e=econ(s.y,s.m,home),L=s.last,M=L&&L.mk[home],R0=mkCountry(home,s,[]),H=R0.H,inc=R0.inc,fleet=fleetOf(s,home),K=affordK(home,s);
   const segRows=SEGK.filter(g=>g!=='sport'||sportOpen(s,home)).map(g=>{const z=M&&M.segs?M.segs[g].size:R0.segs[g].inc,you=M&&M.segs?M.segs[g].you:0;return `<tr><td>${SEG[g].name}</td><td class="n">${fmtD(z)}</td><td class="n">${M?fmtD(you):'—'}</td><td class="n">${M&&z>0?pct(you/z,1):'—'}</td><td class="n">${money(prefP(g,home,s))}</td></tr>`;}).join('');
@@ -419,11 +427,11 @@ function vMarket(){
   ${vMarketMoto('comps')}
   ${mo?'':sharesCard(s)}
   ${mo?'':foldCard('buyers',false,'<h2>Покупатели</h2>',`
-    <div class="meta"><div>Семей<b>${fmtN(H)}</b></div><div>Доход семьи<b>${money(inc.med)}</b></div><div>Машин на дорогах<b>${fmtN(fleet)}</b></div><div>С машиной<b>${pct(Math.min(1,fleet/H),fleet/H<0.01?2:1)}</b></div></div>
-    <p class="small muted" style="margin-top:6px">Доход — у средней семьи за год: половина семей беднее. Богатейшие 1% получают от ${money(topIncome(inc,0.01))} в год.</p>
+    <div class="meta"><div>Семей<b>${fmtN(H)}</b></div><div>Доход семьи<b>${money(inc.med)}</b></div><div>Машин на дорогах<b>${fmtN(fleet)}</b></div><div>Машин на 100 семей<b>${hhCarsTxt(fleet,H)}</b></div>${hhOwnShare(home,s.y)!=null?`<div>Семей с машиной<b>${pct(hhOwnShare(home,s.y),0)}</b></div>`:''}</div>
+    <p class="small muted" style="margin-top:6px">${hhOwnShare(home,s.y)!=null?'Семей с машиной — по переписи США: у части семей машин две, у части ни одной. ':''}Доход — у средней семьи за год: половина семей беднее. Богатейшие 1% получают от ${money(topIncome(inc,0.01))} в год.</p>
     <table class="pl" style="margin-top:10px"><tr><th>Машина по карману</th><th class="n">Семей</th><th class="n">Доля</th></tr>${afford}</table>
-    <p class="small muted" style="margin-top:8px">Машина по карману, если стоит не больше ${pct(K,0)} годового дохода семьи${K>0.5?' — помогает рассрочка':''}. Каждый месяц к машине присматривается часть семей: новички и владельцы, которые меняют старую. Берут то, что лучше за свои деньги, или ждут. Чем дешевле хорошая машина, тем больше семей может её купить.</p>`,`семей ${fmtN(H)} · с машиной ${pct(Math.min(1,fleet/H),fleet/H<0.01?2:1)}`)}
-  ${mo?'':foldCard('comps',false,`<h2>Конкуренты</h2><span class="pill ${place<=3?'good':'warn'}">вы ${place}-е</span>`,`<p class="small muted" style="margin-top:2px">Реальные марки эпохи и их модели. Продано машин ${full?`за ${s.y-1} год, стрелка — к ${s.y-2} году`:'с начала года'}. Нажмите на марку — её история.</p><div style="margin-top:8px">${comp}</div>
+    <p class="small muted" style="margin-top:8px">Машина по карману, если стоит не больше ${pct(K,0)} годового дохода семьи${K>0.5?' — помогает рассрочка':''}. Каждый месяц к машине присматривается часть семей: новички и владельцы, которые меняют старую. Берут то, что лучше за свои деньги, или ждут. Чем дешевле хорошая машина, тем больше семей может её купить.</p>`,`семей ${fmtN(H)} · машин на 100 семей — ${hhCarsTxt(fleet,H)}`)}
+  ${mo?'':foldCard('comps',false,`<h2>Конкуренты</h2><span class="pill ${place<=3?'good':'warn'}">вы ${place}-е</span>`,`<p class="small muted" style="margin-top:2px">Реальные марки эпохи и их модели. Продано машин в стране ${full?`за ${s.y-1} год, стрелка — к ${s.y-2} году`:'с начала года'} — у вас и у соперников срок один. Нажмите на марку — её история.</p><div style="margin-top:8px">${comp}</div>
     ${rvT?`<p class="small warn" style="margin-top:8px">Конкуренты отвечают на ваш успех — новинками, скидками и рекламой. Их машины стали привлекательнее: ${rvT}. Держите позиции новыми моделями, улучшениями и ценой.</p>`:`<p class="small muted" style="margin-top:8px">Если заберёте у конкурентов много покупателей, они ответят: новыми моделями, ценами и рекламой.</p>`}`,`вы ${place}-е · ${rows.slice(0,3).map(r=>esc(r.name)+' '+fmtN(r.sales)).join(' · ')}`)}
   ${showsCard(s)}
   ${worldCard(s)}
@@ -451,8 +459,7 @@ function setCash(v){const el=document.getElementById('cash');el.className=v<0?'n
 function wideLand(){try{return matchMedia('(orientation:landscape) and (min-width:760px)').matches;}catch(_){return false;}}
 // 0.37: Россия — трёхцветный флаг до Октябрьского переворота (ноябрь 1917), потом красное знамя, с весны 1918 года — флаг РСФСР
 // (золотые буквы в крыже), с 1924 года — флаг СССР (серп, молот и звезда)
-function flagKey(s){const c=s.country,y=s.y,t=y+(s.m||0)/12;if(c==='de')return y>=1919?'de2':'de1';
-  if(c==='ru')return t<1917.83?'ru1':t<1918.3?'ru2':t<1924.08?'ru3':'ru4';return c;}
+function flagKey(s){return flagOf(s.country,s.y+(s.m||0)/12);}   // 0.80 (ТЗ 8.22): флаг страны своего года — 10z-flags80.js
 function render(){
   const s=G;if(!s)return;if(s.mode==='racer'){racerRender(s);return;}racerNav();try{autoCredit(s);dealerFit(s);}catch(_){errQuiet(_);}
   // 0.80 (8.37, п. 2–3): шапка, вид, подсветка вкладки, кнопка хода и окно события строятся порознь. Если вид вкладки не построился,
@@ -488,7 +495,7 @@ function render(){
 let toastQ=[],toastBusy=false;
 function toast(msg){toastQ.push(msg);if(!toastBusy)nextToast();}
 function nextToast(){const m=toastQ.shift(),el=document.getElementById('toast');if(!m){toastBusy=false;el.hidden=true;return;}toastBusy=true;el.textContent=m;el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');setTimeout(nextToast,auto?1000:2200);}
-function afterStep(){const L=G.last;if(L){toastQ=toastQ.slice(-1);toast(`${L.label}: продано ${fmtN(L.sold)} · ${L.profit>=0?'+':''}${money(L.profit)}`);}pendingToasts.forEach(toast);pendingToasts=[];try{achPopShow();}catch(_){errQuiet(_);}}
+function afterStep(){const L=G.last;if(L){toastQ=toastQ.slice(-1);toast(`${L.label}: продано ${fmtN(L.sold)}${L.ordN>0?' и '+fmtN(L.ordN)+' по заказам':''} · ${L.profit>=0?'+':''}${money(L.profit)}`);}pendingToasts.forEach(toast);pendingToasts=[];try{achPopShow();}catch(_){errQuiet(_);}}
 /* ---------- 0.25: кредит покупателям и вложения свободных денег (13c-finance.js) ---------- */
 function finCreditHTML(s){if(!techLv(s,'credit'))return '';const own=finOwn(s),L=s.last||{},cr=L.finCr||0,F=cr*2/3,port=finTotal(s);
   const body=`<p class="small muted" style="margin-top:6px">Покупатель вносит треть цены, остальное платит год. Кто даёт ему деньги?</p>
@@ -498,17 +505,17 @@ function finCreditHTML(s){if(!techLv(s,'credit'))return '';const own=finOwn(s),L
   return `<div class="hr"></div>${fold('finc','Кредит покупателям',body,false,own?`своя кредитная компания · портфель ${money(port)}`:`через банки · комиссия ${money(L.fin||0)} в месяц`)}`;}
 function invHTML(s){const I=s.inv||{},bv=bondValue(s),sv=stockVal(s),uv=supValue(s),tot=bv+sv+uv,cash=Math.max(0,s.cash),st=x=>Math.max(1000,Math.round(cash*x/1000)*1000);
   const bRow=c=>{const B=BOND[c],u=(I.b||{})[c]||0,v=u*bondV(c,s),p=bondV(c,s),y=bondC(c,s);
-    return `<div class="race-item"><div class="row"><div><h3>${esc(B.n)}</h3><p class="small muted">${esc(B.d)} · купон ${pct(y,1)} годовых · цена ${p>0.001?Math.round(p*100)+'% номинала':'— ничего не стоят'}</p></div><b class="num">${money(v)}</b></div>
+    return `<div class="race-item"><div class="row"><div><h3>${esc(B.n)}</h3><p class="small muted">${esc(bondNote(c,s))} · купон ${pct(y,1)} годовых · цена ${p>0.001?Math.round(p*100)+'% номинала':'— ничего не стоят'}</p></div><b class="num">${money(v)}</b></div>
       ${c!=='us'&&c!==undefined?`<p class="small muted" style="margin-top:2px">Облигации в местной валюте: если она падает, падает и их цена в долларах.</p>`:''}
       <div class="btns" style="margin-top:6px">${p>0.001?`<button class="btn sm" data-act="invBuy" data-k="${c}" data-n="${st(0.1)}" ${cash<st(0.1)?'disabled':''}>Купить · ${money(st(0.1))}</button><button class="btn sm" data-act="invBuy" data-k="${c}" data-n="${st(0.25)}" ${cash<st(0.25)?'disabled':''}>Купить · ${money(st(0.25))}</button>`:''}${u>0&&p>0?`<button class="btn sm" data-act="invSell" data-k="${c}" data-n="0.5">Продать половину</button><button class="btn sm" data-act="invSell" data-k="${c}" data-n="1">Продать всё</button>`:''}</div></div>`;};
   const sRow=()=>{const open=stocksOpen(s),idx=djia(s);
     return `<div class="race-item"><div class="row"><div><h3>Акции американских компаний</h3><p class="small muted">по индексу Доу-Джонса: сейчас ${Math.round(idx)} · дивиденды ≈ ${pct(divYield(s),1)} годовых</p></div><b class="num">${money(sv)}</b></div>
-      ${!open?`<p class="small bad" style="margin-top:4px">Нью-Йоркская биржа закрыта с 31 июля 1914 года: война, все продают. Торги начнутся снова в декабре.</p>`:`<p class="small muted" style="margin-top:2px">Акции растут быстрее облигаций, но падают в паники: 1907 год, война, спад 1920–1921 годов… и осень 1929-го.</p>`}
+      ${!open?`<p class="small bad" style="margin-top:4px">Нью-Йоркская биржа закрыта с 31 июля 1914 года: война, все продают. Торги начнутся снова в декабре.</p>`:`<p class="small muted" style="margin-top:2px">${stockNote(s)}</p>`}
       <div class="btns" style="margin-top:6px">${open?`<button class="btn sm" data-act="invBuy" data-k="st" data-n="${st(0.1)}" ${cash<st(0.1)?'disabled':''}>Купить · ${money(st(0.1))}</button><button class="btn sm" data-act="invBuy" data-k="st" data-n="${st(0.25)}" ${cash<st(0.25)?'disabled':''}>Купить · ${money(st(0.25))}</button>${I.st>0?`<button class="btn sm" data-act="invSell" data-k="st" data-n="0.5">Продать половину</button><button class="btn sm" data-act="invSell" data-k="st" data-n="1">Продать всё</button>`:''}`:''}</div></div>`;};
   const M=matSpend(s),k=supK(s);
-  const uRow=S=>{const u=supOf(s)[S.k],ok=s.y>=S.y,p=u?(u.cover<M*1.6?supPrice(s,S,M*2-u.cover):0):supPrice(s,S),eff=u?S.cut*(S.risk||1)*Math.min(1,u.cover/M):S.cut*(S.risk||1);
-    return `<div class="race-item${ok?'':' off'}"><div class="row"><div><h3>${esc(S.n)}</h3><p class="small muted">${ok?`детали дешевле на ${pct(eff,1)}${u&&u.cover<M?' — завод не покрывает весь ваш выпуск: расширьте':''}`:'с '+S.y+' года'}</p></div>${u?`<b class="num">${money(u.val)}</b>`:''}</div>
-      <p class="small muted" style="margin-top:2px">${esc(S.d)}</p>
+  const uRow=S=>{const u=supOf(s)[S.k],ok=s.y>=S.y,old=!supOffer(S,s),ek=supEraK(S,s),p=old?0:u?(u.cover<M*1.6?supPrice(s,S,M*2-u.cover):0):supPrice(s,S),eff=(u?S.cut*(S.risk||1)*Math.min(1,u.cover/M):S.cut*(S.risk||1))*ek;if(old&&!u)return '';
+    return `<div class="race-item${ok?'':' off'}"><div class="row"><div><h3>${esc(S.n)}</h3><p class="small muted">${ok?(old&&ek<=0?'пользы больше нет — можно продать':`детали дешевле на ${pct(eff,1)}${old?' — польза уходит':u&&u.cover<M?' — завод не покрывает весь ваш выпуск: расширьте':''}`):'с '+S.y+' года'}</p></div>${u?`<b class="num">${money(u.val)}</b>`:''}</div>
+      <p class="small muted" style="margin-top:2px">${esc(supNote(S,s))}</p>
       ${ok?`<div class="btns" style="margin-top:6px">${p?`<button class="btn sm" data-act="supBuy" data-k="${S.k}" ${noPay(s,p)?'disabled':''} ${crAttr(s,p)}>${u?'Расширить':'Купить'} · ${money(p)}</button>`:''}${u?`<button class="btn sm" data-act="supSell" data-k="${S.k}">Продать · ${money(u.val*0.6)}</button>`:''}</div>`:''}</div>`;};
   const body=`<p class="small muted" style="margin-top:6px">Деньги в кассе не приносят ничего. Их можно вложить: облигации дают купон, акции — дивиденды и рост (и падения), свои поставщики удешевляют детали. Вложения входят в стоимость компании; если касса уйдёт в минус, казначей сам продаст облигации и акции.</p>
     <div class="label" style="margin-top:10px">Облигации · ${money(bv)}</div>${bondKinds(s).map(bRow).join('')}

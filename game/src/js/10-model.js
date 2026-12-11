@@ -58,7 +58,23 @@ function rdUpkeepAt(s,lvl){return Math.max(rdUpkeepBase(s,lvl),Math.round(bizRev
    года ступень стоит по общему правилу опережения: ×1,6 за каждый год (годы ступеней — оценка, сверить). RDYOFF=1 — как было. */
 const RD_Y=[0,1895,1895,1897,1899,1901,1903,1906,1909,1911,1914,1917,1920,1923,1926,1956];
 function rdAhead(s,lvl){return globalThis.RDYOFF?0:Math.max(0,(RD_Y[lvl]||0)-s.y);}
-function rdUpCost(s){return Math.round(Math.max(Math.round(3000*Math.pow(1.6,s.rd.lvl-1)*cpi(s)*(1+0.05*T(s))/100)*100,Math.round(rdUpkeepAt(s,s.rd.lvl+1)*6/100)*100)*aheadCostK(rdAhead(s,s.rd.lvl+1))/100)*100;}
+/* 0.80 (ТЗ 6.11, слово автора: «Цена вопроса космическая… сравнима с программой „Аполлон“» — $2,33 млрд за 16-ю ступень в 1952 году,
+   «на 13 лет раньше — в 8,8 раза дороже»). Наценка за ступень раньше её года была общей с деталями: +60 % за каждый год, без предела.
+   У поздних ступеней годы стоят далеко друг от друга (1926, 1956, 1965, 1982), и опережение на десять с лишним лет давало кратную цену
+   от и без того большой суммы — полугода содержания, то есть доли оборота. Теперь: +60 % за первый год, +10 % за каждый следующий,
+   но не больше чем вдвое. Основа цены сверена со стройкой: Технический центр General Motors в Уоррене (открыт 16 мая 1956 года) стоил
+   около $100 млн, из них $60 млн — здания (en.wikipedia: General Motors Technical Center, сверено 11 декабря 2026 года); в игре
+   15-я ступень — «Технический центр» — стоит полгода её содержания: 1,25 % годового оборота, у фирмы с оборотом $10 млрд — $125 млн. */
+const RD_AHEAD_MAX=2,
+  // с чем сравнить: настоящие стройки. Вторая — из исследования вне Википедии (claude/issledovanie-0.80-chatgpt.md, пачка 4, сверено 11 декабря)
+  RD_REFS=[{n:'Технический центр General Motors в Уоррене',y:1956,usd:100e6,txt:'около $100 млн, из них $60 млн — здания'},
+           {n:'Технический центр Chrysler в Оберн-Хиллс',y:1991,usd:1e9,txt:'около $1 млрд'}];
+function rdAheadK(yrs){yrs=Math.max(0,yrs||0);return yrs<=0?1:Math.min(RD_AHEAD_MAX,1+(AHEAD_COST-1)+0.1*(yrs-1));}
+function rdUpCost(s){return Math.round(Math.max(Math.round(3000*Math.pow(1.6,s.rd.lvl-1)*cpi(s)*(1+0.05*T(s))/100)*100,Math.round(rdUpkeepAt(s,s.rd.lvl+1)*6/100)*100)*rdAheadK(rdAhead(s,s.rd.lvl+1))/100)*100;}
+// с чем сравнить цену большой ступени: настоящая стройка в ценах текущего года
+function rdRef(s){return s.y>=1975?RD_REFS[1]:RD_REFS[0];}
+function rdRefHTML(s){const R=rdRef(s),c=rdUpCost(s),ref=Math.round(R.usd*cpi(s)/tabAt(CPI,R.y)/1e5)*1e5;if(s.rd.lvl>=RD_MAX||c<ref*0.1)return '';const r=bizRev(s);
+  return `<p class="small muted" style="margin-top:4px">Для сравнения: ${R.n} (${R.y}) стоил ${R.txt}${s.y!==R.y?` — в ценах ${s.y} года это ${money(ref)}`:''}.${r>0?` Ваша ступень — ${(c/r*100).toFixed(1).replace('.',',')} % годового оборота.`:''}</p>`;}
 // 0.32: КБ мотомастерской (пока нет автомобиля) — вдвое дешевле: чертёжник и пара механиков
 function rdUpkeep(s){return rdUpkeepAt(s,s.rd.lvl);}
 function rdMaxUpg(s){return s.rd.lvl>=7?5:s.rd.lvl>=5?4:3;}
@@ -237,7 +253,9 @@ function truckSpeed(st,pay){const m=st.kg+pay*1000,g=9.81,A=st.kd,B=(st.crr+0.02
 const CH_CACHE=new Map();
 // 0.33: в ключе — и отклонения от ТЗ (они тают по месяцам): иначе модель «не по ТЗ» и новый проект с теми же деталями делили бы один расчёт
 function dvSig(md){return md&&md.dv?Object.keys(md.dv).map(k=>k+dvNow(md,k).toFixed(3)).join(','):'';}
-function charOf(md,y){const key=[md.e,md.g,md.c,md.k,md.b,md.t,md.w,y,md.ref?'r'+(md.rl||0):md.ai?'a':(G?G.pioneer+kitCarSig(G):'')+PART_KEYS.map(k=>upgL(md[k])).join('')+dvSig(md)].join('|');
+// 0.80 (ТЗ 8.36, п. 2): доводка своего узла меняет его черты, а номер узла остаётся — в ключе кэша стоит номер доводки
+function ownSig(md){if(typeof OWN_MAP==='undefined')return '';let o='';for(const k of PART_KEYS){const x=OWN_MAP[md[k]];if(x)o+=k+(x.rev||1)+'.'+Math.round((x.q||0)*10);}return o;}
+function charOf(md,y){const key=[md.e,md.g,md.c,md.k,md.b,md.t,md.w,y,md.ref?'r'+(md.rl||0):md.ai?'a':(G?G.pioneer+kitCarSig(G):'')+PART_KEYS.map(k=>upgL(md[k])).join('')+ownSig(md)+dvSig(md)].join('|');
   let v=CH_CACHE.get(key);if(!v){v=carChar(md,y);if(CH_CACHE.size>800)CH_CACHE.clear();CH_CACHE.set(key,v);}return v;}
 // С кем сравнивают: фургон — с фургонами, грузовик — с грузовиками, легковую — с машинами своего класса
 function rivalKind(md){const b=byId(BODIES,md.b);return b.truck?bodyKind(b):segOf(md);}/* 0.51: у нового вида техники — свой эталон */
@@ -246,7 +264,7 @@ function rivalKind(md){const b=byId(BODIES,md.b);return b.truck?bodyKind(b):segO
 // 0.60, правки 28.11: эталон класса может оказаться исторической машиной марки самого игрока (у Форда — Ford V-8): так и подписываем
 function refOwnTag(s,name){try{const P=s&&s.pioneer,hb=typeof HERO_BRAND!=='undefined'&&HERO_BRAND[P],p=typeof PIONEERS!=='undefined'&&PIONEERS[P];
   const w=hb?String(hb[1]).split(/[\s/]/)[0]:p&&p.wiki?String(p.wiki).trim().split(/\s+/).pop():'';return w&&w.length>2&&String(name).startsWith(w)?' — историческая машина вашей марки':'';}catch(_){return '';}}
-function rivalRef(md,y){const kind=rivalKind(md),r=rivalCar(kind,y),b=byId(BODIES,md.b),tb=kind==='truck'&&b&&b.truck&&md.b!=='b6'&&(b.y||1895)<=y?md.b:null;
+function rivalRef(md,y){const kind=rivalKind(md),r=rivalCar(kind,y),b=byId(BODIES,md.b),tb=kind==='truck'&&b&&b.truck&&!isVanBody(b)&&(b.y||1895)<=y?md.b:null;
   return {name:r[1],y:r[0],kind,md:{...r[2],...(tb?{b:tb}:{}),t:KIND_TRIM[kind]||'t0',ref:1,rl:Math.round((clamp(0.3*(y-r[0]),0,2.5)+copyExtra(kind))*10)/10}};}
 /* ---------- 0.51: убывающая полезность каждой черты (ТЗ 0.51, тема 3; решение автора) ----------
    Раньше оценка была произведением отношений к сопернику класса: вдвое лучше нормы — вдвое больше вклад, и так до ×4; вместе со спросом
@@ -317,7 +335,7 @@ for(const k in KIND_NEW)KIND_NAME[k]=KIND_NEW[k].n;
 function kindSeg(kind){return kind==='van'||kind==='truck'||kindIsNew(kind)?'truck':kind;}
 function kindBodyOk(kind,b){if(kind==='moto')return !!b.moto&&(b.seats||1)<=1;if(kind==='moside')return !!b.moto&&(b.seats||1)>1;if(b.moto)return false;
   if(kindIsNew(kind))return bodyKind(b)===kind;
-  return kind==='van'?b.id==='b6':kind==='truck'?!!b.truck&&bodyKind(b)==='truck':kind==='sport'?bodyOpen(b.id):!b.truck;}
+  return kind==='van'?bodyKind(b)==='van':kind==='truck'?!!b.truck&&bodyKind(b)==='truck':kind==='sport'?bodyOpen(b.id):!b.truck;}
 // Конструкция соперника класса — отправная точка для новой модели
 function rivalDesign(kind,y){const r=rivalCar(kind,y);return {...r[2],t:KIND_TRIM[kind]};}
 // Подбор конструкции: по очереди меняем каждую деталь на лучшую для прибыли при подходящей цене
@@ -588,7 +606,7 @@ function totalSold(s){return s.models.reduce((a,m)=>a+(isMoto(m)?0:m.totalSold),
 function motoSold(s){return s.models.reduce((a,m)=>a+(isMoto(m)?m.totalSold||0:0),0)+(s.mmilTotal||0);}
 function addLog(text,kind=''){G.log.push({d:dstr(G),text,kind});if(G.log.length>400)G.log.shift();}
 // 0.36: город компании — по основателю (Фрезе — Петербург) и по эпохе: Петербург с осени 1914 года — Петроград, с 1924-го — Ленинград
-function cityOf(s){const P=s&&PIONEERS[s.pioneer],C=s&&COUNTRIES[s.country];let n=(P&&P.c===s.country&&P.city)||(C?C.city:'');
+function cityOf(s){const P=s&&PIONEERS[s.pioneer],C=s&&COUNTRIES[s.country];let n=(P&&P.c===s.country&&((typeof heroCity==='function'&&heroCity(s.pioneer,(s.y||1895)+(s.m||0)/12))||P.city))||(C?C.city:'');
   if(n==='Петербург'){const t=(s.y||1895)+(s.m||0)/12;n=t>=1924.08?'Ленинград':t>=1914.66?'Петроград':'Петербург';}return n;}
 function hostName(c){return c==='intl'?'Международная':(COUNTRIES[c]?COUNTRIES[c].name:({be:'Бельгия',es:'Испания',mc:'Монако',at:'Австрия',ch:'Швейцария'}[c]||c));}
 const fmtN=n=>{n=Math.round(n);return Math.abs(n)>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace('.',',')+' млн':Math.abs(n)>=1e4?Math.round(n/1000)+' тыс.':n.toLocaleString('ru-RU');};

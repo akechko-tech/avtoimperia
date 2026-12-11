@@ -127,7 +127,7 @@ function startIntroLog(s,ST,P,md,SL){const c=s.country;startLead(ST);
 // газеты первого дня для героя, который начинает не мастерской 1895 года
 const START_ERA_T=[[1900,'Экипажи без лошадей','Моторная повозка из диковинки становится делом'],[1908,'Автомобиль входит в моду','Заводов — сотни, покупателей — тысячи'],[1914,'Автомобиль для многих','Дешёвая машина и поток меняют отрасль'],
   [1919,'Моторы на войне','Армиям нужны грузовики, тягачи и авиамоторы'],[1930,'Автомобиль стал обычным делом','Рассрочка, закрытый кузов и ежегодная смена моделей'],[1946,'Годы кризиса и войны','Рынок сжался, заводы работают на оборону'],[9999,'Мир снова садится за руль','После войны машину ждут годами']];
-function introPapers60(s){const P=PIONEERS[s.pioneer],md=s.models[0],p=parts(md),me=P.name==='Свой персонаж',HS=!START1895&&HERO_START[s.pioneer],E=START_ERA_T.find(x=>s.y<x[0]),kids=DIF().simple;
+function introPapers60(s){const P=PIONEERS[s.pioneer],md=s.models[0],p=parts(md),me=P.name==='Свой персонаж',HS=!START1895&&HERO_START[s.pioneer],E=(typeof startEra80==='function'&&startEra80(s))||START_ERA_T.find(x=>s.y<x[0]),kids=DIF().simple;
   pushEvent({kicker:`${MONTHS_N[s.m][0].toUpperCase()+MONTHS_N[s.m].slice(1)} ${s.y}`,title:E[1],deck:E[2],choices:[['Читать дальше','ok']],
     text:`${startBrief(s)}\nМир до этого дня шёл по истории: марки, цены, техника — такие, какими были в ${s.y} году. С этого дня в нём есть вы.`},true);
   pushEvent({own:1,kicker:cityOf(s),title:`«${s.company}»: первый день`,deck:`${me?'Новый фабрикант':P.name} берётся за дело`,
