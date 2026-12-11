@@ -35,7 +35,7 @@ async ([kind,id,code,months])=>{
         if(/не открыл(ся|ась)/.test(view().innerHTML))note('вкладка '+t+(L?'/'+L:''),'на экране строка об ошибке: '+(view().innerText.match(/[^\n]*не открыл[^\n]*/)||[''])[0].slice(0,160));}}
     if(lines.length>1)uiLine='car';
     if(s.mode==='racer')return;
-    for(const [t,,list] of JUMP60)for(const [k,nm,mk] of list)open('переход «'+nm+'»',()=>{view().innerHTML='';jumpTo(s,t,k,mk);if(view().innerHTML.length<200)throw new Error('вид не построен');if(tab!==t)throw new Error('вкладка '+tab+' вместо '+t);});
+    for(const [t,,list] of JUMP60)for(const [k,nm,mk] of list)open('переход «'+nm+'»',()=>{view().innerHTML='';jumpTo(s,t,k,mk);if(view().innerHTML.length<200)throw new Error('вид не построен');const tw=(t==='plant'&&k==='fin'&&typeof vFin80==='function'&&s.mode!=='racer')?'fin':t;/* 0.80 (8.10): «Финансы» — своя вкладка */if(tab!==tw)throw new Error('вкладка '+tab+' вместо '+tw);});
     for(const c of ['world',s.country,...Object.keys(COUNTRIES).filter(c=>c!==s.country)])open('рынок '+c,()=>{view().innerHTML='';mk9Set(s,c);tab='market';render();if(view().innerHTML.length<200)throw new Error('вид не построен');});
     mk9Set(s,s.country);
     for(const m of (s.models||[]))open('карточка модели «'+m.name+'»',()=>{if(typeof modelSheetHTML==='function')modelSheetHTML(m,s);});

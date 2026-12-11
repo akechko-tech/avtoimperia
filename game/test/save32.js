@@ -5,7 +5,7 @@ require('./harness.js')(bot+`
 Math.random=(()=>{let a=321;return()=>{a=(a*16807)%2147483647;return a/2147483647;};})();
 let fails=0,errs=0;const ok=(c,m)=>{console.log((c?'  ok  ':'  FAIL ')+m);if(!c)fails++;};
 const views=()=>{let good=true;for(const f of [vPlant,vModels,vMarket,vRace,vLog]){try{const h=f();if(!h||h.length<100)good=false;}catch(e){good=false;errs++;console.log('   view err',f.name,e.message);}}return good;};
-const play=(n,tag)=>{for(let i=0;i<n;i++){let g=0;while(G.pending.length&&g++<40){const ev=G.pending[0];const k=ev.choices&&ev.choices[0]?ev.choices[0][1]:'ok';try{resolve(k==='chalYes'?'chalNo':k);}catch(e){errs++;console.log('   resolve err',tag,e.message);G.pending.shift();}}
+const play=(n,tag)=>{for(let i=0;i<n;i++){let g=0;while(G.pending.length&&g++<40){const ev=G.pending[0];const K=(ev.choices||[]).map(c=>c[1]),k=K.includes('ma:sell:N')?'ma:sell:N':K.includes('ma:stk:N')?'ma:stk:N':(K[0]||'ok');/* 0.80: предложение выкупить компанию целиком — отказ (первая кнопка продаёт дело и кончает партию) */try{resolve(k==='chalYes'?'chalNo':k);}catch(e){errs++;console.log('   resolve err',tag,e.message);G.pending.shift();}}
   try{botMonth('grow');step();}catch(e){errs++;console.log('   step err',tag,e.stack.split('\\n').slice(0,3).join(' | '));break;}}};
 // 1) «сохранение 0.31»: автомобильная марка 1912 года без полей 0.32
 newGame('renault','fr','Рено','normal');G.cash+=30000;play(12*17,'make');

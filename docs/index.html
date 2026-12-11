@@ -11454,11 +11454,22 @@ function refPick80(kind,y,c,s){const row=refRow80(kind,y,c);if(!row)return null;
 // где у героя эталон — его собственная машина и запасного нет: [страна, класс, с какого года, по какой, модель]
 function refOwnGaps80(P){const s={pioneer:P},out=[];for(const c of Object.keys(REF80))for(const k of Object.keys(REF80[c]))for(const r of REF80[c][k]){if(!r.n||!refIsOwn80(r,s))continue;if(r.alt&&!refIsOwn80(r.alt,s))continue;out.push([c,k,r.y,r.t,r.n]);}return out;}
 // мотор эталона: ближайший по мощности из каталога к этому году (не старше 30 лет), того же рода, что у мирового эталона
-const REF_E_CACHE=new Map();
+// 0.80 (5.1): «не старше 30 лет» было только в подписи — возраст мотора лишь слегка штрафовался, и там, где в каталоге пусто
+// (у легковых между 24 и 45 л. с.), эталон получал мотор начала века: «Жук» 1965 года, Mini 1959–1979 годов и фургон VW 1960–1967
+// годов — нижнеклапанный мотор 1914 года (надёжность и расход 1914 года при мощности из источника), MGB и Citroën DS — мотор 1927 года.
+// Рядом с таким эталоном любая машина игрока выходила «вдвое надёжнее и вчетверо экономичнее» (замер: народная машина новичка
+// в Германии — оценка 1,02 в 1964 году и 1,21–1,28 в 1965-м без единой правки машины). Теперь мотор старше 30 лет берётся, только
+// если моложе в каталоге нет вовсе; дизель вместо бензинового мотора (и наоборот) — с тем же штрафом, что тяжёлый вместо лёгкого
+// (иначе «Жуку» и Mini доставался дизель Mercedes 260 D в 260 кг). Тяжёлые грузовые дизели — как было: в каталоге после 1949 года
+// малого грузового дизеля нет, а следующий (130 л. с., 1964) прожорливее — эталон лёгкого грузовика с ним вышел бы хуже настоящего.
+// Мощность эталона по-прежнему ровно та, что в источнике (rhp).
+const REF_E_CACHE=new Map(),REF_E_AGE=30;
 function refEngine80(hp,y,baseE){const key=hp+'|'+y+'|'+(baseE?baseE.id:'');if(REF_E_CACHE.has(key))return REF_E_CACHE.get(key);
-  const mo=!!(baseE&&baseE.moto),hv=!!(baseE&&baseE.heavy);let best=null,bd=1e9;
+  const mo=!!(baseE&&baseE.moto),hv=!!(baseE&&baseE.heavy),ds=!!(baseE&&baseE.diesel);let best=null,bd=1e9,old=null,od=1e9;
   for(const e of ENGINES){if(e.own||!!e.moto!==mo||(e.y||1895)>y+1)continue;
-    const d=Math.abs(Math.log(e.hp/hp))+0.008*Math.max(0,y-(e.y||1895)-12)+(!!e.heavy!==hv?0.2:0);if(d<bd){bd=d;best=e;}}
+    const d=Math.abs(Math.log(e.hp/hp))+0.008*Math.max(0,y-(e.y||1895)-12)+(!!e.heavy!==hv?0.2:0)+(!!e.diesel!==ds?0.2:0);
+    if(!e.heavy&&y-(e.y||1895)>REF_E_AGE){if(d<od){od=d;old=e;}}else if(d<bd){bd=d;best=e;}}
+  if(!best)best=old;
   const r=best?best.id:null;REF_E_CACHE.set(key,r);return r;}
 let REF_OFF=0;        // >0 — считать по мировому ряду (тяжёлые грузовики, типовая мощность мира)
 function refWorld(fn){REF_OFF++;try{return fn();}finally{REF_OFF--;}}
