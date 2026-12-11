@@ -124,5 +124,61 @@
   "page": "https://commons.wikimedia.org/wiki/File:Quadrille_des_lanciers_3_-_les_moulinets.ogg",
   "d": 108.1,
   "size": 1303409
+ },
+ "m80_fr_lanciers4": {
+  "key": "[\"File:Quadrille des lanciers 4 - les visites.ogg\", 0, 104, 0, 0, \"v3\"]",
+  "title": "File:Quadrille des lanciers 4 - les visites.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Quadrille_des_lanciers_4_-_les_visites.ogg",
+  "d": 103.9,
+  "size": 1254778
+ },
+ "m80_fr_lanciers5": {
+  "key": "[\"File:Quadrille des lanciers 5 - les lanciers.ogg\", 0, 234, 0, 0, \"v3\"]",
+  "title": "File:Quadrille des lanciers 5 - les lanciers.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Quadrille_des_lanciers_5_-_les_lanciers.ogg",
+  "d": 233.8,
+  "size": 2850947
+ },
+ "m80_in_ekla": {
+  "key": "[\"File:Jodi tor daak shune keu (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 194, 0, 0, \"v3\"]",
+  "title": "File:Jodi tor daak shune keu (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jodi_tor_daak_shune_keu_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 193.2,
+  "size": 2364226
+ },
+ "m80_in_phule": {
+  "key": "[\"File:Phule phule dhole dhole (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 89, 0, 0, \"v3\"]",
+  "title": "File:Phule phule dhole dhole (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Phule_phule_dhole_dhole_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 88.1,
+  "size": 1078415
+ },
+ "m80_in_tor": {
+  "key": "[\"File:Tor apon jone chharbe tore (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 204, 0, 0, \"v3\"]",
+  "title": "File:Tor apon jone chharbe tore (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tor_apon_jone_chharbe_tore_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 204,
+  "size": 2494634
+ },
+ "m80_in_dariye": {
+  "key": "[\"File:Dariye achho tumi amar (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 171, 0, 0, \"v3\"]",
+  "title": "File:Dariye achho tumi amar (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dariye_achho_tumi_amar_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 170.8,
+  "size": 2088102
+ },
+ "m80_in_mukti": {
+  "key": "[\"File:Amar mukti aloy aloy (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 217, 0, 0, \"v3\"]",
+  "title": "File:Amar mukti aloy aloy (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amar_mukti_aloy_aloy_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 216.7,
+  "size": 2646652
+ },
+ "m80_in_pran": {
+  "key": "[\"File:Pran chai chokkhu na chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg\", 0, 101, 0, 0, \"v3\"]",
+  "title": "File:Pran chai chokkhu na chay (Rabindra Sangeet) on Piano by Paramanu Sarkar.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pran_chai_chokkhu_na_chay_(Rabindra_Sangeet)_on_Piano_by_Paramanu_Sarkar.ogg",
+  "d": 100.2,
+  "size": 1224090
  }
 }
