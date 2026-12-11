@@ -175,6 +175,9 @@ require('./harness.js')(`{
    CK(jpMotoShut80(md,'jp',s)&&!jpMotoShut80(md,'jp',{...s,y:1962})&&jpMotoShut80({...md,e:'me18'},'jp',{...s,y:1962})&&!jpMotoShut80({...md,e:'me18'},'jp',{...s,y:1965}),'Япония: ввоз мотоциклов до 250 см³ — с апреля 1961 года, крупнее — с 1964-го');
    CK(arBankK({country:'in',y:1976})===0.75&&arBankK({country:'in',y:1970})===0.8&&arBankK({country:'us',y:1976})===0.8,'Индия с 1975 года — нормы Тандона: банк даёт 75 %');
    {const r=aiCarMd(1951,'Fuji Rabbit');CK(/мотороллер/.test(r.name)&&carStats(r,0,1951).vmax*3.6<80&&!/мотороллер/.test(aiCarMd(1951,'Ferrari').name||''),'8.25: в пари Fuji Rabbit выставляет мотороллер (около 55 км/ч), а не автомобиль года');CK(mrecTitle80(MREC_VENUE.jp)==='Мерный километр','заголовок спора — по месту');}
+   CK(byId(TYRES,'mw4')&&byId(GEARBOX,'mt9')&&byId(ENGINES,'me27')&&HM_LEG80.honda.find(x=>x.name==='Juno K').d.e==='me27','8.29, п. 6: узлы мотороллера по годам — малые колёса, вариатор, мотор Juno K с электростартером');
+   {const W=WORLD.find(w=>w.id==='honda54');CK(W&&W.pk==='honda'&&W.ch.length===2,'8.29, п. 7: кризис Хонды 1954 года — событие с выбором');}
+   CK(tradeRule('fr','jp',1950).quota===1500&&tradeRule('fr','de',1935).quota===2000&&!tradeRule('fr','de',1957).quota,'8.25: ввоз во Францию по годам — квоты с 1931 года, валютные контингенты 1945–1955');
    CK(LEGEND_BY.ty_crown.name==='Тойопет Краун'&&byId(ENGINES,LEGEND_BY.ty_crown.d.e).hp>=45,'8.46, п. 2 и 4: «Тойопет Краун» — мотор около 48 л.с. спереди, а не мотор 4CV');
    CK(['Ford Model 51','Ford F-7 «Big Job»','Mercedes-Benz LP 1113','Scania LB 140','Volvo F12 Intercooler'].every(n=>RIVAL_CAR.truck.some(r=>r[1]===n))&&!RIVAL_CAR.truck.some(r=>/Грузовик /.test(r[1])),'эталоны грузовика 1936–1988 годов — настоящими именами');}
   // ================= раздел 5: экономика и баланс (5.2–5.11, 5.15, 5.16) =================

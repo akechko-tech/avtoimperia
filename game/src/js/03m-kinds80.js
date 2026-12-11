@@ -148,3 +148,13 @@ const MINI_MIX80_MISS=[];
     ys.forEach(y=>{const m=Object.assign({},at(T0,y,m0)),f=at(P,y,0);if(f>0){let take=Math.min(f,m.people||0);m.people=(m.people||0)-take;let mini=take;
         if(f>take&&m.middle){const t2=Math.min(f-take,m.middle);m.middle-=t2;mini+=t2;}m.mini=mini;if(!m.people)delete m.people;}T.push([y,m]);});
     cp.mixT=T;}})();
+/* ---------- 8.29, п. 6: узлы мотороллера по годам ----------
+   Маленькие колёса (8 дюймов — Vespa 98, 1946), вариатор (Fuji Rabbit Superflow — 1959 год, сверить), четырёхтактный мотор
+   с электростартером (Honda Juno K, 1954 год; у Ducati Cruiser 1952 года электростартер тоже был — первым в Японии назван Juno).
+   Цена, масса и вес на руку — мерка игры рядом с соседними узлами. */
+TYRES.push({id:'mw4',name:'Маленькие колёса мотороллера, 8 дюймов',y:1946,q:3,c:12,grip:0.9,wear:1.1,life:6000,punct:0.8,kg:5,ride:0.85,moto:1,scooter:1,
+  note:'Vespa 98 (1946): колёса 8 дюймов на одной стороне вилки — меняются как у автомобиля, а машина низкая и лёгкая.'});
+GEARBOX.push({id:'mt9',name:'Вариатор мотороллера (Fuji Rabbit Superflow)',y:1959,q:7,c:36,kg:12,eff:0.85,ease:1.35,relK:0.98,cx:0.6,moto:1,scooter:1,
+  note:'Fuji Rabbit Superflow: передачи меняет сам вариатор — ни рычага сцепления, ни педали. Год — сверить.'});
+ENGINES.push({id:'me27',name:'Четырёхтактный 189 см³ с электростартером (Honda Juno K)',y:1954,hp:6,q:9,c:42,kg:24,rel:0.88,fuel:0.09,cx:0.36,cyl:1,moto:1,
+  note:'Honda Juno K (1954): первый японский мотороллер с электростартером и кузовом из стеклопластика; дорогой, тяжёлый и перегревался — продавался плохо.'});
