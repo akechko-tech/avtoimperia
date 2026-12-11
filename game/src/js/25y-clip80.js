@@ -198,3 +198,11 @@ function clip80Queue(s){if(!clip80Want(s))return false;s.pending.push({saga:CLIP
   const btn=`<button class="sg-li ${seen?'got':''}" ${seen?`data-act="sagaReplay" data-k="${CLIP80_ID}"`:'disabled'}><b>▶ Начало партии</b><small>${seen?'ситуация, кто есть кто, вызов, пути, амбиция — смотреть снова ▸':'откроется после первой главы'}</small></button>`+amb80Box(s);
   if(!h)return `<section class="card sg-card" id="sec-saga"><div class="row"><h2>🎬 Начало партии</h2></div><div class="sg-list">${btn}</div></section>`;
   return h.replace('<div class="sg-list">','<div class="sg-list">'+btn);};}
+// Сохранения 0.77 у Таты, Жао Биня, Ламборгини и Чона: свой фильм появился в середине партии. Главы, чьё время прошло больше двух лет назад,
+// не идут подряд и не дают прибавок задним числом — они уже «показаны» (смотреть — в карточке фильма); дальше фильм идёт как обычно.
+const SAGA80_NEW=['tata','rao','lamborghini','chung'];
+function saga80Catch(s){if(!s||!SAGA80_NEW.includes(s.pioneer))return;const S=s.saga=s.saga||{seen:[],pick:{},last:-99,t0:mi(s)};if(S.m80)return;S.m80=1;S.seen=S.seen||[];
+  const L=SAGA[s.pioneer]||[];let n=0;L.forEach((c,i)=>{if(i>0&&c.y>0&&c.y<s.y-2&&!S.seen.includes(c.id)){S.seen.push(c.id);n++;}});
+  if(L[0]&&s.y>L[0].y+2&&!S.seen.includes(L[0].id)){S.seen.push(L[0].id);n++;}
+  if(n)try{addLog(`🎬 Фильм «${PIONEERS[s.pioneer].name}»: ${n} ${plural(n,'глава','главы','глав')} о прошлых годах — в «Империи», дальше фильм пойдёт по ходу партии.`,'hist');}catch(e){errQuiet(e);}}
+{const c1=sagaCheck;sagaCheck=function(s){try{saga80Catch(s);}catch(e){errQuiet(e);}return c1.apply(this,arguments);};}
