@@ -1,0 +1,125 @@
+{
+ "hero": "meller",
+ "y": 1902,
+ "m": 0,
+ "country": "ru",
+ "parts": {
+  "situation": [
+   {
+    "say": "Москва, январь 1902 года. В России около 40 автомобилей, почти все ввозные.",
+    "src": [
+     "https://cyberleninka.ru/article/n/gorodskoy-transport-rossiyskoy-imperii-v-gody-pervoy-mirovoy-voyny"
+    ],
+    "img": null
+   },
+   {
+    "say": "Москва ездит на лошадях: в 1901 году извозчиков почти 97 тысяч — рекорд.",
+    "src": [
+     "https://cyberleninka.ru/article/n/gorodskoy-transport-rossiyskoy-imperii-v-gody-pervoy-mirovoy-voyny"
+    ],
+    "img": null
+   },
+   {
+    "say": "Начало века зовут «веком пара и электричества»: бензин ещё не победил.",
+    "src": [
+     "http://www.airaces.ru/stati/zavod-duks-yuriya-mellera-proizvodstvo-avtomobilejj-velosipedov-i-samoljotov.html"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Юлий Меллер, АО «Дукс» с 1900 года: 115 рабочих, 1 000 велосипедов в год.",
+    "src": [
+     "https://ru.wikipedia.org/wiki/%D0%93%D0%90%D0%97_%E2%84%961"
+    ],
+    "img": null
+   },
+   {
+    "say": "После пожара 1900 года завод в Ямской слободе заработал к концу 1901-го; в правлении жена и брат.",
+    "src": [
+     "http://www.airaces.ru/stati/zavod-duks-yuriya-mellera-proizvodstvo-avtomobilejj-velosipedov-i-samoljotov.html",
+     "https://mr.moscow/duks-ot-velomasterskoj-do-aviaczionnogo-giganta",
+     "https://ru.wikipedia.org/wiki/%D0%93%D0%90%D0%97_%E2%84%961"
+    ],
+    "img": null
+   },
+   {
+    "say": "Соперник — «Фрезе и К°»: собирает единичные машины на узлах «Де Дион-Бутон».",
+    "src": [
+     "http://www.avtomash.ru/katalog/histori/prom_histori/2007120905.htm"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Лошадь стоит 50 рублей, недорогой «Рено» — около 5 000. Покупателей единицы.",
+    "src": [
+     "http://www.avtomash.ru/katalog/histori/prom_histori/2007120905.htm",
+     "https://d-34.livejournal.com/24011.html"
+    ],
+    "img": null
+   },
+   {
+    "say": "Своего мотора нет: русские фирмы берут моторы «Де Дион-Бутон» и «Панар».",
+    "src": [
+     "https://cyberleninka.ru/article/n/istoriya-organizatsii-proizvodstva-pervyh-otechestvennyh-avtomobiley-1896-1920-gg"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Паровые экипажи",
+    "say": "Паромобили по типу «Стэнли»: изящны. Но сбыта нет, а военные отказали.",
+    "hist": true,
+    "src": [
+     "https://ru.wikipedia.org/wiki/%D0%93%D0%90%D0%97_%E2%84%961",
+     "http://www.airaces.ru/stati/zavod-duks-yuriya-mellera-proizvodstvo-avtomobilejj-velosipedov-i-samoljotov.html"
+    ],
+    "img": null
+   },
+   {
+    "t": "Бензиновые трициклы",
+    "say": "Трицикл с мотором «Де Дион-Бутон»: проще и дешевле; но мотор чужой.",
+    "alt": true,
+    "src": [
+     "http://www.airaces.ru/stati/zavod-duks-yuriya-mellera-proizvodstvo-avtomobilejj-velosipedov-i-samoljotov.html"
+    ],
+    "img": null
+   },
+   {
+    "t": "Электрические омнибусы",
+    "say": "Электробусы для московских гостиниц: есть заказчик, но рынок узкий.",
+    "alt": true,
+    "src": [
+     "http://www.airaces.ru/stati/zavod-duks-yuriya-mellera-proizvodstvo-avtomobilejj-velosipedov-i-samoljotov.html",
+     "https://mr.moscow/duks-ot-velomasterskoj-do-aviaczionnogo-giganta"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Велосипедов мало: Меллера влекли сельхозмашины, самодвижущиеся экипажи, сложная техника.",
+   "src": [
+    "http://www.airaces.ru/stati/zavod-duks-yuriya-mellera-proizvodstvo-avtomobilejj-velosipedov-i-samoljotov.html"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Меллера об амбициях",
+   "ru.wikipedia (Дукс), airaces, mr.moscow — нет"
+  ],
+  [
+   "налоги и пошлины на автомобили в России 1902",
+   "поиск Parallel — страницы не найдены"
+  ],
+  [
+   "мотоциклы «Дукс»: ru.wikipedia говорит о мотоциклетках Moto-Rêve в первые годы, airaces — что мотоциклы освоены лишь в 1909; спор, в кадры не включено",
+   "ru.wikipedia, airaces.ru"
+  ]
+ ]
+}

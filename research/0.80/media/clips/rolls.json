@@ -1,0 +1,121 @@
+{
+ "hero": "rolls",
+ "y": 1906,
+ "m": 0,
+ "country": "uk",
+ "parts": {
+  "situation": [
+   {
+    "say": "Лондон, январь 1906 года. Предел скорости — 20 миль (около 32 км/ч). Роллс торгует «Пежо» и «Минервой».",
+    "src": [
+     "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0442787EN/models-of-the-marque-%E2%80%93-the-1910s:-the-rolls-royce-40/50-h-p-silver-ghost%E2%80%99?language=en",
+     "https://www.nationalarchives.gov.uk/nra/lists/GB-2333-Rolls.htm"
+    ],
+    "img": null
+   },
+   {
+    "say": "Роллс хочет дать имя английской машине — «Стейнвею дорог» (оценка History Today).",
+    "src": [
+     "https://www.historytoday.com/archive/birth-rolls-royce"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Чарльз Роллс, 28 лет, гонщик, выпускник Кембриджа; в 1900 году выиграл «Тысячу миль» на «Панаре».",
+    "src": [
+     "https://www.historytoday.com/archive/birth-rolls-royce",
+     "https://en.wikipedia.org/wiki/Charles_Rolls"
+    ],
+    "img": null
+   },
+   {
+    "say": "Генри Ройс, 42 года, инженер из Манчестера; завод «Ройс Лтд» на Кук-стрит делает все машины марки.",
+    "src": [
+     "https://www.theiet.org/membership/library-and-archives/the-iet-archives/biographies/sir-frederick-henry-royce",
+     "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/motoring-manchester"
+    ],
+    "img": null
+   },
+   {
+    "say": "Клод Джонсон, первый секретарь Автоклуба, компаньон Роллса: мастер рекламы.",
+    "src": [
+     "https://www.nationalarchives.gov.uk/nra/lists/GB-2333-Rolls.htm",
+     "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0454168EN/rolls-royce-heritage:-from-1904-to-today-%E2%80%93-and-beyond"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Завод мал: 10-сильных за 1904–1906 годы собрано 16 при плане 20. Нужен капитал — 200 000 фунтов.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Rolls-Royce_10_hp",
+     "https://en.wikipedia.org/wiki/Rolls-Royce_Limited"
+    ],
+    "img": null
+   },
+   {
+    "say": "Моделей слишком много: 10, 15, 20, 30 л. с. и V8. Джонсон хочет одну — лучшую.",
+    "src": [
+     "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0442787EN/models-of-the-marque-%E2%80%93-the-1910s:-the-rolls-royce-40/50-h-p-silver-ghost%E2%80%99?language=en",
+     "https://www.hagerty.co.uk/articles/automotive-history/freeze-frame-rolls-royce-is-founded"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Одна лучшая машина",
+    "say": "Как было: одна шестицилиндровая 40/50 л. с. — «Серебряный призрак». Репутация сильна, риск — один товар.",
+    "hist": true,
+    "src": [
+     "https://www.hagerty.co.uk/articles/automotive-history/freeze-frame-rolls-royce-is-founded",
+     "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0442787EN/models-of-the-marque-%E2%80%93-the-1910s:-the-rolls-royce-40/50-h-p-silver-ghost%E2%80%99?language=en"
+    ],
+    "img": null
+   },
+   {
+    "t": "Широкий ряд моделей",
+    "say": "Широкий ряд: 10, 15, 20 и 30 л. с. Больше клиентов, но дороже производство.",
+    "alt": true,
+    "src": [
+     "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0442787EN/models-of-the-marque-%E2%80%93-the-1910s:-the-rolls-royce-40/50-h-p-silver-ghost%E2%80%99?language=en"
+    ],
+    "img": null
+   },
+   {
+    "t": "Торговля импортом",
+    "say": "Торговля импортом: «Пежо» и «Минерва» без завода. Меньше риска, нет британской марки.",
+    "alt": true,
+    "src": [
+     "https://www.nationalarchives.gov.uk/nra/lists/GB-2333-Rolls.htm"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "who": "Чарльз Роллс",
+   "line": "величайший инженер-моторист в мире",
+   "orig": "the greatest motor engineer in the world",
+   "when": "1904, после встречи с Генри Ройсом (передано Клодом Джонсоном)",
+   "src": [
+    "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0454168EN/rolls-royce-heritage:-from-1904-to-today-%E2%80%93-and-beyond",
+    "https://www.historytoday.com/archive/birth-rolls-royce"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "число автомобилей, зарегистрированных в Британии на 1906 год",
+   "поиск по Parallel: в найденных источниках нет"
+  ],
+  [
+   "полный текст высказывания Роллса о цели",
+   "hagerty, historytoday, RR press: есть лишь пересказ «greatest motor engineer in the world» и «Steinway of the roads» (слова автора History Today, не Роллса)"
+  ]
+ ],
+ "note": "Цитата — пересказ Джонсона (фрагмент), не слова из письма. «Стейнвей дорог» — оценка History Today о замысле Роллса, не цитата Роллса; в тексте не в кавычках. Даты после января 1906 (март 1906 регистрация RR Ltd) — только в путях/вызовах. Туристический трофей — сентябрь 1906."
+}

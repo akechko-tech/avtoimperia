@@ -1,0 +1,123 @@
+{
+  "hero": "peugeot",
+  "y": 1895,
+  "m": 0,
+  "country": "fr",
+  "parts": {
+    "situation": [
+      {
+        "say": "Франция, январь 1895 года. В 1894-м собрано около 100 машин: 41 «Панар и Левассор», 40 «Пежо».",
+        "src": [
+          "https://fr.wikipedia.org/wiki/Industrie_automobile_fran%C3%A7aise"
+        ],
+        "img": null
+      },
+      {
+        "say": "Июль 1894 года, «Париж — Руан»: первую премию делят четыре «Панар» и четыре «Пежо».",
+        "src": [
+          "http://archives-histoire.centraliens.net/pdfs/panhard.pdf",
+          "https://www.attelage-patrimoine.com/2016/03/dernier-catalogue-de-peugeot-avant-la-scission-en-1896.html"
+        ],
+        "img": null
+      }
+    ],
+    "who": [
+      {
+        "say": "Арман Пежо, 45 лет. Фирма делает велосипеды с 1885 года, автомобили — с 1891-го.",
+        "src": [
+          "https://www.peugeot.co.uk/about-us/brand/history.html",
+          "https://porschecarshistory.com/wp-content/old/biblio7/05/The_Great_Road_Races_1894-1914_OB.pdf"
+        ],
+        "img": null,
+        "note": "родился 18.02.1849 (en:Armand Peugeot; в карточке другая дата) — в январе 1895 ему 45 лет"
+      },
+      {
+        "say": "Левассор — партнёр: его фирма поставляет моторы по лицензии Даймлера.",
+        "src": [
+          "https://historyandbusiness.fr/armand-peugeot-et-la-naissance-des-automobiles-peugeot"
+        ],
+        "img": null
+      },
+      {
+        "say": "Двоюродный брат Эжен считает автомобиль капризом и не даёт денег.",
+        "src": [
+          "https://historyandbusiness.fr/armand-peugeot-et-la-naissance-des-automobiles-peugeot"
+        ],
+        "img": null
+      }
+    ],
+    "challenge": [
+      {
+        "say": "Семья делится: Арман за автомобиль, Эжен против; машины занимают мастерские в Больё.",
+        "src": [
+          "https://www.attelage-patrimoine.com/2016/03/dernier-catalogue-de-peugeot-avant-la-scission-en-1896.html",
+          "https://historyandbusiness.fr/armand-peugeot-et-la-naissance-des-automobiles-peugeot"
+        ],
+        "img": null
+      },
+      {
+        "say": "Мотор чужой — Даймлера через «Панар». Свой стоял на стенде 1 марта 1894 года.",
+        "src": [
+          "https://www.gazoline.net/essais/peugeot-type-16",
+          "https://en.wikipedia.org/wiki/Peugeot"
+        ],
+        "img": null
+      }
+    ],
+    "paths": [
+      {
+        "t": "Свой мотор и завод",
+        "say": "Как было: отдельное общество и свой мотор. Плюс — независимость. Риск — разрыв с роднёй.",
+        "hist": true,
+        "src": [
+          "https://www.gazoline.net/essais/peugeot-type-16",
+          "https://en.wikipedia.org/wiki/Peugeot"
+        ],
+        "img": null
+      },
+      {
+        "t": "Остаться в семье",
+        "say": "Не рвать с братьями. Плюс — деньги велосипедного дела. Риск — автомобиль останется побочным.",
+        "alt": true,
+        "src": [
+          "https://www.gazoline.net/essais/peugeot-type-16",
+          "https://historyandbusiness.fr/armand-peugeot-et-la-naissance-des-automobiles-peugeot"
+        ],
+        "img": null
+      },
+      {
+        "t": "Моторы Даймлера",
+        "say": "Брать моторы у «Панар». Плюс — готовый мотор. Риск — зависимость от поставщика.",
+        "alt": true,
+        "src": [
+          "https://www.attelage-patrimoine.com/2016/03/dernier-catalogue-de-peugeot-avant-la-scission-en-1896.html",
+          "https://www.gazoline.net/essais/peugeot-type-16"
+        ],
+        "img": null,
+        "note": "срок 6 месяцев на 30 моторов — из письма 1896 года (gazoline, сноска 3)"
+      }
+    ],
+    "ambition": {
+      "say": "Арман хотел сделать автомобиль делом фирмы — как раньше выиграл ставку на велосипеды.",
+      "src": [
+        "https://historyandbusiness.fr/armand-peugeot-et-la-naissance-des-automobiles-peugeot",
+        "https://www.attelage-patrimoine.com/2016/03/dernier-catalogue-de-peugeot-avant-la-scission-en-1896.html"
+      ],
+      "img": null
+    }
+  },
+  "not_found": [
+    [
+      "подлинная цитата Армана Пежо о цели 1895 года",
+      "Parallel Search: французские и английские страницы — цитаты о цели нет"
+    ],
+    [
+      "цена автомобиля «Пежо» на 1894–1895 годы",
+      "Parallel Search — не найдено"
+    ],
+    [
+      "налоги и пошлины на автомобили во Франции 1895 года; число автомобилей на дорогах",
+      "Parallel Search — не найдено"
+    ]
+  ]
+}

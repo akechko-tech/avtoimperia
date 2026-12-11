@@ -62,6 +62,7 @@ events29.js
 explain34.js
 fc36.js
 filmy60.js
+media80.js t=300
 fin25.js
 fix60.js
 gazeta60.js

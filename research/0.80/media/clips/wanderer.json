@@ -1,0 +1,128 @@
+{
+ "hero": "wanderer",
+ "y": 1902,
+ "m": 0,
+ "country": "de",
+ "parts": {
+  "situation": [
+   {
+    "say": "Хемниц, январь 1902 года. Город растёт: 68 000 жителей — в 1870-м, 161 000 — в 1895-м.",
+    "src": [
+     "https://www.vdi.de/fileadmin/pages/vdi_de/redakteure/vor_ort/bv/westsaechsischer-bv/dateien/Zeittafel_zur_Entwicklung_von_Handwerk__Manufaktur__Industrie_Westsaechsischer_BV_Chemnitz.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Мотоцикл — новинка: серии с 1899–1901 годов у «Лаурин и Клемент», «ФН», «Индиан».",
+    "src": [
+     "https://www.motorradonline.de/ratgeber/die-geschichte-des-motorrads-essay-zur-motorradhistorie"
+    ],
+    "img": null
+   },
+   {
+    "say": "Хемниц — центр машиностроения: на выставке в Париже 1900 года пять из 16 немецких фирм — отсюда.",
+    "src": [
+     "https://www.vdi.de/fileadmin/pages/vdi_de/redakteure/vor_ort/bv/westsaechsischer-bv/dateien/Zeittafel_zur_Entwicklung_von_Handwerk__Manufaktur__Industrie_Westsaechsischer_BV_Chemnitz.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Иоганн Баптист Винкльхофер, 42 года, механик. С Йенике с 1885 года делает велосипеды.",
+    "src": [
+     "https://www.audi.com/de/wanderer-309",
+     "https://www.archiv.sachsen.de/archiv/bestand.jsp?bestandid=31050&oid=09.09&syg_id=321",
+     "https://de.wikipedia.org/wiki/Johann_Baptist_Winklhofer"
+    ],
+    "img": null
+   },
+   {
+    "say": "С 1896 года — акционерное общество при поддержке Дрезднер банка; Йенике ушёл в 1897-м.",
+    "src": [
+     "https://www.archiv.sachsen.de/archiv/bestand.jsp?bestandid=31050&oid=09.09&syg_id=321"
+    ],
+    "img": null
+   },
+   {
+    "say": "Соперник — «Престо»: в Хемнице с 1897 года велосипеды, с 1901-го мотоциклы.",
+    "src": [
+     "https://www.industrie-kultur-ost.de/datenbanken/online-ruinen-datenbank/presto-auto-union-chemnitz"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Велосипед — сезонный товар: для ровной загрузки завод с 1890 года делает ещё станки.",
+    "src": [
+     "https://www.archiv.sachsen.de/archiv/bestand.jsp?bestandid=31050&oid=09.09&syg_id=321"
+    ],
+    "img": null
+   },
+   {
+    "say": "Мотоцикл сыроват: одноцилиндровый мотор с автоматическим впускным клапаном.",
+    "src": [
+     "https://de.wikipedia.org/wiki/Wanderer-Werke",
+     "https://www.industrie-kultur-ost.de/datenbanken/online-ruinen-datenbank/wanderer-motorradbau-chemnitz"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Мотоцикл «Вандерер»",
+    "say": "Мотоцикл на велосипедной раме: 1,5 л. с., 50 км/ч. Плюс — свой завод; минус — слабый мотор.",
+    "hist": true,
+    "src": [
+     "https://www.audi.com/de/wanderer-309",
+     "https://www.industrie-kultur-ost.de/datenbanken/online-ruinen-datenbank/wanderer-motorradbau-chemnitz"
+    ],
+    "img": null
+   },
+   {
+    "t": "Станки и машинки",
+    "say": "Уйти в станки и пишущие машинки. Плюс — ровный спрос; минус — новый рынок упущен.",
+    "alt": true,
+    "src": [
+     "https://www.archiv.sachsen.de/archiv/bestand.jsp?bestandid=31050&oid=09.09&syg_id=321",
+     "https://www.audi.com/de/wanderer-309"
+    ],
+    "img": null
+   },
+   {
+    "t": "Сразу автомобиль",
+    "say": "Как «Хорьх» в Цвиккау: строить автомобили. Плюс — богатый клиент; минус — дорого и тесно.",
+    "alt": true,
+    "src": [
+     "https://www.moderne-regional.de/fachbeitrag-bauten-der-automobilindustrie",
+     "https://www.archiv.sachsen.de/archiv/bestand.jsp?bestandid=31050&oid=09.09&syg_id=321"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Не оставаться велозаводом: мотоцикл в 1902-м, машинки с 1903-го, заказ на малую машину в 1903-м.",
+   "src": [
+    "https://www.audi.com/de/wanderer-309",
+    "https://de.wikipedia.org/wiki/Wanderer-Werke",
+    "https://www.archiv.sachsen.de/archiv/bestand.jsp?bestandid=31050&oid=09.09&syg_id=321"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Винкльхофера об амбициях",
+   "de.wikipedia (Winklhofer, Wanderer-Werke), audi.com — нет"
+  ],
+  [
+   "число автомобилей в Германии на 1902 год",
+   "поиск Parallel — нет подходящей страницы"
+  ],
+  [
+   "цена мотоцикла «Вандерер» 1902 года",
+   "audi.com даёт 750 марок только для 1918 года"
+  ]
+ ]
+}

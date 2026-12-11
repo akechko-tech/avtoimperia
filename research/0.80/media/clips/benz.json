@@ -1,0 +1,127 @@
+{
+  "hero": "benz",
+  "y": 1895,
+  "m": 0,
+  "country": "de",
+  "parts": {
+    "situation": [
+      {
+        "say": "Мангейм, январь 1895 года. «Бенц и Ко» делает газовые моторы и автомобили.",
+        "src": [
+          "https://group.mercedes-benz.com/company/tradition/museums-historical-sites/carl-benz-workshop.html"
+        ],
+        "img": null
+      },
+      {
+        "say": "В 1894 году продано 67 машин: 34 в Германии, 25 во Франции. «Вело» стоит 2 000 марок.",
+        "src": [
+          "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
+          "https://www.schlossmuseum.de/sammlungen/kaleidoskop/kaleidoskop-51-60/52-benz-patent-motor-wagen-veloziped-genannt-velo",
+          "https://www.motorsport-total.com/oldtimer/news/benz-motor-velociped-1894-geschichte-des-ersten-grossserienautos-der-welt-19101905"
+        ],
+        "img": null,
+        "note": "цены 1894–1895 годов; в музейной статье: 2 000 марок в 1895 году «для большинства недоступно»"
+      }
+    ],
+    "who": [
+      {
+        "say": "Карл Бенц, 50 лет, инженер. Фирма газовых моторов с 1883 года, патент на автомобиль — с 1886-го.",
+        "src": [
+          "https://group.mercedes-benz.com/company/tradition/museums-historical-sites/carl-benz-workshop.html"
+        ],
+        "img": null,
+        "note": "родился 25.11.1844 — в январе 1895 ему 50 лет (en:Carl Benz)"
+      },
+      {
+        "say": "Компаньоны фон Фишер и Ганс держатся за моторы: это второй завод моторов Германии.",
+        "src": [
+          "https://group.mercedes-benz.com/company/tradition/museums-historical-sites/carl-benz-workshop.html",
+          "https://www.autobild.de/artikel/patent-motorwagen-benz-velociped-1894--1536120.html"
+        ],
+        "img": null
+      },
+      {
+        "say": "Соперник — Даймлер в Каннштате: в 1894 году его вытеснили из собственной фирмы.",
+        "src": [
+          "https://mbpassion.de/2022/06/wer-war-gottlieb-daimler",
+          "https://www.deutsche-biographie.de/pnd118579517.html?language=en"
+        ],
+        "img": null
+      }
+    ],
+    "challenge": [
+      {
+        "say": "Деньги дают моторы, а Бенц тратит силы на «повозки без лошадей» — компаньоны недовольны.",
+        "src": [
+          "https://www.autobild.de/artikel/patent-motorwagen-benz-velociped-1894--1536120.html"
+        ],
+        "img": null
+      },
+      {
+        "say": "Публика смеётся над «шумным ящиком», а 2 000 марок — не по карману большинству.",
+        "src": [
+          "https://www.mannheim.de/de/wirtschaft-entwickeln/wirtschaftsstandort/forschung-entwicklung/mannheimer-erfindungen/carl-benz",
+          "https://www.schlossmuseum.de/sammlungen/kaleidoskop/kaleidoskop-51-60/52-benz-patent-motor-wagen-veloziped-genannt-velo",
+          "https://de.wikipedia.org/wiki/Benz_Velo"
+        ],
+        "img": null
+      }
+    ],
+    "paths": [
+      {
+        "t": "Серия лёгких «Вело»",
+        "say": "Как было: малая серийная машина. Плюс — рост сбыта. Риск — споры с компаньонами.",
+        "hist": true,
+        "src": [
+          "https://de.wikipedia.org/wiki/Benz_Velo",
+          "https://www.themotormuseuminminiature.co.uk/1894-benz-velo.php"
+        ],
+        "img": null
+      },
+      {
+        "t": "Моторы и лицензии",
+        "say": "Опереться на моторы и лицензии. Плюс — верный доход. Риск — рынок уйдёт Даймлеру.",
+        "alt": true,
+        "src": [
+          "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
+          "https://www.autobild.de/artikel/patent-motorwagen-benz-velociped-1894--1536120.html"
+        ],
+        "img": null
+      },
+      {
+        "t": "Большие «Виктории»",
+        "say": "Крупные машины от 4 000 марок. Плюс — престиж. Риск — покупателей единицы.",
+        "alt": true,
+        "src": [
+          "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen"
+        ],
+        "img": null
+      }
+    ],
+    "ambition": {
+      "who": "Карл Бенц",
+      "line": "Экипаж, который по удобству сможет соперничать с элегантной каретой.",
+      "orig": "Ein Wagen, der in bezug auf Bequemlichkeit mit der eleganten Droschke in Wettbewerb treten konnte, sollte es werden.",
+      "when": "о 1867 годе; написано в «Lebensfahrt eines deutschen Erfinders», 1925",
+      "src": [
+        "https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/carl-friedrich-benz-ein-neues-fahrrad-1867"
+      ],
+      "img": null,
+      "note": "перевод сокращён; полная цитата в оригинале: «...мог соперничать с элегантной каретой в удобстве; силу человека должна заменить сила машины»"
+    }
+  },
+  "not_found": [
+    [
+      "число автомобилей в Германии на январь 1895 года",
+      "Parallel Search: общие запросы по Германии 1895"
+    ],
+    [
+      "налоги и пошлины на ввоз автомобилей в Германии 1895",
+      "не искал глубоко — нет подходящих страниц в выдаче"
+    ],
+    [
+      "цитата Бенца о цели именно 1894–1895 годов",
+      "Parallel Search; найдена только цитата из воспоминаний о 1867 годе"
+    ]
+  ]
+}

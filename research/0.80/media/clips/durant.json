@@ -1,0 +1,119 @@
+{
+ "hero": "durant",
+ "y": 1904,
+ "m": 10,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Флинт, ноябрь 1904 года. «Город экипажей»: здесь строят коляски, к автомобилям относятся с опаской.",
+    "src": [
+     "https://www.buickclub.org/bmd-a-brief-history",
+     "http://news.gm.com/heritage/durant"
+    ],
+    "img": null
+   },
+   {
+    "say": "За 1904 год Buick собрал 37 машин «Модель B» по 1 250 долларов. Дороги — грязь.",
+    "src": [
+     "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf",
+     "https://www.mycitymag.com/general-motors-flints-historypart-1-early-years",
+     "https://www.buickclub.org/bmd-a-brief-history"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Уильям Дюрант, 42 года, «король» каретного дела; его «Дюрант-Дорт» — крупнейшая каретная фирма США.",
+    "src": [
+     "https://www.buickclub.org/bmd-a-brief-history",
+     "http://news.gm.com/heritage/durant"
+    ],
+    "img": null
+   },
+   {
+    "say": "Дэвид Бьюик — изобретатель, инженер Уолтер Марр сделал двухцилиндровый мотор с верхними клапанами.",
+    "src": [
+     "https://www.buickclub.org/bmd-a-brief-history",
+     "https://en.wikipedia.org/wiki/Buick"
+    ],
+    "img": null
+   },
+   {
+    "say": "Джеймс Уайтинг из «Флинт Вагон Уоркс» истратил 37 500 долларов и зовёт Дюранта.",
+    "src": [
+     "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf",
+     "https://en.wikipedia.org/wiki/Flint_Wagon_Works"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Buick должен 25 000 долларов трём банкам Флинта; патентом Селдена ему грозят запретом.",
+    "src": [
+     "https://www.mycitymag.com/general-motors-flints-historypart-1-early-years",
+     "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/david-buick"
+    ],
+    "img": null
+   },
+   {
+    "say": "Цех один, поставщиков и сети продаж нет: надо строить больше, чем 37 машин в год.",
+    "src": [
+     "https://www.buickclub.org/bmd-a-brief-history",
+     "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Заказы раньше машин",
+    "say": "Как было: капитал до 300 000 долларов и 1 100 заказов в Нью-Йорке в январе 1905-го. Риск — машин ещё нет.",
+    "hist": true,
+    "src": [
+     "https://en.wikipedia.org/wiki/Flint_Wagon_Works",
+     "https://www.mlive.com/flintjournal/business/2008/07/billy_durant_was_leader_among.html"
+    ],
+    "img": null
+   },
+   {
+    "t": "Свои детали",
+    "say": "Свои детали: купить заводы компонентов у «Дюрант-Дорт», привезти поставщика осей. Надёжно, но дорого.",
+    "alt": true,
+    "src": [
+     "https://www.anb.org/display/10.1093/anb/9780198606697.001.0001/anb-9780198606697-e-1000480"
+    ],
+    "img": null
+   },
+   {
+    "t": "Остаться в каретах",
+    "say": "Остаться в каретах: дело первое в стране, а автомобили шумны и пугают лошадей.",
+    "alt": true,
+    "src": [
+     "http://news.gm.com/heritage/durant"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Дюрант — миллионер и скучает: он любит создавать организации. Buick — его новое начинание.",
+   "src": [
+    "http://news.gm.com/heritage/durant"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Дюранта 1904 года о Buick",
+   "buickclub, gm heritage, mlive, anb: цитат нет"
+  ],
+  [
+   "число проданных автомобилей в США в 1904 году",
+   "поиск общий; в найденных источниках нет"
+  ]
+ ],
+ "note": "Цена Buick 1904: 1 250 долларов (turning wheel, стр. 88 подпись) и 1 200 (стр. 75) против 950 (mycitymag) — источники спорят. Капитал: 75 000 (иначе 37 500) -> 300 000 с 1 ноября 1904."
+}

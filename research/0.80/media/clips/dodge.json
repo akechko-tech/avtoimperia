@@ -1,0 +1,128 @@
+{
+ "hero": "dodge",
+ "y": 1914,
+ "m": 10,
+ "country": "us",
+ "parts": {
+  "situation": [
+   {
+    "say": "Детройт, ноябрь 1914 года. «Форд» Т стоит 490 долларов; с января рабочий «Форда» получает 5 долларов в день.",
+    "src": [
+     "https://www.dw.com/en/dodge-brothers-how-the-spanish-flu-epidemic-stopped-a-detroit-automotive-legend-a-century-ago/a-53825127",
+     "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/ford-company-chronology"
+    ],
+    "img": null
+   },
+   {
+    "say": "За год до июня 1914-го в США выпущено 515 101 машина — рынок растёт.",
+    "src": [
+     "https://www.loc.gov/resource/sn85040310/1916-03-09/ed-1?sp=6"
+    ],
+    "img": null
+   },
+   {
+    "say": "С 1913 года «Форд» собирает машины на конвейере и стремится обходиться без единственного поставщика.",
+    "src": [
+     "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/ford-company-chronology",
+     "https://www.hagerty.com/media/archived/dodge-brothers/"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Джон и Хорас Додж с 1903 года делают узлы «Форду»: в Хамтрамке 5 000 рабочих, 250 000 коробок в год.",
+    "src": [
+     "https://fcagroup.pl/wp-content/uploads/2015/05/Chapter-Four-%E2%80%93-The-Dodge-Heritage.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "В 1913 году братья уведомили Форда об уходе; Джон оставил пост вице-президента, но акции Форда сохранили.",
+    "src": [
+     "https://fcagroup.pl/wp-content/uploads/2015/05/Chapter-Four-%E2%80%93-The-Dodge-Heritage.pdf",
+     "https://tile.loc.gov/storage-services/master/pnp/habshaer/mi/mi0100/mi0166/data/mi0166data.pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Ближайшие соперники для вашей машины — «Максвелл», «Олдсмобиль» и «Бьюик».",
+    "src": [
+     "https://www.hourdetroit.com/community/brothers-of-invention"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Контракт с «Фордом» кончился летом 1914-го: 5 000 рабочих Хамтрамка ждут новой работы.",
+    "src": [
+     "https://fcagroup.pl/wp-content/uploads/2015/05/Chapter-Four-%E2%80%93-The-Dodge-Heritage.pdf",
+     "https://automotivehistory.org/the-first-dodge-car/"
+    ],
+    "img": null
+   },
+   {
+    "say": "Т стоит 490 долларов, ваша цена — 785. Надо убедить покупателя платить за качество.",
+    "src": [
+     "https://www.dw.com/en/dodge-brothers-how-the-spanish-flu-epidemic-stopped-a-detroit-automotive-legend-a-century-ago/a-53825127",
+     "https://automotivehistory.org/the-first-dodge-car/"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Машина среднего класса",
+    "say": "Четыре цилиндра, 35 л. с., стальной кузов, 785 долларов. Плюс — качество; минус — дороже «Форда».",
+    "hist": true,
+    "src": [
+     "https://www.dw.com/en/dodge-brothers-how-the-spanish-flu-epidemic-stopped-a-detroit-automotive-legend-a-century-ago/a-53825127",
+     "https://www.hagerty.com/media/archived/dodge-brothers/"
+    ],
+    "img": null
+   },
+   {
+    "t": "Остаться поставщиком",
+    "say": "Делать узлы другим заводам. Плюс — загрузка; минус — вы в тени и зависите от заказчика.",
+    "alt": true,
+    "src": [
+     "https://www.hagerty.com/media/archived/dodge-brothers/",
+     "https://www.hourdetroit.com/community/brothers-of-invention"
+    ],
+    "img": null
+   },
+   {
+    "t": "Дешёвая машина",
+    "say": "Бить «Форд» ценой. Плюс — массовый спрос; минус — у Форда конвейер и 5-долларовый день.",
+    "alt": true,
+    "src": [
+     "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/ford-company-chronology",
+     "https://www.hourdetroit.com/community/brothers-of-invention"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Братья хотели делать машину среднего класса лучше «Форда» Т, к которому у них были замечания.",
+   "src": [
+    "https://www.hourdetroit.com/community/brothers-of-invention"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата братьев Додж об амбициях",
+   "Hour Detroit, Hagerty, HAER, FCA — нет"
+  ],
+  [
+   "налоги и пошлины на автомобили США 1914",
+   "поиск Parallel — нет"
+  ],
+  [
+   "число заявок дилеров на ноябрь 1914: 14 366 (газета 26.11.1914) и «более 21 000 до первой продажи» (Hagerty) — в подписи не использовано",
+   "loc.gov, hagerty.com"
+  ]
+ ]
+}

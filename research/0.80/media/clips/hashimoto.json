@@ -1,0 +1,138 @@
+{
+ "hero": "hashimoto",
+ "y": 1911,
+ "m": 6,
+ "country": "jp",
+ "parts": {
+  "situation": [
+   {
+    "say": "Токио, июль 1911 года. В Японии 235 автомобилей, в Токио — 82 машины против 22 000 рикш.",
+    "src": [
+     "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-02872072-3703.pdf",
+     "https://www.automobiles-japonaises.com/HistoireAJ/HAJ04.php"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Машины ввозят: в 1911 году в Иокогаму пришло 100, из них 67 — американские.",
+    "src": [
+     "https://researchonline.lse.ac.uk/id/eprint/6875/1/The_Automobile_in_Japan.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Свои машины — единицы: «Такури», «Кунисуэ». Всё делают вручную, по одной.",
+    "src": [
+     "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-02872072-3703.pdf",
+     "https://opac.ll.chiba-u.jp/da/curator/900116348/2012no.217_61_72.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Масудзиро Хасимото, 36 лет, инженер: учился в США, служил в армии, работал на шахте.",
+    "src": [
+     "https://ja.wikipedia.org/wiki/%E6%A9%8B%E6%9C%AC%E5%A2%97%E6%B2%BB%E9%83%8E"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "«Кайсинся»: 7 человек, два токарных станка, 8 700 иен. Пайщики — Дэн, Аояма, Такэути.",
+    "src": [
+     "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-02872072-3703.pdf",
+     "https://en.wikipedia.org/wiki/Datsun"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Соперник дома — «Токио дзидося сэйсакусё»: с 1907 года строит «Такури», в 1911-м ставит новый цех.",
+    "src": [
+     "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-02872072-3703.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Покупателей почти нет: у богатых ввозные машины, у остальных — рикши и повозки.",
+    "src": [
+     "https://opac.ll.chiba-u.jp/da/curator/900116348/2012no.217_61_72.pdf",
+     "https://en.wikipedia.org/wiki/Datsun"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Точных деталей нет, станков мало, деньги найти трудно. Всё делают руками.",
+    "src": [
+     "https://opac.ll.chiba-u.jp/da/curator/900116348/2012no.217_61_72.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Мастерская живёт ремонтом и сборкой ввозных машин. Своя машина — в свободное время.",
+    "src": [
+     "https://ja.wikipedia.org/wiki/%E6%A9%8B%E6%9C%AC%E5%A2%97%E6%B2%BB%E9%83%8E"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Ремонт и своя машина",
+    "say": "Ремонт кормит цех, свой автомобиль строится рядом. Плюс: цех жив. Минус: долго.",
+    "hist": true,
+    "src": [
+     "https://ja.wikipedia.org/wiki/%E6%A9%8B%E6%9C%AC%E5%A2%97%E6%B2%BB%E9%83%8E"
+    ],
+    "img": null
+   },
+   {
+    "t": "Торговля ввозными",
+    "say": "Продавать английские «Свифты». Плюс: деньги сразу. Минус: до своей машины не дойти.",
+    "alt": true,
+    "src": [
+     "https://muse.jhu.edu/book/77826/pdf?pvk=book-77826-552c790f601fe49071c8de25c964c84a"
+    ],
+    "img": null
+   },
+   {
+    "t": "Автобусы и грузовики",
+    "say": "Как у соперника: бросить легковые ради автобусов и грузовиков. Плюс: спрос есть. Минус: вечная нужда.",
+    "alt": true,
+    "src": [
+     "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-02872072-3703.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Он хотел поднять промышленность Японии и начать в ней свою, японскую автомобильную отрасль.",
+   "src": [
+    "https://ja.wikipedia.org/wiki/%E6%A9%8B%E6%9C%AC%E5%A2%97%E6%B2%BB%E9%83%8E"
+   ],
+   "img": null,
+   "img_what": null,
+   "img_year": null
+  }
+ },
+ "not_found": []
+}

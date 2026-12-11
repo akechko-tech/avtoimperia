@@ -1,0 +1,143 @@
+{
+ "hero": "toyoda",
+ "y": 1935,
+ "m": 10,
+ "country": "jp",
+ "parts": {
+  "situation": [
+   {
+    "say": "Япония, ноябрь 1935 года. В стране больше 120 000 машин, свыше 90% — иностранные.",
+    "src": [
+     "https://opac.ll.chiba-u.jp/da/curator/900116348/2012no.217_61_72.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "За 1935 год собрано 30 787 машин из ввозных комплектов и лишь 5 089 — японских.",
+    "src": [
+     "https://gerpisa.org/ancien-gerpisa/actes/11/11-4.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "В августе правительство решает: делать машины смогут только компании с японским большинством.",
+    "src": [
+     "https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter2/section2/item5.html"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Киитиро Тоёда, 41 год, сын основателя ткацкого дела. Автоотдел — при ткацком заводе в Карии.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Kiichiro_Toyoda",
+     "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section2/item4.html"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Есть свой мотор A. Грузовик G1 готов с августа: рама как у Ford, передний мост от Chevrolet.",
+    "src": [
+     "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section2/item4.html"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Сётаро Камия из GM с октября строит сбыт — через дилеров Chevrolet.",
+    "src": [
+     "https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter2/section2/item5.html"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "Соперники: Ford и GM — 12 360 и 9 470 машин в 1935-м; дома — «Ниссан» с «Датсуном».",
+    "src": [
+     "https://zeithistorische-forschungen.de/sites/default/files/medien/Druckausgabe/2009-2/ZF_2_2009_255_275_Elis.pdf",
+     "https://opac.ll.chiba-u.jp/da/curator/900116348/2012no.217_61_72.pdf"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Деньги на пределе: разработка стоила в разы больше годовой прибыли. Нужны займы.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Toyota_G1"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   },
+   {
+    "say": "В сентябре на пробеге 1 260 км сломался задний мост. Сбытовой сети ещё нет.",
+    "src": [
+     "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section2/item4.html"
+    ],
+    "img": null,
+    "img_what": null,
+    "img_year": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Всё своё",
+    "say": "Строить своё по американским образцам. Плюс: шанс на лицензию. Минус: займы и поломки.",
+    "hist": true,
+    "src": [
+     "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section2/item4.html",
+     "https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter2/section2/item5.html"
+    ],
+    "img": null
+   },
+   {
+    "t": "Союз с американцами",
+    "say": "Как пробовал «Ниссан»: партнёрство с GM. Плюс: техника и сбыт. Минус: армия против.",
+    "alt": true,
+    "src": [
+     "https://opac.ll.chiba-u.jp/da/curator/900116348/2012no.217_61_72.pdf"
+    ],
+    "img": null
+   },
+   {
+    "t": "Малолитражка",
+    "say": "Малая машина, как «Датсун». Плюс: права не нужны. Минус: рабочий объём — до 750 см³.",
+    "alt": true,
+    "src": [
+     "https://libir.josai.ac.jp/il/user_contents/02/G0000284repository/pdf/JOS-02872072-3703.pdf",
+     "https://en.wikipedia.org/wiki/Datsun"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Он хотел сделать японскую машину класса 3 000 см³ и сравняться с американской в цене и качестве.",
+   "src": [
+    "https://gerpisa.org/ancien-gerpisa/actes/11/11-4.pdf"
+   ],
+   "img": null,
+   "img_what": null,
+   "img_year": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Киитиро Тоёды об амбиции (с оригиналом и датой)",
+   "Parallel: Toyota 75 years, gerpisa; найден лишь пересказ цели"
+  ]
+ ]
+}

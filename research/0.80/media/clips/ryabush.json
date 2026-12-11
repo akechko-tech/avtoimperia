@@ -1,0 +1,116 @@
+{
+ "hero": "ryabush",
+ "y": 1916,
+ "m": 7,
+ "country": "ru",
+ "parts": {
+  "situation": [
+   {
+    "say": "Москва, август 1916 года. В 1914 году в империи было 4 590 автомобилей, почти все иностранные.",
+    "src": [
+     "https://www.amo-zil.ru/history"
+    ],
+    "img": null
+   },
+   {
+    "say": "Армии нужно 24 500 машин, куплено 11 164. В феврале 1916-го Совмин называет заводы, среди них АМО.",
+    "src": [
+     "https://www.omgtu.ru/general_information/media_omgtu/journal_of_omsk_research_journal/files/arhiv/2019/%D0%A2.%204,%20%E2%84%96%201%20(%D0%9E%D0%98%D0%A1)/21-30%20%D0%9D%D0%BE%D0%B2%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%9C.%20%D0%A1..pdf",
+     "https://ru.wikipedia.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D0%BF%D1%80%D0%BE%D0%BC_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "«Кузнецов, Рябушинские и К°»: Сергей и Степан Рябушинские с Александром Кузнецовым; устав — 18 мая 1916-го.",
+    "src": [
+     "http://www.gruzovikpress.ru/article/9337-rojdenie-rossiyskogo-avtoproma-detishche-voyny/",
+     "https://www.amo-zil.ru/history"
+    ],
+    "img": null
+   },
+   {
+    "say": "Директор АМО — Дмитрий Бондарев, бывший руководитель Русско-Балтийского завода.",
+    "src": [
+     "http://www.gruzovikpress.ru/article/9337-rojdenie-rossiyskogo-avtoproma-detishche-voyny/"
+    ],
+    "img": null
+   },
+   {
+    "say": "Заказчик — ГВТУ: договор 27 февраля 1916 года, 1 500 машин на 27 млн рублей.",
+    "src": [
+     "http://www.gruzovikpress.ru/article/1163-stroitelstvo-zavoda-amo-blujdanie-v-tyufelevoy-roshche"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "В России не делают станки для шестерён, магнето, подшипники и нужную сталь.",
+    "src": [
+     "https://www.omgtu.ru/general_information/media_omgtu/journal_of_omsk_research_journal/files/arhiv/2019/%D0%A2.%204,%20%E2%84%96%201%20(%D0%9E%D0%98%D0%A1)/21-30%20%D0%9D%D0%BE%D0%B2%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%9C.%20%D0%A1..pdf"
+    ],
+    "img": null
+   },
+   {
+    "say": "Условия FIAT жёсткие: 1 100 000 франков при пуске, 1 000 франков с машины. Станки задерживаются.",
+    "src": [
+     "https://www.omgtu.ru/general_information/media_omgtu/journal_of_omsk_research_journal/files/arhiv/2019/%D0%A2.%204,%20%E2%84%96%201%20(%D0%9E%D0%98%D0%A1)/21-30%20%D0%9D%D0%BE%D0%B2%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%9C.%20%D0%A1..pdf",
+     "http://www.gruzovikpress.ru/article/1163-stroitelstvo-zavoda-amo-blujdanie-v-tyufelevoy-roshche"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Сборка из комплектов FIAT",
+    "say": "Как было: FIAT 15 Ter из итальянских комплектов, пока завод строится. 1917–1919: 1 319 машин.",
+    "hist": true,
+    "src": [
+     "https://ru.wikipedia.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D0%BF%D1%80%D0%BE%D0%BC_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8",
+     "http://www.gruzovikpress.ru/article/1163-stroitelstvo-zavoda-amo-blujdanie-v-tyufelevoy-roshche",
+     "http://www.gruzovikpress.ru/article/9337-rojdenie-rossiyskogo-avtoproma-detishche-voyny/"
+    ],
+    "img": null
+   },
+   {
+    "t": "Трёхтонный по договору",
+    "say": "Трёхтонный по договору: мощнее, но сложнее и дольше — станков нет.",
+    "alt": true,
+    "src": [
+     "http://www.gruzovikpress.ru/article/1163-stroitelstvo-zavoda-amo-blujdanie-v-tyufelevoy-roshche"
+    ],
+    "img": null
+   },
+   {
+    "t": "Ремонт машин армии",
+    "say": "Ремонт машин армии: быстрый заработок, но завод останется мастерской.",
+    "alt": true,
+    "src": [
+     "http://www.gruzovikpress.ru/article/9337-rojdenie-rossiyskogo-avtoproma-detishche-voyny/"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Цель — первый в России автомобильный завод: 1 500 машин армии, потом своё производство.",
+   "src": [
+    "https://www.amo-zil.ru/history",
+    "https://ru.wikipedia.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D0%BF%D1%80%D0%BE%D0%BC_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "роль и слова Павла Павловича Рябушинского в АМО 1916",
+   "amo-zil.ru, gruzovikpress, cyberleninka, ru.wikipedia: назван Сергей и Степан, Павел — нет; прямой цитаты нет"
+  ],
+  [
+   "цена грузовика FIAT 15 Ter в рублях 1916",
+   "в найденных источниках нет"
+  ]
+ ],
+ "note": "Сумма договора: 1 500 машин на 27 млн рублей (gruzovikpress: 750 штабных + 750 трёхтонных) против 750+750 с полуторатонными (amo-zil, ru.wiki). Дата закладки: 20 июля ст. ст. (2 августа 1916). Игра ведёт героя от имени Павла Рябушинского (паспорт); в тексте — торговый дом."
+}

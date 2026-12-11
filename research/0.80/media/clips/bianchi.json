@@ -1,0 +1,126 @@
+{
+ "hero": "bianchi",
+ "y": 1897,
+ "m": 0,
+ "country": "it",
+ "parts": {
+  "situation": [
+   {
+    "say": "Милан, январь 1897 года. Велосипед стоит 600 лир — забава богатых.",
+    "src": [
+     "https://ebin.pub/the-art-of-objects-the-birth-of-italian-industrial-culture-1878-1928-9781487516109.html"
+    ],
+    "img": null
+   },
+   {
+    "say": "Машин почти нет: первый «Пежо» пришёл в Италию в январе 1893-го, второй, «Панар», — через год.",
+    "src": [
+     "https://www.treccani.it/enciclopedia/nascita-e-sviluppo-dell-industria-automobilistica_(Il-Contributo-italiano-alla-storia-del-Pensiero:-Tecnica)"
+    ],
+    "img": null
+   },
+   {
+    "say": "В 1894 году основана «Миари и Джусти» — первая автофирма Италии.",
+    "src": [
+     "https://bct.comune.torino.it/sites/default/files/bibliografie/2020-03/auto_incontri_civica.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "Эдоардо Бьянки, 31 год, мастер медицинских инструментов. Велосипеды делает с 1885 года.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Bianchi_(company)",
+     "https://www.treccani.it/enciclopedia/edoardo-bianchi_(Dizionario-Biografico)"
+    ],
+    "img": null
+   },
+   {
+    "say": "В 1895-м сделал дамский велосипед для королевы Маргариты; «Пирелли» с 1890 года даёт шины.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Bianchi_(company)",
+     "https://ebin.pub/the-art-of-objects-the-birth-of-italian-industrial-culture-1878-1928-9781487516109.html",
+     "https://www.pirellibuildsthefuture.org/en/through-time.html"
+    ],
+    "img": null
+   },
+   {
+    "say": "Соперники: братья Чейрано в Турине делают велосипеды «Веллис» и пробуют мотор.",
+    "src": [
+     "https://www.treccani.it/enciclopedia/giovanni-ceirano_%28Dizionario-Biografico%29",
+     "https://bct.comune.torino.it/sites/default/files/bibliografie/2020-03/auto_incontri_civica.pdf"
+    ],
+    "img": null
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Своего мотора нет: опыт 1897 года — один цилиндр на руле, зажигание трубкой.",
+    "src": [
+     "https://www.treccani.it/enciclopedia/edoardo-bianchi_(Dizionario-Biografico)"
+    ],
+    "img": null
+   },
+   {
+    "say": "Рынок мал: 111 самоходных машин в Италии (1899) и 558 992 велосипеда к концу века.",
+    "src": [
+     "https://www.treccani.it/enciclopedia/nascita-e-sviluppo-dell-industria-automobilistica_(Il-Contributo-italiano-alla-storia-del-Pensiero:-Tecnica)",
+     "https://brunelleschi.imss.fi.it/biciclette/ibicicletta.html"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Мотор на велосипед",
+    "say": "Мотор на велосипед. Плюс — рынок рядом; минус — чужой мотор и узкий спрос.",
+    "hist": true,
+    "src": [
+     "https://www.treccani.it/enciclopedia/edoardo-bianchi_(Dizionario-Biografico)",
+     "https://en.wikipedia.org/wiki/Bianchi_(company)",
+     "https://www.treccani.it/enciclopedia/nascita-e-sviluppo-dell-industria-automobilistica_(Il-Contributo-italiano-alla-storia-del-Pensiero:-Tecnica)"
+    ],
+    "img": null
+   },
+   {
+    "t": "Лицензия на «Даймлер»",
+    "say": "Строить по лицензии, как Федерман в Турине. Плюс — готовая схема; минус — платить чужим.",
+    "alt": true,
+    "src": [
+     "https://www.treccani.it/enciclopedia/nascita-e-sviluppo-dell-industria-automobilistica_(Il-Contributo-italiano-alla-storia-del-Pensiero:-Tecnica)"
+    ],
+    "img": null
+   },
+   {
+    "t": "Велосипеды и гонки",
+    "say": "Остаться на велосипеде: гонки, двор, «Пирелли». Плюс — прибыль; минус — не уйти от рынка.",
+    "alt": true,
+    "src": [
+     "https://www.bianchi.com/1885-1930",
+     "https://ebin.pub/the-art-of-objects-the-birth-of-italian-industrial-culture-1878-1928-9781487516109.html",
+     "https://en.wikipedia.org/wiki/Bianchi_(company)"
+    ],
+    "img": null
+   }
+  ],
+  "ambition": {
+   "say": "Бьянки тянуло от педалей к мотору, а с 1899 года — к автомобилю.",
+   "src": [
+    "https://www.bianchi.com/1885-1930",
+    "https://www.treccani.it/enciclopedia/edoardo-bianchi_(Dizionario-Biografico)"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "прямая цитата Эдоардо Бьянки об амбициях",
+   "Treccani (Dizionario Biografico), en/it Википедия, bianchi.com — нет"
+  ],
+  [
+   "число автомобилей в Италии на 1897 год",
+   "Treccani, museoauto — только 1899 (111) и 1905"
+  ]
+ ]
+}

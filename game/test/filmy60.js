@@ -35,7 +35,7 @@ for(const k of ['harley','honda']){newMotoGame(k,PIONEERS[k].c,'М','normal','М
 {newGame('ford','us','Форд','normal');quiet();G.y=1937;G.wagePol='market';const ch=SAGA.ford.find(c=>c.id==='ford60b');sagaApply(G,ch.o[0].fx);CK(G.wagePol==='good','Форд, 1937: признать профсоюз — жалованье выше рынка');
   G.strikeNext=false;sagaApply(G,ch.o[1].fx);CK(G.strikeNext===true,'Форд, 1937: держаться без профсоюза — забастовка');}
 // 6) глава приходит в партии в свой год: Volvo, 1944 — «Пять тысяч крон»
-{newGame('volvo','se','Вольво','normal');quiet();G.y=1944;G.m=8;G.saga={seen:SAGA.volvo.slice(0,2).map(c=>c.id),pick:{},last:-99,t0:mi(G)-200};G.pending=[];sagaCheck(G);
+{newGame('volvo','se','Вольво','normal');quiet();G.y=1944;G.m=8;G.peakLast=1e5;/* 0.80 (4.5): глава о деле — по масштабу завода */G.saga={seen:SAGA.volvo.slice(0,2).map(c=>c.id),pick:{},last:-99,t0:mi(G)-200};G.pending=[];sagaCheck(G);
   const p=G.pending.find(e=>e.saga);CK(p&&p.saga==='volvo3','Volvo, сентябрь 1944 года: в газете — «'+(p?p.title:'нет')+'»');}
 // 7) легенды новых героев и легенды 1930–1960 годов: детали из каталога, вид — из списка, снимок — в списке статей
 {const CARS=NEW.filter(k=>!PIONEERS[k].moto),miss=[];CARS.forEach(k=>{const L=LEGENDS[k]||[];if(!L.length)miss.push(k+': нет легенд');
