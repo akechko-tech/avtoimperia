@@ -55,7 +55,7 @@ function passHTML80(rc){const P=pass80(rc);if(!P)return '';const L=[],est=' <spa
   if(res)L.push(`<b>Итог в истории:</b> ${res}`);
   if(P.wx)L.push(`<b>Погода:</b> ${esc(P.wx)}`);
   if(P.rt&&P.rt.length)L.push(`<b>Маршрут:</b> ${P.rt.map(x=>esc(x[0])+(x[1]?` (${x[1]} км)`:'')).join(' → ')}`);
-  const pz=P.pz&&P.pz.length?`<details class="how" style="margin-top:4px"><summary>Призы года (${P.pz.length})</summary><ul class="small">${P.pz.map(z=>`<li>${esc(z[0])}${z[1]?' — '+esc(z[1]):''}${z[2]?` (${esc(z[2])})`:''}</li>`).join('')}</ul></details>`:'';
+  const pz=P.pz&&P.pz.length?`<details class="how" style="margin-top:4px"><summary>Призы года (${P.pz.length})</summary><ul class="small">${P.pz.map(z=>`<li>${esc(z[0])}${z[1]?' — '+esc(z[1]):''}${z[2]?` (${esc(z[2])})`:''}${z[3]?` · вручает ${esc(z[3])}`:''}</li>`).join('')}</ul></details>`:'';
   return `<div class="pass80"><div class="label">Паспорт гонки</div><p class="small" style="margin-top:2px"><b>Гонка — ${esc(raceWhen80(rc))}</b></p><p class="small" style="margin-top:4px">${L.join('<br>')}</p>${pz}${P.src?`<p class="tiny muted" style="margin-top:4px">Источник: ${esc(P.src.replace(/^https?:\/\//,'').replace(/\/wiki\//,' · ').replace(/_/g,' '))}</p>`:''}</div>`;}
 // коротко, для строк календаря: «30 апр. — 1 мая»; гонка, сдвинутая календарём, — с месяцем хода
 const MON_S80=['янв.','февр.','марта','апр.','мая','июня','июля','авг.','сент.','окт.','нояб.','дек.'];

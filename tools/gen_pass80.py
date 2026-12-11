@@ -99,7 +99,7 @@ def main():
         pz = []
         for z in (p.get('prizes') or [])[:8]:
             if isinstance(z, dict) and z.get('name'):
-                pz.append([short(tr('prize', z['name']), 70), short(z.get('to') or '', 50), short(z.get('car') or '', 30)])
+                pz.append([short(tr('prize', z['name']), 70), short(z.get('to') or '', 50), short(z.get('car') or '', 30), short(z.get('by') or '', 60)])
         if pz: r['pz'] = pz
         if p.get('format') in ('road', 'city-to-city', 'stage-marathon', 'rally-raid', 'rally-concentration'):
             rt = [[short(x.get('place'), 40), rnd(num(x.get('km')), 0)] for x in (p.get('route') or []) if isinstance(x, dict) and x.get('place')]

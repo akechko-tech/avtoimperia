@@ -15,3 +15,5 @@ Object.assign(SCN_ST_NAME,{multi:PASS_ST80.multi,mass:PASS_ST80.mass});
 function railOk80(rc,cfg,real){if(!rc)return true;if(rc.dx==='train')return true;const P=pass80(rc),f=P&&P.f;
   if((cfg&&(cfg.closed||cfg.oval))||['circuit','oval','endurance','hill','sprint'].includes(rc.t)||['circuit','endurance','oval','hillclimb','sprint','record'].includes(f))return false;
   if(real)return true;return (hashStr('rail80|'+rc.key)%3)===0;}
+// 4.21: вручитель приза — из паспорта гонки, где он известен (у гонок без своей записи в AWARDS раньше вручал клуб страны)
+{const f0=awardOf;awardOf=function(rc,s){const a=f0.apply(this,arguments);try{const P=a&&pass80(rc);const z=P&&P.pz&&P.pz.find(x=>x[3]);if(z&&!(typeof AWARDS!=='undefined'&&AWARDS[a.id])){a.by=z[3];delete a.byWiki;a.prize80=z[0];}}catch(e){errQuiet(e);}return a;};}
