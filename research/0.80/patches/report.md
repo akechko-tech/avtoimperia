@@ -1,6 +1,6 @@
 # Отчёт apply_patches.py
 
-Правок: 1443. Заполнено: 0. Совпало: 1443. Спорит: 0. Ошибок: 0.
+Правок: 1528. Заполнено: 79. Совпало: 1444. Спорит: 5. Ошибок: 0.
 
 | Файл правок | заполнено | совпало | спорит | ошибок |
 |---|---|---|---|---|
@@ -15,3 +15,12 @@
 | races-R5-dakar-mc-distance.jsonl | 0 | 29 | 0 | 0 |
 | races-R5-hillclimbs.jsonl | 0 | 253 | 0 | 0 |
 | races-R5-montecarlo-dakar.jsonl | 0 | 143 | 0 | 0 |
+| sonnet-queue.jsonl | 79 | 1 | 5 | 0 |
+
+## Спорит с тем, что уже стоит (не перезаписано, записано в conflict паспорта)
+
+- glidden-1906 — result.car: стоит «Pierce» / research-0.80, пачка S1: «Pierce Great Arrow» (https://vmcca.org/resources/1905-13Glidden.pdf)
+- alpen-1911 — route.total_km: стоит «3000» / research-0.80, пачка S1: «1421» (https://www.skoda-storyboard.com/en/press-releases/110-years-of-the-austrian-alpine-rally-laurin-klement-celebrate-success-in-the-most-challenging-rally-of-their-time)
+- alpen-1912 — route.total_km: стоит «3000» / research-0.80, пачка S1: «2364» (https://www.skoda-storyboard.com/en/press-releases/110-years-of-the-austrian-alpine-rally-laurin-klement-celebrate-success-in-the-most-challenging-rally-of-their-time)
+- alpen-1913 — route.total_km: стоит «3000» / research-0.80, пачка S1: «2667» (https://www.skoda-storyboard.com/en/press-releases/110-years-of-the-austrian-alpine-rally-laurin-klement-celebrate-success-in-the-most-challenging-rally-of-their-time)
+- alpen-1914 — route.total_km: стоит «3000» / research-0.80, пачка S1: «2932» (https://www.skoda-storyboard.com/en/press-releases/110-years-of-the-austrian-alpine-rally-laurin-klement-celebrate-success-in-the-most-challenging-rally-of-their-time)

@@ -17,3 +17,5 @@ shelsley-1921	date\.(from|to)	keep	10 сентября 1921 года — суб�
 shelsley-1922	date\.(from|to)	take	29 июля 1922 года — суббота; 29 августа — вторник
 klausen-1927	date\.from	keep	встреча шла два дня, 13–14 августа
 mcrally-1964|mcrally-1965|mcrally-1966	rules\.winner_by	take	в 1961–1967 годах победителя ралли Монте-Карло определяло время с коэффициентом машины (Motor Sport, январь 1984 года)
+glidden-1906	result\.car	take	то же, полное название модели
+alpen-1911|alpen-1912|alpen-1913|alpen-1914	route\.total_km	take	в паспорте стояло круглое «3000» на все годы; правка — длина маршрута этого года по источнику

@@ -1,0 +1,53 @@
+elgin-1919	start.type	https://www.dailyherald.com/20180820/lifestyle/vintage-autos-to-retrace-century-old-route-at-46th-elgin-road-race-car-show-and-parade, http://www.kalracing.com/autoracing/Elgin_National_Road_Races_History.htm	Daily Herald: интервал 15 с названо для гонок 1910-1915; про 1919-1920 прямо не сказано
+elgin-1920	start.type	https://www.dailyherald.com/20180820/lifestyle/vintage-autos-to-retrace-century-old-route-at-46th-elgin-road-race-car-show-and-parade, http://www.kalracing.com/autoracing/Elgin_National_Road_Races_History.htm	Daily Herald: интервал 15 с названо для гонок 1910-1915; про 1919-1920 прямо не сказано
+vanderbilt-1911	start.type	vanderbiltcupraces.com, porschecarshistory.com Great Road Races	Гран-при того же года в Саванне — интервал 30 с; про Кубок 27 ноября прямо не найдено
+x30184-1912	start.type	porschecarshistory.com FirstUS_GP.pdf, loc.gov газеты, wk en	Общих сведений о старте нет; в Саванне 1910-1911 — интервал 30 с
+x30184-1914	start.type	porschecarshistory.com FirstUS_GP.pdf, loc.gov газеты, wk en	Общих сведений о старте нет; в Саванне 1910-1911 — интервал 30 с
+x30184-1915	start.type	porschecarshistory.com FirstUS_GP.pdf, loc.gov газеты, wk en	Общих сведений о старте нет; в Саванне 1910-1911 — интервал 30 с
+x30184-1916	start.type	porschecarshistory.com FirstUS_GP.pdf, loc.gov газеты, wk en	Общих сведений о старте нет; в Саванне 1910-1911 — интервал 30 с
+santamonica-1909	start.type	latimes.com 2001, loc.gov газета 1911-10-15, wk en Santa Monica Road Race Course	Способ старта в источниках не назван
+santamonica-1910	start.type	latimes.com 2001, loc.gov газета 1911-10-15, wk en Santa Monica Road Race Course	Способ старта в источниках не назван
+santamonica-1911	start.type	latimes.com 2001, loc.gov газета 1911-10-15, wk en Santa Monica Road Race Course	Способ старта в источниках не назван
+santamonica-1912	start.type	latimes.com 2001, loc.gov газета 1911-10-15, wk en Santa Monica Road Race Course	Способ старта в источниках не назван
+santamonica-1913	start.type	latimes.com 2001, loc.gov газета 1911-10-15, wk en Santa Monica Road Race Course	Способ старта в источниках не назван
+santamonica-1914	start.type	latimes.com 2001, loc.gov газета 1911-10-15, wk en Santa Monica Road Race Course	Способ старта в источниках не назван
+santamonica-1916	start.type	latimes.com 2001, loc.gov газета 1911-10-15, wk en Santa Monica Road Race Course	Способ старта в источниках не назван
+santamonica-1919	start.type	latimes.com 2001, loc.gov газета 1911-10-15, wk en Santa Monica Road Race Course	Способ старта в источниках не назван
+glidden-1905	start.type	https://vmcca.org/resources/1905-13Glidden.pdf, https://history.nebraska.gov/flashback-friday-the-gliddenites-are-coming-nebraska-and-the-1909-glidden-tour	способ старта не описан
+glidden-1906	venue.dist_km	https://vmcca.org/resources/1905-13Glidden.pdf, https://www.loc.gov/resource/sn86090947/1911-08-04/ed-1?sp=1	источники расходятся: 1 185 миль (loc.gov 1911), 1 135 миль (loc.gov 1910, плохое распознавание), vmcca цифры не даёт
+glidden-1906	start.type	https://vmcca.org/resources/1905-13Glidden.pdf	не описан
+glidden-1907	result.winner	https://vmcca.org/resources/1905-13Glidden.pdf	клубный зачёт 1907 года; победитель в этих источниках не назван
+glidden-1907	start.type	https://vmcca.org/resources/1905-13Glidden.pdf	не описан
+glidden-1908	date.from	https://vmcca.org/resources/1905-13Glidden.pdf, https://www.loc.gov/resource/sn86090947/1911-08-04/ed-1?sp=1	маршрут Баффало — Саратога; даты нет
+glidden-1908	result.winner	https://vmcca.org/resources/1905-13Glidden.pdf	трофей Глидден 1908 не вручён: победитель не определён (28 из 46 безштрафных, перепробег отклонён); спорит с графой «победитель»
+glidden-1908	distance	https://vmcca.org/resources/1905-13Glidden.pdf, https://www.loc.gov/resource/sn86090947/1911-08-04/ed-1?sp=1	1 670 миль (loc.gov 1911) против 1 070 миль (loc.gov 1910); ненадёжно
+glidden-1908	start.type	https://vmcca.org/resources/1905-13Glidden.pdf	не описан
+glidden-1910	start.type	https://vmcca.org/resources/1905-13Glidden.pdf	не описан
+glidden-1911	start.type	https://vmcca.org/resources/1905-13Glidden.pdf	не описан
+glidden-1912	date.from	https://history.nebraska.gov/flashback-friday-the-gliddenites-are-coming-nebraska-and-the-1909-glidden-tour	Nebraska State Historical Society: тур 1912 года планировался, но отменён; спорит с паспортом (в календаре стоит как состоявшийся)
+glidden-1912	start.type	https://history.nebraska.gov/flashback-friday-the-gliddenites-are-coming-nebraska-and-the-1909-glidden-tour	Nebraska State Historical Society: тур 1912 года планировался, но отменён; спорит с паспортом (в календаре стоит как состоявшийся)
+glidden-1912	result.winner	https://history.nebraska.gov/flashback-friday-the-gliddenites-are-coming-nebraska-and-the-1909-glidden-tour	Nebraska State Historical Society: тур 1912 года планировался, но отменён; спорит с паспортом (в календаре стоит как состоявшийся)
+glidden-1912	distance	https://history.nebraska.gov/flashback-friday-the-gliddenites-are-coming-nebraska-and-the-1909-glidden-tour	Nebraska State Historical Society: тур 1912 года планировался, но отменён; спорит с паспортом (в календаре стоит как состоявшийся)
+glidden-1913	result.winner	https://vmcca.org/resources/1905-13Glidden.pdf	24 участника, 7 безштрафных; победитель не назван
+glidden-1913	start.type	https://vmcca.org/resources/1905-13Glidden.pdf	не описан
+ormond-1909	date.from	porschecarshistory Daytona USA 1979 (таблица рекордов), loc.gov	1909: рекорды Robertson 108,956, Bruce-Brown 114,5, Burman 82,47 мили/ч; месяц по таблице не восстановить (читается Jan/Mar)
+ormond-1909	result.winner	те же	победитель турнира не назван; рекорды: Bruce-Brown (Benz) 114,5 миль/ч, Robertson 108,956
+tt-1938	start.type	motorsportmagazine.com Donington Derby 1998, goodwood.com Doug Nye	TT 1937-1938 на Донингтоне; способ старта не назван
+alpen-1912	date.from	https://www.skoda-storyboard.com/en/press-releases/110-years-of-the-austrian-alpine-rally-laurin-klement-celebrate-success-in-the-most-challenging-rally-of-their-time, https://wiki.sn.at/wiki/Internationale_Alpenfahrt_1911	даты нет
+alpen-1913	date.from	https://www.skoda-storyboard.com/en/press-releases/110-years-of-the-austrian-alpine-rally-laurin-klement-celebrate-success-in-the-most-challenging-rally-of-their-time	даты нет
+herkomer-1907	date.from	https://www.herkomer-konkurrenz.de/historie, https://mercedes-benz-publicarchive.com Touring car competitions 1905-1914, de/fr-Википедия	июнь 1907 (6 этапов Дрезден — Франкфурт); число старта не найдено
+shelsley-1914	date.from	https://www.motorsportmagazine.com/archive/article/november-2003/72/as-old-as-the-hills, goldenera.fi/hca6.htm, hcw1.htm, en-Википедия Shelsley Walsh, gracesguide.co.uk	Motor Sport (Boddy, 2003): «война остановила июньские заезды 1914 года» — по источникам встречи 1914 года не было (goldenera.fi и Википедия дают только 1913 и 1920); спорит с паспортом
+shelsley-1914	start.type	https://www.motorsportmagazine.com/archive/article/november-2003/72/as-old-as-the-hills, goldenera.fi/hca6.htm, hcw1.htm, en-Википедия Shelsley Walsh, gracesguide.co.uk	Motor Sport (Boddy, 2003): «война остановила июньские заезды 1914 года» — по источникам встречи 1914 года не было (goldenera.fi и Википедия дают только 1913 и 1920); спорит с паспортом
+shelsley-1914	rules.winner_by	https://www.motorsportmagazine.com/archive/article/november-2003/72/as-old-as-the-hills, goldenera.fi/hca6.htm, hcw1.htm, en-Википедия Shelsley Walsh, gracesguide.co.uk	Motor Sport (Boddy, 2003): «война остановила июньские заезды 1914 года» — по источникам встречи 1914 года не было (goldenera.fi и Википедия дают только 1913 и 1920); спорит с паспортом
+shelsley-1914	result.winner	https://www.motorsportmagazine.com/archive/article/november-2003/72/as-old-as-the-hills, goldenera.fi/hca6.htm, hcw1.htm, en-Википедия Shelsley Walsh, gracesguide.co.uk	Motor Sport (Boddy, 2003): «война остановила июньские заезды 1914 года» — по источникам встречи 1914 года не было (goldenera.fi и Википедия дают только 1913 и 1920); спорит с паспортом
+segp-1956	start.type	en-Википедия 1956 Swedish Grand Prix, motorsportmagazine.com	способ старта в найденном отрывке не назван (1955 и 1957 — ле-мановский)
+spa24-1924	start.type	crowdstrike24hoursofspa.com, endurance-info.com, racingsportscars.com (страницы по дате не открылись)	способ старта не описан; 1924: 27 машин, 1925: 48, свет — ацетиленовые лампы
+spa24-1925	start.type	crowdstrike24hoursofspa.com, endurance-info.com, racingsportscars.com (страницы по дате не открылись)	способ старта не описан; 1924: 27 машин, 1925: 48, свет — ацетиленовые лампы
+spa24-1926	start.type	crowdstrike24hoursofspa.com, endurance-info.com, racingsportscars.com (страницы по дате не открылись)	способ старта не описан; 1924: 27 машин, 1925: 48, свет — ацетиленовые лампы
+spa24-1927	start.type	crowdstrike24hoursofspa.com, endurance-info.com, racingsportscars.com (страницы по дате не открылись)	способ старта не описан; 1924: 27 машин, 1925: 48, свет — ацетиленовые лампы
+spa24-1928	start.type	crowdstrike24hoursofspa.com, endurance-info.com, racingsportscars.com (страницы по дате не открылись)	способ старта не описан; 1924: 27 машин, 1925: 48, свет — ацетиленовые лампы
+spa24-1929	start.type	crowdstrike24hoursofspa.com, endurance-info.com, racingsportscars.com (страницы по дате не открылись)	способ старта не описан; 1924: 27 машин, 1925: 48, свет — ацетиленовые лампы
+panam-1952	date.from	lacarrerapanamericana.com.mx, motorsportmagazine.com, revsinstitute.org, es/en-Википедия	в отрывках дата 1952 не названа (ноябрь, 5 дней, 8 этапов)
+segp-1949	format	igleize.fr/gp/gppost.htm	в списке указано только «Skarpnäck», формула FL; тип гонки не описан
+segp-1949	distance	igleize.fr/gp/gppost.htm	графа дистанции в списке пуста (для 1952 — 42,5 км, 25 кругов; 1953 — 25,5 км, 15 кругов)
+acerbo-1947	date.from	en-Википедия Coppa Acerbo	1947: XVI Circuito di Pescara, победил Vincenzo Auricchio (Stanguellini-Fiat 1100), спорткары; даты нет
