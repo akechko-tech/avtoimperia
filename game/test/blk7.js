@@ -94,5 +94,10 @@ require('./harness.js')(`{
   // 8.26, п. 1: на карточке вызова — «Еду сам»
   {const s4=migrate(__S.read('tata-1961-05'));G=s4;const C={type:'race',rk:'x',mq:'Соперник'};CK(chalSelfOk80(s4,C)&&/За рулём можете сесть вы/.test(chalSelfLine80(s4,C)),'вызов на гонку: Тата (не гонщик) может сесть сам — с мастерством и риском');
    s4.chal=Object.assign({},C);drvResolve(s4,'chalYesMe');CK(s4.chal&&s4.chal.acc===1&&s4.chal.self80===1,'«Еду сам» принимает вызов и сажает хозяина');}
+  // 1.3.3: чемпионат мира спортивных машин — этапы по паспорту, шкала своего года
+  {const lm=RACES.find(r=>r.key==='lemans-1966'),lm88=RACES.find(r=>r.key==='lemans-1988'),lm56=RACES.find(r=>r.key==='lemans-1956');
+   CK(champValue('wsc',lm,1)===12&&champValue('wsc',lm88,2)===45&&champsOf(1966).includes('wsc'),'чемпионат марок: Ле-Ман 1966 — 12 очков, 1988 — 45 за второе');
+   CK(lm56&&!CHAMPS.wsc.has(lm56)&&champRaces('wsc',1953).length>=4,'Ле-Ман 1956 года в зачёт марок не входил, 1953 — пять этапов');
+   const n=racePassNote80(lm);CK(/McLaren/.test(n)&&/201,8/.test(n),'заметка года по паспорту гонки');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
