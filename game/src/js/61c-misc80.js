@@ -17,3 +17,6 @@ ACT.swap83do=function(d){const s=G,md=(s.models||[]).find(m=>m.id===+d.id);if(!m
 ACT.mkNew80=function(){mkNewSheet80(G);};
 {const m0=ACT.mk9;ACT.mk9=function(d){try{if(!sheet.hidden)closeSheet();}catch(e){errQuiet(e);}return m0.apply(this,arguments);};}
 ACT.cGo80=function(d){const s=G;if(cGo80(s,d.c,d.k)){try{BP_CACHE.clear();}catch(e){errQuiet(e);}save();rerender();flushToasts();}};
+
+// 8.5: у каждой карточки дел — свой список (несколько карточек на одном экране не путают кнопки)
+['tip','tipHide'].forEach(a=>{const f0=ACT[a];if(!f0)return;ACT[a]=function(d){const m=/^([a-z]+):(\d+)$/.exec(String(d&&d.k||''));if(!m||!TIPS80[m[1]])return f0.apply(this,arguments);const keep=TIPS;TIPS=TIPS80[m[1]];try{return f0.call(this,{...d,k:m[2]});}finally{if(TIPS===TIPS80[m[1]])TIPS=keep;}};});

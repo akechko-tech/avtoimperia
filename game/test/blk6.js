@@ -43,5 +43,14 @@ require('./harness.js')(`{
      cGo80(s,ab,'hold');CK(cHoldOn80(s,ab),'«Держать 59 %» включается');const k1=pmkOf(s,ab);s.last.mk[ab].sold=s.last.mk[ab].size*0.7;cHoldTick80(s);CK(pmkOf(s,ab)>k1,'доля 70 % — цена в стране поднимается');cGo80(s,ab,'hold');CK(!cHoldOn80(s,ab),'и выключается');}
    s.ui.mk9=ab;const all=(s.hold||[]).length,hh=holdingsHTML(s);CK(!all||!(s.hold||[]).filter(h=>h.c!==ab).some(h=>hh.includes(esc(h.nm||h.n||'@@'))),'купленные марки — только выбранной страны ('+all+' всего)');
    const sc=showsCard(s);CK(sc===''||/Последняя выставка|Выставки/.test(sc),'выставки: что дала последняя');}
+  // ================= 8.5. Помощник в каждом разделе =================
+  {const s=load('ford-1957-06');let air=false;try{air=airOn(s);}catch(e){}
+   if(air){s.air.last=s.air.last||{};s.air.last.load=1.3;s.air.capB=[];s.cash=5e7;const L=adviceList(s).filter(t=>t.air80);CK(L.length>0&&L.every(t=>t.btn&&t.run&&t.tab==='models'),'8.5: советы авиацеха — в «Делах» ('+L.length+')');
+     const n0=(s.air.capB||[]).length,h=airAdviceCard(s),m=/data-k="(air:[0-9]+)"/.exec(h);const T0=L.find(t=>/Ангары/.test(t.text));if(T0){const x=TIPS80.air.find(t=>/Ангары/.test(t.text));CK(!!(m&&x),'у карточки авиацеха — свой список кнопок');try{x.run();}catch(e){}}
+     CK(!T0||(s.air.capB||[]).length===n0+1,'кнопка «Ангары переполнены» заказывает ангар из карточки авиацеха');}
+   const per={};['models','market','race','log'].forEach(w=>{per[w]=adviceList(s).filter(t=>t.tab===w).length;});
+   const hm=advisorCard(s,'market');CK(per.market===0||(hm.match(/data-act="tip"/g)||[]).length===Math.min(3,adviceList(s).filter(t=>t.tab==='market'&&t.btn&&t.run).length),'наверху раздела — до трёх дел раздела ('+JSON.stringify(per)+')');
+   let hl='',hr='';try{hl=vLog();}catch(e){hl=String(e);}try{hr=vRace();}catch(e){hr=String(e);}CK(!per.log||/Дела раздела/.test(hl),'«Империя» — свои дела наверху');CK(!per.race||/Дела раздела/.test(hr),'«Гонки» — свои дела наверху');
+   const main=advisorCard(s);CK(/Дела и советы/.test(main),'«Дела» на «Заводе» — главные из всех разделов');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

@@ -89,6 +89,18 @@ with sync_playwright() as p:
     CK(pg.evaluate("c=>sheet.hidden&&G.ui.mk9===c&&!!document.querySelector('#subbar [data-c='+c+'].on')", c1), 'выбор новой страны открывает её: ' + str(c1))
     pg.screenshot(path=out + 'market_newc.png', full_page=True)
     CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (8.4): ' + '; '.join(errs[:2]))
+    # ---------- 8.5: дела наверху каждого раздела ----------
+    clicked = []
+    for name in ('ford-1957-06', 'honda-1971-04'):
+        load(pg, name)
+        for tb in ('models', 'market', 'race', 'log'):
+            pg.evaluate("t=>{G.ui=G.ui||{};G.ui.mk9=G.country;tab=t;render();}", tb); pg.wait_for_timeout(250)
+            k = pg.evaluate("t=>{const b=document.querySelector('#view [data-act=tip][data-k^=\"'+t+':\"]');return b?b.dataset.k:'';}", tb)
+            if k:
+                pg.evaluate("k=>{const b=document.querySelector('#view [data-act=tip][data-k=\"'+k+'\"]');b.click();}", k); pg.wait_for_timeout(250); clicked.append(name[:6] + '/' + k)
+                pg.evaluate("()=>{try{closeSheet();}catch(e){}for(let i=0;i<4;i++)try{closePaper();}catch(e){}}")
+    CK(len(clicked) >= 2, '8.5: дела разделов нажаты: ' + ', '.join(clicked))
+    CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (8.5): ' + '; '.join(errs[:2]))
     ctx.close(); b.close()
 print(('OK' if not bad else 'ОШИБКИ') + ': %d из %d' % (ok, ok + bad))
 sys.exit(1 if bad else 0)
