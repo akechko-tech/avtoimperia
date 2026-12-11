@@ -129,14 +129,16 @@ def minjust():
 
 
 def release_assets():
-    r = subprocess.run(['gh', 'release', 'view', 'music', '--json', 'assets'], capture_output=True, text=True)
+    r = subprocess.run(['gh', 'release', 'view', 'music', '--json', 'assets', '-R', os.environ.get('GH_REPO', 'akechko-tech/avtoimperia')], capture_output=True, text=True)
     return {a['name']: a['size'] for a in json.loads(r.stdout).get('assets', [])} if r.returncode == 0 else {}
 
 
 def upload(path):
-    r = subprocess.run(['gh', 'release', 'upload', 'music', path, '--clobber'], capture_output=True, text=True)
-    if r.returncode != 0: log('publish failed', os.path.basename(path), (r.stderr or '')[-200:])
-    return r.returncode == 0
+    for k in range(4):
+        r = subprocess.run(['gh', 'release', 'upload', 'music', path, '--clobber', '-R', os.environ.get('GH_REPO', 'akechko-tech/avtoimperia')], capture_output=True, text=True)
+        if r.returncode == 0: return True
+        log('publish retry', k + 1, os.path.basename(path), (r.stderr or '')[-160:]); time.sleep(30 * (k + 1))
+    return False
 
 
 def PUBLISHED():
@@ -229,12 +231,9 @@ def publish():
             pub[f] = have[f]
             continue
         # только свои новые имена (m80_*): чужие записи релиза не трогаем
-        r = subprocess.run(['gh', 'release', 'upload', 'music', p, '--clobber'], capture_output=True, text=True)
-        if r.returncode == 0:
+        if upload(p):
             pub[f] = os.path.getsize(p)
             log('published', f)
-        else:
-            log('publish failed', f, (r.stderr or '')[-200:])
         time.sleep(1.2)
     json.dump(pub, open(os.path.join(OUT, 'published.json'), 'w', encoding='utf-8'), indent=1)
     log('published total', len(pub), 'of', len(files))
