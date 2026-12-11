@@ -39,5 +39,8 @@ function modelSpec(md,prep,y,o){o=o||{};const p=parts(md),bid=bodyRoot(p.b.id),s
   const mo=style==='moto'?{me:p.e.id,mf:p.c.id,mt:p.g.id,mw:p.w.id,sd:o.country==='uk'?-1:1}:null;
   // 0.61 (ТЗ, раздел 8): доработка видна — свой закрытый кузов, заметно обтекаемее исторического (сопротивление ниже на 7 % и больше), рисуется обтекаемым
   let aero=0;try{const r0=p.b.own&&bid!==p.b.id?byId(BODIES,bid):null;if(r0&&style==='sedan'&&!prep&&r0.cd>0&&p.b.cd<=r0.cd*0.93)aero=1;}catch(_){errQuiet(_);}
-  const cc=o.country||'';const key=['m',style,color,acc||'',num,wheel,mech?1:0,bid+(aero?'a':''),hpB,strip,lux,y,drv,cc].join('|')+(mo?'|'+[mo.me,mo.mf,mo.mt,mo.mw,mo.sd].join(','):'');
-  return Object.assign({key,style,color,acc,y,wheel,mech,num,b:bid,hp:hpB,strip,lux,drv,cc,aero},mo||{});}
+  const cc=o.country||'',lg=!prep&&typeof legendLookOf==='function'?legendLookOf(md,p):'';/* 0.80, блок 12: облик легенды по паспорту (46l-legend-looks.js) */
+  // 0.80, блок 12 (ТЗ 4.7): стиль своей марки и видимые узлы (46j-work80.js: brandStyle80, visParts80)
+  const bs=!lg&&typeof brandStyle80==='function'?brandStyle80(md):'',vis=typeof visParts80==='function'?visParts80(p,hp):'';
+  const key=['m',style,color,acc||'',num,wheel,mech?1:0,bid+(aero?'a':''),hpB,strip,lux,y,drv,cc,lg,bs,vis].join('|')+(mo?'|'+[mo.me,mo.mf,mo.mt,mo.mw,mo.sd].join(','):'');
+  return Object.assign({key,style,color,acc,y,wheel,mech,num,b:bid,hp:hpB,strip,lux,drv,cc,aero,lg,bs,vis},mo||{});}

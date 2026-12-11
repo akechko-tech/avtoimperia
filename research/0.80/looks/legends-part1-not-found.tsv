@@ -1,0 +1,32 @@
+ford_t	front/rear: снимок не просмотрен
+ford_t	photo.view: не определён по описанию Commons (музей Toyota, 1909)
+ford_tt	photo: не искал
+ford_tt	len,hgt,trk,tyre: нет в Wikipedia
+ford_tt	front/rear/roof/paint: не проверено
+ford_a	hgt,trk,tyre: нет в Wikipedia
+ford_a	photo.view: не определён
+ford_a	front/rear/roof/paint: не проверено
+ford_v8	len,wid,hgt,trk,tyre: нет в Wikipedia
+ford_v8	photo.view: не определён
+ford_v8	front/rear/roof/paint: не проверено
+fd_mustang	photo: wk.files '1965 Ford Mustang' пусто; не искал глубже
+fd_mustang	trk,tyre,front/rear/roof/paint: не проверено
+fd_gt40	trk,tyre: нет
+fd_gt40	photo.view: не определён
+fd_gt40	front/rear/roof/paint: не проверено
+fd_fiesta	trk,tyre: нет
+fd_fiesta	photo.view: не определён
+fd_fiesta	front/rear/roof/paint: не проверено
+fd_taurus	photo: не найден (поиск «1987 Ford Taurus» дал только отчёты краш-тестов)
+fd_taurus	trk,tyre,front/rear/roof/paint: не проверено
+fd_explorer	trk,tyre: нет
+fd_explorer	front/rear/roof/paint: не проверено
+fd_focus	dims: не извлечены
+fd_focus	front/rear/roof/paint: не проверено
+olds_cd	tyre: нет
+olds_cd	paint: нет
+olds_cd	hex: нет
+benz_300sl	front/rear/roof/paint: не проверено
+benz_300sl	photo.view: не определён
+renault_4cv	photo: снимок 1946–48 не найден (кандидат 1953 — вне допуска)
+renault_4cv	front/rear/roof: не проверено

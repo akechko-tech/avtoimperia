@@ -1,0 +1,49 @@
+id	hero	src	name	y	kind	body	wiki	body_name	text
+fiat_600	agnelli	LEGENDS	600	1955	people	b34	Fiat 600	Малый седан, 4 места	Fiat 600 (1955): мотор сзади, четыре места — Италия пересаживается с мотороллера в машину.
+fiat_124	agnelli	LEGENDS	Fiat 124	1966	people	b70	Fiat 124	Компактный седан	Fiat 124 (1966): «автомобиль года»; по его лицензии в Тольятти начнут делать «Жигули».
+fiat_127	agnelli	LEGENDS	Fiat 127	1971	people	b72	Fiat 127	Хэтчбек	Fiat 127 (апрель 1971 года): восемьдесят процентов площади пола — людям и багажу; «автомобиль года» 1972-го.
+fiat_uno	agnelli	LEGENDS	Uno	1983	people	b72	Fiat Uno	Хэтчбек	Fiat Uno (1983): высокий кузов Джуджаро, роботы на сварке — девять миллионов машин.
+dur_10	durant	LEGENDS	Модель 10	1908	middle	b3	Buick Model 10	Фаэтон	Лёгкий быстрый «Бьюик» с верхними клапанами: в 1908 году Buick — первая марка Америки по продажам, и на её деньги Дюрант собрал General Motors.
+dur_490	durant	LEGENDS	Модель 490	1915	people	b3	Chevrolet Series 490	Фаэтон	«Шевроле» по цене «Модели T»: на прибыль Chevrolet Дюрант скупил акции и в 1916 году вернул себе General Motors.
+gm_stingray	durant	LEGENDS	Corvette Sting Ray	1963	sport	b35	Chevrolet Corvette (C2)	Спортивный родстер	Chevrolet Corvette Sting Ray (1963): независимая задняя подвеска и кузов из стеклопластика.
+gm_camaro	durant	LEGENDS	Camaro	1966	middle	b71	Chevrolet Camaro (first generation)	Купе «пони-кар»	Chevrolet Camaro (осень 1966 года): ответ General Motors на Mustang.
+rr_ghost	rolls	LEGENDS	Серебряный призрак	1907	lux	b11	Rolls-Royce Silver Ghost	Лимузин с шофёрским местом	40/50 л.с. Генри Ройса: в 1907 году прошёл 15 тысяч миль почти без остановок — «лучшая машина в мире».
+rr_phantom	rolls	LEGENDS	Фантом	1925	lux	b11	Rolls-Royce Phantom I	Лимузин с шофёрским местом	Наследник «Призрака»: верхние клапаны и тормоза на все четыре колеса — машина королей и махараджей.
+rr_shadow	rolls	LEGENDS	Silver Shadow	1965	lux	b33	Rolls-Royce Silver Shadow	Хардтоп — купе без средней стойки	Rolls-Royce Silver Shadow (1965): первый Rolls-Royce с несущим кузовом и дисковыми тормозами.
+frese_yak	frese	LEGENDS	Яковлев и Фрезе	1896	people	b1	x:ru-yakovlev-1896	Открытый двухместный	Первый русский автомобиль: одноцилиндровый мотор Евгения Яковлева на экипаже Фрезе. Летом 1896 года его показали на Всероссийской выставке в Нижнем Новгороде.
+amo_f15	ryabush	LEGENDS	Ф-15	1924	truck	b7	x:ru-amo-f15	Грузовик 1,5 т	АМО-Ф-15 — первый советский грузовик: полторы тонны, 35 сил, по образцу «Фиата 15 Тер», который АМО собирало ещё в 1917 году. 7 ноября 1924 года первые десять м
+lancia_alfa	r_lancia	LEGENDS	Альфа	1908	middle	b3	Lancia Alfa	Фаэтон	Первая Lancia (Турин, 1908): лёгкая и быстрая — 2,5 литра, 28 л.с., до 90 км/ч, когда соседи по классу едва делали 70. Лянча строил машины так же, как гонялся: 
+lancia_theta	r_lancia	LEGENDS	Тета	1913	lux	b11	Lancia Theta	Лимузин с шофёрским местом	Theta (1913) — первая европейская машина с полным электрооборудованием в стандарте: электростартер и электрические фары. Заводить рукояткой больше не нужно.
+lancia_lambda	r_lancia	LEGENDS	Лямбда	1922	middle	b3	Lancia Lambda	Фаэтон	Lambda (1922): несущий кузов вместо рамы и независимая передняя подвеска — низкая, лёгкая и устойчивая. Её изучали конструкторы всех марок мира.
+lancia_dilambda	r_lancia	LEGENDS	Дилямбда	1929	lux	b4	Lancia Dilambda	Закрытый седан	Dilambda (1929): V8 на четыре литра для богатых покупателей Европы и Америки — тихая, быстрая, с той же независимой подвеской.
+chev_six	r_chevrolet	LEGENDS	Классик Сикс	1912	lux	b3	Chevrolet Series C Classic Six	Фаэтон	Первая Chevrolet (1912): большой шестицилиндровый фаэтон Луи Шевроле — 65 миль в час и цена 2150 долларов.
+chev_490	r_chevrolet	LEGENDS	490	1915	people	b3	Chevrolet Series 490	Фаэтон	Модель «490» (1915): цена — 490 долларов, ровно как у «Модели T», но с электрическими фарами и стартером. Прямой вызов Форду.
+chev_six29	r_chevrolet	LEGENDS	Интернэшнл Сикс	1929	people	b9	Chevrolet International	Дешёвый закрытый «коуч»	«Шестёрка по цене четвёрки» (1929): шестицилиндровый мотор в народной машине — Chevrolet обходит Ford.
+rick_six	r_rickenbacker	LEGENDS	Шестёрка	1922	middle	b4	Rickenbacker (automobile)	Закрытый седан	Rickenbacker (1922): одна из первых американских машин с тормозами на все четыре колеса — «машина, достойная своего имени».
+rick_eight	r_rickenbacker	LEGENDS	Вертикальная восьмёрка	1925	lux	b4	Rickenbacker (automobile)	Закрытый седан	Vertical Eight Super Sport (1925): рядная «восьмёрка» с маховиками на обоих концах вала — мягкая и быстрая.
+mas_v4	r_maserati	LEGENDS	V4	1929	sport	b1	Maserati V4	Открытый двухместный	V4 (1929): два «восьмёрочных» мотора рядом — шестнадцать цилиндров. Бачонин Борцаккини проехал на ней 10 км со скоростью 246 км/ч — мировой рекорд.
+pk_120	packard	LEGENDS	Сто двадцатый	1935	middle	b4	Packard One-Twenty	Закрытый седан	Packard One-Twenty (1935): рядная «восьмёрка» и имя марки люкса — за тысячу долларов. Продажи Packard в депрессию растут в разы.
+pk_clipper	packard	LEGENDS	Клиппер	1941	lux	b30	Packard Clipper	Обтекаемый седан	Packard Clipper (1941): обтекаемый кузов, крылья заодно с боками — так будут выглядеть машины после войны.
+cad_v16	leland	LEGENDS	V-16	1930	lux	b11	Cadillac V-16	Лимузин с шофёрским местом	Cadillac V-16 (1930): шестнадцать цилиндров Оуэна Накера — тише часов и сильнее всех. Машина президентов и кинозвёзд.
+cad_dv	leland	LEGENDS	Купе де Вилль	1949	lux	b33	Cadillac Coupe de Ville	Хардтоп — купе без средней стойки	Cadillac Coupe de Ville (1949): новый V8 с верхними клапанами, «Гидраматик» и кузов-хардтоп без средней стойки.
+cad_eldo	leland	LEGENDS	Eldorado	1968	lux	b33	Cadillac Eldorado	Хардтоп — купе без средней стойки	Cadillac Eldorado конца шестидесятых: огромное купе с передним приводом и мотором в семь с лишним литров.
+dg_30	dodge	LEGENDS	Модель 30	1914	middle	b3	Dodge Brothers	Фаэтон	Dodge Model 30 (1914): кузов из стали вместо дерева, электрика на двенадцать вольт. Прочнее любой машины своей цены.
+dg_pw	dodge	LEGENDS	Пауэр Вэгон	1946	truck	b7	Dodge Power Wagon	Грузовик 1,5 т	Dodge Power Wagon (1946): армейский полноприводный грузовик с лебёдкой — для ферм, лесов и стройки.
+dg_viper	dodge	LEGENDS	Viper	1992	sport	b80	Dodge Viper	Лёгкий родстер	Dodge Viper (1992): огромный мотор, два места и ничего лишнего — ни боковых стёкол, ни ручек снаружи.
+ns_600	nash	LEGENDS	Нэш 600	1941	middle	b4	Nash 600	Закрытый седан	Nash 600 (1941): первая массовая американская машина с несущим кузовом, шестьсот миль на одном баке.
+ns_rambler	nash	LEGENDS	Рамблер	1950	people	b34	Nash Rambler	Малый седан, 4 места	Nash Rambler (1950): небольшая богато оснащённая машина. К концу пятидесятых «Рамблер» — третья марка Америки.
+ns_cherokee	nash	LEGENDS	Cherokee	1984	middle	b77	Jeep Cherokee (XJ)	Комфортабельный вездеход	Jeep Cherokee (1984): компактный вездеход с несущим кузовом — на двадцать лет вперёд.
+ch_six	chrysler	LEGENDS	Шесть	1924	middle	b4	Chrysler	Закрытый седан	Chrysler Six (1924): высокое сжатие и гидравлические тормоза на всех колёсах — тридцать с лишним тысяч машин в первый год.
+ch_airflow	chrysler	LEGENDS	Эйрфлоу	1934	middle	b30	Chrysler Airflow	Обтекаемый седан	Chrysler Airflow (1934): обтекаемый кузов из аэродинамической трубы, пассажиры между осями. Ездить мягче всех, но публика к ней не готова.
+ch_minivan	chrysler	LEGENDS	Voyager	1983	middle	b76	Chrysler minivans (S)	Минивэн	Dodge Caravan и Plymouth Voyager (ноябрь 1983 года): минивэн, который спас Chrysler.
+op_laub	opel	LEGENDS	Лягушка	1924	people	b1	Opel 4 PS	Открытый двухместный	Opel 4/12 PS «Лаубфрош» (1924): первая германская машина с конвейера.
+op_olympia	opel	LEGENDS	Олимпия	1935	people	b4	Opel Olympia	Закрытый седан	Opel Olympia (1935): первая германская серийная машина с несущим кузовом — легче и дешевле в стали.
+op_kadett	opel	LEGENDS	Kadett	1962	people	b70	Opel Kadett A	Компактный седан	Opel Kadett (1962): простой и просторный соперник «Жука» с завода в Бохуме.
+hr_8	horch	LEGENDS	Восьмёрка	1927	lux	b11	Horch 8	Лимузин с шофёрским местом	Horch 8 (1927): первая германская рядная «восьмёрка» — машина для фабрикантов и генералов.
+hr_853	horch	LEGENDS	853	1935	lux	b10	Horch 853	Родстер	Horch 853 (1935): длинный капот, независимая подвеска — один из самых красивых кабриолетов тридцатых.
+au_quattro	horch	LEGENDS	quattro	1980	sport	b71	Audi Quattro	Купе «пони-кар»	Audi quattro (Женева, 1980): постоянный полный привод и турбина — раллийный мир перевернулся.
+au_100	horch	LEGENDS	Audi 100	1982	middle	b78	Audi 100 (C3)	Обтекаемый седан	Audi 100 (1982): самый обтекаемый серийный седан своего времени.
+au_seven	austin	LEGENDS	Семёрка	1922	people	b1	Austin 7	Открытый двухместный	Austin Seven (1922): маленькая машина, которая посадила за руль всю Британию и стала первым автомобилем BMW.
+au_a40	austin	LEGENDS	A40 Девон	1947	people	b34	Austin A40 Devon	Малый седан, 4 места	Austin A40 Devon (1947): послевоенная машина на вывоз — её продавали в Америке и по всему Содружеству.
+au_mini	austin	LEGENDS	Mini Cooper	1962	people	b34	Mini	Малый седан, 4 места	Mini Cooper (1961): три метра длины, диски спереди — и три победы в ралли Монте-Карло.
+al_rl	merosi	LEGENDS	RL	1922	sport	b10	Alfa Romeo RL	Родстер	Alfa Romeo RL (1922): первая большая машина Мерози. На ней Уго Сивокки выиграл «Тарга Флорио» 1923 года — с четырёхлистником на капоте.

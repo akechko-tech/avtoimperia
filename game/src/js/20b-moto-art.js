@@ -3,6 +3,7 @@
    оппозитный, двухтактный), передача (ремень, цепь, кардан), бак по эпохе и коляска (плетёная, с кузовом, двухместная).
    3D-мотоциклы для гонок — в 0.33; здесь — рисунок в карточке модели, конструкторе и на рынке. */
 function motoSVG(md,opt={}){
+  if(typeof motoSVG80==='function'){const r80=motoSVG80(md,opt);if(r80)return r80;}   // 0.80, блок 12: мотороллер и мопед — свой рисунок (20f-art80.js)
   const e=byId(ENGINES,md.e)||ENGINES.find(x=>x.moto),c=byId(CHASSIS,md.c)||CHASSIS.find(x=>x.moto),g=byId(GEARBOX,md.g)||{id:'mt1'},b=byId(BODIES,md.b)||{id:'mb0',seats:1},w=byId(TYRES,md.w)||{id:'mw1'};
   const paint=md.paint||'#7a2d22',dark='#17181c',metal='#b9bcc2',brass='#c9a24a',rub='#141414';
   const fid=c.id,eid=e.id,late=['mf5','mf6'].includes(fid),cradle=['mf4','mf6'].includes(fid),sprung=!['mf1','mf2'].includes(fid),fender=sprung;
