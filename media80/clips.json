@@ -628,5 +628,61 @@
   "page": "https://commons.wikimedia.org/wiki/File:Vesta_Tilley_song_01.mp3",
   "d": 142.2,
   "size": 1173847
+ },
+ "m80_uk_naughty": {
+  "key": "[\"File:Hold your hand out, naughty boy.mp3\", 0, 240, 1, 0, \"v3\"]",
+  "title": "File:Hold your hand out, naughty boy.mp3",
+  "page": "https://commons.wikimedia.org/wiki/File:Hold_your_hand_out,_naughty_boy.mp3",
+  "d": 240,
+  "size": 1975694
+ },
+ "m80_uk_hello": {
+  "key": "[\"File:Hello! Hello! Who's Your Lady Friend? - Stanley Kirkby.flac\", 0, 177, 1, 0, \"v3\"]",
+  "title": "File:Hello! Hello! Who's Your Lady Friend? - Stanley Kirkby.flac",
+  "page": "https://commons.wikimedia.org/wiki/File:Hello!_Hello!_Who%27s_Your_Lady_Friend%3F_-_Stanley_Kirkby.flac",
+  "d": 176.9,
+  "size": 1457631
+ },
+ "m80_ru_yablochko": {
+  "key": "[\"File:Yablochko Mikhail Vavitch 1923.ogg\", 0, 164, 1, 0, \"v3\"]",
+  "title": "File:Yablochko Mikhail Vavitch 1923.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yablochko_Mikhail_Vavitch_1923.ogg",
+  "d": 163.9,
+  "size": 1350406
+ },
+ "m80_ru_sopki_bragin": {
+  "key": "[\"File:Alexander Bragin - On the Hills of Manchuria - 1911.ogg\", 0, 149, 1, 0, \"v3\"]",
+  "title": "File:Alexander Bragin - On the Hills of Manchuria - 1911.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alexander_Bragin_-_On_the_Hills_of_Manchuria_-_1911.ogg",
+  "d": 148.9,
+  "size": 1228608
+ },
+ "m80_ru_kolokolchiki": {
+  "key": "[\"File:Steinberg Kolokolciki-Bubenciki Dulkevitch (1914).ogg\", 0, 190, 1, 0, \"v3\"]",
+  "title": "File:Steinberg Kolokolciki-Bubenciki Dulkevitch (1914).ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Steinberg_Kolokolciki-Bubenciki_Dulkevitch_(1914).ogg",
+  "d": 189.0,
+  "size": 1553137
+ },
+ "m80_se_rolf1": {
+  "key": "[\"File:Ett bra medel mot kalla f\\u00f6tter - SMV - 78F 0569A.wav\", 0, 128, 1, 0, \"v3\"]",
+  "title": "File:Ett bra medel mot kalla fötter - SMV - 78F 0569A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Ett_bra_medel_mot_kalla_f%C3%B6tter_-_SMV_-_78F_0569A.wav",
+  "d": 128,
+  "size": 1054423
+ },
+ "m80_se_ankar": {
+  "key": "[\"File:Ankarvalsen - SMV - 78F 1683A.wav\", 0, 191, 1, 0, \"v3\"]",
+  "title": "File:Ankarvalsen - SMV - 78F 1683A.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Ankarvalsen_-_SMV_-_78F_1683A.wav",
+  "d": 190.7,
+  "size": 1571562
+ },
+ "m80_jp_hakone": {
+  "key": "[\"File:Hakonehachiri - japanese song.ogg\", 0, 142, 0, 0, \"v3\"]",
+  "title": "File:Hakonehachiri - japanese song.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hakonehachiri_-_japanese_song.ogg",
+  "d": 141.1,
+  "size": 1725684
  }
 }
