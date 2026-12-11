@@ -1,0 +1,122 @@
+{
+ "hero": "polyakov",
+ "y": 1966,
+ "m": 7,
+ "country": "ru",
+ "parts": {
+  "situation": [
+   {
+    "say": "СССР, август 1966 года. Вся страна делает около 150 000 легковых в год: «Волга», «Москвич», «Запорожец».",
+    "src": [
+     "https://www.vedomosti.ru/auto/galleries/2026/07/20/1214887-istoriya-avtovaza-skvoz-desyatiletiya"
+    ],
+    "img": "wiki:GAZ-21",
+    "img_what": "ГАЗ-21 «Волга» (современный снимок)"
+   },
+   {
+    "say": "20 июля ЦК и Совмин приняли постановление № 558: строить завод в Тольятти.",
+    "src": [
+     "https://vazbook.libavtograd.ru/vaz-hronika"
+    ],
+    "img": null
+   },
+   {
+    "say": "Площадка выбрана из 54 вариантов; проект стоит около 900 млн долларов.",
+    "src": [
+     "https://www.lada.ru/press-releases/122417",
+     "https://www.vedomosti.ru/auto/galleries/2026/07/20/1214887-istoriya-avtovaza-skvoz-desyatiletiya"
+    ],
+    "img": null
+   }
+  ],
+  "who": [
+   {
+    "say": "15 августа подписано соглашение с Fiat: проект завода, конструкция, оснащение, обучение.",
+    "src": [
+     "https://vazbook.libavtograd.ru/vaz-hronika"
+    ],
+    "img": "wiki:Gianni Agnelli",
+    "img_what": "Джанни Аньелли"
+   },
+   {
+    "say": "Директор завода — Виктор Поляков (1966–1975).",
+    "src": [
+     "https://www.catalog-vaz.ru/istoriya-zavoda"
+    ],
+    "img": null
+   },
+   {
+    "say": "Модель — на базе Fiat 124: более 800 изменений для русских дорог.",
+    "src": [
+     "https://tsrmedia.ru/spec/komp-stati_1774.html"
+    ],
+    "img": "wiki:Fiat 124",
+    "img_what": "Fiat 124",
+    "img_year": 1966
+   }
+  ],
+  "challenge": [
+   {
+    "say": "Завод на 660 тысяч легковых в год (в постановлении — 600): строить надо быстро.",
+    "src": [
+     "https://vazbook.libavtograd.ru/vaz-hronika"
+    ],
+    "img": null
+   },
+   {
+    "say": "Оборудование и технологии идут из-за границы; проект — около 900 млн долларов.",
+    "src": [
+     "https://www.vedomosti.ru/auto/galleries/2026/07/20/1214887-istoriya-avtovaza-skvoz-desyatiletiya"
+    ],
+    "img": null
+   }
+  ],
+  "paths": [
+   {
+    "t": "Лицензия Fiat",
+    "say": "Fiat 124 и завод по договору: проверенная модель, но зависимость от поставок.",
+    "src": [
+     "https://vazbook.libavtograd.ru/vaz-hronika",
+     "https://tsrmedia.ru/spec/komp-stati_1774.html"
+    ],
+    "img": null,
+    "hist": true
+   },
+   {
+    "t": "Свой проект",
+    "say": "Строить на советской модели: независимо, но дольше и без опыта большого потока.",
+    "src": [
+     "https://www.vedomosti.ru/auto/galleries/2026/07/20/1214887-istoriya-avtovaza-skvoz-desyatiletiya"
+    ],
+    "img": null,
+    "alt": true
+   },
+   {
+    "t": "Шире линейка",
+    "say": "ВАЗ-2102 универсал и ВАЗ-2103: выбор шире, но запуск сложнее.",
+    "src": [
+     "https://tsrmedia.ru/spec/komp-stati_1774.html"
+    ],
+    "img": null,
+    "alt": true
+   }
+  ],
+  "ambition": {
+   "say": "Цель — завод на 660 тысяч машин: первые «Жигули» в 1970 году, миллионный — к декабрю 1973 года.",
+   "src": [
+    "https://vazbook.libavtograd.ru/vaz-hronika"
+   ],
+   "img": null
+  }
+ },
+ "not_found": [
+  [
+   "касса в рублях и штат на 1966",
+   "passport 13-vaz.json (не найдены)"
+  ],
+  [
+   "свой клип героя",
+   "герой Поляков (блок 13) стартует в день сценария «Фиат на Волге» — клип общий со сценарием"
+  ]
+ ]
+}
