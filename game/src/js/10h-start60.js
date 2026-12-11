@@ -117,8 +117,11 @@ function heroNextCheck(s){const HS=!START1895&&HERO_START[s.pioneer];if(!HS||!HS
     const m={id:s.nextId++,name:N.name,e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t,w:d.w,eq:d.eq||[],paint:PAINTS[s.models.length%PAINTS.length].id,price:0,plan:'auto',status:'prod',devLeft:0,launched:mi(s),
       stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,vol:0};
     if(f)String(N.same||'').split('').forEach(q=>{if(f[q]){const T=Object.assign({},m,{[q]:f[q]});try{if(carStats(T,0,s.y))m[q]=f[q];}catch(_){errQuiet(_);}}});
+    // 0.80 (8.19, п. 6): узлы, известные по истории (N.d), — поверх подбора: LV Serie 1 получал мотор «Якоба» на раму, рассчитанную на 30 сил, и считался «ломучим»
+    if(N.d){for(const q in N.d){const T=Object.assign({},m,{[q]:N.d[q]});try{if(carStats(T,0,s.y))m[q]=N.d[q];}catch(_){errQuiet(_);}}try{m.eq=eqAuto(m,segOf(m),s);}catch(_){errQuiet(_);}}
+    if(N.leg&&f&&f.legend){m.legend=f.legend;if(f.paint)m.paint=f.paint;}   // вариант той же машины-легенды (PV4 — «Якоб» с закрытым кузовом)
     m.price=Math.round(refPrice(m,s)/10)*10;s.models.push(m);addLog(N.text,'hist');
-    pushEvent({own:1,kicker:cityOf(s),title:`«${N.name}»: вторая машина «${s.company}»`,deck:MONTHS_N[s.m][0].toUpperCase()+MONTHS_N[s.m].slice(1)+' '+s.y,text:N.text});}catch(e){console.warn('hero next',e);}});}
+    pushEvent({own:1,kicker:cityOf(s),title:`«${N.name}»: ${k?'новая':'вторая'} машина «${s.company}»`,deck:MONTHS_N[s.m][0].toUpperCase()+MONTHS_N[s.m].slice(1)+' '+s.y,text:N.text});}catch(e){console.warn('hero next',e);}});}
 // сводка первого дня для героя, который входит в игру не в 1895 году: что уже есть в мире
 function startBrief(s){const c=s.country,y=s.y,L=(COMPS[c]||[]).map(cp=>({n:compName(cp,s),v:compVol(cp,s),pk:pkIs(cp,s)})).filter(o=>o.v>0&&!o.pk).sort((a,b)=>b.v-a.v).slice(0,3);
   const mk=Math.round(mktAt?mktAt(MKT[c],yf(s)):0),big=L.length?L.map(o=>`${o.n} (${fmtN(Math.round(o.v))})`).join(', '):'',fl=Math.round((s.fleet&&s.fleet[c])||0);
