@@ -69,3 +69,6 @@ ACT.fnTake80=function(d){const s=G;if(patNodeTake(s,d.id,d.v)){closeSheet();save
 
 // 4.12: своя авиакомпания (30u-airline80.js)
 ACT.al80=function(d){const s=G,A=s.al80;let ok=false;if(d.v==='new')ok=alCreate80(s,+d.n);else if(d.v==='buy')ok=alBuy80(s);else if(d.v==='pay'&&A){A.pay=+d.n;ok=true;}else if(d.v==='add'&&A){const n=+d.n;if(!noPay(s,n)){s.cash-=n;A.cap+=n;ok=true;}}if(ok){save();rerender();flushToasts();}else toast('Не хватает денег');};
+
+// 8.42: заём и биржа своей страны (13e2-fin80.js)
+ACT.lot80=function(d){const s=G;let ok=false;if(d.v==='buy')ok=lotBuy80(s,+d.n);else if(d.v==='sell')ok=lotSellAll80(s);else if(d.v==='sbuy')ok=lsBuy80(s,+d.n);else if(d.v==='ssell')ok=lsSell80(s);if(ok){save();rerender();}else toast('Сейчас нельзя');};

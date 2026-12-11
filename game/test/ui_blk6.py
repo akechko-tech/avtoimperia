@@ -187,6 +187,13 @@ with sync_playwright() as p:
     CK('автор — Алексей Кечко' in pg.evaluate("()=>sb.textContent") and '1895–' in pg.evaluate("()=>sb.textContent"), '«Об игре»: автор первой строкой, 12 стран и годы до 2000')
     pg.evaluate("()=>closeSheet()")
     CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (8.45): ' + '; '.join(errs[:2]))
+    # ---------- 8.42: деньги страны во «Вложениях» ----------
+    load(pg, 'tata-1961-05')
+    pg.evaluate("()=>{setOpen('inv',true);setOpen('finall80',true);tab='fin';render();}"); pg.wait_for_timeout(400)
+    tx = pg.evaluate("()=>document.getElementById('view').textContent")
+    CK('Заём Индия' in tx and 'Валютный контроль' in tx, '8.42: заём Индии и валютный контроль во «Вложениях»')
+    pg.evaluate("()=>{const e=document.querySelector('[data-act=lot80]');if(e)e.scrollIntoView();}"); pg.screenshot(path=out + 'fin_in.png')
+    CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (8.42): ' + '; '.join(errs[:2]))
     ctx.close(); b.close()
 print(('OK' if not bad else 'ОШИБКИ') + ': %d из %d' % (ok, ok + bad))
 sys.exit(1 if bad else 0)

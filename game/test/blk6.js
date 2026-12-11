@@ -121,5 +121,12 @@ require('./harness.js')(`{
   // ================= 4.12. Своя авиакомпания =================
   {const s=load('ford-1957-06');delete s.al80;CK(/Основать/.test(alCardHTML80(s))&&/Pan American/.test(alCardHTML80(s)),'4.12: авиакомпания — основать или купить «Pan American»');
    const c0=s.cash;CK(alBuy80(s)&&s.al80&&s.cash<c0,'купить');s.al80.pay=1;const c1=s.cash;alTick80(s);CK(s.al80.pr!==0,'работает сама: прибыль месяца '+s.al80.pr);CK(/капитал/.test(vFin80()),'в «Финансах», во вложениях');}
+  // ================= 8.42. Деньги страны =================
+  {CK(Math.abs(fx80('in',1956)-4.76)<0.01&&Math.abs(fx80('in',1966.6)-7.5)<0.01&&fx80('in',1990)>15,'8.42: рупия ступенями — 4,76 до июня 1966, 7,50 после; 1990 — '+fx80('in',1990).toFixed(1));
+   const y56=yld80('in',1956);CK(y56>0.03&&y56<0.045,'купон займа Индии 1956 года — около 4 %: '+(y56*100).toFixed(2)+' %');CK(yld80('in',1990)>0.1,'в 1990 — больше 10 %');
+   CK(!!ctrl80('in',1956)&&!ctrl80('in',2000.5),'валютный контроль в Индии — FERA до 1999');CK(stk80('in',1990)>500,'Бомбейская биржа — индекс Sensex');
+   const s=load('tata-1961-05');s.cash=1e6;CK(lotBuy80(s,100000)&&s.inv.l80.length===1,'заём страны куплен партией');const v0=bondValue(s);s.y=1966;s.m=6;const v1=bondValue(s);CK(v1<v0*0.7,'июнь 1966 — цена займа в долларах падает: '+Math.round(v0)+' → '+Math.round(v1));
+   s.y=1961;s.m=4;CK(invBuy(s,'us',1000)===false,'облигации США при валютном контроле не купить');CK(/Заём Индия/.test(invHTML(s))||/Заём/.test(invHTML(s)),'строка займа во «Вложениях»');
+   CK(Math.abs(loanRate(s)-0.06)<0.03,'ссуда — по ставкам Индии: '+(loanRate(s)*100).toFixed(1)+' %');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);
