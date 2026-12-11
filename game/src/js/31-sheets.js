@@ -126,7 +126,7 @@ function renderDesigner(){
   const classNote=(carOk?'':lineEmptyCard(s,'car'))+(motoOk||!motoVis(s)?'':lineEmptyCard(s,'moto'));
   // 0.51: шаг 3 воронки — вид уже выбран; рядом только соседи по группе (класс легковой, одиночка или коляска), остальное — «Изменить»
   const kgrp=kindGroup(kind),sib=kgrp==='car'&&kind!=='taxi'?[['people','t0'],['middle','t1'],['lux','t2']].concat(unlockedP(TRIMS,s).some(x=>x.id==='t3')?[['sport','t3']]:[]).map(([g2,t])=>`<button class="chip ${d.t===t?'on':''}" data-act="dclass" data-v="${g2}">${SEG[g2].name}<small>${money(prefP(g2,s.country,s))}</small></button>`).join('')
-    :kgrp==='moto'?MOTOSEG.map(g2=>`<button class="chip ${kind===g2?'on':''}" data-act="dclass" data-v="${g2}">🏍 ${g2==='moto'?'Мотоцикл':'С коляской'}<small>${money(prefP(g2,s.country,s))}</small></button>`).join(''):'';
+    :kgrp==='moto'?MOTOSEG.map(g2=>`<button class="chip ${kind===g2?'on':''}" data-act="dclass" data-v="${g2}">${g2==='scooter'?'🛵':g2==='moped'?'🚲':'🏍'} ${SEG[g2].name}<small>${money(prefP(g2,s.country,s))}</small></button>`).join(''):'';
   openSheet(`<div class="row"><h2>${mo?'Новый мотоцикл':'Новая модель'}</h2>${X}</div>
     <div class="carbox">${carArt(md,{anim:true})}</div>
     <div class="row" style="margin-top:8px"><span class="pill warn">${esc(KIND_NAME[kind])}</span><div class="btns">${PAINTS.map(c=>`<button class="swatch ${d.paint===c.id?'on':''}" style="background:${c.id}" data-act="pick" data-k="paint" data-v="${c.id}" aria-label="${c.name}"></button>`).join('')}</div></div>

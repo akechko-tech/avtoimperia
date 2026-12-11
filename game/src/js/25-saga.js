@@ -95,7 +95,7 @@ function sagaFxText(fx,s){const L=[];if(!fx)return '';
     if(k==='race'){L.push(`скорость в гонках +${Math.round(v*100)}% на ${sagaMonths(mo)}`);return;}
     const pc=Math.round((v-1)*100);if(!pc)return;const good=pc*d[1]>0;
     L.push(k==='devTime'||k==='airDev'?`разработка ${pc<0?'быстрее':'медленнее'} на ${Math.abs(pc)}% (${sagaMonths(mo)})`:k==='airEng'||k==='airTech'||k==='airCost'?`${d[0].toLowerCase()} ${pc<0?'дешевле':'дороже'} на ${Math.abs(pc)}% (${sagaMonths(mo)})`:`${d[0].toLowerCase()} ${pc>0?'+':'−'}${Math.abs(pc)}% (${sagaMonths(mo)})`);});
-  Object.entries(fx.seg||{}).forEach(([g,[v,mo]])=>{const pc=Math.round((v-1)*100);if(pc&&SEG[g])L.push(`${g==='moto'?'спрос на мотоциклы':g==='moside'?'спрос на мотоциклы с коляской':'спрос: '+SEG[g].name.toLowerCase()+' класс'} ${pc>0?'+':'−'}${Math.abs(pc)}% (${sagaMonths(mo)})`);});
+  Object.entries(fx.seg||{}).forEach(([g,[v,mo]])=>{const pc=Math.round((v-1)*100);if(pc&&SEG[g])L.push(`${g==='moto'?'спрос на мотоциклы':g==='moside'?'спрос на мотоциклы с коляской':g==='scooter'?'спрос на мотороллеры':g==='moped'?'спрос на мопеды':'спрос: '+SEG[g].name.toLowerCase()+' класс'} ${pc>0?'+':'−'}${Math.abs(pc)}% (${sagaMonths(mo)})`);});
   if(fx.mood)L.push(`настроение пилотов ${fx.mood>0?'+':'−'}${Math.abs(fx.mood)}`);
   if(fx.afame)L.push(`слава авиатора ${fx.afame>0?'+':'−'}${Math.abs(fx.afame)}`);
   if(fx.abroad)L.push('сборка за границей: Версаль не остановит авиацех');

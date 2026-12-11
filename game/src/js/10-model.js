@@ -217,7 +217,7 @@ const CHAR_W={people:{perf:0.08,rel:0.22,comf:0.06,ease:0.12,safe:0.05,econ:0.32
   sport:{perf:0.5,rel:0.1,comf:0.03,ease:0.12,safe:0.2,econ:0,cap:0.05},
   truck:{perf:0.12,rel:0.38,comf:0,ease:0.06,safe:0.06,econ:0.38,cap:0},
   // 0.32: мотоцикл — скорость, надёжность, цена владения; с коляской — надёжность, места, работа в непогоду
-  moto:CHAR_W_MOTO.moto,moside:CHAR_W_MOTO.moside};
+  moto:CHAR_W_MOTO.moto,moside:CHAR_W_MOTO.moside,scooter:CHAR_W_MOTO.scooter,moped:CHAR_W_MOTO.moped};
 // 0.51: что ценит покупатель каждого нового вида техники (ТЗ 0.51, тема 3: «у каждого вида свой покупатель»)
 Object.assign(CHAR_W,{bus:{perf:0.08,rel:0.34,comf:0.06,ease:0.06,safe:0.1,econ:0.26,cap:0.1},coach:{perf:0.18,rel:0.26,comf:0.24,ease:0.04,safe:0.12,econ:0.12,cap:0.04},
   school:{perf:0.04,rel:0.3,comf:0.04,ease:0.06,safe:0.22,econ:0.24,cap:0.1},fire:{perf:0.38,rel:0.4,comf:0,ease:0.08,safe:0.12,econ:0.02,cap:0},
@@ -275,7 +275,8 @@ function rivalRef(md,y){const kind=rivalKind(md),r=rivalCar(kind,y),b=byId(BODIE
    следующая потеря стоит втрое дороже (циклокары 1913–1914 годов с 8–10 силами продавались два сезона). Итог — взвешенная сумма
    полезностей по весам класса (CHAR_W), S — её экспонента: у нормы S = 1, как и было, поэтому мир без игрока не меняется. */
 const CHAR_SAT_DEF={perf:1.5,rel:1.6,comf:1.6,ease:1.5,safe:1.5,econ:1.5,cap:1.3};
-const CHAR_SAT={people:{perf:1.35,comf:1.4},lux:{perf:1.7,rel:1.8,comf:2,econ:1.2},sport:{perf:2.5,safe:1.8,comf:1.3,econ:1.2},truck:{perf:1.3,comf:1.2,econ:1.6},moto:{perf:1.8},moside:{perf:1.4}};
+const CHAR_SAT={people:{perf:1.35,comf:1.4},lux:{perf:1.7,rel:1.8,comf:2,econ:1.2},sport:{perf:2.5,safe:1.8,comf:1.3,econ:1.2},truck:{perf:1.3,comf:1.2,econ:1.6},moto:{perf:1.8},moside:{perf:1.4},
+  scooter:{perf:1.25,comf:1.8},moped:{perf:1.15,econ:2}};   // 0.80: мотороллеру сверх нормы мощность почти не нужна, зато удобство ценят долго; мопед берут за расход — его потолок выше
 const CHAR_THR_DEF={perf:0.6,rel:0.6,comf:0.5,ease:0.5,safe:0.6,econ:0.5,cap:0.5};
 const CHAR_THR={lux:{comf:0.7,rel:0.7},sport:{perf:0.75},truck:{perf:0.7,rel:0.7}};
 // 0.51: новые виды. Пожарной и военной машине нельзя быть слабой и ненадёжной; школьному автобусу — плохо тормозить; автобусу и
@@ -323,17 +324,17 @@ function partFit(md,k,x,s){try{const t={...md,[k]:x.id},mo=isMoto(md);
     if(partDominated(k,x,s,mo))return 'old';
     const z=classCompare(t,s,s.country).zone[FIT_TRAIT[k]];return z==='low'?'low':z==='sat'?'sat':'';}catch(_){return '';}}
 // Качество для рынка: доля лучшей машины эпохи (у соперников класса — QG)
-function mq(md,s,c){return Math.max(0.05,QG[segOf(md)]*classScore(md,s,c));}
+function mq(md,s,c,g){return Math.max(0.05,QG[g||segOf(md)]*classScore(md,s,c));}
 function modelR(md,s){return classScore(md,s);}
 // Грузоподъёмность: фургон стоит дешевле грузовика, трёхтонка — дороже
 function payK(md){const b=byId(BODIES,md.b);return b.truck?(b.pk||Math.pow((b.pay||1.5)/1.5,0.6)):1;}/* 0.51: pk — типичная цена нового вида против полуторатонки */
-const KIND_TRIM={people:'t0',middle:'t1',lux:'t2',sport:'t3',van:'t0',truck:'t0',moto:'t0',moside:'t0'};
+const KIND_TRIM={people:'t0',middle:'t1',lux:'t2',sport:'t3',van:'t0',truck:'t0',moto:'t0',moside:'t0',scooter:'t0',moped:'t0'};
 for(const k in KIND_NEW)KIND_TRIM[k]='t0';
-const KIND_NAME={people:'Народная',middle:'Средний класс',lux:'Люкс',sport:'Спортивная',van:'Фургон',truck:'Грузовик',moto:'Мотоцикл',moside:'Мотоцикл с коляской'};
+const KIND_NAME={people:'Народная',middle:'Средний класс',lux:'Люкс',sport:'Спортивная',van:'Фургон',truck:'Грузовик',moto:'Мотоцикл',moside:'Мотоцикл с коляской',scooter:'Мотороллер',moped:'Мопед'};
 for(const k in KIND_NEW)KIND_NAME[k]=KIND_NEW[k].n;
 // вид → класс рынка: всё «не легковое» покупают как технику для дела (рынок работ, 105-market.js)
 function kindSeg(kind){return kind==='van'||kind==='truck'||kindIsNew(kind)?'truck':kind;}
-function kindBodyOk(kind,b){if(kind==='moto')return !!b.moto&&(b.seats||1)<=1;if(kind==='moside')return !!b.moto&&(b.seats||1)>1;if(b.moto)return false;
+function kindBodyOk(kind,b){if(isMotoSeg(kind))return !!b.moto&&motoBodyKind80(b)===kind;if(b.moto)return false;   // 0.80: кузов мотороллера — только в класс «Мотороллер», мопеда — в «Мопед»
   if(kindIsNew(kind))return bodyKind(b)===kind;
   return kind==='van'?bodyKind(b)==='van':kind==='truck'?!!b.truck&&bodyKind(b)==='truck':kind==='sport'?bodyOpen(b.id):!b.truck;}
 // Конструкция соперника класса — отправная точка для новой модели
@@ -389,7 +390,7 @@ function autoDesign(kind,s,base,opt){if(!(opt&&opt.cap))return autoDesignRun(kin
 function autoDesignRun(kind,s,base,R,flt){   // 0.77: flt(k,x) — какие детали подбору разрешены (10n-origin77.js)
   const vol=Math.max(20,(s.last&&s.last.made)||20);
   let md={...(base||rivalDesign(kind,s.y)),t:KIND_TRIM[kind],id:-1,made:0,vol,launched:mi(s),status:'prod',price:0};
-  const mo=kind==='moto'||kind==='moside';
+  const mo=isMotoSeg(kind);
   const ok=(k,x)=>k!=='b'||kindBodyOk(kind,x),avail=(k,id)=>partsFor(k,s,mo,md).some(x=>x.id===id);
   // кузов должен подходить классу и уже продаваться (грузовик до 1910 года — только прототип КБ)
   if(!ok('b',byId(BODIES,md.b))||!avail('b',md.b)){const b=unlockedP(BODIES,s,mo).find(x=>kindBodyOk(kind,x));if(b)md.b=b.id;else if(kind==='truck'){kind='van';md.b='b6';}}
@@ -413,7 +414,7 @@ function autoDesignRun(kind,s,base,R,flt){   // 0.77: flt(k,x) — какие д
 const FRONT_KEYS=['e','g','c','w','k'];
 function frontDesign(kind,s,base){
   let md={...(base||rivalDesign(kind,s.y)),t:KIND_TRIM[kind],id:-1,made:0,vol:Math.max(20,(s.last&&s.last.made)||20),launched:mi(s),status:'prod',price:0};
-  const mo=kind==='moto'||kind==='moside',tr=kindSeg(kind)==='truck';
+  const mo=isMotoSeg(kind),tr=kindSeg(kind)==='truck';
   const P0=tr?refPrice(md,s):0,val=t=>tr&&typeof xTruckU==='function'?xTruckU(t,s,P0):classScore(t,s,s.country);
   const cand=k=>unlockedP(PART_CATS.find(c=>c.k===k).arr(),s,mo).filter(x=>!partObsolete(k,x.id,s));
   const frames=cand('c'),fit=t=>{if(!overpower(t))return t;let best=null,bv=-1e18;frames.forEach(c=>{const u={...t,c:c.id};if(overpower(u))return;const v=val(u);if(v>bv){bv=v;best=u;}});return best;};

@@ -29,7 +29,7 @@ const PART_WIKI={
   // 0.60, этап 13: мотоциклы и мотороллеры 1929–1959 годов (этап 9) — статьи о машинах, где деталь появилась
   me12:['','Harley-Davidson Knucklehead engine'],me13:['','Triumph Speed Twin'],me14:['','DKW RT 125'],me15:['Vespa','Vespa'],
   me16:['','Vincent Black Shadow'],me17:['Honda Super Cub','Honda Super Cub'],me18:['','Triumph Bonneville'],mt6:['','Velocette KTT'],mt7:['Honda Super Cub','Honda Super Cub'],
-  mf7:['','Motorcycle fork'],mf8:['','Swingarm'],mf9:['','Vincent Motorcycles'],mf10:['Vespa','Vespa'],mf11:['','Featherbed frame'],mb4:['Мотороллер','Scooter (motorcycle)'],
+  mf7:['','Motorcycle fork'],mf8:['','Swingarm'],mf9:['','Vincent Motorcycles'],mf10:['Vespa','Vespa'],mf11:['','Featherbed frame'],mb4:['Мотороллер','Scooter (motorcycle)'],mb7:['Мопед','Moped'],me26:['Мопед','Moped'],
   // технологии завода (TECH) и новинки оснащения (EQ)
   'tech:tools':['Металлорежущий станок','Machine tool'],'tech:elec':['Электрификация','Electrification'],'tech:parts':['Взаимозаменяемость','Interchangeable parts'],'tech:line':['Конвейерное производство','Assembly line'],
   'tech:school':['Профессиональное образование','Apprenticeship'],'tech:qc':['Контроль качества','Quality control'],'tech:foundry':['Литейное производство','Foundry'],'tech:press':['Штамповка','Stamping (metalworking)'],

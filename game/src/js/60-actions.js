@@ -95,7 +95,7 @@ const ACT={
     // 0.32: мотоцикл — одиночка или с коляской: меняется только «кузов», остальное остаётся
     // 0.33: машина ↔ мотоцикл в одном конструкторе — новая основа (детали мотоцикла и машины разные)
     if(isMotoSeg(k)!==isMoto(draft)){const nm=draft.name,pt=draft.paint;Object.assign(draft,rivalDesign(k,G.y),{name:nm,paint:pt,open:null});try{draft.eq=isMotoSeg(k)?[]:eqAuto(draft,kindIsTruck(k)?'truck':k,G);}catch(_){draft.eq=[];}if(!isMotoSeg(k)){draft.t=KIND_TRIM[k]||'t0';}const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;return;}
-    if(isMotoSeg(k)){const b=unlockedP(BODIES,G,1).filter(x=>kindBodyOk(k,x)),keep=b.find(x=>x.id===draft.b);draft.b=(keep||b[b.length-1]||{id:k==='moto'?'mb0':'mb1'}).id;draft.t='t0';const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;return;}
+    if(isMotoSeg(k)){const b=unlockedP(BODIES,G,1).filter(x=>kindBodyOk(k,x)),keep=b.find(x=>x.id===draft.b);draft.b=(keep||b[b.length-1]||{id:k==='moside'?'mb1':k==='scooter'?'mb4':k==='moped'?'mb7':'mb0'}).id;draft.t='t0';const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;return;}
     if(kindIsTruck(k)!==kindIsTruck(was)||(kindIsTruck(k)&&k!==was))Object.assign(draft,rivalDesign(k,G.y));else draft.t=KIND_TRIM[k];
     if(k==='sport'&&!bodyOpen(draft.b)){const b=unlockedP(BODIES,G).filter(x=>bodyOpen(x.id));draft.b=(b.find(x=>x.id==='b10')||b[b.length-1]||{id:'b1'}).id;}
     const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},

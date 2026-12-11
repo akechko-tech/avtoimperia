@@ -39,12 +39,43 @@ require('./harness.js')(`{
    CK(n>=350&&!bad.length,'строк эталонов '+n+', все целы'+(bad.length?': '+bad.slice(0,6).join('; '):''));
    // лестница классов (ТЗ 8.31, п. 2): народный не сильнее среднего, средний — люкса; допуск 15 % (Morris Eight и Austin Ten 1935 года — 24 и 21 л. с.)
    const lad=[];for(const c of Object.keys(REF80))for(let y=1900;y<=2000;y++){const h=k=>refRow80(k,y,c),a=h('people'),b=h('middle'),l=h('lux'),m=h('mini');
-     if(a&&b&&a.hp>b.hp*1.15)lad.push(c+' '+y+' '+a.n+' > '+b.n);if(b&&l&&b.hp>l.hp*1.15)lad.push(c+' '+y+' '+b.n+' > '+l.n);if(m&&a&&m.hp>a.hp*1.15)lad.push(c+' '+y+' '+m.n+' > '+a.n);}
+     if(a&&b&&a.hp>b.hp*1.15)lad.push(c+' '+y+' '+a.n+' > '+b.n);if(b&&l&&b.hp>l.hp*1.15)lad.push(c+' '+y+' '+b.n+' > '+l.n);if(m&&a&&m.hp>a.hp*1.25)lad.push(c+' '+y+' '+m.n+' > '+a.n);}   // малолитражка ниже народной размером и ценой; по мощности допуск шире (Mini 848 — 34 л. с., Morris Minor — 28–37)
    CK(!lad.length,'лестница мощности «малолитражка ≤ народный ≤ средний ≤ люкс» во всех странах и годах'+(lad.length?': '+lad.slice(0,4).join('; '):''));
    // модель сошла, новой в исследовании нет: пять лет хвоста, дальше мировой эталон
    const T=REF80.fr.truck.filter(r=>r.n),last=T[T.length-1];CK(rivalCar('truck',last.t+3,'fr')[1]===last.n&&rivalCar('truck',last.t+8,'fr')[1]!==last.n,'после конца ряда: ещё пять лет «'+last.n+'», потом мировой эталон');
-   CK(rivalCar('people',1960,'us')[3]===undefined&&refRow80('people',1960,'us')===null,'строка-пропуск (модель известна, мощности нет) — мировой эталон');
+   {let gp=null;for(const c of Object.keys(REF80))for(const k of Object.keys(REF80[c])){const i=REF80[c][k].findIndex(r=>!r.n);if(i>0&&!gp&&RIVAL_CAR[k])gp=[c,k,REF80[c][k][i].y];}
+    CK(!gp||(rivalCar(gp[1],gp[2],gp[0])[3]===undefined&&refRow80(gp[1],gp[2],gp[0])===null),'строка-пропуск (модель известна, мощности нет) — мировой эталон'+(gp?': '+gp.join(' '):' (пропусков в данных нет)'));}
    CK(refMissing80().length<60,'пар «страна — класс» без своего ряда: '+refMissing80().length+' ('+refMissing80().slice(0,8).join(', ')+'…)');}
+  // ================= 8.29. Классы «Мотороллер» и «Мопед» =================
+  {START1895=false;newGame('custom','jp','','normal','Т',{y0:1954});const s=G;s.m=6;
+   CK(KIND_GRP.moto.kinds.join()==='moto,moside,scooter,moped'&&kindOpen('scooter',s)&&kindOpen('moped',s)&&SEG.scooter.name==='Мотороллер','Япония, 1954: в группе «Мотоцикл» — мотоцикл, с коляской, мотороллер и мопед; класс «Мотороллер» открыт');
+   const B=id=>byId(BODIES,id);CK(kindBodyOk('scooter',B('mb4'))&&!kindBodyOk('moto',B('mb4'))&&!kindBodyOk('scooter',B('mb0'))&&kindBodyOk('moped',B('mb7'))&&!kindBodyOk('moto',B('mb7')),'кузов мотороллера ставится только в класс «Мотороллер», кузов мопеда — в «Мопед»');
+   CK(kindBodyOk('moto',B('mb5'))&&!kindBodyOk('moside',B('mb5'))&&kindBodyOk('moside',B('mb3')),'обтекатель с сиденьем на двоих — мотоцикл, а не «с коляской» (было наоборот)');
+   const sc={...refWith('kr',()=>rivalDesign('scooter',1954)),id:-21,status:'prod',launched:mi(s),made:0},mp={...rivalDesign('moped',1954),id:-22,status:'prod',launched:mi(s),made:0};   // узлы мирового ряда: Lambretta LD 125
+   CK(segOf(sc)==='scooter'&&segOf(mp)==='moped'&&sc.b==='mb4'&&sc.c==='mf10'&&sc.e==='me14','модель на кузове мотороллера — класс «Мотороллер»; на кузове мопеда — «Мопед»');
+   // доля мотороллеров — как в источнике: JAMA, 1954 год — 44 841 из 164 473 (мопеды до 1958 года в ряду не выделены)
+   const A=g=>segAnnual('jp',g,{y:1954,m:0}),shr=A('scooter')/(A('moto')+A('moside')+A('scooter'));
+   CK(Math.abs(shr-44841/164473)<0.015,'доля мотороллеров в рынке Японии 1954 года — '+pct(shr,1)+' (JAMA: 27,3 %)');
+   const J60=g=>segAnnual('jp',g,{y:1960,m:0});CK(J60('moped')/(J60('moto')+J60('moside')+J60('scooter')+J60('moped'))>0.55,'Япония, 1960: мопеды — больше половины рынка двухколёсных ('+pct(J60('moped')/(J60('moto')+J60('moside')+J60('scooter')+J60('moped')),0)+'; JAMA: 61 %)');
+   const I65=g=>segAnnual('it',g,{y:1965,m:0});CK(Math.abs(I65('scooter')/(I65('moto')+I65('moside')+I65('scooter'))-102646/126048)<0.02&&Math.abs(I65('moped')-132652)<2000,'Италия, 1965: мотороллеры — 81 % регистраций, мопедов — 133 тысячи (ANCMA)');
+   // эталоны: у мотоцикла — мотоцикл, у мотороллера — мотороллер, в Японии — японские
+   const rm=rivalCar('moto',1954,'jp'),rs=rivalCar('scooter',1954,'jp'),rp=rivalCar('moped',1959,'jp');
+   CK(!RIVAL_CAR.moto.some(r=>/Vespa|Super Cub/.test(r[1]))&&B(rm[2].b).id==='mb0'&&/Dream/.test(rm[1]),'эталон мотоцикла с 1950 года — мотоцикл («'+rm[1]+'»), а не Vespa');
+   CK(/Silver Pigeon|Rabbit/.test(rs[1])&&rs[2].b==='mb4'&&/Super Cub/.test(rp[1])&&rp[2].b==='mb7','эталон мотороллера в Японии — «'+rs[1]+'», мопеда — «'+rp[1]+'»');
+   CK(/Vespa/.test(refWith('kr',()=>rivalCar('scooter',1950))[1])&&/Lambretta/.test(rivalCar('scooter',1955,'it')[1]),'мировой ряд мотороллера — Vespa и Lambretta');
+   // мотороллер на деталях Vespa по цене Rabbit продаётся на уровне соперников
+   sc.price=Math.round(prefP('scooter','jp',s));const C=classCompare(sc,s,'jp');
+   CK(C.S>0.55&&C.S<1.8&&C.ref.kind==='scooter','мотороллер на деталях Vespa против «'+C.ref.name+'»: '+pct(C.S,0)+' соперника');
+   const R0=mkCountry('jp',s,[]),R1=mkCountry('jp',s,[sc],null,null,1),you=R1.by[sc.id]*12,seg=R0.segs.scooter.inc*12;
+   {let w=0,h=0;for(let m=0;m<12;m++){const ss={...s,m};w+=mkCountry('jp',ss,[]).segs.scooter.inc;h+=segAnnual('jp','scooter',ss)/12;}
+    CK(Math.abs(w/h-1)<0.13,'без игрока мотороллеров в Японии за 1954 год продаётся как в истории: '+fmtN(Math.round(w))+' против '+fmtN(Math.round(h))+' (на «Норме» соперники на десятую слабее мерки)');}
+   CK(you>0.05*seg&&you<0.5*seg,'такой мотороллер при полном охвате берёт '+pct(you/seg,0)+' рынка класса — на уровне Rabbit и Silver Pigeon');
+   CK(compWeights('jp','scooter',s).map(x=>x.cp.n).sort().join()==='Fuji Rabbit,Mitsubishi Silver Pigeon'&&!compWeights('jp','moto',s).some(x=>/Rabbit|Pigeon/.test(x.cp.n)),'соперники класса — Rabbit и Silver Pigeon; среди мотоциклов их нет');
+   // там, где долей класса нет, мотороллер продаётся на общем рынке мотоциклов
+   const su={...s,country:'us'};CK(segAnnual('us','scooter',s)===0&&segIn80(sc,'us',s)==='moto'&&segIn80(sc,'jp',s)==='scooter','США: доли мотороллеров в исследовании нет — класс от мотоциклов не отделён');
+   const RU=mkCountry('us',s,[sc],null,null,1);CK(RU.by[sc.id]>0&&RU.segs.moto.you>0&&!(RU.segs.scooter.you>0),'в США мотороллер продаётся на рынке мотоциклов');
+   CK(MIX80_MISS.length===0,'у всех марок из таблицы смесей есть строка'+(MIX80_MISS.length?': нет '+MIX80_MISS.join(', '):''));
+   CK(!!PART_WIKI.mb7&&!!PART_WIKI.me26&&!!byId(ENGINES,'me26').note&&!!byId(BODIES,'mb7').note,'у кузова и мотора мопеда есть статья и справка');}
   // ================= 8.39, п. 1. Своя марка героя нигде не соперник =================
   {CK(OWN_MISS80.length===0,'все строки-отделения из списка есть в таблицах соперников'+(OWN_MISS80.length?': нет '+OWN_MISS80.join(', '):''));
    const h=load('honda-1971-04');

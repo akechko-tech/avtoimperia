@@ -62,7 +62,7 @@ const INC_SIG=0.75,INC_TOP=0.05,ZT=1.6449,HAZ=0.15,AQ=3,GB=2,BR=globalThis.BRK??
 const NEST_MU=globalThis.NESTMU??0.6,NEST_TH=globalThis.NESTTH??1,NEST_Y0=globalThis.NESTY0??1908,NEST_Y1=globalThis.NESTY1??1916;
 function nestMu(s){return 1-(1-NEST_MU)*clamp((yf(s)-NEST_Y0)/(NEST_Y1-NEST_Y0),0,1);}
 // Качество машин конкурентов в классе — доля лучшей машины эпохи
-const QG={people:0.62,middle:0.8,lux:1,sport:0.92,truck:0.75,moto:QG_MOTO.moto,moside:QG_MOTO.moside};
+const QG={people:0.62,middle:0.8,lux:1,sport:0.92,truck:0.75,moto:QG_MOTO.moto,moside:QG_MOTO.moside,scooter:QG_MOTO.scooter,moped:QG_MOTO.moped};
 /* ---------- доходы семей ---------- */
 function ncdf(z){const t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;}
 function ninv(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
@@ -198,9 +198,9 @@ const SPORTSH={us:{1895:0,1909.9:0,1910:0.004,1912:0.01,1916:0.008,1920:0.01,192
 const SPORT_Y={de:1901,fr:1901,it:1904,uk:1905,us:1910,ru:1907};
 function sportOpen(s,c){return s.y>=(SPORT_Y[c||s.country]||1910);}
 function sportAny(s){return s.y>=1901;}
-function segAnnual(c,g,s){const t=yf(s);if(g==='truck')return mktAt(MKT_TRUCK[c],t);if(g==='moto'||g==='moside')return motoAnnual(c,g,s);const sh=tabAt(c==='us'?SEGSH.us:SEGSH.eu,t),sp=tabAt(SPORTSH[c]||SPORTSH[c==='us'?'us':'eu'],t),M=mktAt(MKT[c],t);
+function segAnnual(c,g,s){const t=yf(s);if(g==='truck')return mktAt(MKT_TRUCK[c],t);if(isMotoSeg(g))return motoAnnual(c,g,s);const sh=tabAt(c==='us'?SEGSH.us:SEGSH.eu,t),sp=tabAt(SPORTSH[c]||SPORTSH[c==='us'?'us':'eu'],t),M=mktAt(MKT[c],t);
   if(g==='sport')return M*sp;const k={people:0,middle:1,lux:2}[g];return M*(k===1?Math.max(0,sh[1]-sp*0.6):k===2?Math.max(0,sh[2]-sp*0.4):sh[k]);}
-function prefP(g,c,s){if(g==='moto'||g==='moside')return prefMoto(g,c,s);const t=yf(s);return tabAt(PREF[g],t)*PREF_C[c][g]*(c==='us'||!PREF_EU[g]?1:c==='ru'?tabAt(PREF_RU,t):PREF_LAND[c]?tabAt(PREF_LAND[c][g],t):tabAt(PREF_EU[g],t));}
+function prefP(g,c,s){if(isMotoSeg(g))return prefMoto(g,c,s);const t=yf(s);return tabAt(PREF[g],t)*PREF_C[c][g]*(c==='us'||!PREF_EU[g]?1:c==='ru'?tabAt(PREF_RU,t):PREF_LAND[c]?tabAt(PREF_LAND[c][g],t):tabAt(PREF_EU[g],t));}
 // Типичная цена машины такого класса и качества — ориентир для игрока
 const ALPHA_P={people:5,middle:3.5,lux:1.8,sport:2.5,truck:4},ALPHA_Q={people:2.5,middle:2.5,lux:3.5,sport:3,truck:2.6};
 // 0.32: «справедливая» цена — та, при которой машина так же привлекательна, как типичная машина соперников класса:
@@ -400,7 +400,7 @@ function mkCountry(c,s,models,ov,kap,rhoOv){
   const rivals=CARSEG.map(g=>({g,q:QG[g],P:prefP(g,c,s)*pwOf(s,c,g),fair:prefP(g,c,s),k:K(g),M:FM(g)}));
   MOTOSEG.forEach(g=>{if(segAnnual(c,g,s)>0)rivals.push({g,q:QG[g],P:prefP(g,c,s)*pwOf(s,c,g),fair:prefP(g,c,s),k:K(g),M:FM(g),mo:1});});   // этап 5б: мотомарки — тоже фирмы
   const pr=md=>offerPrice(md,c,s,ov&&ov.id===md.id?ov.price:undefined);
-  const offs=models.filter(m=>m.probe?m.probe.g!=='truck':!isTruck(m)).map(md=>{if(md.probe)return {md,...md.probe};const g=segOf(md);const eB=modelExtrasB(md,c,s),eP=modelExtrasP(md,c,s);return {md,g,q:mq(md,s,c),P:pr(md),fair:prefP(g,c,s)*payK(md),e:eB+eP,eB,eP};});
+  const offs=models.filter(m=>m.probe?m.probe.g!=='truck':!isTruck(m)).map(md=>{if(md.probe)return {md,...md.probe};const g=segIn80(md,c,s);const eB=modelExtrasB(md,c,s),eP=modelExtrasP(md,c,s);return {md,g,q:mq(md,s,c,g),P:pr(md),fair:prefP(g,c,s)*payK(md),e:eB+eP,eB,eP};});
   const BK={};CARSEG.forEach(g=>BK[g]=brandK(c,g,s));MOTOSEG.forEach(g=>{if(offs.some(o=>o.g===g))BK[g]=brandK(c,g,s);});
   // исходная доля новой марки внутри класса: при равной машине она прежняя; там, где соперников почти нет, марка одна в классе
   // имя марки внутри класса: исходная доля новой марки (BK против силы соперников k) и её слава

@@ -15,7 +15,7 @@ function advSeg(s,g){const home=s.country,C=advMarkets(s),at=dy=>Object.assign({
   const margin=mg(mine);   // только по своим моделям этого класса: чужой класс своей маржой не меряем
   return {g,name:(typeof KIND_NAME!=='undefined'&&KIND_NAME[g])||SEG[g].name,tot,home:segAnnual(home,g,s)||0,est,fut,grow:tot>0?fut/tot-1:0,brands:brandsN(home,g,s)||1,price,mine:mine.length,share,rev:est*price,margin,nC:C.length};}
 function advList(s){const G_=[];CARSEG.forEach(g=>{if(g!=='sport'||(typeof sportAny==='function'?sportAny(s):true))G_.push(g);});G_.push('truck');
-  if(typeof grpOk==='function'&&grpOk('moto',s)){G_.push('moto');G_.push('moside');}
+  if(typeof grpOk==='function'&&grpOk('moto',s))MOTOSEG.forEach(g=>G_.push(g));
   const L=G_.map(g=>{try{return advSeg(s,g);}catch(e){return null;}}).filter(x=>x&&x.tot>0);if(!L.length)return L;
   const top=k=>L.reduce((a,b)=>b[k]>a[k]?b:a,L[0]);const R=top('rev'),Gr=top('grow'),B=top('tot');
   L.forEach(x=>{const T=[];if(x===R)T.push('больше всего денег');if(x===B&&x!==R)T.push('самый большой рынок');if(x===Gr&&x.grow>0.08)T.push('растёт быстрее всех');if(!x.mine)T.push('у вас здесь пусто');else if(x.share>0.3)T.push('вы здесь уже сильны');if(x.brands>=10)T.push('тесно');else if(x.brands<=3.5)T.push('соперников мало');x.tags=T;});

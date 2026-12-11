@@ -36,7 +36,7 @@ function bodyRoot(id){let g=0,x;while(g++<8&&typeof OWN_MAP!=='undefined'&&(x=OW
    наследует вид техники от основы. Раньше фургон узнавался по одному номеру b6, и свой кузов на его основе считался грузовиком. */
 function bodyKind(b){if(!b)return '';if(b.kind)return b.kind;
   if(b.own&&b.base&&b.base!==b.id){const r=bodyRoot(b.base),x0=typeof BODIES!=='undefined'?BODIES.find(z=>z.id===r&&!z.own):null;if(x0)return bodyKind(x0);}
-  return b.truck?(b.id==='b6'?'van':'truck'):b.moto?((b.seats||1)>1?'moside':'moto'):'';}
+  return b.truck?(b.id==='b6'?'van':'truck'):b.moto?motoBodyKind80(b):'';}   /* 0.80: мотороллер и мопед — свои виды (03m-kinds80.js) */
 function isVanBody(id){const b=typeof id==='string'?(typeof byId==='function'?byId(BODIES,id):null):id;return !!b&&bodyKind(b)==='van';}
 // Группы видов — первый шаг конструктора. ic — значок, who — кто покупает
 const KIND_GRP={
@@ -46,7 +46,7 @@ const KIND_GRP={
   spec:{n:'Спецтехника',ic:'🚒',who:'города, почта, нефтяные компании, подрядчики',kinds:['fire','amb','mail','tank','dump','refuse']},
   farm:{n:'Трактор',ic:'🚜',who:'фермеры, лесные и дорожные работы',kinds:['tractor','crawler']},
   mil:{n:'Военная техника',ic:'🪖',who:'армия',kinds:['staff','mamb','armored','ltank']},
-  moto:{n:'Мотоцикл',ic:'🏍',who:'рабочие, почтальоны, спортсмены',kinds:['moto','moside']}
+  moto:{n:'Мотоцикл',ic:'🏍',who:'рабочие, почтальоны, спортсмены',kinds:['moto','moside','scooter','moped']}
 };
 // Виды, появившиеся в 0.51: имя, родительный падеж для подписей, мерка работы
 const KIND_NEW={bus:{n:'Городской автобус'},coach:{n:'Междугородний автобус'},school:{n:'Школьный автобус'},fire:{n:'Пожарный автомобиль'},amb:{n:'Санитарный автомобиль'},
