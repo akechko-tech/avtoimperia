@@ -43,4 +43,4 @@ SUB51.race.of['sec-season80']='team';
 {const f0=teamCard;teamCard=function(s){const h=f0.apply(this,arguments);try{return h+seasonCard80(s);}catch(e){errQuiet(e);return h;}};}
 // помощник напоминает о сроке заявки за два-три месяца
 {const f0=adviceList;adviceList=function(s){const T=f0.apply(this,arguments);try{const y=s.y+1;if(!s.over&&s.mode!=='racer'&&(s.rdept||0)>=1&&y>=SEASON_F1Y80&&!seasonReg80(s,y)&&s.m>=8&&s.m<=10&&typeof formulaCar==='function'&&formulaCar(s,y)){
-      T.push({p:30,icon:'🏁',text:`До конца ноября — заявка на сезон ${y} года «Формулы-1». Без неё в следующем году в серию не попасть.`,btn:'Заявиться',run:()=>{seasonJoin80(s,y);},tab:'race'});T.sort((a,b)=>b.p-a.p);}}catch(e){errQuiet(e);}return T;};}
+      T.push({p:30,icon:'🏁',text:`До конца ноября — заявка на сезон ${y} года «Формулы-1». Без неё в следующем году в серию не попасть.`,btn:'Заявиться',run:()=>{seasonJoin80(s,y);},tab:'race'});T.sort((a,b)=>b.p-a.p);}}catch(e){errQuiet(e);}return T;};adviceList.orig=f0.orig||f0;}

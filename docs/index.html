@@ -18970,6 +18970,7 @@ const PART_WIKI={
   me12:['','Harley-Davidson Knucklehead engine'],me13:['','Triumph Speed Twin'],me14:['','DKW RT 125'],me15:['Vespa','Vespa'],
   me16:['','Vincent Black Shadow'],me17:['Honda Super Cub','Honda Super Cub'],me18:['','Triumph Bonneville'],mt6:['','Velocette KTT'],mt7:['Honda Super Cub','Honda Super Cub'],
   mf7:['','Motorcycle fork'],mf8:['','Swingarm'],mf9:['','Vincent Motorcycles'],mf10:['Vespa','Vespa'],mf11:['','Featherbed frame'],mb4:['Мотороллер','Scooter (motorcycle)'],mb7:['Мопед','Moped'],me26:['Мопед','Moped'],
+  /* 0.80 (блок 5, 8.29, 8.44): новые детали мотороллера и грузовика 4 т */me27:['Honda Juno','Honda Juno'],mt9v:['Вариатор','Continuously variable transmission'],mw4:['Мотороллер','Scooter (motorcycle)'],b92:['Грузовой автомобиль','Truck'],
   // технологии завода (TECH) и новинки оснащения (EQ)
   'tech:tools':['Металлорежущий станок','Machine tool'],'tech:elec':['Электрификация','Electrification'],'tech:parts':['Взаимозаменяемость','Interchangeable parts'],'tech:line':['Конвейерное производство','Assembly line'],
   'tech:school':['Профессиональное образование','Apprenticeship'],'tech:qc':['Контроль качества','Quality control'],'tech:foundry':['Литейное производство','Foundry'],'tech:press':['Штамповка','Stamping (metalworking)'],
@@ -38866,7 +38867,7 @@ function admitHTML80(s,rc){try{if(!s||!rc||rc.match||rc.dx||s.mode==='racer')ret
 {const f0=adviceList;adviceList=function(s){const T=f0.apply(this,arguments);try{if(!s.over&&s.mode!=='racer'&&!s.plan80&&(s.rdept||0)>=1){const now=mi(s);
       const rc=RACES.find(r=>{const t=(r.y-1895)*12+r.m;return t>now&&t<=now+6&&homolNeed80(r);});
       if(rc){const H=homolNeed80(rc),L=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&raceKindOk(m));if(L.length&&!L.some(m=>homolOk80(m,rc))){const b=L.sort((a,b)=>(b.made||0)-(a.made||0))[0];
-          T.push({p:26,icon:'🏁',text:`«${rc.name}» (${raceDay80(rc)}): допуск — омологация, ${H.grp}, от ${fmtN(H.n)} машин. У «${b.name}» выпущено ${fmtN(b.made||0)} — не хватает ${fmtN(H.n-(b.made||0))}.`,btn:null,run:null,tab:'race'});T.sort((a,b)=>b.p-a.p);}}}}catch(e){errQuiet(e);}return T;};}
+          T.push({p:26,icon:'🏁',text:`«${rc.name}» (${raceDay80(rc)}): допуск — омологация, ${H.grp}, от ${fmtN(H.n)} машин. У «${b.name}» выпущено ${fmtN(b.made||0)} — не хватает ${fmtN(H.n-(b.made||0))}.`,btn:null,run:null,tab:'race'});T.sort((a,b)=>b.p-a.p);}}}}catch(e){errQuiet(e);}return T;};adviceList.orig=f0.orig||f0;}
 
 /* ===== 0.80, блок 7 (ТЗ 8.7, «Заявка на сезон: команда серии, взнос, постоянные расходы — там, где так было») =====
    Как было (пачка 5, `claude/issledovanie-0.80-chatgpt.md`; помеченное — сверить):
@@ -38913,7 +38914,7 @@ SUB51.race.of['sec-season80']='team';
 {const f0=teamCard;teamCard=function(s){const h=f0.apply(this,arguments);try{return h+seasonCard80(s);}catch(e){errQuiet(e);return h;}};}
 // помощник напоминает о сроке заявки за два-три месяца
 {const f0=adviceList;adviceList=function(s){const T=f0.apply(this,arguments);try{const y=s.y+1;if(!s.over&&s.mode!=='racer'&&(s.rdept||0)>=1&&y>=SEASON_F1Y80&&!seasonReg80(s,y)&&s.m>=8&&s.m<=10&&typeof formulaCar==='function'&&formulaCar(s,y)){
-      T.push({p:30,icon:'🏁',text:`До конца ноября — заявка на сезон ${y} года «Формулы-1». Без неё в следующем году в серию не попасть.`,btn:'Заявиться',run:()=>{seasonJoin80(s,y);},tab:'race'});T.sort((a,b)=>b.p-a.p);}}catch(e){errQuiet(e);}return T;};}
+      T.push({p:30,icon:'🏁',text:`До конца ноября — заявка на сезон ${y} года «Формулы-1». Без неё в следующем году в серию не попасть.`,btn:'Заявиться',run:()=>{seasonJoin80(s,y);},tab:'race'});T.sort((a,b)=>b.p-a.p);}}catch(e){errQuiet(e);}return T;};adviceList.orig=f0.orig||f0;}
 
 /* ===== 0.80, блок 7 (ТЗ 4.17, 8.7, 8.24): мотогонки — отдельными гонками со своими датами, классами и чемпионатами =====
    Данные — 02h-moto80-data.js (tools/gen_moto80.py; помощники на Sonnet по Википедии): Турист Трофи 1907–1999, большие мотогонки

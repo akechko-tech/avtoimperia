@@ -3,7 +3,7 @@ require('./harness.js')(`
 let bad=0,n=0;const CK=(c,t)=>{n++;if(!c){bad++;console.log('  FAIL',t);}else console.log('  ok ',t);};
 newGame('custom','it','Т','normal');
 const ME=ENGINES.filter(e=>e.moto),MF=CHASSIS.filter(c=>c.moto);
-CK(['me12','me13','me14','me15','me16','me17','me18'].every(id=>ME.some(e=>e.id===id))&&ME.filter(e=>e.y>=1930&&e.y<=1960).length===8&&ME.some(e=>e.id==='me26'&&e.y===1946&&e.mp),'восемь мотоциклетных моторов 1936–1959 годов (с 0.80 — и моторчик мопеда 1946 года)');   /* 0.80: после 1960 года моторов стало больше (игра до 2000 года) */
+CK(['me12','me13','me14','me15','me16','me17','me18'].every(id=>ME.some(e=>e.id===id))&&ME.filter(e=>e.y>=1930&&e.y<=1960).length===9/* 0.80 (пункт ТЗ 8.29): ещё и мотор мотороллера me27 (Honda Juno K, 1954) */&&ME.some(e=>e.id==='me26'&&e.y===1946&&e.mp),'девять мотоциклетных моторов 1930–1960 годов (с 0.80 — и моторчик мопеда 1946 года, и мотор мотороллера 1954 года)');   /* 0.80: после 1960 года моторов стало больше (игра до 2000 года) */
 CK(ME.filter(e=>e.y>=1930).every(e=>MF.some(f=>f.y<=e.y&&f.max>=e.hp)),'у каждого мотора мотоцикла 1930–1960 годов в его год есть рама, которая его держит');
 CK(BODIES.some(b=>b.moto&&b.scooter&&b.y===1946)&&MF.some(f=>f.id==='mf10'&&f.y===1946),'мотороллер: кузов и несущая рама Vespa 1946 года');
 CK(GEARBOX.some(g=>g.moto&&g.id==='mt6'&&g.y===1929)&&GEARBOX.some(g=>g.moto&&g.id==='mt7'&&g.y===1958),'ножное переключение Velocette (1929) и сцепление Super Cub (1958)');

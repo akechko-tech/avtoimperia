@@ -39,10 +39,10 @@ for(const k of ['harley','honda']){newMotoGame(k,PIONEERS[k].c,'М','normal','М
   const p=G.pending.find(e=>e.saga);CK(p&&p.saga==='volvo3','Volvo, сентябрь 1944 года: в газете — «'+(p?p.title:'нет')+'»');}
 // 7) легенды новых героев и легенды 1930–1960 годов: детали из каталога, вид — из списка, снимок — в списке статей
 {const CARS=NEW.filter(k=>!PIONEERS[k].moto),miss=[];CARS.forEach(k=>{const L=LEGENDS[k]||[];if(!L.length)miss.push(k+': нет легенд');
-    L.forEach(x=>{PART_KEYS.forEach(q=>{const cat=PART_CATS.find(c=>c.k===q);if(x.d[q]&&!byId(cat.arr(),x.d[q]))miss.push(x.id+': '+q);});if(!KIND_TRIM[x.kind])miss.push(x.id+': вид');if(!TT.has(x.wiki))miss.push(x.id+': снимок');});});
+    L.forEach(x=>{PART_KEYS.forEach(q=>{const cat=PART_CATS.find(c=>c.k===q);if(x.d[q]&&!byId(cat.arr(),x.d[q]))miss.push(x.id+': '+q);});if(!KIND_TRIM[x.kind])miss.push(x.id+': вид');/* 0.80 (блок 5, 8.19/8.39, пакет героев 44b): легенды из истории марки (hist80) сделаны по строке модели, у них нет своей статьи для снимка */if(!x.hist80&&!TT.has(x.wiki))miss.push(x.id+': снимок');});});
   CK(!miss.length,'легенды новых автомобильных героев: '+CARS.reduce((a,k)=>a+(LEGENDS[k]||[]).length,0)+' у '+CARS.length+(miss.length?' — '+miss.slice(0,4).join('; '):''));
   newGame('citroen','fr','Ситроен','normal');quiet();G.y=1950;const L=legendsOf(G),two=L.find(x=>x.id==='ci_2cv'),ds=L.find(x=>x.id==='ci_ds');
   CK(two&&legendState(G,two)==='open'&&ds&&legendState(G,ds)==='locked','Ситроен, 1950: 2CV открыта, DS — ещё нет (гидропневматика — с 1955 года)');
-  newGame('ford','us','Форд','normal');quiet();CK(legendsOf(G).some(x=>x.id==='ford_v8')&&legendsOf(G)[0].id==='ford_t','Форд: к прежним легендам добавлен V8 1932 года');
+  newGame('ford','us','Форд','normal');quiet();CK(/* 0.80 (пакет героев 44b): легенды идут по годам и среди них — модели из истории (Ford 1903), «Т» уже не первая — важно, что прежние на месте и по порядку */legendsOf(G).some(x=>x.id==='ford_v8')&&legendsOf(G).findIndex(x=>x.id==='ford_t')>=0&&legendsOf(G).findIndex(x=>x.id==='ford_t')<legendsOf(G).findIndex(x=>x.id==='ford_v8'),'Форд: к прежним легендам добавлен V8 1932 года');
   for(const c of ['se','jp','cz']){newGame('custom',c,'Т','normal');quiet();CK(legendsOf(G).length>=1,'свой персонаж, '+COUNTRIES[c].name+': легенда «'+legendsOf(G)[0].name+'»');}}
 console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+n+')');if(bad)process.exitCode=1;`);

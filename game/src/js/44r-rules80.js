@@ -32,4 +32,4 @@ function admitHTML80(s,rc){try{if(!s||!rc||rc.match||rc.dx||s.mode==='racer')ret
 {const f0=adviceList;adviceList=function(s){const T=f0.apply(this,arguments);try{if(!s.over&&s.mode!=='racer'&&!s.plan80&&(s.rdept||0)>=1){const now=mi(s);
       const rc=RACES.find(r=>{const t=(r.y-1895)*12+r.m;return t>now&&t<=now+6&&homolNeed80(r);});
       if(rc){const H=homolNeed80(rc),L=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&raceKindOk(m));if(L.length&&!L.some(m=>homolOk80(m,rc))){const b=L.sort((a,b)=>(b.made||0)-(a.made||0))[0];
-          T.push({p:26,icon:'🏁',text:`«${rc.name}» (${raceDay80(rc)}): допуск — омологация, ${H.grp}, от ${fmtN(H.n)} машин. У «${b.name}» выпущено ${fmtN(b.made||0)} — не хватает ${fmtN(H.n-(b.made||0))}.`,btn:null,run:null,tab:'race'});T.sort((a,b)=>b.p-a.p);}}}}catch(e){errQuiet(e);}return T;};}
+          T.push({p:26,icon:'🏁',text:`«${rc.name}» (${raceDay80(rc)}): допуск — омологация, ${H.grp}, от ${fmtN(H.n)} машин. У «${b.name}» выпущено ${fmtN(b.made||0)} — не хватает ${fmtN(H.n-(b.made||0))}.`,btn:null,run:null,tab:'race'});T.sort((a,b)=>b.p-a.p);}}}}catch(e){errQuiet(e);}return T;};adviceList.orig=f0.orig||f0;}

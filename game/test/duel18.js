@@ -73,7 +73,7 @@ const d0=dealerCount(G,c);stakeApply(G,{stake:1000,x:{k:'dealer'}},H);ok(dealerC
 // витрина и кабинет
 const html=empireStrip(G);ok(/место в наследии/.test(html)&&/Дальше:/.test(html)&&/ec-badges/.test(html),'витрина «Империя» собирается');
 ok(/Пари с|Победа|Первыми|Гонщик/.test(html),'в витрине — последний триумф');
-const cab=trophyCabinetCard(G);ok(/tro-shelf/.test(cab)&&(cab.match(/data-act="trophy"/g)||[]).length===(G.trophies||[]).length,'кабинет трофеев: полки по годам ('+(G.trophies||[]).length+')');
+const cab=trophyCabinetCard(G);/* 0.80 (пункт ТЗ 8.28): кабинет переделан — деревянные полки по годам (карточка trocab, предметы tro80), класса tro-shelf больше нет */ok(/class="card trocab"/.test(cab)&&/class="tro80"/.test(cab)&&(cab.match(/data-act="trophy"/g)||[]).length===(G.trophies||[]).length,'кабинет трофеев: полки по годам ('+(G.trophies||[]).length+')');
 const th=trophyHTML(G.trophies[0]);ok(/Пересмотреть|Закрыть/.test(th)&&/tro-big/.test(th),'трофей открывается: дата, история, «пересмотреть»');
 // 3 победы подряд → вспышка витрины при новом трофее
 empireStrip(G);trophyAdd(G,{kind:'cup',title:'Тест',key:'t1'});empireStrip(G);ok(EC_FLASH===true,'новый трофей — витрина вспыхивает');empireStrip(G);ok(EC_FLASH===false,'вспышка один раз');
