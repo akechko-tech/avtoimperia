@@ -25,7 +25,7 @@ ok(sawCan&&!me.dnf&&me.fuel>=10&&me.fuel<=36&&me.canN===1,'пустой бак �
 respawn(me);me.vx=0;const vA=me.vx;drive(5);ok(me.vx>vA+2,'после канистры разгоняется: '+Math.round(vA*3.6)+' → '+Math.round(me.vx*3.6)+' км/ч');
 finishRace(true);closeSheet();closePaper();G.pending=[];
 // 3) уклон: подъём на горе медленнее, чем по ровному
-rc=start(r=>r.t==='hill'&&r.y>=1905&&r.y<1912);me=R.me;
+rc=start(r=>r.t==='hill'&&r.y>=1905&&r.y<1912&&r.km>=5);me=R.me;   // 0.80 (1.3.1): у части гор паспорт дал короткую трассу — подъём кончается раньше 25 секунд проверки
 const sp=drive(25,null,5);let gr=0,n=0;for(let i=0;i<60;i++){gr+=(R.trk.pts[Math.min(R.trk.n-1,me.idx+1)][1]-R.trk.pts[Math.max(0,me.idx-1)][1])/8;n++;}
 ok(me.grade>0.02,'в гору: уклон '+(me.grade*100).toFixed(0)+'%, скорость '+sp.join('/')+' км/ч, vtop '+Math.round(me.vtop*3.6));
 finishRace(true);closeSheet();closePaper();G.pending=[];
