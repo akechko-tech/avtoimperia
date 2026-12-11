@@ -51,3 +51,6 @@ ACT.nowGo80=function(d){const s=G,T=NOW_TIP80[d.k];if(!T)return;const a=T[1];
 
 // 8.9: лестница достижений (30t-ach80.js)
 ACT.ach80=function(d){if(ACH80_K[d.k])achSheet80(G,d.k);};
+
+// 8.28: кабинет трофеев — по годам или по видам (43z2-trophy80.js)
+ACT.tro80=function(d){const s=G;s.ui=s.ui||{};s.ui.tro80=d.v==='k'?'k':'y';rerender();};

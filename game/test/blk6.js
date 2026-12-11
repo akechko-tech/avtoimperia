@@ -98,5 +98,13 @@ require('./harness.js')(`{
    CK(achLv80(s,'cars')>=3&&/Ford/.test(achCmp80(s,'cars',ACH80_STEPS.cars[achLv80(s,'cars')])),'Форд: машины — ступень '+achLv80(s,'cars')+', сравнение — '+achCmp80(s,'cars',ACH80_STEPS.cars[achLv80(s,'cars')]));
    const n0=s.pending.length;s.raceLog=(s.raceLog||[]).filter(r=>r.place!==1);delete s.ach80;achCheck80(s);s.raceLog.push({place:1,y:s.y});achCheck80(s);CK(s.pending.length>n0,'новая ступень — газета с карточкой');
    CK(/Прочие отметки/.test(vLog())&&/id="fc-ach80"/.test(vLog()),'в «Империи» — «Достижения» и свёрнутые «Прочие отметки»');}
+  // ================= 8.28. Кабинет трофеев =================
+  {const s=load('honda-1971-04');s.trophies=(s.trophies||[]).concat([{kind:'medal',title:'Конвейер',key:'ach|conv',y:1950,m:1}]);const h=trophyCabinetCard(s);
+   CK(!(s.trophies||[]).some(t=>String(t.key).startsWith('ach|')),'8.28: достижения из кабинета убраны');CK(trophyAdd(s,{kind:'medal',title:'X',key:'ach|x'})===null,'новые достижения в кабинет не кладутся');
+   CK(/По видам/.test(h)&&/<svg|tro-art/.test(h),'шкаф: переключатель и рисунки на полках');CK(/Пустые места|Пока пусто|tro80/.test(h),'пустые места подписаны');
+   const n0=(s.trophies||[]).length;s.mms80=0;troTick80(s);CK((s.trophies||[]).length>n0&&(s.trophies||[]).some(t=>/мотоцикл/.test(t.title)),'мотофирма: таблички «Сотый мотоцикл»…');}
+  {G=newMotoGame('honda','jp','','normal','Т');const s=G;checkAch();CK(!Object.keys(s.ach||{}).length,'8.28: Хонда 1949 — на старте ни одного достижения ('+Object.keys(s.ach||{}).join(',')+')');
+   CK(!(s.trophies||[]).some(t=>String(t.key).startsWith('ach|')),'и ни одной медали-достижения в кабинете');
+   for(let i=0;i<3;i++){s.pending=[];step();}checkAch();CK(!s.ach.moto&&!s.ach.war,'«Два колеса» и «Пережили войну» не выдаются даром');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);

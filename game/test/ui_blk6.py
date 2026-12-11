@@ -159,6 +159,13 @@ with sync_playwright() as p:
     CK('Ford' in pg.evaluate("()=>sheet.hidden?'':sb.textContent"), 'лестница «Выпущено машин» — со сравнением')
     pg.screenshot(path=out + 'ach80_sheet.png'); pg.evaluate("()=>closeSheet()")
     CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (8.9 ступени): ' + '; '.join(errs[:2]))
+    # ---------- 8.28: кабинет трофеев ----------
+    load(pg, 'toyoda-1961-06')
+    pg.evaluate("()=>{tab='log';subSet(G,'log','emp');render();const e=document.getElementById('sec-trophies');if(e)e.scrollIntoView();}"); pg.wait_for_timeout(400)
+    CK(pg.evaluate("()=>!!document.querySelector('#sec-trophies [data-act=tro80]')"), '8.28: шкаф с переключателем «По годам» / «По видам»')
+    pg.screenshot(path=out + 'trophies.png')
+    pg.click('#sec-trophies [data-v=k]'); pg.wait_for_timeout(300); pg.screenshot(path=out + 'trophies_k.png')
+    CK(not errs and pg.evaluate("()=>ERRLOG.list.length") == 0, 'без ошибок страницы и журнала (8.28): ' + '; '.join(errs[:2]))
     ctx.close(); b.close()
 print(('OK' if not bad else 'ОШИБКИ') + ': %d из %d' % (ok, ok + bad))
 sys.exit(1 if bad else 0)
