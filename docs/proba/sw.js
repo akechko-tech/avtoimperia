@@ -1,5 +1,5 @@
 // Веб-проба для iPhone (папка /proba): свой кэш; чужие кэши (основная игра) не трогает
-const CACHE='avtoimperia-proba-v077';
+const CACHE='avtoimperia-proba-v080';
 const CORE=['./','./index.html','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 // трассы по настоящей местности (0.22: все ~80 мест, ≈10 МБ): сразу — только первые гонки 1895–1897 годов, остальные — в кэш при первой гонке
 const TERRAIN=['chartres','evanston','avignon','brighton','turbie'].map(id=>'./terrain/'+id+'.js');
