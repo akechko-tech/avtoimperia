@@ -59,3 +59,6 @@ ACT.tro80=function(d){const s=G;s.ui=s.ui||{};s.ui.tro80=d.v==='k'?'k':'y';reren
 ACT.tut80=function(d){if(d.v==='next'||d.v==='skip')tutNext80();else if(d.v==='stop')tutStop80(false);else if(d.v==='start'){tutStart80();try{closeSheet();}catch(e){errQuiet(e);}tab='plant';render();}};
 ACT.helpGo80=function(d){try{closeSheet();}catch(e){errQuiet(e);}ACT.tab({t:d.t,sec:d.sec||''});};
 {const f0=ACT.startgame;if(f0)ACT.startgame=function(){let on=false;try{const e=document.getElementById('tut80on');on=!!(e&&e.checked);}catch(x){errQuiet(x);}const r=f0.apply(this,arguments);try{if(on)tutStart80();else{const o=TUTS80();if(!o.done&&!o.on){o.done=0;tutSet80(o);}}tutApply80();}catch(x){errQuiet(x);}return r;};}
+
+// 6.6: патент на новую версию узла (16e-patv80.js)
+ACT.patV80=function(d){const s=G;if(patVerDo80(s,d.id)){save();try{openOwn(null);}catch(e){errQuiet(e);}rerender();flushToasts();}};

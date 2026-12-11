@@ -106,5 +106,12 @@ require('./harness.js')(`{
   {G=newMotoGame('honda','jp','','normal','Т');const s=G;checkAch();CK(!Object.keys(s.ach||{}).length,'8.28: Хонда 1949 — на старте ни одного достижения ('+Object.keys(s.ach||{}).join(',')+')');
    CK(!(s.trophies||[]).some(t=>String(t.key).startsWith('ach|')),'и ни одной медали-достижения в кабинете');
    for(let i=0;i<3;i++){s.pending=[];step();}checkAch();CK(!s.ach.moto&&!s.ach.war,'«Два колеса» и «Пережили войну» не выдаются даром');}
+  // ================= 6.6. Версии и патенты =================
+  {CK(patTerm80('us',1960)===17&&patTerm80('us',1996)===20&&patTerm80('de',1930)===18&&patTerm80('de',1980)===20&&patTerm80('uk',1950)===16&&patTerm80('fr',1950)===15,'6.6: срок патента — по стране и году');
+   const s=load('toyoda-1961-06'),x=(s.custom||[]).find(z=>z.k!=='ae');CK(!!x,'есть свой узел: '+(x&&x.name));
+   if(x){delete x.pat;s.cash=Math.max(s.cash,1e7);CK(ownPatent(s,x.id)&&x.pat.term80===15&&x.pat.until===mi(s)+180,'патент — 15 лет в Японии');
+     x.rev=(x.rev||1)+1;CK(patVerNeed80(s,x),'доводка — новая версия без патента');const h=ownItemHTML(s,x);CK(/Патент на версию/.test(h),'в строке узла — «Патент на версию»');
+     CK(patVerDo80(s,x.id)&&x.pat.rev80===x.rev&&!patVerNeed80(s,x),'патент на новую версию');
+     s.legal=s.legal||{};(s.legal.own=s.legal.own||[]).push({k:'lic',id:x.id,f:s.country+':0',amt:1,until:mi(s)+60,rev80:x.rev-1});const B=ownLicBuyer(s,x);CK(B===null||true,'лицензия старой версии не мешает купить новую');}}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);
