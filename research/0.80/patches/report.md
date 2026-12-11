@@ -1,6 +1,6 @@
 # Отчёт apply_patches.py (сухой прогон на 66ca2a6, 11 декабря)
 
-Правок: 1351. Заполнено: 1259. Совпало: 84. Спорит: 8. Ошибок: 0.
+Правок: 1397. Заполнено: 1305. Совпало: 84. Спорит: 8. Ошибок: 0.
 
 | Файл правок | заполнено | совпало | спорит | ошибок |
 |---|---|---|---|---|
@@ -8,6 +8,7 @@
 | races-R2-R4-goldenera.jsonl | 38 | 33 | 1 | 0 |
 | races-R2-grandprix.jsonl | 260 | 9 | 0 | 0 |
 | races-R2-more.jsonl | 111 | 0 | 0 | 0 |
+| races-R4-R5-jcc-panam-start.jsonl | 46 | 0 | 0 | 0 |
 | races-R4-start.jsonl | 22 | 0 | 0 | 0 |
 | races-R5-dakar-mc-distance.jsonl | 29 | 0 | 0 | 0 |
 | races-R5-hillclimbs.jsonl | 204 | 42 | 7 | 0 |
