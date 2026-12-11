@@ -20,7 +20,9 @@
      "https://www.mycitymag.com/general-motors-flints-historypart-1-early-years",
      "https://www.buickclub.org/bmd-a-brief-history"
     ],
-    "img": null
+    "img": "wiki:Buick Model B",
+    "img_what": "Buick Model B, 1904",
+    "img_year": null
    }
   ],
   "who": [
@@ -30,7 +32,9 @@
      "https://www.buickclub.org/bmd-a-brief-history",
      "http://news.gm.com/heritage/durant"
     ],
-    "img": null
+    "img": "wiki:William C. Durant",
+    "img_what": "портрет Дюранта",
+    "img_year": null
    },
    {
     "say": "Дэвид Бьюик — изобретатель, инженер Уолтер Марр сделал двухцилиндровый мотор с верхними клапанами.",

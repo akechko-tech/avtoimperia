@@ -177,7 +177,7 @@ function amb80Check(s){const S=s&&s.clip80;if(!S||!S.steps||!S.steps.length||s.o
     if(v>=x.v){x.st=1;x.at=s.y;const t=`Веха амбиции «${amb80Name(S)}» взята${s.y<x.y?' раньше срока':''}: ${x.t}.`;addLog('🎯 '+t,'good');
       try{pushEvent({own:1,kicker:'Ваша амбиция',title:'Веха взята',text:t,choices:[['Дальше','ok']]},true);}catch(e){errQuiet(e);}}
     else if(s.y>x.y){x.st=-1;x.at=s.y;addLog(`🎯 Веха амбиции «${amb80Name(S)}» упущена: ${x.t} (сейчас — ${fmtN(v)}).`,'bad');}});}
-function amb80HTML(s){const S=s&&s.clip80;if(!S||!S.amb)return '';const st=S.steps||[];
+function amb80Box(s){const S=s&&s.clip80;if(!S||!S.amb)return '';const st=S.steps||[];
   return `<div class="sg-now amb80"><b>Ваша амбиция: ${esc(amb80Name(S))}</b>${st.length?`<ul>${st.map(x=>`<li class="${x.st>0?'ok':x.st<0?'miss':''}">${x.st>0?'✓':x.st<0?'✗':'○'} ${esc(x.t)}${x.st?'':` — сейчас ${fmtN(amb80Now(s,x.k))}`}</li>`).join('')}</ul>`:''}</div>`;}
 
 /* ---------- 4. обёртки: клип — через очередь фильма ---------- */
@@ -195,6 +195,6 @@ function clip80Queue(s){if(!clip80Want(s))return false;s.pending.push({saga:CLIP
 // карточка «Фильм»: «Начало партии» — смотреть снова, амбиция и вехи
 {const k0=sagaCard;sagaCard=function(s){let h='';try{h=k0.apply(this,arguments);}catch(e){errQuiet(e);}
   const C=clip80Of(s),seen=s&&((s.clip80&&s.clip80.seen)||!clip80Early(s));if(!C)return h;
-  const btn=`<button class="sg-li ${seen?'got':''}" ${seen?`data-act="sagaReplay" data-k="${CLIP80_ID}"`:'disabled'}><b>▶ Начало партии</b><small>${seen?'ситуация, кто есть кто, вызов, пути, амбиция — смотреть снова ▸':'откроется после первой главы'}</small></button>`+amb80HTML(s);
+  const btn=`<button class="sg-li ${seen?'got':''}" ${seen?`data-act="sagaReplay" data-k="${CLIP80_ID}"`:'disabled'}><b>▶ Начало партии</b><small>${seen?'ситуация, кто есть кто, вызов, пути, амбиция — смотреть снова ▸':'откроется после первой главы'}</small></button>`+amb80Box(s);
   if(!h)return `<section class="card sg-card" id="sec-saga"><div class="row"><h2>🎬 Начало партии</h2></div><div class="sg-list">${btn}</div></section>`;
   return h.replace('<div class="sg-list">','<div class="sg-list">'+btn);};}

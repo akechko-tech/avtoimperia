@@ -28,7 +28,9 @@
      "https://www.alsace-histoire.org/netdba/bugatti-ettore",
      "https://www.bugatti.com/the-bugatti-heritage/chronicles"
     ],
-    "img": null
+    "img": "wiki:Ettore Bugatti",
+    "img_what": "портрет Этторе Бугатти",
+    "img_year": null
    },
    {
     "say": "Друг-покровитель де Визкайя, акционер «Дармштедтер банка»: к концу года даст кредит на 10 машин.",
@@ -74,7 +76,9 @@
      "https://newsroom.bugatti.com/en/press-releases/the-genius-of-ettore-bugatti",
      "https://www.treccani.it/enciclopedia/ettore-bugatti_%28Dizionario-Biografico%29"
     ],
-    "img": null
+    "img": "wiki:Bugatti Type 13",
+    "img_what": "Bugatti Type 13, 1910",
+    "img_year": null
    },
    {
     "t": "Продать проект «Дойц»",

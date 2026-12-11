@@ -106,6 +106,13 @@ def gen_reels():
             if x.get('plant'):
                 if x.get('say'): d['plant'] = {'say': x.get('say')}
                 continue
+            t = clean(x.get('say'))
+            Qx = x.get('quote') or {}
+            if Qx.get('orig') and Qx.get('line') and x.get('c') is not None and not x.get('img') and keep(x, 'хроника', rid, n, t, 260):
+                # титр-кадр с настоящей цитатой: сначала фраза диктора, потом карточка цитаты (q, who)
+                o = {'c': clean(x.get('c')), 's': clean(x.get('s')), 'say': t}; SH.append(o)
+                qt = clean(Qx.get('line')); SRC_ROWS.append(['хроника', rid, str(n) + 'q', qt, ' '.join(srcs(Qx) or srcs(x))])
+                SH.append({'q': qt, 'who': clean(Qx.get('who')) + (', ' + clean(Qx.get('when')) if Qx.get('when') else ''), 'say': qt}); continue
             if x.get('c') is not None and not x.get('img'):
                 o = {'c': clean(x.get('c')), 's': clean(x.get('s'))}
                 t = clean(x.get('say'))

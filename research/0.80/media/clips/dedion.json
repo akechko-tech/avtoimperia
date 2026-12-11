@@ -27,14 +27,18 @@
      "https://en.wikipedia.org/wiki/Jules-Albert_de_Dion",
      "http://mini.43.free.fr/4009acf.html"
     ],
-    "img": null
+    "img": "wiki:Jules-Albert de Dion",
+    "img_what": "портрет маркиза де Диона",
+    "img_year": null
    },
    {
     "say": "Жорж Бутон делает быстроходный бензиновый мотор: около 2 000 об/мин против 600 у соперников.",
     "src": [
      "https://puteaux.fr/wp-content/uploads/2024/03/Puteaux-et-De-Dion-Bouton-.pdf"
     ],
-    "img": null
+    "img": "wiki:Georges Bouton",
+    "img_what": "портрет Жоржа Бутона",
+    "img_year": null
    },
    {
     "say": "Шарль Трепарду, создатель паровых котлов и «моста де Дион», ушёл: он не принял бензин.",
@@ -71,7 +75,9 @@
      "https://en.wikipedia.org/wiki/De_Dion-Bouton",
      "https://www.universalis.fr/encyclopedie/albert-dion"
     ],
-    "img": null
+    "img": "wiki:De Dion-Bouton",
+    "img_what": "De Dion-Bouton, автомобили и моторы",
+    "img_year": null
    },
    {
     "t": "Остаться на паре",

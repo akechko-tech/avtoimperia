@@ -18,7 +18,9 @@
      "https://lautomobileancienne.com/renault-type-a",
      "https://www.planeterenault.com/15-histoire/18-entreprise/5387-1-debuts-louis-renault-sa-voiturette-1898-1914"
     ],
-    "img": null
+    "img": "wiki:Renault Voiturette",
+    "img_what": "Renault Voiturette 1898–1903",
+    "img_year": null
    }
   ],
   "who": [
@@ -28,7 +30,9 @@
      "https://www.planeterenault.com/15-histoire/18-entreprise/5387-1-debuts-louis-renault-sa-voiturette-1898-1914",
      "https://chateaudecompiegne.fr/collection/periode/naissance-et-evolution-de-lautomobile"
     ],
-    "img": null
+    "img": "wiki:Louis Renault (industrialist)",
+    "img_what": "портрет Луи Рено",
+    "img_year": null
    },
    {
     "say": "Братья Марсель и Фернанд дадут деньги: «Рено Фрер», 60 000 франков, основана 25 февраля.",
@@ -36,7 +40,9 @@
      "https://fr.wikipedia.org/wiki/Marcel_Renault",
      "https://sites.google.com/view/associationrenaulthistoire/un-peu-d-histoire/chronique-renault/a-i-la-periode-louis-renault-1898-1944/1-des-debuts-dynamiques-1898---1914"
     ],
-    "img": null
+    "img": "wiki:Marcel Renault",
+    "img_what": "портрет Марселя Рено",
+    "img_year": null
    },
    {
     "say": "Соперники: «Пежо» — 156 машин в 1898 году, «Панар» — 240 в 1897-м. У Рено 6 рабочих.",
