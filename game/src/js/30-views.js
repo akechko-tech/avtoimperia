@@ -251,7 +251,6 @@ function vModels(){
     const more=()=>`<div class="meta"><div>Продано<b>${md.status==='prod'?fmtN(md.lastSold):'—'}</b></div><div>Спрос<b>${md.status==='prod'?fmtD(md.lastDem):'—'}</b></div><button class="mx" data-act="chx" data-k="cost" data-id="${md.id}" aria-label="Себестоимость: как посчитано">Себест.<i class="xi">i</i><b>${money(uc)}</b></button><div>Маржа<b class="${margin<0?'bad':''}">${money(margin)}</b>${md.status==='prod'?`<small class="${margin-offPer<0?'bad':'muted'}">после конторы ${money(margin-offPer)}</small>`:''}</div></div>
       ${el}
       ${(md.raceBoost||0)>mi(s)?'<p class="small good" style="margin-top:6px">Слава гоночной победы: покупатели выбирают вас охотнее</p>':''}
-      ${md.dv&&md.status!=='off'&&md.status!=='dev'&&typeof dvCardHTML==='function'?dvCardHTML(md,s):''}
       ${(md.rr||0)>0.002?`<p class="small good" style="margin-top:6px">🏁 Доведена гонками: поломок меньше на ${Math.round(md.rr*100)}%, мощность +${(Math.round((md.rp||0)*1000)/10).toString().replace('.',',')}%</p>`:''}
       ${md.status==='prod'?fold(fk('co'),'Себестоимость',costHTML(md,s),false,`${money(uc)} за ${isMoto(md)?'мотоцикл':'машину'} при выпуске ≈ ${fmtD(Math.max(1,modelVol(md)))} в месяц`):''}
       ${fold(fk('rv'),'Против соперников',`${TH?`<p class="small ${TH.tone}" style="margin-top:6px">🚚 <b>${esc(TH.txt)}</b> <span class="muted">· ${esc(TH.use)}: ${cpkTxt(TH.cp)} против ${cpkTxt(TH.cR)}</span></p>`:''}
@@ -264,9 +263,9 @@ function vModels(){
       ${fold(fk('ar'),'Как выглядит',`<div class="carbox${enter}">${carArt(md,{anim:md.status==='prod'})}</div>${carGallery(md)}`,false,'рисунок и виды со всех сторон')}
       <div class="row small muted" style="margin-top:10px"><span>Всего продано</span><span class="num">${md.totalSold.toLocaleString('ru-RU')}</span></div>`;
     const body=open?`
-      ${ctl}
+      ${typeof fixTopHTML80==='function'?fixTopHTML80(md,s):''}${ctl}
       ${typeof sportFixLine==='function'?sportFixLine(md,s):''}${typeof eqCardLine==='function'?eqCardLine(md,s):''}${typeof normLine==='function'&&s.y>=1961?normLine(md,s):''}${lostLine(md)}${truckHint(md,s)}${stockWarn(md)?'<p class="small warn" style="margin-top:6px">Машины копятся на складе и дешевеют: снизьте выпуск или цену.</p>':''}${overpower(md)?'<p class="small bad" style="margin-top:6px">Мотор слишком мощный для рамы: поломки бьют по репутации.</p>':''}
-      ${md.status==='dev'?more():fold(fk('more'),'Подробнее',isOpen(fk('more'),false)?more():'',false,'цена по странам, себестоимость, против соперников, устройство, вид')}
+      ${typeof devCancelHTML80==='function'?devCancelHTML80(md,s):''}${md.status==='dev'?more():fold(fk('more'),'Подробнее',isOpen(fk('more'),false)?more():'',false,'цена по странам, себестоимость, против соперников, устройство, вид')}
       ${md.status==='prod'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="retire" data-id="${md.id}">Снять с производства</button></div>`:''}
       ${md.status==='sale'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="saleNow" data-id="${md.id}">Отдать остаток перекупщикам (−50%)</button></div>`:''}
       ${md.status==='off'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="revive" data-id="${md.id}">Вернуть в производство</button></div>`:''}`:ctl;
