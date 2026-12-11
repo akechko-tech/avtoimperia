@@ -87,7 +87,7 @@ function vFin80(){const s=G,L=s.last,sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.
     <p class="small" style="margin-top:6px">${own>=0.75?'От 75 % решения только ваши.':own>=0.5?'Меньше 75 %: совладельцы могут заблокировать продажу завода или марки, слияние, новый выпуск акций и крупный кредит.':'Меньше половины: в январе совладельцы объявляют план года, и год идёт строго по нему.'}</p>
     ${plan&&own<0.5?`<p class="small warn">План на ${s.y} год: ${plan.no.map(k=>CO_PLAN80[k]).join(', ')}.</p>`:''}${typeof bbShare==='function'&&bbShare(s)>0?'<button class="btn sm" data-act="bbOpen" style="margin-top:6px">Выкупить доли</button>':''}</section>`;
   const inv=`<section class="card" id="fc-fininv80"><span class="label">Вложения</span>${(()=>{try{return invHTML(s);}catch(e){errQuiet(e);return '';}})()}${(()=>{try{return finCreditHTML(s);}catch(e){errQuiet(e);return '';}})()}
-    <p class="small muted" style="margin-top:6px">Своя цепочка поставок — в строке «Поставщики» выше; авиакомпания — в «Небе», когда открыт авиацех.</p></section>`;
+    ${typeof alCardHTML80==='function'?alCardHTML80(s):''}<p class="small muted" style="margin-top:6px">Своя цепочка поставок — в строке «Поставщики» выше.</p></section>`;
   return advisorCard(s,'fin')+head+pnl+src+pow+inv;}
 // «Завод» без складки «Финансы» — она переехала во вкладку
 {const f0=vPlant;VPLANT80=f0;vPlant=function(){const h=f0.apply(this,arguments);try{return h.replace(/<section id="fc-fin"[\s\S]*?<\/section>/,'').replace(/<section class="card"><div class="row"><span class="label">Касса по месяцам<\/span>[\s\S]*?<\/section>/,'');/* касса по месяцам — в «Финансах» (8.10) */}catch(e){errQuiet(e);return h;}};}

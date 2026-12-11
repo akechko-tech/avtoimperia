@@ -66,3 +66,6 @@ ACT.patV80=function(d){const s=G;if(patVerDo80(s,d.id)){save();try{openOwn(null)
 // 6.7: карточка чужого узла (16f-forn80.js)
 ACT.fnCard80=function(d){fnSheet80(G,d.id);};
 ACT.fnTake80=function(d){const s=G;if(patNodeTake(s,d.id,d.v)){closeSheet();save();rerender();flushToasts();}else toast('Не хватает денег');};
+
+// 4.12: своя авиакомпания (30u-airline80.js)
+ACT.al80=function(d){const s=G,A=s.al80;let ok=false;if(d.v==='new')ok=alCreate80(s,+d.n);else if(d.v==='buy')ok=alBuy80(s);else if(d.v==='pay'&&A){A.pay=+d.n;ok=true;}else if(d.v==='add'&&A){const n=+d.n;if(!noPay(s,n)){s.cash-=n;A.cap+=n;ok=true;}}if(ok){save();rerender();flushToasts();}else toast('Не хватает денег');};

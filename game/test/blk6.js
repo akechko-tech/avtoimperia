@@ -118,5 +118,8 @@ require('./harness.js')(`{
    CK(!!N,'6.7: соперник довёл узел');if(N){CK(/: .* — /.test(N.x.name)&&N.term80>0,'название по сути: «'+N.x.name+'», срок '+N.term80+' лет');
      const h=fnCardHTML80(s,N);CK(/ваш лучший/.test(h)&&/Условия/.test(h)&&/до [0-9]{4} года/.test(h)&&/по суду/.test(h),'карточка: числа против вашего лучшего, условия, патент, риск копии');
      CK(/Карточка/.test(patCardHTML(s)),'в «Патентах» — кнопка «Карточка»');CK(/Против вашего лучшего узла/.test(fnText80(s,N)),'в газете — числа');}}
+  // ================= 4.12. Своя авиакомпания =================
+  {const s=load('ford-1957-06');delete s.al80;CK(/Основать/.test(alCardHTML80(s))&&/Pan American/.test(alCardHTML80(s)),'4.12: авиакомпания — основать или купить «Pan American»');
+   const c0=s.cash;CK(alBuy80(s)&&s.al80&&s.cash<c0,'купить');s.al80.pay=1;const c1=s.cash;alTick80(s);CK(s.al80.pr!==0,'работает сама: прибыль месяца '+s.al80.pr);CK(/капитал/.test(vFin80()),'в «Финансах», во вложениях');}
   console.log((bad?'ОШИБКИ':'OK')+': '+ok+' из '+(ok+bad));if(bad)process.exitCode=1;
 }`);
