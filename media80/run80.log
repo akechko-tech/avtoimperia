@@ -1,22 +1,92 @@
-== job wikitext
-wikitext 393 pages
-== job minjust
-get retry 1 https://minjust.gov.ru/uploaded/files/exportfsm.csv <HTTPError 403: 'Forbidden'>
-get retry 2 https://minjust.gov.ru/uploaded/files/exportfsm.csv <HTTPError 403: 'Forbidden'>
-get retry 3 https://minjust.gov.ru/uploaded/files/exportfsm.csv <HTTPError 403: 'Forbidden'>
-minjust fail https://minjust.gov.ru/uploaded/files/exportfsm.csv RuntimeError('get failed: https://minjust.gov.ru/uploaded/files/exportfsm.csv')
-get retry 1 https://minjust.gov.ru/ru/extremist-materials/?download=csv <HTTPError 403: 'Forbidden'>
-get retry 2 https://minjust.gov.ru/ru/extremist-materials/?download=csv <HTTPError 403: 'Forbidden'>
-get retry 3 https://minjust.gov.ru/ru/extremist-materials/?download=csv <HTTPError 403: 'Forbidden'>
-minjust fail https://minjust.gov.ru/ru/extremist-materials/?download=csv RuntimeError('get failed: https://minjust.gov.ru/ru/extremist-materials/?download=csv')
 == job cut
+cut m80_cn_yuda 240 s 2931019
+cut m80_cn_lianhuan 225 s 2754963
+cut m80_cn_erquan 240 s 2926323
+cut m80_cn_yangguan 240 s 2960712
+cut m80_cn_zuiyu 240 s 2969976
+cut m80_cz_slavonic2 208 s 2504807
+cut m80_cz_smetana 176 s 2143983
+cut m80_cz_polka1908 110 s 906153
+cut m80_cz_lvisilou 154 s 1267875
+cut m80_de_kollo1 174 s 1427412
+cut m80_de_kollo2 161 s 1323026
+cut m80_de_boccaccio1 211 s 1733683
+cut m80_de_boccaccio2 231 s 1894898
+cut m80_de_zinn2 94 s 1148834
+cut m80_fr_lanciers1 105 s 1262784
+cut m80_fr_lanciers2 115 s 1412860
+cut m80_fr_lanciers3 108 s 1303409
+cut m80_fr_lanciers4 104 s 1254778
+get retry 1 https://upload.wikimedia.org/wikipedia/commons/f/f8/Quadrille_des_lanciers_5_-_les_lanciers.ogg?utm_source=commons.wikim <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+get retry 2 https://upload.wikimedia.org/wikipedia/commons/f/f8/Quadrille_des_lanciers_5_-_les_lanciers.ogg?utm_source=commons.wikim <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+get retry 3 https://upload.wikimedia.org/wikipedia/commons/f/f8/Quadrille_des_lanciers_5_-_les_lanciers.ogg?utm_source=commons.wikim <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+get retry 4 https://upload.wikimedia.org/wikipedia/commons/f/f8/Quadrille_des_lanciers_5_-_les_lanciers.ogg?utm_source=commons.wikim <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+cut m80_fr_lanciers5 234 s 2850947
+cut m80_in_ekla 193 s 2364226
+cut m80_in_phule 88 s 1078415
 cut m80_in_tor 204 s 2494634
+cut m80_in_dariye 171 s 2088102
+cut m80_in_mukti 217 s 2646652
 cut m80_in_pran 100 s 1224090
+cut m80_in_porano 240 s 2937346
+cut m80_in_jibono 173 s 2118705
 cut m80_in_hridoy 194 s 2373099
+get retry 1 https://upload.wikimedia.org/wikipedia/commons/3/3c/Kimigayo_and_Kimigayo_March_1909.opus?utm_source=commons.wikimedia.o <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+get retry 2 https://upload.wikimedia.org/wikipedia/commons/3/3c/Kimigayo_and_Kimigayo_March_1909.opus?utm_source=commons.wikimedia.o <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+get retry 3 https://upload.wikimedia.org/wikipedia/commons/3/3c/Kimigayo_and_Kimigayo_March_1909.opus?utm_source=commons.wikimedia.o <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+get retry 4 https://upload.wikimedia.org/wikipedia/commons/3/3c/Kimigayo_and_Kimigayo_March_1909.opus?utm_source=commons.wikimedia.o <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+cut m80_jp_kimigayo 201 s 1654330
+cut m80_kr_arirang_usas 109 s 1327284
 cut m80_kr_jindo 92 s 1129524
+cut m80_kr_gangwon 72 s 884147
+cut m80_kr_old 87 s 1073707
 cut m80_kr_doraji 101 s 1245579
+cut m80_kr_ganggang 72 s 885123
+cut m80_kr_dongdaemun 87 s 1053906
 cut m80_kr_gunbam 60 s 741327
+cut m80_kr_baen 131 s 1592970
+cut m80_ru_toska 159 s 1307099
 cut m80_ru_vorot 121 s 1480672
+cut m80_se_bakmes 146 s 1197119
+cut m80_se_frisell 168 s 1385086
+cut m80_se_mockfjard 143 s 1178596
+cut m80_se_bondbrollop 170 s 1401071
+cut m80_se_tjossan 173 s 1420185
+cut m80_se_skutta 182 s 1495680
+cut m80_se_oschi 184 s 1512109
+cut m80_se_koss 180 s 1476483
+cut m80_se_franke 152 s 1235032
+cut m80_se_hupfata 180 s 1479326
+cut m80_se_fjallnas 139 s 1145239
+cut m80_se_vastgota 212 s 1747201
+cut m80_se_trekarl 146 s 1202277
+cut m80_se_vallat 142 s 1166398
+cut m80_se_ostgota 146 s 1205634
+cut m80_se_hamberg 174 s 1432699
+cut m80_se_schottis 161 s 1321009
+cut m80_se_hammarby 188 s 1544367
+cut m80_se_sundsvall 182 s 1496758
+cut m80_se_grasko 167 s 1372151
+cut m80_se_bagskytt 168 s 1382140
+cut m80_se_varmland 181 s 1487949
+cut m80_se_medhenne 146 s 1204676
+cut m80_se_amorin 178 s 1461531
+cut m80_se_parad 142 s 1165983
+cut m80_se_kellna 169 s 1390212
+cut m80_se_potpurri1 154 s 1263460
+cut m80_se_potpurri2 154 s 1266112
+cut m80_uk_lovenest 179 s 1498165
+cut m80_uk_idol 180 s 1481742
+cut m80_us_connecticut 165 s 1355254
+cut m80_us_boston 175 s 1437267
+cut m80_us_threeoclock 184 s 1512788
+cut m80_us_charleston 186 s 1529967
+cut m80_us_rhapsody 240 s 2933070
+cut m80_us_sgb 240 s 2967287
+cut m80_us_hawaii 189 s 1544788
+cut m80_us_crows 208 s 2493353
+cut m80_us_wayth 240 s 2943723
+cut m80_us_power 240 s 2948171
 cut m80_us_comemay 240 s 2947772
 cut m80_us_valley 240 s 2937162
 cut m80_us_rubber 240 s 2944795
@@ -24,64 +94,21 @@ cut m80_it_funiculi 142 s 1173916
 cut m80_it_graziella 240 s 1979636
 cut m80_it_angelare 146 s 1203747
 cut m80_it_luna 176 s 1447481
+get retry 1 https://upload.wikimedia.org/wikipedia/commons/e/e9/ICBSA_Donizetti_-_Canzona_marenara.ogg?utm_source=commons.wikimedia. <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+get retry 2 https://upload.wikimedia.org/wikipedia/commons/e/e9/ICBSA_Donizetti_-_Canzona_marenara.ogg?utm_source=commons.wikimedia. <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+get retry 3 https://upload.wikimedia.org/wikipedia/commons/e/e9/ICBSA_Donizetti_-_Canzona_marenara.ogg?utm_source=commons.wikimedia. <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
+get retry 4 https://upload.wikimedia.org/wikipedia/commons/e/e9/ICBSA_Donizetti_-_Canzona_marenara.ogg?utm_source=commons.wikimedia. <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
 cut m80_it_marenara 192 s 1578985
 cut m80_uk_daisy 135 s 1111540
-get retry 1 https://upload.wikimedia.org/wikipedia/commons/5/52/Vesta_Tilley_song_01.mp3?utm_source=commons.wikimedia.org&utm_campai <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
-get retry 2 https://upload.wikimedia.org/wikipedia/commons/5/52/Vesta_Tilley_song_01.mp3?utm_source=commons.wikimedia.org&utm_campai <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
-get retry 3 https://upload.wikimedia.org/wikipedia/commons/5/52/Vesta_Tilley_song_01.mp3?utm_source=commons.wikimedia.org&utm_campai <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
-get retry 4 https://upload.wikimedia.org/wikipedia/commons/5/52/Vesta_Tilley_song_01.mp3?utm_source=commons.wikimedia.org&utm_campai <HTTPError 429: 'Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on h
 cut m80_uk_tilley1 142 s 1173847
 cut m80_uk_naughty 240 s 1975694
 cut m80_uk_hello 177 s 1457631
 cut m80_ru_yablochko 164 s 1350406
 cut m80_ru_sopki_bragin 149 s 1228608
 cut m80_ru_kolokolchiki 189 s 1553137
-== job render
-anthem: download https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2
-anthem80: soundfont /home/runner/work/_temp/anthem80/MuseScore_General.sf2 MuseScore General (S. Christian Collins, MIT)
+cut m80_se_rolf1 128 s 1054423
+cut m80_se_ankar 191 s 1571562
+cut m80_jp_hakone 141 s 1725684
+cut m80_in_gauhar 216 s 1772686
 == job publish
-publish failed m80_in_hridoy.m4a release not found
-
-publish failed m80_in_pran.m4a release not found
-
-publish failed m80_in_tor.m4a release not found
-
-publish failed m80_it_angelare.m4a release not found
-
-publish failed m80_it_funiculi.m4a release not found
-
-publish failed m80_it_graziella.m4a release not found
-
-publish failed m80_it_luna.m4a release not found
-
-publish failed m80_it_marenara.m4a release not found
-
-publish failed m80_kr_doraji.m4a release not found
-
-publish failed m80_kr_gunbam.m4a release not found
-
-publish failed m80_kr_jindo.m4a release not found
-
-publish failed m80_ru_kolokolchiki.m4a release not found
-
-publish failed m80_ru_sopki_bragin.m4a release not found
-
-publish failed m80_ru_vorot.m4a release not found
-
-publish failed m80_ru_yablochko.m4a release not found
-
-publish failed m80_uk_daisy.m4a release not found
-
-publish failed m80_uk_hello.m4a release not found
-
-publish failed m80_uk_naughty.m4a release not found
-
-publish failed m80_uk_tilley1.m4a release not found
-
-publish failed m80_us_comemay.m4a release not found
-
-publish failed m80_us_rubber.m4a release not found
-
-publish failed m80_us_valley.m4a release not found
-
-published total 0 of 22
+published total 317 of 99
