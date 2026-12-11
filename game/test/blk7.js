@@ -1,0 +1,48 @@
+// 0.80, блок 7 «Гонки» в node: паспорта (1.3.1), календарь (1.3.4), хозяин за рулём (8.7, 8.26, 8.50), переезды (8.12),
+// допуск и омологация, заявка на сезон «Формулы-1», стартовые (8.7), «Цзефан» и эталон грузовика Китая (8.48, п. 6–7).
+//   node game/test/blk7.js
+const S=require('./saves.js');global.__S=S;
+require('./harness.js')(`{
+  let ok=0,bad=0;const CK=(c,n)=>{if(c)ok++;else{bad++;console.log('ПРОВАЛ: '+n);}};
+  console.warn=function(){};console.error=function(){};ERRLOG.mute=1;BOTS_OFF=true;
+  // 1.3.1: паспорт у каждого заезда, непроведённых нет
+  const L=RACES.filter(r=>!r.match&&!r.dx);
+  CK(L.every(r=>pass80(r)),'у каждого заезда календаря — паспорт');
+  CK(!L.some(r=>pass80(r).h0===0),'заездов, которых в истории не было, в календаре нет');
+  CK(RACE_OFF80.has('board0-1921')&&RACE_OFF80.has('turbie-1914'),'дощатый трек 1921 и Ла-Тюрби 1914 убраны');
+  const mm=raceByKey('mille-1955');CK(mm&&raceWhen80(mm)==='30 апреля — 1 мая 1955 года'&&mm.km===1597&&mm.m===3,'Милле Милья 1955 — 30 апреля — 1 мая, 1 597 км, апрель');
+  const lm=raceByKey('lemans-1955'),h=passHTML80(lm);CK(/13,5 км/.test(h)||/13,492/.test(h)||/Circuit de la Sarthe/.test(h),'паспорт Ле-Мана 1955 — трасса и круг');
+  CK(/Hawthorn/.test(h)&&/Jaguar/.test(h),'Ле-Ман 1955 — победители и машина');
+  // 1.3.4: в месяце не больше трёх гонок (кроме одного тесного месяца), проходных больше двух нет
+  const by={};L.forEach(r=>{const k=r.y+'-'+r.m;(by[k]=by[k]||[]).push(r);});
+  const over=Object.entries(by).filter(([k,v])=>v.length>3);CK(over.length<=1,'больше трёх гонок — не больше одного месяца на век: '+over.map(x=>x[0]).join(','));
+  CK(!Object.values(by).some(v=>v.filter(r=>!raceBig80(r)).length>2),'проходных в месяце не больше двух');
+  CK(L.filter(r=>pass80(r).d).every(r=>r.m===+pass80(r).d.slice(5,7)-1||r.m0===+pass80(r).d.slice(5,7)-1),'месяц гонки — по дате паспорта (или сдвиг на соседний с пометкой)');
+  // 8.7, 8.26, 8.50: хозяин за рулём
+  let s=migrate(__S.read('lamborghini-1968-05'));G=s;const gp=RACES.find(r=>r.y===1968&&formulaRace(r));
+  CK(ownerKind80(s)==='am'&&!meAllowed80(s,gp).ok,'Ламборгини — любитель, в Гран-при за руль нельзя');
+  s=migrate(__S.read('tata-1961-05'));G=s;CK(!meAllowed80(s,RACES.find(r=>r.y===1961)).ok,'Тата в истории не гонялся — «Вы за рулём» нет');
+  CK(meAllowed80(s,{key:'x',match:1}).ok,'в пари с «Доски вызовов» — может любой герой');
+  s=migrate(__S.read('ford-1957-06'));G=s;CK(meAllowed80(s,raceByKey('mille-1957')||{key:'y',y:1957,t:'road'}).ok,'Форд в дорожной гонке — может');
+  s.ownerOff80={y:1950,race:'Тест'};CK(!meAllowed80(s,{key:'x',match:1}).ok,'любитель после серьёзной аварии — и в пари нельзя');delete s.ownerOff80;
+  // 8.12: переезды — не на кольцах
+  CK(!railOk80(raceByKey('lemans-1955'),{closed:true})&&!railOk80(raceByKey('argp-1957'),{closed:true}),'на кольцах и автодромах переездов нет');
+  CK(railOk80({key:'duel',dx:'train'},{}),'дуэль с экспрессом — как была');
+  // допуск: омологация ралли
+  s=migrate(__S.read('honda-1971-04'));G=s;const mc=RACES.find(r=>r.y===1971&&homolNeed80(r));
+  CK(mc&&homolNeed80(mc).n===500,'ралли 1971 года — группа 4, от 500 машин');
+  const md=s.models.find(m=>m.status==='prod'&&!isMoto(m));const was=md.made;md.made=10;CK(!raceCarsFor(s,mc).includes(md),'модель с 10 машинами в ралли не допущена');md.made=was;
+  CK(/допуск/.test(admitHTML80(s,mc)),'на карточке ралли — строка допуска');
+  // заявка на сезон «Формулы-1» с 1981 года
+  s.y=1980;s.m=9;s.rdept=Math.max(1,s.rdept||0);const f1=RACES.find(r=>r.y===1981&&f1Race80(r));
+  CK(f1&&raceCarsFor(s,f1).length===0,'без заявки на сезон 1981 машин в «Формуле-1» нет');
+  CK(seasonJoin80(s,1981)&&seasonReg80(s,1981),'заявка на сезон 1981 принята в октябре 1980');
+  s.y=1981;s.m=f1.m+1;const c0=s.cash;seasonTick80(s);CK(s.cash<c0&&s.season80[1981].miss===1,'пропуск этапа при заявке на сезон — штраф и расходы серии');
+  CK(startMoney80(s,RACES.find(r=>r.y===1957&&GP_IDS.includes(r.id)))>0,'стартовые Гран-при 1957 года — известной команде');
+  // 8.48, п. 6–7: «Цзефан» против ЗИС-150 — около 100 %
+  s=migrate(__S.read('rao-1961-09'));G=s;const jf=s.models.find(m=>m.legend==='faw_ca10');
+  CK(jf&&jf.b==='b92'&&jf.c==='c15'&&jf.w==='w11','«Цзефан» — кузов «Грузовик 4 т», рама и шины пятидесятых');
+  const C=classCompare(jf,s,'cn');CK(/ЗИС-150/.test(C.ref.name)&&C.S>0.9&&C.S<1.1,'«Цзефан» против ЗИС-150 — около 100 %: '+C.ref.name+' '+C.S.toFixed(2));
+  CK(!/V8|Rocket/.test(byId(ENGINES,C.ref.md.e).name),'в эталоне грузовика нет легкового V8');
+  console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
+}`);

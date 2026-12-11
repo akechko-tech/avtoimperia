@@ -72,3 +72,5 @@ ACT.al80=function(d){const s=G,A=s.al80;let ok=false;if(d.v==='new')ok=alCreate8
 
 // 8.42: заём и биржа своей страны (13e2-fin80.js)
 ACT.lot80=function(d){const s=G;let ok=false;if(d.v==='buy')ok=lotBuy80(s,+d.n);else if(d.v==='sell')ok=lotSellAll80(s);else if(d.v==='sbuy')ok=lsBuy80(s,+d.n);else if(d.v==='ssell')ok=lsSell80(s);if(ok){save();rerender();}else toast('Сейчас нельзя');};
+
+ACT.season80=function(d){const s=G;if(seasonJoin80(s,+d.v)){save();render();}flushToasts();};
