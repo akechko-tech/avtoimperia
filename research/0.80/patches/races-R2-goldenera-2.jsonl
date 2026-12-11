@@ -1,0 +1,31 @@
+{"key": "x79680-1925", "field": "venue.lap_km", "value": 17.7, "src": "http://goldenera.fi/gp2511.htm", "conf": "high", "batch": "18", "note": "goldenera: 40 кругов по 17,7 км, 19.09.1925"}
+{"key": "x79680-1925", "field": "venue.laps", "value": 40, "src": "http://goldenera.fi/gp2511.htm", "conf": "high", "batch": "18", "note": "goldenera: 40 кругов по 17,7 км, 19.09.1925"}
+{"key": "x79680-1925", "field": "venue.dist_km", "value": 708.0, "src": "http://goldenera.fi/gp2511.htm", "conf": "high", "batch": "18", "note": "goldenera: 40 кругов по 17,7 км, 19.09.1925"}
+{"key": "x79680-1927", "field": "venue.lap_km", "value": 17.315, "src": "http://goldenera.fi/gp2706.htm", "conf": "high", "batch": "18", "note": "goldenera: 40 кругов по 17,315 км; старт с ходу за пилотной машиной Mercedes в 10:00"}
+{"key": "x79680-1927", "field": "venue.laps", "value": 40, "src": "http://goldenera.fi/gp2706.htm", "conf": "high", "batch": "18", "note": "goldenera: 40 кругов по 17,315 км; старт с ходу за пилотной машиной Mercedes в 10:00"}
+{"key": "x79680-1927", "field": "venue.dist_km", "value": 692.6, "src": "http://goldenera.fi/gp2706.htm", "conf": "high", "batch": "18", "note": "goldenera: 40 кругов по 17,315 км; старт с ходу за пилотной машиной Mercedes в 10:00"}
+{"key": "x79680-1928", "field": "venue.lap_km", "value": 17.315, "src": "http://goldenera.fi/gp2806.htm", "conf": "high", "batch": "18", "note": "goldenera: 40 кругов по 17,315 км, 25.07.1928"}
+{"key": "x79680-1928", "field": "venue.laps", "value": 40, "src": "http://goldenera.fi/gp2806.htm", "conf": "high", "batch": "18", "note": "goldenera: 40 кругов по 17,315 км, 25.07.1928"}
+{"key": "x79680-1928", "field": "venue.dist_km", "value": 692.6, "src": "http://goldenera.fi/gp2806.htm", "conf": "high", "batch": "18", "note": "goldenera: 40 кругов по 17,315 км, 25.07.1928"}
+{"key": "x42022-1927", "field": "venue.lap_km", "value": 4.2, "src": "http://goldenera.fi/gp2704.htm", "conf": "high", "batch": "18", "note": "goldenera: Circuito Parioli, 100 кругов по 4,2 км"}
+{"key": "x42022-1927", "field": "venue.laps", "value": 100, "src": "http://goldenera.fi/gp2704.htm", "conf": "high", "batch": "18", "note": "goldenera: Circuito Parioli, 100 кругов по 4,2 км"}
+{"key": "x42022-1927", "field": "venue.dist_km", "value": 420.0, "src": "http://goldenera.fi/gp2704.htm", "conf": "high", "batch": "18", "note": "goldenera: Circuito Parioli, 100 кругов по 4,2 км"}
+{"key": "x42022-1928", "field": "venue.lap_km", "value": 13.05, "src": "http://goldenera.fi/gp2805.htm", "conf": "high", "batch": "18", "note": "goldenera: Circuito Tre Fontane, 30 кругов по 13,05 км"}
+{"key": "x42022-1928", "field": "venue.laps", "value": 30, "src": "http://goldenera.fi/gp2805.htm", "conf": "high", "batch": "18", "note": "goldenera: Circuito Tre Fontane, 30 кругов по 13,05 км"}
+{"key": "x42022-1928", "field": "venue.dist_km", "value": 391.5, "src": "http://goldenera.fi/gp2805.htm", "conf": "high", "batch": "18", "note": "goldenera: Circuito Tre Fontane, 30 кругов по 13,05 км"}
+{"key": "x42022-1929", "field": "venue.lap_km", "value": 13.05, "src": "http://goldenera.fi/gp2903.htm", "conf": "high", "batch": "18", "note": "goldenera: Circuito Tre Fontane, 30 кругов по 13,05 км"}
+{"key": "x42022-1929", "field": "venue.laps", "value": 30, "src": "http://goldenera.fi/gp2903.htm", "conf": "high", "batch": "18", "note": "goldenera: Circuito Tre Fontane, 30 кругов по 13,05 км"}
+{"key": "x42022-1929", "field": "venue.dist_km", "value": 391.5, "src": "http://goldenera.fi/gp2903.htm", "conf": "high", "batch": "18", "note": "goldenera: Circuito Tre Fontane, 30 кругов по 13,05 км"}
+{"key": "x42022-1927", "field": "format", "value": "road", "src": "http://goldenera.fi/gp2704.htm", "conf": "medium", "batch": "18", "note": "круг по дорогам у Рима (Парьоли — городские улицы; Тре-Фонтане — загородные дороги)"}
+{"key": "x42022-1928", "field": "format", "value": "road", "src": "http://goldenera.fi/gp2805.htm", "conf": "medium", "batch": "18", "note": "круг по дорогам у Рима (Парьоли — городские улицы; Тре-Фонтане — загородные дороги)"}
+{"key": "x42022-1929", "field": "format", "value": "road", "src": "http://goldenera.fi/gp2903.htm", "conf": "medium", "batch": "18", "note": "круг по дорогам у Рима (Парьоли — городские улицы; Тре-Фонтане — загородные дороги)"}
+{"key": "x6663-1929", "field": "venue.lap_km", "value": 4.5, "src": "http://goldenera.fi/gp2906.htm", "conf": "high", "batch": "18", "note": "goldenera: финал — 22 круга по овалу Монцы 4,5 км (три забега по 22 круга до него)"}
+{"key": "x6663-1929", "field": "venue.laps", "value": 22, "src": "http://goldenera.fi/gp2906.htm", "conf": "high", "batch": "18", "note": "goldenera: финал — 22 круга по овалу Монцы 4,5 км (три забега по 22 круга до него)"}
+{"key": "x6663-1929", "field": "venue.dist_km", "value": 99.0, "src": "http://goldenera.fi/gp2906.htm", "conf": "high", "batch": "18", "note": "goldenera: финал — 22 круга по овалу Монцы 4,5 км (три забега по 22 круга до него)"}
+{"key": "x95919-1923", "field": "venue.lap_km", "value": 44.6, "src": "http://goldenera.fi/gp2304.htm", "conf": "high", "batch": "18", "note": "goldenera: 6 кругов по 44,6 км"}
+{"key": "x95919-1923", "field": "venue.laps", "value": 6, "src": "http://goldenera.fi/gp2304.htm", "conf": "high", "batch": "18", "note": "goldenera: 6 кругов по 44,6 км"}
+{"key": "x95919-1923", "field": "venue.dist_km", "value": 267.6, "src": "http://goldenera.fi/gp2304.htm", "conf": "high", "batch": "18", "note": "goldenera: 6 кругов по 44,6 км"}
+{"key": "x95919-1923", "field": "format", "value": "road", "src": "http://goldenera.fi/gp2304.htm", "conf": "high", "batch": "18", "note": "круг по дорогам у Равенны"}
+{"key": "degp-1928", "field": "venue.lap_km", "value": 28.265, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "18", "note": "список Гран-при 1918–1940: Нюрбургринг, 18 кругов, 508,8 км"}
+{"key": "degp-1928", "field": "venue.laps", "value": 18, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "18", "note": "список Гран-при 1918–1940: Нюрбургринг, 18 кругов, 508,8 км"}
+{"key": "degp-1928", "field": "venue.dist_km", "value": 508.8, "src": "http://www.igleize.fr/gp/gpgold.htm", "conf": "medium", "batch": "18", "note": "список Гран-при 1918–1940: Нюрбургринг, 18 кругов, 508,8 км"}
