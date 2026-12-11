@@ -181,3 +181,35 @@ cut m80_in_gauhar 216 s 1772686
 == job render
 anthem: download https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf2
 anthem80: soundfont /home/runner/work/_temp/anthem80/MuseScore_General.sf2 MuseScore General (S. Christian Collins, MIT)
+== job publish
+published m80_de_kollo1.m4a
+published m80_de_kollo2.m4a
+published m80_in_mukti.m4a
+published m80_in_porano.m4a
+published m80_it_angelare.m4a
+published m80_it_funiculi.m4a
+published m80_it_graziella.m4a
+published m80_it_marenara.m4a
+published m80_kr_baen.m4a
+published m80_kr_dongdaemun.m4a
+published m80_kr_ganggang.m4a
+published m80_kr_gangwon.m4a
+published m80_kr_old.m4a
+published m80_ru_sopki_bragin.m4a
+published m80_ru_yablochko.m4a
+published m80_uk_daisy.m4a
+published m80_uk_hello.m4a
+published m80_uk_tilley1.m4a
+published m80_us_boston.m4a
+published m80_us_charleston.m4a
+published m80_us_comemay.m4a
+published m80_us_connecticut.m4a
+published m80_us_crows.m4a
+published m80_us_power.m4a
+published m80_us_rhapsody.m4a
+published m80_us_rubber.m4a
+published m80_us_sgb.m4a
+published m80_us_threeoclock.m4a
+published m80_us_valley.m4a
+published m80_us_wayth.m4a
+published total 314 of 79
