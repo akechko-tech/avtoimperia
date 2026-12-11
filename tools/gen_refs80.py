@@ -149,7 +149,7 @@ def main():
                     mk = (x.get('maker') or '').split('(')[0].split('/')[0].strip()
                     if not mk or mk.split()[0].lower() == mk0: continue
                     o = min(r['t'], int(x.get('to') or x['from'])) - max(r['y'], int(x['from'])) + 1
-                    if o > bo: bo = o; best = (x, mk)
+                    if o > bo or (o == bo and o > 0 and best and x['_f'] > best[0]['_f']): bo = o; best = (x, mk)   # при равном перекрытии — поздний файл
                 if best:
                     x, mk = best; nm = short(x['model'])
                     if nm.split() and nm.split()[0].lower() not in KNOWN and not nm.lower().startswith(mk.split()[0].lower()) and not re.match(r'[А-ЯЁ«]', nm): nm = (mk + ' ' + nm)[:44]
