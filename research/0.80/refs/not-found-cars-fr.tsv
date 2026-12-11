@@ -11,3 +11,12 @@ middle	1986-1989	мощность/объём/масса/цена Renault 21	не
 truck	1895-1934	truck: 1895-1934	ряд грузовиков средней грузоподъёмности не найден (довоенные источники не искал: Berliet, Renault, Citroën)
 truck	1935-1949	мощность/объём/цена Citroën T23	не найдено за 1-2 запроса
 truck	1978-2000	truck: 1978-2000	ряд не найден: Saviem J/RVI Midliner, Renault Master/B-серии (в 1982 B70 3,5–4,5 т) — данных продаж нет
+mini	1895-1948	mini: 1895-1948	малолитражек/циклокаров как отдельного массового класса не искал (De Dion-Bouton, Peugeot Bébé учтены в people)
+mini	1991-1992	mini: 1991-1992	не найдено
+mini	1993-2000	мощность/объём/масса/цена Twingo	не найдено
+lux	1895-1954	lux: 1895-1954	представительский класс: Panhard, Delage, Hispano-Suiza, Delahaye — ряд не искал
+sport	1895-1960	sport: 1895-1960	серийная спортивная машина класса не искалась (Delahaye, Talbot-Lago, Simca Sport, Facel Vega, Alpine A106)
+sport	1961-1975	самая продаваемая версия A110, цена	не найдено
+sport	1976-2000	sport: 1976-2000	ряд не искался (Alpine A310/GTA, Matra-Simca Bagheera/Murena, Peugeot 205 GTI, Renault Clio Williams)
+van	1895-1947	van: 1895-1947	развозной фургон до 1948: ряд не искал (Citroën T23, Renault Juvaquatre-фургон, Peugeot)
+van	1981-2000	van: 1981-2000	ряд не найден (Renault Trafic/Master, Citroën C25/Jumper, Peugeot J5/Boxer, Renault Express)
