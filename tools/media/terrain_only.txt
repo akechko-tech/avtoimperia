@@ -1,13 +1,7 @@
 # только эти места (пусто или нет файла — все)
-# 0.81 · трассы, 81.Т7: схемы по периодам — Монако, Монца, Монлери
-m81_monaco_1929
-m81_monaco_1955
-m81_monaco_1973
-m81_monaco_1976
-m81_monza_1922
-m81_monza_oval22
-m81_monza_florio
-m81_monza_1934
-m81_monza_1948
-m81_monza_1955
-m81_montlhery_1925
+# 0.81 · трассы, 81.Т8: исчезнувшие трассы — Нивель, Зандворт до 1972, Эйнтри, Риверсайд, Бугатти
+m81v_nivelles
+m81v_zandvoort
+m81v_aintree
+m81v_riverside
+m81v_bugatti
