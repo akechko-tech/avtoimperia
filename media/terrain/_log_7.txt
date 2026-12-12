@@ -1,0 +1,11 @@
+pits81 bologna 1 ways
+pits81 gueux 5 ways
+pits81 m81_imola_1980 16 ways
+pits81 m81c_donington 5 ways
+pits81 m81c_sebring 1 ways
+pits81 m81v_nivelles 0 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 monza 50 ways
+pits81 savio 9 ways
+pits81 tours 16 ways

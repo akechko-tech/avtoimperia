@@ -1,0 +1,13 @@
+pits81 beverly 1 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 guadarrama 2 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 m81_gueux_1954 5 ways
+pits81 m81c_dijon 3 ways
+pits81 m81c_ricard 11 ways
+pits81 m81v_bugatti 44 ways
+pits81 montlhery 0 ways
+pits81 savannah 18 ways
+pits81 terramar 0 ways
