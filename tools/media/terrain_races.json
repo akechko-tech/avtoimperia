@@ -3151,6 +3151,1146 @@
     }
    ],
    "closed": true
+  },
+  {
+   "id": "m81_monaco_1929",
+   "name": "Монако, круг 1929–1954 (3,180 км)",
+   "year": 1929,
+   "host": "mc",
+   "kind": "road",
+   "pop": 0.8,
+   "popmin": 0.4,
+   "maxkm": 6,
+   "pts": [
+    {
+     "q": "Virage Sainte-Dévote, Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.73694,
+      7.421475
+     ]
+    },
+    {
+     "q": "Avenue d'Ostende, Monaco",
+     "ll": [
+      43.737497,
+      7.425098
+     ]
+    },
+    {
+     "q": "Place Massenet, Monte-Carlo, Monaco",
+     "ll": [
+      43.738494,
+      7.427877
+     ]
+    },
+    {
+     "q": "Place du Casino, Monte-Carlo, Monaco",
+     "ll": [
+      43.739404,
+      7.427191
+     ]
+    },
+    {
+     "q": "Avenue des Beaux-Arts, Monte-Carlo, Monaco",
+     "ll": [
+      43.739958,
+      7.427551
+     ]
+    },
+    {
+     "q": "Virage Mirabeau, Avenue Princesse Grace / Avenue de Monte-Carlo, Monaco",
+     "ll": [
+      43.741114,
+      7.428814
+     ]
+    },
+    {
+     "q": "Fairmont Monte Carlo hairpin, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.740203,
+      7.429601
+     ]
+    },
+    {
+     "q": "Virage Mirabeau Bas, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74068,
+      7.429336
+     ]
+    },
+    {
+     "q": "Virage du Portier, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74109,
+      7.430238
+     ]
+    },
+    {
+     "q": "Tunnel de Monaco, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.739356,
+      7.430072
+     ]
+    },
+    {
+     "q": "Quai des États-Unis, Monaco",
+     "ll": [
+      43.736873,
+      7.423077
+     ]
+    },
+    {
+     "q": "Virage du Tabac, Quai des États-Unis, Monaco",
+     "ll": [
+      43.736779,
+      7.422253
+     ]
+    },
+    {
+     "q": "Quai Kennedy, Monaco",
+     "ll": [
+      43.734125,
+      7.422472
+     ]
+    },
+    {
+     "q": "Quai Antoine 1er / Boulevard Albert 1er, Monaco, ancien gazomètre",
+     "ll": [
+      43.733047,
+      7.422
+     ]
+    },
+    {
+     "q": "Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.735735,
+      7.421216
+     ]
+    }
+   ],
+   "loop": true,
+   "two_way": true,
+   "lang": "fr",
+   "about": "Монако, круг 1929–1954 (3,180 км) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Circuit_de_Monaco, https://fr.wikipedia.org/wiki/Circuit_de_Monaco",
+   "lap_km": 3.18
+  },
+  {
+   "id": "m81_monaco_1955",
+   "name": "Монако, круг 1955–1972 (3,145 км)",
+   "year": 1955,
+   "host": "mc",
+   "kind": "road",
+   "pop": 0.8,
+   "popmin": 0.4,
+   "maxkm": 6,
+   "pts": [
+    {
+     "q": "Virage Sainte-Dévote, Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.73694,
+      7.421475
+     ]
+    },
+    {
+     "q": "Avenue d'Ostende, Monaco",
+     "ll": [
+      43.737497,
+      7.425098
+     ]
+    },
+    {
+     "q": "Place Massenet, Monte-Carlo, Monaco",
+     "ll": [
+      43.738494,
+      7.427877
+     ]
+    },
+    {
+     "q": "Place du Casino, Monte-Carlo, Monaco",
+     "ll": [
+      43.739404,
+      7.427191
+     ]
+    },
+    {
+     "q": "Avenue des Beaux-Arts, Monte-Carlo, Monaco",
+     "ll": [
+      43.739958,
+      7.427551
+     ]
+    },
+    {
+     "q": "Virage Mirabeau, Avenue Princesse Grace / Avenue de Monte-Carlo, Monaco",
+     "ll": [
+      43.741114,
+      7.428814
+     ]
+    },
+    {
+     "q": "Fairmont Monte Carlo hairpin, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.740203,
+      7.429601
+     ]
+    },
+    {
+     "q": "Virage Mirabeau Bas, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74068,
+      7.429336
+     ]
+    },
+    {
+     "q": "Virage du Portier, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74109,
+      7.430238
+     ]
+    },
+    {
+     "q": "Tunnel de Monaco, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.739356,
+      7.430072
+     ]
+    },
+    {
+     "q": "Quai des États-Unis, Monaco",
+     "ll": [
+      43.736873,
+      7.423077
+     ]
+    },
+    {
+     "q": "Virage du Tabac, Quai des États-Unis, Monaco",
+     "ll": [
+      43.736779,
+      7.422253
+     ]
+    },
+    {
+     "q": "Quai Kennedy, Monaco",
+     "ll": [
+      43.734125,
+      7.422472
+     ]
+    },
+    {
+     "q": "Quai Antoine 1er / Boulevard Albert 1er, Monaco, ancien gazomètre",
+     "ll": [
+      43.733047,
+      7.422
+     ]
+    },
+    {
+     "q": "Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.735735,
+      7.421216
+     ]
+    }
+   ],
+   "loop": true,
+   "two_way": true,
+   "lang": "fr",
+   "about": "Монако, круг 1955–1972 (3,145 км) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Circuit_de_Monaco, https://fr.wikipedia.org/wiki/Circuit_de_Monaco",
+   "lap_km": 3.145
+  },
+  {
+   "id": "m81_monaco_1973",
+   "name": "Монако, круг 1973–1975 (3,278 км)",
+   "year": 1973,
+   "host": "mc",
+   "kind": "road",
+   "pop": 0.8,
+   "popmin": 0.4,
+   "maxkm": 6,
+   "pts": [
+    {
+     "q": "Virage Sainte-Dévote, Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.73694,
+      7.421475
+     ]
+    },
+    {
+     "q": "Avenue d'Ostende, Monaco",
+     "ll": [
+      43.737497,
+      7.425098
+     ]
+    },
+    {
+     "q": "Place Massenet, Monte-Carlo, Monaco",
+     "ll": [
+      43.738494,
+      7.427877
+     ]
+    },
+    {
+     "q": "Place du Casino, Monte-Carlo, Monaco",
+     "ll": [
+      43.739404,
+      7.427191
+     ]
+    },
+    {
+     "q": "Avenue des Beaux-Arts, Monte-Carlo, Monaco",
+     "ll": [
+      43.739958,
+      7.427551
+     ]
+    },
+    {
+     "q": "Virage Mirabeau, Avenue Princesse Grace / Avenue de Monte-Carlo, Monaco",
+     "ll": [
+      43.741114,
+      7.428814
+     ]
+    },
+    {
+     "q": "Fairmont Monte Carlo hairpin, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.740203,
+      7.429601
+     ]
+    },
+    {
+     "q": "Virage Mirabeau Bas, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74068,
+      7.429336
+     ]
+    },
+    {
+     "q": "Virage du Portier, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74109,
+      7.430238
+     ]
+    },
+    {
+     "q": "Tunnel de Monaco, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.739356,
+      7.430072
+     ]
+    },
+    {
+     "q": "Tunnel Louis II sortie, Quai des États-Unis, Monaco",
+     "ll": [
+      43.737767,
+      7.428004
+     ]
+    },
+    {
+     "q": "Quai des États-Unis, Monaco",
+     "ll": [
+      43.736873,
+      7.423077
+     ]
+    },
+    {
+     "q": "Virage du Tabac, Quai des États-Unis, Monaco",
+     "ll": [
+      43.736779,
+      7.422253
+     ]
+    },
+    {
+     "q": "Virage Louis Chiron, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.73542,
+      7.421845
+     ]
+    },
+    {
+     "q": "Stade nautique Rainier III, Quai Albert 1er, Monaco",
+     "ll": [
+      43.733976,
+      7.422324
+     ]
+    },
+    {
+     "q": "Virage de la Rascasse, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.732674,
+      7.42344
+     ]
+    },
+    {
+     "q": "Virage Antony Noghès, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.7326,
+      7.4224
+     ]
+    },
+    {
+     "q": "Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.735735,
+      7.421216
+     ]
+    }
+   ],
+   "loop": true,
+   "two_way": true,
+   "lang": "fr",
+   "about": "Монако, круг 1973–1975 (3,278 км) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Circuit_de_Monaco, https://fr.wikipedia.org/wiki/Circuit_de_Monaco",
+   "lap_km": 3.278
+  },
+  {
+   "id": "m81_monaco_1976",
+   "name": "Монако, круг 1976–1985 (3,312 км)",
+   "year": 1976,
+   "host": "mc",
+   "kind": "road",
+   "pop": 0.8,
+   "popmin": 0.4,
+   "maxkm": 6,
+   "pts": [
+    {
+     "q": "Virage Sainte-Dévote, Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.73694,
+      7.421475
+     ]
+    },
+    {
+     "q": "Avenue d'Ostende, Monaco",
+     "ll": [
+      43.737497,
+      7.425098
+     ]
+    },
+    {
+     "q": "Place Massenet, Monte-Carlo, Monaco",
+     "ll": [
+      43.738494,
+      7.427877
+     ]
+    },
+    {
+     "q": "Place du Casino, Monte-Carlo, Monaco",
+     "ll": [
+      43.739404,
+      7.427191
+     ]
+    },
+    {
+     "q": "Avenue des Beaux-Arts, Monte-Carlo, Monaco",
+     "ll": [
+      43.739958,
+      7.427551
+     ]
+    },
+    {
+     "q": "Virage Mirabeau, Avenue Princesse Grace / Avenue de Monte-Carlo, Monaco",
+     "ll": [
+      43.741114,
+      7.428814
+     ]
+    },
+    {
+     "q": "Fairmont Monte Carlo hairpin, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.740203,
+      7.429601
+     ]
+    },
+    {
+     "q": "Virage Mirabeau Bas, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74068,
+      7.429336
+     ]
+    },
+    {
+     "q": "Virage du Portier, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74109,
+      7.430238
+     ]
+    },
+    {
+     "q": "Tunnel de Monaco, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.739356,
+      7.430072
+     ]
+    },
+    {
+     "q": "Tunnel Louis II sortie, Quai des États-Unis, Monaco",
+     "ll": [
+      43.737767,
+      7.428004
+     ]
+    },
+    {
+     "q": "Quai des États-Unis, Monaco",
+     "ll": [
+      43.736873,
+      7.423077
+     ]
+    },
+    {
+     "q": "Virage du Tabac, Quai des États-Unis, Monaco",
+     "ll": [
+      43.736779,
+      7.422253
+     ]
+    },
+    {
+     "q": "Virage Louis Chiron, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.73542,
+      7.421845
+     ]
+    },
+    {
+     "q": "Stade nautique Rainier III, Quai Albert 1er, Monaco",
+     "ll": [
+      43.733976,
+      7.422324
+     ]
+    },
+    {
+     "q": "Virage de la Rascasse, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.732674,
+      7.42344
+     ]
+    },
+    {
+     "q": "Virage Antony Noghès, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.7326,
+      7.4224
+     ]
+    },
+    {
+     "q": "Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.735735,
+      7.421216
+     ]
+    }
+   ],
+   "loop": true,
+   "two_way": true,
+   "lang": "fr",
+   "about": "Монако, круг 1976–1985 (3,312 км) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Circuit_de_Monaco, https://www.motorsportmagazine.com/articles/single-seaters/f1/monaco-grand-prix-circuit-layout-how-its-changed-since-1929/",
+   "lap_km": 3.312
+  },
+  {
+   "id": "m81_monaco_1986",
+   "name": "Монако, круг 1986–1996 (3,328 км)",
+   "year": 1986,
+   "host": "mc",
+   "kind": "road",
+   "pop": 0.8,
+   "popmin": 0.4,
+   "maxkm": 6,
+   "pts": [
+    {
+     "q": "Virage Sainte-Dévote, Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.73694,
+      7.421475
+     ]
+    },
+    {
+     "q": "Avenue d'Ostende, Monaco",
+     "ll": [
+      43.737497,
+      7.425098
+     ]
+    },
+    {
+     "q": "Place Massenet, Monte-Carlo, Monaco",
+     "ll": [
+      43.738494,
+      7.427877
+     ]
+    },
+    {
+     "q": "Place du Casino, Monte-Carlo, Monaco",
+     "ll": [
+      43.739404,
+      7.427191
+     ]
+    },
+    {
+     "q": "Avenue des Beaux-Arts, Monte-Carlo, Monaco",
+     "ll": [
+      43.739958,
+      7.427551
+     ]
+    },
+    {
+     "q": "Virage Mirabeau, Avenue Princesse Grace / Avenue de Monte-Carlo, Monaco",
+     "ll": [
+      43.741114,
+      7.428814
+     ]
+    },
+    {
+     "q": "Fairmont Monte Carlo hairpin, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.740203,
+      7.429601
+     ]
+    },
+    {
+     "q": "Virage Mirabeau Bas, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74068,
+      7.429336
+     ]
+    },
+    {
+     "q": "Virage du Portier, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74109,
+      7.430238
+     ]
+    },
+    {
+     "q": "Tunnel de Monaco, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.739356,
+      7.430072
+     ]
+    },
+    {
+     "q": "Tunnel Louis II sortie, Quai des États-Unis, Monaco",
+     "ll": [
+      43.737767,
+      7.428004
+     ]
+    },
+    {
+     "q": "Nouvelle Chicane, Quai des États-Unis, Monaco",
+     "ll": [
+      43.737219,
+      7.42549
+     ]
+    },
+    {
+     "q": "Nouvelle Chicane, Quai des États-Unis, Monaco",
+     "ll": [
+      43.737003,
+      7.425304
+     ]
+    },
+    {
+     "q": "Virage du Tabac, Quai des États-Unis, Monaco",
+     "ll": [
+      43.736779,
+      7.422253
+     ]
+    },
+    {
+     "q": "Virage Louis Chiron, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.73542,
+      7.421845
+     ]
+    },
+    {
+     "q": "Stade nautique Rainier III, Quai Albert 1er, Monaco",
+     "ll": [
+      43.733976,
+      7.422324
+     ]
+    },
+    {
+     "q": "Virage de la Rascasse, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.732674,
+      7.42344
+     ]
+    },
+    {
+     "q": "Virage Antony Noghès, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.7326,
+      7.4224
+     ]
+    },
+    {
+     "q": "Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.735735,
+      7.421216
+     ]
+    }
+   ],
+   "loop": true,
+   "two_way": true,
+   "lang": "fr",
+   "about": "Монако, круг 1986–1996 (3,328 км) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Circuit_de_Monaco, https://www.motorsportmagazine.com/articles/single-seaters/f1/monaco-grand-prix-circuit-layout-how-its-changed-since-1929/",
+   "lap_km": 3.328
+  },
+  {
+   "id": "m81_monaco_1997",
+   "name": "Монако, круг 1997–2002 (3,360–3,367 км)",
+   "year": 1997,
+   "host": "mc",
+   "kind": "road",
+   "pop": 0.8,
+   "popmin": 0.4,
+   "maxkm": 6,
+   "pts": [
+    {
+     "q": "Virage Sainte-Dévote, Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.73694,
+      7.421475
+     ]
+    },
+    {
+     "q": "Avenue d'Ostende, Monaco",
+     "ll": [
+      43.737497,
+      7.425098
+     ]
+    },
+    {
+     "q": "Place Massenet, Monte-Carlo, Monaco",
+     "ll": [
+      43.738494,
+      7.427877
+     ]
+    },
+    {
+     "q": "Place du Casino, Monte-Carlo, Monaco",
+     "ll": [
+      43.739404,
+      7.427191
+     ]
+    },
+    {
+     "q": "Avenue des Beaux-Arts, Monte-Carlo, Monaco",
+     "ll": [
+      43.739958,
+      7.427551
+     ]
+    },
+    {
+     "q": "Virage Mirabeau, Avenue Princesse Grace / Avenue de Monte-Carlo, Monaco",
+     "ll": [
+      43.741114,
+      7.428814
+     ]
+    },
+    {
+     "q": "Fairmont Monte Carlo hairpin, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.740203,
+      7.429601
+     ]
+    },
+    {
+     "q": "Virage Mirabeau Bas, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74068,
+      7.429336
+     ]
+    },
+    {
+     "q": "Virage du Portier, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.74109,
+      7.430238
+     ]
+    },
+    {
+     "q": "Tunnel de Monaco, Avenue Princesse Grace, Monaco",
+     "ll": [
+      43.739356,
+      7.430072
+     ]
+    },
+    {
+     "q": "Tunnel Louis II sortie, Quai des États-Unis, Monaco",
+     "ll": [
+      43.737767,
+      7.428004
+     ]
+    },
+    {
+     "q": "Nouvelle Chicane, Quai des États-Unis, Monaco",
+     "ll": [
+      43.737219,
+      7.42549
+     ]
+    },
+    {
+     "q": "Nouvelle Chicane, Quai des États-Unis, Monaco",
+     "ll": [
+      43.737003,
+      7.425304
+     ]
+    },
+    {
+     "q": "Virage du Tabac, Quai des États-Unis, Monaco",
+     "ll": [
+      43.736779,
+      7.422253
+     ]
+    },
+    {
+     "q": "Virage Louis Chiron, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.73542,
+      7.421845
+     ]
+    },
+    {
+     "q": "Stade nautique Rainier III, Quai Albert 1er, Monaco",
+     "ll": [
+      43.733976,
+      7.422324
+     ]
+    },
+    {
+     "q": "Virage de la Rascasse, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.732674,
+      7.42344
+     ]
+    },
+    {
+     "q": "Virage Antony Noghès, Quai Antoine 1er, Monaco",
+     "ll": [
+      43.7326,
+      7.4224
+     ]
+    },
+    {
+     "q": "Boulevard Albert 1er, Monaco",
+     "ll": [
+      43.735735,
+      7.421216
+     ]
+    }
+   ],
+   "loop": true,
+   "two_way": true,
+   "lang": "fr",
+   "about": "Монако, круг 1997–2002 (3,360–3,367 км) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Circuit_de_Monaco, https://www.motorsportmagazine.com/articles/single-seaters/f1/monaco-grand-prix-circuit-layout-how-its-changed-since-1929/",
+   "lap_km": 3.367
+  },
+  {
+   "id": "m81_gueux_1926",
+   "name": "Реймс-Гё, Original 1926–1951 (7,774 км по игре; 7,816–7,826 по источникам)",
+   "year": 1926,
+   "host": "fr",
+   "kind": "road",
+   "pop": 0.5,
+   "popmin": 0.4,
+   "maxkm": 10,
+   "pts": [
+    {
+     "q": "Circuit de Reims-Gueux, tribunes, D27, Gueux, Marne, France",
+     "ll": [
+      49.254128,
+      3.930897
+     ]
+    },
+    {
+     "q": "Gueux, Marne, France, centre-bourg D27 D26",
+     "tol": 1.5
+    },
+    {
+     "q": "Carrefour La Garenne, RN31, Gueux, Marne, France",
+     "tol": 1.5
+    },
+    {
+     "q": "Auberge de la Garenne, RN31, Gueux, Marne, France",
+     "tol": 1.5
+    },
+    {
+     "q": "Thillois, Marne, France, RN31 D27 carrefour",
+     "tol": 1.5
+    }
+   ],
+   "loop": true,
+   "motorroad": true,
+   "two_way": true,
+   "about": "Реймс-Гё, Original 1926–1951 (7,774 км по игре; 7,816–7,826 по источникам) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Reims-Gueux, https://fr.wikipedia.org/wiki/Circuit_de_Reims-Gueux",
+   "lap_km": 7.774
+  },
+  {
+   "id": "m81_gueux_1953",
+   "name": "Реймс, Grand Prix Circuit 1953 (8,347 км)",
+   "year": 1953,
+   "host": "fr",
+   "kind": "road",
+   "pop": 0.5,
+   "popmin": 0.4,
+   "maxkm": 10,
+   "pts": [
+    {
+     "q": "Circuit de Reims-Gueux, tribunes, D27, Gueux, Marne, France",
+     "ll": [
+      49.254128,
+      3.930897
+     ]
+    },
+    {
+     "q": "Gueux, Marne, rond-point D26 D27",
+     "tol": 1.5
+    },
+    {
+     "q": "Virage de la Hovette, D26, Gueux, Marne, France",
+     "tol": 1.5
+    },
+    {
+     "q": "Virage de Muizon, ancien circuit de Reims-Gueux, Gueux, Marne",
+     "ll": [
+      49.268715,
+      3.907893
+     ]
+    },
+    {
+     "q": "Route nationale 31, Muizon–Thillois, Marne, France",
+     "tol": 1.5
+    },
+    {
+     "q": "Thillois, Marne, France, RN31 D27 carrefour",
+     "tol": 1.5
+    }
+   ],
+   "loop": true,
+   "motorroad": true,
+   "two_way": true,
+   "about": "Реймс, Grand Prix Circuit 1953 (8,347 км) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Reims-Gueux, https://fr.wikipedia.org/wiki/Circuit_de_Reims-Gueux",
+   "lap_km": 8.347
+  },
+  {
+   "id": "m81_gueux_1954",
+   "name": "Реймс, Grand Prix Circuit 1954–1972 (8,302/8,348 км)",
+   "year": 1954,
+   "host": "fr",
+   "kind": "road",
+   "pop": 0.5,
+   "popmin": 0.4,
+   "maxkm": 10,
+   "pts": [
+    {
+     "q": "Circuit de Reims-Gueux, tribunes, D27, Gueux, Marne, France",
+     "ll": [
+      49.254128,
+      3.930897
+     ]
+    },
+    {
+     "q": "Gueux, Marne, rond-point D26 D27",
+     "tol": 1.5
+    },
+    {
+     "q": "Virage de la Hovette, D26, Gueux, Marne, France",
+     "tol": 1.5
+    },
+    {
+     "q": "Virage de Muizon, ancien circuit de Reims-Gueux, Gueux, Marne",
+     "ll": [
+      49.268715,
+      3.907893
+     ]
+    },
+    {
+     "q": "Route nationale 31, Muizon–Thillois, Marne, France",
+     "tol": 1.5
+    },
+    {
+     "q": "Thillois, Marne, France, RN31 D27 carrefour",
+     "tol": 1.5
+    }
+   ],
+   "loop": true,
+   "motorroad": true,
+   "two_way": true,
+   "about": "Реймс, Grand Prix Circuit 1954–1972 (8,302/8,348 км) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Reims-Gueux, https://fr.wikipedia.org/wiki/Circuit_de_Reims-Gueux",
+   "lap_km": 8.302
+  },
+  {
+   "id": "m81_imola_1980",
+   "name": "Имола (Dino Ferrari), GP Италии 1980 (5,0 км)",
+   "year": 1980,
+   "host": "it",
+   "kind": "road",
+   "pop": 0.9,
+   "popmin": 0.4,
+   "maxkm": 6,
+   "pts": [
+    {
+     "q": "Autodromo Enzo e Dino Ferrari, rettilineo del traguardo, Imola",
+     "ll": [
+      44.344056,
+      11.716701
+     ]
+    },
+    {
+     "q": "Curva del Tamburello, Autodromo Enzo e Dino Ferrari, Imola",
+     "ll": [
+      44.343987,
+      11.708067
+     ]
+    },
+    {
+     "q": "Curva Villeneuve, Autodromo Enzo e Dino Ferrari, Imola",
+     "ll": [
+      44.33859,
+      11.704568
+     ]
+    },
+    {
+     "q": "Curva Tosa, Autodromo Enzo e Dino Ferrari, Imola",
+     "ll": [
+      44.336602,
+      11.702146
+     ]
+    },
+    {
+     "q": "Curva Piratella, Autodromo Enzo e Dino Ferrari, Imola",
+     "ll": [
+      44.336851,
+      11.707336
+     ]
+    },
+    {
+     "q": "Curva Acque Minerali, Autodromo Enzo e Dino Ferrari, Imola",
+     "ll": [
+      44.337886,
+      11.710524
+     ]
+    },
+    {
+     "q": "Variante Alta, Autodromo Enzo e Dino Ferrari, Imola",
+     "ll": [
+      44.340886,
+      11.71104
+     ]
+    },
+    {
+     "q": "Curva Rivazza, Autodromo Enzo e Dino Ferrari, Imola",
+     "ll": [
+      44.340489,
+      11.717309
+     ]
+    },
+    {
+     "q": "Curva Rivazza, Autodromo Enzo e Dino Ferrari, Imola",
+     "ll": [
+      44.343415,
+      11.723441
+     ]
+    },
+    {
+     "q": "Variante Bassa, Autodromo Enzo e Dino Ferrari, Imola",
+     "ll": [
+      44.345049,
+      11.724414
+     ]
+    }
+   ],
+   "loop": true,
+   "raceway": true,
+   "about": "Имола (Dino Ferrari), GP Италии 1980 (5,0 км) — схема года по источникам (0.81 · трассы): https://en.wikipedia.org/wiki/Imola_Circuit, https://www.racingcircuits.info/europe/italy/imola.html",
+   "lap_km": 5.0
+  },
+  {
+   "id": "m81_board_125mi_altoona",
+   "name": "Дощатый овал: Алтуна",
+   "year": 1923,
+   "host": "us",
+   "kind": "oval",
+   "pop": 0.1,
+   "popmin": 0.3,
+   "maxkm": 4,
+   "pts": [
+    {
+     "ll": [
+      40.635898,
+      -78.2958474
+     ]
+    }
+   ],
+   "oval": {
+    "center": [
+     40.635898,
+     -78.2958474
+    ],
+    "straight": 604,
+    "chute": 0,
+    "turn": 201,
+    "heading": 0
+   },
+   "about": "Дощатый овал 1,25 мили (Altoona Speedway, 1923; на карте amatol) — место по ориентиру, азимут оси не найден (0°); https://en.wikipedia.org/wiki/Board_track_racing, https://mrlocalhistory.org/americas-lost-boardtracks/",
+   "lap_km": 2.012
+  },
+  {
+   "id": "m81_board_1mi_fresno",
+   "name": "Дощатый овал: Фресно",
+   "year": 1925,
+   "host": "us",
+   "kind": "oval",
+   "pop": 0.1,
+   "popmin": 0.3,
+   "maxkm": 4,
+   "pts": [
+    {
+     "ll": [
+      36.7304328,
+      -119.7510096
+     ]
+    }
+   ],
+   "oval": {
+    "center": [
+     36.7304328,
+     -119.7510096
+    ],
+    "straight": 483,
+    "chute": 0,
+    "turn": 161,
+    "heading": 0
+   },
+   "about": "Дощатый овал 1 миля (Fresno Speedway, 1925; на карте amatol) — место по ориентиру, азимут оси не найден (0°); https://en.wikipedia.org/wiki/Board_track_racing, https://mrlocalhistory.org/americas-lost-boardtracks/",
+   "lap_km": 1.609
+  },
+  {
+   "id": "m81_board_125mi_culver",
+   "name": "Дощатый овал: Калвер-Сити",
+   "year": 1926,
+   "host": "us",
+   "kind": "oval",
+   "pop": 0.1,
+   "popmin": 0.3,
+   "maxkm": 4,
+   "pts": [
+    {
+     "ll": [
+      34.0211224,
+      -118.3964665
+     ]
+    }
+   ],
+   "oval": {
+    "center": [
+     34.0211224,
+     -118.3964665
+    ],
+    "straight": 604,
+    "chute": 0,
+    "turn": 201,
+    "heading": 0
+   },
+   "about": "Дощатый овал 1,25 мили (Culver City Speedway, 1926–1927; на карте amatol) — место по ориентиру, азимут оси не найден (0°); https://en.wikipedia.org/wiki/Board_track_racing, https://mrlocalhistory.org/americas-lost-boardtracks/",
+   "lap_km": 2.012
   }
  ]
 }
