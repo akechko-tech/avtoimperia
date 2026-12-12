@@ -1,0 +1,38 @@
+==== terrain m81_board_1mi_fresno Дощатый овал: Фресно 1925
+  point None -> None fallback [36.7304328, -119.7510096]
+  osm nodes 48891 ways 15029
+dem Copernicus_DSM_COG_10_N36_00_W120_00_DEM (677, 811) min 70.86310577392578 max 126.5676040649414
+  elev 89.6 .. 95.0 smoothed 92.1 .. 92.1
+  places 0 forest 2 vine 2 water 9 rivers 6 coast 0 rails 31 removed {'reservoir': 15, 'aeroway': 0, 'industrial': 556, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 22 → 0 near + 0 far; cut by year {'late': 1, 'unknown': 8, 'former': 0, 'modern': 0, 'strict': 13, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.0, 2: 0.0, 3: 0.016, 4: 0.01}
+  palette {'meadow': [114, 105, 82], 'dry': [188, 173, 142], 'soil': [146, 132, 106], 'n': 261}
+  -> m81_board_1mi_fresno.json 29 KB, 201 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81_monaco_1976 Монако, круг 1976–1985 (3,312 км) 1976
+  point Virage Sainte-Dévote, Boulevard Albert 1er, Monaco -> None fallback [43.73694, 7.421475]
+  point Avenue d'Ostende, Monaco -> [43.7375423, 7.4252341] fallback [43.737497, 7.425098]
+  point Place Massenet, Monte-Carlo, Monaco -> None fallback [43.738494, 7.427877]
+  point Place du Casino, Monte-Carlo, Monaco -> [43.7393583, 7.4278189] fallback [43.739404, 7.427191]
+  point Avenue des Beaux-Arts, Monte-Carlo, Monaco -> [43.7391185, 7.4265924] fallback [43.739958, 7.427551]
+  point Virage Mirabeau, Avenue Princesse Grace / Avenue de Monte-Carlo, Monaco -> None fallback [43.741114, 7.428814]
+  point Fairmont Monte Carlo hairpin, Avenue Princesse Grace, Monaco -> None fallback [43.740203, 7.429601]
+  point Virage Mirabeau Bas, Avenue Princesse Grace, Monaco -> None fallback [43.74068, 7.429336]
+  point Virage du Portier, Avenue Princesse Grace, Monaco -> None fallback [43.74109, 7.430238]
+  point Tunnel de Monaco, Avenue Princesse Grace, Monaco -> None fallback [43.739356, 7.430072]
+  point Tunnel Louis II sortie, Quai des États-Unis, Monaco -> None fallback [43.737767, 7.428004]
+  point Quai des États-Unis, Monaco -> [43.7369534, 7.4238557] fallback [43.736873, 7.423077]
+  point Virage du Tabac, Quai des États-Unis, Monaco -> None fallback [43.736779, 7.422253]
+  point Virage Louis Chiron, Quai Antoine 1er, Monaco -> None fallback [43.73542, 7.421845]
+  point Stade nautique Rainier III, Quai Albert 1er, Monaco -> None fallback [43.733976, 7.422324]
+  point Virage de la Rascasse, Quai Antoine 1er, Monaco -> None fallback [43.732674, 7.42344]
+  point Virage Antony Noghès, Quai Antoine 1er, Monaco -> None fallback [43.7326, 7.4224]
+  point Boulevard Albert 1er, Monaco -> [43.7330329, 7.4220184] fallback [43.735735, 7.421216]
+  osm nodes 27577 ways 2781
+  route 543 nodes -> 664 points, 5.31 km
+dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (687, 919) min -1.1140718460083008 max 1254.985595703125
+  elev 4.2 .. 64.6 smoothed 5.9 .. 62.6
+  places 4 forest 54 vine 14 water 11 rivers 9 coast 29 rails 72 removed {'reservoir': 15, 'aeroway': 19, 'industrial': 14, 'motorway': 0, 'rail_after_year': 10}
+  landmarks 57 → 24 near + 6 far; cut by year {'late': 5, 'unknown': 13, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 7, 'ruins': 0} [('cathedral', 'собор Святого Николая в Монако'), ('palace', 'Княжеский дворец Монако'), ('church', 'Часовня св. Девоты'), ('church', 'Церковь св. Карла'), ('church', 'Церковь Святого Сердца'), ('church', 'Церковь св. Мартина'), ('fort', 'Форт Антуэн Ер'), ('church', 'Святилище св. Иосифа'), ('castle', ''), ('fort', 'Форт Тет де Шьен'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Мартира'), ('church', 'Англиканская церковь св. Павла')]
+  cover {1: 0.09, 2: 0.264, 3: 0.001, 4: 0.004}
+  palette {'meadow': [79, 74, 61], 'dry': [160, 146, 128], 'soil': [126, 110, 93], 'n': 703}
+  -> m81_monaco_1976.json 49 KB, 664 points, 1 segments, bridges [] rails 0 coast 0
