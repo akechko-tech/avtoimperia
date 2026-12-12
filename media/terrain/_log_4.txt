@@ -1,62 +1,15 @@
-==== terrain m81r_fiera47 Сампьонария (Милан), 1947 1947
-  point None -> None fallback [45.477135, 9.151577]
-  point None -> None fallback [45.477293, 9.151587]
-  point None -> None fallback [45.477412, 9.151528]
-  point None -> None fallback [45.477749, 9.151546]
-  point None -> None fallback [45.477827, 9.151486]
-  point None -> None fallback [45.48023, 9.151617]
-  point None -> None fallback [45.48047, 9.151519]
-  point None -> None fallback [45.480921, 9.150974]
-  point None -> None fallback [45.483993, 9.15562]
-  point None -> None fallback [45.484149, 9.155486]
-  point None -> None fallback [45.484316, 9.155443]
-  point None -> None fallback [45.484484, 9.155483]
-  point None -> None fallback [45.484674, 9.155659]
-  point None -> None fallback [45.484748, 9.155802]
-  point None -> None fallback [45.484804, 9.156032]
-  point None -> None fallback [45.484805, 9.156242]
-  point None -> None fallback [45.484779, 9.156389]
-  point None -> None fallback [45.484704, 9.156578]
-  point None -> None fallback [45.484615, 9.156701]
-  point None -> None fallback [45.484474, 9.156807]
-  point None -> None fallback [45.484317, 9.156843]
-  point None -> None fallback [45.484159, 9.156805]
-  point None -> None fallback [45.483979, 9.156647]
-  point None -> None fallback [45.483867, 9.156414]
-  point None -> None fallback [45.483828, 9.15611]
-  point None -> None fallback [45.481531, 9.156001]
-  point None -> None fallback [45.481418, 9.155955]
-  point None -> None fallback [45.481318, 9.156038]
-  point None -> None fallback [45.481291, 9.156269]
-  point None -> None fallback [45.481257, 9.156349]
-  point None -> None fallback [45.48092, 9.156289]
-  point None -> None fallback [45.480786, 9.156558]
-  point None -> None fallback [45.480591, 9.156847]
-  point None -> None fallback [45.48042, 9.15721]
-  point None -> None fallback [45.4804, 9.157325]
-  point None -> None fallback [45.480384, 9.158081]
-  point None -> None fallback [45.48033, 9.158475]
-  point None -> None fallback [45.480296, 9.159355]
-  point None -> None fallback [45.480248, 9.15956]
-  point None -> None fallback [45.480195, 9.159677]
-  point None -> None fallback [45.480073, 9.159836]
-  point None -> None fallback [45.479748, 9.160016]
-  point None -> None fallback [45.479504, 9.160078]
-  point None -> None fallback [45.477835, 9.160011]
-  point None -> None fallback [45.475239, 9.159846]
-  point None -> None fallback [45.475312, 9.156903]
-  point None -> None fallback [45.475335, 9.156824]
-  point None -> None fallback [45.475339, 9.156657]
-  point None -> None fallback [45.474935, 9.156038]
-  point None -> None fallback [45.474936, 9.155259]
-  point None -> None fallback [45.475377, 9.154683]
-  point None -> None fallback [45.475454, 9.151602]
-  point None -> None fallback [45.475379, 9.151487]
-  osm nodes 61560 ways 14722
-dem Copernicus_DSM_COG_10_N45_00_E009_00_DEM (690, 944) min 90.56602478027344 max 192.1952362060547
-  elev 121.9 .. 146.1 smoothed 123.4 .. 138.3
-  places 1 forest 30 vine 1 water 24 rivers 25 coast 0 rails 591 removed {'reservoir': 2, 'aeroway': 1, 'industrial': 190, 'motorway': 0, 'rail_after_year': 2}
-  landmarks 316 → 28 near + 6 far; cut by year {'late': 19, 'unknown': 54, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 53, 'ruins': 2} [('cathedral', 'Сан-Витторе-аль-Корпо'), ('cathedral', 'Храм Св.Антония Падуанского'), ('cathedral', 'Базилика Святого Амвросия'), ('cathedral', 'Базилика Сан Симплисиано'), ('cathedral', 'Базилика св. Викентия'), ('castle', 'Замок Сфорцеско'), ('palace', 'Палаццо Литта'), ('palace', 'Дворец Корнагджа'), ('palace', 'Дворец Мапелли'), ('palace', 'Дворец Каньола'), ('palace', 'Дворец Бельджоиосо'), ('palace', 'Дворец Кусани'), ('palace', 'Дворец Борромео'), ('palace', 'Дворец Аливерти')]
-  cover {1: 0.006, 2: 0.096, 3: 0.027, 4: 0.0}
-  palette {'meadow': [73, 75, 67], 'dry': [106, 105, 94], 'soil': [158, 152, 136], 'n': 534}
-  -> m81r_fiera47.json 46 KB, 398 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81v_riverside Риверсайд (выгрузка дорог) 1960
+  point None -> None fallback [33.929389, -117.276278]
+  point None -> None fallback [33.929389, -117.268278]
+  point None -> None fallback [33.937388999999996, -117.268278]
+  point None -> None fallback [33.937388999999996, -117.276278]
+  osm nodes 20485 ways 5200
+dem Copernicus_DSM_COG_10_N33_00_W118_00_DEM (600, 805) min nan max nan
+dem Copernicus_DSM_COG_10_N34_00_W118_00_DEM (120, 805) min nan max nan
+  elev 477.8 .. 498.1 smoothed 478.9 .. 497.0
+  places 1 forest 34 vine 0 water 1 rivers 11 coast 0 rails 6 removed {'reservoir': 8, 'aeroway': 1, 'industrial': 88, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 5 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 4, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.01, 2: 0.002, 3: 0.0, 4: 0.0}
+  palette {'meadow': [128, 113, 88], 'dry': [156, 134, 106], 'soil': [198, 177, 150], 'n': 426}
+  osm81 dump 4991 ways
+  -> m81v_riverside.json 1175 KB, 330 points, 1 segments, bridges [] rails 0 coast 0
