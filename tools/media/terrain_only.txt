@@ -1,10 +1,8 @@
 # только эти места (пусто или нет файла — все)
-# 0.81 · трассы: места без карты, вторая очередь — круги автодромов ломаной OSM (где гоночная дорога ветвится)
-m81c_jacarepagua
-m81c_ricard
-m81c_magny
-m81c_hockenheim
-m81c_silverstone
-m81c_interlagos
-m81c_nurb
+# 0.81 · трассы: красные первой очереди — сырые гоночные дороги OSM (dump_osm81), круг соберу вручную
+m81c_brands
+m81c_fuji
+m81c_daytona
+m81c_aintree
+m81c_bugatti
 m81c_baires

@@ -785,6 +785,12 @@ def build_race(R, out_dir):
            'era': {'year': year, 'pop': popk, 'removed': removed, 'rails_kept': len(rails), 'rail_years': sorted({y for y in (year_of(t) for t, L in rails) if y})},
            'src': {'dem': 'Copernicus DEM GLO-30 (%d tiles)' % ntiles, 'osm': '© OpenStreetMap contributors (ODbL), Overpass API', 's2': 'Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0)' if pal else '',
                    'at': time.strftime('%Y-%m-%d')}}
+    # 0.81 · трассы: «dump_osm81» — сырые гоночные дороги OSM рядом с трассой (имя, узлы, широта/долгота), чтобы собрать круг нужного года вручную
+    if R.get('dump_osm81'):
+        out['osm81'] = [{'name': w['tags'].get('name', ''), 'hw': w['tags'].get('highway'), 'nodes': w['nodes'],
+                         'll': [[round(v, 6) for v in pr.ll(*XY[nd])] for nd in w['nodes'] if nd in XY]}
+                        for w in ways if not w.get('rel') and (w['tags'].get('highway') == 'raceway' or (R['dump_osm81'] == 'all' and w['tags'].get('highway')))]
+        LOG('  osm81 dump', len(out['osm81']), 'ways')
     js = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
     os.makedirs(out_dir, exist_ok=True); open(os.path.join(out_dir, rid + '.json'), 'w', encoding='utf-8').write(js)
     LOG('  ->', rid + '.json', round(len(js) / 1024), 'KB,', n, 'points,', len(segs), 'segments, bridges', [b['name'] for b in bridges], 'rails', len(xs), 'coast', len(coast_runs))

@@ -9302,7 +9302,8 @@
    "heading": 0,
    "lapmax": 5551,
    "about": "Брэндс-Хэтч — настоящий автодром по гоночной дороге OpenStreetMap (0.81 · трассы, первая очередь мест без карты); координаты места — Brands Hatch (Википедия)",
-   "lap_km": 4.27
+   "lap_km": 4.27,
+   "dump_osm81": true
   },
   {
    "id": "m81c_daytona",
@@ -9325,7 +9326,8 @@
    "heading": 0,
    "lapmax": 8099,
    "about": "Дейтона, дорожное кольцо — настоящий автодром по гоночной дороге OpenStreetMap (0.81 · трассы, первая очередь мест без карты); координаты места — Daytona International Speedway (Википедия)",
-   "lap_km": 6.23
+   "lap_km": 6.23,
+   "dump_osm81": true
   },
   {
    "id": "m81c_zolder",
@@ -9394,7 +9396,8 @@
    "heading": 0,
    "lapmax": 5668,
    "about": "Фудзи — настоящий автодром по гоночной дороге OpenStreetMap (0.81 · трассы, первая очередь мест без карты); координаты места — Fuji Speedway (Википедия)",
-   "lap_km": 4.36
+   "lap_km": 4.36,
+   "dump_osm81": true
   },
   {
    "id": "m81c_suzuka",
@@ -9440,7 +9443,8 @@
    "heading": 0,
    "lapmax": 5759,
    "about": "Ле-Ман, трасса Бугатти — настоящий автодром по гоночной дороге OpenStreetMap (0.81 · трассы, первая очередь мест без карты); координаты места — Bugatti Circuit (Википедия)",
-   "lap_km": 4.43
+   "lap_km": 4.43,
+   "dump_osm81": true
   },
   {
    "id": "m81c_aintree",
@@ -9463,7 +9467,8 @@
    "heading": 0,
    "lapmax": 6279,
    "about": "Эйнтри — настоящий автодром по гоночной дороге OpenStreetMap (0.81 · трассы, первая очередь мест без карты); координаты места — Aintree Motor Racing Circuit (Википедия)",
-   "lap_km": 4.83
+   "lap_km": 4.83,
+   "dump_osm81": true
   },
   {
    "id": "m81c_donington",
@@ -15815,7 +15820,8 @@
     }
    ],
    "about": "Буэнос-Айрес, автодром (нынешний круг) — ломаная круга OpenStreetMap (bacinger/f1-circuits, MIT; данные © участники OSM, ODbL) — 0.81 · трассы",
-   "lap_km": 3.91
+   "lap_km": 3.91,
+   "dump_osm81": true
   }
  ]
 }
