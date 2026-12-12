@@ -1798,7 +1798,8 @@
     "chute": 0,
     "turn": 393,
     "heading": 84
-   }
+   },
+   "dump_osm81": "all"
   },
   {
    "id": "miramas",
@@ -2617,7 +2618,8 @@
    ],
    "walk": true,
    "heading": 0,
-   "lapmax": 6500
+   "lapmax": 6500,
+   "dump_osm81": "all"
   },
   {
    "id": "savio",
@@ -5016,7 +5018,8 @@
    ],
    "lang": "fr",
    "about": "Круг Монако по ломаной OpenStreetMap (bacinger/f1-circuits, MIT; данные © участники OSM, ODbL) — 0.81 · трассы, схема 1986–1999 приближённо",
-   "lap_km": 3.328
+   "lap_km": 3.328,
+   "dump_osm81": "all"
   },
   {
    "id": "m81_gueux_1953",
