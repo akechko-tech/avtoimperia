@@ -1,17 +1,11 @@
-==== terrain m81r_brno49 Масариков круг (Брно), 1949 1949
-  point Bosonohy, Brno -> [49.1802186, 16.5271174] fallback None
-  point Veselka, Troubsko -> [49.1778053, 16.5003586] fallback None
-  point Žebětín, Brno -> [49.2073623, 16.4865919] fallback None
-  point Kohoutovice, Brno -> [49.1940397, 16.5361984] fallback None
-  point Pisárky, Brno -> [49.1893792, 16.569271] fallback None
-  point Nový Lískovec, Brno -> [49.1822955, 16.5606237] fallback None
-  osm nodes 98166 ways 12773
-  route 842 nodes -> 2771 points, 22.17 km
-dem Copernicus_DSM_COG_10_N49_00_E016_00_DEM (779, 1275) min 181.1345977783203 max 546.6835327148438
-  elev 205.6 .. 390.8 smoothed 206.8 .. 388.8
-  places 5 forest 317 vine 42 water 14 rivers 265 coast 0 rails 78 removed {'reservoir': 33, 'aeroway': 3, 'industrial': 196, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 191 → 28 near + 6 far; cut by year {'late': 17, 'unknown': 76, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 14, 'ruins': 0} [('castle', 'Замок Леторадек Митрофскх'), ('palace', 'Дворец Цамек Троубско'), ('castle', 'Замок Шпильберк'), ('monastery', 'Старобрненский монастырь'), ('monastery', 'Монастырь св. Албти'), ('obelisk', 'Обелиск Падли Фойаки Руде Армади'), ('church', 'Церковь Нанебефцети Панни Мари'), ('church', 'Церковь Сфат Ян Непомук'), ('wall', ''), ('wall', ''), ('church', 'Церковь св. Августина'), ('obelisk', 'Обелиск Помник Осфобоцени Ебтина'), ('church', 'Базилика Вознесения Девы Марии'), ('statue', 'Статуя св. Флориана')]
-  cover {1: 0.373, 2: 0.011, 3: 0.006, 4: 0.014}
-  palette {'meadow': [36, 60, 51], 'dry': [72, 83, 68], 'soil': [112, 114, 99], 'n': 3691}
-  osm81 dump 10205 ways
-  -> m81r_brno49.json 2757 KB, 2771 points, 31 segments, bridges ['Сфратка', 'Сфратка'] rails 0 coast 0
+==== terrain montlhery Автодром Монлери 1925
+  point None -> None fallback [48.6255, 2.2435]
+  osm nodes 31848 ways 4049
+dem Copernicus_DSM_COG_10_N48_00_E002_00_DEM (673, 1014) min 31.7780704498291 max 193.72579956054688
+  elev 153.7 .. 174.2 smoothed 160.3 .. 160.3
+  places 8 forest 101 vine 0 water 46 rivers 66 coast 0 rails 0 removed {'reservoir': 32, 'aeroway': 0, 'industrial': 17, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 65 → 14 near + 6 far; cut by year {'late': 1, 'unknown': 13, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 8, 'ruins': 3} [('castle', 'Замок Монтльери'), ('castle', 'Замок Монтагю'), ('castle', 'Замок Жеоржьен'), ('castle', 'Замок Шен Рон'), ('gate', 'Ворота Бодри'), ('church', 'Церковь св. Иоанна Крестителя'), ('church', 'Церковь св. Медерика'), ('church', 'Церковь св. Марии Магдалины'), ('church', 'Церковь Святой Троицы'), ('wall', ''), ('tower', 'Башня Паншее'), ('church', ''), ('station', 'Вокзал Лёвий'), ('chapel', '')]
+  cover {1: 0.222, 2: 0.073, 3: 0.029, 4: 0.0}
+  palette {'meadow': [23, 42, 39], 'dry': [45, 61, 52], 'soil': [70, 80, 71], 'n': 408}
+  osm81 dump 3270 ways
+  -> montlhery.json 896 KB, 318 points, 3 segments, bridges [] rails 0 coast 0

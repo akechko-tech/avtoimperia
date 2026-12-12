@@ -1,15 +1,13 @@
-==== terrain m81r_monsanto Монсанту (Лиссабон), 1959 1959
-  point None -> None fallback [38.71972, -9.20306]
-  point None -> None fallback [38.728, -9.195]
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 84150 ways 10594
-  route 207 nodes -> 370 points, 2.96 km
-dem Copernicus_DSM_COG_10_N38_00_W010_00_DEM (688, 850) min -6.829442977905273 max 322.091552734375
-  elev 166.7 .. 181.6 smoothed 170.4 .. 180.2
-  places 6 forest 194 vine 6 water 95 rivers 112 coast 3 rails 176 removed {'reservoir': 31, 'aeroway': 4, 'industrial': 64, 'motorway': 0, 'rail_after_year': 23}
-  landmarks 443 → 28 near + 6 far; cut by year {'late': 17, 'unknown': 21, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 84, 'ruins': 3} [('palace', 'Королевский Дворец Ажуда'), ('castle', 'Форт Альто До Дукэ'), ('monastery', 'Монастырь Носса Сенора Да Боа Ора'), ('cathedral', 'Собор св. Мартино'), ('palace', 'Фронтейра'), ('palace', 'Дворец Кондес Да Кальета'), ('palace', 'Дворец Вале-Флор'), ('palace', 'Дом Гальво'), ('palace', 'Дворец Эга'), ('monastery', 'Собор'), ('palace', 'Беленский дворец'), ('palace', 'Национальный музей карет'), ('palace', 'Дом Нобре де Ласаро Леито Арана'), ('palace', 'Дворец Сабугоса')]
-  cover {1: 0.285, 2: 0.047, 3: 0.014, 4: 0.002}
-  palette {'meadow': [37, 47, 40], 'dry': [65, 69, 60], 'soil': [123, 109, 89], 'n': 495}
-  osm81 dump 8232 ways
-  -> m81r_monsanto.json 2332 KB, 370 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain monza Автодром Монца 1922
+  point None -> None fallback [45.618, 9.281]
+  osm nodes 39216 ways 4753
+  raceway walk closed at 63 m from start
+  raceway walk 734 points, 5.87 km closed
+dem Copernicus_DSM_COG_10_N45_00_E009_00_DEM (725, 973) min 120.5 max 511.2378845214844
+  elev 178.5 .. 203.9 smoothed 179.6 .. 200.8
+  places 12 forest 102 vine 1 water 7 rivers 9 coast 0 rails 30 removed {'reservoir': 9, 'aeroway': 5, 'industrial': 132, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 105 → 28 near + 6 far; cut by year {'late': 1, 'unknown': 19, 'former': 4, 'modern': 2, 'strict': 0, 'noname': 14, 'ruins': 9} [('church', 'Церковь св. Стефана'), ('church', 'Церковь св. Мартина'), ('church', 'Приходская церковь'), ('church', 'Приходская церковь св. Георгия'), ('church', 'Церковь св. Викентия'), ('church', 'Святилище Мадонны'), ('manor', 'Вилла Литта'), ('monastery', 'Монастырь францисканцев'), ('church', 'Приходская церковь св. Анастасии'), ('manor', 'Вилла Мирабелло'), ('church', 'Приходская церковь св. Джеммы'), ('manor', 'Вилла Мирабеллино'), ('church', 'Церковь св. Александра'), ('church', 'Часовня волхвов')]
+  cover {1: 0.064, 2: 0.103, 3: 0.01, 4: 0.0}
+  palette {'meadow': [34, 55, 48], 'dry': [66, 81, 68], 'soil': [120, 125, 109], 'n': 977}
+  osm81 dump 3190 ways
+  -> monza.json 902 KB, 734 points, 15 segments, bridges [] rails 0 coast 0
