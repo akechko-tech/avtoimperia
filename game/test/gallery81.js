@@ -16,7 +16,12 @@ require('./harness.js')(`{console.warn=function(){};ERRLOG.mute=1;
   RACES.forEach(rc=>{const P=pass80(rc)||{};let T=null,err='';
     try{T=buildTrack(rc,Math.round(smapVref({models:[]},rc)));}catch(e){err=String(e&&e.message||e);}
     let kind='built',lapG=null,dirG=null,map='',prof='',cap=[],hash='err:'+rc.key;
+    let mapId='',oy=null,y81='',venueNo='',segOf=null;
+    try{const id0=REAL_RACES[rc.id]?(()=>{const R=REAL_RACES[rc.id];return R.v?R.v[rc.y]||null:(R.years&&!R.years.includes(rc.y)?null:R.d||rc.id);})():null;
+      if(id0&&typeof realVenueOk81==='function'&&!realVenueOk81(id0,rc)&&window.REAL_TRACKS[id0])venueNo=window.REAL_TRACKS[id0].name||id0;
+      const R81=id0&&typeof realYear81==='function'?realYear81(id0,rc):null;if(R81)y81=R81.why;}catch(e){}
     if(T){kind=T.real?'map':T.cfg.shape?'shape':(T.cfg.closed&&T.cfg.realLap?'lap':'built');lapG=T.len/1000;
+      if(T.real){mapId=T.real.d.id||'';oy=T.real.d.otherYear81||null;if(!T.closed)segOf=(T.real.d.pts.length*T.real.d.step/1000);}
       if(T.closed){let a=0;for(let i=0;i<T.n;i++){const p=T.pts[i],q=T.pts[(i+1)%T.n];a+=p[0]*q[2]-q[0]*p[2];}dirG=a>0?'ccw':'cw';}
       const h=smapSVG(T,rc).html,parts=h.split('</svg>');map=parts[0]+'</svg>';prof=(parts[1]||'').replace(/^[^<]*/,'')+'</svg>';
       cap=(parts[2]||'').split(/<\\/p>/).map(strip).filter(Boolean);
@@ -25,7 +30,7 @@ require('./harness.js')(`{console.warn=function(){};ERRLOG.mute=1;
     if(P.pl)V.places[P.pl]=1;V.races[rc.id]=String(rc.name||rc.id);V.y0=Math.min(V.y0,rc.y);
     V.runs.push({key:rc.key,id:rc.id,race:String(rc.name||rc.id),y:rc.y,t:TN[rc.t]||rc.t||'',kind,hash,map,prof,cap,err,
       d:P.d||'',vv:P.vv||'',pl:P.pl||'',lap:P.lap||null,laps:P.laps||null,km:P.km||null,kmG:rc.km||null,dir:P.dir||'',dirG,lapG,closed:!!(T&&T.closed),
-      f:P.f||'',st:P.st||'',w:P.w||'',car:P.car||'',src:P.src||'',raceLen:T&&T.raceLen?T.raceLen/1000:null});});
+      f:P.f||'',st:P.st||'',w:P.w||'',car:P.car||'',src:P.src||'',raceLen:T&&T.raceLen?T.raceLen/1000:null,mapId,oy,y81,venueNo,segOf,mapName:T&&T.real?(T.real.d.name||''):''});});
   // замечания: что видно из сверки паспорта и игры (не из памяти)
   const notes=V=>{const out=[],R=V.runs,byK={};R.forEach(r=>{(byK[r.kind]=byK[r.kind]||[]).push(r);});
     const ys=a=>{const y=[...new Set(a.map(r=>r.y))].sort((p,q)=>p-q),o=[];let s=y[0],e=y[0];for(let i=1;i<=y.length;i++){if(y[i]===e+1){e=y[i];continue;}o.push(s===e?String(s):s+'–'+e);s=e=y[i];}return o.join(', ');};
@@ -50,7 +55,7 @@ require('./harness.js')(`{console.warn=function(){};ERRLOG.mute=1;
     const groups=[];V.runs.forEach(r=>{let g=groups.find(x=>x.hash===r.hash);if(!g)groups.push(g={hash:r.hash,kind:r.kind,map:r.map,prof:r.prof,cap:r.cap,runs:[]});g.runs.push(r);});
     return {i,key:V.key,name:V.name,places:Object.keys(V.places),races:Object.values(V.races),y0:V.y0,y1:Math.max(...V.runs.map(r=>r.y)),n:V.runs.length,notes:notes(V),
       groups:groups.map(g=>({kind:g.kind,kindName:KIND[g.kind],map:g.map,prof:g.prof,cap:g.cap,
-        runs:g.runs.map(r=>({key:r.key,race:r.race,y:r.y,t:r.t,d:r.d,vv:r.vv,pl:r.pl,lap:r.lap,laps:r.laps,km:r.km,kmG:r.kmG,dir:r.dir,dirG:r.dirG,lapG:r.lapG,closed:r.closed,w:r.w,car:r.car,src:r.src}))}))};});
+        runs:g.runs.map(r=>({key:r.key,race:r.race,y:r.y,t:r.t,d:r.d,vv:r.vv,pl:r.pl,lap:r.lap,laps:r.laps,km:r.km,kmG:r.kmG,dir:r.dir,dirG:r.dirG,lapG:r.lapG,closed:r.closed,w:r.w,car:r.car,src:r.src,mapId:r.mapId,mapName:r.mapName,oy:r.oy,y81:r.y81,venueNo:r.venueNo,segOf:r.segOf,f:r.f}))}))};});
   const CH=12,chunks=[];for(let i=0;i<list.length;i+=CH)chunks.push(list.slice(i,i+CH));
   chunks.forEach((c,j)=>__FS.writeFileSync(__GAL+'/chunk-'+String(j).padStart(2,'0')+'.json',JSON.stringify(c)));
   __FS.writeFileSync(__GAL+'/list.json',JSON.stringify({made:new Date().toISOString().slice(0,16).replace('T',' ')+' UTC',branch:'wip-0.81-tracks',chunk:CH,

@@ -1,0 +1,23 @@
+venue	what_missing	anchors_found_and_notes
+Rouen-Les-Essarts 1952-55 (5.1) / 1955-68 (6.542)	no corner/junction coordinates	Anchors only: pits ~D938 [49.330639,1.004583] (en.wiki Rouen-Les-Essarts); Orival [49.3128,0.9975]; Grand-Couronne [49.3583,1.0081]. Route per newsdanciennes.com: pits on D938 -> Nouveau Monde hairpin (S tip) -> right onto D132 -> Beauval (D132a = 1952-54 loop, straight on D132 = 1955-71) -> Gresil -> N138 right -> back to D938. Corner coords (Nouveau Monde, Six Freres, Gresil, Beauval, Paradis) not found. A13 cuts the 6.542 loop; 1952-54 loop fully drivable
+Pedralbes 1951/1954 (6.316)	only 2 anchors	Palau Reial [41.38839,2.11703]; circuit centre [41.389659,2.119648] (es.wiki). Streets: Av.Diagonal (start at Pl.Reina Maria Cristina, 2 km straight) - Av.Esplugues (ex Cornella-Fogars) - Av.Pedralbes - Pg Manuel Girona - C.Numancia - Diagonal; clockwise from 1950. Junction coordinates not found. 1st corner (Diagonal/Ronda de Dalt) no longer exists (interchange); Numancia corner = roundabout
+Monsanto, Lisboa 1959 (5.44)	no route source/coordinates	Only Monsanto Forest Park [38.74,-9.18653] (en.wiki). en.wiki 'Monsanto Circuit' article does not exist; route not read
+Boavista, Porto 1958/1960 (7.406)	no turn coordinates; order of streets partly known	Anchors: wiki circuit point [41.170472,-8.67325]; Castelo do Queijo [41.169,-8.69]; Foz do Douro [41.15,-8.667]; Rotunda da Boavista [41.15813,-8.62915]. Motor Sport 1958: pits on seafront by Esplanada do Rio de Janeiro, double-left at roundabout onto Av.da Boavista, ~2+ km straight, sharp left up cobbled road ~1 km, left into narrow road, descent back to seafront. 1950+ added Estrada da Circunvalacao, Av.Dr.Antunes Guimaraes, Rua do Lidador. anticlockwise (tracinginsights). Rotunda da Boavista is probably NOT on the 1958 lap
+Ain-Diab, Casablanca 1958 (7.618)	no route source	Only circuit point [33.57861,-7.6875] and Ain Diab [33.5895,-7.6741] (en.wiki)
+Pau 1930 (15.867 / fr.wiki 15.835)	no loop geometry	fr.wiki: 25 laps of 15.835 km using 'route de Tarbes' and Pau-Morlaas road. Anchors: Morlaas [43.3453,-0.2611]; Serres-Castet [43.3872,-0.3536] (en.wiki). Third corner on the Tarbes road not identified
+Livorno Montenero 1937 (7.218)	no coordinates	it.wiki: 1936+ short loop: Rotonda d'Ardenza (start) - via Pacinotti - via del Pastore - via del Littorale - Apparizione - Antignano - via del Castello - viale d'Antignano - Rotonda. en.wiki 'Ardenza' coordinate (43.552,10.308) looks like city centre, not trusted. Antignano / Rotonda coordinates not read
+Lyon-Parilly 1947 (7.289)	no route source	Only communes Bron [45.7394,4.9139], Venissieux [45.6978,4.8867] (en.wiki); Parilly has no en article
+Parco del Valentino, Torino 1948 (4.801)	no route source	Park [45.054,7.686]; Valentino Castle [45.05433,7.68553] (en.wiki). Circuit streets not read
+Bois de la Cambre, Bruxelles 1946 (3.7)	no route source	Only park point [50.80306,4.38111] (en.wiki)
+Saint-Brieuc 1927 (13.406)	no route source	Only town [48.5136,-2.7653]
+Tre Fontane, Roma 1928-29 (13.05)	no route source	Abbey [41.83444,12.48333] (en.wiki Tre Fontane Abbey)
+Vram 1933 (29.7)	no source found	en.wiki articles absent; sv.wiki not read
+Rabelovsbanan, Kristianstad 1955-57 (6.537)	no layout	Venue point [56.07944,14.16806]; Kristianstad [56.02944,14.15667] (en.wiki)
+Skarpnack, Stockholm 1949	no source	Article stub without coordinates
+Favorita, Palermo 1937-40 (5.7)	no layout	Parco della Favorita [38.16222,13.33778]; Palermo [38.11111,13.35167]
+Mellaha, Tripoli 1933-40 (13.1)	no layout	Mellaha [32.887,13.308]; Tripoli [32.8875,13.1875]
+Nivelles-Baulers 1972/74 (3.72)	no layout (line kind needs 100-300 m points)	Venue [50.62111,4.32694] (en.wiki)
+Riverside 1960 (5.271)	no layout	Venue [33.93339,-117.27228]; site is now a shopping mall / housing, line kind needs map points
+Jacarepagua 1978, 1981-86 (5.031)	no layout	Venue [-22.97556,-43.395]; site demolished for Rio Olympic Park, line kind needs map points
+Tamagawa Speedway 1936-38 (1.2 oval)	no source	No en article; oval centre, straight, turn, heading not found
+Masaryk 1930 Veselka / Nový Lískovec	approximate only	Veselka has no coordinate (Troubsko used); Nový Lískovec = borough centre

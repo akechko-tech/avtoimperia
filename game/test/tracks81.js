@@ -20,6 +20,7 @@ require('./harness.js')(`{console.warn=function(){};ERRLOG.mute=1;
       // 81.Т3: маршрут не идёт дальше поворота гонки; примет моложе гонки нет
       if(T.real){const D=T.real.d,C=REAL_CUT81[D.id],k=D.ll0;
         if(C&&C.lat1){const p=D.pts[D.pts.length-1];if(k[0]+p[1]/10/110540>C.lat1+0.0002)errs.push('маршрут дальше поворота гонки ('+C.why+')');}
+        if(!realVenueOk81(D.id,rc))errs.push('карта '+D.id+' — другого места, чем в паспорте года');
         (D.lm||[]).forEach(m=>{const F=m.wd&&LM_FROM81[m.wd];if(F&&rc.y<F.y)errs.push('примета '+m.n+' — построена к '+F.y+' году');});}}
     if(errs.length){bad++;fails.push(rc.key+': '+errs.join('; '));}
     rows.push([rc.key,rc.y||'',rc.t||'',kind,(len/1000).toFixed(2),errs.join('; ')].join('\\t'));});
