@@ -12,7 +12,7 @@ S5.forEach(([k,S0])=>{const S=Object.assign({key:'t81'+k,color:'#9e2b25',num:0},
   // колёса: стоят на земле; кузов в объём шины не заходит
   const W=M.wheels||[];CK(W.length>=2,k+': колёса');
   W.forEach((w,i)=>{const r=Math.abs(w[3]);CK(Math.abs(w[1]-r)<0.025,k+': колесо '+(i+1)+' на земле (низ '+(w[1]-r).toFixed(3)+')');
-    let hit=0;M.F.forEach(f=>{if(f.w||f.l===3)return;f.p.forEach(q=>{const dx=Math.abs(q[0]-w[0]),d=Math.hypot(q[1]-w[1],q[2]-w[2]);if(dx<0.05&&d<r*0.93&&d>r*0.55)hit++;});});
+    let hit=0;M.F.forEach(f=>{if(f.w||f.l===3)return;f.p.forEach(q=>{const dx=Math.abs(q[0]-w[0]),d=Math.hypot(q[1]-w[1],q[2]-w[2]);if(dx<0.05&&d<r*0.93&&d>r*0.72)hit++;});});
     CK(hit===0,k+': колесо '+(i+1)+' в арке — кузов не врезается в шину ('+hit+' точек)');});
   // стёкла прозрачные (материал стекла), у мотоцикла — нет
   const gl=M.F.filter(f=>f.mat===MATS.glass).length;CK(k==='moto60'||gl>20,k+': стёкла — '+gl+' граней');

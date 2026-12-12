@@ -70,7 +70,7 @@ def pack(P, N, C, M, L, I, length):
     return {'v': int(len(P)), 't': int(len(I)), 'p': b(q), 'n': b(n), 'c': b(cm), 'i': b(idx), 'i32': int(len(P) > 65535)}
 
 def simplify(src, ratio, out):
-    subprocess.run(['npx', '-y', 'gltfpack@0.21.0', '-i', src, '-o', out, '-si', str(ratio), '-noq', '-kn'], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([os.environ.get('GLTFPACK', 'gltfpack'), '-i', src, '-o', out, '-si', str(ratio), '-noq', '-kn'], check=True, stdout=subprocess.DEVNULL)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('id'); ap.add_argument('--len', type=float, required=True)
