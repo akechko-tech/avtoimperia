@@ -17,7 +17,7 @@
 // больше соперника (rv — имя); win — победа в гонке (keys); modelY — одна модель за год; modelCum — одна модель с начала;
 // mkY — продано в страну c за год; expY — вывоз за год. by — [год, месяц с нуля]: к концу этого месяца.
 const LEG80=[
- {id:'ford08',n:2,hero:'ford',c:'us',co:'Форд Мотор',y:1908,m:8,over:{cap:900},dirs:['авто','производство'],diff:1,easy:1,yrs:8,min:90,
+ {id:'ford08',n:2,hero:'ford',c:'us',co:'Форд Мотор',y:1908,m:8,legend:'ford_t',ms0:3,over:{cap:900},dirs:['авто','производство'],diff:1,easy:1,yrs:8,min:90,
   story:'Сентябрь 1908 года, Детройт. На Пикетт-авеню готова Model T: 20 сил, 850 долларов, рама из ванадиевой стали. Автомобиль пока — игрушка богатых; Форд хочет машину для каждой фермы. Впереди — Хайленд-Парк, конвейер и пять долларов в день.',
   goals:[{k:'outY',v:230788,by:[1914,11],t:'230 тысяч машин за 1914 год — как Форд с конвейером'},
          {k:'cum',v:1000000,by:[1915,5],t:'Миллион машин к лету 1915 года — на полгода раньше истории'},
@@ -130,6 +130,12 @@ function legMake(L){const o=L.over||{},HS0=HERO_START[L.hero],y=L.y,m=L.m;let tm
   if(L.build&&!L.moto&&!L.air){try{const k=capEff(s)/Math.max(1,s.cap);let have=s.cap;for(const b of L.build){const mo=b.y*12+b.m-(s.y*12+s.m),u=Math.round(b.cap/k-have);if(mo>0&&u>0){s.capBuild.push({units:u,left:mo,t:mo});have+=u;}}}catch(e){errQuiet(e);}}
   // заказы по истории на старте (у «Фольксвагена» 1945 года — 20 тысяч «Жуков» британской армии)
   for(const q of L.orders||[]){const md=s.models.find(m=>m.status==='prod')||s.models[0];if(!md)break;s.orders=s.orders||[];s.orders.push({id:'leg-'+L.id,md:md.id,n:q.n,left:q.n,price:Math.round(md.price*q.k/10)*10,due:mi(s)+q.mo,who:q.who,start:mi(s)});}
+  // 0.80 (проверка в BrowserStack, 12 декабря): первая машина сценария — его легенда (у «Форда» 1908 года — Model T, а не «Тип 1»:
+  // по правилу старта легенда берётся, только если все её узлы уже есть — Model T вышла в октябре, сценарий — в сентябре)
+  if(L.legend){try{const LG=legendsOf(s).find(x=>x.id===L.legend),md=s.models[0];if(LG&&md){Object.assign(md,{name:LG.name,e:LG.d.e,g:LG.d.g,c:LG.d.c,k:LG.d.k,b:LG.d.b,w:LG.d.w,legend:LG.id});if(LG.d.t)md.t=LG.d.t;
+    s.legends=s.legends||{};s.legends[LG.id]={y:s.y,m:s.m,start:1};try{md.price=startPrice(s,md,true);}catch(e){errQuiet(e);}}}catch(e){errQuiet(e);}}
+  // марка в этот день уже продала тысячи машин: заметки «Сотая машина», «Тысячная…» не к месту (ms0 — сколько вех уже позади)
+  if(L.ms0)s.ms=Math.max(s.ms||0,L.ms0);
   s.leg={id:L.id,st:[0,0,0],at:[null,null,null],acc:{y:{},m:{},rv:{},mk:{},ex:{},md:{},cum:0,pr:{}},t0:s.y*12+s.m};
   try{legRaceStart(s,L);}catch(e){errQuiet(e);}
   try{if(typeof introPapers==='function'&&!L.moto)introPapers(s);}catch(e){errQuiet(e);}

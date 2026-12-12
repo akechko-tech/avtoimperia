@@ -26,6 +26,8 @@ require('./harness.js')(`{
   {const s=G;s.leg.acc.y={1914:240000};CK(legCheck(s,{k:'outY',v:230788,by:[1914,11]},1914*12+11),'outY считается');
    s.raceLog=[{key:'lemans-1966',place:1}];CK(legCheck(s,{k:'win',keys:['lemans-1966'],by:[1966,5]},0),'победа в гонке считается');
    s.leg.st=[1,1,1];s.leg.done=0;leg80Month(s);CK(s.leg.done===1&&fameList().some(f=>f.leg==='ford08'&&f.stars===3),'итог — в «Зал славы» со звёздами');}
+  {legDiff='normal';legMake(legById('ford08'));const s=G,d1=s.pending.find(p=>/первый день/.test(p.title));
+   CK(s.models[0].legend==='ford_t'&&/T/.test(s.models[0].name)&&s.ms>=3&&d1&&!/1899/.test(d1.text)&&/Цель сценария/.test(d1.text),'«Форд» 1908 (BrowserStack): первая машина — Model T, без вех «сотая/тысячная», в газете первого дня — цель сценария, без 1899 года');}
   }else{
     const L=legById(only||'volvo27'),seeds=+process.env.SEEDS||5,res=[];
     for(let k=0;k<seeds;k++){let a=(11+k*7)*7919%2147483647||1;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};
