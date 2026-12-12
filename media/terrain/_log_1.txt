@@ -1,37 +1,127 @@
-==== terrain m81c_baires Буэнос-Айрес, автодром 1960
-  point None -> None fallback [-34.69427, -58.45935]
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 18281 ways 3268
-  raceway walk 384 points, 3.07 km open
-dem Copernicus_DSM_COG_10_S35_00_W059_00_DEM (681, 817) min -1.074249029159546 max 60.097557067871094
-  elev 4.6 .. 13.9 smoothed 5.0 .. 12.6
-  places 2 forest 40 vine 1 water 10 rivers 59 coast 0 rails 30 removed {'reservoir': 4, 'aeroway': 7, 'industrial': 45, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 27 → 13 near + 1 far; cut by year {'late': 0, 'unknown': 6, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 3, 'ruins': 0} [('church', 'Приходская церковь Христа'), ('church', 'Церковь Диос Д ла Професиа'), ('church', 'Приходская церковь Богоматери'), ('church', 'Церковь Диос Вивиент'), ('church', 'Церковь Джесус Эл Пан Д Вида'), ('church', ''), ('church', 'Приходская церковь'), ('church', 'Церковь Манантиал Д Бендисионес'), ('church', 'Церковь Эванджелика Эл Редентор'), ('church', 'Церковь Авива Лугано'), ('church', 'Церковь Темпло Эванджелико Ботиста'), ('church', ''), ('station', 'Вокзал Антигуа Вилла Лугано'), ('cathedral', 'Свято-Троицкий собор')]
-  cover {1: 0.025, 2: 0.293, 3: 0.034, 4: 0.0}
-  palette {'meadow': [54, 70, 54], 'dry': [87, 96, 74], 'soil': [142, 140, 119], 'n': 512}
-  -> m81c_baires.json 40 KB, 384 points, 1 segments, bridges [] rails 0 coast 0
-==== terrain m81c_hockenheim Хоккенхайм 1960
-  point None -> None fallback [49.32778, 8.56583]
-  osm nodes 23375 ways 3104
-  raceway walk 439 points, 3.51 km open
-dem Copernicus_DSM_COG_10_N49_00_E008_00_DEM (685, 1051) min 82.80023956298828 max 543.158447265625
-  elev 99.1 .. 105.3 smoothed 100.1 .. 104.0
-  places 1 forest 100 vine 0 water 22 rivers 5 coast 0 rails 7 removed {'reservoir': 2, 'aeroway': 22, 'industrial': 25, 'motorway': 0, 'rail_after_year': 61}
-  landmarks 22 → 9 near + 2 far; cut by year {'late': 2, 'unknown': 6, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 2, 'ruins': 1} [('church', 'Евангелическая городская церковь'), ('church', 'Католическая церковь св. Георгия'), ('church', 'Кладбищенская часовня'), ('church', 'Церковь Эф Гемайншафт'), ('church', 'Церковь Эфангелиш-Методистише'), ('church', 'Церковь Китихурх Хокенхайм'), ('church', 'Церковь св. Христофоруса'), ('church', 'Церковь Лутерхаус'), ('church', 'Новоапостольская церковь Хокенхайм'), ('palace', 'Шветцингенский дворец'), ('castle', 'Замок Рорбахер Шлёсхен')]
-  cover {1: 0.682, 2: 0.084, 3: 0.007, 4: 0.0}
-  palette {'meadow': [34, 49, 45], 'dry': [92, 92, 78], 'soil': [135, 133, 114], 'n': 580}
-  -> m81c_hockenheim.json 42 KB, 439 points, 1 segments, bridges [] rails 0 coast 0
-==== terrain m81c_suzuka Судзука 1960
-  point None -> None fallback [34.8417, 136.5389]
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 29935 ways 4023
-  raceway walk 725 points, 5.8 km closed
-dem Copernicus_DSM_COG_10_N34_00_E136_00_DEM (689, 862) min -4.436374187469482 max 666.0726318359375
-  elev 17.8 .. 59.4 smoothed 18.3 .. 58.5
-  places 0 forest 149 vine 4 water 19 rivers 299 coast 0 rails 43 removed {'reservoir': 15, 'aeroway': 4, 'industrial': 5, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 43 → 16 near + 1 far; cut by year {'late': 0, 'unknown': 19, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('pagoda', 'Монастырь'), ('pagoda', 'Монастырь'), ('castle', ''), ('pagoda', 'Монастырь'), ('pagoda', 'Монастырь'), ('pagoda', 'Монастырь'), ('church', 'Церковь チャペル アンローズ'), ('pagoda', 'Монастырь'), ('pagoda', 'Монастырь'), ('pagoda', 'Монастырь'), ('pagoda', 'Монастырь'), ('church', ''), ('pagoda', ''), ('church', '')]
-  cover {1: 0.093, 2: 0.0, 3: 0.028, 4: 0.002}
-  palette {'meadow': [62, 82, 70], 'dry': [104, 117, 102], 'soil': [146, 155, 138], 'n': 964}
-  -> m81c_suzuka.json 55 KB, 725 points, 13 segments, bridges [] rails 0 coast 0
+==== terrain m81c_hockenheim Хоккенхайм (нынешний круг) 1960
+  point None -> None fallback [49.327768, 8.565865]
+  point None -> None fallback [49.328856, 8.565045]
+  point None -> None fallback [49.329827, 8.564246]
+  point None -> None fallback [49.329902, 8.564229]
+  point None -> None fallback [49.329978, 8.564264]
+  point None -> None fallback [49.330515, 8.564625]
+  point None -> None fallback [49.330756, 8.564797]
+  point None -> None fallback [49.330977, 8.56498]
+  point None -> None fallback [49.33117, 8.565176]
+  point None -> None fallback [49.331335, 8.565371]
+  point None -> None fallback [49.331609, 8.565732]
+  point None -> None fallback [49.332132, 8.566513]
+  point None -> None fallback [49.333777, 8.568922]
+  point None -> None fallback [49.33381, 8.569023]
+  point None -> None fallback [49.333824, 8.569159]
+  point None -> None fallback [49.333791, 8.569272]
+  point None -> None fallback [49.33372, 8.56939]
+  point None -> None fallback [49.333584, 8.56952]
+  point None -> None fallback [49.333414, 8.569615]
+  point None -> None fallback [49.333268, 8.569633]
+  point None -> None fallback [49.333065, 8.569627]
+  point None -> None fallback [49.332957, 8.56965]
+  point None -> None fallback [49.332863, 8.569686]
+  point None -> None fallback [49.332731, 8.569787]
+  point None -> None fallback [49.332636, 8.569899]
+  point None -> None fallback [49.332542, 8.570094]
+  point None -> None fallback [49.332316, 8.570662]
+  point None -> None fallback [49.332094, 8.571266]
+  point None -> None fallback [49.331887, 8.5719]
+  point None -> None fallback [49.331703, 8.572497]
+  point None -> None fallback [49.33158, 8.572947]
+  point None -> None fallback [49.331453, 8.573509]
+  point None -> None fallback [49.331354, 8.574066]
+  point None -> None fallback [49.331279, 8.574551]
+  point None -> None fallback [49.331203, 8.575202]
+  point None -> None fallback [49.331166, 8.575652]
+  point None -> None fallback [49.331137, 8.576173]
+  point None -> None fallback [49.331133, 8.576611]
+  point None -> None fallback [49.331151, 8.577179]
+  point None -> None fallback [49.331189, 8.577736]
+  point None -> None fallback [49.33126, 8.578298]
+  point None -> None fallback [49.331368, 8.578931]
+  point None -> None fallback [49.331628, 8.580109]
+  point None -> None fallback [49.332584, 8.58398]
+  point None -> None fallback [49.332599, 8.584104]
+  point None -> None fallback [49.33258, 8.584211]
+  point None -> None fallback [49.332523, 8.584276]
+  point None -> None fallback [49.332462, 8.584294]
+  point None -> None fallback [49.332405, 8.584264]
+  point None -> None fallback [49.332358, 8.584193]
+  point None -> None fallback [49.331722, 8.582707]
+  point None -> None fallback [49.330388, 8.579606]
+  point None -> None fallback [49.330331, 8.579387]
+  point None -> None fallback [49.330317, 8.579144]
+  point None -> None fallback [49.330595, 8.575729]
+  point None -> None fallback [49.330595, 8.575581]
+  point None -> None fallback [49.330539, 8.57548]
+  point None -> None fallback [49.330416, 8.575421]
+  point None -> None fallback [49.330218, 8.575404]
+  point None -> None fallback [49.329968, 8.575433]
+  point None -> None fallback [49.329766, 8.575528]
+  point None -> None fallback [49.329577, 8.575688]
+  point None -> None fallback [49.329403, 8.575889]
+  point None -> None fallback [49.329304, 8.575966]
+  point None -> None fallback [49.3292, 8.575995]
+  point None -> None fallback [49.329106, 8.575995]
+  point None -> None fallback [49.329007, 8.575954]
+  point None -> None fallback [49.32887, 8.575853]
+  point None -> None fallback [49.328757, 8.575729]
+  point None -> None fallback [49.328658, 8.575575]
+  point None -> None fallback [49.328502, 8.575273]
+  point None -> None fallback [49.327786, 8.573628]
+  point None -> None fallback [49.326956, 8.571675]
+  point None -> None fallback [49.326895, 8.571497]
+  point None -> None fallback [49.326853, 8.571302]
+  point None -> None fallback [49.326843, 8.571124]
+  point None -> None fallback [49.326857, 8.570923]
+  point None -> None fallback [49.326881, 8.570751]
+  point None -> None fallback [49.326928, 8.57058]
+  point None -> None fallback [49.326999, 8.570414]
+  point None -> None fallback [49.327102, 8.570236]
+  point None -> None fallback [49.327277, 8.570017]
+  point None -> None fallback [49.328625, 8.568265]
+  point None -> None fallback [49.328696, 8.568135]
+  point None -> None fallback [49.328743, 8.567987]
+  point None -> None fallback [49.328752, 8.567827]
+  point None -> None fallback [49.328743, 8.567668]
+  point None -> None fallback [49.3287, 8.567531]
+  point None -> None fallback [49.32863, 8.567425]
+  point None -> None fallback [49.328545, 8.567336]
+  point None -> None fallback [49.328446, 8.567289]
+  point None -> None fallback [49.328342, 8.567283]
+  point None -> None fallback [49.328224, 8.567312]
+  point None -> None fallback [49.327649, 8.567597]
+  point None -> None fallback [49.327555, 8.567668]
+  point None -> None fallback [49.327456, 8.567774]
+  point None -> None fallback [49.327371, 8.567928]
+  point None -> None fallback [49.327319, 8.568094]
+  point None -> None fallback [49.32723, 8.568449]
+  point None -> None fallback [49.327168, 8.56862]
+  point None -> None fallback [49.327088, 8.568751]
+  point None -> None fallback [49.326975, 8.568893]
+  point None -> None fallback [49.326565, 8.569337]
+  point None -> None fallback [49.326452, 8.569414]
+  point None -> None fallback [49.326372, 8.569443]
+  point None -> None fallback [49.326287, 8.569431]
+  point None -> None fallback [49.326197, 8.569396]
+  point None -> None fallback [49.326108, 8.569289]
+  point None -> None fallback [49.326014, 8.569112]
+  point None -> None fallback [49.325707, 8.568455]
+  point None -> None fallback [49.325627, 8.56823]
+  point None -> None fallback [49.325608, 8.568076]
+  point None -> None fallback [49.325608, 8.567904]
+  point None -> None fallback [49.325636, 8.567703]
+  point None -> None fallback [49.325712, 8.56752]
+  point None -> None fallback [49.32582, 8.567354]
+  point None -> None fallback [49.325957, 8.567206]
+  point None -> None fallback [49.326108, 8.567076]
+  osm nodes 27811 ways 3702
+dem Copernicus_DSM_COG_10_N49_00_E008_00_DEM (684, 1051) min 82.80023956298828 max 543.158447265625
+  elev 98.6 .. 105.3 smoothed 99.8 .. 104.0
+  places 1 forest 134 vine 1 water 29 rivers 7 coast 0 rails 9 removed {'reservoir': 5, 'aeroway': 23, 'industrial': 30, 'motorway': 0, 'rail_after_year': 63}
+  landmarks 22 → 9 near + 2 far; cut by year {'late': 2, 'unknown': 6, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 2, 'ruins': 1} [('church', 'Евангелическая городская церковь'), ('church', 'Католическая церковь св. Георгия'), ('church', 'Кладбищенская часовня'), ('church', 'Церковь Эф Гемайншафт'), ('church', 'Церковь Эфангелиш-Методистише'), ('church', 'Церковь св. Христофоруса'), ('church', 'Церковь Китихурх Хокенхайм'), ('church', 'Церковь Лутерхаус'), ('church', 'Новоапостольская церковь Хокенхайм'), ('palace', 'Шветцингенский дворец'), ('castle', 'Замок Рорбахер Шлёсхен')]
+  cover {1: 0.688, 2: 0.082, 3: 0.008, 4: 0.0}
+  palette {'meadow': [34, 49, 45], 'dry': [92, 92, 77], 'soil': [130, 127, 109], 'n': 746}
+  -> m81c_hockenheim.json 44 KB, 567 points, 1 segments, bridges [] rails 0 coast 0

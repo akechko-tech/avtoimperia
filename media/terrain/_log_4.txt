@@ -1,26 +1,103 @@
-==== terrain m81c_charade Шарад 1960
-  point None -> None fallback [45.74722, 3.03889]
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 26840 ways 2546
-  raceway walk 491 points, 3.93 km closed
-dem Copernicus_DSM_COG_10_N45_00_E002_00_DEM (676, 384) min nan max nan
-dem Copernicus_DSM_COG_10_N45_00_E003_00_DEM (676, 624) min nan max nan
-  elev 757.4 .. 815.8 smoothed 759.5 .. 815.0
-  places 12 forest 119 vine 2 water 8 rivers 180 coast 0 rails 21 removed {'reservoir': 4, 'aeroway': 1, 'industrial': 5, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 37 → 10 near + 6 far; cut by year {'late': 0, 'unknown': 2, 'former': 3, 'modern': 0, 'strict': 0, 'noname': 5, 'ruins': 1} [('church', 'Церковь св. Обена'), ('church', 'Церковь св. Вьержы'), ('church', 'Церковь св. Жене'), ('church', 'Церковь св. Леодегария'), ('church', 'Церковь св. Мартина'), ('chapel', 'Часовня св. Агаты'), ('chapel', 'Часовня Тед'), ('watermill', 'Мельница Траншер'), ('chapel', ''), ('chapel', ''), ('cathedral', 'Собор Вознесения Девы Марии'), ('castle', 'Замок Рабанес'), ('castle', 'Замок Опм'), ('church', 'Церковь Сакре-Кёр')]
-  cover {1: 0.434, 2: 0.043, 3: 0.001, 4: 0.002}
-  palette {'meadow': [26, 44, 33], 'dry': [46, 60, 45], 'soil': [67, 76, 60], 'n': 656}
-  -> m81c_charade.json 45 KB, 491 points, 14 segments, bridges [] rails 0 coast 0
-==== terrain m81c_nurb Нюрбургринг, трасса Гран-при (1984) 1960
-  point None -> None fallback [50.33556, 6.9475]
-  osm nodes 26933 ways 2276
-  raceway walk 639 points, 5.11 km closed
-dem Copernicus_DSM_COG_10_N50_00_E006_00_DEM (704, 503) min nan max nan
-dem Copernicus_DSM_COG_10_N50_00_E007_00_DEM (704, 225) min nan max nan
-  elev 564.2 .. 621.4 smoothed 564.6 .. 620.4
-  places 8 forest 213 vine 1 water 8 rivers 103 coast 0 rails 0 removed {'reservoir': 5, 'aeroway': 4, 'industrial': 9, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 27 → 10 near + 1 far; cut by year {'late': 1, 'unknown': 2, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 10, 'ruins': 1} [('castle', 'Замок Мотте Кассельсбург'), ('ruins', 'Замок Нюрбург'), ('church', 'Церковь св. Николая'), ('church', 'Церковь св. Георгия'), ('church', ''), ('church', 'Церковь св. Хризантиуса'), ('church', 'Церковь св. Марии'), ('church', ''), ('chapel', ''), ('chapel', 'Часовня Нотельферн'), ('church', 'Церковь св. Антония')]
-  cover {1: 0.499, 2: 0.015, 3: 0.001, 4: 0.0}
-  palette {'meadow': [39, 52, 45], 'dry': [80, 83, 71], 'soil': [132, 131, 114], 'n': 832}
-  -> m81c_nurb.json 52 KB, 639 points, 7 segments, bridges [] rails 0 coast 0
+==== terrain m81c_magny Маньи-Кур 1960
+  point None -> None fallback [46.864076, 3.16371]
+  point None -> None fallback [46.865204, 3.165739]
+  point None -> None fallback [46.86539, 3.165897]
+  point None -> None fallback [46.865539, 3.165972]
+  point None -> None fallback [46.866053, 3.165991]
+  point None -> None fallback [46.866711, 3.165983]
+  point None -> None fallback [46.866828, 3.165916]
+  point None -> None fallback [46.867081, 3.165724]
+  point None -> None fallback [46.867377, 3.165631]
+  point None -> None fallback [46.867582, 3.165646]
+  point None -> None fallback [46.86768, 3.165682]
+  point None -> None fallback [46.867898, 3.165802]
+  point None -> None fallback [46.868066, 3.165989]
+  point None -> None fallback [46.868195, 3.166202]
+  point None -> None fallback [46.868283, 3.166392]
+  point None -> None fallback [46.868361, 3.166687]
+  point None -> None fallback [46.868387, 3.167003]
+  point None -> None fallback [46.868381, 3.167277]
+  point None -> None fallback [46.868312, 3.167598]
+  point None -> None fallback [46.86821, 3.16783]
+  point None -> None fallback [46.868097, 3.167998]
+  point None -> None fallback [46.867901, 3.168192]
+  point None -> None fallback [46.867246, 3.168645]
+  point None -> None fallback [46.866859, 3.168865]
+  point None -> None fallback [46.86656, 3.168976]
+  point None -> None fallback [46.86633, 3.169031]
+  point None -> None fallback [46.864033, 3.169239]
+  point None -> None fallback [46.863793, 3.169239]
+  point None -> None fallback [46.863342, 3.169188]
+  point None -> None fallback [46.862975, 3.169097]
+  point None -> None fallback [46.859974, 3.167903]
+  point None -> None fallback [46.859889, 3.167834]
+  point None -> None fallback [46.859873, 3.167705]
+  point None -> None fallback [46.859912, 3.167615]
+  point None -> None fallback [46.859997, 3.167562]
+  point None -> None fallback [46.860863, 3.167373]
+  point None -> None fallback [46.862048, 3.167624]
+  point None -> None fallback [46.862205, 3.167666]
+  point None -> None fallback [46.864608, 3.167584]
+  point None -> None fallback [46.864684, 3.167605]
+  point None -> None fallback [46.864763, 3.167694]
+  point None -> None fallback [46.86493, 3.167953]
+  point None -> None fallback [46.865051, 3.168075]
+  point None -> None fallback [46.865245, 3.168172]
+  point None -> None fallback [46.865428, 3.168204]
+  point None -> None fallback [46.865796, 3.168191]
+  point None -> None fallback [46.866289, 3.168077]
+  point None -> None fallback [46.866767, 3.167879]
+  point None -> None fallback [46.866952, 3.167715]
+  point None -> None fallback [46.867086, 3.167502]
+  point None -> None fallback [46.867147, 3.167256]
+  point None -> None fallback [46.867107, 3.166963]
+  point None -> None fallback [46.867007, 3.16682]
+  point None -> None fallback [46.866912, 3.16674]
+  point None -> None fallback [46.866777, 3.166742]
+  point None -> None fallback [46.86666, 3.166795]
+  point None -> None fallback [46.866376, 3.167068]
+  point None -> None fallback [46.866262, 3.167139]
+  point None -> None fallback [46.866063, 3.167207]
+  point None -> None fallback [46.865821, 3.167221]
+  point None -> None fallback [46.865592, 3.16715]
+  point None -> None fallback [46.864933, 3.166847]
+  point None -> None fallback [46.864741, 3.166786]
+  point None -> None fallback [46.864557, 3.166744]
+  point None -> None fallback [46.861659, 3.166788]
+  point None -> None fallback [46.861561, 3.166725]
+  point None -> None fallback [46.86116, 3.166198]
+  point None -> None fallback [46.861066, 3.166146]
+  point None -> None fallback [46.860788, 3.166125]
+  point None -> None fallback [46.860617, 3.16613]
+  point None -> None fallback [46.860276, 3.166182]
+  point None -> None fallback [46.860077, 3.166252]
+  point None -> None fallback [46.859239, 3.166619]
+  point None -> None fallback [46.859181, 3.166576]
+  point None -> None fallback [46.859125, 3.166323]
+  point None -> None fallback [46.859148, 3.166068]
+  point None -> None fallback [46.859217, 3.165818]
+  point None -> None fallback [46.859393, 3.165459]
+  point None -> None fallback [46.859592, 3.16513]
+  point None -> None fallback [46.859887, 3.164774]
+  point None -> None fallback [46.860921, 3.163459]
+  point None -> None fallback [46.861131, 3.163145]
+  point None -> None fallback [46.861395, 3.162629]
+  point None -> None fallback [46.861555, 3.162142]
+  point None -> None fallback [46.862008, 3.160138]
+  point None -> None fallback [46.862058, 3.160081]
+  point None -> None fallback [46.862139, 3.160075]
+  point None -> None fallback [46.862418, 3.160296]
+  point None -> None fallback [46.862775, 3.160748]
+  point None -> None fallback [46.862841, 3.1609]
+  point None -> None fallback [46.862791, 3.161014]
+  point None -> None fallback [46.862732, 3.161115]
+  point None -> None fallback [46.86272, 3.161218]
+  point None -> None fallback [46.862877, 3.16153]
+  osm nodes 10800 ways 833
+dem Copernicus_DSM_COG_10_N46_00_E003_00_DEM (688, 968) min 162.5 max 298.9475402832031
+  elev 206.1 .. 237.2 smoothed 207.4 .. 236.6
+  places 14 forest 10 vine 0 water 22 rivers 46 coast 0 rails 0 removed {'reservoir': 13, 'aeroway': 61, 'industrial': 3, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 11 → 3 near + 4 far; cut by year {'late': 0, 'unknown': 4, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь св. Патриса'), ('church', 'Церковь св. Цельса и Назария'), ('windmill', ''), ('castle', 'Замок Шассень'), ('castle', 'Замок Вийар'), ('castle', 'Замок Ферто'), ('castle', 'Замок Мос')]
+  cover {1: 0.068, 2: 0.031, 3: 0.01, 4: 0.0}
+  palette {'meadow': [79, 86, 68], 'dry': [109, 108, 87], 'soil': [148, 140, 117], 'n': 744}
+  -> m81c_magny.json 40 KB, 553 points, 1 segments, bridges [] rails 0 coast 0
