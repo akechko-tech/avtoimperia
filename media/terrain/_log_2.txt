@@ -1,12 +1,85 @@
-==== terrain m81c_brands Брэндс-Хэтч 1960
-  point None -> None fallback [51.35667, 0.2625]
-  osm nodes 18479 ways 1888
-  raceway walk 286 points, 2.29 km open
-dem Copernicus_DSM_COG_10_N51_00_E000_00_DEM (672, 700) min -2.9739303588867188 max 248.19436645507812
-  elev 114.1 .. 151.0 smoothed 117.6 .. 149.9
-  places 5 forest 358 vine 3 water 12 rivers 0 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 4, 'industrial': 28, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 11 → 6 near + 2 far; cut by year {'late': 0, 'unknown': 2, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 1, 'ruins': 0} [('church', 'Церковь св. Эдмунда'), ('windmill', 'Ветряная мельница Уэст Кингсдаун'), ('church', 'Церковь св. Петра и Павла'), ('church', 'Церковь св. Бернадетта'), ('church', 'Баптистская церковь Уэст Кингсдаун'), ('church', 'Часовня Аш'), ('church', 'Церковь св. Петра и Павла'), ('manor', 'Замок Луллингстоун')]
-  cover {1: 0.285, 2: 0.024, 3: 0.007, 4: 0.001}
-  palette {'meadow': [39, 55, 49], 'dry': [72, 81, 69], 'soil': [98, 101, 87], 'n': 378}
-  osm81 dump 51 ways
-  -> m81c_brands.json 64 KB, 286 points, 6 segments, bridges [] rails 0 coast 0
+==== terrain m81c_fuji Фудзи 1960
+  point None -> None fallback [35.370414, 138.927794]
+  point None -> None fallback [35.370276, 138.927695]
+  point None -> None fallback [35.370024, 138.927575]
+  point None -> None fallback [35.369646, 138.927511]
+  point None -> None fallback [35.369349, 138.927526]
+  point None -> None fallback [35.368402, 138.927662]
+  point None -> None fallback [35.368161, 138.927655]
+  point None -> None fallback [35.367957, 138.927618]
+  point None -> None fallback [35.36772, 138.92751]
+  point None -> None fallback [35.366494, 138.926768]
+  point None -> None fallback [35.366243, 138.926544]
+  point None -> None fallback [35.366021, 138.926266]
+  point None -> None fallback [35.364723, 138.924055]
+  point None -> None fallback [35.364716, 138.923962]
+  point None -> None fallback [35.364762, 138.923831]
+  point None -> None fallback [35.36527, 138.922793]
+  point None -> None fallback [35.365508, 138.922246]
+  point None -> None fallback [35.365749, 138.921874]
+  point None -> None fallback [35.365955, 138.921662]
+  point None -> None fallback [35.366152, 138.921629]
+  point None -> None fallback [35.366349, 138.92173]
+  point None -> None fallback [35.366484, 138.921926]
+  point None -> None fallback [35.366698, 138.922412]
+  point None -> None fallback [35.366786, 138.922565]
+  point None -> None fallback [35.366941, 138.922761]
+  point None -> None fallback [35.367132, 138.922884]
+  point None -> None fallback [35.36737, 138.922921]
+  point None -> None fallback [35.367627, 138.922865]
+  point None -> None fallback [35.367858, 138.922725]
+  point None -> None fallback [35.368027, 138.922564]
+  point None -> None fallback [35.368062, 138.922405]
+  point None -> None fallback [35.368026, 138.922276]
+  point None -> None fallback [35.367362, 138.921493]
+  point None -> None fallback [35.367162, 138.921163]
+  point None -> None fallback [35.367072, 138.920962]
+  point None -> None fallback [35.367022, 138.920784]
+  point None -> None fallback [35.367015, 138.92062]
+  point None -> None fallback [35.367043, 138.920387]
+  point None -> None fallback [35.367099, 138.920196]
+  point None -> None fallback [35.367169, 138.920085]
+  point None -> None fallback [35.367272, 138.920012]
+  point None -> None fallback [35.367373, 138.919986]
+  point None -> None fallback [35.367514, 138.920018]
+  point None -> None fallback [35.3676, 138.920087]
+  point None -> None fallback [35.376115, 138.933087]
+  point None -> None fallback [35.376294, 138.933331]
+  point None -> None fallback [35.376339, 138.933437]
+  point None -> None fallback [35.376352, 138.933538]
+  point None -> None fallback [35.376302, 138.933704]
+  point None -> None fallback [35.376169, 138.933815]
+  point None -> None fallback [35.376059, 138.933828]
+  point None -> None fallback [35.375162, 138.933678]
+  point None -> None fallback [35.37498, 138.933612]
+  point None -> None fallback [35.374879, 138.933542]
+  point None -> None fallback [35.372304, 138.931039]
+  point None -> None fallback [35.372202, 138.930973]
+  point None -> None fallback [35.372071, 138.930971]
+  point None -> None fallback [35.371898, 138.93103]
+  point None -> None fallback [35.371159, 138.931483]
+  point None -> None fallback [35.370959, 138.931579]
+  point None -> None fallback [35.370576, 138.931667]
+  point None -> None fallback [35.370256, 138.931657]
+  point None -> None fallback [35.369912, 138.93159]
+  point None -> None fallback [35.369656, 138.931477]
+  point None -> None fallback [35.369487, 138.931357]
+  point None -> None fallback [35.369342, 138.931164]
+  point None -> None fallback [35.369185, 138.930759]
+  point None -> None fallback [35.369096, 138.930325]
+  point None -> None fallback [35.369107, 138.929963]
+  point None -> None fallback [35.369238, 138.929611]
+  point None -> None fallback [35.36936, 138.929426]
+  point None -> None fallback [35.370561, 138.928334]
+  point None -> None fallback [35.370614, 138.928195]
+  point None -> None fallback [35.370603, 138.928023]
+  point None -> None fallback [35.370539, 138.927912]
+  osm nodes 24654 ways 1380
+dem Copernicus_DSM_COG_10_N35_00_E138_00_DEM (697, 701) min nan max nan
+dem Copernicus_DSM_COG_10_N35_00_E139_00_DEM (697, 175) min nan max nan
+  elev 544.6 .. 584.0 smoothed 545.4 .. 583.0
+  places 0 forest 116 vine 0 water 11 rivers 58 coast 0 rails 0 removed {'reservoir': 3, 'aeroway': 2, 'industrial': 6, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 7 → 5 near + 0 far; cut by year {'late': 0, 'unknown': 2, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('pagoda', 'Монастырь'), ('pagoda', 'Монастырь'), ('pagoda', ''), ('pagoda', 'Монастырь'), ('pagoda', '')]
+  cover {1: 0.124, 2: 0.0, 3: 0.022, 4: 0.0}
+  palette {'meadow': [39, 64, 48], 'dry': [74, 86, 71], 'soil': [128, 135, 115], 'n': 752}
+  -> m81c_fuji.json 48 KB, 561 points, 7 segments, bridges [] rails 0 coast 0

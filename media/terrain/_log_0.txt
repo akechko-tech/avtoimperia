@@ -1,13 +1,80 @@
-==== terrain m81c_aintree Эйнтри 1960
-  point None -> None fallback [53.47694, -2.94056]
-  osm nodes 34518 ways 4364
-  raceway walk 306 points, 2.45 km closed
-dem Copernicus_DSM_COG_10_N53_00_W004_00_DEM (670, 234) min nan max nan
-dem Copernicus_DSM_COG_10_N53_00_W003_00_DEM (670, 537) min nan max nan
-  elev 13.5 .. 22.7 smoothed 14.4 .. 21.8
-  places 2 forest 125 vine 0 water 16 rivers 55 coast 0 rails 116 removed {'reservoir': 3, 'aeroway': 2, 'industrial': 53, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 50 → 28 near + 4 far; cut by year {'late': 1, 'unknown': 7, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 3, 'ruins': 0} [('church', 'Церковь св. Эгидия'), ('church', 'Церковь Эммануила'), ('church', 'Церковь св. Павла'), ('church', 'Церковь Девы'), ('church', 'Церковь св. Иоанна Евангелиста'), ('church', 'Церковь св. Фомы'), ('church', 'Церковь св. Освальда'), ('church', 'Церковь св. Натанаела'), ('church', 'Церковь св. Иоанна и Иакова'), ('church', 'Католическая церковь св. Филомены'), ('church', 'Церковь Холи Нейм'), ('church', 'Методистская церковь Фазакерли'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Чада')]
-  cover {1: 0.062, 2: 0.02, 3: 0.035, 4: 0.0}
-  palette {'meadow': [40, 67, 51], 'dry': [54, 78, 60], 'soil': [72, 86, 76], 'n': 408}
-  osm81 dump 1 ways
-  -> m81c_aintree.json 48 KB, 306 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81c_brands Брэндс-Хэтч 1960
+  point None -> None fallback [51.360734, 0.26182]
+  point None -> None fallback [51.360863, 0.262572]
+  point None -> None fallback [51.360892, 0.263343]
+  point None -> None fallback [51.360801, 0.263853]
+  point None -> None fallback [51.360608, 0.264188]
+  point None -> None fallback [51.360428, 0.264338]
+  point None -> None fallback [51.360111, 0.264488]
+  point None -> None fallback [51.359504, 0.264571]
+  point None -> None fallback [51.359299, 0.264586]
+  point None -> None fallback [51.358336, 0.264511]
+  point None -> None fallback [51.358183, 0.264481]
+  point None -> None fallback [51.35807, 0.264386]
+  point None -> None fallback [51.357981, 0.264196]
+  point None -> None fallback [51.357962, 0.263959]
+  point None -> None fallback [51.358002, 0.263772]
+  point None -> None fallback [51.358109, 0.263603]
+  point None -> None fallback [51.358255, 0.263545]
+  point None -> None fallback [51.359324, 0.263463]
+  point None -> None fallback [51.359871, 0.263104]
+  point None -> None fallback [51.35994, 0.263009]
+  point None -> None fallback [51.359988, 0.262878]
+  point None -> None fallback [51.36001, 0.262734]
+  point None -> None fallback [51.359997, 0.262543]
+  point None -> None fallback [51.359723, 0.260939]
+  point None -> None fallback [51.359498, 0.260176]
+  point None -> None fallback [51.359062, 0.258938]
+  point None -> None fallback [51.358962, 0.258739]
+  point None -> None fallback [51.358725, 0.258474]
+  point None -> None fallback [51.358505, 0.258377]
+  point None -> None fallback [51.358261, 0.258443]
+  point None -> None fallback [51.358079, 0.258724]
+  point None -> None fallback [51.357994, 0.259035]
+  point None -> None fallback [51.357667, 0.261261]
+  point None -> None fallback [51.357527, 0.261969]
+  point None -> None fallback [51.35588, 0.267402]
+  point None -> None fallback [51.35573, 0.267778]
+  point None -> None fallback [51.355607, 0.267991]
+  point None -> None fallback [51.355464, 0.268171]
+  point None -> None fallback [51.355339, 0.268279]
+  point None -> None fallback [51.355207, 0.268342]
+  point None -> None fallback [51.355068, 0.268373]
+  point None -> None fallback [51.35483, 0.268357]
+  point None -> None fallback [51.35466, 0.268287]
+  point None -> None fallback [51.35288, 0.26724]
+  point None -> None fallback [51.352728, 0.267112]
+  point None -> None fallback [51.352639, 0.266923]
+  point None -> None fallback [51.352516, 0.265602]
+  point None -> None fallback [51.352526, 0.265184]
+  point None -> None fallback [51.352829, 0.263787]
+  point None -> None fallback [51.352911, 0.263486]
+  point None -> None fallback [51.353096, 0.263055]
+  point None -> None fallback [51.353677, 0.262208]
+  point None -> None fallback [51.35376, 0.262112]
+  point None -> None fallback [51.353833, 0.262088]
+  point None -> None fallback [51.35439, 0.262133]
+  point None -> None fallback [51.355681, 0.26262]
+  point None -> None fallback [51.355798, 0.262622]
+  point None -> None fallback [51.355972, 0.262522]
+  point None -> None fallback [51.356082, 0.262313]
+  point None -> None fallback [51.357302, 0.256935]
+  point None -> None fallback [51.357428, 0.256696]
+  point None -> None fallback [51.357731, 0.25644]
+  point None -> None fallback [51.357893, 0.256391]
+  point None -> None fallback [51.358102, 0.256402]
+  point None -> None fallback [51.358276, 0.256441]
+  point None -> None fallback [51.35853, 0.256564]
+  point None -> None fallback [51.358977, 0.25695]
+  point None -> None fallback [51.35931, 0.257444]
+  point None -> None fallback [51.359631, 0.258188]
+  point None -> None fallback [51.359927, 0.259056]
+  point None -> None fallback [51.360313, 0.260325]
+  osm nodes 23035 ways 2509
+dem Copernicus_DSM_COG_10_N51_00_E000_00_DEM (685, 709) min -2.9739303588867188 max 248.19436645507812
+  elev 114.1 .. 158.8 smoothed 117.6 .. 153.4
+  places 9 forest 407 vine 3 water 13 rivers 5 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 5, 'industrial': 49, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 11 → 6 near + 2 far; cut by year {'late': 0, 'unknown': 2, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 1, 'ruins': 0} [('church', 'Церковь св. Эдмунда'), ('windmill', 'Ветряная мельница Уэст Кингсдаун'), ('church', 'Церковь св. Петра и Павла'), ('church', 'Церковь св. Бернадетта'), ('church', 'Баптистская церковь Уэст Кингсдаун'), ('church', 'Часовня Аш'), ('church', 'Церковь св. Петра и Павла'), ('manor', 'Замок Луллингстоун')]
+  cover {1: 0.288, 2: 0.031, 3: 0.007, 4: 0.001}
+  palette {'meadow': [34, 52, 47], 'dry': [68, 78, 69], 'soil': [98, 99, 85], 'n': 623}
+  -> m81c_brands.json 47 KB, 483 points, 9 segments, bridges [] rails 0 coast 0
