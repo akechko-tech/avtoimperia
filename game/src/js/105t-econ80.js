@@ -182,11 +182,13 @@ function patTop80(s,k,ref){const key=mi(s)+'|'+(s.pat&&s.pat.me?Object.keys(s.pa
   return PAT_TOP80.v[kk]=best;}
 function patFlow80(s,x){const k=patKof(x.id);if(!k)return {n:0,v:0,share:0};const cs=patLands80(s),w=patNodeW80(k),key=mi(s)+'|'+cs.join(',');
   if(PAT_FLOW80.k!==key){PAT_FLOW80.k=key;PAT_FLOW80.v={};}if(PAT_FLOW80.v[x.id])return PAT_FLOW80.v[x.id];
-  const cat=OWN_CAT[k];let n=0,v=0,TS=null;
+  const cat=OWN_CAT[k],me=s.pat&&s.pat.me&&s.pat.me[x.id],first=!!(me&&me.first);let n=0,v=0,TS=null;
   Object.keys(RIVAL_CAR).forEach(kind=>{const tr=kind==='truck'||!SEG[kind],seg=tr?'truck':kind;let sh=1;
     if(tr){try{if(kindSeg(kind)!=='truck')return;}catch(_){return;}TS=TS||patTruckShares80(s);sh=TS[kind]||0;}if(!(sh>0))return;
-    cs.forEach(c=>{let r;try{r=rivalCar(kind,s.y,c);}catch(_){return;}if(!r||!r[2]||!r[2][k])return;const ref=byId(cat.arr(),r[2][k]);const ad=patAdv80(x,ref,k);if(!(ad>0))return;
-      if(patTop80(s,k,ref)!==x.id)return;
+    cs.forEach(c=>{let r;try{r=rivalCar(kind,s.y,c);}catch(_){return;}if(!r||!r[2]||!r[2][k])return;const ref=byId(cat.arr(),r[2][k]);
+      // узел, который вы сделали первыми (патент «вы первые»), отрасль ставит по вашей лицензии и тогда, когда он стал обычным
+      let ad=first&&ref&&ref.id===x.id?1:patAdv80(x,ref,k);if(!(ad>0))return;
+      if(!(first&&ref&&ref.id===x.id)&&patTop80(s,k,ref)!==x.id)return;
       try{const q=(segAnnual(c,seg,s)||0)*(1-(ghostShare(c,seg,s)||0))*sh*ad;if(q>0){n+=q;v+=q*prefP(seg,c,s)*PAT_CAR_ROY*w;}}catch(_){errQuiet(_);}});});
   const o={n,v};PAT_FLOW80.v[x.id]=o;return o;}
 patUse=function(s,x){return patFlow80(s,x).n;};

@@ -9972,6 +9972,66 @@ function adBigK80(s){try{const mk=s.last&&s.last.mk&&s.last.mk[s.country];if(mk&
 // строка журнала для партии s, даже если она ещё не загружена в G (миграция старых сохранений)
 function logTo80(s,text,kind){if(typeof G!=='undefined'&&G===s){addLog(text,kind);return;}s.log=s.log||[];s.log.push({d:dstr(s),text,kind:kind||''});}
 
+/* ================= 0.80, проба №2 — решение автора 12 декабря (развилка 8): завод купленной марки =================
+   Было (8.44, п. 2): местными в стране шли машины в пределах «места купленного завода × нынешняя отдача места» — отдача ваших
+   цехов (техника, вторая смена). У «Тоёды» с Willys-Overland: карточка сделки — «заводы +1 219 машин в месяц», а на деле ~8 тыс.
+   в месяц, вшестеро больше и даром.
+   Стало: купленный завод работает так, как работал у прежнего хозяина, — столько, сколько сказано в карточке сделки (его места,
+   не выше вашей отдачи, если она меньше). До вашей отдачи его поднимает модернизация: за деньги и за два года (MOD_M80 месяцев),
+   по ровной доле каждый месяц. Цена — 60 % цены новых мест под ту же прибавку выпуска (оценка: оснастка и техника без зданий).
+   Помощник и советы предлагают модернизацию, когда завода в стране не хватает. Старые сохранения: модернизации нет. */
+const MOD_M80=24,MOD_K80=0.6;
+function acqK80(s){let k=1;try{k=capEff(s)/Math.max(1,s.cap);}catch(e){errQuiet(e);}return Math.max(0,k);}
+function acqModLv80(s,h){if(!h||!(h.modT80>=0))return 0;return clamp((mi(s)-h.modT80)/MOD_M80,0,1);}
+// выпуск купленного завода в месяц: места × (min(1, отдача) + модернизация × остаток до вашей отдачи)
+function acqOut80(s,h){const k=acqK80(s),b=Math.min(1,k);return (h.capAdd||0)*(b+acqModLv80(s,h)*Math.max(0,k-b));}
+function acqModCost80(s,h){const k=acqK80(s);if(!(k>1))return 0;const extra=(h.capAdd||0)*(k-1);return Math.round(MOD_K80*extra/k*capUnitCost(s)/1000)*1000;}
+function acqModCan80(s,h){return h&&h.mode==='int'&&h.capAdd>0&&!(h.modT80>=0)&&acqK80(s)>1.05;}
+intQuota80=function(s,c){let q=0;for(const h of acqIn(s,c)){if(!(h.capAdd>0))return Infinity;q+=acqOut80(s,h);}return q;};
+function acqMod80(s,key){const h=(s.hold||[]).find(x=>maKey(x.c,x.i)===key);if(!acqModCan80(s,h))return false;const c=acqModCost80(s,h);if(!payOk(s,c))return false;
+  s.cash-=c;h.modT80=mi(s);s.plantVal=(s.plantVal||0)+c*0.5;
+  addLog(`🏭 Модернизация завода «${h.nm||h.n}» (${COUNTRIES[h.c].name}): ${money(c)}, два года — к ${1895+Math.floor((mi(s)+MOD_M80)/12)} году он выйдет на отдачу ваших цехов: ${fmtN(Math.round(acqOut80(s,{...h,modT80:mi(s)-MOD_M80})))} машин в месяц вместо ${fmtN(Math.round(acqOut80(s,{...h,modT80:undefined})))}.`,'good');
+  return true;}
+function payOk(s,c){if(typeof canPay==='function')return canPay(s,c);return s.cash>=c;}
+// строка в «Ваших компаниях»: сколько даёт завод и кнопка модернизации
+{const f0=holdingsHTML;holdingsHTML=function(s){let h0=f0.apply(this,arguments);try{(s.hold||[]).forEach(h=>{if(h.mode!=='int'||!(h.capAdd>0))return;const nm=h.nm||h.n;
+      const was=`заводы +${fmtN(h.capAdd)} машин в месяц`;if(h0.indexOf(was)<0)return;const out=Math.round(acqOut80(s,h)),lv=acqModLv80(s,h),k=h.k;
+      let t=`её завод — ${fmtN(out)} машин в месяц`;if(h.modT80>=0&&lv<1)t+=` (модернизация: ${Math.round(lv*100)} %)`;
+      h0=h0.replace(was,t);
+      if(acqModCan80(s,h)){const c=acqModCost80(s,h),full=Math.round(acqOut80(s,{...h,modT80:mi(s)-MOD_M80})),key=maKey(h.c,h.i),tag=`<b>${esc(nm)}</b> <span class="pill good">под вашим брендом</span>`;
+        const i=h0.indexOf(tag);if(i>=0){const j=h0.indexOf('</div></div>',i);if(j>0)h0=h0.slice(0,j)+`<div class="btns" style="margin-top:6px"><button class="btn sm" data-act="acqMod80" data-k="${key}" ${noPay(s,c)?'disabled':''} ${crAttr(s,c)}>Модернизировать завод · ${money(c)} · 2 года → ${fmtN(full)} в месяц</button></div>`+h0.slice(j);}}});}catch(e){errQuiet(e);}return h0;};}
+
+/* ================= 0.80, проба №2 — решение автора 12 декабря (развилка 3, 5.1): недоверие к новой марке дома =================
+   Замер 5.1: «свой герой» 1960 года в ФРГ с помощником берёт 20–30 % рынка (BMW в 1970-х — 5–7 %). На зрелом рынке, где
+   покупатель много лет ездит на машинах известных марок, новая марка своей страны доверие набирает годами — как чужая
+   (8.40), но быстрее: потолок доли дома — 1 % рынка машин в первый год и ещё 0,6 % за каждый год продаж первые 15 лет,
+   0,2 % за год дальше (оценка: щедрее потолка чужой марки, 0,45 %/0,15 %). Замер ботом-помощником, ФРГ 1960–1977, «Норма»:
+   к 1975 году 3–14 % рынка по зёрнам (без потолка — 33 %; BMW в 1970-х — 5–7 %). Уровни сложности — та же мерка, что у потолка чужой марки:
+   «Историк» и «Магнат» — вровень, «Норма» — в полтора раза, «Лёгкая» — втрое, «Юный магнат» — без потолка.
+   Рынок зрелый — с года, когда машина в стране стала массовой покупкой (оценка по истории моторизации: США — 1925, Британия,
+   Франция, Германия, Швеция — 1955, Италия — 1960, Япония — 1970, Корея — 1990; Чехословакия, СССР, Китай, Индия — нет:
+   план или рынок ещё молод). Правило только для «своего героя», начавшего на зрелом рынке; исторические герои, купленная
+   местная марка той же страны, плановая экономика и легендарные сценарии — без потолка. Старая партия, где доля выше потолка, —
+   снижается к нему на 0,4 % рынка в месяц, как у чужой марки. */
+const HOME_MATURE80={us:1925,uk:1955,fr:1955,de:1955,se:1955,it:1960,jp:1970,kr:1990};
+const HOME_PER80=0.006,HOME_LATE80=0.002;
+function homeNew80(s){if(!s||s.pioneer!=='custom'||s.leg)return false;const c=s.country,my=HOME_MATURE80[c];if(!my)return false;
+  try{if(typeof planOn==='function'&&planOn(s))return false;}catch(e){errQuiet(e);}let y0=1895;try{y0=gameStartY(s);}catch(e){errQuiet(e);}return y0>=my;}
+function homeYrs80(s){if(!s)return 0;const y0=(()=>{try{return gameStartY(s);}catch(_){return s.y;}})();return Math.max(0,yf(s)-y0);}
+function homeCeil80(s){if(!homeNew80(s))return 1;try{if(acqIn(s,s.country).length)return 1;}catch(e){errQuiet(e);}const dk=FCEIL_K[s.diff||'normal'];if(!dk)return 1;
+  const yrs=homeYrs80(s);let cap=(HOME_PER80*Math.min(15,yrs)+HOME_LATE80*Math.max(0,yrs-15)+0.01)*dk;
+  // свои машины на дорогах — доверие: марке, у которой уже много машин в парке страны, предел не меньше полуторной доли парка
+  try{const fl=fleetOf(s,s.country),pf=s.pfleet&&s.pfleet[s.country];if(fl>0&&pf>0)cap=Math.max(cap,1.5*pf/fl);}catch(e){errQuiet(e);}
+  const g0=s.hceil80&&s.hceil80.g;if(g0>cap)cap=Math.max(cap,g0-0.004*Math.max(0,mi(s)-s.hceil80.t));return Math.min(1,cap);}
+function hceilFix80(s){if(!s||s.hceil80||!homeNew80(s))return;const k=s.last&&s.last.mk&&s.last.mk[s.country];s.hceil80={t:mi(s),g:0};if(!k||!(k.size>0))return;
+  const sh=(k.sold||0)/k.size;s.hceil80.g=0;let cap=1;try{cap=homeCeil80(s);}catch(e){errQuiet(e);}if(sh>cap*1.05)s.hceil80.g=sh;}
+if(typeof fix80==='function'){const f0=fix80;fix80=function(s){const r=f0.apply(this,arguments);try{hceilFix80(s);}catch(e){errQuiet(e);}return r;};}
+{const f0=mkCountry;mkCountry=function(c,s,models){const R=f0.apply(this,arguments);try{if(R&&R.by&&models&&models.length&&s&&c===s.country&&homeNew80(s)){
+      if(!s.hceil80)hceilFix80(s);const sh=homeCeil80(s);if(sh<1){let M=0;for(const g of CARSEG)if(g!=='truck')M+=segAnnual(c,g,s);M/=12;let tot=0;
+        const L=models.filter(md=>md&&md.b&&R.by[md.id]>0&&!isMoto(md)&&!isTruck(md));L.forEach(md=>tot+=R.by[md.id]);
+        if(M>0&&tot>sh*M){const k=sh*M/tot;L.forEach(md=>{const v=R.by[md.id];R.by[md.id]=v*k;lostTo80(R,md,c,s,v*(1-k));});R.hceil80={k,sh,lost:tot-sh*M};
+          if(typeof G!=='undefined'&&s===G&&!s.hceilN80){s.hceilN80=1;try{logTo80(s,`${COUNTRIES[c].name}: покупатель годами ездит на машинах известных марок и новой марке доверяет не сразу — ${pct(sh,1)} рынка машин страны сейчас её предел; он растёт с каждым годом продаж (у BMW в ФРГ 1970-х было 5–7 %).`,'hist');}catch(e){errQuiet(e);}}}}}}catch(e){errQuiet(e);}return R;};}
+
 /* ================= 0.80, блок 5: ЭКОНОМИКА И БАЛАНС — пункты 5.5, 5.6, 5.8, 5.10, 5.11, 5.12 раздела 5 ТЗ =================
    Правило автора: без вечных вычетов и множителей «под марку» — правится механизм, ошибка или неверное число.
    Числа с пометкой «оценка» в источниках не найдены. Проверка — game/test/econ80.js. */
@@ -10139,12 +10199,32 @@ const PAT_TS80={k:'',v:null};
 function patTruckShares80(s){const key=mi(s)+'|'+s.country;if(PAT_TS80.k===key&&PAT_TS80.v)return PAT_TS80.v;const o={};let tot=0;
   Object.keys(RIVAL_CAR).forEach(kind=>{if(kind!=='truck'&&SEG[kind])return;try{if(kindSeg(kind)!=='truck')return;const p=kindPool(kind,s)||0;if(p>0){o[kind]=p;tot+=p;}}catch(_){errQuiet(_);}});
   if(tot>0)for(const k in o)o[k]/=tot;else o.truck=1;PAT_TS80.k=key;PAT_TS80.v=o;return o;}
-// поток по узлу: n — сколько машин в год отрасль ставит с ним там, где патент действует; v — отчисления в год, если бы лицензию взяли все
-function patFlow80(s,x){const k=patKof(x.id);if(!k)return {n:0,v:0};const cs=patLands80(s),w=patNodeW80(k);let n=0,v=0,TS=null;
-  Object.keys(RIVAL_CAR).forEach(kind=>{let r;try{r=rivalCar(kind,s.y);}catch(_){return;}if(!r||!r[2]||r[2][k]!==x.id)return;
-    const tr=kind==='truck'||!SEG[kind],seg=tr?'truck':kind;let sh=1;if(tr){try{if(kindSeg(kind)!=='truck')return;}catch(_){return;}TS=TS||patTruckShares80(s);sh=TS[kind]||0;}if(!(sh>0))return;
-    cs.forEach(c=>{try{const q=(segAnnual(c,seg,s)||0)*(1-(ghostShare(c,seg,s)||0))*sh;if(q>0){n+=q;v+=q*prefP(seg,c,s)*PAT_CAR_ROY*w;}}catch(_){errQuiet(_);}});});
-  return {n,v};}
+// поток по узлу: n — сколько машин в год отрасль поставила бы этот узел по лицензии там, где патент действует; v — отчисления в год с них.
+// Решение автора 12 декабря (развилка 7): платят только за передовое. Лицензию берут те виды техники, у чьей машины-эталона
+// узел того же типа хуже этого: доля берущих — от превосходства (PAT_ADOPT при превосходстве от PAT_FULL80 и больше, ниже порога
+// PAT_MIN80 — никто). Рядовой узел года (он и стоит у эталонов) дохода не даёт. Мотор — только для видов, где он по мощности
+// годится (от 0,6 до 1,6 мощности мотора эталона). Как только эталон догнал узел, отчисления кончаются.
+const PAT_MIN80=0.03,PAT_FULL80=0.25;
+function patAdv80(x,ref,k){if(!x||!ref||ref.id===x.id)return 0;if(k==='e'&&ref.hp>0&&x.hp>0){const r=x.hp/ref.hp;if(r<0.6||r>1.6)return 0;}
+  const a=(x.q||0)/Math.max(1,ref.q||0)-1;return a<=PAT_MIN80?0:Math.min(1,(a-PAT_MIN80)/(PAT_FULL80-PAT_MIN80));}
+const PAT_FLOW80={k:'',v:{}};
+// у вида техники лицензию берут на один узел каждого типа — лучший из доступных (появился в истории или уже под чьим-то патентом)
+const PAT_TOP80={k:'',v:{}};
+function patTop80(s,k,ref){const key=mi(s)+'|'+(s.pat&&s.pat.me?Object.keys(s.pat.me).length:0);if(PAT_TOP80.k!==key){PAT_TOP80.k=key;PAT_TOP80.v={};}const kk=k+'|'+ref.id;
+  if(kk in PAT_TOP80.v)return PAT_TOP80.v[kk];let best=null,bq=-1;
+  OWN_CAT[k].arr().forEach(z=>{if(z.moto||z.own||z.id===ref.id)return;if(!((z.y||0)<=s.y||patHolder(s,z)))return;if(!(patAdv80(z,ref,k)>0))return;if((z.q||0)>bq){bq=z.q||0;best=z.id;}});
+  return PAT_TOP80.v[kk]=best;}
+function patFlow80(s,x){const k=patKof(x.id);if(!k)return {n:0,v:0,share:0};const cs=patLands80(s),w=patNodeW80(k),key=mi(s)+'|'+cs.join(',');
+  if(PAT_FLOW80.k!==key){PAT_FLOW80.k=key;PAT_FLOW80.v={};}if(PAT_FLOW80.v[x.id])return PAT_FLOW80.v[x.id];
+  const cat=OWN_CAT[k],me=s.pat&&s.pat.me&&s.pat.me[x.id],first=!!(me&&me.first);let n=0,v=0,TS=null;
+  Object.keys(RIVAL_CAR).forEach(kind=>{const tr=kind==='truck'||!SEG[kind],seg=tr?'truck':kind;let sh=1;
+    if(tr){try{if(kindSeg(kind)!=='truck')return;}catch(_){return;}TS=TS||patTruckShares80(s);sh=TS[kind]||0;}if(!(sh>0))return;
+    cs.forEach(c=>{let r;try{r=rivalCar(kind,s.y,c);}catch(_){return;}if(!r||!r[2]||!r[2][k])return;const ref=byId(cat.arr(),r[2][k]);
+      // узел, который вы сделали первыми (патент «вы первые»), отрасль ставит по вашей лицензии и тогда, когда он стал обычным
+      let ad=first&&ref&&ref.id===x.id?1:patAdv80(x,ref,k);if(!(ad>0))return;
+      if(!(first&&ref&&ref.id===x.id)&&patTop80(s,k,ref)!==x.id)return;
+      try{const q=(segAnnual(c,seg,s)||0)*(1-(ghostShare(c,seg,s)||0))*sh*ad;if(q>0){n+=q;v+=q*prefP(seg,c,s)*PAT_CAR_ROY*w;}}catch(_){errQuiet(_);}});});
+  const o={n,v};PAT_FLOW80.v[x.id]=o;return o;}
 patUse=function(s,x){return patFlow80(s,x).n;};
 patIncome=function(s,x){if(mi(s)>=patLicEnd80(s,x))return 0;return patFlow80(s,x).v*PAT_ADOPT/12;};
 patPrice=function(s,x){const left=Math.max(0,(patLicEnd80(s,x)-mi(s))/12);return Math.max(ownPatCost(s),Math.round(patIncome(s,x)*12*left*0.75/1000)*1000);};
@@ -10160,6 +10240,31 @@ patPrice=function(s,x){const left=Math.max(0,(patLicEnd80(s,x)-mi(s))/12);return
    Поправка — множитель после 1966 года: к 1982 году ×1,47, дальше +1,5 % в год, не больше ×1,6 (оценка по трём заводам). */
 function capCostK80(y){return y<=1966?1:y<=1982?1+0.47*(y-1966)/16:Math.min(1.6,1.47+0.015*(y-1982));}
 {const f0=capUnitCost;capUnitCost=function(s){const c=f0.apply(this,arguments);try{const k=capCostK80(s&&s.y||1900);return k===1?c:Math.round(c*k);}catch(e){return c;}};}
+
+/* ================= 0.80, проба №2 — решение автора 12 декабря (развилка 6, 5.10): бюро растёт с фирмой =================
+   Было: содержание бюро упиралось в долю оборота ступени — 1,5 % до 1956 года, 2,5 % с «Техническим центром», 3,5 % с 1965-го,
+   4,5 % с 1982-го; мера ТЗ — 6–15 % выручки (у настоящих марок — инженеры, полигоны, опытные заводы по размеру дела).
+   Стало: у большой фирмы бюро можно расширять сверх ступени — «отделы»: каждый — ещё одно место для проекта (и инженеры к нему:
+   очки бюро растут вместе с местами), содержание — ещё 0,7 % оборота. Сколько отделов фирма может держать — по размеру оборота:
+   первый — от $30 млн в год в ценах 1895 года (× cpi), каждый следующий — при обороте вдвое больше, до шести (оценки игры).
+   У Форда 1957 года — шесть отделов: содержание бюро 3,5 % + 4,2 % = 7,7 % оборота, четырнадцать проектов разом. Помощник
+   открывает отдел, когда ступени бюро уже на пределе своего года, содержание с ним меньше 6 % оборота, а прибыль его покрывает. */
+const RDX_K80=0.007,RDX_MAX80=6,RDX_R0=3e7;
+function rdExtMax80(s){try{const r=bizRev(s),b=RDX_R0*cpi(s);if(!(r>=b))return 0;return clamp(Math.floor(Math.log2(r/b))+1,0,RDX_MAX80);}catch(e){errQuiet(e);return 0;}}
+function rdExt80(s){return (s&&s.rd&&s.rd.ext80)||0;}
+function rdExtUpk80(s,n){return Math.round(bizRev(s)*RDX_K80*(n==null?rdExt80(s):n)/12);}
+function rdExtCost80(s){return Math.max(1000,Math.round(rdExtUpk80(s,1)*6/1000)*1000);}
+function rdExtCan80(s){return rdExt80(s)<rdExtMax80(s)&&s.rd.lvl>=12;}
+{const f0=rdSlots;rdSlots=function(s){return f0.apply(this,arguments)+rdExt80(s);};}
+{const f0=rdUpkeep;rdUpkeep=function(s){return f0.apply(this,arguments)+rdExtUpk80(s);};}
+function rdExtUp80(s){if(!rdExtCan80(s))return false;const c=rdExtCost80(s);if(!canPay(s,c))return false;s.cash-=c;s.rd.ext80=rdExt80(s)+1;
+  addLog(`Конструкторское бюро открыло новый отдел (${s.rd.ext80}-й): ещё один проект одновременно, содержание — ещё ${money(rdExtUpk80(s,1))} в месяц.`,'good');return true;}
+function rdExtDown80(s){if(!(rdExt80(s)>0))return false;s.rd.ext80--;if(rdActive(s).length>rdSlots(s)){s.rd.ext80++;return false;}addLog('Конструкторское бюро закрыло один отдел.','');return true;}
+// помощник: отдел — когда ступень бюро на пределе своего года
+{const f0=helperRdEarly80;helperRdEarly80=function(s,msg,o){try{if(s.y>=1946&&!o.lean&&o.calm&&!(DIF().simple)&&rdExtCan80(s)&&(s.rd.lvl>=RD_MAX||rdAhead(s,s.rd.lvl+1)>0)){
+      const rev=bizRev(s);const c=rdExtCost80(s),pr=((s.hist&&s.hist.profit)||[]).slice(-12),prof=pr.length>=6?pr.reduce((a,b)=>a+b,0)/pr.length:0;
+      if(rev>0&&helperRdYear80(s)+rdExtUpk80(s,1)*12<RD_HELP_SHARE*rev&&prof>(rdUpkeep(s)+rdExtUpk80(s,1))*1.5&&o.room>c*4&&s.cash-c>=(o.reserve||0)&&rdExtUp80(s))msg.push('КБ: новый отдел');}}catch(e){errQuiet(e);}
+  return f0.apply(this,arguments);};}
 
 /* ================= CALIB: сила конкурентов по истории (генерируется test/calib.js) ================= */
 // k — насколько реальные марки класса привлекательнее «средней» машины: подобрано так, чтобы без игрока
@@ -49934,7 +50039,9 @@ const SCEN_LIST=[
    Числа «лучше истории» и особые условия (★★, ★★★) — предложения, в паспорте помечены. ===== */
 // sc — порог «в масштабе игры» (доля исторического числа; текст цели — исторический, legGoalT дописывает оба числа). Стоит там, где
 // помощник с исправленным стартом до исторического числа не доходит (замеры 11 декабря, уровень normal):
-//   chev21 ★ и ★★ — 30 % выпуска «Форда»: помощник даёт 192–195 тысяч за 1927 год при 547 тысячах у «Форда» (36 %) и 186–196 тысяч за 1926-й при 839 (23 %);
+//   chev21 ★ — 40 %, ★★ — 30 % выпуска «Форда» (проба №2, 12 декабря: первая машина — «Модель 490», старт по истории — legHist): помощник даёт 253–292 тысячи
+//   за 1927 год при 550 тысячах у «Форда» (46–53 %) и 256–304 тысячи за 1926-й при 830–850 (30–36 %); с одной «Моделью 490» и третью сети — 249 машин за 1927 год;
+//   mini59 ★ — без поправки: с линиями Лонгбриджа и Каули по истории помощник даёт 19, 118, 162 и 247 тысяч Mini за 1959–1962 годы (в истории 20, 117, 157 и 216);
 //   honda58 ★ — 60 % (338 619): помощник даёт 411 тысяч за 1960 год (73 %);  lambo63 ★ — 45 % (159): помощник даёт 186–189 за 1968 год (53 %);
 //   vw45 ★ и ★★ — 18 %: помощник весь выпуск отдаёт заказу, 8,8–10,9 тысячи в год при 46 154 в истории; tata54 ★ — 25 % (доля 17,5 %): у помощника 16–21 %,
 //   ★★ и ★★★ — 50 %: рынок грузовиков Индии в игре — 23 тысячи в год при выпуске TELCO 24 тысячи в истории; hyundai68 — 40 %: доля у помощника до 21 % (в истории 43,6 %).
@@ -49950,9 +50057,14 @@ const LEG80=[
   goals:[{k:'outY',v:230788,by:[1914,11],t:'230 тысяч машин за 1914 год — как Форд с конвейером'},
          {k:'cum',v:1000000,by:[1915,5],t:'Миллион машин к лету 1915 года — на полгода раньше истории'},
          {k:'outY',v:585388,by:[1916,11],t:'585 тысяч машин за 1916 год'}]},
- {id:'chev21',n:3,hero:'durant',c:'us',co:'Шевроле',y:1921,m:0,over:{cap:5200,kind:'people',run:1,fit:1,brand:'Chevrolet'},dirs:['авто','рынок'],diff:2,yrs:7,min:80,
+ {id:'chev21',n:3,hero:'durant',c:'us',co:'Шевроле',y:1921,m:0,legend:'dur_490',
+  // проба №2: первая машина — «Модель 490» (решение автора), и с одной ею помощник звезду не брал: 400 продаж в месяц по 640 долларов, к 1924 году — 200.
+  // Что было у марки в январе 1921 года, кроме цеха: сеть дилеров General Motors (net — 60 % нужного стране, оценка: на старте давалась треть, как новой фирме),
+  // оснащение машины по обычаю года (eq: электрический свет и стартер у 490 — с 1917 года), цена под выпуск цеха (sell) и второй товар каталога —
+  // развозной фургон на шасси 490 (Light Delivery, в каталоге Chevrolet с 1918 года; доля цеха на старте — оценка). Замер — в шапке файла
+  over:{cap:5200,kind:'people',run:1,fit:1,brand:'Chevrolet',net:0.6,eq:1,sell:1},also:[{name:'Развозной фургон 490',kind:'van',same:'egckw',sh:0.4}],dirs:['авто','рынок'],diff:2,yrs:7,min:80,
   story:'Январь 1921 года. Кризис: склады General Motors забиты, акции упали вдвое, Дюрант ушёл. Chevrolet продаёт 61 тысячу машин в год, Ford — почти миллион, около 60 % рынка. Слоун предлагает лестницу цен и новую модель каждый год.',
-  goals:[{k:'beat',rv:'Ford',sc:0.3,by:[1927,11],t:'Обогнать Форд по выпуску за год к 1927 году — как в истории'},
+  goals:[{k:'beat',rv:'Ford',sc:0.4,by:[1927,11],t:'Обогнать Форд по выпуску за год к 1927 году — как в истории'},
          {k:'beat',rv:'Ford',sc:0.3,by:[1926,11],t:'Обогнать Форд на год раньше — к 1926 году'},
          {k:'share',v:30,by:[1927,11],t:'30 % рынка США к концу 1927 года (предложение)'}]},
  {id:'volvo27',n:4,hero:'volvo',c:'se',dirs:['авто','грузовики'],diff:1,easy:1,yrs:5,min:60,
@@ -49976,7 +50088,12 @@ const LEG80=[
   goals:[{k:'profitY',by:[1950,11],t:'Пережить кризис и вернуть прибыль к концу 1950 года'},
          {k:'outM',v:1000,by:[1950,11],t:'1 000 машин в месяц к концу 1950 года'},
          {k:'outM',v:3000,by:[1955,11],t:'3 000 машин в месяц к 1955 году — без иностранного партнёра'}]},
- {id:'mini59',n:9,hero:'austin',c:'uk',co:'БМК',y:1959,m:7,over:{vol:1},dirs:['авто','кризис бензина'],diff:2,easy:1,yrs:8,min:80,
+ {id:'mini59',n:9,hero:'austin',c:'uk',co:'БМК',y:1959,m:7,
+  // проба №2: первая машина — Mini (решение автора). Было: цена малой серии (1 280 долларов), год без продаж, цех на 5 500 Mini в месяц до 1962 года — 85–117 тысяч в год.
+  // Теперь — что было у БМК: дилеры двух сетей, «Остин» и «Моррис» (net — вся страна, оценка), имя концерна (rep 60, оценка), цена под выпуск цеха (sell)
+  // и линии Mini в Лонгбридже и Каули по выпуску из истории: 19 749 машин за 1959 год, 116 677 — за 1960-й, 157 059 — за 1961-й, 216 087 — за 1962-й,
+  // 236 713 — за 1963-й, 244 359 — за 1964-й (последняя очередь — по нему, с запасом на цель). cap — мощность завода в условных машинах; Mini — 0,68 такой машины
+  over:{vol:1,net:1,rep:60,sell:1},build:[{y:1960,m:0,cap:6600},{y:1961,m:0,cap:8900},{y:1962,m:0,cap:14000}],dirs:['авто','кризис бензина'],diff:2,easy:1,yrs:8,min:80,
   story:'Август 1959 года. После Суэцкого кризиса бензин по талонам, улицы полны «пузырей» из Германии. Иссигонис сделал Mini: поперечный мотор, десять дюймов колёса, четыре места на трёх метрах. Вопрос — не продавать её себе в убыток.',
   goals:[{k:'modelY',v:216087,by:[1962,11],t:'Одна модель — 216 тысяч машин за год к 1962 году, как Mini'},
          {k:'modelCum',v:1000000,by:[1964,11],t:'Миллион машин одной модели к концу 1964 года'},
@@ -50060,8 +50177,13 @@ function legMake(L){const o=L.over||{},HS0=HERO_START[L.hero],y=L.y,m=L.m;let tm
   for(const q of L.orders||[]){const md=s.models.find(m=>m.status==='prod')||s.models[0];if(!md)break;s.orders=s.orders||[];s.orders.push({id:'leg-'+L.id,md:md.id,n:q.n,left:q.n,price:Math.round(md.price*q.k/10)*10,due:mi(s)+q.mo,who:q.who,start:mi(s)});}
   // 0.80 (проверка в BrowserStack, 12 декабря): первая машина сценария — его легенда (у «Форда» 1908 года — Model T, а не «Тип 1»:
   // по правилу старта легенда берётся, только если все её узлы уже есть — Model T вышла в октябре, сценарий — в сентябре)
-  if(L.legend){try{const LG=legendsOf(s).find(x=>x.id===L.legend),md=s.models[0];if(LG&&md){Object.assign(md,{name:LG.name,e:LG.d.e,g:LG.d.g,c:LG.d.c,k:LG.d.k,b:LG.d.b,w:LG.d.w,legend:LG.id});if(LG.d.t)md.t=LG.d.t;
+  if(L.legend){try{const LG=legendsOf(s).find(x=>x.id===L.legend)||(LEGENDS[L.hero]||[]).find(x=>x.id===L.legend)||Object.values(LEGENDS).flat().find(x=>x&&x.id===L.legend),md=s.models[0];if(LG&&md){Object.assign(md,{name:LG.name,e:LG.d.e,g:LG.d.g,c:LG.d.c,k:LG.d.k,b:LG.d.b,w:LG.d.w,legend:LG.id});if(LG.d.t)md.t=LG.d.t;
     s.legends=s.legends||{};s.legends[LG.id]={y:s.y,m:s.m,start:1};try{md.price=startPrice(s,md,true);}catch(e){errQuiet(e);}}}catch(e){errQuiet(e);}}
+  // проба №2: марка сценария — не своя марка героя (over.brand: «Шевроле» у Дюранта): модели его будущих марок (Durant Motors 1921–1922)
+  // в разработку не ставим — у «Шевроле» 1921 года их не было, а помощник тратил на них кассу
+  if(o.brand)s.models=s.models.filter(m=>!(m.hist80&&m.status==='dev'));
+  // проба №2: историческая первая машина и то, что было у марки в этот день (сеть дилеров, имя, второй товар в каталоге) — legHist ниже
+  if(!L.moto&&!L.air&&(o.net||o.rep||o.eq||o.sell||L.also)){try{legHist(s,L,o);}catch(e){errQuiet(e);}}
   if(L.name0&&s.models[0])s.models[0].name=L.name0;   // имя первой машины по истории (Mini 1959 — Austin Seven 850; ВАЗ — «Жигули»; Тоёда 1949 — грузовик BM)
   // марка в этот день уже продала тысячи машин: заметки «Сотая машина», «Тысячная…» не к месту (ms0 — сколько вех уже позади)
   // главы фильма героя, которые в истории были раньше дня сценария (у «Форда» 1908 года — сарай 1896 года, первые машины 1899-го, гонка 1901-го),
@@ -50090,6 +50212,29 @@ function legRunBrand(s,o){const md=s.models.find(m=>m.status==='prod')||s.models
   if(o.fit&&md){const R=startDesign(s,null);if(R){const d=R.d;Object.assign(md,{e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t||KIND_TRIM[R.kind]||'t1',w:d.w});delete md.legend;if(START_NAME[R.kind])md.name=START_NAME[R.kind];startFit80(s,md,null);}}
   if(md){md.vol=Math.max(1,Math.round(capEff(s)/Math.max(0.2,complexity(md))));if(o.fit)md.made=Math.round(md.vol*12);s.cash=Math.max(s.cash,Math.round(startCashEst(s,md)*bn('cash')*DIF().cash/1000)*1000);md.price=startPrice(s,md,true);}
   s.dealers[s.country]=Math.max(s.dealers[s.country]||1,startDealers(s,s.country));}
+/* ---------- исторический старт с первой машиной-легендой (проба №2: chev21, mini59) ----------
+   over.net — сеть дилеров дома, доля от нужного стране (dealerNeed); over.rep — слава марки на старте; over.eq — оснащение первой машины
+   по обычаю года (eqAuto: у легенды его нет вовсе); over.sell — цена первой машины, при которой спрос равен выпуску цеха (но не ниже
+   себестоимости с наценкой): startPrice для легенды с себестоимостью выше цены класса ставил цену малой серии (Mini — 1 280 долларов
+   при цене класса 880: 470 продаж в месяц при цехе на 5 500, год убытков до первой правки цены).
+   L.also — что ещё стояло в каталоге марки в этот день: [{name,kind,same,sh}] — готовая к выпуску вторая модель (kind — вид для подбора
+   узлов, same — узлы от первой машины, как у HERO_START.next; sh — доля цеха под неё на старте). */
+function legSellPrice(s,md,vol){const lo=Math.ceil(unitCost(md,s)*1.04/(1-dMargin(s))/10)*10;let a=lo,b=Math.max(lo,Math.round(refPrice(md,s)*2/10)*10);
+  if(demandAt(md,s,a)<=vol)return a;for(let i=0;i<24&&b-a>10;i++){const p=(a+b)/2;if(demandAt(md,s,p)>vol)a=p;else b=p;}return Math.round(a/10)*10;}
+function legHist(s,L,o){const md=s.models[0],c=s.country;
+  if(o.rep)s.rep=Math.max(s.rep||0,o.rep);
+  if(o.net)s.dealers[c]=Math.max(s.dealers[c]||0,Math.round(dealerNeed(c,s)*o.net));
+  if(o.eq&&md){try{md.eq=eqAuto(md,segOf(md),s);}catch(e){errQuiet(e);md.eq=md.eq||[];}}
+  const full=md?capEff(s)/Math.max(0.2,complexity(md)):0;let sh=0;
+  for(const N of L.also||[]){const d=autoDesign(N.kind,s);if(!d)continue;
+    const m={id:s.nextId++,name:N.name,e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t,w:d.w,eq:d.eq||[],paint:PAINTS[s.models.length%PAINTS.length].id,price:0,plan:'auto',status:'prod',devLeft:0,launched:mi(s),
+      stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:N.made||0,fc:0,vol:0};
+    if(md)String(N.same||'').split('').forEach(q=>{if(md[q]){const T=Object.assign({},m,{[q]:md[q]});try{if(carStats(T,0,s.y))m[q]=md[q];}catch(_){errQuiet(_);}}});
+    try{m.eq=eqAuto(m,segOf(m),s);}catch(_){errQuiet(_);}
+    m.vol=Math.max(1,Math.round(capEff(s)*(N.sh||0.3)/Math.max(0.2,complexity(m))));sh+=N.sh||0.3;s.models.push(m);
+    try{m.price=o.sell?legSellPrice(s,m,m.vol):startPrice(s,m,true);}catch(e){errQuiet(e);m.price=Math.round(refPrice(m,s)/10)*10;}}
+  if(md&&sh>0)md.vol=Math.max(1,Math.round(full*Math.max(0.1,1-sh)));
+  if(o.sell&&md){try{md.price=legSellPrice(s,md,md.vol||full);}catch(e){errQuiet(e);}}}
 /* ---------- мотозавод сценария: работающая марка своего года, а не мастерская 1895-го ----------
    newMotoGame открывает мастерскую без заводской техники, с одним агентом и ценой штучной сборки: «Хонда» 1958 года с цехом на 2 000 мест
    продавала четыре Super Cub в месяц по 350 долларов при цене класса 156. Теперь у завода сценария — оборудование для мотоциклов и
@@ -50266,6 +50411,23 @@ Object.assign(ACT,{legOpen:()=>openLeg(),legDiff:d=>{if(DIFFS[d.v])legDiff=d.v;o
 {const f0=vLog;vLog=function(){let h='';try{h=G&&G.leg?legBarHTML(G):'';}catch(e){errQuiet(e);}return h+f0();};}
 // итог открывается сам — один раз, когда сценарий окончен
 {const f0=render;render=function(){f0.apply(this,arguments);try{if(G&&G.leg&&G.leg.show&&!G.leg.free&&typeof openSheet==='function'&&!(G.pending&&G.pending.length)){G.leg.show=0;openSheet(legEndHTML(G));}}catch(e){errQuiet(e);}};}
+
+/* ================= 0.80, проба №2 — решения автора 12 декабря (развилки 4 и 5): звёзды и первая машина легенд =================
+   Развилка 4. Шесть сценариев, где помощник до исторического числа не доходит (chev21, vw45, hyundai68, honda58, lambo63, tata54),
+   держат ★ в масштабе игры (sc), как было; ★★★ — исторический итог в полную силу: та же цель, что у ★, без поправки на масштаб.
+   Прежние третьи цели этих сценариев (доля 30 % у Chevrolet, вывоз у VW, Турист Трофи у Хонды и др.) уходят: их предлагали
+   помощники, автор выбрал историю.
+   Развилка 5. Первая машина — историческая: у Chevrolet 1921 года — «Модель 490» (легенда dur_490; в 60t-legend80.js),
+   у БМК 1959 года — Mini (Austin Seven / Morris Mini-Minor): мотор BMC серии A 848 см³, 34 л. с., поперёк, передний привод
+   (c13), колёса 10 дюймов. Мотора 848 см³ в каталоге не было — добавлен (e94). Замер помощника — в ведомости (п. 128). */
+ENGINES.push({id:'e94',name:'BMC A, 4 цил. 848 см³, 34 л.с., поперёк',y:1959,hp:34,q:40,c:95,kg:80,rel:0.93,fuel:0.36,cx:0.8,cyl:4,cc:848,
+  note:'Mini (1959): мотор серии A стоит поперёк, коробка — в его поддоне, под одним маслом; 34 л. с. на 600 кг — 115 км/ч'});
+(LEGENDS.austin=LEGENDS.austin||[]).push({id:'au_mini59',name:'Mini',y:1959,kind:'mini',d:{e:'e94',g:'g7',c:'c13',k:'k4',b:'b34',w:'w12',t:'t0'},rep:6,wiki:'Mini',
+  fx:{appeal:1.25,ch:{ease:1.12}},t:'Mini (1959): четыре места на трёх метрах, мотор поперёк и колёса по углам — Иссигонис ответил «пузырям» из Германии.'});
+{const M=LEG80.find(l=>l.id==='mini59');if(M)M.legend='au_mini59';}
+LEG80.forEach(L=>{const g=L.goals,a=g&&g[0];if(!a||!(a.sc>0&&a.sc<1))return;
+  const t=String(a.t).replace(/\s+—\s+как (в истории|с Pony|Super Cub)$/,'');
+  g[2]={...a,sc:undefined,t:t+' — в полную историческую меру'};delete g[2].sc;});
 
 /* ===== 0.80, блок 3 (ТЗ 8.34, п. 5; решение 49, М2): бюджет разработки — по месяцам =====
    Раньше «Начать разработку» списывала всю сумму в первый день. Настоящие программы тратили деньги по ходу работ: теперь
@@ -50444,6 +50606,19 @@ function jvCardHTML80(s){if(!s||(!jvOpen80(s)&&!(s.jv80&&s.jv80.length)))return 
 Object.assign(ACT,{jvGo80:d=>{if(!jvStart80(G,d.p,+d.st,d.md))toast('Не вышло: не хватает денег или партнёр занят');else{save();render();}}});
 {const f0=startFundsMonth;startFundsMonth=function(s){f0(s);try{jvMonth80(s);}catch(e){errNote(e,'совместный завод в Китае');}};}
 {const f0=vMarket;vMarket=function(){let h='';try{h=G?jvCardHTML80(G):'';}catch(e){h='';errQuiet(e);}return f0.apply(this,arguments)+h;};}
+
+/* 0.80, проба №2 (развилка 8): кнопка и совет модернизации купленного завода — см. 105s2-acqmod80.js */
+ACT.acqMod80=d=>{if(acqMod80(G,d.k)){save();rerender();}else toast('Не хватает денег');};
+{const f0=adviceList;adviceList=function(s){const T=f0.apply(this,arguments);try{if(!Array.isArray(T)||s.over)return T;(s.hold||[]).forEach(h=>{if(!acqModCan80(s,h)||!intShort80(s,h.c))return;const c=acqModCost80(s,h);if(!(s.cash>c*1.3))return;
+      T.push({p:58,icon:'🏭',text:`Завода «${h.nm||h.n}» (${COUNTRIES[h.c].name}) не хватает: сверх его ${fmtN(Math.round(acqOut80(s,h)))} машин в месяц спрос идёт ввозом — с пошлиной и доставкой. Модернизация за ${money(c)} за два года поднимет его до ${fmtN(Math.round(acqOut80(s,{...h,modT80:mi(s)-MOD_M80})))} в месяц.`,btn:`Модернизировать · ${money(c)}`,run:()=>{acqMod80(s,maKey(h.c,h.i));},tab:'market'});});}catch(e){errQuiet(e);}return T;};}
+
+/* 0.80, проба №2 (развилка 6): кнопки отделов бюро — см. 105t2-rdext80.js */
+ACT.rdExt80=()=>{if(rdExtUp80(G)){save();rerender();}else toast('Не хватает денег');};
+ACT.rdExtDown80=()=>{if(rdExtDown80(G)){save();rerender();}else toast('Сначала завершите проекты: у бюро станет меньше мест');};
+{const f0=rdCardHTML;rdCardHTML=function(s){let h=f0.apply(this,arguments);try{const n=rdExt80(s),mx=rdExtMax80(s);if(!(n>0||mx>0)||s.rd.lvl<12)return h;
+    const c=rdExtCost80(s),line=`<p class="small muted" style="margin-top:6px">Отделы бюро: ${n} из ${mx} по размеру оборота${n?` — ещё ${n} ${plural(n,'проект','проекта','проектов')} разом, содержание отделов ${money(rdExtUpk80(s))} в месяц`:''}. Каждый отдел — место для проекта и инженеры к нему; содержание — ${String(RDX_K80*100).replace('.',',')} % оборота.</p>
+    <div class="btns" style="margin-top:6px">${n<mx?`<button class="btn sm" data-act="rdExt80" ${noPay(s,c)?'disabled':''} ${crAttr(s,c)}>Новый отдел · ${money(c)}</button>`:''}${n>0?`<button class="btn sm" data-act="rdExtDown80">Закрыть отдел</button>`:''}</div>`;
+    const k=h.indexOf('<div class="btns" style="margin-top:10px">');if(k>=0){const e=h.indexOf('</div>',k);h=h.slice(0,e+6)+line+h.slice(e+6);}else h+=line;}catch(e){errQuiet(e);}return h;};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —

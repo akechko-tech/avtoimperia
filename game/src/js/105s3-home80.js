@@ -17,6 +17,8 @@ function homeNew80(s){if(!s||s.pioneer!=='custom'||s.leg)return false;const c=s.
 function homeYrs80(s){if(!s)return 0;const y0=(()=>{try{return gameStartY(s);}catch(_){return s.y;}})();return Math.max(0,yf(s)-y0);}
 function homeCeil80(s){if(!homeNew80(s))return 1;try{if(acqIn(s,s.country).length)return 1;}catch(e){errQuiet(e);}const dk=FCEIL_K[s.diff||'normal'];if(!dk)return 1;
   const yrs=homeYrs80(s);let cap=(HOME_PER80*Math.min(15,yrs)+HOME_LATE80*Math.max(0,yrs-15)+0.01)*dk;
+  // свои машины на дорогах — доверие: марке, у которой уже много машин в парке страны, предел не меньше полуторной доли парка
+  try{const fl=fleetOf(s,s.country),pf=s.pfleet&&s.pfleet[s.country];if(fl>0&&pf>0)cap=Math.max(cap,1.5*pf/fl);}catch(e){errQuiet(e);}
   const g0=s.hceil80&&s.hceil80.g;if(g0>cap)cap=Math.max(cap,g0-0.004*Math.max(0,mi(s)-s.hceil80.t));return Math.min(1,cap);}
 function hceilFix80(s){if(!s||s.hceil80||!homeNew80(s))return;const k=s.last&&s.last.mk&&s.last.mk[s.country];s.hceil80={t:mi(s),g:0};if(!k||!(k.size>0))return;
   const sh=(k.sold||0)/k.size;s.hceil80.g=0;let cap=1;try{cap=homeCeil80(s);}catch(e){errQuiet(e);}if(sh>cap*1.05)s.hceil80.g=sh;}
