@@ -44,6 +44,8 @@ function realVenueOk81(id,rc){const V=REAL_VENUE81[id];if(!V||!rc)return true;co
 /* Развилки 2–3 (решение автора 12.12: «строить схему года»; схемы одобрены автором 12.12 — «1 да, 2 да»): карта года вместо карты места.
    Схемы строит задание «Рельеф» в ветке media (tools/media/terrain_races.json, id m81_*), в игру — docs/terrain/m81_*.js. */
 const REAL_YEAR81=[
+  /* 81.Т7: старая карта «monaco» — 2,5 км, не круг Монако вовсе; до схем 1929–1972 и 1973–1985 — нынешний круг с пометкой «карта другого года» */
+  {map:'monaco',y0:1929,y1:1985,id:'m81_monaco_86y29',other:1,why:'Монако 1929–1985: нынешний круг (3,30 км) вместо ошибочной карты 2,5 км; до 1973 года не было участка у бассейна, до 1986 — другая шикана у порта; местность отмотана к 1929 году (временно, до проверки схем по периодам)'},
   {map:'monaco',y0:1986,y1:1999,id:'m81_monaco_1986',why:'Монако 1986–1999: круг по ломаной OpenStreetMap, 3,32 км (паспорт 3,328–3,367)'},
   {map:'monza',y0:1980,y1:1980,venue:/Dino Ferrari|Imola/i,id:'m81_imola_1980',why:'Гран-при Италии 1980 — Имола, 4,9 км, без шикан Тамбурелло и Вильнёв'},
   {map:'gueux',y0:1953,y1:1953,id:'m81_gueux_1953',why:'Реймс 1953: объезд Гё, связка к шпильке Мюизон, 8,33 км (паспорт 8,347)'},
@@ -67,10 +69,23 @@ function realPlace81(rc){if(!rc)return null;const P=pass80(rc),v=P&&P.v||'';if(!
 {const f0=realIdOf;realIdOf=function(rc){const id=f0.apply(this,arguments);try{const R=realPlace81(rc);if(R)return R.id;}catch(e){errQuiet(e);}return id;};}
 /* Круг другого года при близкой длине: нынешний круг автодрома, а в год гонки форма была другой, хотя длина расходится меньше 10 %
    (Сильверстоун 1948 — аэродромный круг 5,9 км). Пометка «карта другого года» — как у карт, далёких по длине (развилка 2). */
-{const f0=realData;realData=function(rc){const D=f0.apply(this,arguments);try{const R=D&&!D.otherYear81&&realPlace81(rc);
+{const f0=realData;realData=function(rc){const D=f0.apply(this,arguments);try{const RY=D&&!D.otherYear81&&REAL_YEAR81.find(r=>r.other&&r.id===D.id&&rc.y>=r.y0&&rc.y<=r.y1);
+  const R=RY?{other:[RY.y0,RY.y1]}:D&&!D.otherYear81&&realPlace81(rc);
   if(R&&R.other&&rc.y>=R.other[0]&&rc.y<=R.other[1]){const P=pass80(rc),L=D.pts.length*D.step/1000,k='_ox81|'+rc.y;D._oy81=D._oy81||{};
     return D._oy81[k]||(D._oy81[k]=Object.assign({},D,{otherYear81:{lapMap:+L.toFixed(3),lapYear:P&&P.lap||0,y:rc.y,shape:1}}));}}catch(e){errQuiet(e);}return D;};}
 /* Сузука — восьмёрка: дорога проходит сама над собой по мосту. Починка кругов (40d-realfix.js) ставит близкие проходы на одну высоту
    и сровняла бы мост — для таких трасс не чинить (v51: починка трогает только свои шесть трасс). */
 const REAL_NOFIX81={m81c_suzuka:'восьмёрка: проход над собой по мосту'};
 {const f0=realFix;realFix=function(D){return D&&REAL_NOFIX81[D.id]?D:f0.apply(this,arguments);};}
+/* 81.Т8: описание гонки — по месту года, а не по коду гонки. Гран-при Бельгии 1974 года шёл в Нивеле, а в карточке было
+   «Спа-Франкоршам в лесах Арденн»; так же Золдер, Эйнтри 1962, Брэндс-Хэтч («Сильверстоун»), Хоккенхайм («Северная петля»), Имола 1980 («Монца»). */
+const VENUE_HIST81=[
+  {re:/Nivelles/i,h:'Нивель-Болер под Брюсселем: ровный автодром 1971 года, без перепадов Арденн; Гран-при здесь шёл всего дважды.'},
+  {re:/Zolder/i,h:'Золдер в Лимбурге: тесный автодром среди сосен — шиканы и короткие прямые.'},
+  {re:/Aintree/i,h:'Эйнтри под Ливерпулем: круг вокруг ипподрома, где бежит Гранд Нэшнл.'},
+  {re:/Brands Hatch/i,h:'Брэндс-Хэтч в Кенте: перепады высот, спуск Пэддок-Хилл и шпилька Друидс.'},
+  {re:/Hockenheim/i,h:'Хоккенхайм: длинные прямые через лес и «стадион» у трибун.'},
+  {re:/Dino Ferrari|Imola/i,h:'Имола, автодром Дино Феррари: единственный раз Гран-при Италии шёл не в Монце.'}];
+function venueHist81(rc){const P=typeof pass80==='function'?pass80(rc):null,v=P&&P.v||'';if(!v)return null;
+  const R=VENUE_HIST81.find(r=>r.re.test(v));return R&&!R.re.test(rc.hist||'')?R.h:null;}
+try{(typeof RACES!=='undefined'?RACES:[]).forEach(rc=>{const h=venueHist81(rc);if(h)rc.hist=h;});}catch(e){errQuiet(e);}
