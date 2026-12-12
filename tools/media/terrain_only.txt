@@ -1,22 +1,10 @@
 # только эти места (пусто или нет файла — все)
-# 0.81 · трассы: места без карты, первая очередь — постоянные автодромы по гоночной дороге OSM
-m81c_spa
-m81c_silverstone
-m81c_sebring
-m81c_watkins
-m81c_brands
-m81c_daytona
+# 0.81 · трассы: места без карты, вторая очередь — круги автодромов ломаной OSM (где гоночная дорога ветвится)
+m81c_jacarepagua
 m81c_ricard
-m81c_zolder
-m81c_dijon
-m81c_fuji
-m81c_suzuka
 m81c_magny
-m81c_interlagos
-m81c_bugatti
-m81c_aintree
-m81c_donington
-m81c_baires
-m81c_nurb
 m81c_hockenheim
-m81c_charade
+m81c_silverstone
+m81c_interlagos
+m81c_nurb
+m81c_baires
