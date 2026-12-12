@@ -1,0 +1,26 @@
+==== terrain m81c_charade Шарад 1960
+  point None -> None fallback [45.74722, 3.03889]
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 26840 ways 2546
+  raceway walk 491 points, 3.93 km closed
+dem Copernicus_DSM_COG_10_N45_00_E002_00_DEM (676, 384) min nan max nan
+dem Copernicus_DSM_COG_10_N45_00_E003_00_DEM (676, 624) min nan max nan
+  elev 757.4 .. 815.8 smoothed 759.5 .. 815.0
+  places 12 forest 119 vine 2 water 8 rivers 180 coast 0 rails 21 removed {'reservoir': 4, 'aeroway': 1, 'industrial': 5, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 37 → 10 near + 6 far; cut by year {'late': 0, 'unknown': 2, 'former': 3, 'modern': 0, 'strict': 0, 'noname': 5, 'ruins': 1} [('church', 'Церковь св. Обена'), ('church', 'Церковь св. Вьержы'), ('church', 'Церковь св. Жене'), ('church', 'Церковь св. Леодегария'), ('church', 'Церковь св. Мартина'), ('chapel', 'Часовня св. Агаты'), ('chapel', 'Часовня Тед'), ('watermill', 'Мельница Траншер'), ('chapel', ''), ('chapel', ''), ('cathedral', 'Собор Вознесения Девы Марии'), ('castle', 'Замок Рабанес'), ('castle', 'Замок Опм'), ('church', 'Церковь Сакре-Кёр')]
+  cover {1: 0.434, 2: 0.043, 3: 0.001, 4: 0.002}
+  palette {'meadow': [26, 44, 33], 'dry': [46, 60, 45], 'soil': [67, 76, 60], 'n': 656}
+  -> m81c_charade.json 45 KB, 491 points, 14 segments, bridges [] rails 0 coast 0
+==== terrain m81c_nurb Нюрбургринг, трасса Гран-при (1984) 1960
+  point None -> None fallback [50.33556, 6.9475]
+  osm nodes 26933 ways 2276
+  raceway walk 639 points, 5.11 km closed
+dem Copernicus_DSM_COG_10_N50_00_E006_00_DEM (704, 503) min nan max nan
+dem Copernicus_DSM_COG_10_N50_00_E007_00_DEM (704, 225) min nan max nan
+  elev 564.2 .. 621.4 smoothed 564.6 .. 620.4
+  places 8 forest 213 vine 1 water 8 rivers 103 coast 0 rails 0 removed {'reservoir': 5, 'aeroway': 4, 'industrial': 9, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 27 → 10 near + 1 far; cut by year {'late': 1, 'unknown': 2, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 10, 'ruins': 1} [('castle', 'Замок Мотте Кассельсбург'), ('ruins', 'Замок Нюрбург'), ('church', 'Церковь св. Николая'), ('church', 'Церковь св. Георгия'), ('church', ''), ('church', 'Церковь св. Хризантиуса'), ('church', 'Церковь св. Марии'), ('church', ''), ('chapel', ''), ('chapel', 'Часовня Нотельферн'), ('church', 'Церковь св. Антония')]
+  cover {1: 0.499, 2: 0.015, 3: 0.001, 4: 0.0}
+  palette {'meadow': [39, 52, 45], 'dry': [80, 83, 71], 'soil': [132, 131, 114], 'n': 832}
+  -> m81c_nurb.json 52 KB, 639 points, 7 segments, bridges [] rails 0 coast 0

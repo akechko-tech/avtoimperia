@@ -1,0 +1,27 @@
+==== terrain m81c_donington Донингтон-Парк 1960
+  point None -> None fallback [52.82917, -1.375]
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 19137 ways 2005
+  raceway walk 396 points, 3.17 km closed
+dem Copernicus_DSM_COG_10_N52_00_W002_00_DEM (671, 751) min 17.77157211303711 max 213.03741455078125
+  elev 62.4 .. 98.2 smoothed 63.4 .. 97.9
+  places 4 forest 99 vine 0 water 25 rivers 18 coast 0 rails 23 removed {'reservoir': 6, 'aeroway': 97, 'industrial': 26, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 27 → 9 near + 5 far; cut by year {'late': 0, 'unknown': 13, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь Всех Святых'), ('church', 'Замок Донингтон Методист Чурч'), ('church', 'Церковь св. Эдуарда'), ('church', 'Церковь св. Марии'), ('church', 'Методистская церковь'), ('church', 'Католическая церковь Рисен Лорд'), ('chapel', ''), ('chapel', ''), ('chapel', ''), ('church', 'Церковь св. Михаила и всех ангелов'), ('church', 'Церковь св. Марии'), ('manor', 'Усадьба Мелбаурн Холл'), ('palace', 'Замок Элвастон'), ('chapel', '')]
+  cover {1: 0.097, 2: 0.062, 3: 0.035, 4: 0.0}
+  palette {'meadow': [48, 69, 55], 'dry': [80, 91, 72], 'soil': [122, 121, 101], 'n': 527}
+  -> m81c_donington.json 43 KB, 396 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81c_silverstone Сильверстоун 1960
+  point None -> None fallback [52.071, -1.016]
+  osm nodes 20376 ways 1809
+  raceway walk 370 points, 2.96 km closed
+dem Copernicus_DSM_COG_10_N51_00_W002_00_DEM (117, 416) min nan max nan
+dem Copernicus_DSM_COG_10_N51_00_W001_00_DEM (117, 332) min nan max nan
+dem Copernicus_DSM_COG_10_N52_00_W002_00_DEM (607, 416) min nan max nan
+dem Copernicus_DSM_COG_10_N52_00_W001_00_DEM (607, 332) min nan max nan
+  elev 144.2 .. 154.8 smoothed 144.4 .. 154.3
+  places 3 forest 136 vine 0 water 50 rivers 81 coast 0 rails 0 removed {'reservoir': 4, 'aeroway': 5, 'industrial': 8, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 10 → 3 near + 2 far; cut by year {'late': 0, 'unknown': 5, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Марии'), ('chapel', 'Методистская церковь Силверстоун'), ('church', 'Церковь св. Николая'), ('castle', 'Замок Бери Маунт')]
+  cover {1: 0.279, 2: 0.015, 3: 0.012, 4: 0.0}
+  palette {'meadow': [62, 79, 60], 'dry': [94, 98, 80], 'soil': [150, 150, 129], 'n': 496}
+  -> m81c_silverstone.json 40 KB, 370 points, 1 segments, bridges [] rails 0 coast 0

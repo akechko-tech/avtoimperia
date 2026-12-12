@@ -1,0 +1,35 @@
+==== terrain m81c_bugatti Ле-Ман, трасса Бугатти 1960
+  point None -> None fallback [47.93333, 0.23333]
+  osm nodes 18511 ways 1820
+  raceway walk 59 points, 0.47 km open
+dem Copernicus_DSM_COG_10_N47_00_E000_00_DEM (566, 960) min nan max nan
+dem Copernicus_DSM_COG_10_N48_00_E000_00_DEM (139, 960) min nan max nan
+  elev 48.5 .. 56.3 smoothed 49.1 .. 53.0
+  places 1 forest 91 vine 0 water 19 rivers 36 coast 0 rails 17 removed {'reservoir': 8, 'aeroway': 29, 'industrial': 15, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 12 → 3 near + 5 far; cut by year {'late': 0, 'unknown': 2, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('castle', 'Замок Юнодиер'), ('church', 'Церковь св. Петра'), ('chapel', 'Часовня св. Христофора'), ('monastery', 'Эпо'), ('cathedral', 'Собор Сен-Жюльен (Ле-Ман'), ('ruins', 'Замок Форетери'), ('monastery', 'Аббатство св. Петра'), ('wall', 'Римская крепостная стена')]
+  cover {1: 0.442, 2: 0.015, 3: 0.007, 4: 0.0}
+  palette {'meadow': [34, 47, 43], 'dry': [74, 79, 72], 'soil': [145, 144, 132], 'n': 80}
+  -> m81c_bugatti.json 31 KB, 59 points, 2 segments, bridges [] rails 0 coast 0
+==== terrain m81c_magny Маньи-Кур 1960
+  point None -> None fallback [46.86333, 3.16333]
+  osm nodes 9558 ways 740
+  raceway walk 610 points, 4.88 km open
+dem Copernicus_DSM_COG_10_N46_00_E003_00_DEM (688, 968) min 162.5 max 298.9475402832031
+  elev 206.1 .. 237.2 smoothed 207.4 .. 236.6
+  places 6 forest 7 vine 0 water 19 rivers 33 coast 0 rails 0 removed {'reservoir': 11, 'aeroway': 61, 'industrial': 3, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 11 → 3 near + 4 far; cut by year {'late': 0, 'unknown': 4, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь св. Патриса'), ('church', 'Церковь св. Цельса и Назария'), ('windmill', ''), ('castle', 'Замок Шассень'), ('castle', 'Замок Вийар'), ('castle', 'Замок Ферто'), ('castle', 'Замок Мос')]
+  cover {1: 0.065, 2: 0.024, 3: 0.01, 4: 0.0}
+  palette {'meadow': [81, 87, 69], 'dry': [113, 111, 90], 'soil': [154, 146, 124], 'n': 816}
+  -> m81c_magny.json 41 KB, 610 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81c_zolder Золдер 1960
+  point None -> None fallback [50.98889, 5.25556]
+  osm nodes 36482 ways 2896
+  raceway walk 499 points, 3.99 km closed
+dem Copernicus_DSM_COG_10_N50_00_E005_00_DEM (401, 714) min nan max nan
+dem Copernicus_DSM_COG_10_N51_00_E005_00_DEM (332, 714) min nan max nan
+  elev 27.5 .. 45.4 smoothed 28.2 .. 42.4
+  places 7 forest 391 vine 0 water 131 rivers 94 coast 0 rails 1 removed {'reservoir': 6, 'aeroway': 1, 'industrial': 14, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 37 → 13 near + 6 far; cut by year {'late': 1, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('castle', 'Замок Лажандаль'), ('church', 'Церковь св. Киринюскерка'), ('church', 'Церковь св. Жобкерка'), ('monastery', ''), ('manor', 'Замок Терлаеман'), ('church', 'Церковь св. Иоанна'), ('church', 'Церковь Елиг-Арткерк'), ('chapel', 'Часовня Баннёкапель'), ('chapel', 'Часовня Сакрамантскапель'), ('watermill', ''), ('watermill', 'Мельница Страброекс'), ('chapel', 'Часовня Боомкапель'), ('chapel', ''), ('castle', 'Замок Бюрг')]
+  cover {1: 0.471, 2: 0.015, 3: 0.065, 4: 0.0}
+  palette {'meadow': [33, 49, 48], 'dry': [55, 65, 61], 'soil': [101, 102, 88], 'n': 526}
+  -> m81c_zolder.json 55 KB, 499 points, 11 segments, bridges [] rails 0 coast 0

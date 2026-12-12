@@ -1,0 +1,34 @@
+==== terrain m81c_brands Брэндс-Хэтч 1960
+  point None -> None fallback [51.35667, 0.2625]
+  osm nodes 18479 ways 1888
+  raceway walk 286 points, 2.29 km open
+dem Copernicus_DSM_COG_10_N51_00_E000_00_DEM (672, 700) min -2.9739303588867188 max 248.19436645507812
+  elev 114.1 .. 151.0 smoothed 117.6 .. 149.9
+  places 5 forest 358 vine 3 water 12 rivers 0 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 4, 'industrial': 28, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 11 → 6 near + 2 far; cut by year {'late': 0, 'unknown': 2, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 1, 'ruins': 0} [('church', 'Церковь св. Эдмунда'), ('windmill', 'Ветряная мельница Уэст Кингсдаун'), ('church', 'Церковь св. Петра и Павла'), ('church', 'Церковь св. Бернадетта'), ('church', 'Баптистская церковь Уэст Кингсдаун'), ('church', 'Часовня Аш'), ('church', 'Церковь св. Петра и Павла'), ('manor', 'Замок Луллингстоун')]
+  cover {1: 0.285, 2: 0.024, 3: 0.007, 4: 0.001}
+  palette {'meadow': [39, 55, 49], 'dry': [72, 81, 69], 'soil': [98, 101, 87], 'n': 378}
+  -> m81c_brands.json 40 KB, 286 points, 6 segments, bridges [] rails 0 coast 0
+==== terrain m81c_interlagos Интерлагос 1960
+  point None -> None fallback [-23.70111, -46.69722]
+  osm nodes 43938 ways 4438
+  raceway walk 536 points, 4.29 km closed
+dem Copernicus_DSM_COG_10_S24_00_W047_00_DEM (689, 731) min 707.08837890625 max 878.48291015625
+  elev 739.6 .. 784.6 smoothed 740.4 .. 783.2
+  places 0 forest 16 vine 0 water 6 rivers 100 coast 0 rails 23 removed {'reservoir': 0, 'aeroway': 3, 'industrial': 12, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 57 → 11 near + 0 far; cut by year {'late': 26, 'unknown': 11, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 4, 'ruins': 0} [('church', 'Церковь Ассемблеиа Д Деус'), ('church', 'Церковь св. Панкрасио'), ('church', 'Церковь Игреджа Батиста Агейп'), ('church', ''), ('church', 'Церковь'), ('church', 'Церковь Пароквиа Сантана'), ('church', 'Церковь'), ('station', 'Вокзал Эстасо Примавера-Интерлагос'), ('church', 'Церковь'), ('church', 'Церковь'), ('chapel', 'Часовня Христа')]
+  cover {1: 0.022, 2: 0.0, 3: 0.03, 4: 0.0}
+  palette {'meadow': [68, 72, 58], 'dry': [100, 97, 81], 'soil': [161, 153, 125], 'n': 715}
+  -> m81c_interlagos.json 43 KB, 536 points, 11 segments, bridges [] rails 0 coast 0
+==== terrain m81c_watkins Уоткинс-Глен 1960
+  point None -> None fallback [42.337, -76.927]
+  osm nodes 3339 ways 370
+  raceway walk 678 points, 5.42 km closed
+dem Copernicus_DSM_COG_10_N42_00_W078_00_DEM (712, 196) min nan max nan
+dem Copernicus_DSM_COG_10_N42_00_W077_00_DEM (712, 738) min nan max nan
+  elev 453.3 .. 495.9 smoothed 454.4 .. 495.5
+  places 1 forest 1 vine 0 water 6 rivers 4 coast 0 rails 6 removed {'reservoir': 2, 'aeroway': 2, 'industrial': 2, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.01, 2: 0.002, 3: 0.012, 4: 0.0}
+  palette {'meadow': [39, 53, 45], 'dry': [82, 84, 69], 'soil': [132, 122, 103], 'n': 893}
+  -> m81c_watkins.json 45 KB, 678 points, 3 segments, bridges [] rails 0 coast 0

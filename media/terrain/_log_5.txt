@@ -1,0 +1,23 @@
+==== terrain m81c_daytona Дейтона, дорожное кольцо 1960
+  point None -> None fallback [29.18556, -81.06944]
+  osm nodes 29803 ways 4590
+  raceway walk 594 points, 4.75 km open
+dem Copernicus_DSM_COG_10_N29_00_W082_00_DEM (701, 658) min nan max nan
+dem Copernicus_DSM_COG_10_N29_00_W081_00_DEM (701, 163) min nan max nan
+  elev 6.1 .. 15.8 smoothed 7.7 .. 13.5
+  places 0 forest 122 vine 0 water 133 rivers 14 coast 0 rails 0 removed {'reservoir': 41, 'aeroway': 266, 'industrial': 44, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 19 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 4, 'former': 0, 'modern': 0, 'strict': 15, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.173, 2: 0.0, 3: 0.067, 4: 0.0}
+  palette {'meadow': [85, 91, 75], 'dry': [127, 129, 108], 'soil': [183, 178, 152], 'n': 711}
+  -> m81c_daytona.json 48 KB, 594 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81c_ricard Поль Рикар 1960
+  point None -> None fallback [43.25056, 5.79167]
+  osm nodes 18507 ways 1084
+  raceway walk 64 points, 0.51 km closed
+dem Copernicus_DSM_COG_10_N43_00_E005_00_DEM (658, 885) min 0.0 max 1144.886474609375
+  elev 423.2 .. 426.0 smoothed 423.7 .. 425.3
+  places 0 forest 19 vine 79 water 3 rivers 49 coast 0 rails 0 removed {'reservoir': 7, 'aeroway': 65, 'industrial': 7, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 4 → 0 near + 1 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 2, 'ruins': 0} [('chapel', 'Часовня св. Анны')]
+  cover {1: 0.076, 2: 0.0, 3: 0.001, 4: 0.029}
+  palette {'meadow': [106, 92, 77], 'dry': [212, 179, 145], 'soil': [178, 152, 126], 'n': 86}
+  -> m81c_ricard.json 25 KB, 64 points, 1 segments, bridges [] rails 0 coast 0
