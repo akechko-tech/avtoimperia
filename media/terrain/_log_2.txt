@@ -1,18 +1,73 @@
-==== terrain m81r_bremgarten Бремгартен (Берн), 1934–1954 1948
-  point Weyermannshaus, Bern -> [46.9478565, 7.4051195] fallback [46.9478565, 7.4051195]
-  point None -> None fallback [46.9477224, 7.3781045]
-  point None -> None fallback [46.9617156, 7.3835331]
-  point None -> None fallback [46.963402, 7.4083289]
-  point None -> None fallback [46.9624094, 7.4120039]
-  point None -> None fallback [46.9603129, 7.419432]
-  osm nodes 103843 ways 11839
-  route 724 nodes -> 1391 points, 11.13 km
-dem Copernicus_DSM_COG_10_N46_00_E007_00_DEM (534, 1103) min nan max nan
-dem Copernicus_DSM_COG_10_N47_00_E007_00_DEM (220, 1103) min nan max nan
-  elev 490.3 .. 566.9 smoothed 490.9 .. 564.4
-  places 20 forest 248 vine 16 water 32 rivers 400 coast 0 rails 325 removed {'reservoir': 163, 'aeroway': 2, 'industrial': 96, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 126 → 28 near + 6 far; cut by year {'late': 9, 'unknown': 10, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 24, 'ruins': 2} [('castle', 'Старый замок Бюмплиц'), ('cathedral', 'Бернский собор'), ('palace', 'Замок Холльиген'), ('wall', 'Малый редут'), ('church', 'Церковь Бетлеем'), ('church', 'Реформатская часовня'), ('church', 'Церковь Святого Павла'), ('gate', 'Кефигтурм'), ('gate', 'Цитглогге'), ('church', 'Церковь Мира'), ('church', 'Церковь Бюмплиц'), ('church', 'Церковь Святого Антония'), ('wall', 'Стена Хальдесперрмур'), ('church', 'Церковь Святого Духа')]
-  cover {1: 0.197, 2: 0.099, 3: 0.028, 4: 0.002}
-  palette {'meadow': [19, 38, 34], 'dry': [58, 69, 59], 'soil': [107, 109, 96], 'n': 1830}
-  osm81 dump 8664 ways
-  -> m81r_bremgarten.json 2637 KB, 1391 points, 20 segments, bridges [] rails 0 coast 0
+==== terrain m81r_rouen52 Руан-Лез-Эссар, 1952 1952
+  point None -> None fallback [49.336999, 1.013305]
+  point None -> None fallback [49.332175, 1.01019]
+  point None -> None fallback [49.331797, 1.009927]
+  point None -> None fallback [49.331467, 1.009605]
+  point None -> None fallback [49.3312, 1.009209]
+  point None -> None fallback [49.331013, 1.008787]
+  point None -> None fallback [49.329386, 1.004494]
+  point None -> None fallback [49.32916, 1.004037]
+  point None -> None fallback [49.328762, 1.00354]
+  point None -> None fallback [49.328423, 1.0033]
+  point None -> None fallback [49.328154, 1.003193]
+  point None -> None fallback [49.326376, 1.002752]
+  point None -> None fallback [49.326028, 1.002563]
+  point None -> None fallback [49.325683, 1.002226]
+  point None -> None fallback [49.325442, 1.001859]
+  point None -> None fallback [49.325292, 1.001538]
+  point None -> None fallback [49.324235, 0.998354]
+  point None -> None fallback [49.323839, 0.997247]
+  point None -> None fallback [49.323612, 0.996835]
+  point None -> None fallback [49.323314, 0.996467]
+  point None -> None fallback [49.323029, 0.996233]
+  point None -> None fallback [49.322561, 0.995967]
+  point None -> None fallback [49.322509, 0.995854]
+  point None -> None fallback [49.322511, 0.995759]
+  point None -> None fallback [49.322539, 0.995684]
+  point None -> None fallback [49.322622, 0.995624]
+  point None -> None fallback [49.323175, 0.995761]
+  point None -> None fallback [49.3235, 0.995884]
+  point None -> None fallback [49.32368, 0.995977]
+  point None -> None fallback [49.32386, 0.996119]
+  point None -> None fallback [49.324026, 0.996274]
+  point None -> None fallback [49.32422, 0.996524]
+  point None -> None fallback [49.324595, 0.997216]
+  point None -> None fallback [49.325271, 0.999003]
+  point None -> None fallback [49.325995, 1.000654]
+  point None -> None fallback [49.326204, 1.000942]
+  point None -> None fallback [49.326396, 1.001076]
+  point None -> None fallback [49.32657, 1.001131]
+  point None -> None fallback [49.327719, 1.000994]
+  point None -> None fallback [49.327995, 1.001008]
+  point None -> None fallback [49.328235, 1.00105]
+  point None -> None fallback [49.328956, 1.001293]
+  point None -> None fallback [49.329688, 1.001591]
+  point None -> None fallback [49.329815, 1.001587]
+  point None -> None fallback [49.329912, 1.001534]
+  point None -> None fallback [49.32998, 1.001444]
+  point None -> None fallback [49.330028, 1.001301]
+  point None -> None fallback [49.330059, 1.001103]
+  point None -> None fallback [49.330118, 1.000014]
+  point None -> None fallback [49.330191, 0.999497]
+  point None -> None fallback [49.33023, 0.999319]
+  point None -> None fallback [49.330355, 0.999044]
+  point None -> None fallback [49.331152, 0.99811]
+  point None -> None fallback [49.331755, 0.997497]
+  point None -> None fallback [49.332085, 0.997311]
+  point None -> None fallback [49.33254, 0.997255]
+  point None -> None fallback [49.332544, 0.997628]
+  point None -> None fallback [49.33268, 0.997977]
+  point None -> None fallback [49.334747, 1.004182]
+  point None -> None fallback [49.337756, 1.01342]
+  point None -> None fallback [49.337788, 1.013595]
+  point None -> None fallback [49.337774, 1.013714]
+  point None -> None fallback [49.337744, 1.013809]
+  osm nodes 22859 ways 2648
+dem Copernicus_DSM_COG_10_N49_00_E000_00_DEM (710, 523) min nan max nan
+dem Copernicus_DSM_COG_10_N49_00_E001_00_DEM (710, 557) min nan max nan
+  elev 28.0 .. 147.6 smoothed 33.7 .. 143.3
+  places 6 forest 52 vine 1 water 18 rivers 6 coast 0 rails 49 removed {'reservoir': 21, 'aeroway': 1, 'industrial': 12, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 32 → 5 near + 6 far; cut by year {'late': 0, 'unknown': 12, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 3, 'ruins': 1} [('castle', ''), ('church', 'Церковь св. Антония'), ('church', 'Церковь св. Георгия'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь св. Иакова Старшего'), ('castle', 'Замок Соканс'), ('castle', 'Замок Тремовий'), ('ruins', 'Замок Робер ле Дьябль'), ('castle', 'Замок Валь-Френёс'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь св. Антония')]
+  cover {1: 0.131, 2: 0.046, 3: 0.019, 4: 0.001}
+  palette {'meadow': [29, 55, 47], 'dry': [24, 47, 43], 'soil': [54, 72, 61], 'n': 823}
+  -> m81r_rouen52.json 54 KB, 633 points, 9 segments, bridges [] rails 0 coast 0
