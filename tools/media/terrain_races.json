@@ -17344,7 +17344,8 @@
    ],
    "prefer": [],
    "lap_km": 29.14,
-   "about": "Масариков круг (Брно), 1930–1937 — круг 1934 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Масариков круг (Брно), 1930–1937 — круг 1934 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_brno49",
@@ -17379,7 +17380,8 @@
    ],
    "prefer": [],
    "lap_km": 17.8,
-   "about": "Масариков круг (Брно), 1949 — круг 1949 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Масариков круг (Брно), 1949 — круг 1949 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_rouen57",
@@ -17943,7 +17945,8 @@
    ],
    "prefer": [],
    "lap_km": 29.7,
-   "about": "Врам (Сконе), 1933 — круг 1933 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Врам (Сконе), 1933 — круг 1933 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_rabelov",
@@ -17958,33 +17961,22 @@
    "maxkm": 10,
    "pts": [
     {
-     "q": "Skola, Kristianstad"
+     "ll": [
+      56.07944,
+      14.16806
+     ]
     },
     {
-     "q": "Råbelöv"
-    },
-    {
-     "q": "Fjälkestad"
-    },
-    {
-     "q": "Balsby"
-    },
-    {
-     "q": "Fårarp"
-    },
-    {
-     "q": "Nosaby"
-    },
-    {
-     "q": "Fredrikslund, Kristianstad"
-    },
-    {
-     "q": "Torsebro"
+     "ll": [
+      56.0603,
+      14.16
+     ]
     }
    ],
    "prefer": [],
    "lap_km": 6.537,
-   "about": "Робелёвсбанан (Кристианстад), 1952–1961 — круг 1956 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Робелёвсбанан (Кристианстад), 1952–1961 — круг 1956 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_bremgarten",
@@ -19600,6 +19592,66 @@
    "lap_km": 5.1,
    "about": "Руан-Лез-Эссар, 1952 — круг по дорогам OpenStreetMap (данные © участники OSM, ODbL), собранный по описаниям и схеме трассы (Wikimedia Commons); где дороги не сохранились — прямая по старой линии; D132a (Chemin de l'Etoile) from Beauval joins D938 at today's T-junction; the 1950-54 final corner was a tight right there. Today's D132a/D938 junction geometry (small splitter triangles at both ends) is followed as mapped. Descent on the southbound carriageway of the now dual D938. — 0.81 · трассы",
    "closed": true
+  },
+  {
+   "id": "m81r_monsanto",
+   "name": "Монсанту (Лиссабон), 1959",
+   "year": 1959,
+   "host": "es",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 10,
+   "pts": [
+    {
+     "ll": [
+      38.71972,
+      -9.20306
+     ]
+    },
+    {
+     "ll": [
+      38.728,
+      -9.195
+     ]
+    }
+   ],
+   "prefer": [],
+   "lap_km": 5.44,
+   "about": "Монсанту (Лиссабон), 1959 — выгрузка дорог OSM для сборки круга (0.81 · трассы); точки — отметки места трассы по Википедии",
+   "dump_osm81": "all"
+  },
+  {
+   "id": "m81r_pedralbes",
+   "name": "Педральбес (Барселона), 1951–1954",
+   "year": 1951,
+   "host": "es",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 10,
+   "pts": [
+    {
+     "ll": [
+      41.389659,
+      2.119648
+     ]
+    },
+    {
+     "ll": [
+      41.387,
+      2.105
+     ]
+    }
+   ],
+   "prefer": [],
+   "lap_km": 6.316,
+   "about": "Педральбес (Барселона), 1951–1954 — выгрузка дорог OSM для сборки круга (0.81 · трассы); точки — отметки места трассы по Википедии",
+   "dump_osm81": "all"
   }
  ]
 }
