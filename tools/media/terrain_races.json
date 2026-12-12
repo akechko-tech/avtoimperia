@@ -9238,7 +9238,7 @@
   {
    "id": "m81c_sebring",
    "name": "Себринг",
-   "year": 1960,
+   "year": 1952,
    "host": "us",
    "kind": "road",
    "pop": 0.6,
@@ -10952,7 +10952,7 @@
   {
    "id": "m81c_donington",
    "name": "Донингтон-Парк",
-   "year": 1960,
+   "year": 1938,
    "host": "uk",
    "kind": "road",
    "pop": 0.6,
@@ -14094,7 +14094,7 @@
   {
    "id": "m81c_silverstone",
    "name": "Сильверстоун (нынешний круг)",
-   "year": 1960,
+   "year": 1948,
    "host": "uk",
    "kind": "line",
    "closed": true,
@@ -16755,7 +16755,7 @@
   {
    "id": "m81c_baires",
    "name": "Буэнос-Айрес, автодром (нынешний круг)",
-   "year": 1960,
+   "year": 1956,
    "host": "ar",
    "kind": "line",
    "closed": true,
@@ -17384,7 +17384,7 @@
   {
    "id": "m81r_rouen57",
    "name": "Руан-Лез-Эссар, 1957–1968",
-   "year": 1960,
+   "year": 1957,
    "host": "fr",
    "kind": "line",
    "pop": 0.6,
@@ -17989,7 +17989,7 @@
   {
    "id": "m81r_bremgarten",
    "name": "Бремгартен (Берн), 1934–1954",
-   "year": 1948,
+   "year": 1934,
    "host": "ch",
    "kind": "line",
    "pop": 0.6,
