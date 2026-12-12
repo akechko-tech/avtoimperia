@@ -49916,6 +49916,9 @@ function legMake(L){const o=L.over||{},HS0=HERO_START[L.hero],y=L.y,m=L.m;let tm
     s.legends=s.legends||{};s.legends[LG.id]={y:s.y,m:s.m,start:1};try{md.price=startPrice(s,md,true);}catch(e){errQuiet(e);}}}catch(e){errQuiet(e);}}
   if(L.name0&&s.models[0])s.models[0].name=L.name0;   // имя первой машины по истории (Mini 1959 — Austin Seven 850; ВАЗ — «Жигули»; Тоёда 1949 — грузовик BM)
   // марка в этот день уже продала тысячи машин: заметки «Сотая машина», «Тысячная…» не к месту (ms0 — сколько вех уже позади)
+  // главы фильма героя, которые в истории были раньше дня сценария (у «Форда» 1908 года — сарай 1896 года, первые машины 1899-го, гонка 1901-го),
+  // считаются просмотренными: фильм идёт со дня сценария (находка проверки в BrowserStack, 12 декабря)
+  if(y!=null){try{const A=(typeof SAGA!=='undefined'&&SAGA[L.hero])||[],S=s.saga=s.saga||{seen:[],pick:{}};S.seen=S.seen||[];A.forEach(c=>{if(c.y!=null&&c.y<y&&!S.seen.includes(c.id))S.seen.push(c.id);});}catch(e){errQuiet(e);}}
   {const ms0=L.ms0!=null?L.ms0:(o.run||(HS0&&HS0.y!=null&&y!=null&&y-HS0.y>=3))?3:0;if(ms0)s.ms=Math.max(s.ms||0,ms0);}   // марка, работающая не первый год (o.run или старт героя на три года раньше), — без «сотой машины»
   s.leg={id:L.id,st:[0,0,0],at:[null,null,null],acc:{y:{},m:{},rv:{},mk:{},ex:{},md:{},cum:0,pr:{}},t0:s.y*12+s.m};
   try{legRaceStart(s,L);}catch(e){errQuiet(e);}

@@ -91,7 +91,7 @@ rebuy31.js
 reverse.js
 risk32.js
 rules34.js
-russia36.js t=600
+russia36.js t=1000
 saga25.js
 save24.js
 save32.js
