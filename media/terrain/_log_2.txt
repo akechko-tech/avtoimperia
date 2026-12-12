@@ -1,85 +1,35 @@
-==== terrain m81c_fuji Фудзи 1960
-  point None -> None fallback [35.370414, 138.927794]
-  point None -> None fallback [35.370276, 138.927695]
-  point None -> None fallback [35.370024, 138.927575]
-  point None -> None fallback [35.369646, 138.927511]
-  point None -> None fallback [35.369349, 138.927526]
-  point None -> None fallback [35.368402, 138.927662]
-  point None -> None fallback [35.368161, 138.927655]
-  point None -> None fallback [35.367957, 138.927618]
-  point None -> None fallback [35.36772, 138.92751]
-  point None -> None fallback [35.366494, 138.926768]
-  point None -> None fallback [35.366243, 138.926544]
-  point None -> None fallback [35.366021, 138.926266]
-  point None -> None fallback [35.364723, 138.924055]
-  point None -> None fallback [35.364716, 138.923962]
-  point None -> None fallback [35.364762, 138.923831]
-  point None -> None fallback [35.36527, 138.922793]
-  point None -> None fallback [35.365508, 138.922246]
-  point None -> None fallback [35.365749, 138.921874]
-  point None -> None fallback [35.365955, 138.921662]
-  point None -> None fallback [35.366152, 138.921629]
-  point None -> None fallback [35.366349, 138.92173]
-  point None -> None fallback [35.366484, 138.921926]
-  point None -> None fallback [35.366698, 138.922412]
-  point None -> None fallback [35.366786, 138.922565]
-  point None -> None fallback [35.366941, 138.922761]
-  point None -> None fallback [35.367132, 138.922884]
-  point None -> None fallback [35.36737, 138.922921]
-  point None -> None fallback [35.367627, 138.922865]
-  point None -> None fallback [35.367858, 138.922725]
-  point None -> None fallback [35.368027, 138.922564]
-  point None -> None fallback [35.368062, 138.922405]
-  point None -> None fallback [35.368026, 138.922276]
-  point None -> None fallback [35.367362, 138.921493]
-  point None -> None fallback [35.367162, 138.921163]
-  point None -> None fallback [35.367072, 138.920962]
-  point None -> None fallback [35.367022, 138.920784]
-  point None -> None fallback [35.367015, 138.92062]
-  point None -> None fallback [35.367043, 138.920387]
-  point None -> None fallback [35.367099, 138.920196]
-  point None -> None fallback [35.367169, 138.920085]
-  point None -> None fallback [35.367272, 138.920012]
-  point None -> None fallback [35.367373, 138.919986]
-  point None -> None fallback [35.367514, 138.920018]
-  point None -> None fallback [35.3676, 138.920087]
-  point None -> None fallback [35.376115, 138.933087]
-  point None -> None fallback [35.376294, 138.933331]
-  point None -> None fallback [35.376339, 138.933437]
-  point None -> None fallback [35.376352, 138.933538]
-  point None -> None fallback [35.376302, 138.933704]
-  point None -> None fallback [35.376169, 138.933815]
-  point None -> None fallback [35.376059, 138.933828]
-  point None -> None fallback [35.375162, 138.933678]
-  point None -> None fallback [35.37498, 138.933612]
-  point None -> None fallback [35.374879, 138.933542]
-  point None -> None fallback [35.372304, 138.931039]
-  point None -> None fallback [35.372202, 138.930973]
-  point None -> None fallback [35.372071, 138.930971]
-  point None -> None fallback [35.371898, 138.93103]
-  point None -> None fallback [35.371159, 138.931483]
-  point None -> None fallback [35.370959, 138.931579]
-  point None -> None fallback [35.370576, 138.931667]
-  point None -> None fallback [35.370256, 138.931657]
-  point None -> None fallback [35.369912, 138.93159]
-  point None -> None fallback [35.369656, 138.931477]
-  point None -> None fallback [35.369487, 138.931357]
-  point None -> None fallback [35.369342, 138.931164]
-  point None -> None fallback [35.369185, 138.930759]
-  point None -> None fallback [35.369096, 138.930325]
-  point None -> None fallback [35.369107, 138.929963]
-  point None -> None fallback [35.369238, 138.929611]
-  point None -> None fallback [35.36936, 138.929426]
-  point None -> None fallback [35.370561, 138.928334]
-  point None -> None fallback [35.370614, 138.928195]
-  point None -> None fallback [35.370603, 138.928023]
-  point None -> None fallback [35.370539, 138.927912]
-  osm nodes 24654 ways 1380
-dem Copernicus_DSM_COG_10_N35_00_E138_00_DEM (697, 701) min nan max nan
-dem Copernicus_DSM_COG_10_N35_00_E139_00_DEM (697, 175) min nan max nan
-  elev 544.6 .. 584.0 smoothed 545.4 .. 583.0
-  places 0 forest 116 vine 0 water 11 rivers 58 coast 0 rails 0 removed {'reservoir': 3, 'aeroway': 2, 'industrial': 6, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 7 → 5 near + 0 far; cut by year {'late': 0, 'unknown': 2, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('pagoda', 'Монастырь'), ('pagoda', 'Монастырь'), ('pagoda', ''), ('pagoda', 'Монастырь'), ('pagoda', '')]
-  cover {1: 0.124, 2: 0.0, 3: 0.022, 4: 0.0}
-  palette {'meadow': [39, 64, 48], 'dry': [74, 86, 71], 'soil': [128, 135, 115], 'n': 752}
-  -> m81c_fuji.json 48 KB, 561 points, 7 segments, bridges [] rails 0 coast 0
+==== terrain m81r_bremgarten Бремгартен (Берн), 1934–1954 1948
+  point Weyermannshaus, Bern -> [46.9478565, 7.4051195] fallback None
+  point Murtenstrasse, Bern -> [46.9477224, 7.3781045] fallback None
+  point Eymatt, Bern -> [46.9617156, 7.3835331] fallback None
+  point Wohlenstrasse, Bern -> [46.963402, 7.4083289] fallback None
+  point Glasbrunnen, Bern -> [46.9624094, 7.4120039] fallback None
+  point Forsthaus, Bern -> [46.9185186, 7.3109191] fallback None
+  point Halenstrasse, Bern -> [46.9603129, 7.419432] fallback None
+  osm nodes 149425 ways 15713
+  route 2149 nodes -> 4034 points, 32.27 km
+dem Copernicus_DSM_COG_10_N46_00_E007_00_DEM (625, 1347) min nan max nan
+dem Copernicus_DSM_COG_10_N47_00_E007_00_DEM (220, 1347) min nan max nan
+  elev 490.3 .. 649.3 smoothed 490.9 .. 648.6
+  places 60 forest 339 vine 23 water 45 rivers 661 coast 0 rails 369 removed {'reservoir': 179, 'aeroway': 2, 'industrial': 114, 'motorway': 0, 'rail_after_year': 6}
+  landmarks 145 → 28 near + 6 far; cut by year {'late': 10, 'unknown': 14, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 31, 'ruins': 2} [('castle', 'Старый замок Бюмплиц'), ('cathedral', 'Бернский собор'), ('palace', 'Замок Холльиген'), ('castle', 'Замок Бургстеллье Оберванген'), ('wall', 'Малый редут'), ('church', 'Церковь Оберботтиген'), ('church', 'Церковь Бетлеем'), ('church', 'Реформатская часовня'), ('church', 'Церковь Святого Павла'), ('gate', 'Кефигтурм'), ('gate', 'Цитглогге'), ('church', 'Церковь Мира'), ('church', 'Церковь Бюмплиц'), ('ruins', 'Руины Бургстеллье Альт-Бубенберг')]
+  cover {1: 0.211, 2: 0.102, 3: 0.015, 4: 0.001}
+  palette {'meadow': [20, 40, 35], 'dry': [48, 68, 53], 'soil': [98, 102, 89], 'n': 5322}
+  -> m81r_bremgarten.json 187 KB, 4034 points, 42 segments, bridges [] rails 0 coast 0
+==== terrain m81r_rouen57 Руан-Лез-Эссар, 1957–1968 1960
+  point Les Essarts, Grand-Couronne -> [49.3407688, 1.0208764] fallback None
+  point Le Nouveau Monde, Grand-Couronne -> None fallback None
+  point skipped (не найдено) Le Nouveau Monde, Grand-Couronne
+  point D 132, Orival -> [49.3116239, 0.9825639] fallback None
+  point Virage du Paradis, Grand-Couronne -> None fallback None
+  point skipped (не найдено) Virage du Paradis, Grand-Couronne
+  osm nodes 33075 ways 4245
+  route 581 nodes -> 1239 points, 9.91 km
+dem Copernicus_DSM_COG_10_N49_00_E000_00_DEM (765, 570) min nan max nan
+dem Copernicus_DSM_COG_10_N49_00_E001_00_DEM (765, 569) min nan max nan
+  elev 13.6 .. 139.1 smoothed 14.8 .. 136.4
+  places 9 forest 66 vine 3 water 25 rivers 47 coast 0 rails 61 removed {'reservoir': 26, 'aeroway': 2, 'industrial': 17, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 50 → 6 near + 6 far; cut by year {'late': 0, 'unknown': 19, 'former': 1, 'modern': 1, 'strict': 0, 'noname': 5, 'ruins': 1} [('church', 'Церковь св. Антония'), ('church', 'Церковь св. Георгия'), ('castle', ''), ('church', 'Церковь св. Мартина'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Стефана'), ('castle', 'Замок Соканс'), ('castle', 'Замок Тремовий'), ('ruins', 'Замок Робер ле Дьябль'), ('castle', 'Замок Валь-Френёс'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь св. Иоанна')]
+  cover {1: 0.119, 2: 0.043, 3: 0.021, 4: 0.001}
+  palette {'meadow': [26, 50, 45], 'dry': [46, 65, 56], 'soil': [72, 84, 74], 'n': 1633}
+  -> m81r_rouen57.json 81 KB, 1239 points, 14 segments, bridges [] rails 2 coast 0

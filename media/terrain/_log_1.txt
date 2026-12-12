@@ -1,115 +1,37 @@
-==== terrain m81c_daytona Дейтона, дорожное кольцо 1960
-  point None -> None fallback [29.18409, -81.072582]
-  point None -> None fallback [29.184494, -81.072121]
-  point None -> None fallback [29.184554, -81.071995]
-  point None -> None fallback [29.184658, -81.07165]
-  point None -> None fallback [29.184752, -81.071523]
-  point None -> None fallback [29.186208, -81.070256]
-  point None -> None fallback [29.186358, -81.070088]
-  point None -> None fallback [29.186422, -81.06992]
-  point None -> None fallback [29.186421, -81.069814]
-  point None -> None fallback [29.186348, -81.069667]
-  point None -> None fallback [29.186198, -81.069566]
-  point None -> None fallback [29.186084, -81.069559]
-  point None -> None fallback [29.185957, -81.069584]
-  point None -> None fallback [29.185622, -81.06973]
-  point None -> None fallback [29.185295, -81.069935]
-  point None -> None fallback [29.183089, -81.071753]
-  point None -> None fallback [29.182846, -81.071928]
-  point None -> None fallback [29.182696, -81.072003]
-  point None -> None fallback [29.182398, -81.072056]
-  point None -> None fallback [29.181953, -81.072048]
-  point None -> None fallback [29.18062, -81.071862]
-  point None -> None fallback [29.18035, -81.071878]
-  point None -> None fallback [29.180216, -81.071932]
-  point None -> None fallback [29.180029, -81.072084]
-  point None -> None fallback [29.179966, -81.072222]
-  point None -> None fallback [29.179961, -81.072354]
-  point None -> None fallback [29.18005, -81.07257]
-  point None -> None fallback [29.180203, -81.07274]
-  point None -> None fallback [29.180338, -81.072823]
-  point None -> None fallback [29.180573, -81.072887]
-  point None -> None fallback [29.182668, -81.073224]
-  point None -> None fallback [29.183021, -81.0733]
-  point None -> None fallback [29.183127, -81.073386]
-  point None -> None fallback [29.183159, -81.073531]
-  point None -> None fallback [29.183106, -81.073864]
-  point None -> None fallback [29.182977, -81.074201]
-  point None -> None fallback [29.18278, -81.074535]
-  point None -> None fallback [29.182552, -81.074724]
-  point None -> None fallback [29.181847, -81.074862]
-  point None -> None fallback [29.181232, -81.074899]
-  point None -> None fallback [29.180968, -81.074881]
-  point None -> None fallback [29.180718, -81.074833]
-  point None -> None fallback [29.180232, -81.074647]
-  point None -> None fallback [29.179741, -81.074301]
-  point None -> None fallback [29.179458, -81.07402]
-  point None -> None fallback [29.179192, -81.073681]
-  point None -> None fallback [29.178995, -81.073337]
-  point None -> None fallback [29.178881, -81.073087]
-  point None -> None fallback [29.178704, -81.072502]
-  point None -> None fallback [29.178635, -81.072039]
-  point None -> None fallback [29.178627, -81.071809]
-  point None -> None fallback [29.178656, -81.071359]
-  point None -> None fallback [29.178692, -81.071139]
-  point None -> None fallback [29.178816, -81.070662]
-  point None -> None fallback [29.178917, -81.0704]
-  point None -> None fallback [29.179212, -81.069871]
-  point None -> None fallback [29.179463, -81.069551]
-  point None -> None fallback [29.179825, -81.069169]
-  point None -> None fallback [29.184251, -81.065482]
-  point None -> None fallback [29.18436, -81.065438]
-  point None -> None fallback [29.184473, -81.065425]
-  point None -> None fallback [29.184854, -81.065499]
-  point None -> None fallback [29.184911, -81.065492]
-  point None -> None fallback [29.185459, -81.065135]
-  point None -> None fallback [29.185515, -81.065031]
-  point None -> None fallback [29.185638, -81.064521]
-  point None -> None fallback [29.185935, -81.064173]
-  point None -> None fallback [29.186052, -81.063994]
-  point None -> None fallback [29.186951, -81.063239]
-  point None -> None fallback [29.18752, -81.062857]
-  point None -> None fallback [29.188018, -81.062639]
-  point None -> None fallback [29.188363, -81.062546]
-  point None -> None fallback [29.188717, -81.062505]
-  point None -> None fallback [29.189066, -81.062515]
-  point None -> None fallback [29.189441, -81.062595]
-  point None -> None fallback [29.189864, -81.062755]
-  point None -> None fallback [29.190242, -81.06299]
-  point None -> None fallback [29.190572, -81.063258]
-  point None -> None fallback [29.190838, -81.063563]
-  point None -> None fallback [29.191105, -81.063975]
-  point None -> None fallback [29.19127, -81.064324]
-  point None -> None fallback [29.1914, -81.064708]
-  point None -> None fallback [29.191484, -81.065129]
-  point None -> None fallback [29.191517, -81.065642]
-  point None -> None fallback [29.191492, -81.065986]
-  point None -> None fallback [29.191435, -81.066335]
-  point None -> None fallback [29.191289, -81.066839]
-  point None -> None fallback [29.19117, -81.067157]
-  point None -> None fallback [29.190756, -81.068011]
-  point None -> None fallback [29.189149, -81.07092]
-  point None -> None fallback [29.188665, -81.071735]
-  point None -> None fallback [29.188398, -81.07209]
-  point None -> None fallback [29.188063, -81.072464]
-  point None -> None fallback [29.187771, -81.072739]
-  point None -> None fallback [29.187373, -81.073049]
-  point None -> None fallback [29.186764, -81.073409]
-  point None -> None fallback [29.186531, -81.073509]
-  point None -> None fallback [29.185084, -81.074004]
-  point None -> None fallback [29.184617, -81.073961]
-  point None -> None fallback [29.184318, -81.07387]
-  point None -> None fallback [29.183965, -81.073706]
-  point None -> None fallback [29.183857, -81.073589]
-  point None -> None fallback [29.183777, -81.07334]
-  point None -> None fallback [29.183786, -81.073183]
-  point None -> None fallback [29.18388, -81.072926]
-  osm nodes 47666 ways 6675
-dem Copernicus_DSM_COG_10_N29_00_W082_00_DEM (701, 658) min nan max nan
-dem Copernicus_DSM_COG_10_N29_00_W081_00_DEM (701, 163) min nan max nan
-  elev 7.0 .. 15.9 smoothed 7.7 .. 13.5
-  places 0 forest 184 vine 0 water 191 rivers 17 coast 0 rails 0 removed {'reservoir': 68, 'aeroway': 266, 'industrial': 103, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 19 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 4, 'former': 0, 'modern': 0, 'strict': 15, 'noname': 0, 'ruins': 0} []
-  cover {1: 0.199, 2: 0.0, 3: 0.088, 4: 0.0}
-  palette {'meadow': [79, 85, 71], 'dry': [124, 126, 106], 'soil': [176, 172, 146], 'n': 854}
-  -> m81c_daytona.json 52 KB, 715 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81r_boavista Боавишта (Порту), 1958–1960 1958
+  point Esplanada do Rio de Janeiro, Porto -> [41.1696763, -8.6871558] fallback None
+  point Avenida da Boavista, Porto -> [41.1602976, -8.6437178] fallback None
+  point Avenida Doutor Antunes Guimarães, Porto -> [41.187667, -8.69899] fallback None
+  point Rua do Lidador, Porto -> [41.176554, -8.6618918] fallback None
+  point Estrada da Circunvalação, Porto -> [41.1805301, -8.5821231] fallback None
+  osm nodes 183869 ways 28125
+  route 1636 nodes -> 4352 points, 34.82 km
+dem Copernicus_DSM_COG_10_N41_00_W009_00_DEM (773, 1274) min -0.35954001545906067 max 381.8519287109375
+  elev 4.2 .. 155.9 smoothed 5.6 .. 154.1
+  places 19 forest 258 vine 15 water 145 rivers 340 coast 24 rails 232 removed {'reservoir': 18, 'aeroway': 10, 'industrial': 308, 'motorway': 0, 'rail_after_year': 24}
+  landmarks 660 → 28 near + 6 far; cut by year {'late': 44, 'unknown': 90, 'former': 0, 'modern': 1, 'strict': 0, 'noname': 64, 'ruins': 7} [('castle', 'Форт св. Франциска'), ('palace', 'Дворец Антиго Экстернато Мариста'), ('palace', 'Дом Висконденсса Д Сантиаго Д Лобо'), ('palace', 'Дворец Паласет Грамаксо Д Оливеира'), ('palace', 'Дом св. Салвадора'), ('palace', 'Дворец Паласет Висконд Д Тревес'), ('cathedral', 'Кафедральный собор Порту'), ('palace', 'Дворец'), ('palace', 'Дворец Вила Этелвина'), ('palace', 'Дом Андресен'), ('palace', 'Дом Примо Мадеира'), ('palace', 'Дом Джардим До Кампо Пеквено'), ('palace', 'Дворец Теренас'), ('fort', 'Форт Носса Сенхора Дас Невес')]
+  cover {1: 0.05, 2: 0.254, 3: 0.019, 4: 0.001}
+  palette {'meadow': [69, 74, 57], 'dry': [122, 108, 87], 'soil': [163, 144, 121], 'n': 5674}
+  -> m81r_boavista.json 192 KB, 4352 points, 29 segments, bridges ['Рибеира д Алдоар', 'Рибеира да Гранджа', 'Рибеира да Гранджа', 'Рибеира д Алдоар', 'Рио Леса', 'Рио Леса', 'Рибеира да Гранджа', 'Рибеира д Алдоар'] rails 2 coast 0
+==== terrain m81r_rabelov Робелёвсбанан (Кристианстад), 1952–1961 1956
+  point Skola, Kristianstad -> [56.0105176, 14.0982836] fallback None
+  point Råbelöv -> [56.079231, 14.1838051] fallback None
+  point Fjälkestad -> [56.1097746, 14.168942] fallback None
+  point Balsby -> [56.075362, 14.2110301] fallback None
+  point Fårarp -> [56.0650252, 14.1767648] fallback None
+  point Nosaby -> [56.0503846, 14.1888685] fallback None
+  point Fredrikslund, Kristianstad -> None fallback None
+  point skipped (не найдено) Fredrikslund, Kristianstad
+  point Torsebro -> [56.1078287, 14.119023] fallback None
+  osm nodes 48221 ways 4705
+  route 1070 nodes -> 6120 points, 48.96 km
+dem Copernicus_DSM_COG_10_N55_00_E013_00_DEM (310, 148) min nan max nan
+dem Copernicus_DSM_COG_10_N55_00_E014_00_DEM (310, 904) min nan max nan
+dem Copernicus_DSM_COG_10_N56_00_E013_00_DEM (739, 148) min nan max nan
+dem Copernicus_DSM_COG_10_N56_00_E014_00_DEM (739, 904) min nan max nan
+  elev -0.5 .. 33.6 smoothed 0.1 .. 31.6
+  places 34 forest 242 vine 7 water 65 rivers 56 coast 0 rails 50 removed {'reservoir': 6, 'aeroway': 1, 'industrial': 38, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 33 → 15 near + 6 far; cut by year {'late': 2, 'unknown': 3, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 2, 'ruins': 1} [('castle', 'Замок Робелёфс Слотт'), ('church', 'Церковь Фйелькестадс Кирка'), ('church', 'Церковь Нозаби Кирка'), ('church', 'Церковь'), ('church', 'Церковь Одалькиркан'), ('church', 'Церковь'), ('church', 'Церковь Скеппарслёфс Кирка'), ('church', 'Церковь Фе Кирка'), ('church', 'Церковь Гратиа'), ('church', ''), ('church', 'Церковь Эстермальмскиркан'), ('manor', 'Усадьба Эстербергска Горден'), ('windmill', ''), ('station', 'Вокзал')]
+  cover {1: 0.169, 2: 0.038, 3: 0.069, 4: 0.001}
+  palette {'meadow': [45, 66, 55], 'dry': [73, 83, 70], 'soil': [110, 114, 100], 'n': 8108}
+  -> m81r_rabelov.json 262 KB, 6120 points, 59 segments, bridges ['Хельге о', '—', 'Хельге о', 'Хельге о', '—', 'Хельге о'] rails 2 coast 0

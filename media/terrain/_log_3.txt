@@ -1,0 +1,37 @@
+==== terrain m81r_brno30 Масариков круг (Брно), 1930–1937 1934
+  point Bosonohy, Brno -> [49.1802186, 16.5271174] fallback None
+  point Nový Lískovec, Brno -> [49.1822955, 16.5606237] fallback None
+  point Pisárky, Brno -> [49.1893792, 16.569271] fallback None
+  point Kohoutovice, Brno -> [49.1940397, 16.5361984] fallback None
+  point Žebětín, Brno -> [49.2073623, 16.4865919] fallback None
+  point Ostrovačice -> [49.2110757, 16.4095786] fallback None
+  point Kývalka -> [49.1907809, 16.4505458] fallback None
+  point Popůvky -> [49.1773947, 16.4877634] fallback None
+  point Veselka, Troubsko -> [49.1778053, 16.5003586] fallback None
+  osm nodes 132378 ways 15743
+  route 1214 nodes -> 4297 points, 34.38 km
+dem Copernicus_DSM_COG_10_N49_00_E016_00_DEM (799, 1555) min 181.1345977783203 max 548.9501953125
+  elev 205.7 .. 465.3 smoothed 206.8 .. 461.8
+  places 12 forest 482 vine 51 water 28 rivers 415 coast 0 rails 115 removed {'reservoir': 48, 'aeroway': 8, 'industrial': 231, 'motorway': 0, 'rail_after_year': 3}
+  landmarks 227 → 28 near + 6 far; cut by year {'late': 23, 'unknown': 94, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 17, 'ruins': 1} [('castle', 'Замок Леторадек Митрофскх'), ('palace', 'Дворец Цамек Троубско'), ('castle', 'Замок Шпильберк'), ('monastery', 'Старобрненский монастырь'), ('church', 'Церковь св. Иоанна и Факлафа'), ('church', 'Церковь св. Бартоломе'), ('monastery', 'Монастырь св. Албти'), ('church', 'Церковь Нанебефцети Панни Мари'), ('church', 'Церковь Сфат Ян Непомук'), ('church', 'Церковь Пани Мари'), ('church', 'Церковь Сфатео Петра А Пафла'), ('church', 'Базилика Вознесения Девы Марии'), ('statue', 'Статуя св. Иоанна'), ('church', 'Церковь Костель Сфатео Факлафа')]
+  cover {1: 0.4, 2: 0.022, 3: 0.005, 4: 0.01}
+  palette {'meadow': [33, 57, 49], 'dry': [71, 83, 69], 'soil': [116, 117, 102], 'n': 5714}
+  -> m81r_brno30.json 211 KB, 4297 points, 58 segments, bridges ['Сфратка', 'Сфратка'] rails 0 coast 0
+==== terrain m81r_vram33 Врам (Сконе), 1933 1933
+  point Norra Vram -> [56.0877692, 12.9775601] fallback None
+  point Södra Vram -> [56.0635984, 12.9861245] fallback None
+  point Billesholm -> [56.0589004, 12.9714633] fallback None
+  point Kågeröd -> [55.999056, 13.0883139] fallback None
+  point Stenestad -> [56.0540102, 13.101451] fallback None
+  osm nodes 40215 ways 4060
+  route 675 nodes -> 3977 points, 31.82 km
+dem Copernicus_DSM_COG_10_N55_00_E012_00_DEM (350, 462) min nan max nan
+dem Copernicus_DSM_COG_10_N55_00_E013_00_DEM (350, 659) min nan max nan
+dem Copernicus_DSM_COG_10_N56_00_E012_00_DEM (663, 462) min nan max nan
+dem Copernicus_DSM_COG_10_N56_00_E013_00_DEM (663, 659) min nan max nan
+  elev 26.0 .. 188.3 smoothed 27.1 .. 187.2
+  places 40 forest 128 vine 1 water 57 rivers 205 coast 0 rails 24 removed {'reservoir': 0, 'aeroway': 1, 'industrial': 9, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 18 → 8 near + 4 far; cut by year {'late': 0, 'unknown': 3, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 1, 'ruins': 1} [('castle', 'Замок Фрамс Гуннарсторпс Слотт'), ('church', 'Церковь Штенестадс Кирка'), ('church', 'Церковь Норра Фрамс Кирка'), ('church', 'Церковь Ризекатслёза Кирка'), ('church', 'Церковь Когерёдс Кирка'), ('chapel', 'Часовня Билльесхольмс Кирка'), ('station', 'Вокзал Билльесхольм'), ('station', 'Вокзал Бёкетофта'), ('castle', 'Кнутсторп'), ('castle', 'Замок Томарпс Кунгсгорд'), ('church', 'Церковь Экеби Кирка'), ('castle', 'Монастырь Херрефадс')]
+  cover {1: 0.12, 2: 0.013, 3: 0.011, 4: 0.001}
+  palette {'meadow': [22, 45, 40], 'dry': [40, 62, 51], 'soil': [64, 78, 67], 'n': 5152}
+  -> m81r_vram33.json 220 KB, 3977 points, 23 segments, bridges ['Феге о', 'Феге о'] rails 0 coast 0

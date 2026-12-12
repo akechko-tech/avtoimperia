@@ -1,0 +1,20 @@
+==== terrain m81r_fiera47 Сампьонария (Милан), 1947 1947
+  point Piazzale Arduino, Milano -> [45.4773848, 9.1517039] fallback None
+  point Via Bartolomeo Colleoni, Milano -> [45.4814764, 9.1518183] fallback None
+  point Piazzale Damiano Chiesa, Milano -> [45.4843078, 9.156147] fallback None
+  point Via Alcuino, Milano -> [45.4821024, 9.1560306] fallback None
+  point Viale Duilio, Milano -> [45.4803341, 9.1584238] fallback None
+  point Viale Severino Boezio, Milano -> [45.4789875, 9.1600567] fallback None
+  point Via Senofonte, Milano -> [45.4752803, 9.1581599] fallback None
+  point Viale Berengario, Milano -> [45.4758705, 9.1515138] fallback None
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 60530 ways 14470
+  route 241 nodes -> 547 points, 4.38 km
+dem Copernicus_DSM_COG_10_N45_00_E009_00_DEM (701, 945) min 90.56602478027344 max 193.2523651123047
+  elev 121.4 .. 146.2 smoothed 123.2 .. 138.4
+  places 1 forest 30 vine 1 water 24 rivers 25 coast 0 rails 570 removed {'reservoir': 2, 'aeroway': 1, 'industrial': 187, 'motorway': 0, 'rail_after_year': 2}
+  landmarks 318 → 28 near + 6 far; cut by year {'late': 19, 'unknown': 54, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 53, 'ruins': 2} [('cathedral', 'Сан-Витторе-аль-Корпо'), ('cathedral', 'Базилика Святого Амвросия'), ('cathedral', 'Храм Св.Антония Падуанского'), ('cathedral', 'Базилика Сан Симплисиано'), ('cathedral', 'Базилика св. Викентия'), ('castle', 'Замок Сфорцеско'), ('cathedral', 'Базилика Сан-Лоренцо Маджоре'), ('palace', 'Палаццо Литта'), ('palace', 'Дворец Корнагджа'), ('palace', 'Дворец Мапелли'), ('palace', 'Дворец Каньола'), ('palace', 'Дворец Бельджоиосо'), ('palace', 'Дворец Борромео'), ('palace', 'Дворец Кусани')]
+  cover {1: 0.005, 2: 0.09, 3: 0.029, 4: 0.0}
+  palette {'meadow': [74, 76, 68], 'dry': [103, 102, 92], 'soil': [156, 150, 135], 'n': 735}
+  -> m81r_fiera47.json 49 KB, 547 points, 1 segments, bridges [] rails 0 coast 0
