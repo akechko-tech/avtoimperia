@@ -1,35 +1,13 @@
-==== terrain m81r_bremgarten Бремгартен (Берн), 1934–1954 1948
-  point Weyermannshaus, Bern -> [46.9478565, 7.4051195] fallback None
-  point Murtenstrasse, Bern -> [46.9477224, 7.3781045] fallback None
-  point Eymatt, Bern -> [46.9617156, 7.3835331] fallback None
-  point Wohlenstrasse, Bern -> [46.963402, 7.4083289] fallback None
-  point Glasbrunnen, Bern -> [46.9624094, 7.4120039] fallback None
-  point Forsthaus, Bern -> [46.9185186, 7.3109191] fallback None
-  point Halenstrasse, Bern -> [46.9603129, 7.419432] fallback None
-  osm nodes 149425 ways 15713
-  route 2149 nodes -> 4034 points, 32.27 km
-dem Copernicus_DSM_COG_10_N46_00_E007_00_DEM (625, 1347) min nan max nan
-dem Copernicus_DSM_COG_10_N47_00_E007_00_DEM (220, 1347) min nan max nan
-  elev 490.3 .. 649.3 smoothed 490.9 .. 648.6
-  places 60 forest 339 vine 23 water 45 rivers 661 coast 0 rails 369 removed {'reservoir': 179, 'aeroway': 2, 'industrial': 114, 'motorway': 0, 'rail_after_year': 6}
-  landmarks 145 → 28 near + 6 far; cut by year {'late': 10, 'unknown': 14, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 31, 'ruins': 2} [('castle', 'Старый замок Бюмплиц'), ('cathedral', 'Бернский собор'), ('palace', 'Замок Холльиген'), ('castle', 'Замок Бургстеллье Оберванген'), ('wall', 'Малый редут'), ('church', 'Церковь Оберботтиген'), ('church', 'Церковь Бетлеем'), ('church', 'Реформатская часовня'), ('church', 'Церковь Святого Павла'), ('gate', 'Кефигтурм'), ('gate', 'Цитглогге'), ('church', 'Церковь Мира'), ('church', 'Церковь Бюмплиц'), ('ruins', 'Руины Бургстеллье Альт-Бубенберг')]
-  cover {1: 0.211, 2: 0.102, 3: 0.015, 4: 0.001}
-  palette {'meadow': [20, 40, 35], 'dry': [48, 68, 53], 'soil': [98, 102, 89], 'n': 5322}
-  -> m81r_bremgarten.json 187 KB, 4034 points, 42 segments, bridges [] rails 0 coast 0
-==== terrain m81r_rouen57 Руан-Лез-Эссар, 1957–1968 1960
-  point Les Essarts, Grand-Couronne -> [49.3407688, 1.0208764] fallback None
-  point Le Nouveau Monde, Grand-Couronne -> None fallback None
-  point skipped (не найдено) Le Nouveau Monde, Grand-Couronne
-  point D 132, Orival -> [49.3116239, 0.9825639] fallback None
-  point Virage du Paradis, Grand-Couronne -> None fallback None
-  point skipped (не найдено) Virage du Paradis, Grand-Couronne
-  osm nodes 33075 ways 4245
-  route 581 nodes -> 1239 points, 9.91 km
-dem Copernicus_DSM_COG_10_N49_00_E000_00_DEM (765, 570) min nan max nan
-dem Copernicus_DSM_COG_10_N49_00_E001_00_DEM (765, 569) min nan max nan
-  elev 13.6 .. 139.1 smoothed 14.8 .. 136.4
-  places 9 forest 66 vine 3 water 25 rivers 47 coast 0 rails 61 removed {'reservoir': 26, 'aeroway': 2, 'industrial': 17, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 50 → 6 near + 6 far; cut by year {'late': 0, 'unknown': 19, 'former': 1, 'modern': 1, 'strict': 0, 'noname': 5, 'ruins': 1} [('church', 'Церковь св. Антония'), ('church', 'Церковь св. Георгия'), ('castle', ''), ('church', 'Церковь св. Мартина'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Стефана'), ('castle', 'Замок Соканс'), ('castle', 'Замок Тремовий'), ('ruins', 'Замок Робер ле Дьябль'), ('castle', 'Замок Валь-Френёс'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь св. Иоанна')]
-  cover {1: 0.119, 2: 0.043, 3: 0.021, 4: 0.001}
-  palette {'meadow': [26, 50, 45], 'dry': [46, 65, 56], 'soil': [72, 84, 74], 'n': 1633}
-  -> m81r_rouen57.json 81 KB, 1239 points, 14 segments, bridges [] rails 2 coast 0
+==== terrain m81r_cambre46 Буа-де-ла-Камбр (Брюссель), 1946 1946
+  point None -> None fallback [50.8040962, 4.3871402]
+  point None -> None fallback [50.8028153, 4.3894146]
+  point None -> None fallback [50.8079282, 4.380661]
+  osm nodes 53362 ways 5997
+  route 42 nodes -> 202 points, 1.62 km
+dem Copernicus_DSM_COG_10_N50_00_E004_00_DEM (678, 684) min 3.4204647541046143 max 170.17477416992188
+  elev 89.0 .. 100.7 smoothed 90.3 .. 98.6
+  places 4 forest 123 vine 2 water 40 rivers 148 coast 0 rails 155 removed {'reservoir': 1, 'aeroway': 0, 'industrial': 40, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 146 → 28 near + 6 far; cut by year {'late': 15, 'unknown': 36, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 16, 'ruins': 0} [('palace', 'Замок Фужере'), ('palace', 'Замок'), ('church', 'Церковь св. Адрьена'), ('palace', 'Замок Беко'), ('palace', 'Замок Вьола Корнюта'), ('church', 'Церковь Богоматери'), ('monastery', ''), ('palace', 'Замок Зеекрабб'), ('palace', 'Замок Жолимон'), ('palace', 'Замок Фужер'), ('palace', 'Замок Гроезеланберг'), ('church', 'Церковь св. Жоба'), ('church', 'Церковь Святого Андрея'), ('statue', 'Статуя Анри Пирен')]
+  cover {1: 0.225, 2: 0.06, 3: 0.013, 4: 0.001}
+  palette {'meadow': [33, 51, 49], 'dry': [55, 68, 65], 'soil': [86, 95, 91], 'n': 271}
+  -> m81r_cambre46.json 39 KB, 202 points, 1 segments, bridges [] rails 0 coast 0

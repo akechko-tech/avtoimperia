@@ -1,27 +1,13 @@
-==== terrain m81r_aindiab Айн-Диаб (Касабланка), 1957–1958 1958
-  point Boulevard de l'Océan Atlantique, Casablanca -> [33.5848546, -7.6892367] fallback None
-  point Boulevard de la Grande Ceinture, Casablanca -> [33.587163, -7.6806367] fallback None
-  point Route Sidi Abderrahmane, Casablanca -> [33.5723974, -7.7002995] fallback None
-  osm nodes 26663 ways 4934
-  route 295 nodes -> 859 points, 6.87 km
-dem Copernicus_DSM_COG_10_N33_00_W008_00_DEM (711, 859) min -15.987740516662598 max 176.1458282470703
-  elev 5.8 .. 18.8 smoothed 6.1 .. 17.8
-  places 0 forest 9 vine 0 water 16 rivers 1 coast 2 rails 0 removed {'reservoir': 3, 'aeroway': 1, 'industrial': 50, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 24 → 1 near + 1 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 21, 'strict': 0, 'noname': 1, 'ruins': 0} [('palace', 'Дворец Сау قصر آل سعود'), ('lighthouse', 'Маяк Эль-Хэнк')]
-  cover {1: 0.009, 2: 0.0, 3: 0.006, 4: 0.0}
-  palette {'meadow': [86, 91, 73], 'dry': [139, 119, 93], 'soil': [191, 159, 125], 'n': 1149}
-  -> m81r_aindiab.json 52 KB, 859 points, 3 segments, bridges [] rails 0 coast 3
-==== terrain m81r_pau30 По, большой круг 1930 года 1930
-  point Ousse -> [43.2831471, -0.2682274] fallback None
-  point Idron -> [43.2910849, -0.3117531] fallback None
-  point Morlaàs -> [43.3454394, -0.2649452] fallback None
-  point Ousse -> [43.2831471, -0.2682274] fallback None
-  osm nodes 54974 ways 6566
-  route 638 nodes -> 2682 points, 21.46 km
-dem Copernicus_DSM_COG_10_N43_00_W001_00_DEM (877, 1051) min 149.5 max 457.8133239746094
-  elev 208.3 .. 338.5 smoothed 208.9 .. 337.1
-  places 17 forest 283 vine 2 water 26 rivers 207 coast 0 rails 100 removed {'reservoir': 24, 'aeroway': 3, 'industrial': 36, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 45 → 16 near + 6 far; cut by year {'late': 2, 'unknown': 15, 'former': 0, 'modern': 2, 'strict': 0, 'noname': 0, 'ruins': 0} [('castle', 'Замок Идрон'), ('castle', 'Замок Сарраба'), ('church', 'Церковь св. Веры'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Лаврентия'), ('church', 'Церковь св. Андрея'), ('church', ''), ('church', 'Церковь Успения Девы'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь св. Дионисия'), ('church', 'Церковь св. Иоанна Крестителя'), ('church', 'Церковь св. Иоанна Крестителя'), ('church', 'Церковь св. Бернадеты'), ('church', 'Евангелическая церковь Либр де По')]
-  cover {1: 0.184, 2: 0.035, 3: 0.024, 4: 0.0}
-  palette {'meadow': [29, 48, 38], 'dry': [58, 71, 57], 'soil': [103, 108, 91], 'n': 3575}
-  -> m81r_pau30.json 148 KB, 2682 points, 55 segments, bridges ['Усс', 'Усс', 'Усс де Буа', 'Люи де Беарн'] rails 3 coast 0
+==== terrain m81r_boavista Боавишта (Порту), 1958–1960 1958
+  point None -> None fallback [41.1696763, -8.6871558]
+  point None -> None fallback [41.1648, -8.664]
+  point None -> None fallback [41.176554, -8.6618918]
+  osm nodes 76472 ways 12999
+  route 635 nodes -> 1060 points, 8.48 km
+dem Copernicus_DSM_COG_10_N41_00_W009_00_DEM (701, 964) min -0.35954001545906067 max 250.91616821289062
+  elev 5.8 .. 72.6 smoothed 7.3 .. 71.9
+  places 4 forest 57 vine 7 water 43 rivers 67 coast 22 rails 25 removed {'reservoir': 10, 'aeroway': 5, 'industrial': 121, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 242 → 28 near + 6 far; cut by year {'late': 19, 'unknown': 43, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 12, 'ruins': 1} [('castle', 'Форт св. Франциска'), ('palace', 'Дворец Вила Этелвина'), ('palace', 'Дворец Паласет Грамаксо Д Оливеира'), ('palace', 'Дворец Паласет Висконд Д Тревес'), ('palace', 'Дом Оливеира Мейа'), ('palace', 'Дом Маргарида Роса Переира Мачадо'), ('palace', 'Дворец Антиго Экстернато Мариста'), ('palace', 'Дом Висконденсса Д Сантиаго Д Лобо'), ('palace', 'Дом св. Салвадора'), ('palace', 'Дом Андресен'), ('palace', 'Дом Примо Мадеира'), ('palace', 'Дворец Морадиа Хенрикве Андресен'), ('palace', 'Дворец Морадиа Алвес Соарес'), ('lighthouse', 'Маяк')]
+  cover {1: 0.019, 2: 0.225, 3: 0.014, 4: 0.0}
+  palette {'meadow': [64, 70, 53], 'dry': [120, 108, 85], 'soil': [159, 143, 118], 'n': 1404}
+  -> m81r_boavista.json 66 KB, 1060 points, 5 segments, bridges ['Рибеира д Алдоар', 'Рибеира д Алдоар'] rails 0 coast 0
