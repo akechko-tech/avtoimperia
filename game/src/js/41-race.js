@@ -365,12 +365,12 @@ function placeScenery(trk,rnd){
       let hit=false;for(const [a,c] of [[1,1],[1,-1],[-1,1],[-1,-1],[0,1],[0,0.5],[0,0],[0,-0.5]]){const x=cx+tt[0]*1.6*a+nn[0]*hv*c,z=cz+tt[1]*1.6*a+nn[1]*hv*c;if(typeof branchNear==='function'&&branchNear(trk,x,z,W/2+0.8,i,24)){hit=true;break;}}
       if(hit)continue;addCollider(trk,cx,cz,o.r,'rock',i,o);break;}});});});
   // старт, финиш, трибуны, боксы
-  const fi=trk.finishIdx;spr[fi].push({t:'banner',off:0,v:0,k:'s'});[1,-1].forEach(sd=>{const p=pts[fi],nn=N[fi],o=W/2+1.4+(sd>0&&cfg.pits&&cfg.closed?PITL.w+0.4:0);addCollider(trk,p[0]+nn[0]*sd*o,p[2]+nn[1]*sd*o,0.2,'post',fi);});
+  const fi=trk.finishIdx;spr[fi].push({t:'banner',off:0,v:0,k:'s'});[1,-1].forEach(sd=>{const p=pts[fi],nn=N[fi],o=W/2+1.4+(sd===(typeof pitSd81==='function'?pitSd81(trk):1)&&cfg.pits&&cfg.closed?PITL.w+0.4:0);addCollider(trk,p[0]+nn[0]*sd*o,p[2]+nn[1]*sd*o,0.2,'post',fi);});
   if(!cfg.closed){const si=Math.min(n-1,trk.startIdx+1);[1,-1].forEach(sd=>{const p=pts[si],nn=N[si];addCollider(trk,p[0]+nn[0]*sd*(W/2+1.4),p[2]+nn[1]*sd*(W/2+1.4),0.2,'post',si);});}
   // 0.26: трибуны, зрители у финиша и боксы — твёрдые (раньше сквозь них проезжали); на чужой участок трассы не ставим
   const solidPut=(i,t,off,v,kind)=>{const o=solidAt(trk,t,i,off);if(o&&!solidClear(trk,o))return;spr[i].push({t,off,v,k:kind});if(o)addCollider(trk,o.x,o.z,o.r,t,i,o);};
-  if(cfg.closed||cfg.crowd>0.3){[-9,-4,1].forEach(k=>solidPut(((fi+k)%n+n)%n,'stand',-(W/2+9),0,'s'));for(let k=-8;k<=4;k+=2)solidPut(((fi+k)%n+n)%n,'crowd',(cfg.pits&&cfg.closed?-1:1)*(W/2+3.5),Math.abs(k)%4,'p');}/* 0.80: на кольце с боксами слева — пит-лейн, зрители у линии — перед трибунами */
-  if(cfg.pits)solidPut((n-18)%n,'pits',W/2+8,0,'s');
+  if(cfg.closed||cfg.crowd>0.3){const psd=cfg.pits&&cfg.closed&&typeof pitSd81==='function'?pitSd81(trk):1;[-9,-4,1].forEach(k=>solidPut(((fi+k)%n+n)%n,'stand',-psd*(W/2+9),0,'s'));for(let k=-8;k<=4;k+=2)solidPut(((fi+k)%n+n)%n,'crowd',(cfg.pits&&cfg.closed?-psd:1)*(W/2+3.5),Math.abs(k)%4,'p');}/* 0.80: на кольце с боксами слева — пит-лейн, зрители у линии — перед трибунами */
+  if(cfg.pits){const psd=cfg.closed&&typeof pitSd81==='function'?pitSd81(trk):1;const ib=Math.round(PITL.sBox/trk.step);(cfg.closed?[-5,0,5]:[0]).forEach(k=>solidPut(((ib+k)%n+n)%n,'pits',psd*(W/2+8),0,'s'));}   // 0.81 · трассы, 81.Т14: ряд из трёх зданий боксов — у середины пит-лейна, с его стороны
   // приметы места: большие — вдали, без столкновений; ворота поперёк дороги — колонны твёрдые
   LMs.forEach(q=>{if(q.t==='rlm'){spr[q.i].push({t:'rlm',k:'R',lm:q.lm,off:q.off,v:0,wx:q.x,wz:q.z,rot:q.rot,far:q.far});
       // здание у дороги твёрдое (по меньшей стороне, не заходя на полотно)
