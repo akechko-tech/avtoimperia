@@ -1,0 +1,35 @@
+name: Слова песен
+# Распознавание слов 25 песен, ждущих решения автора (Р1), — для проверки смысла текста.
+# Работает только в ветке lyrics80; итог коммитится в tools/media/lyrics80/out той же ветки.
+on:
+  push:
+    branches: [lyrics80]
+    paths: ['tools/media/lyrics80/**', '.github/workflows/lyrics80.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lyrics80
+  cancel-in-progress: false
+jobs:
+  lyrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Программы
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 -m pip install --quiet --user --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu || python3 -m pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install --quiet --user --break-system-packages openai-whisper || python3 -m pip install --quiet openai-whisper
+      - name: Распознать
+        run: python3 tools/media/lyrics80/run.py
+      - name: Сохранить в ветку lyrics80
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tools/media/lyrics80/out
+          git commit -m "Слова песен: распознавание" || echo "без изменений"
+          git push origin HEAD:lyrics80
