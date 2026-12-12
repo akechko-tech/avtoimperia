@@ -1109,7 +1109,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
       AU.el.paused=true;AU.synth=null;T=auNowList();CK(!/одновременно/.test(T[0])&&!T.some(x=>/^музыка, запись/.test(x)),'запись на паузе в список не попадает');
       const txt=auNowText();CK(/Сейчас звучит:/.test(txt)&&/Последние звуковые события:/.test(txt)&&/событие 59/.test(txt)&&txt.split('\\n').length>=6,'текст для отправки: что звучит и последние события');
     }finally{AU.el=a0;AU.synth=s0;AU.cue=c0;AU.nowPlaying=n0;VOICE.el=v0;Object.assign(CUE,cu);}}
-  /* 0.80 (пункт ТЗ 8.16, М9): служебное («Что сейчас звучит») — только в пробе (isTrial); в обычной игре блока нет */const trial0=isTrial;isTrial=()=>true;const auH=auNowHTML();isTrial=()=>false;const auN=auNowHTML();isTrial=trial0;CK(auN===''&&/id="auNow"/.test(auH)&&/data-act="auNowCopy"/.test(auH)&&/Что сейчас звучит/.test(auH),'в настройках — блок «Что сейчас звучит» с кнопкой «Скопировать»');
+  /* 0.80 (пункт ТЗ 8.16, М9): служебное («Что сейчас звучит») — только в пробе (isTrial); в обычной игре блока нет */const trial0=isTrial;isTrial=()=>true;const auH=auNowHTML();isTrial=()=>false;const auN=auNowHTML();isTrial=trial0;CK(!/id="auNow"/.test(auN)&&!/auNowCopy/.test(auN)/* 0.80, блок 11: фонотека и «Сейчас звучит» (М6) видны всем, служебный список — только в пробе */&&/id="auNow"/.test(auH)&&/data-act="auNowCopy"/.test(auH)&&/Что сейчас звучит/.test(auH),'в настройках — блок «Что сейчас звучит» с кнопкой «Скопировать»');
   MUS_HIST=[];localStorage.removeItem('avt-mushist');AU_LOG.length=0;
   // фонотека: исправленная подпись
   CK(typeof MUS_TO==='object'&&MUS_TO.tsar_hymn===1917&&MUS_TO.worker_marseillaise===1918,'гимны 1917 года звучат только в своё время');
