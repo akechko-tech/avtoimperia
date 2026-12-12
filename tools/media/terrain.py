@@ -859,6 +859,11 @@ def preview(out_dir, rid, X, Z, S, Hn, near, bridges, xs, places, rivers, TY, ro
 
 def run(log=print):
     global LOG; LOG = log
+    # 0.81 · трассы, 81.Т14: «terrain_pits81.txt» — только выгрузка боксов и пит-лейнов OSM у готовых мест (рельеф не строится)
+    fp = os.path.join(TOOLS, 'terrain_pits81.txt')
+    if os.path.exists(fp):
+        ids = [l.strip() for l in open(fp, encoding='utf-8') if l.strip() and not l.startswith('#')]
+        if ids: return pits81(ids, log)
     cfg = json.load(open(os.path.join(TOOLS, 'terrain_races.json'), encoding='utf-8'))
     out_dir = os.environ.get('TERRAIN_OUT') or os.path.join(MEDIA, 'terrain'); only = os.environ.get('TERRAIN_ONLY', '')
     fo = os.path.join(TOOLS, 'terrain_only.txt')
@@ -873,6 +878,40 @@ def run(log=print):
         except Exception as e:
             import traceback; LOG('terrain fail', R['id'], repr(e)); LOG(traceback.format_exc()[-1500:])
         time.sleep(3)
+
+def pits81(ids, log):
+    """Боксы и пит-лейны OSM рядом с готовым местом: пит-лейн (service=pit_lane, raceway=pitlane, имя с Pit/Box/Stand),
+    здания боксов и трибуны. Пишет <id>.pits81.json: ломаные в широте/долготе и в координатах карты (x — восток, z — север)."""
+    out_dir = os.environ.get('TERRAIN_OUT') or os.path.join(MEDIA, 'terrain')
+    shard = os.environ.get('TERRAIN_SHARD', ''); k_, n_ = (int(shard.split('/')[0]), int(shard.split('/')[1])) if shard else (0, 1)
+    os.makedirs(out_dir, exist_ok=True)
+    for idx, rid in enumerate(sorted(ids)):
+        if idx % n_ != k_: continue
+        try:
+            f = os.path.join(MEDIA, 'terrain', rid + '.json')
+            if not os.path.exists(f): log('pits81: нет места', rid); continue
+            D = json.load(open(f, encoding='utf-8')); lat0, lon0 = D['ll0']; pr = Proj(lat0, lon0)
+            xs = [p[0] / 10 for p in D['pts']]; zs = [p[1] / 10 for p in D['pts']]   # pts — дециметры: x, z, высота
+            m = 400
+            la0, lo0 = pr.ll(min(xs) - m, min(zs) - m); la1, lo1 = pr.ll(max(xs) + m, max(zs) + m)
+            bb = '(%.6f,%.6f,%.6f,%.6f)' % (min(la0, la1), min(lo0, lo1), max(la0, la1), max(lo0, lo1))
+            rx = '[Pp]it|[Bb]ox|[Ss]tand|[Tt]ribun|[Pp]addock|[Gg]arage|[Ss]tands|Boxen|Pitstraat'
+            q = ('[out:json][timeout:180];(' + 'way["service"="pit_lane"]%s;way["raceway"~"pit"]%s;way["highway"]["name"~"%s"]%s;'
+                 'way["building"]["name"~"%s"]%s;way["building"~"grandstand|pit"]%s;way["leisure"="stadium"]["name"~"%s"]%s;way["man_made"~"grandstand"]%s;'
+                 ');out geom tags;') % (bb, bb, rx, bb, rx, bb, bb, rx, bb, bb)
+            J = overpass(q); W = []
+            for e in J.get('elements', []):
+                g = e.get('geometry') or []
+                if len(g) < 2: continue
+                W.append({'id': e.get('id'), 'tags': {k: v for k, v in (e.get('tags') or {}).items() if k in ('name', 'highway', 'service', 'raceway', 'building', 'man_made', 'leisure', 'ref', 'oneway', 'start_date')},
+                          'll': [[round(p['lat'], 6), round(p['lon'], 6)] for p in g],
+                          'xz': [[round(v, 1) for v in pr.xy(p['lat'], p['lon'])] for p in g]})
+            json.dump({'id': rid, 'll0': D['ll0'], 'n': len(W), 'ways': W, 'src': '© OpenStreetMap contributors (ODbL), Overpass API', 'at': time.strftime('%Y-%m-%d')},
+                      open(os.path.join(out_dir, rid + '.pits81.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            log('pits81', rid, len(W), 'ways')
+        except Exception as e:
+            import traceback; log('pits81 fail', rid, repr(e)); log(traceback.format_exc()[-800:])
+        time.sleep(2)
 
 if __name__ == '__main__':
     run()
