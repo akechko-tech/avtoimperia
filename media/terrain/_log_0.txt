@@ -1,122 +1,13 @@
-==== terrain m81c_baires Буэнос-Айрес, автодром (нынешний круг) 1960
-  point None -> None fallback [-34.694048, -58.461256]
-  point None -> None fallback [-34.691993, -58.45958]
-  point None -> None fallback [-34.691493, -58.45911]
-  point None -> None fallback [-34.691417, -58.458942]
-  point None -> None fallback [-34.691444, -58.458715]
-  point None -> None fallback [-34.691577, -58.458511]
-  point None -> None fallback [-34.691768, -58.458365]
-  point None -> None fallback [-34.691929, -58.458326]
-  point None -> None fallback [-34.692801, -58.458324]
-  point None -> None fallback [-34.692981, -58.45838]
-  point None -> None fallback [-34.693196, -58.458557]
-  point None -> None fallback [-34.694447, -58.459997]
-  point None -> None fallback [-34.694586, -58.460053]
-  point None -> None fallback [-34.694686, -58.460071]
-  point None -> None fallback [-34.694795, -58.460033]
-  point None -> None fallback [-34.694894, -58.459956]
-  point None -> None fallback [-34.694981, -58.45978]
-  point None -> None fallback [-34.695005, -58.459641]
-  point None -> None fallback [-34.694986, -58.459484]
-  point None -> None fallback [-34.694181, -58.457604]
-  point None -> None fallback [-34.694041, -58.457476]
-  point None -> None fallback [-34.693931, -58.457417]
-  point None -> None fallback [-34.693731, -58.457371]
-  point None -> None fallback [-34.693504, -58.457404]
-  point None -> None fallback [-34.693229, -58.457562]
-  point None -> None fallback [-34.693056, -58.457614]
-  point None -> None fallback [-34.69291, -58.457637]
-  point None -> None fallback [-34.69217, -58.457545]
-  point None -> None fallback [-34.691963, -58.45745]
-  point None -> None fallback [-34.691763, -58.457223]
-  point None -> None fallback [-34.691674, -58.456934]
-  point None -> None fallback [-34.691677, -58.456631]
-  point None -> None fallback [-34.691771, -58.456365]
-  point None -> None fallback [-34.691933, -58.456148]
-  point None -> None fallback [-34.692198, -58.456023]
-  point None -> None fallback [-34.69235, -58.456033]
-  point None -> None fallback [-34.696243, -58.456552]
-  point None -> None fallback [-34.696503, -58.456671]
-  point None -> None fallback [-34.696766, -58.456861]
-  point None -> None fallback [-34.696955, -58.457065]
-  point None -> None fallback [-34.69714, -58.457351]
-  point None -> None fallback [-34.697305, -58.457765]
-  point None -> None fallback [-34.697556, -58.45988]
-  point None -> None fallback [-34.69752, -58.460102]
-  point None -> None fallback [-34.697451, -58.460214]
-  point None -> None fallback [-34.69731, -58.460293]
-  point None -> None fallback [-34.69714, -58.460254]
-  point None -> None fallback [-34.697026, -58.46015]
-  point None -> None fallback [-34.696972, -58.459981]
-  point None -> None fallback [-34.696894, -58.459221]
-  point None -> None fallback [-34.696829, -58.459083]
-  point None -> None fallback [-34.696678, -58.458906]
-  point None -> None fallback [-34.696599, -58.458761]
-  point None -> None fallback [-34.696575, -58.458564]
-  point None -> None fallback [-34.69654, -58.458038]
-  point None -> None fallback [-34.696459, -58.457848]
-  point None -> None fallback [-34.696321, -58.457719]
-  point None -> None fallback [-34.696167, -58.457644]
-  point None -> None fallback [-34.695441, -58.457591]
-  point None -> None fallback [-34.695289, -58.45764]
-  point None -> None fallback [-34.695178, -58.457742]
-  point None -> None fallback [-34.695105, -58.457871]
-  point None -> None fallback [-34.695078, -58.458038]
-  point None -> None fallback [-34.695078, -58.458212]
-  point None -> None fallback [-34.696425, -58.461299]
-  point None -> None fallback [-34.696533, -58.461391]
-  point None -> None fallback [-34.696649, -58.461411]
-  point None -> None fallback [-34.696744, -58.461345]
-  point None -> None fallback [-34.696847, -58.461217]
-  point None -> None fallback [-34.696952, -58.461023]
-  point None -> None fallback [-34.697057, -58.46096]
-  point None -> None fallback [-34.697213, -58.461039]
-  point None -> None fallback [-34.697572, -58.46142]
-  point None -> None fallback [-34.697702, -58.461591]
-  point None -> None fallback [-34.697779, -58.461851]
-  point None -> None fallback [-34.698125, -58.464954]
-  point None -> None fallback [-34.698109, -58.465115]
-  point None -> None fallback [-34.69799, -58.46523]
-  point None -> None fallback [-34.697817, -58.465266]
-  point None -> None fallback [-34.697667, -58.4652]
-  point None -> None fallback [-34.697568, -58.465074]
-  point None -> None fallback [-34.697434, -58.464799]
-  point None -> None fallback [-34.697429, -58.464655]
-  point None -> None fallback [-34.697521, -58.464505]
-  point None -> None fallback [-34.697536, -58.464385]
-  point None -> None fallback [-34.697498, -58.464221]
-  point None -> None fallback [-34.697409, -58.464063]
-  point None -> None fallback [-34.697241, -58.463871]
-  point None -> None fallback [-34.696676, -58.463368]
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Time-out'>
-terrain fail m81c_baires <HTTPError 504: 'Gateway Time-out'>
-t('motorway') else
-    ...<7 lines>...
-        'way["natural"="tree_row"](%s);way["aeroway"](%s);' % (bb, bb) +
-        ');out body;>;out skel qt;')
-  File "/home/runner/work/avtoimperia/avtoimperia/tools/media/terrain.py", line 52, in overpass
-    raise last
-  File "/home/runner/work/avtoimperia/avtoimperia/tools/media/terrain.py", line 48, in overpass
-    raw = http(base, data=urllib.parse.urlencode({'data': q}).encode(), timeout=300, tries=3)
-  File "/home/runner/work/avtoimperia/avtoimperia/tools/media/terrain.py", line 26, in http
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
-    return opener.open(url, data, timeout)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
-    response = meth(req, response)
-  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
-    response = self.parent.error(
-        'http', request, response, code, msg, hdrs)
-  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
-    return self._call_chain(*args)
-           ~~~~~~~~~~~~~~~~^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
-    result = func(*args)
-  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 504: Gateway Time-out
-
+==== terrain m81c_aintree Эйнтри 1960
+  point None -> None fallback [53.47694, -2.94056]
+  osm nodes 34518 ways 4364
+  raceway walk 306 points, 2.45 km closed
+dem Copernicus_DSM_COG_10_N53_00_W004_00_DEM (670, 234) min nan max nan
+dem Copernicus_DSM_COG_10_N53_00_W003_00_DEM (670, 537) min nan max nan
+  elev 13.5 .. 22.7 smoothed 14.4 .. 21.8
+  places 2 forest 125 vine 0 water 16 rivers 55 coast 0 rails 116 removed {'reservoir': 3, 'aeroway': 2, 'industrial': 53, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 50 → 28 near + 4 far; cut by year {'late': 1, 'unknown': 7, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 3, 'ruins': 0} [('church', 'Церковь св. Эгидия'), ('church', 'Церковь Эммануила'), ('church', 'Церковь св. Павла'), ('church', 'Церковь Девы'), ('church', 'Церковь св. Иоанна Евангелиста'), ('church', 'Церковь св. Фомы'), ('church', 'Церковь св. Освальда'), ('church', 'Церковь св. Натанаела'), ('church', 'Церковь св. Иоанна и Иакова'), ('church', 'Католическая церковь св. Филомены'), ('church', 'Церковь Холи Нейм'), ('church', 'Методистская церковь Фазакерли'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Чада')]
+  cover {1: 0.062, 2: 0.02, 3: 0.035, 4: 0.0}
+  palette {'meadow': [40, 67, 51], 'dry': [54, 78, 60], 'soil': [72, 86, 76], 'n': 408}
+  osm81 dump 1 ways
+  -> m81c_aintree.json 48 KB, 306 points, 1 segments, bridges [] rails 0 coast 0
