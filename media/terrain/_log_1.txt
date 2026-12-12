@@ -1,17 +1,14 @@
-==== terrain m81r_bremgarten Бремгартен (Берн), 1934–1954 1948
-  point Weyermannshaus, Bern -> [46.9478565, 7.4051195] fallback [46.9478565, 7.4051195]
-  point None -> None fallback [46.9477224, 7.3781045]
-  point None -> None fallback [46.9617156, 7.3835331]
-  point None -> None fallback [46.963402, 7.4083289]
-  point None -> None fallback [46.9624094, 7.4120039]
-  point None -> None fallback [46.9603129, 7.419432]
-  osm nodes 103843 ways 11839
-  route 724 nodes -> 1391 points, 11.13 km
-dem Copernicus_DSM_COG_10_N46_00_E007_00_DEM (534, 1103) min nan max nan
-dem Copernicus_DSM_COG_10_N47_00_E007_00_DEM (220, 1103) min nan max nan
-  elev 490.3 .. 566.9 smoothed 490.9 .. 564.4
-  places 20 forest 248 vine 16 water 32 rivers 400 coast 0 rails 325 removed {'reservoir': 163, 'aeroway': 2, 'industrial': 96, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 126 → 28 near + 6 far; cut by year {'late': 9, 'unknown': 10, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 24, 'ruins': 2} [('castle', 'Старый замок Бюмплиц'), ('cathedral', 'Бернский собор'), ('palace', 'Замок Холльиген'), ('wall', 'Малый редут'), ('church', 'Церковь Бетлеем'), ('church', 'Реформатская часовня'), ('church', 'Церковь Святого Павла'), ('gate', 'Кефигтурм'), ('gate', 'Цитглогге'), ('church', 'Церковь Мира'), ('church', 'Церковь Бюмплиц'), ('church', 'Церковь Святого Антония'), ('wall', 'Стена Хальдесперрмур'), ('church', 'Церковь Святого Духа')]
-  cover {1: 0.197, 2: 0.099, 3: 0.028, 4: 0.002}
-  palette {'meadow': [19, 38, 34], 'dry': [58, 69, 59], 'soil': [107, 109, 96], 'n': 1830}
-  -> m81r_bremgarten.json 87 KB, 1391 points, 20 segments, bridges [] rails 0 coast 0
+==== terrain m81r_boavista Боавишта (Порту), 1958–1960 1958
+  point None -> None fallback [41.1696763, -8.6871558]
+  point None -> None fallback [41.1648, -8.664]
+  point None -> None fallback [41.176554, -8.6618918]
+  osm nodes 76472 ways 12999
+  route 635 nodes -> 1060 points, 8.48 km
+dem Copernicus_DSM_COG_10_N41_00_W009_00_DEM (701, 964) min -0.35954001545906067 max 250.91616821289062
+  elev 5.8 .. 72.6 smoothed 7.3 .. 71.9
+  places 4 forest 57 vine 7 water 43 rivers 67 coast 22 rails 25 removed {'reservoir': 10, 'aeroway': 5, 'industrial': 121, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 242 → 28 near + 6 far; cut by year {'late': 19, 'unknown': 43, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 12, 'ruins': 1} [('castle', 'Форт св. Франциска'), ('palace', 'Дворец Вила Этелвина'), ('palace', 'Дворец Паласет Грамаксо Д Оливеира'), ('palace', 'Дворец Паласет Висконд Д Тревес'), ('palace', 'Дом Оливеира Мейа'), ('palace', 'Дом Маргарида Роса Переира Мачадо'), ('palace', 'Дворец Антиго Экстернато Мариста'), ('palace', 'Дом Висконденсса Д Сантиаго Д Лобо'), ('palace', 'Дом св. Салвадора'), ('palace', 'Дом Андресен'), ('palace', 'Дом Примо Мадеира'), ('palace', 'Дворец Морадиа Хенрикве Андресен'), ('palace', 'Дворец Морадиа Алвес Соарес'), ('lighthouse', 'Маяк')]
+  cover {1: 0.019, 2: 0.225, 3: 0.014, 4: 0.0}
+  palette {'meadow': [64, 70, 53], 'dry': [120, 108, 85], 'soil': [159, 143, 118], 'n': 1404}
+  osm81 dump 10236 ways
+  -> m81r_boavista.json 2544 KB, 1060 points, 5 segments, bridges ['Рибеира д Алдоар', 'Рибеира д Алдоар'] rails 0 coast 0

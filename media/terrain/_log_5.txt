@@ -1,0 +1,17 @@
+==== terrain m81r_livorno37 Монтенеро (Ливорно), 1937 1937
+  point Rotonda d'Ardenza, Livorno -> [43.5135966, 10.3180122] fallback None
+  point Via del Pastore, Livorno -> [43.5155023, 10.3241819] fallback None
+  point Via del Littorale, Livorno -> [43.4866987, 10.3308229] fallback None
+  point Piazza Bartolomei, Livorno -> [43.4977391, 10.3253691] fallback None
+  point Via Duca Cosimo, Livorno -> [43.4957832, 10.3242651] fallback None
+  point Piazza del Castello, Livorno -> [43.497884, 10.3233123] fallback None
+  osm nodes 67035 ways 6066
+  route 349 nodes -> 981 points, 7.85 km
+dem Copernicus_DSM_COG_10_N43_00_E010_00_DEM (758, 928) min -7.329555034637451 max 460.6113586425781
+  elev 2.0 .. 24.7 smoothed 2.5 .. 23.2
+  places 3 forest 188 vine 191 water 24 rivers 145 coast 57 rails 50 removed {'reservoir': 13, 'aeroway': 1, 'industrial': 38, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 146 → 28 near + 6 far; cut by year {'late': 12, 'unknown': 48, 'former': 0, 'modern': 1, 'strict': 0, 'noname': 26, 'ruins': 2} [('castle', ''), ('church', 'Церковь Делль Аппариционе'), ('church', 'Часовня св. Тересы'), ('church', 'Церковь св. Симоне'), ('church', 'Церковь св. Луции'), ('church', 'Церковь Ностра Синьора ди Лоурдес'), ('church', 'Церковь'), ('church', 'Часовня св. Эдоардо'), ('church', 'Приходская церковь св. Йакопо'), ('station', 'Вокзал Антиньано'), ('manor', 'Замок Боккале'), ('church', 'Церковь Сетте Санти'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь св. Иоанна')]
+  cover {1: 0.199, 2: 0.004, 3: 0.003, 4: 0.042}
+  palette {'meadow': [51, 60, 50], 'dry': [99, 90, 74], 'soil': [141, 123, 103], 'n': 1132}
+  osm81 dump 3754 ways
+  -> m81r_livorno37.json 1079 KB, 981 points, 16 segments, bridges ['Рио Арденца', 'Фоссо делла Бандителла', 'Фоссо делла Бандителла', 'Рио Арденца'] rails 0 coast 6

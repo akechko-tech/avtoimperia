@@ -1,13 +1,14 @@
-==== terrain m81r_boavista Боавишта (Порту), 1958–1960 1958
-  point None -> None fallback [41.1696763, -8.6871558]
-  point None -> None fallback [41.1648, -8.664]
-  point None -> None fallback [41.176554, -8.6618918]
-  osm nodes 76472 ways 12999
-  route 635 nodes -> 1060 points, 8.48 km
-dem Copernicus_DSM_COG_10_N41_00_W009_00_DEM (701, 964) min -0.35954001545906067 max 250.91616821289062
-  elev 5.8 .. 72.6 smoothed 7.3 .. 71.9
-  places 4 forest 57 vine 7 water 43 rivers 67 coast 22 rails 25 removed {'reservoir': 10, 'aeroway': 5, 'industrial': 121, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 242 → 28 near + 6 far; cut by year {'late': 19, 'unknown': 43, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 12, 'ruins': 1} [('castle', 'Форт св. Франциска'), ('palace', 'Дворец Вила Этелвина'), ('palace', 'Дворец Паласет Грамаксо Д Оливеира'), ('palace', 'Дворец Паласет Висконд Д Тревес'), ('palace', 'Дом Оливеира Мейа'), ('palace', 'Дом Маргарида Роса Переира Мачадо'), ('palace', 'Дворец Антиго Экстернато Мариста'), ('palace', 'Дом Висконденсса Д Сантиаго Д Лобо'), ('palace', 'Дом св. Салвадора'), ('palace', 'Дом Андресен'), ('palace', 'Дом Примо Мадеира'), ('palace', 'Дворец Морадиа Хенрикве Андресен'), ('palace', 'Дворец Морадиа Алвес Соарес'), ('lighthouse', 'Маяк')]
-  cover {1: 0.019, 2: 0.225, 3: 0.014, 4: 0.0}
-  palette {'meadow': [64, 70, 53], 'dry': [120, 108, 85], 'soil': [159, 143, 118], 'n': 1404}
-  -> m81r_boavista.json 66 KB, 1060 points, 5 segments, bridges ['Рибеира д Алдоар', 'Рибеира д Алдоар'] rails 0 coast 0
+==== terrain m81r_aindiab Айн-Диаб (Касабланка), 1957–1958 1958
+  point Boulevard de l'Océan Atlantique, Casablanca -> [33.5897305, -7.6799777] fallback None
+  point Boulevard de la Grande Ceinture, Casablanca -> [33.5829689, -7.6767262] fallback None
+  point Route Sidi Abderrahmane, Casablanca -> [33.5758649, -7.7018057] fallback None
+  osm nodes 27196 ways 4946
+  route 293 nodes -> 971 points, 7.77 km
+dem Copernicus_DSM_COG_10_N33_00_W008_00_DEM (705, 873) min -15.987740516662598 max 172.63902282714844
+  elev 5.8 .. 43.6 smoothed 6.1 .. 42.0
+  places 0 forest 9 vine 0 water 16 rivers 1 coast 2 rails 0 removed {'reservoir': 3, 'aeroway': 0, 'industrial': 64, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 27 → 1 near + 1 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 23, 'strict': 0, 'noname': 1, 'ruins': 0} [('palace', 'Дворец Сау قصر آل سعود'), ('lighthouse', 'Маяк Эль-Хэнк')]
+  cover {1: 0.009, 2: 0.0, 3: 0.005, 4: 0.0}
+  palette {'meadow': [87, 92, 74], 'dry': [134, 118, 93], 'soil': [183, 154, 122], 'n': 1296}
+  osm81 dump 4608 ways
+  -> m81r_aindiab.json 1399 KB, 971 points, 5 segments, bridges [] rails 0 coast 4

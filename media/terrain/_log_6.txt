@@ -1,0 +1,17 @@
+==== terrain m81r_pau30 По, большой круг 1930 года 1930
+  point Ousse -> [43.2831471, -0.2682274] fallback None
+  point Idron -> [43.2910849, -0.3117531] fallback None
+  point Morlaàs -> [43.3454394, -0.2649452] fallback None
+  point Ousse -> [43.2831471, -0.2682274] fallback None
+  osm nodes 54974 ways 6566
+  route 638 nodes -> 2682 points, 21.46 km
+dem Copernicus_DSM_COG_10_N43_00_W001_00_DEM (877, 1051) min 149.5 max 457.8133239746094
+  elev 208.3 .. 338.5 smoothed 208.9 .. 337.1
+  places 17 forest 283 vine 2 water 26 rivers 207 coast 0 rails 100 removed {'reservoir': 24, 'aeroway': 3, 'industrial': 36, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 45 → 16 near + 6 far; cut by year {'late': 2, 'unknown': 15, 'former': 0, 'modern': 2, 'strict': 0, 'noname': 0, 'ruins': 0} [('castle', 'Замок Идрон'), ('castle', 'Замок Сарраба'), ('church', 'Церковь св. Веры'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Лаврентия'), ('church', 'Церковь св. Андрея'), ('church', ''), ('church', 'Церковь Успения Девы'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь св. Дионисия'), ('church', 'Церковь св. Иоанна Крестителя'), ('church', 'Церковь св. Иоанна Крестителя'), ('church', 'Церковь св. Бернадеты'), ('church', 'Евангелическая церковь Либр де По')]
+  cover {1: 0.184, 2: 0.035, 3: 0.024, 4: 0.0}
+  palette {'meadow': [29, 48, 38], 'dry': [58, 71, 57], 'soil': [103, 108, 91], 'n': 3575}
+  osm81 dump 5097 ways
+  -> m81r_pau30.json 1525 KB, 2682 points, 55 segments, bridges ['Усс', 'Усс', 'Усс де Буа', 'Люи де Беарн'] rails 3 coast 0

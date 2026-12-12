@@ -1,13 +1,18 @@
-==== terrain m81r_cambre46 Буа-де-ла-Камбр (Брюссель), 1946 1946
-  point None -> None fallback [50.8040962, 4.3871402]
-  point None -> None fallback [50.8028153, 4.3894146]
-  point None -> None fallback [50.8079282, 4.380661]
-  osm nodes 53362 ways 5997
-  route 42 nodes -> 202 points, 1.62 km
-dem Copernicus_DSM_COG_10_N50_00_E004_00_DEM (678, 684) min 3.4204647541046143 max 170.17477416992188
-  elev 89.0 .. 100.7 smoothed 90.3 .. 98.6
-  places 4 forest 123 vine 2 water 40 rivers 148 coast 0 rails 155 removed {'reservoir': 1, 'aeroway': 0, 'industrial': 40, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 146 → 28 near + 6 far; cut by year {'late': 15, 'unknown': 36, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 16, 'ruins': 0} [('palace', 'Замок Фужере'), ('palace', 'Замок'), ('church', 'Церковь св. Адрьена'), ('palace', 'Замок Беко'), ('palace', 'Замок Вьола Корнюта'), ('church', 'Церковь Богоматери'), ('monastery', ''), ('palace', 'Замок Зеекрабб'), ('palace', 'Замок Жолимон'), ('palace', 'Замок Фужер'), ('palace', 'Замок Гроезеланберг'), ('church', 'Церковь св. Жоба'), ('church', 'Церковь Святого Андрея'), ('statue', 'Статуя Анри Пирен')]
-  cover {1: 0.225, 2: 0.06, 3: 0.013, 4: 0.001}
-  palette {'meadow': [33, 51, 49], 'dry': [55, 68, 65], 'soil': [86, 95, 91], 'n': 271}
-  -> m81r_cambre46.json 39 KB, 202 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81r_bremgarten Бремгартен (Берн), 1934–1954 1948
+  point Weyermannshaus, Bern -> [46.9478565, 7.4051195] fallback [46.9478565, 7.4051195]
+  point None -> None fallback [46.9477224, 7.3781045]
+  point None -> None fallback [46.9617156, 7.3835331]
+  point None -> None fallback [46.963402, 7.4083289]
+  point None -> None fallback [46.9624094, 7.4120039]
+  point None -> None fallback [46.9603129, 7.419432]
+  osm nodes 103843 ways 11839
+  route 724 nodes -> 1391 points, 11.13 km
+dem Copernicus_DSM_COG_10_N46_00_E007_00_DEM (534, 1103) min nan max nan
+dem Copernicus_DSM_COG_10_N47_00_E007_00_DEM (220, 1103) min nan max nan
+  elev 490.3 .. 566.9 smoothed 490.9 .. 564.4
+  places 20 forest 248 vine 16 water 32 rivers 400 coast 0 rails 325 removed {'reservoir': 163, 'aeroway': 2, 'industrial': 96, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 126 → 28 near + 6 far; cut by year {'late': 9, 'unknown': 10, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 24, 'ruins': 2} [('castle', 'Старый замок Бюмплиц'), ('cathedral', 'Бернский собор'), ('palace', 'Замок Холльиген'), ('wall', 'Малый редут'), ('church', 'Церковь Бетлеем'), ('church', 'Реформатская часовня'), ('church', 'Церковь Святого Павла'), ('gate', 'Кефигтурм'), ('gate', 'Цитглогге'), ('church', 'Церковь Мира'), ('church', 'Церковь Бюмплиц'), ('church', 'Церковь Святого Антония'), ('wall', 'Стена Хальдесперрмур'), ('church', 'Церковь Святого Духа')]
+  cover {1: 0.197, 2: 0.099, 3: 0.028, 4: 0.002}
+  palette {'meadow': [19, 38, 34], 'dry': [58, 69, 59], 'soil': [107, 109, 96], 'n': 1830}
+  osm81 dump 8664 ways
+  -> m81r_bremgarten.json 2637 KB, 1391 points, 20 segments, bridges [] rails 0 coast 0
