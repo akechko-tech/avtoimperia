@@ -65,12 +65,16 @@ require('./harness.js')(`{
   {const mk=(y,lvl)=>{const s=load('ford-1944-bot');s.helper={on:1};s.y=y;s.m=3;s.cash=5e9;s.loan=0;s.rd.lvl=lvl;s.hist.profit=new Array(12).fill(8e7);s.techBuild={k:'x',left:99};return s;};
    const climb=s=>{for(let i=0;i<30;i++){s.pending=[];s.cash=5e9;helperMonth(s);}return s.rd.lvl;};
    let s=mk(1950,7);const rev=bizRev(s);const l50=climb(s);CK(l50===14,'Форд, 1950 год, оборот $'+(rev/1e9).toFixed(1)+' млрд: помощник растит бюро с 7-й ступени до 14-й — высшей, какая есть в истории к 1950 году ('+l50+': '+RD_LV[l50]+')');
-   const sh=rdUpkeep(s)*12/bizRev(s);CK(sh>0.012&&sh<0.02,'её содержание — '+(sh*100).toFixed(1).replace('.',',')+' % годового оборота (формула 0.51: до 1,5 %)');
+   const sh=(rdUpkeep(s)-rdExtUpk80(s))*12/bizRev(s);CK(sh>0.012&&sh<0.02,'её содержание (без отделов, проба №2) — '+(sh*100).toFixed(1).replace('.',',')+' % годового оборота (формула 0.51: до 1,5 %)');
    CK(rdActive(s).some(p=>p.kind==='early')&&helperRdYear80(s)<=RD_HELP_SHARE*bizRev(s)*1.001,'свободные слоты — на опытную работу (прототип узла раньше истории): траты бюро за год — '+(helperRdYear80(s)/bizRev(s)*100).toFixed(1).replace('.',',')+' % оборота, не больше меры 6 %');
    s=mk(1957,7);const l57=climb(s);CK(l57===15,'1957 год: открыт «Технический центр» (1956) — ступень '+l57+', содержание '+(rdUpkeep(s)*12/bizRev(s)*100).toFixed(1).replace('.',',')+' % оборота');
    s=mk(1990,7);const l90=climb(s);CK(l90===RD_MAX&&RD_LV[l90],'1990 год: высшая ступень — '+l90+' («'+RD_LV[l90]+'»), несуществующей 18-й помощник не берёт (было: 18-я ступень в 1946 году)');
    s=mk(1950,7);s.hist.profit=new Array(12).fill(-1e6);CK(climb(s)===7&&!rdActive(s).some(p=>p.kind==='early'&&(s.helper.rdP||[]).length),'убыточная фирма бюро не растит и опытных работ не начинает');
-   s=mk(1938,7);CK(climb(s)===7,'до 1946 года правило не действует (прежнее поведение)');}
+   s=mk(1938,7);CK(climb(s)===7,'до 1946 года правило не действует (прежнее поведение)');
+   // проба №2, развилка 6: бюро растёт с фирмой — отделы сверх ступени
+   s=mk(1957,7);climb(s);const shX=rdUpkeep(s)*12/bizRev(s);CK(rdExt80(s)>=1&&rdSlots(s)>=8+rdExt80(s)&&shX>0.03&&shX<=RD_HELP_SHARE*1.001,'Форд, 1957: ступень на пределе года — помощник открывает отделы бюро: '+rdExt80(s)+' из '+rdExtMax80(s)+', мест '+rdSlots(s)+', содержание '+(shX*100).toFixed(1).replace('.',',')+' % оборота (было — до 2,5 %)');
+   {const t=mk(1957,15);t.world.my.r12=4e6;CK(rdExtMax80(t)===0,'мастерской с оборотом $4 млн отделов не положено');}
+   {const t=mk(1957,15);const n0=rdSlots(t),c=rdExtCost80(t);CK(rdExtUp80(t)&&rdSlots(t)===n0+1&&rdExtDown80(t)&&rdSlots(t)===n0,'отдел открывается за '+money(c)+' (полгода его содержания) и закрывается — места бюро ±1');}}
 
   // ================= 5.11. Награда «за технику» — только за настоящую новинку =================
   {START1895=false;BOTS_OFF=false;seed(3);newGame('custom','us','','normal','Т',{y0:1960});const s=G,sh={y:1960,h:Object.keys(SHOW_HOST)[0],id:'t1'};

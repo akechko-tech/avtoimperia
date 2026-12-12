@@ -165,12 +165,30 @@ const PAT_TS80={k:'',v:null};
 function patTruckShares80(s){const key=mi(s)+'|'+s.country;if(PAT_TS80.k===key&&PAT_TS80.v)return PAT_TS80.v;const o={};let tot=0;
   Object.keys(RIVAL_CAR).forEach(kind=>{if(kind!=='truck'&&SEG[kind])return;try{if(kindSeg(kind)!=='truck')return;const p=kindPool(kind,s)||0;if(p>0){o[kind]=p;tot+=p;}}catch(_){errQuiet(_);}});
   if(tot>0)for(const k in o)o[k]/=tot;else o.truck=1;PAT_TS80.k=key;PAT_TS80.v=o;return o;}
-// поток по узлу: n — сколько машин в год отрасль ставит с ним там, где патент действует; v — отчисления в год, если бы лицензию взяли все
-function patFlow80(s,x){const k=patKof(x.id);if(!k)return {n:0,v:0};const cs=patLands80(s),w=patNodeW80(k);let n=0,v=0,TS=null;
-  Object.keys(RIVAL_CAR).forEach(kind=>{let r;try{r=rivalCar(kind,s.y);}catch(_){return;}if(!r||!r[2]||r[2][k]!==x.id)return;
-    const tr=kind==='truck'||!SEG[kind],seg=tr?'truck':kind;let sh=1;if(tr){try{if(kindSeg(kind)!=='truck')return;}catch(_){return;}TS=TS||patTruckShares80(s);sh=TS[kind]||0;}if(!(sh>0))return;
-    cs.forEach(c=>{try{const q=(segAnnual(c,seg,s)||0)*(1-(ghostShare(c,seg,s)||0))*sh;if(q>0){n+=q;v+=q*prefP(seg,c,s)*PAT_CAR_ROY*w;}}catch(_){errQuiet(_);}});});
-  return {n,v};}
+// поток по узлу: n — сколько машин в год отрасль поставила бы этот узел по лицензии там, где патент действует; v — отчисления в год с них.
+// Решение автора 12 декабря (развилка 7): платят только за передовое. Лицензию берут те виды техники, у чьей машины-эталона
+// узел того же типа хуже этого: доля берущих — от превосходства (PAT_ADOPT при превосходстве от PAT_FULL80 и больше, ниже порога
+// PAT_MIN80 — никто). Рядовой узел года (он и стоит у эталонов) дохода не даёт. Мотор — только для видов, где он по мощности
+// годится (от 0,6 до 1,6 мощности мотора эталона). Как только эталон догнал узел, отчисления кончаются.
+const PAT_MIN80=0.03,PAT_FULL80=0.25;
+function patAdv80(x,ref,k){if(!x||!ref||ref.id===x.id)return 0;if(k==='e'&&ref.hp>0&&x.hp>0){const r=x.hp/ref.hp;if(r<0.6||r>1.6)return 0;}
+  const a=(x.q||0)/Math.max(1,ref.q||0)-1;return a<=PAT_MIN80?0:Math.min(1,(a-PAT_MIN80)/(PAT_FULL80-PAT_MIN80));}
+const PAT_FLOW80={k:'',v:{}};
+// у вида техники лицензию берут на один узел каждого типа — лучший из доступных (появился в истории или уже под чьим-то патентом)
+const PAT_TOP80={k:'',v:{}};
+function patTop80(s,k,ref){const key=mi(s)+'|'+(s.pat&&s.pat.me?Object.keys(s.pat.me).length:0);if(PAT_TOP80.k!==key){PAT_TOP80.k=key;PAT_TOP80.v={};}const kk=k+'|'+ref.id;
+  if(kk in PAT_TOP80.v)return PAT_TOP80.v[kk];let best=null,bq=-1;
+  OWN_CAT[k].arr().forEach(z=>{if(z.moto||z.own||z.id===ref.id)return;if(!((z.y||0)<=s.y||patHolder(s,z)))return;if(!(patAdv80(z,ref,k)>0))return;if((z.q||0)>bq){bq=z.q||0;best=z.id;}});
+  return PAT_TOP80.v[kk]=best;}
+function patFlow80(s,x){const k=patKof(x.id);if(!k)return {n:0,v:0,share:0};const cs=patLands80(s),w=patNodeW80(k),key=mi(s)+'|'+cs.join(',');
+  if(PAT_FLOW80.k!==key){PAT_FLOW80.k=key;PAT_FLOW80.v={};}if(PAT_FLOW80.v[x.id])return PAT_FLOW80.v[x.id];
+  const cat=OWN_CAT[k];let n=0,v=0,TS=null;
+  Object.keys(RIVAL_CAR).forEach(kind=>{const tr=kind==='truck'||!SEG[kind],seg=tr?'truck':kind;let sh=1;
+    if(tr){try{if(kindSeg(kind)!=='truck')return;}catch(_){return;}TS=TS||patTruckShares80(s);sh=TS[kind]||0;}if(!(sh>0))return;
+    cs.forEach(c=>{let r;try{r=rivalCar(kind,s.y,c);}catch(_){return;}if(!r||!r[2]||!r[2][k])return;const ref=byId(cat.arr(),r[2][k]);const ad=patAdv80(x,ref,k);if(!(ad>0))return;
+      if(patTop80(s,k,ref)!==x.id)return;
+      try{const q=(segAnnual(c,seg,s)||0)*(1-(ghostShare(c,seg,s)||0))*sh*ad;if(q>0){n+=q;v+=q*prefP(seg,c,s)*PAT_CAR_ROY*w;}}catch(_){errQuiet(_);}});});
+  const o={n,v};PAT_FLOW80.v[x.id]=o;return o;}
 patUse=function(s,x){return patFlow80(s,x).n;};
 patIncome=function(s,x){if(mi(s)>=patLicEnd80(s,x))return 0;return patFlow80(s,x).v*PAT_ADOPT/12;};
 patPrice=function(s,x){const left=Math.max(0,(patLicEnd80(s,x)-mi(s))/12);return Math.max(ownPatCost(s),Math.round(patIncome(s,x)*12*left*0.75/1000)*1000);};

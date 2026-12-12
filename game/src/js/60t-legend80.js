@@ -22,7 +22,7 @@ const LEG80=[
   goals:[{k:'outY',v:230788,by:[1914,11],t:'230 тысяч машин за 1914 год — как Форд с конвейером'},
          {k:'cum',v:1000000,by:[1915,5],t:'Миллион машин к лету 1915 года — на полгода раньше истории'},
          {k:'outY',v:585388,by:[1916,11],t:'585 тысяч машин за 1916 год'}]},
- {id:'chev21',n:3,hero:'durant',c:'us',co:'Шевроле',y:1921,m:0,over:{cap:5200,kind:'people',run:1,fit:1,brand:'Chevrolet'},dirs:['авто','рынок'],diff:2,yrs:7,min:80,
+ {id:'chev21',n:3,hero:'durant',c:'us',co:'Шевроле',y:1921,m:0,legend:'dur_490',over:{cap:5200,kind:'people',run:1,fit:1,brand:'Chevrolet'},dirs:['авто','рынок'],diff:2,yrs:7,min:80,
   story:'Январь 1921 года. Кризис: склады General Motors забиты, акции упали вдвое, Дюрант ушёл. Chevrolet продаёт 61 тысячу машин в год, Ford — почти миллион, около 60 % рынка. Слоун предлагает лестницу цен и новую модель каждый год.',
   goals:[{k:'beat',rv:'Ford',sc:0.3,by:[1927,11],t:'Обогнать Форд по выпуску за год к 1927 году — как в истории'},
          {k:'beat',rv:'Ford',sc:0.3,by:[1926,11],t:'Обогнать Форд на год раньше — к 1926 году'},
@@ -132,8 +132,11 @@ function legMake(L){const o=L.over||{},HS0=HERO_START[L.hero],y=L.y,m=L.m;let tm
   for(const q of L.orders||[]){const md=s.models.find(m=>m.status==='prod')||s.models[0];if(!md)break;s.orders=s.orders||[];s.orders.push({id:'leg-'+L.id,md:md.id,n:q.n,left:q.n,price:Math.round(md.price*q.k/10)*10,due:mi(s)+q.mo,who:q.who,start:mi(s)});}
   // 0.80 (проверка в BrowserStack, 12 декабря): первая машина сценария — его легенда (у «Форда» 1908 года — Model T, а не «Тип 1»:
   // по правилу старта легенда берётся, только если все её узлы уже есть — Model T вышла в октябре, сценарий — в сентябре)
-  if(L.legend){try{const LG=legendsOf(s).find(x=>x.id===L.legend),md=s.models[0];if(LG&&md){Object.assign(md,{name:LG.name,e:LG.d.e,g:LG.d.g,c:LG.d.c,k:LG.d.k,b:LG.d.b,w:LG.d.w,legend:LG.id});if(LG.d.t)md.t=LG.d.t;
+  if(L.legend){try{const LG=legendsOf(s).find(x=>x.id===L.legend)||(LEGENDS[L.hero]||[]).find(x=>x.id===L.legend)||Object.values(LEGENDS).flat().find(x=>x&&x.id===L.legend),md=s.models[0];if(LG&&md){Object.assign(md,{name:LG.name,e:LG.d.e,g:LG.d.g,c:LG.d.c,k:LG.d.k,b:LG.d.b,w:LG.d.w,legend:LG.id});if(LG.d.t)md.t=LG.d.t;
     s.legends=s.legends||{};s.legends[LG.id]={y:s.y,m:s.m,start:1};try{md.price=startPrice(s,md,true);}catch(e){errQuiet(e);}}}catch(e){errQuiet(e);}}
+  // проба №2: марка сценария — не своя марка героя (over.brand: «Шевроле» у Дюранта): модели его будущих марок (Durant Motors 1921–1922)
+  // в разработку не ставим — у «Шевроле» 1921 года их не было, а помощник тратил на них кассу
+  if(o.brand)s.models=s.models.filter(m=>!(m.hist80&&m.status==='dev'));
   if(L.name0&&s.models[0])s.models[0].name=L.name0;   // имя первой машины по истории (Mini 1959 — Austin Seven 850; ВАЗ — «Жигули»; Тоёда 1949 — грузовик BM)
   // марка в этот день уже продала тысячи машин: заметки «Сотая машина», «Тысячная…» не к месту (ms0 — сколько вех уже позади)
   // главы фильма героя, которые в истории были раньше дня сценария (у «Форда» 1908 года — сарай 1896 года, первые машины 1899-го, гонка 1901-го),

@@ -1,0 +1,4 @@
+/* 0.80, проба №2 (развилка 8): кнопка и совет модернизации купленного завода — см. 105s2-acqmod80.js */
+ACT.acqMod80=d=>{if(acqMod80(G,d.k)){save();rerender();}else toast('Не хватает денег');};
+{const f0=adviceList;adviceList=function(s){const T=f0.apply(this,arguments);try{if(!Array.isArray(T)||s.over)return T;(s.hold||[]).forEach(h=>{if(!acqModCan80(s,h)||!intShort80(s,h.c))return;const c=acqModCost80(s,h);if(!(s.cash>c*1.3))return;
+      T.push({p:58,icon:'🏭',text:`Завода «${h.nm||h.n}» (${COUNTRIES[h.c].name}) не хватает: сверх его ${fmtN(Math.round(acqOut80(s,h)))} машин в месяц спрос идёт ввозом — с пошлиной и доставкой. Модернизация за ${money(c)} за два года поднимет его до ${fmtN(Math.round(acqOut80(s,{...h,modT80:mi(s)-MOD_M80})))} в месяц.`,btn:`Модернизировать · ${money(c)}`,run:()=>{acqMod80(s,maKey(h.c,h.i));},tab:'market'});});}catch(e){errQuiet(e);}return T;};}
