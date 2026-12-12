@@ -113,13 +113,13 @@ function b81Dash50(M,X,o){const {x,zf,ytop,ybot,hw,col,trim}=o,hi=MLOD===1,face=
 
 // Панель 1970-х: чёрная, с козырьком над щитком (тахометр и спидометр, четыре малых прибора), центральная консоль с приборами,
 // радио с кассетой, рядом выключателей, дефлекторами; рычаг передач с кулисой
-function b81Dash70(M,X,o){const {x,zf,ytop,ybot,hw,fy}=o,hi=MLOD===1,dk='#141416',N=[0,0.25,-1];
-  mRBox(M,-hw,ybot,zf,hw,ytop-0.02,zf+0.26,0.04,dk,'leather');
+function b81Dash70(M,X,o){const {x,zf,ytop,ybot,hw,fy}=o,hi=MLOD===1,dk=o.col||'#141416',N=[0,0.25,-1];
+  mRBox(M,-hw,ybot,zf,hw,ytop-0.02,zf+0.26,0.04,dk,'leather');mTube(M,[[-hw,ytop-0.03,zf+0.02],[hw,ytop-0.03,zf+0.02]],0.035,hi?10:4,dk,'leather');
   if(!hi)return;
   // щиток: козырёк-«бинокль» и шесть приборов
   const cy=ytop-0.06,cz=zf-0.02;mRBox(M,x-0.2,cy-0.08,cz-0.04,x+0.2,cy+0.06,cz+0.02,0.035,dk,'leather');
-  [-1,1].forEach(sd=>b81Gauge(M,[x+sd*0.075,cy-0.01,cz-0.042],N,0.058,{val:sd>0?0.4:0.3,rim:'#2a2a2c',rimM:'paint'}));
-  [-0.17,0.17].forEach(dx=>[0.025,-0.035].forEach(dy=>b81Gauge(M,[x+dx,cy+dy,cz-0.03],N,0.022,{val:0.5,ticks:6,rim:'#2a2a2c',rimM:'paint'})));
+  [-1,1].forEach(sd=>b81Gauge(M,[x+sd*0.075,cy-0.01,cz-0.042],N,0.058,{val:sd>0?0.4:0.3}));
+  [-0.17,0.17].forEach(dx=>[0.025,-0.035].forEach(dy=>b81Gauge(M,[x+dx,cy+dy,cz-0.03],N,0.022,{val:0.5,ticks:6})));
   // дефлекторы по краям и в центре
   [-hw+0.1,0,hw-0.1].forEach(xx=>{mRBox(M,xx-0.05,ytop-0.1,zf-0.012,xx+0.05,ytop-0.05,zf+0.01,0.008,'#232326','matte');for(let k=0;k<4;k++)mTube(M,[[xx-0.045,ytop-0.092+k*0.012,zf-0.014],[xx+0.045,ytop-0.092+k*0.012,zf-0.014]],0.0025,3,'#4a4a4e','metal');});
   // консоль: три прибора, радио с кассетой, ряд выключателей; рычаг передач с хромовой кулисой
@@ -127,7 +127,7 @@ function b81Dash70(M,X,o){const {x,zf,ytop,ybot,hw,fy}=o,hi=MLOD===1,dk='#141416
   [-0.07,0,0.07].forEach((dx,i)=>b81Gauge(M,[cx0+dx,top-0.05,zf-0.006],[0,0.1,-1],0.022,{val:0.3+i*0.2,ticks:6,rim:'#2a2a2c',rimM:'paint'}));
   mRBox(M,-0.09,top-0.16,zf-0.012,0.09,top-0.1,zf+0.005,0.006,'#1e1e20','paint');mRBox(M,-0.05,top-0.14,zf-0.016,0.05,top-0.125,zf-0.01,0.002,'#3a3a3e','paint');
   [-1,1].forEach(sd=>mLathe(M,[sd*0.075,top-0.13,zf-0.012],'z',[[0.01,0],[0.01,-0.014],[0.001,-0.016]],8,'#9a9da2','chrome'));
-  for(let k=0;k<6;k++)mRBox(M,-0.075+k*0.03-0.006,top-0.2,zf-0.02,-0.075+k*0.03+0.006,top-0.18,zf-0.002,0.002,k%2?'#c23a28':'#d9d6cc','paint');
+  for(let k=0;k<6;k++){const tx=-0.075+k*0.03;mLathe(M,[tx,top-0.19,zf-0.004],'z',[[0.007,0],[0.007,-0.006],[0.001,-0.007]],8,'#cfd3d8','chrome');mTube(M,[[tx,top-0.19,zf-0.01],[tx,top-0.18,zf-0.03]],0.0025,4,'#d9dcde','chrome');}
   const gz=zf-0.3;mRBox(M,-0.05,fy+0.13,gz-0.08,0.05,fy+0.135,gz+0.06,0.004,'#cfd3d8','chrome');
   mTube(M,[[0,fy+0.135,gz],[0,fy+0.3,gz-0.03]],0.008,6,'#cfd3d8','chrome');mSphere(M,0,fy+0.31,gz-0.03,0.022,dk,'paint');}
 
@@ -142,3 +142,10 @@ function b81Steer(M,x,y,z,r,tilt,era){const hi=MLOD===1,seg=hi?(B81.hd?32:20):10
   if(old&&hi)ring(r*0.62,0.004,'#dfe2e6','chrome');
   mLathe(M,[x,y,z],'z',[[r*(old?0.18:0.24),0],[r*(old?0.16:0.22),-0.02],[0.001,-0.028]],hi?14:6,old?'#dfe2e6':'#1a1a1c',old?'chrome':'leather');
   mTube(M,[[x,y,z],[x,y-0.5*Math.sin(tilt),z+0.5*Math.cos(tilt)]],0.022,hi?8:4,'#1e1e20','paint');}
+
+// Фара 1950-х в «брови» крыла: выпуклое гнездо в цвет кузова, хромовый козырёк над стеклом, глубокий ободок
+function b81Head50(M,p,n,col,r){const N=b81nrm(n),seg=!MLOD?8:B81.hd?28:18;
+  b81Rev(M,b81add(p,N,-0.012),N,[[r*1.3,0],[r*1.36,0.03],[r*1.3,0.065],[r*1.18,0.08]],seg,col,'paint');
+  b81Lamp(M,b81add(p,N,0.07),N,r);
+  if(MLOD){const u=b81nrm(b81crs([0,1,0],N)),v=b81crs(N,u),P=[];for(let k=0;k<=12;k++){const a=Math.PI*(0.08+0.84*k/12);P.push(b81add(b81add(b81add(p,N,0.095),u,Math.cos(a)*r*1.22),v,Math.sin(a)*r*1.22));}
+    mTube(M,P,0.012,5,'#dfe2e6','chrome');}}

@@ -165,7 +165,7 @@ B81_KINDS.wedge70=X=>{const {M,S,hi}=X,col=S.color||'#d8a417',blk='#151618',wb=2
     ys:b81Lin([[z0,0.44],[z0+0.15,0.24],[-1.55,0.17],[1.75,0.17],[2.08,0.24],[z1,0.33]]),
     ym:z=>yt(z)-0.11-0.03*b81ss(-0.5,1.6,z),yt,
     arches:[[zF,rF,rF+0.028],[zR,rR,rR+0.03]],cut:{z0:-1.42,z1:0.74,s:0.52},extraZ:[-0.12,-0.55,0.6,-0.4],bulk:[[0.74,'#111112',-1],[-0.7,'#111112',1]],
-    inner:{z0:-1.0,z1:0.7,c:'#1b1b1d'},floor:{xin:0.52},
+    inner:{z0:-1.0,z1:0.7,c:'#6a4a30'},floor:{xin:0.52},
     cls:(z,s,sd)=>s<0.06&&z>-1.6&&z<1.8?{c:blk,m:'matte'}:null});
   const Hs=b81House(M,Sh,{s0:0.52,zRb:-1.42,zRt:-0.55,zWt:-0.12,zWb:0.74,yR:b81Mono([[-1.5,1.0],[-0.55,1.065],[-0.1,1.072],[0.8,1.04]]),tum:0.7,ru:3.2,uS:0.6,rc:0.16,bow:0.02,
     rear:'small',rgl:0.32,qRear:0.28,col,roof:col,frame:blk,belt:blk,beltM:'matte',lin:'#2a2a2c',glass:'#3c4a52'});
@@ -179,10 +179,10 @@ B81_KINDS.wedge70=X=>{const {M,S,hi}=X,col=S.color||'#d8a417',blk='#151618',wb=2
   b81Patch(M,nose,-0.6,0.6,0.3,0.36,hi?10:3,2,0.003,blk,'matte');
   [-1,1].forEach(sd=>{b81Patch(M,nose,sd>0?0.6:-0.8,sd>0?0.8:-0.6,0.33,0.38,3,1,0.004,'#d98a1c','lens',{l:0});});
   b81Plate(M,nose,-0.25,0.25,0.22,0.29,{num:S.num});
-  // фары под крышками: шов крышки на капоте
-  [-1,1].forEach(sd=>{const xa=sd*0.42,xb=sd*0.82,za=1.5,zb=1.9,tp=(x,z)=>Sh.top(x,z);
-    b81Rib(M,t=>tp(xa,za+(zb-za)*t),0,1,6,0.006,0.002,blk,'matte');b81Rib(M,t=>tp(xb,za+(zb-za)*t),0,1,6,0.006,0.002,blk,'matte');
-    b81Rib(M,t=>tp(xa+(xb-xa)*t,za),0,1,4,0.006,0.002,blk,'matte');b81Rib(M,t=>tp(xa+(xb-xa)*t,zb),0,1,4,0.006,0.002,blk,'matte');});
+  // фары: поднятые блоки (в 1970-е у клиновидных купе фары прятались и поднимались) — по две круглые фары в каждом
+  [-1,1].forEach(sd=>{const xa=sd*0.42,xb=sd*0.82,za=1.56,zb=1.88,x0=Math.min(xa,xb),x1=Math.max(xa,xb),yb=Math.min(Sh.topY(x0,zb),Sh.topY(x1,zb))-0.01;
+    mRBox(M,x0,yb,za,x1,yb+0.12,zb,0.02,col,'paint');mRBox(M,x0+0.015,yb+0.015,zb-0.004,x1-0.015,yb+0.105,zb+0.004,0.01,blk,'matte');
+    [0.3,0.7].forEach(t=>b81Lamp(M,[x0+(x1-x0)*t,yb+0.06,zb+0.004],[0,0,1],0.04,{rim:'#2a2a2c',rimM:'paint'}));});
   // крышка багажника спереди: шов
   [-1,1].forEach(sd=>b81Rib(M,t=>Sh.top(sd*0.38,1.1+0.9*t),0,1,8,0.005,0.002,blk,'matte'));
   // боковина: двери, ручка, воздухозаборник, зеркала
@@ -203,8 +203,8 @@ B81_KINDS.wedge70=X=>{const {M,S,hi}=X,col=S.color||'#d8a417',blk='#151618',wb=2
   b81Plate(M,tail,-0.25,0.25,0.42,0.5,{num:S.num});
   // салон: пол, низкие ковши, панель, руль, рычаг; водитель полулёжа
   const fy=0.185;mFace(M,[[-0.6,fy,-1.0],[0.6,fy,-1.0],[0.6,fy,0.72],[-0.6,fy,0.72]],'#1c1b1a','cloth',[0,fy-1,0]);
-  b81Dash70(M,X,{x:0.38,zf:0.38,ytop:0.68,ybot:0.42,hw:0.72,fy:0.185});
-  [-1,1].forEach(sd=>{const x=sd*0.36;mRBox(M,x-0.22,0.185,-0.36,x+0.22,0.23,0.1,0.03,'#2a2524','leather');mRBox(M,x-0.22,0.2,-0.46,x+0.22,0.8,-0.35,0.06,'#2a2524','leather');});
+  b81Dash70(M,X,{x:0.38,zf:0.38,ytop:0.68,ybot:0.42,hw:0.72,fy:0.185,col:'#6a4a30'});
+  [-1,1].forEach(sd=>{const x=sd*0.36;mRBox(M,x-0.22,0.185,-0.36,x+0.22,0.23,0.1,0.03,'#7a5638','leather');mRBox(M,x-0.22,0.2,-0.46,x+0.22,0.8,-0.35,0.06,'#7a5638','leather');b81Pleats(M,x-0.2,x+0.2,0.233,-0.34,0.08,5,'#5e412a');});
   // приборы перед водителем: два круглых прибора в козырьке
 
   b81Steer(M,0.38,0.64,0.3,0.17,0.45,1973);b81Column(M,{x:0.38,y:0.6,z:0.32,era:1973,fy:0.185,zp:0.58});b81Inside(M,{x:0.38,fy:0.185,zDash:0.4,zHead:-0.12,yHead:1.04,visor:'#2a2a2c',mini:1});{const i0=M.F.length;X.drvF(0.38,0.2,-0.2,0.32,0.64);b81Recline(M,i0,0.2,-0.2,0.86,0.3);}b81Legs(X,0.38,0.2,-0.2,0.66,0.2,'#2a2e36');
@@ -224,14 +224,13 @@ B81_KINDS.pontoon50=X=>{const {M,S,hi}=X,col=S.color||'#4d6b86',roofC=S.y>=1952?
   const Hs=b81House(M,Sh,{s0:0.62,zRb:-1.28,zRt:-0.78,zWt:0.5,zWb:0.98,yR:b81Mono([[-1.3,1.4],[-0.8,1.5],[0,1.53],[0.5,1.5],[1,1.4]]),tum:0.86,ru:2.6,uS:0.55,rc:0.18,bow:0.03,
     rear:'notch',zB:[-0.12],col,roof:roofC,frame:chrome,belt:chrome,beltM:'chrome',bpil:col,cpil:roofC,drip:chrome,lin:'#d8d0c0',glass:'#5e7078',frontPow:0.9});
   [-1,1].forEach(sd=>{b81Wheel(X,sd*tF,r,zF,r,0.19,true,'disc',{ww:1,discC:col});b81Wheel(X,sd*tF,r,zR,r,0.19,false,'disc',{ww:1,discC:col});});
-  [[zF,r,r+0.06],[zR,r,r+0.05]].forEach(a=>b81ArchLip(M,Sh,a,col,0.014));
   const nose=(x,y)=>Sh.end(x,y,true),tail=(x,y)=>Sh.end(x,y,false);
   // решётка: тёмный проём, хромовая рамка и три бруса
   b81Patch(M,nose,-0.62,0.62,0.5,0.7,hi?12:3,2,0.004,'#141516','matte');
   [0.5,0.7].forEach(y=>b81Rib(M,t=>nose(-0.64+1.28*t,y),0,1,hi?16:4,0.022,0.008,chrome,'chrome',{h:0.01}));[-1,1].forEach(sd=>b81Rib(M,t=>nose(sd*0.64,0.5+0.2*t),0,1,4,0.022,0.008,chrome,'chrome',{h:0.01}));
   [0.56,0.6,0.64].forEach(y=>b81Rib(M,t=>nose(-0.6+1.2*t,y),0,1,hi?14:4,0.012,0.012,chrome,'chrome',{h:0.006}));
   // фары в «бровях» крыльев, подфарники
-  [-1,1].forEach(sd=>{const [p,n]=nose(sd*0.7,0.8);b81Rev(M,b81add(p,n,-0.01),n,[[0.1,0],[0.112,0.02],[0.118,0.045],[0.11,0.055]],hi?18:8,col,'paint');b81Lamp(M,b81add(p,n,0.03),n,0.092);const [q,m]=nose(sd*0.62,0.44);b81Lamp(M,q,m,0.035,{lens:'#e8b45a',l:0});});
+  [-1,1].forEach(sd=>{const [p,n]=nose(sd*0.7,0.8);b81Head50(M,p,n,col,0.095);const [q,m]=nose(sd*0.62,0.44);b81Lamp(M,q,m,0.035,{lens:'#e8b45a',l:0});});
   // бамперы с клыками
   const bump=(front)=>{const pts=[],yy=0.43;for(let k=0;k<=(hi?14:5);k++){const x=-0.86+1.72*k/(hi?14:5),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.075));}
     const e0=pts[0],e1=pts[pts.length-1];pts.unshift([e0[0]+0.02,yy,e0[2]+(front?-0.16:0.16)]);pts.push([e1[0]-0.02,yy,e1[2]+(front?-0.16:0.16)]);
