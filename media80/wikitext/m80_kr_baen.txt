@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Baennorae}}
+|date=2022-01-11
+|source=https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13263054&menuNo=200020
+|author=한국저작권위원회
+|permission=
+|other versions=
+}}
+{{Closed captions}}
+
+=={{int:license-header}}==
+{{cc-by-sa-4.0}}
+
+[[Category:Music of Korea]]
+[[Category:Audio files of traditional music]]
+[[Category:Traditional songs]]
+[[Category:Folk songs]]

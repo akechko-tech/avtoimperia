@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description=Aeroplane Rag by A. Vanasek and E. Koerner 1912 Milwaukee, Wisconsin
+|date=1912
+|source={{From YouTube|1=6ioZYCTQHDQ|2=Aeroplane Rag by Vanasek & Koerner (1912, Ragtime piano)}}
+|author=Arthur Vanasek  and E. Koerner 
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD/1923|1926}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:Audio files of ragtime music]]

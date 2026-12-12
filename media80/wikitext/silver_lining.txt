@@ -1,0 +1,48 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=From the Library of Congress' National Jukebox.
+
+Elsie Baker -- Vocalist -- Contralto (July 13, 1893 – August 16, 1971)
+
+Rosario Bourdon -- Instrumentalist -- Piano (March 6, 1885 – April 24, 1961)
+
+Edna Brown -- Vocalist -- Contralto (1883-1971)
+
+B. G. De Sylva -- Lyricist (1895-1950)
+
+Charles Harrison -- Vocalist -- Tenor Vocal (September 11, 1878 – February 2, 1965)
+
+Jerome Kern -- Composer (1885-1945)
+
+Josef Pasternack -- Conductor (7 July 1881 – 29 April 1940)
+
+Recording Catalog Number
+18731
+
+Recording Matrix Number
+B-24792 (Matrix ID)
+
+Recording Take Number
+6}}
+|date=1921-01-19
+|source=[https://www.loc.gov/item/jukebox-39266/ LOC.com]
+|author=Song Lyrics: Buddy DeSylva
+Song Composition:{{Creator:Jerome Kern}}
+Recording: Elsie Baker, Edna Brown, Charles Harrison, Rosario Bourdon
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+Recording{{PD-old-auto-record-expired|country=US|deathyear=1971}}Lyrics{{PD-old-auto-expired|country=US|deathyear=1950}}Composition{{PD-old-auto-expired|country=US|deathyear=1945}}
+
+[[Category:Look for the Silver Lining]]
+[[Category:Audio files of 1921]]
+[[Category:Elsie Baker]]
+[[Category:Josef Pasternack]]
+[[Category:Rosario Bourdon]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files from New Jersey]]
+[[Category:Audio files uploaded by SDudley]]

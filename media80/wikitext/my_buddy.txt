@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Released in October 1922 as Victor 18930.}}
+|date=1922-07-18
+|source=[https://www.loc.gov/item/jukebox-62796/ LOC]
+|author=Music: {{Creator:Walter Donaldson}}
+
+Lyrics: {{Creator:Gus Kahn}}
+
+Recording: Henry Burr, Josef Pasternack, Rosario Bourdon 
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired|country=US}} Music:{{PD-old-auto-expired|country=US|deathyear=1947}} Lyrics:{{PD-old-auto-expired|country=US|deathyear=1941}}
+
+[[Category:My Buddy (song)]]
+[[Category:Henry Burr]]
+[[Category:Audio files of 1922]]
+[[Category:Audio files uploaded by SDudley]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files from The National Jukebox]]

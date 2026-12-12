@@ -1,0 +1,17 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=Scott Joplin composition.
+|Source=[https://incompetech.filmmusic.io/song/5765-the-entertainer The Entertainer by Kevin MacLeod]
+|Date=2020-01-08
+|Author={{Creator:Kevin MacLeod}}
+|Permission={{cc-by-4.0}}
+|other_versions=
+}}
+
+[[Category:Cinematic (genre) music from Incompetech]]
+[[Category:Piano music from Incompetech]]
+[[Category:Cinematic (topic) music from Incompetech]]
+[[Category:Nostalgic music from Incompetech]]
+[[Category:Show/entertainment music from Incompetech]]
+[[Category:The Entertainer]]
+[[Category:Audio files of music by Scott Joplin]]

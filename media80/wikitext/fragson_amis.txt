@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = {{creator:Harry Fragson}}
+ |lyrics_writer    = {{creator:Eugène Héros}} Cellarius
+ |performer        = {{creator:Harry Fragson}}
+ |title            = {{fr|1=Les Amis de Monsieur}}
+ |description      = {{fr|1=Paroles: Héros-Cellarius. Musique: Harry Fragson. Chanté par Harry Fragson. Cylindre Pathé n° 3206, cire noire, format standard, vers 1902.}}
+ |composition_date = {{other date|~|1897}}
+ |performance_date = 1902
+ |notes            =
+ |record_ID        = 3206
+ |references       =
+ |source           = https://www.archeophone.org/cylindres_textes/les_amis_de_monsieur.php
+ |permission       =
+ |other_versions   =
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired|PD-France|country=FR|deathyear=1925}} 
+
+[[Category:Harry Fragson]]
+[[Category:Eugène Héros]]
+[[Category:Pathé Records]]

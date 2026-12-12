@@ -1,0 +1,32 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Robinson's Grand Entry March" performed by the Concert Band of the United States Air Force Band. Track 3 from ''A Symphony in the Sky'' (1965). Recorded at the U.S. Air Force Band studios, Bolling Air Force Base, Washington, D.C. 
+
+Credits:
+
+Chorus Master – Franklin J. Lockwood
+
+Conductor – Arnald D. Gabriel
+
+Liner Notes – Sergeant Harry H. Gleeson
+
+Audio Supervisor: Sgt. Al Derecki. 
+
+Engineers: Airmen John Long, Jerry Schwinger and Bill Seabrook}}
+|date=1965
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+|author=Composition: Karl King; Performance: United States Air Force Band, Concert Band; Recording: United States Air Force
+|permission=
+|other versions=
+}}
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|deathyear=1971}}
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+[[Category:Audio files of music by the United States Air Force Band]]
+[[Category:Karl L. King]]

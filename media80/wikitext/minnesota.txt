@@ -1,0 +1,27 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=The Minnesota March by John Philip Sousa (1927) performed by the U.S. Marine Band}}
+|date=1998
+|source=US Marine Band
+
+Album: Sousa 4
+
+℗ 2001 Coker & McCree, Inc.
+℗ 2011 Altissimo
+
+Released on: 1998-01-01
+|author=John Philip Sousa
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+;Performance
+{{PD-USGov-Military-Marines}}
+;Composition
+{{PD-old-auto-expired|deathyear=1932}}
+
+
+[[Category:John Philip Sousa]]
+[[Category:United States Marine Band]]
+[[Category:Music of Minnesota]]

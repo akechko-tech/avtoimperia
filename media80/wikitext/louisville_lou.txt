@@ -1,0 +1,31 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=From the Library of Congress.
+
+Recording Catalog Number
+A3881
+
+Recording Matrix Number
+80962 (Matrix ID)
+
+Recording Take Number
+3}}
+|date=1923-04-13
+|source=[https://www.loc.gov/item/jukebox-670616/ Library of Congress]
+|author=Recording: Ruth Roye
+
+Compositon: Jack Yellen and Milton Ager
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+Recording:{{PD-old-auto-record-expired|country=US|deathyear=1960}} Composition:{{PD-old-auto-expired|country=US|deathyear=1991}}
+
+[[Category:Ruth Roye]]
+[[Category:Louisville Lou (That Vampin' Lady)]]
+[[Category:Audio files of 1923]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files uploaded by SDudley]]

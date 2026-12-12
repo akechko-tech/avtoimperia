@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Beautiful Ohio, official song of the U.S. state of Ohio as sung by Ruth Lenox (pseudonym for Marie Morrisey) and Henry Burr, composed by Mary Earl (pseudonym for Robert King) and Ballard Macdonald, published ca. January 1919.}}
+|date=ca. 1/1919
+|source={{From YouTube|1=xO9a5KAtmTM|2=https://www.youtube.com/watch?v=xO9a5KAtmTM}}
+https://adp.library.ucsb.edu/index.php/matrix/detail/2000198952/585-Beautiful_Ohio
+|author=Beautiful Ohio, official song of the U.S. state of Ohio as sung by Ruth Lenox (pseudonym for Marie Morrisey) and Henry Burr, composed by Mary Earl (pseudonym for Robert King) and Ballard Macdonald, published ca. January 1919.
+|permission=
+|other versions=
+}}
+
+Entry in the Discography of American Historical Recordings: https://adp.library.ucsb.edu/index.php/matrix/detail/2000198952/585-Beautiful_Ohio
+
+=={{int:license-header}}==
+Recording:{{PD-old-auto-record-expired|country=US|deathyear=1941}}Music:{{PD-Scan|PD-old-auto-expired|country=US|deathyear=1932}}
+
+[[Category:State songs of the United States]]
+[[Category:Symbols of Ohio]]
+[[Category:Henry Burr]]
+[[Category:Audio files of songs in English]]
+[[Category:Audio files of male singing]]

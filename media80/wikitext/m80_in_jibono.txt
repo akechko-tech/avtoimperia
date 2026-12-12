@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Jibono moroner simana charaye {{w|Rabindra Sangeet}} on {{w|Piano}} ({{w|Virtual_Studio_Technology|VST}}) {{w|Cover version|cover}} by Paramanu Sarkar }} Note: {{w|Scale_(music)|Scale}} and {{w|Harmony|Harmony}} used in this track may differ from the actual scale used by the original composer {{w|Rabindranath_Tagore|Rabindranath Tagore}}
+{{bn|1=জীবন মরণের সীমানা ছাড়ায়ে ({{w|bn:রবীন্দ্রসঙ্গীত|রবীন্দ্রসঙ্গীত}}){{Wikisource|bn:প্রবাহিণী/পূজা/২|জীবন মরণের সীমানা ছাড়ায়ে}}}}
+|date=2023-06-23
+|source={{own}}
+|author=[[User:Paramanu Sarkar|Paramanu Sarkar]]
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{self|cc-by-4.0}}
+
+[[Category:Audio files of Rabindra Sangeet]]
+[[Category:Audio files of Rabindra Sangeet by Paramanu Sarkar]]

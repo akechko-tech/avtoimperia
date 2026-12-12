@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1924 sound recording of Bessie Smith performing Rainy weather blues}}
+|date=1924
+|source=https://adp.library.ucsb.edu/index.php/matrix/detail/2000029672/81907-Rainy_weather_blues
+|author=Composition: George Brooks (composer and lyricist);
+
+Performance: Bessie Smith (vocalist)	
+Charlie Green (instrumentalist : trombone)	
+Fletcher Henderson (instrumentalist : piano)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired}}
+
+[[Category:Audio files of Bessie Smith]]
+[[Category:George Brooks (composer)]]
+[[Category:Audio files of 1924]]

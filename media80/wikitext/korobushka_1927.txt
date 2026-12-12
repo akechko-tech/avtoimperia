@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=Коробушка, Давид Медов, акк. оркестр, Victor, 1927}}
+|date=1927
+|source=https://www.russian-records.com/details.php?image_id=30183
+|author=David Medoff, Victor (New Jersey)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-expired}}
+
+[[Category:Korobeiniki]]
+[[Category:David Medoff]]

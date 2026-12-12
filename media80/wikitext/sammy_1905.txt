@@ -1,0 +1,25 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=A 1905 sound recording of a song from the 1902 Wizard of Oz musical. Given date is recording date, believed to have been released before 1925.
+|Source=[https://www.loc.gov/resource/jukebox-724095.1 LOC]
+|Date=1905-10-31
+|Author=Singer: Henry Burr
+
+Composer: Edward Hutchison
+
+Lyrics: James O'Dea
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+Recording:{{PD-old-auto-record-expired|country=US|deathyear=1941}}
+
+Composition and Lyrics: {{PD-US-expired|country=US|}}
+
+[[Category:The Wizard of Oz (1902 musical)]]
+[[Category:Audio files of 1905]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files uploaded by SDudley]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files from New York (state)]]

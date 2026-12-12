@@ -1,0 +1,27 @@
+=={{int:filedesc}}==
+{{Musical work
+|composer=Michael J. Shea
+|lyrics_writer=John F. Shea
+|performer=Notre Dame University Band
+|title=Notre Dame Victory March
+|description={{en|1=A 1925 recording of the "Notre Dame Victory March", the University of Notre Dame fight song played by the Notre Dame University Band.}}
+|composition_date=1908
+|performance_date=1925-12-16
+|notes=
+|references=
+|record_label=Victor
+|record_ID=19932-A
+|source=Victor Record 19932-A
+|permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-auto-record-expired|deathyear=1965}}
+
+[[Category:Band of the Fighting Irish]]
+[[Category:Fight songs]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files of 1925]]
+
+{{Closed captions}}

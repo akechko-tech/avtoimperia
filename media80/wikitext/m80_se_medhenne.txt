@@ -1,0 +1,32 @@
+{{Musikverket-audio
+| title = Med henne, hambo av Häggbom
+| description = {{sv|1='''Medverkande''': Bröderna Pettersson & Co, Sundsvall
+
+'''Matrisnummer''': 942Am / 7-288201}}
+| performance_date = 1921-01-19
+| performance_place = Stockholm, Hotell Carlton
+| performer = Bröderna Pettersson & Co
+| composer = Axel Häggbom
+| record_label = {{Q|Q1521373}}: X 1004
+| ID = 78F_0116B
+| source =
+
+[https://katalog.visarkiv.se/lib/views/rec/ShowRecord.aspx?id=629452 78F_0116B]
+{{Visarkivet cooperation project}}
+| permission = {{Cc-zero-Musikverket|url=https://urn.kb.se/resolve?urn=urn:nbn:se:statensmusikverk-56467|date=2023-11-17}}
+| notes = {{sv|1='''Inspelningsformat''': Grammofonskiva 78 rpm, 25 cm
+
+'''Digitaliseringsdatum''': 2026-08-25
+
+'''Digitaliseringsformat''': Arkivfil: 96 kHz, 24 bit mono wave
+
+'''Digitaliserare''': Svenskt visarkiv / Enheten för ljud och rörlig bild
+
+'''Digitaliseringsutrustning''': OS: Windows 11 Enterprise 23H2. AD-Omvandlare: Lynx Hilo, Ljudkort: Motu 24Ai.<br />Grammofon: Technics SL-1000MKIIP, nålmikrofon: Shure M97/SS35C 3.3ET. Förförstärkare Sentec EQ10 off/200/8000Hz. Programvara: Adobe Audition 2024
+
+'''Digitaliseringskommentar''': Två arkivfiler sparade: en via EQ en utan EQ: R1}}
+}}
+
+[[Category:Media contributed by the Swedish Performing Arts Agency: 2026-11]]
+[[Category:Uploaded with OpenRefine]]
+[[Category:Audio files of 1921]]

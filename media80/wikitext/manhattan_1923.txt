@@ -1,0 +1,29 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=This is from the Library of Congress' National Jukebox.
+
+Recording Catalog Number
+A3990
+
+Recording Matrix Number
+77274 (Matrix ID)
+
+Recording Take Number
+7}}
+|date=1923-06-15
+|source=[https://www.loc.gov/item/jukebox-657309/ Library of Congress]
+|author=Prince's Band
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-old-auto-record-expired|country=US|deathyear=1932}}
+
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files of 1923]]
+[[Category:Manhattan Beach (Sousa march)]]
+[[Category:Audio files of music by John Philip Sousa]]
+[[Category:Audio files uploaded by SDudley]]

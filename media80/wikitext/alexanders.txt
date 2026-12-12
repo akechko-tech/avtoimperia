@@ -1,0 +1,25 @@
+== {{int:filedesc}} ==
+{{Information
+|description=Historically significant 1911 recording by duo [[Wikipedia:Arthur Collins (singer)|Arthur Collins]] and [[Wikipedia:Byron G. Harlan|Byron G. Harlan]] of "[[Wikipedia:Alexander's Ragtime Band|Alexander's Ragtime Band]]" (1911), originally composed by [[Wikipedia:Irving Berlin|Irving Berlin]]. Recorded for [[Wikipedia:Victor Records|Victor Records]] (#16908-B), this particular comedic duet of the song became a smash hit due to its farcical emphasis.
+|date=1911-05-23 (but possibly September 1911)
+|source=[https://www.youtube.com/watch?v=IRLss1W4Zkw YouTube]
+|author=[[Wikipedia:Arthur Collins (singer)|Arthur Collins]] and [[Wikipedia:Byron G. Harlan|Byron G. Harlan]] (vocals); [[Wikipedia:Irving Berlin|Irving Berlin]] (music and lyrics)
+|permission=
+|other versions=
+}}
+{{retouched|minor hiss reduction, reverb reduction, pop removal}}
+
+== {{int:license-header}} ==
+Recording{{PD-old-auto-record-expired|country=US|deathyear=1936}}
+Composition{{PD-old-auto-expired|country=US|deathyear=1989}}
+[[Category:Alexander's Ragtime Band]]
+[[Category:Audio files of phonograph cylinder recordings]]
+[[Category:Audio files of music]]
+[[Category:Music in 1911]]
+[[Category:Audio files of 1911]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of male vocalists]]
+[[Category:Arthur Collins (singer)]]
+[[Category:Byron George Harlan]]
+[[Category:Collins & Harlan]]

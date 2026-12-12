@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Paul Whiteman Concert Orchestra - Rhapsody in Blue Part 01}}
+|date=1924-06-10
+|source=https://www.loc.gov/item/jukebox-70342/
+|author={{Creator:George Gershwin}} (composer, piano performance) and Paul Whiteman Concert Orchestra (performance)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-expired}}
+
+[[Category:Music in 1924]]
+[[Category:Audio files of Rhapsody in Blue (Gershwin)]]
+[[Category:Media uploaded for Public Domain Day 2025]]

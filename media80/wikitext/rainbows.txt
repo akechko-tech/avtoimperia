@@ -1,0 +1,28 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=A 1918 sound recording released in [https://www.discogs.com/release/15382016-Harry-Fox-Arthur-Fields-And-Peerless-Quartette-Im-Always-Chasing-Rainbows-I-Wonder-What-Theyre-Doing March 1919]. Date provided below is the recording date.
+|Source=[https://www.loc.gov/item/jukebox-658866/ Library of Congress]
+|Date=1918-05-16
+|Author=Recording: Harry Fox
+
+Words: Joseph McCarthy
+
+Music: {{Creator:Harry Carroll}}
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+Recording: {{PD-old-auto-record-expired|country=US|deathyear=1959}}
+
+Words:{{PD-old-auto-expired|country=US|deathyear=1943}}
+
+Music:{{PD-old-auto-expired|country=US|deathyear=1962}}
+
+[[Category:Audio files of 1918]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files uploaded by SDudley]]
+[[Category:Audio files from New York (state)]]
+[[Category:I'm Always Chasing Rainbows]]
+[[Category:Harry Fox]]

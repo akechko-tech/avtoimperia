@@ -1,0 +1,14 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Victor gramophone record of "Funiculi, Funicula", sung by Ferruccio Giannini, alongside his chorus and his band}}
+|date=1903-06-26
+|source=YouTube, Tim Grazyk
+|author=Denza, Ferruccio Giannini, Royal Marine Band of Italy, Giannini male chours, Victor Talking Machine Co.
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-expired}}{{PD-old-70}}{{PD-US}}
+
+[[Category:audio files]]

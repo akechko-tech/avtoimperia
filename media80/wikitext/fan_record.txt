@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Adjutant's Call" performed by the Ceremonial Brass and Concert Band of the United States Air Force Band. Track 35 from ''Ceremonial Music'' (1993).}}
+|date=1993
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+|author=Performance: United States Air Force Band, Ceremonial Brass and Concert Band; Recording: United States Air Force
+|permission=
+|other versions=
+}}
+
+This information is based on the metadata in the file provided by the United States Air Force. It has not been independently verified, and it may be incorrect.
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+[[Category:Audio files of music by the United States Air Force Band]]
+[[Category:Bugle calls]]

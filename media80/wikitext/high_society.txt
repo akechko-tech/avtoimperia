@@ -1,0 +1,22 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=The date given is the recording date. Released as Columbia A1038.}}
+|date=1911-05-05
+|source=[https://www.loc.gov/item/jukebox-645784/ Library of Congress]
+|author=Recording: Prince's Military Band
+
+Composition: Porter Steele
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+Recording {{PD-US-record-expired|country=US}} Composition {{PD-old-auto-expired|country=US|deathyear=1966}}
+
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files of 1911]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files uploaded by SDudley]]
+[[Category:WAV files]]
+[[Category:Audio files from New York (state)]]
+[[Category:High Society (1901 composition)]]

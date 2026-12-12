@@ -1,0 +1,40 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=Glenn Miller
+
+|Source=https://www.youtube.com/watch?v=vLg4AoWmod8
+|Date={{Before|1944-12}}
+|Author=Glenn Miller
+*Trumpet: John Best
+*Guitar, Trumpet: Bobby Hackett
+*Trumpet: Steve Lipkins
+*Trumpet: Billy May
+*Trumpet: R.D. McMickle
+*Trombone: Frank J. D'Annolfo
+*Trombone: Jimmy Priddy
+*Trombone: Paul Tanner
+*Saxophone: Tex Beneke
+*Saxophone: Ernie Caceres
+*Saxophone: Al Klink
+*Saxophone: Lloyd "Skip" Martin
+*Saxophone: Wilbur Schwartz
+*Piano: Chummy MacGregor
+*Guitar: Jack Lathrop
+*Bass: Doc Goldberg
+*Drums: Moe Purtill
+*Reissue producer: Barry Feldman
+*Composer: Geo Lottman
+*Composer: Alfred H. Miles
+*Recording engineer: Doug Pomeroy
+*Composer: Dominico Savino
+*Composer: Arthur Chad Zimmerman
+|Permission=
+;Composition
+{{PD/1923|1916}}
+;Performance
+{{PD-old-auto|1944}}
+|other_versions=
+}}
+
+[[Category:Anchors Aweigh]]
+[[Category:Glenn Miller]]

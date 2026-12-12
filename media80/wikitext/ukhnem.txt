@@ -1,0 +1,17 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{ru|1=Песня "Эй, ухнем", исполненная Альбертом Янпольским.}}
+|Source={{IA|78_ei-uchnam-barge-song_albert-janpolski_gbia0420591b}}
+|Date=1912
+|Author=Victor Records
+|Permission=
+|other_versions=
+}}
+
+{{PD-US-record-expired}}
+
+[[Category:The Song of the Volga Boatmen]]
+[[Category:Audio files of songs in Russian]]
+[[Category:Audio files of male vocalists]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files of 1912]]

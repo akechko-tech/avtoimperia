@@ -1,0 +1,39 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         =[[w:John Kellette|John Kellette]]
+ |lyrics_writer    =
+ |performer        =[[w:Ben Selvin|Selvin's Novelty Orchestra ]]
+ |title            = I'm Forever Blowing Bubbles——Waltz
+ |description      = {{en|The waltz ''[[w:I'm Forever Blowing Bubbles|I'm Forever Blowing Bubbles]]'' was a major Tin Pan Alley hit, and was performed and recorded by several singers and bands in late 1919 and 1920. This version by [[w:Selvin's Novelty Orchestra|Selvin's Novelty Orchestra]], held the number one spot for four weeks late in 1919, and ranked number 6 for the year.}}
+ |composition_date =
+ |performance_date = 1919
+ |notes={{en|1=Digitized at 78 revolutions per minute. Four stylii were used to transfer this record. They are 3.8 mil truncated conical, 2.3 mil truncated conical, 2.8 mil truncated conical, 3.3 mil truncated conical.}}
+ |record_ID        ='''Matrix number''': 18603A
+'''Catalog number''': 18603-A
+ |image            = I'm Forever Blowing Bubbles - Selvin's Novelty Orchestra label.png
+ |references       =
+ |source           ={{Internet Archive link|78_im-forever-blowing-bubbles_selvins-novelty-orchestra-jaan-kenbrovin-john-w.-kelle_gbia0013402a}}
+ |permission       =
+ |other_versions   =
+ |other_fields     = {{Information field |name=B-Side |value=''[https://archive.org/details/78_yearning_joseph-c.-smiths-orchestra-neil-moret-dave-stamper-hugo-frey-and-josef-ru_gbia0013402b Yearning]''}}
+{{Information field |name=Technical Notes |value=Acoustic}}
+{{Information field |name=Addeddate |value=2017-08-06 03:57:19}}
+{{Information field |name=Boxid |value=IA1501110}}
+{{Information field |name=Collection-catalog-number |value=GBIA0013402A}}
+{{Information field |name=Condition |value=Fair}}
+{{Information field |name=External-identifier |value=[https://archive.org/search?query=external-identifier%3A%22urn%3Amatrix_no%3A18603A%22 urn:matrix_no:18603A]}}
+{{Information field |name=External_metadata_update |value=2019-04-10T10:46:43Z}}
+{{Information field |name=Genre |value=Instrumental}}
+{{Information field |name=Identifier |value=78_im-forever-blowing-bubbles_selvins-novelty-orchestra-jaan-kenbrovin-john-w.-kelle_gbia0013402a}}
+{{Information field |name=Location |value=USA}}
+{{Information field |name=Run time |value=00:03:37}}
+{{Information field |name=Scanner |value=Internet Archive Python library 1.5.0}}
+{{Information field |name=Scanningcenter |value=George Blood, L.P.}}
+}}
+
+=={{int:license-header}}==
+
+{{Template:PD-US-record-expired}}
+
+[[Category:I'm Forever Blowing Bubbles]]
+[[Category:Audio files from Victor Records]]

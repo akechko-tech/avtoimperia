@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Daisy Bell" Composed by Harry Dacre, Performed By Edward M Favor.
+
+This song is featured in many notable Movies, Anime and TV Shows, most famously performed by HAL 9000 in 2001: A Space Odyssey. Recently, Stranger Things included a version played on a Wurlitzer Carousel Organ of this song in Season 3 and its soundtrack. TikTok also played host to several recordings of this song recently, and has been used to create surreal visuals due to its association with the computerised voices of the 60s - 70s
+}}
+|date=1894
+|source={{From YouTube|1=PqvuNb8DevE|2='Daisy Bell' - Original 1894 Phonograph Recording with Lyrics}}
+|author=Composed by Harry Dacre, Performed By Edward Addison Favor/Ed Favor/Edward M Favor.
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD/1923|1936}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:1894 works in the United States]]

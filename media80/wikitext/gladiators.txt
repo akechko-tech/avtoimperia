@@ -1,0 +1,24 @@
+=={{int:filedesc}}==
+{{Musical work
+|composer=[[:en:Julius Fučík (composer)|Julius Fučík]] (1872–1916)
+|lyrics_writer=
+|performer=United States Marine Band, conducted by Timothy W. Foley.
+|title="Entrance of the Gladiators"
+|description={{en|1="Entrance of the Gladiators", performed and recorded by the United States Marine Band circa 1999.}}
+|composition_date=1897
+|performance_date={{circa|1999}}
+|notes=
+|references=
+|source=https://www.marineband.marines.mil/Audio-Resources/Educational-Series/Live-in-Concert/ https://www.youtube.com/watch?v=r0105ht0yoc
+|permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+;Composition
+{{PD/1923|1916}}
+;Performance
+{{PD-USGov-Military-Marine Corps}}
+[[Category:Martial music]]
+[[Category:Entrance of the Gladiators]]
+[[Category:Audio files of music by Julius Fučík]]

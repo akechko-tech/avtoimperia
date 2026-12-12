@@ -1,0 +1,22 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=So Long Oo-Long (How Long You Gonna Be Gone?) - played by the Van Eps Quartet.
+
+Original music by Burt Kalmar & Harry Ruby. Arranged for banjo by Ruby Brooks}}
+|date=1920
+|source=Victor Records
+https://archive.org/details/78_so-long-oo-long-how-long-you-gonna-be-gone_van-eps-quartet-kalmar-ruby-brooks_gbia0105536a
+|author=by Bert Kalmar & Harry Ruby
+arranged by Ruby Brooks
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired}}
+
+[[Category:Harry Ruby]]
+[[Category:Audio files of banjo music]]
+[[Category:Fred Van Eps]]
+[[Category:Ruby Brooks recordings]]

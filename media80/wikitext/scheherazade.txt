@@ -1,0 +1,27 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=
+{{en|1=Scheherazade, Symphonic Suite, Op. 35. The San Francisco Symphony Orchestra conducted by Pierre Monteux. Violin solo by Naoum Blinder. Recorded March 3 & 4, 1942 in the War Memorial Opera House in San Francisco. Victor DM-920. Transferred and restored from the original 78 set.}}
+{{fr|1=La suite symphonique Shéhérazade [[:fr:Shéhérazade (Rimski-Korsakov)|Shéhérazade ]], de Nikolai Rimsky-Korsakov, Op. 35: I. ''La mer et le vaisseau de Simbad'', interprétée par  l'orchestre symphonique de San Francisco dirigé par Pierre Montreux avec Naoum Blinder en premier violon. Enregistrement des 3 et 4 mars 1942 à l'opéra du Mémorial de la Guerre à San Francisco.}}
+|Source=https://archive.org/details/Sheherazade
+|Date=1888
+:March 3 & 4, 1942
+|Author={{Creator:Nikolai Rimsky-Korsakov}} 
+:The San Francisco Symphony Orchestra conducted by Pierre Monteux. Violin solo by Naoum Blinder.
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+{{Cc-zero}}
+
+==See also==
+→ 2nd movement: [[File:Rimsky-Korsakov. Scheherazade, Symphonic Suite, Op. 35 - 02 The Story Of The Kalandar Prince.ogg|250px]]
+
+{{Media of the day|2014|09|18}}
+
+[[Category:Audio files of Rimsky-Korsakov - Scheherazade|#1]]
+[[Category:Sindbad]]
+[[Category:Audio files of music by Nikolai Rimsky-Korsakov]]
+[[Category:Audio files of classical music by the San Francisco Symphony Orchestra]]
+[[Category:Audio files of music directed by Pierre Monteux]]

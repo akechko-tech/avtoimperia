@@ -1,0 +1,14 @@
+{{Information
+|Description={{en|The march ''Who's Who in Navy Blue'' by [[:en:John Philip Sousa|John Philip Sousa]], played by the U.S. Marine Band for the album ''Semper Fidelis: Music of John Philip Sousa''}}
+|Source=[http://marineband.usmc.mil/audio_resources/discography/semper.htm Semper Fidelis: Music of John Philip Sousa]
+|Date=*Composition: 1920
+*Performance: 1989
+|Author=*Composition: John Philip Sousa
+*Performance: U.S. Marine Band
+|Permission=;Composition{{PD-1923}}
+;Performance{{PD-USGov-Military-Marines}}
+|other_versions=
+}}
+[[Category:Compositions by John Philip Sousa]]
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Military marches]]

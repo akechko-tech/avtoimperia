@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=Город Николаев, Давид Медов, акк. оркестр, Columbia, 1923}}
+|date=1923
+|source=https://www.russian-records.com/details.php?image_id=50342
+|author=David Medoff, Columbia Records
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-expired}}
+
+[[Category:David Medoff]]
+[[Category:Marusya Poisoned Herself]]

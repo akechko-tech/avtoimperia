@@ -1,0 +1,16 @@
+{{Information
+|Description={{en|1=The "March of the Mogul Emperors" from ''[[:en:The Crown of India|The Crown of India Suite]]'' by [[:en:Edward Elgar|Edward Elgar]], in a transcription by Frank Winterbottom, played by the U.S. Marine Band for the album ''Music From the Land of Hope and Glory'' under the direction of Col. Michael J. Colburn.}}
+|Source=''[http://marineband.usmc.mil/audio_resources/discography/hopeandglory.htm Music From the Land of Hope and Glory]''
+|Date=*Composition: 1912
+*Transcription: ca. 1913
+*Performance: 2008
+|Author=*Composition: [[:en:Edward Elgar|Edward Elgar]] (1857–1934)
+*Transcription: Frank Winterbottom (1861–1930)
+*Performance: United States Marine Band
+|Permission=;Performance{{PD-USGov-Military-Marines}}
+;Composition{{PD-old-auto-expired|deathyear=1934}}
+|other_versions=
+}}
+
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:Audio files of music by Edward Elgar]]

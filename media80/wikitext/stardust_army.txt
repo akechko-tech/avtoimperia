@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Stardust by U.S. Army Blues}}
+|date=2013-03-06
+|source=[https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_05_-_The_US_Army_Blues_-_Stardust Stardust by U.S. Army Blues]
+|author=[https://freemusicarchive.org/music/US_Army_Blues/ U.S. Army Blues]
+|permission=
+|other versions=
+}}
+{{LicenseReview|site=[https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_05_-_The_US_Army_Blues_-_Stardust Stardust by U.S. Army Blues]|user=Sennecaster|date=2026-03-23}}
+
+=={{int:license-header}}==
+{{cc0}}
+
+[[Category:Jazz music from Free Music Archive]]
+[[Category:Blues music from Free Music Archive]]
+[[Category:Big band/swing music from Free Music Archive]]

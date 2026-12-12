@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1909 sound recording of The Cakewalk in the sky by the Victor Dance Orchestra.}}
+|date=1909
+|source=https://adp.library.ucsb.edu/index.php/matrix/detail/1000003729/C-6882-The_cakewalk_in_the_sky
+|author=Ben Harney (composer) ; Victor Dance Orchestra (performer).  
+Additional credits: Arthur Pryor (instrumentalist : trombone); Jacob C. Fuchs (instrumentalist : cornet);
+P. Bianculli (instrumentalist : mandolin); Walter B. Rogers (conductor)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired}}
+
+[[Category:Ben Harney]]
+[[Category:Music in 1909]]
+[[Category:Victor Records artists]]
+[[Category:Ragtime]]
+[[Category:Audio files of ragtime music]]

@@ -1,0 +1,30 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=From the Library of Congress' National Jukebox.
+
+Media Size
+10-inch
+Recording Label
+Victor
+Recording Catalog Number
+18825
+Recording Matrix Number
+B-25675 (Matrix ID)}}
+|date=1921-10-27
+|source=[https://www.loc.gov/item/jukebox-42567/ Library of Congress]
+|author=Paul Whiteman Orchestra
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired|country=US}}
+
+[[Category:April Showers (song)]]
+[[Category:Audio files of 1921]]
+[[Category:Audio files of the Paul Whiteman Orchestra]]
+[[Category:October 1921 in the United States]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files uploaded by SDudley]]

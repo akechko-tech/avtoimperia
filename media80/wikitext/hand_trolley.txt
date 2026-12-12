@@ -1,0 +1,25 @@
+== {{int:filedesc}} ==
+{{Information
+| description = {{en|1=Hand Trolley
+<br>Lively yet quiet barroom-style ditty.}}
+| date = 2007-01-01
+| author={{Creator:Kevin MacLeod}}
+| source = mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hand%20Trolley.mp3
+<br>Info: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100211
+| permission = 
+https://creativecommons.org/licenses/by/3.0/
+| other fields = 
+{{Information field|name=Instruments|value=Piano}}
+{{Information field|name=Feel|value=Bouncy, Bright, Humorous}}
+{{Information field|name=Tempo|value=105 bpm}}
+{{Information field|name=Genre|value=Silent Film Score}}
+{{Information field|name=Length|value=1:35}}
+{{Information field|name=Instruments|value=Piano}}
+{{Information field|name=ISRC|value=USUAN1100211}}}}
+
+== {{int:license-header}} ==
+{{CC-BY-3.0|1=Hand Trolley Kevin MacLeod (incompetech.com)}}
+
+
+[[Category:Music files uploaded by Fæ]]
+[[Category:Silent film score music from Incompetech]]

@@ -1,0 +1,27 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=From the Library of Congress.
+
+Recording Label
+Victor
+Recording Catalog Number
+18093
+Recording Matrix Number
+B-17486 (Matrix ID)}}
+|date=1916-04-14
+|source=[https://www.loc.gov/item/jukebox-17295/ Library of Congress]
+|author=Hurtado Brothers Royal Marimba Band of Guatemala  and Ángel Gregorio Villoldo Arroyo
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-old-auto|deathyear=1919|country=Argentina}}{{PD-US-record-expired|country=US}}
+
+[[Category:El choclo]]
+[[Category:Audio files of 1916]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files from New Jersey]]
+[[Category:Audio files uploaded by SDudley]]

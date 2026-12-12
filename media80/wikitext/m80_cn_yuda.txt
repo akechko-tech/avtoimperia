@@ -1,0 +1,10 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{zh|1=高胡独奏 广东音乐 雨打芭蕉}}
+|Source         ={{own}}
+|Author         =Folk music, arranged by 丘鹤俦 in 《弦歌必读》, record by: [[User:David290|David290]], performed by :Zhang Peijian
+|Date           =Arranged in 1917
+|permission = {{PermissionTicket|id=2019040110006093|user=廣九直通車}}{{cc-by-sa-4.0|张沛坚{{en|1=Zhang Peijian}}}}
+|other_versions =
+}}
+[[Category:Erhu]]

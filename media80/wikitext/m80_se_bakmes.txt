@@ -1,0 +1,34 @@
+{{Musikverket-audio
+| title = Bakmes (Jämtland) Hambo
+| description = {{sv|1='''Medverkande''': Uttringe Gubbarne
+
+'''Matrisnummer''': 7012 e
+
+'''Anmärkning''': Enkelsidig.}}
+| performance_date = 1907
+| performance_place = Stockholm
+| performer = Sten Westerberg; Ludvig Thornquist; Gösta Runnquist; Gunnar Lalin
+| composer = Trad.
+| record_label = {{Q|Q1521373}}: G.C. -89123
+| ID = 78F_0356
+| source =
+
+[https://katalog.visarkiv.se/lib/views/rec/ShowRecord.aspx?id=629920 78F_0356]
+{{Visarkivet cooperation project}}
+| permission = {{Cc-zero-Musikverket|url=https://urn.kb.se/resolve?urn=urn:nbn:se:statensmusikverk-56467|date=2023-11-17}}
+| notes = {{sv|1='''Inspelningsformat''': Grammofonskiva 25 cm, 78 varv/min, mono
+
+'''Digitaliseringsdatum''': 2023-06-20
+
+'''Digitaliseringsformat''': Arkivfil: 96 kHz, 24 bit mono wave
+
+'''Digitaliserare''': Svenskt visarkiv / Enheten för ljud och rörlig bild
+
+'''Digitaliseringsutrustning''': OS: Windows 10 Pro. Ljudkort/ AD-Omvandlare: Lynx Hilo USB.<br />Grammofon: Technics SL-1000MKIIP, nålmikrofon: Shure M97/SS35C 2.0CT . Förförstärkare Sentec EQ10 / 300/8000Hz. Programvara: Adobe Audition 2020
+
+'''Digitaliseringskommentar''': Två arkivfiler sparade: en via EQ, en utan EQ: R1.}}
+}}
+
+[[Category:Media contributed by the Swedish Performing Arts Agency: 2026-11]]
+[[Category:Uploaded with OpenRefine]]
+[[Category:Audio files of 1907]]

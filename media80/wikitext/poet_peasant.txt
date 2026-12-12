@@ -1,0 +1,122 @@
+=={{int:filedesc}}==
+
+{{Musical_work
+ | composer =  | composition_date = 
+ | description = Label: Parlophone (Carl Lindström Company)
+
+Cat. no.: P 9213
+
+Order number: 20602
+
+Matrix/StamperID: 2-20602
+
+1st release date: 1928?
+
+1st recording date: 8 February 1928
+
+Place of recording: Carl Lindström AG, SO.33, Schlesische Straße 26, Berlin (German Reich)
+
+Author(s)/Composer(s): [[Wikipedia:Franz von Suppé|Franz von Suppé]] (1819-1895)
+
+Lyricist(s): [[Wikipedia:Karl Elmar|Karl Elmar]] (1815-1888)
+
+Conductor(s): [[Wikipedia:Frieder Weissmann|Frieder Weissmann]] (1893-1984)
+
+Performer(s): [[Wikipedia:Orchester der Staatsoper Berlin|Orchester der Staatsoper Berlin]] 
+
+Vocal range: instrumental
+
+Title/Work: Dichter und Bauer (Poet and Peasant) (operetta)
+
+Content: Ouverture - Part 2
+
+Genre(s): Operetta terminology
+
+Comments: RCM and ELP
+ | image = 
+ | lyrics_writer =  | notes = 
+ | other_fields = 
+ | other_versions = 
+ | performance_date = 
+ | performer =  | permission = {{Pdproject}} {{PD-old-70}}
+ | record_ID = 
+ | references = 
+ | source = {{Pdproject/source_url|Parlophon-p9213-20602}}
+ | title = 
+}}
+
+{{Uploaded with GWToolset
+ | gwtoolset-title = PDP-CH - Staatskapelle Berlin - Dichter und Bauer - Ouverture - Part 2 - Franz von Suppé - Parlophon-p9213-20602
+ | gwtoolset-url-to-the-media-file = http://pool.publicdomainproject.org/audio/flac/genres/classical/operetta_terminology/staatskapelle_berlin/parlophon-p9213-20602.flac
+}}
+
+
+
+<!-- <metadata_mapped_json>{"composer":null,"composition_date":null,"description":"Label: Parlophone (Carl Lindstr\u00f6m Company)\n\nCat. no.: P 9213\n\nOrder number: 20602\n\nMatrix\/StamperID: 2-20602\n\n1st release date: 1928?\n\n1st recording date: 8 February 1928\n\nPlace of recording: Carl Lindstr\u00f6m AG, SO.33, Schlesische Stra\u00dfe 26, Berlin (German Reich)\n\nAuthor(s)\/Composer(s): [[Wikipedia:Franz von Supp\u00e9|Franz von Supp\u00e9]] (1819-1895)\n\nLyricist(s): [[Wikipedia:Karl Elmar|Karl Elmar]] (1815-1888)\n\nConductor(s): [[Wikipedia:Frieder Weissmann|Frieder Weissmann]] (1893-1984)\n\nPerformer(s): [[Wikipedia:Orchester der Staatsoper Berlin|Orchester der Staatsoper Berlin]] \n\nVocal range: instrumental\n\nTitle\/Work: Dichter und Bauer (Poet and Peasant) (operetta)\n\nContent: Ouverture - Part 2\n\nGenre(s): Operetta terminology\n\nComments: RCM and ELP","image":null,"lyrics_writer":null,"notes":null,"other_fields":null,"other_versions":null,"performance_date":null,"performer":null,"permission":"{{Pdproject}} {{PD-old-70}}","record_ID":null,"references":null,"source":"{{Pdproject\/source_url|Parlophon-p9213-20602}}","title":null,"gwtoolset-title":"PDP-CH - Staatskapelle Berlin - Dichter und Bauer - Ouverture - Part 2 - Franz von Supp\u00e9 - Parlophon-p9213-20602","gwtoolset-url-to-the-media-file":"http:\/\/pool.publicdomainproject.org\/audio\/flac\/genres\/classical\/operetta_terminology\/staatskapelle_berlin\/parlophon-p9213-20602.flac"}</metadata_mapped_json> -->
+
+<!-- <metadata_raw>
+&lt;record&gt;
+
+&lt;description&gt;
+
+Label: Parlophone (Carl Lindström Company)
+
+Cat. no.: P 9213
+
+Order number: 20602
+
+Matrix/StamperID: 2-20602
+
+1st release date: 1928?
+
+1st recording date: 8 February 1928
+
+Place of recording: Carl Lindström AG, SO.33, Schlesische Straße 26, Berlin (German Reich)
+
+Author(s)/Composer(s): [[Wikipedia:Franz von Suppé|Franz von Suppé]] (1819-1895)
+
+Lyricist(s): [[Wikipedia:Karl Elmar|Karl Elmar]] (1815-1888)
+
+Conductor(s): [[Wikipedia:Frieder Weissmann|Frieder Weissmann]] (1893-1984)
+
+Performer(s): [[Wikipedia:Orchester der Staatsoper Berlin|Orchester der Staatsoper Berlin]] 
+
+Vocal range: instrumental
+
+Title/Work: Dichter und Bauer (Poet and Peasant) (operetta)
+
+Content: Ouverture - Part 2
+
+Genre(s): Operetta terminology
+
+Comments: RCM and ELP
+
+&lt;/description&gt;
+
+&lt;date&gt;1928&lt;/date&gt;
+
+&lt;source&gt;{{Pdproject/source_url|Parlophon-p9213-20602}}&lt;/source&gt;
+
+&lt;author&gt;{{Creator:Franz von Suppé}}&lt;/author&gt;
+
+&lt;permission&gt;{{Pdproject}} {{PD-old-70}}&lt;/permission&gt;
+
+&lt;url&gt;http://pool.publicdomainproject.org/audio/flac/genres/classical/operetta_terminology/staatskapelle_berlin/parlophon-p9213-20602.flac&lt;/url&gt;
+
+&lt;title&gt;PDP-CH - Staatskapelle Berlin - Dichter und Bauer - Ouverture - Part 2 - Franz von Suppé - Parlophon-p9213-20602&lt;/title&gt;
+
+&lt;/record&gt;
+</metadata_raw> -->
+
+
+
+[[Category:Parlophone]]
+[[Category:Music in 1928]]
+[[Category:Audio files of music by Franz von Suppé]]
+[[Category:Staatskapelle Berlin]]
+[[Category:FLAC files of Dichter und Bauer]]
+[[Category:Frieder Weissmann]]
+[[Category:Swiss Foundation Public Domain]]
+[[Category:Staatsoper Unter den Linden (1920s)]]
+[[Category:Overtures (music)]]
+[[Category:Operetta music]]

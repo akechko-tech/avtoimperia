@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=MIDI Recording of Scott Joplin’s Fig Leaf Rag}}
+|date=2023-08-14
+|source={{own}}
+|author=[[User:Themystifying|Themystifying]]   (Composition by Scott Joplin)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+For the recording:
+{{self|cc-zero}} 
+For the composition: 
+{{Pd/1923|1917}}
+
+[[Category:Audio files of ragtime music]]

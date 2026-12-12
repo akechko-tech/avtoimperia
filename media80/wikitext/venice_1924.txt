@@ -1,0 +1,26 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1924 sound recording of a song from Ziegfield Follies of 1923}}
+|date=1924
+|source=https://adp.library.ucsb.edu/index.php/matrix/detail/800003374/B-29303-So_this_is_Venice
+|author=Composers and lyricists:Grant Clarke (lyricist)	
+Harry Warren (arranger)	
+Edgar Leslie (lyricist)
+
+Performers: Paul Whiteman Orchestra (Musical group)	
+Ed Smalle (vocalist : tenor vocal)	
+Mario Perry (instrumentalist : accordion)	
+Paul Whiteman (leader)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired}}
+
+[[Category:Audio files of 1924]]
+[[Category:Audio files of the Paul Whiteman Orchestra]]
+[[Category:Ed Smalle]]
+[[Category:Grant Clarke]]
+[[Category:Harry Warren]]
+[[Category:Edgar Leslie]]

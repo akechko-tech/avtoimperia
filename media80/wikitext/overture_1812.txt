@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|description={{it|1=Op.49 Ouverture solennelle 1812}}
+|date=1951-01
+|source=[https://archive.org/details/lp-00629_BeG Archive.org]
+|author='''author''': Pyotr Ilyich Tchaikovsky<br/>
+'''performer''': Concertgebouw Orchestra (Amsterdam) directed by Paul van Kempen
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-EU-audio}}
+
+[[Category:Audio files of 1812 Overture| ]]
+[[Category:Concertgebouw, Amsterdam]]
+[[Category:Overtures (music)]]
+[[Category:1951 in Amsterdam]]
+[[Category:Paul van Kempen]]

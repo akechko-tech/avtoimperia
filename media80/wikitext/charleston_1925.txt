@@ -1,0 +1,24 @@
+=={{int:filedesc}}==
+{{Musical work
+|composer={{Creator|Wikidata=Q550541}}
+|lyrics_writer={{Creator|Wikidata=Q5056201}}
+|performer=Golden Gate Orchestra (California Ramblers)
+|title=The Charleston
+|description={{en|1=A 1925 recording of "The Charleston" by the Golden Gate Orchestra.}}
+|composition_date=1923
+|performance_date=1925-04-02
+|notes=
+|references=
+|record_label=Edison
+|record_ID=51542-R
+|source=https://archive.org/details/edison-51542_01_10292
+|permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-auto-record-expired|deathyear=1955}}
+
+[[Category:Audio files of songs of the United States]]
+[[Category:Audio files from Edison Records]]
+[[Category:Audio files of 1925]]

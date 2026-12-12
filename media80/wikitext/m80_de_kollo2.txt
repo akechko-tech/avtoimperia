@@ -1,0 +1,19 @@
+{{Information
+|Description    ={{en|1=Performer: Dacapo-Lyrophon-Orchester<br>
+Title/Work: Walzer aus der Operette [[Wikipedia:de:Drei alte Schachteln|Drei alte Schachteln]]<br>
+Composer: [[Wikipedia:Walter Kollo|Walter Kollo]] (1878-1940)<br>
+Genre: Waltz<br>
+First recording date: 1917<br>
+First release date: 1917}}
+|Source         =http://pool.publicdomainproject.org/index.php/Dacapo-lyrophon-20580
+|Author         =[[User:Pdproject|Carl Flisch]]
+|Date           =2012-11-22
+|Permission     =
+|other_versions =
+}}
+{{Pdproject-wmde}}
+{{PD-old-70-1923}}
+[[Category:Dacapo-Lyrophon-Record]]
+[[Category:1910s music]]
+[[Category:Walter Kollo]]
+[[Category:Swiss Foundation Public Domain]]

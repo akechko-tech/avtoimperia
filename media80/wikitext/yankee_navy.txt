@@ -1,0 +1,29 @@
+=={{int:filedesc}}==  
+{{Musical work
+ |composer         = {{Creator|wikidata=Q295935}}
+ |lyrics_writer    =
+ |performer        = United States Navy Band
+ |title            = “The Glory of the Yankee Navy” 
+|description={{en|1=A recording of John Philip Sousa’s 1909 march “The Glory of the Yankee Navy” performed by the U.S. Navy Band. On the 2006 album "Remembering the Navy Hour: Commemorating the 50th Anniversary of WWII"}}
+ |composition_date = 1909
+ |performance_date = 2006 
+ |notes            =
+ |record_label     =
+ |record_ID        =
+ |image            =  
+ |references       =
+|Source=Remembering the Navy Hour: Commemorating the 50th Anniversary of WWII 
+ |permission       =
+ |other_versions   =
+}}
+=={{int:license-header}}==
+;Performance 
+{{PD-USGov-Military-Navy}}
+;Composition
+{{PD-old-auto-expired|deathyear=1932}}
+
+
+[[Category:John Philip Sousa]]
+[[Category:Compositions by John Philip Sousa]]
+[[Category:United States Navy]]
+[[Category:United States Navy Band]]

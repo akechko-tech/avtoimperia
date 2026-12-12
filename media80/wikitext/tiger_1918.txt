@@ -1,0 +1,25 @@
+== {{int:filedesc}} ==
+{{Information
+ |description = {{en|"[[:w:en:Tiger Rag|Tiger Rag]]" by the [[:w:en:Original Dixieland Jass Band|Original Dixieland Jass Band]]}}
+ |date        = 1918
+ |source      = http://jazz-on-line.com/pageinterrogation.php
+ |author      = [[Original Dixieland Jass Band]]
+ |permission  =
+}} 
+
+== {{int:license-header}} ==
+===Composition===
+{{PD-old-50-expired}}
+
+===Recording===
+{{PD-US-record-expired}}
+
+[[Category:Music in 1918]]
+[[Category:Audio files of 1918]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of jazz music]]
+[[Category:Nick LaRocca]]
+[[Category:Tiger Rag]]
+[[Category:Original Dixieland Jass Band]]
+[[Category:B-flat major]]
+[[Category:A-flat major]]

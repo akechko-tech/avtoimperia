@@ -1,0 +1,13 @@
+{{Information
+|Description    ={{en|1=John Philip Sousa's ''Semper Fidelis March'', performed by the U. S. Navy Band's Ceremonial Band}}
+|Source         =[http://www.navyband.navy.mil/anthems/marches.htm] – [http://www.navyband.navy.mil/anthems/Honors%20Music/Marches/Semper%20Fidelis.MP3]
+|Author         =*Composition: [[:en:John Philip Sousa|John Philip Sousa]]
+*Performance: U.S. Navy Band
+|Date           =*Composition: 1888
+|Permission     =;Composition{{PD-US}}
+;Performance{{PD-USGov-Navy}}
+|other_versions =
+}}
+
+[[Category:Audio files of music by the United States Navy Band]]
+[[Category:Semper Fidelis (march)]]

@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Postwar song hit purportedly introduced to vaudeville by Sophie Tucker.
+
+Original 78rpm issued on Columbia A2687 - How’Ya Gonna Keep ‘Em Down On The Farm? (After They’ve Seen Paree) (Walter Donaldson-Joe Young-Sam Lewis) by Nora Bayes, orchestra conducted by Charles Prince, recorded in NYC December 20, 1918 .
+----------------------------------------------------------------------------------------------
+The three* MusicProf channels are home to The HITS ARCHIVES, YouTube’s most comprehensive collection of U.S. ‘popular music’ recordings from 1925 thru 1975. Discover thousands of original hit versions, conveniently arranged in year-by-year playlists and sorted alphabetically in your choice of either song title or artist name. Simply visit this channel’s home page (here: https://www.youtube.com/@the78prof72 ), scroll down the rows of playlist categories, choose a favorite year, click on “view full playlist,” and then pick out the songs that you want to hear. Enjoy the music!
+
+*  The78Prof   The45Prof   AnotherProf}}
+|date=1918 
+|source={{From YouTube|1=A_79VPps6KY|2=1918 Nora Bayes - How Ya Gonna Keep ‘Em Down On The Farm? (After They’ve Seen Paree)}}
+|author=Nora Bayes 
+}}
+
+=={{int:license-header}}==
+{{PD-old-auto-record-expired|country=US|deathyear=1947}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:Audio files of jazz music]]

@@ -1,0 +1,38 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|{{c|Sergei Rachmaninoff}}'s "{{c|Prelude in C sharp minor (Rachmaninoff)|''Prelude in C-sharp minor'', ''Op.'' 3}}", [[:en:Prelude in C-sharp minor (Rachmaninoff)|second]] of his five ''[[:en:Morceaux de fantaisie #Prelude in C♯ minor|Morceaux de fantaisie]]'' (''Fantasy Pieces''), performed by the author himself. This is {{c|Edison Records|Edison}} [[:en:Edison Disc Record|Diamond]] Disc 82187-R, Matrix 6742-C-2-3 [2-1]. Recorded in 1919, released in December 1920.}}
+
+
+{{uk|«{{c|Prelude in C sharp minor (Rachmaninoff)|Прелюдія до-дієз мінор}}», написана і виконана {{c|Sergei Rachmaninoff|Сергієм Рахманіновим}}, випущена в грудні 1920 року.}}
+|Source=[http://www.nps.gov/archive/edis/edisonia/classical.htm U.S. National Park Service Menlo Park division]
+|Date=1920-12
+|Author={{Creator:Sergei Rachmaninoff}}
+|Permission=
+|other_versions=This is a cleaned up and restored copy of [[:File:Prelude 3 2 Rach playing.ogg|Prelude 3 2 Rach playing.ogg]], restored by [[User:Adam Cuerden|Adam Cuerden]].
+
+Sheet music (only three measures):
+{{f|Rachmaninoff example.png}}
+}}
+
+=={{Assessment}}==
+{{Media of the day|2022|02|09}}
+
+== {{int:license-header}} ==
+{{PD-old-auto-record-expired|deathyear=1943}}
+
+== {{Original upload log}} ==
+{{original description|en.wikipedia|Sergei+Rachmaninoff+performs+Rachmaninoff%27s+Prelude+in+C+sharp+minor%2C+Op.+3.ogg}}
+* 2009-10-08 05:41 [[:en:User:Adam Cuerden|Adam Cuerden]] 0×0× (1874409 bytes) ''<nowiki>{{Information  |Description    =  Prelude in C sharp minor, Op. 3, composed and performed by [[Sergei Rachmaninoff]]. This is Edison Diamond Disc 82187-R, Matrix 6742-C-2-3 [2-1].  NPS object catalog number: EDIS 73898   |Source         = [http://www.nps.</nowiki>''
+
+[[Category:Music in 1892]]
+[[Category:1892 works]]
+[[Category:Prelude in C sharp minor (Rachmaninoff)]]
+[[Category:Audio files of music by Sergei Rachmaninoff]]
+[[Category:Quadruple meter]]
+[[Category:Audio files of music performed by Sergei Rachmaninoff]]
+[[Category:Music of New York City]]
+[[Category:Audio files from Edison Records]]
+[[Category:Music in 1919]]
+[[Category:1919-04-24]]
+[[Category:Music in 1920]]
+[[Category:December 1920]]

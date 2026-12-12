@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=It's part of a policeman's duty by Vest Tilley in 1907}}
+|date=1907-01-02
+|source=http://cylinders.library.ucsb.edu/search.php?nq=1&query_type=author&query=Tilley,+Vesta
+|author=Vesta Tilley
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-old-70}}
+
+[[Category:Vesta Tilley]]
+[[Category:Audio files of songs]]

@@ -1,0 +1,16 @@
+{{Information
+|Description    ={{en|1=Movement IV of "The Planets" by Gustav Holst, ''Jupiter, the Bringer of Jollity''. Performed by the U.S. Air Force Heritage of America Band in a transcription by Merlin Patterson, edited by Capt. Lang and MSgt Aldo Forte for their 1998 C.D. ''Frontiers''}}
+|Source         =http://www.heritageofamericaband.af.mil/recordings/frontiers.asp
+|Author         =*Performance: United States Air Force Band
+*Composition: [[:en:Gustav Holst|Gustav Holst]]
+|Date           =*Composition: 1914–16
+*Performance: 1998
+|Permission     =;Performance
+{{PD-USGov-Military-Air Force}}
+;Composition
+{{PD-old-auto-expired|deathyear=1934}}
+|other_versions =
+}}
+
+[[Category:The Planets Suite]]
+[[Category:Audio files of music by the United States Air Force Heritage of America Band]]

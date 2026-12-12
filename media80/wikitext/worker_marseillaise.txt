@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=Гимн Российской Республики и РДФР (''«[[:w:ru:Рабо́чая Марселье́за|Рабо́чая Марселье́за]]»'' — русская революционная песня). C ноября 1917 по июль 1918 г. в [[w:ru:Российская Социалистическая Федеративная Советская Республика|Российской Социалистической Федеративной Советской Республики]] официального гимна не было: использовались и Интернационал и Рабочая Марсельеза}}
+{{en|1=State Anthem of The Russian Republic (''[[:w:en:Worker's Marseillaise|The Worker's Marseillaise]]'' is a Russian revolutionary song).}}
+|date=1917-03-19
+|source=[https://hub.hitplayer.ru/?s=%D0%B3%D0%B8%D0%BC%D0%BD%20%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9%20%D1%80%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8%20%D0%B8%20%D1%80%D1%81%D1%84%D1%81%D1%80 1]
+|author=[[w:en:Russian Republic|Russian Republic]], Composed by [[:w:fr:Claude Joseph Rouget de Lisle|Claude Joseph Rouget de Lisle]]; arranged by [[:w:ru:Глазунов, Александр Константинович|Alexander Glazunov]]. 
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+'''Performance'''
+{{PD-Russia-expired}}
+
+'''Composition'''
+{{PD-old-expired|deathyear=1936}}
+
+'''Lyrics'''
+{{PD-old-expired|deathyear=1900}}
+
+[[Category:Recordings of La Marseillaise]]

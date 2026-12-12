@@ -1,0 +1,26 @@
+== {{int:filedesc}} ==
+{{Uploaded with en.wp UW marker|year=2013|month=10|day=08}}
+{{Information
+|Description = {{en|*Name of piece: 《陽關三疊》 Yangguan Sandie [Three Refrains on the Yang Pass Theme]
+*Original source of score: 【琴學入門】 Qinxue Rumen (1867)
+*Instrument: Guqin (with nylon strings)
+*Musician: [[:en:User:CharlieHuang|Charlie Huang]] (Charles R Tsua)
+*Recording location: Shaoyun Xuan, Birmingham, United Kingdom
+*Recording time: 6 Oct 2013
+
+[[:en:Category:Guqin|Category:Guqin]]}}
+|Source = Self-recording at home.<br/>
+'''Previously published:''' https://www.youtube.com/watch?v=3AZcw8TIuJY
+|Date = 2013-10-06
+|Author = [[User:CharlieHuang|CharlieHuang]]
+}}
+
+;Other information:
+{{en|Recorded to replace some old audio files recorded in 2006-2008. }}
+
+[[Category:Guqin music]]
+[[Category:Audio files of 2013]]
+[[Category:Audio files of music]]
+
+== {{int:license-header}} ==
+{{self|GFDL|cc-by-sa-3.0|migration=redundant}}

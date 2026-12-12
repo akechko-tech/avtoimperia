@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Grand March from Aida, recorded for the Italian Navy}}
+|date=1906
+|source={{Gallica|bpt6k1080380f}}
+|author=Società Italiana di Fonotipia - Milano
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-1924}}{{PD-Italy-audio}}{{PD-France}}
+
+[[Category:Audio files of Aida]]
+[[Category:Audio files of 1906]]
+[[Category:1906 works in Italy]]
+[[Category:Gramophone records]]

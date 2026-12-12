@@ -1,0 +1,14 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{zh|1=二胡演奏的二泉映月}}{{en|''Erquan Yingyue'' or ''Er Quan Ying Yue'' or ''The Moon reflecting in Erquan Pool'' or ''The Moon reflecting in the Second Spring'' played with an [[Erhu]]}}
+|Source         ={{own}}
+|Author         =Originally composed and performed by 阿炳 (Abing), record by: [[User:David290|David290]], performed by :Zhang Peijian
+|Date           =Originally composed and performed in 1950s
+|permission = {{PermissionTicket|id=2019040110005951|user=廣九直通車}}
+{{cc-by-sa-4.0|张沛坚{{en|1=Zhang Peijian}}}}
+|other_versions =
+}}
+[[Category:Abing]]
+[[Category:Music of China]]
+[[Category:Erhu]]
+[[Category:String instruments of China]]

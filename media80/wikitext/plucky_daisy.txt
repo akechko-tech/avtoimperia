@@ -1,0 +1,25 @@
+== {{int:filedesc}} ==
+{{Information
+| description = {{en|1=Plucky Daisy
+<br>Unsteady quaint day-in-the-park type theme.}}
+| date = 2007-01-01
+| author =  Kevin MacLeod
+| source = mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Plucky%20Daisy.mp3
+<br>Info: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100110
+| permission = 
+https://creativecommons.org/licenses/by/3.0/
+| other fields = 
+{{Information field|name=Instruments|value=Piano}}
+{{Information field|name=Feel|value=Bright, Bouncy}}
+{{Information field|name=Tempo|value=96 bpm}}
+{{Information field|name=Genre|value=Silent Film Score}}
+{{Information field|name=Length|value=2:50}}
+{{Information field|name=Instruments|value=Piano}}
+{{Information field|name=ISRC|value=USUAN1100110}}}}
+
+== {{int:license-header}} ==
+{{CC-BY-3.0|1=Plucky Daisy Kevin MacLeod (incompetech.com)}}
+
+
+[[Category:Music files uploaded by Fæ]]
+[[Category:Silent film score music from Incompetech]]

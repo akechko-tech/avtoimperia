@@ -1,0 +1,13 @@
+{{Information
+|Description={{en|The march "New York Hippodrome" by John Philip Sousa, played by the [[:en:United States Marine Band|United States Marine Band]]. Performed October 30, 2007 in Newport, Rhode Island during the 2007 National Concert Tour. Col. Michael J. Colburn, conducting.}}
+|Source=http://marineband.usmc.mil/audio_resources/web_exclusives/index.htm, also at https://archive.org/details/NewYorkHippodrome
+|Date=*Composition: 1915
+*Performance: {{date|2007|10|30}}
+|Author=*Composition: John Philip Sousa
+*Performance: United States Marine Band
+|Permission=;Composition{{PD-1923}}
+;Performance{{PD-USGov-Military-Marine Corps}}
+|other_versions=
+}}
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Compositions by John Philip Sousa]]

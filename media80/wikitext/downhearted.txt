@@ -1,0 +1,21 @@
+== {{int:filedesc}} ==
+{{Information
+|description={{en|1=Bessie Smith's historically significant 1923 cover of "Downhearted Blues." Recorded for Columbia Records.}}
+|date=1923-02-16
+|source=78 RPM disc
+|author=Music composed by Alberta Hunter and Lovie Austin.
+|permission=This recording of Down Hearted Blues by Bessie Smith (1894–1937) appears to have been recorded and published in 1923 in the US by Columbia Records, so copyright has expired for the sound recording. The US copyright to the 1922 musical composition by Love Austin (1887–1972) and Alberta Hunter (1895–1984) has also expired. 
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{Copyright information
+ |recording={{PD-old-auto-record-expired|deathyear=1937}}
+ |musical composition={{PD-old-auto-expired|deathyear=1984}}
+}}
+
+[[Category:Early blues]]
+[[Category:Music in 1923]]
+[[Category:Audio files of Bessie Smith]]
+[[Category:Audio files of 1923]]
+[[Category:Downhearted Blues (1922 composition)]]

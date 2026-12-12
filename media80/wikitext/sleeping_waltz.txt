@@ -1,0 +1,96 @@
+=={{int:filedesc}}==
+
+{{Musical_work
+ | composer = {{Creator:Pyotr Ilyich Tchaikovsky}} | composition_date = 
+ | description = Title/Work: [[Wikipedia:The Sleeping Beauty (ballet)|The Sleeping Beauty Waltz]]
+
+Content: -
+
+Genre(s): Ballet music, Waltzes
+
+Author(s)/Composer(s): [[Wikipedia:Pyotr Ilyich Tchaikovsky|Pyotr Ilyich Tchaikovsky]] (1840-1893)
+
+Music arranger(s): none
+
+Lyricist(s): none
+
+Performer(s): [[Wikipedia:Marek Weber|Marek Weber]] (1888-1964)
+
+Conductor: none
+
+Place of recording: London (United Kingdom)
+
+1st release date: 1938
+
+1st recording date: February 1938
+ | image = 
+ | lyrics_writer =  | notes = 
+ | other_fields = 
+ | other_versions = 
+ | performance_date = 1938
+ | performer =  | permission = {{Pdproject}} {{PD-old-70}}
+ | record_ID = 
+ | references = 
+ | source = {{Pdproject/source_url|Hmv-fkx110-2b4657}}
+ | title = 
+}}
+
+{{Uploaded with GWToolset
+ | gwtoolset-title = PDP-CH - Marek Weber, piano - Liebesträume, S 541, R 211 - Liebestraum No. 3 - Liszt - Hmv-fkx110-2b4657
+ | gwtoolset-url-to-the-media-file = http://pool.publicdomainproject.org/audio/flac/hmv/hmv-fkx110-2b4657.flac
+}}
+
+
+
+<!-- <metadata_mapped_json>{"composer":"{{Creator:Pyotr Ilyich Tchaikovsky}}","composition_date":null,"description":"Title\/Work: [[Wikipedia:The Sleeping Beauty (ballet)|The Sleeping Beauty Waltz]]\n\nContent: -\n\nGenre(s): Ballet music, Waltzes\n\nAuthor(s)\/Composer(s): [[Wikipedia:Pyotr Ilyich Tchaikovsky|Pyotr Ilyich Tchaikovsky]] (1840-1893)\n\nMusic arranger(s): none\n\nLyricist(s): none\n\nPerformer(s): [[Wikipedia:Marek Weber|Marek Weber]] (1888-1964)\n\nConductor: none\n\nPlace of recording: London (United Kingdom)\n\n1st release date: 1938\n\n1st recording date: February 1938","image":null,"lyrics_writer":null,"notes":null,"other_fields":null,"other_versions":null,"performance_date":"1938","performer":null,"permission":"{{Pdproject}} {{PD-old-70}}","record_ID":null,"references":null,"source":"{{Pdproject\/source_url|Hmv-fkx110-2b4657}}","title":null,"gwtoolset-title":"PDP-CH - Marek Weber, piano - Liebestr\u00e4ume, S 541, R 211 - Liebestraum No. 3 - Liszt - Hmv-fkx110-2b4657","gwtoolset-url-to-the-media-file":"http:\/\/pool.publicdomainproject.org\/audio\/flac\/hmv\/hmv-fkx110-2b4657.flac"}</metadata_mapped_json> -->
+
+<!-- <metadata_raw>
+&lt;record&gt;
+
+&lt;description&gt;
+Title/Work: [[Wikipedia:The Sleeping Beauty (ballet)|The Sleeping Beauty Waltz]]
+
+Content: -
+
+Genre(s): Ballet music, Waltzes
+
+Author(s)/Composer(s): [[Wikipedia:Pyotr Ilyich Tchaikovsky|Pyotr Ilyich Tchaikovsky]] (1840-1893)
+
+Music arranger(s): none
+
+Lyricist(s): none
+
+Performer(s): [[Wikipedia:Marek Weber|Marek Weber]] (1888-1964)
+
+Conductor: none
+
+Place of recording: London (United Kingdom)
+
+1st release date: 1938
+
+1st recording date: February 1938
+&lt;/description&gt;
+
+&lt;date&gt;1938&lt;/date&gt;
+
+&lt;source&gt;{{Pdproject/source_url|Hmv-fkx110-2b4657}}&lt;/source&gt;
+
+&lt;author&gt;{{Creator:Pyotr Ilyich Tchaikovsky}}&lt;/author&gt;
+
+&lt;permission&gt;{{Pdproject}} {{PD-old-70}}&lt;/permission&gt;
+
+&lt;url&gt;http://pool.publicdomainproject.org/audio/flac/hmv/hmv-fkx110-2b4657.flac&lt;/url&gt;
+
+&lt;title&gt;PDP-CH - Marek Weber, piano - Liebesträume, S 541, R 211 - Liebestraum No. 3 - Liszt - Hmv-fkx110-2b4657&lt;/title&gt;
+
+&lt;/record&gt;
+</metadata_raw> -->
+
+
+
+[[Category:HMV]]
+[[Category:Music in 1938]]
+[[Category:Audio files of music by Pyotr Ilyich Tchaikovsky]]
+[[Category:The Sleeping Beauty Waltz]]
+[[Category:Marek Weber]]
+[[Category:Swiss Foundation Public Domain]]

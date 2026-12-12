@@ -1,0 +1,14 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=Anitra's Dance from the Peer Gynt Suite No. 1, op. 46}}
+|Source         ={{Musopen|http://www.musopen.org/music/piece/1568}}
+|Author         =Musopen Symphony Orchestra
+|Date           =
+|Permission     =
+|other_versions ={{fl|Grieg - Peer Gynt Suite No. 1, Op. 46 - III. Anitra's Dance (Musopen Symphony).flac}}
+}}
+
+[[Category:Peer Gynt (Grieg)]]
+[[Category:Audio files of music by Edvard Grieg]]
+== {{int:license-header}} ==
+{{Cc-zero}}

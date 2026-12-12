@@ -1,0 +1,96 @@
+=={{int:filedesc}}==
+
+{{Musical_work
+ | composer = Johann Strauss II | composition_date = 
+ | description = Title/Work: [[Wikipedia:Wein, Weib und Gesang|Wein, Weib und Gesang]] (Wine, Woman, and Song), Op. 333
+
+Content: none
+
+Genre(s): [[Wikipedia:Waltz|Waltz]]
+
+Author(s)/(Composer(s): [[Wikipedia:Johann Strauss II|Johann Strauss II]] (1825-1899)
+
+Music arranger(s): none
+
+Lyricist(s): 
+
+Performer(s): Marek Weber and his Orchestra
+
+Conductor: [[Wikipedia:Marek Weber|Marek Weber]] (1888-1964)
+
+Place of recording: [[Wikipedia:Berlin|Berlin]] ([[wikipedia:German Reich|German Reich]])
+
+1st release date: 1927
+
+1st recording date:
+ | image = 
+ | lyrics_writer =  | notes = 
+ | other_fields = 
+ | other_versions = 
+ | performance_date = 1927
+ | performer =  | permission = {{Pdproject}} {{Pd-old-70}}
+ | record_ID = 
+ | references = 
+ | source = {{Pdproject/source_url|Hmv-eh55-4-040558}}
+ | title = 
+}}
+
+{{Uploaded with GWToolset
+ | gwtoolset-title = PDP-CH - Marek Weber and his Orchestra - Marek Weber - Wein, Weib und Gesang , Op. 333 - Johann Strauss II - Hmv-eh55-4-040558
+ | gwtoolset-url-to-the-media-file = http://pool.publicdomainproject.org/audio/flac/hmv/hmv-eh55-4-040558.flac
+}}
+
+
+
+<!-- <metadata_mapped_json>{"composer":"Johann Strauss II","composition_date":null,"description":"Title\/Work: [[Wikipedia:Wein, Weib und Gesang|Wein, Weib und Gesang]] (Wine, Woman, and Song), Op. 333\n\nContent: none\n\nGenre(s): [[Wikipedia:Waltz|Waltz]]\n\nAuthor(s)\/(Composer(s): [[Wikipedia:Johann Strauss II|Johann Strauss II]] (1825-1899)\n\nMusic arranger(s): none\n\nLyricist(s): \n\nPerformer(s): Marek Weber and his Orchestra\n\nConductor: [[Wikipedia:Marek Weber|Marek Weber]] (1888-1964)\n\nPlace of recording: [[Wikipedia:Berlin|Berlin]] ([[wikipedia:German Reich|German Reich]])\n\n1st release date: 1927\n\n1st recording date:","image":null,"lyrics_writer":null,"notes":null,"other_fields":null,"other_versions":null,"performance_date":"1927","performer":null,"permission":"{{Pdproject}} {{Pd-old-70}}","record_ID":null,"references":null,"source":"{{Pdproject\/source_url|Hmv-eh55-4-040558}}","title":null,"gwtoolset-title":"PDP-CH - Marek Weber and his Orchestra - Marek Weber - Wein, Weib und Gesang , Op. 333 - Johann Strauss II - Hmv-eh55-4-040558","gwtoolset-url-to-the-media-file":"http:\/\/pool.publicdomainproject.org\/audio\/flac\/hmv\/hmv-eh55-4-040558.flac"}</metadata_mapped_json> -->
+
+<!-- <metadata_raw>
+&lt;record&gt;
+
+&lt;description&gt;
+
+Title/Work: [[Wikipedia:Wein, Weib und Gesang|Wein, Weib und Gesang]] (Wine, Woman, and Song), Op. 333
+
+Content: none
+
+Genre(s): [[Wikipedia:Waltz|Waltz]]
+
+Author(s)/(Composer(s): [[Wikipedia:Johann Strauss II|Johann Strauss II]] (1825-1899)
+
+Music arranger(s): none
+
+Lyricist(s): 
+
+Performer(s): Marek Weber and his Orchestra
+
+Conductor: [[Wikipedia:Marek Weber|Marek Weber]] (1888-1964)
+
+Place of recording: [[Wikipedia:Berlin|Berlin]] ([[wikipedia:German Reich|German Reich]])
+
+1st release date: 1927
+
+1st recording date: 
+
+&lt;/description&gt;
+
+&lt;date&gt;1927&lt;/date&gt;
+
+&lt;source&gt;{{Pdproject/source_url|Hmv-eh55-4-040558}}&lt;/source&gt;
+
+&lt;author&gt;Johann Strauss II&lt;/author&gt;
+
+&lt;permission&gt;{{Pdproject}} {{Pd-old-70}}&lt;/permission&gt;
+
+&lt;url&gt;http://pool.publicdomainproject.org/audio/flac/hmv/hmv-eh55-4-040558.flac&lt;/url&gt;
+
+&lt;title&gt;PDP-CH - Marek Weber and his Orchestra - Marek Weber - Wein, Weib und Gesang , Op. 333 - Johann Strauss II - Hmv-eh55-4-040558&lt;/title&gt;
+
+&lt;/record&gt;
+</metadata_raw> -->
+
+
+
+[[Category:Swiss Foundation Public Domain]]
+[[Category:FLAC files of music by Johann Strauss II]]
+[[Category:Music in 1927]]
+[[Category:Audio files of classical music by Marek Weber and his orchestra]]

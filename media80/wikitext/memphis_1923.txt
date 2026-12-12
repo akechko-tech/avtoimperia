@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=1923 sound recording of W. C. Handy's "Memphis Blues" by the Ted Lewis Jazz Band}}
+|date=1923
+|source=https://adp.library.ucsb.edu/index.php/matrix/detail/2000028530/80763-The_Memphis_blues
+|author=W. C. Handy (composer); Ted Lewis Jazz Band (performer)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired}}
+
+[[Category:Music in 1923]]
+[[Category:The Memphis Blues]]
+[[Category:Ted Lewis]]

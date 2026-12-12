@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Original listing and sheet music here: https://musescore.com/user/36482158/scores/7679909?from=youtube_share 
+ Well here is a true rarity. You've heard of cakewalks from the Deep South? How about one deeper than that, from the Southern Hemisphere? Written by an established composer from Sydney, Australia in 1899. At the time Australia was still a colony, actually six separate British colonies which later became the states of the commonwealth of Australia starting in 1901.
+
+Original score source was from National Library of Australia Digital Collections at this link:
+https://nla.gov.au/nla.obj-166852325/view?partId=nla.obj-166852330
+
+This is a reproduction of the original score, no major changes were made.}}
+|date=1899
+|source={{From YouTube|1=fPZ9OXnPhxI|2=Pop-Corn Cake Walk and Two Step by May Summerbelle (1899)}}
+|author=May Summerbelle 
+}}
+
+=={{int:license-header}}==
+{{PD-old-assumed}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:1899 works in Australia]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of piano music]]

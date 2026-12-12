@@ -1,0 +1,15 @@
+=={{int:filedesc}}==
+{{Information
+|description={{nap|1=Chest'è 'a canzona 'e Mamma mia che vo' sapé. [[:File:Mamma mia che vo' sap%C3%A9%3F! %281909%29.djvu|Se trova na pubbrecazione 'e chesta dint' 'o 1909]], scritta 'a Ferdinando Russo, e cumposta 'a Emanuele Nutile. L'interpretazione è fatta 'a Fernando De Lucia (1860-1925) int'o 1911.}}
+|date=1911-01-03
+|source=Fonotipia Recordings Of 1911
+|author=Fernando De Lucia - Ferdinando Russo - Emanuele Nutile
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-70-1923}}{{PD-US-record-expired}}
+
+[[Category:Audio files in Neapolitan]]
+[[Category:1911 music in Naples]]

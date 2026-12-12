@@ -1,0 +1,27 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Neapolitan song "Funiculì, funiculà", sung by tenor Francesco Daddi (1864–1945) with piano accompaniment, record released by The Gramophone & Typewriter Ltd., London, United Kingdom in the year 1906 (matrix number: 3569e, face number: 2-52498)}}
+|date=1906-02-16 (sound recording), 1880 (composition)
+|source=[https://archive.org/details/FuniculiFuniculaDaddi Internet Archive], uploaded by archivist Emilio de Gogorza on November 9, 2018
+|author=Music by Luigi Denza (1846–1922), lyrics by Peppino Turco (1846–1903)
+|permission=
+|other versions=
+|other fields={{InFi|Noise removal|{{User|Hike395}}}}
+}}
+
+=={{int:license-header}}==
+Composition:
+{{PD-old-70-expired}}
+
+Sound recording:
+{{PD-US-record-expired}}
+{{PD-EU-audio}}
+
+Noise removal:
+{{cc0}}
+
+[[Category:Funiculì funiculà]]
+[[Category:Francesco Daddi]]
+[[Category:Audio files of music of Italy]]
+[[Category:Music in 1906]]
+[[Category:Audio files of 1906]]

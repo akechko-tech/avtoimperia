@@ -1,0 +1,13 @@
+{{Information
+|Description={{en|The overture ''Morning, Noon and Night in Vienna'' (''Ein Morgen, ein Mittag und ein Abend in Wien'') by [[:en:Franz von Suppé|Franz von Suppé]], played by the U.S. Marine Band at a concert at the Departmental Auditorium in Washington, D.C. in 1973, conducted by band director Lt. Col. Dale Harpham}}
+|Source=[http://www.marineband.usmc.mil/audio_resources/discography/fife_drum.htm From Fife and Drum]
+|Date=*Composition: 1844
+*Performance: {{date|1973|05|23}}
+|Author=*Composition: Franz von Suppé (1818–1895)
+*Performance: United States Marine Band
+|Permission=;Composition{{PD-old-100}}
+;Performance{{PD-USGov-Military-Marines}}
+|other_versions=
+}}
+[[Category:Audio files of music by Franz von Suppé]]
+[[Category:Audio files of classical music by the United States Marine Band]]

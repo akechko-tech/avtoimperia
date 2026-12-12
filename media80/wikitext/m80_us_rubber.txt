@@ -1,0 +1,31 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Rubber Grommets and Liquor" performed by the Dimensions in Blue jazz ensemble of the United States Air Force Band of the West. Track 12 from ''Generations'' (1996).<ref>https://www.discogs.com/AETC-Band-Of-The-West-Generations/release/13760364</ref><ref>https://images-na.ssl-images-amazon.com/images/I/71LMLePenTL._SL1500_.jpg (via https://www.amazon.com/Generations-Sammy-Nestico/dp/B013XX3QT2)</ref><ref>https://trombone.music.unt.edu/service-positions</ref>
+
+Credits:
+* Captain Steven Grimo, Commander
+* Captain Danny Varella, Vice Commander
+* TSgt Jeff Sofet, alto saxophone
+* SSgt Steve Knowis, trombone
+* SSgt Scott Vignassi, trumpet}}
+|date=1996
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+|author=Composition: Dave Bandman; Performance: United States Air Force Band of the West, Dimensions in Blue; Recording: United States Air Force
+|permission=
+|other versions=
+}}
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Composition{{PD-USGov-Military-Air Force}}
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+==References==
+{{reflist}}
+
+[[Category:Audio files of music by the United States Air Force Band of the West]]
+[[Category:Audio files of jazz music]]
+[[Category:Music in 1996]]

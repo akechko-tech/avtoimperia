@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Hold your hand out, naughty boy by Florrie Forde in 1913}}
+|date=1913-01-02
+|source=http://cylinders.library.ucsb.edu/detail.php?query_type=mms_id&query=990034900280203776&r=8&of=25
+|author=Florrie Forde
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-old-70}}
+
+[[Category:Florrie Forde]]
+[[Category:Audio files of songs]]

@@ -1,0 +1,121 @@
+=={{int:filedesc}}==
+
+{{Musical_work
+ | composer = {{Creator:Nikolai Rimsky-Korsakov}} | composition_date = 
+ | description = Label: Disque &#34;Gramophone&#34;
+
+Cat. no.: DB 1103
+
+Order number: 2-022043
+
+Matrix/StamperID: CC-10957-2 (CC-10957II, 2-022043-0)
+
+1st release date: 1928
+
+1st recording date: 20 October 1927
+
+Place of recording: London (United Kingdom)
+
+Author(s)/Composer(s): [[Wikipedia:Nikolai Rimsky-Korsakov|Nikolai Rimsky-Korsakov]] (1844-1908)
+
+Lyricist(s): [[Wikipedia:Alexander Pushkin|Alexander Pushkin]] (1799-1837)
+
+Conductor: [[Wikipedia:Albert Coates (musician)|Albert Coates]] (1882-1953)
+
+Performer(s): [[Wikipedia:Feodor Chaliapin|Feodor Chaliapin]] (1873-1938) with orchestra accompaniment
+
+Vocal range: Bass vocal solo, with orchestra
+
+Title/Work: The Prophet, Op. 49 (2 Romances, Op.49 (1882)); Part 2: The Prophet (Пророк); Revised 1897)
+
+Content: none
+
+Genre(s): Romance
+
+Comments: RCM and ELP
+ | image = 
+ | lyrics_writer =  | notes = 
+ | other_fields = 
+ | other_versions = 
+ | performance_date = 1928
+ | performer =  | permission = {{Pdproject}} {{PD-old-70}}
+ | record_ID = 
+ | references = 
+ | source = {{Pdproject/source_url|Gramophone-db1103-2-022043}}
+ | title = 
+}}
+
+{{Uploaded with GWToolset
+ | gwtoolset-title = PDP-CH - Feodor Chaliapin - The Prophet, Op. 49 - Rimsky-Korsakov - Pushkin - Gramophone-db1103-2-022043
+ | gwtoolset-url-to-the-media-file = http://pool.publicdomainproject.org/audio/flac/genres/classical/romance/chaliapin_feodor/gramophone-db1103-2-022043.flac
+}}
+
+
+
+<!-- <metadata_mapped_json>{"composer":"{{Creator:Nikolai Rimsky-Korsakov}}","composition_date":null,"description":"Label: Disque &#34;Gramophone&#34;\n\nCat. no.: DB 1103\n\nOrder number: 2-022043\n\nMatrix\/StamperID: CC-10957-2 (CC-10957II, 2-022043-0)\n\n1st release date: 1928\n\n1st recording date: 20 October 1927\n\nPlace of recording: London (United Kingdom)\n\nAuthor(s)\/Composer(s): [[Wikipedia:Nikolai Rimsky-Korsakov|Nikolai Rimsky-Korsakov]] (1844-1908)\n\nLyricist(s): [[Wikipedia:Alexander Pushkin|Alexander Pushkin]] (1799-1837)\n\nConductor: [[Wikipedia:Albert Coates (musician)|Albert Coates]] (1882-1953)\n\nPerformer(s): [[Wikipedia:Feodor Chaliapin|Feodor Chaliapin]] (1873-1938) with orchestra accompaniment\n\nVocal range: Bass vocal solo, with orchestra\n\nTitle\/Work: The Prophet, Op. 49 (2 Romances, Op.49 (1882)); Part 2: The Prophet (\u041f\u0440\u043e\u0440\u043e\u043a); Revised 1897)\n\nContent: none\n\nGenre(s): Romance\n\nComments: RCM and ELP","image":null,"lyrics_writer":null,"notes":null,"other_fields":null,"other_versions":null,"performance_date":"1928","performer":null,"permission":"{{Pdproject}} {{PD-old-70}}","record_ID":null,"references":null,"source":"{{Pdproject\/source_url|Gramophone-db1103-2-022043}}","title":null,"gwtoolset-title":"PDP-CH - Feodor Chaliapin - The Prophet, Op. 49 - Rimsky-Korsakov - Pushkin - Gramophone-db1103-2-022043","gwtoolset-url-to-the-media-file":"http:\/\/pool.publicdomainproject.org\/audio\/flac\/genres\/classical\/romance\/chaliapin_feodor\/gramophone-db1103-2-022043.flac"}</metadata_mapped_json> -->
+
+<!-- <metadata_raw>
+&lt;record&gt;
+
+&lt;description&gt;
+
+Label: Disque &quot;Gramophone&quot;
+
+Cat. no.: DB 1103
+
+Order number: 2-022043
+
+Matrix/StamperID: CC-10957-2 (CC-10957&lt;sup&gt;II&lt;/sup&gt;, 2-022043-0)
+
+1st release date: 1928
+
+1st recording date: 20 October 1927
+
+Place of recording: London (United Kingdom)
+
+Author(s)/Composer(s): [[Wikipedia:Nikolai Rimsky-Korsakov|Nikolai Rimsky-Korsakov]] (1844-1908)
+
+Lyricist(s): [[Wikipedia:Alexander Pushkin|Alexander Pushkin]] (1799-1837)
+
+Conductor: [[Wikipedia:Albert Coates (musician)|Albert Coates]] (1882-1953)
+
+Performer(s): [[Wikipedia:Feodor Chaliapin|Feodor Chaliapin]] (1873-1938) with orchestra accompaniment
+
+Vocal range: Bass vocal solo, with orchestra
+
+Title/Work: The Prophet, Op. 49 (2 Romances, Op.49 (1882)); Part 2: The Prophet (Пророк); Revised 1897)
+
+Content: none
+
+Genre(s): Romance
+
+Comments: RCM and ELP
+
+&lt;/description&gt;
+
+
+&lt;date&gt;1928&lt;/date&gt;
+
+&lt;source&gt;{{Pdproject/source_url|Gramophone-db1103-2-022043}}&lt;/source&gt;
+
+&lt;author&gt;{{Creator:Nikolai Rimsky-Korsakov}}&lt;/author&gt;
+
+&lt;permission&gt;{{Pdproject}} {{PD-old-70}}&lt;/permission&gt;
+
+&lt;url&gt;http://pool.publicdomainproject.org/audio/flac/genres/classical/romance/chaliapin_feodor/gramophone-db1103-2-022043.flac&lt;/url&gt;
+
+&lt;title&gt;PDP-CH - Feodor Chaliapin - The Prophet, Op. 49 - Rimsky-Korsakov - Pushkin - Gramophone-db1103-2-022043&lt;/title&gt;
+
+&lt;/record&gt;
+</metadata_raw> -->
+
+
+[[Category:Feodor Chaliapin]]
+[[Category:Gramophone Company]]
+[[Category:Audio files of music by Nikolai Rimsky-Korsakov]]
+[[Category:Music in 1928]]
+[[Category:Audio files of poetry by Aleksandr Pushkin]]
+[[Category:Audio files of Feodor Chaliapin]]
+[[Category:Swiss Foundation Public Domain]]
+[[Category:1928 in music of Russia]]
+[[Category:The Prophet (Pushkin)]]

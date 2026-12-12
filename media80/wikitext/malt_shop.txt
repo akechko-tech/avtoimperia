@@ -1,0 +1,26 @@
+== {{int:filedesc}} ==
+{{Information
+| description = {{en|1=Malt Shop Bop
+<br>1950's era peppy rock piece with nice brushed drum work. Piano solo is sort of bluesy. Modulation.}}
+| date = 2008-08-13
+| author={{Creator:Kevin MacLeod}}
+| source = mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Malt%20Shop%20Bop.mp3
+<br>Info: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100496
+| permission = 
+https://creativecommons.org/licenses/by/3.0/
+| other fields = 
+{{Information field|name=Instruments|value=Guitar, Bass, Kit, Saxes, Piano}}
+{{Information field|name=Feel|value=Bouncy, Bright, Uplifting}}
+{{Information field|name=Tempo|value=148 bpm}}
+{{Information field|name=Genre|value=Rock}}
+{{Information field|name=Length|value=2:46}}
+{{Information field|name=Instruments|value=Guitar, Bass, Kit, Saxes, Piano}}
+{{Information field|name=ISRC|value=USUAN1100496}}}}
+
+== {{int:license-header}} ==
+{{CC-BY-3.0|1=Malt Shop Bop Kevin MacLeod (incompetech.com)}}
+
+
+[[Category:Music files uploaded by Fæ]]
+[[Category:Rock music from Incompetech]]
+[[Category:Audio files of rock music]]

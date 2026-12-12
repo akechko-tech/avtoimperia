@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Overture to the opera "[[wikipedia:Ruslan and Lyudmila (opera)|Ruslan and Lyudmila]]" by [[wikipedia:Mikhail Glinka|Mikhail Glinka]]. Performed by the orchestra of the [[wikipedia:Semyonovsky Life Guards Regiment|Semyonovsky Life Guards Regiment]], under the direction of F.F. Sholler.}}{{ru|1=Увертюра к опере "Руслан и Людмила". Исполняет Военный оркестр лейб-гвардии Семёновского полка под управлением Ф.Ф. Шоллера.}}
+|date=1911
+|source=Российский государственный архив фонодокументов. Фонд № 35. Фирма «Зонофон Рекорд». URL: http://ргафд.рф/nauchno-spravochnyi-apparat/obzor-fondov/fondy-do-1917-fond-35-zonofon-rekord.shtml
+|author=М.И.Глинка (M.I. Glinka)
+|permission=
+|other_versions=
+}}
+
+=={{int:license-header}}==
+{{PD-RusEmpire}}
+
+{{RGAFD-voice}}
+
+[[Category:Audio files of music by Mikhail Glinka]]
+[[Category:WikiMusic project]]

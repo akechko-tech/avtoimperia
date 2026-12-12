@@ -1,0 +1,32 @@
+=={{int:filedesc}}==
+
+{{Information
+|description={{en|1=Originally written for the piano, the Gymnopedies are extremely well-suited to the natural idiomatic expression of the guitar. 
+
+This arrangement of the Three Gymnopedies comprises ALL the notes of the original piano versions: a complex process since all the piano sounds must fit comfortably, or uncomfortably, onto the six strings of the guitar.}}
+|date=2001-07-23
+|source={{own}}
+|author=[[User:Mlaucke|Mlaucke]]
+|permission={{PermissionTicket|id=2016052310032124|user=Amitie 10g}}
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{self|cc-by-sa-4.0}}
+{{PD-because|composer Eric Satie (died 1925) is from France and copyright there, which is life + 70 years or less, has expired.}}
+{{imbox
+| type       = license
+| image      = [[Image:PD-icon.svg|52px|Public domain|link=]]
+| imageright = 
+| text       = This audio file includes either an excerpt from or full representation of a piece of music that has been released into the '''[[public domain]]''' in the United States and in those countries with a copyright term of life of the author plus '''70''' years.<div style="display:none;">
+<span class="licensetpl_short">PD</span>
+<span class="licensetpl_long">Public domain</span>
+<span class="licensetpl_link_req">false</span>
+<span class="licensetpl_attr_req">false</span>
+</div>
+}}
+
+[[Category:Michael Laucke]]
+[[Category:Gymnopédie lent et douloureux]]
+[[Category:Audio files of music by Erik Satie]]

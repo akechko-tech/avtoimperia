@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Original listing and sheet music here: https://musescore.com/user/36482158/scores/9233084?from=youtube_share 
+ This 1908 rag by Scott Joplin appeared in the 1974 movie "The Sting", along with "The Entertainer". Published by Seminary Music in New York City in 1908.
+
+Original score source was from the Charles Templeton Sheet Music Collection at Mississippi State University at this link:
+https://scholarsjunction.msstate.edu/cht-sheet-music/2684/
+This is a reproduction of the 1908 original score, no changes were made.
+
+Hear Tom Brier reciting "Pine Apple Rag":
+https://www.youtube.com/watch?v=yTgI235BQsM}}
+|date=1908
+|source={{From YouTube|1=UrDq0AbBjBA|2=Pine Apple Rag by Scott Joplin (1908)}}
+|author=Scott Joplin.
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD/1923|1917}}
+[[Category:Uploaded with video2commons]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of piano music]]
+[[Category:Pine Apple Rag]]

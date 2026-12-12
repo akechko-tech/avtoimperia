@@ -1,0 +1,29 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=While recorded in 1915, this was [https://www.discogs.com/release/22472188-Princes-Band-Therell-Be-A-Hot-Time-In-The-Old-Town-To-Night-Any-Rags released in 1916]. The given date below is for the recording date.
+
+Recording Label
+Columbia
+Recording Catalog Number
+A1933}}
+|date=1915-10-15
+|source=[https://www.loc.gov/item/2013569509/ LOC]
+|author=Performance: Charles A. Prince's Band
+
+Composition: Theodore Metz
+
+Lyrics: Joe Hayden
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+Recording {{PD-US-record-expired|country=US}} Composition {{PD-old-auto-expired|country=US|deathyear=1936}} Lyrics {{PD-old-auto-expired|country=US|deathyear=1916}}
+
+[[Category:There'll Be a Hot Time in the Old Town Tonight]]
+[[Category:Audio files of 1915]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files uploaded by SDudley]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Charles A. Prince]]
+[[Category:Audio files from New York (state)]]

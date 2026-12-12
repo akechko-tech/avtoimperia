@@ -1,0 +1,26 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|"The hymn of free Russia" by [[:en:Alexander Gretchaninov|Alexander Gretchaninov]] (music) and [[:en:Konstantin Balmont|Konstantin Balmont]] (text), performed by David Medoff, published by Columbia Phonograph Company in Apr. 1926 as Co 20074-F/W 106678-2, "Da zdravstvuyet Rossia! (Hymn Svobodny Rossii),"}}
+{{ru|"[[:ru:Гимн свободной России|Гимн свободной России]]" Александра Гречанинова (музыка) и Константина Бальмонта (текст), поёт Давид Медов}}
+|Source=[https://www.youtube.com/watch?v=z9Ok89XqlYw US recording]
+|Date=1926 recoding according to [https://www.jstor.org/pss/3051470 David Medoff: A case study in interethnic popular culture] via [https://www.google.com/search?q=20074-F+Da+zdravstvuyet+Rossia+Hymn+Svobodny+Rossii Google], 1917 - text and music
+|Author=Singer - David Medoff, 
+
+music: {{Creator:Grechaninov Alexandr}}
+
+text: {{Creator:Konstantin Balmont}}
+
+|Permission=Recording - {{tl|PD-US-record}}, text and music in the USA - {{tl|PD-US}}, text and music in Russia - {{tl|PD-RusEmpire}}
+|other_versions=
+}}
+== {{int:license-header}} ==
+;Lyrics and Composition
+{{PD-RusEmpire}}
+
+;Recording
+{{PD-US-record}}
+
+[[Category:Audio files of music of Russia]]
+[[Category:Audio files requiring restoration]]
+[[Category:The hymn of free Russia]]
+[[Category:David Medoff]]

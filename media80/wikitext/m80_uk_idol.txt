@@ -1,0 +1,16 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Record number: HMV B-1237}}
+|date=1921-05-28
+|source=http://www.petefaint.co.uk/jackhylton/idolofmine.mp3
+|author="Queen's" Dance Orchestra
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-two|PD-UK-audio|PD-old-auto-record-expired |deathyear=1965}}
+
+[[Category:Music in 1921]]
+[[Category:Jack Hylton]]

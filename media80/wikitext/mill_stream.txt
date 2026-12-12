@@ -1,0 +1,28 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Recorded in 1911 by the Brunswick Quartette.
+
+Recording Catalog Number
+A1047
+Recording Matrix Number
+19410 (Matrix ID)}}
+|date=1911-06-15
+|source=[https://www.loc.gov/item/jukebox-645949/ Library of Congress]
+|author=Recording:
+Brunswick Quartette
+Composition:
+Tell Taylor
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+Recording{{PD-US-record-expired|country=US}}Compostion{{PD-old-auto-expired|country=US|deathyear=1937}}
+
+[[Category:Down by the Old Mill Stream]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files of 1911]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from New York (state)]]
+[[Category:Audio files uploaded by SDudley]]

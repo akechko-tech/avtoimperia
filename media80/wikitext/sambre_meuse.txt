@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Performer: Odeon orchestra <br>
+Composer: [[Wikipedia:Robert Planquette|Robert Planquette]] (1848-1903)<br>
+Conductor: [[Wikipedia:Leopold Stokowski|Leopold Stokowski]] (1882-1977)<br>
+Work: Sambre et Meuse (Le régiment de Sambre et Meuse (1867))<br>
+Genre: March music<br>
+Recording date: c. 1910<br>
+Release date: c. 1910}}
+|date=2011-11-11
+|source=http://pool.publicdomainproject.org/index.php/Odeon-303278
+|author=[[User:Pdproject|Carl Flisch]]
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{Pdproject-wmde}}
+{{PD-old-70-1923}}
+
+[[Category:Odeon (record label)]]
+[[Category:1910s music]]
+[[Category:Le Régiment de Sambre et Meuse]]
+[[Category:Swiss Foundation Public Domain]]

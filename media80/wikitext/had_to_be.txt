@@ -1,0 +1,30 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=Released in 1924, and recorded on date given.
+|Source=[https://archive.org/details/78_it-had-to-be-you_marion-harris-phil-ohman-isham-jones-gus-kahn_gbia3004828a Archive.org]
+|Date=1924-03-28
+|Author=Recording: Marion Harris and Phil Ohman
+
+Lyrics: {{Creator:Gus Kahn}}
+
+Composition: Isham Jones
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+Recording
+{{PD-old-auto-record-expired|country=US|deathyear=1954}}
+
+Lyrics
+{{PD-old-auto-expired|country=US|deathyear=1941}}
+
+Composition
+{{PD-old-auto-expired|country=US|deathyear=1956}}
+
+[[Category:Phil Ohman]]
+[[Category:Audio files of Marion Harris]]
+[[Category:It Had to Be You (1924 composition)]]
+[[Category:Audio files of 1924]]
+[[Category:Audio files from Brunswick Records]]
+[[Category:Audio files uploaded by SDudley]]

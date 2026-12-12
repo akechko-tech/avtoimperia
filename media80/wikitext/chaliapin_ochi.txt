@@ -1,0 +1,21 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=Feodor Chaliapin (Фёдор Иванович Шаляпин)
+|Source=Public domain
+|Date=
+|Author= German; Grebenka
+|Permission=
+|other_versions=
+}}
+
+Feodor Chaliapin (1873–1938)
+
+== {{int:license-header}} ==
+{{PD/1923|1938}}
+
+[[Category:Audio files of songs of Russia]]
+[[Category:Audio files of vocal music]]
+[[Category:Music in 1843]]
+[[Category:Audio files of Feodor Chaliapin]]
+[[Category:Audio files of music]]
+[[Category:Dark Eyes (song)]]

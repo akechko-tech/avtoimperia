@@ -1,0 +1,17 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{ru|1=Песня "На старом кургане", исполненная Альбертом Янпольским. Слова И. Никитина, музыка В. Калиникова.}}
+|Source={{IA|78_na-starom-kurganie-wail-for-freedom_albert-janpolski-kalinnikow_gbia0420126b}}
+|Date=1910
+|Author=Victor Records
+|Permission=
+|other_versions=
+}}
+
+{{PD-US-record-expired}}
+
+[[Category:Vasily Kalinnikov]]
+[[Category:Audio files of songs in Russian]]
+[[Category:Audio files of male vocalists]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files of 1910]]

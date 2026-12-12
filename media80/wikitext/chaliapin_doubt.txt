@@ -1,0 +1,16 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=The song ''The Doubt'' by Mikhail Glinka sung by Feodor Chaliapin }}
+{{fr|1=La romance ''Le doute'' de Mikhaïl Glinka interprétée par Féodor Chaliapine}}
+|Source         =Public domain
+|Author         =Glinka (composer) Chaliapin (singer)
+|Date           =1931
+|Permission     =
+|other_versions =
+}}
+
+== {{int:license-header}} ==
+{{PD-old}}
+
+[[Category:Audio files of music by Mikhail Glinka]]
+[[Category:Audio files of Feodor Chaliapin]]

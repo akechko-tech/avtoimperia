@@ -1,0 +1,25 @@
+{{Musikverket-audio
+| title = Frankes polka
+| description = {{sv|1='''Medverkande''': Ragnar Sundquist
+
+'''Matrisnummer''': 71142
+
+'''Samling''': Stig Petterssons samling (Svenskt visarkiv)}}
+| performance_date = 1920-12
+| performance_place = London
+| performer = {{Q|Q6196398}}
+| composer = Okänd / Trad.
+| record_label = Sundquist Record: SG 6012
+| ID = 78F_0724B
+| source =
+
+[https://katalog.visarkiv.se/lib/views/rec/ShowRecord.aspx?id=622512 78F_0724B]
+{{Visarkivet cooperation project}}
+| permission = {{Cc-zero-Musikverket|url=https://urn.kb.se/resolve?urn=urn:nbn:se:statensmusikverk-56467|date=2023-11-17}}
+| notes = {{sv|1='''Inspelningsformat''': Grammofonskiva (78 rpm)}}
+}}
+
+[[Category:Media contributed by the Swedish Performing Arts Agency: 2026-11]]
+[[Category:Uploaded with OpenRefine]]
+[[Category:Ragnar Sundquist]]
+[[Category:Audio files of 1920]]

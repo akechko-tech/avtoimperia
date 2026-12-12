@@ -1,0 +1,13 @@
+{{Information
+|Description=Image of Victor 18743 Side B ''Russian Rag'' written by George L. Cobb played by Pietro Deiro.
+|Source={{LOC-music|7386}}https://www.loc.gov/jukebox/recordings/detail/id/7368/
+|Date=1919-10-23
+|Author=George L. Cobb
+|Permission={{PD-US-record-expired}}
+|other_versions=[[File:Victor 18743b-Russian Rag.jpg|thumb|left]]
+}}
+
+[[Category:Audio files from Victor Records]]
+[[Category:Music in 1919]]
+[[Category:George L. Cobb]]
+[[Category:Pietro Deiro]]

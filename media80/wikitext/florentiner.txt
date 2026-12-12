@@ -1,0 +1,15 @@
+{{Information
+|Description    ={{en|1=[[:en:Julius Fučík (composer)|Julius Fučík]]'s 1907 march ''The Florentiner March'' (''Florentinský pochod''), recorded by the U.S. Air Force Band for the album "On Tour"}}
+|Source         =http://www.usafband.af.mil/ensembles/BandEnsSongs.asp?Ensemble=-1&Genre=8
+|Author         =*Composition: [[:en:Julius Fučík (composer)|Julius Fučík]]
+*Performance: U.S. Air Force Band
+|Date           =*Composition: 1907
+*Album: 2009
+|Permission     =;Composition{{PD-old-auto|deathyear=1916}}
+;Performance{{PD-USGov-Military-Air Force}}
+|other_versions =
+}}
+
+[[Category:Florentiner March]]
+[[Category:Audio files of music by the United States Air Force Band]]
+[[Category:Audio files of music by Julius Fučík]]

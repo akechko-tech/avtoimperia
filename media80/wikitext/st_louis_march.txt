@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="St. Louis Blues March" performed by the Shades of Blue jazz ensemble of the United States Air Force Band of Mid-America. Track 5 from ''Heroes Lost And Fallen'' (1997). Recorded January 28-31, 1997 at the Scottish Rite Cathedral, St. Louis, Missouri. Major Sam Pohl, conducting.<ref>https://www.discogs.com/United-States-Air-Force-Band-Of-Mid-America-Major-Sam-Pohl-Heroes-Lost-And-FallenBut-Not-Forgotten/release/17401285</ref><ref>https://www.naxos.com/catalogue/item.asp?item_code=75442260292</ref><ref>https://en.wikipedia.org/wiki/Saint_Louis_Blues_(song)</ref><ref>http://www.afmusic.org/photo-gallery11.htm</ref><ref>https://en.wikipedia.org/wiki/W._C._Handy</ref>}}
+|date=1997
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+|author=Composition: W. C. Handy; Transcription: Cecil T. Pomeroy; Performance: United States Air Force Band of Mid-America, Shades of Blue; Recording: United States Air Force
+|permission=
+|other versions=
+}}
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|deathyear=1958}}
+;Arrangement{{PD-USGov-Military-Air Force}}
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+==References==
+{{reflist}}
+
+[[Category:Audio files of music by the United States Air Force Band of Mid-America]]
+[[Category:St. Louis Blues (song)]]
+[[Category:Music in 1997]]

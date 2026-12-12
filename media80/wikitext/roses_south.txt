@@ -1,0 +1,15 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1="Roses from the South" waltz by Strauss}}
+|Source         ={{Musopen|https://musopen.org/music/43943-klange-im-walzertakt-mit/}}
+|Author         ={{unknown|author}}
+|Date           =
+|Permission     =
+|other_versions =
+}}
+== {{int:license-header}} ==
+{{Cc-zero}}
+
+[[Category:Audio files of music by Johann Strauss II]]
+[[Category:Rosen aus dem Süden]]
+[[Category:Audio files of waltzes]]

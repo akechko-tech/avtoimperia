@@ -1,0 +1,19 @@
+{{Information
+|Description    ={{de|1=Interpret: La Garde Républicaine de Paris<br>
+Kornett: M. Joseph<br>
+Titel: Pistonette Polka<br>
+Komponist: Léon Conor († 1911)<br>
+Genre: Blasmusik (Polka)<br>
+Aufnahmedatum: 1902<br>
+Erstveröffentlichung: 1902}}
+|Source         =[http://pool.publicdomainproject.org/index.php/Gramophone-30227-424f Public Domain Projekt]
+|Author         =[[User:Pdproject|Carl Flisch]]
+|Date           =2012-04-27
+|Permission     =
+|other_versions =
+}}
+{{Pdproject-wmde}}
+{{PD-old-70-1923}} 
+[[Category:Gramophone & Typewriter]]
+[[Category:1900s music]]
+[[Category:Swiss Foundation Public Domain]]

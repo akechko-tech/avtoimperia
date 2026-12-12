@@ -1,0 +1,27 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer        ={{Creator|wikidata=Q191499}} 
+ |lyrics_writer    =
+ |performer        = Zon-O-Phone Concert Orchestra
+ |title            = "Wall Street Rag"
+|description={{en|1=Scott Joplin's Wall Street Rag 
+played by the Zon-O-Phone Concert Orchestra,
+Record: Zon 5603, Recorded in February 1910.}}
+ |composition_date =[https://web.archive.org/web/19980120122121/http://www.trachtman.org/ragtime/index.htm  {{circa|1909}}]
+ |performance_date = 1910-02
+ |notes            =
+ |record_ID        =
+ |image            = 
+ |references       =
+|source={{From YouTube|1=z-IngsBdlG0|2=Wall Street Rag -Scott Joplin, Zonophone Concert Orchestra 1910.}}
+ |permission       =
+ |other_versions=}}
+
+=={{int:license-header}}==
+;Composition
+{{PD/1923|1917}}
+;Performance
+{{PD-US-record-expired}}
+[[Category:Uploaded with video2commons]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of music by Scott Joplin]]

@@ -1,0 +1,29 @@
+=={{int:filedesc}}==
+
+{{Musical work
+ |composer         = {{Creator:Giuseppe Capaldo}}
+ |lyrics_writer    = {{Creator:M. A. Mancini}}
+ |performer        = Elvira Donnarumma
+ |title            = Ho detto al sole : strofette sentimentali
+ |description      = This historical recording features Elvira Donnarumma, a renowned Neapolitan singer, performing the song "Ho detto al sole" written by Giuseppe Capaldo. Recorded in Naples on 25 March 1915, the song is a quintessential example of the Neapolitan music of the time. The recording was released on Phonotype with the catalogue number 1505.
+ |composition_date = {{other date|c|1914}}
+ |performance_date = 1915
+ |notes            =
+ |record_label     = Phonotype
+ |record_ID        =
+ |image            =
+ |references       = [https://www.librinlinea.it/titolo/ho-detto-al-sole-strofette-sentimen/TO01994669 ibrinlinea.it]
+ |source           = [https://www.youtube.com/watch?v=VQ6_7hwWNtA&ab_channel=GiorgioNikolaRigasNenadov youtube.com]
+ |permission       =
+ |other_versions   =
+}}
+
+=={{int:license-header}}==
+{{PD-old-auto-record-expired|1919}}
+
+[[Category:Audio files in Italian]]
+[[Category:Audio files of 1915]]
+[[Category:Giuseppe Capaldo]]
+[[Category:M. A. Mancini]]
+[[Category:Elvira Donnarumma]]
+[[Category:Uploads by Niketto sr.]]

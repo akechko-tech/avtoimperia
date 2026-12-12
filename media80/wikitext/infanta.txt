@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Recording of "Infanta March" - played by Fred Van Eps - Written by George W. Gregory}}
+|date=1914
+|source=L'Infanta March
+https://archive.org/details/78_infanta-march_fred-van-eps-gregory_gbia0117638a/Infanta+March+-+Fred+Van+Eps+-+Gregory.flac
+Edison (50195-L)
+|author=George W. Gregory, author/composer
+Fred Van Eps, banjo
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired}}
+
+[[Category:George W. Gregory]]
+[[Category:Fred Van Eps]]

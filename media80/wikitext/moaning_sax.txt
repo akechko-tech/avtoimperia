@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Tom Brown & Harry Cook - That Moaning Saxophone Rag (1915)}}
+|date=2026-03-05
+|source={{own}}
+|author=[[User:Gnissah|Gnissah]]
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+;Composition
+{{PD/1923}}
+;Performance
+{{self|Cc-by-sa-3.0}}
+
+[[Category:Audio files of music of the United States]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of piano music]]
+[[Category:Piano music]]
+[[Category:Ragtime]]
+[[Category:Tom Brown]]
+[[Category:Harry Cook]]

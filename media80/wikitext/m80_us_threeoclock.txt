@@ -1,0 +1,20 @@
+{{Information
+|Description    ={{en|1=Performer: Bar Harbor Society Orchestra<br>
+Vocal range: Instrumental<br>
+Title/Work: [[Wikipedia:Three O'Clock in the Morning|Three O'Clock in the Morning]]<br>
+Content: Waltz<br>
+Composer: Julián Robledo (1887-1940)<br>
+Genre: Pop music 1920s<br>
+First recording date: 15 December 1921<br>
+First release date: 1922}}
+|Source         =http://pool.publicdomainproject.org/index.php/Vocalion-b14287-8401
+|Author         =[[User:Pdproject|Carl Flisch]]
+|Date           =2013-06-13
+|Permission     =
+|other_versions =
+}}
+{{Pdproject}}
+{{PD-old-70-1923}}
+[[Category:Vocalion Records]]
+[[Category:1920s music]]
+[[Category:Swiss Foundation Public Domain]]

@@ -1,0 +1,24 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|The Furiant from [[:en:Bedřich Smetana|Bedřich Smetana]]'s ''[[:en:The Bartered Bride|The Bartered Bride]]'', played in an transcription by the U.S. Marine Band for the album ''Courtly Dances''.}}
+{{pl|[[:pl:Furiant|Furiant]] z&nbsp;opery ''[[:pl:Sprzedana narzeczona|Sprzedana narzeczona]]'' [[:pl:Bedřich Smetana|Bedřicha Smetany]] w&nbsp;[[:pl:Transkrypcja (muzyka)|transkrypcji]] i&nbsp;wykonaniu orkiestry Korpusu Piechoty Morskiej Stanów Zjednoczonych ([[:pl:Język angielski|ang.]] [[:en:United States Marine Band|''U.S.&nbsp;Marine Band'']]) z&nbsp;[[:pl:Album (wydawnictwo muzyczne)|albumu]] ''Courtly Dances''.}}
+{{cs| ''{{w|Furiant||cs}}'' ze [[:cs:Bedřich Smetana|Smetanovy ]] opery ''[[:cs:Prodaná nevěsta|Prodaná nevěsta]]'', nahraná v přepisu orchestrem  U.S. Marine Band pro album ''Courtly Dances''.}}
+{{mk|Танц од ''[[:en:The Bartered Bride|Продадената невеста]]'' на {{wm|Беджих Сметана}} во изведба на оркестарот на Морската пешадија на САД.}}
+|Source=''[http://marineband.usmc.mil/audio_resources/discography/courtly_dances.htm Courtly Dances]''
+|Date=*Composition: 1860s
+*Performance: 1994
+|Author=*Composition: Bedřich Smetana
+*Transcription: Lt. Col. Jack Kline, United States Marine Band
+*Performance: United States Marine Band
+|Permission={{PD-USGov-Military-Marines}}
+;Composition{{PD-old-100}}
+|other_versions=
+}}
+
+=={{Assessment}}==
+{{Media of the day|2019|01|19}}
+
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:Audio files of music by Bedřich Smetana]]
+[[Category:The Bartered Bride]]
+[[Category:Furiant]]

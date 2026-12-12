@@ -1,0 +1,15 @@
+{{Information
+|Description    ={{en|1="Adios Buenos Aires", tango composed by Eduardo Arolas (1892-1924) played by Eduardo Arolas and his Orq. Recorded 1917.}}
+{{es|1="Adios Buenos Aires", tango compuesto por Eduardo Arolas (1892-1924) interpretado por Eduardo Arolas y su Orq. Grabado 1917.}}
+|Source         ={{own}}
+|Author         =Eduardo Arolas (1892-1924)
+|Date           =1917
+|Permission     =
+|other_versions =
+}}
+{{Copyright information
+ |recording={{PD-US-record-expired|PD-AR-Music|country=AR|used-with-US=true}}
+ |musical composition={{PD-old-auto-expired|deathyear=1924}}
+}}
+[[Category:Guardia Vieja Tangos]]
+[[Category:Eduardo Arolas]]

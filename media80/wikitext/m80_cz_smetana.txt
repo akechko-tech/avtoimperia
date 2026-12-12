@@ -1,0 +1,19 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=[[w:Bedřich Smetana|Bedřich Smetana]]: Polka a minor from the cycle ''Vzpomínky na Čechy ve formě polek'' (''Memories of Bohemia in polka form''), op. 12. Performed by Veronika Ptáčková at the [[Wikipedia 10 Concert Prague|Wikipedia 10 Celebration Concert]] in Prague, organized by Wikimedia Czech Republic}}
+{{cs|1=[[w:cs:Bedřich Smetana|cs:Bedřich Smetana]]: polka a moll z cyklu ''Vzpomínky na Čechy ve formě polek'', op. 12. Hraje Veronika Ptáčková. Nahráno na [[Wikipedia 10 Concert Prague|Koncertu k 10 letům Wikipedie]], pořádaném sdružením Wikimedia Česká republika}}
+|Source         =Wikipedia 10 concert
+|Author         =composed by Bedrich Smetana, performed by Veronika Ptackova
+|Date           =composed 1859, recorded 2011-01-15
+|Permission     ={{PermissionTicket|id=2011040610001736}}
+|other_versions =
+}}
+{{Media of the day|2016|01|03}}
+composition is public domain, recording is CC-BY-SA 3.0
+
+== {{int:license-header}} ==
+{{self|cc-by-sa-3.0}}
+
+[[Category:Audio files of music by Bedřich Smetana]]
+[[Category:Audio files of polka music]]
+[[Category:Wikipedia 10 concert Prague]]

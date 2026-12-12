@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer = {{Creator:John Philip Sousa}}
+ |lyrics_writer = 
+ |performer = United States Marine Band
+ |title = "The Gallant Seventh"
+ |description = John Philip Sousa's "The Gallant Seventh" (1922) as performed by the United States Marine Band. Track 95 from the band's 2019 album ''The Complete Marches of John Philip Sousa: Vol. 5 (1917-1922)''. Conducted by Lieutenant Colonel Jason K. Fettig.
+ |composition_date = 1922
+ |performance_date = 2019
+ |notes = 
+ |record_ID = 
+ |image = 
+ |references = 
+ |source = https://www.marineband.marines.mil/Audio-Resources/The-Complete-Marches-of-John-Philip-Sousa/
+ |permission = 
+ |other_versions = [[:File:Sousa's "The Gallant Seventh" - United States Marine Band (2019).ogg]] (ogg version, lower quality)
+}}
+
+=={{int:license-header}}==
+;Composition{{PD-old-auto-expired|1932}} 
+;Performance/Recording{{PD-USGov-Military-Marines}}
+
+[[Category:The Complete Marches of John Philip Sousa: Vol. 5 (1917-1922)]]
+
+[[Category:Uploaded with pattypan]]

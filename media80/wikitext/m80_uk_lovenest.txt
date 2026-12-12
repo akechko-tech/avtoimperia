@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Record number: Zonophone 2155
+Vocals: none}}
+|date=1921-07-08
+|source=http://www.petefaint.co.uk/jackhylton/lovenest.mp3
+|author=Jack Hylton's Jazz Band
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-two|PD-UK-audio|PD-old-auto-record-expired |deathyear=1965}}
+
+[[Category:Music in 1921]]
+[[Category:Jack Hylton]]
+[[Category:Audio files of jazz music]]

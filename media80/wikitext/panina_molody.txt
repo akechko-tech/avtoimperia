@@ -1,0 +1,14 @@
+=={{int:filedesc}}==
+{{Information
+|description={{ru|1=Варвара Панина. Мы были молоды с тобой}}
+|date=1907
+|source={{unknown|source}}
+|author=Варвара Панина
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-Russia-2008}}
+
+[[Category:Varvara Panina]]

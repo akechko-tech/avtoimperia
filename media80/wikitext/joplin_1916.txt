@@ -1,0 +1,20 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=Piano Roll recording of Scott Joplin playing "Maple Leaf Rag" in 1916. The original Piano Roll had been scanned and converted to a MIDI file by PlayerRoll, but the work remains in the public domain. This is one of a number of rare recordings by Joplin. It also demonstrates the deterioration of his health, specifically its impact on his piano playing. Midi conversion by PlayerRoll, and found at: https://www.pianola.co.nz. Re-recorded as audio by Major Bloodnok using Cubase with a different piano sound. Slight echo added. }}
+{{ru|1=Фортепианный ролл "Регтайма Кленового Листа", сделанный Скоттом Джоплином в 1916 году. Оригинал был сосканирован и конвертирован в Midi-файл, но по-прежнему находится в общественном достоянии. Это одна из редких записей, сделанных Скоттом Джоплином. Эта запись показывает ухудшение здоровья Джоплина и влияние плохого здоровья на его игру на фортепиано. Midi-файл от PlayerRoll, источник: https://www.pianola.co.nz. Аудио от Major Bloodnok. Использован Cubase с другим звуками фортепиано. Добавлено небольшое эхо. }}
+|Source         =[https://web.archive.org/web/20110926215701/https://www.pianola.co.nz/rollscans/midi/MapleLeafRag(1899)_AeolianUSA-202705_TheComposer(ScottJoplin).mid https://www.pianola.co.nz/rollscans/midi/MapleLeafRag(1899)_AeolianUSA-202705_TheComposer(ScottJoplin).mid]
+|Author         =Scott Joplin - composer.
+|Date           =1899 - composition. Performance - 1916
+|Permission     ={{PD-US}} {{PD-US-record-expired}}
+|other_versions =File:Maple Leaf Rag - played by Scott Joplin 1916 sample.ogg
+}}
+
+== {{int:license-header}} ==
+{{PD-old}}
+
+[[Category:Audio files of piano rolls]]
+[[Category:Music in 1899]]
+[[Category:Music in 1914]]
+[[Category:Maple Leaf Rag]]
+[[Category:Audio files of ragtime music]]
+[[Category:Audio files of music of the United States]]

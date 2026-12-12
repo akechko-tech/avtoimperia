@@ -1,0 +1,30 @@
+== {{int:filedesc}} ==
+{{Information
+|Description=
+{{en|1=[[Pictures at an Exhibition]] - x. la grande porte de kiev - allegro alla breve. maestoso. con grandezza.}}
+{{fr|1=[[:fr:Tableaux_d'une_exposition#Богатырские ворота. В стольном городе во Киеве. (« La Grande Porte de Kiev »)|''Tableaux d'une exposition'' - N° 10 « La Grande Porte de Kiev »]], en mi bémol majeur, Allegro alla breve. Maestoso. Con grandezzade, de Modeste Moussorgski.}}
+|Source=http://www.musopen.com
+|Date=
+|Author={{Creator:Modest Mussorgsky}}
+|Permission= 
+|other_versions=
+}}
+{{Media of the day|2014|09|03}}
+
+== {{int:license-header}} ==
+Music: {{PD-old-100}}
+
+Recording: {{PD-author|[http://musopen.com Musopen]}}
+
+''Q: What restrictions are there for the music downloaded from this site, can I edit it? Share it? Use it for a film project? A: The music on this site is given a public domain license, therefore, there are technically no restrictions on what you do with it. We do ask, out of courtesy, two things. One, that you do not directly sell our recordings for profit, as a great amount of work has been donated to this project, and for the benefit of the public, not profit. Two, we ask that any commerical or derived works attribute Musopen somewhere, to give credit to this project. And for all the film students emailing, yes you may use it in your film, you can then sell the film, containing our music. It's in the public domain afterall. '' -- http://www.musopen.com/faq.html
+
+See also: {{PermissionTicket|id=2008012110017088}}
+
+{{attribution}}
+
+Musopen has requested in-line attribution in any article this file is used in.
+
+[[Category:Pictures at an Exhibition|10]]
+[[Category:Musopen]]
+[[Category:Audio files of music by Modest Mussorgsky]]
+[[Category:Allegro (music)]]

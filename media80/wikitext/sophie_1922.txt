@@ -1,0 +1,30 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=From the Library of Congress' National Jukebox.
+
+Recording Label
+Columbia
+Recording Catalog Number
+A3754
+Recording Matrix Number
+80636 (Matrix ID)}}
+|date=1922-10-30
+|source=[https://www.loc.gov/item/jukebox-669316/ Library of Congress]
+|author={{Creator:Eddie Cantor}}
+|permission=
+|other versions=<gallery>
+File:Sophie - I go so far with Sophie and Sophie goes so far with me (1922) Sheet Music.pdf|Sheet Music
+</gallery>
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired|country=US}} {{PD-old-auto|1964}}
+
+[[Category:Make It Snappy (Revue)]]
+[[Category:October 1922 in the United States]]
+[[Category:Audio files of 1922]]
+[[Category:Eddie Cantor]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files uploaded by SDudley]]

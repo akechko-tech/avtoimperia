@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Jindo Arirang}}
+|date=2022-01-06
+|source=https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13263061&menuNo=200020
+|author=한국저작권위원회
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{cc-by-4.0}}
+
+[[Category:Audio files of songs]]
+[[Category:Audio files of traditional music]]
+[[Category:Arirang]]
+[[Category:Folk songs]]

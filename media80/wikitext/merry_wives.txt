@@ -1,0 +1,13 @@
+{{Information
+|Description={{en|[[:en:Otto Nicolai|Otto Nicolai]]'s overture to the opera ''[[:en:The Merry Wives of Windsor (opera)|The Merry Wives of Windsor]]'', played by the United States Marine Band for the album ''Overtures, Volume Two''.}}
+|Source=''[http://www.marineband.usmc.mil/audio_resources/discography/overtures2.htm Overtures, Volume Two]''
+|Date=*Composition: 1840s
+*Performance: 1993
+|Author=*Composition: Otto Nicolai
+*Performance: United States Marine Band
+|Permission=;Composition{{PD-old-100}}
+;Performance{{PD-USGov-Military-Marines}}
+|other_versions=
+}}
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:The Merry Wives of Windsor (opera)]]

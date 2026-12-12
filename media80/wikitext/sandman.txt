@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Paul Whiteman and His Ambassador Orchestra}}
+|date=1920
+|source=https://open.spotify.com/track/0THSJ6rF6rQ3phzhzqdgN0?autoplay=true
+|author=Paul Whiteman and His Ambassador Orchestra
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+;Music
+{{PD-old-auto-record-expired|country=US|1938}}
+;Lyrics
+{{PD/1923|1952}}
+;Performer 
+{{PD/1923|1967}}
+[[Category:Audio files of music of the United States]]
+[[Category:1920 works in the United States]]
+[[Category:The Japanese Sandman]]
+[[Category:Audio files of jazz music]]

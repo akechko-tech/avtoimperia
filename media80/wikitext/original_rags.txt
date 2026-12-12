@@ -1,0 +1,14 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Original Rags by Scott Joplin (1899)}}
+|date=1899
+|source=https://www.youtube.com/watch?v=Ui8VUgxwOCU
+|author=Scott Joplin.
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD/1923|1917}}
+
+[[Category:Audio files of ragtime music]]

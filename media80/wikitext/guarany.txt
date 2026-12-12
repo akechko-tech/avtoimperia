@@ -1,0 +1,15 @@
+{{Information
+|Description={{en|[[:en:Antônio Carlos Gomes|Antônio Carlos Gomes]]'s overture to the opera ''[[:en:Il Guarany|Il Guarany]]'', played by the United States Marine Band for the album ''Overtures, Volume Two''.}}
+|Source=''[http://www.marineband.usmc.mil/audio_resources/discography/overtures2.htm Overtures, Volume Two]''
+|Date=*Composition: 1870
+*Performance: 1993
+|Author=*Composition: Antônio Carlos Gomes
+*Performance: United States Marine Band
+|Permission=;Composition{{PD-old-100}}
+;Performance{{PD-USGov-Military-Marines}}
+|other_versions=
+}}
+
+[[Category:Il Guarany]]
+[[Category:Audio files of classical music by the United States Marine Band]]
+[[Category:Audio files of music by Carlos Gomes]]

@@ -1,0 +1,88 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{mld|
+{{cs|''За морем синичка / Za mořem je sýkorka'', ruská lidová taneční píseň, zpívá [[:Category:Nadezhda Plevitskaya|Naděžda Plevickaja]]}}
+{{en|''Za morem sinichka / Tit lives beyond the sea'' is a Russian folk dance song performed by {{w|Nadezhda Plevitskaya}}.}}
+{{pl|''За морем синичка'' ([[:pl:Język polski|pol.]] ''Sikorka za&nbsp;morzem'') – rosyjska piosenka ludowa w&nbsp;wykonaniu Nadieżdy Plewickiej.}}
+{{ru|{{w|Плевицкая, Надежда Васильевна|Надежда Плевицкая}} поёт народную плясовую песню «За морем синичка».}}
+ |en=[[:en:Nadezhda Plevitskaya|Nadezhda Plevitskaya]] - Za morem sinichka / Tit lives beyond the sea (dance song).
+ |ru=[[:ru:Плевицкая, Надежда Васильевна|Надежда Плевицкая]] - За морем синичка (плясовая песня).
+}}
+|Source={{own}}
+{{mld
+|en=Personal archive of gramophone records, restored by me
+|ru=Из личного архива грампластинок, убрал часть шумов
+}}
+|Date={{other date|circa|1910|1936}}
+|Author={{mld
+ |en=Nadezhda Plevitskaya
+ |ru=Надежда Плевицкая
+}}
+|Permission={{PD-Russia-2008}}
+|other_versions=
+}}
+
+=={{Assessment}}==
+{{Media of the day|2019|05|09}}
+
+== Lyrics ==
+<pre>
+За морем синичка не пышно жила,
+Не пышно жила, пиво варивала;
+Солоду купила, хмелю взаймы взяла;
+Черный дрозд пивоваром был,
+Сизый орёл винокуром слыл.
+
+Дай нам, Боже, пиво наварить,
+Пиво наварить, да вина накурить!
+
+Созовем гостей — пташечек.
+Совушка вдовушка незваная пришла.
+Снигирюшка по сеничкам похаживает,
+Совушке головушку поглаживает.
+
+Мелкие пташки меж собой говорят:
+«Что ж ты, снигирюшка, не женишься?» —
+— «Рад бы жениться, да некого взять!
+Взял бы пернатку, — та матка моя;
+Взял бы чечотку, — та тетка моя;
+Взял бы синичку, — сестричка моя;
+Есть за морями перепёлочка;
+Та мне не матушка, не тетушка,
+Ту люблю, за себя возьму!»
+Здравствуй, хозяин со хозяюшкою!
+</pre>
+
+== Transliteration ==
+<PRE>
+Za morem sinichka ne pyshno zhila, 
+Ne pyshno zhila, pivo varivala; 
+Solodu kupila, khmelyu vzaymy vzyala; 
+Chernyy drozd pivovarom byl, 
+Sizyy orol vinokurom slyl. 
+
+Day nam, Bozhe, pivo navarit', 
+Pivo navarit', da vina nakurit'! 
+
+Sozovem gostey – ptashechek. 
+Sovushka vdovushka nezvanaya prishla. 
+Snigiryushka po senichkam pokhazhivayet, 
+Sovushke golovushku poglazhivayet. 
+
+Melkiye ptashki mezh soboy govoryat: 
+"Chto zh ty, snigiryushka, ne zhenish'sya?" – 
+– "Rad by zhenit'sya, da nekogo vzyat'! 
+Vzyal by pernatku, – ta matka moya; 
+Vzyal by chechotku, – ta tetka moya; 
+Vzyal by sinichku, – sestrichka moya; 
+Yest' za moryami perepolochka; 
+Ta mne ne matushka, ne tetushka, 
+Tu lyublyu, za sebya voz'mu!" 
+Zdravstvuy, khozyain so khozyayushkoyu!
+</PRE>
+
+[[Category:Audio files of songs of Russia]]
+[[Category:Folk songs]]
+[[Category:Nadezhda Plevitskaya]]
+[[Category:Brewers in art]]
+[[Category:Wine in art]]

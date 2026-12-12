@@ -1,0 +1,15 @@
+== {{int:filedesc}} ==
+{{Information
+|Description={{en|1=Noise removal and compression applied.}}
+|Source=https://archive.org/details/FuneralMarchOfAMarionetteBySousasBand1903
+|Author=Sousas Band
+|Date=1903
+|Permission=
+|other_versions=
+}}
+
+== {{int:license-header}} ==
+{{PD-US}}
+
+[[Category:Audio files of music]]
+[[Category:Sousa's Band]]

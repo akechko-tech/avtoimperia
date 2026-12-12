@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=An early recording feature Louis Armstrong on cornet}}
+|date=1923
+|source=[https://archive.org/details/78_dipper-mouth-blues_king-olivers-jazz-band-joe-oliver-louis-armstrong-johnny-dodds_gbia0386796b Internet Archive]
+|author=King Oliver's Creole Jazz Band, Louis Armstrong
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-US-record-expired|country=US}}
+
+[[Category:Louis Armstrong]]
+[[Category:King Oliver]]
+[[Category:Audio files of 1923]]
+[[Category:Audio files of the United States]]

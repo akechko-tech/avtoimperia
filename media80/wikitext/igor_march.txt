@@ -1,0 +1,104 @@
+=={{int:filedesc}}==
+
+{{Musical_work
+ | composer = {{Creator:Alexander Borodin}} | composition_date = 
+ | description = 1st release date: 1931
+
+1st recording date: 7 October 1930
+
+Place of recording: [[Wikipedia:Sing-Akademie zu Berlin|Berlin, Singakademie]]
+
+Author(s)/Composer(s): [[Wikipedia:Alexander Borodin|Alexander Borodin]] (1833-1887)
+
+Lyricist(s): none
+
+Music arranger(s): [[Wikipedia:Nikolai Rimsky-Korsakov|Nikolai Rimsky-Korsakov]] (1844-1908) and [[Wikipedia:Alexander Glazunov|Alexander Glazunov]] (1865-1936)
+
+Conductor: [[Wikipedia:Leo Blech|Leo Blech]] (1871-1958)
+
+Performer(s): [[Wikipedia:Staatskapelle Berlin|Staatskapelle Berlin]]
+
+Vocal range: instrumental
+
+Title/Work: [[Wikipedia:Prince Igor|Prince Igor]] (opera)
+
+Content: March
+
+Genre(s): Opera terminology
+ | image = 
+ | lyrics_writer =  | notes = 
+ | other_fields = 
+ | other_versions = 
+ | performance_date = 
+ | performer =  | permission = {{Pdproject}} {{PD-old-70}}
+ | record_ID = 
+ | references = 
+ | source = {{Pdproject/source_url|Electrola-ej609-62-789}}
+ | title = 
+}}
+
+{{Uploaded with GWToolset
+ | gwtoolset-title = PDP-CH - Staatskapelle Berlin - Leo Blech - Prince Igor - Alexander Borodin - March - Electrola-ej609-62-789
+ | gwtoolset-url-to-the-media-file = http://pool.publicdomainproject.org/audio/flac/genres/classical/opera_terminology/staatskapelle_berlin/electrola-ej609-62-789.flac
+}}
+
+
+
+<!-- <metadata_mapped_json>{"composer":"{{Creator:Alexander Borodin}}","composition_date":null,"description":"1st release date: 1914\n\n1st recording date: 7 October 1913\n\nPlace of recording: [[Wikipedia:Berlin State Opera|Berlin State Opera]], Berlin (German Reich)\n\nAuthor(s)\/Composer(s): [[Wikipedia:Alexander Borodin|Alexander Borodin]] (1833-1887)\n\nLyricist(s): none\n\nMusic arranger(s): [[Wikipedia:Nikolai Rimsky-Korsakov|Nikolai Rimsky-Korsakov]] (1844-1908) and [[Wikipedia:Alexander Glazunov|Alexander Glazunov]] (1865-1936)\n\nConductor: [[Wikipedia:Leo Blech|Leo Blech]] (1871-1958)\n\nPerformer(s): [[Wikipedia:Staatskapelle Berlin|Staatsoper Orchester]]\n\nVocal range: instrumental\n\nTitle\/Work: [[Wikipedia:Prince Igor|Prince Igor]] (opera)\n\nContent: March\n\nGenre(s): Opera terminology","image":null,"lyrics_writer":null,"notes":null,"other_fields":null,"other_versions":null,"performance_date":null,"performer":null,"permission":"{{Pdproject}} {{PD-old-70}}","record_ID":null,"references":null,"source":"{{Pdproject\/source_url|Electrola-ej609-62-789}}","title":null,"gwtoolset-title":"PDP-CH - Staatskapelle Berlin - Leo Blech - Prince Igor - Alexander Borodin - March - Electrola-ej609-62-789","gwtoolset-url-to-the-media-file":"http:\/\/pool.publicdomainproject.org\/audio\/flac\/genres\/classical\/opera_terminology\/staatskapelle_berlin\/electrola-ej609-62-789.flac"}</metadata_mapped_json> -->
+
+<!-- <metadata_raw>
+&lt;record&gt;
+
+&lt;description&gt;
+1st release date: 1914
+
+1st recording date: 7 October 1913
+
+Place of recording: [[Wikipedia:Berlin State Opera|Berlin State Opera]], Berlin (German Reich)
+
+Author(s)/Composer(s): [[Wikipedia:Alexander Borodin|Alexander Borodin]] (1833-1887)
+
+Lyricist(s): none
+
+Music arranger(s): [[Wikipedia:Nikolai Rimsky-Korsakov|Nikolai Rimsky-Korsakov]] (1844-1908) and [[Wikipedia:Alexander Glazunov|Alexander Glazunov]] (1865-1936)
+
+Conductor: [[Wikipedia:Leo Blech|Leo Blech]] (1871-1958)
+
+Performer(s): [[Wikipedia:Staatskapelle Berlin|Staatsoper Orchester]]
+
+Vocal range: instrumental
+
+Title/Work: [[Wikipedia:Prince Igor|Prince Igor]] (opera)
+
+Content: March
+
+Genre(s): Opera terminology
+&lt;/description&gt;
+
+
+&lt;date&gt;1914&lt;/date&gt;
+
+&lt;source&gt;{{Pdproject/source_url|Electrola-ej609-62-789}}&lt;/source&gt;
+
+&lt;author&gt;{{Creator:Alexander Borodin}}&lt;/author&gt;
+
+&lt;permission&gt;{{Pdproject}} {{PD-old-70}}&lt;/permission&gt;
+
+&lt;url&gt;http://pool.publicdomainproject.org/audio/flac/genres/classical/opera_terminology/staatskapelle_berlin/electrola-ej609-62-789.flac&lt;/url&gt;
+
+&lt;title&gt;PDP-CH - Staatskapelle Berlin - Leo Blech - Prince Igor - Alexander Borodin - March - Electrola-ej609-62-789&lt;/title&gt;
+
+&lt;/record&gt;
+</metadata_raw> -->
+
+
+
+[[Category:Electrola]]
+[[Category:1910s music]]
+[[Category:Audio files of music by Alexander Borodin]]
+[[Category:Audio files of music by Nikolai Rimsky-Korsakov]]
+[[Category:Audio files of music by Alexander Glazunov]]
+[[Category:Staatsoper Unter den Linden]]
+[[Category:Leo Blech]]
+[[Category:Prince Igor]]
+[[Category:Swiss Foundation Public Domain]]

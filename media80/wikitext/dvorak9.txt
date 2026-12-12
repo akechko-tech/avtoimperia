@@ -1,0 +1,23 @@
+=={{int:filedesc}}==
+{{Information
+|description={{de|1=Antonín Dvořák: 9. Sinfonie, 1. Satz (Ausschnitt)
+hr-Sinfonieorchester, Andrés Orozco-Estrada (Dirigent)
+Aufnahme vom 25. Mai 2018 in der Alten Oper Frankfurt}}
+{{en|1=Antonín Dvořák: Symphony no. 9, first movement (excerpt)
+Frankfurt Radio Symphony, Andrés Orozco-Estrada (conductor)
+recording from 25 May 2018 in the Alte Oper, Frankfurt}}
+|date=2018-05-25
+|source=Hessischer Rundfunk
+|author=hr-Sinfonieorchester
+|permission={{PermissionTicket|id=2020111210010443|user=Reinhard Kraasch}}
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{cc-by-sa-4.0}}
+
+[[Category:Audio files of classical music by the HR Sinfonieorchester]]
+[[Category:User:PantheraLeo1359531/WLB]]
+[[Category:Symphony No. 9 (Dvořák)]]
+[[Category:Andrés Orozco-Estrada]]
+[[Category:Audio files of music by Antonín Dvořák]]

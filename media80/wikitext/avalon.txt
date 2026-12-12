@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Released in December 1920 under Columbia A3322.
+
+This piece also incorporates elements of the The Japanese Sandman song on the flip side of the 78.}}
+|date=1920-09-30
+|source=Scanned by my buddy Carl Hamm
+|author=Art Hickman and his Orchestra
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-record-expired|country=US}}
+
+[[Category:Art Hickman]]
+[[Category:Audio files uploaded by SDudley]]
+[[Category:Audio files of 1920]]
+[[Category:Audio files from Columbia Records]]
+[[Category:Audio files from New York (state)]]

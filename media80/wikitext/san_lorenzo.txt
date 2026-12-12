@@ -1,0 +1,13 @@
+{{Information
+|Description={{en|[[:en:Cayetano Alberto Silva|Cayetano Alberto Silva]]'s march [[:en:San Lorenzo march|San Lorenzo]], played by the U.S. Marine Band for the album ''Sound Off!''.}}
+|Source=''[http://marineband.usmc.mil/audio_resources/discography/sound_off.htm Sound Off!]''
+|Date=*Composition: 1902
+*Performance: 1992
+|Author=*Composition: Cayetano Alberto Silva (1868–1920)
+*Performance: United States Marine Band
+|Permission=;Composition{{PD-old-auto|1920}}
+;Performance{{PD-USGov-Military-Marines}}
+|other_versions=
+}}
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:Military marches]]

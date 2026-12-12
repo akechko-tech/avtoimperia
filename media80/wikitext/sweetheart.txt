@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=A recording of the quartet song "Swing Low, Sweet Chariot" by the Peerless Quartet.}}
+|date=1911-07-28
+|source=https://www.loc.gov/item/jukebox-646117/
+|author=Music by Leo Friedman; recorded by the Peerless Quartet
+
+Friedman, Leo -- Composer
+Columbia Quartette -- Vocal Group
+Whitson, Beth Slater -- Lyricist
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-US-expired}}
+
+[[Category:Audio files]]

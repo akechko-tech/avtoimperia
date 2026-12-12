@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Chopin - Waltz No. 7 in C-sharp minor, Op. 64 No. 2 (Olga Gurevich)}}
+|date={{other date|~|2014}}
+|source=https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714
+|author=Composer: {{Creator:Frederic Chopin}}
+Performer: Olga Gurevich
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{Copyright information |recording={{PD-author|[https://musopen.org/ Musopen]}} |musical composition={{PD-old-auto-expired|deathyear=1849}} }}
+
+[[Category:Set Chopin Free]]
+[[Category:Audio files of waltzes by Frédéric Chopin]]

@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=George J. Gaskin (1863-1920) was an Irish Tenor who was one of the first vocalists to make a recording with Edison Records. This is a recording of him singing "After The Ball" in 1893.}}
+|date=1893
+|source={{From YouTube|1=soxPknRyH-k|2=After The Ball - George J. Gaskin (1893)}}
+|author=George J. Gaskin (1863-1920)
+|permission=
+|other_versions=
+|other_fields=
+}}
+
+=={{int:license-header}}==
+{{PD/1923|1920}}
+
+[[Category:Uploaded with video2commons]]
+[[Category:1893 works]]
+[[Category:George J. Gaskin]]

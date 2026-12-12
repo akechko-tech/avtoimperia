@@ -1,0 +1,16 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=A romanized version of "[[:w:Arirang]]", an unofficial national anthem of Korea, with string accompaniment.}}
+|Source         =http://www.usarmyband.com/Audio/army_strings_audio_downloads.html
+|Author         =performed by the United States Army Strings with a tenor soloist on the 2007 album ''The United States Army Strings''
+|Date           =2007
+|Permission     =
+|other_versions =
+}}
+{{Assessments|enwiki=3|enwiki-nom=Arirang}}
+
+== {{int:license-header}} ==
+{{PD-USGov-Military-Army}}
+
+[[Category:Arirang]]
+[[Category:Audio files of music by the United States Army Band]]

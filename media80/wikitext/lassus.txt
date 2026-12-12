@@ -1,0 +1,20 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Lassus Trombone" performed by the Concert Band of the United States Air Force Heritage of America Band. Track 9 from ''American Salute'' (1998).}}
+|date=1998
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+|author=Composition: Henry Fillmore; Performance: United States Air Force Heritage of America Band, Concert Band; Recording: United States Air Force
+|permission=
+|other versions=
+}}
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|deathyear=1956}}
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+[[Category:Audio files of music by the United States Air Force Heritage of America Band]]
+[[Category:Henry Fillmore]]

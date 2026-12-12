@@ -1,0 +1,76 @@
+=={{int:filedesc}}==
+
+{{Musical_work
+ | composer = {{creator:Pyotr Ilyich Tchaikovsky}} | composition_date = 
+ | description = Title/Work: Casse-Noisette Suite (Part 1)
+
+Content: a) Overture miniature, b) Danse Chinoise
+
+Genre(s): Ballet music
+
+Author(s)/(Composer(s): [[Wikipedia:Pyotr Ilyich Tchaikovsky|Pyotr Ilyich Tchaikovsky]] (1840-1893)
+
+Music arranger(s): none
+
+Lyricist(s): none
+
+Performer(s): American Symphony Orchestra
+
+Conductor: none
+
+Place of recording: West Orange, New Jersey (United States)
+
+1st release date: 1 April 1921
+
+1st recording date: 24/30 June 1918
+ | image = 
+ | lyrics_writer =  | notes = 
+ | other_fields = 
+ | other_versions = 
+ | performance_date = 1921
+ | performer =  | permission = {{Pdproject}} {{Pd-old-70}}
+ | record_ID = 
+ | references = 
+ | source = {{Pdproject/source_url|Edison-80594r-6250}}
+ | title = 
+}}
+
+{{Uploaded with GWToolset
+ | gwtoolset-title = PDP-CH - American Symphony Orchestra - Casse-Noisette Suite - a Overture miniature, b Danse Chinoise - Pyotr Ilyich Tchaikovsky - Edison-80594r-6250.flac
+ | gwtoolset-url-to-the-media-file = http://pool.publicdomainproject.org/audio/flac/edison/edison-80594r-6250.flac
+}}
+
+
+
+<!-- <metadata_mapped_json>{"composer":"Pyotr Ilyich Tchaikovsky","composition_date":null,"description":"Title\/Work: Casse-Noisette Suite (Part 1)\nContent: a) Overture miniature, b) Danse Chinoise\nGenre(s): Ballet music\nAuthor(s)\/(Composer(s): [[Wikipedia:Pyotr Ilyich Tchaikovsky|Pyotr Ilyich Tchaikovsky]] (1840-1893)\nMusic arranger(s): none\nLyricist(s): none\nPerformer(s): American Symphony Orchestra\nConductor: none\nPlace of recording: West Orange, New Jersey (United States)\n1st release date: 01.04.1921\n1st recording date: 24\/30 June 1918","image":null,"lyrics_writer":null,"notes":null,"other_fields":null,"other_versions":null,"performance_date":"1921","performer":null,"permission":"{{Pdproject}} {{Pd-old-70}}","record_ID":null,"references":null,"source":"{{Pdproject\/source_url|Edison-80594r-6250}}","title":null,"gwtoolset-title":"PDP-CH - American Symphony Orchestra - Casse-Noisette Suite - a Overture miniature, b Danse Chinoise - Pyotr Ilyich Tchaikovsky - Edison-80594r-6250.flac","gwtoolset-url-to-the-media-file":"http:\/\/pool.publicdomainproject.org\/audio\/flac\/edison\/edison-80594r-6250.flac"}</metadata_mapped_json> -->
+
+<!-- <metadata_raw>
+&lt;record&gt;
+
+&lt;description&gt;
+Title/Work: Casse-Noisette Suite (Part 1)
+Content: a) Overture miniature, b) Danse Chinoise
+Genre(s): Ballet music
+Author(s)/(Composer(s): [[Wikipedia:Pyotr Ilyich Tchaikovsky|Pyotr Ilyich Tchaikovsky]] (1840-1893)
+Music arranger(s): none
+Lyricist(s): none
+Performer(s): American Symphony Orchestra
+Conductor: none
+Place of recording: West Orange, New Jersey (United States)
+1st release date: 01.04.1921
+1st recording date: 24/30 June 1918
+&lt;/description&gt;
+&lt;date&gt;1921&lt;/date&gt;
+&lt;source&gt;{{Pdproject/source_url|Edison-80594r-6250}}&lt;/source&gt;
+&lt;author&gt;Pyotr Ilyich Tchaikovsky&lt;/author&gt;
+&lt;permission&gt;{{Pdproject}} {{Pd-old-70}}&lt;/permission&gt;
+&lt;url&gt;http://pool.publicdomainproject.org/audio/flac/edison/edison-80594r-6250.flac&lt;/url&gt;
+&lt;title&gt;PDP-CH - American Symphony Orchestra - Casse-Noisette Suite - a Overture miniature, b Danse Chinoise - Pyotr Ilyich Tchaikovsky - Edison-80594r-6250.flac&lt;/title&gt;
+&lt;/record&gt;
+</metadata_raw> -->
+
+
+
+[[Category:Swiss Foundation Public Domain]]
+[[Category:Music in 1921]]
+[[Category:Audio files of music by Pyotr Ilyich Tchaikovsky]]

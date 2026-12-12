@@ -1,0 +1,28 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Instrumental selection.}}
+|date=1913
+|source=Edison Blue Amberol: 26106.
+|author=Oscar Fetrás
+|permission=
+|other versions=
+}}
+
+Title/Work: Mondnacht auf der Alster
+
+Genre(s): Waltz
+
+Author(s)/(Composer(s): Oscar Fetrás (1854-1931)
+
+Performer(s): Johann Strauss Orchester
+
+Conductor: 
+
+Place of recording: Germany
+
+Release date: 1927
+
+=={{int:license-header}}==
+{{PD-US-expired}}{{PD-old-70}}
+
+{{Uncategorized|year=2026|month=February|day=28}}

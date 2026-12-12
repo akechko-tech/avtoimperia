@@ -1,0 +1,20 @@
+== {{int:filedesc}} ==
+{{Information
+|Description    ={{en|1=[[:w:Henry Fillmore|Henry Fillmore’s]] ''[[:w:The_Circus_Bee|The Circus Bee]],'' performed by the [[:w:United States Marine Corps Band|United States Marine Corps Band]], Timothy W. Foley, Director}}
+|Source         =http://www.marineband.usmc.mil/downloads/audio/the_circus_bee.mp3
+|Author         =[[:w:Henry Fillmore]], performed by the [[:w:United States Marine Corps Band]]
+|Date           =1908
+|Permission     =
+|other_versions =
+}}
+
+== {{int:license-header}} ==
+{{PD-USGov-Military-Marines}}
+The march itself is: <br/>
+{{PD-US}}
+
+[[Category:Henry Fillmore]]
+[[Category:Audio files of music by the United States Marine Band]]
+[[Category:1908 works in the United States]]
+[[Category:Music in 1908]]
+[[Category:Circus music]]

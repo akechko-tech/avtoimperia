@@ -1,0 +1,18 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Borodin - In the Steppes of Central Asia}}
+|date=2012
+|source={{Musopen|https://musopen.org/music/681-in-the-steppes-of-central-asia/}}
+https://archive.org/details/MusopenCollectionAsFlac
+|author=Composer: {{Creator:Alexander Borodin}}
+Artists: Musopen Symphony
+|permission=
+|other versions={{fl|Alexander Borodin - In The Steppes Of Central Asia.ogg}}
+}}
+
+=={{int:license-header}}==
+
+{{Copyright information |recording={{PD-author|[https://musopen.org/ Musopen]}} |musical composition={{PD-old-auto-expired|deathyear=1887}} }}
+
+[[Category:Audio files of music by Alexander Borodin]]
+[[Category:Musopen Kickstarter Project]]

@@ -1,0 +1,27 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="Core 'ngrato" performed by the Singing Sergeants of the United States Air Force Band. Track 5 from ''The Singing Sergeants 50th Anniversary (1945-1995)'' (1995). Major Mark R. Peterson.<ref>https://en.wikipedia.org/wiki/Core_%27ngrato</ref><ref>https://www.discogs.com/The-United-States-Air-Force-Singing-Sergeants-The-Singing-Sergeants-50th-Anniversary-1945-1995/release/10510890</ref>}}
+|date=1995
+|source=https://www.music.af.mil/Multimedia/Music/Public-Domain-Music/
+|author=Composition: Salvatore Cardillo; Lyrics: Riccardo Cordiferro; Performance: United States Air Force Band, Singing Sergeants; Recording: United States Air Force
+|permission=
+|other versions=[[:File:Core 'ngrato.ogg]] (ogg version, lower quality)
+}}
+
+This file is provided on the basis of the United States Air Force's representation that it is in the public domain. Portions of the work's information have been sourced from the metadata of the file provided by the Air Force. This information has not necessarily been independently verified, and it may be incorrect.
+
+=={{int:license-header}}==
+
+;Composition{{PD-old-auto-expired|deathyear=1947}}
+;Lyrics{{PD-old-auto-expired|deathyear=1940}}
+;Performance{{PD-USGov-Military-Air Force}}
+;Recording{{PD-USGov-Military-Air Force}}
+
+==References==
+{{reflist}}
+
+[[Category:Audio files of music by the United States Air Force Band]]
+[[Category:Music in 1995]]
+[[Category:Classical neapolitan music]]
+[[Category:Salvatore Cardillo]]
+[[Category:Enrico Caruso]]

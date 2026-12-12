@@ -1,0 +1,21 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1="[[:w:en:I Love You, California|I Love You, California]]", performed by the Knickerbocker Quartet and Elizabeth Spencer (1871–1930)}}
+|date=1913
+|source=https://www.library.ucsb.edu/OBJID/Cylinder0260
+|author=Lyrics: Francis Beatty Silverwood (1863–1924), Music: Abraham Franklin Frankenstein (1873–1934)
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{PD-old-80-record-expired}}
+
+[[Category:Audio files of regional anthems]]
+[[Category:Audio files of songs in English]]
+[[Category:Audio files from Edison Records]]
+[[Category:Elizabeth Spencer (soprano)]]
+[[Category:I Love You, California (state song)]]
+[[Category:Audio files of 1913]]
+
+{{Closed captions}}

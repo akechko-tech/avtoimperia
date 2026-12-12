@@ -1,0 +1,17 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=This is Billy Jones's rendition of "Yes! We Have No Bananas".}}
+|date=1923
+|source=https://archive.org/details/78_yes-we-have-no-bananas_billy-jones-silver-cohn_gbia0010572a
+|author={{Creator:Billy Jones (actor)}}
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+
+{{PD-old-auto-record-expired|deathyear=1940}}
+
+[[Category:Billy Jones (actor)]]
+[[Category:Yes! We Have No Bananas (1923 song)]]
+[[Category:Vocalion Records]]

@@ -1,0 +1,25 @@
+== {{int:filedesc}} ==
+{{Information
+| description = {{en|1=Keystone Deluge
+<br>This piece has 3 major sections, all of which are large and violent.}}
+| date = 2008-03-15
+| author =  Kevin MacLeod
+| source = mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Keystone%20Deluge.mp3
+<br>Info: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100434
+| permission = 
+https://creativecommons.org/licenses/by/3.0/
+| other fields = 
+{{Information field|name=Instruments|value=PIano}}
+{{Information field|name=Feel|value=Action, Driving, Intense, Unnerving}}
+{{Information field|name=Tempo|value=174 bpm}}
+{{Information field|name=Genre|value=Silent Film Score}}
+{{Information field|name=Length|value=1:24}}
+{{Information field|name=Instruments|value=PIano}}
+{{Information field|name=ISRC|value=USUAN1100434}}}}
+
+== {{int:license-header}} ==
+{{CC-BY-3.0|1=Keystone Deluge Kevin MacLeod (incompetech.com)}}
+
+
+[[Category:Music files uploaded by Fæ]]
+[[Category:Silent film score music from Incompetech]]

@@ -1,0 +1,35 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = [[w:Walter Donaldson|Walter Donaldson]]
+ |lyrics_writer    = [[w:Gus Kahn|Gus Kahn]]
+ |performer        = [[w:Marion Harris|Marion Harris]]
+ |title            = Carolina in the Morning
+ |description      = {{en|"''[[W:Carolina in the Morning|Carolina in the Morning]]''" is a popular song with words by Gus Kahn and music by Walter Donaldson, first published in 1922 by Jerome H. Remick & Co.}}
+ |composition_date = 1922
+ |performance_date = 1922
+ |notes={{en|1=Digitized from a shellac record, at 78 revolutions per minute. Four stylii were used to transfer this record.They are 3.5 mil truncated eliptical, 2.3 mil truncated conical, 2.8 mil truncated conical, 3.3 mil truncated conical.}}
+ |record_ID        ='''Matrix number''': 2329B
+'''Catalog number''': 2329-B
+ |image            = Carolina in The Morning - Marion Harris.png
+ |references       =
+ |source           = {{Internet Archive link|78_carolina-in-the-morning_marion-harris-kahn-donaldson_gbia0003623b}}
+ |permission       =
+ |other_versions   =
+ |other_fields     = {{Information field |name=A-Side |value=''[[:File:Homesick - Marion Harris.flac|Homesick]]''}}
+{{Information field |name=Boxid |value=  IA40277123<br />IA1437513<br />IA1569326<br />IA1608814}}
+{{Information field |name=Collection-catalog-number |value=GBIA0003623B}}
+{{Information field |name=Condition |value=Good}}
+{{Information field |name=External-identifier |value=[https://archive.org/search?query=external-identifier%3A%22urn%3Amatrix_no%3A2329B%22  urn:matrix_no:2329B]}}
+{{Information field |name=Genre |value=Popular Music}}
+{{Information field |name=Identifier |value=78_palesteena_original-dixieland-jazz-band-j-r-robinson-con-conrad_gbia0014641b}}
+{{Information field |name=Location |value=USA}}
+{{Information field |name=Scanner |value=Internet Archive Python library 1.5.0}}
+}}
+
+=={{int:license-header}}==
+
+{{Template:PD-US-record-expired}}
+
+[[Category:Carolina in the Morning]]
+[[Category:Audio files of Marion Harris]]
+[[Category:Audio files of 1922]]

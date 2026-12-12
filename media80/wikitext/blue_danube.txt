@@ -1,0 +1,26 @@
+=={{int:filedesc}}==
+{{Musical work
+ |composer         = {{creator|wikidata=Q83309}}
+ |lyrics_writer    =
+ |performer        = United States Marine Band, conducted by {{creator|wikidata=Q4710178}}
+ |title            = {{title|An der schönen, blauen Donau|lang=de}}
+|description={{en|1="An der schönen, blauen Donau" (The Beautiful Blue Danube), Op. 314 (arr. for wind ensemble)}}
+ |composition_date = {{circa|1866}}
+ |performance_date = {{circa|1972}}
+ |notes            =
+ |record_ID        =
+ |image            =Donauwalzer Spina 01.jpg
+ |references       =
+|source={{From YouTube|1=j11V-nMupio|2=https://www.youtube.com/watch?v=j11V-nMupio}} https://www.youtube.com/watch?v=SOWsXC5k_-Q https://www.youtube.com/watch?v=T89BdNA1mZY
+ |permission       =
+ |other_versions   =
+}}
+
+=={{int:license-header}}==
+;Composition
+{{PD-old-auto-expired|deathyear=1899}}
+;Performance
+{{PD-USGov-Military-Marines}}
+
+[[Category:Audio files of An der schönen blauen Donau]]
+[[Category:Audio files of classical music by the United States Marine Band]]

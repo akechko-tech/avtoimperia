@@ -1,18 +1,20 @@
 name: Медиа
 # Кинохроника (Wikimedia Commons), живые инструменты (FluidR3_GM), фото-материалы (Poly Haven), голос диктора (Silero).
 # Работает только в ветке media: задания — tools/media/jobs.txt, результат коммитится в папку media той же ветки.
+# 0.80, блок 11: задание music80 — на ветке wip-0.80-music (tools/media/music80/jobs.txt), результат — в папку media80 той же ветки.
 on:
   push:
-    branches: [media]
+    branches: [media, wip-0.80-music]
     paths: ['tools/media/**', '.github/workflows/media.yml']
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: media
+  group: media-${{ github.ref_name }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   media:
+    if: github.ref_name == 'media'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -37,3 +39,31 @@ jobs:
           git add media
           git commit -m "Медиа: $(grep -v '^#' tools/media/jobs.txt | tr '\n' ' ')" || echo "без изменений"
           for k in 1 2 3; do git pull --rebase origin media && git push origin HEAD:media && break; sleep 5; done
+  # 0.80, блок 11 «Музыка»: паспорта записей (вики-текст Commons), сверка со списком Минюста, нарезка новых записей
+  # и выкладка их в релиз music (только новые имена m80_*). Пишет только в папку media80 своей ветки.
+  music80:
+    if: github.ref_name == 'wip-0.80-music'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Программы
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm > /dev/null
+          python3 -m pip install --quiet --user --break-system-packages numpy mido || python3 -m pip install --quiet numpy mido
+      - name: Задания музыки
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 tools/media/music80/run80.py
+      - name: Сохранить в ветку wip-0.80-music
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # звук — в релизе music, в ветку — только описи (что нарезано, что выложено)
+          rm -f media80/clips/*.m4a
+          git add -A media80
+          git commit -m "Музыка 0.80: $(grep -v '^#' tools/media/music80/jobs.txt | tr '\n' ' ')" || echo "без изменений"
+          ok=0; for k in 1 2 3 4; do git pull --rebase -X theirs origin wip-0.80-music && git push origin HEAD:wip-0.80-music && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done
+          test $ok = 1

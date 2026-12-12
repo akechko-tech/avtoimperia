@@ -1,0 +1,19 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Pran chai chokkhu na chay {{w|Rabindra Sangeet}} on {{w|Piano}} ({{w|Virtual_Studio_Technology|VST}}) {{w|Cover version|cover}} by Paramanu Sarkar }} Note: {{w|Scale_(music)|Scale}} and {{w|Harmony|Harmony}} used in this track may differ from the actual scale used by the original composer {{w|Rabindranath_Tagore|Rabindranath Tagore}}. {{bn|1=প্রাণ চায় চক্ষু না চায় ({{w|bn:রবীন্দ্রসঙ্গীত|রবীন্দ্রসঙ্গীত}}){{Wikisource|bn:গীতবিতান/প্রেম/৩৪৫|প্রাণ চায় চক্ষু না চায়}}}}
+|date=2023-06-22
+|source={{own}}
+|author=[[User:Paramanu Sarkar|Paramanu Sarkar]]
+|permission=
+|other versions=
+}}
+{{FM_promoted|featured=1}}
+
+=={{int:license-header}}==
+{{self|cc-by-4.0}}
+=={{Assessment}}==
+{{Media of the day|2026|01|24}}
+[[Category:Audio files of Rabindra Sangeet]]
+[[Category:Audio files of Rabindra Sangeet by Paramanu Sarkar]]
+[[Category:Featured media by Paramanu Sarkar]]
+[[Category:Featured media of music]]

@@ -1,0 +1,42 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=From the Library of Congress.
+
+Members of the Lyric Quartet include:
+
+Olive Kline -- Vocalist -- Soprano Vocal
+
+Elsie Baker -- Vocalist -- Contralto
+
+Reinald Werrenrath  -- Vocalist -- Baritone Vocal
+
+Harry Macdonough  -- Vocalist -- Tenor Vocal
+
+Recording Catalog Number
+17778
+
+Recording Matrix Number
+B-15924 (Matrix ID)
+
+Recording Take Number
+1}}
+|date=1915-04-21
+|source=[https://www.loc.gov/item/jukebox-13068/ Library of Congress]
+|author=Vocals:Lyric Quartet Composition: Abe Olman and James Brockman
+|permission=
+|other versions=
+}}
+
+=={{int:license-header}}==
+{{copyright information
+ |recording={{PD-old-auto-record-expired|deathyear=1976}}
+ |musical composition={{PD-old-auto-expired|deathyear=1984}}
+}}
+
+[[Category:Down Among the Sheltering Palms]]
+[[Category:Audio files of 1915]]
+[[Category:Lyric Quartet]]
+[[Category:Audio files from The National Jukebox]]
+[[Category:Audio files from Victor Records]]
+[[Category:Audio files from New Jersey]]
+[[Category:Audio files uploaded by SDudley]]
