@@ -17394,16 +17394,16 @@
    "maxkm": 10,
    "pts": [
     {
-     "q": "Les Essarts, Grand-Couronne"
+     "ll": [
+      49.3407688,
+      1.0208764
+     ]
     },
     {
-     "q": "Le Nouveau Monde, Grand-Couronne"
-    },
-    {
-     "q": "D 132, Orival"
-    },
-    {
-     "q": "Virage du Paradis, Grand-Couronne"
+     "ll": [
+      49.3116239,
+      0.9825639
+     ]
     }
    ],
    "prefer": [
@@ -17415,7 +17415,8 @@
     "D138"
    ],
    "lap_km": 6.542,
-   "about": "Руан-Лез-Эссар, 1957–1968 — круг 1960 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Руан-Лез-Эссар, 1957–1968 — круг 1960 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_pau30",
@@ -17451,7 +17452,8 @@
     "D6"
    ],
    "lap_km": 15.867,
-   "about": "По, большой круг 1930 года — круг 1930 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "По, большой круг 1930 года — круг 1930 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_vram33",
@@ -17583,7 +17585,8 @@
     "Halenstrasse"
    ],
    "lap_km": 7.28,
-   "about": "Бремгартен (Берн), 1934–1954 — круг 1948 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы; вторая попытка: точки — найденные по названию в первой (без промахов геокодера)"
+   "about": "Бремгартен (Берн), 1934–1954 — круг 1948 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы; вторая попытка: точки — найденные по названию в первой (без промахов геокодера)",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_boavista",
@@ -17624,7 +17627,8 @@
    ],
    "lap_km": 7.4,
    "about": "Боавишта (Порту), 1958–1960 — круг 1958 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы; вторая попытка: точки — найденные по названию в первой (без промахов геокодера)",
-   "lang": "pt"
+   "lang": "pt",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_aindiab",
@@ -17655,7 +17659,8 @@
     "Route Sidi Abderrahmane"
    ],
    "lap_km": 7.618,
-   "about": "Айн-Диаб (Касабланка), 1957–1958 — круг 1958 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Айн-Диаб (Касабланка), 1957–1958 — круг 1958 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_fiera47",
@@ -17704,7 +17709,8 @@
     "Via Senofonte"
    ],
    "lap_km": 3.447,
-   "about": "Сампьонария (Милан), 1947 — круг 1947 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Сампьонария (Милан), 1947 — круг 1947 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_cambre46",
@@ -17726,8 +17732,8 @@
     },
     {
      "ll": [
-      50.8028153,
-      4.3894146
+      50.7776936,
+      4.3771378
      ]
     },
     {
@@ -17745,7 +17751,8 @@
     "Avenue de Cérès"
    ],
    "lap_km": 3.7,
-   "about": "Буа-де-ла-Камбр (Брюссель), 1946 — круг 1946 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы; вторая попытка: точки — найденные по названию в первой (без промахов геокодера)"
+   "about": "Буа-де-ла-Камбр (Брюссель), 1946 — круг 1946 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы; вторая попытка: точки — найденные по названию в первой (без промахов геокодера)",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_livorno37",
@@ -17785,7 +17792,8 @@
     "Viale Vittorio Emanuele"
    ],
    "lap_km": 7.218,
-   "about": "Монтенеро (Ливорно), 1937 — круг 1937 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Монтенеро (Ливорно), 1937 — круг 1937 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "dump_osm81": "all"
   }
  ]
 }

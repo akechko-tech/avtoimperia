@@ -789,7 +789,7 @@ def build_race(R, out_dir):
                    'at': time.strftime('%Y-%m-%d')}}
     # 0.81 · трассы: «dump_osm81» — сырые гоночные дороги OSM рядом с трассой (имя, узлы, широта/долгота), чтобы собрать круг нужного года вручную
     if R.get('dump_osm81'):
-        out['osm81'] = [{'name': w['tags'].get('name', ''), 'hw': w['tags'].get('highway'), 'nodes': w['nodes'],
+        out['osm81'] = [{'name': w['tags'].get('name', ''), 'ref': w['tags'].get('ref', ''), 'old': w['tags'].get('old_name', '') or w['tags'].get('old_ref', ''), 'hw': w['tags'].get('highway'), 'nodes': w['nodes'],
                          'll': [[round(v, 6) for v in pr.ll(*XY[nd])] for nd in w['nodes'] if nd in XY]}
                         for w in ways if not w.get('rel') and (w['tags'].get('highway') == 'raceway' or (R['dump_osm81'] == 'all' and w['tags'].get('highway')))]
         LOG('  osm81 dump', len(out['osm81']), 'ways')
