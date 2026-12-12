@@ -295,6 +295,9 @@ function carModel(S){
     else [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>P.push([c[0]+(u[0]*a*w+v[0]*b*h)/2,c[1]+(u[1]*a*w+v[1]*b*h)/2,c[2]+(u[2]*a*w+v[2]*b*h)/2]));
     const f=mFace(M,P,'#f2efe6','paint',[c[0]-nrm[0],c[1]-nrm[1],c[2]-nrm[2]]);f.deco=numDeco(S.num,c,u,v,h*0.62);};
   // ================= облики =================
+  // 0.81 · 3D (81.2): кузов гладкой поверхностью по профилям, прозрачные стёкла, салон — 46m-body81.js
+  {const k81=typeof body81Kind==='function'?body81Kind(S):'';if(k81){const X={M,S,K,hi,y,col,crew,B,tube,WH,chassis,radiator,hood,headlamp,sideLamp,tailLamp,windscreen,steer,seat,tub,cabin,spare,bumper,drvF,mechF,eyeAt,plate,setWt:v=>{wt=v;}};
+      const r=body81Model(k81,X);if(r){if(!M.exh)M.exh=[[0.42,0.26,r.len[0]+0.12]];M.len=r.len;M.track=r.track;M.b81=k81;if(r.lean){M.lean=1;M.foot=[-0.3,0.3,r.len[0]+0.05,r.len[1]-0.05];}return M;}}}
   // 0.80, блок 12: облики 1960–2000, формульные и гоночные машины по эпохам, военная техника, мотороллер и мопед — 46j-work80.js, 46k-formula80.js
   {const wk=typeof workKind80==='function'?workKind80(S):'';if(wk){const X={M,S,K,hi,y,col,crew,B,tube,WH,chassis,radiator,hood,headlamp,sideLamp,tailLamp,windscreen,steer,seat,tub,cabin,spare,drvF,mechF,eyeAt,plate,setWt:v=>{wt=v;}};
       const r=workModel80(wk,X);if(r){if(!M.exh)M.exh=[[0.42,0.26,r.len[0]+0.12]];M.len=r.len;M.track=r.track;if(r.lean){M.lean=1;M.foot=[-0.3,0.3,r.len[0]+0.05,r.len[1]-0.05];}return M;}}}
