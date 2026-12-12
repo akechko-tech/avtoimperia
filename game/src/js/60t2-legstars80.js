@@ -8,6 +8,7 @@
    (c13), колёса 10 дюймов. Мотора 848 см³ в каталоге не было — добавлен (e94). Замер помощника — в ведомости (п. 128). */
 ENGINES.push({id:'e94',name:'BMC A, 4 цил. 848 см³, 34 л.с., поперёк',y:1959,hp:34,q:40,c:95,kg:80,rel:0.93,fuel:0.36,cx:0.8,cyl:4,cc:848,
   note:'Mini (1959): мотор серии A стоит поперёк, коробка — в его поддоне, под одним маслом; 34 л. с. на 600 кг — 115 км/ч'});
+if(typeof PART_WIKI!=='undefined')PART_WIKI.e94=['Mini','Mini'];
 (LEGENDS.austin=LEGENDS.austin||[]).push({id:'au_mini59',name:'Mini',y:1959,kind:'mini',d:{e:'e94',g:'g7',c:'c13',k:'k4',b:'b34',w:'w12',t:'t0'},rep:6,wiki:'Mini',
   fx:{appeal:1.25,ch:{ease:1.12}},t:'Mini (1959): четыре места на трёх метрах, мотор поперёк и колёса по углам — Иссигонис ответил «пузырям» из Германии.'});
 {const M=LEG80.find(l=>l.id==='mini59');if(M)M.legend='au_mini59';}
