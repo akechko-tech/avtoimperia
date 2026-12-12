@@ -1,39 +1,15 @@
-==== terrain m81_board_125mi_culver Дощатый овал: Калвер-Сити 1926
-  point None -> None fallback [34.0211224, -118.3964665]
-  osm nodes 28236 ways 5317
-dem Copernicus_DSM_COG_10_N33_00_W119_00_DEM (283, 787) min nan max nan
-dem Copernicus_DSM_COG_10_N34_00_W119_00_DEM (435, 787) min nan max nan
-  elev 26.1 .. 36.4 smoothed 31.7 .. 31.7
-  places 1 forest 39 vine 0 water 12 rivers 15 coast 0 rails 1 removed {'reservoir': 1, 'aeroway': 0, 'industrial': 185, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 29 → 2 near + 0 far; cut by year {'late': 24, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 2, 'noname': 0, 'ruins': 0} [('pagoda', ''), ('church', '')]
-  cover {1: 0.029, 2: 0.041, 3: 0.019, 4: 0.0}
-  palette {'meadow': [112, 105, 83], 'dry': [142, 133, 110], 'soil': [175, 166, 141], 'n': 325}
-  -> m81_board_125mi_culver.json 32 KB, 251 points, 1 segments, bridges [] rails 0 coast 0
-==== terrain m81_monaco_1973 Монако, круг 1973–1975 (3,278 км) 1973
-  point Virage Sainte-Dévote, Boulevard Albert 1er, Monaco -> None fallback [43.73694, 7.421475]
-  point Avenue d'Ostende, Monaco -> [43.7371489, 7.4230714] fallback [43.737497, 7.425098]
-  point Place Massenet, Monte-Carlo, Monaco -> None fallback [43.738494, 7.427877]
-  point Place du Casino, Monte-Carlo, Monaco -> [43.7393583, 7.4278189] fallback [43.739404, 7.427191]
-  point Avenue des Beaux-Arts, Monte-Carlo, Monaco -> [43.7391185, 7.4265924] fallback [43.739958, 7.427551]
-  point Virage Mirabeau, Avenue Princesse Grace / Avenue de Monte-Carlo, Monaco -> None fallback [43.741114, 7.428814]
-  point Fairmont Monte Carlo hairpin, Avenue Princesse Grace, Monaco -> None fallback [43.740203, 7.429601]
-  point Virage Mirabeau Bas, Avenue Princesse Grace, Monaco -> None fallback [43.74068, 7.429336]
-  point Virage du Portier, Avenue Princesse Grace, Monaco -> None fallback [43.74109, 7.430238]
-  point Tunnel de Monaco, Avenue Princesse Grace, Monaco -> None fallback [43.739356, 7.430072]
-  point Tunnel Louis II sortie, Quai des États-Unis, Monaco -> None fallback [43.737767, 7.428004]
-  point Quai des États-Unis, Monaco -> [43.7369534, 7.4238557] fallback [43.736873, 7.423077]
-  point Virage du Tabac, Quai des États-Unis, Monaco -> None fallback [43.736779, 7.422253]
-  point Virage Louis Chiron, Quai Antoine 1er, Monaco -> None fallback [43.73542, 7.421845]
-  point Stade nautique Rainier III, Quai Albert 1er, Monaco -> None fallback [43.733976, 7.422324]
-  point Virage de la Rascasse, Quai Antoine 1er, Monaco -> None fallback [43.732674, 7.42344]
-  point Virage Antony Noghès, Quai Antoine 1er, Monaco -> None fallback [43.7326, 7.4224]
-  point Boulevard Albert 1er, Monaco -> [43.7338087, 7.4216061] fallback [43.735735, 7.421216]
-  osm nodes 27577 ways 2781
-  route 525 nodes -> 640 points, 5.12 km
-dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (687, 919) min -1.1140718460083008 max 1254.985595703125
-  elev 4.1 .. 64.6 smoothed 5.9 .. 62.6
-  places 4 forest 54 vine 14 water 11 rivers 9 coast 29 rails 72 removed {'reservoir': 15, 'aeroway': 19, 'industrial': 14, 'motorway': 0, 'rail_after_year': 10}
-  landmarks 57 → 23 near + 6 far; cut by year {'late': 6, 'unknown': 13, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 7, 'ruins': 0} [('cathedral', 'собор Святого Николая в Монако'), ('palace', 'Княжеский дворец Монако'), ('church', 'Часовня св. Девоты'), ('church', 'Церковь св. Карла'), ('church', 'Церковь Святого Сердца'), ('fort', 'Форт Антуэн Ер'), ('church', 'Святилище св. Иосифа'), ('castle', ''), ('fort', 'Форт Тет де Шьен'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Мартира'), ('church', 'Англиканская церковь св. Павла'), ('church', 'Церковь Франсискен')]
-  cover {1: 0.09, 2: 0.264, 3: 0.001, 4: 0.003}
-  palette {'meadow': [78, 74, 62], 'dry': [161, 147, 129], 'soil': [127, 111, 93], 'n': 679}
-  -> m81_monaco_1973.json 49 KB, 640 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81_gueux_1954 Реймс, Grand Prix Circuit 1954–1972 (8,302 км): объезд Гё и шпилька Мюизон 1954
+  point None -> None fallback [49.254128, 3.930897]
+  point None -> None fallback [49.268715, 3.907893]
+  point None -> None fallback [49.26798, 3.92038]
+  point None -> None fallback [49.26028, 3.94962]
+  osm nodes 28540 ways 2618
+  route 138 nodes -> 1100 points, 8.8 km
+dem Copernicus_DSM_COG_10_N49_00_E003_00_DEM (720, 839) min nan max nan
+dem Copernicus_DSM_COG_10_N49_00_E004_00_DEM (720, 325) min nan max nan
+  elev 79.7 .. 109.7 smoothed 80.1 .. 108.3
+  places 10 forest 81 vine 23 water 55 rivers 4 coast 0 rails 18 removed {'reservoir': 48, 'aeroway': 2, 'industrial': 11, 'motorway': 0, 'rail_after_year': 13}
+  landmarks 30 → 8 near + 6 far; cut by year {'late': 0, 'unknown': 13, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 1, 'ruins': 0} [('church', 'Церковь св. Лупа'), ('church', 'Церковь св. Симфориана'), ('church', 'Церковь св. Теодульфа'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Марии Магдалины'), ('church', 'Церковь св. Ремигия'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Бриция'), ('castle', 'Замок Курселл'), ('cathedral', 'Реймсский собор'), ('church', 'Церковь св. Ремигия'), ('monastery', 'Музей изящных искусств'), ('monastery', 'Монастырь св. Ремигия'), ('palace', 'Замок Краиер')]
+  cover {1: 0.175, 2: 0.027, 3: 0.024, 4: 0.041}
+  palette {'meadow': [34, 58, 46], 'dry': [64, 81, 61], 'soil': [91, 94, 73], 'n': 1472}
+  -> m81_gueux_1954.json 72 KB, 1100 points, 9 segments, bridges [] rails 0 coast 0

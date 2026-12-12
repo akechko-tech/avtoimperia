@@ -1,43 +1,16 @@
-==== terrain m81_board_125mi_altoona Дощатый овал: Алтуна 1923
-  point None -> None fallback [40.635898, -78.2958474]
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 18696 ways 486
-dem Copernicus_DSM_COG_10_N40_00_W079_00_DEM (683, 857) min 247.86102294921875 max 807.9710083007812
-  elev 297.0 .. 321.1 smoothed 306.8 .. 306.8
-  places 4 forest 88 vine 0 water 8 rivers 4 coast 0 rails 12 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 2, 'motorway': 0, 'rail_after_year': 0}
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
-  cover {1: 0.469, 2: 0.006, 3: 0.028, 4: 0.0}
-  palette {'meadow': [43, 60, 51], 'dry': [87, 99, 85], 'soil': [137, 142, 125], 'n': 204}
-  -> m81_board_125mi_altoona.json 38 KB, 251 points, 7 segments, bridges [] rails 0 coast 0
-==== terrain m81_monaco_1955 Монако, круг 1955–1972 (3,145 км) 1955
-  point Virage Sainte-Dévote, Boulevard Albert 1er, Monaco -> None fallback [43.73694, 7.421475]
-  point Avenue d'Ostende, Monaco -> [43.7371489, 7.4230714] fallback [43.737497, 7.425098]
-  point Place Massenet, Monte-Carlo, Monaco -> None fallback [43.738494, 7.427877]
-  point Place du Casino, Monte-Carlo, Monaco -> [43.7393583, 7.4278189] fallback [43.739404, 7.427191]
-  point Avenue des Beaux-Arts, Monte-Carlo, Monaco -> [43.7391185, 7.4265924] fallback [43.739958, 7.427551]
-  point Virage Mirabeau, Avenue Princesse Grace / Avenue de Monte-Carlo, Monaco -> None fallback [43.741114, 7.428814]
-  point Fairmont Monte Carlo hairpin, Avenue Princesse Grace, Monaco -> None fallback [43.740203, 7.429601]
-  point Virage Mirabeau Bas, Avenue Princesse Grace, Monaco -> None fallback [43.74068, 7.429336]
-  point Virage du Portier, Avenue Princesse Grace, Monaco -> None fallback [43.74109, 7.430238]
-  point Tunnel de Monaco, Avenue Princesse Grace, Monaco -> None fallback [43.739356, 7.430072]
-  point Quai des États-Unis, Monaco -> [43.7369534, 7.4238557] fallback [43.736873, 7.423077]
-  point Virage du Tabac, Quai des États-Unis, Monaco -> None fallback [43.736779, 7.422253]
-  point Quai Kennedy, Monaco -> [43.737339, 7.4256125] fallback [43.734125, 7.422472]
-  point Quai Antoine 1er / Boulevard Albert 1er, Monaco, ancien gazomètre -> None fallback [43.733047, 7.422]
-  point Boulevard Albert 1er, Monaco -> [43.7330329, 7.4220184] fallback [43.735735, 7.421216]
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 27577 ways 2781
-  route 573 nodes -> 756 points, 6.05 km
-dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (685, 919) min -1.1140718460083008 max 1254.985595703125
-  elev 4.1 .. 64.6 smoothed 5.9 .. 62.6
-  places 4 forest 54 vine 14 water 11 rivers 9 coast 29 rails 70 removed {'reservoir': 15, 'aeroway': 19, 'industrial': 14, 'motorway': 0, 'rail_after_year': 12}
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  landmarks 57 → 23 near + 6 far; cut by year {'late': 7, 'unknown': 13, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 7, 'ruins': 0} [('cathedral', 'собор Святого Николая в Монако'), ('palace', 'Княжеский дворец Монако'), ('church', 'Часовня св. Девоты'), ('church', 'Церковь св. Карла'), ('church', 'Церковь Святого Сердца'), ('church', 'Святилище св. Иосифа'), ('fort', 'Форт Антуэн Ер'), ('castle', ''), ('fort', 'Форт Тет де Шьен'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Мартира'), ('church', 'Англиканская церковь св. Павла'), ('church', 'Церковь Франсискен')]
-  cover {1: 0.092, 2: 0.264, 3: 0.001, 4: 0.003}
-  palette {'meadow': [77, 73, 60], 'dry': [160, 147, 129], 'soil': [128, 111, 93], 'n': 818}
-  -> m81_monaco_1955.json 51 KB, 756 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81_gueux_1953 Реймс, Grand Prix Circuit 1953 (8,347 км): через Гё и шпилька Мюизон 1953
+  point None -> None fallback [49.254128, 3.930897]
+  point Gueux -> [49.2511954, 3.9102946] fallback [49.2512, 3.9103]
+  point None -> None fallback [49.268715, 3.907893]
+  point None -> None fallback [49.26798, 3.92038]
+  point None -> None fallback [49.26028, 3.94962]
+  osm nodes 29313 ways 2674
+  route 186 nodes -> 1184 points, 9.47 km
+dem Copernicus_DSM_COG_10_N49_00_E003_00_DEM (725, 839) min nan max nan
+dem Copernicus_DSM_COG_10_N49_00_E004_00_DEM (725, 325) min nan max nan
+  elev 79.7 .. 109.7 smoothed 80.1 .. 108.3
+  places 11 forest 86 vine 30 water 56 rivers 4 coast 0 rails 18 removed {'reservoir': 49, 'aeroway': 2, 'industrial': 11, 'motorway': 0, 'rail_after_year': 13}
+  landmarks 30 → 9 near + 5 far; cut by year {'late': 0, 'unknown': 13, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 1, 'ruins': 0} [('church', 'Церковь св. Лупа'), ('church', 'Церковь св. Симфориана'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Теодульфа'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Марии Магдалины'), ('church', 'Церковь св. Ремигия'), ('church', 'Церковь св. Ремигия'), ('church', 'Церковь св. Бриция'), ('castle', 'Замок Курселл'), ('cathedral', 'Реймсский собор'), ('monastery', 'Музей изящных искусств'), ('monastery', 'Монастырь св. Ремигия'), ('palace', 'Замок Краиер')]
+  cover {1: 0.174, 2: 0.027, 3: 0.023, 4: 0.043}
+  palette {'meadow': [34, 58, 46], 'dry': [65, 82, 62], 'soil': [94, 96, 75], 'n': 1584}
+  -> m81_gueux_1953.json 74 KB, 1184 points, 11 segments, bridges [] rails 0 coast 0
