@@ -311,7 +311,9 @@ def build_race(R, out_dir):
         g = geocode(p['q']) if p.get('q') else None
         LOG('  point', p.get('q'), '->', g, 'fallback', p.get('ll'))
         if g and p.get('ll') and math.hypot((g[0] - p['ll'][0]) * 111, (g[1] - p['ll'][1]) * 111 * math.cos(math.radians(g[0]))) > p.get('tol', 3): g = None
+        if not g and not p.get('ll'): LOG('  point skipped (не найдено)', p.get('q')); continue   # 0.81 · трассы: точка только по названию
         pts_ll.append(g or p['ll'])
+    if len(pts_ll) < 2: raise RuntimeError('найдено меньше двух опорных точек')
     lat0 = sum(p[0] for p in pts_ll) / len(pts_ll); lon0 = sum(p[1] for p in pts_ll) / len(pts_ll)
     pr = Proj(lat0, lon0)
     m_lat = 2600 / 110540.0; m_lon = 2600 / pr.kx

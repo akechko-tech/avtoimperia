@@ -17301,6 +17301,469 @@
    "about": "Буэнос-Айрес, автодром (нынешний круг) — ломаная круга OpenStreetMap (bacinger/f1-circuits, MIT; данные © участники OSM, ODbL) — 0.81 · трассы",
    "lap_km": 3.91,
    "dump_osm81": true
+  },
+  {
+   "id": "m81r_brno30",
+   "name": "Масариков круг (Брно), 1930–1937",
+   "year": 1934,
+   "host": "at",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 39,
+   "pts": [
+    {
+     "q": "Bosonohy, Brno"
+    },
+    {
+     "q": "Nový Lískovec, Brno"
+    },
+    {
+     "q": "Pisárky, Brno"
+    },
+    {
+     "q": "Kohoutovice, Brno"
+    },
+    {
+     "q": "Žebětín, Brno"
+    },
+    {
+     "q": "Ostrovačice"
+    },
+    {
+     "q": "Kývalka"
+    },
+    {
+     "q": "Popůvky"
+    },
+    {
+     "q": "Veselka, Troubsko"
+    }
+   ],
+   "prefer": [],
+   "lap_km": 29.14,
+   "about": "Масариков круг (Брно), 1930–1937 — круг 1934 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_brno49",
+   "name": "Масариков круг (Брно), 1949",
+   "year": 1949,
+   "host": "at",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 25,
+   "pts": [
+    {
+     "q": "Bosonohy, Brno"
+    },
+    {
+     "q": "Veselka, Troubsko"
+    },
+    {
+     "q": "Žebětín, Brno"
+    },
+    {
+     "q": "Kohoutovice, Brno"
+    },
+    {
+     "q": "Pisárky, Brno"
+    },
+    {
+     "q": "Nový Lískovec, Brno"
+    }
+   ],
+   "prefer": [],
+   "lap_km": 17.8,
+   "about": "Масариков круг (Брно), 1949 — круг 1949 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_rouen57",
+   "name": "Руан-Лез-Эссар, 1957–1968",
+   "year": 1960,
+   "host": "fr",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 10,
+   "pts": [
+    {
+     "q": "Les Essarts, Grand-Couronne"
+    },
+    {
+     "q": "Le Nouveau Monde, Grand-Couronne"
+    },
+    {
+     "q": "D 132, Orival"
+    },
+    {
+     "q": "Virage du Paradis, Grand-Couronne"
+    }
+   ],
+   "prefer": [
+    "D 938",
+    "D938",
+    "D 132",
+    "D132",
+    "D 138",
+    "D138"
+   ],
+   "lap_km": 6.542,
+   "about": "Руан-Лез-Эссар, 1957–1968 — круг 1960 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_pau30",
+   "name": "По, большой круг 1930 года",
+   "year": 1930,
+   "host": "fr",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 22,
+   "pts": [
+    {
+     "q": "Ousse"
+    },
+    {
+     "q": "Idron"
+    },
+    {
+     "q": "Morlaàs"
+    },
+    {
+     "q": "Ousse"
+    }
+   ],
+   "prefer": [
+    "N 117",
+    "N117",
+    "D 943",
+    "D943",
+    "D 6",
+    "D6"
+   ],
+   "lap_km": 15.867,
+   "about": "По, большой круг 1930 года — круг 1930 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_vram33",
+   "name": "Врам (Сконе), 1933",
+   "year": 1933,
+   "host": "de",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 40,
+   "pts": [
+    {
+     "q": "Norra Vram"
+    },
+    {
+     "q": "Södra Vram"
+    },
+    {
+     "q": "Billesholm"
+    },
+    {
+     "q": "Kågeröd"
+    },
+    {
+     "q": "Stenestad"
+    }
+   ],
+   "prefer": [],
+   "lap_km": 29.7,
+   "about": "Врам (Сконе), 1933 — круг 1933 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_rabelov",
+   "name": "Робелёвсбанан (Кристианстад), 1952–1961",
+   "year": 1956,
+   "host": "de",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 10,
+   "pts": [
+    {
+     "q": "Skola, Kristianstad"
+    },
+    {
+     "q": "Råbelöv"
+    },
+    {
+     "q": "Fjälkestad"
+    },
+    {
+     "q": "Balsby"
+    },
+    {
+     "q": "Fårarp"
+    },
+    {
+     "q": "Nosaby"
+    },
+    {
+     "q": "Fredrikslund, Kristianstad"
+    },
+    {
+     "q": "Torsebro"
+    }
+   ],
+   "prefer": [],
+   "lap_km": 6.537,
+   "about": "Робелёвсбанан (Кристианстад), 1952–1961 — круг 1956 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_bremgarten",
+   "name": "Бремгартен (Берн), 1934–1954",
+   "year": 1948,
+   "host": "ch",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 11,
+   "pts": [
+    {
+     "q": "Weyermannshaus, Bern"
+    },
+    {
+     "q": "Murtenstrasse, Bern"
+    },
+    {
+     "q": "Eymatt, Bern"
+    },
+    {
+     "q": "Wohlenstrasse, Bern"
+    },
+    {
+     "q": "Glasbrunnen, Bern"
+    },
+    {
+     "q": "Forsthaus, Bern"
+    },
+    {
+     "q": "Halenstrasse, Bern"
+    }
+   ],
+   "prefer": [
+    "Murtenstrasse",
+    "Eymattstrasse",
+    "Wohlenstrasse",
+    "Halenstrasse"
+   ],
+   "lap_km": 7.28,
+   "about": "Бремгартен (Берн), 1934–1954 — круг 1948 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_boavista",
+   "name": "Боавишта (Порту), 1958–1960",
+   "year": 1958,
+   "host": "es",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 11,
+   "pts": [
+    {
+     "q": "Esplanada do Rio de Janeiro, Porto"
+    },
+    {
+     "q": "Avenida da Boavista, Porto"
+    },
+    {
+     "q": "Avenida Doutor Antunes Guimarães, Porto"
+    },
+    {
+     "q": "Rua do Lidador, Porto"
+    },
+    {
+     "q": "Estrada da Circunvalação, Porto"
+    }
+   ],
+   "prefer": [
+    "Avenida da Boavista",
+    "Avenida Doutor Antunes Guimarães",
+    "Rua do Lidador",
+    "Estrada da Circunvalação"
+   ],
+   "lap_km": 7.4,
+   "about": "Боавишта (Порту), 1958–1960 — круг 1958 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "lang": "pt"
+  },
+  {
+   "id": "m81r_aindiab",
+   "name": "Айн-Диаб (Касабланка), 1957–1958",
+   "year": 1958,
+   "host": "fr",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 11,
+   "pts": [
+    {
+     "q": "Boulevard de l'Océan Atlantique, Casablanca"
+    },
+    {
+     "q": "Boulevard de la Grande Ceinture, Casablanca"
+    },
+    {
+     "q": "Route Sidi Abderrahmane, Casablanca"
+    }
+   ],
+   "prefer": [
+    "Boulevard de l'Océan Atlantique",
+    "Boulevard de la Grande Ceinture",
+    "R320",
+    "Route Sidi Abderrahmane"
+   ],
+   "lap_km": 7.618,
+   "about": "Айн-Диаб (Касабланка), 1957–1958 — круг 1958 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_fiera47",
+   "name": "Сампьонария (Милан), 1947",
+   "year": 1947,
+   "host": "it",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 10,
+   "pts": [
+    {
+     "q": "Piazzale Arduino, Milano"
+    },
+    {
+     "q": "Via Bartolomeo Colleoni, Milano"
+    },
+    {
+     "q": "Piazzale Damiano Chiesa, Milano"
+    },
+    {
+     "q": "Via Alcuino, Milano"
+    },
+    {
+     "q": "Viale Duilio, Milano"
+    },
+    {
+     "q": "Viale Severino Boezio, Milano"
+    },
+    {
+     "q": "Via Senofonte, Milano"
+    },
+    {
+     "q": "Viale Berengario, Milano"
+    }
+   ],
+   "prefer": [
+    "Viale Berengario",
+    "Viale Eginardo",
+    "Via Bartolomeo Colleoni",
+    "Via Alcuino",
+    "Viale Duilio",
+    "Viale Severino Boezio",
+    "Via Senofonte"
+   ],
+   "lap_km": 3.447,
+   "about": "Сампьонария (Милан), 1947 — круг 1947 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_cambre46",
+   "name": "Буа-де-ла-Камбр (Брюссель), 1946",
+   "year": 1946,
+   "host": "be",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 10,
+   "pts": [
+    {
+     "q": "Avenue Franklin Roosevelt, Bruxelles"
+    },
+    {
+     "q": "Avenue du Brésil, Bruxelles"
+    },
+    {
+     "q": "Avenue de la Sapinière, Uccle"
+    },
+    {
+     "q": "Avenue de Flore, Bruxelles"
+    },
+    {
+     "q": "Avenue de Cérès, Uccle"
+    }
+   ],
+   "prefer": [
+    "Avenue Franklin Roosevelt",
+    "Avenue du Brésil",
+    "Avenue de la Sapinière",
+    "Avenue de Flore",
+    "Avenue de Cérès"
+   ],
+   "lap_km": 3.7,
+   "about": "Буа-де-ла-Камбр (Брюссель), 1946 — круг 1946 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_livorno37",
+   "name": "Монтенеро (Ливорно), 1937",
+   "year": 1937,
+   "host": "it",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.6,
+   "popmin": 0.4,
+   "maxkm": 11,
+   "pts": [
+    {
+     "q": "Rotonda d'Ardenza, Livorno"
+    },
+    {
+     "q": "Via del Pastore, Livorno"
+    },
+    {
+     "q": "Via del Littorale, Livorno"
+    },
+    {
+     "q": "Piazza Bartolomei, Livorno"
+    },
+    {
+     "q": "Via Duca Cosimo, Livorno"
+    },
+    {
+     "q": "Piazza del Castello, Livorno"
+    }
+   ],
+   "prefer": [
+    "Via del Littorale",
+    "Via Aurelia",
+    "Viale Italia",
+    "Viale Vittorio Emanuele"
+   ],
+   "lap_km": 7.218,
+   "about": "Монтенеро (Ливорно), 1937 — круг 1937 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
   }
  ]
 }
