@@ -11105,11 +11105,11 @@ function startIntroLog(s,ST,P,md,SL){const c=s.country;startLead(ST);
 // газеты первого дня для героя, который начинает не мастерской 1895 года
 const START_ERA_T=[[1900,'Экипажи без лошадей','Моторная повозка из диковинки становится делом'],[1908,'Автомобиль входит в моду','Заводов — сотни, покупателей — тысячи'],[1914,'Автомобиль для многих','Дешёвая машина и поток меняют отрасль'],
   [1919,'Моторы на войне','Армиям нужны грузовики, тягачи и авиамоторы'],[1930,'Автомобиль стал обычным делом','Рассрочка, закрытый кузов и ежегодная смена моделей'],[1946,'Годы кризиса и войны','Рынок сжался, заводы работают на оборону'],[9999,'Мир снова садится за руль','После войны машину ждут годами']];
-function introPapers60(s){const P=PIONEERS[s.pioneer],md=s.models[0],p=parts(md),me=P.name==='Свой персонаж',HS=!START1895&&HERO_START[s.pioneer],E=(typeof startEra80==='function'&&startEra80(s))||START_ERA_T.find(x=>s.y<x[0]),kids=DIF().simple;
+function introPapers60(s){const P=PIONEERS[s.pioneer],md=s.models[0],p=parts(md),me=P.name==='Свой персонаж',HS=!START1895&&!s.leg&&HERO_START[s.pioneer],/* 0.80: в легендарном сценарии — без истории первого дня героя (у «Форда» 1908 года — рассказ 1899 года) */E=(typeof startEra80==='function'&&startEra80(s))||START_ERA_T.find(x=>s.y<x[0]),kids=DIF().simple;
   pushEvent({kicker:`${MONTHS_N[s.m][0].toUpperCase()+MONTHS_N[s.m].slice(1)} ${s.y}`,title:E[1],deck:E[2],choices:[['Читать дальше','ok']],
     text:`${startBrief(s)}\nМир до этого дня шёл по истории: марки, цены, техника — такие, какими были в ${s.y} году. С этого дня в нём есть вы.`},true);
   pushEvent({own:1,kicker:cityOf(s),title:`«${s.company}»: первый день`,deck:`${me?'Новый фабрикант':P.name} берётся за дело`,
-    text:`${HS&&HS.lead?HS.lead+'\n':''}В цехах ${s.workers} рабочих и ${s.cap} ${plural(Math.round(s.cap),'место','места','мест')}, в кассе ${money(s.cash)}. Первая машина — «${md.name}»: ${p.e.name}, ${p.b.name.toLowerCase()}. Её продают ${s.dealers[s.country]} ${plural(s.dealers[s.country],'дилер','дилера','дилеров')}.${HS&&HS.funds?`\nПо истории пайщики предложат деньги — за долю в деле: ${HS.funds.map(f=>`${f.day0?'сегодня':MONTHS_N[f.m]+' '+f.y} — ${money(fundSum(f))}`).join('; ')}.`:''}\nЦель — к ${END_Y} году стать величайшей автоимперией эпохи. Рекорд для победы считается за ваши годы: с ${s.y}-го по ${END_Y}-й.\n`+
+    text:`${HS&&HS.lead?HS.lead+'\n':''}В цехах ${s.workers} рабочих и ${s.cap} ${plural(Math.round(s.cap),'место','места','мест')}, в кассе ${money(s.cash)}. Первая машина — «${md.name}»: ${p.e.name}, ${p.b.name.toLowerCase()}. Её продают ${s.dealers[s.country]} ${plural(s.dealers[s.country],'дилер','дилера','дилеров')}.${HS&&HS.funds?`\nПо истории пайщики предложат деньги — за долю в деле: ${HS.funds.map(f=>`${f.day0?'сегодня':MONTHS_N[f.m]+' '+f.y} — ${money(fundSum(f))}`).join('; ')}.`:''}\n${s.leg&&typeof legById==='function'&&legById(s.leg.id)?'Цель сценария — '+legById(s.leg.id).goals[0].t+'; звёзды — на «Заводе» и в «Империи».':'Цель — к '+END_Y+' году стать величайшей автоимперией эпохи. Рекорд для победы считается за ваши годы: с '+s.y+'-го по '+END_Y+'-й.'}\n`+
       (kids?'Помощник сам ставит цены, открывает дилеров и строит цеха. Ваше дело — придумывать машины, улучшать детали в КБ и выигрывать гонки.'
         :'С чего начать: следите за советником на вкладке «Завод» — у каждого совета есть кнопка. Один ход — один месяц.')},true);
   if(HS&&HS.funds)HS.funds.forEach((f,k)=>{if(f.day0)fundOffer(s,k);});}
@@ -49797,7 +49797,7 @@ const SCEN_LIST=[
 // больше соперника (rv — имя); win — победа в гонке (keys); modelY — одна модель за год; modelCum — одна модель с начала;
 // mkY — продано в страну c за год; expY — вывоз за год. by — [год, месяц с нуля]: к концу этого месяца.
 const LEG80=[
- {id:'ford08',n:2,hero:'ford',c:'us',co:'Форд Мотор',y:1908,m:8,over:{cap:900},dirs:['авто','производство'],diff:1,easy:1,yrs:8,min:90,
+ {id:'ford08',n:2,hero:'ford',c:'us',co:'Форд Мотор',y:1908,m:8,legend:'ford_t',ms0:3,over:{cap:900},dirs:['авто','производство'],diff:1,easy:1,yrs:8,min:90,
   story:'Сентябрь 1908 года, Детройт. На Пикетт-авеню готова Model T: 20 сил, 850 долларов, рама из ванадиевой стали. Автомобиль пока — игрушка богатых; Форд хочет машину для каждой фермы. Впереди — Хайленд-Парк, конвейер и пять долларов в день.',
   goals:[{k:'outY',v:230788,by:[1914,11],t:'230 тысяч машин за 1914 год — как Форд с конвейером'},
          {k:'cum',v:1000000,by:[1915,5],t:'Миллион машин к лету 1915 года — на полгода раньше истории'},
@@ -49823,7 +49823,7 @@ const LEG80=[
   goals:[{k:'outY',v:46154,sc:0.18,by:[1949,11],t:'46 тысяч машин за 1949 год — как в истории'},
          {k:'outY',v:81000,sc:0.18,by:[1950,11],t:'81 тысяча машин за 1950 год'},
          {k:'expY',v:4385,by:[1948,11],t:'4 тысячи машин на вывоз за 1948 год'}]},
- {id:'toyota49',n:7,hero:'toyoda',c:'jp',y:1949,m:11,over:{cap:900,vol:1,kind:'truck'},dirs:['грузовики','кризис'],diff:3,yrs:6,min:70,
+ {id:'toyota49',n:7,hero:'toyoda',c:'jp',y:1949,m:11,name0:'Toyota BM',over:{cap:900,vol:1,kind:'truck'},dirs:['грузовики','кризис'],diff:3,yrs:6,min:70,
   story:'Декабрь 1949 года. «Линия Доджа» душит Японию: деньги дорогие, грузовики берут в рассрочку и не платят. Тоёту спасает заём 24 банков, но банки требуют сокращений — впереди стачка 1950 года. Летом — война в Корее и заказы армии США.',
   goals:[{k:'profitY',by:[1950,11],t:'Пережить кризис и вернуть прибыль к концу 1950 года'},
          {k:'outM',v:1000,by:[1950,11],t:'1 000 машин в месяц к концу 1950 года'},
@@ -49838,7 +49838,7 @@ const LEG80=[
   goals:[{k:'win',keys:['lemans-1966'],by:[1966,5],t:'Победа в «24 часах Ле-Мана» 1966 года — как в истории'},
          {k:'win',keys:['lemans-1965'],by:[1965,5],t:'Победа в Ле-Мане уже в 1965 году'},
          {k:'winAll',keys:['lemans-1966','lemans-1967'],by:[1967,5],t:'Две победы подряд — 1966 и 1967'}]},
- {id:'vaz66',n:13,hero:'polyakov',c:'ru',
+ {id:'vaz66',n:13,hero:'polyakov',c:'ru',name0:'ВАЗ-2101 «Жигули»',
   // очереди завода — по событиям паспорта: первые машины 19 апреля 1970 года и 21 530 за год; 100-тысячная — летом 1971-го, 500-тысячная — в декабре 1972-го,
   // миллионная — в декабре 1973-го, тогда же принят комплекс на 660 тысяч в год. Первая очередь стоит с января 1970-го в среднем за год (2 800 в месяц с запасом на первый план):
   // план года министерство даёт в январе по мощности этого дня — цех, открытый в апреле, в план 1970 года не попадал
@@ -49910,6 +49910,13 @@ function legMake(L){const o=L.over||{},HS0=HERO_START[L.hero],y=L.y,m=L.m;let tm
   if(L.build&&!L.moto&&!L.air){try{const k=capEff(s)/Math.max(1,s.cap);let have=s.cap;for(const b of L.build){const mo=b.y*12+b.m-(s.y*12+s.m),u=Math.round(b.cap/k-have);if(mo>0&&u>0){s.capBuild.push({units:u,left:mo,t:mo});have+=u;}}}catch(e){errQuiet(e);}}
   // заказы по истории на старте (у «Фольксвагена» 1945 года — 20 тысяч «Жуков» британской армии)
   for(const q of L.orders||[]){const md=s.models.find(m=>m.status==='prod')||s.models[0];if(!md)break;s.orders=s.orders||[];s.orders.push({id:'leg-'+L.id,md:md.id,n:q.n,left:q.n,price:Math.round(md.price*q.k/10)*10,due:mi(s)+q.mo,who:q.who,start:mi(s)});}
+  // 0.80 (проверка в BrowserStack, 12 декабря): первая машина сценария — его легенда (у «Форда» 1908 года — Model T, а не «Тип 1»:
+  // по правилу старта легенда берётся, только если все её узлы уже есть — Model T вышла в октябре, сценарий — в сентябре)
+  if(L.legend){try{const LG=legendsOf(s).find(x=>x.id===L.legend),md=s.models[0];if(LG&&md){Object.assign(md,{name:LG.name,e:LG.d.e,g:LG.d.g,c:LG.d.c,k:LG.d.k,b:LG.d.b,w:LG.d.w,legend:LG.id});if(LG.d.t)md.t=LG.d.t;
+    s.legends=s.legends||{};s.legends[LG.id]={y:s.y,m:s.m,start:1};try{md.price=startPrice(s,md,true);}catch(e){errQuiet(e);}}}catch(e){errQuiet(e);}}
+  if(L.name0&&s.models[0])s.models[0].name=L.name0;   // имя первой машины по истории (Mini 1959 — Austin Seven 850; ВАЗ — «Жигули»; Тоёда 1949 — грузовик BM)
+  // марка в этот день уже продала тысячи машин: заметки «Сотая машина», «Тысячная…» не к месту (ms0 — сколько вех уже позади)
+  {const ms0=L.ms0!=null?L.ms0:(o.run||(HS0&&HS0.y!=null&&y!=null&&y-HS0.y>=3))?3:0;if(ms0)s.ms=Math.max(s.ms||0,ms0);}   // марка, работающая не первый год (o.run или старт героя на три года раньше), — без «сотой машины»
   s.leg={id:L.id,st:[0,0,0],at:[null,null,null],acc:{y:{},m:{},rv:{},mk:{},ex:{},md:{},cum:0,pr:{}},t0:s.y*12+s.m};
   try{legRaceStart(s,L);}catch(e){errQuiet(e);}
   try{if(typeof introPapers==='function'&&!L.moto)introPapers(s);}catch(e){errQuiet(e);}
