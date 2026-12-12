@@ -17539,25 +17539,41 @@
    "maxkm": 11,
    "pts": [
     {
-     "q": "Weyermannshaus, Bern"
+     "q": "Weyermannshaus, Bern",
+     "ll": [
+      46.9478565,
+      7.4051195
+     ]
     },
     {
-     "q": "Murtenstrasse, Bern"
+     "ll": [
+      46.9477224,
+      7.3781045
+     ]
     },
     {
-     "q": "Eymatt, Bern"
+     "ll": [
+      46.9617156,
+      7.3835331
+     ]
     },
     {
-     "q": "Wohlenstrasse, Bern"
+     "ll": [
+      46.963402,
+      7.4083289
+     ]
     },
     {
-     "q": "Glasbrunnen, Bern"
+     "ll": [
+      46.9624094,
+      7.4120039
+     ]
     },
     {
-     "q": "Forsthaus, Bern"
-    },
-    {
-     "q": "Halenstrasse, Bern"
+     "ll": [
+      46.9603129,
+      7.419432
+     ]
     }
    ],
    "prefer": [
@@ -17567,7 +17583,7 @@
     "Halenstrasse"
    ],
    "lap_km": 7.28,
-   "about": "Бремгартен (Берн), 1934–1954 — круг 1948 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Бремгартен (Берн), 1934–1954 — круг 1948 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы; вторая попытка: точки — найденные по названию в первой (без промахов геокодера)"
   },
   {
    "id": "m81r_boavista",
@@ -17582,19 +17598,22 @@
    "maxkm": 11,
    "pts": [
     {
-     "q": "Esplanada do Rio de Janeiro, Porto"
+     "ll": [
+      41.1696763,
+      -8.6871558
+     ]
     },
     {
-     "q": "Avenida da Boavista, Porto"
+     "ll": [
+      41.1648,
+      -8.664
+     ]
     },
     {
-     "q": "Avenida Doutor Antunes Guimarães, Porto"
-    },
-    {
-     "q": "Rua do Lidador, Porto"
-    },
-    {
-     "q": "Estrada da Circunvalação, Porto"
+     "ll": [
+      41.176554,
+      -8.6618918
+     ]
     }
    ],
    "prefer": [
@@ -17604,7 +17623,7 @@
     "Estrada da Circunvalação"
    ],
    "lap_km": 7.4,
-   "about": "Боавишта (Порту), 1958–1960 — круг 1958 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы",
+   "about": "Боавишта (Порту), 1958–1960 — круг 1958 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы; вторая попытка: точки — найденные по названию в первой (без промахов геокодера)",
    "lang": "pt"
   },
   {
@@ -17700,19 +17719,22 @@
    "maxkm": 10,
    "pts": [
     {
-     "q": "Avenue Franklin Roosevelt, Bruxelles"
+     "ll": [
+      50.8040962,
+      4.3871402
+     ]
     },
     {
-     "q": "Avenue du Brésil, Bruxelles"
+     "ll": [
+      50.8028153,
+      4.3894146
+     ]
     },
     {
-     "q": "Avenue de la Sapinière, Uccle"
-    },
-    {
-     "q": "Avenue de Flore, Bruxelles"
-    },
-    {
-     "q": "Avenue de Cérès, Uccle"
+     "ll": [
+      50.8079282,
+      4.380661
+     ]
     }
    ],
    "prefer": [
@@ -17723,7 +17745,7 @@
     "Avenue de Cérès"
    ],
    "lap_km": 3.7,
-   "about": "Буа-де-ла-Камбр (Брюссель), 1946 — круг 1946 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы"
+   "about": "Буа-де-ла-Камбр (Брюссель), 1946 — круг 1946 года по дорогам OpenStreetMap; точки — по описаниям трассы (research/0.81/roads/roads.jsonl: Википедия, racingcircuits.info, gdecarli.it, encyklopedie.brna.cz и др.), найдены по названию (Nominatim); дороги — OpenStreetMap — 0.81 · трассы; вторая попытка: точки — найденные по названию в первой (без промахов геокодера)"
   },
   {
    "id": "m81r_livorno37",
