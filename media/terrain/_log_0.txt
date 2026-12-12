@@ -1,11 +1,20 @@
-==== terrain m81c_donington Донингтон-Парк 1938
-  point None -> None fallback [52.82917, -1.375]
-  osm nodes 19137 ways 2005
-  raceway walk 396 points, 3.17 km closed
-dem Copernicus_DSM_COG_10_N52_00_W002_00_DEM (671, 751) min 17.77157211303711 max 213.03741455078125
-  elev 62.4 .. 98.2 smoothed 63.4 .. 97.9
-  places 4 forest 99 vine 0 water 25 rivers 18 coast 0 rails 23 removed {'reservoir': 6, 'aeroway': 97, 'industrial': 26, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 27 → 9 near + 5 far; cut by year {'late': 0, 'unknown': 12, 'former': 0, 'modern': 1, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь Всех Святых'), ('church', 'Замок Донингтон Методист Чурч'), ('church', 'Церковь св. Эдуарда'), ('church', 'Церковь св. Марии'), ('church', 'Методистская церковь'), ('church', 'Католическая церковь Рисен Лорд'), ('chapel', ''), ('chapel', ''), ('chapel', ''), ('church', 'Церковь св. Михаила и всех ангелов'), ('church', 'Церковь св. Марии'), ('manor', 'Усадьба Мелбаурн Холл'), ('palace', 'Замок Элвастон'), ('chapel', '')]
-  cover {1: 0.097, 2: 0.062, 3: 0.035, 4: 0.0}
-  palette {'meadow': [48, 69, 55], 'dry': [80, 91, 72], 'soil': [122, 121, 101], 'n': 527}
-  -> m81c_donington.json 43 KB, 396 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81r_brno30 Масариков круг (Брно), 1930–1937 1934
+  point Bosonohy, Brno -> [49.1802186, 16.5271174] fallback None
+  point Nový Lískovec, Brno -> [49.1822955, 16.5606237] fallback None
+  point Pisárky, Brno -> [49.1893792, 16.569271] fallback None
+  point Kohoutovice, Brno -> [49.1940397, 16.5361984] fallback None
+  point Žebětín, Brno -> [49.2071902, 16.4910476] fallback None
+  point Ostrovačice -> [49.2110757, 16.4095786] fallback None
+  point Kývalka -> [49.1907809, 16.4505458] fallback None
+  point Popůvky -> [49.1773947, 16.4877634] fallback None
+  point Veselka, Troubsko -> [49.1778053, 16.5003586] fallback None
+  osm nodes 132378 ways 15743
+  route 1172 nodes -> 4278 points, 34.22 km
+dem Copernicus_DSM_COG_10_N49_00_E016_00_DEM (799, 1555) min 181.1345977783203 max 548.9501953125
+  elev 205.7 .. 465.4 smoothed 206.8 .. 461.8
+  places 12 forest 482 vine 51 water 28 rivers 415 coast 0 rails 115 removed {'reservoir': 48, 'aeroway': 8, 'industrial': 231, 'motorway': 0, 'rail_after_year': 3}
+  landmarks 227 → 28 near + 6 far; cut by year {'late': 23, 'unknown': 94, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 17, 'ruins': 1} [('castle', 'Замок Леторадек Митрофскх'), ('palace', 'Дворец Цамек Троубско'), ('castle', 'Замок Шпильберк'), ('monastery', 'Старобрненский монастырь'), ('church', 'Церковь св. Иоанна и Факлафа'), ('church', 'Церковь св. Бартоломе'), ('monastery', 'Монастырь св. Албти'), ('church', 'Церковь Нанебефцети Панни Мари'), ('church', 'Церковь Сфат Ян Непомук'), ('church', 'Церковь Пани Мари'), ('church', 'Церковь Сфатео Петра А Пафла'), ('church', 'Базилика Вознесения Девы Марии'), ('statue', 'Статуя св. Иоанна'), ('church', 'Церковь Костель Сфатео Факлафа')]
+  cover {1: 0.4, 2: 0.022, 3: 0.005, 4: 0.01}
+  palette {'meadow': [33, 56, 49], 'dry': [71, 83, 68], 'soil': [117, 118, 102], 'n': 5684}
+  osm81 dump 12110 ways
+  -> m81r_brno30.json 3381 KB, 4278 points, 59 segments, bridges ['Сфратка', 'Сфратка', 'Скафа'] rails 0 coast 0

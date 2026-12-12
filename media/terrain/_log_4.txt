@@ -1,0 +1,16 @@
+==== terrain m81r_rabelov Робелёвсбанан (Кристианстад), 1952–1961 1956
+  point None -> None fallback [56.07944, 14.16806]
+  point None -> None fallback [56.0603, 14.16]
+  osm nodes 12262 ways 1152
+  route 143 nodes -> 998 points, 7.98 km
+dem Copernicus_DSM_COG_10_N55_00_E013_00_DEM (136, 28) min nan max nan
+dem Copernicus_DSM_COG_10_N55_00_E014_00_DEM (136, 798) min nan max nan
+dem Copernicus_DSM_COG_10_N56_00_E013_00_DEM (633, 28) min nan max nan
+dem Copernicus_DSM_COG_10_N56_00_E014_00_DEM (633, 798) min nan max nan
+  elev 2.5 .. 17.1 smoothed 3.1 .. 16.1
+  places 5 forest 45 vine 0 water 10 rivers 22 coast 0 rails 16 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 6, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 9 → 4 near + 1 far; cut by year {'late': 1, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 2, 'ruins': 0} [('castle', 'Замок Робелёфс Слотт'), ('church', 'Церковь Нозаби Кирка'), ('church', ''), ('church', 'Церковь Гратиа'), ('palace', 'Дворец Ханаскогс Слотт')]
+  cover {1: 0.126, 2: 0.006, 3: 0.089, 4: 0.0}
+  palette {'meadow': [54, 71, 59], 'dry': [75, 83, 71], 'soil': [122, 124, 109], 'n': 1336}
+  osm81 dump 871 ways
+  -> m81r_rabelov.json 321 KB, 998 points, 1 segments, bridges [] rails 0 coast 0
