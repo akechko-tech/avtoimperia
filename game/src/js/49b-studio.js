@@ -27,12 +27,15 @@ function stuTarget(gl,w,h){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindRenderbuffer(gl.RENDERBUFFER,null);
   Object.assign(STU,{fb,cb,db,rfb,rb,w,h,gl});return ok1&&ok2;}
 // Портрет машины: spec — облик (как в гонке), o.w — ширина картинки в пикселях, o.yaw/o.pitch — ракурс, o.crew — с водителем
+// броневик и танк: экипаж за бронёй — вид «За рулём» снаружи, как было
+function stuArmored(spec){try{const B=typeof bodyRoot==='function'?byId(BODIES,bodyRoot(spec.b)):null;return !!(B&&B.arm);}catch(_){return false;}}
 function stuRender(spec,o){
   o=o||{};const gl=stuGL();if(!gl)return null;
-  const W=Math.round(o.w||560),SS=2,b81=typeof body81Kind==='function'&&!!body81Kind(spec),cock=b81&&o.yaw>=8,yaw=o.yaw===undefined?0.72:o.yaw>=8?0.55:o.yaw,pitch=o.pitch===undefined?0.2:o.pitch;
+  const W=Math.round(o.w||560),SS=2,b81=typeof body81Kind==='function'&&!!body81Kind(spec),want=o.yaw>=8&&(b81||(spec.style!=='moto'&&!spec.air&&!stuArmored(spec))),yaw=o.yaw===undefined?0.72:o.yaw>=8?0.55:o.yaw,pitch=o.pitch===undefined?0.2:o.pitch;
   // 0.81 · 3D: вид «За рулём» — изнутри, с места водителя (yaw ≥ 8 — знак этого вида в CAR_VIEWS); у новых кузовов водитель виден за стёклами во всех видах
-  const crew=o.crew||cock||b81;o=Object.assign({},o,{hideCrew:cock});
-  const M=carModel(Object.assign({},spec,{lod:b81?(W<=260&&!cock?'lo':W>=400?'hd':'hi'):'hi',crew:crew?1:0,studio:1})),op=new MB(),gm=new MB();mbFromMesh(op,M,{lift:0.003,step:0.0012,glass:gm});
+  // 0.81 · 3D (81.6): «За рулём» изнутри — у всех машин, где есть место водителя (M.eye), не только у новых кузовов
+  const crew=o.crew||want||b81;
+  const M=carModel(Object.assign({},spec,{lod:b81?(W<=260&&!want?'lo':W>=400?'hd':'hi'):'hi',crew:crew?1:0,studio:1})),cock=want&&!!M.eye,op=new MB(),gm=new MB();o=Object.assign({},o,{hideCrew:cock});mbFromMesh(op,M,{lift:0.003,step:0.0012,glass:gm});
   const mOp=g3Mesh(op),mGl=gm.n?g3Mesh(gm):null;if(!mOp)return null;
   const wc=new Float32Array(24);(M.wheels||[]).slice(0,6).forEach((w,k)=>wc.set(w,k*4));const pivot=M.wheels&&M.wheels[0]?Math.abs(M.wheels[0][3]):0.42;
   const bb=op.bb,ctr=[(bb[0]+bb[3])/2,(bb[1]+bb[4])*0.42,(bb[2]+bb[5])/2],rad=Math.hypot(bb[3]-bb[0],bb[4]-bb[1],bb[5]-bb[2])/2;
@@ -45,7 +48,7 @@ function stuRender(spec,o){
   for(let i=0;i<8;i++)pr(i&1?bb[3]:bb[0],i&2?bb[4]:bb[1],i&4?bb[5]:bb[2]);
   const sx0=bb[0]-0.25,sx1=bb[3]+0.25,sz0=bb[2]-0.35,sz1=bb[5]+0.2;pr(sx0,0,sz0);pr(sx1,0,sz0);pr(sx0,0,sz1);pr(sx1,0,sz1);
   let H=Math.round(clamp(W*(y1-y0)/(x1-x0)*(1+0.1)/(1+0.07),W*0.3,W*0.9)),VPf=m4();
-  if(cock){H=Math.round(W*0.62);const e0=M.eye||[0.3,1.2,0],ce=[e0[0]*0.9,e0[1]+0.03,e0[2]-0.1],tg=[e0[0]*0.55,e0[1]-(M.eyeDown||0.3),e0[2]+2.4],cf=v3n([tg[0]-ce[0],tg[1]-ce[1],tg[2]-ce[2]]),cr=v3n(v3x([0,1,0],cf)),cu=v3x(cf,cr);
+  if(cock){H=Math.round(W*0.62);const e0=M.eye||[0.3,1.2,0],ce=[e0[0]*0.9,e0[1]+0.03,e0[2]-0.1],tg=[e0[0]*0.55,e0[1]-(M.eyeDown||(b81?0.3:2.3)),e0[2]+2.4],cf=v3n([tg[0]-ce[0],tg[1]-ce[1],tg[2]-ce[2]]),cr=v3n(v3x([0,1,0],cf)),cu=v3x(cf,cr);
     eye[0]=ce[0];eye[1]=ce[1];eye[2]=ce[2];m4view(V,ce,cr,cu,cf);m4persp(P,1.2,W/H,0.03,60);m4mul(VPf,P,V);}
   else{const padX=0.035,padY=0.05,ax=2/((x1-x0)*(1+2*padX)),ay=2/((y1-y0)*(1+2*padY)),cxN=(x0+x1)/2,cyN=(y0+y1)/2;
     const A=new Float32Array([ax,0,0,0, 0,ay,0,0, 0,0,1,0, -ax*cxN,-ay*cyN,0,1]);m4mul(VPf,A,VP);}

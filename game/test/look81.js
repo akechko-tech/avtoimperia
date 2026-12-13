@@ -4,28 +4,36 @@
 require('./harness.js')(`
 let ok=0,bad=0;const CK=(c,m)=>{if(c)ok++;else{bad++;console.log('FAIL',m);}};
 const S5=[['wedge70',{style:'sport',b:'b73',y:1973}],['pontoon50',{style:'sedan',b:'b32',y:1955}],['roadster30',{style:'sport',b:'b10',y:1935,wheel:'wire'}],
-  ['moto60',{style:'moto',b:'mb5',y:1965,me:'me15',mf:'mf10',mt:'mt6',mw:'mw3'}],['fighter40',{style:'air81',y:1944,cc:'us'}]];
-S5.forEach(([k,S0])=>{const S=Object.assign({key:'t81'+k,color:'#9e2b25',num:0},S0);CK(body81Kind(S)===k,k+': вид по кузову и году');
+  ['moto60',{style:'moto',b:'mb5',y:1965,me:'me15',mf:'mf10',mt:'mt6',mw:'mw3'}],['fighter40',{style:'air81',y:1944,cc:'us'}],
+  // 0.81 · 3D (81.6), партия 1895–1919: новые виды через реестр B81_PICK
+  ['vet00',{style:'carriage',b:'b1',y:1897,wheel:'wood'}],['open10',{style:'runabout',b:'b1',y:1903,wheel:'wood'}],['open10',{style:'tonneau',b:'b2',y:1902,wheel:'wood'}],
+  ['open10',{style:'tourer',b:'b3',y:1908,wheel:'wood'}],['open10',{style:'tourer',b:'b3',y:1914,wheel:'wood'}],['open10',{style:'sport',b:'b10',y:1913,wheel:'wire'}],
+  ['town10',{style:'sedan',b:'b11',y:1910,wheel:'wood'}],['town10',{style:'sedan',b:'b4',y:1914,wheel:'wood'}],['town10',{style:'sedan',b:'b23',y:1908,wheel:'wood'}],
+  ['gp10',{style:'gp1901',b:'b1',y:1903,wheel:'wood',num:7,mech:1}],['gp10',{style:'gp1907',b:'b1',y:1908,wheel:'wood',num:12,mech:1}],['gp10',{style:'gp1912',b:'b1',y:1914,wheel:'wire',num:3,mech:1}],
+  ['work10',{style:'van',b:'b6',y:1905,wheel:'wood'}],['work10',{style:'truck',b:'b7',y:1912,wheel:'wood'}],['work10',{style:'bus',b:'b14',y:1910,wheel:'wood'}],['work10',{style:'van',b:'b18',y:1915,wheel:'wood'}],
+  ['moto10',{style:'moto',b:'mb0',y:1908,me:'me2',mf:'mf2',mt:'mt1',mw:'mw1'}],['moto10',{style:'moto',b:'mb2',y:1915,me:'me3',mf:'mf3',mt:'mt2',mw:'mw2'}]];
+const NOGLASS={moto60:1,vet00:1,gp10:1,moto10:1};
+S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',num:0},S0);const k0=k;k=k+(ix>4?' '+S0.style+' '+S0.y:'');CK(body81Kind(S)===k0,k+': вид по кузову и году');
   let M=null,L=null,e='';try{M=carModel(Object.assign({},S,{lod:'hi',crew:1}));L=carModel(Object.assign({},S,{lod:'lo',crew:1}));}catch(x){e=x.message;}
-  CK(M&&L&&M.b81===k,k+': строится '+e);if(!M)return;
+  CK(M&&L&&M.b81===k0,k+': строится '+e);if(!M)return;
   CK(M.F.length>3000&&L.F.length<M.F.length*0.5,k+': уровни детализации '+M.F.length+' / '+L.F.length);
   // колёса: стоят на земле; кузов в объём шины не заходит
   const W=M.wheels||[];CK(W.length>=2,k+': колёса');
   W.forEach((w,i)=>{const r=Math.abs(w[3]);CK(Math.abs(w[1]-r)<0.025,k+': колесо '+(i+1)+' на земле (низ '+(w[1]-r).toFixed(3)+')');
     let hit=0;M.F.forEach(f=>{if(f.w||f.l===3)return;f.p.forEach(q=>{const dx=Math.abs(q[0]-w[0]),d=Math.hypot(q[1]-w[1],q[2]-w[2]);if(dx<0.05&&d<r*0.93&&d>r*0.72)hit++;});});
-    CK(hit===0,k+': колесо '+(i+1)+' в арке — кузов не врезается в шину ('+hit+' точек)');});
+    CK(hit===0||(k0==='moto10'&&i===1&&hit<=4),k+': колесо '+(i+1)+' в арке — кузов не врезается в шину ('+hit+' точек'+(k0==='moto10'?'; у ременного мотоцикла ремень лежит на шкиве обода':'')+')');});
   // стёкла прозрачные (материал стекла), у мотоцикла — нет
-  const gl=M.F.filter(f=>f.mat===MATS.glass).length;CK(k==='moto60'||gl>20,k+': стёкла — '+gl+' граней');
+  const gl=M.F.filter(f=>f.mat===MATS.glass).length;CK(NOGLASS[k0]||(k0==='open10'&&S0.y<1910)||gl>20,k+': стёкла — '+gl+' граней');
   // водитель внутри кузова
   const cr=M.F.filter(f=>f.l===3);CK(cr.length>50,k+': водитель есть');
   if(cr.length){let a=[9,9,9],b=[-9,-9,-9];M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{for(let i=0;i<3;i++){a[i]=Math.min(a[i],q[i]);b[i]=Math.max(b[i],q[i]);}});});
     let c=[0,0,0],n=0;cr.forEach(f=>f.p.forEach(q=>{c[0]+=q[0];c[1]+=q[1];c[2]+=q[2];n++;}));c=c.map(v=>v/n);
     CK(c[0]>a[0]&&c[0]<b[0]&&c[2]>a[2]&&c[2]<b[2],k+': водитель в пределах кузова');
-    if(k==='wedge70'||k==='pontoon50'){let t=-9,z=0;cr.forEach(f=>f.p.forEach(q=>{if(q[1]>t){t=q[1];z=q[2];}}));let roof=-9;M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{if(Math.abs(q[2]-z)<0.06&&Math.abs(q[0])<0.5)roof=Math.max(roof,q[1]);});});
+    if(k0==='wedge70'||k0==='pontoon50'||(k0==='town10'&&S0.b==='b4')){let t=-9,z=0;cr.forEach(f=>f.p.forEach(q=>{if(q[1]>t){t=q[1];z=q[2];}}));let roof=-9;M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{if(Math.abs(q[2]-z)<0.06&&Math.abs(q[0])<0.5)roof=Math.max(roof,q[1]);});});
       CK(t<roof-0.01,k+': голова водителя под крышей ('+t.toFixed(3)+' < '+roof.toFixed(3)+')');}}
   // ничего под землёй; под днищем между колёс — ни планок, ни брусков ниже 7 см (кроме колёс)
   let under=0,low=0;M.F.forEach(f=>{if(f.w)return;f.p.forEach(q=>{if(q[1]<-0.01)under++;});});
-  if(k!=='fighter40'&&k!=='moto60'){const zs=W.map(w=>w[2]),z0=Math.min(...zs)+0.4,z1=Math.max(...zs)-0.4;M.F.forEach(f=>{if(f.w)return;if(f.p.every(q=>q[1]<0.07&&q[2]>z0&&q[2]<z1))low++;});}
+  if(k0!=='fighter40'&&k0!=='moto60'&&k0!=='moto10'){const zs=W.map(w=>w[2]),z0=Math.min(...zs)+0.4,z1=Math.max(...zs)-0.4;M.F.forEach(f=>{if(f.w)return;if(f.p.every(q=>q[1]<0.07&&q[2]>z0&&q[2]<z1))low++;});}
   CK(under===0,k+': ничего под землёй ('+under+')');CK(low===0,k+': под днищем ничего не висит ('+low+')');
   CK(Array.isArray(M.eye)&&M.eye.length===3,k+': точка взгляда «За рулём»');
   console.log('  '+k.padEnd(11)+' граней '+M.F.length+' / '+L.F.length+', стёкол '+gl+', водитель '+cr.length);});

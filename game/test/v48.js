@@ -32,7 +32,7 @@ const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/21474836
 /* ---------- бак родстера — в цвет кузова ---------- */
 {newGame('ford','us','Форд Мотор','normal','Модель R25');const md=G.models[0];md.paint='#9e2b25';md.b='b10';const hx=c=>'#'+c.map(v=>('0'+Math.round(v).toString(16)).slice(-2)).join('');
   const sp=modelSpec(md,0,1906,{country:'us',num:3,mech:true}),M=carModel(Object.assign({},sp,{lod:'hi'}));let red=0,brass=0;M.F.forEach(f=>{const c=hx(f.col);if(c==='#9e2b25')red++;if(c==='#c9a24a')brass++;});
-  ok(sp.style==='sport'&&red>=220&&brass<1100,'родстер 1906 года (sport): красных граней '+red+', латунных '+brass+' — бак в цвет кузова, латунь только обручи и горловина');}
+  /* 0.81 · 3D (81.6): у нового облика латуни больше — колпаки и болты ступиц, фары, приборы щитка; бак по-прежнему в цвет кузова */ok(sp.style==='sport'&&red>=220&&brass<2600&&brass<red*2.2,'родстер 1906 года (sport): красных граней '+red+', латунных '+brass+' — бак в цвет кузова, латунь только обручи и горловина');}
 /* ---------- тормоза ---------- */
 {seed(11);newGame('custom','fr','T','normal');const rc=RACES.find(r=>r.key==='gpacf-1906');G.y=rc.y;G.m=rc.m;G.cash=1e7;raceResults=function(){};const origStep=carStep;let CAP=null;
   const hook=function(c,trk,h){if(!CAP){CAP={trk,cars:R.cars};throw new Error('CAP');}return origStep(c,trk,h);};carStep=hook;

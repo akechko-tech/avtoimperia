@@ -148,7 +148,11 @@ function b81Tread(M,w,o){o=o||{};if(!MLOD)return;const [cx,cy,cz,r0]=w,r=Math.ab
   MTAG.w=0;}
 
 /* ---------- облики ---------- */
-function body81Kind(S){if(!S||S.style==='moto'||S.style==='bus'||S.style==='truck'||S.style==='van')return '';const y=S.y,b=S.b;
+// 0.81 · 3D (81.6): реестр новых обликов — файл вида кладёт сюда выбор `S=>'вид'|''` и строитель в B81_KINDS, общий код не трогая.
+// Выбор из реестра идёт раньше прежних правил (и для грузовиков, автобусов, фургонов, мотоциклов)
+const B81_PICK=[];
+function body81Kind(S){if(!S)return '';for(const f of B81_PICK){try{const k=f(S);if(k)return k;}catch(e){errQuiet(e);}}
+  if(S.style==='moto'||S.style==='bus'||S.style==='truck'||S.style==='van')return '';const y=S.y,b=S.b;
   if(b==='b73'&&y>=1971)return 'wedge70';
   if(b==='b32'&&y>=1946&&y<1966)return 'pontoon50';
   if(b==='b10'&&y>=1928&&y<1946&&(S.style==='sport'||S.style==='runabout'))return 'roadster30';

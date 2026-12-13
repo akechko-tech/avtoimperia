@@ -6,25 +6,36 @@
 // Колесо: ось вдоль x; style — 'wire' (спицы), 'disc' (диск и колпак), 'alloy' (литой, 5 спиц), 'wood' (артиллерийское — оставляем прежнее)
 function b81Wheel(X,cx,cy,cz,r,tw,steer,style,o){o=o||{};const {M}=X,hd=B81.hd,lo=!MLOD,seg=lo?12:hd?48:32,side=cx>=0?1:-1,y=X.S.y||1950;
   M.wheels.push([cx,cy,cz,steer?-r:r]);MTAG.w=M.wheels.length;const C=[cx,cy,cz],ref=()=>C,A=(a)=>side*a;
-  const rr=r*(o.rim||(y<1940?0.6:y<1965?0.62:y<1985?0.66:0.72)),tc='#141416',bul=(r-rr)*0.5;
+  const rr=r*(o.rim||(y<1912?0.8:y<1922?0.75:y<1930?0.68:y<1940?0.6:y<1965?0.62:y<1985?0.66:0.72)),tc=o.tc||(X.K&&y<1925?X.K.tyre:'#141416'),bul=(r-rr)*0.5;
   // шина: закраина — боковина с выпуклостью — плечо — беговая — и обратно
   const P=[[rr,A(-tw*0.42)],[rr+bul*0.6,A(-tw*0.5)],[rr+bul*1.4,A(-tw*0.52)],[r-0.022,A(-tw*0.47)],[r-0.004,A(-tw*0.4)],[r,A(-tw*0.25)],[r,A(0)],[r,A(tw*0.25)],[r-0.004,A(tw*0.4)],[r-0.022,A(tw*0.47)],[rr+bul*1.4,A(tw*0.52)],[rr+bul*0.6,A(tw*0.5)],[rr,A(tw*0.42)]];
   mLathe(M,C,'x',lo?[P[0],P[2],P[5],P[7],P[10],P[12]]:P,seg,tc,'tyre',{ref});
   if(!lo){[-0.16,0.16].forEach(a=>mLathe(M,C,'x',[[r+0.0012,A(a*tw-0.012)],[r+0.0012,A(a*tw+0.012)]],seg,'#08080a','tyre',{ref}));
     // полоса надписей на боковине (без букв) или белая боковина
-    const ww=o.ww,band=ww?[rr+bul*0.35,rr+bul*1.25]:[rr+bul*1.0,rr+bul*1.3];mLathe(M,C,'x',[[band[1],A(tw*0.525)],[band[0],A(tw*0.525)]],seg,ww?'#efede6':'#232326',ww?'paint':'tyre',{ref:()=>[cx-side,cy,cz]});}
+    const ww=o.ww,band=ww?[rr+bul*0.35,rr+bul*1.25]:[rr+bul*1.0,rr+bul*1.3];if(tc==='#141416'||ww)mLathe(M,C,'x',[[band[1],A(tw*0.525)],[band[0],A(tw*0.525)]],seg,ww?'#efede6':'#232326',ww?'paint':'tyre',{ref:()=>[cx-side,cy,cz]});}
   // обод: закраина и барабан обода
-  const rimC=o.rimC||(style==='alloy'?'#b9bec5':style==='wire'?'#c9ccd1':'#2a2b2e'),rimM=style==='disc'?'paint':'chrome';
+  const rimC=o.rimC||(style==='alloy'?'#b9bec5':style==='wire'?(y<1925?'#2a2b2e':'#c9ccd1'):'#2a2b2e'),rimM=style==='disc'||style==='wood'||(style==='wire'&&y<1925)?'paint':'chrome';
   mLathe(M,C,'x',[[rr+0.016,A(tw*0.43)],[rr+0.018,A(tw*0.38)],[rr-0.004,A(tw*0.36)],[rr-0.008,A(-tw*0.36)],[rr+0.016,A(-tw*0.42)]],seg,rimC,rimM,{ref:()=>[cx-side*0.5,cy,cz]});
   const face=A(tw*0.3),hubR=rr*0.22;
   // тормоз: до 1965 года — барабан, позже — диск со скобой
-  if(!lo){if(y<1965)mLathe(M,C,'x',[[rr*0.82,A(-tw*0.3)],[rr*0.82,A(tw*0.1)],[0.001,A(tw*0.12)]],seg,'#2b2c2f','metal',{ref});
+  if(!lo&&!(y<1918&&steer)){if(y<1965)mLathe(M,C,'x',[[rr*0.82,A(-tw*0.3)],[rr*0.82,A(tw*0.1)],[0.001,A(tw*0.12)]],seg,'#2b2c2f','metal',{ref});
     else{mLathe(M,C,'x',[[rr*0.8,A(-tw*0.05)],[rr*0.8,A(tw*0.05)],[rr*0.3,A(tw*0.06)]],seg,'#8e9195','metal',{ref});
       MTAG.w=0;mRBox(M,cx+A(-tw*0.12)-0.02,cy+rr*0.45,cz-0.09,cx+A(tw*0.12)+0.02,cy+rr*0.78,cz+0.09,0.015,y>=1985?'#9a1f1a':'#2a2b2e','paint');MTAG.w=M.wheels.length;}}
   if(style==='wire'){const ns=lo?12:hd?48:36;for(let k=0;k<ns;k++){const a=k/ns*Math.PI*2,b=a+(k%2?0.3:-0.3),lay=k%3===0?0:k%3===1?1:-1;
       mTube(M,[[cx+A(tw*(0.18+lay*0.12)),cy+Math.sin(b)*hubR,cz+Math.cos(b)*hubR],[cx+A(tw*(0.05+lay*0.08)),cy+Math.sin(a)*(rr-0.008),cz+Math.cos(a)*(rr-0.008)]],0.0045,3,'#d2d5d9','chrome');}
     mLathe(M,C,'x',[[hubR*1.1,A(tw*0.05)],[hubR*1.1,A(tw*0.32)],[hubR*0.7,A(tw*0.46)],[0.001,A(tw*0.5)]],lo?8:16,'#d6d9dd','chrome',{ref});
     if(!lo){const xk=cx+A(tw*0.5);[0,1].forEach(q=>{const a=q*Math.PI/2+0.4;mTube(M,[[xk,cy-Math.sin(a)*hubR*1.6,cz-Math.cos(a)*hubR*1.6],[xk,cy+Math.sin(a)*hubR*1.6,cz+Math.cos(a)*hubR*1.6]],0.014,5,'#d6d9dd','chrome');});}}
+  else if(style==='wood'){const K=X.K||{},wd=K.wood||'#9a7248',fl=K.felloe||'#8a6440',hc=K.hubCol||'#c9a24a',hm=K.hubMat||'metal',ns=lo?8:y<1906?10:12,fr=rr-0.008,fi=rr*0.84;
+    // косяк обода — деревянное кольцо под стальной шиной-бандажом
+    mLathe(M,C,'x',[[fr,A(tw*0.3)],[fi,A(tw*0.28)],[fi-0.004,A(-tw*0.28)],[fr,A(-tw*0.3)]],seg,fl,'wood',{ref:()=>[cx-side*0.4,cy,cz]});
+    // спицы: у ступицы широкие и плоские, к ободу — уже; сечение — овал, шахматно смещены (развал)
+    const hubR=rr*0.2;for(let k=0;k<ns;k++){const a=(k+0.5)/ns*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),st=k%2?0.06:-0.06;
+      mTube(M,[[cx+A(tw*(0.08+st)),cy+sa*hubR,cz+ca*hubR],[cx+A(tw*(0.04+st*0.5)),cy+sa*(hubR+fi)*0.5,cz+ca*(hubR+fi)*0.5],[cx+A(tw*0.02),cy+sa*(fi+0.004),cz+ca*(fi+0.004)]],[r*0.048,r*0.036,r*0.026],lo?3:6,wd,'wood');}
+    // ступица: деревянная втулка, металлический фланец с болтами, латунный колпак
+    mLathe(M,C,'x',[[hubR*1.25,A(-tw*0.18)],[hubR*1.25,A(tw*0.12)],[hubR*1.05,A(tw*0.18)]],lo?8:16,wd,'wood',{ref});
+    mLathe(M,C,'x',[[hubR*1.1,A(tw*0.18)],[hubR*1.1,A(tw*0.24)],[hubR*0.62,A(tw*0.26)]],lo?8:16,'#2a2b2e','paint',{ref});
+    if(!lo)for(let k=0;k<ns/2;k++){const a=k/(ns/2)*Math.PI*2,R=hubR*0.88;mLathe(M,[cx+A(tw*0.25),cy+Math.sin(a)*R,cz+Math.cos(a)*R],'x',[[0.01,0],[0.009,A(0.012)],[0.001,A(0.014)]],6,hc,hm,{ref:()=>[cx,cy+Math.sin(a)*R,cz+Math.cos(a)*R]});}
+    mLathe(M,C,'x',[[hubR*0.62,A(tw*0.25)],[hubR*0.6,A(tw*0.4)],[hubR*0.5,A(tw*0.5)],[hubR*0.3,A(tw*0.58)],[0.001,A(tw*0.6)]],lo?8:16,hc,hm,{ref});}
   else if(style==='disc'){const dc=o.discC||X.K.discCol||'#2a2b2e';
     mLathe(M,C,'x',[[rr-0.006,A(tw*0.34)],[rr*0.85,A(tw*0.3)],[rr*0.7,A(tw*0.34)],[rr*0.55,A(tw*0.38)]],seg,dc,'paint',{ref:()=>[cx-side,cy,cz]});
     // колпак: хромовый купол и кольцо
@@ -36,7 +47,7 @@ function b81Wheel(X,cx,cy,cz,r,tw,steer,style,o){o=o||{};const {M}=X,hd=B81.hd,l
       mTube(M,[[cx+A(tw*0.3),cy+sa*hubR*1.1,cz+ca*hubR*1.1],[cx+A(tw*0.34),cy+sa*rr*0.6,cz+ca*rr*0.6],[cx+A(tw*0.37),cy+sa*(rr-0.01),cz+ca*(rr-0.01)]],[0.03,0.036,0.042],lo?3:6,fc,'chrome');}
     mLathe(M,C,'x',[[hubR*1.25,A(tw*0.28)],[hubR*1.2,A(tw*0.36)],[hubR*0.6,A(tw*0.4)],[0.001,A(tw*0.41)]],lo?8:16,fc,'chrome',{ref});
     if(!lo)for(let k=0;k<4;k++){const a=k/4*Math.PI*2+0.4;mLathe(M,[cx+A(tw*0.4),cy+Math.sin(a)*hubR*0.85,cz+Math.cos(a)*hubR*0.85],'x',[[0.012,0],[0.012,A(0.014)],[0.006,A(0.02)],[0.001,A(0.021)]],6,'#d0d3d7','chrome',{ref:()=>[cx,cy+Math.sin(a)*hubR*0.85,cz+Math.cos(a)*hubR*0.85]});}}
-  MTAG.w=0;if(!lo)b81Tread(M,M.wheels[M.wheels.length-1],{tw,wi:M.wheels.length});}
+  MTAG.w=0;if(!lo&&y>=1910)b81Tread(M,M.wheels[M.wheels.length-1],{tw,wi:M.wheels.length});}
 
 // Фара: хромовый ободок с бортиком, рассеиватель с кольцами-«френелями» и колпачком лампы; горит в темноте (l = 2)
 function b81Lamp(M,p,n,r,o){o=o||{};const seg=!MLOD?8:B81.hd?28:18,rim=o.rim||'#d3d7dc',rimM=o.rimM||'chrome',L=o.l===undefined?2:o.l;
@@ -149,3 +160,24 @@ function b81Head50(M,p,n,col,r){const N=b81nrm(n),seg=!MLOD?8:B81.hd?28:18;
   b81Lamp(M,b81add(p,N,0.07),N,r);
   if(MLOD){const u=b81nrm(b81crs([0,1,0],N)),v=b81crs(N,u),P=[];for(let k=0;k<=12;k++){const a=Math.PI*(0.08+0.84*k/12);P.push(b81add(b81add(b81add(p,N,0.095),u,Math.cos(a)*r*1.22),v,Math.sin(a)*r*1.22));}
     mTube(M,P,0.012,5,'#dfe2e6','chrome');}}
+
+/* ---------- 0.81 · 3D (81.6): щиток машин 1895–1919 — доска с катушками зажигания, капельной маслёнкой и латунными приборами ---------- */
+// z — задняя грань щитка (смотрит к водителю, −z), y0…y1 — низ и верх доски, w — полуширина, sx — место водителя, y — год
+function b81Dash10(M,o){if(!MLOD)return;const {z,y0,y1,w,sx}=o,y=o.y||1905,brass='#c9a24a',bM='metal',zf=z-0.006,n=[0,0,-1],B=(x0,yy0,x1,yy1,d,c,m)=>mRBox(M,x0,yy0,zf-d,x1,yy1,zf,0.008,c,m);
+  // доска: лакированное дерево (до 1912 года) или окрашенный металл
+  B(-w,y0,w,y1,0.012,y<1912?'#6a4426':'#1d1d20',y<1912?'wood':'paint');
+  // катушки зажигания (у «Форда Т» — до 1914 года): деревянный ящик с латунными пластинами и ключом
+  if(y<1915){const cx=sx>0?-0.04:0.04,yt=y1-0.03;B(cx-0.13,yt-0.13,cx+0.13,yt,0.09,'#4a2e18','wood');
+    for(let k=0;k<4;k++){const xx=cx-0.1+k*0.066;mRBox(M,xx-0.024,yt-0.1,zf-0.098,xx+0.024,yt-0.02,zf-0.088,0.004,'#2a1c10','wood');mSphere(M,xx,yt-0.035,zf-0.1,0.008,brass,bM);}
+    mLathe(M,[cx+0.1,yt-0.115,zf-0.09],'z',[[0.014,0],[0.012,-0.02],[0.006,-0.03],[0.001,-0.032]],8,brass,bM);}
+  // капельная маслёнка: латунный корпус и смотровые стёкла — по трубке на каждый цилиндр (до 1916 года)
+  if(y<1916){const ox=sx>0?0.16:-0.16,oy=(y0+y1)/2;B(ox-0.07,oy-0.045,ox+0.07,oy+0.05,0.04,brass,bM);
+    for(let k=0;k<4;k++){const xx=ox-0.048+k*0.032;mRBox(M,xx-0.008,oy-0.03,zf-0.046,xx+0.008,oy+0.03,zf-0.04,0.003,'#cfe0e6','glass');}
+    mLathe(M,[ox,oy+0.05,zf-0.02],'y',[[0.03,0],[0.03,0.03],[0.02,0.04],[0.001,0.045]],10,brass,bM);}
+  // приборы: спидометр перед водителем (с 1906 года), часы (с 1910), амперметр и давление масла (с 1914)
+  const gy=y1-0.09;const G=(x,yy,r,val,t)=>b81Gauge(M,[x,yy,zf-0.012],n,r,{val,ticks:t,rim:brass,rimM:bM,face:'#efe8d6',tick:'#1a1a1a'});
+  if(y>=1906)G(sx,gy-(y<1915?0.07:0),0.05,0.3,10);
+  if(y>=1910)G(sx>0?sx-0.16:sx+0.16,gy,0.036,0.6,12);
+  if(y>=1914){G(0,gy-0.02,0.03,0.5,5);G(sx>0?-0.2:0.2,gy-0.02,0.03,0.4,5);}
+  // ручной насос давления в баке (до 1914 года) — латунный цилиндр с ручкой
+  if(y<1914&&y>=1904){const px=sx>0?w-0.08:-w+0.08;mLathe(M,[px,y0+0.06,zf-0.03],'y',[[0.02,0],[0.02,0.16],[0.012,0.17]],8,brass,bM);mRBox(M,px-0.035,y0+0.24,zf-0.04,px+0.035,y0+0.255,zf-0.02,0.004,'#2a1c10','wood');}}

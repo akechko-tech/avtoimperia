@@ -161,7 +161,7 @@ function carModel(S){
   MLOD=S.lod==='lo'?0:1;const hi=MLOD===1,M=new Mesh(),st=S.style,y=S.y,K=carKit(S),col=K.col,n=hi?3:1,crew=S.crew!==0&&S.crew!==false;
   let wt=S.wheel==='alloy'?'alloy':S.wheel==='wire'?'wire':S.wheel==='disc'?'disc':'wood';
   M.wheels=[];
-  const WH=(cx,cy,cz,r,tw,solid,steer)=>{M.wheels.push([cx,cy,cz,steer?-r:r]);MTAG.w=M.wheels.length;mWheel2(M,cx,cy,cz,r,tw,wt,K,solid);MTAG.w=0;};
+  const WH=(cx,cy,cz,r,tw,solid,steer)=>{/* 0.81 · 3D (81.6): колесо уровня образца — шина с боковиной и протектором, деревянное, спицы, диск по эпохе */if(hi&&!solid&&typeof b81Wheel==='function'&&(wt==='wood'||wt==='wire'||wt==='disc'||wt==='alloy')){b81Wheel({M,S,K},cx,cy,cz,r,tw*1.15,steer,wt,{});return;}M.wheels.push([cx,cy,cz,steer?-r:r]);MTAG.w=M.wheels.length;mWheel2(M,cx,cy,cz,r,tw,wt,K,solid);MTAG.w=0;};
   const B=(x0,y0,z0,x1,y1,z1,c,m)=>mBox(M,x0,y0,z0,x1,y1,z1,c,m||'paint');
   const tube=(p,r,c,m,sg)=>mTube(M,p,r,sg||(hi?6:3),c,m||'paint');
   // ---------- шасси: колёса, оси, рессоры, лонжероны ----------
@@ -490,6 +490,7 @@ function carModel(S){
     const sx=run||sport?0.22:0.26,sy=rimY+(run?0.16:0.2);
     if(curved){tube([[0.18,yf+0.34,zb-0.05],[0.18,yf+0.6,zb+0.05],[0.02,yf+0.62,zb-0.02]],0.014,'#2a2a2e','paint',4);}
     else steer(sx,sy+0.1,seats1+0.3,0.19,0.85);
+    if(hi&&!curved&&y<1920&&typeof b81Dash10==='function'){const lateD=y>=1910||sport;b81Dash10(M,{z:lateD?zb+0.01:zd-0.05,y0:yf+0.12,y1:lateD?scY-0.04:yh+0.02,w:bw*0.82,sx,y});}
     if(!sedan&&!limo)levers(bw+0.02,yf+0.1,seats1-0.1);
     tailLamp(bw-0.1,yf+0.2,zr0-0.02);if(S.num)plate([0,yf+0.3,zr0-0.012],[0,0,-1],[1,0,0],0.3,0.22);
     drvF(sx,yf+0.36,seats1,seats1+0.25,sy+0.1);if(S.mech&&!(sedan&&!limo))mechF(-sx,yf+0.36,seats1);eyeAt(sx,yf+0.36,seats1);
