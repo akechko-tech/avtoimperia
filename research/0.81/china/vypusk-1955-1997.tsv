@@ -1,4 +1,4 @@
-# Выпуск автомобилей в КНР по годам, шт. Источник: autoinfo.org.cn «1955～1997年汽车产量产销数据» (по «中国汽车工业年鉴»), https://www.autoinfo.org.cn/qctjxx_ykb/1955-1997/index.htm ; сверка итогов, легковых и грузовых — motorworld.com.cn «中国历年汽车生产量统计» (Госстат). Расхождения: 1987 легковые 29865 (autoinfo) / 20865 (motorworld); 1988 — 36798 / 36789; 1956 грузовые 1654 (autoinfo) / 261 (motorworld).
+# Выпуск автомобилей в КНР по годам, шт. Источник: autoinfo.org.cn «1955～1997年汽车产量产销数据» (по «中国汽车工业年鉴»), https://www.autoinfo.org.cn/qctjxx_ykb/1955-1997/index.htm ; сверка итогов, легковых и грузовых — motorworld.com.cn «中国历年汽车生产量统计» (Госстат). Расхождения: 1987 легковые 29865 (autoinfo) / 20865 (motorworld); 1988 — 36798 / 36789; 1956 грузовые 1654 (autoinfo) / 261 (motorworld). Строка 1998 — Фэн Фэй, Исследовательский центр развития Госсовета (yangdy.freeservers.com/car/paper2.htm), без разбивки внедорожников и «прочих».
 year	total	trucks	offroad	offroad_light	buses	cars	chassis	other
 1955	61	61	0	0	0	0	0	0
 1956	1654	1654	0	0	0	0	0	0
