@@ -154,3 +154,4 @@ ui_lands.py
 autopit81.js t=300
 race81.js t=300
 pits81.js t=400
+series81.js t=400
