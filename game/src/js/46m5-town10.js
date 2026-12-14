@@ -94,43 +94,43 @@ function t10Rack(X,Cb,za,zb,w){const {M,K,hi}=X,B=K.bright,BM=K.brightMat,yy=x=>
 }
 
 /* ---------- облик ---------- */
-B81_KINDS.town10=X=>{const {M,S,K,hi,y}=X,b=S.b,col=S.color||'#23427a',limo=b==='b11',taxi=b==='b23',lux=K.lux,tube=X.tube,B=X.B;
-  const hk=S.hp===undefined?0:([-0.1,-0.05,0,0.1,0.22,0.36][S.hp]||0),r0=y<1906?0.44:y<1914?0.42:y<1922?0.39:0.355,tw0=y<1906?0.08:y<1914?0.095:y<1922?0.11:0.14,r=r0+(lux?0.01:0);
+B81_KINDS.town10=X=>{const {M,S,K,hi,y}=X,V=b81Var(S),b=S.b,col=S.color||'#23427a',limo=b==='b11',taxi=b==='b23',lux=K.lux,tube=X.tube,B=X.B;
+  const hk=(S.hp===undefined?0:([-0.1,-0.05,0,0.1,0.22,0.36][S.hp]||0))+o10vo(V,10,-0.1,0.16),r0=y<1906?0.44:y<1914?0.42:y<1922?0.39:0.355,tw0=y<1906?0.08:y<1914?0.095:y<1922?0.11:0.14,r=r0+(lux?0.01:0);
   const yf=y<1914?r+0.12:r+0.08,wb=(limo?3.1:2.85)+hk,t=1.38;
   // шасси: рама, мосты, рессоры, колёса
   X.chassis(wb,t,r,r,tw0,{yf,fw:0.36,zEng0:wb/2-0.9,zEng1:wb/2+0.1});
     // перёд: радиатор и капот — как у серийных
-  const zr=wb/2+0.2,Lh=0.95+hk,zd=zr-Lh,wh=0.34,yh=yf+0.56+(lux?0.04:0);
-  const rk=y<1906?'honey':lux&&y>=1908?(y<1925?'round':'vee'):'vert';
+  const zr=wb/2+0.2+o10vo(V,11,-0.04,0.08),Lh=0.95+hk,zd=zr-Lh,wh=0.34+o10vo(V,12,-0.04,0.03),yh=yf+0.56+(lux?0.04:0)+o10vo(V,13,-0.05,0.08);
+  const rk0=y<1906?'honey':lux&&y>=1908?(y<1925?'round':'vee'):'vert',tg=V&&V.T.ok?V.T.g:'',rk=V?(tg==='oval'||tg==='round'?'round':tg==='horseshoe'||tg==='vee'?'vee':tg==='mesh'?'honey':o10vp(V,14,y<1906?['honey','vert']:['vert','round','vee','honey'],rk0)):rk0;
   X.radiator(zr,wh-0.02,yf-0.02,yh+(rk==='round'?0.05:0.02),rk,{mascot:lux&&y>=1911,apron:true});
-  X.hood(zr-0.04,zd,wh,wh+0.03,yf,yh,yh+(y>=1911?0.03:0),{louv:hi?6:0,r:y<1908?0.07:0.11});
-  const bw=y>=1920?0.7:0.66,rimY=yf+(y<1911?0.55:0.46),scY=yh+(y>=1911?0.06:0);
+  X.hood(zr-0.04,zd,wh,wh+0.03,yf,yh,yh+(y>=1911?0.03:0),{louv:hi?6+(V?V.pick(15,[-3,-2,0,1,3,4]):0):0,r:(y<1908?0.07:0.11)+o10vo(V,16,-0.02,0.03)});
+  const bw=(y>=1920?0.7:0.66)*o10vm(V,17,0.95,1.04),rimY=yf+(y<1911?0.55:0.46),scY=yh+(y>=1911?0.06:0);
   let zb=zd;
   if(y>=1910){const zs=zd-0.35,n=hi?3:1,S0={z:zd,p:rsec(wh+0.03,(wh+0.03)*0.97,yf,yh+0.03,0.02,0.11,n,'o')},S1={z:zd-0.18,p:rsec(bw-0.06,(bw-0.06)*0.9,yf,scY,0.04,0.16,n,'o')},S2={z:zs,p:rsec(bw-0.05,(bw-0.05)*0.93,yf,scY,0.04,0.14,n,'o')};
     mLoft2(M,[S0,S1,S2],col,'paint',{wrap:true});zb=zs;}
   else B(-bw+0.06,yf-0.02,zd-0.05,bw-0.06,yh+0.05,zd+0.02,'#4a3220','wood');
-  const zr0=-wb/2-0.58,yS=yf-0.03,yB=scY-0.04,W=0.625;
+  const zr0=-wb/2-0.58,yS=yf-0.03,yB=scY-0.04+o10vo(V,18,-0.03,0.05),W=0.625*o10vm(V,19,0.93,1.0);
   // кузов: положение стенок, окон и дверей по классу
-  const C=0.07,yR=yf+1.27;
-  const o={col,roofC:K.dark,yS,yB,yR,W,crown:C,tum:0.075,panes:[],seams:[],front:null};
+  const C=0.07+o10vo(V,20,-0.02,0.04),yR=yf+1.27+o10vo(V,21,-0.1,0.1);
+  const o={col,roofC:o10vp(V,22,[K.dark,K.dark,col,shade(col,-0.4)],K.dark),yS,yB,yR,W,crown:C,tum:0.075+o10vo(V,23,-0.025,0.03),panes:[],seams:[],front:null};
   let zP,seats1,sx=0.26,z1,seatBack;
   if(!limo&&!taxi){ // закрытый седан: водитель внутри, три окна по борту
-    z1=zb+0.04;const L=wb-0.54,f=L/2.3;o.z1=z1;o.zF=z1+0.1;o.z0=z1-L;o.rr=0.14;o.rc=0.84;o.front='glass';o.fuw=0.78;o.rearGlass=true;o.ruw=0.5;
+    z1=zb+0.04;const L=wb-0.54,f=L/2.3;o.z1=z1;o.zF=z1+0.1;o.z0=z1-L;o.rr=0.14+o10vo(V,24,-0.04,0.08);o.rc=0.84;o.front='glass';o.fuw=0.78;o.rearGlass=true;o.ruw=0.5;
     let z=z1-0.07;const p1=[z-0.72,z];z-=0.72;const zB=z-0.045;z-=0.09;const p2=[z-0.62*f,z];z-=0.62*f;const zC=z-0.045;z-=0.09;const p3=[z-0.45*f,z];
     o.panes=[p1,p2,p3];o.seams=[z1-0.035,zB,zC];o.doors=[[z1-0.035,zB,1],[zB,zC,-1]];seats1=zb-0.32;seatBack=zb-0.78;
   }else if(limo){
-    z1=zb-0.9;const L=wb-1.47;o.z1=z1;o.z0=z1-L;o.rr=0.2;o.rc=0.78;o.front='part';o.fuw=0.8;o.rearGlass=true;o.ruw=0.4;
+    z1=zb-0.9;const L=wb-1.47;o.z1=z1;o.z0=z1-L;o.rr=0.2+o10vo(V,24,-0.05,0.08);o.rc=0.78;o.front='part';o.fuw=0.8;o.rearGlass=true;o.ruw=0.4;
     o.zF=y<1915?z1+0.38:Math.max(z1+0.9,zb+0.08);
     let z=z1-0.07;const p1=[z-0.62,z];z-=0.62;const zB=z-0.05;z-=0.1;
     const land=y<1914;o.panes=[p1];if(!land)o.panes.push([z-(L-0.07-0.62-0.1-0.22),z]);
     if(land)o.leather=[o.z0-0.01,zB-0.006];o.seams=[z1-0.035,zB];o.doors=[[z1-0.035,zB,1]];o.landau=land;seats1=zb-0.3;seatBack=zb-0.72;
   }else{ // таксомотор-ландоле
-    z1=zb-0.64;const L=1.8;o.z1=z1;o.z0=z1-L;o.rr=0.22;o.rc=0.76;o.front='part';o.fuw=0.78;o.rearGlass=true;o.ruw=0.35;
+    z1=zb-0.64;const L=1.8;o.z1=z1;o.z0=z1-L;o.rr=0.22+o10vo(V,24,-0.05,0.08);o.rc=0.76;o.front='part';o.fuw=0.78;o.rearGlass=true;o.ruw=0.35;
     o.zF=z1+0.42;let z=z1-0.06;const p1=[z-0.62,z];z-=0.62;const zB=z-0.045;
     o.panes=[p1];o.leather=[o.z0-0.01,zB-0.006];o.seams=[z1-0.03,zB];o.doors=[[z1-0.03,zB,1]];o.landau=true;seats1=zb-0.22;seatBack=zb-0.58;
   }
   const Cb=t10Cabin(X,o),at=Cb.at,z0=o.z0,zF=o.zF;  // молдинги: пояс и порог — кант светлее кузова, у ландоле тёмный
-  const mold=hi?shade(col,0.3):col;
+  const mold=hi?shade(col,o10vp(V,36,[0.3,0.3,-0.4,0.55],0.3)):col;
   [-1,1].forEach(sd=>{if(!hi)return;
     b81Rib(M,tt=>at(z0+0.02+(z1-z0-0.04)*tt,yB+0.012,sd),0,1,12,0.016,0.0035,mold,'paint');
     b81Rib(M,tt=>at(z0+0.02+(z1-z0-0.04)*tt,yS+0.07,sd),0,1,12,0.008,0.0035,mold,'paint');
@@ -159,24 +159,25 @@ B81_KINDS.town10=X=>{const {M,S,K,hi,y}=X,b=S.b,col=S.color||'#23427a',limo=b===
     // стыки верха на крыше
     {const P=[];for(let q=0;q<=14;q++){const x=-Cb.x0+2*Cb.x0*q/14;P.push([x,Cb.roofY(x)+0.008,zb2]);}mTube(M,P,0.01,4,K.bright,K.brightMat);}}
     // подножки, крылья
-  const bd=t10Wings(X,wb,t,r,{w:y>=1920?0.3:0.26,crown:y>=1916?0.05:0.035,boardY:yf-0.06,frameY:yf});
+  const bd=t10Wings(X,wb,t,r,{w:(y>=1920?0.3:0.26)*o10vm(V,25,0.85,1.25),crown:(y>=1916?0.05:0.035)+o10vo(V,26,-0.01,0.03),boardY:yf-0.06,frameY:yf});
   // решётка на крыше (лимузин, таксомобиль)
-  if(limo||taxi)t10Rack(X,Cb,z0+0.2,z1+(limo?0.02:0.04)-0.15,0.32);
+  if(limo||taxi?o10vp(V,27,[1,1,0],1):V&&V.pick(28,[0,0,1]))t10Rack(X,Cb,z0+0.2,z1+(limo?0.02:0.04)-0.15,0.32*o10vm(V,29,0.85,1.0));
   // перёд: фары, окна шофёра
-  const hy=yh-0.02,hz=zr-0.12,hr=lux?0.12:0.1;
-  if(y<1916){X.headlamp(0.42,hy,hz,hr,'drum');X.headlamp(-0.42,hy,hz,hr,'drum');}
+  const hy=yh-0.02,hz=zr-0.12,hr=(lux?0.12:0.1)*o10vm(V,30,0.85,1.2),hkd=o10vp(V,31,['drum','drum','bowl'],'drum'),hx=0.42+o10vo(V,32,-0.04,0.04);
+  if(y<1916){X.headlamp(hx,hy,hz,hr,hkd);X.headlamp(-hx,hy,hz,hr,hkd);}
   else{const by=yf+0.02;tube([[-0.46,by,zr-0.02],[0.46,by,zr-0.02]],0.014,K.bright,K.brightMat,5);X.headlamp(0.42,by+0.2,zr-0.02,hr+0.02,'bowl');X.headlamp(-0.42,by+0.2,zr-0.02,hr+0.02,'bowl');
     [-1,1].forEach(sd=>tube([[sd*0.42,by,zr-0.02],[sd*0.42,by+0.12,zr-0.02]],0.012,K.bright,K.brightMat,4));}
   // каретные фонари у места шофёра: по бортам у передней стойки / на приборной стенке
-  if(y<1920){const zl=limo||taxi?zb+0.02:z1+0.1;[-1,1].forEach(sd=>t10Lamp(X,sd*(W+0.075),scY+0.1,zl,sd));}
-  if(y<1918)t10Horn(X,bw+0.04,scY-0.05,zb-0.1);
+  if(y<1920&&o10vp(V,33,[1,1,0],1)){const zl=limo||taxi?zb+0.02:z1+0.1;[-1,1].forEach(sd=>t10Lamp(X,sd*(W+0.075),scY+0.1,zl,sd));}
+  if(y<1918&&o10vp(V,34,[1,1,0],1))t10Horn(X,bw+0.04,scY-0.05,zb-0.1);
   // ветровое стекло шофёра (лимузин, таксомобиль)
   if((limo||taxi)&&y>=1908)X.windscreen(zb+0.02,bw-0.08,scY-0.01,scY+0.5,{split:y<1916,stays:true});
   if(limo||taxi){ // навес над шофёром: стойки (с 1915 года — до самого стекла)
     if(zF>z1+0.4&&hi)[-1,1].forEach(sd=>{const xf=sd*(W-0.12),yTop=Cb.rows[Cb.iRail].y;mTube(M,[[xf,scY+0.02,zF-0.06],[xf,yTop-0.02,zF-0.04]],0.014,K.dark,'paint');});}
   if(y>=1916){X.bumper(zr+0.28,0.72,yf-0.02);X.bumper(-wb/2-0.58-0.12,0.72,yf-0.02);}
+  if(V&&hi&&y>=1908&&V.pick(37,[0,1,0])){const sdn=V.pick(38,[1,-1]);X.spare(sdn*(wh+0.08+tw0*0.58),yf+0.38,zd+0.1,r*0.97,tw0,'x');}
     // салон: пол, перегородка, диваны
-  const lea=K.leather,cl=lux?'#7a6a50':'#8a7a62',fy=yf+0.1;
+  const lea=K.leather,cl=lux?'#7a6a50':o10vp(V,35,['#8a7a62','#6a4a3a','#4a5a48','#6a6a76','#9a8a6a'],'#8a7a62'),fy=yf+0.1;
   mFace(M,[[-0.58,fy,z0+0.02],[0.58,fy,z0+0.02],[0.58,fy,z1+(limo||taxi?0.0:0.02)],[-0.58,fy,z1+(limo||taxi?0.0:0.02)]],'#2c2420','cloth',[0,fy-1,0]);
   if((limo||taxi)&&hi)mFace(M,[[-0.55,fy,z1],[0.55,fy,z1],[0.55,fy,zb-0.03],[-0.55,fy,zb-0.03]],'#2a2420','leather',[0,fy-1,0]);
   X.seat(0,seats1+0.0,yf+0.38,0.52,limo||taxi?0.38:0.4,0.36,{});
