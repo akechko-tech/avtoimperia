@@ -64,3 +64,19 @@ SUB51.log.of['fc-ach80']='emp';SUB51.log.of['fc-rbest81']='emp';
     const rb=rbestCard81(s),add=ach+rb,anchor=h.indexOf('<section class="card tr-card" id="sec-titles"');
     if(add){if(anchor>=0)h=h.slice(0,anchor)+add+h.slice(anchor);else h+=add;}}catch(e){errQuiet(e);}return h;};}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!arguments.length)rb81Sync(s);}catch(e){errQuiet(e);}return r;};}
+// ---- 81.11: ступени «Титулы чемпиона мира» — только титулы чемпионатов; склонение; историческая лестница ----
+{const f0=achVal80;achVal80=function(s,k){if(k==='titles')return champTitles81(s).length;return f0.apply(this,arguments);};}
+const REG81={us:'am',uk:'eu',de:'eu',fr:'eu',it:'eu',se:'eu',cz:'eu',ru:'eu',jp:'as',kr:'as',cn:'as',in:'as'};
+function ladder81(s,k,n){const L=(typeof ACH81_LADDER!=='undefined'?ACH81_LADDER:[]).filter(o=>o.k===k&&o.n===n);if(!L.length)return null;
+  return L.find(o=>o.c===s.country)||L.find(o=>REG81[o.c]&&REG81[o.c]===REG81[s.country])||L[0];}
+{const f0=achCmp80;achCmp80=function(s,k,n){try{const o=ladder81(s,k,n);if(o){const S=ACH80_STEPS[k],i=S.indexOf(n),nx=i>=0&&i<S.length-1?S[i+1]:null,no=nx?ladder81(s,k,nx):null;
+    return `вы повторили путь ${o.who}${o.c!==s.country&&COUNTRIES[o.c]?` (${COUNTRIES[o.c].name})`:''}: ${fmtN(o.total)} за ${o.years}${nx?` · впереди — ${no?no.who+', ':''}${achNum80(k,nx)}`:''}`;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+// в листе лестницы — история марки и чем она кончила
+{const f0=achSheet80;achSheet80=function(s,k){f0.apply(this,arguments);try{const sb=document.getElementById('sheetBody');if(!sb)return;const S=ACH80_STEPS[k];const add=S.map(n=>{const o=ladder81(s,k,n);return o?`<div class="card" style="margin-top:8px;padding:8px 10px"><b>${achNum80(k,n)}: ${esc(o.who)}</b> <span class="small muted">· ${esc(o.years)}${COUNTRIES[o.c]?' · '+COUNTRIES[o.c].name:''}</span><p class="small" style="margin-top:4px">${esc(o.story||'')}</p><p class="small muted">${esc(o.end||'')}${o.src?` <a class="credit" href="${esc(o.src)}" target="_blank" rel="noopener">источник</a>`:''}</p></div>`:'';}).join('');
+    if(add)sb.insertAdjacentHTML('beforeend',`<div class="label" style="margin-top:12px">С кем вы вровень: марки, которые дошли до ступени и не поднялись выше</div>${add}`);}catch(e){errQuiet(e);}};}
+// ---- 81.11, п. 2: новое достижение — крупной карточкой, а не газетной строкой с 🏆 ----
+{const f0=pushEvent;pushEvent=function(ev,paper){try{if(ev&&/^Достижение · /.test(ev.kicker||'')&&typeof G!=='undefined'&&G&&typeof document!=='undefined'){const m=/^(\S+) (.+?): (.+)$/.exec(ev.title||'');G.achShow81=G.achShow81||[];G.achShow81.push({t:ev.title,d:ev.deck,x:ev.text,r:(ev.kicker||'').replace('Достижение · ','')});addLog(`Достижение: ${ev.title}.`,'good');return;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+function achShow81(){const s=G;if(!s||!s.achShow81||!s.achShow81.length||s.pending&&s.pending.length)return;try{if(typeof sheet!=='undefined'&&!sheet.hidden)return;}catch(e){return;}const a=s.achShow81.shift();
+  const R=RARE81.find(x=>x[0]===a.r)||rare81(a.r==='легендарная'||a.r==='мифическая'?4:a.r==='особая'||a.r==='редкая'?2:0);
+  openSheet(`<div class="row"><h2>Достижение</h2>${X}</div><div class="ach81 big81 ${R[2]}" style="--rc:${R[1]};margin-top:14px"><span class="ach81-r">${esc(a.r)}</span>${emblem81(s)}<b class="ach81-n" style="font-size:30px;margin-top:10px">${esc(a.t)}</b><small class="ach81-f">${esc(a.d||'')}</small><p class="small" style="margin-top:8px;white-space:pre-line">${esc(a.x||'')}</p></div>`);}
+{const r0=render;render=function(){const x=r0.apply(this,arguments);try{achShow81();}catch(e){errQuiet(e);}return x;};}
