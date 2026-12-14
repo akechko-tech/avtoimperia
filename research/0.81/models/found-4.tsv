@@ -1,0 +1,103 @@
+id	found	url	site	license	author	title_on_site	year_or_generation	format	tris	quality	interior	logo	ripped_suspect	note
+h80_ledwinka_233	no													Tatra 700 1996: подходящих бесплатных моделей с допустимой лицензией не найдено
+h80_leland_234	no													Cadillac Model A 1903: у Smithsonian есть только CC0-фото объекта (nmah_843007), 3D-модели не найдено
+h80_leland_235	no													Cadillac Type 51 1914: не найдено
+h80_leland_236	no													Cadillac Type 57 1918: не найдено
+h80_leland_237	no													Lincoln Model L 1920: не найдено
+h80_leland_239	no													Lincoln-Zephyr 1935: найден только Lincoln Zephyr 2023 (Car2022, CC BY) - другая машина; платный ROH3D 1939 тоже не подходит
+h80_leland_240	no	https://sketchfab.com/3d-models/low-poly-car-lincoln-zephyr-continental-1939-e95e245d5a514ed49d786dfd077b319f	Sketchfab	paid (Royalty Free, Store)	ROH3D	Low Poly Car - Lincoln Zephyr Continental 1939	1939			mid	unknown	unknown	no	Подходит по машине и году, но платная (Store), бесплатной нет
+h80_maybach_241	no													Daimler Stahlradwagen 1889: не найдено
+h80_maybach_242	no													Daimler Phoenix 1899: не найдено
+h80_maybach_243	no													Mercedes 35 PS 1900: 3D не найдено (на Commons только фото CC BY-SA)
+h80_maybach_244	no													Mercedes 12/16 PS 1901: не найдено
+h80_maybach_245	no													Maybach W3 1921: не найдено
+h80_maybach_246	no	https://sketchfab.com/3d-models/maybach-ds8-zeppelin-72016c413f234c3481130855e815c63b	Sketchfab	CC BY-NC 4.0	Arion Digital	Maybach DS8 Zeppelin	DS8 (1930-е)	glb	181k	hd	unknown	unknown	no	Maybach W5 не найден; DS8 Zeppelin - другая модель и лицензия NC (запрещена)
+h80_meller_248	no													Дукс электрический омнибус 1902: не найдено
+h80_merosi_251	no													A.L.F.A. 24 HP 1910: не найдено
+h80_merosi_252	no													A.L.F.A. 20-30 HP 1914: не найдено
+h80_merosi_254	no													Alfa Romeo 6C 1500 1927: не найдено
+h80_merosi_255	no													Alfa Romeo 8C 2300 1931: допустимых не найдено
+h80_merosi_256	no	https://sketchfab.com/3d-models/alfa-romeo-giulietta-3e659423d05642be9ec8ab666a9dea18	Sketchfab	CC BY 4.0	Mona x Supercars	Alfa Romeo Giulietta	unknown (скорее современная, не 750/101)	glb	31k	mid	unknown	unknown	yes	Лицензия CC BY, но поколение не подтверждено, автор льёт игровые модели (Unity-пак); модели The Brigade 1954-59 (hd, 0.8-3.6M) без лицензии/Download - не подходят
+h80_merosi_257	no													Alfasud 1971: допустимых не найдено
+h80_merosi_258	yes	https://sketchfab.com/3d-models/alfa-romeo-arna-1983-free-3d-model-55d39642098241aebdf6414c1a334227	Sketchfab	CC BY 4.0	Arousha.Askarizad	Alfa Romeo Arna 1983 Free 3D Model	1983	fbx/obj/glb	65.2k	hd	unknown	unknown	no	Именно Arna 1983, автор 3ds Max + Substance, game-ready, в архиве FBX/OBJ и текстуры PBR; интерьер на странице не заявлен
+h80_merosi_259	no	https://sketchfab.com/3d-models/alfa-romeo-155-q4-336eceda49ae4480bb5c1b04fa146443	Sketchfab	CC BY 4.0 (на странице)	Nieve5677	Alfa Romeo 155 Q4	1992	glb	24.6k	mid	unknown	unknown	yes	Поколение верное, но без описания и серия массовых загрузок авто-моделей (подозрение на вырезку из игры); другие 155 - из Forza (NC-SA) и Assetto Corsa (Free Standard) - не подходят
+h80_morris_260	no													Morris Oxford Bullnose 1913: не найдено
+h80_morris_261	no													Morris Cowley Bullnose 1915: не найдено
+h80_morris_262	no													Morris Minor 1928: не найдено
+h80_morris_263	no													Morris Eight 1934: не найдено
+h80_morris_264	yes	https://sketchfab.com/3d-models/1948-morris-minor-1000-091b72e976e04801bbd3603ee92bf391	Sketchfab	CC BY 4.0 (автор явно разрешает commercial, нужен кредит)	Kryox Shade	1948 Morris Minor 1000	1948 (кузов MM/1000 схож)	glb	1.3M	hd	unknown	unknown	no	Сделана в Blender; название "Minor 1000" - формально позднее (1956+), кузов очень близок; нужна децимация (1.3M тр.). Есть также фотограмметрия artfletch (CC BY, 6.3k, 1952-56 кабриолет)
+h80_morris_265	no													Morris Oxford III 1956: не найдено
+h80_nash_266	no													Nash Model 671 1917: не найдено
+h80_nash_269	no	https://sketchfab.com/3d-models/nash-healey-1952-23697434446e4fa681e6071e7b688868	Sketchfab	not shown (no license, no download)	IliaA	Nash Healey 1952	1952	blend	1.9M	hd	unknown	unknown	no	Модель нужной машины, но лицензия не указана и скачивание не включено; Daulari-версии - CC BY-ND (запрещено), CGTrader - платная
+h80_nash_270	no	https://sketchfab.com/3d-models/1954-louise-nash-7018f0c82cf14300ac451802c94ceff0	Sketchfab	CC BY 4.0	DisneyCars	1954 Louise Nash	1954	glb	23.8k	mid	unknown	unknown	yes	Название не совпадает с Metropolitan (похоже на персонажа Cars), поколение не подтверждено - не берём
+h80_olds_273	no													Oldsmobile 1940: не найдено
+h80_olds_274	no	https://sketchfab.com/3d-models/oldsmobile-88-futuramic-convertible-1949-8092d3f8f51142039c06af80f0e63f93	Sketchfab	CC BY 4.0 (на странице)	Nieve5677	Oldsmobile 88 Futuramic convertible 1949	1949	glb	1.4M	hd	unknown	unknown	yes	Нужный год, но серия безымянных массовых загрузок Nieve5677 (подозрение на вырезку из игры) - нужна проверка автором
+h80_olds_275	no													Oldsmobile Cutlass 1961: не найдено
+h80_olds_276	no													Oldsmobile F-85 Jetfire 1962: не найдено
+h80_olds_277	yes	https://sketchfab.com/3d-models/oldsmobile-toronado-1966-scale1-65-for-printing-daee006461654d349e38ef29d9ff9720	Sketchfab	CC BY 4.0	fishermans garage	Oldsmobile Toronado 1966 Scale1-65 for printing	1966 (1-е поколение)	stl/glb	49.5k	mid	no	unknown	no	Первое поколение; но это STL для 3D-печати, переделанный из SketchUp-модели неизвестного автора - происхождение/права под вопросом; тег NoAI. Альтернатива: Nieve5677 1966 (859k, подозрение на рип)
+h80_opel_278	no													Opel Lutzmann 1899: не найдено
+h80_opel_279	no													Opel Darracq 1902: не найдено
+h80_opel_280	no													Opel Doktorwagen 1909: не найдено
+h80_opel_282	no	https://sketchfab.com/3d-models/free-low-poly-opel-blitz-74f021f18d9045fba476372bc9e18081	Sketchfab	CC BY 4.0	Ravrt	[FREE] Low Poly Opel Blitz	1937-44 (военный 3.6-6700)	glb	5.2k	low	unknown	unknown	no	Все найденные Blitz - военные 1937-44, а легенда 1930 (первый Blitz); другое поколение. Есть CC BY 8bit (3.8k) и tim.akhmerov (22k) - тоже 3.6-6700. Lokeig (107k) - NC
+h80_opel_283	no													Opel 1,2 Liter 1931: не найдено
+h80_packard_286	no													Packard Model A 1899: не найдено
+h80_packard_287	no													Packard Model F 1903: не найдено
+h80_packard_288	no													Packard Model K 1903: не найдено
+h80_packard_289	no													Packard Twin Six 1915: не найдено
+h80_packard_290	no													Packard Eight 1924: не найдено
+h80_packard_291	no													Packard Clipper 1941: не найдено
+h80_packard_292	no	https://sketchfab.com/3d-models/free-1955-american-convertible-packard-8e04efa486a5465ba6123d45dc4048e4	Sketchfab	CC BY 4.0	Libau Media	FREE 1955 American Convertible (Packard)	1955 (похожий на Caribbean)	fbx/obj/blend	73.2k	mid	unknown	no	no	Автор сам пишет "look-alike, not 1:1" и 1955 год, а не 1953 - не точная машина; как заглушка-стилизация можно рассмотреть
+h80_peugeot_293	no													Peugeot Type 2 1890: не найдено
+h80_peugeot_294	no													Peugeot Type 3 1891: не найдено
+h80_peugeot_295	no													Peugeot 201 1929: не найдено
+h80_peugeot_297	yes	https://sketchfab.com/3d-models/peugeot-404-cf15d0c9a7ac485ba4a33a996e6c5589	Sketchfab	CC BY 4.0	BlueMesh	Peugeot 404	1960-75 (404)	glb	65k	mid	unknown	unknown	no	Игровая плотность, узнаваемая 404; поколение/версию кузова проверить визуально. Альтернативы: alban (скан, NoAI, 157k), boitaloran (2.1M, без описания), medraphc pick-up (17.7k)
+h80_peugeot_298	yes	https://sketchfab.com/3d-models/peugeot-504-2bf330a3c92c4b89959fe1fbb1b197d9	Sketchfab	CC BY 4.0	3d_engineer	Peugeot 504	1968-80 (седан, такси Египта)	glb	481.8k	hd	unknown	unknown	no	Подробный PBR-седан 504, но в окраске египетского такси (текстуру можно заменить). Альтернативы: medraphc break (9.8k, универсал), Islide coupe (4.3k, купе)
+h80_r_chevrolet_302	no													Chevrolet Superior 1923: не найдено
+h80_r_chevrolet_304	yes	https://sketchfab.com/3d-models/free-1950s-american-sports-car-corvette-27565d057e784120bb97d681f1135850	Sketchfab	CC BY 4.0	Libau Media	FREE 1950s American Sports Car (Corvette)	1950s, основан на Corvette C1 (1953)	fbx/blend	67.8k	mid	unknown	unknown	no	Автор: "based on" C1, не точная копия; Blender, FBX и blend в архиве; часть текстур сгенерирована Bing Image Creator. Точные C1 - Nieve5677 (рип?), Dockive (без лицензии), "Lucifer's Corvette" - из Forza 4
+h80_r_lancia_305	no													Lancia Alfa 1908: не найдено
+h80_r_lancia_307	no													Lancia Beta/Gamma 1909: не найдено
+h80_r_lancia_309	no													Lancia Aprilia 1936: не найдено
+h80_r_lancia_310	yes	https://sketchfab.com/3d-models/1955-lancia-aurelia-b24-1473e3b163eb4f77b0ddcc037c3a36da	Sketchfab	CC BY 4.0 (автор явно разрешает commercial, нужен кредит)	Kryox Shade	1955 Lancia Aurelia B24	1955 (серия Aurelia)	glb	3.1M	hd	unknown	unknown	no	Это B24 Spider/кабриолет серии Aurelia (легенда 1950 - седан B10), кузов отличается; Blender. Очень тяжёлая (3.1M) - нужна децимация. YUX B24 (1.2M) без лицензии
+h80_r_maserati_311	no													Maserati Tipo 26 1926: не найдено
+h80_r_maserati_312	no													Maserati 8CTF 1938: не найдено
+h80_r_maserati_313	no													Maserati A6 1500 1947: не найдено
+h80_r_maserati_314	no	https://sketchfab.com/3d-models/maserati-3500gt-sebring-b08ea702fc0a452fae44dc3f1c0a1c4e	Sketchfab	CC BY-NC-SA 4.0	OUTPISTON	Maserati 3500GT Sebring	1962-64 Sebring	glb	909k	hd	unknown	unknown	yes	Лицензия NC-SA - запрещена; Stylized 3500 GT (illustros) - Free Standard, стилизованная
+h80_rao_319	no													Dongfeng CA71 1958: не найдено
+h80_rao_321	no													Hongqi CA770 1965: 3D не найдено (на Commons только фото)
+h80_rao_322	no													Jiefang CA141 1986: не найдено
+h80_renault_325	no	https://sketchfab.com/3d-models/renault-dauphine-2676f92953b647b29b490883b103a5eb	Sketchfab	CC BY 4.0 (на странице)	boitaloran	Renault Dauphine	1956	glb	3.1M	hd	unknown	unknown	yes	Нужная машина, но без описания и 3.1M тр. при общей схеме автора (подозрение на рип из игры); не берём без проверки
+h80_renault_326	no	https://sketchfab.com/3d-models/renault-estafette-5eb83c420db245a093360a8cf7bef1a9	Sketchfab	CC BY 4.0, но текст автора: only private use	Configcars (maxipub)	Renault Estafette	1959	fbx/glb	752k	hd	unknown	unknown	no	Противоречие: лицензия CC BY, а в описании "модель для частного использования, не распространять" - не берём
+h80_renault_327	yes	https://sketchfab.com/3d-models/renault-4-c95d4f255cb84fbe8db78eaa390c2bb0	Sketchfab	CC BY 4.0	yugengen	Renault 4	1961 (R4)	glb	42.9k	mid	unknown	unknown	no	Узнаваемая R4, но в описании ссылка на платную версию (Ko-fi) - возможно упрощённая. Альтернативы: medraphc 4L (14.5k, low-poly), Maurice Svay (скан 532k)
+h80_renault_328	yes	https://sketchfab.com/3d-models/renault-8-gordini-c3f7a7aae0d64f4facb0464c6fbea279	Sketchfab	CC BY 4.0	Configcars (maxipub)	Renault 8 GORDINI	1964-70 (R8 Gordini)	fbx/glb	893.7k	hd	no	unknown	no	Дорожный Gordini (полосы, фары) вместо базового R8 1962; без интерьера; этот же автор на Estafette пишет private use only - для R8 такого текста нет, но стоит уточнить
+h80_renault_331	no	https://sketchfab.com/3d-models/2020-renault-espace-93123de44afc41beb9698e33c81f6ead	Sketchfab	CC BY 4.0	tonielpro520	2020 Renault Espace	2020 (V поколение)	glb	85.1k	mid	unknown	unknown	yes	Не то поколение (Espace I 1984), "REUPLOAD" - вероятный рип
+h80_renault_332	no	https://sketchfab.com/3d-models/renault-twingo-a96fb412e30f450c864f74e2124ac2de	Sketchfab	CC BY 4.0	GraveDiggerMonsterTruck	Renault Twingo	unknown (поколение не указано)	glb	23.4k	mid	unknown	unknown	yes	Описание "the miatas older brother" не подтверждает 1 поколение; игровой/BeamNG-стиль возможен - не берём без проверки
+h80_rolls_334	no													Rolls-Royce 20 hp 1922: не найдено (есть общие "vintage Rolls-Royce" без указания модели)
+h80_rolls_336	no													Phantom III 1936: найдены только современные Phantom и Phantom I (1925, Antonio Sagistiano, CC BY, 78.8k) - другое поколение
+h80_ryabush_338	no													Fiat 15 Ter 1917: не найдено
+h80_ryabush_340	no													АМО-2/АМО-3: не найдено
+h80_tata_351	no	https://sketchfab.com/3d-models/tata-truck-90817303c27d4146b32fba583fe5cfa9	Sketchfab	paid (Store)	Hariharan	Tata Truck (Tata 1210)	Tata 1210			mid	unknown	unknown	no	Платная
+h80_tata_352	yes	https://sketchfab.com/3d-models/tata-407-29ccc01d849243279f042a51b89d3164	Sketchfab	CC BY 4.0	Meet The Colors the User TAD (kotris666)	Tata 407	407 (LCV, без точного года)	glb	41.6k	mid	unknown	unknown	no	Без описания, свежий автор (10 скачиваний) - проверить визуально и происхождение
+h80_tata_353	no	https://sketchfab.com/3d-models/tata-sierra-da31e1fef4bb4b60a04ccc22402fb0c5	Sketchfab	CC BY 4.0	rmihir560	TATA SIERRA	вероятно 2025	glb	12.3k	low	unknown	unknown	no	Скорее новая Sierra 2025, не Sierra 1991
+h80_tata_354	no													Tata Estate 1992: не найдено
+h80_tata_355	no	https://sketchfab.com/3d-models/tata-sumo-low-poly-model-8442a38f0f4e4fa89a04401a0b731103	Sketchfab	not shown (no license)	t.abhisek072	Tata Sumo Low Poly Model	Sumo	glb	8.2k	low	unknown	unknown	no	Лицензия не указана, скачивания нет
+h80_tata_356	no	https://sketchfab.com/3d-models/2021-tata-safari-3051714dba91468f9d3f4f15305c2541	Sketchfab	CC BY 4.0	BHP3D	2021 Tata Safari	2021	glb	1.1M	hd	unknown	yes	yes	Экспорт из мода GTA SA (рип) и новое поколение
+h80_tata_357	no	https://sketchfab.com/3d-models/2011-tata-indica-vista-54247150feaa43c59514229180f4775d	Sketchfab	CC BY 4.0	ShreyanshChaurasia_12	2011 Tata Indica Vista	2011 (Vista)	glb	15.2k	mid	unknown	unknown	no	Не то поколение (Indica 1998)
+h80_toyoda_358	no	https://sketchfab.com/3d-models/low-poly-car-toyota-aa-1940-5ee2821bb03a45e4b35a527118064a2e	Sketchfab	paid (Store)	ROH3D	Low Poly Car - Toyota AA 1940	AA			mid	unknown	unknown	no	Платная
+h80_toyoda_360	no													Corona T10 1957: найдены только MK5 (Nieve5677) и 1975 (ROH3D платная)
+h80_toyoda_361	yes	https://sketchfab.com/3d-models/toyota-gt2000-9df8f5f1ce4e48c889ae79d1b2c964a0	Sketchfab	CC BY 4.0	Nommoc	Toyota GT2000	2000GT (год не указан)	glb	51.8k	mid	unknown	unknown	no	Blender 2.8, по названию 2000GT (опечатка), описания нет - проверить кузов визуально. Альтернативы: Mecko (352k, лицензия не указана), Nieve5677 MF10 1967 (подозрение на рип)
+h80_toyoda_362	yes	https://sketchfab.com/3d-models/toyota-sports-800-1967-lowpoly-for-3d-printing-30ad18493b654e08814f6969f64ad2a8	Sketchfab	CC BY 4.0	fishermans garage	Toyota Sports 800 1967 lowpoly for 3D-printing	1967 (UP15)	stl/glb	19.7k	mid	no	unknown	no	Нужная машина; STL для печати, из SketchUp-модели неизвестного автора - права под вопросом; тег NoAI; разрешение невысокое
+h80_toyoda_364	no													Toyota 1600GT 1967: не найдено
+h80_volvo_368	yes	https://sketchfab.com/3d-models/volvo-pv4-v2-downloadable-4ee791d8d2de47c5ba1b132db990da77	Sketchfab	CC BY 4.0	Libau Media	Volvo PV4 V2 Downloadable	1927-28 (PV4, закрытая версия ÖV4)	fbx/blend/glb	26.7k	mid	unknown	unknown	no	PV4 - закрытый кузов того же Jakob; Blender-ремейк автора (был 220k тр.), low-poly
+h80_volvo_369	no													PV444 1947: не найдено
+h80_volvo_370	no	https://sketchfab.com/3d-models/stylized-volvo-amazon-cd70e7c4a24247cea64bc61705efe120	Sketchfab	Free Standard (не CC)	illustros	Stylized Volvo Amazon	Amazon	glb	97.2k	mid	unknown	unknown	no	Стилизованная, лицензия Free Standard - не входит в допустимые
+h80_volvo_371	no													PV544 1958: не найдено
+h80_volvo_372	yes	https://sketchfab.com/3d-models/volvo-p1800-85a3c263ef1b4775825eeff4c3e192d4	Sketchfab	CC BY 4.0	AndrasKis	Volvo P1800	P1800 (фотограмметрия, год не указан)	glb	516.8k	hd	unknown	yes	no	Скан реального P1800 (Швеция): эмблемы, скорее всего, есть в текстуре; нужна децимация; Restomod-версии (CC BY) - не серийные
+h80_volvo_374	yes	https://sketchfab.com/3d-models/volvo-240-d90d42c494104fcdb174c4f28a523562	Sketchfab	Free Standard; автор: use for whatever you'd like, credit not required	wallon (realwallon)	Volvo 240	240 (седан)	glb	139.8k	hd	unknown	unknown	no	Лучшая по качеству (Blender + Substance), но лицензия Free Standard, а не CC - явного "commercial" нет, решение за автором. CC BY альтернатива: Marco 240 (2.7M, без описания)
+h80_volvo_375	no	https://sketchfab.com/3d-models/volvo-850-wagon-and-sedan-b37039d38c704c6c8e92b2dc3056d5d9	Sketchfab	CC BY 4.0 (на странице)	Nieve5677	Volvo 850 Wagon And Sedan	850	glb	1.9M	hd	unknown	unknown	yes	Нужная машина, но серия безымянных загрузок Nieve5677 (подозрение на рип); 850 BTCC (marksform, CC BY, 20.8k) - гоночная версия
+h80_wanderer_376	no													Wanderer мотоцикл 1902: не найдено
+h80_wanderer_377	no													Wanderer Puppchen 1911: не найдено
+h80_wanderer_378	no													Wanderer W10 1926: не найдено
+h80_wanderer_379	no													Wanderer W11 1928: не найдено
+h80_wanderer_380	no													Wanderer W25K 1936: не найдено
+h80_wanderer_381	no													Wanderer W24 1937: не найдено
+h80_wanderer_382	no													Wanderer W23/W26 1937: не найдено

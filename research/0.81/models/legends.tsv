@@ -1,0 +1,409 @@
+id	brand	kind	name	y	wiki	len	wid	hgt	wb
+ford_t	ford	people	Модель T	1908	Ford Model T	3404	1676	1860	2540
+ford_tt	ford	truck	Модель TT	1917	Ford Model TT		1702		3327
+ford_a	ford	people	Модель A	1927	Ford Model A (1927–1931)	4191	1702		2629
+olds_cd	olds	people	Кёрвд Дэш	1901	Oldsmobile Curved Dash	2436	1674	1428	1676
+olds_ltd	olds	lux	Лимитед	1910	Oldsmobile Limited	5029		2438	3302
+benz_velo	benz	people	Вело	1895	Benz Velo	2250	1250	1350	1340
+benz_blitzen	benz	sport	Блитцен-Бенц	1909	Blitzen Benz	4820	1600	1280	2800
+daimler_lkw	maybach	van	Моторный грузовик	1896	Daimler Motor-Lastwagen	4500	1500		
+mercedes35	maybach	lux	Мерседес 35 PS	1901	Mercedes 35 hp	2766	1345	1300	2345
+zeppelin	maybach	lux	Цеппелин	1929	Maybach Zeppelin	5500	1845	1800	3735
+renault_a	renault	people	Вуатюретка Тип A	1899	Renault Voiturette	1900	1150	1400	
+renault_ag	renault	middle	Тип AG «Такси»	1905	Renault AG1	3600	1550	2100	2620
+renault_40cv	renault	lux	40 CV	1921	Renault 40 CV	5075	1795	2000	3994
+peugeot_bebe	peugeot	people	Бебе	1913	Peugeot Bébé	2620	1230	1560	
+peugeot_l76	peugeot	sport	L76	1912	Peugeot L76				2769
+peugeot_201	peugeot	middle	201	1929	Peugeot 201	3800	1350		2470
+lanch_10	lanchester	middle	10 л.с.	1901	Lanchester Motor Company				2400
+lanch_40	lanchester	lux	40 л.с.	1919	Lanchester 40				3581
+bug_13	bugatti	sport	Тип 13 «Брешиа»	1910	Bugatti Type 13	2800	1340	1410	2000
+bug_35	bugatti	sport	Тип 35	1924	Bugatti Type 35	3680	1320		2400
+bug_41	bugatti	lux	Тип 41 «Руаяль»	1927	Bugatti Royale	6400	2100		4300
+alfa_p2	ferrari	sport	P2	1924	Alfa Romeo P2				2630
+alfa_6c	ferrari	sport	6C 1750	1929	Alfa Romeo 6C				2920
+fiat_zero	agnelli	people	Зеро	1912	FIAT Zero	3660	1450		
+fiat_18bl	agnelli	truck	18BL	1914	FIAT 18 BL	5550	1850		3650
+fiat_501	agnelli	middle	501	1919	Fiat 501	3575			2650
+fiat_805	agnelli	sport	805	1923	Fiat 805	4330	1720	1270	2620
+dur_10	durant	middle	Модель 10	1908	Buick Model 10	3277	1727		2235
+dur_490	durant	people	Модель 490	1915	Chevrolet Series 490				2591
+rr_ghost	rolls	lux	Серебряный призрак	1907	Rolls-Royce Silver Ghost				3442
+rr_phantom	rolls	lux	Фантом	1925	Rolls-Royce Phantom I				3645
+frese_yak	frese	people	Яковлев и Фрезе	1896	x:ru-yakovlev-1896	3200	1530	1440	1370
+amo_f15	ryabush	truck	Ф-15	1924	x:ru-amo-f15	5050	1760	2250	3070
+lancia_alfa	r_lancia	middle	Альфа	1908	Lancia Alfa	3800	1615		2820
+lancia_theta	r_lancia	lux	Тета	1913	Lancia Theta	4650	1615		3100
+lancia_lambda	r_lancia	middle	Лямбда	1922	Lancia Lambda				3100
+lancia_dilambda	r_lancia	lux	Дилямбда	1929	Lancia Dilambda				3290
+chev_six	r_chevrolet	lux	Классик Сикс	1912	Chevrolet Series C Classic Six				3048
+chev_490	r_chevrolet	people	490	1915	Chevrolet Series 490				2591
+chev_six29	r_chevrolet	people	Интернэшнл Сикс	1929	Chevrolet International	3962			2718
+rick_six	r_rickenbacker	middle	Шестёрка	1922	Rickenbacker (automobile)				2972
+rick_eight	r_rickenbacker	lux	Вертикальная восьмёрка	1925	Rickenbacker (automobile)				3086
+mas_v4	r_maserati	sport	V4	1929	Maserati V4	3784	1610		2670
+c_laub	de	people	Лягушка	1924	Opel 4 PS				2255
+c_horch8	de	lux	Восьмёрка	1927	Horch 8	4700	1765	1900	3450
+c_typea	fr	people	Тип A	1919	Citroën Type A	4000	1410		2830
+c_d8	fr	lux	D8	1929	Delage D8				3467
+c_seven	uk	people	Семёрка	1922	Austin 7	2800	1200		1905
+c_3litre	uk	sport	3 литра	1921	Bentley 3 Litre				2984
+c_490	us	people	Модель 490	1915	Chevrolet Series 490				2591
+c_bearcat	us	sport	Беркэт	1912	Stutz Bearcat				3048
+c_lambda	it	middle	Лямбда	1922	Lancia Lambda				3100
+c_rl	it	sport	РЛ	1922	Alfa Romeo RL	4630	1770	1650	3140
+c_rb24	ru	middle	С24	1909	x:ru-rb-c24-40	4240	1550	2200	3160
+c_nami1	ru	people	НАМИ-1	1927	x:ru-nami-1	3700	1300	1320	2800
+pk_120	packard	middle	Сто двадцатый	1935	Packard One-Twenty				3048
+pk_clipper	packard	lux	Клиппер	1941	Packard Clipper				3226
+cad_v16	leland	lux	V-16	1930	Cadillac V-16	5652	1869	1842	3759
+cad_dv	leland	lux	Купе де Вилль	1949	Cadillac Coupe de Ville	5436	2004	1593	3200
+dg_30	dodge	middle	Модель 30	1914	Dodge Brothers				2896
+dg_pw	dodge	truck	Пауэр Вэгон	1946	Dodge Power Wagon				3200
+ns_600	nash	middle	Нэш 600	1941	Nash 600	4953	1968	1600	2845
+ns_rambler	nash	people	Рамблер	1950	Nash Rambler	4470		1518	2540
+ch_six	chrysler	middle	Шесть	1924	Chrysler	4064			
+ch_airflow	chrysler	middle	Эйрфлоу	1934	Chrysler Airflow				3137
+op_laub	opel	people	Лягушка	1924	Opel 4 PS				2255
+op_olympia	opel	people	Олимпия	1935	Opel Olympia	3930	1430		2370
+hr_8	horch	lux	Восьмёрка	1927	Horch 8	4700	1765	1900	3450
+hr_853	horch	lux	853	1935	Horch 853	5350	1830	1580	3450
+au_seven	austin	people	Семёрка	1922	Austin 7	2794	1168		1905
+au_a40	austin	people	A40 Девон	1947	Austin A40 Devon	3886	1549	1613	2350
+al_rl	merosi	sport	RL	1922	Alfa Romeo RL	4630	1770	1650	3440
+al_158	merosi	sport	Альфетта	1938	Alfa Romeo 158/159 Alfetta	4280	1473	1164	2502
+ci_a	citroen	people	Тип A	1919	Citroën Type A	4000	1410		2830
+ci_ta	citroen	middle	Траксьон Авант	1934	Citroën Traction Avant				2910
+ci_2cv	citroen	people	2CV	1948	Citroën 2CV	3860	1480	1600	2400
+ci_ds	citroen	lux	DS	1955	Citroën DS	4826	1791	1464	3124
+sv_diesel	erikson	truck	Дизель	1936	Scania-Vabis				
+vo_ov4	volvo	middle	ÖV4	1927	Volvo ÖV 4				2850
+vo_444	volvo	people	PV444	1944	Volvo PV444	4370	1500		2600
+ta_11	ledwinka	people	Tatra 11	1923	Tatra 11	3420	1480	1720	2635
+ta_87	ledwinka	lux	Tatra 87	1936	Tatra 87	4740	1670	1500	2850
+dt_datsun	hashimoto	people	Датсун	1932	Datsun Type 11	2710	1175		1880
+ty_aa	toyoda	middle	Model AA	1936	Toyota AA	4737	1734	1737	2851
+ty_crown	toyoda	middle	Тойопет Краун	1955	Toyota Crown	4285	1679	1524	2530
+ford_v8	ford	people	V8	1932	Ford Model 18	4204	1720	1743	2692
+renault_4cv	renault	people	4CV	1946	Renault 4CV	3663	1430	1470	2096
+peugeot_203	peugeot	middle	203	1948	Peugeot 203	4350	1620	1500	2580
+fiat_topolino	agnelli	people	Тополино	1936	Fiat 500 "Topolino"	3215	1275	1377	2000
+fiat_600	agnelli	people	600	1955	Fiat 600	3215	1380	1405	2000
+bug_57	bugatti	lux	Тип 57	1934	Bugatti Type 57				3302
+benz_300sl	benz	sport	300 SL	1954	Mercedes-Benz 300 SL	4520	1790	1300	2400
+c_pv	se	people	Маленький седан	1944	Volvo PV444	4370	1500		2600
+c_dat	jp	people	Малолитражка	1932	Datsun Type 11	2710	1175		1880
+c_pop	cz	people	Популяр	1934	Škoda Popular	3770	1360	1500	2300
+fd_mustang	ford	middle	Mustang	1964	Ford Mustang (first generation)	4613	1732	1300	2743
+fd_gt40	ford	sport	GT40	1966	Ford GT40	4064	1778	1029	2413
+fd_fiesta	ford	people	Fiesta	1976	Ford Fiesta (first generation)	3565	1567	1360	2286
+fd_taurus	ford	middle	Taurus	1986	Ford Taurus (first generation)	4785	1798	1379	2692
+fd_explorer	ford	middle	Explorer	1990	Ford Explorer	4681	1783	1709	2842
+fd_focus	ford	people	Focus	1998	Ford Focus (first generation)	4270	1694	1430	2614
+gm_stingray	durant	sport	Corvette Sting Ray	1963	Chevrolet Corvette (C2)	4554	1768	1265	2489
+gm_camaro	durant	middle	Camaro	1966	Chevrolet Camaro (first generation)	4691	1842	1306	2743
+cad_eldo	leland	lux	Eldorado	1968	Cadillac Eldorado	5613	2029		3048
+ch_minivan	chrysler	middle	Voyager	1983	Chrysler minivans (S)	4468	1765	1636	2847
+dg_viper	dodge	sport	Viper	1992	Dodge Viper	4450	1920	1120	2446
+ns_cherokee	nash	middle	Cherokee	1984	Jeep Cherokee (XJ)	4199	1791	1608	2576
+mb_600	benz	lux	600	1964	Mercedes-Benz 600	5540	1950	1500	3200
+mb_w116	benz	lux	S-класс	1972	Mercedes-Benz W116	4960	1870	1410	2865
+mb_190	benz	middle	190	1982	Mercedes-Benz W201	4420	1678	1390	2665
+au_quattro	horch	sport	quattro	1980	Audi Quattro	4404	1722	1346	2524
+au_100	horch	middle	Audi 100	1982	Audi 100 (C3)	4792	1814	1422	2685
+op_kadett	opel	people	Kadett	1962	Opel Kadett A	3923	1470	1410	2325
+rn_16	renault	middle	Renault 16	1965	Renault 16	4240	1628	1450	2720
+rn_5	renault	people	Renault 5	1972	Renault 5	3521	1525	1410	2419
+rn_espace	renault	middle	Espace	1984	Renault Espace	4250	1777	1660	2580
+pg_205	peugeot	people	205	1983	Peugeot 205	3705	1589	1354	2420
+fiat_124	agnelli	people	Fiat 124	1966	Fiat 124	4030	1625	1420	2420
+fiat_127	agnelli	people	Fiat 127	1971	Fiat 127	3595	1525	1325	2225
+fiat_uno	agnelli	people	Uno	1983	Fiat Uno	3644	1555	1432	2362
+fe_308	ferrari	sport	308 GTB	1975	Ferrari 308 GTB/GTS	4230	1720	1120	2340
+fe_f40	ferrari	sport	F40	1987	Ferrari F40	4430	1970	1124	2450
+au_mini	austin	people	Mini Cooper	1962	Mini	3060	1410	1350	2032
+rr_shadow	rolls	lux	Silver Shadow	1965	Rolls-Royce Silver Shadow	5169	1803	1518	3035
+vo_144	volvo	middle	144	1966	Volvo 140 Series	4651	1730	1440	2604
+sv_140	erikson	truck	Scania 140	1969	Scania 110				
+ta_815	ledwinka	truck	Tatra 815	1983	Tatra 815	6980	2500	3130	3550
+sk_favorit	laurin	people	Favorit	1987	Škoda Favorit	3815	1620	1415	2450
+dt_240z	hashimoto	sport	240Z	1969	Nissan Fairlady Z (S30)	4140	1630	1283	2305
+ty_corolla	toyoda	people	Corolla	1966	Toyota Corolla (E10)	3845	1485	1380	2285
+ty_ls400	toyoda	lux	Lexus LS 400	1989	Lexus LS (XF10)	4996	1821	1405	2814
+ty_prius	toyoda	people	Prius	1997	Toyota Prius (XW10)	4275	1695	1491	2550
+hn_civic	honda	people	Civic CVCC	1973	Honda Civic (first generation)	3405	1505	1325	2200
+tt_l312	tata	truck	Tata-Mercedes-Benz	1954	Tata Motors				
+tt_indica	tata	people	Indica	1998	Tata Indica	3690	1665	1485	2400
+faw_ca10	rao	truck	Цзефан	1956	Jiefang CA-30	6680	2311	2743	
+faw_hongqi	rao	lux	Хунци	1958	Hongqi (marque)	5500			
+lb_350	lamborghini	sport	350 GT	1963	Lamborghini 350 GT	4640	1730	1220	2550
+lb_miura	lamborghini	sport	Miura	1966	Lamborghini Miura	4360	1760	1055	2500
+lb_countach	lamborghini	sport	Countach	1974	Lamborghini Countach	4140	1887	1070	2450
+hy_cortina	chung	people	Hyundai Cortina	1968	Ford Cortina	4267	1648	1389	2489
+hy_pony	chung	people	Pony	1975	Hyundai Pony	3970	1558	1360	2340
+hy_excel	chung	people	Excel	1985	Hyundai Excel	4087	1603	1374	2380
+org_rich_gt		sport	ГТ основателя	1960					
+h80_agnelli_0	agnelli	people	508 Balilla	1934					
+h80_agnelli_1	agnelli	mini	500 Topolino	1936					
+h80_agnelli_2	agnelli	middle	1100	1937					
+h80_agnelli_3	agnelli	mini	600	1955					
+h80_agnelli_4	agnelli	mini	Nuova 500	1957					
+h80_agnelli_5	agnelli	middle	124	1966					
+h80_agnelli_6	agnelli	mini	127	1971					
+h80_agnelli_7	agnelli	mini	Panda	1979					
+h80_austin_9	austin	middle	Austin Twenty	1919					
+h80_austin_10	austin	middle	Austin Twelve	1921					
+h80_austin_12	austin	people	Austin Ten	1932					
+h80_austin_13	austin	people	Austin Eight	1939					
+h80_austin_14	austin	middle	Austin A40 Devon	1947					
+h80_austin_15	austin	people	Austin A30	1951					
+h80_benz_16	benz	people	Benz Patent-Motorwagen (Typ 1)	1886					
+h80_benz_17	benz	people	Benz Victoria	1893					
+h80_benz_19	benz	bus	Benz-омнибус и грузовик	1895					
+h80_benz_20	benz	people	Benz Contra (оппозитный мотор)	1897					
+h80_bettmann_21	bettmann	moto	Triumph No. 1 (с мотором Minerva)	1902					
+h80_bettmann_22	bettmann	moto	Triumph 1905 (первый собственный двигатель)	1905					
+h80_bettmann_23	bettmann	moto	Triumph Model H «Trusty»	1915					
+h80_bettmann_24	bettmann	sport	Triumph Ricardo (4-клапанный)	1921					
+h80_bettmann_25	bettmann	people	Triumph Super Seven	1928					
+h80_bettmann_26	bettmann	moto	Triumph Speed Twin 5T	1937					
+h80_bettmann_27	bettmann	sport	Triumph Tiger 100 (T100)	1939					
+h80_bettmann_28	bettmann	moto	Triumph T120 Bonneville	1959					
+h80_bianchi_29	bianchi	people	Bianchi моторизованный трицикл/квадрицикл (De Dion 2,25 HP)	1900					
+h80_bianchi_30	bianchi	moto	Bianchi C 75 (мотоцикл 500 cc)	1914					
+h80_bianchi_31	bianchi	middle	Bianchi Tipo 15	1919					
+h80_bianchi_32	bianchi	moto	Bianchi B2N «Freccia Celeste» (350 cc)	1925					
+h80_bianchi_33	bianchi	moto	Bianchi P 175	1925					
+h80_bianchi_34	bianchi	middle	Bianchi Tipo 20	1925					
+h80_bianchi_35	bianchi	people	Bianchi S4 / S5	1925					
+h80_bianchi_36	bianchi	lux	Bianchi S8	1930					
+h80_bianchi_37	bianchi	people	Bianchi S9	1934					
+h80_bianchi_38	bianchi	mini	Autobianchi Bianchina (110 B)	1957					
+h80_bianchi_39	bianchi	mini	Autobianchi A112	1969					
+h80_bugatti_43	bugatti	people	Bébé Peugeot (проект Bugatti, 1911)	1912					
+h80_chrysler_53	chrysler	lux	Chrysler New Yorker	1938					
+h80_chrysler_54	chrysler	middle	Chrysler Valiant R-series (Австралия)	1962					
+h80_chung_55	chung	middle	Hyundai Cortina	1968					
+h80_chung_58	chung	middle	Sonata (1985)	1985					
+h80_chung_59	chung	lux	Grandeur	1986					
+h80_chung_60	chung	sport	Scoupe (Alpha engine)	1990					
+h80_chung_61	chung	people	Accent	1994					
+h80_chung_62	chung	people	Santro (Atos)	1998					
+h80_citroen_64	citroen	people	Type C 5HP (Trèfle)	1922					
+h80_citroen_65	citroen	middle	B10	1924					
+h80_citroen_66	citroen	middle	B14	1926					
+h80_citroen_68	citroen	van	Type H	1947					
+h80_citroen_71	citroen	people	Ami 6	1960					
+h80_citroen_72	citroen	people	Méhari	1968					
+h80_citroen_73	citroen	people	GS	1970					
+h80_dedion_76	dedion	moto	De Dion-Bouton одноцилиндровый мотор и трицикл (1895)	1895					
+h80_dedion_77	dedion	people	De Dion-Bouton Type D «Vis-à-vis»	1899					
+h80_dedion_78	dedion	people	De Dion-Bouton Populaire	1903					
+h80_dedion_79	dedion	people	De Dion-Bouton Type S (двухцилиндровый)	1903					
+h80_dedion_80	dedion	lux	De Dion-Bouton V8 (Type CJ)	1910					
+h80_dodge_87	dodge	truck	Dodge Brothers screen-side delivery (первый грузовик Dodge)	1917					
+h80_dodge_88	dodge	middle	Dodge Brothers Business Coupe (первый цельностальной закрытый кузов отрасли)	1922					
+h80_durant_89	durant	lux	Chevrolet Series C Classic Six	1911					
+h80_durant_92	durant	middle	Durant Model A-22 (Durant Four)	1921					
+h80_durant_93	durant	people	Star (Durant Motors)	1922					
+h80_erikson_94	erikson	people	Vabis A-Car (первый шведский автомобиль)	1897					
+h80_erikson_95	erikson	truck	Vabis первый грузовик (1902)	1902					
+h80_erikson_96	erikson	truck	Scania-Vabis грузовик типа E (24 л. с.)	1909					
+h80_erikson_97	erikson	truck	Scania-Vabis L75 / L76	1958					
+h80_ferrari_103	ferrari	sport	125 S	1947					
+h80_ferrari_104	ferrari	sport	250 GTO	1962					
+h80_ferrari_105	ferrari	sport	Dino 206 GT	1967					
+h80_ferrari_106	ferrari	sport	365 GTB/4 Daytona	1968					
+h80_ferrari_107	ferrari	sport	365 GT4 BB	1971					
+h80_ferrari_109	ferrari	sport	Testarossa	1984					
+h80_ford_115	ford	people	Ford Model A (1903)	1903					
+h80_ford_117	ford	tractor	Fordson Model F	1917					
+h80_ford_120	ford	people	Ford Anglia (E04A)	1939					
+h80_ford_121	ford	middle	Ford Cortina	1962					
+h80_ford_122	ford	sport	Ford Mustang (1964)	1964					
+h80_ford_123	ford	van	Ford Transit	1965					
+h80_ford_124	ford	people	Ford Escort (Mk I, Европа)	1967					
+h80_ford_125	ford	people	Ford Pinto	1970					
+h80_frese_128	frese	bus	Фрезе и Ко: автомобиль-омнибус и троллейбус	1902					
+h80_frese_129	frese	van	Фрезе: 14 автомобилей для Петербургского почтамта	1903					
+h80_harley_135	harley	moto	Harley-Davidson первая серийная (Single)	1903					
+h80_harley_138	harley	moto	Model EL Knucklehead	1936					
+h80_harley_139	harley	moto	Panhead (FL/EL, 1948)	1948					
+h80_harley_140	harley	moto	XL Sportster	1957					
+h80_harley_141	harley	moto	Harley-Davidson Sprint 250 (Model C, Aermacchi)	1961					
+h80_harley_142	harley	moto	FL Electra Glide	1965					
+h80_harley_143	harley	moto	FX Super Glide	1971					
+h80_harley_144	harley	moto	Evolution (Softail), 1984	1984					
+h80_hashimoto_145	hashimoto	people	DAT (Datto-go, «Беглый заяц»)	1914					
+h80_hashimoto_146	hashimoto	middle	DAT 41	1919					
+h80_hashimoto_148	hashimoto	people	Datsun Model 14	1935					
+h80_hashimoto_149	hashimoto	people	Datsun Sedan 110	1955					
+h80_hashimoto_150	hashimoto	middle	Datsun Bluebird 310	1959					
+h80_hashimoto_151	hashimoto	people	Datsun Sunny 1000 (B10)	1966					
+h80_hendee_153	hendee	moto	Indian Single (1902)	1902					
+h80_hendee_154	hendee	moto	Indian V-twin (1907)	1907					
+h80_hendee_155	hendee	moto	Indian Scout	1920					
+h80_hendee_156	hendee	moto	Indian Chief	1922					
+h80_hendee_157	hendee	moto	Indian Ace	1927					
+h80_hendee_158	hendee	moto	Indian 101 Scout	1928					
+h80_hendee_159	hendee	moto	Indian Four (после 1930)	1928					
+h80_hendee_160	hendee	moto	Indian Pony / Junior Scout («Thirty-Fifty»)	1933					
+h80_hendee_161	hendee	sport	Indian Sport Scout	1934					
+h80_hendee_162	hendee	moto	Indian Chief 1940 (юбочные крылья, подрессоренная рама)	1940					
+h80_hendee_163	hendee	moto	Indian 149 Arrow / 249 Scout (лёгкие)	1949					
+h80_hendee_164	hendee	moto	Indian Chief 1950 (80 ci, телескопические вилки)	1950					
+h80_honda_165	honda	moto	Dream D	1949					
+h80_honda_166	honda	moto	Dream E	1951					
+h80_honda_167	honda	moped	Cub F	1952					
+h80_honda_168	honda	moto	Benly J	1953					
+h80_honda_169	honda	scooter	Juno K	1954					
+h80_honda_170	honda	moped	Super Cub C100	1958					
+h80_honda_171	honda	moto	Benly CB92	1959					
+h80_honda_172	honda	moto	Dream CB72	1960					
+h80_honda_173	honda	truck	T360	1963					
+h80_honda_174	honda	sport	S500	1963					
+h80_honda_175	honda	moto	Dream CB450	1965					
+h80_honda_176	honda	mini	N360	1967					
+h80_honda_177	honda	moto	Dream CB750 FOUR	1969					
+h80_honda_180	honda	moto	Gold Wing GL1000	1974					
+h80_honda_181	honda	middle	Accord (1976)	1976					
+h80_honda_182	honda	sport	NSX (NA1)	1990					
+h80_honda_184	honda	people	Insight (первое поколение)	1999					
+h80_horch_185	horch	people	Horch Typ 2 (10–12 PS, первый Horch)	1901					
+h80_horch_186	horch	people	Audi Typ A 10/22 PS	1910					
+h80_horch_187	horch	sport	Audi Typ C 14/35 PS «Alpensieger»	1912					
+h80_horch_189	horch	lux	Horch 12 (V12)	1931					
+h80_horch_190	horch	lux	Horch 8 с V8 (Fiedler, 1933)	1933					
+h80_janecek_192	janecek	moto	Jawa 500 OHV («Rumpál»)	1929					
+h80_janecek_193	janecek	moto	Jawa 175 Villiers	1932					
+h80_janecek_194	janecek	people	Jawa 700 (по лицензии DKW Meisterklasse)	1933					
+h80_janecek_195	janecek	moto	Jawa 350 SV	1934					
+h80_janecek_196	janecek	moto	Jawa 250/350 Pérák (тип 11)	1946					
+h80_janecek_197	janecek	moto	Jawa-ČZ 250/350 Kývačka (353/354)	1954					
+h80_janecek_198	janecek	moped	Jawa 50 Pionýr	1955					
+h80_janecek_199	janecek	sport	Jawa 350 2xOHC (гоночная, 1960)	1960					
+h80_lamborghini_206	lamborghini	lux	Espada	1968					
+h80_lamborghini_208	lamborghini	sport	LM002	1986					
+h80_lamborghini_209	lamborghini	sport	Diablo	1990					
+h80_lanchester_210	lanchester	people	Lanchester Five (опытный, 1895)	1895					
+h80_lanchester_211	lanchester	people	Lanchester Ten (первая серийная модель)	1900					
+h80_lanchester_212	lanchester	middle	Lanchester 20 hp (вертикальный четырёхцилиндровый)	1904					
+h80_lanchester_213	lanchester	lux	Lanchester 38 hp	1910					
+h80_lanchester_215	lanchester	lux	Lanchester Thirty (Straight Eight)	1928					
+h80_laurin_216	laurin	moto	L&K Slavia Type A (мотоцикл)	1899					
+h80_laurin_217	laurin	moto	L&K Slavia Type B (мотоцикл)	1899					
+h80_laurin_218	laurin	moto	L&K CCCC (четырёхцилиндровый мотоцикл)	1904					
+h80_laurin_219	laurin	people	L&K Voiturette A	1905					
+h80_laurin_220	laurin	lux	L&K FF (8 цилиндров рядный)	1907					
+h80_laurin_221	laurin	middle	Škoda Octavia (1959)	1959					
+h80_laurin_222	laurin	people	Škoda 1000 MB	1964					
+h80_ledwinka_223	ledwinka	people	Nesselsdorf Präsident	1897					
+h80_ledwinka_225	ledwinka	people	Tatra 12	1926					
+h80_ledwinka_226	ledwinka	middle	Tatra 30 / Austro-Tatra	1926					
+h80_ledwinka_227	ledwinka	people	Tatra 57	1931					
+h80_ledwinka_228	ledwinka	lux	Tatra 77	1934					
+h80_ledwinka_229	ledwinka	middle	Tatra 97	1936					
+h80_ledwinka_231	ledwinka	middle	Tatra 600 Tatraplan	1948					
+h80_ledwinka_232	ledwinka	lux	Tatra 603 (1-я серия)	1956					
+h80_ledwinka_233	ledwinka	lux	Tatra T700	1996					
+h80_leland_234	leland	people	Cadillac Model A (одноцилиндровый, 1903)	1903					
+h80_leland_235	leland	lux	Cadillac Type 51 (первый серийный V8)	1914					
+h80_leland_236	leland	lux	Cadillac Type 57 (армейский седан)	1918					
+h80_leland_237	leland	lux	Lincoln Model L	1920					
+h80_leland_239	leland	middle	Lincoln-Zephyr	1935					
+h80_leland_240	leland	lux	Lincoln Zephyr Continental	1939					
+h80_maybach_241	maybach	people	Daimler Stahlradwagen (Daimler Motor-Quadricycle)	1889					
+h80_maybach_242	maybach	sport	Daimler Phönix (1900)	1899					
+h80_maybach_243	maybach	sport	Mercedes 35 PS	1900					
+h80_maybach_244	maybach	people	Mercedes 12/16 PS	1901					
+h80_maybach_245	maybach	lux	Maybach W3 (22/70 PS)	1921					
+h80_maybach_246	maybach	lux	Maybach W5	1927					
+h80_meller_248	meller	bus	Дукс электрический омнибус (на 10 человек)	1902					
+h80_merosi_251	merosi	middle	A.L.F.A. 24 HP	1910					
+h80_merosi_252	merosi	middle	A.L.F.A. 20-30 HP / 20-30 ES Sport	1914					
+h80_merosi_254	merosi	sport	Alfa Romeo 6C 1500	1927					
+h80_merosi_255	merosi	sport	Alfa Romeo 8C 2300	1931					
+h80_merosi_256	merosi	middle	Alfa Romeo Giulietta (750/101)	1954					
+h80_merosi_257	merosi	people	Alfa Romeo Alfasud	1971					
+h80_merosi_258	merosi	people	Alfa Romeo Arna	1983					
+h80_merosi_259	merosi	middle	Alfa Romeo 155	1992					
+h80_morris_260	morris	people	Morris Oxford «Bullnose»	1913					
+h80_morris_261	morris	people	Morris Cowley (Bullnose)	1915					
+h80_morris_262	morris	people	Morris Minor (1928)	1928					
+h80_morris_263	morris	people	Morris Eight	1934					
+h80_morris_264	morris	people	Morris Minor MM (Issigonis)	1948					
+h80_morris_265	morris	middle	Morris Oxford III (серия 1956)	1956					
+h80_nash_266	nash	middle	Nash Model 671	1917					
+h80_nash_269	nash	sport	Nash-Healey	1951					
+h80_nash_270	nash	mini	Nash Metropolitan	1953					
+h80_olds_273	olds	middle	Oldsmobile с Hydra-Matic (Series 60/70/90, модельный год 1940)	1939					
+h80_olds_274	olds	middle	Oldsmobile 88 (Rocket 88)	1949					
+h80_olds_275	olds	middle	Oldsmobile Cutlass	1961					
+h80_olds_276	olds	sport	Oldsmobile F-85 Jetfire	1962					
+h80_olds_277	olds	lux	Oldsmobile Toronado	1965					
+h80_opel_278	opel	people	Opel Patentmotorwagen System Lutzmann	1899					
+h80_opel_279	opel	people	Opel Motorwagen 9 PS (System Darracq)	1902					
+h80_opel_280	opel	people	Opel 4/8 PS «Doktorwagen»	1909					
+h80_opel_282	opel	truck	Opel Blitz	1930					
+h80_opel_283	opel	people	Opel 1,2 Liter («первый настоящий Volks-Wagen»)	1931					
+h80_packard_286	packard	people	Packard Model A	1899					
+h80_packard_287	packard	middle	Packard Model F (Old Pacific)	1903					
+h80_packard_288	packard	lux	Packard Model K (Thirty)	1903					
+h80_packard_289	packard	lux	Packard Twin Six (1-25/1-35)	1915					
+h80_packard_290	packard	lux	Packard Single Eight / Eight	1924					
+h80_packard_291	packard	middle	Packard Clipper (1941)	1941					
+h80_packard_292	packard	lux	Packard Caribbean	1953					
+h80_peugeot_293	peugeot	people	Peugeot Type 2 (квадрицикл с мотором Daimler)	1890					
+h80_peugeot_294	peugeot	people	Peugeot Type 3	1891					
+h80_peugeot_295	peugeot	people	Peugeot 201	1929					
+h80_peugeot_297	peugeot	middle	Peugeot 404	1960					
+h80_peugeot_298	peugeot	middle	Peugeot 504	1968					
+h80_r_chevrolet_302	r_chevrolet	people	Chevrolet Superior	1923					
+h80_r_chevrolet_304	r_chevrolet	sport	Chevrolet Corvette (1953)	1953					
+h80_r_lancia_305	r_lancia	lux	Lancia Alfa (12 HP / tipo 51)	1908					
+h80_r_lancia_307	r_lancia	lux	Lancia Beta / Gamma	1909					
+h80_r_lancia_309	r_lancia	middle	Lancia Aprilia	1936					
+h80_r_lancia_310	r_lancia	sport	Lancia Aurelia	1950					
+h80_r_maserati_311	r_maserati	sport	Maserati Tipo 26	1926					
+h80_r_maserati_312	r_maserati	sport	Maserati 8CTF (Boyle Special)	1938					
+h80_r_maserati_313	r_maserati	sport	Maserati A6 1500	1947					
+h80_r_maserati_314	r_maserati	sport	Maserati 3500 GT	1957					
+h80_rao_319	rao	middle	Dongfeng CA71	1958					
+h80_rao_321	rao	lux	Hongqi CA770	1965					
+h80_rao_322	rao	truck	Jiefang CA141	1986					
+h80_renault_325	renault	people	Dauphine	1956					
+h80_renault_326	renault	van	Estafette	1959					
+h80_renault_327	renault	people	Renault 4	1961					
+h80_renault_328	renault	people	Renault 8	1962					
+h80_renault_331	renault	van	Espace	1984					
+h80_renault_332	renault	people	Twingo	1992					
+h80_rolls_334	rolls	middle	Rolls-Royce 20 hp	1922					
+h80_rolls_336	rolls	lux	Rolls-Royce Phantom III	1936					
+h80_ryabush_338	ryabush	truck	Fiat 15 Ter, сборка АМО (из итальянских комплектов)	1917					
+h80_ryabush_340	ryabush	truck	АМО-2 / АМО-3	1931					
+h80_tata_351	tata	truck	Tata 1210 (S 1210)	1964					
+h80_tata_352	tata	truck	Tata 407 (LCV)	1986					
+h80_tata_353	tata	middle	Tata Sierra	1991					
+h80_tata_354	tata	middle	Tata Estate	1992					
+h80_tata_355	tata	middle	Tata Sumo	1994					
+h80_tata_356	tata	middle	Tata Safari	1998					
+h80_tata_357	tata	middle	Tata Indica	1998					
+h80_toyoda_358	toyoda	people	Toyoda Model AA	1936					
+h80_toyoda_360	toyoda	people	Toyopet Corona (T10)	1957					
+h80_toyoda_361	toyoda	sport	Toyota 2000GT (MF10)	1965					
+h80_toyoda_362	toyoda	sport	Toyota Sports 800 (UP15)	1965					
+h80_toyoda_364	toyoda	sport	Toyota 1600GT (RT55)	1967					
+h80_volvo_368	volvo	people	Volvo ÖV4 (Jakob)	1927					
+h80_volvo_369	volvo	people	Volvo PV444	1947					
+h80_volvo_370	volvo	middle	Volvo Amazon (120/121/122S)	1956					
+h80_volvo_371	volvo	people	Volvo PV544	1958					
+h80_volvo_372	volvo	sport	Volvo P1800	1961					
+h80_volvo_374	volvo	middle	Volvo 240/260	1974					
+h80_volvo_375	volvo	middle	Volvo 850	1991					
+h80_wanderer_376	wanderer	moto	Wanderer Motorrad (первое, 1902)	1902					
+h80_wanderer_377	wanderer	people	Wanderer W1 5/12 PS «Puppchen»	1911					
+h80_wanderer_378	wanderer	people	Wanderer W10 (6/30 PS)	1926					
+h80_wanderer_379	wanderer	middle	Wanderer W11	1928					
+h80_wanderer_380	wanderer	sport	Wanderer W25 K (Kompressor)	1936					
+h80_wanderer_381	wanderer	people	Wanderer W24	1937					
+h80_wanderer_382	wanderer	middle	Wanderer W23 / W26 (6-цил. 2651 см3)	1937					

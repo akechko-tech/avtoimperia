@@ -318,6 +318,22 @@ void main(){
   vec3 col;
   if(m.w<-.5&&m.w>-1.5){float nl=dot(N,u_sun),dif=max((nl+.55)/1.55,0.)*.9+pow(max(dot(-V,u_sun),0.),3.)*.35;col=alb*(u_sunC*dif*sh+mix(u_gndC,u_skyC,N.y*.5+.5));}
   else col=shade(alb,N,V,rough,metal,spec,envK,sh,ao);
+#ifdef CAR
+  // 0.81 · 3D: лак поверх краски — второе, гладкое отражение неба и софтбоксов студии (Френель), как у настоящей машины
+#ifdef STUDIO
+  {int mi=int(v_col.a*255.+.5);if(mi!=3&&mi!=17&&mi!=15)col*=mix(.55,1.,smoothstep(.04,.55,v_op.y));}
+#endif
+  if(int(v_col.a*255.+.5)==1){float nvc=max(dot(N,V),0.),Fc=.04+.96*pow(1.-nvc,5.);vec3 Hc=normalize(u_sun+V);
+#ifdef STUDIO
+    float kc=1.;
+#else
+    float kc=.6;
+#endif
+    col+=(envCol(reflect(-V,N),.04)*Fc*.9+u_sunC*pow(max(dot(N,Hc),0.),600.)*2.5*sh)*kc;}
+  // 0.81 · 3D: стекло машины прозрачное — сквозь него видно салон и водителя; на просвет — лёгкий тон, по краям — отражение неба (Френель) и блик солнца
+  if(int(v_col.a*255.+.5)==3){vec3 Ng=dot(N,V)<0.?-N:N;float nv=max(dot(Ng,V),0.),F=.04+.96*pow(1.-nv,5.);vec3 Hh=normalize(u_sun+V);float hs=pow(max(dot(Ng,Hh),0.),300.)*sh;
+    vec3 rc=envCol(reflect(-V,Ng),.03);bool fr=dot(v_on,v_op-vec3(0.,.75,0.))>0.;alpha=clamp((fr?.42:.12)+F*(fr?.6:.35)+hs*.6,0.,1.);col=(alb*mix(u_gndC,u_skyC,.6)*.5*(1.-F)+rc*F*(fr?1.:.5)+u_sunC*hs*4.)/max(alpha,.2);}
+#endif
   // тоннель: под сводом нет ни солнца, ни неба — только фары и редкие лампы
   if(v_lamp>9.5)col*=1.-min(1.,(v_lamp-10.)/100.)*.95;
   col*=1.-u_dark*.93;

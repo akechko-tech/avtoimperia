@@ -1,0 +1,103 @@
+id	found	url	site	license	author	title_on_site	year_or_generation	format	tris	quality	interior	logo	ripped_suspect	note
+ford_t	yes	https://sketchfab.com/3d-models/ford-model-t-v2-downloadable-028ff3c03a284216801eb05623c5b2a3	Sketchfab	CC BY 4.0	Libau Media	Ford Model T v2 Downloadable	Model T 1910-е/20-е (туринг, год не указан)	gltf	42900	hd	unknown	unknown	no	Лучший по соотношению вес/качество; низкополигональный стиль под игры. Запас: Model T Downloadable (30k, 8cb1c12...). Брасс-эра 1908 vs поздняя Т не уточнена.
+ford_tt	no										unknown	unknown	no	Не найдена. Libau Media Model TT Caravan (60k, CC BY, bea9202...) - автодом на базе Model T 1914, не грузовик TT.
+ford_a	yes	https://sketchfab.com/3d-models/ford-model-a-downloadable-a47c505c928c4706b32231ac4c8f802a	Sketchfab	CC BY 4.0	Libau Media	Ford Model A downloadable	Model A 1928-1932	gltf	38300	hd	unknown	unknown	no	Седан Model A 1927-31, автор делал базу для игры. Запас: 1927 Ford Model A, ZapupaNekra, 143.7k, CC BY.
+olds_cd	yes	https://sketchfab.com/3d-models/oldsmobile-curved-dash-1901-for-3d-printing-0691055b2aa9432e8857e7db6398fd10	Sketchfab	CC BY 4.0	fishermans garage	Oldsmobile Curved Dash 1901 for 3D-printing	Curved Dash 1901	stl/gltf	13100	mid	no	no	no	Конвертировано из SketchUp-файла неизвестного автора (происхождение модели не чисто, автор исходника не указан); водонепроницаемая печатная геометрия, без интерьера; тег NoAI.
+olds_ltd	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+benz_velo	no	https://sketchfab.com/3d-models/erster-dreirad-motorwagen-von-carl-benz-47df0cb894a34d33a09361f3cb182070	Sketchfab	CC BY-SA 4.0	Deutsches Museum Digital	Erster Dreirad-Motorwagen von Carl Benz	Patent-Motorwagen 1886		218800		unknown	unknown	no	Не найдена. Deutsches Museum: Patent-Motorwagen 1886 (CC BY-SA, 218k) - другая машина; 3dmodels.org Benz Velo - платная.
+benz_blitzen	no										unknown	unknown	no	Не найдена.
+daimler_lkw	no										unknown	unknown	no	Не найдена; Daimler Marienfeld (WW1 lorry, 13.6k) без лицензии и другая машина.
+mercedes35	no										unknown	unknown	no	Не найдена.
+zeppelin	no	https://sketchfab.com/3d-models/maybach-ds8-zeppelin-72016c413f234c3481130855e815c63b	Sketchfab	CC BY-NC 4.0	Arion Digital	Maybach DS8 Zeppelin	DS8 1930-е		181000		unknown	unknown	no	Maybach DS8 Zeppelin (Arion Digital, 181k) - CC BY-NC; 1933 Zeppelin (Daulari) - CC BY-NC-SA; отброшены.
+renault_a	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+renault_ag	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+renault_40cv	no	https://sketchfab.com/3d-models/renault-40ch-1926-6c191af8f71b4e38b0bf337ac66797ed	Sketchfab	CC BY 4.0	perceval-66	Renault_40ch_1926	NM 1926 рекорд		727500		unknown	unknown	no	Найден только 40ch 1926 (Type NM, рекордный моноплан; perceval-66, 727k, CC BY) - не серийная машина.
+peugeot_bebe	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+peugeot_l76	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+peugeot_201	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+lanch_10	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+lanch_40	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+bug_13	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+bug_35	no	https://sketchfab.com/3d-models/bugatti-type-35-41ea6e187b564dd4b73d9d500e38a436	Sketchfab	CC BY 4.0	Nieve5677	Bugatti Type 35	Type 35		2300000		unknown	unknown	yes	Nieve5677 (2.3M, CC BY, без описания) - массовые заливки с 2025, подозрение на rip из игры; low-poly dailidgleb - Free Standard (не CC); Phobos - лицензия не указана.
+bug_41	no	https://sketchfab.com/3d-models/bugatti-type-41-napoleon-791d70356a2048a18fcce9d3b6134120	Sketchfab	CC BY 4.0	Nieve5677	Bugatti Type 41 Napoleon	Type 41		534000		unknown	unknown	yes	Nieve5677 Napoleon (534k, CC BY) - серия подозрительных заливок; r34maxpro "Type 41 (VG)" (10.4k) - вероятно игровой ассет.
+alfa_p2	no										unknown	unknown	no	Не найдена: John_Constantine 1924 P2 (73.7k) без лицензии и без скачивания.
+alfa_6c	yes	https://sketchfab.com/3d-models/alfa-romeo-6c-1750-ca5ff89adae849b29d15e58788af5e7a	Sketchfab	CC BY 4.0	Alexey (alexlexs)	ALFA-ROMEO-6c-1750	6C 1750 (1929)	gltf	1100000	hd	unknown	unknown	no	1.1M tris, нужна децимация; есть ссылка на blend-файл. Кузов (спорт-версия) не уточнён.
+fiat_zero	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+fiat_18bl	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+fiat_501	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+fiat_805	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+dur_10	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+dur_490	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+rr_ghost	no										unknown	unknown	no	Не найдена: KrStolorz 1913 Silver Ghost (52.9k) - NoAI, лицензия/скачивание не показаны.
+rr_phantom	yes	https://sketchfab.com/3d-models/rolls-royce-phantom-3f14b8ce7b394b438e37cd398e0ad6bb	Sketchfab	CC BY 4.0	steflinga	rolls royce phantom	Phantom I	gltf	230100	hd	unknown	unknown	no	Phantom I, Blender, любительская. Запас: 1925 Phantom I Jonckheere Coupe (Antonio Sagistiano, 78.8k, CC BY, но кузов 1935 Jonckheere).
+frese_yak	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+amo_f15	yes	https://sketchfab.com/3d-models/amo-f-15-7f3ae6cda3184015a966be7decfede8b	Sketchfab	CC BY 4.0	Gagarin (yurigagarin60)	AMO-F-15	АМО Ф-15, 1924-31	gltf	73600	hd	unknown	unknown	no	Запас: AMO F 15 (KotFilm X-Materials, 22.5k, CC BY, 677cd9b...); CGTrader z-lengyel (74k, free for commercial use, obj/3ds).
+lancia_alfa	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+lancia_theta	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+lancia_lambda	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+lancia_dilambda	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+chev_six	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+chev_490	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+chev_six29	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+rick_six	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+rick_eight	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+mas_v4	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_laub	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_horch8	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_typea	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_d8	no										unknown	unknown	no	Не найдена: Delage D8 Grand Sport (k1r1ll3r) без лицензии; D8.120 (Daulari) - NC-ND.
+c_seven	no	https://sketchfab.com/3d-models/austin-7-ulster-31fee9e857de485ba8277af333a96ad1	Sketchfab	CC BY 4.0	pmm	Austin 7 Ulster	Ulster ~1930		60700		unknown	unknown	no	Austin 7 Ulster (pmm, 60.7k, CC BY, 31fee9e...) - спортивный вариант 1930, не базовый 7 1922; отброшено как не то поколение/версия.
+c_3litre	no										unknown	unknown	no	Не найдена; Bentley 4.5 Litre Le Mans (Kryox, 3.5M) - другая модель; Geoffrey Marchal - NC-SA.
+c_490	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_bearcat	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_lambda	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_rl	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_rb24	no										unknown	unknown	no	Russo-Balt C24/40 (cr_monroe, 9.7k) - без лицензии/продаётся; K12/20 (3DOverstock) - магазин.
+c_nami1	no	https://sketchfab.com/3d-models/the-first-soviet-designed-car-nami-1-1925-506ee7e5915d4237bb452d4f13849645	Sketchfab		Poototus	The first soviet-designed car NAMI-1 (1925)			59400		unknown	unknown	no	NAMI-1 (Poototus, 59.4k) - лицензия не указана, скачивания нет.
+pk_120	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+pk_clipper	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+cad_v16	yes	https://sketchfab.com/3d-models/1930-cadillac-v-16-roadster-5eee6450ffb145438b3cf548d0795dc0	Sketchfab	CC BY 4.0 (условия автора: указать авторство, не перепродавать)	Kryox Shade	1930 Cadillac V-16 Roadster	V-16 1930	gltf	2200000	hd	unknown	unknown	no	Хайполи 2.2M, нужна ретопология; автор массово заливает 2-3M моделей классики, заявляет Blender - стоит выборочно проверить.
+cad_dv	no	https://sketchfab.com/3d-models/1949-cadillac-series-62-9a480a4c86ab435188897915759e8aab	Sketchfab	CC BY 4.0	Free Vehicle Archive	1949 - Cadillac Series 62	Series 62 1949		62800		unknown	unknown	yes	Free Vehicle Archive 1949 Series 62 (62.8k, CC BY) - раздаёт модели через Patreon, подозрение на rip; Luis Adrian 1949 Coupe de Ville - лицензия не указана.
+dg_30	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+dg_pw	no	https://sketchfab.com/3d-models/dodge-power-wagon-70a57ec5c83346b5aed9352ff687786a	Sketchfab	CC BY 4.0	Nieve5677	Dodge Power Wagon	Power Wagon		1400000		unknown	unknown	yes	Nieve5677 Power Wagon (1.4M, CC BY) - подозрение на rip; остальные - NoAI без лицензии/платные.
+ns_600	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+ns_rambler	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+ch_six	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+ch_airflow	yes	https://sketchfab.com/3d-models/chrysler-airflow-inspired-1930s-sedan-570e5f9d0c9749f8833685c7d7cfc881	Sketchfab	CC BY 4.0	Libau Media	Chrysler Airflow inspired 1930s Sedan	Airflow-вдохновлённый седан 1930-х	gltf	51100	hd	unknown	no	no	Внимание: "inspired", не точная копия Airflow 1934; автор указывает, что делал для своей игры, эмблем вероятно нет.
+op_laub	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+op_olympia	no										unknown	unknown	no	Opel Olympia Israel (Yated) - CC BY-NC-SA; другая машина.
+hr_8	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+hr_853	no										unknown	unknown	no	Не найдена: ROH3D - платная; Kostya99 Horch 853a - лицензия не проверена.
+au_seven	no	https://sketchfab.com/3d-models/austin-7-ulster-31fee9e857de485ba8277af333a96ad1	Sketchfab	CC BY 4.0	pmm	Austin 7 Ulster	Ulster ~1930		60700		unknown	unknown	no	Austin 7 Ulster (pmm, 60.7k, CC BY, 31fee9e...) - спортивный вариант 1930, не базовый 7 1922; отброшено как не то поколение/версия.
+au_a40	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+al_rl	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+al_158	no										unknown	unknown	no	Не найдена (только платные).
+ci_a	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+ci_ta	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+ci_2cv	yes	https://sketchfab.com/3d-models/2cv-d2e060f0a7c44e8396828a5e01630ff4	Sketchfab	CC BY 4.0	Parasar2022	2CV	2CV конца 50-х - начала 60-х	gltf	3800000	hd	unknown	unknown	no	Сверхтяжёлая (3.8M), нужна ретопология. Запас: 2CV Charleston 1986 (MaximePages, 164k, CC BY, но поздняя версия). Fusion3D 2CV - CC BY-NC, не подходит.
+ci_ds	yes	https://sketchfab.com/3d-models/citroen-ds-19-0f18d5dc34324abc9c1386cc30e961d7	Sketchfab	CC BY 4.0	Jitske Bauwens	Citroën DS 19	DS 19 (1955-)	gltf	515300	hd	unknown	unknown	no	Хайполи, нужна децимация; именно первое поколение DS 19.
+sv_diesel	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+vo_ov4	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+vo_444	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+ta_11	no										unknown	unknown	no	Tatra 11 (AlaPasta, 21.9k) - NoAI, лицензия не указана, скачивания нет.
+ta_87	no										unknown	unknown	no	Только STL для печати (Printables), лицензия не проверена.
+dt_datsun	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+ty_aa	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+ty_crown	no	https://sketchfab.com/3d-models/toyota-crown-mk1rsd-deluxe-3a72f8b48ba54602a16bd7c8e28bf1a7	Sketchfab	CC BY 4.0	Nieve5677	Toyota Crown (Mk1)(RSD) Deluxe	Crown Mk1		1000000		unknown	unknown	yes	Nieve5677 Crown Mk1 (1M, CC BY) - подозрение на rip.
+ford_v8	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+renault_4cv	yes	https://sketchfab.com/3d-models/renault-4cv-df7ee5b8ac5f43e2a3c2c85a16762e22	Sketchfab	CC BY 4.0	johan_62550	Renault_4cv	4CV 1946-61	gltf	397000	hd	unknown	unknown	no	Очень тяжёлая (печатная) сетка, нужна децимация. Другой вариант helijah (95k) под Sketchfab Free Standard - не CC, отброшен.
+peugeot_203	yes	https://sketchfab.com/3d-models/peugeot-203-d4bc6ea4afc64680852f6577a0d46863	Sketchfab	CC BY 4.0	Configcars (maxipub)	peugeot 203	203 (1948-60)	gltf	848300	hd	unknown	unknown	no	Очень тяжёлая сетка (848k), нужна децимация; теги 203/403/404 - уточнить, что это именно 203.
+fiat_topolino	yes	https://sketchfab.com/3d-models/1938-fiat-simca-5-topolino-ffca68deb2c74beda5ef5f729949c5cb	Sketchfab	CC BY 4.0 (условия автора: указать авторство)	Kryox Shade	1938 Fiat Simca 5 Topolino	Topolino/Simca 5, 1938	gltf	3000000	hd	unknown	unknown	no	3M tris, нужна ретопология. Simca 5 - французская лицензионная версия Fiat 500 Topolino, внешне почти идентична. Модель Nieve5677 (685k) подозрение на rip.
+fiat_600	no	https://sketchfab.com/3d-models/fiat-600-d-1960-c388a49e5a7d4637930122bccf90570c	Sketchfab	CC BY 4.0	Nieve5677	Fiat 600 D 1960	600 D 1960		916200		unknown	unknown	yes	Nieve5677 600 D 1960 (916k, CC BY) - подозрение на rip.
+bug_57	no	https://sketchfab.com/3d-models/bugatti-type-57-atlantic-1936-9b13130e07a044fca9a994b7b0e9fb1c	Sketchfab	CC BY 4.0	Nieve5677	Bugatti Type 57 Atlantic 1936	Type 57 Atlantic 1936		861400		unknown	unknown	yes	Nieve5677 Atlantic (861k) и идентичная копия MattDoesBlender (те же 458.3k вершин) - вероятно rip из игры; Daulari - NC-ND.
+benz_300sl	yes	https://sketchfab.com/3d-models/mercedes-benz-300-sl-gullwing-505241c829c540a4921533000736904e	Sketchfab	CC BY 4.0	Lexyc16	Mercedes-Benz 300 SL Gullwing	W198 купе 1954-57	gltf	96200	hd	unknown	unknown	no	22k скачиваний, 96k tris, тег NoAI. Запасы: pixeldad (6.2k, low-poly CC BY), Denis V (111k, CC BY). OUTPISTON - NC, отброшен.
+c_pv	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_dat	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+c_pop	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+fd_mustang	yes	https://sketchfab.com/3d-models/1965-ford-mustang-convertible-05f2a294087541ab82f681136d134344	Sketchfab	CC BY 4.0	Kristian LaGrange	1965 Ford Mustang Convertible	Mustang 1965 кабриолет (1-е поколение)	gltf	111800	hd	unknown	unknown	no	Maya+Substance, staff pick. Запас: 1965 Ford Mustang (David_Holiday, 54k, CC BY, купе). Pooya_dh - CC BY-NC, отброшен.
+fd_gt40	yes	https://sketchfab.com/3d-models/ford-gt40-mk-ii-0be4262997c24714b377ea7144d251e4	Sketchfab	CC BY 4.0	JEROLDINA	Ford GT40 MK II	GT40 Mk II 1966	gltf	3200000	hd	unknown	unknown	no	Хайполи 3.2M. Запас низкополи: Ford GT40 Mk II nr1 (Julian, 6.9k, CC BY, ae37855...). Mk II - гоночная версия, дорожный GT40 Mk I не найден. Randomness - Ford GT 2018, не подходит.
+fd_fiesta	yes	https://sketchfab.com/3d-models/1976-ford-fiesta-mk1-08f1f2b0c40e46628fde4cf4a34ccb4d	Sketchfab	CC BY 4.0	ImperialBlue3D	1976 Ford Fiesta Mk1	Fiesta Mk1 1976	gltf	6500	mid	yes	unknown	no	Low-poly в стиле PS1/PS2, есть двигатель и салон; описание: станет бесплатной после 3 лайков - перед использованием проверить доступность скачивания.
+fd_taurus	no										unknown	unknown	no	Не найдена: Nieve5677 - Mk2 1992 (подозрение на rip); rush_freak 1989-91 фотоскан - NoAI, лицензия не показана; rsc.jes 1994 - Free Standard.
+fd_explorer	no	https://sketchfab.com/3d-models/ford-explorer-1990-7c800b71121c4434a790f723353f0fe3	Sketchfab	CC BY 4.0	Nieve5677	Ford Explorer 1990	Explorer 1990		1200000		unknown	unknown	yes	Nieve5677 Explorer 1990 (1.2M) - подозрение на rip; ActsOfDoge 1990 (7k) - Free Standard и тег saints-row-2 (игровой ассет).
+fd_focus	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).
+gm_stingray	no										unknown	unknown	no	Ничего подходящего не найдено в выдаче (поиск Sketchfab/Printables/Commons; 1-2 запроса).

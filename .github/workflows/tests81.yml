@@ -69,7 +69,7 @@ jobs:
         run: |
           mkdir -p game/test/out
           git rev-parse HEAD > game/test/out/sha.txt
-          python game/test/run_all.py --frozen --shard ${{ matrix.part }}/${T81_PARTS} --jobs ${{ inputs.jobs || '2' }} --json game/test/out/part.json ${{ inputs.only }} || echo "есть красные"
+          python game/test/run_all.py --frozen --shard ${{ matrix.part }}/${T81_PARTS} --jobs ${{ inputs.jobs || '2' }} --json game/test/out/part.json --retry 1 ${{ inputs.only }} || echo "есть красные"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -44,9 +44,9 @@ CK(!loBad.length,'простая детализация: строится '+lo+'
 // 7. легенды по паспорту (8.46, п. 5 и 7): размеры модели — по паспорту; легенды одного кузова различаются; снимок своего поколения ±2
 {let n=0,fit=0,same=[];const boxes={};const ids=Object.keys(LEGEND_LOOK80).filter(id=>LEGEND_LOOK80[id].len&&LEGEND_BY[id]);
   ids.forEach(id=>{const L=LEGEND_BY[id],P=LEGEND_LOOK80[id];const md=Object.assign({},L.d,{legend:id,paint:'#335'});let sp=null;try{sp=modelSpec(md,0,L.y,{});}catch(e){return;}
-    if(!sp.lg||sp.style==='moto')return;n++;const M=mk(sp),d=box(M);boxes[id]=[L.d.b,d];if(Math.abs(d.l*1000/P.len-1)<0.1&&(!P.hgt||Math.abs(d.h*1000/P.hgt-1)<0.12))fit++;});
+    if(!sp.lg||sp.style==='moto')return;n++;const M=mk(sp),d=box(M);boxes[id]=[L.d.b,d,M.b81||''];/* 0.81 · 3D: разный вид облика (b81) — разные модели, даже при близких габаритах */if(Math.abs(d.l*1000/P.len-1)<0.1&&(!P.hgt||Math.abs(d.h*1000/P.hgt-1)<0.12))fit++;});
   CK(n>=60&&fit>=n*0.85,'легенды с паспортом: длина и высота модели — по паспорту у '+fit+' из '+n);
-  const ks=Object.keys(boxes);for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const a=boxes[ks[i]],b=boxes[ks[j]];if(a[0]!==b[0])continue;const P=LEGEND_LOOK80[ks[i]],Q=LEGEND_LOOK80[ks[j]];
+  const ks=Object.keys(boxes);for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const a=boxes[ks[i]],b=boxes[ks[j]];if(a[0]!==b[0]||a[2]!==b[2])continue;const P=LEGEND_LOOK80[ks[i]],Q=LEGEND_LOOK80[ks[j]];
     if(P.len===Q.len&&P.hgt===Q.hgt)continue;   // одна и та же машина у двух героев
     if(Math.abs(a[1].l/b[1].l-1)<0.02&&Math.abs(a[1].h/b[1].h-1)<0.02&&Math.abs(a[1].w/b[1].w-1)<0.02)same.push(ks[i]+'='+ks[j]);}
   CK(!same.length,'легенды одного кузова не совпадают по облику: '+(same.slice(0,5).join(', ')||'совпадений нет'));

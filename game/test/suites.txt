@@ -50,6 +50,7 @@ rkb80.js t=400
 lap80.js t=300
 tracks81.js t=300
 look80.js t=300
+look81.js t=300
 sky80.js t=600
 v77.js
 v76.js
@@ -188,3 +189,4 @@ brook81.js t=300
 rally81.js t=300
 dakar81.js t=200
 indycar81.js t=200
+motolive81.js t=180
