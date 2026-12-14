@@ -44,11 +44,11 @@ with sync_playwright() as p:
     mid = pg.evaluate("()=>{const m=G.models.find(x=>x.status==='prod');const c=document.getElementById('mdc'+m.id);c.querySelectorAll('details,.fold').forEach(f=>{if(f.tagName==='DETAILS')f.open=true;});return m.id;}")
     n = pg.evaluate("id=>document.querySelectorAll('#mdc'+id+' [data-act=swap83]').length", mid)
     pg.evaluate("id=>document.querySelector('#mdc'+id+' button[data-act=fold]').click()", mid); pg.wait_for_timeout(300)
-    for word in ('Подробнее', 'Устройство'):
+    for word in ('Компоненты', 'Подробнее', 'Устройство'):
         if n: break
         pg.evaluate("([id,w])=>{const b=[...document.querySelectorAll('#mdc'+id+' button')].find(x=>x.textContent.trim().startsWith(w));if(b)b.click();}", [mid, word]); pg.wait_for_timeout(300)
         n = pg.evaluate("id=>document.querySelectorAll('#mdc'+id+' [data-act=swap83]').length", mid)
-    CK(n == 5, '8.3: в «Устройстве» — «Заменить» у пяти узлов (кузов — новой моделью): %d' % n)
+    CK(n == 5, '8.3, 81.1-У: в «Компонентах» — «Изменить» у пяти узлов (кузов — новой моделью): %d' % n)
     pg.evaluate("id=>document.querySelector('#mdc'+id+' [data-act=swap83][data-k=e]').click()", mid); pg.wait_for_timeout(300)
     sh = pg.evaluate("()=>sheet.hidden?'':sb.innerText")
     CK('недел' in sh and 'Поставить' in sh, 'лист замены мотора: простой, потеря выпуска, «Поставить»')
@@ -68,7 +68,7 @@ with sync_playwright() as p:
     pg.click('#sec-mkw80 [data-c=%s]' % ab); pg.wait_for_timeout(400)
     vis = pg.evaluate(VIS); CK('fc-cprice80' in vis and 'sec-mkw80' not in vis and 'fc-dealers' in vis, 'страна %s: наверху цена страны, ниже её сеть' % ab)
     CK(pg.evaluate("()=>document.querySelectorAll('#fc-dealers .pmk-row').length") == 0, 'наценка — только в карточке цены, не дважды')
-    order = pg.evaluate("()=>[...document.getElementById('view').children].filter(e=>!e.hidden).map(e=>e.id)")
+    order = pg.evaluate("()=>[...document.getElementById('view').children].filter(e=>!e.hidden&&!e.classList.contains('f81-all')&&!e.classList.contains('cr81-top')).map(e=>e.id)")   # 0.81: строки «Свернуть всё» и долга — служебные
     CK(order[1] == 'fc-cprice80' or order[0] == 'fc-cprice80', 'карточка цены — первой под полосой: ' + ','.join(order[:3]))
     pg.click('#fc-cprice80 [data-k=profit]'); pg.wait_for_timeout(500)
     pg.screenshot(path=out + 'market_country.png', full_page=True)
@@ -104,7 +104,7 @@ with sync_playwright() as p:
     # ---------- 8.10: «Финансы» — шестая вкладка ----------
     load(pg, 'ford-1957-06')
     tabs = pg.evaluate("()=>[...document.querySelectorAll('.tabs .tab')].filter(b=>!b.hidden).map(b=>b.dataset.t).join(',')")
-    CK(tabs == 'plant,fin,models,market,race,log', '8.10: шесть вкладок, «Финансы» — после «Завода»: ' + tabs)
+    CK(tabs == 'plant,models,fin,market,race,log', '8.10, 81.8: шесть вкладок — Завод · Модели · Финансы · Рынок · Гонки · Империя: ' + tabs)
     pg.click('.tab[data-t=fin]'); pg.wait_for_timeout(400)
     vis = pg.evaluate(VIS)
     CK(all(x in vis for x in ('fc-finhead80', 'fc-finpl80', 'fc-finsrc80', 'fc-finown80', 'fc-fininv80')), 'вкладка «Финансы»: касса, доходы и расходы, где взять деньги, совладельцы, вложения')

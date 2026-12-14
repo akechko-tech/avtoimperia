@@ -1,0 +1,789 @@
+ключ	год	гонка	тип	место	круг_км	карта
+ardennes-1902	1902	Арденнский круг	circuit	Circuit de Bastogne	85.4	bastogne
+ardennes-1903	1903	Арденнский круг	circuit	Circuit de Bastogne	85.4	bastogne
+gb1903-1903	1903	Кубок Гордона Беннетта: Ирландия	circuit	Athy Circuit (закрытые дороги в Ленстере)		gb1903
+gb1904-1904	1904	Кубок Гордона Беннетта: Таунус	circuit	Homburg Circuit (Taunus)	128	saalburg
+ardennes-1904	1904	Арденнский круг	circuit	Circuit de Bastogne		bastogne
+vanderbilt-1904	1904	Кубок Вандербильта	circuit	дороги общего пользования округа Нассо	48.7	jericho
+gb1905-1905	1905	Кубок Гордона Беннетта: Овернь	circuit	Circuit d'Auvergne	137.354	auvergne
+ardennes-1905	1905	Арденнский круг	circuit	Circuit de Bastogne	118.251	bastogne
+tt-1905	1905	Турист Трофи	circuit	Highroads Course (Highlands)	83.89	iom
+vanderbilt-1905	1905	Кубок Вандербильта	circuit	дороги общего пользования округа Нассо		jericho
+gpacf-1906	1906	Гран-при Франции	circuit	Circuit de la Sarthe (треугольник у Ле-Мана; старт у деревн…	103.18	gpacf
+ardennes-1906	1906	Арденнский круг	circuit	Circuit de Bastogne	86.1	bastogne
+tt-1906	1906	Турист Трофи	circuit	'Short' Highlands Course		iom
+vanderbilt-1906	1906	Кубок Вандербильта	circuit	дороги общего пользования на Лонг-Айленде	47.8	jericho
+tt-1907	1907	Турист Трофи	circuit	'Short' Highlands Course		iom
+kaiser-1907	1907	Кайзерпрайс	circuit	Taunus (Oberursel — Weilburg и обратно; та же трасса, что у…	117	saalburg
+gpacf-1907	1907	Гран-при Франции	circuit	Circuit de Dieppe (треугольник)	76.989	dieppe
+brooklands-1907	1907	Бруклендс	oval	Brooklands	4.453	brooklands
+ardennes-1907	1907	Арденнский круг	circuit	Circuit de Bastogne		bastogne
+x24910-1907	1907	Кубок Флорио	circuit	Circuito di Brescia (Brescia — Cremona — Mantova — Brescia)	60	montichiari
+x69903-1907	1907	Кубок скорости (Coppa della Velocità)	circuit	Brescia	60	montichiari
+gpacf-1908	1908	Гран-при Франции	circuit	Circuit de Dieppe	76.989	dieppe
+brooklands-1908	1908	Бруклендс	oval	Brooklands	4.453	brooklands
+x24910-1908	1908	Кубок Флорио	circuit	Circuito di Bologna (Bologna — Castelfranco Emilia — Sant'A…	52	bologna
+vanderbilt-1908	1908	Кубок Вандербильта	circuit	Long Island Motor Parkway (частично) и дороги округа Нассо	26	jericho
+savannah-1908	1908	Большой приз Америки (Саванна)	circuit	дороги общего пользования под Саванной	40.434	savannah
+brooklands-1909	1909	Бруклендс	oval	Brooklands	4.453	brooklands
+vanderbilt-1909	1909	Кубок Вандербильта	circuit	Long Island Motor Parkway	20.342	jericho
+brooklands-1910	1910	Бруклендс	oval	Brooklands	4.453	brooklands
+vanderbilt-1910	1910	Кубок Вандербильта	circuit	Long Island Motor Parkway	20.342	jericho
+x30184-1910	1910	Американский Гран-при	circuit	дороги общего пользования под Саванной	27.8	savannah
+indy-1911	1911	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+brooklands-1911	1911	Бруклендс	oval	Brooklands	4.453	brooklands
+x38020-1911	1911	Гран-при Франции (Автоклуб Сарты)	circuit	Circuit du Mans	54.6	sarthe
+vanderbilt-1911	1911	Кубок Вандербильта	circuit	Savannah-Effingham Raceway (дороги общего пользования)	27.52	jericho
+x30184-1911	1911	Американский Гран-при	circuit	Savannah-Effingham Raceway (дороги общего пользования)	27.52	savannah
+indy-1912	1912	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+dieppe-1912	1912	Гран-при Франции: Дьепп	circuit	Circuit de Dieppe	76.989	dieppe
+brooklands-1912	1912	Бруклендс	oval	Brooklands	4.453	brooklands
+x13597-1912	1912	Кубок Сарты	circuit	Le Mans		sarthe
+x30184-1912	1912	Американский Гран-при	circuit	Wauwatosa Road Race Course	12.68	milwaukee
+indy-1913	1913	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+x87929-1913	1913	Гран-при Испании	circuit	Guadarrama (дорожный круг у Мадрида, на дороге в Вальядолид)	103	guadarrama
+gpacf-1913	1913	Гран-при Франции	circuit	Amiens (дороги общего пользования)	31.62	amiens
+brooklands-1913	1913	Бруклендс	oval	Brooklands	4.453	brooklands
+x38020-1913	1913	Гран-при Франции (Автоклуб Сарты)	circuit	Le Mans		sarthe
+x30184-1914	1914	Американский Гран-при	circuit	Santa Monica Road Race Course	13.546	santamonica
+x24910-1914	1914	Кубок Флорио	circuit	Circuito delle Madonie	148	targa
+x2844-1914	1914	Гран-при России	circuit	Saint Petersburg (кольцо у города)		tsarskoe
+indy-1914	1914	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lyon1914-1914	1914	Гран-при Франции: Лион	circuit	Lyon (дорожный круг южнее города: Les Sept Chemins — Givors…	37.629	lyon
+brooklands-1914	1914	Бруклендс	oval	Brooklands	4.453	brooklands
+x30184-1915	1915	Американский Гран-при	circuit	временная трасса на территории Панамо-Тихоокеанской выставки	6.284	sf1915
+indy-1915	1915	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+x49337-1915	1915	Чикаго-500 (открытие трека Мэйвуд)	oval	Speedway Park	3.219	maywood
+x20757-1915	1915	Кубок Астора	oval	Sheepshead Bay Speedway	3.219	sheepshead
+indy-1916	1916	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+x30184-1916	1916	Американский Гран-при	circuit	Santa Monica Road Race Course	13.519	santamonica
+x55729-1917	1917	Шаронвилльский приз	oval	Cincinnati Motor Speedway	3.219	sharonville
+x73534-1917	1917	«Военное дерби»	oval	Speedway Park	3.219	maywood
+x57075-1918	1918	«Либерти Свипстейкс»	oval	Uniontown Speedway	1.811	uniontown
+x60423-1918	1918	Международные заезды Шипсхед-Бэй	oval	Sheepshead Bay Speedway	3.219	sheepshead
+indy-1919	1919	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+indy-1920	1920	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+x44688-1920	1920	Круг Муджелло	circuit	Mugello	64.591	giogo
+brooklands-1920	1920	Бруклендс	oval	Brooklands	4.453	brooklands
+x78542-1920	1920	Беверли-Хиллз 250	oval	Beverly Hills Speedway (Los Angeles Motor Speedway)	2.012	beverly
+board1-1921	1921	Дощатый трек Беверли-Хиллз	oval	Beverly Hills Speedway (Los Angeles Motor Speedway)	2.012	beverly
+indy-1921	1921	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lm1921-1921	1921	Гран-при Франции: Ле-Ман	circuit	Circuit de la Sarthe	17.26	sarthe
+brooklands-1921	1921	Бруклендс	oval	Brooklands	4.453	brooklands
+brescia-1921	1921	Гран-при Италии: Брешиа	circuit	Montichiari	17.3	montichiari
+x15626-1921	1921	Гран-при вуатюреток	circuit	Montichiari	17.3	montichiari
+jcc200-1921	1921	JCC 200 миль	oval	Brooklands	4.453	brooklands
+x59677-1921	1921	JCC 200 миль	circuit	Brooklands, Outer Circuit	4.453	brooklands
+indy-1922	1922	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+brooklands-1922	1922	Бруклендс	oval	Brooklands	4.453	brooklands
+tt-1922	1922	Турист Трофи	circuit	Isle of Man Mountain Course	60.75	iom
+gpacf-1922	1922	Гран-при Франции	circuit	Strasbourg	13.38	strasbourg
+monza1922-1922	1922	Гран-при Италии: Монца	circuit	Autodromo Nazionale di Monza	10	monza
+x24910-1922	1922	Кубок Флорио	circuit	Circuito delle Madonie (вместе с Тарга Флорио)	108	targa
+indy-1923	1923	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1923	1923	24 часа Ле-Мана	endurance	Circuit de la Sarthe	17.262	sarthe
+x95919-1923	1923	Круг Савио	circuit	Circuito del Savio	44.6	savio
+brooklands-1923	1923	Бруклендс	oval	Brooklands	4.453	brooklands
+gpacf-1923	1923	Гран-при Франции	circuit	Tours	22.83	tours
+x79680-1923	1923	Гран-при Сан-Себастьяна	circuit	Lasarte	17.749	lasarte
+board0-1923	1923	Дощатый трек Алтуна	oval	Altoona Speedway	2.012	amatol
+itgp-1923	1923	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+x87929-1923	1923	Гран-при Испании	circuit	Autódromo de Sitges-Terramar	2	terramar
+jcc200-1923	1923	JCC 200 миль	oval	Brooklands	4.453	brooklands
+indy-1924	1924	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1924	1924	24 часа Ле-Мана	endurance	Circuit de la Sarthe	17.262	sarthe
+board1-1924	1924	Дощатый трек Алтуна	oval	Altoona Speedway	2.012	beverly
+spa24-1924	1924	24 часа Спа	endurance	Circuit de Spa-Francorchamps	14.863	spa
+europe1924-1924	1924	Гран-при Европы: Лион	circuit	Lyon (укороченный вариант круга 1914 года)	23.15	lyon
+x79680-1924	1924	Гран-при Сан-Себастьяна	circuit	Lasarte	17.749	lasarte
+itgp-1924	1924	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+indy-1925	1925	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1925	1925	24 часа Ле-Мана	endurance	Circuit de la Sarthe	17.262	sarthe
+x80394-1925	1925	Гран-при Европы (Бельгии)	circuit	Spa-Francorchamps	14.98	spa
+gpacf-1925	1925	Гран-при Франции	circuit	Autodrome de Linas-Montlhéry	12.5	montlhery
+spa24-1925	1925	24 часа Спа	endurance	Circuit de Spa-Francorchamps	14.683	spa
+itgp-1925	1925	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+x79680-1925	1925	Гран-при Сан-Себастьяна	circuit	Lasarte	17.749	lasarte
+board1-1925	1925	Дощатый трек Сейлем	oval	Rockingham Park	2.012	beverly
+board0-1925	1925	Дощатый трек Фресно	oval	Fresno Speedway	1.609	amatol
+board0-1926	1926	Дощатый трек Калвер-Сити	oval	Culver City Speedway	2.012	amatol
+indy-1926	1926	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+x87929-1926	1926	Гран-при Испании	circuit	Circuito Lasarte	17.32	lasarte
+gpacf-1926	1926	Гран-при Франции	circuit	Circuit of Miramas	5.1	miramas
+lemans-1926	1926	24 часа Ле-Мана	endurance	Circuit de la Sarthe	17.262	sarthe
+x81442-1926	1926	Гран-при Европы	circuit	Circuito Lasarte	17.32	lasarte
+avus1926-1926	1926	Гран-при Германии: АФУС	oval	AVUS	19.573	avus
+spa24-1926	1926	24 часа Спа	endurance	Circuit de Spa-Francorchamps	14.863	spa
+bgp1926-1926	1926	Гран-при Великобритании	oval	Brooklands	4.21	brooklands
+itgp-1926	1926	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+board1-1926	1926	Дощатый трек Фресно	oval	Fresno Speedway	1.609	beverly
+board1-1927	1927	Дощатый трек Калвер-Сити	oval	Culver City Speedway	2.012	beverly
+indy-1927	1927	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+spa24-1927	1927	24 часа Спа	endurance	Circuit de Spa-Francorchamps	14.863	spa
+x79680-1927	1927	Гран-при Сан-Себастьяна	circuit	Lasarte	17.749	lasarte
+eifel-1927	1927	Айфельреннен	circuit	Nürburgring, Gesamtkurs	28.265	nurb
+lemans-1927	1927	24 часа Ле-Мана	endurance	Circuit de la Sarthe	17.262	sarthe
+x42022-1927	1927	Гран-при Рима	circuit	Parioli	4.2	roma
+nurb1927-1927	1927	Гран-при Германии: Нюрбургринг	circuit	Nürburgring	28.265	nurb
+x24910-1927	1927	Кубок Флорио	circuit	Saint-Brieuc	13.406	targa
+gpacf-1927	1927	Гран-при Франции	circuit	Autodrome de Montlhéry	12.5	montlhery
+x87929-1927	1927	Гран-при Испании	circuit	Circuito Lasarte	17.32	lasarte
+x18018-1927	1927	Гран-при Марны	circuit	Reims-Gueux	7.816	gueux
+itgp-1927	1927	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+x30443-1927	1927	Гран-при Великобритании	circuit	Brooklands	4.21	brooklands
+board0-1927	1927	Дощатый трек Шарлотт	oval	Charlotte Speedway	2.012	amatol
+jcc200-1927	1927	JCC 200 миль	oval	Brooklands		brooklands
+x38768-1928	1928	Гран-при Триполи	circuit	Tagiura	26.2	tripoli
+eifel-1928	1928	Айфельреннен	circuit	Nürburgring, Südschleife	7.747	nurb
+indy-1928	1928	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1928	1928	24 часа Ле-Мана	endurance	Circuit de la Sarthe	17.262	sarthe
+x42022-1928	1928	Гран-при Рима	circuit	Tre Fontane	13.05	roma
+spa24-1928	1928	24 часа Спа	endurance	Circuit de Spa-Francorchamps	14.914	spa
+gpacf-1928	1928	Гран-при Франции	circuit	Saint-Gaudens (трасса Гран-при Комменжа)	27.664	comminges
+degp-1928	1928	Гран-при Германии	circuit	Nürburgring	28.3	nurb
+x79680-1928	1928	Гран-при Сан-Себастьяна (Испании)	circuit	Lasarte	17.749	lasarte
+itgp-1928	1928	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+monaco-1929	1929	Гран-при Монако	circuit	Monte Carlo	3.18	m81_monaco_86y29
+eifel-1929	1929	Айфельреннен	circuit	Nürburgring, Südschleife	7.747	nurb
+indy-1929	1929	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+x87929-1929	1929	Гран-при Испании	circuit	Circuito Lasarte	17.749	lasarte
+x42022-1929	1929	Гран-при Рима	circuit	Tre Fontane	13.05	roma
+gpacf-1929	1929	Гран-при Франции	circuit	Le Mans	16.34	sarthe
+lemans-1929	1929	24 часа Ле-Мана	endurance	Circuit de la Sarthe	16.34	sarthe
+degp-1929	1929	Гран-при Германии	circuit	Nürburgring	28.265	nurb
+spa24-1929	1929	24 часа Спа	endurance	Circuit de Spa-Francorchamps	14.914	spa
+x22765-1929	1929	Гран-при Ирландии	circuit	Phoenix Park	6.9	phoenix
+x6663-1929	1929	Гран-при Монцы	circuit	Monza, скоростное кольцо (anneau de vitesse)	4.5	monza
+monaco-1930	1930	Гран-при Монако	circuit	Monte Carlo	3.18	m81_monaco_86y29
+indy-1930	1930	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1930	1930	24 часа Ле-Мана	endurance	Circuit de la Sarthe	16.34	sarthe
+begp-1930	1930	Гран-при Бельгии	circuit	Spa-Francorchamps	14.86	spa
+tt-1930	1930	Турист Трофи	circuit	Ards Circuit	21.7	ards
+gpacf-1930	1930	Гран-при Франции	circuit	Pau	15.867	
+czgp-1930	1930	Гран-при Масарика	circuit	Masaryk Circuit (Masarykův okruh)	29.194	
+monaco-1931	1931	Гран-при Монако	circuit	Monte Carlo	3.18	m81_monaco_86y29
+indy-1931	1931	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+itgp-1931	1931	Гран-при Италии	circuit	Monza A-circuit	10	monza
+gpacf-1931	1931	Гран-при Франции	circuit	Montlhéry	12.505	montlhery
+lemans-1931	1931	24 часа Ле-Мана	endurance	Circuit de la Sarthe	16.34	sarthe
+degp-1931	1931	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+begp-1931	1931	Гран-при Бельгии	circuit	Spa-Francorchamps	14.864	spa
+czgp-1931	1931	Гран-при Масарика	circuit	Masaryk Circuit (Masarykův okruh)	29.142	
+monaco-1932	1932	Гран-при Монако	circuit	Monte Carlo	3.18	m81_monaco_86y29
+indy-1932	1932	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1932	1932	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.493	sarthe
+itgp-1932	1932	Гран-при Италии	circuit	Monza	10	monza
+gpacf-1932	1932	Гран-при Франции	circuit	Reims-Gueux	7.826	gueux
+degp-1932	1932	Гран-при Германии	circuit	Nürburgring	22.811	nurb
+tt-1932	1932	Турист Трофи	circuit	Ards Circuit	21.7	ards
+czgp-1932	1932	Гран-при Масарика	circuit	Masaryk Circuit (Masarykův okruh)	29.142	
+monaco-1933	1933	Гран-при Монако	circuit	Monte Carlo	3.18	m81_monaco_86y29
+indy-1933	1933	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+tripoli-1933	1933	Гран-при Триполи	circuit	Mellaha Lake (Autodromo della Mellaha)	13.1	
+gpacf-1933	1933	Гран-при Франции	circuit	Autodrome de Linas-Montlhéry	12.5	montlhery
+lemans-1933	1933	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+begp-1933	1933	Гран-при Бельгии	circuit	Spa-Francorchamps	14.86	spa
+segp-1933	1933	Гран-при Швеции	circuit	Vram (Norra Vram — Södra Vram — Kågeröd — Stenestad — Norra…	29.7	
+itgp-1933	1933	Гран-при Италии	circuit	Monza	10	monza
+czgp-1933	1933	Гран-при Масарика	circuit	Masaryk Circuit (Masarykův okruh)	29.142	
+monaco-1934	1934	Гран-при Монако	circuit	Monte Carlo	3.18	m81_monaco_86y29
+indy-1934	1934	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+tripoli-1934	1934	Гран-при Триполи	circuit	Mellaha Lake (Autodromo della Mellaha)	13.14	
+lemans-1934	1934	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+gpacf-1934	1934	Гран-при Франции	circuit	Autodrome de Linas-Montlhéry	12.5	montlhery
+degp-1934	1934	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+begp-1934	1934	Гран-при Бельгии	circuit	Spa-Francorchamps	14.9	spa
+swissgp-1934	1934	Гран-при Швейцарии	circuit	Circuit Bremgarten	7.28	
+itgp-1934	1934	Гран-при Италии	circuit	Monza	4.33	monza
+czgp-1934	1934	Гран-при Масарика	circuit	Masaryk Circuit (Masarykův okruh)	29.14	
+monaco-1935	1935	Гран-при Монако	circuit	Monte Carlo	3.18	m81_monaco_86y29
+indy-1935	1935	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+tripoli-1935	1935	Гран-при Триполи	circuit	Mellaha Lake (Autodromo della Mellaha)	13.14	
+gpacf-1935	1935	Гран-при Франции	circuit	Autodrome de Linas-Montlhéry	12.5	montlhery
+lemans-1935	1935	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+degp-1935	1935	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+begp-1935	1935	Гран-при Бельгии	circuit	Spa-Francorchamps	14.95	spa
+swissgp-1935	1935	Гран-при Швейцарии	circuit	Bremgarten	7.28	
+itgp-1935	1935	Гран-при Италии	circuit	Monza	6.95	monza
+czgp-1935	1935	Гран-при Масарика	circuit	Masaryk Circuit (Masarykův okruh)	29.14	
+monaco-1936	1936	Гран-при Монако	circuit	Monte Carlo	3.18	m81_monaco_86y29
+indy-1936	1936	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+tripoli-1936	1936	Гран-при Триполи	circuit	Mellaha Lake (Autodromo della Mellaha)	13.14	
+gpacf-1936	1936	Гран-при Франции	circuit	Montlhéry	12.5	montlhery
+tamagawa-1936	1936	Гонки на Тамагаве	oval	多摩川スピードウェイ (Tamagawa Speedway, «Olympia Speedway»)	1.2	
+degp-1936	1936	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+swissgp-1936	1936	Гран-при Швейцарии	circuit	Bremgarten	7.28	
+itgp-1936	1936	Гран-при Италии	circuit	Monza	6.95	monza
+indy-1937	1937	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+tripoli-1937	1937	Гран-при Триполи	circuit	Mellaha Lake (Autodromo della Mellaha)	13.14	
+lemans-1937	1937	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+gpacf-1937	1937	Гран-при Франции	circuit	Autodrome de Linas-Montlhéry	12.5	montlhery
+degp-1937	1937	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+begp-1937	1937	Гран-при Бельгии	circuit	Spa-Francorchamps	14.95	spa
+monaco-1937	1937	Гран-при Монако	circuit	Monaco	3.18	m81_monaco_86y29
+swissgp-1937	1937	Гран-при Швейцарии	circuit	Bremgarten	7.28	
+itgp-1937	1937	Гран-при Италии	circuit	Livorno	7.218	
+czgp-1937	1937	Гран-при Масарика	circuit	Masaryk Circuit (Masarykův okruh)	29.14	
+tamagawa-1938	1938	Гонки на Тамагаве	oval	多摩川スピードウェイ (Tamagawa Speedway, «Olympia Speedway»)	1.2	
+indy-1938	1938	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+tripoli-1938	1938	Гран-при Триполи	circuit	Mellaha Lake (Autodromo della Mellaha)	13.14	
+lemans-1938	1938	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+gpacf-1938	1938	Гран-при Франции	circuit	Reims-Gueux	7.816	gueux
+degp-1938	1938	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+swissgp-1938	1938	Гран-при Швейцарии	circuit	Bremgarten	7.28	
+itgp-1938	1938	Гран-при Италии	circuit	Monza	6.993	monza
+tt-1938	1938	Турист Трофи	circuit	Donington Park	5.03	m81c_donington
+indy-1939	1939	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+tripoli-1939	1939	Гран-при Триполи	circuit	Mellaha Lake (Autodromo della Mellaha)	13.14	
+lemans-1939	1939	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+begp-1939	1939	Гран-при Бельгии	circuit	Spa-Francorchamps	14.58	spa
+gpacf-1939	1939	Гран-при Франции	circuit	Reims-Gueux	7.816	gueux
+degp-1939	1939	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+swissgp-1939	1939	Гран-при Швейцарии	circuit	Bremgarten	7.28	
+indy-1940	1940	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+tripoli-1940	1940	Гран-при Триполи	circuit	Mellaha Lake (Autodromo della Mellaha)	13.14	
+indy-1941	1941	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+indy-1946	1946	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1946	1946	Гран-при Бельгии	circuit	Bois de la Cambre	3.7	
+indy-1947	1947	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1947	1947	Гран-при Бельгии	circuit	Spa-Francorchamps	14.066	spa
+swissgp-1947	1947	Гран-при Швейцарии	circuit	Bremgarten	7.262	
+gpacf-1947	1947	Гран-при Франции	circuit	Lyon-Parilly	7.289	
+itgp-1947	1947	Гран-при Италии	circuit	Fiera Campionaria	3.447	
+indy-1948	1948	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+monaco-1948	1948	Гран-при Монако	circuit	Circuit de Monaco	3.18	m81_monaco_86y29
+swissgp-1948	1948	Гран-при Швейцарии	circuit	Circuit Bremgarten	7.262	
+gpacf-1948	1948	Гран-при Франции	circuit	Reims-Gueux	7.774	gueux
+nlgp-1948	1948	Гран-при Зандворта	circuit	Zandvoort	4.193	
+itgp-1948	1948	Гран-при Италии	circuit	Parco del Valentino (дороги парка)	4.801	
+bgp-1948	1948	Гран-при Великобритании	circuit	Silverstone	5.907	m81c_silverstone
+indy-1949	1949	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+bgp-1949	1949	Гран-при Великобритании	circuit	Silverstone	4.828	m81c_silverstone
+segp-1949	1949	Гран-при Швеции	circuit	Skarpnäck		
+lemans-1949	1949	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+begp-1949	1949	Гран-при Бельгии	circuit	Spa-Francorchamps	14.066	spa
+gpacf-1949	1949	Гран-при Франции	circuit	Reims-Gueux	7.815	gueux
+swissgp-1949	1949	Гран-при Швейцарии	circuit	Bremgarten	7.28	
+nlgp-1949	1949	Гран-при Зандворта	circuit	Zandvoort	4.193	
+itgp-1949	1949	Гран-при Италии	circuit	Monza	6.28	monza
+czgp-1949	1949	Гран-при Масарика	circuit	Masaryk Circuit (Masarykův okruh)	17.8	
+bgp-1950	1950	Гран-при Великобритании	circuit	Silverstone Circuit	4.649	m81c_silverstone
+indy-1950	1950	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+monaco-1950	1950	Гран-при Монако	circuit	Circuit de Monaco	3.18	m81_monaco_86y29
+lemans-1950	1950	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+begp-1950	1950	Гран-при Бельгии	circuit	Spa-Francorchamps	14.12	spa
+swissgp-1950	1950	Гран-при Швейцарии	circuit	Circuit Bremgarten	7.28	
+gpacf-1950	1950	Гран-при Франции	circuit	Reims-Gueux	7.815	gueux
+nlgp-1950	1950	Гран-при Нидерландов	circuit	Circuit Zandvoort	4.193	
+degp-1950	1950	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+itgp-1950	1950	Гран-при Италии	circuit	Autodromo Nazionale di Monza	6.3	monza
+indy-1951	1951	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+swissgp-1951	1951	Гран-при Швейцарии	circuit	Circuit Bremgarten	7.28	
+lemans-1951	1951	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+begp-1951	1951	Гран-при Бельгии	circuit	Spa-Francorchamps	14.12	spa
+gpacf-1951	1951	Гран-при Франции	circuit	Reims-Gueux	7.816	gueux
+degp-1951	1951	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+nlgp-1951	1951	Гран-при Нидерландов	circuit	Circuit Zandvoort	4.193	
+bgp-1951	1951	Гран-при Великобритании	circuit	Silverstone Circuit	4.649	m81c_silverstone
+itgp-1951	1951	Гран-при Италии	circuit	Autodromo Nazionale di Monza	6.3	monza
+esgp-1951	1951	Гран-при Испании	circuit	Pedralbes Circuit	6.316	
+sebring-1952	1952	12 часов Себринга	endurance	Sebring International Raceway	8.369	m81c_sebring
+indy-1952	1952	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+swissgp-1952	1952	Гран-при Швейцарии	circuit	Circuit Bremgarten	7.28	
+lemans-1952	1952	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+monaco-1952	1952	Гран-при Монако	circuit	Circuit de Monaco	3.18	m81_monaco_86y29
+begp-1952	1952	Гран-при Бельгии	circuit	Spa-Francorchamps	14.12	spa
+gpacf-1952	1952	Гран-при Франции	circuit	Rouen-Les-Essarts	5.1	
+bgp-1952	1952	Гран-при Великобритании	circuit	Silverstone Circuit	4.71	m81c_silverstone
+degp-1952	1952	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+nlgp-1952	1952	Гран-при Нидерландов	circuit	Circuit Zandvoort	4.193	
+itgp-1952	1952	Гран-при Италии	circuit	Autodromo Nazionale di Monza	6.3	monza
+argp-1953	1953	Гран-при Аргентины	circuit	Autódromo 17 de Octubre	3.912	
+sebring-1953	1953	12 часов Себринга	endurance	Sebring International Raceway	8.369	m81c_sebring
+indy-1953	1953	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1953	1953	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+begp-1953	1953	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.12	spa
+nlgp-1953	1953	Гран-при Нидерландов	circuit	Circuit Park Zandvoort	4.193	
+gpacf-1953	1953	Гран-при Франции	circuit	Reims Circuit	8.347	m81_gueux_1953
+bgp-1953	1953	Гран-при Великобритании	circuit	Silverstone Circuit	4.71	m81c_silverstone
+degp-1953	1953	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+swissgp-1953	1953	Гран-при Швейцарии	circuit	Circuit Bremgarten	7.28	
+nurb1000-1953	1953	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.8	nurb
+itgp-1953	1953	Гран-при Италии	circuit	Autodromo Nazionale di Monza	6.3	monza
+argp-1954	1954	Гран-при Аргентины	circuit	Autódromo 17 de Octubre	3.912	
+sebring-1954	1954	12 часов Себринга	endurance	Sebring International Raceway	8.369	m81c_sebring
+indy-1954	1954	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1954	1954	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+begp-1954	1954	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.12	spa
+gpacf-1954	1954	Гран-при Франции	circuit	Reims Circuit	8.302	m81_gueux_1954
+bgp-1954	1954	Гран-при Великобритании	circuit	Silverstone Circuit	4.71	m81c_silverstone
+degp-1954	1954	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+swissgp-1954	1954	Гран-при Швейцарии	circuit	Circuit Bremgarten	7.28	
+itgp-1954	1954	Гран-при Италии	circuit	Autodromo Nazionale di Monza	6.3	monza
+esgp-1954	1954	Гран-при Испании	circuit	Pedralbes Circuit	6.316	
+argp-1955	1955	Гран-при Аргентины	circuit	Autódromo 17 de Octubre	3.912	
+sebring-1955	1955	12 часов Себринга	endurance	Sebring International Raceway	8.369	m81c_sebring
+indy-1955	1955	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+monaco-1955	1955	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+lemans-1955	1955	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.492	sarthe
+begp-1955	1955	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.12	spa
+nlgp-1955	1955	Гран-при Нидерландов	circuit	Circuit Park Zandvoort	4.193	
+bgp-1955	1955	Гран-при Великобритании	circuit	Aintree Circuit	4.828	
+segp-1955	1955	Гран-при Швеции	endurance	Råbelövsbanan	6.537	
+itgp-1955	1955	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+argp-1956	1956	Гран-при Аргентины	circuit	Autódromo Municipal Ciudad de Buenos Aires	3.912	
+sebring-1956	1956	12 часов Себринга	endurance	Sebring International Raceway	8.369	m81c_sebring
+nurb1000-1956	1956	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.81	nurb
+indy-1956	1956	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+monaco-1956	1956	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+begp-1956	1956	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.12	spa
+gpacf-1956	1956	Гран-при Франции	circuit	Reims Circuit	8.302	m81_gueux_1954
+lemans-1956	1956	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+bgp-1956	1956	Гран-при Великобритании	circuit	Silverstone Circuit	4.71	m81c_silverstone
+degp-1956	1956	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+segp-1956	1956	Гран-при Швеции	endurance	Råbelövsbanan	6.537	
+itgp-1956	1956	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+argp-1957	1957	Гран-при Аргентины	circuit	Autódromo Municipal Ciudad de Buenos Aires	3.912	
+sebring-1957	1957	12 часов Себринга	endurance	Sebring International Raceway	8.369	m81c_sebring
+indy-1957	1957	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+monaco-1957	1957	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+nurb1000-1957	1957	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.8	nurb
+lemans-1957	1957	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+gpacf-1957	1957	Гран-при Франции	circuit	Rouen-Les-Essarts	6.542	
+bgp-1957	1957	Гран-при Великобритании	circuit	Aintree Circuit	4.828	
+degp-1957	1957	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+segp-1957	1957	Гран-при Швеции	endurance	Råbelövsbanan	6.537	
+itgp-1957	1957	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+argp-1958	1958	Гран-при Аргентины	circuit	Autódromo Municipal Ciudad de Buenos Aires	3.912	
+sebring-1958	1958	12 часов Себринга	endurance	Sebring International Raceway	8.369	m81c_sebring
+nlgp-1958	1958	Гран-при Нидерландов	circuit	Circuit Park Zandvoort	4.193	
+indy-1958	1958	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+monaco-1958	1958	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+lemans-1958	1958	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+begp-1958	1958	Гран-при Бельгии	circuit	Spa-Francorchamps	14.1	spa
+nurb1000-1958	1958	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.81	nurb
+gpacf-1958	1958	Гран-при Франции	circuit	Reims circuit	8.302	m81_gueux_1954
+bgp-1958	1958	Гран-при Великобритании	circuit	Silverstone Circuit	4.71	m81c_silverstone
+degp-1958	1958	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+ptgp-1958	1958	Гран-при Португалии	circuit	Circuito da Boavista	7.4	
+itgp-1958	1958	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+magp-1958	1958	Гран-при Марокко	circuit	Ain-Diab Circuit	7.618	
+sebring-1959	1959	12 часов Себринга	endurance	Sebring International Raceway	8.369	m81c_sebring
+indy-1959	1959	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+monaco-1959	1959	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+nlgp-1959	1959	Гран-при Нидерландов	circuit	Circuit Park Zandvoort	4.193	
+lemans-1959	1959	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+nurb1000-1959	1959	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.81	nurb
+gpacf-1959	1959	Гран-при Франции	circuit	Reims circuit	8.348	m81_gueux_1954
+bgp-1959	1959	Гран-при Великобритании	circuit	Aintree Circuit	4.828	
+degp-1959	1959	Гран-при Германии	circuit	AVUS	8.3	avus
+ptgp-1959	1959	Гран-при Португалии	circuit	Circuito de Monsanto	5.44	
+itgp-1959	1959	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1959	1959	Гран-при США	circuit	Sebring International Raceway	8.36	m81c_sebring
+argp-1960	1960	Гран-при Аргентины	circuit	Autodromo Municipal Ciudad de Buenos Aires	3.912	
+sebring-1960	1960	12 часов Себринга	endurance	Sebring International Raceway	8.369	m81c_sebring
+nurb1000-1960	1960	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.81	nurb
+indy-1960	1960	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+monaco-1960	1960	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+lemans-1960	1960	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+begp-1960	1960	Гран-при Бельгии	circuit	Spa-Francorchamps	14.1	spa
+nlgp-1960	1960	Гран-при Нидерландов	circuit	Circuit Park Zandvoort	4.193	
+gpacf-1960	1960	Гран-при Франции	circuit	Reims-Gueux	8.348	m81_gueux_1954
+degp-1960	1960	Гран-при Германии	circuit	Nürburgring	7.7	
+bgp-1960	1960	Гран-при Великобритании	circuit	Silverstone Circuit	4.711	m81c_silverstone
+ptgp-1960	1960	Гран-при Португалии	circuit	Circuito da Boavista	7.4	
+itgp-1960	1960	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+usgp-1960	1960	Гран-при США	circuit	Riverside International Raceway	5.271	
+nurb1000-1961	1961	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.81	nurb
+monaco-1961	1961	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1961	1961	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1961	1961	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.1	spa
+lemans-1961	1961	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+bgp-1961	1961	Гран-при Великобритании	circuit	Aintree Circuit	4.828	
+gpacf-1961	1961	Гран-при Франции	circuit	Reims-Gueux	8.302	m81_gueux_1954
+degp-1961	1961	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+itgp-1961	1961	Гран-при Италии	circuit	Autodromo Nazionale di Monza	10	monza
+usgp-1961	1961	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.78	m81c_watkins
+nurb1000-1962	1962	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.81	nurb
+indy-1962	1962	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+monaco-1962	1962	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+begp-1962	1962	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.1	spa
+lemans-1962	1962	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+bgp-1962	1962	Гран-при Великобритании	circuit	Aintree Motor Racing Circuit	4.828	
+gpacf-1962	1962	Гран-при Франции	circuit	Rouen-Les-Essarts	6.542	
+degp-1962	1962	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+itgp-1962	1962	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1962	1962	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.78	m81c_watkins
+nurb1000-1963	1963	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.81	nurb
+monaco-1963	1963	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1963	1963	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1963	1963	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.1	spa
+lemans-1963	1963	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+gpacf-1963	1963	Гран-при Франции	circuit	Reims-Gueux	8.302	m81_gueux_1954
+bgp-1963	1963	Гран-при Великобритании	circuit	Silverstone Circuit	4.711	m81c_silverstone
+degp-1963	1963	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+itgp-1963	1963	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1963	1963	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.701	m81c_watkins
+nurb1000-1964	1964	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.81	nurb
+monaco-1964	1964	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1964	1964	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1964	1964	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.1	spa
+lemans-1964	1964	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+gpacf-1964	1964	Гран-при Франции	circuit	Rouen-Les-Essarts	6.542	
+bgp-1964	1964	Гран-при Великобритании	circuit	Brands Hatch	4.265	
+degp-1964	1964	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+itgp-1964	1964	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1964	1964	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.701	m81c_watkins
+nurb1000-1965	1965	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.81	nurb
+monaco-1965	1965	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1965	1965	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1965	1965	Гран-при Бельгии	circuit	Spa-Francorchamps	14.12	spa
+lemans-1965	1965	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+gpacf-1965	1965	Гран-при Франции	circuit	Circuit de Charade	8.055	m81c_charade
+bgp-1965	1965	Гран-при Великобритании	circuit	Silverstone Circuit	4.711	m81c_silverstone
+degp-1965	1965	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+itgp-1965	1965	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1965	1965	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.78	m81c_watkins
+daytona24-1966	1966	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.132	
+monaco-1966	1966	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1966	1966	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1966	1966	Гран-при Бельгии	circuit	Spa-Francorchamps	14.12	spa
+lemans-1966	1966	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+bgp-1966	1966	Гран-при Великобритании	circuit	Brands Hatch	4.26	
+gpacf-1966	1966	Гран-при Франции	circuit	Reims-Gueux	8.348	m81_gueux_1954
+degp-1966	1966	Гран-при Германии	circuit	Nürburgring	22.81	nurb
+itgp-1966	1966	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1966	1966	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.78	m81c_watkins
+daytona24-1967	1967	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.132	
+monaco-1967	1967	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1967	1967	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1967	1967	Гран-при Бельгии	circuit	Spa-Francorchamps	14.12	spa
+lemans-1967	1967	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.461	sarthe
+bgp-1967	1967	Гран-при Великобритании	circuit	Silverstone Circuit	4.711	m81c_silverstone
+gpacf-1967	1967	Гран-при Франции	circuit	Bugatti Circuit	4.43	
+degp-1967	1967	Гран-при Германии	circuit	Nürburgring	22.835	nurb
+itgp-1967	1967	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1967	1967	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.78	m81c_watkins
+daytona24-1968	1968	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.132	
+monaco-1968	1968	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1968	1968	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1968	1968	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.1	spa
+bgp-1968	1968	Гран-при Великобритании	circuit	Brands Hatch	4.265	
+gpacf-1968	1968	Гран-при Франции	circuit	Rouen-Les-Essarts	6.542	
+degp-1968	1968	Гран-при Германии	circuit	Nürburgring	22.835	nurb
+lemans-1968	1968	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.469	sarthe
+itgp-1968	1968	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1968	1968	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.78	m81c_watkins
+daytona24-1969	1969	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.132	
+monaco-1969	1969	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1969	1969	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+nurb1000-1969	1969	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.835	nurb
+lemans-1969	1969	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.469	sarthe
+bgp-1969	1969	Гран-при Великобритании	circuit	Silverstone Circuit	4.711	m81c_silverstone
+gpacf-1969	1969	Гран-при Франции	circuit	Charade Circuit	8.055	m81c_charade
+degp-1969	1969	Гран-при Германии	circuit	Nürburgring	22.835	nurb
+itgp-1969	1969	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1969	1969	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.78	m81c_watkins
+daytona24-1970	1970	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.132	
+monaco-1970	1970	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1970	1970	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1970	1970	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	14.1	spa
+lemans-1970	1970	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.469	sarthe
+bgp-1970	1970	Гран-при Великобритании	circuit	Brands Hatch	4.265	
+gpacf-1970	1970	Гран-при Франции	circuit	Circuit de Charade	8.055	m81c_charade
+degp-1970	1970	Гран-при Германии	circuit	Hockenheimring	6.79	m81c_hockenheim
+itgp-1970	1970	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1970	1970	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	3.78	m81c_watkins
+daytona24-1971	1971	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.132	
+monaco-1971	1971	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1971	1971	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+nurb1000-1971	1971	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.835	nurb
+lemans-1971	1971	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.469	sarthe
+bgp-1971	1971	Гран-при Великобритании	circuit	Silverstone Circuit	4.711	m81c_silverstone
+gpacf-1971	1971	Гран-при Франции	circuit	Circuit Paul Ricard	5.809	m81c_ricard
+degp-1971	1971	Гран-при Германии	circuit	Nürburgring	22.835	nurb
+itgp-1971	1971	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.75	monza
+usgp-1971	1971	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	5.435	m81c_watkins
+monaco-1972	1972	Гран-при Монако	circuit	Circuit de Monaco	3.145	m81_monaco_86y29
+indy-1972	1972	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+nurb1000-1972	1972	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.835	nurb
+begp-1972	1972	Гран-при Бельгии	circuit	Nivelles-Baulers	3.72	
+lemans-1972	1972	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.64	sarthe
+bgp-1972	1972	Гран-при Великобритании	circuit	Brands Hatch	4.26	
+gpacf-1972	1972	Гран-при Франции	circuit	Circuit de Charade	8.055	m81c_charade
+degp-1972	1972	Гран-при Германии	circuit	Nürburgring	22.835	nurb
+itgp-1972	1972	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.775	monza
+usgp-1972	1972	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	5.435	m81c_watkins
+daytona24-1973	1973	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.132	
+brgp-1973	1973	Гран-при Бразилии	circuit	Autódromo de Interlagos	7.96	m81c_interlagos
+indy-1973	1973	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1973	1973	Гран-при Бельгии	circuit	Circuit Zolder	4.22	m81c_zolder
+monaco-1973	1973	Гран-при Монако	circuit	Circuit de Monaco	3.278	m81_monaco_86y29
+lemans-1973	1973	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.64	sarthe
+bgp-1973	1973	Гран-при Великобритании	circuit	Silverstone Circuit	4.711	m81c_silverstone
+gpacf-1973	1973	Гран-при Франции	circuit	Circuit Paul Ricard	5.809	m81c_ricard
+degp-1973	1973	Гран-при Германии	circuit	Nürburgring	22.835	nurb
+itgp-1973	1973	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.775	monza
+brgp-1974	1974	Гран-при Бразилии	circuit	Interlagos Circuit	7.96	m81c_interlagos
+monaco-1974	1974	Гран-при Монако	circuit	Circuit de Monaco	3.278	m81_monaco_86y29
+indy-1974	1974	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1974	1974	Гран-при Бельгии	circuit	Nivelles-Baulers	3.72	
+nurb1000-1974	1974	1000 км Нюрбургринга	endurance	Nürburgring Nordschleife	22.835	nurb
+lemans-1974	1974	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.64	sarthe
+bgp-1974	1974	Гран-при Великобритании	circuit	Brands Hatch	4.206	
+gpacf-1974	1974	Гран-при Франции	circuit	Dijon-Prenois	3.289	m81c_dijon
+degp-1974	1974	Гран-при Германии	circuit	Nürburgring	22.835	nurb
+itgp-1974	1974	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.78	monza
+usgp-1974	1974	Гран-при США	circuit	Watkins Glen Grand Prix Race Course	5.435	m81c_watkins
+brgp-1975	1975	Гран-при Бразилии	circuit	Interlagos Circuit	7.96	m81c_interlagos
+daytona24-1975	1975	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.18	
+monaco-1975	1975	Гран-при Монако	circuit	Circuit de Monaco	3.278	m81_monaco_86y29
+indy-1975	1975	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1975	1975	Гран-при Бельгии	circuit	Circuit Zolder	4.262	m81c_zolder
+lemans-1975	1975	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.64	sarthe
+bgp-1975	1975	Гран-при Великобритании	circuit	Silverstone Circuit	4.719	m81c_silverstone
+gpacf-1975	1975	Гран-при Франции	circuit	Circuit Paul Ricard	5.809	m81c_ricard
+degp-1975	1975	Гран-при Германии	circuit	Nürburgring	22.835	nurb
+itgp-1975	1975	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.78	monza
+daytona24-1976	1976	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.18	
+brgp-1976	1976	Гран-при Бразилии	circuit	Interlagos Circuit	7.96	m81c_interlagos
+monaco-1976	1976	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+indy-1976	1976	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1976	1976	Гран-при Бельгии	circuit	Circuit Zolder	4.262	m81c_zolder
+lemans-1976	1976	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.64	sarthe
+bgp-1976	1976	Гран-при Великобритании	circuit	Brands Hatch	4.206	
+gpacf-1976	1976	Гран-при Франции	circuit	Circuit Paul Ricard	5.809	m81c_ricard
+degp-1976	1976	Гран-при Германии	circuit	Nürburgring	22.835	nurb
+itgp-1976	1976	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+jpgp-1976	1976	Гран-при Японии	circuit	Fuji Speedway	4.359	
+brgp-1977	1977	Гран-при Бразилии	circuit	Interlagos Circuit	7.96	m81c_interlagos
+daytona24-1977	1977	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.18	
+monaco-1977	1977	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+indy-1977	1977	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1977	1977	Гран-при Бельгии	circuit	Circuit Zolder	4.262	m81c_zolder
+lemans-1977	1977	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.64	sarthe
+bgp-1977	1977	Гран-при Великобритании	circuit	Silverstone Circuit	4.719	m81c_silverstone
+gpacf-1977	1977	Гран-при Франции	circuit	Dijon-Prenois	3.801	m81c_dijon
+degp-1977	1977	Гран-при Германии	circuit	Hockenheimring	6.79	m81c_hockenheim
+itgp-1977	1977	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+jpgp-1977	1977	Гран-при Японии	circuit	Fuji Speedway	4.359	
+brgp-1978	1978	Гран-при Бразилии	circuit	Jacarepagua	5.031	m81c_jacarepagua
+daytona24-1978	1978	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.18	
+monaco-1978	1978	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+indy-1978	1978	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1978	1978	Гран-при Бельгии	circuit	Circuit Zolder	4.262	m81c_zolder
+lemans-1978	1978	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.64	sarthe
+bgp-1978	1978	Гран-при Великобритании	circuit	Brands Hatch	4.206	
+gpacf-1978	1978	Гран-при Франции	circuit	Circuit Paul Ricard	5.809	m81c_ricard
+degp-1978	1978	Гран-при Германии	circuit	Hockenheimring	6.79	m81c_hockenheim
+itgp-1978	1978	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+daytona24-1979	1979	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.18	
+brgp-1979	1979	Гран-при Бразилии	circuit	Autódromo de Interlagos	7.96	m81c_interlagos
+monaco-1979	1979	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+indy-1979	1979	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1979	1979	Гран-при Бельгии	circuit	Circuit Zolder	4.262	m81c_zolder
+lemans-1979	1979	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.626	sarthe
+bgp-1979	1979	Гран-при Великобритании	circuit	Silverstone Circuit	4.718	m81c_silverstone
+gpacf-1979	1979	Гран-при Франции	circuit	Dijon	3.801	m81c_dijon
+degp-1979	1979	Гран-при Германии	circuit	Hockenheimring	6.79	m81c_hockenheim
+itgp-1979	1979	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+brgp-1980	1980	Гран-при Бразилии	circuit	Interlagos	7.874	m81c_interlagos
+daytona24-1980	1980	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.18	
+monaco-1980	1980	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+indy-1980	1980	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1980	1980	Гран-при Бельгии	circuit	Circuit Zolder	4.262	m81c_zolder
+lemans-1980	1980	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.626	sarthe
+gpacf-1980	1980	Гран-при Франции	circuit	Paul Ricard Circuit	5.809	m81c_ricard
+bgp-1980	1980	Гран-при Великобритании	circuit	Brands Hatch	4.207	
+degp-1980	1980	Гран-при Германии	circuit	Hockenheimring	6.79	m81c_hockenheim
+itgp-1980	1980	Гран-при Италии	circuit	Autodromo Dino Ferrari	5	m81_imola_1980
+daytona24-1981	1981	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.18	
+brgp-1981	1981	Гран-при Бразилии	circuit	Jacarepaguá Circuit	5.031	m81c_jacarepagua
+monaco-1981	1981	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+indy-1981	1981	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1981	1981	Гран-при Бельгии	circuit	Circuit Zolder	4.262	m81c_zolder
+lemans-1981	1981	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.626	sarthe
+bgp-1981	1981	Гран-при Великобритании	circuit	Silverstone Circuit	4.718	m81c_silverstone
+gpacf-1981	1981	Гран-при Франции	circuit	Dijon-Prenois	3.801	m81c_dijon
+degp-1981	1981	Гран-при Германии	circuit	Hockenheimring	6.79	m81c_hockenheim
+itgp-1981	1981	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+daytona24-1982	1982	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.18	
+brgp-1982	1982	Гран-при Бразилии	circuit	Jacarepaguá Circuit	5.031	m81c_jacarepagua
+monaco-1982	1982	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+indy-1982	1982	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1982	1982	Гран-при Бельгии	circuit	Circuit Zolder	4.262	m81c_zolder
+lemans-1982	1982	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.626	sarthe
+bgp-1982	1982	Гран-при Великобритании	circuit	Brands Hatch	4.207	
+gpacf-1982	1982	Гран-при Франции	circuit	Circuit Paul Ricard	5.809	m81c_ricard
+degp-1982	1982	Гран-при Германии	circuit	Hockenheimring	6.802	m81c_hockenheim
+itgp-1982	1982	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+daytona24-1983	1983	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.18	
+brgp-1983	1983	Гран-при Бразилии	circuit	Jacarepaguá Circuit	5.031	m81c_jacarepagua
+gpacf-1983	1983	Гран-при Франции	circuit	Circuit Paul Ricard	5.81	m81c_ricard
+monaco-1983	1983	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+indy-1983	1983	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1983	1983	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+lemans-1983	1983	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.626	sarthe
+bgp-1983	1983	Гран-при Великобритании	circuit	Silverstone Circuit	4.719	m81c_silverstone
+degp-1983	1983	Гран-при Германии	circuit	Hockenheimring	6.802	m81c_hockenheim
+itgp-1983	1983	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+daytona24-1984	1984	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	6.228	
+brgp-1984	1984	Гран-при Бразилии	circuit	Jacarepaguá Circuit	5.031	m81c_jacarepagua
+begp-1984	1984	Гран-при Бельгии	circuit	Circuit Zolder	4.262	m81c_zolder
+indy-1984	1984	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+gpacf-1984	1984	Гран-при Франции	circuit	Dijon-Prenois	3.801	m81c_dijon
+monaco-1984	1984	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+lemans-1984	1984	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.626	sarthe
+bgp-1984	1984	Гран-при Великобритании	circuit	Brands Hatch	4.206	
+degp-1984	1984	Гран-при Германии	circuit	Hockenheimring	6.802	m81c_hockenheim
+itgp-1984	1984	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+daytona24-1985	1985	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+brgp-1985	1985	Гран-при Бразилии	circuit	Jacarepaguá Circuit	5.031	m81c_jacarepagua
+monaco-1985	1985	Гран-при Монако	circuit	Circuit de Monaco	3.312	m81_monaco_86y29
+indy-1985	1985	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1985	1985	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.626	sarthe
+bgp-1985	1985	Гран-при Великобритании	circuit	Silverstone Circuit	4.719	m81c_silverstone
+gpacf-1985	1985	Гран-при Франции	circuit	Circuit Paul Ricard	5.81	m81c_ricard
+degp-1985	1985	Гран-при Германии	circuit	Nürburgring	4.542	m81c_nurb
+begp-1985	1985	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+itgp-1985	1985	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+daytona24-1986	1986	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+brgp-1986	1986	Гран-при Бразилии	circuit	Jacarepaguá Circuit	5.031	m81c_jacarepagua
+monaco-1986	1986	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1986	1986	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1986	1986	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.528	sarthe
+begp-1986	1986	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+bgp-1986	1986	Гран-при Великобритании	circuit	Brands Hatch	4.206	
+gpacf-1986	1986	Гран-при Франции	circuit	Circuit Paul Ricard	3.812	m81c_ricard
+degp-1986	1986	Гран-при Германии	circuit	Hockenheimring	6.802	m81c_hockenheim
+itgp-1986	1986	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+daytona24-1987	1987	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1987	1987	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1987	1987	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+begp-1987	1987	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+lemans-1987	1987	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.535	sarthe
+bgp-1987	1987	Гран-при Великобритании	circuit	Silverstone Circuit	4.778	m81c_silverstone
+gpacf-1987	1987	Гран-при Франции	circuit	Circuit Paul Ricard	3.813	m81c_ricard
+degp-1987	1987	Гран-при Германии	circuit	Hockenheimring	6.802	m81c_hockenheim
+itgp-1987	1987	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+jpgp-1987	1987	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1988	1988	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1988	1988	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1988	1988	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1988	1988	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.535	sarthe
+bgp-1988	1988	Гран-при Великобритании	circuit	Silverstone Circuit	4.778	m81c_silverstone
+gpacf-1988	1988	Гран-при Франции	circuit	Circuit Paul Ricard	3.813	m81c_ricard
+degp-1988	1988	Гран-при Германии	circuit	Hockenheimring	6.802	m81c_hockenheim
+begp-1988	1988	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+itgp-1988	1988	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+jpgp-1988	1988	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1989	1989	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1989	1989	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1989	1989	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1989	1989	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.535	sarthe
+bgp-1989	1989	Гран-при Великобритании	circuit	Silverstone Circuit	4.778	m81c_silverstone
+gpacf-1989	1989	Гран-при Франции	circuit	Circuit Paul Ricard	3.813	m81c_ricard
+degp-1989	1989	Гран-при Германии	circuit	Hockenheimring	6.802	m81c_hockenheim
+begp-1989	1989	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+itgp-1989	1989	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+jpgp-1989	1989	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1990	1990	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1990	1990	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1990	1990	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1990	1990	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.6	sarthe
+bgp-1990	1990	Гран-при Великобритании	circuit	Silverstone Circuit	4.778	m81c_silverstone
+gpacf-1990	1990	Гран-при Франции	circuit	Paul Ricard	3.813	m81c_ricard
+degp-1990	1990	Гран-при Германии	circuit	Hockenheimring	6.802	m81c_hockenheim
+begp-1990	1990	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+itgp-1990	1990	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+jpgp-1990	1990	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1991	1991	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1991	1991	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1991	1991	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1991	1991	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.6	sarthe
+bgp-1991	1991	Гран-при Великобритании	circuit	Silverstone Circuit	5.226	m81c_silverstone
+gpacf-1991	1991	Гран-при Франции	circuit	Circuit de Nevers Magny-Cours	4.25	m81c_magny
+degp-1991	1991	Гран-при Германии	circuit	Hockenheimring	6.802	m81c_hockenheim
+begp-1991	1991	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+itgp-1991	1991	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+jpgp-1991	1991	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1992	1992	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1992	1992	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1992	1992	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1992	1992	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.6	sarthe
+bgp-1992	1992	Гран-при Великобритании	circuit	Silverstone Circuit	5.226	m81c_silverstone
+gpacf-1992	1992	Гран-при Франции	circuit	Circuit de Nevers Magny-Cours	4.25	m81c_magny
+degp-1992	1992	Гран-при Германии	circuit	Hockenheimring	6.815	m81c_hockenheim
+begp-1992	1992	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+itgp-1992	1992	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+jpgp-1992	1992	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1993	1993	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1993	1993	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1993	1993	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1993	1993	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.6	sarthe
+bgp-1993	1993	Гран-при Великобритании	circuit	Silverstone Circuit	5.226	m81c_silverstone
+gpacf-1993	1993	Гран-при Франции	circuit	Circuit de Nevers Magny-Cours	4.25	m81c_magny
+degp-1993	1993	Гран-при Германии	circuit	Hockenheimring	6.815	m81c_hockenheim
+begp-1993	1993	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.94	m81c_spa
+itgp-1993	1993	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.8	monza
+jpgp-1993	1993	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1994	1994	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1994	1994	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1994	1994	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1994	1994	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.6	sarthe
+bgp-1994	1994	Гран-при Великобритании	circuit	Silverstone Circuit	5.057	m81c_silverstone
+gpacf-1994	1994	Гран-при Франции	circuit	Circuit de Nevers Magny-Cours	4.25	m81c_magny
+degp-1994	1994	Гран-при Германии	circuit	Hockenheimring	6.823	m81c_hockenheim
+begp-1994	1994	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	7.001	m81c_spa
+itgp-1994	1994	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.834	monza
+jpgp-1994	1994	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1995	1995	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1995	1995	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1995	1995	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1995	1995	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.6	sarthe
+bgp-1995	1995	Гран-при Великобритании	circuit	Silverstone Circuit	5.057	m81c_silverstone
+gpacf-1995	1995	Гран-при Франции	circuit	Circuit de Nevers Magny-Cours	4.25	m81c_magny
+degp-1995	1995	Гран-при Германии	circuit	Hockenheimring	6.823	m81c_hockenheim
+begp-1995	1995	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.968	m81c_spa
+itgp-1995	1995	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.834	monza
+jpgp-1995	1995	Гран-при Японии	circuit	Suzuka Circuit	5.859	m81c_suzuka
+daytona24-1996	1996	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1996	1996	Гран-при Монако	circuit	Circuit de Monaco	3.328	m81_monaco_1986
+indy-1996	1996	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1996	1996	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.6	sarthe
+gpacf-1996	1996	Гран-при Франции	circuit	Circuit de Nevers	4.25	m81c_magny
+bgp-1996	1996	Гран-при Великобритании	circuit	Silverstone Circuit	5.072	m81c_silverstone
+degp-1996	1996	Гран-при Германии	circuit	Hockenheimring	6.823	m81c_hockenheim
+begp-1996	1996	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.968	m81c_spa
+itgp-1996	1996	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.77	monza
+jpgp-1996	1996	Гран-при Японии	circuit	Suzuka Circuit	5.859	m81c_suzuka
+daytona24-1997	1997	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1997	1997	Гран-при Монако	circuit	Circuit de Monaco	3.36	m81_monaco_1986
+indy-1997	1997	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1997	1997	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.605	sarthe
+gpacf-1997	1997	Гран-при Франции	circuit	Circuit de Nevers	4.25	m81c_magny
+bgp-1997	1997	Гран-при Великобритании	circuit	Silverstone Circuit	5.14	m81c_silverstone
+degp-1997	1997	Гран-при Германии	circuit	Hockenheimring	6.823	m81c_hockenheim
+begp-1997	1997	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.968	m81c_spa
+itgp-1997	1997	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.77	monza
+jpgp-1997	1997	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1998	1998	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1998	1998	Гран-при Монако	circuit	Circuit de Monaco	3.367	m81_monaco_1986
+indy-1998	1998	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1998	1998	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.605	sarthe
+gpacf-1998	1998	Гран-при Франции	circuit	Circuit de Nevers Magny-Cours	4.25	m81c_magny
+bgp-1998	1998	Гран-при Великобритании	circuit	Silverstone Circuit	5.14	m81c_silverstone
+degp-1998	1998	Гран-при Германии	circuit	Hockenheimring	6.823	m81c_hockenheim
+begp-1998	1998	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.968	m81c_spa
+itgp-1998	1998	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.77	monza
+jpgp-1998	1998	Гран-при Японии	circuit	Suzuka Circuit	5.86	m81c_suzuka
+daytona24-1999	1999	24 часа Дайтоны	endurance	Daytona International Speedway (road course)	5.729	
+monaco-1999	1999	Гран-при Монако	circuit	Circuit de Monaco	3.367	m81_monaco_1986
+indy-1999	1999	Индианаполис 500	oval	Indianapolis Motor Speedway	4.023	indy
+lemans-1999	1999	24 часа Ле-Мана	endurance	Circuit de la Sarthe	13.605	sarthe
+gpacf-1999	1999	Гран-при Франции	circuit	Circuit de Nevers Magny-Cours	4.25	m81c_magny
+bgp-1999	1999	Гран-при Великобритании	circuit	Silverstone	5.14	m81c_silverstone
+degp-1999	1999	Гран-при Германии	circuit	Hockenheimring	6.823	m81c_hockenheim
+begp-1999	1999	Гран-при Бельгии	circuit	Circuit de Spa-Francorchamps	6.968	m81c_spa
+itgp-1999	1999	Гран-при Италии	circuit	Autodromo Nazionale di Monza	5.77	monza
+jpgp-1999	1999	Гран-при Японии	circuit	Suzuka	5.86	m81c_suzuka

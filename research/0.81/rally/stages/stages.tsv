@@ -1,0 +1,139 @@
+year	order	name	type	roads	start_place	start_lat	start_lon	finish_place	finish_lat	finish_lon	km	source
+1924	1	Concours de régularité Monaco-Col de Braus-Monaco	regularity	Col de Braus loop (unpaved)	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532	80	https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1925	1	Mont des Mules hill climb (added the year after 1924)	hill climb	Mont des Mules, above Monaco								https://www.motorlegend.com/histoire-automobile/la-legende-du-monte-carlo/8,11922.html
+1931	1	Acceleration and braking test introduced (replaces regularity)	acceleration-braking	Monaco	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://motorworld.de/muenchen/roehrl-historie
+1932	1	Mont des Mules hill climb (last event of the Monte Carlo week)	hill climb	Mont des Mules, gradient ~1 in 12							3	https://www.motorsportmagazine.com/archive/article/march-1932/21/mont-desimules-hill-climb
+1934	1	Acceleration/braking test (110 m) + Driving Skill Competition (replaces Mont des Mules)	acceleration-braking	Monaco	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532	0.11	https://www.motorsportmagazine.com/archive/article/november-1933/12/he-1934-monte-carlo-rally
+1935	1	Prescribed-figure manoeuvring test (200 m, reverse turn, figure eight, braking)	acceleration-braking	Monaco	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://motorworld.de/muenchen/roehrl-historie
+1936	1	Figure-of-eight / manoeuvring test at Monte Carlo (final test, 37 mph regularity before)	acceleration-braking		Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.motorsportmagazine.com/archive/article/february-1936/37/a-fantastic-monte-carlo-rally
+1937	1	Final regularity test (31 mph average, in traffic)	regularity	Monaco area	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.hagerty.co.uk/articles/monte-carlo-or-bust-part-1-the-early-years
+1938	1	Mountain regularity + speed test on the waterfront (decided result)	regularity / acceleration-braking	Monaco waterfront	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.hagerty.co.uk/articles/monte-carlo-or-bust-part-1-the-early-years
+1939	1	Eze hill climb (1 km, tie at 72.35 s) after speed test	hill climb	Eze hill climb	Eze	43.72861	7.36167				1	https://www.hagerty.co.uk/articles/monte-carlo-or-bust-part-1-the-early-years
+1949	1	Regularity test around the Principality	regularity	around Monaco	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532	17	https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1950	1	Final regularity test (only 5 zero-penalty crews; Becquart won)	regularity	Monaco	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.motorsportmagazine.com/archive/article/march-1950/25/the-monte-carlo-rally-3/
+1951	1	Regularity on Monaco Grand Prix circuit	regularity	GP circuit	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1952	1	Col de Braus / Col de Castillon loop at 45 km/h, 2 known + 1 secret control	regularity	Col de Braus, Col de Castillon	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://motorworld.de/muenchen/roehrl-historie
+1953	1	Col de Braus navigation test + 250 m acceleration/braking	regularity / acceleration-braking	Col de Braus; Monaco	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532	74	https://www.irishjagclub.ie/galleries/monte-carlo-rally
+1954	1	Col des Leques special test (first SS) + GP-circuit regularity	special stage / regularity	Col des Leques; Monaco GP circuit								https://motorworld.de/muenchen/roehrl-historie
+1955	1	Final parcours (320 km, Alpes du Sud) introduced	mountain circuit	Alpes du Sud	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532	320	https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1956	1	Mountain circuit incl. Turini (~250 mi) + Mont des Mules braking test	mountain circuit	Col du Rochette, Mont des Mules, Col de Turini	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.motorsportmagazine.com/archive/article/february-1956/28/the-26th-monte-carlo-rally
+1956	2	Mont des Mules hill climb cancelled; replaced by harbour-front driving test (Fabregas Mercedes 300SL won in 60.0 s)	acceleration-braking		Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.motorsportmagazine.com/archive/article/march-1956/13/matters-of-moment-march-1956
+1956	3	Col du Rochette (45 km timed) then Mont des Mules braking test, before the mountain circuit	regularity / acceleration-braking					Monaco	43.73064	7.42532	45	https://www.motorsportmagazine.com/archive/article/february-1956/28/the-26th-monte-carlo-rally
+1961	1	Final test on Monaco Grand Prix circuit (top 120)	circuit race	GP circuit	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1962	1	Final test on Monaco Grand Prix circuit (top 120)	circuit race	GP circuit	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1963	1	Final test on Monaco Grand Prix circuit (top 120)	circuit race	GP circuit	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1964	1	Final test on Monaco Grand Prix circuit (top 120)	circuit race	GP circuit	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532		https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1965	1	Parcours complémentaire (mountain circuit), 610 km, 6 SS, Turini x3	mountain circuit	Moulinet-La Bollène-Turini	Monaco	43.73064	7.42532	Monaco	43.73064	7.42532	610	https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1965	2	Moulinet - Col de Turini - La Bollène	special stage	Col de Turini	Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	23	https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1965	3	Sospel - Notre-Dame de la Menour (1965-68)	special stage	N566 Gorges du Piaon	Sospel	43.87806	7.44917				6	https://www.automag.be/?+Centenaire-du-Rallye-Monte-Carlo+
+1967	1	Moulinet - Col de Turini - La Bollène (SS8,10,12)	special stage	Col de Turini	Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	23	https://ewrc-results.com/event/14882-rallye-automobile-monte-carlo/itinerary
+1967	2	St Sauveur - Col de la Couillole - Beuil (SS9,11)	special stage	Col de la Couillole	Saint-Sauveur-sur-Tinée	44.08472	7.10556	Beuil	44.0958	6.9883	21	https://ewrc-results.com/event/14882-rallye-automobile-monte-carlo/itinerary
+1967	3	Notre Dame de la Menour (SS7)	special stage		Sospel	43.87806	7.44917				6	https://ewrc-results.com/event/14882-rallye-automobile-monte-carlo/itinerary
+1968	1	Moulinet - Col de Turini - La Bollène (x3, night final)	special stage	Col de Turini	Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167		https://tepas.mmsh.fr/wp-content/uploads/2022/11/DOC-0008-003.pdf
+1968	2	St Sauveur - Col de la Couillole - Beuil (decided win for Elford)	special stage	D30 Col de la Couillole	Saint-Sauveur-sur-Tinée	44.08472	7.10556	Beuil	44.0958	6.9883		https://newsroom.porsche.com/en/christophorus/issue-382/porsche-911-rally-monte-carlo-1968-vic-elford-13947.html
+1968	3	Sospel - N-D de la Menour	special stage	N566	Sospel	43.87806	7.44917				6	https://tepas.mmsh.fr/wp-content/uploads/2022/11/DOC-0008-003.pdf
+1969	1	Col de la Madone et des Banquettes (SS16; replaced Menour)	special stage	Col de la Madone, Col des Banquettes	Peille	43.8039	7.4028	Peille	43.8039	7.4028		https://ewrc-results.com/event/11645-rallye-automobile-monte-carlo/itinerary
+1970	1	Epreuve complementaire: 7 SS, 153 km (Monaco-Moulinet-St Sauveur-Puget-Theniers-La Bollene-Monaco); stage names not extracted	mountain circuit		Monaco	43.73064	7.42532	Monaco	43.73064	7.42532	153	https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1970
+1971	1	Le Moulinet - La Bollène (Col de Turini) (SS12,14)	special stage	Col de Turini	Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	23	https://ewrc-results.com/event/14320-rallye-automobile-monte-carlo/itinerary
+1971	2	Saint-Sauveur - Beuil (Col de la Couillole) (SS13)	special stage	Col de la Couillole	Saint-Sauveur-sur-Tinée	44.08472	7.10556	Beuil	44.0958	6.9883	24	https://ewrc-results.com/event/14320-rallye-automobile-monte-carlo/itinerary
+1971	3	Col de la Madone de Gorbio - Col des Banquettes (SS11); SS17 reverse 28 km	special stage	Col de la Madone	Col de la Madone de Gorbio	43.80307	7.42323				18	https://ewrc-results.com/event/14320-rallye-automobile-monte-carlo/itinerary
+1972	1	La Bollène - Le Moulinet (Col de Turini) (SS13)	special stage	Col de Turini	La Bollène-Vésubie	43.99056	7.33167				23	https://ewrc-results.com/event/14071-rallye-automobile-monte-carlo/itinerary
+1972	2	Col de la Couillole (SS14)	special stage	Col de la Couillole							24	https://ewrc-results.com/event/14071-rallye-automobile-monte-carlo/itinerary
+1972	3	Col des Banquettes - Col de la Madone (SS16, last)	special stage	Col de la Madone							18	https://ewrc-results.com/event/14071-rallye-automobile-monte-carlo/itinerary
+1973	1	Col Banquettes - Col de la Madone (SS18, last SS; Andruet beat Andersson)	special stage	Col de la Madone							18	https://ewrc-results.com/event/12745-rallye-automobile-monte-carlo/itinerary
+1973	2	St Sauveur - Beuil (Couillole) (SS14,16)	special stage	Col de la Couillole	Saint-Sauveur-sur-Tinée	44.08472	7.10556	Beuil	44.0958	6.9883	24	https://ewrc-results.com/event/12745-rallye-automobile-monte-carlo/itinerary
+1973	3	Col de Turini (3 passes)	special stage	Col de Turini								https://fr.wikipedia.org/wiki/Rallye_Monte-Carlo_1973
+1975	1	Col de Turini 1-3 (SS15,18,21)	special stage	Col de Turini							17	https://ewrc-results.com/event/12237-rallye-automobile-monte-carlo/itinerary
+1975	2	Col Segra 1-3 (SS14,17,20; dirt)	special stage	Col des Banquettes - Col Segra - Col de Braus							17	https://ewrc-results.com/event/12237-rallye-automobile-monte-carlo/itinerary
+1975	3	Col de la Couillole 2-3 (SS19,22)	special stage	Col de la Couillole							20	https://ewrc-results.com/event/12237-rallye-automobile-monte-carlo/itinerary
+1976	1	Col de la Madone 1-3 (SS15,18,21)	special stage	Col de la Madone							20	https://ewrc-results.com/event/11997-rallye-automobile-monte-carlo/itinerary
+1976	2	Saint-Sauveur - Col de la Couillole 1-3 (SS17,20,23)	special stage	Col de la Couillole	Saint-Sauveur-sur-Tinée	44.08472	7.10556				23	https://ewrc-results.com/event/11997-rallye-automobile-monte-carlo/itinerary
+1977	1	Col de la Madone - Ste. Agnes (SS27, last)	special stage	Col de la Madone							8.5	https://ewrc-results.com/event/11464-rallye-automobile-monte-carlo/itinerary
+1977	2	Col de la Madone - Peille 1 (SS19)	special stage	Col de la Madone				Peille	43.8039	7.4028	18	https://ewrc-results.com/event/11464-rallye-automobile-monte-carlo/itinerary
+1977	3	Roquesteron - Bouyon 2 (SS26)	special stage								19	https://ewrc-results.com/event/11464-rallye-automobile-monte-carlo/itinerary
+1978	1	Col de Turini 1 (SS22)	special stage		Col de Turini	43.9778	7.3917				22	https://ewrc-results.com/event/10858-rallye-automobile-monte-carlo-1978/itinerary
+1978	2	Col de la Couillole 1 (SS23)	special stage		Col de la Couillole	44.1	7.02278				22	https://ewrc-results.com/event/10858-rallye-automobile-monte-carlo-1978/itinerary
+1978	3	Col de la Madone (SS25)	special stage		Peille	43.8039	7.4028				18	https://ewrc-results.com/event/10858-rallye-automobile-monte-carlo-1978/itinerary
+1978	4	Roquesteron 2 (SS24)	special stage		Roquestéron	43.87472	7.00528				19	https://ewrc-results.com/event/10858-rallye-automobile-monte-carlo-1978/itinerary
+1979	1	Moulinet - La Bollène 1 (SS22)	special stage		Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	22	https://ewrc-results.com/event/1594-rallye-automobile-monte-carlo-1979/itinerary
+1979	2	St Sauveur 1 (SS23)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556				21	https://ewrc-results.com/event/1594-rallye-automobile-monte-carlo-1979/itinerary
+1979	3	Col des Banquettes (SS21)	special stage		Col des Banquettes						11	https://ewrc-results.com/event/1594-rallye-automobile-monte-carlo-1979/itinerary
+1979	4	Burzet (SS1)	special stage		Burzet	44.74083	4.24528				27	https://ewrc-results.com/event/1594-rallye-automobile-monte-carlo-1979/itinerary
+1980	1	Col de Turini 1 (SS25)	special stage		Col de Turini	43.9778	7.3917				22	https://ewrc-results.com/event/1593-rallye-automobile-monte-carlo-1980/itinerary
+1980	2	Col de la Couillole 1 (SS29)	special stage		Col de la Couillole	44.1	7.02278				22	https://ewrc-results.com/event/1593-rallye-automobile-monte-carlo-1980/itinerary
+1980	3	Col des Banquettes (SS24)	special stage		Col des Banquettes						11	https://ewrc-results.com/event/1593-rallye-automobile-monte-carlo-1980/itinerary
+1980	4	Burzet (SS13)	special stage		Burzet	44.74083	4.24528				32	https://ewrc-results.com/event/1593-rallye-automobile-monte-carlo-1980/itinerary
+1981	1	Moulinet - La Bollène 1 (SS7)	special stage		Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	22	https://ewrc-results.com/event/1592-rallye-automobile-monte-carlo-1981/itinerary
+1981	2	St Sauveur - Beuil (SS26)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556	Beuil	44.0958	6.9883	21	https://ewrc-results.com/event/1592-rallye-automobile-monte-carlo-1981/itinerary
+1981	3	Burzet - Mezilhac (SS14)	special stage		Burzet	44.74083	4.24528				32	https://ewrc-results.com/event/1592-rallye-automobile-monte-carlo-1981/itinerary
+1981	4	Pont des Miolans - St Auban 1 (SS8)	special stage								24	https://ewrc-results.com/event/1592-rallye-automobile-monte-carlo-1981/itinerary
+1982	1	Moulinet - La Bollène Vésubie 1 (SS10)	special stage		Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	22.4	https://ewrc-results.com/event/1591-rallye-automobile-monte-carlo-1982/itinerary
+1982	2	St Sauveur - Beuil (SS25)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556	Beuil	44.0958	6.9883	21.91	https://ewrc-results.com/event/1591-rallye-automobile-monte-carlo-1982/itinerary
+1982	3	Col de la Madone - Col des Banquettes (SS23)	special stage		Peille	43.8039	7.4028				18.44	https://ewrc-results.com/event/1591-rallye-automobile-monte-carlo-1982/itinerary
+1982	4	Burzet - Mezilhac (SS19)	special stage		Burzet	44.74083	4.24528				33.11	https://ewrc-results.com/event/1591-rallye-automobile-monte-carlo-1982/itinerary
+1983	1	Col de Turini 1 (SS23)	special stage		Col de Turini	43.9778	7.3917				22	https://ewrc-results.com/event/1590-rallye-automobile-monte-carlo-1983/itinerary
+1983	2	St Saveur 1 (SS24)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556				22	https://ewrc-results.com/event/1590-rallye-automobile-monte-carlo-1983/itinerary
+1983	3	Col de la Madone 1 (SS22)	special stage		Peille	43.8039	7.4028				18	https://ewrc-results.com/event/1590-rallye-automobile-monte-carlo-1983/itinerary
+1983	4	Burzet (SS13)	special stage		Burzet	44.74083	4.24528				32	https://ewrc-results.com/event/1590-rallye-automobile-monte-carlo-1983/itinerary
+1984	1	Col de Turini 1 (SS22)	special stage		Col de Turini	43.9778	7.3917				22.4	https://www.rally-maps.com/Rallye-Monte-Carlo-1984
+1984	2	St Sauveur 1 (SS23)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556				22.0	https://www.rally-maps.com/Rallye-Monte-Carlo-1984
+1984	3	Col de la Madone 1 (SS21)	special stage		Peille	43.8039	7.4028				18.0	https://www.rally-maps.com/Rallye-Monte-Carlo-1984
+1984	4	Loda 1 (SS20)	special stage								16.5	https://www.rally-maps.com/Rallye-Monte-Carlo-1984
+1985	1	Moulinet - La Bollène Vésubie 1 (SS25)	special stage		Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	22.4	https://ewrc-results.com/event/509-rallye-automobile-de-monte-carlo-1985/itinerary
+1985	2	St-Sauveur-sur-Tinée - Beuil 1 (SS26)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556	Beuil	44.0958	6.9883	22.4	https://ewrc-results.com/event/509-rallye-automobile-de-monte-carlo-1985/itinerary
+1985	3	Peille 1 (SS24)	special stage		Peille	43.8039	7.4028				18.6	https://ewrc-results.com/event/509-rallye-automobile-de-monte-carlo-1985/itinerary
+1985	4	Burzet (SS7)	special stage		Burzet	44.74083	4.24528				45	https://ewrc-results.com/event/509-rallye-automobile-de-monte-carlo-1985/itinerary
+1986	1	Col de Turini 1 (SS27)	special stage		Col de Turini	43.9778	7.3917				22.4	http://www.juwra.com/monte_carlo_1986_itinerary.html
+1986	2	Col de la Madone 1 (SS26)	special stage		Peille	43.8039	7.4028				18.0	http://www.juwra.com/monte_carlo_1986_itinerary.html
+1986	3	St Sauveur 1 (SS28)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556				22.0	http://www.juwra.com/monte_carlo_1986_itinerary.html
+1986	4	Burzet (SS12)	special stage		Burzet	44.74083	4.24528				45.5	http://www.juwra.com/monte_carlo_1986_itinerary.html
+1987	1	Col de Turini (SS23)	special stage		Col de Turini	43.9778	7.3917				22.53	https://ewrc-results.com/event/1576-rallye-automobile-monte-carlo-1987/itinerary
+1987	2	Col de la Madone (SS22)	special stage		Peille	43.8039	7.4028				18.11	https://ewrc-results.com/event/1576-rallye-automobile-monte-carlo-1987/itinerary
+1987	3	Col de la Couillole (SS24)	special stage		Col de la Couillole	44.1	7.02278				22.13	https://ewrc-results.com/event/1576-rallye-automobile-monte-carlo-1987/itinerary
+1987	4	Burzet (SS10)	special stage		Burzet	44.74083	4.24528				27.65	https://ewrc-results.com/event/1576-rallye-automobile-monte-carlo-1987/itinerary
+1988	1	Col de Turini 1 (SS19)	special stage		Col de Turini	43.9778	7.3917				22	https://ewrc-results.com/event/1575-rallye-automobile-monte-carlo-1988/itinerary
+1988	2	Col de la Madone 1 (SS18)	special stage		Peille	43.8039	7.4028				18	https://ewrc-results.com/event/1575-rallye-automobile-monte-carlo-1988/itinerary
+1988	3	Col de la Couillole 1 (SS20)	special stage		Col de la Couillole	44.1	7.02278				22	https://ewrc-results.com/event/1575-rallye-automobile-monte-carlo-1988/itinerary
+1988	4	Burzet (SS5)	special stage		Burzet	44.74083	4.24528				45	https://ewrc-results.com/event/1575-rallye-automobile-monte-carlo-1988/itinerary
+1989	1	Col de Turini 1 (SS16)	special stage		Col de Turini	43.9778	7.3917				22.55	https://ewrc-results.com/event/1574-rallye-automobile-monte-carlo-1989/itinerary
+1989	2	Col de la Madone 1 (SS15)	special stage		Peille	43.8039	7.4028				18.38	https://ewrc-results.com/event/1574-rallye-automobile-monte-carlo-1989/itinerary
+1989	3	Col de la Couillole (SS22)	special stage		Col de la Couillole	44.1	7.02278				22.11	https://ewrc-results.com/event/1574-rallye-automobile-monte-carlo-1989/itinerary
+1989	4	Burzet (SS4)	special stage		Burzet	44.74083	4.24528				45	https://ewrc-results.com/event/1574-rallye-automobile-monte-carlo-1989/itinerary
+1990	1	Moulinet - La Bollène Vésubie 1 (SS20)	special stage		Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	22.28	https://ewrc-results.com/event/641-rallye-automobile-monte-carlo-1990/itinerary
+1990	2	St Sauveur sur Tinée - Beuil 1 (SS22)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556	Beuil	44.0958	6.9883	21.86	https://ewrc-results.com/event/641-rallye-automobile-monte-carlo-1990/itinerary
+1990	3	Peira Cava - Col de Turini (SS1)	special stage		Peïra-Cava	43.93486	7.36345	Col de Turini	43.9778	7.3917	2.27	https://ewrc-results.com/event/641-rallye-automobile-monte-carlo-1990/itinerary
+1990	4	Burzet (SS7)	special stage		Burzet	44.74083	4.24528				43.89	https://ewrc-results.com/event/641-rallye-automobile-monte-carlo-1990/itinerary
+1991	1	Peïra-Cava - Col de Turini (SS1)	special stage		Peïra-Cava	43.93486	7.36345	Col de Turini	43.9778	7.3917	6.29	https://ewrc-results.com/event/650-rallye-automobile-monte-carlo-1991/entry/45769
+1991	2	Moulinet - La Bollène Vésubie 1 (SS19)	special stage		Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	22.21	https://ewrc-results.com/event/650-rallye-automobile-monte-carlo-1991/entry/45769
+1991	3	Col de la Madone 1 (SS22)	special stage		Peille	43.8039	7.4028				18.46	https://ewrc-results.com/event/650-rallye-automobile-monte-carlo-1991/entry/45769
+1992	1	Col de Turini 1 (SS1)	special stage		Col de Turini	43.9778	7.3917				10.63	https://ewrc-results.com/event/625-rallye-automobile-monte-carlo-1992/itinerary
+1992	2	Col de Turini 2 (SS19)	special stage		Col de Turini	43.9778	7.3917				22.21	https://ewrc-results.com/event/625-rallye-automobile-monte-carlo-1992/itinerary
+1992	3	Col de la Couillole 1 (SS20)	special stage		Col de la Couillole	44.1	7.02278				22.15	https://ewrc-results.com/event/625-rallye-automobile-monte-carlo-1992/itinerary
+1992	4	Burzet (SS7)	special stage		Burzet	44.74083	4.24528				41.41	https://ewrc-results.com/event/625-rallye-automobile-monte-carlo-1992/itinerary
+1993	1	Col de Turini 1 (SS1)	special stage		Col de Turini	43.9778	7.3917				22.21	https://ewrc-results.com/event/528-rallye-automobile-monte-carlo-1993/itinerary
+1993	2	Col de la Couillole (SS19)	special stage		Col de la Couillole	44.1	7.02278				22.15	https://ewrc-results.com/event/528-rallye-automobile-monte-carlo-1993/itinerary
+1993	3	Burzet (SS7)	special stage		Burzet	44.74083	4.24528				41.41	https://ewrc-results.com/event/528-rallye-automobile-monte-carlo-1993/itinerary
+1993	4	St Pierreville - Antraigues (SS6)	special stage		Saint-Pierreville	44.81667	4.48778				35.97	https://ewrc-results.com/event/528-rallye-automobile-monte-carlo-1993/itinerary
+1994	1	Moulinet - La Bollène Vésubie (SS17)	special stage		Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	22.21	https://ewrc-results.com/event/511-rallye-automobile-de-monte-carlo-1994/itinerary
+1994	2	St Sauveur - Beuil (SS18)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556	Beuil	44.0958	6.9883	22.15	https://ewrc-results.com/event/511-rallye-automobile-de-monte-carlo-1994/itinerary
+1994	3	Burzet - St Martial (SS3)	special stage		Burzet	44.74083	4.24528	Saint-Martial	44.86833	4.27556	41.41	https://ewrc-results.com/event/511-rallye-automobile-de-monte-carlo-1994/itinerary
+1994	4	St Pierreville - Antraigues (SS1)	special stage		Saint-Pierreville	44.81667	4.48778				35.97	https://ewrc-results.com/event/511-rallye-automobile-de-monte-carlo-1994/itinerary
+1995	1	Moulinet - La Bollène Vésubie (SS16)	special stage		Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	23.24	https://ewrc-results.com/event/496-rallye-automobile-monte-carlo-1995/itinerary
+1995	2	Saint-Sauveur (SS17)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556				14.77	https://ewrc-results.com/event/496-rallye-automobile-monte-carlo-1995/itinerary
+1995	3	Burzet - Saint-Martial (SS3)	special stage		Burzet	44.74083	4.24528	Saint-Martial	44.86833	4.27556	41.27	https://ewrc-results.com/event/496-rallye-automobile-monte-carlo-1995/itinerary
+1995	4	Loda - Lucéram (SS15)	special stage					Lucéram	43.88333	7.36139	16.49	https://ewrc-results.com/event/496-rallye-automobile-monte-carlo-1995/itinerary
+1996	1	Moulinet - La Bollène Vésubie (SS16)	special stage		Moulinet	43.9425	7.4128	La Bollène-Vésubie	43.99056	7.33167	23.24	https://ewrc-results.com/event/491-rallye-automobile-monte-carlo-1996/itinerary
+1996	2	St Sauveur (SS17)	special stage		Saint-Sauveur-sur-Tinée	44.08472	7.10556				14.77	https://ewrc-results.com/event/491-rallye-automobile-monte-carlo-1996/itinerary
+1996	3	Burzet - St Martial (SS3)	special stage		Burzet	44.74083	4.24528	Saint-Martial	44.86833	4.27556	30.57	https://ewrc-results.com/event/491-rallye-automobile-monte-carlo-1996/itinerary
+1996	4	Loda - Lucéram 1 (SS15)	special stage					Lucéram	43.88333	7.36139	16.49	https://ewrc-results.com/event/491-rallye-automobile-monte-carlo-1996/itinerary
+1997	1	La Bollène Vésubie - Moulinet (SS17)	special stage		La Bollène-Vésubie	43.99056	7.33167	Moulinet	43.9425	7.4128	12	https://ewrc-results.com/event/164-rallye-automobile-monte-carlo-1997/itinerary
+1997	2	Beuil - St Sauveur sur Tinée (SS16)	special stage		Beuil	44.0958	6.9883	Saint-Sauveur-sur-Tinée	44.08472	7.10556	22.91	https://ewrc-results.com/event/164-rallye-automobile-monte-carlo-1997/itinerary
+1997	3	Burzet - St Martial (SS5)	special stage		Burzet	44.74083	4.24528	Saint-Martial	44.86833	4.27556	29.97	https://ewrc-results.com/event/164-rallye-automobile-monte-carlo-1997/itinerary
+1997	4	St Pierreville - Antraigues (SS4)	special stage		Saint-Pierreville	44.81667	4.48778				29.68	https://ewrc-results.com/event/164-rallye-automobile-monte-carlo-1997/itinerary
+1998	1	Peïra Cava - La Bollène Vésubie 1 (SS2)	special stage		Peïra-Cava	43.93486	7.36345	La Bollène-Vésubie	43.99056	7.33167	16.7	https://ewrc-results.com/event/136-rallye-automobile-monte-carlo-1998/itinerary
+1998	2	Lucéram - Peïra Cava 1 (SS1)	special stage		Lucéram	43.88333	7.36139	Peïra-Cava	43.93486	7.36345	9.65	https://ewrc-results.com/event/136-rallye-automobile-monte-carlo-1998/itinerary
+1998	3	St. Jean La Rivière - Levens 1 (SS11)	special stage		Utelle	43.91861	7.24806	Levens	43.86167	7.22528	11.97	https://ewrc-results.com/event/136-rallye-automobile-monte-carlo-1998/itinerary
+1998	4	Les 4 Chemins - Roquesteron (SS18)	special stage					Roquestéron	43.87472	7.00528	32.56	https://ewrc-results.com/event/136-rallye-automobile-monte-carlo-1998/itinerary
+1999	1	Sospel - La Bollène 1 (SS9)	special stage		Sospel	43.87806	7.44917	La Bollène-Vésubie	43.99056	7.33167	33.65	https://ewrc-results.com/event/122-rallye-automobile-de-monte-carlo-1999/itinerary
+1999	2	Lantosque - Lucéram 1 (SS10)	special stage		Lantosque	43.97444	7.31306	Lucéram	43.88333	7.36139	20.87	https://ewrc-results.com/event/122-rallye-automobile-de-monte-carlo-1999/itinerary
+1999	3	Entrevaux - St. Pierre (SS8)	special stage		Entrevaux	43.94944	6.81083				30.73	https://ewrc-results.com/event/122-rallye-automobile-de-monte-carlo-1999/itinerary

@@ -47,7 +47,7 @@ require('./harness.js')(`{
   /* ---------- 6. СССР ---------- */
   {seed(7);START1895=true;newGame('custom','ru','','normal','Т');const s=G;s.soviet={ev:{},res:{}};s.y=1991;s.m=11;s.pending=[];s.cash=1e7;let e='';try{suCheck(s);s.y=1992;s.m=0;s.pending=[];suCheck(s);}catch(x){e=x.message;}CK(!e&&!s.soviet&&s.exSoviet&&s.exSoviet.y===1992,'январь 1992 года: плана больше нет, завод — акционерное общество '+e);CK(suWho(1975)==='Министерство автомобильной промышленности'&&suWho(1960)==='Совнархоз','главк по годам');}
   /* ---------- 7. гонки, выставки, события ---------- */
-  {let mx=0,mm=0;for(let y=1961;y<=1999;y++){const L=RACES.filter(r=>r.y===y);mx=Math.max(mx,L.length);for(let m=0;m<12;m++)mm=Math.max(mm,L.filter(r=>r.m===m).length);CK(L.length>=10&&['monaco','indy','lemans','itgp'].every(id=>L.some(r=>r.id===id)),y+': в календаре не меньше десяти гонок, Монако, Инди, Ле-Ман и Монца на месте');}
+  {let mx=0,mm=0;for(let y=1961;y<=1999;y++){const L=RACES.filter(r=>r.y===y&&!r.reg81);mx=Math.max(mx,L.length);   /* 0.81 · трассы: региональные гонки КНР (Макао, Гонконг — Пекин) — только при присутствии в Китае, в предел сезона не входят */for(let m=0;m<12;m++)mm=Math.max(mm,L.filter(r=>r.m===m).length);CK(L.length>=10&&['monaco','indy','lemans','itgp'].every(id=>L.some(r=>r.id===id)),y+': в календаре не меньше десяти гонок, Монако, Инди, Ле-Ман и Монца на месте');}
     CK(mx<=12&&mm<=3,'не больше двенадцати гонок в год и трёх в месяц (до '+mx+' и '+mm+')');
     CK(WC_IDS[1985].includes('monaco')&&WC_IDS[1999].includes('jpgp')&&CHAMPS.wrc.years(1980)&&!CHAMPS.wrc.years(1970)&&champValue('wc',{y:1995},1,false)===10&&champValue('wc',{y:1970},1,false)===9&&champValue('wc',{y:1955},1,false)===8,'чемпионаты: «Формула-1» по годам, ралли с 1973 года, очки за победу 8 → 9 → 10');
     CK(formulaAt(1970).id==='f66'&&formulaAt(1990).id==='f89'&&formulaAt(1955).id==='f54','формулы по годам');
@@ -87,7 +87,7 @@ require('./harness.js')(`{
       const cheap={...md,price:4200};CK(exoticW(cheap,'us',s,4200)===0,'машине по цене класса эта правка ничего не добавляет');
       s.y=1955;CK(exoticW(md,'us',s,13900)===0,'до 1961 года суперкаров в спросе нет');}
     // главы марок и пробеги
-    CK(rivalHead('Maxwell / Chrysler',1973)===null&&rivalHead('Maxwell / Chrysler',1935)&&trialRoute('us',1973)[1]!==trialRoute('us',1925)[1],'в 1973 году вызов бросает не Уолтер Крайслер и не по дороге Линкольна');
+    CK((h73=>!h73||!/Уолтер Крайслер/.test(h73.n))(rivalHead('Maxwell / Chrysler',1973))&&rivalHead('Maxwell / Chrysler',1935)&&trialRoute('us',1973)[1]!==trialRoute('us',1925)[1],'в 1973 году вызов бросает не Уолтер Крайслер (0.81: глава года — '+((rivalHead('Maxwell / Chrysler',1973)||{}).n||'никто')+') и не по дороге Линкольна');
     /* ---------- 0.72: антимонопольное право США, малый завод, имя соперников ---------- */
     START1895=false;seed(11);BOTS_OFF=false;newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];
       CK(s.lateStart===1&&capEff(s)>=1900&&capEff(s)<=2100&&s.cash>1e7&&md.lic===1&&!isTruck(md)&&s.tech.line>=1,'свой герой 1973 года: малый завод на две тысячи машин в месяц, касса '+Math.round(s.cash/1e6)+' млн, лицензионная модель, техника своего времени');

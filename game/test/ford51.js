@@ -56,7 +56,7 @@ function free(){return G.cash-reserve();}
 // новая модель: сборка по образцу эпохи, затем — стиль автора: всё новейшее, что дало КБ раньше истории, если рама выдержит и оценка не падает
 function gain(d){const m=designMd(G,d);return (m.price*(1-dMargin(G))-unitCost(m,G))*m.vol;}
 function newModel(kind){let md=autoDesign(kind,G,null,process.env.NOCAPD?null:{cap:true});   // 0.51, этап 4б: кнопка «Самая прибыльная» считает с мощностью завода
-  if(RDX)['e','g','c','k','w'].forEach(k=>{const arr=PART_CATS.find(c=>c.k===k).arr().filter(x=>!x.moto&&x.y>G.y&&G.rd.early.includes(x.id)).sort((a,b)=>b.y-a.y);
+  if(RDX&&!['moto','moped','scooter','moside'].includes(kind))['e','g','c','k','w'].forEach(k=>{const arr=PART_CATS.find(c=>c.k===k).arr().filter(x=>!x.moto&&x.y>G.y&&G.rd.early.includes(x.id)).sort((a,b)=>b.y-a.y);
     // 0.51, этап 2: «запас» больше не окупается сам — новинку ставим, только если с ней модель приносит больше (цена по достоинству минус себестоимость, на ожидаемый выпуск)
     for(const x of arr){const t={...md,[k]:x.id};if(overpower(t))continue;let a=0,b=0;try{a=gain(md);b=gain(t);}catch(_){}if(b>a*1.02){md=t;break;}}});
   let tc=0;try{tc=toolingCost(md,G);}catch(_){}   // 0.51: оснастка при запуске — по масштабу завода
@@ -77,7 +77,7 @@ function raceCarMonth(){if(pAvg()<=0||G.models.some(m=>m.status==='dev'))return;
   let tc=0;try{tc=toolingCost(md,G);}catch(_){}const dc=devCost(md,G);if(free()<dc*2.5+tc*1.5)return;G.cash-=dc;
   const m={...md,id:G.nextId++,name:'Гоночная '+G.nextId,paint:'#a00',plan:'auto',status:'dev',devLeft:devMonths(md),launched:0,stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,racer:1};
   m.price=Math.round(refPrice(m,G)/10)*10;G.models.push(m);lastRaceCar=mi(G);if(cur){cur.status='off';cur.stock=0;}}
-function retireOld(){G.models.filter(m=>m.status==='prod'&&!m.from&&!m.racer).forEach(m=>{const newer=G.models.some(x=>x.status==='prod'&&!x.from&&!x.racer&&x.id>m.id&&mi(G)-x.launched>=4);if(newer){m.status='off';G.cash+=m.stock*m.price*0.6;m.stock=0;}});}
+function retireOld(){G.models.filter(m=>m.status==='prod'&&!m.from&&!m.racer).forEach(m=>{const newer=G.models.some(x=>x.status==='prod'&&!x.from&&!x.racer&&x.id>m.id&&mi(G)-x.launched>=4&&(!LINE81_K||line81Is(x)===line81Is(m)));if(newer){m.status='off';G.cash+=m.stock*m.price*0.6;m.stock=0;}});}
 // КБ стилем автора: бюро растёт, пока хватает денег; все места заняты; сначала — прототипы будущих деталей, потом улучшения своих
 function labMonth(){
   const pa=pAvg();if(pa<=0)return;   // пока завод не кормит себя — как помощник: без опережающих трат
@@ -111,11 +111,21 @@ function supMonth(){if(process.env.NOSUP||pAvg()<=0||G.y<1908)return;
     const p=u?supPrice(G,S,M*2-u.cover):supPrice(G,S,M*2);if(p>S.cut*M*12*S.P*1.6)continue;   // мал закуп — завод-поставщик не окупится
     if(free()<p*1.3)continue;const c0=G.cash;if(supBuy(G,S.k)){supN++;supSpent+=c0-G.cash;}return;}}
 let buys=0,buyY=0,ctN=0;
+// 0.81 · экономика (5.13): LINE=truck|moto — «бот своего дела». В 0.80 замер показал: бот-помощник уходит от своего дела в выгоднейший класс
+// (грузовиков 0 с 1961 года, мотоциклов 0). Так и было бы у слабой фирмы, но Mazda делала грузовики рядом с R360, а Honda — мотоциклы рядом с T360.
+// Бот своего дела держит в серии лучшую модель своего ряда (выбор — «Самая прибыльная» среди видов ряда) и меняет её раз в 4 года; легковые — как прежде.
+const LINE81=process.env.LINE||'',LINE81_K={truck:['truck','van','tri'],moto:['moto','moped','scooter','moside']}[LINE81]||null;let line81Last=-99;
+function line81Is(m){try{const k=designKind(m);return LINE81_K.includes(k);}catch(_){return false;}}
+function line81Month(){if(!LINE81_K)return;const mine=G.models.filter(m=>(m.status==='prod'||m.status==='dev')&&line81Is(m));
+  if(mine.some(m=>m.status==='dev'))return;const cur=mine.filter(m=>m.status==='prod').sort((a,b)=>b.id-a.id)[0];if(cur&&mi(G)-line81Last<48)return;if(mi(G)<6)return;
+  let bk=null,bv=-Infinity;for(const k of LINE81_K){if(k==='tri'&&!(TRI_MKT81&&TRI_MKT81[G.country]))continue;let v=-Infinity;try{v=designValue(autoDesign(k,G,null,{cap:true}),G,designRoom(G,k));}catch(_){}if(v>bv){bv=v;bk=k;}}
+  if(!bk)return;const m=newModel(bk);if(m){m.line81=1;line81Last=mi(G);}}
 function month(){const act=G.models.filter(m=>m.status==='prod'),dev=G.models.filter(m=>m.status==='dev');
   const gap=FORD&&pAvg()>0?36:48;// 0.60, этап 6, часть 2: партия с историческим стартом слушает совет «ловушка класса» (17-advisor.js, classTrap) — полгода убытка и
   // в другом классе «Самая прибыльная» окупается: новая модель в этом классе, не раньше чем через год после прошлой
   const CT=G.y0!=null&&!dev.length&&mi(G)-lastDesign>=12&&!process.env.NOCT?classTrap(G):null;if(CT)ctN++;
   if(!dev.length&&(CT||mi(G)-lastDesign>=gap)&&mi(G)>=6)newModel(CT?CT.k:cls());retireOld();
+  if(LINE81)line81Month();   // 0.81 (5.13): бот своего дела — модель своего ряда (грузовики, мотоциклы) живёт рядом с легковыми
   if(FORD)try{trimMonth();}catch(e){if(!QUIET)console.log('trim',e.message);}
   if(RDX)labMonth();if(RACE){raceCarMonth();raceMonth();}
   if(FORD)try{supMonth();}catch(e){if(!QUIET)console.log('sup',e.message);}

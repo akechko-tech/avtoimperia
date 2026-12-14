@@ -146,9 +146,9 @@ require('./harness.js')(`{
          for(const k of CHAR_K){try{const D=xCharData(md,s,k);n2++;if(D.extra.some(x=>x.rest))r2.push(pk+y+g+k);}catch(e){}}try{const D=xCostData(md,s);n2++;if(Math.abs(D.rest)>=1&&Math.abs(D.rest)>D.uc*0.002)r2.push(pk+y+g+'$');}catch(e){}}}}
    CK(n2>1500&&!r2.length,'11 героев, каждые пять лет, четыре класса (эталон класса на заводе героя): окон — '+n2+', «не сошлось» — '+r2.length+(r2.length?' ('+r2.slice(0,4).join(',')+')':''));
    const s=load('honda-1971-04'),md=s.models.find(m=>m.status==='prod'&&!isMoto(m)&&!isTruck(m)),D=xCharData(md,s,'econ'),W=D.rows.filter(r=>r.wt!=null);
-   const tw=D.rows.find(r=>/ресурс в гонке/.test(r.l)),fw=D.rows.find(r=>/расход/.test(r.l));
+   const tw=D.rows.find(r=>/ресурс шин/.test(r.l)),fw=D.rows.find(r=>/расход/.test(r.l));
    CK(W.length===D.rows.length&&Math.abs(W.reduce((a,r)=>a+r.wt,0)-1)<1e-9&&tw&&fw&&tw.wt<0.04&&fw.wt>0.3,'у строк окна черты — вес: расход '+Math.round(fw.wt*100)+' %, шины '+Math.round(tw.wt*100)+' % (видно, почему шины почти ничего не дают)');
-   const html=xpopTable(D.rows,D.extra,'соперник',D.tot,'');CK(/вес \\d+ %/.test(html)&&!/Прочее/.test(html),'в таблице окна стоит вес строки, слова «Прочее» нет');
+   const html=xpopTable(D.rows,D.extra,'соперник',D.tot,'');CK(/в степени [\\d,]+/.test(html)&&!/вес \\d+ %/.test(html)&&!/Прочее/.test(html),'81.28 п. 4: в таблице окна — степень строки («в степени 0,8»), а не «вес N %» с разным смыслом; слова «Прочее» нет');
    CK(X_REST==='Не сошлось с расчётом'&&typeof xRestNote==='function','расхождение называется прямо и идёт в журнал ошибок');
    // кэш черт: доводка своего узла меняет его черты при том же номере
    s.custom=s.custom||[];const ow=s.custom.find(x=>x.k==='e'&&s.models.some(m=>m.e===x.id&&m.status==='prod'));

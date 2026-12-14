@@ -20,7 +20,7 @@ const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/21474836
 {seed(7);newGame('custom','fr','Проба3','normal','Ласточка');G.helper={on:1};for(let k=0;k<30;k++){while(G.pending.length)resolve(G.pending[0].choices[0][1]);G.over=false;step();}
   const md=G.models.find(m=>m.status==='prod')||G.models[0];const f=brandFc(md,G,md.price),N=modelNet(md,G,f),A=fcAfter(G,f),one=G.models.filter(m=>m.status==='prod'||m.status==='sale').length===1;
   ok(N.sh>0&&N.sh<=1&&Math.abs(N.gross-(f.pr||0))<1&&N.over>0&&(!one||Math.abs(N.net-A.after)<2),'нетто по модели: маржа '+money(N.gross)+' минус доля общих расходов '+money(N.over)+' ('+Math.round(N.sh*100)+' %) = '+money(N.net)+(one?' — у единственной модели совпадает с итогом фирмы ('+money(A.after)+')':''));
-  const h=priceLine(md,G),t=priceTable(md,G);ok(/Нетто по модели в месяц/.test(h)&&/доля общих расходов/.test(h)&&/Нетто/.test(t)&&/Вся фирма|После всех/.test(t),'карточка модели: «Нетто по модели в месяц», доля общих расходов, таблица цен со столбцом «Нетто модели»');}
+  setOpen('money81',true);/* 0.81 (81.1-У): нетто модели — в складке «Деньги» */const h=priceLine(md,G),t=priceTable(md,G);ok(/Нетто по модели в месяц/.test(h)&&/доля общих расходов/.test(h)&&/Нетто/.test(t)&&/Вся фирма|После всех/.test(t),'карточка модели: «Нетто по модели в месяц», доля общих расходов, таблица цен со столбцом «Нетто модели»');}
 /* ---------- выставки: три категории, плата по масштабу ---------- */
 {seed(9);newGame('custom','fr','Проба4','normal','Ласточка');G.cash=5e6;const sh=SHOWS.find(x=>x.h==='paris'&&x.y>=1902);
   const c1=standCost(sh,G,1),c2=standCost(sh,G,2),c3=standCost(sh,G,3);ok(c3>c2*2&&c2>c1*2.5,'Парижский салон '+sh.y+': малый стенд '+money(c1)+', большой '+money(c2)+', павильон марки '+money(c3));
@@ -32,7 +32,7 @@ const seed=k=>{let a=k;Math.random=()=>{a=(a*16807)%2147483647;return a/21474836
 /* ---------- бак родстера — в цвет кузова ---------- */
 {newGame('ford','us','Форд Мотор','normal','Модель R25');const md=G.models[0];md.paint='#9e2b25';md.b='b10';const hx=c=>'#'+c.map(v=>('0'+Math.round(v).toString(16)).slice(-2)).join('');
   const sp=modelSpec(md,0,1906,{country:'us',num:3,mech:true}),M=carModel(Object.assign({},sp,{lod:'hi'}));let red=0,brass=0;M.F.forEach(f=>{const c=hx(f.col);if(c==='#9e2b25')red++;if(c==='#c9a24a')brass++;});
-  ok(sp.style==='sport'&&red>=220&&brass<1100,'родстер 1906 года (sport): красных граней '+red+', латунных '+brass+' — бак в цвет кузова, латунь только обручи и горловина');}
+  /* 0.81 · 3D (81.6): у нового облика латуни больше — колпаки и болты ступиц, фары, приборы щитка; бак по-прежнему в цвет кузова */ok(sp.style==='sport'&&red>=220&&brass<2600&&brass<red*2.2,'родстер 1906 года (sport): красных граней '+red+', латунных '+brass+' — бак в цвет кузова, латунь только обручи и горловина');}
 /* ---------- тормоза ---------- */
 {seed(11);newGame('custom','fr','T','normal');const rc=RACES.find(r=>r.key==='gpacf-1906');G.y=rc.y;G.m=rc.m;G.cash=1e7;raceResults=function(){};const origStep=carStep;let CAP=null;
   const hook=function(c,trk,h){if(!CAP){CAP={trk,cars:R.cars};throw new Error('CAP');}return origStep(c,trk,h);};carStep=hook;

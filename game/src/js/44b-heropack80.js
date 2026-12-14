@@ -88,7 +88,7 @@ Object.assign(HERO_CITY,{agnelli:[[1895,'Турин']],austin:[[1895,'Бирми
    (первый преемник паспорта, чей срок начался не позже этого года). Профиль марки остаётся; в карточке «Путь героя» — кто сейчас
    во главе. Если преемника в паспорте нет — фирму ведёт игрок (строка в списке автору). */
 function heroLeave80(s){if(!s||s.brandRef||s.over||s.succ80)return;const P=HERO_PASS80[s.pioneer];if(!P||!P.leaves)return;const ly=+P.leaves[0];if(!(ly>1894)||s.y<ly)return;
-  const SL=(P.succ||[]).filter(x=>x[0]),S=SL.filter(x=>x[1]!=null&&+x[1]<=s.y+1).sort((a,b)=>b[1]-a[1])[0]||SL.find(x=>x[1]==null)||SL[0]||null,PI=PIONEERS[s.pioneer],who=PI?PI.name:'Основатель';
+  const SL=(P.succ||[]).filter(x=>x[0]),S=(()=>{const st=SL.filter(x=>x[1]!=null&&+x[1]<=s.y+1).sort((a,b)=>b[1]-a[1]);/* 0.81: срок учитывается — у «Форда» 1964 года не Макнамара (1960), а Генри Форд II (1945–1980) */return st.find(x=>x[2]!=null&&+x[2]>=s.y)||st.find(x=>x[2]==null)||st[0];})()||SL.find(x=>x[1]==null)||SL[0]||null,PI=PIONEERS[s.pioneer],who=PI?PI.name:'Основатель';
   s.succ80={y:s.y,name:S?S[0]:null,role:S?S[3]:''};
   addLog(`👤 ${who}: ${P.leaves[1]||'уходит от дел'}.${S?` Во главе «${s.company}» — ${S[0]}${S[3]?' ('+S[3]+')':''}.`:''}`,'hist');
   try{pushEvent({kicker:'Смена во главе',title:S?`Во главе «${s.company}» — ${S[0]}`:`${who} уходит от дел`,deck:P.leaves[1]||'',text:`${who} — ${P.leaves[1]||'уходит от дел'}.${S?`\n${S[0]}: ${S[3]||'ведёт марку дальше'}.`:'\nПреемника в истории нет — марку ведёте вы.'}`,mean:'Курс марки — прежний; кто во главе — в «Империи», карточка «Путь героя».',choices:[['Понятно','ok']]},true);}catch(e){errQuiet(e);}}

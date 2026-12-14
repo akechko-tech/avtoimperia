@@ -1,0 +1,39 @@
+country	year	share_pct	base(cars|light_vehicles)	source_url	quote_or_note
+USA	1975	1.8	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; base = cars+light trucks+vans+SUVs+pickups <8500 lb GVWR (EPA via ORNL TEDB 32 Table 4.11)
+USA	1976	2.0	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1977	1.9	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1978	2.6	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1979	2.9	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; local peak before 1979-80 fuel crisis
+USA	1980	1.6	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; dip 2.9 -> 1.6 during 1979-80 fuel crisis (same series); also light trucks share fell 15.9 -> 12.7
+USA	1981	1.3	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; minimum of the series
+USA	1982	1.6	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1983	2.8	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series (S-10 Blazer / Bronco II launch)
+USA	1984	4.4	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; Cherokee XJ launch year
+USA	1985	5.1	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1986	5.1	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1987	5.9	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1988	6.4	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1989	6.4	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1990	5.6	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; EPA series (small dip). Another series (ORNL Light Vehicle MPG and Market Shares System via OSTI) says 7% in 1990 - see next row
+USA	1990	7	light_vehicles	https://www.osti.gov/servlets/purl/763236	"The SUV market accounted for 7% of vehicle sales in 1990 and 19% in 1999" (ORNL/Davis 2000; different SUV classification than EPA)
+USA	1991	8.7	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; Explorer launch (calendar 1990/MY1991)
+USA	1992	8.2	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1993	10.0	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1994	11.4	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1995	12.0	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1996	14.4	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1997	17.0	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1998	17.8	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series
+USA	1999	18.6	light_vehicles	http://energy.gov/cmei/vehicles/fact-806-december-2-2013-light-vehicle-market-shares-model-years-1975-2012	Model year; same series. EPA 1999 report itself says "almost 3 million in 1999 (20 percent of the market)" (see next row)
+USA	1999	19.9	light_vehicles	https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=00000HO5.TXT	EPA Trends Through 1999 Table 7: SUV 1.8% (1975) -> 19.9% (1999); later revised to 18.6%. Sales <200,000 in 1975, ~3 million in 1999
+USA	1975	1.8	light_vehicles	https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=00000HO5.TXT	Confirms "less than 200,000 in 1975 (less than 2 percent of the overall new light vehicle market)"; 1975-1983 SUV sales "well below 500,000 per year"
+UK	1993	3	cars	https://www.motor1.com/news/704357/car-models-30-year-evolution-analysis	JATO via Motor1: UK SUV share of new car registrations 3% in 1993 (classification by JATO, modern definition)
+UK	1990	2	cars	https://www.just-auto.com/features/the-re-segmentation-of-the-uk-car-market	"SUV segment has grown from under 2% in the early 1990s to approaching 5%" - value is an upper bound (under 2%), early 1990s - оценка
+UK	1997	4	cars	https://www.just-auto.com/features/the-re-segmentation-of-the-uk-car-market	UK car market by segment, SUV's 4% (Industry Sources)
+UK	1998	4	cars	https://www.just-auto.com/features/the-re-segmentation-of-the-uk-car-market	SUV's 4%
+UK	1999	5	cars	https://www.just-auto.com/features/the-re-segmentation-of-the-uk-car-market	SUV's 5%
+UK	1999	4.5	cars	https://www.marketingweek.com/driving-suvs-off-the-road	SMMT: "In 1999, 98,927 4x4s were sold, accounting for 4.5 per cent of the UK's new car market" (4x4 category, not strictly SUV)
+Germany	1995	2	cars	https://www.n-tv.de/wirtschaft/SUV-Zulassungen-erreichen-Rekordhoch-article21102967.html	Dudenhoeffer: "1995 hatten die SUV noch einen Marktanteil von lediglich zwei Prozent, das entsprach 68.000 neu zugelassenen Fahrzeugen" (Pkw registrations, united Germany)
+Italy	1993	1	cars	https://www.motor1.com/news/704357/car-models-30-year-evolution-analysis	JATO via Motor1: "In Italy ... market share of 1%. At that time registrations totalled 19,700 units" (1993)
+France	1993	1	cars	https://www.motor1.com/news/704357/car-models-30-year-evolution-analysis	JATO via Motor1: SUV share in France rose "from 1%" in 1993 to 47% in 2023
+EU15	2003	6	cars	https://www.bast.de/DE/Publikationen/BerichteBASt/Fachveroeffentlichungen/Fahrzeugtechnik/Unterseiten/F-improver-subproject-1.pdf?__blob=publicationFile&v=1	IMPROVER (BASt): 4WD share of new passenger car registrations, EU average 6% in 2003 (outside 1970-1999; 1988-2004 series only as a chart, values not extractable) - context only

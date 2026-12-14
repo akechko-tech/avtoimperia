@@ -7,8 +7,9 @@ D, O, ver = sys.argv[1], sys.argv[2], sys.argv[3]
 ICONS = sys.argv[4] if len(sys.argv) > 4 else os.path.join(os.path.dirname(__file__), 'proba80')
 if os.path.exists(O): shutil.rmtree(O)
 os.makedirs(O)
-for d in ['img', 'film', 'music', 'samples', 'scen', 'sfx', 'terrain', 'tex', 'voice']:
-    if os.path.isdir(os.path.join(D, d)): shutil.copytree(os.path.join(D, d), os.path.join(O, d))
+# 0.81: все папки данных сборки (в 0.81 добавился рельеф театров th81), кроме самой пробы
+for d in sorted(os.listdir(D)):
+    if d != 'proba' and os.path.isdir(os.path.join(D, d)): shutil.copytree(os.path.join(D, d), os.path.join(O, d))
 subprocess.check_call([sys.executable, os.path.join(os.path.dirname(__file__), 'make_proba.py'), os.path.join(D, 'index.html'), os.path.join(O, 'index.html'), ver])
 sw = open(os.path.join(D, 'sw.js'), encoding='utf-8').read()
 v = ver.replace('.', '')

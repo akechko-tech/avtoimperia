@@ -38,9 +38,9 @@ with sync_playwright() as p:
     pg.evaluate("()=>{document.getElementById('fc-pat').scrollIntoView();}");pg.wait_for_timeout(150);pg.screenshot(path=OUT+'/pat_open.png')
     pg.evaluate("()=>{render();}");r=pg.evaluate("()=>!document.getElementById('fc-pat').classList.contains('folded')");CK(r,'после перерисовки остаётся как оставил игрок (раскрытой)')
     pg.evaluate("()=>{document.querySelector('#fc-pat .card-h').click();render();}");CK(pg.evaluate("()=>document.getElementById('fc-pat').classList.contains('folded')"),'свернул — и после перерисовки свёрнута (сама не раскрывается)')
-    # карточки гонок
+    # карточки гонок (0.81 · трассы, 81.Т10: «Инди» 1938–1996 — только одноместные своей формулы, поэтому игроку даём формульные машины)
     def race(key,name,wait=2600):
-        pg.evaluate("(k)=>{try{closeSheet();}catch(_){}G.pending=[];const rc=RACES.find(r=>r.key===k);G.y=rc.y;G.m=Math.max(0,rc.m-1);G.cash=5e8;G.rdept=2;tab='race';render();openRaceSetup(k);}",key)
+        pg.evaluate("(k)=>{try{closeSheet();}catch(_){}G.pending=[];const rc=RACES.find(r=>r.key===k);G.y=rc.y;G.m=Math.max(0,rc.m-1);G.cash=5e8;G.rdept=2;if(typeof ser81==='function'&&ser81(rc)&&ser81(rc).k==='formula'){G.formula={};FORMULAS.forEach(f=>G.formula[f.id]={n:'x',lv:0});}tab='race';render();openRaceSetup(k);}",key)
         pg.wait_for_timeout(wait)
         t=pg.evaluate("()=>{const e=document.getElementById('sheet')||document.querySelector('.sheet');return e?e.innerText:document.body.innerText;}")
         try:

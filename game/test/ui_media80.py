@@ -21,7 +21,10 @@ with sync_playwright() as p:
     # ---------- клип «Вольво» ----------
     y = pg.evaluate(NEW, 'volvo'); CK(y == 1927, 'партия «Вольво» — с 1927 года')
     pg.evaluate("()=>{const L=sagaList(G);G.saga={seen:[L[0].id],pick:{},last:mi(G),t0:mi(G)};clipPlay(false);}")
-    pg.wait_for_timeout(400); pg.screenshot(path=out + 'clip-0-title.png')
+    pg.wait_for_timeout(400)
+    try: pg.wait_for_function("()=>{const e=document.querySelector('#sagaScreen .sg-t');return e&&/\\d{4}/.test(e.textContent)}", timeout=8000)   # 0.81: в CI титр рисуется позже 400 мс
+    except Exception: pass
+    pg.screenshot(path=out + 'clip-0-title.png')
     t = pg.evaluate("()=>document.querySelector('#sagaScreen .sg-t')?document.querySelector('#sagaScreen .sg-t').textContent:''")
     CK('1927' in t, 'титр клипа: «Начало партии», год ' + t)
     parts = []

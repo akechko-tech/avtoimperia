@@ -1,0 +1,56 @@
+mq	years	what is missing	what was tried
+Ferrari	1989-1991	exact handover Fusaro to Montezemolo (Fusaro president 23.12.1988-15.11.1991 per formulapassion.it); 1991 given to Montezemolo; Fusaro has no verified en-wiki title (wiki empty)	web_search, en.wikipedia Ferrari, formulapassion.it
+Porsche	1988-1992	Branitzki and Bohn have no verified en-wiki articles (wiki empty); exact handover months not checked	web_search, en.wikipedia Porsche
+Porsche	1931-1950	Porsche company founded 1931 (design office); Ferry took over Jan 1951 per Stuttgarter Zeitung, some sources say 1972 for formal change of generation	web_search, Stuttgarter Zeitung
+Alfa Romeo	1930-1932	head of Alfa Romeo before Gobbato (Prospero Gianferrari mentioned, unverified); racing was run by Scuderia Ferrari from 1933	web_search, en.wikipedia Alfa Romeo
+Alfa Romeo	1949-1950	head of Alfa Romeo after Gallo (Gallo period 1945-1948 per leadership list; gap years not listed)	en.wikipedia Alfa Romeo leadership list
+Alfa Romeo	1951-1973	Luraghi start year 1951 is taken from the leadership list, not independently confirmed (some sources say president from 1960)	en.wikipedia Alfa Romeo, Giuseppe Luraghi
+Alfa Romeo	1974-1978	Guani and Cortesi exact tenures and Massacesi start (1978) from en-wiki leadership list; none has a verified en-wiki article (wiki empty)	en.wikipedia Alfa Romeo
+Alfa Romeo	1987-2000	corporate head under Fiat not given; Alfa Corse heads Pianta (from 1987) and Galletto (after 1996) used instead; Pianta and Galletto have no verified en-wiki article	en.wikipedia Alfa Corse; fetch of Giorgio_Pianta was a cache miss
+Lotus	1990	Tony Rudd chairman after July 1989; tenure end uncertain; wiki on Peter Warr says Collins and Mainwaring replaced him in 1989 but Motor Sport and grandprix.com say Collins and Wright took over in Dec 1990	Motor Sport, grandprix.com, en.wikipedia Peter Warr
+Lotus	1995-2000	no racing Lotus after Team Lotus wound up in 1994; Lotus Cars (Artioli, then Proton) not a racing head	web_search
+McLaren	1963-2000	dates taken from en.wikipedia McLaren and Teddy Mayer pages; handover Mayer to Dennis (1981) not separately checked in a second source	en.wikipedia McLaren
+Brabham	1989-1992	Luthi and Nakauchi have no verified en-wiki article (wiki empty); grandprix.com says Middlebridge gained control for 1990, Nakauchi as Middlebridge head not checked in a second source	grandprix.com, en.wikipedia Brabham
+BRM	1950-1977	Stanley tenure: joint MD with Jean Stanley from Dec 1969, sole control from 1970; end 1977 is the last race year	en.wikipedia British Racing Motors, motorsport.com
+Tyrrell	1998	Tyrrell team sold to BAR end 1997; Pollock named as BAR head; Ken Tyrrell stayed as consultant	en.wikipedia Tyrrell Racing
+Williams	1976	Frank Williams Racing Cars sold to Walter Wolf in 1976 (Wolf-Williams); Wolf as head not verified in session so omitted; Williams GPE founded 1977	memory only, no fetch; Walter_Wolf page exists on en-wiki but was not read for this
+Williams	1969-2000	wiki title "Frank Williams (Formula One team owner)" not verified (fetch was a cache miss)	web_fetch cache miss
+Offenhauser	1946-1971	Dale Drake headed the firm from 1946, sole control from 1964/65 (Louis Meyer co-owner 1946-1964); Drake has no verified en-wiki article	IMS Museum, NYT obituary, en.wikipedia Offenhauser engine
+Offenhauser	1972-2000	owner after Drake's death in July 1972 (Eve and John Drake, later Stewart Van Dyne) not confirmed with dates	web_search
+Maserati	1968-1974	Citroen held 60 percent from Dec 1967; Orsi stayed nominal president; no clear head named in sources	en.wikipedia Maserati
+Maserati	1993-1996	De Risi tenure 1993-1997 per en-wiki leadership list; De Risi has no verified en-wiki article (wiki empty); Montezemolo start 1997 per en-wiki	en.wikipedia Maserati
+Eagle	1966-2000	AAR founded 1965, Eagle cars 1966-1999 per Motor Sport; cars built to 2012; exact end of Eagle as racing marque not checked	Motor Sport, en.wikipedia Dan Gurney
+Bugatti	1964-1986	no company head found: marque dormant after Hispano-Suiza bought it in 1963	bugatti.com chronicles
+Bugatti	1996-1997	between end of Artioli Bugatti Automobili (1995) and VW takeover (1998)	bugatti.com, web_search
+Bugatti	1998-2000	VW bought the name in 1998; Piech given as VW head, no separate Bugatti head named	bugatti.com, en.wikipedia Bugatti
+Bugatti	1948-1950	Pierre Marco as managing director appointed by heirs; no verified en-wiki article (wiki empty)	web_search; fetch of Pierre_Marco was a cache miss
+Jaguar	1975-1979	head of Jaguar (British Leyland period): Bob Knight, Geoffrey Robinson, Percy Plant mentioned but not verified	web_search
+Jaguar	1972-1974	Lofty England chairman and CEO 1972-1974 per Independent obituary; AROnline says Geoffrey Robinson was CEO from 1973	Independent, AROnline
+Jaguar	1980-1991	John Egan and Bill Hayden have no verified en-wiki titles (wiki empty); Egan handover to Hayden at Ford takeover (1989-1990) approximate	NYT 1990; fetch of John_Egan_(businessman) was a cache miss
+Jaguar	2000	Neil Ressler head of Jaguar Racing; no verified en-wiki article (wiki empty); Walkinshaw/TWR ran Group C racing 1982-1993	grandprix.com
+Cooper	1965-1969	John Cooper sold the firm to Chipstead Motor Group (Jonathan Sieff) April 1965 but co-directed F1 team until 1968; team closed 1969	en.wikipedia Cooper Car Company
+Talbot-Lago	1935-1959	Lago took over 1935 (grandprix.com) or 1936 (motorgrail); sale to Simca 1958 or 1959; wiki empty (title Anthony Lago not verified)	grandprix.com, motorgrail; fetch of Anthony_Lago was a cache miss
+Aston Martin	1930-1932	Bert Bertelli tenure and wiki title not verified (wiki empty)	fetch of Bert_Bertelli was a cache miss
+Aston Martin	1947-1971	David Brown wiki title not verified (likely David Brown (industrialist)); wiki empty	fetch cache miss
+Aston Martin	1972-1980	Willson (Company Developments) and Sprague (consortium) have only wrong-person en-wiki pages (disambiguation / musician); wiki empty	web_search
+Aston Martin	1994-2000	chairman after Walter Hayes (Hayes from 1991, end year not verified); Bob Dover and Ulrich Bez (2000) mentioned but not verified	astonmartin.com, web_search
+Kurtis Kraft	1938-1960	Hemmings says Frank Kurtis separated from the firm late 1956 (Frank Kurtis Company); other sources say Kurtis Kraft built Indy cars to 1960	Hemmings, en.wikipedia Frank Kurtis
+Benetton	1986-2000	handover years 1997/98/99 (Briatore to Richards to Rocco Benetton to Briatore) from en-wiki and grandprix.com, exact months not verified	en.wikipedia Benetton Formula, grandprix.com
+Gordini	1958-1969	Gordini joined Renault in 1957; no independent racing team head	en.wikipedia Amedee Gordini
+Gordini	1930-1945	Gordini marque (Simca-Gordini) racing from 1946; earlier tuning work not counted	en.wikipedia
+ERA	1948-1954	Leslie Johnson ownership dates from en-wiki ERA page; ERA continued to be sold to Bristol around 1950; exact dates uncertain	en.wikipedia English Racing Automobiles
+Novi	1941-1960	Lew Welch wiki empty (en-wiki Lew Welch is the poet, wrong person)	IMS Museum, Smithsonian
+March	1989-1992	Akagi and Marrable have no verified en-wiki article (wiki empty); Akagi fetch was a cache miss	marchives.com, grandprix.com
+Watson	1966-2000	Watson roadsters built to about 1965; later years not covered	en.wikipedia A. J. Watson
+Auto Union	1932-1945	Bruhn titled member of the board from 1932 and chairman later; exact title in each year not verified; Auto Union racing 1934-1939, race chief Karl Feuereissen from Sept 1935	en.wikipedia Richard Bruhn
+Auto Union	1949-1965	post-war Auto Union GmbH: Bruhn managing director from 1949, end year not verified	web_search
+Delahaye	1930-1954	Weiffenbach CEO per en-wiki Delahaye and Club Delahaye; no verified en-wiki article (wiki empty)	fetch of Charles_Weiffenbach was a cache miss
+Lancia	1969-1988	Fiorio start as head of Lancia racing (1969) not verified; Fiorio left for Ferrari 1988-89; 1930s-50s dates from en-wiki Lancia pages	en.wikipedia Cesare Fiorio, Lancia
+Lancia	1989-2000	head of Lancia racing after Fiorio (Claudio Lombardi mentioned, unverified)	web_search
+Mercedes-Benz	1940-1951	no official racing	en.wikipedia
+Mercedes-Benz	1956-1988	no factory Grand Prix racing; touring car and rally work not counted	en.wikipedia
+Mercedes-Benz	1930-1955	Neubauer was racing department head (not the company head); company heads not given	en.wikipedia Alfred Neubauer
+Audi	1930-1939	Audi part of Auto Union (see Auto Union)	-
+Audi	1965-1979	no Audi racing programme found	web_search
+Audi	1980-1985	Audi Sport head conflicts: Audi press says Treser from 1981; Quattro book says Rode from autumn 1981, Gumpert from late 1982 to end 1985; Donaukurier says Gumpert from 1981; Treser has no verified en-wiki article (wiki empty)	Audi press, Quattro book, Donaukurier
+Audi	1986-1987	head of Audi Sport 1986-1993: Demel/Basche in some sources, conflicting with Piech 1988-1992 as chairman	web_search

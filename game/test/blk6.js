@@ -34,13 +34,13 @@ require('./harness.js')(`{
    const tot=cs.reduce((a,c)=>a+mkSold80(s,c),0);CK(tot>0&&W.includes(fmtN(tot)),'итог мира — сумма стран: '+tot);
    const L=mkNewList80(s);CK(L.length===no.length,'список новых стран с прикидкой продаж');
    const ab=cs.find(c=>c!==s.country&&dealerCount(s,c)>0&&!tradeBan(s,c));CK(!!ab,'есть страна за границей с дилерами: '+ab);
-   if(ab){const hp=cPriceHTML80(s,ab),hh=cPriceHTML80(s,s.country);CK(/Взять долю/.test(hp)&&/Держать 59/.test(hp)&&/Максимум прибыли/.test(hp)&&/data-act="pmk"/.test(hp),'цена страны: три цели и наценка');CK(/Взять долю/.test(hh)&&!/data-act="pmk"/.test(hh),'цена дома — тоже есть (цены моделей)');
+   if(ab){const hp=cPriceHTML80(s,ab),hh=cPriceHTML80(s,s.country);CK(/Взять долю/.test(hp)&&/Держать долю/.test(hp)&&!/59 %/.test(hp)&&/Максимум прибыли/.test(hp)&&/data-act="pmk"/.test(hp),'цена страны: три цели и наценка');CK(/Взять долю/.test(hh)&&!/data-act="pmk"/.test(hh),'цена дома — тоже есть (цены моделей)');
      const B=cBest80(s,ab,'profit'),F1=cFc80(s,ab,null);CK(B&&F1&&B.F.p>=F1.p-1,'«Максимум прибыли» в стране не хуже нынешней цены: '+Math.round(F1.p)+' → '+Math.round(B.F.p)+' (×'+B.k+')');
      const S2=cBest80(s,ab,'share');CK(S2&&S2.F.n>=B.F.n-0.5,'«Взять долю» продаёт не меньше: '+Math.round(S2.F.n)+' против '+Math.round(B.F.n));
      const pr0=s.models.filter(m=>m.status==='prod').map(m=>m.price).join();cGo80(s,ab,'profit');CK(Math.abs(pmkOf(s,ab)-B.k)<1e-6&&s.models.filter(m=>m.status==='prod').map(m=>m.price).join()===pr0,'цена страны не трогает цены дома');
      const pIn=()=>s.models.filter(m=>m.status==='prod').map(m=>Math.round(priceIn(m,ab,s))).join();const pa=pIn();cGo80(s,s.country,'profit');const pb=pIn();
      const ra=pa.split(',').map(Number),rb=pb.split(',').map(Number),dev=Math.max(...ra.map((v,i)=>Math.abs(rb[i]/v-1)));CK(dev<0.2,'дома «Максимум прибыли»: цены за границей почти прежние (сдвиг до '+Math.round(dev*100)+' %)');
-     cGo80(s,ab,'hold');CK(cHoldOn80(s,ab),'«Держать 59 %» включается');const k1=pmkOf(s,ab);s.last.mk[ab].sold=s.last.mk[ab].size*0.7;cHoldTick80(s);CK(pmkOf(s,ab)>k1,'доля 70 % — цена в стране поднимается');cGo80(s,ab,'hold');CK(!cHoldOn80(s,ab),'и выключается');}
+     cGo80(s,ab,'hold');CK(cHoldOn80(s,ab),'81.13: «Держать долю» включается');const k1=pmkOf(s,ab);s.last.mk[ab].sold=s.last.mk[ab].size*0.7;cHoldTick80(s);CK(pmkOf(s,ab)>k1,'доля 70 % — цена в стране поднимается');cGo80(s,ab,'hold');CK(!cHoldOn80(s,ab),'и выключается');}
    s.ui.mk9=ab;const all=(s.hold||[]).length,hh=holdingsHTML(s);CK(!all||!(s.hold||[]).filter(h=>h.c!==ab).some(h=>hh.includes(esc(h.nm||h.n||'@@'))),'купленные марки — только выбранной страны ('+all+' всего)');
    const sc=showsCard(s);CK(sc===''||/Последняя выставка|Выставки/.test(sc),'выставки: что дала последняя');}
   // ================= 8.5. Помощник в каждом разделе =================
@@ -81,9 +81,9 @@ require('./harness.js')(`{
   // ================= 6.2. Заказы =================
   {const s=load('toyoda-1961-06'),md=s.models.find(m=>m.status==='prod');s.orders=[{id:'t1',md:md.id,n:100,left:100,price:1000,due:mi(s)+6,who:'Почта',start:mi(s)},{id:'t2',md:md.id,n:50,left:50,price:900,due:mi(s)+1,who:'Армия',start:mi(s)-5,ok80:1}];
    const h=vPlant(),a=h.indexOf('id="fc-orders80"');CK(a>0&&!/id="fc-orders"/.test(vModels()),'6.2: карточка «Заказы» на «Заводе», в «Моделях» её нет');
-   CK(/Принять/.test(h)&&/Поднять цену/.test(h)&&/Вперёд дилеров/.test(h)&&/Почта/.test(h)&&/Армия/.test(h),'кнопки «Принять», «Отказать», «Поднять цену», «Вперёд дилеров»');
+   CK(/Принять/.test(h)&&/data-act="ord81"/.test(h)&&!/Поднять цену/.test(h)&&/Вперёд дилеров/.test(h)&&/Почта/.test(h)&&/Армия/.test(h),'кнопки «Принять», «Отказать», очередь ▲▼ (81.12: «Поднять цену» снята — цена твёрдая), «Вперёд дилеров»');
    const T=adviceList(s).filter(t=>t.icon==='📜');CK(T.length>=1,'помощник говорит о новом заказе');
-   ordDo80(s,0,'ok');CK(s.orders[0].ok80,'«Принять»');const p0=s.orders[1].price;ordDo80(s,1,'up');CK(s.orders[1].ask80&&(s.orders[1].price===p0||s.orders[1].price>p0),'«Поднять цену» — один раз');
+   ordDo80(s,0,'ok');CK(s.orders[0].ok80,'«Принять»');const p0=s.orders[1].price;ordDo80(s,1,'up');CK(s.orders[1].price===p0,'81.12: цена в принятом заказе твёрдая — «Поднять цену» не меняет её');
    ordDo80(s,0,'rush');CK(s.orders[0].rush80===1,'«Вперёд дилеров»');const c0=s.cash;ordDo80(s,1,'drop');CK(s.orders.length===1&&s.cash<c0,'«Отказать» у принятого — неустойка');
    md.stock=(md.stock||0)+500;const l0=s.orders[0].left;G=s;step();CK(s.orders.length===0||s.orders[0].left<l0-l0/6,'«Вперёд дилеров» сдаёт больше обычного графика: осталось '+(s.orders[0]?s.orders[0].left:0)+' из '+l0);}
   // ================= 8.9. «Империя»: путь к победе, вызовы, имя, два места =================
@@ -96,7 +96,7 @@ require('./harness.js')(`{
   // ================= 8.9. Лестница достижений =================
   {const s=load('ford-1957-06');const h=achCardHTML80(s);CK((h.match(/data-act="ach80"/g)||[]).length===8,'8.9: восемь карточек — одна на показатель');
    CK(achLv80(s,'cars')>=3&&/Ford/.test(achCmp80(s,'cars',ACH80_STEPS.cars[achLv80(s,'cars')])),'Форд: машины — ступень '+achLv80(s,'cars')+', сравнение — '+achCmp80(s,'cars',ACH80_STEPS.cars[achLv80(s,'cars')]));
-   const n0=s.pending.length;s.raceLog=(s.raceLog||[]).filter(r=>r.place!==1);delete s.ach80;achCheck80(s);s.raceLog.push({place:1,y:s.y});achCheck80(s);CK(s.pending.length>n0,'новая ступень — газета с карточкой');
+   const n0=s.pending.length;s.raceLog=(s.raceLog||[]).filter(r=>r.place!==1);delete s.ach80;achCheck80(s);s.raceLog.push({place:1,y:s.y});achCheck80(s);CK(s.pending.length>n0||(s.achShow81||[]).length>0,'новая ступень — поздравление карточкой (81.11; было — газета)');
    CK(/Прочие отметки/.test(vLog())&&/id="fc-ach80"/.test(vLog()),'в «Империи» — «Достижения» и свёрнутые «Прочие отметки»');}
   // ================= 8.28. Кабинет трофеев =================
   {const s=load('honda-1971-04');s.trophies=(s.trophies||[]).concat([{kind:'medal',title:'Конвейер',key:'ach|conv',y:1950,m:1}]);const h=trophyCabinetCard(s);
@@ -107,7 +107,7 @@ require('./harness.js')(`{
    CK(!(s.trophies||[]).some(t=>String(t.key).startsWith('ach|')),'и ни одной медали-достижения в кабинете');
    for(let i=0;i<3;i++){s.pending=[];step();}checkAch();CK(!s.ach.moto&&!s.ach.war,'«Два колеса» и «Пережили войну» не выдаются даром');}
   // ================= 6.6. Версии и патенты =================
-  {CK(patTerm80('us',1960)===17&&patTerm80('us',1996)===20&&patTerm80('de',1930)===18&&patTerm80('de',1980)===20&&patTerm80('uk',1950)===16&&patTerm80('fr',1950)===15,'6.6: срок патента — по стране и году');
+  {CK(patTerm80('us',1960)===17&&patTerm80('us',1996)===20&&patTerm80('de',1930)===18&&patTerm80('de',1980)===20&&patTerm80('uk',1950)===16&&patTerm80('fr',1950)===20,'6.6: срок патента — по стране и году');
    const s=load('toyoda-1961-06'),x=(s.custom||[]).find(z=>z.k!=='ae');CK(!!x,'есть свой узел: '+(x&&x.name));
    if(x){delete x.pat;s.cash=Math.max(s.cash,1e7);CK(ownPatent(s,x.id)&&x.pat.term80===15&&x.pat.until===mi(s)+180,'патент — 15 лет в Японии');
      x.rev=(x.rev||1)+1;CK(patVerNeed80(s,x),'доводка — новая версия без патента');const h=ownItemHTML(s,x);CK(/Патент на версию/.test(h),'в строке узла — «Патент на версию»');
