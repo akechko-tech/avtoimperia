@@ -138,7 +138,8 @@ with sync_playwright() as p:
     pg.evaluate("()=>{G.pending=[];xpopShow('<p>подсказка</p>',document.getElementById('ux1'));}"); pg.wait_for_timeout(100)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     a1 = pg.evaluate("()=>({xp:!!document.getElementById('xpopBg'),sh:!sheet.hidden})")
-    pg.evaluate("()=>{G.pending=[];}"); pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
+    # событие месяца может прийти между нажатиями (в CI медленнее) — очищаем очередь и жмём Esc в одном шаге
+    pg.evaluate("()=>{G.pending=[];const t=document.activeElement||document.body;t.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));}"); pg.wait_for_timeout(150)
     a2 = pg.evaluate("()=>({dbg:JSON.stringify({R:!!R,FL:!!(FL&&FL.on),REEL:!!REEL,d:draft&&Object.keys(draft).slice(0,5),lock:draft&&draft.lock,ev:evHold,p:G.pending.length,ov:G.over}),sh:!sheet.hidden,back:document.activeElement&&document.activeElement.tagName==='BUTTON'&&!!document.activeElement.closest('#view')})")
     CK(r['inSheet'] and not a1['xp'] and a1['sh'] and not a2['sh'] and a2['back'], 'UX-01: фокус — в лист; Esc закрывает подсказку, второй Esc — лист, фокус возвращается к кнопке (%s %s)' % (a1, a2))
     pg.evaluate("()=>{G.pending=[{title:'проба',kicker:'',deck:'',opts:[]}];openSheet('<p>событие</p>');}")
