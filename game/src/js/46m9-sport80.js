@@ -235,7 +235,7 @@ B81_KINDS.formula80=b81Lite(X=>{const {M,S,K,hi,y,col}=X,V=(S.nv?null:b81Var(S))
     {wb:2.8,nL:0.78,tL:0.3,w:0.21,wn:0.46,wt:0.7,rim:0.56,nT:0.13,eC:0.6,tT:0.4,yb:0.075,rF:0.32,rR:0.335,twF:0.29,twR:0.4,tF:1.8,tR:1.66,zc1:0.46,zc0:-0.5,sw:0.13,st:0.4},
     {wb:2.95,nL:0.86,tL:0.3,w:0.2,wn:0.42,wt:0.68,rim:0.66,nT:hn?0.4:0.17,eC:0.64,tT:0.42,yb:0.075,rF:0.33,rR:0.335,twF:0.28,twR:0.37,tF:1.7,tR:1.62,zc1:0.42,zc0:-0.5,sw:0.125,st:0.35},
     {wb:2.95,nL:0.86,tL:0.3,w:0.19,wn:0.4,wt:0.66,rim:0.68,nT:0.42,eC:0.66,tT:0.44,yb:0.075,rF:0.33,rR:0.335,twF:0.25,twR:0.37,tF:1.6,tR:1.56,zc1:0.4,zc0:-0.48,sw:0.125,st:0.35}][E];
-  const {wb,w,rim,yb,rF,rR,twF,twR,tF,tR,zc1,zc0}=C,zF=wb/2,zR=-wb/2,zn=zF+C.nL+vs(1,-0.04,0.06,0),z0=-zF-C.tL,nT=C.nT,eC=C.eC+vs(2,-0.02,0.04,0),tT=C.tT,sx=0,ss=Math.max(yb+0.1,0.2),zS=zc0+0.7,hdZ=zc0+0.22,hl=hn&&E>=2?0.2:0;
+  const {wb,w,rim,yb,rF,rR,twF,twR,tF,tR,zc1,zc0}=C,zF=wb/2,zR=-wb/2,zn=zF+C.nL+vs(1,-0.04,0.06,0),z0=-zF-C.tL,nT=C.nT,eC=C.eC+vs(2,-0.02,0.04,0),tT=C.tT,sx=0,ss=Math.max(yb+0.075,0.195),zS=zc0+0.8,hl=hn&&E>=2?0.2:0;
   X.setWt(hi?'alloy':'disc');
   const HW=[[z0,0.01],[z0+0.3,w*C.wt*0.7],[-1.0,w*C.wt],[zc0-0.1,w*1.0],[zc1+0.1,w],[zn-0.6,w*C.wn*1.2],[zn-0.12,w*C.wn*0.7],[zn,0.03]];
   const YS=[[z0,yb+0.1],[-1.2,yb],[zn-1.3,yb],[zn-0.6,yb+hl*0.5],[zn,yb+hl]];
@@ -263,10 +263,6 @@ B81_KINDS.formula80=b81Lite(X=>{const {M,S,K,hi,y,col}=X,V=(S.nv?null:b81Var(S))
   f60Wing(X,zR-0.3,rwW,rwY,rwC,wcol,E>=1?0.2:0.17);
   if(E>=1&&hi)mRBox(M,-rwW*0.9,rwY-0.32,zR-0.52,rwW*0.9,rwY-0.3,zR-0.3,0.006,wcol,'paint');
   [-1,1].forEach(sd=>mTube(M,[[sd*0.13,0.46,zR+0.1],[sd*0.2,rwY,zR-0.12]],0.016,hi?5:3,dk,'metal'));
-  // воздухозаборник над головой (с 1983) или дуга безопасности
-  if(E>=1){const a=E===1?0.17:0.15,hy0=ss+0.74,P=[{z:hdZ-0.1,p:rsec(a*0.7,a*0.55,rim-0.02,hy0+0.12,0.02,0.07,hi?2:1,'o')},{z:zc0-0.08,p:rsec(a*0.75,a*0.6,rim-0.02,hy0+0.1,0.02,0.07,hi?2:1,'o')},{z:zc0-0.9,p:rsec(0.07,0.05,eC-0.05,eC+0.1,0.02,0.04,hi?2:1,'o')}];
-    mLoft2(M,P,col,'paint');mCap(M,P[0],'#121314','paint',1);}
-  else mRBox(M,-0.07,rim,zc0-0.15,0.07,rim+0.34,zc0-0.03,0.03,col,'paint');
   // выхлоп: две трубы над диффузором
   [-1,1].forEach(sd=>{const yy=0.36+(E>=2?0.06:0);if(hi||sd>0)mTube(M,[[sd*0.14,yy,-0.9],[sd*0.1,yy,zR-0.3],[sd*0.09,yy,z0-0.06]],0.026,hi?8:4,'#c9ccd0','chrome');});
   if(hi&&E>=1)mRBox(M,-0.32,yb+0.02,z0-0.12,0.32,yb+0.045,z0+0.22,0.006,'#26272a','matte',1);
@@ -275,22 +271,20 @@ B81_KINDS.formula80=b81Lite(X=>{const {M,S,K,hi,y,col}=X,V=(S.nv?null:b81Var(S))
   if(hi){[-1,1].forEach(sd=>{const P=[];for(let k=0;k<=12;k++){const z=zc0+(zc1-zc0)*k/12,p=Sh.pt(z,cs,sd);P.push([p[0]+sd*0.006,p[1]+0.008,z]);}mTube(M,P,0.022,6,'#26211c','leather');});
     const P=[];for(let k=0;k<=16;k++){const tt=k/16,sd=tt<0.5?-1:1,u=Math.abs(tt*2-1),p=Sh.pt(zc0,cs+(1-cs)*(1-u),sd);P.push([p[0],p[1]+0.008,zc0-0.004]);}mTube(M,P,0.016,5,'#26211c','leather');
     b81Rib(M,t2=>Sh.top(0,0.05+(zn-0.1)*t2),0,1,14,0.012,0.004,acc,'paint');}
-  const fy=yb+0.06;mFace(M,[[-0.25,fy,zc0+0.02],[0.25,fy,zc0+0.02],[0.25,fy,zc1-0.02],[-0.25,fy,zc1-0.02]],'#241c16','leather',[0,fy-1,0]);
+  const fy=yb+0.03;mFace(M,[[-0.25,fy,zc0+0.02],[0.25,fy,zc0+0.02],[0.25,fy,zc1-0.02],[-0.25,fy,zc1-0.02]],'#241c16','leather',[0,fy-1,0]);
   if(hi)gp10Seat(X,sx,zS,ss,0.15,0.4,0.3,'#26211c');
   const dz=zc1+0.012;
   if(hi){mRBox(M,sx-0.2,rim-0.2,dz-0.012,sx+0.2,rim-0.02,dz,0.01,'#141416','paint');
     mRBox(M,sx-0.075,rim-0.14,dz-0.02,sx+0.075,rim-0.07,dz-0.008,0.006,'#0a0d10','lens');for(let k=0;k<8;k++)mRBox(M,sx-0.065+k*0.017,rim-0.125,dz-0.024,sx-0.056+k*0.017,rim-0.1,dz-0.02,0.001,k<5?'#4ad37a':'#e8b43a','lens');}
   const sh=0.05,gx0=sx-0.13,gx1=sx+0.13;
   mFace(M,[[gx0,rim+0.01,zc1+0.04],[gx1,rim+0.01,zc1+0.04],[gx1-0.02,rim+sh,zc1],[gx0+0.02,rim+sh,zc1]],K.glass,'glass',[sx,rim+0.05,zc1-1],true);
-  const sy=rim+0.04,sz=zc1-0.1;if(hi)b81Steer(M,sx,sy,sz,C.sw,C.st,1999);
-  // гонщик: комбинезон, закрытый шлем со стеклом, полулёжа
-  {const kit=Object.assign({},crewKit51(S,false),{top:'overall',coat:h&1?'#e8e4d8':nat||'#2a3a5a',belt:'#3a3a3c',cap:'helmet',hat:'#e8e4d8',goggles:false,scarf:0,tie:undefined,glove:'#d8d4c8'});
-    const Bd=typeof crewBuild==='function'?crewBuild(S,false,kit):{th:1,head:1},k=0.8,lean=0.5,i0=M.F.length,wy=sy+0.12,wz=sz+0.04,hh=(wy-ss)/k;
-    MTAG.l=3;mCrew3(M,sx,ss+0.02,zS,kit,false,S,[sx,ss+hh,wz+hh*lean,0.12]);MTAG.l=0;
-    const hy=ss+0.02+0.7*Bd.th-0.02,hcol=h%2?(nat||acc):'#f0eee6';
-    f60Helmet(M,hi,sx,hy,zS-0.03,{kind:'full',col:hcol,band:hcol===acc?'#f0eee6':acc,s:Bd.head||1});
-    b81Recline(M,i0,ss,zS,k,lean);
-    M.eye=[sx,ss+0.02+(0.7*Bd.th+0.12)*k,zS-0.03-(0.7*Bd.th+0.12)*lean+0.12];}
+  const sy=rim-0.02,sz=zc1-0.1;if(hi)b81Steer(M,sx,sy,sz,C.sw,C.st,1999);
+  // гонщик: комбинезон, закрытый шлем со стеклом; полулёжа глубоко (над бортом только шлем), тело не скручено; за головой — подголовник и обтекатель
+  {const kit=Object.assign({},crewKit51(S,false),{top:'overall',coat:h&1?'#e8e4d8':nat||'#2a3a5a',belt:'#3a3a3c',cap:'helmet',hat:'#e8e4d8',goggles:false,scarf:0,tie:undefined,glove:'#d8d4c8'}),
+    hcol=h%2?(nat||acc):'#f0eee6';
+    const P=f60Pilot(X,S,kit,{kind:'full',col:hcol,band:hcol===acc?'#f0eee6':acc},{sx,ss,zS,bT:rim-0.02,wy:sy+0.06,wz:sz+0.04});
+    f60Hump(X,col,P,{rim,eC,up:0.17,zEnd:zc0-0.9,w:E===0?0.17:0.15});
+    M.eye=P.eye;}
   // номер в круге: нос сверху, борта у кокпита, капот двигателя; полоса цвета страны
   if(hi){[-1,1].forEach(sd=>{[[zc1-0.22,rim-0.14],[zc0-0.5,eC-0.12]].forEach(([z,yy],i)=>{const [p,nn]=Sh.side(z,yy,sd);X.plate([p[0]+nn[0]*0.006,p[1],p[2]],nn,[0,0,sd],i?0.26:0.28,i?0.22:0.24,true);});});
     const [p,nn]=Sh.top(0,zn-0.5);X.plate([p[0],p[1]+0.006,p[2]],[0,1,0],[1,0,0],0.34,0.34,true);}
@@ -311,6 +305,10 @@ function s80Lo(X,o){const {M,col}=X,{z0,z1}=o,st=[];X.setWt(o.wn||'disc');o.whee
   [-1,1].forEach(sd=>{MTAG.l=1;mFace(M,[[sd*o.tail[0]-0.1,o.tail[1]-0.04,z0-0.004],[sd*o.tail[0]+0.1,o.tail[1]-0.04,z0-0.004],[sd*o.tail[0]+0.1,o.tail[1]+0.04,z0-0.004],[sd*o.tail[0]-0.1,o.tail[1]+0.04,z0-0.004]].map(q=>q),'#b3140c','lens',[0,o.tail[1],z0+1]);MTAG.l=0;M.lamps.push([sd*o.tail[0],o.tail[1],z0-0.02]);});
   const d=o.drv;X.steer(d.x,d.sy,d.sz,d.sr,d.st);{const i0=M.F.length;X.drvF(d.x,d.y,d.z,d.hz,d.hy);if(d.rec)b81Recline(M,i0,d.y,d.z,d.rec[0],d.rec[1]);}M.eye=o.eye;M.exh=[[0.2,0.28,z0]];return {len:o.len,track:o.track};}
 
+// плавный овальный нос в плане: полуширина от hw до 0 на длине L (p=2 — эллипс, меньше — острее)
+function f80NoseW(z1,hw,L,p){const P=[];[1,0.72,0.5,0.32,0.18,0.08,0.025].forEach(f=>{P.push([z1-L*f,hw*Math.pow(Math.max(0,1-Math.pow(1-f,p)),1/p)]);});P.push([z1,0]);return P;}
+// плавный спуск капота к носу прототипа: от высоты yH у z0 до кромки носа yN в z1 (смесь прямой и сглаженной ступени — без обрыва)
+function f80NoseY(z0,z1,yH,yN){const P=[];for(let k=1;k<=6;k++){const t=k/6,u=1-t,sm=u*u*(3-2*u);P.push([z0+(z1-z0)*t,yN+(yH-yN)*(0.5*u+0.5*sm)]);}return P;}
 /* ===== прототип на выносливость 1960–1999: закрытое купе ===== */
 B81_KINDS.proto80=b81Lite(X=>{const {M,S,hi,y,col}=X,V=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>V?V.span(i,a,c):d,E=y<1969?0:y<1980?1:y<1992?2:3,blk='#151618',chrome='#d6dadf',
   h=hashStr(String(S.mq||'')+(S.num||0)+(S.key||'')),nat=typeof crewNat==='function'?crewNat(S.cc):null,acc=S.acc||nat||'#e8e4d8';
@@ -319,8 +317,8 @@ B81_KINDS.proto80=b81Lite(X=>{const {M,S,hi,y,col}=X,V=(S.nv?null:b81Var(S)),vs=
     {wb:2.65,t:0.82,r:0.33,twF:0.26,twR:0.34,zf:2.33,zr:-2.27,hw:1.0,roof:1.0,zWb:0.4,zWt:-0.22,zRt:-0.82,zRb:-1.55,tail:0.7,deck:0.78,cowl:0.7,nose:0.26,flare:0.03,wn:'alloy'},
     {wb:2.72,t:0.82,r:0.34,twF:0.26,twR:0.32,zf:2.36,zr:-2.31,hw:0.98,roof:1.04,zWb:0.42,zWt:-0.22,zRt:-0.86,zRb:-1.62,tail:0.7,deck:0.82,cowl:0.74,nose:0.3,flare:0.03,wn:'alloy'}][E];
   const {wb,t,r,twF,twR,zf,zr,hw,roof,zWb,zWt,zRt,zRb}=C,zF=wb/2,zR=-wb/2,z1=zf+vs(1,-0.04,0.06,0),z0=zr-vs(2,-0.04,0.06,0),wn=C.wn;X.setWt(wn);
-  const yt=s60Mono([[z0,C.tail],[z0+0.3,C.tail+0.13],[zRb-0.1,C.deck+0.02],[(zRb+zWb)/2,C.deck-0.02],[zWb-0.4,C.cowl+0.02],[zWb,C.cowl],[zF-0.35,Math.max(C.cowl,0.8)-0.02],[zF+0.35,Math.max(C.cowl,0.8)-0.04],[z1-0.42,C.nose+0.14],[z1-0.12,C.nose+0.04],[z1,C.nose]]);
-  const hwf=b81Mono([[z0,0],[z0+0.005,0.42*hw],[z0+0.05,0.78*hw],[z0+0.2,0.94*hw],[z0+0.6,hw],[-0.4,hw],[0.6,hw],[z1-0.6,0.96*hw],[z1-0.25,0.84*hw],[z1-0.07,0.62*hw],[z1-0.01,0.34*hw],[z1,0]]),
+  const yt=s60Mono([[z0,C.tail],[z0+0.3,C.tail+0.13],[zRb-0.1,C.deck+0.02],[(zRb+zWb)/2,C.deck-0.02],[zWb-0.4,C.cowl+0.02],[zWb,C.cowl],[zF-0.35,Math.max(C.cowl,0.8)-0.02],[zF+0.3,Math.max(C.cowl,0.8)-0.04]].concat(f80NoseY(zF+0.3,z1,Math.max(C.cowl,0.8)-0.04,C.nose)));
+  const hwf=b81Mono([[z0,0],[z0+0.005,0.42*hw],[z0+0.05,0.78*hw],[z0+0.2,0.94*hw],[z0+0.6,hw],[-0.4,hw],[0.6,hw],].concat(f80NoseW(z1,hw,E<2?1.4:1.35,3))),
     ysf=b81Lin([[z0,0.4],[z0+0.15,0.26],[z0+0.4,0.2],[z1-0.45,0.18],[z1-0.12,0.22],[z1,0.28]]);
   const yR=b81Mono([[zRb-0.08,roof-0.1],[zRt,roof],[zWt+0.02,roof+0.005],[zWb+0.06,roof-0.08]]),roofC=V&&V.r(20)<0.2?'#ecebe4':col,fx=y>=1980?0.0:0.0;
   const tumv=[0.82,0.8,0.7,0.72][E];
