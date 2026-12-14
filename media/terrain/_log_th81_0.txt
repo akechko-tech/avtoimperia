@@ -1,0 +1,55 @@
+dem Copernicus_DSM_COG_10_N45_00_E013_00_DEM (659, 1758) min nan max nan
+dem Copernicus_DSM_COG_10_N46_00_E013_00_DEM (618, 1758) min nan max nan
+th81 th81_i16 italy1 n 121 tiles 2 h 4 .. 1462 water 0.0
+dem Copernicus_DSM_COG_10_N49_00_E023_00_DEM (440, 1052) min nan max nan
+dem Copernicus_DSM_COG_10_N49_00_E024_00_DEM (440, 884) min nan max nan
+dem Copernicus_DSM_COG_10_N50_00_E023_00_DEM (836, 701) min nan max nan
+dem Copernicus_DSM_COG_10_N50_00_E024_00_DEM (836, 589) min nan max nan
+th81 th81_n14 east1 n 121 tiles 4 h 201 .. 420 water 0.0
+dem Copernicus_DSM_COG_10_N35_00_E139_00_DEM (1241, 1509) min -5.679466247558594 max 154.98260498046875
+th81 th81_us42a japan n 121 tiles 1 h -2 .. 143 water 0.11
+dem Copernicus_DSM_COG_10_N49_00_E009_00_DEM (458, 128) min nan max nan
+dem Copernicus_DSM_COG_10_N49_00_E010_00_DEM (458, 1808) min nan max nan
+dem Copernicus_DSM_COG_10_N50_00_E009_00_DEM (818, 85) min nan max nan
+dem Copernicus_DSM_COG_10_N50_00_E010_00_DEM (818, 1205) min nan max nan
+th81 th81_us43c europe n 121 tiles 4 h 186 .. 522 water 0.0
+dem Copernicus_DSM_COG_10_N50_00_E002_00_DEM (501, 1293) min nan max nan
+dem Copernicus_DSM_COG_10_N51_00_E002_00_DEM (776, 1293) min nan max nan
+th81 th81_uk40a channel80 n 121 tiles 2 h -3 .. 42 water 0.526
+dem Copernicus_DSM_COG_10_N49_00_E002_00_DEM (1027, 1893) min nan max nan
+dem Copernicus_DSM_COG_10_N50_00_E002_00_DEM (250, 1262) min nan max nan
+th81 th81_uk44a europe n 121 tiles 2 h 8 .. 181 water 0.0
+dem Copernicus_DSM_COG_10_N48_00_E002_00_DEM (1154, 1855) min nan max nan
+dem Copernicus_DSM_COG_10_N49_00_E002_00_DEM (123, 1855) min nan max nan
+th81 th81_fr40b europe n 121 tiles 2 h 19 .. 211 water 0.0
+dem Copernicus_DSM_COG_10_N55_00_E037_00_DEM (1241, 1442) min 104.71410369873047 max 276.9936828613281
+th81 th81_su41a east n 121 tiles 1 h 112 .. 271 water 0.0
+dem Copernicus_DSM_COG_10_N51_00_E035_00_DEM (1241, 228) min nan max nan
+dem Copernicus_DSM_COG_10_N51_00_E036_00_DEM (1241, 1108) min nan max nan
+th81 th81_su43b east n 121 tiles 2 h 150 .. 274 water 0.0
+dem Copernicus_DSM_COG_10_N35_00_E139_00_DEM (1241, 1510) min -4.940073013305664 max 207.47434997558594
+th81 th81_jp44b japan n 121 tiles 1 h -1 .. 195 water 0.009
+dem Copernicus_DSM_COG_10_N40_00_E124_00_DEM (1241, 957) min nan max nan
+dem Copernicus_DSM_COG_10_N40_00_E125_00_DEM (1241, 687) min nan max nan
+th81 th81_k52a korea n 121 tiles 2 h 26 .. 988 water 0.0
+dem Copernicus_DSM_COG_10_N67_00_E035_00_DEM (1241, 907) min nan max nan
+dem Copernicus_DSM_COG_10_N67_00_E036_00_DEM (1241, 705) min nan max nan
+th81 th81_r60 arctic n 121 tiles 2 h 164 .. 364 water 0.0
+dem Copernicus_DSM_COG_10_N18_00_E105_00_DEM (1241, 1299) min -9.973094940185547 max 678.3170166015625
+th81 th81_v64 vietnam n 121 tiles 1 h -1 .. 659 water 0.148
+dem Copernicus_DSM_COG_10_N31_00_E017_00_DEM (1241, 738) min nan max nan
+dem tile missing Copernicus_DSM_COG_10_N31_00_E018_00_DEM RasterioIOError('HTTP response code: 404')
+th81 th81_l81 medsea n 121 tiles 1 h 0 .. 0 water 1.0
+dem Copernicus_DSM_COG_10_N22_00_E089_00_DEM (37, 1338) min nan max nan
+dem Copernicus_DSM_COG_10_N23_00_E089_00_DEM (1240, 1338) min nan max nan
+th81 th81_i71a india n 121 tiles 2 h 0 .. 22 water 0.0
+dem Copernicus_DSM_COG_10_S52_00_W059_00_DEM (1241, 309) min nan max nan
+dem Copernicus_DSM_COG_10_S52_00_W058_00_DEM (1241, 1026) min nan max nan
+th81 th81_f82a falklands n 121 tiles 2 h 0 .. 445 water 0.71
+dem Copernicus_DSM_COG_10_N30_00_E045_00_DEM (856, 401) min nan max nan
+dem Copernicus_DSM_COG_10_N30_00_E046_00_DEM (856, 1067) min nan max nan
+dem Copernicus_DSM_COG_10_N31_00_E045_00_DEM (421, 401) min nan max nan
+dem Copernicus_DSM_COG_10_N31_00_E046_00_DEM (421, 1067) min nan max nan
+th81 th81_g91u desert n 121 tiles 4 h -3 .. 21 water 0.0
+dem Copernicus_DSM_COG_10_N43_00_E018_00_DEM (1241, 1694) min 486.52880859375 max 1905.6297607421875
+th81 th81_b95 balkans n 121 tiles 1 h 502 .. 1882 water 0.0
