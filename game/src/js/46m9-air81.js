@@ -151,7 +151,7 @@ function a81Prop(X,r0,nb,o){o=o||{};const pr=new MB(),y=X.y,metal=y>=1928,bl=met
       // s — вдоль хорды (вперёд — по вращению), закрутка поворачивает хорду к оси
       return [ca*rr-sa*s*cp,sa*rr+ca*s*cp,s*sp+th*cp];};
     a81Skin(pr,ts,f,0,1,4,{col:(i,j,u,t)=>t>0.9?tipC:bl,mat:metal?MID.metal:MID.wood,capB:tipC});}
-  const sp=o.spin;if(sp){a81Rev(pr,[0,0,0],[[-0.02,sp.r*0.98],[0.02,sp.r],[sp.l*0.35,sp.r*0.84],[sp.l*0.7,sp.r*0.5],[sp.l*0.93,sp.r*0.2],[sp.l,0]],o.spinCol||X.c0,MID.paint,16);}
+  const sp=o.spin;if(sp){a81Rev(pr,[0,0,0],[[-0.1,sp.r*0.96],[0.02,sp.r],[sp.l*0.35,sp.r*0.84],[sp.l*0.7,sp.r*0.5],[sp.l*0.93,sp.r*0.2],[sp.l,0]],o.spinCol||X.c0,MID.paint,16);}
   else{a81Rev(pr,[0,0,0],[[-0.06,0.08],[-0.03,0.11],[0.06,0.11],[0.14,0.07],[0.17,0]],hub,MID.metal,10);}
   return a81M(pr,'pr');}
 
@@ -172,8 +172,8 @@ function a81Wheel(X,r0,tw){const wm=new MB(),y=X.y,tyre=y<1912?[196,188,168]:[28
   return a81M(wm,'whl');}
 
 // Станции фюзеляжа: таблицы [t, полуширина (доля), верх (доля высоты), низ] → функция сечения по z
-function a81Body(tbl,zF,zT,Wd,H,radial,dip){const Lf=zF-zT,col=k=>b81Mono(tbl.map(r=>[r[0],r[k]])),fw=col(1),ft=col(2),fb=col(3),fn=tbl[0].length>4?col(4):null;
-  const at=z=>{const t=a81c((zF-z)/Lf,0,1),w=Wd/2*fw(t),top0=H*ft(t),dp=dip?dip(z):0,top=top0-dp,bot=H*fb(t),n=fn?fn(t):0;return {t,w,top,top0,bot,cy:(top+bot)/2,hT:(top-bot)/2,hB:(top-bot)/2,nT:n||(t>0.6?2:2.3),nB:n||(t>0.6?2:2.6)};};
+function a81Body(tbl,zF,zT,Wd,H,radial,dip,dy){dy=dy||0;const Lf=zF-zT,col=k=>b81Mono(tbl.map(r=>[r[0],r[k]])),fw=col(1),ft=col(2),fb=col(3),fn=tbl[0].length>4?col(4):null;
+  const at=z=>{const t=a81c((zF-z)/Lf,0,1),w=Wd/2*fw(t),top0=H*ft(t)+dy,dp=dip?dip(z):0,top=top0-dp,bot=H*fb(t)+dy,n=fn?fn(t):0;return {t,w,top,top0,bot,cy:(top+bot)/2,hT:(top-bot)/2,hB:(top-bot)/2,nT:n||(t>0.6?2:2.3),nB:n||(t>0.6?2:2.6)};};
   return {at,zF,zT,Lf,side:(z,y)=>{const s=at(z),yy=y>s.cy?(y-s.cy)/s.hT:(s.cy-y)/s.hB,q=a81c(Math.abs(yy),0,0.999),n=y>s.cy?s.nT:s.nB;return s.w*Math.pow(1-Math.pow(q,n),1/n);}};}
 function a81FuselageSkin(X,mb,B,zs,K,colF,o){o=o||{};const rows=[],ctr=[];for(const z of zs){const s=B.at(z);rows.push(a81Ring(z,0,s.cy,s.w,s.hT,s.hB,K,s.nT,s.nB));ctr.push([0,s.cy,z]);}
   return {rows,ctr,mesh:a81Grid(mb,rows,{col:colF,mat:o.mat===undefined?X.skinM:o.mat,ctr:i=>ctr[i],capA:o.capA,capB:o.capB})};}
@@ -257,6 +257,15 @@ function a81Fighter(X,mb){const G=X.G,P=X.P,hi=true,H=G.fh,Wd=G.fwd,zF=G.zf+0.08
 // Шасси: колёса на тех же местах, что у прежнего строителя (G.gy, G.gz, G.wheelR), стойки и хвостовое колесо/костыль
 function a81Gear(X,mb,out,o){const G=X.G,P=X.P,H=G.fh,Wd=G.fwd,big=G.big,B=o.B,y=X.y,g6=P.g.id==='g6',bi=o.bi,st=[88,92,98],dk=[40,42,46];
   const rT=bi?G.wheelR:Math.min(G.wheelR,clamp(0.32*G.b/10,0.26,big?0.6:0.4)),r=g6?Math.min(rT,big?0.6:0.42):rT,gy=G.gy-(G.wheelR-r),gz=G.gz,gx=g6?clamp(G.b*0.09,1.2,4.5):big?clamp(G.b*0.1,1.4,2.6):clamp(Wd*0.75,0.7,1.1),zm=g6?G.zl-G.ch*0.7:gz;
+  if(G.sea){// поплавки: две лодки-«сигары» на стойках, как у прежнего строителя (G.floatY)
+    const fl=clamp(G.L*0.62,3.5,9),zc0=G.zn-1.8,yy=G.floatY,gxs=big?1.6:1.15,hw=0.3,hh=0.24,nr=12,zr=[];
+    for(let k=0;k<=nr;k++)zr.push(k/nr);
+    for(const sd of [-1,1]){const rows=[],ctr=[];for(const t of zr){const z=zc0-fl*0.35+fl*0.5-t*fl,q=Math.sin(Math.PI*Math.min(1,Math.max(0.02,t<0.12?t/0.12*0.5+0.0:t>0.85?(1-t)/0.15*0.5:0.5)))||0.05,sc=t<0.12?Math.pow(t/0.12,0.6):t>0.8?Math.max(0.15,1-(t-0.8)/0.2*0.85):1;void q;
+        const row=[];for(let j=0;j<12;j++){const a=j/12*6.2832;row.push([sd*gxs+Math.cos(a)*hw*sc,yy+Math.sin(a)*hh*sc*(Math.sin(a)<0?1.0:0.85)+(t>0.5?0.04*(t-0.5):0)-(t<0.12?-0.02*(1-t/0.12):0),z]);}rows.push(row);ctr.push([sd*gxs,yy,z]);}
+      a81Grid(mb,rows,{c:X.under,mat:MID.paint,ctr:i=>ctr[i],capA:X.c0,capB:X.c0});
+      for(const [zq,dz] of [[zc0,0.3],[zc0-fl*0.55,-0.1]]){const bq=B.at(zq+dz);a81Tube(mb,[[sd*gxs,yy+0.2,zq],[sd*Wd*0.4,bq.bot+0.05,zq+dz]],[0.034,0.03],8,[88,70,50],MID.wood,{rz:1.8});
+        a81Rod(mb,[sd*gxs*0.9,yy+0.22,zq+0.2],[sd*Wd*0.4,bq.bot+0.05,zq-0.1],0.012,[70,72,76],MID.metal,4);}}
+    out.wheelsList=[];return;}
   const W=[];
   for(const sd of [-1,1]){const wx=sd*gx;W.push({x:wx,y:gy,z:zm,r});
     if(bi){// V-образная ферма: две стойки обтекаемой формы к фюзеляжу, ось и обтекатель оси
@@ -274,7 +283,7 @@ function a81Gear(X,mb,out,o){const G=X.G,P=X.P,H=G.fh,Wd=G.fwd,big=G.big,B=o.B,y
       a81Rod(mb,[wx*1.0,gy,zm],[wx*1.0+sd*0.0,gy,zm],0.001,dk,MID.metal,3);}}
   if(bi){a81Rod(mb,[-gx,gy,zm],[gx,gy,zm],0.04,[60,62,66],MID.metal,8);
     if(y>=1918){const pts=[];for(let k=0;k<=8;k++){const t=k/8*2-1;pts.push([t*gx*0.96,gy,zm]);}a81Tube(mb,pts,pts.map((p,k)=>0.05+0.07*Math.sin(Math.PI*Math.min(0.99,k/8))),8,X.c0,MID.paint,{rz:1.8});}}
-  if(g6){W.push({x:0,y:gy-r*0.3,z:G.gz+0.2,r:r*0.7});}
+  if(g6){const nzp=G.gz+0.2,nr=r*0.7,nb=B.at(nzp).bot;W.push({x:0,y:gy-r*0.3,z:nzp,r:nr});a81Tube(mb,[[0,nb+0.05,nzp-0.05],[0,gy-r*0.3+nr*0.9,nzp]],[0.05,0.035],8,st,MID.metal);}
   // хвост: костыль (биплан) или колесо на стойке
   const sk=G.gear;
   if(!g6){const zs=sk.skidZ;if(bi||y<1926){const zt=B.at(zs+0.5).bot;a81Tube(mb,[[0,zt-0.0,zs+0.55],[0,(zt-sk.skidY)*0.5+zt*0.5-0.02,zs+0.22],[0,-sk.skidY+0.03,zs+0.02]],[0.035,0.04,0.035],6,X.wood,MID.wood,{rz:1.6});
@@ -283,14 +292,14 @@ function a81Gear(X,mb,out,o){const G=X.G,P=X.P,H=G.fh,Wd=G.fwd,big=G.big,B=o.B,y
   out.wheelsList=W;}
 
 // ============ обёртка: прежний строитель отдаёт всё остальное (props, disc, gear, hit, …), здесь — новая геометрия корпуса ============
-const A81_SCHEMES={ff:1,fb:1,fs:1,ft:1,fm:1,fr:1};
+const A81_SCHEMES={ff:1,fb:1,fs:1,ft:1,fm:1,fr:1,fa:1,fk:1,fh:1,fj:1,fsw:1,fjl:1};
 const a81old3=air3dMesh;
 air3dMesh=function(md,y,c){const key=air3dKey(md,y,c),had=AIR3D_CACHE.has(key),out=a81old3(md,y,c);if(had||!out||out.a81)return out;
-  try{if(window.AIR81_PARTS)for(const k in window.AIR81_PARTS)delete window.AIR81_PARTS[k];const G=air3dGeo(md,y);if(G.lay!=='pull'||G.sea||!A81_SCHEMES[G.f]||G.A.P.e.jet||G.f==='ft'&&0)return out;
+  try{if(window.AIR81_PARTS)for(const k in window.AIR81_PARTS)delete window.AIR81_PARTS[k];const G=air3dGeo(md,y);if(G.lay!=='pull'||!A81_SCHEMES[G.f]||G.f==='fx'&&0)return out;
     const t0=out.op.tri,pt0=out.pil?out.pil.tri:0,X=a81Ctx(md,y,c,G),mb=new MB();let R;
-    if(G.f==='ff')R=a81Fighter(X,mb);else R=a81Biplane(X,mb);
+    if(G.f==='ff')R=a81Fighter(X,mb);else if(['fa','fk','fh','fj','fsw','fjl'].includes(G.f))R=a81Mono(X,mb);else R=a81Biplane(X,mb);
     // винт, колёса
-    const nb=G.f==='ff'&&y>=1934?3:2,pg=G.props[0];let pr=null;if(pg){const rad=pg.r,sp=G.f==='ff'?{r:Math.min(0.3,rad*0.2),l:Math.min(0.62,rad*0.45)}:null;pr=a81Prop(X,rad,nb,{spin:sp,spinCol:X.c0});}
+    const nb=(G.f==='ff'||G.f==='fa'||G.f==='fh'||G.f==='fk'&&y>=1934)&&y>=1934?3:2,pg=G.props[0],mono=['ff','fa','fk','fh'].includes(G.f);let pr=null;if(pg){const rad=pg.r,sp=mono?{r:Math.min(0.3,rad*0.2),l:Math.min(0.62,rad*0.45)}:null;pr=a81Prop(X,rad,nb,{spin:sp,spinCol:X.c0});}
     const W=R.wheelsList||[],r0=W.length?W[0].r:0.3;let whl=null;if(W.length)whl=a81Wheel(X,r0,r0*(y<1925?0.22:0.38));
     const pil=a81M(X.pm,'pil'),op=a81M(mb,'op');
     air3dFreeOne({op:out.op,pr:out.pr,pil:out.pil,ail:out.ail,elev:out.elev,rud:out.rud,whl:out.whl});
@@ -408,4 +417,88 @@ function a81Biplane(X,mb){const G=X.G,P=X.P,e=P.e,f=G.f,y=X.y,H=G.fh,Wd=G.fwd,zn
     const zT=zt+(big?2.2:1.4);for(const sd of [-1,1]){a81Rod(mb,[0,H*0.2+clamp(hc*1.1,0.8,2.6)*0.78,zT-hc*0.2],[sd*hs*0.85,H*0.2,zT+hc*0.1],0.012,[70,72,76],MID.metal,4);a81Rod(mb,[0,-0.0,zT],[sd*hs*0.85,H*0.2,zT+hc*0.1],0.012,[70,72,76],MID.metal,4);}}
   if(P.a.bomb>0){const nb=Math.min(8,Math.ceil(P.a.bomb/60));for(let i=0;i<nb;i++){const sd=i%2?1:-1,z=zl-0.3-Math.floor(i/2)*0.55;pBlob(mb,sd*0.25,-H*0.5-0.18,z,0.1,0.1,0.32,'#3d4034',()=>0.5,0,MID.paint);}}
   a81Gear(X,mb,out,{B,bi:true});
+  return out;}
+
+// ============ свободнонесущие монопланы: fa, fk, fh, fj, fsw, fjl (поршневые и реактивные, с гондолами) ============
+function a81Canopy(X,mb,B,zc,skin,sc){sc=sc||1;const hi=true,cz=[zc+0.66,zc+0.5,zc+0.25,zc-0.1,zc-0.5,zc-0.92,zc-1.3],ch0=[0.0,0.22,0.4,0.46,0.41,0.27,0.0].map(v=>v*sc),hf=b81Mono(cz.slice().reverse().map((z,i)=>[z,ch0[ch0.length-1-i]])),Kc=12,rows=[],ctr=[],zs2=[];
+  for(let k=0;k<=12;k++)zs2.push(cz[0]-(cz[0]-cz[cz.length-1])*k/12);
+  const pt=(z,k)=>{const s=B.at(z),h=Math.max(0.001,hf(z)),wc=s.w*0.84,base=s.top-0.02,a=k/Kc*Math.PI,c=Math.cos(a),sn=Math.sin(a);return [wc*c*(0.65+0.35*Math.min(1,h/0.3)),base+h*Math.pow(sn,0.85),z];};
+  for(const z of zs2){const row=[];for(let k=0;k<=Kc;k++)row.push(pt(z,k));rows.push(row);ctr.push([0,B.at(z).top-0.02,z]);}
+  a81Grid(mb,rows,{c:hex2rgb('#6f8ea0'),mat:MID.glass,ctr:i=>ctr[i],closed:false,two:true});
+  for(const z of [zc+0.5,zc-0.1,zc-0.55,zc-0.95]){const pts=[];for(let k=0;k<=10;k++){const q=pt(z,k*Kc/10);pts.push([q[0],q[1]+0.006,q[2]]);}a81Tube(mb,pts,0.014,5,skin,MID.paint);}
+  const top=[];for(let k=0;k<=10;k++){const z=cz[0]-(cz[0]-cz[cz.length-1])*k/10;top.push([0,pt(z,Kc/2)[1]+0.004,z]);}a81Tube(mb,top,0.012,5,skin,MID.paint);}
+// точка на поверхности фюзеляжа: z, угол a (0 — правый борт, π/2 — верх), lift — выступ наружу
+function a81Surf(B,z,a,lift){const s=B.at(z),c=Math.cos(a),sn=Math.sin(a),x=s.w*a81pw(c,2/(sn>=0?s.nT:s.nB)),y=s.cy+(sn>=0?s.hT*Math.pow(Math.abs(sn),2/s.nT):-s.hB*Math.pow(Math.abs(sn),2/s.nB));
+  const k=1+(lift||0)/Math.max(0.2,s.w);return [x*k,s.cy+(y-s.cy)*k,z];}
+// остекление по поверхности: z0..z1, углы a0..a1, nr×nc стёкол с переплётом
+function a81Glaze(X,mb,B,z0,z1,a0,a1,nr,nc,col,frame){const rows=[];for(let i=0;i<=nr;i++){const z=z0+(z1-z0)*i/nr,row=[];for(let j=0;j<=nc;j++)row.push(a81Surf(B,z,a0+(a1-a0)*j/nc,0.012));rows.push(row);}
+  a81Grid(mb,rows,{c:hex2rgb(col),mat:MID.glass,closed:false,two:true,ctr:i=>[0,B.at(rows[i][0][2]).cy,rows[i][0][2]]});
+  for(let j=0;j<=nc;j++){const pts=rows.map(r=>[r[j][0],r[j][1],r[j][2]]);a81Tube(mb,pts,0.014,4,frame,MID.metal);}
+  for(let i=0;i<=nr;i+=nr)a81Tube(mb,rows[i],0.014,4,frame,MID.metal);}
+// капот поршневого мотора: кольцо с кромкой, тёмный воздухозаборник, зализ к гондоле
+function a81Cowl(X,mb,x,yv,zFront,Rn,len,col){const mat=X.metalSkin?MID.metal:MID.paint,lc=X.metalSkin?[188,192,196]:col;
+  a81Rev(mb,[x,yv,zFront],[[0.0,Rn*0.66],[-0.025,Rn*0.9],[-0.08,Rn*0.99],[-0.22,Rn*1.0],[-len*0.35,Rn*0.96],[-len*0.6,Rn*0.74],[-len*0.85,Rn*0.36],[-len,Rn*0.14]].map(q=>[q[0],q[1]]),col,mat,22);
+  a81Rev(mb,[x,yv,zFront],[[-0.04,Rn*0.66],[-0.12,Rn*0.62],[-0.12,0.02]],[28,28,30],MID.matte,16);
+  // цилиндры мотора за кромкой и створки охлаждения
+  for(let k=0;k<9;k++){const a=k/9*6.2832;a81Rod(mb,[x+Math.cos(a)*Rn*0.45,yv+Math.sin(a)*Rn*0.45,zFront-0.14],[x+Math.cos(a)*Rn*0.45,yv+Math.sin(a)*Rn*0.45,zFront-0.05],Rn*0.1,[82,84,88],MID.metal,6);}
+  const rp=[];for(let k=0;k<=18;k++){const a=k/18*6.2832;rp.push([x+Math.cos(a)*Rn*0.965,yv+Math.sin(a)*Rn*0.965,zFront-len*0.34]);}a81Tube(mb,rp,0.012,4,a81mul(col,0.55),MID.matte);void lc;}
+function a81Pod(X,mb,x,yv,zFront,Rp,len,col,cone){const mat=X.metalSkin?MID.metal:MID.paint;
+  a81Rev(mb,[x,yv,zFront],[[0.0,Rp*0.84],[-0.04,Rp*0.96],[-0.12,Rp*1.0],[-len*0.35,Rp*1.01],[-len*0.75,Rp*0.88],[-len*0.95,Rp*0.62],[-len,Rp*0.56]],col,mat,22);
+  a81Rev(mb,[x,yv,zFront],[[-0.03,Rp*0.84],[-Rp*0.5,Rp*0.78],[-Rp*0.5,0.02]],[26,26,28],MID.matte,18);
+  if(cone)a81Rev(mb,[x,yv,zFront],[[-Rp*0.25,0.0],[-Rp*0.25,Rp*0.1],[Rp*0.35,Rp*0.0]].reverse().concat([]),[150,152,158],MID.metal,12);
+  a81Rev(mb,[x,yv,zFront-len],[[0,Rp*0.56],[-0.18,Rp*0.5],[-0.4,Rp*0.34],[-0.4,0.02]],[54,50,52],MID.metal,16);}
+function a81Mono(X,mb){const G=X.G,P=X.P,e=P.e,f=G.f,Wd0=G.fwd,H0=G.fh,zn=G.zn,zt=G.zt,zF=G.zf+0.08,zc=G.zc,zl=G.zl,ch=G.ch,b=G.b,big=G.big,y=X.y,out={},jet=!!e.jet,skin=X.c0,dark=X.dark;
+  const M6=(typeof AIR_MONO60!=='undefined'&&AIR_MONO60[f])||{},sw=M6.sw||0,dih=M6.dih===undefined?(f==='fk'?0.004:0.03):M6.dih,hiWing=f==='fk'&&P.m.id!=='m4',closed=!!P.k.closed;
+  const Lf=zF-zt,fighter=f==='fj'||f==='fsw',bomber=f==='fh'||(X.md.role==='bomb'),liner=!fighter;
+  // пропорции фюзеляжа по назначению: диаметр ≈ 1/8,5 (транспорт), 1/9 (бомбардировщик), 1/10,5 (лайнер) длины; истребители — как было
+  const D=fighter?Wd0:Math.max(Wd0,Lf/(f==='fjl'?10.5:f==='fh'?9:8.5)),Wd=D,H=fighter?H0:D*1.05;
+  const noseEng=G.noseEng&&!jet&&G.props.length>0,R=clamp(0.28+Math.sqrt(e.hp)/40,0.32,0.75),rN=Math.max(R*1.12,0.5,fighter?0:Wd*0.4),wy0=hiWing?H0*0.55:f==='fk'?-H0*0.38:-H0*0.3;
+  const dy=noseEng||fighter?0:hiWing?(wy0-0.12)-H/2:H*0.3;
+  const glassNose=bomber&&!noseEng&&!jet,tN=Math.min(rN/H,0.6);
+  const wf=[[0,0.3],[0.012,0.56],[0.04,0.8],[0.1,0.94],[0.2,1],[0.58,1],[0.72,0.8],[0.85,0.5],[0.95,0.26],[1,0.14]];
+  let tbl;
+  if(fighter)tbl=[[0,jet&&!G.pods.length?0.4:0.25,0.2,-0.2,2],[0.03,0.62,0.34,-0.34,2],[0.12,0.9,0.46,-0.46,2.2],[0.28,1,0.5,-0.5,2.3],[0.5,0.97,0.5,-0.49,2.3],[0.62,0.78,0.42,-0.4,2.1],[0.76,0.52,0.32,-0.26,2],[0.9,0.26,0.2,-0.1,2],[1,0.14,0.12,-0.02,2]];
+  else if(noseEng){const r0=rN*2/Wd;tbl=[[0,0.9*r0,tN,-tN,2.2],[0.01,1.04*r0,tN*1.02,-tN*1.02,2.2],[0.05,1.04*r0,tN*1.02,-tN*1.02,2.2]].concat(wf.slice(3).map((q,i)=>[Math.max(0.1,q[0]+0.06*(1-q[0])),q[1],0.5*q[1],-0.5*q[1]+0.16*Math.max(0,(q[0]-0.6)/0.4),2.2]));}
+  else tbl=wf.map(q=>[q[0],q[1],0.5*q[1],-0.5*q[1]+0.16*Math.max(0,(q[0]-0.6)/0.4),2.2]);
+  tbl=tbl.filter((r,i,a)=>!i||r[0]>a[i-1][0]+0.003);
+  const B=a81Body(tbl,zF,zt,Wd,H,false,null,dy);out.B=B;
+  const zJ=glassNose?zF-Lf*0.075:zF,zz=[],nz=40;for(let k=0;k<=nz;k++)zz.push(zJ-(zJ-zt)*Math.pow(k/nz,1.15));
+  const K=22,under=X.under,colF=(i,j)=>{const a=j/K*6.2832-1.5708;return Math.sin(a)<-0.4?under:skin;};
+  a81FuselageSkin(X,mb,B,zz,K,colF,{capA:glassNose?[40,44,48]:skin,capB:skin});
+  // нос: капот мотора; стеклянный нос бомбардировщика; воздухозаборник реактивного
+  if(noseEng)a81Rev(mb,[0,0,0],[[zF-0.2,rN*0.2],[zF-0.2,rN*0.84],[zF-0.02,rN*0.9],[zF,rN*0.2]],dark,MID.matte,22);
+  if(glassNose){const rr=[];for(let k=0;k<=5;k++){const z=zF-(zF-zJ)*k/5,s=B.at(z);rr.push(a81Ring(z,0,s.cy,s.w*1.004,s.hT*1.004,s.hB*1.004,K,s.nT,s.nB));}
+    a81Grid(mb,rr,{c:hex2rgb('#9fb8c6'),mat:MID.glass,two:true,ctr:i=>[0,B.at(zF-(zF-zJ)*i/5).cy,zF-(zF-zJ)*i/5],capA:hex2rgb('#9fb8c6')});
+    for(const q of [0,5,10,15,19]){const pts=rr.map(r=>r[q%K]);a81Tube(mb,pts,0.014,4,[48,50,54],MID.metal);}
+    const sN=B.at(zF-(zF-zJ)*0.5);for(const k of [1,3]){const s1=B.at(zF-(zF-zJ)*k/5);a81Tube(mb,a81Ring(zF-(zF-zJ)*k/5,0,s1.cy,s1.w*1.008,s1.hT*1.008,s1.hB*1.008,20,s1.nT,s1.nB).concat([a81Ring(zF-(zF-zJ)*k/5,0,s1.cy,s1.w*1.008,s1.hT*1.008,s1.hB*1.008,20,s1.nT,s1.nB)[0]]),0.013,4,[48,50,54],MID.metal);}void sN;}
+  if(jet&&!G.pods.length){const zi=zF-0.02,ri=Wd*0.16;a81Rev(mb,[0,0,0],[[zi,ri*1.0],[zi-0.4,ri*0.85],[zi-0.4,0.01]],dark,MID.matte,14);
+    a81Rev(mb,[0,0,0],[[zt+0.3,Wd*0.2],[zt-0.12,Wd*0.15],[zt-0.3,Wd*0.1],[zt-0.3,0.01]],[48,46,48],MID.metal,14);}
+  // кабина
+  const dk='#2d3e4a',gl=liner&&y>=1930?dk:'#9fb8c6',fr=[44,46,50];
+  if(fighter){a81Canopy(X,mb,B,zc,skin,1);X.pilot(0,H*0.42,zc);if(!closed&&(P.k.seats>1||P.a.obs))X.pilot(0,H*0.42,zc-1.15);}
+  else{// остекление пилотов спереди сверху и по бортам
+    const zw1=zc-0.3,zw0=zc+0.95;a81Glaze(X,mb,B,zw0,zw1,Math.PI/2+1.05,Math.PI/2-1.05,2,5,gl,fr);
+    for(const sd of [1,-1]){const a=sd>0?0.62:Math.PI-0.62;a81Glaze(X,mb,B,zw0-0.1,zw1-0.2,a+(sd>0?0.38:-0.38),a-(sd>0?0.38:-0.38),1,2,gl,fr);}
+    if(!closed){const ty=B.at(zc).top0-0.14;X.pilot(0,ty,zc);if(P.k.seats>1||P.a.obs)X.pilot(0,ty,zc-(big?2.4:1.15));}
+    if(closed||P.k.seats>2){const sp=Math.max(0.75,D*0.36),zE=zt+Lf*0.3;for(let z=zc-1.6;z>zE;z-=sp)for(const sd of [1,-1]){const a=sd>0?0.3:Math.PI-0.3,dA=0.07,ha=0.2;
+        const q=(zq,aq)=>a81Surf(B,zq,aq,0.012),W1=[q(z+ha,a-dA),q(z-ha,a-dA),q(z-ha,a+dA),q(z+ha,a+dA)];mb.poly(sd>0?W1:W1.slice().reverse(),[sd,0,0],hex2rgb('#9fb8c6'),MID.glass);}}
+    if(bomber&&!noseEng){const zq=zc-3.2,s=B.at(zq);a81Rev(mb,[0,s.top0,zq],[[0,0.0],[0.1,0.3],[0.3,0.36],[0.55,0.3],[0.75,0.0]].map(q=>[q[0]-0.37,q[1]]),hex2rgb('#9fb8c6'),MID.glass,12);}}
+  // крыло
+  const wy=wy0,x1=b/2,cR=f==='fjl'?ch*1.25:ch,zLE0=zl+(sw?cR*0.25:0)+(f==='fk'?0.2:0),lerp=x=>x/x1,tip=s=>s>0.9?Math.sqrt(Math.max(0.0036,1-Math.pow((s-0.9)/0.1,2))):1;
+  const chord=x=>Math.max(0.12,cR*(1-(sw?0.55:0.4)*lerp(x))*tip(lerp(x))),zLE=x=>zLE0-x*sw*0.8-(cR-chord(x))*0.5;
+  const W={chord,zTE:x=>zLE(x)-chord(x),th:x=>(jet?0.09:0.12)-0.03*lerp(x),cm:jet?0.02:0.035,y0:wy,dh:dih,xs:[],x1,hi:true,ribs:1.2,ribW:0.018,nU:7,mat:X.metalSkin?MID.metal:undefined};
+  const nx=12;for(let k=0;k<=nx;k++)W.xs.push(x1*Math.sin(k/nx*Math.PI/2));W.cut={xa:x1*0.6,xb:x1*0.93,c:cR*0.14};
+  a81Wing(X,mb,W);const A=a81Aileron(X,W);out.ail=A.mesh;out.ailH=A.h;out.ailX=A.x;
+  const surfY=(x,z,up)=>{const c=chord(Math.abs(x)),u=a81c((zLE(Math.abs(x))-z)/c,0.02,0.98);return a81WingF(W,1)(Math.abs(x),u,up)[1]+(up?0.003:-0.003);};
+  if(X.marked){const xm=x1*0.72,zm=W.zTE(xm)+chord(xm)*0.5,rr=Math.min(cR*0.38,0.8);for(const sd of [-1,1]){X.mark(mb,sd*xm,0,zm,rr,[0,1,0],(x,z)=>surfY(x,z,true));X.mark(mb,sd*xm,0,zm,rr,[0,-1,0],(x,z)=>surfY(x,z,false));}
+    for(const sd of [1,-1])X.mark(mb,0,0,zt*0.4,Math.min(H*0.32,0.55),[sd,0,0],null,(yq,zq)=>sd*(B.side(zq,yq)+0.006));}
+  if(hiWing)for(const sd of [-1,1]){const xa=b*0.18,pt=[sd*xa,surfY(xa,zl-ch*0.35,false),zl-ch*0.35],q=B.at(zl-ch*0.35);a81Tube(mb,[[sd*q.w*0.8,q.bot+0.2,zl-ch*0.35],pt],[0.04,0.035],8,[88,90,96],MID.metal,{rz:2.2});}
+  // моторы: капоты с винтами в крыле; реактивные подвески
+  if(G.pods.length)G.pods.forEach(q=>{const x=q[0],Rp=clamp(b*0.022,0.42,0.9),len=Math.max(2.4,Rp*4.6),zq=zLE(Math.abs(x))+Rp*1.1,yv=surfY(x,zq-len*0.4,false)-Rp-0.1;
+      a81Pod(X,mb,x,yv,zq,Rp,len,skin,f==='fj');a81Tube(mb,[[x,yv+Rp*0.9,zq-len*0.4],[x,surfY(x,zq-len*0.4,false)+0.03,zq-len*0.4]],[Rp*0.18,Rp*0.14],8,skin,MID.paint,{rz:3});});
+  else G.props.forEach(p=>{if(!p.eng)return;const x=p.eng[0],Rn=Math.max(R*1.12,0.46),zte=W.zTE(Math.abs(x)),len=Math.max(2.4,(p.z-0.1)-(zte-0.7));a81Cowl(X,mb,x,p.eng[1],p.z-0.1,Rn,len,skin);});
+  // хвост
+  {const hs=clamp(b*0.17,1.2,4.2)*(big?1.35:1),hc=clamp(ch*0.7,0.7,2.2)*(big?1.35:1),T=a81Tail(X,mb,{hs,hc,z:zt+(big?2.2:1.4),yy:B.at(zt+1.4).cy+H*0.05,fh2:clamp(hc*1.1,0.8,2.6)*(big?1.35:1),col:skin});Object.assign(out,T);}
+  if(P.a.bomb>0&&!bomber){const nb=Math.min(8,Math.ceil(P.a.bomb/60));for(let i=0;i<nb;i++){const sd=i%2?1:-1,z=zl-0.3-Math.floor(i/2)*0.55;pBlob(mb,sd*0.25,-H*0.5-0.18,z,0.1,0.1,0.32,'#3d4034',()=>0.5,0,MID.paint);}}
+  const gzz=G.gz;a81Gear(X,mb,out,{B,legTop:(x)=>{const nx=G.props.find(p=>p.eng&&Math.abs(p.eng[0]-x)<1.2);return [x,Math.min(surfY(x,gzz,false),B.at(gzz).bot+0.25)+0.02,gzz+0.05];}});
   return out;}
