@@ -17,10 +17,11 @@ function succ81Fam(S){return /сын|брат|внук|дочь|зять|пле�
 // доля личных черт основателя, что ещё держится: 1 в год ухода → 0 через 5 лет (у семьи — через 10)
 function succ81Keep(s){const S=succ81Of(s);if(!S)return 1;const T=succ81Fam(S)?10:5;return clamp(1-((s.y+(s.m||0)/12)-S.y)/T,0,1);}
 function succ81Role(S){const L=[];if(!S)return L;for(const r of SUCC81_ROLE)if(r[0].test(S.role||''))L.push(r);return L.slice(0,2);}
-{const f0=PB;PB=function(){const b=f0.apply(this,arguments);try{const s=G,S=succ81Of(s);if(!S||!b)return b;const k=succ81Keep(s),o={...b};
+let SUCC81_C=null;   // профиль меняется раз в месяц — кэш на месяц (bn зовут тысячи раз за ход)
+{const f0=PB;PB=function(){const b=f0.apply(this,arguments);try{const s=G,S=succ81Of(s);if(!S||!b)return b;const ck=b;if(SUCC81_C&&SUCC81_C.b===ck&&SUCC81_C.s===s&&SUCC81_C.t===mi(s)&&SUCC81_C.S===S)return SUCC81_C.o;const k=succ81Keep(s),o={...b};
     for(const key of SUCC81_PERS){if(o[key]==null)continue;o[key]=SUCC81_ADD[key]?o[key]*k:1+(o[key]-1)*k;}
     for(const r of succ81Role(S))for(const key in r[1])o[key]=(o[key]==null?1:o[key])*r[1][key];
-    return o;}catch(e){errQuiet(e);return b;}};}
+    SUCC81_C={b:ck,s,t:mi(s),S,o};return o;}catch(e){errQuiet(e);return b;}};}
 // строка в карточке «Путь героя»: что ушло с основателем, что осталось, что принёс преемник
 function succ81HTML(s){const S=succ81Of(s);if(!S)return '';const P=PIONEERS[s.pioneer]||{},b=P.b||{},k=succ81Keep(s);
   const pers=SUCC81_PERS.filter(x=>b[x]!=null&&b[x]!==(SUCC81_ADD[x]?0:1)),firm=Object.keys(b).filter(x=>!SUCC81_PERS.includes(x));

@@ -144,3 +144,11 @@ function planNoBuy81(s){return planOn(s)?`Государственный зав�
    оплачивает министерство (дотация вычитается из премии). Автонайм при плане только нанимает. */
 {const f0=step;step=function(){const s=G,keep=s&&planOn(s)&&s.staffAuto?s.workers:null;const r=f0.apply(this,arguments);
   try{if(keep!=null&&G===s&&planOn(s)&&s.workers<keep){s.workers=keep;const P=s.plan80;if((P.wkSaid81||0)!==s.y){P.wkSaid81=s.y;addLog(`При плане рабочих не увольняют: ${fmtN(keep)} человек остаются на заводе, простой оплачивает ${planWho80(s).toLowerCase()}.`,'hist');}}}catch(e){errQuiet(e);}return r;};}
+// план сдан в ноябре-декабре (свободные места идут в план первыми — 81.29): до конца года завод не стоит — министерство берёт сверх плана
+// столько, сколько успеет сделать (в 0.80 сверхплан давали, только если до конца года больше двух месяцев: в декабре 1958 года завод стоял)
+{const f0=planFollow80;planFollow80=function(s){const r=f0.apply(this,arguments);try{const P=s.plan80,C=P&&P.cur;if(!C||!C.items||C.war||s.m<=9||s.m>11)return r;
+    const open=planOrders80(s,C.y).some(o=>o.left>0);if(open||C.x81===s.m)return r;const md=s.models.filter(m=>m.status==='prod'&&m.plan81!=='out').sort((a,b)=>planWeight80(b)-planWeight80(a))[0];if(!md)return r;
+    const months=12-s.m,cx=complexity(md)*(isMoto(md)?motoCxK(s):1);let n=capEff(s)*months*planK80(s)/Math.max(0.1,cx);const need=planNeed81(s,md,C.y);if(isFinite(need))n=Math.min(n,need*months/12);
+    n=n>=50?Math.round(n/5)*5:Math.max(1,Math.round(n));if(n<1)return r;const price=planPrice80(md,s),id='plan-'+C.y+'-x81-'+s.m;C.x81=s.m;
+    s.orders.push({id,md:md.id,n,left:n,price,due:planEnd80(C.y),who:`${planWho80(s)} (сверх плана ${C.y} года)`,start:mi(s)});C.items.push({id,md:md.id,n,price,kind:planKind80(md),x:1,x81:1});C.val+=n*price;
+    addLog(`План ${C.y} года сдан раньше срока — ${planWho80(s).toLowerCase()} берёт сверх плана: «${md.name}» — ${fmtN(n)} по ${money(price)} до конца года.`,'good');}catch(e){errQuiet(e);}return r;};}

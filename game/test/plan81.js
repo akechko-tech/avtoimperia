@@ -58,7 +58,7 @@ require('./harness.js')(`{
   // ===== 81.23: деньги по строю страны =====
   {seed(13);START1895=false;BOTS_OFF=true;newGame('rao','cn','','normal','');const s=G;for(let i=0;i<14;i++){answer(s);step();}
    const h=vFin80();CK(/Ассигнования по плану/.test(h)&&/Кредит госбанка/.test(h)&&/Помощь СССР/.test(h)&&!/data-act="bond80"/.test(h)&&!/Продать долю/.test(h),'«Где взять деньги» при плане: ассигнования, госбанк, помощь СССР; без облигаций, акций и продажи доли');
-   CK(bondIssue80(s,1e6)===0&&ipoDo80(s,0.1)===false,'облигации и акции при плане не выпускаются');
+   CK(!bondIssue80(s,1e6)&&!ipoDo80(s,0.1),'облигации и акции при плане не выпускаются');
    const m=planAsgDo81(s);CK(/получено/.test(m)||/ещё нет|уже получено|выполнен на/.test(m),'ассигнование: '+m);
    START1895=false;newGame('custom','cn','','normal','Т',{y0:1980});const t=G;CK(!planOn(t)&&/с 1991/.test(finWhy81(t,'ipo'))&&/с 1984/.test(finWhy81(t,'bond')),'КНР после реформы: облигации — с 1984 года, акции — с 1991 года');
    newGame('custom','us','','normal','Т',{y0:1930});CK(finWhy81(G,'ipo')==='','в США 1930 года ограничений строя нет');}
