@@ -1,38 +1,34 @@
-    0s limits start core 4988/5000 reset in 3503 s graphql 5000/5000 reset in 3599 s integration_manifest 5000/5000 reset in 3599 s
-    2s limits voice-0 core 4986/5000 reset in 3502 s graphql 5000/5000 reset in 3599 s integration_manifest 5000/5000 reset in 3599 s
-   88s voice-0 uploaded 76 of 76 | 5.4/s
-   94s limits voice-1 core 4812/5000 reset in 3410 s graphql 4996/5000 reset in 3531 s integration_manifest 5000/5000 reset in 3599 s
-  191s voice-1 uploaded 85 of 85 | 7.5/s
-  197s limits voice-2 core 4619/5000 reset in 3306 s graphql 4992/5000 reset in 3427 s integration_manifest 5000/5000 reset in 3599 s
-  283s voice-2 uploaded 73 of 73 | 7.4/s
-  286s limits voice-3 core 4463/5000 reset in 3218 s graphql 4986/5000 reset in 3339 s integration_manifest 5000/5000 reset in 3599 s
-  396s voice-3 uploaded 100 of 100 | 5.0/s
-  407s limits voice-4 core 4251/5000 reset in 3096 s graphql 4985/5000 reset in 3217 s integration_manifest 5000/5000 reset in 3598 s
-  505s voice-4 uploaded 85 of 85 | 6.8/s
-  510s limits voice-5 core 4070/5000 reset in 2993 s graphql 4983/5000 reset in 3114 s integration_manifest 5000/5000 reset in 3599 s
-  621s voice-5 uploaded 100 of 105 | 4.7/s
-  632s voice-5 uploaded 105 of 105 | 6.3/s
-  638s limits voice-6 core 3847/5000 reset in 2866 s graphql 4982/5000 reset in 2987 s integration_manifest 5000/5000 reset in 3599 s
-  748s voice-6 uploaded 100 of 106 | 4.9/s
-  760s voice-6 uploaded 106 of 106 | 5.1/s
-  766s limits voice-7 core 3622/5000 reset in 2738 s graphql 4980/5000 reset in 2859 s integration_manifest 5000/5000 reset in 3599 s
-  876s voice-7 uploaded 98 of 98 | 5.0/s
-  885s limits voice-8 core 3398/5000 reset in 2619 s graphql 4974/5000 reset in 2740 s integration_manifest 5000/5000 reset in 3599 s
-  982s voice-8 uploaded 82 of 82 | 8.3/s
-  985s limits voice-9 core 3210/5000 reset in 2519 s graphql 4968/5000 reset in 2640 s integration_manifest 5000/5000 reset in 3599 s
- 1095s voice-9 uploaded 100 of 103 | 4.8/s
- 1107s voice-9 uploaded 103 of 103 | 4.7/s
- 1110s limits voice-a core 2980/5000 reset in 2394 s graphql 4962/5000 reset in 2515 s integration_manifest 5000/5000 reset in 3599 s
- 1219s voice-a uploaded 93 of 93 | 8.0/s
- 1222s limits voice-b core 2782/5000 reset in 2282 s graphql 4959/5000 reset in 2403 s integration_manifest 5000/5000 reset in 3599 s
- 1332s voice-b uploaded 100 of 101 | 5.1/s
- 1344s voice-b uploaded 101 of 101 | 8.0/s
- 1345s limits voice-c core 2567/5000 reset in 2159 s graphql 4956/5000 reset in 2280 s integration_manifest 5000/5000 reset in 3599 s
- 1455s voice-c uploaded 96 of 96 | 4.9/s
- 1461s limits voice-d core 2363/5000 reset in 2043 s graphql 4951/5000 reset in 2164 s integration_manifest 5000/5000 reset in 3599 s
- 1547s voice-d uploaded 79 of 79 | 5.4/s
- 1557s limits voice-e core 2195/5000 reset in 1947 s graphql 4950/5000 reset in 2068 s integration_manifest 5000/5000 reset in 3599 s
- 1655s voice-e uploaded 86 of 86 | 5.0/s
- 1662s limits voice-f core 2012/5000 reset in 1842 s graphql 4949/5000 reset in 1963 s integration_manifest 5000/5000 reset in 3599 s
- 1759s voice-f uploaded 81 of 81 | 8.2/s
- 1759s published: new or changed 1449 | music 296 voice 7003 | not yet in releases 0 | 1759 s
+    1s limits start core 5000/5000 reset in 3599 s graphql 5000/5000 reset in 3599 s integration_manifest 5000/5000 reset in 3599 s
+    2s limits voice-0 core 4998/5000 reset in 3598 s graphql 5000/5000 reset in 3599 s integration_manifest 5000/5000 reset in 3599 s
+   16s voice-0 uploaded 15 of 15 | 6.2/s
+   22s limits voice-1 core 4964/5000 reset in 3579 s graphql 4999/5000 reset in 3580 s integration_manifest 5000/5000 reset in 3599 s
+   36s voice-1 uploaded 13 of 13 | 6.2/s
+   40s limits voice-2 core 4934/5000 reset in 3561 s graphql 4998/5000 reset in 3562 s integration_manifest 5000/5000 reset in 3599 s
+   53s voice-2 uploaded 13 of 13 | 6.6/s
+   57s limits voice-3 core 4904/5000 reset in 3544 s graphql 4996/5000 reset in 3545 s integration_manifest 5000/5000 reset in 3599 s
+   59s voice-3 uploaded 7 of 7 | 4.3/s
+   67s limits voice-4 core 4887/5000 reset in 3534 s graphql 4996/5000 reset in 3535 s integration_manifest 5000/5000 reset in 3599 s
+   81s voice-4 uploaded 13 of 13 | 6.1/s
+   84s limits voice-5 core 4857/5000 reset in 3516 s graphql 4995/5000 reset in 3517 s integration_manifest 5000/5000 reset in 3598 s
+   98s voice-5 uploaded 13 of 13 | 6.2/s
+  102s limits voice-6 core 4827/5000 reset in 3499 s graphql 4994/5000 reset in 3500 s integration_manifest 5000/5000 reset in 3599 s
+  104s voice-6 uploaded 10 of 10 | 3.9/s
+  115s limits voice-7 core 4804/5000 reset in 3485 s graphql 4993/5000 reset in 3486 s integration_manifest 5000/5000 reset in 3599 s
+  129s voice-7 uploaded 13 of 13 | 5.9/s
+  133s limits voice-8 core 4774/5000 reset in 3468 s graphql 4991/5000 reset in 3469 s integration_manifest 5000/5000 reset in 3599 s
+  146s voice-8 uploaded 11 of 11 | 6.9/s
+  148s limits voice-9 core 4748/5000 reset in 3453 s graphql 4988/5000 reset in 3454 s integration_manifest 5000/5000 reset in 3599 s
+  162s voice-9 uploaded 17 of 17 | 4.5/s
+  170s limits voice-a core 4710/5000 reset in 3431 s graphql 4986/5000 reset in 3432 s integration_manifest 5000/5000 reset in 3599 s
+  172s voice-a uploaded 10 of 10 | 4.4/s
+  184s limits voice-b core 4687/5000 reset in 3417 s graphql 4985/5000 reset in 3418 s integration_manifest 5000/5000 reset in 3599 s
+  198s voice-b uploaded 20 of 20 | 4.4/s
+  210s limits voice-c core 4643/5000 reset in 3391 s graphql 4983/5000 reset in 3392 s integration_manifest 5000/5000 reset in 3599 s
+  212s voice-c uploaded 10 of 10 | 3.8/s
+  223s limits voice-d core 4620/5000 reset in 3377 s graphql 4981/5000 reset in 3378 s integration_manifest 5000/5000 reset in 3599 s
+  237s voice-d uploaded 15 of 15 | 5.7/s
+  243s limits voice-e core 4586/5000 reset in 3358 s graphql 4981/5000 reset in 3359 s integration_manifest 5000/5000 reset in 3599 s
+  246s voice-e uploaded 10 of 10 | 4.1/s
+  257s limits voice-f core 4563/5000 reset in 3344 s graphql 4980/5000 reset in 3345 s integration_manifest 5000/5000 reset in 3599 s
+  259s voice-f uploaded 9 of 9 | 4.0/s
+  268s published: new or changed 199 | music 296 voice 7202 | not yet in releases 0 | 268 s
