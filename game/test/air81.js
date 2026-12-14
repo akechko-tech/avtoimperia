@@ -60,6 +60,18 @@ CK(airRefEntry('train',1958.5)[1]==='Як-18'&&airRefEntry('train',1985)[1]==='�
 CK(byId(AIR_ENG,'l2').hp===65&&RF('Piper J-3 Cub').md.e==='l2','Piper J-3 Cub — на моторе 65 л. с. (Continental A-65), а не 100-сильном Gipsy');
 // ---------- 4. взлёт: тяжёлые машины с хвостовым колесом больше не бегут километрами ----------
 {const d=airTO80(RF('Douglas DC-3').md,1936.5,'conc'),b=airTO80(RF('Boeing B-17').md,1937.5,'conc');CK(d<1500&&b<2300,'взлёт до 15 м: DC-3 — '+d+' м (было 6 144), B-17 — '+b+' м (было 4 474)');}
+// ---------- 5. 81.40: реактивный мотор — Первый автозавод 1958 года (сохранение автора) ----------
+{const S=require('./saves.js');let s=null;try{s=migrate(S.read('faw-1962-05'));}catch(e){}
+ if(!s)CK(false,'нет сохранения faw-1962-05');else{G=s;G.y=1958;G.m=5;const t=tNow(G);airInit(G);
+  ADR=airDefaultDesign(G,'sport');const row=airJetRow81(G,ADR);const d=ADR=airDefaultDesign(G,'fight');CK(/Реактивные моторы — только для реактивных схем/.test(row)&&/Реактивный/.test(row),'конструктор 1958 года: выбор «Поршневой / Реактивный» и строка, где взять реактивный мотор');
+  ad81Jet(true);const P=airParts(d),E=airDesignErr(G,d);CK(P.f.jet&&P.e.jet&&!E.length,'реактивная схема собирается: «'+P.f.name+'» + «'+P.e.name+'»'+(E.length?' — '+E.join('; '):''));
+  CK(['ru','cn'].includes(P.e.cty),'мотор своего блока: '+P.e.name+' ('+P.e.cty+')');
+  CK(!airCatList(G,'e').some(e=>['uk','us','de','fr'].includes(e.cty)&&!e.own),'КНР 1958 года: британских и американских моторов в выборе нет ('+airCatList(G,'e').map(e=>e.id).join(', ')+')');
+  ad81Jet(false);CK(!airParts(d).f.jet&&!airParts(d).e.jet&&!airCatList(G,'e').filter(e=>airCatAllowed('e',e,d,G)).some(e=>e.jet),'поршневая схема — реактивных моторов в списке нет');
+  G.xp=G.xp||{};CK(['tj','tp','tf'].every(k=>AE_TYPE[k])&&aeTypeOk(G,'tj'),'свой авиамотор: есть турбореактивный, турбовинтовой и двухконтурный; турбореактивный доступен заводу с опытом авиамоторов');
+  const A=aePreview(G,{type:'tj',goal:'power',gl:1,name:''});CK(A&&A.x&&A.x.jet&&A.x.hp>1500&&A.x.hp<5000&&!A.why,'свой турбореактивный 1958 года: '+(A&&A.x?A.x.hp+' кгс, '+A.x.kg+' кг, год по истории '+A.x.yh:'—')+(A&&A.why?' — '+A.why:''));
+  G.y=1950;G.m=0;const B=aePreview(G,{type:'tj',goal:'power',gl:1,name:''});CK(B&&B.x&&B.x.yh>=1950&&B.x.yh<=1956,'в 1950 году свой турбореактивный — по каталогу своего блока ('+(B&&B.x?B.x.hp+' кгс, год '+B.x.yh:'—')+')');
+  G.y=1958;const md={f:'fa',m:'m5',e:'a4',n:1,c:'c4',g:'g3',p:'p4',a:'w0',k:'k1',w:'small',role:'sport'};CK(airDesignErr(G,md).some(e=>/недоступен/.test(e)),'мотор 1908 года в 1958-м снят с выпуска: в новый проект не поставить');}}
 console.log('\\nТАБЛИЦА: машина | год | скорость игры | источник | % | потолок игры | источник | % | взлёт до 15 м | разбег | × | вес игры');
 OUT.forEach(r=>console.log('  '+r.slice(0,12).join(' | ')));
 console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+n+')');
