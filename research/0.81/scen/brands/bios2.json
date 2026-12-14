@@ -1,0 +1,438 @@
+{
+ "Tidaholm": {
+  "t": "Tidaholms Bruk — шведская фирма из Тидахольма: старое деревообрабатывающее и тележное предприятие, с 1903 года делало автомобили (Tor, TB); в начале 1930-х закрылась из-за трудностей Великой депрессии.",
+  "src": "https://en.wikipedia.org/wiki/Tidaholms_Bruk"
+ },
+ "Thulin": {
+  "t": "Thulinverken — фирма из Ландскруны, основана в 1914 году лётчиком Енохом Тулином как авиазавод; в 1920–1928 годах делала автомобили, затем тормозные системы.",
+  "src": "https://en.wikipedia.org/wiki/Thulinverken"
+ },
+ "Volvo": {
+  "t": "Volvo — шведская компания из Гётеборга, основана в 1927 году; начинала с автомобилей, затем стала крупным производителем грузовиков, автобусов и строительной техники; существует.",
+  "src": "https://en.wikipedia.org/wiki/Volvo"
+ },
+ "Saab": {
+  "t": "Saab Automobile — шведская автомарка, основана в 1945 году в составе Saab AB; первая серийная Saab 92 вышла в 1949 году; с 1989 года отдельная фирма, половина акций у General Motors.",
+  "src": "https://en.wikipedia.org/wiki/Saab_Automobile"
+ },
+ "Tatra": {
+  "t": "Tatra — чешская фирма из Копршивнице, основана в 1850 году; в 1897 году сделала «Президент», первый серийный бензиновый автомобиль Центральной и Восточной Европы; ныне строит тяжёлые грузовики.",
+  "src": "https://en.wikipedia.org/wiki/Tatra_(company)"
+ },
+ "Škoda": {
+  "t": "Škoda Auto — чешская фирма из Млада-Болеслава, основана в 1896 году как преемница Laurin & Klement; с 2000 года полностью принадлежит концерну Volkswagen.",
+  "src": "https://en.wikipedia.org/wiki/Škoda_Auto"
+ },
+ "Praga": {
+  "t": "Praga — чешская фирма из Праги: делала мотоциклы, автомобили, грузовики и самолёты; грузовик V3S служил в армии более полувека; ныне выпускает карты и спорткары.",
+  "src": "https://en.wikipedia.org/wiki/Praga_(company)"
+ },
+ "Walter": {
+  "t": "Walter — пражский производитель, ныне Walter Aircraft Engines: известен авиадвигателями, раньше делал и автомобили; с июля 2008 года принадлежит GE Aerospace.",
+  "src": "https://en.wikipedia.org/wiki/Walter_Aircraft_Engines"
+ },
+ "Zbrojovka": {
+  "t": "Zbrojovka Brno («Оружейный завод») — чешская фирма: оружие, а также автомобили, мотоциклы, пишущие машинки; с 1946 года тракторы Zetor; ныне делает стрелковое оружие.",
+  "src": "https://en.wikipedia.org/wiki/Zbrojovka_Brno"
+ },
+ "Wikov": {
+  "t": "Wikov (Wichterle & Kovářik) — чехословацкий машиностроительный завод из Простеёва; автомобили и грузовики выпускал в 1925–1937 годах.",
+  "src": "https://en.wikipedia.org/wiki/Wikov"
+ },
+ "Aero": {
+  "t": "Aero — чехословацкая фирма из Праги-Высочан, принадлежала д-ру Кабешу; делала автомобили в 1929–1947 годах; ныне Aero Vodochody выпускает только самолёты.",
+  "src": "https://en.wikipedia.org/wiki/Aero_(automobile)"
+ },
+ "Jawa": {
+  "t": "JAWA — чешская фирма, основана в 1929 году в Праге Франтишеком Янечеком, купившим мотоциклетный отдел Wanderer; название от Janeček и Wanderer; знамениты 350 «Перак» и 350 «Калифорниан»; преемник с 1997 года.",
+  "src": "https://en.wikipedia.org/wiki/Jawa_Moto"
+ },
+ "Sibal": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Saenara": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Kia": {
+  "t": "Kia — южнокорейский автопроизводитель из Сеула, второй по величине в стране после Hyundai; Hyundai Motor — её крупнейший акционер.",
+  "src": "https://en.wikipedia.org/wiki/Kia"
+ },
+ "Hyundai": {
+  "t": "Hyundai Motor — южнокорейская фирма из Сеула, основана в 1967 году; в Ульсане (с 1968) находится крупнейший в мире единый автозавод; владеет долей Kia.",
+  "src": "https://en.wikipedia.org/wiki/Hyundai_Motor_Company"
+ },
+ "Первый автозавод (FAW)": {
+  "t": "FAW (Первый автозавод) — китайская госкомпания из Чанчуня, основана 15 июля 1953 года; первый автопроизводитель Китая; делает легковые, грузовики, автобусы, ныне Hongqi и совместные марки.",
+  "src": "https://en.wikipedia.org/wiki/FAW_Group"
+ },
+ "Shanghai": {
+  "t": "SAIC (Шанхайская автопромышленная корпорация) — основана в 1955 году; в маоистском Китае делала Shanghai SH760; с 1984 года совместное предприятие с Volkswagen.",
+  "src": "https://en.wikipedia.org/wiki/SAIC_Motor"
+ },
+ "Beijing": {
+  "t": "BAIC (Пекинская автомобильная группа) — китайская госкомпания, основана в 1958 году; выпускает машины под своими марками и совместно с Mercedes-Benz и Hyundai.",
+  "src": "https://en.wikipedia.org/wiki/BAIC_Group"
+ },
+ "Второй автозавод (Dongfeng)": {
+  "t": "Dongfeng — китайская госкомпания из Ухани, основана в 1969 году; делает коммерческие и легковые автомобили, в том числе совместно с Honda, Nissan и Peugeot-Citroën.",
+  "src": "https://en.wikipedia.org/wiki/Dongfeng_Motor_Corporation"
+ },
+ "Tianjin Xiali": {
+  "t": "Tianjin FAW (Xiali) — китайская фирма из Тяньцзиня, основана в 1965 году, дочерняя компания FAW; выпуск моделей остановлен в июне 2019 года, активы поглощены FAW в декабре 2020-го.",
+  "src": "https://en.wikipedia.org/wiki/Tianjin_FAW_Xiali"
+ },
+ "Shanghai GM": {
+  "t": "Shanghai GM (ныне SAIC-GM) — совместное предприятие SAIC и General Motors, основано 12 июня 1997 года; в апреле 1999 года начало собирать Buick Regal; выпускает Buick, Cadillac, Chevrolet.",
+  "src": "https://en.wikipedia.org/wiki/SAIC-GM"
+ },
+ "Hindustan Motors": {
+  "t": "Hindustan Motors — индийская фирма из Калькутты, основана в 1942 году Бриджмоханом Бирлой; производство приостановлено в 2014 году.",
+  "src": "https://en.wikipedia.org/wiki/Hindustan_Motors"
+ },
+ "Premier Automobiles": {
+  "t": "Premier Automobiles — индийская фирма из Мумбаи, основатель Валчанд Хирачанд; в ноябре 2018 года подала заявление о банкротстве, земля завода в Пуне продана в 2019 году.",
+  "src": "https://en.wikipedia.org/wiki/Premier_Automobiles_Limited"
+ },
+ "Standard (Мадрас)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Mahindra & Mahindra": {
+  "t": "Mahindra & Mahindra — индийская фирма, основана 2 октября 1945 года как Mahindra & Mohammed; делает внедорожники, коммерческие машины, тракторы и мотоциклы; существует.",
+  "src": "https://en.wikipedia.org/wiki/Mahindra_%26_Mahindra"
+ },
+ "TELCO (Tata)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Ashok Leyland": {
+  "t": "Ashok Leyland — индийская фирма из Ченнаи: в 1948 году Рагхунандан Саран основал Ashok Motors для сборки Austin; с 1955 года, после союза с British Leyland, — Ashok Leyland; грузовики и автобусы.",
+  "src": "https://en.wikipedia.org/wiki/Ashok_Leyland"
+ },
+ "Maruti": {
+  "t": "Maruti — индийская фирма из Гургаона, основана 24 февраля 1981 года правительством Индии; работает с Suzuki, в первый год получила около 120 000 заказов; ныне Maruti Suzuki.",
+  "src": "https://en.wikipedia.org/wiki/Maruti_Suzuki"
+ },
+ "Indian": {
+  "t": "Indian — американская марка из Спрингфилда (Массачусетс), основана Джорджем Хенди (Hendee Manufacturing); мотоциклы с 1901 года, победа в Tourist Trophy 1911 года; производство прекращено в 1953 году.",
+  "src": "https://en.wikipedia.org/wiki/Indian_Motorcycle"
+ },
+ "Harley-Davidson": {
+  "t": "Harley-Davidson — американская мотоциклетная фирма, основана в 1903 году; одна из двух крупных американских марок, переживших Великую депрессию (вместе с Indian); существует.",
+  "src": "https://en.wikipedia.org/wiki/Harley-Davidson"
+ },
+ "Excelsior-Henderson": {
+  "t": "Excelsior-Henderson — права на старую марку, принадлежавшую Игнацу Швинну, в 1993 году получил Дэниел Хэнлон; единственная модель Super X (1999); 21.12.1999 фирма обанкротилась.",
+  "src": "https://en.wikipedia.org/wiki/Excelsior-Henderson_Motorcycle"
+ },
+ "Cushman": {
+  "t": "Cushman — основана в 1903 году братьями Эвереттом и Клинтоном Кушман в Линкольне (Небраска); скутеры Auto-Glide с 1936 по 1965 год, затем гольф-кары и служебные машины; ныне у Textron.",
+  "src": "https://en.wikipedia.org/wiki/Cushman_(company)"
+ },
+ "Triumph": {
+  "t": "Triumph — британская фирма Зигфрида Беттмана из Ковентри; мотоциклы с 1902 года; Triumph Engineering обанкротилась 23 августа 1983 года, преемник — Triumph Motorcycles.",
+  "src": "https://en.wikipedia.org/wiki/Triumph_Engineering"
+ },
+ "BSA": {
+  "t": "BSA — оружейная компания из Бирмингема, основана в 1861 году; мотоциклы с 1910 года; остатки концерна в 1973 году приобрела Manganese Bronze Holdings.",
+  "src": "https://en.wikipedia.org/wiki/Birmingham_Small_Arms_Company"
+ },
+ "Douglas": {
+  "t": "Douglas — британская фирма братьев Уильяма и Эдвина Дуглас из Кингсвуда (Бристоль), основана в 1907 году; куплена Westinghouse, выпуск мотоциклов закончен в 1957 году.",
+  "src": "https://en.wikipedia.org/wiki/Douglas_(motorcycles)"
+ },
+ "Norton": {
+  "t": "Norton — британская фирма, основана Джеймсом Лэнсдауном Нортоном в Бирмингеме в 1898 году; мотоциклы с 1902 года; в 1973 году вошла в Norton Villiers Triumph; в 2020 году марку купила TVS.",
+  "src": "https://en.wikipedia.org/wiki/Norton_Motorcycle_Company"
+ },
+ "Brough Superior": {
+  "t": "Brough Superior — британская марка Джорджа Бро; всего выпущено около 3048 мотоциклов; после Второй мировой производство фактически не возобновилось, запчасти делали до 1969 года.",
+  "src": "https://en.wikipedia.org/wiki/Brough_Superior"
+ },
+ "Matchless и AJS": {
+  "t": "Matchless основана в 1899 году Генри Колльером в Лондоне; в 1931 году купила AJS (братья Стивенс, Вулверхэмптон, 1909); с 1938 года обе марки в Associated Motorcycles; Matchless закрыта в 1966-м.",
+  "src": "https://en.wikipedia.org/wiki/Matchless"
+ },
+ "Royal Enfield": {
+  "t": "Royal Enfield — Enfield Cycle Company из Редитча; первый мотоцикл в 1901 году, знаменитый Bullet с 1932 года; с 1955 года по лицензии Madras Motors в Ченнаи; старейшая марка в непрерывном производстве.",
+  "src": "https://en.wikipedia.org/wiki/Royal_Enfield"
+ },
+ "Ariel": {
+  "t": "Ariel — британская фирма из Бирмингема: велосипеды (1870), мотоциклы с 1902 года, знаменитый Square Four; в 1951 году продана BSA, мотоциклы выпускали до 1967 года.",
+  "src": "https://en.wikipedia.org/wiki/Ariel_Motorcycles"
+ },
+ "Velocette": {
+  "t": "Velocette — небольшая семейная британская фирма Veloce Ltd из Бирмингема; известна качеством и гонками, чемпионские титулы 350 см³ в 1949–1950 годах; марка работала в 1904–1971 годах.",
+  "src": "https://en.wikipedia.org/wiki/Velocette"
+ },
+ "Vincent": {
+  "t": "Vincent — британская марка Филипа Винсента из Стивенеджа, основана в 1928 году; известна Black Shadow; в декабре 1955 года сошёл с конвейера последний мотоцикл, фирма обанкротилась (1959).",
+  "src": "https://en.wikipedia.org/wiki/Vincent_Motorcycles"
+ },
+ "De Dion-Bouton": {
+  "t": "De Dion-Bouton — французская фирма автомобилей и рельсовых машин, 1883–1953; основана маркизом Жюлем-Альбером де Дионом, Жоржем Бутоном и Шарлем Трепардо.",
+  "src": "https://en.wikipedia.org/wiki/De_Dion-Bouton"
+ },
+ "Werner": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Peugeot": {
+  "t": "Peugeot Motocycles — французский производитель скутеров и малых мотоциклов; с февраля 2023 года контролируется немецким холдингом Mutares.",
+  "src": "https://en.wikipedia.org/wiki/Peugeot_Motocycles"
+ },
+ "René Gillet": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Terrot": {
+  "t": "Terrot — французская мотоциклетная фирма из Дижона: филиал машинного завода Шарля Терро (1862), велосипеды с 1890 года, первый мотоцикл в 1902 году с мотором Zédel.",
+  "src": "https://en.wikipedia.org/wiki/Terrot"
+ },
+ "Motobécane": {
+  "t": "Motobécane — французский производитель мопедов, мотоциклов и велосипедов, основан в 1923 году; в 1981 году обанкротился, куплен Yamaha и в 1984 году преобразован в MBK.",
+  "src": "https://en.wikipedia.org/wiki/Motobécane"
+ },
+ "Gnome et Rhône": {
+  "t": "Gnome et Rhône — крупная французская фирма-производитель авиадвигателей (ротативные и звёздообразные); о выпуске мотоциклов в найденной статье не сказано.",
+  "src": "https://en.wikipedia.org/wiki/Gnome_et_Rhône"
+ },
+ "VéloSoleX": {
+  "t": "VéloSoleX — французская марка мотовелосипедов и мопедов, основана в 1946 году, штаб-квартира в Курбевуа; самая массовая модель — S3800; ныне выпускает электровелосипеды.",
+  "src": "https://en.wikipedia.org/wiki/VéloSoleX"
+ },
+ "ACMA (Vespa по лицензии)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "NSU": {
+  "t": "NSU — немецкая фирма из Неккарзульма, основана в 1873 году; автомобили, мотоциклы, велосипеды; в 1969 году куплена Volkswagen и слита с Auto Union (позже Audi).",
+  "src": "https://en.wikipedia.org/wiki/NSU_Motorenwerke"
+ },
+ "Wanderer": {
+  "t": "Wanderer — немецкая фирма, основана в 1896 году как Winklhofer & Jaenicke; велосипеды, мотоциклы, автомобили; марка Wanderer с 1911 года; обанкротилась в июле 2010 года.",
+  "src": "https://en.wikipedia.org/wiki/Wanderer_(company)"
+ },
+ "DKW": {
+  "t": "DKW — немецкая марка: в 1916 году Йорген Скафте Расмуссен основал завод в Цшопау, мотоцикл «das kleine Wunder»; в 1932 году вошла в Auto Union, предшественник Audi.",
+  "src": "https://en.wikipedia.org/wiki/DKW"
+ },
+ "BMW": {
+  "t": "BMW Motorrad — мотоциклетное подразделение BMW; выпускает мотоциклы с 1923 года; двухмиллионный (R1200GS) выпущен в мае 2011 года.",
+  "src": "https://en.wikipedia.org/wiki/BMW_Motorrad"
+ },
+ "Zündapp": {
+  "t": "Zündapp — немецкая фирма, основана в 1917 году в Нюрнберге Фрицем Ноймайером (детонаторы); мотоциклы с 1921 года, после войны мопеды и скутеры; в 1984 году разорилась.",
+  "src": "https://en.wikipedia.org/wiki/Zündapp"
+ },
+ "Adler": {
+  "t": "Adler — немецкая фирма Генриха Клейера из Франкфурта-на-Майне, 1880–1957 годы; велосипеды, автомобили и мотоциклы.",
+  "src": "https://en.wikipedia.org/wiki/Adler_(cars_and_motorcycle)"
+ },
+ "Horex": {
+  "t": "Horex — немецкая марка, основана в 1923 году Фрицем Клеманом в Бад-Гомбурге; в 1960 году Daimler-Benz выкупил и закрыл завод; название возрождено в 2010 году, в 2014 году новая фирма обанкротилась.",
+  "src": "https://en.wikipedia.org/wiki/Horex"
+ },
+ "Heinkel": {
+  "t": "Heinkel — немецкая авиафирма Эрнста Хейнкеля (1922); в 1950-х делала скутер Tourist, с 1956 года микроавто Kabine; в 1965 году поглощена VFW.",
+  "src": "https://en.wikipedia.org/wiki/Heinkel_Flugzeugwerke"
+ },
+ "Kreidler и Hercules": {
+  "t": "Kreidler — фирма Антона Крайдлера (1903, Корнвестхайм), мотоциклы с 1951 года; Hercules — Карл Маршютц, Нюрнберг, 1886 год, велосипеды, с 1904 года мотоциклы.",
+  "src": "https://en.wikipedia.org/wiki/Kreidler"
+ },
+ "Frera": {
+  "t": "Frera — итальянская фирма Коррадо Фреры из Традате, основана в 1905 году; делала мотоциклы и мопеды; закрыта в 1934 году.",
+  "src": "https://en.wikipedia.org/wiki/Frera"
+ },
+ "Bianchi": {
+  "t": "Bianchi — итальянская фирма Эдоардо Бианки из Милана, основана в 1885 году; помимо велосипедов делала мотоциклы с 1897 по 1967 год.",
+  "src": "https://en.wikipedia.org/wiki/Bianchi_(company)"
+ },
+ "Gilera": {
+  "t": "Gilera — итальянская марка, основана Джузеппе Джилерой в Милане в 1909 году; позже в составе Piaggio, марка прекращена в 2020 году.",
+  "src": "https://en.wikipedia.org/wiki/Gilera"
+ },
+ "Moto Guzzi": {
+  "t": "Moto Guzzi — итальянская фирма, основана 15 марта 1921 года в Генуе Карло Гуцци и Джорджо Пароди.",
+  "src": "https://en.wikipedia.org/wiki/Moto_Guzzi"
+ },
+ "Benelli": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "MV Agusta": {
+  "t": "MV Agusta — итальянская фирма, основана 12 февраля 1945 года Джованни Агустой в Самарате; штаб-квартира в Варезе; частная, существует.",
+  "src": "https://en.wikipedia.org/wiki/MV_Agusta"
+ },
+ "Piaggio (Vespa)": {
+  "t": "Piaggio — итальянская фирма из Понтедеры, основана в 1884 году Ринальдо Пьяджо (сначала паровозы и вагоны); с 1946 года выпущено свыше 18 млн Vespa.",
+  "src": "https://en.wikipedia.org/wiki/Piaggio"
+ },
+ "Innocenti (Lambretta)": {
+  "t": "Innocenti — итальянская фирма Фердинандо Инноченти из Милана (1933): скутеры и автомобили; в 1972–1976 годах у British Leyland; марка использовалась до 1997 года.",
+  "src": "https://en.wikipedia.org/wiki/Innocenti"
+ },
+ "Ducati": {
+  "t": "Ducati — итальянская мотоциклетная фирма, основана 4 июля 1926 года Антонио Кавальери Дукати; ныне дочерняя компания.",
+  "src": "https://en.wikipedia.org/wiki/Ducati"
+ },
+ "Aprilia и Cagiva": {
+  "t": "Aprilia — основана в 1945 году Альберто Беджо в Ноале, ныне в Piaggio Group; Cagiva — Джованни Кастильони, Варезе, 1950 год, мотоциклы с 1978 года; в 2012 году влилась в MV Agusta.",
+  "src": "https://en.wikipedia.org/wiki/Aprilia"
+ },
+ "Дукс": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Ижмаш": {
+  "t": "Ижмаш — оружейный завод в Ижевске, основан 10 июня 1807 года; позднее часть концерна «Калашников», с 2011 года под управлением Ростеха; о мотоциклах в найденной статье не сказано.",
+  "src": "https://en.wikipedia.org/wiki/Izhmash"
+ },
+ "«Красный Октябрь» (Л-300)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Таганрогский завод": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Подольский завод": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "ИМЗ (Ирбит)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "ММЗ (Москва)": {
+  "t": "Московский мотоциклетный завод (ММЗ) — выпускал мотоцикл М1А (копия DKW RT 125); приказом от 12 июля 1951 года выпуск М1А передан в Минск.",
+  "src": "https://en.wikipedia.org/wiki/Moscow_Motorcycle_Plant"
+ },
+ "Минский завод": {
+  "t": "Минский мотоциклетно-велосипедный завод (ММВЗ) — первый мотоцикл М1А выпущен в 1951 году; продано свыше 6,5 млн мотоциклов; с 2007 года частное предприятие.",
+  "src": "https://en.wikipedia.org/wiki/Minsk_(motorcycle)"
+ },
+ "Ковровский завод": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Вятско-Полянский завод": {
+  "t": "Вятско-Полянский машиностроительный завод «Молот» — российская фирма, делает ружья и карабины (Молот-Оружие, ВЕПРЬ); дочерняя Ростеха; о мотоциклах в статье не сказано.",
+  "src": "https://en.wikipedia.org/wiki/Vyatskiye_Polyany_Machine-Building_Plant"
+ },
+ "Импорт: Harley-Davidson и Indian": {
+  "t": "не марка",
+  "src": ""
+ },
+ "Rikuo": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Meguro": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Fuji Rabbit": {
+  "t": "Fuji Rabbit — японский скутер Fuji Heavy Industries (ныне Subaru), выпускался с 1946 по 1968 год; модель S-1 (1946) отнесена к 240 вехам японской автотехники.",
+  "src": "https://en.wikipedia.org/wiki/Fuji_Rabbit"
+ },
+ "Honda": {
+  "t": "Honda — японская фирма, основана в октябре 1946 года Сойтиро Хондой; с 1959 года крупнейший в мире производитель мотоциклов; существует.",
+  "src": "https://en.wikipedia.org/wiki/Honda"
+ },
+ "Tohatsu": {
+  "t": "Tohatsu (Tokyo Hatsudoki) — японская фирма; сейчас делает лодочные моторы, катера, пожарные насосы; о мотоциклах в найденной статье не сказано.",
+  "src": "https://en.wikipedia.org/wiki/Tohatsu"
+ },
+ "Suzuki": {
+  "t": "Suzuki — японская фирма из Хамамацу: автомобили, мотоциклы, вездеходы, лодочные моторы; основана Митио Сузуки; существует.",
+  "src": "https://en.wikipedia.org/wiki/Suzuki"
+ },
+ "Yamaha": {
+  "t": "Yamaha Motor — японская фирма из Ивата, основана в 1955 году после отделения от Nippon Gakki; мотоциклы, лодочные моторы; в 2024 году — 137 дочерних компаний.",
+  "src": "https://en.wikipedia.org/wiki/Yamaha_Motor_Company"
+ },
+ "Kawasaki": {
+  "t": "Kawasaki — японский концерн Kawasaki Heavy Industries, основан Сёдзо Кавасаки (1896; судоверфь с 1878 года); в конце 1960-х начал выпускать мотоциклы и другую технику.",
+  "src": "https://en.wikipedia.org/wiki/Kawasaki_Heavy_Industries"
+ },
+ "Bridgestone и другие": {
+  "t": "Bridgestone — подразделение шинной фирмы из Токио: мопеды и мотоциклы в 1952–1970 годах; выпуск прекращён, чтобы не терять поставки шин другим производителям.",
+  "src": "https://en.wikipedia.org/wiki/Bridgestone_(motorcycle)"
+ },
+ "Mitsubishi Silver Pigeon": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Husqvarna": {
+  "t": "Husqvarna — мотоциклы с 1903 года в Хускварне (Швеция) как подразделение оружейной фирмы; ныне австрийская компания, принадлежит Bajaj через KTM.",
+  "src": "https://en.wikipedia.org/wiki/Husqvarna_Motorcycles"
+ },
+ "Rex": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Monark": {
+  "t": "Monark — шведская фирма, основана в 1908 году промышленником Биргером Свенссоном в Варберге; велосипеды, мопеды и мотоциклы.",
+  "src": "https://en.wikipedia.org/wiki/Monark"
+ },
+ "Laurin & Klement": {
+  "t": "Laurin & Klement — чешская фирма, основана в 1895 году Вацлавом Лауриным и Вацлавом Клементом в Млада-Болеславе; мотоциклы с 1899 года, авто с 1905-го; в 1925 году куплена Škoda Works.",
+  "src": "https://en.wikipedia.org/wiki/Laurin_%26_Klement"
+ },
+ "Walter (мото)": {
+  "t": "Walter — пражский производитель, ныне Walter Aircraft Engines: известен авиадвигателями, раньше делал и автомобили; с июля 2008 года принадлежит GE Aerospace.",
+  "src": "https://en.wikipedia.org/wiki/Walter_Aircraft_Engines"
+ },
+ "BD / Praga": {
+  "t": "Praga — чешская фирма из Праги: делала мотоциклы, автомобили, грузовики, самолёты; ныне — карты и спорткары.",
+  "src": "https://en.wikipedia.org/wiki/Praga_(company)"
+ },
+ "Jawa (мото)": {
+  "t": "JAWA — чешская фирма, основана в 1929 году в Праге Франтишеком Янечеком, купившим мотоциклетный отдел Wanderer; название от Janeček и Wanderer; знамениты 350 «Перак» и 350 «Калифорниан»; преемник с 1997 года.",
+  "src": "https://en.wikipedia.org/wiki/Jawa_Moto"
+ },
+ "ČZ": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Kia-Honda": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Hyosung": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "«Синфу» и «Чанцзян»": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Jialing": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Qingqi, Jincheng, Lifan и другие": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Enfield India": {
+  "t": "Enfield India — лицензионное производство Royal Enfield: в 1955 году лицензию на британскую марку получила Madras Motors (с 1993 года дочерняя Eicher Motors), Ченнаи.",
+  "src": "https://en.wikipedia.org/wiki/Royal_Enfield"
+ },
+ "Bajaj": {
+  "t": "Bajaj Auto — основана 29 ноября 1945 года Джамналалом Баджаджем, штаб-квартира в Пуне; мотоциклы, скутеры и авторикши; существует.",
+  "src": "https://en.wikipedia.org/wiki/Bajaj_Auto"
+ },
+ "Ideal Jawa и Escorts": {
+  "t": "Escorts — индийская группа, основана в 1944 году Х. П. Нандой; делает сельхозтехнику, автокомпоненты; об Ideal Jawa в найденных источниках сведений нет.",
+  "src": "https://en.wikipedia.org/wiki/Escorts_Group"
+ },
+ "Hero Honda и TVS": {
+  "t": "Hero (Hero Honda) — основана 19 января 1984 года Бриджмоханом Лаллом Мунджалом, Нью-Дели; TVS Motor — основана в 1911 году Т. В. Сундарам Айенгаром, Ченнаи.",
+  "src": "https://en.wikipedia.org/wiki/Hero_MotoCorp"
+ }
+}

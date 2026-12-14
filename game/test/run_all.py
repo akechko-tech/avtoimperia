@@ -57,11 +57,19 @@ def run(s):
     env = dict(os.environ, **s['env'])
     env.setdefault('AVT_OUT', os.path.join(OUT, 'shots'))
     t0 = time.time()
+    # 0.81: набор — в своей группе процессов; по времени гасим всю группу. Иначе subprocess.run после kill() ждёт конца
+    # вывода, а его держит открытым внук (Chromium из Playwright) — прогон висел до предела задания CI (120 мин).
+    p = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
     try:
-        r = subprocess.run(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=s['timeout'])
-        out, rc = r.stdout.decode('utf-8', 'replace'), r.returncode
-    except subprocess.TimeoutExpired as e:
-        out, rc = (e.stdout or b'').decode('utf-8', 'replace') + '\nВЫШЛО ВРЕМЯ: %d с' % s['timeout'], -9
+        so, _ = p.communicate(timeout=s['timeout'])
+        out, rc = so.decode('utf-8', 'replace'), p.returncode
+    except subprocess.TimeoutExpired:
+        import signal
+        try: os.killpg(p.pid, signal.SIGKILL)
+        except Exception: p.kill()
+        try: so, _ = p.communicate(timeout=20)
+        except Exception: so = b''
+        out, rc = (so or b'').decode('utf-8', 'replace') + '\nВЫШЛО ВРЕМЯ: %d с' % s['timeout'], -9
     dt = time.time() - t0
     open(os.path.join(OUT, s['name'] + '.txt'), 'w', encoding='utf-8').write(out)
     lines = [x for x in out.strip().split('\n') if x.strip()]

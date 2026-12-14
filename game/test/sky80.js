@@ -70,7 +70,7 @@ require('./harness.js')(`{
   // проверка ботом: каждый самолёт игры отрывается и набирает 15 м в пределах полосы по правилу (полторы своих дистанции), с бетона
   {let n=0,badL=[];FW=null;FL.wx=null;for(const role in AIR_RIVAL)for(const e of AIR_RIVAL[role]){const y=e[0]+0.01;if(y<1936)continue;let md;try{md=airRefMd(role,y);}catch(_){continue;}if(airStats(md,y).sea)continue;n++;
      const need=Math.ceil(airTO80(md,y)*1.5);const a=flCraft(md,y,{rnd:()=>0.5});flPlace(a,0,0,0,null);a.ctl.thr=1;a.thr=1;a.haz=0;FL.rwSim80=true;const td=a.gr.gp>0.05,g0=flW().H(0,0);let ok2=false;
-     for(let t=0;t<240;t+=0.03){if(a.gnd){a.ctl.aCmd=null;a.ctl.sy=a.V>a.Vs*(td?1.05:1.15)?(td?0.4:0.6):(td?-0.7:0);}else{a.ctl.aCmd=null;a.ctl.hold=0;a.ctl.sy=clamp((a.V-1.3*a.Vs)*0.06,-0.3,0.45);}flStep(a,0.03);if(!a.gnd&&a.p[1]-g0>15){ok2=Math.hypot(a.p[0],a.p[2])<=need;break;}if(a.crash)break;}FL.rwSim80=false;if(!ok2)badL.push(e[1]);}
+     for(let t=0;t<240;t+=0.03){if(a.gnd){a.ctl.aCmd=null;a.ctl.sy=a.V>a.Vs*(td?1.05:1.15)?(td?0.4:0.6):(td?-0.7:0);}else{a.ctl.hold=0;a.ctl.sy=0;a.ctl.aCmd=airTOaCmd81(a,g0,td);}/* 0.81 (81.35): у земли лётчик держит стояночный угол — как в airTO80 */flStep(a,0.03);if(!a.gnd&&a.p[1]-g0>15){ok2=Math.hypot(a.p[0],a.p[2])<=need;break;}if(a.crash)break;}FL.rwSim80=false;if(!ok2)badL.push(e[1]);}
    CK(n>20&&!badL.length,'каждый самолёт игры с 1936 года ('+n+') взлетает с полосы по правилу: '+badL.slice(0,5).join(', '));}
   console.log('sky80: '+ok+' из '+(ok+bad)+(bad?' — ПРОВАЛОВ '+bad:' — всё в порядке'));if(bad)process.exitCode=1;
 }`);
