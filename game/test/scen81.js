@@ -28,7 +28,7 @@ require('./harness.js')(`{
   CK(MRACES80.filter(r=>r.s==='dodge').length===5,'Додж-Сити 300 — в календаре мотогонок');
   // акты: открытие, ответ, исход, ставка ×1,5, канат, финал
   {legMake(legById('gt40'));const s=G,R=s.riv;s.pending=[];s.m=4;
-   riv81Month(s);CK(R.acts[0]&&R.acts[0].st===1&&s.pending.some(p=>/Ход соперника|Всё на кон/.test(p.title)&&p.choices.some(c=>/^rv81:acc:0/.test(c[1]))),'акт открыт газетой с вызовом и ставкой');
+   riv81Month(s);riv81Flush();CK(R.acts[0]&&R.acts[0].st===1&&s.pending.some(p=>/Ход соперника|Всё на кон/.test(p.title)&&p.choices.some(c=>/^rv81:acc:0/.test(c[1]))),'акт открыт газетой с вызовом и ставкой');
    const st0=R.acts[0].stake;CK(st0>0,'ставка у гонки');
    s.pending=[{title:'x',choices:[]}];riv81Resolve(s,'rv81:acc:0');CK(R.acts[0].acc===1,'вызов принят');
    const c0=s.cash;s.raceLog.push({y:1964,key:'lemans-1964',place:5});R.rp['lemans-1964']=2;s.y=1964;s.m=6;
