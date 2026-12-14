@@ -30,7 +30,7 @@ function m80Cyl(S,cls){let e=null;try{e=S.me&&typeof byId==='function'?byId(ENGI
 // колесо: подробное — b81Wheel (X.WH); простое — шина и три перемычки (гонка вдали)
 function m80Wheel(X,cx,cy,cz,r,tw,front){const {M,K,hi}=X;if(hi){X.WH(cx,cy,cz,r,tw/1.1,false,front);return;}
   M.wheels.push([cx,cy,cz,front?-r:r]);MTAG.w=M.wheels.length;
-  mLathe(M,[cx,cy,cz],'x',[[r-0.04,-tw*0.45],[r,-tw*0.22],[r,tw*0.22],[r-0.04,tw*0.45]],10,K.tyre,'tyre',{ref:()=>[cx,cy,cz]});
+  mLathe(M,[cx,cy,cz],'x',[[r-0.04,-tw*0.45],[r,0],[r-0.04,tw*0.45]],8,K.tyre,'tyre',{ref:()=>[cx,cy,cz]});
   for(let k=0;k<3;k++){const a=k/3*Math.PI,d=[Math.sin(a),Math.cos(a)],q=[-d[1],d[0]],R=r-0.045,ee=0.007;
     mFace(M,[[cx,cy+d[0]*R+q[0]*ee,cz+d[1]*R+q[1]*ee],[cx,cy-d[0]*R+q[0]*ee,cz-d[1]*R+q[1]*ee],[cx,cy-d[0]*R-q[0]*ee,cz-d[1]*R-q[1]*ee],[cx,cy+d[0]*R-q[0]*ee,cz+d[1]*R-q[1]*ee]],'#aeb2b8','metal',null,true);}
   MTAG.w=0;}
@@ -372,7 +372,7 @@ B81_KINDS.moped80=function(X){const {M,S,K,hi,y}=X,V=b81Var(S),vs=(i,a,b)=>V?V.s
     [-1,1].forEach(sd=>tube([[sd*0.075,0.5,zR+0.15],[sd*0.075,r,zR]],0.013,fc,'paint',4));
     // бак, двойное седло, мотор с цилиндром, глушитель
     b81Pod(M,[zF-0.62,zF-0.5,zF-0.32,zF-0.14],(z,a)=>{const k=1-Math.pow((z-(zF-0.38))/0.3,2)*0.5;return b81Ell(0.09*Math.max(0.3,k),0.06,0.97-0.0,2.5)(a);},col,'paint',{K:hi?14:6});
-    b81Rev(M,[0,1.04,zF-0.4],[0,1,0],[[0.03,0],[0.03,0.01],[0.001,0.012]],hi?10:5,chrome,'chrome');
+    if(hi)b81Rev(M,[0,1.04,zF-0.4],[0,1,0],[[0.03,0],[0.03,0.01],[0.001,0.012]],hi?10:5,chrome,'chrome');
     const SL=[{z:-0.05,p:rsec(0.09,0.08,0.79,0.85,0.02,0.03,n,'o')},{z:-0.25,p:rsec(0.115,0.1,0.78,0.86,0.03,0.04,n,'o')},{z:-0.5,p:rsec(0.11,0.095,0.79,0.86,0.03,0.04,n,'o')},{z:zR-0.0,p:rsec(0.1,0.08,0.8,0.85,0.03,0.04,n,'o')}];
     mLoft2(M,SL,'#1d1b19','leather',{wrap:true});mCap(M,SL[0],'#1d1b19','leather',1);mCap(M,SL[3],'#1d1b19','leather',-1);
     mRBox(M,-0.1,0.18,-0.18,0.1,0.42,0.06,0.05,'#7c7f84','metal',hi?3:2);b81Rev(M,[0,0.4,0.12],[0,0.8,0.55],[[0.05,0],[0.058,0.04],[0.05,0.1],[0.001,0.12]],hi?12:6,'#aeb2b8','metal');
@@ -382,9 +382,9 @@ B81_KINDS.moped80=function(X){const {M,S,K,hi,y}=X,V=b81Var(S),vs=(i,a,b)=>V?V.s
     tube([[-0.09,cb[1],cb[2]],[-0.09,r,zR]],0.007,'#2a2b2e','metal',3);
     // вилка, руль с зеркалом и фарой, пластиковые крылья
     tube([[0,r,zF],[0,r+0.35,zF-0.07],[0,0.96,zF-0.16]],0.022,dark,'paint',hi?6:4);tube([[-bw,1.02,zF-0.28],[-0.15,1.03,zF-0.24],[0.15,1.03,zF-0.24],[bw,1.02,zF-0.28]],0.012,blk,'paint',5);
-    [-1,1].forEach(sd=>{tube([[sd*(bw-0.1),1.02,zF-0.28],[sd*bw,1.02,zF-0.29]],0.019,blk,'leather',4);mLathe(M,[sd*(bw+0.002),1.02,zF-0.29],'x',[[0.02,0],[0.016,sd*0.01],[0,sd*0.012]],8,blk,'leather');
+    [-1,1].forEach(sd=>{tube([[sd*(bw-0.1),1.02,zF-0.28],[sd*bw,1.02,zF-0.29]],0.019,blk,'leather',4);if(hi)mLathe(M,[sd*(bw+0.002),1.02,zF-0.29],'x',[[0.02,0],[0.016,sd*0.01],[0,sd*0.012]],8,blk,'leather');
       if(hi){tube([[sd*(bw-0.18),1.04,zF-0.26],[sd*(bw-0.2),1.2,zF-0.28]],0.005,chrome,'chrome',3);b81Rev(M,[sd*(bw-0.2),1.21,zF-0.285],[0,0.1,-1],[[0.036,-0.008],[0.04,0],[0.001,0.01]],8,chrome,'chrome');}});
-    b81Lamp(M,[0,0.99,zF-0.01],[0,0,1],0.06*lS,{rim:chrome,l:2});b81Gauge(M,[0,1.06,zF-0.2],b81nrm([0,0.8,-0.4]),0.034,{val:0.25,ticks:10});
+    b81Lamp(M,[0,0.99,zF-0.01],[0,0,1],0.06*lS,{rim:chrome,l:2});if(hi)b81Gauge(M,[0,1.06,zF-0.2],b81nrm([0,0.8,-0.4]),0.034,{val:0.25,ticks:10});
     fender(zF,-0.15,Math.PI*0.7,0.085,col2==='#e9e6dc'?col:col2);fender(zR,Math.PI*0.3,Math.PI*1.1,0.085,col2==='#e9e6dc'?col:col2);
     X.tailLamp(0,0.78,zR-0.14);X.plate([0,0.62,zR-0.18],[0,0,-1],[1,0,0],0.16,0.1);
     sy=0.82;seatZ=-0.3;hand=[0,1.02,zF-0.29,bw+0.005];feet=[[-0.14,cb[1]-0.03,cb[2]-0.1],[0.14,cb[1]+0.17,cb[2]+0.04]];tz=zR-0.25;}
