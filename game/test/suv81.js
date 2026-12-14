@@ -19,5 +19,9 @@ require('./harness.js')(`{
   CK(LEGEND_BY.ns_cherokee.kind==='suv'&&LEGEND_BY.fd_explorer.kind==='suv','легенды Cherokee и Explorer — «Внедорожник»');
   CK(KIND_NAME.suv==='Внедорожник'&&CHAR_W.suv&&Math.abs(Object.values(CHAR_W.suv).reduce((a,b)=>a+b,0)-1)<1e-9,'название класса и веса покупателя (сумма 1)');
   const x={...s,models:[{...suv,id:5,name:'Старый вездеход'}],log:[],suv81:undefined};const y=migrate(JSON.parse(JSON.stringify(x)));CK(y.suv81&&(y.log||[]).some(l=>/Внедорожник/.test(l.text)),'старая партия: модель на кузове вездехода переходит в класс один раз, строкой в журнале');
+  // 81.3 п. 6: доля внедорожников у марок-соперников
+  {START1895=false;newGame('custom','us','','normal','Т',{y0:1990});const F=COMPS.us.find(x=>x.n==='Ford'),J=COMPS.us.find(x=>x.n==='Maxwell / Chrysler'),sum=Object.values(F.mix).reduce((a,b)=>a+b,0);
+   CK(F.mix.suv>0.05&&Math.abs(sum-1)<1e-9&&J.mix.suv>0.05,'1990 год: у Ford и Chrysler (Jeep) — свои внедорожники, сумма долей марки — 1 (Ford '+F.mix.suv.toFixed(3)+')');
+   newGame('custom','jp','','normal','Т',{y0:1990});CK(!COMPS.us.find(x=>x.n==='Ford').mix.suv||suvShare81('us',yf(G))>0,'там, где класса нет, доля не берётся');}
   console.log((bad?'ЕСТЬ ПРОВАЛЫ':'ВСЁ В ПОРЯДКЕ')+': ok '+ok+', провалов '+bad);
 }`);
