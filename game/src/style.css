@@ -1256,3 +1256,7 @@ details.more81[open]>summary{display:none}
 .emb81{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.6)}
 .rb81s{margin-top:6px}.rb81{display:flex;align-items:center;gap:8px;width:100%;padding:7px 0;border:0;border-bottom:1px solid var(--line-soft);background:none;color:inherit;text-align:left;cursor:pointer}
 .rb81-m{font-size:22px;flex:none}.rb81-t{flex:1;min-width:0}.rb81-t small{display:block;color:var(--muted)}
+
+/* 0.81, UX-01: нажимаемое не-<button> видно при переходе по Tab; сам лист рамку не рисует */
+[data-act][tabindex="0"]:focus-visible,[role=button][tabindex="0"]:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
+#sheetBody:focus{outline:none}
