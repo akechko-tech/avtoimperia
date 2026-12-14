@@ -142,7 +142,7 @@ function riv81Eval(s,a,i){const c=a[5],t=mi(s),R=s.riv,rv=riv81RvName(s);
 function riv81Open(s,a,i){const R=s.riv,st=riv81Stake(s,a),S=riv81Side(s),P=riv81Pair(s);R.acts[i]={st:1,stake:st,acc:0,t:mi(s)};
   const big=st>0&&st>s.cash,H=PIONEERS[S.rvHero],img=H&&H.wiki&&IMG[H.wiki]?H.wiki:'';
   const T=`${a[3]}\n${S.head}: «${riv81Quip(s,a)}».\nВызов: ${a[4]}${st?` Ставка — ${money(st)}${R.k>1?` (реванш: ставка в ${String(Math.round(R.k*100)/100).replace('.',',')} раза выше первой)`:''}.`:''}${big?`\nВсё на кон: ставка больше вашей кассы (${money(s.cash)}) — проигрыш уведёт её в минус.`:''}\nКанат противостояния: ${riv81RopeTxt(R.rope)}.`;
-  pushEvent({kicker:'Противостояние · '+P.t,title:big?'Всё на кон':`Ход соперника: ${S.rv}`,deck:a[4],img,imgCap:img?S.head:'',text:T,
+  riv81Push({kicker:'Противостояние · '+P.t,title:big?'Всё на кон':`Ход соперника: ${S.rv}`,deck:a[4],img,imgCap:img?S.head:'',text:T,
     choices:st?[[`Принять вызов · ${money(st)}`,'rv81:acc:'+i],['Не отвечать','rv81:dec:'+i]]:[['Принять','rv81:acc:'+i]]},true);}
 function riv81Quip(s,a){const S=riv81Side(s),f=a[2],me=s.company;
   const Q={race:[`На трассе посмотрим, чего стоят машины «${me}»`,`Гонки выигрывают не деньги, а люди`,`Пусть приезжают — мы покажем им дорогу`],
@@ -162,7 +162,7 @@ function riv81Done(s,a,i,res){const R=s.riv,A=R.acts[i],S=riv81Side(s),P=riv81Pa
   R.log.push({i,r:win?'win':'loss',t:mi(s)});
   const H=typeof rivalHero==='function'?rivalHero(S.rv,s):null;let line='';try{if(H)line=heroLine(H,win?'dign':'mock',s,P.t);}catch(_){errQuiet(_);}
   const num=A.me!=null&&A.them!=null?` (${a[2]==='speed'?`${A.me} против ${A.them} км/ч`:`${fmtN(A.me)} против ${fmtN(A.them)}`})`:'';
-  pushEvent({kicker:'Противостояние · '+P.t,title:win?`Фронт взят: ${riv81Front(a[2])}`:`Фронт проигран: ${riv81Front(a[2])}`,deck:a[4]+num,own:1,noArt:1,
+  riv81Push({kicker:'Противостояние · '+P.t,title:win?`Фронт взят: ${riv81Front(a[2])}`:`Фронт проигран: ${riv81Front(a[2])}`,deck:a[4]+num,own:1,noArt:1,
     text:`${win?'Вы взяли':'Вы проиграли'} этот фронт${num}.${money0}${line?`\n${S.head}: «${line}»`:''}\nКанат противостояния: ${riv81RopeTxt(R.rope)}.${!win&&A.acc?`\nРеванш: следующая ставка — в ${String(Math.round(R.k*100)/100).replace('.',',')} раза выше.`:''}`},true);
   addLog(`Противостояние «${P.t}»: ${win?'фронт взят':'фронт проигран'} — ${riv81Front(a[2])}${num}. Канат: ${riv81RopeTxt(R.rope)}.`,win?'good':'bad');
   if(win&&R.rope>=40)riv81Answer(s,i);}
@@ -172,6 +172,12 @@ function riv81Answer(s,i){const R=s.riv,A=riv81Acts(s),n=A.findIndex((a,j)=>j>i&
   if(a[2]==='race'&&a[5].race){R.boost[a[5].race.replace(/^mr\|/,'')]=1.04;t=`${S.head} нанял лучших механиков и обещает машину быстрее к следующей гонке.`;}
   else if(a[2]==='sales'){s.duelFx=s.duelFx||[];s.duelFx.push({c:s.country,k:-0.04,until:mi(s)+6});t=`${S.rv} снизил цены: полгода покупатель у вас реже.`;}
   else return;R.log.push({i:n,r:'ans',t:mi(s)});addLog(`Противостояние: соперник отвечает. ${t}`,'bad');}
+/* газеты противостояния — в конце месяца, после всех событий: открытая газета в середине хода гасила случайные события,
+   заказы и предложения этого месяца (у помощника Chevrolet выпуск падал на четверть) */
+let RIV81_Q=[];
+function riv81Push(ev,paper){RIV81_Q.push([ev,paper]);}
+function riv81Flush(){const Q=RIV81_Q;RIV81_Q=[];for(const [ev,paper] of Q)try{pushEvent(ev,paper);}catch(e){errQuiet(e);}}
+{const f0=step;step=function(){try{return f0.apply(this,arguments);}finally{if(RIV81_Q.length)riv81Flush();}};}
 function riv81Month(s){const R=s&&s.riv;if(!R||R.done)return;const A=riv81Acts(s),t=mi(s);
   A.forEach((a,i)=>{const X=R.acts[i];if(!X){if(t>=riv81T(a))riv81Open(s,a,i);return;}
     if(X.st===1){const r=riv81Eval(s,a,i);if(r)riv81Done(s,a,i,r);}});
@@ -179,7 +185,7 @@ function riv81Month(s){const R=s&&s.riv;if(!R||R.done)return;const A=riv81Acts(s
   if(Math.abs(R.rope)>=100||over)riv81Final(s);}
 function riv81Final(s){const R=s.riv,P=riv81Pair(s),S=riv81Side(s);if(R.done)return;R.done=1;R.fin=R.rope>=100?'crush':R.rope<=-100?'crushed':R.rope>0?'win':R.rope<0?'lose':'draw';
   const W={crush:`Соперник раздавлен: ${S.rv} уступил вам по всем фронтам.`,crushed:`Вы раздавлены: ${S.rv} взял верх по всем фронтам.`,win:`Противостояние за вами: вы впереди по фронтам.`,lose:`Противостояние за соперником: ${S.rv} впереди по фронтам.`,draw:'Ничья: фронты поделены поровну.'}[R.fin];
-  pushEvent({kicker:'Противостояние · '+P.t,title:W.split(':')[0],deck:`${P.t} · ${P.yrs}`,own:1,noArt:1,text:`${W}\nКанат: ${riv81RopeTxt(R.rope)}. ${riv81Score(s)}\nКак было на самом деле — в итоге сценария.`},true);}
+  riv81Push({kicker:'Противостояние · '+P.t,title:W.split(':')[0],deck:`${P.t} · ${P.yrs}`,own:1,noArt:1,text:`${W}\nКанат: ${riv81RopeTxt(R.rope)}. ${riv81Score(s)}\nКак было на самом деле — в итоге сценария.`},true);}
 function riv81Score(s){const L=(s.riv&&s.riv.log)||[],w=L.filter(x=>x.r==='win').length,l=L.filter(x=>x.r==='loss').length,d=L.filter(x=>x.r==='dec').length;return `Фронтов взято ${w}, проиграно ${l}${d?`, без ответа ${d}`:''}.`;}
 {const f0=resolve;resolve=function(key){try{if(/^rv81:/.test(key)&&G)riv81Resolve(G,key);}catch(e){errNote(e,'противостояние');}return f0.apply(this,arguments);};}
 

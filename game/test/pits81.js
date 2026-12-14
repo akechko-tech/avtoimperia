@@ -40,5 +40,9 @@ function start(rc){const md=G.models[0];{const a=aiCarMd(rc.y);['e','g','c','k',
   c.fuel=20;c.wantPit=true;c.pitRail=1;c.pitSlot=0;c.pS=PITL.sIn+5;c.pLat=T.pit.lat;c.vx=8;let t=0,stopT=0,J=null;
   for(let f=0;f<60*150&&c.pitRail;f++){R.time+=1/60;pitTick(c,T,1/60);if(c.pitRail===2){stopT+=1/60;if(!J)J=c.job81;}}
   ok(J&&Math.abs(stopT-J.shown)<0.6&&c.fuel===100&&!c.pitRail,'«Инди» 1965: стоянка '+stopT.toFixed(1)+' с = работа бригады '+(J?J.shown.toFixed(1):'?')+' с, выехал с полным баком ('+Math.round(c.fuel)+' %)');R=null;}
+// линия старта и финиша — против середины пит-лейна (41w2-sfline81.js): у карт с пит-лейном линия внутри пит-лейна, ссылки карты целы
+{let bad=[],n=0;for(const id of Object.keys(SF81)){const rc=RACES.find(r=>{try{return realIdOf(r)===id;}catch(_){return false;}});if(!rc)continue;const D=realData(rc);if(!D||!D.pts)continue;n++;const N=D.pts.length,L=PITLOC81[id];
+    if(!(L.s0<0&&L.s1>0))bad.push(id+': линия вне пит-лейна');if((D.seg||[]).some(s=>s[1]>s[2]||s[2]>=N))bad.push(id+': участки');if((D.lm||[]).some(o=>o.i>=N))bad.push(id+': приметы');}
+  ok(n>=12&&!bad.length,'линия финиша против середины пит-лейна у '+n+' карт (Судзука — на 1,2 км раньше прежней, Дижон — на 1,3 км дальше)'+(bad.length?': '+bad.join('; '):''));}
 console.log(fails?'FAILED '+fails:'ok');
 `);

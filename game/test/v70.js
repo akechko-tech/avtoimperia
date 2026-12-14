@@ -87,7 +87,7 @@ require('./harness.js')(`{
       const cheap={...md,price:4200};CK(exoticW(cheap,'us',s,4200)===0,'машине по цене класса эта правка ничего не добавляет');
       s.y=1955;CK(exoticW(md,'us',s,13900)===0,'до 1961 года суперкаров в спросе нет');}
     // главы марок и пробеги
-    CK(rivalHead('Maxwell / Chrysler',1973)===null&&rivalHead('Maxwell / Chrysler',1935)&&trialRoute('us',1973)[1]!==trialRoute('us',1925)[1],'в 1973 году вызов бросает не Уолтер Крайслер и не по дороге Линкольна');
+    CK((h73=>!h73||!/Уолтер Крайслер/.test(h73.n))(rivalHead('Maxwell / Chrysler',1973))&&rivalHead('Maxwell / Chrysler',1935)&&trialRoute('us',1973)[1]!==trialRoute('us',1925)[1],'в 1973 году вызов бросает не Уолтер Крайслер (0.81: глава года — '+((rivalHead('Maxwell / Chrysler',1973)||{}).n||'никто')+') и не по дороге Линкольна');
     /* ---------- 0.72: антимонопольное право США, малый завод, имя соперников ---------- */
     START1895=false;seed(11);BOTS_OFF=false;newGame('custom','us','','normal','Т',{y0:1973});{const s=G,md=s.models[0];
       CK(s.lateStart===1&&capEff(s)>=1900&&capEff(s)<=2100&&s.cash>1e7&&md.lic===1&&!isTruck(md)&&s.tech.line>=1,'свой герой 1973 года: малый завод на две тысячи машин в месяц, касса '+Math.round(s.cash/1e6)+' млн, лицензионная модель, техника своего времени');
