@@ -26,10 +26,11 @@ startRace({rc:rc2,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]
 ok(si>0,"серпантин найден ("+si+")");if(si>0){const bend=TK.K[si]>0?1:-1,c=R.me;c.idx=si;const off=-bend*(TK.W/2+5);const p=TK.pts[si],nn=TK.N[si];c.x=p[0]+nn[0]*off;c.z=p[2]+nn[1]*off;
   const lat=trackLocal(TK,c);ok(dropUnder(c,TK,lat)>0,'у обрыва серпантина — падение');const off2=bend*(TK.W/2+5);c.x=p[0]+nn[0]*off2;c.z=p[2]+nn[1]*off2;ok(dropUnder(c,TK,trackLocal(TK,c))===0,'со стороны скалы — не падаем');}
 // травмы переходят в игру: больница, пилот недоступен, соперник пропускает гонки
-R=null;const s=G;s.drivers=['nazzaro'];const res=[{you:true,drvId:'me',drv:'Вы',label:'Тест',inj:{sev:2,months:2,retire:false,txt:'перелом руки'}},{you:true,drvId:'nazzaro',drv:'Назарро',label:'Тест',inj:{sev:3,months:6,retire:true,txt:'травма спины'}},
-  {you:false,drvId:'szisz',drv:'Сис',name:'Renault',inj:{sev:2,months:3,retire:false,txt:'сломаны рёбра'}},{you:true,drvId:'me',drv:'Вы',label:'Тест',mInj:{sev:2,months:1,txt:'вывих плеча'}}];
-const out=injApply(s,rc,res);ok(out.length===4,'травмы записаны: '+out.length);ok(meOut(s),'хозяин в больнице');ok(!s.drivers.includes('nazzaro')&&drvRetired(s,'nazzaro'),'тяжело раненый пилот ушёл из гонок');
-ok(aiOut(s,'szisz')&&!availDrivers(s).some(d=>d.id==='szisz'),'раненый соперник недоступен');ok(!!injOf(s,'mech'),'механик в больнице');
+/* 0.81 (М3): у звёзд (мастерство от 80) случайные травмы в чужой машине сняты, а в своей — не закрывают карьеру; здесь — обычные пилоты (heath, rougier) */
+R=null;const s=G;s.drivers=['heath'];const res=[{you:true,drvId:'me',drv:'Вы',label:'Тест',inj:{sev:2,months:2,retire:false,txt:'перелом руки'}},{you:true,drvId:'heath',drv:'Хит',label:'Тест',inj:{sev:3,months:6,retire:true,txt:'травма спины'}},
+  {you:false,drvId:'rougier',drv:'Ружье',name:'Renault',inj:{sev:2,months:3,retire:false,txt:'сломаны рёбра'}},{you:true,drvId:'me',drv:'Вы',label:'Тест',mInj:{sev:2,months:1,txt:'вывих плеча'}}];
+const out=injApply(s,rc,res);ok(out.length===4,'травмы записаны: '+out.length);ok(meOut(s),'хозяин в больнице');ok(!s.drivers.includes('heath')&&drvRetired(s,'heath'),'тяжело раненый пилот ушёл из гонок');
+ok(aiOut(s,'rougier')&&!availDrivers(s).some(d=>d.id==='rougier'),'раненый соперник недоступен');ok(!!injOf(s,'mech'),'механик в больнице');
 const y0=s.y,m0=s.m;s.m+=3;if(s.m>11){s.m-=12;s.y++;}injMonth(s);ok(!meOut(s),'через 3 месяца хозяин выписан');
 console.log(fails?'ОШИБОК: '+fails:'всё в порядке');
 `);
