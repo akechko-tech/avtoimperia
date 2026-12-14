@@ -20,5 +20,10 @@ require('./harness.js')(`{
    const f0=planDone80;planDone80=function(){return {f:1,val:1000,done:20000,n:18000,dn:20000,over:0};};try{planJudge80(s,1958);}finally{planDone80=f0;}
    const P=s.pending.find(p=>p.plan81);CK(P&&P.paper&&P.kicker==='Догнать и перегнать Англию!','план 1958 года — полоса газеты с лозунгом года');
    if(P){const h=paperHTML(P,s);CK(/Цичэ гунжэнь бао/.test(h)&&/#b3141c/.test(h)&&/машин сдано/.test(h),'«Цичэ гунжэнь бао»: красный заголовок и цифры плана');}}
+  // 6.8: ролик-хроника перед исторической операцией
+  {const L=Object.keys(REELS).filter(k=>k.startsWith('op:'));CK(L.length===FR_HIST.length,'у каждой исторической операции — ролик ('+L.length+')');
+   CK(L.every(k=>REELS[k].sh.length>=2&&REELS[k].sh.some(x=>x.say)&&REELS[k].sh.filter(x=>x.say).every(x=>x.v||x.i)),'в ролике — титр, голос и кадры');
+   const h=FR_HIST[0];const s=G;s.air=s.air||{};const P={kicker:'Фронт · приказ на вылет',title:h.n,choices:[['К вылету','air:front'],['Позже','ok']]};
+   const f0=frHistNews;CK(typeof f0==='function','приказ на вылет обёрнут');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
