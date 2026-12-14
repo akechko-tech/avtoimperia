@@ -300,11 +300,11 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(formStart(s,'f47')&&formBusy(s,'f47')&&!formStart(s,'f47'),'проект пошёл в КБ; второй такой же начать нельзя');
   const card=formulaCardHTML(s);CK(/id="sec-formula"/.test(card)&&/строится/.test(card)&&/Формула-1/.test(card),'карточка в «Гонках»: строится');
   const pj=formBusy(s,'f47');s.rd.projs=[];formDone(s,pj);s.pending=[];CK(s.formula&&s.formula.f47&&formulaCar(s)&&formulaOk(s,gp,md)&&prepAllowed(3,s,gp,md),'проект готов — на Гран-при открыта «Формульная машина»');
-  CK(!prepAllowed(3,s,R('lemans',1950),md)&&!prepAllowed(3,s,R('indy',1950),md),'в Ле-Мане и Индианаполисе её нет');
+  CK(!prepAllowed(3,s,R('lemans',1950),md)&&(typeof ser81!=='function'||prepAllowed(3,s,R('indy',1950),md)),'в Ле-Мане её нет; на «Инди» 1950 — есть: формула 1947 года проходит по правилам AAA (0.81 · трассы, 81.Т10: «как было на самом деле»)');
   const a2=carStats(md,2,1950),a3=carStats(md,3,1950);CK(a3.vmax>a2.vmax&&a3.kg<a2.kg&&a3.hp>a2.hp,'формульная быстрее и легче заводского гоночного кузова: '+Math.round(a2.vmax*3.6)+' → '+Math.round(a3.vmax*3.6)+' км/ч, '+Math.round(a2.kg)+' → '+Math.round(a3.kg)+' кг');
   CK(PREP.length===4&&PREP[3].cost>PREP[2].cost&&prepOf(md,3).name==='Формульная машина','подготовка стоит дороже заводской');
   s.y=1954;s.m=0;s.pending=[];formulaTick(s);CK(s.pending.some(e=>/Новая формула Гран-при/.test(e.title))&&!formulaCar(s)&&!formulaOk(s,R('bgp',1954),md),'1954 год: новая формула, прежняя машина не допускается, газета сказала');s.pending=[];
-  const tip=formulaTip(s);CK(tip&&tip.F.id==='f54'&&formulaRace(tip.rc),'помощник: впереди Гран-при, а машины нет');CK(adviceList(s).some(x=>/формульные машины/.test(x.text)),'совет «Гран-при выигрывают формульные машины»');
+  const tip=formulaTip(s);CK(tip&&tip.F.id==='f54'&&formulaRace(tip.rc),'помощник: впереди Гран-при, а машины нет');CK(!adviceList(s).some(x=>/^Впереди «/.test(x.text)),'0.81 (81.46, решение автора 14.12 «Если не на чем ехать, не надо напоминать»): совета «впереди Гран-при, а формульной машины нет» в «Делах» нет');
   // рекордная машина: два авиамотора и кузов-капля
   CK(REC_ENG.ae2&&REC_ENG.ae2.y===1937&&REC_BODY.full&&REC_BODY.full.y===1938,'рекордный образец: «Два авиамотора» (1937) и «Кузов-капля с закрытыми колёсами» (1938)');
   s.y=1936;CK(recOptOk(s,'eng','ae2')!==''&&recOptOk(s,'body','full')!=='','раньше срока вариантов нет');

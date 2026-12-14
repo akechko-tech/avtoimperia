@@ -1,0 +1,227 @@
+year	city	city_en	km	starters	src
+1911	Женева	Geneva	670	2	http://pcallais.free.fr/rallyeretro/monaco11.html
+1911	Париж	Paris	1020	9	http://pcallais.free.fr/rallyeretro/monaco11.html
+1911	Булонь-сюр-Мер	Boulogne-sur-Mer	1272	1	http://pcallais.free.fr/rallyeretro/monaco11.html
+1911	Вена	Vienna	1319	2	http://pcallais.free.fr/rallyeretro/monaco11.html
+1911	Брюссель	Brussels	1310	4	http://pcallais.free.fr/rallyeretro/monaco11.html
+1911	Берлин	Berlin	1700	2	http://pcallais.free.fr/rallyeretro/monaco11.html
+1912	Берлин	Berlin	1700		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1912	Гавр	Le Havre	1229		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1924	Глазго	Glasgow	2006		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1924	Амстердам	Amsterdam	1527		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1924	Булонь-сюр-Мер	Boulogne-sur-Mer	1269		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1924	Неаполь	Naples			http://postsriptum.hautetfort.com/archive/2020/01/07/rallye-de-monte-carlo-1924-6203659.html
+1925	Тунис	Tunis	3860		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1926	Джон-о'Гротс	John O'Groats	2461		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1926	Брест	Brest			https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1927	Кёнигсберг	Königsberg	2643		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1928	Бухарест	Bucharest			https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1928	Кёнигсберг	Königsberg			https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1929	Стокгольм	Stockholm	2961		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1929	Бухарест	Bucharest			https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1930	Яссы	Jassy	3518		https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1930	Джон-о'Гротс	John O'Groats			http://www.dlg.speedfreaks.org/archive/www2/miscral/30miscra.html
+1930	Афины	Athens			http://www.dlg.speedfreaks.org/archive/www2/miscral/30miscra.html
+1930	Таллин	Tallinn			http://www.dlg.speedfreaks.org/archive/www2/miscral/30miscra.html
+1931	Афины	Athens	3756		https://www.motorsportmagazine.com/archive/article/february-1931/32/the-monte-carlo-rally-2 (список стартёров по городам; Bucharest 2942 км как напечатано — возможна опечатка OCR)
+1931	Ставангер	Stavanger	3638		https://www.motorsportmagazine.com/archive/article/february-1931/32/the-monte-carlo-rally-2 (список стартёров по городам; Bucharest 2942 км как напечатано — возможна опечатка OCR)
+1931	Бухарест	Bucharest	2942		https://www.motorsportmagazine.com/archive/article/february-1931/32/the-monte-carlo-rally-2 (список стартёров по городам; Bucharest 2942 км как напечатано — возможна опечатка OCR)
+1931	Ковно (Каунас)	Kovno	2920		https://www.motorsportmagazine.com/archive/article/february-1931/32/the-monte-carlo-rally-2 (список стартёров по городам; Bucharest 2942 км как напечатано — возможна опечатка OCR)
+1931	Кёнигсберг	Königsberg	2644		https://www.motorsportmagazine.com/archive/article/february-1931/32/the-monte-carlo-rally-2 (список стартёров по городам; Bucharest 2942 км как напечатано — возможна опечатка OCR)
+1931	Глазго	Glasgow	2454		https://www.motorsportmagazine.com/archive/article/february-1931/32/the-monte-carlo-rally-2 (список стартёров по городам; Bucharest 2942 км как напечатано — возможна опечатка OCR)
+1931	Белград	Belgrade	2452		https://www.motorsportmagazine.com/archive/article/february-1931/32/the-monte-carlo-rally-2 (список стартёров по городам; Bucharest 2942 км как напечатано — возможна опечатка OCR)
+1931	Джон-о'Гротс	John O'Groats			https://www.motorsportmagazine.com/archive/article/february-1931/32/the-monte-carlo-rally-2
+1932	Умео	Umea	3751	57	http://www.zwischengas.com/de/HR/rennberichte/Rallye-Monte-Carlo-1932---Fremde-Hilfe-wird-verboten.html ; км: Motor Sport Dec 1931 https://www.motorsportmagazine.com/archive/article/december-1931/9/the-monte-carlo-rally-9 ; Wikipedia даёт 3750; число 57 — «команд», стартовавших из Умео (из Z32; в тексте ошибочно «1930»)
+1932	Афины	Athens	3786	8	http://www.zwischengas.com/de/HR/rennberichte/Rallye-Monte-Carlo-1932---Fremde-Hilfe-wird-verboten.html ; км: Motor Sport Dec 1931; 8 — «Konkurrenten» из Афин (Z32)
+1932	Ставангер	Stavanger			http://www.dlg.speedfreaks.org/archive/www2/miscral/32miscra.html (Hobbs/Riley, Stavanger)
+1932	Джон-о'Гротс	John O'Groats			http://www.dlg.speedfreaks.org/archive/www2/miscral/32miscra.html
+1932	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/32miscra.html
+1932	Лондон	London			http://www.dlg.speedfreaks.org/archive/www2/miscral/32miscra.html
+1932	(прочие 18 стартовых пунктов — имена не найдены)	(прочие 18 стартовых пунктов — имена не найдены)		18 пунктов	http://www.zwischengas.com/de/HR/rennberichte/Rallye-Monte-Carlo-1932---Fremde-Hilfe-wird-verboten.html
+1933	Афины	Athens	3786	17	https://www.motorsportmagazine.com/archive/article/february-1933/5/the-complete-list-of-entries-of-monte-carlo-rally (число = заявок в списке Motor Sport, не стартовавших; км: https://www.motorsportmagazine.com/archive/article/december-1932/38/motor-sport-all-set-for-the-monte-carlo-rally)
+1933	Таллин	Tallinn	3780	30	https://www.motorsportmagazine.com/archive/article/february-1933/5/the-complete-list-of-entries-of-monte-carlo-rally (число = заявок в списке Motor Sport, не стартовавших; км: https://www.motorsportmagazine.com/archive/article/december-1932/38/motor-sport-all-set-for-the-monte-carlo-rally)
+1933	Бухарест	Bucharest	3772	9	https://www.motorsportmagazine.com/archive/article/february-1933/5/the-complete-list-of-entries-of-monte-carlo-rally (число = заявок в списке Motor Sport, не стартовавших; км: https://www.motorsportmagazine.com/archive/article/december-1932/38/motor-sport-all-set-for-the-monte-carlo-rally)
+1933	Умео	Umea	3736	9	https://www.motorsportmagazine.com/archive/article/february-1933/5/the-complete-list-of-entries-of-monte-carlo-rally (число = заявок в списке Motor Sport, не стартовавших; км: https://www.motorsportmagazine.com/archive/article/december-1932/38/motor-sport-all-set-for-the-monte-carlo-rally)
+1933	Ставангер	Stavanger	3652	9	https://www.motorsportmagazine.com/archive/article/february-1933/5/the-complete-list-of-entries-of-monte-carlo-rally (число = заявок в списке Motor Sport, не стартовавших; км: https://www.motorsportmagazine.com/archive/article/december-1932/38/motor-sport-all-set-for-the-monte-carlo-rally)
+1933	Джон-о'Гротс	John O'Groats		28	https://www.motorsportmagazine.com/archive/article/february-1933/4/record-entry-for-the-monte-carlo-rally (28 машин «due to start»)
+1933	Валенсия	Valencia		17	https://www.motorsportmagazine.com/archive/article/february-1933/4/record-entry-for-the-monte-carlo-rally (17 экипажей)
+1933	Рига	Riga			http://www.dlg.speedfreaks.org/archive/www2/miscral/33miscra.html (Klinke, NAG)
+1934	Афины	Athens	3786		https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1934	Бухарест	Bucharest			https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1934	Таллин	Tallinn			https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1934	Умео	Umea			https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1934	Ставангер	Stavanger			https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1934	Ковно (Каунас)	Kovno			https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1934	Джон-о'Гротс	John O'Groats			https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1934	Валенсия	Valencia			https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1934	Палермо	Palermo			https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1934	Гибралтар	Gibraltar			https://www.motorsportmagazine.com/archive/article/september-1933/37/monte-carlo-rally-alterations (список стартовых пунктов с очками; км Athens: Wikipedia)
+1935	Афины	Athens	3786		https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Бухарест	Bucharest	3772		https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Палермо	Palermo			https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Ставангер	Stavanger	3696		https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Таллин	Tallinn			https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Умео	Umea	3780		https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Мессина и Реджо	Messina/Reggio			https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Рига	Riga			https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Сундсвалль	Sundsvall			https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Джон-о'Гротс	John O'Groats			https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1935	Яссы	Jassy			https://www.motorsportmagazine.com/archive/article/november-1934/27/on-with-the-rally (таблица OCR искажена; км Stavanger/Umea из Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally)
+1936	Афины	Athens			https://www.motorsportmagazine.com/archive/article/november-1935/25/stiffer-conditions-in-the-monte-carlo-rally ; http://www.dlg.speedfreaks.org/archive/www2/miscral/36miscra.html
+1936	Бухарест	Bucharest			https://www.motorsportmagazine.com/archive/article/november-1935/25/stiffer-conditions-in-the-monte-carlo-rally ; http://www.dlg.speedfreaks.org/archive/www2/miscral/36miscra.html
+1936	Таллин	Tallinn			https://www.motorsportmagazine.com/archive/article/november-1935/25/stiffer-conditions-in-the-monte-carlo-rally ; http://www.dlg.speedfreaks.org/archive/www2/miscral/36miscra.html
+1936	Ставангер	Stavanger			https://www.motorsportmagazine.com/archive/article/november-1935/25/stiffer-conditions-in-the-monte-carlo-rally ; http://www.dlg.speedfreaks.org/archive/www2/miscral/36miscra.html
+1936	Палермо	Palermo			https://www.motorsportmagazine.com/archive/article/november-1935/25/stiffer-conditions-in-the-monte-carlo-rally ; http://www.dlg.speedfreaks.org/archive/www2/miscral/36miscra.html
+1936	Умео	Umea			https://www.motorsportmagazine.com/archive/article/november-1935/25/stiffer-conditions-in-the-monte-carlo-rally ; http://www.dlg.speedfreaks.org/archive/www2/miscral/36miscra.html
+1937	Палермо	Palermo			https://www.motorsportmagazine.com/archive/article/february-1937/6/the-sixteenth-monte-carlo-rally
+1937	Таллин	Tallinn			https://www.motorsportmagazine.com/archive/article/february-1937/6/the-sixteenth-monte-carlo-rally
+1937	Афины	Athens			https://www.motorsportmagazine.com/archive/article/february-1937/6/the-sixteenth-monte-carlo-rally
+1937	Бухарест	Bucharest			https://www.motorsportmagazine.com/archive/article/february-1937/6/the-sixteenth-monte-carlo-rally
+1937	Умео	Umea			https://www.motorsportmagazine.com/archive/article/february-1937/6/the-sixteenth-monte-carlo-rally
+1937	Ставангер	Stavanger			https://www.motorsportmagazine.com/archive/article/february-1937/6/the-sixteenth-monte-carlo-rally
+1937	Джон-о'Гротс	John O'Groats			https://www.motorsportmagazine.com/archive/article/february-1937/6/the-sixteenth-monte-carlo-rally
+1938	Афины	Athens			https://www.motorsportmagazine.com/archive/article/february-1938/7/ford-v8-wins-the-seventeenth-monte-carlo-rally
+1938	Бухарест	Bucharest			https://www.motorsportmagazine.com/archive/article/february-1938/7/ford-v8-wins-the-seventeenth-monte-carlo-rally
+1938	Палермо	Palermo			https://www.motorsportmagazine.com/archive/article/february-1938/7/ford-v8-wins-the-seventeenth-monte-carlo-rally
+1938	Ставангер	Stavanger			https://www.motorsportmagazine.com/archive/article/february-1938/7/ford-v8-wins-the-seventeenth-monte-carlo-rally
+1938	Таллин	Tallinn			https://www.motorsportmagazine.com/archive/article/february-1938/7/ford-v8-wins-the-seventeenth-monte-carlo-rally
+1938	Умео	Umea			https://www.motorsportmagazine.com/archive/article/february-1938/7/ford-v8-wins-the-seventeenth-monte-carlo-rally
+1938	Джон-о'Гротс	John O'Groats			https://www.motorsportmagazine.com/archive/article/february-1938/7/ford-v8-wins-the-seventeenth-monte-carlo-rally
+1938	Амстердам	Amsterdam			https://www.motorsportmagazine.com/archive/article/february-1938/7/ford-v8-wins-the-seventeenth-monte-carlo-rally
+1939	Афины	Athens	3812	42	https://www.hagerty.co.uk/articles/monte-carlo-or-bust-part-1-the-early-years (42 команды); км: Wikipedia https://en.wikipedia.org/wiki/Monte_Carlo_Rally (в таблице 1939)
+1939	Таллин	Tallinn		24	https://www.hagerty.co.uk/articles/monte-carlo-or-bust-part-1-the-early-years
+1939	Палермо	Palermo	4090		https://en.wikipedia.org/wiki/Monte_Carlo_Rally (км из строки 3-го места)
+1939	Ставангер	Stavanger			http://www.dlg.speedfreaks.org/archive/www2/miscral/39miscra.html
+1949	Лиссабон	Lisbon		23	http://www.dlg.speedfreaks.org/archive/www2/miscral/49miscra.html (note: "23 from Lisbon, 3 from Oslo, 2 from Florence, 2 from Prague")
+1949	Осло	Oslo		3	http://www.dlg.speedfreaks.org/archive/www2/miscral/49miscra.html (note: "23 from Lisbon, 3 from Oslo, 2 from Florence, 2 from Prague")
+1949	Флоренция	Florence		2	http://www.dlg.speedfreaks.org/archive/www2/miscral/49miscra.html (note: "23 from Lisbon, 3 from Oslo, 2 from Florence, 2 from Prague")
+1949	Прага	Prague		2	http://www.dlg.speedfreaks.org/archive/www2/miscral/49miscra.html (note: "23 from Lisbon, 3 from Oslo, 2 from Florence, 2 from Prague")
+1949	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/miscral/49miscra.html (наблюдаются в топ-13)
+1949	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/49miscra.html (наблюдаются в топ-13)
+1950	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/miscral/50miscra.html (наблюдаются в топ-12)
+1950	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/miscral/50miscra.html (наблюдаются в топ-12)
+1950	Стокгольм	Stockholm			http://www.dlg.speedfreaks.org/archive/www2/miscral/50miscra.html (наблюдаются в топ-12)
+1950	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/50miscra.html (наблюдаются в топ-12)
+1951	Лиссабон	Lisbon		76	http://www.dlg.speedfreaks.org/archive/www2/miscral/51miscra.html ("76 from Lisbon. There were 350 starters")
+1951	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/51miscra.html (наблюдаются)
+1951	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/miscral/51miscra.html (наблюдаются)
+1952	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/miscral/52miscra.html
+1952	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/miscral/52miscra.html
+1952	Стокгольм	Stockholm			http://www.dlg.speedfreaks.org/archive/www2/miscral/52miscra.html
+1952	Мюнхен	Munich			http://www.dlg.speedfreaks.org/archive/www2/miscral/52miscra.html
+1952	Палермо	Palermo			http://www.dlg.speedfreaks.org/archive/www2/miscral/52miscra.html
+1952	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/miscral/52miscra.html
+1952	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/52miscra.html
+1953	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/miscral/53miscra.html
+1953	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/53miscra.html
+1953	Стокгольм	Stockholm			http://www.dlg.speedfreaks.org/archive/www2/miscral/53miscra.html
+1953	Палермо	Palermo			http://www.dlg.speedfreaks.org/archive/www2/miscral/53miscra.html
+1953	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/miscral/53miscra.html
+1953	Мюнхен	Munich			http://www.dlg.speedfreaks.org/archive/www2/miscral/53miscra.html
+1953	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/miscral/53miscra.html
+1954	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/54miscra.html (в note Oslo указан дважды)
+1954	Афины	Athens			http://www.dlg.speedfreaks.org/archive/www2/miscral/54miscra.html (в note Oslo указан дважды)
+1954	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/miscral/54miscra.html (в note Oslo указан дважды)
+1954	Стокгольм	Stockholm			http://www.dlg.speedfreaks.org/archive/www2/miscral/54miscra.html (в note Oslo указан дважды)
+1954	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/miscral/54miscra.html (в note Oslo указан дважды)
+1954	Палермо	Palermo			http://www.dlg.speedfreaks.org/archive/www2/miscral/54miscra.html (в note Oslo указан дважды)
+1954	Мюнхен	Munich			http://www.dlg.speedfreaks.org/archive/www2/miscral/54miscra.html (в note Oslo указан дважды)
+1955	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/miscral/55miscra.html (наблюдаются в таблице)
+1955	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/miscral/55miscra.html (наблюдаются в таблице)
+1955	Мюнхен	Munich			http://www.dlg.speedfreaks.org/archive/www2/miscral/55miscra.html (наблюдаются в таблице)
+1955	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/miscral/55miscra.html (наблюдаются в таблице)
+1955	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/55miscra.html (наблюдаются в таблице)
+1956	Париж	Paris			http://www.dlg.speedfreaks.org/archive/www2/miscral/56miscra.html
+1956	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/miscral/56miscra.html
+1956	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/56miscra.html
+1956	Мюнхен	Munich			http://www.dlg.speedfreaks.org/archive/www2/miscral/56miscra.html
+1956	Стокгольм	Stockholm			http://www.dlg.speedfreaks.org/archive/www2/miscral/56miscra.html
+1956	Глазго	Glasgow		73	https://www.motorsportmagazine.com/archive/article/february-1956/28/the-26th-monte-carlo-rally (73 стартёра у контроля Дувр)
+1958	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/miscral/58miscra.html
+1958	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/58miscra.html
+1958	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/miscral/58miscra.html
+1958	Рим	Rome			http://www.dlg.speedfreaks.org/archive/www2/miscral/58miscra.html
+1958	Гаага	The Hague			http://www.dlg.speedfreaks.org/archive/www2/miscral/58miscra.html
+1958	Мюнхен	Munich			http://www.dlg.speedfreaks.org/archive/www2/miscral/58miscra.html
+1958	Париж	Paris			http://www.dlg.speedfreaks.org/archive/www2/miscral/58miscra.html
+1959	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/miscral/59miscra.html
+1959	Гаага	The Hague			http://www.dlg.speedfreaks.org/archive/www2/miscral/59miscra.html
+1959	Мюнхен	Munich			http://www.dlg.speedfreaks.org/archive/www2/miscral/59miscra.html
+1959	Париж	Paris			http://www.dlg.speedfreaks.org/archive/www2/miscral/59miscra.html
+1959	Рим	Rome			http://www.dlg.speedfreaks.org/archive/www2/miscral/59miscra.html
+1959	Стокгольм	Stockholm			http://www.dlg.speedfreaks.org/archive/www2/miscral/59miscra.html
+1959	Варшава	Warsaw			http://www.dlg.speedfreaks.org/archive/www2/miscral/59miscra.html
+1959	Афины	Athens			http://www.dlg.speedfreaks.org/archive/www2/miscral/59miscra.html
+1960	Варшава	Warsaw			http://www.dlg.speedfreaks.org/archive/www2/euroral/60euro.html (наблюдаются в таблице)
+1960	Франкфурт	Frankfurt			http://www.dlg.speedfreaks.org/archive/www2/euroral/60euro.html (наблюдаются в таблице)
+1960	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/euroral/60euro.html (наблюдаются в таблице)
+1960	Париж	Paris			http://www.dlg.speedfreaks.org/archive/www2/euroral/60euro.html (наблюдаются в таблице)
+1960	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/euroral/60euro.html (наблюдаются в таблице)
+1960	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/euroral/60euro.html (наблюдаются в таблице)
+1961	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/euroral/61euro.html
+1961	Париж	Paris			http://www.dlg.speedfreaks.org/archive/www2/euroral/61euro.html
+1961	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/euroral/61euro.html
+1961	Стокгольм	Stockholm			http://www.dlg.speedfreaks.org/archive/www2/euroral/61euro.html
+1961	Франкфурт	Frankfurt			http://www.dlg.speedfreaks.org/archive/www2/euroral/61euro.html
+1961	Варшава	Warsaw			http://www.dlg.speedfreaks.org/archive/www2/euroral/61euro.html
+1961	Афины	Athens			http://www.dlg.speedfreaks.org/archive/www2/euroral/61euro.html
+1961	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/euroral/61euro.html
+1962	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/euroral/62euro.html
+1962	Париж	Paris			http://www.dlg.speedfreaks.org/archive/www2/euroral/62euro.html
+1962	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/euroral/62euro.html
+1962	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/euroral/62euro.html
+1962	Афины	Athens			http://www.dlg.speedfreaks.org/archive/www2/euroral/62euro.html
+1962	Варшава	Warsaw			http://www.dlg.speedfreaks.org/archive/www2/euroral/62euro.html
+1962	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/euroral/62euro.html
+1962	Франкфурт	Frankfurt			http://www.dlg.speedfreaks.org/archive/www2/euroral/62euro.html
+1963	Стокгольм	Stockholm			http://www.dlg.speedfreaks.org/archive/www2/euroral/63euro.html
+1963	Париж	Paris			http://www.dlg.speedfreaks.org/archive/www2/euroral/63euro.html
+1963	Глазго	Glasgow			http://www.dlg.speedfreaks.org/archive/www2/euroral/63euro.html
+1963	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/euroral/63euro.html
+1963	Франкфурт	Frankfurt			http://www.dlg.speedfreaks.org/archive/www2/euroral/63euro.html
+1963	Варшава	Warsaw			http://www.dlg.speedfreaks.org/archive/www2/euroral/63euro.html
+1963	Афины	Athens			http://www.dlg.speedfreaks.org/archive/www2/euroral/63euro.html
+1963	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/euroral/63euro.html
+1964	Минск	Minsk			http://www.dlg.speedfreaks.org/archive/www2/euroral/64euro.html (наблюдаются в топ-14)
+1964	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/euroral/64euro.html (наблюдаются в топ-14)
+1964	Париж	Paris			http://www.dlg.speedfreaks.org/archive/www2/euroral/64euro.html (наблюдаются в топ-14)
+1964	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/euroral/64euro.html (наблюдаются в топ-14)
+1965	Стокгольм	Stockholm			http://www.dlg.speedfreaks.org/archive/www2/euroral/65euro.html (наблюдаются в топ-14)
+1965	Франкфурт	Frankfurt			http://www.dlg.speedfreaks.org/archive/www2/euroral/65euro.html (наблюдаются в топ-14)
+1965	Лондон	London			http://www.dlg.speedfreaks.org/archive/www2/euroral/65euro.html (наблюдаются в топ-14)
+1965	Минск	Minsk			http://www.dlg.speedfreaks.org/archive/www2/euroral/65euro.html (наблюдаются в топ-14)
+1965	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/euroral/65euro.html (наблюдаются в топ-14)
+1966	Лондон	London		39	http://www.dlg.speedfreaks.org/archive/www2/euroral/66euro.html
+1966	Минск	Minsk		3	http://www.dlg.speedfreaks.org/archive/www2/euroral/66euro.html
+1966	Монте-Карло	Monte Carlo		28	http://www.dlg.speedfreaks.org/archive/www2/euroral/66euro.html
+1966	Реймс	Reims		31	http://www.dlg.speedfreaks.org/archive/www2/euroral/66euro.html
+1966	Бад-Гомбург	Bad Homburg		23	http://www.dlg.speedfreaks.org/archive/www2/euroral/66euro.html
+1966	Лиссабон	Lisbon		27	http://www.dlg.speedfreaks.org/archive/www2/euroral/66euro.html
+1966	Осло	Oslo		19	http://www.dlg.speedfreaks.org/archive/www2/euroral/66euro.html
+1966	Афины	Athens		8	http://www.dlg.speedfreaks.org/archive/www2/euroral/66euro.html
+1966	Варшава	Warsaw		15	http://www.dlg.speedfreaks.org/archive/www2/euroral/66euro.html
+1967	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/euroral/67euro.html (наблюдаются в топ-14)
+1967	Франкфурт	Frankfurt			http://www.dlg.speedfreaks.org/archive/www2/euroral/67euro.html (наблюдаются в топ-14)
+1967	Варшава	Warsaw			http://www.dlg.speedfreaks.org/archive/www2/euroral/67euro.html (наблюдаются в топ-14)
+1967	Дувр	Dover			http://www.dlg.speedfreaks.org/archive/www2/euroral/67euro.html (наблюдаются в топ-14)
+1967	Афины	Athens			http://www.dlg.speedfreaks.org/archive/www2/euroral/67euro.html (наблюдаются в топ-14)
+1967	Реймс	Reims			http://www.dlg.speedfreaks.org/archive/www2/euroral/67euro.html (наблюдаются в топ-14)
+1968	Дувр	Dover			http://www.dlg.speedfreaks.org/archive/www2/euroral/68euro.html
+1968	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/euroral/68euro.html
+1968	Варшава	Warsaw			http://www.dlg.speedfreaks.org/archive/www2/euroral/68euro.html
+1968	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/euroral/68euro.html
+1968	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/euroral/68euro.html
+1968	Афины	Athens			http://www.dlg.speedfreaks.org/archive/www2/euroral/68euro.html
+1968	Франкфурт	Frankfurt			http://www.dlg.speedfreaks.org/archive/www2/euroral/68euro.html
+1968	Реймс	Reims			http://www.dlg.speedfreaks.org/archive/www2/euroral/68euro.html
+1969	Варшава	Warsaw			http://www.dlg.speedfreaks.org/archive/www2/euroral/69euro.html (наблюдаются в топ-14)
+1969	Лондон	London			http://www.dlg.speedfreaks.org/archive/www2/euroral/69euro.html (наблюдаются в топ-14)
+1969	Реймс	Reims			http://www.dlg.speedfreaks.org/archive/www2/euroral/69euro.html (наблюдаются в топ-14)
+1969	Лиссабон	Lisbon			http://www.dlg.speedfreaks.org/archive/www2/euroral/69euro.html (наблюдаются в топ-14)
+1969	Монте-Карло	Monte Carlo			http://www.dlg.speedfreaks.org/archive/www2/euroral/69euro.html (наблюдаются в топ-14)
+1969	Франкфурт	Frankfurt			http://www.dlg.speedfreaks.org/archive/www2/euroral/69euro.html (наблюдаются в топ-14)
+1969	Осло	Oslo			http://www.dlg.speedfreaks.org/archive/www2/euroral/69euro.html (наблюдаются в топ-14)
+1970	Осло	Oslo			https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1971	Марракеш	Marrakesh			https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1971	Варшава	Warsaw			https://en.wikipedia.org/wiki/Monte_Carlo_Rally
+1972	Альмерия	Almería			https://en.wikipedia.org/wiki/Monte_Carlo_Rally

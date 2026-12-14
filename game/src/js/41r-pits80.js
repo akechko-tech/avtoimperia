@@ -13,7 +13,7 @@ const PITL={w:4.6,sA:-152,sIn:-120,sBox:-72,sOut0:36,sOut1:76,   // м от ли
   canFuel:15,canMaxFuel:35,canT:24,canMax:2,   // канистра (пока в машине едет механик): 15–35 % бака (сколько нужно до боксов), 24 с стоянки, не больше двух за гонку
   heavy:0.04};   // дорожные гонки: доля поломок своей машины, что на обочине не чинятся, — сход
 function pitLaneBuild(trk){const cfg=trk.cfg,n=trk.n,st=trk.step,W=trk.W;if(!cfg.pits||!trk.closed||n*st<600)return;
-  const sd=1,X=new Float32Array(n),k0=Math.round(PITL.sA/st),k1=Math.round(PITL.sOut1/st),sm=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+  const sd=typeof pitSd81==='function'?pitSd81(trk):1,X=new Float32Array(n),k0=Math.round(PITL.sA/st),k1=Math.round(PITL.sOut1/st),sm=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
   for(let k=k0;k<=k1;k++){const s=k*st,f=s<PITL.sIn?sm((s-PITL.sA)/(PITL.sIn-PITL.sA)):s>PITL.sOut0?1-sm((s-PITL.sOut0)/(PITL.sOut1-PITL.sOut0)):1;X[((k%n)+n)%n]=PITL.w*f;}
   trk.pit={sd,w:PITL.w,lat:W/2+PITL.w/2+0.1,k0,k1};trk.pitX=X;
   // полоса свободна: деревья, столбы, знаки и зрители с неё убраны (здание боксов и растяжка остаются)

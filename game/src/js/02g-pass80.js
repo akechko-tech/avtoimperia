@@ -7,7 +7,7 @@
      иначе её в этом году нет. Карточка называет настоящую дату. */
 const RACE_OFF80=new Set();
 function pass80(rc){return rc&&!rc.match&&!rc.dx&&typeof PASS80!=='undefined'?PASS80[rc.key]||null:null;}
-const PASS_KEEP80={indy:9,lemans:9,monaco:8,mille:8,mcrally:7,targa:6,daytona:5,sebring:5};
+const PASS_KEEP80={indy:9,lemans:9,monaco:8,mille:8,mcrally:7,targa:6,daytona:5,sebring:5,brooklands:4};   // 0.81 · трассы: «Бруклендс» — главный митинг BARC года в свой месяц (44zg-brooklands81.js)
 const RACE_SOLO80=new Set();   // единственная гонка своей страны в этом году — для игрока этой страны она главная
 function raceBig80(rc){const P=pass80(rc);return !!(rc.major||PASS_KEEP80[rc.id]||RACE_SOLO80.has(rc.key)||(P&&P.ch&&!/календаря AAA[^,]*не начисл/.test(P.ch)));}
 (function pass80Apply(){
