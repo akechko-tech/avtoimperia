@@ -80,7 +80,20 @@ const REAL_PLACE81=[
   {re:/Magny-Cours|Circuit de Nevers/i,y0:1991,y1:1999,id:'m81c_magny'},{re:/Hockenheim/i,y0:1970,y1:1999,id:'m81c_hockenheim'},
   {re:/Silverstone/i,y0:1948,y1:1999,id:'m81c_silverstone',other:[1948,1948]},{re:/Interlagos/i,y0:1973,y1:1980,id:'m81c_interlagos'},
   {re:/^N[üu]rburgring$/i,y0:1984,y1:1985,id:'m81c_nurb',lapMax:6},{re:/Sebring/i,y0:1952,y1:1960,id:'m81c_sebring'},
-  {re:/Charade/i,y0:1965,y1:1972,id:'m81c_charade'},{re:/Donington/i,y0:1938,y1:1938,id:'m81c_donington'}];
+  {re:/Charade/i,y0:1965,y1:1972,id:'m81c_charade'},{re:/Donington/i,y0:1938,y1:1938,id:'m81c_donington'},
+  /* Слово автора 14.12 («Мне нужны реальные исторические трассы»): листы «ochered 1b», «ochered 2/3 dorozhnye», «Ischeznuvshie trassy» — в игру.
+     Автодромы — по гоночной дороге OSM; дорожные кольца — по дорогам OSM и схемам Commons (Fable 12.12); исчезнувшие — по схемам и остаткам дорог.
+     Где круг года отличался формой при близкой длине — пометка «карта другого года» (other). */
+  {re:/Brands Hatch/i,y0:1960,y1:1999,id:'m81c_brands',other:[1960,1999]},{re:/Daytona International/i,y0:1960,y1:1999,id:'m81c_daytona',other:[1960,1984]},
+  {re:/Fuji/i,y0:1966,y1:1999,id:'m81c_fuji'},{re:/Ciudad de Buenos Aires|Autódromo Municipal|Autodromo Municipal/i,y0:1956,y1:1999,id:'m81c_baires',other:[1956,1999]},
+  {re:/Masaryk/i,y0:1930,y1:1937,id:'m81r_brno30'},{re:/Masaryk/i,y0:1949,y1:1949,id:'m81r_brno49'},
+  {re:/Rouen/i,y0:1952,y1:1956,id:'m81r_rouen52'},{re:/Rouen/i,y0:1957,y1:1972,id:'m81r_rouen57'},
+  {re:/^Pau$/i,y0:1930,y1:1930,id:'m81r_pau30'},{re:/Vram/i,y0:1933,y1:1933,id:'m81r_vram33'},{re:/Råbelöv|Rabelov/i,y0:1955,y1:1961,id:'m81r_rabelov'},
+  {re:/Bremgarten/i,y0:1934,y1:1954,id:'m81r_bremgarten'},{re:/Boavista/i,y0:1958,y1:1960,id:'m81r_boavista'},{re:/Ain-Diab/i,y0:1958,y1:1958,id:'m81r_aindiab'},
+  {re:/Fiera Campionaria/i,y0:1947,y1:1947,id:'m81r_fiera47',other:[1947,1947]},{re:/Livorno|Montenero/i,y0:1937,y1:1937,id:'m81r_livorno37'},
+  {re:/Monsanto/i,y0:1959,y1:1959,id:'m81r_monsanto'},{re:/Pedralbes/i,y0:1951,y1:1954,id:'m81r_pedralbes'},
+  {re:/Nivelles/i,y0:1972,y1:1981,id:'m81v_nivelles'},{re:/Riverside/i,y0:1960,y1:1988,id:'m81v_riverside',other:[1969,1988]},
+  {re:/Aintree/i,y0:1955,y1:1964,id:'m81v_aintree'},{re:/Bugatti Circuit/i,y0:1967,y1:1999,id:'m81v_bugatti'}];
 function realPlace81(rc){if(!rc)return null;const P=pass80(rc),v=P&&P.v||'';if(!v)return null;
   return REAL_PLACE81.find(r=>r.re.test(v)&&rc.y>=r.y0&&rc.y<=r.y1&&(!r.lapMax||!P.lap||P.lap<r.lapMax))||null;}
 {const f0=realIdOf;realIdOf=function(rc){const id=f0.apply(this,arguments);try{const R=realPlace81(rc);if(R)return R.id;}catch(e){errQuiet(e);}return id;};}
