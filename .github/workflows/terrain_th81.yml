@@ -1,6 +1,6 @@
 name: Рельеф театров
 # 0.81 · авиация (П-2, 4.14): сетки высот Copernicus DEM вокруг 70 мест боевых вылетов (tools/th81/places.json) —
-# media/terrain/th81_<id>.json в ветке media. Трассы («Рельеф», terrain.yml) не трогает.
+# media/th81/th81_<id>.json в ветке media (не в media/terrain: sync_media.py terrain переносит оттуда трассы). Трассы («Рельеф», terrain.yml) не трогает.
 on:
   push:
     branches: [media]
@@ -45,14 +45,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: th81-*
-          path: media/terrain
+          path: media/th81
           merge-multiple: true
       - name: Сохранить в ветку media
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          ls media/terrain/th81_* | wc -l
-          git add media/terrain
-          git commit -m "Рельеф театров: $(ls media/terrain/th81_*.json | wc -l) мест" || echo "без изменений"
+          ls media/th81/th81_* | wc -l
+          git add media/th81
+          git commit -m "Рельеф театров: $(ls media/th81/th81_*.json | wc -l) мест" || echo "без изменений"
           ok=0; for k in 1 2 3 4 5; do git pull --rebase -X theirs origin media && git push origin HEAD:media && ok=1 && break; git rebase --abort 2>/dev/null; sleep 10; done
           git log -1 --stat | tail -5

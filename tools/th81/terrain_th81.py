@@ -1,9 +1,9 @@
 """0.81 · авиация, П-2 4.14: настоящий рельеф театров боевых вылетов — задание CI «Рельеф театров» в ветке media.
 Для каждого места из tools/th81/places.json (папка — вне tools/media: пуш сюда не запускает «Медиа» и «Рельеф» трасс) (координаты операций — research/0.80/sky/ops/ops.jsonl, сверены по источникам):
 сетка высот Copernicus DEM GLO-30 (AWS Open Data) ±R км вокруг цели с шагом STEP м; x — на восток, z — на север (как в игре).
-Результат: media/terrain/th81_<id>.json — {id, ll0, R, step, n, h (base64 int16, метры, построчно с юга на север, в строке — с запада на восток),
+Результат: media/th81/th81_<id>.json — {id, ll0, R, step, n, h (base64 int16, метры, построчно с юга на север, в строке — с запада на восток),
 water (доля воды), min, max, src}. Вода (море) у Copernicus — высота 0: в игре h <= 0 — вода.
-sync_media.py terrain переносит файлы в docs/terrain/th81_<id>.js (window.REAL_TRACKS[...]), игра берёт их в 49j5-th81.js."""
+tools/gen_th81.py (в ветке игры) переносит их в docs/th81/th81_<id>.js (window.TH81_DEM), игра берёт их в 49j6-th81.js."""
 import json, os, sys, math, time, base64
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +27,7 @@ def one(P, out_dir):
     print('th81', P['id'], P.get('th'), 'n', n, 'tiles', nt, 'h', d['min'], '..', d['max'], 'water', d['water'], flush=True)
 
 def run():
-    out_dir = os.environ.get('TERRAIN_OUT') or os.path.join(ROOT, 'media', 'terrain'); os.makedirs(out_dir, exist_ok=True)
+    out_dir = os.environ.get('TERRAIN_OUT') or os.path.join(ROOT, 'media', 'th81'); os.makedirs(out_dir, exist_ok=True)
     places = json.load(open(os.path.join(HERE, 'places.json'), encoding='utf-8'))
     sh = os.environ.get('TERRAIN_SHARD', '0/1'); k_, n_ = [int(x) for x in sh.split('/')]
     for i, P in enumerate(places):
