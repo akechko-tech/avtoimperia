@@ -15,5 +15,10 @@ require('./harness.js')(`{
    const r=sagaReady(s,near);CK(!r||/В истории это было в 1931 году; у вас — 1929/.test(sagaPaceText(s,near)),'глава на два года раньше — с пометкой');
    const far={id:'t81c',y:1986,t:'Новый «Цзефан»',when:'vol:1986',sc:[{say:'Чанчунь, 1986.'}]};s.y=1959;CK(!sagaReady(s,far),'глава 1986 года в 1959-м не открывается');
    const ch=sagaChapter(s,{id:'t81d',y:1930,sc:[{say:'Без кадра.'}]},false);CK(ch.sc[0].img===PIONEERS.volvo.wiki,'глава без кадров — кадр героя');}
+  // 81.37: полоса заводской газеты о выполнении плана
+  {newGame('rao','cn','Первый автозавод','normal','');const s=G;s.y=1959;s.m=0;s.plan80=s.plan80||{};s.plan80.res=s.plan80.res||{};s.pending=[];
+   const f0=planDone80;planDone80=function(){return {f:1,val:1000,done:20000,n:18000,dn:20000,over:0};};try{planJudge80(s,1958);}finally{planDone80=f0;}
+   const P=s.pending.find(p=>p.plan81);CK(P&&P.paper&&P.kicker==='Догнать и перегнать Англию!','план 1958 года — полоса газеты с лозунгом года');
+   if(P){const h=paperHTML(P,s);CK(/Цичэ гунжэнь бао/.test(h)&&/#b3141c/.test(h)&&/машин сдано/.test(h),'«Цичэ гунжэнь бао»: красный заголовок и цифры плана');}}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
