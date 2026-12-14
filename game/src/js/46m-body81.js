@@ -70,7 +70,7 @@ function b81Shell(M,P){const hi=MLOD===1,hw=P.hw,ys=P.ys,ym=P.ym,yt=P.yt,nU=P.n|
   const sec=(z,s)=>{const H=hw(z),Y0=yb(z),Ym=ym(z),Yt=yt(z);if(s<=sL){const t=s/sL;return [H*(1-tuck*(1-t)*(1-t)),Y0+(Ym-Y0)*t];}
     const a=(s-sL)/(1-sL)*Math.PI/2,e=2/nU,x=H*Math.pow(Math.max(0,Math.cos(a)),e);return [x,Ym+(Yt-Ym)*Math.pow(Math.sin(a),e)+(P.peak?P.peak(z,H>1e-4?x/H:0):0)];};
   const secX=(z,y)=>{const H=hw(z),Y0=yb(z),Ym=ym(z),Yt=yt(z);if(y<=Ym){const t=Math.min(1,Math.max(0,(y-Y0)/((Ym-Y0)||1e-4)));return H*(1-tuck*(1-t)*(1-t));}
-    const q=Math.min(1,Math.max(0,(y-Ym)/((Yt-Ym)||1e-4)));return H*Math.pow(Math.max(0,1-Math.pow(q,nU/2)),2/nU);};
+    const q=Math.min(1,Math.max(0,(y-Ym)/((Yt-Ym)||1e-4)));return H*Math.pow(Math.max(0,1-Math.pow(q,nU)),1/nU);};
   // станции: равномерно, гуще у концов, по дугам арок и по краям проёма
   const Zs=[],N=hi?(B81.hd?64:(P.N||36)):12,z0=P.z0,z1=P.z1;for(let k=0;k<=N;k++)Zs.push(z0+(z1-z0)*k/N);
   (hi?[0.003,0.012,0.03,0.06,0.1,0.16]:[0.01,0.06]).forEach(d=>{Zs.push(z0+d*(P.endK0||1),z1-d*(P.endK1||1));});
