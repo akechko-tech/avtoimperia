@@ -59,7 +59,7 @@ function c30WheelLo(M,cx,r,z,tw,st,dc){const sd=cx>=0?1:-1,C=[cx,r,z],A=a=>sd*a;
   mLathe(M,C,'x',[[r*0.66,A(-tw*0.5)],[r,A(-tw*0.26)],[r,A(tw*0.26)],[r*0.66,A(tw*0.5)]],8,'#18181a','tyre',{ref:()=>C});
   mLathe(M,C,'x',[[r*0.66,A(tw*0.5)],[0.001,A(tw*0.56)]],8,dc,'paint',{ref:()=>[cx-sd,r,z]});MTAG.w=0;}
 
-B81_KINDS.closed30=X=>{const {M,S,K,hi,y,B,tube}=X,b=S.b||'b5',V=b81Var(S),vs=(i,a,c,d)=>V?V.span(i,a,c):d,vp=(i,A,d)=>V?V.pick(i,A):d,TT=V&&V.T.ok?V.T:{},col=S.color||'#2f3f5a',chrome='#d3d7dc',dk='#141518',PI=Math.PI,ss=b81ss;
+B81_KINDS.closed30=X=>{const {M,S,K,hi,y,B,tube}=X,b=S.b||'b5',V=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>V?V.span(i,a,c):d,vp=(i,A,d)=>V?V.pick(i,A):d,TT=V&&V.T.ok?V.T:{},col=S.color||'#2f3f5a',chrome='#d3d7dc',dk='#141518',PI=Math.PI,ss=b81ss;
   const limo=b==='b11',taxi=b==='b23',coupe=b==='b9',micro=b==='b31',aero=b==='b30'||!!S.aero,late=y>=1935||aero;
   const e=c30cl((y-(late?1935:1930))/4,0,1),lux=!!S.lux||limo||aero||(S.hp||0)>=4,hk=(micro||S.hp===undefined?0:([-0.08,-0.04,0,0.05,0.1,0.16][S.hp]||0))+vs(0,-0.07,0.09,0)*(micro?0.4:1);
   const door2=coupe||micro,six=!door2&&(limo||aero||b==='b5'||(taxi&&late)),sc=micro?0.72:1;
@@ -345,3 +345,5 @@ B81_KINDS.closed30=X=>{const {M,S,K,hi,y,B,tube}=X,b=S.b||'b5',V=b81Var(S),vs=(i
     M.eye=[sx,hip+0.8*kD-0.02,hz+0.1];M.eyeDown=1.35;}
   M.exh=[[0.24,0.25,(late?z0:z0-0.3)-0.05]];
   return {len:late?[z0-0.14,zG+(micro?0.18:0.14)]:[z0-(door2?0.46:0.54),zG+0.4],track:t};};
+
+B81_KINDS.closed30=b81Lite(B81_KINDS.closed30);

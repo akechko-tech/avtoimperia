@@ -51,13 +51,14 @@ B81_KINDS.cars40=function(X){const S=X.S,cls=c40Class(S),y=S.y,e=y<=1945?'A':y<=
   // год для облика берём 1939-й, а одежда водителя, колёса и легенда остаются по настоящему году
   if(y<=1945&&typeof B81_KINDS.closed30==='function'){const S2=Object.assign({},S,{y:1939}),X2=Object.assign({},X,{S:S2,y:1939});return B81_KINDS.closed30(X2);}
   // легенда: микролитражка и малый седан остаются малыми, как бы ни назвала их таблица
-  const D=c40V(cls,cls==='hard'&&e==='A'?'B':cls==='wagon'&&e==='A'?'B':cls==='small'&&e==='A'?'B':e,y),LV=b81Var(S);
+  const D=c40V(cls,cls==='hard'&&e==='A'?'B':cls==='wagon'&&e==='A'?'B':cls==='small'&&e==='A'?'B':e,y),LV=(S.nv?null:b81Var(S));
+  if(cls==='sed'&&S.b==='b30')Object.assign(D,{rear:'fast',qRear:0.9,zRt:D.zRt-0.2,zRb:D.z0+0.5,dk:D.dk-0.04}); // обтекаемый b30 — покатая корма (фастбэк), не обычный седан
   if(LV){const sp=(i,a,b)=>LV.span(i,a,b),k=D.W/0.92;D.wb+=sp(1,-0.09,0.11)*k;D.zF=D.wb/2;D.zR=-D.zF;D.z1+=sp(2,-0.08,0.1);D.z0-=sp(3,-0.08,0.1);D.r+=sp(4,-0.008,0.01);D.W+=sp(5,-0.025,0.03);D.t+=sp(6,-0.015,0.02);D.tw+=sp(7,-0.01,0.015);
     D.rf+=sp(8,-0.045,0.04);D.hd+=sp(9,-0.03,0.035);D.ns+=sp(10,-0.04,0.04);D.ym+=sp(11,-0.02,0.02);D.dk+=sp(12,-0.03,0.04);D.zWb+=sp(13,-0.06,0.07);D.zWt+=sp(13,-0.06,0.07)+sp(14,-0.05,0.05);D.zRt+=sp(15,-0.12,0.12);D.zRb+=sp(16,-0.08,0.1);}
   return c40Sed(X,D);};
 
 /* ---------- закрытые: седан, хардтоп, универсал, малый седан, микролитражка ---------- */
-function c40Sed(X,V){const {M,S,hi,K}=X,LV=b81Var(S),vs=(i,a,c,d)=>LV?LV.span(i,a,c):d,vp=(i,A,d)=>LV?LV.pick(i,A):d,T=(typeof legendTraits==='function'&&legendTraits(S.lg))||{},y=S.y,e=V.e,cls=V.cls,small=cls==='small'||cls==='micro',
+function c40Sed(X,V){const {M,S,hi,K}=X,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>LV?LV.span(i,a,c):d,vp=(i,A,d)=>LV?LV.pick(i,A):d,T=(typeof legendTraits==='function'&&legendTraits(S.lg))||{},y=S.y,e=V.e,cls=V.cls,small=cls==='small'||cls==='micro',
   col=S.color||'#4d6b86',chrome='#d6dadf',lightCol=c40lum(col)>0.72,two=T.t2==='0'?0:T.t2==='1'?1:LV?(e==='A'?(LV.r(20)<0.15?1:0):LV.r(20)<(e==='C'?0.6:0.3)?1:0):(e==='C'&&y>=1954&&!small)||(y>=1950&&cls==='hard')?1:0,
   tone2=lightCol?'#3b3f48':'#ecebe4',roofC=two?tone2:col,
   {z0,z1,wb,r,t,W,tw,zF,zR,dk,hd,ns,rf,ym,zWb,zWt,zRt,zRb}=V,hasFin=T.fi==='none'?0:T.fi==='large'?0.12:T.fi==='small'?0.05:LV&&e!=='A'&&!small?(e==='C'?vs(21,0.0,0.14,0):vs(21,0,0.05,0)):V.fin;
@@ -78,9 +79,9 @@ function c40Sed(X,V){const {M,S,hi,K}=X,LV=b81Var(S),vs=(i,a,c,d)=>LV?LV.span(i,
   const mid=(zRt+zWt)/2,yR=b81Mono([[zRb-0.02,rf-0.13],[zRt,rf-0.04],[mid,rf],[zWt,rf-0.03],[zWb+0.02,rf-0.15]]);
   const Hs=b81House(M,Sh,{s0:0.62,zRb,zRt,zWt,zWb,yR,tum:cls==='hard'?0.9:e==='C'?0.84:0.86,ru:2.6,uS:0.55,rc:e==='C'?0.12:0.18,bow:0.03,rear:V.rear,qRear:V.qRear,
     zB:V.zB,col,roof:roofC,frame:chrome,belt:chrome,beltM:'chrome',bpil:col,cpil:roofC,drip:chrome,lin:'#d8d0c0',glass:'#5e7078',frontPow:e==='C'?0.7:0.9,rearPow:V.rear==='fast'?1.3:1});
-  const bk=T.w==='wire'?'wire':T.w?'disc':LV&&e==='A'&&LV.r(22)<0.4?'wire':'disc',wwL=LV?(LV.r(23)<(e==='C'?0.6:0.35)||T.c==='high'):(e==='C'||y>=1948);
+  const bk=T.w==='wire'?'wire':T.w||!hi?'disc':LV&&e==='A'&&LV.r(22)<0.4?'wire':'disc',wwL=LV?(LV.r(23)<(e==='C'?0.6:0.35)||T.c==='high'):(e==='C'||y>=1948);
   [-1,1].forEach(sd=>{c40W(X,sd*t,r,zF,tw,true,bk,{ww:wwL?1:0,discC:col});c40W(X,sd*t,r,zR,tw,false,bk,{ww:wwL?1:0,discC:col});});
-  const nose=(x,y2)=>Sh.end(x,y2,true),tail=(x,y2)=>Sh.end(x,y2,false),gC=T.c==='low'?col:chrome,gM=T.c==='low'?'paint':'chrome',g=T.g||(LV?LV.pick(24,e==='A'?['fall','tall','split','fall']:e==='B'?['wide','mesh','oval','wide','split']:['mouth','wide','mesh','oval','mouth']):V.gr),gy=Sh.end(0,0.5,true)[0][1];
+  const nose=(x,y2)=>Sh.end(x,y2,true),tail=(x,y2)=>Sh.end(x,y2,false),gC=T.c==='low'?col:chrome,gM=T.c==='low'?'paint':'chrome',g=T.g||(LV&&hi?LV.pick(24,e==='A'?['fall','tall','split','fall']:e==='B'?['wide','mesh','oval','wide','split']:['mouth','wide','mesh','oval','mouth']):V.gr),gy=Sh.end(0,0.5,true)[0][1];
   /* — решётка — */
   const rb=(f,w,l,h,n)=>b81Rib(M,f,0,1,n||4,w,l,gC,gM,{h});
   if(g==='fall'||g==='tall'||g==='split'){const yb=0.42+vs(30,-0.04,0.05,0),yt2=ns+(e==='A'?0.0:-0.06)+vs(31,-0.05,0.03,0),hw=(e==='A'?0.31:0.27)+vs(32,-0.05,0.07,0);b81Patch(M,nose,-hw,hw,yb,yt2,hi?6:2,3,0.005,'#141516','matte');
@@ -148,7 +149,7 @@ function c40Sed(X,V){const {M,S,hi,K}=X,LV=b81Var(S),vs=(i,a,c,d)=>LV?LV.span(i,
   M.eye=[xd,seatY+0.83,zd+0.05];M.eyeDown=2;M.exh=[[-hw*0.45,0.3,z0+0.1]];return {len:[z0,z1],track:t*2};}
 
 /* ---------- спортивный родстер 1946–1959: низкий, длинный капот, крылья — гребни над колёсами, открытая кабина, низкое стекло ---------- */
-function c40Road(X,e){const {M,S,hi}=X,LV=b81Var(S),vs=(i,a,c,d)=>LV?LV.span(i,a,c):d,vp=(i,A,d)=>LV?LV.pick(i,A):d,T=(typeof legendTraits==='function'&&legendTraits(S.lg))||{},y=S.y,col=S.color||'#8e2a24',chrome='#d6dadf',wb=2.62+vs(1,-0.1,0.12,0),zF=wb/2,zR=-zF,r=0.31+vs(2,-0.01,0.012,0),t=0.68+vs(3,-0.02,0.025,0),z0=-2.12-vs(4,-0.06,0.1,0),z1=2.28+vs(5,-0.08,0.1,0),W=0.8;
+function c40Road(X,e){const {M,S,hi}=X,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>LV?LV.span(i,a,c):d,vp=(i,A,d)=>LV?LV.pick(i,A):d,T=(typeof legendTraits==='function'&&legendTraits(S.lg))||{},y=S.y,col=S.color||'#8e2a24',chrome='#d6dadf',wb=2.62+vs(1,-0.1,0.12,0),zF=wb/2,zR=-zF,r=0.31+vs(2,-0.01,0.012,0),t=0.68+vs(3,-0.02,0.025,0),z0=-2.12-vs(4,-0.06,0.1,0),z1=2.28+vs(5,-0.08,0.1,0),W=0.8;
   const wireR=S.wheel==='wire'||T.w==='wire'||(LV&&!T.w&&LV.r(25)<0.5);
   X.setWt(wireR?'wire':'disc');
   const yt=b81Mono([[z0,0.66],[z0+0.1,0.82],[z0+0.45,0.9],[-0.8,0.92],[0.2,0.94],[0.8,0.95],[1.6,0.88],[z1-0.15,0.8],[z1,0.58]]);
@@ -189,3 +190,5 @@ function c40Road(X,e){const {M,S,hi}=X,LV=b81Var(S),vs=(i,a,c,d)=>LV?LV.span(i,a
   b81Steer(M,0.27,0.84,0.12,0.18,0.6,1955);b81Column(M,{x:0.27,y:0.8,z:0.17,era:1955,fy,zp:0.34});
   X.drvF(0.27,0.46,-0.52,0.0,0.84);b81Legs(X,0.27,0.46,-0.52,0.45,0.34,'#4a4238');
   M.eye=[0.27,1.26,-0.5];M.eyeDown=2;M.exh=[[0.4,0.3,z0]];return {len:[z0,z1],track:t*2};}
+
+B81_KINDS.cars40=b81Lite(B81_KINDS.cars40);
