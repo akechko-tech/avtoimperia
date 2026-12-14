@@ -1,10 +1,10 @@
 name: Рельеф театров
-# 0.81 · авиация (П-2, 4.14): сетки высот Copernicus DEM вокруг 70 мест боевых вылетов (tools/media/th81/places.json) —
+# 0.81 · авиация (П-2, 4.14): сетки высот Copernicus DEM вокруг 70 мест боевых вылетов (tools/th81/places.json) —
 # media/terrain/th81_<id>.json в ветке media. Трассы («Рельеф», terrain.yml) не трогает.
 on:
   push:
     branches: [media]
-    paths: ['tools/media/th81/**', '.github/workflows/terrain_th81.yml']
+    paths: ['tools/th81/**', '.github/workflows/terrain_th81.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
           TERRAIN_OUT: ${{ runner.temp }}/th81
         run: |
           mkdir -p "$TERRAIN_OUT"
-          python3 -u tools/media/th81/terrain_th81.py 2>&1 | tee "$TERRAIN_OUT/_log_th81_${{ matrix.shard }}.txt"
+          python3 -u tools/th81/terrain_th81.py 2>&1 | tee "$TERRAIN_OUT/_log_th81_${{ matrix.shard }}.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: th81-${{ matrix.shard }}

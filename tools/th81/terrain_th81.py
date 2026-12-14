@@ -1,5 +1,5 @@
 """0.81 · авиация, П-2 4.14: настоящий рельеф театров боевых вылетов — задание CI «Рельеф театров» в ветке media.
-Для каждого места из tools/media/th81/places.json (координаты операций — research/0.80/sky/ops/ops.jsonl, сверены по источникам):
+Для каждого места из tools/th81/places.json (папка — вне tools/media: пуш сюда не запускает «Медиа» и «Рельеф» трасс) (координаты операций — research/0.80/sky/ops/ops.jsonl, сверены по источникам):
 сетка высот Copernicus DEM GLO-30 (AWS Open Data) ±R км вокруг цели с шагом STEP м; x — на восток, z — на север (как в игре).
 Результат: media/terrain/th81_<id>.json — {id, ll0, R, step, n, h (base64 int16, метры, построчно с юга на север, в строке — с запада на восток),
 water (доля воды), min, max, src}. Вода (море) у Copernicus — высота 0: в игре h <= 0 — вода.
@@ -7,9 +7,9 @@ sync_media.py terrain переносит файлы в docs/terrain/th81_<id>.js
 import json, os, sys, math, time, base64
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'media'))
 import terrain as T   # dem_sampler, Proj — общие с «Рельефом» трасс
-ROOT = os.path.dirname(os.path.dirname(HERE))
+ROOT = os.path.dirname(os.path.dirname(HERE))   # tools/th81 → корень
 R_KM = float(os.environ.get('TH81_R', '18')); STEP = float(os.environ.get('TH81_STEP', '300'))
 
 def one(P, out_dir):
