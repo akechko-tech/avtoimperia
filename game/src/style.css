@@ -1205,3 +1205,33 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 .r-pit.lane{color:#ffd66b;font-size:22px}
 @keyframes pitBlink{50%{opacity:.12}}
 #raceScreen.filming .r-pit{visibility:hidden}
+/* 0.81 (81.4, 81.16): подразделы сворачиваются везде; кредит — в кнопке; заголовки подразделов одного вида */
+.f81-h{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+h2.f81-h,h3.f81-h,.label.f81-h{display:flex;align-items:center;gap:8px}
+.f81-h>.f81-i{font-style:normal;color:var(--brass);font-size:15px;margin-left:auto;padding-left:6px;flex:none;font-family:var(--sans);letter-spacing:0}
+.f81.folded>:not(.f81-h){display:none!important}
+.f81.folded{padding-top:12px;padding-bottom:12px}
+.f81-t{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:var(--text)}
+.f81-all{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
+.f81-all .chip{padding:4px 8px;font-size:12px}
+.btn.cr81,.chip.cr81{border-style:solid;border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn);white-space:normal;max-width:100%}
+.btn.cr81-no,.chip.cr81-no{white-space:normal;max-width:100%}
+.cr81 .cr80-in{color:var(--warn);opacity:1}
+.cr81-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;padding:6px 10px;border:1px solid var(--line-soft);border-radius:6px;color:var(--muted)}
+.cr81-top .chip{padding:3px 8px;font-size:12px}
+.kit-row.kit81{display:block}
+.kit81 .kit-act{display:flex;justify-content:flex-end;margin-top:6px}
+.kit81 .kit-act .btn{max-width:100%;white-space:normal;text-align:right}
+details.more81{margin-top:2px}details.more81>summary{cursor:pointer;list-style:none}details.more81>summary::-webkit-details-marker{display:none}
+details.more81[open]>summary{display:none}
+/* 0.81 (81.1-У): карточка модели — «Компоненты» с растущими полосами, «Деньги» ниже */
+.crow81{padding:8px 0;border-bottom:1px solid var(--line-soft)}.crow81:last-of-type{border-bottom:0}
+.crow81-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.crow81-h>span{flex:1;min-width:0}.crow81-h .btn{flex:none}
+.crow81-b{display:flex;align-items:center;gap:8px;margin-top:4px}.crow81-b .num{flex:none;width:42px;text-align:right}
+.cbar81{flex:1;height:8px;background:var(--panel2);border-radius:4px;position:relative;overflow:hidden;border:1px solid var(--line-soft)}
+.cbar81 i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--muted)}
+.cbar81 i.good{background:var(--good)}.cbar81 i.warn{background:var(--warn)}.cbar81 i.bad{background:var(--bad)}
+@media (prefers-reduced-motion:no-preference){.cbar81 i{animation:grow81 .9s cubic-bezier(.2,.8,.3,1) both}}
+@keyframes grow81{from{width:0}}
+.crow81 p{margin-top:2px}

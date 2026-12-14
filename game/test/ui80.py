@@ -102,7 +102,9 @@ with sync_playwright() as p:
     for i in range(2):
         t0 = pg.evaluate("()=>G.y*12+G.m")
         pg.evaluate("()=>{const t0=G.y*12+G.m;for(let i=0;i<8&&G.y*12+G.m===t0&&!G.over;i++){let g=0;while(G.pending.length&&g++<40){const P=G.pending[0],K=(P.choices||[]).map(x=>x[1]);try{resolve(K[K.length-1]);}catch(e){}if(G.pending[0]===P)G.pending.shift();}try{closeSheet();}catch(e){}doStep();}}")
-        pg.wait_for_timeout(2500)
+        try: pg.wait_for_function("()=>{const t=G.y*12+G.m;return ringList().some(x=>x.t===t)&&!!SLOT_MEM['ring-'+t];}", timeout=20000)   # 0.81: ждать запись кольца, а не 2,5 с (в CI под нагрузкой дольше)
+        except Exception: pass
+        pg.wait_for_timeout(300)
     r = pg.evaluate("()=>({n:ringList().length,mem:ringList().filter(x=>SLOT_MEM['ring-'+x.t]).length,first:ringList()[0],now:G.y*12+G.m})")
     CK(r['n'] >= 2 and r['mem'] >= 2 and r['first']['t'] == r['now'], 'кольцо автосохранений: после двух ходов — два месяца, последний — текущий')
     pg.evaluate("()=>{try{closeSheet();}catch(e){}G.pending=[];openSlots('load');}"); pg.wait_for_timeout(300)
