@@ -32,6 +32,7 @@ env:
   T81_BRANCH: ${{ inputs.branch || github.ref_name }}
   T81_PARTS: '6'
   PW_VER: '1.63.0'
+  AVT_TSCALE_BROWSER: '2.5'   # без видеокарты полёты и гонки в 3D идут медленнее, чем в рабочей среде
 jobs:
   part:
     name: Часть ${{ matrix.part }}
@@ -44,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch || github.ref }}
+          ref: ${{ inputs.branch || github.sha }}
           fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
@@ -66,6 +67,7 @@ jobs:
       - name: Прогон части ${{ matrix.part }} из 6
         run: |
           mkdir -p game/test/out
+          git rev-parse HEAD > game/test/out/sha.txt
           python game/test/run_all.py --frozen --shard ${{ matrix.part }}/${T81_PARTS} --jobs ${{ inputs.jobs || '2' }} --json game/test/out/part.json ${{ inputs.only }} || echo "есть красные"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -74,6 +76,7 @@ jobs:
           path: |
             game/test/out/*.txt
             game/test/out/part.json
+            game/test/out/sha.txt
           retention-days: 7
           if-no-files-found: warn
   report:
@@ -84,7 +87,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch || github.ref }}
+          ref: ${{ inputs.branch || github.sha }}
           fetch-depth: 1
           sparse-checkout: game/test
       - uses: actions/download-artifact@v4
@@ -92,10 +95,8 @@ jobs:
           pattern: tests81-part-*
           path: parts
       - name: Свести части
-        env:
-          T81_SHA: ${{ github.sha }}
         run: |
-          T81_SHA=$(git rev-parse HEAD) python3 game/test/ci81.py merge parts
+          T81_SHA=$(cat parts/tests81-part-1/sha.txt 2>/dev/null || git rev-parse HEAD) python3 game/test/ci81.py merge parts
       - uses: actions/upload-artifact@v4
         if: always()
         with:

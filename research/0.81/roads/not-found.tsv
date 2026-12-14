@@ -1,0 +1,13 @@
+circuit	what is missing	where looked
+ALL	per-waypoint lat/lon (only circuit-level reference coordinates found; Vram start village and Mellaha it.wikipedia point are the only waypoints with coordinates)	Wikipedia (en/fr/it/de/nl/es), gdecarli.it, racingcircuits.info, goldenera.fi, Mapcarta, local-language pages
+ALL	machine-readable track maps (Wikipedia SVG/PNG maps could not be read as text)	Wikipedia/Commons
+Brno	junction-level detail; direction conflict (gdecarli says clockwise for 1930-37)	cs/en Wikipedia, gdecarli
+Pedralbes	confirmed sequence order of avenues; lower confidence	es/ca Wikipedia, gdecarli
+Pau	road numbers per leg; OSM image on fr.wikipedia unreadable; lap 15.835 vs 15.867 km	fr.wikipedia
+Lyon-Parilly	exact hairpin positions and direction	fr.wikipedia, gdecarli
+Valentino	lap order and direction	it.wikipedia, gdecarli
+Bois de la Cambre	second independent source	fr/nl Wikipedia
+Palermo Favorita	sequence of viali, direction, start; not usable	it.wikipedia, targaflorio.info (images only)
+Mellaha	lap shape, direction; circuit destroyed	it/en Wikipedia
+Zandvoort	coordinates of corners; closed track	nl/en Wikipedia
+Riverside, Nivelles, Tamagawa	closed purpose-built tracks, not on public roads; no lap coordinates (Tamagawa only Google Maps short links)	Wikipedia, na-motorsports, Japanese local pages

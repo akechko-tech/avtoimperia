@@ -161,7 +161,7 @@ function scnPlan(trk){trk.evx=[];trk.evc=[];const rc=trk.rc;if(!rc||typeof scnFo
           for(const sd of [1,-1]){const p=P[i],nn=trk.N[i];if([90,300,700].some(o=>realWet(trk,p[0]+nn[0]*sd*o,p[2]+nn[1]*sd*o)>0.5)){a=i;x.side=sd;break;}}if(a>=0)break;}}break;}
       case 'tunnel':{const t=(trk.tunnels||[]).slice().sort((p,q)=>dI(p.i0,i0)-dI(q.i0,i0))[0];if(t)a=wrap(t.i0);break;}
       case 'stand':if(!cl&&(e.p||0)<0.3){a=clamp(si+10,lo,hi);x.st0=1;}else a=wrap(fi-22);break;
-      case 'pits':a=trk.cfg.pits?wrap(n-18):wrap(fi-22);break;
+      case 'pits':a=trk.cfg.pits?wrap(Math.round(PITL.sBox/trk.step)):wrap(fi-22);break;
       case 'sbag':a=cl?wrap(fi-34):clamp(fi-34,lo,hi);break;
       case 'chron':{const st=chronStage(e.t);x.st=st;
         if(st==='bridgewreck'){const s=nearSeg(i0,[RSEG.bridge],n);if(s&&okR(wrap(s.i0-3))){a=wrap(s.i0-3);break;}x.st='wreck';}

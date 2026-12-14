@@ -1,0 +1,36 @@
+k	n	c	what was searched	note
+cars	1000	it	Isotta Fraschini, Iso Rivolta, Cisitalia, Bizzarrini	Isotta: no lifetime total found. Iso GT (~800) + Grifo (412 chassis) are model counts only; no whole-make total in sources seen.
+cars	1000	se	Koenigsegg, Scania-Vabis cars, Swedish microbrands	Koenigsegg registry count ~244 (eggregistry.com, 2023) is below 1000; no other Swedish make with sourced total found.
+cars	1000	jp	Mitsuoka, Mazda Cosmo-type small makes	Mitsuoka site gives history only (Viewt over 1,000 per year, no lifetime total). Nothing sourced.
+cars	10000	de	Gutbrod, Horch, Wanderer, Heinkel Kabine, Messerschmitt	Gutbrod en.wikipedia mentions 7,726 cars (not confirmed as lifetime, <10k anyway). No lifetime totals for the others found.
+cars	10000	fr	Delahaye, Hispano-Suiza, Salmson, Delage	Hispano-Suiza: more than 12,000 cars 1904-1946 (hispanosuizacars.com; motor.elpais.com) but Spanish company with French branch, split Spain/France unknown, Spain is not a game country. Delahaye: ~1,800 cars recorded by owners club (france3-regions.franceinfo.fr), unclear if built or surviving.
+cars	10000	it	Isotta Fraschini, OM, Itala, Bianchi	No sourced lifetime total found. Alfa Romeo 1910-1955 ~35,000 cars (media.stellantis.com) is a period figure for a make that later passed 1M, so not usable.
+cars	10000	se	Swedish makes	None found.
+cars	10000	jp	Prince, Hino Contessa, Mazda small series	Prince: 1964 output 85,104 vehicles (the-shashi.com, incl. trucks) - lifetime total not found.
+cars	10000	us	(second make besides Crosley)	Stutz: 'less than 36,000' (indyencyclopedia.org) - upper bound only, not used. Pierce-Arrow: 28,699 cars 1928-1932 only (Wikipedia), not lifetime.
+cars	100000	uk	Armstrong Siddeley, Jowett, Lagonda, Healey	No lifetime totals found.
+cars	100000	fr	Panhard, Salmson, Hotchkiss	Panhard 24 BT/CT 28,651 (model). No lifetime total found.
+cars	100000	it	Autobianchi, Innocenti, Lamborghini, Maserati	No lifetime totals found. Autobianchi 1958: 11,000 Bianchinas in one year only.
+cars	100000	se	Swedish makes	No Swedish make besides Saab and Volvo reached 100,000.
+cars	100000	jp	Prince, Hino, Mazda before 1960s	No lifetime totals found.
+cars	100000	de	(better exact total than Goggomobil)	Borgward group (Borgward, Goliath, Lloyd): over 500,000 by 1957 (intermarque.org) and 'over a million 1920s-1961' (same page, loose). Exact lifetime total not found.
+cars	1000000	us	DeSoto, Packard, Hudson, Studebaker, Nash	Hudson has an annual production table on en.wikipedia (can be summed), Packard 1949: 116,000 - no ready lifetime total seen. Lead for the next pass.
+cars	1000000	uk	Austin, Morris, Triumph, Rover, Hillman	No sourced lifetime total found.
+cars	1000000	it	Lancia, Alfa Romeo, Autobianchi	No sourced lifetime total found.
+cars	1000000	jp	Mazda, Mitsubishi, Isuzu, Daihatsu, Subaru	No sourced lifetime total found.
+cars	10000000	fr	Renault, Peugeot, Citroen	Searched milestone '10 millionth'; no usable press release or Wikipedia statement found.
+cars	10000000	it	Fiat	Searched '10 millionth Fiat'; only plant-level figures found (Poland 10M, 2012).
+cars	10000000	se	Volvo	Volvo 1,000,000th car in 1964 (volvocars.com press), 25.85M total by end 2025 (volvoclub.org.uk), but the year of the 10 millionth was not found. volvocars.com blocked for fetch in this environment.
+cars	all	ru	Moskvitch, ZIL, Chaika, Volga, Lada	Not searched for lack of time/context budget.
+cars	all	cz	Tatra, Praga, Aero, Wikov, Skoda	Tatra en.wikipedia has only model figures; Praga site has no total. Others not searched.
+cars	all	kr	Daewoo, Asia Motors, Ssangyong, Kia	Not searched.
+cars	all	cn	Hongqi, Shanghai, Dongfeng	Not searched.
+cars	all	in	Hindustan, Premier, Standard Motors, Maruti	Not searched.
+motos	1000	us	Indian, Excelsior-Henderson, Crocker	Not found.
+motos	1000	de	Horex, Windhoff, Imme, Muench	Horex Regina ~83,000 (horex.com) is one model; Horex lifetime total not found.
+motos	1000	fr	Terrot, Monet-Goyon, Gnome-Rhone	Not found.
+motos	1000	it	Laverda, Gilera, Moto Guzzi, Bimota	Only model figures: Moto Guzzi Airone 29,926, Gilera Saturno ~6,000, Laverda 75/100 ~38,000. No lifetime totals.
+motos	1000	se	Husaberg, Monark, Crescent, Husqvarna	Husqvarna: >360,000 sold since 2013 only (husqvarna-motorcycles.com); lifetime total not found.
+motos	1000	jp	Rikuo, Meguro, Tohatsu	Not found.
+motos	100000	all	all countries	No lifetime motorcycle totals in the 100k-1M range found (Velocette: only 868 KTT; Moto Guzzi 1971 peak year 46,487).
+motos	1000000	all	NSU, Zundapp, BSA, Triumph, Harley-Davidson, Honda	NSU Quickly: over 1,000,000 mopeds 1953-1966 (en.wikipedia NSU) is one model; no lifetime marque totals found.

@@ -1,0 +1,40 @@
+map	wikidata	lm_n0	year_built	year_site	what	src	conf	note
+evanston	Q5610547	Grosse Point Lighthouse	1873		маяк построен 1873, огонь зажжён 1 марта 1874	https://www.grossepointlighthouse.net/history.html	high	башня облицована бетоном в 1914
+evanston	Q4553007	Dearborn Observatory	1889		здание обсерватории 1889 (в Северо-Западном ун-те); в 1939 перенесено на 100 ярдов южнее	https://maps.northwestern.edu/txt/facility/131	high	к 1895 уже стояло, но чуть севернее
+evanston	Q5383301	Church of the Atonement	1890		первая церковь (Cobb) освящена в июне 1890; расширена 1910 и 1919, нынешний вид — 1919–20	https://knowhere-app.com/en/cities/chicago/church-of-the-atonement	high	к 1895 стоит в первоначальном (меньшем) виде
+evanston	Q35173657	Emanuel Congregation	1954		нынешняя синагога на 5959 N Sheridan закончена 1954, освящена 1955	https://www.emanuelcong.org/copy-of-history	high	моложе гонки 1895
+evanston	Q55725965	Bethany Evangelical Lutheran Church	1914		часовня 1908, нынешняя церковь закончена к февралю 1914	http://www.edgewaterhistory.org/ehs/local/bethany-lutheran-church-history-congregation	high	моложе гонки 1895
+corniche	Q27342514	Église Notre Dame du Cap Fleuri	1910	1908	церковь в Кап-д'Ай строилась 1908–1910	https://fr.wikipedia.org/wiki/%C3%89glise_Notre-Dame-du-Cap-Fleuri	high	к гонке 1911 стоит
+spb_valdai	Q115775000	Часовня Иакова Боровичского	1826		часовня построена в 1826	https://ru.wikipedia.org/wiki/Часовня_Иакова_Боровичского	high	
+iom	Q7290199	Ramsey Tram Station	1899		станция Ramsey Манкс-электрик открыта 1899; перестроена 1964	https://en.wikipedia.org/wiki/Ramsey_railway_station_(Manx_Electric_Railway)	high	нынешнее здание после перестройки 1964 — моложе гонок 1905–1922
+aix	Q29653026	Chapelle du Carmel	1832		часовня Кармеля в Шамбери, постройка 1832 (по карточке)	https://fr.wikipedia.org/wiki/Carmel_de_Chamb%C3%A9ry	medium	в карточке также c.XVII; уточнить
+monaco	Q584191	Chapelle Sainte-Dévote	1871		нынешняя церковь Сент-Девот закончена 1871	https://fr.wikipedia.org/wiki/%C3%89glise_Sainte-D%C3%A9vote_de_Monaco	high	первая часовня намного старше
+iom	Q24455020	Our Lady Star of Sea and Saint Maughold	1910	1893	нынешняя церковь (Дж. Г. Скотт) начата 1909, закончена 1910; первая часовня 1893	https://en.wikipedia.org/wiki/Our_Lady,_Star_of_the_Sea_%26_St_Maughold_Church	high	моложе гонки 1905
+brighton	Q4967647	Brighton Friends Meeting House	1805		построен 1805	https://en.wikipedia.org/wiki/Brighton_Friends_Meeting_House	high	
+brighton	Q7595471	St Stephen's	1852		освящена 1852	https://en.wikipedia.org/wiki/St_Stephen%27s_Church,_Brighton	high	
+brighton	Q95488401	Brighton National Spiritualist Church	1965		нынешнее здание 1964–1965	https://en.wikipedia.org/wiki/Brighton_and_Hove_National_Spiritualist_Church	high	моложе гонки 1896
+phoenix	Q3308144	Wellington Monument	1861		открыт 1861 (обелиск в Феникс-парке)	https://en.wikipedia.org/wiki/Wellington_Monument,_Dublin	high	
+lyon		gare de Givors-Ville	1830		станция действует с 1830; нынешнее здание вокзала позднее	https://fr.wikipedia.org/wiki/Gare_de_Givors-Ville	medium	год — открытие линии, не здания
+monaco	Q3585981	Église du Sacré Coeur	1929		церковь иезуитов построена 1926–1929	https://fr.wikipedia.org/wiki/%C3%89glise_du_Sacr%C3%A9-C%C5%93ur_de_Monaco	high	год закончен = год гонки 1929
+monaco	Q19600700	Chapelle de la Miséricorde	1639		строительство начато 1639	https://fr.wikipedia.org/wiki/Chapelle_de_la_Mis%C3%A9ricorde_de_Monaco	high	
+avignon	Q3462893	Temple Saint-Martial	1346		строится с 1346	https://fr.wikipedia.org/wiki/Temple_Saint-Martial_d%27Avignon	high	
+avignon	Q1366211	Synagogue	1846		здание 1846–1849 (начало 1846)	https://fr.wikipedia.org/wiki/Synagogue_d%27Avignon	high	начало строительства; окончание не проверено
+turbie	Q15953852	Église Saint-Michel	1777		построена 1777	https://fr.wikipedia.org/wiki/%C3%89glise_Saint-Michel_de_La_Turbie	high	
+spb_valdai	Q115969776	Церковь Петра и Павла	1858		построен 1858	https://ru.wikipedia.org/wiki/Храм_Петра_и_Павла_(Валдай)	high	
+potsdam	Q1450578	Französische Kirche	1739	1737	построена 1737–1739	https://de.wikipedia.org/wiki/Franz%C3%B6sische_Kirche_(Potsdam)	high	
+potsdam	Q1742780	Kirche am Stölpchensee	1859		Штюлер, 1858–1859	https://de.wikipedia.org/wiki/Kirche_am_St%C3%B6lpchensee	high	
+kesselberg		St. Michael Kochel	1672		строительство 1670–1672	https://de.wikipedia.org/wiki/St._Michael_(Kochel_am_See)	high	
+tsarskoe	Q3098251	Императорский павильон (станция)	1896	1895	первый деревянный Царский павильон 1895–1896	https://ru.wikipedia.org/wiki/Императорский_павильон_(станция)	medium	позднее перестраивался; проверить
+avignon	Q15952870	Musée Lapidaire	1933		музей открыт 1933 в бывшей иезуитской часовне XVII в.	https://fr.wikipedia.org/wiki/Mus%C3%A9e_lapidaire_d%27Avignon	medium	здание старше музея
+brighton	Q7592597	St Bartholomew's Church	1874		проект 1873, церковь строилась в 1870-х (самая высокая приходская в Британии)	https://en.wikipedia.org/wiki/List_of_places_of_worship_in_Brighton_and_Hove	medium	год освящения в выдержке не указан
+brighton	Q7595117	The Parish Church of Saint Paul	1849		открыта в 1849	https://en.wikipedia.org/wiki/List_of_places_of_worship_in_Brighton_and_Hove	high	
+brighton	Q105082652	St Luke's Prestonville	1875		построена Дж. Хиллом в 1875	https://en.wikipedia.org/wiki/List_of_places_of_worship_in_Brighton_and_Hove	high	
+brighton	Q4967738	Brighton Unitarian Church	1820		построена 1820	https://en.wikipedia.org/wiki/List_of_places_of_worship_in_Brighton_and_Hove	high	
+brighton	Q105082742	Church of the Ascension	1958		церковь в Вестдине открыта 1958	https://en.wikipedia.org/wiki/List_of_places_of_worship_in_Brighton_and_Hove	high	моложе гонки 1896
+brighton	Q5601854	Greek Orthodox Church of the Holy Trinity	1840		здание открыто 1840 как англ. церковь Св. Иоанна; грекам с 1994	https://en.wikipedia.org/wiki/List_of_places_of_worship_in_Brighton_and_Hove	high	
+brighton	Q7594566	St Mary Magdalene's	1864		открыта частично 1861, закончена 1862, формально открыта 1864	https://en.wikipedia.org/wiki/List_of_places_of_worship_in_Brighton_and_Hove	high	
+brighton	Q7595278	St Peter's Church, Preston Park	1250		средневековая (XIII в.), восстановлена после пожара 1906	https://en.wikipedia.org/wiki/St_Peter%27s_Church,_Preston_Village	medium	
+sf1915	Q966263	Palace of Fine Arts	1974	1915	нынешний дворец перестроен в постоянных материалах 1964–1974; оригинал 1913–15 (временный, из штукатурки)	https://parks.ca.gov/pages/1067/files/CHL_San%20Francisco_Palace%20of%20Fine%20Arts.pdf	high	в год гонки 1915 стоял оригинал (был построен к выставке)
+hudson	Q7686723	Tarrytown Light	1883		маяк «Таррита́ун» (Kingsland Point) зажжён 1 окт. 1883	https://archives.uslhs.org/places/tarrytown	high	
+hudson	Q2896117	Old Dutch Church	1685		старая голландская церковь Слипи-Холлоу, 1685	https://reformedchurchtarrytowns.org/old-dutch-church	high	
+evanston	Q60029833	Saint Nicholas Roman Catholic Church	1906	1887	нынешнее здание 1904–1906 (по заданию); первая церковь 1887, сгорела в 1898 (из задания, не проверено)	задание заказчика	medium	моложе гонки 1895; источник не проверен
