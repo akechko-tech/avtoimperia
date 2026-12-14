@@ -29,7 +29,7 @@ const SER81={
   x59677:[{y0:1921,y1:1926,k:'prod',d:'JCC: до 1,5 л — доведённые серийные лёгкие машины'}],
   tamagawa:[{y0:1936,y1:1938,k:'prod',d:'классы по кубкам: серийные машины в гоночной доводке рядом с гоночными Bugatti и заводскими «Ота» и «Датсун»'}]};
 function ser81(rc){if(!rc||rc.match||rc.dx)return null;const L=SER81[rc.id];return L?L.find(p=>rc.y>=p.y0&&rc.y<=p.y1)||null:null;}
-function ser81Name(rc){return rc.id==='indy'?'«Инди»':rc.id==='tamagawa'?'Тамагава':/^jcc|x59677/.test(rc.id)?'JCC 200 миль':'чемпионат AAA';}
+function ser81RuleName(rc){return rc.id==='indy'?'«Инди»':rc.id==='tamagawa'?'Тамагава':/^jcc|x59677/.test(rc.id)?'JCC 200 миль':'чемпионат AAA';}
 function ser81Closed(md){try{const p=parts(md);return !!(p.b&&p.b.closed);}catch(e){return false;}}
 // формульная машина Гран-при, которая подходит под правила серии этого года
 function ser81Car(s,rc){const P=ser81(rc);if(!P||P.k!=='formula'||!s)return null;const F=formulaAt(rc.y),c=formulaCar(s,rc.y);return F&&c&&(P.gp||[]).includes(F.id)&&(s.rdept||0)>=1?c:null;}
@@ -37,18 +37,18 @@ function ser81Car(s,rc){const P=ser81(rc);if(!P||P.k!=='formula'||!s)return null
 {const f0=formulaOk;formulaOk=function(s,rc,md){const P=ser81(rc);if(P&&P.k==='formula')return !!(ser81Car(s,rc)&&md&&!isMoto(md)&&!isTruck(md));return f0.apply(this,arguments);};}
 {const f0=formulaNeed;formulaNeed=function(s,rc){const P=ser81(rc);if(P&&P.k==='formula')return !!(s&&!ser81Car(s,rc));return f0.apply(this,arguments);};}
 {const f0=formulaNeedTxt;formulaNeedTxt=function(s,rc){const P=ser81(rc);if(P&&P.k==='formula'){const F=formulaAt(rc.y);
-    return `${rc.name} ${rc.y} года — только гоночные одноместные машины по правилам ${ser81Name(rc)}: ${P.d}. ${P.gp&&P.gp.length?`Подходит формульная машина Гран-при по формуле ${P.gp.map(id=>(FORMULAS.find(f=>f.id===id)||{}).n||id).join(', ')}${F&&!P.gp.includes(F.id)?` — нынешняя формула (${F.n}) не подходит`:''}.`:'Формульные машины Гран-при под эти правила не подходят.'}`;}
+    return `${rc.name} ${rc.y} года — только гоночные одноместные машины по правилам ${ser81RuleName(rc)}: ${P.d}. ${P.gp&&P.gp.length?`Подходит формульная машина Гран-при по формуле ${P.gp.map(id=>(FORMULAS.find(f=>f.id===id)||{}).n||id).join(', ')}${F&&!P.gp.includes(F.id)?` — нынешняя формула (${F.n}) не подходит`:''}.`:'Формульные машины Гран-при под эти правила не подходят.'}`;}
   return f0.apply(this,arguments);};}
 // подготовка: «гоночная» эпоха — только заводская гоночная подготовка открытой машины
 {const f0=prepAllowed;prepAllowed=function(p,s,rc,md){const P=ser81(rc);if(P&&P.k==='racer'&&md&&!isMoto(md))return p===2&&!ser81Closed(md)&&(s.rdept||0)>=1&&!isTruck(md);return f0.apply(this,arguments);};}
 {const f0=raceCarsFor;raceCarsFor=function(s,rc){const L=f0.apply(this,arguments);try{const P=ser81(rc);if(P&&P.k==='racer'&&s&&s.mode!=='racer')return (s.rdept||0)>=1?L.filter(m=>isMoto(m)||(!ser81Closed(m)&&!isTruck(m))):L.filter(m=>isMoto(m));}catch(e){errQuiet(e);}return L;};}
 // строка допуска на карточке гонки
 {const f0=admitHTML80;admitHTML80=function(s,rc){const P=ser81(rc);if(!P||!s||s.mode==='racer')return f0.apply(this,arguments);
-  try{if(P.k==='prod')return `<p class="small good" style="margin-top:6px">Правила ${esc(ser81Name(rc))} ${rc.y} года: ${esc(P.d)}.</p>`;
+  try{if(P.k==='prod')return `<p class="small good" style="margin-top:6px">Правила ${esc(ser81RuleName(rc))} ${rc.y} года: ${esc(P.d)}.</p>`;
     if(P.k==='racer'){const ok=(s.rdept||0)>=1&&s.models.some(m=>m.status==='prod'&&!isMoto(m)&&!isTruck(m)&&!ser81Closed(m));
-      return `<p class="small ${ok?'good':'warn'}" style="margin-top:6px">${ok?'✓ ':''}Правила ${esc(ser81Name(rc))} ${rc.y} года: ${esc(P.d)} — только гоночная подготовка открытой машины${ok?'':' (нужен гоночный отдел и открытая модель)'}.</p>`;}
+      return `<p class="small ${ok?'good':'warn'}" style="margin-top:6px">${ok?'✓ ':''}Правила ${esc(ser81RuleName(rc))} ${rc.y} года: ${esc(P.d)} — только гоночная подготовка открытой машины${ok?'':' (нужен гоночный отдел и открытая модель)'}.</p>`;}
     const c=ser81Car(s,rc),F=formulaAt(rc.y);
-    return `<p class="small ${c?'good':'warn'}" style="margin-top:6px">${c?`✓ допуск: ваша ${esc(formulaName(s,F))} — по правилам ${esc(ser81Name(rc))}: ${esc(P.d)}`:esc(formulaNeedTxt(s,rc))}</p>`;}catch(e){errQuiet(e);return f0.apply(this,arguments);}};}
+    return `<p class="small ${c?'good':'warn'}" style="margin-top:6px">${c?`✓ допуск: ваша ${esc(formulaName(s,F))} — по правилам ${esc(ser81RuleName(rc))}: ${esc(P.d)}`:esc(formulaNeedTxt(s,rc))}</p>`;}catch(e){errQuiet(e);return f0.apply(this,arguments);}};}
 /* 81.Т13: поле «Индианаполис 500» — настоящие пилоты своего года, а не звёзды «Формулы-1». Было: пилоты брались по марке
    команды (McLaren, Penske, Eagle) из общего списка — в 1974 году на «Инди» ехали Лауда, Фиттипальди, Масс. Стало: пилоты
    соперников — первые 15 на финише этого года (INDY81_DATA, Википедия), сильнейшей команде — победитель года и т. д.; мастерство —
