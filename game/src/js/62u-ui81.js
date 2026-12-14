@@ -73,3 +73,5 @@ function more81(root){if(!root||typeof root.querySelectorAll!=='function')return
   const pr=p.previousElementSibling;if(pr&&pr.tagName==='DETAILS'&&pr.classList.contains('more81')){pr.appendChild(p);return;}
   const d=document.createElement('details');d.className='more81';d.innerHTML='<summary class="small muted">подробнее ▸</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);});}catch(e){errQuiet(e);}}
 {const r0=render;render=function(){const x=r0.apply(this,arguments);try{more81(document.getElementById('view'));}catch(e){errQuiet(e);}return x;};}
+// 81.13: ручная цена в стране — стратегия «Своя», «Держать долю» выключается
+{const a0=ACT.pmk;ACT.pmk=d=>{try{if(G){G.cgoal81=G.cgoal81||{};G.cgoal81[d.c]='own';if(G.hold80)delete G.hold80[d.c];}}catch(e){errQuiet(e);}return a0(d);};}

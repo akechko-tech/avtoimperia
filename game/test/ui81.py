@@ -98,6 +98,13 @@ with sync_playwright() as p:
     CK(len(R) >= 1 and all('против «' in x and '%' in x and 'проекту: оценка покупателя' in x and ('Лицензия' in x or 'Скопировать' in x) for x in R), '81.15: у чужого узла — цифры против выбранного, разница в %%, что даст проекту, кнопки с условиями: «%s»' % (R[0][:150] if R else ''))
     pg.screenshot(path=out + 'designer_rival_parts.png')
     pg.evaluate("()=>{try{closeSheet();}catch(e){}draftKeep=null;}")
+    # ---------- 81.13: «Рынок» → «Цена» — без процента в кнопках, порог по закону страны, строка «Сейчас» ----------
+    CK(load(pg, 'ford-1957-06'), 'сохранение ford-1957-06 — цена на рынке')
+    r = pg.evaluate("""()=>{const s=G,cs=Object.keys(COUNTRIES);const ab=cs.find(c=>c!==s.country&&dealerCount(s,c)>0&&!tradeBan(s,c));const hh=cPriceHTML80(s,s.country),hp=ab?cPriceHTML80(s,ab):'';
+      return {ab,btn:/Держать долю/.test(hh)&&!/Держать 59|59 %/.test(hh+hp),now:/Сейчас:/.test(hh)&&/реклама/.test(hh)&&/скидка дилерам/.test(hh),us:/Порог здесь — 60 %/.test(hh),
+        law:[hold81('us',1950)&&hold81('us',1950)[2],hold81('uk',1950)&&+hold81('uk',1950)[2].toFixed(3),hold81('uk',1975)&&hold81('uk',1975)[2],hold81('de',1960),hold81('de',1975)&&+hold81('de',1975)[2].toFixed(3),hold81('jp',1980)&&hold81('jp',1980)[2],hold81('se',1929)],more:/details class="more81"/.test(hh)};}""")
+    CK(r['btn'] and r['now'] and r['more'], '81.13: кнопки «Взять долю · Держать долю · Максимум прибыли», строка «Сейчас: … реклама … скидка дилерам», пояснение — в «подробнее ▸»')
+    CK(r['us'] and r['law'] == [0.6, 0.333, 0.25, None, 0.333, 0.5, None], 'порог по закону: США 1950 — 60 %%, Британия 1950 — треть, 1975 — четверть, ФРГ 1960 — нет, 1975 — треть, Япония 1980 — половина, Швеция 1929 — нет: %s' % r['law'])
     CK(pg.evaluate("()=>ERRLOG.list.length") == 0 and not errs, 'журнал ошибок пуст, ошибок страницы нет %s' % (errs[:2] if errs else pg.evaluate("()=>ERRLOG.list.slice(0,2).map(e=>e.msg||JSON.stringify(e).slice(0,160))")))
     ctx.close(); b.close()
 print('OK: %d из %d' % (ok, ok + bad) if not bad else 'FAILED %d (прошло %d)' % (bad, ok))
