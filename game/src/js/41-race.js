@@ -471,8 +471,11 @@ function tyrePhase(w){return w<0.5?0:w<0.8?1:2;}
 // Как покрытие под колёсами ест протектор (относительно своей дороги трассы): булыжник, щебень и камни — быстрее, трава и грязь — мягче
 const TYRE_SURF={asphalt:0.85,concrete:0.9,brick:1,pave:1.3,board:0.8,macadam:1.1,dirt:0.9,mount:1.15,mud:0.7,sand:0.85,beach:0.8,salt:0.8,snow:0.6,
   verge:1.2,grass:0.6,field:0.7,forest:1.1,rock:1.9,dune:0.7,puddle:0.7,mudhole:0.7,water:0.5};
+// 0.81 (81.38 п. 3): в боксы — когда не хватит до следующего круга (следующей возможности заехать), а не до финиша: при баке меньше
+// остатка гонки соперник заезжал на каждом круге — заправлялся до полного, и «до финиша не хватает» оставалось правдой.
+function pitNext81(T,rem){const L=T&&T.len>0&&T.cfg&&T.cfg.laps>1?T.len*1.15:rem;return Math.min(rem,L);}
 function fuelNeed(c,T){return c.fuelRate?Math.max(0,T.raceLen-c.prog)*c.fuelRate*0.85:0;}
-function pitAtLine(c,T){const cfg=T.cfg,rem=Math.max(0,T.raceLen-c.prog),must=!!(c.punct||c.tyre>60||c.dmg>40||c.limp||(c.fuelRate&&c.fuel<rem*c.fuelRate*1.06+5)),slow=c.vx<Math.min(15,Math.max(2.5,(c.vtop||30)*0.5));
+function pitAtLine(c,T){const cfg=T.cfg,rem=Math.max(0,T.raceLen-c.prog),must=!!(c.punct||c.tyre>60||c.dmg>40||c.limp||(c.fuelRate&&c.fuel<pitNext81(T,rem)*c.fuelRate*1.06+5)),slow=c.vx<Math.min(15,Math.max(2.5,(c.vtop||30)*0.5));
   return !!(((c.player?c.pitCall:c.wantPit)||(slow&&must))&&c.lap>0&&c.lap<cfg.laps);}
 function svcNeed(c){return {tyre:c.punct||c.tyre>20,fuel:!!c.fuelRate&&c.fuel<92,dmg:c.dmg>15||!!c.limp};}
 function svcPlan(c){const T=R.trk,need=svcNeed(c),what=[];let t=2.5;if(T.pit)return pitRoadPlan(c);/* 0.80: на кольце с боксами шины и бензин — только в пит-лейне */
@@ -607,7 +610,7 @@ function carStep(c,trk,dt){
   if(!c.punct)c.flat=false;
   // на ободе не едется (вязкая дорога, подъём) — соперник всё-таки меняет колесо
   if(c.flat&&!c.player){c.flatSlow=c.vx<2&&!(c.stopT>0)?(c.flatSlow||0)+dt:0;if(c.flatSlow>8){c.flat=false;c.flatSlow=0;}}
-  if(c.fuelRate)c.fuel=Math.max(0,c.fuel-dist*c.fuelRate*(0.35+0.65*c.thr));
+  if(c.fuelRate)c.fuel=Math.max(0,c.fuel-dist*c.fuelRate*fuelUse81(c));   // 0.81 (81.38 п. 4): расход — по газу и оборотам (41x-fuel81.js)
   // мотор: греется от нагрузки, остывает от встречного воздуха; медленный подъём на полном газу — перегрев
   const load=c.thr*(0.35+0.65*Math.min(1,c.rpm)),cool=0.55+0.45*Math.min(1,sp/20),heatT=15+62*load*(1.3-0.5*c.rel)*(c.order==='push'?1.25:c.order==='save'?0.85:1)*clamp(1-PIL.heat*pq,0.85,1.2)/cool;
   c.heat+=(heatT-c.heat)*Math.min(1,dt/(heatT>c.heat?7:11));
@@ -765,7 +768,7 @@ function aiControl(c,trk,dt){
   // боксы: шины, топливо, повреждения или приказ команды
   // 0.26: тормозим к боксам загодя (быстрые машины на овале не успевали — и оставались без бензина); заезд засчитан и на скорости
   // 0.30: бензин — и на последнем круге: если до финиша не хватит, заезжаем (раньше на последний круг в боксы не заезжали — и сходили «без топлива»)
-  const cfg=trk.cfg,rem=Math.max(0,trk.raceLen-c.prog),fuelLow=!!(c.fuelRate&&c.fuel<rem*c.fuelRate*1.06+5);c.wantPit=!!(cfg.pits&&((c.lap<cfg.laps-1&&(c.tyre+rem*c.tyreRate*1.5>97||c.dmg>55||c.pitCall||c.fixNeed>0))||(fuelLow&&c.lap<cfg.laps)));
+  const cfg=trk.cfg,rem=Math.max(0,trk.raceLen-c.prog),nx=pitNext81(trk,rem),fuelLow=!!(c.fuelRate&&c.fuel<nx*c.fuelRate*1.06+5);c.wantPit=!!(cfg.pits&&((c.lap<cfg.laps-1&&(c.tyre+nx*c.tyreRate*1.5>97||c.dmg>55||c.pitCall||c.fixNeed>0))||(fuelLow&&c.lap<cfg.laps)));
   if(c.wantPit){const toLine=((n-c.idx)%n)*step+(trk.pit?PITL.sA:0)/* 0.80: тормозим к съезду в пит-лейн */,need=Math.max(0,(v*v-144)/(2*Math.max(1.5,bdec*0.9)))+25;if(toLine<Math.max(110,need)&&(!trk.pit||(toLine>-20&&c.lap<cfg.laps-1))){const vE=trk.pit?pitVLim(c)+6:13;c.brk=v>vE?0.8:0;c.thr=v<vE-3?0.4:0;}}
   // без боксов (дорожная гонка): бензина до финиша не хватит — остановка у обочины, механик заливает бак
   else if(!cfg.pits&&c.fuelRate&&c.fuel<rem*c.fuelRate+3&&c.fuel<30&&!(c.stopT>0)){c.stopT=18*(c.fuelK||1);c.stopWhy='заправка';c.fuel=100;if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: заправка у обочины`,1.4);}

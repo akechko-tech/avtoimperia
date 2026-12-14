@@ -304,7 +304,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   const a2=carStats(md,2,1950),a3=carStats(md,3,1950);CK(a3.vmax>a2.vmax&&a3.kg<a2.kg&&a3.hp>a2.hp,'формульная быстрее и легче заводского гоночного кузова: '+Math.round(a2.vmax*3.6)+' → '+Math.round(a3.vmax*3.6)+' км/ч, '+Math.round(a2.kg)+' → '+Math.round(a3.kg)+' кг');
   CK(PREP.length===4&&PREP[3].cost>PREP[2].cost&&prepOf(md,3).name==='Формульная машина','подготовка стоит дороже заводской');
   s.y=1954;s.m=0;s.pending=[];formulaTick(s);CK(s.pending.some(e=>/Новая формула Гран-при/.test(e.title))&&!formulaCar(s)&&!formulaOk(s,R('bgp',1954),md),'1954 год: новая формула, прежняя машина не допускается, газета сказала');s.pending=[];
-  const tip=formulaTip(s);CK(tip&&tip.F.id==='f54'&&formulaRace(tip.rc),'помощник: впереди Гран-при, а машины нет');CK(adviceList(s).some(x=>/формульные машины/.test(x.text)),'совет «Гран-при выигрывают формульные машины»');
+  const tip=formulaTip(s);CK(tip&&tip.F.id==='f54'&&formulaRace(tip.rc),'помощник: впереди Гран-при, а машины нет');CK(!adviceList(s).some(x=>/^Впереди «/.test(x.text)),'0.81 (81.46, решение автора 14.12 «Если не на чем ехать, не надо напоминать»): совета «впереди Гран-при, а формульной машины нет» в «Делах» нет');
   // рекордная машина: два авиамотора и кузов-капля
   CK(REC_ENG.ae2&&REC_ENG.ae2.y===1937&&REC_BODY.full&&REC_BODY.full.y===1938,'рекордный образец: «Два авиамотора» (1937) и «Кузов-капля с закрытыми колёсами» (1938)');
   s.y=1936;CK(recOptOk(s,'eng','ae2')!==''&&recOptOk(s,'body','full')!=='','раньше срока вариантов нет');
