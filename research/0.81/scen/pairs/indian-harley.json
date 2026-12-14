@@ -1,0 +1,532 @@
+{
+ "pair": "Indian против Harley-Davidson, 1909-1953",
+ "note": "Indian вёл плохие производственные записи; ряды Indian - приблизительные (Jerry Hatfield, клуб Indian). Для Harley-Davidson единого годового ряда не найдено, значения собраны из разных источников; расхождения указаны.",
+ "output_indian": [
+  {
+   "t": "Indian: приблизительный выпуск по годам",
+   "v": {
+    "1909": 4771,
+    "1910": 6137,
+    "1911": 9763,
+    "1912": 19500,
+    "1913": 32000,
+    "1914": 25000,
+    "1915": 21000,
+    "1916": 22000,
+    "1917": 20500,
+    "1918": 22000,
+    "1919": 21500,
+    "1926": "3500 (оценка)",
+    "1931": 4557,
+    "1932": 2360,
+    "1933": 1667,
+    "1934": 2809,
+    "1935": 3703,
+    "1936": "5028 (starklite) / нет данных (клуб)",
+    "1937": 6037,
+    "1938": 3650,
+    "1939": 3012,
+    "1940": 10431,
+    "1941": 8739,
+    "1942": 16647,
+    "1943": 16456,
+    "1944": 17006,
+    "1945": 2070,
+    "1946": 3621,
+    "1947": 11849,
+    "1948-49": "около 9000 (оценка)",
+    "1950": "2000+ (только Chief, оценка)",
+    "1953": "2000+ (только Chief, оценка)"
+   },
+   "src": "https://indian-motorcycles.com/indian-motorcycle-production-numbers-1901-1953"
+  },
+  {
+   "t": "Indian 1920-1925, 1927-1930: надёжных записей нет",
+   "src": "https://indian-motorcycles.com/indian-motorcycle-production-numbers-1901-1953"
+  },
+  {
+   "t": "Indian 1913 около 31 000 (41% рынка США из 71 000 проданных), по другим 32 000; пик",
+   "v": {
+    "Rider": 31000,
+    "club": 32000
+   },
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  },
+  {
+   "t": "Indian 1936 (дополнительный источник)",
+   "v": 5028,
+   "src": "https://www.starklite.com/indian-motorcycle-tech/how-many-indian-motorcycles-have-been-produced"
+  },
+  {
+   "t": "Indian 1940: продал почти столько же, сколько Harley; из 10 431 около 5 000 для Франции",
+   "v": 5000,
+   "src": "http://www.classic-motorcycle-build.com/vintage-indian-motorcycles.html"
+  }
+ ],
+ "output_harley": [
+  {
+   "t": "Harley-Davidson 1909",
+   "v": 1149,
+   "src": "https://historicvehicles.com.au/historic-motorcycle-brands/harley-davidson"
+  },
+  {
+   "t": "Harley-Davidson 1913: 12 904 (HD история) / около 13 000 (Rider)",
+   "v": {
+    "a": 12904,
+    "b": 13000
+   },
+   "src": "https://matchpro.org/Archives/2002/harley.pdf"
+  },
+  {
+   "t": "Harley-Davidson 1914",
+   "v": 16284,
+   "src": "http://en.wikipedia.org/wiki/Harley-Davidson"
+  },
+  {
+   "t": "Harley-Davidson 1914: 16 427 (другой источник)",
+   "v": 16427,
+   "src": "http://harleydhistory.freehostia.com/History.htm"
+  },
+  {
+   "t": "Harley-Davidson 1918",
+   "v": 19359,
+   "src": "http://harleydhistory.freehostia.com/History.htm"
+  },
+  {
+   "t": "Harley-Davidson 1919",
+   "v": 24292,
+   "src": "http://harleydhistory.freehostia.com/History.htm"
+  },
+  {
+   "t": "Harley-Davidson 1920 (рекорд, 67 стран, более 2 000 дилеров)",
+   "v": 28189,
+   "src": "https://matchpro.org/Archives/2002/harley.pdf"
+  },
+  {
+   "t": "Harley-Davidson 1921 (сокращение)",
+   "v": 10202,
+   "src": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/86003850_text"
+  },
+  {
+   "t": "Harley-Davidson 1929 около 21 000; 1933 - 3 703",
+   "v": {
+    "1929": 21000,
+    "1933": 3703
+   },
+   "src": "http://en.wikipedia.org/wiki/Harley-Davidson"
+  },
+  {
+   "t": "Harley-Davidson 1930: около 17 000 (CycleChaos) / 10 500 (NRHP) - расхождение",
+   "v": {
+    "a": 17000,
+    "b": 10500
+   },
+   "src": "http://www.cyclechaos.com/wiki/Harley-Davidson_history"
+  },
+  {
+   "t": "Harley-Davidson 1936",
+   "v": 9812,
+   "src": "https://matchpro.org/Archives/2002/harley.pdf"
+  },
+  {
+   "t": "Harley-Davidson 1953",
+   "v": 14050,
+   "src": "https://matchpro.org/Archives/2002/harley.pdf"
+  },
+  {
+   "t": "Harley-Davidson 1941-1945 по годам; 1946-1952: не найдены годами; в 1948 в источнике цифра искажена (не используем)",
+   "src": ""
+  },
+  {
+   "t": "Весь рынок США 1913: 71 000 проданных; Indian 31 000, HD 13 000, Excelsior 11 000, Flying Merkel 10 000, Thor 6 500, Pope 5 000",
+   "v": {
+    "market": 71000
+   },
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  },
+  {
+   "t": "1919: мощности и Indian, и HD по 30 000 в год, выпуск упал меньше чем вдвое",
+   "v": 30000,
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  }
+ ],
+ "races": [
+  {
+   "t": "Isle of Man TT 1911, Senior: Indian 1-2-3 (Godfrey, Franklin, Moorhouse)",
+   "v": "1911",
+   "src": "https://en.wikipedia.org/wiki/1911_Isle_of_Man_TT"
+  },
+  {
+   "t": "Jake De Rosier (Indian): контракт с 1908; на TT 1911 финишировал 11-м и дисквалифицирован; в 1911 держал все рекорды FAM; ушёл в Excelsior; тяжело травмирован 12 марта 1912, умер в 1913",
+   "v": "1908-1913",
+   "src": "http://hof.motorcyclemuseum.org/halloffame/detail.aspx?RacerID=95"
+  },
+  {
+   "t": "Dodge City 300, 1914 (4 июля): победитель Glen Boyd, Indian; 2-й Bill Brier (Thor), 3-й Carl Goudy (Excelsior); Harley дебютировал командой",
+   "v": "1914",
+   "src": "https://visitdodgecity.org/402/Dodge-City-300"
+  },
+  {
+   "t": "Dodge City 300, 1915 (3 или 4 июля): Otto Walker, Harley; Harley заняли 6 из 7 первых мест; Morty Graves (Indian) сошёл за 2 мили до финиша",
+   "v": "1915",
+   "src": "https://www.ridingvintage.com/2013/01/1914-dodge-city-300-coyote-classic.html"
+  },
+  {
+   "t": "Dodge City 300, 1916: Irving Janke, Harley (Indian выставил 6 гонщиков: Graves, Gene Walker, Johns)",
+   "v": "1916",
+   "src": "https://www.cyclenews.com/2019/04/article/archives-the-quiet-member-of-harleys-wrecking-crew"
+  },
+  {
+   "t": "Dodge City 300 в 1917-1919 не проводился (война); возобновлён 1920",
+   "v": "1917-1919",
+   "src": "https://www.ridingvintage.com/2013/01/1914-dodge-city-300-coyote-classic.html"
+  },
+  {
+   "t": "Dodge City 300, 1920: Jim Davis, Harley (в борьбе с Maldwyn Jones и Gene Walker, Indian)",
+   "v": "1920",
+   "src": "https://www.ridingvintage.com/2013/01/1914-dodge-city-300-coyote-classic.html"
+  },
+  {
+   "t": "Dodge City 300, 1921: Ralph Hepburn, Harley; последняя гонка серии",
+   "v": "1921",
+   "src": "https://www.ridingvintage.com/2013/01/1914-dodge-city-300-coyote-classic.html"
+  },
+  {
+   "t": "Wrecking Crew: Harley выставил первую фабричную команду в Dodge City 1914 (Cunningham, Garst, Gott, Parkhurst, Stratton; мотоцикл 11-K, инженер Bill Ottaway); прозвище дали журналисты по доминированию; Otto Walker - ас с 1914 до начала 1920-х",
+   "v": "1914-1915",
+   "src": "https://www.cyclenews.com/2019/04/article/archives-the-quiet-member-of-harleys-wrecking-crew"
+  },
+  {
+   "t": "Rider: 'Wrecking Crew' - название команды Ottaway; прижилось и для сильных команд Indian",
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  },
+  {
+   "t": "Board track 1915: Chicago Maywood Speedway (2 мили), 12 сент 1915, 300 миль: победил Carl Goudy (Excelsior), 2-й Teddy Carrol (Indian), Otto Walker (Harley) сошёл на 188 круге; 100 миль за 1:07:43 (около 90 миль/ч) - рекорд до 1923",
+   "v": "1915-09-12",
+   "src": "http://archivemoto.com/thearchive/2017/9/27/a-new-era-chicagos-speedway-park-1915"
+  },
+  {
+   "t": "Скорость 100 миль/ч: 1912 Excelsior (Lee Humiston, Playa del Rey, декабрь 1912 - первый санкционированный заезд); Harley Fresno, февраль 1921 - первая гонка со средней >100 mph; Indian Albert 'Shrimp' Burns Davis 1920 тоже называют - источники расходятся",
+   "src": "https://sites.google.com/view/the-bikes-inside/1917-excelsior"
+  },
+  {
+   "t": "1920 Gene Walker (Indian) - рекорды скорости на Daytona Beach; Shrimp Davis (Indian) - первая гонка >100 mph (по Hot Bike)",
+   "v": "1920",
+   "src": "https://hotbike.com/indian-heritage"
+  },
+  {
+   "t": "1911: Indian владел всеми 121 американскими рекордами скорости и дистанции; с 1912 Excelsior отнимает",
+   "v": "1911",
+   "src": "https://sites.google.com/view/the-bikes-inside/1917-excelsior"
+  }
+ ],
+ "army": [
+  {
+   "t": "WWI: США закупили 15 000 Harley, 2 600 Excelsior, 41 000 Indian, около 200 Cleveland",
+   "v": {
+    "Harley": 15000,
+    "Indian": 41000,
+    "Excelsior": 2600
+   },
+   "src": "https://ebin.pub/harley-davidson-the-milwaukee-marvel-4th-edition-4nbsped-085429936x-9780854299362.html"
+  },
+  {
+   "t": "WWI Harley: около 20 000 (HD Museum/американские источники); 17 000 (резолюция Конгресса); больше 20 000 (HistoricVehicles); примерно треть/половина выпуска 1917-1918",
+   "v": {
+    "a": 20000,
+    "b": 17000
+   },
+   "src": "https://americanrider.com/motorcycles/wartime-hogs/2020/07/16"
+  },
+  {
+   "t": "WWI Indian: около 50 000 в 1917-1919 (Indian официальный сайт); 50-80 тыс. по другим",
+   "v": {
+    "official": 50000
+   },
+   "src": "https://www.indianmotorcycle.co.uk/becoming-legendary"
+  },
+  {
+   "t": "Indian: армия США пользуется с 1913; в 1917-1919 почти всё производство армии; дилеры без товара - розница рухнула",
+   "src": "https://www.indianmotorcycle.co.uk/becoming-legendary"
+  },
+  {
+   "t": "WWII Harley: 88 000 готовых мотоциклов (плюс запчасти на 30 000) по Motorcycle Classics; 'более 90 000 WLA' по HD Museum; 'около 90 000 WLA'; треть продана СССР",
+   "v": {
+    "a": 88000,
+    "b": 90000
+   },
+   "src": "https://www.motorcycleclassics.com/classic-american-motorcycles/1942-indian-model-741-zmkz19sozhur"
+  },
+  {
+   "t": "WWII Indian: около 38 000 мотоциклов (вся мощность на армию); Chief, 741, 640B, 841",
+   "v": {
+    "total": 38000
+   },
+   "src": "https://www.motorcycleclassics.com/classic-american-motorcycles/1942-indian-model-741-zmkz19sozhur"
+  },
+  {
+   "t": "WWII Indian по приёмке US Ordnance (1940-1945): 741 - 31 995; 841 - 1 000; 640-B - 2 531; 340-B 1 665; 344 1 620; всего 38 827 примерно (сумма таблицы)",
+   "v": {
+    "741": 31995,
+    "841": 1000,
+    "640B": 2531,
+    "340B": 1665,
+    "344": 1620
+   },
+   "src": "https://www.indianmotorcycles.net/threads/indian-motorcycles-at-war.343575/page-4"
+  },
+  {
+   "t": "Indian 741 по получателям: СССР 5 100, Великобритания 7 600, Австралия 4 158, Н.Зеландия 3 616, Индия 1 000, Польша 683; итого 22 254 союзникам",
+   "v": {
+    "total": 22254
+   },
+   "src": "https://www.indianmotorcycles.net/threads/indian-motorcycles-at-war.343575/page-4"
+  },
+  {
+   "t": "Армия США отменила программы 841 (Indian) и XA (Harley) к весне 1944; Jeep практичнее",
+   "v": {
+    "841": 1000,
+    "XA": 1000
+   },
+   "src": "https://www.rideapart.com/news/245956/youre-in-the-army-now-motorcycles-at-war"
+  },
+  {
+   "t": "Сурплюс 1945: около 15 000 WLA и 6 000 Indian 741 на гражданский рынок по $450",
+   "v": {
+    "WLA": 15000,
+    "741": 6000,
+    "price": 450
+   },
+   "src": "https://ebin.pub/harley-davidson-the-milwaukee-marvel-4th-edition-4nbsped-085429936x-9780854299362.html"
+  }
+ ],
+ "moves": [
+  {
+   "t": "Hedstrom (Indian) ушёл 24 марта 1913 (спор из-за 'разводнения' акций)",
+   "v": "1913-03-24",
+   "src": "https://hotbike.com/indian-heritage"
+  },
+  {
+   "t": "Hendee ушёл с поста генерального менеджера в 1915, президент до полного ухода в 1916",
+   "v": "1916",
+   "src": "https://www.indianmotorcycle.com/en-us/history/becoming-legendary"
+  },
+  {
+   "t": "Indian Powerplus (998 см3 Charlie Gustafson) представлен",
+   "v": "1916",
+   "src": "https://collections.museumsvictoria.com.au/articles/3599"
+  },
+  {
+   "t": "Harley: 1914 заводской гоночный 11K; 1915 модель J (трёхскоростная, аккумуляторное зажигание)",
+   "v": "1914-1915",
+   "src": "http://harleydhistory.freehostia.com/History.htm"
+  },
+  {
+   "t": "Indian Scout (Franklin, 37 ci / 596-610 см3) - первый выпуск; цена $295",
+   "v": "1920",
+   "src": "https://remingtonreynolds.emuseum.com/objects/51136/1920-indian-scout-motorcycle"
+  },
+  {
+   "t": "Indian Chief (61 ci) выпущен; Big Chief 74 ci - 1923",
+   "v": "1922",
+   "src": "https://www.motorcycle.com/features/indian-motorcycle-history.html"
+  },
+  {
+   "t": "Harley 74 ci 'J' впервые (Rider: 1921; другие: 1922)",
+   "v": "1921",
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  },
+  {
+   "t": "Harley-Davidson обгоняет Indian как крупнейший в мире: 1920 (HD Museum, 28 189), 1918 (NRHP - из-за военных контрактов), 1922 (Rider) - расхождение",
+   "v": {
+    "HD Museum": 1920,
+    "NRHP": 1918,
+    "Rider": 1922
+   },
+   "src": "https://s3-eu-west-2.amazonaws.com/h-dmedia-2018.epa.epresspacks.com/archive-files/us/company/museum/21008_HDM_Timeline.pdf"
+  },
+  {
+   "t": "Indian крупнейший в мире в 1913 (31-32 тыс.), 'в 1910-х'",
+   "v": "1913",
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  },
+  {
+   "t": "Kilbourn Finance Corporation - финансирование покупок мотоциклов Harley",
+   "v": "1923",
+   "src": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/86003850_text"
+  },
+  {
+   "t": "Harley продаёт в Японию чертежи и оснастку (Rikuo) - $32 320",
+   "v": "1932",
+   "src": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/86003850_text"
+  },
+  {
+   "t": "Indian купил Ace Motor Corporation; Indian Ace",
+   "v": "1927",
+   "src": "https://en.wikipedia.org/wiki/Indian_Motorcycle"
+  },
+  {
+   "t": "Indian 401 (Four) - замена Ace",
+   "v": "1928",
+   "src": "https://en.wikipedia.org/wiki/Indian_Motorcycle"
+  },
+  {
+   "t": "Indian Scout 45 (750 см3) и 101 Scout (1928)",
+   "v": "1927-1928",
+   "src": "https://carsofdreams.com/past-collection-1946-indian"
+  },
+  {
+   "t": "Harley 45 ci D model (в ответ на Indian 101 Scout и Excelsior Super X)",
+   "v": "1929",
+   "src": "http://en.wikipedia.org/wiki/Harley-Davidson"
+  },
+  {
+   "t": "Indian слит с DuPont Motors; E. Paul duPont управляет с 1930 до 1945; Joe Hosley - у руля дел",
+   "v": "1930",
+   "src": "https://en.wikipedia.org/wiki/Indian_Motorcycle"
+  },
+  {
+   "t": "Excelsior-Henderson прекратил производство: 31 марта 1931 (Rider) / сентябрь 1931 (Wikipedia); 'Big Three' стали 'Big Two'",
+   "v": "1931",
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  },
+  {
+   "t": "Harley Knucklehead EL (61 ci OHV) - цена $380; 1936 выпуск 9 812",
+   "v": "1936",
+   "src": "https://www.motorcycleclassics.com/classic-american-motorcycles/1936-harley-davidson-el-zmsz15ndzhur"
+  },
+  {
+   "t": "Депрессия: основатели Harley сократили зарплату на 50% и уволили часть рабочих (по Rider)",
+   "v": 50,
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  },
+  {
+   "t": "Indian в 1930-х ограничен в разработке (duPont урезал расходы); HD выпустил Knucklehead, Indian сделал упор на стиль",
+   "v": "1930s",
+   "src": "https://hotbike.com/indian-heritage"
+  },
+  {
+   "t": "После 1931 осталось 2 из бывших трёх крупных марок (Harley, Indian); с 1953 - одна (Harley)",
+   "v": {
+    "1931": 2,
+    "1953": 1
+   },
+   "src": "https://www.sec.gov/Archives/edgar/data/1017904/000091205797010828/0000912057-97-010828.txt"
+  },
+  {
+   "t": "Исторически 200+ американских мотоцикл. марок; до 1931 'Big Three' занимали около 90% рынка",
+   "v": {
+    "brands": "более 200",
+    "share": 90
+   },
+   "src": "https://www.sec.gov/Archives/edgar/data/1017904/000091205797010828/0000912057-97-010828.txt"
+  }
+ ],
+ "people": [
+  {
+   "t": "Indian: основатели George Hendee и Oscar Hedstrom; 1901 - Springfield; Hedstrom ушёл 1913; Hendee - 1916",
+   "v": "1901",
+   "src": "https://www.indianmotorcycle.com/en-us/history/becoming-legendary"
+  },
+  {
+   "t": "Charles B. Franklin - конструктор Scout (1920), Charles Gustafson - Powerplus 1915-1916",
+   "src": "https://en.wikipedia.org/wiki/Indian_Motorcycle"
+  },
+  {
+   "t": "E. Paul duPont - президент Indian 1930-1945; Ralph B. Rogers купил Indian в 1945; John Brockhouse сменил Rogers в 1950",
+   "v": "1930-1950",
+   "src": "http://hof.motorcyclemuseum.org/halloffame/detail.aspx?RacerID=317"
+  },
+  {
+   "t": "Harley-Davidson: Уильям Харли и Артур Дэвидсон начали опыты в 1901; к ним присоединились братья Уолтер и Уильям А. Дэвидсон; первая продукция 1903; корпорация создана 1907",
+   "v": {
+    "1901": "experiments",
+    "1903": "first",
+    "1907": "incorporated"
+   },
+   "src": "https://matchpro.org/Archives/2002/harley.pdf"
+  },
+  {
+   "t": "Первое здание на Juneau Avenue (ранее Chestnut St) 1906",
+   "v": "1906",
+   "src": "https://www.gracesguide.co.uk/Harley-Davidson"
+  },
+  {
+   "t": "William H. Davidson (сын William A.) - президент Harley 1942-1971",
+   "v": "1942-1971",
+   "src": "https://www.govinfo.gov/content/pkg/BILLS-108hres296eh/html/BILLS-108hres296eh.htm"
+  },
+  {
+   "t": "Президенты Harley-Davidson 1907-1941 по годам (Уолтер Дэвидсон и др.) - в найденных источниках не указано",
+   "src": ""
+  }
+ ],
+ "prices": [
+  {
+   "t": "Indian Scout 1920 (37 ci)",
+   "v": 295,
+   "src": "https://remingtonreynolds.emuseum.com/objects/51136/1920-indian-scout-motorcycle"
+  },
+  {
+   "t": "Harley 61 ci V-Twin $335 и 74 ci Twin $360 после снижения цен (около 1922, в ответ на Ford)",
+   "v": {
+    "61ci": 335,
+    "74ci": 360
+   },
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  },
+  {
+   "t": "Henderson Four (Excelsior) $325",
+   "v": 325,
+   "src": "https://cdn1.mecum.com/assets/images/media_group/lots/lv0118-315489/excelsior-henderson-web_260183.pdf"
+  },
+  {
+   "t": "Harley Knucklehead EL 1936",
+   "v": 380,
+   "src": "https://www.motorcycleclassics.com/classic-american-motorcycles/1936-harley-davidson-el-zmsz15ndzhur"
+  },
+  {
+   "t": "Model T у Ford снижен с $370 до $325 (в сравнении с мотоциклами)",
+   "v": {
+    "from": 370,
+    "to": 325
+   },
+   "src": "https://ridermagazine.com/harley-davidson-vs-indian-motorcycle-part-1"
+  }
+ ],
+ "how_ended": [
+  {
+   "t": "Indian: в 1950 Chief возвращён, но с 1952 свёртывание; большинство Chief 1953 собраны из остатков деталей; производство остановлено 1953",
+   "v": "1953",
+   "src": "https://en.wikipedia.org/wiki/Indian_Motorcycle"
+  },
+  {
+   "t": "Indian: стратегия работать на армию во WWII ('почти вся мощность') и слабая гражданская линейка; британские модели Royal Enfield под маркой Indian 1955-1960 (Brockhouse)",
+   "v": "1953-1960",
+   "src": "https://www.motorcycleclassics.com/classic-american-motorcycles/1942-indian-model-741-zmkz19sozhur"
+  },
+  {
+   "t": "Indian 1948 Daytona 200 победа Floyd Emde на Daytona Sports Scout (50 экземпляров)",
+   "v": "1948",
+   "src": "https://carsofdreams.com/past-collection-1946-indian"
+  },
+  {
+   "t": "Итог: Harley остался единственной американской маркой (выпуск 14 050 в 1953); к середине 1950-х доля рынка более 60% (с импортом)",
+   "v": {
+    "HD1953": 14050
+   },
+   "src": "https://matchpro.org/Archives/2002/harley.pdf"
+  }
+ ],
+ "not_found": [
+  "Выпуск Harley-Davidson по годам 1910-1912, 1915-1917, 1922-1928, 1931-1932, 1934-1935, 1937-1952 одним рядом - не найден (точечные значения)",
+  "Выпуск Indian 1920-1925, 1927-1930 - надёжных записей нет (клуб Indian)",
+  "Harley-Davidson по годам WWII (1941-1945) - не найдено, только суммарно 88 000-90 000",
+  "Harley-Davidson WLA по годам и точное число для армии США (без союзников) - не найдено",
+  "Цены Indian Chief/Powerplus и Harley в 1913-1919, 1929-1933 - не найдены",
+  "Число мотоциклов Indian и HD в армии США в WWI по приёмке (есть только суммы 41 000/50 000 и 15 000/17 000/20 000)",
+  "Президенты Harley-Davidson 1907-1941 по годам",
+  "Точная дата 'Harley крупнейший в мире' - есть три варианта (1918, 1920, 1922)",
+  "Подтверждение 'Wrecking Crew' у Indian (название и год) - только упоминание в Rider"
+ ]
+}

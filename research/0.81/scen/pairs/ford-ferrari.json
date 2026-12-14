@@ -1,0 +1,259 @@
+{
+ "title": "Форд против Феррари, 1963-1967",
+ "deal": [
+  {
+   "t": "Ford узнал через посредника в начале 1963, что Энцо готов продать; Ford провёл аудит завода в Модене/Маранелло",
+   "src": "https://en.wikipedia.org/wiki/Ford_GT40"
+  },
+  {
+   "t": "Первый звонок главы итальянского филиала Ford Филмера Парадайза Энцо: 10 апр 1963; встреча в Модене 12 апр 1963 (по мемуарам Энцо и итальянским статьям)",
+   "v": "10-12 апр 1963",
+   "src": "http://tass.ru/obschestvo/19397531"
+  },
+  {
+   "t": "Запрошенная/предложенная цена: 18 млн $ (Wikipedia 'Enzo Ferrari'; motor1.it; everyeye.it) - РАСХОЖДЕНИЕ: 10 млн $ (Popular Mechanics; торг Фрея сбил 18 до 10 млн по Autorevue и PDF 'Ford versus Ferrari'; Wikipedia 'Ferrari' сумму не называет)",
+   "v": "18 млн $ / 10 млн $",
+   "src": "https://en.wikipedia.org/wiki/Enzo_Ferrari"
+  },
+  {
+   "t": "Вариант по 1cars.org: 10 млн $ или 18 млн $ за 90% акций",
+   "src": "https://1cars.org/175-the-story-of-the-fight-between-yenzo-ferrari-and-henry-ford-ii.html"
+  },
+  {
+   "t": "Структура сделки: Ford берёт 90%; две компании - Ford-Ferrari (дорожные машины, 90% Ford) и Ferrari-Ford (гоночная, 90% Энцо). Делегацию Ford возглавил Дональд Фрей",
+   "src": "https://en.wikipedia.org/wiki/History_of_Ferrari"
+  },
+  {
+   "t": "Дата срыва - РАСХОЖДЕНИЕ: 21 мая 1963 (Wikipedia History of Ferrari, Autorevue); 20 мая, вечер (motor1.it, 1cars); 15 мая - финальная встреча по мемуарам самого Энцо; пресс-релиз Ford/Ferrari о приостановке переговоров 22 мая 1963",
+   "v": "20-22 мая 1963",
+   "src": "https://corporate.ford.com/articles/history/ford-gt40-origins.html"
+  },
+  {
+   "t": "Причина: пункт договора, по которому траты гоночной команды сверх лимита требовали одобрения Детройта (по Autorevue - сверх бюджета; PDF: лимит 450 млн лир в год; motor1.it: сверх 10 000 $ вне бюджета) и право Ford не пускать Ferrari в Индианаполис (Ford поставлял моторы Lotus)",
+   "src": "https://www.autorevue.at/blog/geschichte-des-ford-gt40"
+  },
+  {
+   "t": "Реакция: Генри Форд II приказал гоночному подразделению найти способ обыграть Ferrari на трассе; выбрана Lola (Mk6) -> GT40",
+   "src": "https://en.wikipedia.org/wiki/Ford_GT40"
+  },
+  {
+   "t": "Версия Энцо: это не продажа, а соглашение о сотрудничестве; фирма должна была сохранить автономию гоночного отдела",
+   "src": "https://porschecarshistory.com/wp-content/old/biblio5/94/Ford-versus-Ferrari-The-battle-for-supremacy-at-Le-Mans-1966.pdf"
+  },
+  {
+   "t": "Ранней весной 1966 посредник Энцо якобы предлагал вернуться к переговорам, Форд II отказался (журнал приводит это как 'вероятно, лишь наполовину точную' историю)",
+   "src": "https://www.motorsportmagazine.com/archive/article/november-2009/118/ford-gt40"
+  }
+ ],
+ "lemans": {
+  "ferrari_streak_1960_1965": [
+   {
+    "t": "Ferrari выиграла Ле-Ман шесть раз подряд 1960-1965 (подтверждено для 1963, 1964, 1965 по страницам гонок; 1960-1962 - по обзорным источникам)",
+    "v": "1960-1965, 6 побед",
+    "src": "https://www.planete-auto.fr/les-ferrari-des-annees-60"
+   },
+   {
+    "t": "Серия прервана Ford в 1966",
+    "src": "https://en.wikipedia.org/wiki/Ferrari"
+   }
+  ],
+  "1963": [
+   {
+    "t": "Победитель: Ferrari 250 P, Скарфиотти/Бандини, 339 кругов; Ferrari заняла первые шесть мест. Ford в гонке не участвовал",
+    "src": "https://en.wikipedia.org/wiki/1963_24_Hours_of_Le_Mans"
+   }
+  ],
+  "1964": [
+   {
+    "t": "20-21 июня 1964. Победитель: Ferrari 275 P №20, Вакарелла/Гише, 349 кругов; 2-е - Ferrari 330 P (Хилл/Боннье, 344)",
+    "src": "https://en.wikipedia.org/wiki/1964_24_Hours_of_Le_Mans"
+   },
+   {
+    "t": "Ford GT40: 3 машины стартовали, все 3 сошли (ни одной в классификации); лучший Ford - ни одного финишёра (Гинтер/Грегори лидировали со 2-го круга до первого пит-стопа). Ferrari заявила 12 машин",
+    "src": "https://www.motorsportmagazine.com/archive/article/october-2004/48/american-evolution"
+   }
+  ],
+  "1965": [
+   {
+    "t": "Победитель: Ferrari 250 LM (NART) Грегори/Риндт, 348 кругов; 2-е 250 LM Думей/Госселен; 3-е Ferrari 275 GTB",
+    "src": "https://en.wikipedia.org/wiki/1965_24_Hours_of_Le_Mans"
+   },
+   {
+    "t": "Ford: 11 машин с моторами Ford (в т.ч. не-GT40) по Wikipedia, 12 заводских Ferrari; финишировала только 1 Ford-мотор машина (Cobra Сирса/Томпсона, 8-я). GT40 не финишировал ни один. Число GT40: 6 (Car&Driver, Ford From the Road; из них 2 Mk II с 7-л мотором) - расхождение с Motor Sport (2 Mk II + 1 FAV + 2 частных = 5)",
+    "src": "https://www.caranddriver.com/news/a15354675/salad-days-fords-1960s-run-at-le-mans-made-a-legend-of-the-gt40"
+   },
+   {
+    "t": "Все три заводские Ferrari-прототипа тоже сошли; выиграл частный 250 LM",
+    "src": "https://www.motorsportmagazine.com/archive/article/october-2004/48/american-evolution"
+   }
+  ],
+  "1966": [
+   {
+    "t": "18-19 июня 1966. Победитель (по решению ACO): Ford GT40 Mk II P/1046 №2, Брюс Макларен/Крис Эймон, 4843,09 км (средняя 125,39 mph). Ford 1-2-3: 2-й Майлз/Халм (№1), 3-й Букнам/Хатчерсон (№5)",
+    "src": "https://en.wikipedia.org/wiki/Ford_GT40"
+   },
+   {
+    "t": "Ford стартовало 13 (Wikipedia: 'only 3 of the 13 Fords finished'; в той же статье 8 Mk II + 6 Mk I = 14, а Classic&Sports Car пишет 12 GT40) - РАСХОЖДЕНИЕ; финишировали 3 (все Mk II). Ferrari заявила 14, финишировали только 2 GT-машины",
+    "src": "https://en.wikipedia.org/wiki/1966_24_Hours_of_Le_Mans"
+   },
+   {
+    "t": "Лучшее место Ferrari: 8-е (275 GTB/C Maranello Concessionaires, Курэйдж/Пайк, победитель класса GT 4000), на 50 кругов позади победителя. Заводские 330 P3 сошли",
+    "src": "https://en.wikipedia.org/wiki/1966_24_Hours_of_Le_Mans"
+   },
+   {
+    "t": "Мощность Mk II на гонке: регистрировалась как 485 л.с. (лимит оборотов), сама 7-л NASCAR-версия около 550 л.с. по Wikipedia",
+    "src": "https://en.wikipedia.org/wiki/1966_24_Hours_of_Le_Mans"
+   }
+  ],
+  "1967": [
+   {
+    "t": "10-11 июня 1967. Победитель: Ford GT40 Mk IV J5 №1, Дэн Гёрни/А.Дж. Фойт, 388 кругов, 5232,9 км (135,48 mph - рекорд)",
+    "src": "https://en.wikipedia.org/wiki/1967_24_Hours_of_Le_Mans"
+   },
+   {
+    "t": "Ford: 4 Mk IV + 3 Mk II B + 3 Mk I = 10 машин; финишировали 2 Mk IV (1-е и 4-е). Число финишировавших Mk I/Mk IIB не найдено",
+    "src": "https://en.wikipedia.org/wiki/Ford_GT40"
+   },
+   {
+    "t": "Лучшее место Ferrari: 2-е (330 P4 №21 Скарфиотти/Паркс, 384 круга против 388), 3-е - 330 P4 Мэрэс/'Бёрли' (377)",
+    "src": "https://en.wikipedia.org/wiki/1967_24_Hours_of_Le_Mans"
+   }
+  ]
+ },
+ "other_races": [
+  {
+   "t": "24 ч Дейтоны 1966 (5-6 февр): Майлз/Руби, Ford GT40 Mk II (Shelby-American), Ford 1-2-3; первый 24-часовой формат",
+   "src": "https://en.wikipedia.org/wiki/24_Hours_of_Daytona"
+  },
+  {
+   "t": "24 ч Дейтоны 1967 (4-5 февр): Бандини/Эймон, Ferrari 330 P4, Ferrari 1-2-3 (P4, P4, 412 P) - да, 1-2-3; неофициально в честь этого назвали дорожную 365 GTB/4 'Daytona'",
+   "src": "https://en.wikipedia.org/wiki/1967_24_Hours_of_Daytona"
+  },
+  {
+   "t": "Причина провала Ford в Дейтоне 1967: партия некачественно закалённых входных валов трансмиссии",
+   "src": "https://en.wikipedia.org/wiki/Ford_GT40"
+  },
+  {
+   "t": "12 ч Себринга 1966 (26 марта): Майлз/Руби, Ford GT40 X-1 roadster, 228 кругов; Ford заняли все три первых места",
+   "src": "https://en.wikipedia.org/wiki/1966_12_Hours_of_Sebring"
+  },
+  {
+   "t": "12 ч Себринга 1967 (1 апр): Андретти/Макларен, Ford Mk IV (единственный готовый Mk IV)",
+   "src": "https://en.wikipedia.org/wiki/1967_World_Sportscar_Championship"
+  },
+  {
+   "t": "Чемпионат мира среди марок (прототипы) 1966: Ford (в титулах GT40 - Group 6 1966, затем Group 4 в 1968); 1967: Ferrari (после BOAC 500 в Брэндс-Хэтче, 2-е место P4 принесло титул перед Porsche)",
+   "src": "https://sportauto-heritage.fr/voitures-iconiques/ferrari-330-p4/"
+  },
+  {
+   "t": "Осторожно: в таблице 'Challenge Mondial' на страницах Ле-Мана 1966/1967 другие очки (1967: Porsche 24, Ford 20, Ferrari 9; 1966: Ford 20, Porsche 18, Ferrari 14) - это отдельный зачёт, не общий титул",
+   "src": "https://en.wikipedia.org/wiki/1967_24_Hours_of_Le_Mans"
+  }
+ ],
+ "cars": [
+  {
+   "t": "Ford GT40 Mk I: 1964-1969; прототипы 4,2 л (255 ci) около 350 л.с.; серийные 4,7 л (289 ci) 385 л.с. при 6500 (1965; другие источники до 390)",
+   "v": "385-390 л.с.",
+   "src": "https://sportauto-heritage.fr/voitures-iconiques/ford-gt40"
+  },
+  {
+   "t": "Ford GT40 Mk II: 1965-1967 (боевое применение 1966), 7,0 л (427 ci), около 485 л.с. (RM/Hagerty/gt40.org.uk); Mk IIB 1967 +15 л.с.",
+   "v": "485 л.с.",
+   "src": "https://en.wikipedia.org/wiki/Ford_GT40"
+  },
+  {
+   "t": "Ford GT40 Mk IV: 1967, алюминиевые соты, 7,0 л, около 500 л.с. (gt40.org.uk) / более 500 (sportauto-heritage); участвовал в двух гонках (Себринг и Ле-Ман) и выиграл обе; построено 12 J-car/Mk IV (Sports Car Digest) - расхождение: 4 (Car&Classic), 6 (evo)",
+   "v": "~500 л.с.",
+   "src": "http://www.gt40.org.uk/GT40/GT40_Versions.htm"
+  },
+  {
+   "t": "GT40 всего построено: около 105 (Hagerty, Car&Classic, Sports Car Digest), по Wikipedia - около 100; из них 31 дорожный Mk I и 7 Mk III. Mk II: 8 (RM Sotheby's) или 11 (Hagerty) - расхождение",
+   "v": "~105",
+   "src": "https://www.carwhere.com/ford/history/gt40"
+  },
+  {
+   "t": "Ferrari 330 P3 (1966): 4,0 л V12, 420 л.с. при 8000 об/мин (Wikipedia 'Ferrari P'); Gear Patrol - 420 при 8200, построено 3",
+   "v": "420 л.с.",
+   "src": "https://en.wikipedia.org/wiki/Ferrari_P"
+  },
+  {
+   "t": "Ferrari 330 P4 (1967): 3967 см3 V12, 450 л.с. при 8000 об/мин, макс. скорость 320 км/ч",
+   "v": "450 л.с.",
+   "src": "https://www.ferrari.com/en-EN/auto/330-p4"
+  },
+  {
+   "t": "Построено новых P4: 3 шасси (0856, 0858, 0860) + P3/4 шасси 0846 (sportauto-heritage); jtcars - 4",
+   "src": "https://sportauto-heritage.fr/voitures-iconiques/ferrari-330-p4/"
+  }
+ ],
+ "people": [
+  {
+   "t": "Генри Форд II - президент Ford, дал приказ 'если нельзя купить - победим'",
+   "src": "https://en.wikipedia.org/wiki/History_of_Ferrari"
+  },
+  {
+   "t": "Энцо Феррари - глава Ferrari; сторона переговоров Ford - Дональд Фрей (замгенменеджера Ford Division), по инициативе Ли Якокки",
+   "src": "https://en.wikipedia.org/wiki/History_of_Ferrari"
+  },
+  {
+   "t": "Гоночная программа GT40: конец 1963 - Ford Advanced Vehicles в Слау (Англия); Рой Ланн (Ford, инженерия), Эрик Бродли (Lola), Джон Вайер (менеджер команды 1964); Кэрролл Шелби - 'лицо' в Европе",
+   "src": "https://corporate.ford.com/articles/history/ford-gt40-origins.html"
+  },
+  {
+   "t": "После Ле-Мана 1964 Ford поставил Лео Биби курировать проект; после Нассау (дек 1964) программа передана Shelby American (операционное управление - Шелби, инженерное - Ланн); Kar Kraft создана в США для J-car",
+   "src": "https://www.motorsportmagazine.com/archive/article/october-2004/48/american-evolution"
+  },
+  {
+   "t": "Первая победа Shelby: Daytona 2000 km, февраль 1965 (Майлз/Руби)",
+   "src": "https://en.wikipedia.org/wiki/Ford_GT40"
+  },
+  {
+   "t": "В 1966-67 заводские машины выставляли также Holman-Moody и Alan Mann Racing",
+   "src": "https://www.motorsportmagazine.com/archive/article/november-2009/118/ford-gt40"
+  }
+ ],
+ "after": [
+  {
+   "t": "Fiat: сотрудничество по мотору Dino с 1965; соглашение о 50% акций Ferrari - встреча в Турине 18 июня 1969, объявлено 21 июня 1969 (Ferrari.com); Fiat получает 50% к концу 1969; Энцо сохраняет управление гонками",
+   "v": "50%, 21 июня 1969",
+   "src": "https://www.ferrari.com/en-AU/history/moments/1969/a-new-partner/more"
+  },
+  {
+   "t": "NYT 23.06.1969: Fiat возьмёт половину Ferrari в течение ближайших 6 месяцев (совместное заявление в Турине 21 июня)",
+   "src": "https://www.nytimes.com/1969/06/23/archives/fiat-acquiring-half-of-ferrari-concern-fiat-to-acquire-half-of.html"
+  },
+  {
+   "t": "1988: доля Fiat выросла до 90%, 10% у Пьеро Феррари",
+   "src": "https://cdn.ferrari.com/cms/network/media/pdf/annual_report_2017_eng.pdf"
+  },
+  {
+   "t": "Мотивы: финансовые трудности конца 1960-х, расходы на гонки (sportauto-heritage: сумма сделки 1969 в 'сообщении' не названа)",
+   "src": "https://en.wikipedia.org/wiki/Enzo_Ferrari"
+  }
+ ],
+ "ferrari_road_output": [
+  {
+   "t": "Выпуск (шт.) по годам, разные источники: 1963 - 589 (ferrariclubespana) / 598 (The Complete Ferrari, OCR); 1964 - 654; 1965 - 740; 1966 - 665; 1967 - 706; 1968 - 729; 1969 - 619; 1970 - 928; 1971 - 1246; 1972 - 1844",
+   "src": "https://www2.ferrariclubespana.com/produccion.html"
+  },
+  {
+   "t": "Подтверждение той же серии 1964-1972 в The Complete Ferrari (таблица Production)",
+   "src": "https://porschecarshistory.com/wp-content/old/biblio5/91/The%20Complete%20Ferrari.pdf"
+  },
+  {
+   "t": "Wikipedia 'Ferrari' (Sales history) даёт для 1965 - 619 и 1966 - 928 - выглядит как сдвиг ряда, противоречит двум другим источникам",
+   "src": "https://en.wikipedia.org/wiki/Ferrari"
+  },
+  {
+   "t": "1971 - первый год выпуска свыше 1000; рост после прихода Fiat (619 -> 1246)",
+   "src": "https://ferraris-online.com/60-years-and-three-ages-of-ferrari"
+  }
+ ],
+ "not_found": [
+  "Точное число стартовавших Ford именно в Ле-Мане 1964 подтверждено как 3 заявки/3 схода, отдельная таблица стартеров не открывалась",
+  "Число финишировавших машин Ford 1967 кроме двух Mk IV (1-е, 4-е) - не найдено",
+  "Единая согласованная цена предложения Ford (10 или 18 млн $) - источники расходятся, первичного документа не найдено",
+  "Дорожный выпуск Ferrari отдельно от гоночных шасси: в источниках общая цифра выпуска, разбивка не найдена",
+  "Wikipedia API (curl) была недоступна из-за ограничения частоты запросов, данные Wikipedia взяты через Parallel web_fetch"
+ ]
+}
