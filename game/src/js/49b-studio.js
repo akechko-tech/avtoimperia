@@ -31,7 +31,7 @@ function stuTarget(gl,w,h){
 function stuArmored(spec){try{const B=typeof bodyRoot==='function'?byId(BODIES,bodyRoot(spec.b)):null;return !!(B&&B.arm);}catch(_){return false;}}
 function stuRender(spec,o){
   o=o||{};const gl=stuGL();if(!gl)return null;
-  const W=Math.round(o.w||560),SS=2,b81=typeof body81Kind==='function'&&!!body81Kind(spec),want=o.yaw>=8&&(b81||(spec.style!=='moto'&&!spec.air&&!stuArmored(spec))),yaw=o.yaw===undefined?0.72:o.yaw>=8?0.55:o.yaw,pitch=o.pitch===undefined?0.2:o.pitch;
+  const W=Math.round(o.w||560),SS=2,b81=typeof body81Kind==='function'&&!!body81Kind(spec),want=o.yaw>=8&&!stuArmored(spec)&&(b81||(spec.style!=='moto'&&!spec.air)),yaw=o.yaw===undefined?0.72:o.yaw>=8?0.55:o.yaw,pitch=o.pitch===undefined?0.2:o.pitch;
   // 0.81 · 3D: вид «За рулём» — изнутри, с места водителя (yaw ≥ 8 — знак этого вида в CAR_VIEWS); у новых кузовов водитель виден за стёклами во всех видах
   // 0.81 · 3D (81.6): «За рулём» изнутри — у всех машин, где есть место водителя (M.eye), не только у новых кузовов
   const crew=o.crew||want||b81;
