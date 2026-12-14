@@ -1,0 +1,59 @@
+# 0.81 в браузере: интерфейс основной сессии (81.4 — сворачивание и кредит в кнопке; дальше — 81.1 и другие)
+#   python3 game/test/ui81.py [папка для снимков]
+from playwright.sync_api import sync_playwright
+from _paths import ROOT, GAME_URL, OUT, save_code
+import sys
+out = sys.argv[1] + '/' if len(sys.argv) > 1 else OUT('ui81')
+ok = 0; bad = 0
+def CK(c, m):
+    global ok, bad
+    if c: ok += 1; print('  ok  ', m)
+    else: bad += 1; print('  FAIL', m)
+INIT = "localStorage.setItem('avt-audio',JSON.stringify({music:false,sfx:false,demo:false,gfx:'2d'}));localStorage.setItem('avt-film','9');localStorage.setItem('avt-tips3d','9')"
+def load(pg, name):
+    return pg.evaluate("async c=>{const ok=await loadCode(c);if(!ok)return false;try{closeSheet();}catch(e){}hideMainMenu();tab='plant';shownCash=null;lastDate='';render();errClear();return true;}", save_code(name))
+TABS = ['plant', 'models', 'fin', 'market', 'race', 'log']
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=1)
+    pg = ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+    pg.add_init_script(INIT); pg.goto(GAME_URL); pg.wait_for_timeout(700)
+    # ---------- 81.4: каждый подраздел вкладки сворачивается; «Свернуть всё»; состояние после хода ----------
+    for sv in ['honda-1971-04', 'lamborghini-1968-05']:
+        CK(load(pg, sv), 'сохранение %s загрузилось' % sv)
+        for t in TABS:
+            r = pg.evaluate("""t=>{tab=t;if(typeof subSet==='function'&&t==='log'){}render();window.scrollTo(0,0);const v=document.getElementById('view');
+              const top=[...v.querySelectorAll('section.card,div.card')].filter(c=>{const up=c.parentElement&&c.parentElement.closest('.card');return !(up&&v.contains(up))&&c.offsetParent!==null;});
+              const loose=top.filter(c=>!c.querySelector(':scope > .card-h')&&!c.classList.contains('f81')&&!c.classList.contains('nofold')&&!c.classList.contains('mcard')&&f81Head(c));
+              return {n:top.length,f:top.filter(c=>c.querySelector(':scope > .card-h')||c.classList.contains('f81')).length,loose:loose.map(c=>(c.textContent||'').trim().slice(0,40)),all:!!v.querySelector('.f81-all'),h:document.documentElement.scrollHeight};}""", t)
+            CK(not r['loose'], '%s · %s: подразделов %d, сворачиваются %d, без ▾ с заголовком — %s' % (sv, t, r['n'], r['f'], r['loose'] or 'нет'))
+            if r['all']:
+                h1 = pg.evaluate("()=>{ACT.fold81all({v:'0'});return document.documentElement.scrollHeight;}")
+                h2 = pg.evaluate("()=>{ACT.fold81all({v:'1'});return document.documentElement.scrollHeight;}")
+                CK(h1 < h2, '%s · %s: «Свернуть всё» — высота %d → %d (развёрнуто — %d)' % (sv, t, h2, h1, h2))
+                pg.evaluate("()=>ACT.fold81all({v:'0'})")
+        # свёрнутое остаётся свёрнутым после «Следующего месяца»
+        r = pg.evaluate("""()=>{tab='fin';render();ACT.fold81all({v:'1'});const h=document.querySelector('#view .f81-h');if(!h)return null;const k=h.dataset.k;ACT.fold81({k});const a=isOpen(k,true);
+          G.pending=[];step();G.pending=[];tab='fin';render();const h2=document.querySelector('#view [data-k="'+k+'"]');return {k,a,b:isOpen(k,true),folded:!!(h2&&h2.closest('.f81').classList.contains('folded'))};}""")
+        CK(r and r['a'] is False and r['b'] is False and r['folded'], '%s: свёрнутый подраздел «Финансов» (%s) после хода остался свёрнутым' % (sv, r and r['k']))
+        pg.evaluate("()=>ACT.fold81all({v:'1'})")
+    # заголовки «Финансов» — как в «Заводе» (h2)
+    r = pg.evaluate("""()=>{tab='fin';render();const L=[...document.querySelectorAll('#view .f81-t')].map(e=>({t:e.textContent.replace(/[▾▴]/g,'').trim(),fs:parseFloat(getComputedStyle(e).fontSize)}));
+      tab='plant';render();const h=document.querySelector('#view h2');return {L,h2:h?parseFloat(getComputedStyle(h).fontSize):0};}""")
+    CK(len(r['L']) >= 3 and all(abs(x['fs'] - r['h2']) < 0.5 for x in r['L']), '«Финансы»: заголовки подразделов того же размера, что h2 «Завода» (%s px): %s' % (r['h2'], ', '.join('%s %s' % (x['t'][:22], x['fs']) for x in r['L'])))
+    pg.screenshot(path=out + 'fin_headers.png', full_page=True)
+    # ---------- 81.4, п. 2: кредит — в кнопке, под кнопкой ничего ----------
+    CK(load(pg, 'honda-1971-04'), 'сохранение honda-1971-04 загрузилось снова')
+    r = pg.evaluate("""()=>{const s=G;s.cash=2000;s.loan=0;tab='plant';render();const v=document.getElementById('view');const B=[...v.querySelectorAll('button[data-cr]')];
+      return {n:B.length,notes:v.querySelectorAll('.cr80-note').length,top:v.querySelectorAll('.cr81-top').length,cls:B.every(b=>b.classList.contains('cr81')),txt:B.slice(0,3).map(b=>b.textContent.replace(/\\s+/g,' ').trim()),title:B[0]?B[0].title:''};}""")
+    CK(r['n'] >= 1 and r['notes'] == 0 and r['cls'] and all('в кредит · +' in t and '/мес.' in t for t in r['txt']), '«Завод» при пустой кассе: %d кнопок в кредит, своего вида, без абзаца под кнопкой: «%s»' % (r['n'], r['txt'][0][-70:] if r['txt'] else ''))
+    CK(r['top'] == 1 and 'годовых' in r['title'] and 'Долг станет' in r['title'], 'долг — одной строкой вверху вкладки; подробности — в подсказке кнопки: «%s»' % r['title'][:120])
+    pg.screenshot(path=out + 'plant_credit.png')
+    r = pg.evaluate("""()=>{const s=G;s.cash=100;s.loan=maxLoan(s);tab='plant';render();const v=document.getElementById('view');const B=[...v.querySelectorAll('button[data-no]')];
+      return {n:B.length,notes:v.querySelectorAll('.cr80-note').length,dis:B.every(b=>b.disabled),txt:B.slice(0,2).map(b=>b.textContent.replace(/\\s+/g,' ').trim()),fin:!!v.querySelector('.cr81-top [data-act=jump][data-k=fin]')};}""")
+    CK(r['n'] >= 1 and r['notes'] == 0 and r['dis'] and all('не хватает' in t for t in r['txt']) and r['fin'], 'кредит исчерпан: кнопки серые, «не хватает …» в самой кнопке, «Финансы» — ссылкой в строке долга: «%s»' % (r['txt'][0][-60:] if r['txt'] else ''))
+    CK(pg.evaluate("()=>ERRLOG.list.length") == 0 and not errs, 'журнал ошибок пуст, ошибок страницы нет %s' % (errs[:2] if errs else pg.evaluate("()=>ERRLOG.list.slice(0,2).map(e=>e.msg||JSON.stringify(e).slice(0,160))")))
+    ctx.close(); b.close()
+print('OK: %d из %d' % (ok, ok + bad) if not bad else 'FAILED %d (прошло %d)' % (bad, ok))
+sys.exit(1 if bad else 0)

@@ -1205,3 +1205,17 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 .r-pit.lane{color:#ffd66b;font-size:22px}
 @keyframes pitBlink{50%{opacity:.12}}
 #raceScreen.filming .r-pit{visibility:hidden}
+/* 0.81 (81.4, 81.16): подразделы сворачиваются везде; кредит — в кнопке; заголовки подразделов одного вида */
+.f81-h{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+h2.f81-h,h3.f81-h,.label.f81-h{display:flex;align-items:center;gap:8px}
+.f81-h>.f81-i{font-style:normal;color:var(--brass);font-size:15px;margin-left:auto;padding-left:6px;flex:none;font-family:var(--sans);letter-spacing:0}
+.f81.folded>:not(.f81-h){display:none!important}
+.f81.folded{padding-top:12px;padding-bottom:12px}
+.f81-t{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:var(--text)}
+.f81-all{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
+.f81-all .chip{padding:4px 8px;font-size:12px}
+.btn.cr81,.chip.cr81{border-style:solid;border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn);white-space:normal;max-width:100%}
+.btn.cr81-no,.chip.cr81-no{white-space:normal;max-width:100%}
+.cr81 .cr80-in{color:var(--warn);opacity:1}
+.cr81-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;padding:6px 10px;border:1px solid var(--line-soft);border-radius:6px;color:var(--muted)}
+.cr81-top .chip{padding:3px 8px;font-size:12px}
