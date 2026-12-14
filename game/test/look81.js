@@ -62,7 +62,9 @@ const S5=[['wedge70',{style:'sport',b:'b73',y:1973}],['pontoon50',{style:'sedan'
   ['mil_bmp',{style:'truck',b:'b63',y:1967,cc:'ru',wheel:'disc'}],['mil_bmp',{style:'truck',b:'b63',y:1988,cc:'ru',wheel:'disc'}],
   ['mil_marder',{style:'truck',b:'b63',y:1972,cc:'de',wheel:'disc'}],['mil_marder',{style:'truck',b:'b63',y:1995,cc:'de',wheel:'disc'}],
   ['mil_mbt',{style:'truck',b:'b64',y:1965,cc:'ru',wheel:'disc'}],['mil_mbt',{style:'truck',b:'b64',y:1975,cc:'us',wheel:'disc'}],['mil_mbt',{style:'truck',b:'b64',y:1985,cc:'us',wheel:'disc'}],['mil_mbt',{style:'truck',b:'b64',y:1995,cc:'ru',wheel:'disc'}],
-  ['mil_mtank',{style:'truck',b:'b39',y:1939,cc:'us',wheel:'disc'}],['mil_mtank',{style:'truck',b:'b39',y:1950,cc:'ru',wheel:'disc'}],['mil_mtank',{style:'truck',b:'b39',y:1955,cc:'us',wheel:'disc'}]];
+  ['mil_mtank',{style:'truck',b:'b39',y:1939,cc:'us',wheel:'disc'}],['mil_mtank',{style:'truck',b:'b39',y:1950,cc:'ru',wheel:'disc'}],['mil_mtank',{style:'truck',b:'b39',y:1955,cc:'us',wheel:'disc'}],
+  // трёхколёсный грузовичок (46m9-tri81.js): три колеса, у открытых — без стёкол
+  ['tri81',{style:'truck',b:'b81t1',y:1931,wheel:'wire'}],['tri81',{style:'truck',b:'b81t2',y:1950,wheel:'wire'}],['tri81',{style:'truck',b:'b81t3',y:1958,wheel:'disc'}],['tri81',{style:'truck',b:'b81t4',y:1965,wheel:'disc'}],['tri81',{style:'truck',b:'b81t4',y:1973,wheel:'disc'}],['tri81',{style:'truck',b:'b81t3',y:1962,wheel:'disc'}]];
 const NOGLASS={moto60:1,vet00:1,gp10:1,moto10:1,gp25:1,gp40:1,moto25:1,moto80:1,scoot80:1,moped80:1,formula60:1,formula80:1};
 const TRK=k=>/^mil_/.test(k)&&k!=='mil_apc8';   // гусеничные: ведущее колесо и ленивец над землёй, катки спрятаны в гусенице
 S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',num:0},S0);const k0=k;k=k+(ix>4?' '+S0.style+' '+S0.y:'');CK(body81Kind(S)===k0,k+': вид по кузову и году');
@@ -70,12 +72,12 @@ S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',n
   CK(M&&L&&M.b81===k0,k+': строится '+e);if(!M)return;
   CK(M.F.length>3000&&L.F.length<M.F.length*0.5,k+': уровни детализации '+M.F.length+' / '+L.F.length);
   // колёса: стоят на земле; кузов в объём шины не заходит
-  const W=M.wheels||[];CK(W.length>=2,k+': колёса');
+  const W=M.wheels||[];CK(W.length>=2,k+': колёса');if(k0==='tri81')CK(W.length===3&&W[0][3]<0&&W[1][3]>0&&W[2][3]>0,k+': ровно три колеса, переднее рулевое');
   W.forEach((w,i)=>{if(TRK(k0)){CK(w[1]>0.2&&w[1]<1.0&&Math.abs(w[0])>0.5,k+': колесо '+(i+1)+' (ленивец/ведущее) в гусенице');return;}const r=Math.abs(w[3]);CK(Math.abs(w[1]-r)<0.025,k+': колесо '+(i+1)+' на земле (низ '+(w[1]-r).toFixed(3)+')');
     let hit=0;M.F.forEach(f=>{if(f.w||f.l===3)return;f.p.forEach(q=>{const dx=Math.abs(q[0]-w[0]),d=Math.hypot(q[1]-w[1],q[2]-w[2]);if(dx<0.05&&d<r*0.93&&d>r*0.72)hit++;});});
     CK(hit===0||((k0==='moto10'||k0==='moto25')&&i===1&&hit<=4),k+': колесо '+(i+1)+' в арке — кузов не врезается в шину ('+hit+' точек'+(k0==='moto10'?'; у ременного мотоцикла ремень лежит на шкиве обода':'')+')');});
   // стёкла прозрачные (материал стекла), у мотоцикла — нет
-  const gl=M.F.filter(f=>f.mat===MATS.glass).length;CK(NOGLASS[k0]||(k0==='open10'&&S0.y<1910)||gl>20,k+': стёкла — '+gl+' граней');
+  const gl=M.F.filter(f=>f.mat===MATS.glass).length;CK(NOGLASS[k0]||(k0==='tri81'&&(S0.b==='b81t1'||S0.b==='b81t2'))||(k0==='open10'&&S0.y<1910)||gl>20,k+': стёкла — '+gl+' граней');
   // водитель внутри кузова
   const cr=M.F.filter(f=>f.l===3);CK(cr.length>50,k+': водитель есть');
   if(cr.length){let a=[9,9,9],b=[-9,-9,-9];M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{for(let i=0;i<3;i++){a[i]=Math.min(a[i],q[i]);b[i]=Math.max(b[i],q[i]);}});});
