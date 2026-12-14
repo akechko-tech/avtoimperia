@@ -72,7 +72,7 @@ function step(){
   r.hrsUsed=act.reduce((a,md,i)=>a+(md._cp?md._cp.m||0:0)*hrs[i],0)+(r.milH||0);
   // поставки по заказам — в первую очередь
   s.orders=(s.orders||[]).filter(o=>{const md=act.find(m=>m.id===o.md);const need=Math.ceil(o.left/Math.max(1,o.due-mi(s)));
-    if(md){const n=Math.min(o.left,md.stock,need*2);if(n>0){md.stock-=n;o.left-=n;r.ord+=n*o.price;if(isMoto(md))r.mordN=(r.mordN||0)+n;else r.ordN+=n;md.totalSold+=n;md.ordSold=(md.ordSold||0)+n;}}
+    if(md){const x81=typeof ordExtra81==='function'?ordExtra81(md):0,n=Math.min(o.left,md.stock,need*2+x81);if(x81&&n>need*2)ordExtra81(md,n-need*2);/* 0.81 (81.12, 81.29): сделанное свободными местами сверх графика — сдать сразу */if(n>0){md.stock-=n;o.left-=n;r.ord+=n*o.price;if(isMoto(md))r.mordN=(r.mordN||0)+n;else r.ordN+=n;md.totalSold+=n;md.ordSold=(md.ordSold||0)+n;}}
     const shw=String(o.id).startsWith('show-'),pl80=typeof planIsOrder==='function'&&planIsOrder(o)&&!!s.plan80;
     if(pl80&&o.left<=0){try{planXDone(s,o);}catch(_){errQuiet(_);}if(!/^planx-/.test(String(o.id)))addLog(`Строка плана закрыта: «${md?md.name:''}» — сданы все ${fmtN(o.n)}.`,'good');return false;}
     if(pl80&&mi(s)>=o.due)return false;   // 0.80 (8.48): несданное по плану — в приговор года (11p-plan80.js), неустойки нет
