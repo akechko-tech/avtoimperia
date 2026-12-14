@@ -6,10 +6,10 @@
 const DMARG81={us:{1895:0.16,1910:0.16,1917:0.18,1923:0.24,1929:0.24,1935:0.2,1940:0.214,1946:0.2,1958:0.12,1963:0.147,1975:0.13,1987:0.1,1994:0.066,1999:0.064},
   jp:{1950:0.2,1963:0.096,1997:0.096},uk:{1985:0.13,1991:0.16,1998:0.1},fr:{1985:0.13,1998:0.13}};
 function dMarg81(c,t){const T=DMARG81[c],U=DMARG81.us;if(T){const ys=Object.keys(T).map(Number);if(t>=Math.min(...ys))return tabAt(T,t);}return tabAt(U,t);}
-const DPOL81_K={low:0.75,std:1,high:1.25};
-{const f0=dMargin;dMargin=function(s){s=s||G;try{if(s&&s.y){const k=DPOL81_K[s.dpol]||1;return Math.round(dMarg81(s.country,yf(s))*k*1000)/1000;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+const DPOL81_K={low:0.75,std:1,high:1.25};let DMARG81_ON=true;   // false — прежние 12/16/20 % на весь век (сценарии проверок, выверенные под 16 %)
+{const f0=dMargin;dMargin=function(s){s=s||G;try{if(DMARG81_ON&&s&&s.y){const k=DPOL81_K[s.dpol]||1;return Math.round(dMarg81(s.country,yf(s))*k*1000)/1000;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 // подписи политики — с числами года
-for(const k of ['low','std','high'])if(DPOL[k]){const d0=DPOL[k].d;Object.defineProperty(DPOL[k],'d',{get(){try{if(typeof G!=='undefined'&&G&&G.y){const m=Math.round(dMarg81(G.country,yf(G))*DPOL81_K[k]*1000)/10;
+for(const k of ['low','std','high'])if(DPOL[k]){const d0=DPOL[k].d;Object.defineProperty(DPOL[k],'d',{get(){try{if(DMARG81_ON&&typeof G!=='undefined'&&G&&G.y){const m=Math.round(dMarg81(G.country,yf(G))*DPOL81_K[k]*1000)/10;
   return k==='std'?`${String(m).replace('.',',')} % цены — как у всех в ${G.y} году`:d0.replace(/^\d+% цены/,`${String(m).replace('.',',')} % цены`);}}catch(e){errQuiet(e);}return d0;},enumerable:true,configurable:true});}
 // и сама доля в кнопках «Скидка дилерам» (там читают DPOL[k].m) — маржа года
-for(const k of ['low','std','high'])if(DPOL[k]){const m0=DPOL[k].m;Object.defineProperty(DPOL[k],'m',{get(){try{if(typeof G!=='undefined'&&G&&G.y)return Math.round(dMarg81(G.country,yf(G))*DPOL81_K[k]*1000)/1000;}catch(e){errQuiet(e);}return m0;},enumerable:true,configurable:true});}
+for(const k of ['low','std','high'])if(DPOL[k]){const m0=DPOL[k].m;Object.defineProperty(DPOL[k],'m',{get(){try{if(DMARG81_ON&&typeof G!=='undefined'&&G&&G.y)return Math.round(dMarg81(G.country,yf(G))*DPOL81_K[k]*1000)/1000;}catch(e){errQuiet(e);}return m0;},enumerable:true,configurable:true});}

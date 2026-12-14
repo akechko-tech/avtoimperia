@@ -32,8 +32,8 @@ function prof81Table(h){if(PROF81_C[h])return PROF81_C[h];const P=PIONEERS[h],b=
   for(const k in b){if(k==='seg'){T.seg={};for(const g in b.seg)T.seg[g]=prof81Period(h,'seg',b.seg[g],PROF81_RE[g]?g:'people');}
     else if(!PROF81_SKIP.has(k)&&typeof b[k]==='number'&&PROF81_KEY[k])T[k]=prof81Period(h,k,b[k]);}return PROF81_C[h]=T;}
 function prof81K(p,t){if(!p)return 1;const d=t<p[0]?p[0]-t:t>p[1]+1?t-p[1]-1:0;return Math.max(0.5,1-0.05*d);}
-let PROF81_PC=null;
-{const f0=PB;PB=function(){const b=f0.apply(this,arguments);try{const s=G;if(!s||!b||s.brandRef||!HERO_PASS80[s.pioneer]||s.mode==='racer')return b;const t=yf(s),ck=mi(s);
+let PROF81_PC=null,PROF81_ON=true;   // PROF81_ON=false — черты героя без годов (проверки движка заезда)
+{const f0=PB;PB=function(){const b=f0.apply(this,arguments);try{const s=G;if(!PROF81_ON||!s||!b||s.brandRef||!HERO_PASS80[s.pioneer]||s.mode==='racer')return b;const t=yf(s),ck=mi(s);
     if(PROF81_PC&&PROF81_PC.b===b&&PROF81_PC.s===s&&PROF81_PC.t===ck)return PROF81_PC.o;const T=prof81Table(s.pioneer),o={...b};let ch=false;
     for(const k in T){if(k==='seg'){const sg={...(b.seg||{})};for(const g in T.seg){const kk=prof81K(T.seg[g],t);if(kk<1&&sg[g]!=null){sg[g]=1+(sg[g]-1)*kk;ch=true;}}o.seg=sg;continue;}
       const kk=prof81K(T[k],t);if(kk<1&&o[k]!=null){o[k]=(k==='race'||k==='raceRep')?o[k]*kk:1+(o[k]-1)*kk;ch=true;}}
