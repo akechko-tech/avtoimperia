@@ -51,6 +51,7 @@ lap80.js t=300
 tracks81.js t=300
 look80.js t=300
 look81.js t=300
+leg81.js t=300
 sky80.js t=600
 v77.js
 v76.js
