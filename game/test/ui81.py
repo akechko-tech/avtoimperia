@@ -139,9 +139,9 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     a1 = pg.evaluate("()=>({xp:!!document.getElementById('xpopBg'),sh:!sheet.hidden})")
     # событие месяца может прийти между нажатиями (в CI медленнее) — очищаем очередь и жмём Esc в одном шаге
-    pg.evaluate("()=>{G.pending=[];G.achShow81=[];const t=document.activeElement||document.body;t.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));}"); pg.wait_for_timeout(150)
+    d2 = pg.evaluate("()=>{G.pending=[];G.achShow81=[];const t=document.activeElement||document.body;const sh0=!sheet.hidden;const ok=t.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));return {sh0,ok,tag:t.tagName,id:t.id||t.className||'',busy:kbd81Busy(),hid:sheet.hidden,ux:!!document.getElementById('ux1')};}"); pg.wait_for_timeout(150)
     a2 = pg.evaluate("()=>({dbg:JSON.stringify({R:!!R,FL:!!(FL&&FL.on),REEL:!!REEL,d:draft&&Object.keys(draft).slice(0,5),lock:draft&&draft.lock,ev:evHold,p:G.pending.length,ov:G.over}),sh:!sheet.hidden&&!!document.getElementById('ux1'),other:!sheet.hidden?sb.textContent.slice(0,60):'',back:document.activeElement&&document.activeElement.tagName==='BUTTON'&&!!document.activeElement.closest('#view')})")
-    CK(r['inSheet'] and not a1['xp'] and a1['sh'] and not a2['sh'] and (a2['back'] or a2['other']), 'UX-01: фокус — в лист; Esc закрывает подсказку, второй Esc — лист, фокус возвращается к кнопке (%s %s)' % (a1, a2))
+    CK(r['inSheet'] and not a1['xp'] and a1['sh'] and not a2['sh'] and (a2['back'] or a2['other']), 'UX-01: фокус — в лист; Esc закрывает подсказку, второй Esc — лист, фокус возвращается к кнопке (%s %s %s)' % (a1, d2, a2))
     pg.evaluate("()=>{G.pending=[{title:'проба',kicker:'',deck:'',opts:[]}];openSheet('<p>событие</p>');}")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
     CK(pg.evaluate("()=>{const v=!sheet.hidden;G.pending=[];closeSheet();return v;}"), 'UX-01: лист с неразобранным событием Esc не закрывает (как «Назад» Android)')
