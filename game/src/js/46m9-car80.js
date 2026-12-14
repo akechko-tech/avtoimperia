@@ -26,20 +26,20 @@ B81_PICK.push(S=>{if(!S||typeof S.y!=='number'||!S.b)return '';const st=S.style|
 function c80Cfg(k){
   const C={
     aero:{z0:-2.4,z1:2.34,wb:2.69,r:0.315,H:0.9,tF:0.72,tw:0.2,trk:1.5,yt:[[-2.4,0.8],[-2.3,0.94],[-2.0,0.99],[-1.0,1.0],[0.7,0.95],[1.6,0.87],[2.2,0.79],[2.34,0.7]],ym:0.74,ysb:0.3,
-      zWb:1.02,zWt:0.4,zRt:-1.0,zRb:-1.62,yR:1.42,rear:'notch',qRear:0,rgl:0.3,tum:0.86,ru:3,rc:0.16,bow:0.03,n:4.6,tuck:0.08,sL:0.42,cutS:0.62,uS:0.56,zB:[-0.2],
+      zWb:1.02,zWt:0.4,zRt:-1.0,zRb:-1.62,yR:1.42,rear:'notch',qRear:0,rgl:0.3,tum:0.86,ru:3,rc:0.16,bow:0.03,n:4.6,tuck:0.03,sL:0.42,cutS:0.62,uS:0.56,zB:[-0.2],
       seat:0.46,fy:0.24,bY:0.46,gx:0.28,gy0:0.5,gy1:0.6,lx:0.62,ly:0.6,lr:0.08,doors:4,hatch:0,dash:0.36,drvR:0.2,arch:0.055,tilt:0.6,rw:0.35,vk:1},
-    hatch91:{z0:-1.98,z1:2.06,wb:2.47,r:0.295,H:0.84,tF:0.66,tw:0.18,trk:1.4,yt:[[-1.98,0.84],[-1.9,0.92],[-1.6,0.94],[-0.6,0.92],[0.6,0.88],[1.45,0.8],[1.92,0.74],[2.06,0.66]],ym:0.64,ysb:0.3,
-      zWb:0.88,zWt:0.28,zRt:-1.2,zRb:-1.8,yR:1.43,rear:'fast',qRear:0.3,rgl:0.3,tum:0.8,ru:3.4,rc:0.2,bow:0.02,n:4.4,tuck:0.09,sL:0.4,cutS:0.62,uS:0.58,zB:[-0.1],
+    hatch91:{z0:-1.98,z1:2.06,wb:2.47,r:0.295,H:0.84,tF:0.66,tw:0.18,trk:1.4,yt:[[-1.98,0.84],[-1.9,0.92],[-1.6,0.94],[-0.6,0.92],[0.6,0.88],[1.45,0.8],[1.92,0.74],[2.06,0.66]],ym:0.69,ysb:0.3,
+      zWb:0.88,zWt:0.28,zRt:-1.2,zRb:-1.8,yR:1.43,rear:'fast',qRear:0.3,rgl:0.3,tum:0.8,ru:3.4,rc:0.2,bow:0.02,n:4.4,tuck:0.03,sL:0.4,cutS:0.62,uS:0.58,zB:[-0.1],
       seat:0.46,fy:0.23,bY:0.42,gx:0.26,gy0:0.46,gy1:0.55,lx:0.55,ly:0.56,lr:0.075,doors:4,hatch:1,dash:0.32,drvR:0.19,arch:0.05,tilt:0.62,rw:0.35,vk:0.8},
     minivan:{z0:-2.2,z1:2.28,wb:2.85,r:0.325,H:0.88,tF:0.71,tw:0.2,trk:1.5,yt:[[-2.2,1.0],[-2.1,1.09],[-1.8,1.12],[-0.4,1.12],[0.8,1.06],[1.45,0.93],[1.9,0.83],[2.18,0.75],[2.28,0.66]],ym:0.76,ysb:0.31,
-      zWb:1.45,zWt:0.5,zRt:-1.86,zRb:-2.1,yR:1.63,rear:'fast',qRear:0.5,rgl:0.3,tum:0.9,ru:3.2,rc:0.14,bow:0.02,n:4.6,tuck:0.07,sL:0.4,cutS:0.62,uS:0.6,zB:[0.25,-0.75],
+      zWb:1.45,zWt:0.5,zRt:-1.86,zRb:-2.1,yR:1.63,rear:'fast',qRear:0.5,rgl:0.3,tum:0.9,ru:3.2,rc:0.14,bow:0.02,n:4.6,tuck:0.03,sL:0.4,cutS:0.62,uS:0.6,zB:[0.25,-0.75],
       seat:0.62,fy:0.3,bY:0.46,gx:0.3,gy0:0.5,gy1:0.58,lx:0.6,ly:0.6,lr:0.08,doors:3,hatch:1,dash:0.4,drvR:0.2,arch:0.06,tilt:0.4,rw:0.2,vk:0.35},
     crossover:{z0:-1.92,z1:2.06,wb:2.41,r:0.345,H:0.84,tF:0.67,tw:0.2,trk:1.42,yt:[[-1.92,1.04],[-1.84,1.12],[-1.5,1.14],[-0.4,1.1],[0.7,1.0],[1.5,0.95],[1.95,0.88],[2.06,0.78]],ym:0.86,ysb:0.4,
-      zWb:0.92,zWt:0.36,zRt:-1.62,zRb:-1.86,yR:1.65,rear:'fast',qRear:0.4,rgl:0.3,tum:0.9,ru:3.2,rc:0.14,bow:0.02,n:4.8,tuck:0.06,sL:0.4,cutS:0.62,uS:0.6,zB:[-0.1],
+      zWb:0.92,zWt:0.36,zRt:-1.62,zRb:-1.86,yR:1.65,rear:'fast',qRear:0.4,rgl:0.3,tum:0.9,ru:3.2,rc:0.14,bow:0.02,n:4.8,tuck:0.03,sL:0.4,cutS:0.62,uS:0.6,zB:[-0.1],
       seat:0.6,fy:0.4,bY:0.55,gx:0.26,gy0:0.56,gy1:0.66,lx:0.58,ly:0.7,lr:0.075,doors:4,hatch:1,dash:0.36,drvR:0.2,arch:0.07,tilt:0.5,rw:0.2,vk:0.4,clad:0.22},
-    tallkei:{z0:-1.52,z1:1.6,wb:2.33,r:0.26,H:0.67,tF:0.5,tw:0.13,trk:1.14,yt:[[-1.52,0.86],[-1.45,0.95],[-1.2,0.97],[-0.4,0.97],[0.5,0.93],[1.1,0.85],[1.45,0.77],[1.6,0.68]],ym:0.66,ysb:0.27,
-      zWb:0.92,zWt:0.5,zRt:-1.36,zRb:-1.48,yR:1.62,rear:'fast',qRear:0.3,rgl:0.3,tum:0.9,ru:3.6,rc:0.12,bow:0.015,n:5,tuck:0.07,sL:0.4,cutS:0.62,uS:0.6,zB:[],
-      seat:0.5,fy:0.26,bY:0.38,gx:0.2,gy0:0.5,gy1:0.58,lx:0.46,ly:0.6,lr:0.06,doors:2,hatch:1,dash:0.3,drvR:0.17,arch:0.05,tilt:0.5,rw:0.1,vk:0.2,xd:0.27}};
+    tallkei:{z0:-1.52,z1:1.6,wb:2.33,r:0.27,H:0.67,tF:0.5,tw:0.14,trk:1.14,yt:[[-1.52,0.86],[-1.45,0.95],[-1.2,0.97],[-0.4,0.97],[0.5,0.93],[1.1,0.85],[1.45,0.77],[1.6,0.68]],ym:0.68,ysb:0.34,
+      zWb:0.92,zWt:0.5,zRt:-1.36,zRb:-1.48,yR:1.62,rear:'fast',qRear:0.3,rgl:0.3,tum:0.9,ru:3.6,rc:0.12,bow:0.015,n:5,tuck:0.03,sL:0.4,cutS:0.62,uS:0.6,zB:[],
+      seat:0.5,fy:0.26,bY:0.38,gx:0.2,gy0:0.5,gy1:0.58,lx:0.46,ly:0.6,lr:0.06,doors:2,hatch:1,dash:0.3,drvR:0.17,arch:0.075,tilt:0.5,rw:0.1,vk:0.2,xd:0.27}};
   return C[k];}
 
 // Панель 1980–1990-х: стрелочные приборы под козырьком (два больших и малые) или цифровая шкала; дефлекторы; центральная стойка с
@@ -79,7 +79,7 @@ function c80(X,kind){const {M,S,hi}=X,y=S.y||1990,C0=c80Cfg(kind),V=(S.nv?null:b
   aero=k==='aero',hat=k==='hatch91',van=k==='minivan',suv=k==='crossover',tiny=k==='tallkei';
   // ---- размеры: у легенды — свой разброс ----
   const wk=vs(12,-0.025,0.03,0),H=C0.H+wk*(tiny?0.6:1),dW=vs(6,-0.07,0.08,0)*(van?0.6:1),zWb=C0.zWb+dW,zWt=C0.zWt+dW+vs(7,-0.06,0.07,0),zRb=C0.zRb+vs(8,-0.1,0.1,0)*C0.vk,zRt=Math.max(zRb+C0.rw,C0.zRt+vs(9,-0.12,0.12,0)*C0.vk),
-    z0=C0.z0-vs(4,-0.05,0.1,0),z1=C0.z1+vs(5,-0.08,0.1,0),wb=C0.wb+vs(1,-0.06,0.08,0),zF=wb/2,zR=-wb/2,r=C0.r+vs(2,-0.01,0.014,0),tF=C0.tF+vs(3,-0.015,0.02,0)+wk,
+    z0=C0.z0-vs(4,-0.05,0.1,0),z1=C0.z1+vs(5,-0.08,0.1,0),wb=C0.wb+vs(1,-0.06,0.08,0),zF=wb/2,zR=-wb/2,r=C0.r+vs(2,-0.01,0.014,0),tF=H*0.97-C0.tw*0.55-0.015+vs(3,-0.012,0.012,0),
     yk=vs(10,-0.05,0.06,0),nk=vs(11,-0.04,0.05,0),yR0=C0.yR+yk,tw=C0.tw+vs(14,-0.01,0.015,0);
   // ---- черты (паспорт главнее случайного выбора) ----
   const gDef=aero||hat?(y90?'none':'slot'):van?(y90?'none':'slot'):suv?'wide':'slot';
@@ -102,7 +102,7 @@ function c80(X,kind){const {M,S,hi}=X,y=S.y||1990,C0=c80Cfg(kind),V=(S.nv?null:b
   // ---- кузов ----
   const yt0=C0.yt.map(([z,v],i,a)=>[z===C0.z0?z0:z===C0.z1?z1:z,v+(i>=2&&i<a.length-2?nk*(i<=3?0.6:0.9):0)+(i>=3?yk*0.3:0)]),yt=b81Mono(yt0),ymv=C0.ym+vs(13,-0.03,0.03,0);
   const hwP=[[z0,0],[z0+0.006,0.5*H],[z0+0.04,0.78*H],[z0+0.17,0.92*H],[z0+0.5,0.985*H],[-0.8,H],[0.5,0.99*H],[z1-0.5,0.96*H],[z1-0.18,0.88*H],[z1-0.06,0.7*H],[z1-0.015,0.42*H],[z1,0]];
-  const archs=[[zF,r,r+C0.arch],[zR,r,r+C0.arch-0.005]],cutS=C0.cutS,nn=C0.n+(y90?-0.6:0)+(V?vs(15,-0.5,0.6,0):0);
+  const archs=[[zF,r,r+C0.arch],[zR,r,r+C0.arch+0.01]],cutS=C0.cutS,nn=C0.n+(y90?-0.6:0)+(V?vs(15,-0.5,0.6,0):0);
   const Sh=b81Shell(M,{z0,z1,col,N:22,n:nn,tuck:C0.tuck,sL:C0.sL,endK0:1.4,endK1:1.4,hw:b81Mono(hwP),
     ys:b81Mono([[z0,C0.ysb+0.16],[z0+0.12,C0.ysb+0.06],[-0.9,C0.ysb],[z1-0.5,C0.ysb],[z1-0.12,C0.ysb+0.06],[z1,C0.ysb+0.14]]),
     ym:z=>ymv+0.03*b81ss(z0,z0+0.8,z),yt,arches:archs,cut:{z0:zRb,z1:zWb,s:cutS},extraZ:hi?[zRt,zWt,-0.12,zWb+0.04,zWb-C0.dash-0.6-(tiny?0.38:0.46)*0.55]:[zRt,zWt],bulk:[[zWb,'#3a3330',-1],[zRb,'#3a3330',1]],
@@ -128,11 +128,11 @@ function c80(X,kind){const {M,S,hi}=X,y=S.y||1990,C0=c80Cfg(kind),V=(S.nv?null:b
     const lk0=vs(36,0.85,1.25,1),lx0=C0.lx+vs(37,-0.05,0.05,0),ly0=C0.ly+vs(38,-0.04,0.04,0),lw=(lampKind==='rect'?(aero?0.2:tiny?0.1:0.14):lampKind==='slim'?0.17:C0.lr)*lk0;
     [-1,1].forEach(sd=>{b81Patch(M,nose,sd*lx0-lw,sd*lx0+lw,ly0-lw*0.5,ly0+lw*0.5,1,1,0.006,'#f2ecd8','lens',{l:2});
       MTAG.l=1;b81Patch(M,tl,sd*(H*0.62)-0.1,sd*(H*0.62)+0.1,C0.bY+0.22,C0.bY+0.3,1,1,0.006,'#b3140c','lens',{l:1});MTAG.l=0;M.lamps.push([sd*H*0.62,C0.bY+0.26,z0+0.03]);});
-    if(bumpT!=='none'){const bc=bumpT==='chrome'?chrome:bumpT==='body'?col:'#1b1c1e';[true,false].forEach(front=>{const pts=[],yy=C0.bY,bx2=H*0.97;for(let q=0;q<=4;q++){const [p,n]=Sh.end(-bx2+2*bx2*q/4,yy,front);pts.push(b81add(p,n,0.06));}b81Tube(M,pts,0.05,bc,'paint',3);});}
+    if(bumpT!=='none'){const bc=bumpT==='chrome'?chrome:bumpT==='body'?col:'#1b1c1e';[true,false].forEach(front=>{const pts=[],yy=C0.bY,bx2=H*0.97;for(let q=0;q<=4;q++){const [p,n]=Sh.end(-bx2+2*bx2*q/4,yy,front);const qq=b81add(p,n,0.06);qq[2]=front?Math.max(qq[2],z1-0.3):Math.min(qq[2],z0+0.3);pts.push(qq);}b81Tube(M,pts,0.05,bc,'paint',3);});}
     if(S.num){b81Plate(M,nose,-0.22,0.22,C0.bY+0.07,C0.bY+0.14,{num:S.num});b81Plate(M,tl,-0.22,0.22,C0.bY+0.1,C0.bY+0.17,{num:S.num});}
     if(suv)b81Rev(M,[0,C0.yt[1][1]-0.1,z0-0.02],[0,0,-1],[[0.3,0],[0.33,0.1],[0.2,0.2]],8,'#1b1c1e','tyre');
     const xd0=(C0.xd||H*0.47),dz0=zWb-C0.dash,sy0=C0.seat+vs(17,-0.02,0.02,0),sz0=dz0-0.6,ds0=tiny?0.38:0.46,yt0b=belt+0.08;
-    X.drvF(xd0,sy0+0.03,sz0-ds0*0.55,dz0-0.24,yt0b-0.03);M.eye=[xd0,sy0+0.82,sz0-ds0*0.55+0.06];M.exh=[[0.3*H,C0.bY-0.06,z0]];
+    X.drvF(xd0,sy0+0.03,sz0-ds0*0.55,dz0-0.24,yt0b-0.03);M.eye=[xd0,sy0+0.76,sz0-ds0*0.55+0.06];M.eyeDown=0.42;M.exh=[[0.3*H,C0.bY-0.06,z0]];
     return {len:[z0-(bumpT==='none'?0:0.13)-(suv?0.2:0),z1+(bumpT==='none'?0:0.12)],track:C0.trk};}
   if(gr!=='none'){b81Patch(M,nose,-gx,gx,g0y,g1y,hi?10:3,2,0.004,'#121315','matte');
     const fr=(x0,x1,y0,y1)=>{[y0,y1].forEach(yy=>b81Rib(M,t=>nose(x0+(x1-x0)*t,yy),0,1,hi?14:4,0.02,0.007,gCol,gMat,{h:0.009}));[x0,x1].forEach(xx=>b81Rib(M,t=>nose(xx,y0+(y1-y0)*t),0,1,4,0.02,0.007,gCol,gMat,{h:0.009}));};
@@ -154,7 +154,7 @@ function c80(X,kind){const {M,S,hi}=X,y=S.y||1990,C0=c80Cfg(kind),V=(S.nv?null:b
     // указатели поворота
     if(hi){const [q,m]=nose(sd*(lx+(lampKind==='rect'||lampKind==='slim'?0.24*lk:0.15)),ly-(lampKind==='rect'||lampKind==='slim'?0.0:0.03));b81Rev(M,q,m,[[0.028,0],[0.02,0.012],[0.001,0.016]],8,'#e8a43a','lens');}});
   // бампер: чёрный пластиковый, в цвет кузова или (в начале 1980-х) хромовый брус
-  const bumpTube=(front)=>{const pts=[],yy=C0.bY+vs(40,-0.03,0.04,0),bx=H*0.97,n2=hi?14:5;for(let q=0;q<=n2;q++){const x=-bx+2*bx*q/n2,[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.06));}
+  const bumpTube=(front)=>{const pts=[],yy=C0.bY+vs(40,-0.03,0.04,0),bx=H*0.97,n2=hi?14:5;for(let q=0;q<=n2;q++){const x=-bx+2*bx*q/n2,[p,n]=Sh.end(x,yy,front);const qq=b81add(p,n,0.06);qq[2]=front?Math.max(qq[2],z1-0.3):Math.min(qq[2],z0+0.3);pts.push(qq);}
     const e0=pts[0],e1=pts[pts.length-1],dz2=front?-0.14:0.14;pts.unshift([e0[0]+0.02,yy,e0[2]+dz2]);pts.push([e1[0]-0.02,yy,e1[2]+dz2]);
     const bk=cb*vs(41,0.8,1.3,1),bc=bumpT==='chrome'?chrome:bumpT==='body'?col:'#1b1c1e',bm=bumpT==='chrome'?'chrome':bumpT==='body'?'paint':'matte';
     b81Tube(M,pts,0.05*bk,bc,bm,hi?8:3);if(hi)b81Tube(M,pts.map(p=>[p[0],p[1]-0.045*bk,p[2]]),0.03*bk,bc,bm,6);};
@@ -199,7 +199,7 @@ function c80(X,kind){const {M,S,hi}=X,y=S.y||1990,C0=c80Cfg(kind),V=(S.nv?null:b
   if(hi)b81Rev(M,[0.3*H,C0.bY-0.06,z0+0.04],[0,0,-1],[[0.03,0],[0.034,0.1],[0.026,0.11],[0.0,0.09]],10,'#c8ccd0','chrome');M.exh=[[0.3*H,C0.bY-0.06,z0]];
   // ---- салон: пол, сиденья, панель, руль, рычаги, водитель ----
   const fy=C0.fy,xd=(C0.xd||H*0.47),dashZ=zWb-C0.dash,sy=C0.seat+vs(17,-0.02,0.02,0),sz=dashZ-0.6,ds=tiny?0.38:0.46,sCol=y90?'#4a4a50':'#4a4640',sPl=y90?'#34343a':'#38342e';
-  mFace(M,[[-H*0.88,fy,zRb],[H*0.88,fy,zRb],[H*0.88,fy,zWb],[-H*0.88,fy,zWb]],'#2a2826','cloth',[0,fy-1,0]);
+  {const fw=Math.min(H*0.88,tF-0.12);mFace(M,[[-fw,fy,zRb],[fw,fy,zRb],[fw,fy,zWb],[-fw,fy,zWb]],'#2a2826','cloth',[0,fy-1,0]);}
   const sw=tiny?0.2:0.22;
   [-1,1].forEach(sd=>{X.seat(sd*xd,sz,sy,sw,ds,0.5,{col:sCol});b81Pleats(M,sd*xd-sw+0.02,sd*xd+sw-0.02,sy+0.002,sz-ds+0.02,sz-0.02,5,sPl);});
   const rz=Math.max(zRb+0.55,sz-ds-0.3);X.seat(0,rz,sy,H*0.66,0.42,0.46,{col:sCol});
@@ -209,7 +209,7 @@ function c80(X,kind){const {M,S,hi}=X,y=S.y||1990,C0=c80Cfg(kind),V=(S.nv?null:b
   const tilt=C0.tilt;c80Steer(M,xd,ytop-0.03,dashZ-0.26,C0.drvR,tilt,y);b81Column(M,{x:xd,y:ytop-0.08,z:dashZ-0.2,era:1990,fy,zp:dashZ+0.18});
   b81Inside(M,{x:xd,fy,zDash:dashZ,zHead:zWt-0.05,yHead:yR0-0.05,mini:1});
   X.drvF(xd,sy+0.03,sz-ds*0.55,dashZ-0.24,ytop-0.03);b81Legs(X,xd,sy+0.03,sz-ds*0.55,dashZ+0.2,fy+0.04,'#2a2e36');
-  M.eye=[xd,sy+0.82,sz-ds*0.55+0.06];
+  M.eye=[xd,sy+0.76,sz-ds*0.55+0.06];M.eyeDown=0.42;
   return {len:[z0-(bumpT==='none'?0:0.13)-(suv?0.2:0),z1+(bumpT==='none'?0:0.12)],track:C0.trk};}
 
 ['aero','hatch91','minivan','crossover','tallkei'].forEach(k=>{B81_KINDS[k]=b81Lite(X=>c80(X,k));});
