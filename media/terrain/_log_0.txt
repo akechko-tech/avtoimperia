@@ -1,13 +1,15 @@
 ==== terrain m81v_sarthe Ле-Ман, круг Сарты (выгрузка дорог) 1972
-  point None -> None fallback [47.956, 0.207]
-  point None -> None fallback [47.89, 0.23]
-  osm nodes 61432 ways 6219
-dem Copernicus_DSM_COG_10_N47_00_E000_00_DEM (682, 994) min nan max nan
-dem Copernicus_DSM_COG_10_N48_00_E000_00_DEM (128, 994) min nan max nan
-  elev 43.4 .. 77.8 smoothed 43.9 .. 72.8
-  places 14 forest 257 vine 0 water 83 rivers 65 coast 0 rails 132 removed {'reservoir': 17, 'aeroway': 56, 'industrial': 47, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 27 → 6 near + 6 far; cut by year {'late': 0, 'unknown': 9, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 4, 'ruins': 0} [('castle', 'Замок Юнодиер'), ('church', 'Церковь св. Марии Магдалины'), ('church', 'Церковь св. Стефана'), ('church', 'Часовня Люер'), ('church', 'Церковь св. Эгидия'), ('chapel', 'Часовня св. Христофора'), ('ruins', 'Замок Форетери'), ('cathedral', 'Собор Сен-Жюльен (Ле-Ман'), ('monastery', 'Эпо'), ('monastery', 'Аббатство св. Петра'), ('wall', 'Римская крепостная стена'), ('castle', 'Замок Монтертро')]
-  cover {1: 0.313, 2: 0.036, 3: 0.012, 4: 0.0}
-  palette {'meadow': [28, 44, 40], 'dry': [50, 64, 54], 'soil': [79, 86, 75], 'n': 1218}
-  osm81 dump 4676 ways
-  -> m81v_sarthe.json 1521 KB, 936 points, 19 segments, bridges [] rails 0 coast 0
+  point None -> None fallback [47.962, 0.185]
+  point None -> None fallback [47.962, 0.245]
+  point None -> None fallback [47.885, 0.245]
+  point None -> None fallback [47.885, 0.185]
+  osm nodes 90881 ways 9938
+dem Copernicus_DSM_COG_10_N47_00_E000_00_DEM (759, 1169) min nan max nan
+dem Copernicus_DSM_COG_10_N48_00_E000_00_DEM (209, 1169) min nan max nan
+  elev 40.8 .. 91.6 smoothed 41.0 .. 88.6
+  places 25 forest 373 vine 2 water 173 rivers 107 coast 0 rails 248 removed {'reservoir': 28, 'aeroway': 56, 'industrial': 70, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 71 → 17 near + 6 far; cut by year {'late': 0, 'unknown': 27, 'former': 0, 'modern': 2, 'strict': 0, 'noname': 9, 'ruins': 0} [('castle', 'Замок Юнодиер'), ('church', 'Церковь св. Эгидия'), ('church', 'Церковь св. Марии Магдалины'), ('church', 'Церковь св. Стефана'), ('church', 'Церковь св. Тересы'), ('church', 'Церковь св. Гервасия'), ('church', 'Церковь св. Мартина'), ('ruins', 'Замок Форетери'), ('church', 'Церковь св. Петра'), ('church', 'Церковь Христа'), ('church', 'Церковь Панорама'), ('church', 'Церковь св. Петра и Павла'), ('chapel', 'Часовня св. Христофора'), ('church', 'Церковь Сантр Эванжелик Протестан')]
+  cover {1: 0.3, 2: 0.046, 3: 0.034, 4: 0.0}
+  palette {'meadow': [35, 52, 43], 'dry': [65, 74, 61], 'soil': [102, 100, 86], 'n': 3543}
+  osm81 dump 7576 ways
+  -> m81v_sarthe.json 2421 KB, 2687 points, 27 segments, bridges [] rails 0 coast 0
