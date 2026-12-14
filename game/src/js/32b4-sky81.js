@@ -34,13 +34,14 @@ function sky81Start(){if(DEMO.on||!demoWanted())return false;const sc=sky81Pick(
           k.mesh=air3dMesh(x.md,sc.t,'');return k;});
         for(let i=0;i<12;i++){const cam=sky81Cam(0.016);fwBuildSome(80);fwSelect(cam.eye,frustumOf((()=>{const V=m4(),P=m4(),VP=m4();m4view(V,cam.eye,cam.rt,cam.up,cam.fw);m4persp(P,cam.fov,1.5,20,95000);return m4mul(VP,P,V);})()));}
       }catch(e){console.warn('demo sky',e);sky81Fail('ошибка сборки неба: '+(e&&e.message||e));return;}
-      setTimeout(()=>{if(FW)FW.loading=false;},2500);
+      S.fw=FW;setTimeout(()=>{if(FW&&FW===S.fw)FW.loading=false;},2500);
       const cap=document.getElementById('menuCap');if(cap)cap.innerHTML=`<b>Небо · ${esc(sc.n)}</b> · ${Math.floor(sc.t)}`;
       scr.hidden=false;MS.classList.add('live','ready');DEMO.fails=0;S.last=performance.now();DEMO.raf=requestAnimationFrame(sky81Loop);},30);});
   return true;}
 function sky81Fail(why){DEMO.err=why;const was=DEMO.sky81;demoStop();if(was&&!MS.hidden)setTimeout(()=>{if(!MS.hidden&&!R&&!DEMO.on)demoStart();},200);}
 function sky81Loop(now){const S=DEMO.sky81;if(!S||!DEMO.on){DEMO.raf=0;return;}DEMO.raf=requestAnimationFrame(sky81Loop);
   const dt=clamp((now-S.last)/1000,0,0.05);S.last=now;if(document.hidden)return;
+  if((typeof FL!=='undefined'&&FL.on)||(S.fw&&FW!==S.fw)){S.fw=null;demoStop();return;}   // начался полёт — мир полёта его, заставка уходит, не трогая мир
   if(typeof sheet!=='undefined'&&sheet&&!sheet.hidden)return;   // поверх меню открыт лист — небо на паузе
   for(const k of S.P)flKinStep(k,dt);S.pa+=dt*95;
   const cam=sky81Cam(dt),items=S.P.map((k,i)=>{const ax=flKinAxes(k),m=k.Mx||(k.Mx=new Float32Array(16));m4basis(m,ax.rt,ax.up,ax.fw,k.p);
@@ -63,6 +64,6 @@ function sky81Cam(dt){const S=DEMO.sky81,cv=G3.cv,asp=Math.max(0.3,((cv&&cv.clie
 // очередь заставки: машины · мотоциклы · машины · небо (каждая четвёртая — небо)
 {const f0=demoStart;demoStart=function(){if(!DEMO.on&&DEMO.n!==undefined&&(DEMO.n+1)%4===3&&!R&&demoWanted()){DEMO.n++;try{if(sky81Start())return;}catch(e){console.warn('demo sky',e);DEMO.on=false;DEMO.sky81=null;}}
   return f0.apply(this,arguments);};}
-{const f0=demoStop;demoStop=function(fail){const S=DEMO.sky81;if(S){DEMO.sky81=null;if(DEMO.raf)cancelAnimationFrame(DEMO.raf);DEMO.raf=0;try{fwDispose();}catch(e){console.warn(e);}
+{const f0=demoStop;demoStop=function(fail){const S=DEMO.sky81;if(S){DEMO.sky81=null;if(DEMO.raf)cancelAnimationFrame(DEMO.raf);DEMO.raf=0;if(!S.fw||FW===S.fw)try{fwDispose();}catch(e){console.warn(e);}
     if(!R){const was=DEMO.on;DEMO.on=false;const scr=document.getElementById('raceScreen');if(scr&&was){scr.hidden=true;scr.classList.remove('demo');}MS.classList.remove('ready');if(fail){MS.classList.remove('live');demoNote();}return;}}
   return f0.apply(this,arguments);};}
