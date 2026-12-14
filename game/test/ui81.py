@@ -105,6 +105,14 @@ with sync_playwright() as p:
         law:[hold81('us',1950)&&hold81('us',1950)[2],hold81('uk',1950)&&+hold81('uk',1950)[2].toFixed(3),hold81('uk',1975)&&hold81('uk',1975)[2],hold81('de',1960),hold81('de',1975)&&+hold81('de',1975)[2].toFixed(3),hold81('jp',1980)&&hold81('jp',1980)[2],hold81('se',1929)],more:/details class="more81"/.test(hh)};}""")
     CK(r['btn'] and r['now'] and r['more'], '81.13: кнопки «Взять долю · Держать долю · Максимум прибыли», строка «Сейчас: … реклама … скидка дилерам», пояснение — в «подробнее ▸»')
     CK(r['us'] and r['law'] == [0.6, 0.333, 0.25, None, 0.333, 0.5, None], 'порог по закону: США 1950 — 60 %%, Британия 1950 — треть, 1975 — четверть, ФРГ 1960 — нет, 1975 — треть, Япония 1980 — половина, Швеция 1929 — нет: %s' % r['law'])
+    # ---------- 81.14: «Финансы» — долг первой строкой, порядок способов, зрелость для облигаций и акций ----------
+    CK(load(pg, 'volvo-1931-12'), 'сохранение «Вольво» 1931 года — финансы')
+    r = pg.evaluate("""()=>{const s=G;tab='fin';render();const v=document.getElementById('view');const secs=[...v.querySelectorAll('section.card')].map(e=>e.id);const src=document.getElementById('fc-finsrc80');
+      const T=[...src.querySelectorAll('.card > b')].map(b=>b.textContent.trim());const M=mat81(s);return {secs,T,n:M.n,bond:M.bond.ok,ipo:M.ipo.ok,txt:src.innerText,debt:(document.getElementById('fc-findebt81')||{innerText:''}).innerText,loan:s.loan};}""")
+    CK('fc-findebt81' in r['secs'] and r['secs'].index('fc-findebt81') < r['secs'].index('fc-finhead80') and all(x.startswith('fc-finadv') or x in ('fc-findebt81',) or not x.startswith('fc-fin') for x in r['secs'][:r['secs'].index('fc-findebt81')]) and 'долг банку' in r['debt'].lower() and ('Погасить' in r['debt'] or r['loan'] < 1), '81.14: первая строка «Финансов» — долг банку%s: «%s»' % (' и «Погасить»' if r['loan'] >= 1 else '', ' '.join(r['debt'].split())[:120]))
+    CK([x.split('.')[0] for x in r['T']] == ['1', '2', '3', '4'] and 'Банк' in r['T'][0] and 'Партнёр' in r['T'][1] and 'облигации' in r['T'][2] and 'Акции' in r['T'][3], 'порядок: %s' % ' · '.join(r['T']))
+    CK((r['ipo'] or 'трёх прибыльных лет подряд (у вас' in r['txt']) and (r['bond'] or 'двух прибыльных лет подряд (у вас' in r['txt']), 'зрелость: прибыльных лет подряд — %d; облигации %s, акции %s, закрытые — с причиной' % (r['n'], 'открыты' if r['bond'] else 'закрыты', 'открыты' if r['ipo'] else 'закрыты'))
+    pg.screenshot(path=out + 'fin_volvo1931.png', full_page=True)
     CK(pg.evaluate("()=>ERRLOG.list.length") == 0 and not errs, 'журнал ошибок пуст, ошибок страницы нет %s' % (errs[:2] if errs else pg.evaluate("()=>ERRLOG.list.slice(0,2).map(e=>e.msg||JSON.stringify(e).slice(0,160))")))
     ctx.close(); b.close()
 print('OK: %d из %d' % (ok, ok + bad) if not bad else 'FAILED %d (прошло %d)' % (bad, ok))

@@ -75,3 +75,5 @@ function more81(root){if(!root||typeof root.querySelectorAll!=='function')return
 {const r0=render;render=function(){const x=r0.apply(this,arguments);try{more81(document.getElementById('view'));}catch(e){errQuiet(e);}return x;};}
 // 81.13: ручная цена в стране — стратегия «Своя», «Держать долю» выключается
 {const a0=ACT.pmk;ACT.pmk=d=>{try{if(G){G.cgoal81=G.cgoal81||{};G.cgoal81[d.c]='own';if(G.hold80)delete G.hold80[d.c];}}catch(e){errQuiet(e);}return a0(d);};}
+// 81.14: «Погасить часть» — заданная сумма из кассы
+ACT.repay81=d=>{const s=G,n=Math.min(s.loan||0,Math.floor(Math.max(0,s.cash)),Math.max(0,+d.n||0));if(n>0){s.loan=Math.round((s.loan-n)*100)/100;if(s.loan<1)s.loan=0;s.cash-=n;addLog(s.loan?`Погашено ${money(n)} кредита, осталось ${money(s.loan)}.`:`Кредит погашен полностью.`);}rerender();};
