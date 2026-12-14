@@ -112,6 +112,11 @@ def main():
         for r in ex.map(run, S):
             res.append(r)
             print(('  ok   ' if r['ok'] else '  КРАСНЫЙ ') + r['name'].ljust(22) + ('%4d с  ' % r['sec']) + r['last'][:90], flush=True)
+            if not r['ok'] and retry:   # 0.81: при повторе вывод первой попытки перезаписывается — строки провала в журнал CI
+                try:
+                    o = open(os.path.join(OUT, r['name'] + '.txt'), encoding='utf-8').read().split('\n')
+                    for x in [x for x in o if BAD.search(x)][:4]: print('      | ' + x.strip()[:600], flush=True)
+                except Exception: pass
     # 0.81 (CI tests81): красный набор повторяется по одному, без соседа — в CI четыре ядра на два набора, и тяжёлые 3D-наборы
     # рядом друг с другом не успевают (клик или снимок ждут 30 с). Повтор виден в итоге: «ok · повтор» и первая причина.
     for k in range(retry):

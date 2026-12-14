@@ -82,8 +82,8 @@ require('./harness.js')(`{
       s.y=1955;CK(techOld(md,s)===0,'до 1961 года правила нет');}
     // суперкары и старт Ламборгини
     seed(9);newGame('lamborghini','it','','normal','');{const s=G,md=s.models[0];CK(s.imp.us===1&&s.dealers.us>=3&&s.dealers.it<=12&&md.price===13900,'Ламборгини: импортёры с первого дня, дома — дюжина дилеров, цена 350 GT — 13 900');
-      run(2);const d=demandAt(md,s,md.price),d2=demandAt(md,s,4000*3.2);CK(d>3&&d<40,'350 GT находит покупателя: спрос '+d.toFixed(1)+' машины в месяц на пять стран (было 0,15)');
-      const X=exoticBy(s,'us',[md],null,10000);CK(X[md.id]>0&&X[md.id]<10000*EXOTIC.pool,'«не считающие денег»: доля среди четырёх старых имён');
+      run(2);const d=demandAt(md,s,md.price),d2=demandAt(md,s,4000*3.2);CK(d>1.5&&d<40,'350 GT находит покупателя: спрос '+d.toFixed(1)+' машины в месяц на пять стран (было 0,15; 0.81 · 81.48 — класс «Суперкар»: по истории 13 машин в 1964 году, около 50 в 1965-м)');
+      const RX=mkCountry('us',s,[md]),zx=RX.segs.exo;CK(segOf(md)==='exo'&&zx&&zx.you>0&&zx.you<0.2*zx.size,'0.81 · 81.48: 350 GT — в классе «Суперкар», в США — доля среди старых имён (Ferrari, Maserati, Aston Martin) меньше пятой части: '+(zx?(zx.you/zx.size*100).toFixed(1):'—')+' %');
       const cheap={...md,price:4200};CK(exoticW(cheap,'us',s,4200)===0,'машине по цене класса эта правка ничего не добавляет');
       s.y=1955;CK(exoticW(md,'us',s,13900)===0,'до 1961 года суперкаров в спросе нет');}
     // главы марок и пробеги

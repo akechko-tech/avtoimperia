@@ -7,7 +7,8 @@ require('./harness.js')(`{
   const base={...rivalDesign('middle',1985),id:-40,name:'проба',status:'prod',launched:mi(s)};
   const suv={...base,b:'b77',c:'c21'},cross={...base,b:'b79',c:'c21'},sedan={...base,c:'c21'};
   CK(segOf(suv)==='suv'&&segOf(cross)==='suv'&&segOf(sedan)!=='suv','модель на кузове b77/b79 — всегда «Внедорожник», седан — нет');
-  CK(segOf({...suv,t:'t2'})==='suv'&&segOf({...suv,t:'t0'})==='suv','отделка не уводит из класса');
+  CK(segOf({...suv,t:'t2'})==='suvl'&&segOf({...suv,t:'t0'})==='suvp'&&segOf({...suv,t:'t1'})==='suv','81.48: подкласс по отделке — «Базовая» народный, «Люкс» роскошный, иначе средний');
+  CK(segAnnual('us','suvp',s)>0&&segAnnual('us','suvl',s)>0&&prefP('suvl','us',s)>3*prefP('suvp','us',s),'три подкласса: свой рынок и цена (роскошный дороже народного больше чем втрое)');
   CK(segAnnual('us','suv',s)>0&&segIn80(suv,'us',s)==='suv','США 1985: свой рынок класса');
   const t70={...s,y:1972,m:0};CK(segAnnual('us','suv',t70)===0&&segIn80(suv,'us',t70)==='middle','США 1972 (ряда нет) — класс не отделён, внутри «Среднего»');
   CK(segIn80(suv,'jp',s)==='middle'&&segIn80(suv,'ru',s)==='middle','Япония и СССР — без ряда долей, внутри «Среднего»');
@@ -23,5 +24,10 @@ require('./harness.js')(`{
   {START1895=false;newGame('custom','us','','normal','Т',{y0:1990});const F=COMPS.us.find(x=>x.n==='Ford'),J=COMPS.us.find(x=>x.n==='Maxwell / Chrysler'),sum=Object.values(F.mix).reduce((a,b)=>a+b,0);
    CK(F.mix.suv>0.05&&Math.abs(sum-1)<1e-9&&J.mix.suv>0.05,'1990 год: у Ford и Chrysler (Jeep) — свои внедорожники, сумма долей марки — 1 (Ford '+F.mix.suv.toFixed(3)+')');
    newGame('custom','jp','','normal','Т',{y0:1990});CK(!COMPS.us.find(x=>x.n==='Ford').mix.suv||suvShare81('us',yf(G))>0,'там, где класса нет, доля не берётся');}
+  // 81.48: «Суперкар» — спортивная модель дороже двух цен класса
+  {START1895=false;newGame('custom','it','','normal','Т',{y0:1964});const g=G,P=prefP('sport','it',g);const md={...autoDesign('sport',g,null,{cap:1}),id:-31,name:'проба',status:'prod',t:'t3'};
+   md.price=Math.round(P*1.2);const a=segOf(md);md.price=Math.round(P*3.4);md._exo81=null;const b=segOf(md);
+   const W=['us','de','uk','it','fr','jp'].reduce((x,c)=>x+segAnnual(c,'exo',g),0);
+   CK(a==='sport'&&b==='exo'&&W>20000&&W<35000&&prefP('exo','it',g)>3*P,'1964: дорогая спортивная — «Суперкар», рынок мира '+Math.round(W)+' в год (по выпуску марок ~25 тыс.)');}
   console.log((bad?'ЕСТЬ ПРОВАЛЫ':'ВСЁ В ПОРЯДКЕ')+': ok '+ok+', провалов '+bad);
 }`);
