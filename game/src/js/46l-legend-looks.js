@@ -8,7 +8,7 @@
    Модель игрока, начатая с легенды, рисуется по паспорту, пока у неё тот же кузов. Вид в 3D — и на карточке легенды. */
 function legendLook(id){return (typeof LEGEND_LOOK80!=='undefined'&&id&&LEGEND_LOOK80[id])||null;}
 // какой паспорт у модели: легенда и тот же кузов, что у исторической машины
-function legendLookOf(md,p){try{if(!md||!md.legend)return '';const L=LEGEND_BY[md.legend],P=legendLook(md.legend);if(!L||!P||!(P.len||P.wb))return '';return (p||parts(md)).b.id===L.d.b?md.legend:'';}catch(e){errQuiet(e);return '';}}
+function legendLookOf(md,p){try{if(!md||!md.legend)return '';const L=LEGEND_BY[md.legend];if(!L||!L.d)return '';/* 81.49: легенда и без паспортных размеров — свой облик, размеры прежние */return (p||parts(md)).b.id===L.d.b?md.legend:'';}catch(e){errQuiet(e);return '';}}
 // растянуть готовую модель под размеры паспорта: кузов — по осям; колёса и люди — целиком, без искажения
 function legendShape(M,S){const P=legendLook(S.lg);if(!P||!M||!M.F.length)return M;
   let a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{for(let i=0;i<3;i++){if(q[i]<a[i])a[i]=q[i];if(q[i]>b[i])b[i]=q[i];}});});
