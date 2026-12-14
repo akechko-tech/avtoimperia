@@ -11,7 +11,8 @@ const S5=[['wedge70',{style:'sport',b:'b73',y:1973}],['pontoon50',{style:'sedan'
   ['town10',{style:'sedan',b:'b11',y:1910,wheel:'wood'}],['town10',{style:'sedan',b:'b4',y:1914,wheel:'wood'}],['town10',{style:'sedan',b:'b23',y:1908,wheel:'wood'}],
   ['gp10',{style:'gp1901',b:'b1',y:1903,wheel:'wood',num:7,mech:1}],['gp10',{style:'gp1907',b:'b1',y:1908,wheel:'wood',num:12,mech:1}],['gp10',{style:'gp1912',b:'b1',y:1914,wheel:'wire',num:3,mech:1}],
   ['work10',{style:'van',b:'b6',y:1905,wheel:'wood'}],['work10',{style:'truck',b:'b7',y:1912,wheel:'wood'}],['work10',{style:'bus',b:'b14',y:1910,wheel:'wood'}],['work10',{style:'van',b:'b18',y:1915,wheel:'wood'}],
-  ['moto10',{style:'moto',b:'mb0',y:1908,me:'me2',mf:'mf2',mt:'mt1',mw:'mw1'}],['moto10',{style:'moto',b:'mb2',y:1915,me:'me3',mf:'mf3',mt:'mt2',mw:'mw2'}]];
+  ['moto10',{style:'moto',b:'mb0',y:1908,me:'me2',mf:'mf2',mt:'mt1',mw:'mw1'}],['moto10',{style:'moto',b:'mb2',y:1915,me:'me3',mf:'mf3',mt:'mt2',mw:'mw2'}],
+  ['spec10',{style:'truck',b:'b17',y:1910,wheel:'wood'}],['spec10',{style:'truck',b:'b12',y:1918,wheel:'wood'}],['spec10',{style:'truck',b:'b20',y:1912,wheel:'wood'}],['spec10',{style:'truck',b:'b21',y:1915,wheel:'wood'}],['spec10',{style:'truck',b:'b13',y:1918,wheel:'wood'}]];
 const NOGLASS={moto60:1,vet00:1,gp10:1,moto10:1};
 S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',num:0},S0);const k0=k;k=k+(ix>4?' '+S0.style+' '+S0.y:'');CK(body81Kind(S)===k0,k+': вид по кузову и году');
   let M=null,L=null,e='';try{M=carModel(Object.assign({},S,{lod:'hi',crew:1}));L=carModel(Object.assign({},S,{lod:'lo',crew:1}));}catch(x){e=x.message;}
