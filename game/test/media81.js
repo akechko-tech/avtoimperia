@@ -1,0 +1,19 @@
+// 0.81 · медиа: 81.24 (один ролик на старте у героев со своим фильмом), 81.25 (портрет Жао Биня), 81.17/81.39 (глава не раньше своего времени, кадр).
+//   node game/test/media81.js
+require('./harness.js')(`{
+  let ok=0,bad=0;const CK=(c,n)=>{if(c)ok++;else{bad++;console.log('ПРОВАЛ: '+n);}};
+  console.warn=function(){};console.error=function(){};ERRLOG.mute=1;BOTS_OFF=true;START1895=false;
+  for(const h of ['rao','tata','lamborghini','chung']){const P=PIONEERS[h];newGame(h,P.c,P.co,'normal','');const s=G,L=sagaList(s);s.pending=[];sagaDone(L[0].id,0);
+    CK(!s.pending.some(p=>p.saga==='clip80'),h+': на старте один ролик — клипа после первой главы нет');CK(/data-act="sagaReplay" data-k="clip80"/.test(sagaCard(s)),h+': «Начало партии» в «Фильме» — сразу');}
+  {newGame('volvo','se','В','normal','');const L=sagaList(G);sagaDone(L[0].id,0);CK(G.pending.some(p=>p.saga==='clip80')||(G.clip80&&G.clip80.seen),'«Вольво»: клип после первой главы — как было');}
+  CK(PHOTO_FILE['Rao Bin statue']==='饒斌塑像.jpg'&&allTitles().includes('Rao Bin statue'),'портрет Жао Биня: снимок памятника спрашивается');
+  IMG['Rao Bin statue']={src:'x.jpg',file:'饒斌塑像.jpg'};delete IMG['Rao Bin'];CK(/x\\.jpg/.test(portraitHTML('rao')),'портрет Жао Биня показывается');
+  // главы не раньше своего времени
+  {newGame('volvo','se','В','normal','');const s=G;const fut={id:'t81a',y:1944,t:'Как готовиться к миру',when:'y:1944',sc:[{say:'Сентябрь 1944 года. Война идёт к концу.'}]};
+   const f0=sagaReady;s.y=1928;CK(!sagaReady(s,{...fut}),'глава 1944 года (война) в 1928-м не открывается');
+   const near={id:'t81b',y:1931,t:'Новая модель',when:'vol:1931',sc:[{say:'Новая модель.'}]};s.y=1929;
+   const r=sagaReady(s,near);CK(!r||/В истории это было в 1931 году; у вас — 1929/.test(sagaPaceText(s,near)),'глава на два года раньше — с пометкой');
+   const far={id:'t81c',y:1986,t:'Новый «Цзефан»',when:'vol:1986',sc:[{say:'Чанчунь, 1986.'}]};s.y=1959;CK(!sagaReady(s,far),'глава 1986 года в 1959-м не открывается');
+   const ch=sagaChapter(s,{id:'t81d',y:1930,sc:[{say:'Без кадра.'}]},false);CK(ch.sc[0].img===PIONEERS.volvo.wiki,'глава без кадров — кадр героя');}
+  console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
+}`);
