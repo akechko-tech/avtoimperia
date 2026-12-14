@@ -25,5 +25,20 @@ require('./harness.js')(`{
    CK(L.every(k=>REELS[k].sh.length>=2&&REELS[k].sh.some(x=>x.say)&&REELS[k].sh.filter(x=>x.say).every(x=>x.v||x.i)),'в ролике — титр, голос и кадры');
    const h=FR_HIST[0];const s=G;s.air=s.air||{};const P={kicker:'Фронт · приказ на вылет',title:h.n,choices:[['К вылету','air:front'],['Позже','ok']]};
    const f0=frHistNews;CK(typeof f0==='function','приказ на вылет обёрнут');}
+  // 81.17 п. 2: голос — повтор сам, один диктор, без кнопки посреди кадра
+  {const A0=Audio,T0=setTimeout,tt0=ttsSay,vd0=voiceDur,rv0=reelVoiceOn,gi0=document.getElementById;const T=[];let ttsN=0;const box={style:{},innerHTML:''};
+   setTimeout=(f,ms)=>{T.push(f);return T.length;};document.getElementById=id=>id==='voicefail'?box:gi0(id);
+   Audio=function(){const a={src:'',style:{},play(){a.n=(a.n||0)+1;return {then(ok){return {catch(c){}};}};},pause(){},load(){}};return a;};
+   ttsSay=()=>{ttsN++;return true;};voiceDur=()=>3;reelVoiceOn=()=>true;
+   try{VOICE.el=null;VOICE81.live=1;let end=0;voiceSay('Проба голоса.','aidar',()=>end++);const a=VOICE.el;
+     a.onerror();CK(T.length>=1&&!end,'сбой записи — повтор назначен сам');T.shift()();CK(a.n===2,'повтор — та же запись ещё раз, без нажатия');
+     a.onerror();CK(ttsN===0,'после второго сбоя телефон не читает: в партии уже звучал живой голос (один диктор)');
+     CK(/Голос недоступен/.test(box.innerHTML)&&!/button/.test(box.innerHTML),'одна строка «Голос недоступен», без кнопки');
+     CK(ERRLOG.quiet.some(q=>/^голос: load/.test(q.key)),'причина сбоя — в журнале ошибок');
+     T.forEach(f=>f());CK(end===1,'кадр досматривается текстом и идёт дальше');
+     voiceDur=()=>0;CK(voiceSay('Без записи','aidar',null)===0&&ttsN===0,'фраза без записи — без второго голоса');
+     VOICE81.live=0;CK(voiceSay('Без записи','aidar',null)>0&&ttsN===1,'записей в партии не было — читает телефон, как раньше');
+     voiceDur=()=>3;VOICE81.pool=[];for(let i=0;i<6;i++)voicePreload('Фраза '+i,'aidar');CK(VOICE81.pool.length===4,'заранее грузятся до четырёх фраз');}
+   finally{Audio=A0;setTimeout=T0;ttsSay=tt0;voiceDur=vd0;reelVoiceOn=rv0;document.getElementById=gi0;VOICE.el=null;VOICE81.live=0;}}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
