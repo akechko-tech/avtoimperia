@@ -81,9 +81,9 @@ require('./harness.js')(`{
   // ================= 6.2. Заказы =================
   {const s=load('toyoda-1961-06'),md=s.models.find(m=>m.status==='prod');s.orders=[{id:'t1',md:md.id,n:100,left:100,price:1000,due:mi(s)+6,who:'Почта',start:mi(s)},{id:'t2',md:md.id,n:50,left:50,price:900,due:mi(s)+1,who:'Армия',start:mi(s)-5,ok80:1}];
    const h=vPlant(),a=h.indexOf('id="fc-orders80"');CK(a>0&&!/id="fc-orders"/.test(vModels()),'6.2: карточка «Заказы» на «Заводе», в «Моделях» её нет');
-   CK(/Принять/.test(h)&&/Поднять цену/.test(h)&&/Вперёд дилеров/.test(h)&&/Почта/.test(h)&&/Армия/.test(h),'кнопки «Принять», «Отказать», «Поднять цену», «Вперёд дилеров»');
+   CK(/Принять/.test(h)&&/data-act="ord81"/.test(h)&&!/Поднять цену/.test(h)&&/Вперёд дилеров/.test(h)&&/Почта/.test(h)&&/Армия/.test(h),'кнопки «Принять», «Отказать», очередь ▲▼ (81.12: «Поднять цену» снята — цена твёрдая), «Вперёд дилеров»');
    const T=adviceList(s).filter(t=>t.icon==='📜');CK(T.length>=1,'помощник говорит о новом заказе');
-   ordDo80(s,0,'ok');CK(s.orders[0].ok80,'«Принять»');const p0=s.orders[1].price;ordDo80(s,1,'up');CK(s.orders[1].ask80&&(s.orders[1].price===p0||s.orders[1].price>p0),'«Поднять цену» — один раз');
+   ordDo80(s,0,'ok');CK(s.orders[0].ok80,'«Принять»');const p0=s.orders[1].price;ordDo80(s,1,'up');CK(s.orders[1].price===p0,'81.12: цена в принятом заказе твёрдая — «Поднять цену» не меняет её');
    ordDo80(s,0,'rush');CK(s.orders[0].rush80===1,'«Вперёд дилеров»');const c0=s.cash;ordDo80(s,1,'drop');CK(s.orders.length===1&&s.cash<c0,'«Отказать» у принятого — неустойка');
    md.stock=(md.stock||0)+500;const l0=s.orders[0].left;G=s;step();CK(s.orders.length===0||s.orders[0].left<l0-l0/6,'«Вперёд дилеров» сдаёт больше обычного графика: осталось '+(s.orders[0]?s.orders[0].left:0)+' из '+l0);}
   // ================= 8.9. «Империя»: путь к победе, вызовы, имя, два места =================
