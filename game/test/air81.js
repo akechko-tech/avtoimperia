@@ -72,6 +72,21 @@ CK(byId(AIR_ENG,'l2').hp===65&&RF('Piper J-3 Cub').md.e==='l2','Piper J-3 Cub �
   const A=aePreview(G,{type:'tj',goal:'power',gl:1,name:''});CK(A&&A.x&&A.x.jet&&A.x.hp>1500&&A.x.hp<5000&&!A.why,'свой турбореактивный 1958 года: '+(A&&A.x?A.x.hp+' кгс, '+A.x.kg+' кг, год по истории '+A.x.yh:'—')+(A&&A.why?' — '+A.why:''));
   G.y=1950;G.m=0;const B=aePreview(G,{type:'tj',goal:'power',gl:1,name:''});CK(B&&B.x&&B.x.yh>=1950&&B.x.yh<=1956,'в 1950 году свой турбореактивный — по каталогу своего блока ('+(B&&B.x?B.x.hp+' кгс, год '+B.x.yh:'—')+')');
   G.y=1958;const md={f:'fa',m:'m5',e:'a4',n:1,c:'c4',g:'g3',p:'p4',a:'w0',k:'k1',w:'small',role:'sport'};CK(airDesignErr(G,md).some(e=>/недоступен/.test(e)),'мотор 1908 года в 1958-м снят с выпуска: в новый проект не поставить');}}
+// ---------- 6. 81.36: «Модели → Авиация» и авиакомпания ----------
+{const S=require('./saves.js');let s=null;try{s=migrate(S.read('faw-1962-05'));}catch(e){}
+ if(s){G=s;const h=airModelsCard(G),ids=[...h.matchAll(/<section[^>]*id="([^"]+)"/g)].map(m=>m[1]),el=id=>({id,classList:{contains:()=>false},dataset:{}});
+  CK(ids.includes('fc-am1')&&ids.every(id=>subKeyOf(G,'models',el(id))==='air'),'сохранение автора: «Первый 1» и все карточки авиации — в «Модели → Авиация» ('+ids.join(', ')+')');
+  CK(/КБ самолётов/.test(h)&&/Схема/.test(h)&&/Крыло/.test(h)&&/Винт/.test(h)&&/Шасси/.test(h)&&/Свои авиамоторы/.test(h),'КБ самолётов: узлы по разделам и свои авиамоторы');
+  CK(/Испытания и рекорды/.test(h)&&/Ангары и полоса/.test(h),'испытания и рекорды, ангары и полоса — там же');
+  CK(/Авиалинии «Первый автозавод»/.test(h)&&/Что даёт заводу/.test(h)&&/Пассажиров в месяц/.test(h)&&/Какой нужен/.test(h),'авиакомпания — в «Авиации»: парк, перевозки, что даёт заводу, какой аэроплан нужен');}}
+{newGame('custom','us','Т','normal');G.y=1937;G.m=0;G.cash=5e7;const s=G;airInit(s);const A=s.air;A.lv=1;A.cap=60;A.line=2;
+ const md=airNewModel(s,{...airRefMd('pax',1937),role:'pax',name:'Небесный'},{status:'prod'});md.status='prod';md.flown=1;
+ alCreate80(s,3e6);const F=al81Init(s);const n0=al81Fleet(F);let ordered=false,got=0,rk0=md.rk||1;
+ for(let i=0;i<14;i++){try{step();}catch(e){}let g=0;while(G.pending&&G.pending.length&&g++<20){G.pending.shift();}if(A.orders.some(o=>o.al81))ordered=true;}
+ got=F.fl.filter(x=>x.k==='own').reduce((a,x)=>a+x.n,0);
+ CK(ordered||got>0,'авиакомпания заказывает свой пассажирский у своего завода (заказ '+(ordered?'есть':'нет')+', получено '+got+')');
+ CK(got>0&&(md.rk||1)>rk0,'свои машины в парке: '+got+', налёт '+Math.round(F.hrs||0)+' ч — надёжность модели '+rk0.toFixed(3)+' → '+(md.rk||1).toFixed(3));
+ md.status='off';const R=al81Ref(s);const f1=al81Fleet(F);s.al80.cap*=4;F.next=0;al81Month(s);CK(al81Fleet(F)>f1&&F.log[0]&&/чужого завода/.test(F.log[0].txt),'своего подходящего нет — покупает чужой «'+(R&&R.name)+'», и это видно: '+(F.log[0]&&F.log[0].txt));}
 console.log('\\nТАБЛИЦА: машина | год | скорость игры | источник | % | потолок игры | источник | % | взлёт до 15 м | разбег | × | вес игры');
 OUT.forEach(r=>console.log('  '+r.slice(0,12).join(' | ')));
 console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+n+')');
