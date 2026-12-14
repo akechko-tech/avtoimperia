@@ -1235,3 +1235,4 @@ details.more81[open]>summary{display:none}
 @media (prefers-reduced-motion:no-preference){.cbar81 i{animation:grow81 .9s cubic-bezier(.2,.8,.3,1) both}}
 @keyframes grow81{from{width:0}}
 .crow81 p{margin-top:2px}
+.fn81{padding:6px 0;border-top:1px solid var(--line-soft)}.fn81 .btn{white-space:normal;text-align:left}

@@ -90,6 +90,14 @@ with sync_playwright() as p:
     CK(r3['tri'] == 1 and r3['how'] and r3['dup'] == 0, '«Деньги»: таблица трёх цен, «Нетто модели», без повторов «Компонентов»')
     pg.wait_for_timeout(200); pg.screenshot(path=out + 'card_3_money.png')
     pg.evaluate("()=>{setOpen('comp81',false);setOpen('money81',false);}")
+    # ---------- 81.15, 6.7: узлы соперников в конструкторе — с цифрами и эффектом на проект ----------
+    CK(load(pg, 'honda-1971-04'), 'сохранение honda-1971-04 — конструктор')
+    r = pg.evaluate("""()=>{const P=patInit(G),t=mi(G);const fn=(P.fn||[]).filter(n=>t<n.until&&!patNodeMine(G,n));const k=(fn[0]||{}).k;if(!k)return null;openDesigner('middle');ACT.dsec({k});
+      const R=[...document.querySelectorAll('#sheetBody .fn81')].map(e=>e.innerText.replace(/\\s+/g,' '));return {k,R};}""")
+    R = (r or {}).get('R', [])
+    CK(len(R) >= 1 and all('против «' in x and '%' in x and 'проекту: оценка покупателя' in x and ('Лицензия' in x or 'Скопировать' in x) for x in R), '81.15: у чужого узла — цифры против выбранного, разница в %%, что даст проекту, кнопки с условиями: «%s»' % (R[0][:150] if R else ''))
+    pg.screenshot(path=out + 'designer_rival_parts.png')
+    pg.evaluate("()=>{try{closeSheet();}catch(e){}draftKeep=null;}")
     CK(pg.evaluate("()=>ERRLOG.list.length") == 0 and not errs, 'журнал ошибок пуст, ошибок страницы нет %s' % (errs[:2] if errs else pg.evaluate("()=>ERRLOG.list.slice(0,2).map(e=>e.msg||JSON.stringify(e).slice(0,160))")))
     ctx.close(); b.close()
 print('OK: %d из %d' % (ok, ok + bad) if not bad else 'FAILED %d (прошло %d)' % (bad, ok))
