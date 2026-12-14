@@ -1,0 +1,58 @@
+name: Рельеф театров
+# 0.81 · авиация (П-2, 4.14): сетки высот Copernicus DEM вокруг 70 мест боевых вылетов (tools/media/th81/places.json) —
+# media/terrain/th81_<id>.json в ветке media. Трассы («Рельеф», terrain.yml) не трогает.
+on:
+  push:
+    branches: [media]
+    paths: ['tools/media/th81/**', '.github/workflows/terrain_th81.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: terrain
+  cancel-in-progress: false
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Программы
+        run: |
+          python3 -m pip install --quiet --user --break-system-packages rasterio numpy || python3 -m pip install --quiet rasterio numpy
+      - name: Рельеф театров
+        env:
+          TERRAIN_SHARD: ${{ matrix.shard }}/4
+          TERRAIN_OUT: ${{ runner.temp }}/th81
+        run: |
+          mkdir -p "$TERRAIN_OUT"
+          python3 -u tools/media/th81/terrain_th81.py 2>&1 | tee "$TERRAIN_OUT/_log_th81_${{ matrix.shard }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: th81-${{ matrix.shard }}
+          path: ${{ runner.temp }}/th81/
+          retention-days: 3
+  save:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: th81-*
+          path: media/terrain
+          merge-multiple: true
+      - name: Сохранить в ветку media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls media/terrain/th81_* | wc -l
+          git add media/terrain
+          git commit -m "Рельеф театров: $(ls media/terrain/th81_*.json | wc -l) мест" || echo "без изменений"
+          ok=0; for k in 1 2 3 4 5; do git pull --rebase -X theirs origin media && git push origin HEAD:media && ok=1 && break; git rebase --abort 2>/dev/null; sleep 10; done
+          git log -1 --stat | tail -5
