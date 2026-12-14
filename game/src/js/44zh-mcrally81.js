@@ -1,0 +1,66 @@
+/* ================= 0.81 · трассы, 81.18–81.19: РАЛЛИ МОНТЕ-КАРЛО ПО ИСТОРИИ ГОДА =================
+   Слово автора («Вольво», январь 1932): «Надо подлиннее трассу сделать, и чтобы разные машины начинали с разных точек. А то у меня
+   в Швеции было 13 авто — это странно. Также не было утешительных призов». «Не понимаю, почему второе место».
+   Данные — 02f3-mcrally81-data.js (research/0.81/rally/, помощник на Sonnet): города старта года с км до Монако и числом
+   стартовавших (1932: Умео — 57, Афины — 8; Стокгольма в 1932 году среди стартов нет), правила зачёта, первые десять, призы.
+   • Города старта — по году (где в источниках нашлись); у каждого соперника свой город — по числу стартовавших из него, где оно
+     известно, иначе поровну; в итогах — город каждого экипажа.
+   • Зачёт — по правилам года, в очках:
+     1924–1934 — очки за дальность (1 за 20 км, правило 1924 года; коэффициенты 1925–1934 не найдены) + испытание и регулярность
+       (из заезда игры, до 80) − опоздания (1 очко за минуту, правило 1934 года); у победителя 1932 года — 261,651, у нас — того же порядка;
+     1935–1939 — дальний пункт даёт полные очки старта (1935 — 1 000, 1936 — 640, 1937–1939 — 500), ближний — меньше; дальше решают
+       опоздания и испытание (разрывы в десятые доли очка, как в истории);
+     1949–1965 — штрафные очки (меньше — лучше): опоздания и время на испытаниях; город решает трудность дороги.
+     Место — строго по очкам; в итогах — очки с разбивкой и город.
+   • Поле — участники ралли этого года (первые десять по источникам), а не пилоты Гран-при.
+   • Призы года: приз за дальний старт (лучший из самого дальнего города) и конкурс комфорта (закрытая машина с отделкой «Комфорт»
+     и выше, финишировала) — игроку, если выполнил условие; суммы не найдены — 10 и 5 % главного приза (оценка); остальные призы года
+     (Кубок дам и т. п.) — строкой по истории.
+   • Участок — длиннее (заключительный горный участок у Монако, ×1,8 к прежнему). Участки по странам пути — заданием «Рельеф»
+     по маршрутам, следующей правкой. */
+function mc81Y(rc){return rc&&rc.id==='mcrally'&&typeof MC81!=='undefined'?MC81[rc.y]||null:null;}
+function mcPts81(rc){return !!(rc&&rc.id==='mcrally'&&rc.y>=1924&&rc.y<=1965&&!rc.match&&mcConc80(rc));}
+function mcEra81(y){return y<=1934?'A':y<=1939?'B':'C';}
+function mcMax81(y){return y===1935?1000:y===1936?640:y>=1937&&y<=1939?500:0;}
+// города года: из источников (не меньше трёх), иначе прежний список 0.80
+{const f0=mcCities80;mcCities80=function(rc){try{const D=mc81Y(rc);if(D&&D.c&&D.c.length>=3){const L=D.c.map(c=>[c[0],c[1],c[4],rc.y,rc.y,c[2],c[3]]);
+      if(!L.some(c=>c[0]==='Монте-Карло')&&rc.y>=1949)L.unshift(['Монте-Карло',0,0,rc.y,rc.y,0,0]);return L.sort((a,b)=>b[1]-a[1]);}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+{const f0=mcPick80;mcPick80=function(s,rc){const L=mcCities80(rc),k=s.mc80&&s.mc80[rc.key];return L.find(c=>c[0]===k)||L.find(c=>c[0]==='Париж')||L[0];};}
+function mcDraw81(rc,L,rr){const W=L.map(c=>c[5]>0?c[5]:(rc.y<1940?Math.max(0.3,c[1]/2500):1)),S=W.reduce((a,b)=>a+b,0);let x=rr()*S;for(let i=0;i<L.length;i++){x-=W[i];if(x<=0)return L[i];}return L[L.length-1];}
+// поле — участники года
+{const f0=raceField;raceField=function(rc,s,nTeam,taken){const out=f0.apply(this,arguments);try{const D=mc81Y(rc);if(!D||!D.top||!D.top.length)return out;
+    const E=out.filter(e=>!e.you&&!(e.md&&isMoto(e.md))).sort((a,b)=>(b.pw||0)-(a.pw||0));
+    E.forEach((e,i)=>{const r=D.top[i];if(!r)return;e.drvName=r[1];e.drvId=null;e.mcCity81=r[3];e.mcCar81=r[2];e.sk=clamp(0.9-0.012*i,0.7,0.92);});}catch(e){errQuiet(e);}return out;};}
+// участок длиннее
+{const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{if(c&&mcPts81(rc)&&!c.mc81){c.len=Math.round(c.len*1.8);c.mc81=1;}}catch(e){errQuiet(e);}return c;};}
+// зачёт по очкам года
+function mcScore81(s,rc,res,info){const D=mc81Y(rc),L=mcCities80(rc),era=mcEra81(rc.y),rr=mulberry32(hashStr('mc81|'+rc.key+'|'+mi(s)));
+  const F=res.filter(r=>!r.dnf&&r.cls!=='moto'&&r.fin!=null);if(!F.length)return null;const best=Math.min(...F.map(r=>r.fin)),kmMax=Math.max(...L.map(c=>c[1]),1),mx=mcMax81(rc.y);
+  const me=mcPick80(s,rc);F.forEach(r=>{const C=r.you?me:(L.find(c=>c[0]===r.mcCity81)||mcDraw81(rc,L,rr));r.mcCity=C[0];r.mcKm=C[1];
+    const snow=C[2]*(rc.m<=1?1:0.4),late=rr()<C[1]/1000*0.06*(1+snow*1.5)?5+Math.floor(rr()*40):0;r.mcLate=late;const q=best/r.fin;
+    if(era==='A'){r.mcDist=Math.round(Math.min(190,C[1]/20)*100)/100;r.mcTest=Math.round((60+20*q*q*q)*100)/100;r.mcPts=Math.round((r.mcDist+r.mcTest-late)*1000)/1000;}
+    else if(era==='B'){r.mcDist=Math.round(mx*Math.min(1,Math.pow(C[1]/kmMax,0.35))*10)/10;r.mcTest=Math.round(10*q*q*q*100)/100;r.mcPts=Math.round((r.mcDist+r.mcTest-late*(rc.y===1936?0.5:1))*1000)/1000;}
+    else{r.mcDist=0;r.mcTest=Math.round((1/q-1)*300*10)/10;r.mcPts=Math.round((late*2+r.mcTest)*10)/10;}});
+  const inv=era==='C';F.sort((a,b)=>inv?a.mcPts-b.mcPts:b.mcPts-a.mcPts);F.forEach((r,i)=>r.pos=i+1);
+  res.sort((a,b)=>(a.dnf?1:0)-(b.dnf?1:0)||(a.cls==='moto')-(b.cls==='moto')||((a.pos||99)-(b.pos||99)));
+  rc._mc81={era,inv,mx};return {era,inv,F};}
+{const f0=raceResults;raceResults=function(rc,res,mode,info){let Z=null;try{if(G&&mcPts81(rc)&&res.some(r=>r.you))Z=mcScore81(G,rc,res,info);}catch(e){errQuiet(e);}
+  const out=f0.apply(this,arguments);
+  try{if(Z&&G){const s=G,me=res.filter(r=>r.you&&!r.dnf);if(me.length){const r=me[0];
+      addLog(`Ралли Монте-Карло ${rc.y}, старт — ${r.mcCity} (${fmtN(r.mcKm)} км): ${Z.inv?`штрафные очки ${fmtN(r.mcPts)} — испытания ${fmtN(r.mcTest)}${r.mcLate?`, опоздание ${r.mcLate} мин (+${r.mcLate*2})`:''}`:`${fmtN(r.mcPts)} очк. — дальность +${fmtN(r.mcDist)}, испытание и регулярность +${fmtN(r.mcTest)}${r.mcLate?`, опоздание ${r.mcLate} мин (−${r.mcLate})`:''}`}; ${r.pos}-е место по очкам.`,r.pos===1?'good':'');
+      // призы года, доступные игроку
+      const L=mcCities80(rc),far=L[0],F=Z.F,pr=racePrize(rc);let won=0;const got=[];
+      const farBest=F.filter(x=>x.mcKm===far[1]).sort((a,b)=>Z.inv?a.mcPts-b.mcPts:b.mcPts-a.mcPts)[0];
+      if(far[1]>0&&farBest&&farBest.you){const v=Math.round(pr*0.1/10)*10;won+=v;got.push(`приз за дальний старт (${far[0]}) — ${money(v)}`);}
+      const md=r.md&&s.models.find(m=>m.id===r.md.id),B=md&&byId(BODIES,md.b);if(md&&B&&B.closed&&md.t&&md.t!=='t0'&&rc.y<1966){const v=Math.round(pr*0.05/10)*10;won+=v;got.push(`конкурс комфорта — ${money(v)}`);}
+      if(won){s.cash+=won;try{rbudAdd(s,0,won);}catch(_){errQuiet(_);}addLog(`Призы ралли ${rc.y}: ${got.join('; ')} (суммы — оценка: в источниках не найдены).`,'good');
+        try{trophyAdd(s,{kind:'medal',title:`Ралли Монте-Карло ${rc.y}: ${got.map(x=>x.split(' — ')[0]).join(', ')}`,sub:`«${r.label}» · старт — ${r.mcCity}`,story:'Призы года по истории ралли.',key:'mc81|'+rc.key});}catch(_){errQuiet(_);}}
+      const D=mc81Y(rc);if(D&&D.pz&&D.pz.length)addLog(`Ралли Монте-Карло ${rc.y} по истории: ${D.pz.slice(0,4).map(z=>`${z[0]} — ${z[1]}${z[2]?' ('+z[2]+')':''}`).join('; ')}.`,'hist');}}}catch(e){errQuiet(e);}
+  return out;};}
+// итоги: очки вместо времени, с разбивкой и городом
+{const f0=openRaceResult;openRaceResult=function(){f0.apply(this,arguments);try{const L=lastRace,rc=L&&L.rc;if(!rc||!rc._mc81||typeof sb==='undefined'||!sb)return;const Z=rc._mc81,res=L.res;
+    const tb=sb.querySelector('table.pl.res');if(!tb)return;const th=tb.querySelector('th:last-child');if(th)th.textContent=Z.inv?'Штрафные очки':'Очки';
+    const rows=res.filter((r,i)=>i<10||r.you||r.pmy),tr=[...tb.querySelectorAll('tr')].filter(x=>!x.querySelector('th'));
+    rows.forEach((r,i)=>{const t=tr[i];if(!t||r.dnf||r.mcPts==null)return;const td=t.querySelector('td:last-child');if(!td)return;
+      td.innerHTML=`<b>${fmtN(r.mcPts)}</b><small class="muted">${esc(r.mcCity||'')}${Z.inv?` · испытания ${fmtN(r.mcTest)}${r.mcLate?` · опоздание ${r.mcLate} мин`:''}`:` · дальность +${fmtN(r.mcDist)} · испытание +${fmtN(r.mcTest)}${r.mcLate?` · опоздание −${fmtN(r.mcLate*(rc.y===1936?0.5:1))}`:''}`}</small>`+(r.prize?`<small class="good">${money(r.prize)}</small>`:'');});
+    const p=sb.querySelector('p.small.muted');if(p)p.textContent=`Ралли со сбором · ${rc.km.toLocaleString('ru-RU')} км · зачёт по ${Z.inv?'штрафным очкам (меньше — лучше)':'очкам'} по правилам ${rc.y} года: ${Z.inv?'опоздания на контроль и время на испытаниях':'дальность старта, испытание и регулярность, минус опоздания'}; под очками — город старта.`;}catch(e){errQuiet(e);}};}

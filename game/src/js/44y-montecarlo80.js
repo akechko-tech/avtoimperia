@@ -16,13 +16,17 @@ function mcSetHTML80(s,rc){if(!mcConc80(rc))return '';const C=mcPick80(s,rc);
     <p class="small muted" style="margin-top:4px">Дальше и севернее — выше риск опоздать на контроль${rc.y<1960?', но дальний старт даёт бонус очков':''}${rc.y>1965?'; с 1966 года сбор в зачёт не идёт — только переезд':''}.</p>`;}
 {const f0=scnSetupHTML;scnSetupHTML=function(rc){const h=f0.apply(this,arguments);try{return h+mcSetHTML80(G,rc);}catch(e){errQuiet(e);return h;}};}
 // итог: путь до Монако меняет места экипажей игрока; призы года — строкой
-{const f0=raceResults;raceResults=function(rc,res,mode,info){try{const s=G;if(s&&mcConc80(rc)&&rc.y<=1965&&!rc.match){const C=mcPick80(s,rc),km=C[1],snow=C[2]*(rc.m<=1?1:0.4);
-      const N=res.filter(r=>!r.dnf&&r.cls!=='moto').length;res.forEach(r=>{if(!r.you||r.dnf||r.cls==='moto')return;let d=0;
-        if(Math.random()<km/1000*0.06*(1+snow*1.5)){d+=1+Math.floor(Math.random()*4);r.mcPen=1;}
-        if(rc.y<1960&&km>=2000&&Math.random()<0.5){d-=1;r.mcBon=1;}
-        r.pos=clamp(r.pos+d,1,Math.max(1,N));});
-      const L=res.filter(r=>!r.dnf&&r.cls!=='moto').sort((a,b)=>a.pos-b.pos||(a.you?1:-1));L.forEach((r,i)=>r.pos=i+1);
-      const me=res.filter(r=>r.you);if(me.length)addLog(`Сбор в Монако из города ${C[0]} (${fmtN(km)} км): ${me.some(r=>r.mcPen)?'опоздание на контроль — штраф':'контроли пройдены в срок'}${me.some(r=>r.mcBon)?', бонус за дальний старт':''}.`,me.some(r=>r.mcPen)?'bad':'');}}catch(e){errQuiet(e);}
+{const f0=raceResults;raceResults=function(rc,res,mode,info){try{const s=G;if(s&&mcConc80(rc)&&rc.y<=1965&&!rc.match&&!(typeof mcPts81==='function'&&mcPts81(rc))){   // 0.81: 1924–1965 — зачёт по очкам года (44zh-mcrally81.js)
+      const C=mcPick80(s,rc),km=C[1],snow=C[2]*(rc.m<=1?1:0.4);
+      // 0.81 (81.19 п. 1): штраф и бонус пути — во времени зачёта, а не сдвигом места: иначе строка «+0,0 с» вставала ниже победителя.
+      // Место — строго по итоговому времени (r.fin), одно число и для места, и для строки отставания.
+      const k=rc.km*1000/Math.max(1,(info&&info.len)||rc.km*1000),L0=res.filter(r=>!r.dnf&&r.cls!=='moto'),lead=Math.min(...L0.map(r=>r.fin||0));
+      res.forEach(r=>{if(!r.you||r.dnf||r.cls==='moto'||r.fin==null)return;
+        if(Math.random()<km/1000*0.06*(1+snow*1.5)){const min=5+Math.floor(Math.random()*40);r.fin+=min*60/k;r.mcPen=min;}
+        if(rc.y<1960&&km>=2000&&Math.random()<0.5){const b=lead*0.01*(km/1000);r.fin=Math.max(0,r.fin-b);r.mcBon=Math.round(b*k/60);}});
+      const L=L0.slice().sort((a,b)=>(a.fin||0)-(b.fin||0));L.forEach((r,i)=>r.pos=i+1);
+      res.sort((a,b)=>(a.dnf?1:0)-(b.dnf?1:0)||(a.cls==='moto')-(b.cls==='moto')||(a.pos-b.pos));
+      const me=res.filter(r=>r.you);if(me.length)addLog(`Сбор в Монако из города ${C[0]} (${fmtN(km)} км): ${me.some(r=>r.mcPen)?`опоздание на контроль — штраф ${Math.max(...me.map(r=>r.mcPen||0))} мин`:'контроли пройдены в срок'}${me.some(r=>r.mcBon)?`, бонус за дальний старт −${Math.max(...me.map(r=>r.mcBon||0))} мин`:''}.`,me.some(r=>r.mcPen)?'bad':'');}}catch(e){errQuiet(e);}
   const out=f0.apply(this,arguments);
   try{const P=pass80(rc);if(P&&P.pz&&P.pz.length&&G&&res.some(r=>r.you))addLog(`«${rc.name}» ${rc.y}: призы года по истории — ${P.pz.slice(0,5).map(z=>`${z[0]}${z[1]?' — '+z[1]:''}`).join('; ')}.`,'hist');}catch(e){errQuiet(e);}
   return out;};}

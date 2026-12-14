@@ -1,0 +1,105 @@
+{"mq":"Ferrari","y0":1930,"y1":1988,"n":"Энцо Феррари","wiki":"Enzo Ferrari","role":"основатель и глава Scuderia Ferrari и Ferrari","src":"https://en.wikipedia.org/wiki/Ferrari"}
+{"mq":"Ferrari","y0":1989,"y1":1990,"n":"Пьеро Фузаро","wiki":"","role":"президент и управляющий директор Ferrari","src":"https://en.wikipedia.org/wiki/Ferrari"}
+{"mq":"Ferrari","y0":1991,"y1":2000,"n":"Лука Кордеро ди Монтедземоло","wiki":"Luca di Montezemolo","role":"президент Ferrari","src":"https://en.wikipedia.org/wiki/Luca_Cordero_di_Montezemolo"}
+{"mq":"Porsche","y0":1931,"y1":1950,"n":"Фердинанд Порше","wiki":"Ferdinand Porsche","role":"основатель и глава Porsche","src":"https://en.wikipedia.org/wiki/Ferdinand_Porsche"}
+{"mq":"Porsche","y0":1951,"y1":1971,"n":"Фердинанд (Ферри) Порше","wiki":"Ferry Porsche","role":"глава Porsche, сын основателя","src":"https://en.wikipedia.org/wiki/Ferry_Porsche"}
+{"mq":"Porsche","y0":1972,"y1":1980,"n":"Эрнст Фурман","wiki":"Ernst Fuhrmann","role":"председатель правления Porsche","src":"https://en.wikipedia.org/wiki/Ernst_Fuhrmann"}
+{"mq":"Porsche","y0":1981,"y1":1987,"n":"Петер Шуц","wiki":"Peter Schutz","role":"председатель правления Porsche","src":"https://en.wikipedia.org/wiki/Peter_Schutz"}
+{"mq":"Porsche","y0":1988,"y1":1989,"n":"Хайнц Бранитцки","wiki":"","role":"председатель правления Porsche","src":"https://en.wikipedia.org/wiki/Porsche"}
+{"mq":"Porsche","y0":1990,"y1":1992,"n":"Арно Бон","wiki":"","role":"председатель правления Porsche","src":"https://en.wikipedia.org/wiki/Porsche"}
+{"mq":"Porsche","y0":1993,"y1":2000,"n":"Вендельин Видекинг","wiki":"Wendelin Wiedeking","role":"председатель правления Porsche","src":"https://en.wikipedia.org/wiki/Wendelin_Wiedeking"}
+{"mq":"Alfa Romeo","y0":1933,"y1":1945,"n":"Уго Гоббато","wiki":"Ugo Gobbato","role":"генеральный директор Alfa Romeo","src":"https://en.wikipedia.org/wiki/Alfa_Romeo"}
+{"mq":"Alfa Romeo","y0":1946,"y1":1948,"n":"Паскуале Галло","wiki":"","role":"глава Alfa Romeo","src":"https://en.wikipedia.org/wiki/Alfa_Romeo"}
+{"mq":"Alfa Romeo","y0":1951,"y1":1973,"n":"Джузеппе Луральи","wiki":"Giuseppe Luraghi","role":"президент и глава Alfa Romeo","src":"https://en.wikipedia.org/wiki/Alfa_Romeo"}
+{"mq":"Alfa Romeo","y0":1974,"y1":1974,"n":"Эрманно Гуани","wiki":"","role":"президент Alfa Romeo","src":"https://en.wikipedia.org/wiki/Alfa_Romeo"}
+{"mq":"Alfa Romeo","y0":1975,"y1":1977,"n":"Гаэтано Кортези","wiki":"","role":"президент Alfa Romeo","src":"https://en.wikipedia.org/wiki/Alfa_Romeo"}
+{"mq":"Alfa Romeo","y0":1978,"y1":1986,"n":"Этторе Массакези","wiki":"","role":"президент Alfa Romeo","src":"https://en.wikipedia.org/wiki/Alfa_Romeo"}
+{"mq":"Alfa Romeo","y0":1987,"y1":1996,"n":"Джорджо Пианта","wiki":"","role":"руководитель Alfa Corse","src":"https://en.wikipedia.org/wiki/Alfa_Corse"}
+{"mq":"Alfa Romeo","y0":1997,"y1":2000,"n":"Франческо Галлетто","wiki":"","role":"руководитель Alfa Corse","src":"https://en.wikipedia.org/wiki/Alfa_Corse"}
+{"mq":"Lotus","y0":1952,"y1":1982,"n":"Колин Чепмен","wiki":"Colin Chapman","role":"основатель и глава Lotus","src":"https://en.wikipedia.org/wiki/Colin_Chapman"}
+{"mq":"Lotus","y0":1983,"y1":1989,"n":"Питер Уорр","wiki":"Peter Warr","role":"глава Team Lotus после Чепмена","src":"https://en.wikipedia.org/wiki/Peter_Warr"}
+{"mq":"Lotus","y0":1990,"y1":1990,"n":"Тони Радд","wiki":"Tony Rudd","role":"председатель Team Lotus","src":"https://en.wikipedia.org/wiki/Tony_Rudd"}
+{"mq":"Lotus","y0":1991,"y1":1994,"n":"Питер Коллинз","wiki":"Peter Collins (racing team manager)","role":"совладелец и глава Team Lotus","src":"https://en.wikipedia.org/wiki/Team_Lotus"}
+{"mq":"McLaren","y0":1963,"y1":1970,"n":"Брюс Макларен","wiki":"Bruce McLaren","role":"основатель и глава McLaren","src":"https://en.wikipedia.org/wiki/McLaren"}
+{"mq":"McLaren","y0":1971,"y1":1980,"n":"Тедди Майер","wiki":"Teddy Mayer","role":"руководитель команды McLaren","src":"https://en.wikipedia.org/wiki/Teddy_Mayer"}
+{"mq":"McLaren","y0":1981,"y1":2000,"n":"Рон Деннис","wiki":"Ron Dennis","role":"глава и совладелец McLaren","src":"https://en.wikipedia.org/wiki/McLaren"}
+{"mq":"Lola","y0":1958,"y1":1996,"n":"Эрик Бродли","wiki":"Eric Broadley","role":"основатель и глава Lola Cars","src":"https://en.wikipedia.org/wiki/Eric_Broadley"}
+{"mq":"Lola","y0":1997,"y1":2000,"n":"Мартин Бирейн","wiki":"Martin Birrane","role":"владелец и глава Lola Cars","src":"https://en.wikipedia.org/wiki/Martin_Birrane"}
+{"mq":"Penske","y0":1966,"y1":2000,"n":"Роджер Пенске","wiki":"Roger Penske","role":"основатель и владелец Penske Racing","src":"https://en.wikipedia.org/wiki/Roger_Penske"}
+{"mq":"Brabham","y0":1961,"y1":1970,"n":"Джек Брэбем","wiki":"Jack Brabham","role":"основатель и глава Brabham","src":"https://en.wikipedia.org/wiki/Brabham"}
+{"mq":"Brabham","y0":1971,"y1":1971,"n":"Рон Таранак","wiki":"Ron Tauranac","role":"владелец и глава Brabham","src":"https://en.wikipedia.org/wiki/Brabham"}
+{"mq":"Brabham","y0":1972,"y1":1988,"n":"Берни Экклстоун","wiki":"Bernie Ecclestone","role":"владелец Brabham","src":"https://en.wikipedia.org/wiki/Brabham"}
+{"mq":"Brabham","y0":1989,"y1":1989,"n":"Иоахим Люти","wiki":"","role":"владелец Brabham","src":"https://en.wikipedia.org/wiki/Brabham"}
+{"mq":"Brabham","y0":1990,"y1":1992,"n":"Коджи Накаути","wiki":"","role":"глава Middlebridge Group, владельца Brabham","src":"https://en.wikipedia.org/wiki/Brabham"}
+{"mq":"BRM","y0":1950,"y1":1952,"n":"Реймонд Мейс","wiki":"Raymond Mays","role":"основатель и глава BRM","src":"https://en.wikipedia.org/wiki/British_Racing_Motors"}
+{"mq":"BRM","y0":1953,"y1":1969,"n":"Альфред Оуэн","wiki":"Alfred Owen","role":"владелец BRM (Owen Organisation)","src":"https://en.wikipedia.org/wiki/British_Racing_Motors"}
+{"mq":"BRM","y0":1970,"y1":1977,"n":"Луис Стэнли","wiki":"Louis Stanley","role":"председатель и руководитель BRM","src":"https://en.wikipedia.org/wiki/British_Racing_Motors"}
+{"mq":"Tyrrell","y0":1958,"y1":1997,"n":"Кен Тиррелл","wiki":"Ken Tyrrell","role":"основатель и глава Tyrrell Racing","src":"https://en.wikipedia.org/wiki/Tyrrell_Racing"}
+{"mq":"Tyrrell","y0":1998,"y1":1998,"n":"Крейг Поллок","wiki":"Craig Pollock","role":"глава British American Racing, владельца Tyrrell","src":"https://en.wikipedia.org/wiki/Tyrrell_Racing"}
+{"mq":"Williams","y0":1969,"y1":1975,"n":"Фрэнк Уильямс","wiki":"Frank Williams (Formula One team owner)","role":"основатель и глава Frank Williams Racing Cars","src":"https://en.wikipedia.org/wiki/Williams_Grand_Prix_Engineering"}
+{"mq":"Williams","y0":1977,"y1":2000,"n":"Фрэнк Уильямс","wiki":"Frank Williams (Formula One team owner)","role":"основатель и глава Williams Grand Prix Engineering","src":"https://en.wikipedia.org/wiki/Williams_Grand_Prix_Engineering"}
+{"mq":"Offenhauser","y0":1933,"y1":1945,"n":"Фред Оффенхаузер","wiki":"Fred Offenhauser","role":"основатель и владелец Offenhauser Engineering","src":"https://en.wikipedia.org/wiki/Offenhauser_engine"}
+{"mq":"Offenhauser","y0":1946,"y1":1971,"n":"Дейл Дрейк","wiki":"","role":"владелец и глава Offenhauser Engineering","src":"https://en.wikipedia.org/wiki/Offenhauser_engine"}
+{"mq":"Maserati","y0":1930,"y1":1932,"n":"Альфьери Мазерати","wiki":"Alfieri Maserati","role":"основатель и глава Maserati","src":"https://en.wikipedia.org/wiki/Maserati"}
+{"mq":"Maserati","y0":1933,"y1":1936,"n":"Эрнесто Мазерати","wiki":"Ernesto Maserati","role":"директор и главный инженер Maserati","src":"https://en.wikipedia.org/wiki/Ernesto_Maserati"}
+{"mq":"Maserati","y0":1937,"y1":1967,"n":"Адольфо Орси","wiki":"Adolfo Orsi","role":"владелец Maserati","src":"https://en.wikipedia.org/wiki/Maserati"}
+{"mq":"Maserati","y0":1975,"y1":1992,"n":"Алехандро де Томазо","wiki":"Alejandro de Tomaso","role":"владелец и глава Maserati","src":"https://en.wikipedia.org/wiki/Maserati"}
+{"mq":"Maserati","y0":1993,"y1":1996,"n":"Джанкарло Де Риси","wiki":"","role":"глава Maserati","src":"https://en.wikipedia.org/wiki/Maserati"}
+{"mq":"Maserati","y0":1997,"y1":2000,"n":"Лука Кордеро ди Монтедземоло","wiki":"Luca di Montezemolo","role":"председатель и гендиректор Maserati","src":"https://en.wikipedia.org/wiki/Maserati"}
+{"mq":"Eagle","y0":1966,"y1":2000,"n":"Дэн Гёрни","wiki":"Dan Gurney","role":"основатель и глава All American Racers (Eagle)","src":"https://en.wikipedia.org/wiki/Dan_Gurney"}
+{"mq":"Bugatti","y0":1930,"y1":1947,"n":"Этторе Бугатти","wiki":"Ettore Bugatti","role":"основатель и глава Bugatti","src":"https://en.wikipedia.org/wiki/Ettore_Bugatti"}
+{"mq":"Bugatti","y0":1948,"y1":1950,"n":"Пьер Марко","wiki":"","role":"управляющий директор Bugatti","src":"https://en.wikipedia.org/wiki/Bugatti"}
+{"mq":"Bugatti","y0":1951,"y1":1963,"n":"Роланд Бугатти","wiki":"Roland Bugatti","role":"глава Bugatti, сын основателя","src":"https://en.wikipedia.org/wiki/Roland_Bugatti"}
+{"mq":"Bugatti","y0":1987,"y1":1995,"n":"Романо Артиоли","wiki":"Romano Artioli","role":"владелец и глава Bugatti Automobili","src":"https://en.wikipedia.org/wiki/Romano_Artioli"}
+{"mq":"Bugatti","y0":1998,"y1":2000,"n":"Фердинанд Пиех","wiki":"Ferdinand Piëch","role":"глава Volkswagen, владельца Bugatti","src":"https://en.wikipedia.org/wiki/Bugatti"}
+{"mq":"Jaguar","y0":1935,"y1":1971,"n":"Уильям Лайонс","wiki":"William Lyons","role":"основатель и глава Jaguar","src":"https://en.wikipedia.org/wiki/William_Lyons"}
+{"mq":"Jaguar","y0":1972,"y1":1974,"n":"Лофти Ингленд","wiki":"Lofty England","role":"председатель и гендиректор Jaguar","src":"https://en.wikipedia.org/wiki/Lofty_England"}
+{"mq":"Jaguar","y0":1980,"y1":1989,"n":"Джон Иган","wiki":"","role":"председатель и гендиректор Jaguar","src":"https://en.wikipedia.org/wiki/Jaguar_Cars"}
+{"mq":"Jaguar","y0":1990,"y1":1991,"n":"Билл Хейден","wiki":"","role":"председатель Jaguar после покупки Ford","src":"https://en.wikipedia.org/wiki/Jaguar_Cars"}
+{"mq":"Jaguar","y0":1992,"y1":1999,"n":"Ник Шили","wiki":"Nick Scheele","role":"председатель и гендиректор Jaguar","src":"https://en.wikipedia.org/wiki/Nick_Scheele"}
+{"mq":"Jaguar","y0":2000,"y1":2000,"n":"Нил Ресслер","wiki":"","role":"глава Jaguar Racing","src":"https://en.wikipedia.org/wiki/Jaguar_Racing"}
+{"mq":"Cooper","y0":1947,"y1":1964,"n":"Чарльз Купер","wiki":"Charles Cooper (motor manufacturer)","role":"основатель и глава Cooper Car Company","src":"https://en.wikipedia.org/wiki/Cooper_Car_Company"}
+{"mq":"Cooper","y0":1965,"y1":1969,"n":"Джон Купер","wiki":"John Cooper (car maker)","role":"руководитель команды Cooper","src":"https://en.wikipedia.org/wiki/Cooper_Car_Company"}
+{"mq":"Talbot-Lago","y0":1935,"y1":1959,"n":"Антонио Лаго","wiki":"","role":"владелец и глава Talbot-Lago","src":"https://en.wikipedia.org/wiki/Talbot-Lago"}
+{"mq":"Aston Martin","y0":1930,"y1":1932,"n":"Берт Бертелли","wiki":"","role":"владелец и глава Aston Martin","src":"https://en.wikipedia.org/wiki/Aston_Martin"}
+{"mq":"Aston Martin","y0":1933,"y1":1946,"n":"Артур Сазерленд","wiki":"Arthur Sutherland","role":"владелец и председатель Aston Martin","src":"https://en.wikipedia.org/wiki/Aston_Martin"}
+{"mq":"Aston Martin","y0":1947,"y1":1971,"n":"Дэвид Браун","wiki":"","role":"владелец и председатель Aston Martin Lagonda","src":"https://en.wikipedia.org/wiki/Aston_Martin"}
+{"mq":"Aston Martin","y0":1972,"y1":1974,"n":"Уильям Уиллсон","wiki":"","role":"глава Company Developments, владельца Aston Martin","src":"https://en.wikipedia.org/wiki/Aston_Martin"}
+{"mq":"Aston Martin","y0":1975,"y1":1980,"n":"Питер Спрейг","wiki":"","role":"глава консорциума владельцев Aston Martin","src":"https://en.wikipedia.org/wiki/Aston_Martin"}
+{"mq":"Aston Martin","y0":1981,"y1":1990,"n":"Виктор Гонтлетт","wiki":"Victor Gauntlett","role":"председатель и совладелец Aston Martin","src":"https://en.wikipedia.org/wiki/Victor_Gauntlett"}
+{"mq":"Aston Martin","y0":1991,"y1":1993,"n":"Уолтер Хейз","wiki":"Walter Hayes","role":"председатель Aston Martin Lagonda","src":"https://en.wikipedia.org/wiki/Walter_Hayes"}
+{"mq":"Kurtis Kraft","y0":1938,"y1":1960,"n":"Фрэнк Куртис","wiki":"Frank Kurtis","role":"основатель и глава Kurtis Kraft","src":"https://en.wikipedia.org/wiki/Frank_Kurtis"}
+{"mq":"Benetton","y0":1986,"y1":1988,"n":"Питер Коллинз","wiki":"Peter Collins (racing team manager)","role":"руководитель команды Benetton","src":"https://en.wikipedia.org/wiki/Benetton_Formula"}
+{"mq":"Benetton","y0":1989,"y1":1997,"n":"Флавио Бриаторе","wiki":"Flavio Briatore","role":"управляющий директор Benetton Formula","src":"https://en.wikipedia.org/wiki/Benetton_Formula"}
+{"mq":"Benetton","y0":1998,"y1":1998,"n":"Дэвид Ричардс","wiki":"David Richards (racing)","role":"председатель Benetton Formula","src":"https://en.wikipedia.org/wiki/Benetton_Formula"}
+{"mq":"Benetton","y0":1999,"y1":1999,"n":"Рокко Бенеттон","wiki":"Rocco Benetton","role":"председатель и гендиректор Benetton Formula","src":"https://en.wikipedia.org/wiki/Benetton_Formula"}
+{"mq":"Benetton","y0":2000,"y1":2000,"n":"Флавио Бриаторе","wiki":"Flavio Briatore","role":"управляющий директор Benetton Formula","src":"https://en.wikipedia.org/wiki/Benetton_Formula"}
+{"mq":"Gordini","y0":1946,"y1":1957,"n":"Амеде Гордини","wiki":"Amédée Gordini","role":"основатель и глава Gordini","src":"https://en.wikipedia.org/wiki/Am%C3%A9d%C3%A9e_Gordini"}
+{"mq":"ERA","y0":1933,"y1":1947,"n":"Хамфри Кук","wiki":"Humphrey Cook","role":"основатель и финансист English Racing Automobiles","src":"https://en.wikipedia.org/wiki/English_Racing_Automobiles"}
+{"mq":"ERA","y0":1948,"y1":1954,"n":"Лесли Джонсон","wiki":"Leslie Johnson (racing driver)","role":"владелец English Racing Automobiles","src":"https://en.wikipedia.org/wiki/English_Racing_Automobiles"}
+{"mq":"Novi","y0":1941,"y1":1960,"n":"Льюис Уэлч","wiki":"","role":"владелец и глава Novi (Winfield)","src":"https://en.wikipedia.org/wiki/Novi_(automobile)"}
+{"mq":"Novi","y0":1961,"y1":1966,"n":"Энди Гранателли","wiki":"Andy Granatelli","role":"владелец и глава Novi","src":"https://en.wikipedia.org/wiki/Andy_Granatelli"}
+{"mq":"March","y0":1969,"y1":1977,"n":"Макс Мосли","wiki":"Max Mosley","role":"сооснователь и глава March Engineering","src":"https://en.wikipedia.org/wiki/March_Engineering"}
+{"mq":"March","y0":1978,"y1":1988,"n":"Робин Херд","wiki":"Robin Herd","role":"сооснователь и глава March Engineering","src":"https://en.wikipedia.org/wiki/March_Engineering"}
+{"mq":"March","y0":1989,"y1":1991,"n":"Акира Акаги","wiki":"","role":"владелец March (Leyton House)","src":"https://en.wikipedia.org/wiki/March_Engineering"}
+{"mq":"March","y0":1992,"y1":1992,"n":"Кен Маррабл","wiki":"","role":"глава March Engineering","src":"https://en.wikipedia.org/wiki/March_Engineering"}
+{"mq":"Watson","y0":1956,"y1":1965,"n":"Эй Джей Уотсон","wiki":"A. J. Watson","role":"основатель и глава Watson Racing","src":"https://en.wikipedia.org/wiki/A._J._Watson"}
+{"mq":"Auto Union","y0":1932,"y1":1945,"n":"Рихард Брун","wiki":"Richard Bruhn","role":"председатель правления Auto Union","src":"https://en.wikipedia.org/wiki/Richard_Bruhn"}
+{"mq":"Delahaye","y0":1930,"y1":1954,"n":"Шарль Вайфенбах","wiki":"","role":"гендиректор Delahaye","src":"https://en.wikipedia.org/wiki/Delahaye"}
+{"mq":"Matra","y0":1965,"y1":1974,"n":"Жан-Люк Лагардер","wiki":"Jean-Luc Lagardère","role":"глава Matra","src":"https://en.wikipedia.org/wiki/Jean-Luc_Lagard%C3%A8re"}
+{"mq":"Reynard","y0":1973,"y1":2000,"n":"Адриан Рейнард","wiki":"Adrian Reynard","role":"основатель и глава Reynard Motorsport","src":"https://en.wikipedia.org/wiki/Adrian_Reynard"}
+{"mq":"Miller","y0":1930,"y1":1939,"n":"Гарри Миллер","wiki":"Harry Miller (auto racing)","role":"основатель и глава Miller","src":"https://en.wikipedia.org/wiki/Harry_Miller_(auto_racing)"}
+{"mq":"Vanwall","y0":1954,"y1":1961,"n":"Тони Вандервелл","wiki":"Tony Vandervell","role":"основатель и владелец Vanwall","src":"https://en.wikipedia.org/wiki/Tony_Vandervell"}
+{"mq":"Lancia","y0":1930,"y1":1936,"n":"Винченцо Ланча","wiki":"Vincenzo Lancia","role":"основатель и глава Lancia","src":"https://en.wikipedia.org/wiki/Vincenzo_Lancia"}
+{"mq":"Lancia","y0":1937,"y1":1946,"n":"Аделе Ланча","wiki":"","role":"глава Lancia, вдова основателя","src":"https://en.wikipedia.org/wiki/Lancia"}
+{"mq":"Lancia","y0":1947,"y1":1955,"n":"Джанни Ланча","wiki":"Gianni Lancia","role":"глава Lancia, сын основателя","src":"https://en.wikipedia.org/wiki/Gianni_Lancia"}
+{"mq":"Lancia","y0":1956,"y1":1968,"n":"Карло Пезенти","wiki":"Carlo Pesenti","role":"владелец Lancia","src":"https://en.wikipedia.org/wiki/Lancia"}
+{"mq":"Lancia","y0":1969,"y1":1988,"n":"Чезаре Фьорио","wiki":"Cesare Fiorio","role":"руководитель Lancia Squadra Corse","src":"https://en.wikipedia.org/wiki/Cesare_Fiorio"}
+{"mq":"Mercedes-Benz","y0":1930,"y1":1939,"n":"Альфред Нейбауэр","wiki":"Alfred Neubauer","role":"руководитель гоночного отдела Mercedes-Benz","src":"https://en.wikipedia.org/wiki/Alfred_Neubauer"}
+{"mq":"Mercedes-Benz","y0":1952,"y1":1955,"n":"Альфред Нейбауэр","wiki":"Alfred Neubauer","role":"руководитель гоночного отдела Mercedes-Benz","src":"https://en.wikipedia.org/wiki/Alfred_Neubauer"}
+{"mq":"Mercedes-Benz","y0":1989,"y1":1989,"n":"Йохен Нирпаш","wiki":"Jochen Neerpasch","role":"руководитель команды Sauber-Mercedes","src":"https://en.wikipedia.org/wiki/Jochen_Neerpasch"}
+{"mq":"Mercedes-Benz","y0":1990,"y1":2000,"n":"Норберт Хауг","wiki":"Norbert Haug","role":"руководитель Mercedes-Benz Motorsport","src":"https://en.wikipedia.org/wiki/Norbert_Haug"}
+{"mq":"Audi","y0":1980,"y1":1981,"n":"Вальтер Трезер","wiki":"","role":"руководитель Audi Sport (ралли)","src":"https://en.wikipedia.org/wiki/Audi_Sport"}
+{"mq":"Audi","y0":1982,"y1":1985,"n":"Роланд Гумперт","wiki":"Roland Gumpert","role":"руководитель Audi Sport","src":"https://en.wikipedia.org/wiki/Roland_Gumpert"}
+{"mq":"Audi","y0":1988,"y1":1992,"n":"Фердинанд Пиех","wiki":"Ferdinand Piëch","role":"председатель правления Audi","src":"https://en.wikipedia.org/wiki/Ferdinand_Pi%C3%ABch"}
+{"mq":"Audi","y0":1993,"y1":2000,"n":"Вольфганг Ульрих","wiki":"Wolfgang Ullrich","role":"руководитель Audi Sport","src":"https://en.wikipedia.org/wiki/Wolfgang_Ullrich"}

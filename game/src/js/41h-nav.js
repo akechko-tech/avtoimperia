@@ -95,7 +95,8 @@ function navTraffic(me){const cars=R.cars.filter(c=>c!==me&&!c.dnf&&c.fin===null
 function navCar(me,T){if(me.tp){const was=NAV.tp||[0,0,0,0];for(let k=0;k<4;k++){if(me.tp[k]===1&&!was[k])navSay(NAV_PK[k],8,2.5);if(me.tp[k]===2&&was[k]!==2)navSay('rim',7,2.5,8);}NAV.tp=me.tp.slice();}
   if(me.heat>86)navSay('heat',6,2.5,30);
   if(R.rc.y<1914&&me.vx>14){NAV.oilT-=NAV.dt||0;if(NAV.oilT<=0){NAV.oilT=90+Math.random()*90;navSay('oil',1,2);}}
-  if(me.fuelRate&&me.fuel<14&&me.fuel>0)navSay(T.cfg.pits?'fuelBox':'fuel',6,3,45);
+  if(me.fuelRate&&me.fuel<14&&me.fuel>0&&me.fuel<Math.max(0,T.raceLen-me.prog)*me.fuelRate*1.06+5)navSay(   // 0.81 · трассы: до финиша хватает — не зовём в боксы
+  T.cfg.pits?'fuelBox':'fuel',6,3,45);
   if(me.dmg>55&&!NAV.said.dmg){NAV.said.dmg=1;navSay('dmg',4,3);}
   if(me.dmg-NAV.dmg>7){navSay('crash',9,0.8,3);NAV.okT=R.time+2.2;}NAV.dmg=me.dmg;
   if(NAV.okT&&R.time>NAV.okT&&me.vx<6&&!me.dnf){NAV.okT=0;navSay('ok',5,3);}else if(NAV.okT&&R.time>NAV.okT+4)NAV.okT=0;}
