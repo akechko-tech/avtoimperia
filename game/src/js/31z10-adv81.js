@@ -36,3 +36,11 @@ function heroAdvHTML81(s,n){const L=heroAdv81(s).slice(0,n||8);if(!L.length)retu
         text:L.map(x=>`• ${x.t}: ${x.v} — ${x.w}.`).join('\n')+'\nСводка — в карточке героя (портрет на «Заводе»).'});}}}catch(e){errQuiet(e);}return r;};}
 // «Конструктор-основатель» в окне итога — по герою
 {const f0=xScoreData;xScoreData=function(md,s){const D=f0.apply(this,arguments);try{const N=HERO_ADV81[s&&s.pioneer];if(N&&N.quality&&D&&D.X)D.X.forEach(r=>{if(r.l==='Конструктор-основатель')r.l=`${N.quality} — свойство «${PIONEERS[s.pioneer].co}»`;});}catch(e){errQuiet(e);}return D;};}
+/* ---------- помощник: цена ниже деталей — поднять (найдено прогоном v70, 14.12) ----------
+   Своя марка 1973 года с помощником: в 1974–1975 годах себестоимость выросла (детали $3 269 при цене $3 280, во всех странах — убыток с
+   машины), автоплан «не делает в убыток» и остановил выпуск, а помощник цену не трогал — продажи упали до нуля. Повторяется и на
+   wip-0.80 (тот же сценарий, зерно 11). Теперь помощник поднимает цену модели, у которой дома каждая машина в убыток по деталям,
+   до себестоимости с наценкой 15 % — и пишет об этом. */
+{const f0=helperMonth;helperMonth=function(s){const r=f0.apply(this,arguments);try{if(helperOn(s)&&!s.over&&!s.plan80){const home=s.country;(s.models||[]).forEach(m=>{if(m.status!=='prod'||m.plan!=='auto')return;
+      let mat=0,uc=0;try{mat=matCost(m,s);uc=unitCost(m,s);}catch(e){return;}if(!(uc>0))return;const lossHome=m.lossIn&&m.lossIn[home]>0;if(!(lossHome||m.price<mat))return;
+      const np=Math.round(uc*1.15/10)*10;if(np>m.price){const p0=m.price;m.price=np;addLog(`Помощник: «${m.name}» дешевле своих деталей — цена ${money(p0)} → ${money(np)} (себестоимость ${money(Math.round(uc))}).`,'');}});}}catch(e){errQuiet(e);}return r;};}
