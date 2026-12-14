@@ -1,0 +1,113 @@
+aircraft	field	value	unit	condition	source_url	quote
+Piper J-3 Cub 65hp	takeoff_run	370	ft	J3L-65, 1220 lb loaded, Jane's 1945/46	https://www.skytamer.com/Piper_J3L-65.html	Take-off run: 370 ft (113 m)
+Piper J-3 Cub 65hp	landing_run	290	ft	J3L-65, Jane's	https://www.skytamer.com/Piper_J3L-65.html	Landing run: 290 ft (88 m)
+Piper J-3 Cub 65hp	max_speed_sl	83	mph	J3L-65 fully loaded, sea level	https://www.skytamer.com/Piper_J3L-65.html	Maximum speed, fully loaded, no wind, at sea level: 83 mph
+Piper J-3 Cub 65hp	mtow	1220	lb	J3L-65	https://www.skytamer.com/Piper_J3L-65.html	Weight loaded: 1,220 lb (553 kg)
+Piper J-3 Cub 65hp	service_ceiling	11500	ft	J3C-65 Wikipedia (Piper Cub Story)	https://en.wikipedia.org/wiki/Piper_J-3_Cub	Service ceiling:** 11,500 ft (3,500 m)
+Piper J-3 Cub 65hp	wing_area	178.5	sq ft	J3C-65	https://en.wikipedia.org/wiki/Piper_J-3_Cub	Wing area:** 178.5 sq ft (16.58 m
+Yak-18 (M-11FR)	max_speed	250	km/h	Yak-18 production, airwar LTH (not stated SL)	http://www.airwar.ru/enc/other/yak18.html	Максимальная скорость, км/ч |250 |263
+Yak-18 (M-11FR)	max_speed_sl	248	km/h	sea level, 160 hp M-11FR	https://aeropedia.com.au/content/yakovlev-yak-18	Max speed at sea level:** 248 km/h (154 mph)
+Yak-18 (M-11FR)	service_ceiling	4000	m	aeropedia	https://aeropedia.com.au/content/yakovlev-yak-18	Service ceiling:** 4,000 m (13,125 ft)
+Yak-18 (M-11FR)	practical_ceiling	6000	m	airwar LTH (conflicts with aeropedia 4000 m)	http://www.airwar.ru/enc/other/yak18.html	Практический потолок, м |6000 |5000
+Yak-18 (M-11FR)	takeoff_run	290	m	experimental 1946 Yak-18 (col 1 of 4: 290/315/370/205 = 1946 proto / 1949 serial / skis 1949 / 1950 serial)	https://aviadejavu.ru/Site/Crafts/Craft21108.htm	Разбег, м 290/315/370/205
+Yak-18 (M-11FR)	takeoff_run	315	m	serial Yak-18 1949 (col 2)	https://aviadejavu.ru/Site/Crafts/Craft21108.htm	Разбег, м 290/315/370/205
+Yak-18 (M-11FR)	takeoff_run	205	m	serial Yak-18 1950, M-11FR (col 4)	https://aviadejavu.ru/Site/Crafts/Craft21108.htm	Разбег, м 290/315/370/205
+Yak-18 (M-11FR)	landing_run	185	m	serial 1949 (col 2 of Пробег 250/185/270/250)	https://aviadejavu.ru/Site/Crafts/Craft21108.htm	Пробег, м 250/185/270/250
+Yak-18 (M-11FR)	mtow	1085	kg	Yak-18 serial	http://www.airwar.ru/enc/other/yak18.html	максимальная взлетная |1 085 |1316
+Yak-18 (M-11FR)	wing_area	17.8	m2	Yak-18	http://www.airwar.ru/enc/other/yak18.html	Площадь крыла,м2 |17\.80 |17\.80
+Yak-18 (M-11FR)	wing_area	16.99	m2	aeropedia	https://aeropedia.com.au/content/yakovlev-yak-18	Wing area:** 16.99 m² (182.986 sq ft)
+Bf 109E-3	takeoff_distance_to_20m	420	m	full weight 2540 kg; to 20 m height (NOT ground run), German spec c.1939	http://kurfurst.org/Performance_tests/109E_Baubeschreibung/109E3_Baubeschreibung.html	Startstrecke  bis zu einer Höh von 20 m 420 m
+Bf 109E-3	landing_run	300	m	touchdown to stop, 2540 kg	http://kurfurst.org/Performance_tests/109E_Baubeschreibung/109E3_Baubeschreibung.html	Landestrecke vom Aufsetzen bis zum Stillstand beträgt 300 m
+Bf 109E-3	max_speed_sl_spec	500	km/h	official spec +/-5%	http://kurfurst.org/Performance_tests/109E_Baubeschreibung/109E3_Baubeschreibung.html	in    0 m 500 km/h
+Bf 109E-3	max_speed_sl_test	467	km/h	Messerschmitt test W.Nr.1792, 1939	http://kurfurst.org/Performance_tests/109E_MP_E3_1792/WNr1792_E3_MP16feb39.html	V0 = 467 km/h
+Bf 109E-3	takeoff_distance_to_20m	410	m	secondary source, to 20 m altitude	http://histaviation.com/me-109-e.html	required start runway 410 m to 20 m altitude
+Me 262 A-1a	takeoff_distance	1100	yd	concrete runway (1400 yd grass), Profile Publications 1966; ground run vs 50ft not specified	https://www.gruppofalchi.com/files/Profile-Publications-Aircraft-130---Messerschmitt-Me-262.pdf	Take-off distances: 1,100 yds. (concrete) 1,400 yds. (grass)
+Me 262 A-1a	max_speed_sl	519	mph	sea level	https://www.gruppofalchi.com/files/Profile-Publications-Aircraft-130---Messerschmitt-Me-262.pdf	Maximum speed 519 m.p.h. at sea level
+Me 262 A-1a	max_speed_sl	515	mph	sea level, aerospaceweb	http://aerospaceweb.org/aircraft/fighter/me262	at sea level:_ 515 mph (825 km/h)
+Me 262 A-1a	mtow	7130	kg	Wikipedia	https://en.wikipedia.org/wiki/Me_262	Max takeoff weight:** 7,130 kg (15,719 lb)
+Me 262 A-1a	wing_area	21.7	m2	Wikipedia	https://en.wikipedia.org/wiki/Me_262	Wing area:** 21.7 m
+DH Comet 1	takeoff_distance_sl_concrete	1358	m	CALCULATED by site (not measured), MTOW 47620 kg	http://aircraftinvestigation.info/airplanes/DH_Comet_1.html	take-off distance at sea-level concrete runway : 1358 [m]
+DH Comet 1	takeoff_distance_over_15m	1476	m	CALCULATED by site	http://aircraftinvestigation.info/airplanes/DH_Comet_1.html	take-off distance at sea-level over 15 [m] height : 1476 [m]
+DH Comet 1	max_cont_speed	788	km/h	at 10700 m	http://aircraftinvestigation.info/airplanes/DH_Comet_1.html	maximum continuous speed : 788 [km/u] op 10700 [m]
+DH Comet 1	cruise_speed	725	km/h	normal cruise, 10700 m	http://aircraftinvestigation.info/airplanes/DH_Comet_1.html	normal cruise speed : 725 [km/u] op 10700 [m]
+DH Comet 1	cruise_speed	450	mph	Comet 1 cruise	https://aerospaceweb.org/aircraft/jetliner/comet/index.shtml	(Comet 1) 450 mph (725 km/h)
+DH Comet 1	service_ceiling	12800	m		http://aircraftinvestigation.info/airplanes/DH_Comet_1.html	service ceiling : 12800 [m]
+DH Comet 1	mtow	47620	kg	Comet 1	http://aircraftinvestigation.info/airplanes/DH_Comet_1.html	max.take-off weight : 47620 [kg]
+DH Comet 1	mtow	48534	kg	other site page, Comet 1	http://aircraftinvestigation.info/airplanes/De_Havilland_Comet_1.html	max. take-off weight : 48534 [kg]
+DH Comet 1	wing_area	187.2	m2		http://aircraftinvestigation.info/airplanes/De_Havilland_Comet_1.html	wing area gross : 187.2 [m^2]
+DH Comet 1	wing_area	188.3	m2		http://aircraftinvestigation.info/airplanes/DH_Comet_1.html	wing area : 188.3 [m^2]
+DH Comet 1	thrust_per_engine	5050	lbf	Ghost 50 Mk1 (Wikipedia wikitext)	https://en.wikipedia.org/wiki/De_Havilland_Comet	featured {{cvt|5050|lbf|kN}} de Havilland Ghost 50 Mk1 turbojet engines
+DH Comet 1	thrust_per_engine	22.2	kN	Ghost 50 Mk1	http://www.biancahoegel.de/flug/typen/gb/havilland/dh-106_versionen.html	de Havilland Ghost 50 Mk1 je 22,2 kN Schub
+DH Comet 1	lift_off_speed	244	km/h	VLOF, site data	http://aircraftinvestigation.info/airplanes/De_Havilland_Comet_1.html	lift-off speed (VLOF) : 244 [km/u] (132 [kt])
+Douglas DC-3	takeoff_ground_run	1600	ft	DC-3C, 26,900 lb, SL, std day, no flaps, no wind (T.O. 1C-47)	http://www.fsvintageair.com/Aircraft-Handing-Notes/DC-3_ref.htm	Sea Level |1,600 |3,100 |1,200 |2,300
+Douglas DC-3	takeoff_ground_run	1200	ft	26,900 lb, SL, 1/4 flaps	http://www.fsvintageair.com/Aircraft-Handing-Notes/DC-3_ref.htm	Sea Level |1,600 |3,100 |1,200 |2,300
+Douglas DC-3	takeoff_ground_run	1400	ft	25,000 lb, SL, no flaps	http://www.fsvintageair.com/Aircraft-Handing-Notes/DC-3_ref.htm	Sea Level |1,400 |2,700 |1,000 |1,900
+Douglas DC-3	takeoff_ground_run	1700	ft	25,200 lb MTOW, AOPA test	https://www.aopa.org/news-and-media/all-news/1994/june/pilot/flying-the-dc-3	Takeoff distance, ground run |1,700 ft
+Douglas DC-3	mtow	26900	lb	non-transport cargo	http://www.fsvintageair.com/Aircraft-Handing-Notes/DC-3_ref.htm	Non-transport cargo |26,900
+Douglas DC-3	wing_area	987	sq ft		http://www.fsvintageair.com/Aircraft-Handing-Notes/DC-3_ref.htm	Wing Area |987 square feet
+Douglas DC-3	service_ceiling	24800	ft		http://www.fsvintageair.com/Aircraft-Handing-Notes/DC-3_ref.htm	Service Ceiling |24,800
+Boeing B-17G	takeoff_ground_run	3780	ft	67,860 lb, SL, NACA std, no wind, normal power; add 25% for max-power airport planning notes (OCR)	https://wwiiaircraftperformance.org/B-17/B-17G_Standard_Aircraft_Characteristics.pdf	Ground Run (no wind) (ft) 3780
+Boeing B-17G	takeoff_to_50ft	4925	ft	67,860 lb, SL	https://wwiiaircraftperformance.org/B-17/B-17G_Standard_Aircraft_Characteristics.pdf	To Clear 50 ft Obst (ft) 4925
+Boeing B-17G	takeoff_weight_basic	67860	lb	basic mission	https://wwiiaircraftperformance.org/B-17/B-17G_Standard_Aircraft_Characteristics.pdf	TAKE-OFF WEIGHT (Ib) 67,860
+Boeing B-17G	wing_area	1420	sq ft		https://wwiiaircraftperformance.org/B-17/B-17G_Standard_Aircraft_Characteristics.pdf	Wing Area ーー…… 1420 sqft
+Boeing B-17G	landing_ground_roll	1265	ft	43,214 lb, SL	https://wwiiaircraftperformance.org/B-17/B-17G_Standard_Aircraft_Characteristics.pdf	Ground Roll (ft) 1265
+Boeing B-17G	mtow	72100	lb	maximum	https://www.sacmuseum.org/visit/exhibit/b-17g-flying-fortress	maximum takeoff weight 72,100 pounds
+Boeing B-17G	service_ceiling	28250	ft	at 67,860 lb basic mission (100 fpm)	https://wwiiaircraftperformance.org/B-17/B-17G_Standard_Aircraft_Characteristics.pdf	Service Ceiling (100 f.p.m.) @ (ft) 28,250
+Cessna 172 (1956, 145hp)	takeoff_ground_roll	950	ft	1956-59, 2200 lb (PlanePHD compiled)	https://planephd.com/research/cessna-172-1956-1959	Takeoff Ground Roll 950 ft
+Cessna 172 (1956, 145hp)	service_ceiling	13300	ft	1956-59	https://planephd.com/research/cessna-172-1956-1959	Ceiling 13,300 ft
+Cessna 172 (1956, 145hp)	mtow	2200	lb	FAA TCDS 3A12	https://flying411.com/aircraft/cessna/172/172	Max weight, normal category (landplane) |2,200 lb
+Cessna 172 (1956, 145hp)	wing_area	174	sq ft	Wikipedia (172S data; area unchanged across series)	https://en.wikipedia.org/wiki/Cessna_172	Wing area:** 174 sq ft (16.2 m
+Cessna 172 (1956, 145hp)	max_speed_sl	138	mph	1965 172 (O-300-C 145 hp, 2300 lb), not 1956 brochure	https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=1965%20Cessna%20172%20Owner's%20Manual-Master.PDF&ID=40480888	Top Speed at Sea Level ... Cruise, 75% Power at 7000 ft
+Cessna 172 (later 145hp)	takeoff_ground_run	865	ft	172H POH, 2300 lb, SL 59F, hard runway, flaps up, no wind	https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=POH%20Cessna%20172H%20(Excerpt)%20--%20CEN26LA201-Rel.pdf&ID=20554075	TAKE-OFF DISTANCE FROM HARD SURFACE RUNWAY, FLAPS UP
+Spitfire Mk IX	max_speed_sl	336	mph	Merlin 66 (BS.543) test, corrected	https://www.wwiiaircraftperformance.com/org/spitcom/mk9/spitLF-HF-mkIX.html	Maximum level speed at sea level |336 m.p.h. |329 m.p.h.
+Spitfire Mk IX	max_speed_sl	329	mph	Merlin 70 (BS.551) test	https://www.wwiiaircraftperformance.com/org/spitcom/mk9/spitLF-HF-mkIX.html	Maximum level speed at sea level |336 m.p.h. |329 m.p.h.
+Spitfire Mk IX	takeoff_ground_run	300	m	GENERIC ~1000 ft on firm grass 'normal fighter weight' (Mk VB-based, weak source)	https://migflug.com/aircraft/supermarine-spitfire/	about 300 m (1,000 ft) of ground roll on firm grass
+Spitfire Mk IX	service_ceiling	40900	ft	Merlin 66 test, 7485 lb	https://www.wwiiaircraftperformance.com/org/spitcom/mk9/spitLF-HF-mkIX.html	Service ceiling (100 ft/min.) 40,900
+Spitfire Mk IX	max_takeoff_weight_hard_runway	8700	lb	Pilot's Notes limit; hard smooth runway only	https://www.aviatorsdatabase.com/wp-content/uploads/2013/07/Spitfire-MK-IXXI-and-XVI-Manual.pdf	Mks. IX & XVI —8,700*
+Beechcraft Bonanza 35	max_speed	184	mph	1947 Model 35 (NASM example, Continental E-165)	https://airandspace.si.edu/collection-objects/beechcraft-35-bonanza/nasm_A19500080000	Top Speed: 294 km/h (184 mph)
+Beechcraft Bonanza 35	mtow_normal	2550	lb	FAA TCDS A-777	https://flying411.com/aircraft/beechcraft/bonanza/35	Max weight, normal category |2,550 lb
+Beechcraft Bonanza 35	wing_area	177.6	sq ft	Model 35 POH	https://www.bonanza.org/globalassets/bonanza-35-complete-pilots-operating-handbook.pdf	WING AREA 177.6 sq. ft.
+Beechcraft Bonanza S35 (proxy, 1964)	takeoff_run	880	ft	S35 3300 lb, 285 hp; NOT model 35 1947	https://www.skytamer.com/Beechcraft_35S.html	Take-off run: 880 ft (268 m)
+Beechcraft Bonanza S35 (proxy, 1964)	service_ceiling	18300	ft	S35; proxy	https://www.skytamer.com/Beechcraft_35S.html	Service ceiling: 18,300 ft (5,575 m)
+Beechcraft Bonanza C-D35 (proxy)	service_ceiling	18000	ft	205 hp; proxy	https://planeandpilotmag.com/beechcraft-model-35-bonanza	Ceiling 18,000
+Nanchang CJ-6	takeoff_run	280	m	concrete runway	http://hm.nchu.edu.cn/upload/history/hm/uploadfile/files/20201229153439731.pdf	起飞滑跑距离: 280米，水泥跑道
+Nanchang CJ-6	takeoff_run	280	m	HS6A 213 kW	https://www.airforce-technology.com/projects/nanchang-cj-6	Take-off Distance  280m
+Nanchang CJ-6	landing_run	350	m	concrete	http://hm.nchu.edu.cn/upload/history/hm/uploadfile/files/20201229153439731.pdf	着陆滑跑距离: 350米，水泥跑道
+Nanchang CJ-6	max_speed_sl	286	km/h	sea level	http://hm.nchu.edu.cn/upload/history/hm/uploadfile/files/20201229153439731.pdf	最大平飞速度:（海平面） 286千米/小时
+Nanchang CJ-6	max_speed_sl	297	km/h	sea level, 285 hp HS-6	https://aeropedia.com.au/content/nanchang-cj-6	Max speed at sea level:** 297 km/h (185 mph)
+Nanchang CJ-6	service_ceiling	5080	m	original spec sheet	http://hm.nchu.edu.cn/upload/history/hm/uploadfile/files/20201229153439731.pdf	升限: 5,080米
+Nanchang CJ-6	service_ceiling	6250	m	CJ-6A	https://aeropedia.com.au/content/nanchang-cj-6	Service ceiling:** 6,250 m (20,500 ft)
+Nanchang CJ-6	takeoff_weight	1419	kg		http://hm.nchu.edu.cn/upload/history/hm/uploadfile/files/20201229153439731.pdf	起飞重量: 1419千克
+Nanchang CJ-6	wing_area	17.0	m2		http://hm.nchu.edu.cn/upload/history/hm/uploadfile/files/20201229153439731.pdf	翼面积: 17.0平方米
+Zlin Z-226	max_speed	220	km/h	160 hp Walter Minor 6-III	http://xn--80aafy5bs.xn--p1ai/aviamuseum/aviatsiya/sssr/inostrannye-samolety/inostrannye-samolety-gvf-sssr/poslevoennyj-period/uchebno-trenirovochnyj-samolet-z-226-326-trener	Максимальная скорость, км/ч: 220 / 245
+Zlin Z-226	practical_ceiling	5300	m		http://xn--80aafy5bs.xn--p1ai/aviamuseum/aviatsiya/sssr/inostrannye-samolety/inostrannye-samolety-gvf-sssr/poslevoennyj-period/uchebno-trenirovochnyj-samolet-z-226-326-trener	Практический потолок, м: 5300 / 4750
+Zlin Z-226	normal_takeoff_mass	820	kg		http://xn--80aafy5bs.xn--p1ai/aviamuseum/aviatsiya/sssr/inostrannye-samolety/inostrannye-samolety-gvf-sssr/poslevoennyj-period/uchebno-trenirovochnyj-samolet-z-226-326-trener	-норм. взлетная: 820 / 940
+Zlin Z-226	wing_area	14.09	m2		http://xn--80aafy5bs.xn--p1ai/aviamuseum/aviatsiya/sssr/inostrannye-samolety/inostrannye-samolety-gvf-sssr/poslevoennyj-period/uchebno-trenirovochnyj-samolet-z-226-326-trener	Площадь крыла, м2: 14,09 / 15,45
+Zlin Z-226	power	160	hp	Walter Minor 6-III	http://xn--80aafy5bs.xn--p1ai/aviamuseum/aviatsiya/sssr/inostrannye-samolety/inostrannye-samolety-gvf-sssr/poslevoennyj-period/uchebno-trenirovochnyj-samolet-z-226-326-trener	мощность, л.с.: 1 х 160
+Zlin Z-26	max_speed	200	km/h	105 hp Walter Minor 4-III	https://muzeumlotnictwa.pl/en/exhibits/zlin-z-26-trener-2	Maximum speed |200 km/h
+Zlin Z-26	ceiling	4700	m		https://muzeumlotnictwa.pl/en/exhibits/zlin-z-26-trener-2	Ceiling |4700 m
+Zlin Z-26	takeoff_weight	760	kg		https://muzeumlotnictwa.pl/en/exhibits/zlin-z-26-trener-2	Takeoff weight |760 kg
+Zlin Z-26	wing_area	14.9	m2		https://polot.net/pl/zlin-z-26-trener-1952r-5331	Powierzchnia nośna 14.90 m2
+Zlin Z-26	power	105	hp	Walter Minor 4-III	https://muzeumlotnictwa.pl/en/exhibits/zlin-z-26-trener-2	Walter Minor 4-III, 105 hp (78 kW)
+Douglas DC-6	wing_area	1463	sq ft		https://en.wikipedia.org/wiki/DC-6	Wing area |1,463 sq ft (135.9 m
+Douglas DC-6	mtow	97200	lb	DC-6 basic	https://en.wikipedia.org/wiki/DC-6	Max takeoff weight |97,200 lb (44,100 kg)
+Douglas DC-6	cruise_speed	311	mph		https://en.wikipedia.org/wiki/DC-6	Cruise speed |311 mph (270 kn; 501 km/h)
+Douglas DC-6	max_cont_speed	534	km/h	at 4000 m, 100% power	http://aircraftinvestigation.info/airplanes/Douglas_DC-6.html	maximum continous speed : 534 [km/u] op 4000 [m]
+Douglas DC-6	service_ceiling	6700	m	DC-6 basic	http://aircraftinvestigation.info/airplanes/Douglas_DC-6.html	service ceiling : 6700 [m]
+Douglas DC-6	service_ceiling	25000	ft	DC-6B per Wikipedia table	https://en.wikipedia.org/wiki/DC-6	Service ceiling | |21,900 ft (6,700 m) |25,000 ft (7,600 m)
+Douglas DC-6	takeoff_distance	5900	ft	type-level listing (field length, not ground run)	https://aerocorner.com/aircraft/douglas-dc-6	Takeoff distance     5,900 ft
+Douglas DC-6	takeoff_distance_sl_concrete	1406	m	CALCULATED by site	http://aircraftinvestigation.info/airplanes/Douglas_DC-6.html	take-off distance at sea-level concrete runway : 1406 [m]
+Lockheed L-049 Constellation	takeoff_run_loaded	488	m	fully loaded (site, source unspecified)	http://aircraftinvestigation.info/airplanes/Lockheed_L-049_Constellation.html	Take-off run fully loaded : 488m over 50m obstacle : 854m
+Lockheed L-049 Constellation	takeoff_over_50m	854	m		http://aircraftinvestigation.info/airplanes/Lockheed_L-049_Constellation.html	Take-off run fully loaded : 488m over 50m obstacle : 854m
+Lockheed L-049 Constellation	takeoff_distance_sl_concrete	687	m	CALCULATED by site (conflicts with 488 m)	http://aircraftinvestigation.info/airplanes/Lockheed_L-049_Constellation.html	take-off distance at sea-level concrete runway : 687 [m]
+Lockheed L-049 Constellation	wing_area	1650	sq ft		https://en.wikipedia.org/wiki/Lockheed_L-049_Constellation	Wing area:** 1,650 sq ft
+Lockheed L-049 Constellation	mtow	86250	lb		https://en.wikipedia.org/wiki/Lockheed_L-049_Constellation	Max takeoff weight:** 86,250 lb (39,122 kg)
+Lockheed L-049 Constellation	cruise_speed	313	mph		https://en.wikipedia.org/wiki/Lockheed_L-049_Constellation	Cruise speed:** 313 mph (504 km/h, 272 kn)
+Lockheed L-049 Constellation	max_speed	365	mph	at 20,000 ft	https://www.a2asimulations.com/Manuals/FSX/COTS_L049_Pilot's_Manual_FSX.pdf	Max. Speed** 365 mph (587.41 km/h) @ 20,000’
+Lockheed L-049 Constellation	service_ceiling	25300	ft		https://en.wikipedia.org/wiki/Lockheed_L-049_Constellation	Service ceiling:** 25,300 ft (7,700 m)
+Cessna 150 (1959)	max_speed_sl	124	mph	1959, 1500 lb	https://cessna150152club.org/aircraft-specification-1959/	Top Speed at Sea Level: 124 mph.
+Cessna 150 (1959)	service_ceiling	15300	ft		https://cessna150152club.org/aircraft-specification-1959/	Service Ceiling: 15,300′
+Cessna 150 (1959)	mtow	1500	lb		https://cessna150152club.org/aircraft-specification-1959/	Gross Weight: 1500 lbs
+Cessna 150 (1959)	wing_area	160	sq ft		https://cessna150152club.org/aircraft-specification-1959/	Wing Area: 160 sq ft
+Cessna 150 (later, 1967 std)	takeoff_ground_run	735	ft	1600 lb, SL (1967 manual; 1959 value not found)	https://sprinkle.com/aircraft/manuals/cessna-1/cessna-150-9/model-guide/cessna-150-model-guide-102120	Takeoff ground run (ft)     735
+Cessna 150 (later, 1967 std)	takeoff_over_50ft	1385	ft	1600 lb	https://en.wikipedia.org/wiki/Cessna_150	Take-off run to 50 ft (15 m):** 1,385 ft (422 m)

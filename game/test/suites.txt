@@ -62,6 +62,7 @@ v36.js
 accept60.js
 air37.js
 air60.js
+air81.js
 airbots37.js t=600
 amb.js
 army24.js
