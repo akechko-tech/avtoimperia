@@ -68,7 +68,7 @@ with sync_playwright() as p:
     pg.click('#sec-mkw80 [data-c=%s]' % ab); pg.wait_for_timeout(400)
     vis = pg.evaluate(VIS); CK('fc-cprice80' in vis and 'sec-mkw80' not in vis and 'fc-dealers' in vis, 'страна %s: наверху цена страны, ниже её сеть' % ab)
     CK(pg.evaluate("()=>document.querySelectorAll('#fc-dealers .pmk-row').length") == 0, 'наценка — только в карточке цены, не дважды')
-    order = pg.evaluate("()=>[...document.getElementById('view').children].filter(e=>!e.hidden).map(e=>e.id)")
+    order = pg.evaluate("()=>[...document.getElementById('view').children].filter(e=>!e.hidden&&!e.classList.contains('f81-all')&&!e.classList.contains('cr81-top')).map(e=>e.id)")   # 0.81: строки «Свернуть всё» и долга — служебные
     CK(order[1] == 'fc-cprice80' or order[0] == 'fc-cprice80', 'карточка цены — первой под полосой: ' + ','.join(order[:3]))
     pg.click('#fc-cprice80 [data-k=profit]'); pg.wait_for_timeout(500)
     pg.screenshot(path=out + 'market_country.png', full_page=True)

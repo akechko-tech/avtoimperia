@@ -1,17 +1,16 @@
-// 0.81 · экономика, ТЗ 81.43 п. 1 — дилер за границей живёт с денег, а не со штук; строка причины для экрана.
+// 0.81 (ТЗ 81.43, п. 2–4 — экран дилеров за границей): нет кнопки «+N» — строка с причиной и порогом; подсказка охвата не противоречит правилу
 //   node game/test/dealers81.js
+const S=require('./saves.js'),path=require('path');
+global.__S=S;global.__SRC=path.join(__dirname,'../src/js');
 require('./harness.js')(`{
-  let ok=0,bad=0;const CK=(c,n)=>{if(c){ok++;if(process.env.V)console.log('  ✓ '+n);}else{bad++;console.log('ПРОВАЛ: '+n);}};
-  console.warn=function(){};console.error=function(){};ERRLOG.mute=1;
-  const setUS=(s,sold)=>{impUp(s,'us');s.impSince=s.impSince||{};s.impSince.us=mi(s)-30;s.dsl=s.dsl||{};s.dsm=s.dsm||{};s.dsl.us=sold;s.dsm.us=sold;};
-  START1895=false;newGame('lamborghini','it','','normal','');const L=G;L.y=1965;L.m=4;L.cash=1e8;setUS(L,3);
-  const vL=dlrLiveAt81(L,'us');
-  CK(vL<dealerLive(L)*0.3,'«Ламборгини» 1965 года: дилеру в США хватает '+vL.toFixed(2)+' машины в месяц (народной марке — '+dealerLive(L).toFixed(2)+')');
-  CK(dealerKeep80(L,'us')>3,'при трёх машинах в месяц США кормят больше трёх дилеров «Ламборгини»: '+dealerKeep80(L,'us'));
-  START1895=false;newGame('custom','it','','normal','Т',{y0:1965});const P=G;P.cash=1e8;P.models.forEach(m=>{m.price=Math.round(prefP('people','us',P));});setUS(P,3);
-  CK(dealerKeep80(P,'us')===3&&Math.abs(dlrLiveAt81(P,'us')-dealerLive(P))<0.05,'народная марка с теми же тремя машинами — три агента, мера в штуках прежняя ('+dlrLiveAt81(P,'us').toFixed(2)+')');
-  CK(dlrLiveAt81(P,P.country)===dealerLive(P),'дома правило прежнее');
-  L.dsl.us=0.4;L.dsm.us=0.4;L.dealers.us=3;const w=dlrRoomWhy81(L,'us');
-  CK(dealerRoom(L,'us')===0&&/Новых дилеров нет/.test(w)&&/4-й подпишет договор, когда продажи превысят/.test(w)&&/Своё отделение само дилеров не добавит/.test(w),'нет места для найма — строка причины с числами: «'+w.slice(0,140)+'…»');
-  console.log((bad?'ЕСТЬ ПРОВАЛЫ':'ВСЁ В ПОРЯДКЕ')+': ok '+ok+', провалов '+bad);
+  let ok=0,bad=0;const CK=(c,n)=>{if(c)ok++;else{bad++;console.log('ПРОВАЛ: '+n);}};
+  const S=__S;console.warn=function(){};ERRLOG.mute=1;let seen=0,thr=0;
+  for(const nm of S.list()){let s;try{s=G=migrate(S.read(nm));}catch(e){continue;}
+    for(const c of Object.keys(COUNTRIES)){if(c===s.country||!dealerCount(s,c))continue;const h=reachHTML(s,c),room=dealerRoom(s,c);
+      CK(!/Для всей страны нужно/.test(h),nm+' '+c+': подсказка не зовёт «для всей страны нужно N дилеров»');
+      if(room<1&&dealerMax(s,c)>dealerCount(s,c)&&(typeof dlrAbroadOn80!=='function'||dlrAbroadOn80(s,c))){seen++;CK(/Новых дилеров нет/.test(h)&&/вы продаёте/.test(h),nm+' '+c+': нет места для дилеров — строка с причиной');
+        const nx=dlrNextFed81(s,c);if(nx){thr++;const sl=s.dsl,sm=s.dsm;s.dsl={...sl,[c]:nx*1.01};s.dsm={...sm,[c]:nx*1.01};const can=dealerSign(s,c)>dealerCount(s,c);s.dsl=sl;s.dsm=sm;CK(can,nm+' '+c+': при продажах выше порога ('+nx.toFixed(1)+') правило подписывает ещё одного');}}}}
+  CK(seen>=1,'нашлись страны без места для новых дилеров: '+seen+', с порогом: '+thr);
+  {const s=G=migrate(S.read('lamborghini-1968-05'));tab='market';const c='us';if(dealerCount(s,c)){const h=reachHTML(s,c);console.log('Ламборгини 1968, США: '+h.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').slice(0,400));}}
+  console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+ok+')');
 }`);

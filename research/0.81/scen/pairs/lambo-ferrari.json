@@ -1,0 +1,311 @@
+{
+ "title": "Ламборгини против Феррари, 1963-1972",
+ "origin": [
+  {
+   "t": "Автомобили Ламборгини основана 7 мая 1963 в Сант-Агата-Болоньезе",
+   "v": "7 мая 1963",
+   "src": "https://www.lamborghini.com/history/milestones"
+  },
+  {
+   "t": "Легенда: сцепление на Ferrari 250 GT Ферруччо, ремонты в Маранелло, спор с Энцо. Версия самого Ламборгини (интервью Thoroughbred & Classic Cars, 1991): Энцо ответил - ты можешь водить трактор, но никогда не сумеешь управиться с Ferrari; после этого решил построить 'идеальную машину'",
+   "src": "https://www.motortrend.com/features/lamborghini-history-start-building-cars-ferrari-insult"
+  },
+  {
+   "t": "Версия Бальбони (испытатель, 40 лет в Lamborghini; интервью 2018): механик нашёл в Ferrari то же сцепление, что на тракторе, 10 лир против 1000 лир; Ферруччо сказал Энцо 'ты строишь красивые машины из моих тракторных деталей'; Энцо назвал его фермером. Место - возможно автосалон, а не кабинет в Маранелло; машин было две (в интервью 1991 - три-четыре)",
+   "src": "https://www.caranddriver.com/features/a25169632/lamborghini-supercars-exist-because-of-a-tractor"
+  },
+  {
+   "t": "Год ссоры - не найден ни в одном источнике (в статьях: 'в 1950-х' - La Libre, без документа); подтверждает рассказ только сам Ферруччо; Энцо умер в 1988; сын Тонино даёт третью версию; Боб Уоллес сомневался",
+   "src": "https://www.autonext.co/news/lamborghini-ferrari-tractor-insult-myth-unproven"
+  },
+  {
+   "t": "Точная реплика Энцо различается по источникам: 'Ты умеешь водить трактор, но не Ferrari' (La Libre); 'проблема не в машине, а в водителе, возвращайся к тракторам' (CBC); Бальбони: 'ты тракторист, фермер'. Единой подтверждённой формулировки нет",
+   "src": "https://www.cbc.ca/radio/undertheinfluence/how-the-lamborghini-supercar-began-with-a-tractor-and-an-insult-1.6419560"
+  },
+  {
+   "t": "Мотивация по словам Ферруччо: 'хочу GT без недостатков - нормальный, традиционный, но совершенный, не технический взрыв'",
+   "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+  }
+ ],
+ "shows": [
+  {
+   "t": "350 GTV (Scaglione/Sargiotto): Туринский салон, октябрь 1963; капот закрыт, мотора нет (по легенде - балласт: плитка/кирпичи)",
+   "v": "окт 1963",
+   "src": "https://www.lamborghini.com/en-en/history/milestones"
+  },
+  {
+   "t": "350 GT (серийная, кузов Touring): Женевский салон, март 1964; к концу 1964 собрано 13 машин",
+   "v": "март 1964",
+   "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+  },
+  {
+   "t": "Шасси P400 (без кузова, поперечный V12): Туринский салон 3 ноября 1965, рядом с 350 GT и 350 GTS; принимали заказы без кузова",
+   "v": "3 ноя 1965",
+   "src": "https://www.lamborghini.com/en-en/news/turin-motor-show-1965-the-chassis-that-ignited-the-miura-legend"
+  },
+  {
+   "t": "Miura P400 (Bertone/Гандини): Женева, 10 марта 1966; на стенде без работающего мотора",
+   "v": "10 марта 1966",
+   "src": "https://media.lamborghini.com/english/models/contemporary-and-historical-models/miura"
+  },
+  {
+   "t": "Число заказов на Miura после Женевы 1966: 'многочисленные заказы, сюрприз для Ферруччо и Нуччо Бертоне' - числа нет. Первая поставка - 29 декабря 1966, Милан",
+   "src": "https://www.lamborghini.com/en-en/history/miura"
+  },
+  {
+   "t": "Espada: Женева, март 1968 (Wikipedia: Geneva 1968); Islero 400 GT - Женева, март 1968 (km77)",
+   "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+  },
+  {
+   "t": "Countach LP500: Женева, 11 марта 1971, 10:00 (вместе с Miura P400 SV); km77 ошибочно относит к 1972",
+   "v": "11 марта 1971",
+   "src": "https://www.lamborghini.com/en-en/news/lamborghini-countach-lp500-turns-50-the-story-of-a-legend"
+  },
+  {
+   "t": "Miura P400 S: Турин, ноябрь 1968 (1cars); серийный 400 GT 2+2 - Женева 1966",
+   "src": "https://1cars.org/798-the-supercar-lamborghini-miura-p400-which-influenced-the-car-industry.html"
+  }
+ ],
+ "speed": {
+  "lamborghini": [
+   {
+    "t": "350 GT: 250 км/ч (заявлено, checkengine.fr), 258 км/ч (autowallpaper), около 155 mph (SkiddMark); мотор 270 л.с.",
+    "v": "250 км/ч",
+    "src": "https://checkengine.fr/documentation-sports-cars/lamborghini-models"
+   },
+   {
+    "t": "400 GT: 250 км/ч (checkengine.fr) / 270 км/ч (autowallpaper, M-BASE); 320 л.с.",
+    "v": "250-270 км/ч",
+    "src": "https://www.autowallpaper.de/hersteller/lamborghini/lamborghini-350-gt-400-gt.html"
+   },
+   {
+    "t": "Miura P400 (1966): заявлено заводом около 280 км/ч (Lamborghini media); Wikipedia: заявлено 300 км/ч, замер 275 км/ч (171 mph) - журнал в таблице не назван; Louwman Museum - 263 км/ч",
+    "v": "заявл. 280-300 / замер 275",
+    "src": "https://en.wikipedia.org/wiki/Lamborghini_Miura"
+   },
+   {
+    "t": "Miura P400 S (1968): 285 км/ч (checkengine.fr/M-BASE); Wikipedia замер 278 км/ч (173 mph); 288,6 км/ч (Driving.ca, без указания замер/заявлено); 370 л.с.",
+    "v": "285 км/ч",
+    "src": "https://driving.ca/features/feature-story/these-were-the-fastest-production-cars-of-the-past-50-years"
+   },
+   {
+    "t": "Miura P400 SV (1971): заявлено более 290 км/ч (Lamborghini media), 385 л.с.; одиночный замер Motor Magazine Japan на трассе Ятабэ - 228-229 км/ч на изношенной машине с неверными карбюраторами (потенциал 270+)",
+    "v": "заявл. >290",
+    "src": "https://media.lamborghini.com/english/models/contemporary-and-historical-models/miura"
+   },
+   {
+    "t": "Espada: 245 км/ч (checkengine.fr, Louwman), 'более 250' (M-BASE); 325-350 л.с.",
+    "v": "245 км/ч",
+    "src": "https://www.louwmanmuseum.nl/en/exhibitions/the-bulls-of-lamborghini"
+   }
+  ],
+  "ferrari": [
+   {
+    "t": "250 GT Lusso (1962): 240 км/ч, 240 л.с. (Ferrari.com)",
+    "v": "240 км/ч",
+    "src": "https://www.ferrari.com/en-EN/history/garage/1962/250-gt-berlinetta-lusso"
+   },
+   {
+    "t": "250 GTO (1962): 280 км/ч по Ferrari.com (300 л.с.); New Atlas - 254 км/ч (158 mph), 'консервативно заявлено' - расхождение",
+    "v": "280 / 254 км/ч",
+    "src": "https://www.ferrari.com/en-EN/auto/250-gto"
+   },
+   {
+    "t": "275 GTB (1964): 258 км/ч, 280 л.с. (Ferrari.com, исторический гараж); Car Life - 265; Planete-auto - около 250",
+    "v": "258 км/ч",
+    "src": "https://www.ferrari.com/en-EN/history/garage/1964/275-gtb"
+   },
+   {
+    "t": "275 GTB/4 (1966): 268 км/ч, 300 л.с. (Ferrari.com); Planete-auto - 260",
+    "v": "268 км/ч",
+    "src": "https://www.ferrari.com/en-EN/auto/275-gtb4"
+   },
+   {
+    "t": "330 GTC (1966): 242 км/ч, 300 л.с. (Ferrari.com); Car Life - 245",
+    "v": "242 км/ч",
+    "src": "https://www.ferrari.com/en-EN/auto/330-gtc"
+   },
+   {
+    "t": "500 Superfast (1964): 280 км/ч, 400 л.с. (Ferrari.com); New Atlas - 275 км/ч",
+    "v": "280 км/ч",
+    "src": "https://www.ferrari.com/en-EN/auto/500-superfast"
+   },
+   {
+    "t": "365 GTB/4 Daytona (1968): 280 км/ч (174 mph), 352 л.с. (Ferrari.com); Paris Salon, октябрь 1968",
+    "v": "280 км/ч",
+    "src": "https://www.ferrari.com/en-EN/auto/365-gtb4"
+   },
+   {
+    "t": "365 GTC/4 (1971): 260 км/ч, 340 л.с. (Ferrari.com); справочник 365gtc4.com - 163 mph",
+    "v": "260 км/ч",
+    "src": "https://www.ferrari.com/en-EN/auto/365-gtc4"
+   }
+  ]
+ },
+ "output": {
+  "lamborghini_by_year": [
+   {
+    "t": "1964: 13 машин (350 GT) - lamborghini-drivers.at; другой источник (montesquieuvolvestre) - 25",
+    "v": 13,
+    "src": "http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke-lamborghini-mainmenu-73/33-40-jahre-lamborghini"
+   },
+   {
+    "t": "1965: 67 (64 x 350/400 GT, 2 x 350 GTS, 1 x 3500 GTZ)",
+    "v": 67,
+    "src": "http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke-lamborghini-mainmenu-73/33-40-jahre-lamborghini"
+   },
+   {
+    "t": "1966: 158 (97 x 400 GT 2+2, 57 x 350/400 GT, 2 Miura, Monza 400, Flying Star II)",
+    "v": 158,
+    "src": "http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke-lamborghini-mainmenu-73/33-40-jahre-lamborghini"
+   },
+   {
+    "t": "1967: 263 (147 x 400 GT 2+2, 111 Miura/350/400 GT, 1 Marzal)",
+    "v": 263,
+    "src": "http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke-lamborghini-mainmenu-73/33-40-jahre-lamborghini"
+   },
+   {
+    "t": "1968: итога нет; в источнике 125 Islero (= весь тираж Islero, сомнительно), 187-195 Miura, 37 Espada, 3 400 GT 2+2",
+    "src": "http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke-lamborghini-mainmenu-73/33-40-jahre-lamborghini"
+   },
+   {
+    "t": "1969: 411 (162 Miura, 149 Espada, 100 Islero)",
+    "v": 411,
+    "src": "http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke-lamborghini-mainmenu-73/33-40-jahre-lamborghini"
+   },
+   {
+    "t": "1970: 388 (228 Espada, 139 Miura, 18 Jarama, 2 Urraco, 1 Jota); LamboCARS: 'в 1970 около 400 машин'",
+    "v": 388,
+    "src": "http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke-lamborghini-mainmenu-73/33-40-jahre-lamborghini"
+   },
+   {
+    "t": "1971: 423 (196 Espada, 130 Jarama, 96 Miura, 1 Countach)",
+    "v": 423,
+    "src": "http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke-lamborghini-mainmenu-73/33-40-jahre-lamborghini"
+   },
+   {
+    "t": "1972: 308 (161 Espada, 59 Miura, 53 Jarama, 35 Urraco)",
+    "v": 308,
+    "src": "http://www.lamborghini-drivers.at/cms/index.php/geschichte-mainmenu-71/die-marke-lamborghini-mainmenu-73/33-40-jahre-lamborghini"
+   }
+  ],
+  "lamborghini_by_model": [
+   {
+    "t": "350 GT: 120 (1964-66; Lamborghini по Hemmings/Wikipedia/Louwman); LamboCARS: 118 + 2 GTS",
+    "v": 120,
+    "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+   },
+   {
+    "t": "400 GT: 23 двухместных + около 250 2+2 (LamboCARS, SkiddMark 250 всего); 247 (Sports Car Digest); 224 (Magneto) - расхождение",
+    "v": "23 + 247-250",
+    "src": "https://www.lambocars.com/lamborghini-production-how-many-units-per-model"
+   },
+   {
+    "t": "Miura: 764 всего = 275 P400 + 338 P400 S + 150 SV (Wikipedia, Sports Car Digest); по Lamborghini/SkiddMark: 265 + 338 + 150 = 753 + 4 SVJ + 1 roadster",
+    "v": 764,
+    "src": "https://www.lamborghini.com/en-en/history/miura"
+   },
+   {
+    "t": "Espada: 1217 (S1 186, S2 575, S3 456) - Wikipedia/M-BASE; 1227 - Magneto, Guide de l'Auto - расхождение",
+    "v": 1217,
+    "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+   },
+   {
+    "t": "Islero: 225 (155+70 по SkiddMark; 125+100 по LamboCARS)",
+    "v": 225,
+    "src": "https://skiddmark.com/lamborghini-history/"
+   },
+   {
+    "t": "Jarama: 328 (Sports Car Digest, Magneto; 177 GT + 150 GTS + 1 'Bob'); SkiddMark - 327",
+    "v": 328,
+    "src": "https://sportscardigest.com/marques/lamborghini"
+   }
+  ],
+  "ferrari_by_year": [
+   {
+    "t": "Выпуск Ferrari: 1963 - 589/598; 1964 - 654; 1965 - 740; 1966 - 665; 1967 - 706; 1968 - 729; 1969 - 619; 1970 - 928; 1971 - 1246; 1972 - 1844 (ferrariclubespana; совпадает с The Complete Ferrari; Wikipedia даёт 1965=619, 1966=928 - выглядит сдвигом)",
+    "src": "https://www2.ferrariclubespana.com/produccion.html"
+   }
+  ]
+ },
+ "prices": [
+  {
+   "t": "350 GT, 1964: 5 940 000 лир (Ruoteclassiche); 5 600 000 лир (montesquieuvolvestre); 13 900 $ (Auto Swiat); в ФРГ 1965 - 53 850 DM (autowallpaper). Продавалась в убыток",
+   "v": "5,6-5,94 млн лир",
+   "src": "https://ruoteclassiche.quattroruote.it/opera-primabr"
+  },
+  {
+   "t": "Ferrari 275 GTB: около 6 000 000 лир (Ruoteclassiche); конкретная машина продана в Италии в марте 1965 за 5 750 000 лир; США (Нью-Йорк) 1965 - 14 500 $ (Sports Car Digest, supercars.net); Великобритания (1964) - 5699 ф.",
+   "v": "14 500 $ / ~6 млн лир",
+   "src": "https://sportscardigest.com/cars/ferrari-275-gtb"
+  },
+  {
+   "t": "Miura P400, 1966: 7 700 000 лир (Lamborghini); около 20 000 $ в США (Wikipedia, Hagerty); P400 S - 7 850 000 лир; SV - 8 600 000 лир",
+   "v": "7,7 млн лир / 20 000 $",
+   "src": "https://media.lamborghini.com/english/models/contemporary-and-historical-models/miura"
+  },
+  {
+   "t": "Ferrari 365 GTC/4 в 1972 - 27 500 $ (справочник 365gtc4.com)",
+   "v": "27 500 $",
+   "src": "https://365gtc4.com/reference"
+  }
+ ],
+ "people": [
+  {
+   "t": "Джотто Бидзаррини - создатель Lamborghini V12 (3,5 л; первый прототип на стенде в мае 1963, 360 л.с.); до этого автор Ferrari 250 GTO, ушёл из Ferrari в 1961 после реорганизации Энцо ('мятеж' инженеров), основал Autostar/ATS; с Lamborghini расстался в 1963 из-за неоплаченного бонуса, работа заняла около 4 месяцев",
+   "src": "https://www.hagerty.com/media/maintenance-and-tech/lamborghinis-first-v-12-lived-large-for-48-years/"
+  },
+  {
+   "t": "Джан Паоло Даллара - техдиректор с 1963 (приход около августа 1963, в 25-27 лет), раньше Ferrari (аэродинамика) и Maserati; шасси 350 GT и Miura; ушёл в август 1968 в De Tomaso (Ф-1), разочарованный отказом Ламборгини гоняться",
+   "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+  },
+  {
+   "t": "Паоло Стаццани - нанят 30 сентября 1963 помощником Даллары (выпускник Болонского университета; ранее связан с Maserati, работал в тракторном бизнесе Ферруччо по Hagerty); с 1967 управляющий, с 1968 технический директор; ушёл в 1975",
+   "src": "https://en.wikipedia.org/wiki/Paolo_Stanzani"
+  },
+  {
+   "t": "Боб Уоллес - новозеландец (род. 1938, Окленд), с 1963 по 1975 главный испытатель; происхождение расходится: Wikipedia - известен по Maserati; autoevolution - в Maserati не взяли, механик в гоночных командах",
+   "src": "https://www.66magazine.co.nz/read-all-news/2021/november/the-lamborghini-protagonists-who-became-legends-of-the-brand"
+  },
+  {
+   "t": "Заводской гоночной команды у Lamborghini не было: Ферруччо был против гонок и даже прототипов; единственный его опыт - Милле Милья 1947 (разбил машину); Даллара: Ламборгини 'не мог заниматься гонками' из-за бюджета и нужд серийных машин",
+   "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+  },
+  {
+   "t": "Miura создали Даллара, Стаццани и Уоллес в нерабочее время; Ферруччо одобрил как рекламу; проект L105 / 400 TP",
+   "src": "https://media.lamborghini.com/english/models/contemporary-and-historical-models/miura"
+  }
+ ],
+ "end": [
+  {
+   "t": "1971: южноафриканский импортёр отменил все заказы на тракторы; новое военное правительство Боливии после переворота отменило крупный заказ тракторов (к 1970 по Музею Ламборгини - 5000 тракторов на заводе); профсоюзы мешали сокращениям",
+   "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+  },
+  {
+   "t": "Тракторный бизнес продан SAME: 1972 (Wikipedia) или 1973 (Музей Ламборгини, Treccani) - расхождение; здания проданы Fiat весной 1971",
+   "src": "https://www.museolamborghini.com/en/history/"
+  },
+  {
+   "t": "1972: Ферруччо продал 51% Automobili Georges-Henri Rossetti (Швейцария) за 600 000 $ (Wikipedia, Chapman); Treccani - 1973, 12 млн швейц. франков",
+   "v": "51%, 600 000 $",
+   "src": "https://en.wikipedia.org/wiki/Ferruccio_Lamborghini"
+  },
+  {
+   "t": "1974: оставшиеся 49% проданы Рене Леймеру (по Chapman - за 400 000 $); Ферруччо уходит в имение у озера Тразимено; нефтяной кризис 1973 ударил по продажам",
+   "v": "49%, 1974",
+   "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+  },
+  {
+   "t": "Дальше: банкротство 1978, внешнее управление, в 1980 покупка братьями Мимран за 3 млн $",
+   "src": "https://en.wikipedia.org/wiki/History_of_Lamborghini"
+  }
+ ],
+ "not_found": [
+  "Год ссоры Ферруччо с Энцо - не найден в источниках; точной общепризнанной фразы Энцо нет, дан набор версий",
+  "Число заказов на Miura после Женевы 1966 - не найдено (только слова 'многочисленные заказы')",
+  "Замер Miura P400/P400S/SV с названием журнала (Motor и т.п.) - не найден; есть замер в таблице Wikipedia без журнала и япон. замер Motor Magazine на SV (228-229 км/ч)",
+  "Точная дата туринского показа 350 GTV внутри октября 1963 - не найдена",
+  "Цена Miura и 350 GT на конкретных рынках в год выхода: нашли лиры и США для Miura, для 350 GT - лиры/$/DM разных источников; 'US-цена 350 GT 13 900 $' только из одного польского источника",
+  "Wikipedia API (curl) была недоступна из-за ограничения частоты запросов, данные Wikipedia взяты через Parallel web_fetch/web_search"
+ ]
+}
