@@ -87,6 +87,23 @@ CK(byId(AIR_ENG,'l2').hp===65&&RF('Piper J-3 Cub').md.e==='l2','Piper J-3 Cub �
  CK(ordered||got>0,'авиакомпания заказывает свой пассажирский у своего завода (заказ '+(ordered?'есть':'нет')+', получено '+got+')');
  CK(got>0&&(md.rk||1)>rk0,'свои машины в парке: '+got+', налёт '+Math.round(F.hrs||0)+' ч — надёжность модели '+rk0.toFixed(3)+' → '+(md.rk||1).toFixed(3));
  md.status='off';const R=al81Ref(s);const f1=al81Fleet(F);s.al80.cap*=4;F.next=0;al81Month(s);CK(al81Fleet(F)>f1&&F.log[0]&&/чужого завода/.test(F.log[0].txt),'своего подходящего нет — покупает чужой «'+(R&&R.name)+'», и это видно: '+(F.log[0]&&F.log[0].txt));}
+// ---------- 7. П-2 4.14: настоящий рельеф театров (Copernicus DEM, docs/terrain/th81_*.js) ----------
+{const fs=require('fs'),path=require('path'),D=path.join(__dirname,'../../docs/terrain');const L=fs.existsSync(D)?fs.readdirSync(D).filter(f=>/^th81_.*\.js$/.test(f)):[];
+ CK(L.length>=60&&Object.keys(TH81_OF).length===Object.keys(SKY80_OPS).length,'рельеф театров: '+L.length+' мест на '+Object.keys(TH81_OF).length+' операций (все операции театров)');
+ const ld=id=>{const f=path.join(D,id+'.js');if(fs.existsSync(f))eval(fs.readFileSync(f,'utf8'));return window.REAL_TRACKS[id];};
+ const sc=o=>{const T=TH80[o.th],S=Object.assign({key:'th_'+o.th,seed:hashStr('fw|th_'+o.th+'|1950')%100000},T);if(S.river)S.river=Object.assign({A:600,L:2800},S.river);return S;};
+ const op=id=>sky80Op({h:{id,k:'patrol'}});
+ // Панджшер: голые хребты 1 500–4 900 м — у цели высота настоящая, а не шум схемы
+ {const o=op('a84'),id=th81File('a84');ld(id);const S=sc(o);TH81.cur=null;const h0=fwHth(S,0,8000);th81Use(o);const D1=th81Grid(id),h1=fwHth(S,0,8000),r=th81At(D1,0,8000);
+  CK(D1&&D1.n>=100&&Math.abs(h1-r.h)<25&&r.h>1400,'Панджшер 1984: у цели '+Math.round(h1)+' м по Copernicus ('+Math.round(r.h)+'), по схеме было '+Math.round(h0)+' м; сетка '+(D1?D1.n+'×'+D1.n+', '+D1.min+'–'+D1.max+' м':'—'));
+  const far=fwHth(S,0,8000+40000);TH81.cur=null;const farS=fwHth(S,0,48000);CK(Math.abs(far-farS)<1e-6,'за краем сетки — схема');}
+ // Мидуэй: открытый океан — вода почти везде
+ {const o=op('us42b'),id=th81File('us42b');ld(id);const S=sc(o);th81Use(o);let w=0,n=0;for(let x=-12000;x<=12000;x+=3000)for(let z=0;z<=16000;z+=2000){n++;if(fwHth(S,x,z)<0)w++;}
+  CK(w/n>0.9,'Мидуэй 1942: вода — '+Math.round(w/n*100)+' % района');}
+ // Корея, мост через Ялу: река у цели остаётся — долина не выше схемы
+ {const o=op('k51a'),id=th81File('k51a');ld(id);const S=sc(o);S.river=Object.assign({A:40,L:9000},TH80.korea.river||{w:260},{z:9000,tgt81:1});th81Use(o);const zr=fwThRiverZ(S,0);
+  CK(fwHth(S,0,zr)<0,'мост на реке: у цели — вода ('+Math.round(fwHth(S,0,zr))+' м), рельеф вокруг — настоящий');}
+ TH81.cur=null;}
 console.log('\\nТАБЛИЦА: машина | год | скорость игры | источник | % | потолок игры | источник | % | взлёт до 15 м | разбег | × | вес игры');
 OUT.forEach(r=>console.log('  '+r.slice(0,12).join(' | ')));
 console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+n+')');

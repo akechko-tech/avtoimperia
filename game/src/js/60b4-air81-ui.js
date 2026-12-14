@@ -47,7 +47,7 @@ const AL81={lev:2,life:20,ownQ:0.85,disc:0.95,util:{1919:90,1930:120,1950:200,19
 function al81Ref(s){const t=tNow(s);try{const md=airRefMd('pax',t),st=airStats(md,t);return {md,name:md.name,seats:Math.max(4,st.pax||st.seats||10),v:st.vc||st.v*0.85,range:st.range,price:airRefPrice('pax',t)};}catch(e){errQuiet(e);return null;}}
 function al81Own(s){const A=s.air;if(!A||!(A.lv>0))return null;const t=tNow(s);let best=null;
   for(const m of A.models||[]){if(m.status!=='prod'||!['pax','mail'].includes(m.role))continue;let q=0;try{q=airQ({...m,role:'pax'},t,'pax').q;}catch(e){continue;}if(q>=AL81.ownQ&&(!best||q>best.q))best={md:m,q};}return best;}
-function al81Init(s){const A=s.al80;if(!A)return null;if(A.f81)return A.f81;const R=al81Ref(s),n=R?Math.max(1,Math.round(A.cap*AL81.lev/Math.max(1,R.price))):1;
+function al81Init(s){const A=s.al80;if(!A)return null;if(A.f81)return A.f81;const R=al81Ref(s),need=R?Math.max(1,Math.round(A.cap*AL81.lev/Math.max(1,R.price))):1,n=A.hist?need:Math.max(1,Math.round(need*0.3));   // купленная национальная — с парком; своя новая — с третью парка, остальное докупает
   A.f81={fl:R?[{k:'ref',name:R.name,n,y:s.y,seats:R.seats,v:R.v}]:[],hrs:0,next:mi(s)+1,log:[]};return A.f81;}
 function al81Fleet(F){return (F.fl||[]).reduce((a,x)=>a+x.n,0);}
 function al81Pend(s){return ((s.air&&s.air.orders)||[]).filter(o=>o.al81).reduce((a,o)=>a+o.left,0);}
