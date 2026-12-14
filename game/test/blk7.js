@@ -14,7 +14,7 @@ require('./harness.js')(`{
   const lm=raceByKey('lemans-1955'),h=passHTML80(lm);CK(/13,5 км/.test(h)||/13,492/.test(h)||/Circuit de la Sarthe/.test(h),'паспорт Ле-Мана 1955 — трасса и круг');
   CK(/Hawthorn/.test(h)&&/Jaguar/.test(h),'Ле-Ман 1955 — победители и машина');
   // 1.3.4: в месяце не больше трёх гонок (кроме одного тесного месяца), проходных больше двух нет
-  const by={};L.forEach(r=>{const k=r.y+'-'+r.m;(by[k]=by[k]||[]).push(r);});
+  const by={};L.filter(r=>!r.heat81).forEach(r=>{const k=r.y+'-'+r.m;(by[k]=by[k]||[]).push(r);});   // 0.81 · трассы (решение автора 14.12): заезды одного митинга «Бруклендса» — один день, одна гонка календаря
   const over=Object.entries(by).filter(([k,v])=>v.length>3);CK(over.length<=1,'больше трёх гонок — не больше одного месяца на век: '+over.map(x=>x[0]).join(','));
   CK(!Object.values(by).some(v=>v.filter(r=>!raceBig80(r)).length>2),'проходных в месяце не больше двух');
   CK(L.filter(r=>pass80(r).d).every(r=>r.m===+pass80(r).d.slice(5,7)-1||r.m0===+pass80(r).d.slice(5,7)-1),'месяц гонки — по дате паспорта (или сдвиг на соседний с пометкой)');
