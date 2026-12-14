@@ -17,7 +17,8 @@ const S5=[['wedge70',{style:'sport',b:'b73',y:1973}],['pontoon50',{style:'sedan'
   ['gp25',{style:'gp1925',b:'b1',y:1926,wheel:'wire',num:4}],['gp25',{style:'gp1925',b:'b1',y:1936,wheel:'wire',num:2}],['gp25',{style:'gp1925',b:'b1',y:1928,wheel:'wire',num:6,mech:1}],
   ['open20',{style:'tourer',b:'b3',y:1924,wheel:'wood'}],['open20',{style:'sport',b:'b10',y:1926,wheel:'wire'}],['open20',{style:'runabout',b:'b1',y:1932,wheel:'wire'}],['open20',{style:'sport',b:'b1',y:1938,wheel:'wire'}],
   ['jeep40',{style:'tourer',b:'b36',y:1944,wheel:'disc'}],['jeep40',{style:'tourer',b:'b26',y:1956,wheel:'disc',country:'cn'}],['jeep40',{style:'tourer',b:'b37',y:1978,wheel:'disc'}],
-  ['closed20',{style:'sedan',b:'b4',y:1923,wheel:'wood'}],['closed20',{style:'sedan',b:'b11',y:1927,wheel:'wire'}]];
+  ['closed20',{style:'sedan',b:'b4',y:1923,wheel:'wood'}],['closed20',{style:'sedan',b:'b11',y:1927,wheel:'wire'}],
+  ['closed30',{style:'sedan',b:'b4',y:1931,wheel:'wire'}],['closed30',{style:'sedan',b:'b11',y:1934,wheel:'wire'}],['closed30',{style:'sedan',b:'b5',y:1936,wheel:'disc'}],['closed30',{style:'sedan',b:'b23',y:1937,wheel:'disc'}],['closed30',{style:'sedan',b:'b30',y:1939,wheel:'disc'}]];
 const NOGLASS={moto60:1,vet00:1,gp10:1,moto10:1,gp25:1};
 S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',num:0},S0);const k0=k;k=k+(ix>4?' '+S0.style+' '+S0.y:'');CK(body81Kind(S)===k0,k+': вид по кузову и году');
   let M=null,L=null,e='';try{M=carModel(Object.assign({},S,{lod:'hi',crew:1}));L=carModel(Object.assign({},S,{lod:'lo',crew:1}));}catch(x){e=x.message;}
