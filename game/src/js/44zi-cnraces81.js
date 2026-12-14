@@ -27,8 +27,8 @@
   D.drv.forEach(([n,zh,fr,y0,y1,sk,note],i)=>{const id='cnp81_'+i;if(DRIVERS.find(d=>d.id===id))return;
     DRIVERS.push({id,n:zh?`${n} (${zh})`:n,nat:NAT[fr]||'Китай',from:9999,y081:y0,to:y1,sk,sk0:sk,mq:[],cn81:1,real81:1,note});});})();
 // допуск: Макао с 1974 года — только одноместные машины своей формулы
-function macauOpen81(rc){return !(rc&&rc.macau81&&rc.y>=1974);}
-{const f0=raceCarsFor;raceCarsFor=function(s,rc){const L=f0.apply(this,arguments);try{if(!macauOpen81(rc))return [];}catch(e){errQuiet(e);}return L;};}
-{const f0=raceStatus;raceStatus=function(rc,s){const S=f0.apply(this,arguments);try{if(!macauOpen81(rc)&&S&&!S[2]&&/машины по правилам|Нужны дилеры/.test(S[0]))return [rc.y>=1983?'Нужна машина «Формулы-3»':'Нужна машина Formula Pacific','muted',false];}catch(e){errQuiet(e);}return S;};}
+function macauOpen81(rc,s){if(!(rc&&rc.macau81&&rc.y>=1974)||rc.y===1975)return true;try{return !!(s&&typeof ser81Car==='function'&&ser81Car(s,rc));}catch(e){errQuiet(e);return false;}}   // 1975 — свободная формула (машин 1,6 л не набралось); своя машина формулы — 44zl-macauf81.js
+{const f0=raceCarsFor;raceCarsFor=function(s,rc){const L=f0.apply(this,arguments);try{if(!macauOpen81(rc,s))return [];}catch(e){errQuiet(e);}return L;};}
+{const f0=raceStatus;raceStatus=function(rc,s){const S=f0.apply(this,arguments);try{if(!macauOpen81(rc,s)&&S&&!S[2]&&/машины по правилам|Нужны дилеры/.test(S[0]))return [rc.y>=1983?'Нужна машина «Формулы-3»':'Нужна машина Formula Pacific','muted',false];}catch(e){errQuiet(e);}return S;};}
 // выращивание по гонкам — только у вымышленных испытателей (у настоящих пилотов мастерство по их результатам)
 {const f0=cnPilSync81;cnPilSync81=function(s){f0.apply(this,arguments);try{DRIVERS.forEach(d=>{if(d.real81)d.sk=d.sk0;});}catch(e){errQuiet(e);}};}
