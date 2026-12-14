@@ -18,8 +18,11 @@ const S5=[['wedge70',{style:'sport',b:'b73',y:1973}],['pontoon50',{style:'sedan'
   ['open20',{style:'tourer',b:'b3',y:1924,wheel:'wood'}],['open20',{style:'sport',b:'b10',y:1926,wheel:'wire'}],['open20',{style:'runabout',b:'b1',y:1932,wheel:'wire'}],['open20',{style:'sport',b:'b1',y:1938,wheel:'wire'}],
   ['jeep40',{style:'tourer',b:'b36',y:1944,wheel:'disc'}],['jeep40',{style:'tourer',b:'b26',y:1956,wheel:'disc',country:'cn'}],['jeep40',{style:'tourer',b:'b37',y:1978,wheel:'disc'}],
   ['closed20',{style:'sedan',b:'b4',y:1923,wheel:'wood'}],['closed20',{style:'sedan',b:'b11',y:1927,wheel:'wire'}],
-  ['closed30',{style:'sedan',b:'b4',y:1931,wheel:'wire'}],['closed30',{style:'sedan',b:'b11',y:1934,wheel:'wire'}],['closed30',{style:'sedan',b:'b5',y:1936,wheel:'disc'}],['closed30',{style:'sedan',b:'b23',y:1937,wheel:'disc'}],['closed30',{style:'sedan',b:'b30',y:1939,wheel:'disc'}]];
-const NOGLASS={moto60:1,vet00:1,gp10:1,moto10:1,gp25:1};
+  ['closed30',{style:'sedan',b:'b4',y:1931,wheel:'wire'}],['closed30',{style:'sedan',b:'b11',y:1934,wheel:'wire'}],['closed30',{style:'sedan',b:'b5',y:1936,wheel:'disc'}],['closed30',{style:'sedan',b:'b23',y:1937,wheel:'disc'}],['closed30',{style:'sedan',b:'b30',y:1939,wheel:'disc'}],
+  ['gp40',{style:'gp1925',b:'b1',y:1947,wheel:'wire',num:7}],['gp40',{style:'gp1925',b:'b1',y:1958,wheel:'wire',num:22}],
+  ['moto25',{style:'moto',b:'mb0',y:1937,me:'me3',mf:'mf3',mt:'mt2',mw:'mw2'}],['moto25',{style:'moto',b:'mb2',y:1931,me:'me3',mf:'mf3',mt:'mt2',mw:'mw2'}],
+  ['cars40',{style:'sedan',b:'b4',y:1941,wheel:'disc'}],['cars40',{style:'sedan',b:'b33',y:1956,wheel:'disc'}],['cars40',{style:'sedan',b:'b41',y:1954,wheel:'disc'}],['cars40',{style:'sport',b:'b35',y:1951,wheel:'disc'}]];
+const NOGLASS={moto60:1,vet00:1,gp10:1,moto10:1,gp25:1,gp40:1,moto25:1};
 S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',num:0},S0);const k0=k;k=k+(ix>4?' '+S0.style+' '+S0.y:'');CK(body81Kind(S)===k0,k+': вид по кузову и году');
   let M=null,L=null,e='';try{M=carModel(Object.assign({},S,{lod:'hi',crew:1}));L=carModel(Object.assign({},S,{lod:'lo',crew:1}));}catch(x){e=x.message;}
   CK(M&&L&&M.b81===k0,k+': строится '+e);if(!M)return;
@@ -28,7 +31,7 @@ S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',n
   const W=M.wheels||[];CK(W.length>=2,k+': колёса');
   W.forEach((w,i)=>{const r=Math.abs(w[3]);CK(Math.abs(w[1]-r)<0.025,k+': колесо '+(i+1)+' на земле (низ '+(w[1]-r).toFixed(3)+')');
     let hit=0;M.F.forEach(f=>{if(f.w||f.l===3)return;f.p.forEach(q=>{const dx=Math.abs(q[0]-w[0]),d=Math.hypot(q[1]-w[1],q[2]-w[2]);if(dx<0.05&&d<r*0.93&&d>r*0.72)hit++;});});
-    CK(hit===0||(k0==='moto10'&&i===1&&hit<=4),k+': колесо '+(i+1)+' в арке — кузов не врезается в шину ('+hit+' точек'+(k0==='moto10'?'; у ременного мотоцикла ремень лежит на шкиве обода':'')+')');});
+    CK(hit===0||((k0==='moto10'||k0==='moto25')&&i===1&&hit<=4),k+': колесо '+(i+1)+' в арке — кузов не врезается в шину ('+hit+' точек'+(k0==='moto10'?'; у ременного мотоцикла ремень лежит на шкиве обода':'')+')');});
   // стёкла прозрачные (материал стекла), у мотоцикла — нет
   const gl=M.F.filter(f=>f.mat===MATS.glass).length;CK(NOGLASS[k0]||(k0==='open10'&&S0.y<1910)||gl>20,k+': стёкла — '+gl+' граней');
   // водитель внутри кузова
@@ -40,7 +43,7 @@ S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',n
       CK(t<roof-0.01,k+': голова водителя под крышей ('+t.toFixed(3)+' < '+roof.toFixed(3)+')');}}
   // ничего под землёй; под днищем между колёс — ни планок, ни брусков ниже 7 см (кроме колёс)
   let under=0,low=0;M.F.forEach(f=>{if(f.w)return;f.p.forEach(q=>{if(q[1]<-0.01)under++;});});
-  if(k0!=='fighter40'&&k0!=='moto60'&&k0!=='moto10'){const zs=W.map(w=>w[2]),z0=Math.min(...zs)+0.4,z1=Math.max(...zs)-0.4;M.F.forEach(f=>{if(f.w)return;if(f.p.every(q=>q[1]<0.07&&q[2]>z0&&q[2]<z1))low++;});}
+  if(k0!=='fighter40'&&k0!=='moto60'&&k0!=='moto10'&&k0!=='moto25'){const zs=W.map(w=>w[2]),z0=Math.min(...zs)+0.4,z1=Math.max(...zs)-0.4;M.F.forEach(f=>{if(f.w)return;if(f.p.every(q=>q[1]<0.07&&q[2]>z0&&q[2]<z1))low++;});}
   CK(under===0,k+': ничего под землёй ('+under+')');CK(low===0,k+': под днищем ничего не висит ('+low+')');
   CK(Array.isArray(M.eye)&&M.eye.length===3,k+': точка взгляда «За рулём»');
   console.log('  '+k.padEnd(11)+' граней '+M.F.length+' / '+L.F.length+', стёкол '+gl+', водитель '+cr.length);});
