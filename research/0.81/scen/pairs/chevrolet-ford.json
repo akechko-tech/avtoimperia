@@ -1,0 +1,633 @@
+{
+ "pair": "Слоун (Chevrolet, General Motors) против Форда, 1921-1931",
+ "note": "Выпуск: два ряда, они расходятся (разные охваты). Ряд A (ClassicCarWeekly) - 'U.S. auto production', охват не указан, часть цифр оценки. Ряд B (The Henry Ford / Nevins-Hill) - только США, легковые Ford. Для Chevrolet единого согласованного ряда по всем годам с тем же охватом не найдено.",
+ "output_series_A_ford_vs_chevrolet": [
+  {
+   "t": "1921 Ford / Chevrolet (ряд A)",
+   "v": {
+    "Ford": 1275618,
+    "Chevrolet": 130855
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  },
+  {
+   "t": "1922",
+   "v": {
+    "Ford": 1147028,
+    "Chevrolet": 138932
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  },
+  {
+   "t": "1923",
+   "v": {
+    "Ford": 1831128,
+    "Chevrolet": 323182
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  },
+  {
+   "t": "1924",
+   "v": {
+    "Ford": 1720795,
+    "Chevrolet": 264868
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  },
+  {
+   "t": "1925",
+   "v": {
+    "Ford": 1669847,
+    "Chevrolet": 306479
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  },
+  {
+   "t": "1926",
+   "v": {
+    "Ford": 1426612,
+    "Chevrolet": 547723
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  },
+  {
+   "t": "1927 Chevrolet впервые выше Ford",
+   "v": {
+    "Ford": 367213,
+    "Chevrolet": 1001820
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  },
+  {
+   "t": "1928",
+   "v": {
+    "Ford": 607592,
+    "Chevrolet": 1193212
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  },
+  {
+   "t": "1929 Ford снова первый",
+   "v": {
+    "Ford": 1507132,
+    "Chevrolet": 1328605
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  }
+ ],
+ "output_series_B_ford_us_cars_henryford": [
+  {
+   "t": "Ford, США, легковые (+всего с грузовиками) по годам",
+   "v": {
+    "1921": [
+     903814,
+     1006948
+    ],
+    "1922": [
+     1173745,
+     1373331
+    ],
+    "1923": [
+     1817891,
+     2120898
+    ],
+    "1924": [
+     1749827,
+     2012111
+    ],
+    "1925": [
+     1643295,
+     2024254
+    ],
+    "1926": [
+     1368383,
+     1651424
+    ],
+    "1927": [
+     356188,
+     518401
+    ],
+    "1928": [
+     633594,
+     758299
+    ],
+    "1929": [
+     1507132,
+     1870257
+    ],
+    "1930": [
+     1155162,
+     1431574
+    ],
+    "1931": [
+     541615,
+     731601
+    ]
+   },
+   "src": "https://askus.thehenryford.org/researchguides/faq/375607"
+  }
+ ],
+ "output_1930_1931": [
+  {
+   "t": "1930 Ford (США, легковые) / Chevrolet (около)",
+   "v": {
+    "Ford": 1155162,
+    "Chevrolet": "около 641000"
+   },
+   "src": "https://classiccarsarena.com/magazine/features/model-a-won-back-ford-buyers"
+  },
+  {
+   "t": "1931 Ford / Chevrolet (около); Chevrolet снова первый",
+   "v": {
+    "Ford": 541615,
+    "Chevrolet": "около 627000"
+   },
+   "src": "https://classiccarsarena.com/magazine/features/model-a-won-back-ford-buyers"
+  },
+  {
+   "t": "Chevrolet 1931 модельный год (другой счёт)",
+   "v": 623901,
+   "src": "http://www.history.com/articles/the-cars-that-made-america"
+  },
+  {
+   "t": "Chevrolet 1927: 1 001 820 (CCW) против 1 001 880 (другой источник); 'первый миллион'",
+   "v": {
+    "a": 1001820,
+    "b": 1001880
+   },
+   "src": "http://www.uniquecarsandparts.com/heritage_chevrolet.htm"
+  }
+ ],
+ "output_chevrolet_conflicts": [
+  {
+   "t": "Chevrolet 1921: ряд A 130 855; Нудсен/NYT - 76 000 легковых и грузовых; BEH - продажи 'почти вдвое ниже' 144 502 в 1920",
+   "v": {
+    "A": 130855,
+    "NYT": 76000,
+    "BEH_1920": 144502
+   },
+   "src": "https://www.nytimes.com/1948/04/28/archives/willi-knudsen-dies-at-age-of-69-exhead-of-general-motors-directed.html"
+  },
+  {
+   "t": "Chevrolet 1922: 240 000 легковых и грузовых (NYT) против 138 932 (CCW)",
+   "v": {
+    "NYT": 240000,
+    "CCW": 138932
+   },
+   "src": "https://www.nytimes.com/1948/04/28/archives/willi-knudsen-dies-at-age-of-69-exhead-of-general-motors-directed.html"
+  },
+  {
+   "t": "Chevrolet 1923: 480 000 (NYT), 480 737 (UniqueCars), 464 800 (BEH), 323 182 (CCW)",
+   "v": {
+    "NYT": 480000,
+    "UC": 480737,
+    "BEH": 464800,
+    "CCW": 323182
+   },
+   "src": "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+  },
+  {
+   "t": "Chevrolet по Слоуну, заводские продажи легковых и грузовых: 1925 около 481 000 (рост 64% к 1924, 6% выше пика 1923); 1926 около 692 000",
+   "v": {
+    "1925": 481000,
+    "1926": 692000
+   },
+   "src": "https://erenow.org/biographies/my-years-with-general-motors/10.php"
+  },
+  {
+   "t": "Ford по Слоуну: 1925 около 2 млн; 1926 около 1,55 млн",
+   "v": {
+    "1925": 2000000,
+    "1926": 1550000
+   },
+   "src": "https://erenow.org/biographies/my-years-with-general-motors/10.php"
+  },
+  {
+   "t": "Chevrolet 1924 - около 280 000 легковых; 1928 - чуть более 1 млн; 1929 - почти 1,5 млн (с грузовиками)",
+   "v": {
+    "1924": 280000,
+    "1928": "более 1000000",
+    "1929": "почти 1500000"
+   },
+   "src": "https://eclass.uoa.gr/modules/document/file.php/PHS371/Hounsell%20From%20the%20American%20System%20to%20Mass%20Production%2C%201800-1932%20chs%207-8.pdf"
+  }
+ ],
+ "market_share": [
+  {
+   "t": "1921: Ford 55,67% (845 000 машин), GM 12,73% рынка США (193 275 ед.)",
+   "v": {
+    "Ford": 55.67,
+    "GM": 12.73
+   },
+   "src": "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+  },
+  {
+   "t": "1921: Ford около 60%, Chevrolet около 4% (по Слоуну)",
+   "v": {
+    "Ford": 60,
+    "Chevrolet": 4
+   },
+   "src": "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+  },
+  {
+   "t": "1921 -> 1925: Ford 56% -> 40%, GM 13% -> 20% (другой источник)",
+   "v": {
+    "Ford": [
+     56,
+     40
+    ],
+    "GM": [
+     13,
+     20
+    ]
+   },
+   "src": "https://catalogimages.wiley.com/images/db/pdf/9781119097297.excerpt.pdf"
+  },
+  {
+   "t": "1924: GM около 19%, Ford чуть больше 50%; 1925 - 42:20; 1926 - 35:28 (Ford:GM, в процентах)",
+   "v": {
+    "1924": [
+     50,
+     19
+    ],
+    "1925": [
+     42,
+     20
+    ],
+    "1926": [
+     35,
+     28
+    ]
+   },
+   "src": "http://www.theautochannel.com/mania/industry.orig/history/chap6.html"
+  },
+  {
+   "t": "1924 по Слоуну: GM 17% (было 20), Ford 55% (было 50); 1925: доля Ford упала с 54 до 45%; низкой цены поле: Ford около 70%",
+   "v": {
+    "GM1924": 17,
+    "Ford1924": 55,
+    "Ford1925": 45
+   },
+   "src": "https://erenow.org/biographies/my-years-with-general-motors/10.php"
+  },
+  {
+   "t": "Ford 1927: доля рынка меньше 10%",
+   "v": 9.9,
+   "src": "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+  },
+  {
+   "t": "1929: оба выпустили по 1,5 млн; 1937: GM 42%, Ford 21%, Chrysler 25%",
+   "v": {
+    "GM1937": 42,
+    "Ford1937": 21
+   },
+   "src": "https://catalogimages.wiley.com/images/db/pdf/9781119097297.excerpt.pdf"
+  }
+ ],
+ "prices": [
+  {
+   "t": "Ford Model T туринг, цена в долл. (в 1921-1923 ценник менялся; со стартером и съёмными ободами выше)",
+   "v": {
+    "1921 июнь": 415,
+    "1921 сент": 355,
+    "1922": 348,
+    "1923": 393,
+    "1924": 295,
+    "1925": 290,
+    "1926": 380,
+    "1927": 380
+   },
+   "src": "https://www.fordmodelt.net/model-t-ford-prices.php"
+  },
+  {
+   "t": "Ford Model T туринг, заводская цена по MTFCA: 1921 $440/$415 без стартера; 1923 - $298/$295 без стартера и $393/$380 со стартером; 1926 - $290 (без стартера, в начале года) и $375-380 со стартером; 1927 - $380",
+   "v": {
+    "1923": [
+     298,
+     393
+    ],
+    "1926": [
+     290,
+     380
+    ],
+    "1927": 380
+   },
+   "src": "https://www.mtfca.com/model_t_encyclopedia/1923"
+  },
+  {
+   "t": "1925: туринг Ford $290 (по Слоуну - без стартера и съёмных ободов), туринг Chevrolet $510",
+   "v": {
+    "Ford": 290,
+    "Chevrolet": 510
+   },
+   "src": "https://erenow.org/biographies/my-years-with-general-motors/10.php"
+  },
+  {
+   "t": "Chevrolet 490: диапазон цен 1921 $795-1375; 1922 $510-875 (все кузова, туринг не выделен)",
+   "v": {
+    "1921": "795-1375",
+    "1922": "510-875"
+   },
+   "src": "https://1cars.org/34069-chevrolet-490-four-ninety-history-specs.html"
+  },
+  {
+   "t": "Chevrolet Superior 1923 (Series B): туринг от $495, седан $860",
+   "v": {
+    "touring": 495,
+    "sedan": 860
+   },
+   "src": "https://33gears.com/1920s-chevrolet-cars-history-buying-guide"
+  },
+  {
+   "t": "Chevrolet Superior 1926 (Series V): родстер и туринг $510, седан $735, Landau $765",
+   "v": {
+    "touring": 510
+   },
+   "src": "https://33gears.com/1920s-chevrolet-cars-history-buying-guide"
+  },
+  {
+   "t": "Chevrolet Capitol AA 1927: диапазон $525-745 (7 кузовов), Coach $695",
+   "v": {
+    "range": "525-745"
+   },
+   "src": "https://classiccarsarena.com/magazine/features/model-t-to-model-a-changeover-1927"
+  },
+  {
+   "t": "Chevrolet National AB 1928: родстер/туринг $495, Coach $585, Imperial Landau $715",
+   "v": {
+    "roadster": 495
+   },
+   "src": "https://classiccarsarena.com/magazine/features/ford-model-a-original-price"
+  },
+  {
+   "t": "Ford Model A 1928, заводские: родстер $385, Tudor/Coupe $495, Fordor $570 (f.o.b. Detroit); в декабре 1927 объявляли $480-585 - источники расходятся",
+   "v": {
+    "roadster": 385,
+    "tudor": 495,
+    "fordor": 570
+   },
+   "src": "https://mafca.com/data-new-prices"
+  },
+  {
+   "t": "Chevrolet 1929 шестёрка: $525-725; Roadster и Phaeton $525, Coach $595, Sedan $675 (f.o.b. Flint)",
+   "v": {
+    "range": "525-725"
+   },
+   "src": "https://www.loc.gov/resource/sn84024271/1928-11-29/ed-1?sp=5"
+  },
+  {
+   "t": "Цены Chevrolet 1924 и 1921 туринг по годам - не найдены отдельно (только диапазоны)",
+   "src": ""
+  }
+ ],
+ "moves": [
+  {
+   "t": "GMAC основана по предложению Раскоба",
+   "v": "1919",
+   "src": "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+  },
+  {
+   "t": "Ford Weekly Purchase Plan начат (не рассрочка, а накопительный: машину отдавали после полной оплаты; успеха не имел)",
+   "v": "1923-04-07",
+   "src": "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+  },
+  {
+   "t": "Слоун - президент GM",
+   "v": "1923",
+   "src": "https://www.gm.com/content/public/us/en/gm/home/heritage.html"
+  },
+  {
+   "t": "'Car for every purse and purpose' (лестница цен): сформулирована в годовом отчёте GM за 1924; рынок делится на ценовые сегменты от Chevrolet до Cadillac",
+   "v": "1924",
+   "src": "https://www.gm.com/content/public/us/en/gm/home/heritage.html"
+  },
+  {
+   "t": "В 1923 переориентирована линейка GM (realignment в 2-м полугодии), Chevrolet в ней единственный не менялся",
+   "v": "1923",
+   "src": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/G/General_Motors_Corporation_1923.pdf"
+  },
+  {
+   "t": "Ежегодная смена модели: Слоун 'ко всем против ежегодных моделей, но ничего не поделать'; Chevrolet менял стиль каждый год с 1924; точный год введения политики не найден; 1927 - в GM Art and Colour (Harley Earl)",
+   "v": {
+    "Chevrolet": "с 1924"
+   },
+   "src": "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+  },
+  {
+   "t": "Chevrolet Superior заменяет 490/FB",
+   "v": "1923",
+   "src": "https://33gears.com/1920s-chevrolet-cars-history-buying-guide"
+  },
+  {
+   "t": "Chevrolet K Model (1925), Duco, закрытые кузова; 'Copper-cooled' (медно-охлаждаемый) провал - отозван в июне 1923",
+   "v": "1923-1925",
+   "src": "https://erenow.org/biographies/my-years-with-general-motors/10.php"
+  },
+  {
+   "t": "Ford: заказ на 'new Ford'",
+   "v": "1926-07-20",
+   "src": "https://classiccarsarena.com/magazine/features/model-t-to-model-a-changeover-1927"
+  },
+  {
+   "t": "Ford объявил конец Model T",
+   "v": "1927-05-25",
+   "src": "https://classiccarsarena.com/magazine/features/15-millionth-model-t"
+  },
+  {
+   "t": "15-миллионная Model T (туринг, $380) сошла с линии в Highland Park; Генри и Эдсел",
+   "v": "1927-05-26",
+   "src": "https://asme.org/about-asme/engineering-history/landmarks/233-Model-T"
+  },
+  {
+   "t": "Заводы Ford закрыты, уволено около 60 000 (оговорка: цифра встречается и для 1931, возможно смешение)",
+   "v": 60000,
+   "src": "https://classiccarsarena.com/magazine/features/model-t-to-model-a-changeover-1927"
+  },
+  {
+   "t": "Model T: сумма годового выпуска США 14 689 525 (15 млн включает Канаду и зарубеж)",
+   "v": 14689525,
+   "src": "https://classiccarsarena.com/magazine/features/15-millionth-model-t"
+  },
+  {
+   "t": "Model A: первая машина/производство в Rouge начато 20 или 27 октября; Ford Chronology: 1 ноября 1927; публичный показ",
+   "v": "1927-12-02",
+   "src": "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/ford-company-chronology"
+  },
+  {
+   "t": "Model A: начало производства по Ford Chronology / другие источники 20.10 и 27.10",
+   "v": {
+    "chronology": "1927-11-01",
+    "other": [
+     "1927-10-20",
+     "1927-10-27"
+    ]
+   },
+   "src": "https://classiccarsarena.com/magazine/features/model-t-to-model-a-changeover-1927"
+  },
+  {
+   "t": "Model A: в 1927 собрано около 3 800-5 000 машин; заказов 'около 400 000 за 2 недели' (не подтверждено документами)",
+   "v": {
+    "built1927": "3800-5000",
+    "orders": "около 400000"
+   },
+   "src": "https://classiccarsarena.com/magazine/features/model-a-won-back-ford-buyers"
+  },
+  {
+   "t": "Model A: Roadster $385, до 1929 $435; 1-й миллион - 4 фев 1929; 2-й - июль 1929",
+   "v": {
+    "1mln": "1929-02-04"
+   },
+   "src": "https://classiccarsarena.com/magazine/features/ford-model-a-history-1928-1931"
+  },
+  {
+   "t": "Chevrolet шестёрка 'a six in the price range of a four' представлена",
+   "v": "1928-11-17",
+   "src": "https://macsmotorcitygarage.com/reinventing-the-low-price-field-the-1929-chevrolet-six"
+  },
+  {
+   "t": "Смена на шестёрку заняла 3 недели (рекорд); Chevrolet 1929 около 1,5 млн с грузовиками",
+   "v": {
+    "weeks": 3
+   },
+   "src": "https://eclass.uoa.gr/modules/document/file.php/PHS371/Hounsell%20From%20the%20American%20System%20to%20Mass%20Production%2C%201800-1932%20chs%207-8.pdf"
+  },
+  {
+   "t": "Ford первый по продажам в 1929 и 1930; Chevrolet первый в 1927 (из-за остановки Ford), затем снова в 1931 и почти 30 лет",
+   "v": {
+    "Ford first": [
+     1929,
+     1930
+    ],
+    "Chevrolet first": [
+     1927,
+     1931
+    ]
+   },
+   "src": "https://www.mtfca.com/encyclo/1926-27H.htm"
+  },
+  {
+   "t": "Ford 1928: Chevrolet по выпуску всё ещё выше Ford (TIME) - расхождение: часть источников говорит, что Ford вернул лидерство уже в 1928, другие - в 1929",
+   "v": {
+    "Ford 1928": "633594"
+   },
+   "src": "https://classiccarsarena.com/magazine/features/model-a-won-back-ford-buyers"
+  },
+  {
+   "t": "Ford V8 (низкоценовая машина), Model A снята",
+   "v": "1932",
+   "src": "http://www.theautochannel.com/mania/industry.orig/history/chap6.html"
+  },
+  {
+   "t": "Model A: конец выпуска",
+   "v": "1932-02-28 (по Ford Chronology); сборка до марта 1932",
+   "src": "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/ford-company-chronology"
+  },
+  {
+   "t": "Нудсен: 1919-1921 производственный директор Ford; ушёл в 1921 (Хенри Форд часто отменял его решения); 1 февраля 1922 Слоун пригласил в GM",
+   "v": "1922-02-01",
+   "src": "https://eclass.uoa.gr/modules/document/file.php/PHS371/Hounsell%20From%20the%20American%20System%20to%20Mass%20Production%2C%201800-1932%20chs%207-8.pdf"
+  },
+  {
+   "t": "Нудсен - вице-президент Chevrolet (по Turning Wheel с марта 1922; Detroit Historical - 1922)",
+   "v": "1922-03",
+   "src": "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf"
+  },
+  {
+   "t": "Нудсен - президент и гендиректор Chevrolet: 15 янв 1924 (NYT), 24 янв 1924 (Turning Wheel); до 1937",
+   "v": "1924-01-15 / 1924-01-24",
+   "src": "https://www.nytimes.com/1948/04/28/archives/willi-knudsen-dies-at-age-of-69-exhead-of-general-motors-directed.html"
+  },
+  {
+   "t": "Chevrolet при Нудсене: 240 000 (1922), 480 000 (1923) против 76 000 годом ранее",
+   "v": {
+    "1922": 240000,
+    "1923": 480000
+   },
+   "src": "https://www.nytimes.com/1948/04/28/archives/willi-knudsen-dies-at-age-of-69-exhead-of-general-motors-directed.html"
+  },
+  {
+   "t": "Май 1926: Нудсен объявил программу расширения на 10 млн долл.",
+   "v": "1926-05",
+   "src": "https://media.gm.com/content/dam/Media/images/INTL/chevrolet/company-tab/2014/history/chevrolet_history_en_2014.pdf"
+  }
+ ],
+ "people": [
+  {
+   "t": "Ford Motor: Генри Форд президент с 22.10.1906; Эдсел Форд президент с 1 янв 1919 (по другому источнику с декабря 1918); Генри сохранял последнее слово",
+   "v": "1919-01-01",
+   "src": "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/ford-company-chronology"
+  },
+  {
+   "t": "GM: Дюрант покинул GM в начале 1921; Пьер дю Пон - президент с 1920; Слоун - президент с 1923 (дю Пон - председатель)",
+   "v": {
+    "du Pont": 1920,
+    "Sloan": 1923
+   },
+   "src": "https://www.gm.com/content/public/us/en/gm/home/heritage.html"
+  },
+  {
+   "t": "Chevrolet: Циммершайд (до марта 1922), затем Нудсен; президент Chevrolet 1924-1937; президент GM 1937-1940",
+   "v": {
+    "Knudsen Chevrolet": "1924-1937",
+    "GM": "1937-1940"
+   },
+   "src": "https://www.britannica.com/biography/William-S-Knudsen"
+  },
+  {
+   "t": "1923 Слоун назначен главой GM (подпись в годовом отчёте GM за 1923: Alfred P. Sloan Jr., President; Pierre S. du Pont, Chairman)",
+   "v": "1923",
+   "src": "https://digital.library.mcgill.ca/images/hrcorpreports/pdfs/G/General_Motors_Corporation_1923.pdf"
+  },
+  {
+   "t": "Президент GMAC: Хаскелл (1919-1921), затем C.C. Купер (до октября 1929), затем Шуман",
+   "v": {
+    "Haskell": "1919-1921",
+    "Cooper": "1921-1929"
+   },
+   "src": "https://ia801608.us.archive.org/13/items/turningwheelstor00pounrich/turningwheelstor00pounrich.pdf"
+  }
+ ],
+ "how_ended": [
+  {
+   "t": "1927: Chevrolet впервые лидер США (более 1 млн, более чем вдвое больше Ford); Ford остановил завод на ~6 месяцев (работал прерывисто), потери около 100 млн долл. на переоснащение",
+   "v": {
+    "Chevrolet": 1001820,
+    "Ford": 367213
+   },
+   "src": "https://thebhc.org/sites/default/files/beh/BEHprint/v017/p0049-p0062.pdf"
+  },
+  {
+   "t": "1928: Model A набирает ход (633 594 легковых США); 1929 Ford 1 507 132 против Chevrolet 1 328 605 - Ford снова первый",
+   "v": {
+    "Ford": 1507132,
+    "Chevrolet": 1328605
+   },
+   "src": "http://www.classiccarweekly.net/top-u-s-automakers-to-1990/u-s-auto-production-1920-1929"
+  },
+  {
+   "t": "1930 Ford ещё впереди; 1931 Chevrolet снова первый, удерживал около 30 лет (за исключением отдельных лет)",
+   "v": "1931",
+   "src": "https://www.mtfca.com/encyclo/1926-27H.htm"
+  },
+  {
+   "t": "1932 Ford V8; 1933 Chrysler обогнал Ford; GM осталась первой",
+   "v": "1932-1933",
+   "src": "http://www.theautochannel.com/mania/industry.orig/history/chap6.html"
+  },
+  {
+   "t": "Итог: GM догнала Ford через широкую линейку, смену моделей, рассрочку; Ford ответил Model A, но не вернул безусловное доминирование",
+   "v": "",
+   "src": "https://catalogimages.wiley.com/images/db/pdf/9781119097297.excerpt.pdf"
+  }
+ ],
+ "not_found": [
+  "Единый ряд выпуска Chevrolet с тем же охватом, что Ford (по годам 1921-1931), от одного первичного источника - не найден (есть расходящиеся ряды)",
+  "Chevrolet 1930 и 1931 выпуск точно (есть только 'около 641000' и 'около 627000' из вторичной статьи)",
+  "Годовая доля рынка GM/Ford по каждому году 1921-1931 - найдены лишь точечные значения (1921, 1924, 1925, 1926, 1927, 1929, 1937)",
+  "Точная цена Chevrolet туринг по каждому году 1921-1925 (найдены диапазоны и точки 1923, 1925, 1926, 1928)",
+  "Точная дата назначения Слоуна президентом GM (месяц, число) - найден только год 1923",
+  "Первый год ежегодной смены модели как политики - найден только факт, что Chevrolet менял стиль ежегодно с 1924",
+  "Подтверждённое число уволенных рабочих Ford в 1927 - только 'около 60 000' (оговорка о смешении с 1931)",
+  "Дата ухода Нудсена из Ford - только '1921' и 'приглашён 1 фев 1922'"
+ ]
+}

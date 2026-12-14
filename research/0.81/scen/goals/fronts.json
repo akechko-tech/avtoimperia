@@ -1,0 +1,176 @@
+{
+"ford08": {
+"records": [
+{"t":"Model T: выпуск начат 1 октября 1908; туринг $850 (прайс 1908/09 модельного года)","v":850,"date":"1908-10-01","src":"https://www.mtfca.com/encyclopedia"},
+{"t":"Цена туринга (с даты смены прайса): 1909-10-01 $950; 1910-10-01 $780; 1911-10-01 $690; 1912-10-01 $600; 1913-10-01 $550; 1914-08-01 $490; 1915-08-01 $440; 1916-08-01 $360 (Standard Catalog of American Cars)","v":"850>950>780>690>600>550>490>440>360","date":"1916-08-01","src":"https://keiai.repo.nii.ac.jp/record/69/files/4_doi003-040.pdf"},
+{"t":"Расхождение по ценам: MTFCA даёт туринг 1913 $600 / 1914 $550 / 1915 $490 / 1916 $440 (по модельным годам с августа); Car and Driver: $600 в 1913, $440 в 1915, $360 в 1917; fordmodelt.net: 1914 $490, 1915 $440, 1916 $360","v":"см. текст","src":"https://www.caranddriver.com/features/a15115930/fords-assembly-line-turns-100-how-it-really-put-the-world-on-wheels-feature"},
+{"t":"Выпуск Model T по финансовым годам (Wikipedia/Houston 1927): 1909 10 666; 1910 19 050; 1911 34 858; 1912 68 733; 1913 170 211; 1914 202 667; 1915 308 162; 1916 501 462","v":"10666/19050/34858/68733/170211/202667/308162/501462","src":"https://en.wikipedia.org/wiki/Ford_Model_T"},
+{"t":"«Пять долларов в день» объявлены 5 января 1914 (удвоение с ~$2,34-2,50; Хайленд-Парк; рабочий день 9 -> 8 часов)","v":5,"date":"1914-01-05","src":"https://www.thehenryford.org/collections/explore/articles/detail/articles/2014/01/03/fords-five-dollar-day"},
+{"t":"План вступал в силу 12 января 1914; сутки спустя у ворот собралось около 10 000 желающих; в штате ~15 000 + найм ещё 4 000","v":12,"date":"1914-01-12","src":"https://eclass.uniwa.gr/modules/document/file.php/EEE266/2025-2026/%CE%86%CF%81%CE%B8%CF%81%CE%B1%20%CE%BA%CE%B1%CE%B9%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%AF%CE%B1/Taylorism/The%20Five%20Dollar%20Day_%20Labor%20Management%20and%20Social%20Control%20in%20--%20Stephen%20Meyer%20III%20--%20State%20University%20of%20New%20York%20Press%2C%20Alba.pdf"},
+{"t":"Движущийся конвейер сборки автомобилей впервые запущен в Хайленд-Парке в октябре 1913 (точный день источниками не дан)","date":"1913-10","src":"https://corporate.ford.com/corporate/corporate/articles/history/highland-park"},
+{"t":"Трудозатраты на шасси: 12,5 ч (лето 1913) -> 2 ч 38 мин (декабрь 1913) -> 93 мин (к 1914)","v":"12.5ч > 1ч33м","src":"https://www.thehenryford.org/collections/explore/articles/detail/articles/2014/01/03/fords-five-dollar-day"},
+{"t":"Хайленд-Парк: ещё в январе 1914 введён конвейер-цепь для шасси; через три месяца «высокая линия» (детали на уровне пояса)","date":"1914-01","src":"http://www.wiley.com/legacy/products/subject/business/forbes/ford.html"},
+{"t":"Доля Ford на рынке США: 9,4% в 1908 -> 48% в 1914","v":48,"date":"1914","src":"http://www.wiley.com/legacy/products/subject/business/forbes/ford.html"},
+{"t":"Проверка доли 1914: Ford выпустил 260 722 машины (13 000 рабочих), все остальные вместе 286 770 (66 350 рабочих) => ~47,6% (расчёт)","v":"260722 vs 286770","date":"1914","src":"https://www.cambridge.org/core/journals/journal-of-economic-history/article/model-t/A783993184F1741EDC6F6A76B9D6D98D"},
+{"t":"Гонка Нью-Йорк — Сиэтл (Ocean to Ocean Automobile Endurance Contest): старт 1 июня 1909, 5-6 машин, из них две Model T (Ford №1 и №2); приз $2 000 + кубок Гуггенхайма стоимостью $3 500","v":4106,"date":"1909-06-01","src":"https://motorcities.org/story-of-the-week/2019/a-test-of-endurance-in-1909"},
+{"t":"Ford №2 (Берт Скотт, Джеймс Смит) первым финишировал в Сиэтле 23 июня 1909 в 12:55: 4106 миль за 23 дня; Shawmut пришёл вторым спустя ~17 ч","v":"4106 миль / 23 дня","date":"1909-06-23","src":"https://content.lib.washington.edu/exhibits/aype/race.html"},
+{"t":"Дисквалификация Ford №2 примерно через пять месяцев: решение ACA 29 октября 1909; победа и $2 000 присуждены Shawmut; причина — замена двигателя (APWA/Wikipedia) либо оси (HistoryLink) — источники расходятся","date":"1909-10-29","src":"https://www.apwa.org/wp-content/uploads/sites/61/2025/01/2020D-The-Great-Race-%E2%80%93-Part-Four-1.pdf"}
+],
+"not_found": ["Точная дата запуска движущегося конвейера в октябре 1913 (день)","Точный итог доли рынка за 1914 в официальной статистике (есть только 48% у Forbes/Wiley и расчёт по Nevins)"]
+},
+"volvo27": {
+"records": [
+{"t":"Первый серийный Volvo ÖV4 («Якоб») выехал из ворот завода в Гётеборге 14 апреля 1927; цена 4800 крон (закрытый PV4 +1000)","v":4800,"date":"1927-04-14","src":"https://www.volvocars.com/intl/media/press-releases/B6C0C388A0157722"},
+{"t":"1927: продано 297 автомобилей при плане 500 открытых + 500 закрытых; Volvo Group даёт 205 ÖV4 выпущено, Volvo Cars (страница модели) — 275 выпущено (205 с кузовом открытый тур) — расхождение","v":297,"date":"1927","src":"https://www.volvocars.com/intl/media/press-releases/B6C0C388A0157722"},
+{"t":"Первый грузовик Volvo LV Series 1 (Type 1) вышел в феврале 1928; 4 цил., 28 л.с., грузоподъёмность 1,5 т; первые 500 штук разошлись менее чем за 6 месяцев, выпущена вторая серия (Series 2)","v":500,"date":"1928-02","src":"https://www.volvotrucks.com/en-en/about-us/history/1920s.html"},
+{"t":"1928: основана первая зарубежная компания Oy Volvo Auto AB в Хельсинки (Финляндия)","date":"1928","src":"https://www.volvocars.com/intl/media/press-releases/33C27609B1603EE7"},
+{"t":"1929: продано 1 383 машины, из них 27 на экспорт (в т.ч. Аргентина и Палестина); AB Volvo впервые показала скромную прибыль; PV651 (6 цил.) вытеснил 4-цил. серию (всего 996 шт.)","v":1383,"date":"1929","src":"https://www.volvocars.com/intl/media/press-releases/B6C0C388A0157722"},
+{"t":"К началу 1930 произведено около 3 000 машин, половина — легковые","v":3000,"date":"1929-12-31","src":"https://www.volvocars.com/intl/media/press-releases/33C27609B1603EE7"},
+{"t":"1931: Volvo сохраняет 8% шведского рынка; впервые выплачены дивиденды; куплен контрольный пакет Pentaverken (Шёвде)","v":8,"date":"1931","src":"https://www.volvoclub.org.uk/history/milestones.shtml"},
+{"t":"Май 1932: 10 000-я машина (6 200 грузовиков и 3 800 легковых)","v":10000,"date":"1932-05","src":"https://www.volvocars.com/intl/media/press-releases/B6C0C388A0157722"},
+{"t":"Шведская Википедия: ÖV4/PV4/PV651 выпуск 1926 — 10; 1927 — 297; 1928 — 983; 1929 — 1 383 (таблица по легковым? заголовок неоднозначен)","v":"10/297/983/1383","src":"https://sv.wikipedia.org/wiki/Volvo_%C3%96V_4"},
+{"t":"Грузовики LV60 серии (6 цил.) продано 2 970 с 1929 по 1932","v":2970,"date":"1929/1932","src":"https://truckinfocus.com/encyclopedia/history/the-volvo-chronicle"}
+],
+"not_found": ["Какая страна была самой первой в экспорте и в каком году (известно только: 1929 — 27 машин на экспорт, среди них Аргентина и Палестина; 1928 — Финляндия как дочерняя компания)","Выпуск/продажи по годам 1930 и 1931 в штуках","Дата первой прибыли внутри 1929 (только год)"]
+},
+"vw45": {
+"records": [
+{"t":"1 января 1948 Хайнц Нордхоф назначен генеральным директором Volkswagenwerk GmbH","date":"1948-01-01","src":"https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355"},
+{"t":"8 августа 1947 Pon's Automobielhandel (Амерсфорт, Нидерланды) назначен импортёром","date":"1947-08-08","src":"https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355"},
+{"t":"Начало октября 1947: Бен Пон получил первые 5 машин (шестая не прошла приёмку) — первая коммерческая экспортная сделка","v":5,"date":"1947-10","src":"https://uploads.vw-mms.de/system/production/documents/cws/001/744/file_en/14dd09fab156fe94c74779fbef3f83a8c52ac162/Heft8_EN.pdf?1683804998"},
+{"t":"Вывоз 1947: хроника VW — 56 машин за год; Newsroom VW — «56 седанов в первой поставке» и 1 656 (18%) экспорта из 9 000 в 1947 — расхождение","v":56,"date":"1947","src":"https://www.volkswagen-newsroom.com/en/the-volkswagen-beetle-a-success-story-2341/vw-beetle-the-real-miracle-2356"},
+{"t":"Производство 1947: 8 987 седанов","v":8987,"date":"1947","src":"https://www.volkswagen-group.com/en/volkswagen-chronicle-17351/1945-to-1949-the-work-of-the-british-17355"},
+{"t":"Вывоз 1948: 4 464 (6 стран); в Европу напрямую 4 385: Нидерланды 1 820, Швейцария 1 380, Бельгия 1 050, Люксембург 75, Швеция 55, Дания 5; выпуск 1948 — 19 244","v":4464,"date":"1948","src":"https://www.volkswagen-group.com/de/publikationen/weitere/band-4-volkswagen-am-kap-1760/download?disposition=attachment"},
+{"t":"Вывоз 1949: 7 128 (7 стран; Бельгия 2 385, Нидерланды 2 039, Швейцария 1 876, Швеция 376, Дания 242, Люксембург 145, Австрия 14); выпуск 1949 — 46 154; доля вывоза ~15,6%","v":7128,"date":"1949","src":"https://uploads.vw-mms.de/system/production/documents/cws/001/744/file_en/14dd09fab156fe94c74779fbef3f83a8c52ac162/Heft8_EN.pdf?1683804998&disposition=attachment"},
+{"t":"Вывоз 1950: 29 387 в 17 странах (Volkswagen am Kap); хроника VW — 27 816 седанов в 17 странах / 18 стран, треть выпуска; первая партия 1 253 в Бразилию; 40,6% всего западногерманского экспорта легковых","v":29387,"date":"1950","src":"https://www.volkswagen-group.com/de/publikationen/weitere/band-4-volkswagen-am-kap-1760/download?disposition=attachment"},
+{"t":"Выпуск 1950: 81 979 (Beetle success story; 100-тысячный Beetle 4 марта 1950) против 90 038 всех машин с Transporter (хроника VW)","v":81979,"date":"1950","src":"https://uploads.vw-mms.de/system/production/files/vwn/003/811/file/efc662d7226c8d11cb255d336b013cce43e5fc3f/Beetle_A_Success_Story_2003_en.pdf?1530367076="},
+{"t":"США: 8 января 1949 два седана отправлены из Нидерландов в США (разгрузка в Нью-Йорке 17 января, Бен Пон; продан в итоге за ~$800)","v":2,"date":"1949-01-08","src":"https://www.mikipress.com/m-base-archive/2018/06/71-1.html"},
+{"t":"Продажи VW в США: 1950 — 330 (таблица Volkswagen am Kap) либо 270 (Complete Book of Classic VW) — расхождение; 1951 — 417; 1952 — 980","v":"330 или 270","date":"1950","src":"https://api.pageplace.de/preview/DT0400.9780760359358_A30446283/preview-9780760359358_A30446283.pdf"},
+{"t":"Цена «Жука»: максимальная внутренняя цена 4 505 DM (1948); с 1 июля 1949 стандарт 5 300 -> 4 800 DM, экспортная версия 5 450 DM, кабриолет 7 500 DM (с 1 мая 1950 6 950); с 15 октября 1950 стандарт 4 400, экспорт 5 150 DM","v":"4505/5300/4800/4400","date":"1949-07-01","src":"https://uploads.vw-mms.de/system/production/documents/cws/002/270/file_en/0681b72e16fed5eb7394505be58bff493059760d/1950-Bericht-der-Geschaeftsfuehrung.pdf?1686920290"},
+{"t":"Экспорт-модель с 1 июня 1949; цена для экспорта 800 -> 650 долларов (июль 1949)","v":650,"date":"1949-07","src":"https://uploads.vw-mms.de/system/production/documents/cws/001/744/file_en/14dd09fab156fe94c74779fbef3f83a8c52ac162/Heft8_EN.pdf?1683804998&disposition=attachment"},
+{"t":"Янв. 1949 (отчёт Нордхоффа дилерам): всего вывезено ~2 000 в Нидерланды, 1 500 в Швейцарию, 1 050 в Бельгию, 100 в Люксембург","date":"1949-01","src":"https://uploads.vw-mms.de/system/production/documents/cws/001/744/file_en/14dd09fab156fe94c74779fbef3f83a8c52ac162/Heft8_EN.pdf?1683804998"}
+],
+"not_found": ["Число проданных в США в 1949 (официальная цифра; известны только 2 машины, привезённые Пон)","Дата точного отплытия/прибытия второй машины в США (даты 8 и 17 января)"]
+},
+"toyota49": {
+"records": [
+{"t":"Корейская война 25 июня 1950; 10 июля запрос грузовиков от 8-й армии США; 31 июля контракт на 1 000 грузовиков BM (поставка: 200 в августе, по 400 в сентябре и октябре)","v":1000,"date":"1950-07-31","src":"https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section7/item2.html"},
+{"t":"Дополнительные заказы: 29 августа 1950 — 2 329 BM; 1 марта 1951 — 1 350; итого 4 679 грузовиков BM на 3,606 млрд иен","v":4679,"date":"1951-03-01","src":"https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section7/item2.html"},
+{"t":"Toyota подняла месячный план с 650 до 1 000 машин из-за спецзаказов","v":1000,"date":"1950","src":"https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section7/item2.html"},
+{"t":"Август 1950 — заказ на опытные 4x4 (джип 1/4 т) от армии США и Полицейского резерва; прототип BJ готов в январе 1951 за 5 месяцев; (Резерв предпочёл Mitsubishi-Willys)","date":"1951-01","src":"https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section8/item2_b.html"},
+{"t":"Июль 1951: тест-драйвер Итиро Тайра поднялся на BJ до 6-й станции горы Фудзи — первая машина, достигшая этой отметки (точный день не указан); после этого BJ принят полицией","date":"1951-07","src":"https://pressroom.toyota.com/after-seven-decades-toyotas-legendary-land-cruiser-keeps-rolling-along"},
+{"t":"Нац. полицейское агентство заказало 289 BJ в месяц (4x4 Australia) / первые 298 серийных BJ в 1953 (Motor Trend) — расхождение","v":"289/298","date":"1953","src":"https://www.4x4australia.com.au/reviews/toyota-bj-fj-land-cruiser-evolution"},
+{"t":"Название «Land Cruiser» присвоено в июне 1954 (24 июня по Motor Trend); экспорт Land Cruiser: 1955 — 98 шт. (экспорт Toyota в 14 странах), 1956 — 518 (35 стран), 1957 — 2 502 (47 стран)","v":"98/518/2502","date":"1954-06","src":"https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section8/item2_b.html"},
+{"t":"Toyopet Crown (RS) и Master (RR): старт продаж 7 января 1955; двигатель R 1,5 л, 48 л.с., 6 мест; (Toyota UK: производство с 1 января 1955)","date":"1955-01-07","src":"https://www.toyota-global.com/company/history_of_toyota/75years/data/overall_chronological_table/1951.html"},
+{"t":"Японские автопроизводители получили спецзаказов Кор. войны >10 000 машин суммарно; спецспрос оценивается в $4,5 млрд (1950-55)","v":10000,"src":"https://monoist.itmedia.co.jp/mn/spv/2411/05/news007.html"}
+],
+"not_found": ["Точный день подъёма BJ на 6-ю станцию Фудзи (только июль 1951)","Объём поставок Toyota для армии США в 1952-55 по годам","Продажи Crown за 1955 в штуках"]
+},
+"mini59": {
+"records": [
+{"t":"Презентация Austin Seven и Morris Mini-Minor 26 августа 1959; розничная цена £496 (по BMW; MMCK: £497 стандарт / £537 De Luxe)","v":496,"date":"1959-08-26","src":"https://www.press.bmwgroup.com/global/article/detail/T0300116EN/1959-%E2%80%93-2019-sixty-years-of-mini"},
+{"t":"Mini Cooper (997 см3, 55 л.с.) выведен на рынок в сентябре 1961 по цене £680 (MMCK: £679); Cooper S 1071 см3, 70 л.с. — 1963","v":680,"date":"1961-09","src":"https://www.press.bmwgroup.com/united-kingdom/article/detail/T0330170EN_GB/classic-mini-timeline:-1959-2000?language=en_GB"},
+{"t":"Монте-Карло 1964 (финиш 21 января): Хопкирк/Лиддон, Mini Cooper S 1071 (33 EJB, №37) — 1-е место; Мякинен 4-й, Аалтонен 7-й; Хопкирк на 17 с уступил Ljungfeldt (Ford Falcon V8) на «Ночи длинных ножей», но выиграл по гандикапу","v":1,"date":"1964-01-21","src":"https://www.press.bmwgroup.com/asia/article/detail/T0165087EN/a-big-victory-for-the-small-car:-50-years-ago-the-classic-mini-won-the-monte-carlo-rally-for-the-first-time"},
+{"t":"Монте-Карло 1965: Тимо Мякинен/Пол Истер, Mini Cooper S 1275 (AJB 44B) — 1-е место, единственный без штрафных очков","v":1,"date":"1965","src":"https://www.press.bmwgroup.com/global/article/detail/T0439168EN/january-1964:-historic-victory-for-the-classic-mini-at-the-monte-carlo-rally?showMedia=photo"},
+{"t":"Монте-Карло 1966: Mini Cooper S заняли 1-3 места (Мякинен, Аалтонен, Хопкирк), но всех дисквалифицировали за освещение; победитель — Паули Тойвонен (Citroen)","v":"1-2-3 DQ","date":"1966","src":"https://www.press.bmwgroup.com/global/article/detail/T0439168EN/january-1964:-historic-victory-for-the-classic-mini-at-the-monte-carlo-rally?language=en"},
+{"t":"Монте-Карло 1967: Рауно Аалтонен/Генри Лиддон, Mini Cooper S 1275 (LBL 6D) — 1-е место; 2-й Lancia Fulvia HF (Андерссон), 3-й Porsche 911S (Элфорд); Хопкирк 6-й, Фолл 10-й, Лампинен 15-й","v":1,"date":"1967","src":"https://www.themotormuseuminminiature.co.uk/1967-mini-cooper-monte-carlo-rally.php"},
+{"t":"1963: Аалтонен 3-й общий, победа в классе на Mini Cooper; Хопкирк 6-й","date":"1963","src":"https://www.themotormuseuminminiature.co.uk/1967-mini-cooper-monte-carlo-rally.php"},
+{"t":"Выпуск Mini: 1959 — 19 749; 1960 — 116 677; 1961 — 157 059; 1962 — 216 087; 1963 — 236 713; 1964 — 244 359; 1965 — 221 974; 1966 — 213 694; 1967 — 237 227 (другая таблица AROnline: 1965 — 209 633, 1966 — 202 840, 1967 — 224 650)","v":"19749/116677/157059/216087/236713/244359/221974/213694/237227","src":"https://www.aronline.co.uk/history/bmc-leyland-production-figures/"},
+{"t":"Миллионный Mini произведён в 1965; 2 млн к 1969; 3 млн в 1972","v":1000000,"date":"1965","src":"https://www.press.bmwgroup.com/united-kingdom/article/detail/T0330170EN_GB/classic-mini-timeline:-1959-2000?language=en_GB"}
+],
+"not_found": ["Точная дата миллионного Mini в 1965","Число проданных Cooper/Cooper S по годам кроме ~14 000 Cooper 997 в 1962 (MMCK)"]
+},
+"vaz66": {
+"records": [
+{"t":"20 июля 1966 постановление правительства СССР о заводе в Тольятти; 15 августа 1966 контракт с Fiat (Аньелли)","date":"1966-07-20","src":"https://tsrmedia.ru/spec/komp-stati_1774.html"},
+{"t":"19 апреля 1970 с главного конвейера сошли первые 6 ВАЗ-2101; с 1 августа 1970 серийные до 50 в день; 18 августа начаты продажи","date":"1970-04-19","src":"https://tsrmedia.ru/spec/komp-stati_1774.html"},
+{"t":"Выпуск ВАЗ-2101: 1970 — 21 530; 1971 — 172 175; 1973 — 379 007 (пик 2101); выпуск 1972 для 2101 не найден","v":"21530/172175/379007","src":"https://tsrmedia.ru/spec/komp-stati_1774.html"},
+{"t":"Вехи общего выпуска ВАЗ: 100-тысячный 16 июля 1971 (TSR даёт 16 июня — расхождение); 500-тысячный 13 декабря 1972; миллионный 21 декабря 1973; проектная мощность 660 000 в 1974","v":"100000/500000/1000000","date":"1973-12-21","src":"https://nashi-avto.ru/ru/vaz/s/%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B2%D0%B0%D0%B7.html"},
+{"t":"ВНИМАНИЕ: таблица в рувики «выпуск по годам» (1970 — 191 506; 1971 — 271 983; 1972 — 272 729; 1973 — 282 231; 1974 — 646 017) не стыкуется с вехами (1 млн к концу 1973); использовать с осторожностью","v":"191506/271983/272729/282231/646017","src":"https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%BB%D0%B6%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%B2%D1%82%D0%BE%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4"},
+{"t":"Первая очередь завода принята 24 марта 1971 (220 тыс. в год), вторая — 10 января 1972 (ещё 220 тыс.)","v":220000,"date":"1971-03-24","src":"https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%BB%D0%B6%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%B2%D1%82%D0%BE%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4"},
+{"t":"«Жигули» дебютировали на Брюссельском салоне 20 января 1971; 21 февраля 1971 первая партия на экспорт в Югославию","date":"1971-02-21","src":"https://nashi-avto.ru/ru/vaz/s/%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B2%D0%B0%D0%B7.html"},
+{"t":"Первые партии: Югославия, Бельгия, Голландия, Финляндия; в 1971 вывезено >57 000 Lada — более трети годового экспорта легковых СССР","v":57000,"date":"1971","src":"https://rostec.ru/media/news/50-let-nazad-byli-vypushcheny-pervye-lada"},
+{"t":"Другой список стран 1971: Югославия, Финляндия, Чехословакия, Венгрия, ГДР, Куба; с 1974 — Западная Европа; правый руль с мая 1974; цена Lada 1200 в Британии £979","date":"1974-05","src":"http://automotive-heritage.com/model/2571"},
+{"t":"Цена ВАЗ-2101 в первые годы 5 150 руб. (Коммерсантъ) / ~5 500 руб. (Ведомости)","v":5150,"date":"1970","src":"https://www.kommersant.ru/doc/4323349"},
+{"t":"Ралли: дебют зимой 1971 на чемпионате СССР (Рига); «Тур Европы-71» (14 стран, ~14 000 км) — серебряный кубок команды ВАЗ-Автоэкспорт; «Тур Европы-73» — золотой и серебряный кубки","date":"1973","src":"https://rostec.ru/media/news/zolotaya-kopeyka-k-55-letiyu-vaz-2101"}
+],
+"not_found": ["Годовой выпуск 1972 и 1973 всех моделей ВАЗ по официальной таблице (надёжной не найдено)","Годовой экспорт 1972-1973 в штуках","Место в личном зачёте Тура Европы (названо «награды в личном первенстве»)"]
+},
+"hyundai68": {
+"records": [
+{"t":"Pony (дизайн Джуджаро/Italdesign) впервые показан на 55-м Туринском автосалоне 30 октября 1974 (с Pony Coupe Concept)","date":"1974-10-30","src":"https://www.hyundaimotorgroup.com/en/story/great-heritage-car-past-to-future"},
+{"t":"Начало продаж: Hyundai Worldwide — седан в декабре 1975, пикап май 1976; Hyundai Group — официальный запуск 26 января 1976 (расхождение)","date":"1976-01-26","src":"https://www.hyundai.com/worldwide/en/footer/corporate/vehicle-history/1970/pony"},
+{"t":"Первый экспорт Pony: июль 1976, договор с эквадорской компанией; первая партия 5 машин в Эквадор; также Аргентина, Колумбия, Египет с 1976; в январе 1976 первый корейский автомобиль в Великобритании","v":5,"date":"1976-07","src":"http://www.ponychung.org/resource/file/memorial_file3.pdf"},
+{"t":"1978: Pony вывозят в Бельгию, Грецию, Нидерланды; Pony 2 (1982) — в Канаду с 1983","date":"1978","src":"https://www.hyundai.com/worldwide/en/footer/corporate/vehicle-history/1970/pony"},
+{"t":"Канада: план продаж на 1984 был 5 000; фактически 25 123 Pony за 1984 («one of top-selling vehicles»); цена Pony L C$5 795","v":25123,"date":"1984","src":"https://www.hagerty.com/media/car-profiles/hyundai-pony"},
+{"t":"Hyundai в Канаде в 1985 ~80 000 машин (~10% рынка), в 1986 — 70 000, в 1987 — 51 000","v":80000,"date":"1985","src":"https://www.hagerty.com/media/car-profiles/hyundai-pony"},
+{"t":"Excel в США: февраль 1986 первая партия ~1 000 (1 050 по мемуарам Чон Се-ёна) в порт Джексонвилл; одобрение EPA в январе 1986","v":1050,"date":"1986-02","src":"https://view.asiae.co.kr/en/article/in-depth/2026011915510901622"},
+{"t":"Продажи Excel в США: 1986 — 168 882 (цель была 100 000), 1987 — 263 610 (+56%), 1988 — 264 282; в 1987 №1 среди импортных компактов","v":"168882/263610/264282","date":"1987","src":"https://www.hyundainews.com/releases/1239"},
+{"t":"Fortune назвал Pony Excel одним из «10 лучших продуктов года» 1986 — «fastest-selling imported product in history»","date":"1986","src":"https://view.asiae.co.kr/en/article/in-depth/2026011915510901622"},
+{"t":"Цена базового Excel в США $4 995 (1986)","v":4995,"date":"1986","src":"https://www.hyundainews.com/releases/1239"}
+],
+"not_found": ["Подтверждения, что Pony 1984 был самым продаваемым импортом/машиной в Канаде (найдено только «одним из самых продаваемых»)","Число проданных Pony/Excel в Великобритании 1976","Выпуск Pony по годам 1976-1979"]
+},
+"tata54": {
+"records": [
+{"t":"Правительство одобрило программу Tata-Mercedes-Benz 1 мая 1954; соглашение с Daimler-Benz на 15 лет с 1 апреля 1954; Мулгаокар открыл проект 23 октября 1954; первые грузовики сошли с линии в Джамшедпуре в 1954","date":"1954-10-23","src":"https://www.tata.com/newsroom/heritage/tata-motors-timeline"},
+{"t":"1955: три грузовика Tata проехали ралли Бомбей — Женева 12 875 км без поломок","v":12875,"date":"1955","src":"http://www.tata.com/newsroom/heritage/80-years-tata-motors"},
+{"t":"Таблица в отчёте комиссии: продажи Tata-Mercedes-Benz diesel 1954 — 120; 1955 — 2 338; 1956 (янв.-июнь) — 2 198 (подпись столбцов неточная)","v":"120/2338/2198","date":"1955","src":"https://carsandracingstuff.com/library/reports/6714.pdf"},
+{"t":"Название компании сменено на Tata Engineering and Locomotive Co. 24 сентября 1960","date":"1960-09-24","src":"https://www.tatacentralarchives.com/documents/e_book/sands-of-time-special-issue-17-2/files/basic-html/page3.html"},
+{"t":"Первый экспорт: партия Tata Mercedes-Benz (S 1210) в Цейлон (Шри-Ланка), 1961","date":"1961","src":"https://www.tata.com/newsroom/business/tata-always-tata-motors"},
+{"t":"Выпуск TELCO в 1964/65: 16 100 (доля рынка 51,4%); в 1971/72: 25 057 (71,5%)","v":16100,"date":"1964","src":"https://documents1.worldbank.org/curated/en/757831468267307583/pdf/multi0page.pdf"},
+{"t":"К 1965: локализация 99%, доля рынка тяжёлых/средних ~70% (Arthur D. Little)","v":70,"date":"1965","src":"https://www.adlittle.com/sites/default/files/prism/1992_q1_40-44.pdf"},
+{"t":"100 000-й грузовик вручён Сумантом Мулгаокаром Sardar Kartar Singh (Montgomery Goods Transport Society, Нью-Дели) в 1965 (дата дня не указана)","v":100000,"date":"1965","src":"https://www.tata.com/newsroom/heritage/tata-motors-timeline"},
+{"t":"Армия Индии: за три года до 1968 закуплено ~18 500 машин Tata Mercedes-Benz, примерно половина — 4x4 (слова секретаря обороны в комитете, доклад 1969)","v":18500,"date":"1968","src":"https://eparlib.sansad.in/bitstream/123456789/4992/1/pac_4_69_1969.pdf"},
+{"t":"К 1968 более 175 000 машин Tata-Daimler Benz на дорогах (~50% грузовиков и автобусов); 5 июня 1969 — машина №178 808, последняя под маркой Mercedes","v":175000,"date":"1968","src":"https://www.tata.com/newsroom/business/tata-always-tata-motors"}
+],
+"not_found": ["Заказы армии Индии именно в 1954-1965 (есть только оценка за три года до 1968 — ~18 500)","Годовой выпуск TELCO по годам 1957-1963","Точная дата 100-тысячного грузовика (только 1965)"]
+},
+"rao56": {
+"records": [
+{"t":"15 июля 1953 закладка Первого автозавода (Чанчунь); 13 июля 1956 с конвейера сошёл первый грузовик «Цзефан» CA10 (4 т); 14 июля 1956 колонна из первых 12 машин","date":"1956-07-13","src":"http://www.jl.xinhuanet.com/20230708/13882dd9ac2f4d158bb76f5ee42799b0/c.html"},
+{"t":"21 августа 1956 первые 38 «Цзефан» доставлены в Пекин на парад","v":38,"date":"1956-08-21","src":"https://cpc.people.com.cn/n1/2026/0612/c443712-40738879.html"},
+{"t":"Выпуск автомобилей за 1957 год — 7 904 (себестоимость -1/3, прибыль 34,13 млн юаней)","v":7904,"date":"1957","src":"http://www.jl.xinhuanet.com/20230708/13882dd9ac2f4d158bb76f5ee42799b0/c.html"},
+{"t":"17 октября 1957 первый в истории КНР экспортный заказ — 3 «Цзефан» для Иордании","v":3,"date":"1957-10-17","src":"http://www.jl.xinhuanet.com/20230708/13882dd9ac2f4d158bb76f5ee42799b0/c.html"},
+{"t":"«Дунфэн» CA71: первая легковая вышла из цеха 12 мая 1958, 21 мая Мао Цзэдун прокатился по саду Чжуннаньхая; всего изготовлено 30 штук (серийно не выпускалась)","v":30,"date":"1958-05-12","src":"https://epaper.gmw.cn/wzb/html/2019-03/21/nw.D110000wzb_20190321_1-08.htm"},
+{"t":"1 августа 1958 за 33 дня собран первый «Хунци» (V8, 200 л.с., 185 км/ч); 2 августа церемония присвоения названия «Хунци»","v":33,"date":"1958-08-01","src":"http://www.automuseum.org.cn/shownews.html?40288acb792e161f017af68a276603c0?/ZXDT/YJXW/"},
+{"t":"Хунци CA72: массовое производство с 31 августа 1959; 24 сентября 1959 первая партия в Пекин (30 с лишним CA72 + 2 парадных автомобиля по музею; 36 — по аудио-передаче Сасак)","v":"30+2 / 36","date":"1959-09-24","src":"http://www.automuseum.org.cn/shownews.html?40288acb792e161f017af68a276603c0?/ZXDT/YJXW/"},
+{"t":"Парад 1 октября 1959: 6 CA72 «Хунци» в колонне + 2 «Хунци»-парадных (по сайту FAW и Chinanews) — цифра 6 везде совпадает","v":6,"date":"1959-10-01","src":"https://www.faw.com.cn/zt_fawcn/qzyqjc65zn/index.html?isMobile=1"},
+{"t":"Всего «Хунци» за 20+ лет произведено 1 540 (Chinanews)","v":1540,"src":"http://www.chinanews.com.cn/gn/2023/11-18/10114285.shtml"},
+{"t":"Военный вездеход CA30 (6x6, 2,5 т, по ZIL-157): опытный образец в сентябре 1958 (20, 26 или без числа — источники расходятся); в 1958 опытных 33; серийно с 1959 (221 шт. в 1959); остановка в 1962; всего до остановки 1 246","v":"33/221/1246","date":"1959","src":"https://www.yunshuren.com/article-6713.html"},
+{"t":"CA30: 1964 — 317 машин (цех вездеходов с 16 марта 1964); 1968 — 2 008; 1969 — 4 185; 1970 — 6 040; 1971 — 9 303 (макс.)","v":"317/2008/4185/6040/9303","date":"1971","src":"http://www.jl.xinhuanet.com/20230709/abde33c97a8f4b44ac1c323bbfbd08e0/c.html"},
+{"t":"Выпуск «Цзефан» CA10 за все годы (1956-1986) — 1 281 502","v":1281502,"date":"1986-09-29","src":"https://www.xinhuanet.com/politics/2019-02/02/c_1124077639.htm"}
+],
+"not_found": ["Выпуск «Цзефан» по годам 1956, 1958, 1959, 1960 (найден только 1957 — 7 904 всех автомобилей)","Число произведённых CA71 «Дунфэн» в мае 1958 по отдельным источникам разное (30 по Гуанмин)","Заказы армии на CA30 в штуках по 1958-60"]
+},
+"honda58": {
+"records": [
+{"t":"Июнь 1959: первый старт Honda на Isle of Man TT (125 см3, RC142); 4 из 5 мотоциклов финишировали; приз для команды-производителя; победитель Provini (MV Agusta)","date":"1959-06","src":"https://global.honda/en/heritage/episodes/1958manttrace.html"},
+{"t":"TT-1959 125 см3, Honda: 6-й Танигути, 7-й Дз. Судзуки (Гиити), 8-й Танака, 11-й Дзюндзо Судзуки (по Honda Heritage; Honda Global PDF называет 6, 7, 11 — расхождение)","v":"6/7/8/11","date":"1959-06","src":"https://global.honda/en/heritage/episodes/1958manttrace.html"},
+{"t":"1960: Honda на местах 6-10 в 125 см3 и 4-6 в 250 см3 на TT","date":"1960","src":"https://global.honda/en/about/history-digest/75years-history/chapter1/section1/page2.html"},
+{"t":"Июнь 1961 (125 см3, 12 июня): 1 Хейлвуд, 2 Тавери, 3 Филлис, 4 Редман, 5 Симадзаки — все на Honda; рекорд круга Тавери; командный приз","v":"1-5 Honda","date":"1961-06-12","src":"https://www.honda.co.jp/WGP/spcontents2002/win500/stories/03/stories03.html"},
+{"t":"TT-1961 125 см3: время Хейлвуда 1:16:58.6, 88,23 мили/ч; Тавери 1:17:06.0; Филлис 1:17:49.0; Редман 1:20:04.2; Симадзаки 1:20:06.0","v":88.23,"date":"1961-06","src":"https://www.iomtt.com/tt-database/events/races?meet_code=TT61"},
+{"t":"TT-1961 250 см3: 1 Хейлвуд, 2 Филлис, 3 Редман, 4 Такахаси Кунимицу, 5 Танигути Наоми — все Honda; рекорд круга Макинтайра; командный приз (по Honda.co.jp; результаты 250 на iomtt не открыты)","v":"1-5 Honda","date":"1961-06","src":"https://www.honda.co.jp/WGP/spcontents2002/win500/stories/03/stories03.html"},
+{"t":"American Honda Motor Co. основана в июне 1959 в Лос-Анджелесе (8 человек); за первые 6 месяцев продано 170 машин; в 1961 >1 000 в месяц; 1962 >40 000 Super Cub","v":170,"date":"1959-06","src":"https://global.honda/en/Cub/history/stories/vol3/p2.html"},
+{"t":"Выпуск Super Cub C100: 1958 — ~24 000; 1959 — ~167 000; 1960 — 564 000; 1961 — 661 000; 1962 — 790 000 (Honda 75 Years; у цифр 1960+ формулировка «sales»)","v":"24000/167000/564000/661000/790000","date":"1962","src":"https://global.honda/en/about/history-digest/75years-history/chapter3/section1_1"},
+{"t":"Заявка Соитиро Хонды на участие в TT — 1954; Honda выиграла 125 и 250 см3 TT-1961 с третьей попытки, заняв 1-5 места в обоих классах","date":"1954","src":"https://global.honda/en/about/history-digest/75years-history/chapter1/section1/page2.html"}
+],
+"not_found": ["Точная дата основания American Honda (только июнь 1959)","Результаты 250cc TT-1961 на iomtt.com (взяты со страницы Honda.co.jp)","Выпуск Super Cub с разбивкой на production/sales по 1960-62 (формулировка Honda — sales)"]
+},
+"bleriot09": {
+"records": [
+{"t":"Перелёт через Ла-Манш 25 июля 1909: взлёт 4:41 у Кале (Les Baraques), посадка у Дувра; 36,5-37 мин; 37,8 км; приз Daily Mail £1 000 (первоначально £500 с 5 октября 1908, затем удвоен)","v":"£1000","date":"1909-07-25","src":"https://www.rafmuseum.org.uk/research/research-enquiries/history-of-aviation-timeline/world-aviation/1909-2"},
+{"t":"Соперник Латам (Antoinette IV) упал в море 19 июля 1909, Блерио опередил; в следующие недели Блерио получил заказов на >100 самолётов Blériot XI","v":100,"date":"1909-08","src":"https://www.rafmuseum.org.uk/blog/louis-bl-riot-and-the-first-channel-crossing/"},
+{"t":"Реймсская авиационная неделя (22-29 августа 1909): Блерио 24 августа за один круг 8:04.4 (74,3 км/ч, мировой рекорд скорости), 28 августа 7:47.8 (76,955 км/ч) и победа в Prix du Tour de Piste (приз 7 000 франков из 10 000)","v":"7:47.8 / 76.955 km/h","date":"1909-08-28","src":"https://www.thefirstairraces.net/meetings/re0908/events.php"},
+{"t":"Кубок Гордон-Беннетта 1909: Блерио 2-й — 15:56.2 против 15:50.6 у Кёртисса (на 6 с медленнее)","v":"15:56.2","date":"1909-08-28","src":"https://edouardchateau.com/histoire-de-laviation/a-laube-des-grands-voyages"},
+{"t":"Делаграж на Blériot XI 30 декабря 1909 — 125 миль за 2 ч 32 мин, рекорд для монопланов; январь 1910 Делаграж погиб","v":"125 миль","date":"1909-12-30","src":"https://www.aahs-online.org/resources/e-library/aircraft/Aircraft_1911_v1_n12.pdf"},
+{"t":"Рекорды 1910 на Blériot XI: Морана 10 июля — 106,508 км/ч (первый свыше 100 км/ч), Оллислагерс 10 июля — дальность 392,7 км (5 ч 3 мин), Морана 3 сентября — высота 2 584 м (Трувиль), Шавез 8 сентября — 2 652 м, Леблан 29 октября (Белмонт-Парк) — 109,756 км/ч","v":"106.508 / 392.7 / 2652 / 109.756","date":"1910-07-10","src":"https://icas.org/icas_archive/ICAS1986/ICAS-86-0.7.pdf"},
+{"t":"Шавез 23 сентября 1910 перелетел Симплон (Бриг — Домодоссола) на Blériot XI, разбился при посадке, умер 27 сентября","date":"1910-09-23","src":"https://www.icao.int/sites/default/files/postalhistory/aviation_history_flying_first_over_the_alps.htm"},
+{"t":"Выпуск Blériot XI: к концу 1913 собрано 800 самолётов (всего французская авиапромышленность 1913 — 1 294); Britannica: >800 за 1909-1914","v":800,"date":"1913","src":"https://patrimoine-militaire.fr/collection/le-bleriot-xi"},
+{"t":"Армии: Blériot XI поступили на военную службу в Италии и Франции в 1910, в Британии (RFC) — в 1912; Италия применила в Ливии 1911; на июль 1914 французская авиация имела 25 Blériot XI; лицензионно построено в Британии 104, в Италии 70","v":"25 / 104 / 70","date":"1910","src":"https://patrimoine-militaire.fr/collection/le-bleriot-xi"},
+{"t":"Школы Блерио: Этамп (1909), Pau (открыта 24 ноября 1909), Hendon (сентябрь 1910); ~1 000 пилотов подготовлено к 1914 (около половины всех лицензий Aero Club de France)","v":1000,"date":"1914","src":"https://en.wikipedia.org/wiki/Bl%C3%A9riot_XI"},
+{"t":"К середине марта 1912 прошли через школы Блерио: 200 гражданских, 61 французский и 16 иностранных военных лётчиков (Италия 17, США 16, Россия 12 ...)","v":"200+61+16","date":"1912-03","src":"http://www.pionnair-ge.com/spip1/spip.php?id_article=200&page=imprimer"}
+],
+"not_found": ["Заказы отдельных армий (Франция, Италия, Россия, Британия) в штуках по годам 1909-1911","Число учеников школы Блерио именно в 1909-1910 (только накопленные итоги 1912 и 1914)","Однозначная цена Blériot XI в 1909 (в 1911 по каталогу 24 000 F моноплан, 28 000 F двухместный — pionnair-ge)"]
+}
+}
