@@ -6258,7 +6258,7 @@ const yf=s=>s.y+s.m/12;
 const dstr=s=>MONTHS[s.m]+' '+s.y;
 const unlocked=(arr,s)=>arr.filter(x=>x.y<=s.y);
 const isTruck=md=>!!byId(BODIES,md.b).truck;
-const segOf=md=>isTruck(md)?'truck':isMoto(md)?motoSegOf(md):(typeof segSuv81==='function'&&segSuv81(md))?'suv'/* 0.81 (81.3): кузов вездехода — класс «Внедорожник» */:md.t==='t0'?'people':md.t==='t1'?'middle':md.t==='t3'?'sport':md.t==='t4'?'mini':'lux';   /* 0.80: t4 — «Малолитражка» */
+const segOf=md=>isTruck(md)?'truck':isMoto(md)?motoSegOf(md):(typeof segSuv81==='function'&&segSuv81(md))?segSuv81(md)/* 0.81 (81.3, 81.48): кузов вездехода — «Внедорожник», подкласс по отделке */:md.t==='t0'?'people':md.t==='t1'?'middle':md.t==='t3'?((typeof segExo81==='function'&&segExo81(md))||'sport')/* 0.81 (81.48): дороже двух цен класса — «Суперкар» */:md.t==='t4'?'mini':'lux';   /* 0.80: t4 — «Малолитражка» */
 // Спортивное оснащение — только на открытом кузове
 // 0.60, правки 28.11: открытый кузов — по данным кузова (не закрытый, не грузовой и не мотоциклетный), а не по списку кузовов
 // до 1930 года: «Спортивный родстер» 1948 года не попадал в список, и машина с ним уезжала в «Люкс»
@@ -11404,6 +11404,100 @@ for(const id of ['ns_cherokee','fd_explorer'])if(typeof LEGEND_BY!=='undefined'&
 // старые партии: модели на кузовах класса — в «Внедорожник» один раз, строкой в журнале
 {const f0=migrate;migrate=function(x){const s=f0.apply(this,arguments);try{if(s&&!s.suv81){s.suv81=1;const L=(s.models||[]).filter(m=>suvBody81(m.b)&&!isTruck(m)&&!isMoto(m));if(L.length&&s.log)s.log.push({t:mi(s),text:`0.81: класс «Внедорожник» — ${L.map(m=>'«'+m.name+'»').join(', ')} теперь в нём (кузов вездехода).`,c:'hist'});}}catch(e){errQuiet(e);}return s;};}
 
+/* ===== 0.81 · экономика, 81.48 (решения автора 14 декабря): ТРИ ПОДКЛАССА «ВНЕДОРОЖНИКА» И РЫНОК ДОРОГИХ СПОРТИВНЫХ МАШИН =====
+   1. «Внедорожник» — три подкласса, как у легковых: народный (Нива, Suzuki Samurai и Jimny, Wrangler, RAV4), средний (Cherokee, Explorer,
+      Pajero, Discovery) и роскошный (Range Rover, Mercedes G, Land Cruiser, Navigator, Escalade). Подкласс — по отделке на кузове
+      вездехода: «Базовая» — народный, «Люкс» — роскошный, остальное — средний. Цена подкласса (research/0.81/econ/suv-tiers81.tsv):
+      народный — около 0,6–0,9 средней новой машины, средний — 0,8–1,5, роскошный — от 2 (Range Rover 1994–1998 — 2,8–3,0): в игре —
+      0,7, 1,15 и 2,6 цены «Среднего». Доли подклассов в классе: США 1975–1985 — около 30 / 69 / 1, 1990–1995 — 10 / 88 / 2, 1996–2000 —
+      10 / 86 / 4 (Ward's, Automotive News; 1975–1985 — оценка); Британия 1989 — 45 / 33 / 22, 1995 — 30 / 58 / 12 (Toyota GB; доли —
+      оценка по ценовым полосам); прочие страны — 30 / 55 / 15 (оценка).
+   2. Дорогие спортивные машины (Ferrari, Lamborghini, Aston Martin, Maserati, Porsche, Jaguar E-Type, Mercedes SL) — свой рынок «Суперкар».
+      Было: машина в 3–5 раз дороже цены спортивного класса (Lamborghini 350 GT в 1964 году — $13 900 при классе $4 060) судилась по цене
+      класса Mustang и почти не продавалась. Теперь спортивная модель дороже двух цен класса — в «Суперкаре»: свой объём рынка по выпуску
+      марок (research/0.81/econ/sport-prod81.tsv: около 12 тыс. машин в год во второй половине 1950-х, 25 тыс. в 1960-х, 30 тыс. в 1970-х,
+      43 тыс. в 1980-х, 50 тыс. в 1990-х), по странам — США около 40 % (Ferrari — 40 % в 1960-х, 25–31 % в 1980-х; E-Type — 68 %),
+      ФРГ, Британия, Италия, Франция, Япония (с 1980-х); цена класса — 3,5–4,5 цены спортивного (оценка по ценам Ferrari и Lamborghini). */
+const SUVT81={us:{1975:[.3,.69,.01],1985:[.25,.74,.01],1990:[.1,.88,.02],1996:[.1,.86,.04],2000:[.1,.86,.04]},uk:{1989:[.45,.33,.22],1995:[.3,.58,.12]},def:{1970:[.3,.55,.15]}};
+function suvTier81(c,t){const T=SUVT81[c]||SUVT81.def,ys=Object.keys(T).map(Number).sort((a,b)=>a-b);let a=ys[0],b=ys[ys.length-1];for(const y of ys){if(y<=t)a=y;if(y>=t){b=y;break;}}
+  const f=b>a?(t-a)/(b-a):0;return T[a].map((x,i)=>x+(T[b][i]-x)*f);}
+const SUVT81_P={suvp:0.7,suv:1.15,suvl:2.6},SUVT81_I={suvp:0,suv:1,suvl:2},SUVT81_OUT={suvp:'people',suv:'middle',suvl:'lux'};
+segSuv81=function(md){if(!(md&&!md.probe&&suvBody81(md.b)))return null;return md.t==='t0'?'suvp':md.t==='t2'?'suvl':'suv';};
+const EXO_W81={1945:0,1947:1500,1950:5000,1955:12000,1960:18000,1965:25000,1970:28000,1975:30000,1980:37000,1985:43000,1990:50000,1995:50000,2000:52000};
+const EXO_D81={us:{1945:.45,1980:.4,2000:.38},de:{1945:.12,1980:.15},uk:{1945:.14,1980:.12},it:{1945:.1,1980:.08},fr:{1945:.07,1980:.06},jp:{1945:0,1970:.02,1985:.08,1995:.1}};
+const EXO_MIN81=2;   // спортивная модель дороже двух цен класса — в «Суперкаре»
+function exoK81(t){return 3.5+Math.max(0,Math.min(1,(t-1950)/50));}   // цена класса «Суперкар» к цене спортивного: 3,5 (1950) → 4,5 (2000)
+function segExo81(md){try{if(!md||md.probe||md.t!=='t3'||!(md.price>0)||typeof G==='undefined'||!G||!G.y)return null;const t=mi(G);if(md._exo81&&md._exo81.t===t&&md._exo81.p===md.price)return md._exo81.v;
+    const v=EXO_W81&&tabAt(EXO_W81,yf(G))>0&&md.price>=EXO_MIN81*prefP('sport',G.country,G)?'exo':null;md._exo81={t,p:md.price,v};return v;}catch(e){return null;}}
+SEGK.push('suvp','suvl','exo');CARSEG.push('suvp','suvl','exo');for(const g of ['suvp','suvl','exo'])if(!ALLSEG.includes(g))ALLSEG.push(g);
+Object.assign(KIND_NAME,{suvp:'Внедорожник народный',suvl:'Внедорожник роскошный',exo:'Суперкар'});KIND_NAME.suv='Внедорожник';
+SEG.suvp={name:'Внедорожник народный'};SEG.suvl={name:'Внедорожник роскошный'};SEG.exo={name:'Суперкар'};Object.assign(KIND_TRIM,{suvp:'t0',suvl:'t2',exo:'t3'});
+CHAR_W.suvp={...CHAR_W.suv,econ:0.16,comf:0.16};CHAR_W.suvl={...CHAR_W.suv,comf:0.3,econ:0.04,perf:0.14,cap:0.14};CHAR_W.exo={...CHAR_W.sport};
+for(const T of [QG,ALPHA_P,typeof TASTE_US!=='undefined'?TASTE_US:null])if(T){if(T.suv!==undefined){if(T.suvp===undefined)T.suvp=T.suv;if(T.suvl===undefined)T.suvl=T.suv;}if(T.sport!==undefined&&T.exo===undefined)T.exo=T.sport;}
+for(const c in PREF_C){const P=PREF_C[c];if(P.suvp===undefined)P.suvp=P.suv;if(P.suvl===undefined)P.suvl=P.suv;if(P.exo===undefined)P.exo=P.sport;}
+if(typeof EXT_ADJ!=='undefined'){EXT_ADJ.suvp=EXT_ADJ.suvp||['people'];EXT_ADJ.suvl=EXT_ADJ.suvl||['lux'];EXT_ADJ.exo=EXT_ADJ.exo||['sport'];}
+if(typeof SEG_INTO!=='undefined'){SEG_INTO.suvp='в класс «Внедорожник народный»';SEG_INTO.suvl='в класс «Внедорожник роскошный»';SEG_INTO.exo='в класс «Суперкар»';}
+function exoAnnual81(c,t){const W=tabAt(EXO_W81,t),D=EXO_D81[c];return D?W*tabAt(D,t):0;}
+let segAnnual0_81=null;   // «Спортивный» по прежней таблице — до вычета суперкаров
+{const f0=segAnnual;segAnnual0_81=(c,s)=>f0(c,'sport',s);segAnnual=function(c,g,s){const t=yf(s);
+  if(g==='suv'||g==='suvp'||g==='suvl'){const tot=f0(c,'suv',s);if(!(tot>0))return 0;return tot*suvTier81(c,t)[SUVT81_I[g]];}
+  if(g==='exo')return exoAnnual81(c,t);
+  if(g==='sport'){const v=f0(c,g,s);return Math.max(v*0.5,v-exoAnnual81(c,t));}   // дорогие спортивные — из спортивного класса (не меньше половины класса)
+  return f0(c,g,s);};}
+{const f0=prefP;prefP=function(g,c,s){if(g==='suvp'||g==='suvl'||g==='suv')return SUVT81_P[g]*f0('middle',c,s);if(g==='exo')return exoK81(yf(s||G))*f0('sport',c,s);return f0(g,c,s);};}
+function kappa81base(f0,c,g,s){if(g==='suvp'||g==='suvl'){const S=segAnnual(c,g,s),M=segAnnual(c,'middle',s);if(!(S>0)||!(M>0))return -99;return f0(c,'middle',s)+Math.log(S/M);}
+  if(g==='exo'){const S=segAnnual(c,'exo',s),M=segAnnual(c,'sport',s);if(!(S>0)||!(M>0))return -99;return f0(c,'sport',s)+Math.log(S/M);}return f0(c,g,s);}
+/* сила класса по объёму: у подклассов внедорожника и «Суперкара» своя цена (дороже — меньше семей по карману), поэтому сдвиг «по доле объёма»
+   от соседнего класса не даёт нужного числа покупок (замер: Италия 1964 — 26 суперкаров в месяц вместо ~200). Раз в год на страну
+   (по середине года, между серединами — по прямой) — поправка подбором: рынок без игрока считается три раза, и сила класса сдвигается так, чтобы его объём к объёму
+   соседа был как в таблице: у «Суперкара» — к «Спортивному», у подклассов внедорожника — к «Среднему». «Спортивный» теряет ушедших
+   в «Суперкар» без подбора: его сила — прежняя плюс логарифм доли, что осталась (класс выверен по истории, сдвиг мал и точен). */
+const KCAL81_G=['suvp','suv','suvl','exo'],KCAL81_REF={suvp:'middle',suv:'middle',suvl:'middle',exo:'sport'},KCAL81={};
+function kcal81(c,s,Y){const key=c+'|'+Y+'|'+(s.diff||'');let D=KCAL81[key];if(D)return D;D=KCAL81[key]={};   // пустая поправка, пока подбор идёт (без зацикливания)
+  try{const s2=Object.assign({},s,{y:Y,m:6}),gs=KCAL81_G.filter(g=>segAnnual(c,g,s2)>0&&kappa(c,g,s2)>-50);if(!gs.length)return D;
+    const kap={};CARSEG.forEach(g=>kap[g]=kappa(c,g,s2));MOTOSEG.forEach(g=>kap[g]=kappa(c,g,s2));const E={};
+    for(let it=0;it<3;it++){const R=mkCountry(c,s2,[],null,kap);
+      for(const g of gs){const rf=KCAL81_REF[g],zr=R.segs[rf]&&R.segs[rf].size,Ar=segAnnual(c,rf,s2),z=R.segs[g]&&R.segs[g].size;if(!(zr>0)||!(Ar>0)||!(z>0))continue;
+        const tg=segAnnual(c,g,s2)/Ar*zr,d=Math.max(-6,Math.min(6,Math.log(tg/z)));kap[g]+=d;E[g]=(E[g]||0)+d;}}
+    Object.assign(D,E);}catch(e){errQuiet(e);}return D;}
+{const f0=kappa;kappa=function(c,g,s){const k=kappa81base(f0,c,g,s);if(!(k>-50))return k;
+  if(g==='sport'){const S=s||G,x=exoAnnual81(c,yf(S));if(x>0){const v=segAnnual0_81(c,S),n=segAnnual(c,'sport',S);if(v>0&&n>0)return k+Math.log(n/v);}return k;}
+  if(KCAL81_G.includes(g)){const S=s||G,t=yf(S)-0.5,Y=Math.floor(t),f=t-Y,a=kcal81(c,S,Y)[g]||0,b=kcal81(c,S,Y+1)[g]||0;return k+a+(b-a)*f;}return k;};}   // между серединами лет — по прямой
+// имя новой марки в этих классах — как в соседнем: та же разница с силой класса, что у «Среднего» (у «Суперкара» — у «Спортивного»)
+const BK81_REF={suvp:'middle',suv:'middle',suvl:'middle',exo:'sport'};
+{const f0=brandK;brandK=function(c,g,s){const ref=BK81_REF[g];if(!ref)return f0.apply(this,arguments);const b=f0.call(this,c,ref,s);
+  try{const k=kappa(c,g,s),kr=kappa(c,ref,s);if(k>-50&&kr>-50)return b+k-kr;}catch(e){errQuiet(e);}return b;};}
+{const f0=segIn80;segIn80=function(md,c,s){const g=f0(md,c,s);if((g==='suvp'||g==='suvl'||g==='suv')&&!(segAnnual(c,g,s)>0))return SUVT81_OUT[g];if(g==='exo'&&!(segAnnual(c,'exo',s)>0))return 'sport';return g;};}
+/* дилеры суперкара: покупатель Ferrari едет за машиной в другой город — марке хватает горстки салонов (у Ferrari в США 1960-х — два
+   импортёра на побережьях, у Ford — 6 тыс. дилеров). Охват класса «Суперкар» — от сети в 10 % обычной нужной сети страны (не меньше трёх).
+   Прежний «покупатель, не считающий денег» (10k-balance71.js) остался у спортивных машин в 1,5–2 цены класса; дороже — этот класс. */
+const EXO_NEED81=0.1;
+function exoReach81(s,c){const d=dealerCount(s,c);if(!d)return 0;return Math.pow(Math.min(1,d/Math.max(3,EXO_NEED81*dealerNeed(c,s))),0.7);}
+{const f0=mkCountry;mkCountry=function(c,s,models,ov,kap,rhoOv){const R=f0.apply(this,arguments);if(kap||rhoOv!=null||!models||!models.length)return R;
+  try{const ex=models.filter(m=>m.probe?m.probe.g==='exo':segIn80(m,c,s)==='exo');if(!ex.length)return R;const r1=exoReach81(s,c);if(!(r1>R.rho))return R;
+    const R2=f0.call(this,c,s,ex,ov,null,r1),z=R.segs.exo,z2=R2.segs.exo;if(!z||!z2)return R;
+    R.buyers+=(z2.inc+z2.you)-(z.inc+z.you);Object.assign(z,{inc:z2.inc,you:z2.you,size:z2.size});ex.forEach(m=>{R.by[m.id]=R2.by[m.id]||0;});R.exoRho81=r1;}catch(e){errQuiet(e);}return R;};}
+// проходимость — и в народном, и в роскошном
+{const f0=classCompare;classCompare=function(md,s){const C=f0(md,s);try{const k=kindKey(md);if(C&&(k==='suvp'||k==='suvl')&&C.ref&&C.ref.md&&!C.off81){const f=Math.pow(offroad81(md)/Math.max(0.05,offroad81(C.ref.md)),0.3);if(Math.abs(f-1)>1e-6){C.S*=f;C.off81=f;}}}catch(e){errQuiet(e);}return C;};}
+
+/* ================= 0.81 · экономика, Р5 (решение автора 14 декабря: «Магнат проходим») =================
+   Замер ботом (стиль автора, Форд с 1895 года, 6 зёрен, до 1911–1916 года): «Норма» — живы 5 из 6, «Магнат» — 0 из 6 (все разорены
+   в 1904–1907 годах). Ни одно правило «Магната» по отдельности не губит: губит их сумма с первого месяца, когда рынок — сотни машин
+   в год, а касса — несколько тысяч долларов. По описанию уровня «большая компания дороже в управлении» и «конкуренты агрессивнее» —
+   это правила для зрелого рынка, а в 1895 году больших компаний нет.
+   Теперь строгость «Магната» входит в силу вместе с рынком: до 1899 года — как на «Норме» (и касса на старте, и сила живых марок),
+   с 1899 по 1912 год — по прямой до полной. Замер (те же 6 зёрен, до 1916 года): живы 5 из 6, доля дома в 1915 году — 1–4 %
+   (на «Норме» — 8–14 %). Поздний старт (с 1912 года) — «Магнат» целиком. «Историк» не тронут. */
+const DIFF81={y0:1899,y1:1912,on:{hard:1},keep:new Set(['name','desc','helper','simple','fly','ar','air'])};
+let DIFF81_C=null;
+function diffPhase81(s){return clamp(((s?yf(s):1895)-DIFF81.y0)/(DIFF81.y1-DIFF81.y0),0,1);}
+{const D0=DIF;DIF=function(){const D=D0();try{const k=(G&&G.diff)||'normal';if(!DIFF81.on[k]||!G||!G.y)return D;const p=diffPhase81(G);if(p>=1)return D;
+    const key=k+'|'+mi(G);if(DIFF81_C&&DIFF81_C.key===key)return DIFF81_C.o;const N=DIFFS.normal,o={...D};
+    for(const f in D){if(DIFF81.keep.has(f))continue;if(typeof D[f]==='number'&&typeof N[f]==='number')o[f]=N[f]+(D[f]-N[f])*p;}
+    if(D.bot&&N.bot)o.bot={iq:N.bot.iq+(D.bot.iq-N.bot.iq)*p,bonus:N.bot.bonus+(D.bot.bonus-N.bot.bonus)*p};
+    DIFF81_C={key,o};return o;}catch(e){errQuiet(e);return D;}};}
+DIFFS.hard.desc+='. Строгость входит в силу вместе с рынком: до 1899 года — как на «Норме», к 1912 году — полностью';
+
 /* ================= 0.32: ТЕХНИЧЕСКИЙ РИСК — ЧЕМ НОВЕЕ ТЕХНОЛОГИЯ, ТЕМ ДАЛЬШЕ ОНА ОТ ТЗ =================
    Раньше новинка «раньше истории» доставалась почти даром: прототип КБ давал в серии ровно то, что обещал, а движущийся
    конвейер в 1909 году работал как у Форда в 1914-м. На деле передний край — это риск: первые моторы с верхними клапанами
@@ -15740,6 +15834,22 @@ function rescueResolve(s,key){const ev=s.pending[0],R=ev&&ev.rescue;if(!R)return
     addLog(`Банкиры спасли «${s.company}»: ${money(R.need)} в кассу, синдикат получает ${Math.round(R.sh*100)}% прибыли. Банк год не требует кредит назад.`,'bad');}
   else{s.over=true;s.bust={t:mi(s),why:typeof bustWhy80==='function'?bustWhy80(s):''};s.pending.push({title:'Банкротство',deck:`Компания «${s.company}» закрыта`,text:`Вы отказались от помощи банкиров${s.bust.why?' ('+s.bust.why+')':''}. Кредиторы описали завод ${miDateIn(mi(s))}.`,paper:true,choices:[['Итоги','final']]});}}
 
+/* 0.81 · экономика, 81.48 (решение автора 14 декабря) — маржа дилера по годам и стране, а не 16 % на весь век.
+   Источники — research/0.81/econ/dealer-income.tsv: США — до 1910 года прежние 16 % (данных нет — research/0.81/econ/not-found.tsv), 18 % в 1917-м (NADA, 1945: «28 лет, чтобы поднять скидку дилеру с 18 до 28 %»), 24 % в 1920-х, 20 % в 1935 году (NADA, 359 дилеров),
+   21,4 % в 1939–1941, около 20 % в 1946 (OPA), 12 % у Ford в 1958-м, 14,7 % в 1960–1966, 8–20 % до 1980-го, 6–14 % в 1987-м, 6,6 % в 1994-м,
+   6,4 % в 1999-м. Япония — 9,6 % (1963 и 1997); Британия — 15–17 % в начале 1990-х, 8–12 % в 1998-м; Франция — 13 % в конце 1990-х.
+   Где своей строки нет — как в США. «Обычная» политика — маржа года; «Маленькая» и «Щедрая» — на четверть меньше и больше (как было 12 и 20 к 16). */
+const DMARG81={us:{1895:0.16,1910:0.16,1917:0.18,1923:0.24,1929:0.24,1935:0.2,1940:0.214,1946:0.2,1958:0.12,1963:0.147,1975:0.13,1987:0.1,1994:0.066,1999:0.064},
+  jp:{1950:0.2,1963:0.096,1997:0.096},uk:{1985:0.13,1991:0.16,1998:0.1},fr:{1985:0.13,1998:0.13}};
+function dMarg81(c,t){const T=DMARG81[c],U=DMARG81.us;if(T){const ys=Object.keys(T).map(Number);if(t>=Math.min(...ys))return tabAt(T,t);}return tabAt(U,t);}
+const DPOL81_K={low:0.75,std:1,high:1.25};let DMARG81_ON=true;   // false — прежние 12/16/20 % на весь век (сценарии проверок, выверенные под 16 %)
+{const f0=dMargin;dMargin=function(s){s=s||G;try{if(DMARG81_ON&&s&&s.y){const k=DPOL81_K[s.dpol]||1;return Math.round(dMarg81(s.country,yf(s))*k*1000)/1000;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+// подписи политики — с числами года
+for(const k of ['low','std','high'])if(DPOL[k]){const d0=DPOL[k].d;Object.defineProperty(DPOL[k],'d',{get(){try{if(DMARG81_ON&&typeof G!=='undefined'&&G&&G.y){const m=Math.round(dMarg81(G.country,yf(G))*DPOL81_K[k]*1000)/10;
+  return k==='std'?`${String(m).replace('.',',')} % цены — как у всех в ${G.y} году`:d0.replace(/^\d+% цены/,`${String(m).replace('.',',')} % цены`);}}catch(e){errQuiet(e);}return d0;},enumerable:true,configurable:true});}
+// и сама доля в кнопках «Скидка дилерам» (там читают DPOL[k].m) — маржа года
+for(const k of ['low','std','high'])if(DPOL[k]){const m0=DPOL[k].m;Object.defineProperty(DPOL[k],'m',{get(){try{if(DMARG81_ON&&typeof G!=='undefined'&&G&&G.y)return Math.round(dMarg81(G.country,yf(G))*DPOL81_K[k]*1000)/1000;}catch(e){errQuiet(e);}return m0;},enumerable:true,configurable:true});}
+
 /* ================= 0.25: деньги компании — кредит покупателям, вложения свободных денег, спецакции =================
    Игрок жаловался: «кредит покупателям» стоит денег, хотя своих денег — миллиард; свободные деньги некуда вложить;
    на продажи в чужой стране и классе нечем повлиять. Здесь:
@@ -19179,6 +19289,149 @@ function farmCardHTML(s,c){const F=farmGet(s,c);if(!F||F.st==='dead'||!(F.h12>0)
   if(F.prog&&F.prog.k==='model')L.push(`<b>Готовит новую модель</b> — ${F.prog.at-t<=1?'в ближайший месяц':`через ${F.prog.at-t} мес.`}${F.prog.who?` (ответ ${esc(F.prog.who)})`:''}`);
   const st=F.st==='bad'?['в долгах','bad']:net>0.03?['прибыльна','good']:['на нуле','muted'];
   return `<div class="tech-row" id="firmk${c}"><div class="row"><div><h3>${esc(F.n)}</h3><p class="small muted">тракторы · ведущий завод страны, за ним идут остальные</p></div><span class="pill ${st[1]}">${st[0]}</span></div><p class="small" style="margin-top:4px">${L.join('<br>')}</p></div>`;}
+
+/* ================= 0.81 · экономика, ТЗ 81.47 (часть 1): СОПЕРНИКИ ОТВЕЧАЮТ НА ДАВЛЕНИЕ ДАВЛЕНИЕМ =================
+   Слово автора (14 декабря): «Пусть конкуренты отвечают более оперативно и агрессивно… пусть стараются!»; «компьютерные игроки слабо
+   отвечают на усилия игрока: не пытаются активнее развивать технологии, выходить на новые рынки. Пусть будут более активные, чем
+   в истории, и отвечают на давление давлением, но в рамках правил игры, а не искусственных ограничений и лимитов».
+   Было (17b-bots.js, 17c-firms.js): фирма отвечала, только потеряв долю против своей истории (и ходила раз в квартал, с жребием);
+   модель-ответ — через 14–22 месяца; живая марка — не больше трёх первенств за партию, одно первенство в мире раз в два года,
+   новые страны — не больше трёх сразу и раз в три года на страну. Теперь:
+     • давление игрока — его доля в классах фирмы на её рынке (от 10 % или больше доли самой фирмы) — повод отвечать сразу,
+       даже если по истории продажи фирмы целы; фирма под давлением ходит каждый месяц, а не раз в квартал по жребию;
+     • ответ быстрее: модель-ответ у фирмы с деньгами (касса не меньше пятой части годовой выручки) — за 6–12 месяцев
+       (модернизация готовой машины), у прочих — на треть быстрее прежнего; поток — на треть быстрее;
+     • живые марки: лаборатория пробует опередить историю каждый месяц (а не раз в год), предел «три первенства» снят — держит
+       только своя касса и годовой промежуток у самой марки; новые страны — без предела «три сразу», раз в год на страну, и первым —
+       домашний рынок игрока, если игрок продаёт у неё дома (ответный удар), иначе — самый большой рынок; всё — за свои деньги
+       по прежним ценам входа (импортёр, отделение, сборка, завод).
+   Мера — замер ботом (журнал сессии): ответов соперников и доля игрока против 0.80. */
+const PRESS81={sh:0.1,acc:0.6,fastCash:0.2};
+// свои ходы — со своим потоком случайных чисел (от даты и имени): мир, где игрок не давит, не сдвигается от лишних бросков
+function rnd81(key,fn){const R0=Math.random;let k=0;Math.random=()=>maRnd(key+'|'+(k++));try{return fn();}finally{Math.random=R0;}}
+
+// давление игрока на фирму: наибольшая доля игрока в классах фирмы на её рынке (и во сколько раз она больше доли самой фирмы)
+function press81(s,F,cp){try{if(yf(s)<NEST_Y0)return 0;/* до массового рынка — как в 17b: великие марки живут по истории */const mk=s.last&&s.last.mk&&s.last.mk[F.c],SG=mk&&mk.segs;if(!SG)return 0;let p=0;
+    for(const g of firmSegsF(F,cp)){const z=SG[g];if(!z||!(z.size>0))continue;const you=(z.you||0)/z.size,own=(F.sh&&F.sh[g])||0;if(you>=0.04&&you>=0.5*own&&(you>=PRESS81.sh||you>=own))p=Math.max(p,you);}/* давит на эту фирму: игрок в классе — не меньше половины её самой */return p;}catch(e){errQuiet(e);return 0;}}
+// ответ быстрее: новая программа фирмы (модель, поток, реклама) — на срок под её деньги
+function press81Speed(F,t){const P=F.prog;if(!P||P.s81||!(P.at>t))return;P.s81=1;const rich=(F.cash||0)>=PRESS81.fastCash*(F.r12||F.h12||0),left=P.at-t;
+  if(P.k==='model')P.at=t+(rich?Math.max(6,Math.min(12,Math.round(left*0.5))):Math.max(8,Math.round(left*0.67)));
+  else if(P.k==='line')P.at=t+Math.max(9,Math.round(left*0.67));
+  else if(P.k==='ad')P.at=t+Math.max(1,Math.round(left*0.67));}
+{const f0=firmPlan;firmPlan=function(s,r,F,cp,i,SG,bot){let p=0;try{if(!F.mo&&!F.kf){p=press81(s,F,cp);if(p>0){F.turn=1;F.gr=Math.max(F.gr||0,Math.min(0.3,p));}}}catch(e){errQuiet(e);}
+  const had=F.prog,r0=f0.apply(this,arguments);try{if(p>0&&F.prog&&F.prog!==had)press81Speed(F,mi(s));}catch(e){errQuiet(e);}return r0;};firmPlan.orig=f0.orig||f0;}
+// фирма под давлением ходит каждый месяц: после обычного хода фирм — ещё ход тех, на кого давит игрок
+{const f0=firmsMonth;firmsMonth=function(s,r){const r0=f0.apply(this,arguments);try{if(!firmsOn(s)||!s.firms)return r0;const t=mi(s),y=yf(s);
+    for(const k in s.firms){if(/^[mk]:/.test(k))continue;const F=s.firms[k];if(!F||F.st!=='ok'||F.prog||F.mo||F.kf)continue;if(F.p81t===t)continue;const cp=firmCp(F);if(!cp||cp.imp||pkIs(cp,s))continue;
+      if(y>=1939&&isWar(s.y,s.m,F.c))continue;if(!(F.h12>=FD_CAR.min*cpi(s))||y-(cp.since||1895)<3)continue;const p=press81(s,F,cp);if(!(p>0))continue;
+      const mk=r.mk&&r.mk[F.c],SG=mk&&mk.segs;if(!SG)continue;const bot=!!(s.bots&&s.bots[coKey(cp.n)]&&!s.bots[coKey(cp.n)].dead&&s.bots[coKey(cp.n)].c===F.c);F.p81t=t;rnd81('fp81|'+k+'|'+t,()=>firmPlan(s,r,F,cp,F.i,SG,bot));}}catch(e){errQuiet(e);}return r0;};}
+// живые марки: лаборатория — каждый месяц, без предела «три первенства»; промежуток — год у самой марки
+{const f0=botFirst;botFirst=function(s,B,y){if(y<NEST_Y0)return f0.apply(this,arguments);   /* до массового рынка — прежние правила */const n0=B.firsts||0,g0=s.botFirstY;B.firsts=0;s.botFirstY=B.bf81||-99;let r=null;
+  try{r=y-(B.bf81||-99)>=1?f0.apply(this,arguments):null;}finally{B.firsts=n0+(r?1:0);s.botFirstY=r?y:g0;if(r)B.bf81=y;}return r;};}
+// новые страны: без предела «три сразу», раз в год на страну; первым — домашний рынок игрока, если игрок продаёт у марки дома
+function botExp81(s,B,y){if(!B||B.dead||B.gone)return null;const cp=(COMPS[B.c]||[]).find(x=>x.n===B.n);if(!cp||!compAlive(cp,s))return null;B.xpY=B.xpY||{};B.pres=B.pres||{};
+  if(y<NEST_Y0||y-(B.xp81y||-99)<1)return null;   // сверх своего обычного хода — с массового рынка (1908) и не чаще раза в год
+  const mk=c=>(s.mkY&&s.mkY[c])||0,hit=s.country!==B.c&&dealerCount(s,B.c)>0;
+  const cs=Object.keys(COUNTRIES).filter(c=>c!==B.c&&botPres(s,B,c)<4&&y-(B.xpY[c]||0)>=1&&!isWar(s.y,s.m,c)&&!(typeof warCut==='function'&&warCut(s,c))).sort((a,b)=>(hit&&b===s.country)-(hit&&a===s.country)||mk(b)-mk(a));
+  const c=cs[0];if(!c)return null;const lv=(B.pres[c]||0)+1,cost=botCost(B,BOT_XP_COST[lv],BOT_XP_FLOOR[lv]*cpi(s));if(!(B.cash>=cost*1.5))return null;   // идёт, только если после входа касса не пуста
+  B.cash-=cost;B.pres[c]=lv;B.xpY[c]=y;B.xp81y=y;const ret=hit&&c===s.country;
+  return {w:lv>=3||ret?3:2,t:`${B.n} ${lv===4?'строит завод':lv===3?'открывает сборку':lv===2?'открывает отделение':'нашла импортёра'} ${BOT_IN[c]||'за границей'}`,
+    txt:`${B.n} ${lv===1?'договорилась с импортёром':lv===2?'открыла своё отделение':lv===3?'начала сборку машин из комплектов':'строит собственный завод'} ${BOT_IN[c]||'за границей'} за ${money(cost)}${ret?` — ответ на ваши продажи ${BOT_IN[B.c]||'у неё дома'}: теперь она пришла на ваш рынок`:': марка идёт на рынки активнее, чем в истории'}.`};}
+{const f0=botsMonth;botsMonth=function(s,r){const r0=f0.apply(this,arguments);try{if(!botsOn(s)||!s.bots)return r0;const y=yf(s);
+    Object.values(s.bots).forEach((B,bi)=>{if(B.gone||B.dead)return;let o=null;try{o=botExp81(s,B,y);}catch(e){errQuiet(e);}
+      if(!o&&y>=NEST_Y0&&s.m!==(bi*5+2)%12)try{o=rnd81('bf81|'+B.n+'|'+mi(s),()=>botFirst(s,B,y));}catch(e){errQuiet(e);}   // в свой месяц botFirst уже звали — второй раз не зовём
+      if(o){botLog(B,s,o.t);try{const cp=(COMPS[B.c]||[]).find(x=>x.n===B.n),i=(COMPS[B.c]||[]).indexOf(cp),F=s.firms&&s.firms[B.c+':'+i];if(F)firmNote(s,r,F,{w:o.w||2,k:'bot81',t:o.t,txt:o.txt});else (r.riv=r.riv||[]).push({n:B.n,bn:B.n,c:B.c,i,t:o.t,txt:o.txt,w:o.w||2,k:'bot81'});}catch(e){errQuiet(e);}}});}catch(e){errQuiet(e);}return r0;};}
+
+/* ================= 0.81 · экономика, ТЗ 81.47 (часть 2а): ДЕНЬГИ СОПЕРНИКОВ — ПО ТЕМ ЖЕ ПРАВИЛАМ, ЧТО У ИГРОКА =================
+   Слово автора (14 декабря): «Пусть им будут доступны все возможности, что и мне, как в „Цивилизации“ (кредит, облигации, акции, партнёры)».
+   Было (17c-firms.js): фирма копит половину прибыли; минус в кассе — долг без процентов; денег на программу нет — программа не начинается.
+   Теперь, с 1908 года (с массового рынка, как часть 1):
+     • долг банку — под процент эпохи (LOAN_RATE + 1 п.: фирма — не лучший заёмщик, чем игрок с обычной репутацией), каждый месяц;
+     • облигации — после двух прибыльных лет подряд (правило игрока, 81.14): 15 % годовой выручки на 10 лет, купон — 0,85 ставки банка;
+       долг облигациями — не больше 40 % годовой выручки; новый выпуск — не чаще раза в 5 лет;
+     • акции — после трёх прибыльных лет подряд (правило NYSE, 81.14): 12 % годовой выручки, не чаще раза в 10 лет; платить не нужно,
+       доля прибыли акционерам уже уходит из кассы («половина прибыли — хозяевам и в налоги»);
+     • деньги ищет фирма, которой они нужны: прибыльная, с пустой кассой (меньше десятой части выручки), и при этом на неё давит игрок
+       или её продажи ниже обычных — ей нужна программа (модель, поток, реклама), а не запас;
+     • плановая экономика — без облигаций и акций (СССР до 1991 года, КНР: облигации с 1984, акции с 1991 — как у игрока, 81.23).
+   Видно игроку: строка в журнале соперников и газете («Ford выпускает облигации на $40 млн»), в карточке марки — долг, облигации, акции. */
+const FFIN81={y0:1908,bond:0.15,bondMax:0.4,bondGap:60,bondYrs:10,share:0.12,shareGap:120,lack:0.1};
+function ffRate81(s){return clamp(tabAt(LOAN_RATE,yf(s))+0.01,0.03,0.2);}
+function ffMarket81(c,y,k){if(c==='ru')return y>=1992;if(c==='cn')return k==='bond'?y>=1984:y>=1991;return true;}
+function ffBondDebt81(F){return (F.bd81||[]).reduce((a,b)=>a+b.amt,0);}
+function ffMonth81(s,r){const t=mi(s),y=yf(s);if(y<FFIN81.y0||!s.firms)return;const rate=ffRate81(s);
+  for(const k in s.firms){const F=s.firms[k];if(!F||F.st==='dead'||!(F.h12>0))continue;
+    // прибыльные годы подряд — в январе
+    if(s.m===0&&F.py81t!==t){F.py81t=t;F.py81=F.p12>0?(F.py81||0)+1:0;}
+    // проценты банку и купоны
+    let pay=0;if(F.cash<0&&!isWar(s.y,s.m,F.c))pay+=-F.cash*rate/12;   // в войну долги стоят (мораторий)
+    if(F.bd81&&F.bd81.length){for(const b of F.bd81)pay+=b.amt*b.r/12;const due=F.bd81.filter(b=>b.until<=t);for(const b of due)F.cash-=b.amt;F.bd81=F.bd81.filter(b=>b.until>t);}
+    if(pay>0){F.cash-=pay;F.int81=pay;}else F.int81=0;
+    // где взять деньги на программу
+    if(F.st!=='ok'||F.mo||F.kf||F.prog||!(F.p12>0)||t-(F.fin81t??-999)<12)continue;   // ищет деньги не чаще раза в годconst R=F.h12;if(!(F.cash<FFIN81.lack*R))continue;
+    if(isWar(s.y,s.m,F.c))continue;
+    let need=false;try{const cp=firmCp(F);need=(cp&&typeof press81==='function'&&press81(s,F,cp)>0)||(F.ld!=null&&F.ld<0.9);}catch(e){errQuiet(e);}
+    if(!need)continue;
+    const N=firmName(s,F);
+    if((F.py81||0)>=3&&t-(F.sh81t??-999)>=FFIN81.shareGap&&ffMarket81(F.c,y,'share')){const amt=Math.round(R*FFIN81.share);F.cash+=amt;F.sh81t=t;F.fin81t=t;F.eq81=(F.eq81||0)+amt;
+      firmNote(s,r,F,{w:2,k:'fin81',t:`${N} выпускает акции на ${money(amt)}`,txt:`${N} продаёт акции на бирже — ${money(amt)} на новые программы: третий прибыльный год подряд, а касса пуста.`});continue;}
+    if((F.py81||0)>=2&&t-(F.bd81t??-999)>=FFIN81.bondGap&&ffMarket81(F.c,y,'bond')){const room=FFIN81.bondMax*R-ffBondDebt81(F),amt=Math.round(Math.min(room,R*FFIN81.bond));if(!(amt>0.02*R))continue;
+      const br=Math.round(rate*0.85*1000)/1000;(F.bd81=F.bd81||[]).push({amt,r:br,t,until:t+FFIN81.bondYrs*12});F.bd81t=t;F.fin81t=t;F.cash+=amt;
+      firmNote(s,r,F,{w:2,k:'fin81',t:`${N} выпускает облигации на ${money(amt)}`,txt:`${N} заняла ${money(amt)} облигациями на 10 лет под ${pct(br,1)} годовых — деньги на ответ соперникам.`});}}}
+{const f0=firmsMonth;firmsMonth=function(s,r){const r0=f0.apply(this,arguments);try{if(firmsOn(s))ffMonth81(s,r);}catch(e){errQuiet(e);}return r0;};}
+if(typeof RIV_ICON!=='undefined')RIV_ICON.fin81='🏦';
+// карточка марки: долг, облигации, акции
+{const f0=firmCardExtra;firmCardExtra=function(s,F,I,L,mo){f0.apply(this,arguments);try{const P=[],bd=ffBondDebt81(F);
+    if(F.cash<0&&F.int81>0)P.push(`проценты банку — ${money(Math.round(F.int81))} в месяц`);
+    if(bd>0)P.push(`облигации — ${money(bd)}`);if(F.eq81>0)P.push(`выпустила акций на ${money(F.eq81)}`);
+    if(P.length)L.push(`Финансы: ${P.join(' · ')}`);}catch(e){errQuiet(e);}};}
+
+/* ================= 0.81 · экономика, ТЗ 81.47 п. 3: НЕ ОДНО ЛЕКАЛО — СВОЙ ХАРАКТЕР У ФИРМЫ =================
+   Слово автора (14 декабря): «Пусть действуют рационально, не хочу единое лекало».
+   Характер марки — по её истории (оценка игры по известным биографиям марок, на проверку автору): склонность к риску (осторожная,
+   обычная, рискованная) и ставка (цена, качество и техника, гонки, мода и реклама, вывоз). Что меняет — только ход по правилам игры и только когда игрок давит на марку (пока не давит — марка идёт по истории):
+     • рискованная берёт в долг глубже (до 45 % годовой выручки вместо 30 %), отвечает на меньшее давление (от 7 % класса, а не от 10 %)
+       и строит модель-ответ на десятую часть быстрее; осторожная — наоборот (долг до 15 %, давление от 13 %, модель на десятую дольше);
+     • ставка на цену — цена на 2 % ниже выгодной; на качество — модель-ответ лучше (+0,04 к оценке машины);
+       на гонки и на рекламу — кампания сильнее на 15 % и 10 %;
+     • с деньгами фирма наступает, в долгах экономит — это уже правило 17c (программы по кассе) и части 2а (облигации, акции).
+   Остальные марки — «обычная, без ставки». В карточке марки — строка «Характер». */
+const CHAR81=[
+  // США
+  [/^Ford$/,1,'price'],[/Chevrolet/,0,'style'],[/^Buick/,0,'quality'],[/Cadillac/,-1,'quality'],[/Oldsmobile/,1,'quality'],[/Pontiac/,0,'style'],
+  [/Chrysler/,1,'quality'],[/^Dodge/,0,'quality'],[/Plymouth/,0,'price'],[/Packard/,-1,'quality'],[/Studebaker/,0,'price'],[/^Nash|AMC|American Motors/,0,'price'],
+  [/Hudson/,1,'race'],[/Willys/,0,'price'],[/Kaiser/,1,'price'],[/Tucker/,1,'quality'],[/Duesenberg/,1,'race'],[/Stutz/,1,'race'],[/Mercer/,1,'race'],[/Pierce/,-1,'quality'],
+  // Германия
+  [/Benz|Daimler$|Mercedes/,0,'quality'],[/^Opel/,0,'price'],[/Horch/,-1,'quality'],[/Auto Union|DKW/,1,'race'],[/^Volkswagen$/,0,'export'],[/^BMW/,0,'race'],[/Porsche/,1,'race'],
+  [/^Adler/,0,'quality'],[/Borgward/,1,'quality'],[/Hanomag/,0,'price'],
+  // Франция
+  [/Panhard/,-1,'quality'],[/^Peugeot/,-1,'price'],[/^Renault$/,0,'price'],[/Citroën/,1,'quality'],[/De Dion/,1,'race'],[/Bugatti/,1,'race'],[/Delage/,1,'race'],[/^Simca/,0,'price'],[/Talbot/,1,'race'],[/^Mors/,1,'race'],
+  // Британия
+  [/^Austin/,0,'price'],[/^Morris/,0,'price'],[/Rolls/,-1,'quality'],[/^Rover/,-1,'quality'],[/Jaguar/,1,'race'],[/Aston/,1,'race'],[/Humber/,-1,'quality'],[/^Standard$/,0,'price'],
+  [/Triumph/,0,'race'],[/Vauxhall/,0,'style'],[/Sunbeam/,1,'race'],[/Bentley/,1,'race'],[/^MG$/,0,'race'],[/Lotus/,1,'race'],
+  // Италия
+  [/^FIAT|^Fiat/,0,'export'],[/Lancia/,1,'quality'],[/Alfa Romeo/,1,'race'],[/Ferrari/,1,'race'],[/Maserati/,1,'race'],[/Isotta/,-1,'quality'],[/^Itala/,1,'race'],
+  // Япония, Швеция
+  [/^Toyota/,-1,'quality'],[/^Nissan/,-1,'export'],[/^Honda/,1,'race'],[/Mazda/,1,'quality'],[/^Mitsubishi/,-1,'price'],[/Subaru/,0,'quality'],[/^Isuzu/,-1,'price'],[/^Suzuki/,0,'price'],[/^Prince/,1,'race'],
+  [/^Volvo/,-1,'quality'],[/^Saab/,1,'quality']];
+const CHAR81_F={price:'ставка на цену',quality:'ставка на качество и технику',race:'ставка на гонки',style:'ставка на моду и рекламу',export:'ставка на вывоз'};
+const CHAR81_C=new Map();
+function firmChar81(F){if(!F)return null;const n=F.n||'';if(CHAR81_C.has(n))return CHAR81_C.get(n);let v=null;for(const [re,r,f] of CHAR81)if(re.test(n)){v={r,f};break;}CHAR81_C.set(n,v);return v;}
+// характер виден в ходе, когда игрок давит на марку (п. 4 ТЗ: «пока игрок не вмешался, фирма идёт по своей истории»)
+function charOn81(s,F,cp){try{return !!(s&&F&&cp&&!F.mo&&!F.kf&&firmChar81(F)&&press81(s,F,cp)>0);}catch(e){errQuiet(e);return false;}}
+// рискованная — глубже в долг, осторожная — мельче: порог кассы программы сдвинут на 15 % годовой выручки
+{const f0=firmPlan;firmPlan=function(s,r,F,cp){const C=charOn81(s,F,cp)?firmChar81(F):null,x=C&&C.r?0.15*C.r*(F.h12||0):0;let P0=F.prog;
+    const sh0=PRESS81.sh;if(C&&C.r){PRESS81.sh=0.1-0.03*C.r;}if(x)F.cash+=x;let r0;
+    try{r0=f0.apply(this,arguments);}finally{if(x)F.cash-=x;PRESS81.sh=sh0;}
+    try{const P=F.prog;if(C&&P&&P!==P0&&!P.c81){P.c81=1;const t=mi(s);
+      if(P.k==='model'){if(C.r&&P.at>t)P.at=t+Math.max(1,Math.round((P.at-t)*(1-0.1*C.r)));if(C.f==='quality'&&P.q!=null)P.q=Math.min(1.2,P.q+0.04);}
+      if(P.k==='ad'&&P.u!=null){if(C.f==='race')P.u*=1.15;else if(C.f==='style')P.u*=1.1;}}}catch(e){errQuiet(e);}
+    return r0;};firmPlan.orig=f0.orig||f0;}
+// давление — тот же порог у отдельных вызовов (ход каждый месяц в 17e)
+{const f0=press81;press81=function(s,F){const C=firmChar81(F),sh0=PRESS81.sh;if(C&&C.r)PRESS81.sh=0.1-0.03*C.r;try{return f0.apply(this,arguments);}finally{PRESS81.sh=sh0;}};}
+// цена: ставка на цену — на 2 % ниже выгодной
+{const f0=firmPriceOpt;firmPriceOpt=function(F){const v=f0.apply(this,arguments);try{const C=typeof G!=='undefined'&&charOn81(G,F,firmCp(F))?firmChar81(F):null;if(C&&C.f==='price')return v*0.98;}catch(e){errQuiet(e);}return v;};}
+{const f0=firmCardExtra;firmCardExtra=function(s,F,I,L,mo){f0.apply(this,arguments);try{const C=firmChar81(F);if(C)L.push(`Характер: ${C.r>0?'рискует':C.r<0?'осторожна':'без крайностей'}, ${CHAR81_F[C.f]||'без ставки'} <span class="muted">(по истории марки)</span>`);}catch(e){errQuiet(e);}};}
 
 /* ================= ВЫСТАВКИ: стенд за деньги — репутация, заказы, дилеры, медали ================= */
 // Настоящие выставки эпохи: даты, места и цифры — по истории Парижского салона, IAA, SMMT, Нью-Йоркской выставки и спискам
@@ -42089,6 +42342,21 @@ const SUV_REF81={uk:[{y:1970,n:'Range Rover',hp:135,mk:'Land Rover',t:1988},{y:1
   us:[{y:1984,n:'Jeep Cherokee XJ',hp:105,mk:'Jeep',t:1990},{y:1991,n:'Ford Explorer',hp:155,mk:'Ford',t:2000,alt:{n:'Chevrolet Blazer',hp:195,mk:'Chevrolet'}}]};
 for(const c in SUV_REF81){REF80[c]=REF80[c]||{};if(!REF80[c].suv)REF80[c].suv=SUV_REF81[c];}
 if(typeof TRIM_OF!=='undefined'&&TRIM_OF.suv===undefined)TRIM_OF.suv=TRIM_OF.middle;if(typeof HM_KIND80!=='undefined'&&HM_KIND80.suv===undefined)HM_KIND80.suv='suv';
+// 81.48: подклассы «Внедорожника» и «Суперкар» — эталоны (мир и страны; мотор — ближайший по мощности)
+RIVAL_CAR.suvp=[[1970,'Вездеход народный',RIVAL_CAR.suv[0][2]],[1994,'Toyota RAV4',RIVAL_CAR.suv[RIVAL_CAR.suv.length-1][2]]];
+RIVAL_CAR.suvl=[[1970,'Range Rover',RIVAL_CAR.suv[0][2]]];
+RIVAL_CAR.exo=RIVAL_CAR.sport.filter(r=>r[0]>=1946).map(r=>[r[0],r[1],r[2]]);if(!RIVAL_CAR.exo.length)RIVAL_CAR.exo=[RIVAL_CAR.sport[RIVAL_CAR.sport.length-1]];
+const TIER81_REF={ru:{suvp:[{y:1977,n:'ВАЗ-2121 «Нива»',hp:75,mk:'ВАЗ',t:2000}]},jp:{suvp:[{y:1970,n:'Suzuki Jimny',hp:25,mk:'Suzuki',t:1993},{y:1994,n:'Toyota RAV4',hp:135,mk:'Toyota',t:2000}],suvl:[{y:1990,n:'Toyota Land Cruiser 80',hp:155,mk:'Toyota',t:2000}]},
+  us:{suvp:[{y:1985,n:'Suzuki Samurai',hp:63,mk:'Suzuki',t:1986},{y:1987,n:'Jeep Wrangler',hp:112,mk:'Jeep',t:2000}],suvl:[{y:1987,n:'Range Rover',hp:150,mk:'Land Rover',t:1997},{y:1998,n:'Lincoln Navigator',hp:230,mk:'Lincoln',t:2000}]},
+  uk:{suvp:[{y:1977,n:'Lada Niva',hp:75,mk:'ВАЗ',t:2000}],suvl:[{y:1970,n:'Range Rover',hp:135,mk:'Land Rover',t:2000}]},de:{suvl:[{y:1979,n:'Mercedes-Benz G',hp:150,mk:'Mercedes-Benz',t:2000}]},
+  it:{exo:[{y:1950,n:'Ferrari 166',hp:140,mk:'Ferrari',t:1963},{y:1964,n:'Ferrari 275 GTB',hp:280,mk:'Ferrari',t:1983},{y:1984,n:'Ferrari Testarossa',hp:390,mk:'Ferrari',t:2000}]},
+  uk2:{}};
+TIER81_REF.uk.exo=[{y:1958,n:'Aston Martin DB4',hp:240,mk:'Aston Martin',t:1960},{y:1961,n:'Jaguar E-Type',hp:265,mk:'Jaguar',t:1975},{y:1976,n:'Aston Martin V8',hp:310,mk:'Aston Martin',t:2000}];
+TIER81_REF.de=Object.assign(TIER81_REF.de,{exo:[{y:1955,n:'Mercedes-Benz 300 SL',hp:215,mk:'Mercedes-Benz',t:1963},{y:1964,n:'Porsche 911',hp:130,mk:'Porsche',t:1974},{y:1975,n:'Porsche 911 Turbo',hp:260,mk:'Porsche',t:2000}]});
+delete TIER81_REF.uk2;
+for(const c in TIER81_REF){REF80[c]=REF80[c]||{};for(const k in TIER81_REF[c])if(!REF80[c][k])REF80[c][k]=TIER81_REF[c][k].map(r=>({...r,src81:1}));}
+if(typeof TRIM_OF!=='undefined'){if(TRIM_OF.suvp===undefined)TRIM_OF.suvp=TRIM_OF.people;if(TRIM_OF.suvl===undefined)TRIM_OF.suvl=TRIM_OF.lux;if(TRIM_OF.exo===undefined)TRIM_OF.exo=TRIM_OF.sport;}
+if(typeof HM_KIND80!=='undefined'){HM_KIND80.suvp=HM_KIND80.suvp||'suvp';HM_KIND80.suvl=HM_KIND80.suvl||'suvl';HM_KIND80.exo=HM_KIND80.exo||'exo';}
 
 /* 0.81 · экономика, 81.3 п. 6 — доля внедорожников в выпуске марок-соперников по годам (research/0.81/econ/suv-brands81.tsv; помощник,
    Википедия, 10-K Ford, таблицы AROnline). Класс «Внедорожник» делили ваша марка и «прочие продавцы»; теперь в нём — Ford (Bronco, Explorer),
@@ -42167,6 +42435,54 @@ function succ81HTML(s){const S=succ81Of(s);if(!S)return '';const P=PIONEERS[s.pi
 if(typeof heroLeave80==='function'){const f0=heroLeave80;heroLeave80=function(s){const had=!!(s&&s.succ80);const r=f0.apply(this,arguments);try{if(!had&&s&&s.succ80){const R=succ81Role(s.succ80).map(x=>x[2]);
   addLog(`👤 Профиль марки: личные черты основателя за ${succ81Fam(s.succ80)?'десять':'пять'} лет сойдут к обычным; завод, цеха и классы остаются${R.length?'; у преемника — '+R.join('; '):''}.`,'hist');}}catch(e){errQuiet(e);}return r;};}
 if(typeof heroPassHTML80==='function'){const f0=heroPassHTML80;heroPassHTML80=function(s){let h=f0.apply(this,arguments);try{const x=succ81HTML(s);if(x&&h){const i=h.lastIndexOf('</div>');h=i>=0?h.slice(0,i)+x+h.slice(i):h+x;}}catch(e){errQuiet(e);}return h;};}
+
+/* 0.81 · экономика, П-2 8.19/М12 — числовой профиль героя по годам (решение автора 14 декабря: «По периодам»).
+   Множители героя (PIONEERS[h].b) действовали всю партию одинаково, хотя в «Пути к успеху» (HERO_PASS80) у сильных и слабых сторон
+   есть годы («массовое производство 1913–1927», «люкс и средний класс 1908–1939»). Теперь у каждой черты — свой период:
+     · черта ищет строку «Пути» по смыслу: мощности и цеха — строки о массовом выпуске, заводе, конвейере; класс — строки о своём классе;
+       КБ, разработка и качество — о конструкции, моторах, технологиях; реклама — о сбыте и марке; капитал и кредит — о деньгах и группе;
+       детали — о поставщиках и интеграции; гонки — о гонках и рекордах; сильная черта — в «сильных», слабая — в «слабых»;
+     · не нашлась — период героя целиком: от старта до ухода от дел (leaves), а без ухода — без конца;
+     · в периоде черта в полной силе, вне его — сходит на 5 % в год, но не ниже половины (до периода — так же: сила копится).
+   Профиль преемника (Р7, 44f-succ81.js) действует поверх. Таблица черт и периодов для сверки — research/0.81/econ/prof-periods81.tsv. */
+const PROF81_RE={
+  plant:/массов|поточн|конвейер|завод|производ|выпуск|сборк|рабоч|интеграц|мощност|цех|масштаб|станк/i,
+  people:/народн|дешёв|дешев|малолит|цена|недорог|массов/i, lux:/люкс|роскош|дорог|престиж|представит/i, truck:/грузов|автобус|фургон|тягач|трактор/i,
+  sport:/спорт|гонк|скорост/i, middle:/средн/i, mini:/малолит|мини/i,
+  race:/гонк|рекорд|спорт|ралли|Гран-при/i, rd:/конструк|мотор|технол|инженер|качеств|КБ|разработ|изобрет|новин|патент|двигател/i,
+  ad:/реклам|сбыт|дилер|марк|продаж|имя/i, money:/капитал|деньг|банк|финанс|пайщик|покуп|групп|связ|акци|кредит/i, mat:/детал|поставщ|интеграц|стал|материал/i};
+const PROF81_KEY={lineCap:'plant',lineCost:'plant',workerEff:'plant',convEarly:'plant',outsrc:'plant',race:'race',raceRep:'race',drvFee:'race',
+  rd:'rd',devTime:'rd',devCost:'rd',quality:'rd',chassisTol:'rd',adEff:'ad',cash:'money',loan:'money',org:'money',deal:'money',matCost:'mat',rep:'ad'};
+const PROF81_LOW=new Set(['lineCost','devTime','devCost','matCost','org','deal']);   // у этих меньше — лучше
+const PROF81_SKIP=new Set(['convEarly']);   // «технологии завода на год раньше» — флаг, а не величина
+function prof81Span(t){const m=String(t||'').match(/(\d{4})(?:\s*[–-]\s*(\d{4})?)?/);if(!m)return null;const a=+m[1],open=/[–-]\s*$/.test(String(t).trim())||/[–-]\s*(\)|$)/.test(String(t));return [a,m[2]?+m[2]:open?9999:a];}
+function prof81Life(h){const S=HERO_START[h],H=HERO_PASS80[h],y0=S&&S.y||1895,y1=H&&H.leaves&&+H.leaves[0]>1894?+H.leaves[0]:9999;return [Math.min(y0,y1),y1];}
+// период черты героя: [с, по, строка «Пути» или «весь путь героя»]
+function prof81Period(h,key,v,sub){const H=HERO_PASS80[h];if(!H)return null;const cat=sub||PROF81_KEY[key];const re=cat&&PROF81_RE[cat];
+  const good=sub?v>1:(PROF81_LOW.has(key)?v<1:key==='race'||key==='raceRep'?v>0:v>1);
+  const alts=re?re.source.split('|'):[];   // сначала — строка с более точным словом (порядок слов в образце)
+  const look=L=>{let best=null,bi=1e9;for(const x of (L||[])){const w=x[0]||'';for(let i=0;i<alts.length&&i<bi;i++)if(new RegExp(alts[i],'i').test(w)){const sp=prof81Span(x[1]);if(sp){best=[sp[0],sp[1],w];bi=i;}break;}}
+    if(best&&best[0]===best[1]){const L2=prof81Life(h);best[1]=Math.max(best[1],L2[1]);}   // одна дата — начало черты, а не весь её срок
+    return best;};
+  let r=re?(good?look(H.str)||look(H.weak):look(H.weak)||look(H.str)):null;if(r)return r;const L=prof81Life(h);return [L[0],L[1],'весь путь героя'];}
+const PROF81_C={};
+function prof81Table(h){if(PROF81_C[h])return PROF81_C[h];const P=PIONEERS[h],b=P&&P.b,T={};if(!b||!HERO_PASS80[h])return PROF81_C[h]=T;
+  for(const k in b){if(k==='seg'){T.seg={};for(const g in b.seg)T.seg[g]=prof81Period(h,'seg',b.seg[g],PROF81_RE[g]?g:'people');}
+    else if(!PROF81_SKIP.has(k)&&typeof b[k]==='number'&&PROF81_KEY[k])T[k]=prof81Period(h,k,b[k]);}return PROF81_C[h]=T;}
+function prof81K(p,t){if(!p)return 1;const d=t<p[0]?p[0]-t:t>p[1]+1?t-p[1]-1:0;return Math.max(0.5,1-0.05*d);}
+let PROF81_PC=null,PROF81_ON=true;   // PROF81_ON=false — черты героя без годов (проверки движка заезда)
+{const f0=PB;PB=function(){const b=f0.apply(this,arguments);try{const s=G;if(!PROF81_ON||!s||!b||s.brandRef||!HERO_PASS80[s.pioneer]||s.mode==='racer')return b;const t=yf(s),ck=mi(s);
+    if(PROF81_PC&&PROF81_PC.b===b&&PROF81_PC.s===s&&PROF81_PC.t===ck)return PROF81_PC.o;const T=prof81Table(s.pioneer),o={...b};let ch=false;
+    for(const k in T){if(k==='seg'){const sg={...(b.seg||{})};for(const g in T.seg){const kk=prof81K(T.seg[g],t);if(kk<1&&sg[g]!=null){sg[g]=1+(sg[g]-1)*kk;ch=true;}}o.seg=sg;continue;}
+      const kk=prof81K(T[k],t);if(kk<1&&o[k]!=null){o[k]=(k==='race'||k==='raceRep')?o[k]*kk:1+(o[k]-1)*kk;ch=true;}}
+    const r=ch?o:b;PROF81_PC={b,s,t:ck,o:r};return r;}catch(e){errQuiet(e);return b;}};}
+// строка для карточки героя: что сейчас в силе, что сходит
+function prof81HTML(s){try{if(!s||!HERO_PASS80[s.pioneer])return '';const T=prof81Table(s.pioneer),t=yf(s),L=[];const P=PIONEERS[s.pioneer];
+    const nm=(k,g)=>g?({people:'народный класс',middle:'средний класс',lux:'люкс',sport:'спортивные',truck:'грузовики',mini:'малолитражки'}[g]||g):({lineCap:'мощности',lineCost:'цеха',workerEff:'выработка',race:'гонки',raceRep:'слава гонок',drvFee:'пилоты',rd:'КБ',devTime:'сроки разработки',devCost:'цена разработки',quality:'качество',chassisTol:'рамы',adEff:'реклама',cash:'капитал',loan:'кредит',org:'контора',deal:'покупка марок',matCost:'детали',outsrc:'поставщики'}[k]||k);
+    const row=(k,p,g)=>{const kk=prof81K(p,t);L.push(`${nm(k,g)} — ${p[2]==='весь путь героя'?'весь путь героя':'«'+p[2]+'»'} (${p[0]}${p[1]>=9999?'–':p[1]!==p[0]?'–'+p[1]:''}): ${kk>=1?'в силе':'сходит, '+Math.round(kk*100)+' %'}`);};
+    for(const k in T){if(k==='seg'){for(const g in T.seg)row('seg',T.seg[g],g);}else row(k,T[k]);}
+    return L.length?`<p class="small" style="margin-top:4px"><b>Черты героя по годам:</b> ${L.map(esc).join('; ')}. <span class="muted">Вне своего периода черта сходит на 5 % в год, не ниже половины.</span></p>`:'';}catch(e){errQuiet(e);return '';}}
+if(typeof heroPassHTML80==='function'){const f0=heroPassHTML80;heroPassHTML80=function(s){let h=f0.apply(this,arguments);try{const x=prof81HTML(s);if(x&&h){const i=h.lastIndexOf('</div>');h=i>=0?h.slice(0,i)+x+h.slice(i):h+x;}}catch(e){errQuiet(e);}return h;};}
 
 /* 0.80, блок 7 (ТЗ 1.3.1): паспорт гонки на карточке заявки; старт и час заезда — по паспорту этого года.
    Движок знает старты grid / interval / pairs / rolling / lemans / solo: сбор из нескольких городов на игровом участке —
@@ -62825,7 +63141,7 @@ document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlK
    строка «Эта карточка не открылась. Ошибка записана в журнал» с кнопкой «Скопировать ошибку», а остальной раздел работает.
    Список — все такие функции исходников (проверка v80.js сверяет его с кодом: новая карточка без обёртки — красный прогон).
    Файл стоит в конце сборки: обёртывается то, что получилось после всех доработок этих функций другими модулями. */
-const GUARD80=['achPaperHTML','advHTML','adviceHTML','advisorCard','airAdviceCard','airCarShopHTML','airFrontHTML','airMarketCard','airMarketHTML','airModelHTML','airModelsCard','airMotoShopHTML','airPlantCard','airShopHTML','airSkyCard','airSkyHTML','airTechHTML','auNowHTML','awardByHTML','awardCard','bbHTML','boardCard','brandHTML','brief80HTML','capUseHTML','carGalHTML','carShopCard','cashNoteHTML','cashSumHTML','chalCard','chanceHTML','cmpRowHTML','codeSheetHTML','compareHTML','contestHTML','costHTML','dNoteHTML','dealsCard','devPayRowHTML','diagHTML','digestCard','domScreenHTML','draftKeepHTML','drvBioHTML','duelHTML','duelMatchHTML','duelTrialHTML','dvCardHTML','econNetHTML','eqDesignHTML','fCard','farmCardHTML','finCreditHTML','firmCardHTML','firmClassHTML','flavorHTML','foldCard','formulaCardHTML','frHelpHTML','goalHTML','hiddenHTML','hn81CardHTML','holdingsHTML','horseHTML','humanLegacyHTML','innovSheetHTML','invHTML','jumpSheetHTML','kitHTML','leg81PairHTML','leg81PassHTML','legBarHTML','legCardHTML','legEndHTML','legPassHTML','legendCardHTML','lineEmptyCard','lineSwitchHTML','lossHomeHTML','lossLineHTML','marketSizesHTML','matchSetupHTML','mbrandHTML','mdealsHTML','milCardHTML','mk9BarHTML','monthSumCard','motoEquipHTML','motoSupCard','mrecCard','mshopCard','mus80CreditsHTML','mus80InfoHTML','mus80LibHTML','mus80NowHTML','mvtpCard','netQuickHTML','nowCard','ordersCard','originPickHTML','ownCardHTML','ownItemHTML','ownMineHTML','ownPreviewHTML','ownXpHTML','paperHTML','paperReelHTML','patCardHTML','patDesignHTML','paybackHTML','photoHTML','placeCard','planCard','planCardHTML','planNoteHTML','plantHTML','plantRedundantHTML','portraitHTML','priceQuickHTML','raceSetupMapHTML','raceTeamHTML','rdCardHTML','rdNoFrameHTML','rdRefHTML','reachHTML','recCardHTML','recHowHTML','recRowHTML','reelCapHTML','reelShotHTML','reelsCard','ringRowsHTML','riskHTML','riv81RopeHTML','sagaCard','sagaNowHTML','scenTaskHTML','scnSetupHTML','ser81Card','shNoteHTML','sharesCard','showPass80HTML','showPolCard','showsCard','subBarHTML','succ81HTML','swapPlanHTML','teamCard','titlesCard','trial81BtnHTML','trialCardHTML','trophyCabinetCard','trophyHTML','w2CapHTML','w2PeaceHTML','whCard','wikiBoxHTML','worldCard','xTipHTML','xTruckHTML','xpLineHTML','xpRowsHTML'];
+const GUARD80=['achPaperHTML','advHTML','adviceHTML','advisorCard','airAdviceCard','airCarShopHTML','airFrontHTML','airMarketCard','airMarketHTML','airModelHTML','airModelsCard','airMotoShopHTML','airPlantCard','airShopHTML','airSkyCard','airSkyHTML','airTechHTML','auNowHTML','awardByHTML','awardCard','bbHTML','boardCard','brandHTML','brief80HTML','capUseHTML','carGalHTML','carShopCard','cashNoteHTML','cashSumHTML','chalCard','chanceHTML','cmpRowHTML','codeSheetHTML','compareHTML','contestHTML','costHTML','dNoteHTML','dealsCard','devPayRowHTML','diagHTML','digestCard','domScreenHTML','draftKeepHTML','drvBioHTML','duelHTML','duelMatchHTML','duelTrialHTML','dvCardHTML','econNetHTML','eqDesignHTML','fCard','farmCardHTML','finCreditHTML','firmCardHTML','firmClassHTML','flavorHTML','foldCard','formulaCardHTML','frHelpHTML','goalHTML','hiddenHTML','hn81CardHTML','holdingsHTML','horseHTML','humanLegacyHTML','innovSheetHTML','invHTML','jumpSheetHTML','kitHTML','leg81PairHTML','leg81PassHTML','legBarHTML','legCardHTML','legEndHTML','legPassHTML','legendCardHTML','lineEmptyCard','lineSwitchHTML','lossHomeHTML','lossLineHTML','marketSizesHTML','matchSetupHTML','mbrandHTML','mdealsHTML','milCardHTML','mk9BarHTML','monthSumCard','motoEquipHTML','motoSupCard','mrecCard','mshopCard','mus80CreditsHTML','mus80InfoHTML','mus80LibHTML','mus80NowHTML','mvtpCard','netQuickHTML','nowCard','ordersCard','originPickHTML','ownCardHTML','ownItemHTML','ownMineHTML','ownPreviewHTML','ownXpHTML','paperHTML','paperReelHTML','patCardHTML','patDesignHTML','paybackHTML','photoHTML','placeCard','planCard','planCardHTML','planNoteHTML','plantHTML','plantRedundantHTML','portraitHTML','priceQuickHTML','prof81HTML','raceSetupMapHTML','raceTeamHTML','rdCardHTML','rdNoFrameHTML','rdRefHTML','reachHTML','recCardHTML','recHowHTML','recRowHTML','reelCapHTML','reelShotHTML','reelsCard','ringRowsHTML','riskHTML','riv81RopeHTML','sagaCard','sagaNowHTML','scenTaskHTML','scnSetupHTML','ser81Card','shNoteHTML','sharesCard','showPass80HTML','showPolCard','showsCard','subBarHTML','succ81HTML','swapPlanHTML','teamCard','titlesCard','trial81BtnHTML','trialCardHTML','trophyCabinetCard','trophyHTML','w2CapHTML','w2PeaceHTML','whCard','wikiBoxHTML','worldCard','xTipHTML','xTruckHTML','xpLineHTML','xpRowsHTML'];
 GUARD80.forEach(n=>{try{const f=eval(n);if(typeof f==='function'&&!f.__g)eval(n+'=errGuard(f,"'+n+'")');}catch(_){}});
 
 /* ================= 0.60, этап 6: НОВЫЕ СТРАНЫ — поздние таблицы и оформление =================
