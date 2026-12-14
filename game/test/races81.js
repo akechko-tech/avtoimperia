@@ -38,13 +38,19 @@ setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};openRaceRe
 // П-2, 4.17: мировой рекорд мотоцикла после 1929 года — по таблице FIM
 ok(Math.round(mrecWR(1962))===361&&Math.round(mrecWR(1979))===513&&Math.round(mrecWR(1999))===518&&Math.round(mrecWR(1928))===201,'рекорд мотоцикла: 1928 — 201, 1962 — 361, 1979 — 513, 1999 — 518 (сделано в 0.80, 43m3-records80.js) км/ч');
 // «Бруклендс» 1.3.1-Б: 18 митингов BARC с датами, главный заезд, гандикап
-{const L=RACES.filter(r=>r.id==='brooklands');ok(L.length===18&&L.every(r=>r.bk81&&/BARC/.test(r.name)&&r.km<200&&PASS80[r.key]&&PASS80[r.key].d&&PASS80[r.key].w),'«Бруклендс»: '+L.length+' сезонов в календаре  — митинг BARC, дата и победитель в паспорте, заезд короче 200 км');
+{const L=RACES.filter(r=>r.id==='brooklands'&&!r.heat81);ok(L.length===18&&L.every(r=>r.bk81&&/BARC/.test(r.name)&&r.km<200&&PASS80[r.key]&&PASS80[r.key].d&&PASS80[r.key].w),'«Бруклендс»: '+L.length+' сезонов в календаре  — митинг BARC, дата и победитель в паспорте, заезд короче 200 км');
   const r07=L.find(r=>r.y===1907),r29=L.find(r=>r.y===1922);ok(r07.m===6&&PASS80[r07.key].d==='1907-07-06'&&!r07.hcp81&&r29.hcp81,'1907 — 6 июля, без форы (заезд по классам); 1922 — Lightning Short Handicap, гандикап');}
 // 81.38: гонки Китая — Гран-при Макао 1954–1999, ралли Гонконг — Пекин; пилоты Гонконга и КНР у завода КНР
 {const M=RACES.filter(r=>r.id==='macau81');ok(M.length===46&&M.find(r=>r.y===1983).win.includes('Senna'),'Гран-при Макао: '+M.length+' лет, 1983 — '+M.find(r=>r.y===1983).win);
   const H=RACES.filter(r=>r.id==='hkbj81').map(r=>r.y);ok(H.join()==='1985,1986,1987,1993,1994,1995,1996','ралли Гонконг — Пекин: '+H.join(', '));
   newGame('rao','cn','T','normal');const s=G;s.y=1965;s.m=9;s.models.forEach(m=>m.status='prod');const m65=M.find(r=>r.y===1965);
   ok(raceShown80(m65,s),'Макао 1965 приходит заводу КНР');s.y=1990;const m90=M.find(r=>r.y===1990);ok(!raceCarsFor(s,m90).length&&/Формулы-3/.test(raceStatus(m90,s)[0]),'Макао 1990 — только «Формула-3»: '+raceStatus(m90,s)[0]);
+  // решение автора 14.12: своя машина «Формулы-3» / Formula Pacific — проект КБ, с ней Макао открыт
+  s.rdept=2;s.cash+=1e9;{const PV=formPreview(s,'m_f383');ok(PV&&!PV.why&&/Формулы-3/.test(formulaCardHTML(s)||''),'Макао 1990: проект «Машина „Формулы-3“» в «Формульной машине»'+(PV&&PV.why?' — '+PV.why:''));}
+  s.formula=s.formula||{};s.formula.m_f383={y:1989,m:0};ok(raceCarsFor(s,m90).length>0&&formulaOk(s,m90,raceCarsFor(s,m90)[0]),'Макао 1990 — со своей машиной «Формулы-3» допуск есть');
+  s.y=1978;const m78=M.find(r=>r.y===1978);ok(m78&&!raceCarsFor(s,m78).length,'Макао 1978 — машина «Формулы-3» не подходит, нужна Formula Pacific');s.formula.m_fp74={y:1977,m:0};ok(raceCarsFor(s,m78).length>0,'Макао 1978 — с машиной Formula Pacific допуск есть');
+  const m75=M.find(r=>r.y===1975);if(m75){s.y=1975;delete s.formula.m_fp74;ok(raceCarsFor(s,m75).length>0,'Макао 1975 — свободная формула (машин 1,6 л не набралось)');}
+  s.y=1980;s.formula={};const P80=availDrivers(s).filter(d=>d.real81&&d.nat!=='Китай');ok(!P80.length,'пилоты Гонконга и Макао у завода КНР — не раньше 1985 года (решение автора 14.12): '+P80.map(d=>d.n).join(', '));
   s.y=1986;const P=availDrivers(s).filter(d=>d.real81).map(d=>d.n);ok(P.some(n=>/Лу Нинцзюнь/.test(n))&&P.some(n=>/Лью/.test(n)),'пилоты 1986 у завода КНР: '+P.join(', '));}
 console.log(fails?'FAILS '+fails:'ALL OK');if(fails)process.exitCode=1;
 `);

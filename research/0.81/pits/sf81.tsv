@@ -1,0 +1,18 @@
+# 0.81 · трассы, развилка 16: узлы линии старта/финиша OSM у колец с пит-лейном (выгрузка «Рельефа» <id>.sf81.json, media 857a3c3; © OpenStreetMap ODbL); s — метры от первой точки ломаной, mid — середина пит-лейна, pit — пит-лейн. Берём узел, если он в пределах пит-лейна ±100 м.
+indy линии нет mid 638.0
+m81_imola_1980 s 0.0 d 0 mid -26.0 pit -544 492 | finish | всего 2
+m81_monaco_1986 s -168.0 d 3 mid -220.0 pit -296 -144 | start-finish Depart Grand Prix de Monaco | всего 1
+m81_monaco_86y29 нет выгрузки
+m81c_charade линии нет mid -1746.0
+m81c_dijon s 1312.0 d 1 mid 1302.0 pit 1012 1592 | start-finish | всего 1
+m81c_donington s 320.0 d 3 mid 374.0 pit 136 612 | start-finish | всего 1
+m81c_hockenheim s -56.0 d 4 mid 12.0 pit -440 464 | start-finish Start-Ziel | всего 1
+m81c_interlagos s -168.0 d 9 mid -120.0 pit -544 304 | Finish Line | всего 1
+m81c_magny линии нет mid 38.0
+m81c_nurb s -184.0 d 3 mid -184.0 pit -672 304 | Start-Ziel | всего 2
+m81c_sebring линии нет mid -968.0
+m81c_silverstone s -2760.0 d 3 mid -72.0 pit -596 452 | start/finish | всего 3
+m81c_spa s -624.0 d 29 mid 824.0 pit 544 1104 | start-finish | всего 1
+m81c_suzuka линии нет mid -1160.0
+m81c_watkins линии нет mid 652.0
+monza линии нет mid -190.0

@@ -31,7 +31,7 @@ require('./harness.js')(`{
   {CK(realIdOf(R('degp',1965))==='nurb'&&realIdOf(R('degp',1959))==='avus'&&/* 0.81 · трассы, 81.Т6: 1990 — настоящий Хоккенхайм, не Эйфель */realIdOf(R('degp',1990))!=='nurb'&&!R('degp',1990).track&&R('degp',1965).track==='nurb','Гран-при Германии: Северная петля — только в её годы; 1959 — АФУС; 1990 — Хоккенхайм без карты Эйфеля');
     CK(/Хоккенхайм/.test(scnFor(R('degp',1990)).b)&&/Северная петля/.test(scnFor(R('degp',1965)).b)&&/новая трасса/.test(scnFor(R('degp',1985)).b),'Гран-при Германии: место по годам');
     CK(realIdOf(R('begp',1955))==='spa'&&/* 0.81 · трассы, 81.Т6: 1995 — нынешний Спа (m81c_spa), не старый круг */realIdOf(R('begp',1995))!=='spa'&&/Зольдер/.test(scnFor(R('begp',1980)).b)&&/новый/.test(scnFor(R('begp',1995)).b),'Гран-при Бельгии: старый круг до 1970 года, дальше Нивель, Зольдер и новый Спа');
-    CK(/gueux/.test(realIdOf(R('gpacf',1961)))&&/gueux/.test(realIdOf(R('gpacf',1966)))&&/* 0.81 · трассы: с 1953 года — схема года m81_gueux_* */realIdOf(R('gpacf',1962))===null,'Гран-при Франции 1961, 1963, 1966 — Реймс (карта есть), 1962 — Руан');
+    CK(/gueux/.test(realIdOf(R('gpacf',1961)))&&/gueux/.test(realIdOf(R('gpacf',1966)))&&/* 0.81 · трассы: с 1953 года — схема года m81_gueux_* */realIdOf(R('gpacf',1962))==='m81r_rouen57',/* 0.81 · трассы, слово автора 14.12: Руан — настоящая трасса m81r_rouen57 */'Гран-при Франции 1961, 1963, 1966 — Реймс (карта есть), 1962 — Руан (своя карта)');
     const E=RACES.filter(r=>r.t==='endurance');CK(E.filter(r=>/12 час/.test(r.name)).every(r=>Math.round(scnFor(r).span)===12)&&E.filter(r=>/1000 км/.test(r.name)).every(r=>scnFor(r).span<=12)&&E.filter(r=>r.y>=1971).every(r=>scnFor(r).st!=='lemans'),'выносливость: 12 часов — это 12, «1000 км» — не сутки, после 1970 года к машинам не бегают');
     CK(scnAvg(1990,'circuit')>scnAvg(1955,'circuit')&&scnAvg(1955,'circuit')>scnAvg(1925,'circuit'),'средняя скорость эпохи растёт и после 1925 года');}
   // ---------- карта: подписи ----------
@@ -40,8 +40,9 @@ require('./harness.js')(`{
     if(T){const N=realNotes(T),plain=N.filter(q=>q.t==='мост через реку').length;CK(T.real&&plain<=1,'заметки к карте: «мост через реку» без названия — не больше одного раза ('+N.map(q=>q.t).join(' | ')+')');
       CK(/участок круга \\(весь круг в 1952 году — 72 км\\)/.test(H),'карта Тарги: «заезд — участок круга (весь круг в 1952 году — 72 км)»');
       CK(/Профиль высот: перепад/.test(H)&&!/<text[^>]*>профиль/.test(H),'профиль высот: подпись под графиком, а не поверх линии');}
-    let T2=null,H2='';try{(new Function('window',fs.readFileSync(__dirname+'/../../docs/terrain/sarthe.js','utf8')))(window);const rc=R('lemans',1949);T2=buildTrack(rc,60);H2=smapSVG(T2,rc).html;}catch(e){console.log('  (карта Ле-Мана не построилась: '+e.message+')');}
-    if(T2)CK(/участок круга/.test(H2)&&!/весь круг/.test(H2),'карта Ле-Мана: сказано, что это участок круга');
+    // 0.81 · трассы, решение автора 14.12 («Все три»): Ле-Ман 1932–1999 — замкнутый круг Сарты (m81c_sarthe32/72/90), а не участок
+    let T2=null,H2='';try{['sarthe','m81c_sarthe32'].forEach(f=>(new Function('window',fs.readFileSync(__dirname+'/../../docs/terrain/'+f+'.js','utf8')))(window));const rc=R('lemans',1949);T2=buildTrack(rc,60);H2=smapSVG(T2,rc).html;}catch(e){console.log('  (карта Ле-Мана не построилась: '+e.message+')');}
+    if(T2)CK(T2.closed&&!/участок круга/.test(H2),'карта Ле-Мана 1949: весь круг Сарты, не участок');
     let T3=null,H3='';try{(new Function('window',fs.readFileSync(__dirname+'/../../docs/terrain/indy.js','utf8')))(window);const rc=R('indy',1952);T3=buildTrack(rc,70);H3=smapSVG(T3,rc).html;}catch(e){console.log('  (карта Индианаполиса не построилась: '+e.message+')');}
     if(T3){let A=0;const P=T3.pts,n=T3.n;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];A+=a[0]*b[2]-b[0]*a[2];}CK(T3.closed&&A>0,'Индианаполис: кольцо, против часовой стрелки (площадь обхода '+Math.round(A/2e4)/100+' км²)');
       CK(!/участок круга/.test(H3)&&/Круг 4,0 км/.test(H3),'Индианаполис: круг 4,0 км целиком');}}

@@ -7,6 +7,7 @@
    Место — из заезда, а не из расчёта; призовые, очки чемпионата мира, кубок и протокол — как в 0.80 (mrRun80). Не поехали — как раньше,
    расчёт. Трасса: остров Мэн — карта Турист Трофи; автодромы с настоящей картой (Монца, Спа, Нюрбургринг, Монлери, автодромы 81.Т6) — их
    карта; остальные — построенная трасса места, как у гонок без карты. Длина заезда — дистанция класса по паспорту (круги × круг). */
+const MR81_N=12;   // решение автора 14.12: до 12 соперников в заезде
 const MR81_OLD=[[/Snaefell|Mountain Course|St John|Clypse/i,'iom'],[/Monza/i,'monza'],[/N[üu]rburgring/i,'nurb'],[/Montlh/i,'montlhery'],[/Brooklands/i,'brooklands'],[/^Spa/i,'spa']];
 function mr81Map(r){const v=r.v||'';try{if(typeof REAL_PLACE81!=='undefined'){const P=REAL_PLACE81.find(x=>x.re.test(v)&&r.y>=x.y0&&r.y<=x.y1);if(P)return P.id;}}catch(e){errQuiet(e);}
   const o=MR81_OLD.find(x=>x[0].test(v));return o?o[1]:null;}
@@ -25,11 +26,13 @@ function mr81AiBike(y,cc){const ref=(cc>0&&cc<600?cc:600)/1000*specHp80(y,true),
   const c=C.filter(x=>x.max>=eng.hp).sort((a,b)=>a.kg-b.kg)[0]||C[C.length-1],base=aiMotoMd(y);return {...base,e:eng.id,c:c?c.id:base.c};}
 function mr81Field(rc,s){const r=mrByKey80(rc.mr81k);if(!r)return [];const q=r.cl.find(x=>x[0]===rc.cls81)||r.cl[0],cc=clsCc80(q[0]),md=mr81AiBike(r.y,cc);
   const AM=AMATEUR[rc.host]||AMATEUR.fr,L=[];if(q[5])L.push({b:q[5],d:q[4]||''});[q[6],q[7]].forEach(b=>{if(b)L.push({b,d:''});});
-  mrField80(r,q).forEach(b=>{if(L.length<6&&!L.some(x=>x.b===b))L.push({b,d:''});});
-  const cols=['#7a1f1a','#1f2b3a','#2b3a24','#3a2a1c','#4a3a10','#333'];
-  return L.slice(0,6).map((o,i)=>{const nm=String(o.b).replace(/\s+\d+\s*cc$/i,'');return {you:false,spec:1,cls:'moto',name:nm,label:nm+' · мотоцикл',
+  mrField80(r,q).forEach(b=>{if(L.length<MR81_N&&!L.some(x=>x.b===b))L.push({b,d:''});});
+  // решение автора 14.12: до 12 соперников — добираем марками этого класса соседних лет (±2 года), как они гонялись в те годы
+  [1,-1,2,-2].forEach(dy=>{MRACES80.forEach(x=>{if(x.y!==r.y+dy)return;(x.cl||[]).forEach(c=>{if(mrCc80(c[0])!==mrCc80(q[0]))return;[c[5],c[6],c[7]].forEach(b=>{if(b&&L.length<MR81_N&&!L.some(o=>o.b===b))L.push({b,d:''});});});});});
+  const cols=['#7a1f1a','#1f2b3a','#2b3a24','#3a2a1c','#4a3a10','#333','#5a1f4a','#1f4a4a','#6b4a1f','#2a2a5a','#4a4a4a','#1f3a1f'];
+  return L.slice(0,MR81_N).map((o,i)=>{const nm=String(o.b).replace(/\s+\d+\s*cc$/i,'');return {you:false,spec:1,cls:'moto',name:nm,label:nm+' · мотоцикл',
     drvName:o.d||AM[0]+' '+AM[1+((i*3+r.y)%(AM.length-1))],drvId:null,sk:i===0?0.86:0.72+0.04*((i+r.y)%3),md:{...md,name:nm,paint:cols[i]},prep:2,tyre:'soft',gear:0,
-    color:cols[i],pw:DIF().race,relK:1,tc:rc.host};});}
+    color:cols[i%cols.length],pw:DIF().race,relK:1,tc:rc.host};});}
 {const f0=raceByKey;raceByKey=function(key){const r=f0.apply(this,arguments);if(r)return r;try{const s=typeof G!=='undefined'&&G;if(s&&s.mr81rc&&s.mr81rc.key===key)return s.mr81rc;}catch(_){errQuiet(_);}return null;};}
 {const f0=raceCarsFor;raceCarsFor=function(s,rc){if(rc&&rc.kind==='mr81'){const r=mrByKey80(rc.mr81k),md=r&&mr81Bike(s,r);return md?[md]:[];}return f0.apply(this,arguments);};}
 {const f0=raceField;raceField=function(rc,s){if(rc&&rc.kind==='mr81')return mr81Field(rc,s);return f0.apply(this,arguments);};}
