@@ -93,7 +93,8 @@ const REAL_PLACE81=[
   {re:/Fiera Campionaria/i,y0:1947,y1:1947,id:'m81r_fiera47',other:[1947,1947]},{re:/Livorno|Montenero/i,y0:1937,y1:1937,id:'m81r_livorno37'},
   {re:/Monsanto/i,y0:1959,y1:1959,id:'m81r_monsanto'},{re:/Pedralbes/i,y0:1951,y1:1954,id:'m81r_pedralbes'},
   {re:/Nivelles/i,y0:1972,y1:1981,id:'m81v_nivelles'},{re:/Riverside/i,y0:1960,y1:1988,id:'m81v_riverside',other:[1969,1988]},
-  {re:/Aintree/i,y0:1955,y1:1964,id:'m81v_aintree'},{re:/Bugatti Circuit/i,y0:1967,y1:1999,id:'m81v_bugatti'}];
+  {re:/Aintree/i,y0:1955,y1:1964,id:'m81v_aintree'},{re:/Bugatti Circuit/i,y0:1967,y1:1999,id:'m81v_bugatti'},
+  {re:/Zandvoort/i,y0:1948,y1:1971,id:'m81v_zandvoort'}];   // Зандворт 1948–1971: 4,16 км (паспорт 4,193), ломаная Fable по схемам Commons, пересборка «Рельефа» 99ab27b
 function realPlace81(rc){if(!rc)return null;const P=pass80(rc),v=P&&P.v||'';if(!v)return null;
   return REAL_PLACE81.find(r=>r.re.test(v)&&rc.y>=r.y0&&rc.y<=r.y1&&(!r.lapMax||!P.lap||P.lap<r.lapMax))||null;}
 {const f0=realIdOf;realIdOf=function(rc){const id=f0.apply(this,arguments);try{const R=realPlace81(rc);if(R)return R.id;}catch(e){errQuiet(e);}return id;};}
