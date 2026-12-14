@@ -30,6 +30,7 @@ def suites():
         p = ln.split()
         env = dict(x.split('=', 1) for x in p[1:] if '=' in x and not x.startswith('t='))
         t = next((int(x[2:]) for x in p[1:] if x.startswith('t=')), 300)
+        t = int(t * float(os.environ.get('AVT_TSCALE_' + group.upper(), os.environ.get('AVT_TSCALE', '1'))))   # 0.81: в CI браузерным наборам — запас времени (без видеокарты 3D идёт медленнее)
         res.append(dict(file=p[0], group=group, timeout=t, env=env, name=p[0].rsplit('.', 1)[0] + (''.join('+' + k + v for k, v in env.items()))))
     return res
 

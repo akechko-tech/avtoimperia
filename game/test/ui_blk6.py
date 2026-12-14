@@ -44,11 +44,11 @@ with sync_playwright() as p:
     mid = pg.evaluate("()=>{const m=G.models.find(x=>x.status==='prod');const c=document.getElementById('mdc'+m.id);c.querySelectorAll('details,.fold').forEach(f=>{if(f.tagName==='DETAILS')f.open=true;});return m.id;}")
     n = pg.evaluate("id=>document.querySelectorAll('#mdc'+id+' [data-act=swap83]').length", mid)
     pg.evaluate("id=>document.querySelector('#mdc'+id+' button[data-act=fold]').click()", mid); pg.wait_for_timeout(300)
-    for word in ('Подробнее', 'Устройство'):
+    for word in ('Компоненты', 'Подробнее', 'Устройство'):
         if n: break
         pg.evaluate("([id,w])=>{const b=[...document.querySelectorAll('#mdc'+id+' button')].find(x=>x.textContent.trim().startsWith(w));if(b)b.click();}", [mid, word]); pg.wait_for_timeout(300)
         n = pg.evaluate("id=>document.querySelectorAll('#mdc'+id+' [data-act=swap83]').length", mid)
-    CK(n == 5, '8.3: в «Устройстве» — «Заменить» у пяти узлов (кузов — новой моделью): %d' % n)
+    CK(n == 5, '8.3, 81.1-У: в «Компонентах» — «Изменить» у пяти узлов (кузов — новой моделью): %d' % n)
     pg.evaluate("id=>document.querySelector('#mdc'+id+' [data-act=swap83][data-k=e]').click()", mid); pg.wait_for_timeout(300)
     sh = pg.evaluate("()=>sheet.hidden?'':sb.innerText")
     CK('недел' in sh and 'Поставить' in sh, 'лист замены мотора: простой, потеря выпуска, «Поставить»')
