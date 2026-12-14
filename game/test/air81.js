@@ -46,7 +46,7 @@ const H=[
   ['Микоян-Гуревич МиГ-15',1076,0,15500,605,'en.wikipedia МиГ-15: 1 076 км/ч у земли, потолок 15 500 м; ru.wikipedia — разбег 605 м'],
   ['Douglas DC-3',370,2590,7071,490,'en.wikipedia DC-3: потолок 23 200 футов; разбег 1 600 футов при 26 900 фунтах (T.O. 1C-47)'],
   ['Boeing B-17',472,7600,10850,1152,'en.wikipedia B-17G: 472 км/ч на 25 000 футов, потолок 10 850 м; разбег 3 780 футов при 67 860 фунтах'],
-  ['de Havilland Comet 1',788,10700,12800,1358,'Comet 1: 788 км/ч на 10 700 м, потолок 12 800 м, взлёт — 1 358 м (расчёт сайта)']];
+  ['de Havilland Comet 1',725,10700,12800,1358,'Comet 1: крейсерская 725 км/ч на 10 700 м (наибольшая длительная — 788), потолок 12 800 м, взлёт — 1 358 м (расчёт сайта)']];
 const OUT=[];
 for(const [nm,v,hv,ceil,run,src] of H){const o=RF(nm)||(DES[nm]&&{md:{...DES[nm],name:nm},y:DESY[nm]});if(!o){CK(false,'нет машины '+nm);continue;}
   const st=airStats(o.md,o.y),hq=Math.min(hv,Math.round(st.ceil*0.9/100)*100),vg=vAt(st,hq),to=airTO80(o.md,o.y,'conc');
@@ -87,10 +87,10 @@ CK(byId(AIR_ENG,'l2').hp===65&&RF('Piper J-3 Cub').md.e==='l2','Piper J-3 Cub �
  CK(ordered||got>0,'авиакомпания заказывает свой пассажирский у своего завода (заказ '+(ordered?'есть':'нет')+', получено '+got+')');
  CK(got>0&&(md.rk||1)>rk0,'свои машины в парке: '+got+', налёт '+Math.round(F.hrs||0)+' ч — надёжность модели '+rk0.toFixed(3)+' → '+(md.rk||1).toFixed(3));
  md.status='off';const R=al81Ref(s);const f1=al81Fleet(F);s.al80.cap*=4;F.next=0;al81Month(s);CK(al81Fleet(F)>f1&&F.log[0]&&/чужого завода/.test(F.log[0].txt),'своего подходящего нет — покупает чужой «'+(R&&R.name)+'», и это видно: '+(F.log[0]&&F.log[0].txt));}
-// ---------- 7. П-2 4.14: настоящий рельеф театров (Copernicus DEM, docs/terrain/th81_*.js) ----------
-{const fs=require('fs'),path=require('path'),D=path.join(__dirname,'../../docs/terrain');const L=fs.existsSync(D)?fs.readdirSync(D).filter(f=>/^th81_.*\.js$/.test(f)):[];
+// ---------- 7. П-2 4.14: настоящий рельеф театров (Copernicus DEM, docs/th81/th81_*.js) ----------
+{const fs=require('fs'),path=require('path'),D=path.join(__dirname,'../../docs/th81');const L=fs.existsSync(D)?fs.readdirSync(D).filter(f=>/^th81_.*\.js$/.test(f)):[];
  CK(L.length>=60&&Object.keys(TH81_OF).length===Object.keys(SKY80_OPS).length,'рельеф театров: '+L.length+' мест на '+Object.keys(TH81_OF).length+' операций (все операции театров)');
- const ld=id=>{const f=path.join(D,id+'.js');if(fs.existsSync(f))eval(fs.readFileSync(f,'utf8'));return window.REAL_TRACKS[id];};
+ const ld=id=>{const f=path.join(D,id+'.js');if(fs.existsSync(f))eval(fs.readFileSync(f,'utf8'));return window.TH81_DEM[id];};
  const sc=o=>{const T=TH80[o.th],S=Object.assign({key:'th_'+o.th,seed:hashStr('fw|th_'+o.th+'|1950')%100000},T);if(S.river)S.river=Object.assign({A:600,L:2800},S.river);return S;};
  const op=id=>sky80Op({h:{id,k:'patrol'}});
  // Панджшер: голые хребты 1 500–4 900 м — у цели высота настоящая, а не шум схемы

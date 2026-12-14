@@ -16,7 +16,7 @@ function airAero(md,y){const P=airParts(md),n=Math.max(1,md.n||1),role=md.role||
   const gw=P.f.boat?0:P.g.wf,gd=P.f.boat?0:P.g.drag,af=Math.min(0.62,P.f.af*P.m.wk+gw+(n>1?0.01*(n-1):0)+airAfTrain81(P,role,y)),W=(engKg+fuel+pay)/(1-af);
   const wl=(P.f.wlY?(AIR_LIGHT81[role]?Math.min(tabAt(P.f.wlY,y),tabAt(AIR_WL_LT81,y)):tabAt(P.f.wlY,y)):P.f.wl||tabAt(AIR_WL,y)*(AIR_WL_R[role]||1))*P.w.wl*(P.f.race?1.25:1),S=W/wl;   /* 0.81 (81.35): спортивный и учебный на схеме 1930-х — нагрузка лёгкого самолёта своего года, а не лайнера */   /* 0.60, этап 10: у схем 1930-х и позже — своя нагрузка на крыло */
   const clm=tabAt(AIR_CLM,y)+P.f.clm+(P.w.id==='big'?0.05:0);
-  const cd0=(1+4/Math.max(4,S))*P.f.cd0*tabAt(AIR_CDE,y)*P.m.cd+gd+(P.a.bomb>0?0.004:0)+(P.e.cool==='w'?0.004:P.e.cool==='a'?0.003:0.002)+(n>1?(P.e.jet?0.0015:0.004)*(n-1):0)+(P.k.closed?0.002:0);   /* 0.81 (81.35): у реактивных моторы в крыле или в узких гондолах — сопротивление на мотор меньше, чем у поршневой гондолы */
+  const cd0=(1+4/Math.max(4,S))*P.f.cd0*tabAt(AIR_CDE,y)*P.m.cd+gd+(P.a.bomb>0?0.004:0)+(P.e.cool==='w'?0.004:P.e.cool==='a'?0.003:0.002)+(n>1?(P.e.jet?0.0025:0.004)*(n-1):0)+(P.k.closed?0.002:0);   /* 0.81 (81.35): у реактивных моторы в крыле или в узких гондолах — сопротивление на мотор меньше, чем у поршневой гондолы */
   return {P,n,role,jet:!!P.e.jet,mc:P.f.mc||0.66,hp:hp*(P.e.cool==='r'?0.92:1)*(P.e.pe||1),hpN:hp,engKg,seats,crew,fuel,fuelH,pay,af,W,S,wl,clm,cd0:airCd0Min81(P,seats,S,cd0),ar:P.f.ar,e:P.f.e,eta:P.p.eff*(md.pk||1),strK:P.m.g};}
 // сопротивление (Н) на скорости V (м/с) при плотности rho
 /* 0.60, этап 10: волновой кризис — после числа Маха схемы (у прямого крыла ~0,7, у стреловидного ~0,88) вредное сопротивление растёт;

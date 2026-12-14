@@ -63,7 +63,7 @@ function al81Month(s){const A=s.al80;if(!A)return;const F=al81Init(s),t=tNow(s),
   const R=al81Ref(s),need=R?Math.max(1,Math.round(A.cap*AL81.lev/Math.max(1,R.price))):al81Fleet(F),have=al81Fleet(F)+al81Pend(s);F.need=need;
   if(have<need&&T>=(F.next||0)){al81Order(s,Math.min(need-have,Math.max(1,Math.round(need*0.15))));F.next=T+3;}
   // перевозки этого месяца
-  let war=false;try{war=isWar(s.y,s.m,s.country);}catch(e){}
+  let war=false;try{war=isWar(s.y,s.m,s.country);}catch(e){errQuiet(e);}
   const U=tabAt(AL81.util,t),LF=tabAt(AL81.lf,t)*(war?0.7:1),trip=tabAt(AL81.trip,t);let pkm=0,ownH=0;
   for(const x of F.fl){pkm+=x.n*x.seats*LF*U*x.v;if(x.k==='own')ownH+=x.n*U;}
   F.pkm=pkm;F.pax=Math.round(pkm/trip);F.lf=LF;F.util=U;F.routes=Math.max(1,Math.round(al81Fleet(F)/2));F.hrs=(F.hrs||0)+ownH;F.ownH=ownH;
@@ -73,7 +73,7 @@ function al81Month(s){const A=s.al80;if(!A)return;const F=al81Init(s),t=tNow(s),
 {const f0=alTick80;alTick80=function(s){const had=!!s.al80;const r=f0.apply(this,arguments);try{if(had&&s.al80)al81Month(s);}catch(e){errQuiet(e);}return r;};}
 // поставки своего завода — в парк
 {const f0=airMonth;airMonth=function(s,r){const A=s.air,L0=A&&A.orders?A.orders.filter(o=>o.al81).map(o=>({o,left:o.left})):[];const out=f0.apply(this,arguments);
-  try{if(L0.length&&s.al80){const F=al81Init(s);for(const x of L0){const got=x.left-Math.max(0,x.o.left);if(got>0){const md=(A.models||[]).find(m=>m.id===x.o.md);let st=null;try{st=md?airStats({...md,role:'pax'},tNow(s)):null;}catch(e){}
+  try{if(L0.length&&s.al80){const F=al81Init(s);for(const x of L0){const got=x.left-Math.max(0,x.o.left);if(got>0){const md=(A.models||[]).find(m=>m.id===x.o.md);let st=null;try{st=md?airStats({...md,role:'pax'},tNow(s)):null;}catch(e){errQuiet(e);}
       F.fl.push({k:'own',id:x.o.md,name:md?md.name:'свой',n:got,y:s.y,seats:Math.max(2,st?(st.pax||st.seats):10),v:st?st.vc:200});}}}}catch(e){errQuiet(e);}return out;};}
 function air81Airline(s){if(!s.al80)return typeof alCardHTML80==='function'&&alOpen80(s)?`<section class="card" id="sec-air81-al"><h2>🛫 Своя авиакомпания</h2>${air81Try(alCardHTML80,s).replace('id="fc-al80"','id="fc-al80-air81"')}
     <p class="small muted" style="margin-top:6px">Авиакомпания возит пассажиров и почту, сама покупает аэропланы — сначала у своего завода, если он делает подходящий пассажирский; налёт своих машин поднимает их надёжность и славу марки.</p></section>`:'';
