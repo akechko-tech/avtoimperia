@@ -13,11 +13,11 @@ function airPowK(e,h){const s=airSig(h),k=1.132*s-0.132;return clamp(e&&e.alt?k*
 function airAero(md,y){const P=airParts(md),n=Math.max(1,md.n||1),role=md.role||'sport';
   const hp=P.e.hp*n,engKg=P.e.kg*n,seats=Math.max(P.k.seats,P.a.obs?2:1),fuelH=(AIR_END[role]||2)*(P.k.fuel||1)*(P.e.jet?0.5:1);
   const crew=P.f.ne[1]>1&&n>1&&role==='bomb'?2+n:seats,fuel=hp*0.75*P.e.sfc*fuelH,pay=crew*80+(P.k.mail||0)+(P.a.bomb||0)+P.a.kg+P.k.kg+10;
-  const gw=P.f.boat?0:P.g.wf,gd=P.f.boat?0:P.g.drag,af=Math.min(0.62,P.f.af*P.m.wk+gw+(n>1?0.01*(n-1):0)),W=(engKg+fuel+pay)/(1-af);
-  const wl=(P.f.wlY?tabAt(P.f.wlY,y):P.f.wl||tabAt(AIR_WL,y)*(AIR_WL_R[role]||1))*P.w.wl*(P.f.race?1.25:1),S=W/wl;   /* 0.60, этап 10: у схем 1930-х и позже — своя нагрузка на крыло */
+  const gw=P.f.boat?0:P.g.wf,gd=P.f.boat?0:P.g.drag,af=Math.min(0.62,P.f.af*P.m.wk+gw+(n>1?0.01*(n-1):0)+airAfTrain81(P,role,y)),W=(engKg+fuel+pay)/(1-af);
+  const wl=(P.f.wlY?(AIR_LIGHT81[role]?Math.min(tabAt(P.f.wlY,y),tabAt(AIR_WL_LT81,y)):tabAt(P.f.wlY,y)):P.f.wl||tabAt(AIR_WL,y)*(AIR_WL_R[role]||1))*P.w.wl*(P.f.race?1.25:1),S=W/wl;   /* 0.81 (81.35): спортивный и учебный на схеме 1930-х — нагрузка лёгкого самолёта своего года, а не лайнера */   /* 0.60, этап 10: у схем 1930-х и позже — своя нагрузка на крыло */
   const clm=tabAt(AIR_CLM,y)+P.f.clm+(P.w.id==='big'?0.05:0);
-  const cd0=(1+4/Math.max(4,S))*P.f.cd0*tabAt(AIR_CDE,y)*P.m.cd+gd+(P.a.bomb>0?0.004:0)+(P.e.cool==='w'?0.004:P.e.cool==='a'?0.003:0.002)+(n>1?0.004*(n-1):0)+(P.k.closed?0.002:0);
-  return {P,n,role,jet:!!P.e.jet,mc:P.f.mc||0.66,hp:hp*(P.e.cool==='r'?0.92:1)*(P.e.pe||1),hpN:hp,engKg,seats,crew,fuel,fuelH,pay,af,W,S,wl,clm,cd0,ar:P.f.ar,e:P.f.e,eta:P.p.eff*(md.pk||1),strK:P.m.g};}
+  const cd0=(1+4/Math.max(4,S))*P.f.cd0*tabAt(AIR_CDE,y)*P.m.cd+gd+(P.a.bomb>0?0.004:0)+(P.e.cool==='w'?0.004:P.e.cool==='a'?0.003:0.002)+(n>1?(P.e.jet?0.0015:0.004)*(n-1):0)+(P.k.closed?0.002:0);   /* 0.81 (81.35): у реактивных моторы в крыле или в узких гондолах — сопротивление на мотор меньше, чем у поршневой гондолы */
+  return {P,n,role,jet:!!P.e.jet,mc:P.f.mc||0.66,hp:hp*(P.e.cool==='r'?0.92:1)*(P.e.pe||1),hpN:hp,engKg,seats,crew,fuel,fuelH,pay,af,W,S,wl,clm,cd0:airCd0Min81(P,seats,S,cd0),ar:P.f.ar,e:P.f.e,eta:P.p.eff*(md.pk||1),strK:P.m.g};}
 // сопротивление (Н) на скорости V (м/с) при плотности rho
 /* 0.60, этап 10: волновой кризис — после числа Маха схемы (у прямого крыла ~0,7, у стреловидного ~0,88) вредное сопротивление растёт;
    за скоростью звука держится примерно ровным. Скорость звука — по плотности (стандартная атмосфера) */
@@ -45,7 +45,7 @@ function airTurn(A,g){const rho=RHO0,vs=airVs(A,0);let best=0,bv=vs*1.4;
    g — прочность; stab — устойчивость (0–1); ease — лёгкость для пилота (0–1); rel — надёжность за час полёта; W — взлётный вес, кг */
 const AIR_STAT_CACHE=new Map();
 function airStats(md,y){const key=[md.f,md.m,md.e,md.n||1,md.c,md.g,md.p,md.a,md.k,md.w,md.role,Math.round(y*4)/4,md.pk||1,md.vk||1].join('|');const hit=AIR_STAT_CACHE.get(key);if(hit)return hit;
-  const A=airAero(md,y),P=A.P,vk=md.vk||1;A.vd=airVmax(A,0);
+  const A=airAero(md,y),P=A.P,vk=md.vk||1;A.vd=airVd81(A);   /* 0.81 (81.35): винт рассчитан не медленнее 1,25 посадочной — иначе «тяга» слабого мотора росла в разы (40 л. с. → 870 км/ч) */
   const vm=(P.f.heli?Math.min(airVmax(A,0),P.f.vmax/3.6):airVmax(A,0))*vk,vs=P.f.heli?0:airVs(A,0),cl=airClimb(A,0)*vk,ceil=airCeil(A)*Math.min(1.05,vk),g=P.f.g*P.m.g*(P.c.id==='c1'?0.95:1);
   const T=airTurn(A,g),manK=P.f.man*(P.e.cool==='r'?1.12:P.e.cool==='w'&&A.n===1?0.96:1),turn=T.w>0?2*Math.PI/T.w/manK:99;
   const t1k=cl>0.2?(()=>{let t=0,h=0;while(h<1000&&t<3600){const c=airClimb(A,h);if(c<0.2)return 99;h+=c*10;t+=10;}return t/60;})():99;
