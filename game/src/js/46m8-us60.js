@@ -167,7 +167,7 @@ function us6Closed(X,cls){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',D=u
   if(hi&&D.zRb<zf-1.3&&(cls!=='pony'||D.doors===2))X.seat(0,zf-1.4,seatY+0.02,t-0.24,0.45,0.42,{col:sc});
   if(old)b81Dash50(M,X,{x:xd,zf,ytop:hd,ybot:hd-0.26,hw,col:shade(col,-0.05),trim:'#4a3c34'});else b81Dash70(M,X,{x:xd,zf,ytop:hd,ybot:hd-0.26,hw,fy,col:'#1a1a1c'});
   b81Steer(M,xd,hd-0.02,zf-0.26,0.2,0.62,old?1960:1975);b81Column(M,{x:xd,y:hd-0.07,z:zf-0.2,era:old?1960:1975,fy,zp:zf+0.18});b81Inside(M,{x:xd,fy,zDash:zf,zHead:zRt+0.3,yHead:rf-0.05,mini:1});
-  const zd=zf-(cls==='pony'?0.78:0.88);{const i0=M.F.length;X.drvF(xd,seatY,zd,zf-0.24,hd-0.02);if(cls==='pony')b81Recline(M,i0,seatY,zd,0.93,0.12);}b81Legs(X,xd,seatY,zd,zf+0.2,fy+0.02,'#3a3a42');M.eye=[xd,seatY+(cls==='pony'?0.74:0.83),zd+0.05];M.eyeDown=2;M.exh=[[-hw*0.45,0.3,z0+0.1]];return {len:[z0,z1],track:t*2};}
+  const zd=zf-(cls==='pony'?0.78:0.88);{const i0=M.F.length;X.drvF(xd,seatY,zd,zf-0.24,hd-0.02);if(cls==='pony')b81Recline(M,i0,seatY,zd,0.93,0.12);}b81Legs(X,xd,seatY,zd,zf+0.2,fy+0.02,'#3a3a42');M.eye=[xd,seatY+(cls==='pony'?0.74:0.83),zd+0.05];M.eyeDown=0.35;M.exh=[[-hw*0.45,0.3,z0+0.1]];return {len:[z0,z1],track:t*2};}
 
 /* ---------- спортивный родстер b35, 1960+: низкий открытый, дуга безопасности и чёрные бамперы у семидесятых ---------- */
 function us6Road(X){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',old=e==='A',VS=typeof w80Vis==='function'?w80Vis(S):{},bs=S.lg?'':String(S.bs||''),bk=bs.split('+')[0],twF=VS.wide?1.3:1,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>LV?LV.span(i,a,c):d,vp=(i,A,d)=>LV?LV.pick(i,A):d,
@@ -244,6 +244,6 @@ function us6Road(X){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',old=e==='
   [-1,1].forEach(sd=>X.seat(sd*xd,zc0+0.5,0.44,0.22,0.4,0.42,{bucket:1,col:sc}));
   b81Steer(M,xd,dk-0.02,zf-0.24,0.18,0.6,old?1960:1975);b81Column(M,{x:xd,y:dk-0.07,z:zf-0.2,era:old?1960:1975,fy,zp:zf+0.18});
   X.drvF(xd,0.44,zc0+0.26,zf-0.24,dk-0.02);b81Legs(X,xd,0.44,zc0+0.26,zf+0.2,fy+0.04,'#4a4238');
-  M.eye=[xd,1.2,zc0+0.28];M.eyeDown=2;M.exh=[[0.4,0.3,z0]];return {len:[z0,z1],track:t*2};}
+  M.eye=[xd,1.2,zc0+0.28];M.eyeDown=0.35;M.exh=[[0.4,0.3,z0]];return {len:[z0,z1],track:t*2};}
 
 B81_KINDS.us60c=b81Lite(X=>us6Closed(X,'compact'));B81_KINDS.us60p=b81Lite(X=>us6Closed(X,'pony'));B81_KINDS.us60h=b81Lite(X=>us6Closed(X,'hard'));B81_KINDS.us60r=b81Lite(us6Road);

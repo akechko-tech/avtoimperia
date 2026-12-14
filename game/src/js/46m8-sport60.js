@@ -275,4 +275,4 @@ B81_KINDS.formula60=b81Lite(X=>{const {M,S,K,hi,y,col}=X,V=(S.nv?null:b81Var(S))
     const [p,nn]=Sh.top(0,zn-0.5);X.plate([p[0],p[1]+0.006,p[2]],[0,1,0],[1,0,0],0.34,0.34,true);}
   if(hi)gp25Stripe(X,Sh,acc,rim,zn,z0,ymf,0.07);else mTube(M,[[0,rim+0.012,zc1+0.1],[0,nT+0.05,zn-0.1]],0.03,3,acc,'paint');
   X.tailLamp(0,yb+0.3,z0+0.02);
-  M.eyeDown=2;M.exh=[[0.12,0.3,z0-0.1]];return {len:[Math.min(z0,zR-0.3-(E?0.42:0))-0.1,zn+0.1+(E?0.06:0)],track:Math.max(tF,tR)+twR};});
+  M.eyeDown=0.7;M.exh=[[0.12,0.3,z0-0.1]];return {len:[Math.min(z0,zR-0.3-(E?0.42:0))-0.1,zn+0.1+(E?0.06:0)],track:Math.max(tF,tR)+twR};});
