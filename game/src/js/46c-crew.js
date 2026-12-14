@@ -26,7 +26,7 @@ function mFacePhoto(M,cx,cy,cz,L,s){const F=L.face,W=F.w,H=F.h,px=F.px,XW=0.064,
 const HEAD_ROWS=[[0,0.022,0.02,0.07],[0.018,0.046,0.045,0.056],[0.045,0.063,0.07,0.034],[0.08,0.071,0.086,0.016],[0.115,0.076,0.095,0.006],[0.15,0.078,0.099,0],[0.18,0.076,0.097,-0.004],[0.205,0.066,0.085,-0.008],[0.222,0.046,0.06,-0.011],[0.232,0.012,0.016,-0.012]];
 // 0.51: L.fw — ширина лица, L.stache — усы (1 — щёточка, 2 — «велосипедный руль», 3 — моржовые, 4 — ниточка), L.beard — борода (1 — короткая,
 // 2 — эспаньолка, 3 — окладистая, 4 — бакенбарды), L.glasses — очки или пенсне, L.grey — седина, L.woman — губы ярче
-function mHead(M,cx,cy,cz,L,hi,scale){const sg=hi?16:7,s=scale||1,fw=L.fw||1,rows=(hi?HEAD_ROWS:HEAD_ROWS.filter((q,i)=>i%2===0||i===HEAD_ROWS.length-1)).map(q=>[q[0],q[1]*fw,q[2],q[3]]);
+function mHead(M,cx,cy,cz,L,hi,scale){const sg=hi?(typeof B81!=='undefined'&&B81.hd?26:16):7,s=scale||1,fw=L.fw||1,rows=(hi?HEAD_ROWS:HEAD_ROWS.filter((q,i)=>i%2===0||i===HEAD_ROWS.length-1)).map(q=>[q[0],q[1]*fw,q[2],q[3]]);
   if(L.grey&&!L._g){L=Object.assign({},L,{hair:L.grey===2?'#d8d4cc':'#9a958c',_g:1});}
   const G=rows.map(([h,rx,rz,dz])=>{const row=[];for(let k=0;k<sg;k++){const a=k/sg*Math.PI*2,c=Math.cos(a),sn=Math.sin(a);
       // затылок круглее и шире лица; лицо чуть площе
@@ -36,7 +36,7 @@ function mHead(M,cx,cy,cz,L,hi,scale){const sg=hi?16:7,s=scale||1,fw=L.fw||1,row
   if(L.face&&L.face.px){mFacePhoto(M,cx,cy,cz,L,s);// нос и уши остаются объёмными; брови, глаза, рот, усы — со снимка
     const P=(x,y,z)=>[cx+x*s,cy+y*s,cz+z*s];
     [-1,1].forEach(sd=>mLathe(M,P(sd*0.077,0.125,0.0),'x',[[0,-sd*0.004],[0.022,0],[0.018,sd*0.008],[0,sd*0.009]],6,shade(L.skin,-0.06),'skin',{ref:()=>P(sd*0.06,0.125,0)}));
-    const hr=HEAD_ROWS.filter(q=>q[0]>=0.09),HG=hr.map(([h,rx,rz,dz])=>{const row=[];for(let k=0;k<=8;k++){const a=Math.PI+k/8*Math.PI,c=Math.cos(a),sn=Math.sin(a);row.push(P(c*rx*1.05,h+0.003,dz+sn*rz*1.1));}return row;});
+    const hr=HEAD_ROWS.filter(q=>q[0]>=0.09),hk=typeof B81!=='undefined'&&B81.hd?16:8,HG=hr.map(([h,rx,rz,dz])=>{const row=[];for(let k=0;k<=hk;k++){const a=Math.PI+k/hk*Math.PI,c=Math.cos(a),sn=Math.sin(a);row.push(P(c*rx*1.05,h+0.003,dz+sn*rz*1.1));}return row;});
     mGrid(M,HG,L.hair,'cloth',{ref:()=>P(0,0.14,0)});return;}
   const fz=cz+0.098*s,P=(x,y,z)=>[cx+x*s,cy+y*s,cz+z*s],ns=L.nose||1;
   // нос: клин от переносицы к кончику
@@ -60,9 +60,9 @@ function mHead(M,cx,cy,cz,L,hi,scale){const sg=hi?16:7,s=scale||1,fw=L.fw||1,row
     mTube(M,[P(-0.015,0.148,0.104),P(0,0.152,0.107),P(0.015,0.148,0.104)],R(0.0024),3,gc,'metal');
     if(L.glasses!==2)[-1,1].forEach(sd=>mTube(M,[P(sd*0.047,0.148,0.1),P(sd*0.078*fw,0.15,0.01)],R(0.0022),3,gc,'metal'));}
   // глаза (видны, когда очки подняты)
-  if(L.goggleUp)[-1,1].forEach(sd=>{mLathe(M,P(sd*0.031,0.146,0.089),'z',[[0.011,-0.002],[0.009,0.004],[0,0.006]],8,'#f2eee6','skin');mLathe(M,P(sd*0.031,0.146,0.095),'z',[[0.0055,0],[0,0.0015]],6,'#2a2018','glass');});
+  [-1,1].forEach(sd=>{mLathe(M,P(sd*0.031,0.146,0.089),'z',[[0.011,-0.002],[0.009,0.004],[0,0.006]],8,'#f2eee6','skin');mLathe(M,P(sd*0.031,0.146,0.0952),'z',[[0.0058,0],[0,0.0016]],8,L.eyes||'#5a4632','glass');mLathe(M,P(sd*0.031,0.146,0.0968),'z',[[0.0026,0],[0,0.0008]],6,'#0e0b09','glass');});   // 0.81: глаза всегда
   // волосы: оболочка затылка и макушки
-  const hr=HEAD_ROWS.filter(q=>q[0]>=0.09),HG=hr.map(([h,rx,rz,dz])=>{const row=[];for(let k=0;k<=8;k++){const a=Math.PI+k/8*Math.PI,c=Math.cos(a),sn=Math.sin(a);row.push(P(c*rx*1.05,h+0.003,dz+sn*rz*1.1));}return row;});
+  const hr=HEAD_ROWS.filter(q=>q[0]>=0.09),hk=typeof B81!=='undefined'&&B81.hd?16:8,HG=hr.map(([h,rx,rz,dz])=>{const row=[];for(let k=0;k<=hk;k++){const a=Math.PI+k/hk*Math.PI,c=Math.cos(a),sn=Math.sin(a);row.push(P(c*rx*1.05,h+0.003,dz+sn*rz*1.1));}return row;});
   mGrid(M,HG,L.hair,'cloth',{ref:()=>P(0,0.14,0)});}
 // Кожаный шлем: колпак над лбом и затылком, наушники, ремешок под подбородком, швы
 function mHelmet(M,cx,cy,cz,col,hi,s,mat){s=s||1;mat=mat||'leather';const sg=hi?16:7,P=(x,y,z)=>[cx+x*s,cy+y*s,cz+z*s],rows=[[0.12,1.1],[0.15,1.09],[0.18,1.08],[0.205,1.08],[0.222,1.08],[0.236,0.2]];
@@ -92,7 +92,7 @@ function mGoggles(M,cx,cy,cz,up,hi,s){if(!hi)return;s=s||1;const y=up?0.2:0.148,
 // tunic (мундир шофёра, пожарного, военного), shirt (рубаха и комбинезон с лямками); kit.cap — helmet, cloth (полотняный шлем), cap и шляпы mHat;
 // фигура — crewBuild: ширина плеч, высота корпуса, живот
 function mCrew3(M,x,seatY,z,kit,mech,S,hand){
-  const hi=MLOD===1,sg=hi?14:6,L=crewLook(S,mech),B=typeof crewBuild==='function'?crewBuild(S,mech,kit):{bw:1,th:1,belly:0},top=kit.top||'coat',fur=top==='fur';
+  const hi=MLOD===1,hdC=typeof B81!=='undefined'&&B81.hd,sg=hi?(hdC?22:14):6,L=crewLook(S,mech),B=typeof crewBuild==='function'?crewBuild(S,mech,kit):{bw:1,th:1,belly:0},top=kit.top||'coat',fur=top==='fur';
   const coat=mech&&!kit.own?shade(kit.coat,-0.12):kit.coat,y0=seatY+0.02,bw=B.bw*(fur?1.1:1),th=B.th,bd=1+(bw-1)*0.6,belly=B.belly||0,mat=top==='leather'?'leather':'cloth',bodyC=top==='shirt'?(kit.shirt||'#d8d2c2'):coat;
   const H=v=>y0+v*th,bl=h=>belly*(h>=0.08&&h<=0.34?1:h<0.45?0.5:0);
   // торс: таз, талия, грудь, плечи (сечения-эллипсы, спина чуть откинута); пыльник — книзу шире
@@ -129,7 +129,7 @@ function mCrew3(M,x,seatY,z,kit,mech,S,hand){
   const sy=H(0.55),sz=z-0.05,armC=top==='shirt'?(kit.shirt||'#d8d2c2'):coat,glove=kit.glove===0?shade(L.skin,-0.06):kit.glove||'#6b4a30',gm=kit.glove===0?'skin':'leather';[-1,1].forEach(sd=>{const sx=x+sd*0.2*bw;
     const h=mech?(sd>0?[x+sd*0.3,seatY+0.3,z+0.1]:[x+sd*0.24,seatY+0.58,z+0.18]):[x+sd*(hand[3]||0.14),hand[1],hand[2]];
     const el=[(sx+h[0])/2+sd*0.07,(sy+h[1])/2-0.13,(sz+h[2])/2-0.04],wr=[h[0]+(el[0]-h[0])*0.22,h[1]+(el[1]-h[1])*0.22,h[2]+(el[2]-h[2])*0.22],ak=fur?1.15:0.94+(bw-1)*0.8+0.06;
-    mTube(M,[[sx,sy+0.02,sz],[sx+(el[0]-sx)*0.5,sy+(el[1]-sy)*0.5,sz+(el[2]-sz)*0.5],el,wr],[0.056*ak,0.05*ak,0.045*ak,0.043*ak],hi?8:3,armC,mat);
+    mTube(M,[[sx,sy+0.02,sz],[sx+(el[0]-sx)*0.5,sy+(el[1]-sy)*0.5,sz+(el[2]-sz)*0.5],el,wr],[0.056*ak,0.05*ak,0.045*ak,0.043*ak],hi?(hdC?12:8):3,armC,mat);
     // крага и кисть
     if(kit.glove!==0)mTube(M,[wr,[wr[0]+(h[0]-wr[0])*0.6,wr[1]+(h[1]-wr[1])*0.6,wr[2]+(h[2]-wr[2])*0.6]],[0.05,0.042],hi?8:3,shade(glove,-0.12),'leather');
     mLathe(M,h,'y',[[0,-0.035],[0.033,-0.022],[0.038,0.006],[0.026,0.03],[0,0.036]],hi?8:4,glove,gm);
