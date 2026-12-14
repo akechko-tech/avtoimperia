@@ -19,7 +19,10 @@ let KBD81_RET=null;
 // кнопка, открывшая лист, могла перерисоваться (событие месяца, автосохранение — render) — ищем такую же: тот же data-act и текст
 function kbd81Find(r){if(!r)return null;if(r.isConnected)return r;const a=r.getAttribute&&r.getAttribute('data-act'),t=(r.textContent||'').trim();
   const L=[...document.querySelectorAll(r.tagName||'button')].filter(e=>e.offsetParent!==null&&(e.getAttribute('data-act')===a)&&(e.textContent||'').trim()===t);return L[0]||null;}
-{const r0=render;render=function(){const x=r0.apply(this,arguments);try{kbd81Mark(document.getElementById('view'));kbd81Mark(document.getElementById('sheetBody'));}catch(e){errQuiet(e);}return x;};}
+{const r0=render;render=function(){let a=null;try{const v=document.getElementById('view'),f=document.activeElement;if(f&&v&&v.contains(f)&&f!==v)a=f;}catch(e){errQuiet(e);}
+  const x=r0.apply(this,arguments);try{kbd81Mark(document.getElementById('view'));kbd81Mark(document.getElementById('sheetBody'));
+  // фокус с клавиатуры не теряется при перерисовке (событие месяца, автосохранение): та же кнопка в новой разметке
+  if(a&&!a.isConnected&&sheet.hidden&&!kbd81Busy()){const b=kbd81Find(a);if(b)b.focus({preventScroll:true});}}catch(e){errQuiet(e);}return x;};}
 // Разметку, вставленную мимо render/openSheet (меню, сага, газета), метим наблюдателем — один проход за кадр
 {let q=0;try{new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{kbd81Mark(document.body);}catch(e){errQuiet(e);}});})
   .observe(document.body,{childList:true,subtree:true});}catch(e){errQuiet(e);}}
