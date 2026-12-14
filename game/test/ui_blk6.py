@@ -104,7 +104,7 @@ with sync_playwright() as p:
     # ---------- 8.10: «Финансы» — шестая вкладка ----------
     load(pg, 'ford-1957-06')
     tabs = pg.evaluate("()=>[...document.querySelectorAll('.tabs .tab')].filter(b=>!b.hidden).map(b=>b.dataset.t).join(',')")
-    CK(tabs == 'plant,fin,models,market,race,log', '8.10: шесть вкладок, «Финансы» — после «Завода»: ' + tabs)
+    CK(tabs == 'plant,models,fin,market,race,log', '8.10, 81.8: шесть вкладок — Завод · Модели · Финансы · Рынок · Гонки · Империя: ' + tabs)
     pg.click('.tab[data-t=fin]'); pg.wait_for_timeout(400)
     vis = pg.evaluate(VIS)
     CK(all(x in vis for x in ('fc-finhead80', 'fc-finpl80', 'fc-finsrc80', 'fc-finown80', 'fc-fininv80')), 'вкладка «Финансы»: касса, доходы и расходы, где взять деньги, совладельцы, вложения')
