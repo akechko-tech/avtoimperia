@@ -1,0 +1,160 @@
+id	event	year	month	months_out	race_or_place	text_ru	source_url
+a_boillot	injury	1921			Подъём в гору Санвенье	Андре Буайо в 1921 году тяжело разбился на подъёме Санвенье: его Talbot-Darracq врезался в дерево и загорелся, пассажир погиб, а сам Буайо сломал челюсть.	https://www.motorsportmagazine.com/archive/article/december-2003/98/oh-brother-which-art-thou
+a_boillot	death	1932	6		Тренировка подъёма Ар, Ла-Шатр	Андре Буайо разбился 5 июня 1932 года на тренировке перед подъёмом Ар возле Ла-Шатра и скончался 8 июня в больнице Шатору.	https://en.wikipedia.org/wiki/Andr%C3%A9_Boillot
+andretti	retire	1994			Полный сезон «Индикара»	Марио Андретти завершил карьеру в «Индикаре» в 1994 году, после чего выступал лишь в отдельных гонках на выносливость.	https://en.wikipedia.org/wiki/Mario_Andretti
+andretti	to_mismatch	2000			24 часа Ле-Мана	В файле to=1994, но Марио Андретти ещё выступал в Ле-Мане до 2000 года.	https://en.wikipedia.org/wiki/Mario_Andretti
+arcangeli	death	1931	5		Тесты на автодроме Монцы	Луиджи Арканджели погиб 23 мая 1931 года на тестах сдвоенной Alfa Romeo в Монце.	https://en.wikipedia.org/wiki/Luigi_Arcangeli
+ascari	death	1925	7		Гран-при Франции, Монлери	Антонио Аскари погиб 26 июля 1925 года на Гран-при Франции в Монлери, лидируя на Alfa Romeo P2.	https://en.wikipedia.org/wiki/Antonio_Ascari
+ascari_a	death	1955	5		Тест Ferrari, Монца	Альберто Аскари погиб 26 мая 1955 года на тестах спорткара Ferrari в Монце, через четыре дня после падения в бухту в Монако.	https://en.wikipedia.org/wiki/Alberto_Ascari
+barnato	retire	1930	6		24 часа Ле-Мана	Вулф Барнато завершил гоночную карьеру после третьей подряд победы на 24 часах Ле-Мана в 1930 году.	https://en.wikipedia.org/wiki/Woolf_Barnato
+behra	death	1959	8		Гонка на АФУСе, Берлин	Жан Бера погиб 1 августа 1959 года в спортивной гонке на берлинском АФУСе.	https://en.wikipedia.org/wiki/Jean_Behra
+bell	to_mismatch	1996			24 часа Ле-Мана	В файле to=1995, но Дерек Белл участвовал в 24 часах Ле-Мана до 1996 года включительно.	https://en.wikipedia.org/wiki/Derek_Bell_(racing_driver)
+benoist	retire	1937	6		24 часа Ле-Мана	Робер Бенуа сложил руль после победы на 24 часах Ле-Мана 1937 года и остался руководить гоночным отделом Bugatti.	https://en.wikipedia.org/wiki/Robert_Benoist
+berger	injury	1989	4	1	Гран-при Сан-Марино, Имола	Герхард Бергер получил ожоги и сломал рёбра в огненной аварии на Гран-при Сан-Марино 1989 года и пропустил только Гран-при Монако.	https://en.wikipedia.org/wiki/Gerhard_Berger
+berger	retire	1997	10		Гран-при Европы, Херес	Герхард Бергер завершил карьеру после Гран-при Европы 1997 года в Хересе, где финишировал четвёртым.	https://en.wikipedia.org/wiki/Gerhard_Berger
+bira	to_mismatch	1955			Гран-при Новой Зеландии, Ардмор	В файле to=1954, но принц Бира гонялся и в 1955 году: выиграл Гран-при Новой Зеландии в январе и завершил карьеру в конце сезона.	https://en.wikipedia.org/wiki/Prince_Bira
+birkin	death	1933	6		Гран-при Триполи (ожог), Лондон	Тим Биркин скончался 22 июня 1933 года от заражения крови после ожога о выхлопную трубу на Гран-при Триполи.	https://en.wikipedia.org/wiki/Tim_Birkin
+bordino	death	1928	4		Тренировка, Алессандрия	Пьетро Бордино погиб в апреле 1928 года на тренировке в Алессандрии.	https://en.wikipedia.org/wiki/Pietro_Bordino
+borzacchini	death	1933	9		Гран-при Монцы, Монца	Баконин Борцаккини погиб 10 сентября 1933 года на Гран-при Монцы, не справившись с разлитым маслом.	https://en.wikipedia.org/wiki/Baconin_Borzacchini
+brabham	retire	1970			Гран-при Мексики	Джек Брэбем завершил карьеру в Формуле-1 после сезона 1970 года; позже выступал в спорткарах до 1984 года.	https://en.wikipedia.org/wiki/Jack_Brabham
+brilli_peri	death	1930			Гран-при Триполи (тренировка)	Граф Гастоне Брилли-Пери погиб в 1930 году на тренировке перед Гран-при Триполи.	https://en.wikipedia.org/wiki/Gastone_Brilli-Peri
+brooks	injury	1956	7	1	Гран-при Великобритании, Сильверстоун	Тони Брукс разбился в Гран-при Великобритании 1956 года и получил травмы; позднее, в 1957-м, снова пострадал в аварии на Ле-Мане.	https://en.wikipedia.org/wiki/Tony_Brooks_(racing_driver)
+bruce_brown	death	1912	10		Тренировка Гран-при США, Вокеша (Висконсин)	Дэвид Брюс-Браун погиб в октябре 1912 года на тренировке перед Гран-при США в Висконсине вместе с механиком Тони Скудерали.	https://en.wikipedia.org/wiki/David_Bruce-Brown
+bryan	death	1960	6		Чемпионская гонка, Лэнгхорн	Джимми Брайан погиб 19 июня 1960 года в аварии на трассе Лэнгхорн — в тот же день, что и два пилота на Гран-при Бельгии.	https://en.wikipedia.org/wiki/Jimmy_Bryan
+burman	death	1916	4		Гонка в Короне (Калифорния)	Боб Бёрман погиб 8 апреля 1916 года в Короне вместе с механиком Эриком Шрадером: на его Peugeot лопнула шина.	https://en.wikipedia.org/wiki/Bob_Burman
+campari	death	1933	9		Гран-при Италии, Монца	Джузеппе Кампари погиб 10 сентября 1933 года на Гран-при Италии в Монце, лидируя в гонке, — машина скользнула на пролитом масле.	https://en.wikipedia.org/wiki/Giuseppe_Campari
+caracciola	injury	1933	4	11	Гран-при Монако, тренировка	Рудольф Караччола тяжело сломал бедро в аварии на тренировке Гран-при Монако 1933 года и почти год не выступал.	https://en.wikipedia.org/wiki/Rudolf_Caracciola
+caracciola	end_injury	1952	5		Гран-при Берна, Бремгартен	Рудольф Караччола разбился в мае 1952 года в гонке спорткаров в Бремгартене, и эта авария положила конец его карьере.	https://en.wikipedia.org/wiki/Rudolf_Caracciola
+castellotti	death	1957	3		Тесты Ferrari, Модена	Эудженио Кастеллотти погиб 14 марта 1957 года на тестах Ferrari на автодроме Модены.	https://en.wikipedia.org/wiki/Eugenio_Castellotti
+charron	to_mismatch	1903			Сезон 1903 года	В файле to=1902, но Фернан Шаррон выступал ещё в 1903 году и ушёл после неудачного сезона, возглавив завод Клемана.	https://en.wikipedia.org/wiki/Fernand_Charron
+charron	retire	1903			Сезон 1903 года	Фернан Шаррон завершил гоночную карьеру после неудачного сезона 1903 года и стал управляющим заводом Клемана.	https://en.wikipedia.org/wiki/Fernand_Charron
+chiron	to_mismatch	1955	5		Гран-при Монако	В файле to=1958, но последняя гонка Луи Широна — Гран-при Монако 1955 года (шестое место в 55 лет).	https://en.wikipedia.org/wiki/Louis_Chiron
+chiron	retire	1938			Гран-при	Луи Широн ушёл из гонок в 1938 году, но после войны вернулся и выиграл два Гран-при Франции.	https://en.wikipedia.org/wiki/Louis_Chiron
+clark	death	1968	4		Гонка Формулы-2, Хоккенхайм	Джим Кларк погиб 7 апреля 1968 года на гонке «Формулы-2» в Хоккенхайме.	https://en.wikipedia.org/wiki/Jim_Clark
+collins	death	1958	8		Гран-при Германии, Нюрбургринг	Питер Коллинз разбился 3 августа 1958 года на Гран-при Германии на Нюрбургринге и скончался в больнице Бонна.	https://en.wikipedia.org/wiki/Peter_Collins_(racing_driver)
+cooper	injury	1914			Сезон 1914 года	Эрл Купер получил травму и почти весь сезон 1914 года пропустил, а в 1915-м стартовал лишь после нескольких месяцев.	https://en.wikipedia.org/wiki/Earl_Cooper
+cooper	to_mismatch	1928			Гонки	В файле to=1926, но Эрл Купер окончательно ушёл из гонок только в 1928 году.	https://en.wikipedia.org/wiki/Earl_Cooper
+costantini	retire	1926			Bugatti	Мео Костантини завершил карьеру пилота и возглавил гоночную команду Bugatti, которой руководил до 1935 года.	https://en.wikipedia.org/wiki/Meo_Costantini
+de_knyff	retire	1903			Сезон 1903 года	Рене де Книфф выступал в гонках до 1903 года, а позже возглавил международную спортивную комиссию.	https://en.wikipedia.org/wiki/Ren%C3%A9_de_Knyff
+depalma	to_mismatch	1936			Гонки на серийных автомобилях	В файле to=1925, но Ральф Де Пальма выступал на стоковых машинах и завершил карьеру в 1936 году.	https://en.wikipedia.org/wiki/Ralph_DePalma
+depaolo	injury	1934			Гонка в Барселоне	Питер Де Паоло, объезжая детей на улице, врезался в бордюр в Барселоне и две недели не приходил в сознание.	https://en.wikipedia.org/wiki/Peter_DePaolo
+depaolo	retire	1934	10		Гонки	Питер Де Паоло объявил о завершении карьеры 17 октября 1934 года.	https://en.wikipedia.org/wiki/Peter_DePaolo
+dhill	retire	1999	10		Гран-при Японии, Сузука	Деймон Хилл объявил о завершении карьеры после Гран-при Канады 1999 года и ушёл из гонок по окончании сезона.	https://en.wikipedia.org/wiki/Damon_Hill
+dreyfus	to_mismatch	1955			12 часов Себринга	В файле to=1952, но последней гонкой Рене Дрейфюса были 12 часов Себринга 1955 года.	https://en.wikipedia.org/wiki/Ren%C3%A9_Dreyfus
+duray	to_mismatch	1918			Liberty Sweepstakes, Юниантаун	В файле to=1914, но последняя гонка Артюра Дюре — Liberty Sweepstakes 1918 года в Юниантауне.	https://en.wikipedia.org/wiki/Arthur_Duray
+etancelin	retire	1953			12 часов Касабланки	Филипп Этанселен завершил карьеру в 1953 году после третьего места на 12 часах Касабланки.	https://en.wikipedia.org/wiki/Philippe_%C3%89tancelin
+fagioli	retire	1951	7		Гран-при Франции, Реймс	Луиджи Фаджоли объявил об уходе из Формулы-1 после Гран-при Франции 1951 года.	https://en.wikipedia.org/wiki/Luigi_Fagioli
+fagioli	death	1952	6		Практика перед Гран-при Монако (спорткары), Монте-Карло	Луиджи Фаджоли разбился на тренировке перед гонкой в Монако на Lancia Aurelia и скончался 20 июня 1952 года.	https://en.wikipedia.org/wiki/Luigi_Fagioli
+fangio	injury	1952	6	8	Гонка в Монце (Autodromo GP)	Хуан Мануэль Фанхио сломал шею в аварии в Монце в июне 1952 года и пропустил остаток сезона.	https://en.wikipedia.org/wiki/Juan_Manuel_Fangio
+fangio	retire	1958	7		Гран-при Франции, Реймс	Хуан Мануэль Фанхио завершил карьеру после Гран-при Франции 1958 года.	https://en.wikipedia.org/wiki/Juan_Manuel_Fangio
+farina	injury	1954		1	Суперкортемаджоре, Монца	Джузеппе Фарина получил тяжёлые травмы в гонке Суперкортемаджоре в Монце и провёл 20 дней в больнице.	https://en.wikipedia.org/wiki/Giuseppe_Farina
+farina	retire	1955			После гибели Аскари	Джузеппе Фарина завершил карьеру в Формуле-1 после гибели Альберто Аскари в 1955 году.	https://en.wikipedia.org/wiki/Giuseppe_Farina
+fittipaldi	retire	1980			Формула-1	Эмерсон Фиттипальди завершил карьеру в Формуле-1 в 1980 году, позже вернулся в США и выступал в «Индикаре».	https://en.wikipedia.org/wiki/Emerson_Fittipaldi
+fittipaldi	end_injury	1996	7	0	Мичиган 500	Эмерсон Фиттипальди сломал позвонок в аварии на Мичиган 500 в июле 1996 года и завершил карьеру.	https://en.wikipedia.org/wiki/Emerson_Fittipaldi
+flockhart	death	1962	4		Тренировочный перелёт, Каллиста (Австралия)	Рон Флокхарт погиб 12 апреля 1962 года, разбившись на самолёте Mustang при подготовке к рекордному перелёту Сидней — Лондон.	https://en.wikipedia.org/wiki/Ron_Flockhart_(racing_driver)
+fournier	to_mismatch	1908			Гран-при США (Саванна)	В файле to=1907, но Анри Фурнье выступал и в 1908 году — на Гран-при США в Саванне он стал восьмым.	https://en.wikipedia.org/wiki/Henri_Fournier
+foyt	injury	1990		9	Гонка «Чамп-кар», Роуд-Америка	Эй Джей Фойт сильно повредил ноги и ступни в аварии на трассе Роуд-Америка в 1990 году и вернулся лишь на Инди-500 1991 года.	https://en.wikipedia.org/wiki/A._J._Foyt
+foyt	to_mismatch	1994	8		Брикярд 400 (NASCAR), Индианаполис	В файле to=1992, но Эй Джей Фойт закончил выступления в «Индикаре» в 1993 году, а его последней гонкой NASCAR стал Брикярд 400 1994 года.	https://en.wikipedia.org/wiki/A._J._Foyt
+g_boillot	death	1916			Воздушный бой близ Бар-ле-Дюка	Жорж Буайо, ставший лётчиком-истребителем, погиб в 1916 году, сбитый в бою с пятью «фоккерами» близ Бар-ле-Дюка.	https://en.wikipedia.org/wiki/Georges_Boillot
+g_chevrolet	death	1920	11		Гонка на Беверли-Хиллз-спидвее	Гастон Шевроле погиб 25 ноября 1920 года на деревянном треке в Беверли-Хиллз, уже обеспечив себе титул чемпиона AAA.	https://en.wikipedia.org/wiki/Gaston_Chevrolet
+g_masetti	death	1926	4		Тарга Флорио, Склафани-Баньи	Граф Джулио Мазетти погиб 25 апреля 1926 года на Тарга Флорио на Сицилии, управляя Delage под номером 13.	https://en.wikipedia.org/wiki/Giulio_Masetti
+ghill	injury	1969	10	5	Гран-при США, Уоткинс-Глен	Грэм Хилл сломал обе ноги в аварии на Гран-при США 1969 года и вернулся в гонки только весной 1970-го.	https://en.wikipedia.org/wiki/Graham_Hill
+ghill	retire	1975	4		Гран-при Монако	Грэм Хилл объявил об уходе из гонок весной 1975 года и в ноябре погиб в авиакатастрофе.	https://en.wikipedia.org/wiki/Graham_Hill
+gonzalez	injury	1954	9	2	Турист Трофи, Дандрод	Хосе Фройлан Гонсалес сломал руку в аварии на Турист Трофи в Дандроде в сентябре 1954 года.	https://en.wikipedia.org/wiki/Jos%C3%A9_Froil%C3%A1n_Gonz%C3%A1lez
+gurney	injury	1960	6	1	Гран-при Нидерландов, Зандфорт	Дэн Герни сломал руку в тяжёлой аварии на Гран-при Нидерландов 1960 года, когда погиб юный зритель.	https://en.wikipedia.org/wiki/Dan_Gurney
+gurney	retire	1970			Формула-1 и Трансам	Дэн Герни ушёл из гонок после 1970 года и стал владельцем команды All American Racers.	https://en.wikipedia.org/wiki/Dan_Gurney
+gvilleneuve	death	1982	5		Гран-при Бельгии (квалификация), Золдер	Жиль Вильнёв погиб 8 мая 1982 года в квалификации Гран-при Бельгии в Золдере.	https://en.wikipedia.org/wiki/Gilles_Villeneuve
+hakkinen	injury	1995	11	4	Гран-при Австралии (тренировка), Аделаида	Мика Хаккинен получил тяжёлую травму головы в аварии на тренировке Гран-при Австралии 1995 года и пропустил около четырёх месяцев.	https://en.wikipedia.org/wiki/Mika_H%C3%A4kkinen
+hakkinen	to_mismatch	2001	10		Гран-при Японии, Сузука	В файле to=2000, но Мика Хаккинен ушёл на «перерыв» только после сезона 2001 года.	https://en.wikipedia.org/wiki/Mika_H%C3%A4kkinen
+hamilton_d	injury	1958	6	2	24 часа Ле-Мана	Данкан Гамильтон получил травмы в аварии на 24 часах Ле-Мана 1958 года, борясь за лидерство на Jaguar D-Type.	https://en.wikipedia.org/wiki/Duncan_Hamilton_(racing_driver)
+hamilton_d	retire	1959			После гибели Хоторна	Данкан Гамильтон завершил карьеру в 1959 году после гибели друга Майка Хоторна и занялся гаражным бизнесом.	https://en.wikipedia.org/wiki/Duncan_Hamilton_(racing_driver)
+harroun	retire	1911	5		Инди-500, Индианаполис	Рэй Харроун ушёл из гонок сразу после победы в первой Инди-500 1911 года и вернулся к инженерной работе.	https://en.wikipedia.org/wiki/Ray_Harroun
+hartz	end_injury	1927		24	Гонка на Рокингем-спидвее, Салем (Нью-Гэмпшир)	Гарри Харц получил тяжёлые ожоги и травмы в аварии на Рокингеме в 1927 году, два года провёл в больницах и больше не гонялся.	https://en.wikipedia.org/wiki/Harry_Hartz
+hawthorn	retire	1958	10		Гран-при Марокко	Майк Хоторн объявил об уходе из гонок сразу после победы в чемпионате 1958 года, потрясённый гибелью Питера Коллинза.	https://en.wikipedia.org/wiki/Mike_Hawthorn
+hepburn	death	1948	5		Тренировка Инди-500, Индианаполис	Ральф Хепберн погиб 16 мая 1948 года на тренировке перед Инди-500 на Индианаполисском автодроме.	https://en.wikipedia.org/wiki/Ralph_Hepburn
+hulme	retire	1974	10		Гран-при США, Уоткинс-Глен	Денни Халм завершил карьеру в Формуле-1 после сезона 1974 года и вернулся в Новую Зеландию.	https://en.wikipedia.org/wiki/Denny_Hulme
+hunt	retire	1979	6		Команда Wolf	Джеймс Хант объявил об уходе из Формулы-1 8 июня 1979 года, посреди сезона.	https://en.wikipedia.org/wiki/James_Hunt
+ickx	injury	1976	10	8	Гран-при США, Уоткинс-Глен	Жаки Икс тяжело разбился на Гран-при США 1976 года в Уоткинс-Глене (травмы лодыжек) и после этого выступал в Формуле-1 лишь эпизодически.	https://en.wikipedia.org/wiki/Jacky_Ickx
+jenatzy	death	1913	12		Охотничий несчастный случай, Эбе-ла-Нев	Камиль Женатци погиб 8 декабря 1913 года на охоте: друг принял его за зверя, и он истёк кровью по дороге в больницу.	https://en.wikipedia.org/wiki/Camille_Jenatzy
+junek	retire	1928	7		Гран-при Германии, Нюрбургринг	Элишка Юнекова ушла из гонок после гибели мужа Венцеслава на Гран-при Германии 1928 года на Нюрбургринге.	https://en.wikipedia.org/wiki/Eli%C5%A1ka_Junkov%C3%A1
+keech	death	1929	6		Альтуна 200, Типтон (Пенсильвания)	Рэй Кич погиб 15 июня 1929 года в гонке в Альтуне, через шестнадцать дней после победы в Инди-500.	https://en.wikipedia.org/wiki/Ray_Keech
+kl_guinness	retire	1924			Гран-при Сан-Себастьяна	Кенелм Ли Гиннесс прекратил гонки после аварии 1924 года и позже занялся бизнесом и яхтингом.	https://en.wikipedia.org/wiki/Kenelm_Lee_Guinness
+kling	injury	1955	5	1	Милле Милья	Карл Клинг сломал рёбра в аварии на Милле Милья 1955 года и пропустил Гран-при Монако.	https://en.wikipedia.org/wiki/Karl_Kling
+kling	retire	1955			Mercedes-Benz	Карл Клинг ушёл из гонок вместе с Mercedes после 1955 года и возглавил спортивный отдел фирмы до 1968 года.	https://en.wikipedia.org/wiki/Karl_Kling
+lang	retire	1954	7		Гран-при Франции, Реймс	Герман Ланг завершил карьеру после Гран-при Франции 1954 года, где вылетел с трассы, и вернулся на завод Mercedes.	https://en.wikipedia.org/wiki/Hermann_Lang
+lauda	injury	1976	8	1.5	Гран-при Германии, Нюрбургринг	Ники Лауда получил тяжёлые ожоги в аварии на Гран-при Германии 1 августа 1976 года и вернулся через шесть недель, пропустив две гонки.	https://en.wikipedia.org/wiki/Niki_Lauda
+lauda	retire	1979	9		Гран-при Канады	Ники Лауда в октябре 1979 года внезапно ушёл из гонок, но вернулся в 1982-м и окончательно завершил карьеру после сезона 1985 года.	https://en.wikipedia.org/wiki/Niki_Lauda
+lautenschlager	retire	1924			Mercedes	Кристиан Лаутеншлегер завершил карьеру в 1924 году после безуспешных выступлений с компрессорными Mercedes.	https://en.wikipedia.org/wiki/Christian_Lautenschlager
+levassor	injury	1896	9	6	Париж — Марсель — Париж	Эмиль Левассор тяжело разбился в гонке Париж — Марсель — Париж 1896 года, пытаясь не задавить собаку, и так и не оправился от травм.	https://en.wikipedia.org/wiki/Emile_Levassor
+levassor	death	1897	4		Париж (последствия аварии 1896 года)	Эмиль Левассор скончался 14 апреля 1897 года в Париже от травм, полученных в гонке Париж — Марсель — Париж.	https://en.wikipedia.org/wiki/Emile_Levassor
+levegh	retire	1901			Mors	Левег (Альфред Вельге) оставил гонки в зените славы из-за слабого здоровья, а в феврале 1904 года умер в По от болезни лёгких.	https://en.wikipedia.org/wiki/Alfred_Velghe
+levegh	death	1904	2		По (болезнь)	Левег (Альфред Вельге) скончался 29 февраля 1904 года в По от туберкулёза или болезни лёгких, в 33 года.	https://en.wikipedia.org/wiki/Alfred_Velghe
+lockhart	death	1928	4		Попытка рекорда скорости, Дейтона-Бич	Фрэнк Локхарт погиб 25 апреля 1928 года в Дейтоне при попытке рекорда скорости: на «Блэк Хоке» взорвалась шина.	https://en.wikipedia.org/wiki/Frank_Lockhart_(racing_driver)
+m_renault	death	1903	5		Париж — Мадрид	Марсель Рено погиб в мае 1903 года в гонке Париж — Мадрид: ослеплённый пылью, он не увидел поворот и разбился близ Пуатье.	https://en.wikipedia.org/wiki/Marcel_Renault
+mansell	injury	1987	10	1	Гран-при Японии, Сузука	Найджел Мэнселл повредил спину в аварии на тренировке Гран-при Японии 1987 года и пропустил две последние гонки сезона.	https://en.wikipedia.org/wiki/Nigel_Mansell
+materassi	death	1928	9		Гран-при Италии, Монца	Эмилио Матерасси погиб 9 сентября 1928 года на Гран-при Италии в Монце вместе с двадцатью с лишним зрителями.	https://en.wikipedia.org/wiki/Emilio_Materassi
+mclaren	death	1970	6		Тесты в Гудвуде	Брюс Макларен погиб 2 июня 1970 года на тестах своего Can-Am-автомобиля на трассе в Гудвуде.	https://en.wikipedia.org/wiki/Bruce_McLaren
+mears	injury	1984			Санэр (гонка «Индикара»), Канада	Рик Мирс получил тяжёлые травмы ног в аварии на трассе Санэр в 1984 году и надолго выбыл из гонок.	https://en.wikipedia.org/wiki/Rick_Mears
+mears	retire	1992	12		Team Penske	Рик Мирс объявил об уходе из гонок на рождественском вечере команды Penske в конце 1992 года, после аварии на Инди-500.	https://en.wikipedia.org/wiki/Rick_Mears
+merz	death	1933	5		Авусренне, Берлин	Отто Мерц погиб в 1933 году в Берлине на трассе АФУС, куда вернулся за руль Mercedes после полуотставки.	https://en.wikipedia.org/wiki/Otto_Merz
+meyer	retire	1939			Инди-500	Луис Мейер закончил карьеру после Инди-500 1939 года, в котором стартовал вторым.	https://en.wikipedia.org/wiki/Louis_Meyer
+moss	end_injury	1962	4	12	Трофей Гловера, Гудвуд	Стирлинг Мосс потерпел аварию в Гудвуде 23 апреля 1962 года, месяц пролежал в коме и больше не вернулся в профессиональные гонки.	https://en.wikipedia.org/wiki/Stirling_Moss
+mouton	retire	1986			Ралли	Мишель Мутон объявила о завершении карьеры в октябре 1986 года, после запрета машин группы B.	https://en.wikipedia.org/wiki/Mich%C3%A8le_Mouton
+mschumacher	injury	1999	7	3	Гран-при Великобритании, Сильверстоун	Михаэль Шумахер сломал ногу в аварии на повороте Стоу на Гран-при Великобритании 1999 года и пропустил шесть этапов.	https://en.wikipedia.org/wiki/Michael_Schumacher
+mulford	retire	1922			Гонки на треках	Ральф Малфорд ушёл с гоночных треков после 1922 года, но ещё несколько лет выступал в подъёмах на холм.	https://en.wikipedia.org/wiki/Ralph_Mulford
+murphy	death	1924	9		Гонка на грунтовом овале, Сиракьюс	Джимми Мёрфи погиб 15 сентября 1924 года на грунтовом овале в Сиракьюсе, когда его машина пробила внутреннее ограждение.	https://en.wikipedia.org/wiki/Jimmy_Murphy_(racing_driver)
+musso	injury	1956	5	2	1000 км Нюрбургринга	Луиджи Муссо разбился на спорткаре на Нюрбургринге в 1956 году, что оборвало его сезон.	https://en.wikipedia.org/wiki/Luigi_Musso
+musso	death	1958	7		Гран-при Франции, Реймс	Луиджи Муссо смертельно травмирован 6 июля 1958 года на Гран-при Франции в Реймсе: его Ferrari перевернулась на 10-м круге.	https://en.wikipedia.org/wiki/Luigi_Musso
+nazzaro	to_mismatch	1929			Гонки	В файле to=1924, но Феличе Надзаро гонялся до 1929 года, до 48 лет.	https://en.wikipedia.org/wiki/Felice_Nazzaro
+nuvolari	retire	1950	4		Подъём в гору, Палермо	Тацио Нуволари провёл последнюю гонку 10 апреля 1950 года в Палермо и не объявлял официально об уходе; позже его разбил инсульт.	https://en.wikipedia.org/wiki/Tazio_Nuvolari
+oldfield	retire	1918			Гонки	Барни Олдфилд ушёл из гонок в 1918 году, но продолжал выступать с шоу и сниматься в кино.	https://en.wikipedia.org/wiki/Barney_Oldfield
+parry_thomas	death	1927	3		Попытка рекорда, Пендин-Сэндс	Джон Парри-Томас погиб 3 марта 1927 года на пляже Пендин при попытке вернуть рекорд скорости на «Бабсе».	https://en.wikipedia.org/wiki/John_Godfrey_Parry-Thomas
+peterson	death	1978	9		Гран-при Италии, Монца	Ронни Петерсон скончался 11 сентября 1978 года от травм, полученных в аварии на старте Гран-при Италии в Монце.	https://en.wikipedia.org/wiki/Ronnie_Peterson
+phill	to_mismatch	1967			BOAC 500, Брэндс-Хэтч	В файле to=1964, но Фил Хилл гонял до 1966 года в Формуле-1 и закончил в 1967-м победой в BOAC 500 на Chaparral.	https://en.wikipedia.org/wiki/Phil_Hill
+piquet	injury	1987	5	0.5	Гран-при Сан-Марино, Имола	Нельсон Пике получил сотрясение мозга в аварии на Тамбурелло в Имоле в 1987 году и пропустил гонку.	https://en.wikipedia.org/wiki/Nelson_Piquet
+piquet	to_mismatch	1992	5		Инди-500, Индианаполис	В файле to=1991, но в мае 1992 года Пике разбился на тренировке Инди-500 и сильно повредил ноги.	https://en.wikipedia.org/wiki/Nelson_Piquet
+prost	retire	1993	11		Гран-при Австралии, Аделаида	Ален Прост завершил карьеру после победного сезона 1993 года и Гран-при Австралии.	https://en.wikipedia.org/wiki/Alain_Prost
+resta	death	1924	9		Попытка рекорда, Бруклендс	Дарио Реста погиб 3 сентября 1924 года на Бруклендсе при попытке установить рекорд скорости.	https://en.wikipedia.org/wiki/Dario_Resta
+rindt	death	1970	9		Гран-при Италии (тренировка), Монца	Йохен Риндт погиб 5 сентября 1970 года на тренировке перед Гран-при Италии в Монце и стал чемпионом мира посмертно.	https://en.wikipedia.org/wiki/Jochen_Rindt
+robertson	end_injury	1910	9		Кубок Вандербильта (рекогносцировка), Лонг-Айленд	Джордж Робертсон повредил руки в аварии при показе трассы Кубка Вандербильта 1910 года и вынужден был уйти из гонок.	https://en.wikipedia.org/wiki/George_Robertson_(racing_driver)
+rohrl	retire	1987	6		Ралли Акрополис	Вальтер Рёрль закончил выступления в чемпионате мира после Ралли Акрополис 1987 года, когда Audi ушла из ралли.	https://en.wikipedia.org/wiki/Walter_R%C3%B6hrl
+rolt	to_mismatch	1956			Jaguar, длинные гонки	В файле to=1955, но Тони Ролт выступал за заводской Jaguar до конца 1956 года.	https://en.wikipedia.org/wiki/Tony_Rolt
+rolt	retire	1956			Jaguar	Тони Ролт ушёл из гонок в конце 1956 года, чтобы заняться разработкой полного привода Ferguson.	https://en.wikipedia.org/wiki/Tony_Rolt
+rosberg	retire	1986	11		Гран-при Австралии, Аделаида	Кеке Росберг завершил карьеру в Формуле-1 после Гран-при Австралии 1986 года.	https://en.wikipedia.org/wiki/Keke_Rosberg
+rose	retire	1951	5		Инди-500, Индианаполис	Маури Роуз завершил карьеру после аварии на Инди-500 1951 года, где вышел из гонки на 126-м круге.	https://en.wikipedia.org/wiki/Mauri_Rose
+rosemeyer	death	1938	1		Рекордная попытка на автобане Франкфурт — Дармштадт	Бернд Роземайер погиб 28 января 1938 года при попытке установить рекорд скорости на автобане между Франкфуртом и Дармштадтом.	https://en.wikipedia.org/wiki/Bernd_Rosemeyer
+rosier	death	1956	10		Кубок Салона, Монлери	Луи Розье разбился 7 октября 1956 года в гонке спорткаров в Монлери и скончался от травм 29 октября.	https://en.wikipedia.org/wiki/Louis_Rosier
+salvadori	to_mismatch	1965	5		Whitsun Trophy, Гудвуд	В файле to=1960, но Рой Сальвадори гонялся до весны 1965 года (последняя гонка — Whitsun Trophy в Гудвуде на Ford GT40).	https://en.wikipedia.org/wiki/Roy_Salvadori
+seaman	injury	1937	7	1	Гран-при Германии, Нюрбургринг	Ричард Симен получил травмы в Гран-при Германии 1937 года (в аварии с Эрнстом фон Делиусом) и пропустил следующие гонки.	https://en.wikipedia.org/wiki/Richard_Seaman
+seaman	death	1939	6		Гран-при Бельгии, Спа-Франкоршам	Ричард Симен разбился 25 июня 1939 года в Гран-при Бельгии в Спа, врезавшись в дерево на 22-м круге.	https://en.wikipedia.org/wiki/Richard_Seaman
+segrave	retire	1924			Гран-при Сан-Себастьяна	Генри Сигрейв ушёл из гонок на трассе после побед 1924 года и занялся рекордами скорости.	https://en.wikipedia.org/wiki/Henry_Segrave
+senna	death	1994	5		Гран-при Сан-Марино, Имола	Айртон Сенна погиб 1 мая 1994 года на Гран-при Сан-Марино в Имоле, разбившись на повороте Тамбурелло.	https://en.wikipedia.org/wiki/Ayrton_Senna
+shaw	end_injury	1941	5		Инди-500, Индианаполис	Уилбур Шоу разбился на Инди-500 1941 года из-за дефектного колеса и после этого больше не выступал на трассе.	https://en.wikipedia.org/wiki/Wilbur_Shaw
+shelby	retire	1960	10		Здоровье	Кэрролл Шелби в октябре 1960 года прекратил гоночную карьеру по состоянию здоровья.	https://en.wikipedia.org/wiki/Carroll_Shelby
+sommer	death	1950	9		Гран-при Верхней Гаронны, Кадур	Раймон Соммер погиб 10 сентября 1950 года в Гран-при Верхней Гаронны в Кадуре на машине Cooper.	https://en.wikipedia.org/wiki/Raymond_Sommer
+stewart	injury	1966	6	1	Гран-при Бельгии, Спа	Джеки Стюарт серьёзно разбился в дождь на Гран-при Бельгии 1966 года, застряв в машине с пролитым бензином, и пропустил следующий этап.	https://en.wikipedia.org/wiki/Jackie_Stewart
+stewart	retire	1973	10		Гран-при США, Уоткинс-Глен	Джеки Стюарт ушёл из гонок после гибели Франсуа Севера на тренировке в Уоткинс-Глене в 1973 году, пропустив последнюю запланированную гонку.	https://en.wikipedia.org/wiki/Jackie_Stewart
+stuck	to_mismatch	1960			Горные гонки, Германия	В файле to=1939, но Ханс Штук гонялся и после войны и закончил карьеру в 1960 году, став в 60 лет чемпионом Германии по горным гонкам.	https://en.wikipedia.org/wiki/Hans_Stuck
+surtees	injury	1965	9	4	Тренировка в Мосспорт-парке (Канада)	Джон Сёртис тяжело разбился 25 сентября 1965 года на тренировке в Мосспорт-парке на Lola T70 и не выступал несколько месяцев.	https://en.wikipedia.org/wiki/John_Surtees
+surtees	retire	1972			Гран-при Италии	Джон Сёртис завершил карьеру пилота в 1972 году и сосредоточился на своей команде.	https://en.wikipedia.org/wiki/John_Surtees
+szisz	retire	1909			Renault	Ференц Сис в начале 1909 года ушёл из Renault и открыл гараж, а в 1914 году ненадолго вернулся за руль в Гран-при Франции.	https://en.wikipedia.org/wiki/Ferenc_Szisz
+taruffi	retire	1957	5		Милле Милья	Пьеро Таруффи выиграл последнюю Милле Милья в мае 1957 года и после трагедии де Портаго объявил об уходе из спорта.	https://en.wikipedia.org/wiki/Piero_Taruffi
+thery	retire	1908	7		Гран-при Франции, Дьеп	Леон Тери завершил карьеру после Гран-при Франции 1908 года, где сошёл на последнем круге из-за отказа колеса.	https://en.wikipedia.org/wiki/L%C3%A9on_Th%C3%A9ry
+trintignant	injury	1948	7	3	Поддержка Гран-при Швейцарии, Берн	Морис Трентиньян в 1948 году тяжело разбился в гонке перед Гран-при Швейцарии, его сердце на минуту останавливалось, неделю он пролежал в коме.	https://en.wikipedia.org/wiki/Maurice_Trintignant
+trintignant	to_mismatch	1964			Гран-при Италии	В файле to=1960, но последняя запись Мориса Трентиньяна в чемпионате мира — Гран-при Италии 1964 года.	https://en.wikipedia.org/wiki/Maurice_Trintignant
+trips	death	1961	9		Гран-при Италии, Монца	Вольфганг фон Трипс погиб 10 сентября 1961 года на Гран-при Италии в Монце вместе с пятнадцатью зрителями.	https://en.wikipedia.org/wiki/Wolfgang_von_Trips
+unser	injury	1990	7		Мичиган 500 (тренировка)	Эл Ансер сломал бедро, ключицу и рёбра в аварии на тренировке Мичиган 500 в 1990 году в возрасте 51 года.	https://en.wikipedia.org/wiki/Al_Unser
+unser	retire	1994	5		Инди-500, Индианаполис	Эл Ансер объявил о завершении карьеры 17 мая 1994 года, не сумев квалифицироваться на Инди-500.	https://en.wikipedia.org/wiki/Al_Unser
+unser	to_mismatch	1994	5		Инди-500	В файле to=1993, но Эл Ансер пытался квалифицироваться на Инди-500 1994 года и объявил об уходе 17 мая 1994-го.	https://en.wikipedia.org/wiki/Al_Unser
+varzi	death	1948	7		Гран-при Швейцарии (тренировка), Бремгартен	Акилле Варци погиб 1 июля 1948 года на тренировке перед Гран-при Швейцарии в Берне, перевернувшись на мокрой трассе на Alfa Romeo 158.	https://en.wikipedia.org/wiki/Achille_Varzi
+vatanen	injury	1985		17	Ралли Аргентины	Ари Ватанен получил тяжелейшие травмы в аварии на Ралли Аргентины 1985 года и около полутора лет восстанавливался.	https://en.wikipedia.org/wiki/Ari_Vatanen
+veyron	to_mismatch	1953			Послевоенные гонки	В файле to=1939, но Пьер Вейрон гонялся и после войны, по Википедии его карьера длилась до 1953 года.	https://en.wikipedia.org/wiki/Pierre_Veyron
+villoresi	injury	1950			Гран-при Наций, Женева	Луиджи Виллорези в 1950 году вылетел на масле в Женеве, сломал ногу и получил травмы головы; погибли трое зрителей.	https://en.wikipedia.org/wiki/Luigi_Villoresi
+villoresi	retire	1957			Формула-1	Луиджи Виллорези ушёл из Гран-при в 1957 году, но выступал в ралли до 1958 года.	https://en.wikipedia.org/wiki/Luigi_Villoresi
+vukovich	death	1955	5		Инди-500, Индианаполис	Билл Вукович погиб 30 мая 1955 года в аварии на Инди-500 в Индианаполисе, когда лидировал в гонке.	https://en.wikipedia.org/wiki/Bill_Vukovich
+ward	to_mismatch	1966	5		Инди-500	В файле to=1960, но Роджер Уорд гонялся в чемпионате «Индикар» до 1966 года и после Инди-500 того года ушёл на телевидение.	https://en.wikipedia.org/wiki/Rodger_Ward
+wilcox	death	1923	9		Деревянный трек Альтуна (Пенсильвания)	Хауди Уилкокс погиб 4 сентября 1923 года в аварии на деревянном треке в Альтуне.	https://en.wikipedia.org/wiki/Howdy_Wilcox
+williams	retire	1933			Гран-при	Уильям Гровер-Уильямс завершил гоночную карьеру в 1933 году.	https://en.wikipedia.org/wiki/William_Grover-Williams
+williams	to_mismatch	1933			Гран-при	В файле to=1936, но Уильям Гровер-Уильямс ушёл из гонок в 1933 году.	https://en.wikipedia.org/wiki/William_Grover-Williams
+wimille	death	1949	1		Тренировка Гран-при Буэнос-Айреса	Жан-Пьер Вимиль погиб 28 января 1949 года на тренировке перед Гран-при Буэнос-Айреса, врезавшись в дерево на Simca-Gordini.	https://en.wikipedia.org/wiki/Jean-Pierre_Wimille
+zuccarelli	death	1913	6		Тесты перед Гран-при Франции, дорога Нонанкур — Эвре	Паоло Дзуккарелли погиб 19 июня 1913 года на тестах Peugeot перед Гран-при Франции, столкнувшись с повозкой на открытой дороге.	https://it.wikipedia.org/wiki/Paolo_Zuccarelli

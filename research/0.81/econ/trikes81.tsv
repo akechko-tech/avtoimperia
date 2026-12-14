@@ -1,0 +1,119 @@
+country	year	what	value	unit	note	source_url
+JP	1930	production_total	300	units/yr	三輪トラック; JAMA stat yearbook via Kahaku report table 3.2 (fiscal/calendar year as in source)	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1931	production_total	552	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1932	production_total	1511	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1933	production_total	2372	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1934	production_total	3438	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1935	production_total	10358	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1936	production_total	12840	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1937	production_total	15236	units/yr	prewar peak (other source gives 15,230); Daihatsu 5,122 of this	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1938	production_total	10685	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1939	production_total	8194	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1940	production_total	8252	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1941	production_total	4666	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1942	production_total	3821	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1943	production_total	2259	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1944	production_total	1338	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1945	production_total	585	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1946	production_total	3827	units/yr	same table (Hakoda: small 3-wheel 2,692; Daihatsu RJC: national total 2,696 - sources differ)	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1947	production_total	8951	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1948	production_total	20525	units/yr	Kahaku table; Hakoda (小型三輪車, JAMA) gives 16,852 - sources differ by definition	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1949	production_total	27557	units/yr	Kahaku table. Claim 26,727 NOT found in any source opened; closest is 27,557	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1950	production_total	39102	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1951	production_total	44858	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1952	production_total	69255	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1953	production_total	105661	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1954	production_total	92470	units/yr	same table (post-Korean-war slump)	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1955	production_total	89376	units/yr	same table (Katsuragi: ~45k small 3-wheel only - narrower definition)	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1956	production_total	109249	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1957	production_total	112193	units/yr	same table; small (non-kei) 3-wheel peak 111,352 per Hakoda/RJC	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1958	production_total	103898	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1959	production_total	190348	units/yr	same table (kei 3-wheel boom: 83,239 per Hakoda, 116,000 per Senshu paper - differ)	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1960	production_total	283993	units/yr	absolute peak (Hakoda paper: 278,002); claim ~280k confirmed	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1961	production_total	200698	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1962	production_total	133117	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1963	production_total	107002	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1964	production_total	68546	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1965	production_total	41049	units/yr	same table; 3-wheel licence abolished this year	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1966	production_total	31772	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1967	production_total	25156	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1968	production_total	20241	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1969	production_total	16134	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1970	production_total	12958	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1971	production_total	9817	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1972	production_total	4044	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1973	production_total	1743	units/yr	same table	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1974	production_total	740	units/yr	same table; last year of production	https://sts.kahaku.go.jp/albums/abm.php?d=5027&f=abm00010768.pdf&n=065.pdf
+JP	1957	production_small_3w	111352	units/yr	peak of non-kei small three-wheelers (Hakoda; RJC says same)	https://www.i-repository.net/contents/outemon/ir/102/102061208.pdf
+JP	1960	production_kei_3w	190975	units/yr	peak of kei three-wheel trucks; 1961 138,365; 1962 75,567	https://www.i-repository.net/contents/outemon/ir/102/102061208.pdf
+JP	1961	production_kei_3w	138365	units/yr	Hakoda; kei 4-wheel trucks that year 183,232	https://www.i-repository.net/contents/outemon/ir/102/102061208.pdf
+JP	1962	production_kei_3w	75567	units/yr	Hakoda; kei 4-wheel trucks 259,968	https://www.i-repository.net/contents/outemon/ir/102/102061208.pdf
+JP	1960	production_kei_4w	41522	units/yr	kei 4-wheel trucks (Hijet/Sambar era begins); 1963: 313,883	https://www.i-repository.net/contents/outemon/ir/102/102061208.pdf
+JP	1955	production_small_4w_truck	21505	units/yr	small 4-wheel truck; 1956 43,424; 1957 80,083; 1958 90,303; 1959 129,417; 1960 182,789 (4-wheel passed 3-wheel in small-truck class 1957-58)	https://www.i-repository.net/contents/outemon/ir/102/102061208.pdf
+JP	1946	maker_share	54.1	% (Daihatsu)	Daihatsu 1,455 of 2,696 total small 3-wheelers	http://npo-rjc.jp/daihatsu/
+JP	1951	maker_share	Apr-Sep: Daihatsu 6114; Mazda 5531; Mizushima 2351; Orient 2056; Kurogane 1978; Giant 1342; Akitsu 1335; Sunca 695	units (half year)	vs 3,891 four-wheel trucks of Toyota+Nissan+Ohta same half-year	https://www.rakuten.ne.jp/gold/nakabc/auto-3rin/auto3rin-2.htm
+JP	1954	maker_share	Jan-Jul: Mazda 18600; Daihatsu 17119; Mizushima 8188; Kurogane 7609; Giant 4322; Orient 3152	units (7 months)	Mikipress (Jidosha Kogyokai data); Toyota/Nissan small trucks far smaller	https://www.mikipress.com/wp/wp-content/uploads/2022/04/668.pdf
+JP	1955	maker_share	Mazda ~40	% of market	Mazda T-series history page; Mazda became #1 around 1955	https://www.asahi-net.or.jp/~ip3t-nksn/Pages/B-classic/T-series/01History.htm
+JP	1957	maker_share	Daihatsu 35953 of 111352 = 32.3	%	RJC Daihatsu page	http://npo-rjc.jp/daihatsu/
+JP	1959	maker_share	Daihatsu kei 39815 of 83239 = 48	% (kei 3w)	Hakoda	https://www.i-repository.net/contents/outemon/ir/102/102061208.pdf
+JP	1960	maker_share	Daihatsu kei 86411 of 190975 = 45.2	% (kei 3w)	Alt. company breakdown 1960 kei: Midget 86,690; Mazda K360 74,476; Mitsubishi Leo 13,969; Mitsui Humbee 7,868; Hopestar 5,626; Aichi Conie 2,335; Daihatsu+Mazda ~90% of kei 3w (Senshu paper)	https://www.i-repository.net/contents/outemon/ir/102/102061208.pdf
+JP	1953	maker_share	Mazda monthly capacity 3000 after factory expansion	units/month	Mazda 100th anniversary history; Mazda shipped 1t truck first in 1950	https://www2.mazda.com/ja/100th/virtual_museum/history/history002.html
+JP	1957	end	Small 3-wheel trucks overtaken by small 4-wheel trucks in sales (Toyoace SKB 1954, 495k yen by 1957)	year	Katsuragi book says 1957; Kobe paper says 1958 in total small-truck market; Mazda own 3w/4w parity 1962, Daihatsu/Mazda 4w passed 3w in 1963	https://grandprix-book.jp/files/978-4-87687-406-4.pdf
+JP	1947	model	Mizushima TM3A (Shin Mitsubishi) 744cc 1-cyl OHV air-cooled 13.5PS	500 kg payload	First series model 1947 May; 945 units in first year; total Mizushima ~91,050 to 1962	https://www.jsae.or.jp/autotech/3-9.php
+JP	1962	end	Mitsubishi (Mizushima/Mitsubishi-go) exit from small 3-wheelers; TM18B last 1.5L 47PS	year	Nakajima says Mitsubishi and Orient ended 1963	https://ja.wikipedia.org/wiki/%E4%B8%89%E8%8F%B1%E3%83%BB%E3%81%BF%E3%81%9A%E3%81%97%E3%81%BE
+JP	1962	end	Kurogane (Tokyu Kurogane) production stopped after bankruptcy filing Jan 1962	year	KY10 1.5L water-cooled 4-cyl 62PS price 635,000 yen (1961)	http://www.asahi-net.or.jp/~rf7k-inue/izen/no-9/kurogane/kurogane.html
+JP	1963	end	Mitsui Seiki (Orient) three-wheelers ended; Hopestar exit 1965	year	Orient ended 1963 per Katsuragi/Nakajima; Aichi Kikai (Giant) exit year not found; Hopestar 1965 per Nakajima	https://www.rakuten.ne.jp/gold/nakabc/auto-3rin/auto3rin-2.htm
+JP	1965	end	Only Daihatsu and Mazda remain in 3-wheelers; licence for 3-wheel driving abolished	year	Nakajima, Wikipedia	https://www.rakuten.ne.jp/gold/nakabc/auto-3rin/auto3rin-2.htm
+JP	1938	model	Mazda GA 669cc SV 1-cyl 13.7hp	500 kg payload	postwar kept to 1949	https://www.mikipress.com/m-base/2024/03/6044
+JP	1949	model	Mazda GB (Apr 1949) 701cc SV 1-cyl 15.2hp	500 kg payload	GB launched Apr 1949; export to India resumed Aug 1949	https://www.mikipress.com/m-base/2024/03/6044
+JP	1950	model	Mazda CT (Sep 1950) 1157cc V-twin OHV 32hp (with self starter)	1 t payload; first 1t class; CTL 1952 2 t	CTL (1952) added roof, 2 t; first 1-t three-wheeler class in industry	https://www.mikipress.com/m-base/2024/03/6044
+JP	1949	model	Daihatsu SSH/SSR 750kg class, V-twin 1000cc	750 kg	SSR 1950; V-twin replaced single cyl	https://grandprix-book.jp/wp/wp-content/uploads/2021/02/978-4-87687-381-4.pdf
+JP	1957	model	Daihatsu Midget DKA (Aug 1957) 249cc 2-stroke 1-cyl 10PS	300 kg payload; 60km/h; bar handle	MP4 1960 350kg; MP5 305cc 12ps 1962	https://jsae.or.jp/autotech/category3/3-13
+JP	1957	price	184000	yen	Midget DKA list price per Kurukura/Hyogo-Mitsubishi; Meisha and Nakajima say 235,000 - sources conflict	https://www.hyogo-mitsubishi.com/news/car20181221120000.html
+JP	1957	price	235000	yen	Midget DKA alternative price (Meisha; Nakajima)	https://meisha.co.jp/?p=5338/3
+JP	1957	end	Midget total production 316,891 (1957-Dec 1971)	units	Meisha; Kurukura says ~317,000; RJC says last 1971 2,509	https://meisha.co.jp/?p=5338/3
+JP	1959	model	Mazda K360 kei 3-wheel (May 1959) 356cc air-cooled V2 11ps 65km/h	kei class; ends Mar 1969	Mazda T600 (Jun 1959)	https://www.mikipress.com/m-base/2024/03/6044
+JP	1959	model	Mazda T1100 (Oct 1959) 1139cc 46PS 1-1.5t; T1500 1484cc 60PS 2t; water-cooled 4-cyl	payload 1-2 t	3-wheel T-series, front brakes first time	https://www.asahi-net.or.jp/~ip3t-nksn/Pages/B-classic/T-series/01History.htm
+JP	1962	model	Mazda T2000 (Apr 1962) 1985cc water-cooled 4-cyl 81PS 100km/h	2000 kg payload; body 6.08m	Production 1962-1970 then order-built to 1974; 1974 end	http://www.mokutancar.com/html/t2000.html
+JP	1965	price	680000	yen	Mazda T2000 13-shaku long body price after 1965 update; 4-wheel advantage shrunk to under 100,000 yen	http://www.mokutancar.com/html/t2000.html
+JP	1974	end	Mazda T2000 order-production stopped (last Japanese small three-wheeler); Daihatsu 3w exit 1972	year	Mazda 1970 from series to order-built	https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%84%E3%83%80%E3%83%BBT2000
+JP	1943	price	2150	yen	Daihatsu 750 standard price; 1945 4,700; 1946 23,400; 1947 71,721; 1948 130,388; 1949 160,000 (official controlled prices)	https://da.lib.kobe-u.ac.jp/da/kernel/81005206/81005206.pdf
+JP	1950	price	205000	yen	Daihatsu 750 standard; 1951 295,000; 1952 330,000; 1953 340,000 (after price control ended Oct 1949)	https://da.lib.kobe-u.ac.jp/da/kernel/81005206/81005206.pdf
+JP	1954	price	425000	yen	1-t trucks Nov 1954 Tokyo: Mazda CLY 425,000; Daihatsu SY 440,000; Kurogane KD 450,000; vs Toyopet Light Truck SKB 625,000	https://www.mikipress.com/wp/wp-content/uploads/2022/04/668.pdf
+JP	1957	price	460000	yen	1-t full-cab Orient/Giant 46x,000 yen; Toyoace 495,000; Suzulight pickup 415,000	https://www.mikipress.com/wp/wp-content/uploads/2022/04/668.pdf
+JP	1955	price	300000	yen	Mizushima TM6 750kg budget model about 100,000 yen cheaper than TM5	https://www.asahi-net.or.jp/~ip3t-nksn/Pages/B-classic/Qrp820.htm
+JP	1961	price	635000	yen	Kurogane KY10 (1.5L 4-cyl 62PS)	http://www.asahi-net.or.jp/~rf7k-inue/izen/no-9/kurogane/kurogane.html
+JP	1952	payload	750cc class 500->750 kg; 1000cc 1 t; 1200cc 1.5 t; 1500cc 2 t (class rules after 1952)	kg	750kg class share 58% in 1952 -> 9% in 1957; 2 t class 2% -> 38%	https://ja.wikipedia.org/wiki/オート三輪
+JP	1960	decline_reason	Small car limit raised 1500->2000cc Sep 1960 enabling 4-wheel 2t trucks; Daihatsu Hijet (Oct-Nov 1960) and Mazda B360 (1961), Subaru Sambar (1961) kei 4-wheelers overtook kei 3w	text	Also instability in curves, cabin comfort, price gap to 4-wheel narrowed; 1965 3-wheel licence abolished	https://ja.wikipedia.org/wiki/オート三輪
+IT	1948	model	Piaggio Ape A: 125cc Vespa engine, 200 kg payload, 170,000 lire	lire	launched 1948; Ape C 1956 350 kg; MP 1966 190cc; Ape 50 1969; Apecar 1971 220cc; Ape Car diesel 422cc 1984; Max 900 kg 1986	https://it.motor1.com/news/345650/storia-ape-piaggio
+IT	2018	production_total	6000000	units cumulative	Piaggio own count of Apes worldwide 1948-2018; estimate by company	https://microcarfan.com/piaggio-ape
+IT	1969	production_total	5467	units/yr	ESTIMATE from chassis number range Ape 50 (1001-6467); 1970 3,991; 1971 4,638	https://www.mondoape.com/mondoape/telai
+IT	1950	production_total	10685	units (1948-1950 cumulative)	ESTIMATE from chassis numbers Ape 125 A1T-A11T (1947-1950: 1-10685); 1951-52: 10686-20156 = 9,471	https://www.mondoape.com/mondoape/telai
+IT	1984	production_total	9450	units/yr	ESTIMATE from chassis ranges Ape TM (ATM2T): 1984 9,450; 1985 9,760; 1986 7,865; 1987 7,572; 1988 6,803; 1989 5,147; 1990 4,893; 1991 5,285; 1992 4,258	https://www.mondoape.com/mondoape/telai
+IT	2018	production_total	10000	units/yr	Pontedera output still about 10,000/yr (2018 article)	https://www.panorama.it/lifestyle/ape-piaggio-70-anni-storia-foto
+IT	1946	production_total	38597	units	Moto Guzzi Ercole total 1946-1976, 498cc single, 1500 kg payload (de.wikipedia: ~38,000 to 1980)	https://www.motorwebmuseum.it/luoghi/mandello-del-lario/un-motocarro-di-nome-ercole
+IT	1946	model	Moto Guzzi Ercole: 498cc single-cylinder 4-stroke, 17.8 PS (13.1 kW), 60 km/h	payload 1500 kg	prewar motocarro line 1928-42: 5,143 units	https://de.wikipedia.org/wiki/Moto_Guzzi_Ercole
+IT	1954	production_total	4160	units	MV Agusta Centauro motocarro 150cc 350 kg (MV 150 ql 3,5); later RF B 1,610; TTB 235cc 590 kg 2,630	https://www.glaagusta.org/motomv/storia%20commerciale%20MV%20Agusta%20rev%20novembre%202010.pdf
+IT	1945	model	Aermacchi Macchi MB1 (Macchitre) 750cc three-wheel truck with closed cab and steering wheel	text	Also Cavaliere 125/150 motocarro 1954	https://aermacchimoto.com/storia
+IT	1972	end	Innocenti Lambretta Lambro motocarro (FB 1949, FD 1952 one-front-wheel) built until Jan 1972	year	numbers not found	https://microcarfan.com/piaggio-ape
+DE	1928	model	Tempo/Framo/Goliath three-wheelers boom after law: <200cc, no licence, tax-free from 16 Mar 1928	text	Tempo founded 1928 by Vidal & Sohn Hamburg-Harburg	https://de.wikipedia.org/wiki/Tempo_Hanseat
+DE	1937	production_total	24201	units (1937-1943)	Tempo A400 3-wheeler; 1943-48 another 12,589; E200 1936-37 9,600	https://tempo-dienst.de/typen-und-stueckzahlen
+DE	1949	production_total	37131	units (1949-1956)	Tempo Hanseat (A400 successor), 750 kg, 13-15 PS 2-stroke ILO twin, 3,300 DM; Tempo Boy 1950-56 5,930 (420 kg, 197/250cc, 2,390 DM)	https://tempo-dienst.de/typen-und-stueckzahlen
+DE	1966	production_total	277281	units (all Tempo vehicles to 1966)	NDR: exactly 277,281 Tempo vehicles built in Germany; German 3-wheel sales ended 1956; Hanseat best-selling van in Germany 1950	https://www.ndr.de/geschichte/chronologie/Tempo-Auf-drei-Raedern-durch-die-Zeit-des-Aufbruchs,tempowerk100.html
+DE	1961	production_total	9904	units (1955-1961)	Goliath Goli, 500cc 2-stroke twin 15-16 PS, payload 750-950 kg; last German-built 3-wheel truck; sales falling since 1957	https://de.wikipedia.org/wiki/Goliath_Goli
+DE	1928	production_total	1000	units (to 1928)	Framo (Metallwerke Frankenberg) TV 300: DKW 300cc 7 PS, 500 kg, launched 1927; Framo 3-wheel production ended 1938	https://truckinfocus.com/magazine/article/75-years-of-the-framo-v-901
+IN	1958	model	Bajaj Tempo incorporated 8 Sep 1958 (Firodia, Bachraj) with Vidal & Sohn; Hanseat 3-wheel goods carrier built at Goregaon from 1958-59	text	Indian production of Tempo Hanseat 1962-2000 (Wikipedia/NDR)	http://www.capitalvia.com/stories/abhay-firodia-biography-life-story
+IN	1960	model	Bajaj Auto licence Piaggio Vespa/Ape 3-wheelers; first Bajaj 3-wheelers on road 1961; Piaggio licence ended 1970 (own design from 1971)	text	Bajaj; Livemint; Rear-engine auto-rickshaw 1977	https://www.livemint.com/Politics/G2NlhQODA90T3MvxLvmrDM/Threelegged-survivor.html
+IN	1959	production_total	1500	units/yr	ESTIMATE-level aggregate: all Indian 3-wheelers (goods+passenger) in thousands per AIAA table: 1959 1.5k; 1964 4.2k; 1969 6.9k; 1974 13.8k	https://iffybooks.net/wp-content/uploads/Appropriate_Technology_Library/MF26-665%20The%20Manufacture%20of%20Low-Cost%20Vehicles%20in%20Developing%20Countries.pdf
+IN	1974	production_total	8251	units/yr	Bajaj Auto 3W 1974; Automobile Products of India (Lambretta) 4,368; Bajaj Tempo 1,163 (3,048 in 1973)	https://iffybooks.net/wp-content/uploads/Appropriate_Technology_Library/MF26-665%20The%20Manufacture%20of%20Low-Cost%20Vehicles%20in%20Developing%20Countries.pdf
+IN	1969	production_total	4700	units/yr	FY1968/69 3-wheelers Bajaj Auto + API; FY1971/72 6,500; FY1972/73 est 8,000; licensed capacity 12,000	https://documents1.worldbank.org/curated/en/757831468267307583/pdf/multi0page.pdf
+IN	1972	production_total	3200	units/yr	Bajaj Tempo light trucks (3/4-1.5 t) FY1971/72; capacity 4,000 (3 and 4 wheel mix)	https://documents1.worldbank.org/curated/en/757831468267307583/pdf/multi0page.pdf
+IN	1988	production_total	61112	units/yr	FY1987-88 three-wheelers (SIAM via EPWRF); FY1990-91 89,162; 1995-96 176,413; 1996-97 221,619; 1997-98 234,867; 1998-99 209,033; 1999-00 190,259; 2000-01 203,234	https://epwrf.in/includefiles/c10739.htm
+IN	2000	production_total	173223	units/yr	Bajaj Auto 3W production FY1999-2000 (Bajaj ~81% of market; market ~215k)	https://www.bajajauto.com/-/media/bajaj-auto/Investors/Annual-Reports/bal-annual-report-1999-00.ashx
+GB	1948	model	Scammell Scarab 3-wheel tractor 2090cc SV petrol; Perkins diesel later; 3 and 6 ton couplings	1948-1967	successor of Mechanical Horse (1934-); ~30,000 mech horses all types; ~14,000 before Scarab; Townsman replaced 1967	https://en.wikipedia.org/wiki/Scammell_Scarab
+GB	1934	model	Scammell Mechanical Horse 1125cc (3t) / 2043cc (6t) SV petrol, 20 mph	3-6 t trailer	approx 30,000 units 1934-68 (all types)	https://en.wikipedia.org/wiki/Scammell_Mechanical_Horse
+GB	1950	model	Reliant Regent 10cwt van 747cc SV 14bhp three-wheeler	10 cwt (~500 kg) payload	Regent 1946-56 (new Regent 1950); replaced by Regal Mk II 5cwt van 1956; numbers not found	https://www.reliant.website/regent_hist.shtml
+CN	1986	production_total	64000	units/yr	Chinese rural vehicles (3- and 4-wheel; ratio 3w:4w ~6:4); 1992 1.1 million; 1995 2.3 million; 1999 peak 3.2 million	https://escholarship.org/content/qt79k0m65m/qt79k0m65m.pdf
+CN	1996	production_total	2050000	units/yr	three-wheel agricultural transport vehicles 1996 (4-wheel 350,000); stock ~8.5 million three-wheel; top maker Nanjing Jinwa 260,421	http://home.lingdian.org.cn:8083/download/5815/pdf/5815.pdf
+CN	1999	engine	80% single-cylinder diesel on motorcycle frame; ~US$300 for simple three-wheeler	text	rural vehicles, production peak 3.2 million 1999	https://escholarship.org/content/qt79k0m65m/qt79k0m65m.pdf
+SU	1959	model	Muravey (Tula) scooter-based three-wheel light truck 1959-1995; models TG-200, TGA-200	years	Japanese Wikipedia only (via ja.wikipedia オート三輪); numbers not found	https://ja.wikipedia.org/wiki/オート三輪

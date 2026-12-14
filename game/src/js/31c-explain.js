@@ -50,13 +50,13 @@ function xCharRows(k,A,R){const a=A.p,r=R.p,nm=(S,x)=>x.name+xStar(S,x.id),L=[],
   else if(k==='safe'){
     L.push(xRow(P('k'),A.st.brk,R.st.brk,1,v=>'сила '+Math.round(v*100),null,nm(A,a.k),nm(R,r.k)));
     L.push(xRow(P('w')+': сцепление',A.st.grip,R.st.grip,1,v=>'×'+xn(v,2),null,nm(A,a.w),nm(R,r.w)));
-    if(a.b.closed||r.b.closed)L.push(xRow('Закрытый кузов',a.b.closed?1.12:1,r.b.closed?1.12:1,1,v=>v>1?'да':'нет'));}
+    L.push(xRow('Закрытый кузов',a.b.closed?1.12:1,r.b.closed?1.12:1,1,v=>v>1?'да':'нет'));}
   else if(k==='econ'){const mt=S=>1/Math.max(0.01,1-S.st.rel);
     L.push(xRow(P('e')+': расход',a.e.fuel,r.e.fuel,-0.8,v=>'расход '+Math.round(v*100),null,nm(A,a.e),nm(R,r.e)));
     L.push(xRow(A.truck?'Масса с полгрузом':'Масса',A.mass,R.mass,-0.48,v=>fmtN(v)+' кг'));
     L.push(xRow(P('g'),A.eff,R.eff,0.8,v=>'КПД '+Math.round(v*100)+'%',null,nm(A,a.g),nm(R,r.g)));
-    L.push(xRow(P('w')+': ресурс в гонке (≈ 5 % расходов)',(a.w.life||300)*(1+0.1*A.U(a.w.id)),(r.w.life||300)*(1+0.1*R.U(r.w.id)),0.05,v=>fmtN(v)+' км',null,nm(A,a.w),nm(R,r.w)));
-    L.push(xRow('Ремонт (≈ 11 % расходов)',mt(A),mt(R),0.1,v=>'ломается '+Math.round(100/v)+' из 100'));}
+    L.push(xRow(P('w')+': ресурс шин (≈ 5 % расходов)',(a.w.life||300)*(1+0.1*A.U(a.w.id)),(r.w.life||300)*(1+0.1*R.U(r.w.id)),0.05,v=>fmtN(v)+' км',null,nm(A,a.w),nm(R,r.w)));
+    L.push(xRow('Ремонт (≈ 11 % расходов)',mt(A),mt(R),0.1,v=>'ломается '+(x=>x<10?xn(x,1).replace(/,0$/,''):String(Math.round(x)))(100/v)+' из 100'));}
   else if(k==='cap'){
     if(A.truck||R.truck)L.push(xRow('Груз',A.pay||0.01,R.pay||0.01,1,v=>xn(v,1)+' т',null,nm(A,a.b),nm(R,r.b)));
     else L.push(xRow('Места',a.b.seats||2,r.b.seats||2,1,v=>String(v),null,nm(A,a.b),nm(R,r.b)));}
@@ -83,7 +83,7 @@ function xCharData(md,s,k){const y=s.y,C=classCompare(md,s,s.country),A=xSide(md
     out.tot=tot;}
   if(k==='rel'&&typeof outsrcK==='function'){const ok=outsrcK(md,s,'rel');if(ok!==1){out.tot*=ok;out.extra.push({l:'Приёмка узлов поставщиков',f:ok,ta:xk(ok),tr:'—'});}}   // 0.80 (8.19, п. 6): «шведский аутсорсинг»
   // предел сравнения (×0,25…×4) и сверка с расчётом игры: «прочее» — если разбор разошёлся с формулой
-  const by=C.by[k],cl=clamp(out.tot,0.25,4);if(Math.abs(cl/out.tot-1)>1e-9)out.extra.push({l:'Предел сравнения',f:cl/out.tot,ta:xk(cl/out.tot),tr:''});
+  const by=C.by[k],cl=clamp(out.tot,0.25,4);if(Math.abs(cl/out.tot-1)>1e-9)out.extra.push({l:'Предел сравнения (больше 400 % и меньше 25 % не считаем)',f:cl/out.tot,ta:xk(cl/out.tot),tr:''});
   const rest=by/cl;if(Math.abs(rest-1)>0.002){out.extra.push({l:X_REST,f:rest,ta:xk(rest),tr:'',rest:1});xRestNote('черта '+k,md,rest);}
   out.by=by;return out;}
 // грузовик фирмы выбирают по цене тонно-километра (105-market.js, truckMarket): привлекательность для фирм по видам перевозок при цене P
@@ -112,7 +112,7 @@ function xpopTable(rows,extra,rn,tot,totTxt,preTot){const tone=f=>f>1.005?'good'
   // деталь у вас и у соперника — отдельной строкой под цифрами (только если детали разные): цифры не теснятся
   const relT=r=>r.ta===r.tr?['muted','=']:r.va>r.vr?['good','лучше']:['bad','хуже'];
   const tr=r=>{const sub=r.sa!==r.sr&&(r.sa||r.sr),[rc,rt]=r.rel?relT(r):[tone(r.f),xk(r.f)];
-    return `<tr${sub?' class="xp-has"':''}><td>${esc(r.l)}${r.wt!=null?` <small class="muted">вес ${Math.round(r.wt*100)} %</small>`:''}</td><td>${esc(String(r.ta))}</td><td>${esc(String(r.tr))}</td><td class="${rc}">${rt}</td></tr>${sub?`<tr class="xp-sub"><td colspan="4">вы: ${esc(r.sa||'—')} · ${esc(rn)}: ${esc(r.sr||'—')}</td></tr>`:''}`;};
+    return `<tr${sub?' class="xp-has"':''}><td>${esc(r.l)}${r.e!=null&&Math.abs(Math.abs(r.e)-1)>0.02?` <small class="muted">в степени ${xn(Math.abs(r.e),2).replace(/0$/,'')}</small>`:''}</td><td>${esc(String(r.ta))}</td><td>${esc(String(r.tr))}</td><td class="${rc}">${rt}</td></tr>${sub?`<tr class="xp-sub"><td colspan="4">вы: ${esc(r.sa||'—')} · ${esc(rn)}: ${esc(r.sr||'—')}</td></tr>`:''}`;};
   return `<table class="xp-t"><tr><th></th><th>Вы</th><th>${esc(rn)}</th><th>→</th></tr>${rows.map(tr).join('')}${preTot||''}${extra.map(r=>`<tr${r.rest?' class="muted"':''}><td>${esc(r.l)}</td><td>${esc(r.ta)}</td><td>${esc(r.tr||'')}</td><td class="${tone(r.f)}">${xk(r.f)}</td></tr>`).join('')}
     <tr class="xp-tot"><td>Итого</td><td colspan="2">${totTxt||''}</td><td class="${tot>=1.05?'good':tot<0.95?'bad':'muted'}">${xpc(tot)}</td></tr></table>`;}
 function xpopChar(md,s,k,tip){const D=xCharData(md,s,k),C=D.C,w=C.W[k]||0,mo=isMoto(md),rn=C.ref.name;

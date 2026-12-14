@@ -81,9 +81,9 @@ require('./harness.js')(`{
   // ================= 6.2. Заказы =================
   {const s=load('toyoda-1961-06'),md=s.models.find(m=>m.status==='prod');s.orders=[{id:'t1',md:md.id,n:100,left:100,price:1000,due:mi(s)+6,who:'Почта',start:mi(s)},{id:'t2',md:md.id,n:50,left:50,price:900,due:mi(s)+1,who:'Армия',start:mi(s)-5,ok80:1}];
    const h=vPlant(),a=h.indexOf('id="fc-orders80"');CK(a>0&&!/id="fc-orders"/.test(vModels()),'6.2: карточка «Заказы» на «Заводе», в «Моделях» её нет');
-   CK(/Принять/.test(h)&&/Поднять цену/.test(h)&&/Вперёд дилеров/.test(h)&&/Почта/.test(h)&&/Армия/.test(h),'кнопки «Принять», «Отказать», «Поднять цену», «Вперёд дилеров»');
+   CK(/Принять/.test(h)&&/data-act="ord81"/.test(h)&&!/Поднять цену/.test(h)&&/Вперёд дилеров/.test(h)&&/Почта/.test(h)&&/Армия/.test(h),'кнопки «Принять», «Отказать», очередь ▲▼ (81.12: «Поднять цену» снята — цена твёрдая), «Вперёд дилеров»');
    const T=adviceList(s).filter(t=>t.icon==='📜');CK(T.length>=1,'помощник говорит о новом заказе');
-   ordDo80(s,0,'ok');CK(s.orders[0].ok80,'«Принять»');const p0=s.orders[1].price;ordDo80(s,1,'up');CK(s.orders[1].ask80&&(s.orders[1].price===p0||s.orders[1].price>p0),'«Поднять цену» — один раз');
+   ordDo80(s,0,'ok');CK(s.orders[0].ok80,'«Принять»');const p0=s.orders[1].price;ordDo80(s,1,'up');CK(s.orders[1].price===p0,'81.12: цена в принятом заказе твёрдая — «Поднять цену» не меняет её');
    ordDo80(s,0,'rush');CK(s.orders[0].rush80===1,'«Вперёд дилеров»');const c0=s.cash;ordDo80(s,1,'drop');CK(s.orders.length===1&&s.cash<c0,'«Отказать» у принятого — неустойка');
    md.stock=(md.stock||0)+500;const l0=s.orders[0].left;G=s;step();CK(s.orders.length===0||s.orders[0].left<l0-l0/6,'«Вперёд дилеров» сдаёт больше обычного графика: осталось '+(s.orders[0]?s.orders[0].left:0)+' из '+l0);}
   // ================= 8.9. «Империя»: путь к победе, вызовы, имя, два места =================
@@ -107,7 +107,7 @@ require('./harness.js')(`{
    CK(!(s.trophies||[]).some(t=>String(t.key).startsWith('ach|')),'и ни одной медали-достижения в кабинете');
    for(let i=0;i<3;i++){s.pending=[];step();}checkAch();CK(!s.ach.moto&&!s.ach.war,'«Два колеса» и «Пережили войну» не выдаются даром');}
   // ================= 6.6. Версии и патенты =================
-  {CK(patTerm80('us',1960)===17&&patTerm80('us',1996)===20&&patTerm80('de',1930)===18&&patTerm80('de',1980)===20&&patTerm80('uk',1950)===16&&patTerm80('fr',1950)===15,'6.6: срок патента — по стране и году');
+  {CK(patTerm80('us',1960)===17&&patTerm80('us',1996)===20&&patTerm80('de',1930)===18&&patTerm80('de',1980)===20&&patTerm80('uk',1950)===16&&patTerm80('fr',1950)===20,'6.6: срок патента — по стране и году');
    const s=load('toyoda-1961-06'),x=(s.custom||[]).find(z=>z.k!=='ae');CK(!!x,'есть свой узел: '+(x&&x.name));
    if(x){delete x.pat;s.cash=Math.max(s.cash,1e7);CK(ownPatent(s,x.id)&&x.pat.term80===15&&x.pat.until===mi(s)+180,'патент — 15 лет в Японии');
      x.rev=(x.rev||1)+1;CK(patVerNeed80(s,x),'доводка — новая версия без патента');const h=ownItemHTML(s,x);CK(/Патент на версию/.test(h),'в строке узла — «Патент на версию»');
