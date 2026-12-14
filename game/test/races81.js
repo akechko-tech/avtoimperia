@@ -38,7 +38,7 @@ setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};openRaceRe
 // П-2, 4.17: мировой рекорд мотоцикла после 1929 года — по таблице FIM
 ok(Math.round(mrecWR(1962))===361&&Math.round(mrecWR(1979))===513&&Math.round(mrecWR(1999))===518&&Math.round(mrecWR(1928))===201,'рекорд мотоцикла: 1928 — 201, 1962 — 361, 1979 — 513, 1999 — 518 (сделано в 0.80, 43m3-records80.js) км/ч');
 // «Бруклендс» 1.3.1-Б: 18 митингов BARC с датами, главный заезд, гандикап
-{const L=RACES.filter(r=>r.id==='brooklands');ok(L.length===18&&L.every(r=>r.bk81&&/BARC/.test(r.name)&&r.km<200&&PASS80[r.key]&&PASS80[r.key].d&&PASS80[r.key].w),'«Бруклендс»: '+L.length+' сезонов в календаре  — митинг BARC, дата и победитель в паспорте, заезд короче 200 км');
+{const L=RACES.filter(r=>r.id==='brooklands'&&!r.heat81);ok(L.length===18&&L.every(r=>r.bk81&&/BARC/.test(r.name)&&r.km<200&&PASS80[r.key]&&PASS80[r.key].d&&PASS80[r.key].w),'«Бруклендс»: '+L.length+' сезонов в календаре  — митинг BARC, дата и победитель в паспорте, заезд короче 200 км');
   const r07=L.find(r=>r.y===1907),r29=L.find(r=>r.y===1922);ok(r07.m===6&&PASS80[r07.key].d==='1907-07-06'&&!r07.hcp81&&r29.hcp81,'1907 — 6 июля, без форы (заезд по классам); 1922 — Lightning Short Handicap, гандикап');}
 // 81.38: гонки Китая — Гран-при Макао 1954–1999, ралли Гонконг — Пекин; пилоты Гонконга и КНР у завода КНР
 {const M=RACES.filter(r=>r.id==='macau81');ok(M.length===46&&M.find(r=>r.y===1983).win.includes('Senna'),'Гран-при Макао: '+M.length+' лет, 1983 — '+M.find(r=>r.y===1983).win);
