@@ -34,7 +34,10 @@ CHAR_W.suv={perf:0.12,rel:0.2,comf:0.22,ease:0.06,safe:0.1,econ:0.1,cap:0.2};
 for(const T of [QG,ALPHA_P,typeof TASTE_US!=='undefined'?TASTE_US:null])if(T&&T.middle!==undefined&&T.suv===undefined)T.suv=T.middle;
 for(const c in PREF_C)if(PREF_C[c].suv===undefined)PREF_C[c].suv=PREF_C[c].middle;
 if(typeof EXT_ADJ!=='undefined'&&!EXT_ADJ.suv)EXT_ADJ.suv=['middle'];if(typeof SEG_INTO!=='undefined'&&!SEG_INTO.suv)SEG_INTO.suv='в класс «Внедорожник»';
-if(CALIB&&CALIB.k)for(const c in CALIB.k)if(CALIB.k[c].middle&&!CALIB.k[c].suv)CALIB.k[c].suv=CALIB.k[c].middle;
+// сила класса в выборе покупателя: калибровки под «Внедорожник» нет — от «Среднего» с поправкой на отношение долей (logit: размер класса
+// ∝ exp(κ)); где доли нет — класса нет вовсе
+{const f0=kappa;kappa=function(c,g,s){if(g!=='suv')return f0.apply(this,arguments);const S=segAnnual(c,'suv',s),M=segAnnual(c,'middle',s);if(!(S>0)||!(M>0))return -99;return f0(c,'middle',s)+Math.log(S/M);};}
+{const f0=brandK;brandK=function(c,g,s){return f0.call(this,c,g==='suv'?'middle':g,s);};}
 {const f0=segAnnual;segAnnual=function(c,g,s){if(g!=='suv'&&g!=='middle')return f0.apply(this,arguments);const t=yf(s),sh=suvShare81(c,t);
   if(g==='suv'){if(!(sh>0))return 0;return mktAt(MKT[c],t)*sh;}const m=f0.apply(this,arguments);if(!(sh>0)||SUV_ADD81[c])return m;return Math.max(0,m-mktAt(MKT[c],t)*sh);};}
 {const f0=prefP;prefP=function(g,c,s){if(g==='suv')return 1.15*f0('middle',c,s);return f0.apply(this,arguments);};}

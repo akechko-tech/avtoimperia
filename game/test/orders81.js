@@ -20,7 +20,7 @@ require('./harness.js')(`{
   ordDo81(s,1,'up');CK(s.orders[0].id==='b','▲ ставит заказ выше в очереди');
   CK(ordDo80(s,0,'up')==='Цена в заказе твёрдая.','«+8 %» не работает и по старой кнопке');
   // свободные места — в заказ первыми
-  s.orders=[{id:'c',md:md.id,n:40,left:40,price:1000,due:mi(s)+8,who:'Заказчик В',start:mi(s),ok80:1}];s.cap=Math.max(s.cap,400);const l0=40;s.pending=[];step();const o=s.orders.find(x=>x.id==='c');
-  const done=l0-(o?o.left:0),sched=Math.ceil(l0/8);CK(done>sched||(s.last.bneck&&(s.last.bneck.cap<0.99||s.last.bneck.lab<0.99)),'при свободных местах заказ сдаётся быстрее графика: '+done+' против '+sched);
+  md.stock=0;md.lastMade=0;s.orders=[{id:'c',md:md.id,n:60,left:60,price:1000,due:mi(s)+2,who:'Заказчик В',start:mi(s),ok80:1}];s.cap=Math.max(s.cap,400);const l0=60;CK(ordRisk80(s,s.orders[0]),'заказ под угрозой по графику');s.pending=[];step();const o=s.orders.find(x=>x.id==='c');
+  const done=l0-(o?o.left:0),sched=Math.ceil(l0/2);CK(done>sched||(s.last.bneck&&(s.last.bneck.cap<0.99||s.last.bneck.lab<0.99)),'заказ под угрозой: свободные места идут в него — сдано '+done+' против '+sched);
   console.log((bad?'ЕСТЬ ПРОВАЛЫ':'ВСЁ В ПОРЯДКЕ')+': ok '+ok+', провалов '+bad);
 }`);

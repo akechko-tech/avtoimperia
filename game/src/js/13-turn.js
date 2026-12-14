@@ -47,7 +47,7 @@ function step(){
   // заказы ведомств и фирм: их машины делаются сверх плана
   const ordNeed={};(s.orders||[]).forEach(o=>{ordNeed[o.md]=(ordNeed[o.md]||0)+Math.ceil(o.left/Math.max(1,o.due-mi(s)));});
   const want=act.map((md,i)=>md.status==='sale'?0:(md.plan==='auto'?Math.max(0,Math.round((md.fc*okK[i]*1.04+(md.backlog||0)-(md.stock-0.35*md.fc*okK[i]))*worldPlanK(s))):Math.max(0,Math.round(+md.plan||0)))+(ordNeed[md.id]||0));
-  if(typeof w2Want==='function')w2Want(s,act,want);if(typeof occWant==='function')occWant(s,act,want);   // 0.60, этап 7: запрет гражданских легковых, потолки Германии и квоты Японии после войны
+  if(typeof w2Want==='function')w2Want(s,act,want);if(typeof occWant==='function')occWant(s,act,want);if(typeof ordAhead81==='function')ordAhead81(s,act,want,ordNeed);/* 0.81 (81.12, 81.29): свободные места — в заказы первыми */   // 0.60, этап 7: запрет гражданских легковых, потолки Германии и квоты Японии после войны
   // «авто» не делает больше, чем поместится на складе
   // 0.80 (ТЗ 8.27): переналадка под новый узел — выпуск модели стоит часть месяца (16c2-swap80.js)
   act.forEach((md,i)=>{if(md.halt>0){want[i]=Math.round(want[i]*Math.max(0,1-md.halt));md.haltWas={t:mi(s),k:md.halt};md.halt=0;}});

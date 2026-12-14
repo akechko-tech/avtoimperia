@@ -14,7 +14,7 @@
       предела: в КНР 1950–1970-х грузовиков не хватало, предел — мощность завода.
    3. Новая модель — в план только с согласия (выбор «В план / Не в план»): продавать мимо министерства до реформы 1978 года нельзя,
       поэтому модель вне плана стоит. Вернуть в план — кнопкой на карточке плана.
-   4. Свободная мощность идёт в заказы первой (и в план, и в заказы фирм — 81.12 п. 4): ordAhead81 в 13-turn.js.
+   4. Свободная мощность идёт в заказы первой (и в план, и в заказы фирм — 81.12 п. 4): ordAhead81 — вызов в 13-turn.js после occWant; сделанное сверх графика считается машинами заказа (ordNeed), а не запасом склада — иначе предел склада урезал выпуск для дилеров.
    5. Соревнование заводов — заводы КНР своего года по-русски (Нанкинский «Юэцзинь» с 1958, Шанхайский, Цзинаньский «Хуанхэ»
       с 1960, Пекинский с 1966, Второй автозавод «Дунфэн» с 1975); выпуск каждого по годам не найден — их место в соревновании —
       прежняя оценка (not-found.tsv). */
@@ -84,13 +84,13 @@ function planIn81(s,id){const md=(s.models||[]).find(m=>m.id===id);if(!md||md.st
    отставал («выполнено 7 % при графике 17 %»), а заказ выставки «не успевался» при сотне свободных мест. Теперь после расчёта плана
    выпуска свободные места (с учётом трудоёмкости) отдаются моделям с незакрытыми заказами — до их остатка; сделанное сверх графика
    сдаётся в тот же месяц (md._ord81). Первыми — заказы с большей неустойкой и «вперёд дилеров». */
-function ordAhead81(s,act,want){try{const O=(s.orders||[]).filter(o=>o.left>0);if(!O.length)return;const cap=capEff(s),cx=act.map(m=>complexity(m)*(isMoto(m)?motoCxK(s):1));
+function ordAhead81(s,act,want,ordNeed){try{const O=(s.orders||[]).filter(o=>o.left>0&&(planIsOrder(o)||o.rush80||(typeof ordRisk80==='function'&&ordRisk80(s,o))));   /* план — всегда; заказ фирмы — когда не успевается по графику или «вперёд дилеров» */if(!O.length)return;const cap=capEff(s),cx=act.map(m=>complexity(m)*(isMoto(m)?motoCxK(s):1));
     let used=act.reduce((a,m,i)=>a+want[i]*cx[i],0);const w2=typeof w2Share==='function'?w2Share(s):null;let free=cap*(w2>0?Math.max(0,1-w2):1)*0.98-used;act.forEach(m=>{m._ord81=0;});if(free<=1)return;
     const rank=o=>(o.rush80?2:0)+(planIsOrder(o)?1:0)+o.left*o.price/1e9;
     for(const o of O.slice().sort((a,b)=>rank(b)-rank(a))){const i=act.findIndex(m=>m.id===o.md);if(i<0||act[i].status!=='prod')continue;const need=Math.ceil(o.left/Math.max(1,o.due-mi(s)));
       const ahead=Math.max(0,o.left-need-Math.max(0,(act[i].stock||0)-(act[i]._ord81||0)));if(ahead<=0)continue;const n=Math.min(ahead,Math.floor(free/Math.max(0.05,cx[i])));if(n<=0)break;
-      want[i]+=n;act[i]._ord81=(act[i]._ord81||0)+n;free-=n*cx[i];if(free<=1)break;}}catch(e){errQuiet(e);}}
-{const f0=occWant;occWant=function(s,act,want){f0.apply(this,arguments);ordAhead81(s,act,want);};}
+      want[i]+=n;act[i]._ord81=(act[i]._ord81||0)+n;if(ordNeed)ordNeed[act[i].id]=(ordNeed[act[i].id]||0)+n;/* в расчёте склада и денег — как машины заказа, а не запас */free-=n*cx[i];if(free<=1)break;}}catch(e){errQuiet(e);}}
+
 // сколько сверх графика сдать в этом месяце (13-turn.js: Math.min(o.left, md.stock, need*2 + это))
 function ordExtra81(md,n){const x=Math.max(0,md&&md._ord81||0);return n==null?x:(md._ord81=Math.max(0,x-n),x);}
 /* ---------- 81.29 п. 4: соревнование заводов — заводы КНР своего года ---------- */
