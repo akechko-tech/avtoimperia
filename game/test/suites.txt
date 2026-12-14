@@ -111,6 +111,7 @@ sweep80.js t=900 MONTHS=3
 ui_sweep80.py t=600
 [browser]
 ui_look80.py t=300
+ui81.py t=600
 ui_sky80.py t=1500
 ui80.py t=400
 ui1.py
