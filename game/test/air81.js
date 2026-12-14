@@ -104,6 +104,16 @@ CK(byId(AIR_ENG,'l2').hp===65&&RF('Piper J-3 Cub').md.e==='l2','Piper J-3 Cub �
  {const o=op('k51a'),id=th81File('k51a');ld(id);const S=sc(o);S.river=Object.assign({A:40,L:9000},TH80.korea.river||{w:260},{z:9000,tgt81:1});th81Use(o);const zr=fwThRiverZ(S,0);
   CK(fwHth(S,0,zr)<0,'мост на реке: у цели — вода ('+Math.round(fwHth(S,0,zr))+' м), рельеф вокруг — настоящий');}
  TH81.cur=null;}
+// ---------- 8. П-2 4.15: вертолёт в боевых вылетах — спасение сбитого лётчика ----------
+{newGame('custom','us','Т','normal');G.y=1951;G.m=3;G.cash=1e8;const s=G;airInit(s);const A=s.air;A.lv=1;A.cap=60;A.line=2;
+ const hm=airNewModel(s,{f:'fhe',m:'m5',e:'b46',n:1,c:'c4',g:'g2',p:'p4',k:'k2',a:'w0',w:'mid',role:'recon',name:'Стрекоза'},{status:'prod'});hm.status='prod';hm.flown=1;
+ const L=frMissions(s),m=L.find(x=>x.k==='rescue');CK(frWarOn(s)&&m&&frModels(s,frRoles(m)).some(x=>x.id===hm.id),'Корея 1951: у фирмы вертолёт в серии — в списке вылетов «Спасение сбитого лётчика» ('+L.map(x=>x.k).join(', ')+')');
+ CK(!L.filter(x=>x.k!=='rescue').some(x=>FR_T[x.k]&&FR_T[x.k].role.every(r=>r==='fight'||r==='bomb')&&frModels(s,frRoles(x)).some(y=>y.id===hm.id)),'вертолёт не идёт в истребительные вылеты');
+ const M={objs:[],fin:(t,txt,res)=>{M.last=res;M.lastT=t;}};heli81Setup({fm:m},M);const p=M.pil81;const FL0=FL.me;FL.me={p:[p.x+30,0,p.z],gnd:1,Vg:0,crash:0};
+ for(let i=0;i<70;i++)M.ai(0.1);const got=!!M.obj;FL.me.p=[0,0,100];M.done(true);CK(got&&M.last&&M.last.ok&&/спасён/.test(M.last.txt),'сел у дыма, подождал '+HELI81.pick+' с — лётчик на борту; дома — «'+(M.last&&M.last.txt)+'»');
+ FL.me={p:[p.x+30,0,p.z],gnd:1,Vg:0,crash:0};const M2={objs:[],fin:(t,txt,res)=>{M2.last=res;}};heli81Setup({fm:m},M2);let st=0;M2.step0=1;FL.me.gnd=1;M2.flew=1;const s0=M2.step;let ended=false;const fin2=M2.done;M2.done=()=>{ended=true;};M2.step();CK(!ended,'посадка у лётчика не кончает вылет');FL.me=FL0;
+ FRS={md:hm.id,pid:airBestPilot(s).id,k:'rescue'};const n0=(A.fr&&A.fr.n)||0;frAuto('rescue');CK(A.front&&A.front[m.id]&&typeof A.front[m.id].txt==='string','«доверить лётчику»: итог вылета записан — '+(A.front&&A.front[m.id]&&A.front[m.id].txt));
+ G.y=1943;G.m=0;CK(!frMissions(s).some(x=>x.k==='rescue'),'до апреля 1944 года спасательных вылетов нет (первое спасение в бою — Бирма, апрель 1944)');}
 console.log('\\nТАБЛИЦА: машина | год | скорость игры | источник | % | потолок игры | источник | % | взлёт до 15 м | разбег | × | вес игры');
 OUT.forEach(r=>console.log('  '+r.slice(0,12).join(' | ')));
 console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+n+')');
