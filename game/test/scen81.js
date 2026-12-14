@@ -60,5 +60,19 @@ require('./harness.js')(`{
    CK(/data-sc81="fordfer"/.test(h)&&/Ле-Ман · 1966/.test(h),'сцена противостояния на карточке');
    CK(/Ходы соперника/.test(leg81PassHTML('lambofer')),'паспорт пары: ходы соперника');
    CK(LEG80.filter(L=>!L.pair).every(L=>SCENE81[L.id]),'у каждого сценария без пары — своя сцена');}
+  // 81.10 п. 4: «Еду сам» в пробеге — участок в 3D, итог по сумме
+  {newGame('volvo','se','Вольво','normal','');const s=G;s.y=1929;s.m=3;const md=s.models.find(m=>m.status==='prod'&&!isTruck(m));
+   s.chal={type:'trial',g:segOf(md),ci:0,mq:'Scania-Vabis',route:'Стокгольм — Гётеборг — Стокгольм',km:950,rh:'',md:md.id,end:mi(s)+1,acc:1,stake:500};const C=s.chal;
+   const h=chalCardNew(s,C);CK(/data-act="trial81Go"/.test(h)&&/Еду сам: участок Стокгольм — Гётеборг/.test(h),'в карточке пробега — «Еду сам: участок пути»');
+   C.rc81=trial81Rc(s,C);const rc=raceByKey(C.rc81.key);CK(rc&&rc.match&&rc.kind==='trial81'&&rc.t==='road'&&rc.km>=15&&rc.km<=80,'участок — дорога страны, '+(rc&&rc.km)+' км');
+   CK(raceCarsFor(s,rc).length===1&&raceCarsFor(s,rc)[0].id===md.id,'на участок — только машина вызова');
+   const F=matchField(rc,s,[]);CK(F.length===1&&F[0].md&&F[0].prep===0&&F[0].name==='Scania-Vabis','соперник — серийная машина марки-соперника');
+   CK(/Участок пути/.test(matchSetupHTML(rc,s)),'лист заявки — про участок пути');
+   const fo=openRaceResult;openRaceResult=()=>{};try{trial81Results(rc,[{you:true,fin:1500,pos:1},{you:false,fin:1800,pos:2}],'drive',{len:rc.km*1000});}finally{openRaceResult=fo;}
+   CK(C.self81&&C.self81.hM>0&&C.self81.hT>C.self81.hM&&!C.self81.dM,'итог участка записан в вызов');
+   CK(!/data-act="trial81Go"/.test(chalCardNew(s,C))&&/Свой участок проехан/.test(chalCardNew(s,C)),'участок едут один раз');
+   const base={rows:[],pM:1,pT:1,hM:30,hT:30,kmhM:32,kmhT:32,win:false},M=trial81Mix(base,C.self81,950);CK(M.win&&M.hM<M.hT,'при равных поломках решает и время своего участка');
+   const D=trial81Mix(base,{km:28,hM:0,hT:0.5,dM:'рессора',dT:''},950);CK(D.pM===2&&!D.win,'сход на участке — поломка в итог');
+   s.y=1929;s.m=4;const L0=(s.log||[]).length;const r=trialResolve(s);CK(r&&r.self81&&(s.log||[]).slice(0).some(l=>/ваш участок за рулём/.test(l.t||l.text||JSON.stringify(l))),'итог пробега учёл свой участок');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
