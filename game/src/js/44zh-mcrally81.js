@@ -72,3 +72,9 @@ const MC81_STAGE={1965:'turini',1967:'turini',1968:'turini',1970:'turini',1971:'
 for(let y=1978;y<=1999;y++)MC81_STAGE[y]='turini';
 function mc81Stage(rc){return rc&&rc.id==='mcrally'&&MC81_STAGE[rc.y]?'m81r_'+MC81_STAGE[rc.y]:null;}
 {const f0=realIdOf;realIdOf=function(rc){const st=mc81Stage(rc);if(st)return st;return f0.apply(this,arguments);};}
+/* Вопрос автора 14.12 «Как было в реальной жизни?» (о куске спецучастка): спецучасток проходили целиком — Тюрини 22–23 км через перевал,
+   Куйоль 21–24 км; машины уходили по одной с интервалом, против секундомера; с 1960-х последний горный круг с Тюрини шёл ночью
+   («ночь длинных ножей»). Значит: весь спецучасток (длина карты), старт по одному (как уже было), ночью. */
+const MC81_LEN={turini:23952,couillole:24000};
+{const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{const st=c&&rc&&rc.id==='mcrally'&&MC81_STAGE[rc.y];if(st){c.len=MC81_LEN[st];c.fullLen81=MC81_LEN[st];c.stage81=st;}}catch(e){errQuiet(e);}return c;};}
+{const f0=scnFor;scnFor=function(rc){const o=f0.apply(this,arguments);try{if(o&&rc&&rc.id==='mcrally'&&MC81_STAGE[rc.y]==='turini')return Object.assign({},o,{h0:22,night81:1});}catch(e){errQuiet(e);}return o;};}
