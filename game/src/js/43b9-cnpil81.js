@@ -9,7 +9,10 @@ CN_TEST81.forEach(([id,n,from,to,sk])=>{if(!DRIVERS.find(d=>d.id===id))DRIVERS.p
 
   note:'заводской испытатель (имя вымышленное: в КНР этих лет автоспорта не было); растёт с каждой гонкой'});});
 function cnPilSync81(s){const X=s&&s.cnxp81||{};DRIVERS.forEach(d=>{if(d.cn81)d.sk=Math.round((d.sk0+Math.min(0.25,(X[d.id]||0)*0.012))*1000)/1000;});}
+/* Решение автора 14.12: пилоты Гонконга и Макао на рынке завода КНР — с 1985 года (первый совместный старт — ралли Гонконг — Пекин 1985);
+   раньше — только заводские испытатели и пилоты КНР. */
+const CN_HKMO81=1985;
 {const f0=availDrivers;availDrivers=function(s){const L=f0.apply(this,arguments);try{cnPilSync81(s);if(!s||s.country!=='cn')return L;const ex=s.drivers||[];
-    return L.concat(DRIVERS.filter(d=>d.cn81&&d.y081<=s.y&&d.to>=s.y&&!ex.includes(d.id)&&!(typeof drvOut==='function'&&drvOut(s,d.id))));}catch(e){errQuiet(e);return L;}};}
+    return L.concat(DRIVERS.filter(d=>d.cn81&&d.y081<=s.y&&d.to>=s.y&&!(d.real81&&d.nat!=='Китай'&&s.y<CN_HKMO81)&&!ex.includes(d.id)&&!(typeof drvOut==='function'&&drvOut(s,d.id))));}catch(e){errQuiet(e);return L;}};}
 {const f0=drvAfterRace;drvAfterRace=function(s,rc,res){try{(res||[]).forEach(r=>{const d=r.you&&r.drvId&&DRIVERS.find(x=>x.id===r.drvId);if(d&&d.cn81){s.cnxp81=s.cnxp81||{};s.cnxp81[d.id]=(s.cnxp81[d.id]||0)+1;}});cnPilSync81(s);}catch(e){errQuiet(e);}
   return f0.apply(this,arguments);};}

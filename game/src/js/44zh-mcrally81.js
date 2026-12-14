@@ -64,3 +64,11 @@ function mcScore81(s,rc,res,info){const D=mc81Y(rc),L=mcCities80(rc),era=mcEra81
     rows.forEach((r,i)=>{const t=tr[i];if(!t||r.dnf||r.mcPts==null)return;const td=t.querySelector('td:last-child');if(!td)return;
       td.innerHTML=`<b>${fmtN(r.mcPts)}</b><small class="muted">${esc(r.mcCity||'')}${Z.inv?` · испытания ${fmtN(r.mcTest)}${r.mcLate?` · опоздание ${r.mcLate} мин`:''}`:` · дальность +${fmtN(r.mcDist)} · испытание +${fmtN(r.mcTest)}${r.mcLate?` · опоздание −${fmtN(r.mcLate*(rc.y===1936?0.5:1))}`:''}`}</small>`+(r.prize?`<small class="good">${money(r.prize)}</small>`:'');});
     const p=sb.querySelector('p.small.muted');if(p)p.textContent=`Ралли со сбором · ${rc.km.toLocaleString('ru-RU')} км · зачёт по ${Z.inv?'штрафным очкам (меньше — лучше)':'очкам'} по правилам ${rc.y} года: ${Z.inv?'опоздания на контроль и время на испытаниях':'дальность старта, испытание и регулярность, минус опоздания'}; под очками — город старта.`;}catch(e){errQuiet(e);}};}
+/* Решение автора 14.12 («Один участок года»): заезд игрока — по настоящему спецучастку года на рельефе («Рельеф», media 12edf9c):
+   Тюрини (Мулине — Коль-де-Тюрини — Ла-Боллен, D2566) или Куйоль (Сен-Совёр-сюр-Тине — Бёй, D30) — там, где участок был в маршруте
+   года по источникам (research/0.81/rally/stages/stages.tsv). Остальные участки года — строкой в описании; до 1965 года (горный круг 1956-го с Тюрини —
+   тоже: местность карты собрана к 1965 году) решающие испытания шли у Монако (набережная, трасса Гран-при, Мон-де-Мюль, Эз) — там остаётся трасса игры. */
+const MC81_STAGE={1965:'turini',1967:'turini',1968:'turini',1970:'turini',1971:'turini',1972:'turini',1973:'turini',1975:'turini',1976:'couillole'};
+for(let y=1978;y<=1999;y++)MC81_STAGE[y]='turini';
+function mc81Stage(rc){return rc&&rc.id==='mcrally'&&MC81_STAGE[rc.y]?'m81r_'+MC81_STAGE[rc.y]:null;}
+{const f0=realIdOf;realIdOf=function(rc){const st=mc81Stage(rc);if(st)return st;return f0.apply(this,arguments);};}
