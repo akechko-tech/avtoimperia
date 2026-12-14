@@ -1,0 +1,438 @@
+{
+ "Benz & Cie.": {
+  "t": "Benz & Cie. — немецкая фирма Карла Бенца из Мангейма, основана в 1883 году: газовые двигатели и автомобили Benz; в 1926 году слилась с Daimler-Motoren-Gesellschaft.",
+  "src": "https://en.wikipedia.org/wiki/Carl_Benz"
+ },
+ "Daimler": {
+  "t": "Daimler-Motoren-Gesellschaft — немецкая фирма из Каннштатта (Штутгарт), основана в 1890 году Даймлером и Майбахом; с 1902 года делала «Мерседесы»; в 1926 году слилась с Benz & Cie.",
+  "src": "https://en.wikipedia.org/wiki/Daimler-Motoren-Gesellschaft"
+ },
+ "Opel": {
+  "t": "Opel — немецкая фирма из Рюссельсхайма: Адам Опель основал её в 1862 году (швейные машины), с 1899 года делает автомобили; с 1929 по 2017 год принадлежала General Motors.",
+  "src": "https://en.wikipedia.org/wiki/Opel"
+ },
+ "Horch": {
+  "t": "Horch — немецкая марка роскошных автомобилей: Август Хорьх основал фирму в Цвикау в 1904 году; в 1932 году вошла в объединение Auto Union.",
+  "src": "https://en.wikipedia.org/wiki/Horch"
+ },
+ "Adler": {
+  "t": "Adler — немецкая фирма из Франкфурта: Генрих Клейер основал её в 1880 году; делала автомобили и грузовики, после войны оставила только мотоциклы (1949–1957).",
+  "src": "https://en.wikipedia.org/wiki/Adler_(automobile)"
+ },
+ "Brennabor": {
+  "t": "Brennabor — немецкая фирма из Бранденбурга-на-Хафеле: основана братьями Рейхштейн в 1871 году; велосипеды, коляски и автомобили (с 1908); в 1920-х — крупнейший в стране производитель.",
+  "src": "https://en.wikipedia.org/wiki/Brennabor"
+ },
+ "DKW / Auto Union": {
+  "t": "DKW — немецкая марка датчанина Рёрена Расмуссена, основана в 1916 году в Цшопау; мотоциклы и переднеприводные авто (DKW F1, 1931); в 1932 году вошла в Auto Union.",
+  "src": "https://en.wikipedia.org/wiki/DKW"
+ },
+ "Hanomag": {
+  "t": "Hanomag — ганноверский завод, основан в 1871 году: паровозы, тракторы, грузовики и легковые авто; в 1930 году держал 14% рынка Германии, второе место после Opel.",
+  "src": "https://en.wikipedia.org/wiki/Hanomag"
+ },
+ "Ford (Кёльн)": {
+  "t": "Ford в Кёльне — немецкий завод Ford: после покупки Opel концерном GM в 1929 году Генри Форд заложил его в 1930 году, первая машина сошла с конвейера 4 мая 1931 года.",
+  "src": "https://en.wikipedia.org/wiki/Ford_of_Germany"
+ },
+ "Volkswagen": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Lloyd / Borgward": {
+  "t": "Lloyd — марка из Бремена (основана в 1908 году): после войны Карл Борхвард выпускал малолитражки Lloyd; в 1950-х они вошли в тройку по регистрациям; в 1963 году фирма обанкротилась.",
+  "src": "https://en.wikipedia.org/wiki/Lloyd_(automobile)"
+ },
+ "NSU": {
+  "t": "NSU — фирма из Некарсульма: основана Кристианом Шмидтом в 1873 году; мотоциклы и малолитражки; в 1969 году слилась с Auto Union в Audi NSU Auto Union.",
+  "src": "https://en.wikipedia.org/wiki/NSU_Motorenwerke"
+ },
+ "BMW": {
+  "t": "BMW — мюнхенская фирма: официальная дата основания 7 марта 1916 года (авиамоторы); автомобили с 1930-х, модель 1500 (1961–62) положила начало «Новому классу» и успеху марки.",
+  "src": "https://www.bmwgroup-werke.com/muenchen/de/historie.html"
+ },
+ "Panhard et Levassor": {
+  "t": "Panhard et Levassor — французская фирма Рене Панара и Эмиля Левассора (Париж), основана в 1887 году; одна из первых серийных автомобильных марок; позднее вошла в Citroën.",
+  "src": "https://en.wikipedia.org/wiki/Panhard"
+ },
+ "Peugeot": {
+  "t": "Peugeot — французская семейная фирма (1810), автомобили Armand Peugeot с 1896 года; старейший автопроизводитель мира; в 1976 году объединилась с Citroën в PSA.",
+  "src": "https://en.wikipedia.org/wiki/Peugeot"
+ },
+ "De Dion-Bouton": {
+  "t": "De Dion-Bouton — французский производитель автомобилей и вагонов (1883–1953); основали маркиз де Дион, Жорж Бутон и Шарль-Арман Трепарду.",
+  "src": "https://en.wikipedia.org/wiki/De_Dion-Bouton"
+ },
+ "Mors": {
+  "t": "Mors — французская марка: братья Луи и Эмиль Морс с 1895 года строили автомобили в Париже, активно участвовали в гонках; в 1925 году завод поглотил Citroën.",
+  "src": "https://www.paris15histoire.com/mors"
+ },
+ "Renault": {
+  "t": "Renault — французская автомобильная фирма, основана в 1899 году, штаб-квартира в Булонь-Бийанкур; выпускала автомобили, грузовики, автобусы, танки; с 1999 года в альянсе с Nissan.",
+  "src": "https://en.wikipedia.org/wiki/Renault"
+ },
+ "De Dietrich": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Berliet": {
+  "t": "Berliet — французская фирма Мариуса Берлье из Лиона (первая машина 1895); автомобили и грузовики; в 1967 году перешла к Citroën, в 1974 к Renault, марка снята к 1980 году.",
+  "src": "https://en.wikipedia.org/wiki/Berliet"
+ },
+ "Delage": {
+  "t": "Delage — французская марка Луи Делажа, основана в 1905 году в Леваллуа-Перре: роскошные и гоночные авто; в 1935 году куплена Delahaye, производство прекращено в 1953 году.",
+  "src": "https://en.wikipedia.org/wiki/Delage"
+ },
+ "Citroën": {
+  "t": "Citroën — французская марка, основана Андре Ситроеном 4 июня 1919 года; Traction Avant (1934); с 1976 года принадлежит Peugeot, с 2021 года — Stellantis.",
+  "src": "https://en.wikipedia.org/wiki/Citro%C3%ABn"
+ },
+ "Bugatti": {
+  "t": "Bugatti — французская фирма Этторе Бугатти, основана в 1909 году в Мольсайме (Эльзас): спортивные и гоночные авто (Type 35, Royale); после смерти Этторе в 1947 году угасла.",
+  "src": "https://en.wikipedia.org/wiki/Bugatti"
+ },
+ "Amilcar": {
+  "t": "Amilcar — французская марка малых спортивных авто: основана в 1921 году Жозефом Ламми и Эмилем Акаром в Париже; Amilcar CC (1922); в 1930-х потеряла независимость, выпуск закончился в 1939–40.",
+  "src": "https://en.wikipedia.org/wiki/Amilcar"
+ },
+ "Simca": {
+  "t": "Simca — французская фирма: основана в 1934 году Fiat, с 1935 по 1963 год ею руководил Анри Пиджоцци; перешла под контроль Chrysler, в 1978 году марку заменила Talbot.",
+  "src": "https://en.wikipedia.org/wiki/Simca"
+ },
+ "Ford France": {
+  "t": "Ford France — французское отделение Ford: выпускало машины под разными названиями с 1916 по 1954 год, затем производство продано Simca, остался импорт.",
+  "src": "https://en.wikipedia.org/wiki/Ford_SAF"
+ },
+ "Fiat (Франция)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Volkswagen (Франция)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Daimler (Coventry)": {
+  "t": "Daimler Company — британская фирма: основана в Лондоне в 1896 году Г. Дж. Лоусоном, завод в Ковентри; с 1910 года принадлежала BSA, в 1933 году BSA купила Lanchester.",
+  "src": "https://en.wikipedia.org/wiki/Daimler_Company"
+ },
+ "Humber": {
+  "t": "Humber — британская фирма Томаса Хамбера из Ковентри (1887): велосипеды, мотоциклы, автомобили; с 1932 года часть Rootes Group; марка закрыта в 1967 году.",
+  "src": "https://en.wikipedia.org/wiki/Humber_Limited"
+ },
+ "Wolseley": {
+  "t": "Wolseley Motors — британская марка из Бирмингема, основана в 1901 году (Виккерс, Герберт Остин); влилась в BMC, марка исчезла в 1975 году.",
+  "src": "https://en.wikipedia.org/wiki/Wolseley_Motors"
+ },
+ "Lanchester": {
+  "t": "Lanchester — британская фирма братьев Ланчестер из Бирмингема, основана в 1899 году; в 1930 году куплена BSA; марка бездействует с 1955 года.",
+  "src": "https://en.wikipedia.org/wiki/Lanchester_Motor_Company"
+ },
+ "Rover": {
+  "t": "Rover — британская фирма из Ковентри: основана Джоном Кемпом Старли и Уильямом Саттоном в 1878 году; сначала велосипеды и мотоциклы, затем автомобили.",
+  "src": "https://en.wikipedia.org/wiki/Rover_Company"
+ },
+ "Singer": {
+  "t": "Singer — британская фирма Джорджа Сингера из Ковентри (1875): велосипеды, мотоциклы и автомобили; перешла к Rootes Group, последняя машина сошла в апреле 1970 года.",
+  "src": "https://en.wikipedia.org/wiki/Singer_Motors"
+ },
+ "Rolls-Royce": {
+  "t": "Rolls-Royce Limited — британская фирма Чарльза Роллса и Генри Ройса; автомобили и авиамоторы; в 1971 году обанкротилась, автомобильное подразделение стало отдельным.",
+  "src": "https://en.wikipedia.org/wiki/Rolls-Royce_Limited"
+ },
+ "Austin": {
+  "t": "Austin — британская фирма Герберта Остина, основана в декабре 1905 года в Лонгбридже (Austin 7, 1922); в 1952 году слилась с Morris в BMC; марка снята в 1987 году.",
+  "src": "https://en.wikipedia.org/wiki/Austin_Motor_Company"
+ },
+ "Ford (Манчестер)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Morris": {
+  "t": "Morris Motors — британская фирма Уильяма Морриса (1912; с 1919 Morris Motors); в 1952 году объединилась с Austin в BMC; название марки использовали до 1984 года.",
+  "src": "https://en.wikipedia.org/wiki/Morris_Motors"
+ },
+ "Bentley": {
+  "t": "Bentley — британская марка, основана 18 января 1919 года братьями Бентли; позднее входила в Rolls-Royce, с 1998 года принадлежит Volkswagen.",
+  "src": "https://en.wikipedia.org/wiki/Bentley_Motors_Limited"
+ },
+ "Vauxhall": {
+  "t": "Vauxhall — британская фирма, основана Александром Уилсоном в 1857 году; с 1920-х связана с General Motors, в 2017 году вместе с Opel перешла к PSA.",
+  "src": "https://en.wikipedia.org/wiki/Vauxhall_Motors"
+ },
+ "MG": {
+  "t": "MG — британская спортивная марка Сесила Кимбера: в 1930 году основана M.G. Car Company (Абингдон); с 2007 года принадлежит китайской SAIC.",
+  "src": "https://en.wikipedia.org/wiki/MG_Cars"
+ },
+ "Standard": {
+  "t": "Standard Motor Company — британская фирма Реджинальда Мозли, основана в 1903 году в Ковентри; делала также тракторы Ferguson; в 1960 году куплена Leyland.",
+  "src": "https://en.wikipedia.org/wiki/Standard_Motor_Company"
+ },
+ "Hillman (Rootes)": {
+  "t": "Hillman — британская марка: Уильям Хиллман и Луи Коатален основали фирму в 1907 году близ Ковентри; в 1931 году вошла в Rootes Group.",
+  "src": "https://en.wikipedia.org/wiki/Hillman"
+ },
+ "Volkswagen (Британия)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Renault (Британия)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Nissan (Британия)": {
+  "t": "Nissan Motor Manufacturing UK — британский завод Nissan: Primera стала первой моделью, полностью собранной там; позднее главной стала модель Qashqai.",
+  "src": "https://en.wikipedia.org/wiki/Nissan_Motor_Manufacturing_UK"
+ },
+ "Duryea": {
+  "t": "Duryea Motor Wagon Company — братья Чарльз и Фрэнк Дюрия основали её в 1895 году в Спрингфилде (Массачусетс): первая американская фирма, строившая бензиновые автомобили.",
+  "src": "https://en.wikipedia.org/wiki/Duryea_Motor_Wagon_Company"
+ },
+ "Winton": {
+  "t": "Winton Motor Carriage Company — фирма Александра Уинтона из Кливленда, основана в 1897 году: туристические автомобили и лимузины; выпуск автомобилей прекращён 11 февраля 1924 года.",
+  "src": "https://en.wikipedia.org/wiki/Winton_Motor_Carriage_Company"
+ },
+ "Oldsmobile": {
+  "t": "Oldsmobile — американская марка, основана Рэнсомом Олдсом 21 августа 1897 года; с 1908 года подразделение General Motors; закрыта в 2004 году.",
+  "src": "https://en.wikipedia.org/wiki/Oldsmobile"
+ },
+ "Packard": {
+  "t": "Packard — американская марка: братья Паккард и Джордж Вайс основали фирму в 1899 году в Уоррене (Огайо); в 1954 году слилась со Studebaker, название снято в 1962 году.",
+  "src": "https://en.wikipedia.org/wiki/Packard"
+ },
+ "Stanley": {
+  "t": "Stanley Motor Carriage Company — братья-близнецы Фрэнсис и Фрилан Стэнли из Уотертауна (Массачусетс): паровые автомобили, фирма создана в 1902 году, закрыта в 1924 году.",
+  "src": "https://en.wikipedia.org/wiki/Stanley_Motor_Carriage_Company"
+ },
+ "Cadillac": {
+  "t": "Cadillac — американская марка: создана 22 августа 1902 года Генри Лилендом из остатков Henry Ford Company; названа в честь основателя Детройта; подразделение GM.",
+  "src": "https://en.wikipedia.org/wiki/Cadillac"
+ },
+ "Ford": {
+  "t": "Ford Motor Company — основана Генри Фордом 16 июня 1903 года в Детройте; одна из крупнейших автомобильных компаний мира, до сих пор под контролем семьи Форд.",
+  "src": "https://en.wikipedia.org/wiki/Ford_Motor_Company"
+ },
+ "Buick": {
+  "t": "Buick — американская марка, основанная Дэвидом Бьюиком в Детройте (1899); с 1908 года входит в General Motors, основанную Дюрантом.",
+  "src": "https://en.wikipedia.org/wiki/Buick"
+ },
+ "Maxwell / Chrysler": {
+  "t": "Maxwell Motor Company — американская фирма, основана в 1904 году Джонатаном Максвеллом и Бенджамином Брискоу; в 1925 году её купил Уолтер Крайслер и влил в Chrysler.",
+  "src": "https://en.wikipedia.org/wiki/Maxwell_Motor_Company"
+ },
+ "Nash": {
+  "t": "Nash Motors — основана в 1916 году бывшим президентом GM Чарльзом Нэшем в Кеносе (Висконсин) на базе фирмы Jeffery; в 1954 году вошла в American Motors.",
+  "src": "https://en.wikipedia.org/wiki/Nash_Motors"
+ },
+ "Studebaker": {
+  "t": "Studebaker — американская фирма братьев Студебекер, основана в 1852 году; повозки, затем автомобили и грузовики; в 1954 году слилась с Packard.",
+  "src": "https://en.wikipedia.org/wiki/Studebaker"
+ },
+ "Pierce-Arrow": {
+  "t": "Pierce-Arrow — американская марка роскошных авто из Буффало: Джордж Пирс начал выпуск автомобилей в 1901 году; в 1928 году фирму взял под контроль Studebaker; закрыта в 1938 году.",
+  "src": "https://en.wikipedia.org/wiki/Pierce-Arrow"
+ },
+ "Willys-Overland": {
+  "t": "Willys-Overland — фирма Джона Уиллиса из Толидо (Огайо), основана в 1908 году; в 1912–18 годах вторая в США по выпуску; позже известна как создатель Jeep, влилась в Kaiser.",
+  "src": "https://en.wikipedia.org/wiki/Willys-Overland_Motors"
+ },
+ "Hudson-Essex": {
+  "t": "Hudson — американская марка из Детройта, основана 25 мая 1909 года; дешёвый Hudson Twenty продавался хорошо; в 1954 году слилась с Nash-Kelvinator в AMC.",
+  "src": "https://en.wikipedia.org/wiki/Hudson_Motor_Car_Company"
+ },
+ "Chevrolet": {
+  "t": "Chevrolet — американская марка: Луи и Артур Шевроле с Уильямом Дюрантом основали фирму 3 ноября 1911 года; с 1918 года входит в General Motors.",
+  "src": "https://en.wikipedia.org/wiki/Chevrolet"
+ },
+ "Dodge Brothers": {
+  "t": "Dodge Brothers — братья Хорас и Джон Додж основали фирму в Детройте в 1900 году (детали для других марок); свой первый автомобиль выпустили в 1914 году; с 1928 года часть Chrysler.",
+  "src": "https://en.wikipedia.org/wiki/Dodge"
+ },
+ "Duesenberg": {
+  "t": "Duesenberg — американская марка братьев Фреда и Августа Дюзенберг из Индианаполиса (1920); Model J (1929) — роскошный автомобиль; фирма распущена в 1937 году.",
+  "src": "https://en.wikipedia.org/wiki/Duesenberg"
+ },
+ "Stutz": {
+  "t": "Stutz — американская фирма из Индианаполиса, переименована в Stutz Motor Car Company в 1913 году (основатель Гарри Стутц ушёл в 1919 году); спортивные авто Stutz; марку возрождали с 1968 года.",
+  "src": "https://en.wikipedia.org/wiki/Stutz_Motor_Company"
+ },
+ "Mercer": {
+  "t": "Mercer — американская фирма из Нью-Джерси, основана в 1909 году семьёй Реблинг и Джоном Кузером; всего собрано 12 893 машины; выпуск закончился в 1925 году.",
+  "src": "https://en.wikipedia.org/wiki/Mercer_(automobile)"
+ },
+ "Pontiac": {
+  "t": "Pontiac — марка General Motors, основанная в 1926 году; с 1931 года подразделение GM; закрыта 31 октября 2010 года при реорганизации GM.",
+  "src": "https://en.wikipedia.org/wiki/Pontiac_(automobile)"
+ },
+ "Mercury": {
+  "t": "Mercury — марка среднего класса Ford: основана Эдселом Фордом 4 ноября 1938 года; снята с производства 4 января 2011 года.",
+  "src": "https://en.wikipedia.org/wiki/Mercury_(automobile)"
+ },
+ "Lincoln": {
+  "t": "Lincoln — американская марка: основана в августе 1917 года Генри Лилендом с сыном Уилфредом; в 1922 году после банкротства куплена Ford, остаётся его роскошным подразделением.",
+  "src": "https://en.wikipedia.org/wiki/Lincoln_Motor_Company"
+ },
+ "Kaiser-Frazer": {
+  "t": "Kaiser-Frazer — американская фирма, основана 25 июля 1945 года Генри Кайзером и Джозефом Фрейзером; в 1953 году слилась с Willys-Overland в Kaiser Jeep.",
+  "src": "https://en.wikipedia.org/wiki/Kaiser-Frazer"
+ },
+ "Volkswagen (США)": {
+  "t": "Volkswagen Group of America — американское отделение VW, основано в октябре 1955 года в Энглвуд-Клиффс (Нью-Джерси); сегодня штаб-квартира в Рестоне (Виргиния).",
+  "src": "https://en.wikipedia.org/wiki/Volkswagen_Group_of_America"
+ },
+ "Mercedes-Benz (США)": {
+  "t": "Mercedes-Benz USA — американская дочерняя фирма, основана в 1965 году, когда Daimler выкупил контракт на дистрибуцию у Studebaker; продаёт роскошные авто и коммерческие машины.",
+  "src": "https://en.wikipedia.org/wiki/Mercedes-Benz_USA"
+ },
+ "Toyota (США)": {
+  "t": "Toyota Motor North America — основана 31 октября 1957 года в Голливуде; продажи начались 10 июля 1958 года, за первый год продано 287 Toyopet Crown.",
+  "src": "https://en.wikipedia.org/wiki/Toyota_Motor_North_America"
+ },
+ "Nissan (США)": {
+  "t": "Nissan North America — основана в 1960 году в Гардене (Калифорния); продаёт машины Nissan и Infiniti; штаб-квартира с 2005 года во Франклине (Теннесси).",
+  "src": "https://en.wikipedia.org/wiki/Nissan_North_America"
+ },
+ "BMW (США)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Honda (США)": {
+  "t": "American Honda Motor Company — основана в 1959 году в Лос-Анджелесе; в 1960 году продала менее 2000 мотоциклов; позднее продавала и Acura; штаб-квартира в Торрансе.",
+  "src": "https://en.wikipedia.org/wiki/American_Honda_Motor_Company"
+ },
+ "Hyundai (США)": {
+  "t": "Hyundai Motor America — американское отделение Hyundai, основано 20 февраля 1986 года; штаб-квартира в Фаунтин-Вэлли (Калифорния).",
+  "src": "https://en.wikipedia.org/wiki/Hyundai_Motor_America"
+ },
+ "Saturn": {
+  "t": "Saturn — американская компания, основана 7 января 1985 года бывшими руководителями GM; первые машины SC и SL с 1990 года; ликвидирована 31 октября 2010 года.",
+  "src": "https://en.wikipedia.org/wiki/Saturn_Corporation"
+ },
+ "FIAT": {
+  "t": "FIAT — итальянская фирма, основана 11 июля 1899 года в Турине (среди основателей Джованни Аньелли); первая машина — FIAT 3½ HP; к 1910 году крупнейший итальянский автопроизводитель.",
+  "src": "https://en.wikipedia.org/wiki/Fiat_Automobiles"
+ },
+ "Bianchi": {
+  "t": "Bianchi — итальянская фирма Эдоардо Бьянки из Милана: велосипеды с 1885 года, автомобили с 1900-х; после 1955 года автодело перешло в Autobianchi (Fiat, Pirelli).",
+  "src": "https://www.registrostoricobianchi.it/la-bianchi/le-auto"
+ },
+ "Isotta Fraschini": {
+  "t": "Isotta Fraschini — итальянская фирма, основана 27 января 1900 года в Милане Чезаре Изоттой и братьями Фраскини; роскошные авто и авиамоторы; в 1949 году ликвидирована.",
+  "src": "https://en.wikipedia.org/wiki/Isotta_Fraschini"
+ },
+ "Itala": {
+  "t": "Itala — туринская фирма Маттео Чейрано: основана в 1903 году; Itala 35/45 HP выиграла гонку Пекин — Париж (1907); в 1929 году поглощена, в 1935 году исчезла.",
+  "src": "https://www.museotorino.it/view/s/3f0aedeb5e414ba1a9fb52f3433836da"
+ },
+ "Lancia": {
+  "t": "Lancia — туринская фирма Винченцо Ланчи и Клаудио Фоголина, основана 27 ноября 1906 года; в 1969 году куплена Fiat; с 2021 года входит в Stellantis.",
+  "src": "https://en.wikipedia.org/wiki/Lancia"
+ },
+ "Alfa Romeo": {
+  "t": "Alfa Romeo — итальянская марка: в 1914 году построила гоночный GP1914; в 1986 году куплена Fiat и объединена с Lancia, ныне в составе Stellantis.",
+  "src": "https://en.wikipedia.org/wiki/Alfa_Romeo"
+ },
+ "Volkswagen (Италия)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Innocenti": {
+  "t": "Innocenti — миланская фирма Фердинандо Инноченти, основана в 1933 году: скутеры Lambretta и автомобили; в 1972–76 годах принадлежала British Leyland; марка существовала до 1997 года.",
+  "src": "https://en.wikipedia.org/wiki/Innocenti"
+ },
+ "Renault (Италия)": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Фрезе и Ко": {
+  "t": "«Фрезе и Ко» — петербургское общество Петра Фрезе (1899): в 1896 году вместе с Е. Яковлевым построил первый русский автомобиль; делал почтовые фургоны; к 1906 году сократил выпуск.",
+  "src": "https://cyberleninka.ru/article/n/istoriya-organizatsii-proizvodstva-pervyh-otechestvennyh-avtomobiley-1896-1920-gg"
+ },
+ "Лесснер": {
+  "t": "Завод Г. А. Лесснера — петербургское предприятие: с 1902 года по лицензии Daimler делало автомобили Луцкого; первые 13 почтовых машин — в 1905 году; к 1910 году перешло на военные заказы.",
+  "src": "https://www.gov.spb.ru/gov/terr/reg_viborg/news/153926"
+ },
+ "Руссо-Балт": {
+  "t": "Русско-Балтийский вагонный завод — основан в Риге в 1874 году; автомобили Руссо-Балт выпускал с 1909 года, около тысячи машин.",
+  "src": "https://cyberleninka.ru/article/n/istoriya-organizatsii-proizvodstva-pervyh-otechestvennyh-avtomobiley-1896-1920-gg"
+ },
+ "Пузырёв": {
+  "t": "Русский автомобильный завод И. П. Пузырёва — петербургский завод: открыт в 1909 году, первая машина в 1911 году, всего около 30–38 автомобилей; закрыт после пожара 1914 года.",
+  "src": "https://ru.wikipedia.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C_%D0%B2_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8"
+ },
+ "АМО": {
+  "t": "АМО — Московское автомобильное общество: завод заложен 20 июля 1916 года, с ноября 1924 года строил грузовик АМО-Ф-15 по мотивам Fiat 15 ter; позднее стал ЗИЛ.",
+  "src": "https://www.amo-zil.ru/history"
+ },
+ "НАМИ": {
+  "t": "НАМИ — научный автомоторный институт в Москве: основан в 1918 году как лаборатория, в 1921 году стал институтом; его малолитражка НАМИ-1 собрана 1 мая 1927 года, всего 512 машин.",
+  "src": "https://nami.ru/ob-institute/the-history-of-the-us"
+ },
+ "ГАЗ": {
+  "t": "ГАЗ — Горьковский автозавод: основан в 1932 году в Нижнем Новгороде при помощи Ford; первые машины — грузовик ГАЗ-АА и легковой ГАЗ-А.",
+  "src": "https://en.wikipedia.org/wiki/GAZ"
+ },
+ "Москвич": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "ЗАЗ": {
+  "t": "ЗАЗ — запорожский автозавод (Украина), входит в UkrAVTO; предприятие выросло из завода «Коммунар» (бывший завод Абрама Коопа).",
+  "src": "https://en.wikipedia.org/wiki/ZAZ"
+ },
+ "ВАЗ": {
+  "t": "АвтоВАЗ — завод в Тольятти, основан в 1966 году; производство машин началось ещё до завершения строительства в 1970 году.",
+  "src": "https://en.wikipedia.org/wiki/AvtoVAZ"
+ },
+ "КамАЗ": {
+  "t": "КамАЗ — грузовой завод в Набережных Челнах (Татарстан), основан в 1969 году; известен грузовиками с кабиной над двигателем, крупнейший производитель грузовиков в России.",
+  "src": "https://en.wikipedia.org/wiki/Kamaz"
+ },
+ "Nissan": {
+  "t": "Nissan — японская фирма: основана 26 декабря 1933 года (линия DAT — Кэндзиро Дэн, Рокуро Аояма и др.); сегодня в альянсе с Renault и Mitsubishi.",
+  "src": "https://en.wikipedia.org/wiki/Nissan"
+ },
+ "Isuzu": {
+  "t": "Isuzu — японская фирма, основана 30 марта 1934 года: коммерческие машины и дизели; легковые авто выпускала до 2002 года; с 1971 года 35 лет под контролем GM.",
+  "src": "https://en.wikipedia.org/wiki/Isuzu"
+ },
+ "Hakuyosha": {
+  "t": "Hakuyosha — токийская фирма Дзюнъя Тоёкавы, основана в 1912 году; в 1924–1927 годах сделала около 230 малолитражек Otomo; закрылась, не выдержав конкуренции американских марок.",
+  "src": "https://www.toyota-global.com/company/history_of_toyota/75years/text/taking_on_the_automotive_business/chapter2/section1/item3.html"
+ },
+ "Ford-Japan": {
+  "t": "Ford Motor Company of Japan — дочерняя фирма Ford, основана в 1925 году в Иокогаме; в 1930 году вместе с GM держала 95% рынка; в 1941 году распущена.",
+  "src": "https://en.wikipedia.org/wiki/Ford_Motor_Company_of_Japan"
+ },
+ "GM-Japan": {
+  "t": "General Motors Japan — японское отделение GM, основано в 1927 году; продавало Chevrolet и Cadillac; в 2001 году учреждено заново.",
+  "src": "https://en.wikipedia.org/wiki/General_Motors_Japan"
+ },
+ "Toyota": {
+  "t": "Toyota — японская фирма, основана в 1937 году Киити Тоёдой; седан Crown пошёл в продажу в августе 1955 года; сегодня крупнейший автопроизводитель мира.",
+  "src": "https://en.wikipedia.org/wiki/Toyota"
+ },
+ "Mazda (Toyo Kogyo)": {
+  "t": "Mazda — японская фирма: основана 30 января 1920 года Дзюдзиро Мацудой как Toyo Cork Kogyo в Хиросиме, с 1931 года выпускает машины; Ford владел долей с 1974 года.",
+  "src": "https://en.wikipedia.org/wiki/Mazda"
+ },
+ "Mitsubishi": {
+  "t": "не найдено",
+  "src": ""
+ },
+ "Subaru (Fuji)": {
+  "t": "Subaru — марка Fuji Heavy Industries; в 1968 году Nissan купила 20,7% акций этой фирмы в ходе государственной перестройки японского автопрома.",
+  "src": "https://en.wikipedia.org/wiki/Subaru"
+ },
+ "Prince": {
+  "t": "Prince Motor Company — японская фирма, основана в 1947 году (сначала Tokyo Electric Car Company); в 1966 году влилась в Nissan; от Prince происходят Skyline и Gloria.",
+  "src": "https://en.wikipedia.org/wiki/Prince_Motor_Company"
+ },
+ "Honda": {
+  "t": "Honda — японская фирма Соитиро Хонды: бренд с октября 1946 года, компания учреждена 24 сентября 1948 года; мотоциклы и автомобили (Civic, Accord).",
+  "src": "https://en.wikipedia.org/wiki/Honda"
+ },
+ "Scania-Vabis": {
+  "t": "Scania-Vabis — шведская фирма из Седертелье: образована в 1911 году слиянием Vabis (1891) и Scania (1900); грузовики и автобусы, позднее Scania.",
+  "src": "https://en.wikipedia.org/wiki/Scania_AB"
+ }
+}

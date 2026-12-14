@@ -18,7 +18,7 @@ function airTO80(md,y,surf){const key=[md.f,md.m,md.e,md.n||1,md.c,md.g,md.p,md.
   const st=airStats(md,y);if(st.sea)return 0;const conc=(surf||(y>=1936?'conc':'grass'))==='conc',FW1=typeof FW!=='undefined'?FW:null,wx=FL.wx,rs=FL.rwSim80;let d=99999;
   // тот же разбег, что в 3D: лётчик на хвостовом колесе отдаёт ручку от себя и поднимает хвост, у скорости сваливания берёт на себя; с носовым колесом — тянет у 1,15 скорости сваливания
   try{FW=null;FL.wx=null;FL.rwSim80=conc;const a=flCraft(md,y,{rnd:()=>0.5});flPlace(a,0,0,0,null);a.ctl.thr=1;a.thr=1;a.eng.run=1;a.haz=0;const td=a.gr.gp>0.05,g0=flW().H(0,0);
-    for(let t=0;t<240;t+=0.05){if(a.gnd){a.ctl.aCmd=null;a.ctl.sy=a.V>a.Vs*(td?1.05:1.15)?(td?0.4:0.6):(td?-0.7:0);a.ctl.hold=0;}else{a.ctl.aCmd=null;a.ctl.hold=0;a.ctl.sy=clamp((a.V-1.3*a.Vs)*0.06,-0.3,0.45);}flStep(a,0.05);if(a.crash)break;if(!a.gnd&&a.p[1]-g0>15+(a.gr.gearY||0)){d=Math.round(Math.hypot(a.p[0],a.p[2]));break;}}}
+    for(let t=0;t<240;t+=0.05){if(a.gnd){a.ctl.aCmd=null;a.ctl.sy=a.V>a.Vs*(td?1.05:1.15)?(td?0.4:0.6):(td?-0.7:0);a.ctl.hold=0;}else{a.ctl.hold=0;a.ctl.sy=0;a.ctl.aCmd=airTOaCmd81(a,g0,td);}flStep(a,0.05);if(a.crash)break;if(!a.gnd&&a.p[1]-g0>15+(a.gr.gearY||0)){d=Math.round(Math.hypot(a.p[0],a.p[2]));break;}}}
   catch(e){errQuiet(e);}finally{FW=FW1;FL.wx=wx;FL.rwSim80=rs;}
   if(RW80_TO.size>500)RW80_TO.clear();RW80_TO.set(key,d);return d;}
 // своя полоса: длина сейчас (у старой партии — та, что была на аэродроме: поле до 1936 года, бетон 1,8 радиуса поля), нужная, стройка

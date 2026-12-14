@@ -112,6 +112,7 @@ void main(){
   if(w>0){vec4 c=u_wc[w-1];vec3 q=p-c.xyz;float an=u_wr.x/abs(c.w),cs=cos(an),sn=sin(an),R=abs(c.w);
     // 0.30: шина этого колеса (угол машины: перед/зад, лево/право): 0 — цела, до 0,85 — спущена, 1 — на ободе (покрышки нет)
     int ci=(c.z>0.?0:2)+(c.x<0.?0:1);float df=ci==0?u_tf.x:ci==1?u_tf.y:ci==2?u_tf.z:u_tf.w;bool ty=int(a_col.w*255.+.5)==14;
+    if(df>1.5)q=vec3(0.);   // 0.81 · трассы, 81.Т14: колесо снято на пит-стопе (u_tf = 2) — не рисуется
     if(df>.95&&ty){float l=length(q.yz);if(l>.001)q.yz*=R*.8/l;q.x*=.55;}
     q=vec3(q.x,q.y*cs-q.z*sn,q.y*sn+q.z*cs);n=vec3(n.x,n.y*cs-n.z*sn,n.y*sn+n.z*cs);
     if(c.w<0.){float cd=cos(u_wr.y),sd=sin(u_wr.y);q=vec3(q.x*cd+q.z*sd,q.y,q.z*cd-q.x*sd);n=vec3(n.x*cd+n.z*sd,n.y,n.z*cd-n.x*sd);}

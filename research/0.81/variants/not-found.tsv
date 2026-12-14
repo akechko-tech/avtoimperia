@@ -1,0 +1,32 @@
+id варианта	поле	что искал	где искал
+monaco_1929	pts: chicane du port	координаты шиканы порта 1929–1954 («у подножия спуска» после туннеля)	en/fr wikipedia, Motor Sport, gdecarli.it: только словесное описание, карт с координатами нет
+monaco_1929	pts: Gazomètre	точные координаты шпильки Gazomètre	те же источники; на gdecarli.it схема 1929–1971 есть, но как рисунок (не читается текстом)
+monaco_1929	pts: старый туннель Tir-aux-Pigeons	ось старого туннеля (до 1973)	нет в источниках; в pts использован современный туннель
+monaco_1929	pts: Tabac 1929	положение Tabac до отсыпки берега	Motor Sport 1973: Tabac «на уступе»; координат нет
+monaco_1955	pts: chicane du port (три положения)	координаты шиканы 1955–67 и 1968–72	gdecarli.it описывает «+100 м к Tabac» словами; координат нет
+monaco_1955	start	точка линии старта на набережной 1955–1962	gdecarli.it: «в нескольких сотнях метров до Gazomètre, вероятно на полпути Tabac–Gazomètre»
+monaco_1973	pts: chicane du port 1973–85	координаты шиканы порта	описание словами (Motor Sport 1973); координат нет
+monza_1922	pts: viale centrale, Curvetta Sud	координаты центральной прямой 1922–38 и Curvetta Sud	en/it wikipedia, monzanet, racingcircuits.info, tickets.gp: только слова; Commons-схема Autodromo_monza_1922.svg — рисунок
+monza_1922	oval_part	азимут и центр дощатых/земляных виражей 1922 и положение овала	нет координат в статьях; по сведениям — «новый овал 1955 повторяет схему 1922, кроме юга» (racingcircuits.info)
+monza_1929	heading/pts	азимут оси овала, координаты северного и южного виража 1922–1938	it/en wikipedia, monzanet.it, monzasport.it, racingcircuits.info, Commons (Monza_track_map.svg имеет только точку обзора) — координат нет
+monza_1934	pts (все)	координаты схемы 1934 (шпилька возврата, Florio link, южный вираж)	en.wikipedia Monza_(circuit), monzasport.it, racingcircuits.info: описание словами; Commons-карты не читаются как текст
+monza_1935	pts: 4 временные шиканы	положение временных шикан Florio-круга	en.wikipedia/racingcircuits.info: «четыре временные», места не названы
+monza_1935	pts: Florio link, Curva Sud	координаты соединителя и южного виража	нет координат в источниках
+monza_1948	pts: Curve del Porfido, rettifilo centrale	координаты старых центральной прямой и Curve del Porfido (1939–54)	monzanet/tickets.gp/lombardiabeniculturali: описание; en/it wikipedia — файл Monza_1950.png (рисунок)
+monza_1955	oval_part heading/pts	азимут и координаты ж/б овала 1955 (сохранившиеся виражи)	Wikipedia/monzanet/sporteimpianti: только размеры; координаты частей не найдены (OSM/Overpass недоступен из этой сессии)
+imola_1980	pts: Acque Minerali 1980	была ли шикана Acque Minerali в 1980 (racingcircuits.info: добавлена перед сезоном 1981; lequipe: в 1980–94 версии есть)	источники противоречат; en.wikipedia — «1980–1994 — одна конфигурация»
+imola_1980	pts: Tamburello/Villeneuve	ось дуг без шиканы (1980–94)	bacinger — современная геометрия с шиканами (1995+); старой оси в источниках нет
+montlhery_1925	pts (дорожная ветка, 25 поворотов)	координаты поворотов, перемычек и названия	en/fr wikipedia, montlhery.com, cao.fr, inventaire.iledefrance.fr, linas.patrimoine.free.fr — только общие слова/длины
+montlhery_1925	heading/центр овала	азимут оси кольца и точный центр	две координаты в wiki расходятся (en: 48.622187,2.235546; fr: 48.622054,2.247035)
+gueux_1926	lap_km	длина 7,774 км	Все источники дают 7,816 / 7,826 (en.wikipedia, racingcircuits.info, fr.wikipedia)
+gueux_1926	pts: Gueux, La Garenne, Thillois	координаты поворотов оригинальной трассы	wikipedia/racingcircuits/reims.cc: только слова; La Garenne-перекрёсток снесён при модернизации RN31 (2004), Thillois — теперь большое кольцо
+gueux_1953	pts: Bretelle Sud/Nord	координаты Gueux (новый), Annie Bousquet, Hovette	только слова; маршрут Bretelle Nord не ездится по OSM (асфальт снят) — kind=road не найдёт его, нужна ломаная (kind=line)
+gueux_1954	lap_km 8,348	источник длины 8,348	все источники дают 8,301/8,302; 8,347 — 1953; 8,348 в игре ≈ округление/ошибка
+brooklands_1926	pts: промежуточные точки по дугам	координаты Members' Banking (дуга) и Byfleet Banking (дуга) между концами	Commons даёт концы и срединные куски; дуга — нет
+brooklands_1926	pts: песчаные шиканы	положение двух шикан на Finishing Straight (1926 и 1927)	sportauto-heritage.fr: «aucun plan coté n'a été retrouvé»; goldenera.fi описывает шесть песчаных стенок 1927 без координат
+miramas_1926	heading	азимут овала Мирамас, длина прямых/радиусы виражей	fr/de wikipedia, goldenera.fi: нет; Commons-карта Circuit-miramas-(openstreetmap).png — картинка
+miramas_1926	pts: шпильки на концах прямых	положение двух шикан 1926	goldenera.fi: «на северном и восточном (стартовой) концах»
+board_amatol_1mi_fresno	heading	азимут оси овала, центр овала	en.wikipedia, mrlocalhistory.org, porschecarshistory (Fielden): только размеры/города
+board_amatol_125mi_altoona	heading	азимут оси овала, центр овала	en.wikipedia, mrlocalhistory.org, porschecarshistory (Fielden): только размеры/города
+board_amatol_125mi_culver	heading	азимут оси овала, центр овала	en.wikipedia, mrlocalhistory.org, porschecarshistory (Fielden): только размеры/города
+board_beverly_1mi_fresno	heading	азимут оси овала, центр овала	en.wikipedia, mrlocalhistory.org, porschecarshistory (Fielden): только размеры/города

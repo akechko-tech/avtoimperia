@@ -365,12 +365,12 @@ function placeScenery(trk,rnd){
       let hit=false;for(const [a,c] of [[1,1],[1,-1],[-1,1],[-1,-1],[0,1],[0,0.5],[0,0],[0,-0.5]]){const x=cx+tt[0]*1.6*a+nn[0]*hv*c,z=cz+tt[1]*1.6*a+nn[1]*hv*c;if(typeof branchNear==='function'&&branchNear(trk,x,z,W/2+0.8,i,24)){hit=true;break;}}
       if(hit)continue;addCollider(trk,cx,cz,o.r,'rock',i,o);break;}});});});
   // старт, финиш, трибуны, боксы
-  const fi=trk.finishIdx;spr[fi].push({t:'banner',off:0,v:0,k:'s'});[1,-1].forEach(sd=>{const p=pts[fi],nn=N[fi],o=W/2+1.4+(sd>0&&cfg.pits&&cfg.closed?PITL.w+0.4:0);addCollider(trk,p[0]+nn[0]*sd*o,p[2]+nn[1]*sd*o,0.2,'post',fi);});
+  const fi=trk.finishIdx;spr[fi].push({t:'banner',off:0,v:0,k:'s'});[1,-1].forEach(sd=>{const p=pts[fi],nn=N[fi],o=W/2+1.4+(sd===(typeof pitSd81==='function'?pitSd81(trk):1)&&cfg.pits&&cfg.closed?PITL.w+0.4:0);addCollider(trk,p[0]+nn[0]*sd*o,p[2]+nn[1]*sd*o,0.2,'post',fi);});
   if(!cfg.closed){const si=Math.min(n-1,trk.startIdx+1);[1,-1].forEach(sd=>{const p=pts[si],nn=N[si];addCollider(trk,p[0]+nn[0]*sd*(W/2+1.4),p[2]+nn[1]*sd*(W/2+1.4),0.2,'post',si);});}
   // 0.26: трибуны, зрители у финиша и боксы — твёрдые (раньше сквозь них проезжали); на чужой участок трассы не ставим
   const solidPut=(i,t,off,v,kind)=>{const o=solidAt(trk,t,i,off);if(o&&!solidClear(trk,o))return;spr[i].push({t,off,v,k:kind});if(o)addCollider(trk,o.x,o.z,o.r,t,i,o);};
-  if(cfg.closed||cfg.crowd>0.3){[-9,-4,1].forEach(k=>solidPut(((fi+k)%n+n)%n,'stand',-(W/2+9),0,'s'));for(let k=-8;k<=4;k+=2)solidPut(((fi+k)%n+n)%n,'crowd',(cfg.pits&&cfg.closed?-1:1)*(W/2+3.5),Math.abs(k)%4,'p');}/* 0.80: на кольце с боксами слева — пит-лейн, зрители у линии — перед трибунами */
-  if(cfg.pits)solidPut((n-18)%n,'pits',W/2+8,0,'s');
+  if(cfg.closed||cfg.crowd>0.3){const psd=cfg.pits&&cfg.closed&&typeof pitSd81==='function'?pitSd81(trk):1;[-9,-4,1].forEach(k=>solidPut(((fi+k)%n+n)%n,'stand',-psd*(W/2+9),0,'s'));for(let k=-8;k<=4;k+=2)solidPut(((fi+k)%n+n)%n,'crowd',(cfg.pits&&cfg.closed?-psd:1)*(W/2+3.5),Math.abs(k)%4,'p');}/* 0.80: на кольце с боксами слева — пит-лейн, зрители у линии — перед трибунами */
+  if(cfg.pits){const psd=cfg.closed&&typeof pitSd81==='function'?pitSd81(trk):1;const ib=Math.round(PITL.sBox/trk.step);(cfg.closed?[-5,0,5]:[0]).forEach(k=>solidPut(((ib+k)%n+n)%n,'pits',psd*(W/2+8),0,'s'));}   // 0.81 · трассы, 81.Т14: ряд из трёх зданий боксов — у середины пит-лейна, с его стороны
   // приметы места: большие — вдали, без столкновений; ворота поперёк дороги — колонны твёрдые
   LMs.forEach(q=>{if(q.t==='rlm'){spr[q.i].push({t:'rlm',k:'R',lm:q.lm,off:q.off,v:0,wx:q.x,wz:q.z,rot:q.rot,far:q.far});
       // здание у дороги твёрдое (по меньшей стороне, не заходя на полотно)
@@ -471,8 +471,11 @@ function tyrePhase(w){return w<0.5?0:w<0.8?1:2;}
 // Как покрытие под колёсами ест протектор (относительно своей дороги трассы): булыжник, щебень и камни — быстрее, трава и грязь — мягче
 const TYRE_SURF={asphalt:0.85,concrete:0.9,brick:1,pave:1.3,board:0.8,macadam:1.1,dirt:0.9,mount:1.15,mud:0.7,sand:0.85,beach:0.8,salt:0.8,snow:0.6,
   verge:1.2,grass:0.6,field:0.7,forest:1.1,rock:1.9,dune:0.7,puddle:0.7,mudhole:0.7,water:0.5};
+// 0.81 (81.38 п. 3): в боксы — когда не хватит до следующего круга (следующей возможности заехать), а не до финиша: при баке меньше
+// остатка гонки соперник заезжал на каждом круге — заправлялся до полного, и «до финиша не хватает» оставалось правдой.
+function pitNext81(T,rem){const L=T&&T.len>0&&T.cfg&&T.cfg.laps>1?T.len*1.15:rem;return Math.min(rem,L);}
 function fuelNeed(c,T){return c.fuelRate?Math.max(0,T.raceLen-c.prog)*c.fuelRate*0.85:0;}
-function pitAtLine(c,T){const cfg=T.cfg,rem=Math.max(0,T.raceLen-c.prog),must=!!(c.punct||c.tyre>60||c.dmg>40||c.limp||(c.fuelRate&&c.fuel<rem*c.fuelRate*1.06+5)),slow=c.vx<Math.min(15,Math.max(2.5,(c.vtop||30)*0.5));
+function pitAtLine(c,T){const cfg=T.cfg,rem=Math.max(0,T.raceLen-c.prog),must=!!(c.punct||c.tyre>60||c.dmg>40||c.limp||(c.fuelRate&&c.fuel<pitNext81(T,rem)*c.fuelRate*1.06+5)),slow=c.vx<Math.min(15,Math.max(2.5,(c.vtop||30)*0.5));
   return !!(((c.player?c.pitCall:c.wantPit)||(slow&&must))&&c.lap>0&&c.lap<cfg.laps);}
 function svcNeed(c){return {tyre:c.punct||c.tyre>20,fuel:!!c.fuelRate&&c.fuel<92,dmg:c.dmg>15||!!c.limp};}
 function svcPlan(c){const T=R.trk,need=svcNeed(c),what=[];let t=2.5;if(T.pit)return pitRoadPlan(c);/* 0.80: на кольце с боксами шины и бензин — только в пит-лейне */
@@ -607,7 +610,7 @@ function carStep(c,trk,dt){
   if(!c.punct)c.flat=false;
   // на ободе не едется (вязкая дорога, подъём) — соперник всё-таки меняет колесо
   if(c.flat&&!c.player){c.flatSlow=c.vx<2&&!(c.stopT>0)?(c.flatSlow||0)+dt:0;if(c.flatSlow>8){c.flat=false;c.flatSlow=0;}}
-  if(c.fuelRate)c.fuel=Math.max(0,c.fuel-dist*c.fuelRate*(0.35+0.65*c.thr));
+  if(c.fuelRate)c.fuel=Math.max(0,c.fuel-dist*c.fuelRate*fuelUse81(c));   // 0.81 (81.38 п. 4): расход — по газу и оборотам (41x-fuel81.js)
   // мотор: греется от нагрузки, остывает от встречного воздуха; медленный подъём на полном газу — перегрев
   const load=c.thr*(0.35+0.65*Math.min(1,c.rpm)),cool=0.55+0.45*Math.min(1,sp/20),heatT=15+62*load*(1.3-0.5*c.rel)*(c.order==='push'?1.25:c.order==='save'?0.85:1)*clamp(1-PIL.heat*pq,0.85,1.2)/cool;
   c.heat+=(heatT-c.heat)*Math.min(1,dt/(heatT>c.heat?7:11));
@@ -765,7 +768,7 @@ function aiControl(c,trk,dt){
   // боксы: шины, топливо, повреждения или приказ команды
   // 0.26: тормозим к боксам загодя (быстрые машины на овале не успевали — и оставались без бензина); заезд засчитан и на скорости
   // 0.30: бензин — и на последнем круге: если до финиша не хватит, заезжаем (раньше на последний круг в боксы не заезжали — и сходили «без топлива»)
-  const cfg=trk.cfg,rem=Math.max(0,trk.raceLen-c.prog),fuelLow=!!(c.fuelRate&&c.fuel<rem*c.fuelRate*1.06+5);c.wantPit=!!(cfg.pits&&((c.lap<cfg.laps-1&&(c.tyre+rem*c.tyreRate*1.5>97||c.dmg>55||c.pitCall||c.fixNeed>0))||(fuelLow&&c.lap<cfg.laps)));
+  const cfg=trk.cfg,rem=Math.max(0,trk.raceLen-c.prog),nx=pitNext81(trk,rem),fuelLow=!!(c.fuelRate&&c.fuel<nx*c.fuelRate*1.06+5);c.wantPit=!!(cfg.pits&&((c.lap<cfg.laps-1&&(c.tyre+nx*c.tyreRate*1.5>97||c.dmg>55||c.pitCall||c.fixNeed>0))||(fuelLow&&c.lap<cfg.laps)));
   if(c.wantPit){const toLine=((n-c.idx)%n)*step+(trk.pit?PITL.sA:0)/* 0.80: тормозим к съезду в пит-лейн */,need=Math.max(0,(v*v-144)/(2*Math.max(1.5,bdec*0.9)))+25;if(toLine<Math.max(110,need)&&(!trk.pit||(toLine>-20&&c.lap<cfg.laps-1))){const vE=trk.pit?pitVLim(c)+6:13;c.brk=v>vE?0.8:0;c.thr=v<vE-3?0.4:0;}}
   // без боксов (дорожная гонка): бензина до финиша не хватит — остановка у обочины, механик заливает бак
   else if(!cfg.pits&&c.fuelRate&&c.fuel<rem*c.fuelRate+3&&c.fuel<30&&!(c.stopT>0)){c.stopT=18*(c.fuelK||1);c.stopWhy='заправка';c.fuel=100;if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: заправка у обочины`,1.4);}

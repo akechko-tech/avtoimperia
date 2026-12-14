@@ -8,6 +8,7 @@
 #   python3 game/test/run_all.py --shard 2/6   — только вторая из шести частей (0.81, задание CI tests81): наборы делятся
 #                                                поровну по времени из game/test/timings81.tsv (нет строки — по пределу t=)
 #   python3 game/test/run_all.py --json f.json — итоги наборов ещё и в JSON (для сводки частей в CI)
+#   python3 game/test/run_all.py --retry 1     — красный набор ещё раз, по одному (CI tests81; в итоге — «[повтор]»)
 # Вывод каждого набора — в game/test/out/<набор>.txt. Код возврата 1, если хоть один набор красный.
 # Набор красный, если: код возврата не ноль, вышло время или в выводе есть признак провала (ПРОВАЛ, FAIL, Traceback, «ошибок: N»).
 import os, re, subprocess, sys, time
@@ -57,11 +58,19 @@ def run(s):
     env = dict(os.environ, **s['env'])
     env.setdefault('AVT_OUT', os.path.join(OUT, 'shots'))
     t0 = time.time()
+    # 0.81: набор — в своей группе процессов; по времени гасим всю группу. Иначе subprocess.run после kill() ждёт конца
+    # вывода, а его держит открытым внук (Chromium из Playwright) — прогон висел до предела задания CI (120 мин).
+    p = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
     try:
-        r = subprocess.run(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=s['timeout'])
-        out, rc = r.stdout.decode('utf-8', 'replace'), r.returncode
-    except subprocess.TimeoutExpired as e:
-        out, rc = (e.stdout or b'').decode('utf-8', 'replace') + '\nВЫШЛО ВРЕМЯ: %d с' % s['timeout'], -9
+        so, _ = p.communicate(timeout=s['timeout'])
+        out, rc = so.decode('utf-8', 'replace'), p.returncode
+    except subprocess.TimeoutExpired:
+        import signal
+        try: os.killpg(p.pid, signal.SIGKILL)
+        except Exception: p.kill()
+        try: so, _ = p.communicate(timeout=20)
+        except Exception: so = b''
+        out, rc = (so or b'').decode('utf-8', 'replace') + '\nВЫШЛО ВРЕМЯ: %d с' % s['timeout'], -9
     dt = time.time() - t0
     open(os.path.join(OUT, s['name'] + '.txt'), 'w', encoding='utf-8').write(out)
     lines = [x for x in out.strip().split('\n') if x.strip()]
@@ -72,7 +81,7 @@ def run(s):
 
 def main():
     a = sys.argv[1:]
-    jobs, group, only, show, frozen, part, jout = 2, None, [], False, False, None, None
+    jobs, group, only, show, frozen, part, jout, retry = 2, None, [], False, False, None, None, 0
     i = 0
     while i < len(a):
         if a[i] == '--jobs': jobs = int(a[i + 1]); i += 2
@@ -81,6 +90,7 @@ def main():
         elif a[i] == '--frozen': frozen = True; i += 1
         elif a[i] == '--shard': part = tuple(int(x) for x in a[i + 1].split('/')); i += 2
         elif a[i] == '--json': jout = a[i + 1]; i += 2
+        elif a[i] == '--retry': retry = int(a[i + 1]); i += 2
         else: only.append(a[i]); i += 1
     S = [s for s in suites() if (not group or s['group'] == group) and (not only or any(o in s['name'] for o in only))]
     if part: S = shard(S, *part)
@@ -102,6 +112,15 @@ def main():
         for r in ex.map(run, S):
             res.append(r)
             print(('  ok   ' if r['ok'] else '  КРАСНЫЙ ') + r['name'].ljust(22) + ('%4d с  ' % r['sec']) + r['last'][:90], flush=True)
+    # 0.81 (CI tests81): красный набор повторяется по одному, без соседа — в CI четыре ядра на два набора, и тяжёлые 3D-наборы
+    # рядом друг с другом не успевают (клик или снимок ждут 30 с). Повтор виден в итоге: «ok · повтор» и первая причина.
+    for k in range(retry):
+        for i, r in enumerate(res):
+            if r['ok']: continue
+            r2 = run(r); r2['why'] = 'повтор после «%s»' % (r['why'] or 'красный')
+            if r2['ok']: r2['last'] = '[повтор] ' + r2['last']
+            res[i] = r2
+            print(('  ok   ' if r2['ok'] else '  КРАСНЫЙ ') + r2['name'].ljust(22) + ('%4d с  ' % r2['sec']) + '[повтор] ' + r2['last'][:80], flush=True)
     bad = [r for r in res if not r['ok']]
     if jout:
         import json

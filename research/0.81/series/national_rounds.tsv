@@ -1,0 +1,151 @@
+country	series	year	round	track	date	winner	car	source_url
+GB	BTCC	1995	1	Donington Park (Grand Prix)	1995-04-02	John Cleland	Vauxhall Cavalier	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	2	Brands Hatch (Indy)	1995-04-17	Tim Harvey	Volvo 850	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	3	Thruxton	1995-05-08	Alain Menu	Renault Laguna	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	4	Silverstone (National)	1995-05-14	Rickard Rydell	Volvo 850	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	5	Oulton Park (International)	1995-05-29	Rickard Rydell	Volvo 850	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	6	Brands Hatch (Grand Prix)	1995-06-11	Alain Menu	Renault Laguna	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	7	Donington Park (Grand Prix)	1995-06-25	John Cleland	Vauxhall Cavalier	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	8	Silverstone (Grand Prix)	1995-07-16	John Cleland	Vauxhall Cavalier	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	9	Knockhill	1995-07-30	Rickard Rydell	Volvo 850	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	10	Brands Hatch (Indy)	1995-08-13	Will Hoy	Renault Laguna	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	11	Snetterton	1995-08-28	Kelvin Burt	Ford Mondeo	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	12	Oulton Park (Fosters)	1995-09-10	Alain Menu	Renault Laguna	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1995	13	Silverstone (National)	1995-09-24	Alain Menu	Renault Laguna	https://en.wikipedia.org/wiki/1995_British_Touring_Car_Championship
+GB	BTCC	1993	1	Silverstone (National)	1993-03-28	Steve Soper	BMW 318i	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	2	Donington Park (GP)	1993-04-11	Tim Harvey	Renault 19 16v	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	3	Snetterton	1993-05-03	Steve Soper	BMW 318i	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	4	Donington Park (GP)	1993-05-16	Joachim Winkelhock	BMW 318i	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	5	Oulton Park	1993-05-31	Joachim Winkelhock	BMW 318i	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	6	Brands Hatch (Indy)	1993-06-13	R6 Joachim Winkelhock / R7 Steve Soper	BMW 318i	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	7	Pembrey	1993-06-27	Joachim Winkelhock	BMW 318i	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	8	Silverstone (GP)	1993-07-11	Keith O'Dor	Nissan Primera eGT	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	9	Knockhill	1993-07-25	R10 John Cleland / R11 Julian Bailey	Vauxhall Cavalier / Toyota Carina E	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	10	Oulton Park	1993-08-08	Joachim Winkelhock	BMW 318i	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	11	Brands Hatch (Indy)	1993-08-22	Paul Radisich	Ford Mondeo Si	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	12	Thruxton	1993-08-30	David Leslie	Vauxhall Cavalier	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	13	Donington Park (GP)	1993-09-12	R15 Paul Radisich / R16 Alain Menu	Ford Mondeo Si / Renault 19 16v	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+GB	BTCC	1993	14	Silverstone (National)	1993-09-19	Paul Radisich	Ford Mondeo Si	https://en.wikipedia.org/wiki/1993_British_Touring_Car_Championship
+DE	DTM	1990	1	Zolder	1990-03-31/04-01	Kurt Thiim / Kurt Thiim	Mercedes 190E 2.5-16 Evo / Mercedes 190E 2.5-16 Evo	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	2	Hockenheimring	1990-04-08/09	Klaus Ludwig / Johnny Cecotto	Mercedes 190E Evo / BMW M3 Sport Evo	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	3	Nürburgring	1990-04-22/23	Steve Soper / Steve Soper	BMW M3 Sport Evo	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	4	AVUS	1990-05-06/07	Hans-Joachim Stuck / Hans-Joachim Stuck	Audi V8 quattro	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	5	Mainz-Finthen	1990-05-20/21	Johnny Cecotto / Johnny Cecotto	BMW M3 Sport Evo	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	6	Wunstorf	1990-06-03/04	Hans-Joachim Stuck / Hans-Joachim Stuck	Audi V8 quattro	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	7	Nürburgring	1990-06-16/17	Jacques Laffite / Frank Biela	BMW M3 Sport Evo / Mercedes 190E Evo	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	8	Norisring	1990-07-01/02	Hans-Joachim Stuck / Roberto Ravaglia	Audi V8 quattro / BMW M3 Sport Evo	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	9	Diepholz	1990-08-05/06	Kurt Thiim / Joachim Winkelhock	Mercedes 190E Evo / BMW M3 Sport Evo	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	10	Nürburgring	1990-09-02/03	Emanuele Pirro / Walter Röhrl	BMW M3 Sport Evo / Audi V8 quattro	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1990	11	Hockenheimring	1990-10-14/15	Hans-Joachim Stuck / Hans-Joachim Stuck	Audi V8 quattro	https://en.wikipedia.org/wiki/1990_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	1	Zolder	1993-04-04	Nicola Larini / Nicola Larini	Alfa Corse / Alfa Corse (team as given on page)	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	2	Hockenheimring	1993-04-18	Bernd Schneider / Bernd Schneider	AMG-Mercedes	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	3	Nürburgring	1993-05-02	Nicola Larini / Klaus Ludwig	Alfa Corse / AMG-Mercedes	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	4	Wunstorf	1993-05-16	Nicola Larini / Kurt Thiim	Alfa Corse / Zakspeed	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	5	Nürburgring Nordschleife	1993-06-10	Nicola Larini / Nicola Larini	Alfa Corse	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	6	Norisring	1993-06-27	Nicola Larini / Nicola Larini	Alfa Corse	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	7	Diepholz	1993-08-08	Asch / Nicola Larini	AMG-Mercedes / Alfa Corse	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	8	Alemannenring	1993-08-29	Nicola Larini / Bernd Schneider	Alfa Corse / AMG-Mercedes	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	9	AVUS	1993-09-12	Asch / Asch	AMG-Mercedes	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+DE	DTM	1993	10	Hockenheimring	1993-09-19	Alessandro Nannini / Alessandro Nannini	Alfa Corse	https://en.wikipedia.org/wiki/1993_Deutsche_Tourenwagen_Meisterschaft
+AU	ATCC	1992	1	Amaroo Park Raceway	1992-02-21/23	Mark Skaife	Nissan Skyline R32 GT-R	https://en.wikipedia.org/wiki/1992_Australian_Touring_Car_Championship
+AU	ATCC	1992	2	Sandown International Raceway	1992-03-06/08	John Bowe	Ford Sierra RS500	https://en.wikipedia.org/wiki/1992_Australian_Touring_Car_Championship
+AU	ATCC	1992	3	Symmons Plains Raceway	1992-03-13/15	Glenn Seton	Ford Sierra RS500	https://en.wikipedia.org/wiki/1992_Australian_Touring_Car_Championship
+AU	ATCC	1992	4	Winton Motor Raceway	1992-04-03/05	Mark Skaife	Nissan Skyline R32 GT-R	https://en.wikipedia.org/wiki/1992_Australian_Touring_Car_Championship
+AU	ATCC	1992	5	Lakeside International Raceway	1992-05-01/03	Tony Longhurst	BMW E30 M3	https://en.wikipedia.org/wiki/1992_Australian_Touring_Car_Championship
+AU	ATCC	1992	6	Eastern Creek Raceway	1992-05-22/24	John Bowe	Ford Sierra RS500	https://en.wikipedia.org/wiki/1992_Australian_Touring_Car_Championship
+AU	ATCC	1992	7	Mallala Motor Sport Park	1992-05-29/31	Mark Skaife	Nissan Skyline R32 GT-R	https://en.wikipedia.org/wiki/1992_Australian_Touring_Car_Championship
+AU	ATCC	1992	8	Wanneroo Raceway	1992-06-05/07	John Bowe	Ford Sierra RS500	https://en.wikipedia.org/wiki/1992_Australian_Touring_Car_Championship
+AU	ATCC	1992	9	Oran Park Raceway	1992-06-19/21	Mark Skaife	Nissan Skyline R32 GT-R	https://en.wikipedia.org/wiki/1992_Australian_Touring_Car_Championship
+JP	All-Japan F3000	1987	1	Suzuka	1987-03-08	Kazuyoshi Hoshino	March-Honda	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1987	2	Fuji	1987-04-19	Geoff Lees	Lola-Honda	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1987	3	Nishinippon	1987-05-10	Toshio Suzuki	March-Honda	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1987	4	Suzuka	1987-05-24	Kazuyoshi Hoshino	Lola-Honda	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1987	5	Suzuka	1987-07-05	Kazuyoshi Hoshino	Lola-Honda	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1987	6	Sugo	1987-07-26	Kazuyoshi Hoshino	Lola-Honda	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1987	7	Fuji	1987-08-09	Jan Lammers	March-Yamaha	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1987	8	Suzuka	1987-09-13	Aguri Suzuki	March-Yamaha	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1987	9	Suzuka	1987-12-06	Aguri Suzuki	March-Yamaha	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1988	1	Suzuka	1988-03-13	Kazuyoshi Hoshino	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1988	2	Fuji	1988-04-17	Aguri Suzuki	March-Yamaha	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1988	3	Nishinippon	1988-05-14	Aguri Suzuki	March-Yamaha	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1988	4	Suzuka	1988-05-29	Aguri Suzuki	March-Yamaha	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1988	5	Sugo	1988-07-31	Geoff Lees	Reynard-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1988	6	Fuji	1988-08-14	Takao Wada	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1988	7	Suzuka	1988-09-25	Kazuyoshi Hoshino	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1988	8	Suzuka	1988-11-27	Kazuyoshi Hoshino	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1989	1	Suzuka	1989-03-05	Kazuyoshi Hoshino	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1989	2	Fuji	1989-04-16	Ross Cheever	Reynard-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1989	3	Nishinihon	1989-05-14	Ross Cheever	Reynard-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1989	4	Suzuka	1989-05-28	Emanuele Pirro	Reynard-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1989	5	Sugo	1989-07-29	Takao Wada	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1989	6	Fuji	1989-08-13	Kazuyoshi Hoshino	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1989	7	Suzuka	1989-09-24	Hitoshi Ogawa	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1989	8	Suzuka	1989-11-05	Masahiro Hasemi	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	1	Suzuka	1991-03-03	Ukyo Katayama	Lola-Cosworth	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	2	Autopolis	1991-03-24	Akihiko Nakaya	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	3	Fuji	1991-04-14	Kazuyoshi Hoshino	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	4	Mine	1991-05-12	Eddie Irvine	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	5	Suzuka	1991-05-26	Ukyo Katayama	Lola-Cosworth	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	6	Sugo	1991-07-28	Ross Cheever	Reynard-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	7	Fuji	1991-08-11	Kazuyoshi Hoshino	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	8	Suzuka	1991-09-29	Ross Cheever	Reynard-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	9	Suzuka	1991-11-17	Ross Cheever	Reynard-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1991	10	Fuji	1991-11-30	Volker Weidler	Lola-Mugen	https://autonatives.de/motorsport-ergebnisse/all-japan-formula-3000-championship-1987-1995
+JP	All-Japan F3000	1992	1	Suzuka	1992-03-08	Ross Cheever	Reynard-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	2	Fuji	1992-04-12	Paulo Carcasci	Reynard-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	3	Mine	1992-05-10	Eddie Irvine	Lola-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	4	Suzuka	1992-05-24	Volker Weidler	Lola-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	5	Autopolis	1992-07-18	Marco Apicella	Dome-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	6	Sugo	1992-08-02	Volker Weidler	Lola-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	7	Fuji	1992-08-16	Mauro Martini	Lola-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	8	Fuji	1992-09-06	Toshio Suzuki	Lola-Cosworth	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	9	Suzuka	1992-09-27	Roland Ratzenberger	Lola-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	10	Fuji	1992-10-18	Toshio Suzuki	Lola-Cosworth	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1992	11	Suzuka	1992-11-15	Naoki Hattori	Lola-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1993	1	Suzuka	1993-03-21	Ross Cheever	Reynard-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1993	2	Fuji	1993-04-11	Kazuyoshi Hoshino	Lola-Cosworth	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1993	3	Mine	1993-05-09	Mauro Martini	Lola-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1993	4	Suzuka	1993-05-23	Eddie Irvine	Lola-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1993	5	Sugo	1993-08-01	Marco Apicella	Dome-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1993	6	Fuji	1993-09-05	Toshio Suzuki	Lola-Cosworth	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1993	7	Suzuka	1993-09-26	Ross Cheever	Reynard-Mugen	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1993	8	Fuji	1993-10-17	Kazuyoshi Hoshino	Lola-Cosworth	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	All-Japan F3000	1993	9	Suzuka	1993-11-14	Thomas Danielsson	Lola-Cosworth	https://motorsportwinners.com/defunct/japanese-formula-3000-championship
+JP	Formula Nippon	1996	1	Suzuka		Kazuyoshi Hoshino		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1996	2	Mine (CP Mine)		Ralf Schumacher		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1996	3	Fuji		Norberto Fontana		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1996	4	Tokachi		Ralf Schumacher		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1996	5	Suzuka		Toranosuke Takagi		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1996	6	Sugo		Toranosuke Takagi		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1996	7	Fuji		Naoki Hattori		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1996	8	Mine (CP Mine)		Ralf Schumacher		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1996	9	Suzuka		Naoki Hattori		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1996	10	Fuji		Katsutomo Kaneishi		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	1	Suzuka		Pedro de la Rosa		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	2	Mine (CP Mine)		Pedro de la Rosa		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	3	Fuji		Takuya Kurosawa		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	4	Suzuka		Toranosuke Takagi		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	5	Sugo		Pedro de la Rosa		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	6	Fuji		Pedro de la Rosa		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	7	Mine (CP Mine)		Norberto Fontana		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	8	Twin Ring Motegi		Pedro de la Rosa		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	9	Fuji		Katsutomo Kaneishi		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+JP	Formula Nippon	1997	10	Suzuka		Pedro de la Rosa		https://motorsport-photography.net/all-japan-formula-nippon-all-winner
+GB	RAC British Rally Championship	1971	1	Snowman Rally		Roy Fidler / Barry Hughes	Ford Escort Twin-Cam	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	2	International Circuit of Ireland		Adrian Boyd / Beatty Crawford	Ford Escort Twin-Cam	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	3	Granite City Rally		Roger Clark / Hamish Cardno	Ford Escort RS1600	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	4	International Welsh Rally		Tony Fall / Mike Wood	Datsun 240Z	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	5	International Scottish Rally		Chris Sclater / John Davenport	Ford Escort RS1600	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	6	Texaco Rally		Adrian Boyd / Beatty Crawford	Ford Escort TC	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	7	Hackle Rally		Roger Clark / Jim Porter	Ford Escort RS1600	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	8	Burmah Castrol Rally		Chris Sclater / Henry Liddon	Ford Escort RS1600	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	9	International Manx Trophy Rally		Roger Clark / Henry Liddon	Ford Escort RS1600	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	10	Lindisfarne Rally		Chris Sclater / Henry Liddon	Ford Escort RS1600	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	11	Dukeries Rally		Chris Sclater / Martin Holmes	Ford Escort RS1600	http://www.rallyroots.com/articles/article07RACChampionship.html
+GB	RAC British Rally Championship	1971	12	RAC Rally of Great Britain		Stig Blomqvist / Arne Hertz	Saab 96 V4	http://www.rallyroots.com/articles/article07RACChampionship.html
+SU	Чемпионат СССР по кольцевым гонкам	1976	1 (формулы 1,3,4)	Бикерниеки (Рига)	1976-07-03/04			http://www.ussr-autosport.ru/1976/index76.html
+SU	Чемпионат СССР по кольцевым гонкам	1976	2 (формулы 1,3,4)	Бикерниеки (Рига)	1976-07-03/04			http://www.ussr-autosport.ru/1976/index76.html
+SU	Чемпионат СССР по кольцевым гонкам	1976	Группа 2	Бикерниеки (Рига)	1976-07-03/04			http://www.ussr-autosport.ru/1976/index76.html
+SU	Чемпионат СССР по кольцевым гонкам	1976	3 (формулы 1,3,4)	Пирита-Козе-Клоостриметса (Таллин)	1976-07-10			http://www.ussr-autosport.ru/1976/index76.html
+SU	Чемпионат СССР по кольцевым гонкам	1976	4 (формулы 1,3,4)	Пирита-Козе-Клоостриметса (Таллин)	1976-07-10			http://www.ussr-autosport.ru/1976/index76.html
+SU	Чемпионат СССР по кольцевым гонкам	1976	Группа 1	Бикерниеки (Рига)	1976-07-25			http://www.ussr-autosport.ru/1976/index76.html
