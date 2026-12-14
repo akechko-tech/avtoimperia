@@ -14,9 +14,10 @@
       по истории (Шанхай — Volkswagen, 1984). Список — оценка по разделам 8–9 исследования Китая (советская помощь, своё
       производство); на проверку автору. */
 const MIL_GRP81=new Set(Object.keys(TRUCK_USE).filter(u=>TRUCK_USE[u].grp==='mil').flatMap(u=>TRUCK_USE[u].kinds||[]));
-function milKind81(md){try{const b=byId(BODIES,md.b),k=b&&b.truck?bodyKind(b):segOf(md);return MIL_GRP81.has(k)?k:null;}catch(e){return null;}}
+const MIL81_C=new Map();   // вид по кузову — раз на кузов (jobFits зовут тысячи раз за расчёт рынка)
+function milKind81(md){try{if(!md||!md.b)return null;if(MIL81_C.has(md.b))return MIL81_C.get(md.b);const b=byId(BODIES,md.b),k=b&&b.truck?bodyKind(b):null,r=k&&MIL_GRP81.has(k)?k:null;if(b&&String(md.b).slice(0,3)!=='own')MIL81_C.set(md.b,r);return r;}catch(e){return null;}}
 // 1. гражданские работы военную технику не берут
-{const f0=jobFits;jobFits=function(u,md){if(md&&!md.probe&&TRUCK_USE[u]&&TRUCK_USE[u].grp!=='mil'&&milKind81(md))return false;return f0.apply(this,arguments);};}
+{const f0=jobFits;jobFits=function(u,md){if(md&&!md.probe&&md.b&&MIL81_C.get(md.b)!==null){const U=TRUCK_USE[u];if(U&&U.grp!=='mil'&&milKind81(md))return false;}return f0(u,md);};}
 {const f0=truckHead;truckHead=function(md){const k=milKind81(md);if(!k)return f0.apply(this,arguments);const keep=TUSE.slice();
   try{for(let i=TUSE.length-1;i>=0;i--)if(TRUCK_USE[TUSE[i]].grp!=='mil'||!(TRUCK_USE[TUSE[i]].kinds||[]).includes(k))TUSE.splice(i,1);const r=f0.apply(this,arguments);if(r)r.army81=1;return r;}finally{TUSE.splice(0,TUSE.length,...keep);}};}
 // 2. что хочет армия

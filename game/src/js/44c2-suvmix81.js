@@ -6,7 +6,7 @@
 const SUV_MIX81={us:{'Ford':{1966:0,1970:.009,1980:.04,1986:.05,1990:.077,1995:.108,1997:.173,2000:.204},'Chevrolet':{1969:0,1970:.006,1979:.04,1989:.077,1998:.12},
     'Maxwell / Chrysler':{1986:0,1988:.06,1990:.085,1993:.18,1999:.176},'Toyota (США)':{1983:0,1990:.06,1995:.083,1999:.095},'Nissan (США)':{1986:0,1990:.06,1997:.101}},
   uk:{'Rover':{1970:0,1980:.021,1990:.094,1995:.2,1999:.362}},de:{'Daimler':{1978:0,1979:.007,1990:.021,1995:.012}}};
-function suvMix81(c,n,t){const T=SUV_MIX81[c]&&SUV_MIX81[c][n];if(!T||!(t>0))return 0;if(!(suvShare81(c,t)>0))return 0;const ys=Object.keys(T).map(Number);if(t<Math.min(...ys))return 0;return Math.max(0,tabAt(T,t));}
+function suvMix81(c,n,t){const T=SUV_MIX81[c]&&SUV_MIX81[c][n];if(!T||!(t>0))return 0;if(!(suvShare81(c,t)>0))return 0;if(T.y0==null)Object.defineProperty(T,'y0',{value:Math.min(...Object.keys(T).map(Number)),enumerable:false});if(t<T.y0)return 0;return Math.max(0,tabAt(T,t));}
 // у марки с классами по годам (mixT, 105k-comps60.js) mix — уже свойство-«геттер» года; поверх него — доля внедорожников того же года (COMP_CLK)
 const SUV_MIX81_C=new WeakMap();
 for(const c in SUV_MIX81)for(const cp of (COMPS[c]||[])){if(!SUV_MIX81[c][cp.n])continue;const D=Object.getOwnPropertyDescriptor(cp,'mix');if(!D)continue;const get0=D.get?D.get:(()=>D.value);
