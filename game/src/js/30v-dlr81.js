@@ -14,7 +14,8 @@ function dlrNextFed81(s,c){const d=dealerCount(s,c),k='dn81|'+mi(s)+'|'+c+'|'+d+
   catch(e){errQuiet(e);}finally{if(a===undefined)delete sl[c];else sl[c]=a;if(b===undefined)delete sm[c];else sm[c]=b;}
   dlrNextFed81.k=k;dlrNextFed81.v=v;return v;}
 const lc81=t=>t?t.charAt(0).toLowerCase()+t.slice(1):t;
-function dlrNoRoom81(s,c){const d=dealerCount(s,c);if(c===s.country||!d||dealerRoom(s,c)>=1||dealerMax(s,c)<=d)return '';if(typeof dlrAbroadOn80==='function'&&!dlrAbroadOn80(s,c))return '';
+// 0.81: с сессией экономики (81.43 п. 1, мера «в деньгах») строку причины считает её dlrRoomWhy81 — она знает правило; своя — запасная
+function dlrNoRoom81(s,c){try{if(typeof dlrRoomWhy81==='function'){const t=dlrRoomWhy81(s,c);if(t)return `<p class="small warn dlr81" style="margin-top:6px">${esc(t)}</p>`;}}catch(e){errQuiet(e);}const d=dealerCount(s,c);if(c===s.country||!d||dealerRoom(s,c)>=1||dealerMax(s,c)<=d)return '';if(typeof dlrAbroadOn80==='function'&&!dlrAbroadOn80(s,c))return '';
   const fed=dlrFedNow81(s,c),nx=dlrNextFed81(s,c),live=typeof dealerLive==='function'?dealerLive(s):0,nm=COUNTRIES[c].name,w=waresW(s);
   const per=nx?nx/(d+1):0;
   return `<p class="small warn dlr81" style="margin-top:6px">Новых дилеров нет: ${lc81(inC(c))} вы продаёте ${fmtD(fed)} ${plural(Math.round(fed),'машину','машины','машин')} в месяц${nx?`; ${d+1}-й подпишет договор, когда продажи превысят ${fmtD(nx)} в месяц${live?` (по ${fmtD(per)} на дилера — вдвое против ${fmtD(live)}, на которые он живёт)`:''}`:''}. Поднять продажи: реклама, гонка ${lc81(inC(c))}, цена, модель для этого рынка. Своё отделение само дилеров не добавит: правило то же.</p>`;}
