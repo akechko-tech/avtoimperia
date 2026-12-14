@@ -5,6 +5,9 @@
 #   python3 game/test/run_all.py --group model   — группа: model (node), browser (playwright), sweep (обход разделов)
 #   python3 game/test/run_all.py --jobs 1 --list — по одному; только показать список
 #   python3 game/test/run_all.py --frozen      — прогон на снимке: исходники и сборка копируются, правки во время прогона его не задевают
+#   python3 game/test/run_all.py --shard 2/6   — только вторая из шести частей (0.81, задание CI tests81): наборы делятся
+#                                                поровну по времени из game/test/timings81.tsv (нет строки — по пределу t=)
+#   python3 game/test/run_all.py --json f.json — итоги наборов ещё и в JSON (для сводки частей в CI)
 # Вывод каждого набора — в game/test/out/<набор>.txt. Код возврата 1, если хоть один набор красный.
 # Набор красный, если: код возврата не ноль, вышло время или в выводе есть признак провала (ПРОВАЛ, FAIL, Traceback, «ошибок: N»).
 import os, re, subprocess, sys, time
@@ -30,6 +33,24 @@ def suites():
         res.append(dict(file=p[0], group=group, timeout=t, env=env, name=p[0].rsplit('.', 1)[0] + (''.join('+' + k + v for k, v in env.items()))))
     return res
 
+def shard(S, k, n):
+    """Часть k из n: самые долгие наборы — первыми, каждый — в наименее загруженную часть (вес — прошлое время в CI)."""
+    W = {}
+    p = os.path.join(HERE, 'timings81.tsv')
+    if os.path.exists(p):
+        for ln in open(p, encoding='utf-8'):
+            x = ln.rstrip('\n').split('\t')
+            if len(x) >= 2 and not ln.startswith('#'):
+                try: W[x[0]] = float(x[1])
+                except ValueError: pass
+    w = lambda s: W.get(s['name'], s['timeout'] * 0.4)
+    load, part = [0.0] * n, [[] for _ in range(n)]
+    for s in sorted(S, key=lambda s: (-w(s), s['name'])):
+        i = min(range(n), key=lambda j: (load[j], j))
+        load[i] += w(s); part[i].append(s)
+    print('Часть %d/%d: %d наборов, ожидаемо ~%d мин на одного' % (k, n, len(part[k - 1]), load[k - 1] / 60), flush=True)
+    return [s for s in S if s in part[k - 1]]
+
 def run(s):
     cmd = (['node'] if s['file'].endswith('.js') else [sys.executable]) + [os.path.join(HERE, s['file'])]
     env = dict(os.environ, **s['env'])
@@ -50,15 +71,18 @@ def run(s):
 
 def main():
     a = sys.argv[1:]
-    jobs, group, only, show, frozen = 2, None, [], False, False
+    jobs, group, only, show, frozen, part, jout = 2, None, [], False, False, None, None
     i = 0
     while i < len(a):
         if a[i] == '--jobs': jobs = int(a[i + 1]); i += 2
         elif a[i] == '--group': group = a[i + 1]; i += 2
         elif a[i] == '--list': show = True; i += 1
         elif a[i] == '--frozen': frozen = True; i += 1
+        elif a[i] == '--shard': part = tuple(int(x) for x in a[i + 1].split('/')); i += 2
+        elif a[i] == '--json': jout = a[i + 1]; i += 2
         else: only.append(a[i]); i += 1
     S = [s for s in suites() if (not group or s['group'] == group) and (not only or any(o in s['name'] for o in only))]
+    if part: S = shard(S, *part)
     if show:
         for s in S: print(s['group'].ljust(8), s['name'])
         print(len(S), 'наборов'); return 0
@@ -78,6 +102,9 @@ def main():
             res.append(r)
             print(('  ok   ' if r['ok'] else '  КРАСНЫЙ ') + r['name'].ljust(22) + ('%4d с  ' % r['sec']) + r['last'][:90], flush=True)
     bad = [r for r in res if not r['ok']]
+    if jout:
+        import json
+        json.dump([{k: r[k] for k in ('name', 'group', 'ok', 'sec', 'why', 'last', 'timeout')} for r in res], open(jout, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     w = max(len(r['name']) for r in res) if res else 10
     print('\n' + 'Набор'.ljust(w) + '  Группа   Итог      Сек  Последняя строка')
     for r in res:
