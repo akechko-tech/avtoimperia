@@ -16,7 +16,7 @@ require('./harness.js')(`{
    const n0=dealerCount(s,'de');buyDealers(s,'de',5000);CK(dealerCount(s,'de')===Math.max(n0,Math.min(dealerMax(s,'de'),lim0)),'нанять за границей всю страну разом нельзя: '+n0+' → '+dealerCount(s,'de')+' при пределе сети '+dealerMax(s,'de'));
    // отсрочка: первые 18 месяцев сеть не трогают
    s.dealers.de=60;s.dsl={de:40};s.dsm={de:40};s.impSince.de=mi(s)-10;let r={};for(let i=0;i<6;i++)dealersLeave(s,r,'de',40);CK(s.dealers.de===60&&!r.dlrLeft,'отсрочка: в первые полтора года в стране дилеры не уходят');
-   s.impSince.de=mi(s)-30;const sg=dealerSign(s,'de');CK(sg===Math.max(3,Math.ceil(40/(2*dealerLive(s)))),'после отсрочки договор подпишут '+sg+' дилеров: каждому — вдвое больше, чем нужно, чтобы выжить ('+dealerLive(s)+' в месяц)');
+   s.impSince.de=mi(s)-30;const sg=dealerSign(s,'de'),lv=typeof dlrLiveAt81==='function'?dlrLiveAt81(s,'de'):dealerLive(s);CK(sg===Math.max(3,Math.ceil(40/(2*lv))),'после отсрочки договор подпишут '+sg+' дилеров: каждому — вдвое больше, чем нужно, чтобы выжить ('+lv.toFixed(2)+' машины в месяц при ценах марки — 81.43: мера в деньгах)');
    CK(dealerRoom(s,'de')===0,'мест для найма нет: 60 дилеров на 40 машин в месяц');
    r={};for(let i=0;i<24;i++)dealersLeave(s,r,'de',40);const keep=dealerKeep80(s,'de');CK(s.dealers.de<60&&s.dealers.de>=keep&&r.dlrLeft===60-s.dealers.de,'после отсрочки лишние уходят, по 3 % в месяц: 60 → '+s.dealers.de+' за два года (продажи кормят '+keep+')');
    for(let i=0;i<400;i++)dealersLeave(s,{},'de',40);CK(s.dealers.de===keep,'сеть сходится к тому, что кормят продажи: '+s.dealers.de);
