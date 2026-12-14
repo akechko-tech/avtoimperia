@@ -135,7 +135,7 @@ with sync_playwright() as p:
     n0 = pg.evaluate("()=>[...document.querySelectorAll('[data-act]:not(button):not(a):not(input):not(select)')].filter(e=>e.getAttribute('tabindex')!=='0').length")
     CK(n0 == 0, 'UX-01: у всех нажимаемых не-кнопок есть tabindex (без него — %d)' % n0)
     r = pg.evaluate("""()=>{const b=document.querySelector('#view button');b.focus();openSheet('<h2>Проба</h2><p id="ux1">лист</p><button class="btn">ОК</button>');return {inSheet:sb.contains(document.activeElement)||document.activeElement===sb,id:b.outerHTML.slice(0,60)};}""")
-    pg.evaluate("()=>{G.pending=[];xpopShow('<p>подсказка</p>',document.getElementById('ux1'));}"); pg.wait_for_timeout(100)
+    pg.evaluate("()=>{G.pending=[];render();xpopShow('<p>подсказка</p>',document.getElementById('ux1'));}")  # render: кнопка-открыватель перерисована, как в CI; pg.wait_for_timeout(100)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     a1 = pg.evaluate("()=>({xp:!!document.getElementById('xpopBg'),sh:!sheet.hidden})")
     # событие месяца может прийти между нажатиями (в CI медленнее) — очищаем очередь и жмём Esc в одном шаге
