@@ -23,14 +23,14 @@ function media81Alias(){try{if(typeof IMG!=='undefined'&&!IMG['Rao Bin']&&IMG['R
 /* ===== 81.17 п. 1, 81.39: глава не раньше своего времени =====
    Главы о деле фирмы приходят по масштабу завода (25x-saga80-when.js): у Первого автозавода с планом от мощности (81.29) глава
    1986 года открылась в июле 1959-го, у «Вольво» глава сентября 1944 года — в 1928-м. Теперь:
-   • глава раньше своего года больше чем на три года не открывается (обогнали историю — ждёт);
+   • глава раньше своего года больше чем на пять лет не открывается (0.51: по масштабу — на 4 года раньше с пометкой — остаётся) (обогнали историю — ждёт);
    • глава о войне и мире (годы 1914–1918, 1939–1945 или слова о войне) — не раньше своего года;
-   • раньше своего года на 1–3 года — с первой строкой «В истории это было в N году; у вас — M-й».
+   • раньше своего года на 1–5 лет — с первой строкой «В истории это было в N году; у вас — M-й».
    81.39 (глава без кадров — тёмный фон): глава, у которой нет ни одного кадра, получает кадр героя (портрет или снимок марки). */
 function media81War(ch){const y=ch&&ch.y;if(!y)return false;const txt=(ch.t||'')+' '+((ch.sc||[])[0]||{}).say;
   return (y>=1914&&y<=1918)||(y>=1939&&y<=1945)||/войн|фронт|мир[ау]? |перемири|оккупац|бомб/i.test(txt);}
 {const f0=sagaReady;sagaReady=function(s,ch){const r=f0.apply(this,arguments);try{if(r&&s&&ch&&ch.y&&ch.when!=='start'){const d=ch.y-s.y;
-    if(d>3)return false;if(d>0&&media81War(ch))return false;
+    if(d>5)return false;if(d>0&&media81War(ch))return false;
     if(d>=1){const S=s.saga=s.saga||{seen:[],pick:{}};S.pace=S.pace||{};if(!S.pace[ch.id])S.pace[ch.id]={d:Math.max(2,d),hy:ch.y,y:s.y,m81:1};}}}catch(e){errQuiet(e);}return r;};}
 {const f0=sagaPaceText;sagaPaceText=function(s,ch){const P=((s.saga||{}).pace||{})[ch.id];if(P&&P.m81)return `В истории это было в ${P.hy} году; у вас — ${P.y}-й.`;return f0.apply(this,arguments);};}
 {const f0=sagaChapter;sagaChapter=function(s,ch,fix){const o=f0.apply(this,arguments);try{if(o&&o.sc&&o.sc.length&&!o.sc.some(x=>x.img)){const P=PIONEERS[s.pioneer];
