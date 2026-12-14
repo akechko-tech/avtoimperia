@@ -200,8 +200,8 @@ function f60Helmet(M,hi,x,b,hz,o){const c=o.col,band=o.band,s=o.s||1,seg=hi?(B81
   if(hi){const P=[];for(let k=0;k<=8;k++){const a=Math.PI*(0.1+0.8*k/8);P.push([x,b+0.145*s+0.14*s*Math.sin(a),hz+0.116*s*Math.cos(a)+0.0]);}mTube(M,P,0.012*s,4,band,'paint');}
   MTAG.l=0;}
 // крыло (антикрыло): плоскость с закрылком и концевыми шайбами
-function f60Wing(X,z,w,y,c,col,pl,tilt){const {M,hi}=X,th=0.026;mRBox(M,-w,y,z-c,w,y+th,z,0.008,col,'paint');if(hi)mRBox(M,-w*0.96,y+0.05+(tilt||0),z-c-0.12,w*0.96,y+0.07+(tilt||0),z-c*0.3,0.006,col,'paint');
-  if(pl)[-1,1].forEach(sd=>mRBox(M,sd*w-0.01+(sd>0?0:-0.01),y-pl*0.5,z-c-(hi?0.14:0.02),sd*w+0.01+(sd>0?0.01:0),y+th+pl*0.9,z+0.02,0.005,shade(col,-0.1),'paint'));}
+function f60Wing(X,z,w,y,c,col,pl,tilt){const {M,hi}=X,th=0.026;mRBox(M,-w,y,z-c,w,y+th,z,hi?0.008:0,col,'paint');if(hi)mRBox(M,-w*0.96,y+0.05+(tilt||0),z-c-0.12,w*0.96,y+0.07+(tilt||0),z-c*0.3,0.006,col,'paint');
+  if(pl&&hi)[-1,1].forEach(sd=>mRBox(M,sd*w-0.01+(sd>0?0:-0.01),y-pl*0.5,z-c-(hi?0.14:0.02),sd*w+0.01+(sd>0?0.01:0),y+th+pl*0.9,z+0.02,0.005,shade(col,-0.1),'paint'));}
 // боковой понтон: лофт от z0 к z1 (z0 > z1), x — смещение, w — полуширина, [yb,yt] — низ и верх
 function f60Pod(X,col,x,z0,z1,w,yb,yt,tail,skirt){const {M,hi}=X,n=hi?2:1;[-1,1].forEach(sd=>{const mk=(z,k,k2,dx)=>({z,dx:sd*(x+(dx||0)),p:rsec(w*k,w*k*0.9,yb,yt*k2,0.02,0.05,n,'o')});
   const P=[mk(z0,0.55,0.8),mk(z0-0.18,1,1),mk(z1+0.3,1,1),mk(z1,tail||0.6,(tail||0.6)*0.9+0.2,-(tail?0:0.04))];if(!hi)P.shift();mLoft2(M,P,col,'paint',{wrap:true});if(hi)mCap(M,P[0],'#101112','paint',1);mCap(M,P[P.length-1],col,'paint',-1);
@@ -249,8 +249,8 @@ B81_KINDS.formula60=b81Lite(X=>{const {M,S,K,hi,y,col}=X,V=(S.nv?null:b81Var(S))
   const wcol=E===0?col:shade(col,-0.18);
   if(E===1&&y<1970){// 1968–69: высокое заднее крыло на стойках, «усы» на носу
     f60Wing(X,zR-0.15,0.56,1.08,0.36,wcol,0.12);[-1,1].forEach(sd=>mTube(M,[[sd*0.2,0.5,zR+0.1],[sd*0.28,0.9,zR-0.08],[sd*0.34,1.08,zR-0.2]],0.02,hi?6:3,dk,'metal'));
-    [-1,1].forEach(sd=>mRBox(M,sd*0.3-0.1,0.2,zn-0.5,sd*0.3+0.1,0.225,zn-0.2,0.01,wcol,'paint'));}
-  else if(E===1){f60Wing(X,zn+0.1,0.46,0.14,0.28,wcol,0.05);f60Wing(X,zR-0.25,0.55,0.88,0.38,wcol,0.12);if(hi)[-1,1].forEach(sd=>mTube(M,[[sd*0.14,0.5,zR+0.1],[sd*0.2,0.88,zR-0.1]],0.016,5,dk,'metal'));}
+    if(hi)[-1,1].forEach(sd=>mRBox(M,sd*0.3-0.1,0.2,zn-0.5,sd*0.3+0.1,0.225,zn-0.2,0.01,wcol,'paint'));}
+  else if(E===1){if(hi)f60Wing(X,zn+0.1,0.46,0.14,0.28,wcol,0.05);f60Wing(X,zR-0.25,0.55,0.88,0.38,wcol,0.12);if(hi)[-1,1].forEach(sd=>mTube(M,[[sd*0.14,0.5,zR+0.1],[sd*0.2,0.88,zR-0.1]],0.016,5,dk,'metal'));}
   else if(E===2){f60Wing(X,zn+0.06,0.74,0.12,0.32,wcol,0.07);f60Wing(X,zR-0.3,0.56,0.86,0.42,wcol,0.15);if(hi)[-1,1].forEach(sd=>mTube(M,[[sd*0.14,0.5,zR+0.1],[sd*0.22,0.86,zR-0.1]],0.016,5,dk,'metal'));}
   else if(E===3){f60Wing(X,zn+0.05,0.42,0.1,0.26,wcol,0.1);f60Wing(X,zR-0.3,0.5,0.84,0.4,wcol,0.17);if(hi)[-1,1].forEach(sd=>mTube(M,[[sd*0.12,0.46,zR+0.1],[sd*0.2,0.84,zR-0.1]],0.016,5,dk,'metal'));}
   // понтоны: радиаторы по бокам (с 1970 — малые, с 1973 — большие, с 1978 — длинные с юбками)
@@ -259,7 +259,7 @@ B81_KINDS.formula60=b81Lite(X=>{const {M,S,K,hi,y,col}=X,V=(S.nv?null:b81Var(S))
   if(E===3)f60Pod(X,col,0.45,0.55,zR+0.3,0.22,0.075,0.46,0.4,true);
   // выхлоп: пучок труб (1960-е) или трубы с боков (1970-е)
   if(E===0){[-1,1].forEach(sd=>[0,1].forEach(k=>{const P=[[sd*(0.1+k*0.05),0.38+k*0.06,-0.5],[sd*(0.12+k*0.04),0.34+k*0.05,-1.1],[sd*(0.1+k*0.02),0.3+k*0.04,z0-0.14]];if(hi||k===0)mTube(M,P,0.024,hi?8:4,'#c9ccd0','chrome');if(hi)gp25Tail(M,sd*(0.1+k*0.02),0.3+k*0.04,z0-0.14,sd);}));}
-  else{[-1,1].forEach(sd=>[0,1].forEach(k=>{if(!hi&&k)return;const yy=0.33+k*0.07;mTube(M,[[sd*0.2,yy,-0.7],[sd*0.16,yy-0.02,-1.2],[sd*0.12,yy-0.04,z0-0.1]],0.022,hi?8:4,'#c9ccd0','chrome');}));}
+  else{[-1,1].forEach(sd=>[0,1].forEach(k=>{if(!hi&&k)return;const yy=0.33+k*0.07;mTube(M,[[sd*0.2,yy,-0.7],[sd*0.16,yy-0.02,-1.2],[sd*0.12,yy-0.04,z0-0.1]],0.022,hi?8:3,'#c9ccd0','chrome');}));}
   // кокпит: валик, сиденье, панель, стекло, руль, гонщик
   const cs=0.66;
   if(hi){[-1,1].forEach(sd=>{const P=[];for(let k=0;k<=12;k++){const z=zc0+(zc1-zc0)*k/12,p=Sh.pt(z,cs,sd);P.push([p[0]+sd*0.006,p[1]+0.008,z]);}mTube(M,P,0.022,6,'#26211c','leather');});
@@ -277,7 +277,7 @@ B81_KINDS.formula60=b81Lite(X=>{const {M,S,K,hi,y,col}=X,V=(S.nv?null:b81Var(S))
   // гонщик: комбинезон, шлем своего года; полулёжа глубоко в кокпите (над бортом — шлем и плечи), тело не скручено
   {const kit=Object.assign({},crewKit51(S,false),{top:'overall',coat:E===0?'#e8e4d8':(h&1?'#e8e4d8':nat||'#2a3a5a'),belt:'#3a3a3c',cap:'helmet',hat:'#e8e4d8',goggles:false,scarf:0,tie:undefined,glove:'#d8d4c8'}),
     hcol=E===0?(h%3===0?acc:'#f0eee6'):h%2?(nat||acc):'#f0eee6';
-    const P=f60Pilot(X,S,kit,{kind:E===0?'pot':y<1972?'jet':'full',col:hcol,band:hcol===acc?'#f0eee6':acc},{sx,ss,zS,bT:rim+0.1,wy:sy+0.06,wz:sz+0.04});
+    const P=f60Pilot(X,S,kit,{kind:E===0?'pot':(y<1972||!hi)?'jet':'full',col:hcol,band:hcol===acc?'#f0eee6':acc},{sx,ss,zS,bT:rim+0.1,wy:sy+0.06,wz:sz+0.04});
     f60Hump(X,col,P,{rim,eC,up:E<=1?0.0:0.06,zEnd:zc0-0.9,w:E<=1?0.15:0.17});
     M.eye=P.eye;}
   // номер в круге: нос сверху, борта у кокпита, капот двигателя; полоса цвета страны
