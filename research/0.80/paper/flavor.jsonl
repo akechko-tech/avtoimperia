@@ -38,7 +38,7 @@
 {"y": 1964, "m": 1, "t": "«Битлз» прилетели в Америку", "cat": "world", "img": "The Beatles", "src": "https://en.wikipedia.org/wiki/1964"}
 {"y": 1964, "m": 1, "t": "Кассиус Клей победил Листона и стал чемпионом мира", "cat": "sport", "img": "Muhammad Ali", "src": "https://en.wikipedia.org/wiki/1964"}
 {"y": 1964, "m": 2, "t": "Землетрясение на Аляске — сильнейшее в Северной Америке", "cat": "world", "img": "1964 Alaska earthquake", "src": "https://en.wikipedia.org/wiki/1964"}
-{"y": 1964, "m": 3, "t": "«Форд» показал «Мустанг» на Всемирной выставке в Нью-Йорке", "cat": "auto", "img": "Ford Mustang", "src": "https://en.wikipedia.org/wiki/Ford_Mustang"}
+{"y": 1964, "m": 3, "t": "«Форд» показал «Мустанг» на Всемирной выставке в Нью-Йорке", "cat": "auto", "img": "Ford Mustang (first generation)", "src": "https://en.wikipedia.org/wiki/Ford_Mustang"}
 {"y": 1964, "m": 3, "t": "IBM объявила семейство машин «Систем/360»", "cat": "tech", "img": "IBM System/360", "src": "https://en.wikipedia.org/wiki/IBM_System/360"}
 {"y": 1964, "m": 4, "t": "В Дартмуте создан язык «Бейсик»", "cat": "tech", "img": "BASIC", "src": "https://en.wikipedia.org/wiki/BASIC"}
 {"y": 1964, "m": 6, "t": "Президент Джонсон подписал закон о гражданских правах", "cat": "world", "img": "Civil Rights Act of 1964", "src": "https://en.wikipedia.org/wiki/1964"}
@@ -66,10 +66,10 @@
 {"y": 1966, "m": 5, "t": "«Форд GT40» заняли три первых места в Ле-Мане", "cat": "sport", "img": "1966 24 Hours of Le Mans", "src": "https://en.wikipedia.org/wiki/1966_24_Hours_of_Le_Mans"}
 {"y": 1966, "m": 6, "t": "Англия выиграла чемпионат мира по футболу", "cat": "sport", "img": "1966 FIFA World Cup", "src": "https://en.wikipedia.org/wiki/1966"}
 {"y": 1966, "m": 8, "t": "Подписан американский закон о безопасности автомобилей", "cat": "auto", "img": "National Traffic and Motor Vehicle Safety Act", "src": "https://en.wikipedia.org/wiki/National_Traffic_and_Motor_Vehicle_Safety_Act"}
-{"y": 1966, "m": 8, "t": "«Шевроле» показал «Камаро» в ответ «Мустангу»", "cat": "auto", "img": "Chevrolet Camaro", "src": "https://en.wikipedia.org/wiki/Chevrolet_Camaro"}
+{"y": 1966, "m": 8, "t": "«Шевроле» показал «Камаро» в ответ «Мустангу»", "cat": "auto", "img": "Chevrolet Camaro (first generation)", "src": "https://en.wikipedia.org/wiki/Chevrolet_Camaro"}
 {"y": 1966, "m": 8, "t": "На экраны вышел телесериал «Звёздный путь»", "cat": "tech", "img": "Star Trek: The Original Series", "src": "https://en.wikipedia.org/wiki/Star_Trek:_The_Original_Series"}
 {"y": 1966, "m": 9, "t": "В Уэльсе оползень погреб школу в Аберфане", "cat": "world", "img": "Aberfan disaster", "src": "https://en.wikipedia.org/wiki/1966"}
-{"y": 1966, "m": 10, "t": "«Тойота» начала выпуск «Короллы»", "cat": "auto", "img": "Toyota Corolla", "src": "https://en.wikipedia.org/wiki/Toyota_Corolla"}
+{"y": 1966, "m": 10, "t": "«Тойота» начала выпуск «Короллы»", "cat": "auto", "img": "Toyota Corolla (E10)", "src": "https://en.wikipedia.org/wiki/Toyota_Corolla"}
 {"y": 1966, "m": 10, "t": "Флоренцию затопил разлив Арно", "cat": "world", "img": "1966 flood of the Arno", "src": "https://en.wikipedia.org/wiki/1966"}
 {"y": 1967, "m": 0, "t": "На космодроме при пожаре «Аполлона-1» погибли трое астронавтов", "cat": "world", "img": "Apollo 1", "src": "https://en.wikipedia.org/wiki/1967"}
 {"y": 1967, "m": 0, "t": "В США сыгран первый Суперкубок по американскому футболу", "cat": "sport", "img": "Super Bowl I", "src": "https://en.wikipedia.org/wiki/Super_Bowl_I"}
@@ -184,7 +184,7 @@
 {"y": 1976, "m": 0, "t": "«Конкорд» начал возить пассажиров", "cat": "world", "img": "Concorde", "src": "https://en.wikipedia.org/wiki/Concorde"}
 {"y": 1976, "m": 1, "t": "В Инсбруке открылись зимние Олимпийские игры", "cat": "world", "img": "1976 Winter Olympics", "src": "https://en.wikipedia.org/wiki/1976_Winter_Olympics"}
 {"y": 1976, "m": 3, "t": "Джобс и Возняк основали фирму «Эппл»", "cat": "tech", "img": "Apple Inc.", "src": "https://en.wikipedia.org/wiki/Apple_Inc."}
-{"y": 1976, "m": 4, "t": "«Хонда» выпустила «Аккорд»", "cat": "auto", "img": "Honda Accord", "src": "https://en.wikipedia.org/wiki/Honda_Accord"}
+{"y": 1976, "m": 4, "t": "«Хонда» выпустила «Аккорд»", "cat": "auto", "img": "Honda Accord (first generation)", "src": "https://en.wikipedia.org/wiki/Honda_Accord"}
 {"y": 1976, "m": 5, "t": "«Ровер» показал хэтчбек SD1 — автомобиль года", "cat": "auto", "img": "Rover SD1", "src": "https://en.wikipedia.org/wiki/Rover_SD1"}
 {"y": 1976, "m": 6, "t": "Монреаль: Надя Команеч набрала десять баллов на Олимпиаде", "cat": "world", "img": "Nadia Comăneci", "src": "https://en.wikipedia.org/wiki/Nadia_Comăneci"}
 {"y": 1976, "m": 6, "t": "«Викинг-1» сел на Марс", "cat": "world", "img": "Viking 1", "src": "https://en.wikipedia.org/wiki/Viking_1"}
@@ -332,7 +332,7 @@
 {"y": 1988, "m": 11, "t": "Над Локерби взорван самолёт «Пан-Америкэн»", "cat": "world", "img": "Pan Am Flight 103", "src": "https://en.wikipedia.org/wiki/Pan_Am_Flight_103"}
 {"y": 1989, "m": 0, "t": "В Токио умер император Хирохито", "cat": "world", "img": "Hirohito", "src": "https://en.wikipedia.org/wiki/Hirohito"}
 {"y": 1989, "m": 0, "t": "В Детройте показана «Лексус LS400» — новая марка «Тойоты»", "cat": "auto", "img": "Lexus", "src": "https://en.wikipedia.org/wiki/Lexus"}
-{"y": 1989, "m": 1, "t": "В Чикаго показана «Мазда MX-5 Миата»", "cat": "auto", "img": "Mazda MX-5", "src": "https://en.wikipedia.org/wiki/Mazda_MX-5"}
+{"y": 1989, "m": 1, "t": "В Чикаго показана «Мазда MX-5 Миата»", "cat": "auto", "img": "Mazda MX-5 (NA)", "src": "https://en.wikipedia.org/wiki/Mazda_MX-5"}
 {"y": 1989, "m": 2, "t": "Танкер «Эксон Вальдес» разлил нефть у берегов Аляски", "cat": "world", "img": "Exxon Valdez oil spill", "src": "https://en.wikipedia.org/wiki/Exxon_Valdez_oil_spill"}
 {"y": 1989, "m": 2, "t": "Тим Бернерс-Ли предложил систему «Всемирная паутина»", "cat": "tech", "img": "Tim Berners-Lee", "src": "https://en.wikipedia.org/wiki/Tim_Berners-Lee"}
 {"y": 1989, "m": 3, "t": "«Нинтендо» выпустила портативную приставку «Гейм бой»", "cat": "tech", "img": "Game Boy", "src": "https://en.wikipedia.org/wiki/Game_Boy"}
@@ -345,7 +345,7 @@
 {"y": 1989, "m": 11, "t": "В Румынии свергнут Чаушеску", "cat": "world", "img": "Romanian Revolution", "src": "https://en.wikipedia.org/wiki/Romanian_Revolution"}
 {"y": 1990, "m": 1, "t": "Нельсон Мандела вышел на свободу", "cat": "world", "img": "Nelson Mandela", "src": "https://en.wikipedia.org/wiki/Nelson_Mandela"}
 {"y": 1990, "m": 1, "t": "Выходит графическая программа «Фотошоп»", "cat": "tech", "img": "Adobe Photoshop", "src": "https://en.wikipedia.org/wiki/Adobe_Photoshop"}
-{"y": 1990, "m": 2, "t": "«Форд» выпустил вседорожник «Эксплорер»", "cat": "auto", "img": "Ford Explorer", "src": "https://en.wikipedia.org/wiki/Ford_Explorer"}
+{"y": 1990, "m": 2, "t": "«Форд» выпустил вседорожник «Эксплорер»", "cat": "auto", "img": "Ford Explorer (first generation)", "src": "https://en.wikipedia.org/wiki/Ford_Explorer"}
 {"y": 1990, "m": 3, "t": "Запущен космический телескоп «Хаббл»", "cat": "tech", "img": "Hubble Space Telescope", "src": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"}
 {"y": 1990, "m": 4, "t": "Выходит «Виндовс 3.0»", "cat": "tech", "img": "Windows 3.0", "src": "https://en.wikipedia.org/wiki/Windows_3.0"}
 {"y": 1990, "m": 6, "t": "Германия выиграла чемпионат мира по футболу в Италии", "cat": "world", "img": "1990 FIFA World Cup", "src": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup"}
