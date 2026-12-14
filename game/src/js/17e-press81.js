@@ -19,7 +19,9 @@ const PRESS81={sh:0.1,acc:0.6,fastCash:0.2};
 function rnd81(key,fn){const R0=Math.random;let k=0;Math.random=()=>maRnd(key+'|'+(k++));try{return fn();}finally{Math.random=R0;}}
 
 // давление игрока на фирму: наибольшая доля игрока в классах фирмы на её рынке (и во сколько раз она больше доли самой фирмы)
-function press81(s,F,cp){try{if(yf(s)<NEST_Y0)return 0;/* до массового рынка — как в 17b: великие марки живут по истории */const mk=s.last&&s.last.mk&&s.last.mk[F.c],SG=mk&&mk.segs;if(!SG)return 0;let p=0;
+const P81C=new WeakMap();   // давление считается раз в месяц на фирму и порог (его зовут цена, план, кредит, КБ)
+function press81(s,F,cp){try{if(yf(s)<NEST_Y0)return 0;const t81=mi(s),c81=P81C.get(F);if(c81&&c81.t===t81&&c81.sh===PRESS81.sh&&c81.L===s.last)return c81.v;const v81=press81raw(s,F,cp);P81C.set(F,{t:t81,sh:PRESS81.sh,L:s.last,v:v81});return v81;}catch(e){errQuiet(e);return 0;}}
+function press81raw(s,F,cp){try{/* до массового рынка — как в 17b: великие марки живут по истории */const mk=s.last&&s.last.mk&&s.last.mk[F.c],SG=mk&&mk.segs;if(!SG)return 0;let p=0;
     for(const g of firmSegsF(F,cp)){const z=SG[g];if(!z||!(z.size>0))continue;const you=(z.you||0)/z.size,own=(F.sh&&F.sh[g])||0;if(you>=0.04&&you>=0.5*own&&(you>=PRESS81.sh||you>=own))p=Math.max(p,you);}/* давит на эту фирму: игрок в классе — не меньше половины её самой */return p;}catch(e){errQuiet(e);return 0;}}
 // ответ быстрее: новая программа фирмы (модель, поток, реклама) — на срок под её деньги
 function press81Speed(F,t){const P=F.prog;if(!P||P.s81||!(P.at>t))return;P.s81=1;const rich=(F.cash||0)>=PRESS81.fastCash*(F.r12||F.h12||0),left=P.at-t;

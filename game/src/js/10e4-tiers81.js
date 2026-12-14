@@ -13,8 +13,9 @@
       43 тыс. в 1980-х, 50 тыс. в 1990-х), по странам — США около 40 % (Ferrari — 40 % в 1960-х, 25–31 % в 1980-х; E-Type — 68 %),
       ФРГ, Британия, Италия, Франция, Япония (с 1980-х); цена класса — 3,5–4,5 цены спортивного (оценка по ценам Ferrari и Lamborghini). */
 const SUVT81={us:{1975:[.3,.69,.01],1985:[.25,.74,.01],1990:[.1,.88,.02],1996:[.1,.86,.04],2000:[.1,.86,.04]},uk:{1989:[.45,.33,.22],1995:[.3,.58,.12]},def:{1970:[.3,.55,.15]}};
-function suvTier81(c,t){const T=SUVT81[c]||SUVT81.def,ys=Object.keys(T).map(Number).sort((a,b)=>a-b);let a=ys[0],b=ys[ys.length-1];for(const y of ys){if(y<=t)a=y;if(y>=t){b=y;break;}}
-  const f=b>a?(t-a)/(b-a):0;return T[a].map((x,i)=>x+(T[b][i]-x)*f);}
+const SUVT81_YS={},SUVT81_C={};
+function suvTier81(c,t){const C=SUVT81_C[c];if(C&&C.t===t)return C.v;const T=SUVT81[c]||SUVT81.def,ys=SUVT81_YS[c]||(SUVT81_YS[c]=Object.keys(T).map(Number).sort((a,b)=>a-b));let a=ys[0],b=ys[ys.length-1];for(const y of ys){if(y<=t)a=y;if(y>=t){b=y;break;}}
+  const f=b>a?(t-a)/(b-a):0,v=T[a].map((x,i)=>x+(T[b][i]-x)*f);SUVT81_C[c]={t,v};return v;}
 const SUVT81_P={suvp:0.7,suv:1.15,suvl:2.6},SUVT81_I={suvp:0,suv:1,suvl:2},SUVT81_OUT={suvp:'people',suv:'middle',suvl:'lux'};
 segSuv81=function(md){if(!(md&&!md.probe&&suvBody81(md.b)))return null;return md.t==='t0'?'suvp':md.t==='t2'?'suvl':'suv';};
 const EXO_W81={1945:0,1947:1500,1950:5000,1955:12000,1960:18000,1965:25000,1970:28000,1975:30000,1980:37000,1985:43000,1990:50000,1995:50000,2000:52000};
@@ -31,7 +32,8 @@ for(const T of [QG,ALPHA_P,typeof TASTE_US!=='undefined'?TASTE_US:null])if(T){if
 for(const c in PREF_C){const P=PREF_C[c];if(P.suvp===undefined)P.suvp=P.suv;if(P.suvl===undefined)P.suvl=P.suv;if(P.exo===undefined)P.exo=P.sport;}
 if(typeof EXT_ADJ!=='undefined'){EXT_ADJ.suvp=EXT_ADJ.suvp||['people'];EXT_ADJ.suvl=EXT_ADJ.suvl||['lux'];EXT_ADJ.exo=EXT_ADJ.exo||['sport'];}
 if(typeof SEG_INTO!=='undefined'){SEG_INTO.suvp='в класс «Внедорожник народный»';SEG_INTO.suvl='в класс «Внедорожник роскошный»';SEG_INTO.exo='в класс «Суперкар»';}
-function exoAnnual81(c,t){const W=tabAt(EXO_W81,t),D=EXO_D81[c];return D?W*tabAt(D,t):0;}
+const EXO81_C={};   // горячая функция (каждый вызов segAnnual «Спортивного») — помним последний месяц по стране
+function exoAnnual81(c,t){const C=EXO81_C[c];if(C&&C.t===t)return C.v;const W=tabAt(EXO_W81,t),D=EXO_D81[c],v=D?W*tabAt(D,t):0;EXO81_C[c]={t,v};return v;}
 let segAnnual0_81=null;   // «Спортивный» по прежней таблице — до вычета суперкаров
 {const f0=segAnnual;segAnnual0_81=(c,s)=>f0(c,'sport',s);segAnnual=function(c,g,s){const t=yf(s);
   if(g==='suv'||g==='suvp'||g==='suvl'){const tot=f0(c,'suv',s);if(!(tot>0))return 0;return tot*suvTier81(c,t)[SUVT81_I[g]];}
@@ -46,21 +48,26 @@ function kappa81base(f0,c,g,s){if(g==='suvp'||g==='suvl'){const S=segAnnual(c,g,
    (по середине года, между серединами — по прямой) — поправка подбором: рынок без игрока считается три раза, и сила класса сдвигается так, чтобы его объём к объёму
    соседа был как в таблице: у «Суперкара» — к «Спортивному», у подклассов внедорожника — к «Среднему». «Спортивный» теряет ушедших
    в «Суперкар» без подбора: его сила — прежняя плюс логарифм доли, что осталась (класс выверен по истории, сдвиг мал и точен). */
+let KCAL81_BUSY=0,KCAL81_IT=2;   // два подбора: после первого сдвига ошибка — доли процента (v60)
 const KCAL81_G=['suvp','suv','suvl','exo'],KCAL81_REF={suvp:'middle',suv:'middle',suvl:'middle',exo:'sport'},KCAL81={};
-function kcal81(c,s,Y){const key=c+'|'+Y+'|'+(s.diff||'');let D=KCAL81[key];if(D)return D;D=KCAL81[key]={};   // пустая поправка, пока подбор идёт (без зацикливания)
+function kcal81(c,s,Y){const key=c+'|'+Y+'|'+(s.diff||'');let D=KCAL81[key];if(D)return D;D=KCAL81[key]={};KCAL81_BUSY++;   // пустая поправка, пока подбор идёт (без зацикливания)
   try{const s2=Object.assign({},s,{y:Y,m:6}),gs=KCAL81_G.filter(g=>segAnnual(c,g,s2)>0&&kappa(c,g,s2)>-50);if(!gs.length)return D;
     const kap={};CARSEG.forEach(g=>kap[g]=kappa(c,g,s2));MOTOSEG.forEach(g=>kap[g]=kappa(c,g,s2));const E={};
-    for(let it=0;it<3;it++){const R=mkCountry(c,s2,[],null,kap);
+    for(let it=0;it<KCAL81_IT;it++){const R=mkCountry(c,s2,[],null,kap);
       for(const g of gs){const rf=KCAL81_REF[g],zr=R.segs[rf]&&R.segs[rf].size,Ar=segAnnual(c,rf,s2),z=R.segs[g]&&R.segs[g].size;if(!(zr>0)||!(Ar>0)||!(z>0))continue;
         const tg=segAnnual(c,g,s2)/Ar*zr,d=Math.max(-6,Math.min(6,Math.log(tg/z)));kap[g]+=d;E[g]=(E[g]||0)+d;}}
-    Object.assign(D,E);}catch(e){errQuiet(e);}return D;}
-{const f0=kappa;kappa=function(c,g,s){const k=kappa81base(f0,c,g,s);if(!(k>-50))return k;
-  if(g==='sport'){const S=s||G,x=exoAnnual81(c,yf(S));if(x>0){const v=segAnnual0_81(c,S),n=segAnnual(c,'sport',S);if(v>0&&n>0)return k+Math.log(n/v);}return k;}
-  if(KCAL81_G.includes(g)){const S=s||G,t=yf(S)-0.5,Y=Math.floor(t),f=t-Y,a=kcal81(c,S,Y)[g]||0,b=kcal81(c,S,Y+1)[g]||0;return k+a+(b-a)*f;}return k;};}   // между серединами лет — по прямой
+    Object.assign(D,E);}catch(e){errQuiet(e);}finally{KCAL81_BUSY--;}return D;}
+const KC81_G=new Set(['sport','suvp','suv','suvl','exo']);let KC81_M=null;   // поправка силы класса — раз в месяц на страну и класс (kappa зовут тысячи раз за ход)
+function kc81Corr(c,g,S){const t=mi(S),d=S.diff||'';if(!KC81_M||KC81_M.t!==t||KC81_M.d!==d)KC81_M={t,d,m:new Map()};/* поправка зависит от страны, класса, месяца и уровня — не от копии партии */const M=KC81_M.m,key=c+g;let v=M.get(key);if(v!==undefined)return v;
+  if(g==='sport'){v=0;const x=exoAnnual81(c,yf(S));if(x>0){const a=segAnnual0_81(c,S),n=segAnnual(c,'sport',S);if(a>0&&n>0)v=Math.log(n/a);}}
+  else{const tt=yf(S)-0.5,Y=Math.floor(tt),f=tt-Y,a=kcal81(c,S,Y)[g]||0,b=kcal81(c,S,Y+1)[g]||0;v=a+(b-a)*f;}
+  if(!KCAL81_BUSY)M.set(key,v);return v;}   // пока идёт подбор — не запоминаем (поправка ещё не готова)
+{const f0=kappa;kappa=function(c,g,s){const k=kappa81base(f0,c,g,s);if(!(k>-50)||!KC81_G.has(g))return k;return k+kc81Corr(c,g,s||G);};}   // между серединами лет — по прямой
 // имя новой марки в этих классах — как в соседнем: та же разница с силой класса, что у «Среднего» (у «Суперкара» — у «Спортивного»)
 const BK81_REF={suvp:'middle',suv:'middle',suvl:'middle',exo:'sport'};
+// (разница сил класса и соседа — без двух полных kappa: доля объёма и поправки подбором; kappa зовёт ghostShare — дорого)
 {const f0=brandK;brandK=function(c,g,s){const ref=BK81_REF[g];if(!ref)return f0.apply(this,arguments);const b=f0.call(this,c,ref,s);
-  try{const k=kappa(c,g,s),kr=kappa(c,ref,s);if(k>-50&&kr>-50)return b+k-kr;}catch(e){errQuiet(e);}return b;};}
+  try{const S=s||G,A=segAnnual(c,g,S),Ar=segAnnual(c,ref,S);if(A>0&&Ar>0)return b+Math.log(A/Ar)+kc81Corr(c,g,S)-(KC81_G.has(ref)?kc81Corr(c,ref,S):0);}catch(e){errQuiet(e);}return b;};}
 {const f0=segIn80;segIn80=function(md,c,s){const g=f0(md,c,s);if((g==='suvp'||g==='suvl'||g==='suv')&&!(segAnnual(c,g,s)>0))return SUVT81_OUT[g];if(g==='exo'&&!(segAnnual(c,'exo',s)>0))return 'sport';return g;};}
 /* дилеры суперкара: покупатель Ferrari едет за машиной в другой город — марке хватает горстки салонов (у Ferrari в США 1960-х — два
    импортёра на побережьях, у Ford — 6 тыс. дилеров). Охват класса «Суперкар» — от сети в 10 % обычной нужной сети страны (не меньше трёх).
