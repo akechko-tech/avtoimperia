@@ -308,7 +308,7 @@ air3dMesh=function(md,y,c){const key=air3dKey(md,y,c),had=AIR3D_CACHE.has(key),o
     if(R.elev){out.elev=R.elev;out.elevH=R.elevH;}else out.elev=null;if(R.rud){out.rud=R.rud;out.rudH=R.rudH;}else out.rud=null;
     if(whl){out.whl=whl;out.wheels=W.map(w=>({x:w.x,y:w.y,z:w.z,s:w.r/r0}));}
     out.a81=1;const S=mb.sphere();out.r=Math.max(out.r,S.r);out.tri81=[t0,pt0,op.tri,pil?pil.tri:0];
-  }catch(e){try{errQuiet(e);}catch(_){}if(window.AIR81_ERR)window.AIR81_ERR.push(String(e&&e.stack||e));}
+  }catch(e){if(typeof errQuiet==="function")errQuiet(e);if(window.AIR81_ERR)window.AIR81_ERR.push(String(e&&e.stack||e));}
   return out;};
 
 // ============ биплан с тянущим винтом (fb), полутораплан (fs), триплан (ft) ============

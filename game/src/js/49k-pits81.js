@@ -8,7 +8,7 @@
    Размер и след M.foot — как у прежней (твёрдый предмет SOLID.pits box [7.5,2.5] в 41-race.js). */
 const PITS81_ERAS=['деревянное депо','гаражи с балконом','бетонные боксы','двухэтажный комплекс','современные гаражи'];
 function pits81Era(y){return y<1914?0:y<1946?1:y<1970?2:y<1990?3:4;}
-function pits81Year(){try{if(typeof R!=='undefined'&&R&&R.rc&&R.rc.y)return R.rc.y;}catch(_){}try{if(typeof R3!=='undefined'&&R3&&R3.T&&R3.T.rc&&R3.T.rc.y)return R3.T.rc.y;}catch(_){}return 0;}
+function pits81Year(){try{if(typeof R!=='undefined'&&R&&R.rc&&R.rc.y)return R.rc.y;}catch(_){errQuiet(_);}try{if(typeof R3!=='undefined'&&R3&&R3.T&&R3.T.rc&&R3.T.rc.y)return R3.T.rc.y;}catch(_){errQuiet(_);}return 0;}
 // цилиндр с вертикальной осью (шины стопкой, бочки)
 function pits81CylY(M,cx,y0,cz,rad,h,seg,col,mat){const P=[];for(let k=0;k<seg;k++){const a=k/seg*Math.PI*2;P.push([cx+Math.cos(a)*rad,cz+Math.sin(a)*rad]);}const ctr=[cx,y0+h/2,cz];
   for(let k=0;k<seg;k++){const a=P[k],b=P[(k+1)%seg];mFace(M,[[a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y0+h,b[1]],[a[0],y0+h,a[1]]],col,mat||'matte',ctr);}
