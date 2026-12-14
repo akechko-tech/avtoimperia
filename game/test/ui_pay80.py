@@ -31,7 +31,8 @@ with sync_playwright() as p:
     r2 = pg.evaluate("()=>{const b=document.querySelector('#sheetBody [data-act=startdev]');return {txt:b.textContent,note:(document.querySelector('#sheetBody .cr80-note')||{textContent:''}).textContent,cls:b.className};}")
     CK(not r['dis'] and r['cr'] > 0 and r['room'] > r['need'], 'кассы %d при первом взносе %d: кнопка «Начать разработку» работает, в кредит — %d' % (r['cash'], r['first'], r['cr']))
     CK('из них' in r2['txt'] and 'в кредит' in r2['txt'] and 'первый взнос' in r2['txt'], 'на кнопке сказано, сколько пойдёт в кредит: «%s»' % ' '.join(r2['txt'].split())[:150])
-    CK('годовых' in r2['note'] and 'в месяц' in r2['note'] and 'Долг станет' in r2['note'] and 'лимита останется' in r2['note'], 'под кнопкой — ставка, проценты в месяц, долг после покупки, остаток лимита: «%s»' % r2['note'][:160])
+    tt = pg.evaluate("()=>{const b=document.querySelector('#sheetBody [data-act=startdev]');return {title:b.title,notes:document.querySelectorAll('#sheetBody .cr80-note').length,top:document.querySelectorAll('#sheetBody .cr81-top').length};}")
+    CK('годовых' in tt['title'] and 'в месяц' in tt['title'] and 'Долг станет' in tt['title'] and 'лимита останется' in tt['title'] and tt['notes'] == 0 and tt['top'] == 1, '81.4: под кнопкой ничего; ставка, проценты, долг после покупки и остаток лимита — в подсказке кнопки и во втором нажатии, долг — строкой вверху окна: «%s»' % tt['title'][:160])
     pg.screenshot(path=out + 'startdev_credit.png')
     big = r['cr'] > r['room'] * 0.25
     n0 = pg.evaluate("()=>G.models.length")
@@ -54,8 +55,8 @@ with sync_playwright() as p:
     r = pg.evaluate("""()=>{window.__cs=creditState;creditState=function(){return {k:'crash',add:0.035,lim:0.4,closed:true,t:'Биржевой крах: кредит закрыт'};};
       G.cash=1000;draftKeep=null;openDesigner('middle');const b=document.querySelector('#sheetBody [data-act=startdev]');return {dis:b.disabled,no:+b.dataset.no||0};}""")
     pg.wait_for_timeout(200)
-    r2 = pg.evaluate("()=>{const n=document.querySelector('#sheetBody .cr80-note');return {note:n?n.textContent:'',link:!!(n&&n.querySelector('[data-act=jump][data-t=plant][data-k=fin]')),btn:document.querySelector('#sheetBody [data-act=startdev]').textContent};}")
-    CK(r['dis'] and r['no'] > 0 and 'банк закрыл кредит' in r2['note'] and 'биржевой крах' in r2['note'].lower() and r2['link'], 'банк закрыл кредит: кнопка серая, под ней — почему и переход в «Финансы»: «%s»' % r2['note'][:140])
+    r2 = pg.evaluate("()=>{const b=document.querySelector('#sheetBody [data-act=startdev]'),n=document.querySelector('#sheetBody .cr81-top');return {note:b.title,link:!!(n&&n.querySelector('[data-act=jump][data-t=plant][data-k=fin]')),btn:b.textContent};}")
+    CK(r['dis'] and r['no'] > 0 and 'банк закрыл кредит' in r2['btn'] and 'биржевой крах' in r2['note'].lower() and r2['link'], '81.4: банк закрыл кредит — кнопка серая, в ней «не хватает … · банк закрыл кредит», почему — в подсказке, «Финансы» — в строке долга: «%s»' % r2['note'][:140])
     pg.screenshot(path=out + 'startdev_closed.png')
     # черновик не теряется: закрыли лист — «Продолжить черновик»
     pg.evaluate("()=>{draft.name='Мой черновик';closeSheet();creditState=window.__cs;G.cash=5e7;render();}"); pg.wait_for_timeout(200)

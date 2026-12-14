@@ -44,11 +44,11 @@ with sync_playwright() as p:
     mid = pg.evaluate("()=>{const m=G.models.find(x=>x.status==='prod');const c=document.getElementById('mdc'+m.id);c.querySelectorAll('details,.fold').forEach(f=>{if(f.tagName==='DETAILS')f.open=true;});return m.id;}")
     n = pg.evaluate("id=>document.querySelectorAll('#mdc'+id+' [data-act=swap83]').length", mid)
     pg.evaluate("id=>document.querySelector('#mdc'+id+' button[data-act=fold]').click()", mid); pg.wait_for_timeout(300)
-    for word in ('Подробнее', 'Устройство'):
+    for word in ('Компоненты', 'Подробнее', 'Устройство'):
         if n: break
         pg.evaluate("([id,w])=>{const b=[...document.querySelectorAll('#mdc'+id+' button')].find(x=>x.textContent.trim().startsWith(w));if(b)b.click();}", [mid, word]); pg.wait_for_timeout(300)
         n = pg.evaluate("id=>document.querySelectorAll('#mdc'+id+' [data-act=swap83]').length", mid)
-    CK(n == 5, '8.3: в «Устройстве» — «Заменить» у пяти узлов (кузов — новой моделью): %d' % n)
+    CK(n == 5, '8.3, 81.1-У: в «Компонентах» — «Изменить» у пяти узлов (кузов — новой моделью): %d' % n)
     pg.evaluate("id=>document.querySelector('#mdc'+id+' [data-act=swap83][data-k=e]').click()", mid); pg.wait_for_timeout(300)
     sh = pg.evaluate("()=>sheet.hidden?'':sb.innerText")
     CK('недел' in sh and 'Поставить' in sh, 'лист замены мотора: простой, потеря выпуска, «Поставить»')
@@ -104,7 +104,7 @@ with sync_playwright() as p:
     # ---------- 8.10: «Финансы» — шестая вкладка ----------
     load(pg, 'ford-1957-06')
     tabs = pg.evaluate("()=>[...document.querySelectorAll('.tabs .tab')].filter(b=>!b.hidden).map(b=>b.dataset.t).join(',')")
-    CK(tabs == 'plant,fin,models,market,race,log', '8.10: шесть вкладок, «Финансы» — после «Завода»: ' + tabs)
+    CK(tabs == 'plant,models,fin,market,race,log', '8.10, 81.8: шесть вкладок — Завод · Модели · Финансы · Рынок · Гонки · Империя: ' + tabs)
     pg.click('.tab[data-t=fin]'); pg.wait_for_timeout(400)
     vis = pg.evaluate(VIS)
     CK(all(x in vis for x in ('fc-finhead80', 'fc-finpl80', 'fc-finsrc80', 'fc-finown80', 'fc-fininv80')), 'вкладка «Финансы»: касса, доходы и расходы, где взять деньги, совладельцы, вложения')

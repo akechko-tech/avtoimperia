@@ -1219,6 +1219,36 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 .r-pit.lane{color:#ffd66b;font-size:22px}
 @keyframes pitBlink{50%{opacity:.12}}
 #raceScreen.filming .r-pit{visibility:hidden}
+/* 0.81 (81.4, 81.16): подразделы сворачиваются везде; кредит — в кнопке; заголовки подразделов одного вида */
+.f81-h{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+h2.f81-h,h3.f81-h,.label.f81-h{display:flex;align-items:center;gap:8px}
+.f81-h>.f81-i{font-style:normal;color:var(--brass);font-size:15px;margin-left:auto;padding-left:6px;flex:none;font-family:var(--sans);letter-spacing:0}
+.f81.folded>:not(.f81-h){display:none!important}
+.f81.folded{padding-top:12px;padding-bottom:12px}
+.f81-t{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:var(--text)}
+.f81-all{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
+.f81-all .chip{padding:4px 8px;font-size:12px}
+.btn.cr81,.chip.cr81{border-style:solid;border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn);white-space:normal;max-width:100%}
+.btn.cr81-no,.chip.cr81-no{white-space:normal;max-width:100%}
+.cr81 .cr80-in{color:var(--warn);opacity:1}
+.cr81-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;padding:6px 10px;border:1px solid var(--line-soft);border-radius:6px;color:var(--muted)}
+.cr81-top .chip{padding:3px 8px;font-size:12px}
+.kit-row.kit81{display:block}
+.kit81 .kit-act{display:flex;justify-content:flex-end;margin-top:6px}
+.kit81 .kit-act .btn{max-width:100%;white-space:normal;text-align:right}
+details.more81{margin-top:2px}details.more81>summary{cursor:pointer;list-style:none}details.more81>summary::-webkit-details-marker{display:none}
+details.more81[open]>summary{display:none}
+/* 0.81 (81.1-У): карточка модели — «Компоненты» с растущими полосами, «Деньги» ниже */
+.crow81{padding:8px 0;border-bottom:1px solid var(--line-soft)}.crow81:last-of-type{border-bottom:0}
+.crow81-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.crow81-h>span{flex:1;min-width:0}.crow81-h .btn{flex:none}
+.crow81-b{display:flex;align-items:center;gap:8px;margin-top:4px}.crow81-b .num{flex:none;width:42px;text-align:right}
+.cbar81{flex:1;height:8px;background:var(--panel2);border-radius:4px;position:relative;overflow:hidden;border:1px solid var(--line-soft)}
+.cbar81 i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--muted)}
+.cbar81 i.good{background:var(--good)}.cbar81 i.warn{background:var(--warn)}.cbar81 i.bad{background:var(--bad)}
+@media (prefers-reduced-motion:no-preference){.cbar81 i{animation:grow81 .9s cubic-bezier(.2,.8,.3,1) both}}
+@keyframes grow81{from{width:0}}
+.crow81 p{margin-top:2px}
 </style>
 
 <div class="wrap" hidden>
@@ -1245,8 +1275,9 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
     </div>
     <div class="tabs">
       <button class="tab" data-act="tab" data-t="plant"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6h6v15z"/></svg>Завод</button>
-      <button class="tab" data-act="tab" data-t="fin"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5M10 16V8M14 16v-6M18 16V5"/><circle cx="18" cy="5" r="0"/><path d="M3 5l5 3 4-3 5 2"/></svg>Финансы</button>
+      <!-- 0.81 (81.8): порядок вкладок — Завод · Модели · Финансы · Рынок · Гонки · Империя -->
       <button class="tab" data-act="tab" data-t="models"><svg viewBox="0 0 24 24"><path d="M3 15h18v3H3zM5 15l2-5h9l3 5"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></svg>Модели</button>
+      <button class="tab" data-act="tab" data-t="fin"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5M10 16V8M14 16v-6M18 16V5"/><circle cx="18" cy="5" r="0"/><path d="M3 5l5 3 4-3 5 2"/></svg>Финансы</button>
       <button class="tab" data-act="tab" data-t="market"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 17V11M11 17V7M16 17v-4M20 17V9"/></svg>Рынок</button>
       <button class="tab" data-act="tab" data-t="race"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h13l-2 4 2 4H5"/></svg>Гонки</button>
       <button class="tab" data-act="tab" data-t="log"><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.5-9-4.5 4-3-7-3 7-4.5-4zM4 21h16"/></svg>Империя</button>
@@ -30570,6 +30601,55 @@ function patNm80(s,x){try{const nm=String(x.name||''),own=String(s.company||'').
     const kind=k?OWN_CAT[k].n:'Узел',i=nm.indexOf(','),spec=i>0?nm.slice(i+1).trim():'';
     return `${kind} «${own||'вашей марки'}»${spec?', '+spec:''} (в истории — ${nm}, ${x.y})`;}catch(e){return x&&x.name||'';}}
 
+/* ===== 0.81 (ТЗ 81.1 и 81.1-У): карточка модели — основной вид, «Компоненты» первым раскрытием, «Деньги» ниже =====
+   Слово автора 12 декабря (голосом): «Мне нужно просто видеть основное, как и раньше было: картинка модели, цена, прибыль, продажи.
+   Потом при развороте… компоненты, из которых состоит модель… движущейся полосой — зелёный, жёлтый или красный… под каждым узлом,
+   на сколько процентов его больше или меньше предпочитают наши покупатели, и цена — больше или меньше, чем у конкурента. И там же
+   справа нужна кнопочка „Изменить“… Потом можно и другие финансовые части, но избегая повторений».
+   • Основной вид раскрытой карточки — цена с «−/+» и три числа (продажи в месяц, маржа, прибыль модели). Таблицы «В месяц»,
+     «Нетто модели» и пояснений в нём нет.
+   • «Компоненты» — первая складка: над строками один раз «против <модель соперника>, <год>»; строка на каждый узел — полоса
+     (длина — оценка узла покупателем в процентах от лучшего узла, который можно поставить в этом году; цвет — против того же
+     узла соперника: зелёный лучше, жёлтый наравне, красный хуже), растёт при раскрытии; под ней «покупатели предпочитают на N %
+     больше / меньше, чем у соперника» и «дороже / дешевле соперника на $X»; справа — «Изменить» (лист замены swapSheet83).
+     Оценка — тот же счёт покупателя (classCompare), что во всей игре: машина с узлом соперника вместо своего.
+   • «Деньги ▸» — вторая складка: таблица трёх цен (priceTri80), «Нетто модели» и «как посчитано» — без изменений по содержанию.
+   • Раскрытие запоминается на партию и общее для всех карточек (ключи comp81, money81). Складка «Устройство» в «Подробнее»
+     у таких карточек убрана — состав модели только в «Компонентах». */
+const COMP81=new Map();let COMP81_T=-1;
+function comp81Nm(md,k){const mo=isMoto(md);return mo?{e:'Мотор',g:'Передача',c:'Рама',w:'Шины',k:'Тормоз',b:'Седло'}[k]:{e:'Мотор',g:'Коробка',c:'Рама',w:k==='w'&&bodyTrk(md)?'Гусеницы':'Шины',k:'Тормоза',b:'Кузов'}[k];}
+// оценка узла: доля от лучшего узла этого вида, который можно поставить сейчас (1 — лучший), и против узла соперника
+function comp81Row(md,s,k,C){const t=mi(s);if(COMP81_T!==t){COMP81.clear();COMP81_T=t;}
+  const key=[md.id,k,md[k],md.e,md.g,md.c,md.w,md.k,md.b,(md.eq||[]).join('.'),C.ref&&C.ref.name].join('|');if(COMP81.has(key))return COMP81.get(key);
+  const mo=isMoto(md),x=parts(md)[k];let best=1,rv=null;
+  try{const L=partsFor(k,s,mo,md).filter(z=>z&&z.id!==md[k]&&!!z.moto===mo&&!(typeof swapWhy==='function'&&swapWhy(s,{...md,status:'dev'},k,z.id,true)));
+    for(const z of L.slice(0,60)){const G2=swapGain(s,md,k,z.id);if(G2&&G2.dS>best&&!G2.op)best=G2.dS;}}catch(e){errQuiet(e);}
+  try{const rp=C.ref&&C.ref.md?parts(C.ref.md)[k]:null;if(rp&&x){if(rp.id===x.id)rv={p:0,dc:0,same:1,rp};else{const G2=swapGain(s,md,k,rp.id);if(G2)rv={p:1/Math.max(1e-6,G2.dS)-1,dc:partCost(x,s)-partCost(rp,s),rp};}}}catch(e){errQuiet(e);}
+  const r={q:1/best,rv};COMP81.set(key,r);return r;}
+function compHTML81(md,s){if(!md||(md.status!=='prod'&&md.status!=='sale')||s.mode==='racer')return '';const o=isOpen('comp81',false);let C=null;try{C=classCompare(md,s,s.country);}catch(e){errQuiet(e);return '';}
+  const p=parts(md),K=PART_KEYS.filter(k=>p[k]),ref=C.ref||{},rn=ref.name?`${esc(ref.name)}${ref.y?', '+ref.y:''}`:'';
+  let rows='',better=0,worse=0;
+  if(o){rows=K.map(k=>{const x=p[k],R=comp81Row(md,s,k,C),rv=R.rv,q=Math.max(0.03,Math.min(1,R.q));
+      const tone=!rv?'muted':rv.same||Math.abs(rv.p)<0.02?'warn':rv.p>0?'good':'bad';if(tone==='good')better++;if(tone==='bad')worse++;
+      const pref=!rv?'<span class="muted">у соперника такого узла нет</span>':rv.same?'тот же узел, что у соперника':Math.abs(rv.p)<0.02?'покупатели ценят наравне с соперником':`покупатели предпочитают на <b class="${tone}">${Math.round(Math.abs(rv.p)*100)||1} %</b> ${rv.p>0?'больше':'меньше'}, чем у соперника`;
+      const cost=!rv||rv.same?'':Math.abs(rv.dc)<0.5?'цена та же, что у соперника':`${rv.dc>0?'дороже':'дешевле'} соперника на <b>${money(Math.abs(Math.round(rv.dc)))}</b>`;
+      const lock=md.status!=='prod'||k==='b',why=k==='b'&&md.status==='prod'?'кузов — новой моделью':'';
+      return `<div class="crow81"><div class="crow81-h"><span><b>${comp81Nm(md,k)}</b> <span class="small muted">${esc(x.name)}${typeof upgL==='function'&&upgL(x.id)?' ★'+upgL(x.id):''}</span></span>${lock?(why?`<span class="small muted">${why}</span>`:''):`<button class="btn sm" data-act="swap83" data-id="${md.id}" data-k="${k}"${md.halt>0?' disabled':''}>Изменить</button>`}</div>
+        <div class="crow81-b"><div class="cbar81"><i class="${tone}" style="width:${Math.round(q*100)}%"></i></div><span class="num small">${Math.round(q*100)} %</span></div>
+        <p class="small">${pref}</p>${cost?`<p class="small muted">${cost}</p>`:''}</div>`;}).join('');}
+  const sub=o?`против ${rn||'соперника'}`:`${rn?'против '+rn+' · ':''}узлы, полосы и «Изменить»`;
+  const extra=o?`<p class="small muted" style="margin-top:6px">Полоса — оценка узла покупателем класса: 100 % — лучший узел, который можно поставить в ${s.y} году. Цвет — против того же узла соперника: зелёный лучше, жёлтый наравне, красный хуже.${md.status==='prod'?' Шины и тормоза меняют на ходу; мотор, раму и коробку — с остановкой линии.':''}${md.halt>0?' <b>Сейчас идёт переналадка.</b>':''}</p>
+    <p class="small muted" style="margin-top:4px">На линии ${isMoto(md)?'мотоцикл':'машина'} занимает ${placesTxt(placesOf(md,s))} ${placesWord(placesOf(md,s))} (простая машина — 1).</p>${md.legend&&LEGEND_BY[md.legend]?`<p class="small good" style="margin-top:4px">★ Легенда марки: ${esc(legendFxText(LEGEND_BY[md.legend]))}</p>`:''}`:'';
+  return `<div class="comp81">${fold('comp81','Компоненты',o?`<p class="small" style="margin-top:2px">Против <b>${rn||'соперника'}</b></p>${rows}${extra}`:'',false,sub)}</div>`;}
+// «Деньги ▸»: таблица трёх цен, нетто модели и как посчитано — отдельной складкой под «Компонентами»
+const PRICE_TRI81=priceTri80;priceTri80=function(){return '';};
+{const f0=priceLine;priceLine=function(md,s){const h=f0.apply(this,arguments);if(!h)return h;try{const m=/^\s*(<div class="pfc">[\s\S]*?<\/div><\/div>)([\s\S]*)$/.exec(h);if(!m)return h;
+    const o=isOpen('money81',false),money_=o?PRICE_TRI81(md,s)+m[2].replace('<details class="how">','<details class="how" open>'):'';
+    return m[1]+compHTML81(md,s)+`<div class="money81">${fold('money81','Деньги',money_,false,'в месяц по трём ценам, нетто модели, как посчитано')}</div>`;}catch(e){errQuiet(e);return h;}};}
+// «Устройство» в «Подробнее» — только там, где «Компонентов» нет (модель в разработке, завод по плану)
+{const r0=render;render=function(){const x=r0.apply(this,arguments);try{if(tab==='models'){document.querySelectorAll('#view .mcard').forEach(c=>{if(!c.querySelector('.comp81'))return;
+    c.querySelectorAll('.fold-h[data-act=fold]').forEach(b=>{if(!/^m\d+sp$/.test(b.dataset.k||''))return;const nx=b.nextElementSibling;if(nx&&nx.classList.contains('fold-b'))nx.remove();b.remove();});});}}catch(e){errQuiet(e);}return x;};}
+
 /* ================= MAIN MENU ================= */
 const GAME_VER='0.80';
 const MS=document.getElementById('menuScreen');
@@ -50620,6 +50700,82 @@ ACT.rdExtDown80=()=>{if(rdExtDown80(G)){save();rerender();}else toast('Снач�
     const c=rdExtCost80(s),line=`<p class="small muted" style="margin-top:6px">Отделы бюро: ${n} из ${mx} по размеру оборота${n?` — ещё ${n} ${plural(n,'проект','проекта','проектов')} разом, содержание отделов ${money(rdExtUpk80(s))} в месяц`:''}. Каждый отдел — место для проекта и инженеры к нему; содержание — ${String(RDX_K80*100).replace('.',',')} % оборота.</p>
     <div class="btns" style="margin-top:6px">${n<mx?`<button class="btn sm" data-act="rdExt80" ${noPay(s,c)?'disabled':''} ${crAttr(s,c)}>Новый отдел · ${money(c)}</button>`:''}${n>0?`<button class="btn sm" data-act="rdExtDown80">Закрыть отдел</button>`:''}</div>`;
     const k=h.indexOf('<div class="btns" style="margin-top:10px">');if(k>=0){const e=h.indexOf('</div>',k);h=h.slice(0,e+6)+line+h.slice(e+6);}else h+=line;}catch(e){errQuiet(e);}return h;};}
+
+/* ===== 0.81 (ТЗ 81.4, 81.16): подразделы сворачиваются во всех вкладках и окнах; кредит — в самой кнопке =====
+   Слово автора 12 декабря: «у каждого большого подраздела должна быть возможность его сворачивать и разворачивать — во всех меню»;
+   «под каждой кнопкой… написано очень схожее жёлтым… пусть кнопка просто будет подсвечена, что это деньги в кредит».
+   1. Сворачивание. Карточки foldCard (с 0.60) уже сворачиваются. Остальные подразделы вкладки или окна — карточка с заголовком
+      (h2, h3, строка-«ярлык» или строка с ними первой) — получают тот же заголовок с ▾/▴ после каждой отрисовки (fold81).
+      Состояние — в партии (G.ui.f, ключ f81:…), после «Следующего месяца» не сбрасывается. Новый сворачиваемый подраздел
+      по умолчанию раскрыт (как был), свои умолчания — у «Финансов» (30q-fin80 + этот файл).
+      Вверху вкладки — «Свернуть всё / Развернуть всё».
+   2. Кредит. Кнопка траты в кредит — своего цвета, вторая строка в кнопке: «$17,7 млн в кредит · +$195 тыс./мес.».
+      Подробности (ставка, долг после траты, свободный лимит) — во втором нажатии у крупной суммы (8.34) и в подсказке кнопки.
+      Не хватает и с кредитом — кнопка серая, во второй строке «не хватает $…». Под кнопками — ничего.
+      Состояние долга — одной строкой вверху вкладки или окна, с переходом в «Финансы».
+   3. Заголовки подразделов — одного вида: «ярлык»-заголовок карточки набирается как h2 (класс f81-t). */
+function f81Hash(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return (h>>>0).toString(36);}
+// заголовок подраздела: первый элемент карточки — h2/h3, «ярлык» или строка, в начале которой они
+function f81Head(sec){const h=sec.firstElementChild;if(!h||h.classList.contains('card-h')||h.classList.contains('f81-h'))return null;
+  const isT=e=>!!e&&(/^H[23]$/.test(e.tagName)||(e.classList&&e.classList.contains('label')&&e.tagName!=='LABEL'));
+  let t=null;if(isT(h))t=h;else if(h.classList.contains('row')&&isT(h.firstElementChild))t=h.firstElementChild;
+  if(!t)return null;if(h.querySelector('input,select,textarea'))return null;   // строка с полем ввода: нажатие по ней — не сворачивание
+  const txt=(t.textContent||'').replace(/[\d\s.,%$₽£€¥·:—–-]+/g,' ').trim().slice(0,40);if(!txt)return null;
+  return {h,t,txt};}
+function fold81(root,where){if(!root||typeof root.querySelectorAll!=='function'||!G)return 0;let n=0;
+  try{root.querySelectorAll('section.card,div.card').forEach(sec=>{try{
+    if(sec.classList.contains('f81')||sec.classList.contains('nofold')||sec.classList.contains('mcard')||sec.querySelector(':scope > .card-h'))return;
+    const up=sec.parentElement&&sec.parentElement.closest('.card');if(up&&root.contains(up))return;   // только подразделы верхнего уровня
+    const H=f81Head(sec);if(!H)return;const kids=[...sec.children].filter(c=>c!==H.h);if(!kids.length)return;
+    const k='f81:'+(where||'')+':'+(sec.id||f81Hash(H.txt)),o=isOpen(k,F81_DEF[k]!==undefined?F81_DEF[k]:true);
+    sec.classList.add('f81');if(!o)sec.classList.add('folded');
+    H.h.classList.add('f81-h');H.h.dataset.act='fold81';H.h.dataset.k=k;H.h.setAttribute('role','button');H.h.setAttribute('aria-expanded',String(o));
+    if(H.t.classList.contains('label'))H.t.classList.add('f81-t');
+    H.h.insertAdjacentHTML('beforeend',`<i class="f81-i" aria-hidden="true">${o?'▴':'▾'}</i>`);n++;}catch(e){errQuiet(e);}});}catch(e){errQuiet(e);}
+  return n;}
+// свои умолчания: что свёрнуто сразу (81.4, п. 1 — раскрыт подраздел, где ждёт решение; остальное — по месту)
+const F81_DEF={'f81:fin:fc-finown80':false,'f81:fin:fc-fininv80':false};
+function fold81Set(k,v){setOpen(k,v);document.querySelectorAll('[data-act=fold81]').forEach(h=>{if(h.dataset.k!==k)return;const sec=h.closest('.f81');if(sec)sec.classList.toggle('folded',!v);
+  h.setAttribute('aria-expanded',String(v));const i=h.querySelector('.f81-i');if(i)i.textContent=v?'▴':'▾';});}
+// «Свернуть всё / Развернуть всё» — вверху вкладки, если в ней три подраздела и больше
+function fold81All(root){if(!root||root.querySelector(':scope > .f81-all'))return;const L=root.querySelectorAll('.f81-h,[data-act=fold].card-h');if(L.length<3)return;
+  root.insertAdjacentHTML('afterbegin',`<div class="f81-all"><button class="chip" data-act="fold81all" data-v="0">Свернуть всё</button><button class="chip" data-act="fold81all" data-v="1">Развернуть всё</button></div>`);}
+// ---- кредит в кнопке ----
+function cr81Short(s,no){if(typeof planFirm==='function'&&planFirm(s))return `не хватает ${moneyC(no)} · у завода по плану кредита нет`;
+  if(!loanOpen(s))return `не хватает ${moneyC(no)} · банк закрыл кредит`;return `не хватает ${moneyC(no)}`;}
+function cr81Top(s){const ml=maxLoan(s),room=Math.max(0,ml-(s.loan||0));
+  if(typeof planFirm==='function'&&planFirm(s))return `<span>Завод по плану: банковского кредита нет</span>`;
+  return `<span>Долг ${moneyC(Math.round(s.loan||0))} · свободно ${moneyC(Math.round(loanOpen(s)?room:0))} · ${pct(loanRate(s),1)}${loanOpen(s)?'':' · банк закрыл кредит'}</span>`;}
+crDecorate=function(root){if(!PAY_CREDIT||!G||!root||typeof root.querySelectorAll!=='function')return;let L;try{L=root.querySelectorAll('button[data-cr],button[data-no]');}catch(_){return;}
+  if(!L||!L.length)return;const s=G;let any=false;
+  L.forEach(b=>{try{if(!b.dataset||b.dataset.crd)return;b.dataset.crd='1';any=true;
+    if(b.dataset.cr){const n=+b.dataset.cr,r=loanRate(s);b.classList.add('cr80','cr81');b.insertAdjacentHTML('beforeend',`<small class="cr80-in">из них ${moneyC(n)} в кредит · +${moneyC(Math.round(n*r/12))}/мес.</small>`);b.title=crNoteText(s,n);}
+    else{const no=+b.dataset.no;b.classList.add('cr81-no');b.insertAdjacentHTML('beforeend',`<small class="cr80-in">${cr81Short(s,no)}</small>`);b.title=crNoText(s,no);}}catch(e){errQuiet(e);}});
+  if(!any)return;try{if(!root.querySelector('.cr81-top')){const h=`<p class="small cr81-top">${cr81Top(s)} <button class="chip" data-act="jump" data-t="plant" data-k="fin">Финансы ›</button></p>`;
+    const first=root.id==='sheetBody'?root.firstElementChild:null;if(first)first.insertAdjacentHTML('afterend',h);else root.insertAdjacentHTML('afterbegin',h);}}catch(e){errQuiet(e);}};
+// после каждой отрисовки вкладки и окна
+{const r0=render;render=function(){const x=r0.apply(this,arguments);try{const v=document.getElementById('view');if(v&&G&&G.mode!=='racer'){fold81(v,tab);fold81All(v);}}catch(e){errQuiet(e);}return x;};}
+{const o0=openSheet;openSheet=function(html){const x=o0.apply(this,arguments);try{fold81(document.getElementById('sheetBody'),'sh');}catch(e){errQuiet(e);}return x;};}
+ACT.fold81=d=>{fold81Set(d.k,!isOpen(d.k,F81_DEF[d.k]!==undefined?F81_DEF[d.k]:true));try{save();}catch(e){errQuiet(e);}};
+ACT.fold81all=d=>{const v=d.v==='1';document.querySelectorAll('#view .f81-h').forEach(h=>setOpen(h.dataset.k,v));
+  document.querySelectorAll('#view [data-act=fold].card-h').forEach(h=>{const sec=h.closest('section');if(sec&&sec.classList.contains('nofold'))return;setOpen(h.dataset.k,v);});
+  try{save();}catch(e){errQuiet(e);}rerender();};
+// крупная сумма в кредит — второе нажатие, и в нём все подробности долга (81.4, п. 2)
+crConfirm=function(s,d,act){const n=+(d&&d.cr)||0;if(!n||!PAY_CREDIT)return true;if(n<=maxLoan(s)*0.25)return true;return confirmOnce('cr80:'+act+':'+n,`${crNoteText(s,n)} Нажмите ещё раз — «Да, в кредит».`);};
+// ---- 81.16: строка оборудования КБ и команды — описание во всю ширину, кнопка под ним справа, история — в «подробнее ▸» ----
+kitHTML=function(s,g){if(!s||s.mode==='racer')return '';const L=KIT[g],own=kitOwned(s,g),now=L.filter(k=>!kitHas(s,k.id)&&k.y<=s.y),next=L.find(k=>!kitHas(s,k.id)&&k.y>s.y);
+  if(!own.length&&!now.length&&!next)return '';const key='kit'+g;
+  const head=`${g==='kb'?'Оснащение бюро':'Оснащение команды'} · ${own.length} из ${L.length}`,sub=[now.length?`можно купить ${now.length}${now.length?' — от '+money(Math.min(...now.map(k=>kitCost(s,k)))):''}`:'',own.length?`содержание ${money(kitUpkeep(s,g))} в месяц`:'',!now.length&&next?`дальше — ${next.name.toLowerCase()} (${next.y})`:''].filter(Boolean).join(' · ');
+  const body=(own.length?`<div class="kit-own">${own.map(k=>`<div>✓ <b>${esc(k.name)}</b> — ${esc(k.txt.charAt(0).toLowerCase()+k.txt.slice(1))}</div>`).join('')}</div>`:'')+
+    now.map(k=>{const c=kitCost(s,k),n=kitNeed(s,k);return `<div class="kit-row kit81"><h3>${esc(k.name)}</h3><p class="small">${esc(k.txt)}. <span class="muted">Содержание ${money(kitUp(s,k))} в месяц.</span></p>${k.note?`<details class="more81"><summary class="small muted">подробнее ▸</summary><p class="small muted">${esc(k.note)}</p></details>`:''}${n?`<p class="small warn">${esc(n)}.</p>`:''}<div class="kit-act"><button class="btn sm" data-act="kitBuy" data-k="${k.id}" ${n||noPay(s,c)?'disabled':''} ${crAttr(s,c)}>Купить · ${money(c)}</button></div></div>`;}).join('')+
+    (next?`<p class="small muted" style="margin-top:6px">Дальше по эпохе: ${esc(next.name)} — с ${next.y} года.</p>`:'');
+  return `<div style="margin-top:12px">${fold(key,head,body,false,sub)}</div>`;};
+// ---- 81.4, п. 3: длинные пояснения под кнопками — в свёрнутую строку «подробнее ▸» ----
+const MORE81=/^(Уровень \d+ — «|Для сравнения: |Загрузка в прошлом месяце\.)/;
+function more81(root){if(!root||typeof root.querySelectorAll!=='function')return;try{root.querySelectorAll('p.small.muted').forEach(p=>{if(p.closest('details')||!MORE81.test((p.textContent||'').trim()))return;
+  const pr=p.previousElementSibling;if(pr&&pr.tagName==='DETAILS'&&pr.classList.contains('more81')){pr.appendChild(p);return;}
+  const d=document.createElement('details');d.className='more81';d.innerHTML='<summary class="small muted">подробнее ▸</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);});}catch(e){errQuiet(e);}}
+{const r0=render;render=function(){const x=r0.apply(this,arguments);try{more81(document.getElementById('view'));}catch(e){errQuiet(e);}return x;};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
