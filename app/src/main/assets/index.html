@@ -1254,6 +1254,18 @@ details.more81[open]>summary{display:none}
 .rec81{color:var(--brass);font-weight:700}
 .rec81-box{margin-top:12px;padding:8px 10px;border:1px solid var(--line-soft);border-radius:6px}.rec81-box .btn{margin-top:6px}
 .fps81{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:30;background:rgba(10,26,43,.95);color:var(--text);border:1px solid var(--warn);border-radius:8px;padding:8px 10px;font-size:13px;max-width:92%;display:flex;gap:8px;align-items:center}
+/* 0.81 (81.5): «Империя» — карточки достижений по образцу, гонки по престижу */
+.ach81s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ach81{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:20px 8px 10px;border:2px solid var(--rc,#b8c2cc);border-radius:12px;background:linear-gradient(170deg,color-mix(in srgb,var(--rc,#b8c2cc) 22%,transparent),transparent 70%);color:inherit;cursor:pointer;min-height:170px}
+.ach81.r3{box-shadow:0 0 14px color-mix(in srgb,#e8b923 55%,transparent),inset 0 0 10px color-mix(in srgb,#e8b923 25%,transparent)}
+.ach81-r{position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);background:var(--rc,#b8c2cc);color:#11202f;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:9px;white-space:nowrap}
+.ach81-ic{font-size:26px;line-height:1}.ach81-pic{display:block;width:84px;height:44px;overflow:hidden}.ach81-pic img,.ach81-pic svg{max-width:100%;max-height:100%}
+.ach81-n{font-family:var(--display);font-size:26px;font-weight:800;line-height:1.05}.ach81-c{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.ach81-f{font-size:11px;margin-top:4px}.ach81-h{font-size:10px;color:var(--muted)}
+.ach81.off{--rc:#3a4a5a;filter:grayscale(1);opacity:.55;background:rgba(0,0,0,.25)}.ach81.off .ach81-r{background:#3a4a5a;color:var(--muted)}
+.emb81{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.rb81s{margin-top:6px}.rb81{display:flex;align-items:center;gap:8px;width:100%;padding:7px 0;border:0;border-bottom:1px solid var(--line-soft);background:none;color:inherit;text-align:left;cursor:pointer}
+.rb81-m{font-size:22px;flex:none}.rb81-t{flex:1;min-width:0}.rb81-t small{display:block;color:var(--muted)}
 </style>
 
 <div class="wrap" hidden>
@@ -29816,6 +29828,73 @@ function achSheet80(s,k){const K=ACH80_K[k],S=ACH80_STEPS[k],lv=achLv80(s,k),v=a
 {const f0=vLog;vLog=function(){let h=f0.apply(this,arguments);try{const c=achCardHTML80(G);const i=h.indexOf('<section id="fc-ach"');if(c){if(i>=0)h=h.slice(0,i)+c+h.slice(i);else h+=c;}
     h=h.replace('<h2>Достижения</h2><span class="num muted">','<h2>Прочие отметки</h2><span class="num muted">');}catch(e){errQuiet(e);}return h;};}
 
+/* ===== 0.81 (ТЗ 81.5): «Империя» — порядок подразделов, карточки достижений по образцу автора, гонки — только высший результат =====
+   Слово автора 12 декабря: «В „Империи“ разделы должны сворачиваться. Первой — где мы сейчас, потом вызовы, потом красивые ачивки,
+   бесконечный список выигранных гонок ниже, но сжатый: трофей — когда выиграл его, в какие годы. Берём только самые высокие
+   достижения… Сортирую гонки по престижности. Все остальные разделы ниже».
+   1. Порядок: «Где мы сейчас» → «Вызовы» → «Достижения» → «Гонки» → остальное (титулы, наследие, трофеи, фильм и газеты, хроника).
+      Каждый подраздел сворачивается (81.4); первые три раскрыты, «Гонки» — свёрнутой строкой с главной цифрой.
+   2. Достижения — карточками по образцу автора (research/0.81/obrazcy/): рамка и ярлык редкости (обычная — серебристая, редкая —
+      синяя, легендарная — золотая со свечением), эмблема своей фирмы, крупная цифра и подпись, рисунок по теме (своя машина или
+      мотоцикл), внизу — название и когда получено; не взятые — тёмные, с условием; «N из M» в заголовке. Содержание — свои цифры
+      фирмы, чужих марок и эмблем нет (П-3 п. 3).
+   3. Гонки — одна строка на гонку, где был подиум: высшее место за партию (золото, серебро, бронза) и годы только этого места;
+      порядок — по престижу гонки (PRESTIGE81, ступени 1–4 — список автору на проверку), внутри ступени — лучшее место, затем
+      гонка с бо́льшим числом лет; первые 10 и «Показать все»; нажатие — все результаты фирмы в этой гонке по годам.
+      Результаты копятся из журнала гонок партии (s.rbest81) — у старой партии один раз из того, что есть в журнале (до 300 строк). */
+// ---- престиж гонок ----
+const PRESTIGE81_1=['lemans','indy','monaco','mille','targa'];
+const PRESTIGE81_2=['gpacf','itgp','degp','begp','bgp','czgp','swissgp','nlgp','segp','esgp','argp','ptgp','magp','usgp','brgp','jpgp','tripoli','gb1900','gb1903','gb1904','gb1905','vanderbilt','savannah','dieppe','lyon1914','lm1921','brescia','monza1922','europe1924','avus1926','nurb1927','bgp1926','kaiser','pbp','chicago','pmp','pap','pb1901','pv1902','pm1903','peking','nyparis','tdf'];
+const PRESTIGE81_3=['mcrally','safari','dakar','tt','spa24','daytona24','sebring','nurb1000','alpen','panam','acerbo','acerbo1924','pikes','eifel','tamagawa','sewinter','brooklands','jcc200','henry','herkomer','glidden'];
+function prestige81(id,name){if(PRESTIGE81_1.includes(id))return 1;if(PRESTIGE81_2.includes(id)||/^Гран-при|Большой приз|Кубок Гордона/.test(name||''))return 2;if(PRESTIGE81_3.includes(id)||/ралли|Ралли|Турист Трофи|24 часа|12 часов/.test(name||''))return 3;return 4;}
+const PRESTIGE81_NAME={1:'гонки мирового значения',2:'Гран-при и большие призы',3:'национальные гонки и ралли',4:'остальные'};
+const RACE_YEARS81={};function raceYears81(id){if(RACE_YEARS81[id]==null){try{RACE_YEARS81[id]=RACES.filter(r=>r.id===id).length;}catch(e){RACE_YEARS81[id]=0;}}return RACE_YEARS81[id];}
+// ---- лучшие результаты: копятся из журнала гонок ----
+function rb81Id(e){return String(e.key||'').replace(/-\d{4}$/,'')+(e.cls==='moto'?'·moto':'');}
+function rb81Sync(s){if(!s||!s.raceLog)return;const B=s.rbest81=s.rbest81||{},seen=s.rb81seen=s.rb81seen||{};
+  for(const e of s.raceLog){const sig=(e.key||'')+(e.cls||'');if(!e.key||seen[sig])continue;seen[sig]=1;const id=rb81Id(e),p=+e.place||0;
+    const r=B[id]=B[id]||{n:String(e.name||'').trim(),all:[]};r.all.push([e.y,p,e.model||'']);if(r.all.length>80)r.all.shift();}}
+function rb81Rows(s){rb81Sync(s);const B=s.rbest81||{},out=[];for(const id in B){const r=B[id],P=r.all.filter(x=>x[1]>=1&&x[1]<=3);if(!P.length)continue;
+  const best=Math.min(...P.map(x=>x[1])),yrs=[...new Set(P.filter(x=>x[1]===best).map(x=>x[0]))].sort((a,b)=>a-b),base=id.replace('·moto','');
+  out.push({id,n:r.n,best,yrs,tier:prestige81(base,r.n),held:raceYears81(base)});}
+  return out.sort((a,b)=>a.tier-b.tier||a.best-b.best||b.held-a.held||b.yrs.length-a.yrs.length||a.n.localeCompare(b.n));}
+const MEDAL81={1:['🥇','золото'],2:['🥈','серебро'],3:['🥉','бронза']};
+function rbestCard81(s){if(!s||s.mode==='racer')return '';const R=rb81Rows(s);if(!R.length)return '';const all=isOpen('rb81all',false),L=all?R:R.slice(0,10),g=R.filter(r=>r.best===1).length;
+  const rows=L.map(r=>`<button class="rb81" data-act="rb81" data-k="${esc(r.id)}"><span class="rb81-m">${MEDAL81[r.best][0]}</span><span class="rb81-t"><b>${esc(r.n)}</b><small>${MEDAL81[r.best][1]} · ${r.yrs.join(', ')}</small></span><span class="small muted">${r.tier}</span></button>`).join('');
+  return foldCard('rbest81',false,`<h2>Гонки</h2><span class="pill ${g?'good':'muted'}">подиумов — ${R.length}${g?`, побед — ${g}`:''}</span>`,
+    `<p class="small muted" style="margin-top:4px">Одна строка на гонку: высшее место за партию и годы только этого места. Порядок — по престижу гонки (1 — ${PRESTIGE81_NAME[1]}, 2 — ${PRESTIGE81_NAME[2].toLowerCase()}, 3 — ${PRESTIGE81_NAME[3]}, 4 — ${PRESTIGE81_NAME[4]}).</p><div class="rb81s">${rows}</div>${R.length>10?`<button class="linkbtn small" style="margin-top:6px" data-act="fold" data-k="rb81all" data-def="0">${all?'свернуть список':`показать все ${R.length}`}</button>`:''}`,
+    `${R.length} ${plural(R.length,'гонка','гонки','гонок')} с подиумом${R[0]?` · выше всех: ${R[0].n} — ${MEDAL81[R[0].best][1]}`:''}`);}
+function rbSheet81(s,id){rb81Sync(s);const r=(s.rbest81||{})[id];if(!r)return;const all=r.all.slice().sort((a,b)=>a[0]-b[0]);
+  openSheet(`<div class="row"><h2>${esc(r.n)}</h2><button class="btn sm" data-act="close">✕</button></div><p class="small muted" style="margin-top:4px">Все результаты фирмы в этой гонке (что есть в журнале гонок партии).</p>
+    <table class="pl" style="margin-top:8px"><tr><th>Год</th><th>Место</th><th>Машина</th></tr>${all.map(x=>`<tr><td>${x[0]}</td><td>${x[1]>=1&&x[1]<=3?MEDAL81[x[1]][0]+' ':''}${x[1]||'сход'}</td><td>${esc(x[2])}</td></tr>`).join('')}</table>`);}
+// ---- карточки достижений по образцу ----
+const RARE81=[['обычная','#b8c2cc','r1'],['редкая','#5c8df6','r2'],['легендарная','#e8b923','r3']];
+function rare81(lv){return RARE81[lv>=4?2:lv>=2?1:0];}
+const PL81={wins:['победа','победы','побед'],cars:['машина','машины','машин'],motos:['мотоцикл','мотоцикла','мотоциклов'],records:['рекорд','рекорда','рекордов'],air:['победа','победы','побед'],titles:['титул','титула','титулов']};
+function w81(k,n,A){const F=PL81[k];return F&&n<1000?plural(n,F[0],F[1],F[2]):A[2];}
+function emblem81(s){const nm=String(s.company||'').replace(/[«»"]/g,'').trim(),ini=nm.split(/[\s-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'A',col=(s.models&&s.models[0]&&s.models[0].paint)||'#b03a2e';
+  return `<span class="emb81" style="background:${col}">${esc(ini)}</span>`;}
+function achDate81(s,k,lv){const d=s.ach81d&&s.ach81d[k]&&s.ach81d[k][lv];return d?`${MONTHS_N?MONTHS_N[d.m]:''} ${d.y}`.trim():'';}
+function achPic81(s,k){try{const md=(s.models||[]).filter(m=>m.status==='prod'||m.status==='sale'||m.status==='off').find(m=>k==='motos'?isMoto(m):!isMoto(m));if(md&&(k==='cars'||k==='wins'||k==='motos'||k==='export'||k==='share'))return `<span class="ach81-pic">${carArt(md,{thumb:1})}</span>`;}catch(e){errQuiet(e);}return '';}
+achCardHTML80=function(s){if(!s||s.mode==='racer')return '';if(!s.ach80)achCheck80(s);const K=Object.keys(ACH80_K);
+  const cards=K.map(k=>{const lv=achLv80(s,k),A=ACH80_K[k],v=achVal80(s,k),S=ACH80_STEPS[k];
+    if(lv<0)return `<button class="ach81 off" data-act="ach80" data-k="${k}"><span class="ach81-r">не взято</span><span class="ach81-ic">${A[0]}</span><b class="ach81-n">${achNum80(k,S[0])}</b><small class="ach81-c">${esc(w81(k,S[0],A))}</small><small class="ach81-f">${esc(A[1])}: первая ступень · у вас ${achNum80(k,Math.round(v))}</small></button>`;
+    const R=rare81(lv),n=S[lv],dt=achDate81(s,k,lv);
+    return `<button class="ach81 ${R[2]}" data-act="ach80" data-k="${k}" style="--rc:${R[1]}"><span class="ach81-r">${R[0]}</span>${emblem81(s)}<span class="ach81-ic">${A[0]}</span>${achPic81(s,k)}<b class="ach81-n">${achNum80(k,n)}</b><small class="ach81-c">${esc(w81(k,n,A))}</small><small class="ach81-f"><b>${esc(String(s.company||''))}: ${achNum80(k,n)} ${esc(w81(k,n,A))}</b>${dt?` · ${dt}`:''}</small><small class="ach81-h">${esc(achCmp80(s,k,n))}</small></button>`;}).join('');
+  const got=K.filter(k=>achLv80(s,k)>=0).length;
+  return `<section class="card" id="fc-ach80"><div class="row"><h2>Достижения</h2><span class="pill ${got?'good':'muted'}">${got} из ${K.length}</span></div>
+    <div class="ach81s">${cards}</div><p class="small muted" style="margin-top:6px">Одна карточка на показатель — высшая ступень. Нажмите — вся лестница и с кем вы вровень в истории.</p></section>`;};
+// когда взята ступень — запоминаем месяц (для подписи «когда получено»)
+{const f0=achCheck80;achCheck80=function(s){const was={};try{for(const k in ACH80_K)was[k]=s.ach80&&s.ach80[k]!=null?s.ach80[k]:-1;}catch(e){errQuiet(e);}const r=f0.apply(this,arguments);
+  try{const first=!Object.keys(was).some(k=>was[k]>=0)&&!s.ach81d;s.ach81d=s.ach81d||{};for(const k in ACH80_K){const lv=s.ach80[k]!=null?s.ach80[k]:-1;if(lv>was[k]&&!first){s.ach81d[k]=s.ach81d[k]||{};for(let i=Math.max(0,was[k]+1);i<=lv;i++)s.ach81d[k][i]=s.ach81d[k][i]||{y:s.y,m:s.m};}}}catch(e){errQuiet(e);}return r;};}
+// ---- порядок подразделов «Империи» ----
+SUB51.log.of['fc-ach80']='emp';SUB51.log.of['fc-rbest81']='emp';
+{const f0=vLog;vLog=function(){let h=f0.apply(this,arguments);const s=G;try{if(!s||s.mode==='racer')return h;rb81Sync(s);
+    const m=/<section class="card" id="fc-ach80">[\s\S]*?<\/section>/.exec(h);let ach='';if(m){ach=m[0];h=h.replace(m[0],'');}
+    const rb=rbestCard81(s),add=ach+rb,anchor=h.indexOf('<section class="card tr-card" id="sec-titles"');
+    if(add){if(anchor>=0)h=h.slice(0,anchor)+add+h.slice(anchor);else h+=add;}}catch(e){errQuiet(e);}return h;};}
+{const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!arguments.length)rb81Sync(s);}catch(e){errQuiet(e);}return r;};}
+
 /* ================= 0.80, блок 6 (ТЗ 4.12, 8.10): СВОЯ АВИАКОМПАНИЯ — ДОЧЕРНЯЯ ФИРМА =================
    «Свои дочерние компании — кредитная компания для покупателей и авиакомпания: создать или купить, работает сама, игрок докладывает
    капитал или забирает дивиденды». С 1919 года (первые регулярные авиалинии: KLM, Deutsche Luft-Reederei, 1919).
@@ -51017,6 +51096,8 @@ ACT.repay81=d=>{const s=G,n=Math.min(s.loan||0,Math.floor(Math.max(0,s.cash)),Ma
 // 81.45: «Вернуть рекомендованные» и «экономно» по рывкам в гонке
 ACT.rec81=()=>{if(typeof rec81Apply==='function'&&rec81Apply()){openSettings();toast('Настройки — как рекомендовано для вашего телефона');}else toast('Замер телефона ещё не готов — загляните через минуту');};
 ACT.fps81=b=>{AU.on.gq='eco';try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));auApply();}catch(e){errQuiet(e);}document.querySelectorAll('.fps81').forEach(e=>e.remove());toast('Графика: экономно — с этой гонки');};
+// 81.5: все результаты фирмы в гонке
+ACT.rb81=d=>{if(typeof rbSheet81==='function')rbSheet81(G,d.k);};
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —

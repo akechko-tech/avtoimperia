@@ -21,6 +21,7 @@ leg80.js t=900
 jv80.js t=200
 rel81.js t=300
 dealers81.js t=300
+empire81.js t=300
 su80.js t=400
 prof80.js
 rkb80.js t=400

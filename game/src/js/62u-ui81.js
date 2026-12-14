@@ -80,3 +80,5 @@ ACT.repay81=d=>{const s=G,n=Math.min(s.loan||0,Math.floor(Math.max(0,s.cash)),Ma
 // 81.45: «Вернуть рекомендованные» и «экономно» по рывкам в гонке
 ACT.rec81=()=>{if(typeof rec81Apply==='function'&&rec81Apply()){openSettings();toast('Настройки — как рекомендовано для вашего телефона');}else toast('Замер телефона ещё не готов — загляните через минуту');};
 ACT.fps81=b=>{AU.on.gq='eco';try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));auApply();}catch(e){errQuiet(e);}document.querySelectorAll('.fps81').forEach(e=>e.remove());toast('Графика: экономно — с этой гонки');};
+// 81.5: все результаты фирмы в гонке
+ACT.rb81=d=>{if(typeof rbSheet81==='function')rbSheet81(G,d.k);};
