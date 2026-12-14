@@ -42,7 +42,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   CK(h.indexOf('Подробнее')<h.indexOf('data-act="retire"'),'«Снять с производства» — ниже «Подробнее»');
   setOpen('m'+md.id+'more',true);h=vModels();t=txt(h);CK(/Против соперников/.test(t)&&/Устройство/.test(t)&&/Себест\\./.test(t),'«Подробнее» раскрыто — соперники, устройство, себестоимость на месте');
   CK(h.indexOf('sec-priceq')>0&&h.indexOf('sec-priceq')<h.indexOf('id="mdc'+md.id+'"')&&h.indexOf('fc-planlist')>h.indexOf('id="mdc'+md.id+'"'),'«Цены всех моделей» — над моделями, «Выпуск и склад» — под ними');
-  CK(/Нетто модели:/.test(t)&&/как посчитано/.test(t),'нетто модели — одной строкой, расчёт раскрывается');
+  setOpen('money81',true);h=vModels();t=txt(h);/* 0.81 (81.1-У): нетто модели — в складке «Деньги» */CK(/Нетто модели:/.test(t)&&/как посчитано/.test(t),'нетто модели — одной строкой, расчёт раскрывается');
   tab='market';const m=vMarket();const iD=m.indexOf('id="fc-dealers"'),iB=m.indexOf('id="fc-deals"'),iH=m.indexOf('id="fc-mkhome"');
   CK(iD>0&&iB>0&&iH>0&&iD<iH&&iB<iH,'«Рынок»: «Нанять дилеров» и «Купить марку» — выше таблицы продаж');
   setOpen('mkhorse',false);const m2=vMarket();CK(/Кто покупает технику для дела/.test(m2)&&!/По району/.test(txt(m2)),'«Кто покупает технику для дела» — свёрнутой строкой');
