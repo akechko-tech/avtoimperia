@@ -8,3 +8,56 @@
 81.29	выпуск FAW 1967 года	—	взят спад выпуска страны (0,36 от 1966)
 81.31	доли получателей машин по плану (транспортные управления, стройки, армия, почта, село)	исследование Китая	оценка, подписано на экране
 81.23	ставки и правила кредита Народного банка Китая заводам 1950–1970-х	—	перерасход — дотацией министерства (как в 0.80)
+8.23	Япония: 26 727 трёхколёсных грузовиков в 1949 (проверка заявления)	Kahaku PDF (JAMA), Хакода (追手門), Wikipedia ja	в источниках 27 557 (Kahaku) — ближайшее; серии Хакода/Kahaku расходятся в 1948 (16 852 против 20 525)
+8.23	Япония: годовой выпуск по фирмам 1947–1956 и 1961–1974 (только отдельные годы нашлись)	i-repository (Хакода), RJC, Mikipress	сводная таблица по компаниям есть только на графиках, текстом — 1946, 1951, 1954, 1957, 1959, 1960
+8.23	Япония: год выхода Aichi Kikai (Giant) с рынка трёхколёсных	Wikipedia ja, Хакода (обрезано)	Orient/Mitsui Seiki — 1963, Mitsubishi — 1962 (Nakajima пишет 1963), Kurogane — янв. 1962, Hopestar — 1965
+8.23	Италия: годовой выпуск/рынок мотокаров (Ape, Lambro, Ercole) 1948–1970	motor1, ruoteclassiche, ANCMA, mondoape, microcarfan	только кумулятив Ape (≈6 млн к 2018) и оценки по диапазонам номеров шасси; ANCMA — только 2-колёсные
+8.23	Германия: годовой выпуск Tempo/Goliath/Framo по годам, Goliath GD750	tempo-dienst, de.wikipedia, fahrzeugseiten	есть итоги по моделям (Hanseat 37 131 за 1949–56, Goli 9 904), по годам нет
+8.23	Великобритания: тираж Reliant Regent и годовые цифры Scammell Scarab	reliant.website, Wikipedia, Graces Guide	Scammell: ≈30 000 Mechanical Horse всех типов (≈14 000 до Scarab); Regent — нет
+8.23	Франция: трёхколёсные грузовые (Mochet, Velam и др.)	только косвенный поиск	не искалось отдельно; нашлась лишь Vespa 400 (ACMA) — легковой
+8.23	СССР: тираж «Муравей» (Тула, 1959–1995)	ja.wikipedia オート三輪	только годы выпуска; тираж не искался на ru-источниках
+8.23	Индия: годовой выпуск грузовых 3-колёсных отдельно от пассажирских до 1990	World Bank, AIAA, SIAM	до 1974 только общий 3W; Bajaj Tempo Hanseat по годам нет
+8.23	Китай: нагрузка/мощность типовой модели 3-колёсного агро-грузовика 1980-х	escholarship (Sperling)	только общий выпуск и «одноцилиндровый дизель, ≈US$300»
+6.6	Czechoslovakia 1952 Act 6/1952: from when the 15-year term counts (filing/publication/grant); also whether Acts 252/1922 and 131/1936 changed the term	e-sbirka.gov.cz, cuni.cz thesis, nacr.cz via Parallel Search	term 15 y confirmed, counting point not found; row marked unverified
+6.6	Japan 1899 Patent Law (Law 36) text of the term article (assumed 15 y from registration like the 1909 Law art.30)	jahis.law.nagoya-u.ac.jp (only 1909 and 1921 laws opened), JPO history PDF	1885 ordinance 5/10/15 and 1909/1921 are confirmed
+6.6	Japan 1921 Law exact entry-into-force date (assumed 1 Jan 1922)	jahis.law.nagoya-u.ac.jp, RIETI PDF	promulgated 30 Apr 1921; kokoku gazette started 1922
+6.6	South Korea 1946 Ordinance 91: counting point of the 17-year term (grant vs filing)	WIPO Korea IP background 1996, WIPO economics pub 1031, nepla.ai	only '17 years, US-style' found
+6.6	China 1932-1938 Regulation Encouraging Industrial Technology: invention term; and counting points for ROC terms 1912-1948	unionpatent.com.tw, tipo.gov.tw timeline, tcforum LinBook	1939 version = 10 y found; 1912=5 y; 1928=5/10/15
+6.6	Hungary Act XXXVII/1895: term start (filing vs publication) - sources conflict (dziv.hr: 15 y from filing; Koncz 2022: '25 years from announcement')	dziv.hr, sic.pravo.upjs.sk	row in cz marked with conflict; Hungary 1932 raised to 20 y per Koncz
+6.6	India: whether the 16-year term came with 1911 Act or 1930 amendment (nja.gov.in vs ipindia.gov.in)	ipindia.gov.in history page, nja.gov.in slides	ipindia (official, 1930) used
+6.6	UK Patents and Designs Act 1919: exact commencement date; Patents Act 1949 and 1977 Act commencement dates (1 Jan 1950, 1 Jun 1978) taken from general knowledge, not from an opened source	gov.uk FOI history PDF, Hansard 1949/1977, legislation.gov.uk s.25	terms themselves (14/16/16/20) confirmed
+6.6	Italy DPR 338/1979 exact entry-into-force date (1 Jul 1979 assumed) and Austria 1897 Patent Act in-force date (1 Jan 1899 assumed)	wipo.int/wipolex text 128267, dziv.hr 1897 PDF	terms confirmed
+5.14	Honda: капитал на авг 1963 (есть только дек 1962 — 9,09 млрд иен); выпуск T360/S500 именно за 1963 г.	Parallel web_search: global.honda, the-shashi, meisha.co.jp, Wikipedia	в JSON дана мощность ~5000/мес и сотрудники на фев 1963/1964
+5.14	Mazda: сотрудники в 1931 и 1960 гг.; капитал 1960 г.; цена Mazda-Go DA в иенах	Parallel web_search: mazda.com, the-shashi, asahi.com	старт 1931-10 (Mazda-Go), альтернатива 1960-05 (R360) в ключе start_alt; USD 1931 — оценка автора
+5.14	Subaru: годы жизни Кэндзи Киты (известно только, что умер в июле 1956); сотрудники и капитал на май 1958	Parallel web_search: the-shashi, subaru.co.jp, jsae	дано 5643 сотрудника и 830,5 млн иен на апр 1955
+5.14	Kia: капитал и штат на 1962 г.; цена K-360 в вонах; точные сроки Ким Сан Муна	Parallel web_search: kia.com heritage, Newsis, Hankyung, encykorea	USD не рассчитан
+5.14	Maruti: уставный капитал и штат 1983–84; общий выпуск за ФГ 1984–85; год рождения Бхаргавы; точная мощность Maruti 800 (37–39,5 л.с.)	Parallel web_search: marutisuzuki.com, Reuters, Frontline, Wikipedia	USD по ~10,5 руп./$ — оценка
+5.14	Proton: первый управляющий директор 1983–88; мощность Saga 1985 г. (л.с.) и общий штат на 1985 г.; годы жизни Ивабути; год рождения Махатхира в источниках не найден	Parallel web_search: proton.com, Wikipedia, JEF, muziumnegara, paultan	Малайзия не входит в список стран игры (us uk fr de it se cz ru jp kr cn in)
+М3	brauchitsch: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	cagno: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	campbell: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	chinetti: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	christian_werner: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	divo: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	goux: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	guyot: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	hasse: гонки после 1939 (погиб на войне 1942, не в гонке)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	hemery: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	ivanowski: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	jvilleneuve: нет событий до 2000 в проверенных источниках	Wikipedia (en) страница гонщика; Parallel Search	
+М3	kankkunen: нет событий до 2000 (карьера после 2000)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	kristensen: нет событий до 2000 (карьера до 2014)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	l_chevrolet: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	l_duray: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	lancia: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	makinen: нет событий до 2000 (карьера после 2000)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	makinen_t: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	milton: дата ухода из гонок и травма (ок. 1927)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	minoia: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	munari: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	rathmann: дата и причина ухода из гонок (ок. 1963)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	sailer: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	sainz: нет событий до 2000 (страница Википедии — неоднозначность)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	salamano: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	thomas: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
+М3	wagner: значимые травмы, гибель, дата ухода (страница Википедии не содержит)	Wikipedia (en) страница гонщика; Parallel Search	
