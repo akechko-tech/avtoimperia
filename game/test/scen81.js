@@ -9,7 +9,7 @@ require('./harness.js')(`{
   const qtyFirst=LEG80.filter(L=>QTY.includes(L.goals[0].k)).map(L=>L.id);
   CK(qtyFirst.every(id=>PROD.includes(id)),'первая звезда в штуках — только в историях о выпуске: '+qtyFirst.join(','));
   CK(!QTY.includes(legById('lambo63').goals[0].k)&&legById('lambo63').goals.every(g=>!(g.v===353)),'«Ламборгини против Феррари»: не 353 машины — скорость, салон, деньги');
-  CK(legById('honda58').goals[0].k==='all'&&legById('honda58').goals[0].of.some(x=>x.k==='win'&&x.keys.includes('mr|tt-1961')),'Super Cub: первая звезда — выпуск и TT 1961');
+  CK(legById('honda58').goals[0].k==='all'&&legById('honda58').goals[0].of.some(x=>x.k==='raceFin'&&x.keys.includes('mr|tt-1961')),'Super Cub: первая звезда — выпуск и TT 1961');
   CK(legById('bleriot09').goals.some(g=>g.k==='airEv')&&legById('bleriot09').goals[0].k==='all','Блерио: Ла-Манш, Реймс, военный конкурс');
   {const one=LEG80.filter(L=>new Set(L.goals.map(g=>g.k==='all'?'all':QTY.includes(g.k)?'qty':g.k==='winAll'?'win':g.k)).size<2).map(L=>L.id);CK(one.every(id=>['gt40','fer64','vaz66','chev21'].includes(id)),'хотя бы два фронта, кроме Ле-Мана (гонка), ВАЗа (план) и Слоуна (выпуск — по слову автора): '+one.join(','));}
   CK(LEG80.every(L=>L.goals.length===3&&L.goals.every(g=>g.t&&g.by)),'у каждого три цели со сроком');
@@ -49,7 +49,7 @@ require('./harness.js')(`{
    const g=legById('lambo63').goals[0];CK(legCheck(s,g,1967*12+5)===(me.v>280),'цель «быстрее Ferrari» считается по таблице');}
   // новые виды целей на подставных числах
   {legMake(legById('ford21'));const s=G,A=s.leg.acc;A.y={1921:1200000,1928:700000,1929:1400000};A.rv['Chevrolet|1921']=130000;A.rv['Chevrolet|1928']=1190000;A.rv['Chevrolet|1929']=1300000;
-   CK(legCheck(s,legById('ford21').goals[0],1929*12+11),'beatY: больше Chevrolet в 1929-м');
+   CK(LEG81_K.beatY.check(s,{k:'beatY',rv:'Chevrolet',from:[1928,0],by:[1929,11]},1929*12+11),'beatY: больше Chevrolet в 1929-м');
    CK(!legCheck(s,legById('ford21').goals[2],1931*12+11),'beatEvery: в 1928-м уступил — звезды нет');
    CK(!legCheck(s,legById('ford21').goals[1],1925*12+11),'from: доля 1926 года не считается в 1925-м');}
   {legMake(legById('toyota49'));const s=G;s.y=1950;s.m=6;leg81Orders(s);CK(s.orders.some(o=>o.id==='leg-toyota49-us'&&o.n===1000),'заказ армии США приходит в июле 1950 года');

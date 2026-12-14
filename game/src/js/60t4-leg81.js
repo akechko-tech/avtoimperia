@@ -25,7 +25,19 @@ if(typeof MRACES80!=='undefined')MR81_DODGE.forEach(r=>{const k='dodge-'+r.y;if(
 {const f0=legMake;legMake=function(L){const hs=L&&L.hs;let back,had=false;
   if(hs){had=Object.prototype.hasOwnProperty.call(HERO_START,L.hero);back=HERO_START[L.hero];HERO_START[L.hero]=Object.assign({y:L.y,m:L.m},hs);}
   let s;try{s=f0.apply(this,arguments);}finally{if(hs){if(had)HERO_START[L.hero]=back;else delete HERO_START[L.hero];}}
-  try{riv81Start(s,L);}catch(e){errQuiet(e);}return s;};}
+  try{if(s&&L&&L.race&&L.race.cap){s.tm=s.tm||{};s.tm.cap=Math.max(s.tm.cap||0,Math.round(L.race.cap*cpi(s)/tabAt(CPI,s.y)));}}catch(e){errQuiet(e);}   // бюджет гонок марки, у которой оборот мал, а гонки — главное (Ferrari: оценка)
+  try{leg81Dev(s,L);}catch(e){errQuiet(e);}try{riv81Start(s,L);}catch(e){errQuiet(e);}return s;};}
+// модели по истории в разработке (L.dev): выходят в свой месяц; без легенды — узлы и цена своего года в месяц выхода (leg81DevMonth)
+function leg81Dev(s,L){if(!s||!L||!L.dev)return;const t0=mi(s),all=Object.values(LEGENDS).flat().filter(Boolean);
+  for(const q of L.dev){const t=(q.y-1895)*12+q.m,mo=Math.max(2,t-t0);let d=null,name=q.n,lg=null;
+    if(q.lg){const X=all.find(x=>x.id===q.lg);if(X){d=X.d;name=name||X.name;lg=X.id;}}
+    if(!d){try{d=autoDesign(q.kind||'sport',s);}catch(e){errQuiet(e);}}if(!d)continue;
+    const m={id:s.nextId++,name,e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t,w:d.w,eq:d.eq||[],paint:PAINTS[s.models.length%PAINTS.length].id,price:0,plan:'auto',status:'dev',devLeft:mo,devT:mo,launched:0,
+      stock:0,backlog:0,lastDem:0,lastSold:0,lastMade:0,totalSold:0,made:0,fc:0,dev81:q.kind||'',hist80:1};if(lg)m.legend=lg;
+    try{m.price=Math.round(refPrice(m,s)/10)*10;}catch(e){errQuiet(e);}s.models.push(m);
+    addLog(`В разработке — «${name}»: в истории вышла ${MONTHS[q.m].toLowerCase()} ${q.y} года. Проект уже оплачен, готовность — через ${mo} мес.`,'good');}}
+function leg81DevMonth(s){for(const m of s.models||[])if(m.dev81&&!m.dev81ok&&m.status==='prod'){m.dev81ok=1;
+    try{const d=autoDesign(m.dev81,s);if(d){Object.assign(m,{e:d.e,g:d.g,c:d.c,k:d.k,b:d.b,t:d.t||m.t,w:d.w});try{m.eq=eqAuto(m,segOf(m),s);}catch(_){errQuiet(_);}m.price=Math.round(refPrice(m,s)/10)*10;}}catch(e){errQuiet(e);}}}
 
 /* ---------- новые виды целей ---------- */
 function leg81RvY(s,g,y){const A=s.leg.acc;let v=0,has=false;
@@ -49,6 +61,7 @@ const LEG81_K={
   priceMax:{check(s,g,pi){const md=leg81Main(s),A=s.leg.acc,py=Math.floor(pi/12);if(!md||md.price>g.v)return false;return (A.pr[py]||0)>0||(A.pr[py-1]||0)>0;},
     prog(s,g){const md=leg81Main(s);return md?Math.min(1,g.v/Math.max(1,md.price)):null;}},
   ordDone:{check(s,g){const O=(s.leg.acc.ord||{})[g.id];return !!(O&&O.done&&!O.fail&&O.left===0);},prog(s,g){const O=(s.leg.acc.ord||{})[g.id];return O&&O.n?(O.n-O.left)/O.n:null;}},
+  raceFin:{check(s,g){return (s.raceLog||[]).some(e=>g.keys.includes(e.key)&&e.place>0);},prog(){return null;}},
   legY:{check(s,g){return (s.models||[]).some(m=>m.legend===g.id&&m.status==='prod');},prog(){return null;}},
   airEv:{check(s,g){const E=s.air&&s.air.ev;return !!(E&&g.keys.some(k=>E[k]&&E[k].place===1));},prog(){return null;}},
   all:{check(s,g,pi){const A=s.leg.acc,K=A.all81=A.all81||{},key=g.t;const M=K[key]=K[key]||[];let ok=true;
@@ -65,11 +78,22 @@ const LEG81_K={
     ordDone:'Заказ армии — первым: свободные места на заказ, склад пустым.',legY:'Новая модель к сроку: разработка в КБ — сейчас, и в серию до даты.',airEv:'Авиасостязание: заявите лучший аэроплан и лётчика в «Небе».',all:'Нужно всё сразу: смотрите, что из условий ещё не взято.'};
   if(g&&T[g.k])return 'Помощник: '+T[g.k];return f0.apply(this,arguments);};}
 
-{const f0=legGoalT;legGoalT=function(g){if((g.k==='beatY'||g.k==='beatEvery')&&g.sc)return `${g.t} (в масштабе игры — больше ${Math.round(g.sc*100)} % его выпуска)`;if(g.k==='all'){const q=g.of.find(x=>x.sc);return q?`${g.t} (выпуск в масштабе игры — ${fmtN(legV(q))})`:g.t;}if(g.k==='legY'||g.k==='spd'||g.k==='showAw'||g.k==='airEv'||g.k==='ordDone'||g.k==='priceMax')return g.t;return f0.apply(this,arguments);};}
+{const f0=legGoalT;legGoalT=function(g){if((g.k==='beatY'||g.k==='beatEvery')&&g.sc)return `${g.t} (в масштабе игры — больше ${Math.round(g.sc*100)} % его выпуска)`;if(g.k==='all'){const q=g.of.find(x=>x.sc);return q?`${g.t} (выпуск в масштабе игры — ${fmtN(legV(q))})`:g.t;}if(g.k==='raceFin'||g.k==='legY'||g.k==='spd'||g.k==='showAw'||g.k==='airEv'||g.k==='ordDone'||g.k==='priceMax')return g.t;return f0.apply(this,arguments);};}
+// авиасостязание из цели сценария: заявку в последний месяц окна подаёт помощник (как гонки цели у автомобильных сценариев) —
+// без этого помощник пропускал все состязания 1909–1911 годов, и цели Блерио не брались ни в одном зерне
+function leg81AirAuto(s){if(!s||!s.leg||s.leg.done||!s.air||!s.air.lv||!(s.helper&&s.helper.on))return;const L=legById(s.leg.id);if(!L)return;const K=[];
+  L.goals.forEach(g=>{if(g.k==='airEv')K.push(...g.keys);(g.of||[]).forEach(x=>{if(x.k==='airEv')K.push(...x.keys);});});
+  for(const k of K){const ev=airEvByKey(s,k);if(!ev)continue;const W=airEvWin(ev),T=mi(s),R0=(s.air.ev||{})[k];
+    // перелёт можно повторить в другой день окна, пока приз не взят (Латам падал в пролив дважды, Блерио перелетел с третьей попытки команды)
+    if(R0&&!R0.miss&&R0.place!==1&&ev.kind==='cross'&&T<W[1]&&R0.t81!==T){delete s.air.ev[k];}
+    if(airEvStatus(s,ev)!=='open'||(ev.kind!=='cross'&&T<W[1]))continue;const M=airEvMds(s,ev);if(!M.length)continue;
+    const t=tNow(s),md=M.slice().sort((a,b)=>{const A=airStats(a,t),B=airStats(b,t);return ev.kind==='cross'||ev.kind==='dist'?(B.range||0)-(A.range||0):(B.spd||B.v||0)-(A.spd||A.v||0);})[0];
+    try{const res=airEvSim(s,ev,md,airBestPilot(s));airEvApply(s,ev,res);if(s.air.ev&&s.air.ev[k])s.air.ev[k].t81=T;addLog(`Помощник заявил «${md.name}» на «${ev.name}» — цель сценария.`,'');}catch(e){errQuiet(e);}}}
+if(typeof airEvMonth==='function'){const f0=airEvMonth;airEvMonth=function(s){try{leg81AirAuto(s);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 /* ---------- учёт: мотомарки рынка, заказы по истории, места соперника в гонках ---------- */
 {const f0=leg80Month;leg80Month=function(s){try{if(s&&s.leg&&!s.leg.done){const A=s.leg.acc,pi=legNow(s)-1,py=Math.floor(pi/12);A.mrv=A.mrv||{};
     for(const c of ((s.mcomps&&s.mcomps[s.country])||[]))if(c&&c.name)A.mrv[c.name+'|'+py]=(A.mrv[c.name+'|'+py]||0)+(c.last||0);
-    leg81Orders(s);}}catch(e){errQuiet(e);}
+    leg81Orders(s);leg81DevMonth(s);}}catch(e){errQuiet(e);}
   f0.apply(this,arguments);try{riv81Month(s);}catch(e){errNote(e,'противостояние');}};}
 function leg81Ord(s,id){const A=s.leg.acc;A.ord=A.ord||{};return A.ord[id]=A.ord[id]||{n:0,left:0,done:0,fail:0};}
 function leg81OrderPush(s,q){const md=s.models.find(m=>m.status==='prod'&&(q.kind==='moto'?isMoto(m):q.kind==='truck'?isTruck(m):!milOnly(m)))||s.models.find(m=>m.status==='prod');if(!md)return false;
@@ -81,14 +105,14 @@ function leg81Orders(s){const Q=LEG81_ORDERS[s.leg.id];if(!Q)return;const A=s.le
   Q.forEach((q,i)=>{if(A.oAt[i])return;if(mi(s)>=(q.at[0]-1895)*12+q.at[1]){A.oAt[i]=1;leg81OrderPush(s,q);}});}
 // заказ из сценария: «выполнен» и «сорван» — по записи журнала хода (13-turn.js)
 {const f0=addLog;addLog=function(t,cls){try{const s=G,A=s&&s.leg&&s.leg.acc;if(A&&A.ord){const T=String(t);for(const id in A.ord){const O=A.ord[id];if(!O.who)continue;
-    if(T.startsWith('Заказ выполнен: '+O.who)){O.left=0;O.done=1;}else if(T.startsWith('Сорван заказ. '+O.who)){O.fail=1;}}}}catch(_){}
+    if(T.startsWith('Заказ выполнен: '+O.who)){O.left=0;O.done=1;}else if(T.startsWith('Сорван заказ. '+O.who)){O.fail=1;}}}}catch(_){errQuiet(_);}
   return f0.apply(this,arguments);};}
 // место лучшей машины соперника в гонке — для актов «выше соперника»
 {const f0=raceResults;raceResults=function(rc,res,mode,info){try{const s=G,R=s&&s.riv;if(R&&!R.done&&rc&&res){const rv=riv81Side(s).rv.toLowerCase();
     const p=res.filter(r=>!r.you&&!r.dnf&&String(r.name||'').toLowerCase().startsWith(rv)).map(r=>r.pos);R.rp=R.rp||{};R.rp[rc.key]=p.length?Math.min(...p):0;}}catch(e){errQuiet(e);}
   return f0.apply(this,arguments);};}
 // соперник отвечает: в гонке акта после ответа — сильнее (как «накал», 41-race.js)
-{const f0=teamBoost;teamBoost=function(t,rc){const v=f0.apply(this,arguments);try{const s=G,R=s&&s.riv;if(R&&R.boost&&rc&&R.boost[rc.key]&&t&&String(t.n||'').toLowerCase().startsWith(riv81Side(s).rv.toLowerCase()))return v*R.boost[rc.key];}catch(_){}return v;};}
+{const f0=teamBoost;teamBoost=function(t,rc){const v=f0.apply(this,arguments);try{const s=G,R=s&&s.riv;if(R&&R.boost&&rc&&R.boost[rc.key]&&t&&String(t.n||'').toLowerCase().startsWith(riv81Side(s).rv.toLowerCase()))return v*R.boost[rc.key];}catch(_){errQuiet(_);}return v;};}
 
 /* ---------- противостояние (8.52) ---------- */
 function riv81Pair(s){return s&&s.riv?RIV81[s.riv.pair]:null;}
