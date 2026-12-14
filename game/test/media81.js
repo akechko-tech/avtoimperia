@@ -40,5 +40,12 @@ require('./harness.js')(`{
      VOICE81.live=0;CK(voiceSay('Без записи','aidar',null)>0&&ttsN===1,'записей в партии не было — читает телефон, как раньше');
      voiceDur=()=>3;VOICE81.pool=[];for(let i=0;i<6;i++)voicePreload('Фраза '+i,'aidar');CK(VOICE81.pool.length===4,'заранее грузятся до четырёх фраз');}
    finally{Audio=A0;setTimeout=T0;ttsSay=tt0;voiceDur=vd0;reelVoiceOn=rv0;document.getElementById=gi0;VOICE.el=null;VOICE81.live=0;}}
+  // 8.11: заставка — небо без боя, каждая четвёртая сцена
+  {CK(SKY81.length>=5&&SKY81.every(sc=>FW_SC[sc.place]&&sc.roles.length>=2&&sc.roles.every(r=>!/fight|bomb|recon/.test(r[0]))),'небо в заставке: '+SKY81.length+' сцен на настоящих местах, без истребителей и бомбардировщиков');
+   CK(SKY81.every(sc=>sky81Fleet(sc).every(x=>x.md&&x.md.name&&x.v>30)),'у каждой сцены — аэропланы года со своей скоростью');
+   CK(sky81Pick(0).place==='reims'&&/Реймс/.test(sky81Pick(0).n)&&sky81Course(1150,560,10).length===10,'Реймс 1909 и круг между пилонами');
+   DEMO.on=false;DEMO.n=2;const f0=sky81Start;let asked=0;sky81Start=()=>{asked++;return false;};const w0=demoWanted;demoWanted=()=>true;
+   try{demoStart();}catch(e){}finally{sky81Start=f0;demoWanted=w0;try{demoStop();}catch(e){}}
+   CK(asked===1&&DEMO.n>=3,'четвёртая сцена круга — небо; не вышло (нет 3D) — идёт гонка');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);
