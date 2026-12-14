@@ -113,6 +113,16 @@ with sync_playwright() as p:
     CK([x.split('.')[0] for x in r['T']] == ['1', '2', '3', '4'] and 'Банк' in r['T'][0] and 'Партнёр' in r['T'][1] and 'облигации' in r['T'][2] and 'Акции' in r['T'][3], 'порядок: %s' % ' · '.join(r['T']))
     CK((r['ipo'] or 'трёх прибыльных лет подряд (у вас' in r['txt']) and (r['bond'] or 'двух прибыльных лет подряд (у вас' in r['txt']), 'зрелость: прибыльных лет подряд — %d; облигации %s, акции %s, закрытые — с причиной' % (r['n'], 'открыты' if r['bond'] else 'закрыты', 'открыты' if r['ipo'] else 'закрыты'))
     pg.screenshot(path=out + 'fin_volvo1931.png', full_page=True)
+    # ---------- 81.45: настройки по телефону — старому игроку не меняем, «★ рекомендуется», «Вернуть рекомендованные» ----------
+    r = pg.evaluate("""()=>{const before=JSON.stringify({gfx:AU.on.gfx,gq:AU.on.gq});try{hideMainMenu();}catch(e){}openSettings();const box=document.querySelector('#sheetBody .rec81-box'),st=document.querySelectorAll('#sheetBody .rec81').length;
+      const after=JSON.stringify({gfx:AU.on.gfx,gq:AU.on.gq});ACT.rec81();const R=rec81Set();const ok=AU.on.gq===R.gq&&AU.on.gfx===R.gfx;try{closeSheet();}catch(e){}return {before,after,box:box?box.innerText:'',st,ok,cls:REC81.info&&REC81.info.cls};}""")
+    CK(r['before'] == r['after'] and 'Ваш телефон' in r['box'] and r['st'] >= 2 and r['ok'], '81.45: старому игроку настройки не меняются; в «Настройках» — «Ваш телефон: %s…», ★ у рекомендованного, «Вернуть рекомендованные» ставит их' % r['cls'])
+    ctx2 = b.new_context(viewport={'width': 390, 'height': 844}); pg2 = ctx2.new_page(); pg2.goto(GAME_URL); pg2.wait_for_timeout(5500)
+    r2 = pg2.evaluate("()=>({first:REC81.first,info:REC81.info,gq:AU.on.gq,set:rec81Set()})")
+    CK(r2['first'] and r2['info'] and r2['set'] and r2['gq'] == r2['set']['gq'], '81.45: первый запуск — замер (%s, %s кадров/с на пробной сцене), настройки по классу: %s' % (r2['info'] and r2['info']['cls'], r2['info'] and r2['info']['fps'], r2['gq']))
+    pg2.reload(); pg2.wait_for_timeout(1500)
+    CK(pg2.evaluate("()=>!REC81.first&&!!REC81.info&&AU.on.gq") == r2['gq'], 'после перезапуска замер не повторяется, настройки сохранились')
+    ctx2.close()
     CK(pg.evaluate("()=>ERRLOG.list.length") == 0 and not errs, 'журнал ошибок пуст, ошибок страницы нет %s' % (errs[:2] if errs else pg.evaluate("()=>ERRLOG.list.slice(0,2).map(e=>e.msg||JSON.stringify(e).slice(0,160))")))
     ctx.close(); b.close()
 print('OK: %d из %d' % (ok, ok + bad) if not bad else 'FAILED %d (прошло %d)' % (bad, ok))

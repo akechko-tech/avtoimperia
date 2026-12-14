@@ -77,3 +77,6 @@ function more81(root){if(!root||typeof root.querySelectorAll!=='function')return
 {const a0=ACT.pmk;ACT.pmk=d=>{try{if(G){G.cgoal81=G.cgoal81||{};G.cgoal81[d.c]='own';if(G.hold80)delete G.hold80[d.c];}}catch(e){errQuiet(e);}return a0(d);};}
 // 81.14: «Погасить часть» — заданная сумма из кассы
 ACT.repay81=d=>{const s=G,n=Math.min(s.loan||0,Math.floor(Math.max(0,s.cash)),Math.max(0,+d.n||0));if(n>0){s.loan=Math.round((s.loan-n)*100)/100;if(s.loan<1)s.loan=0;s.cash-=n;addLog(s.loan?`Погашено ${money(n)} кредита, осталось ${money(s.loan)}.`:`Кредит погашен полностью.`);}rerender();};
+// 81.45: «Вернуть рекомендованные» и «экономно» по рывкам в гонке
+ACT.rec81=()=>{if(typeof rec81Apply==='function'&&rec81Apply()){openSettings();toast('Настройки — как рекомендовано для вашего телефона');}else toast('Замер телефона ещё не готов — загляните через минуту');};
+ACT.fps81=b=>{AU.on.gq='eco';try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));auApply();}catch(e){errQuiet(e);}document.querySelectorAll('.fps81').forEach(e=>e.remove());toast('Графика: экономно — с этой гонки');};
