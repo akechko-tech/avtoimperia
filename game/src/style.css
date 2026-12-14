@@ -1219,3 +1219,8 @@ h2.f81-h,h3.f81-h,.label.f81-h{display:flex;align-items:center;gap:8px}
 .cr81 .cr80-in{color:var(--warn);opacity:1}
 .cr81-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;padding:6px 10px;border:1px solid var(--line-soft);border-radius:6px;color:var(--muted)}
 .cr81-top .chip{padding:3px 8px;font-size:12px}
+.kit-row.kit81{display:block}
+.kit81 .kit-act{display:flex;justify-content:flex-end;margin-top:6px}
+.kit81 .kit-act .btn{max-width:100%;white-space:normal;text-align:right}
+details.more81{margin-top:2px}details.more81>summary{cursor:pointer;list-style:none}details.more81>summary::-webkit-details-marker{display:none}
+details.more81[open]>summary{display:none}

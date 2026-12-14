@@ -1240,6 +1240,11 @@ h2.f81-h,h3.f81-h,.label.f81-h{display:flex;align-items:center;gap:8px}
 .cr81 .cr80-in{color:var(--warn);opacity:1}
 .cr81-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;padding:6px 10px;border:1px solid var(--line-soft);border-radius:6px;color:var(--muted)}
 .cr81-top .chip{padding:3px 8px;font-size:12px}
+.kit-row.kit81{display:block}
+.kit81 .kit-act{display:flex;justify-content:flex-end;margin-top:6px}
+.kit81 .kit-act .btn{max-width:100%;white-space:normal;text-align:right}
+details.more81{margin-top:2px}details.more81>summary{cursor:pointer;list-style:none}details.more81>summary::-webkit-details-marker{display:none}
+details.more81[open]>summary{display:none}
 </style>
 
 <div class="wrap" hidden>
@@ -50702,6 +50707,22 @@ ACT.fold81=d=>{fold81Set(d.k,!isOpen(d.k,F81_DEF[d.k]!==undefined?F81_DEF[d.k]:t
 ACT.fold81all=d=>{const v=d.v==='1';document.querySelectorAll('#view .f81-h').forEach(h=>setOpen(h.dataset.k,v));
   document.querySelectorAll('#view [data-act=fold].card-h').forEach(h=>{const sec=h.closest('section');if(sec&&sec.classList.contains('nofold'))return;setOpen(h.dataset.k,v);});
   try{save();}catch(e){errQuiet(e);}rerender();};
+// крупная сумма в кредит — второе нажатие, и в нём все подробности долга (81.4, п. 2)
+crConfirm=function(s,d,act){const n=+(d&&d.cr)||0;if(!n||!PAY_CREDIT)return true;if(n<=maxLoan(s)*0.25)return true;return confirmOnce('cr80:'+act+':'+n,`${crNoteText(s,n)} Нажмите ещё раз — «Да, в кредит».`);};
+// ---- 81.16: строка оборудования КБ и команды — описание во всю ширину, кнопка под ним справа, история — в «подробнее ▸» ----
+kitHTML=function(s,g){if(!s||s.mode==='racer')return '';const L=KIT[g],own=kitOwned(s,g),now=L.filter(k=>!kitHas(s,k.id)&&k.y<=s.y),next=L.find(k=>!kitHas(s,k.id)&&k.y>s.y);
+  if(!own.length&&!now.length&&!next)return '';const key='kit'+g;
+  const head=`${g==='kb'?'Оснащение бюро':'Оснащение команды'} · ${own.length} из ${L.length}`,sub=[now.length?`можно купить ${now.length}${now.length?' — от '+money(Math.min(...now.map(k=>kitCost(s,k)))):''}`:'',own.length?`содержание ${money(kitUpkeep(s,g))} в месяц`:'',!now.length&&next?`дальше — ${next.name.toLowerCase()} (${next.y})`:''].filter(Boolean).join(' · ');
+  const body=(own.length?`<div class="kit-own">${own.map(k=>`<div>✓ <b>${esc(k.name)}</b> — ${esc(k.txt.charAt(0).toLowerCase()+k.txt.slice(1))}</div>`).join('')}</div>`:'')+
+    now.map(k=>{const c=kitCost(s,k),n=kitNeed(s,k);return `<div class="kit-row kit81"><h3>${esc(k.name)}</h3><p class="small">${esc(k.txt)}. <span class="muted">Содержание ${money(kitUp(s,k))} в месяц.</span></p>${k.note?`<details class="more81"><summary class="small muted">подробнее ▸</summary><p class="small muted">${esc(k.note)}</p></details>`:''}${n?`<p class="small warn">${esc(n)}.</p>`:''}<div class="kit-act"><button class="btn sm" data-act="kitBuy" data-k="${k.id}" ${n||noPay(s,c)?'disabled':''} ${crAttr(s,c)}>Купить · ${money(c)}</button></div></div>`;}).join('')+
+    (next?`<p class="small muted" style="margin-top:6px">Дальше по эпохе: ${esc(next.name)} — с ${next.y} года.</p>`:'');
+  return `<div style="margin-top:12px">${fold(key,head,body,false,sub)}</div>`;};
+// ---- 81.4, п. 3: длинные пояснения под кнопками — в свёрнутую строку «подробнее ▸» ----
+const MORE81=/^(Уровень \d+ — «|Для сравнения: |Загрузка в прошлом месяце\.)/;
+function more81(root){if(!root||typeof root.querySelectorAll!=='function')return;try{root.querySelectorAll('p.small.muted').forEach(p=>{if(p.closest('details')||!MORE81.test((p.textContent||'').trim()))return;
+  const pr=p.previousElementSibling;if(pr&&pr.tagName==='DETAILS'&&pr.classList.contains('more81')){pr.appendChild(p);return;}
+  const d=document.createElement('details');d.className='more81';d.innerHTML='<summary class="small muted">подробнее ▸</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);});}catch(e){errQuiet(e);}}
+{const r0=render;render=function(){const x=r0.apply(this,arguments);try{more81(document.getElementById('view'));}catch(e){errQuiet(e);}return x;};}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —

@@ -53,6 +53,23 @@ with sync_playwright() as p:
     r = pg.evaluate("""()=>{const s=G;s.cash=100;s.loan=maxLoan(s);tab='plant';render();const v=document.getElementById('view');const B=[...v.querySelectorAll('button[data-no]')];
       return {n:B.length,notes:v.querySelectorAll('.cr80-note').length,dis:B.every(b=>b.disabled),txt:B.slice(0,2).map(b=>b.textContent.replace(/\\s+/g,' ').trim()),fin:!!v.querySelector('.cr81-top [data-act=jump][data-k=fin]')};}""")
     CK(r['n'] >= 1 and r['notes'] == 0 and r['dis'] and all('не хватает' in t for t in r['txt']) and r['fin'], 'кредит исчерпан: кнопки серые, «не хватает …» в самой кнопке, «Финансы» — ссылкой в строке долга: «%s»' % (r['txt'][0][-60:] if r['txt'] else ''))
+    # ---------- 81.16: строки с кнопкой траты — без наложений на 360, 390 и 412 px; оборудование КБ — описание во всю ширину ----------
+    CK(load(pg, 'honda-1971-04'), 'сохранение honda-1971-04 — проверка вёрстки')
+    for w in (360, 390, 412):
+        pg.set_viewport_size({'width': w, 'height': 844})
+        r = pg.evaluate("""()=>{const s=G;s.cash=Math.round(rdUpCost(s)*0.4);s.loan=0;setOpen('rdcard',true);setOpen('kitkb',true);setOpen('cap',true);const res={over:[],kit:[],nbtn:0};
+          for(const t of ['plant','models','market','race']){tab=t;render();const v=document.getElementById('view');
+            const B=[...v.querySelectorAll('button[data-cr],button[data-no],.kit81 .btn')].filter(b=>b.offsetParent!==null);res.nbtn+=B.length;
+            for(const b of B){const rb=b.getBoundingClientRect(),card=b.closest('.card')||v;if(rb.right>innerWidth+1)res.over.push(t+': кнопка за краем «'+b.textContent.trim().slice(0,30)+'»');
+              for(const e of card.querySelectorAll('h2,h3,p,.label')){if(e.contains(b)||b.contains(e)||e.offsetParent===null)continue;const re=e.getBoundingClientRect();
+                const ix=Math.min(rb.right,re.right)-Math.max(rb.left,re.left),iy=Math.min(rb.bottom,re.bottom)-Math.max(rb.top,re.top);if(ix>2&&iy>2)res.over.push(t+': «'+b.textContent.trim().slice(0,24)+'» на «'+e.textContent.trim().slice(0,24)+'»');}}
+            if(t==='models')for(const k of v.querySelectorAll('.kit81')){const p=k.querySelector('p.small');if(p&&p.getBoundingClientRect().width<k.getBoundingClientRect().width*0.9)res.kit.push(k.querySelector('h3').textContent);}}
+          return res;}""")
+        CK(r['nbtn'] > 0 and not r['over'] and not r['kit'], '%d px: кнопок траты %d, наложений нет%s; описание оборудования во всю ширину%s' % (w, r['nbtn'], (' — ' + '; '.join(r['over'][:3])) if r['over'] else '', (' — узко: ' + ', '.join(r['kit'][:3])) if r['kit'] else ''))
+        if w == 390:
+            pg.evaluate("()=>{tab='models';render();const e=document.querySelector('#view .kit81');if(e)e.scrollIntoView({block:'center'});}")
+            pg.screenshot(path=out + 'kb_kit_390.png')
+    pg.set_viewport_size({'width': 390, 'height': 844})
     CK(pg.evaluate("()=>ERRLOG.list.length") == 0 and not errs, 'журнал ошибок пуст, ошибок страницы нет %s' % (errs[:2] if errs else pg.evaluate("()=>ERRLOG.list.slice(0,2).map(e=>e.msg||JSON.stringify(e).slice(0,160))")))
     ctx.close(); b.close()
 print('OK: %d из %d' % (ok, ok + bad) if not bad else 'FAILED %d (прошло %d)' % (bad, ok))
