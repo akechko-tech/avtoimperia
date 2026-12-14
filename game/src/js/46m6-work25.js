@@ -38,6 +38,8 @@ function w25Cfg(S){const b=S.b,y=S.y,era=y<1936?0:y<1947?1:2,e2=era===2,
   if(e2){C.hwc+=0.1;C.t+=0.04;C.roof-=0.02;C.belt+=0.02;}
   if(y<1927&&(cl==='heavy'||cl==='med'))C.solid=b==='b12'||b==='b13';
   C.hood=era===0?0.98:era===1?1.02:1.06;       // длина капота (от кабины до носа)
+  const V=b81Var(S);if(V){// своя машина легенды: пропорции, кабина, капот, крыша
+    C.wb*=V.span(0,0.93,1.1);C.r*=V.span(1,0.95,1.06);C.tw*=V.span(2,0.88,1.15);C.t*=V.span(3,0.96,1.05);C.hood*=V.span(4,0.9,1.15);C.hwc*=V.span(5,0.94,1.07);C.roof*=V.span(6,0.95,1.06);C.belt*=V.span(7,0.95,1.06);if(C.Lc)C.Lc*=V.span(8,0.9,1.12);}
   return C;}
 
 /* ---------- мелочи ---------- */

@@ -304,8 +304,8 @@ function sp10Gear(M,cx,cy,cz,R,w,col){const n=Math.round(R*60),seg=n*2;mLathe(M,
   for(let k=0;k<n;k++){const a=(k+0.5)/n*Math.PI*2;mTube(M,[[cx,cy+Math.sin(a)*R,cz+Math.cos(a)*R],[cx,cy+Math.sin(a)*(R+0.03),cz+Math.cos(a)*(R+0.03)]],0.014,3,col,'metal');}}
 
 /* ---------- колёсный трактор (b24): до 1914 года — клёпаная рама, огромные ведущие колёса, мотор с башней-радиатором; позже — малый безрамный ---------- */
-SP10.tractor=X=>{const {M,S,K,hi,y,col,B,tube}=X,n=hi?3:1,iron='#4a4d52',trC=(()=>{try{const kit=crewKit51(S,false);return kit.bib||shade(kit.coat||'#4a4038',-0.3);}catch(_){return '#3a3a42';}})(),dk=shade(col,-0.35);
-  if(y<1915){const rR=0.86,wR=0.42,rF=0.5,wF=0.16,zR=-1.15,zF=1.35,tR=1.75,tF=1.25,yf=0.86;
+SP10.tractor=X=>{const {M,S,K,hi,y,col,B,tube}=X,n=hi?3:1,iron='#4a4d52',trC=(()=>{try{const kit=crewKit51(S,false);return kit.bib||shade(kit.coat||'#4a4038',-0.3);}catch(_){return '#3a3a42';}})(),dk=shade(col,-0.35),V=b81Var(S),vs=(i,a,b2)=>V?V.span(i,a,b2):1;
+  if(y<1915){const rR=0.86*vs(0,0.92,1.1),wR=0.42*vs(1,0.85,1.2),rF=0.5*vs(2,0.92,1.1),wF=0.16*vs(3,0.85,1.3),zR=-1.15,zF=1.35*vs(4,0.95,1.08),tR=1.75*vs(5,0.94,1.06),tF=1.25*vs(6,0.94,1.08),yf=0.86;
     [-1,1].forEach(sd=>{sp10Steel(X,sd*tR/2,rR,zR,wR,false,{lugs:1,col,spokes:hi?12:5,gear:1});sp10Steel(X,sd*tF/2,rF,zF,wF,true,{rib:1,col,spokes:hi?8:4});
       // рама-швеллер: клёпаная, с полками; кронштейны, листовая рессора передней оси
       const rl=mRBox(M,sd*0.42-0.05,yf-0.16,zR-0.5,sd*0.42+0.05,yf,zF+0.35,0.012,iron,'paint');if(hi){const dots=[];for(let k=0;k<22;k++)dots.push([sd*0.42+sd*0.052,yf-0.08,zR-0.45+(zF+0.3-zR+0.45)*k/21]);sp10Dots(rl,dots,0.012,'#7a7e84');}
@@ -320,12 +320,12 @@ SP10.tractor=X=>{const {M,S,K,hi,y,col,B,tube}=X,n=hi?3:1,iron='#4a4d52',trC=(()
         const dots=[];for(let k=0;k<14;k++)dots.push([sd*0.47,yf+0.08,-0.28+k*0.095],[sd*0.47,yf+0.7,-0.2+k*0.08]);sp10Dots(eng,dots,0.012,'#6a6e74');});
       [0.25,0.55,0.85].forEach(z=>{mLathe(M,[0,yf+0.8,z],'y',[[0.1,0],[0.11,0.03],[0.09,0.06],[0.0,0.065]],10,iron,'metal');mLathe(M,[0.0,yf+0.86,z],'y',[[0.012,0],[0.012,0.05]],6,'#d6d9dd','chrome');});}
     // радиатор-башня: высокий клёпаный кожух с латунной горловиной и жалюзи спереди; выхлопная труба с колпаком
-    const Rr=[P(1.62,0.34,yf,yf+1.28,0.08),P(1.55,0.37,yf,yf+1.33,0.1),P(1.02,0.38,yf,yf+1.33,0.1),P(0.98,0.36,yf,yf+1.28,0.08)];
+    const rh=vs(7,0.8,1.2),Rr=[P(1.62,0.34,yf,yf+1.28*rh,0.08),P(1.55,0.37,yf,yf+1.33*rh,0.1),P(1.02,0.38,yf,yf+1.33*rh,0.1),P(0.98,0.36,yf,yf+1.28*rh,0.08)];
     const tw=mLoft2(M,Rr,shade(col,-0.12),'paint',{wrap:true});mCap(M,Rr[0],shade(col,-0.12),'paint',1);mCap(M,Rr[3],shade(col,-0.12),'paint',-1);
     if(hi){for(let k=0;k<12;k++)B(-0.28,yf+0.1+k*0.095,1.625,0.28,yf+0.14+k*0.095,1.65,shade(col,-0.45),'paint');
       const dots=[];[-1,1].forEach(sd=>{for(let k=0;k<18;k++)dots.push([sd*0.377,yf+0.08+k*0.07,1.4],[sd*0.377,yf+0.08+k*0.07,1.1]);});sp10Dots(tw,dots,0.012,'#6a6e74');
-      mLathe(M,[0,yf+1.33,1.3],'y',[[0.1,0],[0.11,0.025],[0.09,0.05],[0.0,0.055]],12,K.bright,K.brightMat);}
-    mLathe(M,[0.0,yf+1.33,1.3],'y',[[0.13,0],[0.12,0.6],[0.17,0.66],[0.17,0.7],[0,0.7]],hi?14:6,'#2a2b2e','paint');
+      mLathe(M,[0,yf+1.33*rh,1.3],'y',[[0.1,0],[0.11,0.025],[0.09,0.05],[0.0,0.055]],12,K.bright,K.brightMat);}
+    mLathe(M,[0.0,yf+1.33*rh,1.3],'y',[[0.13,0],[0.12,0.6],[0.17,0.66],[0.17,0.7],[0,0.7]],hi?14:6,'#2a2b2e','paint');
     // маховик с закраиной и спицами слева; приводной шкив справа
     const pyf=yf+0.3,pzf=0.2;M.wheels.push([-0.62,pyf,pzf,0.46]);MTAG.w=M.wheels.length;
     mLathe(M,[-0.62,pyf,pzf],'x',[[0.46,-0.06],[0.46,0.06]],hi?24:10,iron,'metal',{two:true});if(hi)[-1,1].forEach(sd=>mLathe(M,[-0.62+sd*0.06,pyf,pzf],'x',[[0.4,0],[0.46,0],[0.46,sd*0.014]],24,'#2a2b2e','metal',{two:true}));

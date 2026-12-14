@@ -96,19 +96,19 @@ function w10Bench(X,sd,za,zb,fy,xw){const {M,K,hi}=X;if(zb-za<0.2)return;const x
   [za+0.06,zb-0.06].forEach(z=>mTube(M,[[sd*(xw-0.05),fy+0.34,z],[sd*(xw-0.05),fy+0.9,z]],0.012,4,'#4a3320','wood'));}
 
 /* ---------- облик ---------- */
-B81_KINDS.work10=X=>{const {M,S,K,hi,y,col,crew,B,tube}=X,b=S.b,bus=S.style==='bus',truck=S.style==='truck',amb=b==='b18',mail=b==='b19',school=b==='b16',big=b==='b8'||bus,heavy=truck||bus;
-  const wb=bus?3.4:truck?(b==='b8'?3.6:3.2):2.55,t=1.45,rF=heavy?0.46:0.44,rR=heavy?0.5:0.44,tw0=heavy?0.12:0.08,solid=(truck&&y<1926)||bus,yf=rR+0.16;
+B81_KINDS.work10=X=>{const {M,S,K,hi,y,col,crew,B,tube}=X,b=S.b,bus=S.style==='bus',truck=S.style==='truck',V=b81Var(S),vs=(i,a,b)=>V?V.span(i,a,b):1,vo=(i,a,b)=>V?V.span(i,a,b):0,amb=b==='b18',mail=b==='b19',school=b==='b16',big=b==='b8'||bus,heavy=truck||bus;
+  const wb=(bus?3.4:truck?(b==='b8'?3.6:3.2):2.55)*vs(0,0.93,1.1),t=1.45*vs(14,0.95,1.06),rF=(heavy?0.46:0.44)*vs(1,0.94,1.07),rR=(heavy?0.5:0.44)*vs(1,0.94,1.07),tw0=heavy?0.12:0.08,solid=(truck&&y<1926)||bus,yf=rR+0.16;
   if(truck)X.setWt(S.wheel==='disc'&&y>=1912?'disc':'wood');else if(y<1912)X.setWt('wood');
   X.chassis(wb,t,rF,rR,tw0,{dual:big,solid,yf,fw:0.42,zEng0:wb/2-0.9,zEng1:wb/2});
   const chain=truck&&(b==='b7'?y<1919:y<1923);if(chain&&hi)w10Chain(X,wb,t,rR,yf,tw0);
   // перёд: радиатор (латунный до 1914), капот, фары-барабаны на кронштейнах
-  const zr=wb/2+0.3,zd=wb/2-0.5,yt=yf+0.62,hy=yt-0.05;
-  X.radiator(zr,0.34,yf,yt,y<1906?'honey':'vert',{apron:true});X.hood(zr-0.04,zd,0.36,0.4,yf,yt,yt+0.02,{louv:hi?6:0,r:0.1});
-  const lk=y<1920?'drum':'bowl';[-1,1].forEach(sd=>{X.headlamp(sd*0.42,hy,zr-0.15,0.1,lk);if(hi)tube([[sd*0.42,hy-0.1,zr-0.16],[sd*0.36,yf+0.05,zr-0.12]],0.012,K.dark,'paint',4);});
-  if(hi&&y>=1916){X.bumper(zr+0.26,0.72,yf-0.02);}
-  w10Wings(X,wb,t,rF,rR,{w:0.3,crown:0.035,boardY:yf-0.04,frameY:yf,rear:!heavy,board:!heavy});
+  const zr=wb/2+0.3+vo(4,-0.05,0.12),zd=wb/2-0.5,yt=yf+0.62+vo(21,-0.05,0.08),hy=yt-0.05;
+  X.radiator(zr,0.34*vs(2,0.86,1.16),yf,yt,y<1906||(V&&y<1914&&V.r(3)>0.65)?'honey':'vert',{apron:true});X.hood(zr-0.04,zd,0.36*vs(2,0.86,1.16),0.4,yf,yt,yt+0.02,{louv:hi?(V?V.pick(5,[3,5,7,9]):6):0,r:V?V.span(20,0.06,0.16):0.1});
+  const lk=y<1920&&!(V&&y>=1912&&V.r(7)>0.6)?'drum':'bowl';[-1,1].forEach(sd=>{X.headlamp(sd*0.42*vs(22,0.9,1.12),hy,zr-0.15,0.1*vs(6,0.8,1.25),lk);if(hi)tube([[sd*0.42,hy-0.1,zr-0.16],[sd*0.36,yf+0.05,zr-0.12]],0.012,K.dark,'paint',4);});
+  if(hi&&y>=1916&&(!V||V.r(11)>0.3)){X.bumper(zr+0.26,0.72,yf-0.02);}
+  w10Wings(X,wb,t,rF,rR,{w:0.3*vs(10,0.75,1.45),crown:0.035*vs(23,0.7,1.6),boardY:yf-0.04,frameY:yf,rear:!heavy,board:!heavy});
     // ---------- кабина ----------
-  const zc0=zd,zc1=zd-0.95,yS0=yf+0.05,fl=yS0+0.1,cw=0.62,yB=yt+0.14,yRc=yf+1.5,sx=0.25,openCab=y<1915,seatZ=zc1+0.5,seatY=fl+0.28;
+  const zc0=zd,zc1=zd-0.95,yS0=yf+0.05,fl=yS0+0.1,cw=0.62*vs(8,0.9,1.12),yB=yt+0.14,yRc=yf+1.5*vs(9,0.92,1.1),sx=0.25,openCab=y<1915,seatZ=zc1+0.5,seatY=fl+0.28;
   const closedBus=bus&&!openCab,lin='#cdbf9c';
   const z0=truck?-wb/2-0.95:bus?-wb/2-1.45:-wb/2-0.55;
   let Cc=null;
@@ -155,7 +155,7 @@ B81_KINDS.work10=X=>{const {M,S,K,hi,y,col,crew,B,tube}=X,b=S.b,bus=S.style==='b
   const dark=lum(col)<0.4,fieldC=dark?'#e8dcb4':'#2a2a30',rimC=dark?'#2a1c10':'#d8c070',inkC=dark?'#2a1c10':'#e8dcb4';
   let Bx=null;
   if(truck){
-    const by=Math.max(yf,rR*2+0.04),bw=0.98,z1=zc1-0.05,H=b==='b8'?0.64:0.52,np=b==='b8'?4:3,wood=K.wood,bd='#7a5a38';
+    const by=Math.max(yf,rR*2+0.04),bw=0.98*vs(24,0.92,1.04),z1=zc1-0.05,H=(b==='b8'?0.64:0.52)*vs(25,0.8,1.35),np=(b==='b8'?4:3)+(V&&V.r(26)>0.6?1:0),wood=K.wood,bd='#7a5a38';
     [-1,1].forEach(sd=>B(sd*0.4-0.05,yf-0.05,z0+0.1,sd*0.4+0.05,by,z1-0.1,K.chassis,'paint'));
     if(hi)for(let k=0;k<5;k++){const z=z0+0.25+(z1-z0-0.5)*k/4;B(-0.45,by-0.07,z-0.04,0.45,by,z+0.04,'#3a2a1c','wood');}
     mRBox(M,-bw,by,z0,bw,by+0.08,z1,0.02,'#6a4a2c','wood');
@@ -174,7 +174,7 @@ B81_KINDS.work10=X=>{const {M,S,K,hi,y,col,crew,B,tube}=X,b=S.b,bus=S.style==='b
   }else{
     const zP=z0+0.85,mid=(z0+zc1)/2;
     if(!bus){ // фургон: деревянный кузов с выгнутыми боками, карнизом, филёнками, рейками и вывеской
-      const z1=zc1-0.04,yBs=yf+0.8,yRs=yf+1.46,Wv=0.655,mc=shade(col,dark?0.2:-0.25),lc=shade(col,dark?-0.2:0.15);
+      const z1=zc1-0.04,yBs=yf+0.8*vs(27,0.9,1.12),yRs=yf+1.46*vs(28,0.9,1.15),Wv=0.655*vs(29,0.93,1.06),mc=shade(col,dark?0.2:-0.25),lc=shade(col,dark?-0.2:0.15);
       Bx=w10Box(X,{z0,z1,yS:yS0,yB:yBs,yR:yRs,W:Wv,crown:0.08,tum:0.06,lip:0.034,bul:0.014,col,roofC:shade(col,-0.35),lin,noIn:true,rr:0.11,rc:0.9,rf:0.001,front:null});
       if(hi){
         [-1,1].forEach(sd=>{const at=(z,yy)=>Bx.at(z,yy,sd),ad=(z,yy,l)=>b81add(...at(z,yy),l);const za=z0+0.1,zb=z1-0.06,nz=Math.round((zb-za)/0.1);
@@ -205,8 +205,8 @@ B81_KINDS.work10=X=>{const {M,S,K,hi,y,col,crew,B,tube}=X,b=S.b,bus=S.style==='b
       if(hi){mRBox(M,-0.45,yf-0.06,z0-0.2,0.45,yf-0.03,z0+0.04,0.01,K.dark,'paint');[-1,1].forEach(sd=>mTube(M,[[sd*0.3,yRs+0.12,z1-0.1],[sd*0.3,yRs+0.12,z0+0.1]],0.01,4,K.bright,K.brightMat));}
       X.tailLamp(0.5,yf+0.35,z0-0.03);if(S.num)X.plate([0,yf+0.22,z0-0.012],[0,0,-1],[1,0,0],0.3,0.22);
     }else{ // автобус
-      const yBs=1.5,yRs=2.2,Wb=0.87,Wn=0.66,yK=1.04,z1=closedBus?zc0:zc1-0.02,pn=[],sm=[];
-      const nPn=closedBus?(school?6:5):(school?5:4),zA=closedBus?zc0-0.12:z1-0.1,zEnd=zP+0.12,gap=0.1,Lp=(zA-zEnd-gap*(nPn-1))/nPn;
+      const yBs=1.5*vs(27,0.94,1.07),yRs=2.2*vs(28,0.92,1.1),Wb=0.87*vs(29,0.94,1.06),Wn=0.66,yK=1.04,z1=closedBus?zc0:zc1-0.02,pn=[],sm=[];
+      const nPn=(closedBus?(school?6:5):(school?5:4))+(V?V.pick(30,[-1,0,0,1]):0),zA=closedBus?zc0-0.12:z1-0.1,zEnd=zP+0.12,gap=0.1,Lp=(zA-zEnd-gap*(nPn-1))/nPn;
       if(hi)for(let k=0;k<nPn;k++){const hi2=zA-k*(Lp+gap);pn.push([hi2-Lp,hi2]);if(k<nPn-1)sm.push(hi2-Lp-gap/2);}else pn.push([zEnd,zA]);
       Bx=w10Box(X,{z0,z1,yS:yS0,yK,Wn,yB:yBs,yR:yRs,W:Wb,crown:0.2,tum:0.1,lip:0.04,bul:0.016,tk:0.04,col,roofC:school?shade(col,-0.1):'#d8d2c0',lin,rr:0.1,rc:0.92,front:closedBus?'glass':null,fuw:0.8,
         panes:pn,seams:sm,noRear:true,openz:[z0-0.01,zP],tum2:0});
