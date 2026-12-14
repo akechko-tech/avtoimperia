@@ -1,0 +1,18 @@
+# 0.81 · трассы, развилка 16: только поиск линии старта/финиша OSM у готовых мест (рельеф не строится). Пусто — обычный «Рельеф».
+indy
+monza
+m81c_donington
+m81c_silverstone
+m81c_sebring
+m81c_watkins
+m81c_charade
+m81c_hockenheim
+m81c_interlagos
+m81c_dijon
+m81_imola_1980
+m81c_spa
+m81c_nurb
+m81_monaco_1986
+m81c_suzuka
+m81c_magny
+m81c_ricard

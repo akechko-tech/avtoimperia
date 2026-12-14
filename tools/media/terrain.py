@@ -864,6 +864,11 @@ def run(log=print):
     if os.path.exists(fp):
         ids = [l.strip() for l in open(fp, encoding='utf-8') if l.strip() and not l.startswith('#')]
         if ids: return pits81(ids, log)
+    # 0.81 · трассы, развилка 16 (решение автора 14.12): «terrain_sf81.txt» — только поиск настоящей линии старта/финиша в OSM у готовых мест
+    fs_ = os.path.join(TOOLS, 'terrain_sf81.txt')
+    if os.path.exists(fs_):
+        ids = [l.strip() for l in open(fs_, encoding='utf-8') if l.strip() and not l.startswith('#')]
+        if ids: return sf81(ids, log)
     cfg = json.load(open(os.path.join(TOOLS, 'terrain_races.json'), encoding='utf-8'))
     out_dir = os.environ.get('TERRAIN_OUT') or os.path.join(MEDIA, 'terrain'); only = os.environ.get('TERRAIN_ONLY', '')
     fo = os.path.join(TOOLS, 'terrain_only.txt')
@@ -911,6 +916,44 @@ def pits81(ids, log):
             log('pits81', rid, len(W), 'ways')
         except Exception as e:
             import traceback; log('pits81 fail', rid, repr(e)); log(traceback.format_exc()[-800:])
+        time.sleep(2)
+
+def sf81(ids, log):
+    """Линия старта и финиша OSM рядом с готовым местом: узлы и линии с тегами или именами старта/финиша/хронометража
+    (raceway=*, sport=motor, name/description со Start, Finish, Ziel, Arrivée, Traguardo, Meta, Finish line, Timing).
+    Пишет <id>.sf81.json: элементы в широте/долготе и в координатах карты (x — восток, z — север)."""
+    out_dir = os.environ.get('TERRAIN_OUT') or os.path.join(MEDIA, 'terrain')
+    os.makedirs(out_dir, exist_ok=True)
+    shard = os.environ.get('TERRAIN_SHARD', ''); k_, n_ = (int(shard.split('/')[0]), int(shard.split('/')[1])) if shard else (0, 1)
+    rx = '[Ff]inish|[Zz]iel|[Aa]rriv|[Tt]raguardo|[Ll]inea de meta|[Ss]tart|[Tt]iming|[Cc]ontrol [Ll]ine|[Ss]tart/[Ff]inish|[Ll]igne'
+    for idx, rid in enumerate(sorted(ids)):
+        if idx % n_ != k_: continue
+        try:
+            f = os.path.join(MEDIA, 'terrain', rid + '.json')
+            if not os.path.exists(f): log('sf81: нет места', rid); continue
+            D = json.load(open(f, encoding='utf-8')); lat0, lon0 = D['ll0']; pr = Proj(lat0, lon0)
+            xs = [p[0] / 10 for p in D['pts']]; zs = [p[1] / 10 for p in D['pts']]
+            m = 150
+            la0, lo0 = pr.ll(min(xs) - m, min(zs) - m); la1, lo1 = pr.ll(max(xs) + m, max(zs) + m)
+            bb = '(%.6f,%.6f,%.6f,%.6f)' % (min(la0, la1), min(lo0, lo1), max(la0, la1), max(lo0, lo1))
+            q = ('[out:json][timeout:180];(' + 'nw["raceway"]%s;nw["name"~"%s"]%s;nw["description"~"%s"]%s;nw["note"~"%s"]%s;'
+                 'nw["sport"="motor"]["name"]%s;nw["highway"="raceway"]["name"~"%s"]%s;nw["timing"]%s;'
+                 ');out geom tags;') % (bb, rx, bb, rx, bb, rx, bb, bb, rx, bb, bb)
+            J = overpass(q); W = []
+            for e in J.get('elements', []):
+                t = e.get('tags') or {}
+                if t.get('building') or t.get('amenity') or t.get('shop'): continue
+                g = e.get('geometry') or ([{'lat': e['lat'], 'lon': e['lon']}] if 'lat' in e else [])
+                if not g: continue
+                if e['type'] == 'way' and t.get('highway') == 'raceway' and len(g) > 40 and not any(k in t for k in ('raceway', 'timing')): continue   # весь круг — не линия
+                W.append({'type': e['type'], 'id': e.get('id'), 'tags': {k: v for k, v in t.items() if k in ('name', 'highway', 'raceway', 'sport', 'description', 'note', 'timing', 'service', 'barrier', 'man_made')},
+                          'll': [[round(p['lat'], 6), round(p['lon'], 6)] for p in g],
+                          'xz': [[round(v, 1) for v in pr.xy(p['lat'], p['lon'])] for p in g]})
+            json.dump({'id': rid, 'll0': D['ll0'], 'n': len(W), 'els': W, 'src': '© OpenStreetMap contributors (ODbL), Overpass API', 'at': time.strftime('%Y-%m-%d')},
+                      open(os.path.join(out_dir, rid + '.sf81.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            log('sf81', rid, len(W), 'els')
+        except Exception as e:
+            import traceback; log('sf81 fail', rid, repr(e)); log(traceback.format_exc()[-800:])
         time.sleep(2)
 
 if __name__ == '__main__':
