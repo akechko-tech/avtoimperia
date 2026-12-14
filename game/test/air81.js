@@ -114,6 +114,14 @@ CK(byId(AIR_ENG,'l2').hp===65&&RF('Piper J-3 Cub').md.e==='l2','Piper J-3 Cub �
  FL.me={p:[p.x+30,0,p.z],gnd:1,Vg:0,crash:0};const M2={objs:[],fin:(t,txt,res)=>{M2.last=res;}};heli81Setup({fm:m},M2);let st=0;M2.step0=1;FL.me.gnd=1;M2.flew=1;const s0=M2.step;let ended=false;const fin2=M2.done;M2.done=()=>{ended=true;};M2.step();CK(!ended,'посадка у лётчика не кончает вылет');FL.me=FL0;
  FRS={md:hm.id,pid:airBestPilot(s).id,k:'rescue'};const n0=(A.fr&&A.fr.n)||0;frAuto('rescue');CK(A.front&&A.front[m.id]&&typeof A.front[m.id].txt==='string','«доверить лётчику»: итог вылета записан — '+(A.front&&A.front[m.id]&&A.front[m.id].txt));
  G.y=1943;G.m=0;CK(!frMissions(s).some(x=>x.k==='rescue'),'до апреля 1944 года спасательных вылетов нет (первое спасение в бою — Бирма, апрель 1944)');}
+// ---------- 9. П-2 4.16: конкурсы ведомств и авиасостязания других стран ----------
+{const E=AIR_EV.filter(e=>/^(trial81|kingscup81|challenge81|schlesinger81|dmtrans81)-/.test(e.key)),cs=new Set(E.filter(e=>e.kind==='trial').map(e=>e.c));
+ CK(E.length>=40&&['uk','fr','de','ru','jp','se','it'].every(c=>cs.has(c)),'конкурсы ведомств других стран ('+[...cs].join(', ')+') и гонки: '+E.length+' событий');
+ CK(E.every(e=>e.src&&e.h&&e.h[0]),'у каждого — победитель по истории и источник');
+ newGame('custom','uk','Т','normal');G.y=1950;G.m=4;const s=G;const ev=AIR_EV.find(e=>e.key==='trial81-uk_f3_48_hunter_swift');CK(ev&&airEvFor(s,ev)&&ev.mil.role==='fight','Британия 1950: конкурс F.3/48 (Hunter и Swift) — для британского завода');
+ G.country='jp';G.y=1959;G.m=9;const ej=AIR_EV.find(e=>e.key==='trial81-jp_fx1_1959');CK(ej&&airEvFor(G,ej)&&ej.mil.n===200,'Япония 1959: F-X — 200 машин победителю (решение Совета обороны 6 ноября 1959 года)');
+ G.country='us';CK(!airEvFor(G,ej),'чужой конкурс ведомства американскому заводу не открыт');
+ CK(AIR_EV.filter(e=>/^kingscup81/.test(e.key)).length>=15,'Королевский кубок 1930–1959: '+AIR_EV.filter(e=>/^kingscup81/.test(e.key)).length+' гонок');}
 console.log('\\nТАБЛИЦА: машина | год | скорость игры | источник | % | потолок игры | источник | % | взлёт до 15 м | разбег | × | вес игры');
 OUT.forEach(r=>console.log('  '+r.slice(0,12).join(' | ')));
 console.log(bad?'ОШИБОК: '+bad:'всё в порядке ('+n+')');
