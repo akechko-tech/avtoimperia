@@ -134,15 +134,15 @@ with sync_playwright() as p:
     CK(r and f1 is not None and f1 != r['f0'] and f2 == r['f0'], 'UX-01: Enter сворачивает складку, пробел — раскрывает обратно')
     n0 = pg.evaluate("()=>[...document.querySelectorAll('[data-act]:not(button):not(a):not(input):not(select)')].filter(e=>e.getAttribute('tabindex')!=='0').length")
     CK(n0 == 0, 'UX-01: у всех нажимаемых не-кнопок есть tabindex (без него — %d)' % n0)
-    r = pg.evaluate("""()=>{const b=document.querySelector('#view button');b.focus();openSheet('<h2>Проба</h2><p id="ux1">лист</p><button class="btn">ОК</button>');return {inSheet:sb.contains(document.activeElement)||document.activeElement===sb,id:b.outerHTML.slice(0,60)};}""")
+    r = pg.evaluate("""()=>{const b=[...document.querySelectorAll('#view button')].find(e=>e.offsetParent!==null&&!e.disabled);b.focus();const fb=document.activeElement===b;openSheet('<h2>Проба</h2><p id="ux1">лист</p><button class="btn">ОК</button>');return {inSheet:sb.contains(document.activeElement)||document.activeElement===sb,id:b.outerHTML.slice(0,60),fb};}""")
     pg.evaluate("()=>{G.pending=[];render();xpopShow('<p>подсказка</p>',document.getElementById('ux1'));}")  # render: кнопка-открыватель перерисована, как в CI; pg.wait_for_timeout(100)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     a1 = pg.evaluate("()=>({xp:!!document.getElementById('xpopBg'),sh:!sheet.hidden})")
     # событие месяца может прийти между нажатиями (в CI медленнее) — очищаем очередь и жмём Esc в одном шаге
     d2 = pg.evaluate("()=>{G.pending=[];G.achShow81=[];const t=document.activeElement||document.body;const sh0=!sheet.hidden;const ok=t.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));return {sh0,ok,tag:t.tagName,id:t.id||t.className||'',busy:kbd81Busy(),hid:sheet.hidden,ux:!!document.getElementById('ux1')};}"); pg.wait_for_timeout(150)
     pg.evaluate("()=>render()")  # и после закрытия — перерисовка (в CI бывает): фокус остаётся на той же кнопке
-    a2 = pg.evaluate("()=>({dbg:JSON.stringify({R:!!R,FL:!!(FL&&FL.on),REEL:!!REEL,d:draft&&Object.keys(draft).slice(0,5),lock:draft&&draft.lock,ev:evHold,p:G.pending.length,ov:G.over}),sh:!sheet.hidden&&!!document.getElementById('ux1'),other:!sheet.hidden?sb.textContent.slice(0,60):'',back:document.activeElement&&document.activeElement.tagName==='BUTTON'&&!!document.activeElement.closest('#view')})")
-    CK(r['inSheet'] and not a1['xp'] and a1['sh'] and not a2['sh'] and (a2['back'] or a2['other']), 'UX-01: фокус — в лист; Esc закрывает подсказку, второй Esc — лист, фокус возвращается к кнопке (%s %s %s)' % (a1, d2, a2))
+    a2 = pg.evaluate("()=>({dbg:JSON.stringify({R:!!R,FL:!!(FL&&FL.on),REEL:!!REEL,d:draft&&Object.keys(draft).slice(0,5),lock:draft&&draft.lock,ev:evHold,p:G.pending.length,ov:G.over}),sh:!sheet.hidden&&!!document.getElementById('ux1'),other:!sheet.hidden?sb.textContent.slice(0,60):'',back:document.activeElement&&document.activeElement.tagName==='BUTTON'&&!!document.activeElement.closest('#view'),act:(document.activeElement||{}).outerHTML?document.activeElement.outerHTML.slice(0,60):''})")
+    CK(r['inSheet'] and not a1['xp'] and a1['sh'] and not a2['sh'] and (a2['back'] or a2['other']), 'UX-01: фокус — в лист; Esc закрывает подсказку, второй Esc — лист, фокус возвращается к кнопке (%s %s %s %s)' % (r, a1, d2, a2))
     pg.evaluate("()=>{G.pending=[{title:'проба',kicker:'',deck:'',opts:[]}];openSheet('<p>событие</p>');}")
     pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
     CK(pg.evaluate("()=>{const v=!sheet.hidden;G.pending=[];closeSheet();return v;}"), 'UX-01: лист с неразобранным событием Esc не закрывает (как «Назад» Android)')
