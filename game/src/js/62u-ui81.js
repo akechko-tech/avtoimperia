@@ -82,3 +82,5 @@ ACT.rec81=()=>{if(typeof rec81Apply==='function'&&rec81Apply()){openSettings();t
 ACT.fps81=b=>{AU.on.gq='eco';try{localStorage.setItem('avt-audio',JSON.stringify(AU.on));auApply();}catch(e){errQuiet(e);}document.querySelectorAll('.fps81').forEach(e=>e.remove());toast('Графика: экономно — с этой гонки');};
 // 81.5: все результаты фирмы в гонке
 ACT.rb81=d=>{if(typeof rbSheet81==='function')rbSheet81(G,d.k);};
+// 81.7: «Готовится к выпуску» — ускорить, отложить, отменить
+ACT.hn81=d=>{if(typeof hn81Do==='function'&&hn81Do(G,+d.k,d.v))rerender();};
