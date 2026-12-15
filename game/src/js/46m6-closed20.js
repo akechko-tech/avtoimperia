@@ -76,7 +76,7 @@ B81_KINDS.closed20=X=>{const {M,S,K,hi,y,B,tube}=X,V=b81Var(S),b=S.b||'b5',col=S
   const sx=micro?0.24:0.28+0.02*era,hw=(micro?0.55:0.63+0.012*q*4)*o10vm(V,12,0.95,1.04);     // место водителя, полуширина кузова
   const wst=S.wheel==='wire'?'wire':S.wheel==='disc'||S.wheel==='alloy'?'disc':(y<1927?'wood':'disc');X.setWt(wst);
   const z1=zF+(micro?0.17:era===0?0.14+0.17*q:era===1?0.2:0.26),zWb=micro?zF-0.62:era===0?zF-0.925+0.1*q:z1-wb*(coupe?0.5:0.535),zWt=zWb-(era===0?0.1+0.3*Math.pow(q,1.4):era===1?0.12:0.22+0.012*(y-1935)),z0=zR-(micro?0.5:era===0?0.5+0.1*q:0.58);
-  const belt=(era===0||micro?roofH-0.76:roofH-0.66)+o10vo(V,13,-0.04,0.05),hoodY=(era===0?belt+0.07:era===1?belt-0.03:belt-0.09)+o10vo(V,14,-0.04,0.06);
+  const belt0=(era===0||micro?roofH-0.76:roofH-0.66)+o10vo(V,13,-0.04,0.05),dB=era===0&&!micro?0.07:0,belt=belt0+dB,hoodY=(era===0?belt0+0.07:era===1?belt0-0.03:belt0-0.09)+o10vo(V,14,-0.04,0.06); // dB: подоконная линия выше у 1920-х (окна ~40 % боковины, не 45+)
   // цвета: тканевая крыша 1920-х, двухцветная окраска 1930-х
   const roofC=era===0&&cls!=='aero'&&b!=='b5'?shade(col,-0.55):V&&era===0?o10vp(V,15,[col,shade(col,-0.55),shade(col,-0.55),'#2a2622'],col):col,lowC=two?shade(col,-0.32):col,fendC=era===0&&y<1928?dk:two?lowC:col,trimC=era===0?'#a9adb2':chrome;
   // ---------- рамы профилей ----------
@@ -91,7 +91,7 @@ B81_KINDS.closed20=X=>{const {M,S,K,hi,y,B,tube}=X,V=b81Var(S),b=S.b||'b5',col=S
   const ytf=b81Mono(ytP),ymf=b81Mono([[z0,0.7],[zR,0.78],[zWb-0.1,belt-0.14],[zWb+0.3,belt-0.14],[z1-0.3,hoodY-0.16],[z1,hoodY-0.24]]);
   const arches=hi?[[zR,r,r+0.06+0.01*era]]:[];
   const Zc=[zRb,zWb],doorZ=[];
-  const nB=micro||coupe?[]:(era===2?[zWb-0.95]:limo?[zWb-0.85]:[zWb-0.92]);if(!micro&&!coupe&&!limo&&era<=1&&!aero)nB.push(zRb+0.55);
+  const nB=micro||coupe?[]:(era===2?[zWb-1.02]:limo?[zWb-1.0]:[zWb-1.05]);if(!micro&&!coupe&&!limo&&era<=1&&!aero)nB.push(zRb+0.55);
   const yR=b81Mono([[zRb,roofH-0.05],[zRt,roofH-0.01],[(zRt+zWt)/2,roofH],[zWt,roofH-0.02-(era===2?0.02:0)]]);
   let Sh,Hs;
   if(hi){
@@ -163,10 +163,10 @@ B81_KINDS.closed20=X=>{const {M,S,K,hi,y,B,tube}=X,V=b81Var(S),b=S.b||'b5',col=S
     b81Rib(M,tt=>sdz(zRb+0.04+(zWb-zRb-0.08)*tt,hb-0.03),0,1,hi?14:4,(era===0?0.012:0.02)*o10vm(V,40,0.8,2.2),0.004,era===0?o10vp(V,41,[lowC,shade(col,0.45),K.bright,shade(col,-0.7)],lowC):chrome,era===0&&!(V&&V.pick(41,[0,0,1,0]))?'paint':era===0?K.brightMat:'chrome',{h:0.006});
     if(era>=1)b81Rib(M,tt=>sdz(zRb+0.04+(zWb-zRb-0.08)*tt,yf+0.14),0,1,hi?14:4,0.014,0.004,chrome,'chrome',{h:0.006});
     const seams=nB.concat([dz0]);if(coupe||micro)seams.push(zWb-1.05+(micro?0.3:0));
-    seams.forEach(zz=>b81Rib(M,tt=>sdz(zz,yf+0.06+(hb-yf-0.1)*tt),0,1,hi?8:3,0.006,0.002,'#0a0a0c','matte'));
+    seams.forEach(zz=>b81Rib(M,tt=>sdz(zz,yf+0.06+(hb-yf-0.1)*tt),0,1,hi?8:3,0.009,0.003,'#08080a','matte'));
     // низ двери — завал; ручки и петли
     const hz=[nB.length?nB[0]+0.14:zWb-0.78,nB.length?nB[0]-0.2:zWb-1.0];hz.forEach((zz,i)=>{if(i===1&&(coupe||micro||(!nB.length)))return;const [p,n]=sdz(zz,hb-0.1);
-      mTube(M,[b81add(p,n,0.006),b81add(p,n,0.024),b81add(b81add(p,n,0.024),[0,0,-1],0.09)],0.0075,4,chrome,'chrome');});
+      mTube(M,[b81add(p,n,0.006),b81add(p,n,0.03),b81add(b81add(p,n,0.03),[0,0,-1],0.13)],0.0105,4,chrome,'chrome');});
     if(hi)[yf+0.14,(yf+hb)/2,hb-0.06].forEach(yy=>{const [p]=sdz(dz0,yy);mBox(M,p[0]-0.009,yy-0.04,dz0-0.011,p[0]+0.009,yy+0.04,dz0+0.011,chrome,'chrome');});
     // зеркало на стойке
     const [mp,mn]=sdz(zWb+0.04,belt+0.18);if(hi){b81Tube(M,[b81add(mp,mn,0.0),b81add(mp,[sd*0.1,0.12,0.04],1)],0.008,'#2a2a2c','paint');const c=b81add(mp,[sd*0.1,0.12,0.04],1);mRBox(M,c[0]-0.015,c[1]-0.045,c[2]-0.02,c[0]+0.025,c[1]+0.045,c[2]+0.02,0.01,chrome,'chrome');}
@@ -191,13 +191,13 @@ B81_KINDS.closed20=X=>{const {M,S,K,hi,y,B,tube}=X,V=b81Var(S),b=S.b||'b5',col=S
     mFace(M,[[-w,belt-0.05,zp],[w,belt-0.05,zp],[w,roofH-0.1,zp],[-w,roofH-0.1,zp]],'#a7bcc6','glass',[0,belt,zp+1],true);
     if(hi){mTube(M,[[-w,belt-0.05,zp],[w,belt-0.05,zp]],0.01,4,K.bright,K.brightMat);mTube(M,[[0,belt-0.05,zp],[0,roofH-0.1,zp]],0.008,4,K.bright,K.brightMat);[-1,1].forEach(sd=>mRBox(M,sd*0.3-0.17,fy+0.15,zp-0.34,sd*0.3+0.17,fy+0.27,zp-0.02,0.03,cl,'leather'));}}
   // щиток и руль: 1920-е — доска с катушками/приборами, дальше — металлическая панель с блоком приборов
-  if(era===0){if(hi)b81Dash10(M,{z:zWb-0.01,y0:yf+0.12,y1:belt+0.02,w:hw*0.9,sx,y});X.steer(sx,belt+0.1,seat1+0.5,0.2,0.88);}
+  if(era===0){if(hi)b81Dash10(M,{z:zWb-0.01,y0:yf+0.12,y1:belt+0.02,w:hw*0.9,sx,y});X.steer(sx,belt0+0.1,seat1+0.5,0.2,0.88);}
   else{c20Dash(X,{x:sx,zf:zWb-0.04,ytop:belt+0.04,ybot:yf+0.18,hw:hw*0.92,col,trim:'#4a3a2e',era});
     if(era===1)X.steer(sx,belt+0.08,seat1+0.5,0.19,0.86);else b81Steer(M,sx,belt+0.08,seat1+0.5,0.2,0.84,1938);}
   b81Column(M,{x:sx,y:belt+0.02,z:seat1+0.55,era:1938,fy:fy,zp:zWb-0.4});
   if(taxi&&hi){const mx=sx-0.22,my=belt+0.1,mz=zWb-0.06;mRBox(M,mx-0.055,my-0.05,mz-0.05,mx+0.055,my+0.05,mz,0.012,K.bright,K.brightMat);mLathe(M,[mx,my,mz-0.052],'z',[[0.04,0],[0.04,-0.006],[0.001,-0.007]],10,'#efe8d6','paint');
     tube([[mx+0.04,my+0.05,mz-0.02],[mx+0.04,my+0.2,mz-0.02]],0.005,'#2a2a2a','metal',4);mFace(M,[[mx+0.04,my+0.2,mz-0.02],[mx+0.04,my+0.2,mz-0.1],[mx+0.04,my+0.145,mz-0.1],[mx+0.04,my+0.145,mz-0.02]],'#c2201a','paint',null,true);}
   b81Inside(M,{x:sx,fy,zDash:zWb-0.1,zHead:zWb-0.5,yHead:roofH-0.04,visor:'#cfc8b8',mini:1});
-  X.drvF(sx,hipY,seat1-0.2,seat1+0.28,belt+0.1);b81Legs(X,sx,hipY,seat1-0.2,zWb-0.12,fy+0.06,era===0?'#4a4238':'#3a3a42');if(S.mech&&limo)X.mechF(-sx,hipY,seat1-0.2);
+  X.drvF(sx,hipY,seat1-0.2,seat1+0.28,belt0+0.1);b81Legs(X,sx,hipY,seat1-0.2,zWb-0.12,fy+0.06,era===0?'#4a4238':'#3a3a42');if(S.mech&&limo)X.mechF(-sx,hipY,seat1-0.2);
   M.eye=[sx,hipY+0.72,seat1-0.08];M.eyeDown=0.55;M.exh=[[0.22,0.26,z0-0.1]];
   return {len:[zR-(micro?0.75:0.8),zF+0.5],track:t};};
