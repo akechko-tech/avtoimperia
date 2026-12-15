@@ -1,28 +1,29 @@
-==== terrain m81r_highroads05 Остров Мэн, Highroads Course 1904–1905 (83,9 км) 1905
-  point Quarterbridge, Douglas, Isle of Man -> [54.1556708, -4.5014285] fallback [54.15583, -4.50167]
-  point Santon, Isle of Man -> [54.1249692, -4.5710066] fallback [54.12497, -4.57101]
-  point None -> None fallback [54.098573, -4.629664]
-  point None -> None fallback [54.078612, -4.649612]
-  point None -> None fallback [54.13136, -4.63887]
-  point None -> None fallback [54.169141, -4.638206]
-  point Ballacraine, Isle of Man -> [54.20319, -4.6295092] fallback [54.20319, -4.62951]
-  point Kirk Michael, Isle of Man -> [54.2839367, -4.5904603] fallback [54.284, -4.588]
-  point Ballaugh, Isle of Man -> [54.3063547, -4.5398372] fallback [54.31, -4.544]
-  point The Cronk, Ballaugh, Isle of Man -> [54.3303583, -4.5535958] fallback [54.33036, -4.5536]
-  point Sandygate, Isle of Man -> [54.3462161, -4.5031847] fallback [54.34632, -4.50193]
-  point None -> None fallback [54.32189, -4.383089]
-  point None -> None fallback [54.298, -4.399]
-  point Bungalow, Isle of Man -> [54.2514339, -4.4636556] fallback [54.251, -4.459]
-  point Creg-ny-Baa, Isle of Man -> [54.20715, -4.4673739] fallback [54.20715, -4.46737]
-  point Cronk-ny-Mona, Isle of Man -> [54.1834197, -4.4760312] fallback [54.18319, -4.47173]
-  point None -> None fallback [54.171391, -4.488502]
-  osm nodes 267805 ways 25692
-  route 2575 nodes -> 10417 points, 83.34 km
-dem Copernicus_DSM_COG_10_N53_00_W005_00_DEM (67, 1397) min nan max nan
-dem Copernicus_DSM_COG_10_N54_00_W005_00_DEM (1598, 1397) min nan max nan
-  elev 1.7 .. 425.9 smoothed 3.4 .. 425.6
-  places 59 forest 1160 vine 3 water 290 rivers 1233 coast 39 rails 130 removed {'reservoir': 12, 'aeroway': 118, 'industrial': 159, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 779 → 28 near + 6 far; cut by year {'late': 31, 'unknown': 29, 'former': 1, 'modern': 18, 'strict': 0, 'noname': 503, 'ruins': 37} [('castle', 'Замок Рашен'), ('castle', 'Башня Рефюдж'), ('ruins', 'Аббатство Рашен'), ('lighthouse', ''), ('church', 'Старая церковь Балло'), ('church', 'Церковь св. Марии'), ('church', 'Приходская церковь св. Олейва'), ('church', 'Приходская церковь Малеу'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Марии'), ('church', 'Церковь св. Павла'), ('church', 'Церковь Баллюр'), ('church', 'Церковь св. Моолда'), ('church', 'Церковь св. Марии')]
-  cover {1: 0.073, 2: 0.017, 3: 0.007, 4: 0.0}
-  palette {'meadow': [34, 61, 50], 'dry': [53, 75, 61], 'soil': [89, 99, 85], 'n': 13602}
-  -> m81r_highroads05.json 745 KB, 10417 points, 135 segments, bridges ['Ривер Гласс', 'Ду', 'Мидл Ривер', 'Крогга Ривер', '—', 'Сантон Бурн', '—', 'Силвер Бурн', 'Силвер Бурн', 'Неб', '—', 'Салби', '—', '—', '—', '—', '—', 'Глен Олдин Ривер', '—'] rails 4 coast 1
+==== terrain m81r_savannah11 Саванна, круг Vanderbilt Cup и Grand Prize 1911 (27,5 км) 1911
+  point None -> None fallback [32.0484, -81.0864]
+  point None -> None fallback [32.0232, -81.0951]
+  point None -> None fallback [32.007, -81.1008]
+  point None -> None fallback [31.9895, -81.1027]
+  point None -> None fallback [31.9578, -81.1036]
+  point None -> None fallback [31.9424, -81.1186]
+  point None -> None fallback [31.9512, -81.1049]
+  point None -> None fallback [31.9635, -81.0933]
+  point None -> None fallback [31.9772, -81.0814]
+  point None -> None fallback [31.988, -81.0718]
+  point None -> None fallback [31.9931, -81.066]
+  point None -> None fallback [32.0164, -81.0665]
+  point None -> None fallback [32.0234, -81.069]
+  point None -> None fallback [32.0297, -81.0716]
+  point None -> None fallback [32.0385, -81.0656]
+  point None -> None fallback [32.0426, -81.0634]
+  osm nodes 121055 ways 24082
+  route 918 nodes -> 3739 points, 29.91 km
+dem Copernicus_DSM_COG_10_N31_00_W082_00_DEM (553, 825) min nan max nan
+dem Copernicus_DSM_COG_10_N31_00_W081_00_DEM (553, 179) min nan max nan
+dem Copernicus_DSM_COG_10_N32_00_W082_00_DEM (520, 825) min nan max nan
+dem Copernicus_DSM_COG_10_N32_00_W081_00_DEM (520, 179) min nan max nan
+  elev 2.3 .. 25.2 smoothed 3.5 .. 23.9
+  places 43 forest 80 vine 0 water 71 rivers 400 coast 0 rails 25 removed {'reservoir': 7, 'aeroway': 46, 'industrial': 60, 'motorway': 0, 'rail_after_year': 4}
+  landmarks 92 → 2 near + 1 far; cut by year {'late': 0, 'unknown': 10, 'former': 0, 'modern': 2, 'strict': 74, 'noname': 2, 'ruins': 0} [('fort', ''), ('church', 'Церковь Конгрегатион Микв Исраел'), ('cathedral', 'Собор св. Иоанна Крестителя')]
+  cover {1: 0.029, 2: 0.023, 3: 0.044, 4: 0.0}
+  palette {'meadow': [49, 65, 56], 'dry': [83, 93, 80], 'soil': [147, 148, 130], 'n': 4947}
+  -> m81r_savannah11.json 202 KB, 3739 points, 25 segments, bridges ['—', '—', '—'] rails 0 coast 0
