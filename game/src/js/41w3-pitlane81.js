@@ -155,3 +155,16 @@ function pitTick81(c,T,dt){if(!c.pitRail&&!pitTryEnter(c,T))return false;
 {const f0=pitSd81;pitSd81=function(trk){const L=pitLoc81(trk);if(L&&L.sd)return f0.apply(this,arguments);
   try{if(trk&&trk.closed&&trk.K&&trk.cfg&&trk.cfg.pits){if(trk.sd81===undefined){let s=0;for(let i=0;i<trk.n;i++)s+=trk.K[i];trk.sd81=s>=0?1:-1;}return trk.sd81;}}catch(e){errQuiet(e);}
   return f0.apply(this,arguments);};}
+/* Правила пит-лейна по сериям и годам — research/0.81/pits/rules81.tsv (помощник на Sonnet, 15 декабря, у каждого числа источник):
+   ограничение скорости — «Формула-1» с Гран-при Монако 1994 года 80 км/ч (до того в гонке ограничения не было); «Инди» —
+   100 миль/ч с 1993 года (в 1992 — только под жёлтым флагом); NASCAR — с 21 апреля 1991 года (после гибели механика в Атланте
+   в 1990-м), число по трассам не найдено — 55 миль/ч, оценка; Ле-Ман 1990 — 80 км/ч (41v-pitstop81.js). Где ограничения нет —
+   прежняя скорость «рельса». Длина бокса вдоль пит-лейна: «Инди» — 30 футов до 1974 года, 40 футов в 1974–1981, около 47 футов
+   с 1982; NASCAR — 24–25 футов (источник 2000 года). Боксы на «Инди» и в NASCAR выбирают по квалификации — первым поул. */
+function plLimit81(rc){if(!rc)return 0;const y=rc.y||0;
+  if(rc.id==='indy')return y>=1993?161:0;
+  if(rc.ser81==='nascar')return y>=1991?88:0;
+  if(typeof GP_IDS!=='undefined'&&GP_IDS.includes&&GP_IDS.includes(rc.id)&&y>=1994)return 80;
+  if(rc.ser81==='f1'&&y>=1994)return 80;return 0;}
+function PITBOX81(rc){if(!rc)return 0;const y=rc.y||0;if(rc.id==='indy')return y<1974?9.1:y<1982?12.2:14.3;if(rc.ser81==='nascar')return 7.6;return 0;}
+{const f0=pitVLim;pitVLim=function(c){const v=f0.apply(this,arguments);try{const L=plLimit81(R&&R.rc);if(L)return Math.min(L/3.6,Math.max(6,(c.vtop||30)*0.6));}catch(e){errQuiet(e);}return v;};}
