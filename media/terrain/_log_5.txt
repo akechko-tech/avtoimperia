@@ -1,4 +1,110 @@
+find81 m81s_aci_vallelunga_circuit нет точки
+find81 m81s_alabama_international_speedway 9 ways
+find81 m81s_amaroo_park_raceway 0 ways
+find81 m81s_asheville_weaverville_speedway 2 ways
+find81 m81s_autodrome_de_linas_monthlery нет точки
+find81 m81s_autodromo_dell_umbria 29 ways
+find81 m81s_autodromo_oscar_y_juan_galvez 58 ways
+find81 m81s_baltimore_washington_speedway нет точки
+find81 m81s_belle_isle_park 6 ways
+find81 m81s_bowman_gray_stadium 9 ways
+find81 m81s_brighton_beach 14 ways
+find81 m81s_c1_thunder_helsinki_thunder нет точки
+find81 m81s_california_state_fairgrounds 4 ways
+find81 m81s_champion_speedway 1 ways
+find81 m81s_chisholm_speedway нет точки
 overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-sf81 m81c_donington 18 els
-sf81 m81c_spa 18 els
+find81 m81s_circuit_de_dijon_prenois 15 ways
+find81 m81s_circuito_cuadro_nacional_san_rafael нет точки
+find81 m81s_circuito_guadalope нет точки
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Timeout'>
+find81 fail m81s_columbia_speedway <HTTPError 504: 'Gateway Timeout'>
+py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 504: Gateway Timeout
+
+find81 m81s_corona 2 ways
+find81 m81s_dallas 2 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_daytona_international_speedway_road_cour 30 ways
+find81 m81s_detroit_street_circuit 9 ways
+find81 m81s_dover_downs_international_speedway 5 ways
+find81 m81s_erding 6 ways
+find81 m81s_firebird_international_raceway нет точки
+find81 m81s_fort_miami_speedway нет точки
+find81 m81s_gateway_international_raceway 15 ways
+find81 m81s_gran_premio_argentino нет точки
+find81 m81s_greenville_pickens_speedway 2 ways
+find81 m81s_harris_speedway 2 ways
+find81 m81s_hockenheimring 32 ways
+find81 m81s_indianapolis_motor_speedway 50 ways
+find81 m81s_jarama 11 ways
+find81 m81s_kassel_calden 2 ways
+find81 m81s_knockhill_racing_circuit 20 ways
+find81 m81s_lakewood 4 ways
+find81 m81s_las_vegas_park_speedway 0 ways
+find81 m81s_long_beach 2 ways
+find81 m81s_magdalena_mixhuca 46 ways
+find81 m81s_mar_del_plata нет точки
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_meadowlands 0 ways
+find81 m81s_miami 2 ways
+find81 m81s_mid_ohio_sports_car_course 11 ways
+find81 m81s_monroe_speedway 4 ways
+find81 m81s_mosport_park 22 ways
+find81 m81s_new_asheville_speedway 1 ways
+find81 m81s_newberry_speedway 0 ways
+find81 m81s_north_carolina_motor_speedway 17 ways
+find81 m81s_oakland_stadium 7 ways
+find81 m81s_ontario_motor_speedway 3 ways
+find81 m81s_oxford_plains_speedway 2 ways
+find81 m81s_petit_le_mans 9 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_pikes_peak_international_raceway 12 ways
+find81 m81s_portland_speedway 0 ways
+find81 m81s_raleigh 11 ways
+find81 m81s_richmond_international_raceway 5 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_rockingham_speedway 17 ways
+find81 m81s_salzburgring нет точки
+find81 m81s_sandown 17 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_sauerland 0 ways
+find81 m81s_seattle_international_raceway 6 ways
+find81 m81s_silver_jubilee_trophy_adelaide_internati нет точки
+find81 m81s_soldier_field 10 ways
+find81 m81s_st_louis 5 ways
+find81 m81s_starlite_speedway 5 ways
+find81 m81s_surfers_paradise_international_raceway нет точки
+find81 m81s_symmons_plains 5 ways
+find81 m81s_tamiami_park_bayfront_park_miami_street_ нет точки
+find81 m81s_thruxton_circuit 30 ways
+find81 m81s_trenton_speedway 1 ways
+find81 m81s_valdosta_speedway 0 ways
+find81 m81s_virginia_state_fairgrounds нет точки
+find81 m81s_vuelta_de_olavarria нет точки
+find81 m81s_wall_stadium 3 ways
+find81 m81s_warwick_farm_raceway нет точки
+find81 m81s_westwood 12 ways
+find81 m81s_zandvoort 29 ways

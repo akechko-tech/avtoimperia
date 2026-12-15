@@ -1,2 +1,90 @@
-sf81 m81_imola_1980 23 els
-sf81 m81c_nurb 42 els
+find81 m81s_100_meilen_von_brunn_automotodrom_brno нет точки
+find81 m81s_air_base_speedway нет точки
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_alemannenring 11 ways
+find81 m81s_arizona_state_fairgrounds 1 ways
+find81 m81s_atlantic_city_speedway 0 ways
+find81 m81s_autodromo_de_jacarepagua 7 ways
+find81 m81s_autodromo_hermanos_rodriguez 46 ways
+find81 m81s_avus 11 ways
+find81 m81s_bay_meadows_race_track 1 ways
+find81 m81s_beverly_hills_speedway 3 ways
+find81 m81s_brands_hatch 52 ways
+find81 m81s_bryar_motorsport_park нет точки
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_calder 0 ways
+find81 m81s_capital_speedway 10 ways
+find81 m81s_charlotte_motor_speedway 59 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_circuit_de_barcelona_catalunya 46 ways
+find81 m81s_circuit_du_val_de_vienne 26 ways
+find81 m81s_circuito_de_cartagena 6 ways
+find81 m81s_cleveland 6 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_concord_speedway_old 0 ways
+find81 m81s_crows_landing_naval_auxiliary_air_statio нет точки
+find81 m81s_dayton_speedway 4 ways
+find81 m81s_denver_street_circuit нет точки
+find81 m81s_dog_track_speedway 0 ways
+find81 m81s_edmonton 0 ways
+find81 m81s_fai_1000_mount_panorama_circuit нет точки
+find81 m81s_fliegerhorst_wunstorf 0 ways
+find81 m81s_galesburg 0 ways
+find81 m81s_golden_state_international_raceway нет точки
+find81 m81s_grand_river_speedrome нет точки
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_hamburg_speedway 5 ways
+find81 m81s_heidelberg_raceway 2 ways
+find81 m81s_huntsville_speedway 1 ways
+find81 m81s_islip_speedway 6 ways
+find81 m81s_jyllandsringen 17 ways
+find81 m81s_kinnekulle 0 ways
+find81 m81s_laguna_seca_raceway 11 ways
+find81 m81s_langley_field_speedway 4 ways
+find81 m81s_lime_rock_park 29 ways
+find81 m81s_louisiana_fairgrounds 1 ways
+find81 m81s_mallala_motor_sport_park нет точки
+find81 m81s_martinsville_speedway 5 ways
+find81 m81s_memphis_arkansas_speedway 0 ways
+find81 m81s_michigan_state_fairgrounds 3 ways
+find81 m81s_mines_field 0 ways
+find81 m81s_monza 11 ways
+find81 m81s_nashville_speedway 6 ways
+find81 m81s_new_mobile_speedway нет точки
+find81 m81s_nishinippon 3 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_norwood_arena 0 ways
+find81 m81s_oklahoma_state_fairgrounds нет точки
+find81 m81s_orange_speedway 5 ways
+find81 m81s_pau 26 ways
+find81 m81s_phoenix_international_raceway 5 ways
+find81 m81s_pocono_international_raceway 17 ways
+find81 m81s_providence 2 ways
+find81 m81s_reading_fairgrounds 2 ways
+find81 m81s_riverside_international_raceway 0 ways
+find81 m81s_round_7_presented_by_rothmans_lakeside нет точки
+find81 m81s_san_francisco 1 ways
+find81 m81s_sandown_raceway 17 ways
+find81 m81s_sears_point 22 ways
+find81 m81s_shangri_la_motor_speedway 2 ways
+find81 m81s_smoky_mountain_raceway 0 ways
+find81 m81s_spa_francorchamps 37 ways
+find81 m81s_stamford_park 1 ways
+find81 m81s_summit_point 30 ways
+find81 m81s_suzuka 64 ways
+find81 m81s_syracuse_mile нет точки
+find81 m81s_texas_world_speedway 0 ways
+find81 m81s_tokachi_international_speedway 9 ways
+find81 m81s_tucson_rodeo_grounds 0 ways
+find81 m81s_venice 11 ways
+find81 m81s_vuelta_de_cordoba 2 ways
+find81 m81s_vuelta_de_salto нет точки
+find81 m81s_wanneroo_park_raceway нет точки
+find81 m81s_west_palm_beach_street_circuit 0 ways
+find81 m81s_winchester_speedway 1 ways

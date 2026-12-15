@@ -1,4 +1,102 @@
-sf81 m81c_hockenheim 17 els
+find81 m81s_addison_airport_circuit нет точки
+find81 m81s_alastaro 20 ways
+find81 m81s_anderstorp 14 ways
 overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-sf81 m81c_suzuka 29 els
+find81 m81s_atlanta_international_raceway 11 ways
+find81 m81s_autodrome_de_linas_montlhery 30 ways
+find81 m81s_autodromo_di_magione 29 ways
+find81 m81s_autodromo_riccardo_paletti 5 ways
+find81 m81s_barbagallo_raceway 17 ways
+find81 m81s_beltsville_speedway нет точки
+find81 m81s_boyds_speedway нет точки
+find81 m81s_bristol_international_raceway 9 ways
+find81 m81s_caesars_palace 10 ways
+find81 m81s_canadian_exposition_stadium нет точки
+find81 m81s_charade_circuit 4 ways
+find81 m81s_cincinnati_motor_speedway нет точки
+find81 m81s_circuit_de_ledenon 9 ways
+find81 m81s_circuito_da_guia нет точки
+find81 m81s_circuito_internazionale_misano нет точки
+find81 m81s_columbus 3 ways
+find81 m81s_cotati_speedway нет точки
+find81 m81s_dallas_street_circuit нет точки
+find81 m81s_del_mar 5 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Time-out'>
+find81 fail m81s_diepholz <HTTPError 504: 'Gateway Time-out'>
+y", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 504: Gateway Time-out
+
+find81 m81s_dover_international_speedway 5 ways
+find81 m81s_estoril 0 ways
+find81 m81s_five_flags_speedway 2 ways
+find81 m81s_fresno_speedway 1 ways
+find81 m81s_glendale 1 ways
+find81 m81s_grand_prix_brno_automotodrom_brno нет точки
+find81 m81s_grenzland_preis_circuit_zolder нет точки
+find81 m81s_hartsville_speedway нет точки
+find81 m81s_homestead_miami_speedway 18 ways
+find81 m81s_indianapolis_raceway_park 6 ways
+find81 m81s_jefco_speedway 3 ways
+find81 m81s_kemora 7 ways
+find81 m81s_kreuzritter_rennen_spa_francorchamps нет точки
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_lakewood_speedway 4 ways
+find81 m81s_las_vegas_road_oval нет точки
+find81 m81s_long_beach_street_circuit 2 ways
+find81 m81s_magione 2 ways
+find81 m81s_marchbanks_speedway 0 ways
+find81 m81s_meadowlands_sports_complex 2 ways
+find81 m81s_miami_fulford_speedway нет точки
+find81 m81s_middle_georgia_raceway 5 ways
+find81 m81s_mont_tremblant нет точки
+find81 m81s_most 10 ways
+find81 m81s_new_bradford_speedway нет точки
+find81 m81s_newport_speedway 2 ways
+find81 m81s_north_carolina_speedway 17 ways
+find81 m81s_occoneechee_speedway 5 ways
+find81 m81s_oran_park 0 ways
+find81 m81s_pacific_raceways 6 ways
+find81 m81s_philadelphia 12 ways
+find81 m81s_pine_grove_speedway 2 ways
+find81 m81s_powell_motor_speedway нет точки
+find81 m81s_raleigh_speedway 1 ways
+find81 m81s_ring_knutstorp 3 ways
+find81 m81s_roosevelt_raceway 7 ways
+find81 m81s_san_antonio_street_circuit нет точки
+find81 m81s_sandown_international_motor_raceway нет точки
+find81 m81s_savannah_road_course нет точки
+find81 m81s_sebring_international_raceway 27 ways
+find81 m81s_silverstone 108 ways
+find81 m81s_south_boston_speedway 3 ways
+find81 m81s_st_paul 1 ways
+find81 m81s_state_line_speedway 1 ways
+find81 m81s_surfers_paradise_motor_racing_circuit нет точки
+find81 m81s_symmons_plains_international_raceway нет точки
+find81 m81s_tampa_street_circuit нет точки
+find81 m81s_ti нет точки
+find81 m81s_tri_city_speedway 4 ways
+find81 m81s_vallelunga 0 ways
+find81 m81s_vuelta_c_rivadavia_pto_deseado нет точки
+find81 m81s_vuelta_de_pergamino 5 ways
+find81 m81s_walpamur_cup_wanneroo_park нет точки
+find81 m81s_watkins_glen 24 ways
+find81 m81s_williams_grove_speedway 2 ways
+find81 m81s_zolder 30 ways

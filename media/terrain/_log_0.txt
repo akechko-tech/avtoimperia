@@ -1,5 +1,90 @@
-sf81 indy 42 els
+find81 m81s_1000_millas_argentinas 1 ways
+find81 m81s_aintree_motor_racing_circuit 2 ways
+find81 m81s_albany_saratoga_speedway 2 ways
+find81 m81s_arctic_circle_raceway нет точки
+find81 m81s_atlanta_motor_speedway_roval 11 ways
+find81 m81s_autodromo_de_alta_gracia нет точки
+find81 m81s_autodromo_enzo_e_dino_ferrari 44 ways
+find81 m81s_autopolis 6 ways
 overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-sf81 m81c_magny 2 els
-sf81 monza 25 els
+find81 m81s_barcelona_catalunya 46 ways
+find81 m81s_bergischer_lowe_zolder нет точки
+find81 m81s_brainerd_international_raceway 8 ways
+find81 m81s_bristol_motor_speedway 9 ways
+find81 m81s_calafat 12 ways
+find81 m81s_capilla_del_monte_cordoba 0 ways
+find81 m81s_charlotte_fairgrounds 1 ways
+find81 m81s_circuit_d_albi 13 ways
+find81 m81s_circuit_de_nogaro 9 ways
+find81 m81s_circuito_de_calafat нет точки
+find81 m81s_civic_stadium 4 ways
+find81 m81s_columbus_street_circuit нет точки
+find81 m81s_crown_point 4 ways
+find81 m81s_davenport_speedway 0 ways
+find81 m81s_denver 3 ways
+find81 m81s_dixie_speedway 2 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_eastern_creek_raceway 28 ways
+find81 m81s_exhibition_place_toronto_street_circuit 22 ways
+find81 m81s_fliegerhorst_erding 2 ways
+find81 m81s_fuji_speedway 23 ways
+find81 m81s_golden_gate_speedway 3 ways
+find81 m81s_grand_rapids_street_circuit нет точки
+find81 m81s_hallett_motor_racing_circuit 21 ways
+find81 m81s_heartland_park 9 ways
+find81 m81s_hungaroring 14 ways
+find81 m81s_international_raceway_park 5 ways
+find81 m81s_jesus_maria_la_cumbre нет точки
+find81 m81s_kingsport_speedway 6 ways
+find81 m81s_laguna_seca 11 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_langhorne_speedway 0 ways
+find81 m81s_lime_rock 29 ways
+find81 m81s_longford_circuit 0 ways
+find81 m81s_mainz_finthen 46 ways
+find81 m81s_marlboro_speedway 0 ways
+find81 m81s_memphis 2 ways
+find81 m81s_michigan_speedway 12 ways
+find81 m81s_mine_circuit нет точки
+find81 m81s_montgomery_speedway 1 ways
+find81 m81s_mugello 52 ways
+find81 m81s_new_hampshire_international_speedway 17 ways
+find81 m81s_nishinihon 1 ways
+find81 m81s_north_wilkesboro_speedway 4 ways
+find81 m81s_oklahoma_city 2 ways
+find81 m81s_oran_park_raceway 0 ways
+find81 m81s_palm_beach_speedway 1 ways
+find81 m81s_phillip_island_grand_prix_circuit 9 ways
+find81 m81s_pocono 17 ways
+find81 m81s_princess_anne_speedway нет точки
+find81 m81s_rapid_valley_speedway нет точки
+find81 m81s_riverside 0 ways
+find81 m81s_rothmans_300_surfers_paradise_internatio нет точки
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_san_diego 7 ways
+find81 m81s_sandown_park 1 ways
+find81 m81s_schauinsland 1 ways
+find81 m81s_sensational_adelaide_500_adelaide_street нет точки
+find81 m81s_sioux_city 0 ways
+find81 m81s_southside_speedway 3 ways
+find81 m81s_st_petersburg_street_circuit нет точки
+find81 m81s_sugo 25 ways
+find81 m81s_surfers_paradise_street_circuit 4 ways
+find81 m81s_symmons_plains_racing_circuit нет точки
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_texas_motor_speedway 27 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+find81 m81s_tokachi 0 ways
+find81 m81s_tucson 3 ways
+find81 m81s_varano_de_melegari 3 ways
+find81 m81s_vuelta_de_chivilcoy нет точки
+find81 m81s_vuelta_de_salta 1 ways
+find81 m81s_wanneroo_park 16 ways
+find81 m81s_watkins_glen_international_short_course нет точки
+find81 m81s_wilson_speedway 4 ways
