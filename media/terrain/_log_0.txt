@@ -1,28 +1,13 @@
-==== terrain m81r_savannah11 Саванна, круг Vanderbilt Cup и Grand Prize 1911 (27,5 км) 1911
-  point None -> None fallback [32.047301, -81.085488]
-  point None -> None fallback [32.0232, -81.0951]
-  point None -> None fallback [32.007, -81.1008]
-  point None -> None fallback [31.9895, -81.1027]
-  point None -> None fallback [31.9578, -81.1036]
-  point None -> None fallback [31.9512, -81.1049]
-  point None -> None fallback [31.9635, -81.0933]
-  point None -> None fallback [31.9772, -81.0814]
-  point None -> None fallback [31.988, -81.0718]
-  point None -> None fallback [31.9931, -81.066]
-  point None -> None fallback [32.0164, -81.0665]
-  point None -> None fallback [32.0234, -81.069]
-  point None -> None fallback [32.0297, -81.0716]
-  point None -> None fallback [32.0385, -81.0656]
-  point None -> None fallback [32.040391, -81.064457]
-  osm nodes 101226 ways 21342
-  route 788 nodes -> 3327 points, 26.62 km
-dem Copernicus_DSM_COG_10_N31_00_W082_00_DEM (526, 789) min nan max nan
-dem Copernicus_DSM_COG_10_N31_00_W081_00_DEM (526, 179) min nan max nan
-dem Copernicus_DSM_COG_10_N32_00_W082_00_DEM (519, 789) min nan max nan
-dem Copernicus_DSM_COG_10_N32_00_W081_00_DEM (519, 179) min nan max nan
-  elev 2.6 .. 25.2 smoothed 3.5 .. 23.9
-  places 35 forest 66 vine 0 water 62 rivers 346 coast 0 rails 17 removed {'reservoir': 6, 'aeroway': 11, 'industrial': 48, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 91 → 1 near + 2 far; cut by year {'late': 0, 'unknown': 10, 'former': 0, 'modern': 2, 'strict': 74, 'noname': 1, 'ruins': 0} [('fort', ''), ('cathedral', 'Собор св. Иоанна Крестителя'), ('church', 'Церковь Конгрегатион Микв Исраел')]
-  cover {1: 0.028, 2: 0.024, 3: 0.046, 4: 0.0}
-  palette {'meadow': [49, 65, 56], 'dry': [84, 93, 80], 'soil': [148, 149, 131], 'n': 4394}
-  -> m81r_savannah11.json 176 KB, 3327 points, 23 segments, bridges ['—', '—', '—'] rails 0 coast 0
+==== terrain m81r_florio27 Сен-Бриё, Coupe Florio 1927 (13,4 км) 1927
+  point None -> None fallback [48.5072, -2.7509]
+  point Yffiniac, Côtes-d'Armor, France -> [48.4846721, -2.6768534] fallback [48.484, -2.678]
+  point None -> None fallback [48.4775, -2.7235]
+  osm nodes 70505 ways 9034
+  route 697 nodes -> 1856 points, 14.85 km
+dem Copernicus_DSM_COG_10_N48_00_W003_00_DEM (762, 1231) min 0.0 max 267.56756591796875
+  elev 11.2 .. 122.2 smoothed 12.0 .. 121.0
+  places 117 forest 259 vine 6 water 20 rivers 111 coast 18 rails 193 removed {'reservoir': 27, 'aeroway': 2, 'industrial': 52, 'motorway': 0, 'rail_after_year': 20}
+  landmarks 90 → 28 near + 6 far; cut by year {'late': 4, 'unknown': 15, 'former': 0, 'modern': 2, 'strict': 0, 'noname': 15, 'ruins': 1} [('cathedral', 'Собор в Сен-Бриё'), ('castle', 'Замок Обье'), ('castle', 'Замок Маре'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Петра и Павла'), ('church', 'Церковь св. Обена'), ('church', 'Часовня св. Гийома'), ('church', 'Церковь св. Геноле'), ('church', 'Церковь св. Викентия'), ('church', 'Протестантский храм св. Брьёка'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Анны'), ('church', 'Базилика Богоматери'), ('ruins', 'Руины св. Эгидия')]
+  cover {1: 0.114, 2: 0.144, 3: 0.012, 4: 0.001}
+  palette {'meadow': [48, 60, 50], 'dry': [75, 80, 69], 'soil': [108, 108, 95], 'n': 2478}
+  -> m81r_florio27.json 118 KB, 1856 points, 27 segments, bridges [] rails 1 coast 0
