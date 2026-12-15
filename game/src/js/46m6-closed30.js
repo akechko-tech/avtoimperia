@@ -342,7 +342,7 @@ B81_KINDS.closed30=X=>{const {M,S,K,hi,y,B,tube}=X,b=S.b||'b5',V=(S.nv?null:b81V
       if(late)[-1,1].forEach(sd=>mFace(M,[[sd*0.14,yWt-0.012,zWt-D-0.03],[sd*0.5,yWt-0.012,zWt-D-0.03],[sd*0.5,yWt+0.0,zWt-D-0.17],[sd*0.14,yWt+0.0,zWt-D-0.17]],lin,'cloth',null,true));}
     const sy=belt+0.05,sz=seat1+0.48;if(late)b81Steer(M,sx,sy,sz,0.2,0.86,1938);else X.steer(sx,sy,sz,0.2,0.88);
     const i0=M.F.length;X.drvF(sx,hip,hz,seat1+0.3,sy+0.02);b81Recline(M,i0,hip,hz,kD,0.02);b81Legs(X,sx,hip,hz,zf-0.1,fy+0.05,late?'#3a3a42':'#40392f');
-    M.eye=[sx,hip+0.8*kD-0.02,hz+0.1];M.eyeDown=1.35;}
+    M.eye=[sx,hip+0.8*kD-0.02,hz+0.1];M.eyeDown=0.55;}
   M.exh=[[0.24,0.25,(late?z0:z0-0.3)-0.05]];
   return {len:late?[z0-0.14,zG+(micro?0.18:0.14)]:[z0-(door2?0.46:0.54),zG+0.4],track:t};};
 

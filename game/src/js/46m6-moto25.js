@@ -305,8 +305,8 @@ B81_KINDS.moto25=function(X){const {M,S,K,hi,y}=X,hd=!!(typeof B81!=='undefined'
         mTube(M,[[F2[0],F2[1]+0.1,F2[2]],[F2[0],F2[1]-0.02,F2[2]]],[0.05,0.047],sgl,'#2a1c12','leather');}   // краги-ботфорты
       else{mTube(M,[hp,kn],[0.075,0.058],4,tr,'cloth');mTube(M,[kn,F2],[0.056,0.044],4,tr,'cloth');}
       mRBox(M,ft[0]-0.04,ft[1]+0.005,ft[2]-0.09,ft[0]+0.04,ft[1]+0.085,ft[2]+0.1,0.025,'#2b1d14','leather',hi?2:3);});
-    MTAG.l=0;M.eye=rotYZ([0,sy+0.84,sz+0.03],hip,ln);}
+    MTAG.l=0;M.eye=[0,gy+0.32,gz-0.55];}
   const zbk=zR-r-0.1;M.len=[zbk,zF+r+0.15];M.track=side?(b==='mb3'?1.34:1.2):0.3;M.lean=side?0:1;
   M.foot=side?(sd>0?[-0.28,swx+0.12,M.len[0],M.len[1]]:[swx-0.12,0.28,M.len[0],M.len[1]]):[-0.3,0.3,M.len[0]+0.05,M.len[1]-0.05];
-  if(!M.eye)M.eye=[0,sy+0.84,sz];M.eyeDown=2;
+  if(!M.eye)M.eye=[0,sy+0.84,sz];M.eyeDown=1.0;
   return {len:M.len,track:M.track,lean:side?0:1};};

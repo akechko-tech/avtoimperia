@@ -68,7 +68,7 @@ function gp40Formula(X,V){const {M,S,K,hi,y,col}=X,late=y>=1954,e=(y-1940)/19,h=
   if(hi){const z=zr-0.5,[p,nn]=Sh.top(0,z);X.plate([p[0],p[1]+0.006,p[2]],[0,1,0],[1,0,0],0.34,0.34,true);}
   gp25Stripe(X,Sh,acc,top,zr,z0,ymf,0.1);
   X.tailLamp(0,yb+0.16,z0+0.02);
-  M.eyeDown=2;return {len:[z0-0.05,zr+0.1],track:t};}
+  M.eyeDown=0.55;return {len:[z0-0.05,zr+0.1],track:t};}
 
 /* ---------- прототип на выносливость 1950–1959: «понтон» с закрытыми колёсами ---------- */
 function gp40Proto(X,V){const {M,S,K,hi,y,col}=X,mech=!!S.mech&&hi,sx=mech?0.2:0.04,acc=S.acc,wb=2.3,t=1.46,r=0.33,tw=0.17,zF=wb/2,zR=-wb/2,zf=zF+0.95,z0=-2.05,ex=V.exh;
@@ -117,4 +117,4 @@ function gp40Proto(X,V){const {M,S,K,hi,y,col}=X,mech=!!S.mech&&hi,sx=mech?0.2:0
     const [p,nn]=Sh.top(0,zf-0.55);X.plate([p[0],p[1]+0.006,p[2]],[0,1,0],[1,0,0],0.38,0.38,true);}
   gp25Stripe(X,Sh,acc,top,zf,z0,ymf,0.1);
   if(hi)[-1,1].forEach(sd=>{const [p,nn]=Sh.side(-1.75,0.5,sd);X.tailLamp(p[0]+nn[0]*0.01,p[1],p[2]);});else X.tailLamp(0,0.55,z0+0.05);
-  M.eyeDown=2;return {len:[z0-0.05,zf+0.05],track:t+0.1};}
+  M.eyeDown=0.55;return {len:[z0-0.05,zf+0.05],track:t+0.1};}

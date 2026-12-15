@@ -146,7 +146,7 @@ function c40Sed(X,V){const {M,S,hi,K}=X,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>L
   b81Dash50(M,X,{x:xd,zf,ytop:hd,ybot:hd-0.26,hw,col:e==='A'?shade(col,-0.1):col,trim:e==='A'?'#6a4a2c':'#5a4a3c'});
   b81Steer(M,xd,hd-0.02,zf-0.26,small?0.17:0.2,0.62,e==='A'?1945:1955);b81Column(M,{x:xd,y:hd-0.07,z:zf-0.2,era:1955,fy,zp:zf+0.18});b81Inside(M,{x:xd,fy,zDash:zf,zHead:zRt+0.3,yHead:rf-0.05,mini:1});
   const zd=zf-(cls==='micro'?0.55:small?0.64:0.87);X.drvF(xd,seatY,zd,zf-0.24,hd-0.02);b81Legs(X,xd,seatY,zd,zf+0.2,fy+0.02,'#3a3a42');
-  M.eye=[xd,seatY+0.83,zd+0.05];M.eyeDown=2;M.exh=[[-hw*0.45,0.3,z0+0.1]];return {len:[z0,z1],track:t*2};}
+  M.eye=[xd,seatY+0.9,zd+0.22];M.eyeDown=0.85;M.exh=[[-hw*0.45,0.3,z0+0.1]];return {len:[z0,z1],track:t*2};}
 
 /* ---------- спортивный родстер 1946–1959: низкий, длинный капот, крылья — гребни над колёсами, открытая кабина, низкое стекло ---------- */
 function c40Road(X,e){const {M,S,hi}=X,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>LV?LV.span(i,a,c):d,vp=(i,A,d)=>LV?LV.pick(i,A):d,T=(typeof legendTraits==='function'&&legendTraits(S.lg))||{},y=S.y,col=S.color||'#8e2a24',chrome='#d6dadf',wb=2.62+vs(1,-0.1,0.12,0),zF=wb/2,zR=-zF,r=0.31+vs(2,-0.01,0.012,0),t=0.68+vs(3,-0.02,0.025,0),z0=-2.12-vs(4,-0.06,0.1,0),z1=2.28+vs(5,-0.08,0.1,0),W=0.8;
@@ -189,6 +189,6 @@ function c40Road(X,e){const {M,S,hi}=X,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>LV
   [-1,1].forEach(sd=>X.seat(sd*0.27,-0.3,0.46,0.22,0.4,0.42,{bucket:1,col:sc}));
   b81Steer(M,0.27,0.84,0.12,0.18,0.6,1955);b81Column(M,{x:0.27,y:0.8,z:0.17,era:1955,fy,zp:0.34});
   X.drvF(0.27,0.46,-0.52,0.0,0.84);b81Legs(X,0.27,0.46,-0.52,0.45,0.34,'#4a4238');
-  M.eye=[0.27,1.26,-0.5];M.eyeDown=2;M.exh=[[0.4,0.3,z0]];return {len:[z0,z1],track:t*2};}
+  M.eye=[0.27,1.46,-0.5];M.eyeDown=0.4;M.exh=[[0.4,0.3,z0]];return {len:[z0,z1],track:t*2};}
 
 B81_KINDS.cars40=b81Lite(B81_KINDS.cars40);

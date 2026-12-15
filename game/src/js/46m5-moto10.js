@@ -339,9 +339,9 @@ B81_KINDS.moto10=function(X){const {M,S,K,hi,y}=X,col=S.color||'#2a3a4a',dark=K.
         mTube(M,[[F2[0],F2[1]+0.07,F2[2]],[F2[0],F2[1]-0.02,F2[2]]],[0.045,0.046],sgl,'#2e2218','leather');}   // краги/гетры
       else{mTube(M,[hp,kn],[0.075,0.058],4,tr,'cloth');mTube(M,[kn,F2],[0.056,0.044],4,tr,'cloth');}
       mRBox(M,ft[0]-0.04,ft[1]+0.005,ft[2]-0.09,ft[0]+0.04,ft[1]+0.085,ft[2]+0.1,0.025,'#2b1d14','leather',hi?2:3);});
-    MTAG.l=0;M.eye=rotYZ([0,sy+0.84,sz+0.03],hip,ln);}
+    MTAG.l=0;M.eye=[0,gy+0.32,gz-0.55];}
   // размеры: длина, колея, пятно тени; крен в повороте — только у одиночного мотоцикла
   const zb=tri?zR-0.45:zR-r-0.1;M.len=[zb,zF+r+0.15];M.track=tri?0.82:side?(b==='mb3'?1.34:1.2):0.3;M.lean=tri||side?0:1;
   M.foot=side?(sd>0?[-0.28,swx+0.12,M.len[0],M.len[1]]:[swx-0.12,0.28,M.len[0],M.len[1]]):tri?[-0.5,0.5,M.len[0],M.len[1]]:[-0.3,0.3,M.len[0]+0.05,M.len[1]-0.05];
-  if(!M.eye)M.eye=[0,sy+0.84,sz];M.eyeDown=2.2;
+  if(!M.eye)M.eye=[0,sy+0.84,sz];M.eyeDown=1.0;
   return {len:M.len,track:M.track,lean:side||tri?0:1};};

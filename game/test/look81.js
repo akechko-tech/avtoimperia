@@ -90,6 +90,13 @@ S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',n
   if(!TRK(k0)&&k0!=='fighter40'&&k0!=='moto60'&&k0!=='moto10'&&k0!=='moto25'&&k0!=='moto80'&&k0!=='scoot80'&&k0!=='moped80'){const zs=W.map(w=>w[2]),z0=Math.min(...zs)+0.4,z1=Math.max(...zs)-0.4;M.F.forEach(f=>{if(f.w)return;if(f.p.every(q=>q[1]<0.07&&q[2]>z0&&q[2]<z1))low++;});}
   CK(under===0,k+': ничего под землёй ('+under+')');CK(low===0,k+': под днищем ничего не висит ('+low+')');
   CK(Array.isArray(M.eye)&&M.eye.length===3,k+': точка взгляда «За рулём»');
+  // 0.81 · 3D (81.6): вид «За рулём» у машин и мотоциклов до 1960 — глаза внутри кузова по ширине и длине, выше сиденья водителя, ниже крыши; взгляд вперёд, вниз не круче ~25°
+  if(S0.y<1960&&['vet00','open10','town10','gp10','work10','moto10','spec10','work25','gp25','open20','jeep40','closed20','closed30','gp40','moto25','cars40'].includes(k0)&&Array.isArray(M.eye)){let a=[9,9,9],b=[-9,-9,-9];M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{for(let i=0;i<3;i++){a[i]=Math.min(a[i],q[i]);b[i]=Math.max(b[i],q[i]);}});});
+    const E=M.eye,mil=k0==='spec10'&&(S0.b==='b28'||S0.b==='b29'),dn=M.eyeDown===undefined?0.3:M.eyeDown;let cy=9;cr.forEach(f=>f.p.forEach(q=>{cy=Math.min(cy,q[1]);}));
+    CK(E[0]>a[0]&&E[0]<b[0]&&E[2]>a[2]&&E[2]<b[2],k+': глаза внутри кузова по ширине и длине ('+E.map(v=>v.toFixed(2))+')');
+    CK(E[1]>cy+0.6,k+': глаза выше подушки сиденья — не ниже 0,6 м над ногами водителя ('+E[1].toFixed(2)+' > '+(cy+0.6).toFixed(2)+')');
+    CK(mil||!(S0.style==='sedan'||S0.style==='van'||S0.style==='bus')||E[1]<b[1],k+': у закрытых — глаза ниже крыши ('+E[1].toFixed(2)+' < '+b[1].toFixed(2)+')');
+    CK(dn>=0&&Math.atan(dn/2.4)<=25.5*Math.PI/180,k+': взгляд вперёд, наклон вниз не больше 25° (eyeDown '+dn+')');}
   console.log('  '+k.padEnd(11)+' граней '+M.F.length+' / '+L.F.length+', стёкол '+gl+', водитель '+cr.length);});
 // вид «За рулём» в фотоальбоме — изнутри у новых кузовов
 const d=CAR_VIEWS.find(v=>v.k==='d');CK(d&&d.yaw>=8,'вид «За рулём» отмечен как вид изнутри');
