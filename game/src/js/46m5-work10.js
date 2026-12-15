@@ -242,5 +242,5 @@ B81_KINDS.work10=X=>{const {M,S,K,hi,y,col,crew,B,tube}=X,b=S.b,bus=S.style==='b
       }
       X.tailLamp(0.72,fl+0.3,z0-0.03);if(S.num)X.plate([0,0.62,z0-0.2],[0,0,-1],[1,0,0],0.3,0.22);
     }}
-  M.eyeDown=1.0;M.exh=[[0.42,0.26,z0-0.12]];
+  /* 81.6: глаза водителя выше кромки щита, руль виден целиком */if(M.eye)M.eye=[M.eye[0],M.eye[1]+0.08,M.eye[2]];M.eyeDown=1.1;M.exh=[[0.42,0.26,z0-0.12]];
   return {len:[z0-0.05,zr+0.12],track:t+(big?0.3:0)};};
