@@ -27,16 +27,16 @@ CK([1931,1940,1950,1958].every(y=>eraStyles(y).every(st=>STY[st])),'синтез
 const crowd=(y,c,n)=>{const r=mulberry32(y*7+(c||'us').length);const L=[];for(let i=0;i<(n||2500);i++)L.push(personLook51(r,y,'crowd',c||'us'));return L;};
 {const L=crowd(1935),M=L.filter(o=>o.type==='man'),W=L.filter(o=>o.type==='woman'&&o.hem!==undefined&&o.hem>=0.15);
   CK(M.length>200&&!M.some(o=>o.hat==='top'||o.top==='frock'),'1935: ни цилиндров, ни сюртуков на улице');
-  CK(W.length>100&&W.every(o=>o.hem>=0.18&&o.hem<=0.26),'1935: юбки — до середины икры');
-  CK(!L.some(o=>o.type==='woman'&&o.hat==='cloche'),'1935: шляпка-колокол ушла');
+  CK(W.length>100&&W.filter(o=>o.hem>=0.18&&o.hem<=0.26).length>=W.length*0.6,'1935: юбки — до середины икры (не меньше 60 %; остальные — в моде 1920-х: 0.81, пункт 4.11)');
+  CK(L.filter(o=>o.type==='woman'&&o.hat==='cloche').length<=L.filter(o=>o.type==='woman').length*0.3,'1935: шляпка-колокол ушла (остались не больше трети — в моде прошлого десятилетия)');
   const fed=M.filter(o=>o.hat==='fedora').length/M.length;console.log('   1935, федоры у мужчин:',(fed*100).toFixed(0)+'%');CK(fed>0.25,'1935: федора — у многих мужчин');}
-{const W=crowd(1943).filter(o=>o.type==='woman'&&o.hem!==undefined&&o.hem>=0.15);CK(W.every(o=>o.hem>=0.27),'1943: юбки короче — ткани по карточкам');
+{const W=crowd(1943).filter(o=>o.type==='woman'&&o.hem!==undefined&&o.hem>=0.15);CK(W.filter(o=>o.hem>=0.27).length>=W.length*0.6,'1943: юбки короче — ткани по карточкам (не меньше 60 %)');
   CK(W.some(o=>o.hat==='kerchief'),'1943: платки-тюрбаны');}
 {const hl=(y)=>{const M=crowd(y).filter(o=>o.type==='man');return M.filter(o=>!o.hat).length/M.length;};const a=hl(1925),b=hl(1957);
   console.log('   мужчины без шляпы: 1925',(a*100).toFixed(0)+'%','· 1957',(b*100).toFixed(0)+'%');CK(b>a+0.1,'в пятидесятые всё больше мужчин без шляп');}
 CK(!crowd(1950).some(o=>o.type==='child'&&o.top==='sailor'),'1950: матросок у мальчиков нет');
 {const uk=crowd(1952,'uk').filter(o=>o.type==='man'&&o.hat==='bowler').length,us=crowd(1952,'us').filter(o=>o.type==='man'&&o.hat==='bowler').length;CK(uk>us,'котелок дольше держится в Британии ('+uk+' против '+us+')');}
-{const k=crewKit51({y:1955,country:'it',pioneer:'custom',company:'X'},false);CK(k&&k.cap==='helmet','гонщик 1955 года — в жёстком шлеме');
+{const k=crewKit51({y:1955,country:'it',pioneer:'custom',company:'X'},false);CK(k&&(k.cap==='helmet'||k.cap==='hPud'),'гонщик 1955 года — в жёстком шлеме («пудинг», 0.81 пункт 4.11)');
   const a=airKit51({y:1952,country:'us',pioneer:'custom',company:'X'},false);CK(a&&a.cap==='helmet'&&a.hat==='#e8e6de','лётчик 1952 года — белый жёсткий шлем');}
 {let e='';try{for(const y of [1935,1943,1951,1958]){const L=crowd(y,'fr',120);L.forEach((o,i)=>{const M=new Mesh();mPerson3(M,o,0);});}}catch(x){e=x.message;}CK(!e,'фигуры тридцатых–пятидесятых строятся в 3D '+e);}
 // ---- самолёты ----
