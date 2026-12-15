@@ -2,8 +2,8 @@
   point Quarterbridge, Douglas, Isle of Man -> [54.1556708, -4.5014285] fallback [54.15583, -4.50167]
   point Santon, Isle of Man -> [54.1249692, -4.5710066] fallback [54.12497, -4.57101]
   point None -> None fallback [54.098573, -4.629664]
-  point None -> None fallback [54.07594, -4.652749]
-  point Ballamodha, Isle of Man -> [54.1308782, -4.6379648] fallback [54.13088, -4.63796]
+  point None -> None fallback [54.078612, -4.649612]
+  point None -> None fallback [54.13136, -4.63887]
   point None -> None fallback [54.169141, -4.638206]
   point Ballacraine, Isle of Man -> [54.20319, -4.6295092] fallback [54.20319, -4.62951]
   point Kirk Michael, Isle of Man -> [54.2839367, -4.5904603] fallback [54.284, -4.588]
@@ -16,13 +16,13 @@
   point Creg-ny-Baa, Isle of Man -> [54.20715, -4.4673739] fallback [54.20715, -4.46737]
   point Cronk-ny-Mona, Isle of Man -> [54.1834197, -4.4760312] fallback [54.18319, -4.47173]
   point None -> None fallback [54.171391, -4.488502]
-  osm nodes 269721 ways 25893
-  route 2591 nodes -> 10475 points, 83.8 km
-dem Copernicus_DSM_COG_10_N53_00_W005_00_DEM (73, 1397) min nan max nan
+  osm nodes 267805 ways 25692
+  route 2575 nodes -> 10417 points, 83.34 km
+dem Copernicus_DSM_COG_10_N53_00_W005_00_DEM (67, 1397) min nan max nan
 dem Copernicus_DSM_COG_10_N54_00_W005_00_DEM (1598, 1397) min nan max nan
   elev 1.7 .. 425.9 smoothed 3.4 .. 425.6
-  places 59 forest 1173 vine 3 water 290 rivers 1250 coast 39 rails 130 removed {'reservoir': 12, 'aeroway': 118, 'industrial': 160, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 779 → 28 near + 6 far; cut by year {'late': 31, 'unknown': 29, 'former': 1, 'modern': 18, 'strict': 0, 'noname': 503, 'ruins': 37} [('castle', 'Замок Рашен'), ('castle', 'Башня Рефюдж'), ('ruins', 'Аббатство Рашен'), ('lighthouse', ''), ('church', 'Старая церковь Балло'), ('church', 'Приходская церковь св. Олейва'), ('church', 'Церковь св. Марии'), ('church', 'Приходская церковь Малеу'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Марии'), ('church', 'Церковь св. Марии'), ('church', 'Церковь св. Павла'), ('church', 'Церковь Баллюр'), ('church', 'Церковь св. Моолда')]
-  cover {1: 0.073, 2: 0.017, 3: 0.006, 4: 0.0}
-  palette {'meadow': [34, 61, 50], 'dry': [52, 74, 60], 'soil': [87, 97, 84], 'n': 13658}
-  -> m81r_highroads05.json 750 KB, 10475 points, 132 segments, bridges ['Ривер Гласс', 'Ду', 'Мидл Ривер', 'Крогга Ривер', '—', 'Сантон Бурн', '—', 'Силвер Бурн', 'Силвер Бурн', 'Фоксдейл Ривер', 'Неб', '—', '—', 'Салби', '—', '—', '—', '—', 'Глен Олдин Ривер', '—'] rails 4 coast 1
+  places 59 forest 1160 vine 3 water 290 rivers 1233 coast 39 rails 130 removed {'reservoir': 12, 'aeroway': 118, 'industrial': 159, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 779 → 28 near + 6 far; cut by year {'late': 31, 'unknown': 29, 'former': 1, 'modern': 18, 'strict': 0, 'noname': 503, 'ruins': 37} [('castle', 'Замок Рашен'), ('castle', 'Башня Рефюдж'), ('ruins', 'Аббатство Рашен'), ('lighthouse', ''), ('church', 'Старая церковь Балло'), ('church', 'Церковь св. Марии'), ('church', 'Приходская церковь св. Олейва'), ('church', 'Приходская церковь Малеу'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Марии'), ('church', 'Церковь св. Павла'), ('church', 'Церковь Баллюр'), ('church', 'Церковь св. Моолда'), ('church', 'Церковь св. Марии')]
+  cover {1: 0.073, 2: 0.017, 3: 0.007, 4: 0.0}
+  palette {'meadow': [34, 61, 50], 'dry': [53, 75, 61], 'soil': [89, 99, 85], 'n': 13602}
+  -> m81r_highroads05.json 745 KB, 10417 points, 135 segments, bridges ['Ривер Гласс', 'Ду', 'Мидл Ривер', 'Крогга Ривер', '—', 'Сантон Бурн', '—', 'Силвер Бурн', 'Силвер Бурн', 'Неб', '—', 'Салби', '—', '—', '—', '—', '—', 'Глен Олдин Ривер', '—'] rails 4 coast 1
