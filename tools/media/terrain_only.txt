@@ -1,8 +1,8 @@
-# только эти места (пусто или нет файла — все); 0.81 · трассы, 81.Т21 — выгрузки дорог: Макао (Гия), Бель-Айл, Кристал-Пэлас, аэродромы
-m81d_belle_isle
-m81d_burke_lakefront
-m81d_crystal_palace
-m81d_diepholz
-m81d_macau_guia
-m81d_mainz_finthen
-m81d_wunstorf
+# только эти места (пусто или нет файла — все); 0.81 · трассы — Гия (Макао), Бель-Айл, Кристал-Пэлас, аэродромы (Fable)
+m81r_belle_isle_1992
+m81r_belle_isle_1998
+m81r_burke_lakefront_1990
+m81r_crystal_palace
+m81r_diepholz_1992
+m81r_macau_guia
+m81r_wunstorf
