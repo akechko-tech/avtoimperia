@@ -136,7 +136,7 @@ B81_KINDS.supercar80=b81Lite(X=>{const {M,S,hi,y}=X,V=(S.nv?null:b81Var(S)),T=V?
   const sc=vp(48,['#2a2a2c','#8a2a22','#c9b890','#4a3a2a','#6a6a70'],'#2a2a2c');
   [-1,1].forEach(sd=>s80Bucket(M,sd*sx,fy,0.0+dz,0.22,0.58,sc));
   b81Steer90(M,sx,0.68,0.3+dz,0.18,0.5,y);b81Column(M,{x:sx,y:0.64,z:0.34+dz,era:1990,fy,zp:0.6+dz});b81Inside(M,{x:sx,fy,zDash:0.46+dz,zHead:-0.12+dz,yHead:1.04,visor:'#2a2a2c',mini:1});
-  {const i0=M.F.length;X.drvF(sx,0.2,-0.22+dz,0.32+dz,0.68);b81Recline(M,i0,0.2,-0.22+dz,0.88,0.28);}b81Legs(X,sx,0.2,-0.22+dz,0.66+dz,0.2,'#2a2e36');
+  b81Sit(X,sx,0.2,-0.22+dz,0.32+dz,0.68,0.78,0.28,{zF:0.66+dz,yF:0.2,c:'#2a2e36'});
   M.eye=[sx,0.96,-0.14+dz];M.exh=[[0.2,0.28,z0]];return {len:[z0,z1],track:tR*2};});
 
 /* ===== лёгкий родстер 1989–1999 (b80): открытый кузов, сложенный верх, фары поднимаются ===== */
@@ -223,7 +223,7 @@ B81_KINDS.roadster80=b81Lite(X=>{const {M,S,hi,y}=X,V=(S.nv?null:b81Var(S)),T=V?
   const sc=vp(30,['#2a2a2c','#7a5638','#c9b890','#8a2a22'],'#2a2a2c');
   [-1,1].forEach(sd=>s80Bucket(M,sd*sx,fy,-0.08,0.2,0.5,sc));
   b81Steer90(M,sx,0.62,zWb-0.42,0.17,0.45,y);b81Column(M,{x:sx,y:0.58,z:zWb-0.38,era:1990,fy,zp:zWb-0.2});
-  {const i0=M.F.length;X.drvF(sx,fy,-0.24,zWb-0.44,0.62);b81Recline(M,i0,fy,-0.24,0.9,0.22);}b81Legs(X,sx,fy,-0.24,zWb-0.2,fy,'#2a2e36');
+  b81Sit(X,sx,fy,-0.24,zWb-0.44,0.62,0.9,0.22,{zF:zWb-0.2,yF:fy,c:'#2a2e36'});
   M.eye=[sx,1.0,-0.16];M.exh=[[0.4,0.26,z0]];return {len:[z0-0.0,z1+0.0],track:tt*2};});
 
 /* ===== формульная машина 1980–1999 ===== */
@@ -282,7 +282,8 @@ B81_KINDS.formula80=b81Lite(X=>{const {M,S,K,hi,y,col}=X,V=(S.nv?null:b81Var(S))
   // гонщик: комбинезон, закрытый шлем со стеклом; полулёжа глубоко (над бортом только шлем), тело не скручено; за головой — подголовник и обтекатель
   {const kit=Object.assign({},crewKit51(S,false),{top:'overall',coat:h&1?'#e8e4d8':nat||'#2a3a5a',belt:'#3a3a3c',cap:'helmet',hat:'#e8e4d8',goggles:false,scarf:0,tie:undefined,glove:'#d8d4c8'}),
     hcol=h%2?(nat||acc):'#f0eee6';
-    const P=f60Pilot(X,S,kit,{kind:'full',col:hcol,band:hcol===acc?'#f0eee6':acc},{sx,ss,zS,bT:rim-0.02,wy:sy+0.06,wz:sz+0.04});
+    const P=f60Pilot(X,S,kit,{kind:'full',col:hcol,band:hcol===acc?'#f0eee6':acc},{sx,ss,zS,bT:rim+0.1,wy:sy+0.06,wz:sz+0.04});
+    if(hi)b81Legs(X,sx,ss,zS,zc1+0.5,ss+0.04,kit.coat,{kneeMax:rim-0.12,reach:0.97,sp:0.5,rs:0.8});   // 15.12: ноги в носу, колени подняты, ступни выше таза
     f60Hump(X,col,P,{rim,eC,up:0.17,zEnd:zc0-0.9,w:E===0?0.17:0.15});
     M.eye=P.eye;}
   // номер в круге: нос сверху, борта у кокпита, капот двигателя; полоса цвета страны
@@ -303,7 +304,7 @@ function s80Lo(X,o){const {M,col}=X,{z0,z1}=o,st=[];X.setWt(o.wn||'disc');o.whee
   mLoft2(M,C,'#4a5e68','glass',{wrap:true,two:true});mRBox(M,-cw(c.zWt)*0.7,c.yR(c.zWt)-0.02,c.zRt-0.1,cw(c.zWt)*0.7,c.yR(c.zWt)+0.006,c.zWt+0.04,0.01,c.roof,'paint');
   o.lamps.forEach(([x,y,z,r])=>{MTAG.l=2;mLathe(M,[x,y,z],'z',[[r,0],[0.001,r*0.5]],6,'#eef0ea','lens');MTAG.l=0;});
   [-1,1].forEach(sd=>{MTAG.l=1;mFace(M,[[sd*o.tail[0]-0.1,o.tail[1]-0.04,z0-0.004],[sd*o.tail[0]+0.1,o.tail[1]-0.04,z0-0.004],[sd*o.tail[0]+0.1,o.tail[1]+0.04,z0-0.004],[sd*o.tail[0]-0.1,o.tail[1]+0.04,z0-0.004]].map(q=>q),'#b3140c','lens',[0,o.tail[1],z0+1]);MTAG.l=0;M.lamps.push([sd*o.tail[0],o.tail[1],z0-0.02]);});
-  const d=o.drv;X.steer(d.x,d.sy,d.sz,d.sr,d.st);{const i0=M.F.length;X.drvF(d.x,d.y,d.z,d.hz,d.hy);if(d.rec)b81Recline(M,i0,d.y,d.z,d.rec[0],d.rec[1]);}M.eye=o.eye;M.exh=[[0.2,0.28,z0]];return {len:o.len,track:o.track};}
+  const d=o.drv;X.steer(d.x,d.sy,d.sz,d.sr,d.st);if(d.rec)b81Sit(X,d.x,d.y,d.z,d.hz,d.hy,d.rec[0],d.rec[1]);else X.drvF(d.x,d.y,d.z,d.hz,d.hy);M.eye=o.eye;M.exh=[[0.2,0.28,z0]];return {len:o.len,track:o.track};}
 
 // плавный овальный нос в плане: полуширина от hw до 0 на длине L (p=2 — эллипс, меньше — острее)
 function f80NoseW(z1,hw,L,p){const P=[];[1,0.72,0.5,0.32,0.18,0.08,0.025].forEach(f=>{P.push([z1-L*f,hw*Math.pow(Math.max(0,1-Math.pow(1-f,p)),1/p)]);});P.push([z1,0]);return P;}
@@ -375,5 +376,5 @@ B81_KINDS.proto80=b81Lite(X=>{const {M,S,hi,y,col}=X,V=(S.nv?null:b81Var(S)),vs=
   const sc=E===0?'#4a3a2a':'#2a2a2c';s80Bucket(M,sx,fy,0.0,0.2,0.56,sc);if(E===0)s80Bucket(M,-sx,fy,0.0,0.2,0.56,sc);else if(E===1)mRBox(M,-sx-0.2,fy,-0.5,-sx+0.2,fy+0.5,0.1,0.05,sc,'leather',1);
   if(hi)[-1,1].forEach(sd=>b81Tube(M,[[sd*0.5,0.26,-0.9],[sd*0.52,0.96,-0.86],[sd*0.34,roof-0.03,-0.1]],0.014,'#8a8e94','metal',6));   // каркас безопасности
   b81Steer(M,sx,0.66,dd+0.04,0.17,0.45,E===0?1962:1973);b81Column(M,{x:sx,y:0.62,z:dd+0.1,era:E===0?1962:1973,fy,zp:dd+0.3});b81Inside(M,{x:sx,fy,zDash:dd,zHead:-0.12,yHead:roof+0.0,visor:'#2a2a2c',mini:1});
-  {const i0=M.F.length;X.drvF(sx,0.2,-0.2,dd+0.06,0.66);b81Recline(M,i0,0.2,-0.2,0.88,0.28);}b81Legs(X,sx,0.2,-0.2,dd+0.2,0.2,'#2a2e36');
+  b81Sit(X,sx,0.2,-0.2,dd+0.06,0.66,0.78,0.28,{zF:dd+0.2,yF:0.2,c:'#2a2e36'});
   M.eye=[sx,0.94,-0.12];M.eyeDown=0.4;M.exh=[[0.18,0.3,z0]];return {len:[z0,z1],track:t*2+0.14};});
