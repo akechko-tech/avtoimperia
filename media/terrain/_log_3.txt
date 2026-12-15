@@ -1,26 +1,147 @@
-==== terrain m81s_magdalena_mixhuca_2070 Autódromo Hermanos Rodríguez 1974
+==== terrain m81d_burke_lakefront Аэропорт Берк-Лейкфронт, Кливленд 1975
+  point None -> None fallback [41.5175, -81.68333]
+  osm nodes 109501 ways 4486
+dem Copernicus_DSM_COG_10_N41_00_W082_00_DEM (705, 884) min 161.32266235351562 max 320.8094787597656
+  elev 170.0 .. 192.5 smoothed 175.9 .. 175.9
+  places 1 forest 26 vine 0 water 3 rivers 2 coast 0 rails 76 removed {'reservoir': 1, 'aeroway': 54, 'industrial': 67, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 42 → 6 near + 1 far; cut by year {'late': 3, 'unknown': 13, 'former': 0, 'modern': 0, 'strict': 18, 'noname': 1, 'ruins': 0} [('cathedral', 'Собор св. Иоанна Евангелиста'), ('church', 'Католическая церковь св. Петра'), ('lighthouse', 'Маяк'), ('church', 'Церковь Олд Стоун'), ('lighthouse', 'Маяк Клевеланд Ист Пиерхид Лайт'), ('church', 'Церковь Джосафат Артс Холл'), ('church', 'Епископальная церковь св. Иоанна')]
+  cover {1: 0.009, 2: 0.148, 3: 0.021, 4: 0.0}
+  palette {'meadow': [47, 65, 55], 'dry': [109, 107, 88], 'soil': [164, 159, 138], 'n': 511}
+  osm81 dump 2835 ways
+  -> m81d_burke_lakefront.json 744 KB, 475 points, 7 segments, bridges [] rails 0 coast 0
+==== terrain m81d_mainz_finthen Аэродром Майнц-Финтен 1975
+  point None -> None fallback [49.968187, 8.1484714]
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 17490 ways 2447
+dem Copernicus_DSM_COG_10_N49_00_E008_00_DEM (485, 1023) min nan max nan
+dem Copernicus_DSM_COG_10_N50_00_E008_00_DEM (256, 682) min nan max nan
+  elev 219.3 .. 231.5 smoothed 224.9 .. 224.9
+  places 3 forest 28 vine 528 water 0 rivers 31 coast 0 rails 0 removed {'reservoir': 2, 'aeroway': 50, 'industrial': 11, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 46 → 11 near + 6 far; cut by year {'late': 2, 'unknown': 8, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 5, 'ruins': 1} [('church', 'Церковь св. Мартина'), ('church', 'Церковь св. Мартина'), ('ruins', 'Вокзал Альтер Фестунгсбан-Умладе'), ('church', 'Евангелическая церковь'), ('church', 'Церковь Шмерцен Маринс'), ('church', 'Церковь Дитрих-Бонхёффер-Хаус'), ('obelisk', 'Памятник Кригер'), ('church', ''), ('monument', 'Памятник'), ('chapel', 'Часовня'), ('chapel', ''), ('castle', 'Замок Виндек Хайдесхайм'), ('palace', 'Вальдтхаузен'), ('castle', 'Замок Штадек')]
+  cover {1: 0.11, 2: 0.013, 3: 0.0, 4: 0.342}
+  palette {'meadow': [39, 61, 48], 'dry': [56, 75, 59], 'soil': [117, 117, 99], 'n': 640}
+  osm81 dump 1187 ways
+  -> m81d_mainz_finthen.json 379 KB, 475 points, 8 segments, bridges [] rails 0 coast 0
+==== terrain m81s_hidden_valley_raceway Hidden Valley Raceway 1998
+  point None -> None fallback [-12.447533, 130.906193]
+  point None -> None fallback [-12.44739, 130.906382]
+  point None -> None fallback [-12.447259, 130.906464]
+  point None -> None fallback [-12.447124, 130.906502]
+  point None -> None fallback [-12.445688, 130.906442]
+  point None -> None fallback [-12.445551, 130.906482]
+  point None -> None fallback [-12.445473, 130.906604]
+  point None -> None fallback [-12.445466, 130.906688]
+  point None -> None fallback [-12.445488, 130.906773]
+  point None -> None fallback [-12.445535, 130.906839]
+  point None -> None fallback [-12.445623, 130.906891]
+  point None -> None fallback [-12.446723, 130.907123]
+  point None -> None fallback [-12.447217, 130.907193]
+  point None -> None fallback [-12.447403, 130.90724]
+  point None -> None fallback [-12.44755, 130.907381]
+  point None -> None fallback [-12.447602, 130.907575]
+  point None -> None fallback [-12.447574, 130.907716]
+  point None -> None fallback [-12.447086, 130.909016]
+  point None -> None fallback [-12.447061, 130.909152]
+  point None -> None fallback [-12.447033, 130.909708]
+  point None -> None fallback [-12.446855, 130.910159]
+  point None -> None fallback [-12.446728, 130.910415]
+  point None -> None fallback [-12.446587, 130.910617]
+  point None -> None fallback [-12.445699, 130.911573]
+  point None -> None fallback [-12.445563, 130.911782]
+  point None -> None fallback [-12.445541, 130.911945]
+  point None -> None fallback [-12.445577, 130.912113]
+  point None -> None fallback [-12.44565, 130.912232]
+  point None -> None fallback [-12.445763, 130.912321]
+  point None -> None fallback [-12.44589, 130.912371]
+  point None -> None fallback [-12.446056, 130.912372]
+  point None -> None fallback [-12.446238, 130.912293]
+  point None -> None fallback [-12.446372, 130.912148]
+  point None -> None fallback [-12.447356, 130.90998]
+  point None -> None fallback [-12.450225, 130.903493]
+  point None -> None fallback [-12.450219, 130.903358]
+  point None -> None fallback [-12.450127, 130.90323]
+  point None -> None fallback [-12.449872, 130.903058]
+  point None -> None fallback [-12.449721, 130.903003]
+  point None -> None fallback [-12.449077, 130.903088]
+  point None -> None fallback [-12.448392, 130.902989]
+  point None -> None fallback [-12.448212, 130.903067]
+  point None -> None fallback [-12.44798, 130.903271]
+  point None -> None fallback [-12.447898, 130.903363]
+  point None -> None fallback [-12.447849, 130.903493]
+  point None -> None fallback [-12.447739, 130.904366]
+  point None -> None fallback [-12.447842, 130.905467]
+  point None -> None fallback [-12.447533, 130.906193]
+  osm nodes 13866 ways 1310
+dem Copernicus_DSM_COG_10_S13_00_E130_00_DEM (672, 699) min nan max nan
+  elev 8.2 .. 18.5 smoothed 8.5 .. 18.1
+  places 0 forest 50 vine 0 water 17 rivers 75 coast 1 rails 17 removed {'reservoir': 9, 'aeroway': 10, 'industrial': 24, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 3 → 0 near + 1 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 1, 'ruins': 0} [('cathedral', 'Собор св. Марии')]
+  cover {1: 0.149, 2: 0.0, 3: 0.006, 4: 0.0}
+  palette {'meadow': [48, 55, 49], 'dry': [85, 81, 69], 'soil': [130, 111, 91], 'n': 472}
+  -> m81s_hidden_valley_raceway.json 39 KB, 354 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_magdalena_mixhuca_4350 Autódromo Hermanos Rodríguez 1974
   point None -> None fallback [19.403753, -99.094922]
   point None -> None fallback [19.403549, -99.093417]
   point None -> None fallback [19.40357, -99.09323]
   point None -> None fallback [19.40362, -99.093062]
-  point None -> None fallback [19.403746, -99.092895]
-  point None -> None fallback [19.403769, -99.092803]
-  point None -> None fallback [19.403734, -99.092733]
-  point None -> None fallback [19.403521, -99.092698]
-  point None -> None fallback [19.403455, -99.092658]
-  point None -> None fallback [19.403389, -99.092238]
-  point None -> None fallback [19.403457, -99.091932]
-  point None -> None fallback [19.403527, -99.091725]
-  point None -> None fallback [19.403634, -99.091521]
-  point None -> None fallback [19.403863, -99.091242]
-  point None -> None fallback [19.404011, -99.091117]
-  point None -> None fallback [19.404196, -99.091024]
-  point None -> None fallback [19.404393, -99.090952]
-  point None -> None fallback [19.404654, -99.090909]
-  point None -> None fallback [19.404841, -99.090905]
-  point None -> None fallback [19.40514, -99.090965]
-  point None -> None fallback [19.405341, -99.091049]
-  point None -> None fallback [19.405616, -99.091244]
+  point None -> None fallback [19.40376, -99.09287]
+  point None -> None fallback [19.403763, -99.092774]
+  point None -> None fallback [19.403697, -99.09272]
+  point None -> None fallback [19.403486, -99.092685]
+  point None -> None fallback [19.403441, -99.092624]
+  point None -> None fallback [19.403323, -99.091736]
+  point None -> None fallback [19.403247, -99.091366]
+  point None -> None fallback [19.403156, -99.091116]
+  point None -> None fallback [19.402711, -99.090239]
+  point None -> None fallback [19.402529, -99.090069]
+  point None -> None fallback [19.402049, -99.089955]
+  point None -> None fallback [19.402015, -99.089921]
+  point None -> None fallback [19.402011, -99.089863]
+  point None -> None fallback [19.402033, -99.089662]
+  point None -> None fallback [19.401901, -99.089627]
+  point None -> None fallback [19.401775, -99.089563]
+  point None -> None fallback [19.401659, -99.089409]
+  point None -> None fallback [19.401616, -99.089198]
+  point None -> None fallback [19.401484, -99.088136]
+  point None -> None fallback [19.401429, -99.087931]
+  point None -> None fallback [19.401352, -99.087785]
+  point None -> None fallback [19.401167, -99.087589]
+  point None -> None fallback [19.401046, -99.087518]
+  point None -> None fallback [19.400776, -99.087409]
+  point None -> None fallback [19.400598, -99.087282]
+  point None -> None fallback [19.400495, -99.087156]
+  point None -> None fallback [19.400161, -99.086592]
+  point None -> None fallback [19.400017, -99.086518]
+  point None -> None fallback [19.397368, -99.086875]
+  point None -> None fallback [19.39728, -99.08688]
+  point None -> None fallback [19.397218, -99.086855]
+  point None -> None fallback [19.397109, -99.086673]
+  point None -> None fallback [19.397111, -99.086597]
+  point None -> None fallback [19.397147, -99.086527]
+  point None -> None fallback [19.397712, -99.085702]
+  point None -> None fallback [19.397811, -99.085653]
+  point None -> None fallback [19.397889, -99.085674]
+  point None -> None fallback [19.397926, -99.085707]
+  point None -> None fallback [19.398168, -99.086132]
+  point None -> None fallback [19.398243, -99.08617]
+  point None -> None fallback [19.398323, -99.086162]
+  point None -> None fallback [19.398941, -99.085714]
+  point None -> None fallback [19.399686, -99.085214]
+  point None -> None fallback [19.40225, -99.083573]
+  point None -> None fallback [19.402496, -99.083432]
+  point None -> None fallback [19.402958, -99.083232]
+  point None -> None fallback [19.403378, -99.083119]
+  point None -> None fallback [19.403705, -99.083073]
+  point None -> None fallback [19.403779, -99.08312]
+  point None -> None fallback [19.403954, -99.083471]
+  point None -> None fallback [19.40401, -99.083516]
+  point None -> None fallback [19.404681, -99.083423]
+  point None -> None fallback [19.404796, -99.083491]
+  point None -> None fallback [19.404895, -99.083904]
+  point None -> None fallback [19.405065, -99.084971]
+  point None -> None fallback [19.405505, -99.088366]
+  point None -> None fallback [19.405708, -99.090362]
   point None -> None fallback [19.405829, -99.091329]
   point None -> None fallback [19.405887, -99.091381]
   point None -> None fallback [19.405885, -99.091801]
@@ -59,45 +180,12 @@
   point None -> None fallback [19.403875, -99.095022]
   point None -> None fallback [19.403825, -99.095001]
   point None -> None fallback [19.403753, -99.094922]
-  osm nodes 28943 ways 6729
-dem Copernicus_DSM_COG_10_N19_00_W100_00_DEM (666, 709) min nan max nan
-  elev 2226.7 .. 2236.0 smoothed 2228.6 .. 2234.3
-  places 0 forest 32 vine 0 water 5 rivers 3 coast 0 rails 4 removed {'reservoir': 1, 'aeroway': 361, 'industrial': 89, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 83 → 0 near + 3 far; cut by year {'late': 1, 'unknown': 22, 'former': 0, 'modern': 0, 'strict': 56, 'noname': 0, 'ruins': 0} [('cathedral', 'Кафедральный собор в Мехико'), ('palace', 'Национальный дворец'), ('palace', 'Дворец Конд Д Буенависта')]
-  cover {1: 0.014, 2: 0.0, 3: 0.009, 4: 0.0}
-  palette {'meadow': [79, 76, 65], 'dry': [147, 139, 125], 'soil': [111, 102, 90], 'n': 344}
-  -> m81s_magdalena_mixhuca_2070.json 32 KB, 255 points, 1 segments, bridges [] rails 0 coast 0
-==== terrain m81s_sharon_speedway Sharon Speedway 1954
-  point None -> None fallback [41.306023, -80.548714]
-  point None -> None fallback [41.306292, -80.54873]
-  point None -> None fallback [41.306433, -80.548771]
-  point None -> None fallback [41.306612, -80.548919]
-  point None -> None fallback [41.306726, -80.54914]
-  point None -> None fallback [41.306762, -80.549257]
-  point None -> None fallback [41.306786, -80.549526]
-  point None -> None fallback [41.306729, -80.549804]
-  point None -> None fallback [41.306616, -80.55002]
-  point None -> None fallback [41.306538, -80.550105]
-  point None -> None fallback [41.306357, -80.550224]
-  point None -> None fallback [41.306257, -80.550249]
-  point None -> None fallback [41.305567, -80.550259]
-  point None -> None fallback [41.305221, -80.55022]
-  point None -> None fallback [41.305042, -80.550097]
-  point None -> None fallback [41.304966, -80.550008]
-  point None -> None fallback [41.304855, -80.549789]
-  point None -> None fallback [41.304825, -80.549653]
-  point None -> None fallback [41.304804, -80.54951]
-  point None -> None fallback [41.304832, -80.549242]
-  point None -> None fallback [41.304869, -80.549126]
-  point None -> None fallback [41.304987, -80.548908]
-  point None -> None fallback [41.305169, -80.548765]
-  point None -> None fallback [41.30531, -80.548729]
-  point None -> None fallback [41.306023, -80.548714]
-  osm nodes 6645 ways 465
-dem Copernicus_DSM_COG_10_N41_00_W081_00_DEM (662, 859) min 253.36053466796875 max 412.6416015625
-  elev 343.7 .. 346.3 smoothed 345.0 .. 345.7
-  places 2 forest 31 vine 3 water 16 rivers 21 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 10, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 5 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 3, 'former': 0, 'modern': 0, 'strict': 2, 'noname': 0, 'ruins': 0} []
-  cover {1: 0.625, 2: 0.004, 3: 0.005, 4: 0.012}
-  palette {'meadow': [34, 57, 44], 'dry': [91, 90, 61], 'soil': [134, 131, 103], 'n': 96}
-  -> m81s_sharon_speedway.json 29 KB, 72 points, 1 segments, bridges [] rails 0 coast 0
+  osm nodes 34391 ways 8253
+dem Copernicus_DSM_COG_10_N19_00_W100_00_DEM (688, 710) min nan max nan
+dem Copernicus_DSM_COG_10_N19_00_W099_00_DEM (688, 63) min nan max nan
+  elev 2227.2 .. 2232.5 smoothed 2228.3 .. 2231.4
+  places 0 forest 32 vine 0 water 5 rivers 3 coast 0 rails 4 removed {'reservoir': 2, 'aeroway': 366, 'industrial': 94, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 88 → 0 near + 3 far; cut by year {'late': 1, 'unknown': 22, 'former': 0, 'modern': 0, 'strict': 61, 'noname': 0, 'ruins': 0} [('cathedral', 'Кафедральный собор в Мехико'), ('palace', 'Национальный дворец'), ('palace', 'Дворец Конд Д Буенависта')]
+  cover {1: 0.011, 2: 0.0, 3: 0.009, 4: 0.0}
+  palette {'meadow': [77, 76, 63], 'dry': [109, 101, 86], 'soil': [145, 136, 120], 'n': 720}
+  -> m81s_magdalena_mixhuca_4350.json 42 KB, 538 points, 3 segments, bridges [] rails 0 coast 0

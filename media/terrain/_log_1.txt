@@ -1,84 +1,38 @@
-==== terrain m81s_laguna_seca WeatherTech Raceway Laguna Seca 1978
-  point None -> None fallback [36.586942, -121.750517]
-  point None -> None fallback [36.586462, -121.752555]
-  point None -> None fallback [36.586451, -121.752752]
-  point None -> None fallback [36.586501, -121.752939]
-  point None -> None fallback [36.586603, -121.753085]
-  point None -> None fallback [36.586691, -121.753155]
-  point None -> None fallback [36.588558, -121.754381]
-  point None -> None fallback [36.588621, -121.75444]
-  point None -> None fallback [36.588645, -121.754499]
-  point None -> None fallback [36.588643, -121.754603]
-  point None -> None fallback [36.588612, -121.754663]
-  point None -> None fallback [36.586111, -121.756918]
-  point None -> None fallback [36.584903, -121.757602]
-  point None -> None fallback [36.584533, -121.757746]
-  point None -> None fallback [36.584261, -121.757775]
-  point None -> None fallback [36.58361, -121.757775]
-  point None -> None fallback [36.582719, -121.75772]
-  point None -> None fallback [36.582571, -121.757612]
-  point None -> None fallback [36.582492, -121.757408]
-  point None -> None fallback [36.582501, -121.757217]
-  point None -> None fallback [36.582549, -121.757048]
-  point None -> None fallback [36.582679, -121.756904]
-  point None -> None fallback [36.582836, -121.756862]
-  point None -> None fallback [36.583426, -121.757069]
-  point None -> None fallback [36.583733, -121.75711]
-  point None -> None fallback [36.584042, -121.757106]
-  point None -> None fallback [36.584733, -121.756949]
-  point None -> None fallback [36.584858, -121.756839]
-  point None -> None fallback [36.584942, -121.756669]
-  point None -> None fallback [36.584966, -121.756539]
-  point None -> None fallback [36.584958, -121.756408]
-  point None -> None fallback [36.584527, -121.754192]
-  point None -> None fallback [36.584473, -121.754069]
-  point None -> None fallback [36.58436, -121.753918]
-  point None -> None fallback [36.584231, -121.753827]
-  point None -> None fallback [36.584086, -121.753786]
-  point None -> None fallback [36.583039, -121.753679]
-  point None -> None fallback [36.58261, -121.753688]
-  point None -> None fallback [36.582062, -121.753828]
-  point None -> None fallback [36.580519, -121.754377]
-  point None -> None fallback [36.580311, -121.75438]
-  point None -> None fallback [36.580123, -121.754276]
-  point None -> None fallback [36.580019, -121.754128]
-  point None -> None fallback [36.57994, -121.753898]
-  point None -> None fallback [36.579915, -121.753708]
-  point None -> None fallback [36.579922, -121.753435]
-  point None -> None fallback [36.580371, -121.750018]
-  point None -> None fallback [36.580428, -121.749885]
-  point None -> None fallback [36.581123, -121.749427]
-  point None -> None fallback [36.581357, -121.749332]
-  point None -> None fallback [36.581598, -121.749272]
-  point None -> None fallback [36.581984, -121.749228]
-  point None -> None fallback [36.582661, -121.749224]
-  point None -> None fallback [36.583341, -121.749183]
-  point None -> None fallback [36.58398, -121.749221]
-  point None -> None fallback [36.584178, -121.749191]
-  point None -> None fallback [36.584675, -121.749009]
-  point None -> None fallback [36.584785, -121.748991]
-  point None -> None fallback [36.584879, -121.749031]
-  point None -> None fallback [36.584913, -121.749083]
-  point None -> None fallback [36.584975, -121.749446]
-  point None -> None fallback [36.58505, -121.749539]
-  point None -> None fallback [36.585099, -121.749564]
-  point None -> None fallback [36.585556, -121.749643]
-  point None -> None fallback [36.586104, -121.749601]
-  point None -> None fallback [36.586368, -121.749651]
-  point None -> None fallback [36.586601, -121.749755]
-  point None -> None fallback [36.58676, -121.749909]
-  point None -> None fallback [36.586877, -121.750088]
-  point None -> None fallback [36.586948, -121.75034]
-  point None -> None fallback [36.586942, -121.750517]
-  osm nodes 21165 ways 984
-dem Copernicus_DSM_COG_10_N36_00_W122_00_DEM (686, 833) min 0.0 max 833.128173828125
-  elev 227.7 .. 282.7 smoothed 228.0 .. 281.2
-  places 3 forest 3 vine 1 water 32 rivers 204 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 2, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 2 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 2, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
-  cover {1: 0.008, 2: 0.004, 3: 0.011, 4: 0.0}
-  palette {'meadow': [187, 160, 129], 'dry': [90, 75, 60], 'soil': [140, 116, 94], 'n': 588}
-  -> m81s_laguna_seca.json 37 KB, 444 points, 5 segments, bridges [] rails 0 coast 0
-==== terrain m81s_magdalena_mixhuca_4710 Autódromo Hermanos Rodríguez 1974
+==== terrain m81d_amaroo Амару-Парк 1975
+  point None -> None fallback [-33.65083, 150.93361]
+  osm nodes 15462 ways 861
+dem Copernicus_DSM_COG_10_S34_00_E150_00_DEM (705, 656) min nan max nan
+dem Copernicus_DSM_COG_10_S34_00_E151_00_DEM (705, 178) min nan max nan
+  elev 24.6 .. 70.5 smoothed 52.0 .. 52.0
+  places 0 forest 30 vine 0 water 15 rivers 25 coast 0 rails 0 removed {'reservoir': 4, 'aeroway': 0, 'industrial': 6, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 2 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 1, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.225, 2: 0.0, 3: 0.006, 4: 0.0}
+  palette {'meadow': [39, 46, 40], 'dry': [63, 66, 55], 'soil': [89, 90, 74], 'n': 637}
+  osm81 dump 534 ways
+  -> m81d_amaroo.json 263 KB, 475 points, 12 segments, bridges [] rails 0 coast 0
+==== terrain m81d_long_beach Лонг-Бич, городская трасса 1975
+  point None -> None fallback [33.76639, -118.19278]
+  osm nodes 18448 ways 4005
+dem Copernicus_DSM_COG_10_N33_00_W119_00_DEM (705, 800) min -8.03975772857666 max 110.38111114501953
+  elev -0.2 .. 18.6 smoothed 11.1 .. 11.1
+  places 1 forest 3 vine 0 water 8 rivers 1 coast 9 rails 6 removed {'reservoir': 1, 'aeroway': 24, 'industrial': 26, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 33 → 20 near + 2 far; cut by year {'late': 5, 'unknown': 1, 'former': 1, 'modern': 0, 'strict': 2, 'noname': 1, 'ruins': 0} [('lighthouse', 'Маяк Лионс'), ('church', 'Конгрегационалистская церковь'), ('church', 'Первая церковь Христа'), ('church', 'Церковь Секонд Самоан Чурч'), ('church', 'Епископальная церковь св. Луки'), ('church', 'Пресвитерианская церковь Ковенант'), ('church', 'Церковь Христа'), ('church', 'Церковь св. Антония'), ('church', 'Первая лютеранская церковь'), ('church', 'Церковь Фирст Фриендс'), ('church', 'Баптистская церковь Фриендшип'), ('church', 'Адвентистская церковь'), ('church', 'Церковь св. Иоанна Крестителя'), ('church', 'Церковь Христа')]
+  cover {1: 0.001, 2: 0.136, 3: 0.062, 4: 0.0}
+  palette {'meadow': [54, 63, 56], 'dry': [128, 123, 102], 'soil': [175, 166, 141], 'n': 586}
+  osm81 dump 3733 ways
+  -> m81d_long_beach.json 912 KB, 475 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81d_toronto Торонто, Эксибишн-Плейс 1975
+  point None -> None fallback [43.63278, -79.41611]
+  osm nodes 94334 ways 6035
+dem Copernicus_DSM_COG_10_N43_00_W080_00_DEM (705, 913) min 53.18608474731445 max 206.09182739257812
+  elev 73.5 .. 100.2 smoothed 82.9 .. 82.9
+  places 1 forest 68 vine 0 water 17 rivers 5 coast 0 rails 338 removed {'reservoir': 6, 'aeroway': 68, 'industrial': 175, 'motorway': 0, 'rail_after_year': 1}
+  landmarks 140 → 28 near + 6 far; cut by year {'late': 8, 'unknown': 29, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 14, 'ruins': 0} [('cathedral', 'Собор св. Иоанна'), ('lighthouse', 'Маяк Квин Уарф'), ('cathedral', 'Собор Благовещения Девы'), ('fort', 'Форт Йорк Натионал Хисторик Сайт'), ('church', 'Англиканская церковь св. Матиаса'), ('church', 'Католическая церковь св. Марии'), ('church', 'Церковь св. Марка'), ('church', 'Церковь Святого Семейства'), ('church', 'Церковь св. Станислоса'), ('church', 'Церковь св. Франциска'), ('church', 'Англиканская церковь св. Анны'), ('church', 'Церковь Фирст Руссиан Конгрегатион'), ('church', 'Объединённая церковь Колледж Стрит'), ('church', 'Католическая церковь св. Елены')]
+  cover {1: 0.036, 2: 0.086, 3: 0.002, 4: 0.0}
+  palette {'meadow': [68, 74, 64], 'dry': [119, 116, 101], 'soil': [168, 161, 143], 'n': 512}
+  osm81 dump 4207 ways
+  -> m81d_toronto.json 1073 KB, 475 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_magdalena_mixhuca_3960 Autódromo Hermanos Rodríguez 1974
   point None -> None fallback [19.403753, -99.094922]
   point None -> None fallback [19.403549, -99.093417]
   point None -> None fallback [19.403584, -99.093166]
@@ -100,41 +54,39 @@ dem Copernicus_DSM_COG_10_N36_00_W122_00_DEM (686, 833) min 0.0 max 833.12817382
   point None -> None fallback [19.401901, -99.089627]
   point None -> None fallback [19.401775, -99.089563]
   point None -> None fallback [19.401659, -99.089409]
-  point None -> None fallback [19.401462, -99.088028]
+  point None -> None fallback [19.401616, -99.089198]
+  point None -> None fallback [19.401484, -99.088136]
   point None -> None fallback [19.401397, -99.087859]
   point None -> None fallback [19.401304, -99.087725]
-  point None -> None fallback [19.401108, -99.08755]
+  point None -> None fallback [19.401167, -99.087589]
+  point None -> None fallback [19.401046, -99.087518]
   point None -> None fallback [19.400776, -99.087409]
   point None -> None fallback [19.400598, -99.087282]
   point None -> None fallback [19.400495, -99.087156]
-  point None -> None fallback [19.400161, -99.086592]
-  point None -> None fallback [19.400017, -99.086518]
-  point None -> None fallback [19.397368, -99.086875]
-  point None -> None fallback [19.39728, -99.08688]
-  point None -> None fallback [19.397218, -99.086855]
-  point None -> None fallback [19.39712, -99.086702]
-  point None -> None fallback [19.397111, -99.086597]
-  point None -> None fallback [19.397147, -99.086527]
-  point None -> None fallback [19.397744, -99.085674]
-  point None -> None fallback [19.397811, -99.085653]
-  point None -> None fallback [19.397889, -99.085674]
-  point None -> None fallback [19.397926, -99.085707]
-  point None -> None fallback [19.398168, -99.086132]
-  point None -> None fallback [19.398243, -99.08617]
-  point None -> None fallback [19.398323, -99.086162]
+  point None -> None fallback [19.400209, -99.086656]
+  point None -> None fallback [19.40011, -99.08655]
+  point None -> None fallback [19.399966, -99.086517]
+  point None -> None fallback [19.399116, -99.086634]
+  point None -> None fallback [19.398968, -99.086612]
+  point None -> None fallback [19.39883, -99.086552]
+  point None -> None fallback [19.398736, -99.08646]
+  point None -> None fallback [19.398657, -99.086274]
+  point None -> None fallback [19.398647, -99.086072]
+  point None -> None fallback [19.398684, -99.085946]
+  point None -> None fallback [19.398791, -99.085826]
   point None -> None fallback [19.398941, -99.085714]
   point None -> None fallback [19.399686, -99.085214]
   point None -> None fallback [19.40225, -99.083573]
   point None -> None fallback [19.402496, -99.083432]
   point None -> None fallback [19.402958, -99.083232]
   point None -> None fallback [19.403378, -99.083119]
-  point None -> None fallback [19.40373, -99.083077]
-  point None -> None fallback [19.403802, -99.083158]
+  point None -> None fallback [19.403705, -99.083073]
+  point None -> None fallback [19.403779, -99.08312]
   point None -> None fallback [19.403954, -99.083471]
   point None -> None fallback [19.40401, -99.083516]
   point None -> None fallback [19.404681, -99.083423]
-  point None -> None fallback [19.404754, -99.083451]
-  point None -> None fallback [19.40482, -99.083538]
+  point None -> None fallback [19.404796, -99.083491]
+  point None -> None fallback [19.404895, -99.083904]
   point None -> None fallback [19.405065, -99.084971]
   point None -> None fallback [19.405505, -99.088366]
   point None -> None fallback [19.405708, -99.090362]
@@ -144,29 +96,17 @@ dem Copernicus_DSM_COG_10_N36_00_W122_00_DEM (686, 833) min 0.0 max 833.12817382
   point None -> None fallback [19.406374, -99.09554]
   point None -> None fallback [19.406393, -99.095903]
   point None -> None fallback [19.406364, -99.096073]
+  point None -> None fallback [19.406274, -99.096287]
   point None -> None fallback [19.40622, -99.096372]
   point None -> None fallback [19.406034, -99.096566]
-  point None -> None fallback [19.40577, -99.096749]
-  point None -> None fallback [19.405569, -99.096838]
-  point None -> None fallback [19.405399, -99.096871]
-  point None -> None fallback [19.405, -99.096878]
-  point None -> None fallback [19.404753, -99.096823]
-  point None -> None fallback [19.404457, -99.096669]
-  point None -> None fallback [19.404321, -99.096556]
-  point None -> None fallback [19.404206, -99.096425]
-  point None -> None fallback [19.40403, -99.096166]
-  point None -> None fallback [19.403926, -99.095913]
-  point None -> None fallback [19.40385, -99.095588]
-  point None -> None fallback [19.403852, -99.095437]
-  point None -> None fallback [19.403878, -99.095335]
-  point None -> None fallback [19.403975, -99.095265]
-  point None -> None fallback [19.404472, -99.095183]
-  point None -> None fallback [19.404515, -99.095194]
-  point None -> None fallback [19.404849, -99.09544]
-  point None -> None fallback [19.404884, -99.095873]
-  point None -> None fallback [19.404899, -99.095932]
-  point None -> None fallback [19.40498, -99.095976]
-  point None -> None fallback [19.405038, -99.095963]
+  point None -> None fallback [19.405869, -99.09669]
+  point None -> None fallback [19.40563, -99.096814]
+  point None -> None fallback [19.405483, -99.096859]
+  point None -> None fallback [19.405351, -99.096858]
+  point None -> None fallback [19.405284, -99.096814]
+  point None -> None fallback [19.405245, -99.096729]
+  point None -> None fallback [19.405178, -99.09611]
+  point None -> None fallback [19.405103, -99.095914]
   point None -> None fallback [19.405366, -99.09572]
   point None -> None fallback [19.405423, -99.09565]
   point None -> None fallback [19.405354, -99.095233]
@@ -175,12 +115,12 @@ dem Copernicus_DSM_COG_10_N36_00_W122_00_DEM (686, 833) min 0.0 max 833.12817382
   point None -> None fallback [19.403875, -99.095022]
   point None -> None fallback [19.403825, -99.095001]
   point None -> None fallback [19.403753, -99.094922]
-  osm nodes 34396 ways 8256
-dem Copernicus_DSM_COG_10_N19_00_W100_00_DEM (688, 710) min nan max nan
-dem Copernicus_DSM_COG_10_N19_00_W099_00_DEM (688, 63) min nan max nan
-  elev 2226.7 .. 2232.5 smoothed 2228.3 .. 2231.4
-  places 0 forest 32 vine 0 water 5 rivers 3 coast 0 rails 4 removed {'reservoir': 2, 'aeroway': 366, 'industrial': 94, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 88 → 0 near + 3 far; cut by year {'late': 1, 'unknown': 22, 'former': 0, 'modern': 0, 'strict': 61, 'noname': 0, 'ruins': 0} [('cathedral', 'Кафедральный собор в Мехико'), ('palace', 'Национальный дворец'), ('palace', 'Дворец Конд Д Буенависта')]
+  osm nodes 33518 ways 8022
+dem Copernicus_DSM_COG_10_N19_00_W100_00_DEM (683, 710) min nan max nan
+dem Copernicus_DSM_COG_10_N19_00_W099_00_DEM (683, 63) min nan max nan
+  elev 2227.2 .. 2232.5 smoothed 2228.3 .. 2231.4
+  places 0 forest 32 vine 0 water 5 rivers 3 coast 0 rails 4 removed {'reservoir': 2, 'aeroway': 363, 'industrial': 94, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 87 → 0 near + 3 far; cut by year {'late': 1, 'unknown': 22, 'former': 0, 'modern': 0, 'strict': 60, 'noname': 0, 'ruins': 0} [('cathedral', 'Кафедральный собор в Мехико'), ('palace', 'Национальный дворец'), ('palace', 'Дворец Конд Д Буенависта')]
   cover {1: 0.011, 2: 0.0, 3: 0.009, 4: 0.0}
-  palette {'meadow': [78, 76, 63], 'dry': [110, 101, 86], 'soil': [144, 135, 119], 'n': 776}
-  -> m81s_magdalena_mixhuca_4710.json 42 KB, 582 points, 3 segments, bridges [] rails 0 coast 0
+  palette {'meadow': [77, 76, 63], 'dry': [110, 102, 87], 'soil': [144, 134, 118], 'n': 656}
+  -> m81s_magdalena_mixhuca_3960.json 40 KB, 489 points, 3 segments, bridges [] rails 0 coast 0
