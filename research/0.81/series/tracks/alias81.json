@@ -352,5 +352,75 @@
 1986,
 1999
 ]
+],
+"Detroit street circuit (Belle Isle 1989-91 / 1992+)": [
+[
+3425,
+"m81r_belle_isle_1992",
+1992,
+1997
+],
+[
+3872,
+"m81r_belle_isle_1998",
+1998,
+1999
+]
+],
+"Crystal Palace": [
+[
+2253,
+"m81r_crystal_palace",
+1953,
+1972
+]
+],
+"Crystal Palace Circuit": [
+[
+2253,
+"m81r_crystal_palace",
+1953,
+1972
+]
+],
+"Diepholz": [
+[
+2740,
+"m81r_diepholz_1992",
+1968,
+1996
+]
+],
+"Fliegerhorst Diepholz": [
+[
+2740,
+"m81r_diepholz_1992",
+1968,
+1996
+]
+],
+"Wunstorf": [
+[
+5104,
+"m81r_wunstorf",
+1981,
+1993
+]
+],
+"Fliegerhorst Wunstorf": [
+[
+5104,
+"m81r_wunstorf",
+1981,
+1993
+]
+],
+"Burke Lakefront Airport": [
+[
+3498,
+"m81r_burke_lakefront_1990",
+1990,
+1999
+]
 ]
 }
