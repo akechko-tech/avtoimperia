@@ -44692,6 +44692,7 @@ function g81Flare(M,o,Y,X,col,r1,r2,lo){[-1,1].forEach(sd=>{const a=o.walk===und
       if(jk&&o.lapel81){const wd=o.lapel81==='wide'?0.135:0.095,lc=shade(coat,o.top==='leather'?0.12:0.1);[-1,1].forEach(sd=>mGrid(M,[[[sd*0.045,Y(1.455),Y(0.08)],[sd*wd,Y(1.43),Y(0.07)]],[[sd*0.012,Y(1.08),fz(1.08)+0.004],[sd*(wd*0.62),Y(1.14),fz(1.14)+0.004]]].map(rw=>rw.map(q=>[q[0]*s*bw/s,q[1],q[2]])),lc,'cloth',{ref:()=>[0,Y(1.3),0],two:true}));}
       if(jk&&o.dbl81)[-1,1].forEach(sd=>{for(let k=0;k<3;k++)mLathe(M,[sd*X(0.065),Y(1.0+k*0.085),fz(1.0+k*0.085)+0.003],'z',[[Y(0.011),0],[0,Y(0.005)]],6,shade(coat,-0.45),'metal');});
       if(!skirted&&o.wcol81){const wc=o.shirt||'#f2efe6';[-1,1].forEach(sd=>mGrid(M,[[[sd*X(0.025),Y(1.46),Y(0.075)],[sd*X(0.085),Y(1.44),Y(0.068)]],[[sd*X(0.03),Y(1.3),fz(1.3)-0.004],[sd*X(0.15),Y(1.285),fz(1.285)-0.012]]],wc,'cloth',{ref:()=>[0,Y(1.3),0],two:true}));}
+      if(o.stand81)mLathe(M,[0,Y(skirted?1.36:1.425),-Y(0.008)],'y',[[Y(0.058),0],[Y(0.056),Y(0.055)]],10,o.stand81,'cloth');   // стоячий воротничок
       if(o.hood81){mLathe(M,[0,Y(skirted?1.34:1.4),-Z(0.1)],'z',[[0.001,-Y(0.1)],[Y(0.085),-Y(0.09)],[Y(0.115),-Y(0.04)],[Y(0.1),Y(0.02)]],10,o.hood81,'cloth');}
       if(o.beads81)mTube(M,[[-X(0.06),Y(1.38),Z(0.078)],[-X(0.045),Y(1.27),Z(0.112)],[-X(0.02),Y(1.13),Z(0.123)],[0,Y(1.04),Z(0.124)+bl(1.04)],[X(0.02),Y(1.13),Z(0.123)],[X(0.045),Y(1.27),Z(0.112)],[X(0.06),Y(1.38),Z(0.078)]],Y(0.0085),4,o.beads81,'cloth');
       if(o.waist81&&skirted){const w=[];for(let k=0;k<=12;k++){const a=k/12*Math.PI*2;w.push([Math.cos(a)*X(0.178),Y(0.8),Math.sin(a)*X(0.178)]);}mTube(M,w,Y(0.016),4,o.waist81,'cloth');}
@@ -45899,12 +45900,17 @@ const FS81={jeans:['#3f5578','#4a6088','#34507a','#5a74a0'],wash:['#7f9bbd','#8a
 // какая эпоха моды у человека: смесь с прошлым десятилетием (до трети); СССР — позже и скромнее, Япония 1950–60-х — с запозданием
 function fs81Era(rnd,y,c){let ye=y;if(y>=1930&&rnd()<0.28)ye=y-8-Math.floor(rnd()*8);
   if(c==='ru'){const mod=y<1950?0:y<1975?0.2:y<1990?0.45:0.7;if(rnd()>mod)ye=Math.min(ye,y-(y<1950?0:y<1975?9:12));}
-  if(c==='jp'&&y<1972)ye=Math.min(ye,y-4);return Math.max(1920,ye);}
+  if(c==='jp'&&y<1972)ye=Math.min(ye,y-4);return Math.max(y<1920?1906:1920,ye);}
 // ---------- мужчины ----------
 function fs81Man(o,rnd,ye,y,c,work){const pick=a=>a[Math.floor(rnd()*a.length)],ch=p=>rnd()<p,ru=c==='ru',uk=c==='uk'||c==='ie',nat=typeof crewNat==='function'?crewNat(c):null;
-  const dark=()=>pick(FS81.suit),clr=hex=>hex;let top,coat,trousers,hat='',hatc,tie=pick(FS81.ties),shirt=pick(['#f2efe6','#e8e4d8','#dfe6ea','#e6dcc8']),shoe=pick(FS81.shoeD),legs='plain',shin,sleeve,fl=null,lap=null,dbl=0,pads=0,wcol=0,hood=0,hair=0,sun=0,belt,stache=o.stache,beard=o.beard,trim;
+  const dark=()=>pick(FS81.suit),clr=hex=>hex;let top,coat,trousers,hat='',hatc,tie=pick(FS81.ties),shirt=pick(['#f2efe6','#e8e4d8','#dfe6ea','#e6dcc8']),shoe=pick(FS81.shoeD),legs='plain',shin,stand=0,sleeve,fl=null,lap=null,dbl=0,pads=0,wcol=0,hood=0,hair=0,sun=0,belt,stache=o.stache,beard=o.beard,trim;
   const young=ch(0.4);
-  if(ye<1930){// 1920-е: костюм с широкими брюками, кепка-восьмиклинка, канотье; спорт — бриджи и гольфы
+  if(ye<1920){// 1906–1919: костюм с узкими брюками и стоячим воротничком, канотье и котелок, кепки у рабочих; сюртук и цилиндр уходят
+    if(work){top=pick(['vest','jacket']);coat=pick(['#4a4038','#5a5048','#3a3a42','#6a5e4e','#5a6a7a']);trousers=pick(['#3a3a42','#4a4038','#5a5048']);hat='cap';hatc=pick(['#3a3026','#4a4a44','#5a4a3a','#6a5e44']);tie='';if(top==='vest')o.vestC=pick(['#3a3a42','#4a4038','#5a4a3a']);}
+    else{top=ch(0.12)?'vest':'jacket';coat=pick(['#6a6458','#7a7462','#8a8272','#4a4a52','#5a5e66','#3a3a42','#6e6450','#7d6e58']);trousers=ch(0.55)?coat:pick(['#8a8272','#a89a80','#4a4a52']);lap='narrow';stand=1;
+      const r=rnd();hat=r<0.34?'boater':r<0.64?'bowler':r<0.8?'cap':r<0.9?'fedora':'';hatc=hat==='boater'?'#e2cf92':hat==='bowler'?'#1e1a18':hat==='cap'?pick(['#6a5e44','#7a6a4a','#5a5a48']):pick(FS81.hat);}
+    shoe=pick(FS81.shoeD);stache=ch(0.62)?pick([1,2,2,3,1]):0;beard=ch(0.07)?pick([1,2]):0;}
+  else if(ye<1930){// 1920-е: костюм с широкими брюками, кепка-восьмиклинка, канотье; спорт — бриджи и гольфы
     if(work){top=pick(['vest','jacket']);coat=pick(['#4a4038','#5a5048','#3a3a42','#6a5e4e']);trousers=pick(['#3a3a42','#4a4038','#5a5048']);hat='cap';hatc=pick(['#3a3026','#4a4a44','#5a4a3a']);tie='';if(top==='vest')o.vestC=pick(['#3a3a42','#4a4038','#5a4a3a']);}
     else if(ch(0.14)){top='sweater';coat=pick(['#e8e4d8','#6a6e5a','#8a6a4a','#5a6a7a']);trousers=pick(['#8a8272','#6a6458','#a89a80']);legs='breeches';shin=pick(['#8a8272','#6a6a5a','#a89a80']);hat='cap';hatc=pick(['#6a5e44','#7a6a4a','#5a5a48']);tie='';}
     else{top=ch(0.16)?'vest':'jacket';coat=pick(['#4a4a52','#5a5e66','#6a6458','#3a3a42','#7a7462','#8a8272','#4a3a30']);trousers=ch(0.5)?coat:pick(['#c9c0a8','#8a8272','#a89a80']);fl=[0.088,0.104];
@@ -45964,15 +45970,18 @@ function fs81Man(o,rnd,ye,y,c,work){const pick=a=>a[Math.floor(rnd()*a.length)],
     hair=0;stache=ch(0.12)?pick([1,4]):0;beard=0;sun=ch(ru?0.04:0.25)?1:0;}
   o.top=top;o.coat=coat;o.trousers=trousers;o.hat=hat;o.hatc=hatc||o.hatc;if(hat==='fedora'||hat==='bowler'||hat==='cap'||hat==='boater'||hat==='straw'||hat==='bball'||hat==='')o.hatc=hatc||(hat==='cap'?'#3a3026':o.hatc);
   o.tie=tie;o.shirt=shirt;o.shoe=shoe;o.legs=legs;o.shin=legs==='plain'?o.shin:shin;if(legs==='breeches')o.shin=shin;o.belt=belt;o.stache=stache;o.beard=beard;o.sleeve81=sleeve;o.flare81=fl;o.lapel81=lap;o.dbl81=dbl;o.pads81=pads;o.wcol81=wcol;o.hood81=hood;
-  o.hair81=hair;o.hair=o.hair||pick(FS81.hair);o.sun81=sun;if(top==='shirt')o.trim=trim;o.vestC=o.vestC||pick(['#3a3a42','#5a4a3a']);o.sash=0;o.stripe=undefined;o.item=o.item==='hat'&&!hat?'':o.item;
+  o.hair81=hair;o.stand81=stand?'#f4f1e8':undefined;o.hair=o.hair||pick(FS81.hair);o.sun81=sun;if(top==='shirt')o.trim=trim;o.vestC=o.vestC||pick(['#3a3a42','#5a4a3a']);o.sash=0;o.stripe=undefined;o.item=o.item==='hat'&&!hat?'':o.item;
   if(o.hands==='pocket'&&top==='leather')o.hands='down';
   return o;}
 // ---------- женщины ----------
 function fs81Woman(o,rnd,ye,y,c,L){const pick=a=>a[Math.floor(rnd()*a.length)],ch=p=>rnd()<p,ru=c==='ru';
-  const skin=o.skin||'#d4a47c',st=shade(skin,-0.05);let coat,skirt,hem,hat='',hatc,hair=0,pads=0,dress=0,waist,beads,shin,trouser=0,top,sleeve,sun=0,shawl=0,hood=0,item=o.item==='hat'?'':o.item;
+  const skin=o.skin||'#d4a47c',st=shade(skin,-0.05);let stand=0,coat,skirt,hem,hat='',hatc,hair=0,pads=0,dress=0,waist,beads,shin,trouser=0,top,sleeve,sun=0,shawl=0,hood=0,item=o.item==='hat'?'':o.item;
   const dr=()=>pick(['#c9a8b0','#b9c4a8','#2b2f3a','#8a4a5a','#e8d9a0','#5a6a7a','#c9c0a8','#a8b8d0']);
   if(L){/* зарезервировано */}
-  if(ye<1930){const col=dr();coat=col;skirt=col;hem=0.46+rnd()*0.07;dress=1;waist=ch(0.5)?pick(['#f1ece0','#8e2a24','#2b2f3a','#c9a24a']):0;beads=ch(0.55)?pick(['#f0ece0','#c9a24a','#8a3a3a']):0;
+  if(ye<1920){// 1906–1919: длинная узкая юбка до щиколотки (хобл), блузка с высоким воротом, большие шляпы с полями
+    const bl=pick(['#f1ece0','#e8e4d8','#e6c9c9','#c9d6e0','#e8e0b0']),sk2=pick(['#2b2f3a','#3a3a42','#5a3a4a','#3a4a5a','#6a5a48','#4a3a30','#e8e2d0']);coat=bl;skirt=sk2;hem=0.05+rnd()*0.04;dress=1;waist=pick(['#2b2f3a','#8e2a24','#3a4a5a','#c9a24a']);stand=1;
+    hat=ch(0.88)?(ch(0.7)?'fhat':'wstraw'):'';hatc=pick(['#e8d9a0','#f1ece0','#3a2a2a','#8a4a5a','#b9c4a8','#5a4a6a']);hair=0;shin=st;}
+  else if(ye<1930){const col=dr();coat=col;skirt=col;hem=0.46+rnd()*0.07;dress=1;waist=ch(0.5)?pick(['#f1ece0','#8e2a24','#2b2f3a','#c9a24a']):0;beads=ch(0.55)?pick(['#f0ece0','#c9a24a','#8a3a3a']):0;
     hat=ch(0.78)?'cloche':'';hatc=pick(['#e8d9a0','#f1ece0','#3a2a2a','#8a4a5a','#b9c4a8','#5a4a6a']);hair='bob';shin=st;}
   else if(ye<1940){const col=pick(['#5a4a6a','#2f3a5a','#6a3a3a','#e8e0d0','#3a5a4a','#8a6a5a','#3a3a42']);coat=col;skirt=col;hem=0.2+rnd()*0.06;dress=ch(0.6)?1:0;hat=ch(0.65)?'smallhat':'';hatc=pick(['#2b2f3a','#5a4a6a','#8a3a3a','#f1ece0','#3a4a5a']);hair='bob';
     shawl=ch(0.2)?pick(['#5a4a3a','#3a3a42','#6a3a3a']):0;shin=st;}
@@ -46003,7 +46012,7 @@ function fs81Woman(o,rnd,ye,y,c,L){const pick=a=>a[Math.floor(rnd()*a.length)],c
       sleeve81:sleeve,flare81:ye<1980?(ru?[0.08,0.09]:[0.098,0.13]):ye<1990?null:[0.076,0.084],hair81:hair,hair:o.hair||pick(FS81.hair),sun81:sun,pads81:pads,lapel81:0,item:o.item==='umb'?'':item,hands:o.hands==='front'||o.hands==='shade'?'down':o.hands,skirt:undefined,apron:0,shawl:0,flower:undefined});
     if(ye>=1980&&ye<1990)o.legs='puttee',o.shin=skirt;
     return o;}
-  Object.assign(o,{type:'woman',coat,skirt,hem,hat,hatc,hair81:hair,hair:o.hair||pick(FS81.hair),pads81:pads,dress81:dress,waist81:waist||undefined,beads81:beads||undefined,shin,sun81:sun,sleeve81:sleeve,shawl:shawl||0,apron:0,wtop:top==='wcoat'?'wcoat':undefined,collar:top==='wcoat'?pick(['#4a3424','#2a2420','#8a7a60']):undefined,
+  Object.assign(o,{type:'woman',coat,skirt,hem,hat,hatc,hair81:hair,hair:o.hair||pick(FS81.hair),pads81:pads,dress81:dress,stand81:stand?'#f4f1e8':undefined,waist81:waist||undefined,beads81:beads||undefined,shin,sun81:sun,sleeve81:sleeve,shawl:shawl||0,apron:0,wtop:top==='wcoat'?'wcoat':undefined,collar:top==='wcoat'?pick(['#4a3424','#2a2420','#8a7a60']):undefined,
     sleeve:undefined,item:item==='umb'&&ye>=1950?'':item,flower:o.flower,kimono:0});
   if(ye>=1960)o.shoe=pick(['#1c1612','#f1ece0','#8a3a3a','#3a2618']);else o.shoe=o.shoe||'#1c1612';
   return o;}
@@ -46020,7 +46029,7 @@ function fs81Child(o,rnd,ye,y,c){const pick=a=>a[Math.floor(rnd()*a.length)],ch=
 function fs81Mute(o){const f=h=>{if(typeof h!=='string'||h[0]!=='#'||h.length!==7)return h;const c=hex2rgb(h),g=(c[0]+c[1]+c[2])/3;return '#'+c.map(v=>Math.max(0,Math.min(255,Math.round((v*0.45+g*0.55)*0.9))).toString(16).padStart(2,'0')).join('');};
   ['coat','skirt','shirt','trousers','hatc','hood81','shin'].forEach(k=>{if(o[k]&&k!=='shin')o[k]=f(o[k]);});return o;}
 // ---------- общий ввод ----------
-function fs81Person(o,rnd,y,kind,c){if(!o||y<1921||kind==='gend'||kind==='marsh'||o.type==='marsh'||o.type==='gend'||o.type==='soldier')return o;
+function fs81Person(o,rnd,y,kind,c){if(!o||y<1906||kind==='gend'||kind==='marsh'||o.type==='marsh'||o.type==='gend'||o.type==='soldier')return o;
   if(o.top==='robe'||o.kimono||o.hat==='conic'||o.hat==='turban'||o.hat==='pith')return o;
   if(o.top==='tunic'||(o.hat==='peak'&&(o.brass||o.band)&&o.type==='man'&&o.legs==='boots'&&o.top==='tunic'))return o;
   if(c==='cn'&&y>=1949)return o;
@@ -46042,7 +46051,7 @@ function fs81Kit(S,mech,K){const y=S.y,c=S.cc||'',r=crewRnd(S,mech,'f81'),pick=a
   const hc=()=>pick(['#e8e6de','#e8e6de','#c8102e','#2a3a8a','#e8c820','#1c1c22','#2a7a4a']);
   if(mech)return K;
   if(S.style==='moto'){// мотоциклист
-    if(y<1920)return K;const K2=Object.assign({},K,{role:'race',own:1,top:'leather',belt:'#141414',glove:'#2a1e16',scarf:0,goggles:true,collar81:undefined});
+    if(y<1906)return K;const K2=Object.assign({},K,{role:'race',own:1,top:'leather',belt:'#141414',glove:'#2a1e16',scarf:0,goggles:true,collar81:undefined});
     if(y<1950){K2.coat=pick(['#3a2c20','#2a2420','#4a3828']);K2.cap='helmet';K2.hat=pick(['#4a3322','#5a3f28','#2a2420']);K2.gogUp=false;K2.scarf=y<1930&&ch(0.4)?pick(['#ece6d4','#b8322a']):0;return K2;}
     if(y<1960){K2.coat=pick(['#1c1612','#2a2420','#3a2c20']);K2.cap='hHalf';K2.hat=pick(['#e8e4d8','#3a3a42','#c8102e','#2a3a8a']);K2.badge='goggles';K2.goggles=false;return K2;}
     if(y<1972){K2.coat=pick(['#1c1612','#2a2420','#3a2c20','#2a3a5a']);K2.cap='hOpen';K2.hat=hc();K2.badge=ch(0.6)?'goggles':undefined;K2.goggles=false;return K2;}
@@ -46050,8 +46059,11 @@ function fs81Kit(S,mech,K){const y=S.y,c=S.cc||'',r=crewRnd(S,mech,'f81'),pick=a
   if(!K||K.role!=='race')return K;
   const racing=fs81Racing(S);
   if(racing){
-    if(y<1920)return K;
+    if(y<1906)return K;
     const B=Object.assign({},K,{role:'race',own:1,goggles:true,gogUp:false,scarf:0,glove:'#5b3e28',belt:'#3a3a3c',tie:undefined,collar81:undefined,badge:undefined});
+    if(y<1920){const v=r();// 1910-е: кожаный шлем, очки, свитер или комбинезон
+      if(v<0.4)Object.assign(B,{top:'overall',coat:pick(['#e8e4d8','#d8d4c8','#cfc8b8'])});else if(v<0.75)Object.assign(B,{top:'jersey',coat:natD?nat:pick(['#e8e4d8','#2a3a5a','#6a2a2a','#3a3a42']),band:'#f2efe6'});else Object.assign(B,{top:'leather',coat:pick(['#3a2c20','#2a2420','#4a3828'])});
+      Object.assign(B,{cap:'helmet',hat:pick(['#5a3f28','#4a3524','#2a2420','#6a4a2e']),scarf:ch(0.4)?pick(['#ece6d4','#b8322a','#e8e2cc']):0});return B;}
     if(y<1930){const v=r();if(v<0.55){Object.assign(B,{top:'overall',coat:pick(['#e8e4d8','#d8d4c8','#e2ded2']),cap:ch(0.6)?'cloth':'helmet',hat:ch(0.6)?'#e8e4d8':pick(['#5a3f28','#4a3524','#2a2420'])});}
       else if(v<0.85){Object.assign(B,{top:'jersey',coat:natD?nat:pick(['#e8e4d8','#2a3a5a','#6a2a2a','#3a3a42']),band:'#f2efe6',cap:ch(0.5)?'cloth':'helmet',hat:pick(['#e2dccb','#5a3f28','#4a3524'])});B.scarf=ch(0.4)?pick(['#ece6d4','#b8322a']):0;}
       else Object.assign(B,{top:'leather',coat:pick(['#3a3a3c','#2a2420','#4a3828']),cap:'helmet',hat:pick(['#5a3f28','#4a3524','#2a2420'])});
@@ -46066,7 +46078,8 @@ function fs81Kit(S,mech,K){const y=S.y,c=S.cc||'',r=crewRnd(S,mech,'f81'),pick=a
     Object.assign(B,{top:'overall',coat:ch(0.3)?'#e8e4d8':y>=1980?pick([col,acc,'#e8c820','#2a9ab0']):col,cap:'hFull',hat:hc(),goggles:false,badge:undefined,glove:pick(['#d8d4c8','#1c1c22','#e8e4d8']),panel81:acc,collar81:undefined});return B;}
   // серийная машина: человек своего года, без гоночного шлема
   const B=Object.assign({},K,{role:'race',own:1,goggles:false,gogUp:false,scarf:0,glove:0,belt:undefined,band:undefined,hair81:undefined,sun81:undefined,tie:undefined,collar81:undefined,sleeve81:undefined,badge:undefined,hood81:undefined,pads81:undefined,panel81:undefined});
-  if(y<1920)return K;
+  if(y<1906)return K;
+  if(y<1920)return Object.assign(B,{top:'coat',coat:pick(['#dcd6c6','#cfc8b4','#c8c0a8','#e2dccb']),cap:ch(0.55)?'cap':'helmet',hat:ch(0.55)?pick(['#6a5e44','#7a6a4a','#4a4038']):pick(['#5a3f28','#4a3524']),goggles:true,gogUp:false,belt:'#8a7a60',glove:'#5b3e28',scarf:ch(0.5)?pick(['#ece6d4','#e8e2cc','#b8322a']):0,leg81:'#4a4238'});   // 1910-е: пыльник, кепка или шлем, очки
   if(ru){if(y<1960)return Object.assign(B,ch(0.5)?{top:'tunic',coat:pick(['#6a6e4a','#5a6040','#7c7a56']),cap:'cap',hat:pick(['#3a3026','#4a4a44']),belt:'#4a3424',brass:'#9a8a5a',collar:shade('#6a6e4a',-0.2),leg81:'#3a3f4a'}:{top:'coat',coat:pick(['#3a3f4a','#4a4a44','#3a3a40']),cap:'cap',hat:pick(['#3a3026','#2a2a30']),belt:'#3a3a3a',leg81:'#2a2a30'});
     return Object.assign(B,{top:'overall',coat:pick(['#3a3a42','#4a4a52','#5a5e66','#6a6458']),tie:ch(0.4)?pick(FS81.ties):undefined,cap:'cap',hat:pick(['#3a3026','#4a4a44','#2a2a30']),leg81:'#2a2a30',glove:0});}
   if(y<1930){const v=r();if(v<0.62)return Object.assign(B,{top:'coat',coat:pick(['#d2cbbb','#c8c0a8','#a89e86']),cap:'cap',hat:pick(['#6a5e44','#7a6a4a','#5a5a48']),goggles:true,gogUp:true,belt:'#8a7a60',glove:'#5b3e28',scarf:ch(0.3)?pick(['#ece6d4','#b8322a']):0,leg81:'#4a4238'});
@@ -58868,10 +58881,11 @@ function r3dPitCrewDraw(E,bw,bh){if(!R||!R.trk||!R.trk.pit||!R3.eye)return;const
    белая команда (Германия) получает свой акцентный цвет по году, чтобы механики не были одинаково белыми. */
 function pf81Team(y,col){const sum=hex2rgb(col||'#3a4a6a').reduce((a,b)=>a+b,0);return sum>620?['#c8102e','#2a3a8a','#2a7a4a','#e87a2a','#6a3a8a'][Math.abs(y)%5]:col||'#3a4a6a';}
 function pf81Acc(y,team){const sum=hex2rgb(team).reduce((a,b)=>a+b,0);return sum<260||y%3===0?(y%2?'#e8c820':'#f1ece0'):y%3===1?'#f1ece0':'#1c1c22';}
-{const k0=kit81;kit81=function(y,col,role){const K=k0(y,col,role);if(y<1920)return K;const team=pf81Team(y,col),acc=pf81Acc(y,team),skin=K.skin||'#d2a37e';
+{const k0=kit81;kit81=function(y,col,role){const K=k0(y,col,role);if(y<1906)return K;const team=pf81Team(y,col),acc=pf81Acc(y,team),skin=K.skin||'#d2a37e';
   if(role==='drv'){return Object.assign({},K,y<1930?{top:'#e8e4d8',leg:'#d8d4c8',hat:'leather',hatC:'#5a3f28',acc:'',hs:0,gl:'#5b3e28'}:y<1950?{top:'#f1ece0',leg:'#d8d4c8',hat:'leather',hatC:'#4a3524',acc:'',hs:0,gl:'#5b3e28'}
     :y<1960?{top:'#e8e4d8',leg:'#d8d4c8',hat:'pud',hatC:y%2?'#e8e6de':'#2a3a8a',acc:'',hs:0,gl:'#d8d4c8'}:y<1970?{top:team,leg:team,hat:'open',hatC:'#e8e6de',acc:acc,hs:0,gl:'#d8d4c8'}
     :{top:team,leg:team,hat:'helmet',hatC:y%2?'#e8e6de':acc,acc:acc,hs:0,gl:'#1c1c22'});}
+  if(y<1920)return Object.assign({},K,{top:'#3f5a8a',leg:'#37507c',hat:'cap',hatC:'#2f3a52',acc:'',hs:0,gl:0});   // «синяя роба» и кепка
   if(y<1930)return Object.assign({},K,{top:'#b8b090',leg:'#b0a888',hat:'cap',hatC:'#4a5a6a',acc:'',hs:0,gl:0});
   if(y<1940)return Object.assign({},K,{top:'#5a6a7a',leg:'#4f5e6e',hat:'cap',hatC:'#3a3026',acc:'',hs:0,gl:0});
   if(y<1950)return Object.assign({},K,{top:'#8a8a6a',leg:'#7a7a5c',hat:'',hatC:'',acc:'',hs:0,gl:0});
@@ -58881,7 +58895,7 @@ function pf81Acc(y,team){const sum=hex2rgb(team).reduce((a,b)=>a+b,0);return sum
   if(y<1990)return Object.assign({},K,{top:shade(team,0.12),leg:shade(team,-0.05),hat:y%2?'':'cap',hatC:acc,acc:acc,hs:2,gl:'#e8e4d8'});
   if(y<1994)return Object.assign({},K,{top:team,leg:shade(team,-0.12),hat:'cap',hatC:team,acc:acc,hs:2,gl:'#d8d4c8'});
   return Object.assign({},K,{top:team,leg:shade(team,-0.12),hat:'helmet',hatC:y%2?'#f0ece4':acc,acc:acc,hs:0,gl:'#d8d4c8'});};}
-{const m0=crew81Mesh;crew81Mesh=function(y,col,role,name,fr){if(y<1920)return m0(y,col,role,name,fr);const C=G3.cache,K=kit81(y,col,role),key='pc81|'+K.top+K.leg+K.hat+'|'+name+'|'+(fr?1:0)+'|f'+K.hatC+K.acc+K.hs+K.gl;if(C[key])return C[key];
+{const m0=crew81Mesh;crew81Mesh=function(y,col,role,name,fr){if(y<1906)return m0(y,col,role,name,fr);const C=G3.cache,K=kit81(y,col,role),key='pc81|'+K.top+K.leg+K.hat+'|'+name+'|'+(fr?1:0)+'|f'+K.hatC+K.acc+K.hs+K.gl;if(C[key])return C[key];
   const mb=new MB(),J=pose81(name,fr),sk=K.skin,cl=MID.cloth,gl=K.gl;
   const limb=(a,b,r0,r1,c,m)=>pCyl(mb,a,b,r0,r1,c,6,m===undefined?cl:m);
   limb(J.hip,J.kL,0.075,0.062,K.leg);limb(J.kL,J.aL,0.06,0.05,K.leg);limb(J.hip,J.kR,0.075,0.062,K.leg);limb(J.kR,J.aR,0.06,0.05,K.leg);
