@@ -221,7 +221,7 @@ function fs81Kit(S,mech,K){const y=S.y,c=S.cc||'',r=crewRnd(S,mech,'f81'),pick=a
   return Object.assign(B,{top:'shirt',shirt:pick(['#5a5e66','#3a3a42','#2a3a6a','#8a3a3a']),hood81:undefined,cap:'bare',hat:pick(FS81.bright),leg81:pick(FS81.jeans),sun81:ch(0.4)?1:undefined});}
 {const f0=crewKit51;crewKit51=function(S,mech){const K=f0(S,mech);try{if(!K||(K.role&&K.role!=='race')||(S.y||0)<1920||K.f81)return K;const K2=fs81Kit(S,mech,K);if(K2&&K2!==K)K2.f81=1;return K2||K;}catch(e){errQuiet(e);return K;}};}
 // ноги водителя в машине — по моде года (джинсы, брюки, комбинезон); тело строит каждый вид кузова своим цветом — подменяем его
-{const l0=b81Legs;b81Legs=function(X,x,seatY,z,zF,yF,c){let col=c;try{const k=crewKit51(X.S,false);if(k&&k.f81)col=k.leg81||(fs81Racing(X.S)?(k.top==='overall'?k.coat:k.top==='shirt'?'#e2ded2':c):c);}catch(e){errQuiet(e);}return l0.call(this,X,x,seatY,z,zF,yF,col);};}
+{const l0=b81Legs;b81Legs=function(X,x,seatY,z,zF,yF,c,o){let col=c;try{const k=crewKit51(X.S,false);if(k&&k.f81)col=k.leg81||(fs81Racing(X.S)?(k.top==='overall'?k.coat:k.top==='shirt'?'#e2ded2':c):c);}catch(e){errQuiet(e);}return l0.call(this,X,x,seatY,z,zF,yF,col,o);};}
 // панели комбинезона цветом команды (без надписей) — кольцо на груди и рукавах
 {const c1=mCrew3;mCrew3=function(M,x,seatY,z,kit,mech,S,hand){c1.apply(this,arguments);
   if(!kit||!kit.panel81||MLOD!==1)return;const B=typeof crewBuild==='function'?crewBuild(S,mech,kit):{bw:1,th:1,belly:0},bw=B.bw,th=B.th,y0=seatY+0.02,bd=1+(bw-1)*0.6,belly=B.belly||0,H=v=>y0+v*th,bl=h=>belly*(h>=0.08&&h<=0.34?1:h<0.45?0.5:0);

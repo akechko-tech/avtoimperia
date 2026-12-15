@@ -55,7 +55,7 @@ function sp10Front(X,o){const {M,S,K,hi,y,B,tube}=X,wb=o.wb,t=o.t||1.45,rF=o.rF,
 /* ---------- кабина шофёра (как у work10): до 1915 года — открытая со щитом, позже — закрытая с дверями и стёклами ---------- */
 function sp10Cab(X,F,o){const {M,S,K,hi,y,col,B,tube}=X,{yf,yt,zd,cw}=F,zc0=zd,zc1=zd-0.95,yS0=yf+0.05,fl=yS0+0.1,yB=yt+0.14,yRc=yf+1.5,sx=0.25,openCab=o.open,seatZ=zc1+0.5,seatY=fl+0.28,roof=o.roof!==false,lin='#cdbf9c';
   const Cc=w10Box(X,{z0:zc1,z1:zc0,yS:yS0,yB,yR:yRc,W:cw,crown:0.06,tum:0.07,open:openCab,col,roofC:o.roofC||K.dark,lin,rr:0.1,rc:0.88,front:openCab?false:'glass',fuw:0.82,rearGlass:!openCab&&hi,ruw:0.5,
-    panes:openCab||!hi?[]:[[zc1+0.13,zc0-0.12]],seams:openCab?[]:[zc0-0.1,zc1+0.12]});
+    panes:openCab||!hi?[]:[[zc1+0.13,zc0-0.06]],seams:openCab?[]:[zc0-0.02,zc1+0.1]});
   if(openCab){const wq=cw+0.006,secs=[[zc0+0.012,yB+0.16],[zc0-0.015,yB+0.13],[zc0-0.04,yB+0.08]].map(([z,top])=>({z,p:rsec(wq,wq*0.95,yS0+0.06,top,0.02,0.1,hi?3:1,'o')}));
     if(hi){mLoft2(M,secs,col,'paint',{wrap:true});mCap(M,secs[0],col,'paint',1);mCap(M,secs[2],col,'leather',-1);}else B(-wq,yS0+0.06,zc0-0.04,wq,yB+0.12,zc0+0.012,col,'paint');
     if(hi){const rim=K.leather;[-1,1].forEach(sd=>w10Line(M,tt=>Cc.at(zc1+0.01+(zc0-zc1-0.05)*tt,yB+0.006,sd)[0],10,0.016,rim,'leather',4));w10Line(M,tt=>[(tt*2-1)*(cw-0.01),yB+0.006,zc1+0.012],6,0.014,rim,'leather');}
@@ -66,9 +66,9 @@ function sp10Cab(X,F,o){const {M,S,K,hi,y,col,B,tube}=X,{yf,yt,zd,cw}=F,zc0=zd,z
         if(hi)tube([[sd*(rw-0.02),yRc-0.01,zc1-0.01],[sd*(rw-0.02),yRc-0.01,zc0+0.2]],0.03,'#3a3226','cloth',5);});}}
   else if(hi){const bright=K.bright,bm=K.brightMat;
     [-1,1].forEach(sd=>{const at=(z,yy)=>Cc.at(z,yy,sd),yA=Cc.rows[Cc.iW0].y,yE=Cc.rows[Cc.iW1].y,lf=p=>b81add(p[0],p[1],0.004);
-      const [za,zb2]=[zc1+0.13,zc0-0.12];w10Line(M,tt=>lf(at(za+(zb2-za)*tt,yA)),4,0.0065,bright,bm);w10Line(M,tt=>lf(at(za+(zb2-za)*tt,yE)),4,0.0065,bright,bm);
+      const [za,zb2]=[zc1+0.13,zc0-0.06];w10Line(M,tt=>lf(at(za+(zb2-za)*tt,yA)),4,0.0065,bright,bm);w10Line(M,tt=>lf(at(za+(zb2-za)*tt,yE)),4,0.0065,bright,bm);
       w10Line(M,tt=>lf(at(za,yA+(yE-yA)*tt)),2,0.0065,bright,bm);w10Line(M,tt=>lf(at(zb2,yA+(yE-yA)*tt)),2,0.0065,bright,bm);
-      [zc0-0.1,zc1+0.12].forEach(z=>w10Line(M,tt=>at(z,yS0+0.05+(Cc.rows[Cc.iRail].y-yS0-0.05)*tt)[0].map((v,k)=>k===0?v+sd*0.003:v),8,0.005,'#0b0b0d','matte'));
+      [zc0-0.02,zc1+0.1].forEach(z=>w10Line(M,tt=>at(z,yS0+0.05+(Cc.rows[Cc.iRail].y-yS0-0.05)*tt)[0].map((v,k)=>k===0?v+sd*0.003:v),8,0.005,'#0b0b0d','matte'));
       [yS0+0.12,(yB+yS0)/2+0.08,yB+0.4].forEach(yy=>{const [p]=at(zc0-0.1,yy);mBox(M,p[0]-0.008,yy-0.035,zc0-0.111,p[0]+0.008,yy+0.035,zc0-0.089,bright,bm);});
       const [hp,hn]=at(zc1+0.2,yB-0.1);mTube(M,[b81add(hp,hn,0.006),b81add(hp,hn,0.026),b81add(b81add(hp,hn,0.026),[0,0,-1],0.1)],0.0075,4,bright,bm);
       w10Line(M,tt=>b81add(...at(zc1+0.01+(zc0-zc1-0.02)*tt,yB+0.012,sd),0.004),10,0.008,shade(col,0.22),'paint');

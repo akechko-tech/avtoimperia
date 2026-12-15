@@ -109,24 +109,24 @@ B81_KINDS.town10=X=>{const {M,S,K,hi,y}=X,V=b81Var(S),b=S.b,col=S.color||'#23427
   if(y>=1910){const zs=zd-0.35,n=hi?3:1,S0={z:zd,p:rsec(wh+0.03,(wh+0.03)*0.97,yf,yh+0.03,0.02,0.11,n,'o')},S1={z:zd-0.18,p:rsec(bw-0.06,(bw-0.06)*0.9,yf,scY,0.04,0.16,n,'o')},S2={z:zs,p:rsec(bw-0.05,(bw-0.05)*0.93,yf,scY,0.04,0.14,n,'o')};
     mLoft2(M,[S0,S1,S2],col,'paint',{wrap:true});zb=zs;}
   else B(-bw+0.06,yf-0.02,zd-0.05,bw-0.06,yh+0.05,zd+0.02,'#4a3220','wood');
-  const zr0=-wb/2-0.58,yS=yf-0.03,yB=scY-0.04+o10vo(V,18,-0.03,0.05),W=0.625*o10vm(V,19,0.93,1.0);
+  const zr0=-wb/2-0.58,yS=yf-0.03,yB=scY+(y<1915?0.04:-0.02)+o10vo(V,18,-0.03,0.05),W=0.625*o10vm(V,19,0.93,1.0);
   // кузов: положение стенок, окон и дверей по классу
   const C=0.07+o10vo(V,20,-0.02,0.04),yR=yf+1.27+o10vo(V,21,-0.1,0.1);
   const o={col,roofC:o10vp(V,22,[K.dark,K.dark,col,shade(col,-0.4)],K.dark),yS,yB,yR,W,crown:C,tum:0.075+o10vo(V,23,-0.025,0.03),panes:[],seams:[],front:null};
   let zP,seats1,sx=0.26,z1,seatBack;
   if(!limo&&!taxi){ // закрытый седан: водитель внутри, три окна по борту
     z1=zb+0.04;const L=wb-0.54,f=L/2.3;o.z1=z1;o.zF=z1+0.1;o.z0=z1-L;o.rr=0.14+o10vo(V,24,-0.04,0.08);o.rc=0.84;o.front='glass';o.fuw=0.78;o.rearGlass=true;o.ruw=0.5;
-    let z=z1-0.07;const p1=[z-0.72,z];z-=0.72;const zB=z-0.045;z-=0.09;const p2=[z-0.62*f,z];z-=0.62*f;const zC=z-0.045;z-=0.09;const p3=[z-0.45*f,z];
+    let z=z1-0.07;const p1=[z-0.8,z];z-=0.8;const zB=z-0.045;z-=0.09;const p2=[z-0.62*f,z];z-=0.62*f;const zC=z-0.045;z-=0.09;const p3=[z-0.45*f,z];
     o.panes=[p1,p2,p3];o.seams=[z1-0.035,zB,zC];o.doors=[[z1-0.035,zB,1],[zB,zC,-1]];seats1=zb-0.32;seatBack=zb-0.78;
   }else if(limo){
     z1=zb-0.9;const L=wb-1.47;o.z1=z1;o.z0=z1-L;o.rr=0.2+o10vo(V,24,-0.05,0.08);o.rc=0.78;o.front='part';o.fuw=0.8;o.rearGlass=true;o.ruw=0.4;
     o.zF=y<1915?z1+0.38:Math.max(z1+0.9,zb+0.08);
-    let z=z1-0.07;const p1=[z-0.62,z];z-=0.62;const zB=z-0.05;z-=0.1;
-    const land=y<1914;o.panes=[p1];if(!land)o.panes.push([z-(L-0.07-0.62-0.1-0.22),z]);
+    let z=z1-0.07;const p1=[z-0.74,z];z-=0.74;const zB=z-0.05;z-=0.1;
+    const land=y<1914;o.panes=[p1];if(!land)o.panes.push([z-(L-0.07-0.74-0.1-0.22),z]);
     if(land)o.leather=[o.z0-0.01,zB-0.006];o.seams=[z1-0.035,zB];o.doors=[[z1-0.035,zB,1]];o.landau=land;seats1=zb-0.3;seatBack=zb-0.72;
   }else{ // таксомотор-ландоле
     z1=zb-0.64;const L=1.8;o.z1=z1;o.z0=z1-L;o.rr=0.22+o10vo(V,24,-0.05,0.08);o.rc=0.76;o.front='part';o.fuw=0.78;o.rearGlass=true;o.ruw=0.35;
-    o.zF=z1+0.42;let z=z1-0.06;const p1=[z-0.62,z];z-=0.62;const zB=z-0.045;
+    o.zF=z1+0.42;let z=z1-0.06;const p1=[z-0.74,z];z-=0.74;const zB=z-0.045;
     o.panes=[p1];o.leather=[o.z0-0.01,zB-0.006];o.seams=[z1-0.03,zB];o.doors=[[z1-0.03,zB,1]];o.landau=true;seats1=zb-0.22;seatBack=zb-0.58;
   }
   const Cb=t10Cabin(X,o),at=Cb.at,z0=o.z0,zF=o.zF;  // молдинги: пояс и порог — кант светлее кузова, у ландоле тёмный

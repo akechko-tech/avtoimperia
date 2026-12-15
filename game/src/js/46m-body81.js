@@ -53,11 +53,29 @@ function b81Rev(M,c,n,prof,seg,col,mat,o){o=o||{};n=b81nrm(n);const a=Math.abs(n
   return b81Grid(M,G,()=>({c:col,m:mat,l:o.l}),(q,i)=>{const d=(prof[i][1]+prof[i+1][1])/2-(o.inv?-0.05:0.05);return [c[0]+n[0]*d,c[1]+n[1]*d,c[2]+n[2]*d];});}
 // щётки стеклоочистителя: лежат внизу лобового стекла
 function b81Wipers(M,Hs,z,col){[1,-1].forEach(sd=>{const a=Hs.at(z,0.55,sd),b=Hs.at(z+0.015,0.98,sd);b81Tube(M,[b81add(a[0],a[1],0.012),b81add(b[0],b[1],0.012)],0.006,col,'paint',4);});}
-// водитель полулёжа (низкие спортивные машины): ниже и с откинутой спиной — сжатие по высоте и наклон назад от сиденья
-function b81Recline(M,i0,seatY,zs,k,lean){for(let i=i0;i<M.F.length;i++){const f=M.F[i];if(f.l!==3)continue;const T=q=>{const h=q[1]-seatY;return h<=0?q:[q[0],seatY+h*k,q[2]-h*lean];};f.p=f.p.map(T);
-    const N=n=>b81nrm([n[0],n[1]/k,n[2]+n[1]*lean]);f.n=N(f.n);if(f.vn)f.vn=f.vn.map(N);if(f.deco)f.deco.forEach(d=>{if(d.poly)d.poly=d.poly.map(T);if(d.a)d.a=T(d.a);if(d.b)d.b=T(d.b);});}}
-// ноги водителя (брюки, ботинки) — от сиденья к педалям
-function b81Legs(X,x,seatY,z,zF,yF,c){if(typeof wkLegs==='function')wkLegs(X,x,seatY,z,zF,yF,c);}
+// водитель полулёжа (низкие спортивные машины): тело строится прямым и ЖЁСТКО поворачивается вокруг таза назад (без сжатия по высоте —
+// пропорции человека одни; замечание автора 15.12). k — косинус наклона спины (0,88 ≈ 28° назад), lean оставлен для совместимости вызовов.
+function b81Tilt(M,i0,py,pz,a){if(!(a>0))return;const c=Math.cos(a),s=Math.sin(a),T=q=>{const h=q[1]-py,d=q[2]-pz;return [q[0],py+h*c+d*s,pz+d*c-h*s];},N=n=>[n[0],n[1]*c+n[2]*s,n[2]*c-n[1]*s];
+  for(let i=i0;i<M.F.length;i++){const f=M.F[i];if(f.l!==3)continue;f.p=f.p.map(T);if(f.n)f.n=N(f.n);if(f.vn)f.vn=f.vn.map(N);if(f.deco)f.deco.forEach(d=>{if(d.poly)d.poly=d.poly.map(T);if(d.a)d.a=T(d.a);if(d.b)d.b=T(d.b);});}}
+function b81Recline(M,i0,seatY,zs,k,lean){b81Tilt(M,i0,seatY+0.02,zs,Math.acos(Math.min(1,Math.max(0.74,k))));}
+// посадка: водитель + наклон спины; кисти заранее сдвинуты обратным поворотом, чтобы после наклона лечь на руль
+let B81SIT=0;
+function b81Sit(X,x,seatY,z,hz,hy,k,lean,lg){const M=X.M,a=Math.acos(Math.min(1,Math.max(0.74,k))),c=Math.cos(a),s=Math.sin(a),py=seatY+0.02,sh=lg?0.36*s:0,h=(hy===undefined?seatY+0.5:hy)-py,d=(hz===undefined?z+0.4:hz)-z-sh,i0=M.F.length;
+  // таз сдвигается вперёд на sh, чтобы откинутая голова не уходила под задний свес крыши; кисти заранее сдвинуты обратным поворотом
+  B81SIT=1;try{X.drvF(x,seatY,z,z+d*c+h*s,py+h*c-d*s);}finally{B81SIT=0;}b81Tilt(M,i0,py,z,a);
+  if(sh)for(let i=i0;i<M.F.length;i++){const f=M.F[i];if(f.l!==3)continue;f.p=f.p.map(q=>[q[0],q[1],q[2]+sh]);if(f.deco)f.deco.forEach(e=>{if(e.poly)e.poly=e.poly.map(q=>[q[0],q[1],q[2]+sh]);if(e.a)e.a=[e.a[0],e.a[1],e.a[2]+sh];if(e.b)e.b=[e.b[0],e.b[1],e.b[2]+sh];});}
+  if(M.eye&&X.crew){const q=M.eye,hh=q[1]-py,dd=q[2]-z;M.eye=[q[0],py+hh*c+dd*s,z+dd*c-hh*s+sh];}
+  if(lg)b81Legs(X,x,seatY,z+sh,lg.zF,lg.yF,lg.c,lg.o);}
+// ноги водителя: бедро и голень человеческой длины (0,45 и 0,44 м), колено поднято; ступня — на педали (zF, yF — подошва). Если педаль дальше, чем достают ноги, —
+// ступня встаёт ближе (пилота не растягиваем). o.kneeMax — потолок колена (под скулой кузова), o.reach — доля длины ноги
+function b81Legs(X,x,seatY,z,zF,yF,c,o){if(!X.crew)return;o=o||{};const {M,hi}=X,L1=0.45,L2=0.44,dmax=L1+L2,sp=o.sp||1,rs=o.rs||1,rch=Math.min(0.99,o.reach||0.96)*dmax;MTAG.l=3;
+  [-1,1].forEach(sd=>{const H=[x+sd*0.1*sp,seatY+0.1,z+0.04],ay=yF+0.1,dy=ay-H[1];let dz=zF-H[2];
+    const dmn=o.dmin||0.62,solve=dz=>{let d=Math.hypot(dz,dy);if(d>rch){dz=Math.sqrt(Math.max(0.01,rch*rch-dy*dy));d=rch;}else if(d<dmn){dz=Math.sqrt(Math.max(0.01,dmn*dmn-dy*dy));d=dmn;}const uz=dz/d,uy=dy/d,a=d/2,hh=Math.sqrt(Math.max(0,L1*L1-a*a));
+      return {dz,kz:H[2]+a*uz-hh*uy,ky:H[1]+a*uy+hh*uz};};
+    let r=solve(dz);if(o.kneeMax!==undefined)for(let it=0;it<40&&r.ky>o.kneeMax&&r.dz<rch;it++){dz+=0.02;r=solve(dz);}
+    const Kn=[x+sd*0.17*sp,r.ky,r.kz],A=[x+sd*0.14*sp,ay,H[2]+r.dz];
+    mTube(M,[H,Kn],[0.085*rs,0.07*rs],hi?8:4,c,'cloth');mTube(M,[Kn,A],[0.066*rs,0.052*rs],hi?8:4,c,'cloth');
+    mRBox(M,A[0]-0.05*rs,yF,A[2]-0.07,A[0]+0.05*rs,yF+0.1,A[2]+0.19,0.02,'#2a1e16','leather');});MTAG.l=0;}
 function b81Tube(M,path,r,col,mat,seg){return mTube(M,path,r,seg||(MLOD?8:4),col,mat||'paint');}
 
 /* ---------- корпус: сечения вдоль машины ---------- */
@@ -213,7 +231,7 @@ B81_KINDS.wedge70=X=>{const {M,S,hi}=X,V=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>V?V
   [-1,1].forEach(sd=>{const x=sd*0.36;mRBox(M,x-0.22,0.185,-0.36,x+0.22,0.23,0.1,0.03,'#7a5638','leather');mRBox(M,x-0.22,0.2,-0.46,x+0.22,0.8,-0.35,0.06,'#7a5638','leather');b81Pleats(M,x-0.2,x+0.2,0.233,-0.34,0.08,5,'#5e412a');});
   // приборы перед водителем: два круглых прибора в козырьке
 
-  b81Steer(M,0.38,0.64,0.3,0.17,0.45,1973);b81Column(M,{x:0.38,y:0.6,z:0.32,era:1973,fy:0.185,zp:0.58});b81Inside(M,{x:0.38,fy:0.185,zDash:0.4,zHead:-0.12,yHead:1.04,visor:'#2a2a2c',mini:1});{const i0=M.F.length;X.drvF(0.38,0.2,-0.2,0.32,0.64);b81Recline(M,i0,0.2,-0.2,0.86,0.3);}b81Legs(X,0.38,0.2,-0.2,0.66,0.2,'#2a2e36');
+  b81Steer(M,0.38,0.64,0.3,0.17,0.45,1973);b81Column(M,{x:0.38,y:0.6,z:0.32,era:1973,fy:0.185,zp:0.58});b81Inside(M,{x:0.38,fy:0.185,zDash:0.4,zHead:-0.12,yHead:1.04,visor:'#2a2a2c',mini:1});b81Sit(X,0.38,0.2,-0.2,0.32,0.64,0.78,0.3,{zF:0.66,yF:0.2,c:'#2a2e36'});
   M.eye=[0.38,0.95,-0.12];M.exh=[[0.2,0.3,z0]];return {len:[z0,z1],track:tR*2};};
 
 /* ===== понтонный седан 1950-х: гладкие борта без отдельных крыльев, хром, двухцветная окраска ===== */

@@ -147,8 +147,8 @@ B81_KINDS.small60=b81Lite(X=>{const {M,S,hi,y}=X,V=(S.nv?null:b81Var(S)),T=V?V.T
   bump(true);bump(false);b81Plate(M,nose,-0.2,0.2,nh-0.32,nh-0.24,{num:S.num});
   // боковина: швы капота и дверей, ручки, молдинг, зеркало
   [-1,1].forEach(sd=>{const sdz=(z,yy)=>Sh.side(z,yy,sd);
-    [zWb-0.06,(zWb+zWt)/2-0.26].forEach(zz=>b81Rib(M,t=>sdz(zz,0.3+t*(Sh.sec(zz,0.5)[1]-0.32)),0,1,6,0.005,0.002,blk,'matte'));
-    [zWb-0.24].concat(E===2||(V&&V.r(18)<0.4)?[-0.4]:[]).forEach(zz=>b81Patch(M,(z,yy)=>sdz(z,yy),zz-0.05,zz+0.05,bh-0.1,bh-0.07,2,1,0.003,E===2?plast:chrome,E===2?'matte':'chrome'));
+    [zWb-0.06,zWb-0.06-0.98].forEach(zz=>b81Rib(M,t=>sdz(zz,0.3+t*(Sh.sec(zz,0.5)[1]-0.32)),0,1,6,0.005,0.002,blk,'matte'));
+    [zWb-0.06-0.78].concat(E===2||(V&&V.r(18)<0.4)?[zWb-0.06-0.98-0.2]:[]).forEach(zz=>b81Patch(M,(z,yy)=>sdz(z,yy),zz-0.05,zz+0.05,bh-0.1,bh-0.07,2,1,0.003,E===2?plast:chrome,E===2?'matte':'chrome'));
     const trm=T.tr==='none'?'none':V?V.pick(19,E===2?['rub','none','strip']:['none','strip','none']):E===2?'rub':'none';
     if(trm==='strip')b81Rib(M,t=>sdz(z0+0.3+(z1-z0-0.6)*t,bh-0.2),0,1,hi?10:3,0.025,0.004,E===0?chrome:plast,E===0?'chrome':'matte',{h:0.006});
     if(trm==='rub')b81Rib(M,t=>sdz(zF+r+0.1+(zR-zF-2*r-0.2)*t,0.42),0,1,hi?8:3,0.08,0.004,plast,'matte',{h:0.01});

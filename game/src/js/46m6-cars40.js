@@ -34,7 +34,7 @@ function c40V(cls,e,y){const A=e==='A',B=e==='B',C=e==='C';let V;
   else if(cls==='small'){V=C?{z0:-1.98,z1:2.02,wb:2.26,r:0.29,t:0.6,W:0.74,tw:0.14,dk:0.9,hd:0.84,ns:0.7,rf:1.44,ym:0.62,zWb:0.7,zWt:0.28,zRt:-0.85,zRb:-1.65,zB:[-0.32],rear:'fast',qRear:0.5,fe:0.025,gr:'slot'}
     :{z0:-1.92,z1:1.96,wb:2.18,r:0.29,t:0.6,W:0.73,tw:0.14,dk:0.9,hd:0.82,ns:0.66,rf:1.45,ym:0.62,zWb:0.62,zWt:0.24,zRt:-0.8,zRb:-1.6,zB:[-0.32],rear:'fast',qRear:0.45,fe:0.04,gr:'slot'};}
   else if(cls==='micro'){V=A?{z0:-1.7,z1:1.78,wb:2.0,r:0.27,t:0.54,W:0.64,tw:0.12,dk:0.84,hd:0.8,ns:0.66,rf:1.44,ym:0.58,zWb:0.55,zWt:0.2,zRt:-0.78,zRb:-1.5,zB:[],rear:'fast',qRear:0.35,fe:0.045,gr:'slot'}
-    :{z0:-1.74,z1:1.76,wb:2.0,r:0.27,t:0.55,W:0.65,tw:0.12,dk:0.84,hd:0.79,ns:0.64,rf:1.44,ym:0.58,zWb:0.55,zWt:0.2,zRt:-0.78,zRb:-1.52,zB:[],rear:'fast',qRear:0.35,fe:0.03,gr:'slot'};}
+    :{z0:-1.74,z1:1.76,wb:2.0,r:0.27,t:0.55,W:0.65,tw:0.12,dk:0.9,hd:0.85,ns:0.66,rf:1.42,ym:0.71,zWb:0.55,zWt:0.2,zRt:-0.78,zRb:-1.52,zB:[],rear:'fast',qRear:0.35,fe:0.03,gr:'slot'};}
   V.cls=cls;V.e=e;V.zF=V.wb/2;V.zR=-V.wb/2;if(V.fin===undefined)V.fin=0;V.fy=cls==='sed'||cls==='hard'||cls==='wagon'?0.3:0.27;return V;}
 
 // колесо: на простом уровне — лёгкое (шина и диск), как у closed30
@@ -67,7 +67,7 @@ function c40Sed(X,V){const {M,S,hi,K}=X,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>L
     dY=cls==='small'?0.12:cls==='wagon'?0.085:cls==='hard'?0.05:0, // подоконная линия выше: окна 35–40 % боковины (капот и багажник не меняются)
     yt=z=>yt0(z)+dY*c40ss(zRb-0.3,zRb+0.1,z)*(1-c40ss(zWb-0.1,zWb+0.35,z));
   const R=W/0.92,hwP=[[z0,0],[z0+0.006,0.45*W],[z0+0.04,0.7*W],[z0+0.16,0.9*W],[z0+0.8,0.97*W],[zR-0.1,W*(e==='A'?1.0:0.985)],[-0.2*R,W*(e==='A'?0.935:1.0)],[zF-0.5,W*(e==='A'?0.96:0.99)],[zF,W*(e==='A'?1.0:0.995)],[z1-0.5*R,W*(e==='A'?0.985:0.96)],[z1-0.18*R,W*0.87],[z1-0.06,W*0.67],[z1-0.015,W*0.42],[z1,0]];
-  const sCut=cls==='small'?0.7:cls==='wagon'?0.67:cls==='hard'?0.66:cls==='micro'?0.66:0.62, // подоконная линия: окна ~35–40 % боковины
+  const sCut=cls==='small'?0.7:cls==='wagon'?0.67:cls==='hard'?0.66:cls==='micro'?0.74:0.62, // подоконная линия: окна ~35–40 % боковины
     ys0=small?0.27:0.3,Sh=b81Shell(M,{z0,z1,col,N:22,n:small?3.6:4.2,tuck:0.12,sL:0.42,endK0:1.5,endK1:1.4,
     peak:(z,xr)=>{let p=0;
       if(V.fe)p+=V.fe*c40ss(zF-0.75,zF-0.3,z)*(1-c40ss(z1-0.45,z1-0.12,z))*c40g(xr,0.82,0.15)+V.fe*0.8*c40ss(zR-0.9,zR-0.45,z)*(1-c40ss(zR+0.35,zR+0.8,z))*c40g(xr,0.84,0.14);
