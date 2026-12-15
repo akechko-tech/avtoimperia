@@ -1,4 +1,4 @@
-# только эти места (пусто или нет файла — все); 0.81 · трассы, 81.Т21 — трассы серий, третья очередь
+# только эти места (пусто или нет файла — все); 0.81 · трассы, 81.Т21 — трассы серий, третья очередь и выгрузки дорог для Fable
 m81s_hidden_valley_raceway
 m81s_laguna_seca
 m81s_magdalena_mixhuca
@@ -11,3 +11,22 @@ m81s_magdalena_mixhuca_4350
 m81s_magdalena_mixhuca_4710
 m81s_nashville_speedway
 m81s_sharon_speedway
+m81d_alemannenring
+m81d_amaroo
+m81d_bathurst
+m81d_burke_lakefront
+m81d_crystal_palace
+m81d_detroit
+m81d_diepholz
+m81d_ingliston
+m81d_kassel
+m81d_long_beach
+m81d_magione
+m81d_mainz_finthen
+m81d_mantorp
+m81d_norisring
+m81d_oran_park
+m81d_pau
+m81d_surfers
+m81d_toronto
+m81d_wunstorf
