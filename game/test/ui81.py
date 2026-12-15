@@ -134,7 +134,7 @@ with sync_playwright() as p:
     CK(r and f1 is not None and f1 != r['f0'] and f2 == r['f0'], 'UX-01: Enter сворачивает складку, пробел — раскрывает обратно')
     n0 = pg.evaluate("()=>[...document.querySelectorAll('[data-act]:not(button):not(a):not(input):not(select)')].filter(e=>e.getAttribute('tabindex')!=='0').length")
     CK(n0 == 0, 'UX-01: у всех нажимаемых не-кнопок есть tabindex (без него — %d)' % n0)
-    r = pg.evaluate("""()=>{const b=[...document.querySelectorAll('#view button')].find(e=>e.offsetParent!==null&&!e.disabled);b.focus();const fb=document.activeElement===b;openSheet('<h2>Проба</h2><p id="ux1">лист</p><button class="btn">ОК</button>');return {inSheet:sb.contains(document.activeElement)||document.activeElement===sb,id:b.outerHTML.slice(0,60),fb};}""")
+    r = pg.evaluate("""()=>{openSheet('<p>посторонний лист</p>');const b=[...document.querySelectorAll('#view button')].find(e=>e.offsetParent!==null&&!e.disabled);b.focus();const fb=document.activeElement===b;openSheet('<h2>Проба</h2><p id="ux1">лист</p><button class="btn">ОК</button>');return {inSheet:sb.contains(document.activeElement)||document.activeElement===sb,id:b.outerHTML.slice(0,60),fb};}""")
     pg.evaluate("()=>{G.pending=[];render();xpopShow('<p>подсказка</p>',document.getElementById('ux1'));}")  # render: кнопка-открыватель перерисована, как в CI; pg.wait_for_timeout(100)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     a1 = pg.evaluate("()=>({xp:!!document.getElementById('xpopBg'),sh:!sheet.hidden})")
