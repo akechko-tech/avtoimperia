@@ -71,7 +71,7 @@ SC.render=function(id){
   if(!stuTarget(gl,RW,RH))throw new Error('нет буфера');
   const env=new MB();sc.env(env,rnd);const envM=g3Mesh(env);let flM=null;if(sc.floor){const fb=new MB();sc.floor(fb,rnd);flM=g3Mesh(fb);}
   const items=(sc.cars||[]).map((c,i)=>{const spec=c.mesh?null:SC.carSpec(c.car,c.moto,id+i,c.lod);let M,op=new MB(),gm=new MB();
-    if(c.mesh){M=c.mesh(op,gm);}else{M=carModel(spec);mbFromMesh(op,M,{lift:0.003,step:0.0012,glass:gm});}
+    if(c.mesh){M=c.mesh(op,gm);}else{M=carModel(spec);if(c.roofFix){const rc=hex2rgb(c.car.paint);M.F.forEach(f=>{if(f.mat&&f.mat.k==='glass'&&!f.l&&f.n[1]>c.roofFix){const cy=f.p.reduce((a,q)=>a+q[1],0)/f.p.length;if(cy>(c.roofY||0.965)){f.mat=MATS.paint;f.col=rc;}}});}mbFromMesh(op,M,{lift:0.003,step:0.0012,glass:gm});}
     const wc=new Float32Array(24);(M&&M.wheels||[]).slice(0,6).forEach((w,k)=>wc.set(w,k*4));const piv=M&&M.wheels&&M.wheels[0]?Math.abs(M.wheels[0][3]):0.42;
     const a=c.yaw||0,cs=Math.cos(a),sn=Math.sin(a),sc2=c.s||1,tc=Math.cos(c.tilt||0),ts=Math.sin(c.tilt||0),mm=m4();mm.set([cs*tc*sc2,ts*sc2,-sn*tc*sc2,0, -cs*ts*sc2,tc*sc2,sn*ts*sc2,0, sn*sc2,0,cs*sc2,0, c.x||0,c.y||0,c.z||0,1]);
     return {M,c,mOp:g3Mesh(op),mGl:gm.n?g3Mesh(gm):null,wc,piv,mm,op};});
