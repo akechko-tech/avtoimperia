@@ -13,16 +13,18 @@
   point Ramsey, Isle of Man -> [54.3216912, -4.38252] fallback [54.3225, -4.3825]
   point None -> None fallback [54.298, -4.399]
   point Bungalow, Isle of Man -> [54.2514145, -4.4637109] fallback [54.251, -4.459]
-  point Creg-ny-Baa, Isle of Man -> [54.20715, -4.4673739] fallback [54.188, -4.443]
+  point Creg-ny-Baa, Isle of Man -> [54.20715, -4.4673739] fallback [54.20715, -4.46737]
   point Cronk-ny-Mona, Isle of Man -> [54.1834197, -4.4760312] fallback [54.18319, -4.47173]
   point Ballanard, Isle of Man -> [54.1760887, -4.4916601] fallback [54.17609, -4.49166]
-  osm nodes 269972 ways 25924
-  route 2997 nodes -> 11440 points, 91.52 km
+  osm nodes 269973 ways 25925
+  route 2747 nodes -> 10807 points, 86.46 km
 dem Copernicus_DSM_COG_10_N53_00_W005_00_DEM (82, 1397) min nan max nan
 dem Copernicus_DSM_COG_10_N54_00_W005_00_DEM (1598, 1397) min nan max nan
   elev 1.7 .. 426.0 smoothed 3.4 .. 425.6
   places 59 forest 1179 vine 3 water 290 rivers 1251 coast 39 rails 130 removed {'reservoir': 12, 'aeroway': 118, 'industrial': 160, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 779 → 28 near + 6 far; cut by year {'late': 31, 'unknown': 29, 'former': 1, 'modern': 18, 'strict': 0, 'noname': 503, 'ruins': 37} [('castle', 'Башня Рефюдж'), ('lighthouse', ''), ('ruins', 'Аббатство Рашен'), ('church', 'Старая церковь Балло'), ('church', 'Церковь св. Марии'), ('church', 'Приходская церковь св. Олейва'), ('church', 'Приходская церковь Малеу'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Марии'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Павла'), ('church', 'Церковь св. Павла'), ('church', 'Церковь св. Моолда'), ('church', 'Церковь Баллюр')]
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 779 → 28 near + 6 far; cut by year {'late': 31, 'unknown': 29, 'former': 1, 'modern': 18, 'strict': 0, 'noname': 503, 'ruins': 37} [('castle', 'Башня Рефюдж'), ('lighthouse', ''), ('ruins', 'Аббатство Рашен'), ('church', 'Старая церковь Балло'), ('church', 'Церковь св. Марии'), ('church', 'Приходская церковь св. Олейва'), ('church', 'Приходская церковь Малеу'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Марии'), ('church', 'Церковь св. Павла'), ('church', 'Церковь св. Павла'), ('church', 'Церковь св. Моолда'), ('church', 'Церковь Баллюр'), ('church', 'Церковь Иисуса Христа Святых')]
   cover {1: 0.072, 2: 0.017, 3: 0.006, 4: 0.0}
-  palette {'meadow': [35, 61, 50], 'dry': [54, 75, 61], 'soil': [90, 99, 87], 'n': 14910}
-  -> m81r_highroads05.json 773 KB, 11440 points, 142 segments, bridges ['Ривер Гласс', 'Ду', 'Мидл Ривер', 'Крогга Ривер', '—', 'Сантон Бурн', '—', 'Силвер Бурн', 'Силвер Бурн', 'Неб', '—', '—', 'Салби', '—', '—', '—', '—', 'Глен Олдин Ривер', '—', 'Граудл Ривер'] rails 4 coast 1
+  palette {'meadow': [35, 61, 50], 'dry': [54, 75, 61], 'soil': [90, 100, 87], 'n': 14085}
+  -> m81r_highroads05.json 761 KB, 10807 points, 133 segments, bridges ['Ривер Гласс', 'Ду', 'Мидл Ривер', 'Крогга Ривер', '—', 'Сантон Бурн', '—', 'Силвер Бурн', 'Силвер Бурн', 'Неб', '—', '—', 'Салби', '—', '—', '—', '—', 'Глен Олдин Ривер', '—'] rails 4 coast 1
