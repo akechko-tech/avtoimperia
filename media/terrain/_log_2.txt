@@ -1,104 +1,1294 @@
-find81 m81s_24_hours_of_spa нет точки
-find81 m81s_airborne_speedway 0 ways
-find81 m81s_altamont_schenectady_fairgrounds 1 ways
-find81 m81s_arlington 4 ways
-find81 m81s_atlantic_rural_fairgrounds 5 ways
-find81 m81s_autodromo_de_maggiolo нет точки
-find81 m81s_autodromo_internazionale_del_mugello нет точки
-find81 m81s_bainbridge 1 ways
-find81 m81s_bay_meadows_speedway 1 ways
-find81 m81s_binetto 0 ways
-find81 m81s_bridgehampton_race_circuit 1 ways
-find81 m81s_bryar_motorsports_park 17 ways
-find81 m81s_calder_park_raceway 10 ways
-find81 m81s_carrell_speedway нет точки
-find81 m81s_charlotte_speedway 2 ways
-find81 m81s_circuit_de_calafat 12 ways
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+==== terrain m81s_alastaro Alastaro 1997
+  point None -> None fallback [60.976106, 22.670095]
+  point None -> None fallback [60.975962, 22.670519]
+  point None -> None fallback [60.975941, 22.670684]
+  point None -> None fallback [60.975951, 22.670839]
+  point None -> None fallback [60.976017, 22.671073]
+  point None -> None fallback [60.976085, 22.671152]
+  point None -> None fallback [60.976197, 22.671178]
+  point None -> None fallback [60.976284, 22.671126]
+  point None -> None fallback [60.976486, 22.670767]
+  point None -> None fallback [60.977149, 22.669362]
+  point None -> None fallback [60.978349, 22.666814]
+  point None -> None fallback [60.978396, 22.666646]
+  point None -> None fallback [60.978444, 22.666368]
+  point None -> None fallback [60.978444, 22.666]
+  point None -> None fallback [60.977723, 22.661268]
+  point None -> None fallback [60.977686, 22.660908]
+  point None -> None fallback [60.977718, 22.660677]
+  point None -> None fallback [60.97777, 22.660516]
+  point None -> None fallback [60.977906, 22.660401]
+  point None -> None fallback [60.978008, 22.66042]
+  point None -> None fallback [60.978987, 22.661151]
+  point None -> None fallback [60.979097, 22.66116]
+  point None -> None fallback [60.979147, 22.661114]
+  point None -> None fallback [60.979251, 22.660838]
+  point None -> None fallback [60.979273, 22.660627]
+  point None -> None fallback [60.97918, 22.659003]
+  point None -> None fallback [60.979129, 22.658537]
+  point None -> None fallback [60.979058, 22.658224]
+  point None -> None fallback [60.978975, 22.658009]
+  point None -> None fallback [60.978839, 22.657805]
+  point None -> None fallback [60.978731, 22.657757]
+  point None -> None fallback [60.974972, 22.658477]
+  point None -> None fallback [60.97488, 22.65855]
+  point None -> None fallback [60.97479, 22.658707]
+  point None -> None fallback [60.974722, 22.658931]
+  point None -> None fallback [60.974694, 22.659179]
+  point None -> None fallback [60.974712, 22.659375]
+  point None -> None fallback [60.974936, 22.659862]
+  point None -> None fallback [60.974992, 22.660072]
+  point None -> None fallback [60.975022, 22.661884]
+  point None -> None fallback [60.975059, 22.662097]
+  point None -> None fallback [60.975419, 22.662795]
+  point None -> None fallback [60.9755, 22.662876]
+  point None -> None fallback [60.975615, 22.662886]
+  point None -> None fallback [60.975739, 22.662765]
+  point None -> None fallback [60.975797, 22.662569]
+  point None -> None fallback [60.976028, 22.660523]
+  point None -> None fallback [60.976082, 22.660197]
+  point None -> None fallback [60.976161, 22.659979]
+  point None -> None fallback [60.97627, 22.659851]
+  point None -> None fallback [60.976379, 22.659786]
+  point None -> None fallback [60.976523, 22.659805]
+  point None -> None fallback [60.976599, 22.659927]
+  point None -> None fallback [60.976663, 22.660086]
+  point None -> None fallback [60.97757, 22.665128]
+  point None -> None fallback [60.977579, 22.665574]
+  point None -> None fallback [60.977525, 22.665881]
+  point None -> None fallback [60.976106, 22.670095]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-find81 m81s_circuit_mont_tremblant 22 ways
-find81 m81s_circuito_de_jerez 30 ways
-find81 m81s_cleveland_county_fairgrounds 2 ways
-find81 m81s_continental_divide_raceway 2 ways
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+  osm nodes 8130 ways 474
+dem Copernicus_DSM_COG_10_N60_00_E022_00_DEM (436, 675) min nan max nan
+dem Copernicus_DSM_COG_10_N61_00_E022_00_DEM (271, 675) min nan max nan
+  elev 104.4 .. 107.8 smoothed 104.9 .. 107.6
+  places 1 forest 29 vine 0 water 34 rivers 0 coast 0 rails 0 removed {'reservoir': 23, 'aeroway': 1, 'industrial': 3, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-find81 m81s_crystal_palace 11 ways
-find81 m81s_daytona 30 ways
-find81 m81s_des_moines 3 ways
-find81 m81s_donington_park 21 ways
-find81 m81s_edmonton_international_speedway нет точки
-find81 m81s_fairgrounds_raceway 8 ways
-find81 m81s_flugplatz_mainz_finthen 2 ways
-find81 m81s_galveston 1 ways
-find81 m81s_goodwood_circuit 14 ways
-find81 m81s_green_valley 1 ways
-find81 m81s_hanford_raceway нет точки
-find81 m81s_helsinki_thunder нет точки
-find81 m81s_illinois_state_fairgrounds 3 ways
-find81 m81s_itr_cup_brunn_automotodrom_brno нет точки
-find81 m81s_kalamazoo 1 ways
-find81 m81s_kitsap_county_airport 6 ways
-find81 m81s_lakeside 5 ways
-find81 m81s_langley_speedway 4 ways
-find81 m81s_lincoln_city_fairgrounds нет точки
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.821, 2: 0.002, 3: 0.007, 4: 0.0}
+  palette {'meadow': [39, 48, 47], 'dry': [83, 76, 68], 'soil': [110, 94, 83], 'n': 425}
+  -> m81s_alastaro.json 34 KB, 337 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_autodromo_enzo_e_dino_ferrari Autodromo Enzo e Dino Ferrari 1992
+  point None -> None fallback [44.344031, 11.716345]
+  point None -> None fallback [44.343767, 11.717975]
+  point None -> None fallback [44.343793, 11.718029]
+  point None -> None fallback [44.343983, 11.718054]
+  point None -> None fallback [44.344021, 11.71815]
+  point None -> None fallback [44.343989, 11.720063]
+  point None -> None fallback [44.344039, 11.720574]
+  point None -> None fallback [44.344122, 11.721026]
+  point None -> None fallback [44.34477, 11.723311]
+  point None -> None fallback [44.345007, 11.724215]
+  point None -> None fallback [44.345021, 11.724392]
+  point None -> None fallback [44.344951, 11.724635]
+  point None -> None fallback [44.344836, 11.724767]
+  point None -> None fallback [44.344127, 11.725191]
+  point None -> None fallback [44.344034, 11.725197]
+  point None -> None fallback [44.343919, 11.725122]
+  point None -> None fallback [44.343852, 11.724988]
+  point None -> None fallback [44.343355, 11.723387]
+  point None -> None fallback [44.343189, 11.723017]
+  point None -> None fallback [44.341853, 11.721083]
+  point None -> None fallback [44.341614, 11.720674]
+  point None -> None fallback [44.341276, 11.720011]
+  point None -> None fallback [44.341067, 11.71947]
+  point None -> None fallback [44.340482, 11.717463]
+  point None -> None fallback [44.340498, 11.717304]
+  point None -> None fallback [44.34054, 11.717254]
+  point None -> None fallback [44.340711, 11.71717]
+  point None -> None fallback [44.340746, 11.717065]
+  point None -> None fallback [44.340722, 11.711748]
+  point None -> None fallback [44.34075, 11.711505]
+  point None -> None fallback [44.340899, 11.711]
+  point None -> None fallback [44.340905, 11.71087]
+  point None -> None fallback [44.340882, 11.710791]
+  point None -> None fallback [44.340175, 11.710136]
+  point None -> None fallback [44.34001, 11.710057]
+  point None -> None fallback [44.338398, 11.710538]
+  point None -> None fallback [44.338172, 11.710573]
+  point None -> None fallback [44.337958, 11.710566]
+  point None -> None fallback [44.33772, 11.710504]
+  point None -> None fallback [44.337507, 11.71041]
+  point None -> None fallback [44.336983, 11.710062]
+  point None -> None fallback [44.33676, 11.709833]
+  point None -> None fallback [44.336677, 11.709664]
+  point None -> None fallback [44.336637, 11.709508]
+  point None -> None fallback [44.336653, 11.709134]
+  point None -> None fallback [44.336845, 11.707633]
+  point None -> None fallback [44.336888, 11.706878]
+  point None -> None fallback [44.336873, 11.706451]
+  point None -> None fallback [44.336773, 11.705333]
+  point None -> None fallback [44.3365, 11.702636]
+  point None -> None fallback [44.336511, 11.702381]
+  point None -> None fallback [44.336553, 11.702258]
+  point None -> None fallback [44.336629, 11.702152]
+  point None -> None fallback [44.336728, 11.702081]
+  point None -> None fallback [44.336825, 11.702054]
+  point None -> None fallback [44.336933, 11.702081]
+  point None -> None fallback [44.337035, 11.702177]
+  point None -> None fallback [44.33718, 11.702376]
+  point None -> None fallback [44.338407, 11.704412]
+  point None -> None fallback [44.338533, 11.704566]
+  point None -> None fallback [44.338672, 11.7046]
+  point None -> None fallback [44.339256, 11.70439]
+  point None -> None fallback [44.339403, 11.704399]
+  point None -> None fallback [44.34288, 11.706391]
+  point None -> None fallback [44.343028, 11.706634]
+  point None -> None fallback [44.343395, 11.70773]
+  point None -> None fallback [44.343485, 11.70789]
+  point None -> None fallback [44.343614, 11.707991]
+  point None -> None fallback [44.343972, 11.708105]
+  point None -> None fallback [44.344082, 11.708237]
+  point None -> None fallback [44.34434, 11.70971]
+  point None -> None fallback [44.344495, 11.712196]
+  point None -> None fallback [44.34449, 11.712906]
+  point None -> None fallback [44.344421, 11.713761]
+  point None -> None fallback [44.344031, 11.716345]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 34367 ways 4256
+dem Copernicus_DSM_COG_10_N44_00_E011_00_DEM (685, 978) min -2.5556528568267822 max 499.080078125
+  elev 36.5 .. 73.3 smoothed 37.3 .. 72.2
+  places 16 forest 55 vine 127 water 16 rivers 56 coast 0 rails 24 removed {'reservoir': 44, 'aeroway': 2, 'industrial': 43, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 81 → 28 near + 6 far; cut by year {'late': 1, 'unknown': 13, 'former': 1, 'modern': 0, 'strict': 26, 'noname': 2, 'ruins': 0} [('cathedral', 'Собор св. Кассиано'), ('castle', 'Крепость Сфорзеска'), ('gate', 'Ворота Монтанара'), ('church', 'Церковь Кроус Ин Кампо'), ('church', 'Церковь Святого Духа'), ('church', 'Монастырь Делл Оссерванза'), ('church', 'Церковь св. Марии'), ('church', 'Церковь св. Лаврентия'), ('church', 'Церковь Пио Суффраджио'), ('church', 'Церковь св. Марии'), ('church', 'Церковь св. Августина'), ('church', ''), ('church', 'Святилище Девы Бита Делла Кораглиа'), ('church', 'Церковь св. Агаты')]
+  cover {1: 0.047, 2: 0.162, 3: 0.016, 4: 0.203}
+  palette {'meadow': [44, 58, 46], 'dry': [79, 84, 67], 'soil': [145, 139, 117], 'n': 816}
+  -> m81s_autodromo_enzo_e_dino_ferrari.json 61 KB, 611 points, 8 segments, bridges [] rails 0 coast 0
+==== terrain m81s_brainerd Brainerd International Raceway 1975
+  point None -> None fallback [46.416089, -94.267164]
+  point None -> None fallback [46.416575, -94.267534]
+  point None -> None fallback [46.416996, -94.268161]
+  point None -> None fallback [46.417216, -94.268695]
+  point None -> None fallback [46.418661, -94.27253]
+  point None -> None fallback [46.419427, -94.274632]
+  point None -> None fallback [46.421627, -94.280428]
+  point None -> None fallback [46.422204, -94.281879]
+  point None -> None fallback [46.422429, -94.282652]
+  point None -> None fallback [46.422307, -94.283235]
+  point None -> None fallback [46.422047, -94.283517]
+  point None -> None fallback [46.418067, -94.283542]
+  point None -> None fallback [46.417109, -94.283509]
+  point None -> None fallback [46.416693, -94.283315]
+  point None -> None fallback [46.416388, -94.282919]
+  point None -> None fallback [46.415638, -94.280613]
+  point None -> None fallback [46.415662, -94.280133]
+  point None -> None fallback [46.416095, -94.279363]
+  point None -> None fallback [46.416178, -94.278961]
+  point None -> None fallback [46.416288, -94.276936]
+  point None -> None fallback [46.416327, -94.2756]
+  point None -> None fallback [46.416145, -94.275179]
+  point None -> None fallback [46.415839, -94.274993]
+  point None -> None fallback [46.41421, -94.275098]
+  point None -> None fallback [46.413833, -94.274937]
+  point None -> None fallback [46.413634, -94.274451]
+  point None -> None fallback [46.413506, -94.273098]
+  point None -> None fallback [46.413267, -94.272604]
+  point None -> None fallback [46.412874, -94.272604]
+  point None -> None fallback [46.410608, -94.274499]
+  point None -> None fallback [46.410131, -94.274637]
+  point None -> None fallback [46.409814, -94.274345]
+  point None -> None fallback [46.409754, -94.273673]
+  point None -> None fallback [46.410075, -94.269439]
+  point None -> None fallback [46.410452, -94.268185]
+  point None -> None fallback [46.410968, -94.267577]
+  point None -> None fallback [46.411323, -94.267245]
+  point None -> None fallback [46.411949, -94.266986]
+  point None -> None fallback [46.412991, -94.266809]
+  point None -> None fallback [46.41477, -94.266655]
+  point None -> None fallback [46.415524, -94.266792]
+  point None -> None fallback [46.416089, -94.267164]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 7386 ways 450
+dem Copernicus_DSM_COG_10_N46_00_W095_00_DEM (700, 988) min 350.0 max 453.4389953613281
+  elev 367.1 .. 370.4 smoothed 367.6 .. 369.4
+  places 0 forest 1 vine 0 water 44 rivers 42 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 0, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.0, 2: 0.0, 3: 0.445, 4: 0.0}
+  palette {'meadow': [31, 49, 40], 'dry': [63, 73, 57], 'soil': [102, 104, 85], 'n': 777}
+  -> m81s_brainerd.json 43 KB, 592 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_circuit_mont_tremblant Circuit Mont-Tremblant 1966
+  point None -> None fallback [46.1879, -74.609289]
+  point None -> None fallback [46.186613, -74.607834]
+  point None -> None fallback [46.186432, -74.607658]
+  point None -> None fallback [46.186272, -74.60755]
+  point None -> None fallback [46.186077, -74.607471]
+  point None -> None fallback [46.185896, -74.607449]
+  point None -> None fallback [46.185688, -74.607482]
+  point None -> None fallback [46.185382, -74.607654]
+  point None -> None fallback [46.184712, -74.608406]
+  point None -> None fallback [46.184365, -74.60872]
+  point None -> None fallback [46.184069, -74.608934]
+  point None -> None fallback [46.183807, -74.609078]
+  point None -> None fallback [46.181927, -74.60991]
+  point None -> None fallback [46.181803, -74.609988]
+  point None -> None fallback [46.18169, -74.610145]
+  point None -> None fallback [46.181634, -74.610293]
+  point None -> None fallback [46.181607, -74.61045]
+  point None -> None fallback [46.181611, -74.610677]
+  point None -> None fallback [46.181649, -74.610857]
+  point None -> None fallback [46.18174, -74.611105]
+  point None -> None fallback [46.181939, -74.611379]
+  point None -> None fallback [46.182173, -74.611537]
+  point None -> None fallback [46.182429, -74.611587]
+  point None -> None fallback [46.184733, -74.611101]
+  point None -> None fallback [46.185291, -74.611053]
+  point None -> None fallback [46.18566, -74.611081]
+  point None -> None fallback [46.188687, -74.61153]
+  point None -> None fallback [46.189428, -74.61161]
+  point None -> None fallback [46.189688, -74.611494]
+  point None -> None fallback [46.189837, -74.611347]
+  point None -> None fallback [46.189949, -74.611187]
+  point None -> None fallback [46.190031, -74.611011]
+  point None -> None fallback [46.190443, -74.609787]
+  point None -> None fallback [46.190534, -74.609618]
+  point None -> None fallback [46.190643, -74.609522]
+  point None -> None fallback [46.190784, -74.609457]
+  point None -> None fallback [46.191323, -74.609465]
+  point None -> None fallback [46.192098, -74.609688]
+  point None -> None fallback [46.19221, -74.609801]
+  point None -> None fallback [46.192293, -74.610049]
+  point None -> None fallback [46.192294, -74.610276]
+  point None -> None fallback [46.192243, -74.610494]
+  point None -> None fallback [46.191883, -74.611302]
+  point None -> None fallback [46.191765, -74.611737]
+  point None -> None fallback [46.191737, -74.611947]
+  point None -> None fallback [46.191733, -74.612221]
+  point None -> None fallback [46.191782, -74.613128]
+  point None -> None fallback [46.191887, -74.613664]
+  point None -> None fallback [46.192103, -74.614387]
+  point None -> None fallback [46.192535, -74.615411]
+  point None -> None fallback [46.192619, -74.615475]
+  point None -> None fallback [46.192718, -74.615447]
+  point None -> None fallback [46.192803, -74.615324]
+  point None -> None fallback [46.192872, -74.615147]
+  point None -> None fallback [46.192909, -74.614933]
+  point None -> None fallback [46.192913, -74.614718]
+  point None -> None fallback [46.192638, -74.613438]
+  point None -> None fallback [46.192627, -74.613268]
+  point None -> None fallback [46.192644, -74.613103]
+  point None -> None fallback [46.193936, -74.609831]
+  point None -> None fallback [46.194015, -74.609508]
+  point None -> None fallback [46.194058, -74.609187]
+  point None -> None fallback [46.194056, -74.608357]
+  point None -> None fallback [46.193972, -74.607864]
+  point None -> None fallback [46.193757, -74.607299]
+  point None -> None fallback [46.193625, -74.607085]
+  point None -> None fallback [46.193444, -74.606883]
+  point None -> None fallback [46.192935, -74.606452]
+  point None -> None fallback [46.192159, -74.605984]
+  point None -> None fallback [46.192001, -74.60593]
+  point None -> None fallback [46.191805, -74.60592]
+  point None -> None fallback [46.191555, -74.605998]
+  point None -> None fallback [46.190948, -74.60629]
+  point None -> None fallback [46.190824, -74.606429]
+  point None -> None fallback [46.190753, -74.606607]
+  point None -> None fallback [46.190703, -74.606944]
+  point None -> None fallback [46.190709, -74.607136]
+  point None -> None fallback [46.190747, -74.607263]
+  point None -> None fallback [46.190977, -74.607735]
+  point None -> None fallback [46.191013, -74.607881]
+  point None -> None fallback [46.190996, -74.608082]
+  point None -> None fallback [46.190941, -74.608205]
+  point None -> None fallback [46.188898, -74.610267]
+  point None -> None fallback [46.188822, -74.610312]
+  point None -> None fallback [46.18868, -74.61034]
+  point None -> None fallback [46.188284, -74.610357]
+  point None -> None fallback [46.188196, -74.610318]
+  point None -> None fallback [46.188095, -74.610149]
+  point None -> None fallback [46.188032, -74.609587]
+  point None -> None fallback [46.1879, -74.609289]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 51141 ways 1400
+dem Copernicus_DSM_COG_10_N46_00_W075_00_DEM (700, 958) min 191.0177459716797 max 937.005615234375
+  elev 205.9 .. 241.8 smoothed 206.6 .. 239.1
+  places 0 forest 157 vine 0 water 33 rivers 120 coast 0 rails 7 removed {'reservoir': 7, 'aeroway': 6, 'industrial': 2, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Time-out'>
-find81 fail m81s_lowell <HTTPError 504: 'Gateway Time-out'>
-y", line 187, in urlopen
-    return opener.open(url, data, timeout)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
-    response = meth(req, response)
-  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
-    response = self.parent.error(
-        'http', request, response, code, msg, hdrs)
-  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
-    return self._call_chain(*args)
-           ~~~~~~~~~~~~~~~~^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
-    result = func(*args)
-  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 504: Gateway Time-out
-
-find81 m81s_mallala_race_circuit нет точки
-find81 m81s_mazda_dealers_of_south_aus_race_adelaide нет точки
-find81 m81s_merced_fairgrounds 4 ways
-find81 m81s_michigan_state_fairgrounds_speedway 3 ways
-find81 m81s_misano 45 ways
-find81 m81s_morristown_speedway нет точки
-find81 m81s_naval_air_station_olathe нет точки
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+  landmarks: overpass fail <HTTPError 504: 'Gateway Time-out'>
+  cover {1: 0.723, 2: 0.0, 3: 0.171, 4: 0.0}
+  palette {'meadow': [25, 49, 38], 'dry': [63, 76, 60], 'soil': [92, 95, 79], 'n': 704}
+  -> m81s_circuit_mont_tremblant.json 48 KB, 530 points, 3 segments, bridges [] rails 0 coast 0
+==== terrain m81s_donington_park Donington Park 1977
+  point None -> None fallback [52.828865, -1.374701]
+  point None -> None fallback [52.828929, -1.374936]
+  point None -> None fallback [52.829226, -1.375095]
+  point None -> None fallback [52.829274, -1.375159]
+  point None -> None fallback [52.829334, -1.375336]
+  point None -> None fallback [52.829513, -1.376662]
+  point None -> None fallback [52.830314, -1.383843]
+  point None -> None fallback [52.830413, -1.384394]
+  point None -> None fallback [52.830491, -1.384617]
+  point None -> None fallback [52.830587, -1.384776]
+  point None -> None fallback [52.830778, -1.384899]
+  point None -> None fallback [52.830924, -1.384884]
+  point None -> None fallback [52.831056, -1.384779]
+  point None -> None fallback [52.831932, -1.383634]
+  point None -> None fallback [52.832132, -1.383286]
+  point None -> None fallback [52.832302, -1.382797]
+  point None -> None fallback [52.832408, -1.382383]
+  point None -> None fallback [52.8325, -1.381691]
+  point None -> None fallback [52.832513, -1.380842]
+  point None -> None fallback [52.832475, -1.380388]
+  point None -> None fallback [52.832284, -1.379257]
+  point None -> None fallback [52.832259, -1.379022]
+  point None -> None fallback [52.832271, -1.378793]
+  point None -> None fallback [52.832354, -1.378194]
+  point None -> None fallback [52.832699, -1.376949]
+  point None -> None fallback [52.83285, -1.37606]
+  point None -> None fallback [52.832885, -1.375849]
+  point None -> None fallback [52.832885, -1.375671]
+  point None -> None fallback [52.832818, -1.375363]
+  point None -> None fallback [52.831545, -1.373211]
+  point None -> None fallback [52.831445, -1.372765]
+  point None -> None fallback [52.831339, -1.372105]
+  point None -> None fallback [52.831295, -1.371632]
+  point None -> None fallback [52.831238, -1.370265]
+  point None -> None fallback [52.831247, -1.369735]
+  point None -> None fallback [52.831322, -1.369255]
+  point None -> None fallback [52.83162, -1.368409]
+  point None -> None fallback [52.831749, -1.367872]
+  point None -> None fallback [52.831798, -1.36745]
+  point None -> None fallback [52.831775, -1.367181]
+  point None -> None fallback [52.831736, -1.367013]
+  point None -> None fallback [52.831641, -1.366845]
+  point None -> None fallback [52.831483, -1.366672]
+  point None -> None fallback [52.830614, -1.365876]
+  point None -> None fallback [52.829521, -1.364805]
+  point None -> None fallback [52.829342, -1.364689]
+  point None -> None fallback [52.829249, -1.364679]
+  point None -> None fallback [52.829112, -1.364743]
+  point None -> None fallback [52.828844, -1.364997]
+  point None -> None fallback [52.828721, -1.365183]
+  point None -> None fallback [52.828518, -1.365709]
+  point None -> None fallback [52.828476, -1.365899]
+  point None -> None fallback [52.828434, -1.366305]
+  point None -> None fallback [52.828433, -1.366727]
+  point None -> None fallback [52.828865, -1.374701]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-find81 m81s_new_orleans_street_circuit 1 ways
-find81 m81s_nogaro 8 ways
-find81 m81s_nurburgring 67 ways
-find81 m81s_old_bridge_stadium нет точки
-find81 m81s_osterreichring нет точки
-find81 m81s_pembrey 35 ways
-find81 m81s_phoenix_street_circuit 2 ways
-find81 m81s_pocono_raceway 17 ways
-find81 m81s_queensland_500_queensland_raceway 2 ways
-find81 m81s_ready_plan_insurance_phillip_island_500k нет точки
-find81 m81s_road_america 39 ways
-find81 m81s_rundstreckenrennen_hungaroring_hungarori нет точки
-find81 m81s_san_jose 14 ways
-find81 m81s_santa_clara_fairgrounds 6 ways
-find81 m81s_sears_point_international_raceway 22 ways
-find81 m81s_sharon_speedway 2 ways
-find81 m81s_snetterton 28 ways
-find81 m81s_speedway_park 0 ways
-find81 m81s_stardust_international_raceway 1 ways
-find81 m81s_summit_point_motorsports_park 30 ways
-find81 m81s_suzuka_circuit 65 ways
-find81 m81s_tacoma_speedway 9 ways
-find81 m81s_the_governor_s_trophy_lakeside_internati нет точки
-find81 m81s_topeka 4 ways
-find81 m81s_twin_city_speedway нет точки
-find81 m81s_vernon_fairgrounds 1 ways
-find81 m81s_vuelta_de_entre_rios 1 ways
-find81 m81s_vuelta_de_santa_fe 1 ways
-find81 m81s_wanneroo_raceway 17 ways
-find81 m81s_west_virginia_international_speedway нет точки
-find81 m81s_winton_motor_raceway 9 ways
+  osm nodes 26673 ways 3061
+dem Copernicus_DSM_COG_10_N52_00_W002_00_DEM (671, 751) min 17.77157211303711 max 213.03741455078125
+  elev 62.4 .. 98.2 smoothed 63.5 .. 97.8
+  places 6 forest 145 vine 0 water 38 rivers 55 coast 0 rails 31 removed {'reservoir': 10, 'aeroway': 174, 'industrial': 37, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 27 → 9 near + 5 far; cut by year {'late': 0, 'unknown': 13, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь Всех Святых'), ('church', 'Замок Донингтон Методист Чурч'), ('church', 'Церковь св. Эдуарда'), ('church', 'Церковь св. Марии'), ('church', 'Методистская церковь'), ('church', 'Католическая церковь Рисен Лорд'), ('chapel', ''), ('chapel', ''), ('chapel', ''), ('church', 'Церковь св. Михаила и всех ангелов'), ('church', 'Церковь св. Марии'), ('manor', 'Усадьба Мелбаурн Холл'), ('palace', 'Замок Элвастон'), ('chapel', '')]
+  cover {1: 0.111, 2: 0.065, 3: 0.038, 4: 0.0}
+  palette {'meadow': [49, 70, 55], 'dry': [82, 92, 73], 'soil': [125, 123, 103], 'n': 528}
+  -> m81s_donington_park.json 44 KB, 395 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_greenville_pickens_speedway Greenville-Pickens Speedway 1955
+  point None -> None fallback [34.833193, -82.501858]
+  point None -> None fallback [34.833044, -82.501896]
+  point None -> None fallback [34.83282, -82.501867]
+  point None -> None fallback [34.832683, -82.501795]
+  point None -> None fallback [34.832557, -82.501673]
+  point None -> None fallback [34.832416, -82.501398]
+  point None -> None fallback [34.832381, -82.501186]
+  point None -> None fallback [34.832397, -82.500973]
+  point None -> None fallback [34.832465, -82.500762]
+  point None -> None fallback [34.833254, -82.49905]
+  point None -> None fallback [34.83344, -82.498834]
+  point None -> None fallback [34.833595, -82.49875]
+  point None -> None fallback [34.833744, -82.49872]
+  point None -> None fallback [34.833897, -82.498737]
+  point None -> None fallback [34.834012, -82.498781]
+  point None -> None fallback [34.834165, -82.498892]
+  point None -> None fallback [34.834247, -82.498992]
+  point None -> None fallback [34.834368, -82.499259]
+  point None -> None fallback [34.834395, -82.499445]
+  point None -> None fallback [34.834388, -82.499619]
+  point None -> None fallback [34.834325, -82.499847]
+  point None -> None fallback [34.833502, -82.501571]
+  point None -> None fallback [34.833325, -82.501782]
+  point None -> None fallback [34.833193, -82.501858]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 26650 ways 2189
+dem Copernicus_DSM_COG_10_N34_00_W083_00_DEM (662, 796) min 180.67164611816406 max 557.3451538085938
+  elev 249.1 .. 254.8 smoothed 249.6 .. 253.5
+  places 5 forest 26 vine 0 water 16 rivers 206 coast 0 rails 11 removed {'reservoir': 5, 'aeroway': 0, 'industrial': 4, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 10 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 9, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.032, 2: 0.01, 3: 0.027, 4: 0.0}
+  palette {'meadow': [33, 51, 41], 'dry': [101, 97, 76], 'soil': [140, 132, 108], 'n': 135}
+  -> m81s_greenville_pickens_speedway.json 29 KB, 97 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_huntsville_speedway Huntsville Speedway 1962
+  point None -> None fallback [34.567581, -86.534886]
+  point None -> None fallback [34.567563, -86.535079]
+  point None -> None fallback [34.567594, -86.53523]
+  point None -> None fallback [34.56766, -86.535337]
+  point None -> None fallback [34.567792, -86.535466]
+  point None -> None fallback [34.567862, -86.535487]
+  point None -> None fallback [34.56802, -86.535476]
+  point None -> None fallback [34.568107, -86.535434]
+  point None -> None fallback [34.568195, -86.535348]
+  point None -> None fallback [34.568563, -86.534447]
+  point None -> None fallback [34.568607, -86.534296]
+  point None -> None fallback [34.56859, -86.533996]
+  point None -> None fallback [34.568467, -86.533792]
+  point None -> None fallback [34.568291, -86.533728]
+  point None -> None fallback [34.56816, -86.533728]
+  point None -> None fallback [34.568064, -86.533759]
+  point None -> None fallback [34.567923, -86.533963]
+  point None -> None fallback [34.567581, -86.534886]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 22951 ways 1057
+dem Copernicus_DSM_COG_10_N34_00_W087_00_DEM (658, 788) min 151.14308166503906 max 481.41558837890625
+  elev 177.1 .. 180.3 smoothed 178.1 .. 178.8
+  places 1 forest 7 vine 0 water 1 rivers 4 coast 0 rails 4 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 2, 'motorway': 0, 'rail_after_year': 3}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.162, 2: 0.003, 3: 0.01, 4: 0.0}
+  palette {'meadow': [25, 49, 45], 'dry': [52, 68, 56], 'soil': [81, 87, 75], 'n': 72}
+  -> m81s_huntsville_speedway.json 28 KB, 53 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_las_vegas_motor_speedway_3120 Las Vegas Motor Speedway 1996
+  point None -> None fallback [36.268973, -115.017242]
+  point None -> None fallback [36.26925, -115.017374]
+  point None -> None fallback [36.269825, -115.017737]
+  point None -> None fallback [36.270034, -115.017784]
+  point None -> None fallback [36.270437, -115.017779]
+  point None -> None fallback [36.270558, -115.017823]
+  point None -> None fallback [36.270656, -115.017897]
+  point None -> None fallback [36.270725, -115.018009]
+  point None -> None fallback [36.270748, -115.018111]
+  point None -> None fallback [36.270653, -115.018703]
+  point None -> None fallback [36.270651, -115.018832]
+  point None -> None fallback [36.270676, -115.018957]
+  point None -> None fallback [36.27073, -115.019072]
+  point None -> None fallback [36.270809, -115.019167]
+  point None -> None fallback [36.27097, -115.019255]
+  point None -> None fallback [36.271099, -115.019278]
+  point None -> None fallback [36.271289, -115.019214]
+  point None -> None fallback [36.271453, -115.019079]
+  point None -> None fallback [36.271582, -115.018878]
+  point None -> None fallback [36.271636, -115.018717]
+  point None -> None fallback [36.271668, -115.018449]
+  point None -> None fallback [36.271665, -115.018257]
+  point None -> None fallback [36.271541, -115.017647]
+  point None -> None fallback [36.27153, -115.017496]
+  point None -> None fallback [36.27155, -115.017346]
+  point None -> None fallback [36.271598, -115.017209]
+  point None -> None fallback [36.271716, -115.017041]
+  point None -> None fallback [36.271869, -115.016934]
+  point None -> None fallback [36.272038, -115.016908]
+  point None -> None fallback [36.272148, -115.01694]
+  point None -> None fallback [36.272448, -115.017109]
+  point None -> None fallback [36.272588, -115.017127]
+  point None -> None fallback [36.273535, -115.016818]
+  point None -> None fallback [36.27373, -115.016826]
+  point None -> None fallback [36.273924, -115.016928]
+  point None -> None fallback [36.275653, -115.018333]
+  point None -> None fallback [36.275715, -115.018419]
+  point None -> None fallback [36.275748, -115.018527]
+  point None -> None fallback [36.275738, -115.018698]
+  point None -> None fallback [36.275663, -115.018837]
+  point None -> None fallback [36.275585, -115.018895]
+  point None -> None fallback [36.275496, -115.018916]
+  point None -> None fallback [36.274662, -115.018836]
+  point None -> None fallback [36.274573, -115.018878]
+  point None -> None fallback [36.274475, -115.018943]
+  point None -> None fallback [36.274289, -115.018943]
+  point None -> None fallback [36.274175, -115.018903]
+  point None -> None fallback [36.274057, -115.01879]
+  point None -> None fallback [36.273976, -115.018764]
+  point None -> None fallback [36.273066, -115.018683]
+  point None -> None fallback [36.272904, -115.018723]
+  point None -> None fallback [36.272732, -115.018838]
+  point None -> None fallback [36.272423, -115.019179]
+  point None -> None fallback [36.272014, -115.019984]
+  point None -> None fallback [36.271906, -115.02013]
+  point None -> None fallback [36.271705, -115.020296]
+  point None -> None fallback [36.271472, -115.020379]
+  point None -> None fallback [36.271126, -115.020376]
+  point None -> None fallback [36.270918, -115.020332]
+  point None -> None fallback [36.270703, -115.020252]
+  point None -> None fallback [36.269606, -115.020195]
+  point None -> None fallback [36.267579, -115.020186]
+  point None -> None fallback [36.267275, -115.020134]
+  point None -> None fallback [36.266939, -115.019999]
+  point None -> None fallback [36.266723, -115.019862]
+  point None -> None fallback [36.266508, -115.019668]
+  point None -> None fallback [36.266326, -115.019413]
+  point None -> None fallback [36.266303, -115.019316]
+  point None -> None fallback [36.266308, -115.019214]
+  point None -> None fallback [36.26634, -115.01912]
+  point None -> None fallback [36.266395, -115.019047]
+  point None -> None fallback [36.266507, -115.018989]
+  point None -> None fallback [36.266771, -115.018973]
+  point None -> None fallback [36.266951, -115.018897]
+  point None -> None fallback [36.267085, -115.01865]
+  point None -> None fallback [36.267211, -115.018276]
+  point None -> None fallback [36.267301, -115.018081]
+  point None -> None fallback [36.266896, -115.017918]
+  point None -> None fallback [36.266072, -115.017743]
+  point None -> None fallback [36.26585, -115.017626]
+  point None -> None fallback [36.265789, -115.017437]
+  point None -> None fallback [36.26578, -115.017179]
+  point None -> None fallback [36.265876, -115.016698]
+  point None -> None fallback [36.26603, -115.016154]
+  point None -> None fallback [36.266153, -115.016038]
+  point None -> None fallback [36.266232, -115.016024]
+  point None -> None fallback [36.26631, -115.016044]
+  point None -> None fallback [36.268973, -115.017242]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 10227 ways 1955
+dem Copernicus_DSM_COG_10_N36_00_W116_00_DEM (691, 490) min nan max nan
+dem Copernicus_DSM_COG_10_N36_00_W115_00_DEM (691, 359) min nan max nan
+  elev 588.9 .. 605.6 smoothed 589.3 .. 605.0
+  places 1 forest 0 vine 0 water 0 rivers 19 coast 0 rails 14 removed {'reservoir': 3, 'aeroway': 91, 'industrial': 24, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.0, 2: 0.003, 3: 0.0, 4: 0.0}
+  palette {'meadow': [220, 195, 155], 'dry': [202, 178, 145], 'soil': [180, 158, 127], 'n': 304}
+  -> m81s_las_vegas_motor_speedway_3120.json 34 KB, 384 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_michigan_international_speedway_4880 Michigan International Speedway 1968
+  point None -> None fallback [42.065426, -84.236609]
+  point None -> None fallback [42.065233, -84.235006]
+  point None -> None fallback [42.065136, -84.234542]
+  point None -> None fallback [42.065025, -84.234243]
+  point None -> None fallback [42.064826, -84.233889]
+  point None -> None fallback [42.064687, -84.23371]
+  point None -> None fallback [42.064463, -84.233516]
+  point None -> None fallback [42.064265, -84.233448]
+  point None -> None fallback [42.063974, -84.233486]
+  point None -> None fallback [42.063747, -84.233641]
+  point None -> None fallback [42.063321, -84.234159]
+  point None -> None fallback [42.063178, -84.23427]
+  point None -> None fallback [42.063026, -84.234361]
+  point None -> None fallback [42.062761, -84.234464]
+  point None -> None fallback [42.062514, -84.234501]
+  point None -> None fallback [42.062321, -84.234494]
+  point None -> None fallback [42.062049, -84.234429]
+  point None -> None fallback [42.061791, -84.234301]
+  point None -> None fallback [42.061484, -84.234047]
+  point None -> None fallback [42.061107, -84.233618]
+  point None -> None fallback [42.060132, -84.233152]
+  point None -> None fallback [42.05971, -84.232853]
+  point None -> None fallback [42.059643, -84.232528]
+  point None -> None fallback [42.059665, -84.232109]
+  point None -> None fallback [42.059821, -84.231739]
+  point None -> None fallback [42.059989, -84.231411]
+  point None -> None fallback [42.060781, -84.230213]
+  point None -> None fallback [42.060908, -84.230098]
+  point None -> None fallback [42.061063, -84.230043]
+  point None -> None fallback [42.061223, -84.230064]
+  point None -> None fallback [42.061334, -84.230128]
+  point None -> None fallback [42.062103, -84.231066]
+  point None -> None fallback [42.062266, -84.231196]
+  point None -> None fallback [42.062473, -84.231299]
+  point None -> None fallback [42.062704, -84.231333]
+  point None -> None fallback [42.062931, -84.231317]
+  point None -> None fallback [42.063959, -84.230971]
+  point None -> None fallback [42.064185, -84.230951]
+  point None -> None fallback [42.064474, -84.230979]
+  point None -> None fallback [42.064903, -84.231114]
+  point None -> None fallback [42.065149, -84.231255]
+  point None -> None fallback [42.065546, -84.231749]
+  point None -> None fallback [42.065694, -84.231881]
+  point None -> None fallback [42.065861, -84.231959]
+  point None -> None fallback [42.066384, -84.232122]
+  point None -> None fallback [42.066726, -84.232323]
+  point None -> None fallback [42.066871, -84.232443]
+  point None -> None fallback [42.067148, -84.232759]
+  point None -> None fallback [42.06741, -84.233194]
+  point None -> None fallback [42.068909, -84.236582]
+  point None -> None fallback [42.069483, -84.236421]
+  point None -> None fallback [42.069922, -84.236355]
+  point None -> None fallback [42.070321, -84.236356]
+  point None -> None fallback [42.070687, -84.236405]
+  point None -> None fallback [42.071042, -84.23653]
+  point None -> None fallback [42.071378, -84.23673]
+  point None -> None fallback [42.071688, -84.236997]
+  point None -> None fallback [42.071963, -84.237329]
+  point None -> None fallback [42.072285, -84.2379]
+  point None -> None fallback [42.072463, -84.238398]
+  point None -> None fallback [42.072567, -84.238875]
+  point None -> None fallback [42.072601, -84.239149]
+  point None -> None fallback [42.072597, -84.239702]
+  point None -> None fallback [42.072537, -84.240198]
+  point None -> None fallback [42.072481, -84.240463]
+  point None -> None fallback [42.072345, -84.240883]
+  point None -> None fallback [42.072143, -84.241354]
+  point None -> None fallback [42.07179, -84.241905]
+  point None -> None fallback [42.071517, -84.242227]
+  point None -> None fallback [42.071077, -84.242661]
+  point None -> None fallback [42.070311, -84.243312]
+  point None -> None fallback [42.069832, -84.243658]
+  point None -> None fallback [42.069341, -84.24397]
+  point None -> None fallback [42.068497, -84.244413]
+  point None -> None fallback [42.067629, -84.244758]
+  point None -> None fallback [42.066562, -84.245029]
+  point None -> None fallback [42.065662, -84.245142]
+  point None -> None fallback [42.064938, -84.245157]
+  point None -> None fallback [42.064397, -84.245123]
+  point None -> None fallback [42.063857, -84.245052]
+  point None -> None fallback [42.06375, -84.244956]
+  point None -> None fallback [42.063668, -84.24484]
+  point None -> None fallback [42.063604, -84.244689]
+  point None -> None fallback [42.063563, -84.244448]
+  point None -> None fallback [42.063585, -84.244203]
+  point None -> None fallback [42.06365, -84.244011]
+  point None -> None fallback [42.06425, -84.243381]
+  point None -> None fallback [42.064349, -84.243169]
+  point None -> None fallback [42.064373, -84.242951]
+  point None -> None fallback [42.064342, -84.242754]
+  point None -> None fallback [42.06412, -84.242278]
+  point None -> None fallback [42.064078, -84.242077]
+  point None -> None fallback [42.064082, -84.241857]
+  point None -> None fallback [42.064136, -84.241649]
+  point None -> None fallback [42.064175, -84.241565]
+  point None -> None fallback [42.064405, -84.241275]
+  point None -> None fallback [42.065099, -84.240693]
+  point None -> None fallback [42.065248, -84.240505]
+  point None -> None fallback [42.065416, -84.240163]
+  point None -> None fallback [42.065565, -84.239748]
+  point None -> None fallback [42.06564, -84.239465]
+  point None -> None fallback [42.065683, -84.239045]
+  point None -> None fallback [42.065673, -84.238621]
+  point None -> None fallback [42.065426, -84.236609]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 9464 ways 708
+dem Copernicus_DSM_COG_10_N41_00_W085_00_DEM (131, 918) min nan max nan
+dem Copernicus_DSM_COG_10_N42_00_W085_00_DEM (607, 918) min nan max nan
+  elev 298.6 .. 315.2 smoothed 299.8 .. 314.8
+  places 1 forest 12 vine 0 water 23 rivers 22 coast 0 rails 1 removed {'reservoir': 0, 'aeroway': 2, 'industrial': 0, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 3 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 2, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.024, 2: 0.002, 3: 0.061, 4: 0.0}
+  palette {'meadow': [51, 65, 50], 'dry': [115, 109, 85], 'soil': [161, 148, 122], 'n': 805}
+  -> m81s_michigan_international_speedway_4880.json 47 KB, 602 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_mosport Mosport 1976
+  point None -> None fallback [44.052034, -78.680612]
+  point None -> None fallback [44.05178, -78.680596]
+  point None -> None fallback [44.051425, -78.680508]
+  point None -> None fallback [44.049229, -78.679612]
+  point None -> None fallback [44.048636, -78.679267]
+  point None -> None fallback [44.048286, -78.678999]
+  point None -> None fallback [44.046896, -78.67779]
+  point None -> None fallback [44.045831, -78.676753]
+  point None -> None fallback [44.043894, -78.67449]
+  point None -> None fallback [44.043454, -78.67419]
+  point None -> None fallback [44.043036, -78.674]
+  point None -> None fallback [44.042325, -78.673944]
+  point None -> None fallback [44.042213, -78.673849]
+  point None -> None fallback [44.042156, -78.673699]
+  point None -> None fallback [44.042156, -78.673359]
+  point None -> None fallback [44.042195, -78.673131]
+  point None -> None fallback [44.042275, -78.672972]
+  point None -> None fallback [44.042421, -78.672846]
+  point None -> None fallback [44.042562, -78.672774]
+  point None -> None fallback [44.043358, -78.672941]
+  point None -> None fallback [44.043686, -78.672972]
+  point None -> None fallback [44.043875, -78.672952]
+  point None -> None fallback [44.044092, -78.672869]
+  point None -> None fallback [44.044252, -78.672771]
+  point None -> None fallback [44.044741, -78.672387]
+  point None -> None fallback [44.045035, -78.672014]
+  point None -> None fallback [44.046458, -78.669543]
+  point None -> None fallback [44.046587, -78.669381]
+  point None -> None fallback [44.046818, -78.669176]
+  point None -> None fallback [44.047046, -78.669017]
+  point None -> None fallback [44.047239, -78.668951]
+  point None -> None fallback [44.047478, -78.668907]
+  point None -> None fallback [44.047593, -78.668931]
+  point None -> None fallback [44.047767, -78.669026]
+  point None -> None fallback [44.048021, -78.669262]
+  point None -> None fallback [44.048116, -78.669445]
+  point None -> None fallback [44.048241, -78.669887]
+  point None -> None fallback [44.04833, -78.671956]
+  point None -> None fallback [44.048382, -78.672387]
+  point None -> None fallback [44.04845, -78.672719]
+  point None -> None fallback [44.04855, -78.672979]
+  point None -> None fallback [44.048676, -78.673202]
+  point None -> None fallback [44.048856, -78.673407]
+  point None -> None fallback [44.049082, -78.673597]
+  point None -> None fallback [44.049505, -78.673818]
+  point None -> None fallback [44.049658, -78.673858]
+  point None -> None fallback [44.049861, -78.673852]
+  point None -> None fallback [44.050081, -78.673787]
+  point None -> None fallback [44.050234, -78.673698]
+  point None -> None fallback [44.051409, -78.672779]
+  point None -> None fallback [44.052045, -78.672217]
+  point None -> None fallback [44.052584, -78.671833]
+  point None -> None fallback [44.052895, -78.671757]
+  point None -> None fallback [44.053032, -78.671761]
+  point None -> None fallback [44.053378, -78.671867]
+  point None -> None fallback [44.053697, -78.672136]
+  point None -> None fallback [44.053874, -78.672387]
+  point None -> None fallback [44.054021, -78.672837]
+  point None -> None fallback [44.054276, -78.673922]
+  point None -> None fallback [44.054792, -78.676409]
+  point None -> None fallback [44.054783, -78.676784]
+  point None -> None fallback [44.054738, -78.676919]
+  point None -> None fallback [44.054595, -78.677066]
+  point None -> None fallback [44.054413, -78.677173]
+  point None -> None fallback [44.053705, -78.677488]
+  point None -> None fallback [44.053598, -78.677566]
+  point None -> None fallback [44.053473, -78.677725]
+  point None -> None fallback [44.053377, -78.677939]
+  point None -> None fallback [44.053315, -78.678144]
+  point None -> None fallback [44.053292, -78.678824]
+  point None -> None fallback [44.053191, -78.679425]
+  point None -> None fallback [44.05301, -78.679845]
+  point None -> None fallback [44.052881, -78.680058]
+  point None -> None fallback [44.052662, -78.680295]
+  point None -> None fallback [44.052424, -78.680485]
+  point None -> None fallback [44.052237, -78.680572]
+  point None -> None fallback [44.052034, -78.680612]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 9169 ways 332
+dem Copernicus_DSM_COG_10_N43_00_W079_00_DEM (194, 933) min nan max nan
+dem Copernicus_DSM_COG_10_N44_00_W079_00_DEM (543, 933) min nan max nan
+  elev 286.1 .. 337.2 smoothed 288.0 .. 336.5
+  places 1 forest 54 vine 0 water 10 rivers 40 coast 0 rails 1 removed {'reservoir': 0, 'aeroway': 1, 'industrial': 8, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 4 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 4, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.466, 2: 0.002, 3: 0.001, 4: 0.0}
+  palette {'meadow': [27, 48, 41], 'dry': [75, 81, 67], 'soil': [121, 117, 98], 'n': 631}
+  -> m81s_mosport.json 44 KB, 487 points, 5 segments, bridges [] rails 0 coast 0
+==== terrain m81s_oulton_park Oulton Park 1960
+  point None -> None fallback [53.174743, -2.620327]
+  point None -> None fallback [53.174786, -2.620386]
+  point None -> None fallback [53.174851, -2.620405]
+  point None -> None fallback [53.175126, -2.620252]
+  point None -> None fallback [53.175214, -2.620238]
+  point None -> None fallback [53.175305, -2.620285]
+  point None -> None fallback [53.175367, -2.62038]
+  point None -> None fallback [53.175811, -2.621509]
+  point None -> None fallback [53.17589, -2.621619]
+  point None -> None fallback [53.175987, -2.621649]
+  point None -> None fallback [53.176285, -2.62158]
+  point None -> None fallback [53.177321, -2.621008]
+  point None -> None fallback [53.178038, -2.620464]
+  point None -> None fallback [53.178501, -2.620338]
+  point None -> None fallback [53.17943, -2.620226]
+  point None -> None fallback [53.180024, -2.620203]
+  point None -> None fallback [53.180199, -2.620263]
+  point None -> None fallback [53.180814, -2.620585]
+  point None -> None fallback [53.181256, -2.620726]
+  point None -> None fallback [53.181396, -2.620711]
+  point None -> None fallback [53.181509, -2.620648]
+  point None -> None fallback [53.181916, -2.620214]
+  point None -> None fallback [53.182019, -2.620008]
+  point None -> None fallback [53.182082, -2.619776]
+  point None -> None fallback [53.182293, -2.617914]
+  point None -> None fallback [53.182691, -2.615494]
+  point None -> None fallback [53.182961, -2.613445]
+  point None -> None fallback [53.182972, -2.613161]
+  point None -> None fallback [53.182901, -2.612923]
+  point None -> None fallback [53.182792, -2.6128]
+  point None -> None fallback [53.182651, -2.612737]
+  point None -> None fallback [53.182434, -2.612731]
+  point None -> None fallback [53.181755, -2.612859]
+  point None -> None fallback [53.18134, -2.613031]
+  point None -> None fallback [53.181111, -2.613072]
+  point None -> None fallback [53.180852, -2.613051]
+  point None -> None fallback [53.18, -2.612806]
+  point None -> None fallback [53.179006, -2.612433]
+  point None -> None fallback [53.178144, -2.611964]
+  point None -> None fallback [53.177937, -2.611904]
+  point None -> None fallback [53.177746, -2.611916]
+  point None -> None fallback [53.177609, -2.611977]
+  point None -> None fallback [53.177473, -2.612099]
+  point None -> None fallback [53.177349, -2.612382]
+  point None -> None fallback [53.177213, -2.6128]
+  point None -> None fallback [53.176731, -2.614088]
+  point None -> None fallback [53.176111, -2.615916]
+  point None -> None fallback [53.176022, -2.616377]
+  point None -> None fallback [53.175895, -2.61748]
+  point None -> None fallback [53.175772, -2.618051]
+  point None -> None fallback [53.175626, -2.618365]
+  point None -> None fallback [53.175458, -2.618571]
+  point None -> None fallback [53.175296, -2.618679]
+  point None -> None fallback [53.174593, -2.619451]
+  point None -> None fallback [53.174689, -2.620101]
+  point None -> None fallback [53.174743, -2.620327]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 15676 ways 987
+dem Copernicus_DSM_COG_10_N53_00_W003_00_DEM (685, 731) min 6.5 max 229.5420684814453
+  elev 53.7 .. 74.8 smoothed 54.5 .. 73.6
+  places 4 forest 251 vine 0 water 30 rivers 9 coast 0 rails 1 removed {'reservoir': 4, 'aeroway': 5, 'industrial': 6, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 8 → 4 near + 3 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь св. Петра'), ('church', 'Церковь св. Иоанна'), ('church', 'Церковь св. Фомы'), ('church', 'Методистская часовня Литтл Будуорт'), ('castle', 'Пекфортонский замок'), ('ruins', 'Бистонский замок'), ('manor', 'Королевское аббатство Вейл')]
+  cover {1: 0.149, 2: 0.015, 3: 0.021, 4: 0.0}
+  palette {'meadow': [29, 53, 46], 'dry': [51, 75, 59], 'soil': [101, 111, 95], 'n': 416}
+  -> m81s_oulton_park.json 40 KB, 330 points, 5 segments, bridges [] rails 0 coast 0
+==== terrain m81s_pocono Pocono Raceway 1975
+  point None -> None fallback [41.053662, -75.514955]
+  point None -> None fallback [41.054072, -75.516258]
+  point None -> None fallback [41.054251, -75.516697]
+  point None -> None fallback [41.054655, -75.517303]
+  point None -> None fallback [41.054949, -75.517577]
+  point None -> None fallback [41.05523, -75.517768]
+  point None -> None fallback [41.055548, -75.517891]
+  point None -> None fallback [41.055908, -75.517977]
+  point None -> None fallback [41.05637, -75.517963]
+  point None -> None fallback [41.056579, -75.517917]
+  point None -> None fallback [41.056772, -75.517861]
+  point None -> None fallback [41.056976, -75.517763]
+  point None -> None fallback [41.0572, -75.517615]
+  point None -> None fallback [41.057382, -75.517466]
+  point None -> None fallback [41.057634, -75.517188]
+  point None -> None fallback [41.057963, -75.516631]
+  point None -> None fallback [41.060465, -75.510459]
+  point None -> None fallback [41.060574, -75.510075]
+  point None -> None fallback [41.060627, -75.509732]
+  point None -> None fallback [41.060644, -75.509378]
+  point None -> None fallback [41.060593, -75.508818]
+  point None -> None fallback [41.06051, -75.508464]
+  point None -> None fallback [41.060337, -75.50799]
+  point None -> None fallback [41.06021, -75.507739]
+  point None -> None fallback [41.05988, -75.507281]
+  point None -> None fallback [41.053163, -75.500647]
+  point None -> None fallback [41.052831, -75.500382]
+  point None -> None fallback [41.05258, -75.500233]
+  point None -> None fallback [41.052272, -75.500126]
+  point None -> None fallback [41.052011, -75.500093]
+  point None -> None fallback [41.051761, -75.500116]
+  point None -> None fallback [41.051511, -75.500182]
+  point None -> None fallback [41.051213, -75.500314]
+  point None -> None fallback [41.050963, -75.500493]
+  point None -> None fallback [41.050609, -75.500866]
+  point None -> None fallback [41.050388, -75.50124]
+  point None -> None fallback [41.050141, -75.501949]
+  point None -> None fallback [41.050087, -75.502355]
+  point None -> None fallback [41.050078, -75.502712]
+  point None -> None fallback [41.050114, -75.503151]
+  point None -> None fallback [41.050321, -75.503934]
+  point None -> None fallback [41.053662, -75.514955]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+  osm nodes 3445 ways 264
+dem Copernicus_DSM_COG_10_N40_00_W076_00_DEM (165, 915) min nan max nan
+dem Copernicus_DSM_COG_10_N41_00_W076_00_DEM (564, 915) min nan max nan
+  elev 563.4 .. 569.5 smoothed 563.7 .. 569.2
+  places 1 forest 0 vine 0 water 5 rivers 25 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 1, 'industrial': 1, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.0, 2: 0.002, 3: 0.001, 4: 0.0}
+  palette {'meadow': [20, 39, 34], 'dry': [60, 72, 56], 'soil': [98, 102, 86], 'n': 654}
+  -> m81s_pocono.json 40 KB, 504 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_road_atlanta_4130 Road Atlanta 1970
+  point None -> None fallback [34.143702, -83.813625]
+  point None -> None fallback [34.143135, -83.813814]
+  point None -> None fallback [34.142997, -83.813913]
+  point None -> None fallback [34.14285, -83.814063]
+  point None -> None fallback [34.142749, -83.814221]
+  point None -> None fallback [34.142522, -83.814827]
+  point None -> None fallback [34.142302, -83.815133]
+  point None -> None fallback [34.141912, -83.815509]
+  point None -> None fallback [34.141767, -83.815812]
+  point None -> None fallback [34.141646, -83.816217]
+  point None -> None fallback [34.141587, -83.816305]
+  point None -> None fallback [34.14146, -83.816398]
+  point None -> None fallback [34.14128, -83.816436]
+  point None -> None fallback [34.139863, -83.816542]
+  point None -> None fallback [34.138963, -83.816582]
+  point None -> None fallback [34.138056, -83.816561]
+  point None -> None fallback [34.136823, -83.816474]
+  point None -> None fallback [34.136591, -83.816537]
+  point None -> None fallback [34.136479, -83.816627]
+  point None -> None fallback [34.13639, -83.816739]
+  point None -> None fallback [34.13633, -83.816845]
+  point None -> None fallback [34.136291, -83.816997]
+  point None -> None fallback [34.136222, -83.818127]
+  point None -> None fallback [34.136246, -83.818273]
+  point None -> None fallback [34.136301, -83.818348]
+  point None -> None fallback [34.136379, -83.818392]
+  point None -> None fallback [34.136508, -83.818392]
+  point None -> None fallback [34.137279, -83.818286]
+  point None -> None fallback [34.138168, -83.818096]
+  point None -> None fallback [34.138604, -83.818059]
+  point None -> None fallback [34.138897, -83.818063]
+  point None -> None fallback [34.139666, -83.818136]
+  point None -> None fallback [34.143928, -83.818796]
+  point None -> None fallback [34.144469, -83.818817]
+  point None -> None fallback [34.145132, -83.818747]
+  point None -> None fallback [34.14578, -83.818593]
+  point None -> None fallback [34.148155, -83.817797]
+  point None -> None fallback [34.148273, -83.81778]
+  point None -> None fallback [34.148335, -83.817822]
+  point None -> None fallback [34.14861, -83.81822]
+  point None -> None fallback [34.148736, -83.818275]
+  point None -> None fallback [34.148856, -83.81828]
+  point None -> None fallback [34.14898, -83.818228]
+  point None -> None fallback [34.149119, -83.818123]
+  point None -> None fallback [34.14914, -83.818041]
+  point None -> None fallback [34.149124, -83.817699]
+  point None -> None fallback [34.149187, -83.817582]
+  point None -> None fallback [34.149252, -83.817566]
+  point None -> None fallback [34.149313, -83.817588]
+  point None -> None fallback [34.149366, -83.817641]
+  point None -> None fallback [34.149457, -83.817844]
+  point None -> None fallback [34.149528, -83.817874]
+  point None -> None fallback [34.14957, -83.817871]
+  point None -> None fallback [34.149899, -83.817622]
+  point None -> None fallback [34.150093, -83.817386]
+  point None -> None fallback [34.150142, -83.817297]
+  point None -> None fallback [34.15055, -83.816356]
+  point None -> None fallback [34.15074, -83.815805]
+  point None -> None fallback [34.150779, -83.815437]
+  point None -> None fallback [34.150702, -83.814947]
+  point None -> None fallback [34.150372, -83.814256]
+  point None -> None fallback [34.14871, -83.811096]
+  point None -> None fallback [34.148519, -83.810795]
+  point None -> None fallback [34.148239, -83.810484]
+  point None -> None fallback [34.148003, -83.810315]
+  point None -> None fallback [34.147879, -83.810282]
+  point None -> None fallback [34.147699, -83.81028]
+  point None -> None fallback [34.147374, -83.810388]
+  point None -> None fallback [34.146935, -83.810635]
+  point None -> None fallback [34.146784, -83.810744]
+  point None -> None fallback [34.146621, -83.810917]
+  point None -> None fallback [34.146157, -83.81152]
+  point None -> None fallback [34.145921, -83.811741]
+  point None -> None fallback [34.145629, -83.811923]
+  point None -> None fallback [34.145128, -83.812079]
+  point None -> None fallback [34.145068, -83.812119]
+  point None -> None fallback [34.14502, -83.812201]
+  point None -> None fallback [34.14481, -83.81286]
+  point None -> None fallback [34.144696, -83.813055]
+  point None -> None fallback [34.144498, -83.813283]
+  point None -> None fallback [34.144315, -83.813404]
+  point None -> None fallback [34.143702, -83.813625]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 29070 ways 1521
+dem Copernicus_DSM_COG_10_N34_00_W084_00_DEM (707, 809) min 218.7350616455078 max 421.5621643066406
+  elev 271.4 .. 310.2 smoothed 273.9 .. 308.2
+  places 1 forest 30 vine 0 water 36 rivers 172 coast 0 rails 0 removed {'reservoir': 10, 'aeroway': 2, 'industrial': 5, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Timeout'>
+  landmarks: overpass fail <HTTPError 504: 'Gateway Timeout'>
+  cover {1: 0.124, 2: 0.001, 3: 0.032, 4: 0.0}
+  palette {'meadow': [28, 49, 40], 'dry': [84, 90, 69], 'soil': [131, 127, 102], 'n': 688}
+  -> m81s_road_atlanta_4130.json 44 KB, 511 points, 5 segments, bridges [] rails 0 coast 0
+==== terrain m81s_shangri_la_motor_speedway Tioga Motorsports Park 1952
+  point None -> None fallback [42.100327, -76.272201]
+  point None -> None fallback [42.101061, -76.272126]
+  point None -> None fallback [42.101354, -76.272148]
+  point None -> None fallback [42.101552, -76.272212]
+  point None -> None fallback [42.10167, -76.27233]
+  point None -> None fallback [42.101766, -76.272469]
+  point None -> None fallback [42.101837, -76.27263]
+  point None -> None fallback [42.101876, -76.273071]
+  point None -> None fallback [42.101837, -76.273285]
+  point None -> None fallback [42.101758, -76.273479]
+  point None -> None fallback [42.101639, -76.27364]
+  point None -> None fallback [42.101481, -76.273779]
+  point None -> None fallback [42.101315, -76.273854]
+  point None -> None fallback [42.101061, -76.273874]
+  point None -> None fallback [42.099338, -76.273993]
+  point None -> None fallback [42.099172, -76.273918]
+  point None -> None fallback [42.098959, -76.273671]
+  point None -> None fallback [42.098872, -76.273327]
+  point None -> None fallback [42.098841, -76.273091]
+  point None -> None fallback [42.098856, -76.272856]
+  point None -> None fallback [42.098983, -76.272555]
+  point None -> None fallback [42.099284, -76.272319]
+  point None -> None fallback [42.099402, -76.272287]
+  point None -> None fallback [42.100327, -76.272201]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 10174 ways 787
+dem Copernicus_DSM_COG_10_N42_00_W077_00_DEM (666, 871) min 231.58050537109375 max 555.2592163085938
+  elev 243.1 .. 246.8 smoothed 243.7 .. 245.9
+  places 2 forest 42 vine 0 water 9 rivers 14 coast 0 rails 34 removed {'reservoir': 3, 'aeroway': 0, 'industrial': 0, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 12 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 4, 'former': 0, 'modern': 0, 'strict': 8, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.137, 2: 0.059, 3: 0.019, 4: 0.0}
+  palette {'meadow': [34, 54, 43], 'dry': [71, 84, 65], 'soil': [103, 112, 95], 'n': 143}
+  -> m81s_shangri_la_motor_speedway.json 31 KB, 104 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_symmons_plains Symmons Plains 1976
+  point None -> None fallback [-41.659317, 147.250464]
+  point None -> None fallback [-41.659227, 147.250227]
+  point None -> None fallback [-41.659087, 147.249991]
+  point None -> None fallback [-41.659037, 147.249931]
+  point None -> None fallback [-41.65897, 147.249908]
+  point None -> None fallback [-41.658503, 147.250137]
+  point None -> None fallback [-41.658269, 147.250165]
+  point None -> None fallback [-41.657884, 147.250098]
+  point None -> None fallback [-41.657406, 147.249953]
+  point None -> None fallback [-41.656834, 147.249824]
+  point None -> None fallback [-41.656402, 147.249753]
+  point None -> None fallback [-41.656126, 147.249747]
+  point None -> None fallback [-41.655967, 147.249786]
+  point None -> None fallback [-41.655695, 147.249911]
+  point None -> None fallback [-41.65546, 147.250103]
+  point None -> None fallback [-41.655383, 147.250227]
+  point None -> None fallback [-41.655264, 147.250525]
+  point None -> None fallback [-41.655125, 147.251166]
+  point None -> None fallback [-41.655127, 147.251395]
+  point None -> None fallback [-41.655152, 147.251501]
+  point None -> None fallback [-41.655236, 147.251656]
+  point None -> None fallback [-41.655304, 147.251717]
+  point None -> None fallback [-41.655465, 147.251787]
+  point None -> None fallback [-41.655629, 147.251814]
+  point None -> None fallback [-41.656131, 147.251844]
+  point None -> None fallback [-41.657705, 147.251732]
+  point None -> None fallback [-41.658107, 147.251735]
+  point None -> None fallback [-41.658576, 147.25181]
+  point None -> None fallback [-41.658985, 147.251969]
+  point None -> None fallback [-41.65951, 147.25229]
+  point None -> None fallback [-41.659767, 147.252491]
+  point None -> None fallback [-41.660173, 147.252876]
+  point None -> None fallback [-41.660489, 147.253213]
+  point None -> None fallback [-41.661004, 147.253856]
+  point None -> None fallback [-41.661818, 147.254952]
+  point None -> None fallback [-41.663033, 147.256881]
+  point None -> None fallback [-41.663132, 147.256948]
+  point None -> None fallback [-41.663206, 147.256924]
+  point None -> None fallback [-41.663237, 147.256892]
+  point None -> None fallback [-41.66326, 147.256796]
+  point None -> None fallback [-41.663221, 147.256674]
+  point None -> None fallback [-41.662588, 147.255621]
+  point None -> None fallback [-41.661763, 147.254409]
+  point None -> None fallback [-41.661295, 147.253786]
+  point None -> None fallback [-41.660017, 147.252243]
+  point None -> None fallback [-41.659534, 147.251618]
+  point None -> None fallback [-41.659181, 147.251238]
+  point None -> None fallback [-41.659129, 147.25109]
+  point None -> None fallback [-41.659132, 147.251]
+  point None -> None fallback [-41.659295, 147.250633]
+  point None -> None fallback [-41.659317, 147.250464]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 5369 ways 168
+dem Copernicus_DSM_COG_10_S42_00_E147_00_DEM (684, 884) min 130.00999450683594 max 492.968994140625
+  elev 162.1 .. 167.6 smoothed 162.3 .. 166.6
+  places 0 forest 9 vine 0 water 39 rivers 1 coast 0 rails 5 removed {'reservoir': 2, 'aeroway': 1, 'industrial': 0, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.143, 2: 0.0, 3: 0.044, 4: 0.0}
+  palette {'meadow': [165, 165, 118], 'dry': [75, 73, 57], 'soil': [105, 93, 73], 'n': 400}
+  -> m81s_symmons_plains.json 35 KB, 297 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81s_virginia_international_raceway Virginia International Raceway 1966
+  point None -> None fallback [36.553086, -79.205947]
+  point None -> None fallback [36.552019, -79.205167]
+  point None -> None fallback [36.551983, -79.20511]
+  point None -> None fallback [36.551979, -79.204946]
+  point None -> None fallback [36.552106, -79.204664]
+  point None -> None fallback [36.552337, -79.204391]
+  point None -> None fallback [36.5525, -79.204352]
+  point None -> None fallback [36.55322, -79.204533]
+  point None -> None fallback [36.553621, -79.204662]
+  point None -> None fallback [36.554803, -79.205298]
+  point None -> None fallback [36.555058, -79.205374]
+  point None -> None fallback [36.555277, -79.205346]
+  point None -> None fallback [36.556413, -79.204789]
+  point None -> None fallback [36.556856, -79.204629]
+  point None -> None fallback [36.557128, -79.204616]
+  point None -> None fallback [36.557717, -79.204757]
+  point None -> None fallback [36.557836, -79.204765]
+  point None -> None fallback [36.558124, -79.204733]
+  point None -> None fallback [36.558429, -79.204639]
+  point None -> None fallback [36.558686, -79.204628]
+  point None -> None fallback [36.55897, -79.204679]
+  point None -> None fallback [36.55951, -79.204849]
+  point None -> None fallback [36.559779, -79.204871]
+  point None -> None fallback [36.561108, -79.204741]
+  point None -> None fallback [36.562086, -79.204615]
+  point None -> None fallback [36.562665, -79.20462]
+  point None -> None fallback [36.563562, -79.20468]
+  point None -> None fallback [36.56372, -79.204657]
+  point None -> None fallback [36.564062, -79.204508]
+  point None -> None fallback [36.564634, -79.204467]
+  point None -> None fallback [36.564852, -79.204377]
+  point None -> None fallback [36.565109, -79.204204]
+  point None -> None fallback [36.565248, -79.204168]
+  point None -> None fallback [36.56542, -79.204202]
+  point None -> None fallback [36.565712, -79.2044]
+  point None -> None fallback [36.565891, -79.204554]
+  point None -> None fallback [36.566091, -79.204816]
+  point None -> None fallback [36.566143, -79.204943]
+  point None -> None fallback [36.566155, -79.205119]
+  point None -> None fallback [36.56603, -79.205665]
+  point None -> None fallback [36.566049, -79.205787]
+  point None -> None fallback [36.566106, -79.205875]
+  point None -> None fallback [36.566187, -79.205938]
+  point None -> None fallback [36.566555, -79.206112]
+  point None -> None fallback [36.567272, -79.206357]
+  point None -> None fallback [36.567469, -79.206408]
+  point None -> None fallback [36.567639, -79.206415]
+  point None -> None fallback [36.567721, -79.206394]
+  point None -> None fallback [36.567814, -79.206318]
+  point None -> None fallback [36.56796, -79.206083]
+  point None -> None fallback [36.568105, -79.205713]
+  point None -> None fallback [36.568194, -79.205379]
+  point None -> None fallback [36.568224, -79.205138]
+  point None -> None fallback [36.568221, -79.204963]
+  point None -> None fallback [36.568187, -79.204749]
+  point None -> None fallback [36.568071, -79.204352]
+  point None -> None fallback [36.567842, -79.203521]
+  point None -> None fallback [36.567804, -79.203016]
+  point None -> None fallback [36.567831, -79.202784]
+  point None -> None fallback [36.567975, -79.202461]
+  point None -> None fallback [36.568139, -79.202277]
+  point None -> None fallback [36.568271, -79.202201]
+  point None -> None fallback [36.568414, -79.202194]
+  point None -> None fallback [36.568531, -79.202253]
+  point None -> None fallback [36.56864, -79.202405]
+  point None -> None fallback [36.568687, -79.202579]
+  point None -> None fallback [36.568816, -79.204927]
+  point None -> None fallback [36.56881, -79.205875]
+  point None -> None fallback [36.568768, -79.206669]
+  point None -> None fallback [36.568706, -79.207194]
+  point None -> None fallback [36.56854, -79.207943]
+  point None -> None fallback [36.568291, -79.208639]
+  point None -> None fallback [36.567893, -79.209642]
+  point None -> None fallback [36.567235, -79.211226]
+  point None -> None fallback [36.566717, -79.212116]
+  point None -> None fallback [36.566445, -79.212526]
+  point None -> None fallback [36.566327, -79.212634]
+  point None -> None fallback [36.566065, -79.212744]
+  point None -> None fallback [36.565741, -79.212808]
+  point None -> None fallback [36.56545, -79.212812]
+  point None -> None fallback [36.565261, -79.212753]
+  point None -> None fallback [36.565108, -79.212595]
+  point None -> None fallback [36.564924, -79.212222]
+  point None -> None fallback [36.564836, -79.212075]
+  point None -> None fallback [36.564724, -79.21195]
+  point None -> None fallback [36.564504, -79.211816]
+  point None -> None fallback [36.564009, -79.211587]
+  point None -> None fallback [36.563503, -79.211423]
+  point None -> None fallback [36.563268, -79.211404]
+  point None -> None fallback [36.563125, -79.211416]
+  point None -> None fallback [36.563039, -79.211452]
+  point None -> None fallback [36.562972, -79.211504]
+  point None -> None fallback [36.562614, -79.211941]
+  point None -> None fallback [36.562522, -79.211992]
+  point None -> None fallback [36.562327, -79.211987]
+  point None -> None fallback [36.56222, -79.211908]
+  point None -> None fallback [36.561864, -79.211406]
+  point None -> None fallback [36.561641, -79.211206]
+  point None -> None fallback [36.561294, -79.211004]
+  point None -> None fallback [36.558122, -79.209292]
+  point None -> None fallback [36.557936, -79.209305]
+  point None -> None fallback [36.557625, -79.209405]
+  point None -> None fallback [36.557419, -79.208901]
+  point None -> None fallback [36.556688, -79.208482]
+  point None -> None fallback [36.555335, -79.207624]
+  point None -> None fallback [36.553086, -79.205947]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 40077 ways 1309
+dem Copernicus_DSM_COG_10_N36_00_W080_00_DEM (715, 839) min 100.5 max 249.21661376953125
+  elev 110.9 .. 149.3 smoothed 111.4 .. 148.8
+  places 1 forest 135 vine 0 water 28 rivers 228 coast 0 rails 1 removed {'reservoir': 0, 'aeroway': 1, 'industrial': 3, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 7 → 1 near + 0 far; cut by year {'late': 0, 'unknown': 3, 'former': 0, 'modern': 0, 'strict': 3, 'noname': 0, 'ruins': 0} [('church', 'Пресвитерианская церковь Милтон')]
+  cover {1: 0.257, 2: 0.002, 3: 0.021, 4: 0.0}
+  palette {'meadow': [24, 49, 35], 'dry': [56, 76, 55], 'soil': [103, 111, 91], 'n': 872}
+  -> m81s_virginia_international_raceway.json 51 KB, 651 points, 3 segments, bridges [] rails 0 coast 0
+==== terrain m81s_winton_motor_raceway_2990 Winton Motor Raceway 1985
+  point None -> None fallback [-36.5186, 146.08679]
+  point None -> None fallback [-36.519753, 146.087874]
+  point None -> None fallback [-36.521829, 146.089879]
+  point None -> None fallback [-36.521889, 146.089962]
+  point None -> None fallback [-36.521913, 146.090009]
+  point None -> None fallback [-36.521915, 146.090166]
+  point None -> None fallback [-36.521391, 146.09098]
+  point None -> None fallback [-36.521262, 146.091042]
+  point None -> None fallback [-36.521156, 146.091014]
+  point None -> None fallback [-36.521005, 146.090856]
+  point None -> None fallback [-36.518739, 146.087901]
+  point None -> None fallback [-36.518575, 146.087719]
+  point None -> None fallback [-36.518507, 146.087686]
+  point None -> None fallback [-36.518426, 146.087682]
+  point None -> None fallback [-36.518342, 146.087713]
+  point None -> None fallback [-36.518281, 146.08779]
+  point None -> None fallback [-36.517119, 146.090672]
+  point None -> None fallback [-36.516946, 146.090949]
+  point None -> None fallback [-36.516859, 146.090986]
+  point None -> None fallback [-36.516713, 146.090971]
+  point None -> None fallback [-36.516637, 146.090905]
+  point None -> None fallback [-36.516578, 146.090707]
+  point None -> None fallback [-36.516614, 146.090465]
+  point None -> None fallback [-36.516815, 146.0901]
+  point None -> None fallback [-36.516844, 146.089998]
+  point None -> None fallback [-36.516841, 146.089781]
+  point None -> None fallback [-36.516795, 146.089626]
+  point None -> None fallback [-36.516712, 146.089528]
+  point None -> None fallback [-36.516618, 146.089456]
+  point None -> None fallback [-36.516527, 146.08943]
+  point None -> None fallback [-36.516328, 146.089453]
+  point None -> None fallback [-36.515943, 146.089732]
+  point None -> None fallback [-36.515714, 146.089879]
+  point None -> None fallback [-36.515609, 146.089913]
+  point None -> None fallback [-36.515534, 146.0899]
+  point None -> None fallback [-36.515467, 146.08985]
+  point None -> None fallback [-36.515429, 146.089753]
+  point None -> None fallback [-36.515428, 146.08951]
+  point None -> None fallback [-36.515469, 146.089377]
+  point None -> None fallback [-36.515648, 146.089005]
+  point None -> None fallback [-36.515862, 146.088632]
+  point None -> None fallback [-36.515976, 146.088544]
+  point None -> None fallback [-36.516097, 146.088491]
+  point None -> None fallback [-36.516427, 146.088428]
+  point None -> None fallback [-36.516588, 146.088365]
+  point None -> None fallback [-36.516778, 146.088165]
+  point None -> None fallback [-36.516874, 146.087995]
+  point None -> None fallback [-36.517, 146.08765]
+  point None -> None fallback [-36.51706, 146.087328]
+  point None -> None fallback [-36.517039, 146.086968]
+  point None -> None fallback [-36.516983, 146.086769]
+  point None -> None fallback [-36.51682, 146.086453]
+  point None -> None fallback [-36.516703, 146.086322]
+  point None -> None fallback [-36.515234, 146.085082]
+  point None -> None fallback [-36.515156, 146.084989]
+  point None -> None fallback [-36.515107, 146.084878]
+  point None -> None fallback [-36.515084, 146.08477]
+  point None -> None fallback [-36.515086, 146.084628]
+  point None -> None fallback [-36.515122, 146.084506]
+  point None -> None fallback [-36.515474, 146.083456]
+  point None -> None fallback [-36.515586, 146.083333]
+  point None -> None fallback [-36.515655, 146.083292]
+  point None -> None fallback [-36.515802, 146.083275]
+  point None -> None fallback [-36.515868, 146.083292]
+  point None -> None fallback [-36.515994, 146.083382]
+  point None -> None fallback [-36.517701, 146.084926]
+  point None -> None fallback [-36.517797, 146.08504]
+  point None -> None fallback [-36.517913, 146.085277]
+  point None -> None fallback [-36.517913, 146.085524]
+  point None -> None fallback [-36.517854, 146.085814]
+  point None -> None fallback [-36.517885, 146.086086]
+  point None -> None fallback [-36.517949, 146.086208]
+  point None -> None fallback [-36.518034, 146.086294]
+  point None -> None fallback [-36.5186, 146.08679]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 2590 ways 274
+dem Copernicus_DSM_COG_10_S37_00_E145_00_DEM (679, 118) min nan max nan
+dem Copernicus_DSM_COG_10_S37_00_E146_00_DEM (679, 746) min nan max nan
+  elev 175.4 .. 182.4 smoothed 175.9 .. 180.6
+  places 0 forest 10 vine 1 water 18 rivers 14 coast 0 rails 14 removed {'reservoir': 3, 'aeroway': 1, 'industrial': 0, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.015, 2: 0.0, 3: 0.011, 4: 0.001}
+  palette {'meadow': [110, 97, 76], 'dry': [84, 73, 56], 'soil': [151, 137, 115], 'n': 496}
+  -> m81s_winton_motor_raceway_2990.json 35 KB, 371 points, 1 segments, bridges [] rails 0 coast 0
