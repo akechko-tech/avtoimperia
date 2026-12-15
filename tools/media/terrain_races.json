@@ -211011,10 +211011,10 @@
     {
      "q": "Creg-ny-Baa, Isle of Man",
      "ll": [
-      54.188,
-      -4.443
+      54.20715,
+      -4.46737
      ],
-     "tol": 1.5
+     "tol": 1
     },
     {
      "q": "Cronk-ny-Mona, Isle of Man",
@@ -211155,10 +211155,10 @@
     {
      "q": "Creg-ny-Baa, Isle of Man",
      "ll": [
-      54.188,
-      -4.443
+      54.20715,
+      -4.46737
      ],
-     "tol": 1.5
+     "tol": 1
     },
     {
      "q": "Cronk-ny-Mona, Isle of Man",
