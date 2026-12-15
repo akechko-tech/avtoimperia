@@ -194,7 +194,7 @@ def slug81(s):
     return 'm81s_' + s[:40]
 MAPN = collections.Counter()
 for r in R:
-    V = [v for v in (TM.get(r[5]) or TM.get(slug81(r[5])) or TM.get(re.sub(r'\s*\(.*?\)', '', r[5]).strip()) or []) if os.path.exists(os.path.join(TERR, v[1] + '.js'))]
+    V = [v for v in (TM.get(r[5]) or TM.get(slug81(r[5])) or TM.get(re.sub(r'\s*\(.*?\)', '', r[5]).strip()) or []) if os.path.exists(os.path.join(TERR, v[1] + '.js')) and (len(v) < 4 or v[2] <= r[1] <= v[3])]   # у варианта могут быть годы [от, до]
     mid, oth = '', 0
     if V:
         lap = r[14] * 1000 if r[14] else 0
