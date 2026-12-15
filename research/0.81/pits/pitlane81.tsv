@@ -1,0 +1,271 @@
+карта	заездов	итог	сторона	s0	s1	длина	d мед	d мин	d макс	ломаных	имена
+amatol	4	нет пит-лейна в OSM
+beverly	6	нет пит-лейна в OSM
+brooklands	111	нет пит-лейна в OSM
+gueux	8	нет пит-лейна в OSM
+indy	83	ок	1	298	975	677	12.4	8.9	17.1	2	IMS Pit Lane
+iom	3	нет пит-лейна в OSM
+jericho	1	нет пит-лейна в OSM
+m81_gueux_1953	1	нет пит-лейна в OSM
+m81_gueux_1954	8	нет пит-лейна в OSM
+m81_imola_1980	1	ок	-1	-543	492	1035	14.0	0.6	16.7	1	Pit Lane
+m81_monaco_1929	12	ось пит-лейна совпадает с трассой (1.0 м)	-1	-588	-361
+m81_monaco_1955	18	ось пит-лейна совпадает с трассой (1.0 м)	-1	-588	-361
+m81_monaco_1973	3	ок	-1	-590	-443	147	7.8	7.0	16.3	1	Voie des stands
+m81_monaco_1976	10	ок	-1	-592	-446	146	7.9	7.0	16.9	1	Voie des stands
+m81_monaco_1986	14	ок	-1	-294	-145	149	24.1	6.2	28.6	1	Voie des stands
+m81_montlhery_1925	8	нет пит-лейна в OSM
+m81_monza_1922	10	ок	-1	-5041	-4369	672	7.1	0.0	9.6	1	Pit Lane
+m81_monza_1934	1	ок	-1	-674	7	681	7.5	0.0	10.1	1	Pit Lane
+m81_monza_1948	6	ок	-1	-586	152	738	16.2	1.4	17.5	1	Pit Lane
+m81_monza_1955	4	ок	-1	-4616	-4124	492	10.1	0.0	15.6	1	Pit Lane
+m81_monza_florio	3	ок	-1	-586	152	738	16.2	1.3	17.6	1	Pit Lane
+m81_monza_oval22	1	ок	-1	-634	103	737	16.3	0.6	17.8	1	Pit Lane
+m81c_baires	4	пит-лейна нет, место по зданиям боксов (1)
+m81c_brands	108	ок	-1	-533	29	562	12.2	0.4	21.3	1	Pit Lane
+m81c_charade	4	ок	-1	-1886	-1607	279	11.5	3.3	15.1	1	Pit Lane
+m81c_daytona	32	ок	1	-417	265	682	10.6	1.0	40.6	5	Pit Lane/Road Course Pit Lane/Pit Road
+m81c_dijon	5	пит-лейн дальше 45 м
+m81c_donington	1	ок	1	136	612	476	14.7	1.8	18.0	2	Old GP pit entry/Pit Lane
+m81c_fuji	40	ок	-1	-2632	-1346	1286	16.7	1.8	34.2	1	Pit lane
+m81c_hockenheim	23	ок	-1	-441	466	907	12.0	0.8	22.8	1	Boxengasse
+m81c_interlagos	7	ок	1	-513	873	1386	11.4	0.0	38.1	2	Pit Lane
+m81c_jacarepagua	7	нет пит-лейна в OSM
+m81c_magny	9	ок	1	-315	387	702	16.5	0.8	27.0	1	Pit Lane
+m81c_nurb	1	ок	-1	-674	306	980	13.1	1.7	25.0	10	Boxengasse/Boxengasse an T13
+m81c_ricard	14	нет пит-лейна в OSM
+m81c_sarthe32	30	ок	-1	-80	393	473	13.5	12.8	19.3	9	Allée des stands/Pit Lane/Pit lane/Pitlane Circuit Maison Blanche
+m81c_sarthe72	18	ок	-1	-1001	-286	715	22.1	2.9	38.9	9	Allée des stands/Pit Lane/Pit lane/Pitlane Circuit Maison Blanche
+m81c_sarthe90	10	ок	-1	-1001	-286	715	22.1	2.8	38.8	9	Allée des stands/Pit Lane/Pit lane/Pitlane Circuit Maison Blanche
+m81c_sebring	10	ок	-1	-1236	-700	536	12.5	12.0	12.8	1	Pit Lane
+m81c_silverstone	38	ок	-1	-595	451	1046	11.8	0.6	25.2	2	National pit lane/International pit lane
+m81c_spa	16	ок	-1	544	1107	563	14.9	4.3	27.2	2	Pit Lane
+m81c_suzuka	13	ок	-1	-1609	-712	897	13.4	0.0	14.3	2	Pit Lane/West Circuit Pit Lane
+m81c_watkins	13	ок	-1	356	955	599	12.3	6.6	32.0	2	Pit Lane
+m81c_zolder	10	ось пит-лейна совпадает с трассой (0.0 м)	1	-284	388
+m81r_aindiab	1	нет пит-лейна в OSM
+m81r_alemannenring	4	нет пит-лейна в OSM
+m81r_bathurst_1938	4	ок	1	-238	372	610	10.0	0.9	31.0	2	Pit Lane
+m81r_bathurst_1987	3	ок	1	-238	372	610	10.0	0.9	31.0	2	Pit Lane
+m81r_belle_isle_1992	6	нет пит-лейна в OSM
+m81r_boavista	2	нет пит-лейна в OSM
+m81r_bremgarten	14	нет пит-лейна в OSM
+m81r_brno30	7	нет пит-лейна в OSM
+m81r_brno49	1	нет пит-лейна в OSM
+m81r_burke_lakefront_1990	11	нет пит-лейна в OSM
+m81r_crystal_palace	13	нет пит-лейна в OSM
+m81r_detroit_1983	8	длина 3 м — не похоже на пит-лейн	-1	640	643
+m81r_diepholz_1992	18	нет пит-лейна в OSM
+m81r_fiera47	1	нет пит-лейна в OSM
+m81r_livorno37	1	нет пит-лейна в OSM
+m81r_long_beach_1984	3	нет пит-лейна в OSM
+m81r_long_beach_1987	10	нет пит-лейна в OSM
+m81r_long_beach_1992	11	нет пит-лейна в OSM
+m81r_long_beach_1999	2	нет пит-лейна в OSM
+m81r_macau_guia	46	пит-лейна нет, место по зданиям боксов (1)
+m81r_magione_1973	2	ок	1	-166	85	251	11.9	2.9	18.5	1	Pit Lane
+m81r_magione_1994	6	ок	1	-364	85	449	11.9	2.7	28.5	1	Pit Lane
+m81r_mantorp	6	пит-лейна нет, место по зданиям боксов (1)
+m81r_monsanto	1	нет пит-лейна в OSM
+m81r_norisring	20	нет пит-лейна в OSM
+m81r_pau	1	нет пит-лейна в OSM
+m81r_pau30	1	нет пит-лейна в OSM
+m81r_pedralbes	2	нет пит-лейна в OSM
+m81r_rabelov	3	нет пит-лейна в OSM
+m81r_rouen52	1	нет пит-лейна в OSM
+m81r_rouen57	4	нет пит-лейна в OSM
+m81r_surfers_street	9	нет пит-лейна в OSM
+m81r_toronto	16	нет пит-лейна в OSM
+m81r_vram33	1	нет пит-лейна в OSM
+m81r_wunstorf	10	нет пит-лейна в OSM
+m81s_100_meilen_von_brunn_automotodrom_brno	3	нет пит-лейна в OSM
+m81s_24_hours_of_spa	1	ок	-1	-3445	-2889	556	17.2	2.7	28.9	2	Pit Lane
+m81s_aci_vallelunga_circuit_3230	10	ок	1	-2236	-1437	799	9.4	1.9	15.9	2	Pit Lane
+m81s_adelaide_international_raceway	19	ок	1	-146	168	314	12.8	2.5	17.9	1	Pit Lane
+m81s_aintree_motor_racing_circuit	6	нет пит-лейна в OSM
+m81s_alabama_international_motor_speedway	67	ок	1	534	726	192	15.0	1.0	40.3	1	Pit Lane
+m81s_albacete	3	ок	1	-273	278	551	12.7	0.1	21.4	1	Pit Lane
+m81s_albany_saratoga_speedway	2	нет пит-лейна в OSM
+m81s_altamont_schenectady_fairgrounds	2	нет пит-лейна в OSM
+m81s_anderstorp	4	ок	-1	-1366	-846	520	11.2	4.1	28.0	3	pitlane/Pit Lane
+m81s_arctic_circle_raceway	1	нет пит-лейна в OSM
+m81s_atlanta_international_raceway	83	ок	-1	201	336	135	19.4	2.8	39.8	1	Pit Road
+m81s_atlanta_international_raceway_3910	11	ок	-1	535	670	135	19.3	2.8	39.7	1	Pit Road
+m81s_autodrome_de_linas_monthlery_7780	1	нет пит-лейна в OSM
+m81s_autodromo_del_levante	6	ок	-1	-186	150	336	9.6	0.8	11.3	1	Pit Lane
+m81s_autodromo_di_pergusa	9	ок	1	-236	415	651	12.2	1.9	29.0	1	Corsia Box
+m81s_autodromo_enzo_e_dino_ferrari	8	ок	1	-527	37	564	16.9	3.9	37.5	1	Pit Lane
+m81s_autodromo_nazionale_monza	10	ок	-1	-180	559	739	17.5	0.8	17.8	1	Pit Lane
+m81s_autodromo_riccardo_paletti	8	нет пит-лейна в OSM
+m81s_autopolis	5	нет пит-лейна в OSM
+m81s_barbagallo_raceway	23	ок	1	-618	-50	568	20.5	1.9	37.0	1	Pit lane
+m81s_barcelona_catalunya	2	ок	-1	1227	2275	1048	14.4	0.0	16.3	3	Entrada al Pit Lane/Pit Lane/Sortida del Pit Lane
+m81s_bergischer_lowe_circuit_zolder	24	ок	1	-898	-357	541	12.1	9.8	29.0	1	Pitlane
+m81s_bloomsburg_fairgrounds	1	нет пит-лейна в OSM
+m81s_bowman_gray_stadium	29	нет пит-лейна в OSM
+m81s_brainerd	33	нет пит-лейна в OSM
+m81s_bridgeville	1	нет пит-лейна в OSM
+m81s_bristol_international_raceway	78	длина 831 м — не похоже на пит-лейн	1	-513	318
+m81s_bryar_motorsports_park	8	ок	1	342	955	613	20.7	4.0	22.5	1	Pit Lane
+m81s_calafat_3250	1	ок	1	-253	248	501	12.6	2.4	22.6	1	Pit Lane
+m81s_calder_park_raceway	19	ок	1	-1017	-341	676	18.8	7.5	21.3	2	Pit Lane
+m81s_calder_park_raceway_2300	4	ок	-1	-152	424	576	19.1	5.2	34.9	2	Pit Lane
+m81s_charade_circuit	1	ок	-1	1597	1871	274	16.1	7.9	17.7	1	Pit Lane
+m81s_charlotte_3630	1	ок	-1	1373	1523	150	19.5	2.3	40.6	4	Pit Lane/Pit Lane;1/4 Mile track
+m81s_charlotte_3680	8	ок	-1	1302	1546	244	27.0	3.1	33.6	4	Pit Lane/Pit Lane;1/4 Mile track
+m81s_charlotte_fairgrounds	1	нет пит-лейна в OSM
+m81s_charlotte_motor_speedway	84	ок	1	590	830	240	27.0	3.9	33.4	4	Pit Lane/Pit Lane;1/4 Mile track
+m81s_charlotte_motor_speedway_2770	1	пит-лейн дальше 45 м
+m81s_circuit_d_albi_3580	1	ок	1	1218	1629	411	8.7	2.2	9.1	1	Pit Lane
+m81s_circuit_de_croix_en_ternois	1	нет пит-лейна в OSM
+m81s_circuit_de_dijon_prenois_3710	1	пит-лейн дальше 45 м
+m81s_circuit_de_nevers_magny_cours_4440	2	ок	-1	405	1106	701	16.5	2.7	26.8	1	Pit Lane
+m81s_circuit_de_nogaro_3510	1	ок	-1	-1210	-595	615	21.8	2.0	31.9	1	Pitlane
+m81s_circuit_du_val_de_vienne_3760	1	ось пит-лейна совпадает с трассой (1.4 м)	1	-10	522
+m81s_circuit_mont_tremblant	15	ок	1	-1722	-1008	714	18.7	5.8	26.4	2	Pit Lane/Pits
+m81s_circuit_paul_ricard	1	нет пит-лейна в OSM
+m81s_circuit_trois_rivieres	26	нет пит-лейна в OSM
+m81s_circuito_de_jerez	2	ок	1	626	1276	650	13.8	6.1	26.2	4	Pit Lane/Pit lane
+m81s_circuito_del_jarama	3	ок	-1	-858	-8	850	11.1	0.7	16.6	1	Pit Lane
+m81s_circuito_do_estoril_4350	3	ок	1	-1902	-1009	893	12.8	0.8	18.5	1	Pit Lane
+m81s_croft_circuit	6	ок	-1	1247	1621	374	13.6	4.0	14.9	1	Pit Lane
+m81s_darlington_raceway	94	длина 1313 м — не похоже на пит-лейн	1	-440	873
+m81s_davenport_speedway	1	нет пит-лейна в OSM
+m81s_daytona	105	ок	1	-272	-56	216	24.2	12.7	40.7	5	Pit Lane/Road Course Pit Lane/Pit Road
+m81s_daytona_5740	13	ок	-1	-623	60	683	9.9	1.0	41.2	5	Pit Lane/Road Course Pit Lane/Pit Road
+m81s_daytona_5760	39	ок	-1	-598	85	683	9.9	1.1	41.6	5	Pit Lane/Road Course Pit Lane/Pit Road
+m81s_daytona_international_speedway	1	ок	-1	-598	85	683	9.9	3.2	41.6	5	Pit Lane/Road Course Pit Lane/Pit Road
+m81s_donington_park	21	ок	1	170	645	475	14.1	0.9	17.6	2	Old GP pit entry/Pit Lane
+m81s_donington_park_3990	27	ок	1	987	1462	475	14.1	1.0	17.6	2	Old GP pit entry/Pit Lane
+m81s_dover_downs_international_speedway	63	длина 798 м — не похоже на пит-лейн	1	-1516	-718
+m81s_duquoin_state_fairgrounds	23	нет пит-лейна в OSM
+m81s_eastern_creek_raceway	7	ок	1	-1682	-823	859	16.4	3.9	19.6	2	Pit Lane
+m81s_falkenberg	4	нет пит-лейна в OSM
+m81s_firebird_1990	2	ок	1	5	203	198	37.6	36.3	42.5	1	East Track Pit Lane
+m81s_five_flags_speedway	1	нет пит-лейна в OSM
+m81s_fonda_speedway	4	нет пит-лейна в OSM
+m81s_fuji	37	ок	-1	-3486	-2211	1275	16.0	0.0	34.5	1	Pit lane
+m81s_gateway_international_raceway	3	длина 1575 м — не похоже на пит-лейн	-1	-2365	-790
+m81s_goodwood_circuit	7	ок	1	-387	-179	208	11.5	3.9	13.5	4	Claypit Lane/Pit Lane
+m81s_greenville_pickens_speedway	28	нет пит-лейна в OSM
+m81s_hallett	5	ок	1	-396	128	524	13.0	2.1	36.9	1	Pit Road
+m81s_harris_speedway	2	нет пит-лейна в OSM
+m81s_heartland_park	4	нет пит-лейна в OSM
+m81s_hickory_speedway	35	длина 252 м — не похоже на пит-лейн	1	-145	107
+m81s_hockenheimring	47	ок	-1	-1755	-855	900	13.4	0.0	24.1	1	Boxengasse
+m81s_homestead_miami_speedway	7	ок	1	651	1184	533	26.0	19.6	27.6	2	Pit Road/Pit Lane
+m81s_hungaroring_4360	1	нет пит-лейна в OSM
+m81s_huntsville_speedway	1	нет пит-лейна в OSM
+m81s_indiana_state_fairgrounds_1670	19	нет пит-лейна в OSM
+m81s_indianapolis_motor_speedway	6	ок	1	-542	136	678	12.5	12.4	12.9	2	IMS Pit Lane
+m81s_indianapolis_raceway_park	10	длина 690 м — не похоже на пит-лейн	1	-517	173
+m81s_jefco_speedway	2	нет пит-лейна в OSM
+m81s_karlskoga_gellerasen_2460	4	нет пит-лейна в OSM
+m81s_kinnekulle	2	нет пит-лейна в OSM
+m81s_knockhill	8	ок	-1	-466	-74	392	11.3	4.2	12.8	1	Pit Lane
+m81s_laguna_seca	61	ок	1	220	1302	1082	10.5	0.4	19.1	1	Pit Lane
+m81s_lakeside	28	нет пит-лейна в OSM
+m81s_langley_field_speedway	9	нет пит-лейна в OSM
+m81s_las_vegas_motor_speedway	6	пит-лейн дальше 45 м
+m81s_las_vegas_motor_speedway_3120	1	пит-лейн дальше 45 м
+m81s_las_vegas_motor_speedway_3500	1	пит-лейн дальше 45 м
+m81s_lime_rock	58	ок	-1	537	948	411	21.3	4.7	22.5	1	Pit Lane
+m81s_mallala_motor_sport_park	13	нет пит-лейна в OSM
+m81s_mallory_park	16	ок	1	285	516	231	8.7	2.6	10.1	1	Pit Lane
+m81s_martinsville_speedway	102	длина 730 м — не похоже на пит-лейн	1	-811	-81
+m81s_memphis	1	длина 1056 м — не похоже на пит-лейн	-1	-1451	-395
+m81s_mexico_city	6	ок	1	-1638	-831	807	14.6	2.9	18.5	2	Pit Lane
+m81s_meyer_speedway	1	пит-лейн дальше 45 м
+m81s_michigan_international_speedway	61	ок	-1	-1537	-1367	170	23.1	1.8	41.9	1	Pit Lane
+m81s_michigan_international_speedway_4880	52	ок	1	-1732	-1561	171	22.9	2.0	42.2	1	Pit Lane
+m81s_mid_ohio	75	ок	-1	777	1423	646	12.3	2.6	22.4	1	Pit Lane
+m81s_middle_georgia_raceway	9	нет пит-лейна в OSM
+m81s_mine	41	нет пит-лейна в OSM
+m81s_misano_adriatico	11	нет пит-лейна в OSM
+m81s_monroe_county_fairgrounds	8	нет пит-лейна в OSM
+m81s_montgomery_speedway	6	нет пит-лейна в OSM
+m81s_mosport	61	ок	1	-1162	-438	724	9.6	2.4	11.9	1	Pit Lane
+m81s_mugello	10	ок	1	1444	2448	1004	16.1	3.2	28.2	1	Pit Lane
+m81s_nashville_speedway	42	нет пит-лейна в OSM
+m81s_nazareth_speedway	15	длина 1300 м — не похоже на пит-лейн	1	-1806	-506
+m81s_new_hampshire_international_speedway	17	ок	1	-1322	-664	658	20.3	3.5	21.7	1	Pit Lane
+m81s_north_carolina_motor_speedway	75	ок	-1	-1832	-1355	477	12.9	1.6	13.2	2	Rockingham Speedway Pit Road
+m81s_north_wilkesboro_speedway	93	длина 582 м — не похоже на пит-лейн	1	-771	-189
+m81s_nurburgring	9	ок	1	-894	70	964	13.4	0.5	26.4	10	Boxengasse/Boxengasse an T13
+m81s_nurburgring_5110	47	ок	1	-894	73	967	13.3	0.2	26.7	10	Boxengasse/Boxengasse an T13
+m81s_oglethorpe_speedway	2	нет пит-лейна в OSM
+m81s_old_bridge_stadium	6	нет пит-лейна в OSM
+m81s_old_dominion_speedway	7	нет пит-лейна в OSM
+m81s_oulton_park	11	ок	-1	-1104	-557	547	13.5	2.5	23.7	1	Pit Lane
+m81s_oulton_park_3560	3	ок	-1	-1755	-1209	546	13.5	2.5	23.6	1	Pit Lane
+m81s_oulton_park_4300	40	ок	-1	-2499	-1952	547	13.5	2.5	23.6	1	Pit Lane
+m81s_oxford_plains_speedway	3	нет пит-лейна в OSM
+m81s_pacific_raceways	10	нет пит-лейна в OSM
+m81s_pembrey_circuit	2	ок	1	397	941	544	12.6	2.7	32.9	1	Pit Lane
+m81s_phillip_island_grand_prix_circuit	10	ок	1	454	831	377	11.2	8.8	11.9	1	Pit lane
+m81s_phoenix_international_raceway	60	ок	-1	-1041	-513	528	15.1	0.6	35.3	1	Pit Lane
+m81s_pikes_peak_international_raceway	6	нет пит-лейна в OSM
+m81s_pocono	46	ок	-1	-773	-70	703	26.3	4.8	27.2	1	Pit Lane
+m81s_pocono_international_raceway	25	ок	-1	-769	-70	699	26.0	5.1	27.1	1	Pit Lane
+m81s_portland	51	ок	1	-69	583	652	14.0	0.0	15.2	1	Pit Road
+m81s_queensland_raceway	2	ок	1	192	822	630	16.3	3.7	27.2	1	Pit Lane
+m81s_rafaela_4740	2	нет пит-лейна в OSM
+m81s_richmond_fairgrounds_raceway	87	ок	1	-697	-369	328	19.6	6.6	43.7	1	Pit Road
+m81s_ring_knutstorp	4	нет пит-лейна в OSM
+m81s_road_america	48	ок	-1	1626	2585	959	12.5	3.3	17.9	1	Pit Lane
+m81s_road_america_6470	31	ок	-1	1626	2586	960	12.5	3.7	17.9	1	Pit Lane
+m81s_road_atlanta	27	ок	-1	-1190	-435	755	16.7	2.2	32.3	2	Pit Lane/Left Hand Pitlane
+m81s_road_atlanta_4130	28	ок	-1	-1191	-435	756	16.8	2.2	32.1	2	Pit Lane/Left Hand Pitlane
+m81s_salzburgring	5	ок	1	-1311	-1006	305	23.8	11.5	25.5	1	Boxengasse
+m81s_sanair_1990	5	пит-лейн дальше 45 м
+m81s_sandown	29	ок	1	-1208	-598	610	14.4	0.6	24.6	3	Pit lane
+m81s_sears_point	52	ок	-1	-962	-78	884	15.4	1.6	20.0	1	Pit Road
+m81s_sears_point_raceway	2	ок	-1	-962	-78	884	15.1	1.9	20.1	1	Pit Road
+m81s_sebring_international_raceway	2	ок	1	-701	-165	536	16.1	16.0	16.3	1	Pit Lane
+m81s_sebring_international_raceway_5860	28	ок	1	-701	-165	536	16.1	15.9	16.3	1	Pit Lane
+m81s_sedalia	1	нет пит-лейна в OSM
+m81s_shangri_la_motor_speedway	1	нет пит-лейна в OSM
+m81s_sharon_speedway	1	нет пит-лейна в OSM
+m81s_silverstone_circuit	101	ок	1	-2362	-1635	727	21.2	4.3	34.9	1	International pit lane
+m81s_snetterton_circuit	33	ок	-1	-1661	-1009	652	7.5	0.0	14.4	1	Pit Lane
+m81s_south_boston_speedway	10	длина 606 м — не похоже на пит-лейн	-1	-473	133
+m81s_southside_speedway	4	нет пит-лейна в OSM
+m81s_sportsland_sugo	32	нет пит-лейна в OSM
+m81s_summit_point	8	ок	1	52	500	448	20.6	2.1	24.1	3	Pit Lane
+m81s_suzuka	119	ок	-1	-3407	-2523	884	11.1	0.0	12.4	2	Pit Lane/West Circuit Pit Lane
+m81s_suzuka_east_circuit	11	ок	1	-1006	-169	837	11.1	0.4	13.0	1	Pit Lane
+m81s_symmons_plains	30	ок	1	162	398	236	31.1	29.4	37.1	1	Pit lane
+m81s_tar_heel_speedway	3	нет пит-лейна в OSM
+m81s_texas_motor_speedway	8	ок	1	-658	-522	136	20.6	3.4	41.0	1	Pit Road
+m81s_thompson_speedway	3	длина 388 м — не похоже на пит-лейн	1	-319	69
+m81s_thruxton	53	ок	-1	916	1380	464	12.5	2.0	14.5	1	Pit Lane
+m81s_ti_3680	9	нет пит-лейна в OSM
+m81s_tokachi_international_speedway	11	нет пит-лейна в OSM
+m81s_twin_ring_motegi	6	ок	1	-579	-70	509	13.5	0.0	24.8	1	Pit Lane
+m81s_vernon_fairgrounds	2	нет пит-лейна в OSM
+m81s_virginia_international_raceway	3	ок	1	-2449	-1818	631	11.1	0.5	16.8	1	Pit Lane
+m81s_watkins_glen	17	ок	1	-1939	-1158	781	12.3	0.0	32.0	2	Pit Lane
+m81s_watkins_glen_5430	23	ок	-1	-2761	-2167	594	12.5	6.7	29.1	2	Pit Lane
+m81s_watkins_glen_5450	20	ок	-1	-2781	-2004	777	11.9	0.0	31.5	2	Pit Lane
+m81s_watkins_glen_international	17	ок	1	-1936	-1158	778	12.4	0.0	31.9	2	Pit Lane
+m81s_west_virginia_international_speedway	2	нет пит-лейна в OSM
+m81s_williams_grove_speedway	1	нет пит-лейна в OSM
+m81s_willow_springs_speedway	2	ок	1	322	900	578	26.7	3.5	28.2	3	Pit Lane/Horse Thief Mile Pit Lane
+m81s_winton_motor_raceway_2990	13	ок	-1	-96	491	587	22.8	1.8	39.9	2	Pit Lane/Old Pit Lane
+m81s_wisconsin_state_fair_park_speedway	94	ок	-1	-711	-244	467	21.4	3.5	23.3	1	Pit Lane
+m81s_zandvoort	2	ок	1	-2096	-1316	780	9.5	1.2	15.8	1	Pitstraat
+m81v_aintree	5	нет пит-лейна в OSM
+m81v_bugatti	1	ок	-1	-260	213	473	13.5	12.2	20.5	5	Allée des stands/Pit Lane/Pitlane Circuit Maison Blanche
+m81v_nivelles	2	нет пит-лейна в OSM
+m81v_riverside	90	нет пит-лейна в OSM
+m81v_zandvoort	10	длина 47 м — не похоже на пит-лейн	1	1154	1201
+maywood	2	нет пит-лейна в OSM
+miramas	1	нет пит-лейна в OSM
+monza	40	ок	-1	-562	181	743	15.5	0.0	18.6	1	Pit Lane
+nurb	2	нет пит-лейна в OSM
+roma	2	нет пит-лейна в OSM
+sharonville	1	нет пит-лейна в OSM
+sheepshead	2	нет пит-лейна в OSM
+targa	1	нет пит-лейна в OSM
+terramar	1	нет пит-лейна в OSM
+uniontown	1	нет пит-лейна в OSM

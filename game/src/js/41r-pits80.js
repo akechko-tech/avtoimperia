@@ -18,8 +18,8 @@ function pitLaneBuild(trk){const cfg=trk.cfg,n=trk.n,st=trk.step,W=trk.W;if(!cfg
   trk.pit={sd,w:PITL.w,lat:W/2+PITL.w/2+0.1,k0,k1};trk.pitX=X;
   // полоса свободна: деревья, столбы, знаки и зрители с неё убраны (здание боксов и растяжка остаются)
   for(let k=k0-1;k<=k1+1;k++){const j=((k%n)+n)%n,lim=W/2+X[j]+1.2,p=trk.pts[j],nn=trk.N[j],tt=trk.T[j];
-    if(trk.spr[j])trk.spr[j]=trk.spr[j].filter(it=>it.t==='pits'||it.t==='banner'||it.t==='rlm'||it.off===undefined||!(it.off*sd>W/2-0.3&&it.off*sd<lim));
-    const L=trk.segCol&&trk.segCol[j];if(L)for(const o of L){if(o.kind==='pits'||o.kind==='stand')continue;const d=((o.x-p[0])*nn[0]+(o.z-p[2])*nn[1])*sd,al=(o.x-p[0])*tt[0]+(o.z-p[2])*tt[1];
+    if(trk.spr[j])trk.spr[j]=trk.spr[j].filter(it=>it.t==='pits'||it.t==='banner'||it.t==='rlm'||it.t==='wall'||it.off===undefined||!(it.off*sd>W/2-0.3&&it.off*sd<lim));
+    const L=trk.segCol&&trk.segCol[j];if(L)for(const o of L){if(o.kind==='pits'||o.kind==='stand'||o.median)continue;   /* 81.Т23: стенка между встречными проходами трассы остаётся */const d=((o.x-p[0])*nn[0]+(o.z-p[2])*nn[1])*sd,al=(o.x-p[0])*tt[0]+(o.z-p[2])*tt[1];
       if(Math.abs(al)<=st&&d>W/2-0.3&&d<lim-0.3+Math.min(o.r||0,3)){o.x=1e7;o.z=1e7;}}}
 }
 // метры от линии финиша вдоль трассы: −len/2 … +len/2 (перед линией — минус)
@@ -50,12 +50,13 @@ function pitDone(c){twFix(c,twPlan(c,true),true);c.fuel=100;c.heat=0;c.dmg=Math.
   if(c.you)rMsgT((c.player?'':(c.drvName||c.label)+': ')+'ГОТОВО!',1);}
 // заезд: игрок за рулём — увёл машину на съезд; остальные — решили сами (wantPit) или по приказу команды
 function pitTryEnter(c,T){if(c.pitRail||c.dnf||c.fin!==null||c.wait||c.inWater||!pitOpen(c,T))return false;const s=pitS(T,c),P=T.pit;
-  if(c.player&&R.mode==='drive'){if(!(s>PITL.sA+4&&s<PITL.sOut0-30&&c.lat*P.sd>T.W/2+0.7&&c.vx>1)||c.svc===2||c.stopT>0)return false;}
+  if(c.player&&R.mode==='drive'){if(!(s>PITL.sA+4&&s<(T.pl&&T.pl.form==='lane'?PITL.sIn+5:PITL.sOut0-30)&&c.lat*P.sd>T.W/2+0.7&&c.vx>1)||c.svc===2||c.stopT>0)return false;}
   else if(!(c.wantPit&&s>=PITL.sA&&s<PITL.sIn+12)||c.stopT>0)return false;
   c.pitRail=1;c.pS=s;c.pLat=c.lat*P.sd;c.pitSlot=(((c.num||0)*7)%5-2)*9;c.svc=0;c.svc1T=0;c.thr=0;c.brk=0;c.vy=0;c.r=0;c.delta=0;c.steer=0;c.follow=null;c.laneT=undefined;
   return true;}
 // машина в пит-лейне: рельс (1 — к боксу, 2 — бригада работает, 3 — на выезд). Возвращает true, пока ведёт машину
-function pitTick(c,T,dt){if(!c.pitRail&&!pitTryEnter(c,T))return false;
+function pitTick(c,T,dt){if(T.pl&&typeof pitTick81==='function')return pitTick81(c,T,dt);   // 0.81, 81.Т23: пит-лейн по схеме трассы (41w3-pitlane81.js)
+  if(!c.pitRail&&!pitTryEnter(c,T))return false;
   const P=T.pit,n=T.n,st=T.step,vl=pitVLim(c);let v=Math.max(0,c.vx),want;
   if(c.pitRail===2){c.pitT-=dt;v=0;if(c.pitT<=0){c.pitT=0;pitDone(c);c.pitRail=3;}
     else if(c.player&&R.mode!=='sim'){R.msg='БОКСЫ: '+(c.pitWhat||'осмотр')+' — '+Math.ceil(c.pitT)+' с';R.msgT=0.3;}}
