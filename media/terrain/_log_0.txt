@@ -1,353 +1,123 @@
-==== terrain m81r_belle_isle_1992 Бель-Айл, Детройт 1992
-  point None -> None fallback [42.336979, -82.999214]
-  point None -> None fallback [42.337002, -82.999097]
-  point None -> None fallback [42.337025, -82.998979]
-  point None -> None fallback [42.337048, -82.998862]
-  point None -> None fallback [42.337069, -82.998744]
-  point None -> None fallback [42.337076, -82.998623]
-  point None -> None fallback [42.337095, -82.998504]
-  point None -> None fallback [42.337119, -82.998387]
-  point None -> None fallback [42.337142, -82.99827]
-  point None -> None fallback [42.337174, -82.998157]
-  point None -> None fallback [42.337209, -82.998046]
-  point None -> None fallback [42.337232, -82.997929]
-  point None -> None fallback [42.337257, -82.997812]
-  point None -> None fallback [42.337285, -82.997697]
-  point None -> None fallback [42.337307, -82.997579]
-  point None -> None fallback [42.337329, -82.997461]
-  point None -> None fallback [42.337351, -82.997343]
-  point None -> None fallback [42.337373, -82.997225]
-  point None -> None fallback [42.337381, -82.997104]
-  point None -> None fallback [42.337379, -82.996983]
-  point None -> None fallback [42.337375, -82.996862]
-  point None -> None fallback [42.33736, -82.996742]
-  point None -> None fallback [42.337343, -82.996623]
-  point None -> None fallback [42.337301, -82.996517]
-  point None -> None fallback [42.337249, -82.996419]
-  point None -> None fallback [42.337181, -82.996339]
-  point None -> None fallback [42.337113, -82.99626]
-  point None -> None fallback [42.337042, -82.996187]
-  point None -> None fallback [42.33698, -82.9961]
-  point None -> None fallback [42.336905, -82.996034]
-  point None -> None fallback [42.336826, -82.995978]
-  point None -> None fallback [42.336758, -82.995899]
-  point None -> None fallback [42.336698, -82.99581]
-  point None -> None fallback [42.336645, -82.995711]
-  point None -> None fallback [42.336603, -82.995604]
-  point None -> None fallback [42.336567, -82.995493]
-  point None -> None fallback [42.33655, -82.995374]
-  point None -> None fallback [42.336545, -82.995253]
-  point None -> None fallback [42.336546, -82.995131]
-  point None -> None fallback [42.336559, -82.995011]
-  point None -> None fallback [42.33658, -82.994893]
-  point None -> None fallback [42.336611, -82.994779]
-  point None -> None fallback [42.336649, -82.994669]
-  point None -> None fallback [42.336688, -82.99456]
-  point None -> None fallback [42.336726, -82.99445]
-  point None -> None fallback [42.336765, -82.99434]
-  point None -> None fallback [42.336803, -82.99423]
-  point None -> None fallback [42.336841, -82.99412]
-  point None -> None fallback [42.336879, -82.99401]
-  point None -> None fallback [42.336916, -82.9939]
-  point None -> None fallback [42.336954, -82.993789]
-  point None -> None fallback [42.336992, -82.993679]
-  point None -> None fallback [42.33703, -82.993569]
-  point None -> None fallback [42.337068, -82.993459]
-  point None -> None fallback [42.337106, -82.993349]
-  point None -> None fallback [42.337144, -82.993239]
-  point None -> None fallback [42.337183, -82.993129]
-  point None -> None fallback [42.337221, -82.99302]
-  point None -> None fallback [42.33726, -82.99291]
-  point None -> None fallback [42.337298, -82.9928]
-  point None -> None fallback [42.337337, -82.99269]
-  point None -> None fallback [42.33728, -82.992629]
-  point None -> None fallback [42.337198, -82.99258]
-  point None -> None fallback [42.33713, -82.992502]
-  point None -> None fallback [42.337073, -82.992408]
-  point None -> None fallback [42.337018, -82.992312]
-  point None -> None fallback [42.336965, -82.992214]
-  point None -> None fallback [42.336912, -82.992116]
-  point None -> None fallback [42.336863, -82.992015]
-  point None -> None fallback [42.336814, -82.991912]
-  point None -> None fallback [42.336768, -82.991808]
-  point None -> None fallback [42.336724, -82.991702]
-  point None -> None fallback [42.336683, -82.991594]
-  point None -> None fallback [42.336641, -82.991487]
-  point None -> None fallback [42.336604, -82.991376]
-  point None -> None fallback [42.336569, -82.991264]
-  point None -> None fallback [42.336541, -82.991149]
-  point None -> None fallback [42.33652, -82.991031]
-  point None -> None fallback [42.336506, -82.990911]
-  point None -> None fallback [42.3365, -82.99079]
-  point None -> None fallback [42.336501, -82.990669]
-  point None -> None fallback [42.336506, -82.990547]
-  point None -> None fallback [42.336515, -82.990427]
-  point None -> None fallback [42.336525, -82.990306]
-  point None -> None fallback [42.336534, -82.990185]
-  point None -> None fallback [42.336543, -82.990064]
-  point None -> None fallback [42.336552, -82.989943]
-  point None -> None fallback [42.336558, -82.989822]
-  point None -> None fallback [42.336546, -82.989702]
-  point None -> None fallback [42.336511, -82.989591]
-  point None -> None fallback [42.336455, -82.989496]
-  point None -> None fallback [42.336382, -82.989427]
-  point None -> None fallback [42.336299, -82.989381]
-  point None -> None fallback [42.336215, -82.989339]
-  point None -> None fallback [42.336131, -82.989296]
-  point None -> None fallback [42.336047, -82.989253]
-  point None -> None fallback [42.335962, -82.989211]
-  point None -> None fallback [42.335956, -82.98912]
-  point None -> None fallback [42.335986, -82.989006]
-  point None -> None fallback [42.336017, -82.988892]
-  point None -> None fallback [42.336048, -82.988778]
-  point None -> None fallback [42.336078, -82.988663]
-  point None -> None fallback [42.336109, -82.988549]
-  point None -> None fallback [42.336138, -82.988434]
-  point None -> None fallback [42.336162, -82.988317]
-  point None -> None fallback [42.336183, -82.988199]
-  point None -> None fallback [42.336186, -82.988093]
-  point None -> None fallback [42.336102, -82.98805]
-  point None -> None fallback [42.336022, -82.987997]
-  point None -> None fallback [42.335942, -82.987941]
-  point None -> None fallback [42.335869, -82.987871]
-  point None -> None fallback [42.335796, -82.9878]
-  point None -> None fallback [42.335727, -82.987721]
-  point None -> None fallback [42.335657, -82.987645]
-  point None -> None fallback [42.335585, -82.987574]
-  point None -> None fallback [42.335512, -82.987504]
-  point None -> None fallback [42.335436, -82.987439]
-  point None -> None fallback [42.33536, -82.987374]
-  point None -> None fallback [42.335284, -82.987309]
-  point None -> None fallback [42.335207, -82.987245]
-  point None -> None fallback [42.335131, -82.987182]
-  point None -> None fallback [42.335052, -82.987123]
-  point None -> None fallback [42.334971, -82.987071]
-  point None -> None fallback [42.33489, -82.98702]
-  point None -> None fallback [42.334808, -82.98697]
-  point None -> None fallback [42.334726, -82.986921]
-  point None -> None fallback [42.334645, -82.986867]
-  point None -> None fallback [42.334576, -82.986857]
-  point None -> None fallback [42.334527, -82.986959]
-  point None -> None fallback [42.334479, -82.987061]
-  point None -> None fallback [42.334431, -82.987164]
-  point None -> None fallback [42.334382, -82.987266]
-  point None -> None fallback [42.334334, -82.987369]
-  point None -> None fallback [42.334287, -82.987472]
-  point None -> None fallback [42.33424, -82.987575]
-  point None -> None fallback [42.334193, -82.987679]
-  point None -> None fallback [42.334147, -82.987784]
-  point None -> None fallback [42.334102, -82.987888]
-  point None -> None fallback [42.334056, -82.987993]
-  point None -> None fallback [42.33401, -82.988098]
-  point None -> None fallback [42.333965, -82.988202]
-  point None -> None fallback [42.333919, -82.988307]
-  point None -> None fallback [42.333879, -82.988415]
-  point None -> None fallback [42.333839, -82.988524]
-  point None -> None fallback [42.333801, -82.988634]
-  point None -> None fallback [42.333762, -82.988744]
-  point None -> None fallback [42.33373, -82.988857]
-  point None -> None fallback [42.333699, -82.988971]
-  point None -> None fallback [42.33367, -82.989086]
-  point None -> None fallback [42.333644, -82.989202]
-  point None -> None fallback [42.33362, -82.989319]
-  point None -> None fallback [42.333598, -82.989437]
-  point None -> None fallback [42.333578, -82.989556]
-  point None -> None fallback [42.333561, -82.989675]
-  point None -> None fallback [42.333546, -82.989795]
-  point None -> None fallback [42.333531, -82.989915]
-  point None -> None fallback [42.33352, -82.990035]
-  point None -> None fallback [42.333511, -82.990156]
-  point None -> None fallback [42.333504, -82.990277]
-  point None -> None fallback [42.333503, -82.990398]
-  point None -> None fallback [42.333503, -82.99052]
-  point None -> None fallback [42.333502, -82.990641]
-  point None -> None fallback [42.333505, -82.990763]
-  point None -> None fallback [42.333511, -82.990884]
-  point None -> None fallback [42.333519, -82.991005]
-  point None -> None fallback [42.333529, -82.991126]
-  point None -> None fallback [42.33354, -82.991246]
-  point None -> None fallback [42.333552, -82.991367]
-  point None -> None fallback [42.333564, -82.991487]
-  point None -> None fallback [42.333576, -82.991607]
-  point None -> None fallback [42.333588, -82.991728]
-  point None -> None fallback [42.3336, -82.991848]
-  point None -> None fallback [42.333613, -82.991969]
-  point None -> None fallback [42.333625, -82.992089]
-  point None -> None fallback [42.333637, -82.992209]
-  point None -> None fallback [42.333649, -82.99233]
-  point None -> None fallback [42.333661, -82.99245]
-  point None -> None fallback [42.33367, -82.992571]
-  point None -> None fallback [42.333676, -82.992692]
-  point None -> None fallback [42.333681, -82.992813]
-  point None -> None fallback [42.333684, -82.992935]
-  point None -> None fallback [42.333685, -82.993056]
-  point None -> None fallback [42.333686, -82.993178]
-  point None -> None fallback [42.333686, -82.993299]
-  point None -> None fallback [42.333686, -82.993421]
-  point None -> None fallback [42.333687, -82.993542]
-  point None -> None fallback [42.333687, -82.993664]
-  point None -> None fallback [42.333688, -82.993785]
-  point None -> None fallback [42.333688, -82.993907]
-  point None -> None fallback [42.333686, -82.994028]
-  point None -> None fallback [42.333683, -82.99415]
-  point None -> None fallback [42.333679, -82.994271]
-  point None -> None fallback [42.333671, -82.994392]
-  point None -> None fallback [42.333662, -82.994513]
-  point None -> None fallback [42.333649, -82.994633]
-  point None -> None fallback [42.333632, -82.994752]
-  point None -> None fallback [42.333614, -82.994871]
-  point None -> None fallback [42.333594, -82.994989]
-  point None -> None fallback [42.333573, -82.995108]
-  point None -> None fallback [42.333552, -82.995226]
-  point None -> None fallback [42.333532, -82.995344]
-  point None -> None fallback [42.333512, -82.995463]
-  point None -> None fallback [42.333497, -82.995582]
-  point None -> None fallback [42.333482, -82.995702]
-  point None -> None fallback [42.333467, -82.995822]
-  point None -> None fallback [42.333474, -82.995919]
-  point None -> None fallback [42.333558, -82.995958]
-  point None -> None fallback [42.333639, -82.996011]
-  point None -> None fallback [42.333719, -82.996065]
-  point None -> None fallback [42.333799, -82.99612]
-  point None -> None fallback [42.333882, -82.996169]
-  point None -> None fallback [42.333964, -82.996218]
-  point None -> None fallback [42.334046, -82.996267]
-  point None -> None fallback [42.334128, -82.996315]
-  point None -> None fallback [42.334215, -82.996348]
-  point None -> None fallback [42.334304, -82.996352]
-  point None -> None fallback [42.334394, -82.996344]
-  point None -> None fallback [42.334483, -82.996328]
-  point None -> None fallback [42.334571, -82.996304]
-  point None -> None fallback [42.334659, -82.99628]
-  point None -> None fallback [42.334743, -82.996241]
-  point None -> None fallback [42.334792, -82.996316]
-  point None -> None fallback [42.334823, -82.99643]
-  point None -> None fallback [42.334839, -82.996549]
-  point None -> None fallback [42.334849, -82.99667]
-  point None -> None fallback [42.334857, -82.996791]
-  point None -> None fallback [42.334866, -82.996912]
-  point None -> None fallback [42.334874, -82.997033]
-  point None -> None fallback [42.334883, -82.997154]
-  point None -> None fallback [42.334891, -82.997274]
-  point None -> None fallback [42.334899, -82.997395]
-  point None -> None fallback [42.334908, -82.997516]
-  point None -> None fallback [42.334916, -82.997637]
-  point None -> None fallback [42.334914, -82.997758]
-  point None -> None fallback [42.334895, -82.997877]
-  point None -> None fallback [42.334864, -82.99799]
-  point None -> None fallback [42.334821, -82.998097]
-  point None -> None fallback [42.334765, -82.998191]
-  point None -> None fallback [42.334699, -82.998274]
-  point None -> None fallback [42.334625, -82.998343]
-  point None -> None fallback [42.334551, -82.998411]
-  point None -> None fallback [42.334477, -82.99848]
-  point None -> None fallback [42.334403, -82.998548]
-  point None -> None fallback [42.334325, -82.998609]
-  point None -> None fallback [42.334242, -82.998652]
-  point None -> None fallback [42.334153, -82.998673]
-  point None -> None fallback [42.334064, -82.998685]
-  point None -> None fallback [42.333979, -82.998665]
-  point None -> None fallback [42.333897, -82.998614]
-  point None -> None fallback [42.333816, -82.998563]
-  point None -> None fallback [42.333734, -82.998512]
-  point None -> None fallback [42.333653, -82.998461]
-  point None -> None fallback [42.333571, -82.99841]
-  point None -> None fallback [42.33349, -82.998359]
-  point None -> None fallback [42.333413, -82.998312]
-  point None -> None fallback [42.333411, -82.998434]
-  point None -> None fallback [42.333408, -82.998555]
-  point None -> None fallback [42.333406, -82.998677]
-  point None -> None fallback [42.333405, -82.998798]
-  point None -> None fallback [42.333403, -82.99892]
-  point None -> None fallback [42.333401, -82.999041]
-  point None -> None fallback [42.333398, -82.999162]
-  point None -> None fallback [42.333396, -82.999284]
-  point None -> None fallback [42.333393, -82.999405]
-  point None -> None fallback [42.33339, -82.999527]
-  point None -> None fallback [42.333388, -82.999648]
-  point None -> None fallback [42.333385, -82.99977]
-  point None -> None fallback [42.333383, -82.999891]
-  point None -> None fallback [42.33338, -83.000012]
-  point None -> None fallback [42.333377, -83.000134]
-  point None -> None fallback [42.333375, -83.000255]
-  point None -> None fallback [42.333372, -83.000377]
-  point None -> None fallback [42.33337, -83.000498]
-  point None -> None fallback [42.333367, -83.00062]
-  point None -> None fallback [42.333365, -83.000741]
-  point None -> None fallback [42.333362, -83.000862]
-  point None -> None fallback [42.33336, -83.000984]
-  point None -> None fallback [42.333357, -83.001105]
-  point None -> None fallback [42.333355, -83.001227]
-  point None -> None fallback [42.333353, -83.001348]
-  point None -> None fallback [42.33335, -83.00147]
-  point None -> None fallback [42.333348, -83.001591]
-  point None -> None fallback [42.333345, -83.001713]
-  point None -> None fallback [42.333343, -83.001834]
-  point None -> None fallback [42.333341, -83.001955]
-  point None -> None fallback [42.333338, -83.002077]
-  point None -> None fallback [42.333336, -83.002198]
-  point None -> None fallback [42.333344, -83.002319]
-  point None -> None fallback [42.333394, -83.002418]
-  point None -> None fallback [42.333472, -83.002476]
-  point None -> None fallback [42.333554, -83.002527]
-  point None -> None fallback [42.333635, -83.002578]
-  point None -> None fallback [42.333717, -83.002629]
-  point None -> None fallback [42.333798, -83.00268]
-  point None -> None fallback [42.33388, -83.002731]
-  point None -> None fallback [42.333962, -83.002782]
-  point None -> None fallback [42.334043, -83.002832]
-  point None -> None fallback [42.334125, -83.002883]
-  point None -> None fallback [42.334209, -83.002926]
-  point None -> None fallback [42.334297, -83.002946]
-  point None -> None fallback [42.334386, -83.002934]
-  point None -> None fallback [42.334472, -83.002899]
-  point None -> None fallback [42.334547, -83.002834]
-  point None -> None fallback [42.334617, -83.002758]
-  point None -> None fallback [42.334684, -83.002677]
-  point None -> None fallback [42.334751, -83.002597]
-  point None -> None fallback [42.334819, -83.002516]
-  point None -> None fallback [42.334886, -83.002436]
-  point None -> None fallback [42.334953, -83.002356]
-  point None -> None fallback [42.335021, -83.002275]
-  point None -> None fallback [42.335088, -83.002195]
-  point None -> None fallback [42.335155, -83.002114]
-  point None -> None fallback [42.335222, -83.002034]
-  point None -> None fallback [42.33529, -83.001953]
-  point None -> None fallback [42.335357, -83.001873]
-  point None -> None fallback [42.335424, -83.001792]
-  point None -> None fallback [42.335491, -83.001711]
-  point None -> None fallback [42.335558, -83.00163]
-  point None -> None fallback [42.335625, -83.001549]
-  point None -> None fallback [42.335692, -83.001468]
-  point None -> None fallback [42.335759, -83.001387]
-  point None -> None fallback [42.335824, -83.001304]
-  point None -> None fallback [42.335892, -83.001224]
-  point None -> None fallback [42.33596, -83.001145]
-  point None -> None fallback [42.336028, -83.001066]
-  point None -> None fallback [42.336096, -83.000986]
-  point None -> None fallback [42.336164, -83.000907]
-  point None -> None fallback [42.336232, -83.000827]
-  point None -> None fallback [42.3363, -83.000748]
-  point None -> None fallback [42.336368, -83.000669]
-  point None -> None fallback [42.336435, -83.000589]
-  point None -> None fallback [42.3365, -83.000505]
-  point None -> None fallback [42.336559, -83.000413]
-  point None -> None fallback [42.336614, -83.000317]
-  point None -> None fallback [42.336665, -83.000217]
-  point None -> None fallback [42.336714, -83.000115]
-  point None -> None fallback [42.336757, -83.000008]
-  point None -> None fallback [42.336794, -82.999898]
-  point None -> None fallback [42.33683, -82.999787]
-  point None -> None fallback [42.336863, -82.999674]
-  point None -> None fallback [42.336895, -82.99956]
-  point None -> None fallback [42.336924, -82.999445]
-  point None -> None fallback [42.336951, -82.99933]
-  osm nodes 40085 ways 4850
-dem Copernicus_DSM_COG_10_N42_00_W084_00_DEM (669, 462) min nan max nan
-dem Copernicus_DSM_COG_10_N42_00_W083_00_DEM (669, 499) min nan max nan
-  elev 174.9 .. 183.3 smoothed 175.8 .. 181.1
-  places 0 forest 31 vine 4 water 28 rivers 45 coast 0 rails 23 removed {'reservoir': 3, 'aeroway': 0, 'industrial': 305, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 90 → 12 near + 2 far; cut by year {'late': 0, 'unknown': 8, 'former': 0, 'modern': 1, 'strict': 66, 'noname': 0, 'ruins': 0} [('church', 'Церковь Богоматери'), ('church', 'Католическая церковь св. Карла'), ('wall', ''), ('wall', ''), ('church', 'Церковь св. Сирила'), ('wall', ''), ('statue', 'Памятник Сивил Уар'), ('statue', 'Памятник Спаниш-Американ Уар'), ('statue', 'Статуя Джеймс Скотт'), ('statue', 'Мемориал Джеймс Дж Бради'), ('statue', 'Статуя Счиллер'), ('statue', 'Статуя Дант'), ('church', 'Церковь св. Анджелы'), ('cathedral', 'Собор Святого Таинства')]
-  cover {1: 0.025, 2: 0.0, 3: 0.053, 4: 0.001}
-  palette {'meadow': [47, 73, 66], 'dry': [98, 104, 83], 'soil': [158, 160, 132], 'n': 489}
-  -> m81r_belle_isle_1992.json 41 KB, 424 points, 3 segments, bridges [] rails 0 coast 0
+pits81 amatol 0 ways
+pits81 m81_monza_1948 50 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 m81r_alemannenring 0 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 m81r_burke_lakefront_1990 0 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Time-out'>
+pits81 fail m81r_long_beach_1992 <HTTPError 504: 'Gateway Time-out'>
+y", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 504: Gateway Time-out
+
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 m81r_pau 2 ways
+pits81 m81r_vram33 0 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Timeout'>
+pits81 fail m81s_albacete <HTTPError 504: 'Gateway Timeout'>
+py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 504: Gateway Timeout
+
+pits81 m81s_autodromo_del_levante 4 ways
+pits81 m81s_bergischer_lowe_circuit_zolder 5 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Time-out'>
+pits81 fail m81s_calder_park_raceway <HTTPError 504: 'Gateway Time-out'>
+y", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 504: Gateway Time-out
+
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 m81s_circuit_d_albi_3580 1 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Time-out'>
+pits81 fail m81s_circuit_trois_rivieres <HTTPError 504: 'Gateway Time-out'>
+y", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 504: Gateway Time-out
+
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 m81s_daytona_5740 11 ways
+pits81 m81s_falkenberg 0 ways
+pits81 m81s_hallett 1 ways
+pits81 m81s_indiana_state_fairgrounds_1670 1 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 m81s_lakeside 0 ways
+pits81 m81s_martinsville_speedway 9 ways
+pits81 m81s_mine 0 ways
+pits81 m81s_new_hampshire_international_speedway 11 ways
+pits81 m81s_oulton_park 1 ways
+pits81 m81s_pikes_peak_international_raceway 1 ways
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+pits81 m81s_road_america 4 ways
+pits81 m81s_sears_point_raceway 5 ways
+pits81 m81s_south_boston_speedway 2 ways
+pits81 m81s_texas_motor_speedway 6 ways
+pits81 m81s_watkins_glen 14 ways
+pits81 m81s_wisconsin_state_fair_park_speedway 4 ways
