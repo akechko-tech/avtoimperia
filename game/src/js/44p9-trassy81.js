@@ -85,7 +85,9 @@ const REAL_PLACE81=[
      Автодромы — по гоночной дороге OSM; дорожные кольца — по дорогам OSM и схемам Commons (Fable 12.12); исчезнувшие — по схемам и остаткам дорог.
      Где круг года отличался формой при близкой длине — пометка «карта другого года» (other). */
   {re:/Brands Hatch/i,y0:1960,y1:1999,id:'m81c_brands',other:[1960,1999]},{re:/Daytona International/i,y0:1960,y1:1999,id:'m81c_daytona',other:[1960,1984]},
-  {re:/Fuji/i,y0:1966,y1:1999,id:'m81c_fuji'},{re:/Ciudad de Buenos Aires|Autódromo Municipal|Autodromo Municipal/i,y0:1956,y1:1999,id:'m81c_baires',other:[1956,1999]},
+  {re:/Fuji/i,y0:1966,y1:1999,id:'m81c_fuji'},
+  // Гран-при Макао: круг Гии 1958–1999 (6,138 км против 6,120) по улицам OSM — Fable 15.12; в 1954–1957 круг был 6,276 км (что срезали к 1958 году, источники расходятся) — та же карта с пометкой
+  {re:/Guia/i,y0:1954,y1:1999,id:'m81r_macau_guia',other:[1954,1957]},{re:/Ciudad de Buenos Aires|Autódromo Municipal|Autodromo Municipal/i,y0:1956,y1:1999,id:'m81c_baires',other:[1956,1999]},
   {re:/Masaryk/i,y0:1930,y1:1937,id:'m81r_brno30'},{re:/Masaryk/i,y0:1949,y1:1949,id:'m81r_brno49'},
   {re:/Rouen/i,y0:1952,y1:1956,id:'m81r_rouen52'},{re:/Rouen/i,y0:1957,y1:1972,id:'m81r_rouen57'},
   {re:/^Pau$/i,y0:1930,y1:1930,id:'m81r_pau30'},{re:/Vram/i,y0:1933,y1:1933,id:'m81r_vram33'},{re:/Råbelöv|Rabelov/i,y0:1955,y1:1961,id:'m81r_rabelov'},
