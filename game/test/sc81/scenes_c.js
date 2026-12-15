@@ -114,7 +114,7 @@ SC.scenes.rao56=function(r){const lights=[],pools=[];
     back(X){dayBack(X,[112,156,206],[214,222,228],[[130,60,260,44,[255,255,255],0.55],[600,90,300,50,[255,255,255],0.5]],101);H.ridge(X,'#9ba8a0',3,0,23,8);}};};
 // ---------- остров Мэн · 1961, Турист Трофи ----------
 SC.scenes.honda58=function(r){const lights=[],pools=[];
-  const HO={lg:'h80_honda_170',paint:'#c22a2a',y:1961};
+  const HO={lg:'h80_honda_170',paint:'#c22a2a',y:1961,spec:{b:'mb0',y:1954,num:7,lg:''}};
   return {cam:{eye:[2.6,0.95,6.6],tgt:[0,0.85,0],fov:38,far:900,shift:-0.03},L:dayL({sun:v3n([-0.4,0.6,0.55]),sunC:[1.9,1.85,1.7],skyC:[0.5,0.58,0.68],gndC:[0.2,0.24,0.18],hzC:[0.7,0.74,0.78],zeC:[0.34,0.5,0.76],fogD:0.0025}),sh:{c:[0,0,-2],S:18},
     cars:[{car:HO,moto:1,x:0.4,z:0.4,yaw:-0.62,tilt:-0.14}],
     env(mb,rnd){
