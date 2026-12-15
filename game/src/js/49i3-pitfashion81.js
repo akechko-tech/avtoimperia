@@ -20,10 +20,19 @@ function pf81Acc(y,team){const sum=hex2rgb(team).reduce((a,b)=>a+b,0);return sum
   if(y<1960)return Object.assign({},K,{top:y%2?'#e8e4d8':'#a8a8a4',leg:y%2?'#e0dccf':'#9a9a96',hat:y%3===0?'cap':'',hatC:'#e8e4d8',acc:'',hs:0,gl:0});
   if(y<1970)return Object.assign({},K,{top:team,leg:shade(team,-0.08),hat:'',hatC:'',acc:'',hs:0,gl:0});
   if(y<1980)return Object.assign({},K,{top:team,leg:shade(team,-0.1),hat:'',hatC:'',acc:acc,hs:1,gl:0});
-  if(y<1990)return Object.assign({},K,{top:shade(team,0.12),leg:shade(team,-0.05),hat:y%2?'':'cap',hatC:acc,acc:acc,hs:2,gl:'#e8e4d8'});
-  if(y<1994)return Object.assign({},K,{top:team,leg:shade(team,-0.12),hat:'cap',hatC:team,acc:acc,hs:2,gl:'#d8d4c8'});
+  if(y<1990)return Object.assign({},K,{top:shade(team,0.12),leg:shade(team,-0.05),hat:'helmet',hatC:y%2?'#f0ece4':acc,acc:acc,hs:0,gl:'#e8e4d8'});   // с 1980-го — цельный шлем (pf81Head)
+  if(y<1994)return Object.assign({},K,{top:team,leg:shade(team,-0.12),hat:'helmet',hatC:y%2?'#f0ece4':acc,acc:acc,hs:0,gl:'#d8d4c8'});
   return Object.assign({},K,{top:team,leg:shade(team,-0.12),hat:'helmet',hatC:y%2?'#f0ece4':acc,acc:acc,hs:0,gl:'#d8d4c8'});};}
-{const m0=crew81Mesh;crew81Mesh=function(y,col,role,name,fr){if(y<1906)return m0(y,col,role,name,fr);const C=G3.cache,K=kit81(y,col,role),key='pc81|'+K.top+K.leg+K.hat+'|'+name+'|'+(fr?1:0)+'|f'+K.hatC+K.acc+K.hs+K.gl;if(C[key])return C[key];
+// голова в шлеме: гладкая оболочка по таблицам H81 (46c3-garments81.js), та же форма, что у гонщиков, но сетка реже (10 × 6) — фигурки мелкие;
+// закрытый шлем закрывает голову целиком (шар головы под ним не рисуется), визор заподлицо; открытый и «пудинг» — с вырезом лица
+function pf81Head(mb,kind,hd,col){const closed=kind==='closed',T=closed?H81.closed:kind==='open'?H81.open:H81.snug,seg=10,rows=closed?6:5,P0=[hd[0],hd[1]-0.115,hd[2]],s=0.95,Mx={F:[]},m0=MLOD;
+  const hmin=closed?()=>-0.025:a=>{const t=H81.sm((Math.sin(a)-0.05)/0.6);return kind==='open'?0.03+0.14*t:0.07+0.095*t;},htop=closed?0.288:kind==='open'?0.286:0.253,G=[];MLOD=0;
+  try{for(let i=0;i<=rows;i++){const u=i/rows,e=1-Math.pow(1-u,1.35),row=[];for(let j=0;j<seg;j++){const a=j/seg*Math.PI*2,h0=hmin(a);row.push(H81.pt(T,P0,s,h0+(htop-h0)*e,a));}G.push(row);}
+    mGrid(Mx,G,col,kind==='pud'?'leather':'paint',{wrap:true,two:true,ref:()=>[P0[0],P0[1]+0.14*s,P0[2]]});
+    if(closed){const nc=6,nr=2,V=[];for(let i=0;i<=nr;i++){const row=[];for(let j=0;j<=nc;j++){const k=j/nc*2-1,a=Math.PI/2-k*0.88,w=k*k;row.push(H81.pt(T,P0,s,0.09+0.025*w+(0.11-0.05*w)*i/nr,a,0.004));}V.push(row);}
+      mGrid(Mx,V,'#141b20','metal',{two:true,ref:()=>[P0[0],P0[1]+0.14*s,P0[2]]});}}finally{MLOD=m0;}
+  mbFromMesh(mb,Mx,{});}
+{const m0=crew81Mesh;crew81Mesh=function(y,col,role,name,fr){if(y<1906)return m0(y,col,role,name,fr);const C=G3.cache,K=kit81(y,col,role),key='pc81h|'+K.top+K.leg+K.hat+'|'+name+'|'+(fr?1:0)+'|f'+K.hatC+K.acc+K.hs+K.gl;if(C[key])return C[key];
   const mb=new MB(),J=pose81(name,fr),sk=K.skin,cl=MID.cloth,gl=K.gl;
   const limb=(a,b,r0,r1,c,m)=>pCyl(mb,a,b,r0,r1,c,6,m===undefined?cl:m);
   limb(J.hip,J.kL,0.075,0.062,K.leg);limb(J.kL,J.aL,0.06,0.05,K.leg);limb(J.hip,J.kR,0.075,0.062,K.leg);limb(J.kR,J.aR,0.06,0.05,K.leg);
@@ -33,18 +42,15 @@ function pf81Acc(y,team){const sum=hex2rgb(team).reduce((a,b)=>a+b,0);return sum
     const mid=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],ch2=mid(J.hip,J.ch,0.72);pCyl(mb,[ch2[0],ch2[1]-0.03,ch2[2]],[ch2[0],ch2[1]+0.03,ch2[2]],0.182,0.182,K.acc,8,cl);
     limb(mid(J.sL,J.eL,0.45),mid(J.sL,J.eL,0.7),0.053,0.052,K.acc);limb(mid(J.sR,J.eR,0.45),mid(J.sR,J.eR,0.7),0.053,0.052,K.acc);
     if(y>=1980){limb(mid(J.hip,J.kL,0.3),mid(J.hip,J.kL,0.5),0.077,0.073,K.acc);limb(mid(J.hip,J.kR,0.3),mid(J.hip,J.kR,0.5),0.077,0.073,K.acc);}}
-  limb(J.nk,[J.hd[0],J.hd[1]-0.06,J.hd[2]],0.05,0.05,sk,MID.skin);pSph81(mb,J.hd,0.088,0.11,0.095,sk,MID.skin);
-  pSph81(mb,[J.hd[0],J.hd[1]-0.01,J.hd[2]+0.085],0.018,0.03,0.02,shade(sk,-0.08),MID.skin,5,3);
+  limb(J.nk,[J.hd[0],J.hd[1]-0.06,J.hd[2]],0.05,0.05,sk,MID.skin);if(K.hat!=='helmet'){pSph81(mb,J.hd,0.088,0.11,0.095,sk,MID.skin);
+  pSph81(mb,[J.hd[0],J.hd[1]-0.01,J.hd[2]+0.085],0.018,0.03,0.02,shade(sk,-0.08),MID.skin,5,3);}
   [J.sL,J.sR].forEach(q=>pSph81(mb,q,0.07,0.065,0.07,K.top,cl,8,4));[J.eL,J.eR].forEach(q=>pSph81(mb,q,0.047,0.047,0.047,K.top,cl,6,3));[J.kL,J.kR].forEach(q=>pSph81(mb,q,0.066,0.066,0.066,K.leg,cl,6,3));
   pSph81(mb,[J.hip[0],J.hip[1]-0.02,J.hip[2]],0.17,0.09,0.12,K.leg,cl,8,4);
   const hd=J.hd,hair=y>=1970&&y<1990&&role!=='drv'?'#4a3a2a':'#2c241c';
   if(K.hat==='cap'){pSph81(mb,[hd[0],hd[1]+0.05,hd[2]-0.005],0.1,0.075,0.105,K.hatC,cl,10,4);pBox(mb,hd[0],hd[1]+0.045,hd[2]+0.12,0.075,0.012,0.045,shade(K.hatC,-0.15),cl);}
-  else if(K.hat==='helmet'){pSph81(mb,[hd[0],hd[1]+0.015,hd[2]-0.005],0.122,0.13,0.13,K.hatC,MID.paint,12,6);pBox(mb,hd[0],hd[1]-0.02,hd[2]+0.1,0.085,0.055,0.03,'#20262c',MID.glass);
-    pCyl(mb,[hd[0]-0.12,hd[1]+0.07,hd[2]],[hd[0]+0.12,hd[1]+0.07,hd[2]],0.128,0.128,K.acc||'#c8102e',10,MID.paint);}   // полоса цвета команды
-  else if(K.hat==='open'){pSph81(mb,[hd[0],hd[1]+0.03,hd[2]-0.012],0.12,0.1,0.123,K.hatC,MID.paint,12,5);pCyl(mb,[hd[0]-0.12,hd[1]+0.07,hd[2]-0.01],[hd[0]+0.12,hd[1]+0.07,hd[2]-0.01],0.123,0.123,K.acc||'#c8102e',10,MID.paint);
-    pBox(mb,hd[0],hd[1]+0.01,hd[2]+0.098,0.07,0.022,0.015,'#2a2420',MID.leather);}   // открытый шлем и очки на лбу
-  else if(K.hat==='pud'){pSph81(mb,[hd[0],hd[1]+0.04,hd[2]-0.01],0.115,0.08,0.118,K.hatC,MID.paint,12,5);pBox(mb,hd[0],hd[1]+0.025,hd[2]+0.115,0.08,0.012,0.03,'#2a2420',MID.leather);}
-  else if(K.hat==='leather'){pSph81(mb,[hd[0],hd[1]+0.015,hd[2]-0.005],0.122,0.12,0.125,K.hatC,MID.leather,12,6);pBox(mb,hd[0],hd[1]+0.03,hd[2]+0.1,0.085,0.03,0.02,'#2a2420',MID.leather);}
+  else if(K.hat==='helmet')pf81Head(mb,'closed',hd,K.hatC);
+  else if(K.hat==='open')pf81Head(mb,'open',hd,K.hatC);
+  else if(K.hat==='pud'||K.hat==='leather')pf81Head(mb,'pud',hd,K.hatC);
   else pSph81(mb,[hd[0],hd[1]+0.035,hd[2]-0.012],0.094,0.085,0.1,hair,MID.matte,10,4);
   if(K.hs){// наушники и гарнитура: дужка поверх головы, две чашки и микрофон у рта
     [-1,1].forEach(sd=>pSph81(mb,[hd[0]+sd*0.105,hd[1]+0.0,hd[2]],0.03,0.045,0.045,'#1c1c20',MID.matte,6,4));
