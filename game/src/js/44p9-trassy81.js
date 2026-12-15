@@ -94,6 +94,8 @@ const REAL_PLACE81=[
   {re:/^Highroads/i,y0:1904,y1:1905,id:'m81r_highroads05'},{re:/Short.{0,3} Highlands|Short Highroads/i,y0:1906,y1:1907,id:'m81r_highroads06'},
   // Кубок Вандербильта и American Grand Prize 1911 (Саванна): круг по карте 1911 года (vanderbiltcupraces.com), дороги OSM — 26,6 км против 27,52 по паспорту
   {re:/Savannah-Effingham/i,y0:1911,y1:1911,id:'m81r_savannah11'},
+  // Гран-при Бельгии 1946, Буа-де-ла-Камбр: круг по улицам из Historicar № 48 (Roosevelt, Brésil, Sapinière, Flore, Cérès) — 3,64 км против 3,7 по паспорту
+  {re:/Bois de la Cambre/i,y0:1946,y1:1946,id:'m81r_cambre46'},
   {re:/^Pau$/i,y0:1930,y1:1930,id:'m81r_pau30'},{re:/Vram/i,y0:1933,y1:1933,id:'m81r_vram33'},{re:/Råbelöv|Rabelov/i,y0:1955,y1:1961,id:'m81r_rabelov'},
   {re:/Bremgarten/i,y0:1934,y1:1954,id:'m81r_bremgarten'},{re:/Boavista/i,y0:1958,y1:1960,id:'m81r_boavista'},{re:/Ain-Diab/i,y0:1958,y1:1958,id:'m81r_aindiab'},
   {re:/Fiera Campionaria/i,y0:1947,y1:1947,id:'m81r_fiera47',other:[1947,1947]},{re:/Livorno|Montenero/i,y0:1937,y1:1937,id:'m81r_livorno37'},
