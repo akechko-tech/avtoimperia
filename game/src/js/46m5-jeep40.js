@@ -185,7 +185,7 @@ B81_KINDS.jeep40=X=>{const {M,S,K,hi,y}=X,col=S.color||'#4a5236',kd=j40Kind(S),s
       mLathe(M,[0.74,pw?0.98:0.78,zR+0.5],'y',[[0.03,0],[0.028,0.05],[0.02,0.08]],8,'#1e1e20','paint');mTube(M,[[0.74,pw?1.06:0.86,zR+0.5],[0.77,2.5,zR+0.4],[0.8,3.1,zR+0.32]],0.0055,4,'#1c1c1e','paint');}
   }else if(civil){
     const hard=y>=1950,zE=-0.92;
-    if(hard)j40Cab(X,{zA:zW-lean-0.02,zE,yB:0.92,yR:1.56,W:hwC+0.0,tum:late?0.025:0.04,canvas:false,roofC:late?shade(col,0.0):'#c9ccc4',postC:col,col,posts:[-0.45,zE+0.02],panes:[[zW-lean-0.02,-0.45],[-0.45,zE]],rear:true});
+    if(hard)j40Cab(X,{zA:zW-lean-0.02,zE,yB:1.0,yR:1.54,W:hwC+0.0,tum:late?0.025:0.04,canvas:false,roofC:late?shade(col,0.0):'#c9ccc4',postC:col,col,posts:[-0.62,zE+0.02],panes:[[zW-lean-0.02,-0.62],[-0.62,zE]],rear:true});
     else{mCylX(M,0,0.97,z0+0.17,0.07,-0.62,0.62,hi?12:6,canv,'cloth',canv);}
     if(hi&&hard){[-1,1].forEach(sd=>{mTube(M,[[sd*(wW+0.02),yW1-0.04,zW-lean],[sd*wW,1.56,zW-lean-0.02]],0.016,4,col,'paint');});
       if(late)[-0.5,-0.15].forEach(z=>mTube(M,[[-0.66,1.66,z],[0.66,1.66,z]],0.012,4,rub,'matte'));
@@ -193,7 +193,7 @@ B81_KINDS.jeep40=X=>{const {M,S,K,hi,y}=X,col=S.color||'#4a5236',kd=j40Kind(S),s
       [-1,1].forEach(sd=>mTube(M,[[sd*0.7,1.54,zW-lean+0.02],[sd*0.7,1.54,zE]],0.012,4,shade(col,-0.3),'paint'));}
   }
   // двери: швы, ручки, петли (штабной и гражданский), общие рёбра на бортах
-  if(hi&&(staff||civil)){const seams=pw?[zC-0.1,-0.1,-1.15]:staff?[zC-0.12,-0.6,-1.45]:[zC-0.1,-0.45];
+  if(hi&&(staff||civil)){const seams=pw?[zC-0.1,-0.1,-1.15]:staff?[zC-0.12,-0.6,-1.45]:[zC-0.1,-0.62];
     [-1,1].forEach(sd=>{seams.forEach(z=>b81Rib(M,t=>Sh.side(z,0.55+(C.yR-0.55)*t,sd),0,1,6,0.008,0.003,blk,'matte'));
       seams.forEach((z,i)=>{if(i<seams.length-1||civil){const [p,nn]=Sh.side(z-0.06,C.yR-0.12,sd);mBox(M,p[0]+sd*0.004-0.012*(sd>0?0:-0)-0.012,p[1]-0.012,p[2]-0.05,p[0]+sd*0.026,p[1]+0.012,p[2]+0.01,chrome,'chrome');}});
       [0.65,C.yR-0.12].forEach(yy=>{const [p]=Sh.side(seams[0]-0.0,yy,sd);mBox(M,p[0]+sd*0.003-0.007,yy-0.035,p[2]-0.012,p[0]+sd*0.017,yy+0.035,p[2]+0.012,chrome,'chrome');});
