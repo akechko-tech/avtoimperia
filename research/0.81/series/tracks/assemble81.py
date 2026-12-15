@@ -41,6 +41,15 @@ for f in ('cal/dist_btcc.tsv', 'cal/dist_nat.tsv', 'cal/cal_btcc_atcc_drm_dtm.ts
     if os.path.exists(os.path.join(S_, f)):
         for r in rd(os.path.join(S_, f)): tg(r.get('circuit', ''), r.get('lap_km'))
 for r in rd(os.path.join(S_, 'cal/distances_us_etrc_rally.tsv')): tg(r['track'], r.get('lap_km'))
+# второй проход: справочник по id (second_out*.tsv: layouts по Википедии)
+LAYID = {}
+for p in sorted(__import__('glob').glob(os.path.join(D, 'second_out*.tsv'))):
+    for r in rd(p):
+        for part in (r.get('layouts') or '').split('|'):
+            m = re.search(r':\s*([\d.]+)\s*$', part.strip())
+            if m:
+                try: LAYID.setdefault(r['id'], []).append(float(m.group(1)) * 1000)
+                except ValueError: pass
 PIT = re.compile(r'pit|box|paddock|access|service|drag|kart|karting|motocross|skid|test|rallycross|oval infield|parking', re.I)
 
 def usable(w):
@@ -153,7 +162,7 @@ if __name__ == '__main__':
         names = J.get('q') or []
         tg = TGT.get(J['id'], [])
         lay = next((LAY[n] for n in names if n in LAY), [])
-        tg = sorted(set([round(t) for t in tg] + [round(l[3] * 1000) for l in lay]))
+        tg = sorted(set([round(t) for t in tg] + [round(l[3] * 1000) for l in lay] + [round(t) for t in LAYID.get(J['id'], [])]))
         if not tg: res[J['id']] = {'q': names, 'll': J['ll'], 'err': 'длина круга по источнику не найдена', 'ways': len(J['ways'])}; continue
         try: Ls = loops(J, tg)
         except Exception as e: Ls = []; print('fail', J['id'], e, file=sys.stderr)
