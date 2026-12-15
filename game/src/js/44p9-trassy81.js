@@ -90,6 +90,8 @@ const REAL_PLACE81=[
   {re:/Guia/i,y0:1954,y1:1999,id:'m81r_macau_guia',other:[1954,1957]},{re:/Ciudad de Buenos Aires|Autódromo Municipal|Autodromo Municipal/i,y0:1956,y1:1999,id:'m81c_baires',other:[1956,1999]},
   {re:/Masaryk/i,y0:1930,y1:1937,id:'m81r_brno30'},{re:/Masaryk/i,y0:1949,y1:1949,id:'m81r_brno49'},
   {re:/Rouen/i,y0:1952,y1:1956,id:'m81r_rouen52'},{re:/Rouen/i,y0:1957,y1:1972,id:'m81r_rouen57'},
+  // Турист Трофи (о. Мэн): Highroads Course 1905 и Short Highroads 1906–1907 — по дорогам OSM в порядке дорог из Википедии («Рельеф» media, 15.12)
+  {re:/^Highroads/i,y0:1904,y1:1905,id:'m81r_highroads05'},{re:/Short.{0,3} Highlands|Short Highroads/i,y0:1906,y1:1907,id:'m81r_highroads06'},
   {re:/^Pau$/i,y0:1930,y1:1930,id:'m81r_pau30'},{re:/Vram/i,y0:1933,y1:1933,id:'m81r_vram33'},{re:/Råbelöv|Rabelov/i,y0:1955,y1:1961,id:'m81r_rabelov'},
   {re:/Bremgarten/i,y0:1934,y1:1954,id:'m81r_bremgarten'},{re:/Boavista/i,y0:1958,y1:1960,id:'m81r_boavista'},{re:/Ain-Diab/i,y0:1958,y1:1958,id:'m81r_aindiab'},
   {re:/Fiera Campionaria/i,y0:1947,y1:1947,id:'m81r_fiera47',other:[1947,1947]},{re:/Livorno|Montenero/i,y0:1937,y1:1937,id:'m81r_livorno37'},
