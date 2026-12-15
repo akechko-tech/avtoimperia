@@ -120,7 +120,7 @@ function gp10Early(X,V){const {M,S,K,hi,y,col}=X,late=S.style==='gp1907',wb=late
   // полоса капота
   if(acc&&!hi)mTube(M,[[0,yt+0.012,zd],[0,ytF+0.012,zr-0.05]],0.04,3,acc,'paint');
   else if(acc){const f2=t2=>{const [p,nn]=Sh.top(0,hz0+0.02+(hz1-hz0-0.04)*t2);return [p,nn];};b81Rib(M,f2,0,1,hi?14:5,0.07,0.003,acc,'paint',{});}
-  M.eyeDown=2.3;return {len:[Math.min(late?-1.6:-1.55,sz0-nSp*0.12-0.1),zr+0.12],track:t};}
+  M.eyeDown=0.55;return {len:[Math.min(late?-1.6:-1.55,sz0-nSp*0.12-0.1),zr+0.12],track:t};}
 
 /* ---------- 1912–1924: обтекаемый корпус «лодкой», «пулей» или длинный ---------- */
 function gp10Late(X,V){const {M,S,K,hi,y,col}=X,wb=2.65,t=1.35,r=0.41,yf=r+0.06,tw=0.11;
@@ -184,4 +184,4 @@ function gp10Late(X,V){const {M,S,K,hi,y,col}=X,wb=2.65,t=1.35,r=0.41,yf=r+0.06,
   else if(acc){[-1,1].forEach(sd=>b81Rib(M,t2=>Sh.side(zr-0.15-(zr-0.15-(z0*0.55))*t2,ymf(0.3)-0.04,sd),0,1,hi?16:6,0.04,0.003,acc,'paint',{}));
     b81Rib(M,t2=>{const [p,nn]=Sh.top(0,0.1+(zr-0.14)*t2);return [p,nn];},0,1,hi?12:5,0.05,0.003,acc,'paint',{});}
   X.tailLamp(lx,ly,lz);
-  M.eyeDown=2.3;return {len:[Math.min(-1.62,zt-0.04),zr+0.1],track:t};}
+  M.eyeDown=0.55;return {len:[Math.min(-1.62,zt-0.04),zr+0.1],track:t};}

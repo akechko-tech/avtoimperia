@@ -139,7 +139,7 @@ B81_KINDS.open20=function(X){const {M,S,K,hi,y}=X,V=b81Var(S),st=S.style,col=S.c
   // водитель и механик
   const zt=zf-0.27;
   X.drvF(sxD,yS,zt,zdash-0.26,wy);if(S.mech)X.mechF(-sxD,yS,zt);
-  X.eyeAt(sxD,yS,zt);M.eye=[sxD,wy+0.25,zdash-0.62];M.eyeDown=2;
+  X.eyeAt(sxD,yS,zt);M.eye=[sxD,wy+0.25,zdash-0.62];M.eyeDown=0.55;
   // ветровое стекло: у спортивного 1920-х — низкое складное, дальше — выше в раме со стойками
   if(!strip){const yb=Math.max(rimY,yh-0.02)+0.1;
     if(sport&&!late){o10Screen(X,{z:zdash+0.05,w:bw-0.12,yb,h:0.3,lean:0.06,stayZ:0.22,stayY:0.0});}

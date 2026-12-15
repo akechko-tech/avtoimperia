@@ -171,7 +171,7 @@ function w25Cab(X,G,o){o=o||{};const {M,S,K,hi,y,col}=X,{zc,zCb,yf,belt,era,fl,z
   if(e2&&hi)b81Steer(M,sx,steerY,steerZ,pk?0.2:0.23,0.78,1952);else X.steer(sx,steerY,steerZ,e0?0.22:0.21,0.8);
   if(hi)b81Column(M,{x:sx,y:steerY-0.12,z:steerZ+0.06,era:1938,fy:fl,zp:zf-0.1});
   const i0=M.F.length;X.drvF(sx,seatY-0.03,seatZ-0.06,steerZ-0.03,steerY);if(hi)b81Legs(X,sx,seatY-0.03,seatZ-0.06,zf-0.18,fl+0.02,e2?'#3a3a42':'#2a2e36');if(S.mech||o.mate)X.mechF(-sx,seatY-0.03,seatZ-0.06);
-  M.eye=[sx,seatY+0.72,seatZ+0.02];M.eyeDown=o.eyeDown||1.0;
+  M.eye=[sx,seatY+(pk?0.74:0.76),seatZ+(pk?0.1:0.16)];M.eyeDown=o.eyeDown||0.85;
   return {seatY,steerY,seatZ,steerZ,zf};}
 
 // крылья спереди (и у длинных кузовов сзади — арки в корпусе): гребень над колесом, плавный спуск назад; подножка под дверью

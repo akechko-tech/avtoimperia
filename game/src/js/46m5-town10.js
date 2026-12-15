@@ -199,4 +199,4 @@ B81_KINDS.town10=X=>{const {M,S,K,hi,y}=X,V=b81Var(S),b=S.b,col=S.color||'#23427
   // корма: фонарь, номер
   X.tailLamp(bw-0.1,yf+0.2,z0-0.02);if(S.num)X.plate([0,yf+0.3,z0-0.012],[0,0,-1],[1,0,0],0.3,0.22);
   M.exh=[[0.42,0.26,z0-0.12]];
-  M.eyeDown=2.1;return {len:[z0-0.15,zr+0.3],track:t};};
+  M.eyeDown=0.55;return {len:[z0-0.15,zr+0.3],track:t};};
