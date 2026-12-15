@@ -191,3 +191,4 @@ rally81.js t=300
 dakar81.js t=200
 indycar81.js t=200
 motolive81.js t=180
+lic81.js t=200
