@@ -1,22 +1,3 @@
-# 0.81 · трассы, 81.Т14 и 81.Т23: только выгрузка боксов и пит-лейнов OSM у готовых мест (рельеф не строится). Пусто — обычный «Рельеф».
+# 0.81 · трассы, 81.Т23: повтор (сбой Overpass)
 m81s_daytona
-m81s_hockenheimring
-m81s_sportsland_sugo
-m81s_sebring_international_raceway_5860
-m81s_circuit_trois_rivieres
-m81s_donington_park
-m81s_calder_park_raceway
-m81r_crystal_palace
-m81_monaco_1929
-m81r_long_beach_1992
-m81s_autodromo_di_pergusa
-m81r_rouen57
-m81s_fonda_speedway
-m81r_bathurst_1938
 m81s_oulton_park_3560
-m81r_long_beach_1984
-m81s_albacete
-m81_monza_oval22
-m81r_aindiab
-m81s_five_flags_speedway
-m81s_las_vegas_motor_speedway_3500
