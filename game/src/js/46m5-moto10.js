@@ -330,6 +330,11 @@ B81_KINDS.moto10=function(X){const {M,S,K,hi,y}=X,col=S.color||'#2a3a4a',dark=K.
       else pass(sx,pk('#a89e86','cap'));}}
   // ---------- ездок: пыльник, кепка или кожаный шлем, очки; ноги — на педалях или подножках ----------
   if(X.crew){const base=crewKit51(S,false),helmet=y>=1912,kit=Object.assign({},base,{top:'coat',coat:helmet?'#4a3321':'#aaa088',cap:helmet?'helmet':'cap',hat:helmet?'#4a3322':'#6a6258',goggles:true,glove:'#4a3321',belt:'#2a1e16'});
+    if(y>=1906){// 0.81, пункт 4.11: 1910-е — светлый пыльник, твидовая норфолк или кожа; кепка или кожаный шлем-«капор» с очками, краги
+      const r10=mulberry32(hashStr('m10|'+(S.num|0)+(S.mq||'')+(S.cc||'')+y)),u10=r10(),v=u10<0.25?0:u10<0.65?1:2,pk=a=>a[Math.floor(r10()*a.length)];
+      if(v===0)Object.assign(kit,{coat:pk(['#d8d0bc','#cfc8b4','#dcd6c6']),cap:'cap',hat:pk(['#6a5e44','#5a5a48','#4a4038']),belt:'#8a7a60',glove:'#5b3e28',scarf:pk(['#ece6d4','#b8322a',0])});
+      else if(v===1)Object.assign(kit,{coat:pk(['#7a6a4a','#6e6450','#8a7a5a','#6a6a52']),cap:'cap',hat:pk(['#7a6a4a','#6e6450']),belt:'#4a3a28',glove:'#5b3e28',scarf:0});
+      else Object.assign(kit,{coat:pk(['#4a3321','#3a2c20','#5a4630']),cap:'helmet',hat:pk(['#5a3f28','#4a3524','#6a4a2e']),glove:'#4a3321'});}
     const ln=race?(y<1908?0.25:y<1920?0.45:0.6):0.1,hip=[0,sy+0.04,sz-0.03],g=[0,gy-0.003,gz-0.05];
     const h0=rotYZ(g,hip,-ln),f0=M.F.length;MTAG.l=3;mCrew3(M,0,sy,sz-0.03,kit,false,S,[h0[0],h0[1],h0[2],gw+0.008]);mRotYZ(M,f0,hip,ln);
     const tr=shade(kit.coat,-0.3),sgl=hi?(hd?14:10):4,mid=(a,b2,t)=>m10Q(a,b2,t);
