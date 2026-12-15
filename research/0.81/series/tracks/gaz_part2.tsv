@@ -1,0 +1,153 @@
+track	canonical	lat	lon	exists	type	layouts	osm_hint	source_url	notes
+Kemora	Kemora Circuit	63.41830	23.98500	yes	road	1990-1994:Full circuit:2.733		https://en.wikipedia.org/wiki/Kemora_Circuit	Veteli, Finland; built 1983, lengthened 1987
+Misano	Misano World Circuit Marco Simoncelli	43.96139	12.68333	yes	road	1994-1999:Grand Prix (1993-2005 layout):4.060	Misano World Circuit Marco Simoncelli	https://en.wikipedia.org/wiki/Misano_World_Circuit_Marco_Simoncelli	Wikipedia history gives 4.060 km (lead says 4.064); circuit modified 2006 (clockwise) - our years use the 1993 layout, anticlockwise
+Homestead-Miami Speedway	Homestead-Miami Speedway	25.45194	-80.40861	yes	mixed	1996-1999:oval (CART length):2.457 | 1996-1999:oval (NASCAR length):2.430		https://en.wikipedia.org/wiki/Homestead%E2%80%93Miami_Speedway	Rectangle-shaped oval before 2003 reprofiling to 2.414 km; length disputed by sanctioning bodies
+Lowell									not found/not looked up (obscure; not fetched)
+Long Island Motor Parkway	Long Island Motor Parkway	40.73694	-73.75972	partly	street			https://en.wikipedia.org/wiki/Long_Island_Motor_Parkway	Vanderbilt Cup courses on parkway; parts survive as roads/bike trail; Vanderbilt Cup course lap lengths not captured
+Ascot									not found/not looked up (obscure; not fetched)
+Cotati Speedway									not found/not looked up (obscure; not fetched)
+Kansas City Speedway									not found/not looked up (obscure; not fetched)
+Heidelberg Raceway	Heidelberg Raceway	40.38700	-80.09430		oval_dirt			https://en.wikipedia.org/wiki/Heidelberg_Raceway	Heidelberg/Carnegie PA
+Carrell Speedway									not found/not looked up (obscure; not fetched)
+Fonda Speedway	Fonda Speedway	42.95311	-74.37134	yes	oval_dirt			https://en.wikipedia.org/wiki/Fonda_Speedway	NY dirt oval; length not captured
+Champion Speedway									not found/not looked up (obscure; not fetched)
+Starkey Speedway									not found/not looked up (obscure; not fetched)
+Bridgehampton Raceway	Bridgehampton Race Circuit	40.98000	-72.34111	partly	road	1958-1966:Road Course (1957-1999):4.586	Bridgehampton Race Circuit	https://en.wikipedia.org/wiki/Bridgehampton_Race_Circuit	Closed 1999; also 1949-53 street circuit 6.437 km
+Southside Speedway	Southside Speedway	37.45093	-77.62913		oval_dirt			https://en.wikipedia.org/wiki/Southside_Speedway	Coordinates from Wikipedia (Richmond area); length not captured
+Virginia State Fairgrounds									not found/not looked up (obscure; not fetched)
+Stardust International Raceway	Stardust International Raceway	36.10778	-115.25250	no	road	1967-1968:Road Course:4.828		https://en.wikipedia.org/wiki/Stardust_International_Raceway	Las Vegas, closed 1971, built over by Spring Valley housing
+Hanford Raceway									not found/not looked up (obscure; not fetched)
+Donnybrooke International Speedway	Brainerd International Raceway	46.41707	-94.27314	yes	road	1969-1972:Donnybrooke Road Course:4.989	Brainerd International Raceway	https://en.wikipedia.org/wiki/Brainerd_International_Raceway	Formerly Donnybrooke Speedway/Raceway (1968-1973)
+Seattle International Raceway	Pacific Raceways	47.32006	-122.14517	yes	road	1969-1970:Original Circuit:3.621	Pacific Raceways	https://en.wikipedia.org/wiki/Pacific_Raceways	Formerly Seattle International Raceway, Kent WA; original circuit 1960-2001
+Donnybrooke International Raceway	Brainerd International Raceway	46.41707	-94.27314	yes	road	1970-1972:Donnybrooke Road Course:4.989	Brainerd International Raceway	https://en.wikipedia.org/wiki/Brainerd_International_Raceway	Formerly Donnybrooke Speedway/Raceway (1968-1973)
+Summit Point Raceway	Summit Point Motorsports Park	39.23439	-77.97529	yes	road	1971-1989:Main Circuit:3.219	Summit Point Motorsports Park	https://en.wikipedia.org/wiki/Summit_Point_Motorsports_Park	Formerly Summit Point Raceway (1969-2003)
+Sanair Super Speedway	Sanair Super Speedway	45.52910	-72.88370	yes	mixed	1983-1986:tri-oval:1.329		https://en.wikipedia.org/wiki/Sanair_Super_Speedway	Road course opened 1972 (length not captured); tri-oval 1983; located Saint-Pie, Quebec, Canada (not US)
+Seattle	Pacific Raceways	47.32006	-122.14517	yes	road	1975-1984:Original Circuit:3.621	Pacific Raceways	https://en.wikipedia.org/wiki/Pacific_Raceways	Formerly Seattle International Raceway, Kent WA; original circuit 1960-2001
+Бикерниеки (Рига)	Bikernieki circuit (Riga)				road		Bikernieku trase		Latvia (country code ru in input); not found on en Wikipedia
+Riverside	Riverside International Raceway	33.93339	-117.27228	no	road	1979-1986:Grand Prix:5.311		https://en.wikipedia.org/wiki/Riverside_International_Raceway	Closed 1989; NASCAR layout 4.216 km also existed
+Silverstone	Silverstone Circuit	52.07100	-1.01600	yes	road	1985-1988:National:2.654	Silverstone Circuit	https://en.wikipedia.org/wiki/Silverstone_Circuit	Wikipedia lists 1991-94 National Circuit 2.654 km; 1995 layout may differ; ETRC 1985-88 used older GP layout (5.057 km listed on page, years not confirmed)
+Columbus Street Circuit	Columbus street circuit				street				Not looked up (Ohio street race, IMSA)
+Tamiami Park / Bayfront Park Miami street circuit	Miami Bayfront Park street circuit			partly	street	1986-1988:Bayfront Park:2.232		https://en.wikipedia.org/wiki/Grand_Prix_of_Miami_(open_wheel_racing)	Tamiami Park/Bicentennial/Bayfront Park circuits; Wikipedia gives Bayfront 1.387 mi (2.232 km), Museum/Bicentennial Park 3.014 km; coordinates not retrieved
+Österreichring/Red Bull Ring	Red Bull Ring	47.21972	14.76472	yes	road	1988-1995:Osterreichring (Bosch Kurve modified):5.852 | 1996-1999:A1-Ring:4.326	Red Bull Ring	https://en.wikipedia.org/wiki/Red_Bull_Ring	Austria; rebuilt 1995-96 as A1-Ring. Pre-1988 Osterreichring ~5.911/5.942 km per Wikipedia (year mapping unconfirmed)
+San Antonio Street Circuit	San Antonio street circuit				street				Not looked up
+Cleveland									not found/not looked up (obscure; not fetched)
+Hockenheimring	Hockenheimring	49.32778	8.56583	yes	road	1990-1991:Grand Prix (pre-1992):6.823 | 1992-1993:Grand Prix:6.815	Hockenheimring Baden-Wurttemberg	https://en.wikipedia.org/wiki/Hockenheimring	6.823 km layout listed before 1992 version in infobox; year mapping not confirmed; layout shortened 2002 to 4.574 km
+Silverstone (National)	Silverstone Circuit	52.07100	-1.01600	yes	road	1993-1995:National:2.654	Silverstone Circuit	https://en.wikipedia.org/wiki/Silverstone_Circuit	Wikipedia lists 1991-94 National Circuit 2.654 km; 1995 layout may differ; ETRC 1985-88 used older GP layout (5.057 km listed on page, years not confirmed)
+Brands Hatch (Indy)	Brands Hatch	51.35667	0.26250	yes	road	1993-1995:Indy:1.928	Brands Hatch	https://en.wikipedia.org/wiki/Brands_Hatch	Indy circuit 1.198 mi
+Bristol International Raceway	Bristol Motor Speedway	36.51560	-82.25690	yes	oval_paved	1994-1995:oval:0.858	Bristol Motor Speedway	https://en.wikipedia.org/wiki/Bristol_Motor_Speedway	Concrete oval 0.533 mi, formerly Bristol International Raceway
+Mosport International Raceway	Canadian Tire Motorsport Park	44.05000	-78.67778	yes	road		Canadian Tire Motorsport Park	https://en.wikipedia.org/wiki/Mosport	Formerly Mosport International Raceway; located in Ontario, Canada (not US); GP circuit length not captured
+Autódromo de Jacarepaguá	Autodromo Internacional Nelson Piquet (Jacarepagua)	-22.97556	-43.39500	no	oval_paved			https://en.wikipedia.org/wiki/Aut%C3%B3dromo_Internacional_Nelson_Piquet	Brazil (not US); Emerson Fittipaldi oval in the complex 1996-99 (length not captured); complex demolished 2012 for Olympic Park; short road circuit 3.336 km
+Barcelona-Catalunya	Circuit de Barcelona-Catalunya	41.57000	2.26111	yes	road	1996-1999:Grand Prix:4.730	Circuit de Barcelona-Catalunya	https://en.wikipedia.org/wiki/Circuit_de_Barcelona-Catalunya	Layout 1995-2003
+Mine (CP Mine)	Mine Circuit	34.14306	131.10333	no	road	1991-1997:Central Park Mine Circuit:3.331		https://en.wikipedia.org/wiki/Mine_Circuit	Yamaguchi, Japan; Wikipedia gives layout 1991-2006
+Michigan Speedway	Michigan International Speedway	42.06639	-84.24139	yes	oval_paved	1997-1998:D-shaped oval:3.219	Michigan International Speedway	https://en.wikipedia.org/wiki/Michigan_International_Speedway	2 mile oval
+San Diego									not found/not looked up (obscure; not fetched)
+Galveston									not found/not looked up (obscure; not fetched)
+Corona									not found/not looked up (obscure; not fetched)
+Omaha Speedway	Omaha Speedway	41.29300	-95.92100	no	oval_dirt			https://en.wikipedia.org/wiki/Omaha_Speedway	1915 board/dirt speedway; coordinates from Wikipedia
+Twin City Speedway									not found/not looked up (obscure; not fetched)
+Atlantic City Speedway	Atlantic City Speedway	39.60333	-74.74111	no	oval_paved			https://en.wikipedia.org/wiki/Atlantic_City_Speedway	Board track at Pleasantville NJ 1926-1929; demolished
+Goshen									not found/not looked up (obscure; not fetched)
+Arlington									not found/not looked up (obscure; not fetched)
+Canfield Speedway	Canfield Speedway	41.01000	-80.75361		oval_dirt			https://en.wikipedia.org/wiki/Canfield_Speedway	Canfield OH fairgrounds
+Thompson Speedway	Thompson Speedway Motorsports Park	41.98170	-71.82500	yes	oval_paved		Thompson Speedway Motorsports Park	https://en.wikipedia.org/wiki/Thompson_Speedway_Motorsports_Park	Connecticut; oval length not captured
+Oakland Stadium									not found/not looked up (obscure; not fetched)
+Marchbanks Speedway	Marchbanks Speedway	36.27310	-119.59590		oval_dirt			https://en.wikipedia.org/wiki/Marchbanks_Speedway	Hanford CA
+Bay Meadows Speedway	Bay Meadows Racetrack	37.54340	-122.29770	no	oval_dirt			https://en.wikipedia.org/wiki/Bay_Meadows_Racetrack	Horse racetrack, closed/demolished 2008
+North Carolina State Fairgrounds									not found/not looked up (obscure; not fetched)
+New York State Fairgrounds									not found/not looked up (obscure; not fetched)
+Greensboro Fairgrounds									not found/not looked up (obscure; not fetched)
+Ascot Stadium									not found/not looked up (obscure; not fetched)
+Valdosta Speedway									not found/not looked up (obscure; not fetched)
+Tar Heel Speedway									not found/not looked up (obscure; not fetched)
+Mid-America Raceway	Mid-America Raceway	38.84641	-90.91066	no	road	1966-1977:Full Circuit:4.603		https://en.wikipedia.org/wiki/Mid-America_Raceway	Wentzville MO; closed 2004
+Oxford Plains Speedway	Oxford Plains Speedway	44.15381	-70.48457	yes	oval_paved			https://en.wikipedia.org/wiki/Oxford_Plains_Speedway	Maine
+Virginia International Raceway	Virginia International Raceway	36.56167	-79.20472	yes	road		Virginia International Raceway	https://en.wikipedia.org/wiki/Virginia_International_Raceway	Closed 1974-2000 then reopened; original 1957-74 layout length not captured; modern North 3.621/South 2.655 km
+Continental Divide Raceways	Continental Divide Raceways	39.33333	-104.88472		road			https://en.wikipedia.org/wiki/Continental_Divide_Raceways	Castle Rock CO; length not captured
+Kingsport Speedway									not found/not looked up (obscure; not fetched)
+Westwood									not found/not looked up (obscure; not fetched)
+Hallett Motor Racing Circuit	Hallett Motor Racing Circuit	36.22111	-96.59306	yes	road	1977-1979:Full Circuit:2.897	Hallett Motor Racing Circuit	https://en.wikipedia.org/wiki/Hallett_Motor_Racing_Circuit	Oklahoma
+Mexico City	Autodromo Hermanos Rodriguez	19.40611	-99.09250	yes	road		Autodromo Hermanos Rodriguez	https://en.wikipedia.org/wiki/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez	Layout lengths not captured
+Summit Point	Summit Point Motorsports Park	39.23439	-77.97529	yes	road	1983-1985:Main Circuit:3.219	Summit Point Motorsports Park	https://en.wikipedia.org/wiki/Summit_Point_Motorsports_Park	Formerly Summit Point Raceway (1969-2003)
+Mid Ohio	Mid-Ohio Sports Car Course	40.69000	-82.63600	yes	road	1986-1989:Original (with chicane):3.862	Mid-Ohio Sports Car Course	https://en.wikipedia.org/wiki/Mid-Ohio_Sports_Car_Course	Chicane bypass (3.634 km) added 1990
+Hungaroring	Hungaroring	47.58222	19.25111	yes	road	1989-1990:Modified Grand Prix:3.975	Hungaroring	https://en.wikipedia.org/wiki/Hungaroring	1988 original layout (~4.0 km) length not captured; lengthened to 4.381 in 2003
+Heartland Park	Heartland Motorsports Park	38.92662	-95.67620	yes	road		Heartland Motorsports Park	https://en.wikipedia.org/wiki/Heartland_Motorsports_Park	Topeka KS; road course 4 configs 2.9-4.0 km; closed 2023, reopening 2026
+Mine	Mine Circuit	34.14306	131.10333	no	road	1991-1997:Central Park Mine Circuit:3.331		https://en.wikipedia.org/wiki/Mine_Circuit	Yamaguchi, Japan; Wikipedia gives layout 1991-2006
+Donington Park (GP)	Donington Park	52.82917	-1.37500	yes	road		Donington Park	https://en.wikipedia.org/wiki/Donington_Park	Grand Prix layout lengths (1993 F1 Europe-era, 1995) not captured
+Donington Park	Donington Park	52.82917	-1.37500	yes	road		Donington Park	https://en.wikipedia.org/wiki/Donington_Park	Grand Prix layout lengths (1993 F1 Europe-era, 1995) not captured
+Dijon-Prenois	Dijon-Prenois	47.36250	4.89917	yes	road		Circuit Dijon-Prenois	https://en.wikipedia.org/wiki/Dijon-Prenois	Layout lengths not captured
+Walt Disney World Speedway	Walt Disney World Speedway	28.39667	-81.57767	no	oval_paved			https://en.wikipedia.org/wiki/Walt_Disney_World_Speedway	One-mile oval (length not captured here); closed 2015, demolished
+Gateway International Raceway	Gateway Motorsports Park	38.65080	-90.13537		oval_paved		Gateway Motorsports Park	https://en.wikipedia.org/wiki/Gateway_Motorsports_Park	Madison IL; Gateway International Raceway renamed; 1.25 mi oval length not captured
+Twin Ring Motegi	Motegi Circuit	36.53333	140.22833	yes	mixed		Twin Ring Motegi	https://en.wikipedia.org/wiki/Motegi_Circuit	Oval and road course; lengths not captured
+Alastaro	Alastaro Circuit	60.97424	22.65558	yes	road	1997-1999:Medium circuit:2.721	Alastaro	https://en.wikipedia.org/wiki/Alastaro_Circuit	Full circuit 4.317 km only since 2023
+Houston street circuit									not found/not looked up (obscure; not fetched)
+Crown Point									not found/not looked up (obscure; not fetched)
+Savannah road course									not found/not looked up (obscure; not fetched)
+Columbus									not found/not looked up (obscure; not fetched)
+Sioux City									not found/not looked up (obscure; not fetched)
+Kalamazoo									not found/not looked up (obscure; not fetched)
+Galesburg									not found/not looked up (obscure; not fetched)
+St. Paul									not found/not looked up (obscure; not fetched)
+Providence									not found/not looked up (obscure; not fetched)
+San Carlos Speedway									not found/not looked up (obscure; not fetched)
+Baltimore-Washington Speedway									not found/not looked up (obscure; not fetched)
+Roosevelt Raceway	Roosevelt Raceway	40.73972	-73.59711	no	road			https://en.wikipedia.org/wiki/Roosevelt_Raceway	Vanderbilt Cup road course 1936-37; length not captured
+Hamburg Speedway	Erie County Fairgrounds (Hamburg Speedway)	42.73660	-78.82030	yes	oval_dirt			https://en.wikipedia.org/wiki/Erie_County_Fairgrounds	Hamburg NY fairgrounds dirt track
+Wisconsin State Fair Park Speedway									not found/not looked up (obscure; not fetched)
+Vernon Fairgrounds									not found/not looked up (obscure; not fetched)
+Bay Meadows Race Track	Bay Meadows Racetrack	37.54340	-122.29770	no	oval_dirt			https://en.wikipedia.org/wiki/Bay_Meadows_Racetrack	Horse racetrack, closed/demolished 2008
+New Mobile Speedway									not found/not looked up (obscure; not fetched)
+Grand River Speedrome									not found/not looked up (obscure; not fetched)
+Altamont-Schenectady Fairgrounds									not found/not looked up (obscure; not fetched)
+Michigan State Fairgrounds									not found/not looked up (obscure; not fetched)
+Fort Miami Speedway									not found/not looked up (obscure; not fetched)
+San José									not found/not looked up (obscure; not fetched)
+Richmond Fairgrounds									not found/not looked up (obscure; not fetched)
+Tri-City Speedway									not found/not looked up (obscure; not fetched)
+Oglethorpe Speedway									not found/not looked up (obscure; not fetched)
+Forsyth County Fairgrounds									not found/not looked up (obscure; not fetched)
+Willow Springs Speedway	Willow Springs International Motorsports Park	34.87500	-118.26444	yes	road		Willow Springs International Raceway	https://en.wikipedia.org/wiki/Willow_Springs_International_Motorsports_Park	Layout length not captured
+Eureka Speedway									not found/not looked up (obscure; not fetched)
+Norfolk Speedway									not found/not looked up (obscure; not fetched)
+Coastal Speedway									not found/not looked up (obscure; not fetched)
+Newport Speedway									not found/not looked up (obscure; not fetched)
+Lancaster Speedway									not found/not looked up (obscure; not fetched)
+Jacksonville Speedway									not found/not looked up (obscure; not fetched)
+Reading Fairgrounds									not found/not looked up (obscure; not fetched)
+Boyds Speedway									not found/not looked up (obscure; not fetched)
+West Virginia International Speedway									not found/not looked up (obscure; not fetched)
+Harris Speedway									not found/not looked up (obscure; not fetched)
+Green Valley Raceway									not found/not looked up (obscure; not fetched)
+Continental Divide Raceway	Continental Divide Raceways	39.33333	-104.88472		road			https://en.wikipedia.org/wiki/Continental_Divide_Raceways	Castle Rock CO; length not captured
+Pacific Raceways	Pacific Raceways	47.32006	-122.14517	yes	road	1967-1968:Original Circuit:3.621	Pacific Raceways	https://en.wikipedia.org/wiki/Pacific_Raceways	Formerly Seattle International Raceway, Kent WA; original circuit 1960-2001
+Jefco Speedway	Gresham Motorsports Park (Jefco Speedway)	34.16667	-83.55250	yes	oval_paved			https://en.wikipedia.org/wiki/Gresham_Motorsports_Park	Jefferson GA; per Wikipedia redirect
+Albany-Saratoga Speedway	Albany-Saratoga Speedway	42.98850	-73.78210	yes	oval_paved			https://en.wikipedia.org/wiki/Albany-Saratoga_Speedway	Malta NY
+International Raceway Park	Ona Speedway (International Raceway Park)	38.43927	-82.20099		oval_paved			https://en.wikipedia.org/wiki/Ona_Speedway	Ona WV
+Rafaela									not found/not looked up (obscure; not fetched)
+Daytona International Raceway	Daytona International Speedway	29.18556	-81.06944	yes	mixed		Daytona International Speedway	https://en.wikipedia.org/wiki/Daytona_International_Speedway	IMSA used road course; length not captured
+Pocono	Pocono Raceway	41.06110	-75.50840	yes	mixed		Pocono Raceway	https://en.wikipedia.org/wiki/Pocono_Raceway	Road course layout length not captured
+Nelson Ledges									not found/not looked up (obscure; not fetched)
+Пирита-Козе-Клоостриметса (Таллин)	Pirita-Kose-Kloostrimetsa circuit (Tallinn)				road		Pirita-Kose-Kloostrimetsa ringrada		Estonia; en Wikipedia page missing
+Charlotte									not found/not looked up (obscure; not fetched)
+Autódromo Hermanos Rodríguez	Autodromo Hermanos Rodriguez	19.40611	-99.09250	yes	road		Autodromo Hermanos Rodriguez	https://en.wikipedia.org/wiki/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez	Layout lengths not captured
+Caesars Palace	Caesars Palace Grand Prix			no	street			https://en.wikipedia.org/wiki/Caesars_Palace_Grand_Prix	Temporary car-park circuit Las Vegas; no coordinates in Wikipedia
+Nishinippon									not found/not looked up (obscure; not fetched)
+Tampa Street Circuit									not found/not looked up (obscure; not fetched)
+Long Beach Street Circuit									not found/not looked up (obscure; not fetched)
+AVUS	AVUS	52.48056	13.25139	partly	road		AVUS	https://en.wikipedia.org/wiki/AVUS	DTM-era layout lengths not captured
+Wunstorf	Wunstorf Air Base	52.45472	9.42889	yes	street			https://en.wikipedia.org/wiki/Wunstorf_Air_Base	Airfield temporary circuit
+Norisring	Norisring	49.43139	11.12500	yes	street	1990-1993:Norisring:2.300	Norisring	https://en.wikipedia.org/wiki/Norisring	Length fixed at 2.300 km since 1972
+Diepholz									not found/not looked up (obscure; not fetched)
+Circuit Trois-Rivières	Circuit Trois-Rivieres	46.34750	-72.55861	yes	street	1990-1999:Grand Prix circuit:2.448		https://en.wikipedia.org/wiki/Circuit_Trois-Rivi%C3%A8res	Quebec, Canada (not US); length is current figure
+Autopolis	Autopolis	33.03694	130.97303	yes	road		Autopolis	https://en.wikipedia.org/wiki/Autopolis	Oita, Japan; length not captured
+New Orleans street course									not found/not looked up (obscure; not fetched)
+Snetterton	Snetterton Circuit	52.46639	0.94833	yes	road		Snetterton	https://en.wikipedia.org/wiki/Snetterton_Circuit	Layout lengths 1993-95 not captured
+Oulton Park	Oulton Park	53.17750	-2.61444	yes	road		Oulton Park	https://en.wikipedia.org/wiki/Oulton_Park	Layout lengths not captured
+Toronto									not found/not looked up (obscure; not fetched)
+Knockhill	Knockhill	56.12886	-3.50352	yes	road	1993-1995:International:2.092	Knockhill Racing Circuit	https://en.wikipedia.org/wiki/Knockhill	
+Thruxton	Thruxton Circuit	51.21028	-1.60056	yes	road	1993-1995:Main Circuit:3.793	Thruxton Circuit	https://en.wikipedia.org/wiki/Thruxton_Circuit	
+Donington Park (Grand Prix)	Donington Park	52.82917	-1.37500	yes	road		Donington Park	https://en.wikipedia.org/wiki/Donington_Park	Grand Prix layout lengths (1993 F1 Europe-era, 1995) not captured
+Dover International Speedway	Dover Motor Speedway	39.19000	-75.53000	yes	oval_paved		Dover Motor Speedway	https://en.wikipedia.org/wiki/Dover_Motor_Speedway	Formerly Dover International Speedway; mile concrete oval (length not captured)
+LA to Phoenix									not found/not looked up (obscure; not fetched)
+Jacksonville									not found/not looked up (obscure; not fetched)
+Bakersfield									not found/not looked up (obscure; not fetched)
+Brighton Beach									not found/not looked up (obscure; not fetched)
