@@ -56,7 +56,8 @@ RUN.forEach(key=>{const rc=RACES.find(r=>r.key===key);if(!rc){console.log('не�
   ok(st.shotsMax<=12,key+': разовых звуков не больше 12 сразу');
   // 0.36: море — запись прибоя слышна (у пляжа — стоя и на ходу), днём над берегом — чайки
   if(E.sea.length){const sea=st.mx[E.seaRec]||0;ok(sea>(E.beach?0.15:0.03),key+': прибой («'+E.seaRec+'») слышен — до '+sea.toFixed(2)+(E.beach?', чайки до '+(st.mx.gulls||0).toFixed(2)+', одна рядом — '+cnt('gull2')+' раз':''));}
-  ok(ANNS.every(a=>a.d<520),key+': диктора слышно только у трибун и старта (до 500 м, стоя)');
+  {const lim=rc.y>=1922?750:520;/* 81.Т23: громкоговорители с 1922 года (AMB_L.paLoud, на 6 дБ громче рупора) у тихой машины слышно и в 600–700 м — найдено, когда в Ле-Мане 1925 года машина плелась к боксам после поломки */
+  ok(ANNS.every(a=>a.d<lim),key+': диктора слышно только у трибун и старта (до '+(lim-20)+' м, стоя)');}
   ambStop();R=null;closeSheet();closePaper();G.pending=[];});
 console.log(fails?'ОШИБОК: '+fails:'всё в порядке');
 `);

@@ -80,15 +80,17 @@ function roadY0(i,off){const T=R3.T,W=T.W,p=T.pts[i];const o=clamp(off,-W/2,W/2)
 function roadY(i,off){const T=R3.T;return roadY0(i,off)+(T.rg?roughGeoY(T,i,i*T.step,clamp(off,-T.W/2,T.W/2)):0);}
 // Обочина: a — метры за краем дороги; в городе — тротуар с бордюром
 function shoulderY(i,sd,a,x,z){const T=R3.T,e=roadY(i,sd*T.W/2);
-  if(T.pitX&&T.pitX[i]&&sd===T.pit.sd){const px=T.pitX[i];if(a<=px)return e;a-=px;}   // 0.80: полоса пит-лейна — ровная, на уровне края дороги; обочина начинается за ней
+  if(T.pit&&sd===T.pit.sd){const px=Math.max(T.pitX?T.pitX[i]:0,T.pitFlat?T.pitFlat[i]:0);if(px){if(a<=px)return e;a-=px;}}   // 0.80: полоса пит-лейна — ровная, на уровне края дороги; обочина начинается за ней (81.Т23: и весь пит-лейн за стенкой — pitFlat)
   if(R3.town[i]){if(a<0.1)return e+a*1.4;if(a<=3)return e+0.15;return e+0.15+(fH(x,z)-e-0.15)*sstep(3,11,a);}
   if(a<=1.5)return e-0.1*a/1.5;return e-0.1+(fH(x,z)-0.02-(e-0.1))*sstep(1.5,9,a);}
 // Земля под предметом у дороги
 function groundAt(i,off){const T=R3.T,W=T.W,p=T.pts[i],nn=T.N[i],x=p[0]+nn[0]*off,z=p[2]+nn[1]*off,a=Math.abs(off)-W/2;
-  if(a<=0)return roadY(i,off);if(a<12)return shoulderY(i,Math.sign(off),a,x,z);return fH(x,z);}
+  if(a<=0)return roadY(i,off);if(a<12||a<r3dFlat81(T,i,off))return shoulderY(i,Math.sign(off),a,x,z);return fH(x,z);}
+// 81.Т23: до какого расстояния от края дороги земля у пит-лейна ровная (сторона боксов)
+function r3dFlat81(T,i,off){return T.pitFlat&&T.pit&&Math.sign(off)===T.pit.sd?T.pitFlat[i]:0;}
 // Высота машины: плавно между точками трассы
 function surfAt(c){const T=R3.T,n=T.n,i=c.idx,j=T.closed?(i+(c.segT>=0?1:n-1))%n:clamp(i+(c.segT>=0?1:-1),0,n-1),t=Math.abs(c.segT||0);
-  const y=o=>{const a=Math.abs(o)-T.W/2;const f=k=>a<=0?roadY0(k,o):a<12?shoulderY(k,Math.sign(o),a,T.pts[k][0]+T.N[k][0]*o,T.pts[k][2]+T.N[k][1]*o):fH(T.pts[k][0]+T.N[k][0]*o,T.pts[k][2]+T.N[k][1]*o);return f(i)*(1-t)+f(j)*t;};
+  const y=o=>{const a=Math.abs(o)-T.W/2;const f=k=>a<=0?roadY0(k,o):(a<12||a<r3dFlat81(T,k,o))?shoulderY(k,Math.sign(o),a,T.pts[k][0]+T.N[k][0]*o,T.pts[k][2]+T.N[k][1]*o):fH(T.pts[k][0]+T.N[k][0]*o,T.pts[k][2]+T.N[k][1]*o);return f(i)*(1-t)+f(j)*t;};
   return y;}
 // Радиус тени-подушки по типу предмета
 const R3SIZE={plane:4.5,oak:4.5,elm:4,poplar:1.6,cypress:1.2,olive:2.8,pine:3.2,fir:2.2,birch:2,palm:2,house_fr:6,farm_fr:6,house_it:6,fachwerk:6,cottage:5,pub:5,farm_us:6.5,barn:7,izba:5,villa:7,cafe:6,church:8,stand:8,pits:7,
@@ -341,7 +343,7 @@ function r3dVeg(i0,i1){const T=R3.T,cfg=T.cfg,A=R3.veg,n=T.n,W=T.W;if(!A||cfg.te
   for(let ii=i0;ii<i1;ii++){const i=ii%n;if(R3.town[i]||tunNear(T,i,3))continue;const r=mulberry32(i*7919+13),p=T.pts[i],nn=T.N[i],t=T.T[i];
     for(const sd of [1,-1]){if(cfg.terr==='beach'&&sd>0)continue;
       const lim=typeof branchLims==='function'?branchLims(T)[i*2+(sd>0?0:1)]:14;/* 0.51: трава не растёт на соседней ветке дороги */
-      for(let k=0;k<per;k++){const a=0.9+Math.pow(r(),1.8)*13,off=sd*(W/2+a),al=r()*T.step,x=p[0]+nn[0]*off+t[0]*al,z=p[2]+nn[1]*off+t[1]*al;if(a>lim||(T.pitX&&sd===T.pit.sd&&a<Math.max(T.pitX[i],T.pitX[(i+1)%n])+1)){r();r();r();r();continue;}/* 0.80: на полосе пит-лейна трава не растёт */if(typeof nearTrack==='function'&&T.cgrid&&nearTrack(T,x,z,W/2+1,i)){r();r();r();r();continue;}/* 0.80 (8.12): не ближе метра к любой ветке дороги — во внутренней стороне шпильки пучок падал на полотно */const y=groundAt(i,off)-0.04;
+      for(let k=0;k<per;k++){const a=0.9+Math.pow(r(),1.8)*13,off=sd*(W/2+a),al=r()*T.step,x=p[0]+nn[0]*off+t[0]*al,z=p[2]+nn[1]*off+t[1]*al;if(a>lim||(T.pitX&&sd===T.pit.sd&&a<Math.max(T.pitX[i],T.pitX[(i+1)%n])+1)||(T.pitFlat&&sd===T.pit.sd&&a<Math.max(T.pitFlat[i],T.pitFlat[(i+1)%n])+3)){r();r();r();r();continue;}/* 0.80: на полосе пит-лейна трава не растёт */if(typeof nearTrack==='function'&&T.cgrid&&nearTrack(T,x,z,W/2+1,i)){r();r();r();r();continue;}/* 0.80 (8.12): не ближе метра к любой ветке дороги — во внутренней стороне шпильки пучок падал на полотно */const y=groundAt(i,off)-0.04;
         const q=r(),L2=dryland?(q<0.6?dry:q<0.9?gr:fl):mnt?(q<0.35?dry:q<0.85?gr:fe):(q<0.1?fl:q<0.2?dry:q<0.27&&a>4?fe:gr),sp=L2[Math.floor(r()*L2.length)],k2=(0.75+r()*0.6)*(a<3?0.9:1.1);
         out.push(x,y,z,sp.w*k2,sp.h*k2,sp.u,sp.v,sp.du,sp.dv,0,0.78+r()*0.3,sp.sway);}}}
   return out.length?new Float32Array(out):null;}

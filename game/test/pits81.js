@@ -14,7 +14,7 @@ function start(rc){const md=G.models[0];{const a=aiCarMd(rc.y);['e','g','c','k',
 {let n=0,bad=[];const seen=new Set();
   for(const rc of RACES){let id;try{id=realIdOf(rc);}catch(_){continue;}const L=id&&PITLOC81[id];if(!L||seen.has(id))continue;let T;try{T=buildTrack(rc,40);}catch(_){continue;}
     if(!T.pit||realIdOf(rc)!==id)continue;seen.add(id);n++;
-    const sdOk=T.pit.sd===L.sd,posOk=L.s0===undefined||(PITL.sA===L.s0&&PITL.sOut1===L.s1)||L.s0<-T.len/2+20||L.s1>T.len/2-20;
+    const sdOk=T.pit.sd===L.sd,posOk=L.s0===undefined||(PITL.sA===L.s0&&PITL.sOut1===L.s1)||(T.pl&&T.pl.src==="OpenStreetMap")/* 81.Т23: по профилю пит-лейна OSM (pitlane81.js) */||L.s0<-T.len/2+20||L.s1>T.len/2-20;
     const pb=T.spr.some(a=>a&&a.some(it=>it.t==='pits'&&Math.sign(it.off)===L.sd));
     if(!sdOk||!posOk||!pb)bad.push(id+(sdOk?'':' сторона')+(posOk?'':' место')+(pb?'':' здание'));}
   ok(n>=12&&!bad.length,'боксы в настоящем месте у '+n+' карт (сторона, начало и конец пит-лейна, здание с той же стороны)'+(bad.length?': '+bad.join('; '):''));}
