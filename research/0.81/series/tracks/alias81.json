@@ -1,0 +1,128 @@
+{
+"鈴鹿サーキット (Suzuka)": [
+[
+5760,
+"m81s_suzuka"
+],
+[
+3448,
+"m81s_suzuka_east_circuit_3470"
+]
+],
+"鈴鹿 (Suzuka)": [
+[
+5760,
+"m81s_suzuka"
+]
+],
+"鈴鹿サーキット": [
+[
+5760,
+"m81s_suzuka"
+],
+[
+3448,
+"m81s_suzuka_east_circuit_3470"
+]
+],
+"鈴鹿サーキット (東コース)": [
+[
+2216,
+"m81s_suzuka_east_circuit"
+]
+],
+"富士スピードウェイ": [
+[
+4488,
+"m81c_fuji"
+]
+],
+"西日本サーキット (Nishinihon/Mine)": [
+[
+3288,
+"m81s_mine"
+]
+],
+"西日本サーキット": [
+[
+3288,
+"m81s_mine"
+]
+],
+"Nishinihon (Mine)": [
+[
+3288,
+"m81s_mine"
+]
+],
+"西日本 (Nishinihon/Mine)": [
+[
+3288,
+"m81s_mine"
+]
+],
+"Bristol International Speedway": [
+[
+832,
+"m81s_bristol_international_raceway"
+]
+],
+"Sandown Park": [
+[
+3104,
+"m81s_sandown"
+]
+],
+"Homestead": [
+[
+2400,
+"m81s_homestead_miami_speedway"
+]
+],
+"十勝インターナショナルスピードウェイ": [
+[
+1672,
+"m81s_tokachi"
+],
+[
+3376,
+"m81s_tokachi_3410"
+],
+[
+5056,
+"m81s_tokachi_international_speedway"
+]
+],
+"スポーツランドSUGO": [
+[
+3584,
+"m81s_sportsland_sugo"
+]
+],
+"オートポリス": [
+[
+4584,
+"m81s_autopolis"
+]
+],
+"Silver Jubilee Trophy Adelaide International Raceway": [
+[
+2432,
+"m81s_adelaide_international_raceway"
+],
+[
+1800,
+"m81s_rothmans_250_adelaide_international_race"
+]
+],
+"Mazda Dealers of South AUS Race Adelaide International Raceway": [
+[
+2432,
+"m81s_adelaide_international_raceway"
+],
+[
+1800,
+"m81s_rothmans_250_adelaide_international_race"
+]
+]
+}

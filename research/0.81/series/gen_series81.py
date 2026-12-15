@@ -179,6 +179,8 @@ R.sort(key=lambda r: (r[1], r[2], r[3], r[0]))
 # 81.Т21: карта этапа — настоящий круг трассы (tracks/trackmap81.json: имя трассы → [длина круга, м; id карты]); из вариантов — ближайший
 # по длине круга этапа; дальше 8 % — «карта другого года». Только карты, что уже лежат в docs/terrain.
 TM = json.load(open(os.path.join(D, 'tracks/trackmap81.json'), encoding='utf-8')) if os.path.exists(os.path.join(D, 'tracks/trackmap81.json')) else {}
+# имена трасс в календарях, у которых уже есть карта под другим именем (японские названия, Бристоль и др.)
+if os.path.exists(os.path.join(D, 'tracks/alias81.json')): TM.update(json.load(open(os.path.join(D, 'tracks/alias81.json'), encoding='utf-8')))
 TERR = os.path.join(D, '../../../docs/terrain')
 import unicodedata
 def slug81(s):

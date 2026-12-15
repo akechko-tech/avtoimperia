@@ -75,6 +75,23 @@ def loops(J, target):
             if G.has_edge(ka, kb): continue
             G.add_edge(ka, kb, w=d, way=wi)
     if not G.number_of_edges(): return []
+    # разрывы в разметке OSM: тупик гоночной дороги в пределах 30 м от другой — соединить (общая правка, третий проход)
+    import itertools
+    deg1 = [n for n in G if G.degree(n) == 1]
+    for a in deg1:
+        wa = next(iter(G[a].values()))['way']
+        best = None
+        for b in G:
+            if b == a or any(G[b][x]['way'] == wa for x in G[b]): continue
+            d = math.dist(P[a], P[b])
+            if d <= 30 and (best is None or d < best[0]): best = (d, b)
+        if best and not G.has_edge(a, best[1]): G.add_edge(a, best[1], w=best[0], way=-1)
+    CL = []   # замкнутые гоночные линии целиком — сами по себе кандидаты круга
+    for w in ws:
+        xs = w['xz']
+        if len(xs) > 3 and key(xs[0]) == key(xs[-1]):
+            L = sum(math.dist(a, b) for a, b in zip(xs, xs[1:]))
+            if L > 300: CL.append((L, [key(p) for p in xs]))
     # сжать вершины степени 2 — короче перебор кругов
     H = nx.Graph()
     for comp in nx.connected_components(G):
@@ -117,6 +134,7 @@ def loops(J, target):
             if L > 600: C.append((L, pts + pts[:1]))
     except Exception as e:
         print('cycles fail', J['id'], e, file=sys.stderr)
+    C += CL
     if not C: return []
     def sharp(pts):
         '''резкие изломы (больше 100°) — признак круга через подъезды и служебные дорожки'''
