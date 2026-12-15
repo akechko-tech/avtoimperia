@@ -869,6 +869,12 @@ def run(log=print):
     if os.path.exists(fs_):
         ids = [l.strip() for l in open(fs_, encoding='utf-8') if l.strip() and not l.startswith('#')]
         if ids: return sf81(ids, log)
+    # 0.81 · трассы, 81.Т21 (слово автора 15.12 «я просил реальные трассы»): «terrain_find81.json» — поиск трассы в OSM по названию
+    # и выгрузка гоночных дорог и треков вокруг (рельеф не строится); круг года собирается по выгрузке вне CI
+    ff = os.path.join(TOOLS, 'terrain_find81.json')
+    if os.path.exists(ff):
+        L = json.load(open(ff, encoding='utf-8'))
+        if L: return find81(L, log)
     cfg = json.load(open(os.path.join(TOOLS, 'terrain_races.json'), encoding='utf-8'))
     out_dir = os.environ.get('TERRAIN_OUT') or os.path.join(MEDIA, 'terrain'); only = os.environ.get('TERRAIN_ONLY', '')
     fo = os.path.join(TOOLS, 'terrain_only.txt')
@@ -954,6 +960,56 @@ def sf81(ids, log):
             log('sf81', rid, len(W), 'els')
         except Exception as e:
             import traceback; log('sf81 fail', rid, repr(e)); log(traceback.format_exc()[-800:])
+        time.sleep(2)
+
+def find81(L, log):
+    """Трасса по названию: точка — из справочника (ll) или Nominatim (q — варианты имени), вокруг — все highway=raceway,
+    leisure=track, leisure=stadium/sports_centre со sport=motor… Пишет <id>.find81.json: точку, кандидатов геокодера и линии
+    в широте/долготе и в метрах от точки (x — восток, z — север)."""
+    out_dir = os.environ.get('TERRAIN_OUT') or os.path.join(MEDIA, 'terrain')
+    os.makedirs(out_dir, exist_ok=True)
+    shard = os.environ.get('TERRAIN_SHARD', ''); k_, n_ = (int(shard.split('/')[0]), int(shard.split('/')[1])) if shard else (0, 1)
+    for idx, T in enumerate(sorted(L, key=lambda t: t['id'])):
+        if idx % n_ != k_: continue
+        rid = T['id']
+        try:
+            cand = []
+            ll = T.get('ll')
+            if not ll:
+                for q in T.get('q') or []:
+                    try:
+                        u = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode({'q': q, 'format': 'json', 'limit': 5, **({'countrycodes': T['cc']} if T.get('cc') else {})})
+                        r = json.loads(http(u, timeout=60)); time.sleep(1.2)
+                    except Exception as e:
+                        log('find81 geocode fail', q, repr(e)); r = []
+                    for c in r: cand.append({'q': q, 'll': [float(c['lat']), float(c['lon'])], 'cls': c.get('class'), 'type': c.get('type'), 'name': c.get('display_name', '')[:120]})
+                    good = [c for c in cand if c['cls'] in ('highway', 'leisure', 'landuse', 'sport') or c['type'] in ('raceway', 'track', 'stadium', 'sports_centre')]
+                    if good: ll = good[0]['ll']; break
+                if not ll and cand: ll = cand[0]['ll']
+            if not ll:
+                json.dump({'id': rid, 'q': T.get('q'), 'll': None, 'cand': cand, 'n': 0, 'ways': []}, open(os.path.join(out_dir, rid + '.find81.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+                log('find81', rid, 'нет точки'); continue
+            lat0, lon0 = ll; pr = Proj(lat0, lon0); R_ = int(T.get('r') or 3000)
+            a = '(around:%d,%.6f,%.6f)' % (R_, lat0, lon0)
+            q = ('[out:json][timeout:180];(way["highway"="raceway"]%s;way["leisure"="track"]%s;way["leisure"="stadium"]["sport"]%s;'
+                 'way["sport"~"motor|racing|karting|motocross"]%s;relation["highway"="raceway"]%s;relation["leisure"="track"]%s;'
+                 'way["leisure"="sports_centre"]["sport"~"motor"]%s;);out geom tags;') % (a, a, a, a, a, a, a)
+            J = overpass(q); W = []
+            for e in J.get('elements', []):
+                t = e.get('tags') or {}
+                gs = []
+                if e['type'] == 'way' and e.get('geometry'): gs = [e['geometry']]
+                elif e['type'] == 'relation':
+                    gs = [m['geometry'] for m in e.get('members', []) if m.get('geometry')]
+                for g in gs:
+                    W.append({'id': e.get('id'), 'rel': e['type'] == 'relation', 'tags': {k: v for k, v in t.items() if k in ('name', 'highway', 'leisure', 'sport', 'surface', 'area', 'oneway', 'raceway', 'description', 'length', 'lanes', 'service', 'note', 'start_date', 'end_date', 'disused')},
+                              'll': [[round(p['lat'], 6), round(p['lon'], 6)] for p in g],
+                              'xz': [[round(v, 1) for v in pr.xy(p['lat'], p['lon'])] for p in g]})
+            json.dump({'id': rid, 'q': T.get('q'), 'll': ll, 'cand': cand, 'r': R_, 'n': len(W), 'ways': W, 'src': '© OpenStreetMap contributors (ODbL), Overpass API, Nominatim', 'at': time.strftime('%Y-%m-%d')},
+                      open(os.path.join(out_dir, rid + '.find81.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            log('find81', rid, len(W), 'ways')
+        except Exception as e:
+            import traceback; log('find81 fail', rid, repr(e)); log(traceback.format_exc()[-800:])
         time.sleep(2)
 
 if __name__ == '__main__':

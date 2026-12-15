@@ -1,0 +1,6765 @@
+[
+{
+"id": "m81s_daytona_international_speedway",
+"q": [
+"Daytona International Speedway",
+"Daytona International Speedway",
+"Daytona International Speedway, Daytona"
+],
+"cc": "us",
+"ll": [
+29.18556,
+-81.06944
+],
+"r": 3000
+},
+{
+"id": "m81s_michigan_international_speedway",
+"q": [
+"Michigan International Speedway",
+"Michigan International Speedway",
+"Michigan International Speedway, Brooklyn"
+],
+"cc": "us",
+"ll": [
+42.06639,
+-84.24139
+],
+"r": 3000
+},
+{
+"id": "m81s_martinsville_speedway",
+"q": [
+"Martinsville Speedway",
+"Martinsville Speedway, Martinsville"
+],
+"cc": "us",
+"ll": [
+36.63389,
+-79.85111
+],
+"r": 3000
+},
+{
+"id": "m81s_darlington_raceway",
+"q": [
+"Darlington Raceway",
+"Darlington Raceway, Darlington"
+],
+"cc": "us",
+"ll": [
+34.29562,
+-79.90596
+],
+"r": 3000
+},
+{
+"id": "m81s_wisconsin_state_fair_park_speedway",
+"q": [
+"Milwaukee Mile",
+"Milwaukee Mile",
+"Wisconsin State Fair Park Speedway (Milwaukee Mile)",
+"Wisconsin State Fair Park Speedway"
+],
+"cc": "us",
+"ll": [
+43.02,
+-88.01
+],
+"r": 3000
+},
+{
+"id": "m81s_north_wilkesboro_speedway",
+"q": [
+"North Wilkesboro Speedway",
+"North Wilkesboro Speedway, North Wilkesboro"
+],
+"cc": "us",
+"ll": [
+36.14222,
+-81.0725
+],
+"r": 3000
+},
+{
+"id": "m81s_charlotte_motor_speedway",
+"q": [
+"Charlotte Motor Speedway",
+"Charlotte Motor Speedway, Charlotte"
+],
+"cc": "us",
+"ll": [
+35.3525,
+-80.6825
+],
+"r": 3000
+},
+{
+"id": "m81s_riverside_international_raceway",
+"q": [
+"Riverside International Raceway",
+"Riverside International Raceway, Riverside"
+],
+"cc": "us",
+"ll": [
+33.93339,
+-117.27228
+],
+"r": 3000
+},
+{
+"id": "m81s_atlanta_international_raceway",
+"q": [
+"Atlanta Motor Speedway",
+"Atlanta International Raceway",
+"Atlanta International Raceway, Atlanta"
+],
+"cc": "us",
+"ll": [
+33.38349,
+-84.31786
+],
+"r": 3000
+},
+{
+"id": "m81s_road_america",
+"q": [
+"Road America",
+"Road America, Elkhart Lake"
+],
+"cc": "us",
+"ll": [
+43.7975,
+-87.99389
+],
+"r": 3000
+},
+{
+"id": "m81s_bristol_international_speedway",
+"q": [
+"Bristol Motor Speedway",
+"Bristol International Speedway",
+"Bristol International Speedway, Bristol"
+],
+"cc": "us",
+"ll": [
+36.5156,
+-82.2569
+],
+"r": 3000
+},
+{
+"id": "m81s_north_carolina_motor_speedway",
+"q": [
+"North Carolina Motor Speedway",
+"Rockingham Speedway",
+"North Carolina Motor Speedway",
+"North Carolina Motor Speedway, Rockingham"
+],
+"cc": "us",
+"ll": [
+34.97418,
+-79.61042
+],
+"r": 3000
+},
+{
+"id": "m81s_dover_downs_international_speedway",
+"q": [
+"Dover International Speedway",
+"Dover Motor Speedway",
+"Dover Downs International Speedway",
+"Dover Downs International Speedway, Dover"
+],
+"cc": "us",
+"ll": [
+39.19,
+-75.53
+],
+"r": 3000
+},
+{
+"id": "m81s_phoenix_international_raceway",
+"q": [
+"Phoenix International Raceway",
+"Phoenix Raceway",
+"Phoenix International Raceway",
+"Phoenix International Raceway, Avondale"
+],
+"cc": "us",
+"ll": [
+33.37475,
+-112.31115
+],
+"r": 3000
+},
+{
+"id": "m81s_mid_ohio_sports_car_course",
+"q": [
+"Mid-Ohio Sports Car Course",
+"Mid-Ohio Sports Car Course",
+"Mid-Ohio Sports Car Course, Lexington"
+],
+"cc": "us",
+"ll": [
+40.69,
+-82.636
+],
+"r": 3000
+},
+{
+"id": "m81s_pocono_international_raceway",
+"q": [
+"Pocono Raceway",
+"Pocono International Raceway",
+"Pocono International Raceway, Long Pond"
+],
+"cc": "us",
+"ll": [
+41.0611,
+-75.5084
+],
+"r": 3000
+},
+{
+"id": "m81s_watkins_glen_international",
+"q": [
+"Watkins Glen International",
+"Watkins Glen International, Watkins Glen"
+],
+"cc": "us",
+"ll": [
+42.337,
+-76.927
+],
+"r": 3000
+},
+{
+"id": "m81s_road_atlanta",
+"q": [
+"Road Atlanta",
+"Road Atlanta, Braselton"
+],
+"cc": "us",
+"ll": [
+34.14667,
+-83.81778
+],
+"r": 3000
+},
+{
+"id": "m81s_trenton_international_speedway",
+"q": [
+"Trenton International Speedway",
+"Trenton Speedway",
+"Trenton International Speedway",
+"Trenton International Speedway, Trenton"
+],
+"cc": "us",
+"ll": [
+40.23903,
+-74.71708
+],
+"r": 3000
+},
+{
+"id": "m81s_laguna_seca_raceway",
+"q": [
+"WeatherTech Raceway Laguna Seca",
+"Laguna Seca",
+"Laguna Seca Raceway",
+"Laguna Seca Raceway, Monterey"
+],
+"cc": "us",
+"ll": [
+36.58417,
+-121.75361
+],
+"r": 3000
+},
+{
+"id": "m81s_langhorne_speedway",
+"q": [
+"Langhorne Speedway",
+"Langhorne Speedway, Langhorne"
+],
+"cc": "us",
+"ll": [
+40.17822,
+-74.8846
+],
+"r": 3000
+},
+{
+"id": "m81s_lime_rock_park",
+"q": [
+"Lime Rock Park",
+"Lime Rock Park, Lakeville"
+],
+"cc": "us",
+"ll": [
+41.92769,
+-73.3836
+],
+"r": 3000
+},
+{
+"id": "m81s_columbia_speedway",
+"q": [
+"Columbia Speedway",
+"Columbia Speedway, Columbia"
+],
+"cc": "us",
+"ll": [
+33.95833,
+-81.07778
+],
+"r": 3000
+},
+{
+"id": "m81s_nashville_speedway",
+"q": [
+"Fairgrounds Speedway",
+"Nashville Fairgrounds Speedway",
+"Nashville Speedway",
+"Nashville Speedway, Nashville"
+],
+"cc": "us",
+"ll": [
+36.13056,
+-86.76222
+],
+"r": 3000
+},
+{
+"id": "m81s_richmond_fairgrounds_raceway",
+"q": [
+"Richmond International Raceway",
+"Richmond Raceway",
+"Richmond Fairgrounds Raceway",
+"Richmond Fairgrounds Raceway, Richmond"
+],
+"cc": "us",
+"ll": [
+37.59169,
+-77.42091
+],
+"r": 3000
+},
+{
+"id": "m81s_alabama_international_motor_speedway",
+"q": [
+"Alabama International Motor Speedway",
+"Talladega Superspeedway",
+"Alabama International Motor Speedway",
+"Alabama International Motor Speedway, Talladega"
+],
+"cc": "us",
+"ll": [
+33.56611,
+-86.07
+],
+"r": 3000
+},
+{
+"id": "m81s_portland_international_raceway",
+"q": [
+"Portland International Raceway",
+"Portland International Raceway, Portland"
+],
+"cc": "us",
+"ll": [
+45.59694,
+-122.69583
+],
+"r": 3000
+},
+{
+"id": "m81s_hickory_speedway",
+"q": [
+"Hickory Motor Speedway",
+"Hickory Speedway",
+"Hickory Speedway, Hickory"
+],
+"cc": "us",
+"ll": [
+35.69583,
+-81.26944
+],
+"r": 3000
+},
+{
+"id": "m81s_asheville_weaverville_speedway",
+"q": [
+"Asheville-Weaverville Speedway",
+"Asheville-Weaverville Speedway, Weaverville"
+],
+"cc": "us",
+"ll": [
+35.74038,
+-82.55779
+],
+"r": 3000
+},
+{
+"id": "m81s_illinois_state_fairgrounds",
+"q": [
+"Illinois State Fairgrounds",
+"Illinois State Fairgrounds, Springfield"
+],
+"cc": "us",
+"ll": [
+39.836,
+-89.642
+],
+"r": 3000
+},
+{
+"id": "m81s_sebring_international_raceway",
+"q": [
+"Sebring International Raceway",
+"Sebring International Raceway, Sebring"
+],
+"cc": "us",
+"ll": [
+27.455,
+-81.35
+],
+"r": 3000
+},
+{
+"id": "m81s_ontario_motor_speedway",
+"q": [
+"Ontario Motor Speedway",
+"Ontario Motor Speedway, Ontario"
+],
+"cc": "us",
+"ll": [
+34.07222,
+-117.56722
+],
+"r": 3000
+},
+{
+"id": "m81s_suzuka",
+"q": [
+"Suzuka Circuit",
+"Suzuka Circuit",
+"Suzuka"
+],
+"cc": "jp",
+"ll": [
+34.8417,
+136.5389
+],
+"r": 3000
+},
+{
+"id": "m81s_bowman_gray_stadium",
+"q": [
+"Bowman Gray Stadium",
+"Bowman Gray Stadium, Winston-Salem"
+],
+"cc": "us",
+"ll": [
+36.08278,
+-80.22222
+],
+"r": 3000
+},
+{
+"id": "m81s_arizona_state_fairgrounds",
+"q": [
+"Arizona State Fairgrounds",
+"Arizona State Fairgrounds, Phoenix"
+],
+"cc": "us",
+"ll": [
+33.46944,
+-112.0975
+],
+"r": 3000
+},
+{
+"id": "m81s_greenville_pickens_speedway",
+"q": [
+"Greenville-Pickens Speedway",
+"Greenville-Pickens Speedway, Greenville"
+],
+"cc": "us",
+"ll": [
+34.83333,
+-82.50028
+],
+"r": 3000
+},
+{
+"id": "m81s_new_york_state_fairgrounds",
+"q": [
+"New York State Fairgrounds (Syracuse Mile)",
+"New York State Fairgrounds",
+"New York State Fairgrounds (Syracuse Mile), Syracuse"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_california_state_fairgrounds",
+"q": [
+"California State Fairgrounds",
+"California State Fairgrounds, Sacramento"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_talladega_superspeedway",
+"q": [
+"Alabama International Motor Speedway",
+"Talladega Superspeedway",
+"Talladega Superspeedway, Talladega"
+],
+"cc": "us",
+"ll": [
+33.56611,
+-86.07
+],
+"r": 3000
+},
+{
+"id": "m81s_mosport_park",
+"q": [
+"Mosport",
+"Canadian Tire Motorsport Park",
+"Mosport Park",
+"Mosport Park, Clarington"
+],
+"cc": "us",
+"ll": [
+44.05,
+-78.67778
+],
+"r": 3000
+},
+{
+"id": "m81s_orange_speedway",
+"q": [
+"Occoneechee Speedway",
+"Orange Speedway",
+"Orange Speedway, Hillsboro"
+],
+"cc": "us",
+"ll": [
+36.07306,
+-79.0825
+],
+"r": 3000
+},
+{
+"id": "m81s_duquoin_state_fairgrounds",
+"q": [
+"Du Quoin State Fairgrounds",
+"DuQuoin State Fairgrounds",
+"DuQuoin State Fairgrounds, Du Quoin"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_piedmont_interstate_fairgrounds",
+"q": [
+"Piedmont Interstate Fairgrounds",
+"Piedmont Interstate Fairgrounds, Spartanburg"
+],
+"cc": "us",
+"ll": [
+34.95953,
+-81.95478
+],
+"r": 3000
+},
+{
+"id": "m81s_fuji",
+"q": [
+"Fuji Speedway",
+"Fuji Speedway",
+"Fuji"
+],
+"cc": "jp",
+"ll": [
+35.37167,
+138.92667
+],
+"r": 3000
+},
+{
+"id": "m81s_richmond_international_raceway",
+"q": [
+"Richmond International Raceway",
+"Richmond Raceway",
+"Richmond International Raceway",
+"Richmond International Raceway, Richmond"
+],
+"cc": "us",
+"ll": [
+37.59169,
+-77.42091
+],
+"r": 3000
+},
+{
+"id": "m81s_sears_point_raceway",
+"q": [
+"Sears Point",
+"Sonoma Raceway",
+"Sears Point Raceway",
+"Sears Point Raceway, Sonoma"
+],
+"cc": "us",
+"ll": [
+38.16083,
+-122.455
+],
+"r": 3000
+},
+{
+"id": "m81s_texas_world_speedway",
+"q": [
+"Texas World Speedway",
+"Texas World Speedway, College Station"
+],
+"cc": "us",
+"ll": [
+30.537,
+-96.221
+],
+"r": 3000
+},
+{
+"id": "m81s_atlanta_motor_speedway",
+"q": [
+"Atlanta Motor Speedway",
+"Atlanta Motor Speedway, Atlanta"
+],
+"cc": "us",
+"ll": [
+33.38349,
+-84.31786
+],
+"r": 3000
+},
+{
+"id": "m81s_elgin_road_course",
+"q": [
+"Elgin road course",
+"Elgin road course, Elgin"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_charlotte_speedway",
+"q": [
+"Charlotte Speedway",
+"Charlotte Speedway, Charlotte"
+],
+"cc": "us",
+"ll": [
+35.23852,
+-80.94376
+],
+"r": 3000
+},
+{
+"id": "m81s_indiana_state_fairgrounds",
+"q": [
+"Indiana State Fairgrounds",
+"Indiana State Fairgrounds, Indianapolis"
+],
+"cc": "us",
+"ll": [
+39.82995,
+-86.13436
+],
+"r": 3000
+},
+{
+"id": "m81s_burke_lakefront_airport",
+"q": [
+"Burke Lakefront Airport",
+"Burke Lakefront Airport",
+"Burke Lakefront Airport, Cleveland"
+],
+"cc": "us",
+"ll": [
+41.5175,
+-81.68333
+],
+"r": 4000
+},
+{
+"id": "m81s_atlantic_rural_fairgrounds",
+"q": [
+"Richmond International Raceway",
+"Richmond Fairgrounds Raceway",
+"Atlantic Rural Fairgrounds",
+"Atlantic Rural Fairgrounds, Richmond"
+],
+"cc": "us",
+"ll": [
+37.59169,
+-77.42091
+],
+"r": 3000
+},
+{
+"id": "m81s_sears_point",
+"q": [
+"Sears Point",
+"Sonoma Raceway",
+"Sears Point",
+"Sears Point, Sonoma"
+],
+"cc": "us",
+"ll": [
+38.16083,
+-122.455
+],
+"r": 3000
+},
+{
+"id": "m81s_nurburgring",
+"q": [
+"Nürburgring",
+"Nürburgring"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_tacoma_speedway",
+"q": [
+"Tacoma Speedway",
+"Tacoma Speedway, Tacoma"
+],
+"cc": "us",
+"ll": [
+47.175,
+-122.497
+],
+"r": 3000
+},
+{
+"id": "m81s_altoona_speedway",
+"q": [
+"Altoona Speedway",
+"Altoona Speedway, Tipton"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_long_beach_street_circuit",
+"q": [
+"Long Beach street circuit",
+"Long Beach Street Circuit",
+"Long Beach street circuit, Long Beach"
+],
+"cc": "us",
+"ll": [
+33.76639,
+-118.19278
+],
+"r": 4000
+},
+{
+"id": "m81s_new_hampshire_international_speedway",
+"q": [
+"New Hampshire Motor Speedway",
+"New Hampshire International Speedway",
+"New Hampshire International Speedway, Loudon"
+],
+"cc": "us",
+"ll": [
+43.36226,
+-71.46125
+],
+"r": 3000
+},
+{
+"id": "m81s_southern_states_fairgrounds",
+"q": [
+"Southern States Fairgrounds",
+"Southern States Fairgrounds, Charlotte"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_santa_monica_road_course",
+"q": [
+"Santa Monica road course",
+"Santa Monica road course, Santa Monica"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_nazareth_speedway",
+"q": [
+"Nazareth Speedway",
+"Nazareth Speedway, Nazareth"
+],
+"cc": "us",
+"ll": [
+40.728,
+-75.319
+],
+"r": 3000
+},
+{
+"id": "m81s_watkins_glen",
+"q": [
+"Watkins Glen International",
+"Watkins Glen",
+"Watkins Glen, Watkins Glen"
+],
+"cc": "us",
+"ll": [
+42.337,
+-76.927
+],
+"r": 3000
+},
+{
+"id": "m81s_mosport",
+"q": [
+"Mosport",
+"Canadian Tire Motorsport Park",
+"Mosport",
+"Mosport, Bowmanville"
+],
+"cc": "us",
+"ll": [
+44.05,
+-78.67778
+],
+"r": 3000
+},
+{
+"id": "m81s_circuit_paul_ricard",
+"q": [
+"Circuit Paul Ricard"
+],
+"cc": "fr",
+"ll": [
+43.25056,
+5.79167
+],
+"r": 3000
+},
+{
+"id": "m81s_portland",
+"q": [
+"Portland International Raceway",
+"Portland",
+"Portland, Portland"
+],
+"cc": "us",
+"ll": [
+45.59694,
+-122.69583
+],
+"r": 3000
+},
+{
+"id": "m81s_brainerd",
+"q": [
+"Brainerd International Raceway",
+"Brainerd International Raceway",
+"Brainerd"
+],
+"cc": "us",
+"ll": [
+46.41707,
+-94.27314
+],
+"r": 3000
+},
+{
+"id": "m81s_exhibition_place_toronto_street_circuit",
+"q": [
+"Exhibition Place",
+"Exhibition Place / Toronto street circuit",
+"Exhibition Place / Toronto street circuit, Toronto"
+],
+"cc": "ca",
+"ll": [
+43.63278,
+-79.41611
+],
+"r": 4000
+},
+{
+"id": "m81s_lakewood_speedway",
+"q": [
+"Lakewood Speedway",
+"Lakewood Speedway, Atlanta"
+],
+"cc": "us",
+"ll": [
+33.702,
+-84.39
+],
+"r": 3000
+},
+{
+"id": "m81s_pocono_raceway",
+"q": [
+"Pocono Raceway",
+"Pocono Raceway, Pocono"
+],
+"cc": "us",
+"ll": [
+41.0611,
+-75.5084
+],
+"r": 3000
+},
+{
+"id": "m81s_zolder",
+"q": [
+"Circuit Zolder",
+"Zolder"
+],
+"cc": "be",
+"ll": [
+50.98889,
+5.25556
+],
+"r": 3000
+},
+{
+"id": "m81s_michigan_state_fairgrounds_speedway",
+"q": [
+"Michigan State Fairgrounds Speedway",
+"Michigan State Fairgrounds Speedway, Detroit"
+],
+"cc": "us",
+"ll": [
+42.44333,
+-83.1175
+],
+"r": 3000
+},
+{
+"id": "m81s_wilson_speedway",
+"q": [
+"Wilson Speedway",
+"Wilson Speedway, Wilson"
+],
+"cc": "us",
+"ll": [
+35.699,
+-77.93
+],
+"r": 3000
+},
+{
+"id": "m81s_augusta_speedway",
+"q": [
+"Augusta International Raceway",
+"Augusta Speedway",
+"Augusta Speedway, Augusta"
+],
+"cc": "us",
+"ll": [
+33.35667,
+-82.08722
+],
+"r": 3000
+},
+{
+"id": "m81s_smoky_mountain_raceway",
+"q": [
+"Smoky Mountain Speedway",
+"Smoky Mountain Raceway",
+"Smoky Mountain Raceway, Maryville"
+],
+"cc": "us",
+"ll": [
+35.639,
+-84.103
+],
+"r": 3000
+},
+{
+"id": "m81s_circuit_mont_tremblant",
+"q": [
+"Circuit Mont-Tremblant",
+"Circuit Mont-Tremblant, Mont-Tremblant"
+],
+"cc": "us",
+"ll": [
+46.18771,
+-74.60994
+],
+"r": 3000
+},
+{
+"id": "m81s_mantorp_park",
+"q": [
+"Mantorp Park"
+],
+"cc": "se",
+"ll": [
+58.37194,
+15.28278
+],
+"r": 3000
+},
+{
+"id": "m81s_trois_rivieres",
+"q": [
+"Circuit Trois-Rivières",
+"Trois-Rivières",
+"Trois-Rivieres",
+"Trois-Rivières, Trois-Rivières"
+],
+"cc": "us",
+"ll": [
+46.3475,
+-72.55861
+],
+"r": 4000
+},
+{
+"id": "m81s_brands_hatch",
+"q": [
+"Brands Hatch",
+"Brands Hatch (Indy)",
+"Brands Hatch (Grand Prix)",
+"Brands Hatch, Fawkham"
+],
+"cc": "gb",
+"ll": [
+51.35667,
+0.2625
+],
+"r": 3000
+},
+{
+"id": "m81s_streets_of_miami",
+"q": [
+"Streets of Miami"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_detroit_street_circuit",
+"q": [
+"Detroit street circuit",
+"Detroit street circuit (Belle Isle 1989-91 / 1992+)",
+"Detroit Street Circuit",
+"Detroit street circuit (Belle Isle 1989-91 / 1992+), Detroit"
+],
+"cc": "us",
+"ll": [
+42.34028,
+-82.98667
+],
+"r": 4000
+},
+{
+"id": "m81s_jarama",
+"q": [
+"Circuito del Jarama",
+"Circuito del Jarama",
+"Jarama (Madrid)",
+"Jarama"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vancouver_street_circuit",
+"q": [
+"Vancouver street circuit",
+"Vancouver street circuit, Vancouver"
+],
+"cc": "ca",
+"ll": [
+49.27611,
+-123.10667
+],
+"r": 4000
+},
+{
+"id": "m81s_uniontown_speedway",
+"q": [
+"Uniontown Speedway",
+"Uniontown Speedway, Uniontown"
+],
+"cc": "us",
+"ll": [
+39.87722,
+-79.71083
+],
+"r": 3000
+},
+{
+"id": "m81s_beach_and_road_course",
+"q": [
+"Daytona Beach and Road Course",
+"Beach And Road Course",
+"Beach And Road Course, Daytona Beach"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_south_boston_speedway",
+"q": [
+"South Boston Speedway",
+"South Boston Speedway, South Boston"
+],
+"cc": "us",
+"ll": [
+36.70889,
+-78.86861
+],
+"r": 3000
+},
+{
+"id": "m81s_savannah_speedway",
+"q": [
+"Savannah Speedway",
+"Savannah Speedway, Savannah"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_indianapolis_raceway_park",
+"q": [
+"Lucas Oil Indianapolis Raceway Park",
+"Indianapolis Raceway Park",
+"Indianapolis Raceway Park, Clermont"
+],
+"cc": "us",
+"ll": [
+39.81278,
+-86.34083
+],
+"r": 3000
+},
+{
+"id": "m81s_beltsville_speedway",
+"q": [
+"Beltsville Speedway",
+"Beltsville Speedway, Beltsville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sears_point_international_raceway",
+"q": [
+"Sears Point",
+"Sonoma Raceway",
+"Sears Point International Raceway",
+"Sears Point International Raceway, Sonoma"
+],
+"cc": "us",
+"ll": [
+38.16083,
+-122.455
+],
+"r": 3000
+},
+{
+"id": "m81s_detroit",
+"q": [
+"Detroit street circuit",
+"Detroit",
+"Detroit, Detroit"
+],
+"cc": "us",
+"ll": [
+42.34028,
+-82.98667
+],
+"r": 4000
+},
+{
+"id": "m81s_rambi_raceway",
+"q": [
+"Myrtle Beach Speedway",
+"Rambi Raceway",
+"Rambi Raceway, Myrtle Beach"
+],
+"cc": "us",
+"ll": [
+33.74639,
+-78.95194
+],
+"r": 3000
+},
+{
+"id": "m81s_middle_georgia_raceway",
+"q": [
+"Middle Georgia Raceway",
+"Middle Georgia Raceway, Macon"
+],
+"cc": "us",
+"ll": [
+32.66889,
+-83.71276
+],
+"r": 3000
+},
+{
+"id": "m81s_brainerd_international_raceway",
+"q": [
+"Brainerd International Raceway",
+"Brainerd International Raceway",
+"Brainerd International Raceway, Brainerd"
+],
+"cc": "us",
+"ll": [
+46.41707,
+-94.27314
+],
+"r": 3000
+},
+{
+"id": "m81s_mid_ohio",
+"q": [
+"Mid-Ohio Sports Car Course",
+"Mid-Ohio Sports Car Course",
+"Mid-Ohio",
+"Mid Ohio"
+],
+"cc": "us",
+"ll": [
+40.69,
+-82.636
+],
+"r": 3000
+},
+{
+"id": "m81s_surfers_paradise_street_circuit",
+"q": [
+"Surfers Paradise street circuit",
+"Surfers Paradise street circuit, Surfers Paradise"
+],
+"cc": "au",
+"ll": [
+-27.98972,
+153.42778
+],
+"r": 4000
+},
+{
+"id": "m81s_sheepshead_bay_speedway",
+"q": [
+"Sheepshead Bay Race Track",
+"Sheepshead Bay Speedway",
+"Sheepshead Bay Speedway, Brooklyn"
+],
+"cc": "us",
+"ll": [
+40.59222,
+-73.94722
+],
+"r": 3000
+},
+{
+"id": "m81s_beverly_hills_speedway",
+"q": [
+"Beverly Hills Speedway",
+"Beverly Hills Speedway, Beverly Hills"
+],
+"cc": "us",
+"ll": [
+34.06611,
+-118.40222
+],
+"r": 3000
+},
+{
+"id": "m81s_fresno_speedway",
+"q": [
+"Fresno Speedway",
+"Fresno Speedway, Fresno"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_occoneechee_speedway",
+"q": [
+"Occoneechee Speedway",
+"Orange Speedway",
+"Occoneechee Speedway",
+"Occoneechee Speedway, Hillsboro"
+],
+"cc": "us",
+"ll": [
+36.07306,
+-79.0825
+],
+"r": 3000
+},
+{
+"id": "m81s_monroe_county_fairgrounds",
+"q": [
+"Monroe County Fairgrounds",
+"Monroe County Fairgrounds, Rochester"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_trenton_speedway",
+"q": [
+"Trenton International Speedway",
+"Trenton Speedway",
+"Trenton Speedway, Trenton"
+],
+"cc": "us",
+"ll": [
+40.23903,
+-74.71708
+],
+"r": 3000
+},
+{
+"id": "m81s_fairgrounds_raceway",
+"q": [
+"Birmingham International Raceway",
+"Fairgrounds Raceway",
+"Fairgrounds Raceway, Birmingham"
+],
+"cc": "us",
+"ll": [
+33.49778,
+-86.87139
+],
+"r": 3000
+},
+{
+"id": "m81s_new_asheville_speedway",
+"q": [
+"New Asheville Speedway",
+"New Asheville Speedway, Asheville"
+],
+"cc": "us",
+"ll": [
+35.56582,
+-82.58135
+],
+"r": 3000
+},
+{
+"id": "m81s_langley_field_speedway",
+"q": [
+"Langley Speedway",
+"Langley Field Speedway",
+"Langley Field Speedway, Hampton"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bridgehampton_race_circuit",
+"q": [
+"Bridgehampton Race Circuit",
+"Bridgehampton Race Circuit, Bridgehampton"
+],
+"cc": "us",
+"ll": [
+40.98,
+-72.34111
+],
+"r": 3000
+},
+{
+"id": "m81s_meadowlands_street_circuit",
+"q": [
+"Meadowlands street circuit",
+"Meadowlands street circuit, East Rutherford"
+],
+"cc": "us",
+"ll": [
+40.81417,
+-74.07389
+],
+"r": 4000
+},
+{
+"id": "m81s_sugo",
+"q": [
+"Sportsland SUGO",
+"Sugo",
+"スポーツランドSUGO"
+],
+"cc": "jp",
+"ll": [
+38.13847,
+140.77821
+],
+"r": 3000
+},
+{
+"id": "m81s_most",
+"q": [
+"Autodrom Most",
+"Most"
+],
+"cc": "cz",
+"ll": [
+50.5225,
+13.60056
+],
+"r": 3000
+},
+{
+"id": "m81s_bristol_motor_speedway",
+"q": [
+"Bristol Motor Speedway",
+"Bristol Motor Speedway, Bristol"
+],
+"cc": "us",
+"ll": [
+36.5156,
+-82.2569
+],
+"r": 3000
+},
+{
+"id": "m81s_las_vegas_motor_speedway",
+"q": [
+"Las Vegas Motor Speedway",
+"Las Vegas Motor Speedway, Las Vegas"
+],
+"cc": "us",
+"ll": [
+36.27134,
+-115.01112
+],
+"r": 3000
+},
+{
+"id": "m81s_texas_motor_speedway",
+"q": [
+"Texas Motor Speedway",
+"Texas Motor Speedway, Fort Worth"
+],
+"cc": "us",
+"ll": [
+33.0375,
+-97.2847
+],
+"r": 3000
+},
+{
+"id": "m81s_san_francisco",
+"q": [
+"San Francisco (Tanforan)",
+"San Francisco"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_central_city_speedway",
+"q": [
+"Central City Speedway",
+"Central City Speedway, Macon"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_palm_beach_speedway",
+"q": [
+"Palm Beach Speedway",
+"Palm Beach Speedway, West Palm Beach"
+],
+"cc": "us",
+"ll": [
+26.6811,
+-80.1893
+],
+"r": 3000
+},
+{
+"id": "m81s_raleigh_speedway",
+"q": [
+"Raleigh Speedway",
+"Raleigh Speedway, Raleigh"
+],
+"cc": "us",
+"ll": [
+35.8275,
+-78.61056
+],
+"r": 3000
+},
+{
+"id": "m81s_lincoln_speedway",
+"q": [
+"Lincoln Speedway",
+"Lincoln Speedway, New Oxford"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_concord_speedway_old",
+"q": [
+"Concord Speedway",
+"Concord Speedway old",
+"Concord Speedway old, Concord"
+],
+"cc": "us",
+"ll": [
+35.30861,
+-80.52139
+],
+"r": 3000
+},
+{
+"id": "m81s_portland_speedway",
+"q": [
+"Portland Speedway",
+"Portland Speedway, Portland"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_old_dominion_speedway",
+"q": [
+"Dominion Raceway",
+"Old Dominion Speedway",
+"Old Dominion Speedway, Manassas"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_dog_track_speedway",
+"q": [
+"Dog Track Speedway",
+"Dog Track Speedway, Moyock"
+],
+"cc": "us",
+"ll": [
+36.5454,
+-76.1925
+],
+"r": 3000
+},
+{
+"id": "m81s_bryar_motorsports_park",
+"q": [
+"New Hampshire Motor Speedway",
+"Bryar Motorsports Park",
+"Bryar Motorsports Park, Loudon"
+],
+"cc": "us",
+"ll": [
+43.36226,
+-71.46125
+],
+"r": 3000
+},
+{
+"id": "m81s_denver",
+"q": [
+"Denver",
+"Denver, Denver"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_speedway_park_chicago",
+"q": [
+"Speedway Park Chicago (Maywood)",
+"Speedway Park Chicago (Maywood), Maywood"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_des_moines",
+"q": [
+"Des Moines",
+"Des Moines, Des Moines"
+],
+"cc": "us",
+"ll": [
+41.59556,
+-93.54861
+],
+"r": 3000
+},
+{
+"id": "m81s_rockingham_speedway",
+"q": [
+"Rockingham Speedway (Salem)",
+"Rockingham Speedway",
+"Rockingham Speedway, Salem"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_lakewood",
+"q": [
+"Lakewood Speedway",
+"Lakewood"
+],
+"cc": "us",
+"ll": [
+33.702,
+-84.39
+],
+"r": 3000
+},
+{
+"id": "m81s_dayton_speedway",
+"q": [
+"Dayton Speedway",
+"Dayton Speedway, Dayton"
+],
+"cc": "us",
+"ll": [
+39.72389,
+-84.25694
+],
+"r": 3000
+},
+{
+"id": "m81s_speedway_park",
+"q": [
+"Speedway Park",
+"Speedway Park, Jacksonville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_montgomery_speedway",
+"q": [
+"Montgomery Speedway",
+"Montgomery Speedway, Montgomery"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_cleveland_county_fairgrounds",
+"q": [
+"Cleveland County Fairgrounds",
+"Cleveland County Fairgrounds, Shelby"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_old_bridge_stadium",
+"q": [
+"Old Bridge Stadium",
+"Old Bridge Stadium, Old Bridge"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_islip_speedway",
+"q": [
+"Islip Speedway",
+"Islip Speedway, Islip"
+],
+"cc": "us",
+"ll": [
+40.7495,
+-73.2115
+],
+"r": 3000
+},
+{
+"id": "m81s_edmonton_speedway_park",
+"q": [
+"Edmonton International Speedway",
+"Edmonton Speedway Park",
+"Edmonton Speedway Park, Edmonton"
+],
+"cc": "us",
+"ll": [
+53.607,
+-113.557
+],
+"r": 3000
+},
+{
+"id": "m81s_lime_rock",
+"q": [
+"Lime Rock Park",
+"Lime Rock",
+"Lime Rock, Lakeville"
+],
+"cc": "us",
+"ll": [
+41.92769,
+-73.3836
+],
+"r": 3000
+},
+{
+"id": "m81s_west_palm_beach_street_circuit",
+"q": [
+"West Palm Beach Street Circuit"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_del_mar_fairgrounds",
+"q": [
+"Del Mar Fairgrounds"
+],
+"cc": "us",
+"ll": [
+32.97611,
+-117.26194
+],
+"r": 4000
+},
+{
+"id": "m81s_indianapolis_motor_speedway",
+"q": [
+"Indianapolis Motor Speedway",
+"Indianapolis Motor Speedway, Indianapolis"
+],
+"cc": "us",
+"ll": [
+39.79833,
+-86.23278
+],
+"r": 3000
+},
+{
+"id": "m81s_north_carolina_speedway",
+"q": [
+"North Carolina Motor Speedway",
+"Rockingham Speedway",
+"North Carolina Speedway",
+"North Carolina Speedway, Rockingham"
+],
+"cc": "us",
+"ll": [
+34.97418,
+-79.61042
+],
+"r": 3000
+},
+{
+"id": "m81s_california_speedway",
+"q": [
+"Auto Club Speedway",
+"California Speedway",
+"California Speedway, Fontana"
+],
+"cc": "us",
+"ll": [
+34.08858,
+-117.5
+],
+"r": 3000
+},
+{
+"id": "m81s_pikes_peak_international_raceway",
+"q": [
+"Pikes Peak International Raceway",
+"Pikes Peak International Raceway, Fountain"
+],
+"cc": "us",
+"ll": [
+38.59163,
+-104.67622
+],
+"r": 3000
+},
+{
+"id": "m81s_riverhead",
+"q": [
+"Riverhead"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_philadelphia",
+"q": [
+"Philadelphia"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_cincinnati_motor_speedway",
+"q": [
+"Cincinnati Motor Speedway",
+"Cincinnati Motor Speedway, Sharonville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_culver_city_speedway",
+"q": [
+"Culver City Speedway",
+"Culver City Speedway, Culver City"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_morristown_speedway",
+"q": [
+"Morristown Speedway",
+"Morristown Speedway, Morristown"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_memphis_arkansas_speedway",
+"q": [
+"Memphis-Arkansas Speedway",
+"Memphis-Arkansas Speedway, LeHi"
+],
+"cc": "us",
+"ll": [
+35.13858,
+-90.31603
+],
+"r": 3000
+},
+{
+"id": "m81s_new_concord_speedway",
+"q": [
+"New Concord Speedway",
+"New Concord Speedway, Concord"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_laguna_seca",
+"q": [
+"WeatherTech Raceway Laguna Seca",
+"Laguna Seca",
+"Laguna Seca, Monterey"
+],
+"cc": "us",
+"ll": [
+36.58417,
+-121.75361
+],
+"r": 3000
+},
+{
+"id": "m81s_st_petersburg",
+"q": [
+"St. Petersburg",
+"St. Petersburg, St. Petersburg"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_long_beach",
+"q": [
+"Long Beach street circuit",
+"Long Beach"
+],
+"cc": "us",
+"ll": [
+33.76639,
+-118.19278
+],
+"r": 4000
+},
+{
+"id": "m81s_dallas",
+"q": [
+"Dallas"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_kemora",
+"q": [
+"Kemora Circuit",
+"Kemora"
+],
+"cc": "fi",
+"ll": [
+63.4183,
+23.985
+],
+"r": 3000
+},
+{
+"id": "m81s_misano",
+"q": [
+"Misano World Circuit Marco Simoncelli",
+"Misano World Circuit Marco Simoncelli",
+"Misano"
+],
+"cc": "it",
+"ll": [
+43.96139,
+12.68333
+],
+"r": 3000
+},
+{
+"id": "m81s_homestead_miami_speedway",
+"q": [
+"Homestead-Miami Speedway",
+"Homestead-Miami Speedway, Homestead"
+],
+"cc": "us",
+"ll": [
+25.45194,
+-80.40861
+],
+"r": 3000
+},
+{
+"id": "m81s_lowell",
+"q": [
+"Lowell"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_long_island_motor_parkway",
+"q": [
+"Long Island Motor Parkway",
+"Long Island Motor Parkway, Long Island"
+],
+"cc": "us",
+"ll": [
+40.73694,
+-73.75972
+],
+"r": 4000
+},
+{
+"id": "m81s_ascot",
+"q": [
+"Ascot"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_cotati_speedway",
+"q": [
+"Cotati Speedway",
+"Cotati Speedway, Cotati"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_kansas_city_speedway",
+"q": [
+"Kansas City Speedway",
+"Kansas City Speedway, Kansas City"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_heidelberg_raceway",
+"q": [
+"Heidelberg Raceway",
+"Heidelberg Raceway, Pittsburgh"
+],
+"cc": "us",
+"ll": [
+40.387,
+-80.0943
+],
+"r": 3000
+},
+{
+"id": "m81s_carrell_speedway",
+"q": [
+"Carrell Speedway",
+"Carrell Speedway, Gardena"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_fonda_speedway",
+"q": [
+"Fonda Speedway",
+"Fonda Speedway, Fonda"
+],
+"cc": "us",
+"ll": [
+42.95311,
+-74.37134
+],
+"r": 3000
+},
+{
+"id": "m81s_champion_speedway",
+"q": [
+"Champion Speedway",
+"Champion Speedway, Fayetteville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_starkey_speedway",
+"q": [
+"Starkey Speedway",
+"Starkey Speedway, Roanoke"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bridgehampton_raceway",
+"q": [
+"Bridgehampton Race Circuit",
+"Bridgehampton Race Circuit",
+"Bridgehampton Raceway",
+"Bridgehampton Raceway, Bridgehampton"
+],
+"cc": "us",
+"ll": [
+40.98,
+-72.34111
+],
+"r": 3000
+},
+{
+"id": "m81s_southside_speedway",
+"q": [
+"Southside Speedway",
+"Southside Speedway, Richmond"
+],
+"cc": "us",
+"ll": [
+37.45093,
+-77.62913
+],
+"r": 3000
+},
+{
+"id": "m81s_virginia_state_fairgrounds",
+"q": [
+"Virginia State Fairgrounds",
+"Virginia State Fairgrounds, Richmond"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_stardust_international_raceway",
+"q": [
+"Stardust International Raceway",
+"Stardust International Raceway, Las Vegas"
+],
+"cc": "us",
+"ll": [
+36.10778,
+-115.2525
+],
+"r": 3000
+},
+{
+"id": "m81s_hanford_raceway",
+"q": [
+"Hanford Raceway",
+"Hanford Raceway, Hanford"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_donnybrooke_international_speedway",
+"q": [
+"Brainerd International Raceway",
+"Brainerd International Raceway",
+"Donnybrooke International Speedway",
+"Donnybrooke International Speedway, Brainerd"
+],
+"cc": "us",
+"ll": [
+46.41707,
+-94.27314
+],
+"r": 3000
+},
+{
+"id": "m81s_seattle_international_raceway",
+"q": [
+"Pacific Raceways",
+"Pacific Raceways",
+"Seattle International Raceway",
+"Seattle International Raceway, Kent"
+],
+"cc": "us",
+"ll": [
+47.32006,
+-122.14517
+],
+"r": 3000
+},
+{
+"id": "m81s_donnybrooke_international_raceway",
+"q": [
+"Brainerd International Raceway",
+"Brainerd International Raceway",
+"Donnybrooke International Raceway",
+"Donnybrooke International Raceway, Brainerd"
+],
+"cc": "us",
+"ll": [
+46.41707,
+-94.27314
+],
+"r": 3000
+},
+{
+"id": "m81s_summit_point_raceway",
+"q": [
+"Summit Point Motorsports Park",
+"Summit Point Motorsports Park",
+"Summit Point Raceway"
+],
+"cc": "us",
+"ll": [
+39.23439,
+-77.97529
+],
+"r": 3000
+},
+{
+"id": "m81s_sanair_super_speedway",
+"q": [
+"Sanair Super Speedway",
+"Sanair Super Speedway, Saint-Pie"
+],
+"cc": "us",
+"ll": [
+45.5291,
+-72.8837
+],
+"r": 3000
+},
+{
+"id": "m81s_seattle",
+"q": [
+"Pacific Raceways",
+"Pacific Raceways",
+"Seattle",
+"Seattle, Kent"
+],
+"cc": "us",
+"ll": [
+47.32006,
+-122.14517
+],
+"r": 3000
+},
+{
+"id": "m81s_riverside",
+"q": [
+"Riverside International Raceway",
+"Riverside",
+"Riverside, Riverside"
+],
+"cc": "us",
+"ll": [
+33.93339,
+-117.27228
+],
+"r": 3000
+},
+{
+"id": "m81s_silverstone",
+"q": [
+"Silverstone Circuit",
+"Silverstone Circuit",
+"Silverstone",
+"Silverstone (National)"
+],
+"cc": "gb",
+"ll": [
+52.071,
+-1.016
+],
+"r": 3000
+},
+{
+"id": "m81s_columbus_street_circuit",
+"q": [
+"Columbus street circuit",
+"Columbus Street Circuit"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_tamiami_park_bayfront_park_miami_street_",
+"q": [
+"Miami Bayfront Park street circuit",
+"Tamiami Park / Bayfront Park Miami street circuit",
+"Tamiami Park / Bayfront Park Miami street circuit, Miami"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_osterreichring_red_bull_ring",
+"q": [
+"Red Bull Ring",
+"Red Bull Ring",
+"Österreichring/Red Bull Ring"
+],
+"cc": "at",
+"ll": [
+47.21972,
+14.76472
+],
+"r": 3000
+},
+{
+"id": "m81s_san_antonio_street_circuit",
+"q": [
+"San Antonio street circuit",
+"San Antonio Street Circuit"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_cleveland",
+"q": [
+"Cleveland"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_hockenheimring",
+"q": [
+"Hockenheimring Baden-Wurttemberg",
+"Hockenheimring"
+],
+"cc": "de",
+"ll": [
+49.32778,
+8.56583
+],
+"r": 3000
+},
+{
+"id": "m81s_bristol_international_raceway",
+"q": [
+"Bristol Motor Speedway",
+"Bristol Motor Speedway",
+"Bristol International Raceway",
+"Bristol International Raceway, Bristol"
+],
+"cc": "us",
+"ll": [
+36.5156,
+-82.2569
+],
+"r": 3000
+},
+{
+"id": "m81s_mosport_international_raceway",
+"q": [
+"Canadian Tire Motorsport Park",
+"Canadian Tire Motorsport Park",
+"Mosport International Raceway",
+"Mosport International Raceway, Bowmanville"
+],
+"cc": "us",
+"ll": [
+44.05,
+-78.67778
+],
+"r": 3000
+},
+{
+"id": "m81s_autodromo_de_jacarepagua",
+"q": [
+"Autodromo Internacional Nelson Piquet (Jacarepagua)",
+"Autódromo de Jacarepaguá",
+"Autódromo de Jacarepaguá, Rio de Janeiro"
+],
+"cc": "us",
+"ll": [
+-22.97556,
+-43.395
+],
+"r": 3000
+},
+{
+"id": "m81s_barcelona_catalunya",
+"q": [
+"Circuit de Barcelona-Catalunya",
+"Circuit de Barcelona-Catalunya",
+"Barcelona-Catalunya"
+],
+"cc": "es",
+"ll": [
+41.57,
+2.26111
+],
+"r": 3000
+},
+{
+"id": "m81s_mine",
+"q": [
+"Mine Circuit",
+"Mine (CP Mine)",
+"Mine",
+"MINEサーキット"
+],
+"cc": "jp",
+"ll": [
+34.14306,
+131.10333
+],
+"r": 3000
+},
+{
+"id": "m81s_michigan_speedway",
+"q": [
+"Michigan International Speedway",
+"Michigan International Speedway",
+"Michigan Speedway",
+"Michigan Speedway, Michigan"
+],
+"cc": "us",
+"ll": [
+42.06639,
+-84.24139
+],
+"r": 3000
+},
+{
+"id": "m81s_san_diego",
+"q": [
+"San Diego"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_galveston",
+"q": [
+"Galveston"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_corona",
+"q": [
+"Corona"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_omaha_speedway",
+"q": [
+"Omaha Speedway",
+"Omaha Speedway, Omaha"
+],
+"cc": "us",
+"ll": [
+41.293,
+-95.921
+],
+"r": 3000
+},
+{
+"id": "m81s_twin_city_speedway",
+"q": [
+"Twin City Speedway",
+"Twin City Speedway, Minneapolis"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_atlantic_city_speedway",
+"q": [
+"Atlantic City Speedway",
+"Atlantic City Speedway, Pleasantville"
+],
+"cc": "us",
+"ll": [
+39.60333,
+-74.74111
+],
+"r": 3000
+},
+{
+"id": "m81s_goshen",
+"q": [
+"Goshen"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_arlington",
+"q": [
+"Arlington"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_canfield_speedway",
+"q": [
+"Canfield Speedway",
+"Canfield Speedway, Canfield"
+],
+"cc": "us",
+"ll": [
+41.01,
+-80.75361
+],
+"r": 3000
+},
+{
+"id": "m81s_thompson_speedway",
+"q": [
+"Thompson Speedway Motorsports Park",
+"Thompson Speedway Motorsports Park",
+"Thompson Speedway",
+"Thompson Speedway, Thompson"
+],
+"cc": "us",
+"ll": [
+41.9817,
+-71.825
+],
+"r": 3000
+},
+{
+"id": "m81s_oakland_stadium",
+"q": [
+"Oakland Stadium",
+"Oakland Stadium, Oakland"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_marchbanks_speedway",
+"q": [
+"Marchbanks Speedway",
+"Marchbanks Speedway, Hanford"
+],
+"cc": "us",
+"ll": [
+36.2731,
+-119.5959
+],
+"r": 3000
+},
+{
+"id": "m81s_bay_meadows_speedway",
+"q": [
+"Bay Meadows Racetrack",
+"Bay Meadows Speedway",
+"Bay Meadows Speedway, San Mateo"
+],
+"cc": "us",
+"ll": [
+37.5434,
+-122.2977
+],
+"r": 3000
+},
+{
+"id": "m81s_north_carolina_state_fairgrounds",
+"q": [
+"North Carolina State Fairgrounds",
+"North Carolina State Fairgrounds, Raleigh"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_greensboro_fairgrounds",
+"q": [
+"Greensboro Fairgrounds",
+"Greensboro Fairgrounds, Greensboro"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_ascot_stadium",
+"q": [
+"Ascot Stadium",
+"Ascot Stadium, Los Angeles"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_valdosta_speedway",
+"q": [
+"Valdosta Speedway",
+"Valdosta Speedway, Valdosta"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_tar_heel_speedway",
+"q": [
+"Tar Heel Speedway",
+"Tar Heel Speedway, Randleman"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mid_america_raceway",
+"q": [
+"Mid-America Raceway",
+"Mid-America Raceway, Wentzville"
+],
+"cc": "us",
+"ll": [
+38.84641,
+-90.91066
+],
+"r": 3000
+},
+{
+"id": "m81s_oxford_plains_speedway",
+"q": [
+"Oxford Plains Speedway",
+"Oxford Plains Speedway, Oxford"
+],
+"cc": "us",
+"ll": [
+44.15381,
+-70.48457
+],
+"r": 3000
+},
+{
+"id": "m81s_virginia_international_raceway",
+"q": [
+"Virginia International Raceway",
+"Virginia International Raceway",
+"Virginia International Raceway, Danville"
+],
+"cc": "us",
+"ll": [
+36.56167,
+-79.20472
+],
+"r": 3000
+},
+{
+"id": "m81s_continental_divide_raceways",
+"q": [
+"Continental Divide Raceways",
+"Continental Divide Raceways, Castle Rock"
+],
+"cc": "us",
+"ll": [
+39.33333,
+-104.88472
+],
+"r": 3000
+},
+{
+"id": "m81s_kingsport_speedway",
+"q": [
+"Kingsport Speedway",
+"Kingsport Speedway, Kingsport"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_westwood",
+"q": [
+"Westwood"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_hallett_motor_racing_circuit",
+"q": [
+"Hallett Motor Racing Circuit",
+"Hallett Motor Racing Circuit"
+],
+"cc": "us",
+"ll": [
+36.22111,
+-96.59306
+],
+"r": 3000
+},
+{
+"id": "m81s_mexico_city",
+"q": [
+"Autodromo Hermanos Rodriguez",
+"Autodromo Hermanos Rodriguez",
+"Mexico City"
+],
+"cc": "us",
+"ll": [
+19.40611,
+-99.0925
+],
+"r": 3000
+},
+{
+"id": "m81s_summit_point",
+"q": [
+"Summit Point Motorsports Park",
+"Summit Point Motorsports Park",
+"Summit Point"
+],
+"cc": "us",
+"ll": [
+39.23439,
+-77.97529
+],
+"r": 3000
+},
+{
+"id": "m81s_hungaroring",
+"q": [
+"Hungaroring",
+"Hungaroring"
+],
+"cc": "hu",
+"ll": [
+47.58222,
+19.25111
+],
+"r": 3000
+},
+{
+"id": "m81s_heartland_park",
+"q": [
+"Heartland Motorsports Park",
+"Heartland Motorsports Park",
+"Heartland Park"
+],
+"cc": "us",
+"ll": [
+38.92662,
+-95.6762
+],
+"r": 3000
+},
+{
+"id": "m81s_donington_park",
+"q": [
+"Donington Park",
+"Donington Park (GP)",
+"Donington Park",
+"Donington Park (Grand Prix)"
+],
+"cc": "gb",
+"ll": [
+52.82917,
+-1.375
+],
+"r": 3000
+},
+{
+"id": "m81s_dijon_prenois",
+"q": [
+"Circuit Dijon-Prenois",
+"Dijon-Prenois"
+],
+"cc": "fr",
+"ll": [
+47.3625,
+4.89917
+],
+"r": 3000
+},
+{
+"id": "m81s_walt_disney_world_speedway",
+"q": [
+"Walt Disney World Speedway",
+"Walt Disney World Speedway, Bay Lake"
+],
+"cc": "us",
+"ll": [
+28.39667,
+-81.57767
+],
+"r": 3000
+},
+{
+"id": "m81s_gateway_international_raceway",
+"q": [
+"Gateway Motorsports Park",
+"Gateway Motorsports Park",
+"Gateway International Raceway",
+"Gateway International Raceway, Madison"
+],
+"cc": "us",
+"ll": [
+38.6508,
+-90.13537
+],
+"r": 3000
+},
+{
+"id": "m81s_twin_ring_motegi",
+"q": [
+"Twin Ring Motegi",
+"Motegi Circuit",
+"Twin Ring Motegi",
+"Twin Ring Motegi, Motegi"
+],
+"cc": "jp",
+"ll": [
+36.53333,
+140.22833
+],
+"r": 3000
+},
+{
+"id": "m81s_alastaro",
+"q": [
+"Alastaro",
+"Alastaro Circuit",
+"Alastaro"
+],
+"cc": "fi",
+"ll": [
+60.97424,
+22.65558
+],
+"r": 3000
+},
+{
+"id": "m81s_houston_street_circuit",
+"q": [
+"Houston street circuit",
+"Houston street circuit, Houston"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_crown_point",
+"q": [
+"Crown Point"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_savannah_road_course",
+"q": [
+"Savannah road course",
+"Savannah road course, Savannah"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_columbus",
+"q": [
+"Columbus"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sioux_city",
+"q": [
+"Sioux City"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_kalamazoo",
+"q": [
+"Kalamazoo"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_galesburg",
+"q": [
+"Galesburg"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_st_paul",
+"q": [
+"St. Paul"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_providence",
+"q": [
+"Providence"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_san_carlos_speedway",
+"q": [
+"San Carlos Speedway",
+"San Carlos Speedway, San Carlos"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_baltimore_washington_speedway",
+"q": [
+"Baltimore-Washington Speedway",
+"Baltimore-Washington Speedway, Laurel"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_roosevelt_raceway",
+"q": [
+"Roosevelt Raceway",
+"Roosevelt Raceway, Westbury"
+],
+"cc": "us",
+"ll": [
+40.73972,
+-73.59711
+],
+"r": 3000
+},
+{
+"id": "m81s_hamburg_speedway",
+"q": [
+"Erie County Fairgrounds (Hamburg Speedway)",
+"Hamburg Speedway",
+"Hamburg Speedway, Hamburg"
+],
+"cc": "us",
+"ll": [
+42.7366,
+-78.8203
+],
+"r": 3000
+},
+{
+"id": "m81s_vernon_fairgrounds",
+"q": [
+"Vernon Fairgrounds",
+"Vernon Fairgrounds, Vernon"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bay_meadows_race_track",
+"q": [
+"Bay Meadows Racetrack",
+"Bay Meadows Race Track",
+"Bay Meadows Race Track, San Mateo"
+],
+"cc": "us",
+"ll": [
+37.5434,
+-122.2977
+],
+"r": 3000
+},
+{
+"id": "m81s_new_mobile_speedway",
+"q": [
+"New Mobile Speedway",
+"New Mobile Speedway, Mobile"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_grand_river_speedrome",
+"q": [
+"Grand River Speedrome",
+"Grand River Speedrome, Grand Rapids"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_altamont_schenectady_fairgrounds",
+"q": [
+"Altamont-Schenectady Fairgrounds",
+"Altamont-Schenectady Fairgrounds, Altamont"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_michigan_state_fairgrounds",
+"q": [
+"Michigan State Fairgrounds",
+"Michigan State Fairgrounds, Detroit"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_fort_miami_speedway",
+"q": [
+"Fort Miami Speedway",
+"Fort Miami Speedway, Toledo"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_san_jose",
+"q": [
+"San José"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_richmond_fairgrounds",
+"q": [
+"Richmond Fairgrounds",
+"Richmond Fairgrounds, Richmond"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_tri_city_speedway",
+"q": [
+"Tri-City Speedway",
+"Tri-City Speedway, High Point"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_oglethorpe_speedway",
+"q": [
+"Oglethorpe Speedway",
+"Oglethorpe Speedway, Savannah"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_forsyth_county_fairgrounds",
+"q": [
+"Forsyth County Fairgrounds",
+"Forsyth County Fairgrounds, Winston-Salem"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_willow_springs_speedway",
+"q": [
+"Willow Springs International Raceway",
+"Willow Springs International Motorsports Park",
+"Willow Springs Speedway",
+"Willow Springs Speedway, Lancaster"
+],
+"cc": "us",
+"ll": [
+34.875,
+-118.26444
+],
+"r": 3000
+},
+{
+"id": "m81s_eureka_speedway",
+"q": [
+"Eureka Speedway",
+"Eureka Speedway, Eureka"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_norfolk_speedway",
+"q": [
+"Norfolk Speedway",
+"Norfolk Speedway, Norfolk"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_coastal_speedway",
+"q": [
+"Coastal Speedway",
+"Coastal Speedway, Myrtle Beach"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_newport_speedway",
+"q": [
+"Newport Speedway",
+"Newport Speedway, Newport"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_lancaster_speedway",
+"q": [
+"Lancaster Speedway",
+"Lancaster Speedway, Lancaster"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_jacksonville_speedway",
+"q": [
+"Jacksonville Speedway",
+"Jacksonville Speedway, Jacksonville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_reading_fairgrounds",
+"q": [
+"Reading Fairgrounds",
+"Reading Fairgrounds, Reading"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_boyds_speedway",
+"q": [
+"Boyds Speedway",
+"Boyds Speedway, Ringgold"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_west_virginia_international_speedway",
+"q": [
+"West Virginia International Speedway",
+"West Virginia International Speedway, Huntington"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_harris_speedway",
+"q": [
+"Harris Speedway",
+"Harris Speedway, Harris"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_green_valley_raceway",
+"q": [
+"Green Valley Raceway",
+"Green Valley Raceway, Smithfield"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_continental_divide_raceway",
+"q": [
+"Continental Divide Raceways",
+"Continental Divide Raceway",
+"Continental Divide Raceway, Castle Rock"
+],
+"cc": "us",
+"ll": [
+39.33333,
+-104.88472
+],
+"r": 3000
+},
+{
+"id": "m81s_pacific_raceways",
+"q": [
+"Pacific Raceways",
+"Pacific Raceways",
+"Pacific Raceways, Kent"
+],
+"cc": "us",
+"ll": [
+47.32006,
+-122.14517
+],
+"r": 3000
+},
+{
+"id": "m81s_jefco_speedway",
+"q": [
+"Gresham Motorsports Park (Jefco Speedway)",
+"Jefco Speedway",
+"Jefco Speedway, Jefferson"
+],
+"cc": "us",
+"ll": [
+34.16667,
+-83.5525
+],
+"r": 3000
+},
+{
+"id": "m81s_albany_saratoga_speedway",
+"q": [
+"Albany-Saratoga Speedway",
+"Albany-Saratoga Speedway, Malta"
+],
+"cc": "us",
+"ll": [
+42.9885,
+-73.7821
+],
+"r": 3000
+},
+{
+"id": "m81s_international_raceway_park",
+"q": [
+"Ona Speedway (International Raceway Park)",
+"International Raceway Park",
+"International Raceway Park, Ona"
+],
+"cc": "us",
+"ll": [
+38.43927,
+-82.20099
+],
+"r": 3000
+},
+{
+"id": "m81s_rafaela",
+"q": [
+"Rafaela"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_daytona_international_raceway",
+"q": [
+"Daytona International Speedway",
+"Daytona International Speedway",
+"Daytona International Raceway",
+"Daytona International Raceway, Daytona Beach"
+],
+"cc": "us",
+"ll": [
+29.18556,
+-81.06944
+],
+"r": 3000
+},
+{
+"id": "m81s_pocono",
+"q": [
+"Pocono Raceway",
+"Pocono Raceway",
+"Pocono"
+],
+"cc": "us",
+"ll": [
+41.0611,
+-75.5084
+],
+"r": 3000
+},
+{
+"id": "m81s_nelson_ledges",
+"q": [
+"Nelson Ledges"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_charlotte",
+"q": [
+"Charlotte"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_hermanos_rodriguez",
+"q": [
+"Autodromo Hermanos Rodriguez",
+"Autodromo Hermanos Rodriguez",
+"Autódromo Hermanos Rodríguez",
+"Autódromo Hermanos Rodríguez, Mexico City"
+],
+"cc": "mx",
+"ll": [
+19.40611,
+-99.0925
+],
+"r": 3000
+},
+{
+"id": "m81s_caesars_palace",
+"q": [
+"Caesars Palace Grand Prix",
+"Caesars Palace"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_nishinippon",
+"q": [
+"Nishinippon"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_tampa_street_circuit",
+"q": [
+"Tampa Street Circuit"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_avus",
+"q": [
+"AVUS",
+"AVUS"
+],
+"cc": "de",
+"ll": [
+52.48056,
+13.25139
+],
+"r": 3000
+},
+{
+"id": "m81s_wunstorf",
+"q": [
+"Wunstorf Air Base",
+"Wunstorf"
+],
+"cc": "de",
+"ll": [
+52.45472,
+9.42889
+],
+"r": 4000
+},
+{
+"id": "m81s_norisring",
+"q": [
+"Norisring",
+"Norisring"
+],
+"cc": "de",
+"ll": [
+49.43139,
+11.125
+],
+"r": 4000
+},
+{
+"id": "m81s_diepholz",
+"q": [
+"Diepholz"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_trois_rivieres",
+"q": [
+"Circuit Trois-Rivieres",
+"Circuit Trois-Rivières",
+"Circuit Trois-Rivières, Trois-Rivières"
+],
+"cc": "us",
+"ll": [
+46.3475,
+-72.55861
+],
+"r": 4000
+},
+{
+"id": "m81s_autopolis",
+"q": [
+"Autopolis",
+"Autopolis"
+],
+"cc": "jp",
+"ll": [
+33.03694,
+130.97303
+],
+"r": 3000
+},
+{
+"id": "m81s_new_orleans_street_course",
+"q": [
+"New Orleans street course"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_snetterton",
+"q": [
+"Snetterton",
+"Snetterton Circuit",
+"Snetterton"
+],
+"cc": "gb",
+"ll": [
+52.46639,
+0.94833
+],
+"r": 3000
+},
+{
+"id": "m81s_oulton_park",
+"q": [
+"Oulton Park",
+"Oulton Park",
+"Oulton Park (International)",
+"Oulton Park (Fosters)"
+],
+"cc": "gb",
+"ll": [
+53.1775,
+-2.61444
+],
+"r": 3000
+},
+{
+"id": "m81s_toronto",
+"q": [
+"Toronto"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_knockhill",
+"q": [
+"Knockhill Racing Circuit",
+"Knockhill"
+],
+"cc": "gb",
+"ll": [
+56.12886,
+-3.50352
+],
+"r": 3000
+},
+{
+"id": "m81s_thruxton",
+"q": [
+"Thruxton Circuit",
+"Thruxton Circuit",
+"Thruxton"
+],
+"cc": "gb",
+"ll": [
+51.21028,
+-1.60056
+],
+"r": 3000
+},
+{
+"id": "m81s_dover_international_speedway",
+"q": [
+"Dover Motor Speedway",
+"Dover Motor Speedway",
+"Dover International Speedway",
+"Dover International Speedway, Dover"
+],
+"cc": "us",
+"ll": [
+39.19,
+-75.53
+],
+"r": 3000
+},
+{
+"id": "m81s_la_to_phoenix",
+"q": [
+"LA to Phoenix"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_jacksonville",
+"q": [
+"Jacksonville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bakersfield",
+"q": [
+"Bakersfield"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_brighton_beach",
+"q": [
+"Brighton Beach"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_glendale",
+"q": [
+"Glendale"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_venice",
+"q": [
+"Venice"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_tucson",
+"q": [
+"Tucson"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_oklahoma_city",
+"q": [
+"Oklahoma City"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_burlington",
+"q": [
+"Burlington"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_miami_fulford_speedway",
+"q": [
+"Miami Fulford Speedway",
+"Miami Fulford Speedway, Fulford"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_akron",
+"q": [
+"Akron"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bridgeville",
+"q": [
+"Bridgeville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_roby",
+"q": [
+"Roby"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_oakland",
+"q": [
+"Oakland"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mines_field",
+"q": [
+"Mines Field"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bainbridge",
+"q": [
+"Bainbridge"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_del_mar",
+"q": [
+"Del Mar"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_pikes_peak_highway",
+"q": [
+"Pikes Peak Highway",
+"Pikes Peak Highway, Pikes Peak"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_syracuse_mile",
+"q": [
+"Syracuse Mile",
+"Syracuse Mile, Syracuse"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_winchester_speedway",
+"q": [
+"Winchester Speedway",
+"Winchester Speedway, Winchester"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_columbus_speedway",
+"q": [
+"Columbus Speedway",
+"Columbus Speedway, Columbus"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bainbridge_speedway",
+"q": [
+"Bainbridge Speedway",
+"Bainbridge Speedway, Bainbridge"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_air_base_speedway",
+"q": [
+"Air Base Speedway",
+"Air Base Speedway, Air Base"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_pine_grove_speedway",
+"q": [
+"Pine Grove Speedway",
+"Pine Grove Speedway, Shippenville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_hayloft_speedway",
+"q": [
+"Hayloft Speedway",
+"Hayloft Speedway, Augusta"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_stamford_park",
+"q": [
+"Stamford Park",
+"Stamford Park, Niagara Falls"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_raleigh",
+"q": [
+"Raleigh"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_shangri_la_motor_speedway",
+"q": [
+"Tioga Motorsports Park",
+"Shangri-La Speedway",
+"Shangri-La Motor Speedway",
+"Shangri-La Motor Speedway, Tioga"
+],
+"cc": "us",
+"ll": [
+42.0933,
+-76.2828
+],
+"r": 3000
+},
+{
+"id": "m81s_monroe_speedway",
+"q": [
+"Monroe Speedway",
+"Monroe Speedway, Monroe"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_playland_park_speedway",
+"q": [
+"Playland Park Speedway",
+"Playland Park Speedway, South Bend"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_harnett_speedway",
+"q": [
+"Harnett Speedway",
+"Harnett Speedway, Spring Lake"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_powell_motor_speedway",
+"q": [
+"Powell Motor Speedway",
+"Powell Motor Speedway, Columbus"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_louisiana_fairgrounds",
+"q": [
+"Louisiana Fairgrounds",
+"Louisiana Fairgrounds, Shreveport"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_five_flags_speedway",
+"q": [
+"Five Flags Speedway",
+"Five Flags Speedway, Pensacola"
+],
+"cc": "us",
+"ll": [
+30.50389,
+-87.30833
+],
+"r": 3000
+},
+{
+"id": "m81s_rapid_valley_speedway",
+"q": [
+"Rapid Valley Speedway",
+"Rapid Valley Speedway, Rapid City"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_lincoln_city_fairgrounds",
+"q": [
+"Lincoln City Fairgrounds",
+"Lincoln City Fairgrounds, North Platte"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_davenport_speedway",
+"q": [
+"Davenport Speedway",
+"Davenport Speedway, Davenport"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_princess_anne_speedway",
+"q": [
+"Princess Anne Speedway",
+"Princess Anne Speedway, Virginia Beach"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bloomsburg_fairgrounds",
+"q": [
+"Bloomsburg Fairgrounds",
+"Bloomsburg Fairgrounds, Bloomsburg"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sharon_speedway",
+"q": [
+"Sharon Speedway",
+"Sharon Speedway, Sharon"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_linden_airport",
+"q": [
+"Linden Airport",
+"Linden Airport, Linden"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_williams_grove_speedway",
+"q": [
+"Williams Grove Speedway",
+"Williams Grove Speedway, Mechanicsburg"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_santa_fe_speedway",
+"q": [
+"Santa Fe Speedway",
+"Santa Fe Speedway, Willow Springs"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_corbin_speedway",
+"q": [
+"Corbin Speedway",
+"Corbin Speedway, Corbin"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_las_vegas_road_oval",
+"q": [
+"Las Vegas road/oval (Silver State Century)",
+"Las Vegas road/oval (Silver State Century), Las Vegas"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_tucson_rodeo_grounds",
+"q": [
+"Tucson Rodeo Grounds",
+"Tucson Rodeo Grounds, Tucson"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_airborne_speedway",
+"q": [
+"Airborne Speedway",
+"Airborne Speedway, Plattsburgh"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_las_vegas_park_speedway",
+"q": [
+"Las Vegas Park Speedway",
+"Las Vegas Park Speedway, Las Vegas"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_merced_fairgrounds",
+"q": [
+"Merced Fairgrounds",
+"Merced Fairgrounds, Merced"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_soldier_field",
+"q": [
+"Soldier Field",
+"Soldier Field, Chicago"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_oklahoma_state_fairgrounds",
+"q": [
+"Oklahoma State Fairgrounds",
+"Oklahoma State Fairgrounds, Oklahoma City"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_chisholm_speedway",
+"q": [
+"Chisholm Speedway",
+"Chisholm Speedway, Montgomery"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_titusville_cocoa_speedway",
+"q": [
+"Titusville-Cocoa Speedway",
+"Titusville-Cocoa Speedway, Titusville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_rural_exposition_fairgrounds",
+"q": [
+"Rural Exposition Fairgrounds",
+"Rural Exposition Fairgrounds, Richmond"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_capital_speedway",
+"q": [
+"Capital Speedway",
+"Capital Speedway, Sacramento"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_kitsap_county_airport",
+"q": [
+"Kitsap County Airport",
+"Kitsap County Airport, Bremerton"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_santa_clara_fairgrounds",
+"q": [
+"Santa Clara Fairgrounds",
+"Santa Clara Fairgrounds, San Jose"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_newberry_speedway",
+"q": [
+"Newberry Speedway",
+"Newberry Speedway, Newberry"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_new_bradford_speedway",
+"q": [
+"New Bradford Speedway",
+"New Bradford Speedway, Bradford"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mccormick_field",
+"q": [
+"McCormick Field",
+"McCormick Field, Asheville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_state_line_speedway",
+"q": [
+"State Line Speedway",
+"State Line Speedway, Busti"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_canadian_exposition_stadium",
+"q": [
+"Canadian Exposition Stadium",
+"Canadian Exposition Stadium, Toronto"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_civic_stadium",
+"q": [
+"Civic Stadium",
+"Civic Stadium, Buffalo"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_wall_stadium",
+"q": [
+"Wall Stadium Speedway",
+"Wall Stadium",
+"Wall Stadium, Wall"
+],
+"cc": "us",
+"ll": [
+40.17528,
+-74.11528
+],
+"r": 3000
+},
+{
+"id": "m81s_gastonia_fairgrounds",
+"q": [
+"Gastonia Fairgrounds",
+"Gastonia Fairgrounds, Gastonia"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_salisbury_speedway",
+"q": [
+"Salisbury Speedway",
+"Salisbury Speedway, Salisbury"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_montgomery_air_base",
+"q": [
+"Montgomery Air Base",
+"Montgomery Air Base, Montgomery"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_dixie_speedway",
+"q": [
+"Dixie Speedway",
+"Dixie Speedway, Birmingham"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_gamecock_speedway",
+"q": [
+"Gamecock Speedway",
+"Gamecock Speedway, Sumter"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_charlotte_fairgrounds",
+"q": [
+"Charlotte Fairgrounds",
+"Charlotte Fairgrounds, Charlotte"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_norwood_arena",
+"q": [
+"Norwood Arena",
+"Norwood Arena, Norwood"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_hartsville_speedway",
+"q": [
+"Hartsville Speedway",
+"Hartsville Speedway, Hartsville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_huntsville_speedway",
+"q": [
+"Huntsville Speedway",
+"Huntsville Speedway, Huntsville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_golden_gate_speedway",
+"q": [
+"Golden Gate Speedway",
+"Golden Gate Speedway, Tampa"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_augusta_international_raceway",
+"q": [
+"Augusta International Raceway",
+"Augusta International Raceway, Augusta"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_langley_speedway",
+"q": [
+"Langley Speedway",
+"Langley Speedway, Hampton"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_starlite_speedway",
+"q": [
+"Starlite Speedway",
+"Starlite Speedway, Monroe"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_marlboro_park_speedway",
+"q": [
+"Marlboro Park Speedway",
+"Marlboro Park Speedway, Upper Marlboro"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_stardust_raceway",
+"q": [
+"Stardust International Raceway",
+"Stardust Raceway",
+"Stardust Raceway, Spring Valley"
+],
+"cc": "us",
+"ll": [
+36.10778,
+-115.2525
+],
+"r": 3000
+},
+{
+"id": "m81s_marlboro_speedway",
+"q": [
+"Marlboro Speedway",
+"Marlboro Speedway, Upper Marlboro"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_crows_landing_naval_auxiliary_air_statio",
+"q": [
+"Crows Landing Naval Auxiliary Air Station",
+"Crows Landing Naval Auxiliary Air Station, Crows Landing"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_war_bonnet_raceway_park",
+"q": [
+"War Bonnet Raceway Park",
+"War Bonnet Raceway Park, Mannford"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_meadowdale_international_raceway",
+"q": [
+"Meadowdale International Raceway",
+"Meadowdale International Raceway, Carpentersville"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sedalia",
+"q": [
+"Sedalia"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_edmonton_international_speedway",
+"q": [
+"Edmonton International Speedway",
+"Edmonton International Speedway, Edmonton"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_meyer_speedway",
+"q": [
+"Meyer Speedway",
+"Meyer Speedway, Houston"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_naval_air_station_olathe",
+"q": [
+"Naval Air Station Olathe",
+"Naval Air Station Olathe, Olathe"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_alabama_international_speedway",
+"q": [
+"Alabama International Speedway"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bryar_motorsport_park",
+"q": [
+"Bryar Motorsport Park",
+"Bryar Motorsport Park, Loudon"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sanair",
+"q": [
+"Sanair",
+"Sanair Super Speedway",
+"Sanair"
+],
+"cc": "us",
+"ll": [
+45.5291,
+-72.8837
+],
+"r": 3000
+},
+{
+"id": "m81s_edmonton",
+"q": [
+"Edmonton",
+"Edmonton, Edmonton"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_magdalena_mixhuca",
+"q": [
+"Autódromo Hermanos Rodríguez",
+"Autodromo Hermanos Rodriguez",
+"Magdalena Mixhuca"
+],
+"cc": "us",
+"ll": [
+19.40611,
+-99.0925
+],
+"r": 3000
+},
+{
+"id": "m81s_hallett",
+"q": [
+"Hallett Motor Racing Circuit",
+"Hallett"
+],
+"cc": "us",
+"ll": [
+36.22111,
+-96.59306
+],
+"r": 3000
+},
+{
+"id": "m81s_mont_tremblant",
+"q": [
+"Circuit Mont-Tremblant",
+"Circuit Mont-Tremblant",
+"Mont Tremblant",
+"Mont-Tremblant"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_silverstone_circuit",
+"q": [
+"Silverstone Circuit",
+"Silverstone Circuit, Silverstone"
+],
+"cc": "gb",
+"ll": [
+52.071,
+-1.016
+],
+"r": 3000
+},
+{
+"id": "m81s_golden_state_international_raceway",
+"q": [
+"Golden State International Raceway"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_summit_point_motorsports_park",
+"q": [
+"Summit Point Raceway",
+"Summit Point Motorsports Park"
+],
+"cc": "us",
+"ll": [
+39.23439,
+-77.97529
+],
+"r": 3000
+},
+{
+"id": "m81s_kent",
+"q": [
+"Kent"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_palm_beach",
+"q": [
+"Palm Beach"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_caesars_palace_grand_prix",
+"q": [
+"Caesars Palace Grand Prix",
+"Caesars Palace Grand Prix, Las Vegas"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_daytona",
+"q": [
+"Daytona International Speedway",
+"Daytona",
+"Daytona, Daytona Beach"
+],
+"cc": "us",
+"ll": [
+29.18556,
+-81.06944
+],
+"r": 3000
+},
+{
+"id": "m81s_green_valley",
+"q": [
+"Green Valley Raceway",
+"Green Valley",
+"Green Valley, Smithfield"
+],
+"cc": "us",
+"ll": [
+32.89667,
+-97.21028
+],
+"r": 3000
+},
+{
+"id": "m81s_las_vegas",
+"q": [
+"Las Vegas",
+"Las Vegas, Las Vegas"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_firebird",
+"q": [
+"Firebird Motorsports Park",
+"Firebird Raceway (Arizona)",
+"Firebird"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_st_louis",
+"q": [
+"St. Louis"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_tamiami_park",
+"q": [
+"Tamiami Park"
+],
+"cc": "us",
+"ll": [
+25.74972,
+-80.37917
+],
+"r": 4000
+},
+{
+"id": "m81s_firebird_international_raceway",
+"q": [
+"Firebird Motorsports Park",
+"Firebird Raceway (Arizona)",
+"Firebird International Raceway"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_memphis",
+"q": [
+"Memphis"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_niagara_falls",
+"q": [
+"Niagara Falls"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_meadowlands",
+"q": [
+"Meadowlands Grand Prix",
+"Meadowlands"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_nishinihon",
+"q": [
+"Nishinihon",
+"Nishinihon (Mine)"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_topeka",
+"q": [
+"Topeka"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_phoenix_street_circuit",
+"q": [
+"Phoenix Street Circuit",
+"Phoenix Street Circuit, Phoenix"
+],
+"cc": "us",
+"ll": [
+33.44792,
+-112.07458
+],
+"r": 4000
+},
+{
+"id": "m81s_mainz_finthen",
+"q": [
+"Flugplatz Mainz-Finthen",
+"Mainz-Finthen"
+],
+"cc": "de",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_addison_airport_circuit",
+"q": [
+"Addison Airport Circuit",
+"Addison Airport Circuit, Addison"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_zandvoort",
+"q": [
+"Circuit Zandvoort",
+"Zandvoort (non-championship)",
+"Zandvoort"
+],
+"cc": "nl",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_jyllandsringen",
+"q": [
+"Jyllandsringen",
+"Jyllands-Ringen",
+"Jyllandsringen (non-championship)"
+],
+"cc": "dk",
+"ll": [
+56.17556,
+9.66083
+],
+"r": 3000
+},
+{
+"id": "m81s_meadowlands_sports_complex",
+"q": [
+"Meadowlands Grand Prix",
+"Meadowlands Sports Complex"
+],
+"cc": "us",
+"ll": null,
+"r": 4000
+},
+{
+"id": "m81s_des_moines_grand_prix",
+"q": [
+"Des Moines Grand Prix",
+"Des Moines Grand Prix, Des Moines"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_denver_street_circuit",
+"q": [
+"Denver Street Circuit",
+"Denver Street Circuit, Denver"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_st_petersburg_street_circuit",
+"q": [
+"St. Petersburg Street Circuit",
+"St. Petersburg Street Circuit, St. Petersburg"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_new_orleans_street_circuit",
+"q": [
+"New Orleans Street Circuit"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_college_station",
+"q": [
+"College Station"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_amaroo_park_raceway",
+"q": [
+"Amaroo Park",
+"Amaroo Park Raceway"
+],
+"cc": "au",
+"ll": [
+-33.65083,
+150.93361
+],
+"r": 3000
+},
+{
+"id": "m81s_sandown_international_raceway",
+"q": [
+"Sandown Raceway",
+"Sandown International Raceway"
+],
+"cc": "au",
+"ll": [
+-37.95083,
+145.16722
+],
+"r": 3000
+},
+{
+"id": "m81s_symmons_plains_raceway",
+"q": [
+"Symmons Plains Raceway"
+],
+"cc": "au",
+"ll": [
+-41.65944,
+147.25278
+],
+"r": 3000
+},
+{
+"id": "m81s_winton_motor_raceway",
+"q": [
+"Winton Motor Raceway"
+],
+"cc": "au",
+"ll": [
+-36.51833,
+146.0875
+],
+"r": 3000
+},
+{
+"id": "m81s_lakeside_international_raceway",
+"q": [
+"Lakeside International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_eastern_creek_raceway",
+"q": [
+"Eastern Creek Raceway",
+"Sydney Motorsport Park",
+"Eastern Creek Raceway"
+],
+"cc": "au",
+"ll": [
+-33.80417,
+150.87056
+],
+"r": 3000
+},
+{
+"id": "m81s_mallala_motor_sport_park",
+"q": [
+"Mallala Motor Sport Park"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_wanneroo_raceway",
+"q": [
+"Barbagallo Raceway",
+"Wanneroo Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_oran_park_raceway",
+"q": [
+"Oran Park Raceway"
+],
+"cc": "au",
+"ll": [
+-34.00611,
+150.73389
+],
+"r": 3000
+},
+{
+"id": "m81s_daytona_international_speedway_road_cour",
+"q": [
+"Daytona International Speedway",
+"Daytona International Speedway Road Course",
+"Daytona International Speedway Road Course, Daytona Beach"
+],
+"cc": "us",
+"ll": [
+29.18556,
+-81.06944
+],
+"r": 3000
+},
+{
+"id": "m81s_atlanta_motor_speedway_roval",
+"q": [
+"Atlanta Motor Speedway",
+"Atlanta Motor Speedway Roval"
+],
+"cc": "us",
+"ll": [
+33.38349,
+-84.31786
+],
+"r": 3000
+},
+{
+"id": "m81s_nurburgring_nordschleife",
+"q": [
+"Nürburgring Nordschleife",
+"Nürburgring-Nordschleife"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_watkins_glen_international_short_course",
+"q": [
+"Watkins Glen International Short Course"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_pembrey",
+"q": [
+"Pembrey Circuit",
+"Pembrey"
+],
+"cc": "gb",
+"ll": [
+51.70556,
+-4.32056
+],
+"r": 3000
+},
+{
+"id": "m81s_alemannenring",
+"q": [
+"Alemannenring"
+],
+"cc": "de",
+"ll": [
+47.75556,
+8.87361
+],
+"r": 4000
+},
+{
+"id": "m81s_miami",
+"q": [
+"Miami"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bayfront_park_street_circuit_miami",
+"q": [
+"Bayfront Park (Miami)",
+"Bayfront Park street circuit (1985-87) / Miami",
+"Bayfront Park street circuit (1985-87) / Miami, Miami"
+],
+"cc": "us",
+"ll": [
+25.775,
+-80.186
+],
+"r": 4000
+},
+{
+"id": "m81s_albacete",
+"q": [
+"Circuito de Albacete",
+"Albacete"
+],
+"cc": "es",
+"ll": [
+39.00782,
+-1.7959
+],
+"r": 3000
+},
+{
+"id": "m81s_cfb_shearwater",
+"q": [
+"CFB Shearwater"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_tokachi",
+"q": [
+"Tokachi"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_dallas_street_circuit",
+"q": [
+"Dallas Street Circuit"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_belle_isle_park",
+"q": [
+"Belle Isle Park"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_chicago_motor_speedway",
+"q": [
+"Chicago Motor Speedway",
+"Chicago Motor Speedway, Cicero"
+],
+"cc": "us",
+"ll": [
+41.83056,
+-87.74861
+],
+"r": 3000
+},
+{
+"id": "m81s_grand_rapids_street_circuit",
+"q": [
+"Grand Rapids street circuit"
+],
+"cc": "us",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_aintree_motor_racing_circuit",
+"q": [
+"Aintree Motor Racing Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mallory_park",
+"q": [
+"Mallory Park"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_goodwood_circuit",
+"q": [
+"Goodwood Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_snetterton_motor_racing_circuit",
+"q": [
+"Snetterton Motor Racing Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_crystal_palace",
+"q": [
+"Crystal Palace"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_crystal_palace_circuit",
+"q": [
+"Crystal Palace Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_thruxton_circuit",
+"q": [
+"Thruxton Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_croft_circuit",
+"q": [
+"Croft Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_ingliston",
+"q": [
+"Ingliston"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_birmingham_superprix",
+"q": [
+"Birmingham Superprix"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_snetterton_circuit",
+"q": [
+"Snetterton Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_knockhill_circuit",
+"q": [
+"Knockhill Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_pembrey_circuit",
+"q": [
+"Pembrey Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_knockhill_racing_circuit",
+"q": [
+"Knockhill Racing Circuit"
+],
+"cc": "gb",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_gnoo_blas_motor_racing_circuit",
+"q": [
+"Gnoo Blas Motor Racing Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_lowood_airfield_circuit",
+"q": [
+"Lowood Airfield Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_longford_circuit",
+"q": [
+"Longford Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mallala_race_circuit",
+"q": [
+"Mallala Race Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sandown_raceway",
+"q": [
+"Sandown Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mount_panorama_circuit",
+"q": [
+"Mount Panorama Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_lakeside_circuit",
+"q": [
+"Lakeside Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_warwick_farm_circuit",
+"q": [
+"Warwick Farm circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_calder_raceway",
+"q": [
+"Calder Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_surfers_paradise_motor_racing_circuit",
+"q": [
+"Surfers Paradise Motor Racing Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_calder_park_raceway",
+"q": [
+"Calder Park Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_warwick_farm_raceway",
+"q": [
+"Warwick Farm Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_symmons_plains_racing_circuit",
+"q": [
+"Symmons Plains Racing Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_surfers_paradise_international_raceway",
+"q": [
+"Surfers Paradise International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_adelaide_international_raceway",
+"q": [
+"Adelaide International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_wanneroo_park",
+"q": [
+"Wanneroo Park"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_amaroo_park",
+"q": [
+"Amaroo Park"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_symmons_plains",
+"q": [
+"Symmons Plains"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_calder",
+"q": [
+"Calder"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_oran_park",
+"q": [
+"Oran Park"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sandown",
+"q": [
+"Sandown"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_lakeside",
+"q": [
+"Lakeside"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_phillip_island",
+"q": [
+"Phillip Island"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_silver_jubilee_trophy_adelaide_internati",
+"q": [
+"Silver Jubilee Trophy Adelaide International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_the_governor_s_trophy_lakeside_internati",
+"q": [
+"The Governor's Trophy Lakeside International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_hang_ten_400_sandown_international_racew",
+"q": [
+"Hang Ten 400 Sandown International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_rothmans_250_adelaide_international_race",
+"q": [
+"Rothmans 250 Adelaide International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_rothmans_300_surfers_paradise_internatio",
+"q": [
+"Rothmans 300 Surfers Paradise International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_ready_plan_insurance_phillip_island_500k",
+"q": [
+"Ready Plan Insurance Phillip Island 500K Phillip Island Grand Prix Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_round_7_presented_by_rothmans_lakeside",
+"q": [
+"Round 7 Presented by Rothmans Lakeside"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sandown_park",
+"q": [
+"Sandown Park"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_surfers_paradise",
+"q": [
+"Surfers Paradise"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_surfers_paradise_raceway",
+"q": [
+"Surfers Paradise Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_arco_cup_oran_park_raceway",
+"q": [
+"ARCO Cup Oran Park Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_walpamur_cup_wanneroo_park",
+"q": [
+"Walpamur Cup Wanneroo Park"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mazda_dealers_of_south_aus_race_adelaide",
+"q": [
+"Mazda Dealers of South AUS Race Adelaide International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_wanneroo_park_raceway",
+"q": [
+"Wanneroo Park Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_barbagallo_raceway",
+"q": [
+"Barbagallo Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_phillip_island_grand_prix_circuit",
+"q": [
+"Phillip Island Grand Prix Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sandown_international_motor_raceway",
+"q": [
+"Sandown International Motor Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_symmons_plains_international_raceway",
+"q": [
+"Symmons Plains International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_hidden_valley_raceway",
+"q": [
+"Hidden Valley Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_oran_park_international_raceway",
+"q": [
+"Oran Park International Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sensational_adelaide_500_adelaide_street",
+"q": [
+"Sensational Adelaide 500 Adelaide Street Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_queensland_raceway",
+"q": [
+"Queensland Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_queensland_500_queensland_raceway",
+"q": [
+"Queensland 500 Queensland Raceway"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_fai_1000_mount_panorama_circuit",
+"q": [
+"FAI 1000 Mount Panorama Circuit"
+],
+"cc": "au",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_schauinsland",
+"q": [
+"Schauinsland"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_kassel_calden",
+"q": [
+"Kassel-Calden"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sauerland",
+"q": [
+"Sauerland"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bergischer_lowe_zolder",
+"q": [
+"Bergischer Löwe Zolder"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_westfalen_pokal_zolder",
+"q": [
+"Westfalen Pokal Zolder"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_salzburgring",
+"q": [
+"Salzburgring"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_kreuzritter_rennen_spa_francorchamps",
+"q": [
+"Kreuzritter-Rennen Spa-Francorchamps"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_imola",
+"q": [
+"Imola"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_osterreichring",
+"q": [
+"Österreichring"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_erding",
+"q": [
+"Erding"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_siegerlandring",
+"q": [
+"Siegerlandring"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_bergischer_lowe_circuit_zolder",
+"q": [
+"Bergischer Löwe Circuit Zolder"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_flugplatz_mainz_finthen",
+"q": [
+"Flugplatz Mainz-Finthen"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_fliegerhorst_wunstorf",
+"q": [
+"Fliegerhorst Wunstorf"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_fliegerhorst_diepholz",
+"q": [
+"Fliegerhorst Diepholz"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_westfalenpokal_rennen_circuit_zolder",
+"q": [
+"Westfalenpokal-Rennen Circuit Zolder"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_fliegerhorst_erding",
+"q": [
+"Fliegerhorst Erding"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_grenzland_preis_circuit_zolder",
+"q": [
+"Grenzland-Preis Circuit Zolder"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_100_meilen_von_brunn_automotodrom_brno",
+"q": [
+"100 Meilen von Brünn Automotodrom Brno"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_rundstreckenrennen_hungaroring_hungarori",
+"q": [
+"Rundstreckenrennen Hungaroring Hungaroring"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_itr_cup_brunn_automotodrom_brno",
+"q": [
+"ITR-Cup Brünn Automotodrom Brno"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_grand_prix_brno_automotodrom_brno",
+"q": [
+"Grand Prix Brno Automotodrom Brno"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_internazionale_del_mugello",
+"q": [
+"Autodromo Internazionale del Mugello"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_c1_thunder_helsinki_thunder",
+"q": [
+"C1 Thunder Helsinki Thunder"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_do_estoril",
+"q": [
+"Circuito do Estoril"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_de_nevers_magny_cours",
+"q": [
+"Circuit de Nevers Magny-Cours"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_helsinki_thunder",
+"q": [
+"Helsinki Thunder"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_jose_carlos_pace",
+"q": [
+"Autódromo José Carlos Pace"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_suzuka_international_racing_course",
+"q": [
+"Suzuka International Racing Course"
+],
+"cc": "de",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_suzuka_circuit",
+"q": [
+"Suzuka Circuit"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_fuji_speedway",
+"q": [
+"Fuji Speedway"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mine_circuit",
+"q": [
+"Mine Circuit"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_sportsland_sugo",
+"q": [
+"Sportsland SUGO"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_tokachi_international_speedway",
+"q": [
+"Tokachi International Speedway"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_suzuka_east_circuit",
+"q": [
+"Suzuka-East Circuit"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_ti",
+"q": [
+"TIサーキット英田"
+],
+"cc": "jp",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_di_magione",
+"q": [
+"Autodromo di Magione"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_nazionale_monza",
+"q": [
+"Autodromo Nazionale Monza"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_del_levante",
+"q": [
+"Autodromo del Levante"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_internazionale_misano",
+"q": [
+"Circuito Internazionale Misano"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_enzo_e_dino_ferrari",
+"q": [
+"Autodromo Enzo e Dino Ferrari"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_di_pergusa",
+"q": [
+"Autodromo di Pergusa"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_riccardo_paletti_di_varano",
+"q": [
+"Autodromo Riccardo Paletti di Varano"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_aci_vallelunga_circuit",
+"q": [
+"ACI Vallelunga Circuit"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_binetto",
+"q": [
+"Binetto"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_monza",
+"q": [
+"Monza"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_varano_de_melegari",
+"q": [
+"Varano De Melegari"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vallelunga",
+"q": [
+"Vallelunga"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_magione",
+"q": [
+"Magione"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_pergusa",
+"q": [
+"Pergusa"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_misano_adriatico",
+"q": [
+"Misano Adriatico"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mugello",
+"q": [
+"Mugello"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_dell_umbria",
+"q": [
+"Autodromo dell'Umbria"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_internazionale_santamonica",
+"q": [
+"Circuito Internazionale Santamonica"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_riccardo_paletti",
+"q": [
+"Autodromo Riccardo Paletti"
+],
+"cc": "it",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_de_nogaro",
+"q": [
+"Circuit de Nogaro"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_de_ledenon",
+"q": [
+"Circuit de Lédenon"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_grand_prix_de_pau",
+"q": [
+"Grand Prix de Pau"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_du_val_de_vienne",
+"q": [
+"Circuit du Val de Vienne"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_charade_circuit",
+"q": [
+"Charade Circuit"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_d_albi",
+"q": [
+"Circuit d'Albi"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodrome_de_linas_monthlery",
+"q": [
+"Autodrome de Linas-Monthléry"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_karlskoga_gellerasen",
+"q": [
+"Karlskoga-Gelleråsen"
+],
+"cc": "se",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_falkenberg",
+"q": [
+"Falkenberg"
+],
+"cc": "se",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_ring_knutstorp",
+"q": [
+"Ring Knutstorp"
+],
+"cc": "se",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_kinnekulle",
+"q": [
+"Kinnekulle"
+],
+"cc": "se",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_anderstorp",
+"q": [
+"Anderstorp"
+],
+"cc": "se",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_spa_francorchamps",
+"q": [
+"Spa-Francorchamps"
+],
+"cc": "be",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_chimay",
+"q": [
+"Chimay"
+],
+"cc": "be",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_nogaro",
+"q": [
+"Nogaro"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_magny_cours",
+"q": [
+"Magny-Cours"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_de_dijon_prenois",
+"q": [
+"Circuit de Dijon-Prenois"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_pau",
+"q": [
+"Pau"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_le_castellet",
+"q": [
+"Le Castellet"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_petit_le_mans",
+"q": [
+"Petit Le Mans"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodrome_de_linas_montlhery",
+"q": [
+"Autodrome de Linas-Montlhéry"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_de_croix_en_ternois",
+"q": [
+"Circuit de Croix-en-Ternois"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_bugatti",
+"q": [
+"Circuit Bugatti"
+],
+"cc": "fr",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_24_hours_of_spa",
+"q": [
+"24 Hours of Spa"
+],
+"cc": "be",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_luxembourg_colmar_berg",
+"q": [
+"Luxembourg Colmar-Berg"
+],
+"cc": "be",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_de_jerez",
+"q": [
+"Circuito de Jerez"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_del_jarama",
+"q": [
+"Circuito del Jarama"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_de_barcelona_catalunya",
+"q": [
+"Circuit de Barcelona-Catalunya"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_de_albacete",
+"q": [
+"Circuito de Albacete"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_de_calafat",
+"q": [
+"Circuit de Calafat"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_barcelona",
+"q": [
+"Barcelona"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_estoril",
+"q": [
+"Estoril"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_calafat",
+"q": [
+"Calafat"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_jerez",
+"q": [
+"Jerez"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_arctic_circle_raceway",
+"q": [
+"Arctic Circle Raceway"
+],
+"cc": "se",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuit_de_cataluna",
+"q": [
+"Circuit de Cataluña"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_de_calafat",
+"q": [
+"Circuito de Calafat"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_guadalope",
+"q": [
+"Circuito Guadalope"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_de_cartagena",
+"q": [
+"Circuito de Cartagena"
+],
+"cc": "es",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_1000_millas_argentinas",
+"q": [
+"1000 Millas Argentinas"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_santa_fe",
+"q": [
+"Vuelta de Santa Fe"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_entre_rios",
+"q": [
+"Vuelta de Entre Ríos"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_cuadro_nacional_san_rafael",
+"q": [
+"Circuito Cuadro Nacional San Rafael"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_olavarria",
+"q": [
+"Vuelta de Olavarría"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_5_o_premio_mar_y_sierras",
+"q": [
+"5.º Premio Mar y Sierras"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vinas_y_sierras_mendoza",
+"q": [
+"Viñas y Sierras-Mendoza"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_general_pico",
+"q": [
+"Vuelta de General Pico"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_cordoba",
+"q": [
+"Vuelta de Córdoba"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_del_chaco",
+"q": [
+"Vuelta del Chaco"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_premio_paso_de_los_andes",
+"q": [
+"Premio Paso de los Andes"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_rojas",
+"q": [
+"Vuelta de Rojas"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_tandil",
+"q": [
+"Vuelta de Tandil (No ganadores)"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_c_rivadavia_pto_deseado",
+"q": [
+"Vuelta C.Rivadavia - Pto.Deseado"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_mar_del_plata",
+"q": [
+"Mar del Plata (No ganadores)"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_gran_premio_argentino",
+"q": [
+"Gran Premio Argentino"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_500_millas_del_rio_diamante",
+"q": [
+"500 Millas del Río Diamante"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_salto",
+"q": [
+"Vuelta de Salto"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_bragado",
+"q": [
+"Vuelta de Bragado"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_chivilcoy",
+"q": [
+"Vuelta de Chivilcoy"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_pergamino",
+"q": [
+"Vuelta de Pergamino"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_salta",
+"q": [
+"Vuelta de Salta"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_vuelta_de_hughes",
+"q": [
+"Vuelta de Hughes"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_oscar_y_juan_galvez",
+"q": [
+"Autódromo Oscar y Juan Gálvez"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_jesus_maria_la_cumbre",
+"q": [
+"Jesús María-La Cumbre"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_de_allen",
+"q": [
+"Autódromo de Allen"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_de_alta_gracia",
+"q": [
+"Autódromo de Alta Gracia"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_capilla_del_monte_cordoba",
+"q": [
+"Capilla del Monte-Córdoba"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_de_maggiolo",
+"q": [
+"Autódromo de Maggiolo"
+],
+"cc": "ar",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_gp_de_viamao",
+"q": [
+"GP de Viamão (Autódromo Internacional de Tarumã, RS)"
+],
+"cc": "br",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_autodromo_de_taruma",
+"q": [
+"Autódromo de Tarumã (Rio Grande do Sul)"
+],
+"cc": "br",
+"ll": null,
+"r": 3000
+},
+{
+"id": "m81s_circuito_da_guia",
+"q": [
+"Circuito da Guia",
+"Circuito da Guia, Macau"
+],
+"cc": "mo",
+"ll": null,
+"r": 3000
+}
+]
