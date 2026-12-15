@@ -211186,6 +211186,142 @@
     "Ballanard Road"
    ],
    "about": "Short Highroads Course, остров Мэн (Турист Трофи 1906–1907): старт у Вудлендс (Quarterbridge Road) — A1 через Юнион-Миллс, Кросби и Баллакрейн в Пил — A4 берегом в Кёрк-Майкл — A3 через Баллау и Салби в Рамси — Горная дорога A18 — Кронк-ни-Мона — A21, A22, Брэй-Хилл (A2); без петли Сэндигейт; круг по дорогам OpenStreetMap (данные © участники OSM, ODbL), порядок дорог — https://en.wikipedia.org/wiki/Highroads_Course — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_savannah11",
+   "name": "Саванна, круг Vanderbilt Cup и Grand Prize 1911 (27,5 км)",
+   "year": 1911,
+   "host": "us",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.5,
+   "popmin": 0.4,
+   "maxkm": 32,
+   "lap_km": 27.52,
+   "pts": [
+    {
+     "ll": [
+      32.0484,
+      -81.0864
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      32.0232,
+      -81.0951
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      32.007,
+      -81.1008
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      31.9895,
+      -81.1027
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      31.9578,
+      -81.1036
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      31.9424,
+      -81.1186
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      31.9512,
+      -81.1049
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      31.9635,
+      -81.0933
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      31.9772,
+      -81.0814
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      31.988,
+      -81.0718
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      31.9931,
+      -81.066
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      32.0164,
+      -81.0665
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      32.0234,
+      -81.069
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      32.0297,
+      -81.0716
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      32.0385,
+      -81.0656
+     ],
+     "tol": 0.4
+    },
+    {
+     "ll": [
+      32.0426,
+      -81.0634
+     ],
+     "tol": 0.4
+    }
+   ],
+   "prefer": [
+    "Waters Avenue",
+    "Whitefield Avenue",
+    "Ferguson Avenue",
+    "Norwood Avenue",
+    "La Roche Avenue",
+    "Skidaway Road"
+   ],
+   "about": "Savannah-Effingham Raceway, 1911 (Vanderbilt Cup 27 ноября, American Grand Prize 30 ноября): старт и трибуны на Waters Avenue у East 46th Street — Waters Avenue на юг — Whitefield Avenue — шпилька у Монтгомери — Ferguson Avenue мимо Бетесды — Norwood Avenue — La Roche Avenue — Skidaway Road — Dale Avenue обратно к Waters; круг по дорогам OpenStreetMap (данные © участники OSM, ODbL) по карте круга 1911 года (vanderbiltcupraces.com, «Then & Now: 1911 Vanderbilt Cup Race Course») — 0.81 · трассы"
   }
  ]
 }
