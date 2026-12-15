@@ -199,5 +199,5 @@ B81_KINDS.closed20=X=>{const {M,S,K,hi,y,B,tube}=X,V=b81Var(S),b=S.b||'b5',col=S
     tube([[mx+0.04,my+0.05,mz-0.02],[mx+0.04,my+0.2,mz-0.02]],0.005,'#2a2a2a','metal',4);mFace(M,[[mx+0.04,my+0.2,mz-0.02],[mx+0.04,my+0.2,mz-0.1],[mx+0.04,my+0.145,mz-0.1],[mx+0.04,my+0.145,mz-0.02]],'#c2201a','paint',null,true);}
   b81Inside(M,{x:sx,fy,zDash:zWb-0.1,zHead:zWb-0.5,yHead:roofH-0.04,visor:'#cfc8b8',mini:1});
   X.drvF(sx,hipY,seat1-0.2,seat1+0.28,belt+0.1);b81Legs(X,sx,hipY,seat1-0.2,zWb-0.12,fy+0.06,era===0?'#4a4238':'#3a3a42');if(S.mech&&limo)X.mechF(-sx,hipY,seat1-0.2);
-  M.eye=[sx,hipY+0.72,seat1-0.08];M.eyeDown=2;M.exh=[[0.22,0.26,z0-0.1]];
+  M.eye=[sx,hipY+0.72,seat1-0.08];M.eyeDown=0.55;M.exh=[[0.22,0.26,z0-0.1]];
   return {len:[zR-(micro?0.75:0.8),zF+0.5],track:t};};

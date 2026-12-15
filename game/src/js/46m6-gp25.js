@@ -111,7 +111,7 @@ function gp25Open(X,V){const {M,S,K,hi,y,col}=X,e=(y-1925)/8,wb=2.5+e*0.08,t=1.3
   // номер: круги на капоте и хвосте; полоса цвета страны
   if(hi)[-1,1].forEach(sd=>{[[0.98,(ysf(0.98)+ymf(0.98))/2+0.02,0.26],[-0.8,(ysf(-0.8)+ymf(-0.8))/2+0.02,0.2]].forEach(([z,yy,dd])=>{const [p,nn]=Sh.side(z,yy,sd);X.plate([p[0]+nn[0]*0.006,p[1],p[2]],nn,[0,0,sd],dd+0.04,dd,true);});});gp25Stripe(X,Sh,acc,top,zr,z0,ymf,0.1);
   X.tailLamp(lx,ly,lz);
-  M.eyeDown=2.3;return {len:[Math.min(-1.62,zt-0.04),zr+0.1],track:t};}
+  M.eyeDown=0.55;return {len:[Math.min(-1.62,zt-0.04),zr+0.1],track:t};}
 
 // колёса: барабаны и цвет страны на ободе не нужны — только барабаны
 function gp25Wheels(X,wb,t,r,tw,k){const hi=X.hi;if(!hi)return;[-1,1].forEach(sd=>[wb/2,-wb/2].forEach(z=>gp25Drum(X,sd*t/2,r,z,r*(X.S.y>=1930?0.6:0.68)*0.93,tw*1.0,sd)));}
@@ -167,7 +167,7 @@ function gp25Mono(X,V){const {M,S,K,hi,y,col}=X,e=(y-1934)/5,wb=2.68+e*0.06,t=1.
   if(hi){const z=zr-0.5,[p,nn]=Sh.top(0,z);X.plate([p[0],p[1]+0.006,p[2]],[0,1,0],[1,0,0],0.34,0.34,true);}
   gp25Stripe(X,Sh,acc,top,zr,z0,ymf,0.1);
   X.tailLamp(ex*0.0,yb+0.18,z0+0.02);
-  M.eyeDown=2.3;return {len:[z0-0.05,zr+0.1],track:t};}
+  M.eyeDown=0.55;return {len:[z0-0.05,zr+0.1],track:t};}
 
 // решётка-«щит» на носу: тёмный проём с хромовой рамкой по линии корпуса и прутьями
 function gp25Grille(X,Sh,zr,hwf,ysf,ytf,kind){const {M,K,hi}=X;
