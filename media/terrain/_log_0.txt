@@ -1,10 +1,9 @@
 ==== terrain m81r_savannah11 Саванна, круг Vanderbilt Cup и Grand Prize 1911 (27,5 км) 1911
-  point None -> None fallback [32.0484, -81.0864]
+  point None -> None fallback [32.047301, -81.085488]
   point None -> None fallback [32.0232, -81.0951]
   point None -> None fallback [32.007, -81.1008]
   point None -> None fallback [31.9895, -81.1027]
   point None -> None fallback [31.9578, -81.1036]
-  point None -> None fallback [31.9424, -81.1186]
   point None -> None fallback [31.9512, -81.1049]
   point None -> None fallback [31.9635, -81.0933]
   point None -> None fallback [31.9772, -81.0814]
@@ -14,16 +13,16 @@
   point None -> None fallback [32.0234, -81.069]
   point None -> None fallback [32.0297, -81.0716]
   point None -> None fallback [32.0385, -81.0656]
-  point None -> None fallback [32.0426, -81.0634]
-  osm nodes 121055 ways 24082
-  route 918 nodes -> 3739 points, 29.91 km
-dem Copernicus_DSM_COG_10_N31_00_W082_00_DEM (553, 825) min nan max nan
-dem Copernicus_DSM_COG_10_N31_00_W081_00_DEM (553, 179) min nan max nan
-dem Copernicus_DSM_COG_10_N32_00_W082_00_DEM (520, 825) min nan max nan
-dem Copernicus_DSM_COG_10_N32_00_W081_00_DEM (520, 179) min nan max nan
-  elev 2.3 .. 25.2 smoothed 3.5 .. 23.9
-  places 43 forest 80 vine 0 water 71 rivers 400 coast 0 rails 25 removed {'reservoir': 7, 'aeroway': 46, 'industrial': 60, 'motorway': 0, 'rail_after_year': 4}
-  landmarks 92 → 2 near + 1 far; cut by year {'late': 0, 'unknown': 10, 'former': 0, 'modern': 2, 'strict': 74, 'noname': 2, 'ruins': 0} [('fort', ''), ('church', 'Церковь Конгрегатион Микв Исраел'), ('cathedral', 'Собор св. Иоанна Крестителя')]
-  cover {1: 0.029, 2: 0.023, 3: 0.044, 4: 0.0}
-  palette {'meadow': [49, 65, 56], 'dry': [83, 93, 80], 'soil': [147, 148, 130], 'n': 4947}
-  -> m81r_savannah11.json 202 KB, 3739 points, 25 segments, bridges ['—', '—', '—'] rails 0 coast 0
+  point None -> None fallback [32.040391, -81.064457]
+  osm nodes 101226 ways 21342
+  route 788 nodes -> 3327 points, 26.62 km
+dem Copernicus_DSM_COG_10_N31_00_W082_00_DEM (526, 789) min nan max nan
+dem Copernicus_DSM_COG_10_N31_00_W081_00_DEM (526, 179) min nan max nan
+dem Copernicus_DSM_COG_10_N32_00_W082_00_DEM (519, 789) min nan max nan
+dem Copernicus_DSM_COG_10_N32_00_W081_00_DEM (519, 179) min nan max nan
+  elev 2.6 .. 25.2 smoothed 3.5 .. 23.9
+  places 35 forest 66 vine 0 water 62 rivers 346 coast 0 rails 17 removed {'reservoir': 6, 'aeroway': 11, 'industrial': 48, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 91 → 1 near + 2 far; cut by year {'late': 0, 'unknown': 10, 'former': 0, 'modern': 2, 'strict': 74, 'noname': 1, 'ruins': 0} [('fort', ''), ('cathedral', 'Собор св. Иоанна Крестителя'), ('church', 'Церковь Конгрегатион Микв Исраел')]
+  cover {1: 0.028, 2: 0.024, 3: 0.046, 4: 0.0}
+  palette {'meadow': [49, 65, 56], 'dry': [84, 93, 80], 'soil': [148, 149, 131], 'n': 4394}
+  -> m81r_savannah11.json 176 KB, 3327 points, 23 segments, bridges ['—', '—', '—'] rails 0 coast 0
