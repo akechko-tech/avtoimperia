@@ -85,6 +85,11 @@ for f in ('cal/distances_us_etrc_rally.tsv',):
         for r in rd(f):
             DUS[(r['series'], r['date'], r['track'])] = (kmOf(r), lapsOf(r), lapkmOf(r))
             DUS.setdefault((r['series'], r['year'], r['track'], 'by'), []).append(r)
+# IRL: дистанция и круги — по cal/distances_us_etrc_rally.tsv (racing-reference, racingyears), календарь — champcar.tsv
+for r in R:
+    if r[0] == 'irl' and not r[9]:
+        v = DUS.get(('IRL', '%04d-%02d-%02d' % (r[1], r[2] + 1, r[3]), r[5]))
+        if v: r[9] = round(v[0], 1) if v[0] else 0; r[13] = v[1] or r[13]; r[14] = v[2] or r[14]
 USED = set()
 for r in rd('usroad.tsv'):
     sid = SID.get(r['series']); y = int(r['year']); t = ymd(r['date'])
