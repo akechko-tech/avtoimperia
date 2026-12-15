@@ -1,0 +1,449 @@
+series	year	round	date	circuit	laps	lap_km	distance_km	distance_how	source_url	notes
+BTCC	1999	1	1999-04-05	Donington Park	36				https://www.carenthusiast.com/btc99_1.htm	laps of feature race (championship race 2); sprint 18 laps
+BTCC	1999	2	1999-04-18	Silverstone Circuit	30				https://www.carenthusiast.com/btc99_2.htm	laps of feature race (championship race 4); sprint 15 laps
+BTCC	1999	3	1999-05-03	Thruxton Circuit	32				https://www.carenthusiast.com/btc99_3.htm	laps of feature race (championship race 6); sprint 16 laps
+BTCC	1999	4	1999-05-16	Brands Hatch	53				https://www.carenthusiast.com/btc99_4.htm	laps of feature race (championship race 8); sprint 29 laps; feature extended by safety car (3 laps)
+BTCC	1999	5	1999-05-31	Oulton Park	44				https://www.carenthusiast.com/btc99_5.htm	laps of feature race (championship race 10); sprint 23 laps
+BTCC	1999	6	1999-06-20	Donington Park	30				https://www.carenthusiast.com/btc99_6.htm	laps of feature race (championship race 12); sprint laps not stated
+BTCC	1999	7	1999-07-04	Croft Circuit	30				https://www.carenthusiast.com/btc99_7.htm	laps of feature race (championship race 14); sprint 15 laps
+BTCC	1999	8	1999-07-17	Snetterton Circuit	34				https://www.carenthusiast.com/btc99_8.htm	laps of feature race (championship race 16); sprint 19 laps
+BTCC	1999	9	1999-08-01	Thruxton Circuit	34				https://www.carenthusiast.com/btc99_9.htm	laps of feature race (championship race 18); sprint 16 laps
+BTCC	1999	10	1999-08-15	Knockhill Circuit	42				https://www.carenthusiast.com/btc99_10.htm	laps of feature race (championship race 20); sprint 20 laps
+BTCC	1999	11	1999-08-30	Brands Hatch	55				https://www.carenthusiast.com/btc99_11.htm	laps of feature race (championship race 22); sprint 25 laps
+BTCC	1999	12	1999-09-12	Oulton Park	34				https://www.carenthusiast.com/btc99_12.htm	laps of feature race (championship race 24); sprint 18 laps
+BTCC	1999	13	1999-09-19	Silverstone Circuit	32				https://www.carenthusiast.com/btc99_13.htm	laps of feature race (championship race 26); sprint declared at 8 laps (red flag/rain; scheduled laps not stated)
+BTCC	1998	1	1998-04-13	Thruxton Circuit	32				https://www.touringcars.net/database/race.php?id=1260	laps of feature race; sprint 16 laps (race 1)
+BTCC	1998	2	1998-04-26	Silverstone Circuit	30				https://www.touringcars.net/database/race.php?id=1266	laps of feature race; sprint 17 laps (race 3)
+BTCC	1998	3	1998-05-04	Donington Park	36				https://www.touringcars.net/database/race.php?id=1268	laps of feature race; sprint 18 laps (race 5)
+BTCC	1998	4	1998-05-17	Brands Hatch	50				https://www.touringcars.net/database/race.php?id=1276	laps of feature race (race 8); sprint 25 laps (race 7)
+BTCC	1998	5	1998-05-25	Oulton Park	40				https://www.touringcars.net/database/race.php?id=1281	laps of feature race (race 10); sprint 20 laps (race 9)
+BTCC	1998	6	1998-06-14	Donington Park	39				https://www.touringcars.net/database/race.php?id=1287	laps of feature race (race 12); sprint 23 laps (race 11, id 1286)
+BTCC	1998	7	1998-06-28	Croft Circuit	30				https://www.touringcars.net/database/race.php?id=1291	laps of feature race (race 14); sprint 15 laps (race 13, id 1290)
+BTCC	1998	8	1998-07-26	Snetterton Circuit	40				https://www.touringcars.net/database/race.php?id=1302	laps of feature race (race 16); sprint 17 laps (race 15)
+BTCC	1998	9	1998-08-02	Thruxton Circuit	35				https://www.touringcars.net/database/race.php?id=1305	laps of feature race (race 18); sprint 20 laps (race 17, id 1304)
+BTCC	1998	10	1998-08-16	Knockhill Circuit	45				https://www.touringcars.net/database/race.php?id=1314	laps of feature race (race 20); sprint 22 laps (race 19)
+BTCC	1998	11	1998-08-31	Brands Hatch	50				https://www.touringcars.net/database/race.php?id=1323	laps of feature race; sprint laps not found
+BTCC	1998	12	1998-09-13	Oulton Park	43				https://www.touringcars.net/database/race.php?id=1328	laps of feature race (race 24); sprint 20 laps (race 23)
+BTCC	1998	13	1998-09-20	Silverstone Circuit	30				http://www.dlg.speedfreaks.org/archive/1998/btcc.html	feature (race 26) 30 laps; sprint (race 25) 17 laps (also https://www.touringcars.net/database/race.php?id=1331)
+BTCC	1993	1	1993-03-28	Silverstone	25	2.655	66.375	laps×lap	http://www.touringcarracing.net/Races/1993%20Silverstone.html	single race; site gives track length 2.655 (labelled m, is km)
+BTCC	1993	2	1993-04-11	Donington Park	18	4.023	72.414	laps×lap	http://www.touringcarracing.net/Races/1993%20Donington%20GP.html	single race; European GP support
+BTCC	1993	3	1993-05-03	Snetterton Circuit	17	3.138	53.346	laps×lap	http://www.touringcarracing.net/Races/1993%20Snetterton.html	single race; restarted
+BTCC	1993	4	1993-05-16	Donington Park	18	4.023	72.414	laps×lap	http://www.touringcarracing.net/Races/1993%20Donington.html	single race
+BTCC	1993	5	1993-05-31	Oulton Park	18	4.474	80.532	laps×lap	http://www.touringcarracing.net/Races/1993%20Oulton%20Park.html	single race
+BTCC	1993	6	1993-06-13	Brands Hatch	30	1.931	57.93	laps×lap	http://www.touringcarracing.net/Races/1993%20Brands%20Hatch.html	2 races of 30 laps each; distance_km per race
+BTCC	1993	7	1993-06-27	Pembrey Circuit	30	2.350	70.5	laps×lap	http://www.touringcarracing.net/Races/1993%20Pembrey.html	single race
+BTCC	1993	8	1993-07-11	Silverstone	15	5.230	78.45	laps×lap	http://www.touringcarracing.net/Races/1993%20Silverstone%20GP.html	single race; GP circuit; British GP support
+BTCC	1993	9	1993-07-25	Knockhill Racing Circuit	30	2.092	62.76	laps×lap	http://www.touringcarracing.net/Races/1993%20Knockhill.html	2 races of 30 laps scheduled; race 1 restarted over 27 laps; distance_km per 30-lap race
+BTCC	1993	10	1993-08-08	Oulton Park	18	4.474	80.532	laps×lap	http://www.touringcarracing.net/Races/1993%20Oulton%20Park%202.html	single race
+BTCC	1993	11	1993-08-22	Brands Hatch	36	1.931	69.516	laps×lap	http://www.touringcarracing.net/Races/1993%20Brands%20Hatch%202.html	single race
+BTCC	1993	12	1993-08-30	Thruxton Circuit	20	3.798	75.96	laps×lap	http://www.touringcarracing.net/Races/1993%20Thruxton.html	single race
+BTCC	1993	13	1993-09-12	Donington Park	14	4.023	56.322	laps×lap	http://www.touringcarracing.net/Races/1993%20Donington%202.html	2 races of 14 laps each; distance_km per race
+BTCC	1993	14	1993-09-19	Silverstone	22	2.655	58.41	laps×lap	http://www.touringcarracing.net/Races/1993%20Silverstone%202.html	single race; shortened from 25 laps (22 run)
+BTCC	1992	1	1992-04-05	Silverstone Circuit	25	2.655	66.375	laps×lap	http://www.touringcarracing.net/Races/1992%20Silverstone.html	single race; site track length 2.655 (labelled m, is km)
+BTCC	1992	2	1992-04-20	Thruxton	20	3.798	75.96	laps×lap	http://www.touringcarracing.net/Races/1992%20Thruxton.html	single race
+BTCC	1992	3	1992-05-04	Oulton Park	20	4.474	89.48	laps×lap	http://www.touringcarracing.net/Races/1992%20Oulton%20Park.html	single race
+BTCC	1992	4	1992-05-24	Snetterton Circuit	25	3.136	78.4	laps×lap	http://www.touringcarracing.net/Races/1992%20Snetterton.html	single race
+BTCC	1992	5	1992-06-07	Brands Hatch	20	4.184	83.68	laps×lap	http://www.touringcarracing.net/Races/1992%20Brands%20Hatch.html	single race; GP layout
+BTCC	1992	6	1992-06-21	Donington Park	15	4.023	60.345	laps×lap	http://www.touringcarracing.net/Races/1992%20Donington.html	2 races of 15 laps each; distance_km per race
+BTCC	1992	7	1992-07-11	Silverstone Circuit	15	5.230	78.45	laps×lap	http://www.touringcarracing.net/Races/1992%20Silverstone%20GP.html	single race; GP circuit; site dates it 12/7
+BTCC	1992	8	1992-07-26	Knockhill Circuit	25	2.092	52.3	laps×lap	http://www.touringcarracing.net/Races/1992%20Knockhill.html	2 races of 25 laps scheduled; race 2 shortened to 20 laps after restart (site, with question mark)
+BTCC	1992	9	1992-08-09	Pembrey Circuit	30	2.350	70.5	laps×lap	http://www.touringcarracing.net/Races/1992%20Pembrey.html	single race
+BTCC	1992	10	1992-08-31	Brands Hatch	30	1.931	57.93	laps×lap	http://www.touringcarracing.net/Races/1992%20Brands%20Hatch%202.html	2 races of 30 laps each; Indy layout; distance_km per race
+BTCC	1992	11	1992-09-20	Donington Park	18	4.023	72.414	laps×lap	http://www.touringcarracing.net/Races/1992%20Donington%202.html	single race
+BTCC	1992	12	1992-10-04	Silverstone Circuit	15	5.230	78.45	laps×lap	http://www.touringcarracing.net/Races/1992%20Silverstone%202.html	single race; GP circuit
+BTCC	1994	1	1994-04-04	Thruxton Circuit	20				https://www.racingyears.com/results/1994/British_Touring_Car	single race; layout 3.791 km
+BTCC	1994	2	1994-04-17	Brands Hatch	30				https://www.racingyears.com/results/1994/British_Touring_Car	laps of longer race; races 30/30 laps; layout 1.931 km
+BTCC	1994	3	1994-05-02	Snetterton Motor Racing Circuit	22				https://www.racingyears.com/results/1994/British_Touring_Car	single race; layout 3.140 km
+BTCC	1994	4	1994-05-15	Silverstone Circuit	22				https://www.racingyears.com/results/1994/British_Touring_Car	laps of longer race; races 18/22 laps; layout 2.639 km
+BTCC	1994	5	1994-05-30	Oulton Park	16				https://www.racingyears.com/results/1994/British_Touring_Car	single race; layout 4.466 km
+BTCC	1994	6	1994-06-12	Donington Park	15				https://www.racingyears.com/results/1994/British_Touring_Car	laps of longer race; races 15/15 laps; layout 4.023 km
+BTCC	1994	7	1994-06-26	Brands Hatch	18				https://www.racingyears.com/results/1994/British_Touring_Car	laps of longer race; races 18/18 laps; layout 4.184 km
+BTCC	1994	8	1994-07-10	Silverstone Circuit	12				https://www.racingyears.com/results/1994/British_Touring_Car	single race; layout 5.074 km
+BTCC	1994	9	1994-07-31	Knockhill Racing Circuit	32				https://www.racingyears.com/results/1994/British_Touring_Car	laps of longer race; races 32/32 laps; layout 2.039 km
+BTCC	1994	10	1994-08-14	Oulton Park	16				https://www.racingyears.com/results/1994/British_Touring_Car	single race; layout 4.466 km
+BTCC	1994	11	1994-08-29	Brands Hatch	32				https://www.racingyears.com/results/1994/British_Touring_Car	laps of longer race; races 32/29 laps; layout 1.931 km
+BTCC	1994	12	1994-09-11	Silverstone Circuit	12				https://www.racingyears.com/results/1994/British_Touring_Car	laps of longer race; races 9/12 laps; layout 5.074 km
+BTCC	1994	13	1994-09-18	Donington Park	18				https://www.racingyears.com/results/1994/British_Touring_Car	laps of longer race; races 18/18 laps; layout 4.023 km
+BTCC	1995	1	1995-04-02	Donington Park	18				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 18/18 laps; layout 4.023 km
+BTCC	1995	2	1995-04-17	Brands Hatch	27				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 25/27 laps; layout 1.931 km
+BTCC	1995	3	1995-05-08	Thruxton Circuit	20				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 20/17 laps; layout 3.791 km
+BTCC	1995	4	1995-05-14	Silverstone Circuit	25				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 25/22 laps; layout 2.639 km
+BTCC	1995	5	1995-05-29	Oulton Park	16				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 13/16 laps; layout 4.466 km
+BTCC	1995	6	1995-06-11	Brands Hatch	13				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 13/10 laps; layout 4.184 km
+BTCC	1995	7	1995-06-25	Donington Park	15				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 15/15 laps; layout 4.023 km
+BTCC	1995	8	1995-07-16	Silverstone Circuit	15				https://www.racingyears.com/results/1995/British_Touring_Car	single race; layout 5.074 km
+BTCC	1995	9	1995-07-30	Knockhill Circuit	32				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 31/32 laps; layout 2.039 km
+BTCC	1995	10	1995-08-13	Brands Hatch	30				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 30/30 laps; layout 1.931 km
+BTCC	1995	11	1995-08-28	Snetterton Circuit	20				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 18/20 laps; layout 3.140 km
+BTCC	1995	12	1995-09-10	Oulton Park	24				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 22/24 laps; layout 4.466 km; touringcars.net id 1023 confirms race 22 = 22
+BTCC	1995	13	1995-09-24	Silverstone Circuit	29				https://www.racingyears.com/results/1995/British_Touring_Car	laps of longer race; races 28/29 laps; layout 2.639 km
+BTCC	1996	1	1996-04-08	Donington Park	19				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 19/18 laps; layout 4.023 km
+BTCC	1996	2	1996-04-21	Brands Hatch	38				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 38/38 laps; layout 1.931 km
+BTCC	1996	3	1996-05-06	Thruxton Circuit	21				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 19/21 laps; layout 3.791 km
+BTCC	1996	4	1996-05-19	Silverstone Circuit	22				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 20/22 laps; layout 3.619 km
+BTCC	1996	5	1996-05-27	Oulton Park	16				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 11/16 laps; layout 4.466 km; touringcars.net id 1066 confirms race 9 = 11 laps
+BTCC	1996	6	1996-06-16	Snetterton Circuit	23				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 23/23 laps; layout 3.140 km
+BTCC	1996	7	1996-06-30	Brands Hatch	18				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 18/17 laps; layout 4.184 km
+BTCC	1996	8	1996-07-14	Silverstone Circuit	15				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 15/15 laps; layout 5.074 km
+BTCC	1996	9	1996-07-28	Knockhill Racing Circuit	35				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 35/35 laps; layout 2.039 km
+BTCC	1996	10	1996-08-11	Oulton Park	27				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 27/27 laps; layout 2.662 km
+BTCC	1996	11	1996-08-26	Thruxton Circuit	21				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 21/19 laps; layout 3.791 km
+BTCC	1996	12	1996-09-08	Donington Park	18				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 18/18 laps; layout 4.023 km
+BTCC	1996	13	1996-09-22	Brands Hatch	37				https://www.racingyears.com/results/1996/British_Touring_Car	laps of longer race; races 33/37 laps; layout 1.931 km
+BTCC	1997	1	1997-03-31	Donington Park	18				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 18/18 laps; layout 4.023 km; touringcars.net id 1155 confirms 18
+BTCC	1997	2	1997-04-20	Silverstone Circuit	20				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 20/20 laps; layout 3.619 km; touringcars.net id 1160 confirms race 4 = 20
+BTCC	1997	3	1997-05-05	Thruxton Circuit	22				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 18/22 laps; layout 3.791 km
+BTCC	1997	4	1997-05-18	Brands Hatch	38				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 38/38 laps; layout 1.931 km
+BTCC	1997	5	1997-05-26	Oulton Park	30				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 30/27 laps; layout 2.662 km
+BTCC	1997	6	1997-06-15	Donington Park	26				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 25/26 laps; layout 3.149 km; touringcars.net race 11 id 1188 confirms 25 (R6 race 1)
+BTCC	1997	7	1997-06-29	Croft Circuit	25				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 25/17 laps; layout 3.423 km
+BTCC	1997	8	1997-08-03	Knockhill Racing Circuit	40				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 35/40 laps; layout 2.039 km
+BTCC	1997	9	1997-08-10	Snetterton Motor Racing Circuit	23				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 23/23 laps; layout 3.140 km
+BTCC	1997	10	1997-08-25	Thruxton Circuit	20				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 20/20 laps; layout 3.791 km
+BTCC	1997	11	1997-09-07	Brands Hatch	38				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 38/38 laps; layout 1.931 km
+BTCC	1997	12	1997-09-21	Silverstone Circuit	20				https://www.racingyears.com/results/1997/British_Touring_Car	laps of longer race; races 17/20 laps; layout 3.619 km; touringcars.net id 1243 confirms race 23 = 17
+BTCC	1991	1	1991-04-01	Silverstone Circuit	25	2.655	66.375	laps×lap	http://www.touringcarracing.net/Races/1991%20Silverstone.html	single race; lap_km as on site (labelled m, is km); laps confirmed https://www.touringcars.net/database/race.php?id=759
+BTCC	1991	2	1991-04-14	Snetterton Circuit	18	3.136	56.448	laps×lap	http://www.touringcarracing.net/Races/1991%20Snetterton.html; https://www.touringcars.net/database/race.php?id=762	single race; laps from touringcars.net (touringcarracing leaves Distance blank)
+BTCC	1991	3	1991-04-28	Donington Park	20	4.023	80.46	laps×lap	https://www.touringcars.net/database/race.php?id=765; http://www.touringcarracing.net/Races/1991%20Donington.html	single race; laps from touringcars.net (GP layout, best lap 1:44.7); touringcarracing page gives 3.149? (National) but lap times fit GP, 4.023 taken from same site's 1991 Sep GP page
+BTCC	1991	4	1991-05-27	Thruxton	20	3.791	75.82	laps×lap	http://www.touringcarracing.net/Races/1991%20Thruxton.html; https://www.touringcars.net/database/race.php?id=768	single race; site lap length 3.791
+BTCC	1991	5	1991-06-09	Silverstone Circuit	10	2.655	26.55	laps×lap	http://www.touringcarracing.net/Races/1991%20Silverstone%202.html; https://www.touringcars.net/database/race.php?id=771	race red-flagged in heavy rain after 10 laps, did not count for championship; scheduled laps not stated; lap_km from same site's National page (page itself blank)
+BTCC	1991	6	1991-06-30	Brands Hatch	36	1.936	69.696	laps×lap	http://www.touringcarracing.net/Races/1991%20Brands%20Hatch.html	single race; Indy circuit; site lap length 1.936 marked with ?
+BTCC	1991	7	1991-07-14	Silverstone Circuit	15	5.226	78.39	laps×lap	http://www.touringcarracing.net/Races/1991%20Silverstone%20GP.html	single race; GP circuit; British GP support
+BTCC	1991	8	1991-07-28	Donington Park	25	3.149	78.725	laps×lap	http://www.touringcarracing.net/Races/1991%20Donington%202.html	2 races of 25 laps scheduled; race 2 red-flagged after 7 laps and restarted over 12 (19 total); site lap length 3.149 marked with ?
+BTCC	1991	9	1991-08-11	Oulton Park	20	4.456	89.12	laps×lap	http://www.touringcarracing.net/Races/1991%20Oulton%20Park.html; https://www.touringcars.net/database/race.php?id=780	single race; laps from touringcars.net
+BTCC	1991	10	1991-08-26	Brands Hatch	36	1.931	69.516	laps×lap	http://www.touringcarracing.net/Races/1991%20Brands%20Hatch%202.html; https://www.touringcars.net/database/race.php?id=781	2 races of 36 laps each (touringcars.net Indy circuit, best laps ~49 s); laps from touringcars.net; touringcarracing page gives 4.182? which does not fit 49 s laps, so Indy 1.931 taken from same site's 1992 Brands Indy page
+BTCC	1991	11	1991-09-15	Donington Park	15	4.023	60.345	laps×lap	http://www.touringcarracing.net/Races/1991%20Donington%203.html; https://www.touringcars.net/database/race.php?id=787	single race; laps from touringcars.net; site lap length 4.023 marked with ?
+BTCC	1991	12	1991-09-22	Thruxton	20	3.791	75.82	laps×lap	http://www.touringcarracing.net/Races/1991%20Thruxton%202.html; https://www.touringcars.net/database/race.php?id=788	single race; laps from touringcars.net; site lap length 3.791 marked with ?
+BTCC	1991	13	1991-10-06	Silverstone Circuit	15	5.226	78.39	laps×lap	https://www.touringcars.net/database/race.php?id=793; http://www.touringcarracing.net/Races/1991%20Silverstone%203.html	single race; laps from touringcars.net (GP circuit, best lap 2:03.2); touringcarracing page gives 3.071? (National) which does not fit, 5.226 taken from same site's 1991 Silverstone GP page
+BTCC	1990	1	1990-04-13	Oulton Park	20	4.456	89.12	laps×lap	http://www.touringcarracing.net/Races/1990%20Oulton%20Park.html	single race
+BTCC	1990	2	1990-04-29	Donington Park	35	3.149	110.215	winner's laps in 1-hour race×lap	http://www.touringcarracing.net/Races/1990%20Donington.html	race run to 1 hour (not fixed laps); 35 laps = winner's total (2 drivers); National circuit, site lap length 3.149 marked with ?
+BTCC	1990	3	1990-05-28	Thruxton Circuit	20	3.791	75.82	laps×lap	http://www.touringcarracing.net/Races/1990%20Thruxton.html	single race
+BTCC	1990	4	1990-06-10	Silverstone Circuit	25	3.071	76.775	laps×lap	http://www.touringcarracing.net/Races/1990%20Silverstone.html	single race; National circuit (1990 layout)
+BTCC	1990	5	1990-07-01	Oulton Park	20	4.456	89.12	laps×lap	http://www.touringcarracing.net/Races/1990%20Oulton%20Park%202.html	single race
+BTCC	1990	6	1990-07-15	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1990%20Silverstone%20GP.html	single race; British GP support; site lap length 4.778 (1990 GP layout)
+BTCC	1990	7	1990-07-22	Brands Hatch	73	1.936	141.328	winner's laps in 1-hour race×lap	http://www.touringcarracing.net/Races/1990%20Brands%20Hatch%20Interserie.html	race run to 1 hour (not fixed laps); 73 laps = winner's total (2 drivers); Indy circuit
+BTCC	1990	8	1990-08-05	Snetterton Motor Racing Circuit	20	3.136	62.72	laps×lap	http://www.touringcarracing.net/Races/1990%20Snetterton.html	single race
+BTCC	1990	9	1990-08-19	Brands Hatch	15	4.182	62.73	laps×lap	http://www.touringcarracing.net/Races/1990%20Brands%20Hatch%202.html	single race; International (GP) circuit; F3000 support
+BTCC	1990	10	1990-08-27	Birmingham Superprix	18	3.975	71.55	laps×lap	http://www.touringcarracing.net/Races/1990%20Birmingham.html	single race; 18 laps run, 20 scheduled (shortened)
+BTCC	1990	11	1990-09-16	Donington Park	15	4.023	60.345	laps×lap	http://www.touringcarracing.net/Races/1990%20Donington%202.html	single race; GP circuit
+BTCC	1990	12	1990-09-23	Thruxton Circuit	20	3.791	75.82	laps×lap	http://www.touringcarracing.net/Races/1990%20Thruxton%202.html	single race
+BTCC	1990	13	1990-10-07	Silverstone Circuit	25	3.071	76.775	laps×lap	http://www.touringcarracing.net/Races/1990%20Silverstone%202.html	single race; National circuit (1990 layout)
+BTCC	1989	1	1989-03-24	Oulton Park	20	4.456	89.12	laps×lap	http://www.touringcarracing.net/Races/1989%20Oulton%20Park.html	single race; site lap length 4.456 marked with ?
+BTCC	1989	2	1989-04-09	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1989%20Silverstone%20Int.html	single race; GP circuit (1989 layout); International Trophy
+BTCC	1989	3	1989-05-01	Thruxton Circuit	17	3.791	64.447	laps×lap	http://www.touringcarracing.net/Races/1989%20Thruxton.html	single race
+BTCC	1989	4	1989-05-07	Donington Park	47	3.149	148.003	winner's laps in 1-hour race×lap	http://www.touringcarracing.net/Races/1989%20Donington.html	race run to 1 hour (not fixed laps); 47 laps = winner's total (2 drivers); National circuit
+BTCC	1989	5	1989-05-29	Thruxton Circuit	17	3.791	64.447	laps×lap	http://www.touringcarracing.net/Races/1989%20Thruxton%202.html	scheduled 17 laps; stopped after 14 laps (accident blocked circuit), results at 14 laps
+BTCC	1989	6	1989-06-04	Silverstone Circuit	25	3.071	76.775	laps×lap	http://www.touringcarracing.net/Races/1989%20Silverstone%202.html	single race; National circuit (1989 layout)
+BTCC	1989	7	1989-07-16	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1989%20Silverstone%20GP.html	single race; British GP support; GP circuit (1989 layout)
+BTCC	1989	8	1989-07-23	Brands Hatch	17	4.182	71.094	laps×lap	http://www.touringcarracing.net/Races/1989%20Brands%20Hatch.html	17 laps run, shortened from 20 after collision; International (GP) circuit
+BTCC	1989	9	1989-08-06	Snetterton Motor Racing Circuit	20	3.084	61.68	laps×lap	http://www.touringcarracing.net/Races/1989%20Snetterton.html	single race; site lap length 3.084 (1989 layout)
+BTCC	1989	10	1989-08-20	Brands Hatch	15	4.182	62.73	laps×lap	http://www.touringcarracing.net/Races/1989%20Brands%20Hatch%202.html	single race; International (GP) circuit; F3000 support
+BTCC	1989	11	1989-08-28	Birmingham Superprix	20	3.975	79.5	laps×lap	http://www.touringcarracing.net/Races/1989%20Birmingham.html	single race
+BTCC	1989	12	1989-09-17	Donington Park	15	4.020	60.3	laps×lap	http://www.touringcarracing.net/Races/1989%20Donington%202.html	single race; GP circuit; site gives 4.020
+BTCC	1989	13	1989-10-08	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1989%20Silverstone%203.html	single race; GP circuit (1989 layout)
+BTCC	1988	1	1988-03-27	Silverstone Circuit	25	2.558	63.95	laps×lap	http://www.touringcarracing.net/Races/1988%20Silverstone%20BTCC.html	single race; Club circuit (1988 layout)
+BTCC	1988	2	1988-04-01	Oulton Park	20	4.456	89.12	laps×lap	http://www.touringcarracing.net/Races/1988%20Oulton%20Park.html	20 laps scheduled; red-flagged after 17 laps, result at 17 (site)
+BTCC	1988	3	1988-05-02	Thruxton Circuit	17	3.791	64.447	laps×lap	http://www.touringcarracing.net/Races/1988%20Thruxton.html	single race
+BTCC	1988	4	1988-05-15	Donington Park	47	3.149	148.003	winner's laps in 1-hour race×lap	http://www.touringcarracing.net/Races/1988%20Donington%20BTCC.html	race run to 1 hour (not fixed laps); 47 laps = winner's total (2 drivers); National circuit
+BTCC	1988	5	1988-05-30	Thruxton Circuit	17	3.791	64.447	laps×lap	http://www.touringcarracing.net/Races/1988%20Thruxton%202.html	single race
+BTCC	1988	6	1988-06-05	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1988%20Silverstone%20Int.html	15 laps scheduled; red-flagged after lap 1 and restarted over 12 laps (results at 12 laps); GP circuit; BRDC International Trophy
+BTCC	1988	7	1988-07-10	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1988%20Silverstone%20GP.html	single race; British GP support; GP circuit
+BTCC	1988	8	1988-07-24	Brands Hatch	20	4.183	83.66	laps×lap	http://www.touringcarracing.net/Races/1988%20Brands%20Hatch.html	single race; International (GP) circuit; site lap length 4.183
+BTCC	1988	9	1988-07-31	Snetterton Motor Racing Circuit	20	3.084	61.68	laps×lap	http://www.touringcarracing.net/Races/1988%20Snetterton.html	single race
+BTCC	1988	10	1988-08-21	Brands Hatch	15	4.183	62.745	laps×lap	http://www.touringcarracing.net/Races/1988%20Brands%20Hatch%202.html	single race; International (GP) circuit
+BTCC	1988	12	1988-09-18	Donington Park	20	3.149	62.98	laps×lap	http://www.touringcarracing.net/Races/1988%20Donington%202.html	single race; National circuit
+BTCC	1988	13	1988-10-02	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1988%20Silverstone%202.html	single race; GP circuit
+BTCC	1987	1	1987-04-12	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1987%20Silverstone%20Int.html	single race; GP circuit
+BTCC	1987	2	1987-04-17	Oulton Park	14	4.456	62.384	laps×lap	http://www.touringcarracing.net/Races/1987%20Oulton%20Park.html	single race; programme said 12 laps, increased to 14 to qualify as a points race
+BTCC	1987	3	1987-04-20	Thruxton Circuit	16	3.791	60.656	laps×lap	http://www.touringcarracing.net/Races/1987%20Thruxton.html	single race
+BTCC	1987	4	1987-05-25	Thruxton Circuit	16	3.791	60.656	laps×lap	http://www.touringcarracing.net/Races/1987%20Thruxton%202.html	single race
+BTCC	1987	5	1987-06-07	Silverstone Circuit	15	4.718	70.77	laps×lap	http://www.touringcarracing.net/Races/1987%20Silverstone%20BTCC.html	single race; site lap length 4.718
+BTCC	1987	6	1987-07-12	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1987%20Silverstone%20GP.html	single race; British GP support
+BTCC	1987	7	1987-07-26	Brands Hatch	20	4.183	83.66	laps×lap	http://www.touringcarracing.net/Races/1987%20Brands%20Hatch.html	single race; GP circuit; site 1987 page gives 4.778 (appears copied from Silverstone, inconsistent with Brands), 4.183 taken from same site's 1988 Brands Hatch International page
+BTCC	1987	8	1987-08-02	Snetterton Motor Racing Circuit	18	3.084	55.512	laps×lap	http://www.touringcarracing.net/Races/1987%20Snetterton.html	18 laps; red-flagged after 3 laps and restarted (site)
+BTCC	1987	9	1987-08-16	Donington Park	20	3.149	62.98	laps×lap	http://www.touringcarracing.net/Races/1987%20Donington%20BTCC.html	single race; National circuit
+BTCC	1987	10	1987-08-22	Oulton Park	30	4.456	133.68	laps×lap	http://www.touringcarracing.net/Races/1987%20Oulton%20Park%202.html	single race; long-distance race
+BTCC	1987	11	1987-09-20	Donington Park	15	4.023	60.345	laps×lap	http://www.touringcarracing.net/Races/1987%20Donington%202.html	single race; GP circuit
+BTCC	1987	12	1987-10-06	Silverstone Circuit	15	4.778	71.67	laps×lap	http://www.touringcarracing.net/Races/1987%20Silverstone%202.html	single race; GP circuit; site dates it 4/10
+BTCC	1986	1	1986-04-13	Silverstone Circuit	15	4.718	70.77	laps×lap	http://www.touringcarracing.net/Races/1986%20Silverstone%20Int.html	single race; International Trophy; site lap length 4.718
+BTCC	1986	2	1986-05-26	Thruxton Circuit	20	3.791	75.82	laps×lap	http://www.touringcarracing.net/Races/1986%20Thruxton.html	single race
+BTCC	1986	3	1986-06-08	Silverstone Circuit	15	4.718	70.77	laps×lap	http://www.touringcarracing.net/Races/1986%20Silverstone%20BSCC.html	single race
+BTCC	1986	4	1986-06-15	Donington Park	20	4.020	80.4	laps×lap	http://www.touringcarracing.net/Races/1986%20Donington%20BSCC.html	site Distance line says 20 laps but winner classified at 15 laps and report text says 15 laps - verify; GP circuit; site lap length 4.020
+BTCC	1986	5	1986-07-13	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1986%20Brands%20Hatch%20GP.html	laps from winner's result (site Distance line blank); GP circuit; British GP support
+BTCC	1986	6	1986-08-10	Snetterton Motor Racing Circuit	25	3.084	77.1	laps×lap	http://www.touringcarracing.net/Races/1986%20Snetterton.html	single race
+BTCC	1986	7	1986-08-25	Brands Hatch	20	1.938	38.76	laps×lap	http://www.touringcarracing.net/Races/1986%20Brands%20Hatch.html	40 laps scheduled, shortened to 20 because of heavy rain; Indy circuit
+BTCC	1986	8	1986-09-14	Donington Park	12	4.020	48.24	laps×lap	http://www.touringcarracing.net/Races/1986%20Donington%202.html	single race; GP circuit; site lap length 4.020
+BTCC	1986	9	1986-10-05	Silverstone Circuit	15	4.718	70.77	laps×lap	http://www.touringcarracing.net/Races/1986%20Silverstone%202.html	single race
+BTCC	1985	1	1985-03-24	Silverstone Circuit	20	4.718	94.36	laps×lap	http://www.touringcarracing.net/Races/1985%20Silverstone%20Int.html	single race
+BTCC	1985	2	1985-04-05	Oulton Park	20	3.792	75.84	laps×lap	http://www.touringcarracing.net/Races/1985%20Oulton%20Park.html	single race; Gold Cup; site lap length 3.792 (shorter layout)
+BTCC	1985	3	1985-04-08	Thruxton Circuit	20	3.791	75.82	laps×lap	http://www.touringcarracing.net/Races/1985%20Thruxton.html	single race
+BTCC	1985	4	1985-05-05	Donington Park	20	3.149	62.98	laps×lap	http://www.touringcarracing.net/Races/1985%20Donington%20BSCC.html	single race; National circuit
+BTCC	1985	5	1985-05-27	Thruxton Circuit	20	3.791	75.82	laps×lap	http://www.touringcarracing.net/Races/1985%20Thruxton%202.html	single race
+BTCC	1985	6	1985-06-09	Silverstone Circuit	20	4.718	94.36	laps×lap	http://www.touringcarracing.net/Races/1985%20Silverstone%20BSCC.html	single race
+BTCC	1985	7	1985-07-14	Donington Park	20	3.149	62.98	laps×lap	http://www.touringcarracing.net/Races/1985%20Donington%202.html	single race; National circuit
+BTCC	1985	8	1985-07-21	Silverstone Circuit	15	4.718	70.77	laps×lap	http://www.touringcarracing.net/Races/1985%20Silverstone%20GP.html	single race; British GP support
+BTCC	1985	9	1985-08-11	Snetterton Motor Racing Circuit	25	3.085	77.125	laps×lap	http://www.touringcarracing.net/Races/1985%20Snetterton.html	single race
+BTCC	1985	10	1985-08-26	Brands Hatch	40	1.938	77.52	laps×lap	http://www.touringcarracing.net/Races/1985%20Brands%20Hatch.html	single race; Indy circuit
+BTCC	1985	11	1985-10-06	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1985%20Brands%20Hatch%20Euro%20GP.html	laps from winner's result (site Distance line blank); GP circuit
+BTCC	1985	12	1985-10-13	Silverstone Circuit	15	4.719	70.785	laps×lap	http://www.touringcarracing.net/Races/1985%20Silverstone%202.html	single race; site lap length 4.719
+BTCC	1984	1	1984-03-25	Donington Park	30	3.149	94.47	laps×lap	http://www.touringcarracing.net/Races/1984%20Donington%20BSCC.html	single race; National circuit
+BTCC	1984	2	1984-04-01	Silverstone Circuit	20	4.718	94.36	laps×lap	http://www.touringcarracing.net/Races/1984%20Silverstone%20Int.html	single race; International Trophy
+BTCC	1984	3	1984-04-20	Oulton Park	20	3.792	75.84	laps×lap	http://www.touringcarracing.net/Races/1984%20Oulton%20Park.html	single race; site lap length 3.792 (shorter layout)
+BTCC	1984	4	1984-04-23	Thruxton Circuit	20	3.791	75.82	laps×lap	http://www.touringcarracing.net/Races/1984%20Thruxton.html	single race
+BTCC	1984	5	1984-05-28	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1984%20Thruxton%202.html	laps from winner's result (site Distance line blank); site lap length 3.862 on this page (3.791 elsewhere)
+BTCC	1984	6	1984-06-10	Silverstone Circuit	20	4.718	94.36	laps×lap	http://www.touringcarracing.net/Races/1984%20Silverstone%20F3.html	laps from winner's result (site Distance line blank)
+BTCC	1984	7	1984-07-01	Snetterton Motor Racing Circuit	25	3.085	77.125	laps×lap	http://www.touringcarracing.net/Races/1984%20Snetterton.html	laps from winner's result (site Distance line blank)
+BTCC	1984	8	1984-07-22	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1984%20Brands%20Hatch%20GP.html	laps from winner's result (site Distance line blank); GP circuit
+BTCC	1984	9	1984-08-27	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1984%20Brands%20Hatch%20BSCC.html	laps from winner's result (site Distance line blank); GP circuit
+BTCC	1984	10	1984-09-16	Donington Park	30	3.149	94.47	laps×lap	http://www.touringcarracing.net/Races/1984%20Donington%202.html	single race; National circuit
+BTCC	1984	11	1984-10-07	Silverstone Circuit	15	4.719	70.785	laps×lap	http://www.touringcarracing.net/Races/1984%20Silverstone%20BSCC.html	20 laps scheduled, shortened to 15 (site)
+BTCC	1983	1	1983-03-20	Silverstone Circuit	15	4.718	70.77	laps×lap	http://www.touringcarracing.net/Races/1983%20Silverstone%20Int.html	race shortened to 15 laps (rain/delays); scheduled laps not stated
+BTCC	1983	2	1983-04-01	Oulton Park	20	2.662	53.24	laps×lap	http://www.touringcarracing.net/Races/1983%20Oulton%20Park.html	single race; site lap length 2.662 (1983 layout)
+BTCC	1983	3	1983-04-04	Thruxton Circuit	20	3.791	75.82	laps×lap	http://www.touringcarracing.net/Races/1983%20Thruxton.html	single race
+BTCC	1983	4	1983-04-10	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1983%20Brands%20Hatch.html	laps from winner's result (site Distance line blank); GP circuit
+BTCC	1983	5	1983-05-30	Thruxton Circuit	25	3.862	96.55	laps×lap	http://www.touringcarracing.net/Races/1983%20Thruxton%202.html	laps from winner's result (site Distance line blank); site lap length 3.862 on this page
+BTCC	1983	6	1983-06-12	Silverstone Circuit	20	4.718	94.36	laps×lap	http://www.touringcarracing.net/Races/1983%20Silverstone%20Marlboro.html	laps from winner's result (site Distance line blank)
+BTCC	1983	7	1983-06-25	Donington Park	25	3.149	78.725	laps×lap	http://www.touringcarracing.net/Races/1983%20Donington%20F2.html	single race; National circuit; site dates it 26/6
+BTCC	1983	8	1983-07-16	Silverstone Circuit	20	4.718	94.36	laps×lap	http://www.touringcarracing.net/Races/1983%20Silverstone%20GP.html	laps from report text and winner's result (site Distance line mis-filled); British GP support
+BTCC	1983	9	1983-08-14	Donington Park	30	3.149	94.47	laps×lap	http://www.touringcarracing.net/Races/1983%20Donington%20BSCC.html	single race; National circuit
+BTCC	1983	10	1983-08-29	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1983%20Brands%20Hatch%202.html	single race; GP circuit
+BTCC	1983	11	1983-10-02	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1983%20Silverstone%20BSCC.html	single race
+BTCC	1982	1	1982-03-20	Silverstone Circuit	20	4.718	94.36	laps×lap	http://www.touringcarracing.net/Races/1982%20Silverstone%20Int.html	single race; International Trophy
+BTCC	1982	2	1982-03-28	Mallory Park	25	2.173	54.325	laps×lap	http://www.touringcarracing.net/Races/1982%20Mallory%20Park.html	2 races of 25 laps (class A-B race 1, class C-D race 2); distance_km per race
+BTCC	1982	3	1982-04-09	Oulton Park	20	2.662	53.24	laps×lap	http://www.touringcarracing.net/Races/1982%20Oulton%20Park.html	2 races of 20 laps (class A-B race 1, class C-D race 2); distance_km per race; site lap length 2.662
+BTCC	1982	4	1982-04-12	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1982%20Thruxton.html	single race; site lap length 3.862
+BTCC	1982	5	1982-05-31	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1982%20Thruxton%202.html	laps from winner's result (site Distance line blank)
+BTCC	1982	6	1982-06-13	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1982%20Silverstone%20Marlboro.html	single race
+BTCC	1982	7	1982-07-04	Donington Park	25	3.149	78.725	laps×lap	http://www.touringcarracing.net/Races/1982%20Donington%20F2.html	single race; National circuit
+BTCC	1982	8	1982-07-18	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1982%20Brands%20Hatch%20GP.html	laps from winner's result (site Distance line blank); GP circuit
+BTCC	1982	9	1982-08-15	Donington Park	25	3.149	78.725	laps×lap	http://www.touringcarracing.net/Races/1982%20Donington%20BSCC.html	single race; National circuit
+BTCC	1982	10	1982-08-30	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1982%20Brands%20Hatch%202.html	single race; GP circuit
+BTCC	1982	11	1982-10-03	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1982%20Silverstone%20BSCC.html	single race
+BTCC	1981	1	1981-03-22	Mallory Park	25	2.173	54.325	laps×lap	http://www.touringcarracing.net/Races/1981%20Mallory%20Park.html	2 races of 25 laps (class C-D and class A-B); distance_km per race
+BTCC	1981	2	1981-03-29	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1981%20Silverstone%20Int.html	laps from winner's result (site Distance line blank); site track length blank, 4.719 taken from same site's other 1981 Silverstone pages (fits 1:48 lap at 156 km/h)
+BTCC	1981	3	1981-04-17	Oulton Park	20	2.662	53.24	laps×lap	http://www.touringcarracing.net/Races/1981%20Oulton%20Park.html	2 races of 20 laps (class C-D and class A-B); distance_km per race
+BTCC	1981	4	1981-04-20	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1981%20Thruxton.html	single race
+BTCC	1981	5	1981-05-25	Brands Hatch	25	1.996	49.9	laps×lap	http://www.touringcarracing.net/Races/1981%20Brands%20Hatch%20BSCC.html	2 races of 25 laps; Short circuit; distance_km per race
+BTCC	1981	6	1981-06-21	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1981%20Silverstone%20Marlboro.html	single race
+BTCC	1981	7	1981-07-18	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1981%20Silverstone%20GP.html	single race; British GP support
+BTCC	1981	8	1981-08-16	Donington Park	20	3.149	62.98	laps×lap	http://www.touringcarracing.net/Races/1981%20Donington%20F2.html	2 races of 20 laps; National circuit; distance_km per race
+BTCC	1981	9	1981-08-31	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1981%20Brands%20Hatch%202.html	single race; GP circuit
+BTCC	1981	10	1981-09-20	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1981%20Thruxton%202.html	laps from winner's result (site Distance line blank)
+BTCC	1981	11	1981-10-04	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1981%20Silverstone%20BSCC.html	single race
+BTCC	1980	1	1980-03-23	Mallory Park	25	2.173	54.325	laps×lap	http://www.touringcarracing.net/Races/1980%20Mallory%20Park.html	2 races of 25 laps (class C-D race 1, class A-B race 2); distance_km per race
+BTCC	1980	2	1980-04-04	Oulton Park	25	2.662	66.55	laps×lap	http://www.touringcarracing.net/Races/1980%20Oulton%20Park.html	2 races of 25 laps (class C-D and class A-B); distance_km per race
+BTCC	1980	3	1980-04-07	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1980%20Thruxton.html	single race
+BTCC	1980	4	1980-04-20	Silverstone Circuit	17	4.719	80.223	laps×lap	http://www.touringcarracing.net/Races/1980%20Silverstone%20BSCC.html	red-flagged, results at 17 laps; scheduled laps not stated; site track length blank, 4.719 taken from same site's other 1980 Silverstone pages
+BTCC	1980	5	1980-06-08	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1980%20Silverstone%202.html	single race
+BTCC	1980	6	1980-07-13	Brands Hatch	16	4.207	67.312	laps×lap	http://www.touringcarracing.net/Races/1980%20Brands%20Hatch%20GP.html	red-flagged after crash on lap 17, results posted at 16 laps; scheduled laps not stated; GP circuit
+BTCC	1980	7	1980-08-17	Mallory Park	25	2.173	54.325	laps×lap	http://www.touringcarracing.net/Races/1980%20Mallory%20Park%202.html	2 races of 25 laps (class A-B and class C-D); distance_km per race
+BTCC	1980	8	1980-08-25	Brands Hatch	20	4.207	84.14	laps×lap	http://www.touringcarracing.net/Races/1980%20Brands%20Hatch%20Pace.html	single race; GP circuit
+BTCC	1980	9	1980-09-07	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1980%20Thruxton%202.html	laps from winner's result (site Distance line blank)
+BTCC	1980	10	1980-10-05	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1980%20Silverstone%20Pentax.html	single race
+BTCC	1979	1	1979-03-25	Silverstone Circuit	12	4.719	56.628	laps×lap	http://www.touringcarracing.net/Races/1979%20Silverstone%20BSCC.html	12 laps run, shortened because of falling darkness (scheduled laps not stated); International Trophy
+BTCC	1979	2	1979-04-13	Oulton Park	25	2.662	66.55	laps×lap	http://www.touringcarracing.net/Races/1979%20Oulton%20Park.html	2 races of 25 laps; distance_km per race
+BTCC	1979	3	1979-04-16	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1979%20Thruxton.html	single race
+BTCC	1979	4	1979-05-28	Silverstone Circuit	20	2.588	51.76	laps×lap	http://www.touringcarracing.net/Races/1979%20Silverstone%202.html	Club circuit; winner completed 20 laps (consistent with avg speed 140 km/h) although site Distance line says 25 laps - verify
+BTCC	1979	5	1979-06-24	Donington Park	20	3.149	62.98	laps×lap	http://www.touringcarracing.net/Races/1979%20Donington.html	single race; National circuit
+BTCC	1979	6	1979-07-14	Silverstone Circuit	20	4.719	94.38	laps×lap	http://www.touringcarracing.net/Races/1979%20Silverstone%20GP.html	single race; British GP support; site dates 14/7 (calendar 15 Jul)
+BTCC	1979	7	1979-08-12	Mallory Park	30	2.173	65.19	laps×lap	http://www.touringcarracing.net/Races/1979%20Mallory%20Park.html	2 races of 30 laps (class C-D and class A-B events); distance_km per race
+BTCC	1979	8	1979-08-19	Donington Park	25	3.149	78.725	laps×lap	http://www.touringcarracing.net/Races/1979%20Donington%202.html	single race; National circuit
+BTCC	1979	9	1979-08-27	Brands Hatch	20	4.206	84.12	laps×lap	http://www.touringcarracing.net/Races/1979%20Brands%20Hatch%202.html	single race; International (GP) circuit
+BTCC	1979	11	1979-09-23	Snetterton Motor Racing Circuit	47	3.085	144.995	winner's laps in 1-hour night race×lap	http://www.touringcarracing.net/Races/1979%20Snetterton.html	1-hour night race (not fixed laps); 47 laps = winner's total
+BTCC	1979	12	1979-09-29	Oulton Park	25	2.662	66.55	laps×lap	http://www.touringcarracing.net/Races/1979%20Oulton%20Park%202.html	2 races of 25 laps; distance_km per race
+BTCC	1978	1	1978-03-19	Silverstone Circuit	15	4.719	70.785	laps×lap	http://www.touringcarracing.net/Races/1978%20Silverstone%20BSCC.html	15 laps run, reduced from 20 because of wet conditions; International Trophy
+BTCC	1978	2	1978-03-24	Oulton Park	25	2.662	66.55	laps×lap	http://www.touringcarracing.net/Races/1978%20Oulton%20Park.html	2 races of 25 laps (class C-D race 1, class A-B race 2); distance_km per race
+BTCC	1978	3	1978-03-27	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1978%20Thruxton.html	single race
+BTCC	1978	4	1978-04-01	Brands Hatch	25	1.996	49.9	laps×lap	http://www.touringcarracing.net/Races/1978%20Brands%20Hatch%20BSCC.html	2 races: 25 laps (race 1) and 23 laps (race 2); Short circuit; distance_km for 25 laps
+BTCC	1978	5	1978-05-28	Silverstone Circuit	25	2.588	64.7	laps×lap	http://www.touringcarracing.net/Races/1978%20Silverstone%202.html	2 races of 25 laps; Club circuit; distance_km per race
+BTCC	1978	6	1978-06-25	Donington Park	20	3.149	62.98	laps×lap	http://www.touringcarracing.net/Races/1978%20Donington.html	2 races of 20 laps; National circuit; distance_km per race
+BTCC	1978	7	1978-07-02	Mallory Park	20	2.173	43.46	laps×lap	http://www.touringcarracing.net/Races/1978%20Mallory%20Park.html	2 races of 20 laps; race 1 stopped after 18 laps (oil/fire); distance_km for 20 laps
+BTCC	1978	8	1978-07-16	Brands Hatch	20	4.206	84.12	laps×lap	http://www.touringcarracing.net/Races/1978%20Brands%20Hatch%20GP.html	single race; GP circuit
+BTCC	1978	9	1978-08-06	Donington Park	20	3.149	62.98	laps×lap	http://www.touringcarracing.net/Races/1978%20Donington%202.html	2 races of 20 laps; National circuit; distance_km per race
+BTCC	1978	10	1978-08-28	Brands Hatch	20	4.206	84.12	laps×lap	http://www.touringcarracing.net/Races/1978%20Brands%20Hatch%202.html	single race; International (GP) circuit
+BTCC	1978	11	1978-09-10	Thruxton Circuit	20	3.862	77.24	laps×lap	http://www.touringcarracing.net/Races/1978%20Thruxton%202.html	single race
+BTCC	1978	12	1978-10-07	Oulton Park	25	2.662	66.55	laps×lap	http://www.touringcarracing.net/Races/1978%20Oulton%20Park%202.html	2 races of 25 laps; distance_km per race
+BTCC	1977	1	1977-03-06	Silverstone Circuit	20	4.719	94.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	International Trophy
+BTCC	1977	2	1977-03-20	Brands Hatch	20	4.206	84.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	Race of Champions
+BTCC	1977	3	1977-04-08	Oulton Park	20	2.662	53.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	two class races both 20 laps
+BTCC	1977	4	1977-04-11	Thruxton Circuit	20	3.791	75.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	BARC 200
+BTCC	1977	5	1977-06-06	Silverstone Circuit	32	2.587	82.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	Silverstone Club circuit
+BTCC	1977	6	1977-06-19	Thruxton Circuit	20	3.791	75.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	Oceanair Concorde Raceday
+BTCC	1977	7	1977-06-08	Donington Park	15	3.149	47.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	source date Jul 8 (our cal says Jun 8); two class races both 15 laps
+BTCC	1977	8	1977-07-16	Silverstone Circuit	20	4.719	94.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	Silverstone Grand Prix
+BTCC	1977	9	1977-08-07	Donington Park	20	3.149	63.0	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	British Empire Trophy; two class races both 20 laps
+BTCC	1977	10	1977-08-28	Brands Hatch	20	4.206	84.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	
+BTCC	1977	12	1977-10-16	Brands Hatch	20	4.206	84.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1977/British_Touring_Car	
+BTCC	1976	1	1976-03-14	Brands Hatch	20	4.206	84.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1976/British_Touring_Car	Race of Champions
+BTCC	1976	2	1976-04-11	Silverstone Circuit	20	4.719	94.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1976/British_Touring_Car	Graham Hill International Trophy
+BTCC	1976	3	1976-04-16	Oulton Park	15	2.662	39.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1976/British_Touring_Car	
+BTCC	1976	4	1976-04-19	Thruxton Circuit	22	3.791	83.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1976/British_Touring_Car	
+BTCC	1976	5	1976-05-09	Thruxton Circuit	22	3.791	83.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1976/British_Touring_Car	
+BTCC	1976	6	1976-05-31	Silverstone Circuit	32	2.587	82.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1976/British_Touring_Car	Silverstone Club circuit
+BTCC	1976	7	1976-07-18	Brands Hatch	20	4.206	84.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1976/British_Touring_Car	
+BTCC	1976	10	1976-10-24	Brands Hatch	15	4.206	63.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1976/British_Touring_Car	Motor Show meeting
+BTCC	1975	1	1975-03-09	Mallory Park	25	2.173	54.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	two class races both 25 laps
+BTCC	1975	2	1975-03-16	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	Race of Champions
+BTCC	1975	3	1975-03-26	Oulton Park	30	4.456	133.7	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	source date Mar 28 (cal Mar 26); only class C-D race listed in source
+BTCC	1975	4	1975-03-31	Thruxton Circuit	23	3.791	87.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	
+BTCC	1975	5	1975-04-13	Silverstone Circuit	20	4.719	94.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	Daily Express International
+BTCC	1975	6	1975-04-20	Brands Hatch	20	1.995	39.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	Silver Jubilee; two class races both 20 laps
+BTCC	1975	7	1975-05-11	Thruxton Circuit	22	3.791	83.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	
+BTCC	1975	8	1975-05-26	Silverstone Circuit	25	2.587	64.7	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	Silverstone Club circuit; two class races both 25 laps
+BTCC	1975	9	1975-06-15	Mallory Park	30	2.173	65.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	two class races both 30 laps
+BTCC	1975	10	1975-06-29	Snetterton Motor Racing Circuit	35	3.085	108.0	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	Snetterton Club course
+BTCC	1975	11	1975-07-19	Silverstone Circuit	20	4.719	94.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	British GP meeting
+BTCC	1975	12	1975-08-17	Ingliston	25	1.658	41.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	Ingliston; two class races both 25 laps
+BTCC	1975	13	1975-08-25	Brands Hatch	24	1.995	47.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	Brands Hatch Club circuit; two class races both 24 laps
+BTCC	1975	14	1975-09-07	Oulton Park	20	2.662	53.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	Oulton Park Gold Cup meeting
+BTCC	1975	15	1975-10-19	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1975/British_Touring_Car	Motor Show 200
+BTCC	1974	1	1974-03-10	Mallory Park	30	2.173	65.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	two class races both 30 laps
+BTCC	1974	2	1974-03-17	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	Race of Champions
+BTCC	1974	3	1974-04-07	Silverstone Circuit	17	4.712	80.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	International Trophy
+BTCC	1974	4	1974-04-12	Oulton Park	20	4.456	89.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	
+BTCC	1974	5	1974-04-15	Thruxton Circuit	25	3.791	94.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	BARC 200
+BTCC	1974	6	1974-05-12	Silverstone Circuit	17	4.712	80.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	Martini International Meeting
+BTCC	1974	7	1974-05-27	Thruxton Circuit	20	3.791	75.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	Rothmans 5000
+BTCC	1974	8	1974-07-20	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	Grand Prix support
+BTCC	1974	9	1974-08-18	Ingliston	25	1.658	41.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	Ingliston; two class races both 25 laps
+BTCC	1974	10	1974-08-26	Brands Hatch	20	1.995	39.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	Brands Hatch Club circuit; two class races both 20 laps
+BTCC	1974	11	1974-09-08	Oulton Park	20	3.792	75.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	Oulton Park Gold Cup meeting
+BTCC	1974	12	1974-10-06	Snetterton Motor Racing Circuit	20	3.085	61.7	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	Snetterton Club course; two class races both 20 laps
+BTCC	1974	13	1974-10-20	Brands Hatch	18	4.265	76.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1974/British_Touring_Car	Motor Show 200
+BTCC	1973	1	1973-03-18	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1973/British_Touring_Car	Race of Champions
+BTCC	1973	2	1973-04-08	Silverstone Circuit	20	4.712	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1973/British_Touring_Car	GKN Transmissions Trophy
+BTCC	1973	3	1973-04-23	Thruxton Circuit	25	3.791	94.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1973/British_Touring_Car	Esso Uniflo Trophy
+BTCC	1973	4	1973-05-28	Thruxton Circuit	35	3.791	132.7	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1973/British_Touring_Car	
+BTCC	1973	5	1973-07-14	Silverstone Circuit	20	4.712	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1973/British_Touring_Car	
+BTCC	1973	6	1973-08-19	Ingliston	10	1.658	16.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1973/British_Touring_Car	Appleyard Trophy, Ingliston
+BTCC	1973	7	1973-08-22	Brands Hatch	25	1.995	49.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1973/British_Touring_Car	source date Aug 27 (cal Aug 22); Evening News Trophy, two class races both 25 laps
+BTCC	1973	9	1973-10-21	Brands Hatch	20	1.995	39.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1973/British_Touring_Car	Motor Show 200 Simoniz Trophy
+BTCC	1972	1	1972-03-19	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1972/British_Touring_Car	Race of Champions
+BTCC	1972	2	1972-03-30	Oulton Park	20	4.443	88.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1972/British_Touring_Car	
+BTCC	1972	3	1972-04-03	Thruxton Circuit	25	3.791	94.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1972/British_Touring_Car	Esso Uniflo Trophy
+BTCC	1972	4	1972-04-23	Silverstone Circuit	20	4.712	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1972/British_Touring_Car	GKN Transmissions Trophy
+BTCC	1972	5	1972-05-28	Crystal Palace	25	2.237	55.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1972/British_Touring_Car	Crystal Palace; two class races both 25 laps
+BTCC	1972	6	1972-07-15	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1972/British_Touring_Car	John Player Grand Prix meeting
+BTCC	1972	7	1972-09-16	Oulton Park	20	4.443	88.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1972/British_Touring_Car	Oulton Park Gold Cup meeting
+BTCC	1972	9	1972-10-01	Mallory Park	20	2.173	43.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1972/British_Touring_Car	SKF Trophy; two class races both 20 laps
+BTCC	1972	10	1972-10-22	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1972/British_Touring_Car	John Player Victory Meeting
+BTCC	1971	1	1971-03-21	Brands Hatch	40	4.265	170.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	Race of Champions meeting
+BTCC	1971	2	1971-04-09	Oulton Park	20	4.443	88.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	SKF Trophy
+BTCC	1971	3	1971-04-12	Thruxton Circuit	25	3.791	94.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	
+BTCC	1971	4	1971-05-08	Silverstone Circuit	20	4.712	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	GKN Transmissions Trophy
+BTCC	1971	5	1971-05-30	Crystal Palace Circuit	25	2.237	55.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	Crystal Palace; two class races both 25 laps
+BTCC	1971	6	1971-06-05	Silverstone Circuit	20	4.712	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	Martini International
+BTCC	1971	7	1971-07-11	Croft Circuit	35	2.816	98.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	source date Jul 10 (cal Jul 11); RAC Trophy Croft
+BTCC	1971	8	1971-07-17	Silverstone Circuit	25	4.712	117.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	Morlands Trophy
+BTCC	1971	9	1971-08-22	Oulton Park	20	4.443	88.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	Hepolite-Glacier Trophy
+BTCC	1971	10	1971-08-30	Brands Hatch	25	4.265	106.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	NCR Trophy
+BTCC	1971	11	1971-09-26	Mallory Park	20	2.173	43.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	two races (overall and class A-B) both 20 laps
+BTCC	1971	12	1971-10-24	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1971/British_Touring_Car	World Championship Victory Race
+BTCC	1970	1	1970-03-22	Brands Hatch	40	4.265	170.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	
+BTCC	1970	2	1970-03-27	Snetterton Motor Racing Circuit	15	4.361	65.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	
+BTCC	1970	3	1970-03-30	Thruxton Circuit	25	3.791	94.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	
+BTCC	1970	4	1970-04-26	Silverstone Circuit	20	4.712	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	GKN Forgings Trophy
+BTCC	1970	5	1970-05-25	Crystal Palace Circuit	25	2.237	55.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	Crystal Palace; two class races both 25 laps
+BTCC	1970	7	1970-06-27	Silverstone Circuit	20	4.712	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	Wipac Saloon Car Race
+BTCC	1970	8	1970-07-11	Croft Circuit	30	2.816	84.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	Glover Trophy, Croft
+BTCC	1970	9	1970-07-18	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	Lombank Trophy
+BTCC	1970	10	1970-08-22	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	Gold Grand National meeting
+BTCC	1970	11	1970-08-31	Brands Hatch	15	4.265	64.0	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	
+BTCC	1970	12	1970-10-18	Brands Hatch	50	4.265	213.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1970/British_Touring_Car	Guards International Motor Show 200
+BTCC	1969	1	1969-03-16	Brands Hatch	40	4.265	170.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1969/British_Touring_Car	
+BTCC	1969	2	1969-03-30	Silverstone Circuit	20	4.710	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1969/British_Touring_Car	
+BTCC	1969	3	1969-04-04	Snetterton Motor Racing Circuit	15	4.360	65.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1969/British_Touring_Car	
+BTCC	1969	4	1969-04-07	Thruxton Circuit	25	3.792	94.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1969/British_Touring_Car	
+BTCC	1969	5	1969-05-17	Silverstone Circuit	20	4.710	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1969/British_Touring_Car	
+BTCC	1969	6	1969-05-26	Crystal Palace Circuit	15	2.235	33.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1969/British_Touring_Car	Crystal Palace; two class races both 15 laps
+BTCC	1969	7	1969-06-29	Mallory Park	20	2.173	43.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1969/British_Touring_Car	Mallory Park; two class races both 20 laps
+BTCC	1968	1	1968-03-17	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	two heats of 20 laps each
+BTCC	1968	2	1968-04-15	Thruxton Circuit	25	3.792	94.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	
+BTCC	1968	3	1968-04-27	Silverstone Circuit	20	4.710	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	
+BTCC	1968	4	1968-06-03	Crystal Palace Circuit	15	2.237	33.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	Crystal Palace; two class races both 15 laps
+BTCC	1968	5	1968-06-23	Mallory Park	20	2.173	43.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	Mallory Park; two class races both 20 laps
+BTCC	1968	6	1968-07-20	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	
+BTCC	1968	7	1968-07-27	Silverstone Circuit	20	4.710	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	
+BTCC	1968	8	1968-08-10	Croft Circuit	20	3.423	68.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	Croft
+BTCC	1968	9	1968-08-17	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	
+BTCC	1968	10	1968-09-02	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	
+BTCC	1968	11	1968-10-20	Brands Hatch	50	4.265	213.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1968/British_Touring_Car	
+BTCC	1967	1	1967-03-12	Brands Hatch	10	4.265	42.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	two heats of 10 laps each
+BTCC	1967	2	1967-03-24	Snetterton Motor Racing Circuit	15	4.358	65.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	
+BTCC	1967	3	1967-03-27	Silverstone Circuit	20	4.710	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	
+BTCC	1967	4	1967-04-29	Silverstone Circuit	25	4.710	117.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	
+BTCC	1967	5	1967-05-14	Mallory Park	15	2.173	32.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	Mallory Park; two class races both 15 laps
+BTCC	1967	6	1967-05-20	Silverstone Circuit	17	4.710	80.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	
+BTCC	1967	7	1967-07-15	Silverstone Circuit	20	4.710	94.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	
+BTCC	1967	8	1967-08-28	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	
+BTCC	1967	9	1967-09-16	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	Gold Cup meeting; two class races both 19 laps
+BTCC	1967	10	1967-10-29	Brands Hatch	50	4.265	213.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1967/British_Touring_Car	source date Oct 22 (cal Oct 29)
+BTCC	1966	1	1966-04-08	Snetterton Motor Racing Circuit	15	4.361	65.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1966/British_Touring_Car	
+BTCC	1966	2	1966-04-11	Goodwood Circuit	10	3.863	38.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1966/British_Touring_Car	Goodwood
+BTCC	1966	3	1966-05-14	Silverstone Circuit	35	4.710	164.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1966/British_Touring_Car	
+BTCC	1966	4	1966-05-30	Crystal Palace Circuit	15	2.237	33.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1966/British_Touring_Car	Crystal Palace; two class races both 15 laps
+BTCC	1966	5	1966-07-16	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1966/British_Touring_Car	
+BTCC	1966	6	1966-08-29	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1966/British_Touring_Car	
+BTCC	1966	7	1966-09-17	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1966/British_Touring_Car	Gold Cup meeting; two class races both 19 laps
+BTCC	1966	8	1966-10-30	Brands Hatch	10	4.265	42.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1966/British_Touring_Car	two heats of 10 laps each
+BTCC	1965	1	1965-03-13	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1965/British_Touring_Car	
+BTCC	1965	2	1965-04-03	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1965/British_Touring_Car	
+BTCC	1965	3	1965-04-10	Snetterton Motor Racing Circuit	15	4.361	65.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1965/British_Touring_Car	
+BTCC	1965	4	1965-04-19	Goodwood Circuit	5	3.863	19.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1965/British_Touring_Car	Goodwood
+BTCC	1965	5	1965-05-15	Silverstone Circuit	12	4.710	56.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1965/British_Touring_Car	
+BTCC	1965	6	1965-06-07	Crystal Palace Circuit	15	2.237	33.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1965/British_Touring_Car	Crystal Palace; two class races both 15 laps
+BTCC	1965	7	1965-08-30	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1965/British_Touring_Car	
+BTCC	1965	8	1965-09-18	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1965/British_Touring_Car	Gold Cup meeting
+BTCC	1964	1	1964-03-14	Snetterton Motor Racing Circuit	30	4.361	130.8	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1964/British_Touring_Car	
+BTCC	1964	2	1964-03-30	Goodwood Circuit	10	3.863	38.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1964/British_Touring_Car	Goodwood
+BTCC	1964	3	1964-04-11	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1964/British_Touring_Car	
+BTCC	1964	4	1964-04-18	Aintree Motor Racing Circuit	10	4.830	48.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1964/British_Touring_Car	Aintree
+BTCC	1964	5	1964-05-02	Silverstone Circuit	12	4.710	56.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1964/British_Touring_Car	
+BTCC	1964	6	1964-05-18	Crystal Palace Circuit	15	2.237	33.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1964/British_Touring_Car	Crystal Palace; two class races both 15 laps
+BTCC	1964	7	1964-08-03	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1964/British_Touring_Car	
+BTCC	1964	8	1964-09-19	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1964/British_Touring_Car	Gold Cup meeting
+BTCC	1963	1	1963-03-30	Snetterton Motor Racing Circuit	25	4.361	109.0	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	Lombank Trophy
+BTCC	1963	2	1963-04-06	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	
+BTCC	1963	3	1963-04-15	Goodwood Circuit	10	3.863	38.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	Goodwood
+BTCC	1963	4	1963-04-27	Aintree Motor Racing Circuit	10	4.830	48.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	Aintree
+BTCC	1963	5	1963-05-11	Silverstone Circuit	12	4.710	56.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	
+BTCC	1963	6	1963-06-03	Crystal Palace Circuit	15	2.237	33.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	Crystal Palace; two class races both 15 laps
+BTCC	1963	7	1963-07-20	Silverstone Circuit	12	4.710	56.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	
+BTCC	1963	8	1963-08-05	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	
+BTCC	1963	9	1963-09-14	Brands Hatch	31	4.265	132.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	
+BTCC	1963	10	1963-09-21	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	Gold Cup meeting
+BTCC	1963	11	1963-09-28	Snetterton Motor Racing Circuit	20	4.361	87.2	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1963/British_Touring_Car	
+BTCC	1962	1	1962-04-14	Snetterton Motor Racing Circuit	25	4.361	109.0	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1962/British_Touring_Car	
+BTCC	1962	2	1962-04-23	Goodwood Circuit	10	3.860	38.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1962/British_Touring_Car	Goodwood
+BTCC	1962	3	1962-04-28	Aintree Motor Racing Circuit	10	4.830	48.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1962/British_Touring_Car	Aintree
+BTCC	1962	4	1962-05-12	Silverstone Circuit	12	4.710	56.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1962/British_Touring_Car	
+BTCC	1962	5	1962-06-11	Crystal Palace Circuit	15	2.237	33.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1962/British_Touring_Car	Crystal Palace
+BTCC	1962	6	1962-07-21	Aintree Motor Racing Circuit	17	4.830	82.1	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1962/British_Touring_Car	Aintree 2
+BTCC	1962	7	1962-08-06	Brands Hatch	30	4.265	127.9	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1962/British_Touring_Car	
+BTCC	1962	8	1962-09-01	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1962/British_Touring_Car	
+BTCC	1961	1	1961-03-25	Snetterton Motor Racing Circuit	15	4.361	65.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1961/British_Touring_Car	
+BTCC	1961	2	1961-04-03	Goodwood Circuit	10	3.860	38.6	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1961/British_Touring_Car	Goodwood
+BTCC	1961	3	1961-04-22	Aintree Motor Racing Circuit	10	4.830	48.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1961/British_Touring_Car	Aintree
+BTCC	1961	4	1961-05-06	Silverstone Circuit	12	4.710	56.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1961/British_Touring_Car	
+BTCC	1961	5	1961-05-22	Crystal Palace Circuit	10	2.237	22.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1961/British_Touring_Car	Crystal Palace
+BTCC	1961	6	1961-07-08	Silverstone Circuit	12	4.710	56.5	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1961/British_Touring_Car	
+BTCC	1961	7	1961-08-07	Brands Hatch	20	4.265	85.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1961/British_Touring_Car	
+BTCC	1961	8	1961-09-23	Oulton Park	19	4.443	84.4	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1961/British_Touring_Car	
+BTCC	1961	9	1961-09-30	Snetterton Motor Racing Circuit	12	4.361	52.3	computed laps x lap_km (racingyears circuit length)	https://www.racingyears.com/results/1961/British_Touring_Car	
+BTCC	1960	1	1960-04-18	Brands Hatch	10				http://www.touringcarracing.net/Races/1960%20Brands%20Hatch.html	Brands Hatch; lap length not given in source
+BTCC	1960	2	1960-04-24	Snetterton Motor Racing Circuit	10	4.361	43.6	computed laps x lap_km (racingyears circuit length)	http://www.touringcarracing.net/Races/1960%20Snetterton.html	Norfolk Trophy
+BTCC	1960	3	1960-05-08	Mallory Park	12				http://www.touringcarracing.net/Races/1960%20Mallory%20Park.html	Mallory Park; source gives lap length as 2.171 with question mark
+BTCC	1960	4	1960-06-06	Oulton Park	27	4.443	120.0	computed laps x lap_km (racingyears circuit length)	http://www.touringcarracing.net/Races/1960%20Oulton%20Park.html	
+BTCC	1960	5	1960-06-19	Snetterton Motor Racing Circuit	10	4.361	43.6	computed laps x lap_km (racingyears circuit length)	http://www.touringcarracing.net/Races/1960%20Snetterton%202.html	
+BTCC	1960	6	1960-08-01	Brands Hatch	10				http://www.touringcarracing.net/Races/1960%20Brands%20Hatch%202.html	Brands Hatch; lap length not given in source
+BTCC	1960	7	1960-08-29	Brands Hatch	10				http://www.touringcarracing.net/Races/1960%20Brands%20Hatch%203.html	Brands Hatch Farningham Trophy; lap length not given
+BTCC	1960	8	1960-10-16	Brands Hatch	10				http://www.touringcarracing.net/Races/1960%20Brands%20Hatch%204.html	Brands Hatch; lap length not given
+BTCC	1959	1	1959-03-30	Goodwood Circuit	10	3.860	38.6	computed laps x lap_km (racingyears circuit length)	http://www.touringcarracing.net/Races/1959%20Goodwood.html	
+BTCC	1959	2	1959-04-18	Aintree Motor Racing Circuit	10	4.830	48.3	computed laps x lap_km (racingyears circuit length)	http://www.touringcarracing.net/Races/1959%20Aintree.html	Aintree
+BTCC	1959	4	1959-05-18	Crystal Palace Circuit	10	2.237	22.4	computed laps x lap_km (racingyears circuit length)	http://www.touringcarracing.net/Races/1959%20Crystal%20Palace.html	Crystal Palace
+BTCC	1959	5	1959-06-14	Snetterton Motor Racing Circuit	37	4.361	161.4	computed laps x lap_km (racingyears circuit length)	http://www.touringcarracing.net/Races/1959%20Snetterton.html	Eastern Counties 100 (100 miles)
+BTCC	1959	6	1959-08-03	Brands Hatch	10				http://www.touringcarracing.net/Races/1959%20Brands%20Hatch.html	Brands Hatch; two class races both 10 laps; lap length not given
+BTCC	1958	1	1958-04-07	Brands Hatch	15				http://www.touringcarracing.net/Races/1958%20Brands%20Hatch%20JD.html	Brands Hatch J. Davy Trophy; lap length not given
+BTCC	1958	2	1958-04-20	Brands Hatch	10				http://www.touringcarracing.net/Races/1958%20Brands%20Hatch.html	Brands Hatch; several class races each 10 laps; lap length not given
+BTCC	1958	3	1958-05-11	Mallory Park	10	2.172	21.7	computed laps x lap_km (racingyears circuit length)	http://www.touringcarracing.net/Races/1958%20Mallory%20Park.html	Mallory Park; two races of 10 laps
+BTCC	1958	6	1958-07-05	Crystal Palace	10	2.237	22.4	computed laps x lap_km (racingyears circuit length)	http://www.touringcarracing.net/Races/1958%20Crystal%20Palace.html	Crystal Palace

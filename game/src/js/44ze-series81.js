@@ -4,7 +4,7 @@
    Данные — 02j-series81-data.js (research/0.81/series/gen_series81.py): чемпионат мира по ралли 1973–1999 и кубок 1970–1972,
    NASCAR 1949–1999, чемпионат США (AAA/USAC/CART — пока сезоны, что нашлись), Trans-Am, Can-Am, IMSA GT, чемпионат Европы
    по гонкам грузовиков 1985–1999, национальные чемпионаты стран. У этапа — дата, трасса, победитель и марка по источнику;
-   у национальных серий без календаря года — этапы по обычным трассам серии (est: даты условные — так и написано на карточке).
+   81.Т21: только этапы по источнику; ехать — только этап с настоящей картой трассы и дистанцией по источнику (ser81Play).
    Как устроено:
    • Серия — чемпионат игры (CHAMPS): зачёт марок по итогам этапов, на которые фирма записалась.
    • Записаться можно с сентября прошлого года до месяца перед первым этапом — если есть машина класса серии и есть присутствие
@@ -27,14 +27,24 @@ Object.keys(SER81_DEF).forEach(id=>{const D=SER81_DEF[id];
 // очки серий 0.81 — 9-6-4-3-2-1, как у прочих чемпионатов игры
 {const v0=champValue;champValue=function(id,rc,place,dnf){if(SER81_DEF[id]&&id!=='wrc'){if(dnf)return 0;return [9,6,4,3,2,1][place-1]||0;}return v0.apply(this,arguments);};}
 // этап серии — гонка игры
-function ser81Race(r,i){const [id,y,m,d,name,track,city,host,typ,km,win,make,est]=r,D=SER81_DEF[id],t=SER81_T[typ]||'circuit';
-  const dkm=km||({oval:500,circuit:250,rally:600,hill:8}[t]||250);
-  return {id:'s81_'+id,key:ser81Key(r,i),y,m,c:host,host,t,km:dkm,ser81:id,cls81:D.cls,est81:est,
-    name:`${ser81Name(id,y)}: ${name}`,hist:`${name}${track&&track!==name?' — '+track:''}${city?', '+city:''}. ${win?`В истории победил ${win}${make?' ('+make+')':''}.`:''}${est?' Календарь года не найден — этап по обычной трассе серии, дата условная.':''}`};}
+function ser81Race0(r,i){const [id,y,m,d,name,track,city,host,typ,km,win,make]=r,D=SER81_DEF[id],t=SER81_T[typ]||'circuit';
+  // 81.Т21 (слово автора 15.12: «Переделать, я просил реальные трассы»): дистанции «по умолчанию» (250 / 500 км) и этапы с условной датой
+  // и трассой убраны — у этапа только дистанция по источнику (km 0 — не найдена) и настоящая карта (ser81Play)
+  return {id:'s81_'+id,key:ser81Key(r,i),y,m,c:host,host,t,km:km||0,ser81:id,cls81:D.cls,
+    name:`${ser81Name(id,y)}: ${name}`,hist:`${name}${track&&track!==name?' — '+track:''}${city?', '+city:''}. ${win?`В истории победил ${win}${make?' ('+make+')':''}.`:''}`};}
+// этап можно ехать только по настоящей карте трассы с дистанцией по источнику; остальные этапы сезона — по истории (зачёт — победители года)
+// км этапа: по источнику; если в источнике только круги — круги × круг настоящей карты (REAL_LAP81)
+function ser81Race(r,i){const rc=ser81Race0(r,i);if(!rc.km&&r[13]>0){const id=ser81Map(r,i),L=id&&typeof REAL_LAP81!=='undefined'&&REAL_LAP81[id];
+    if(L){rc.km=Math.round(r[13]*L/100)/10;rc.kmLaps81=r[13];}}return rc;}
+function ser81Map(r,i){const rc=ser81Race0(r,i),k=rc.key,had=typeof PASS80!=='undefined'&&PASS80[k];
+  try{if(typeof PASS80!=='undefined'&&!had)PASS80[k]={v:r[5]||r[4],d:`${r[1]}-01-01`};return realIdOf(rc)||null;}catch(e){errQuiet(e);return null;}
+  finally{if(typeof PASS80!=='undefined'&&!had)delete PASS80[k];}}
+function ser81Play(r,i){return r[8]!=='rally'&&ser81Race(r,i).km>0&&!!ser81Map(r,i);}
+function ser81PlayN(id,y){return (SER81_BY[id+'|'+y]||[]).filter(i=>ser81Play(SER81_R[i],i)).length;}
 function ser81Inject(s){if(!s||!s.reg81)return 0;let n=0;const have=new Set(RACES.map(r=>r.key));
   Object.keys(s.reg81).forEach(y=>Object.keys(s.reg81[y]||{}).forEach(id=>{if(!SER81_DEF[id]||!s.reg81[y][id])return;
-    (SER81_BY[id+'|'+y]||[]).forEach(i=>{const r=SER81_R[i],k=ser81Key(r,i);if(have.has(k))return;const rc=ser81Race(r,i);RACES.push(rc);have.add(k);n++;
-      try{if(typeof PASS80!=='undefined'&&!PASS80[k])PASS80[k]={d:`${r[1]}-${String(r[2]+1).padStart(2,'0')}-${String(r[3]).padStart(2,'0')}`,km:rc.km,v:r[5]||r[4],pl:r[6]||'',f:rc.t,w:r[10]||'',car:r[11]||'',ch:'сезон: '+ser81Name(id,r[1]),src:SER81_DEF[id].src,est:r[12]||0};}catch(e){errQuiet(e);}});}));
+    (SER81_BY[id+'|'+y]||[]).forEach(i=>{const r=SER81_R[i],k=ser81Key(r,i);if(have.has(k)||!ser81Play(r,i))return;const rc=ser81Race(r,i);RACES.push(rc);have.add(k);n++;
+      try{if(typeof PASS80!=='undefined'&&!PASS80[k])PASS80[k]={d:`${r[1]}-${String(r[2]+1).padStart(2,'0')}-${String(r[3]).padStart(2,'0')}`,km:rc.km,v:r[5]||r[4],pl:r[6]||'',f:rc.t,w:r[10]||'',car:r[11]||'',ch:'сезон: '+ser81Name(id,r[1]),src:SER81_DEF[id].src};}catch(e){errQuiet(e);}});}));
   if(n)RACES.sort((a,b)=>a.y-b.y||a.m-b.m);return n;}
 {const m0=migrate;migrate=function(){const s=m0.apply(this,arguments);try{ser81Inject(s);}catch(e){errQuiet(e);}return s;};}
 // допуск по классу серии
@@ -74,9 +84,9 @@ function ser81Do(s,id,y){const F=ser81Fee(s,id,y);if(!ser81Open(s,id,y))return '
   try{addLog(`Запись в серию «${id==='wc'?CHAMPS.wc.name(y):ser81Name(id,y)}» ${y}: взнос ${money(F.fee)}${F.est?' (оценка)':''}; этапов в календаре — ${n||'все'}.`,'good');}catch(e){errQuiet(e);}return '';}
 function ser81Card(s){if(!s||s.mode==='racer')return '';const y=s.m>=8?s.y+1:s.y,ys=[...new Set([s.y,y])];let h='';
   ys.forEach(yy=>{ser81Avail(s,yy).forEach(id=>{const F=ser81Fee(s,id,yy),reg=ser81Reg(s,id,yy),open=ser81Open(s,id,yy),nm=id==='wc'?CHAMPS.wc.name(yy):ser81Name(id,yy),
-      n=id==='wc'?RACES.filter(r=>r.y===yy&&serOf80(r)==='wc').length:ser81Rounds(id,yy).length,est=id!=='wc'&&ser81Rounds(id,yy).some(r=>r[12]);
+      n=id==='wc'?RACES.filter(r=>r.y===yy&&serOf80(r)==='wc').length:ser81Rounds(id,yy).length,np=id==='wc'?n:ser81PlayN(id,yy);
       if(!reg&&!open)return;
-      h+=`<div class="row" style="margin-top:6px"><div><b>${esc(nm)} ${yy}</b><p class="small muted">${n} ${plural(n,'этап','этапа','этапов')} · взнос ${money(F.fee)}${F.est?' — оценка':''}: ${esc(F.txt)}${est?' · календарь года не найден, даты условные':''}</p></div>
+      h+=`<div class="row" style="margin-top:6px"><div><b>${esc(nm)} ${yy}</b><p class="small muted">${n} ${plural(n,'этап','этапа','этапов')} · взнос ${money(F.fee)}${F.est?' — оценка':''}: ${esc(F.txt)}${np<n?` · на настоящей трассе — ${np} из ${n}; остальные этапы идут по истории (карта трассы строится)`:''}</p></div>
         ${reg?'<span class="pill good">Записаны ✓</span>':`<button class="chip" data-act="ser81" data-k="${esc(id)}" data-y="${yy}">Записаться</button>`}</div>`;});});
   if(!h)return '';
   return `<section class="card" id="sec-ser81"><h2>Запись в чемпионаты</h2><p class="small muted" style="margin-top:4px">Как в истории: на этапы чемпионата едет только записанная марка, запись — до начала сезона, со взносом. Здесь — серии, куда у вас есть машина класса и где у вас есть присутствие.</p>${h}</section>`;}

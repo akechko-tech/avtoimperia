@@ -1,0 +1,153 @@
+track	city	country	kind	series	years	stages
+Daytona International Speedway	Daytona	us	oval	champ,imsa,nascar,transam	1959-1999	158
+Michigan International Speedway	Brooklyn	us	oval	canam,champ,imsa,nascar,transam	1968-1999	109
+Martinsville Speedway	Martinsville	us	oval	nascar	1949-1999	102
+Darlington Raceway	Darlington	us	oval	champ,nascar	1950-1999	95
+Wisconsin State Fair Park Speedway (Milwaukee Mile)	West Allis	us	oval	champ	1912-1999	94
+North Wilkesboro Speedway	North Wilkesboro	us	oval	nascar	1949-1996	93
+Charlotte Motor Speedway	Charlotte	us	oval	imsa,irl,nascar	1960-1999	91
+Riverside International Raceway	Riverside	us	circuit	canam,champ,imsa,nascar,transam	1958-1988	79
+Atlanta International Raceway	Atlanta	us	oval	champ,nascar	1960-1990	73
+Road America	Elkhart Lake	us	circuit	canam,champ,imsa,nascar,transam	1956-1999	70
+Bristol International Speedway	Bristol	us	oval	nascar	1961-1993	66
+North Carolina Motor Speedway	Rockingham	us	oval	nascar	1965-1997	63
+Dover Downs International Speedway	Dover	us	oval	champ,nascar	1969-1999	61
+Phoenix International Raceway	Avondale	us	oval	champ,imsa,irl,nascar	1969-1999	60
+Mid-Ohio Sports Car Course	Lexington	us	circuit	canam,champ,imsa,transam	1967-1999	57
+Pocono International Raceway	Long Pond	us	oval	champ,imsa,nascar	1971-1995	56
+Watkins Glen International	Watkins Glen	us	circuit	canam,champ,imsa,nascar,transam	1957-1999	54
+Road Atlanta	Braselton	us	circuit	canam,imsa,transam	1970-1999	53
+Trenton International Speedway	Trenton	us	oval	champ	1949-1979	52
+Laguna Seca Raceway	Monterey	us	circuit	canam,champ,imsa,transam	1966-1999	52
+Langhorne Speedway	Langhorne	us	oval	champ,nascar	1930-1970	48
+Lime Rock Park	Lakeville	us	circuit	imsa,transam	1967-1999	45
+Columbia Speedway	Columbia	us	oval	nascar	1951-1971	43
+Nashville Speedway	Nashville	us	oval	nascar	1958-1984	42
+Richmond Fairgrounds Raceway	Richmond	us	oval	nascar	1969-1988	40
+Alabama International Motor Speedway	Talladega	us	oval	imsa,nascar	1969-1988	40
+Portland International Raceway	Portland	us	circuit	champ,imsa,transam	1909-1999	36
+Hickory Speedway	Hickory	us	oval	nascar	1953-1971	35
+Asheville-Weaverville Speedway	Weaverville	us	oval	nascar	1951-1969	34
+Illinois State Fairgrounds	Springfield	us	oval	champ	1934-1970	31
+Sebring International Raceway	Sebring	us	circuit	imsa,transam	1966-1999	31
+Ontario Motor Speedway	Ontario	us	oval	champ,imsa,nascar	1970-1980	31
+Suzuka		jp	circuit	n_jp_f3k,n_jp_fn	1987-1997	31
+Bowman Gray Stadium	Winston-Salem	us	oval	nascar	1958-1971	29
+Arizona State Fairgrounds	Phoenix	us	oval	champ,nascar	1915-1968	28
+Greenville-Pickens Speedway	Greenville	us	oval	nascar	1955-1971	28
+New York State Fairgrounds (Syracuse Mile)	Syracuse	us	oval	champ	1924-1962	27
+California State Fairgrounds	Sacramento	us	oval	champ,nascar	1949-1970	26
+Talladega Superspeedway	Talladega	us	circuit	imsa,nascar	1974-1999	26
+Mosport Park	Clarington	us	circuit	canam,champ,imsa,transam	1966-1993	25
+Orange Speedway	Hillsboro	us	oval	nascar	1954-1968	24
+DuQuoin State Fairgrounds	Du Quoin	us	oval	champ	1948-1970	23
+Piedmont Interstate Fairgrounds	Spartanburg	us	oval	nascar	1953-1966	22
+Fuji		jp	circuit	n_jp_f3k,n_jp_fn	1987-1997	22
+Richmond International Raceway	Richmond	us	oval	nascar	1989-1999	22
+Sears Point Raceway	Sonoma	us	circuit	champ,imsa,nascar,transam	1969-1999	21
+Texas World Speedway	College Station	us	circuit	canam,champ,imsa,nascar	1969-1996	20
+Atlanta Motor Speedway	Atlanta	us	oval	irl,nascar	1991-1999	20
+Elgin road course	Elgin	us	circuit	champ	1910-1920	19
+Charlotte Speedway	Charlotte	us	oval	champ,nascar	1924-1956	19
+Indiana State Fairgrounds	Indianapolis	us	oval	champ	1946-1970	19
+Burke Lakefront Airport	Cleveland	us	circuit	champ,transam	1982-1999	19
+Atlantic Rural Fairgrounds	Richmond	us	oval	nascar	1956-1966	18
+Sears Point	Sonoma	us	circuit	transam	1978-1993	18
+Nürburgring		de	circuit	etrc,n_dtm	1986-1999	18
+Tacoma Speedway	Tacoma	us	oval	champ	1912-1922	17
+Altoona Speedway	Tipton	us	oval	champ	1923-1935	17
+Long Beach street circuit	Long Beach	us	circuit	champ,transam	1984-1999	17
+New Hampshire International Speedway	Loudon	us	oval	champ,irl,nascar	1992-1999	17
+Southern States Fairgrounds	Charlotte	us	oval	nascar	1954-1960	16
+Santa Monica road course	Santa Monica	us	circuit	champ	1909-1919	15
+Nazareth Speedway	Nazareth	us	oval	champ	1968-1999	15
+Watkins Glen	Watkins Glen	us	circuit	canam,transam	1973-1994	15
+Mosport	Bowmanville	us	circuit	canam,imsa,transam	1976-1998	15
+Circuit Paul Ricard		fr	circuit	etrc	1985-1999	15
+Portland	Portland	us	circuit	transam	1975-1994	14
+Brainerd		us	circuit	canam,transam	1975-1989	14
+Exhibition Place / Toronto street circuit	Toronto	ca	circuit	champ	1986-1999	14
+Lakewood Speedway	Atlanta	us	oval	champ,nascar	1910-1959	13
+Pocono Raceway	Pocono	us	circuit	imsa,nascar	1981-1999	13
+Zolder		be	circuit	etrc,n_dtm	1987-1999	13
+Michigan State Fairgrounds Speedway	Detroit	us	oval	champ	1928-1957	12
+Wilson Speedway	Wilson	us	oval	nascar	1951-1960	12
+Augusta Speedway	Augusta	us	oval	nascar	1962-1969	12
+Smoky Mountain Raceway	Maryville	us	oval	nascar	1965-1971	12
+Circuit Mont-Tremblant	Mont-Tremblant	us	circuit	canam,champ,transam	1966-1971	12
+Mantorp Park		se	circuit	etrc	1986-1997	12
+Trois-Rivières	Trois-Rivières	us	circuit	canam,transam	1976-1994	11
+Brands Hatch	Fawkham	uk	circuit	champ,etrc	1978-1994	11
+Streets of Miami		us	circuit	imsa	1983-1993	11
+Detroit street circuit (Belle Isle 1989-91 / 1992+)	Detroit	us	circuit	champ	1989-1999	11
+Jarama (Madrid)		es	circuit	etrc	1989-1999	11
+Vancouver street circuit	Vancouver	ca	circuit	champ,transam	1990-1999	11
+Uniontown Speedway	Uniontown	us	oval	champ	1917-1922	10
+Beach And Road Course	Daytona Beach	us	circuit	nascar	1949-1958	10
+South Boston Speedway	South Boston	us	oval	nascar	1960-1971	10
+Savannah Speedway	Savannah	us	oval	nascar	1962-1970	10
+Indianapolis Raceway Park	Clermont	us	oval	champ,imsa	1965-1994	10
+Beltsville Speedway	Beltsville	us	oval	nascar	1965-1970	10
+Sears Point International Raceway	Sonoma	us	circuit	imsa,nascar,transam	1976-1993	10
+Detroit	Detroit	us	circuit	transam	1984-1994	10
+Rambi Raceway	Myrtle Beach	us	oval	nascar	1958-1965	9
+Middle Georgia Raceway	Macon	us	oval	nascar	1966-1971	9
+Brainerd International Raceway	Brainerd	us	circuit	champ,imsa	1969-1983	9
+Mid-Ohio	Lexington	us	circuit	canam,transam	1979-1994	9
+Surfers Paradise street circuit	Surfers Paradise	au	circuit	champ	1991-1999	9
+Sheepshead Bay Speedway	Brooklyn	us	oval	champ	1915-1919	8
+Beverly Hills Speedway	Beverly Hills	us	oval	champ	1920-1924	8
+Fresno Speedway	Fresno	us	oval	champ	1921-1925	8
+Occoneechee Speedway	Hillsboro	us	oval	nascar	1949-1953	8
+Monroe County Fairgrounds	Rochester	us	oval	nascar	1950-1958	8
+Trenton Speedway	Trenton	us	oval	nascar	1958-1972	8
+Fairgrounds Raceway	Birmingham	us	oval	nascar	1958-1968	8
+New Asheville Speedway	Asheville	us	oval	nascar	1962-1971	8
+Langley Field Speedway	Hampton	us	oval	nascar	1965-1970	8
+Bridgehampton Race Circuit	Bridgehampton	us	circuit	canam,imsa,transam	1966-1971	8
+Meadowlands street circuit	East Rutherford	us	circuit	champ	1984-1991	8
+Sugo		jp	circuit	n_jp_f3k,n_jp_fn	1987-1997	8
+Most		cz	circuit	etrc	1992-1999	8
+Bristol Motor Speedway	Bristol	us	oval	nascar	1996-1999	8
+Las Vegas Motor Speedway	Las Vegas	us	oval	imsa,irl,nascar	1996-1999	8
+Texas Motor Speedway	Fort Worth	us	oval	irl,nascar	1997-1999	8
+San Francisco		us	oval	champ	1909-1915	7
+Central City Speedway	Macon	us	oval	nascar	1951-1954	7
+Palm Beach Speedway	West Palm Beach	us	oval	nascar	1952-1956	7
+Raleigh Speedway	Raleigh	us	oval	nascar	1953-1958	7
+Lincoln Speedway	New Oxford	us	oval	nascar	1955-1965	7
+Concord Speedway old	Concord	us	oval	nascar	1956-1959	7
+Portland Speedway	Portland	us	oval	nascar	1956-1957	7
+Old Dominion Speedway	Manassas	us	oval	nascar	1958-1966	7
+Dog Track Speedway	Moyock	us	oval	nascar	1962-1966	7
+Bryar Motorsports Park	Loudon	us	circuit	transam	1966-1972	7
+Denver	Denver	us	oval	champ,transam	1909-1991	6
+Speedway Park Chicago (Maywood)	Maywood	us	oval	champ	1915-1917	6
+Des Moines	Des Moines	us	oval	champ,transam	1915-1994	6
+Rockingham Speedway	Salem	us	oval	champ	1925-1928	6
+Lakewood		us	oval	champ	1946-1958	6
+Dayton Speedway	Dayton	us	oval	nascar	1950-1952	6
+Speedway Park	Jacksonville	us	oval	nascar	1951-1964	6
+Montgomery Speedway	Montgomery	us	oval	nascar	1955-1969	6
+Cleveland County Fairgrounds	Shelby	us	oval	nascar	1956-1965	6
+Old Bridge Stadium	Old Bridge	us	oval	nascar	1956-1965	6
+Islip Speedway	Islip	us	oval	nascar	1964-1971	6
+Edmonton Speedway Park	Edmonton	us	circuit	canam	1968-1973	6
+Lime Rock	Lakeville	us	circuit	transam	1973-1989	6
+West Palm Beach Street Circuit		us	circuit	imsa	1986-1991	6
+Del Mar Fairgrounds		us	circuit	imsa	1987-1992	6
+Indianapolis Motor Speedway	Indianapolis	us	oval	nascar	1994-1999	6
+North Carolina Speedway	Rockingham	us	oval	nascar	1996-1999	6
+California Speedway	Fontana	us	oval	champ,nascar	1997-1999	6
+Pikes Peak International Raceway	Fountain	us	oval	imsa,irl,transam	1997-1999	6
+Riverhead		us	oval	champ	1909-1909	5
+Philadelphia		us	oval	champ	1909-1911	5
+Cincinnati Motor Speedway	Sharonville	us	oval	champ	1911-1919	5
+Culver City Speedway	Culver City	us	oval	champ	1924-1927	5
+Morristown Speedway	Morristown	us	oval	nascar	1951-1955	5
+Memphis-Arkansas Speedway	LeHi	us	oval	nascar	1954-1957	5
+New Concord Speedway	Concord	us	oval	nascar	1962-1964	5
+Laguna Seca	Monterey	us	circuit	canam,transam	1978-1982	5
+St. Petersburg	St. Petersburg	us	circuit	transam	1985-1989	5
+Long Beach		us	circuit	transam	1987-1993	5
+Dallas		us	circuit	transam	1988-1994	5

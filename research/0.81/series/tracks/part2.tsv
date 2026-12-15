@@ -1,0 +1,153 @@
+track	city	country	kind	series	years	stages
+Kemora		fi	circuit	etrc	1990-1994	5
+Misano		it	circuit	etrc	1994-1999	5
+Homestead-Miami Speedway	Homestead	us	oval	champ,nascar	1996-1999	5
+Lowell		us	oval	champ	1909-1909	4
+Long Island Motor Parkway	Long Island	us	circuit	champ	1909-1910	4
+Ascot		us	oval	champ	1915-1919	4
+Cotati Speedway	Cotati	us	oval	champ	1921-1922	4
+Kansas City Speedway	Kansas City	us	oval	champ	1922-1924	4
+Heidelberg Raceway	Pittsburgh	us	oval	nascar	1949-1960	4
+Carrell Speedway	Gardena	us	oval	nascar	1951-1954	4
+Fonda Speedway	Fonda	us	oval	nascar	1955-1968	4
+Champion Speedway	Fayetteville	us	oval	nascar	1958-1959	4
+Starkey Speedway	Roanoke	us	oval	nascar	1958-1964	4
+Bridgehampton Raceway	Bridgehampton	us	circuit	nascar	1958-1966	4
+Southside Speedway	Richmond	us	oval	nascar	1961-1963	4
+Virginia State Fairgrounds	Richmond	us	oval	nascar	1967-1968	4
+Stardust International Raceway	Las Vegas	us	circuit	canam,champ,transam	1967-1968	4
+Hanford Raceway	Hanford	us	oval	champ	1967-1969	4
+Donnybrooke International Speedway	Brainerd	us	circuit	transam	1969-1972	4
+Seattle International Raceway	Kent	us	circuit	champ,transam	1969-1970	4
+Donnybrooke International Raceway	Brainerd	us	circuit	canam,imsa	1970-1972	4
+Summit Point Raceway		us	circuit	imsa	1971-1989	4
+Sanair Super Speedway	Saint-Pie	us	circuit	champ,transam	1972-1986	4
+Seattle	Kent	us	circuit	transam	1975-1984	4
+Бикерниеки (Рига)		ru	circuit	n_su_f	1976-1976	4
+Riverside	Riverside	us	circuit	canam,transam	1979-1986	4
+Silverstone		uk	circuit	etrc	1985-1988	4
+Columbus Street Circuit		us	circuit	imsa	1985-1988	4
+Tamiami Park / Bayfront Park Miami street circuit	Miami	us	oval	champ	1985-1988	4
+Österreichring/Red Bull Ring		at	circuit	etrc	1987-1999	4
+San Antonio Street Circuit		us	circuit	imsa	1987-1990	4
+Cleveland		us	circuit	transam	1988-1994	4
+Hockenheimring		de	circuit	n_dtm	1990-1993	4
+Silverstone (National)		uk	circuit	n_btcc	1993-1995	4
+Brands Hatch (Indy)		uk	circuit	n_btcc	1993-1995	4
+Bristol International Raceway	Bristol	us	oval	nascar	1994-1995	4
+Mosport International Raceway	Bowmanville	us	circuit	imsa,transam	1995-1999	4
+Autódromo de Jacarepaguá	Rio de Janeiro	us	oval	champ	1996-1999	4
+Barcelona-Catalunya		es	circuit	etrc	1996-1999	4
+Mine (CP Mine)		jp	circuit	n_jp_fn	1996-1997	4
+Michigan Speedway	Michigan	us	oval	nascar	1997-1998	4
+San Diego		us	oval	champ	1913-1915	3
+Galveston		us	oval	champ	1913-1913	3
+Corona		us	oval	champ	1913-1914	3
+Omaha Speedway	Omaha	us	oval	champ	1915-1917	3
+Twin City Speedway	Minneapolis	us	oval	champ	1915-1917	3
+Atlantic City Speedway	Pleasantville	us	oval	champ	1926-1927	3
+Goshen		us	oval	champ	1936-1947	3
+Arlington		us	oval	champ	1947-1949	3
+Canfield Speedway	Canfield	us	oval	nascar	1950-1952	3
+Thompson Speedway	Thompson	us	oval	nascar	1951-1970	3
+Oakland Stadium	Oakland	us	oval	nascar	1951-1954	3
+Marchbanks Speedway	Hanford	us	oval	nascar	1951-1961	3
+Bay Meadows Speedway	San Mateo	us	oval	nascar	1954-1956	3
+North Carolina State Fairgrounds	Raleigh	us	oval	nascar	1955-1970	3
+New York State Fairgrounds	Syracuse	us	oval	nascar	1955-1957	3
+Greensboro Fairgrounds	Greensboro	us	oval	nascar	1957-1958	3
+Ascot Stadium	Los Angeles	us	oval	nascar	1957-1961	3
+Valdosta Speedway	Valdosta	us	oval	nascar	1962-1965	3
+Tar Heel Speedway	Randleman	us	oval	nascar	1963-1963	3
+Mid-America Raceway	Wentzville	us	circuit	imsa,transam	1966-1977	3
+Oxford Plains Speedway	Oxford	us	oval	nascar	1966-1968	3
+Virginia International Raceway	Danville	us	circuit	imsa,transam	1966-1972	3
+Continental Divide Raceways	Castle Rock	us	circuit	champ	1968-1970	3
+Kingsport Speedway	Kingsport	us	oval	nascar	1969-1971	3
+Westwood		us	circuit	transam	1977-1979	3
+Hallett Motor Racing Circuit		us	circuit	imsa	1977-1979	3
+Mexico City		us	circuit	transam	1978-1991	3
+Summit Point		us	circuit	transam	1983-1985	3
+Mid Ohio	Lexington	us	circuit	transam	1986-1989	3
+Hungaroring		hu	circuit	etrc	1988-1990	3
+Heartland Park		us	circuit	imsa	1989-1991	3
+Mine		jp	circuit	n_jp_f3k	1991-1993	3
+Donington Park (GP)		uk	circuit	n_btcc	1993-1993	3
+Donington Park		uk	circuit	etrc	1994-1999	3
+Dijon-Prenois		fr	circuit	etrc	1996-1999	3
+Walt Disney World Speedway	Bay Lake	us	oval	irl	1997-1999	3
+Gateway International Raceway	Madison	us	oval	champ	1997-1999	3
+Twin Ring Motegi	Motegi	jp	circuit	champ,n_jp_fn	1997-1999	3
+Alastaro		fi	circuit	etrc	1997-1999	3
+Houston street circuit	Houston	us	circuit	champ,transam	1998-1999	3
+Crown Point		us	oval	champ	1909-1909	2
+Savannah road course	Savannah	us	circuit	champ	1911-1911	2
+Columbus		us	oval	champ	1912-1913	2
+Sioux City		us	oval	champ	1914-1915	2
+Kalamazoo		us	oval	champ	1914-1915	2
+Galesburg		us	oval	champ	1914-1915	2
+St. Paul		us	oval	champ	1914-1935	2
+Providence		us	oval	champ	1915-1917	2
+San Carlos Speedway	San Carlos	us	oval	champ	1921-1922	2
+Baltimore-Washington Speedway	Laurel	us	oval	champ	1925-1925	2
+Roosevelt Raceway	Westbury	us	circuit	champ	1936-1937	2
+Hamburg Speedway	Hamburg	us	oval	nascar	1949-1950	2
+Wisconsin State Fair Park Speedway	West Allis	us	oval	champ	1950-1950	2
+Vernon Fairgrounds	Vernon	us	oval	nascar	1950-1950	2
+Bay Meadows Race Track	San Mateo	us	oval	champ	1950-1951	2
+New Mobile Speedway	Mobile	us	oval	nascar	1951-1951	2
+Grand River Speedrome	Grand Rapids	us	oval	nascar	1951-1954	2
+Altamont-Schenectady Fairgrounds	Altamont	us	oval	nascar	1951-1955	2
+Michigan State Fairgrounds	Detroit	us	oval	nascar	1951-1952	2
+Fort Miami Speedway	Toledo	us	oval	nascar	1951-1952	2
+San José		us	oval	champ	1951-1952	2
+Richmond Fairgrounds	Richmond	us	oval	nascar	1953-1955	2
+Tri-City Speedway	High Point	us	oval	nascar	1953-1955	2
+Oglethorpe Speedway	Savannah	us	oval	nascar	1954-1955	2
+Forsyth County Fairgrounds	Winston-Salem	us	oval	nascar	1955-1955	2
+Willow Springs Speedway	Lancaster	us	circuit	nascar	1956-1957	2
+Eureka Speedway	Eureka	us	oval	nascar	1956-1957	2
+Norfolk Speedway	Norfolk	us	oval	nascar	1956-1957	2
+Coastal Speedway	Myrtle Beach	us	oval	nascar	1956-1957	2
+Newport Speedway	Newport	us	oval	nascar	1956-1957	2
+Lancaster Speedway	Lancaster	us	oval	nascar	1957-1957	2
+Jacksonville Speedway	Jacksonville	us	oval	nascar	1957-1964	2
+Reading Fairgrounds	Reading	us	oval	nascar	1958-1959	2
+Boyds Speedway	Ringgold	us	oval	nascar	1962-1964	2
+West Virginia International Speedway	Huntington	us	oval	nascar	1963-1964	2
+Harris Speedway	Harris	us	oval	nascar	1964-1965	2
+Green Valley Raceway	Smithfield	us	circuit	transam	1966-1967	2
+Continental Divide Raceway	Castle Rock	us	circuit	transam	1967-1968	2
+Pacific Raceways	Kent	us	circuit	transam	1967-1968	2
+Jefco Speedway	Jefferson	us	oval	nascar	1968-1969	2
+Albany-Saratoga Speedway	Malta	us	oval	nascar	1970-1971	2
+International Raceway Park	Ona	us	oval	nascar	1970-1971	2
+Rafaela		us	oval	champ	1971-1971	2
+Daytona International Raceway	Daytona Beach	us	circuit	imsa	1972-1973	2
+Pocono		us	circuit	transam	1975-1976	2
+Nelson Ledges		us	circuit	transam	1975-1976	2
+Пирита-Козе-Клоостриметса (Таллин)		ru	circuit	n_su_f	1976-1976	2
+Charlotte		us	circuit	canam,transam	1979-1981	2
+Autódromo Hermanos Rodríguez	Mexico City	mx	circuit	champ	1980-1981	2
+Caesars Palace		us	circuit	transam	1983-1984	2
+Nishinippon		jp	circuit	n_jp_f3k	1987-1988	2
+Tampa Street Circuit		us	circuit	imsa	1989-1990	2
+Long Beach Street Circuit		us	circuit	imsa	1990-1991	2
+AVUS		de	circuit	n_dtm	1990-1993	2
+Wunstorf		de	circuit	n_dtm	1990-1993	2
+Norisring		de	circuit	n_dtm	1990-1993	2
+Diepholz		de	circuit	n_dtm	1990-1993	2
+Circuit Trois-Rivières	Trois-Rivières	us	circuit	transam	1990-1999	2
+Autopolis		jp	circuit	n_jp_f3k	1991-1992	2
+New Orleans street course		us	circuit	imsa	1992-1995	2
+Snetterton		uk	circuit	n_btcc	1993-1995	2
+Oulton Park		uk	circuit	n_btcc	1993-1993	2
+Toronto		us	circuit	transam	1993-1994	2
+Knockhill		uk	circuit	n_btcc	1993-1995	2
+Thruxton		uk	circuit	n_btcc	1993-1995	2
+Donington Park (Grand Prix)		uk	circuit	n_btcc	1995-1995	2
+Dover International Speedway	Dover	us	oval	irl	1998-1999	2
+LA to Phoenix		us	oval	champ	1909-1909	1
+Jacksonville		us	oval	champ	1911-1911	1
+Bakersfield		us	oval	champ	1911-1911	1
+Brighton Beach		us	oval	champ	1912-1912	1
