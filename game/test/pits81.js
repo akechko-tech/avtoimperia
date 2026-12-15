@@ -44,5 +44,7 @@ function start(rc){const md=G.models[0];{const a=aiCarMd(rc.y);['e','g','c','k',
 {let bad=[],n=0;for(const id of Object.keys(SF81)){const rc=RACES.find(r=>{try{return realIdOf(r)===id;}catch(_){return false;}});if(!rc)continue;const D=realData(rc);if(!D||!D.pts)continue;n++;const N=D.pts.length,L=PITLOC81[id];
     if(!(L.s0<0&&L.s1>0))bad.push(id+': линия вне пит-лейна');if((D.seg||[]).some(s=>s[1]>s[2]||s[2]>=N))bad.push(id+': участки');if((D.lm||[]).some(o=>o.i>=N))bad.push(id+': приметы');}
   ok(n>=12&&!bad.length,'линия финиша против середины пит-лейна у '+n+' карт (Судзука — на 1,2 км раньше прежней, Дижон — на 1,3 км дальше)'+(bad.length?': '+bad.join('; '):''));}
+// развилка 16: настоящая линия OSM у 7 карт (Хоккенхайм — Start-Ziel, Нюрбургринг — Start-Ziel ГП-кольца, Дижон, Донингтон, Интерлагос, Монако, Имола), у Сильверстоуна и Спа — середина пит-лейна
+{const ids=Object.keys(SFOSM81);ok(ids.length===7&&ids.every(id=>PITLOC81[id]&&PITLOC81[id].sfOsm81)&&SF81.m81c_hockenheim===-56&&SF81.m81c_silverstone===-72&&!('m81c_silverstone' in SFOSM81),'линия старта по OSM у '+ids.length+' карт; Хоккенхайм '+SF81.m81c_hockenheim+' м, Сильверстоун — середина пит-лейна '+SF81.m81c_silverstone+' м');}
 console.log(fails?'FAILED '+fails:'ok');
 `);

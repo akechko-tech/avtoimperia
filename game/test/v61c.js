@@ -36,7 +36,8 @@ const s=G;s.y=1950;s.m=6;s.cash=9e8;s.pending=[];s.rdept=3;
   SHOWS.forEach(x=>{if(!SHOW_HOST[x.h])bad++;});const k={};CK(ids.every(i=>!k[i]&&(k[i]=1)),'у выставок нет повторов');}
 
 /* ---------- календарь гонок: не больше трёх в месяц ---------- */
-{const Y={};RACES.forEach(r=>{const k=r.y*12+r.m;Y[k]=(Y[k]||0)+1;});const mx=Math.max(...Object.values(Y)),mv=RACES.filter(r=>r.m0!==undefined);
+{const Y={};RACES.forEach(r=>{if(r.heat81)return;const k=r.y*12+r.m;   // заезды митинга «Бруклендса» (решение автора 14.12) — один день, не лишние гонки месяца
+  Y[k]=(Y[k]||0)+1;});const mx=Math.max(...Object.values(Y)),mv=RACES.filter(r=>r.m0!==undefined);
   CK(mx<=3,'в любом месяце любого года — не больше трёх гонок (было до пяти)');
   CK(mv.length>20&&mv.every(r=>Math.abs(r.m-r.m0)<=4&&r.m>=1&&r.m<=10),'переехало '+mv.length+' гонок — не дальше четырёх месяцев, настоящий месяц записан');
   CK(RACES.filter(r=>['indy','lemans','monaco','mille'].includes(r.id)).every(r=>r.m0===undefined),'Индианаполис, Ле-Ман, Монако и Милле Милья остались на своих местах');
@@ -69,7 +70,7 @@ const s=G;s.y=1950;s.m=6;s.cash=9e8;s.pending=[];s.rdept=3;
 {const rc=k=>RACES.find(r=>r.key===k);
   CK(circuitShape(rc('bgp-1950')).k==='silverstone'&&circuitShape(rc('nlgp-1950')).k==='zandvoort'&&circuitShape(rc('swissgp-1950')).k==='bremgarten'&&!circuitShape(rc('bgp-1955'))&&!circuitShape(rc('monaco-1950')),'Сильверстоун, Зандворт и Бремгартен — со своими очертаниями (Эйнтри 1955 года — нет)');
   const F=circuitFine(CIRCUIT_SHAPES.silverstone,3000,3800);let per=0;for(let i=0;i<3000;i++){const a=F[i],b=F[(i+1)%3000];per+=Math.hypot(b[0]-a[0],b[2]-a[2]);}CK(Math.abs(per-3800)<5,'длина круга по очертаниям равна заданной: '+Math.round(per)+' м');
-  CK(realIdOf(rc('begp-1950'))==='spa'&&realIdOf(rc('gpacf-1950'))==='gueux'&&realIdOf(rc('gpacf-1952'))===null&&realIdOf(rc('gpacf-1934'))==='montlhery'&&realIdOf(rc('tt-1932'))==='ards','карты местности — гонкам после 1930 года: Спа, Реймс, Монлери, Ардс; Руан 1952 года — без карты');
+  CK(realIdOf(rc('begp-1950'))==='spa'&&realIdOf(rc('gpacf-1950'))==='gueux'&&realIdOf(rc('gpacf-1952'))==='m81r_rouen52'&&realIdOf(rc('gpacf-1934'))==='m81_montlhery_1925'&&realIdOf(rc('tt-1932'))==='ards','карты местности — гонкам после 1930 года: Спа, Реймс, Монлери, Ардс; Руан 1952 года — своя карта (слово автора 14.12)');
   const n=RACES.find(r=>r.id==='nurb1000');CK(n&&realIdOf(n)==='nurb','1000 км Нюрбургринга — на карте Нюрбургринга');}
 console.log(bad?'FAILED '+bad:'ok '+ok);if(bad)process.exitCode=1;
 `);

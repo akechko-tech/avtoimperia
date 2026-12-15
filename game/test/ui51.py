@@ -119,6 +119,9 @@ with sync_playwright() as p:
       tab='plant';render();}catch(x){e=String(x&&x.stack||x).slice(0,300);}
       const strip=document.querySelector('.ec-row.riv');return {e,strip:strip?strip.textContent:'',act:strip?strip.dataset.act:''};})()""")
     ok(not r['e'] and 'Ход соперников' in r['strip'] and 'ещё 1' in r['strip'] and r['act'] == 'rivals', 'полоса «Ход соперников» на главном экране: %s %s' % (r['strip'][:70], r['e']))
+    # 0.81: в CI (медленнее) к этому мигу бывает открыт посторонний лист (событие месяца) — он перекрывал полосу; закрываем и пишем, какой
+    sh = js("(()=>{const h=!sheet.hidden?document.getElementById('sheetBody').textContent.slice(0,80):'';G.pending=[];if(h)closeSheet();return h;})()")
+    if sh: print('    (открыт был лист: %s)' % sh)
     pg.click('.ec-row.riv'); pg.wait_for_timeout(300)
     r = js("({txt:document.getElementById('sheetBody').textContent,n:document.querySelectorAll('#sheetBody .tech-row[id^=firm]').length,hid:document.getElementById('sheet').hidden})")
     ok(not r['hid'] and 'Соперники' in r['txt'] and 'Их ход' in r['txt'] and r['n'] >= 1 and 'Проба' in r['txt'] and 'Готовит перестройку завода на поток' in r['txt'] and 'undefined' not in r['txt'] and 'NaN' not in r['txt'], 'экран «Соперники» одним нажатием: ход месяца и %s карточек фирм' % r['n'])

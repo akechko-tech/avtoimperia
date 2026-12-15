@@ -23,7 +23,7 @@ const race=(id,y)=>RACES.find(r=>r.id===id&&r.y===y);
 {const rc=race('itgp',1974);startRace({rc,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});const c=R.me;R.cars=[c];
   c.yaw=0;c.vx=40;c.vy=0;const g0=c.grip,kd0=c.kd;wallHit(c,0,-1,0.12,1.2,'wall');
   ok(c.dz81.f>50&&c.dz81.l===0&&c.dz81.rt===0&&c.kd>kd0,'удар носом в стену: повреждён нос ('+Math.round(c.dz81.f)+'), бока целы, сопротивление выше');
-  c.vx=0;c.vy=-25;wallHit(c,1,0,0.12,1.2,'wall');ok(c.dz81.l>20&&(dmgLv81(c.dz81.l)<2?c.pull81===0:c.pull81<0),'удар левым боком: левый бок '+Math.round(c.dz81.l)+(dmgLv81(c.dz81.l)<2?' — помят, руль цел':', подвеска погнута — тянет влево ('+c.pull81.toFixed(4)+')'));
+  c.vx=0;c.vy=-25;wallHit(c,1,0,0.12,1.2,'wall');ok(c.dz81.l>20&&(dmgLv81(c.dz81.l)<2?(c.pull81<0&&c.pull81>-0.005):c.pull81<0),'удар левым боком: левый бок '+Math.round(c.dz81.l)+(dmgLv81(c.dz81.l)<2?' — помят, тянет чуть-чуть влево ('+c.pull81.toFixed(4)+')':', подвеска погнута — тянет влево ('+c.pull81.toFixed(4)+')'));
   c.vy=-30;wallHit(c,1,0,0.12,1.2,'wall');ok(c.dz81.l>=60&&c.pull81<0,'второй удар левым боком: подвеска погнута — тянет влево ('+c.pull81.toFixed(4)+')');
   const v=dmgV81(c);ok(/^[12]0[12]0$/.test(v),'ступени повреждений для облика: '+v);
   const S=modelSpec(md,2,1974,{num:7}),M=carModel(Object.assign({},S,{lod:'hi'})),Dm=dmgMesh81(M,'2020');

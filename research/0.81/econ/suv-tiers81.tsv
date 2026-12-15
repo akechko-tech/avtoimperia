@@ -1,0 +1,105 @@
+country	year	what	value	unit	note	source_url
+USA	1975	avg_new_car_price	4950	USD	BEA average transaction price, all new cars (current $)	https://itspubs.ucdavis.edu/download_pdf.php?id=177
+USA	1984	avg_new_car_price	11375	USD	BEA ATP new cars	https://itspubs.ucdavis.edu/download_pdf.php?id=177
+USA	1985	avg_new_car_price	11838	USD	BEA ATP new cars (domestic 11589, import 12853)	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1986	avg_new_car_price	12652	USD	BEA ATP new cars	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1987	avg_new_car_price	13386	USD	BEA ATP new cars	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1991	avg_new_car_price	15475	USD	BEA ATP new cars	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1993	avg_new_car_price	16871	USD	BEA ATP new cars (truedrivingcost gives 16829)	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1994	avg_new_car_price	17903	USD	BEA ATP new cars	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1995	avg_new_car_price	17959	USD	BEA ATP new cars (domestic 16864, import 23202)	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1996	avg_new_car_price	18777	USD	BEA ATP new cars	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1998	avg_new_car_price	20364	USD	BEA ATP new cars	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1999	avg_new_car_price	20381	USD	BEA ATP new cars (truedrivingcost series gives 20697 for cars+light trucks basis)	https://downloads.regulations.gov/EPA-HQ-OAR-2009-0472-0009/content.pdf
+USA	1995	avg_new_truck_suv_price	17725	USD	average new truck-slash-SUV price vs 17892 for car (Jalopnik, secondary)	https://www.jalopnik.com/2209848/heres-how-much-gap-between-american-income-car-prices-increased-55-years
+USA	1975	price_model	4979	USD	Ford Bronco base price (original); ratio to avg car 1.01 => mid tier	https://www.worldwidevintageautos.com/news/Driving-10-:-Behind-the-Wheel-of-a-1975-Ford-Bronco
+USA	1980	price_model	7897	USD	Ford Bronco base price; ratio to avg car (7574) 1.04	https://broncofacts.com/production
+USA	1984	price_model	9995	USD	Jeep Cherokee XJ 2-door launch price (4-door 10295); ratio to avg 0.88/0.91 => budget/mid border	https://www.hemmings.com/stories/enthusiasts-are-still-hot-for-the-1984-2001-jeep-cherokee/
+USA	1985	price_model	11223	USD	Chevrolet K5 Blazer base (Custom Deluxe); ratio 0.95	https://eightiescars.com/2020/10/04/1985-chevrolet-blazer-suv
+USA	1985	price_model	9363	USD	Chevrolet S-10 Blazer 2dr 2WD base (4WD 10616); ratio 0.79	https://www.carweek.com/research/chevrolet/s-10-blazer/1985
+USA	1985	price_model	11507	USD	Ford Bronco II base (4WD 12805); ratio 0.97	https://www.carweek.com/research/ford/bronco-ii/1985
+USA	1985	price_model	12575	USD	Ford Bronco (full-size) base 4WD; ratio 1.06 (Eddie Bauer 15972 per broncofacts)	https://www.carweek.com/research/ford/bronco/1985
+USA	1986	price_model	6200	USD	Suzuki Samurai launch price (MotorTrend says 6550; carweek 6656 soft top); ratio 0.49-0.52 => budget	https://www.hemmings.com/stories/lost-cars-of-the-1980s-suzuki-samurai
+USA	1986	price_model	6550	USD	Suzuki Samurai base per MotorTrend; 'two-thirds of price of new 1987 Wrangler'	https://www.motortrend.com/features/suzuki-samurai-history-generations-models-differences?galleryimageid=1449982
+USA	1986	price_model	8995	USD	Jeep Wrangler (YJ) base MSRP at 1986 launch; ratio to avg 0.71 => budget	https://en.wikipedia.org/wiki/Jeep_YJ
+USA	1987	price_model	9194	USD	Jeep Wrangler S base (Laredo 13092); ratio 0.69	https://www.carweek.com/research/jeep/wrangler/1987
+USA	1991	price_model	14926	USD	Ford Explorer XL 2dr 2WD base (4dr 4WD XL 17694; 4dr Eddie Bauer 4WD 22041); ratio 0.96 base - 1.4 top => mid	https://www.carweek.com/research/ford/explorer/1991
+USA	1991	price_model	21586	USD	Ford Explorer Eddie Bauer 4dr base per MotorTrend test; ratio 1.39	https://www.motortrend.com/features/1991-ford-explorer-test
+USA	1994	price_model	11015	USD	Geo Tracker base MSRP; ratio to avg 0.62 => budget	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	9889	USD	Suzuki Samurai base MSRP; ratio 0.55 => budget	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	11818	USD	Jeep Wrangler base MSRP; ratio 0.66 => budget	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	13639	USD	Jeep Cherokee XJ base MSRP; ratio 0.76	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	17970	USD	Ford Explorer base MSRP; ratio 1.00 => mid	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	21256	USD	Jeep Grand Cherokee base MSRP; ratio 1.19 => mid	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	20308	USD	Toyota 4Runner base MSRP; ratio 1.13 => mid	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	27625	USD	Mitsubishi Montero (Pajero) base MSRP; ratio 1.54 => upper mid	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	28900	USD	Land Rover Discovery base MSRP; ratio 1.61	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	36708	USD	Toyota Land Cruiser base MSRP; ratio 2.05 => luxury	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	52500	USD	Range Rover base MSRP; ratio 2.93 => luxury	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1994	price_model	22440	USD	Chevrolet Tahoe base MSRP (Suburban 20706; Bronco 21785); ratio 1.25; full-size but mid price	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1995	price_model	54000	USD	Range Rover 4.0 SE base; ratio 3.0 => luxury	https://www.latimes.com/archives/la-xpm-1995-01-20-ls-22358-story.html
+USA	1996	price_model	14948	USD	Toyota RAV4 2dr 2WD manual (4WD 2dr 16348; LA Times base 16348); ratio 0.80-0.87 => budget	http://www.cars.com/research/toyota-rav4-1996
+USA	1998	price_model	42660	USD	Lincoln Navigator 1998 base MSRP; ratio 2.09 => luxury (1999 base 39310 per Hemmings; LA Times/Auto Channel agree 42660)	https://www.theautochannel.com/vehicles/new/reviews/1998/solo9739.html
+USA	1998	price_model	56925	USD	Range Rover 4.0 SE 1998 MSRP (HSE 65125); ratio 2.8	https://www.carweek.com/research/land-rover/range-rover/1998
+USA	1999	price_model	46525	USD	Cadillac Escalade 1999 launch price; ratio 2.28 => luxury	https://www.gm.com/heritage/collection/cadillac/1999-cadillac-escalade
+USA	1999	price_model	54950	USD	Lexus LX 470 base (Motor Trend: 55905); ratio 2.7	https://www.orlandosentinel.com/1999/01/07/1999-lexus-lx-470
+USA	1999	price_model	17833	USD	Sales-weighted avg base price small SUV (<3.0 L: RAV4 CR-V Tracker etc); ratio to avg car 0.87	https://www.osti.gov/servlets/purl/763236
+USA	1999	price_model	28754	USD	Sales-weighted avg base price medium SUV (3-5 L); ratio 1.41	https://www.osti.gov/servlets/purl/763236
+USA	1999	price_model	30538	USD	Sales-weighted avg base price large SUV (>5 L: Expedition Tahoe Navigator etc); ratio 1.50; NB range 25000-46500 so large is mostly NOT luxury by price	https://www.osti.gov/servlets/purl/763236
+USA	1993	tier_share_budget	9.7	pct_of_SUV_units	ESTIMATE from Ward's 1993 units: Tracker Amigo Wrangler Defender Samurai Sidekick = 136271 of 1402558 SUVs (Autodata/Ward's 1994 yearbook via Exhibit 9)	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1993	tier_share_mid	74.2	pct_of_SUV_units	ESTIMATE: 'compact' class in Exhibit 9 (Blazer S-10 Explorer Jimmy Passport Rodeo Trooper Cherokee Grand Cherokee Discovery Navajo Montero Pathfinder Bravada 4Runner) = 1040704 units; 4WD-heavy mid-size	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1993	tier_share_full	15.1	pct_of_SUV_units	ESTIMATE: full-size class (Tahoe Blazer Suburban x2 Bronco Yukon Range Rover Land Cruiser) = 211095; Exhibit shows identical 22852 for Tahoe and Blazer (possible data error)	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1993	tier_share_lux	1.0	pct_of_SUV_units	ESTIMATE: Range Rover 4589 + Land Cruiser 8962 = 13551 of 1402558 (only models priced >2x avg car)	https://www.homeworkforyou.com/static_media/uploadedfiles/Land%20Rover%20North%20America,%20Inc..pdf
+USA	1998	tier_share_budget	9.5	pct_of_SUV_units	Morgan & Co MY1998 'SUV Small' 256627 of 2695985 (class by size, not price)	https://www.theautochannel.com/news/press/date/19991006/press000813.html
+USA	1998	tier_share_mid	63.0	pct_of_SUV_units	Morgan & Co MY1998 'SUV Midsize' 1698557 of 2695985	https://www.theautochannel.com/news/press/date/19991006/press000813.html
+USA	1998	tier_share_lux	27.5	pct_of_SUV_units	Morgan & Co MY1998 'SUV Large/Luxury' 740801 of 2695985 (size class; mostly mid-priced Tahoe/Suburban/Expedition, so price-luxury share much lower)	https://www.theautochannel.com/news/press/date/19991006/press000813.html
+USA	1999	tier_share_budget	10.3	pct_of_SUV_units	Morgan & Co MY1999 'SUV Small' 322650 of 3137600	https://www.theautochannel.com/news/press/date/19991006/press000813.html
+USA	1999	tier_share_mid	61.0	pct_of_SUV_units	Morgan & Co MY1999 'SUV Midsize' 1912949 of 3137600	https://www.theautochannel.com/news/press/date/19991006/press000813.html
+USA	1999	tier_share_lux	28.7	pct_of_SUV_units	Morgan & Co MY1999 'SUV Large/Luxury' 902001 of 3137600 (size class incl. Tahoe/Suburban/Expedition at ~1.2-1.5x avg price)	https://www.theautochannel.com/news/press/date/19991006/press000813.html
+USA	1999	tier_share_lux_priced	3.0	pct_of_SUV_units	ESTIMATE (analyst, not sourced as a number): vehicles >=2x avg car (Navigator 40987 sold MY1999 + Escalade + LX470/Land Cruiser + Range Rover) roughly 2-4% of 3.14M	https://www.osti.gov/servlets/purl/763236
+USA	1992	tier_share_compact_of_SUV	87.2	pct_of_SUV_units	Compact SUV 21.1 vs full-size 3.1 (pct of light truck sales) => 87/13; Automotive News classes	https://sfa.senate.michigan.gov/publications/mvstat/mvstatreportsep2003.pdf
+USA	1995	tier_share_compact_of_SUV	83.6	pct_of_SUV_units	compact 23.9 vs full-size 4.7 (pct of light trucks); full-size 16.4	https://sfa.senate.michigan.gov/publications/mvstat/mvstatreportsep2003.pdf
+USA	1999	tier_share_compact_of_SUV	78.8	pct_of_SUV_units	compact 30.4 vs full-size 8.2; full-size 21.2	https://sfa.senate.michigan.gov/publications/mvstat/mvstatreportsep2003.pdf
+USA	2002	tier_share_compact_of_SUV	76.1	pct_of_SUV_units	compact 36.6 vs full-size 11.5; full-size 23.9	https://sfa.senate.michigan.gov/publications/mvstat/mvstatreportsep2003.pdf
+USA	1998	luxury_suv_share_ward_class	66.7	pct_of_SUV_units	Ward's class 'luxury SUV' 1.8M vs 0.92M non-luxury in 1998 (silo.tips thesis; figure read from text only, Ward's reclassed Explorer/Expedition as luxury; DO NOT use as price tier)	https://silo.tips/download/final-report-march-2001
+USA	1999	suv_share_of_light_vehicles	19	pct	SUV 7% of light vehicles in 1990 and ~19% in 1999 (ORNL)	https://www.osti.gov/servlets/purl/763236
+USA	1980	suv_units	243000	units	SUV sales slightly over 243 thousand 1980; over 3 million 1999 (ORNL)	https://www.osti.gov/servlets/purl/763236
+Germany	1980	avg_new_car_price	8590	EUR	DAT average new car price old Laender in EUR (x1.95583 = 16800 DM); 1985 11250; 1990 15340; 1995 18310; 2000 20400	https://www.kfzgewerbe.de/fileadmin/user_upload/Presse/Pressemeldungen/Neuwagenpreise_bis_2019.pdf
+Germany	1979	price_model	29736	DM	Mercedes 230 G open launch list price (280 GE long station wagon 42784; 280 GE short SW 38752); ratio to avg new car ~1.77 (ESTIMATE using 1980 avg 8590 EUR = ~16800 DM) => luxury already at launch; vs Mercedes 230 saloon 21532 DM = 1.38x	https://mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/460-series-cross-country-vehicles-1979---1992.xhtml?fromInfoTypeId=2245&fromOid=4740&oid=4740&relId=1001&resultInfoTypeId=172&rowCountsIndex=5&sortDefinition=manualsort-1&thumbScaleIndex=1&viewType=thumbs
+Germany	1990	price_model	61731	DM	Mercedes 280 GE open list price Jan 1990 (SW 67887); avg new car 1990 ~30000 DM (15340 EUR x1.95583) => ratio ~2.1 (estimate)	https://mercedes-benz-publicarchive.com/marsClassic/de/instance/ko/280-GE-kurzer-Radstand-1979---1991.xhtml?oid=190007646
+Germany	1974	price_model	7995	DM	VW Golf I entry price (reference for mass car)	https://www.bild.de/auto/auto-news/inflation/entwicklung-der-autopreise-36427318.bild.html
+UK	1970	price_model	1998	GBP	Range Rover launch price incl. purchase tax; Rover P6 ~1200 GBP and Mini ~600 GBP (ratio 1.67 and 3.3) => already premium	https://www.aronline.co.uk/opinion/i-was-there/12-years-working-at-solihull
+UK	1975	price_model	5000	GBP	Range Rover price 'nearly 5000 GBP' Oct 1975, +150% in five years (Autocar)	https://www.adrianflux.co.uk/cult-classics/range-rover-classic
+UK	1980	price_model	5000	GBP	Lada Niva UK launch list price 'just over 5000 GBP' (Wheels Alive); Telegraph gives 4098 GBP (year unclear) - CONFLICT	https://www.wheels-alive.co.uk/a-look-in-amazement-astonishment-and-wonder-at-lada-then-and-now-part-two-the-capable-four-wheel-drive-niva
+UK	1989	price_model	15750	GBP	Land Rover Discovery diesel 3-door launch (Autocar); Mitsubishi Shogun comparable 17859; Wheels Alive says 3-door starting price 18660 - CONFLICT	https://www.autocar.co.uk/slideshow/30-years-how-discovery-changed-land-rover
+UK	1988	price_model	27350	GBP	Range Rover Vogue SE price March 1988; Vogue LSE 1992 38393	https://www.aronline.co.uk/history/range-rover-timeline
+UK	1996	price_model	26690	GBP	Toyota Land Cruiser Colorado GX diesel manual (VX 31990-32990); mid-size 4x4 sector priced 19000-33000 GBP	https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/LC-Colorado-UK-launch-pack-1996.pdf
+UK	1989	offroad_market_units	22871	units	SMMT total UK off-road market 1989 (1990 27022; 1991 28674; 1992 39230; 1993 58561; 1994 71090; 1995 80362)	https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/LC-Colorado-UK-launch-pack-1996.pdf
+UK	1995	offroad_market_units	80362	units	total off-road sector 1995; sector priced 19000-33000 GBP = 39207 units (48.8%) => rest (below 19000 or above 33000) 51.2%	https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/LC-Colorado-UK-launch-pack-1996.pdf
+UK	1995	tier_share_mid	48.8	pct_of_4x4_units	units in 19000-33000 GBP band 39207 of 80362 (Toyota GB); remainder = budget (Suzuki Daihatsu Lada RAV4 Defender) + luxury (Range Rover) not split	https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/LC-Colorado-UK-launch-pack-1996.pdf
+UK	1989	tier_share_lux	22.0	pct_of_4x4_units	Range Rover UK sales 5027 (0.25% of 2.3M new-car market) of 22871 off-road units 1989 (ESTIMATE: two different sources combined)	https://www.wheels-alive.co.uk/early-discoverys-in-the-south-west
+UK	1989	offroad_share_of_new_cars	1.0	pct	22871 / ~2.3M new car market 1989 (ESTIMATE)	https://www.wheels-alive.co.uk/early-discoverys-in-the-south-west
+UK	1999	offroad_share_of_new_cars	4.5	pct	98927 4x4 sold = 4.5% of UK new-car market (SMMT); 2003 159144 = >6%	https://www.marketingweek.com/driving-suvs-off-the-road
+UK	1994	offroad_utility_share	15.4	pct	Toyota Hilux 4WD share of UK 4x4 utility market (pickups) 1994, for reference only	https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/Hilux-gen5-Double-Cab-UK-launch-pack-1995.pdf
+USSR	1977	price_model	9000	RUB	VAZ-2121 Niva launch price (hp 75)	https://commercial-citroen.ru/akkumulyator/10/skolko-stoila-niva-v-sssr
+USSR	1977	price_model	5500	RUB	VAZ-2101 Zhiguli price mid-1970s (21011 6000; Moskvich-412 4900-5200; Moskvich-2140 6800; ZAZ-968 3500; GAZ-24 Volga 9200); Niva/Zhiguli 1.64, Niva/Volga ~1.0 => Niva priced like a Volga, not budget	https://76-82.livejournal.com/4901389.html
+USSR	1978	price_model	8500	RUB	VAZ-2121 per Za Rulem price list 1978 (8671 in 1980 Beriozka booklet); VAZ-2101 5500, 2106 7900, Moskvich-2140 6800, Volga 9043, UAZ-469B 7000	https://yakapitalist.ru/finansy/stoimost-mashin-v-sssr-v-70-e-gody
+USSR	1983	price_model	10300	RUB	VAZ-2121 Niva (21011 6400, 2106 8400, 2107 9000, Moskvich-2140 7500, GAZ-24 11200, ZAZ-968M 5600); ratio to Zhiguli-21011 1.61	https://76-82.livejournal.com/4901389.html
+USSR	1991	price_model	9000	RUB	VAZ-2121 Niva price 1 Jan 1991 vs VAZ-2105 8300, VAZ-2109 8900, GAZ-2410 16200 => ratio 1.08 to basic Zhiguli (Niva became 'peer' of VAZ classics)	https://76-82.livejournal.com/4901389.html
+USSR	1977	niva_production	5534	units	VAZ-2121 built in 1977 (plan 15484; 100000th May 1980; 500000th May 1986)	http://denisovets.ru/vaz/vazpages/vaz2121.html
+USSR	1991	niva_cumulative	896195	units	Drom text claims 896195 Niva by 1991 (a commenter disputes it; denisovets gives 500000th in May 1986, so ~0.9M by 1991 is plausible); about 2.5M total (Rostec). Approximate	https://www.drom.ru/info/misc/52312.html
+USSR	1980	niva_export_share	70	pct	Rostec: 'times when up to 70% of Nivas were exported' => domestic share ~30% in those years (no year-by-year series found; 1979 Council of Ministers raising output 50k to 75k/yr)	https://rostec.ru/media/news/istoriya-avtovaza-ot-kopeyki-do-kh-dizayna
+Japan	1970	price_model	482000	JPY	Suzuki Jimny LJ10 (kei, 360cc) Tokyo price	https://www.suzuki.co.jp/suzuki_digital_library/1_auto/jimny.html
+Japan	1977	price_model	859000	JPY	Suzuki Jimny 8 (SJ20, 800cc) Tokyo price	https://www.suzuki.co.jp/suzuki_digital_library/1_auto/jimnysmall.html
+Japan	1981	price_model	770000	JPY	Jimny SJ30 (kei) canvas door; metal door 820000	https://www.mikipress.com/m-base-archive/2020/06/95-1.html
+Japan	1982	price_model	985000	JPY	Jimny 1000 (SJ40) half-metal door	https://www.suzuki.co.jp/suzuki_digital_library/1_auto/jimnysmall.html
+Japan	1982	price_model	1890000	JPY	Mitsubishi Pajero metal top 2300 diesel turbo launch price (ratio to Jimny SJ30 ~2.5x, to Jimny1000 ~1.9x)	https://www.jahfa.jp/wp/wp-content/uploads/2024/01/2023_mitsubishi_pajero.pdf
+Japan	1991	price_model	3000000	JPY	2nd-gen Pajero average price ~3 million yen ('expensive RV'), yet monthly sales No.1	https://bestcarweb.jp/feature/column/232196
+Japan	1982	pajero_units_domestic	8059	units	Pajero domestic sales 1982 (exports 7023); 1989 36483 dom/82176 exp; 1991 64381/80882; 1992 83685/89835; 1996 28851/99200	https://ja.wikipedia.org/wiki/%E4%B8%89%E8%8F%B1%E3%83%BB%E3%83%91%E3%82%B8%E3%82%A7%E3%83%AD
+Japan	1990	toyota_rv_share_of_own_domestic	10.5	pct	Toyota domestic registrations: RV (incl minivans) 262735 of 2504291 in 1990; 1996 503591 of 2135276 = 23.6% (RV category is wider than SUV)	https://www.toyota.co.jp/jpn/company/history/75years/data/automotive_business/sales/sales_volume/japan/1950.html
+Japan	1992	pajero_units_domestic	83685	units	Pajero domestic sales 1992 (exports 89835); beat Corolla in monthly registrations; Best Car: ~82000/yr domestic at peak	https://bestcarweb.jp/news/entame/642550
+France	1982	offroad_market_units	11000	units	French 4x4 registrations 11000 (1982), 17000 (1983), >21000 (1984); Niva list price stayed under 60000 FF	https://www.leshardis.com/2020/07/4x4-aventure
+France	1977	niva_units_total	36000	units	Lada Niva ~36000 registered in France over 38 years	https://www.lemonde.fr/m-voiture/article/2015/10/16/la-lada-niva-l-increvable-heroine-du-socialisme_4790844_4497789.html
+France	1990	price_model	39900	FRF	Lada Samara 1100 floor price (for scale vs Citroen AX 10E 48200, Peugeot 205 Junior 49900); Niva <60000 FF in 1980s	https://www.youngtimers.fr/un-jour-une-voiture-lada-samara
+Italy	1983	price_model	9894000	ITL	Fiat Panda 4x4 launch price (Panda 30 was 3.7M lire in 1980, ratio ~2.6 although inflation 1980-83 is large; Repubblica: 'close to 10M lire') => budget 4x4 city-car, not SUV tier	https://www.gazzetta.it/motori/la-mia-auto/storie/28-01-2025/fiat-panda-storia-dalla-panda-30-alla-grande-panda-tutte-le-generazioni/la-panda-4x4-br.shtml
+Italy	1984	panda4x4_share_of_panda_sales	5	pct	about 5% of 770000 Panda sold in Italy through 1984 were 4x4	https://fiatpandaclubsuisse.ch/quel-frigorifero-che-spacco-il-mondo

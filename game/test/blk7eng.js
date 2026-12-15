@@ -3,7 +3,7 @@
 // (б) на кольце игрок с пустеющим баком получает сигнал «В БОКСЫ», заезжает в пит-лейн и выезжает с полным баком; 🔧 на трассе бензина не добавляет;
 // (в) на дорожной гонке ремонт у обочины работает как раньше
 require('./harness.js')(`
-SCN_OFF=true;PIL_SEED=1;
+SCN_OFF=true;PIL_SEED=1;if(typeof PROF81_ON!=='undefined')PROF81_ON=false;   /* 0.81 · М12: черты героя по годам не трогают проверку движка (у «Рено» 1925 года гонки сошли бы, и жребий травмы — другой) */
 function seedRnd(a){Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647;};}
 setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};auRaceTick=()=>{};auRaceStop=()=>{};
 newGame('renault','fr','T','normal');G.cash=1e6;const md=G.models[0];

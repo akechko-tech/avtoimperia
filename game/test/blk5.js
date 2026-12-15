@@ -189,7 +189,7 @@ require('./harness.js')(`{
    const s2={...s,last:{mk:{de:{size:100000,sold:12000}}}},s3={...s,last:{mk:{de:{size:100000,sold:100}}}};CK(adRef(s2,'de')>10*adRef(s3,'de'),'5.4: у фирмы с 12 % рынка мерка рекламы в десятки раз выше, чем у новичка');
    CK(TECH.auto.lv.find(x=>/сварке/.test(x.name)).y===1970,'5.8: роботы на сварке кузова — с 1970 года (GM, Лордстаун, 1969)');
    START1895=true;newGame('custom','jp','','normal','Первая',{y0:1965,origin:'moto'});CK(G.models.some(m=>isMoto(m)&&m.status==='prod'),'5.6: у мотоциклетного завода мотоцикл — сразу в производстве');
-   START1895=true;newGame('custom','it','','normal','Первая',{y0:1963,origin:'rich'});CK(G.origin==='rich'&&segOf(G.models[0])==='sport'&&G.models[0].legend==='org_rich_gt'&&ORIGINS.rich.ex==='Lamborghini','5.7: пятое происхождение — мастерская богатого основателя, первая машина — спортивная легенда');
+   START1895=true;newGame('custom','it','','normal','Первая',{y0:1963,origin:'rich'});CK(G.origin==='rich'&&/^(sport|exo)$/.test(segOf(G.models[0]))&&G.models[0].legend==='org_rich_gt'&&ORIGINS.rich.ex==='Lamborghini','5.7: пятое происхождение — мастерская богатого основателя, первая машина — спортивная легенда');
    CK(!/NSU|Messerschmitt|DAF/.test(ORIGINS.moto.ex+ORIGINS.air.ex+ORIGINS.truck.ex)&&/Maruti/.test(ORIGINS.lic.ex),'5.15: примеры происхождений — победители (Honda, Subaru, Mazda, SEAT, Hyundai, Maruti, Proton)');}
   // ================= Р7, М8, 8.22 (города), 8.23 (Хонда 1949, запрет авиации) =================
   {START1895=false;newGame('volvo','se','','normal','Т');const s=G;s.y=1956;s.m=3;heroLeave80(s);CK(s.succ80&&s.succ80.name&&s.log.some(x=>/Во главе/.test(x.text||'')),'Р7: основатель уходит по истории — во главе преемник ('+(s.succ80&&s.succ80.name)+')');

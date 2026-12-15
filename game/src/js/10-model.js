@@ -6,7 +6,7 @@ const yf=s=>s.y+s.m/12;
 const dstr=s=>MONTHS[s.m]+' '+s.y;
 const unlocked=(arr,s)=>arr.filter(x=>x.y<=s.y);
 const isTruck=md=>!!byId(BODIES,md.b).truck;
-const segOf=md=>isTruck(md)?'truck':isMoto(md)?motoSegOf(md):(typeof segSuv81==='function'&&segSuv81(md))?'suv'/* 0.81 (81.3): кузов вездехода — класс «Внедорожник» */:md.t==='t0'?'people':md.t==='t1'?'middle':md.t==='t3'?'sport':md.t==='t4'?'mini':'lux';   /* 0.80: t4 — «Малолитражка» */
+const segOf=md=>isTruck(md)?'truck':isMoto(md)?motoSegOf(md):(typeof segSuv81==='function'&&segSuv81(md))?segSuv81(md)/* 0.81 (81.3, 81.48): кузов вездехода — «Внедорожник», подкласс по отделке */:md.t==='t0'?'people':md.t==='t1'?'middle':md.t==='t3'?((typeof segExo81==='function'&&segExo81(md))||'sport')/* 0.81 (81.48): дороже двух цен класса — «Суперкар» */:md.t==='t4'?'mini':'lux';   /* 0.80: t4 — «Малолитражка» */
 // Спортивное оснащение — только на открытом кузове
 // 0.60, правки 28.11: открытый кузов — по данным кузова (не закрытый, не грузовой и не мотоциклетный), а не по списку кузовов
 // до 1930 года: «Спортивный родстер» 1948 года не попадал в список, и машина с ним уезжала в «Люкс»
