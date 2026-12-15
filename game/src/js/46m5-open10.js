@@ -163,7 +163,7 @@ B81_KINDS.vet00=function(X){const {M,S,K,hi,y}=X,col=S.color||'#2b3a2c',br=K.bri
   if(o10vp(V,51,[1,1,0],1))o10Horn(X,bw+0.06,rim-0.2,z1-0.55);
   // водитель на заднем сиденье, механик — рядом
   X.drvF(0.2,yS,zf0(-0.18,0.3),gz,gy);if(S.mech)X.mechF(-0.2,yS,zf0(-0.18,0.3));X.eyeAt(0.2,yS,-0.5);
-  M.eye=[0.2,yS+0.74,-0.5];
+  M.eye=[0.2,yS+0.98,-0.6];M.eyeDown=0.32;/* 81.6: водитель вис-а-ви сидит высоко — смотрит поверх спинки переднего сиденья */
   {const ex0=o10vp(V,52,[0.4,0.4,-0.4],0.4);M.exh=[[ex0,0.3,z0-0.05]];if(hi)o10Exhaust(X,ex0,yb-0.1,0.0,z0-0.05,0.3+o10vo(V,53,-0.04,0.08));}
   return {len:[z0-0.05,z1+0.1],track:t};};
 function zf0(zf,off){return zf-off;}

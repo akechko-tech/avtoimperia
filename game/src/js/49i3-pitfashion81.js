@@ -9,10 +9,11 @@
    белая команда (Германия) получает свой акцентный цвет по году, чтобы механики не были одинаково белыми. */
 function pf81Team(y,col){const sum=hex2rgb(col||'#3a4a6a').reduce((a,b)=>a+b,0);return sum>620?['#c8102e','#2a3a8a','#2a7a4a','#e87a2a','#6a3a8a'][Math.abs(y)%5]:col||'#3a4a6a';}
 function pf81Acc(y,team){const sum=hex2rgb(team).reduce((a,b)=>a+b,0);return sum<260||y%3===0?(y%2?'#e8c820':'#f1ece0'):y%3===1?'#f1ece0':'#1c1c22';}
-{const k0=kit81;kit81=function(y,col,role){const K=k0(y,col,role);if(y<1920)return K;const team=pf81Team(y,col),acc=pf81Acc(y,team),skin=K.skin||'#d2a37e';
+{const k0=kit81;kit81=function(y,col,role){const K=k0(y,col,role);if(y<1906)return K;const team=pf81Team(y,col),acc=pf81Acc(y,team),skin=K.skin||'#d2a37e';
   if(role==='drv'){return Object.assign({},K,y<1930?{top:'#e8e4d8',leg:'#d8d4c8',hat:'leather',hatC:'#5a3f28',acc:'',hs:0,gl:'#5b3e28'}:y<1950?{top:'#f1ece0',leg:'#d8d4c8',hat:'leather',hatC:'#4a3524',acc:'',hs:0,gl:'#5b3e28'}
     :y<1960?{top:'#e8e4d8',leg:'#d8d4c8',hat:'pud',hatC:y%2?'#e8e6de':'#2a3a8a',acc:'',hs:0,gl:'#d8d4c8'}:y<1970?{top:team,leg:team,hat:'open',hatC:'#e8e6de',acc:acc,hs:0,gl:'#d8d4c8'}
     :{top:team,leg:team,hat:'helmet',hatC:y%2?'#e8e6de':acc,acc:acc,hs:0,gl:'#1c1c22'});}
+  if(y<1920)return Object.assign({},K,{top:'#3f5a8a',leg:'#37507c',hat:'cap',hatC:'#2f3a52',acc:'',hs:0,gl:0});   // «синяя роба» и кепка
   if(y<1930)return Object.assign({},K,{top:'#b8b090',leg:'#b0a888',hat:'cap',hatC:'#4a5a6a',acc:'',hs:0,gl:0});
   if(y<1940)return Object.assign({},K,{top:'#5a6a7a',leg:'#4f5e6e',hat:'cap',hatC:'#3a3026',acc:'',hs:0,gl:0});
   if(y<1950)return Object.assign({},K,{top:'#8a8a6a',leg:'#7a7a5c',hat:'',hatC:'',acc:'',hs:0,gl:0});
@@ -22,7 +23,7 @@ function pf81Acc(y,team){const sum=hex2rgb(team).reduce((a,b)=>a+b,0);return sum
   if(y<1990)return Object.assign({},K,{top:shade(team,0.12),leg:shade(team,-0.05),hat:y%2?'':'cap',hatC:acc,acc:acc,hs:2,gl:'#e8e4d8'});
   if(y<1994)return Object.assign({},K,{top:team,leg:shade(team,-0.12),hat:'cap',hatC:team,acc:acc,hs:2,gl:'#d8d4c8'});
   return Object.assign({},K,{top:team,leg:shade(team,-0.12),hat:'helmet',hatC:y%2?'#f0ece4':acc,acc:acc,hs:0,gl:'#d8d4c8'});};}
-{const m0=crew81Mesh;crew81Mesh=function(y,col,role,name,fr){if(y<1920)return m0(y,col,role,name,fr);const C=G3.cache,K=kit81(y,col,role),key='pc81|'+K.top+K.leg+K.hat+'|'+name+'|'+(fr?1:0)+'|f'+K.hatC+K.acc+K.hs+K.gl;if(C[key])return C[key];
+{const m0=crew81Mesh;crew81Mesh=function(y,col,role,name,fr){if(y<1906)return m0(y,col,role,name,fr);const C=G3.cache,K=kit81(y,col,role),key='pc81|'+K.top+K.leg+K.hat+'|'+name+'|'+(fr?1:0)+'|f'+K.hatC+K.acc+K.hs+K.gl;if(C[key])return C[key];
   const mb=new MB(),J=pose81(name,fr),sk=K.skin,cl=MID.cloth,gl=K.gl;
   const limb=(a,b,r0,r1,c,m)=>pCyl(mb,a,b,r0,r1,c,6,m===undefined?cl:m);
   limb(J.hip,J.kL,0.075,0.062,K.leg);limb(J.kL,J.aL,0.06,0.05,K.leg);limb(J.hip,J.kR,0.075,0.062,K.leg);limb(J.kR,J.aR,0.06,0.05,K.leg);

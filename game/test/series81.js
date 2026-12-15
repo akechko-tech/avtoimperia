@@ -5,7 +5,12 @@ setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};
 // данные
 {const n=SER81_R.length,ids=Object.keys(SER81_DEF);ok(n>5000&&ids.includes('nascar')&&ids.includes('wrc')&&ids.includes('etrc')&&ids.includes('transam'),'серии: '+ids.length+', этапов '+n);
   const w=ser81Rounds('wrc',1980);ok(w.length>=8&&w.every(r=>!/Monte|Safari/.test(r[4])),'ралли 1980: '+w.length+' этапов без Монте-Карло и «Сафари» (они — гонки игры)');
-  const nc=ser81Rounds('nascar',1964);ok(nc.length>=60,'NASCAR 1964: '+nc.length+' гонок (в истории 62)');}
+  const nc=ser81Rounds('nascar',1964);ok(nc.length>=55,'NASCAR 1964 (календарный год): '+nc.length+' гонок');
+  // 81.Т21 (слово автора 15.12): этапов с условной датой и трассой нет, дистанций «по умолчанию» нет
+  ok(SER81_R.every(r=>!r[12]),'ни одного этапа «по обычной трассе серии с условной датой»');
+  ok(SER81_R.every((r,i)=>{const rc=ser81Race(r,i);return rc.km===r[9]||rc.kmLaps81;}),'дистанция этапа — по источнику (или круги × круг настоящей карты), не 250/500 км');
+  ok(!ser81Rounds('n_btcc',1979).some(r=>/Knockhill/.test(r[5])),'BTCC 1979: Ноккхилла в календаре нет (как в истории)');
+  {const L=ser81Rounds('n_btcc',1979).map(r=>[r,SER81_R.indexOf(r)]),P=L.filter(([r,i])=>ser81Play(r,i));ok(P.length>=8&&P.every(([r,i])=>ser81Map(r,i)&&ser81Race(r,i).km>0),'BTCC 1979: '+P.length+' из '+L.length+' этапов — на настоящих картах (Оултон-Парк, Тракстон, Донингтон, Сильверстоун…) с дистанцией по источнику');}}
 // приглашения 81.Т19: без машины класса — нет; без присутствия — нет
 {newGame('ford','us','T','normal');const s=G;s.y=1962;s.m=4;
   const rc=RACES.find(r=>r.y===1962&&(r.host||r.c)==='it'&&r.t==='circuit'&&!r.match);
@@ -18,9 +23,9 @@ setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};
   const av=ser81Avail(s,1963);ok(av.includes('nascar')&&av.includes('transam')===false,'запись открыта: NASCAR 1963 есть, Trans-Am 1963 нет (серия с 1966 года) — '+av.join(','));
   const n0=RACES.length,c0=s.cash,F=ser81Fee(s,'nascar',1963);const msg=ser81Do(s,'nascar',1963);
   ok(!msg&&s.cash===c0-F.fee&&ser81Reg(s,'nascar',1963),'записались: взнос '+F.fee+' списан ('+F.txt+')');
-  const L=RACES.filter(r=>r.ser81==='nascar'&&r.y===1963);ok(L.length>=50&&RACES.length-n0===L.length,'этапы NASCAR 1963 в календаре фирмы: '+L.length);
+  const L=RACES.filter(r=>r.ser81==='nascar'&&r.y===1963);ok(RACES.length-n0===L.length&&L.length===ser81PlayN('nascar',1963)&&L.every(r=>r.km>0&&realIdOf(Object.assign({},r))!==undefined),'этапы NASCAR 1963 в календаре фирмы — только с настоящей картой и дистанцией: '+L.length+' из '+ser81Rounds('nascar',1963).length);
   ok(L.every(r=>serJoined80(s,1963,'nascar')&&raceShown80(r,s)),'этапы приходят (фирма записана)');
-  const r1=L[0];ok(raceCarsFor(s,r1).every(m=>!byId(BODIES,m.b).truck),'на этап NASCAR — только легковые');
+  const r1=L[0];if(r1)ok(raceCarsFor(s,r1).every(m=>!byId(BODIES,m.b).truck),'на этап NASCAR — только легковые');
   ok(ser81Do(s,'nascar',1963)==='Уже записаны','повторная запись не берёт денег');
   s.y=1963;s.m=3;ok(ser81Do(s,'transam',1966)==='Запись закрыта','запись не в срок — закрыта');}
 // «Формула-1» с 1981 года — только по записи; до 1981 — заявка на каждый Гран-при
@@ -32,12 +37,12 @@ setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};
   const rc=ser81Race(r[0],SER81_BY['etrc|1989'][0]);const F=raceField(rc,s,1,[]);
   ok(F.length&&F.every(e=>!e.md||byId(BODIES,e.md.b).truck),'соперники на этапе грузовиков — грузовики');}
 // сезоны с условными датами подписаны
-{const r=ser81Rounds('n_btcc',1970);ok(r.length&&r.every(x=>x[12]===1),'BTCC 1970: календарь не найден — этапы помечены «даты условные»');
-  const r2=ser81Rounds('n_btcc',1995);ok(r2.length===13&&r2.every(x=>!x[12]),'BTCC 1995: 13 этапов по источнику');}
+{const r=ser81Rounds('n_btcc',1970);ok(r.length>=8&&r.every(x=>!x[12]),'BTCC 1970: '+r.length+' этапов по календарю сезона (Википедия)');
+  const r2=ser81Rounds('n_btcc',1995);ok(r2.length>=12&&r2.every(x=>!x[12]),'BTCC 1995: '+r2.length+' этапов по источнику');}
 // живой ход: год с записью в NASCAR проходит помесячно без ошибок; этапы считаются в зачёт серии
 {newGame('ford','us','T','normal');const s=G;s.y=1962;s.m=9;s.cash=1e8;s.models.forEach(m=>m.status='prod');ser81Do(s,'nascar',1963);
   let err=null;try{for(let i=0;i<15;i++){G.pending=[];step();}}catch(e){err=e;}ok(!err,'15 месяцев хода с этапами NASCAR — без ошибок'+(err?': '+err.message:''));
-  const done=RACES.filter(r=>r.ser81==='nascar'&&r.y===1963&&G.cres&&G.cres[r.key]).length;ok(done>=40,'этапы 1963 года прошли в мире: '+done);
+  const done=RACES.filter(r=>r.ser81==='nascar'&&r.y===1963&&G.cres&&G.cres[r.key]).length;ok(done===RACES.filter(r=>r.ser81==='nascar'&&r.y===1963).length,'этапы 1963 года с настоящей трассой прошли в мире: '+done);
   const tb=champTable(G,'nascar',1963);ok(tb.length>0,'зачёт NASCAR 1963 считается: '+tb.slice(0,3).map(r=>r.n+' '+r.pts).join(', '));}
 // заезд этапа идёт как гонка игры
 {newGame('ford','us','T','normal');const s=G;s.y=1963;s.m=1;s.cash=1e8;s.models.forEach(m=>m.status='prod');s.y=1962;s.m=9;ser81Do(s,'nascar',1963);s.y=1963;

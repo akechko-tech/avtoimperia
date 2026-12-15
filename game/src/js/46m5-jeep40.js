@@ -213,5 +213,5 @@ B81_KINDS.jeep40=X=>{const {M,S,K,hi,y}=X,col=S.color||'#4a5236',kd=j40Kind(S),s
         mFace(M,[[cx-0.12,cy-0.18,cz-0.092],[cx+0.12,cy-0.18,cz-0.092],[cx+0.12,cy+0.18,cz-0.092],[cx-0.12,cy+0.18,cz-0.092]],shade(col,-0.1),'paint',[cx,cy,cz+1]);
         mTube(M,[[cx-0.11,cy+0.23,cz],[cx-0.06,cy+0.29,cz],[cx+0.06,cy+0.29,cz],[cx+0.11,cy+0.23,cz]],0.012,4,dkc,'paint');mCylX(M,cx,cy+0.24,cz+0.02,0.025,cx-0.02,cx+0.02,8,chrome,'chrome');}}}
   else if(civil&&hi){const cx=0.35,cy=0.7,cz=z0-0.08;mRBox(M,cx-0.16,cy-0.2,cz-0.08,cx+0.16,cy+0.2,cz+0.08,0.02,shade(col,0.05),'paint');}
-  M.eyeDown=2;M.exh=[[-0.42,0.34,z0-0.1]];
+  M.eyeDown=0.55;M.exh=[[-0.42,0.34,z0-0.1]];
   return {len:[staff?-2.18:-1.915,staff?1.95:1.615],track:tF*2};};

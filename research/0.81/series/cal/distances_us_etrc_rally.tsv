@@ -1,0 +1,970 @@
+series	year	date	track	race_name	laps	lap_km	distance_km	hours	stages	distance_how	source_url	notes
+IMSA GT	1985	1985-02-02	Daytona International Speedway	SunBank 24 at Daytona	703	5.729	4027.673	24		stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp; winner laps 703
+IMSA GT	1985	1985-02-24	Streets of Miami	Löwenbräu Grand Prix of Miami		2.977	327.260	3		stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp; GTP 3h race; GTO 143.744km/GTU 89.319km separate
+IMSA GT	1985	1985-03-23	Sebring International Raceway	Coca-Cola Classic 12 Hours of Sebring		7.821	2197.817	12		stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp
+IMSA GT	1985	1985-04-14	Road Atlanta	Atlanta Journal-Constitution Grand Prix			502.888			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp 500 km race
+IMSA GT	1985	1985-04-28	Riverside International Raceway	Los Angeles Times / Nissan Grand Prix			601.492			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp 600 km
+IMSA GT	1985	1985-05-05	Laguna Seca Raceway	Nissan Monterey Triple Crown	98	3.058	299.660			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp GTP 300km; GT race 100.906km
+IMSA GT	1985	1985-05-18	Charlotte Motor Speedway	Grand Prix of Charlotte	138		499.701			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp GTP 500km on 05-19; GT race 05-18 300.545km
+IMSA GT	1985	1985-05-27	Lime Rock Park	Coca-Cola 500	137	2.462	335.130	2		stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp GTP 2h; GT race 295.991km
+IMSA GT	1985	1985-06-08	Mid-Ohio Sports Car Course	Lumbermen's 500k	129		498.253			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp GTP 500km on 06-09; GT 06-08 301.269km
+IMSA GT	1985	1985-07-06	Watkins Glen International	Camel Continental			548.910	3		stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp GTP 3h on 07-07; GT 06-07 467.389km
+IMSA GT	1985	1985-07-28	Portland International Raceway	G.I. Joe's Grand Prix			298.944			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp GTP 300km; GT 200.323km
+IMSA GT	1985	1985-08-04	Sears Point Raceway	Ford California Grand Prix			304.528			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp 300km; GT 101.509km
+IMSA GT	1985	1985-08-25	Road America	Löwenbräu Classic			804.672			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp 500 miles
+IMSA GT	1985	1985-09-08	Pocono Raceway	Grand Prix at Pocono			498.897			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp 500km
+IMSA GT	1985	1985-09-29	Watkins Glen International	Serengeti Drivers New York 500			499.997			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp 500km
+IMSA GT	1985	1985-10-05	Columbus Street Circuit	Columbus Ford Dealers 500	136		503.403			stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp GTP 500km on 10-06; GT 133.254km
+IMSA GT	1985	1985-12-01	Daytona International Speedway	Eastern 3 Hours of Daytona			509.905	3		stated	https://web.archive.org/web/20090408195056/http://wsrp.ic.cz/imsa1985.html	wsrp
+IMSA GT	1986	1986-02-01	Daytona International Speedway	SunBank 24 at Daytona		5.729	4079.236	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp
+IMSA GT	1986	1986-03-02	Streets of Miami	Löwenbräu Grand Prix of Miami		3.014	385.831	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp GTP 3h; GT sub-races 63-93 km separate
+IMSA GT	1986	1986-03-22	Sebring International Raceway	Coca-Cola Classic 12 Hours of Sebring		7.821	2244.745	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp
+IMSA GT	1986	1986-04-05	Road Atlanta	Atlanta Journal-Constitution Grand Prix			498.897			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp GTP 500km 06-Apr; GT race 128.748km on 05-Apr
+IMSA GT	1986	1986-04-27	Riverside International Raceway	Los Angeles Times / Ford Grand Prix			931.006	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp 6h
+IMSA GT	1986	1986-05-04	Laguna Seca Raceway	Monterey Triple Crown			299.660			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp 300km; GT 100.906km
+IMSA GT	1986	1986-05-17	Charlotte Motor Speedway	Charlotte Grand Prix			499.701			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp GTP 500km on 05-18; GT 300.545km on 05-17
+IMSA GT	1986	1986-05-26	Lime Rock Park	Lime Rock Grand Prix		2.462	369.345			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp 150 laps (150x2.462)
+IMSA GT	1986	1986-06-08	Mid-Ohio Sports Car Course	Mid-Ohio Grand Prix			498.253			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp 500km; GT 251.058km
+IMSA GT	1986	1986-06-22	West Palm Beach Street Circuit	Grand Prix of Palm Beach			350.193	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp GTP 3h; GTO 145.039km GTU 82.398km
+IMSA GT	1986	1986-07-06	Watkins Glen International	Camel Continental			804.344			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp 500 miles
+IMSA GT	1986	1986-07-27	Portland International Raceway	G.I. Joe's Grand Prix			298.944			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp 300km
+IMSA GT	1986	1986-08-03	Sears Point Raceway	Ford California Grand Prix			304.528			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp 300km; GT 101.509km
+IMSA GT	1986	1986-08-24	Road America	Löwenbräu Classic	6.437	804.672		wsrp 500 miles		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	
+IMSA GT	1986	1986-09-01	Lime Rock Park	Camel Grand Prix	2.462	297.938	2	wsrp GT 2h race (only race that round)		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	
+IMSA GT	1986	1986-09-20	Watkins Glen International	Kodak Copier 500			499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp 500km on 09-21; GT 300km (298.912) on 09-20
+IMSA GT	1986	1986-10-05	Columbus Street Circuit	Columbus Ford Dealers 500			503.403			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp 500km; GT 1h 114.746km
+IMSA GT	1986	1986-10-26	Daytona International Speedway	Eastern 3 Hours of Daytona			555.739	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1986.html	wsrp GTP 3h; GTU 97.398km
+IMSA GT	1987	1987-01-31	Daytona International Speedway	SunBank 24 at Daytona		5.729	4314.136	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp
+IMSA GT	1987	1987-03-01	Streets of Miami	Grand Prix of Miami		3.014	400.902	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp 3h GTP; GT 45min 78.372km
+IMSA GT	1987	1987-03-21	Sebring International Raceway	12 Hours of Sebring		6.614	1971.092	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp
+IMSA GT	1987	1987-04-12	Road Atlanta	Atlanta Journal-Constitution Grand Prix			502.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp 500km
+IMSA GT	1987	1987-04-26	Riverside International Raceway	Los Angeles Times Grand Prix			498.704			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp 500km; GT 298.405km
+IMSA GT	1987	1987-05-02	Laguna Seca Raceway	Nissan Monterey Triple Crown	3.058		299.660			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp 300km
+IMSA GT	1987	1987-05-17	Firebird International Raceway	Arizona 300			299.338			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp GT 300km only
+IMSA GT	1987	1987-05-24	Lime Rock Park	Lime Rock Grand Prix	2.462	369.345		wsrp 150 laps		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	
+IMSA GT	1987	1987-06-07	Mid-Ohio Sports Car Course	Champion Spark Plug Grand Prix			498.253			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp 500km; GT 251.058km
+IMSA GT	1987	1987-06-20	West Palm Beach Street Circuit	Grand Prix of Palm Beach			381.093	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp GTP 3h; GTO 2h 244.620km; GTU 95.273km
+IMSA GT	1987	1987-06-28	Road Atlanta	Kuppenheimer GT Challenge			300.111			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp GT 300km only
+IMSA GT	1987	1987-07-05	Watkins Glen International	Camel Continental			500.158			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp 500km
+IMSA GT	1987	1987-07-12	Summit Point Raceway	Mid-Atlantic Toyota Grand Prix			299.338			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp GT 300km only
+IMSA GT	1987	1987-07-26	Portland International Raceway	G.I. Joe's Grand Prix			298.944			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp 300km
+IMSA GT	1987	1987-08-01	Sears Point Raceway	Ford California Grand Prix			304.528			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp 300km
+IMSA GT	1987	1987-08-16	Road America	Löwenbräu Classic	6.437		527.865			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp stopped by rain; scheduled 125 laps/500 miles (804.672km)
+IMSA GT	1987	1987-09-06	San Antonio Street Circuit	Nissan Grand Prix of San Antonio			381.640	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp
+IMSA GT	1987	1987-09-07	Lime Rock Park	150 Lap Lime Rock	2.462	369.345		wsrp GT 150 laps only		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	
+IMSA GT	1987	1987-09-27	Watkins Glen International	Kodak Copier 500			499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp GT 500km
+IMSA GT	1987	1987-10-04	Columbus Street Circuit	Columbus Ford Dealers 500							https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp lists no distance for 300km GTP; GT 45min 96.239km
+IMSA GT	1987	1987-10-24	Del Mar Fairgrounds	Camel Grand Prix of Southern California		2.570	249.770	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1987.html	wsrp GTP 2h; GTO 1h 126.173km; GTU 92.698km
+Can-Am	1972	1972-06-11	Mosport Park	Labatt's Blue Trophy	80	3.957	316.56			laps×lap	https://web.archive.org/web/20130929154601/http://wsrp.ic.cz/canam1972.html	wsrp distance field blank; 80 laps winner x 3.957km computed
+Can-Am	1972	1972-07-09	Road Atlanta	Road Atlanta Can-Am		4.056	314.000			stated	https://web.archive.org/web/20130929154601/http://wsrp.ic.cz/canam1972.html	wsrp; winner 75 laps in table (75x4.056=304.2) - inconsistent, flag
+Can-Am	1972	1972-07-23	Watkins Glen International	Watkins Glen Can-Am	60	5.435	326.085			stated	https://web.archive.org/web/20130929154601/http://wsrp.ic.cz/canam1972.html	wsrp; laps=dist/lap
+Can-Am	1972	1972-08-06	Mid-Ohio Sports Car Course	Buckeye Can-Am	80	3.862	308.994			stated	https://web.archive.org/web/20130929154601/http://wsrp.ic.cz/canam1972.html	wsrp
+Can-Am	1972	1972-08-27	Road America	Road America Can-Am	50	6.437	321.869			stated	https://web.archive.org/web/20130929154601/http://wsrp.ic.cz/canam1972.html	wsrp
+Can-Am	1972	1972-09-17	Donnybrooke International Raceway	Minneapolis Tribune Grand Prix	70	4.828	337.962			stated	https://web.archive.org/web/20130929154601/http://wsrp.ic.cz/canam1972.html	wsrp
+Can-Am	1972	1972-10-01	Edmonton Speedway Park	Klondike 200	80	4.067	325.345			stated	https://web.archive.org/web/20130929154601/http://wsrp.ic.cz/canam1972.html	wsrp
+Can-Am	1972	1972-10-15	Laguna Seca Raceway	Monterey Castrol GTX Grand Prix		3.058	189.903			stated	https://web.archive.org/web/20130929154601/http://wsrp.ic.cz/canam1972.html	wsrp; winner table says 90 laps (=275km) - inconsistent, flag
+Can-Am	1972	1972-10-29	Riverside International Raceway	Los Angeles Times Grand Prix	61	5.311	323.961			stated	https://web.archive.org/web/20130929154601/http://wsrp.ic.cz/canam1972.html	wsrp
+IMSA GT	1979	1979-02-03	Daytona International Speedway	24 Hour Pepsi Challenge		6.180	4227.039	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp
+IMSA GT	1979	1979-03-17	Sebring International Raceway	Coca-Cola 12 Hours of Sebring	239	8.369	2000.093	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; winner laps 239
+IMSA GT	1979	1979-04-08	Road Atlanta	Road Atlanta Grand Prix			162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 100 mile; GTU 121.666km separate
+IMSA GT	1979	1979-04-22	Riverside International Raceway	Los Angeles Times Grand Prix	195	5.311	1035.613	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; winner laps 195
+IMSA GT	1979	1979-04-29	Laguna Seca Raceway	Datsun Monterey Triple Crown			162.061			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 100 mile; GTU 119.252km separate
+IMSA GT	1979	1979-05-13	Hallett Motor Racing Circuit	Mother's Day Grand Prix			159.325			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 100 mile; GTU 121.666km separate
+IMSA GT	1979	1979-05-28	Lime Rock Park	Coca-Cola 350		2.462	160.049			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 100 mile; GTU 120.653km separate
+IMSA GT	1979	1979-06-17	Brainerd International Raceway	Pepsi Grand Prix			159.325			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 100 mile
+IMSA GT	1979	1979-07-04	Daytona International Speedway	Paul Revere 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 250 mile
+IMSA GT	1979	1979-07-15	Mid-Ohio Sports Car Course	Mid-Ohio GT 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 250 mile
+IMSA GT	1979	1979-07-29	Sears Point International Raceway	Sprite Grand Prix			162.415			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 100 mile; GTU 121.811km separate
+IMSA GT	1979	1979-08-05	Portland International Raceway	G.I. Joe's Grand Prix			157.169			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 100 mile; GTU 117.112km separate
+IMSA GT	1979	1979-09-02	Road America	Pabst 500		6.437	804.672			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 500 mile
+IMSA GT	1979	1979-09-23	Road Atlanta	Grand Prix of Road Atlanta			162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; 100 mile; GTU 121.666km separate
+IMSA GT	1979	1979-11-25	Daytona International Speedway	Winston GT 250	47	6.180	290.454			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1979.html	wsrp; billed 250 mile but stated distance 290.454km (winner 47 laps)
+IMSA GT	1980	1980-02-02	Daytona International Speedway	24 Hour Pepsi Challenge		6.180	4418.615	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp
+IMSA GT	1980	1980-03-22	Sebring International Raceway	Coca-Cola 12 Hours of Sebring		8.369	2117.253	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp
+IMSA GT	1980	1980-04-12	Road Atlanta	Road Atlanta Grand Prix			77.055			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; billed 100 mile but stated 77.055km (winner 19 laps); GTU separate
+IMSA GT	1980	1980-04-27	Riverside International Raceway	Los Angeles Times / Toyota Grand Prix	165	5.311	876.288	5		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; winner laps 165
+IMSA GT	1980	1980-05-04	Laguna Seca Raceway	Datsun Monterey Triple Crown			162.061			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; 100 mile; GTU 119.252km separate
+IMSA GT	1980	1980-05-26	Lime Rock Park	Coca-Cola 400		2.462	226.531	1.5		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; 1h30 main race; GTU 115.728km separate
+IMSA GT	1980	1980-06-15	Brainerd International Raceway	Pepsi Grand Prix			159.325			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; 100 mile
+IMSA GT	1980	1980-07-04	Daytona International Speedway	Paul Revere 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; 250 mile
+IMSA GT	1980	1980-07-27	Golden State International Raceway	Datsun 's Golden State Challenge			162.415			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; 100 mile; GTU 121.811km separate
+IMSA GT	1980	1980-08-03	Portland International Raceway	G.I. Joe's Grand Prix			163.340			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; 100 mile; GTU 110.948km separate
+IMSA GT	1980	1980-08-17	Mosport Park	Molson Canadian 1000	245	3.957	969.557	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; winner laps 245
+IMSA GT	1980	1980-08-31	Road America	Pabst 500		6.437	804.672			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; 500 mile
+IMSA GT	1980	1980-09-21	Road Atlanta	Grand Prix of Road Atlanta			133.833			sum of heats	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; two heats 81.111+52.722km (50 mile each); GTU 121.666km separate
+IMSA GT	1980	1980-11-30	Daytona International Speedway	Championship Finale Daytona GT 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1980.html	wsrp; 250 mile
+IMSA GT	1981	1981-01-31	Daytona International Speedway	24 Hour Pepsi Challenge		6.180	4375.355	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp
+IMSA GT	1981	1981-03-21	Sebring International Raceway	Coca-Cola 12 Hours of Sebring	245	8.369	2050.304	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; winner laps 245
+IMSA GT	1981	1981-04-12	Road Atlanta	Road Atlanta Grand Prix			162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 100 mile; GTU 121.666km separate
+IMSA GT	1981	1981-04-26	Riverside International Raceway	Los Angeles Times / Toyota Grand Prix		5.311	1056.856	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp
+IMSA GT	1981	1981-05-03	Laguna Seca Raceway	Datsun Monterey Triple Crown			162.061			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 100 mile; GTU 119.252km separate
+IMSA GT	1981	1981-05-24	Lime Rock Park	Coca-Cola 400		2.462	325.023			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 200 mile; GTU 115.728km separate
+IMSA GT	1981	1981-05-31	Mid-Ohio Sports Car Course	Red Roof Inns GT 200			324.444			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 200 mile
+IMSA GT	1981	1981-06-14	Brainerd International Raceway	Pepsi Grand Prix			202.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 200 km
+IMSA GT	1981	1981-07-05	Daytona International Speedway	Paul Revere 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 250 mile
+IMSA GT	1981	1981-07-26	Sears Point Raceway	Datsun California Grand Prix			162.415			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 100 mile; GTU 121.811km separate
+IMSA GT	1981	1981-08-02	Portland International Raceway	G.I. Joe's / Camel Grand Prix			163.348			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 100 mile; GTU 114.038km separate
+IMSA GT	1981	1981-08-16	Mosport Park	Molson 1000		3.957	906.239	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp
+IMSA GT	1981	1981-08-23	Road America	Pabst 500		6.437	804.672			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 500 mile
+IMSA GT	1981	1981-09-13	Road Atlanta	Grand Prix of Road Atlanta			243.043			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 150 mile; GTU 121.666km separate
+IMSA GT	1981	1981-09-27	Pocono Raceway	Kenwood Stereo 500			675.925			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; billed 500 mile
+IMSA GT	1981	1981-11-29	Daytona International Speedway	Camel GT 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1981.html	wsrp; 250 mile
+IMSA GT	1982	1982-01-30	Daytona International Speedway	24 Hour Pepsi Challenge	719	6.180	4443.334	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; winner laps 719
+IMSA GT	1982	1982-03-20	Sebring International Raceway	Coca-Cola 12 Hours of Sebring		8.369	2041.936	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp
+IMSA GT	1982	1982-04-04	Road Atlanta	Road Atlanta Grand Prix			243.333			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 150 mile; GTU 121.666km separate
+IMSA GT	1982	1982-04-25	Riverside International Raceway	Los Angeles Times / Toyota Grand Prix			1004.231	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp
+IMSA GT	1982	1982-05-02	Laguna Seca Raceway	Datsun Monterey Triple Crown			162.061			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 100 mile; GTU 119.252km separate
+IMSA GT	1982	1982-05-16	Charlotte Motor Speedway	Charlotte Camel GT 500			499.701			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 500 km
+IMSA GT	1982	1982-05-23	Mid-Ohio Sports Car Course	Red Roof Inns Sprints			162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 100 mile; GTU 119.735km separate
+IMSA GT	1982	1982-05-31	Lime Rock Park	Coca-Cola 400		2.462	169.899	1		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 1 h; GTU 98.492km separate
+IMSA GT	1982	1982-06-20	Summit Point Motorsports Park	The NTW 300			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; GTU-only race on wsrp (300 km billed? stated 160.934km)
+IMSA GT	1982	1982-07-03	Daytona International Speedway	Paul Revere 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 250 mile
+IMSA GT	1982	1982-07-11	Brainerd International Raceway	Pepsi Grand Prix			202.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 200 km
+IMSA GT	1982	1982-07-25	Sears Point Raceway	California Grand Prix			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 100 mile; GTU 120.701km separate
+IMSA GT	1982	1982-08-01	Portland International Raceway	G.I. Joe's / Toyota Grand Prix			163.340			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 100 mile; GTU 73.965km separate
+IMSA GT	1982	1982-08-15	Mosport Park	Labatt's 50 GT			898.320	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp
+IMSA GT	1982	1982-08-22	Road America	Pabst 500			804.672			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 500 mile
+IMSA GT	1982	1982-09-05	Mid-Ohio Sports Car Course	Lumbermen's Six Hours			892.220	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp
+IMSA GT	1982	1982-09-12	Road Atlanta	Sprite 500			502.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 500 km
+IMSA GT	1982	1982-09-26	Pocono Raceway	Grand Prix of Pocono			806.603			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp; 500 mile
+IMSA GT	1982	1982-11-28	Daytona International Speedway	Daytona Three Hour			519.110	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1982.html	wsrp
+IMSA GT	1983	1983-02-05	Daytona International Speedway	24 Hour Pepsi Challenge	618	6.180	3819.167	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; winner laps 618
+IMSA GT	1983	1983-02-27	Streets of Miami	Budweiser Grand Prix of Miami		2.977	129.370			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; GTP race; GTO 101.228km and GTU 101.228km separate
+IMSA GT	1983	1983-03-19	Sebring International Raceway	Coca-Cola Classic 12 Hours of Sebring		7.644	1765.853	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp
+IMSA GT	1983	1983-04-10	Road Atlanta	Road Atlanta Nissan / Datsun 500			502.759			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; 500 km
+IMSA GT	1983	1983-04-24	Riverside International Raceway	Los Angeles Times / Datsun Grand Prix			1025.152	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp
+IMSA GT	1983	1983-05-01	Laguna Seca Raceway	Monterey Triple Crown			162.061			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; 100 mile; GTU 119.252km separate
+IMSA GT	1983	1983-05-15	Charlotte Motor Speedway	Charlotte Camel GT 500			499.701			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; 500 km; winner laps 138
+IMSA GT	1983	1983-05-30	Lime Rock Park	Coca-Cola 500		2.462	425.639	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp
+IMSA GT	1983	1983-06-19	Mid-Ohio Sports Car Course	Lumbermen's 6 Hours			818.834	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp
+IMSA GT	1983	1983-07-04	Daytona International Speedway	Paul Revere 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; 250 mile
+IMSA GT	1983	1983-07-10	Brainerd International Raceway	Pepsi Grand Prix			502.115			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; 500 km
+IMSA GT	1983	1983-07-24	Sears Point Raceway	Ford California Grand Prix			426.476	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp
+IMSA GT	1983	1983-07-31	Portland International Raceway	G.I. Joe's Grand Prix			468.448	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp
+IMSA GT	1983	1983-08-14	Mosport Park	Labatt's GT			886.813	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp
+IMSA GT	1983	1983-08-21	Road America	Road America Pabst 500			740.298			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; billed 500 mile, stopped due to rain
+IMSA GT	1983	1983-09-11	Pocono Raceway	Grand Prix of Pocono			806.603			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; 500 mile
+IMSA GT	1983	1983-11-27	Daytona International Speedway	Eastern Airlines 3 Hours of Daytona				3			https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1983.html	wsrp; 3 h; distance not stated on wsrp
+IMSA GT	1984	1984-02-04	Daytona International Speedway	SunBank 24 at Daytona		6.228	3986.023	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp
+IMSA GT	1984	1984-02-26	Streets of Miami	Budweiser Grand Prix of Miami		2.977	351.320	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; GTP 3h race; GTO 80.387km/GTU 77.409km separate
+IMSA GT	1984	1984-03-24	Sebring International Raceway	Coca-Cola Classic 12 Hours of Sebring		7.821	2057.031	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp
+IMSA GT	1984	1984-04-08	Road Atlanta	Road Atlanta 500			502.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 500 km
+IMSA GT	1984	1984-04-29	Riverside International Raceway	Los Angeles Times / Nissan Grand Prix	204	5.229	1066.995	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; winner laps 204
+IMSA GT	1984	1984-05-06	Laguna Seca Raceway	Red Lobster Monterey Triple Crown		3.057	162.061			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 100 mile GTP; GTO/GTU 119.252km separate
+IMSA GT	1984	1984-05-20	Charlotte Motor Speedway	Charlotte Camel GT 500			499.701			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 500 km
+IMSA GT	1984	1984-05-28	Lime Rock Park	Coca-Cola 500		2.462	137.889	1		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 1 h GTP; GTO 88.643km/GTU 96.030km separate
+IMSA GT	1984	1984-06-10	Mid-Ohio Sports Car Course	Lumbermen's 500	129		498.253			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 500 km; winner laps 129
+IMSA GT	1984	1984-07-08	Watkins Glen International	Camel Continental Double Three-Hour		5.440	1054.342	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; two 3 h heats
+IMSA GT	1984	1984-07-28	Portland International Raceway	G.I. Joe's Grand Prix			446.875	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; GTU 77.047km separate
+IMSA GT	1984	1984-08-05	Sears Point Raceway	Ford California Grand Prix			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 100 mile GTP; GTO/GTU 120.701km separate
+IMSA GT	1984	1984-08-26	Road America	Budweiser Classic	125		804.672			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 500 mile; winner laps 125
+IMSA GT	1984	1984-09-09	Pocono Raceway	Grand Prix at Pocono			500.184			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 500 km
+IMSA GT	1984	1984-09-15	Michigan International Speedway	Michigan 500k			498.414			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 500 km; GTU 100.906km separate
+IMSA GT	1984	1984-09-30	Watkins Glen International	New York 500			499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp; 500 km
+IMSA GT	1984	1984-11-25	Daytona International Speedway	Eastern Airlines 3 Hours of Daytona			521.363	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1984.html	wsrp
+IMSA GT	1978	1978-02-04	Daytona International Speedway	24 Hours of Daytona	680	6.180	4202.319	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; winner laps 680
+IMSA GT	1978	1978-03-18	Sebring International Raceway	12 Hours of Sebring	240	8.369	2008.461	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; winner laps 240
+IMSA GT	1978	1978-04-02	Talladega Superspeedway	6 Hours of Talladega	175	6.437	1126.541	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; winner laps 175
+IMSA GT	1978	1978-04-16	Road Atlanta	Camel GT Challenge			162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 100 mile; GTU 121.666km separate
+IMSA GT	1978	1978-04-30	Laguna Seca Raceway	Monterey Triple Crown			159.003			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 100 mile; GTU 119.252km separate
+IMSA GT	1978	1978-05-07	Hallett Motor Racing Circuit	Hallett Grand Prix			159.325			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 100 mile; GTU 115.873km separate
+IMSA GT	1978	1978-05-29	Lime Rock Park	Coca-Cola 300		2.462	160.049			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 100 mile (GTU also 160.049km)
+IMSA GT	1978	1978-06-18	Brainerd International Raceway	Pepsi Grand Prix			159.325			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 100 mile
+IMSA GT	1978	1978-07-04	Daytona International Speedway	Paul Revere 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 250 mile
+IMSA GT	1978	1978-07-30	Sears Point International Raceway	Sears Point Grand Prix			162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 100 mile; GTU 121.666km separate
+IMSA GT	1978	1978-08-06	Portland International Raceway	G.I. Joe's Grand Prix			157.072			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 100 mile; GTU 116.999km separate
+IMSA GT	1978	1978-08-27	Mid-Ohio Sports Car Course	Camel GT Mid-Ohio 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 250 mile
+IMSA GT	1978	1978-09-04	Road Atlanta	Arthur Montgomery 100			162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 100 mile; GTU 121.666km separate
+IMSA GT	1978	1978-11-26	Daytona International Speedway	Camel GT Daytona 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1978.html	wsrp; 250 mile
+IMSA GT	1975	1975-02-01	Daytona International Speedway	24 Hours of Daytona		6.132	4194.015	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp
+IMSA GT	1975	1975-03-21	Sebring International Raceway	12 Hours of Sebring	238	8.369	1991.724	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; winner laps 238
+IMSA GT	1975	1975-04-20	Road Atlanta	Road Atlanta 100							https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; billed 100 mile; distance not stated
+IMSA GT	1975	1975-04-20	Road Atlanta	Road Atlanta 100							https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; billed 100 mile; distance not stated; usroad row has no date/track/name: copied from preceding round (same-day race per wsrp)
+IMSA GT	1975	1975-05-04	Laguna Seca Raceway	Monterey Triple Crown			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; 100 mile race 1
+IMSA GT	1975	1975-05-04	Laguna Seca Raceway	Monterey Triple Crown			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; 100 mile race 2; usroad row has no date/track/name: copied from preceding round (same-day race per wsrp)
+IMSA GT	1975	1975-05-10	Riverside International Raceway	Six Hours of Riverside			998.437	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp
+IMSA GT	1975	1975-05-26	Lime Rock Park	Schaefer 350		2.462	160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; 100 mile race 1
+IMSA GT	1975	1975-05-26	Lime Rock Park	Schaefer 350		2.462	160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; 100 mile race 2; usroad row has no date/track/name: copied from preceding round (same-day race per wsrp)
+IMSA GT	1975	1975-06-01	Mid-Ohio Sports Car Course	Mid-Ohio 100			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; 100 mile
+IMSA GT	1975	1975-06-14	Mosport Park	Mosport 100			98.400			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; billed 100 mile
+IMSA GT	1975	1975-07-04	Daytona International Speedway	Paul Revere 250			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; 250 mile
+IMSA GT	1975	1975-07-20	Mid-America Raceway	Mid-America 100			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; 100 mile race 1
+IMSA GT	1975	1975-07-20	Mid-America Raceway	Mid-America 100			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; 100 mile race 2; usroad row has no date/track/name: copied from preceding round (same-day race per wsrp)
+IMSA GT	1975	1975-08-09	Talladega Superspeedway	Talladega 1 Hour			186.684	1		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp
+IMSA GT	1975	1975-08-24	Mid-Ohio Sports Car Course	Mid-Ohio 6 Hours			849.734	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp
+IMSA GT	1975	1975-11-30	Daytona International Speedway	Championship Finals		6.180	401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1975.html	wsrp; 250 mile
+IMSA GT	1976	1976-01-31	Daytona International Speedway	24 Hours of Daytona		6.180	3368.035			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; billed 24 h but stated distance 3368.035km at 167.439km/h avg (~20 h)
+IMSA GT	1976	1976-03-20	Sebring International Raceway	12 Hours of Sebring	230	8.369	1924.775	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; winner laps 230
+IMSA GT	1976	1976-04-11	Road Atlanta	Road Atlanta 100			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 100 mile
+IMSA GT	1976	1976-05-02	Laguna Seca Raceway	Monterey Triple Crown	52						https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 100 mile billed; distance not stated; winner 52 laps
+IMSA GT	1976	1976-05-09	Ontario Motor Speedway	International Motorsports Spectacular			158.681			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 100 mile billed
+IMSA GT	1976	1976-05-31	Lime Rock Park	Coca-Cola Lime Rock		2.462	160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 100 mile
+IMSA GT	1976	1976-06-06	Mid-Ohio Sports Car Course	Twin 200s			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; Twin 200 (100 mile race)
+IMSA GT	1976	1976-07-04	Daytona International Speedway	Paul Revere 250			401.531			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 250 mile
+IMSA GT	1976	1976-07-25	Sears Point International Raceway	Coca-Cola Sears Point			162.415			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 100 mile
+IMSA GT	1976	1976-08-07	Talladega Superspeedway	'Bama 200			193.121			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 120 mile
+IMSA GT	1976	1976-08-15	Pocono International Raceway	Pocono 100			160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 100 mile
+IMSA GT	1976	1976-08-29	Mid-Ohio Sports Car Course	Mid-Ohio 6 Hours			428.729			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; billed 6 h but stated distance 428.729km at 142.379km/h avg (~3 h)
+IMSA GT	1976	1976-09-19	Road Atlanta	WZGC 93 FM Camel GT			500.023			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 500 km
+IMSA GT	1976	1976-10-03	Laguna Seca Raceway	Shasta Monterey Grand Prix	53	3.058	160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 100 mile; winner laps 53
+IMSA GT	1976	1976-11-28	Daytona International Speedway	Daytona Finale			401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1976.html	wsrp; 250 mile
+IMSA GT	1977	1977-02-05	Daytona International Speedway	24 Hours of Daytona	681	6.180	4208.499	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; winner laps 681
+IMSA GT	1977	1977-03-19	Sebring International Raceway	12 Hours of Sebring	234	8.369	1958.250	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; winner laps 234
+IMSA GT	1977	1977-04-17	Road Atlanta	WQXI Road Atlanta 100		4.056	162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 100 mile
+IMSA GT	1977	1977-05-01	Laguna Seca Raceway	Monterey Triple Crown		3.058	159.003			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 100 mile
+IMSA GT	1977	1977-05-15	Mid-America Raceway	Mid-America 100		4.506	161.095			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 100 mile
+IMSA GT	1977	1977-05-30	Lime Rock Park	Coca-Cola 350		2.462	162.512			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 100 mile
+IMSA GT	1977	1977-06-05	Mid-Ohio Sports Car Course	Mid-Ohio Twin 200		3.862	162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; Twin 200: this is race I (100 mile)
+IMSA GT	1977	1977-06-19	Brainerd International Raceway	Pepsi Grand Prix		4.828	159.325			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 100 mile
+IMSA GT	1977	1977-07-04	Daytona International Speedway	Paul Revere 250		6.180	401.692			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 250 mile
+IMSA GT	1977	1977-07-24	Hallett Motor Racing Circuit	Hallett Grand Prix		2.897	130.357			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; GTU race only on wsrp
+IMSA GT	1977	1977-07-31	Sears Point International Raceway	Sears Point Grand Prix		4.056	162.415			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 100 mile; GTU 121.811km separate
+IMSA GT	1977	1977-08-14	Pocono International Raceway	Pocono Carquest Twin Grand Prix		4.506	162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; Twin GP: 100 mile race
+IMSA GT	1977	1977-08-28	Mid-Ohio Sports Car Course	Mid-Ohio Twin 3 Hours		3.862	436.454	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; Twin 3 Hours
+IMSA GT	1977	1977-09-05	Road Atlanta	Labor Day Race		4.056	162.222			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 100 mile; GTU 162.222km separate
+IMSA GT	1977	1977-10-09	Laguna Seca Raceway	Shasta Monterey Grand Prix		3.058	162.061			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 100 mile
+IMSA GT	1977	1977-10-26	Daytona International Speedway	Daytona Finale 250		6.180	401.690			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1977.html	wsrp; 250 mile billed (winner 65 laps)
+IMSA GT	1972	1972-12-04	Texas World Speedway	Alamo 200		3.219					https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1972.html	wsrp; billed 200 mile night race; distance not stated
+IMSA GT	1972	1972-04-01	Daytona International Raceway	Starlight 3 Hour		6.132		3			https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1972.html	wsrp; 3 h; distance not stated
+IMSA GT	1972	1972-04-16	Virginia International Raceway	Danville 250	80	5.230					wsrp; billed 250 mile; distance not stated; winner laps 80	
+IMSA GT	1972	1972-05-29	Lime Rock Park	Camel 200		2.414					wsrp; billed 200 mile; distance not stated	
+IMSA GT	1972	1972-06-11	Donnybrooke International Raceway	Camel 3 Hour		4.828		3			https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1972.html	wsrp; 3 h; distance not stated
+IMSA GT	1972	1972-07-09	Mid-Ohio Sports Car Course	Camel 6 Hour	187	3.862	722.274	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1972.html	wsrp; winner laps 187
+IMSA GT	1972	1972-08-05	Alabama International Speedway	Inver House 'Bama 200		6.437	321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1972.html	wsrp; 200 mile
+IMSA GT	1972	1972-09-10	Watkins Glen International	Watkins Glen 500	93	5.423	504.368			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1972.html	wsrp; 500 km; winner laps 93
+IMSA GT	1972	1972-09-24	Bryar Motorsport Park	Bryar 3 Hour		2.575	355.343	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1972.html	wsrp
+IMSA GT	1972	1972-11-19	Daytona International Speedway	Presidential 250	66	6.132	404.712			laps×lap	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1972.html	wsrp header states 251.500km which conflicts with billed 250 mile and winner 66 laps; distance = 66 x 6.132
+IMSA GT	1973	1973-03-24	Sebring International Raceway	12 Hours of Sebring	226	8.369	1891.301	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp; winner laps 226
+IMSA GT	1973	1973-04-21	Daytona International Raceway	Daytona 3 Hours	86		527.318	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp; 3 h; winner laps 86
+IMSA GT	1973	1973-06-10	Pocono International Raceway	Pocono 500			804.672			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp; 500 mile
+IMSA GT	1973	1973-07-04	Daytona International Speedway	Paul Revere 250			404.686			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp; 250 mile billed
+IMSA GT	1973	1973-07-15	Mid-Ohio Sports Car Course	Mid-Ohio 6 Hour			791.797	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp
+IMSA GT	1973	1973-09-15	Lime Rock Park	Lime Rock 100		2.462	160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp; 100 mile race 1
+IMSA GT	1973	1973-09-15	Lime Rock Park	Lime Rock 100		2.462	160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp; 100 mile race 2; usroad row has no date/track/name: copied from preceding round (same-day race per wsrp)
+IMSA GT	1973	1973-09-30	Road Atlanta	Atlanta 200			321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp; 200 mile
+IMSA GT	1973	1973-10-14	Indianapolis Raceway Park	3 Hours of Indianapolis			418.429	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp
+IMSA GT	1973	1973-11-25	Daytona International Speedway	Camel GT 250 at Daytona	65		399.117			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1973.html	wsrp; 250 mile billed; winner laps 65
+IMSA GT	1974	1974-04-21	Road Atlanta	United States Atlanta 6 Hour	230		932.776	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; winner laps 230
+IMSA GT	1974	1974-05-12	Laguna Seca Raceway	United States Monterey Triple Crown			152.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; race 1
+IMSA GT	1974	1974-05-12	Laguna Seca Raceway	United States Monterey Triple Crown			152.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; race 2; usroad row has no date/track/name: copied from preceding round (same-day race per wsrp)
+IMSA GT	1974	1974-05-19	Ontario Motor Speedway	United States Ontario 4 Hour	118		605.789	4		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; winner laps 118
+IMSA GT	1974	1974-06-30	Mid-Ohio Sports Car Course	United States Mid-Ohio Twin 6s			695.237	5		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; Twin 6s billed, wsrp lists 5 h
+IMSA GT	1974	1974-07-04	Daytona International Speedway	United States Paul Revere 250	66		404.686			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; 250 mile; winner laps 66
+IMSA GT	1974	1974-08-10	Talladega Superspeedway	United States Bama 200			321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; 200 mile
+IMSA GT	1974	1974-08-18	Charlotte Motor Speedway	United States Charlotte 300	133		482.803			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; 300 mile; winner laps 133
+IMSA GT	1974	1974-09-02	Lime Rock Park	United States Lime Rock 100		2.462	160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; 100 mile race 1
+IMSA GT	1974	1974-09-02	Lime Rock Park	United States Lime Rock 100		2.462	160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; 100 mile race 2; winner laps 66; usroad row has no date/track/name: copied from preceding round (same-day race per wsrp)
+IMSA GT	1974	1974-10-20	Magdalena Mixhuca	Mexico 1000 km of Mexico City			1000.000			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; 1000 km
+IMSA GT	1974	1974-12-01	Daytona International Speedway	United States Daytona Finale			402.336			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1974.html	wsrp; 250 mile
+IMSA GT	1971	1971-04-18	Virginia International Raceway	Danville 300	94	5.150	484.091			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1971.html	wsrp; winner laps 94
+IMSA GT	1971	1971-05-15	Alabama International Motor Speedway	Carter Hall GT	50	6.437	321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1971.html	wsrp; 200 mile; winner laps 50
+IMSA GT	1971	1971-05-23	Charlotte Motor Speedway	Piedmont 3 Hour	146	2.816	410.866	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1971.html	wsrp; winner laps 146
+IMSA GT	1971	1971-06-27	Bridgehampton Race Circuit	Bridgehampton 3 Hours	93	4.587		3			https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1971.html	wsrp; 3 h; distance not stated; winner laps 93
+IMSA GT	1971	1971-09-19	Summit Point Raceway	Summit Point 250	125	3.219	402.336			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1971.html	wsrp; 250 mile; winner laps 125
+IMSA GT	1971	1971-11-21	Daytona International Speedway	200 Miles of Daytona Beach	55	4.522					wsrp; billed 200 mile; distance not stated; winner laps 55	
+Can-Am	1966	1966-09-11	Circuit Mont-Tremblant	Player's Quebec	75	4.265	319.857			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1966.html	wsrp; winner laps 75
+Can-Am	1966	1966-09-18	Bridgehampton Race Circuit	Bridgehampton Grand Prix	70	4.587	321.064			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1966.html	wsrp; winner laps 70
+Can-Am	1966	1966-09-24	Mosport Park	Canadian Grand Prix	85	3.950	336.000			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1966.html	wsrp; winner laps 85
+Can-Am	1966	1966-10-16	Laguna Seca Raceway	Monterey Grand Prix		3.058	324.100			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1966.html	wsrp; two heats (158.199 + 162.061 km listed)
+Can-Am	1966	1966-10-30	Riverside International Raceway	Los Angeles Times Grand Prix		5.271	326.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1966.html	wsrp
+Can-Am	1966	1966-11-13	Stardust Raceway	Stardust Grand Prix	70	4.828	337.960		laps×lap	wsrp: distance not stated, winner 70 laps x 4.828		https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1966.html
+Can-Am	1967	1967-09-03	Road America	Road America Can-Am		6.437	321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1967.html	wsrp
+Can-Am	1967	1967-09-17	Bridgehampton Race Circuit	Chevron Grand Prix	70	4.587	321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1967.html	wsrp; winner laps 70
+Can-Am	1967	1967-09-23	Mosport Park	Player's 200	80	3.959	316.590			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1967.html	wsrp; winner laps 80
+Can-Am	1967	1967-10-15	Laguna Seca Raceway	Monterey Grand Prix	106	3.058	324.122			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1967.html	wsrp; winner laps 106
+Can-Am	1967	1967-10-29	Riverside International Raceway	Los Angeles Times Grand Prix		5.271	326.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1967.html	wsrp
+Can-Am	1967	1967-11-12	Stardust International Raceway	Stardust Grand Prix	70	4.828	337.962			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1967.html	wsrp; winner laps 70
+Can-Am	1968	1968-09-01	Road America	Road America Can-Am	50	6.437	321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1968.html	wsrp; 200 miles; winner laps 50
+Can-Am	1968	1968-09-15	Bridgehampton Race Circuit	Bridgehampton Grand Prix		4.587	321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1968.html	wsrp
+Can-Am	1968	1968-09-29	Edmonton Speedway Park	Klondike Trail 200	80	4.067	325.345			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1968.html	wsrp; winner laps 80
+Can-Am	1968	1968-10-13	Laguna Seca Raceway	Monterey Grand Prix	80	3.058	244.620			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1968.html	wsrp; winner laps 80
+Can-Am	1968	1968-10-27	Riverside International Raceway	Los Angeles Times Grand Prix	62	5.271	326.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1968.html	wsrp; winner laps 62
+Can-Am	1968	1968-11-10	Stardust International Raceway	Stardust Grand Prix		4.828	337.962			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1968.html	wsrp
+Can-Am	1969	1969-06-01	Mosport Park	Labatt's Blue Trophy		3.957	316.590			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp
+Can-Am	1969	1969-06-15	Circuit Mont-Tremblant	Labatt 's 50		4.265	255.886			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp
+Can-Am	1969	1969-07-13	Watkins Glen International	Watkins Glen Can-Am		3.701	322.030			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp; short-course lap length as given
+Can-Am	1969	1969-07-27	Edmonton Speedway Park	Klondike 200		4.067	325.345			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp
+Can-Am	1969	1969-08-17	Mid-Ohio Sports Car Course	Buckeye Can-Am		3.862	308.994			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp
+Can-Am	1969	1969-08-31	Road America	Road America Can-Am		6.437	321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp
+Can-Am	1969	1969-09-14	Bridgehampton Race Circuit	Bridgehampton Grand Prix		4.587	321.064			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp
+Can-Am	1969	1969-09-28	Michigan International Speedway	Michigan International Can-Am		4.828	313.822			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp
+Can-Am	1969	1969-10-12	Laguna Seca Raceway	Monterey Castrol Grand Prix		3.058	244.620			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp
+Can-Am	1969	1969-10-26	Riverside International Raceway	Los Angeles Times Grand Prix		5.311	323.961			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp; 200 miles
+Can-Am	1969	1969-11-09	Texas World Speedway	Texas International Grand Prix		4.828	337.962			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1969.html	wsrp
+Can-Am	1970	1970-06-14	Mosport Park	Labatt's Blue Trophy		3.957	316.590			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp
+Can-Am	1970	1970-06-28	Circuit Mont-Tremblant	Mont-Tremblant 50		4.265	319.857			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp
+Can-Am	1970	1970-07-12	Watkins Glen International	Watkins Glen Can-Am		3.701	322.030			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp; short-course lap length as given
+Can-Am	1970	1970-07-26	Edmonton Speedway Park	Klondike Trail 200	80	4.067	325.345			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp; winner laps 80
+Can-Am	1970	1970-08-23	Mid-Ohio Sports Car Course	Buckeye Can-Am		3.862	308.994			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp
+Can-Am	1970	1970-08-30	Road America	Road America Can-Am		6.437	321.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp
+Can-Am	1970	1970-09-13	Road Atlanta	Road Atlanta Can-Am		4.056	305.775			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp
+Can-Am	1970	1970-09-27	Donnybrooke International Raceway	Minneapolis Tribune Grand Prix		4.828	337.962			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp
+Can-Am	1970	1970-10-18	Laguna Seca Raceway	Monterey Castrol Grand Prix	80	3.058	244.620			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp; winner laps 80
+Can-Am	1970	1970-11-01	Riverside International Raceway	Los Angeles Times Grand Prix	61	5.311	323.961			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1970.html	wsrp; winner laps 61
+Can-Am	1971	1971-06-13	Mosport Park	Labatt 's 200		3.959	316.590			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp
+Can-Am	1971	1971-06-27	Circuit Mont-Tremblant	Mont-Tremblant 50	75	4.265	323.076			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp; winner laps 75
+Can-Am	1971	1971-07-11	Road Atlanta	Road Atlanta Can-Am		4.056	304.166			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp
+Can-Am	1971	1971-07-25	Watkins Glen International	Watkins Glen Can-Am		3.907	320.414			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp
+Can-Am	1971	1971-08-22	Mid-Ohio Sports Car Course	Valvoline Can-Am		3.862	308.994			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp
+Can-Am	1971	1971-08-29	Road America	Road America Can-Am		6.437	322.000			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp
+Can-Am	1971	1971-09-12	Donnybrooke International Raceway	Minneapolis Tribune Grand Prix	70	4.828	337.962			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp; winner laps 70
+Can-Am	1971	1971-09-26	Edmonton Speedway Park	Molson Can-Am		4.067	321.600			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp
+Can-Am	1971	1971-10-17	Laguna Seca Raceway	Monterey Castrol Grand Prix	90	3.058	275.198			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp; winner laps 90
+Can-Am	1971	1971-10-31	Riverside International Raceway	Los Angeles Times Grand Prix		5.311	323.961			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1971.html	wsrp
+Can-Am	1973	1973-06-10	Mosport Park	Labatt's Blue Trophy		3.959	316.719			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1973.html	wsrp
+Can-Am	1973	1973-07-08	Road Atlanta	Carling Can-Am		3.959	363.712			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1973.html	wsrp; two heats; lap length as given by wsrp
+Can-Am	1973	1973-07-22	Watkins Glen International	Watkins Glen Can-Am		5.435					wsrp; heats; race distance not stated	
+Can-Am	1973	1973-08-12	Mid-Ohio Sports Car Course	Buckeye Cup		3.862	176.384			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1973.html	wsrp; two heats
+Can-Am	1973	1973-08-26	Road America	Road America Can-Am		6.437	160.934			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1973.html	wsrp; 100 miles
+Can-Am	1973	1973-09-16	Edmonton Speedway Park	Molson Cup		4.067	203.421			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1973.html	wsrp
+Can-Am	1973	1973-10-14	Laguna Seca Raceway	Monterey Castrol Grand Prix		3.058	201.232			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1973.html	wsrp
+Can-Am	1973	1973-10-28	Riverside International Raceway	Los Angeles Times Grand Prix		4.088	200.299			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1973.html	wsrp
+Can-Am	1974	1974-06-16	Mosport Park	Labatt's Blue Trophy		3.959	197.869			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1974.html	wsrp
+Can-Am	1974	1974-07-07	Road Atlanta	WQXI Can-Am	44	4.056	178.444			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1974.html	wsrp; winner laps 44
+Can-Am	1974	1974-07-14	Watkins Glen International	Watkins Glen Can-Am	33	5.435	179.355		laps×lap	wsrp header states 323.000km which conflicts with winner 33 laps at 57 min; distance = 33 x 5.435		https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1974.html
+Can-Am	1974	1974-08-11	Mid-Ohio Sports Car Course	Buckeye Cup	47	3.862	181.534			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1974.html	wsrp; winner laps 47
+Can-Am	1974	1974-08-25	Road America	Road America Can-Am	28	6.437	180.247			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1974.html	wsrp; winner laps 28
+Can-Am	1977	1977-06-12	Mont-Tremblant			4.265	221.768			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1977.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1977	1977-06-26	Laguna Seca			3.058	152.890			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1977.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1977	1977-07-10	Watkins Glen		49	5.435	266.346			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1977.html	wsrp; winner laps 49; date from wsrp (usroad date blank)
+Can-Am	1977	1977-07-24	Road America		38	6.437	244.620			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1977.html	wsrp; winner laps 38; date from wsrp (usroad date blank)
+Can-Am	1977	1977-08-07	Mid-Ohio		58	3.862	224.021			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1977.html	wsrp; winner laps 58; date from wsrp (usroad date blank)
+Can-Am	1977	1977-08-21	Mosport		58	3.957	229.528			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1977.html	wsrp; winner laps 58; date from wsrp (usroad date blank)
+Can-Am	1977	1977-09-04	Trois-Rivieres			2.414	144.841			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1977.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1977	1977-09-25	Sears Point			4.060	154.288			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1977.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1977	1977-10-16	Riverside			4.099	245.940			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1977.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1978	1978-05-14	Road Atlanta				194.666			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1978	1978-05-27	Charlotte			3.621	195.374			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1978	1978-06-11	Mid-Ohio				193.121			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1978	1978-06-25	St. Jovite			4.265	255.886			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1978	1978-07-09	Watkins Glen			5.435	298.855			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1978	1978-07-23	Road America		30	6.437	193.121			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; winner laps 30; date from wsrp (usroad date blank)
+Can-Am	1978	1978-08-20	Mosport				237.443			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; two heats of 118.721km; date from wsrp (usroad date blank)
+Can-Am	1978	1978-09-04	Trois-Rivières				141.944			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1978	1978-10-08	Laguna Seca				146.772			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1978	1978-10-15	Riverside				204.950			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1978.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1979	1979-05-06	Road Atlanta		48	4.056	194.666			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp; winner laps 48
+Can-Am	1979	1979-05-20	Charlotte				249.851			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp
+Can-Am	1979	1979-06-03	Mosport			3.957	241.400			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp
+Can-Am	1979	1979-06-10	Mid-Ohio			3.862	193.121			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp
+Can-Am	1979	1979-07-08	Watkins Glen			5.435	298.855			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp
+Can-Am	1979	1979-07-22	Road America			6.437	257.495			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp
+Can-Am	1979	1979-08-19	Brainerd			4.828	193.121			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp
+Can-Am	1979	1979-09-02	Trois-Rivières		42	3.376	141.944			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp; winner laps 42
+Can-Am	1979	1979-10-14	Laguna Seca		48	3.058	146.772			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp; winner laps 48
+Can-Am	1979	1979-10-28	Riverside			4.099	204.387			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1979.html	wsrp
+Can-Am	1980	1980-05-24	Sears Point			4.060	203.019			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1980	1980-06-08	Mid-Ohio			3.862	243.333			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1980	1980-06-22	Mosport				237.443			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1980	1980-07-06	Watkins Glen		55	5.435	298.895			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; winner laps 55; date from wsrp (usroad date blank)
+Can-Am	1980	1980-07-20	Road America			6.437	257.495			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1980	1980-08-10	Brainerd		40	4.828	193.121			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; winner laps 40; date from wsrp (usroad date blank)
+Can-Am	1980	1980-08-24	Trois-Rivières			3.376	141.775			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1980	1980-09-07	Road Atlanta			4.056	202.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1980	1980-10-19	Laguna Seca		50	3.058	152.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; winner laps 50; date from wsrp (usroad date blank)
+Can-Am	1980	1980-10-26	Riverside			4.099	204.387			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1980.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1981	1981-06-14	Mosport			3.957					https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	date from wsrp (usroad date blank)
+Can-Am	1981	1981-06-28	Mid-Ohio			3.862	243.333			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1981	1981-07-11	Watkins Glen		55	5.435	298.895			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	wsrp; winner laps 55; date from wsrp (usroad date blank)
+Can-Am	1981	1981-07-26	Road America			6.437	257.495			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1981	1981-08-16	Edmonton			4.067	244.009			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1981	1981-09-06	Trois-Rivières			3.380	141.944			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1981	1981-09-13	Mosport			3.957	237.443			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1981	1981-10-04	Riverside			3.975	243.011			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1981	1981-10-11	Laguna Seca			3.058	152.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1981	1981-10-16	Caesars Palace			3.650	138.700			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1981.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1982	1982-05-23	Road Atlanta				239.277			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1982.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1982	1982-06-07	Mosport			3.957	201.826			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1982.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1982	1982-06-27	Mid-Ohio			3.862	243.333			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1982.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1982	1982-07-25	Road America			6.437	257.495			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1982.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1982	1982-09-05	Trois-Rivières			3.380	202.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1982.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1982	1982-09-12	Mosport			3.957	237.300			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1982.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1982	1982-09-26	Caesars Palace				240.903			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1982.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1982	1982-10-03	Riverside				245.264			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1982.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1982	1982-10-10	Laguna Seca			3.058	151.278			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1982.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1983	1983-06-05	Mosport			3.957	237.443			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1983.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1983	1983-07-03	Lime Rock			2.462	196.984			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1983.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1983	1983-07-18	Road America		40	6.437	257.495			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1983.html	wsrp; winner laps 40; date from wsrp (usroad date blank)
+Can-Am	1983	1983-09-04	Trois-Rivières		60	3.380	202.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1983.html	wsrp; winner laps 60; date from wsrp (usroad date blank)
+Can-Am	1983	1983-09-11	Mosport		60	3.957	201.168			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1983.html	wsrp; winner laps 60; date from wsrp (usroad date blank)
+Can-Am	1983	1983-10-09	Sears Point		50	4.072	203.019			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1983.html	wsrp; winner laps 50; date from wsrp (usroad date blank)
+Can-Am	1984	1984-06-10	Mosport			3.957	237.443			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1984	1984-07-07	Dallas			3.895	195.053			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1984	1984-07-22	Brainerd			4.828	193.121			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1984	1984-08-04	Lime Rock			2.462	180.890			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1984	1984-08-19	Road Atlanta			4.056	202.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1984	1984-09-02	Trois-Rivières			3.380	202.777			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1984	1984-09-09	Mosport			3.957	237.523			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1984	1984-09-30	Sears Point			4.075	203.019			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1984	1984-10-07	Riverside			4.099	204.950			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1984	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1984.html	Green Valley			2.575					wsrp; race distance not stated	date from wsrp (usroad date blank)
+Can-Am	1985	1985-06-02	Mosport			3.959	253.633			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1985.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1985	1985-07-06	Lime Rock			2.462	41.859			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1985.html	wsrp; shortened due to torrential rain; date from wsrp (usroad date blank)
+Can-Am	1985	1985-09-02	Lime Rock		66	2.462	162.512			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1985.html	wsrp; winner laps 66; date from wsrp (usroad date blank)
+Can-Am	1985	1985-09-15	Mosport		60	3.911	234.642			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1985.html	wsrp; winner laps 60; date from wsrp (usroad date blank)
+Can-Am	1985	1985-10-13	St. Louis		40	3.541	141.622			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1985.html	wsrp; shortened due to darkness; winner laps 40; date from wsrp (usroad date blank)
+Can-Am	1985	1985-11-03	St. Petersburg		50	3.219	168.981			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1985.html	wsrp; winner laps 50; date from wsrp (usroad date blank)
+Can-Am	1986	1986-06-01	Mosport			3.957	178.082			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1986.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1986		Summit Point			3.219	225.308		sum of heats	wsrp; two heats of 112.654km	1986-07-05	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1986.html
+Can-Am	1986	1986-08-03	St. Louis			3.541	212.433			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1986.html	wsrp; date from wsrp (usroad date blank)
+Can-Am	1986	1986-09-14	Mosport		30	3.957	118.721			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/canam1986.html	wsrp; winner laps 30; date from wsrp (usroad date blank)
+Trans-Am	1972	1972-05-06	Lime Rock Park		131	2.462	322.561			stated	https://autocourse.ca/archives/usa/transam/1972.pdf	SCCA official results; 131 laps; stated in miles: 200.43 mi
+Trans-Am	1972	1972-05-29	Bryar Motorsports Park		95	2.575	244.620			stated	https://autocourse.ca/archives/usa/transam/1972.pdf	SCCA official results; track assigned from New England Region/1.6 mi course (header partly illegible); 95 laps; stated in miles: 152 mi
+Trans-Am	1972	1972-06-17	Watkins Glen International		57	5.435	309.781			stated	https://autocourse.ca/archives/usa/transam/1972.pdf	SCCA official results; 57 laps; stated in miles: 192.489 mi
+Trans-Am	1972	1972-07-02	Donnybrooke International Speedway		70	4.828	337.962			stated	https://autocourse.ca/archives/usa/transam/1972.pdf	SCCA official results; 70 laps; stated in miles: 210 mi
+Trans-Am	1972	1972-07-30	Sanair Super Speedway		130	2.092	271.979			stated	https://autocourse.ca/archives/usa/transam/1972.pdf	SCCA official results; 130 laps; stated in miles: 169 mi
+Trans-Am	1972	1972-10-28	Riverside International Raceway		50		205.191			stated	https://autocourse.ca/archives/usa/transam/1972.pdf	SCCA official results; event header not fully legible, assigned by track Riverside; 50 laps; stated in miles: 127.5 mi
+Trans-Am	1973	1973-04-15	Road Atlanta		125	4.056	507.104			stated	https://autocourse.ca/archives/usa/transam/1973.pdf	SCCA official results (Trans-Am 500); 125 laps; stated in miles: 315.1 mi
+Trans-Am	1973	1973-05-05	Lime Rock		203	2.462	499.846			stated	https://autocourse.ca/archives/usa/transam/1973.pdf	SCCA official results (Schaefer Trans-Am 500); 203 laps; stated in miles: 310.59 mi
+Trans-Am	1973	1973-06-16	Watkins Glen		92	5.435	499.836			stated	https://autocourse.ca/archives/usa/transam/1973.pdf	SCCA official results (Trans-Am 500); scheduled 92 laps; red-flagged after 72 laps / 243.144 mi (391.3 km) due to fog; stated in miles: 310.584 mi
+Trans-Am	1973	1973-07-15	Sanair		140	2.092	292.901			stated	https://autocourse.ca/archives/usa/transam/1973.pdf	SCCA official results; two 70-lap segments; stated in miles: 182 mi
+Trans-Am	1973	1973-07-28	Road America		76	6.437	502.115			stated	https://autocourse.ca/archives/usa/transam/1973.pdf	SCCA official results; 76 laps; stated in miles: 312 mi
+Trans-Am	1973	1973-08-19	Edmonton		125	4.067	508.392			stated	https://autocourse.ca/archives/usa/transam/1973.pdf	SCCA official results; 125 laps; stated in miles: 315.9 mi
+Trans-Am	1980	1980-06-01	Hallett		55		160.934			stated	https://en.wikipedia.org/wiki/1980_Trans-Am_Series	Wikipedia schedule: approx 100 miles (55 laps); date from source (usroad date blank); stated in miles: 100 mi
+Trans-Am	1980	1980-06-15	Portland		50		160.934			stated	https://en.wikipedia.org/wiki/1980_Trans-Am_Series	Wikipedia schedule: approx 100 miles (50 laps); date from source (usroad date blank); stated in miles: 100 mi
+Trans-Am	1980	1980-07-05	Watkins Glen		139			6			https://en.wikipedia.org/wiki/1980_Trans-Am_Series	Wikipedia schedule: 6 hours (139 laps); also World Championship for Makes round; date from source (usroad date blank)
+Trans-Am	1980	1980-07-19	Road America		25		160.934			stated	https://en.wikipedia.org/wiki/1980_Trans-Am_Series	Wikipedia schedule: approx 100 miles (25 laps); date from source (usroad date blank); stated in miles: 100 mi
+Trans-Am	1980	1980-08-10	Brainerd		33		160.934			stated	https://en.wikipedia.org/wiki/1980_Trans-Am_Series	Wikipedia schedule: approx 100 miles (33 laps); date from source (usroad date blank); stated in miles: 100 mi
+Trans-Am	1980	1980-08-23	Trois-Rivières		35		120.701			stated	https://en.wikipedia.org/wiki/1980_Trans-Am_Series	Wikipedia schedule: approx 75 miles (35 laps); date from source (usroad date blank); stated in miles: 75 mi
+Trans-Am	1980	1980-09-07	Westwood		56		160.934			stated	https://en.wikipedia.org/wiki/1980_Trans-Am_Series	Wikipedia schedule: approx 100 miles (56 laps); date from source (usroad date blank); stated in miles: 100 mi
+Trans-Am	1980	1980-10-19	Laguna Seca		52		160.934			stated	https://en.wikipedia.org/wiki/1980_Trans-Am_Series	Wikipedia schedule: approx 100 miles (52 laps); date from source (usroad date blank); stated in miles: 100 mi
+Trans-Am	1980	1980-10-25	Riverside		40		160.934			stated	https://en.wikipedia.org/wiki/1980_Trans-Am_Series	Wikipedia schedule: approx 100 miles (40 laps); date from source (usroad date blank); stated in miles: 100 mi
+Trans-Am	1979	1979-05-06	Mexico City		32	5.000	160.000			laps×lap	https://www.racingyears.com/results/1979/Trans-Am	racingyears laps and circuit length; Wikipedia: approx 100 miles
+Trans-Am	1979	1979-06-03	Westwood		55	2.897	159.335			laps×lap	https://www.racingyears.com/results/1979/Trans-Am	racingyears laps and circuit length; Wikipedia: approx 100 miles
+Trans-Am	1979	1979-07-07	Watkins Glen		175	5.436	951.300	6		laps×lap	https://www.racingyears.com/results/1979/Trans-Am	racingyears laps/circuit; 6-hour race
+Trans-Am	1979	1979-07-21	Road America		25						racingyears laps; Wikipedia: approx 100 miles; racingyears lists 6.517km lap (suspect), so distance not computed	
+Trans-Am	1979	1979-08-19	Mosport		40	3.957	158.280			laps×lap	https://www.racingyears.com/results/1979/Trans-Am	racingyears laps and circuit length; Wikipedia: approx 100 miles
+Trans-Am	1979	1979-09-01	Trois-Rivières		35	3.379	118.265			laps×lap	https://www.racingyears.com/results/1979/Trans-Am	racingyears laps and circuit length
+Trans-Am	1990	1990-03-10	Phoenix Street Circuit		42		159.518			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA season-at-a-glance; 42 laps; stated in miles: 99.12 mi
+Trans-Am	1990	1990-05-06	Sears Point International Raceway		40		162.415			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA season-at-a-glance; 40 laps; stated in miles: 100.92 mi
+Trans-Am	1990	1990-06-03	Addison Airport Circuit		80		202.134			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA season-at-a-glance (Dallas/Addison); 80 laps; stated in miles: 125.6 mi
+Trans-Am	1990	1990-06-16	Detroit Street Circuit		40		160.934			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA boxscore; 40 laps; stated in miles: 100.0 mi
+Trans-Am	1990	1990-06-23	Portland International Raceway		53		163.937			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA boxscore; 53 laps; stated in miles: 101.866 mi
+Trans-Am	1990	1990-07-07	Burke Lakefront Airport		42		160.127			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA season-at-a-glance (Cleveland); 42 laps; stated in miles: 99.498 mi
+Trans-Am	1990	1990-07-15	Des Moines Grand Prix		69		199.881			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA season-at-a-glance; 69 laps; stated in miles: 124.2 mi
+Trans-Am	1990	1990-07-29	Road Atlanta		40		162.222			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA season-at-a-glance; 40 laps; stated in miles: 100.8 mi
+Trans-Am	1991	1991-05-05	Sears Point		40	4.060	162.415			stated	https://autocourse.ca/archives/usa/transam/1991.pdf	SCCA boxscore; 40 laps; stated in miles: 100.920 mi
+Trans-Am	1992	1992-04-11	Long Beach		45	2.559	115.149			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA boxscore; 45 laps (OCR); stated in miles: 71.55 mi
+Trans-Am	1993	1993-04-17	Long Beach		54	2.559	138.178			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; stated in miles: 85.86 mi
+Trans-Am	1993	1993-05-09	Road Atlanta		40	4.056	162.222			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; stated in miles: 100.8 mi
+Trans-Am	1993	1993-06-12	Detroit		48	3.380	162.222			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; stated in miles: 100.8 mi
+Trans-Am	1993	1993-06-20	Mosport Park		40	3.957	158.295			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; stated in miles: 98.36 mi
+Trans-Am	1993	1993-06-26	Portland		52	3.138	163.187			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; stated in miles: 101.4 mi
+Trans-Am	1993	1993-07-04	Sears Point		40		161.578			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore (lap length OCR illegible); stated in miles: 100.4 mi
+Trans-Am	1993	1993-07-17	Toronto		56	2.865	160.419			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; stated in miles: 99.68 mi
+Trans-Am	1993	1993-07-24	Lime Rock Park		66	2.462	162.512			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; stated in miles: 100.98 mi
+Trans-Am	1993	1993-08-07	Watkins Glen		42	3.943	165.601			laps×lap	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; distance illegible so computed laps x lap
+Trans-Am	1993	1993-08-15	Trois-Rivières		50	2.424	121.184			laps×lap	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; distance illegible so computed laps x lap
+Trans-Am	1993	1993-08-21	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; stated in miles: 100 mi
+Trans-Am	1993	1993-09-11	Mid-Ohio		45	3.621	162.946			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore; stated in miles: 101.25 mi
+Trans-Am	1993	1993-09-19	Dallas			2.092	161.095			stated	https://autocourse.ca/archives/usa/transam/1993.pdf	SCCA boxscore (lap count OCR illegible); stated in miles: 100.1 mi
+IMSA GT	1988	1988-01-30	Daytona International Speedway	SunBank 24 at Daytona	728	5.729	4170.905	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; winner laps 728
+IMSA GT	1988	1988-02-28	Streets of Miami	Grand Prix of Miami		3.014	373.740	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; GTU 40 min race 78.372km separate
+IMSA GT	1988	1988-03-19	Sebring International Raceway	Coca-Cola 12 Hours of Sebring		6.614	2103.380	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp
+IMSA GT	1988	1988-04-10	Road Atlanta	Atlanta Journal-Constitution Grand Prix		4.055	502.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; 500 km
+IMSA GT	1988	1988-04-24	West Palm Beach Street Circuit	Grand Prix of Palm Beach		2.607	388.431	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; GTO 1 h 138.178km separate
+IMSA GT	1988	1988-05-22	Summit Point Raceway	Mid-Atlantic Toyota Grand Prix		3.219	405.555	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; GTO/GTU 3 h race only (no GTP race listed)
+IMSA GT	1988	1988-05-30	Lime Rock Park	Lime Rock Grand Prix	150	2.462	369.345			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; 150 laps
+IMSA GT	1988	1988-06-05	Mid-Ohio Sports Car Course	Nissan Grand Prix of Ohio		3.862	498.253			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; 500 km; GT 200 km 200.846km separate
+IMSA GT	1988	1988-07-03	Watkins Glen International	Camel Continental		5.435	499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; 500 km
+IMSA GT	1988	1988-07-17	Road America	Miller High Life 500		6.437	502.115			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; 500 km
+IMSA GT	1988	1988-07-31	Portland International Raceway	G.I. Joe's Grand Prix		3.082	298.944			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; 300 km; GT 1.5 h 246.552km separate
+IMSA GT	1988	1988-08-14	Sears Point Raceway	Lincoln - Mercury California Grand Prix		4.060	304.528			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; 300 km; GT 203.019km separate
+IMSA GT	1988	1988-09-04	San Antonio Street Circuit	Nissan Camel Grand Prix of San Antonio		2.688	381.640	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp
+IMSA GT	1988	1988-09-05	Lime Rock Park	Lime Rock 2 Hours	90	2.462	221.607			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; GTO 90 laps race (GTU 50 laps 123.115km); usroad name says 2 hours
+IMSA GT	1988	1988-09-25	Watkins Glen International	Kodak Copier 500		5.435	499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; GTO/GTU 500 km race
+IMSA GT	1988	1988-10-02	Columbus Street Circuit	Columbus Ford Dealers 500		3.700	299.821			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; main race 300 km (event billed 500)
+IMSA GT	1988	1988-10-22	Del Mar Fairgrounds	Camel Grand Prix of Southern California		2.570	226.596	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1988.html	wsrp; GTO 1 h 113.298km, GTU 45 min 77.249km separate
+IMSA GT	1989	1989-02-04	Daytona International Speedway	SunBank 24 at Daytona		5.729	3557.873	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp
+IMSA GT	1989	1989-03-05	Streets of Miami	Nissan Grand Prix of Miami		3.014	394.874	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; GT 45 min race 87.415km separate
+IMSA GT	1989	1989-03-18	Sebring International Raceway	12 Hours of Sebring		6.614	2182.753	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp
+IMSA GT	1989	1989-04-02	Road Atlanta	Nissan Grand Prix of Atlanta		4.056	502.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; 500 km
+IMSA GT	1989	1989-04-23	West Palm Beach Street Circuit	Pontiac Grand Prix of Palm Beach		2.607	422.356			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp
+IMSA GT	1989	1989-05-21	Summit Point Raceway	Summit Point Grand Prix			302.557	2.5		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; GT 2 h 30 min race
+IMSA GT	1989	1989-05-29	Lime Rock Park	Toyota Trucks Lime Rock Grand Prix	150	2.478	371.759			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; 150 laps
+IMSA GT	1989	1989-06-04	Mid-Ohio Sports Car Course	Nissan Grand Prix of Ohio		3.862	498.253			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; 500 km; GT 200 km 200.846km separate
+IMSA GT	1989	1989-06-25	Mosport Park	Audi quattro IMSA Weekend			498.630			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; GT 500 km race
+IMSA GT	1989	1989-07-02	Watkins Glen International	Camel Continental		5.435	499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; 500 km
+IMSA GT	1989	1989-07-16	Road America	Miller High Life 500		6.437	502.115			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; 500 km
+IMSA GT	1989	1989-07-30	Portland International Raceway	G.I. Joe's Camel Grand Prix		3.082	289.698			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; billed 300 km; GT 1.5 h 252.715km separate
+IMSA GT	1989	1989-08-12	Heartland Park	Camel Grand Prix of the Heartland		4.023	301.752			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; 300 km; GT 2 h 257.495km separate
+IMSA GT	1989	1989-09-03	San Antonio Street Circuit	Nissan Camel Grand Prix of San Antonio		2.688	252.635	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; GT 1 h 102.129km separate
+IMSA GT	1989	1989-09-10	Sears Point Raceway	Lincoln - Mercury California Grand Prix		4.060	304.528			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; 300 km; GT 200 km 203.019km separate
+IMSA GT	1989	1989-09-24	Watkins Glen International	Kodak Copier 500			499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; GT 500 km race
+IMSA GT	1989	1989-10-01	Tampa Street Circuit	GTE World Challenge of Tampa		3.058	357.757			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; billed 360 km
+IMSA GT	1989	1989-10-01	Lime Rock Park	Lime Rock 2 Hours		2.478	322.561	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; GT 2 h race
+IMSA GT	1989	1989-10-15	Laguna Seca Raceway	Toyota Monterey Grand Prix			146.087	1		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; GTO/GTU 1 h race
+IMSA GT	1989	1989-10-22	Del Mar Fairgrounds	Camel Grand Prix of Southern California		2.575	218.871	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1989.html	wsrp; GT 1 h 128.748km separate
+IMSA GT	1990	1990-02-03	Daytona International Speedway	SunBank 24 at Daytona		5.729	4359.970	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp
+IMSA GT	1990	1990-02-25	Streets of Miami	Nissan Grand Prix of Miami		3.014	361.716			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; GT race 72.343km separate
+IMSA GT	1990	1990-03-17	Sebring International Raceway	12 Hours of Sebring		6.614	1990.936	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp
+IMSA GT	1990	1990-04-01	Road Atlanta	Nissan Grand Prix of Atlanta		4.056	502.888			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; 500 km
+IMSA GT	1990	1990-04-21	Long Beach Street Circuit	Toyota Grand Prix of Long Beach			120.942	1		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; GT 1 h race
+IMSA GT	1990	1990-04-22	West Palm Beach Street Circuit	Toyota Grand Prix of Palm Beach		2.607	448.428	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp
+IMSA GT	1990	1990-05-05	Heartland Park	Camel Grand Prix of the Heartland		4.023	301.752			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; 300 km on 6 May; GT 2 h 269.565km on 5 May
+IMSA GT	1990	1990-05-28	Lime Rock Park	Toyota Trucks Lime Rock Grand Prix		2.478	371.759			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; 150 laps
+IMSA GT	1990	1990-06-03	Mid-Ohio Sports Car Course	Nissan Grand Prix of Ohio		3.621	467.112			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; billed 500 km; GT 250 km 235.367km separate
+IMSA GT	1990	1990-06-24	Mosport Park	Nissan Grand Prix of Mosport		3.957	300.761			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; GT race
+IMSA GT	1990	1990-07-01	Watkins Glen International	Camel Continental		5.435	499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; 500 km
+IMSA GT	1990	1990-07-14	Meadowlands Sports Complex	Grand Prix of the Meadowlands			113.597			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; GT race
+IMSA GT	1990	1990-07-15	Sears Point Raceway	California Camel Grand Prix		4.060	304.528			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; 300 km
+IMSA GT	1990	1990-07-29	Portland International Raceway	G.I. Joe's Camel Grand Prix		3.082	298.944			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; 300 km; GT 90 min 212.651km separate
+IMSA GT	1990	1990-08-19	Road America	Nissan Grand Prix of Road America		6.437	251.058			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp: 500 km-class race listed with stated distance 251.058km; GT 300 km race 154.497km
+IMSA GT	1990	1990-09-02	San Antonio Street Circuit	Nissan Camel Grand Prix of San Antonio		2.688	263.385	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; GT 45 min 102.129km separate
+IMSA GT	1990	1990-09-23	Watkins Glen International	The New York 500			499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; GT 500 km race
+IMSA GT	1990	1990-09-29	Lime Rock Park	The Jamesway 300		2.478	241.305			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; GT race
+IMSA GT	1990	1990-09-30	Tampa Street Circuit	Nissan World Challenge of Tampa		3.058	336.353			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp
+IMSA GT	1990	1990-11-10	Del Mar Fairgrounds	Camel Grand Prix of Greater San Diego			224.021			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1990.html	wsrp; GT 1 h 118.448km separate
+IMSA GT	1991	1991-02-02	Daytona International Speedway	SunBank 24 at Daytona				24			https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp page extract lacked this race; distance not found
+IMSA GT	1991	1991-03-02	West Palm Beach Street Circuit	Toyota Camel Grand Prix of Palm Beach		2.607	299.821	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; AAC dash 39.107km separate
+IMSA GT	1991	1991-03-16	Sebring International Raceway	12 Hours of Sebring				12			https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp page extract lacked this race; distance not found
+IMSA GT	1991	1991-04-06	Streets of Miami	Nissan Camel Grand Prix of Miami		3.014	274.301	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT race 120.572km separate
+IMSA GT	1991	1991-04-13	Long Beach Street Circuit	Toyota Grand Prix of Long Beach			126.317			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT race only
+IMSA GT	1991	1991-04-28	Road Atlanta	Nissan Grand Prix of Atlanta		4.056	300.111			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; 300 km
+IMSA GT	1991	1991-05-05	Heartland Park	Camel Grand Prix of the Heartland		4.023	301.752			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; 300 km
+IMSA GT	1991	1991-05-20	Mosport Park	Nissan Grand Prix of Mosport			300.761			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT race only
+IMSA GT	1991	1991-05-26	Lime Rock Park	Toyota Trucks Lime Rock Grand Prix		2.478	329.626	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT 320.453km on 28 Sep is other event
+IMSA GT	1991	1991-06-01	Mid-Ohio Sports Car Course	Nissan Grand Prix of Ohio		3.621	300.545			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; 300 km
+IMSA GT	1991	1991-06-15	New Orleans Street Circuit	Nissan Grand Prix du Mardi Gras		2.092	169.464	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT race 77.409km separate
+IMSA GT	1991	1991-06-30	Watkins Glen International	Camel Continental		3.907	476.713			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; billed 500 km
+IMSA GT	1991	1991-07-20	Laguna Seca Raceway	Grand Auto Supply Camel GT		3.563	128.271			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT race only (Exxon Supreme Series)
+IMSA GT	1991	1991-07-28	Portland International Raceway	G.I. Joe's / Camel Grand Prix		3.082	298.944			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; 300 km; GT 243.470km separate
+IMSA GT	1991	1991-08-25	Road America	Nissan Grand Prix of Road America		6.437	302.557			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; 300 km; GT 200 km 199.559km separate
+IMSA GT	1991	1991-09-01	Road Atlanta	Road Atlanta 300			304.166			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT race only
+IMSA GT	1991	1991-09-22	Watkins Glen International	The New York 500			499.997			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT 500 km race
+IMSA GT	1991	1991-09-28	Lime Rock Park	The Jamesway 300		2.478	320.453			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT race
+IMSA GT	1991	1991-10-12	Del Mar Fairgrounds	Camel Grand Prix of Greater San Diego		3.058	236.895	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1991.html	wsrp; GT race 108.148km separate
+IMSA GT	1992	1992-02-01	Daytona International Speedway	Rolex 24 at Daytona		5.729	4365.700	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp
+IMSA GT	1992	1992-02-22	Streets of Miami	Toyota Grand Prix of Miami		3.014	298.416	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp; GT 1 h 126.601km separate
+IMSA GT	1992	1992-03-21	Sebring International Raceway	Contac 12 Hours of Sebring		5.955	2143.646	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp
+IMSA GT	1992	1992-04-26	Road Atlanta	Nissan Grand Prix of Atlanta		4.056	255.500			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp
+IMSA GT	1992	1992-05-18	Mosport Park	The Nissan Grand Prix		3.957	312.633	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp; GT/GTS 2 h race
+IMSA GT	1992	1992-05-25	Lime Rock Park	Toyota Trucks Lime Rock Grand Prix		2.478	346.975	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp
+IMSA GT	1992	1992-05-30	Mid-Ohio Sports Car Course	Nissan Grand Prix of Ohio		3.621	296.924	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp; GT 1 h 123.115km separate
+IMSA GT	1992	1992-06-14	New Orleans street course	Grand Prix du Mardi Gras		2.301	204.821	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp; GT race 71.342km separate
+IMSA GT	1992	1992-06-28	Watkins Glen International	Camel Continental		3.943	579.605	2.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp
+IMSA GT	1992	1992-07-18	Laguna Seca Raceway	Grand Auto Supply Camel GT		3.563	334.930	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp; GT 1 h 146.087km separate
+IMSA GT	1992	1992-07-26	Portland International Raceway	G.I. Joe's / Camel Grand Prix		3.138	342.066	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp; GT 1 h 144.358km separate
+IMSA GT	1992	1992-08-09	Road America	Nissan Grand Prix of Road America		6.437	405.555	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp; GT race 167.372km separate
+IMSA GT	1992	1992-08-26	Lime Rock Park	The Jamesway 300		2.478	272.623	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp
+IMSA GT	1992	1992-10-04	Phoenix International Raceway	Checker Grand Prix		2.414	306.580	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp
+IMSA GT	1992	1992-10-10	Del Mar Fairgrounds	Vons Grand Prix of San Diego		2.575	293.544	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1992.html	wsrp; GT 1 h 123.598km separate
+IMSA GT	1993	1993-01-30	Daytona International Speedway Road Course	Rolex 24 at Daytona		5.729	3999.027	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp
+IMSA GT	1993	1993-02-21	Streets of Miami	Toyota Grand Prix of Miami		3.014	250.187	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp; GT race 84.400km separate
+IMSA GT	1993	1993-03-20	Sebring International Raceway	Camel 12 Hours of Sebring		5.955	1369.552	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp
+IMSA GT	1993	1993-04-18	Atlanta Motor Speedway Roval	Toyota Grand Prix of Atlanta	83		333.939	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp; Atlanta Motor Speedway; winner laps 83
+IMSA GT	1993	1993-05-31	Lime Rock Park	Toyota Trucks Lime Rock Grand Prix		2.478	285.015	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp
+IMSA GT	1993	1993-06-12	Mid-Ohio Sports Car Course	Nissan Grand Prix of Ohio			351.239	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp; GT 1 h 130.357km separate
+IMSA GT	1993	1993-06-27	Watkins Glen International Short Course	Camel Continental Grand Prix			344.722			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp; billed 500 km; wsrp stated distance 344.722km
+IMSA GT	1993	1993-07-11	Road America	Piggly Wiggly Grand Prix		6.437	469.928			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp; billed 500 km
+IMSA GT	1993	1993-07-24	Laguna Seca Raceway	Monterey Camel GT			270.795			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp; GT 121.145km separate
+IMSA GT	1993	1993-08-01	Portland International Raceway	G.I. Joe's / Camel Grand Prix			301.269	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp; GT 156.911km separate
+IMSA GT	1993	1993-10-02	Phoenix International Raceway	The Checker Camel Grand Prix			306.580	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1993.html	wsrp; GT 142.427km separate
+IMSA GT	1994	1994-02-05	Daytona International Speedway	Rolex 24 at Daytona		5.729	4050.590	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1994.html	wsrp
+IMSA GT	1994	1994-03-19	Sebring International Raceway	Contac 12 Hours of Sebring		5.955	1947.145	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1994.html	wsrp
+IMSA GT	1994	1994-04-17	Road Atlanta	Grand Prix of Atlanta		4.056	377.166	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1994.html	wsrp; GT race 170.333km separate
+IMSA GT	1994	1994-05-30	Lime Rock Park	The New England Dodge Dealers Grand Prix		2.478	327.148	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1994.html	wsrp; GT 1 h 148.703km separate
+IMSA GT	1994	1994-06-26	Watkins Glen International	The Glen Continental	80	5.472	437.742	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1994.html	wsrp; winner laps 80
+IMSA GT	1994	1994-07-10	Indianapolis Raceway Park	Indy Grand Prix		4.023	329.916	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1994.html	wsrp; GT race 140.818km separate
+IMSA GT	1994	1994-07-24	Laguna Seca Raceway	Monterey Sports Car Grand Prix	82	3.563	292.173	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1994.html	wsrp; winner laps 82; GT 135.397km separate
+IMSA GT	1994	1994-08-07	Portland International Raceway	Grand Prix of Portland		3.138	235.367	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1994.html	wsrp; GT 128.667km separate
+IMSA GT	1994	1994-10-01	Phoenix International Raceway	Exxon World Sports Car Championships		2.414	282.440	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1994.html	wsrp; GT 125.529km separate
+IMSA GT	1995	1995-02-04	Daytona International Speedway	Rolex 24 at Daytona		5.729	3953.192	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp
+IMSA GT	1995	1995-03-18	Sebring International Raceway	Exxon MasterCard 12 Hours of Sebring		5.955	1548.189	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp; race stopped 75 min for rain
+IMSA GT	1995	1995-04-30	Road Atlanta	Rain-X/ Motorola Grand Prix of Atlanta		4.056	210.888	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp; billed 3 h, short distance as stated by wsrp (avg 75.752 km/h)
+IMSA GT	1995	1995-05-21	CFB Shearwater	Moosehead Grand Prix	158	2.334	368.701	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp; Halifax; winner laps 158
+IMSA GT	1995	1995-05-29	Lime Rock Park	The Dodge Dealers Grand Prix of Lime Rock		2.478	285.015	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp; GT 1 h race 149.927km separate
+IMSA GT	1995	1995-06-24	Watkins Glen International	The Glen Continental	89	5.472	486.988	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp; winner laps 89
+IMSA GT	1995	1995-07-16	Sears Point Raceway	Apple Computer Inc. California Grand Prix		4.056	255.500	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp; GT 1 h race 105.444km separate
+IMSA GT	1995	1995-08-13	Mosport International Raceway	Chrysler Mosport 500	100	3.957	395.738	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp; winner laps 100
+IMSA GT	1995	1995-09-10	Texas World Speedway	Seitel Texas World Grand Prix		3.090	472.761	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp
+IMSA GT	1995	1995-09-30	Phoenix International Raceway	Exxon World Sports Car Championships	121	2.414	292.096	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp; winner laps 121; GT 1 h race 101.389km separate
+IMSA GT	1995	1995-10-08	New Orleans street course	Acxiom Grand Prix du Mardi Gras		2.301	161.095	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1995.html	wsrp; GT 1 h race 66.739km separate
+IMSA GT	1996	1996-02-03	Daytona International Speedway	Rolex 24 at Daytona		5.729	3993.298	24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp
+IMSA GT	1996	1996-03-17	Sebring International Raceway	Exxon Superflo 12 Hours of Sebring		5.794	1935.075	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp; lap length 5.794 km as stated by wsrp
+IMSA GT	1996	1996-04-21	Road Atlanta	Advance Auto Parts Grand Prix of Atlanta		4.056	531.277	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp; GT 40 min race 97.333km separate
+IMSA GT	1996	1996-05-05	Texas World Speedway	Exxon Superflo 500 at Texas	261	3.090	806.475			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp; 500 miles; winner laps 261
+IMSA GT	1996	1996-05-27	Lime Rock Park	The Dodge Dealers Grand Prix		2.478	242.882	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp; GT 1 h race distance not stated
+IMSA GT	1996	1996-06-09	Watkins Glen International	First Union Six Hours at the Glen	178	5.472	973.975	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp; winner laps 178
+IMSA GT	1996	1996-07-14	Sears Point Raceway	Toshiba California Grand Prix		4.056	454.221	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp; GT 45 min race 68.040km separate
+IMSA GT	1996	1996-08-25	Mosport International Raceway	Chrysler Mosport 500		3.957	439.269	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp
+IMSA GT	1996	1996-09-01	Dallas Street Circuit	Sprint Grand Prix of Dallas		2.076	255.355	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp; GT 45 min race 56.760km separate
+IMSA GT	1996	1996-10-06	Daytona International Speedway	Daytona IMSA Finale	85	5.729	486.988	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1996.html	wsrp; winner laps 85
+IMSA GT	1997	1997-02-01	Daytona International Speedway	Rolex 24 at Daytona				24		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; header gives lap 3.560 km (wrong for Daytona) and distance 3953.192 km identical to 1995, likely copied; lap length left empty
+IMSA GT	1997	1997-03-15	Sebring International Raceway	Superflo 12 Hours of Sebring	281	5.794	1628.012	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; winner laps 281
+IMSA GT	1997	1997-04-19	Road Atlanta	NAPA Grand Prix of Atlanta		4.056	352.833	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; WSC race 20 Apr; GT 2 h race 19 Apr 168.840km separate
+IMSA GT	1997	1997-05-26	Lime Rock Park	Dodge Dealers Grand Prix	114	2.478	282.536	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; winner laps 114; GT race 220.577km separate
+IMSA GT	1997	1997-06-01	Watkins Glen International	First Union Six Hours at the Glen	140	5.472	766.048	6		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; winner laps 140
+IMSA GT	1997	1997-07-13	Sears Point Raceway	California Grand Prix		4.056	279.833	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; GT 1h45 race 239.277km separate
+IMSA GT	1997	1997-08-31	Mosport International Raceway	Mosport Festival	86	3.957	340.334	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; WSC race 31 Aug; winner laps 86; GT race distance not stated
+IMSA GT	1997	1997-09-20	Las Vegas Motor Speedway	Sportscar Grand Prix		3.122	312.213	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; GT 1h45 distance not stated
+IMSA GT	1997	1997-09-28	Pikes Peak International Raceway	Festival of Road Racing		2.074	290.422	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; GT 1h45 distance not stated
+IMSA GT	1997	1997-10-18	Sebring International Raceway	NAPA Sebring Octoberfest		6.048	326.587	2		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; GT 1h45 race 247.965km separate
+IMSA GT	1997	1997-10-26	Laguna Seca Raceway	Visa Sports Car Championship		3.602	273.730	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1997.html	wsrp; GT race 240.027km separate
+IMSA GT	1998	1998-03-22	Sebring International Raceway	United States Superflo 12 Hours of Sebring	319	6.035	1925.178	12		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1998.html	wsrp; winner laps 319
+IMSA GT	1998	1998-04-26	Las Vegas Motor Speedway	United States Toshiba Nevada Grand Prix	176	3.460	608.976	3.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1998.html	wsrp; winner laps 176
+IMSA GT	1998	1998-05-25	Lime Rock Park	United States The Dodge Dealers Grand Prix †	117	2.478	289.972	1.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1998.html	wsrp; winner laps 117; GT race 277.580km separate
+IMSA GT	1998	1998-06-21	Road Atlanta	United States Sports Car Grand Prix of Road Atlanta	162	4.120	667.427	3.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1998.html	wsrp; winner laps 162
+IMSA GT	1998	1998-08-09	Mosport	Canada Mosport Festival	128	3.957	506.544	2.75		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1998.html	wsrp; winner laps 128
+IMSA GT	1998	1998-09-20	Sebring International Raceway	United States NAPA Sebring Classic	33	5.955	196.501	3		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1998.html	wsrp; winner laps 33; stopped 67 min for rain, time included
+IMSA GT	1998	1998-10-10	Road Atlanta	United States Petit Le Mans	391	4.120	1610.889			stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1998.html	wsrp; 1000 miles; winner laps 391
+IMSA GT	1998	1998-10-25	Laguna Seca Raceway	United States Visa Sports Car Championships	81	3.602	291.739	2.5		stated	https://web.archive.org/web/2009/http://wsrp.ic.cz/imsa1998.html	wsrp; winner laps 81
+Trans-Am	1974	1974-05-04	Lime Rock		131	2.462	322.561			stated	https://autocourse.ca/archives/usa/transam/1974.pdf	SCCA official results; stated in miles: 200.43 mi; winner time 2:09:42.8
+Trans-Am	1974	1974-07-13	Watkins Glen		193	5.435	1048.906	6.026		stated	https://autocourse.ca/archives/usa/transam/1974.pdf	SCCA official results; combined with 6 Hours of Watkins Glen (WCM); Trans-Am class ran the same 6 h race; stated in miles: 651.76 mi
+Trans-Am	1974	1974-07-27	Road America		50	6.437	321.869			stated	https://autocourse.ca/archives/usa/transam/1974.pdf	SCCA official results; stated in miles: 200 mi; circuit given as "~4 miles"
+Trans-Am	1975	1975-06-01	Pocono		35	4.506	157.716			stated	https://autocourse.ca/archives/usa/transam/1975.pdf	SCCA official results; stated in miles: 98 mi; rescheduled from May 4 due to rain
+Trans-Am	1975	1975-06-01	Seattle		45	3.621	162.946			stated	https://autocourse.ca/archives/usa/transam/1975.pdf	SCCA official results; stated in miles: 101.25 mi
+Trans-Am	1975	1975-06-15	Portland		50	3.082	154.095			stated	https://autocourse.ca/archives/usa/transam/1975.pdf	SCCA official results; stated in miles: 95.75 mi
+Trans-Am	1975	1975-06-29	Nelson Ledges		50	3.219	160.934			stated	https://autocourse.ca/archives/usa/transam/1975.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1975	1975-07-12	Watkins Glen		126	5.435	684.779	6		computed	https://autocourse.ca/archives/usa/transam/1975.pdf	SCCA official results; combined with 6 Hours of Watkins Glen (WCM); Trans-Am class race length 126 laps (overall 152 laps); results state 452.502 mi which conflicts with 126 x 3.377 = 425.5 mi (OCR/typo), so distance computed laps x lap
+Trans-Am	1975	1975-07-26	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1975.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1975	1975-09-07	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1975.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1976	1976-05-09	Pocono		35	4.506	157.716			stated	https://autocourse.ca/archives/usa/transam/1976.pdf	SCCA official results; stated in miles: 98 mi
+Trans-Am	1976	1976-06-13	Portland		50	3.082	154.095			stated	https://autocourse.ca/archives/usa/transam/1976.pdf	SCCA official results; stated in miles: 95.75 mi
+Trans-Am	1976	1976-07-10	Watkins Glen		170	5.435	923.908	6		stated	https://autocourse.ca/archives/usa/transam/1976.pdf	SCCA official results; combined with 6 Hours of Watkins Glen (WCM); Trans-Am class race length 170 laps (overall 174 laps, 587.598 mi); stated in miles: 574.09 mi
+Trans-Am	1976	1976-07-24	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1976.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1976	1976-08-15	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1976.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1976	1976-08-21	Mosport		41	3.957	162.252			stated	https://autocourse.ca/archives/usa/transam/1976.pdf	SCCA official results; stated in miles: 100.819 mi
+Trans-Am	1976	1976-09-25	Trois-Rivières		45	2.414	108.631			stated	https://autocourse.ca/archives/usa/transam/1976.pdf	SCCA official results; stated in miles: 67.5 mi; date in source is September 5, 1976 (usroad has 09-25)
+Trans-Am	1976	1976-05-30	Nelson Ledges		50	3.219	160.950			computed	https://www.racingyears.com/results/1976/Trans-Am	racingyears.com laps 50 x circuit 3.219 km (distance computed); SCCA autocourse text lacked this race (Not found: autocourse 1976.pdf text lacks the round 2 page; track 2.0 mi; Grokipedia (unverified) suggests 50 laps; left)
+Trans-Am	1977	1977-05-30	Seattle		44	3.621	159.325			stated	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1977	1977-06-05	Westwood		56	2.897	162.222			stated	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1977	1977-06-12	Portland		50	3.138	156.911			stated	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; stated in miles: 97.5 mi; circuit given as 1.95 mi
+Trans-Am	1977	1977-06-26	Nelson Ledges		50	3.219	160.934			stated	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; stated in miles: 100 mi; usroad.tsv lists Road Atlanta for this date but source (round #4, 1977-06-26) is Nelson Ledges Road Course
+Trans-Am	1977	1977-07-09	Watkins Glen		169	5.435	918.474	6		stated	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; combined with 6 Hours of Watkins Glen (WCM); Trans-Am class race length 169 laps; stated in miles: 570.713 mi
+Trans-Am	1977	1977-07-31	Hallett		55	2.897	159.325			stated	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1977	1977-08-14	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1977	1977-08-20	Mosport		243	3.957	961.643	6		stated	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; combined with 6 hour WCM race at Mosport; Overall/Cat. II race length 243 laps (Cat. I 229 laps, 563.111 mi); stated in miles: 597.537 mi
+Trans-Am	1977	1977-09-03	Road America		20	6.437	128.748			computed	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; Twin 80/1 race 1; stated 20 laps, 80 miles; distance computed laps x lap
+Trans-Am	1977	1977-09-04	Road America		20	6.437	128.748			computed	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; Twin 80/2 race 2; stated 20 laps but 90 miles (conflicts with 20 x 4.0 = 80 mi); distance computed laps x lap
+Trans-Am	1977	1977-09-11	Mont Tremblant		38	4.265	162.061			stated	https://autocourse.ca/archives/usa/transam/1977.pdf	SCCA official results; stated in miles: 100.7 mi
+Trans-Am	1978	1978-05-21	Sears Point		40	4.023	160.934			stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1978	1978-06-04	Westwood		56	2.897	162.222			stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1978	1978-06-11	Portland		50	3.082	156.911			stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; stated in miles: 97.5 mi; conflicts with 50 x 1.915 = 95.75 mi, stated distance kept
+Trans-Am	1978	1978-06-25	Mont-Tremblant		38	4.265	162.061			stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; stated in miles: 100.7 mi
+Trans-Am	1978	1978-07-08	Watkins Glen		146	5.435	793.474	6		stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; Watkins Glen Six Hours/Trans-Am; stated in miles: 493.042 mi
+Trans-Am	1978	1978-08-13	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1978	1978-08-19	Mosport		40	3.957	159.969			stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; stated in miles: 99.4 mi; conflicts with 40 x 2.459 = 98.4 mi, stated distance kept
+Trans-Am	1978	1978-09-04	Road America		47	6.437	302.557			stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; stated in miles: 188 mi
+Trans-Am	1978	1978-10-08	Laguna Seca		52	3.058	159.003			stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; stated in miles: 98.8 mi
+Trans-Am	1978	1978-11-05	Mexico City		31	5.150	159.647			stated	https://autocourse.ca/archives/usa/transam/1978.pdf	SCCA official results; stated in miles: 99.2 mi
+Trans-Am	1981	1981-05-17	Charlotte		45		162.946			stated	https://autocourse.ca/archives/usa/transam/1981.pdf	SCCA official results (Goody's 500, Round 1); stated in miles: 101.25 mi; lap length not stated in source
+Trans-Am	1981	1981-07-04	Lime Rock		66	2.462	161.868			stated	https://autocourse.ca/archives/usa/transam/1981.pdf	SCCA official results (Round 3 in source; no Round 2 found in the text); stated in miles: 100.58 mi
+Trans-Am	1981	1981-07-25	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1981.pdf	SCCA official results (Round 4 in source, dated "July 25-26, 1981"; next-race notice says July 25); stated in miles: 100 mi
+Trans-Am	1981	1981-07-26	Road America								https://autocourse.ca/archives/usa/transam/1981.pdf	usroad.tsv lists a second Road America row on 07-26; source shows a single Round 4 race (25 laps, 100 mi) dated July 25-26, so no separate race distance given
+Trans-Am	1981	1981-08-09	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1981.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1981	1981-09-06	Trois-Rivieres		35	3.380	118.287			stated	https://autocourse.ca/archives/usa/transam/1981.pdf	SCCA official results; stated in miles: 73.5 mi
+Trans-Am	1981	1981-09-12	Mosport		40	3.957	158.295			stated	https://autocourse.ca/archives/usa/transam/1981.pdf	SCCA official results; stated in miles: 98.36 mi
+Trans-Am	1981	1981-10-11	Laguna Seca		52	3.058	159.003			stated	https://autocourse.ca/archives/usa/transam/1981.pdf	SCCA official results; stated in miles: 98.8 mi
+Trans-Am	1981	1981-10-25	Sears Point		39		158.355			stated	https://autocourse.ca/archives/usa/transam/1981.pdf	SCCA official results; stated in miles: 98.397 mi; lap length not stated in 1981 source (39 x 2.523 = 98.4)
+Trans-Am	1982	1982-05-23	Road Atlanta		40		162.222			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results; stated in miles: 100.8 mi; lap length not stated in source
+Trans-Am	1982	1982-06-06	Sears Point		40	4.060	162.415			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results; stated in miles: 100.92 mi
+Trans-Am	1982	1982-06-13	Portland		52	3.082	160.258			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results; stated in miles: 99.58 mi
+Trans-Am	1982	1982-06-27	Laguna Seca		53	3.058	162.061			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results; stated in miles: 100.7 mi
+Trans-Am	1982	1982-07-04	Kent		44	3.621	159.325			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results (Seattle International Raceway, Kent); stated in miles: 99.0 mi
+Trans-Am	1982	1982-07-18	Mid-Ohio		42	3.862	162.222			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1982	1982-07-24	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1982	1982-08-08	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1982	1982-09-05	Trois-Rivières		35	3.380	118.287			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results; stated in miles: 73.5 mi
+Trans-Am	1982	1982-10-03	Sears Point		40	4.060	162.415			stated	https://autocourse.ca/archives/usa/transam/1982.pdf	SCCA official results; stated in miles: 100.920 mi; OCR reads "49 laps" but lap leaders run 1-40 and 40 x 2.523 = 100.92 so 40 laps used
+Trans-Am	1983	1983-05-01	Palm Beach		45		162.946			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 101.25 mi; lap length not stated in source
+Trans-Am	1983	1983-05-15	Summit Point		50	3.219	160.934			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1983	1983-06-05	Sears Point		40	4.056	162.415			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 100.92 mi
+Trans-Am	1983	1983-06-12	Portland		52	3.082	160.258			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 99.58 mi
+Trans-Am	1983	1983-06-26	Seattle		42	3.621	152.083			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 94.5 mi
+Trans-Am	1983	1983-07-17	Mid-Ohio		42	3.862	162.222			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1983	1983-07-31	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1983	1983-08-08	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1983	1983-09-04	Trois-Rivières		35	3.380	118.287			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 73.5 mi
+Trans-Am	1983	1983-09-18	Sears Point		40	4.056	162.409			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 100.916 mi
+Trans-Am	1983	1983-09-25	Riverside		40	4.099	160.934			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1983	1983-10-08	Caesars Palace		89	1.811	161.136			stated	https://autocourse.ca/archives/usa/transam/1983.pdf	SCCA official results; stated in miles: 100.125 mi
+Trans-Am	1984	1984-05-06	Road Atlanta		40	4.056	162.222			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1984	1984-06-03	Sears Point		40	4.056	162.415			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 100.92 mi
+Trans-Am	1984	1984-06-16	Portland		53	3.087	163.596			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 101.654 mi
+Trans-Am	1984	1984-06-23	Detroit		40	4.023	160.934			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1984	1984-07-03	Daytona		44	5.729	251.540			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results (Paul Revere 250); two heats of 22 laps (78.3 mi + 78 mi); sum of heats; source also gives 2.56 mi in one header, 3.56 mi in the heat headers
+Trans-Am	1984	1984-07-22	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1984	1984-08-05	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1984	1984-08-19	Watkins Glen		30	5.435	163.043			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 101.31 mi
+Trans-Am	1984	1984-09-02	Trois-Rivières		35	3.380	118.287			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 73.5 mi
+Trans-Am	1984	1984-09-09	Mosport		40	3.957	158.295			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 98.36 mi
+Trans-Am	1984	1984-09-23	Seattle		44	3.621	159.325			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1984	1984-09-30	Sears Point		40	4.056	162.415			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 100.92 mi
+Trans-Am	1984	1984-10-07	Riverside		40	3.975	159.003			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 98.80 mi
+Trans-Am	1984	1984-10-28	Green Valley		63	2.575	162.222			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1984	1984-11-11	Caesars Palace		89	1.811	161.136			stated	https://autocourse.ca/archives/usa/transam/1984.pdf	SCCA official results; stated in miles: 100.125 mi
+Trans-Am	1984	1984-05-20	Summit Point		50	3.219	160.950			computed	https://www.racingyears.com/results/1984/Trans-Am	racingyears.com laps 50 x circuit 3.219 km (distance computed); SCCA autocourse text lacked this race (Not found: the autocourse 1984 text has no Round 2 results page (only a "next race May 20 Summit Point" notice); not in )
+Trans-Am	1985	1985-04-21	Firebird		67	2.414	164.958			stated	https://autocourse.ca/archives/usa/transam/1985.pdf	SCCA official results; stated in miles: 102.5 mi (conflicts with 67 x 1.5 = 100.5 mi; stated kept); the VW Cup support race (34 laps, 51 mi) is separate
+Trans-Am	1985	1985-06-02	Sears Point		40	4.060	162.415			stated	https://autocourse.ca/archives/usa/transam/1985.pdf	SCCA official results; stated in miles: 100.92 mi
+Trans-Am	1985	1985-06-15	Portland		53	3.082	163.340			stated	https://autocourse.ca/archives/usa/transam/1985.pdf	SCCA official results; stated in miles: 101.495 mi
+Trans-Am	1985	1985-06-22	Detroit		40	4.023	160.934			stated	https://autocourse.ca/archives/usa/transam/1985.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1985	1985-07-07	Summit Point		50	3.219	160.934			computed	https://autocourse.ca/archives/usa/transam/1985.pdf	SCCA official results; race length text garbled by OCR ("S@ laps, 182 miles"); lap leaders run to lap 50 and 91.956 mph x 1:05:14 = 100 mi, so 50 laps x 2.0 mi used
+Trans-Am	1985	1985-07-14	Mid-Ohio		42	3.864	162.288			computed	https://www.racingyears.com/results/1985/Trans-Am	racingyears.com laps 42 x circuit 3.864 km (distance computed); SCCA autocourse text lacked this race (Not found: race length absent from autocourse 1985 text)
+Trans-Am	1985	1985-07-21	Brainerd		33	4.828	159.324			computed	https://www.racingyears.com/results/1985/Trans-Am	racingyears.com laps 33 x circuit 4.828 km (distance computed); SCCA autocourse text lacked this race (Not found: race length absent from autocourse 1985 text)
+Trans-Am	1985	1985-08-04	Road America		25	6.517	162.925			computed	https://www.racingyears.com/results/1985/Trans-Am	racingyears.com laps 25 x circuit 6.517 km (distance computed); SCCA autocourse text lacked this race (Not found: race length absent from autocourse 1985 text)
+Trans-Am	1985	1985-08-10	Lime Rock		66	2.462	162.512			stated	https://autocourse.ca/archives/usa/transam/1985.pdf	SCCA official results; stated in miles: 100.98 mi; lap length not stated in source; lap length 2.462 km from racingyears.com (66 x 1.53 mi = 100.98 mi, consistent)
+Trans-Am	1985	1985-08-25	Watkins Glen		30	5.436	163.080			computed	https://www.racingyears.com/results/1985/Trans-Am	racingyears.com laps 30 x circuit 5.436 km (distance computed); SCCA autocourse text lacked this race (Not found: race length absent from autocourse 1985 text (lap leaders run to lap 30))
+Trans-Am	1985	1985-09-01	Trois-Rivières		40	3.379	135.160			computed	https://www.racingyears.com/results/1985/Trans-Am	racingyears.com laps 40 x circuit 3.379 km (distance computed); SCCA autocourse text lacked this race (Not found: race length absent from autocourse 1985 text)
+Trans-Am	1985	1985-09-08	Mosport		40	3.957	158.280			computed	https://www.racingyears.com/results/1985/Trans-Am	racingyears.com laps 40 x circuit 3.957 km (distance computed); SCCA autocourse text lacked this race (Not found: race length absent from autocourse 1985 text)
+Trans-Am	1985	1985-09-15	St. Louis		46		162.866			stated	https://autocourse.ca/archives/usa/transam/1985.pdf	SCCA official results; stated in miles: 101.20 mi; lap length not stated in source
+Trans-Am	1985	1985-09-29	Sears Point		40	4.060	162.415			stated	https://autocourse.ca/archives/usa/transam/1985.pdf	SCCA official results; stated in miles: 100.92 mi; separate 10-lap 25.23 mi Pacesetter Challenge on Sept 28 is a support race
+Trans-Am	1985	1985-11-03	St. Petersburg		50	3.219	160.934			stated	https://autocourse.ca/archives/usa/transam/1985.pdf	SCCA official results; stated in miles: 100 mi; lap length not stated in source; lap length 3.219 km from racingyears.com (50 x 3.219 km = 100 mi, consistent); racingyears dates this round Oct 14, usroad date kept
+Trans-Am	1986	1986-05-18	Riverside		40		163.638			stated	https://autocourse.ca/archives/usa/transam/1986.pdf	SCCA official results; stated in miles: 101.68 mi; lap length not stated in source
+Trans-Am	1986	1986-06-01	Sears Point		40	4.056	162.240			computed	https://www.racingyears.com/results/1986/Trans-Am	racingyears.com laps 40 x circuit 4.056 km (distance computed); SCCA autocourse text lacked this race (SCCA official results; 40 laps stated, distance text garbled by OCR; lap length not stated (not computed))
+Trans-Am	1986	1986-06-14	Portland		53		163.340			stated	https://autocourse.ca/archives/usa/transam/1986.pdf	SCCA official results; stated in miles: 101.495 mi; lap length not stated in source (OCR lap count read as "$3")
+Trans-Am	1986	1986-06-21	Detroit		40		160.934			stated	https://autocourse.ca/archives/usa/transam/1986.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1986	1986-07-13	Mid Ohio		42		162.222			stated	https://autocourse.ca/archives/usa/transam/1986.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1986	1986-07-20	Brainerd		33	4.828	159.324			computed	https://www.racingyears.com/results/1986/Trans-Am	racingyears.com laps 33 x circuit 4.828 km (distance computed); SCCA autocourse text lacked this race (SCCA official results; 33 laps stated, distance garbled by OCR ("33 LaPS, $ NILES"); other Trans-Am seasons give 3.0 mi )
+Trans-Am	1986	1986-07-27	Road America		25		160.934			stated	https://autocourse.ca/archives/usa/transam/1986.pdf	SCCA official results; stated in miles: 100 mi (OCR "x 25 #5, 100 MILES")
+Trans-Am	1986	1986-08-16	Lime Rock		66	2.462	162.492			computed	https://www.racingyears.com/results/1986/Trans-Am	racingyears.com laps 66 x circuit 2.462 km (distance computed); SCCA autocourse text lacked this race (Not found: race length illegible in OCR (header only))
+Trans-Am	1986	1986-09-14	Mosport		40		155.076			stated	https://autocourse.ca/archives/usa/transam/1986.pdf	SCCA official results; stated in miles: 96.36 mi; lap length not stated in source
+Trans-Am	1986	1986-09-28	Sears Point		40		162.415			stated	https://autocourse.ca/archives/usa/transam/1986.pdf	SCCA official results (Merkur Fall Classic, Sept 28); OCR "160.92 miles" read as 100.92 (consistent with 40 x 2.523 mi at Sears Point in other years)
+Trans-Am	1986	1986-09-28	Road Atlanta		40		162.222			stated	https://autocourse.ca/archives/usa/transam/1986.pdf	SCCA official results; source dates this race October 12, 1986 (usroad has 09-28); stated in miles: 100.8 mi
+Trans-Am	1986	1986-11-08	Tamiami Park		56	2.872	160.780			stated	https://autocourse.ca/archives/usa/transam/1986.pdf	SCCA official results; stated in miles: 99.904 mi; source date illegible (OCR "MOY. 6"); OCR lap count read "86" but racingyears.com gives 56 laps x 2.872 km = 99.95 mi, consistent with the stated 99.904 mi, so 56 used
+Trans-Am	1986	1986-11-15	St. Petersburg		50	3.219	160.950			computed	https://www.racingyears.com/results/1986/Trans-Am	racingyears.com laps 50 x circuit 3.219 km (distance computed); SCCA autocourse text lacked this race (Not found: no race 13 page in autocourse 1986 text)
+Trans-Am	1987	1987-04-04	Long Beach		60	2.688	161.256			stated	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; stated in miles: 100.2 mi
+Trans-Am	1987	1987-05-31	Sears Point		40	4.060	162.415			stated	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; stated in miles: 100.92 mi
+Trans-Am	1987	1987-06-07	Portland		53	3.082	163.346			computed	https://www.racingyears.com/results/1987/Trans-Am	racingyears.com laps 53 x circuit 3.082 km (distance computed); SCCA autocourse text lacked this race (Not found: race 3 page absent from autocourse 1987 text)
+Trans-Am	1987	1987-06-20	Detroit		40	4.023	160.920			computed	https://www.racingyears.com/results/1987/Trans-Am	racingyears.com laps 40 x circuit 4.023 km (distance computed); SCCA autocourse text lacked this race (Not found: race 4 page absent from autocourse 1987 text)
+Trans-Am	1987	1987-07-12	Mid Ohio		42	3.862	162.222			computed	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; header reads "42 laps of 2.4-mile circuit for 100.6 miles" (OCR); 42 x 2.4 = 100.8 mi, computed
+Trans-Am	1987	1987-07-19	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1987	1987-08-01	Lime Rock Park		66	2.462	162.512			stated	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; stated in miles: 100.98 mi
+Trans-Am	1987	1987-08-29	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1987	1987-09-13	Memphis		56	2.897	162.222			stated	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; header OCR "160.8 miles", read as 100.8 (= 56 x 1.8)
+Trans-Am	1987	1987-09-20	Mosport		40	3.957	158.295			stated	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; header OCR "98.38 miles"; 40 x 2.459 = 98.36 used
+Trans-Am	1987	1987-10-11	Road Atlanta		40	4.056	162.222			stated	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1987	1987-11-08	St. Petersburg		50	3.219	160.934			stated	https://autocourse.ca/archives/usa/transam/1987.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1988	1988-04-16	Long Beach		58	2.688	155.881			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results; stated in miles: 96.86 mi
+Trans-Am	1988	1988-05-01	Dallas		105	1.931	202.755			computed	https://www.racingyears.com/results/1988/Trans-Am	racingyears.com laps 105 x circuit 1.931 km (distance computed); SCCA autocourse text lacked this race (Not found: race 2 page absent from autocourse 1988 text)
+Trans-Am	1988	1988-05-29	Sears Point		40	4.060	162.415			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results; stated in miles: 100.92 mi
+Trans-Am	1988	1988-06-18	Detroit		40	4.023	160.934			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1988	1988-06-26	Niagara Falls		94	2.575	242.045			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results; stated in miles: 150.4 mi
+Trans-Am	1988	1988-07-02	Cleveland		40	3.991	159.647			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results (Burke Lakefront Airport); stated in miles: 99.2 mi
+Trans-Am	1988	1988-07-17	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1988	1988-07-23	Meadowlands		84	1.928	161.952			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results; stated in miles: 100.632 mi
+Trans-Am	1988	1988-08-06	Lime Rock Park		66	2.462	162.492			computed	https://www.racingyears.com/results/1988/Trans-Am	racingyears.com laps 66 x circuit 2.462 km (distance computed); SCCA autocourse text lacked this race (Not found: race 9 page absent from autocourse 1988 text)
+Trans-Am	1988	1988-09-03	Mid-Ohio		42	3.862	162.204			computed	https://www.racingyears.com/results/1988/Trans-Am	racingyears.com laps 42 x circuit 3.862 km (distance computed); SCCA autocourse text lacked this race (SCCA official results; lap count and distance illegible in OCR ("4? laps of 2.4-mile circuit for"); not computed)
+Trans-Am	1988	1988-09-10	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1988	1988-09-25	Mosport		50	3.957	197.869			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results; OCR "$0 laps" read as 50 laps (50 x 2.459 = 122.95 mi, as stated)
+Trans-Am	1988	1988-10-23	St. Petersburg		63	3.219	202.777			stated	https://autocourse.ca/archives/usa/transam/1988.pdf	SCCA official results; stated in miles: 126 mi
+Trans-Am	1989	1989-04-14	Long Beach		60	2.688	161.256			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 100.2 mi
+Trans-Am	1989	1989-05-07	Sears Point		40	4.060	162.415			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 100.92 mi
+Trans-Am	1989	1989-05-14	Dallas		80	2.527	202.134			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results (Addison temporary circuit); stated in miles: 125.6 mi
+Trans-Am	1989	1989-06-17	Detroit		40	4.023	160.934			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1989	1989-07-01	Cleveland		40	3.991	159.647			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results (Burke Lakefront Airport); stated in miles: 99.2 mi
+Trans-Am	1989	1989-07-09	Des Moines		66	2.897	191.190			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 118.8 mi
+Trans-Am	1989	1989-07-23	Brainerd		33	4.828	159.325			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 99 mi
+Trans-Am	1989	1989-08-05	Lime Rock		66	2.462	162.512			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 100.98 mi
+Trans-Am	1989	1989-08-20	Road Atlanta		40	4.056	162.222			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1989	1989-09-02	Mid Ohio		42	3.862	162.222			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1989	1989-09-09	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1989	1989-09-24	Mosport		50	3.957	197.869			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 122.95 mi
+Trans-Am	1989	1989-10-15	Topeka		50	4.023	202.777			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results (Heartland Park Topeka); stated in miles: 126 mi; circuit given as 2.5 mi which gives 125 mi for 50 laps (stated distance kept)
+Trans-Am	1989	1989-10-29	St. Petersburg		63	3.219	202.777			stated	https://autocourse.ca/archives/usa/transam/1989.pdf	SCCA official results; stated in miles: 126 mi
+Trans-Am	1990	1990-08-11	Watkins Glen International		42	3.907	164.114			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA official results; stated in miles: 101.976 mi
+Trans-Am	1990	1990-08-19	Circuit Trois-Rivières		50	2.575	128.748			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA official results; stated in miles: 80 mi
+Trans-Am	1990	1990-08-25	Denver Street Circuit		50	3.170	158.520			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA official results; stated in miles: 98.5 mi; circuit length OCR "1.9?" so 1.97 taken from 98.5/50
+Trans-Am	1990	1990-09-09	Mosport Park		50	3.957	197.869			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA official results; stated in miles: 122.95 mi
+Trans-Am	1990	1990-09-15	Mid-Ohio Sports Car Course		42	3.862	162.222			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1990	1990-09-22	Road America		20		128.748			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA official results; stated in miles: 80 mi (20 laps); circuit length not stated in text
+Trans-Am	1990	1990-11-04	St. Petersburg Street Circuit		63	3.219	202.777			stated	https://autocourse.ca/archives/usa/transam/1990.pdf	SCCA official results; stated in miles: 126 mi
+Trans-Am	1991	1991-05-19	Mexico City		45	4.422	198.990			computed	https://www.racingyears.com/results/1991/Trans-Am	racingyears.com laps 45 x circuit 4.422 km (distance computed); SCCA autocourse text lacked this race (Not found: Copa Mexico header lacks lap count/distance in OCR text; Autodromo Hermanos Rodriguez)
+Trans-Am	1991	1991-06-02	Dallas		80	2.527	202.160			computed	https://www.racingyears.com/results/1991/Trans-Am	racingyears.com laps 80 x circuit 2.527 km (distance computed); SCCA autocourse text lacked this race (Not found: Addison Airport temporary circuit header present but laps/distance illegible in OCR)
+Trans-Am	1991	1991-06-15	Detroit		40	4.023	160.934			stated	https://autocourse.ca/archives/usa/transam/1991.pdf	SCCA official results; header OCR "26 Laps of 2.5-mile circuit for 100 miles"; laps taken as 100/2.5 = 40 because the lap count is garbled
+Trans-Am	1991	1991-06-22	Portland		53	3.093	163.937			computed	https://autocourse.ca/archives/usa/transam/1991.pdf	SCCA official results; header "53 laps of 1.922-mile road course"; distance computed 53 x 1.922
+Trans-Am	1991	1991-07-06	Cleveland		42	3.813	160.128			stated	https://autocourse.ca/archives/usa/transam/1991.pdf	SCCA official results; stated in miles: 99.499 mi
+Trans-Am	1991	1991-07-14	Des Moines		62	2.890	179.180			computed	https://www.racingyears.com/results/1991/Trans-Am	racingyears.com laps 62 x circuit 2.890 km (distance computed); SCCA autocourse text lacked this race (Not found: race header laps/distance not in OCR text (round 7))
+Trans-Am	1991	1991-08-10	Watkins Glen		42	3.949	165.858			computed	https://www.racingyears.com/results/1991/Trans-Am	racingyears.com laps 42 x circuit 3.949 km (distance computed); SCCA autocourse text lacked this race (Not found: race header laps/distance not in OCR text (round 8))
+Trans-Am	1991	1991-08-18	Trois-Rivières		50	2.424	121.184			stated	https://autocourse.ca/archives/usa/transam/1991.pdf	SCCA official results; stated in miles: 75.3 mi
+Trans-Am	1991	1991-08-24	Denver		50	3.170	158.520			stated	https://autocourse.ca/archives/usa/transam/1991.pdf	SCCA official results; stated in miles: 98.5 mi
+Trans-Am	1991	1991-09-08	Mosport Park		50	3.957	197.869			computed	https://autocourse.ca/archives/usa/transam/1991.pdf	SCCA official results; header "50 laps of 2.459-mile circuit fo..." (truncated), distance computed 50 x 2.459
+Trans-Am	1991	1991-09-14	Mid-Ohio		42	3.862	162.222			stated	https://autocourse.ca/archives/usa/transam/1991.pdf	SCCA official results; header OCR "42 laps of 2.428 Miles for 100.8 Miles" (42 x 2.4 = 100.8; 2.428 conflicts, so 2.4 used)
+Trans-Am	1991	1991-09-21	Road America		25	6.437	160.925			computed	https://www.racingyears.com/results/1991/Trans-Am	racingyears.com laps 25 x circuit 6.437 km (distance computed); SCCA autocourse text lacked this race (SCCA official results; stated: 4.0-mile circuit for 100 miles (lap count illegible in OCR; not computed))
+Trans-Am	1991	1991-10-20	College Station		65	2.897	188.293			stated	https://autocourse.ca/archives/usa/transam/1991.pdf	SCCA official results; stated in miles: 117 mi
+Trans-Am	1992	1992-06-06	Detroit		48	3.380	162.222			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; stated in miles: 100.8 mi
+Trans-Am	1992	1992-06-20	Portland		52	3.138	163.187			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; stated in miles: 101.4 mi
+Trans-Am	1992	1992-06-28	Mosport		40	3.957	158.295			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; stated in miles: 98.36 mi
+Trans-Am	1992	1992-07-12	Des Moines		50	3.219	160.934			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1992	1992-07-25	Lime Rock Park		66	2.462	162.512			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; stated in miles: 100.98 mi
+Trans-Am	1992	1992-08-08	Watkins Glen		42	3.943	165.601			computed	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; header truncated by OCR ("42 laps of 2.45-mile circuit for 10..."); distance computed 42 x 2.45 (matches winner 1:00:33.96 at 101.944 mph)
+Trans-Am	1992	1992-08-16	Trois-Rivières		50	2.585	121.184			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; stated in miles: 75.3 mi
+Trans-Am	1992	1992-08-22	Road America		25	6.437	160.934			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; stated in miles: 100 mi
+Trans-Am	1992	1992-09-12	Mid-Ohio		45	3.621	162.946			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; stated in miles: 101.25 mi (circuit given as 2.25 mi)
+Trans-Am	1992	1992-10-04	Sears Point		40	4.060	162.415			stated	https://autocourse.ca/archives/usa/transam/1992.pdf	SCCA official results; stated in miles: 100.92 mi
+Trans-Am	1966	1966-03-25	Sebring International Raceway		67	8.369	560.695	4		computed	https://autocourse.ca/archives/usa/transam/1966.pdf	SCCA official results (Trans-American Sedan Championship); 4-hour race on 5.2 mile airport circuit; winner's average 86.8 mph; lap count OCR "67 lai[ps]" (67 x 5.2 = 348.4 mi vs 4 h x 86.8 = 347.2 mi), distance computed
+Trans-Am	1966	1966-06-12	Mid-America Raceway		105		482.803			computed	https://autocourse.ca/archives/usa/transam/1966.pdf	SCCA official results (Mid-America 300); OCR gives "380 miles; 105 laps; elapsed 4:02:55; winner 74.173 mph"; 74.173 mph x 4:02:55 = 300.3 mi and race name is Mid-America 300, so 300 mi used; lap length not stated
+Trans-Am	1966	1966-07-10	Bryar Motorsports Park		156		402.336			stated	https://autocourse.ca/archives/usa/transam/1966.pdf	SCCA official results (Bryar 250); stated: 250 miles, 156 laps for winner; lap length not stated
+Trans-Am	1966	1966-07-31	Virginia International Raceway		124		644.542			stated	https://autocourse.ca/archives/usa/transam/1966.pdf	SCCA official results (VIR 400); stated: 400.5 miles, 124 laps; lap length not stated
+Trans-Am	1966	1966-08-14	Marlboro Park Speedway		405		1108.033	12		stated	https://autocourse.ca/archives/usa/transam/1966.pdf	SCCA official results (Marlboro 12-hour "Great Race"); stated: 688.5 miles, 405 laps, 12 hours; lap length not stated
+Trans-Am	1966	1966-09-10	Green Valley Raceway		248	2.543	630.605	6		stated	https://autocourse.ca/archives/usa/transam/1966.pdf	SCCA official results (Pan American Endurance, 6 hours); stated 1.58-mile circuit, 391.84 miles; OCR "28 laps" read as 248 (391.84 / 1.58 = 248)
+Trans-Am	1966	1966-09-18	Riverside International Raceway		135	4.184	564.880	4		stated	https://autocourse.ca/archives/usa/transam/1966.pdf	SCCA official results (Riverside 4-hour); stated 2.6-mile circuit, 135 laps, 351 miles
+Trans-Am	1967	1967-02-03	Daytona International Speedway		79	6.132	484.413	3		stated	https://autocourse.ca/archives/usa/transam/1967.pdf	SCCA official results (Daytona 300-mile race); stated: 3.81-mile course, 3 hours 1 minute (79 laps, 301 miles); OCR-poor header
+Trans-Am	1968	1968-02-03	Daytona International Speedway		673	6.132	3856.777	24		stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (24 Hours of Daytona); stated in miles: 2396.49 mi
+Trans-Am	1968	1968-03-22	Sebring International Raceway		53	8.369	443.535	3		stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (Sebring 3-hour race, under-2-liter class); stated in miles: 275.6 mi; a separate 12-hour over-2-liter race (221 laps, 1149.2 mi) was held on 1968-03-23 (see next row)
+Trans-Am	1968	1968-03-23	Sebring International Raceway		221	8.369	1849.458	12		stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (Florida International 12 Hours, over-2-liter class); stated in miles: 1149.2 mi; date from source, usroad has only the 03-22 row
+Trans-Am	1968	1968-05-12	War Bonnet Raceway Park		110	3.701	407.164	3		stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (War Bonnet 250, three-hour race); OCR "119 laps (253 miles)", winner completed 110 laps and 110 x 2.3 = 253 mi, so 110 used
+Trans-Am	1968	1968-05-30	Lime Rock Park		171	2.462	421.053	3		stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (Lime Rock 3-hour race); stated in miles: 261.63 mi
+Trans-Am	1968	1968-06-16	Mid-Ohio Sports Car Course		102	3.862	393.967	3		stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results; stated in miles: 244.8 mi (3 hr 0 min 44 s elapsed); OCR lap count "102"
+Trans-Am	1968	1968-06-23	Bridgehampton Race Circuit		99	4.587	454.076	3		stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results; stated in miles: 282.15 mi (3 hr 0 min 6.18 s)
+Trans-Am	1968	1968-07-07	Meadowdale International Raceway		75	5.150	386.243			stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results; stated in miles: 240 mi (2 hr 45 min 25 s)
+Trans-Am	1968	1968-07-21	Circuit Mont-Tremblant		96			3			https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (Les Trois Heures du Circuit, 3 hours); 96 laps for winner; circuit length and miles garbled in OCR, not computed
+Trans-Am	1968	1968-08-04	Bryar Motorsports Park		125	2.575	321.869			stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (Bryar 200); stated in miles: 200 mi
+Trans-Am	1968	1968-08-11	Watkins Glen International		114	3.701	421.970			stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (Glen 500, 2.3-mile short course); stated in miles: 262.2 mi (2 hr 30 min)
+Trans-Am	1968	1968-08-25	Continental Divide Raceway		94		402.336			stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (Continental 250); stated in miles: 250 mi (3 hr 21 min 22 s); circuit length garbled in OCR
+Trans-Am	1968	1968-09-08	Riverside International Raceway		96	4.184	401.692			stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (Mission Bell 250); stated in miles: 249.6 mi
+Trans-Am	1968	1968-10-06	Pacific Raceways		135	3.621	488.838			stated	https://autocourse.ca/archives/usa/transam/1968.pdf	SCCA official results (Kent 300); stated in miles: 303.75 mi
+Trans-Am	1969	1969-05-11	Michigan International Speedway		104	5.327	554.001			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results (Wolverine Trans-American); stated in miles: 344.24 mi (OCR "104% laps"; 104 x 3.31 = 344.24)
+Trans-Am	1969	1969-05-30	Lime Rock Park		143		465.084			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results; stated in miles: 288.99 mi (143 laps, 2 hr 30 min 22.7 s); course length garbled in OCR, lap length not given
+Trans-Am	1969	1969-06-08	Mid-Ohio Sports Car Course		100	3.862	386.243			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results; stated in miles: 240 mi (2 hr 56 min 23 s)
+Trans-Am	1969	1969-06-22	Bridgehampton Race Circuit		88	4.587	403.623			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results; stated: 88 laps, OCR "25,80 miles" read as 250.8 mi (88 x 2.85); race time 2:36:30.30
+Trans-Am	1969	1969-07-06	Donnybrooke International Speedway		84	4.828	405.555			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results; stated in miles: 252 mi (2 hr 32 min 42 s)
+Trans-Am	1969	1969-07-20	Bryar Motorsports Park		125	2.575	321.869			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results (Herald Traveler Challenge Trophy); stated in miles: 200 mi
+Trans-Am	1969	1969-08-03	Circuit Mont-Tremblant		97	4.265	413.601	3		stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results (Three Hours of Le Circuit); stated in miles: 257 mi
+Trans-Am	1969	1969-08-10	Watkins Glen International		117	3.701	433.074			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results (Glen 500, short course); stated in miles: 269.1 mi (2 hr 30 min 25.7 s)
+Trans-Am	1969	1969-08-24	Laguna Seca Raceway		119	3.058	363.873			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results; stated in miles: 226.1 mi (2 hr 30 min)
+Trans-Am	1969	1969-09-07	Seattle International Raceway		135	3.621	488.838			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results (Kent 300); stated in miles: 303.75 mi (3 hr 24 min 26.1 s)
+Trans-Am	1969	1969-09-21	Sears Point Raceway		80	4.060	324.766			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results; stated in miles: 201.8 mi (2 hr 29 min 49 s)
+Trans-Am	1969	1969-10-05	Riverside International Raceway		100	4.088	408.773			stated	https://autocourse.ca/archives/usa/transam/1969.pdf	SCCA official results (Mission Bell 250); stated in miles: 254 mi
+Trans-Am	1970	1970-04-18	Laguna Seca Raceway		90	3.058	275.198			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results; stated in miles: 171 mi; over-2-liter race dated April 19 in source (usroad date 04-18 kept); separate under-2-liter race of 45 laps x 1.9 mi = 85.5 mi dated April 18 in source
+Trans-Am	1970	1970-05-09	Lime Rock Park		146	2.462	359.495			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (Schaefer Trans-Am, over-2-liter); stated in miles: 223.38 mi (2 hr 30 min 54.9 s); separate under-2-liter race 84.15 mi (1 hr)
+Trans-Am	1970	1970-05-31	Bryar Motorsports Park		93	2.575	239.470			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (Herald-Traveler Trans-Am, over-2-liter); stated in miles: 148.8 mi (2 hr 14 s); separate under-2-liter race 45 laps, 72 mi
+Trans-Am	1970	1970-06-07	Mid-Ohio Sports Car Course		75	3.862	289.682			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (over-2-liter); stated in miles: 180 mi (2 hr 9 min 56.1 s); separate under-2-liter race 30 laps, 72 mi
+Trans-Am	1970	1970-06-20	Bridgehampton Race Circuit		70	4.587	321.064			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (Marlboro 200, over-2-liter) dated June 21 in source (usroad 06-20 is the under-2-liter Marlboro 100 date); stated in miles: 199.5 mi (2 hr 12 min 43.3 s); under-2-liter race 35 laps, 99.25 mi
+Trans-Am	1970	1970-07-05	Donnybrooke International Speedway		70	4.828	337.962			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (over-2-liter); stated in miles: 210 mi (2 hr 10 min 20.2 s); under-2-liter race 33 laps, 99 mi
+Trans-Am	1970	1970-07-19	Road America		50	6.437	321.869			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (over-2-liter); stated in miles: 200 mi (2 hr 10 min 39.8 s); under-2-liter race 25 laps, 100 mi
+Trans-Am	1970	1970-08-02	Circuit Mont-Tremblant		70	4.265	298.533			computed	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (over-2-liter); winner 70 laps; race length text illegible in OCR so distance computed 70 x 2.65 mi (lap length from under-2-liter race: 35 laps = 92.75 mi)
+Trans-Am	1970	1970-08-16	Watkins Glen International		91	3.701	336.836			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (over-2-liter, short course); stated in miles: 209.3 mi (2 hr 59 min); under-2-liter race 42 laps, 96.6 mi
+Trans-Am	1970	1970-09-20	Seattle International Raceway		90	3.621	325.892			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (Kent 200, over-2-liter); stated in miles: 202.5 mi (2 hr 13 min 28.5 s); under-2-liter race 40 laps, 90 mi
+Trans-Am	1970	1970-10-04	Riverside International Raceway		79	4.104	324.202			stated	https://autocourse.ca/archives/usa/transam/1970.pdf	SCCA official results (Mission Bell 200, over-2-liter); stated in miles: 201.45 mi; under-2-liter race 35 laps, 89.25 mi
+Trans-Am	1971	1971-05-08	Lime Rock Park				322.561			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA results); stated distance O2L 200.43 mi; U2L 130 mi (85 laps x 1.53 mi per SCCA release); laps for over class not stated
+Trans-Am	1971	1971-05-31	Bryar Motorsports Park				244.620			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance O2L 152 mi; U2L 112 mi; laps not stated
+Trans-Am	1971	1971-06-06	Mid-Ohio Sports Car Course				289.682			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance O2L 180 mi; U2L 106 mi; laps not stated
+Trans-Am	1971	1971-06-20	Edmonton International Speedway				289.682			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance O2L 180 mi; U2L 106 mi; laps not stated
+Trans-Am	1971	1971-07-04	Donnybrooke International Speedway				337.962			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance O2L 210 mi; U2L 150 mi; laps not stated
+Trans-Am	1971	1971-07-17	Road America				321.869			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance O2L 200 mi; U2L 108 mi; laps not stated
+Trans-Am	1971	1971-07-25	Naval Air Station Olathe				193.121			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance 120 mi (under-2.5-liter only, over class not contested); laps not stated
+Trans-Am	1971	1971-08-01	Circuit Mont-Tremblant				298.533			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance 185.5 mi (over class only; 70 laps x 2.65 mi); laps not stated in this source
+Trans-Am	1971	1971-08-15	Watkins Glen International				351.223			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance O2L 218.24 mi; U2L 123.828 mi; laps not stated
+Trans-Am	1971	1971-09-06	Michigan International Speedway				337.624			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance 209.79 mi (over class only); laps not stated
+Trans-Am	1971	1971-10-03	Riverside International Raceway				324.122			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table (dated Oct 3-4); stated distance O2L 201.4 mi; U2L 114.75 mi; laps not stated
+Trans-Am	1971	1971-10-16	Laguna Seca Raceway				177.350			stated	https://en.wikipedia.org/wiki/1971_Trans-American_Sedan_Championship	Wikipedia season table; stated distance 110.2 mi (under-2.5-liter only, over class not contested); SCCA release says 110-mile race on 1.9-mile course; laps not stated
+Trans-Am	1967	1967-03-31	Sebring International Raceway				610.907	4		stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated 4 Hours, 379.6 mi; laps not stated
+Trans-Am	1967	1967-04-16	Green Valley Raceway				484.091			stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated distance 300.8 mi; laps not stated
+Trans-Am	1967	1967-05-30	Lime Rock Park				528.670	4		stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated 4 Hours, 328.5 mi; laps not stated
+Trans-Am	1967	1967-06-11	Mid-Ohio Sports Car Course				482.803			stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated distance 300 mi; laps not stated
+Trans-Am	1967	1967-08-06	Bryar Motorsports Park				401.692			stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated distance 249.6 mi; laps not stated
+Trans-Am	1967	1967-08-12	Marlboro Speedway				484.413			stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated distance 301 mi, dated Aug 12-13 in source; laps not stated
+Trans-Am	1967	1967-08-27	Continental Divide Raceway				402.400			stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated distance 250.04 mi; laps not stated
+Trans-Am	1967	1967-09-10	Crows Landing Naval Auxiliary Air Station				415.211			stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated distance 258 mi; laps not stated
+Trans-Am	1967	1967-09-17	Riverside International Raceway				401.692			stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated distance 249.6 mi; laps not stated
+Trans-Am	1967	1967-10-01	Stardust International Raceway				564.880			stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated distance 351 mi; laps not stated
+Trans-Am	1967	1967-10-08	Pacific Raceways				488.838			stated	https://en.wikipedia.org/wiki/1967_Trans-American_Sedan_Championship	Wikipedia season table (cites SCCA box scores); stated distance 303.75 mi; laps not stated
+Trans-Am	1994	1994-02-27	Miami		54	3.014	162.756			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com round table: laps 54, circuit length 3.014 km; distance computed laps x lap length
+Trans-Am	1994	1994-05-22	Mosport		40	3.957	158.280			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 40 x 3.957 km; cross-check gotransam.com: 40-lap, 98-mile race
+Trans-Am	1994	1994-06-05	Mid-Ohio		45	3.862	173.790			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 45, circuit 3.862 km; distance computed
+Trans-Am	1994	1994-06-11	Detroit		48	3.379	162.192			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 48, circuit 3.379 km; distance computed
+Trans-Am	1994	1994-06-25	Portland		52	3.166	164.632			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 52, circuit 3.166 km; distance computed
+Trans-Am	1994	1994-07-04	Des Moines		63	2.890	182.070			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 63, circuit 2.890 km; distance computed
+Trans-Am	1994	1994-07-09	Cleveland		42	3.389	142.338			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 42, circuit 3.389 km; distance computed
+Trans-Am	1994	1994-07-16	Toronto		56	2.769	155.064			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 56, circuit 2.769 km; distance computed
+Trans-Am	1994	1994-08-07	Trois-Rivières		55	2.414	132.770			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 55, circuit 2.414 km; distance computed
+Trans-Am	1994	1994-08-13	Watkins Glen		42	3.949	165.858			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 42, circuit 3.949 km; distance computed
+Trans-Am	1994	1994-08-28	Road Atlanta		40	4.055	162.200			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 40, circuit 4.055 km; distance computed
+Trans-Am	1994	1994-09-10	Road America		25	6.437	160.925			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 25, circuit 6.437 km; distance computed
+Trans-Am	1994	1994-09-18	Dallas		77	1.931	148.687			computed	https://www.racingyears.com/results/1994/Trans-Am	racingyears.com laps 77, circuit 1.931 km; distance computed
+Trans-Am	1995	1995-05-06	Phoenix		67	1.609	107.803			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 67, circuit 1.609 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-05-21	Mosport Park		40	3.957	158.280			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 40, circuit 3.957 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-05-29	Lime Rock Park		66	2.462	162.492			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 66, circuit 2.462 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-06-10	Detroit		48	3.379	162.192			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 48, circuit 3.379 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-06-18	Portland		52	3.166	164.632			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 52, circuit 3.166 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-07-08	Road America		25	6.437	160.925			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 25, circuit 6.437 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-07-22	Cleveland		42	3.389	142.338			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 42, circuit 3.389 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-08-06	Trois-Rivières		55	2.414	132.770			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 55, circuit 2.414 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-08-12	Watkins Glen		42	3.949	165.858			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 42, circuit 3.949 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-08-27	Road Atlanta		40	4.055	162.200			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 40, circuit 4.055 km; date from source (usroad has none); distance computed
+Trans-Am	1995	1995-10-07	Sears Point		40	4.060	162.400			computed	https://www.racingyears.com/results/1995/Trans-Am	racingyears.com laps 40, circuit 4.060 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-02-25	St. Petersburg		63	2.720	171.360			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 63, circuit 2.720 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-03-16	Homestead		46	2.253	103.638			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 46, circuit 2.253 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-04-14	Long Beach		58	2.688	155.904			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 58, circuit 2.688 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-04-21	Phoenix		65	1.609	104.585			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 65, circuit 1.609 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-05-19	Mosport Park		40	3.957	158.280			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 40, circuit 3.957 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-05-27	Lime Rock Park		66	2.462	162.492			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 66, circuit 2.462 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-06-08	Detroit		48	3.379	162.192			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 48, circuit 3.379 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-06-29	Cleveland		42	3.389	142.338			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 42, circuit 3.389 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-07-07	Minneapolis		63	2.575	162.225			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 63, circuit 2.575 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-08-04	Trois-Rivières		55	2.414	132.770			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 55, circuit 2.414 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-08-10	Watkins Glen		42	3.949	165.858			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 42, circuit 3.949 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-08-17	Road America		25	6.437	160.925			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 25, circuit 6.437 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-09-01	Dallas		77	1.931	148.687			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 77, circuit 1.931 km; date from source (usroad has none); distance computed
+Trans-Am	1996	1996-09-22	Reno		75	2.044	153.300			computed	https://www.racingyears.com/results/1996/Trans-Am	racingyears.com laps 75, circuit 2.044 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-02-23	St. Petersburg		67	2.720	182.240			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 67, circuit 2.720 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-04-19	Phoenix		67	1.609	107.803			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 67, circuit 1.609 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-05-26	Lime Rock Park		66	2.462	162.492			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 66, circuit 2.462 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-06-07	Detroit		48	3.379	162.192			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 48, circuit 3.379 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-06-15	Mid-Ohio		45	3.635	163.575			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 45, circuit 3.635 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-07-06	Minneapolis		63	2.575	162.225			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 63, circuit 2.575 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-07-12	Cleveland		42	3.389	142.338			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 42, circuit 3.389 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-08-03	Trois-Rivières		55	2.414	132.770			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 55, circuit 2.414 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-08-09	Watkins Glen		42	3.949	165.858			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 42, circuit 3.949 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-08-16	Road America		25	6.437	160.925			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 25, circuit 6.437 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-08-31	Mosport Park		40	3.957	158.280			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 40, circuit 3.957 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-09-27	Pikes Peak		73	2.157	157.461			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 73, circuit 2.157 km; date from source (usroad has none); distance computed
+Trans-Am	1997	1997-10-18	Reno		75	2.044	153.300			computed	https://www.racingyears.com/results/1997/Trans-Am	racingyears.com laps 75, circuit 2.044 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-04-05	Long Beach		52	2.688	139.776			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 52, circuit 2.688 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-05-17	Homestead		45	2.253	101.385			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 45, circuit 2.253 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-05-25	Lime Rock Park		66	2.462	162.492			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 66, circuit 2.462 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-06-06	Detroit		42	3.379	141.918			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 42, circuit 3.379 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-06-14	Mid-Ohio		45	3.635	163.575			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 45, circuit 3.635 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-06-28	Minneapolis		63	2.575	162.225			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 63, circuit 2.575 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-07-11	Cleveland		42	3.389	142.338			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 42, circuit 3.389 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-07-26	Grand Rapids		64	2.543	162.752			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 64, circuit 2.543 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-08-02	Trois-Rivières		55	2.414	132.770			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 55, circuit 2.414 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-08-09	Watkins Glen		42	3.949	165.858			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 42, circuit 3.949 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-08-16	Road America		25	6.437	160.925			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 25, circuit 6.437 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-09-27	Pikes Peak		73	2.157	157.461			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 73, circuit 2.157 km; date from source (usroad has none); distance computed
+Trans-Am	1998	1998-10-03	Houston		60	2.457	147.420			computed	https://www.racingyears.com/results/1998/Trans-Am	racingyears.com laps 60, circuit 2.457 km; date from source (usroad has none); distance computed
+Trans-Am	1999	1999-04-18	Long Beach street circuit		33	2.688	88.704			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 33, circuit 2.688 km; distance computed
+Trans-Am	1999	1999-05-23	Mosport International Raceway		40	3.957	158.280			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 40, circuit 3.957 km; distance computed
+Trans-Am	1999	1999-05-31	Lime Rock Park		66	2.462	162.492			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 66, circuit 2.462 km; distance computed
+Trans-Am	1999	1999-06-06	Mid-Ohio Sports Car Course		45	3.635	163.575			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 45, circuit 3.635 km; distance computed
+Trans-Am	1999	1999-07-10	Road America		25	6.437	160.925			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 25, circuit 6.437 km; distance computed
+Trans-Am	1999	1999-07-25	Road Atlanta		40	4.088	163.520			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 40, circuit 4.088 km; distance computed
+Trans-Am	1999	1999-08-01	Circuit Trois-Rivières		55	2.414	132.770			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 55, circuit 2.414 km; distance computed
+Trans-Am	1999	1999-08-07	Belle Isle Park		26	3.379	87.854			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 26, circuit 3.379 km; distance computed
+Trans-Am	1999	1999-08-29	Grand Rapids street circuit		64	2.543	162.752			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 64, circuit 2.543 km; distance computed
+Trans-Am	1999	1999-09-04	Vancouver street circuit		58	2.867	166.286			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 58, circuit 2.867 km; distance computed
+Trans-Am	1999	1999-09-25	Houston street circuit		62	2.457	152.334			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 62, circuit 2.457 km; distance computed
+Trans-Am	1999	1999-10-03	Pikes Peak International Raceway		74	2.157	159.618			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 74, circuit 2.157 km; distance computed
+Trans-Am	1999	1999-10-17	Sebring International Raceway		27	6.021	162.567			computed	https://www.racingyears.com/results/1999/Trans-Am	racingyears.com laps 27, circuit 6.021 km; distance computed
+IRL	1996	1996-08-18	New Hampshire International Speedway	True Value 200	200	1.703	341.181			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.058 mi lap, 212 mi race, converted to km)
+IRL	1996	1996-09-15	Las Vegas Motor Speedway	Las Vegas 500K	200	2.414	482.803			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.500 mi lap, 300 mi race, converted to km)
+IRL	1997	1997-01-25	Walt Disney World Speedway	Indy 200 at Walt Disney World	149	1.609	239.792			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 149 mi race, converted to km); shortened race: 149 laps/149 miles
+IRL	1997	1997-03-23	Phoenix International Raceway	Phoenix 200	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1997	1997-05-27	Indianapolis Motor Speedway	81st Indianapolis 500	200	4.023	804.672			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (2.500 mi lap, 500 mi race, converted to km); racingyears dates it May 29
+IRL	1997	1997-06-07	Texas Motor Speedway	True Value 500	208	2.342	487.631			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.455 mi lap, 303 mi race, converted to km)
+IRL	1997	1997-06-29	Pikes Peak International Raceway	Samsonite 200	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1997	1997-07-27	Charlotte Motor Speedway	VisionAire 500	208	2.414	502.115			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.500 mi lap, 312 mi race, converted to km); racing-reference/racingyears date race Jul 26
+IRL	1997	1997-08-17	New Hampshire International Speedway	Pennzoil 200	200	1.703	341.181			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.058 mi lap, 212 mi race, converted to km)
+IRL	1997	1997-10-11	Las Vegas Motor Speedway	Las Vegas 500K	208	2.414	502.115			stated	https://www.racing-reference.info/season-stats/1997/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.500 mi lap, 312 mi race, converted to km)
+IRL	1998	1998-01-24	Walt Disney World Speedway	Indy 200 at Walt Disney World	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1998	1998-03-22	Phoenix International Raceway	Dura Lube 200	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1998	1998-05-24	Indianapolis Motor Speedway	82nd Indianapolis 500	200	4.023	804.672			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (2.500 mi lap, 500 mi race, converted to km)
+IRL	1998	1998-06-06	Texas Motor Speedway	True Value 500	208	2.342	487.631			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.455 mi lap, 303 mi race, converted to km)
+IRL	1998	1998-06-28	New Hampshire International Speedway	New England 200	200	1.703	341.181			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.058 mi lap, 212 mi race, converted to km)
+IRL	1998	1998-07-19	Dover International Speedway	Pep Boys 400K	248	1.609	399.117			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 248 mi race, converted to km)
+IRL	1998	1998-07-25	Charlotte Motor Speedway	VisionAire 500K	208	2.414	502.115			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.500 mi lap, 312 mi race, converted to km)
+IRL	1998	1998-08-16	Pikes Peak International Raceway	Radisson 200	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1998	1998-08-29	Atlanta Motor Speedway	Atlanta 500 Classic	208	2.478	514.990			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.540 mi lap, 320 mi race, converted to km)
+IRL	1998	1998-09-20	Texas Motor Speedway	Lone Star 500	208	2.342	487.631			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.455 mi lap, 303 mi race, converted to km)
+IRL	1998	1998-10-11	Las Vegas Motor Speedway	Las Vegas 500K	208	2.414	502.115			stated	https://www.racing-reference.info/season-stats/1998/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.500 mi lap, 312 mi race, converted to km)
+IRL	1999	1999-01-24	Walt Disney World Speedway	TransWorld Diversified Services Indy 200	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1999	1999-03-28	Phoenix International Raceway	MCI WorldCom 200	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1999	1999-05-30	Indianapolis Motor Speedway	Indianapolis 500	200	4.023	804.672			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (2.500 mi lap, 500 mi race, converted to km)
+IRL	1999	1999-06-12	Texas Motor Speedway	Longhorn 500	208	2.342	487.631			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.455 mi lap, 303 mi race, converted to km)
+IRL	1999	1999-06-27	Pikes Peak International Raceway	Radisson 200	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1999	1999-07-17	Atlanta Motor Speedway	Kobalt Mechanics Tools 500	208	2.478	514.990			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.540 mi lap, 320 mi race, converted to km)
+IRL	1999	1999-08-01	Dover International Speedway	MBNA Mid-Atlantic 200	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1999	1999-08-29	Pikes Peak International Raceway	Colorado Indy 200	200	1.609	321.869			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.000 mi lap, 200 mi race, converted to km)
+IRL	1999	1999-09-26	Las Vegas Motor Speedway	Vegas.com 500	208	2.414	502.115			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.500 mi lap, 312 mi race, converted to km)
+IRL	1999	1999-10-17	Texas Motor Speedway	Mall.com 500	208	2.342	487.631			stated	https://www.racing-reference.info/season-stats/1999/O	laps racingyears.com; lap length and stated miles racing-reference.info (1.455 mi lap, 303 mi race, converted to km)

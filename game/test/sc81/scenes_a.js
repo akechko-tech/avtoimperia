@@ -3,14 +3,14 @@
 const lcolor=(c)=>SC.lin(c);
 // ---------- Ле-Ман · 1966 (ночь, трасса, боксы, трибуны) ----------
 SC.scenes.fordfer=function(r){const lights=[],pools=[],cones=[];
-  const GT={lg:'fd_gt40',paint:'#14171d',y:1966},FE={lg:'h80_ferrari_105',paint:'#c0141c',y:1966};
+  const GT={lg:'fd_gt40',paint:'#14171d',y:1966,spec:{nv:1}},FE={lg:'h80_ferrari_105',paint:'#c0141c',y:1966,spec:{style:'sport',mq:1}};
   const A=[{x:-2.8,z:0.6,yaw:0.8},{x:2.8,z:0.6,yaw:-0.8}];
   A.forEach(a=>{const f=[Math.sin(a.yaw),Math.cos(a.yaw)];cones.push({from:[a.x+f[0]*2.0,0.62,a.z+f[1]*2.0],dir:[f[0],0,f[1]],len:10,w0:0.7,w1:3.0,a:0.2,c:[255,238,200]});});
   return {
     cam:{eye:[0.2,1.2,10.6],tgt:[0,1.2,0],fov:34,far:800,shift:-0.1},
     L:{sun:v3n([-0.3,0.7,0.6]),sunC:[0.8,0.72,0.56],skyC:[0.07,0.09,0.17],gndC:[0.035,0.032,0.04],hzC:[0.07,0.09,0.17],zeC:[0.02,0.035,0.09],fogD:0.004,exp:1.05},
     sh:{c:[0,0,-4],S:26},
-    cars:[Object.assign({car:GT,lamps:[0.3,1,0,0]},A[0]),Object.assign({car:FE,lamps:[0.3,1,0,0]},A[1])],
+    cars:[Object.assign({car:GT,roofFix:0.88,lamps:[0.3,1,0,0]},A[0]),Object.assign({car:FE,lamps:[0.3,1,0,0]},A[1])],
     env(mb,rnd){
       H.patch(mb,-110,-130,110,40,1.6,'#25272c',0.09,MID.matte,0,rnd);
       for(let x=-108;x<108;x+=3.2)pBox(mb,x,0.003,-7.6,1.1,0.01,0.14,(Math.floor(x/3.2)%2?'#c4161c':'#e9e6df'),MID.matte);
@@ -66,11 +66,11 @@ function salonEnv(mb,rnd,o,lights,pools){
 function salonFloor(fb,rnd){H.patch(fb,-44,-19,44,24,2.2,'#25272d',0.12,170,0,rnd);}
 const salonL=()=>({sun:v3n([-0.3,0.85,0.45]),sunC:[1.1,1.04,0.94],skyC:[0.36,0.35,0.35],gndC:[0.1,0.09,0.09],hzC:[0.1,0.09,0.1],zeC:[0.2,0.2,0.22],fogD:0.0,exp:1.0});
 SC.scenes.lambofer=function(r){const lights=[],pools=[];
-  const MI={lg:'lb_miura',paint:'#d9a21b',y:1966},FE={lg:'h80_ferrari_104',paint:'#c0141c',y:1964};
+  const MI={lg:'lb_miura',paint:'#d9a21b',y:1966,spec:{nv:1}},FE={lg:'h80_ferrari_104',paint:'#c0141c',y:1964};
   for(const x of [-3.5,3.5])pools.push({p:[x,0.3,0.4],r:5,rz:4,a:0.22,c:[255,235,200]});
   for(let x=-30;x<=30;x+=5)for(const z of [-10,-3,4])lights.push({p:[x,10.1,z],r:z>0?2.5:1.2,a:0.6,c:[255,244,224]});
   return {cam:{eye:[0,1.35,10.8],tgt:[0,1.15,0],fov:33,far:200,shift:-0.04},L:salonL(),sh:{c:[0,0,0],S:14},floorY:0,
-    cars:[{car:MI,x:3.5,z:0.3,yaw:-0.82,y:0.27},{car:FE,x:-3.5,z:0.3,yaw:0.82,y:0.27}],
+    cars:[{car:MI,roofFix:0.88,x:3.5,z:0.3,yaw:-0.82,y:0.27},{car:FE,x:-3.5,z:0.3,yaw:0.82,y:0.27}],
     env(mb,rnd){salonEnv(mb,rnd,{y:1966,seed:'g',wall:'#232c3d',panels:[{x:-14,y:2.5,w:9,h:7,c:'#7a1a22'},{x:0,y:2.5,w:9,h:7,c:'#c9c2ae'},{x:14,y:2.5,w:9,h:7,c:'#1b3f78'}],
       plat:[{x:-3.5,z:0.3,r:2.9},{x:3.5,z:0.3,r:2.9}],hang:[{x:-10,z:-10,y:8,h:3,w:4,c:'#b8322a'},{x:10,z:-10,y:8,h:3,w:4,c:'#2a5aa8'}],
       rope:[[[-9,5],[-9,8],[-5,8.6]],[[9,5],[9,8],[5,8.6]]],people:[[-8,-3.5,0.5],[8.5,-4,-0.6],[-1.3,-5.5,0.1,'town'],[1.5,-6,0.2],[-12,-1,0.9],[12,0,-0.8,'town']]},lights,pools);},

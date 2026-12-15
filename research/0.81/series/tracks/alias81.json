@@ -1,0 +1,356 @@
+{
+"鈴鹿サーキット (Suzuka)": [
+[
+5760,
+"m81s_suzuka"
+],
+[
+3448,
+"m81s_suzuka_east_circuit_3470"
+]
+],
+"鈴鹿 (Suzuka)": [
+[
+5760,
+"m81s_suzuka"
+]
+],
+"鈴鹿サーキット": [
+[
+5760,
+"m81s_suzuka"
+],
+[
+3448,
+"m81s_suzuka_east_circuit_3470"
+]
+],
+"鈴鹿サーキット (東コース)": [
+[
+2216,
+"m81s_suzuka_east_circuit"
+]
+],
+"富士スピードウェイ": [
+[
+4488,
+"m81c_fuji"
+]
+],
+"西日本サーキット (Nishinihon/Mine)": [
+[
+3288,
+"m81s_mine"
+]
+],
+"西日本サーキット": [
+[
+3288,
+"m81s_mine"
+]
+],
+"Nishinihon (Mine)": [
+[
+3288,
+"m81s_mine"
+]
+],
+"西日本 (Nishinihon/Mine)": [
+[
+3288,
+"m81s_mine"
+]
+],
+"Bristol International Speedway": [
+[
+832,
+"m81s_bristol_international_raceway"
+]
+],
+"Sandown Park": [
+[
+3104,
+"m81s_sandown"
+]
+],
+"Homestead": [
+[
+2400,
+"m81s_homestead_miami_speedway"
+]
+],
+"十勝インターナショナルスピードウェイ": [
+[
+1672,
+"m81s_tokachi"
+],
+[
+3376,
+"m81s_tokachi_3410"
+],
+[
+5056,
+"m81s_tokachi_international_speedway"
+]
+],
+"スポーツランドSUGO": [
+[
+3584,
+"m81s_sportsland_sugo"
+]
+],
+"オートポリス": [
+[
+4584,
+"m81s_autopolis"
+]
+],
+"Silver Jubilee Trophy Adelaide International Raceway": [
+[
+2432,
+"m81s_adelaide_international_raceway"
+],
+[
+1800,
+"m81s_rothmans_250_adelaide_international_race"
+]
+],
+"Mazda Dealers of South AUS Race Adelaide International Raceway": [
+[
+2432,
+"m81s_adelaide_international_raceway"
+],
+[
+1800,
+"m81s_rothmans_250_adelaide_international_race"
+]
+],
+"Alemannenring": [
+[
+2861,
+"m81r_alemannenring",
+1991,
+1995
+]
+],
+"Mount Panorama Circuit": [
+[
+6156,
+"m81r_bathurst_1938",
+1938,
+1986
+],
+[
+6197,
+"m81r_bathurst_1987",
+1987,
+1999
+]
+],
+"FAI 1000 Mount Panorama Circuit": [
+[
+6156,
+"m81r_bathurst_1938",
+1938,
+1986
+],
+[
+6197,
+"m81r_bathurst_1987",
+1987,
+1999
+]
+],
+"Detroit": [
+[
+4089,
+"m81r_detroit_1983",
+1983,
+1991
+]
+],
+"Detroit Street Circuit": [
+[
+4089,
+"m81r_detroit_1983",
+1983,
+1991
+]
+],
+"Long Beach street circuit": [
+[
+2692,
+"m81r_long_beach_1984",
+1984,
+1986
+],
+[
+2669,
+"m81r_long_beach_1987",
+1987,
+1991
+],
+[
+2510,
+"m81r_long_beach_1992",
+1992,
+1998
+],
+[
+3014,
+"m81r_long_beach_1999",
+1999,
+1999
+]
+],
+"Long Beach": [
+[
+2692,
+"m81r_long_beach_1984",
+1984,
+1986
+],
+[
+2669,
+"m81r_long_beach_1987",
+1987,
+1991
+],
+[
+2510,
+"m81r_long_beach_1992",
+1992,
+1998
+],
+[
+3014,
+"m81r_long_beach_1999",
+1999,
+1999
+]
+],
+"Long Beach Street Circuit": [
+[
+2692,
+"m81r_long_beach_1984",
+1984,
+1986
+],
+[
+2669,
+"m81r_long_beach_1987",
+1987,
+1991
+],
+[
+2510,
+"m81r_long_beach_1992",
+1992,
+1998
+],
+[
+3014,
+"m81r_long_beach_1999",
+1999,
+1999
+]
+],
+"Autodromo dell'Umbria": [
+[
+1590,
+"m81r_magione_1973",
+1973,
+1993
+],
+[
+2475,
+"m81r_magione_1994",
+1994,
+1999
+]
+],
+"Autodromo di Magione": [
+[
+1590,
+"m81r_magione_1973",
+1973,
+1993
+],
+[
+2475,
+"m81r_magione_1994",
+1994,
+1999
+]
+],
+"Magione": [
+[
+1590,
+"m81r_magione_1973",
+1973,
+1993
+],
+[
+2475,
+"m81r_magione_1994",
+1994,
+1999
+]
+],
+"Mantorp Park": [
+[
+3101,
+"m81r_mantorp",
+1981,
+1999
+]
+],
+"Norisring": [
+[
+2258,
+"m81r_norisring",
+1972,
+1999
+]
+],
+"Pau": [
+[
+2790,
+"m81r_pau",
+1935,
+1999
+]
+],
+"Grand Prix de Pau": [
+[
+2790,
+"m81r_pau",
+1935,
+1999
+]
+],
+"Surfers Paradise street circuit": [
+[
+4544,
+"m81r_surfers_street",
+1991,
+1999
+]
+],
+"Exhibition Place / Toronto street circuit": [
+[
+2939,
+"m81r_toronto",
+1986,
+1999
+]
+],
+"Toronto": [
+[
+2939,
+"m81r_toronto",
+1986,
+1999
+]
+]
+}

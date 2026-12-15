@@ -1,0 +1,153 @@
+track	canonical	lat	lon	exists	type	layouts	osm_hint	source_url	notes
+Daytona International Speedway	Daytona International Speedway	29.18556	-81.06944	yes	mixed	1959-1999:oval:4.023 | 1959-1974:Sports car course:6.132 | 1975-1983:Sports car course:6.180 | 1984:Sports car course:6.228 | 1985-1999:Sports car course:5.729	Daytona International Speedway	https://en.wikipedia.org/wiki/Daytona_International_Speedway	opened 1959
+Michigan International Speedway	Michigan International Speedway	42.06639	-84.24139	yes	mixed	1968-1999:oval:3.219 | 1968-1999:Infield road course:3.058 | 1968-1994:Extended road course:5.327	Michigan International Speedway	https://en.wikipedia.org/wiki/Michigan_International_Speedway	
+Martinsville Speedway	Martinsville Speedway	36.63389	-79.85111	yes	oval_paved	1949-1999:oval:0.847		https://en.wikipedia.org/wiki/Martinsville_Speedway	opened 1947, dirt until 1955 (not verified in fetched text)
+Darlington Raceway	Darlington Raceway	34.29562	-79.90596	yes	oval_paved	1953-1999:oval:2.198		https://en.wikipedia.org/wiki/Darlington_Raceway	opened 1950; 1950-52 layout length not sourced
+Wisconsin State Fair Park Speedway (Milwaukee Mile)	Milwaukee Mile	43.02000	-88.01000	yes	oval_paved	1954-1999:paved oval:1.633	Milwaukee Mile	https://en.wikipedia.org/wiki/Milwaukee_Mile	Wisconsin State Fair Park; dirt before 1954; NASCAR used 1.609, CART 1.661 (1997-2006)
+North Wilkesboro Speedway	North Wilkesboro Speedway	36.14222	-81.07250	yes	oval_paved	1949-1996:oval:1.006		https://en.wikipedia.org/wiki/North_Wilkesboro_Speedway	closed 1996, reopened 2010/2022
+Charlotte Motor Speedway	Charlotte Motor Speedway	35.35250	-80.68250	yes	oval_paved	1960-1999:oval:2.414		https://en.wikipedia.org/wiki/Charlotte_Motor_Speedway	1.5 mi (2.4 km per source); located in Concord NC; infield road course layouts not sourced
+Riverside International Raceway	Riverside International Raceway	33.93339	-117.27228	no	road	1957-1968:Original Grand Prix:5.230 | 1969-1989:Sports Car Short Course:4.099		https://en.wikipedia.org/wiki/Riverside_International_Raceway	closed 1989, built over (mall/housing); a 4.216 km layout also listed (name not captured)
+Atlanta International Raceway	Atlanta Motor Speedway	33.38349	-84.31786	yes	oval_paved	1997-1999:quad-oval:2.478		https://en.wikipedia.org/wiki/Atlanta_Motor_Speedway	Hampton GA; earlier 1.522 mi oval lengths not captured
+Road America	Road America	43.79750	-87.99389	yes	road			https://en.wikipedia.org/wiki/Road_America	lengths not captured
+Bristol International Speedway	Bristol Motor Speedway	36.51560	-82.25690	yes	oval_paved			https://en.wikipedia.org/wiki/Bristol_Motor_Speedway	lengths not captured (0.533 mi concrete/asphalt oval)
+North Carolina Motor Speedway	Rockingham Speedway	34.97418	-79.61042	yes	oval_paved	1965-1999:D-shaped oval:1.513	North Carolina Motor Speedway	https://en.wikipedia.org/wiki/North_Carolina_Speedway	
+Dover Downs International Speedway	Dover Motor Speedway	39.19000	-75.53000	yes	oval_paved	1969-1999:oval:1.609	Dover International Speedway	https://en.wikipedia.org/wiki/Dover_Motor_Speedway	
+Phoenix International Raceway	Phoenix Raceway	33.37475	-112.31115	yes	mixed	1969-1999:Dogleg oval:1.609 | 1991-1999:Road course:2.430 | 1969-1990:Exterior road course:3.219 | 1969-1990:Long road course:4.345 | 1969-1990:Short road course:2.253	Phoenix International Raceway	https://en.wikipedia.org/wiki/Phoenix_Raceway	
+Mid-Ohio Sports Car Course	Mid-Ohio Sports Car Course	40.69000	-82.63600	yes	road	1967-1989:Original:3.862 | 1990-1999:Second road course:3.634	Mid-Ohio Sports Car Course	https://en.wikipedia.org/wiki/Mid-Ohio_Sports_Car_Course	1990 chicane-less layout 2.258 mi; original layout 2.400 mi since 1963
+Pocono International Raceway	Pocono Raceway	41.06110	-75.50840	yes	mixed	1971-1999:tri-oval:4.023		https://en.wikipedia.org/wiki/Pocono_Raceway	tri-oval since 1971; imsa/nascar road layout not captured
+Watkins Glen International	Watkins Glen International	42.33700	-76.92700	yes	road	1992-1999:Grand Prix with inner loop chicane:5.552		https://en.wikipedia.org/wiki/Watkins_Glen_International	other layouts (1957-91) lengths not captured; 1953 village circuit 7.403 km outside our years
+Road Atlanta	Road Atlanta	34.14667	-83.81778	yes	road	1998-1999:Grand Prix:4.088		https://en.wikipedia.org/wiki/Road_Atlanta	earlier (1970-97) lengths not captured
+Trenton International Speedway	Trenton Speedway	40.23903	-74.71708	no	oval_paved	1968-1979:kidney-bean oval:2.414	Trenton International Speedway	https://en.wikipedia.org/wiki/Trenton_International_Speedway	closed 1980; fairgrounds closed 1983; earlier 1 mi oval lengths not captured
+Laguna Seca Raceway	Laguna Seca	36.58417	-121.75361	yes	road	1966-1987:Original:3.058 | 1988-1995:Grand Prix:3.563 | 1996-1999:Grand Prix:3.602	WeatherTech Raceway Laguna Seca	https://en.wikipedia.org/wiki/Laguna_Seca	
+Langhorne Speedway	Langhorne Speedway	40.17822	-74.88460	no	oval_dirt			https://en.wikipedia.org/wiki/Langhorne_Speedway	demolished (shopping centre); lengths not captured
+Lime Rock Park	Lime Rock Park	41.92769	-73.38360	yes	road	1967-1999:Grand Prix:2.462		https://en.wikipedia.org/wiki/Lime_Rock_Park	
+Columbia Speedway	Columbia Speedway	33.95833	-81.07778	no	oval_dirt			https://en.wikipedia.org/wiki/Columbia_Speedway	closed 1971? (not verified)
+Nashville Speedway	Nashville Fairgrounds Speedway	36.13056	-86.76222	yes	oval_paved		Fairgrounds Speedway	https://en.wikipedia.org/wiki/Nashville_Fairgrounds_Speedway	wiki redirect from 'Fairgrounds Speedway'; length not captured
+Richmond Fairgrounds Raceway	Richmond Raceway	37.59169	-77.42091	yes	oval_paved		Richmond International Raceway	https://en.wikipedia.org/wiki/Richmond_Raceway	
+Alabama International Motor Speedway	Talladega Superspeedway	33.56611	-86.07000	yes	mixed	1969-1999:tri-oval:4.281 | 1969-1989:Road course:6.437	Alabama International Motor Speedway	https://en.wikipedia.org/wiki/Talladega_Superspeedway	'Alabama International Motor Speedway' = same venue; road course 4.0 mi
+Portland International Raceway	Portland International Raceway	45.59694	-122.69583	yes	road			https://en.wikipedia.org/wiki/Portland_International_Raceway	lengths not captured; 1909 row is probably a data error (road racing in Portland)
+Hickory Speedway	Hickory Motor Speedway	35.69583	-81.26944	yes	oval_paved			https://en.wikipedia.org/wiki/Hickory_Motor_Speedway	
+Asheville-Weaverville Speedway	Asheville-Weaverville Speedway	35.74038	-82.55779	no	oval_dirt			https://en.wikipedia.org/wiki/Asheville%E2%80%93Weaverville_Speedway	
+Illinois State Fairgrounds	Illinois State Fairgrounds	39.83600	-89.64200	yes	oval_dirt			https://en.wikipedia.org/wiki/Illinois_State_Fair	coords = fairgrounds (Springfield Mile); lengths not captured
+Sebring International Raceway	Sebring International Raceway	27.45500	-81.35000	yes	road	1987-1990:5th variation:6.614 | 1999:GP road course:6.019		https://en.wikipedia.org/wiki/Sebring_International_Raceway	airport circuit; other variations not captured
+Ontario Motor Speedway	Ontario Motor Speedway	34.07222	-117.56722	no	mixed			https://en.wikipedia.org/wiki/Ontario_Motor_Speedway	demolished 1980; lengths not captured
+Suzuka	Suzuka Circuit	34.84170	136.53890	yes	road		Suzuka Circuit	https://en.wikipedia.org/wiki/Suzuka_Circuit	lengths not captured
+Bowman Gray Stadium	Bowman Gray Stadium	36.08278	-80.22222	yes	oval_paved			https://en.wikipedia.org/wiki/Bowman_Gray_Stadium	football stadium quarter-mile track
+Arizona State Fairgrounds	Arizona State Fairgrounds	33.46944	-112.09750	partly	oval_dirt			https://en.wikipedia.org/wiki/Arizona_State_Fairgrounds	dirt mile; lengths not captured
+Greenville-Pickens Speedway	Greenville-Pickens Speedway	34.83333	-82.50028	yes	oval_paved			https://en.wikipedia.org/wiki/Greenville-Pickens_Speedway	
+New York State Fairgrounds (Syracuse Mile)	New York State Fairgrounds (Syracuse Mile)			yes	oval_dirt			https://en.wikipedia.org/wiki/Syracuse_Mile	coords not returned by API
+California State Fairgrounds	California State Fairgrounds			partly	oval_dirt				page not found by title
+Talladega Superspeedway	Talladega Superspeedway	33.56611	-86.07000	yes	mixed	1969-1999:tri-oval:4.281 | 1969-1989:Road course:6.437	Alabama International Motor Speedway	https://en.wikipedia.org/wiki/Talladega_Superspeedway	'Alabama International Motor Speedway' = same venue; road course 4.0 mi
+Mosport Park	Canadian Tire Motorsport Park	44.05000	-78.67778	yes	road		Mosport	https://en.wikipedia.org/wiki/Canadian_Tire_Motorsport_Park	Mosport Park; lengths not captured
+Orange Speedway	Orange Speedway	36.07306	-79.08250	no	oval_dirt		Occoneechee Speedway	https://en.wikipedia.org/wiki/Occoneechee_Speedway	Occoneechee (1949-53) and Orange Speedway (1954-68) = same site, Hillsborough NC; Orange Speedway coords are from Occoneechee article
+DuQuoin State Fairgrounds	Du Quoin State Fairgrounds			yes	oval_dirt				page not found by title
+Piedmont Interstate Fairgrounds	Piedmont Interstate Fairgrounds	34.95953	-81.95478	no	oval_dirt			https://en.wikipedia.org/wiki/Piedmont_Interstate_Fairgrounds	
+Fuji	Fuji Speedway	35.37167	138.92667	yes	road		Fuji Speedway	https://en.wikipedia.org/wiki/Fuji_Speedway	lengths not captured
+Richmond International Raceway	Richmond Raceway	37.59169	-77.42091	yes	oval_paved		Richmond International Raceway	https://en.wikipedia.org/wiki/Richmond_Raceway	
+Sears Point Raceway	Sonoma Raceway	38.16083	-122.45500	yes	road		Sears Point	https://en.wikipedia.org/wiki/Sonoma_Raceway	Sears Point Raceway/Infineon; long circuit 4.056 km (2002-), earlier layouts not captured
+Texas World Speedway	Texas World Speedway	30.53700	-96.22100	no	mixed			https://en.wikipedia.org/wiki/Texas_World_Speedway	demolished 2017-2018; lengths not captured
+Atlanta Motor Speedway	Atlanta Motor Speedway	33.38349	-84.31786	yes	oval_paved	1997-1999:quad-oval:2.478		https://en.wikipedia.org/wiki/Atlanta_Motor_Speedway	Hampton GA; earlier 1.522 mi oval lengths not captured
+Elgin road course	Elgin road course			no	street			https://en.wikipedia.org/wiki/Elgin_Road_Races	public-roads course 1910-1920; coords not available
+Charlotte Speedway	Charlotte Speedway	35.23852	-80.94376	no	oval_dirt			https://en.wikipedia.org/wiki/Charlotte_Speedway	
+Indiana State Fairgrounds	Indiana State Fairgrounds	39.82995	-86.13436	partly	oval_dirt			https://en.wikipedia.org/wiki/Indiana_State_Fair	coords = fairgrounds; lengths not captured
+Burke Lakefront Airport	Burke Lakefront Airport	41.51750	-81.68333	yes	street		Burke Lakefront Airport	https://en.wikipedia.org/wiki/Cleveland_Burke_Lakefront_Airport	airport temporary circuit; Grand Prix of Cleveland
+Atlantic Rural Fairgrounds	Richmond Fairgrounds Raceway	37.59169	-77.42091	yes	oval_paved		Richmond International Raceway	https://en.wikipedia.org/wiki/Richmond_Raceway	'Atlantic Rural Fairgrounds' (Richmond) = Richmond Fairgrounds Raceway site; same coords as Richmond Raceway
+Sears Point	Sonoma Raceway	38.16083	-122.45500	yes	road		Sears Point	https://en.wikipedia.org/wiki/Sonoma_Raceway	Sears Point Raceway/Infineon; long circuit 4.056 km (2002-), earlier layouts not captured
+Nürburgring	Nürburgring			yes	road		Nürburgring		coords API gave no coordinates for title; lengths not captured
+Tacoma Speedway	Tacoma Speedway	47.17500	-122.49700	no	oval_paved			https://en.wikipedia.org/wiki/Tacoma_Speedway	board track 1912-1922
+Altoona Speedway	Altoona Speedway			no	oval_paved				Tipton, Indiana board track; no coords found
+Long Beach street circuit	Long Beach street circuit	33.76639	-118.19278	yes	street			https://en.wikipedia.org/wiki/Grand_Prix_of_Long_Beach	
+New Hampshire International Speedway	New Hampshire International Speedway	43.36226	-71.46125	yes	oval_paved		New Hampshire Motor Speedway	https://en.wikipedia.org/wiki/New_Hampshire_Motor_Speedway	Loudon; lengths not captured
+Southern States Fairgrounds	Southern States Fairgrounds			no	oval_dirt				no Wikipedia page
+Santa Monica road course	Santa Monica road course			no	street				public-road course; no coordinates
+Nazareth Speedway	Nazareth Speedway	40.72800	-75.31900	no	oval_paved			https://en.wikipedia.org/wiki/Nazareth_Speedway	closed 2004
+Watkins Glen	Watkins Glen International	42.33700	-76.92700	yes	road	1992-1999:Grand Prix with inner loop chicane:5.552		https://en.wikipedia.org/wiki/Watkins_Glen_International	other layouts (1957-91) lengths not captured; 1953 village circuit 7.403 km outside our years
+Mosport	Canadian Tire Motorsport Park	44.05000	-78.67778	yes	road		Mosport	https://en.wikipedia.org/wiki/Canadian_Tire_Motorsport_Park	Mosport Park; lengths not captured
+Circuit Paul Ricard	Circuit Paul Ricard	43.25056	5.79167	yes	road			https://en.wikipedia.org/wiki/Circuit_Paul_Ricard	lengths not captured
+Portland	Portland International Raceway	45.59694	-122.69583	yes	road			https://en.wikipedia.org/wiki/Portland_International_Raceway	lengths not captured; 1909 row is probably a data error (road racing in Portland)
+Brainerd	Brainerd International Raceway	46.41707	-94.27314	yes	road		Brainerd International Raceway	https://en.wikipedia.org/wiki/Brainerd_International_Raceway	
+Exhibition Place / Toronto street circuit	Exhibition Place	43.63278	-79.41611	yes	street			https://en.wikipedia.org/wiki/Exhibition_Place	Toronto street circuit (Molson Indy); lengths not captured
+Lakewood Speedway	Lakewood Speedway	33.70200	-84.39000	no	oval_dirt			https://en.wikipedia.org/wiki/Lakewood_Speedway	Atlanta state fairgrounds dirt mile
+Pocono Raceway	Pocono Raceway	41.06110	-75.50840	yes	mixed	1971-1999:tri-oval:4.023		https://en.wikipedia.org/wiki/Pocono_Raceway	tri-oval since 1971; imsa/nascar road layout not captured
+Zolder	Circuit Zolder	50.98889	5.25556	yes	road			https://en.wikipedia.org/wiki/Circuit_Zolder	4.010 km is the 2002+ layout (outside our years); our-era length not captured
+Michigan State Fairgrounds Speedway	Michigan State Fairgrounds Speedway	42.44333	-83.11750	no	oval_dirt			https://en.wikipedia.org/wiki/Michigan_State_Fairgrounds_and_Expo_Center	Detroit dirt mile
+Wilson Speedway	Wilson Speedway	35.69900	-77.93000	no	oval_dirt			https://en.wikipedia.org/wiki/Wilson_Speedway	
+Augusta Speedway	Augusta Speedway	33.35667	-82.08722	no	oval_paved		Augusta International Raceway	https://en.wikipedia.org/wiki/Augusta_International_Raceway	wiki title Augusta International Raceway; match assumed
+Smoky Mountain Raceway	Smoky Mountain Raceway	35.63900	-84.10300	yes	oval_paved		Smoky Mountain Speedway	https://en.wikipedia.org/wiki/Smoky_Mountain_Speedway	
+Circuit Mont-Tremblant	Circuit Mont-Tremblant	46.18771	-74.60994	yes	road			https://en.wikipedia.org/wiki/Circuit_Mont-Tremblant	
+Mantorp Park	Mantorp Park	58.37194	15.28278	yes	road			https://en.wikipedia.org/wiki/Mantorp_Park	
+Trois-Rivières	Circuit Trois-Rivières	46.34750	-72.55861	yes	street			https://en.wikipedia.org/wiki/Circuit_Trois-Rivi%C3%A8res	street circuit
+Brands Hatch	Brands Hatch	51.35667	0.26250	yes	road	1998-1999:Grand Prix:3.916		https://en.wikipedia.org/wiki/Brands_Hatch	3.916 km is 2003+ layout; pre-2003 length not captured; Indy 1.944
+Streets of Miami	Streets of Miami			no	street				no page found
+Detroit street circuit (Belle Isle 1989-91 / 1992+)	Detroit street circuit	42.34028	-82.98667	yes	street			https://en.wikipedia.org/wiki/Belle_Isle_Park	coords = Belle Isle (1989-91, 1992+); downtown 1982-88 circuit not located
+Jarama (Madrid)	Circuito del Jarama			yes	road		Circuito del Jarama		title 'Jarama' is the river; use 'Circuito del Jarama'
+Vancouver street circuit	Vancouver street circuit	49.27611	-123.10667	no	street			https://en.wikipedia.org/wiki/Molson_Indy_Vancouver	Concord Pacific Place / Expo grounds
+Uniontown Speedway	Uniontown Speedway	39.87722	-79.71083	no	oval_paved			https://en.wikipedia.org/wiki/Uniontown_Speedway	board track
+Beach And Road Course	Daytona Beach and Road Course			no	street			https://en.wikipedia.org/wiki/Daytona_Beach_and_Road_Course	beach/road course; page has no coordinates
+South Boston Speedway	South Boston Speedway	36.70889	-78.86861	yes	oval_paved			https://en.wikipedia.org/wiki/South_Boston_Speedway	
+Savannah Speedway	Savannah Speedway			yes	oval_dirt			https://en.wikipedia.org/wiki/Savannah_Speedway	page has no coordinates
+Indianapolis Raceway Park	Indianapolis Raceway Park	39.81278	-86.34083	yes	mixed		Lucas Oil Indianapolis Raceway Park	https://en.wikipedia.org/wiki/Lucas_Oil_Indianapolis_Raceway_Park	
+Beltsville Speedway	Beltsville Speedway			no	oval_paved			https://en.wikipedia.org/wiki/Beltsville_Speedway	page has no coordinates
+Sears Point International Raceway	Sonoma Raceway	38.16083	-122.45500	yes	road		Sears Point	https://en.wikipedia.org/wiki/Sonoma_Raceway	Sears Point Raceway/Infineon; long circuit 4.056 km (2002-), earlier layouts not captured
+Detroit	Detroit street circuit	42.34028	-82.98667	yes	street			https://en.wikipedia.org/wiki/Belle_Isle_Park	coords = Belle Isle (1989-91, 1992+); downtown 1982-88 circuit not located
+Rambi Raceway	Rambi Raceway	33.74639	-78.95194	no	oval_dirt		Myrtle Beach Speedway	https://en.wikipedia.org/wiki/Myrtle_Beach_Speedway	Myrtle Beach Speedway is likely successor of Rambi Raceway; match assumed
+Middle Georgia Raceway	Middle Georgia Raceway	32.66889	-83.71276	no	oval_paved			https://en.wikipedia.org/wiki/Middle_Georgia_Raceway	
+Brainerd International Raceway	Brainerd International Raceway	46.41707	-94.27314	yes	road		Brainerd International Raceway	https://en.wikipedia.org/wiki/Brainerd_International_Raceway	
+Mid-Ohio	Mid-Ohio Sports Car Course	40.69000	-82.63600	yes	road	1967-1989:Original:3.862 | 1990-1999:Second road course:3.634	Mid-Ohio Sports Car Course	https://en.wikipedia.org/wiki/Mid-Ohio_Sports_Car_Course	1990 chicane-less layout 2.258 mi; original layout 2.400 mi since 1963
+Surfers Paradise street circuit	Surfers Paradise street circuit	-27.98972	153.42778	no	street			https://en.wikipedia.org/wiki/Surfers_Paradise_Street_Circuit	
+Sheepshead Bay Speedway	Sheepshead Bay Speedway	40.59222	-73.94722	no	oval_paved		Sheepshead Bay Race Track	https://en.wikipedia.org/wiki/Sheepshead_Bay_Race_Track	board track 1915-1919
+Beverly Hills Speedway	Beverly Hills Speedway	34.06611	-118.40222	no	oval_paved			https://en.wikipedia.org/wiki/Beverly_Hills_Speedway	board track
+Fresno Speedway	Fresno Speedway			no	oval_paved				no Wikipedia page
+Occoneechee Speedway	Orange Speedway	36.07306	-79.08250	no	oval_dirt		Occoneechee Speedway	https://en.wikipedia.org/wiki/Occoneechee_Speedway	Occoneechee (1949-53) and Orange Speedway (1954-68) = same site, Hillsborough NC; Orange Speedway coords are from Occoneechee article
+Monroe County Fairgrounds	Monroe County Fairgrounds			no	oval_dirt				Rochester NY; API returned Michigan page - rejected
+Trenton Speedway	Trenton Speedway	40.23903	-74.71708	no	oval_paved	1968-1979:kidney-bean oval:2.414	Trenton International Speedway	https://en.wikipedia.org/wiki/Trenton_International_Speedway	closed 1980; fairgrounds closed 1983; earlier 1 mi oval lengths not captured
+Fairgrounds Raceway	Fairgrounds Raceway	33.49778	-86.87139	no	oval_dirt		Birmingham International Raceway	https://en.wikipedia.org/wiki/Birmingham_International_Raceway	Birmingham AL; match assumed
+New Asheville Speedway	New Asheville Speedway	35.56582	-82.58135	yes	oval_paved			https://en.wikipedia.org/wiki/New_Asheville_Speedway	
+Langley Field Speedway	Langley Field Speedway			no	oval_paved		Langley Speedway	https://en.wikipedia.org/wiki/Langley_Speedway	page has no coordinates
+Bridgehampton Race Circuit	Bridgehampton Race Circuit	40.98000	-72.34111	partly	road			https://en.wikipedia.org/wiki/Bridgehampton_Race_Circuit	
+Meadowlands street circuit	Meadowlands street circuit	40.81417	-74.07389	partly	street			https://en.wikipedia.org/wiki/Meadowlands_Sports_Complex	coords = sports complex; parking-lot/stadium course
+Sugo	Sportsland SUGO	38.13847	140.77821	yes	road			https://en.wikipedia.org/wiki/Sportsland_Sugo	
+Most	Autodrom Most	50.52250	13.60056	yes	road			https://en.wikipedia.org/wiki/Autodrom_Most	
+Bristol Motor Speedway	Bristol Motor Speedway	36.51560	-82.25690	yes	oval_paved			https://en.wikipedia.org/wiki/Bristol_Motor_Speedway	lengths not captured (0.533 mi concrete/asphalt oval)
+Las Vegas Motor Speedway	Las Vegas Motor Speedway	36.27134	-115.01112	yes	oval_paved			https://en.wikipedia.org/wiki/Las_Vegas_Motor_Speedway	
+Texas Motor Speedway	Texas Motor Speedway	33.03750	-97.28470	yes	oval_paved			https://en.wikipedia.org/wiki/Texas_Motor_Speedway	
+San Francisco	San Francisco (Tanforan)			no	oval_paved				not identified
+Central City Speedway	Central City Speedway			no	oval_dirt				no page
+Palm Beach Speedway	Palm Beach Speedway	26.68110	-80.18930	no	oval_dirt			https://en.wikipedia.org/wiki/Palm_Beach_Speedway	
+Raleigh Speedway	Raleigh Speedway	35.82750	-78.61056	no	oval_dirt			https://en.wikipedia.org/wiki/Raleigh_Speedway	
+Lincoln Speedway	Lincoln Speedway			yes	oval_dirt			https://en.wikipedia.org/wiki/Lincoln_Speedway	New Oxford PA; page has no coordinates
+Concord Speedway old	Concord Speedway	35.30861	-80.52139	yes	oval_paved			https://en.wikipedia.org/wiki/Concord_Speedway	'old' (1956-59) vs new location not distinguished
+Portland Speedway	Portland Speedway			no	oval_dirt				not found
+Old Dominion Speedway	Old Dominion Speedway			yes	oval_paved		Dominion Raceway		Manassas VA; API redirect pointed to a different (Thornburg) track - rejected
+Dog Track Speedway	Dog Track Speedway	36.54540	-76.19250	no	oval_dirt			https://en.wikipedia.org/wiki/Dog_Track_Speedway	
+Bryar Motorsports Park	Bryar Motorsports Park	43.36226	-71.46125	yes	road		New Hampshire Motor Speedway	https://en.wikipedia.org/wiki/New_Hampshire_Motor_Speedway	Bryar became New Hampshire Motor Speedway (Loudon); coords from that article
+Denver	Denver			no	oval_dirt				unspecified venue (board/dirt + 1991 Trans-Am street course); not resolved
+Speedway Park Chicago (Maywood)	Speedway Park Chicago (Maywood)			no	oval_paved				no page
+Des Moines	Des Moines	41.59556	-93.54861	yes	oval_dirt			https://en.wikipedia.org/wiki/Iowa_State_Fair	coords = Iowa State Fairgrounds; 1994 Trans-Am street race not located
+Rockingham Speedway	Rockingham Speedway (Salem)			no	oval_paved				Salem NH board track; no coords
+Lakewood	Lakewood Speedway	33.70200	-84.39000	no	oval_dirt			https://en.wikipedia.org/wiki/Lakewood_Speedway	Atlanta state fairgrounds dirt mile
+Dayton Speedway	Dayton Speedway	39.72389	-84.25694	no	oval_dirt			https://en.wikipedia.org/wiki/Dayton_Speedway	
+Speedway Park	Speedway Park			no	oval_dirt				no page
+Montgomery Speedway	Montgomery Speedway			no	oval_dirt				API gave Montgomery Motor Speedway - not confirmed same
+Cleveland County Fairgrounds	Cleveland County Fairgrounds			no	oval_dirt				no page
+Old Bridge Stadium	Old Bridge Stadium			no	oval_paved				only township coords found - rejected
+Islip Speedway	Islip Speedway	40.74950	-73.21150	yes	oval_paved			https://en.wikipedia.org/wiki/Islip_Speedway	
+Edmonton Speedway Park	Edmonton Speedway Park	53.60700	-113.55700	no	road		Edmonton International Speedway	https://en.wikipedia.org/wiki/Edmonton_International_Speedway	match assumed
+Lime Rock	Lime Rock Park	41.92769	-73.38360	yes	road	1967-1999:Grand Prix:2.462		https://en.wikipedia.org/wiki/Lime_Rock_Park	
+West Palm Beach Street Circuit	West Palm Beach Street Circuit			no	street				no page
+Del Mar Fairgrounds	Del Mar Fairgrounds	32.97611	-117.26194	yes	street			https://en.wikipedia.org/wiki/Del_Mar_Fairgrounds	fairgrounds parking-lot circuit
+Indianapolis Motor Speedway	Indianapolis Motor Speedway	39.79833	-86.23278	yes	mixed			https://en.wikipedia.org/wiki/Indianapolis_Motor_Speedway	
+North Carolina Speedway	Rockingham Speedway	34.97418	-79.61042	yes	oval_paved	1965-1999:D-shaped oval:1.513	North Carolina Motor Speedway	https://en.wikipedia.org/wiki/North_Carolina_Speedway	
+California Speedway	California Speedway	34.08858	-117.50000	no	oval_paved		Auto Club Speedway	https://en.wikipedia.org/wiki/Auto_Club_Speedway	Fontana; closed 2023
+Pikes Peak International Raceway	Pikes Peak International Raceway	38.59163	-104.67622	partly	oval_paved			https://en.wikipedia.org/wiki/Pikes_Peak_International_Raceway	closed 2005
+Riverhead	Riverhead			no	oval_paved				not found
+Philadelphia	Philadelphia			no	oval_paved				not found
+Cincinnati Motor Speedway	Cincinnati Motor Speedway			no	oval_paved				no page
+Culver City Speedway	Culver City Speedway			no	oval_paved				no page
+Morristown Speedway	Morristown Speedway			no	oval_dirt				no page
+Memphis-Arkansas Speedway	Memphis-Arkansas Speedway	35.13858	-90.31603	no	oval_paved			https://en.wikipedia.org/wiki/Memphis-Arkansas_Speedway	
+New Concord Speedway	New Concord Speedway			no	oval_dirt				no page
+Laguna Seca	Laguna Seca	36.58417	-121.75361	yes	road	1966-1987:Original:3.058 | 1988-1995:Grand Prix:3.563 | 1996-1999:Grand Prix:3.602	WeatherTech Raceway Laguna Seca	https://en.wikipedia.org/wiki/Laguna_Seca	
+St. Petersburg	St. Petersburg			no	street			https://en.wikipedia.org/wiki/Grand_Prix_of_St._Petersburg	page has no coordinates
+Long Beach	Long Beach street circuit	33.76639	-118.19278	yes	street			https://en.wikipedia.org/wiki/Grand_Prix_of_Long_Beach	
+Dallas	Dallas			no	street				Grand Prix of Dallas page missing

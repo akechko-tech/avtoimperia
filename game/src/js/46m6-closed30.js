@@ -159,7 +159,7 @@ B81_KINDS.closed30=X=>{const {M,S,K,hi,y,B,tube}=X,b=S.b||'b5',V=(S.nv?null:b81V
       mFace(M,[P(Ra,0.04,-1),P(Ra,0.04,1),P(Rb,0.04,1),P(Rb,0.04,-1)].map(q=>b81add(q,nr,0.003)),upC,'paint',null,true);}
     else c30Pane(M,[P(Ra,cRW,-1),P(Ra,cRW,1),P(Rb,cRW,1),P(Rb,cRW,-1)],[rc,rc,rc,rc],nr,fr);}
   // ---------- боковины «теплицы»: плоские панели — стойки и стёкла ----------
-  const zSf=f=>zWb+(zWt-zWb)*f-D,zB=zWb-(coupe?1.0:micro?0.8:0.9),zEnd=late?zC1:zQ,zGl=late?zC1+0.07*sc:(six||door2?zQ+0.09:zQ+(limo?0.3:0.26));
+  const zSf=f=>zWb+(zWt-zWb)*f-D,zB=zWb-(coupe?1.2:micro?0.88:1.05),zEnd=late?zC1:zQ,zGl=late?zC1+0.07*sc:(six||door2?zQ+0.09:zQ+(limo?0.3:0.26));
   const SC=[{z:f=>f<1e-6?zWb:zSf(f),k:'p'},{z:f=>zSf(f)-pA,k:'g'},{z:()=>zB+0.03,k:'p'},{z:()=>zB-0.03,k:'g'}];
   if(!door2&&(six||!late)){const zCp=six?zGl+(zB-zGl)*(late?0.36:0.42):zGl+0.03;SC.push({z:()=>zCp+0.03,k:'p'});if(six)SC.push({z:()=>zCp-0.03,k:'g'});}
   if(SC[SC.length-1].k==='g')SC.push({z:()=>zGl,k:'p'});SC.push({z:()=>zEnd,k:'p'});
@@ -258,8 +258,8 @@ B81_KINDS.closed30=X=>{const {M,S,K,hi,y,B,tube}=X,b=S.b||'b5',V=(S.nv?null:b81V
       if(lux&&!late)b81Rib(M,tt=>{const z=zM0+(zM1-zM0)*tt;return sdz(z,hb(z)+0.004);},0,1,22,0.005,0.012,'#d8cfae','paint');
       // швы дверей, ручки, петли
       const zD0=zWb-0.015,seams=[zD0,zB],yd0=ysC+0.05;if(!door2)seams.push(late?zGl+0.05:Math.max(zR+r+0.1,zGl+0.02));
-      seams.forEach(zz=>{const dz=Math.abs(zz-zR),ya=dz<Rw+0.03?r+Math.sqrt((Rw+0.03)*(Rw+0.03)-dz*dz)+0.02:yd0,y0s=Math.max(yd0,ya);if(y0s<hb(zz)-0.1)b81Rib(M,tt=>sdz(zz,y0s+(hb(zz)-0.02-y0s)*tt),0,1,6,0.006,0.002,'#0a0a0c','matte');});
-      const hz=door2?[zB+0.1]:(late?[zB+0.1,zB-0.1]:[zB+0.1,zB-0.1]);hz.forEach((zz,i)=>{const [p,n]=sdz(zz,hb(zz)-0.09);mTube(M,[b81add(p,n,0.004),b81add(p,n,0.026),b81add(b81add(p,n,0.026),[0,0,i?-1:1],0.1)],0.0075,4,chrome,'chrome');});
+      seams.forEach(zz=>{const dz=Math.abs(zz-zR),ya=dz<Rw+0.03?r+Math.sqrt((Rw+0.03)*(Rw+0.03)-dz*dz)+0.02:yd0,y0s=Math.max(yd0,ya);if(y0s<hb(zz)-0.1)b81Rib(M,tt=>sdz(zz,y0s+(hb(zz)-0.02-y0s)*tt),0,1,6,0.009,0.003,'#08080a','matte');});
+      const hz=door2?[zB+0.1]:(late?[zB+0.1,zB-0.1]:[zB+0.1,zB-0.1]);hz.forEach((zz,i)=>{const [p,n]=sdz(zz,hb(zz)-0.09);mTube(M,[b81add(p,n,0.004),b81add(p,n,0.03),b81add(b81add(p,n,0.03),[0,0,i?-1:1],0.13)],0.0105,4,chrome,'chrome');});
       if(!late)[zD0].concat(door2?[]:[seams[2]]).forEach(zz=>[yd0+0.1,hb(zz)-0.1].forEach(yy=>{const [p]=sdz(zz,yy);mBox(M,p[0]-0.008,yy-0.035,zz-0.01,p[0]+0.008,yy+0.035,zz+0.01,chrome,'chrome');}));
       // шашечный пояс такси
       if(checker){const zc0=zRb+(late?0.5:0.3),n=Math.floor((zWb-0.1-zc0)/0.1);for(let k=0;k<n;k+=2)b81Patch(M,sdz,zc0+k*0.1,zc0+(k+1)*0.1,hb(zB)-0.14,hb(zB)-0.06,1,1,0.004,'#101012','paint');
@@ -342,7 +342,7 @@ B81_KINDS.closed30=X=>{const {M,S,K,hi,y,B,tube}=X,b=S.b||'b5',V=(S.nv?null:b81V
       if(late)[-1,1].forEach(sd=>mFace(M,[[sd*0.14,yWt-0.012,zWt-D-0.03],[sd*0.5,yWt-0.012,zWt-D-0.03],[sd*0.5,yWt+0.0,zWt-D-0.17],[sd*0.14,yWt+0.0,zWt-D-0.17]],lin,'cloth',null,true));}
     const sy=belt+0.05,sz=seat1+0.48;if(late)b81Steer(M,sx,sy,sz,0.2,0.86,1938);else X.steer(sx,sy,sz,0.2,0.88);
     const i0=M.F.length;X.drvF(sx,hip,hz,seat1+0.3,sy+0.02);b81Recline(M,i0,hip,hz,kD,0.02);b81Legs(X,sx,hip,hz,zf-0.1,fy+0.05,late?'#3a3a42':'#40392f');
-    M.eye=[sx,hip+0.8*kD-0.02,hz+0.1];M.eyeDown=1.35;}
+    M.eye=[sx,hip+0.8*kD-0.02,hz+0.1];M.eyeDown=0.55;}
   M.exh=[[0.24,0.25,(late?z0:z0-0.3)-0.05]];
   return {len:late?[z0-0.14,zG+(micro?0.18:0.14)]:[z0-(door2?0.46:0.54),zG+0.4],track:t};};
 

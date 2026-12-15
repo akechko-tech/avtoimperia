@@ -119,7 +119,7 @@ SP10.heavy=X=>{const {M,S,K,hi,y,col,B,tube}=X,solid=y<1926;
     [-0.3,0.3].forEach(dz=>tube([[xs-0.05,F.yf-0.14,zs+dz],[xs-0.05,F.yf-0.18,zs+dz]],0.19,'#2a2b2e','metal',10));
     mRBox(M,-0.9,F.yf-0.2,z0-0.15,0.9,F.yf-0.04,z0+0.05,0.02,K.dark,'paint');[-1,1].forEach(sd=>mLathe(M,[sd*0.8,F.yf-0.12,z0-0.17],'z',[[0.045,0],[0.045,0.04],[0.03,0.06]],8,'#2a2b2e','metal'));}
   X.tailLamp(0.78,by+0.22,z0-0.06);if(S.num)X.plate([0,by+0.22,z0-0.06],[0,0,-1],[1,0,0],0.3,0.22);
-  M.eyeDown=2.1;M.exh=[[0.42,0.26,z0-0.12]];return {len:[z0-0.05,F.zr+0.12],track:F.t+0.34};};
+  M.eyeDown=1.0;M.exh=[[0.42,0.26,z0-0.12]];return {len:[z0-0.05,F.zr+0.12],track:F.t+0.34};};
 
 /* ---------- тягач с полуприцепом (b13, 1918): седло, длинная платформа на собственной оси, груз под брезентом ---------- */
 SP10.semi=X=>{const {M,S,K,hi,y,col,B,tube}=X,sol=y<1926,wb=2.9;
@@ -201,7 +201,7 @@ SP10.fire=X=>{const {M,S,K,hi,y,col,B,tube}=X,br=K.bright,bm=K.brightMat,gold='#
   if(hi){X.mechF(0.74,yL1+0.0,zl1-0.7);X.mechF(-0.74,yL1+0.0,zl1-0.7);}
   X.tailLamp(0.7,F.yf+0.25,z0-0.03);if(S.num)X.plate([0,by+0.4,z0-0.03],[0,0,-1],[1,0,0],0.3,0.22);
   if(hi){mRBox(M,-0.6,F.yf-0.06,z0-0.2,0.6,F.yf-0.03,z0+0.04,0.01,K.dark,'paint');}
-  M.eyeDown=2.1;M.exh=[[0.42,0.26,z0-0.12]];return {len:[zL0-0.05,F.zr+0.12],track:F.t};};
+  M.eyeDown=1.0;M.exh=[[0.42,0.26,z0-0.12]];return {len:[zL0-0.05,F.zr+0.12],track:F.t};};
 
 /* ---------- автоцистерна (b20, 1910): клёпаный бак с поясами листов, люком, горловиной, сёдла, краны сзади ---------- */
 SP10.tanker=X=>{const {M,S,K,hi,y,col,B,tube}=X,br=K.bright,bm=K.brightMat,dk=shade(col,-0.35);
@@ -244,7 +244,7 @@ SP10.tanker=X=>{const {M,S,K,hi,y,col,B,tube}=X,br=K.bright,bm=K.brightMat,dk=sh
       mLathe(M,[x,by-0.03,z0+0.0],'y',[[0.03,0],[0.03,0.07],[0.045,0.075],[0.045,0.085],[0.0,0.09]],8,br,bm);tube([[x-0.07,by+0.07,z0+0.0],[x+0.07,by+0.07,z0+0.0]],0.007,'#2a2b2e','metal',3);});
     tube([[0,yc+ry-0.02,z1-0.3],[0,yc+ry+0.04,zm-0.3]],0.012,K.dark,'paint',3);}
   X.tailLamp(0.7,F.yf+0.25,z0-0.03);if(S.num)X.plate([0,by+0.3,z0-0.1],[0,0,-1],[1,0,0],0.3,0.22);
-  M.eyeDown=2.1;M.exh=[[0.42,0.26,z0-0.12]];return {len:[z0-0.08,F.zr+0.12],track:F.t};};
+  M.eyeDown=1.0;M.exh=[[0.42,0.26,z0-0.12]];return {len:[z0-0.08,F.zr+0.12],track:F.t};};
 
 /* ---------- самосвал (b21, 1912): стальной кузов-корыто с рёбрами и заклёпками, козырёк над кабиной, гидроподъёмник, откидной борт на цепях ---------- */
 SP10.dump=X=>{const {M,S,K,hi,y,col,B,tube}=X,bc=shade(col,-0.08),dkc=shade(bc,-0.3),iron='#2a2b2e';
@@ -281,7 +281,7 @@ SP10.dump=X=>{const {M,S,K,hi,y,col,B,tube}=X,bc=shade(col,-0.08),dkc=shade(bc,-
   else tube([[0,F.yf-0.05,z1-0.35],[0,yb,z1-0.3]],0.07,'#9ea3aa','chrome',4);
   // задние крылья-щитки и буфер
   X.tailLamp(0.7,F.yf+0.25,z0-0.03);if(S.num)X.plate([0,by+0.2,z0-0.07],[0,0,-1],[1,0,0],0.3,0.22);
-  M.eyeDown=2.1;M.exh=[[0.42,0.26,z0-0.12]];return {len:[z0-0.08,F.zr+0.12],track:F.t+0.34};};
+  M.eyeDown=1.0;M.exh=[[0.42,0.26,z0-0.12]];return {len:[z0-0.08,F.zr+0.12],track:F.t+0.34};};
 
 /* ---------- стальное колесо трактора: обод с косыми грунтозацепами и закраинами, заклёпки, спицы, ступица; ободное зубчатое кольцо у ведущих ---------- */
 function sp10Steel(X,cx,r,cz,w,steer,o){o=o||{};const {M,hi}=X,side=cx>=0?1:-1,seg=hi?32:10,c=[cx,r,cz],col=o.col||'#8a2a22',rim=o.rim||'#55585d',iron='#3a3b3e';
@@ -337,7 +337,7 @@ SP10.tractor=X=>{const {M,S,K,hi,y,col,B,tube}=X,n=hi?3:1,iron='#4a4d52',trC=(()
     // площадка, сиденье на рессоре, руль с червячной передачей, рычаги, навес на стойках
     const sy=yf+0.62,sz=zR+0.1;mRBox(M,-0.62,yf,zR-0.6,0.62,yf+0.05,-0.3,0.02,'#6a4a2c','wood');if(hi){const dc=[];for(let k=1;k<10;k++){const xx=-0.62+1.24*k/10;dc.push({a:[xx,yf+0.052,zR-0.56],b:[xx,yf+0.052,-0.34],w:0.01,c:'#4a3320'});}mFace(M,[[-0.6,yf+0.052,zR-0.58],[0.6,yf+0.052,zR-0.58],[0.6,yf+0.052,-0.32],[-0.6,yf+0.052,-0.32]],'#7a5a38','wood',[0,yf,0],false,dc);}
     sp10Seat(X,0.18,sy,sz,{w:0.22});
-    X.steer(0.18,sy+0.52,zR+0.62,0.21,0.5);X.drvF(0.18,sy+0.05,sz,zR+0.56,sy+0.52);wkLegs(X,0.18,sy+0.05,sz,zR+0.62,yf+0.05,trC);X.eyeAt(0.18,sy+0.05,sz);
+    X.steer(0.18,sy+0.52,zR+0.62,0.21,0.5);X.drvF(0.18,sy+0.05,sz,zR+0.56,sy+0.52);wkLegs(X,0.18,sy+0.05,sz,zR+0.62,yf+0.05,trC);X.eyeAt(0.18,sy+0.05,sz);M.eye=[0.18,sy+0.82,sz+0.12];M.eyeDown=0.9;
     if(hi){sp10Lever(X,0.5,yf+0.05,zR+0.2,0.5,0.2,'#8a1c14',1);sp10Lever(X,0.56,yf+0.05,zR+0.2,0.44,-0.1,'#1c1c1e',1);sp10Lever(X,-0.45,yf+0.05,zR+0.2,0.46,0.15,'#1c1c1e',0);
       tube([[0.18,yf+0.05,zR+0.62],[0.18,sy+0.4,zR+0.62]],0.02,iron,'metal',5);}
     [-1,1].forEach(sd=>mSweep(M,sd*(tR/2-0.0),arcPath(rR,zR,rR+0.1,Math.PI*0.2,Math.PI*0.96,hi?10:5),wR+0.1,0.03,dk,[rR,zR],{skirt:0.02}));
@@ -482,7 +482,7 @@ SP10.armored=X=>{const {M,S,K,hi,y,col,B,tube}=X,wb=3.0,t=1.5,r=0.45,yf=r+0.16,z
   X.tailLamp(0.5,yf+0.2,zb-0.03);
   // запасное колесо сзади и крюк
   if(hi){mLathe(M,[0,yf+0.5,zb-0.1],'z',[[0.38,0],[0.38,0.12],[0.14,0.12]],20,K.tyre,'tyre');mLathe(M,[0,yf+0.5,zb-0.1],'z',[[0.24,0.12],[0.24,0.13],[0.06,0.16]],14,shade(col,-0.1),'paint');}
-  M.exh=[[0.42,0.3,zb-0.1]];
+  M.exh=[[0.42,0.3,zb-0.1]];M.eye=[-0.14,ty+0.88,zt-0.28];M.eyeDown=0.6;   // из люка командира
   return {len:[zb-0.08,zn+0.1],track:t+0.14};};
 
 /* ---------- лёгкий танк (b29, 1917): высокие гусеницы с большим передним колесом, клёпаный корпус, вращающаяся башня с короткой пушкой, «хвост» ---------- */
@@ -520,4 +520,5 @@ SP10.ltank=X=>{const {M,S,K,hi,y,col,B,tube}=X,xT=0.7,wT=0.34,zi=1.5,yi=0.62,ri=
   if(hi)mLathe(M,[0,ty+0.27,tz+0.56],'z',[[0.06,0],[0.06,0.3],[0.055,0.32]],12,'#232427','metal');
   // «хвост» для рвов: две дуги и перемычки
   [-1,1].forEach(sd=>tube([[sd*0.42,0.95,-1.72],[sd*0.4,0.8,-2.2],[sd*0.34,0.42,-2.62]],0.03,shade(col,-0.2),'paint',hi?5:3));tube([[-0.34,0.42,-2.62],[0.34,0.42,-2.62]],0.03,shade(col,-0.2),'paint',4);tube([[-0.4,0.8,-2.2],[0.4,0.8,-2.2]],0.025,shade(col,-0.2),'paint',4);
-  M.exh=[[0.58,1.2,-1.42]];return {len:[-2.68,zi+ri+0.05],track:xT*2+wT};};
+  M.exh=[[0.58,1.2,-1.42]];M.eye=[0,ty+0.95,tz-0.12];M.eyeDown=0.6;   // из люка башни
+  return {len:[-2.68,zi+ri+0.05],track:xT*2+wT};};
