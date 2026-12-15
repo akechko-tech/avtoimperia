@@ -270,7 +270,7 @@ function w25Seats(X,za,zb,fl,xw,col,gap,roof,zw,r){const {M,K,hi}=X;if(!hi)retur
 /* ---------- автобус с капотом: городской b14 (до 1946), школьный b16 (1925–1959) ---------- */
 W25_KIND.bus=(X,C)=>{const {M,S,K,hi,y,col}=X,b=C.b,school=b==='b16',era=C.era,e0=era===0,e2=era===2;
   if(b==='b14'&&e2)return W25_KIND.cab(X,C);
-  if(school){C.wb=3.95;C.belt=e2?1.42:1.2;C.roof=2.3;}else{C.wb=e0?4.3:4.5;C.belt=1.1;C.roof=2.36;}
+  if(school){C.wb=3.95;C.belt=e2?1.42:1.2;C.roof=2.3;}else{C.wb=e0?4.3:4.5;C.belt=1.26;C.roof=2.36;}
   C.hwc=school?0.9:0.92;if(e2)C.hwc+=0.04;C.zRear=-C.wb/2-(school?0.85:1.0);C.Lc=1.35;
   C.tum=e0?0.93:0.88;C.ru=e0?2.4:2.1;C.rc=e0?0.22:0.34;C.roofCol=school?shade(col,-0.08):(e0?'#d8d2c0':shade(col,0.35));
   const wbh=C.wb/2,zcowl=wbh-0.42,zEnd=C.zRear;

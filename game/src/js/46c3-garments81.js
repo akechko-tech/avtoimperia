@@ -19,6 +19,38 @@ mTube=function(M,path,rad,seg,col,mat,o){const A=G81.arm;
     const m=path[1];G81.tube0(M,[path[0],m],[rad[0]*1.05,rad[1]*1.08],seg,col,mat,o);return G81.tube0(M,[m,path[2],path[3]],[rad[1]*0.96,rad[2]*0.97,rad[3]],seg,A.skin,'skin',o);}
   return G81.tube0(M,path,rad,seg,col,mat,o);};
 function g81Arm(on,c,skin,y,k){G81.arm=on?{c,skin,y,k}:null;}
+// ---------- оболочки шлемов (замечание автора 15 декабря: «Головы гонщиков превратились в чёрт знает что») ----------
+// Шлем — одна гладкая оболочка по таблице [высота над подбородком, полуширина, вынос вперёд, вынос назад] (в метрах, масштаб головы s);
+// закрытый — от шеи до макушки, подбородочная часть заодно с оболочкой; открытый и «пудинг» — тот же купол, но с вырезом лица (кромка идёт от лба к ушам и затылку).
+// Визор — тёмное стекло по оболочке в 1,5 мм над ней; ни козырька, ни полей, ни колец.
+const H81={
+  closed:[[-0.025,0.062,0.088,0.075],[0,0.082,0.118,0.095],[0.04,0.094,0.126,0.112],[0.09,0.1,0.128,0.122],[0.15,0.102,0.124,0.126],[0.2,0.097,0.112,0.12],[0.245,0.078,0.088,0.098],[0.275,0.042,0.048,0.06],[0.288,0.002,0.002,0.002]],
+  open:[[0.03,0.092,0.112,0.108],[0.09,0.097,0.124,0.118],[0.15,0.099,0.12,0.122],[0.2,0.094,0.108,0.116],[0.245,0.076,0.085,0.095],[0.275,0.041,0.046,0.058],[0.286,0.002,0.002,0.002]],
+  snug:[[0.05,0.076,0.108,0.084],[0.07,0.08,0.11,0.082],[0.115,0.092,0.112,0.114],[0.15,0.095,0.113,0.118],[0.18,0.093,0.108,0.115],[0.205,0.076,0.092,0.098],[0.232,0.05,0.062,0.07],[0.245,0.032,0.04,0.048],[0.253,0.002,0.002,0.002]],
+  cr:(a,b,c,d,t)=>0.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t),
+  sm:t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);},
+  at(T,h){const n=T.length;if(h<=T[0][0])return T[0].slice(1);if(h>=T[n-1][0])return T[n-1].slice(1);let i=0;while(i<n-2&&h>T[i+1][0])i++;
+    const t=(h-T[i][0])/(T[i+1][0]-T[i][0]),a=T[Math.max(0,i-1)],b=T[i],c=T[i+1],d=T[Math.min(n-1,i+2)];return [1,2,3].map(k=>Math.max(0.002,H81.cr(a[k],b[k],c[k],d[k],t)));},
+  pt(T,P0,s,h,a,off){const q=H81.at(T,h),c=Math.cos(a),sn=Math.sin(a),o=off||0;return [P0[0]+c*(q[0]*s+o),P0[1]+h*s,P0[2]+sn*((sn>0?q[1]:q[2])*s+o)];}
+};
+// kind: 'closed' | 'open' | 'pud' | 'half'; P0 — основание головы; s — масштаб; lo — простой уровень
+function h81Shell(M,kind,P0,s,col,lo,o){o=o||{};const closed=kind==='closed',T=closed?H81.closed:kind==='open'?H81.open:H81.snug,seg=lo?8:20,rows=lo?(closed?2:3):(closed?12:10),mat=o.mat||'paint',R=Math.PI/2;
+  const hmin=closed?()=>-0.025:a=>{const t=H81.sm((Math.sin(a)-0.05)/0.6);return kind==='open'?0.03+0.14*t:kind==='half'?0.05+0.12*t:0.07+0.095*t;};
+  const htop=closed?0.288:kind==='open'?0.286:0.253,G=[];
+  for(let i=0;i<=rows;i++){const u=i/rows,e=1-Math.pow(1-u,1.35),row=[];for(let j=0;j<seg;j++){const a=j/seg*Math.PI*2,h0=hmin(a);row.push(H81.pt(T,P0,s,h0+(htop-h0)*e,a));}G.push(row);}
+  mGrid(M,G,col,mat,{wrap:true,two:true,ref:()=>[P0[0],P0[1]+0.14*s,P0[2]]});
+  if(!lo&&!closed){// кромка и ремешок под подбородком
+    const rim=[];for(let j=0;j<=seg*2;j++){const a=j/(seg*2)*Math.PI*2;rim.push(H81.pt(T,P0,s,hmin(a),a,0.001));}
+    mTube(M,rim,0.0042*s,3,shade(col,-0.4),kind==='open'?'matte':'leather');
+    [-1,1].forEach(sd=>mTube(M,[[P0[0]+sd*0.093*s,P0[1]+0.06*s,P0[2]+0.0*s],[P0[0]+sd*0.074*s,P0[1]+0.0,P0[2]+0.035*s],[P0[0]+sd*0.045*s,P0[1]-0.012*s,P0[2]+0.08*s],[P0[0]+sd*0.012*s,P0[1]-0.014*s,P0[2]+0.092*s]],0.0035*s,3,'#2b1d12','leather'));}
+  if(closed){// визор: тёмное стекло по оболочке, на 1,5 мм над ней
+    const nc=lo?4:12,nr=lo?1:3,span=0.88,V=[];
+    for(let i=0;i<=nr;i++){const row=[];for(let j=0;j<=nc;j++){const k=j/nc*2-1,a=R-k*span,w=k*k;row.push(H81.pt(T,P0,s,0.09+0.025*w+(0.11-0.05*w)*i/nr,a,lo?0.007:0.0015));}V.push(row);}
+    mGrid(M,V,o.visor||'#141b20','metal',{two:true,ref:()=>[P0[0],P0[1]+0.14*s,P0[2]]});
+    if(!lo){const E=[];for(let j=0;j<=nc;j++){const k=j/nc*2-1;E.push(H81.pt(T,P0,s,0.09+0.025*k*k,R-k*span,0.0018));}for(let j=nc;j>=0;j--){const k=j/nc*2-1;E.push(H81.pt(T,P0,s,0.2-0.025*k*k,R-k*span,0.0018));}E.push(E[0]);
+      mTube(M,E,0.0022*s,3,'#0d1012','matte');
+      [-1,1].forEach(sd=>{const q=H81.at(T,0.15);mLathe(M,[P0[0]+sd*(q[0]*s+0.0015),P0[1]+0.15*s,P0[2]+0.012*s],'x',[[0.011*s,0],[0.011*s,sd*0.004],[0,sd*0.005]],8,shade(col,-0.45),'metal');});}}
+}
 // ---------- головные уборы и шлемы ----------
 {const h0=mHat;mHat=function(M,o,hy,s,late){const h=o.hat;
   if(h!=='bball'&&h!=='hFull'&&h!=='hOpen'&&h!=='hPud'&&h!=='hHalf'&&h!=='pillbox'&&h!=='smallhat')return h0.apply(this,arguments);
@@ -28,24 +60,25 @@ function g81Arm(on,c,skin,y,k){G81.arm=on?{c,skin,y,k}:null;}
     lathe([[0.097,0.165],[0.104,0.2],[0.094,0.246],[0.052,0.275],[0,0.284]],hc,'cloth');
     if(!lo){lathe([[0.0985,0.17],[0.105,0.2]],shade(hc,-0.2),'cloth');mLathe(M,P(0,0.284,0),'y',[R(0.012,0),R(0,0.008)],6,shade(hc,-0.2),'cloth');}
     mGrid(M,[[P(-0.08,0.185,0.07),P(-0.04,0.19,0.088),P(0,0.192,0.094),P(0.04,0.19,0.088),P(0.08,0.185,0.07)],[P(-0.095,0.168,0.125),P(-0.05,0.172,0.17),P(0,0.172,0.185),P(0.05,0.172,0.17),P(0.095,0.168,0.125)],[P(-0.1,0.158,0.15),P(-0.055,0.162,0.2),P(0,0.162,0.218),P(0.055,0.162,0.2),P(0.1,0.158,0.15)]],shade(hc,-0.12),'cloth',{ref:()=>P(0,0.4,0.1),two:true});return;}
-  if(h==='hFull'){// закрытый шлем с визором: подбородочная часть, тёмное стекло, полоса цвета команды
-    const c=hc;lathe([[0.086,0.04],[0.1,0.08],[0.109,0.13],[0.109,0.17],[0.099,0.215],[0.07,0.255],[0.03,0.272],[0.001,0.277]],c,'paint');
-    mRBox(M,cx-0.07*s,hy+0.005*s,cz+0.055*s,cx+0.07*s,hy+0.085*s,cz+0.126*s,0.03,c,'paint');
-    mLathe(M,C,'y',[R(0.113,0.105),R(0.113,0.185)],seg,'#1d272d','glass',{a0:Math.PI/2-0.95,a1:Math.PI/2+0.95,two:true});
-    if(!lo){mRBox(M,cx-0.03*s,hy+0.03*s,cz+0.124*s,cx+0.03*s,hy+0.05*s,cz+0.136*s,0.006,'#1a1a1c','matte');mRBox(M,cx-0.112*s,hy+0.19*s,cz+0.03*s,cx+0.112*s,hy+0.205*s,cz+0.1*s,0.004,band,'paint');
-      mLathe(M,C,'y',[R(0.1105,0.205),R(0.1105,0.222)],seg,band,'paint',{a0:Math.PI/2+1.0,a1:Math.PI/2+Math.PI*2-1.0});}return;}
-  if(h==='hOpen'||h==='hHalf'||h==='hPud'){const c=hc,pud=h==='hPud',half=h==='hHalf';// открытый шлем: купол и затылок, лицо открыто; «пудинг» 1950-х — низкий, с козырьком-ободком
-    const A0=Math.PI/2+1.15,A1=Math.PI/2+Math.PI*2-1.15;
-    lathe(pud?[[0.1,0.14],[0.108,0.17],[0.103,0.215],[0.074,0.255],[0.032,0.272],[0.001,0.277]]:[[0.106,0.15],[0.109,0.19],[0.098,0.23],[0.07,0.258],[0.03,0.275],[0.001,0.279]],c,pud||half?'leather':'paint');
-    if(!pud)lathe(half?[[0.1,0.1],[0.108,0.13],[0.106,0.15]]:[[0.092,0.05],[0.104,0.09],[0.109,0.13],[0.106,0.15]],c,half?'leather':'paint',{a0:A0,a1:A1,two:true});
-    if(!lo){const sd2=[-1,1];if(!half&&!pud)sd2.forEach(sd=>mRBox(M,cx+sd*0.094*s-0.018*s,hy+0.07*s,cz-0.03*s,cx+sd*0.094*s+0.018*s,hy+0.15*s,cz+0.05*s,0.012,shade(c,-0.15),'paint'));
-      if(half)sd2.forEach(sd=>mTube(M,[P(sd*0.1,0.11,0.02),P(sd*0.078,0.04,0.05),P(sd*0.03,0.0,0.07)],0.004*s,3,'#2b1d12','leather'));
-      mLathe(M,C,'y',[R(0.1115,0.165),R(0.1115,0.18)],seg,band,pud?'leather':'paint',{a0:A0-0.1,a1:A1+0.1});
-      mGrid(M,[[P(-0.085,0.175,0.07),P(0,0.18,0.1),P(0.085,0.175,0.07)],[P(-0.09,0.165,0.13),P(0,0.168,0.16),P(0.09,0.165,0.13)]],shade(c,-0.2),pud||half?'leather':'paint',{ref:()=>P(0,0.4,0.1),two:true});}
+  if(h==='hFull'){h81Shell(M,'closed',C,s,hc,lo,{visor:o.visor||'#141b20'});return;}
+  if(h==='hOpen'||h==='hHalf'||h==='hPud'){const half=h==='hHalf',pud=h==='hPud';
+    h81Shell(M,h==='hOpen'?'open':half?'half':'pud',C,s,hc,lo,{mat:pud||half?'leather':'paint'});
     if(o.badge==='goggles'&&!lo)mGoggles(M,cx,hy,cz,false,true,s);return;}
   if(h==='pillbox'){lathe([[0.1,0.185],[0.106,0.2],[0.104,0.255],[0.06,0.265],[0,0.266]],hc,'cloth');return;}
   if(h==='smallhat'){mLathe(M,P(0.03,0,0.035),'y',[R(0.14,0.205),R(0.145,0.213),R(0.095,0.236),R(0.085,0.265),R(0.03,0.28),R(0,0.282)],lo?8:14,hc,'cloth');if(!lo)mLathe(M,P(0.03,0,0.035),'y',[R(0.0865,0.238),R(0.0865,0.255)],10,band,'cloth');}
 };}
+// шлем мотоциклиста (46m9-moto80.js): та же оболочка; центр старого эллипсоида стоял на 0,19 выше основания головы
+m80Helmet=function(M,cx,cy,cz,hs,col,full,hi,visor){h81Shell(M,full?'closed':'open',[cx,cy-0.19*hs,cz],hs,col,!hi,{visor:visor||'#141b20'});};
+// шлем гонщика формулы (46m8-sport60.js, 46m9-sport80.js): кожаный колпак из mCrew3 под ним больше не рисуем — шлем строит f60Helmet
+G81.skipHelm=0;
+{const p0=f60Pilot;f60Pilot=function(X,S){G81.skipHelm=1;G81.pilotY=S&&S.y||0;try{return p0.apply(this,arguments);}finally{G81.skipHelm=0;}};}
+f60Helmet=function(M,hi,x,b,hz,o){const s=o.s||1,k=(o.kind==='jet'&&G81.pilotY>=1972)?'full':o.kind;MTAG.l=3;   // с 1972 года шлем закрытый и в простом уровне тоже
+ 
+  h81Shell(M,k==='full'?'closed':k==='jet'?'open':'pud',[x,b,hz],s,o.col,!hi,{mat:k==='pot'?'leather':'paint',visor:'#141b20'});
+  if(hi&&k==='pot')mGoggles(M,x,b,hz,false,hi,s);MTAG.l=0;};
+// кожаный шлем (до 1950-х и у механиков): плотный колпак по голове, без полей и «ушей»-коробок; полотняный (cloth) остаётся прежним
+{const m0=mHelmet;mHelmet=function(M,cx,cy,cz,col,hi,s,mat){if(G81.skipHelm)return;if(mat==='cloth')return m0.apply(this,arguments);
+  h81Shell(M,'pud',[cx,cy,cz],s||1,col,!hi,{mat:'leather'});};}
 // ---------- причёски ----------
 // профили: [радиус, высота от основания головы]; клин спереди остаётся открытым (лицо); под шляпой — только низ
 function g81Hair(M,kind,cx,hy,cz,s,col,hat,lo){if(!kind)return;const seg=lo?6:16,wedge={bob:0.85,long:1.0,big:0.62,mop:0.4}[kind]||0.8,R=(r,t)=>[r*s,t*s];

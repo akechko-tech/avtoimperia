@@ -76,7 +76,7 @@ B81_KINDS.closed20=X=>{const {M,S,K,hi,y,B,tube}=X,V=b81Var(S),b=S.b||'b5',col=S
   const sx=micro?0.24:0.28+0.02*era,hw=(micro?0.55:0.63+0.012*q*4)*o10vm(V,12,0.95,1.04);     // место водителя, полуширина кузова
   const wst=S.wheel==='wire'?'wire':S.wheel==='disc'||S.wheel==='alloy'?'disc':(y<1927?'wood':'disc');X.setWt(wst);
   const z1=zF+(micro?0.17:era===0?0.14+0.17*q:era===1?0.2:0.26),zWb=micro?zF-0.62:era===0?zF-0.925+0.1*q:z1-wb*(coupe?0.5:0.535),zWt=zWb-(era===0?0.1+0.3*Math.pow(q,1.4):era===1?0.12:0.22+0.012*(y-1935)),z0=zR-(micro?0.5:era===0?0.5+0.1*q:0.58);
-  const belt0=(era===0||micro?roofH-0.76:roofH-0.66)+o10vo(V,13,-0.04,0.05),dB=era===0&&!micro?0.07:0,belt=belt0+dB,hoodY=(era===0?belt0+0.07:era===1?belt0-0.03:belt0-0.09)+o10vo(V,14,-0.04,0.06); // dB: подоконная линия выше у 1920-х (окна ~40 % боковины, не 45+)
+  const belt0=(era===0||micro?roofH-0.76:roofH-0.66)+o10vo(V,13,-0.04,0.05),dB=era===0&&!micro?0.13:0,belt=belt0+dB,hoodY=(era===0?belt0+0.07:era===1?belt0-0.03:belt0-0.09)+o10vo(V,14,-0.04,0.06); // dB: подоконная линия выше у 1920-х (окна ~40 % боковины, не 45+)
   // цвета: тканевая крыша 1920-х, двухцветная окраска 1930-х
   const roofC=era===0&&cls!=='aero'&&b!=='b5'?shade(col,-0.55):V&&era===0?o10vp(V,15,[col,shade(col,-0.55),shade(col,-0.55),'#2a2622'],col):col,lowC=two?shade(col,-0.32):col,fendC=era===0&&y<1928?dk:two?lowC:col,trimC=era===0?'#a9adb2':chrome;
   // ---------- рамы профилей ----------

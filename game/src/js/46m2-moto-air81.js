@@ -77,7 +77,7 @@ B81_KINDS.moto60=X=>{const {M,S,hi}=X,col=S.color||'#20304a',chrome='#cfd3d8',al
   if(!V||V.r(20)>0.45){const fs=[];const W=0.2,H=0.2;b81Grid(M,[[[-W,1.1,0.47],[W,1.1,0.47]],[[-W*0.95,1.1+H*0.5,0.44],[W*0.95,1.1+H*0.5,0.44]],[[-W*0.8,1.1+H,0.4],[W*0.8,1.1+H,0.4]]],()=>({c:'#7a8a92',m:'glass',two:true}),c=>[0,1.0,0.0]);
     [-1,1].forEach(sd=>X.tube([[sd*W*0.9,1.11,0.47],[sd*0.09,1.0,0.5]],0.006,chrome,'chrome'));}
   // ездок: кожаная куртка, кепка, очки на кепке; волосы, глаза; ноги — плавные бёдра и голени, сапоги
-  if(X.crew){const kit=Object.assign({},crewKit51(S,false),{top:'leather',coat:'#2b211b',cap:'cap',hat:'#3a3632',goggles:false,scarf:0,glove:'#2a1e16',belt:'#141414'});MTAG.l=3;
+  if(X.crew){const base=crewKit51(S,false),hm=/^h(Full|Open|Half|Pud)$/.test(base.cap||''),kit=Object.assign({},base,{top:'leather',coat:'#2b211b'},hm?{}:{cap:'cap',hat:'#3a3632'},{goggles:false,scarf:0,glove:'#2a1e16',belt:'#141414'});MTAG.l=3;   // шлем года (закрытый с 1970-х, открытый, полушлем) — из набора моды; кепка только там, где шлема не было
     const sy=0.92,sz=-0.36;mCrew3(M,0,sy,sz,kit,false,S,[0,1.085,0.25,0.38]);
     [[0.22,0.3,-0.1],[-0.22,0.3,-0.1]].forEach(ft=>{const sd=ft[0]<0?-1:1,hp=[sd*0.1,sy+0.06,sz+0.02],F=[ft[0],ft[1]+0.08,ft[2]-0.02],kn=legKnee(hp,F,0.44,0.45);kn[0]=sd*Math.max(0.15,Math.abs(kn[0]));
       const mid=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],sg=hi?(B81.hd?14:10):4;

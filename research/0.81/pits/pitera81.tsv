@@ -1,0 +1,116 @@
+карта	с	по	вид	файл	из источника
+dieppe	1907	1907	road	locations_b.tsv	отдельная зона «depot» в стороне от трассы на обводной дороге (by-pass), по комментарию R. Armstrong (Mathieson book); с
+dieppe	1908	1912	road	locations_b.tsv	траншея («pits») вдоль всей длины трибуны, рядом со стартом; боксы разделены колючей проволокой; позже на Motor Sport: в
+indy	1911	1937	road	locations_a.tsv	pits along the inside (infield side) of the main straight, directly at the roadside, no wall or barrier between pits and
+indy	1938	1956	road	locations_a.tsv	same pit row along infield side of main straight, not separated from the track; 1938 pit wall built to separate crews' w
+indy	1957	1973	lane	locations_a.tsv	separate concrete pit lane (35 ft wide) physically separated from the track by an inside wall plus a 15 ft grass strip; 
+indy	1974	1999	lane	locations_a.tsv	separate pit lane behind inside wall + grass strip; lane widened and lengthened in 1974, widened again in 1994; entrance
+jericho	1909	1910	road	locations_b.tsv	ряд заглублённых «supply pits» (ямы ниже уровня трассы) вдоль всей трибуны; между ямами и трассой место для остановки ма
+m81_monaco_1929	1929	1952	road	locations_d.tsv	roadside: start/finish on Boulevard Albert 1er (leads to Sainte Devote); no separated pit lane, cars serviced at the tra
+m81_monaco_1955	1955	1962	road	locations_d.tsv	roadside: no separated pit lane - cars prepared at the side of the track just after the Gazometre hairpin where speeds w
+m81_monaco_1955	1963	1971	road	locations_d.tsv	roadside: unprotected pits right at the trackside on Bd Albert 1er start/finish straight after Gazometre hairpin; no pit
+m81_monaco_1976	1976	1985	lane	locations_d.tsv	lane: pit lane on the old promenade (between Tabac and the Gazometre) parallel to Boulevard Albert, entered from the ins
+m81_monaco_1986	1948	1954	road	locations_a.tsv	pits directly at the trackside on the start/finish straight (Boulevard Albert 1er, between the Gazometre hairpin and Sai
+m81_monaco_1986	1955	1962	lane	locations_a.tsv	start line moved to the quay (before the Gazometre) but cars were prepared at the side of the track just after the Gazom
+m81_monaco_1986	1986	1999	lane	locations_d.tsv	lane: same promenade pit lane as 1973-85 (narrow single lane, garages on promenade, entry from inside of hairpin after A
+m81_monaco_86y29	1929	1936	road	locations_a.tsv	pits at the trackside on the start/finish straight (Boulevard Albert 1er, Quai Albert 1er area) - 1929 layout starts on 
+m81_monaco_86y29	1948	1954	road	locations_a.tsv	pits directly at the trackside on the start/finish straight (Boulevard Albert 1er, between the Gazometre hairpin and Sai
+m81_monaco_86y29	1955	1962	lane	locations_a.tsv	start line moved to the quay (before the Gazometre) but cars were prepared at the side of the track just after the Gazom
+m81c_brands	1976	1992	lane	locations_c.tsv	lane: new GP-standard pit complex 1976: old Bottom Straight relocated into South Bank freeing area behind pits for large
+m81c_brands	1993	1999	lane	locations_c.tsv	lane: new pit lane complex built 1993 (old 1976 complex demolished); 36 garages (17 double + 2 single) plus new control 
+m81c_charade	1969	1969	lane	locations_b.tsv	новая пит-лейн, отделённая от трассы ограждением Armco, создана к ГП 1969
+m81c_charade	1969	1972	lane	locations_a.tsv	new pit lane separated from the track by an Armco barrier created for the 1969 French GP
+m81c_nurb	1927	1968	road	locations_a.tsv	Start-und-Ziel-Schleife complex: Boxenanlage with fuelling and washing facility next to the start-and-finish house, main
+m81c_nurb	1969	1982	lane	locations_a.tsv	new pit area installed 1969, separated from the track by a guardrail for the first time; Hohenrain chicane added before 
+m81c_sarthe72	1972	1989	lane	locations_d.tsv	lane: pit complex built after 1955 accident (1956 rebuild) on main straight; 1991 reconstruction described it as five ti
+m81c_sarthe90	1990	1999	lane	locations_d.tsv	lane: new pits complex 1991: pit lane 15 m wide with a further 3 m signalling corridor beside the pit wall; start line w
+m81r_bremgarten	1934	1954	lane	locations_d.tsv	lane: pit lane separated from the carriageway at start/finish (unlike most other Swiss circuits), near the Weyermannshau
+m81r_macau_guia	1954	1955	road	locations_c.tsv	roadside: street circuit; no pit building until 1956
+m81r_macau_guia	1956	1992	lane	locations_c.tsv	lane: permanent concrete pit and paddock building/grandstand built in 1956 opposite the Mandarin Oriental Hotel on the s
+m81r_macau_guia	1993	1999	lane	locations_c.tsv	lane: new Grand Prix Building pit/paddock complex on reclaimed land opposite the jetfoil terminal; start/finish moved so
+m81r_toronto	1986	1999	road	locations_d.tsv	roadside: temporary street pit lane along the inside of the start/finish straight, south side of Princes' Boulevard (hos
+m81s_adelaide_international_raceway	1972	1988	lane	locations_d.tsv	lane: pit lane on the inside of the track coming onto the main straight (entry at end of Super Bowl's back straight); pa
+m81s_alabama_international_motor_speedway	1969	1999	lane	locations_c.tsv	pitroad: pit area on the 4,300-ft curved frontstretch in front of the main grandstand; start/finish line deliberately of
+m81s_atlanta_international_raceway	1960	1996	lane	locations_c.tsv	pitroad: pit road on the original frontstretch (west side of the 1.52-mile true oval, where the start/finish line was be
+m81s_atlanta_international_raceway	1997	1999	lane	locations_c.tsv	pitroad: new dogleg start/finish built 1997 on the east side with new pit lane and pits built on the old back straight (
+m81s_autodromo_di_pergusa	1992	1999	lane	locations_d.tsv	lane: permanent masonry box block (boxes, race direction, press room) built in 1976 (previously temporary structures); p
+m81s_autodromo_nazionale_monza	1992	1999	lane	locations_d.tsv	lane: new pit complex built 1989-90 on roughly the same front as the previous pits, 196.30 m long x ~12.9 m, two floors,
+m81s_bristol_international_raceway	1961	1999	lane	locations_c.tsv	pitroad: two separate pit roads - one on the frontstretch and one on the backstretch (needed to fit all starters on the 
+m81s_calder_park_raceway	1984	1985	lane	locations_d.tsv	lane: much bigger new pit lane on the outside of the main straight with easy access to the paddock
+m81s_calder_park_raceway	1986	1988	lane	locations_d.tsv	lane: pit lane on outside of main straight (built 1984); with 1986 National Circuit the main straight was extended from 
+m81s_charlotte_motor_speedway	1960	1999	lane	locations_c.tsv	pitroad: pit road on the infield side of the dogleg frontstretch, separated from the track by a strip/apron (in 1960 an 
+m81s_darlington_raceway	1950	1960	road	locations_c.tsv	roadside: two pit areas - main (start/finish-straight) pits and a secondary pit area on the backstretch; inside pit wall
+m81s_darlington_raceway	1961	1984	lane	locations_c.tsv	pitroad: retaining walls erected in front of both pit areas (front and secondary backstretch pits) from 1961; pit road r
+m81s_darlington_raceway	1985	1998	lane	locations_c.tsv	pitroad: pit entries/exits altered and inside retaining pit wall on the then-frontstretch demolished and replaced with a
+m81s_darlington_raceway	1999	1999	lane	locations_c.tsv	pitroad: frontstretch pit road extended by seven pit boxes in 1999 and backstretch pit road removed - two pit roads cond
+m81s_daytona	1959	1999	lane	locations_c.tsv	pitroad: pit road on the frontstretch (tri-oval, 18-degree banked section at start/finish) on the infield side; 2,000 ft
+m81s_daytona_5740	1984	1996	lane	locations_d.tsv	pitroad: 2,000 ft pit access road along the north side of the front stretch just off the 18-degree banked turn (1979 his
+m81s_daytona_5760	1959	1999	lane	locations_c.tsv	pitroad: road courses share start/finish line and pit lane with the oval; 2,000 ft pit access road along north side of t
+m81s_dover_downs_international_speedway	1969	1999	lane	locations_c.tsv	pitroad: asphalt-surfaced pit road next to the concrete (from 1995) racing surface; pit road and garages renovated by en
+m81s_greenville_pickens_speedway	1946	1986	lane	locations_c.tsv	pitroad: pits not documented; track paved 1970
+m81s_greenville_pickens_speedway	1987	1999	lane	locations_c.tsv	pitroad: in 1987 the pit road entrance was moved to the fourth turn and the pit area expanded
+m81s_hockenheimring	1972	1979	lane	locations_c.tsv	lane: Boxengasse built 1964-66 with the Motodrom (new Boxenanlage) along the start/finish straight in front of the main 
+m81s_hockenheimring	1980	1996	lane	locations_c.tsv	lane: the pit boxes were replaced in 1980 (new boxes); same Boxengasse position at the start/finish straight in the Moto
+m81s_martinsville_speedway	1999	1999	lane	locations_c.tsv	pitroad: single long pit road wrapping the frontstretch, pit boxes also in the corners; created April 1999 when backstre
+m81s_michigan_international_speedway	1969	1999	lane	locations_c.tsv	pitroad: pit road on the curving, 12-degree-banked frontstretch tri-oval, infield side, separated from the frontstretch 
+m81s_michigan_international_speedway_4880	1968	1999	lane	locations_c.tsv	pitroad: oval frontstretch pit road (see oval row); infield road courses (3.1 mi combined / 1.9 mi infield+exterior, des
+m81s_mid_ohio	1967	1987	lane	locations_c.tsv	lane: pit lane on the pit straight, separate from the track, pit boxes on the left of the lane and high-speed lane close
+m81s_mid_ohio	1988	1999	lane	locations_c.tsv	lane: pit lane widened by 13 ft and lengthened by 250 ft in 1988; concrete barriers added (300 ft at pit lane, 300 ft on
+m81s_mosport	1966	1998	lane	locations_c.tsv	lane: pit lane beside the start/finish straight, originally with no wall between pit lane and track (track opened 1961);
+m81s_mosport	1999	1999	lane	locations_c.tsv	lane: pit lane extended and a new pit exit created in the 1999 $2.5M Panoz renovation
+m81s_nashville_speedway	1958	1984	lane	locations_c.tsv	pitroad: pit road on the front straight in front of the grandstand, separated from the track by a low concrete wall; ent
+m81s_nazareth_speedway	1987	1999	lane	locations_d.tsv	pitroad: paved tri-oval with a warm-up lane to enter and exit the pits (first oval to have one; designed partly by Rick 
+m81s_new_hampshire_international_speedway	1992	1999	lane	locations_d.tsv	pitroad: oval pit road 60 ft wide (current spec)
+m81s_north_carolina_motor_speedway	1965	1976	lane	locations_c.tsv	pitroad: single pit road on the frontstretch of the one-mile oval (flat 1965; re-profiled to a steeper-banked D-shaped 1
+m81s_north_carolina_motor_speedway	1977	1998	lane	locations_c.tsv	pitroad: from 1977 a second (secondary) pit lane along the backstretch to accommodate the growing NASCAR field; lower-or
+m81s_north_carolina_motor_speedway	1999	1999	lane	locations_c.tsv	pitroad: in 1999 pit road reconfigured to one single pit lane and lengthened to 1,436 ft (438 m); backstretch pit lane r
+m81s_nurburgring	1976	1982	lane	locations_d.tsv	lane: pit complex ran parallel to a part of the Start-und-Ziel-Gerade; until the early 1970s without any separating guar
+m81s_nurburgring_5110	1972	1982	lane	locations_c.tsv	lane: pit and start/finish complex on the shared start-and-finish straight (Start-und-Ziel) with pit buildings; demolish
+m81s_nurburgring_5110	1984	1996	lane	locations_c.tsv	lane: new GP-Strecke pit complex opened 12 May 1984 on the start/finish straight (longest straight ~750 m) with paddock 
+m81s_oulton_park	1975	1983	lane	locations_d.tsv	lane: two-storey pit facilities separated from the track by a permanent wall (built 1961); pit exit later (2002) extende
+m81s_phoenix_international_raceway	1969	1990	lane	locations_c.tsv	pitroad: pit road on the original front straight (the straight before Turn 1; that straight became the backstretch after
+m81s_phoenix_international_raceway	1991	1999	lane	locations_c.tsv	pitroad: same frontstretch pit road after the 1991 replacement of the old road course by a 1.51-mile infield road course
+m81s_pocono	1974	1983	lane	locations_c.tsv	pitroad: pit road on the frontstretch of the 2.5-mile tri-oval (Rodger Ward design, 1971-74); pit road next to wall sepa
+m81s_pocono	1984	1999	lane	locations_c.tsv	pitroad: frontstretch and pit road repaved in 1984 with new victory lane; 14 pit road suites built 1986; pit and garage-
+m81s_portland	1961	1970	road	locations_c.tsv	roadside: temporary paddock/pit area on the abandoned Cottonwood Street main straight (also used as a drag strip); tempo
+m81s_portland	1971	1983	lane	locations_c.tsv	lane: after the April 1971 rebuild into a permanent circuit the road-racing pit lane was formed in the staging area of t
+m81s_portland	1984	1999	lane	locations_c.tsv	lane: permanent pit lane and paved paddock installed on the infield in 1984 ($800,000 improvements); Festival Curves chi
+m81s_richmond_fairgrounds_raceway	1972	1979	lane	locations_c.tsv	pitroad: pit road length extended in both directions in 1972; lower lanes of turns 2 and 4 repaved
+m81s_richmond_fairgrounds_raceway	1980	1987	lane	locations_c.tsv	pitroad: pit road widened and lengthened 'to almost double its present size' for the 1980 Richmond 400, plus larger gara
+m81s_richmond_fairgrounds_raceway	1988	1999	lane	locations_c.tsv	pitroad: track rebuilt in 1988 as a 0.75-mile D-shaped oval on the same footprint; old pit road razed and new pit road/g
+m81s_road_america	1967	1983	lane	locations_c.tsv	lane: separate pit lane behind Armco barrier (installed 1966, first time separated from the racing circuit); Pagoda race
+m81s_road_america	1984	1989	lane	locations_c.tsv	lane: same Armco-separated pit lane; new two-story VIP/Media Center (1984, $1.5M) built at start/finish directly across 
+m81s_road_america	1990	1999	lane	locations_c.tsv	lane: pit lane almost doubled in length (more than doubling pit/paddock capacity) after the Pagoda was demolished in Mar
+m81s_road_america_6470	1956	1965	road	locations_c.tsv	roadside: 1955 original: front straight climbs a hill toward the start/finish line (Pagoda); exit lane into the pits abo
+m81s_road_america_6470	1966	1999	lane	locations_c.tsv	lane: 1966 new pit lane separated from the circuit by Armco; 1984 new tower across the straight; 1990 pit lane almost do
+m81s_road_atlanta	1970	1997	lane	locations_c.tsv	lane: original pit lane on the main straight with tenant garages in the old paddock; first race 13 Sep 1970
+m81s_road_atlanta	1998	1999	lane	locations_c.tsv	lane: Panoz era (bought Nov 1996, construction from end of 1997): second pit row and new infield pit and paddock between
+m81s_road_atlanta_4130	1988	1997	lane	locations_c.tsv	lane: original pit lane on the main straight (see m81s_road_atlanta)
+m81s_sears_point	1969	1984	road	locations_c.tsv	roadside: no permanent pit buildings (pit buildings 'appeared for the first time' in 1985); circuit closed May 1970-1973
+m81s_sears_point	1985	1993	lane	locations_c.tsv	lane: first pit buildings built with the 1985 complete repave; main pit lane later 34 stalls (as at 1994)
+m81s_sebring_international_raceway_5860	1952	1998	lane	locations_c.tsv	lane: pits not documented by period; 1984 paddock expanded; 1990 new paddock bridge
+m81s_sebring_international_raceway_5860	1999	1999	lane	locations_c.tsv	lane: new pit tower construction in 1999 improvement program
+m81s_silverstone_circuit	1961	1963	road	locations_c.tsv	roadside: 'open face' pit facilities on the straight between Woodcote and Copse (pits moved there in 1952), unprotected 
+m81s_silverstone_circuit	1964	1974	lane	locations_c.tsv	lane: new pit lane separate from the main track on an elevated platform (distinctive raised pitlane), built 1964 after t
+m81s_silverstone_circuit	1975	1986	lane	locations_c.tsv	lane: new pit complex opened April 1975 (modern garage style) with wide pit lane separated from the track by a high wall
+m81s_silverstone_circuit	1987	1999	lane	locations_c.tsv	lane: 1975 pits demolished before the 1987 GP and replaced by 40 much larger garages topped by a new press centre (compl
+m81s_suzuka	1973	1975	road	locations_c.tsv	pit area on the main straight with no wall between pit lane and track (a wall separating pit lane from track was install
+m81s_suzuka	1976	1986	lane	locations_c.tsv	lane: pit lane separated from the track by a wall (installed 1976); lane+work area 10 m wide, garage depth 6 m
+m81s_suzuka	1987	1990	lane	locations_c.tsv	lane: rebuilt pit complex Jan 1987: pit lane + working area widened 10 m to 18 m, garage depth 6 to 12 m (12 x 4.5 m box
+m81s_suzuka	1991	1999	lane	locations_c.tsv	lane: same 1987 complex (48 boxes); from 1991 pit entry diverts right immediately before the new chicane and runs on a p
+m81s_texas_motor_speedway	1997	1999	lane	locations_d.tsv	pitroad: oval pit road; front stretch slightly offset from pit road (Atlanta-like design with dogleg); pit road widened 
+m81s_thruxton	1968	1999	lane	locations_c.tsv	lane: new pit and paddock facilities on the southern end of the circuit at the 1968 reopening, with a service road to a 
+m81s_tokachi_international_speedway	1993	1997	lane	locations_d.tsv	lane: purpose-built pit complex; 36 pits of 7 x 15 m
+m81s_watkins_glen	1991	1999	lane	locations_d.tsv	lane: same 1971 pit straight (pit lane separated by guard-rail, concrete apron, enclosed pits); 2 extra boxes added only
+m81s_watkins_glen_5450	1971	1997	lane	locations_d.tsv	lane: new pit straight replacing Big Bend; fifty 15x14 ft enclosed pits bordering a concrete apron adjacent to the pit l
+m81s_watkins_glen_international	1971	1991	lane	locations_d.tsv	lane: new pit straight replacing Big Bend; fifty 15x14 ft enclosed pits bordering a concrete apron adjacent to the pit l
+m81s_winton_motor_raceway_2990	1997	1999	lane	locations_d.tsv	lane: new pit lane on the new 1 km National Circuit extension (a new long straight, rejoining the old course at the Esse
+m81s_wisconsin_state_fair_park_speedway	1967	1999	lane	locations_c.tsv	pitroad: permanent pit road built 1967 on the front stretch, infield side, separated from the main track by a retaining 
+m81v_riverside	1960	1962	road	locations_c.tsv	roadside: original pits on the outside of the track, exiting Turn 9 on the start/finish straight (pit area with grandsta
+m81v_riverside	1966	1988	lane	locations_c.tsv	lane: infield pit lane with retaining wall at the frontstretch and two permanent garage buildings (1966, $200,000 renova
+nurb	1927	1968	road	locations_a.tsv	Start-und-Ziel-Schleife complex: Boxenanlage with fuelling and washing facility next to the start-and-finish house, main
+nurb	1969	1974	lane	locations_a.tsv	new pit area from 1969, separated from the track by a guardrail
+nurb	1969	1982	lane	locations_a.tsv	new pit area installed 1969, separated from the track by a guardrail for the first time; Hohenrain chicane added before 
+santamonica	1914	1916	road	locations_b.tsv	ремонтные станции и ямы на западной стороне Ocean Avenue у Montana Avenue
+sarthe	1921	1955	road	locations_a.tsv	pits directly at the roadside on the main (start) straight, part of the road itself, no barrier and no deceleration lane
+sarthe	1991	1999	lane	locations_a.tsv	new pit complex ('module sportif') built from July 1990 (opened 1991); separate pit lane 15 m wide, separated from the 1
