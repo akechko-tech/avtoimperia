@@ -792,6 +792,21 @@ def build_race(R, out_dir):
         out['osm81'] = [{'name': w['tags'].get('name', ''), 'ref': w['tags'].get('ref', ''), 'old': w['tags'].get('old_name', '') or w['tags'].get('old_ref', ''), 'hw': w['tags'].get('highway'), 'nodes': w['nodes'],
                          'll': [[round(v, 6) for v in pr.ll(*XY[nd])] for nd in w['nodes'] if nd in XY]}
                         for w in ways if not w.get('rel') and (w['tags'].get('highway') == 'raceway' or (R['dump_osm81'] == 'all' and w['tags'].get('highway')))]
+        # 81.Т21: аэродромные трассы шли по ВПП и рулёжкам, парковые — по дорожкам: их в общей выборке дорог нет
+        if R['dump_osm81'] == 'all':
+            for w in ways:
+                a = w['tags'].get('aeroway')
+                if a in ('runway', 'taxiway', 'apron') and not w.get('rel'):
+                    out['osm81'].append({'name': w['tags'].get('name', ''), 'ref': w['tags'].get('ref', ''), 'old': '', 'hw': 'aeroway:' + a, 'nodes': w['nodes'],
+                                         'll': [[round(v, 6) for v in pr.ll(*XY[nd])] for nd in w['nodes'] if nd in XY]})
+        if R.get('paths81'):
+            try:
+                J = overpass('[out:json][timeout:180];way["highway"~"^(footway|path|pedestrian|cycleway|track|service|bridleway)$"](%s);out geom;' % bb)
+                for e in J.get('elements', []):
+                    if e.get('type') == 'way' and e.get('geometry'):
+                        out['osm81'].append({'name': e.get('tags', {}).get('name', ''), 'ref': '', 'old': e.get('tags', {}).get('old_name', ''), 'hw': e.get('tags', {}).get('highway'),
+                                             'nodes': e.get('nodes', []), 'll': [[round(g['lat'], 6), round(g['lon'], 6)] for g in e['geometry']]})
+            except Exception as e: LOG('  paths81 fail', repr(e)[:200])
         LOG('  osm81 dump', len(out['osm81']), 'ways')
     js = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
     os.makedirs(out_dir, exist_ok=True); open(os.path.join(out_dir, rid + '.json'), 'w', encoding='utf-8').write(js)

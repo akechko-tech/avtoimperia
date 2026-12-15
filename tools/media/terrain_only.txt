@@ -1,16 +1,8 @@
-# только эти места (пусто или нет файла — все); 0.81 · трассы, 81.Т21 — городские и аэродромные трассы серий (Fable)
-m81r_alemannenring
-m81r_bathurst_1938
-m81r_bathurst_1987
-m81r_detroit_1983
-m81r_long_beach_1984
-m81r_long_beach_1987
-m81r_long_beach_1992
-m81r_long_beach_1999
-m81r_magione_1973
-m81r_magione_1994
-m81r_mantorp
-m81r_norisring
-m81r_pau
-m81r_surfers_street
-m81r_toronto
+# только эти места (пусто или нет файла — все); 0.81 · трассы, 81.Т21 — выгрузки дорог: Макао (Гия), Бель-Айл, Кристал-Пэлас, аэродромы
+m81d_belle_isle
+m81d_burke_lakefront
+m81d_crystal_palace
+m81d_diepholz
+m81d_macau_guia
+m81d_mainz_finthen
+m81d_wunstorf
