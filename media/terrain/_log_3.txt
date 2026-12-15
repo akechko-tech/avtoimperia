@@ -1,3 +1,0 @@
-pits81 m81r_bathurst_1938 13 ways
-pits81 m81s_circuit_trois_rivieres 3 ways
-pits81 m81s_sebring_international_raceway_5860 1 ways

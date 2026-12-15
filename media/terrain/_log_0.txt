@@ -1,5 +1,1 @@
-pits81 m81_monaco_1929 5 ways
-pits81 m81s_albacete 1 ways
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-pits81 m81s_hockenheimring 10 ways
+pits81 m81s_daytona 11 ways
