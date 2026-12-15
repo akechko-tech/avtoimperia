@@ -29,7 +29,7 @@ function us6Rect(M,f,x0,x1,y0,y1,frame,lens,l,fm){b81Patch(M,f,x0-0.012,x1+0.012
 
 // числа по классу и эпохе (см. шапку); z0/z1 — корма и нос, W — полуширина, dk — верх багажника, hd — капот у лобового, ns — нос, rf — крыша, ym — линия плеча
 function us6D(cls,e){let D;
-  if(cls==='compact')D={z0:-2.46,z1:2.42,wb:2.75,r:0.33,t:0.71,W:0.88,tw:0.15,dk:0.9,hd:0.86,ns:0.8,rf:1.45,ym:0.66,zWb:0.98,zWt:0.5,zRt:-0.82,zRb:-1.32,zB:[-0.1],rear:'notch',qRear:0.3,fe:0.04,doors:4,gr:'wide'};
+  if(cls==='compact')D={z0:-2.46,z1:2.42,wb:2.75,r:0.33,t:0.71,W:0.88,tw:0.15,dk:0.9,hd:0.86,ns:0.8,rf:1.45,ym:0.66,zWb:0.98,zWt:0.5,zRt:-0.82,zRb:-1.32,zB:[-0.15],rear:'notch',qRear:0.3,fe:0.04,doors:4,gr:'wide'};
   else if(cls==='pony')D={z0:-2.33,z1:2.57,wb:2.74,r:0.34,t:0.715,W:0.86,tw:0.16,dk:0.93,hd:0.93,ns:0.8,rf:1.31,ym:0.68,zWb:0.74,zWt:0.26,zRt:-0.9,zRb:-1.62,zB:[],rear:'fast',qRear:0.85,fe:0.05,doors:2,gr:'mouth'};
   else D={z0:-3.14,z1:2.66,wb:3.1,r:0.34,t:0.71,W:0.93,tw:0.18,dk:0.96,hd:0.94,ns:0.88,rf:1.36,ym:0.7,zWb:1.15,zWt:0.62,zRt:-1.15,zRb:-1.95,zB:[],rear:'fast',qRear:0.8,fe:0.02,doors:2,gr:'wide'};
   if(e!=='A'){if(cls==='compact'){D.dk=0.93;D.hd=0.87;D.ns=0.78;D.rf=1.43;D.ym=0.68;D.zWb=1.0;D.zRt=-0.84;D.zRb=-1.34;D.fe=0.02;D.gr='slot';}
@@ -53,7 +53,8 @@ function us6Closed(X,cls){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',D=u
     hasFin=T.fi==='none'?0:T.fi==='large'?0.1:T.fi==='small'?0.05:LV&&old&&cls!=='pony'?vs(21,0,0.1,0):(old&&cls==='hard'&&y<1966?0.05:0);
   X.setWt(old?'disc':'alloy');
   const rkR=cls==='pony'||cls==='hard'||e!=='A';
-  const yt=b81Mono([[z0,dk-0.24],[z0+0.07,dk-0.1],[z0+0.3,dk],[zRb+0.2,dk+0.02],[zWb-0.2,hd],[z1-0.6,hd-0.03],[z1-0.12,ns],[z1,ns-0.22]]);
+  const yt00=b81Mono([[z0,dk-0.24],[z0+0.07,dk-0.1],[z0+0.3,dk],[zRb+0.2,dk+0.02],[zWb-0.2,hd],[z1-0.6,hd-0.03],[z1-0.12,ns],[z1,ns-0.22]]),
+    blt=cls==='compact'?0.24:0,blw=z=>blt*us6ss(zRb-0.25,zRb+0.5,z)*(1-us6ss(zWb-0.45,zWb+0.2,z)),yt=z=>yt00(z)+blw(z);   // подоконная линия выше (замечание автора 81.6): плечо и верх боковины в зоне салона приподняты
   const waist=cls==='compact'?0.01:e==='A'?0.015:0.03;
   const hwP=[[z0,0],[z0+0.006,0.45*W],[z0+0.04,0.7*W],[z0+0.16,0.9*W],[z0+0.8,0.97*W],[zR-0.1,W*0.99],[(zR+zF)/2,W*(1-waist)],[zF-0.5,W*0.99],[zF,W],[z1-0.5*R,W*0.97],[z1-0.18*R,W*0.87],[z1-0.06,W*0.67],[z1-0.015,W*0.42],[z1,0]];
   const ys0=0.3,zCr=(zRt+zWt)/2;
@@ -64,7 +65,7 @@ function us6Closed(X,cls){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',D=u
       return p;},
     hw:b81Mono(hwP.slice().sort((a,b)=>a[0]-b[0]).filter((p,i,a)=>i===0||p[0]-a[i-1][0]>0.004)),
     ys:b81Mono([[z0,ys0+0.2],[z0+0.12,ys0+0.06],[z0+0.6,ys0],[z1-0.6,ys0],[z1-0.12,ys0+0.06],[z1,ys0+0.14]]),
-    ym:z=>ym+0.03*us6ss(z0,z0+0.8,z),yt,
+    ym:z=>ym+0.03*us6ss(z0,z0+0.8,z)+blw(z),yt,
     arches:hi?[[zF,r,r+0.06],[zR,r,r+0.05]]:[],cut:{z0:zRb,z1:zWb,s:S0},extraZ:hi?[zRt,zWt,zRb+0.2,zWb+0.04,zCr,zdH,zdH+0.04].concat(D.zB):[zRt,zWt],bulk:[[zWb,'#2c2826',-1],[zRb,'#2c2826',1]],
     inner:hi?{z0:zRb+0.03,z1:zWb-0.03,c:'#5a4c42'}:undefined,floor:{xin:W*0.6},
     cls:(z,s,sd)=>(two&&old&&cls==='hard'&&z<zWb-0.5&&z>z0+0.25&&s>0.16&&s<0.4)?{c:tone2,m:'paint'}:null});
@@ -121,12 +122,12 @@ function us6Closed(X,cls){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',D=u
     if(hi){
       if(tr==='spear'||tr==='strip')[[z1-0.5,zF+r+0.08],[zF-r-0.08,zR+r+0.07],[zR-r-0.07,z0+0.25]].forEach(([za,zb])=>b81Rib(M,q=>{const z=za+(zb-za)*q,g2=(z1-z)/(z1-z0);return sdz(z,0.6+sy0-(tr==='spear'?0.06*us6ss(0.3,0.9,g2):0));},0,1,10,(tr==='spear'?0.026:0.014)*vs(47,0.7,1.5,1),0.004,chrome,'chrome',{h:0.007}));
       else if(tr==='rub'||tr==='plastic')b81Rib(M,q=>sdz(zF-r-0.08-(wb-2*r-0.16)*q,0.4),0,1,10,0.07,0.003,'#1b1b1d','matte',{h:0.014});
-      doors.forEach(zz=>b81Rib(M,q=>sdz(zz,ys0+0.02+q*(Sh.sec(zz,0.62)[1]-ys0-0.04)),0,1,8,0.005,0.002,'#1c2430','matte'));
-      [zWb-0.28].concat(D.doors===4?[D.zB.length?D.zB[0]-0.28:zRb+0.4]:[Math.max(zRb+0.62,zR+r+0.3)]).forEach(zz=>{const [p,n]=sdz(zz,ym+0.1);if(old)b81Tube(M,[b81add(p,n,0.012),b81add(b81add(p,n,0.014),[0,0,-1],0.12)],0.011,chrome,'chrome',6);else mRBox(M,p[0]+sd*0.012-0.02,p[1]-0.012,p[2]-0.1,p[0]+sd*0.012+0.02,p[1]+0.012,p[2],0.004,'#26272a','matte');});
+      doors.forEach(zz=>b81Rib(M,q=>sdz(zz,ys0+0.02+q*(Sh.sec(zz,0.62)[1]-ys0-0.04)),0,1,8,cls==='compact'?0.009:0.005,0.002,'#1c2430','matte'));
+      [zWb-0.28].concat(D.doors===4?[D.zB.length?D.zB[0]-0.28:zRb+0.4]:[Math.max(zRb+0.62,zR+r+0.3)]).forEach(zz=>{const [p,n]=sdz(zz,ym+blt+0.1);if(old)b81Tube(M,[b81add(p,n,0.012),b81add(b81add(p,n,0.014),[0,0,-1],0.12)],0.011,chrome,'chrome',6);else mRBox(M,p[0]+sd*0.014-0.022,p[1]-0.02,p[2]-0.16,p[0]+sd*0.014+0.022,p[1]+0.02,p[2],0.008,cls==='compact'?chrome:'#26272a',cls==='compact'?'chrome':'matte');});
       if(cls==='pony'){const zs=zR+r+0.08+vs(48,-0.1,0.2,0.05),zl=zs+vs(49,0.35,0.6,0.45);// бортовой заборник перед задним колесом и «жабры» за дверью
         b81Patch(M,(z,yy)=>sdz(z,yy),zl,zs,0.46,0.66,hi?4:1,3,0.006,'#0e0f10','matte');b81Rib(M,q=>sdz(zl+(zs-zl)*q,0.67),0,1,6,0.012,0.008,old?chrome:blk,old?'chrome':'matte',{h:0.006});
         for(let k=0;k<3;k++)b81Rib(M,q=>sdz(zl+(zs-zl)*q,0.5+k*0.05),0,1,4,0.007,0.01,old?chrome:'#2a2b2d',old?'chrome':'matte');}}
-    const [mp]=sdz(zWb-0.1,ym+0.28),hp=[mp[0]+sd*0.08,mp[1]+0.07,mp[2]];if(old){b81Tube(M,[mp,hp],0.01,chrome,'chrome');if(hi)b81Rev(M,hp,[0,0,-1],[[0.045,-0.01],[0.05,0.01],[0,0.015]],12,chrome,'chrome');}
+    const [mp]=sdz(zWb-0.1,ym+blt+0.28),hp=[mp[0]+sd*0.08,mp[1]+0.07,mp[2]];if(old){b81Tube(M,[mp,hp],0.01,chrome,'chrome');if(hi)b81Rev(M,hp,[0,0,-1],[[0.045,-0.01],[0.05,0.01],[0,0.015]],12,chrome,'chrome');}
     else{b81Tube(M,[mp,[hp[0],hp[1]-0.03,hp[2]]],0.012,'#26272a','paint');mRBox(M,hp[0]-0.01,hp[1]-0.06,hp[2]-0.08,hp[0]+sd*0.1,hp[1]+0.03,hp[2]+0.02,0.012,'#26272a','paint');}});
   /* — капот: швы, заборник, вентиляция; багажник; дворники; рамки — */
   if(hi)[-1,1].forEach(sd=>{b81Rib(M,q=>Sh.top(sd*0.6*W/0.92,zWb+0.08+(z1-zWb-0.2)*q),0,1,7,0.005,0.002,'#1c2430','matte');b81Rib(M,q=>Sh.top(sd*0.58*W/0.92,zRb-0.05-(zRb-z0-0.25)*q),0,1,8,0.005,0.002,'#1c2430','matte');});
@@ -167,7 +168,7 @@ function us6Closed(X,cls){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',D=u
   if(hi&&D.zRb<zf-1.3&&(cls!=='pony'||D.doors===2))X.seat(0,zf-1.4,seatY+0.02,t-0.24,0.45,0.42,{col:sc});
   if(old)b81Dash50(M,X,{x:xd,zf,ytop:hd,ybot:hd-0.26,hw,col:shade(col,-0.05),trim:'#4a3c34'});else b81Dash70(M,X,{x:xd,zf,ytop:hd,ybot:hd-0.26,hw,fy,col:'#1a1a1c'});
   b81Steer(M,xd,hd-0.02,zf-0.26,0.2,0.62,old?1960:1975);b81Column(M,{x:xd,y:hd-0.07,z:zf-0.2,era:old?1960:1975,fy,zp:zf+0.18});b81Inside(M,{x:xd,fy,zDash:zf,zHead:zRt+0.3,yHead:rf-0.05,mini:1});
-  const zd=zf-(cls==='pony'?0.78:0.88);{const i0=M.F.length;X.drvF(xd,seatY,zd,zf-0.24,hd-0.02);if(cls==='pony')b81Recline(M,i0,seatY,zd,0.93,0.12);}b81Legs(X,xd,seatY,zd,zf+0.2,fy+0.02,'#3a3a42');M.eye=[xd,seatY+(cls==='pony'?0.74:0.83),zd+0.05];M.eyeDown=2;M.exh=[[-hw*0.45,0.3,z0+0.1]];return {len:[z0,z1],track:t*2};}
+  const zd=zf-(cls==='pony'?0.78:0.88);{const i0=M.F.length;X.drvF(xd,seatY,zd,zf-0.24,hd-0.02);if(cls==='pony')b81Recline(M,i0,seatY,zd,0.93,0.12);}b81Legs(X,xd,seatY,zd,zf+0.2,fy+0.02,'#3a3a42');M.eye=[xd,seatY+(cls==='pony'?0.74:0.83),zd+0.05];M.eyeDown=0.35;M.exh=[[-hw*0.45,0.3,z0+0.1]];return {len:[z0,z1],track:t*2};}
 
 /* ---------- спортивный родстер b35, 1960+: низкий открытый, дуга безопасности и чёрные бамперы у семидесятых ---------- */
 function us6Road(X){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',old=e==='A',VS=typeof w80Vis==='function'?w80Vis(S):{},bs=S.lg?'':String(S.bs||''),bk=bs.split('+')[0],twF=VS.wide?1.3:1,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>LV?LV.span(i,a,c):d,vp=(i,A,d)=>LV?LV.pick(i,A):d,
@@ -244,6 +245,6 @@ function us6Road(X){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',old=e==='
   [-1,1].forEach(sd=>X.seat(sd*xd,zc0+0.5,0.44,0.22,0.4,0.42,{bucket:1,col:sc}));
   b81Steer(M,xd,dk-0.02,zf-0.24,0.18,0.6,old?1960:1975);b81Column(M,{x:xd,y:dk-0.07,z:zf-0.2,era:old?1960:1975,fy,zp:zf+0.18});
   X.drvF(xd,0.44,zc0+0.26,zf-0.24,dk-0.02);b81Legs(X,xd,0.44,zc0+0.26,zf+0.2,fy+0.04,'#4a4238');
-  M.eye=[xd,1.2,zc0+0.28];M.eyeDown=2;M.exh=[[0.4,0.3,z0]];return {len:[z0,z1],track:t*2};}
+  M.eye=[xd,1.2,zc0+0.28];M.eyeDown=0.35;M.exh=[[0.4,0.3,z0]];return {len:[z0,z1],track:t*2};}
 
 B81_KINDS.us60c=b81Lite(X=>us6Closed(X,'compact'));B81_KINDS.us60p=b81Lite(X=>us6Closed(X,'pony'));B81_KINDS.us60h=b81Lite(X=>us6Closed(X,'hard'));B81_KINDS.us60r=b81Lite(us6Road);

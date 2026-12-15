@@ -45,13 +45,30 @@ function realVenueOk81(id,rc){const V=REAL_VENUE81[id];if(!V||!rc)return true;co
    Схемы строит задание «Рельеф» в ветке media (tools/media/terrain_races.json, id m81_*), в игру — docs/terrain/m81_*.js. */
 const REAL_YEAR81=[
   /* 81.Т7: старая карта «monaco» — 2,5 км, не круг Монако вовсе; до схем 1929–1972 и 1973–1985 — нынешний круг с пометкой «карта другого года» */
-  {map:'monaco',y0:1929,y1:1985,id:'m81_monaco_86y29',other:1,why:'Монако 1929–1985: нынешний круг (3,30 км) вместо ошибочной карты 2,5 км; до 1973 года не было участка у бассейна, до 1986 — другая шикана у порта; местность отмотана к 1929 году (временно, до проверки схем по периодам)'},
+  /* 81.Т7, решение автора 14.12 («Ставить все 11»): схемы по периодам — Монако ×4, Монца ×6, Монлери (Fable, «Рельеф» media 41ea53c); прежняя
+     временная карта m81_monaco_86y29 (круг 1986 года на местности 1929-го) больше не нужна */
+  {map:'monaco',y0:1929,y1:1954,id:'m81_monaco_1929',why:'Монако 1929–1954: круг 3,18 км — через Сент-Девот, Казино, шпильку вокзала, тоннель, Табак и Газометр'},
+  {map:'monaco',y0:1955,y1:1972,id:'m81_monaco_1955',why:'Монако 1955–1972: круг 3,145 км — новая набережная у порта'},
+  {map:'monaco',y0:1973,y1:1975,id:'m81_monaco_1973',why:'Монако 1973–1975: круг 3,278 км — участок у бассейна, новая шикана у порта'},
+  {map:'monaco',y0:1976,y1:1985,id:'m81_monaco_1976',why:'Монако 1976–1985: круг 3,312 км — шиканы у Сент-Девот и Ноузи'},
+  /* Монца до 1961 года: круг по длине паспорта года (дорога и овал 10 км, овал 4,5 км, «Флорио», короткий круг 1934 года, круг 1948–1954 годов) */
+  {map:'monza',y0:1922,y1:1933,lap:[9.5,10.5],id:'m81_monza_1922',why:'Монца 1922–1933: дорога и старый овал, 10 км'},
+  {map:'monza',y0:1922,y1:1933,lap:[4.3,4.7],id:'m81_monza_oval22',why:'Монца: скоростное кольцо (старый овал), 4,5 км'},
+  {map:'monza',y0:1934,y1:1934,lap:[4.2,4.5],id:'m81_monza_1934',why:'Монца 1934: короткий круг с шиканами, 4,33 км'},
+  {map:'monza',y0:1935,y1:1939,lap:[6.7,7.2],id:'m81_monza_florio',why:'Монца 1935–1938: круг «Флорио», 6,95–6,99 км'},
+  {map:'monza',y0:1948,y1:1954,lap:[6.1,6.5],id:'m81_monza_1948',why:'Монца 1948–1954: круг 6,3 км'},
+  {map:'monza',y0:1955,y1:1961,lap:[9.5,10.5],id:'m81_monza_1955',why:'Монца 1955–1961: дорога и новый овал с виражами, 10 км'},
+  {map:'montlhery',y0:1925,y1:1937,lap:[12,13],id:'m81_montlhery_1925',why:'Монлери 1925–1937: дорожное кольцо 12,5 км (кольцо-автодром и дороги к Сен-Эвтропу)'},
+  /* решение автора 14.12 («Все три»): Ле-Ман замкнутым кругом Сарты по дорогам OSM — с боксами, линией финиша у пит-лейна */
+  {map:'sarthe',y0:1932,y1:1971,id:'m81c_sarthe32',why:'Ле-Ман 1932–1971: круг Сарты через Мезон-Бланш, 13,47 км (паспорт 13,461–13,492)'},
+  {map:'sarthe',y0:1972,y1:1989,id:'m81c_sarthe72',why:'Ле-Ман 1972–1989: круг Сарты с виражами Порше, прямая Юнодьер без шикан, 13,55 км (паспорт 13,528–13,640)'},
+  {map:'sarthe',y0:1990,y1:1999,id:'m81c_sarthe90',why:'Ле-Ман 1990–1999: две шиканы на прямой Юнодьер, 13,61 км (паспорт 13,600–13,605)'},
   {map:'monaco',y0:1986,y1:1999,id:'m81_monaco_1986',why:'Монако 1986–1999: круг по ломаной OpenStreetMap, 3,32 км (паспорт 3,328–3,367)'},
   {map:'monza',y0:1980,y1:1980,venue:/Dino Ferrari|Imola/i,id:'m81_imola_1980',why:'Гран-при Италии 1980 — Имола, 4,9 км, без шикан Тамбурелло и Вильнёв'},
   {map:'gueux',y0:1953,y1:1953,id:'m81_gueux_1953',why:'Реймс 1953: объезд Гё, связка к шпильке Мюизон, 8,33 км (паспорт 8,347)'},
   {map:'gueux',y0:1954,y1:1972,id:'m81_gueux_1954',why:'Реймс 1954–1972: 8,28 км (паспорт 8,302)'}];
 function realYear81(id,rc){if(!id||!rc)return null;const P=pass80(rc),v=P&&P.v||'';
-  const R=REAL_YEAR81.find(r=>r.map===id&&rc.y>=r.y0&&rc.y<=r.y1&&(!r.venue||r.venue.test(v)));return R||null;}
+  const L=P&&P.lap||0;const R=REAL_YEAR81.find(r=>r.map===id&&rc.y>=r.y0&&rc.y<=r.y1&&(!r.venue||r.venue.test(v))&&(!r.lap||(L>=r.lap[0]&&L<=r.lap[1])));return R||null;}
 {const f0=realIdOf;realIdOf=function(rc){const id=f0.apply(this,arguments);try{const R=realYear81(id,rc);if(R)return R.id;}catch(e){errQuiet(e);}return id;};}
 /* Вопрос автора 12.12: «зачем придумываешь круги, а не берёшь реальную трассу». Места, у которых не было карты: настоящий автодром
    по гоночной дороге или ломаной OpenStreetMap (задание «Рельеф», места m81c_*; одобрено автором 12.12 — «зелёные и жёлтые»).
@@ -63,7 +80,21 @@ const REAL_PLACE81=[
   {re:/Magny-Cours|Circuit de Nevers/i,y0:1991,y1:1999,id:'m81c_magny'},{re:/Hockenheim/i,y0:1970,y1:1999,id:'m81c_hockenheim'},
   {re:/Silverstone/i,y0:1948,y1:1999,id:'m81c_silverstone',other:[1948,1948]},{re:/Interlagos/i,y0:1973,y1:1980,id:'m81c_interlagos'},
   {re:/^N[üu]rburgring$/i,y0:1984,y1:1985,id:'m81c_nurb',lapMax:6},{re:/Sebring/i,y0:1952,y1:1960,id:'m81c_sebring'},
-  {re:/Charade/i,y0:1965,y1:1972,id:'m81c_charade'},{re:/Donington/i,y0:1938,y1:1938,id:'m81c_donington'}];
+  {re:/Charade/i,y0:1965,y1:1972,id:'m81c_charade'},{re:/Donington/i,y0:1938,y1:1938,id:'m81c_donington'},
+  /* Слово автора 14.12 («Мне нужны реальные исторические трассы»): листы «ochered 1b», «ochered 2/3 dorozhnye», «Ischeznuvshie trassy» — в игру.
+     Автодромы — по гоночной дороге OSM; дорожные кольца — по дорогам OSM и схемам Commons (Fable 12.12); исчезнувшие — по схемам и остаткам дорог.
+     Где круг года отличался формой при близкой длине — пометка «карта другого года» (other). */
+  {re:/Brands Hatch/i,y0:1960,y1:1999,id:'m81c_brands',other:[1960,1999]},{re:/Daytona International/i,y0:1960,y1:1999,id:'m81c_daytona',other:[1960,1984]},
+  {re:/Fuji/i,y0:1966,y1:1999,id:'m81c_fuji'},{re:/Ciudad de Buenos Aires|Autódromo Municipal|Autodromo Municipal/i,y0:1956,y1:1999,id:'m81c_baires',other:[1956,1999]},
+  {re:/Masaryk/i,y0:1930,y1:1937,id:'m81r_brno30'},{re:/Masaryk/i,y0:1949,y1:1949,id:'m81r_brno49'},
+  {re:/Rouen/i,y0:1952,y1:1956,id:'m81r_rouen52'},{re:/Rouen/i,y0:1957,y1:1972,id:'m81r_rouen57'},
+  {re:/^Pau$/i,y0:1930,y1:1930,id:'m81r_pau30'},{re:/Vram/i,y0:1933,y1:1933,id:'m81r_vram33'},{re:/Råbelöv|Rabelov/i,y0:1955,y1:1961,id:'m81r_rabelov'},
+  {re:/Bremgarten/i,y0:1934,y1:1954,id:'m81r_bremgarten'},{re:/Boavista/i,y0:1958,y1:1960,id:'m81r_boavista'},{re:/Ain-Diab/i,y0:1958,y1:1958,id:'m81r_aindiab'},
+  {re:/Fiera Campionaria/i,y0:1947,y1:1947,id:'m81r_fiera47',other:[1947,1947]},{re:/Livorno|Montenero/i,y0:1937,y1:1937,id:'m81r_livorno37'},
+  {re:/Monsanto/i,y0:1959,y1:1959,id:'m81r_monsanto'},{re:/Pedralbes/i,y0:1951,y1:1954,id:'m81r_pedralbes'},
+  {re:/Nivelles/i,y0:1972,y1:1981,id:'m81v_nivelles'},{re:/Riverside/i,y0:1960,y1:1988,id:'m81v_riverside',other:[1969,1988]},
+  {re:/Aintree/i,y0:1955,y1:1964,id:'m81v_aintree'},{re:/Bugatti Circuit/i,y0:1967,y1:1999,id:'m81v_bugatti'},
+  {re:/Zandvoort/i,y0:1948,y1:1971,id:'m81v_zandvoort'}];   // Зандворт 1948–1971: 4,16 км (паспорт 4,193), ломаная Fable по схемам Commons, пересборка «Рельефа» 99ab27b
 function realPlace81(rc){if(!rc)return null;const P=pass80(rc),v=P&&P.v||'';if(!v)return null;
   return REAL_PLACE81.find(r=>r.re.test(v)&&rc.y>=r.y0&&rc.y<=r.y1&&(!r.lapMax||!P.lap||P.lap<r.lapMax))||null;}
 {const f0=realIdOf;realIdOf=function(rc){const id=f0.apply(this,arguments);try{const R=realPlace81(rc);if(R)return R.id;}catch(e){errQuiet(e);}return id;};}
@@ -75,7 +106,7 @@ function realPlace81(rc){if(!rc)return null;const P=pass80(rc),v=P&&P.v||'';if(!
     return D._oy81[k]||(D._oy81[k]=Object.assign({},D,{otherYear81:{lapMap:+L.toFixed(3),lapYear:P&&P.lap||0,y:rc.y,shape:1}}));}}catch(e){errQuiet(e);}return D;};}
 /* Сузука — восьмёрка: дорога проходит сама над собой по мосту. Починка кругов (40d-realfix.js) ставит близкие проходы на одну высоту
    и сровняла бы мост — для таких трасс не чинить (v51: починка трогает только свои шесть трасс). */
-const REAL_NOFIX81={m81c_suzuka:'восьмёрка: проход над собой по мосту'};
+const REAL_NOFIX81={m81c_suzuka:'восьмёрка: проход над собой по мосту',m81_monza_1955:'дорога и овал: дорожная часть проходит под виражом овала'};
 {const f0=realFix;realFix=function(D){return D&&REAL_NOFIX81[D.id]?D:f0.apply(this,arguments);};}
 /* 81.Т8: описание гонки — по месту года, а не по коду гонки. Гран-при Бельгии 1974 года шёл в Нивеле, а в карточке было
    «Спа-Франкоршам в лесах Арденн»; так же Золдер, Эйнтри 1962, Брэндс-Хэтч («Сильверстоун»), Хоккенхайм («Северная петля»), Имола 1980 («Монца»). */

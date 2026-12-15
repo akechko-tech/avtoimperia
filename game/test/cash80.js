@@ -3,6 +3,7 @@
 const S=require('./saves.js');global.__S=S;
 require('./harness.js')(`{
   let ok=0,bad=0;const CK=(c,n)=>{if(c)ok++;else{bad++;console.log('ПРОВАЛ: '+n);}};
+  if(typeof DMARG81_ON!=='undefined')DMARG81_ON=false;   /* 0.81 · 81.48: сценарий «мотоцикл в убыток на деталях в Японии» выверен под прежние 16 % дилеру (с маржой года — 13,6 % в 1961-м — убытка нет) */
   const S=__S;console.warn=function(){};console.error=function(){};BOTS_OFF=false;START1895=false;ERRLOG.mute=1;
   // партия: сохранение автора, выход в Японию; pick(P) — ответ на событие (или undefined — первое «нет»)
   const start=(seed)=>{G=migrate(S.read('tata-1961-05'));errClear();let k=seed||7;Math.random=()=>{k=(k*16807)%2147483647;return k/2147483647;};

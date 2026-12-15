@@ -99,6 +99,7 @@ function buildTrack(rc,vref,opt){
     if(cfg.realLap){cfg.len=cfg.realLap;cfg.laps=clamp(Math.round(total/cfg.realLap),1,3);}
     // 0.24: рекорд круга — ровно один круг
     if(rc.laps&&cfg.closed){cfg.laps=rc.laps;if(!cfg.realLap)cfg.len=clamp(total,800,3800);}}
+  if(cfg.fullLen81)cfg.len=cfg.fullLen81;   // 0.81 · трассы (вопрос автора 14.12 «как было в жизни»): спецучасток ралли — целиком, а не кусок по времени заезда
   // 0.36: заставка меню — короткий кусок трассы: мир строится в разы быстрее, а за минуту машины дальше не уедут
   if(opt&&opt.maxLen&&!cfg.realLap&&cfg.len>opt.maxLen){cfg.len=opt.maxLen;if(cfg.closed)cfg.laps=1;}
   const rnd=mulberry32(hashStr(rc.key)),STEP=4;let pts=[];

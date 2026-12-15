@@ -12,7 +12,7 @@
    с повреждениями, по трём ступеням на каждое место). В боксах — новый нос и крыло, бока выправляют наполовину; у обочины — на треть.
    Все числа — оценки игры. */
 const DMG81={thr:[25,60],      // ступени: помято / сорвано
-  frontGrip:[0.04,0.10],rearGrip:0.06,rearPow:0.05,drag:0.0012,pull:0.014,punct:70,heat:0.6,aeroY:1968};
+  frontGrip:[0.04,0.10],rearGrip:0.06,rearPow:0.05,drag:0.0012,pull:0.014,pull1:0.25,punct:70,heat:0.6,aeroY:1968};
 function dz81(c){return c.dz81||(c.dz81={f:0,r:0,l:0,rt:0});}
 function dmgLv81(x){return x>=DMG81.thr[1]?2:x>=DMG81.thr[0]?1:0;}
 function dmgV81(c){const d=c.dz81;if(!d)return '';const v=[d.f,d.r,d.l,d.rt].map(dmgLv81).join('');return v==='0000'?'':v;}
@@ -28,7 +28,7 @@ function dmgApply81(c,say){const D=dz81(c),y=(R&&R.rc&&R.rc.y)||1950,aero=y>=DMG
   if(c.grip0===undefined){c.grip0=c.grip;c.kd0=c.kd;c.P0=c.P;}
   const fl=dmgLv81(D.f),rl=dmgLv81(D.r);let g=1;if(aero){if(fl)g*=1-DMG81.frontGrip[fl-1];if(rl)g*=1-DMG81.rearGrip*(rl===2?1:0.5);}
   c.grip=c.grip0*g;c.kd=c.kd0*(1+DMG81.drag*(D.f+D.r+D.l+D.rt)/4*4/4);c.P=c.P0*(1-(rl===2?DMG81.rearPow:0));
-  c.pull81=((dmgLv81(D.rt)>1?1:0)*D.rt-(dmgLv81(D.l)>1?1:0)*D.l)/100*DMG81.pull;   // тянет в сторону — только погнутая подвеска (вторая ступень)
+  {const k=v=>dmgLv81(v)>1?1:dmgLv81(v)>0?DMG81.pull1:0;c.pull81=(k(D.rt)*D.rt-k(D.l)*D.l)/100*DMG81.pull;}   // тянет в сторону: погнутая подвеска (вторая ступень) — полностью; помятый бок — чуть-чуть (решение автора 14.12: «тянуть и при лёгком ударе»)
   // сильный удар в бок — прокол шины этой стороны
   if(!c.punct&&(D.l>=DMG81.punct||D.rt>=DMG81.punct)&&!c.punct81){c.punct81=1;c.punct=true;if(typeof twSync==='function')try{twSync(c);}catch(e){errQuiet(e);}}
   const lv=dmgV81(c);try{if(c.spec3&&(c.spec3.dmgV||'')!==lv)c.spec3=Object.assign({},c.spec3,{dmgV:lv});}catch(e){errQuiet(e);}

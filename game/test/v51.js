@@ -1177,7 +1177,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
     s.y=1905;s.rd.lvl=3;CK(rdAhead(s,4)===0&&rdAhead(s,5)===0,'ранние ступени мастерской к 1905 году — без надбавки');
     s.rd.lvl=1;s.y=1895;}
   // фирмы: глубокая потеря доли — повод для ответа и при целых продажах
-  {const src=String(firmPlan);CK(FIRM_DEEP===0.75&&/deep/.test(src)&&/rsG<=FIRM_DEEP/.test(src),'фирма отвечает, когда потеряла четверть своей доли класса, даже если продажи целы');}
+  {const src=String(firmPlan.orig||firmPlan);CK(FIRM_DEEP===0.75&&/deep/.test(src)&&/rsG<=FIRM_DEEP/.test(src),'фирма отвечает, когда потеряла четверть своей доли класса, даже если продажи целы');}
   // воздушный бой: враг доводит очередь, если нос смотрит в упреждение
   {CK(FR_DIF.kids.fa===0&&FR_DIF.easy.fa>0&&FR_DIF.normal.fa>FR_DIF.easy.fa&&FR_DIF.hard.fa>FR_DIF.normal.fa&&FR_DIF.hist.fa>=FR_DIF.hard.fa,'наводка врага растёт с уровнем: '+['kids','easy','normal','hard','hist'].map(k=>FR_DIF[k].fa).join(' / ')+' рад');
     const me0=FL.me,me={p:[0,1000,300],v:[0,0,40],fw:[0,0,1]},a={p:[0,1000,0],v:[0,0,45],fw:[0,0,1],ai:{e:[0,0,0]},target:'me'};FL.me=me;s.diff='normal';
