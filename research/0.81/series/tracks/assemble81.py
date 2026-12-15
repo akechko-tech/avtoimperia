@@ -24,6 +24,23 @@ for p in ('gaz_part1.tsv', 'gaz_part2.tsv', 'gaz_part3.tsv'):
                 except ValueError: pass
         if L: LAY[r['track']] = L; LAY[r.get('canonical') or r['track']] = L
 
+import unicodedata
+def slug(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    s = re.sub(r'\(.*?\)', '', s); s = re.sub(r'[^a-z0-9]+', '_', s).strip('_')
+    return 'm81s_' + s[:40]
+TGT = {}   # id → длины круга, м, по источникам (NASCAR, чемпионат США, дистанции этапов, Trans-Am/Can-Am/IMSA)
+def tg(name, km):
+    try: km = float(km)
+    except (TypeError, ValueError): return
+    if 0.15 < km < 30: TGT.setdefault(slug(name), []).append(km * 1000)
+S_ = os.path.join(D, '..')
+for r in rd(os.path.join(S_, 'nascar.tsv')): tg(r['track'], float(r['track_length_miles'] or 0) * 1.609344 if r.get('track_length_miles') else None)
+for r in rd(os.path.join(S_, 'champcar.tsv')): tg(r['track'], float(r['length_miles']) * 1.609344 if r.get('length_miles') else None)
+for f in ('cal/dist_btcc.tsv', 'cal/dist_nat.tsv', 'cal/cal_btcc_atcc_drm_dtm.tsv', 'cal/cal_jp_eu.tsv', 'cal/cal_su_cs_sa_rally.tsv'):
+    if os.path.exists(os.path.join(S_, f)):
+        for r in rd(os.path.join(S_, f)): tg(r.get('circuit', ''), r.get('lap_km'))
+for r in rd(os.path.join(S_, 'cal/distances_us_etrc_rally.tsv')): tg(r['track'], r.get('lap_km'))
 PIT = re.compile(r'pit|box|paddock|access|service|drag|kart|karting|motocross|skid|test|rallycross|oval infield|parking', re.I)
 
 def usable(w):
@@ -69,8 +86,12 @@ def loops(J, target):
                     H.add_node(('loop', u, len(path)), path=path, L=L); continue
                 k = tuple(sorted([u, v])) + (round(L, 1),)
                 if H.has_edge(u, v) and abs(H[u][v]['L'] - L) < 1: continue
-                if H.has_edge(u, v):   # параллельная ветка — отдельная вершина посередине
-                    mid = ('mid', k); H.add_edge(u, mid, L=L / 2, path=path[:len(path) // 2 + 1]); H.add_edge(mid, v, L=L - L / 2, path=path[len(path) // 2:])
+                if H.has_edge(u, v) or len(path) < 3 and False:   # параллельная ветка — вершина в её средней точке (настоящая точка)
+                    h = len(path) // 2
+                    if h == 0 or h == len(path) - 1: continue
+                    mid = path[h]
+                    La = sum(S[a][b]['w'] for a, b in zip(path[:h + 1], path[1:h + 1]))
+                    H.add_edge(u, mid, L=La, path=path[:h + 1]); H.add_edge(mid, v, L=L - La, path=path[h:])
                 else: H.add_edge(u, v, L=L, path=path)
     C = []
     for n, a in H.nodes(data=True):
@@ -88,12 +109,25 @@ def loops(J, target):
     except Exception as e:
         print('cycles fail', J['id'], e, file=sys.stderr)
     if not C: return []
-    if target: C.sort(key=lambda c: abs(c[0] - target))
-    else: C.sort(key=lambda c: -c[0])
+    def sharp(pts):
+        '''резкие изломы (больше 100°) — признак круга через подъезды и служебные дорожки'''
+        xs = [P[k] for k in pts]; R = [xs[0]]; acc = 0
+        for a, b in zip(xs, xs[1:]):
+            acc += math.dist(a, b)
+            if acc >= 12: R.append(b); acc = 0
+        n = 0
+        for a, b, c in zip(R, R[1:], R[2:]):
+            v1 = (b[0] - a[0], b[1] - a[1]); v2 = (c[0] - b[0], c[1] - b[1])
+            n1, n2 = math.hypot(*v1), math.hypot(*v2)
+            if n1 and n2 and (v1[0] * v2[0] + v1[1] * v2[1]) / n1 / n2 < -0.17: n += 1
+        return n
     res = []
-    for L, pts in C[:3]:
-        xz = [P[k] for k in pts]
-        res.append({'L': round(L), 'xz': xz})
+    for tg in sorted(set(target or [])):
+        near = [c for c in C if abs(c[0] - tg) / tg <= 0.08]
+        if not near: continue
+        best = min(near, key=lambda c: abs(c[0] - tg) / tg + 0.03 * sharp(c[1]))
+        if abs(best[0] - tg) / tg <= 0.08 and not any(abs(r['L'] - best[0]) < 5 for r in res):
+            res.append({'L': round(best[0]), 'target': round(tg), 'xz': [P[k] for k in best[1]]})
     return res
 
 def to_ll(J, xz):
@@ -117,17 +151,21 @@ if __name__ == '__main__':
         J = json.load(open(f, encoding='utf-8'))
         if not J.get('ll'): res[J['id']] = {'q': J.get('q'), 'err': 'нет точки'}; continue
         names = J.get('q') or []
+        tg = TGT.get(J['id'], [])
         lay = next((LAY[n] for n in names if n in LAY), [])
-        tgt = None
-        if lay: tgt = max(lay, key=lambda l: l[1] - l[0])[3] * 1000
-        try: Ls = loops(J, tgt)
+        tg = sorted(set([round(t) for t in tg] + [round(l[3] * 1000) for l in lay]))
+        if not tg: res[J['id']] = {'q': names, 'll': J['ll'], 'err': 'длина круга по источнику не найдена', 'ways': len(J['ways'])}; continue
+        try: Ls = loops(J, tg)
         except Exception as e: Ls = []; print('fail', J['id'], e, file=sys.stderr)
-        if not Ls: res[J['id']] = {'q': names, 'll': J['ll'], 'err': 'круга нет', 'ways': len(J['ways'])}; continue
-        best = Ls[0]
-        xz = simplify(best['xz'], 1.5)
-        res[J['id']] = {'q': names, 'll': J['ll'], 'L': best['L'], 'target': round(tgt) if tgt else None, 'layouts': lay,
-                        'alt': [l['L'] for l in Ls[1:]], 'pts': to_ll(J, xz), 'xz': [[round(x, 1), round(z, 1)] for x, z in xz]}
+        if not Ls: res[J['id']] = {'q': names, 'll': J['ll'], 'err': 'круга нужной длины нет', 'targets': tg, 'ways': len(J['ways'])}; continue
+        V = []
+        for best in Ls:
+            B = best['xz'][:-1] if best['xz'][0] == best['xz'][-1] else best['xz']
+            h = len(B) // 2
+            xz = simplify(B[:h + 1], 1.5)[:-1] + simplify(B[h:] + B[:1], 1.5)   # замкнутый круг — две половины, иначе вырождается
+            V.append({'L': best['L'], 'target': best['target'], 'pts': to_ll(J, xz), 'xz': [[round(x, 1), round(z, 1)] for x, z in xz]})
+        res[J['id']] = {'q': names, 'll': J['ll'], 'targets': tg, 'var': V, 'L': V[0]['L'], 'target': V[0]['target'], 'xz': V[0]['xz'], 'pts': V[0]['pts']}
     json.dump(res, open(os.path.join(out, 'loops81.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    ok = sum(1 for v in res.values() if 'L' in v)
-    good = sum(1 for v in res.values() if 'L' in v and v['target'] and abs(v['L'] - v['target']) / v['target'] < 0.05)
-    print(len(res), 'трасс; круг найден:', ok, '; в пределах 5 % длины по источнику:', good)
+    import collections
+    print(len(res), 'трасс; круг найден (в пределах 8 % длины по источнику):', sum(1 for v in res.values() if 'L' in v), '; вариантов', sum(len(v.get('var', [])) for v in res.values()))
+    print(collections.Counter(v.get('err', 'ok') for v in res.values()))

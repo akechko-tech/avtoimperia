@@ -1,0 +1,153 @@
+id	wiki_url	lat	lon	status	layouts	osm_name	notes
+m81s_alemannenring	https://en.wikipedia.org/wiki/Alemannenring	47.75556	8.87361	street	1991-1995:Street Circuit:2.800	Alemannenring	temporary street circuit Singen; last race 1995
+m81s_autodrome_de_linas_montlhery	https://en.wikipedia.org/wiki/Autodrome_de_Linas-Montlh%C3%A9ry	48.62219	2.23555	exists	1924-:Oval:2.548 | :Full circuit:12.500 | :Circuit 1 Speed Ring:3.405 | :Circuit 2:5.000 | :Circuit 3:6.283 | :Circuit 4:7.784 | :Routier 1:7.500 | :Routier 2:9.181 | :Routier:6.530	Autodrome de Linas-Montlhéry	years of layouts not stated; Circuit 1 text gives 3.333 km; owned by Utac, last racing certification 2001
+m81s_charade_circuit	https://en.wikipedia.org/wiki/Circuit_de_Charade	45.74722	3.03889	exists	1958-1988:Original:8.055 | 1989-present:Modern:3.975	Circuit de Charade	our point 45.742,3.031 is near; Wikipedia coord differs slightly
+m81s_circuit_d_albi	https://en.wikipedia.org/wiki/Circuit_d%27Albi	43.91533	2.11354	exists	1962-1980:Original:3.636 | 1981-1987:3.546 | 1988-1993:3.536 | 1994-2002:3.551 | 2003-2008:3.573 | 2009-present:3.565	Circuit d'Albi	1962-1980 length conflict in page (3.636 vs 3.565 in lap table)
+m81s_circuit_de_croix_en_ternois	https://en.wikipedia.org/wiki/Circuit_de_Croix-en-Ternois	50.37903	2.29678	exists	1973-2012:original:1.730 | 2013-present:1.900	Circuit de Croix-en-Ternois	
+m81s_circuit_de_nogaro	https://en.wikipedia.org/wiki/Circuit_Paul_Armagnac	43.76806	-0.03806	exists	1960-1973:Original:1.752 | 1973-1988:Grand Prix:3.120 | 1989-present:Grand Prix:3.636	Circuit Paul Armagnac	English wiki title Circuit Paul Armagnac
+m81s_continental_divide_raceway	https://en.wikipedia.org/wiki/Continental_Divide_Raceways	39.33333	-104.88472	gone	1959-1983:road course:4.510 | 1959-1983:oval:0.805	Continental Divide Raceways	closed 1983, sold to developers; body text gives road 4.509; drag strip 1.3 km
+m81s_jerez	https://en.wikipedia.org/wiki/Circuito_de_Jerez	36.70833	-6.03417	exists	1985-1991:Grand Prix:4.218 | 1992-1993:Grand Prix:4.423 | 1992-present:Motorcycle:4.423 | 1994-present:Grand Prix:4.428	Circuito de Jerez - Ángel Nieto	our point 36.68,-6.14 is wrong (Jerez city); real track at 36.708,-6.034
+m81s_kansas_city_speedway	https://en.wikipedia.org/wiki/Kansas_Speedway	39.11579	-94.83106	exists	2001-present:tri-oval:2.414 | 2012-present:road course:3.814	Kansas Speedway	now named Kansas Speedway
+m81s_kinnekulle	https://en.wikipedia.org/wiki/Kinnekulle_Ring	58.54611	13.39889	exists	1969-present:Full:2.072	Kinnekulle Ring	our point (59.64,15.24) is wrong
+m81s_mantorp_park	https://en.wikipedia.org/wiki/Mantorp_Park	58.37194	15.28278	exists	1969-1980:Full:4.098 | 1981-1996:Long:3.125 | 1997-present:Long:3.106 | 1997-present:Short:1.868	Mantorp Park	
+m81s_meadowlands_sports_complex	https://en.wikipedia.org/wiki/Meadowlands_Grand_Prix			street	1984-1987:parking-lot road course Giants Stadium:2.707 | 1988-1991:semi-oval Brendan Byrne Arena:1.959		no coordinates on page; temporary; last race 1991
+m81s_most	https://en.wikipedia.org/wiki/Autodrom_Most	50.5225	13.60056	exists	1976-1982:Street:3.450 | 1983-2004:Original:4.149 | 2005-present:Full:4.212	Autodrom Most	
+m81s_nurburgring_nordschleife	https://en.wikipedia.org/wiki/N%C3%BCrburgring	50.33556	6.9475	exists	1927-1966:Nordschleife:22.800 | 1967-1982:Nordschleife:22.835 | 1983-present:Nordschleife:20.832 | 1927-1982:Gesamtstrecke:28.265 | 1927-1982:Südschleife:7.747 | 1984-2001:GP:4.542 | 2002-present:GP:5.148 | 2002-present:Sprint:3.629 | 2002-present:Combined 24h:25.378	Nürburgring - Nordschleife	coordinates are of whole complex (page)
+m81s_pembrey	https://en.wikipedia.org/wiki/Pembrey_Circuit	51.70556	-4.32056	exists	1989-present:Full:2.343	Pembrey Circuit	
+m81s_dijon_prenois	https://en.wikipedia.org/wiki/Dijon-Prenois	47.36250	4.89917	exists	1976-present:Grand Prix:3.801 | 1972-present:Short:3.289	Circuit de Dijon-Prenois	
+m81s_fliegerhorst_wunstorf	https://en.wikipedia.org/wiki/Wunstorf_Air_Base	52.45472	9.42889	street	1964:airfield:3.799 | 1965-1974:5.099 | 1975:3.500 | 1976-1977:3.849 | 1978-1980:3.348 | 1981-1998:5.047		airfield course (Flugplatzrennen); lap list from Wikipedia airbase page via fetch tool, verify
+m81s_spa_francorchamps	https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps	50.43722	5.97139	exists	1920-1929:Original:14.980 | 1930-1933:Pre-war:14.860 | 1934-1938:Pre-war:14.950 | 1939:14.580 | 1940-1978:Old circuit:14.100 | 1979-1980:GP:6.947 | 1981-1993:GP:6.940 | 1994:GP:7.001 | 1995-2003:GP:6.968 | 2004-2006:GP:6.976 | 2007-present:GP:7.004 | 2022-present:Motorcycle:6.985	Circuit de Spa-Francorchamps	our point 50.4369,5.9701 ok; page text also states original layout 14.982 km and 1958-78 14.100
+m81s_pikes_peak_highway	https://en.wikipedia.org/wiki/Pikes_Peak_Highway			street		Pikes Peak Highway	point-to-point hill climb road 19 mi (31 km) Cascade to summit, not a circuit; no coordinates on page; PPIHC since 1916; paved fully 2011
+m81s_sheepshead_bay_speedway	https://en.wikipedia.org/wiki/Sheepshead_Bay_Speedway			gone	1915-1919:board track:		demolished, residential since 1923; no coords or board-track length on page; infield turf course 1 mi (1.609 km) existed for horse racing
+m81s_surfers_paradise_street_circuit	https://en.wikipedia.org/wiki/Surfers_Paradise_Street_Circuit	-27.98972	153.42778	street	1991-2009:Original:4.470 | 2010-present:Supercars:2.960		temporary street circuit (Gold Coast 500)
+m81s_tokachi	https://en.wikipedia.org/wiki/Tokachi_International_Speedway	42.63111	143.29194	exists	1993-present:Grand Prix:5.091 | 1993-present:Clubman:3.406 | 1993-present:Junior:1.700	Tokachi International Speedway	our point 42.726,143.699 wrong; lap table gives GP 5.092
+m81s_uniontown_speedway	https://en.wikipedia.org/wiki/Uniontown_Speedway	39.87722	-79.71083	gone	1916-1922:board track:1.8 | 1946-:dirt oval:0.805		board track 1.1 mi (1.8 km), 34deg banking; dirt oval 0.5 mi active 1946
+m81s_long_island_motor_parkway	https://en.wikipedia.org/wiki/Long_Island_Motor_Parkway	40.73694	-73.75972	gone		Long Island Motor Parkway	Vanderbilt Cup road course 1904-1910 (public roads, closed 1938); page gives no lap length
+m81s_indiana_state_fairgrounds	https://en.wikipedia.org/wiki/Indiana_State_Fairgrounds	39.82995	-86.13436	dirt_oval	:dirt mile oval:1.609 | :dirt half-mile infield:0.805		mile dirt oval used AAA/USAC 1946,1953-1970, Silver Crown since 1971
+m81s_firebird	https://en.wikipedia.org/wiki/Firebird_Motorsports_Park	33.26889	-111.96611	exists	1983-present:East Course:2.01 | :Radford Racing Course:2.6 | :West Course:1.8 | :Off-road:1.13 | :Firebird Lake:3.9	Firebird International Raceway	Chandler AZ (Wild Horse Pass until 2023); our point in California wrong; possibly closing for I-10 widening
+m81s_alabama_international_speedway	https://en.wikipedia.org/wiki/Talladega_Superspeedway	33.56611	-86.07	exists	1969-present:tri-oval:4.281 | 1969-1989:road course:6.437	Talladega Superspeedway	former name Alabama International Motor Speedway (1969-1989)
+m81s_arizona_state_fairgrounds	https://en.wikipedia.org/wiki/Arizona_State_Fairgrounds			dirt_oval			dirt oval hosted AAA/USAC 1915, 1950-1963, NASCAR 1951-1960; length not stated; address 1826 W McDowell Rd Phoenix
+m81s_augusta_international_raceway	https://en.wikipedia.org/wiki/Augusta_International_Raceway			gone	1960-1970:oval:0.805 | 1963-1964:road course:4.8 | :tri-oval unfinished:3.2	Augusta International Raceway	Hephzibah GA; no coordinates on page; being developed into Diamond Lakes Regional Park; road course 3 mi; lengths converted from mi
+m81s_autodromo_di_magione	https://en.wikipedia.org/wiki/Autodromo_di_Magione			exists	1972-1993:original:1.650 | 1994-present:Full:2.507	Autodromo dell'Umbria	no coordinates on page; Magione near Perugia; Wikipedia: 20 km W of Perugia
+m81s_bay_meadows_speedway	https://en.wikipedia.org/wiki/Bay_Meadows_Racetrack			gone	:dirt oval:1.609 | :turf oval:1.408	Bay Meadows	San Mateo; closed 2008; NASCAR 1954-56, AAA 1950-51; auto oval not specified
+m81s_brands_hatch	https://en.wikipedia.org/wiki/Brands_Hatch	51.35667	0.2625	exists	1950-1953:Original:1.609 | 1954-1975:Club:1.995 | 1960-1975:Grand Prix:4.265 | 1976-1987:Grand Prix:4.207 | 1976-1998:Indy:1.938 | 1988-1998:Grand Prix:4.182 | 1999-2002:Grand Prix:4.221 | 2003-present:Grand Prix:3.916 | 2003-present:Indy:1.944	Brands Hatch	
+m81s_caesars_palace	https://en.wikipedia.org/wiki/Caesars_Palace_Grand_Prix			gone	1981-1982:Grand Prix:3.650 | 1983-1984:distorted oval:1.811		temporary parking-lot circuit, now Forum Shops/Mirage; no coords on page; our point (35.09,-106.72) is Albuquerque, wrong; Las Vegas Strip ~36.12,-115.17 not from source
+m81s_california_state_fairgrounds	https://en.wikipedia.org/wiki/California_State_Fairgrounds			dirt_oval	1907-1970:Sacramento mile dirt oval:	Sacramento Mile	original fairgrounds closed 1970; Cal Expo mile in use USAC 1989-2000; length not stated; our point 39.16,-123.2 wrong
+m81s_charlotte_speedway	https://en.wikipedia.org/wiki/Charlotte_Speedway	35.23852	-80.94376	gone	1949-1956:dirt oval:1.203	Charlotte Speedway	closed 17 Oct 1956; 0.748 mi
+m81s_concord_speedway_old	https://en.wikipedia.org/wiki/Concord_Speedway			gone	1949-1959:Poplar Tent Rd dirt oval:0.805 | 1949-1979:Eva Dr dirt oval:0.805 | 1925-1934:fairgrounds dirt oval:0.805	Concord Speedway	each half-mile; no coords on page; current Midland speedway closed 2019
+m81s_del_mar_fairgrounds	https://en.wikipedia.org/wiki/Del_Mar_Fairgrounds			street	1958-1964:Original GP:2.575 | 1987-1992:IMSA GP:2.575		road course in fairgrounds/parking; no coords on page
+m81s_dog_track_speedway	https://en.wikipedia.org/wiki/Dog_Track_Speedway	36.5454	-76.1925	gone	:dirt oval through 1963:0.402 | 1964-1966:paved oval:0.536		Moyock NC; closed 1966
+m81s_imola	https://en.wikipedia.org/wiki/Imola_Circuit	44.34111	11.71333	exists	1953-1972:Original:5.018 | 1973-1979:5.060 | 1980-1994:5.040 | 1995-2006:4.959 | 2008-present:4.909 | 2009-present:Motorcycle:4.936	Autodromo Enzo e Dino Ferrari	our point 49.54,8.65 is wrong (Germany)
+m81s_international_raceway_park	https://en.wikipedia.org/wiki/Ona_Speedway	38.43927	-82.20099	exists	1963-present:paved oval:0.704	Ona Speedway	former West Virginia International Speedway 1963-69, International Raceway Park 1970-76; superspeedway 1.375 mi planned never built
+m81s_kassel_calden	https://en.wikipedia.org/wiki/Kassel-Calden_Airport	51.42083	9.39222	street		Flughafen Kassel-Calden	airfield course; no circuit info on page; coordinates are of the airport; our point 51.3966,9.3642 is the old airfield area
+m81s_lakeside	https://en.wikipedia.org/wiki/Lakeside_International_Raceway	-27.22806	152.965	exists	1961-2001:Full:2.410 | 2008-present:Full:2.410	Lakeside International Raceway	Queensland (Kurwongbah); our point in South Australia is wrong; closed 2001, reopened 5 Apr 2008
+m81s_longford_circuit	https://en.wikipedia.org/wiki/Longford_Circuit	-41.57889	147.12361	gone	1953-1968:Grand Prix:7.242	Longford	Tasmania; our point in Western Australia is wrong; public roads, motorsport returned 2011 as revival on Pateena Rd
+m81s_mainz_finthen	https://de.wikipedia.org/wiki/Flugplatz_Mainz-Finthen			street	1967:Formula 3 course:2.1	Flugplatz Mainz-Finthen	airfield races 1964, 1967, DRM 1972-1983, DTM 1984-1990; no coordinates in text; airfield 9 km SW of Mainz
+m81s_memphis_arkansas_speedway	https://en.wikipedia.org/wiki/Memphis-Arkansas_Speedway			gone	1954-1957:dirt oval:2.414	Memphis-Arkansas Speedway	Lehi / West Memphis AR; closed 1957; no coordinates on page
+m81s_mid_america_raceway	https://en.wikipedia.org/wiki/Mid-America_Raceway	38.84641	-90.91066	gone	1964-1992:Full:4.603	Mid-America Raceway	closed 2004 (drag strip until Oct 2004)
+m81s_nishinihon	https://en.wikipedia.org/wiki/Mine_Circuit	34.14306	131.10333	gone	1972-1975:Atsu Circuit:1.300 | 1976-1990:Nishi-Nihon:2.830 | 1991-2006:Central Park Mine:3.331	Mine Circuit	Mine, Yamaguchi; our point in Hiroshima wrong; closed 2006, sold to Mazda
+m81s_oran_park	https://en.wikipedia.org/wiki/Oran_Park_Raceway	-34.00611	150.73389	gone	1985-2010:Grand Prix:2.620 | 1974-2010:Motorcycle GP:2.625 | 1964-2010:South:1.960 | 1974-2010:North:0.660 | 1962-1963:Original:1.609	Oran Park Raceway	Narellan NSW; closed 2010, housing
+m81s_oxford_plains_speedway	https://en.wikipedia.org/wiki/Oxford_Plains_Speedway	44.15381	-70.48457	exists	:paved oval:0.604	Oxford Plains Speedway	0.375 mi
+m81s_phoenix_street_circuit	https://en.wikipedia.org/wiki/Phoenix_Street_Circuit	33.44792	-112.07458	street	1989-1990:Grand Prix:3.800 | 1991:Grand Prix:3.721		closed after 1991
+m81s_riverside	https://en.wikipedia.org/wiki/Riverside_International_Raceway	33.93339	-117.27228	gone	1957-1968:Original GP:5.230 | 1957-1968:Short:4.176 | 1969-1989:Long GP:5.311 | 1969-1989:NASCAR:4.216 | 1969-1989:Short:4.099 | 1960-1988:short oval:0.805	Riverside International Raceway	demolished 1989, Moreno Valley Mall area
+m81s_sharon_speedway	https://en.wikipedia.org/wiki/Sharon_Speedway	41.30528	-80.54917	dirt_oval	1929-2001:dirt oval:0.80 | 2002-present:dirt oval:0.604	Sharon Speedway	Hartford OH; 0.5 mi then 0.375 mi
+m81s_soldier_field	https://en.wikipedia.org/wiki/Soldier_Field	41.8623	-87.6167	gone			stadium short-track races 1940s-late 1960s, NASCAR 1956-57; no length on page
+m81s_trenton_international_speedway	https://en.wikipedia.org/wiki/Trenton_Speedway	40.23903	-74.71708	gone	1900-1941:half-mile dirt oval:0.805 | 1946-1957:mile dirt oval:1.609 | 1957-1968:mile paved oval:1.609 | 1969-1980:kidney-bean oval:2.414	Trenton Speedway	closed 29 June 1980 (Trenton International Speedway)
+m81s_new_york_state_fairgrounds	https://en.wikipedia.org/wiki/Syracuse_Mile			dirt_oval	1903-2015:dirt mile oval:1.6	Syracuse Mile	torn down 2016; 0.99 mi infobox; no coords in API
+m81s_st_petersburg	https://en.wikipedia.org/wiki/St._Petersburg_Street_Circuit	27.76639	-82.62917	street	1985:waterfront:3.219 | 1986-1990:waterfront:3.219 | 1996-1997:Tropicana Field:2.720 | 2003-present:2.897		temporary street circuit; our point 27.8637,-82.6279 differs
+m81s_stardust_raceway	https://en.wikipedia.org/wiki/Stardust_International_Raceway	36.10778	-115.2525	gone	1965-1971:road course:4.828	Stardust International Raceway	closed Oct 1971, Spring Valley development
+m81s_varano_de_melegari	https://en.wikipedia.org/wiki/Autodromo_Riccardo_Paletti	44.68111	10.0225	exists	1969-1970:Original:0.600 | 1971:1.200 | 1972-2001:1.800 | 2002-2009:2.375 | 2010:2.360 | 2011-present:2.350 | 2011-present:Short:1.640	Autodromo Riccardo Paletti	text gives 1969 oval 0.550
+m81s_zolder	https://en.wikipedia.org/wiki/Circuit_Zolder	50.98889	5.25556	exists	1963-1972:Original:4.186 | 1973-1974:4.220 | 1975-1985:4.262 | 1986-2001:4.184 | 2002-present:4.010	Circuit Zolder	body text gives current 4.011
+m81s_monza	https://en.wikipedia.org/wiki/Monza_Circuit	45.62056	9.28944	exists	1922-1933:Original GP:10.000 | 1934:4.329 | 1935-1937:Florio chicanes:6.952 | 1938-1949:Florio:6.993 | 1948-1954:GP:6.300 | 1955-1971:GP:5.750 | 1955-1971:banked oval:4.250 | 1955-1971:combined:10.000 | 1972-1973:GP:5.775 | 1974-1976:GP:5.780 | 1976-1993:GP:5.800 | 1994-1995:GP:5.834 | 1996-1999:GP:5.770 | 2000-present:GP:5.793 | 1959-present:Junior:2.405 | 2010-present:Motorcycle:5.777	Autodromo Nazionale Monza	our point 45.5845,9.2749 is Monza city; real track 45.62,9.29; GP 1972-1976 overlap in page
+m81s_estoril	https://en.wikipedia.org/wiki/Circuito_do_Estoril	38.75083	-9.39417	exists	1972-1993:Grand Prix:4.349 | 1972-1999:Perimeter:2.942 | 1993:Superbike:4.520 | 1994-1999:GP:4.360 | 2000-present:GP:4.182 | 2018-present:Tanque:4.163	Autódromo do Estoril	our point 39.56,-0.288 (Spain) wrong; en wiki title Circuito do Estoril
+m81s_circuito_do_estoril	https://en.wikipedia.org/wiki/Circuito_do_Estoril	38.75083	-9.39417	exists	1972-1993:Grand Prix:4.349 | 1972-1999:Perimeter:2.942 | 1993:Superbike:4.520 | 1994-1999:GP:4.360 | 2000-present:GP:4.182 | 2018-present:Tanque:4.163	Autódromo do Estoril	duplicate of m81s_estoril
+m81s_aci_vallelunga_circuit	https://en.wikipedia.org/wiki/Vallelunga_Circuit	42.16083	12.36917	exists	1951-:sand oval:1.773 | 1957-1970:Club:1.703 | 1963-1970:International:3.120 | 1971-present:Club:1.747 | 1971-2004:International:3.222 | 1987-2005:Motorcycle:3.253 | 2005-present:International:4.085 | 2005-present:Motorcycle:4.110 | 2005-present:Historic:3.222 | 2021-present:ETCR:3.243	Autodromo Piero Taruffi	Vallelunga Piero Taruffi
+m81s_bryar_motorsport_park	https://en.wikipedia.org/wiki/Bryar_Motorsports_Park	43.36226	-71.46125	exists	1961-1964:dirt oval:0.402 | 1965-1989:Bryar road course:2.575 | 1990-present:oval:1.703 | 1990-present:road course:2.575	New Hampshire Motor Speedway	Loudon NH; Bryar became NHMS
+m81s_canadian_exposition_stadium	https://en.wikipedia.org/wiki/Exhibition_Stadium	43.63194	-79.41778	gone			stadium demolished 1999 (site BMO Field); stadium track NASCAR 1958; no lap lengths
+m81s_mont_tremblant	https://en.wikipedia.org/wiki/Circuit_Mont-Tremblant	46.18771	-74.60994	exists	1964-2002:Original North Road Course:2.510 | 1965-2003:Road Course:4.265 | 2004-present:Road Course:4.218 | 2004-present:North:2.460 | 2004-present:South:1.910	Circuit Mont-Tremblant	
+m81s_salzburgring	https://en.wikipedia.org/wiki/Salzburgring	47.82111	13.15944	exists	1969-1975:Original GP:4.238 | 1976-1997:GP:4.246 | 1986-1997:Motorcycle:4.255 | 1998-present:GP:4.241	Salzburgring	
+m81s_sandown_international_motor_raceway	https://en.wikipedia.org/wiki/Sandown_Raceway	-37.95083	145.16722	exists	1962-1984:Original:3.100 | 1984-2001:International:3.878 | 1984-present:National:3.104	Sandown Raceway	Springvale, Victoria
+m81s_symmons_plains_international_raceway	https://en.wikipedia.org/wiki/Symmons_Plains_Raceway	-41.65944	147.25278	exists	1960-present:Full:2.411	Symmons Plains Raceway	
+m81s_surfers_paradise_raceway	https://en.wikipedia.org/wiki/Surfers_Paradise_International_Raceway	-28.01639	153.37611	gone	1966-1987:Full:3.219	Surfers Paradise International Raceway	closed 1987; site destroyed 2003 (Emerald Lakes)
+m81s_warwick_farm_circuit	https://en.wikipedia.org/wiki/Warwick_Farm_Raceway	-33.91083	150.945	gone	1960-1973:Grand Prix:3.621	Warwick Farm	last club day Aug 1973; racecourse area
+m81s_gnoo_blas_motor_racing_circuit	https://en.wikipedia.org/wiki/Gnoo_Blas_Motor_Racing_Circuit	-33.31694	149.09417	gone	1953-1961:Full:6.03	Gnoo Blas	Orange NSW; last meeting 22 Oct 1961
+m81s_osterreichring	https://en.wikipedia.org/wiki/Red_Bull_Ring	47.21972	14.76472	exists	1969-1976:Österreichring:5.911 | 1977-1987:Österreichring chicane:5.941 | 1988-1995:Österreichring:5.852 | 1996-2003:A1-Ring:4.326 | 2011-2016:Red Bull Ring:4.326 | 2016-2024:4.318 | 2025-present:4.326 | 2022-present:Motorcycle:4.348 | 1996-present:Südschleife:2.336	Red Bull Ring	Spielberg; en wiki Red Bull Ring
+m81s_baltimore_washington_speedway	https://en.wikipedia.org/wiki/Baltimore-Washington_Speedway			gone	:asphalt oval:0.805		Laurel MD; replaced by Capitol Technology University; no coords on page
+m81s_meadowdale_international_raceway	https://en.wikipedia.org/wiki/Meadowdale_International_Raceway			gone	1958-1968:road course:5.26	Raceway Woods	Carpentersville IL, now Raceway Woods preserve; no coords on page; 3.27 mi
+m81s_circuito_internazionale_santamonica	https://en.wikipedia.org/wiki/Misano_World_Circuit_Marco_Simoncelli	43.96139	12.68333	exists	1972-1992:GP:3.488 | 1993-2006:GP:4.060 | 2007:4.180 | 2008-present:GP:4.226 | 2008-present:Short:4.048 | 2024:Formula E:3.381	Misano World Circuit Marco Simoncelli	
+m81s_sauerland	https://de.wikipedia.org/wiki/Sauerlandring			gone	:planned course:5.3	Sauerlandring	planned never built (blocked 1971), land still grassland; our point 51.26,8.05 not a track; (en wiki missing)
+m81s_bayfront_park_street_circuit_miami	https://en.wikipedia.org/wiki/Grand_Prix_of_Miami_(open_wheel_racing)			street	2002-2003:Bayfront Park Grand Prix Americas:2.232		temporary street circuit; page lists 1985-1988 open-wheel race at Tamiami Park, no 1985-87 Bayfront length on page; no coords on page
+m81s_miami	https://en.wikipedia.org/wiki/Grand_Prix_of_Miami_(open_wheel_racing)			street	1926:Fulford-Miami Speedway board oval:2.01 | 2002-2003:Bayfront Park:2.232 | 2014-2015:Biscayne Bay Formula E:2.09		generic Miami: several temporary circuits, no coords on page; Formula E 1.3 mi converted (2.092)
+m81s_streets_of_miami	https://en.wikipedia.org/wiki/Grand_Prix_of_Miami_(open_wheel_racing)			street	1985-1988:Tamiami Park:		lap length not given on page
+m81s_tamiami_park_bayfront_park_miami_street_	https://en.wikipedia.org/wiki/Grand_Prix_of_Miami_(open_wheel_racing)			street	1985-1988:Tamiami Park:		lap length not given on page
+m81s_ready_plan_insurance_phillip_island_500k	https://en.wikipedia.org/wiki/Phillip_Island_Grand_Prix_Circuit	-38.50306	145.23639	exists	1928-1935:Road:10.6 | 1936-1940:Road:5.330 | 1952-1978:GP:4.800 | 1988-present:Modern GP:4.448	Phillip Island Grand Prix Circuit	
+m81s_sensational_adelaide_500_adelaide_street	https://en.wikipedia.org/wiki/Adelaide_Street_Circuit	-34.93056	138.62056	street	1985-1995:F1 Grand Prix:3.780 | 1999-2026:Supercars:3.219		also used 2000 F1 layout per page
+m81s_walpamur_cup_wanneroo_park	https://en.wikipedia.org/wiki/Wanneroo_Raceway	-31.6653	115.7913	exists	1969-present:Long:2.411 | 1992-2018:Short:1.760 | 2019-present:Bike:2.413	Wanneroo Raceway	now MotorMall Wanneroo Raceway
+m81s_virginia_state_fairgrounds	https://en.wikipedia.org/wiki/Richmond_Raceway	37.59169	-77.42091	exists	1946-1968:dirt oval:0.805 | 1969-1987:paved oval:0.872 | 1988-present:D-oval:1.207	Richmond Raceway	page fetched via Virginia_State_Fairgrounds; Richmond Raceway on Strawberry Hill; 0.5/0.542/0.75 mi converted
+m81s_naval_air_station_olathe	https://en.wikipedia.org/wiki/Naval_Air_Station_Olathe	38.83083	-94.89028	street			airfield course; base closed 1970; now New Century AirCenter; no race layouts on page
+m81s_dallas	https://en.wikipedia.org/wiki/Dallas_Grand_Prix			street	1984:Fair Park:2.1 | 1989:Addison:2.53		no coords on page; 1984 Fair Park temporary street circuit
+m81s_dallas_street_circuit	https://en.wikipedia.org/wiki/Dallas_Grand_Prix			street	1984:Fair Park:2.1		no coords on page
+m81s_24_hours_of_spa	https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps	50.43722	5.97139	exists	1920-1929:Original:14.980 | 1930-1933:14.860 | 1934-1938:14.950 | 1940-1978:Old:14.100 | 1979-1980:GP:6.947 | 1981-1993:GP:6.940 | 1995-2003:GP:6.968 | 2004-2006:GP:6.976 | 2007-present:GP:7.004	Circuit de Spa-Francorchamps	duplicate of m81s_spa_francorchamps
+m81s_arco_cup_oran_park_raceway	https://en.wikipedia.org/wiki/Oran_Park_Raceway	-34.00611	150.73389	gone	1985-2010:Grand Prix:2.620 | 1974-2010:Motorcycle GP:2.625 | 1964-2010:South:1.960 | 1974-2010:North:0.660 | 1962-1963:Original:1.609	Oran Park Raceway	duplicate of m81s_oran_park
+m81s_autodrome_de_linas_monthlery	https://en.wikipedia.org/wiki/Autodrome_de_Linas-Montlh%C3%A9ry	48.62219	2.23555	exists	1924-:Oval:2.548 | :Full circuit:12.500 | :Circuit 1:3.405 | :Circuit 3:6.283 | :Circuit 4:7.784 | :Routier 2:9.181	Autodrome de Linas-Montlhéry	duplicate of m81s_autodrome_de_linas_montlhery
+m81s_bergischer_lowe_zolder	https://en.wikipedia.org/wiki/Circuit_Zolder	50.98889	5.25556	exists	1963-1972:Original:4.186 | 1973-1974:4.220 | 1975-1985:4.262 | 1986-2001:4.184 | 2002-present:4.010	Circuit Zolder	duplicate of m81s_zolder
+m81s_round_7_presented_by_rothmans_lakeside	https://en.wikipedia.org/wiki/Lakeside_International_Raceway	-27.22806	152.965	exists	1961-2001:Full:2.410 | 2008-present:Full:2.410	Lakeside International Raceway	Rothmans round at Lakeside Qld (assumed Queensland Lakeside)
+m81s_west_virginia_international_speedway	https://en.wikipedia.org/wiki/Ona_Speedway	38.43927	-82.20099	exists	1963-present:paved oval:0.704	Ona Speedway	duplicate of m81s_international_raceway_park (Ona, Huntington area)
+m81s_autodromo_hermanos_rodriguez	https://en.wikipedia.org/wiki/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez	19.40611	-99.0925	exists	1959-1985:Original GP:5.000 | 1959-1985:Original Short:3.991 | 1959-present:Oval:1.609 | 1986-2014:Modified GP:4.421 | 1986-2014:National:4.000 | 2002-2005:CART:4.484 | 2005-2006:NASCAR:4.052 | 2006-2007:Champ Car:4.463 | 2007-2014:NASCAR:4.053 | 2008:A1GP:4.084 | 2015-present:GP with Foro Sol:4.304 | 2015-present:GP without Foro Sol:4.256 | 2015-present:National with Foro Sol:3.909 | 2015-present:National without Foro Sol:3.850	Autódromo Hermanos Rodríguez	also Formula E 2016-2026 layouts 2.09-2.63 and Vintage 2.844
+m81s_ti	https://en.wikipedia.org/wiki/TI_Circuit_Aida	34.915	134.22111	exists	1990-present:Grand Prix:3.703 | 1990-present:Piper:1.956 | 2020-present:Motorcycle:3.747	TI Circuit Aida	Mimasaka, Okayama
+m81s_omaha_speedway	https://en.wikipedia.org/wiki/Omaha_Speedway	41.293	-95.921	gone	1915-1917:wooden oval:2.01 | 1915-1917:dirt oval:0.80	Omaha Speedway	closed Sept 1917, dismantled
+m81s_rambi_raceway	https://en.wikipedia.org/wiki/Rambi_Raceway	33.74639	-78.95194	gone	1958-1973:dirt D-oval:0.866 | 1974-2020:paved D-oval:0.866	Rambi Raceway	closed Aug 2020, mostly demolished Dec 2021; 0.538 mi
+m81s_north_carolina_state_fairgrounds	https://en.wikipedia.org/wiki/North_Carolina_State_Fairgrounds			fairground		State Fairgrounds Speedway	Raleigh; former speedway now Sam G. Rand Grandstand; no length/coords on page
+m81s_cleveland	https://en.wikipedia.org/wiki/Grand_Prix_of_Cleveland	41.51722	-81.68306	street	1982-1989:Burke Lakefront original:3.991 | 1990:3.813 | 1990-2007:modified:3.389	Burke Lakefront Airport	airfield course at Burke Lakefront Airport; our point 41.4997,-81.6937 is downtown; lengths from 2.480/2.369/2.106 mi (layouts page "Cleveland Grand Prix" via Grand_Prix_of_Cleveland)
+m81s_green_valley_raceway	https://en.wikipedia.org/wiki/Green_Valley_Raceway	32.89667	-97.21028	gone	1960-1965:original road course:2.575 | 1966-1986:road course:3.380	Green Valley Raceway	Smithfield TX, closed 1986, demolished (Green Valley Elementary on site); our point 32.8999,-97.2122 near
+m81s_elgin_road_course	https://en.wikipedia.org/wiki/Elgin_National_Road_Races			street	1910-1920:Elgin National road course:13.7 | 1933:revival:13.7		public dirt/gravel roads 8.5 mi; no coords on page
+m81s_crown_point	https://en.wikipedia.org/wiki/Elgin_National_Road_Races			street			uncertain: Crown Point IN mentioned only as a link on Elgin page; not identified
+m81s_arlington	https://en.wikipedia.org/wiki/Grand_Prix_of_Arlington			street	2026-:Arlington street circuit:4.394		temporary street circuit by AT&T Stadium (IndyCar 2026); earlier Arlington Downs 1947-1950 and TMS; no coords on page
+m81s_las_vegas							candidate: Las Vegas Grand Prix Strip circuit 2023-present 6.201 km (wiki Las_Vegas_Street_Circuit, 36.11,-115.16) but our point is downtown; not confirmed
+m81s_las_vegas_road_oval							no Wikipedia article found (Silver State Century)
+m81s_autodromo_de_maggiolo							no article found by title guess
+m81s_bakersfield							not identified
+m81s_bridgeville	https://en.wikipedia.org/wiki/Delaware_International_Speedway			dirt_oval	:half-mile clay oval:0.805	Delaware International Speedway	Bridgeville DE area; page: active, established 1963, no coords on page
+m81s_burlington							not identified
+m81s_central_city_speedway							no article found
+m81s_chisholm_speedway							no en wiki article
+m81s_circuito_cuadro_nacional_san_rafael							not researched (Argentina)
+m81s_circuito_de_cartagena							no en wiki article found by title guess; Spanish wiki not checked
+m81s_cleveland_county_fairgrounds							no article found
+m81s_crows_landing_naval_auxiliary_air_statio				street			no en wiki article by title guess
+m81s_des_moines							not identified (point is Iowa State Fair area)
+m81s_eureka_speedway							no en wiki article
+m81s_fort_miami_speedway							no en wiki article
+m81s_galesburg							not identified
+m81s_glendale							not identified
+m81s_golden_gate_speedway							no en wiki article
+m81s_gran_premio_argentino							not researched
+m81s_grand_river_speedrome							no en wiki article
+m81s_hanford_raceway							no en wiki article
+m81s_harnett_speedway							no en wiki article
+m81s_hayloft_speedway							not researched
+m81s_jesus_maria_la_cumbre							not researched (Argentina)
+m81s_lancaster_speedway							no en wiki article by that title
+m81s_lincoln_speedway	https://en.wikipedia.org/wiki/Lincoln_Speedway			dirt_oval			disambiguation page: Pennsylvania one is a 3/8 mile high-banked dirt oval in Abbottstown (0.604 km); wiki title likely Lincoln_Speedway_(Pennsylvania)
+m81s_luxembourg_colmar_berg							no en wiki article found
+m81s_mar_del_plata							not researched
+m81s_new_concord_speedway							no en wiki article
+m81s_niagara_falls							not identified
+m81s_oakland_stadium							Oakland Coliseum page has no auto racing
+m81s_oklahoma_state_fairgrounds							no en wiki article by title guess
+m81s_portland_speedway							no en wiki article by title guess
+m81s_premio_paso_de_los_andes							not researched
+m81s_raleigh	https://en.wikipedia.org/wiki/North_Carolina_State_Fairgrounds			fairground		State Fairgrounds Speedway	likely same as m81s_north_carolina_state_fairgrounds
+m81s_roby							not identified
+m81s_san_francisco							Tanforan page has no auto racing info
+m81s_sandown_park							WA Sandown Park Raceway; no en wiki article by title guess
+m81s_southern_states_fairgrounds							not researched
+m81s_state_line_speedway							no en wiki article
+m81s_tucson_rodeo_grounds							no en wiki article
+m81s_vinas_y_sierras_mendoza							not researched
+m81s_vuelta_de_chivilcoy				street			road circuit inferred from name; not researched
+m81s_vuelta_de_olavarria				street			road circuit inferred from name; not researched
+m81s_vuelta_de_pergamino				street			road circuit inferred from name; not researched
+m81s_vuelta_de_santa_fe				street			road circuit inferred from name; not researched
+m81s_west_palm_beach_street_circuit				street			no en wiki article by title guess
+m81s_winchester_speedway							en wiki Winchester Speedway is Indiana (40.175,-85.027), not the Virginia track; not used

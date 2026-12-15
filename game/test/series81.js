@@ -9,7 +9,8 @@ setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};
   // 81.Т21 (слово автора 15.12): этапов с условной датой и трассой нет, дистанций «по умолчанию» нет
   ok(SER81_R.every(r=>!r[12]),'ни одного этапа «по обычной трассе серии с условной датой»');
   ok(SER81_R.every((r,i)=>{const rc=ser81Race(r,i);return rc.km===r[9]||rc.kmLaps81;}),'дистанция этапа — по источнику (или круги × круг настоящей карты), не 250/500 км');
-  ok(!ser81Rounds('n_btcc',1979).some(r=>/Knockhill/.test(r[5])),'BTCC 1979: Ноккхилла в календаре нет (как в истории)');}
+  ok(!ser81Rounds('n_btcc',1979).some(r=>/Knockhill/.test(r[5])),'BTCC 1979: Ноккхилла в календаре нет (как в истории)');
+  {const L=ser81Rounds('n_btcc',1979).map(r=>[r,SER81_R.indexOf(r)]),P=L.filter(([r,i])=>ser81Play(r,i));ok(P.length>=8&&P.every(([r,i])=>ser81Map(r,i)&&ser81Race(r,i).km>0),'BTCC 1979: '+P.length+' из '+L.length+' этапов — на настоящих картах (Оултон-Парк, Тракстон, Донингтон, Сильверстоун…) с дистанцией по источнику');}}
 // приглашения 81.Т19: без машины класса — нет; без присутствия — нет
 {newGame('ford','us','T','normal');const s=G;s.y=1962;s.m=4;
   const rc=RACES.find(r=>r.y===1962&&(r.host||r.c)==='it'&&r.t==='circuit'&&!r.match);

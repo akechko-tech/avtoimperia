@@ -7,8 +7,11 @@ const fs=require('fs'),path=require('path');global.window=global.window||{};glob
 require('./harness.js')(`{console.warn=function(){};ERRLOG.mute=1;
   for(const f of __FS.readdirSync(__TER))if(f.endsWith('.js'))try{eval(__FS.readFileSync(__TER+'/'+f,'utf8'));}catch(e){}
   const rows=[],fails=[];let n=0,bad=0;const t0=Date.now();
-  RACES.forEach(rc=>{if(__ONLY&&rc.key.indexOf(__ONLY)<0)return;n++;const errs=[];let T=null;
+  // 81.Т21: и все этапы серий, которые можно ехать, — у каждого настоящая карта (не придуманный круг)
+  const SER=typeof SER81_R!=='undefined'?SER81_R.map((r,i)=>ser81Play(r,i)?ser81Race(r,i):null).filter(Boolean):[];
+  [...RACES,...SER].forEach(rc=>{if(__ONLY&&rc.key.indexOf(__ONLY)<0)return;n++;const errs=[];let T=null;
     try{T=buildTrack(rc,30);}catch(e){errs.push('не строится: '+(e&&e.message));}
+    if(rc.ser81&&T&&!T.real)errs.push('этап серии без настоящей карты');
     let kind='—',len=0;
     if(T){kind=T.real?'карта':(T.cfg.shape?'очертание':'построенная');len=T.len;
       if(!(T.n>10))errs.push('точек '+T.n);

@@ -30,13 +30,13 @@ Object.keys(SER81_DEF).forEach(id=>{const D=SER81_DEF[id];
 function ser81Race0(r,i){const [id,y,m,d,name,track,city,host,typ,km,win,make]=r,D=SER81_DEF[id],t=SER81_T[typ]||'circuit';
   // 81.Т21 (слово автора 15.12: «Переделать, я просил реальные трассы»): дистанции «по умолчанию» (250 / 500 км) и этапы с условной датой
   // и трассой убраны — у этапа только дистанция по источнику (km 0 — не найдена) и настоящая карта (ser81Play)
-  return {id:'s81_'+id,key:ser81Key(r,i),y,m,c:host,host,t,km:km||0,ser81:id,cls81:D.cls,
+  return {id:'s81_'+id,key:ser81Key(r,i),y,m,c:host,host,t,km:km||0,ser81:id,cls81:D.cls,map81:r[15]||'',oth81:r[16]||0,lapY81:r[14]||0,
     name:`${ser81Name(id,y)}: ${name}`,hist:`${name}${track&&track!==name?' — '+track:''}${city?', '+city:''}. ${win?`В истории победил ${win}${make?' ('+make+')':''}.`:''}`};}
 // этап можно ехать только по настоящей карте трассы с дистанцией по источнику; остальные этапы сезона — по истории (зачёт — победители года)
 // км этапа: по источнику; если в источнике только круги — круги × круг настоящей карты (REAL_LAP81)
-function ser81Race(r,i){const rc=ser81Race0(r,i);if(!rc.km&&r[13]>0){const id=ser81Map(r,i),L=id&&typeof REAL_LAP81!=='undefined'&&REAL_LAP81[id];
+function ser81Race(r,i){const rc=ser81Race0(r,i);if(!rc.map81){const id=ser81Map(r,i);if(id)rc.map81=id;}if(!rc.km&&r[13]>0){const id=ser81Map(r,i),L=id&&typeof REAL_LAP81!=='undefined'&&REAL_LAP81[id];
     if(L){rc.km=Math.round(r[13]*L/100)/10;rc.kmLaps81=r[13];}}return rc;}
-function ser81Map(r,i){const rc=ser81Race0(r,i),k=rc.key,had=typeof PASS80!=='undefined'&&PASS80[k];
+function ser81Map(r,i){if(r[15])return r[15];const rc=ser81Race0(r,i),k=rc.key,had=typeof PASS80!=='undefined'&&PASS80[k];
   try{if(typeof PASS80!=='undefined'&&!had)PASS80[k]={v:r[5]||r[4],d:`${r[1]}-01-01`};return realIdOf(rc)||null;}catch(e){errQuiet(e);return null;}
   finally{if(typeof PASS80!=='undefined'&&!had)delete PASS80[k];}}
 function ser81Play(r,i){return r[8]!=='rally'&&ser81Race(r,i).km>0&&!!ser81Map(r,i);}
@@ -44,8 +44,12 @@ function ser81PlayN(id,y){return (SER81_BY[id+'|'+y]||[]).filter(i=>ser81Play(SE
 function ser81Inject(s){if(!s||!s.reg81)return 0;let n=0;const have=new Set(RACES.map(r=>r.key));
   Object.keys(s.reg81).forEach(y=>Object.keys(s.reg81[y]||{}).forEach(id=>{if(!SER81_DEF[id]||!s.reg81[y][id])return;
     (SER81_BY[id+'|'+y]||[]).forEach(i=>{const r=SER81_R[i],k=ser81Key(r,i);if(have.has(k)||!ser81Play(r,i))return;const rc=ser81Race(r,i);RACES.push(rc);have.add(k);n++;
-      try{if(typeof PASS80!=='undefined'&&!PASS80[k])PASS80[k]={d:`${r[1]}-${String(r[2]+1).padStart(2,'0')}-${String(r[3]).padStart(2,'0')}`,km:rc.km,v:r[5]||r[4],pl:r[6]||'',f:rc.t,w:r[10]||'',car:r[11]||'',ch:'сезон: '+ser81Name(id,r[1]),src:SER81_DEF[id].src};}catch(e){errQuiet(e);}});}));
+      try{if(typeof PASS80!=='undefined'&&!PASS80[k])PASS80[k]={d:`${r[1]}-${String(r[2]+1).padStart(2,'0')}-${String(r[3]).padStart(2,'0')}`,km:rc.km,v:r[5]||r[4],pl:r[6]||'',f:rc.t,w:r[10]||'',car:r[11]||'',ch:'сезон: '+ser81Name(id,r[1]),src:SER81_DEF[id].src,lap:rc.lapY81||undefined};}catch(e){errQuiet(e);}});}));
   if(n)RACES.sort((a,b)=>a.y-b.y||a.m-b.m);return n;}
+// 81.Т21: карта этапа — настоящий круг трассы (r[15], tracks/trackmap81.json); круг другой длины, чем в год этапа, — «карта другого года»
+{const f0=realIdOf;realIdOf=function(rc){if(rc&&rc.ser81&&rc.map81)return rc.map81;return f0.apply(this,arguments);};}
+{const f0=realData;realData=function(rc){const D=f0.apply(this,arguments);try{if(D&&rc&&rc.ser81&&rc.oth81&&!D.otherYear81){const L=D.pts.length*D.step/1000,k='_os81|'+rc.y+'|'+rc.lapY81;D._oy81=D._oy81||{};
+    return D._oy81[k]||(D._oy81[k]=Object.assign({},D,{otherYear81:{lapMap:+L.toFixed(3),lapYear:rc.lapY81||0,y:rc.y,shape:1}}));}}catch(e){errQuiet(e);}return D;};}
 {const m0=migrate;migrate=function(){const s=m0.apply(this,arguments);try{ser81Inject(s);}catch(e){errQuiet(e);}return s;};}
 // допуск по классу серии
 function ser81CarOk(m,cls,y){if(!m||m.status!=='prod'||(typeof isMoto==='function'&&isMoto(m)))return false;const k=typeof bodyKind==='function'?bodyKind(byId(BODIES,m.b)):'';

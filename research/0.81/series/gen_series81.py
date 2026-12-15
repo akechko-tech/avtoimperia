@@ -26,9 +26,9 @@ def cc(x):
 SER = {}; R = []
 def ser(i, **k): SER[i] = k
 NODATE = collections.Counter()
-def add(sid, y, m, d, name, track, city, host, typ, km, win, make, est=0, laps=0):
+def add(sid, y, m, d, name, track, city, host, typ, km, win, make, est=0, laps=0, lapkm=0):
     if est: NODATE[sid] += 1; return   # 81.Т21: дата или трасса не по источнику — этапа нет
-    R.append([sid, y, m, d, name, track, city, host, typ, round(km, 1) if km else 0, win, make, 0, laps or 0])
+    R.append([sid, y, m, d, name, track, city, host, typ, round(km, 1) if km else 0, win, make, 0, laps or 0, lapkm or 0])
 # --- ралли
 ser('wrc', n='Чемпионат мира по ралли', reg='world', cls='rally', kind='rally', y0=1973, y1=1999, src='wrc.tsv (Rallypedia, Википедия)', skip='Monte|Safari')
 ser('imc', n='Международный кубок производителей (ралли)', reg='world', cls='rally', kind='rally', y0=1970, y1=1972, src='imc.tsv')
@@ -45,7 +45,7 @@ for r in rd('nascar.tsv'):
     typ = 'circuit' if r['surface'] == 'road' else 'oval'
     km = float(r['race_miles']) * 1.609 if r.get('race_miles') else 0
     # гонки сезона, прошедшие в ноябре–декабре прошлого года (сезон 1964 начался в ноябре 1963-го), — с настоящей датой, в своём календарном году
-    add('nascar', t[0] if t else y, t[1] if t else 5, t[2] if t else 1, r['race_name'] or r['track'], r['track'], r['city'], 'us', typ, km, r['winner_driver'], r['winner_make'], 0 if t else 1)
+    add('nascar', t[0] if t else y, t[1] if t else 5, t[2] if t else 1, r['race_name'] or r['track'], r['track'], r['city'], 'us', typ, km, r['winner_driver'], r['winner_make'], 0 if t else 1, 0, float(r['track_length_miles']) * 1.609344 if (r.get('track_length_miles') or '').replace('.', '', 1).isdigit() else 0)
 # --- чемпионат машин с открытыми колёсами
 ser('champ', n='Чемпионат США', names=[[1905, 'Чемпионат AAA'], [1956, 'Чемпионат USAC'], [1979, 'CART']], reg='us', cls='open', kind='oval', y0=1905, y1=1999, src='champcar.tsv (Википедия)', skip='Indianapolis|International 500')
 ser('irl', n='Indy Racing League', reg='us', cls='open', kind='oval', y0=1996, y1=1999, src='champcar.tsv (Википедия)')
@@ -57,13 +57,16 @@ for r in rd('champcar.tsv'):
     except ValueError: pass
     typ = 'circuit' if r['track_type'] in ('road', 'street') else 'oval'
     km = float(r['distance_miles']) * 1.609 if r.get('distance_miles') else 0
-    add('irl' if r['sanction'] == 'IRL' else 'champ', y, t[1] if t else 5, t[2] if t else 1, r['race_name'], r['track'], r['city'], cc(r['state_or_country']), typ, km, r['winner_driver'], (r.get('winner_chassis') or ''), 0 if t else 1)
+    add('irl' if r['sanction'] == 'IRL' else 'champ', y, t[1] if t else 5, t[2] if t else 1, r['race_name'], r['track'], r['city'], cc(r['state_or_country']), typ, km, r['winner_driver'], (r.get('winner_chassis') or ''), 0 if t else 1, 0, float(r['length_miles']) * 1.609344 if (r.get('length_miles') or '').replace('.', '', 1).isdigit() else 0)
 # --- Trans-Am, Can-Am, IMSA
 for sid, nm, y0, y1, cls in (('transam', 'Trans-Am', 1966, 1999, 'sedan'), ('canam', 'Can-Am', 1966, 1986, 'gt'), ('imsa', 'IMSA GT', 1971, 1998, 'gt')):
     ser(sid, n=nm, reg='us', cls=cls, kind='road', y0=y0, y1=y1, src='usroad.tsv (Википедия)')
 SID = {'Trans-Am': 'transam', 'Can-Am': 'canam', 'IMSA GT': 'imsa'}
 def lapsOf(r):
     try: return int(float((r.get('laps') or '').split('/')[0].strip()))
+    except ValueError: return 0
+def lapkmOf(r):
+    try: v = float((r.get('lap_km') or '').split('/')[0].strip().replace(',', '.')); return v if 0.15 < v < 40 else 0
     except ValueError: return 0
 def kmOf(r):
     '''81.Т21: дистанция этапа по источнику — distance_km, иначе круги × длина круга; иначе 0 (не найдена)'''
@@ -80,7 +83,7 @@ DUS = {}
 for f in ('cal/distances_us_etrc_rally.tsv',):
     if os.path.exists(os.path.join(D, f)):
         for r in rd(f):
-            DUS[(r['series'], r['date'], r['track'])] = (kmOf(r), lapsOf(r))
+            DUS[(r['series'], r['date'], r['track'])] = (kmOf(r), lapsOf(r), lapkmOf(r))
             DUS.setdefault((r['series'], r['year'], r['track'], 'by'), []).append(r)
 USED = set()
 for r in rd('usroad.tsv'):
@@ -90,7 +93,7 @@ for r in rd('usroad.tsv'):
         for x in DUS.get((r['series'], r['year'], r['track'], 'by'), []):
             if id(x) not in USED and ymd(x['date']):
                 USED.add(id(x)); r = dict(r); r['date'] = x['date']; t = ymd(x['date']); break
-    add(sid, y, t[1] if t else 5, t[2] if t else 1, r['race_name'] or r['track'], r['track'], r['city'], cc(r['state_or_country']), 'circuit', DUS.get((r['series'], r['date'], r['track']), (0, 0))[0], r['winner_driver'], r['winner_make'], 0 if t else 1, DUS.get((r['series'], r['date'], r['track']), (0, 0))[1])
+    add(sid, y, t[1] if t else 5, t[2] if t else 1, r['race_name'] or r['track'], r['track'], r['city'], cc(r['state_or_country']), 'circuit', DUS.get((r['series'], r['date'], r['track']), (0, 0, 0))[0], r['winner_driver'], r['winner_make'], 0 if t else 1, DUS.get((r['series'], r['date'], r['track']), (0, 0, 0))[1], DUS.get((r['series'], r['date'], r['track']), (0, 0, 0))[2])
 # --- грузовики
 ser('etrc', n='Чемпионат Европы по гонкам грузовиков', reg='eu', cls='truck', kind='road', y0=1985, y1=1999, src='etrc.tsv (racingcalendar.net), etrc_champions.tsv (Википедия)')
 for r in rd('etrc.tsv'):
@@ -134,7 +137,7 @@ DIST = {}
 for f in ('cal/dist_btcc.tsv', 'cal/dist_nat.tsv'):
     if os.path.exists(os.path.join(D, f)):
         for r in rd(f):
-            if kmOf(r) or lapsOf(r): DIST[(r['series'], r['year'], r['round'])] = (kmOf(r), lapsOf(r))
+            if kmOf(r) or lapsOf(r) or lapkmOf(r): DIST[(r['series'], r['year'], r['round'])] = (kmOf(r), lapsOf(r), lapkmOf(r))
 CAL = collections.defaultdict(list)
 for f in ('cal/cal_btcc_atcc_drm_dtm.tsv', 'cal/cal_jp_eu.tsv', 'cal/cal_su_cs_sa_rally.tsv'):
     seen = set()
@@ -145,8 +148,8 @@ for f in ('cal/cal_btcc_atcc_drm_dtm.tsv', 'cal/cal_jp_eu.tsv', 'cal/cal_su_cs_s
         key = (sid, r['year'], r['round'])
         if key in seen: continue   # два заезда одного этапа — один этап
         seen.add(key)
-        dd = DIST.get((r['series'], r['year'], r['round']), (0, 0))
-        r['_km'] = kmOf(r) or dd[0]; r['_laps'] = lapsOf(r) or dd[1]
+        dd = DIST.get((r['series'], r['year'], r['round']), (0, 0, 0))
+        r['_km'] = kmOf(r) or dd[0]; r['_laps'] = lapsOf(r) or dd[1]; r['_lapkm'] = lapkmOf(r) or dd[2]
         CAL[(sid, int(r['year']))].append(r)
 for sid, c, nm, y0, y1, cls, kind, key, sub in NAT:
     row = next((r for r in NS if sub.lower() in r['series_name'].lower()), None)
@@ -167,12 +170,30 @@ for sid, c, nm, y0, y1, cls, kind, key, sub in NAT:
             for r in CAL[(sid, y)]:
                 t = ymd(r['date'])
                 trk = (r['circuit'] + (' (' + r['layout'] + ')' if r.get('layout') else '')).strip()
-                add(sid, y, t[1] if t else 5, t[2] if t else 1, trk, trk, '', c, 'rally' if kind == 'rally' else kind, r['_km'], r.get('winner') or '', r.get('car') or '', 0 if t else 1, r['_laps'])
+                add(sid, y, t[1] if t else 5, t[2] if t else 1, trk, trk, '', c, 'rally' if kind == 'rally' else kind, r['_km'], r.get('winner') or '', r.get('car') or '', 0 if t else 1, r['_laps'], r['_lapkm'])
         elif y in real:
             for r in real[y]:
                 t = ymd(r['date'])
                 add(sid, y, t[1] if t else 5, t[2] if t else 1, r['track'], r['track'], '', c, 'rally' if kind == 'rally' else kind, 0, r['winner'], r['car'], 0 if t else 1)
 R.sort(key=lambda r: (r[1], r[2], r[3], r[0]))
+# 81.Т21: карта этапа — настоящий круг трассы (tracks/trackmap81.json: имя трассы → [длина круга, м; id карты]); из вариантов — ближайший
+# по длине круга этапа; дальше 8 % — «карта другого года». Только карты, что уже лежат в docs/terrain.
+TM = json.load(open(os.path.join(D, 'tracks/trackmap81.json'), encoding='utf-8')) if os.path.exists(os.path.join(D, 'tracks/trackmap81.json')) else {}
+TERR = os.path.join(D, '../../../docs/terrain')
+import unicodedata
+def slug81(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    s = re.sub(r'\(.*?\)', '', s); s = re.sub(r'[^a-z0-9]+', '_', s).strip('_')
+    return 'm81s_' + s[:40]
+MAPN = collections.Counter()
+for r in R:
+    V = [v for v in (TM.get(r[5]) or TM.get(slug81(r[5])) or TM.get(re.sub(r'\s*\(.*?\)', '', r[5]).strip()) or []) if os.path.exists(os.path.join(TERR, v[1] + '.js'))]
+    mid, oth = '', 0
+    if V:
+        lap = r[14] * 1000 if r[14] else 0
+        b = min(V, key=lambda v: abs(v[0] - lap)) if lap else max(V, key=lambda v: v[0])
+        mid = b[1]; oth = 1 if lap and abs(b[0] - lap) / lap > 0.08 else 0
+    r += [mid, oth]; MAPN[r[0]] += bool(mid)
 # --- взносы и регистрация по истории (registration.tsv) — что нашлось
 REG = {'wc': [[1981, 1988, 0, 'с 1981 года (договор «Конкорд») — заявка на все этапы сезона; взнос новой команды не найден', 1], [1989, 1993, 50000, 'взнос новой команды $50 000 (1989)', 0], [1994, 1999, 500000, 'взнос новой команды $500 000 (1994)', 0]],
        'wrc': [[1973, 1999, 25000, 'регистрация марки $25 000 (1995) и обязательство ехать все этапы; другие годы — по 1995 году с поправкой на цены', 1]],
@@ -180,10 +201,10 @@ REG = {'wc': [[1981, 1988, 0, 'с 1981 года (договор «Конкорд
        'wsc': [[1991, 1992, 600000, 'чемпионат мира спортивных машин 1991 — $600 000 за машину на сезон', 0]]}
 js = '/* 0.81 · трассы, 81.Т15–81.Т20: серии и чемпионаты — данные (research/0.81/series/gen_series81.py; источники — TSV с source_url). Не править руками. */\n'
 js += 'const SER81_DEF=' + json.dumps(SER, ensure_ascii=False, separators=(',', ':')) + ';\n'
-js += '// [серия, год, месяц 0–11, день, название, трасса, город, страна, вид (oval|circuit|rally|hill), км (0 — не найдено), победитель, марка, 0, круги (0 — не найдены; км = круги × круг карты)]\n'
+js += '// [серия, год, месяц 0–11, день, название, трасса, город, страна, вид (oval|circuit|rally|hill), км (0 — не найдено), победитель, марка, 0, круги (0 — не найдены; км = круги × круг карты), круг этапа км (0 — не найден), id настоящей карты, 1 — карта другого года]\n'
 js += 'const SER81_R=' + json.dumps(R, ensure_ascii=False, separators=(',', ':')) + ';\n'
 js += 'const SER81_REG=' + json.dumps(REG, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(OUT, 'w', encoding='utf-8').write(js)
 from collections import Counter
-print(len(SER), 'серий,', len(R), 'этапов; без даты по источнику — не взяты:', dict(NODATE), os.path.getsize(OUT) // 1024, 'КБ')
+print('с картой:', dict(MAPN)); print(len(SER), 'серий,', len(R), 'этапов; без даты по источнику — не взяты:', dict(NODATE), os.path.getsize(OUT) // 1024, 'КБ')
 print(Counter(r[0] for r in R).most_common())
