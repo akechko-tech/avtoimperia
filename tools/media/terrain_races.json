@@ -211315,6 +211315,173 @@
     "Skidaway Road"
    ],
    "about": "Savannah-Effingham Raceway, 1911 (Vanderbilt Cup 27 ноября, American Grand Prize 30 ноября): старт и трибуны на Waters Avenue у East 46th Street — Waters Avenue на юг — Whitefield Avenue — шпилька у Монтгомери — Ferguson Avenue мимо Бетесды — Norwood Avenue — La Roche Avenue — Skidaway Road — Dale Avenue обратно к Waters; круг по дорогам OpenStreetMap (данные © участники OSM, ODbL) по карте круга 1911 года (vanderbiltcupraces.com, «Then & Now: 1911 Vanderbilt Cup Race Course») — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_trefontane28",
+   "name": "Рим, Tre Fontane 1928–1929 (13,05 км)",
+   "year": 1928,
+   "host": "it",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.5,
+   "popmin": 0.4,
+   "maxkm": 16,
+   "lap_km": 13.05,
+   "lang": "it",
+   "pts": [
+    {
+     "ll": [
+      41.825,
+      12.4432
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8299,
+      12.4498
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.83833,
+      12.45917
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8399,
+      12.4715
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8385,
+      12.4764
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8311,
+      12.4805
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8222,
+      12.4801
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8177,
+      12.4829
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8013,
+      12.4809
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8042,
+      12.4686
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8068,
+      12.4567
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8056,
+      12.4533
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.815,
+      12.4518
+     ],
+     "tol": 0.35
+    },
+    {
+     "ll": [
+      41.8186,
+      12.4473
+     ],
+     "tol": 0.35
+    }
+   ],
+   "prefer": [
+    "Via Ostiense",
+    "Via delle Tre Fontane",
+    "Via Laurentina",
+    "Via di Acqua Acetosa Ostiense",
+    "Via di Decima"
+   ],
+   "about": "Circuito delle Tre Fontane, Гран-при Рима 1928–1929, по часовой стрелке: старт на южном конце Via Ostiense — на север вдоль Тибра — резкий правый под железнодорожным мостом — подъём Via delle Tre Fontane — Via Laurentina на юг — резкий правый на Bonifica № 9 (Via di Acqua Acetosa Ostiense) — Via di Decima — правый на Via Ostiense; порядок по отчётам Golden Era 1928 и 1929 годов, круг по дорогам OpenStreetMap (данные © участники OSM, ODbL) — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_florio27",
+   "name": "Сен-Бриё, Coupe Florio 1927 (13,4 км)",
+   "year": 1927,
+   "host": "fr",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.5,
+   "popmin": 0.4,
+   "maxkm": 16,
+   "lap_km": 13.407,
+   "lang": "fr",
+   "pts": [
+    {
+     "ll": [
+      48.5072,
+      -2.7509
+     ],
+     "tol": 0.3
+    },
+    {
+     "q": "Yffiniac, Côtes-d'Armor, France",
+     "ll": [
+      48.484,
+      -2.678
+     ],
+     "tol": 1.5
+    },
+    {
+     "ll": [
+      48.4775,
+      -2.7235
+     ],
+     "tol": 0.3
+    }
+   ],
+   "prefer": [
+    "Rue de Gouédic",
+    "Avenue de Saint-Brieuc",
+    "Rue de Paris",
+    "Rue de Saint-Brieuc"
+   ],
+   "about": "Coupe Florio 1927, треугольник Сен-Бриё (улица Гуэдик) — Иффиньяк по старой RN12 через Лангё — Круа-Жиба (Трегё) — обратно к Гуэдику; стороны 5,805 / 3,070 / 4,532 км (8W), карта FFVE; старт и боксы — на подъёме Côte d'Yffiniac; круг по дорогам OpenStreetMap (данные © участники OSM, ODbL) — 0.81 · трассы"
   }
  ]
 }

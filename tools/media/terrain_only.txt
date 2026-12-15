@@ -1,2 +1,3 @@
-# только эти места (пусто или нет файла — все); 0.81 · трассы — Саванна 1911 (Vanderbilt Cup, Grand Prize) по карте круга 1911 года
-m81r_savannah11
+# только эти места (пусто или нет файла — все); 0.81 · трассы — Tre Fontane 1928–1929, Coupe Florio 1927 (по ответам ChatGPT: Golden Era, 8W, FFVE)
+m81r_trefontane28
+m81r_florio27
