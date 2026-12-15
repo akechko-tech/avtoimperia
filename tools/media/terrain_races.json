@@ -210884,6 +210884,318 @@
    "closed": true,
    "lap_km": 3.498,
    "about": "Аэропорт Берк-Лейкфронт, Кливленд — круг 1990–1999 по дорогам OpenStreetMap и схеме трассы (0.81 · трассы, 81.Т21)"
+  },
+  {
+   "id": "m81r_highroads05",
+   "name": "Остров Мэн, Highroads Course 1904–1905 (83,9 км)",
+   "year": 1905,
+   "host": "uk",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.7,
+   "popmin": 0.4,
+   "maxkm": 95,
+   "lap_km": 83.887,
+   "pts": [
+    {
+     "q": "Quarterbridge, Douglas, Isle of Man",
+     "ll": [
+      54.15583,
+      -4.50167
+     ],
+     "tol": 1.5
+    },
+    {
+     "q": "Santon, Isle of Man",
+     "ll": [
+      54.12497,
+      -4.57101
+     ],
+     "tol": 2
+    },
+    {
+     "q": "Ballasalla, Isle of Man",
+     "ll": [
+      54.09778,
+      -4.63162
+     ],
+     "tol": 2
+    },
+    {
+     "q": "Castletown, Isle of Man",
+     "ll": [
+      54.07352,
+      -4.65383
+     ],
+     "tol": 2
+    },
+    {
+     "q": "Ballamodha, Isle of Man",
+     "ll": [
+      54.13088,
+      -4.63796
+     ],
+     "tol": 2
+    },
+    {
+     "q": "Foxdale, Isle of Man",
+     "ll": [
+      54.17,
+      -4.633
+     ],
+     "tol": 2.5
+    },
+    {
+     "q": "Ballacraine, Isle of Man",
+     "ll": [
+      54.20319,
+      -4.62951
+     ],
+     "tol": 1
+    },
+    {
+     "q": "Kirk Michael, Isle of Man",
+     "ll": [
+      54.284,
+      -4.588
+     ],
+     "tol": 3
+    },
+    {
+     "q": "Ballaugh, Isle of Man",
+     "ll": [
+      54.31,
+      -4.544
+     ],
+     "tol": 3
+    },
+    {
+     "q": "The Cronk, Ballaugh, Isle of Man",
+     "ll": [
+      54.33036,
+      -4.5536
+     ],
+     "tol": 1.5
+    },
+    {
+     "q": "Sandygate, Isle of Man",
+     "ll": [
+      54.34632,
+      -4.50193
+     ],
+     "tol": 1.5
+    },
+    {
+     "q": "Ramsey, Isle of Man",
+     "ll": [
+      54.3225,
+      -4.3825
+     ],
+     "tol": 2
+    },
+    {
+     "ll": [
+      54.298,
+      -4.399
+     ]
+    },
+    {
+     "q": "Bungalow, Isle of Man",
+     "ll": [
+      54.251,
+      -4.459
+     ],
+     "tol": 2
+    },
+    {
+     "q": "Creg-ny-Baa, Isle of Man",
+     "ll": [
+      54.188,
+      -4.443
+     ],
+     "tol": 1.5
+    },
+    {
+     "q": "Cronk-ny-Mona, Isle of Man",
+     "ll": [
+      54.18319,
+      -4.47173
+     ],
+     "tol": 1.2
+    },
+    {
+     "q": "Ballanard, Isle of Man",
+     "ll": [
+      54.17609,
+      -4.49166
+     ],
+     "tol": 1.2
+    }
+   ],
+   "prefer": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A9",
+    "A10",
+    "A13",
+    "A18",
+    "A21",
+    "A22",
+    "Mountain Road",
+    "Jurby Road",
+    "Bray Hill",
+    "Quarterbridge Road",
+    "Ballanard Road"
+   ],
+   "about": "Highroads Course, остров Мэн (Gordon Bennett Trial 1904–1905, Турист Трофи 1905): Куотербридж — A5 через Сантон и Балласаллу в Каслтаун — A3 через Фоксдейл, Баллакрейн и Кёрк-Майкл к мосту Баллау — A10 до Кронка — A13 через Сэндигейт в Рамси — Горная дорога A18 — Кронк-ни-Мона — A21, A22, Брэй-Хилл (A2) — Куотербридж; круг по дорогам OpenStreetMap (данные © участники OSM, ODbL), порядок дорог — https://en.wikipedia.org/wiki/Highroads_Course — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_highroads06",
+   "name": "Остров Мэн, Short Highroads Course 1906–1907 (65 км)",
+   "year": 1906,
+   "host": "uk",
+   "kind": "road",
+   "loop": true,
+   "two_way": true,
+   "pop": 0.7,
+   "popmin": 0.4,
+   "maxkm": 75,
+   "lap_km": 64.99,
+   "pts": [
+    {
+     "q": "Quarterbridge, Douglas, Isle of Man",
+     "ll": [
+      54.15583,
+      -4.50167
+     ],
+     "tol": 1.5
+    },
+    {
+     "q": "Union Mills, Isle of Man",
+     "ll": [
+      54.1631,
+      -4.5355
+     ],
+     "tol": 2
+    },
+    {
+     "q": "Crosby, Isle of Man",
+     "ll": [
+      54.18437,
+      -4.56636
+     ],
+     "tol": 1.5
+    },
+    {
+     "q": "Ballacraine, Isle of Man",
+     "ll": [
+      54.20319,
+      -4.62951
+     ],
+     "tol": 1
+    },
+    {
+     "q": "Peel, Isle of Man",
+     "ll": [
+      54.2229,
+      -4.6957
+     ],
+     "tol": 2
+    },
+    {
+     "q": "Kirk Michael, Isle of Man",
+     "ll": [
+      54.284,
+      -4.588
+     ],
+     "tol": 3
+    },
+    {
+     "q": "Ballaugh, Isle of Man",
+     "ll": [
+      54.31,
+      -4.544
+     ],
+     "tol": 3
+    },
+    {
+     "q": "Sulby, Isle of Man",
+     "ll": [
+      54.312,
+      -4.487
+     ],
+     "tol": 2.5
+    },
+    {
+     "q": "Ramsey, Isle of Man",
+     "ll": [
+      54.3225,
+      -4.3825
+     ],
+     "tol": 2
+    },
+    {
+     "ll": [
+      54.298,
+      -4.399
+     ]
+    },
+    {
+     "q": "Bungalow, Isle of Man",
+     "ll": [
+      54.251,
+      -4.459
+     ],
+     "tol": 2
+    },
+    {
+     "q": "Creg-ny-Baa, Isle of Man",
+     "ll": [
+      54.188,
+      -4.443
+     ],
+     "tol": 1.5
+    },
+    {
+     "q": "Cronk-ny-Mona, Isle of Man",
+     "ll": [
+      54.18319,
+      -4.47173
+     ],
+     "tol": 1.2
+    },
+    {
+     "q": "Ballanard, Isle of Man",
+     "ll": [
+      54.17609,
+      -4.49166
+     ],
+     "tol": 1.2
+    }
+   ],
+   "prefer": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A9",
+    "A10",
+    "A13",
+    "A18",
+    "A21",
+    "A22",
+    "Mountain Road",
+    "Jurby Road",
+    "Bray Hill",
+    "Quarterbridge Road",
+    "Ballanard Road"
+   ],
+   "about": "Short Highroads Course, остров Мэн (Турист Трофи 1906–1907): старт у Вудлендс (Quarterbridge Road) — A1 через Юнион-Миллс, Кросби и Баллакрейн в Пил — A4 берегом в Кёрк-Майкл — A3 через Баллау и Салби в Рамси — Горная дорога A18 — Кронк-ни-Мона — A21, A22, Брэй-Хилл (A2); без петли Сэндигейт; круг по дорогам OpenStreetMap (данные © участники OSM, ODbL), порядок дорог — https://en.wikipedia.org/wiki/Highroads_Course — 0.81 · трассы"
   }
  ]
 }

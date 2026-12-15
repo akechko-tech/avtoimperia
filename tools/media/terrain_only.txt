@@ -1,8 +1,3 @@
-# только эти места (пусто или нет файла — все); 0.81 · трассы — Гия (Макао), Бель-Айл, Кристал-Пэлас, аэродромы (Fable)
-m81r_belle_isle_1992
-m81r_belle_isle_1998
-m81r_burke_lakefront_1990
-m81r_crystal_palace
-m81r_diepholz_1992
-m81r_macau_guia
-m81r_wunstorf
+# только эти места (пусто или нет файла — все); 0.81 · трассы — Highroads Course 1905 и Short Highroads 1906–1907 (остров Мэн), порядок дорог по Википедии
+m81r_highroads05
+m81r_highroads06
