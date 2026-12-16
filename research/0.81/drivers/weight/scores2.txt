@@ -1,0 +1,299 @@
+levassor                80    1.0 {'wins_W': 1.0}
+charron                 82    2.0 {'wins_W': 2.0}
+de_knyff                83    0.3 {'wins_S': 0.3}
+jenatzy                 85    1.0 {'class': 0.0, 'wins_W': 1.0}
+levegh                  80      0 {}
+fournier                84    1.1 {'class': 0.1, 'wins_W': 1.0}
+thery                   86    2.0 {'class': 0.0, 'wins_W': 2.0}
+m_renault               82    1.0 {'wins_W': 1.0}
+lancia                  85    0.7 {'pl_W': 0.7}
+nazzaro                 93    6.2 {'pl_W': 0.6, 'wins_W': 5.0, 'wins_S': 0.6, 'wins_R': 0.1}
+cagno                   80    1.7 {'wins_W': 1.0, 'wins_R': 0.1, 'wins_S': 0.6}
+oldfield                84    3.7 {'wins_S': 0.3, 'wins_R': 0.9, 'title_S': 2.5}
+duray                   82    1.8 {'pl_W': 0.4, 'class': 0.0, 'wins_R': 0.1, 'wins_S': 1.2}
+wagner                  85    5.0 {'pl_W': 0.3, 'class': 0.1, 'wins_W': 3.0, 'wins_S': 0.6, 'big_W': 1.0}
+hemery                  87    2.5 {'pl_S': 0.0, 'class': 0.0, 'wins_R': 0.2, 'wins_S': 0.3, 'wins_W': 1.0, 'big_W': 1.0}
+szisz                   86    1.2 {'pl_W': 0.2, 'class': 0.0, 'wins_W': 1.0}
+robertson               80    4.7 {'class': 0.0, 'wins_R': 0.2, 'wins_W': 1.0, 'title_S': 2.5, 'big_W': 1.0}
+l_chevrolet             82    1.4 {'pl_R': 0.0, 'wins_R': 1.4}
+goux                    87    7.3 {'pl_W': 0.1, 'wins_S': 0.9, 'wins_R': 0.2, 'wins_W': 6.0}
+lautenschlager          86    2.0 {'class': 0.0, 'wins_W': 2.0}
+minoia                  84    2.8 {'pl_S': 0.1, 'pl_W': 0.1, 'class': 0.0, 'wins_S': 0.6, 'wins_W': 2.0}
+guyot                   80    1.3 {'wins_W': 1.0, 'wins_S': 0.3, 'wins_R': 0.0}
+harroun                 80    5.0 {'class': 0.0, 'wins_R': 0.5, 'wins_W': 2.0, 'title_S': 2.5}
+mulford                 82   10.2 {'pl_R': 0.0, 'class': 0.0, 'wins_R': 2.2, 'wins_W': 2.0, 'title_S': 5.0, 'big_W': 1.0}
+g_boillot               93    3.1 {'wins_R': 0.2, 'wins_W': 2.0, 'wins_S': 0.9}
+burman                  82    0.7 {'wins_R': 0.7}
+bruce_brown             87    3.3 {'pl_W': 0.1, 'wins_W': 3.0, 'wins_R': 0.1}
+depalma                 92   15.7 {'pl_W': 1.1, 'pl_S': 0.0, 'pl_R': 0.0, 'class': 0.1, 'wins_R': 2.5, 'wins_W': 5.0, 'title_S': 5.0, 'big_W': 2.0}
+resta                   87   13.3 {'pl_W': 0.2, 'pl_R': 0.0, 'class': 0.0, 'wins_R': 1.1, 'wins_W': 6.0, 'title_S': 2.5, 'big_W': 3.5}
+bordino                 89    3.2 {'pl_W': 0.8, 'wins_W': 2.0, 'wins_S': 0.3, 'wins_R': 0.2}
+thomas                  84    2.9 {'pl_W': 0.4, 'pl_S': 0.1, 'wins_R': 0.2, 'wins_W': 2.0, 'wins_S': 0.3}
+wilcox                  80    8.1 {'pl_W': 0.2, 'pl_R': 0.0, 'wins_R': 0.4, 'wins_W': 5.0, 'title_S': 2.5}
+zuccarelli              80    0.9 {'wins_S': 0.9}
+campbell                80    0.2 {'wins_R': 0.2}
+cooper                  84   10.1 {'pl_W': 0.4, 'pl_R': 0.0, 'wins_R': 2.2, 'title_S': 7.5}
+kl_guinness             84    0.8 {'class': 0.0, 'wins_R': 0.2, 'wins_S': 0.6}
+a_boillot               84    1.9 {'wins_S': 0.9, 'wins_W': 1.0}
+sailer                  80    2.1 {'pl_W': 0.1, 'wins_W': 2.0}
+milton                  90    9.2 {'pl_W': 0.2, 'class': 0.0, 'wins_W': 4.0, 'wins_R': 2.5, 'title_S': 2.5}
+g_chevrolet             82    4.9 {'wins_W': 2.0, 'wins_R': 0.4, 'title_S': 2.5}
+ascari                  92    4.3 {'pl_W': 0.3, 'pl_S': 0.0, 'wins_W': 3.0, 'wins_S': 0.9}
+murphy                  93   11.5 {'pl_W': 0.6, 'pl_R': 0.0, 'wins_R': 1.9, 'wins_W': 3.0, 'title_S': 5.0, 'big_W': 1.0}
+g_masetti               84    4.4 {'wins_R': 0.1, 'wins_S': 0.3, 'wins_W': 4.0}
+divo                    86    4.7 {'pl_W': 0.1, 'wins_W': 4.0, 'wins_R': 0.2, 'wins_S': 0.3}
+campari                 90    8.8 {'pl_W': 0.3, 'wins_W': 7.0, 'wins_S': 1.5}
+christian_werner        84    2.4 {'wins_W': 2.0, 'wins_S': 0.3, 'wins_R': 0.1}
+segrave                 88    4.0 {'pl_W': 0.8, 'pl_S': 0.0, 'wins_R': 0.3, 'wins_W': 2.0, 'wins_S': 0.9}
+salamano                80    1.0 {'wins_W': 1.0}
+benoist                 89    7.6 {'pl_W': 0.4, 'class': 0.0, 'wins_S': 1.5, 'wins_R': 0.2, 'wins_W': 4.0, 'big_W': 1.5}
+brilli_peri             84    1.3 {'pl_R': 0.0, 'wins_S': 0.3, 'wins_W': 1.0}
+nuvolari                95   31.2 {'pl_S': 0.2, 'pl_W': 0.6, 'class': 0.0, 'wins_W': 11.0, 'wins_S': 8.7, 'wins_R': 0.2, 'big_W': 2.5, 'title_W': 8}
+hartz                   84    4.0 {'pl_R': 0.0, 'wins_R': 1.5, 'title_S': 2.5}
+parry_thomas            80    0.3 {'wins_S': 0.3}
+materassi               84    5.0 {'pl_W': 0.6, 'pl_R': 0.0, 'wins_S': 2.4, 'wins_W': 2.0}
+l_duray                 84    1.0 {'pl_W': 0.4, 'wins_R': 0.6}
+depaolo                 88    8.2 {'pl_R': 0.0, 'wins_R': 1.2, 'wins_W': 2.0, 'title_S': 5.0}
+junek                   80      0 {}
+caracciola              94   44.5 {'pl_S': 0.2, 'pl_W': 1.8, 'class': 0.0, 'wins_W': 15.0, 'wins_R': 0.2, 'wins_S': 3.3, 'title_W': 24}
+costantini              84    0.3 {'pl_W': 0.3}
+merz                    80    1.1 {'wins_R': 0.1, 'wins_W': 1.0}
+barnato                 84    5.5 {'class': 0.1, 'wins_S': 0.9, 'big_W': 4.5}
+stuck                   82    4.9 {'pl_R': 0.0, 'pl_W': 1.1, 'pl_S': 0.2, 'wins_W': 3.0, 'wins_S': 0.6, 'wins_R': 0.1}
+ivanowski               80    0.7 {'pl_W': 0.3, 'class': 0.1, 'wins_S': 0.3}
+borzacchini             80    2.3 {'pl_W': 0.4, 'wins_S': 0.9, 'wins_W': 1.0}
+arcangeli               80    0.5 {'pl_W': 0.1, 'wins_R': 0.1, 'wins_S': 0.3}
+lockhart                88    3.2 {'pl_W': 0.2, 'pl_R': 0.0, 'wins_R': 0.9, 'wins_W': 2.0}
+chiron                  90   18.3 {'pl_W': 1.1, 'pl_S': 0.4, 'wins_S': 3.6, 'wins_W': 13.0, 'wins_R': 0.2}
+williams                86    9.9 {'pl_W': 1.0, 'class': 0.0, 'wins_W': 8.0, 'wins_S': 0.9}
+etancelin               82    6.7 {'pl_W': 0.2, 'pl_S': 0.1, 'wins_W': 1.0, 'wins_S': 3.9, 'big_W': 1.5}
+birkin                  84    3.6 {'class': 0.0, 'wins_S': 0.6, 'big_W': 3.0}
+meyer                   84   14.2 {'class': 0.0, 'wins_W': 6.0, 'wins_R': 0.7, 'title_S': 7.5}
+keech                   80    2.4 {'wins_R': 0.4, 'wins_W': 2.0}
+shaw                    80   11.7 {'class': 0.1, 'wins_W': 6.0, 'wins_R': 0.7, 'title_S': 5.0}
+varzi                   92   13.2 {'pl_W': 1.1, 'pl_S': 0.2, 'wins_W': 5.0, 'wins_S': 6.9, 'wins_R': 0.1}
+fagioli                 88   11.9 {'pl_W': 2.5, 'pl_S': 0.1, 'wins_W': 7.0, 'wins_R': 0.1, 'wins_S': 2.1}
+wimille                 92   10.8 {'pl_S': 0.4, 'pl_W': 1.4, 'class': 0.0, 'wins_S': 3.0, 'wins_W': 3.0, 'wins_R': 0.1, 'big_W': 3.0}
+dreyfus                 84    3.5 {'pl_W': 0.3, 'pl_S': 0.1, 'wins_S': 2.1, 'wins_W': 1.0}
+taruffi                 84    9.4 {'pl_W': 1.8, 'wins_W': 7.0, 'wins_S': 0.6}
+hepburn                 80    0.2 {'wins_R': 0.2}
+sommer                  86    5.9 {'pl_S': 0.2, 'pl_W': 0.2, 'class': 0.0, 'wins_S': 1.5, 'wins_W': 1.0, 'big_W': 3.0}
+brauchitsch             86    3.3 {'pl_W': 0.7, 'wins_S': 0.6, 'wins_W': 2.0}
+chinetti                82    5.7 {'class': 0.0, 'wins_S': 1.2, 'big_W': 4.5}
+veyron                  80    0.6 {'wins_S': 0.6}
+farina                  90   23.7 {'pl_W': 2.4, 'pl_S': 0.2, 'wins_S': 1.8, 'wins_W': 11.2, 'title_W': 8}
+rose                    84    9.5 {'pl_W': 0.2, 'class': 0.1, 'wins_R': 0.7, 'wins_W': 6.0, 'title_S': 2.5}
+seaman                  86    2.2 {'pl_W': 0.5, 'wins_W': 1.0, 'wins_R': 0.4, 'wins_S': 0.3}
+rosemeyer               95   16.1 {'pl_S': 0.1, 'pl_W': 1.1, 'wins_S': 1.8, 'wins_W': 4.0, 'wins_R': 0.1, 'big_W': 1.0, 'title_W': 8}
+lang                    88   12.9 {'pl_S': 0.2, 'pl_W': 1.6, 'wins_W': 1.0, 'wins_S': 2.1, 'title_W': 8}
+bira                    83    0.9 {'pl_R': 0.0, 'wins_S': 0.6, 'wins_R': 0.2}
+hasse                   80    0.3 {'wins_S': 0.3}
+villoresi               86   11.9 {'pl_S': 0.4, 'pl_W': 3.0, 'pl_R': 0.0, 'wins_S': 3.3, 'wins_W': 5.0, 'wins_R': 0.2}
+rosier                  80    4.6 {'pl_W': 0.6, 'wins_S': 1.8, 'wins_W': 0.7, 'big_W': 1.5}
+trintignant             83   11.1 {'pl_W': 3.3, 'wins_W': 4.8, 'wins_S': 1.5, 'big_W': 1.5}
+ascari_a                95   41.8 {'pl_W': 7.3, 'pl_S': 0.1, 'class': 0.0, 'wins_S': 1.2, 'wins_W': 17.2, 'wins_R': 0.1, 'title_W': 16}
+p81_bill_holland        82    4.1 {'class': 0.0, 'wins_R': 2.1, 'wins_W': 2.0}
+p81_johnnie_parsons     82    9.5 {'pl_W': 0.1, 'class': 0.0, 'wins_W': 2.0, 'wins_R': 0.5, 'wins_S': 4.3, 'title_S': 2.5}
+p81_juan_galvez         82    8.0 {'wins_S': 0.6, 'wins_R': 0.2, 'title_R': 7.2}
+moss                    96   34.4 {'pl_S': 0.1, 'pl_W': 9.5, 'wins_W': 22.0, 'wins_S': 2.7, 'wins_R': 0.1}
+p81_herb_thomas         82    9.5 {'wins_R': 4.5, 'title_S': 5.0}
+fangio                  98   91.0 {'pl_W': 13.4, 'wins_W': 33.6, 'wins_S': 2.4, 'title_R': 1.6, 'title_W': 40}
+rathmann                84    6.1 {'pl_W': 0.2, 'wins_R': 1.0, 'wins_S': 1.4, 'wins_W': 2.0, 'big_W': 1.5}
+gonzalez                88   15.4 {'pl_W': 6.5, 'wins_S': 0.3, 'wins_W': 7.2, 'big_W': 1.5}
+behra                   85    7.6 {'pl_W': 3.4, 'wins_S': 0.9, 'wins_W': 3.1, 'wins_R': 0.1}
+kling                   82    1.9 {'pl_W': 0.9, 'wins_S': 0.3, 'wins_W': 0.7}
+hamilton_d              80    1.9 {'wins_S': 0.3, 'wins_R': 0.1, 'big_W': 1.5}
+rolt                    80    1.8 {'wins_S': 0.3, 'big_W': 1.5}
+vukovich                88    6.3 {'pl_W': 0.7, 'class': 0.0, 'wins_W': 4.0, 'wins_S': 1.6}
+p81_buck_baker          82    9.4 {'wins_R': 4.4, 'title_S': 5.0}
+bryan                   85   16.8 {'class': 0.0, 'wins_S': 7.2, 'wins_W': 2.0, 'title_S': 7.5}
+gendebien               88   14.2 {'pl_W': 0.8, 'wins_W': 5.0, 'wins_S': 2.4, 'big_W': 6.0}
+p81_hans_herrmann       82    8.0 {'pl_W': 0.4, 'wins_W': 4.0, 'wins_S': 3.6}
+musso                   84    5.8 {'pl_W': 2.7, 'wins_W': 3.1}
+castellotti             84    3.4 {'pl_W': 1.9, 'wins_S': 0.3, 'wins_W': 1.2}
+flockhart               80    1.2 {'pl_W': 0.3, 'wins_S': 0.6, 'wins_W': 0.3}
+shelby                  80    2.4 {'wins_S': 0.9, 'big_W': 1.5}
+brooks                  88   10.8 {'pl_W': 2.5, 'wins_W': 8.0, 'wins_S': 0.3}
+hawthorn                90   26.8 {'pl_W': 7.6, 'wins_R': 0.1, 'wins_S': 0.6, 'wins_W': 9.1, 'title_W': 8, 'big_W': 1.5}
+ward                    85   19.7 {'class': 0.0, 'wins_S': 10.7, 'wins_W': 4.0, 'title_S': 5.0}
+collins                 87    8.2 {'pl_W': 2.2, 'wins_S': 0.9, 'wins_W': 5.1}
+salvadori               81    5.2 {'pl_W': 0.8, 'wins_R': 0.4, 'wins_S': 1.8, 'wins_W': 0.7, 'big_W': 1.5}
+brabham                 90   55.5 {'pl_W': 7.3, 'wins_S': 1.2, 'wins_W': 22.6, 'wins_R': 0.4, 'title_W': 24}
+phill                   86   29.8 {'pl_W': 5.8, 'wins_W': 8.8, 'wins_S': 2.7, 'title_W': 8, 'big_W': 4.5}
+p81_parnelli_jones      82    7.8 {'pl_W': 0.4, 'class': 0.0, 'wins_S': 3.7, 'wins_R': 0.9, 'wins_W': 2.0, 'title_R': 0.8}
+trips                   84    6.7 {'pl_W': 2.1, 'wins_S': 0.9, 'wins_W': 3.6}
+bonnier                 84    9.1 {'pl_W': 0.6, 'wins_S': 1.5, 'wins_W': 7.0}
+rrodriguez              86    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+yarborough              88   16.7 {'wins_R': 7.7, 'wins_S': 1.5, 'title_S': 7.5}
+mclaren                 84   24.8 {'pl_W': 6.6, 'class': 0.0, 'wins_W': 12.0, 'wins_S': 3.0, 'title_R': 1.6, 'big_W': 1.5}
+ghill                   92   53.8 {'pl_W': 10.4, 'class': 0.0, 'wins_W': 24.3, 'wins_R': 0.3, 'wins_S': 1.2, 'title_W': 16, 'big_W': 1.5}
+foyt                    94   61.6 {'pl_W': 0.8, 'class': 0.1, 'wins_W': 8.0, 'wins_R': 0.7, 'wins_S': 28.8, 'title_S': 17.5, 'big_W': 4.5, 'big_S': 1.2}
+prodriguez              90    7.5 {'pl_W': 1.1, 'wins_S': 1.2, 'wins_W': 3.8, 'big_W': 1.5}
+petty                   90   37.6 {'wins_R': 18.0, 'wins_S': 2.1, 'title_S': 17.5}
+gurney                  90   20.8 {'pl_W': 4.6, 'wins_S': 4.2, 'wins_W': 9.8, 'wins_R': 0.6, 'big_W': 1.5}
+ireland                 82    3.4 {'pl_W': 1.3, 'wins_W': 2.0}
+p81_fred_lorenzen       82    3.5 {'wins_R': 2.6, 'wins_S': 0.6, 'big_S': 0.3}
+clark                   98   61.3 {'pl_W': 8.9, 'class': 0.0, 'wins_W': 34.1, 'wins_R': 0.6, 'wins_S': 1.0, 'title_R': 0.8, 'title_W': 16}
+surtees                 92   32.2 {'pl_W': 7.7, 'wins_W': 13.9, 'wins_S': 1.8, 'title_R': 0.8, 'title_W': 8}
+jimhall                 84      0 {}
+bandini                 87    8.3 {'pl_W': 2.6, 'wins_S': 0.6, 'wins_W': 3.6, 'big_W': 1.5}
+ballison                87   11.1 {'wins_R': 7.7, 'wins_S': 0.9, 'title_S': 2.5}
+p81_johnny_rutherford   82   25.2 {'pl_W': 0.6, 'class': 0.1, 'wins_W': 6.0, 'wins_S': 12.9, 'title_S': 2.5, 'wins_R': 0.1, 'big_W': 3.0}
+makinen_t               90    7.8 {'wins_W': 6.0, 'wins_S': 1.8}
+p81_bobby_isaac         82    6.8 {'wins_S': 0.6, 'wins_R': 3.7, 'title_S': 2.5}
+p81_leeroy_yarbrough    82    1.9 {'wins_R': 1.3, 'wins_S': 0.6}
+amon                    88   10.8 {'pl_W': 3.9, 'wins_S': 0.6, 'wins_W': 4.8, 'big_W': 1.5}
+bunser                  88   32.9 {'pl_W': 0.4, 'class': 0.1, 'wins_W': 5.0, 'wins_S': 18.7, 'title_S': 5.0, 'big_W': 3.0, 'big_R': 0.8}
+p81_gordon_johncock     82   21.1 {'class': 0.0, 'wins_W': 3.0, 'wins_S': 14.1, 'title_S': 2.5, 'big_W': 1.5}
+rindt                   94   24.1 {'pl_W': 3.3, 'wins_W': 10.4, 'wins_S': 0.9, 'title_W': 8, 'big_W': 1.5}
+andretti                95   68.2 {'pl_W': 3.2, 'class': 0.0, 'wins_W': 18.1, 'wins_S': 28.8, 'title_S': 10.0, 'title_W': 8, 'wins_R': 0.1}
+revson                  86    7.9 {'pl_W': 0.8, 'wins_R': 0.2, 'wins_W': 4.3, 'wins_S': 1.8, 'title_R': 0.8}
+p81_jackie_oliver       82    5.5 {'pl_W': 0.1, 'class': 0.0, 'wins_S': 2.1, 'wins_R': 0.2, 'title_R': 0.8, 'wins_W': 0.7, 'big_W': 1.5}
+p81_mark_donohue        82   14.6 {'class': 0.0, 'wins_R': 1.8, 'wins_W': 2.0, 'wins_S': 5.7, 'title_R': 3.2, 'big_W': 1.5, 'big_S': 0.3}
+hulme                   90   38.1 {'pl_W': 5.0, 'class': 0.0, 'wins_W': 16.9, 'wins_S': 6.6, 'title_R': 1.6, 'title_W': 8}
+stewart                 97   68.7 {'pl_W': 8.1, 'class': 0.0, 'wins_W': 36.0, 'wins_S': 0.6, 'title_W': 24}
+unser                   92   40.4 {'pl_W': 0.2, 'class': 0.1, 'wins_W': 10.0, 'wins_S': 19.6, 'wins_R': 0.1, 'title_S': 10.0, 'big_S': 0.3, 'big_R': 0.2}
+redman                  86   11.6 {'wins_R': 0.4, 'wins_S': 3.9, 'wins_W': 1.0, 'title_R': 0.8, 'big_W': 4.0, 'big_S': 1.5}
+munari                  92   23.9 {'class': 0.1, 'wins_W': 13.0, 'wins_S': 0.3, 'title_S': 2.5, 'title_W': 8}
+pescarolo               86   10.8 {'pl_W': 0.4, 'wins_S': 2.4, 'title_R': 1.6, 'wins_W': 0.3, 'big_W': 6.0}
+blomqvist               87   23.7 {'wins_W': 11.0, 'wins_S': 3.9, 'title_R': 0.8, 'title_W': 8}
+ickx                    94   37.0 {'pl_W': 6.5, 'class': 0.1, 'wins_W': 16.5, 'wins_R': 0.2, 'wins_S': 3.9, 'title_R': 0.8, 'big_W': 9.0}
+ragnotti                85    6.1 {'class': 0.1, 'wins_W': 5.1, 'wins_S': 0.9}
+bell                    90   13.1 {'class': 0.0, 'wins_S': 4.8, 'wins_R': 0.8, 'big_W': 7.5}
+wollek                  86    8.9 {'class': 0.0, 'wins_R': 2.5, 'wins_S': 4.8, 'title_R': 1.6}
+waldegard               87   31.5 {'pl_W': 0.3, 'wins_W': 22.6, 'wins_S': 0.6, 'title_W': 8}
+cevert                  90    9.2 {'pl_W': 3.8, 'wins_W': 5.2, 'wins_S': 0.3}
+p81_benny_parsons       82    4.8 {'wins_R': 2.0, 'wins_S': 0.3, 'title_S': 2.5}
+p81_bernard_darniche    82   14.3 {'class': 0.0, 'wins_W': 8.4, 'wins_S': 0.9, 'title_S': 5.0}
+p81_hurley_haywood      82   14.1 {'class': 0.0, 'wins_R': 1.4, 'wins_S': 5.7, 'title_R': 2.4, 'big_W': 4.5}
+fittipaldi              94   64.6 {'pl_W': 6.4, 'class': 0.0, 'wins_W': 22.5, 'wins_S': 12.1, 'title_S': 7.5, 'title_W': 16}
+peterson                93   24.8 {'pl_W': 5.7, 'wins_S': 0.6, 'wins_W': 18.4, 'wins_R': 0.1}
+gethin                  80    1.6 {'wins_W': 1.0, 'wins_S': 0.6}
+ludwig                  86   26.5 {'class': 0.0, 'wins_R': 4.7, 'wins_S': 8.1, 'title_R': 1.6, 'title_S': 7.5, 'big_W': 4.5}
+p81_hans_heyer          82    7.9 {'wins_R': 2.2, 'wins_S': 2.1, 'title_R': 2.4, 'big_S': 1.2}
+p81_jochen_mass         82   10.2 {'pl_W': 1.1, 'wins_R': 1.0, 'wins_S': 2.4, 'title_R': 0.8, 'wins_W': 3.4, 'big_W': 1.5}
+lauda                   97   74.0 {'pl_W': 9.7, 'wins_W': 40.0, 'wins_S': 0.3, 'wins_R': 0.1, 'title_W': 24}
+p81_harald_ertl         82    3.2 {'wins_S': 1.5, 'wins_R': 0.9, 'title_R': 0.8}
+reutemann               91   31.1 {'pl_W': 6.3, 'wins_W': 24.8}
+scheckter               91   32.6 {'pl_W': 6.0, 'wins_W': 18.6, 'title_W': 8}
+pironi                  89   11.8 {'pl_W': 2.7, 'wins_S': 0.3, 'wins_W': 7.3, 'big_W': 1.5}
+depailler               88   10.8 {'pl_W': 2.7, 'wins_W': 8.1}
+waltrip                 87   15.5 {'wins_R': 7.7, 'wins_S': 0.3, 'title_S': 7.5}
+p81_al_holbert          82   16.8 {'class': 0.0, 'wins_S': 10.5, 'wins_R': 2.3, 'title_R': 4.0}
+hunt                    92   29.1 {'pl_W': 3.8, 'wins_W': 17.4, 'title_W': 8}
+rohrl                   96   40.3 {'class': 0.0, 'wins_W': 19.9, 'wins_S': 1.5, 'wins_R': 0.3, 'title_S': 2.5, 'title_W': 16}
+watson                  87   13.9 {'pl_W': 3.3, 'wins_W': 10.7}
+alen                    88   39.1 {'wins_W': 30.5, 'wins_S': 0.6, 'title_W': 8}
+saby                    82    4.0 {'wins_W': 3.8, 'wins_S': 0.3}
+p81_allan_grice         82    1.5 {'wins_R': 1.2, 'wins_S': 0.3}
+p81_tom_sneva           82   18.7 {'pl_W': 0.6, 'class': 0.0, 'wins_W': 2.0, 'wins_S': 8.6, 'title_S': 7.5}
+mouton                  90    5.8 {'class': 0.0, 'wins_W': 5.8}
+vatanen                 93   29.7 {'wins_W': 15.3, 'wins_S': 4.8, 'title_R': 1.6, 'title_W': 8}
+jabouille               86    4.0 {'pl_W': 0.8, 'wins_W': 3.2}
+salonen                 86   22.8 {'wins_W': 14.8, 'title_W': 8}
+ajones                  90   32.8 {'pl_W': 4.5, 'class': 0.0, 'wins_R': 0.3, 'wins_W': 17.4, 'wins_S': 1.8, 'title_R': 0.8, 'title_W': 8}
+toivonen                88    5.7 {'wins_S': 0.6, 'wins_W': 5.1}
+earnhardt               90   24.2 {'wins_R': 6.4, 'wins_S': 0.3, 'title_S': 17.5}
+p81_danny_ongais        82    3.2 {'wins_S': 3.0, 'wins_R': 0.2}
+p81_neil_bonnett        82    1.8 {'wins_R': 1.8}
+belliott                86    7.5 {'wins_R': 4.4, 'wins_S': 0.6, 'title_S': 2.5}
+gvilleneuve             94   10.0 {'pl_W': 1.2, 'wins_W': 8.8}
+tambay                  87   13.7 {'pl_W': 2.4, 'wins_W': 6.2, 'wins_S': 3.6, 'title_R': 1.6}
+soper                   83    4.9 {'wins_R': 1.4, 'wins_S': 2.7, 'title_R': 0.8}
+p81_bobby_rahal         82   27.9 {'class': 0.0, 'wins_R': 0.3, 'wins_W': 2.0, 'wins_S': 14.9, 'title_S': 10.0, 'big_S': 0.6}
+piquet                  95   72.5 {'pl_W': 7.8, 'wins_W': 40.8, 'title_W': 24}
+rosberg                 92   22.2 {'pl_W': 3.3, 'wins_R': 0.2, 'wins_W': 10.2, 'wins_S': 0.6, 'title_W': 8}
+mears                   93   40.3 {'pl_W': 1.2, 'class': 0.1, 'wins_S': 15.9, 'wins_W': 8.0, 'title_S': 15.0, 'big_R': 0.1}
+arnoux                  88   20.4 {'pl_W': 4.6, 'wins_W': 15.8}
+cheever                 84    5.6 {'pl_W': 1.5, 'class': 0.0, 'wins_R': 0.3, 'wins_S': 0.6, 'wins_W': 3.1}
+p81_geoff_brabham       82   11.0 {'wins_S': 6.6, 'wins_R': 0.4, 'title_R': 4.0}
+p81_john_paul_jr        82    5.7 {'wins_R': 1.0, 'wins_S': 3.0, 'title_R': 0.8, 'big_S': 0.9}
+p81_klaus_niedzwiedz    82    2.8 {'wins_R': 1.0, 'wins_S': 1.8}
+deangelis               87    6.6 {'pl_W': 1.6, 'wins_W': 5.0}
+lammers                 82    3.7 {'wins_S': 1.8, 'wins_R': 0.4, 'big_W': 1.5}
+prost                   98  124.7 {'pl_W': 15.9, 'wins_W': 76.8, 'title_W': 32}
+mansell                 95   71.8 {'pl_W': 11.1, 'class': 0.0, 'wins_S': 2.9, 'wins_W': 47.2, 'title_S': 2.5, 'title_W': 8}
+winkelhock              82    1.7 {'wins_S': 0.6, 'wins_R': 1.1}
+p81_buddy_baker         82    2.4 {'wins_R': 2.1, 'wins_S': 0.3}
+decesaris               84    3.1 {'pl_W': 1.2, 'wins_W': 1.9}
+johansson               85    8.7 {'pl_W': 1.8, 'wins_S': 1.2, 'wins_W': 4.2, 'big_W': 1.5}
+rwallace                86    7.5 {'wins_R': 5.0, 'title_S': 2.5}
+p81_harry_gant          82    1.7 {'wins_R': 1.7}
+alboreto                88   17.3 {'pl_W': 3.8, 'wins_W': 11.7, 'wins_S': 0.3, 'big_W': 1.5}
+warwick                 85    4.8 {'pl_W': 1.2, 'wins_S': 0.6, 'wins_R': 0.1, 'wins_W': 1.4, 'big_W': 1.5}
+mmartin                 86    4.1 {'wins_R': 4.1}
+p81_ricky_rudd          82    2.3 {'wins_R': 2.3}
+bellof                  90    1.4 {'wins_S': 0.3, 'wins_R': 0.3, 'title_R': 0.8}
+baldi                   82    2.7 {'wins_S': 1.2, 'big_W': 1.5}
+moreno                  81    0.9 {'pl_W': 0.6, 'wins_W': 0.3}
+sullivan                86   15.7 {'class': 0.0, 'wins_W': 2.0, 'wins_S': 8.7, 'title_S': 5.0}
+p81_geoffrey_bodine     82    2.3 {'wins_R': 2.0, 'wins_S': 0.3}
+p81_james_weaver        82    4.8 {'wins_R': 0.6, 'wins_S': 4.2}
+kankkunen               95   56.0 {'wins_W': 24.0, 'title_W': 32}
+boutsen                 86    9.4 {'pl_W': 1.5, 'wins_S': 0.3, 'wins_R': 0.2, 'wins_W': 7.4}
+ravaglia                85    6.3 {'wins_R': 0.9, 'wins_S': 2.1, 'title_S': 2.5, 'title_R': 0.8}
+biasion                 88   43.5 {'wins_W': 25.0, 'title_S': 2.5, 'title_W': 16}
+p81_arie_luyendyk       82   11.5 {'pl_W': 0.6, 'class': 0.1, 'wins_R': 0.2, 'wins_W': 4.0, 'wins_S': 3.6, 'title_S': 2.5, 'big_S': 0.6}
+p81_chip_robinson       82    5.0 {'wins_S': 3.9, 'wins_R': 0.3, 'title_R': 0.8}
+p81_price_cobb          82    4.9 {'wins_S': 3.0, 'wins_R': 0.4, 'big_W': 1.5}
+senna                   99  104.7 {'pl_W': 13.0, 'wins_W': 67.7, 'title_W': 24}
+berger                  90   33.5 {'pl_W': 7.8, 'wins_W': 25.7}
+martini                 84    1.8 {'wins_S': 0.3, 'big_W': 1.5}
+brundle                 86    7.7 {'pl_W': 2.1, 'wins_S': 0.9, 'wins_R': 0.1, 'wins_W': 3.1, 'big_W': 1.5}
+auriol                  88   33.5 {'wins_W': 25.5, 'title_W': 8}
+jarrett                 86    5.9 {'wins_R': 2.8, 'wins_S': 0.6, 'title_S': 2.5}
+p81_davy_jones          82    5.6 {'wins_S': 3.9, 'wins_R': 0.2, 'big_W': 1.5}
+p81_kurt_thiim          82    6.0 {'wins_R': 1.7, 'wins_S': 1.8, 'title_S': 2.5}
+p81_manuel_reuter       82    7.9 {'wins_R': 0.6, 'wins_S': 1.8, 'title_S': 2.5, 'big_W': 3.0}
+p81_paul_tracy          82    4.8 {'wins_S': 4.8}
+p81_volker_weidler      82    3.2 {'wins_S': 0.9, 'wins_R': 0.8, 'big_W': 1.5}
+p81_wayne_taylor        82    6.2 {'wins_S': 2.7, 'wins_R': 0.1, 'wins_W': 1.0, 'title_R': 2.4}
+capelli                 84    1.8 {'pl_W': 0.8, 'wins_W': 1.0}
+tarquini                84    3.3 {'wins_R': 0.4, 'wins_S': 2.1, 'title_R': 0.8}
+p81_davey_allison       82    2.0 {'wins_R': 1.7, 'wins_S': 0.3}
+p81_glenn_seton         82    3.3 {'wins_R': 0.8, 'wins_S': 0.9, 'title_R': 1.6}
+p81_tim_harvey          82    3.0 {'wins_R': 1.0, 'wins_S': 1.2, 'title_R': 0.8}
+p81_toshio_suzuki       82    2.9 {'wins_S': 0.6, 'wins_R': 0.7, 'title_R': 1.6}
+nannini                 86    7.4 {'pl_W': 1.2, 'wins_W': 3.8, 'wins_R': 0.9, 'wins_S': 1.5}
+awallace                82    5.1 {'wins_S': 2.7, 'wins_R': 0.1, 'title_R': 0.8, 'big_W': 1.5}
+p81_jan_nilsson         82    4.7 {'wins_R': 1.0, 'wins_S': 2.1, 'title_R': 1.6}
+p81_johnny_cecotto      82    3.1 {'wins_S': 2.1, 'wins_R': 1.0}
+sainz                   94   41.4 {'wins_W': 25.4, 'title_W': 16}
+makinen                 96   52.0 {'wins_W': 20.0, 'title_W': 32}
+modena                  82    2.0 {'pl_W': 0.3, 'wins_S': 0.9, 'wins_R': 0.1, 'wins_W': 0.7}
+larini                  84    7.8 {'wins_R': 2.0, 'wins_S': 3.0, 'title_S': 2.5, 'wins_W': 0.3}
+dalmas                  84    1.9 {'wins_S': 1.8, 'wins_R': 0.1}
+bschneider              87    7.7 {'wins_R': 1.5, 'wins_S': 1.2, 'title_S': 5.0}
+biela                   83    6.7 {'wins_R': 1.0, 'wins_S': 2.4, 'title_R': 0.8, 'title_S': 2.5}
+mcrae                   89   31.8 {'wins_W': 18.0, 'wins_S': 4.2, 'title_R': 1.6, 'title_W': 8}
+aghini                  82    2.4 {'wins_W': 2.4}
+p81_john_cleland        82    4.0 {'wins_R': 0.6, 'wins_S': 1.8, 'title_R': 1.6}
+p81_robb_gravett        82    1.3 {'wins_R': 0.2, 'wins_S': 0.3, 'title_R': 0.8}
+mcnish                  85    2.1 {'wins_S': 0.6, 'big_W': 1.5}
+p81_ernie_irvan         82    1.9 {'wins_R': 1.6, 'wins_S': 0.3}
+p81_joachim_winkelhock  82    2.6 {'wins_R': 1.2, 'wins_S': 0.6, 'title_R': 0.8}
+p81_juan_manuel_fangio_ii  82    7.2 {'wins_S': 5.4, 'wins_R': 0.2, 'title_R': 1.6}
+ebernard                80    0.6 {'pl_W': 0.3, 'wins_W': 0.3}
+donnelly                80      0 {}
+herbert                 86    6.8 {'pl_W': 0.6, 'wins_S': 0.3, 'wins_W': 4.4, 'big_W': 1.5}
+lehto                   84    2.1 {'wins_S': 0.3, 'wins_W': 0.3, 'big_W': 1.5}
+pirro                   85    6.0 {'wins_S': 2.1, 'wins_R': 0.8, 'title_R': 1.6, 'big_W': 1.5}
+p81_will_hoy            82    2.2 {'wins_S': 0.9, 'wins_R': 0.5, 'title_R': 0.8}
+aiello                  83    6.1 {'wins_S': 2.1, 'wins_R': 0.2, 'title_R': 0.8, 'big_W': 3.0}
+capello                 82    2.5 {'wins_S': 1.2, 'wins_R': 0.5, 'title_R': 0.8}
+ymuller                 82    1.1 {'wins_S': 0.9, 'wins_R': 0.2}
+mschumacher             99   63.9 {'pl_W': 8.1, 'class': 0.0, 'wins_W': 31.8, 'title_W': 24}
+hakkinen                96   42.6 {'pl_W': 8.6, 'wins_W': 18.0, 'title_W': 16}
+p81_butch_leitzinger    82    6.3 {'wins_R': 0.3, 'wins_S': 3.6, 'title_R': 2.4}
+dhill                   93   47.1 {'pl_W': 6.1, 'wins_W': 33.0, 'title_W': 8}
+jgordon                 90   16.8 {'wins_R': 8.7, 'wins_S': 0.6, 'title_S': 7.5}
+jburton                 83    1.8 {'wins_R': 1.8}
+p81_bobby_labonte       81    4.6 {'wins_R': 2.1, 'title_S': 2.5}
+p81_rickard_rydell      82    2.5 {'wins_R': 0.8, 'wins_S': 0.9, 'title_R': 0.8}
+jvilleneuve             93   25.7 {'pl_W': 3.1, 'class': 0.0, 'wins_S': 2.4, 'wins_W': 8.9, 'title_R': 0.8, 'title_W': 8, 'title_S': 2.5}
+panis                   86    1.6 {'pl_W': 0.5, 'wins_W': 1.2}
+p81_alex_zanardi        82   11.5 {'wins_S': 6.5, 'title_S': 5.0}
+fisichella              85    5.6 {'pl_W': 0.9, 'wins_W': 4.7}
+tstewart                85   12.7 {'pl_W': 0.2, 'class': 0.0, 'wins_R': 4.2, 'wins_S': 1.8, 'title_S': 5.0, 'big_W': 1.5}
+kristensen              90    6.3 {'wins_S': 0.3, 'big_W': 6.0}
+trulli                  85    2.6 {'wins_W': 2.6}
