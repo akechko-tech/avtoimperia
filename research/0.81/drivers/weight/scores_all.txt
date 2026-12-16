@@ -1,0 +1,3141 @@
+levassor                80    1.0 {'wins_W': 1.0}
+charron                 82    2.0 {'wins_W': 2.0}
+de_knyff                83    0.3 {'wins_S': 0.3}
+jenatzy                 85    1.0 {'class': 0.0, 'wins_W': 1.0}
+levegh                  80      0 {}
+fournier                84    1.1 {'class': 0.1, 'wins_W': 1.0}
+thery                   86    2.0 {'class': 0.0, 'wins_W': 2.0}
+m_renault               82    1.0 {'wins_W': 1.0}
+lancia                  85    0.7 {'pl_W': 0.7}
+nazzaro                 93    6.2 {'pl_W': 0.6, 'wins_W': 5.0, 'wins_S': 0.6, 'wins_R': 0.1}
+cagno                   80    1.7 {'wins_S': 0.6, 'wins_W': 1.0, 'wins_R': 0.1}
+oldfield                84    3.7 {'wins_R': 0.9, 'wins_S': 0.3, 'title_S': 2.5}
+duray                   82    1.8 {'pl_W': 0.4, 'class': 0.0, 'wins_S': 1.2, 'wins_R': 0.1}
+wagner                  85    5.0 {'pl_W': 0.3, 'class': 0.1, 'wins_S': 0.6, 'wins_W': 3.0, 'big_W': 1.0}
+hemery                  87    2.5 {'pl_S': 0.0, 'class': 0.0, 'wins_W': 1.0, 'wins_S': 0.3, 'wins_R': 0.2, 'big_W': 1.0}
+szisz                   86    1.2 {'pl_W': 0.2, 'class': 0.0, 'wins_W': 1.0}
+robertson               80    4.7 {'class': 0.0, 'wins_W': 1.0, 'wins_R': 0.2, 'title_S': 2.5, 'big_W': 1.0}
+l_chevrolet             82    1.4 {'pl_R': 0.0, 'wins_R': 1.4}
+goux                    87    7.3 {'pl_W': 0.1, 'wins_W': 6.0, 'wins_R': 0.2, 'wins_S': 0.9}
+lautenschlager          86    2.0 {'class': 0.0, 'wins_W': 2.0}
+minoia                  84    2.8 {'pl_S': 0.1, 'pl_W': 0.1, 'class': 0.0, 'wins_W': 2.0, 'wins_S': 0.6}
+guyot                   80    1.3 {'wins_S': 0.3, 'wins_W': 1.0, 'wins_R': 0.0}
+harroun                 80    5.0 {'class': 0.0, 'wins_W': 2.0, 'wins_R': 0.5, 'title_S': 2.5}
+mulford                 82   10.2 {'pl_R': 0.0, 'class': 0.0, 'wins_R': 2.2, 'wins_W': 2.0, 'title_S': 5.0, 'big_W': 1.0}
+g_boillot               93    3.1 {'wins_W': 2.0, 'wins_R': 0.2, 'wins_S': 0.9}
+burman                  82    0.7 {'wins_R': 0.7}
+bruce_brown             87    3.3 {'pl_W': 0.1, 'wins_W': 3.0, 'wins_R': 0.1}
+depalma                 92   15.7 {'pl_W': 1.1, 'pl_S': 0.0, 'pl_R': 0.0, 'class': 0.1, 'wins_R': 2.5, 'wins_W': 5.0, 'title_S': 5.0, 'big_W': 2.0}
+resta                   87   13.3 {'pl_W': 0.2, 'pl_R': 0.0, 'class': 0.0, 'wins_R': 1.1, 'wins_W': 6.0, 'title_S': 2.5, 'big_W': 3.5}
+bordino                 89    3.2 {'pl_W': 0.8, 'wins_W': 2.0, 'wins_S': 0.3, 'wins_R': 0.2}
+thomas                  84    2.9 {'pl_W': 0.4, 'pl_S': 0.1, 'wins_R': 0.2, 'wins_S': 0.3, 'wins_W': 2.0}
+wilcox                  80    8.1 {'pl_W': 0.2, 'pl_R': 0.0, 'wins_W': 5.0, 'wins_R': 0.4, 'title_S': 2.5}
+zuccarelli              80    0.9 {'wins_S': 0.9}
+campbell                80    0.2 {'wins_R': 0.2}
+cooper                  84   10.1 {'pl_W': 0.4, 'pl_R': 0.0, 'wins_R': 2.2, 'title_S': 7.5}
+kl_guinness             84    0.8 {'class': 0.0, 'wins_R': 0.2, 'wins_S': 0.6}
+a_boillot               84    1.9 {'wins_S': 0.9, 'wins_W': 1.0}
+sailer                  80    2.1 {'pl_W': 0.1, 'wins_W': 2.0}
+milton                  90    9.2 {'pl_W': 0.2, 'class': 0.0, 'wins_R': 2.5, 'wins_W': 4.0, 'title_S': 2.5}
+g_chevrolet             82    4.9 {'wins_R': 0.4, 'wins_W': 2.0, 'title_S': 2.5}
+ascari                  92    4.3 {'pl_W': 0.3, 'pl_S': 0.0, 'wins_W': 3.0, 'wins_S': 0.9}
+murphy                  93   11.5 {'pl_W': 0.6, 'pl_R': 0.0, 'wins_R': 1.9, 'wins_W': 3.0, 'title_S': 5.0, 'big_W': 1.0}
+g_masetti               84    4.4 {'wins_S': 0.3, 'wins_W': 4.0, 'wins_R': 0.1}
+divo                    86    4.7 {'pl_W': 0.1, 'wins_W': 4.0, 'wins_R': 0.2, 'wins_S': 0.3}
+campari                 90    8.8 {'pl_W': 0.3, 'wins_W': 7.0, 'wins_S': 1.5}
+christian_werner        84    2.4 {'wins_S': 0.3, 'wins_W': 2.0, 'wins_R': 0.1}
+segrave                 88    4.0 {'pl_W': 0.8, 'pl_S': 0.0, 'wins_W': 2.0, 'wins_R': 0.3, 'wins_S': 0.9}
+salamano                80    1.0 {'wins_W': 1.0}
+benoist                 89    7.6 {'pl_W': 0.4, 'class': 0.0, 'wins_R': 0.2, 'wins_S': 1.5, 'wins_W': 4.0, 'big_W': 1.5}
+brilli_peri             84    1.3 {'pl_R': 0.0, 'wins_W': 1.0, 'wins_S': 0.3}
+nuvolari                95   31.2 {'pl_S': 0.2, 'pl_W': 0.6, 'class': 0.0, 'wins_W': 11.0, 'wins_S': 8.7, 'wins_R': 0.2, 'big_W': 2.5, 'title_W': 8}
+hartz                   84    4.0 {'pl_R': 0.0, 'wins_R': 1.5, 'title_S': 2.5}
+parry_thomas            80    0.3 {'wins_S': 0.3}
+materassi               84    5.0 {'pl_W': 0.6, 'pl_R': 0.0, 'wins_S': 2.4, 'wins_W': 2.0}
+l_duray                 84    1.0 {'pl_W': 0.4, 'wins_R': 0.6}
+depaolo                 88    8.2 {'pl_R': 0.0, 'wins_R': 1.2, 'wins_W': 2.0, 'title_S': 5.0}
+junek                   80      0 {}
+caracciola              94   44.5 {'pl_S': 0.2, 'pl_W': 1.8, 'class': 0.0, 'wins_W': 15.0, 'wins_S': 3.3, 'wins_R': 0.2, 'title_W': 24}
+costantini              84    0.3 {'pl_W': 0.3}
+merz                    80    1.1 {'wins_R': 0.1, 'wins_W': 1.0}
+barnato                 84    5.5 {'class': 0.1, 'wins_S': 0.9, 'big_W': 4.5}
+stuck                   82    4.9 {'pl_R': 0.0, 'pl_W': 1.1, 'pl_S': 0.2, 'wins_W': 3.0, 'wins_R': 0.1, 'wins_S': 0.6}
+ivanowski               80    0.7 {'pl_W': 0.3, 'class': 0.1, 'wins_S': 0.3}
+borzacchini             80    2.3 {'pl_W': 0.4, 'wins_W': 1.0, 'wins_S': 0.9}
+arcangeli               80    0.5 {'pl_W': 0.1, 'wins_R': 0.1, 'wins_S': 0.3}
+lockhart                88    3.2 {'pl_W': 0.2, 'pl_R': 0.0, 'wins_R': 0.9, 'wins_W': 2.0}
+chiron                  90   18.3 {'pl_W': 1.1, 'pl_S': 0.4, 'wins_W': 13.0, 'wins_S': 3.6, 'wins_R': 0.2}
+williams                86    9.9 {'pl_W': 1.0, 'class': 0.0, 'wins_W': 8.0, 'wins_S': 0.9}
+etancelin               82    6.7 {'pl_W': 0.2, 'pl_S': 0.1, 'wins_W': 1.0, 'wins_S': 3.9, 'big_W': 1.5}
+birkin                  84    3.6 {'class': 0.0, 'wins_S': 0.6, 'big_W': 3.0}
+meyer                   84   14.2 {'class': 0.0, 'wins_W': 6.0, 'wins_R': 0.7, 'title_S': 7.5}
+keech                   80    2.4 {'wins_W': 2.0, 'wins_R': 0.4}
+shaw                    80   11.7 {'class': 0.1, 'wins_R': 0.7, 'wins_W': 6.0, 'title_S': 5.0}
+varzi                   92   13.2 {'pl_W': 1.1, 'pl_S': 0.2, 'wins_W': 5.0, 'wins_S': 6.9, 'wins_R': 0.1}
+fagioli                 88   11.9 {'pl_W': 2.5, 'pl_S': 0.1, 'wins_W': 7.0, 'wins_R': 0.1, 'wins_S': 2.1}
+wimille                 92   10.8 {'pl_S': 0.4, 'pl_W': 1.4, 'class': 0.0, 'wins_S': 3.0, 'wins_W': 3.0, 'wins_R': 0.1, 'big_W': 3.0}
+dreyfus                 84    3.5 {'pl_W': 0.3, 'pl_S': 0.1, 'wins_S': 2.1, 'wins_W': 1.0}
+taruffi                 84    9.4 {'pl_W': 1.8, 'wins_W': 7.0, 'wins_S': 0.6}
+hepburn                 80    0.2 {'wins_R': 0.2}
+sommer                  86    5.9 {'pl_S': 0.2, 'pl_W': 0.2, 'class': 0.0, 'wins_S': 1.5, 'wins_W': 1.0, 'big_W': 3.0}
+brauchitsch             86    3.3 {'pl_W': 0.7, 'wins_S': 0.6, 'wins_W': 2.0}
+chinetti                82    5.7 {'class': 0.0, 'wins_S': 1.2, 'big_W': 4.5}
+veyron                  80    0.6 {'wins_S': 0.6}
+farina                  90   23.7 {'pl_W': 2.4, 'pl_S': 0.2, 'wins_S': 1.8, 'wins_W': 11.2, 'title_W': 8}
+rose                    84    9.5 {'pl_W': 0.2, 'class': 0.1, 'wins_R': 0.7, 'wins_W': 6.0, 'title_S': 2.5}
+seaman                  86    2.2 {'pl_W': 0.5, 'wins_R': 0.4, 'wins_S': 0.3, 'wins_W': 1.0}
+rosemeyer               95   16.1 {'pl_S': 0.1, 'pl_W': 1.1, 'wins_S': 1.8, 'wins_W': 4.0, 'wins_R': 0.1, 'big_W': 1.0, 'title_W': 8}
+lang                    88   12.9 {'pl_S': 0.2, 'pl_W': 1.6, 'wins_W': 1.0, 'wins_S': 2.1, 'title_W': 8}
+bira                    83    0.9 {'pl_R': 0.0, 'wins_R': 0.2, 'wins_S': 0.6}
+hasse                   80    0.3 {'wins_S': 0.3}
+villoresi               86   11.9 {'pl_S': 0.4, 'pl_W': 3.0, 'pl_R': 0.0, 'wins_W': 5.0, 'wins_R': 0.2, 'wins_S': 3.3}
+rosier                  80    4.6 {'pl_W': 0.6, 'wins_S': 1.8, 'wins_W': 0.7, 'big_W': 1.5}
+trintignant             83   11.1 {'pl_W': 3.3, 'wins_S': 1.5, 'wins_W': 4.8, 'big_W': 1.5}
+ascari_a                95   41.8 {'pl_W': 7.3, 'pl_S': 0.1, 'class': 0.0, 'wins_W': 17.2, 'wins_S': 1.2, 'wins_R': 0.1, 'title_W': 16}
+p81_bill_holland        82    4.1 {'class': 0.0, 'wins_R': 2.1, 'wins_W': 2.0}
+p81_johnnie_parsons     82    9.5 {'pl_W': 0.1, 'class': 0.0, 'wins_R': 0.5, 'wins_W': 2.0, 'wins_S': 4.3, 'title_S': 2.5}
+p81_juan_galvez         82    8.0 {'wins_R': 0.2, 'wins_S': 0.6, 'title_R': 7.2}
+moss                    96   34.4 {'pl_S': 0.1, 'pl_W': 9.5, 'wins_W': 22.0, 'wins_S': 2.7, 'wins_R': 0.1}
+p81_herb_thomas         82    9.5 {'wins_R': 4.5, 'title_S': 5.0}
+fangio                  98   91.0 {'pl_W': 13.4, 'wins_W': 33.6, 'wins_S': 2.4, 'title_R': 1.6, 'title_W': 40}
+rathmann                84    6.1 {'pl_W': 0.2, 'wins_R': 1.0, 'wins_S': 1.4, 'wins_W': 2.0, 'big_W': 1.5}
+gonzalez                88   15.4 {'pl_W': 6.5, 'wins_W': 7.2, 'wins_S': 0.3, 'big_W': 1.5}
+behra                   85    7.6 {'pl_W': 3.4, 'wins_W': 3.1, 'wins_S': 0.9, 'wins_R': 0.1}
+kling                   82    1.9 {'pl_W': 0.9, 'wins_S': 0.3, 'wins_W': 0.7}
+hamilton_d              80    1.9 {'wins_R': 0.1, 'wins_S': 0.3, 'big_W': 1.5}
+rolt                    80    1.8 {'wins_S': 0.3, 'big_W': 1.5}
+vukovich                88    6.3 {'pl_W': 0.7, 'class': 0.0, 'wins_W': 4.0, 'wins_S': 1.6}
+p81_buck_baker          82    9.4 {'wins_R': 4.4, 'title_S': 5.0}
+bryan                   85   16.8 {'class': 0.0, 'wins_S': 7.2, 'wins_W': 2.0, 'title_S': 7.5}
+gendebien               88   14.2 {'pl_W': 0.8, 'wins_S': 2.4, 'wins_W': 5.0, 'big_W': 6.0}
+p81_hans_herrmann       82    8.0 {'pl_W': 0.4, 'wins_S': 3.6, 'wins_W': 4.0}
+musso                   84    5.8 {'pl_W': 2.7, 'wins_W': 3.1}
+castellotti             84    3.4 {'pl_W': 1.9, 'wins_W': 1.2, 'wins_S': 0.3}
+flockhart               80    1.2 {'pl_W': 0.3, 'wins_S': 0.6, 'wins_W': 0.3}
+shelby                  80    2.4 {'wins_S': 0.9, 'big_W': 1.5}
+brooks                  88   10.8 {'pl_W': 2.5, 'wins_W': 8.0, 'wins_S': 0.3}
+hawthorn                90   26.8 {'pl_W': 7.6, 'wins_W': 9.1, 'wins_S': 0.6, 'wins_R': 0.1, 'title_W': 8, 'big_W': 1.5}
+ward                    85   19.7 {'class': 0.0, 'wins_W': 4.0, 'wins_S': 10.7, 'title_S': 5.0}
+collins                 87    8.2 {'pl_W': 2.2, 'wins_W': 5.1, 'wins_S': 0.9}
+salvadori               81    5.2 {'pl_W': 0.8, 'wins_R': 0.4, 'wins_S': 1.8, 'wins_W': 0.7, 'big_W': 1.5}
+brabham                 90   55.5 {'pl_W': 7.3, 'wins_W': 22.6, 'wins_R': 0.4, 'wins_S': 1.2, 'title_W': 24}
+phill                   86   29.8 {'pl_W': 5.8, 'wins_W': 8.8, 'wins_S': 2.7, 'title_W': 8, 'big_W': 4.5}
+p81_parnelli_jones      82    7.8 {'pl_W': 0.4, 'class': 0.0, 'wins_S': 3.7, 'wins_W': 2.0, 'wins_R': 0.9, 'title_R': 0.8}
+trips                   84    6.7 {'pl_W': 2.1, 'wins_W': 3.6, 'wins_S': 0.9}
+bonnier                 84    9.1 {'pl_W': 0.6, 'wins_W': 7.0, 'wins_S': 1.5}
+rrodriguez              86    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+yarborough              88   16.7 {'wins_R': 7.7, 'wins_S': 1.5, 'title_S': 7.5}
+mclaren                 84   24.8 {'pl_W': 6.6, 'class': 0.0, 'wins_W': 12.0, 'wins_S': 3.0, 'title_R': 1.6, 'big_W': 1.5}
+ghill                   92   53.8 {'pl_W': 10.4, 'class': 0.0, 'wins_W': 24.3, 'wins_R': 0.3, 'wins_S': 1.2, 'title_W': 16, 'big_W': 1.5}
+foyt                    94   61.6 {'pl_W': 0.8, 'class': 0.1, 'wins_S': 28.8, 'wins_W': 8.0, 'wins_R': 0.7, 'title_S': 17.5, 'big_W': 4.5, 'big_S': 1.2}
+prodriguez              90    7.5 {'pl_W': 1.1, 'wins_W': 3.8, 'wins_S': 1.2, 'big_W': 1.5}
+petty                   90   37.6 {'wins_S': 2.1, 'wins_R': 18.0, 'title_S': 17.5}
+gurney                  90   20.8 {'pl_W': 4.6, 'wins_S': 4.2, 'wins_W': 9.8, 'wins_R': 0.6, 'big_W': 1.5}
+ireland                 82    3.4 {'pl_W': 1.3, 'wins_W': 2.0}
+p81_fred_lorenzen       82    3.5 {'wins_R': 2.6, 'wins_S': 0.6, 'big_S': 0.3}
+clark                   98   61.3 {'pl_W': 8.9, 'class': 0.0, 'wins_W': 34.1, 'wins_R': 0.6, 'wins_S': 1.0, 'title_R': 0.8, 'title_W': 16}
+surtees                 92   32.2 {'pl_W': 7.7, 'wins_W': 13.9, 'wins_S': 1.8, 'title_R': 0.8, 'title_W': 8}
+jimhall                 84      0 {}
+bandini                 87    8.3 {'pl_W': 2.6, 'wins_S': 0.6, 'wins_W': 3.6, 'big_W': 1.5}
+ballison                87   11.1 {'wins_R': 7.7, 'wins_S': 0.9, 'title_S': 2.5}
+p81_johnny_rutherford   82   25.2 {'pl_W': 0.6, 'class': 0.1, 'wins_S': 12.9, 'wins_W': 6.0, 'title_S': 2.5, 'wins_R': 0.1, 'big_W': 3.0}
+makinen_t               90    7.8 {'wins_W': 6.0, 'wins_S': 1.8}
+p81_bobby_isaac         82    6.8 {'wins_R': 3.7, 'wins_S': 0.6, 'title_S': 2.5}
+p81_leeroy_yarbrough    82    1.9 {'wins_R': 1.3, 'wins_S': 0.6}
+amon                    88   10.8 {'pl_W': 3.9, 'wins_S': 0.6, 'wins_W': 4.8, 'big_W': 1.5}
+bunser                  88   32.9 {'pl_W': 0.4, 'class': 0.1, 'wins_W': 5.0, 'wins_S': 18.7, 'title_S': 5.0, 'big_W': 3.0, 'big_R': 0.8}
+p81_gordon_johncock     82   21.1 {'class': 0.0, 'wins_S': 14.1, 'wins_W': 3.0, 'title_S': 2.5, 'big_W': 1.5}
+rindt                   94   24.1 {'pl_W': 3.3, 'wins_S': 0.9, 'wins_W': 10.4, 'title_W': 8, 'big_W': 1.5}
+andretti                95   68.2 {'pl_W': 3.2, 'class': 0.0, 'wins_S': 28.8, 'wins_W': 18.1, 'title_S': 10.0, 'title_W': 8, 'wins_R': 0.1}
+revson                  86    7.9 {'pl_W': 0.8, 'wins_W': 4.3, 'wins_S': 1.8, 'wins_R': 0.2, 'title_R': 0.8}
+p81_jackie_oliver       82    5.5 {'pl_W': 0.1, 'class': 0.0, 'wins_R': 0.2, 'wins_S': 2.1, 'title_R': 0.8, 'wins_W': 0.7, 'big_W': 1.5}
+p81_mark_donohue        82   14.6 {'class': 0.0, 'wins_S': 5.7, 'wins_W': 2.0, 'wins_R': 1.8, 'title_R': 3.2, 'big_W': 1.5, 'big_S': 0.3}
+hulme                   90   38.1 {'pl_W': 5.0, 'class': 0.0, 'wins_W': 16.9, 'wins_S': 6.6, 'title_R': 1.6, 'title_W': 8}
+stewart                 97   68.7 {'pl_W': 8.1, 'class': 0.0, 'wins_W': 36.0, 'wins_S': 0.6, 'title_W': 24}
+unser                   92   40.4 {'pl_W': 0.2, 'class': 0.1, 'wins_W': 10.0, 'wins_S': 19.6, 'wins_R': 0.1, 'title_S': 10.0, 'big_S': 0.3, 'big_R': 0.2}
+redman                  86   11.6 {'wins_S': 3.9, 'wins_W': 1.0, 'wins_R': 0.4, 'title_R': 0.8, 'big_W': 4.0, 'big_S': 1.5}
+munari                  92   23.9 {'class': 0.1, 'wins_W': 13.0, 'wins_S': 0.3, 'title_S': 2.5, 'title_W': 8}
+pescarolo               86   10.8 {'pl_W': 0.4, 'wins_S': 2.4, 'title_R': 1.6, 'wins_W': 0.3, 'big_W': 6.0}
+blomqvist               87   23.7 {'wins_W': 11.0, 'wins_S': 3.9, 'title_R': 0.8, 'title_W': 8}
+ickx                    94   37.0 {'pl_W': 6.5, 'class': 0.1, 'wins_S': 3.9, 'wins_R': 0.2, 'wins_W': 16.5, 'title_R': 0.8, 'big_W': 9.0}
+ragnotti                85    6.1 {'class': 0.1, 'wins_W': 5.1, 'wins_S': 0.9}
+bell                    90   13.1 {'class': 0.0, 'wins_S': 4.8, 'wins_R': 0.8, 'big_W': 7.5}
+wollek                  86    8.9 {'class': 0.0, 'wins_S': 4.8, 'wins_R': 2.5, 'title_R': 1.6}
+waldegard               87   31.5 {'pl_W': 0.3, 'wins_W': 22.6, 'wins_S': 0.6, 'title_W': 8}
+cevert                  90    9.2 {'pl_W': 3.8, 'wins_W': 5.2, 'wins_S': 0.3}
+p81_benny_parsons       82    4.8 {'wins_R': 2.0, 'wins_S': 0.3, 'title_S': 2.5}
+p81_bernard_darniche    82   14.3 {'class': 0.0, 'wins_W': 8.4, 'wins_S': 0.9, 'title_S': 5.0}
+p81_hurley_haywood      82   14.1 {'class': 0.0, 'wins_S': 5.7, 'wins_R': 1.4, 'title_R': 2.4, 'big_W': 4.5}
+fittipaldi              94   64.6 {'pl_W': 6.4, 'class': 0.0, 'wins_W': 22.5, 'wins_S': 12.1, 'title_S': 7.5, 'title_W': 16}
+peterson                93   24.8 {'pl_W': 5.7, 'wins_W': 18.4, 'wins_R': 0.1, 'wins_S': 0.6}
+gethin                  80    1.6 {'wins_S': 0.6, 'wins_W': 1.0}
+ludwig                  86   26.5 {'class': 0.0, 'wins_S': 8.1, 'wins_R': 4.7, 'title_R': 1.6, 'title_S': 7.5, 'big_W': 4.5}
+p81_hans_heyer          82    7.9 {'wins_R': 2.2, 'wins_S': 2.1, 'title_R': 2.4, 'big_S': 1.2}
+p81_jochen_mass         82   10.2 {'pl_W': 1.1, 'wins_R': 1.0, 'wins_S': 2.4, 'title_R': 0.8, 'wins_W': 3.4, 'big_W': 1.5}
+lauda                   97   74.0 {'pl_W': 9.7, 'wins_W': 40.0, 'wins_R': 0.1, 'wins_S': 0.3, 'title_W': 24}
+p81_harald_ertl         82    3.2 {'wins_S': 1.5, 'wins_R': 0.9, 'title_R': 0.8}
+reutemann               91   31.1 {'pl_W': 6.3, 'wins_W': 24.8}
+scheckter               91   32.6 {'pl_W': 6.0, 'wins_W': 18.6, 'title_W': 8}
+pironi                  89   11.8 {'pl_W': 2.7, 'wins_S': 0.3, 'wins_W': 7.3, 'big_W': 1.5}
+depailler               88   10.8 {'pl_W': 2.7, 'wins_W': 8.1}
+waltrip                 87   15.5 {'wins_R': 7.7, 'wins_S': 0.3, 'title_S': 7.5}
+p81_al_holbert          82   16.8 {'class': 0.0, 'wins_S': 10.5, 'wins_R': 2.3, 'title_R': 4.0}
+hunt                    92   29.1 {'pl_W': 3.8, 'wins_W': 17.4, 'title_W': 8}
+rohrl                   96   40.3 {'class': 0.0, 'wins_S': 1.5, 'wins_W': 19.9, 'wins_R': 0.3, 'title_S': 2.5, 'title_W': 16}
+watson                  87   13.9 {'pl_W': 3.3, 'wins_W': 10.7}
+alen                    88   39.1 {'wins_W': 30.5, 'wins_S': 0.6, 'title_W': 8}
+saby                    82    4.0 {'wins_S': 0.3, 'wins_W': 3.8}
+p81_allan_grice         82    1.5 {'wins_R': 1.2, 'wins_S': 0.3}
+p81_tom_sneva           82   18.7 {'pl_W': 0.6, 'class': 0.0, 'wins_S': 8.6, 'wins_W': 2.0, 'title_S': 7.5}
+mouton                  90    5.8 {'class': 0.0, 'wins_W': 5.8}
+vatanen                 93   29.7 {'wins_S': 4.8, 'wins_W': 15.3, 'title_R': 1.6, 'title_W': 8}
+jabouille               86    4.0 {'pl_W': 0.8, 'wins_W': 3.2}
+salonen                 86   22.8 {'wins_W': 14.8, 'title_W': 8}
+ajones                  90   32.8 {'pl_W': 4.5, 'class': 0.0, 'wins_R': 0.3, 'wins_S': 1.8, 'wins_W': 17.4, 'title_R': 0.8, 'title_W': 8}
+toivonen                88    5.7 {'wins_W': 5.1, 'wins_S': 0.6}
+earnhardt               90   24.2 {'wins_R': 6.4, 'wins_S': 0.3, 'title_S': 17.5}
+p81_danny_ongais        82    3.2 {'wins_R': 0.2, 'wins_S': 3.0}
+p81_neil_bonnett        82    1.8 {'wins_R': 1.8}
+belliott                86    7.5 {'wins_R': 4.4, 'wins_S': 0.6, 'title_S': 2.5}
+gvilleneuve             94   10.0 {'pl_W': 1.2, 'wins_W': 8.8}
+tambay                  87   13.7 {'pl_W': 2.4, 'wins_W': 6.2, 'wins_S': 3.6, 'title_R': 1.6}
+soper                   83    4.9 {'wins_R': 1.4, 'wins_S': 2.7, 'title_R': 0.8}
+p81_bobby_rahal         82   27.9 {'class': 0.0, 'wins_S': 14.9, 'wins_W': 2.0, 'wins_R': 0.3, 'title_S': 10.0, 'big_S': 0.6}
+piquet                  95   72.5 {'pl_W': 7.8, 'wins_W': 40.8, 'title_W': 24}
+rosberg                 92   22.2 {'pl_W': 3.3, 'wins_R': 0.2, 'wins_S': 0.6, 'wins_W': 10.2, 'title_W': 8}
+mears                   93   40.3 {'pl_W': 1.2, 'class': 0.1, 'wins_S': 15.9, 'wins_W': 8.0, 'title_S': 15.0, 'big_R': 0.1}
+arnoux                  88   20.4 {'pl_W': 4.6, 'wins_W': 15.8}
+cheever                 84    5.6 {'pl_W': 1.5, 'class': 0.0, 'wins_W': 3.1, 'wins_R': 0.3, 'wins_S': 0.6}
+p81_geoff_brabham       82   11.0 {'wins_S': 6.6, 'wins_R': 0.4, 'title_R': 4.0}
+p81_john_paul_jr        82    5.7 {'wins_R': 1.0, 'wins_S': 3.0, 'title_R': 0.8, 'big_S': 0.9}
+p81_klaus_niedzwiedz    82    2.8 {'wins_S': 1.8, 'wins_R': 1.0}
+deangelis               87    6.6 {'pl_W': 1.6, 'wins_W': 5.0}
+lammers                 82    3.7 {'wins_R': 0.4, 'wins_S': 1.8, 'big_W': 1.5}
+prost                   98  124.7 {'pl_W': 15.9, 'wins_W': 76.8, 'title_W': 32}
+mansell                 95   71.8 {'pl_W': 11.1, 'class': 0.0, 'wins_W': 47.2, 'wins_S': 2.9, 'title_S': 2.5, 'title_W': 8}
+winkelhock              82    1.7 {'wins_S': 0.6, 'wins_R': 1.1}
+p81_buddy_baker         82    2.4 {'wins_R': 2.1, 'wins_S': 0.3}
+decesaris               84    3.1 {'pl_W': 1.2, 'wins_W': 1.9}
+johansson               85    8.7 {'pl_W': 1.8, 'wins_S': 1.2, 'wins_W': 4.2, 'big_W': 1.5}
+rwallace                86    7.5 {'wins_R': 5.0, 'title_S': 2.5}
+p81_harry_gant          82    1.7 {'wins_R': 1.7}
+alboreto                88   17.3 {'pl_W': 3.8, 'wins_W': 11.7, 'wins_S': 0.3, 'big_W': 1.5}
+warwick                 85    4.8 {'pl_W': 1.2, 'wins_S': 0.6, 'wins_R': 0.1, 'wins_W': 1.4, 'big_W': 1.5}
+mmartin                 86    4.1 {'wins_R': 4.1}
+p81_ricky_rudd          82    2.3 {'wins_R': 2.3}
+bellof                  90    1.4 {'wins_R': 0.3, 'wins_S': 0.3, 'title_R': 0.8}
+baldi                   82    2.7 {'wins_S': 1.2, 'big_W': 1.5}
+moreno                  81    0.9 {'pl_W': 0.6, 'wins_W': 0.3}
+sullivan                86   15.7 {'class': 0.0, 'wins_S': 8.7, 'wins_W': 2.0, 'title_S': 5.0}
+p81_geoffrey_bodine     82    2.3 {'wins_R': 2.0, 'wins_S': 0.3}
+p81_james_weaver        82    4.8 {'wins_R': 0.6, 'wins_S': 4.2}
+kankkunen               95   56.0 {'wins_W': 24.0, 'title_W': 32}
+boutsen                 86    9.4 {'pl_W': 1.5, 'wins_R': 0.2, 'wins_S': 0.3, 'wins_W': 7.4}
+ravaglia                85    6.3 {'wins_R': 0.9, 'wins_S': 2.1, 'title_S': 2.5, 'title_R': 0.8}
+biasion                 88   43.5 {'wins_W': 25.0, 'title_S': 2.5, 'title_W': 16}
+p81_arie_luyendyk       82   11.5 {'pl_W': 0.6, 'class': 0.1, 'wins_W': 4.0, 'wins_S': 3.6, 'wins_R': 0.2, 'title_S': 2.5, 'big_S': 0.6}
+p81_chip_robinson       82    5.0 {'wins_S': 3.9, 'wins_R': 0.3, 'title_R': 0.8}
+p81_price_cobb          82    4.9 {'wins_S': 3.0, 'wins_R': 0.4, 'big_W': 1.5}
+senna                   99  104.7 {'pl_W': 13.0, 'wins_W': 67.7, 'title_W': 24}
+berger                  90   33.5 {'pl_W': 7.8, 'wins_W': 25.7}
+martini                 84    1.8 {'wins_S': 0.3, 'big_W': 1.5}
+brundle                 86    7.7 {'pl_W': 2.1, 'wins_S': 0.9, 'wins_R': 0.1, 'wins_W': 3.1, 'big_W': 1.5}
+auriol                  88   33.5 {'wins_W': 25.5, 'title_W': 8}
+jarrett                 86    5.9 {'wins_R': 2.8, 'wins_S': 0.6, 'title_S': 2.5}
+p81_davy_jones          82    5.6 {'wins_S': 3.9, 'wins_R': 0.2, 'big_W': 1.5}
+p81_kurt_thiim          82    6.0 {'wins_R': 1.7, 'wins_S': 1.8, 'title_S': 2.5}
+p81_manuel_reuter       82    7.9 {'wins_R': 0.6, 'wins_S': 1.8, 'title_S': 2.5, 'big_W': 3.0}
+p81_paul_tracy          82    4.8 {'wins_S': 4.8}
+p81_volker_weidler      82    3.2 {'wins_R': 0.8, 'wins_S': 0.9, 'big_W': 1.5}
+p81_wayne_taylor        82    6.2 {'wins_W': 1.0, 'wins_S': 2.7, 'wins_R': 0.1, 'title_R': 2.4}
+capelli                 84    1.8 {'pl_W': 0.8, 'wins_W': 1.0}
+tarquini                84    3.3 {'wins_R': 0.4, 'wins_S': 2.1, 'title_R': 0.8}
+p81_davey_allison       82    2.0 {'wins_R': 1.7, 'wins_S': 0.3}
+p81_glenn_seton         82    3.3 {'wins_R': 0.8, 'wins_S': 0.9, 'title_R': 1.6}
+p81_tim_harvey          82    3.0 {'wins_R': 1.0, 'wins_S': 1.2, 'title_R': 0.8}
+p81_toshio_suzuki       82    2.9 {'wins_R': 0.7, 'wins_S': 0.6, 'title_R': 1.6}
+nannini                 86    7.4 {'pl_W': 1.2, 'wins_R': 0.9, 'wins_W': 3.8, 'wins_S': 1.5}
+awallace                82    5.1 {'wins_S': 2.7, 'wins_R': 0.1, 'title_R': 0.8, 'big_W': 1.5}
+p81_jan_nilsson         82    4.7 {'wins_R': 1.0, 'wins_S': 2.1, 'title_R': 1.6}
+p81_johnny_cecotto      82    3.1 {'wins_R': 1.0, 'wins_S': 2.1}
+sainz                   94   41.4 {'wins_W': 25.4, 'title_W': 16}
+makinen                 96   52.0 {'wins_W': 20.0, 'title_W': 32}
+modena                  82    2.0 {'pl_W': 0.3, 'wins_R': 0.1, 'wins_S': 0.9, 'wins_W': 0.7}
+larini                  84    7.8 {'wins_R': 2.0, 'wins_S': 3.0, 'title_S': 2.5, 'wins_W': 0.3}
+dalmas                  84    1.9 {'wins_S': 1.8, 'wins_R': 0.1}
+bschneider              87    7.7 {'wins_R': 1.5, 'wins_S': 1.2, 'title_S': 5.0}
+biela                   83    6.7 {'wins_R': 1.0, 'wins_S': 2.4, 'title_R': 0.8, 'title_S': 2.5}
+mcrae                   89   31.8 {'wins_W': 18.0, 'wins_S': 4.2, 'title_R': 1.6, 'title_W': 8}
+aghini                  82    2.4 {'wins_W': 2.4}
+p81_john_cleland        82    4.0 {'wins_R': 0.6, 'wins_S': 1.8, 'title_R': 1.6}
+p81_robb_gravett        82    1.3 {'wins_R': 0.2, 'wins_S': 0.3, 'title_R': 0.8}
+mcnish                  85    2.1 {'wins_S': 0.6, 'big_W': 1.5}
+p81_ernie_irvan         82    1.9 {'wins_R': 1.6, 'wins_S': 0.3}
+p81_joachim_winkelhock  82    2.6 {'wins_R': 1.2, 'wins_S': 0.6, 'title_R': 0.8}
+p81_juan_manuel_fangio_ii  82    7.2 {'wins_R': 0.2, 'wins_S': 5.4, 'title_R': 1.6}
+ebernard                80    0.6 {'pl_W': 0.3, 'wins_W': 0.3}
+donnelly                80      0 {}
+herbert                 86    6.8 {'pl_W': 0.6, 'wins_W': 4.4, 'wins_S': 0.3, 'big_W': 1.5}
+lehto                   84    2.1 {'wins_S': 0.3, 'wins_W': 0.3, 'big_W': 1.5}
+pirro                   85    6.0 {'wins_S': 2.1, 'wins_R': 0.8, 'title_R': 1.6, 'big_W': 1.5}
+p81_will_hoy            82    2.2 {'wins_R': 0.5, 'wins_S': 0.9, 'title_R': 0.8}
+aiello                  83    6.1 {'wins_R': 0.2, 'wins_S': 2.1, 'title_R': 0.8, 'big_W': 3.0}
+capello                 82    2.5 {'wins_R': 0.5, 'wins_S': 1.2, 'title_R': 0.8}
+ymuller                 82    1.1 {'wins_R': 0.2, 'wins_S': 0.9}
+mschumacher             99   63.9 {'pl_W': 8.1, 'class': 0.0, 'wins_W': 31.8, 'title_W': 24}
+hakkinen                96   42.6 {'pl_W': 8.6, 'wins_W': 18.0, 'title_W': 16}
+p81_butch_leitzinger    82    6.3 {'wins_R': 0.3, 'wins_S': 3.6, 'title_R': 2.4}
+dhill                   93   47.1 {'pl_W': 6.1, 'wins_W': 33.0, 'title_W': 8}
+jgordon                 90   16.8 {'wins_R': 8.7, 'wins_S': 0.6, 'title_S': 7.5}
+jburton                 83    1.8 {'wins_R': 1.8}
+p81_bobby_labonte       81    4.6 {'wins_R': 2.1, 'title_S': 2.5}
+p81_rickard_rydell      82    2.5 {'wins_R': 0.8, 'wins_S': 0.9, 'title_R': 0.8}
+jvilleneuve             93   25.7 {'pl_W': 3.1, 'class': 0.0, 'wins_S': 2.4, 'wins_W': 8.9, 'title_R': 0.8, 'title_W': 8, 'title_S': 2.5}
+panis                   86    1.6 {'pl_W': 0.5, 'wins_W': 1.2}
+p81_alex_zanardi        82   11.5 {'wins_S': 6.5, 'title_S': 5.0}
+fisichella              85    5.6 {'pl_W': 0.9, 'wins_W': 4.7}
+tstewart                85   12.7 {'pl_W': 0.2, 'class': 0.0, 'wins_R': 4.2, 'wins_S': 1.8, 'title_S': 5.0, 'big_W': 1.5}
+kristensen              90    6.3 {'wins_S': 0.3, 'big_W': 6.0}
+trulli                  85    2.6 {'wins_W': 2.6}
+koechlin                66      0 {}
+doriot                  66      0 {}
+lemaitre                72    0.1 {'wins_R': 0.1}
+de_dion                 70      0 {}
+vacheron                60      0 {}
+a_michelin              60      0 {}
+e_michelin              60      0 {}
+a_bollee_pere           62      0 {}
+l_bollee                66      0 {}
+a_bollee_fils           66      0 {}
+mayade                  74      0 {}
+f_duryea                70      0 {}
+c_duryea                62      0 {}
+riker                   66      0 {}
+delahaye                62      0 {}
+hourgieres              66      0 {}
+giraud                  64      0 {}
+girardot                78      0 {}
+chasseloup              70      0 {}
+de_crawhez              72      0 {}
+winton                  74      0 {}
+jellinek                62      0 {}
+edge                    78      0 {}
+rolls                   72      0 {}
+l_renault               76      0 {}
+e_zborowski             72      0 {}
+hieronimus              74      0 {}
+vanderbilt              72      0 {}
+jarrott                 76      0 {}
+m_farman                76      0 {}
+h_farman                76      0 {}
+florio                  64      0 {}
+w_werner                74      0 {}
+de_caters               74      0 {}
+h_ford                  68      0 {}
+du_gast                 66      0 {}
+heath                   78      0 {}
+rougier                 74    1.2 {'wins_R': 0.2, 'wins_W': 1.0}
+levitt                  70      0 {}
+poge                    74    0.1 {'wins_R': 0.1}
+clement                 76      0 {}
+christie                66      0 {}
+tracy                   72      0 {}
+raggio                  70      0 {}
+salzer                  78      0 {}
+hanriot                 76      0 {}
+erle                    74      0 {}
+trucco                  72    1.0 {'wins_W': 1.0}
+bablot                  76    1.0 {'pl_W': 0.1, 'wins_R': 0.2, 'wins_S': 0.6}
+sizaire                 72      0 {}
+moore_brabazon          72      0 {}
+borghese                72      0 {}
+strang                  74    0.5 {'pl_W': 0.4, 'wins_R': 0.1}
+schuster                66      0 {}
+h_grant                 76      0 {}
+rigal                   74    0.3 {'class': 0.0, 'wins_S': 0.3}
+aitken                  76    3.5 {'pl_R': 0.0, 'wins_R': 0.5, 'wins_W': 3.0}
+porsche                 74      0 {}
+w_opel                  70      0 {}
+dawson                  76      0 {}
+tetzlaff                76    0.4 {'wins_R': 0.4}
+bragg                   74    1.5 {'pl_W': 0.2, 'wins_W': 1.0, 'wins_S': 0.3}
+hearne                  78    5.3 {'wins_R': 0.8, 'wins_W': 2.0, 'title_S': 2.5}
+friderich               76    0.3 {'wins_S': 0.3}
+nagel                   68      0 {}
+pullen                  76    2.3 {'wins_R': 0.3, 'wins_W': 2.0}
+wishart                 74    0.4 {'pl_W': 0.3, 'wins_R': 0.1}
+rickenbacker            78    0.6 {'wins_R': 0.6}
+lambert                 74      0 {}
+ceirano                 76    2.0 {'wins_W': 2.0}
+chassagne               78      0 {}
+suvorin                 70      0 {}
+ivanov                  66      0 {}
+f_elliott               76    0.4 {'wins_R': 0.4}
+d_lewis                 78    0.4 {'pl_R': 0.0, 'wins_R': 0.4}
+c_durant                72    0.3 {'pl_R': 0.0, 'wins_R': 0.3}
+boyer                   78      0 {}
+sarles                  78    0.6 {'wins_R': 0.6}
+ferrari                 76      0 {}
+sivocci                 76    2.0 {'wins_W': 2.0}
+b_hill                  78    0.5 {'wins_R': 0.5}
+a_maserati              76      0 {}
+morel                   76    1.4 {'wins_R': 0.1, 'wins_W': 1.0, 'wins_S': 0.3}
+kaye_don                76    0.3 {'class': 0.0, 'wins_S': 0.3}
+l_zborowski             76      0 {}
+clement_frank           78    0.3 {'wins_S': 0.3}
+davis                   78    0.6 {'class': 0.0, 'wins_S': 0.6}
+duff                    74      0 {}
+l_corum                 70    1.0 {'wins_W': 1.0}
+senechal                78    0.8 {'pl_W': 0.2, 'class': 0.0, 'wins_S': 0.6}
+rosenberger             76    0.1 {'class': 0.0, 'wins_R': 0.1}
+sabipa                  76    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+vizcaya                 76    0.1 {'wins_R': 0.1}
+benjafield              74      0 {}
+devore                  74    0.1 {'wins_R': 0.1}
+batten                  74    1.1 {'wins_W': 1.0, 'wins_R': 0.1}
+woodbury                76    0.4 {'pl_W': 0.2, 'wins_R': 0.2}
+kidston                 78    0.6 {'class': 0.0, 'wins_S': 0.6}
+rubin                   72    0.3 {'wins_S': 0.3}
+souders                 76    2.0 {'wins_W': 2.0}
+helle_nice              72      0 {}
+mays                    78    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+ganley                  78      0 {}
+maggs                   78    1.9 {'pl_W': 0.9, 'wins_W': 1.0}
+ddaly                   79    1.5 {'wins_S': 1.5}
+devillota               78      0 {}
+ghinzani                78      0 {}
+grouillard              78      0 {}
+alliot                  79      0 {}
+dumfries                79    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+gachot                  79    0.3 {'wins_S': 0.3}
+asuzuki                 78    3.1 {'pl_W': 0.3, 'wins_R': 0.8, 'title_R': 1.6, 'wins_W': 0.3}
+diniz                   76      0 {}
+lamy                    79      0 {}
+p80_0                   54    0.0 {'class': 0.0}
+p80_1                   54    0.0 {'class': 0.0}
+p80_2                   54    1.0 {'wins_W': 1.0}
+p80_3                   54    1.0 {'wins_W': 1.0}
+p80_4                   56    0.1 {'wins_R': 0.1}
+p80_5                   56      0 {}
+p80_6                   56    0.1 {'wins_R': 0.1}
+p80_7                   54    0.0 {'class': 0.0}
+p80_8                   56    0.1 {'wins_R': 0.1}
+p80_9                   56    0.1 {'wins_R': 0.1}
+p80_10                  54    0.0 {'class': 0.0}
+p80_11                  56    0.0 {'class': 0.0}
+p80_12                  56    0.1 {'wins_R': 0.1}
+p80_13                  60    0.2 {'wins_R': 0.2}
+p80_14                  56    0.3 {'wins_S': 0.3}
+p80_15                  56    0.1 {'wins_R': 0.1}
+p80_16                  54    0.0 {'class': 0.0}
+p80_17                  54    0.3 {'wins_S': 0.3}
+p80_18                  54    0.3 {'wins_S': 0.3}
+p80_19                  56    0.1 {'wins_R': 0.1}
+p80_20                  56    0.2 {'class': 0.2}
+p80_21                  68    0.3 {'wins_R': 0.3}
+p80_22                  56    0.1 {'wins_R': 0.1}
+p80_23                  58    1.1 {'wins_R': 0.1, 'wins_W': 1.0}
+p80_24                  54    0.2 {'pl_W': 0.1, 'class': 0.0}
+p80_25                  56    0.3 {'wins_S': 0.3}
+p80_26                  54    0.5 {'pl_W': 0.5, 'class': 0.0}
+p80_27                  64      0 {}
+p80_28                  54    0.0 {'class': 0.0}
+p80_29                  58    0.2 {'class': 0.0, 'wins_R': 0.2}
+p80_30                  56    1.6 {'pl_W': 0.5, 'class': 0.0, 'wins_W': 1.0, 'wins_R': 0.2}
+p80_31                  58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_32                  54    0.0 {'class': 0.0}
+p80_33                  54    0.0 {'class': 0.0}
+p80_34                  68    1.8 {'pl_W': 0.4, 'class': 0.0, 'wins_S': 1.2, 'wins_R': 0.1}
+p80_35                  58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_36                  54    0.0 {'class': 0.0}
+p80_37                  56    0.1 {'wins_R': 0.1}
+p80_38                  54    0.0 {'class': 0.0}
+p80_39                  56    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+p80_40                  54    0.0 {'class': 0.0}
+p80_41                  54    0.0 {'class': 0.0}
+p80_42                  56    0.1 {'wins_R': 0.1}
+p80_43                  58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_44                  54    0.0 {'class': 0.0}
+p80_45                  54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_46                  56    0.3 {'wins_S': 0.3}
+p80_47                  54    0.0 {'class': 0.0}
+p80_48                  54    0.0 {'class': 0.0}
+p80_49                  56    0.1 {'wins_R': 0.1}
+p80_50                  56      0 {}
+p80_51                  58    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_52                  54    0.0 {'class': 0.0}
+p80_53                  60    0.3 {'pl_W': 0.1, 'wins_R': 0.2}
+p80_54                  64    0.2 {'wins_R': 0.2}
+p80_55                  54    0.0 {'class': 0.0}
+p80_56                  58    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_57                  56    0.0 {'class': 0.0}
+p80_58                  56    0.1 {'wins_R': 0.1}
+p80_59                  58    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_60                  56    0.1 {'wins_R': 0.1}
+p80_61                  60    0.6 {'wins_S': 0.6}
+p80_62                  54    0.0 {'class': 0.0}
+p80_63                  56    0.1 {'wins_R': 0.1}
+p80_64                  56    0.1 {'wins_R': 0.1}
+p80_65                  64    0.9 {'wins_S': 0.9}
+p80_66                  56    0.1 {'wins_R': 0.1}
+p80_67                  54    0.0 {'class': 0.0}
+p80_68                  56    1.3 {'pl_W': 0.3, 'wins_W': 1.0}
+p80_69                  54      0 {}
+p80_70                  54    0.0 {'class': 0.0}
+p80_71                  54    0.0 {'class': 0.0}
+p80_72                  56    0.1 {'wins_R': 0.1}
+p80_73                  56    0.1 {'wins_R': 0.1}
+p80_74                  54    0.0 {'class': 0.0}
+p80_75                  54    0.0 {'class': 0.0}
+p80_76                  70    0.5 {'class': 0.0, 'wins_R': 0.2, 'wins_S': 0.3}
+p80_77                  54    0.0 {'class': 0.0}
+p80_78                  54    1.0 {'wins_W': 1.0}
+p80_79                  56    2.0 {'wins_W': 2.0}
+p80_80                  56    0.2 {'class': 0.0, 'wins_R': 0.2}
+p80_81                  60    0.2 {'wins_R': 0.2}
+p80_82                  54    0.0 {'class': 0.0}
+p80_83                  62    2.2 {'wins_W': 1.0, 'wins_S': 1.2}
+p80_84                  54    0.0 {'class': 0.0}
+p80_85                  54    1.0 {'wins_W': 1.0}
+p80_86                  54    1.0 {'wins_W': 1.0}
+p80_87                  56    0.0 {'class': 0.0}
+p80_88                  54    0.0 {'class': 0.0}
+p80_89                  54    1.0 {'wins_W': 1.0}
+p80_90                  54    0.0 {'class': 0.0}
+p80_91                  56      0 {}
+p80_92                  56    0.1 {'wins_R': 0.1}
+p80_93                  54    0.0 {'class': 0.0}
+p80_94                  58    1.3 {'class': 0.0, 'wins_W': 1.0, 'wins_S': 0.3}
+p80_95                  56    2.1 {'pl_W': 0.1, 'wins_W': 2.0}
+p80_96                  54    1.0 {'wins_W': 1.0}
+p80_97                  54    0.0 {'class': 0.0}
+p80_98                  54    1.0 {'wins_W': 1.0}
+p80_99                  56    0.1 {'wins_R': 0.1}
+p80_100                 54    1.0 {'wins_W': 1.0}
+p80_101                 54    0.0 {'class': 0.0}
+p80_102                 56    0.0 {'class': 0.0}
+p80_103                 62    1.1 {'pl_W': 0.2, 'class': 0.0, 'wins_S': 0.9}
+p80_104                 56    0.1 {'wins_R': 0.1}
+p80_105                 54    0.0 {'class': 0.0}
+p80_106                 54    0.0 {'class': 0.0}
+p80_107                 56    0.1 {'wins_R': 0.1}
+p80_108                 54    0.0 {'class': 0.0}
+p80_109                 54    0.3 {'wins_S': 0.3}
+p80_110                 64    0.7 {'class': 0.1, 'wins_S': 0.6}
+p80_111                 54    1.0 {'wins_W': 1.0}
+p80_112                 60    0.2 {'wins_R': 0.2}
+p80_113                 60    0.9 {'class': 0.0, 'wins_S': 0.9}
+p80_114                 54    1.0 {'wins_W': 1.0}
+p80_115                 58    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+p80_116                 54    0.3 {'wins_S': 0.3}
+p80_117                 54    0.3 {'wins_S': 0.3}
+p80_118                 54    0.1 {'wins_R': 0.1}
+p80_119                 62    0.2 {'class': 0.0, 'wins_R': 0.2}
+p80_120                 54    0.3 {'wins_S': 0.3}
+p80_121                 54    0.3 {'wins_S': 0.3}
+p80_122                 54    0.3 {'wins_S': 0.3}
+p80_123                 56    2.1 {'wins_R': 0.1, 'wins_W': 2.0}
+p80_124                 58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_125                 56    0.1 {'wins_R': 0.1}
+p80_126                 54    0.3 {'wins_S': 0.3}
+p80_127                 54    0.0 {'class': 0.0}
+p80_128                 54      0 {}
+p80_129                 58    0.2 {'wins_R': 0.2}
+p80_130                 54    0.3 {'wins_S': 0.3}
+p80_131                 54    0.3 {'wins_S': 0.3}
+p80_132                 60    1.2 {'wins_S': 1.2}
+p80_133                 54    0.3 {'wins_S': 0.3}
+p80_134                 54    0.3 {'wins_S': 0.3}
+p80_135                 54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_136                 56      0 {}
+p80_137                 54    0.3 {'wins_S': 0.3}
+p80_138                 56   15.5 {'class': 0.0, 'wins_W': 11.0, 'wins_S': 4.5}
+p80_139                 58    0.9 {'wins_S': 0.9}
+p80_140                 56    0.0 {'class': 0.0}
+p80_141                 54    0.1 {'wins_R': 0.1}
+p80_142                 54    0.3 {'wins_S': 0.3}
+p80_143                 54    0.0 {'class': 0.0}
+p80_144                 54    0.3 {'wins_S': 0.3}
+p80_145                 56    0.3 {'wins_S': 0.3}
+p80_146                 56    3.5 {'pl_W': 0.8, 'pl_S': 0.1, 'wins_R': 0.4, 'wins_S': 0.3, 'wins_W': 2.0}
+p80_147                 54    0.3 {'wins_S': 0.3}
+p80_148                 54    0.1 {'wins_R': 0.1}
+p80_149                 54    0.3 {'wins_S': 0.3}
+p80_150                 54    0.3 {'wins_S': 0.3}
+p80_151                 54    0.0 {'class': 0.0}
+p80_152                 54    0.3 {'wins_S': 0.3}
+p80_153                 54    0.3 {'wins_S': 0.3}
+p80_154                 58    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_155                 54    0.3 {'wins_S': 0.3}
+p80_156                 54    0.3 {'wins_S': 0.3}
+p80_157                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_158                 54    0.3 {'wins_S': 0.3}
+p80_159                 54    0.3 {'wins_S': 0.3}
+p80_160                 54    1.3 {'pl_S': 0.0, 'wins_S': 0.3, 'wins_W': 1.0}
+p80_161                 60    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_162                 70    0.3 {'class': 0.1, 'wins_R': 0.2}
+p80_163                 54    0.3 {'wins_S': 0.3}
+p80_164                 54    0.1 {'wins_R': 0.1}
+p80_165                 54    1.0 {'wins_W': 1.0}
+p80_166                 54    0.0 {'class': 0.0}
+p80_167                 54    1.0 {'wins_W': 1.0}
+p80_168                 54    0.3 {'wins_S': 0.3}
+p80_169                 56    0.1 {'wins_R': 0.1}
+p80_170                 56    0.3 {'wins_S': 0.3}
+p80_171                 56    0.6 {'wins_S': 0.6}
+p80_172                 54    0.3 {'wins_S': 0.3}
+p80_173                 54    0.3 {'wins_S': 0.3}
+p80_174                 54    0.3 {'wins_S': 0.3}
+p80_175                 56    0.6 {'wins_S': 0.6}
+p80_176                 54    1.0 {'wins_W': 1.0}
+p80_177                 54      0 {}
+p80_178                 54    1.0 {'wins_W': 1.0}
+p80_179                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_180                 56    2.0 {'wins_W': 2.0}
+p80_181                 56    2.0 {'wins_W': 2.0}
+p80_182                 54    1.0 {'wins_W': 1.0}
+p80_183                 54    1.0 {'wins_W': 1.0}
+p80_184                 54    0.1 {'wins_R': 0.1}
+p80_185                 54    1.0 {'wins_W': 1.0}
+p80_186                 54    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p80_187                 56    2.0 {'wins_W': 2.0}
+p80_188                 58    0.9 {'wins_S': 0.9}
+p80_189                 56    0.6 {'wins_S': 0.6}
+p80_190                 54    1.0 {'wins_W': 1.0}
+p80_191                 54    1.0 {'wins_W': 1.0}
+p80_192                 54    1.0 {'wins_W': 1.0}
+p80_193                 54    0.0 {'class': 0.0}
+p80_194                 54    0.3 {'wins_S': 0.3}
+p80_195                 64    0.2 {'wins_R': 0.2}
+p80_196                 54    1.0 {'wins_W': 1.0}
+p80_197                 54    0.3 {'wins_S': 0.3}
+p80_198                 56    0.6 {'wins_S': 0.6}
+p80_199                 54    1.0 {'wins_W': 1.0}
+p80_200                 54    0.3 {'wins_S': 0.3}
+p80_201                 54    0.3 {'wins_S': 0.3}
+p80_202                 54    0.3 {'wins_S': 0.3}
+p80_203                 54    1.0 {'wins_W': 1.0}
+p80_204                 56    0.6 {'wins_S': 0.6}
+p80_205                 56    2.0 {'wins_W': 2.0}
+p80_206                 54    0.1 {'wins_R': 0.1}
+p80_207                 54    0.3 {'wins_S': 0.3}
+p80_208                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_209                 58      0 {}
+p80_210                 54    0.3 {'wins_S': 0.3}
+p80_211                 54    0.3 {'wins_S': 0.3}
+p80_212                 54    1.0 {'wins_W': 1.0}
+p80_213                 56    0.1 {'wins_R': 0.1}
+p80_214                 54    2.4 {'pl_W': 0.2, 'wins_W': 1.0, 'wins_S': 1.2}
+p80_215                 56    0.1 {'wins_R': 0.1}
+p80_216                 54    0.1 {'wins_R': 0.1}
+p80_217                 56    2.0 {'wins_W': 2.0}
+p80_218                 54    1.0 {'wins_W': 1.0}
+p80_219                 56    1.5 {'pl_W': 0.2, 'wins_S': 0.3, 'wins_W': 1.0}
+p80_220                 54    0.3 {'wins_S': 0.3}
+p80_221                 64    1.0 {'class': 0.1, 'wins_S': 0.9}
+p80_222                 54    0.3 {'wins_S': 0.3}
+p80_223                 56    0.1 {'wins_R': 0.1}
+p80_224                 58    0.9 {'wins_S': 0.9}
+p80_225                 54    0.0 {'class': 0.0}
+p80_226                 56    0.1 {'wins_R': 0.1}
+p80_227                 56    2.0 {'wins_W': 2.0}
+p80_228                 54    0.6 {'class': 0.0, 'wins_R': 0.2, 'wins_S': 0.3}
+p80_229                 54    1.0 {'wins_W': 1.0}
+p80_230                 54    0.4 {'pl_S': 0.0, 'class': 0.0, 'wins_S': 0.3}
+p80_231                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_232                 54    0.3 {'wins_S': 0.3}
+p80_233                 54    0.3 {'wins_S': 0.3}
+p80_234                 54    1.0 {'wins_W': 1.0}
+p80_235                 54    1.0 {'wins_W': 1.0}
+p80_236                 54    0.3 {'wins_S': 0.3}
+p80_237                 54    1.0 {'wins_W': 1.0}
+p80_238                 54    1.0 {'wins_W': 1.0}
+p80_239                 54    1.0 {'wins_W': 1.0}
+p80_240                 56    2.0 {'wins_W': 2.0}
+p80_241                 64    5.0 {'wins_W': 5.0}
+p80_242                 56    0.6 {'wins_S': 0.6}
+p80_243                 56    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+p80_244                 54    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_245                 54    0.0 {'class': 0.0}
+p80_246                 54    0.0 {'class': 0.0}
+p80_247                 54    0.3 {'wins_S': 0.3}
+p80_248                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_249                 54    0.3 {'wins_S': 0.3}
+p80_250                 58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_251                 54    1.0 {'wins_W': 1.0}
+p80_252                 54    0.0 {'class': 0.0}
+p80_253                 54    1.0 {'wins_W': 1.0}
+p80_254                 54    0.3 {'wins_S': 0.3}
+p80_255                 54    1.0 {'wins_W': 1.0}
+p80_256                 54    0.3 {'wins_S': 0.3}
+p80_257                 54    1.0 {'wins_W': 1.0}
+p80_258                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_259                 54    1.0 {'wins_W': 1.0}
+p80_260                 56    0.3 {'wins_S': 0.3}
+p80_261                 54    1.0 {'wins_W': 1.0}
+p80_262                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_263                 54    0.3 {'wins_S': 0.3}
+p80_264                 54    0.3 {'wins_S': 0.3}
+p80_265                 54    2.0 {'wins_W': 2.0}
+p80_266                 54    1.0 {'wins_W': 1.0}
+p80_267                 62    3.3 {'wins_S': 0.3, 'wins_W': 3.0}
+p80_268                 54    1.0 {'wins_W': 1.0}
+p80_269                 54    1.0 {'wins_W': 1.0}
+p80_270                 54    0.3 {'wins_S': 0.3}
+p80_271                 54    1.0 {'wins_W': 1.0}
+p80_272                 54    0.3 {'wins_S': 0.3}
+p80_273                 54    1.0 {'wins_W': 1.0}
+p80_274                 54    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_275                 54    1.0 {'wins_W': 1.0}
+p80_276                 54    0.3 {'wins_S': 0.3}
+p80_277                 54    1.0 {'wins_W': 1.0}
+p80_278                 54    0.3 {'wins_S': 0.3}
+p80_279                 54    1.0 {'wins_W': 1.0}
+p80_280                 54    1.0 {'wins_W': 1.0}
+p80_281                 54      0 {}
+p80_282                 54    0.3 {'wins_S': 0.3}
+p80_283                 54    0.0 {'class': 0.0}
+p80_284                 58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_285                 54    0.3 {'wins_S': 0.3}
+p80_286                 56      0 {}
+p80_287                 54    0.0 {'class': 0.0}
+p80_288                 56    2.0 {'wins_W': 2.0}
+p80_289                 54    1.0 {'wins_W': 1.0}
+p80_290                 54    0.3 {'wins_S': 0.3}
+p80_291                 54    0.3 {'wins_S': 0.3}
+p80_292                 54    0.3 {'wins_S': 0.3}
+p80_293                 54    0.3 {'wins_S': 0.3}
+p80_294                 54    1.0 {'wins_W': 1.0}
+p80_295                 54    1.0 {'wins_W': 1.0}
+p80_296                 54    0.3 {'wins_S': 0.3}
+p80_297                 54    0.6 {'wins_S': 0.6}
+p80_298                 54    1.0 {'wins_W': 1.0}
+p80_299                 56    1.1 {'wins_S': 0.9, 'wins_R': 0.2}
+p80_300                 54    1.0 {'wins_W': 1.0}
+p80_301                 54    1.0 {'wins_W': 1.0}
+p80_302                 54    1.0 {'wins_W': 1.0}
+p80_303                 54    1.0 {'wins_W': 1.0}
+p80_304                 54    1.0 {'wins_W': 1.0}
+p80_305                 54    1.0 {'wins_W': 1.0}
+p80_306                 54    1.0 {'wins_W': 1.0}
+p80_307                 54    1.0 {'wins_W': 1.0}
+p80_308                 54    1.0 {'wins_W': 1.0}
+p80_309                 56    0.6 {'wins_S': 0.6}
+p80_310                 54    1.0 {'wins_W': 1.0}
+p80_311                 54    1.0 {'wins_W': 1.0}
+p80_312                 54    1.0 {'wins_W': 1.0}
+p80_313                 54    1.0 {'wins_W': 1.0}
+p80_314                 54    1.0 {'wins_W': 1.0}
+p80_315                 58    0.1 {'class': 0.1}
+p80_316                 54    0.3 {'wins_S': 0.3}
+p80_317                 54    0.3 {'wins_S': 0.3}
+p80_318                 54    0.3 {'wins_S': 0.3}
+p80_319                 62    0.9 {'class': 0.0, 'wins_S': 0.9}
+p80_320                 54    1.0 {'wins_W': 1.0}
+p80_321                 54    1.0 {'wins_W': 1.0}
+p80_322                 54    1.0 {'wins_W': 1.0}
+p80_323                 54    0.0 {'class': 0.0}
+p80_324                 54    1.0 {'wins_W': 1.0}
+p80_325                 54    0.3 {'wins_S': 0.3}
+p80_326                 54    1.0 {'wins_W': 1.0}
+p80_327                 54    1.0 {'wins_W': 1.0}
+p80_328                 54      0 {}
+p80_329                 54    0.0 {'class': 0.0}
+p80_330                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_331                 54    1.0 {'wins_W': 1.0}
+p80_332                 54    0.3 {'wins_S': 0.3}
+p80_333                 54    1.0 {'wins_W': 1.0}
+p80_334                 56    2.0 {'wins_W': 2.0}
+p80_335                 54    1.0 {'wins_W': 1.0}
+p80_336                 54    1.0 {'wins_W': 1.0}
+p80_337                 54    1.0 {'wins_W': 1.0}
+p80_338                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_339                 54    1.0 {'wins_W': 1.0}
+p80_340                 56    2.0 {'wins_W': 2.0}
+p80_341                 54    1.0 {'wins_W': 1.0}
+p80_342                 54    0.3 {'wins_S': 0.3}
+p80_343                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_344                 54    1.0 {'wins_W': 1.0}
+p80_345                 54    0.3 {'wins_S': 0.3}
+p80_346                 54    0.3 {'wins_S': 0.3}
+p80_347                 54    0.0 {'class': 0.0}
+p80_348                 54    0.3 {'wins_S': 0.3}
+p80_349                 54    0.3 {'wins_S': 0.3}
+p80_350                 58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_351                 54    0.3 {'wins_S': 0.3}
+p80_352                 54    0.3 {'wins_S': 0.3}
+p80_353                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_354                 54    0.0 {'class': 0.0}
+p80_355                 54    0.3 {'wins_S': 0.3}
+p80_356                 54    0.3 {'wins_S': 0.3}
+p80_357                 54    0.3 {'wins_S': 0.3}
+p80_358                 54    1.0 {'wins_W': 1.0}
+p80_359                 54    1.0 {'wins_W': 1.0}
+p80_360                 54    1.0 {'wins_W': 1.0}
+p80_361                 54    1.0 {'wins_W': 1.0}
+p80_362                 54    0.0 {'class': 0.0}
+p80_363                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_364                 54    0.0 {'class': 0.0}
+p80_365                 54    1.0 {'wins_W': 1.0}
+p80_366                 54    1.0 {'wins_W': 1.0}
+p80_367                 54    1.0 {'wins_W': 1.0}
+p80_368                 56    2.0 {'wins_W': 2.0}
+p80_369                 54    1.0 {'wins_W': 1.0}
+p80_370                 54    1.0 {'wins_W': 1.0}
+p80_371                 54    1.0 {'wins_W': 1.0}
+p80_372                 54    1.0 {'wins_W': 1.0}
+p80_373                 54    1.0 {'wins_W': 1.0}
+p80_374                 54    1.0 {'wins_W': 1.0}
+p80_375                 58    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p80_376                 54    1.0 {'wins_W': 1.0}
+p80_377                 54    3.0 {'wins_W': 3.0}
+p80_378                 54    1.0 {'wins_W': 1.0}
+p80_379                 54    1.0 {'wins_W': 1.0}
+p80_380                 56    2.0 {'wins_W': 2.0}
+p80_381                 54    1.0 {'wins_W': 1.0}
+p80_382                 54    1.4 {'pl_W': 0.5, 'wins_W': 1.0}
+p80_383                 56    2.0 {'wins_W': 2.0}
+p80_384                 54    1.0 {'wins_W': 1.0}
+p80_385                 54    1.0 {'wins_W': 1.0}
+p80_386                 54    1.0 {'wins_W': 1.0}
+p80_387                 54    1.0 {'wins_W': 1.0}
+p80_388                 54    1.0 {'wins_W': 1.0}
+p80_389                 54    1.0 {'wins_W': 1.0}
+p80_390                 54    1.0 {'wins_W': 1.0}
+p80_391                 54    1.0 {'wins_W': 1.0}
+p80_392                 56    2.0 {'wins_W': 2.0}
+p80_393                 54    1.0 {'wins_W': 1.0}
+p80_394                 54    1.0 {'wins_W': 1.0}
+p80_395                 54    0.0 {'class': 0.0}
+p80_396                 54    1.0 {'wins_W': 1.0}
+p80_397                 56    2.0 {'wins_W': 2.0}
+p80_398                 54    0.0 {'class': 0.0}
+p80_399                 56    0.6 {'wins_S': 0.6}
+p80_400                 56    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_401                 54    0.3 {'wins_S': 0.3}
+p80_402                 54    1.0 {'wins_W': 1.0}
+p80_403                 54    0.3 {'wins_S': 0.3}
+p80_404                 54    5.0 {'wins_W': 3.0, 'big_W': 2.0}
+p80_405                 54    1.0 {'wins_W': 1.0}
+p80_406                 56    2.0 {'wins_W': 2.0}
+p80_407                 54    1.0 {'wins_W': 1.0}
+p80_408                 54    0.0 {'class': 0.0}
+p80_409                 54    0.5 {'pl_W': 0.2, 'wins_S': 0.3}
+p80_410                 64    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_411                 54    0.3 {'wins_S': 0.3}
+p80_412                 54    1.0 {'wins_W': 1.0}
+p80_413                 56    2.0 {'wins_W': 2.0}
+p80_414                 54    1.0 {'wins_W': 1.0}
+p80_415                 54    0.3 {'wins_S': 0.3}
+p80_416                 54    1.0 {'wins_W': 1.0}
+p80_417                 54    0.3 {'wins_S': 0.3}
+p80_418                 58    2.0 {'wins_W': 2.0}
+p80_419                 60    2.6 {'wins_W': 2.0, 'wins_S': 0.6}
+p80_420                 54    1.0 {'wins_W': 1.0}
+p80_421                 56    2.0 {'wins_W': 2.0}
+p80_422                 54    1.0 {'wins_W': 1.0}
+p80_423                 54    1.0 {'wins_W': 1.0}
+p80_424                 54    1.0 {'wins_W': 1.0}
+p80_425                 58    3.0 {'wins_W': 3.0}
+p80_426                 54    1.0 {'wins_W': 1.0}
+p80_427                 54    1.0 {'wins_W': 1.0}
+p80_428                 54    1.0 {'wins_W': 1.0}
+p80_429                 54    1.0 {'wins_W': 1.0}
+p80_430                 54    1.0 {'wins_W': 1.0}
+p80_431                 56    0.6 {'wins_S': 0.6}
+p80_432                 54      0 {}
+p80_433                 54    1.0 {'wins_W': 1.0}
+p80_434                 56    2.0 {'wins_W': 2.0}
+p80_435                 54    0.3 {'wins_S': 0.3}
+p80_436                 54    0.3 {'wins_S': 0.3}
+p80_437                 54    1.0 {'wins_W': 1.0}
+p80_438                 60    0.4 {'class': 0.1, 'wins_S': 0.3}
+p80_439                 54    0.3 {'wins_S': 0.3}
+p80_440                 58    0.9 {'wins_S': 0.9}
+p80_441                 54    1.0 {'wins_W': 1.0}
+p80_442                 54    1.0 {'wins_W': 1.0}
+p80_443                 54    0.3 {'wins_S': 0.3}
+p80_444                 54    1.0 {'wins_W': 1.0}
+p80_445                 54    1.0 {'wins_W': 1.0}
+p80_446                 54    1.0 {'wins_W': 1.0}
+p80_447                 56    2.0 {'wins_W': 2.0}
+p80_448                 54    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p80_449                 54    0.3 {'wins_S': 0.3}
+p80_450                 54    0.3 {'wins_S': 0.3}
+p80_451                 54    1.0 {'wins_W': 1.0}
+p80_452                 54      0 {}
+p80_453                 54    0.3 {'wins_S': 0.3}
+p80_454                 58    0.9 {'wins_S': 0.9}
+p80_455                 54    1.0 {'wins_W': 1.0}
+p80_456                 54    0.3 {'wins_S': 0.3}
+p80_457                 54    1.0 {'wins_W': 1.0}
+p80_458                 54    1.0 {'wins_W': 1.0}
+p80_459                 54    1.0 {'wins_W': 1.0}
+p80_460                 54    0.3 {'wins_S': 0.3}
+p80_461                 54    1.0 {'wins_W': 1.0}
+p80_462                 56    0.6 {'wins_S': 0.6}
+p80_463                 54    1.0 {'wins_W': 1.0}
+p80_464                 54      0 {}
+p80_465                 54    1.0 {'wins_W': 1.0}
+p80_466                 54    1.0 {'wins_W': 1.0}
+p80_467                 56      0 {}
+p80_468                 54    1.0 {'wins_W': 1.0}
+p80_469                 54      0 {}
+p80_470                 54      0 {}
+p80_471                 54      0 {}
+p80_472                 54    1.0 {'wins_W': 1.0}
+p80_473                 56    2.0 {'wins_W': 2.0}
+p80_474                 56    1.0 {'wins_W': 1.0}
+p80_475                 54      0 {}
+p80_476                 54    1.0 {'wins_W': 1.0}
+p80_477                 54    0.0 {'class': 0.0}
+p80_478                 56    0.6 {'wins_S': 0.6}
+p80_479                 56    0.6 {'wins_S': 0.6}
+p80_480                 58    0.6 {'wins_S': 0.6}
+p80_481                 54    0.3 {'wins_S': 0.3}
+p80_482                 54      0 {}
+p80_483                 54    0.3 {'wins_S': 0.3}
+p80_484                 54    1.0 {'wins_W': 1.0}
+p80_485                 54    0.3 {'wins_S': 0.3}
+p80_486                 58      0 {}
+p80_487                 54      0 {}
+p80_488                 54      0 {}
+p80_489                 54    1.0 {'wins_W': 1.0}
+p80_490                 54    1.0 {'wins_W': 1.0}
+p80_491                 58    3.0 {'wins_W': 3.0}
+p80_492                 56    1.0 {'wins_W': 1.0}
+p80_493                 54    1.0 {'wins_W': 1.0}
+p80_494                 54    0.3 {'wins_S': 0.3}
+p80_495                 54    0.3 {'wins_S': 0.3}
+p80_496                 54    0.0 {'class': 0.0}
+p80_497                 56    1.0 {'wins_W': 1.0}
+p80_498                 54      0 {}
+p80_499                 56    1.0 {'wins_W': 1.0}
+p80_500                 54      0 {}
+p80_501                 56    0.6 {'wins_S': 0.6}
+p80_502                 54      0 {}
+p80_503                 54    0.3 {'wins_S': 0.3}
+p80_504                 54      0 {}
+p80_505                 54    1.0 {'wins_W': 1.0}
+p80_506                 56    1.0 {'wins_W': 1.0}
+p80_507                 64    1.2 {'class': 0.0, 'wins_S': 1.2}
+p80_508                 54    0.3 {'wins_S': 0.3}
+p80_509                 54    0.3 {'wins_S': 0.3}
+p80_510                 54    1.0 {'wins_W': 1.0}
+p80_511                 54    0.3 {'wins_S': 0.3}
+p80_512                 54    0.3 {'wins_S': 0.3}
+p80_513                 54    0.3 {'wins_S': 0.3}
+p80_514                 54      0 {}
+p80_515                 54    1.0 {'wins_W': 1.0}
+p80_516                 56    4.8 {'pl_W': 0.3, 'wins_W': 3.0, 'wins_S': 1.5}
+p80_517                 56    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p80_518                 54    1.0 {'wins_W': 1.0}
+p80_519                 54    1.0 {'wins_W': 1.0}
+p80_520                 54    1.0 {'wins_W': 1.0}
+p80_521                 54    1.0 {'wins_W': 1.0}
+p80_522                 54    0.3 {'wins_S': 0.3}
+p80_523                 54    1.0 {'wins_W': 1.0}
+p80_524                 54    0.3 {'wins_S': 0.3}
+p80_525                 54    0.3 {'wins_S': 0.3}
+p80_526                 54    0.3 {'wins_S': 0.3}
+p80_527                 54    4.2 {'wins_S': 1.5, 'wins_R': 0.2, 'title_S': 2.5}
+p80_528                 54    0.3 {'wins_S': 0.3}
+p80_529                 54    0.3 {'wins_S': 0.3}
+p80_530                 56    2.0 {'wins_W': 2.0}
+p80_531                 54    0.3 {'wins_S': 0.3}
+p80_532                 54    0.3 {'wins_S': 0.3}
+p80_533                 54    0.3 {'wins_S': 0.3}
+p80_534                 54    0.0 {'class': 0.0}
+p80_535                 54    0.3 {'wins_S': 0.3}
+p80_536                 54    0.3 {'wins_S': 0.3}
+p80_537                 54    0.3 {'wins_S': 0.3}
+p80_538                 54    1.0 {'wins_W': 1.0}
+p80_539                 54    0.3 {'wins_S': 0.3}
+p80_540                 56    2.0 {'wins_W': 2.0}
+p80_541                 54    1.0 {'wins_W': 1.0}
+p80_542                 56    0.0 {'class': 0.0}
+p80_543                 54      0 {}
+p80_544                 54    0.9 {'pl_W': 0.3, 'pl_R': 0.0, 'wins_R': 0.3, 'wins_S': 0.3}
+p80_545                 68    3.2 {'class': 0.0, 'wins_W': 2.0, 'wins_S': 1.2}
+p80_546                 58    0.0 {'class': 0.0}
+p80_547                 56    0.6 {'wins_S': 0.6}
+p80_548                 54    1.0 {'wins_W': 1.0}
+p80_549                 56    0.6 {'wins_S': 0.6}
+p80_550                 54    0.3 {'wins_S': 0.3}
+p80_551                 56      0 {}
+p80_552                 54    1.0 {'wins_W': 1.0}
+p80_553                 54    0.3 {'wins_S': 0.3}
+p80_554                 54    0.3 {'wins_S': 0.3}
+p80_555                 56    0.6 {'wins_S': 0.6}
+p80_556                 56    2.0 {'wins_W': 2.0}
+p80_557                 54    0.5 {'pl_W': 0.2, 'wins_S': 0.3}
+p80_558                 54    0.3 {'wins_S': 0.3}
+p80_559                 58    1.0 {'wins_W': 1.0}
+p80_560                 58    3.0 {'wins_W': 3.0}
+p80_561                 54    1.0 {'wins_W': 1.0}
+p80_562                 54    0.3 {'wins_S': 0.3}
+p80_563                 56    0.6 {'wins_S': 0.6}
+p80_564                 54    0.3 {'wins_S': 0.3}
+p80_565                 54    0.3 {'wins_S': 0.3}
+p80_566                 54    1.0 {'wins_W': 1.0}
+p80_567                 54    1.0 {'wins_W': 1.0}
+p80_568                 78    5.8 {'wins_S': 1.8, 'wins_W': 4.0}
+p80_569                 54    0.3 {'wins_S': 0.3}
+p80_570                 56    0.6 {'wins_S': 0.6}
+p80_571                 54    0.3 {'wins_S': 0.3}
+p80_572                 54    0.3 {'wins_S': 0.3}
+p80_573                 54    0.3 {'wins_S': 0.3}
+p80_574                 54    0.0 {'class': 0.0}
+p80_575                 54    1.0 {'wins_W': 1.0}
+p80_576                 56    0.6 {'wins_S': 0.6}
+p80_577                 56    2.0 {'wins_W': 2.0}
+p80_578                 54    0.3 {'wins_S': 0.3}
+p80_579                 56    0.6 {'wins_S': 0.6}
+p80_580                 54    0.6 {'wins_S': 0.6}
+p80_581                 54    0.3 {'wins_S': 0.3}
+p80_582                 54    1.0 {'wins_W': 1.0}
+p80_583                 54    1.0 {'wins_W': 1.0}
+p80_584                 54    0.3 {'wins_S': 0.3}
+p80_585                 54    0.3 {'wins_S': 0.3}
+p80_586                 56    0.6 {'wins_S': 0.6}
+p80_587                 58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_588                 54    0.0 {'class': 0.0}
+p80_589                 54    1.0 {'wins_W': 1.0}
+p80_590                 54    1.0 {'wins_W': 1.0}
+p80_591                 54    0.3 {'wins_S': 0.3}
+p80_592                 54    1.0 {'wins_W': 1.0}
+p80_593                 54    0.3 {'wins_S': 0.3}
+p80_594                 54    0.3 {'wins_S': 0.3}
+p80_595                 54    1.0 {'wins_W': 1.0}
+p80_596                 56    2.0 {'wins_W': 2.0}
+p80_597                 54    0.3 {'wins_S': 0.3}
+p80_598                 54    1.0 {'wins_W': 1.0}
+p80_599                 54      0 {}
+p80_600                 54    1.0 {'wins_W': 1.0}
+p80_601                 58    2.8 {'class': 0.0, 'wins_S': 0.3, 'title_S': 2.5}
+p80_602                 54      0 {}
+p80_603                 54    0.3 {'wins_S': 0.3}
+p80_604                 54      0 {}
+p80_605                 54    1.0 {'wins_W': 1.0}
+p80_606                 60    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_607                 56      0 {}
+p80_608                 54    1.0 {'wins_W': 1.0}
+p80_609                 58      0 {}
+p80_610                 56    2.0 {'wins_W': 2.0}
+p80_611                 56    0.6 {'wins_S': 0.6}
+p80_612                 54    1.0 {'wins_W': 1.0}
+p80_613                 54      0 {}
+p80_614                 54    0.3 {'wins_S': 0.3}
+p80_615                 54      0 {}
+p80_616                 54    1.0 {'wins_W': 1.0}
+p80_617                 54    1.0 {'wins_W': 1.0}
+p80_618                 54    0.3 {'wins_S': 0.3}
+p80_619                 54    0.0 {'class': 0.0}
+p80_620                 54    1.0 {'wins_W': 1.0}
+p80_621                 54    0.3 {'wins_S': 0.3}
+p80_622                 54    1.0 {'wins_W': 1.0}
+p80_623                 54    1.0 {'wins_W': 1.0}
+p80_624                 54    0.3 {'wins_S': 0.3}
+p80_625                 54    1.0 {'wins_W': 1.0}
+p80_626                 54    1.0 {'wins_W': 1.0}
+p80_627                 54    1.0 {'wins_W': 1.0}
+p80_628                 54    0.3 {'wins_S': 0.3}
+p80_629                 64    5.3 {'wins_S': 0.3, 'wins_W': 5.0}
+p80_630                 58    3.0 {'wins_W': 3.0}
+p80_631                 54    0.3 {'wins_S': 0.3}
+p80_632                 54      0 {}
+p80_633                 76    1.5 {'class': 0.0, 'wins_S': 1.5}
+p80_634                 54    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_635                 56    2.0 {'wins_W': 2.0}
+p80_636                 54    0.3 {'wins_S': 0.3}
+p80_637                 54    0.3 {'wins_S': 0.3}
+p80_638                 54    0.3 {'wins_S': 0.3}
+p80_639                 54      0 {}
+p80_640                 54    1.0 {'wins_W': 1.0}
+p80_641                 54    0.3 {'wins_S': 0.3}
+p80_642                 58    2.0 {'wins_W': 2.0}
+p80_643                 54      0 {}
+p80_644                 54      0 {}
+p80_645                 72    1.6 {'class': 0.1, 'wins_S': 1.5}
+p80_646                 54    0.3 {'wins_S': 0.3}
+p80_647                 56    1.0 {'wins_W': 1.0}
+p80_648                 54      0 {}
+p80_649                 54    3.0 {'wins_R': 0.2, 'wins_S': 0.3, 'title_S': 2.5}
+p80_650                 54    0.3 {'wins_S': 0.3}
+p80_651                 54    1.0 {'wins_W': 1.0}
+p80_652                 54    1.3 {'pl_W': 0.6, 'wins_W': 0.7}
+p80_653                 54      0 {}
+p80_654                 54    0.3 {'wins_S': 0.3}
+p80_655                 54    1.0 {'wins_W': 1.0}
+p80_656                 54    1.0 {'wins_W': 1.0}
+p80_657                 54      0 {}
+p80_658                 54    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p80_659                 54    0.3 {'wins_S': 0.3}
+p80_660                 54      0 {}
+p80_661                 54      0 {}
+p80_662                 54      0 {}
+p80_663                 56      0 {}
+p80_664                 54      0 {}
+p80_665                 54    0.3 {'wins_S': 0.3}
+p80_666                 56    0.3 {'wins_S': 0.3}
+p80_667                 54      0 {}
+p80_668                 56    0.3 {'wins_S': 0.3}
+p80_669                 54    0.3 {'wins_S': 0.3}
+p80_670                 54      0 {}
+p80_671                 56    0.6 {'wins_S': 0.6}
+p80_672                 56      0 {}
+p80_673                 56    1.1 {'pl_W': 0.5, 'class': 0.0, 'wins_S': 0.3, 'wins_W': 0.3}
+p80_674                 54    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p80_675                 56    0.3 {'wins_S': 0.3}
+p80_676                 58    0.9 {'wins_S': 0.9}
+p80_677                 54      0 {}
+p80_678                 54    0.0 {'class': 0.0}
+p80_679                 54    0.3 {'wins_S': 0.3}
+p80_680                 54      0 {}
+p80_681                 54      0 {}
+p80_682                 54    0.3 {'wins_S': 0.3}
+p80_683                 54      0 {}
+p80_684                 54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_685                 56    0.6 {'wins_S': 0.6}
+p80_686                 54    0.3 {'wins_S': 0.3}
+p80_687                 56    2.0 {'wins_W': 2.0}
+p80_688                 54    1.0 {'wins_W': 1.0}
+p80_689                 54    1.0 {'wins_W': 1.0}
+p80_690                 54      0 {}
+p80_691                 54      0 {}
+p80_692                 56      0 {}
+p80_693                 54    0.3 {'wins_S': 0.3}
+p80_694                 56    0.6 {'wins_S': 0.6}
+p80_695                 56      0 {}
+p80_696                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_697                 54      0 {}
+p80_698                 56    0.6 {'wins_S': 0.6}
+p80_699                 54      0 {}
+p80_700                 54    0.3 {'wins_S': 0.3}
+p80_701                 54      0 {}
+p80_702                 56    0.3 {'wins_S': 0.3}
+p80_703                 56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_704                 54      0 {}
+p80_705                 56    1.0 {'wins_W': 1.0}
+p80_706                 54    1.0 {'wins_W': 1.0}
+p80_707                 54      0 {}
+p80_708                 54      0 {}
+p80_709                 64    3.6 {'wins_S': 0.6, 'wins_W': 3.0}
+p80_710                 54      0 {}
+p80_711                 54    1.0 {'wins_W': 1.0}
+p80_712                 54      0 {}
+p80_713                 60   11.1 {'pl_W': 4.7, 'class': 0.0, 'wins_S': 0.9, 'wins_W': 5.5}
+p80_714                 62    1.3 {'class': 0.0, 'wins_W': 1.0, 'wins_S': 0.3}
+p80_715                 54      0 {}
+p80_716                 54    0.3 {'wins_S': 0.3}
+p80_717                 54    0.3 {'wins_S': 0.3}
+p80_718                 54      0 {}
+p80_719                 58    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_720                 54    0.3 {'wins_S': 0.3}
+p80_721                 54      0 {}
+p80_722                 54    0.3 {'wins_S': 0.3}
+p80_723                 54    0.3 {'wins_S': 0.3}
+p80_724                 54    0.3 {'wins_S': 0.3}
+p80_725                 54    1.0 {'wins_W': 1.0}
+p80_726                 56    0.3 {'wins_S': 0.3}
+p80_727                 54    3.3 {'wins_W': 1.0, 'wins_S': 0.3, 'big_W': 2.0}
+p80_728                 56    2.0 {'wins_W': 2.0}
+p80_729                 54    1.0 {'wins_W': 1.0}
+p80_730                 54    0.9 {'class': 0.0, 'wins_S': 0.9}
+p80_731                 54    0.3 {'wins_S': 0.3}
+p80_732                 54    0.3 {'wins_S': 0.3}
+p80_733                 54    0.3 {'wins_S': 0.3}
+p80_734                 56      0 {}
+p80_735                 54    3.6 {'pl_W': 0.1, 'class': 0.0, 'wins_S': 1.4, 'wins_W': 2.0}
+p80_736                 54      0 {}
+p80_737                 58    3.0 {'wins_W': 3.0}
+p80_738                 54    0.3 {'wins_S': 0.3}
+p80_739                 54      0 {}
+p80_740                 54    1.0 {'wins_W': 1.0}
+p80_741                 54    0.3 {'wins_S': 0.3}
+p80_742                 54      0 {}
+p80_743                 54    1.0 {'wins_W': 1.0}
+p80_744                 54    0.3 {'wins_S': 0.3}
+p80_745                 54    0.3 {'wins_S': 0.3}
+p80_746                 58    1.3 {'class': 0.0, 'wins_S': 0.3, 'wins_W': 1.0}
+p80_747                 54      0 {}
+p80_748                 56    0.6 {'wins_S': 0.6}
+p80_749                 54    0.3 {'wins_S': 0.3}
+p80_750                 54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_751                 54    0.3 {'wins_S': 0.3}
+p80_752                 54      0 {}
+p80_753                 54      0 {}
+p80_754                 54    1.0 {'wins_W': 1.0}
+p80_755                 54    0.3 {'wins_S': 0.3}
+p80_756                 56    3.2 {'pl_W': 0.5, 'wins_S': 0.3, 'title_S': 2.5}
+p80_757                 58    0.9 {'wins_S': 0.9}
+p80_758                 54      0 {}
+p80_759                 54      0 {}
+p80_760                 54    0.3 {'wins_S': 0.3}
+p80_761                 62    1.5 {'wins_S': 1.5}
+p80_762                 54    0.3 {'wins_S': 0.3}
+p80_763                 54    0.3 {'wins_S': 0.3}
+p80_764                 54    0.3 {'wins_S': 0.3}
+p80_765                 54    0.3 {'wins_S': 0.3}
+p80_766                 54    1.0 {'wins_W': 1.0}
+p80_767                 56    0.3 {'wins_S': 0.3}
+p80_768                 54    1.0 {'wins_W': 1.0}
+p80_769                 60    1.2 {'wins_S': 1.2}
+p80_770                 58    0.9 {'wins_S': 0.9}
+p80_771                 54      0 {}
+p80_772                 54    1.0 {'wins_W': 1.0}
+p80_773                 56    0.3 {'wins_S': 0.3}
+p80_774                 58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_775                 54    0.3 {'wins_S': 0.3}
+p80_776                 54    1.0 {'wins_W': 1.0}
+p80_777                 54    0.3 {'wins_S': 0.3}
+p80_778                 56    2.0 {'wins_W': 2.0}
+p80_779                 54    6.0 {'wins_W': 6.0}
+p80_780                 54      0 {}
+p80_781                 54    0.3 {'wins_S': 0.3}
+p80_782                 56    2.0 {'wins_W': 2.0}
+p80_783                 56      0 {}
+p80_784                 54    0.3 {'wins_S': 0.3}
+p80_785                 54      0 {}
+p80_786                 56    0.6 {'wins_S': 0.6}
+p80_787                 54    0.3 {'wins_S': 0.3}
+p80_788                 54    0.3 {'wins_S': 0.3}
+p80_789                 54    1.0 {'wins_W': 1.0}
+p80_790                 54    1.0 {'wins_W': 1.0}
+p80_791                 54      0 {}
+p80_792                 54      0 {}
+p80_793                 54    1.0 {'wins_W': 1.0}
+p80_794                 54    1.0 {'wins_W': 1.0}
+p80_795                 56    2.0 {'wins_W': 2.0}
+p80_796                 54    0.3 {'wins_S': 0.3}
+p80_797                 54    0.3 {'wins_S': 0.3}
+p80_798                 58    1.2 {'pl_W': 0.3, 'wins_S': 0.9}
+p80_799                 54    1.3 {'class': 0.0, 'wins_S': 1.2, 'wins_R': 0.1}
+p80_800                 54    0.3 {'wins_S': 0.3}
+p80_801                 54    0.3 {'wins_S': 0.3}
+p80_802                 54    0.3 {'wins_S': 0.3}
+p80_803                 54    0.3 {'wins_S': 0.3}
+p80_804                 54    0.3 {'wins_S': 0.3}
+p80_805                 54    0.3 {'wins_S': 0.3}
+p80_806                 60    0.3 {'wins_S': 0.3}
+p80_807                 54      0 {}
+p80_808                 54    0.3 {'wins_S': 0.3}
+p80_809                 58    0.9 {'wins_S': 0.9}
+p80_810                 54      0 {}
+p80_811                 54      0 {}
+p80_812                 54    0.3 {'wins_S': 0.3}
+p80_813                 54    0.3 {'wins_S': 0.3}
+p80_814                 54    0.9 {'wins_R': 0.3, 'wins_S': 0.6}
+p80_815                 54    0.3 {'wins_S': 0.3}
+p80_816                 54      0 {}
+p80_817                 54    1.0 {'wins_W': 1.0}
+p80_818                 54    0.3 {'wins_S': 0.3}
+p80_819                 60    0.6 {'wins_S': 0.6}
+p80_820                 54    0.3 {'wins_S': 0.3}
+p80_821                 54    0.3 {'wins_S': 0.3}
+p80_822                 62    4.3 {'wins_S': 2.7, 'wins_R': 0.8, 'title_R': 0.8}
+p80_823                 54    0.3 {'wins_S': 0.3}
+p80_824                 54    0.3 {'wins_S': 0.3}
+p80_825                 54    0.3 {'wins_S': 0.3}
+p80_826                 54    0.3 {'wins_S': 0.3}
+p80_827                 54    0.3 {'wins_S': 0.3}
+p80_828                 54    0.3 {'wins_S': 0.3}
+p80_829                 62    2.9 {'wins_W': 2.0, 'wins_S': 0.9}
+p80_830                 54      0 {}
+p80_831                 54      0 {}
+p80_832                 54    0.3 {'wins_S': 0.3}
+p80_833                 60    0.9 {'wins_S': 0.9}
+p80_834                 54      0 {}
+p80_835                 56      0 {}
+p80_836                 54      0 {}
+p80_837                 56      0 {}
+p80_838                 56      0 {}
+p80_839                 58    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_840                 54    0.3 {'wins_S': 0.3}
+p80_841                 54      0 {}
+p80_842                 54    0.3 {'wins_S': 0.3}
+p80_843                 54    4.0 {'wins_S': 1.5, 'wins_R': 2.5}
+p80_844                 56    4.0 {'wins_R': 1.0, 'wins_S': 0.6, 'title_R': 2.4}
+p80_845                 56    0.3 {'wins_S': 0.3}
+p80_846                 54    1.5 {'class': 0.0, 'wins_S': 1.5}
+p80_847                 54      0 {}
+p80_848                 54    1.0 {'wins_W': 1.0}
+p80_849                 54      0 {}
+p80_850                 60    4.0 {'pl_W': 1.1, 'wins_S': 1.8, 'wins_R': 0.2, 'wins_W': 0.9}
+p80_851                 58    0.6 {'wins_S': 0.6}
+p80_852                 54    1.0 {'wins_W': 1.0}
+p80_853                 54    1.0 {'wins_W': 1.0}
+p80_854                 54      0 {}
+p80_855                 54      0 {}
+p80_856                 54      0 {}
+p80_857                 54      0 {}
+p80_858                 54    0.3 {'wins_S': 0.3}
+p80_859                 58    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p80_860                 56    2.0 {'wins_W': 2.0}
+p80_861                 54    1.0 {'wins_W': 1.0}
+p80_862                 60    0.6 {'wins_S': 0.6}
+p80_863                 54    1.0 {'wins_W': 1.0}
+p80_864                 54      0 {}
+p80_865                 58      0 {}
+p80_866                 54    0.3 {'wins_S': 0.3}
+p80_867                 54    0.3 {'wins_S': 0.3}
+p80_868                 54    0.3 {'wins_S': 0.3}
+p80_869                 54    1.0 {'wins_W': 1.0}
+p80_870                 56    4.0 {'wins_R': 0.6, 'wins_S': 1.8, 'title_R': 1.6}
+p80_871                 54    1.0 {'wins_W': 1.0}
+p80_872                 54    0.3 {'wins_S': 0.3}
+p80_873                 62    3.3 {'wins_W': 3.0, 'wins_S': 0.3}
+p80_874                 54    1.0 {'wins_W': 1.0}
+p80_875                 54    0.7 {'wins_R': 0.1, 'wins_S': 0.6}
+p80_876                 54      0 {}
+p80_877                 54    0.3 {'wins_S': 0.3}
+p80_878                 54    0.3 {'wins_S': 0.3}
+p80_879                 62    1.0 {'wins_W': 1.0}
+p80_880                 54      0 {}
+p80_881                 54    0.3 {'wins_S': 0.3}
+p80_882                 54    0.3 {'wins_S': 0.3}
+p80_883                 56    0.6 {'wins_S': 0.6}
+p80_884                 54    0.3 {'wins_S': 0.3}
+p80_885                 54    0.3 {'wins_S': 0.3}
+p80_886                 54    1.0 {'wins_W': 1.0}
+p80_887                 56    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p80_888                 54    0.3 {'wins_S': 0.3}
+p80_889                 54      0 {}
+p80_890                 56    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p80_891                 56    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p80_892                 56    0.3 {'wins_S': 0.3}
+p80_893                 56    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p80_894                 54    0.3 {'wins_S': 0.3}
+p80_895                 54    0.3 {'wins_S': 0.3}
+p80_896                 54    0.3 {'wins_S': 0.3}
+p80_897                 54    0.0 {'class': 0.0}
+p80_898                 54    0.3 {'wins_S': 0.3}
+p80_899                 56    2.0 {'wins_W': 2.0}
+p80_900                 54    1.0 {'wins_W': 1.0}
+p80_901                 54    0.3 {'wins_S': 0.3}
+p80_902                 56    0.3 {'wins_S': 0.3}
+p80_903                 54    0.3 {'wins_S': 0.3}
+p80_904                 54    0.3 {'wins_S': 0.3}
+p80_905                 54    1.0 {'wins_W': 1.0}
+p80_906                 54    1.0 {'wins_W': 1.0}
+p80_907                 54      0 {}
+p80_908                 54    1.0 {'wins_W': 1.0}
+p80_909                 54    0.3 {'wins_S': 0.3}
+p80_910                 56    0.6 {'wins_S': 0.6}
+p80_911                 54    0.3 {'wins_S': 0.3}
+p80_912                 54    0.3 {'pl_W': 0.3, 'class': 0.0}
+p80_913                 54    0.3 {'wins_S': 0.3}
+p80_914                 56    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p80_915                 56    0.6 {'wins_S': 0.6}
+p80_916                 54    1.0 {'wins_W': 1.0}
+p80_917                 54    0.3 {'wins_S': 0.3}
+p80_918                 54      0 {}
+p80_919                 54    0.3 {'wins_S': 0.3}
+p80_920                 56    2.2 {'wins_R': 0.3, 'wins_S': 0.9, 'wins_W': 1.0}
+p80_921                 54    4.9 {'wins_W': 4.0, 'wins_S': 0.9}
+p80_922                 54    1.0 {'wins_W': 1.0}
+p80_923                 54    0.3 {'pl_W': 0.3, 'class': 0.0}
+p80_924                 54    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p80_925                 54    0.3 {'wins_S': 0.3}
+p80_926                 56    0.6 {'wins_S': 0.6}
+p80_927                 54    0.3 {'wins_S': 0.3}
+p80_928                 54    1.5 {'wins_S': 1.5}
+p80_929                 54      0 {}
+p80_930                 56    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p80_931                 56    0.6 {'wins_S': 0.6}
+p80_932                 54    0.3 {'wins_S': 0.3}
+p80_933                 54      0 {}
+p80_934                 56    0.3 {'wins_S': 0.3}
+p80_935                 56    0.6 {'wins_S': 0.6}
+p80_936                 54    0.3 {'wins_S': 0.3}
+p80_937                 54    0.3 {'wins_S': 0.3}
+p80_938                 56    2.0 {'wins_W': 2.0}
+p80_939                 54    1.0 {'wins_W': 1.0}
+p80_940                 54    0.3 {'wins_S': 0.3}
+p80_941                 56    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p80_942                 62    3.4 {'class': 0.0, 'wins_W': 2.0, 'wins_S': 0.6, 'title_R': 0.8}
+p80_943                 56    0.3 {'wins_S': 0.3}
+p80_944                 54    0.3 {'wins_S': 0.3}
+p80_945                 54    0.0 {'class': 0.0}
+p80_946                 54    0.3 {'wins_S': 0.3}
+p80_947                 54    0.3 {'wins_S': 0.3}
+p80_948                 54    0.3 {'wins_S': 0.3}
+p80_949                 58    6.5 {'pl_W': 1.2, 'class': 0.0, 'wins_W': 3.8, 'wins_S': 1.5}
+p80_950                 54    1.0 {'wins_S': 0.6, 'wins_R': 0.4}
+p80_951                 54    1.0 {'wins_W': 1.0}
+p80_952                 56      0 {}
+p80_953                 54      0 {}
+p80_954                 54    1.9 {'pl_W': 0.9, 'wins_S': 0.3, 'wins_W': 0.7}
+p80_955                 54    0.3 {'wins_S': 0.3}
+p80_956                 54      0 {}
+p80_957                 54    1.0 {'wins_W': 1.0}
+p80_958                 54    0.3 {'wins_S': 0.3}
+p80_959                 54    0.3 {'wins_S': 0.3}
+p80_960                 54      0 {}
+p80_961                 54      0 {}
+p80_962                 54    1.0 {'wins_W': 1.0}
+p80_963                 56    0.6 {'wins_S': 0.6}
+p80_964                 54    0.3 {'wins_S': 0.3}
+p80_965                 54    1.0 {'wins_W': 1.0}
+p80_966                 54    1.0 {'wins_W': 1.0}
+p80_967                 54    0.3 {'wins_S': 0.3}
+p80_968                 54    0.3 {'wins_S': 0.3}
+p80_969                 54      0 {}
+p80_970                 54    1.0 {'wins_W': 1.0}
+p80_971                 54    0.3 {'wins_S': 0.3}
+p80_972                 54    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p80_973                 54    0.3 {'wins_S': 0.3}
+p80_974                 56      0 {}
+p80_975                 56    0.6 {'wins_S': 0.6}
+p80_976                 54      0 {}
+p80_977                 54      0 {}
+p80_978                 54    0.3 {'wins_S': 0.3}
+p80_979                 58    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_980                 54    0.0 {'class': 0.0}
+p80_981                 54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_982                 54    1.0 {'wins_W': 1.0}
+p80_983                 56    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p80_984                 54    0.3 {'wins_S': 0.3}
+p80_985                 54    0.3 {'wins_S': 0.3}
+p80_986                 54    1.0 {'wins_W': 1.0}
+p80_987                 54      0 {}
+p80_988                 54    1.0 {'wins_W': 1.0}
+p80_989                 54      0 {}
+p80_990                 54      0 {}
+p80_991                 54    0.3 {'wins_S': 0.3}
+p80_992                 58    2.3 {'wins_W': 2.0, 'wins_S': 0.3}
+p80_993                 54    7.8 {'pl_W': 0.5, 'class': 0.0, 'wins_S': 0.6, 'wins_W': 6.8}
+p80_994                 56    0.6 {'wins_S': 0.6}
+p80_995                 56    2.4 {'wins_R': 0.4, 'wins_S': 1.2, 'title_R': 0.8}
+p80_996                 56    0.6 {'wins_S': 0.6}
+p80_997                 54    1.0 {'wins_W': 1.0}
+p80_998                 56    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p80_999                 54    1.0 {'wins_W': 1.0}
+p80_1000                54    1.0 {'wins_W': 1.0}
+p80_1001                56    2.0 {'wins_W': 2.0}
+p80_1002                54    0.3 {'wins_S': 0.3}
+p80_1003                54    1.1 {'wins_S': 0.9, 'wins_R': 0.2}
+p80_1004                54    1.0 {'wins_W': 1.0}
+p80_1005                54      0 {}
+p80_1006                54    1.0 {'wins_W': 1.0}
+p80_1007                54    0.3 {'wins_S': 0.3}
+p80_1008                56    1.0 {'class': 0.0, 'wins_W': 1.0}
+p80_1009                54      0 {}
+p80_1010                54      0 {}
+p80_1011                54    0.3 {'wins_S': 0.3}
+p80_1012                54    0.3 {'wins_S': 0.3}
+p80_1013                56    0.6 {'wins_S': 0.6}
+p80_1014                56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1015                54    0.3 {'wins_S': 0.3}
+p80_1016                56    0.3 {'wins_S': 0.3}
+p80_1017                54    0.3 {'wins_S': 0.3}
+p80_1018                54    1.0 {'wins_W': 1.0}
+p80_1019                54    1.0 {'wins_W': 1.0}
+p80_1020                54      0 {}
+p80_1021                56    2.0 {'wins_W': 2.0}
+p80_1022                54    6.1 {'class': 0.0, 'wins_S': 1.5, 'wins_W': 2.0, 'title_S': 2.5}
+p80_1023                56    1.8 {'wins_R': 0.2, 'wins_S': 0.6, 'wins_W': 1.0}
+p80_1024                54    0.3 {'wins_S': 0.3}
+p80_1025                54    0.3 {'wins_S': 0.3}
+p80_1026                54    0.3 {'wins_S': 0.3}
+p80_1027                54    1.0 {'wins_W': 1.0}
+p80_1028                56    0.3 {'wins_S': 0.3}
+p80_1029                54    0.3 {'wins_S': 0.3}
+p80_1030                54    0.3 {'wins_S': 0.3}
+p80_1031                56    0.8 {'wins_R': 0.2, 'wins_S': 0.6}
+p80_1032                54      0 {}
+p80_1033                54    0.3 {'wins_S': 0.3}
+p80_1034                54    4.5 {'wins_W': 1.7, 'wins_S': 0.3, 'title_S': 2.5}
+p80_1035                54      0 {}
+p80_1036                54      0 {}
+p80_1037                58    1.0 {'wins_S': 0.9, 'wins_R': 0.1}
+p80_1038                54    0.3 {'wins_S': 0.3}
+p80_1039                54    0.3 {'wins_S': 0.3}
+p80_1040                56    0.7 {'wins_S': 0.6, 'wins_R': 0.1}
+p80_1041                54    1.5 {'wins_S': 1.5}
+p80_1042                56    0.6 {'wins_S': 0.6}
+p80_1043                54    1.0 {'wins_W': 1.0}
+p80_1044                54    0.3 {'wins_S': 0.3}
+p80_1045                54    0.9 {'wins_S': 0.9}
+p80_1046                54    0.3 {'wins_S': 0.3}
+p80_1047                56    1.0 {'wins_S': 0.9, 'wins_R': 0.1}
+p80_1048                54      0 {}
+p80_1049                54    0.3 {'wins_S': 0.3}
+p80_1050                54    0.8 {'class': 0.0, 'wins_R': 0.8}
+p80_1051                60    0.9 {'class': 0.0, 'wins_S': 0.9}
+p80_1052                54    1.0 {'wins_W': 1.0}
+p80_1053                54    0.3 {'wins_S': 0.3}
+p80_1054                54    1.0 {'wins_W': 1.0}
+p80_1055                54    1.0 {'wins_W': 1.0}
+p80_1056                54      0 {}
+p80_1057                54    0.3 {'wins_S': 0.3}
+p80_1058                54    0.3 {'wins_S': 0.3}
+p80_1059                54    0.3 {'wins_S': 0.3}
+p80_1060                56    0.6 {'wins_S': 0.6}
+p80_1061                54    1.0 {'wins_W': 1.0}
+p80_1062                54    1.0 {'wins_W': 1.0}
+p80_1063                54    1.0 {'wins_W': 1.0}
+p80_1064                54    0.3 {'wins_S': 0.3}
+p80_1065                54    1.0 {'wins_W': 1.0}
+p80_1066                54      0 {}
+p80_1067                54    1.0 {'wins_W': 1.0}
+p80_1068                54    0.3 {'wins_S': 0.3}
+p80_1069                56    1.0 {'wins_W': 1.0}
+p80_1070                54      0 {}
+p80_1071                58    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_1072                54    1.0 {'wins_W': 1.0}
+p80_1073                54      0 {}
+p80_1074                54      0 {}
+p80_1075                54    0.3 {'wins_S': 0.3}
+p80_1076                54    1.0 {'wins_W': 1.0}
+p80_1077                54    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+p80_1078                54    0.3 {'wins_S': 0.3}
+p80_1079                54    1.0 {'wins_W': 1.0}
+p80_1080                54    0.0 {'class': 0.0}
+p80_1081                54    0.3 {'wins_S': 0.3}
+p80_1082                54    0.3 {'wins_S': 0.3}
+p80_1083                54    0.6 {'wins_S': 0.6}
+p80_1084                54    0.0 {'class': 0.0}
+p80_1085                54    1.0 {'wins_W': 1.0}
+p80_1086                54    1.0 {'wins_W': 1.0}
+p80_1087                54    0.3 {'wins_S': 0.3}
+p80_1088                54    0.3 {'wins_S': 0.3}
+p80_1089                54    0.3 {'wins_S': 0.3}
+p80_1090                54    0.0 {'class': 0.0}
+p80_1091                54    0.3 {'wins_S': 0.3}
+p80_1092                56    2.0 {'wins_W': 2.0}
+p80_1093                54    1.0 {'wins_W': 1.0}
+p80_1094                56    1.0 {'wins_W': 1.0}
+p80_1095                54    1.0 {'wins_W': 1.0}
+p80_1096                54    0.3 {'wins_S': 0.3}
+p80_1097                54      0 {}
+p80_1098                56    1.0 {'class': 0.0, 'wins_W': 1.0}
+p80_1099                54    0.3 {'wins_S': 0.3}
+p80_1100                54    0.0 {'class': 0.0}
+p80_1101                56    0.0 {'class': 0.0}
+p80_1102                54    0.3 {'wins_S': 0.3}
+p80_1103                56    0.6 {'wins_S': 0.6}
+p80_1104                54    1.0 {'wins_W': 1.0}
+p80_1105                54    0.3 {'wins_S': 0.3}
+p80_1106                54    1.0 {'wins_W': 1.0}
+p80_1107                54    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p80_1108                54    0.3 {'wins_S': 0.3}
+p80_1109                56    0.6 {'wins_S': 0.6}
+p80_1110                54    0.3 {'wins_S': 0.3}
+p80_1111                54    1.0 {'wins_W': 1.0}
+p80_1112                54    0.3 {'wins_S': 0.3}
+p80_1113                54      0 {}
+p80_1114                54    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p80_1115                54    0.3 {'wins_S': 0.3}
+p80_1116                54    1.8 {'wins_R': 0.1, 'wins_S': 0.9, 'title_R': 0.8}
+p80_1117                54    0.3 {'wins_S': 0.3}
+p80_1118                56    3.7 {'wins_R': 0.6, 'wins_S': 1.5, 'title_R': 1.6}
+p80_1119                54    0.3 {'wins_S': 0.3}
+p80_1120                54    1.0 {'wins_W': 1.0}
+p80_1121                54    1.0 {'wins_W': 1.0}
+p80_1122                54    1.0 {'wins_W': 1.0}
+p80_1123                54    1.0 {'wins_W': 1.0}
+p80_1124                54    1.0 {'wins_W': 1.0}
+p80_1125                54    0.7 {'wins_R': 0.1, 'wins_S': 0.6}
+p80_1126                54    1.0 {'wins_W': 1.0}
+p80_1127                54    1.0 {'wins_W': 1.0}
+p80_1128                54    0.0 {'class': 0.0}
+p80_1129                54    1.0 {'wins_W': 1.0}
+p80_1130                54    0.3 {'wins_S': 0.3}
+p80_1131                62    0.4 {'class': 0.1, 'wins_S': 0.3}
+p80_1132                56    0.0 {'class': 0.0}
+p80_1133                56    0.0 {'class': 0.0}
+p80_1134                54    0.3 {'wins_S': 0.3}
+p80_1135                56    0.8 {'wins_R': 0.2, 'wins_S': 0.6}
+p80_1136                54      0 {}
+p80_1137                56    0.0 {'class': 0.0}
+p80_1138                54    1.0 {'wins_W': 1.0}
+p80_1139                54    1.0 {'wins_R': 0.4, 'wins_S': 0.6}
+p80_1140                54    0.0 {'class': 0.0}
+p80_1141                54    1.0 {'wins_W': 1.0}
+p80_1142                54    0.3 {'wins_S': 0.3}
+p80_1143                54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_1144                54    1.0 {'wins_W': 1.0}
+p80_1145                54    0.3 {'wins_S': 0.3}
+p80_1146                54    0.3 {'wins_S': 0.3}
+p80_1147                54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_1148                56    0.0 {'class': 0.0}
+p80_1149                54    0.0 {'class': 0.0}
+p80_1150                54    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+p80_1151                54    0.0 {'class': 0.0}
+p80_1152                54    0.3 {'wins_S': 0.3}
+p80_1153                54    0.0 {'class': 0.0}
+p80_1154                54   44.0 {'class': 0.0, 'wins_W': 27.1, 'wins_S': 8.1, 'title_R': 0.8, 'title_W': 8}
+p80_1155                54    0.3 {'wins_S': 0.3}
+p80_1156                58    1.0 {'wins_S': 0.9, 'wins_R': 0.1}
+p80_1157                56    0.6 {'wins_S': 0.6}
+p80_1158                54    0.7 {'wins_R': 0.4, 'wins_S': 0.3}
+p80_1159                54    0.3 {'wins_S': 0.3}
+p80_1160                54    0.3 {'wins_S': 0.3}
+p80_1161                54    0.5 {'wins_S': 0.3, 'wins_R': 0.2}
+p80_1162                54    0.3 {'wins_S': 0.3}
+p80_1163                56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1164                56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1165                54    0.3 {'wins_S': 0.3}
+p80_1166                54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_1167                54    0.3 {'wins_S': 0.3}
+p80_1168                54      0 {}
+p80_1169                54    1.9 {'pl_W': 0.2, 'class': 0.0, 'wins_S': 1.7}
+p80_1170                54    0.3 {'wins_S': 0.3}
+p80_1171                54    2.0 {'class': 0.0, 'wins_S': 0.3, 'wins_W': 1.7}
+p80_1172                54    0.0 {'class': 0.0}
+p80_1173                54    0.3 {'wins_S': 0.3}
+p80_1174                54    0.3 {'wins_S': 0.3}
+p80_1175                54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_1176                54    0.3 {'wins_S': 0.3}
+p80_1177                54    0.3 {'wins_S': 0.3}
+p80_1178                54    0.9 {'class': 0.0, 'wins_S': 0.9}
+p80_1179                54    0.3 {'wins_S': 0.3}
+p80_1180                54    0.3 {'wins_S': 0.3}
+p80_1181                60    3.2 {'class': 0.1, 'wins_W': 3.1}
+p80_1182                54    7.9 {'wins_S': 4.8, 'wins_R': 1.5, 'title_R': 1.6}
+p80_1183                54    0.0 {'class': 0.0}
+p80_1184                54    0.0 {'class': 0.0}
+p80_1185                54    0.3 {'wins_S': 0.3}
+p80_1186                54    1.0 {'wins_S': 0.6, 'wins_R': 0.4}
+p80_1187                54    0.3 {'wins_S': 0.3}
+p80_1188                54    0.3 {'wins_S': 0.3}
+p80_1189                54      0 {}
+p80_1190                54      0 {}
+p80_1191                54    0.0 {'class': 0.0}
+p80_1192                54    0.3 {'wins_S': 0.3}
+p80_1193                54    0.0 {'class': 0.0}
+p80_1194                54    0.0 {'class': 0.0}
+p80_1195                54    0.3 {'wins_S': 0.3}
+p80_1196                54    4.6 {'wins_R': 0.6, 'wins_S': 3.0, 'wins_W': 1.0}
+p80_1197                54      0 {}
+p80_1198                54    0.3 {'wins_S': 0.3}
+p80_1199                54      0 {}
+p80_1200                56    0.6 {'wins_S': 0.6}
+p80_1201                54    0.3 {'wins_S': 0.3}
+p80_1202                54   16.9 {'wins_R': 8.2, 'wins_S': 1.2, 'title_S': 7.5}
+p80_1203                56    0.6 {'wins_S': 0.6}
+p80_1204                54    0.3 {'wins_S': 0.3}
+p80_1205                54      0 {}
+p80_1206                56    0.6 {'wins_S': 0.6}
+p80_1207                54    0.3 {'wins_S': 0.3}
+p80_1208                54    0.3 {'wins_S': 0.3}
+p80_1209                54    0.3 {'wins_S': 0.3}
+p80_1210                54    0.3 {'wins_S': 0.3}
+p80_1211                54    0.3 {'wins_S': 0.3}
+p80_1212                56    0.0 {'class': 0.0}
+p80_1213                54    0.0 {'class': 0.0}
+p80_1214                54    0.3 {'wins_S': 0.3}
+p80_1215                54      0 {}
+p80_1216                54    0.3 {'wins_S': 0.3}
+p80_1217                54      0 {}
+p80_1218                54    0.3 {'wins_S': 0.3}
+p80_1219                54    0.3 {'wins_S': 0.3}
+p80_1220                56      0 {}
+p80_1221                54    0.3 {'wins_S': 0.3}
+p80_1222                54    0.3 {'wins_S': 0.3}
+p80_1223                54    0.0 {'class': 0.0}
+p80_1224                54    0.3 {'wins_S': 0.3}
+p80_1225                54    0.3 {'wins_S': 0.3}
+p80_1226                54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1227                56      0 {}
+p80_1228                56    0.0 {'class': 0.0}
+p80_1229                54    0.0 {'class': 0.0}
+p80_1230                58    0.1 {'class': 0.1}
+p80_1231                54    0.3 {'wins_S': 0.3}
+p80_1232                54    0.3 {'wins_S': 0.3}
+p80_1233                54    0.0 {'class': 0.0}
+p80_1234                54    0.0 {'class': 0.0}
+p80_1235                54    0.0 {'class': 0.0}
+p80_1236                54    0.3 {'wins_S': 0.3}
+p80_1237                60    0.6 {'class': 0.0, 'wins_S': 0.6}
+p80_1238                54      0 {}
+p80_1239                60    1.2 {'wins_S': 1.2}
+p80_1240                54    0.3 {'wins_S': 0.3}
+p80_1241                54    0.3 {'wins_S': 0.3}
+p80_1242                54    0.0 {'class': 0.0}
+p80_1243                54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_1244                54    2.1 {'class': 0.0, 'wins_W': 2.0}
+p80_1245                54    0.3 {'wins_S': 0.3}
+p80_1246                54    1.2 {'wins_S': 0.3, 'wins_R': 0.1, 'title_R': 0.8}
+p80_1247                54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_1248                54    0.3 {'wins_S': 0.3}
+p80_1249                54      0 {}
+p80_1250                54    0.0 {'class': 0.0}
+p80_1251                54    0.3 {'wins_S': 0.3}
+p80_1252                54    0.3 {'wins_S': 0.3}
+p80_1253                56    0.3 {'wins_S': 0.3}
+p80_1254                54    0.3 {'wins_S': 0.3}
+p80_1255                54    0.3 {'wins_S': 0.3}
+p80_1256                56    0.9 {'wins_S': 0.9}
+p80_1257                54    0.3 {'wins_S': 0.3}
+p80_1258                54    0.3 {'wins_S': 0.3}
+p80_1259                54      0 {}
+p80_1260                56    0.6 {'wins_S': 0.6}
+p80_1261                54    0.3 {'wins_S': 0.3}
+p80_1262                54    0.3 {'wins_S': 0.3}
+p80_1263                56    1.2 {'wins_S': 1.2}
+p80_1264                54    0.0 {'class': 0.0}
+p80_1265                54    0.0 {'class': 0.0}
+p80_1266                54    0.3 {'wins_S': 0.3}
+p80_1267                58    0.1 {'class': 0.1}
+p80_1268                58    3.5 {'wins_S': 2.1, 'wins_R': 0.6, 'title_R': 0.8}
+p80_1269                54    0.3 {'wins_S': 0.3}
+p80_1270                54    0.3 {'wins_S': 0.3}
+p80_1271                54    0.0 {'class': 0.0}
+p80_1272                56    0.8 {'wins_S': 0.6, 'wins_R': 0.2}
+p80_1273                56    0.6 {'wins_S': 0.6}
+p80_1274                54    0.3 {'wins_S': 0.3}
+p80_1275                54      0 {}
+p80_1276                58    0.9 {'wins_S': 0.9}
+p80_1277                54    0.3 {'wins_S': 0.3}
+p80_1278                60    1.9 {'wins_S': 1.8, 'wins_R': 0.1}
+p80_1279                62    1.5 {'wins_S': 1.5}
+p80_1280                54    0.0 {'class': 0.0}
+p80_1281                54    0.3 {'wins_S': 0.3}
+p80_1282                54    0.3 {'wins_S': 0.3}
+p80_1283                54    0.3 {'wins_S': 0.3}
+p80_1284                60    0.1 {'class': 0.1}
+p80_1285                54    0.3 {'wins_S': 0.3}
+p80_1286                54    0.3 {'wins_S': 0.3}
+p80_1287                60    2.7 {'class': 0.0, 'wins_R': 0.9, 'wins_S': 1.8}
+p80_1288                54    0.3 {'wins_S': 0.3}
+p80_1289                54      0 {}
+p80_1290                54    0.0 {'class': 0.0}
+p80_1291                54    0.0 {'class': 0.0}
+p80_1292                54    2.7 {'wins_S': 2.1, 'wins_R': 0.6}
+p80_1293                56    0.0 {'class': 0.0}
+p80_1294                54    0.0 {'class': 0.0}
+p80_1295                54      0 {}
+p80_1296                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1297                54    5.2 {'class': 0.0, 'wins_W': 5.2}
+p80_1298                54    0.3 {'wins_S': 0.3}
+p80_1299                54    0.3 {'wins_S': 0.3}
+p80_1300                54    0.3 {'wins_S': 0.3}
+p80_1301                54    0.3 {'wins_S': 0.3}
+p80_1302                58    0.6 {'wins_S': 0.6}
+p80_1303                54    1.1 {'class': 0.0, 'wins_R': 1.0}
+p80_1304                54    0.3 {'wins_S': 0.3}
+p80_1305                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1306                54      0 {}
+p80_1307                54    0.3 {'wins_S': 0.3}
+p80_1308                54    6.2 {'wins_S': 1.2, 'wins_R': 1.8, 'title_R': 3.2}
+p80_1309                54      0 {}
+p80_1310                54    0.3 {'wins_S': 0.3}
+p80_1311                54    0.0 {'class': 0.0}
+p80_1312                56    0.6 {'wins_S': 0.6}
+p80_1313                54    0.0 {'class': 0.0}
+p80_1314                54      0 {}
+p80_1315                54    0.0 {'class': 0.0}
+p80_1316                54      0 {}
+p80_1317                54    7.8 {'pl_W': 0.3, 'class': 0.0, 'wins_W': 7.5}
+p80_1318                58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1319                56    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+p80_1320                58    1.3 {'pl_W': 0.5, 'wins_S': 0.9}
+p80_1321                54    0.0 {'class': 0.0}
+p80_1322                54      0 {}
+p80_1323                54    0.6 {'wins_S': 0.6}
+p80_1324                56    0.6 {'wins_S': 0.6}
+p80_1325                58    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1326                54    5.9 {'wins_R': 1.8, 'wins_S': 0.9, 'title_R': 3.2}
+p80_1327                56      0 {}
+p80_1328                56    1.7 {'wins_R': 0.2, 'wins_S': 1.5}
+p80_1329                56    0.2 {'class': 0.0, 'wins_R': 0.2}
+p80_1330                54    0.0 {'class': 0.0}
+p80_1331                54    0.3 {'wins_S': 0.3}
+p80_1332                56    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p80_1333                54    0.3 {'wins_S': 0.3}
+p80_1334                56    0.6 {'wins_S': 0.6}
+p80_1335                56    0.6 {'wins_S': 0.6}
+p80_1336                58    0.1 {'class': 0.1}
+p80_1337                54    0.8 {'wins_S': 0.6, 'wins_R': 0.2}
+p80_1338                56    0.6 {'wins_S': 0.6}
+p80_1339                54    0.3 {'wins_S': 0.3}
+p80_1340                54    0.3 {'wins_S': 0.3}
+p80_1341                56    3.1 {'wins_R': 0.6, 'wins_S': 0.9, 'title_R': 1.6}
+p80_1342                54    0.3 {'wins_S': 0.3}
+p80_1343                54    5.1 {'pl_W': 0.8, 'class': 0.0, 'wins_S': 3.0, 'wins_W': 1.3}
+p80_1344                54    0.3 {'wins_S': 0.3}
+p80_1345                58      0 {}
+p80_1346                54    0.3 {'wins_S': 0.3}
+p80_1347                54    0.0 {'class': 0.0}
+p80_1348                56    0.0 {'class': 0.0}
+p80_1349                54    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p80_1350                54    0.3 {'wins_S': 0.3}
+p80_1351                54    3.5 {'wins_R': 0.5, 'wins_S': 0.6, 'title_R': 2.4}
+p80_1352                54    0.3 {'wins_S': 0.3}
+p80_1353                54    0.6 {'wins_S': 0.6}
+p80_1354                54    0.0 {'class': 0.0}
+p80_1355                54    0.3 {'wins_S': 0.3}
+p80_1356                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1357                56    0.3 {'wins_S': 0.3}
+p80_1358                54    7.0 {'wins_R': 1.7, 'wins_S': 0.3, 'title_S': 5.0}
+p80_1359                60    0.3 {'wins_R': 0.3}
+p80_1360                54    3.3 {'wins_R': 0.5, 'wins_S': 1.2, 'title_R': 1.6}
+p80_1361                54    0.1 {'wins_R': 0.1}
+p80_1362                54    0.3 {'wins_S': 0.3}
+p80_1363                56    0.6 {'wins_S': 0.6}
+p80_1364                56    0.2 {'wins_R': 0.2}
+p80_1365                54    0.3 {'wins_S': 0.3}
+p80_1366                54    0.9 {'wins_R': 0.1, 'title_R': 0.8}
+p80_1367                54    0.3 {'wins_S': 0.3}
+p80_1368                54    0.0 {'class': 0.0}
+p80_1369                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1370                54    0.1 {'wins_R': 0.1}
+p80_1371                54      0 {}
+p80_1372                54      0 {}
+p80_1373                54    0.1 {'wins_R': 0.1}
+p80_1374                54    0.3 {'wins_S': 0.3}
+p80_1375                58    3.0 {'wins_S': 0.6, 'wins_R': 0.8, 'title_R': 1.6}
+p80_1376                54   31.8 {'pl_W': 0.2, 'class': 0.0, 'wins_W': 2.0, 'wins_R': 0.2, 'wins_S': 16.3, 'title_S': 10.0, 'title_R': 0.8, 'big_W': 1.5, 'big_S': 0.6, 'big_R': 0.1}
+p80_1377                58    0.2 {'wins_R': 0.2}
+p80_1378                54    0.3 {'wins_S': 0.3}
+p80_1379                54    0.1 {'wins_R': 0.1}
+p80_1380                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1381                54    0.0 {'class': 0.0}
+p80_1382                54    0.3 {'wins_S': 0.3}
+p80_1383                54    0.3 {'wins_S': 0.3}
+p80_1384                54    1.7 {'class': 0.0, 'wins_R': 0.3, 'wins_S': 0.6, 'title_R': 0.8}
+p80_1385                56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1386                54    0.1 {'wins_R': 0.1}
+p80_1387                54    0.3 {'wins_S': 0.3}
+p80_1388                56    0.9 {'wins_R': 0.3, 'wins_S': 0.6}
+p80_1389                56    0.2 {'wins_R': 0.2}
+p80_1390                58    0.9 {'wins_S': 0.9}
+p80_1391                54    1.6 {'class': 0.0, 'wins_R': 0.4, 'wins_S': 1.2}
+p80_1392                54    0.1 {'wins_R': 0.1}
+p80_1393                54    0.0 {'class': 0.0}
+p80_1394                56    2.9 {'wins_S': 2.1, 'title_R': 0.8}
+p80_1395                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1396                54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1397                54    0.3 {'wins_S': 0.3}
+p80_1398                54    0.3 {'wins_S': 0.3}
+p80_1399                54    0.0 {'class': 0.0}
+p80_1400                54    0.0 {'class': 0.0}
+p80_1401                54    0.0 {'class': 0.0}
+p80_1402                54    0.0 {'class': 0.0}
+p80_1403                54    0.9 {'wins_R': 0.1, 'title_R': 0.8}
+p80_1404                54    0.1 {'wins_R': 0.1}
+p80_1405                60    0.1 {'class': 0.1}
+p80_1406                62    0.5 {'class': 0.1, 'wins_R': 0.4}
+p80_1407                62    0.1 {'class': 0.1}
+p80_1408                54    0.2 {'wins_R': 0.2}
+p80_1409                54    0.0 {'class': 0.0}
+p80_1410                56    1.2 {'wins_S': 0.3, 'wins_R': 0.1, 'title_R': 0.8}
+p80_1411                54    2.2 {'wins_S': 0.3, 'wins_R': 0.3, 'title_R': 1.6}
+p80_1412                54    0.0 {'class': 0.0}
+p80_1413                54    0.1 {'wins_R': 0.1}
+p80_1414                56      0 {}
+p80_1415                54      0 {}
+p80_1416                54      0 {}
+p80_1417                54      0 {}
+p80_1418                54    0.3 {'wins_S': 0.3}
+p80_1419                58    0.0 {'class': 0.0}
+p80_1420                56    0.6 {'wins_S': 0.6}
+p80_1421                54    0.0 {'class': 0.0}
+p80_1422                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1423                54    0.0 {'class': 0.0}
+p80_1424                56    0.6 {'wins_S': 0.6}
+p80_1425                54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1426                54    0.3 {'wins_S': 0.3}
+p80_1427                54    0.3 {'wins_S': 0.3}
+p80_1428                54    0.3 {'wins_S': 0.3}
+p80_1429                54    0.3 {'wins_S': 0.3}
+p80_1430                54    0.0 {'class': 0.0}
+p80_1431                58    1.7 {'wins_S': 1.5, 'wins_R': 0.2}
+p80_1432                54    0.0 {'class': 0.0}
+p80_1433                54      0 {}
+p80_1434                54    0.8 {'title_R': 0.8}
+p80_1435                54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_1436                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1437                54    0.0 {'class': 0.0}
+p80_1438                56    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1439                54    0.3 {'wins_S': 0.3}
+p80_1440                54      0 {}
+p80_1441                64    0.1 {'class': 0.1}
+p80_1442                54    0.0 {'class': 0.0}
+p80_1443                54      0 {}
+p80_1444                54    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p80_1445                54    3.6 {'wins_R': 1.4, 'wins_S': 0.6, 'title_R': 1.6}
+p80_1446                56    0.2 {'class': 0.0, 'wins_R': 0.2}
+p80_1447                54    0.3 {'wins_S': 0.3}
+p80_1448                56    0.0 {'class': 0.0}
+p80_1449                64    0.1 {'class': 0.1}
+p80_1450                54    0.3 {'wins_S': 0.3}
+p80_1451                54    2.7 {'wins_S': 2.7}
+p80_1452                54      0 {}
+p80_1453                54    2.7 {'wins_S': 0.3, 'title_R': 2.4}
+p80_1454                56    2.0 {'wins_S': 1.8, 'wins_R': 0.2}
+p80_1455                54    0.3 {'wins_S': 0.3}
+p80_1456                54    0.3 {'wins_S': 0.3}
+p80_1457                54    0.3 {'wins_S': 0.3}
+p80_1458                54    0.3 {'wins_S': 0.3}
+p80_1459                56    0.3 {'wins_S': 0.3}
+p80_1460                54    0.3 {'wins_S': 0.3}
+p80_1461                58    0.6 {'wins_S': 0.6}
+p80_1462                58    0.9 {'wins_S': 0.9}
+p80_1463                56    1.2 {'wins_S': 1.2}
+p80_1464                56    3.8 {'wins_S': 0.6, 'title_R': 3.2}
+p80_1465                54    0.3 {'wins_S': 0.3}
+p80_1466                54    0.3 {'wins_S': 0.3}
+p80_1467                56    2.0 {'wins_R': 0.6, 'wins_S': 0.6, 'title_R': 0.8}
+p80_1468                54    0.3 {'wins_S': 0.3}
+p80_1469                54    1.6 {'title_R': 1.6}
+p80_1470                54    0.3 {'wins_S': 0.3}
+p80_1471                54    0.3 {'wins_S': 0.3}
+p80_1472                54    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p80_1473                54    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p80_1474                54      0 {}
+p80_1475                54      0 {}
+p80_1476                54      0 {}
+p80_1477                58      0 {}
+p80_1478                56    9.4 {'wins_S': 1.2, 'wins_R': 1.8, 'title_R': 6.4}
+p80_1479                54    0.3 {'wins_S': 0.3}
+p80_1480                54    0.3 {'wins_S': 0.3}
+p80_1481                54    0.3 {'wins_S': 0.3}
+p80_1482                54    0.3 {'wins_S': 0.3}
+p80_1483                56    0.0 {'class': 0.0}
+p80_1484                54    0.6 {'wins_S': 0.6}
+p80_1485                54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p80_1486                54    0.3 {'wins_S': 0.3}
+p80_1487                54    2.3 {'wins_R': 0.3, 'wins_S': 1.2, 'title_R': 0.8}
+p80_1488                54    0.9 {'wins_S': 0.9}
+p80_1489                54    1.9 {'wins_S': 1.8, 'wins_R': 0.1}
+p80_1490                56      0 {}
+p80_1491                54      0 {}
+p80_1492                56    0.6 {'wins_S': 0.6}
+p80_1493                54      0 {}
+p80_1494                54    0.3 {'wins_S': 0.3}
+p80_1495                54      0 {}
+p80_1496                54    0.0 {'class': 0.0}
+p80_1497                56    0.3 {'wins_S': 0.3}
+p80_1498                54    0.0 {'class': 0.0}
+p80_1499                54    0.6 {'wins_S': 0.6}
+p80_1500                54    0.3 {'wins_S': 0.3}
+p80_1501                56    0.6 {'wins_S': 0.6}
+p80_1502                54   16.0 {'pl_W': 0.3, 'class': 0.0, 'wins_S': 4.8, 'wins_R': 3.9, 'title_R': 0.8, 'title_S': 2.5, 'wins_W': 0.7, 'big_W': 3.0}
+p80_1503                54    3.3 {'wins_S': 0.3, 'wins_R': 0.6, 'title_R': 2.4}
+p80_1504                54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_1505                54      0 {}
+p80_1506                54      0 {}
+p80_1507                56      0 {}
+p80_1508                54    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p80_1509                54      0 {}
+p80_1510                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1511                54    1.6 {'title_R': 1.6}
+p80_1512                56    0.0 {'class': 0.0}
+p80_1513                54    0.3 {'wins_S': 0.3}
+p80_1514                54      0 {}
+p80_1515                54    0.6 {'wins_S': 0.6}
+p80_1516                54    0.0 {'class': 0.0}
+p80_1517                54    0.0 {'class': 0.0}
+p80_1518                54    0.3 {'wins_S': 0.3}
+p80_1519                54      0 {}
+p80_1520                54    0.1 {'class': 0.0, 'wins_R': 0.1}
+p80_1521                54    0.3 {'wins_S': 0.3}
+p80_1522                54      0 {}
+p80_1523                54    0.3 {'wins_S': 0.3}
+p80_1524                54      0 {}
+p80_1525                54    5.3 {'wins_W': 1.0, 'wins_S': 1.8, 'title_S': 2.5}
+p80_1526                54    0.2 {'wins_R': 0.2}
+p80_1527                54    0.0 {'class': 0.0}
+p80_1528                54    0.3 {'wins_S': 0.3}
+p80_1529                54    0.3 {'wins_S': 0.3}
+p80_1530                54    0.3 {'wins_S': 0.3}
+p80_1531                54    0.3 {'wins_S': 0.3}
+p80_1532                54    0.0 {'class': 0.0}
+p80_1533                54    0.3 {'wins_S': 0.3}
+p80_1534                56    0.3 {'wins_S': 0.3}
+p80_1535                54    0.3 {'wins_S': 0.3}
+p80_1536                54    0.3 {'wins_S': 0.3}
+p80_1537                54    0.3 {'wins_S': 0.3}
+p80_1538                54    0.3 {'wins_S': 0.3}
+p80_1539                54      0 {}
+p80_1540                54      0 {}
+p80_1541                54      0 {}
+p80_1542                54    0.3 {'wins_S': 0.3}
+p80_1543                54    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p80_1544                54    0.3 {'wins_S': 0.3}
+p80_1545                54      0 {}
+p80_1546                54    0.3 {'wins_S': 0.3}
+p80_1547                54    0.0 {'class': 0.0}
+p80_1548                54    0.0 {'class': 0.0}
+p80_1549                54    1.3 {'wins_R': 0.2, 'wins_S': 0.3, 'title_R': 0.8}
+pj80_1                  60    2.2 {'wins_R': 1.0, 'wins_S': 1.2}
+pj80_2                  60      0 {}
+pj80_3                  60      0 {}
+pj80_4                  60      0 {}
+pj80_5                  60      0 {}
+pj80_6                  60      0 {}
+pj80_7                  60      0 {}
+pj80_8                  60      0 {}
+pj80_9                  60      0 {}
+pj80_10                 60      0 {}
+pj80_11                 60      0 {}
+pj80_12                 60      0 {}
+pj80_13                 60      0 {}
+pj80_14                 60      0 {}
+pj80_15                 60      0 {}
+pj80_16                 60      0 {}
+pj80_17                 60      0 {}
+pj80_18                 60      0 {}
+pj80_19                 60      0 {}
+pj80_20                 60    1.1 {'pl_W': 0.5, 'wins_W': 0.7}
+pj80_21                 60      0 {}
+tester80                55      0 {}
+p81_g_w_lewis           52    0.0 {'class': 0.0}
+p81_george_hertel       52    0.0 {'class': 0.0}
+p81_h_mueller           52    0.0 {'class': 0.0}
+p81_fernand_gabriel     61    1.3 {'class': 0.0, 'wins_S': 0.3, 'wins_W': 1.0}
+p81_rene_vauthier       54    1.0 {'wins_W': 1.0}
+p81_arthur_macdonald    54    0.3 {'wins_S': 0.3}
+p81_charles_burman      54    0.1 {'wins_R': 0.1}
+p81_guy_vaughn          54    0.1 {'wins_R': 0.1}
+p81_percy_pierce        56    0.6 {'class': 0.0, 'wins_S': 0.6}
+p81_webb_jay            54    0.1 {'wins_R': 0.1}
+p81_fred_marriott       54    0.3 {'wins_S': 0.3}
+p81_glenn_curtiss       54    0.3 {'wins_S': 0.3}
+p81_emanuel_cedrino     54    0.3 {'wins_S': 0.3}
+p81_joe_florida         52    0.3 {'pl_W': 0.3}
+p81_arthur_see          54    0.1 {'wins_R': 0.1}
+p81_bert_dingley        60    0.3 {'wins_R': 0.3}
+p81_charles_clifton     54    0.3 {'wins_S': 0.3}
+p81_charlie_arnold      54    0.1 {'wins_R': 0.1}
+p81_eaton_mcmillian     54    0.1 {'wins_R': 0.1}
+p81_francesco_ciuppa    54    1.0 {'wins_W': 1.0}
+p81_frank_lescault      54    0.1 {'wins_R': 0.1}
+p81_harris_hanshue      56    0.2 {'wins_R': 0.2}
+p81_howard_covey        54    0.1 {'wins_R': 0.1}
+p81_jack_fleming        54    0.1 {'wins_R': 0.1}
+p81_joe_matson          54    0.1 {'wins_R': 0.1}
+p81_joe_nikrent         54    0.1 {'wins_R': 0.1}
+p81_leigh_lynch         54    0.1 {'wins_R': 0.1}
+p81_louis_nikrent       56    0.2 {'wins_R': 0.2}
+p81_william_sharp       54    0.1 {'wins_R': 0.1}
+p81_willie_knipper      54    0.1 {'wins_R': 0.1}
+p81_al_livingston       54    0.2 {'pl_W': 0.2, 'pl_R': 0.0}
+p81_bill_endicott       56    0.2 {'pl_R': 0.0, 'wins_R': 0.2}
+p81_dave_buck           54    0.1 {'wins_R': 0.1}
+p81_franco_tullio_cariolato  54    1.0 {'wins_W': 1.0}
+p81_frank_gelnaw        54    0.1 {'wins_R': 0.1}
+p81_herbert_lytle       54    0.1 {'wins_R': 0.1}
+p81_tom_kincade         56    0.2 {'wins_R': 0.2}
+p81_bruce_keen          54    0.1 {'wins_R': 0.1}
+p81_charles_bigelow     54    0.1 {'wins_R': 0.1}
+p81_charles_merz        58    0.2 {'wins_R': 0.2}
+p81_cyrus_patschke      59    1.0 {'wins_W': 1.0}
+p81_don_herr            61    1.1 {'wins_R': 0.1, 'wins_W': 1.0}
+p81_erwin_bergdoll      54    0.1 {'wins_R': 0.1}
+p81_harvey_herrick      58    0.2 {'wins_R': 0.2}
+p81_hughie_hughes       60    0.3 {'wins_R': 0.3}
+p81_j_a_de_aspiazu      52    0.5 {'pl_W': 0.5}
+p81_john_jenkins        54    0.1 {'wins_R': 0.1}
+p81_len_zengel          56    0.2 {'class': 0.0, 'wins_R': 0.2}
+p81_louis_disbrow       60    0.3 {'wins_R': 0.3}
+p81_maurice_fournier    52    0.1 {'pl_S': 0.1}
+p81_cyril_snipe         54    1.0 {'wins_W': 1.0}
+p81_george_joerimann    54    0.1 {'wins_R': 0.1}
+p81_gil_andersen        64    0.7 {'pl_W': 0.2, 'class': 0.0, 'wins_R': 0.5}
+p81_harry_endicott      56    0.2 {'wins_R': 0.2}
+p81_karl_friedrich_von_esmarch  52    0.5 {'pl_W': 0.5}
+p81_mortimer_roberts    54    0.1 {'wins_R': 0.1}
+p81_paul_meunier        52    0.3 {'pl_W': 0.3}
+p81_armour_ferguson     54    0.1 {'wins_R': 0.1}
+p81_carlos_de_salamanca  59    0.3 {'wins_S': 0.3}
+p81_gaston_morris       52    0.0 {'pl_R': 0.0}
+p81_george_hill         54    0.1 {'wins_R': 0.1}
+p81_william_carlson     54    0.1 {'wins_R': 0.1}
+p81_carl_jorns          52    0.2 {'pl_W': 0.2}
+p81_frank_dearborn      52    0.0 {'pl_R': 0.0}
+p81_tom_alley           56    0.2 {'wins_R': 0.2}
+p81_tubby_ward          52    0.0 {'class': 0.0}
+p81_willy_scholl        59    0.3 {'wins_S': 0.3}
+p81_eddie_o_donnell     58    0.2 {'wins_R': 0.2}
+p81_glover_ruckstell    54    0.1 {'wins_R': 0.1}
+p81_mike_moosie         52    0.2 {'pl_W': 0.2}
+p81_rea_lentz           54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p81_ira_vail            54    0.1 {'pl_R': 0.0, 'wins_R': 0.1}
+p81_pete_henderson      54    0.1 {'wins_R': 0.1}
+p81_william_taylor      54    0.1 {'wins_R': 0.1}
+p81_i_p_fetterman       56    0.2 {'wins_R': 0.2}
+p81_joe_thomas          56    0.2 {'wins_R': 0.2}
+p81_andre_lagache       63    0.9 {'wins_S': 0.9}
+p81_andre_rossignol     65    1.2 {'wins_S': 1.2}
+p81_gerard_de_courcelles  61    0.6 {'wins_S': 0.6}
+p81_harlan_fengler      56    0.2 {'wins_R': 0.2}
+p81_nicolas_caerels     61    0.6 {'wins_S': 0.6}
+p81_rene_leonard        63    0.9 {'wins_S': 0.9}
+p81_freddy_charlier     52      0 {}
+p81_henri_springuel     59    0.3 {'wins_S': 0.3}
+p81_maurice_bequet      59    0.3 {'wins_S': 0.3}
+p81_phil_shafer         54    0.1 {'wins_R': 0.1}
+p81_bob_mcdonogh        56    0.2 {'pl_R': 0.0, 'wins_R': 0.2}
+p81_fred_comer          56    0.2 {'wins_R': 0.2}
+p81_jerry_wunderlich    52    0.0 {'pl_R': 0.0}
+p81_pete_kreis          52    0.3 {'pl_W': 0.3}
+p81_louis_rigal         61    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p81_robert_bloch        59    0.3 {'wins_S': 0.3}
+p81_robert_laly         65    1.2 {'wins_S': 1.2}
+p81_babe_stapp          58    0.2 {'wins_R': 0.2}
+p81_emilio_bonamico     52    0.0 {'pl_R': 0.0}
+p81_fritz_von_zsolnay   54    0.1 {'wins_R': 0.1}
+p81_giuseppe_morandi    54    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p81_attilio_marinoni    61    0.6 {'wins_S': 0.6}
+p81_giulio_ramponi      58    2.1 {'wins_W': 2.0, 'wins_R': 0.1}
+p81_raoul_de_rovin      52    0.2 {'pl_W': 0.2}
+p81_abel_blin_d_orimont  52    0.3 {'pl_W': 0.3}
+p81_alex_c_berlesco     52    0.5 {'pl_W': 0.5}
+p81_bill_cummings       73    5.3 {'pl_W': 0.4, 'wins_R': 0.4, 'wins_W': 2.0, 'title_S': 2.5}
+p81_billy_arnold        67    4.9 {'pl_W': 0.2, 'wins_R': 0.2, 'wins_W': 2.0, 'title_S': 2.5}
+p81_giovanni_battista_guidotti  56    2.0 {'wins_W': 2.0}
+p81_guy_bouriat         52    0.0 {'pl_S': 0.0}
+p81_hector_petit        54    1.0 {'wins_W': 1.0}
+p81_heinrich_joachim_von_morgen  54    0.6 {'wins_S': 0.6}
+p81_hermann_zu_leiningen  54      0 {}
+p81_louis_casali        52    0.2 {'pl_W': 0.2}
+p81_shorty_cantlon      60    0.3 {'wins_R': 0.3}
+p81_donald_healey       54    1.8 {'pl_W': 0.8, 'wins_W': 1.0}
+p81_earl_howe           59    0.6 {'pl_W': 0.2, 'class': 0.0, 'wins_R': 0.1, 'wins_S': 0.3}
+p81_jimmy_gleason       54    0.1 {'wins_R': 0.1}
+p81_lou_moore           56    0.4 {'pl_W': 0.2, 'wins_R': 0.2}
+p81_louis_schneider     63    4.5 {'wins_W': 2.0, 'title_S': 2.5}
+p81_lucy_o_reilly_schell  52      0 {}
+p81_russ_snowberger     52    0.2 {'pl_W': 0.2}
+p81_wilhelm_sebastian   54    1.0 {'wins_W': 1.0}
+p81_william_bummer_scott  52    0.2 {'pl_W': 0.2}
+p81_amedeo_bignami      56    2.0 {'wins_W': 2.0}
+p81_bob_carey           63    2.7 {'wins_R': 0.2, 'title_S': 2.5}
+p81_fred_frame          61    2.0 {'wins_W': 2.0}
+p81_jean_gaupillat      52    0.2 {'pl_W': 0.2}
+p81_mary_ham            52    0.3 {'pl_W': 0.3}
+p81_maurice_vasselle    56    2.0 {'wins_W': 2.0}
+p81_stubby_stubblefield  54    0.1 {'wins_R': 0.1}
+p81_antonio_brivio      67    5.0 {'class': 0.0, 'wins_W': 4.0, 'wins_S': 0.9, 'wins_R': 0.0}
+p81_decimo_compagnoni   54    1.0 {'wins_W': 1.0}
+p81_eugenio_siena       52    0.2 {'pl_W': 0.2}
+p81_germaine_rouault    52    0.3 {'pl_W': 0.3}
+p81_julio_quinlin       52    0.6 {'pl_W': 0.6}
+p81_luigi_premoli       52    0.1 {'pl_S': 0.1}
+p81_robert_guyot        52    0.5 {'pl_W': 0.5}
+p81_august_momberger    52    0.1 {'pl_W': 0.1}
+p81_billy_winn          60    0.3 {'wins_R': 0.3}
+p81_carlo_felice_trossi  61    1.8 {'pl_S': 0.0, 'pl_W': 0.1, 'wins_S': 0.6, 'wins_W': 1.0}
+p81_carlo_maria_pintacuda  58    4.0 {'wins_S': 0.9, 'wins_W': 3.0, 'wins_R': 0.1}
+p81_guy_moll            59    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p81_kelly_petillo       69    4.9 {'pl_W': 0.2, 'wins_R': 0.2, 'wins_W': 2.0, 'title_S': 2.5}
+p81_lewis_pearce        52    0.3 {'pl_W': 0.3}
+p81_louis_gas           54    1.0 {'wins_W': 1.0}
+p81_laszlo_hartmann     52    0.1 {'pl_S': 0.1}
+p81_marc_chauvierre_lanciano  52    0.5 {'pl_W': 0.5}
+p81_alessandro_della_stufa  54    1.0 {'wins_W': 1.0}
+p81_charles_lahaye      54    1.6 {'pl_W': 0.6, 'wins_W': 1.0}
+p81_jack_c_ridley       52    0.5 {'pl_W': 0.5}
+p81_johnny_hindmarsh    59    0.3 {'wins_S': 0.3}
+p81_laury_schell        52    0.3 {'pl_W': 0.3}
+p81_luis_fontes         59    0.3 {'wins_S': 0.3}
+p81_marcel_lehoux       52    2.0 {'pl_W': 0.2, 'wins_S': 1.8}
+p81_carlo_ongaro        54    1.0 {'wins_W': 1.0}
+p81_costantino_magistri  54    1.0 {'wins_W': 1.0}
+p81_jiro_kawasaki       54    0.1 {'wins_R': 0.1}
+p81_petre_g_cristea     54    1.0 {'wins_W': 1.0}
+p81_francesco_severi    54    1.0 {'wins_W': 1.0}
+p81_m_jacobs            52    0.3 {'pl_W': 0.3}
+p81_norbert_jean_mahe   52    0.5 {'pl_W': 0.5}
+p81_paride_mambelli     56    2.0 {'wins_W': 2.0}
+p81_philippe_de_massa   52    0.5 {'pl_W': 0.5}
+p81_rene_le_begue       54    1.0 {'wins_W': 1.0}
+p81_tj_de_boer          52    0.3 {'pl_W': 0.3}
+p81_aldo_stefani        54    1.0 {'wins_W': 1.0}
+p81_clemente_biondetti  66    6.6 {'pl_W': 0.3, 'wins_W': 6.0, 'wins_S': 0.3}
+p81_eugene_chaboud      61    1.2 {'wins_S': 1.2}
+p81_floyd_roberts       63    4.7 {'pl_W': 0.2, 'class': 0.0, 'wins_W': 2.0, 'title_S': 2.5}
+p81_franco_cortese      58    3.3 {'wins_W': 3.0, 'wins_S': 0.3}
+p81_gerard_bakker_schut  54    1.0 {'wins_W': 1.0}
+p81_jean_tremoulet      59    0.3 {'wins_S': 0.3}
+p81_jean_trevoux        58    3.5 {'pl_W': 0.5, 'wins_W': 3.0}
+p81_jimmy_snyder        54    0.3 {'pl_W': 0.2, 'wins_R': 0.1}
+p81_marcel_contet       59    0.3 {'wins_S': 0.3}
+p81_marcel_lesurque     52    0.5 {'pl_W': 0.5}
+p81_rene_carriere       52    0.0 {'pl_S': 0.0}
+p81_rene_quatresous     52    0.3 {'pl_W': 0.3}
+p81_andre_kouwenberg    52    0.5 {'pl_W': 0.5}
+p81_ernest_mutsaerts    52    0.5 {'pl_W': 0.5}
+p81_hermann_paul_muller  59    1.1 {'pl_S': 0.1, 'wins_W': 1.0}
+p81_paul_lamberts_hurrelbrinck  52    0.5 {'pl_W': 0.5}
+p81_angel_lo_valvo      59    0.8 {'title_R': 0.8}
+p81_fritz_huschke_von_hanstein  63    4.3 {'wins_W': 2.0, 'wins_S': 0.3, 'big_W': 2.0}
+p81_walter_baumer       54    1.0 {'wins_W': 1.0}
+p81_floyd_davis         61    2.0 {'class': 0.0, 'wins_W': 2.0}
+p81_bumpy_bumpus        54    0.1 {'wins_R': 0.1}
+p81_bus_wilbert         58    0.2 {'wins_R': 0.2}
+p81_charles_van_acker   56    0.2 {'wins_R': 0.2}
+p81_cliff_bergere       52    0.3 {'pl_W': 0.2, 'wins_R': 0.1}
+p81_elbert_booker       56    0.2 {'wins_R': 0.2}
+p81_george_connor       56    0.2 {'wins_R': 0.2}
+p81_george_robson       71    2.6 {'class': 0.0, 'wins_R': 0.6, 'wins_W': 2.0}
+p81_hal_robson          54    0.1 {'wins_R': 0.1}
+p81_hank_rogers         54    0.1 {'wins_R': 0.1}
+p81_joe_verebly         54    0.1 {'wins_R': 0.1}
+p81_johnny_shackleford  56    0.2 {'wins_R': 0.2}
+p81_joie_chitwood       66    0.6 {'wins_R': 0.6}
+p81_lee_wallard         65    2.6 {'pl_W': 0.1, 'class': 0.0, 'wins_W': 2.0, 'wins_R': 0.5}
+p81_lucky_lux           54    0.1 {'wins_R': 0.1}
+p81_oscar_ridlon        56    0.2 {'wins_R': 0.2}
+p81_ted_horn            78   10.4 {'pl_W': 0.2, 'wins_R': 2.7, 'title_S': 7.5}
+p81_tommy_hinnershitz   56    0.2 {'wins_R': 0.2}
+p81_tony_bettenhausen   78   12.8 {'pl_W': 0.1, 'wins_R': 2.5, 'wins_S': 4.8, 'title_S': 5.0, 'wins_W': 0.3}
+p81_walt_ader           62    0.4 {'wins_R': 0.4}
+p81_emilio_romano       56    2.0 {'wins_W': 2.0}
+p81_louis_unser         56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_oscar_galvez        67    4.0 {'title_R': 4.0}
+p81_al_rogers           60    0.8 {'wins_S': 0.6, 'wins_R': 0.2}
+p81_emil_andres         54    0.1 {'wins_R': 0.1}
+p81_giovanni_bracco     69    4.6 {'wins_S': 0.6, 'wins_W': 4.0}
+p81_giuseppe_navone     54    1.0 {'wins_W': 1.0}
+p81_igor_trubezkoi      54    1.0 {'wins_W': 1.0}
+p81_johnny_mantz        61    0.2 {'wins_R': 0.2}
+p81_mel_hansen          56    0.2 {'wins_R': 0.2}
+p81_myron_fohr          60    0.3 {'wins_R': 0.3}
+p81_umberto_maglioli    72    8.5 {'pl_W': 0.6, 'wins_W': 7.0, 'wins_S': 0.9}
+p81_walt_brown          54    0.1 {'wins_R': 0.1}
+p81_aldo_benedetti      54    1.0 {'wins_W': 1.0}
+p81_bob_flock           60    0.3 {'wins_R': 0.3}
+p81_curtis_turner       78    1.4 {'wins_R': 1.4}
+p81_duke_nalon          52    1.4 {'pl_W': 0.4, 'wins_S': 0.8, 'wins_W': 0.2}
+p81_emmanuel_de_graffenried  59    1.0 {'wins_W': 1.0}
+p81_ettore_salani       54    1.0 {'wins_W': 1.0}
+p81_frantisek_dobry     52    0.3 {'pl_W': 0.3}
+p81_fred_agabashian     54    0.9 {'pl_W': 0.2, 'wins_R': 0.1, 'wins_S': 0.4, 'wins_W': 0.2}
+p81_jack_fairman        61    0.6 {'wins_S': 0.6}
+p81_jack_white          54    0.1 {'wins_R': 0.1}
+p81_jim_roper           54    0.1 {'wins_R': 0.1}
+p81_jimmy_davies        58    0.7 {'wins_S': 0.6, 'wins_R': 0.1}
+p81_lee_petty           78   12.0 {'wins_R': 4.2, 'wins_S': 0.3, 'title_S': 7.5}
+p81_lord_selsdon        59    0.3 {'wins_S': 0.3}
+p81_marco_crosara       58    3.0 {'wins_W': 3.0}
+p81_maurice_worms       52    0.5 {'pl_W': 0.5}
+p81_monte_carlo         52    1.9 {'pl_W': 1.9}
+p81_peter_mitchell_thomson  52    0.0 {'class': 0.0}
+p81_peter_whitehead     61    2.6 {'pl_W': 0.3, 'pl_S': 0.0, 'wins_S': 0.3, 'wins_R': 0.1, 'wins_W': 0.3, 'big_W': 1.5}
+p81_zdenek_treybal      52    0.3 {'pl_W': 0.3}
+p81_andre_simon         52    0.5 {'pl_W': 0.5}
+p81_bill_blair          58    0.2 {'wins_R': 0.2}
+p81_bill_rexford        61    2.6 {'wins_R': 0.1, 'title_S': 2.5}
+p81_daimo_bojanich      56    0.2 {'wins_R': 0.2}
+p81_dick_linder         58    0.2 {'wins_R': 0.2}
+p81_domingo_marimon     56    0.2 {'wins_R': 0.2}
+p81_duke_dinsmore       54    0.3 {'wins_S': 0.3}
+p81_eusebio_marcilla    58    0.2 {'wins_R': 0.2}
+p81_fonty_flock         78    1.6 {'wins_R': 1.6}
+p81_franco_bornigia     54    1.0 {'wins_W': 1.0}
+p81_harold_kite         54    0.1 {'wins_R': 0.1}
+p81_henry_banks         61    2.8 {'wins_S': 0.3, 'title_S': 2.5}
+p81_hershel_mcgriff     62    0.6 {'wins_R': 0.3, 'wins_S': 0.3}
+p81_humber_super_snipe  52    0.5 {'pl_W': 0.5}
+p81_jack_mcgrath        60    3.9 {'pl_W': 0.3, 'wins_S': 2.7, 'wins_W': 0.9}
+p81_jean_louis_rosier   59    0.3 {'wins_S': 0.3}
+p81_jimmy_florian       54    0.1 {'wins_R': 0.1}
+p81_jorge_descotte      56    0.2 {'wins_R': 0.2}
+p81_jorge_orduna        56    0.2 {'wins_R': 0.2}
+p81_jose_vazquez        56    0.2 {'wins_R': 0.2}
+p81_julio_devoto        56    0.2 {'wins_R': 0.2}
+p81_klaas_barendregt    52    0.5 {'pl_W': 0.5}
+p81_leon_sales          54    0.1 {'wins_R': 0.1}
+p81_lloyd_moore         54    0.1 {'wins_R': 0.1}
+p81_marcel_becquart     63    1.6 {'wins_S': 0.6, 'wins_W': 1.0}
+p81_marcos_ciani        56    0.2 {'wins_R': 0.2}
+p81_mario_bornigia      54    1.0 {'wins_W': 1.0}
+p81_maurice_gatsonides  61    1.8 {'pl_W': 0.5, 'wins_S': 0.3, 'wins_W': 1.0}
+p81_oscar_alfredo_galvez  56    1.4 {'wins_S': 1.2, 'wins_R': 0.2}
+p81_pablo_gulle         56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_paul_russo          56    2.7 {'pl_W': 0.1, 'wins_S': 2.2, 'wins_W': 0.3}
+p81_ray_elliott         54    0.3 {'wins_S': 0.3}
+p81_ricardo_risatti_i   56    0.2 {'wins_R': 0.2}
+p81_sydney_allard       61    1.3 {'wins_W': 1.0, 'wins_S': 0.3}
+p81_tim_flock           78    8.0 {'wins_R': 3.0, 'title_S': 5.0}
+p81_walt_faulkner       58    1.8 {'pl_W': 0.2, 'wins_S': 1.4, 'wins_W': 0.2}
+p81_andre_pilette       52    0.0 {'pl_S': 0.0}
+p81_arthur_jolley       52    0.3 {'pl_W': 0.3}
+p81_bill_a_young        52    0.3 {'pl_W': 0.3}
+p81_bill_norton         54    0.1 {'wins_R': 0.1}
+p81_cecil_vard          52    0.3 {'pl_W': 0.3}
+p81_danny_weinberg      54    0.1 {'wins_R': 0.1}
+p81_felice_bonetto      54    1.6 {'pl_W': 0.6, 'wins_W': 1.0}
+p81_frank_mundy         58    0.2 {'wins_R': 0.2}
+p81_lou_figaro          54    0.1 {'wins_R': 0.1}
+p81_manuel_j_palma      52    0.5 {'pl_W': 0.5}
+p81_marshall_teague     71    0.6 {'wins_R': 0.6}
+p81_marvin_burke        54    0.1 {'wins_R': 0.1}
+p81_neil_cole           54    0.1 {'wins_R': 0.1}
+p81_peter_walker        59    0.3 {'wins_S': 0.3}
+p81_tommy_thompson      54    0.1 {'wins_R': 0.1}
+p81_alfonso_rolfo       54    1.0 {'wins_W': 1.0}
+p81_antonio_stagnoli    52    0.4 {'pl_W': 0.4}
+p81_bill_schindler      54    0.3 {'wins_S': 0.3}
+p81_bobby_ball          54    0.3 {'wins_S': 0.3}
+p81_buddy_shuman        54    0.1 {'wins_R': 0.1}
+p81_desmond_scannell    52    0.5 {'pl_W': 0.5}
+p81_donald_thomas       54    0.1 {'wins_R': 0.1}
+p81_fritz_riess         59    0.3 {'wins_S': 0.3}
+p81_george_hammond      54    0.3 {'wins_S': 0.3}
+p81_gober_sosebee       56    0.2 {'wins_R': 0.2}
+p81_hans_klenk          54    0.3 {'wins_S': 0.3}
+p81_larry_kulok         59    0.3 {'wins_S': 0.3}
+p81_marc_angelvin       52      0 {}
+p81_mike_nazaruk        54    0.3 {'wins_S': 0.3}
+p81_nicole_angelvin     52    0.3 {'pl_W': 0.3}
+p81_pierre_levegh       52    0.2 {'pl_W': 0.2}
+p81_rudi_fischer        52    1.4 {'pl_W': 0.8, 'wins_W': 0.7}
+p81_troy_ruttman        63    3.2 {'class': 0.0, 'wins_W': 2.0, 'wins_S': 1.1}
+p81_vittorio_marzotto   61    2.0 {'wins_W': 2.0}
+p81_bill_lloyd          63    0.9 {'wins_S': 0.9}
+p81_bob_sweikert        69    7.1 {'class': 0.0, 'wins_S': 2.6, 'wins_W': 2.0, 'title_S': 2.5}
+p81_dick_passwater      54    0.1 {'wins_R': 0.1}
+p81_gino_bronzoni       54    0.3 {'wins_S': 0.3}
+p81_harry_schell        65    2.4 {'pl_W': 0.5, 'wins_S': 1.2, 'wins_W': 0.7}
+p81_ian_appleyard       52    0.5 {'pl_W': 0.5}
+p81_jean_charmasson     52    0.3 {'pl_W': 0.3}
+p81_jim_paschal         78    2.2 {'wins_R': 2.2}
+p81_john_fitch          65    1.9 {'wins_S': 0.9, 'wins_W': 1.0}
+p81_onofre_marimon      52    1.4 {'pl_W': 0.8, 'wins_W': 0.7}
+p81_pat_appleyard       52    0.5 {'pl_W': 0.5}
+p81_paul_frere          67    2.6 {'pl_W': 0.5, 'wins_S': 1.2, 'wins_W': 1.0}
+p81_phil_walters        63    0.9 {'wins_S': 0.9}
+p81_roger_marion        52    0.3 {'pl_W': 0.3}
+p81_sam_hanks           69    7.2 {'class': 0.0, 'wins_S': 2.6, 'wins_W': 2.0, 'title_S': 2.5}
+p81_speedy_thompson     78    1.5 {'wins_R': 1.5}
+p81_al_keller           56    0.2 {'wins_R': 0.2}
+p81_andre_blanchard     52    0.3 {'pl_W': 0.3}
+p81_danny_letner        56    0.2 {'wins_R': 0.2}
+p81_john_soares         54    0.1 {'wins_R': 0.1}
+p81_keith_andrews       54    0.3 {'wins_S': 0.3}
+p81_manny_ayulo         56    0.6 {'wins_S': 0.6}
+p81_marcel_lecoq        52    0.3 {'pl_W': 0.3}
+p81_paul_barbier        52    0.5 {'pl_W': 0.5}
+p81_pierre_david        52    0.5 {'pl_W': 0.5}
+p81_walter_schluter     59    2.5 {'title_S': 2.5}
+p81_bob_finney          54    0.3 {'wins_S': 0.3}
+p81_cesare_perdisa      52    1.3 {'pl_W': 0.6, 'wins_W': 0.7}
+p81_denis_jenkinson     54    1.0 {'wins_W': 1.0}
+p81_georges_gillard     52    0.5 {'pl_W': 0.5}
+p81_hanns_gerdum        52    0.3 {'pl_W': 0.3}
+p81_ivor_bueb           69    1.0 {'wins_R': 0.1, 'wins_S': 0.9}
+p81_jerry_hoyt          52    0.6 {'pl_W': 0.2, 'wins_S': 0.2, 'wins_W': 0.2}
+p81_joachim_kuhling     52    0.3 {'pl_W': 0.3}
+p81_johnny_thomson      66    5.4 {'pl_W': 0.3, 'wins_S': 4.5, 'wins_W': 0.6}
+p81_junior_johnson      78    4.8 {'wins_R': 3.6, 'wins_S': 1.2}
+p81_norm_nelson         54    0.1 {'wins_R': 0.1}
+p81_panhard_dyna_z      52    0.5 {'pl_W': 0.5}
+p81_pat_flaherty        65    3.3 {'pl_W': 0.2, 'class': 0.0, 'wins_S': 1.1, 'wins_W': 2.0}
+p81_per_malling         54    1.0 {'wins_W': 1.0}
+p81_roberto_mieres      52    0.1 {'pl_W': 0.1}
+p81_roger_duget         52    0.5 {'pl_W': 0.5}
+p81_werner_engel        59    2.5 {'title_S': 2.5}
+p81_wolfgang_seidel     65    2.6 {'wins_S': 0.6, 'wins_W': 2.0}
+p81_alfonso_de_portago  52    0.8 {'pl_W': 0.5, 'wins_W': 0.3}
+p81_billy_myers         56    0.2 {'wins_R': 0.2}
+p81_eddie_pagan         58    0.2 {'wins_R': 0.2}
+p81_eddie_sachs         66    4.4 {'pl_W': 0.4, 'wins_S': 3.8, 'wins_W': 0.2}
+p81_jack_smith          78    2.0 {'wins_R': 1.7, 'wins_S': 0.3}
+p81_john_kieper         54    0.1 {'wins_R': 0.1}
+p81_jud_larson          62    1.5 {'wins_S': 1.5}
+p81_k_raebe             52    0.5 {'pl_W': 0.5}
+p81_lloyd_dane          60    0.3 {'wins_R': 0.3}
+p81_marvin_panch        78    1.7 {'wins_R': 1.4, 'wins_S': 0.3}
+p81_michel_grosgogeat   52    0.3 {'pl_W': 0.3}
+p81_ninian_sanderson    61    0.6 {'wins_S': 0.6}
+p81_pat_o_connor        56    1.5 {'pl_W': 0.2, 'wins_S': 1.1, 'wins_W': 0.2}
+p81_paul_goldsmith      70    0.9 {'wins_R': 0.6, 'wins_S': 0.3}
+p81_pierre_biagini      52    0.3 {'pl_W': 0.3}
+p81_ralph_moody         62    0.4 {'wins_R': 0.4}
+p81_ronnie_adams        54    1.0 {'wins_W': 1.0}
+p81_royce_haggerty      54    0.1 {'wins_R': 0.1}
+p81_walter_schock       63    6.5 {'pl_W': 0.5, 'wins_W': 1.0, 'title_S': 5.0}
+p81_art_watts           54    0.1 {'wins_R': 0.1}
+p81_bill_amick          54    0.1 {'wins_R': 0.1}
+p81_bob_welborn         75    0.9 {'wins_R': 0.6, 'wins_S': 0.3}
+p81_carlos_menditeguy   52    0.6 {'pl_W': 0.3, 'wins_W': 0.3}
+p81_danny_graves        54    0.1 {'wins_R': 0.1}
+p81_elmer_george        54    0.3 {'wins_S': 0.3}
+p81_gwyn_staley         58    0.2 {'wins_R': 0.2}
+p81_lex_davison         59    0.8 {'title_R': 0.8}
+p81_lucien_bianchi      65    2.2 {'pl_W': 0.3, 'wins_W': 1.0, 'wins_S': 0.9}
+p81_marvin_porter       56    0.2 {'wins_R': 0.2}
+p81_masten_gregory      65    4.8 {'pl_W': 1.1, 'wins_S': 1.2, 'wins_W': 1.0, 'big_W': 1.5}
+p81_noel_cunningham_reid  54    0.3 {'wins_S': 0.3}
+p81_rex_white           78    4.7 {'wins_R': 2.2, 'title_S': 2.5}
+p81_ruprecht_hopfen     59    2.5 {'title_S': 2.5}
+p81_stuart_lewis_evans  52    2.1 {'pl_W': 1.0, 'wins_W': 1.1}
+p81_alexandre_gacon     52    0.5 {'pl_W': 0.5}
+p81_art_bisch           54    0.3 {'wins_S': 0.3}
+p81_eddie_gray          65    0.3 {'wins_R': 0.3}
+p81_edgar_barth         69    4.6 {'wins_W': 4.0, 'wins_S': 0.6}
+p81_finn_huseby_kopperud  52    0.3 {'pl_W': 0.3}
+p81_frankie_schneider   54    0.1 {'wins_R': 0.1}
+p81_gawaine_baillie     74    1.4 {'wins_R': 0.5, 'wins_S': 0.9}
+p81_gunnar_andersson    61    5.0 {'title_S': 5.0}
+p81_guy_monraisse       54    1.0 {'wins_W': 1.0}
+p81_joe_eubanks         54    0.1 {'wins_R': 0.1}
+p81_joe_weatherly       78    7.4 {'wins_R': 1.8, 'wins_S': 0.6, 'title_S': 5.0}
+p81_leif_vold_johansen  52    0.3 {'pl_W': 0.3}
+p81_len_sutton          58    0.9 {'wins_S': 0.9}
+p81_leo_borsa           52    0.5 {'pl_W': 0.5}
+p81_ron_gouldbourn      63    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p81_shorty_rollins      54    0.1 {'wins_R': 0.1}
+p81_stan_jones          59    0.8 {'title_R': 0.8}
+p81_tommy_sopwith       58    0.2 {'wins_R': 0.2}
+p81_andre_thomas        52    0.5 {'pl_W': 0.5}
+p81_chuck_daigh         59    0.3 {'wins_S': 0.3}
+p81_geoff_williamson    56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_jacques_piniers     52    0.3 {'pl_W': 0.3}
+p81_jean_delliere       52    0.5 {'pl_W': 0.5}
+p81_jeff_uren           59    0.8 {'title_R': 0.8}
+p81_joe_lee_johnson     56    0.2 {'wins_R': 0.2}
+p81_johnny_beauchamp    56    0.2 {'wins_R': 0.2}
+p81_len_lukey           59    0.8 {'title_R': 0.8}
+p81_ned_jarrett         78    9.0 {'wins_R': 4.0, 'title_S': 5.0}
+p81_paul_coltelloni     61    3.5 {'wins_W': 1.0, 'title_S': 2.5}
+p81_pierre_surles       52    0.3 {'pl_W': 0.3}
+p81_rodolfo_de_alzaga   59    0.8 {'title_R': 0.8}
+p81_simca_aronde        52    0.5 {'pl_W': 0.5}
+p81_tom_pistone         56    0.2 {'wins_R': 0.2}
+p81_van_johnson         54    0.3 {'wins_S': 0.3}
+p81_adrian_boyd         72    3.0 {'wins_S': 3.0}
+p81_albert_powell       56    0.2 {'wins_R': 0.2}
+p81_alec_mildren        59    0.8 {'title_R': 0.8}
+p81_anne_hall           56    0.6 {'wins_S': 0.6}
+p81_bill_bengry         69    2.8 {'wins_S': 1.2, 'title_R': 1.6}
+p81_bobby_johns         61    0.2 {'wins_R': 0.2}
+p81_brian_harper        56    0.6 {'wins_S': 0.6}
+p81_carlo_maria_abate   65    1.9 {'wins_S': 0.9, 'wins_W': 1.0}
+p81_david_mckay         63    1.2 {'wins_R': 0.1, 'wins_S': 0.3, 'title_R': 0.8}
+p81_david_da_souza      56    0.6 {'wins_S': 0.6}
+p81_doc_shepherd        59    0.8 {'title_R': 0.8}
+p81_don_grimshaw        56    0.6 {'wins_S': 0.6}
+p81_don_parker          56    0.2 {'wins_R': 0.2}
+p81_eberhard_mahle      52    0.3 {'pl_W': 0.3}
+p81_erik_carlsson       60    2.9 {'pl_W': 0.3, 'wins_W': 2.0, 'wins_S': 0.6}
+p81_eugen_bohringer     59    3.9 {'pl_W': 1.4, 'title_S': 2.5}
+p81_georgy_surguchev    61    1.6 {'title_R': 1.6}
+p81_glen_wood           58    0.2 {'wins_R': 0.2}
+p81_healey_sprite       58    0.9 {'wins_S': 0.9}
+p81_hermann_socher      52    0.5 {'pl_W': 0.5}
+p81_jim_packard         54    0.3 {'wins_S': 0.3}
+p81_john_rostek         54    0.1 {'wins_R': 0.1}
+p81_pat_moss            56    0.6 {'wins_S': 0.6}
+p81_robin_richards      56    0.6 {'wins_S': 0.6}
+p81_roland_ott          52    0.3 {'pl_W': 0.3}
+p81_roy_kirkham         56    0.6 {'wins_S': 0.6}
+p81_sandy_morrison      56    0.6 {'wins_S': 0.6}
+p81_alain_coquillet     52    0.3 {'pl_W': 0.3}
+p81_ants_seiler         59    0.8 {'title_R': 0.8}
+p81_bill_patterson      59    0.8 {'title_R': 0.8}
+p81_bill_pitt           63    1.2 {'wins_R': 0.1, 'wins_S': 0.3, 'title_R': 0.8}
+p81_bob_burdick         59    0.1 {'wins_R': 0.1}
+p81_bobby_marshman      54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p81_emanuel_zervakis    61    0.2 {'wins_R': 0.2}
+p81_giancarlo_baghetti  63    3.1 {'pl_W': 0.1, 'wins_W': 3.0}
+p81_guy_jouanneaux      52    0.3 {'pl_W': 0.3}
+p81_jean_guichet        67    3.7 {'wins_W': 1.0, 'wins_S': 1.2, 'big_W': 1.5}
+p81_john_melvin         54    0.3 {'wins_S': 0.3}
+p81_john_whitmore       65    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_lloyd_casner        58    0.9 {'wins_S': 0.9}
+p81_lloyd_ruby          68    2.4 {'wins_S': 2.4}
+p81_nelson_stacy        65    0.3 {'wins_R': 0.3}
+p81_syd_van_der_vyver   59    0.8 {'title_R': 0.8}
+p81_walter_loffler      52    0.5 {'pl_W': 0.5}
+p81_andrew_cowan        58    0.9 {'wins_S': 0.9}
+p81_bib_stillwell       63    2.4 {'title_R': 2.4}
+p81_bob_jane            78    4.4 {'wins_R': 0.6, 'wins_S': 0.6, 'title_R': 3.2}
+p81_dante_emiliozzi     65    3.2 {'title_R': 3.2}
+p81_don_branson         64    1.8 {'wins_S': 1.8}
+p81_ernie_pieterse      59    0.8 {'title_R': 0.8}
+p81_jack_scott          52    0.3 {'pl_W': 0.3}
+p81_jimmy_blumer        54    0.1 {'wins_R': 0.1}
+p81_jimmy_pardue        56    0.2 {'wins_R': 0.2}
+p81_john_love           71    5.6 {'title_R': 5.6}
+p81_johnny_allen        54    0.1 {'wins_R': 0.1}
+p81_larry_frank         59    0.1 {'wins_R': 0.1}
+p81_p_j_woodroffe       54    0.1 {'wins_R': 0.1}
+p81_paddy_hopkirk       69    2.8 {'pl_W': 0.3, 'wins_S': 1.5, 'wins_W': 1.0}
+p81_peter_lang          52    0.5 {'pl_W': 0.5}
+p81_tony_fisher         67    2.5 {'wins_S': 0.9, 'title_R': 1.6}
+p81_yuri_bugrov         59    0.8 {'title_R': 0.8}
+p81_anssi_jarvi         52    0.5 {'pl_W': 0.5}
+p81_bob_olthoff         56    0.2 {'wins_R': 0.2}
+p81_darel_dieringer     71    0.8 {'wins_S': 0.3, 'wins_R': 0.5}
+p81_david_seigle_morris  56    0.6 {'wins_S': 0.6}
+p81_frank_grange        56    0.6 {'wins_S': 0.6}
+p81_healey_sprint       54    0.3 {'wins_S': 0.3}
+p81_ian_woodside        56    0.6 {'wins_S': 0.6}
+p81_jean_pierre_beltoise  74    9.2 {'pl_W': 1.6, 'wins_S': 1.5, 'wins_W': 3.4, 'wins_R': 0.2, 'title_R': 2.4}
+p81_john_la_trobe       56    0.6 {'wins_S': 0.6}
+p81_john_partridge      56    0.6 {'wins_S': 0.6}
+p81_ludovico_scarfiotti  69    4.8 {'pl_W': 0.1, 'wins_S': 1.2, 'wins_W': 2.0, 'big_W': 1.5}
+p81_madis_laiv          59    0.8 {'title_R': 0.8}
+p81_neville_lederle     59    0.8 {'title_R': 0.8}
+p81_pauli_toivonen      61    4.4 {'pl_W': 0.9, 'wins_W': 1.0, 'title_S': 2.5}
+p81_rauno_aaltonen      62    6.4 {'pl_W': 0.9, 'wins_W': 2.1, 'wins_S': 0.9, 'title_S': 2.5}
+p81_reg_mcbride         60    1.2 {'wins_S': 1.2}
+p81_tom_trana           67    3.7 {'wins_S': 1.2, 'title_S': 2.5}
+p81_tony_ambrose        52    0.3 {'pl_W': 0.3}
+p81_wendell_scott       56    0.2 {'wins_R': 0.2}
+p81_barrie_williams     64    0.9 {'wins_R': 0.3, 'wins_S': 0.6}
+p81_billy_wade          60    0.3 {'wins_R': 0.3}
+p81_bo_ljungfeldt       52    0.5 {'pl_W': 0.5}
+p81_eric_jackson        63    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p81_fergus_sager        52    0.5 {'pl_W': 0.5}
+p81_gunnar_palm         52    0.3 {'pl_W': 0.3}
+p81_ian_geoghegan       78    6.4 {'wins_R': 0.9, 'wins_S': 1.5, 'title_R': 4.0}
+p81_malcolm_gibbs       58    0.9 {'wins_S': 0.9}
+p81_peter_arundell      52    1.0 {'pl_W': 0.3, 'wins_W': 0.7}
+p81_peter_noad          56    0.6 {'wins_S': 0.6}
+p81_ray_peters          56    0.6 {'wins_S': 0.6}
+p81_richard_attwood     65    4.0 {'pl_W': 0.6, 'wins_S': 0.9, 'wins_W': 1.0, 'big_W': 1.5}
+p81_roger_clark         78   20.7 {'wins_S': 16.5, 'wins_W': 1.0, 'title_R': 3.2}
+p81_ronnie_mccartney    56    0.6 {'wins_S': 0.6}
+p81_vladimir_ptushkin   59    0.8 {'title_R': 0.8}
+p81_david_friswell      56    0.6 {'wins_S': 0.6}
+p81_dick_hutcherson     78    1.1 {'wins_R': 1.1}
+p81_gerhard_mitter      60    2.6 {'wins_S': 0.6, 'wins_W': 2.0}
+p81_jochen_neerpasch    63    0.9 {'wins_S': 0.9}
+p81_joe_leonard         73    8.5 {'pl_W': 0.2, 'wins_S': 3.3, 'title_S': 5.0}
+p81_norm_beechey        78    2.7 {'wins_R': 0.5, 'wins_S': 0.6, 'title_R': 1.6}
+p81_rolf_wutherich      52    0.5 {'pl_W': 0.5}
+p81_roy_pierpoint       78    1.9 {'wins_R': 0.5, 'wins_S': 0.6, 'title_R': 0.8}
+p81_udo_schutz          58    1.6 {'wins_S': 0.6, 'wins_W': 1.0}
+p81_brad_booker         54    0.1 {'wins_R': 0.1}
+p81_brian_muir          78    1.9 {'wins_S': 0.9, 'wins_R': 1.0}
+p81_bud_tingelstad      54    0.3 {'wins_S': 0.3}
+p81_chris_craft         64    0.7 {'wins_R': 0.4, 'wins_S': 0.3}
+p81_dick_atkins         54    0.3 {'wins_S': 0.3}
+p81_earl_balmer         59    0.3 {'wins_S': 0.3}
+p81_elmo_langley        56    0.2 {'wins_R': 0.2}
+p81_herbert_muller      61    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p81_horst_kwech         61    0.9 {'wins_R': 0.1, 'title_R': 0.8}
+p81_jean_pierre_hanrioud  52    0.5 {'pl_W': 0.5}
+p81_john_mccomb         54    0.1 {'wins_R': 0.1}
+p81_juan_manuel_bordeu  59    0.8 {'title_R': 0.8}
+p81_ken_miles           54    0.3 {'wins_S': 0.3}
+p81_ove_andersson       74    6.3 {'pl_W': 0.8, 'class': 0.0, 'wins_W': 3.1, 'wins_S': 2.4}
+p81_paul_lewis          54    0.1 {'wins_R': 0.1}
+p81_rene_trautmann      52    0.5 {'pl_W': 0.5}
+p81_roger_mccluskey     67    3.7 {'wins_S': 1.2, 'title_S': 2.5}
+p81_rolf_dahlgren       52    0.3 {'pl_W': 0.3}
+p81_rolf_stommelen      78    7.0 {'wins_S': 3.9, 'wins_R': 1.3, 'wins_W': 1.0, 'title_R': 0.8}
+p81_roy_fidler          69    2.3 {'wins_S': 1.5, 'title_R': 0.8}
+p81_sam_mcquagg         54    0.1 {'wins_R': 0.1}
+p81_sobieslaw_zasada    63    7.5 {'title_S': 7.5}
+p81_tom_yeager          56    0.2 {'wins_R': 0.2}
+p81_viktor_lapin        59    0.8 {'title_R': 0.8}
+p81_claude_buchet       59    0.8 {'title_R': 0.8}
+p81_craig_fisher        56    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+p81_david_stone         52    0.3 {'pl_W': 0.3, 'class': 0.0}
+p81_eduardo_copello     61    0.9 {'wins_R': 0.1, 'title_R': 0.8}
+p81_jack_tordoff        64    1.8 {'wins_S': 1.8}
+p81_jim_bullouhgh       65    1.7 {'wins_S': 0.9, 'title_R': 0.8}
+p81_vic_elford          66    3.6 {'pl_W': 0.3, 'wins_R': 0.1, 'wins_S': 1.2, 'wins_W': 2.0}
+p81_vladimir_grekov     61    1.6 {'title_R': 1.6}
+p81_wes_vandervoort     54    0.3 {'wins_S': 0.3}
+p81_ake_andersson       56    0.6 {'wins_S': 0.6}
+p81_carlos_pairetti     59    0.8 {'title_R': 0.8}
+p81_charlie_glotzbach   65    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_chris_lovell        56    0.6 {'wins_S': 0.6}
+p81_colin_malkin        71    2.6 {'wins_S': 1.8, 'title_R': 0.8}
+p81_enn_griffel         67    4.0 {'title_R': 4.0}
+p81_gary_bettenhausen   60    1.2 {'wins_S': 1.2}
+p81_hillman_imp         60    1.2 {'wins_S': 1.2}
+p81_jean_claude_andruet  75    8.4 {'pl_W': 0.3, 'class': 0.0, 'wins_S': 1.2, 'wins_W': 4.4, 'title_S': 2.5}
+p81_john_cannon         59    0.3 {'wins_S': 0.3}
+p81_john_huyton         56    0.6 {'wins_S': 0.6}
+p81_johnny_servoz_gavin  52    0.8 {'pl_W': 0.5, 'wins_W': 0.3}
+p81_mike_hibbert        60    1.2 {'wins_S': 1.2}
+p81_peter_gregg         78   14.5 {'wins_R': 2.7, 'wins_W': 1.0, 'wins_S': 6.0, 'title_R': 4.8}
+p81_steve_neal          56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_art_pollard         56    0.6 {'wins_S': 0.6}
+p81_chuck_parsons       54    0.3 {'wins_S': 0.3}
+p81_gaston_perkins      59    0.8 {'title_R': 0.8}
+p81_george_follmer      78    5.3 {'wins_R': 1.0, 'wins_S': 2.7, 'title_R': 1.6}
+p81_giampiero_moretti   56    1.3 {'wins_S': 0.3, 'wins_W': 1.0}
+p81_greg_weld           54    0.3 {'wins_S': 0.3}
+p81_gunnar_haggbom      52    0.0 {'class': 0.0}
+p81_gerard_larrousse    77    7.4 {'pl_W': 1.4, 'class': 0.0, 'wins_S': 1.2, 'title_R': 4.8}
+p81_jean_claude_perramond  52    0.9 {'pl_W': 0.9}
+p81_jean_francois_jacob  52    0.3 {'pl_W': 0.3}
+p81_john_bloxham        65    1.7 {'wins_S': 0.9, 'title_R': 0.8}
+p81_reinhold_joest      62    1.3 {'wins_S': 1.2, 'wins_R': 0.1}
+p81_richard_brickhouse  59    0.1 {'wins_R': 0.1}
+p81_bill_mcgovern       67    2.6 {'wins_R': 0.2, 'title_R': 2.4}
+p81_brian_culcheth      56    0.6 {'wins_S': 0.6}
+p81_cahal_curley        72    3.0 {'wins_S': 3.0}
+p81_chris_sclater       79    3.8 {'wins_S': 3.0, 'title_R': 0.8}
+p81_claude_ballot_lena  77    3.3 {'class': 0.0, 'wins_S': 2.4, 'wins_R': 0.1, 'title_R': 0.8}
+p81_claude_roure        52    0.3 {'pl_W': 0.3}
+p81_clay_regazzoni      65   19.4 {'pl_W': 5.4, 'wins_W': 14.0}
+p81_cesar_horacio_malnatti  60    0.3 {'wins_R': 0.3}
+p81_dave_charlton       69    4.8 {'title_R': 4.8}
+p81_edgar_herrmann      56    0.6 {'wins_S': 0.6}
+p81_james_hylton        61    0.2 {'wins_R': 0.2}
+p81_jim_mckeown         58    0.2 {'wins_R': 0.2}
+p81_jorge_cupeiro       58    0.2 {'wins_R': 0.2}
+p81_leo_kinnunen        54    0.3 {'wins_S': 0.3}
+p81_luis_ruben_di_palma  66    0.8 {'wins_R': 0.5, 'wins_S': 0.3}
+p81_maurice_gelin       52    0.5 {'pl_W': 0.5}
+p81_pete_hamilton       65    0.8 {'wins_R': 0.2, 'wins_S': 0.6}
+p81_reine_wisell        52    0.6 {'pl_W': 0.3, 'wins_W': 0.3}
+p81_ruben_luis_di_palma  61    1.6 {'title_R': 1.6}
+p81_swede_savage        54    0.3 {'wins_S': 0.3}
+p81_tony_dean           54    0.3 {'wins_S': 0.3}
+p81_will_sparrow        67    2.0 {'wins_S': 1.2, 'title_R': 0.8}
+p81_dave_matthews       56    0.2 {'wins_R': 0.2}
+p81_g_vial              52    0.3 {'pl_W': 0.3}
+p81_jean_deschazeaux    54    0.3 {'wins_S': 0.3}
+p81_jon_mowatt          56    0.2 {'wins_R': 0.2}
+p81_mike_mosley         62    1.5 {'wins_S': 1.5}
+p81_or_costanzo         54    0.1 {'wins_R': 0.1}
+p81_ray_elder           61    0.2 {'wins_R': 0.2}
+p81_vince_woodman       78    2.2 {'wins_R': 0.7, 'wins_S': 1.5}
+p81_amilcare_ballestrieri  54    0.3 {'wins_S': 0.3}
+p81_arturo_merzario     54    1.0 {'wins_W': 1.0}
+p81_bob_beasley         56    0.2 {'wins_R': 0.2}
+p81_daniel_muniz        54    0.1 {'wins_R': 0.1}
+p81_denny_long          54    0.1 {'wins_R': 0.1}
+p81_dieter_basche       65    0.3 {'wins_R': 0.3}
+p81_gene_henderson      54    0.3 {'wins_S': 0.3}
+p81_gerhard_schuler     65    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_hakan_lindberg      56    0.6 {'wins_S': 0.6}
+p81_harald_menzel       73    1.1 {'wins_R': 0.5, 'wins_S': 0.6}
+p81_hector_gradassi     65    3.2 {'title_R': 3.2}
+p81_jean_louis_lafosse  63    1.2 {'wins_R': 0.1, 'wins_S': 0.3, 'title_R': 0.8}
+p81_jim_locke           54    0.1 {'wins_R': 0.1}
+p81_jonathan_buncombe   58    0.2 {'wins_R': 0.2}
+p81_juan_izquierdo      54    0.1 {'wins_R': 0.1}
+p81_jorg_obermoser      75    0.9 {'wins_R': 0.6, 'wins_S': 0.3}
+p81_jurgen_barth        67    1.5 {'class': 0.0, 'wins_S': 1.5}
+p81_klaus_fritzinger    61    0.2 {'wins_R': 0.2}
+p81_maurice_carter      63    0.2 {'wins_R': 0.2}
+p81_paul_nichter        54    0.1 {'wins_R': 0.1}
+p81_phil_currin         59    0.8 {'title_R': 0.8}
+p81_tim_schenken        69    1.1 {'wins_R': 0.2, 'wins_S': 0.9}
+p81_warren_tope         56    0.2 {'wins_R': 0.2}
+p81_achim_warmbold      56    2.0 {'wins_W': 2.0}
+p81_carlos_pace         59    4.6 {'pl_W': 1.6, 'wins_W': 3.0}
+p81_dave_helmick        58    0.9 {'wins_S': 0.9}
+p81_dick_brooks         59    0.1 {'wins_R': 0.1}
+p81_helmuth_koinigg     61    0.2 {'wins_R': 0.2}
+p81_jacques_laffite     70   25.0 {'pl_W': 6.3, 'wins_S': 1.2, 'wins_R': 0.2, 'wins_W': 16.5, 'title_R': 0.8}
+p81_john_greenwood      68    1.8 {'wins_R': 0.4, 'wins_S': 0.6, 'title_R': 0.8}
+p81_motoharu_kurosawa   59    0.8 {'title_R': 0.8}
+p81_nasif_estefano      59    0.8 {'title_R': 0.8}
+p81_peter_brock         78    5.3 {'wins_R': 2.9, 'title_R': 2.4}
+p81_reinhardt_stenzel   71    0.6 {'wins_R': 0.6}
+p81_shekhar_mehta       64    7.4 {'wins_W': 7.1, 'wins_S': 0.3}
+p81_wally_dallenbach    67    1.5 {'wins_S': 1.5}
+p81_walter_boyce        54    1.4 {'wins_W': 1.4}
+p81_warren_agor         54    0.1 {'wins_R': 0.1}
+p81_yuri_andreev        59    0.8 {'title_R': 0.8}
+p81_bernard_unett       71    2.7 {'wins_R': 0.3, 'title_R': 2.4}
+p81_billy_coleman       74    3.8 {'wins_S': 3.0, 'title_R': 0.8}
+p81_earl_ross           59    0.1 {'wins_R': 0.1}
+p81_elliott_forbes_robinson  78    3.9 {'wins_R': 1.0, 'wins_S': 2.1, 'title_R': 0.8}
+p81_guillermo_rojas     54    0.3 {'wins_S': 0.3}
+p81_hector_rebaque      56    0.6 {'wins_S': 0.6}
+p81_jean_pierre_jarier  60    3.5 {'pl_W': 1.1, 'class': 0.0, 'wins_R': 0.2, 'wins_S': 0.6, 'wins_W': 1.6}
+p81_joginder_singh      58    2.3 {'wins_W': 2.0, 'wins_S': 0.3}
+p81_noritake_takahara   61    1.6 {'title_R': 1.6}
+p81_ray_gulson          56    0.2 {'wins_R': 0.2}
+p81_richard_lloyd       78    0.9 {'wins_R': 0.6, 'wins_S': 0.3}
+p81_scooter_patrick     54    0.3 {'wins_S': 0.3}
+p81_stuart_graham       78    0.9 {'wins_R': 0.6, 'wins_S': 0.3}
+p81_tom_walkinshaw      76    0.8 {'wins_R': 0.8}
+p81_tony_drummond       56    0.6 {'wins_S': 0.6}
+p81_tony_pond           78    3.7 {'wins_S': 3.6, 'wins_R': 0.1}
+p81_walt_maas           65    2.0 {'wins_S': 0.3, 'wins_R': 0.1, 'title_R': 1.6}
+p81_wladislav_barkowski  61    1.6 {'title_R': 1.6}
+p81_albrecht_krebs      65    0.5 {'wins_S': 0.3, 'wins_R': 0.2}
+p81_babe_headley        54    0.1 {'wins_R': 0.1}
+p81_bob_morris          78    1.6 {'wins_R': 0.8, 'title_R': 0.8}
+p81_bob_sharp           59    0.8 {'title_R': 0.8}
+p81_colin_bond          78    1.6 {'wins_R': 0.8, 'title_R': 0.8}
+p81_dave_marcis         67    0.4 {'wins_R': 0.4}
+p81_jerry_hansen        62    0.4 {'wins_R': 0.4}
+p81_kazuyoshi_hoshino   78    7.1 {'wins_R': 2.0, 'wins_S': 0.3, 'title_R': 4.8}
+p81_maurizio_verini     59    2.5 {'title_S': 2.5}
+p81_paul_missuriello    54    0.1 {'wins_R': 0.1}
+p81_peter_hennige       69    0.5 {'wins_R': 0.5}
+p81_tom_pryce           52    1.4 {'pl_W': 0.5, 'wins_W': 0.9}
+p81_win_percy           78    3.7 {'wins_R': 1.0, 'wins_S': 0.3, 'title_R': 2.4}
+p81_andy_dawson         60    1.2 {'wins_S': 1.2}
+p81_brad_frisselle      63    1.2 {'wins_S': 0.3, 'wins_R': 0.1, 'title_R': 0.8}
+p81_carl_shafer         56    0.2 {'wins_R': 0.2}
+p81_charlie_o_brien     56    0.2 {'wins_R': 0.2}
+p81_colin_vandervell    64    0.5 {'wins_R': 0.5}
+p81_george_dyer         58    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_ian_scheckter       69    4.8 {'title_R': 4.8}
+p81_jean_francois_fauchille  52    0.1 {'class': 0.1}
+p81_jocko_maggiacomo    59    0.8 {'title_R': 0.8}
+p81_john_harvey         60    0.3 {'wins_R': 0.3}
+p81_ludwig_heimrath     64    1.2 {'wins_R': 0.4, 'title_R': 0.8}
+p81_monte_shelton       56    0.2 {'wins_R': 0.2}
+p81_pentti_airikkala    78    8.3 {'wins_S': 5.7, 'wins_W': 1.8, 'title_R': 0.8}
+p81_russell_brookes     78    9.4 {'wins_S': 7.8, 'title_R': 1.6}
+p81_vern_schuppan       61    0.4 {'class': 0.1, 'wins_R': 0.1, 'wins_S': 0.3}
+p81_bob_hagestad        58    0.2 {'wins_R': 0.2}
+p81_brian_pepper        56    0.2 {'wins_R': 0.2}
+p81_derek_boyd          56    0.6 {'wins_S': 0.6}
+p81_don_breidenbach     54    0.3 {'wins_S': 0.3}
+p81_fulvio_bacchelli    54    1.4 {'wins_W': 1.4}
+p81_gunnar_nilsson      59    2.5 {'pl_W': 0.4, 'wins_W': 2.0}
+p81_jean_rondeau        65    1.2 {'class': 0.0, 'wins_S': 1.2}
+p81_john_graves         56    0.6 {'wins_S': 0.6}
+p81_juan_maria_traverso  69    4.8 {'title_R': 4.8}
+p81_kyosti_hamalainen   54    1.0 {'wins_W': 1.0}
+p81_marc_surer          61    0.3 {'pl_W': 0.1, 'wins_R': 0.2}
+p81_mikhail_lvov        59    0.8 {'title_R': 0.8}
+p81_richard_longman     65    1.8 {'wins_R': 0.2, 'title_R': 1.6}
+p81_tom_klauser         54    0.3 {'wins_S': 0.3}
+p81_bill_whittington    79    2.4 {'wins_S': 2.1, 'wins_R': 0.3}
+p81_bob_garretson       58    0.7 {'wins_S': 0.6, 'wins_R': 0.1}
+p81_bruno_berglund      56    2.0 {'class': 0.0, 'wins_W': 2.0}
+p81_charles_mendez      56    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+p81_dave_cowart         61    1.6 {'title_R': 1.6}
+p81_greg_pickett        78    1.9 {'wins_R': 1.1, 'title_R': 0.8}
+p81_hal_shaw            54    0.1 {'wins_R': 0.1}
+p81_jean_pierre_jaussaud  61    0.6 {'class': 0.0, 'wins_S': 0.6}
+p81_jeff_allam          78    1.9 {'wins_R': 1.0, 'wins_S': 0.9}
+p81_larry_rice          52    0.0 {'class': 0.0}
+p81_lennie_pond         59    0.1 {'wins_R': 0.1}
+p81_lucien_guitteny     59    0.8 {'title_R': 0.8}
+p81_mark_balezin        59    0.8 {'title_R': 0.8}
+p81_markus_hottinger    69    0.7 {'wins_S': 0.3, 'wins_R': 0.4}
+p81_monte_sheldon       58    0.2 {'wins_R': 0.2}
+p81_tony_carello        59    2.5 {'title_S': 2.5}
+p81_tuck_thomas         54    0.1 {'wins_R': 0.1}
+p81_warwick_brown       54    0.3 {'wins_S': 0.3}
+p81_alain_genestier     54    1.3 {'wins_W': 1.0, 'big_S': 0.3}
+p81_antonio_fassina     61    4.2 {'wins_W': 1.7, 'title_S': 2.5}
+p81_bob_akin            60    1.0 {'wins_R': 0.1, 'wins_S': 0.9}
+p81_dany_snobeck        65    1.3 {'wins_R': 0.2, 'wins_S': 0.3, 'title_R': 0.8}
+p81_don_devendorf       61    1.6 {'title_R': 1.6}
+p81_don_whittington     63    0.7 {'wins_R': 0.1, 'wins_S': 0.6}
+p81_francisco_espinosa  59    0.8 {'title_R': 0.8}
+p81_gene_bothello       59    0.8 {'title_R': 0.8}
+p81_howard_meister      59    0.8 {'title_R': 0.8}
+p81_jean_lemordant      54    1.0 {'wins_W': 1.0}
+p81_jochi_kleint        59    2.5 {'title_S': 2.5}
+p81_john_morris         64    0.5 {'wins_R': 0.5}
+p81_joseph_terbiaut     54    1.0 {'wins_W': 1.0}
+p81_keiji_matsumoto     71    1.3 {'wins_R': 0.5, 'title_R': 0.8}
+p81_martine_de_cortanze  52    0.0 {'class': 0.0}
+p81_paulo_gomes         69    3.4 {'wins_R': 0.2, 'title_R': 3.2}
+p81_roy_woods           58    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_ted_field           69    1.4 {'wins_R': 0.2, 'wins_S': 1.2}
+p81_viktor_klimanov     61    1.6 {'title_R': 1.6}
+p81_antonio_aventin     59    0.8 {'title_R': 0.8}
+p81_antonio_zanini      59    2.5 {'title_S': 2.5}
+p81_freddy_kottulinsky  54    1.0 {'wins_W': 1.0}
+p81_gerd_loffelmann     54    1.0 {'wins_W': 1.0}
+p81_gianpiero_moretti   77    2.6 {'wins_S': 2.4, 'wins_R': 0.2}
+p81_ingo_hoffmann       79    8.8 {'title_R': 8.8}
+p81_jimmy_mcrae         78   10.6 {'wins_S': 6.6, 'title_R': 4.0}
+p81_john_bauer          67    1.1 {'wins_R': 0.3, 'title_R': 0.8}
+p81_kevin_bartlett      62    0.3 {'wins_R': 0.3}
+p81_larry_green         54    0.1 {'wins_R': 0.1}
+p81_luis_mendez         61    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p81_mark_pielsticker    54    0.1 {'wins_R': 0.1}
+p81_masahiro_hasemi     73    3.7 {'wins_S': 0.3, 'wins_R': 0.2, 'title_R': 3.2}
+p81_toivo_asmer         65    3.2 {'title_R': 3.2}
+p81_tony_lanfranchi     56    0.2 {'wins_R': 0.2}
+p81_tony_martin         63    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p81_volkert_merl        65    0.8 {'wins_R': 0.2, 'wins_S': 0.6}
+p81_walt_bohren         59    0.8 {'title_R': 0.8}
+p81_adartico_vudafieri  59    2.5 {'title_S': 2.5}
+p81_affonso_giaffone    59    0.8 {'title_R': 0.8}
+p81_bernard_giroux      56    2.0 {'wins_W': 2.0}
+p81_bernard_tilanus     59    0.8 {'title_R': 0.8}
+p81_bruce_leven         54    0.3 {'wins_S': 0.3}
+p81_dick_johnson        78    5.1 {'wins_R': 1.1, 'title_R': 4.0}
+p81_eppie_wietzes       63    1.0 {'wins_R': 0.2, 'title_R': 0.8}
+p81_george_snider       59    2.5 {'title_S': 2.5}
+p81_helmut_henzler      61    0.2 {'wins_R': 0.2}
+p81_hubert_auriol       54    0.3 {'class': 0.0, 'wins_S': 0.3}
+p81_jody_ridley         59    0.1 {'wins_R': 0.1}
+p81_mauricio_de_narvaez  56    0.4 {'wins_S': 0.3, 'wins_R': 0.1}
+p81_morgan_shepherd     65    0.3 {'wins_R': 0.3}
+p81_nick_whiting        56    0.2 {'wins_R': 0.2}
+p81_pete_lovett         70    0.9 {'wins_S': 0.6, 'wins_R': 0.3}
+p81_rene_metge          65    3.3 {'wins_W': 3.0, 'wins_S': 0.3}
+p81_riccardo_patrese    61   23.8 {'pl_W': 5.3, 'wins_W': 18.4}
+p81_roberto_mouras      65    3.2 {'title_R': 3.2}
+p81_ron_bouchard        59    0.1 {'wins_R': 0.1}
+p81_satoru_nakajima     71    4.2 {'wins_R': 0.2, 'title_R': 4.0}
+p81_tom_gloy            66    1.5 {'wins_R': 0.4, 'wins_S': 0.3, 'title_R': 0.8}
+p81_alencar_jr          59    0.8 {'title_R': 0.8}
+p81_bernard_marreau     54    1.0 {'wins_W': 1.0}
+p81_brian_henton        52    0.1 {'pl_W': 0.1}
+p81_claude_marreau      54    1.0 {'wins_W': 1.0}
+p81_graham_duxbury      63    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p81_joe_varde           54    0.1 {'wins_R': 0.1}
+p81_jorge_martinez_boero  59    0.8 {'title_R': 0.8}
+p81_toomas_napa         67    4.0 {'title_R': 4.0}
+p81_antonio_da_matta    59    0.8 {'title_R': 0.8}
+p81_bill_adam           63    0.2 {'wins_R': 0.2}
+p81_claude_brasseur     54    1.0 {'wins_W': 1.0}
+p81_dale_whittington    61    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_geoff_lees          75    1.4 {'wins_R': 0.6, 'title_R': 0.8}
+p81_jim_crawford        62    1.5 {'wins_S': 1.5}
+p81_jim_trueman         65    1.0 {'wins_R': 0.1, 'wins_S': 0.9}
+p81_preston_henn        56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_roger_mandeville    61    1.6 {'title_R': 1.6}
+p81_tim_coconis         59    0.1 {'wins_R': 0.1}
+p81_wayne_baker         59    0.8 {'title_R': 0.8}
+p81_willy_t_ribbs       78    2.0 {'wins_R': 1.4, 'wins_S': 0.6}
+p81_bob_lobenberg       54    0.1 {'wins_R': 0.1}
+p81_carlo_capone        59    2.5 {'title_S': 2.5}
+p81_darin_brassfield    74    0.9 {'wins_R': 0.9}
+p81_dominique_lemoyne   56    2.0 {'wins_W': 2.0}
+p81_george_fury         76    0.6 {'wins_R': 0.6}
+p81_jayme_figueiredo    59    0.8 {'title_R': 0.8}
+p81_jim_adams           54    0.1 {'wins_R': 0.1}
+p81_jonathan_palmer     61    0.2 {'wins_R': 0.2}
+p81_manfred_trint       67    0.8 {'wins_R': 0.2, 'wins_S': 0.6}
+p81_michael_roe         66    2.6 {'wins_S': 1.8, 'title_R': 0.8}
+p81_olaf_manthey        65    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_per_stureson        67    2.8 {'wins_R': 0.3, 'title_S': 2.5}
+p81_peter_john          61    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_peter_oberndorfer   61    0.2 {'wins_R': 0.2}
+p81_republic_of         66    2.1 {'wins_S': 2.1}
+p81_richard_spenard     54    0.1 {'wins_R': 0.1}
+p81_roberto_guerrero    56    2.0 {'pl_W': 0.2, 'class': 0.0, 'wins_S': 1.7}
+p81_sarel_van_der_merwe  67    1.3 {'wins_R': 0.1, 'wins_S': 1.2}
+p81_volker_strycek      59    2.5 {'title_S': 2.5}
+p81_winfried_vogt       67    0.6 {'wins_R': 0.3, 'wins_S': 0.3}
+p81_xandy_negrao        59    0.8 {'title_R': 0.8}
+p81_bruce_macinnes      54    0.3 {'wins_S': 0.3}
+p81_dario_cerrato       61    5.0 {'title_S': 5.0}
+p81_dave_brodie         60    0.8 {'wins_R': 0.2, 'wins_S': 0.6}
+p81_drake_olson         61    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_frank_sytner        73    1.7 {'wins_R': 0.3, 'wins_S': 0.6, 'title_R': 0.8}
+p81_fabio_greco         59    0.8 {'title_R': 0.8}
+p81_greg_sacks          54    0.1 {'wins_R': 0.1}
+p81_heinz_friedrich_peil  63    0.2 {'wins_R': 0.2}
+p81_horst_kroll         63    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p81_jean_da_silva       54    1.0 {'wins_W': 1.0}
+p81_jim_richards        78    4.2 {'wins_R': 1.0, 'title_R': 3.2}
+p81_kazuo_mogi          59    0.8 {'title_R': 0.8}
+p81_lian_duarte         59    0.8 {'title_R': 0.8}
+p81_lou_sell            56    0.6 {'wins_S': 0.6}
+p81_louis_krages        63    0.7 {'wins_R': 0.1, 'wins_S': 0.6}
+p81_malcolm_wilson      76    4.1 {'wins_S': 3.3, 'title_R': 0.8}
+p81_paolo_barilla       65    1.0 {'class': 0.0, 'wins_R': 0.1, 'wins_S': 0.9}
+p81_patrick_zaniroli    54    1.0 {'wins_W': 1.0}
+p81_paul_miller         54    0.1 {'wins_R': 0.1}
+p81_per_gunnar_andersson  65    0.3 {'wins_R': 0.3}
+p81_richard_walker      63    2.4 {'title_R': 2.4}
+p81_rick_miaskiewicz    65    1.7 {'wins_S': 0.9, 'title_R': 0.8}
+p81_robbie_francevic    68    1.1 {'wins_R': 0.3, 'title_R': 0.8}
+p81_rod_chapman         63    2.4 {'title_R': 2.4}
+p81_trevor_van_rooyen   59    0.8 {'title_R': 0.8}
+p81_yves_barrat         59    0.8 {'title_R': 0.8}
+p81_alexander_potekhin  59    0.8 {'title_R': 0.8}
+p81_bill_tempero        54    0.3 {'wins_S': 0.3}
+p81_bobby_hillin        59    0.1 {'wins_R': 0.1}
+p81_chris_kneifel       58    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_curt_goransson      65    3.2 {'title_R': 3.2}
+p81_david_llewellin     78    6.1 {'wins_S': 4.5, 'title_R': 1.6}
+p81_fabrizio_tabaton    61    5.0 {'title_S': 5.0}
+p81_jo_gartner          54    0.3 {'wins_S': 0.3}
+p81_joaquim_moutinho    54    1.0 {'wins_W': 1.0}
+p81_john_schneider      63    0.7 {'wins_R': 0.1, 'wins_S': 0.6}
+p81_kevin_cogan         54    0.3 {'wins_S': 0.3}
+p81_kurt_konig          61    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_kyle_petty          73    0.6 {'wins_R': 0.6}
+p81_marcos_gracia       59    0.8 {'title_R': 0.8}
+p81_mark_lovell         63    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p81_mel_lindsay         59    0.8 {'title_R': 0.8}
+p81_mikael_sundstrom    56    0.6 {'wins_S': 0.6}
+p81_mike_newman         60    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_mike_thackwell      56    0.2 {'wins_R': 0.2}
+p81_oscar_angeletti     59    0.8 {'title_R': 0.8}
+p81_pete_hall           60    0.8 {'wins_R': 0.2, 'wins_S': 0.6}
+p81_rob_dyson           65    1.2 {'wins_S': 1.2}
+p81_scott_pruett        78    6.5 {'wins_S': 2.1, 'wins_R': 1.2, 'title_R': 3.2}
+p81_slim_borgudd        63    2.4 {'title_R': 2.4}
+p81_armin_hahne         71    0.8 {'wins_R': 0.5, 'wins_S': 0.3}
+p81_dennis_leech        56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_fabien_giroix       61    0.2 {'wins_R': 0.2}
+p81_franz_wittman       54    1.0 {'wins_W': 1.0}
+p81_george_allen        59    0.8 {'title_R': 0.8}
+p81_kenneth_eriksson    64    6.0 {'wins_W': 6.0}
+p81_marc_hessel         61    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_michele_di_gioia    59    0.8 {'title_R': 0.8}
+p81_mike_o_brien        56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_oscar_castellano    63    2.4 {'title_R': 2.4}
+p81_rob_speak           56    0.2 {'wins_R': 0.2}
+p81_zeca_giaffone       59    0.8 {'title_R': 0.8}
+p81_alain_ambrosino     54    1.7 {'wins_W': 1.7}
+p81_alan_kulwicki       69    2.9 {'wins_R': 0.4, 'title_S': 2.5}
+p81_altfrid_heger       61    0.2 {'wins_R': 0.2}
+p81_christian_danner    71    0.6 {'wins_R': 0.6}
+p81_david_sears         65    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_dennis_aase         59    0.1 {'wins_R': 0.1}
+p81_fabio_sotto_mayor   59    0.8 {'title_R': 0.8}
+p81_gianfranco_brancatelli  63    1.2 {'wins_R': 0.1, 'wins_S': 0.3, 'title_R': 0.8}
+p81_gerard_cuynet       61    1.6 {'title_R': 1.6}
+p81_jerry_mahony        56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_john_bowe           78    2.5 {'wins_R': 1.4, 'wins_S': 0.3, 'title_R': 0.8}
+p81_jorge_recalde       54    1.0 {'wins_W': 1.0}
+p81_josef_haider        54    1.0 {'wins_W': 1.0}
+p81_ken_schrader        65    0.3 {'wins_R': 0.3}
+p81_lake_speed          59    0.1 {'wins_R': 0.1}
+p81_patrick_snijers     63    3.1 {'wins_S': 0.6, 'title_S': 2.5}
+p81_paul_gentilozzi     78    4.1 {'wins_R': 1.0, 'wins_S': 1.5, 'title_R': 1.6}
+p81_phil_parsons        59    0.1 {'wins_R': 0.1}
+p81_raul_boesel         63    0.7 {'wins_R': 0.1, 'wins_S': 0.6}
+p81_rolf_bjork          59    0.8 {'title_R': 0.8}
+p81_takao_wada          64    0.5 {'wins_R': 0.5}
+p81_tony_longhurst      68    0.6 {'wins_R': 0.6}
+p81_alain_ferte         63    0.5 {'wins_S': 0.3, 'wins_R': 0.2}
+p81_alain_oreille       54    1.4 {'wins_W': 1.4}
+p81_bernard_jourdain    52    0.0 {'class': 0.0}
+p81_bob_leitzinger      59    0.8 {'title_R': 0.8}
+p81_gwyndaf_evans       69    2.3 {'wins_S': 1.5, 'title_R': 0.8}
+p81_hitoshi_ogawa       65    1.0 {'wins_R': 0.2, 'title_R': 0.8}
+p81_ingvar_carlsson     56    2.0 {'wins_W': 2.0}
+p81_laurence_bristow    56    0.2 {'wins_R': 0.2}
+p81_mauricio_gugelmin   54    1.1 {'pl_W': 0.1, 'wins_S': 0.6, 'wins_W': 0.3}
+p81_max_jones           54    0.1 {'wins_R': 0.1}
+p81_mikael_ericsson     56    3.8 {'wins_W': 3.8}
+p81_roland_asch         73    1.1 {'wins_R': 0.5, 'wins_S': 0.6}
+p81_ron_fellows         78    1.6 {'wins_R': 1.6}
+p81_ross_cheever        78    1.4 {'wins_R': 1.4}
+p81_scott_schubot       59    0.8 {'title_R': 0.8}
+p81_stanley_dickens     59    0.3 {'wins_S': 0.3}
+p81_thomas_hegmann      59    0.8 {'title_R': 0.8}
+p81_tiff_needell        56    0.2 {'wins_R': 0.2}
+p81_yves_loubet         59    2.5 {'title_S': 2.5}
+p81_anthony_taylor      59    0.8 {'title_R': 0.8}
+p81_axel_hegmann        59    0.8 {'title_R': 0.8}
+p81_brett_bodine        54    0.1 {'wins_R': 0.1}
+p81_derrike_cope        61    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_emilio_satriano     59    0.8 {'title_R': 0.8}
+p81_jean_alesi          52   12.2 {'pl_W': 6.1, 'wins_W': 6.1}
+p81_kurt_luby           63    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_lance_stewart       59    0.8 {'title_R': 0.8}
+p81_mike_smith          56    0.2 {'wins_R': 0.2}
+p81_patrick_tauziac     54    2.0 {'wins_W': 2.0}
+p81_paul_van_splunteren  59    0.8 {'title_R': 0.8}
+p81_robert_droogmans    59    2.5 {'title_S': 2.5}
+p81_robert_lappalainen  54    0.3 {'wins_S': 0.3}
+p81_scott_sharp         78    5.4 {'wins_R': 1.4, 'wins_S': 2.4, 'title_R': 1.6}
+p81_simon_kane          59    0.8 {'title_R': 0.8}
+p81_steve_millen        75    3.0 {'wins_R': 0.2, 'wins_S': 1.2, 'title_R': 1.6}
+p81_steve_parrish       67    4.0 {'title_R': 4.0}
+p81_tomas_lopez_rocha   59    0.8 {'title_R': 0.8}
+p81_akihiko_nakaya      58    0.2 {'wins_R': 0.2}
+p81_armin_schwarz       65    4.6 {'wins_S': 0.6, 'wins_W': 1.5, 'title_S': 2.5}
+p81_bertie_fisher       64    1.8 {'wins_S': 1.8}
+p81_eddie_irvine        74   10.9 {'pl_W': 4.1, 'wins_R': 0.7, 'wins_W': 5.8, 'wins_S': 0.3}
+p81_frank_jelinski      56    0.6 {'wins_S': 0.6}
+p81_gary_brabham        54      0 {}
+p81_george_robinson     54    0.1 {'wins_R': 0.1}
+p81_gerd_korber         59    0.8 {'title_R': 0.8}
+p81_john_fergus         59    0.8 {'title_R': 0.8}
+p81_john_winter         56    0.6 {'wins_S': 0.6}
+p81_jokke_kallio        61    1.6 {'title_R': 1.6}
+p81_kenjiro_shinozuka   58    2.6 {'wins_W': 2.4, 'wins_S': 0.3}
+p81_luis_perez_sala     69    2.6 {'wins_S': 0.9, 'wins_R': 0.1, 'title_R': 1.6}
+p81_mark_skaife         78    4.3 {'wins_R': 1.1, 'title_R': 3.2}
+p81_mike_briggs         63    2.4 {'title_R': 2.4}
+p81_oscar_aventin       61    1.6 {'title_R': 1.6}
+p81_piero_liatti        63    5.3 {'wins_W': 2.8, 'title_S': 2.5}
+p81_tim_sugden          56    0.2 {'wins_R': 0.2}
+p81_angelo_giombelli    63    2.4 {'title_R': 2.4}
+p81_antonio_tamburini   66    1.4 {'wins_S': 1.2, 'wins_R': 0.2}
+p81_deon_joubert        59    0.8 {'title_R': 0.8}
+p81_ellen_lohr          61    0.2 {'wins_R': 0.2}
+p81_erwin_weber         59    2.5 {'title_S': 2.5}
+p81_giorgio_francia     64    1.1 {'wins_R': 0.2, 'wins_S': 0.9}
+p81_hideo_fukuyama      59    0.8 {'title_R': 0.8}
+p81_juan_ignacio_villacieros  59    0.8 {'title_R': 0.8}
+p81_jorg_van_ommen      71    1.0 {'wins_R': 0.4, 'wins_S': 0.6}
+p81_marco_apicella      74    1.6 {'wins_R': 0.8, 'title_R': 0.8}
+p81_mark_blundell       65    4.0 {'pl_W': 0.3, 'wins_S': 1.2, 'wins_W': 1.0, 'big_W': 1.5}
+p81_mats_jonsson        56    2.0 {'wins_W': 2.0}
+p81_naoki_hattori       73    1.4 {'wins_R': 0.6, 'title_R': 0.8}
+p81_p_j_jones           69    1.6 {'wins_S': 1.5, 'wins_R': 0.1}
+p81_paulo_carcasci      58    0.2 {'wins_R': 0.2}
+p81_shaun_van_der_linde  61    1.6 {'title_R': 1.6}
+p81_tom_coronel         61    1.6 {'title_R': 1.6}
+p81_tommy_archer        56    0.2 {'wins_R': 0.2}
+p81_alain_cudini        71    1.2 {'wins_S': 1.2}
+p81_alain_menu          78    3.3 {'wins_R': 1.0, 'wins_S': 1.5, 'title_R': 0.8}
+p81_christophe_bouchut  61    0.6 {'wins_S': 0.6}
+p81_cor_euser           59    0.8 {'title_R': 0.8}
+p81_duncan_vos          59    0.8 {'title_R': 0.8}
+p81_fabrizio_giovanardi  78    6.0 {'wins_R': 1.2, 'wins_S': 2.4, 'title_R': 2.4}
+p81_francois_delecour   62    6.0 {'wins_W': 6.0}
+p81_gary_ayles          54    0.3 {'wins_S': 0.3}
+p81_gianfranco_cunico   54    1.4 {'wins_W': 1.4}
+p81_gianni_morbidelli   60    0.8 {'wins_R': 0.2, 'wins_S': 0.6}
+p81_harri_luostarinen   61    1.6 {'title_R': 1.6}
+p81_julian_bailey       56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_keith_o_dor         58    0.2 {'wins_R': 0.2}
+p81_mark_dismore        63    0.7 {'wins_S': 0.6, 'wins_R': 0.1}
+p81_masahiko_kageyama   59    0.8 {'title_R': 0.8}
+p81_paul_radisich       79    1.1 {'wins_R': 0.5, 'wins_S': 0.6}
+p81_pierre_cesar_baroni  59    2.5 {'title_S': 2.5}
+p81_richard_burns       74   16.8 {'wins_W': 14.5, 'wins_S': 1.5, 'title_R': 0.8}
+p81_rocky_moran         54    0.3 {'wins_S': 0.3}
+p81_thomas_danielsson   58    0.2 {'wins_R': 0.2}
+p81_walter_hernandez    59    0.8 {'title_R': 0.8}
+p81_adrian_campos       63    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p81_andrew_gilbert_scott  56    0.2 {'wins_R': 0.2}
+p81_andy_evans          63    0.9 {'wins_S': 0.9}
+p81_bob_schader         54    0.3 {'wins_S': 0.3}
+p81_boije_ovebrink      59    0.8 {'title_R': 0.8}
+p81_david_coulthard     58   19.6 {'pl_W': 3.3, 'wins_W': 16.3}
+p81_eduardo_ramos       59    0.8 {'title_R': 0.8}
+p81_egon_herzfeld       59    0.8 {'title_R': 0.8}
+p81_eliseo_salazar      67    1.1 {'wins_S': 0.9, 'wins_R': 0.2}
+p81_emanuele_naspetti   78    3.4 {'wins_S': 1.8, 'wins_R': 0.8, 'title_R': 0.8}
+p81_giampiero_simoni    61    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_ian_duncan          54    1.0 {'wins_W': 1.0}
+p81_jim_pace            67    1.8 {'wins_R': 0.1, 'wins_S': 0.9, 'title_R': 0.8}
+p81_jimmy_spencer       61    0.2 {'wins_R': 0.2}
+p81_jos_verstappen      52    0.7 {'pl_W': 0.3, 'wins_W': 0.4}
+p81_kris_nissen         61    0.2 {'wins_R': 0.2}
+p81_marco_dos_santos    59    0.8 {'title_R': 0.8}
+p81_masanori_sekiya     63    1.9 {'wins_S': 0.3, 'title_R': 1.6}
+p81_michel_perin        54    1.0 {'wins_W': 1.0}
+p81_paul_stokell        63    2.4 {'title_R': 2.4}
+p81_pierre_lartigue     58    1.6 {'wins_S': 0.6, 'wins_W': 1.0}
+p81_rubens_barrichello  52   18.0 {'pl_W': 1.1, 'wins_W': 16.9}
+p81_ruggero_melgrati    54    0.3 {'wins_S': 0.3}
+p81_stephen_finlay      56    0.6 {'wins_S': 0.6}
+p81_sterling_marlin     69    0.9 {'wins_R': 0.3, 'wins_S': 0.6}
+p81_takuya_kurosawa     58    0.2 {'wins_R': 0.2}
+p81_vicente_daudt       59    0.8 {'title_R': 0.8}
+p81_alex_caffi          56    0.6 {'wins_S': 0.6}
+p81_alister_mcrae       74    3.8 {'wins_S': 3.0, 'title_R': 0.8}
+p81_andre_ribeiro       63    0.9 {'wins_S': 0.9}
+p81_antonio_albacete    58    0.6 {'wins_S': 0.6}
+p81_boris_said          54    0.1 {'wins_R': 0.1}
+p81_dario_franchitti    77    2.1 {'wins_R': 0.3, 'wins_S': 1.8}
+p81_enrico_bertone      61    5.0 {'title_S': 5.0}
+p81_frank_meagher       56    0.6 {'wins_S': 0.6}
+p81_gil_de_ferran       63    0.9 {'wins_S': 0.9}
+p81_giovanni_lavaggi    54    0.3 {'wins_S': 0.3}
+p81_heinz_harald_frentzen  56    7.1 {'pl_W': 2.7, 'wins_W': 4.3}
+p81_james_thompson      78    1.5 {'wins_R': 0.6, 'wins_S': 0.9}
+p81_jan_magnussen       65    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_jordi_gene          71    1.7 {'wins_S': 0.6, 'wins_R': 0.3, 'title_R': 0.8}
+p81_jorge_trejos        59    0.8 {'title_R': 0.8}
+p81_jurgen_lassig       54    0.3 {'wins_S': 0.3}
+p81_kelvin_burt         62    0.8 {'wins_R': 0.2, 'wins_S': 0.6}
+p81_luis_villamil       63    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p81_marco_werner        54    0.3 {'wins_S': 0.3}
+p81_martin_koloc        61    1.6 {'title_R': 1.6}
+p81_michael_bartels     61    0.2 {'wins_R': 0.2}
+p81_nakajima_planning   56    0.2 {'wins_R': 0.2}
+p81_philippe_adams      54    0.3 {'wins_S': 0.3}
+p81_pierre_alain_thibaut  56    0.6 {'wins_S': 0.6}
+p81_roberto_colciago    58    0.7 {'wins_S': 0.6, 'wins_R': 0.1}
+p81_scott_brayton       52    0.2 {'pl_W': 0.2}
+p81_stellar_international  54    0.1 {'wins_R': 0.1}
+p81_thierry_tassin      56    0.6 {'wins_S': 0.6}
+p81_thomas_abrahamsson  56    0.6 {'wins_S': 0.6}
+p81_ward_burton         54    0.1 {'wins_R': 0.1}
+p81_adrian_fernandez    67    1.5 {'wins_S': 1.5}
+p81_alexander_wurz      59    2.6 {'pl_W': 0.3, 'wins_S': 0.3, 'wins_W': 0.5, 'big_W': 1.5}
+p81_bobby_hamilton      63    0.2 {'wins_R': 0.2}
+p81_craig_lowndes       78    3.1 {'wins_R': 0.4, 'wins_S': 0.3, 'title_R': 2.4}
+p81_didier_de_radigues  56    0.6 {'wins_S': 0.6}
+p81_eric_cayrolle       69    0.6 {'wins_S': 0.6}
+p81_gerard_dillman      58    0.6 {'wins_S': 0.6}
+p81_harri_rovanpera     56    0.6 {'wins_S': 0.6}
+p81_hasse_berglund      56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_jamie_galles        54    0.1 {'wins_R': 0.1}
+p81_jean_francois_hemroulle  54    0.3 {'wins_S': 0.3}
+p81_katsutomo_kaneishi  56    0.2 {'wins_R': 0.2}
+p81_larry_schumacher    63    2.4 {'title_R': 2.4}
+p81_maurice_perus       56    0.6 {'wins_S': 0.6}
+p81_max_papis           63    0.7 {'wins_R': 0.1, 'wins_S': 0.6}
+p81_mikael_dahlgren     54    0.3 {'wins_S': 0.3}
+p81_norberto_fontana    56    0.2 {'wins_R': 0.2}
+p81_patrick_bernardini  54    1.0 {'wins_W': 1.0}
+p81_pedro_chaves        58    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_ralf_schumacher     58    9.9 {'pl_W': 1.6, 'wins_R': 0.2, 'title_R': 0.8, 'wins_W': 7.3}
+p81_richie_hearn        61    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_russell_ingall      79    0.7 {'wins_R': 0.4, 'wins_S': 0.3}
+p81_terry_moss          59    0.8 {'title_R': 0.8}
+p81_thomas_johansson    54    0.3 {'wins_S': 0.3}
+p81_toranosuke_takagi   58    0.2 {'wins_R': 0.2}
+p81_vincent_vosse       54    0.3 {'wins_S': 0.3}
+p81_andrea_montermini   63    0.7 {'wins_R': 0.1, 'wins_S': 0.6}
+p81_andy_pilgrim        59    0.8 {'title_R': 0.8}
+p81_antonio_hermann     63    0.7 {'wins_R': 0.1, 'wins_S': 0.6}
+p81_bill_auberlen       61    1.1 {'wins_S': 0.3, 'title_R': 0.8}
+p81_fabrizio_de_simone  62    1.1 {'wins_R': 0.2, 'wins_S': 0.9}
+p81_giniel_de_villiers  63    2.4 {'title_R': 2.4}
+p81_greg_moore          67    1.5 {'wins_S': 1.5}
+p81_greg_murphy         64    0.2 {'wins_R': 0.2}
+p81_heinz_werner_lenz   63    2.4 {'title_R': 2.4}
+p81_jason_bright        63    1.0 {'wins_R': 0.2, 'title_R': 0.8}
+p81_jason_plato         66    0.9 {'wins_R': 0.3, 'wins_S': 0.6}
+p81_jim_guthrie         56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_john_bintcliffe     58    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_krzysztof_holowczyc  59    2.5 {'title_S': 2.5}
+p81_mark_higgins        63    1.4 {'wins_S': 0.6, 'title_R': 0.8}
+p81_martin_rowe         73    2.9 {'wins_S': 2.1, 'title_R': 0.8}
+p81_mattias_ekstrom     71    1.7 {'wins_S': 0.6, 'wins_R': 0.3, 'title_R': 0.8}
+p81_mike_borkowski      56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_osamu_nakako        59    0.8 {'title_R': 0.8}
+p81_pedro_de_la_rosa    69    1.2 {'wins_R': 0.4, 'title_R': 0.8}
+p81_robbie_head         56    0.6 {'wins_S': 0.6}
+p81_wayne_gardner       56    0.2 {'wins_R': 0.2}
+p81_alfredo_mostajo     59    0.8 {'title_R': 0.8}
+p81_andrea_navarra      59    2.5 {'title_S': 2.5}
+p81_anthony_reid        68    0.2 {'wins_R': 0.2}
+p81_bill_saunders       56    0.2 {'wins_R': 0.2}
+p81_billy_boat          61    0.6 {'pl_W': 0.2, 'wins_R': 0.1, 'wins_S': 0.3}
+p81_brian_simo          68    1.5 {'wins_R': 0.3, 'wins_S': 1.2}
+p81_bryan_herta         61    0.6 {'wins_S': 0.6}
+p81_didier_theys        56    0.6 {'wins_S': 0.6}
+p81_emmanuel_collard    59    1.0 {'wins_W': 1.0}
+p81_guillermo_ortelli   59    0.8 {'title_R': 0.8}
+p81_jean_pierre_fontenay  54    0.3 {'wins_S': 0.3}
+p81_jens_edman          54    0.3 {'wins_S': 0.3}
+p81_jeremy_mayfield     59    0.1 {'wins_R': 0.1}
+p81_kenny_brack         75    7.5 {'class': 0.0, 'wins_R': 0.2, 'wins_S': 2.8, 'wins_W': 2.0, 'title_S': 2.5}
+p81_lou_gigliotti       54    0.1 {'wins_R': 0.1}
+p81_ludovic_faure       59    0.8 {'title_R': 0.8}
+p81_mark_simo           59    0.8 {'title_R': 0.8}
+p81_mats_linden         56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_peggen_andersson    54    0.3 {'wins_S': 0.3}
+p81_satoshi_motoyama    59    0.8 {'title_R': 0.8}
+p81_scott_dixon         59    0.8 {'title_R': 0.8}
+p81_stu_hayner          54    0.1 {'wins_R': 0.1}
+p81_stephane_ortelli    59    0.3 {'wins_S': 0.3}
+p81_carl_rosenblad      54    0.3 {'wins_S': 0.3}
+p81_chico_serra         59    0.8 {'title_R': 0.8}
+p81_chris_neville       54    0.1 {'wins_R': 0.1}
+p81_david_higgins       56    0.6 {'wins_S': 0.6}
+p81_garth_tander        56    0.2 {'wins_R': 0.2}
+p81_jason_bargwanna     56    0.2 {'wins_R': 0.2}
+p81_jean_louis_schlesser  54    0.3 {'wins_S': 0.3}
+p81_joe_nemechek        54    0.1 {'wins_R': 0.1}
+p81_juan_montoya        71    2.1 {'wins_S': 2.1}
+p81_juan_pablo_montoya  59    2.5 {'title_S': 2.5}
+p81_matt_neal           56    0.2 {'wins_R': 0.2}
+p81_mika_salo           52    1.2 {'pl_W': 0.8, 'wins_W': 0.5}
+p81_neil_wearden        56    0.6 {'wins_S': 0.6}
+p81_peter_kox           56    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_philippe_bugalski   56    2.2 {'wins_W': 2.2}
+p81_sam_schmidt         61    0.4 {'wins_R': 0.1, 'wins_S': 0.3}
+p81_simon_wills         59    0.8 {'title_R': 0.8}
+p81_steven_richards     56      0 {}
+p81_sebastien_bourdais  59    0.8 {'title_R': 0.8}
+p81_tapio_laukkanen     67    2.0 {'wins_S': 1.2, 'title_R': 0.8}
+p81_tommy_rustad        60    0.5 {'wins_R': 0.2, 'wins_S': 0.3}
+p81_tony_kanaan         59    0.3 {'wins_S': 0.3}
