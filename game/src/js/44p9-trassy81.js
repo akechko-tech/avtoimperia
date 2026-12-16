@@ -96,6 +96,28 @@ const REAL_PLACE81=[
   {re:/Savannah-Effingham/i,y0:1911,y1:1911,id:'m81r_savannah11'},
   // Гран-при Бельгии 1946, Буа-де-ла-Камбр: круг по улицам из Historicar № 48 (Roosevelt, Brésil, Sapinière, Flore, Cérès) — 3,64 км против 3,7 по паспорту
   {re:/Bois de la Cambre/i,y0:1946,y1:1946,id:'m81r_cambre46'},
+  // Coupe Florio 1927 (Сен-Бриё): по карте-открытке Toneline 1927 года и 8W — Rue Paul Bert, Гуэдик, Rue de Paris, старая RN12 через Лангё, Rue du Chemin Noé, Круа-Жиба, Трегё — 13,6 км против 13,406
+  {re:/^Saint-Brieuc$/i,y0:1927,y1:1927,id:'m81r_florio27'},
+  // Гран-при Рима 1928–1929, Tre Fontane: Via Ostiense — Via delle Tre Fontane — Via Laurentina — Via di Acqua Acetosa Ostiense — Via di Decima (хроника 1928 года, GdeCarli) — 13,2 км против 13,05
+  {re:/Tre Fontane/i,y0:1928,y1:1929,id:'m81r_trefontane28'},
+  // 0.81 · трассы, схемы автора (16.12): Валентино 1948 по схеме gdecarli 1947–48 (4,76 км против 4,801); Скарпнек 1949 — аэродромный круг «А» 1,7 км
+  {re:/Parco del Valentino/i,y0:1948,y1:1948,id:'m81r_valentino48'},{re:/Skarpn/i,y0:1949,y1:1949,id:'m81r_skarpnack49'},
+  // Лион-Парийи 1947: обе проезжие части бульвара Бонневе, шпильки у Вениссьё и Брона (7,16 против 7,29); Меллаха 1933–1940 по спутниковой схеме (13,14)
+  {re:/Parilly/i,y0:1947,y1:1947,id:'m81r_lyon47'},{re:/Mellaha/i,y0:1933,y1:1940,id:'m81r_mellaha'},
+  // Фаворита: 1937 — треугольник Diana–Ercole (5,26), 1938–1940 — со шпилькой на юге по схеме Motor Sport (5,76 против 5,72)
+  {re:/Favorita/i,y0:1937,y1:1937,id:'m81r_favorita37',loop:1},{re:/Favorita/i,y0:1938,y1:1940,id:'m81r_favorita38',loop:1},
+  // Южная петля Нюрбургринга (Eifelrennen 1928–1929, Гран-при Германии 1960 — 7,7 км): K72 — Мюлленбах — старое полотно (6,9 км)
+  {re:/S[üu]dschleife/i,y0:1928,y1:1929,id:'m81r_sudschleife'},{re:/N[üu]rburgring/i,y0:1960,y1:1960,lapMax:10,id:'m81r_sudschleife'},
+  // Тамагава 1936–1938: овал 1,2 км на кавасакском берегу; Рэмен 1931–1936: 46 км по дорогам вокруг озёр (ледовый кусок — береговой дорогой)
+  {re:/Tamagawa/i,y0:1936,y1:1938,id:'m81r_tamagawa'},{re:/R[äa]men/i,y0:1931,y1:1936,id:'m81r_ramen',loop:1},
+  // Деревянные овалы 1¼ и 1 миля: место по координатам площадок (Charlotte — Wikipedia, остальные — mrlocalhistory.org), форма — типовой овал
+  {re:/Altoona Speedway/i,y0:1923,y1:1931,id:'m81r_altoona'},{re:/Rockingham Park/i,y0:1925,y1:1928,id:'m81r_rockingham'},
+  {re:/Culver City Speedway/i,y0:1924,y1:1927,id:'m81r_culver'},{re:/Charlotte Speedway/i,y0:1924,y1:1927,id:'m81r_charlotte'},
+  {re:/Fresno Speedway/i,y0:1920,y1:1927,id:'m81r_fresno'},
+  // Гальвес, круг № 2 1953–1955 (racingcircuits.info): по нынешним дорожкам — 3,38 км против 3,912, связка Mixtos — Cajón перестроена — «карта другого года»
+  {re:/17 de Octubre/i,y0:1953,y1:1955,id:'m81r_galvez2',other:[1953,1955]},
+  // Circuito di Brescia 1907 (Coppa Florio, Coppa della Velocità) по карте Bonhams: Брешиа — Лонато — Кастильоне — Монтикьяри — Кастенедоло, 65 км против 60
+  {re:/^Brescia$|Circuito di Brescia/i,y0:1907,y1:1907,id:'m81r_brescia07'},
   {re:/^Pau$/i,y0:1930,y1:1930,id:'m81r_pau30'},{re:/Vram/i,y0:1933,y1:1933,id:'m81r_vram33'},{re:/Råbelöv|Rabelov/i,y0:1955,y1:1961,id:'m81r_rabelov'},
   {re:/Bremgarten/i,y0:1934,y1:1954,id:'m81r_bremgarten'},{re:/Boavista/i,y0:1958,y1:1960,id:'m81r_boavista'},{re:/Ain-Diab/i,y0:1958,y1:1958,id:'m81r_aindiab'},
   {re:/Fiera Campionaria/i,y0:1947,y1:1947,id:'m81r_fiera47',other:[1947,1947]},{re:/Livorno|Montenero/i,y0:1937,y1:1937,id:'m81r_livorno37'},
@@ -114,7 +136,7 @@ function realPlace81(rc){if(!rc)return null;const P=pass80(rc),v=P&&P.v||'';if(!
     return D._oy81[k]||(D._oy81[k]=Object.assign({},D,{otherYear81:{lapMap:+L.toFixed(3),lapYear:P&&P.lap||0,y:rc.y,shape:1}}));}}catch(e){errQuiet(e);}return D;};}
 /* Сузука — восьмёрка: дорога проходит сама над собой по мосту. Починка кругов (40d-realfix.js) ставит близкие проходы на одну высоту
    и сровняла бы мост — для таких трасс не чинить (v51: починка трогает только свои шесть трасс). */
-const REAL_NOFIX81={m81c_suzuka:'восьмёрка: проход над собой по мосту',m81s_suzuka:'восьмёрка: проход над собой по мосту (карта трасс серий)',m81_monza_1955:'дорога и овал: дорожная часть проходит под виражом овала'};
+const REAL_NOFIX81={m81r_favorita38:'шпилька на юге: туда и обратно по одной аллее Viale Diana, полосы в 14 м — высоты и так общие',m81c_suzuka:'восьмёрка: проход над собой по мосту',m81s_suzuka:'восьмёрка: проход над собой по мосту (карта трасс серий)',m81_monza_1955:'дорога и овал: дорожная часть проходит под виражом овала'};
 {const f0=realFix;realFix=function(D){return D&&REAL_NOFIX81[D.id]?D:f0.apply(this,arguments);};}
 /* 81.Т8: описание гонки — по месту года, а не по коду гонки. Гран-при Бельгии 1974 года шёл в Нивеле, а в карточке было
    «Спа-Франкоршам в лесах Арденн»; так же Золдер, Эйнтри 1962, Брэндс-Хэтч («Сильверстоун»), Хоккенхайм («Северная петля»), Имола 1980 («Монца»). */
