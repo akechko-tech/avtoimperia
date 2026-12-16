@@ -8,6 +8,8 @@ P=dict(re.findall(r'"?([a-z_0-9]+)"?:"(\d{18})"',open('game/src/js/43b6-attr81-d
 # Рейтинг звёзд по весу достижений (tools/pilots81/weight/score2.py → research/0.81/drivers/weight/newrating2.json, слово автора 16.12):
 # среднее девяти = новый рейтинг, плоский профиль растягивается до разброса ±5 (не больше чем вдвое), форма — от ChatGPT.
 NR=json.load(open('research/0.81/drivers/weight/newrating2.json'))
+# Остальные пилоты, чей рейтинг по протоколам был занижен (Алези 52 и др.): поднимаются по тому же счёту (tools/pilots81/weight/mapall.py)
+UP=json.load(open('research/0.81/drivers/weight/others_up.json'))
 A={}
 for f in sorted(glob.glob('research/0.81/drivers/attrs_gpt*.tsv')):
   for r in csv.DictReader(open(f),delimiter='\t'):
@@ -30,5 +32,15 @@ s+='''/* Рейтинг звёзд по весу достижений: собы�
    Мастерство пилота = рейтинг / 100. */
 const DRV81R='''+json.dumps(NR,separators=(',',':'))+''';
 DRIVERS.forEach(d=>{if(DRV81R[d.id])d.sk=DRV81R[d.id]/100;});
+'''
+# у поднятых — параметры игры по протоколам, сдвинутые к новому рейтингу (форма прежняя)
+OLD={r[0]:r[4] for r in json.loads(open('research/0.81/drivers/weight/others_old.json').read())}
+SH={}
+for i,r in UP.items():
+  if i in P and i in OLD:
+    d=r-OLD[i]; SH[i]=''.join(f'{min(99,max(12,int(P[i][k:k+2])+d)):02d}' for k in range(0,18,2))
+s+='''const DRV81R_UP='''+json.dumps(UP,separators=(',',':'))+''';
+DRIVERS.forEach(d=>{if(DRV81R_UP[d.id]&&!DRV81R[d.id])d.sk=DRV81R_UP[d.id]/100;});
+Object.assign(DRV81A,'''+json.dumps(SH,separators=(',',':'))+''');
 '''
 open('game/src/js/43b6b-attr81-gpt.js','w').write(s);print(len(A))
