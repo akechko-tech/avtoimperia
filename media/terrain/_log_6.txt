@@ -1,0 +1,12 @@
+==== terrain m81r_namib92 «Дакар» 1992: Китмансхуп — на юг к Спрингбоку (Намибия) 1992
+  point Keetmanshoop -> [-26.5813511, 18.1365242] fallback [-26.5814, 18.1365]
+  point B1 south -> [28.522149, 77.1575138] fallback [-26.85, 18.15]
+  osm nodes 7603 ways 705
+  route 503 nodes -> 3900 points, 31.2 km
+dem Copernicus_DSM_COG_10_S27_00_E018_00_DEM (1533, 880) min 737.0 max 1168.311279296875
+  elev 795.8 .. 992.4 smoothed 796.1 .. 991.9
+  places 1 forest 1 vine 2 water 0 rivers 13 coast 0 rails 8 removed {'reservoir': 5, 'aeroway': 0, 'industrial': 5, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 9 → 6 near + 0 far; cut by year {'late': 0, 'unknown': 3, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('cathedral', 'Собор св. Станислоса'), ('church', 'Церковь Лутеркирч'), ('church', 'Церковь Богоматери'), ('church', 'Церковь'), ('church', 'Церковь Святой Троицы'), ('church', 'Церковь Гереформирд')]
+  cover {1: 0.0, 2: 0.004, 3: 0.002, 4: 0.0}
+  palette {'meadow': [175, 146, 98], 'dry': [196, 161, 108], 'soil': [138, 113, 78], 'n': 5190}
+  -> m81r_namib92.json 267 KB, 3900 points, 2 segments, bridges [] rails 0 coast 0

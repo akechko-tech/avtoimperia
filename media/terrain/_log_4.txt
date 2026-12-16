@@ -1,0 +1,13 @@
+==== terrain m81r_lacrose84 «Дакар»: Каяр — Розовое озеро (финиш у Дакара) 1984
+  point Kayar -> [14.9183011, -17.1193122] fallback [14.9183, -17.1193]
+  point Lac Rose -> [14.8447328, -17.216659] fallback [14.8447, -17.2167]
+  osm nodes 20257 ways 2085
+  route 452 nodes -> 2804 points, 22.43 km
+dem Copernicus_DSM_COG_10_N14_00_W018_00_DEM (987, 1021) min nan max nan
+dem Copernicus_DSM_COG_10_N15_00_W018_00_DEM (54, 1021) min nan max nan
+  elev -5.0 .. 35.7 smoothed -4.5 .. 34.8
+  places 20 forest 13 vine 1 water 25 rivers 0 coast 6 rails 0 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 1, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 11 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 10, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.022, 2: 0.012, 3: 0.017, 4: 0.002}
+  palette {'meadow': [129, 119, 86], 'dry': [179, 150, 107], 'soil': [222, 183, 130], 'n': 3307}
+  -> m81r_lacrose84.json 206 KB, 2804 points, 19 segments, bridges [] rails 0 coast 1
