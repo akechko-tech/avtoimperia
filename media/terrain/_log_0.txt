@@ -1,15 +1,67 @@
-==== terrain m81r_braus30 Ралли Монте-Карло 1930: Л'Эскарен — Коль-де-Брау — Соспель 1930
-  point L'Escarène -> [43.8342052, 7.3556964] fallback [43.8342, 7.3557]
-  point Col de Braus -> [43.8726341, 7.3989276] fallback [43.8717, 7.3967]
-  point Sospel -> [43.8785647, 7.4498235] fallback [43.8786, 7.4498]
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 43033 ways 2165
-  route 1558 nodes -> 2746 points, 21.97 km
-dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (814, 1234) min -1.0482715368270874 max 1973.7138671875
-  elev 346.5 .. 1005.0 smoothed 348.2 .. 1001.9
-  places 18 forest 48 vine 11 water 3 rivers 243 coast 0 rails 32 removed {'reservoir': 5, 'aeroway': 1, 'industrial': 13, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 67 → 25 near + 6 far; cut by year {'late': 1, 'unknown': 13, 'former': 1, 'modern': 2, 'strict': 0, 'noname': 12, 'ruins': 0} [('castle', 'Замок Соспель'), ('fort', 'Крепость св. Роха'), ('fort', 'Форт Сюше'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Оноры'), ('church', 'Церковь св. Михаила'), ('fort', 'Крепость Увраж де Л Агезан'), ('fort', 'Крепость По дю Шам де Тир Д Агезан'), ('church', 'Церковь св. Маргариты'), ('church', 'Церковь св. Елены'), ('chapel', 'Часовня Пенитант Гри'), ('chapel', 'Часовня Святого Креста'), ('chapel', 'Часовня св. Элигия'), ('chapel', 'Часовня св. Роха')]
-  cover {1: 0.552, 2: 0.014, 3: 0.005, 4: 0.054}
-  palette {'meadow': [29, 48, 37], 'dry': [56, 68, 53], 'soil': [92, 95, 77], 'n': 3653}
-  -> m81r_braus30.json 158 KB, 2746 points, 70 segments, bridges ['Пайон', '—'] rails 0 coast 0
+==== terrain m81r_quai34 Ралли Монте-Карло 1934–1937: испытание на набережной Монако 1934
+  point None -> None fallback [43.736442, 7.421999]
+  point None -> None fallback [43.736308, 7.421927]
+  point None -> None fallback [43.736171, 7.421872]
+  point None -> None fallback [43.736029, 7.421841]
+  point None -> None fallback [43.735885, 7.421821]
+  point None -> None fallback [43.735742, 7.421805]
+  point None -> None fallback [43.735598, 7.421792]
+  point None -> None fallback [43.735456, 7.421779]
+  point None -> None fallback [43.735312, 7.421769]
+  point None -> None fallback [43.735168, 7.42176]
+  point None -> None fallback [43.735024, 7.421754]
+  point None -> None fallback [43.734881, 7.421752]
+  point None -> None fallback [43.734737, 7.421757]
+  point None -> None fallback [43.734593, 7.421768]
+  point None -> None fallback [43.73445, 7.421788]
+  point None -> None fallback [43.734308, 7.421818]
+  point None -> None fallback [43.734167, 7.421856]
+  point None -> None fallback [43.734028, 7.421905]
+  point None -> None fallback [43.73389, 7.421961]
+  point None -> None fallback [43.733753, 7.422022]
+  point None -> None fallback [43.733619, 7.42209]
+  point None -> None fallback [43.733486, 7.422166]
+  point None -> None fallback [43.733357, 7.422255]
+  point None -> None fallback [43.733232, 7.422353]
+  point None -> None fallback [43.73311, 7.422458]
+  point None -> None fallback [43.732987, 7.422561]
+  point None -> None fallback [43.732859, 7.422653]
+  point None -> None fallback [43.732718, 7.422688]
+  point None -> None fallback [43.732576, 7.422684]
+  point None -> None fallback [43.732482, 7.422555]
+  point None -> None fallback [43.732586, 7.422428]
+  point None -> None fallback [43.732716, 7.42234]
+  point None -> None fallback [43.732836, 7.422232]
+  point None -> None fallback [43.732953, 7.422116]
+  point None -> None fallback [43.733075, 7.422012]
+  point None -> None fallback [43.733202, 7.421917]
+  point None -> None fallback [43.733335, 7.421841]
+  point None -> None fallback [43.733469, 7.421774]
+  point None -> None fallback [43.733606, 7.421712]
+  point None -> None fallback [43.733743, 7.421652]
+  point None -> None fallback [43.733881, 7.421596]
+  point None -> None fallback [43.734019, 7.42154]
+  point None -> None fallback [43.734158, 7.421488]
+  point None -> None fallback [43.734298, 7.42144]
+  point None -> None fallback [43.734438, 7.421399]
+  point None -> None fallback [43.73458, 7.421364]
+  point None -> None fallback [43.734722, 7.421334]
+  point None -> None fallback [43.734864, 7.421308]
+  point None -> None fallback [43.735032, 7.421282]
+  point None -> None fallback [43.735175, 7.421262]
+  point None -> None fallback [43.735319, 7.421247]
+  point None -> None fallback [43.735463, 7.421237]
+  point None -> None fallback [43.735606, 7.421233]
+  point None -> None fallback [43.73575, 7.421235]
+  point None -> None fallback [43.735893, 7.421241]
+  point None -> None fallback [43.736037, 7.421252]
+  point None -> None fallback [43.736181, 7.421267]
+  point None -> None fallback [43.736322, 7.421293]
+  osm nodes 24813 ways 2659
+dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (669, 892) min -1.1140718460083008 max 1254.985595703125
+  elev 0.4 .. 9.2 smoothed 1.0 .. 8.1
+  places 4 forest 49 vine 13 water 11 rivers 6 coast 29 rails 70 removed {'reservoir': 13, 'aeroway': 16, 'industrial': 14, 'motorway': 0, 'rail_after_year': 12}
+  landmarks 55 → 22 near + 3 far; cut by year {'late': 8, 'unknown': 12, 'former': 0, 'modern': 1, 'strict': 0, 'noname': 7, 'ruins': 0} [('cathedral', 'собор Святого Николая в Монако'), ('palace', 'Княжеский дворец Монако'), ('church', 'Часовня св. Девоты'), ('church', 'Церковь Святого Сердца'), ('fort', 'Форт Антуэн Ер'), ('church', 'Церковь св. Карла'), ('church', 'Святилище св. Иосифа'), ('fort', 'Форт Тет де Шьен'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Мартира'), ('church', 'Церковь Франсискен'), ('church', 'Храм Антуэнист'), ('church', 'Англиканская церковь св. Павла')]
+  cover {1: 0.079, 2: 0.33, 3: 0.002, 4: 0.003}
+  palette {'meadow': [63, 62, 56], 'dry': [159, 143, 126], 'soil': [128, 106, 90], 'n': 118}
+  -> m81r_quai34.json 35 KB, 113 points, 1 segments, bridges [] rails 0 coast 0
