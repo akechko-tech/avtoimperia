@@ -1,29 +1,14 @@
-==== terrain m81r_adrar87 «Дакар»: Атар — плато Адрар (Мавритания) 1987
-  point Atar -> [20.5181943, -13.0543928] fallback [20.5182, -13.0544]
-  point Chinguetti -> [20.4634336, -12.3664837] fallback [20.4634, -12.3665]
-  osm nodes 30110 ways 2218
-  route 649 nodes -> 10481 points, 83.85 km
-dem Copernicus_DSM_COG_10_N20_00_W014_00_DEM (1073, 559) min nan max nan
-dem Copernicus_DSM_COG_10_N20_00_W013_00_DEM (1073, 2646) min nan max nan
-  elev 223.4 .. 737.4 smoothed 223.8 .. 736.8
-  places 14 forest 2 vine 39 water 0 rivers 73 coast 0 rails 2 removed {'reservoir': 0, 'aeroway': 33, 'industrial': 29, 'motorway': 0, 'rail_after_year': 0}
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  landmarks 55 → 19 near + 0 far; cut by year {'late': 0, 'unknown': 4, 'former': 0, 'modern': 18, 'strict': 0, 'noname': 2, 'ruins': 0} [('wall', ''), ('wall', ''), ('wall', ''), ('church', 'Церковь كنيسة'), ('wall', ''), ('fort', 'Форт Саган'), ('wall', ''), ('wall', ''), ('wall', ''), ('wall', ''), ('wall', ''), ('wall', ''), ('wall', ''), ('wall', '')]
-  crop 10481 → 4000 points from 0 score 17.14
-  cover {1: 0.0, 2: 0.006, 3: 0.005, 4: 0.0}
-  palette {'meadow': [250, 193, 126], 'dry': [226, 168, 114], 'soil': [191, 137, 95], 'n': 4762}
-  -> m81r_adrar87.json 282 KB, 4000 points, 8 segments, bridges [] rails 0 coast 0
-==== terrain m81r_oaxaca52 Каррера Панамерикана: Митла — Тотолапам (Тустла — Оахака) 1952
-  point Mitla -> [16.920833, -96.361667] fallback [16.9208, -96.3617]
-  point San Pedro Totolápam -> [16.6661327, -96.3020302] fallback [16.668, -96.306]
-  osm nodes 23546 ways 1641
-  route 592 nodes -> 4183 points, 33.46 km
-dem Copernicus_DSM_COG_10_N16_00_W097_00_DEM (1417, 967) min 831.33154296875 max 2664.447021484375
-  elev 933.6 .. 1939.5 smoothed 934.5 .. 1938.0
-  places 17 forest 9 vine 0 water 18 rivers 72 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 2, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 9 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 2, 'ruins': 1} []
-  crop 4183 → 4000 points from 0 score 13.11
-  cover {1: 0.216, 2: 0.003, 3: 0.011, 4: 0.0}
-  palette {'meadow': [149, 123, 94], 'dry': [100, 81, 64], 'soil': [63, 52, 43], 'n': 5325}
-  -> m81r_oaxaca52.json 310 KB, 4000 points, 47 segments, bridges [] rails 0 coast 0
+==== terrain m81r_karatina74 Сафари 1974: Каратина — Отая (у горы Кения) 1974
+  point Karatina -> [-0.482246, 37.125224] fallback [-0.4822, 37.1252]
+  point Othaya -> [-0.5198857, 36.8298506] fallback [-0.548, 36.943]
+  osm nodes 60490 ways 2671
+  route 822 nodes -> 3958 points, 31.66 km
+dem Copernicus_DSM_COG_10_S01_00_E036_00_DEM (992, 553) min nan max nan
+dem Copernicus_DSM_COG_10_S01_00_E037_00_DEM (992, 794) min nan max nan
+  elev 1543.2 .. 1884.3 smoothed 1546.8 .. 1883.4
+  places 4 forest 14 vine 0 water 8 rivers 17 coast 0 rails 2 removed {'reservoir': 7, 'aeroway': 0, 'industrial': 1, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 5 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  crop 3958 → 2750 points from 0 score 4.0
+  cover {1: 0.006, 2: 0.003, 3: 0.03, 4: 0.0}
+  palette {'meadow': [43, 48, 37], 'dry': [57, 58, 46], 'soil': [82, 75, 59], 'n': 3672}
+  -> m81r_karatina74.json 241 KB, 2750 points, 6 segments, bridges ['Тана Ривер'] rails 0 coast 0

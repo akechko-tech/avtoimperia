@@ -1,26 +1,17 @@
-==== terrain m81r_beigou97 China Rally: Бэйгоу (北沟), Хуайжоу 1997
-  point 北沟村 -> [34.3332829, 109.1798475] fallback [40.4302, 116.544]
-  point 渤海镇 -> [40.413961, 116.4604317] fallback [40.395, 116.479]
-  osm nodes 23018 ways 320
-  route 163 nodes -> 1129 points, 9.03 km
-dem Copernicus_DSM_COG_10_N40_00_E116_00_DEM (720, 1168) min 5.17289924621582 max 1526.699951171875
-  elev 155.0 .. 279.1 smoothed 155.6 .. 276.5
-  places 36 forest 9 vine 0 water 0 rivers 14 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 2, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 120 → 28 near + 6 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 30, 'noname': 10, 'ruins': 0} [('wall', 'Великая Китайская стена'), ('wall', 'Великая Китайская стена'), ('wall', 'Великая Китайская стена'), ('wall', 'Великая Китайская стена'), ('wall', 'Великая Китайская стена'), ('castle', ''), ('wall', 'Великая Китайская стена'), ('wall', ''), ('wall', ''), ('wall', ''), ('wall', ''), ('wall', ''), ('wall', ''), ('gate', 'Терраса')]
-  cover {1: 0.173, 2: 0.029, 3: 0.009, 4: 0.0}
-  palette {'meadow': [44, 62, 49], 'dry': [83, 89, 72], 'soil': [128, 119, 100], 'n': 1512}
-  -> m81r_beigou97.json 111 KB, 1129 points, 15 segments, bridges ['辛营西沟', '龙泉沟'] rails 0 coast 0
-==== terrain m81r_taita73 Сафари: холмы Таита (Мватате — Вунданьи) 1973
-  point Mwatate -> [-3.7051245, 38.2869168] fallback [-3.505, 38.378]
-  point Wundanyi -> [-3.0648564, 38.1805525] fallback [-3.4, 38.363]
-  osm nodes 47562 ways 1215
-  route 836 nodes -> 1945 points, 15.56 km
-dem Copernicus_DSM_COG_10_S04_00_E038_00_DEM (1033, 739) min 638.9225463867188 max 2207.4560546875
-  elev 849.7 .. 1465.2 smoothed 850.0 .. 1464.3
-  places 34 forest 119 vine 0 water 2 rivers 26 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 69, 'motorway': 0, 'rail_after_year': 0}
+==== terrain m81r_riofrio50 Каррера Панамерикана: Сан-Мартин-Тесмелукан — Рио-Фрио (Пуэбла — Мехико) 1950
+  point San Martín Texmelucan -> [19.2659835, -98.424878] fallback [19.284, -98.437]
+  point Río Frío de Juárez -> [19.353938, -98.6708507] fallback [19.3539, -98.6709]
 overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  landmarks 22 → 16 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 1, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', ''), ('church', '')]
-  cover {1: 0.172, 2: 0.033, 3: 0.003, 4: 0.0}
-  palette {'meadow': [55, 70, 52], 'dry': [83, 86, 65], 'soil': [135, 106, 80], 'n': 2600}
-  -> m81r_taita73.json 136 KB, 1945 points, 24 segments, bridges [] rails 0 coast 0
+  osm nodes 55432 ways 8372
+  route 511 nodes -> 3867 points, 30.94 km
+dem Copernicus_DSM_COG_10_N19_00_W099_00_DEM (975, 1545) min 2192.416015625 max 5207.97021484375
+  elev 2250.4 .. 2977.8 smoothed 2251.1 .. 2977.1
+  places 55 forest 12 vine 0 water 8 rivers 222 coast 0 rails 11 removed {'reservoir': 25, 'aeroway': 0, 'industrial': 14, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 28 → 12 near + 0 far; cut by year {'late': 0, 'unknown': 13, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь Мария Магдалена'), ('manor', 'Замок Чаутла'), ('church', 'Церковь'), ('church', 'Церковь Сантисима Тринидад'), ('church', 'Часовня св. Михаила'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь Кармен'), ('church', 'Часовня Христа'), ('church', 'Церковь Сантияго'), ('church', 'Часовня Консепсион'), ('station', 'Вокзал св. Мартина'), ('church', '')]
+  crop 3867 → 2750 points from 0 score 42.33
+  cover {1: 0.003, 2: 0.03, 3: 0.009, 4: 0.0}
+  palette {'meadow': [65, 64, 45], 'dry': [93, 87, 65], 'soil': [140, 126, 101], 'n': 3664}
+  -> m81r_riofrio50.json 261 KB, 2750 points, 11 segments, bridges ['Рио Коцала', 'Рио Атойак'] rails 0 coast 0

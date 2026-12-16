@@ -1,24 +1,13 @@
-==== terrain m81r_arak79 «Дакар»: ущелье Арак (дорога In Salah — Таманрассет) 1979
-  point Arak -> [40.9457517, 32.2386093] fallback [25.259, 3.7697]
-  point N1 south of Arak -> [44.0270984, 58.2486856] fallback [25.0, 3.75]
-  osm nodes 1151 ways 72
-  route 162 nodes -> 1650 points, 13.2 km
-dem Copernicus_DSM_COG_10_N25_00_E003_00_DEM (916, 1075) min 519.3629760742188 max 1248.99462890625
-  elev 585.4 .. 650.4 smoothed 585.9 .. 649.7
-  places 1 forest 0 vine 0 water 2 rivers 4 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 0, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
-  cover {1: 0.0, 2: 0.001, 3: 0.014, 4: 0.0}
-  palette {'meadow': [246, 193, 128], 'dry': [219, 160, 110], 'soil': [198, 144, 100], 'n': 1723}
-  -> m81r_arak79.json 155 KB, 1650 points, 2 segments, bridges [] rails 0 coast 0
-==== terrain m81r_riofrio50 Каррера Панамерикана: Сан-Мартин-Тесмелукан — Рио-Фрио (Пуэбла — Мехико) 1950
-  point San Martín Texmelucan -> [19.2659835, -98.424878] fallback [19.284, -98.437]
-  point Río Frío de Juárez -> [19.353938, -98.6708507] fallback [19.3539, -98.6709]
-  osm nodes 55432 ways 8372
-  route 511 nodes -> 3867 points, 30.94 km
-dem Copernicus_DSM_COG_10_N19_00_W099_00_DEM (975, 1545) min 2192.416015625 max 5207.97021484375
-  elev 2250.4 .. 2977.8 smoothed 2251.1 .. 2977.1
-  places 55 forest 12 vine 0 water 8 rivers 222 coast 0 rails 11 removed {'reservoir': 25, 'aeroway': 0, 'industrial': 14, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 28 → 12 near + 0 far; cut by year {'late': 0, 'unknown': 13, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь Мария Магдалена'), ('manor', 'Замок Чаутла'), ('church', 'Церковь'), ('church', 'Церковь Сантисима Тринидад'), ('church', 'Часовня св. Михаила'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь Кармен'), ('church', 'Часовня Христа'), ('church', 'Церковь Сантияго'), ('church', 'Часовня Консепсион'), ('station', 'Вокзал св. Мартина'), ('church', '')]
-  cover {1: 0.002, 2: 0.023, 3: 0.006, 4: 0.0}
-  palette {'meadow': [37, 43, 32], 'dry': [80, 77, 56], 'soil': [134, 122, 98], 'n': 5093}
-  -> m81r_riofrio50.json 357 KB, 3867 points, 11 segments, bridges ['Рио Коцала', 'Рио Атойак'] rails 0 coast 0
+==== terrain m81r_oaxaca52 Каррера Панамерикана: Митла — Тотолапам (Тустла — Оахака) 1952
+  point Mitla -> [16.920833, -96.361667] fallback [16.9208, -96.3617]
+  point San Pedro Totolápam -> [16.6661327, -96.3020302] fallback [16.668, -96.306]
+  osm nodes 23546 ways 1641
+  route 592 nodes -> 4183 points, 33.46 km
+dem Copernicus_DSM_COG_10_N16_00_W097_00_DEM (1417, 967) min 831.33154296875 max 2664.447021484375
+  elev 933.6 .. 1939.5 smoothed 934.5 .. 1938.0
+  places 17 forest 9 vine 0 water 18 rivers 72 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 2, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 9 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 2, 'ruins': 1} []
+  crop 4183 → 3125 points from 70 score 13.1
+  cover {1: 0.274, 2: 0.003, 3: 0.009, 4: 0.0}
+  palette {'meadow': [150, 123, 94], 'dry': [63, 52, 43], 'soil': [102, 81, 64], 'n': 4165}
+  -> m81r_oaxaca52.json 237 KB, 3125 points, 47 segments, bridges [] rails 0 coast 0
