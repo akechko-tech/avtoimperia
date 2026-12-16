@@ -3,3 +3,5 @@ m81r_lyon47
 m81r_mellaha
 m81r_favorita
 m81r_sudschleife
+m81r_tamagawa
+m81r_ramen
