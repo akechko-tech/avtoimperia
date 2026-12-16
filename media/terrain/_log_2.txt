@@ -1,0 +1,13 @@
+==== terrain m81r_mules31 Ралли Монте-Карло 1931–1933: подъём Мон-де-Мюль (Босолей — Ла-Тюрби) 1931
+  point Riviera Palace, Beausoleil -> [43.744321, 7.4230668] fallback [43.7448, 7.4249]
+  point La Turbie -> [43.7452982, 7.4011252] fallback [43.7447, 7.4002]
+  osm nodes 35550 ways 3222
+  route 145 nodes -> 324 points, 2.59 km
+dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (682, 967) min -1.1140718460083008 max 1357.6904296875
+  elev 181.0 .. 482.8 smoothed 183.1 .. 405.5
+  places 5 forest 69 vine 13 water 13 rivers 16 coast 30 rails 77 removed {'reservoir': 14, 'aeroway': 20, 'industrial': 15, 'motorway': 0, 'rail_after_year': 12}
+  landmarks 61 → 27 near + 4 far; cut by year {'late': 8, 'unknown': 13, 'former': 0, 'modern': 1, 'strict': 0, 'noname': 7, 'ruins': 0} [('cathedral', 'собор Святого Николая в Монако'), ('palace', 'Княжеский дворец Монако'), ('church', 'Церковь св. Михаила'), ('church', 'Святилище св. Иосифа'), ('church', 'Церковь св. Карла'), ('church', 'Церковь Святого Сердца'), ('church', 'Часовня св. Девоты'), ('wall', ''), ('castle', ''), ('fort', 'Форт Антуэн Ер'), ('fort', 'Форт Тет де Шьен'), ('church', 'Святилище Богоматери'), ('church', 'Церковь Франсискен'), ('church', 'Англиканская церковь св. Павла')]
+  cover {1: 0.197, 2: 0.184, 3: 0.002, 4: 0.004}
+  palette {'meadow': [56, 62, 47], 'dry': [98, 93, 74], 'soil': [141, 122, 99], 'n': 432}
+  osm81 dump 2873 ways
+  -> m81r_mules31.json 1154 KB, 324 points, 11 segments, bridges [] rails 3 coast 0

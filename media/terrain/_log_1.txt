@@ -1,0 +1,18 @@
+==== terrain m81r_leques38 Ралли Монте-Карло 1938–1939: Коль-де-Лек — Кастеллан (Route Napoléon) 1938
+  point Taulanne -> [43.869248, 6.4488591] fallback [43.8692, 6.4489]
+  point Col des Lèques -> [43.8654587, 6.4640039] fallback [43.8655, 6.4641]
+  point Castellane -> [43.846459, 6.5134463] fallback [43.8465, 6.5134]
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 26920 ways 1170
+  route 710 nodes -> 1358 points, 10.86 km
+dem Copernicus_DSM_COG_10_N43_00_E006_00_DEM (741, 1115) min 594.6231079101562 max 1922.5555419921875
+  elev 722.6 .. 1147.5 smoothed 724.1 .. 1146.2
+  places 15 forest 58 vine 2 water 7 rivers 122 coast 0 rails 0 removed {'reservoir': 0, 'aeroway': 1, 'industrial': 5, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 37 → 20 near + 6 far; cut by year {'late': 0, 'unknown': 1, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 8, 'ruins': 0} [('gate', 'Башня Орлож'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Виктора'), ('church', 'Церковь Святого Сердца'), ('ruins', 'Часовня св. Петра'), ('wall', ''), ('wall', ''), ('wall', ''), ('gate', 'Ворота Аннонсьяд'), ('wall', ''), ('wall', ''), ('wall', ''), ('church', 'Часовня св. Виктуары'), ('wall', '')]
+  cover {1: 0.464, 2: 0.012, 3: 0.012, 4: 0.0}
+  palette {'meadow': [30, 43, 35], 'dry': [57, 65, 52], 'soil': [103, 102, 83], 'n': 1812}
+  osm81 dump 804 ways
+  -> m81r_leques38.json 518 KB, 1358 points, 35 segments, bridges [] rails 0 coast 0
