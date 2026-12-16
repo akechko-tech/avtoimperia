@@ -100,7 +100,7 @@ function manoeuvre(rc,sk,kind){const me=start(rc,{sk,wet:kind==='lock'}),T=R.trk
   for(let f=0;f<60*6;f++){rKeys.gas=true;tick(1/60);}
   me.tw=[70,70,70,70];twSync(me);twPunct(me,3,T,'nail');me.flat=false;me.dmg=40;me.limp=true;me.svc=1;rKeys.gas=false;let t=0;while(me.svc&&t<60){tick(1/60);t+=1/60;}
   ok(!me.punct&&me.tyre<1&&me.dmg<=22&&!me.limp&&t<60,'🔧 у обочины: все шины новые, кузов '+me.dmg+' %, поломка устранена — за '+t.toFixed(1)+' с ('+me.svcWhat+')');
-  rKeys.gas=true;for(let f=0;f<60*5;f++)tick(1/60);ok(me.vx>4,'после ремонта едет: '+Math.round(me.vx*3.6)+' км/ч');
+  if(Math.abs(me.lat||0)>4){const v=me.vx;respawn(me);me.vx=v;}/* 0.81 · 3D: машина могла уйти с дороги до ремонта (порядок случайных чисел зависит от поля) — ставим на дорогу */rKeys.gas=true;for(let f=0;f<60*5;f++)tick(1/60);ok(me.vx>4,'после ремонта едет: '+Math.round(me.vx*3.6)+' км/ч');
   // поломки: обычная — ремонт у обочины, тяжёлая — сход (а не долгий ремонт)
   seedRnd(11);let fix=0,out=0,maxT=0;for(let i=0;i<400;i++){me.dnf=null;me.stopT=0;me.dmg=0;me.stopLog=[];carFailure(me);if(me.dnf)out++;else if(me.stopT>0){fix++;maxT=Math.max(maxT,me.stopT);}}me.dnf=null;me.stopT=0;
   ok(fix>250&&out/400>0.11&&out/400<0.22&&maxT<(T.cfg.dur||110)*0.13,'поломки своей машины на дороге: ремонт у обочины '+fix+' из 400 (не дольше '+maxT.toFixed(0)+' с), сход '+out+' (тяжёлая поломка на обочине не чинится)');
