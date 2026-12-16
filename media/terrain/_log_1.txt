@@ -1,16 +1,18 @@
-==== terrain m81r_turini55 Ралли Монте-Карло 1955–1956: Ла-Боллен — Коль-де-Тюрини — Пейра-Кава 1955
-  point La Bollène-Vésubie -> [43.9899444, 7.3310809] fallback [43.99056, 7.33167]
-  point Col de Turini -> [43.9775666, 7.3916029] fallback [43.97757, 7.3916]
-  point Peïra-Cava -> [43.9319595, 7.3604376] fallback [43.93196, 7.36044]
-  osm nodes 46434 ways 2018
-  route 1317 nodes -> 2502 points, 20.02 km
-dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (591, 1113) min nan max nan
-dem Copernicus_DSM_COG_10_N44_00_E007_00_DEM (317, 1113) min nan max nan
-  elev 676.9 .. 1641.4 smoothed 680.1 .. 1637.0
-  places 27 forest 241 vine 26 water 4 rivers 502 coast 0 rails 0 removed {'reservoir': 1, 'aeroway': 2, 'industrial': 7, 'motorway': 0, 'rail_after_year': 0}
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-  landmarks 30 → 8 near + 6 far; cut by year {'late': 0, 'unknown': 6, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 1, 'ruins': 3} [('church', 'Церковь св. Лаврентия'), ('fort', 'Крепость Увраж де Фло'), ('fort', 'Крепость Увраж де Гордолон'), ('church', 'Часовня Богоматери'), ('church', 'Часовня Святого Креста'), ('church', 'Церковь св. Понтия'), ('church', 'Часовня Мизерикорд'), ('church', ''), ('church', 'Церковь Кёр-Иммакюле-де-Мари'), ('church', 'Церковь св. Стефана и Коломбана'), ('church', 'Церковь св. Бернарда'), ('church', 'Церковь св. Арну'), ('castle', 'Замок Соспель'), ('chapel', 'Часовня св. Михаила')]
-  cover {1: 0.601, 2: 0.014, 3: 0.005, 4: 0.018}
-  palette {'meadow': [17, 33, 30], 'dry': [35, 51, 42], 'soil': [69, 77, 62], 'n': 2380}
-  osm81 dump 951 ways
-  -> m81r_turini55.json 819 KB, 2502 points, 48 segments, bridges ['Рюиссо де Пердигьера', 'Рюиссо де Арпиа', 'Равен де Иссарт', 'Искль'] rails 0 coast 0
+==== terrain m81r_guiers61 Ралли Монте-Карло 1961: первый спецучасток — Сен-Кристоф-сюр-Гьер — Сен-Лоран-дю-Пон 1961
+  point Saint-Christophe-sur-Guiers -> [45.439, 5.77337] fallback [45.439, 5.7734]
+  point Saint-Laurent-du-Pont -> [45.387632, 5.7344662] fallback [45.3876, 5.7345]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 41235 ways 2519
+  route 222 nodes -> 893 points, 7.14 km
+dem Copernicus_DSM_COG_10_N45_00_E005_00_DEM (841, 1054) min 184.9251251220703 max 2035.3768310546875
+  elev 386.0 .. 422.3 smoothed 387.0 .. 419.4
+  places 50 forest 110 vine 1 water 10 rivers 144 coast 0 rails 0 removed {'reservoir': 11, 'aeroway': 0, 'industrial': 14, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Time-out'>
+  landmarks: overpass fail <HTTPError 504: 'Gateway Time-out'>
+  cover {1: 0.356, 2: 0.037, 3: 0.019, 4: 0.0}
+  palette {'meadow': [34, 58, 42], 'dry': [76, 85, 67], 'soil': [160, 155, 129], 'n': 1162}
+  osm81 dump 1781 ways
+  -> m81r_guiers61.json 869 KB, 893 points, 7 segments, bridges ['Гье Мор'] rails 0 coast 0
