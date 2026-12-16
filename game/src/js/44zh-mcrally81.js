@@ -109,6 +109,25 @@ function mc81Stage(rc){const v=rc&&rc.id==='mcrally'&&MC81_STAGE[rc.y];return v?
 /* Вопрос автора 14.12 «Как было в реальной жизни?» (о куске спецучастка): спецучасток проходили целиком — Тюрини 22–23 км через перевал,
    Куйоль 21–24 км; машины уходили по одной с интервалом, против секундомера; с 1960-х последний горный круг с Тюрини шёл ночью
    («ночь длинных ножей»). Значит: весь спецучасток (длина карты), старт по одному (как уже было), ночью. */
-const MC81_LEN={turini:23952,couillole:24000,braus30:21968,mules31:3344,leques38:12000,quai34:904,m81_monaco_1929:3136,corniche49:22000,turini55:20016,guiers61:7144,ventoux62:15712,chartreuse63:18408,turini64:24328,madone69:11384};
+const MC81_LEN={turini:23952,couillole:24000,braus30:21968,mules31:3344,leques38:12000,quai34:904,m81_monaco_1929:3136,corniche49:21216,turini55:20016,guiers61:7144,ventoux62:15712,chartreuse63:16800,turini64:24328,madone69:11384};
 {const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{const st=c&&rc&&rc.id==='mcrally'&&MC81_STAGE[rc.y];if(st){c.len=MC81_LEN[st];c.fullLen81=MC81_LEN[st];c.stage81=st;}}catch(e){errQuiet(e);}return c;};}
 {const f0=scnFor;scnFor=function(rc){const o=f0.apply(this,arguments);try{if(o&&rc&&rc.id==='mcrally'&&(MC81_STAGE[rc.y]==='turini'||MC81_NIGHT[rc.y]))return Object.assign({},o,{h0:22,night81:1});}catch(e){errQuiet(e);}return o;};}
+/* 0.81 · трассы, 16–17.12: «Дакар», Сафари, Каррера Панамерикана, Гонконг — Пекин, China Rally — настоящие места по ответам ChatGPT
+   (research/0.81/rally/chatgpt/dakar-*.md, safari-panamericana.md, hkbj-chinarally.md). Точные створы спецучастков не найдены — по слову автора 16.12
+   («если реальную схему создать слишком сложно — упрощённая версия, силуэт под игру») участок взят на настоящей дороге/местности этапа:
+   Арак — дорога Ин-Салах — Таманрассет (этапы через Алжир 1979–1985); Тенере — 1983, 1990 (Агадес — Дирку), 1997 (Дакар — Агадес — Дакар);
+   Розовое озеро — финальные участки Мборо — Ретба/Каяр/Лак-Роз 1986, 1988, 1989, 1991, Нуакшот — Дакар 1994–1995, Сен-Луи — Дакар 1999;
+   Адрар (Атар) — Тиджикжа — Шингетти 1987, петля Атар — Атар 1993, Зуэрат — Атар 1996, Тиджикжа — Атар 1998; Китмансхуп — Спрингбок 1992;
+   Сафари — холмы Таита 1973, 1975, 1978, Каратина 1974; Панамерикана — перевал Рио-Фрио (Мехико — Пуэбла) 1950, 1951, 1953, Митла (Тустла — Оахака) 1952, 1954;
+   Гонконг — Пекин — гора Наньгуань (SS2 1993–1995; горы Гуандуна 1985) и Гробницы Мин (финиш 1986, последний SS 1993–1994); China Rally — Бэйгоу, Хуайжоу. */
+const RALLY81_STAGE={
+  dakar:{1979:'arak79',1980:'arak79',1981:'arak79',1982:'arak79',1983:'tenere83',1984:'arak79',1985:'arak79',1986:'lacrose84',1987:'adrar87',1988:'lacrose84',
+    1989:'lacrose84',1990:'tenere83',1991:'lacrose84',1992:'namib92',1993:'adrar87',1994:'lacrose84',1995:'lacrose84',1996:'adrar87',1997:'tenere83',1998:'adrar87',1999:'lacrose84'},
+  safari:{1973:'taita73',1974:'karatina74',1975:'taita73',1978:'taita73'},
+  panam:{1950:'riofrio50',1951:'riofrio50',1952:'oaxaca52',1953:'riofrio50',1954:'oaxaca52'},
+  hkbj81:{1985:'nankun85',1986:'mingtombs86',1987:'mingtombs86',1993:'nankun85',1994:'nankun85',1995:'nankun85',1996:'nankun85'},
+  cnrally81:{1997:'beigou97',1998:'beigou97'}};
+Object.assign(MC81_LEN,{arak79:13200,tenere83:12000,lacrose84:22432,adrar87:32000,namib92:31200,taita73:15560,karatina74:22000,riofrio50:22000,oaxaca52:25000,nankun85:21744,mingtombs86:9664,beigou97:9032});
+function rally81Stage(rc){const T=rc&&RALLY81_STAGE[rc.id],v=T&&T[rc.y];return v||null;}
+{const f0=realIdOf;realIdOf=function(rc){const st=rally81Stage(rc);if(st)return 'm81r_'+st;return f0.apply(this,arguments);};}
+{const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{const st=c&&rally81Stage(rc);if(st&&rc.id!=='panam'){c.len=MC81_LEN[st];c.fullLen81=MC81_LEN[st];c.stage81=st;}}catch(e){errQuiet(e);}return c;};}
