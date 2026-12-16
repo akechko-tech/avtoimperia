@@ -1,67 +1,19 @@
-==== terrain m81r_quai34 Ралли Монте-Карло 1934–1937: испытание на набережной Монако 1934
-  point None -> None fallback [43.736442, 7.421999]
-  point None -> None fallback [43.736308, 7.421927]
-  point None -> None fallback [43.736171, 7.421872]
-  point None -> None fallback [43.736029, 7.421841]
-  point None -> None fallback [43.735885, 7.421821]
-  point None -> None fallback [43.735742, 7.421805]
-  point None -> None fallback [43.735598, 7.421792]
-  point None -> None fallback [43.735456, 7.421779]
-  point None -> None fallback [43.735312, 7.421769]
-  point None -> None fallback [43.735168, 7.42176]
-  point None -> None fallback [43.735024, 7.421754]
-  point None -> None fallback [43.734881, 7.421752]
-  point None -> None fallback [43.734737, 7.421757]
-  point None -> None fallback [43.734593, 7.421768]
-  point None -> None fallback [43.73445, 7.421788]
-  point None -> None fallback [43.734308, 7.421818]
-  point None -> None fallback [43.734167, 7.421856]
-  point None -> None fallback [43.734028, 7.421905]
-  point None -> None fallback [43.73389, 7.421961]
-  point None -> None fallback [43.733753, 7.422022]
-  point None -> None fallback [43.733619, 7.42209]
-  point None -> None fallback [43.733486, 7.422166]
-  point None -> None fallback [43.733357, 7.422255]
-  point None -> None fallback [43.733232, 7.422353]
-  point None -> None fallback [43.73311, 7.422458]
-  point None -> None fallback [43.732987, 7.422561]
-  point None -> None fallback [43.732859, 7.422653]
-  point None -> None fallback [43.732718, 7.422688]
-  point None -> None fallback [43.732576, 7.422684]
-  point None -> None fallback [43.732482, 7.422555]
-  point None -> None fallback [43.732586, 7.422428]
-  point None -> None fallback [43.732716, 7.42234]
-  point None -> None fallback [43.732836, 7.422232]
-  point None -> None fallback [43.732953, 7.422116]
-  point None -> None fallback [43.733075, 7.422012]
-  point None -> None fallback [43.733202, 7.421917]
-  point None -> None fallback [43.733335, 7.421841]
-  point None -> None fallback [43.733469, 7.421774]
-  point None -> None fallback [43.733606, 7.421712]
-  point None -> None fallback [43.733743, 7.421652]
-  point None -> None fallback [43.733881, 7.421596]
-  point None -> None fallback [43.734019, 7.42154]
-  point None -> None fallback [43.734158, 7.421488]
-  point None -> None fallback [43.734298, 7.42144]
-  point None -> None fallback [43.734438, 7.421399]
-  point None -> None fallback [43.73458, 7.421364]
-  point None -> None fallback [43.734722, 7.421334]
-  point None -> None fallback [43.734864, 7.421308]
-  point None -> None fallback [43.735032, 7.421282]
-  point None -> None fallback [43.735175, 7.421262]
-  point None -> None fallback [43.735319, 7.421247]
-  point None -> None fallback [43.735463, 7.421237]
-  point None -> None fallback [43.735606, 7.421233]
-  point None -> None fallback [43.73575, 7.421235]
-  point None -> None fallback [43.735893, 7.421241]
-  point None -> None fallback [43.736037, 7.421252]
-  point None -> None fallback [43.736181, 7.421267]
-  point None -> None fallback [43.736322, 7.421293]
-  osm nodes 24813 ways 2659
-dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (669, 892) min -1.1140718460083008 max 1254.985595703125
-  elev 0.4 .. 9.2 smoothed 1.0 .. 8.1
-  places 4 forest 49 vine 13 water 11 rivers 6 coast 29 rails 70 removed {'reservoir': 13, 'aeroway': 16, 'industrial': 14, 'motorway': 0, 'rail_after_year': 12}
-  landmarks 55 → 22 near + 3 far; cut by year {'late': 8, 'unknown': 12, 'former': 0, 'modern': 1, 'strict': 0, 'noname': 7, 'ruins': 0} [('cathedral', 'собор Святого Николая в Монако'), ('palace', 'Княжеский дворец Монако'), ('church', 'Часовня св. Девоты'), ('church', 'Церковь Святого Сердца'), ('fort', 'Форт Антуэн Ер'), ('church', 'Церковь св. Карла'), ('church', 'Святилище св. Иосифа'), ('fort', 'Форт Тет де Шьен'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Михаила'), ('church', 'Церковь св. Мартира'), ('church', 'Церковь Франсискен'), ('church', 'Храм Антуэнист'), ('church', 'Англиканская церковь св. Павла')]
-  cover {1: 0.084, 2: 0.3, 3: 0.002, 4: 0.003}
-  palette {'meadow': [63, 62, 56], 'dry': [159, 143, 126], 'soil': [128, 106, 90], 'n': 118}
-  -> m81r_quai34.json 35 KB, 113 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81r_corniche49 Ралли Монте-Карло 1949: петля вокруг Монако (силуэт) 1949
+  point Monaco -> [43.7323492, 7.4276832] fallback [43.739, 7.4205]
+  point La Turbie -> [43.7452982, 7.4011252] fallback [43.7449, 7.4002]
+  point Roquebrune-Cap-Martin village -> [43.7652056, 7.4591818] fallback [43.764, 7.46]
+  point Cabbé -> [43.7605602, 7.4567069] fallback [43.759, 7.473]
+  point Monte-Carlo, Larvotto -> [43.7375921, 7.4231643] fallback [43.746, 7.432]
+  osm nodes 55141 ways 4524
+  route 1475 nodes -> 2805 points, 22.44 km
+dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (817, 1177) min -1.1140718460083008 max 1373.37109375
+  elev 2.6 .. 482.8 smoothed 5.3 .. 476.6
+  places 10 forest 112 vine 36 water 14 rivers 36 coast 38 rails 134 removed {'reservoir': 16, 'aeroway': 24, 'industrial': 22, 'motorway': 0, 'rail_after_year': 12}
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 127 → 28 near + 6 far; cut by year {'late': 8, 'unknown': 31, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 9, 'ruins': 0} [('cathedral', 'собор Святого Николая в Монако'), ('castle', 'Замок Гримальди'), ('palace', 'Княжеский дворец Монако'), ('castle', ''), ('church', 'Церковь св. Маргариты'), ('church', 'Церковь св. Михаила'), ('castle', 'Старый замок'), ('church', 'Часовня св. Девоты'), ('church', 'Церковь св. Карла'), ('fort', 'Форт Ревер'), ('church', 'Святилище св. Иосифа'), ('church', 'Церковь Богоматери'), ('fort', 'Форт Антуэн Ер'), ('fort', 'Форт Тет де Шьен')]
+  crop 2805 → 2750 points from 0 score 101.35
+  cover {1: 0.177, 2: 0.097, 3: 0.002, 4: 0.006}
+  palette {'meadow': [57, 63, 50], 'dry': [97, 94, 76], 'soil': [142, 128, 106], 'n': 3460}
+  osm81 dump 3943 ways
+  -> m81r_corniche49.json 1764 KB, 2750 points, 42 segments, bridges [] rails 3 coast 4
