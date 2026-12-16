@@ -23,6 +23,20 @@ NATW = [(r'британ|англичан|английск|шотланд|вал�
         (r'польск|поляк', 'pl'), (r'венгер|венгр', 'hu'), (r'советск', 'su'), (r'португал', 'pt'), (r'ирланд', 'ie'),
         (r'монегаск', 'mc'), (r'сиамск|таиланд|тайск', 'th'), (r'гонконг', 'hk'), (r'макао|макаоск', 'mo'), (r'китайск', 'cn'),
         (r'уругвай', 'uy'), (r'чилий', 'cl'), (r'венесуэл', 've'), (r'колумби', 'co'), (r'марокк', 'ma'), (r'родези', 'rh')]
+# 0.81 · трассы, 17.12 (замечание сессии «0.81 · 3D»): ссылка истории бывает на страницу напарника по экипажу
+# (у Бернара Салама, Валентина Бертапеля, Мишеля Нёгартена — Thierry Perrier). Латиница берётся из ссылки, только если
+# фамилия из истории (первые слова до «—») начинается с той же буквы, что одно из слов латинского имени.
+LAT1 = {'а':'aeo','б':'b','в':'vw','г':'ghk','д':'dj','е':'eyj','ё':'yjo','ж':'zjg','з':'zs','и':'iye','й':'yji','к':'kcqx','л':'l','м':'m',
+        'н':'n','о':'oa','п':'p','р':'r','с':'sc','т':'t','у':'uwo','ф':'fp','х':'hkjc','ц':'tcz','ч':'ctk','ш':'s','щ':'s','э':'eahi','ю':'yju','я':'yji'}
+def lat_ok81(bio, lat):
+    import unicodedata
+    h = re.sub(r'\([^()]*\)|«[^»]*»', ' ', bio)
+    h = re.split(r'\s[—–-]\s|,|;|\(', h)[0].split()
+    if not h: return False
+    sur = h[-1].split('-')[0].lower()
+    if not sur or sur[0] not in LAT1: return True   # имя не кириллицей — проверить нечем
+    w = [unicodedata.normalize('NFKD', x).encode('ascii', 'ignore').decode().lower() for x in lat.split()]
+    return any(x and x[0] in LAT1[sur[0]] for x in w)
 def clean(t):
     t = re.sub(r'\s*\([^()]*(p80_|pj80_|дубль|запис[иь] в списке)[^()]*\)', '', t)
     t = re.sub(r'\s+', ' ', t).strip()
@@ -37,10 +51,28 @@ for f in sorted(glob.glob(os.path.join(D, 'bio_*.tsv'))):
         m = re.search(r'en\.wikipedia\.org/wiki/([^\s#?|,;]+)', src)
         if m:
             t = urllib.parse.unquote(m.group(1)).replace('_', ' ')
-            if not re.match(r'^\d{4} ', t): LAT.setdefault(i, re.sub(r'\s*\(.*?\)', '', t))
+            t = re.sub(r'\s*\(.*?(\)|$)', '', t).strip()
+            if not re.match(r'^\d{4} ', t) and lat_ok81(bio, t): LAT.setdefault(i, t)
         first = bio[:200].lower()   # первая фраза (в «S. F. Edge» точка — не конец фразы); берём самое раннее упоминание
         hits = [(m.start(), cc) for pat, cc in NATW for m in [re.search(pat, first)] if m]
         if hits: NAT[i] = min(hits)[1]
+
+# одна латиница у людей с разными фамилиями (ссылка на напарника, Лука Друди — David Donohue): оставить ближайшего по звучанию
+TR81 = dict(zip('абвгдеёжзийклмнопрстуфхцчшщыэюя', ['a','b','v','g','d','e','e','zh','z','i','y','k','l','m','n','o','p','r','s','t','u','f','kh','ts','ch','sh','sch','y','e','yu','ya']))
+def sur81(bio):
+    h = re.sub(r'\([^()]*\)|«[^»]*»', ' ', bio)
+    h = re.split(r'\s[—–-]\s|,|;|\(', h)[0].split()
+    return h[-1].lower() if h else ''
+import difflib
+_by = {}
+for _i, _t in LAT.items(): _by.setdefault(_t, []).append(_i)
+for _t, _ids in _by.items():
+    SN = {i: sur81(BIO[i][0]) for i in _ids}
+    if len(set(SN.values())) < 2: continue
+    sc = {i: difflib.SequenceMatcher(None, ''.join(TR81.get(c, c) for c in SN[i]), _t.lower()).ratio() for i in _ids}
+    best = max(sc.values())
+    for i in _ids:
+        if sc[i] < best and SN[i] != SN[max(sc, key=sc.get)]: del LAT[i]
 
 # --- титулы: [фамилия латиницей, первая буква имени, что, год]
 def norm(s): return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower().strip()
