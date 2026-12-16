@@ -2,6 +2,8 @@
   point L'Escarène -> [43.8342052, 7.3556964] fallback [43.8342, 7.3557]
   point Col de Braus -> [43.8726341, 7.3989276] fallback [43.8717, 7.3967]
   point Sospel -> [43.8785647, 7.4498235] fallback [43.8786, 7.4498]
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
   osm nodes 43033 ways 2165
   route 1558 nodes -> 2746 points, 21.97 km
 dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (814, 1234) min -1.0482715368270874 max 1973.7138671875
@@ -10,5 +12,4 @@ dem Copernicus_DSM_COG_10_N43_00_E007_00_DEM (814, 1234) min -1.0482715368270874
   landmarks 67 → 25 near + 6 far; cut by year {'late': 1, 'unknown': 13, 'former': 1, 'modern': 2, 'strict': 0, 'noname': 12, 'ruins': 0} [('castle', 'Замок Соспель'), ('fort', 'Крепость св. Роха'), ('fort', 'Форт Сюше'), ('church', 'Церковь св. Петра'), ('church', 'Церковь св. Оноры'), ('church', 'Церковь св. Михаила'), ('fort', 'Крепость Увраж де Л Агезан'), ('fort', 'Крепость По дю Шам де Тир Д Агезан'), ('church', 'Церковь св. Маргариты'), ('church', 'Церковь св. Елены'), ('chapel', 'Часовня Пенитант Гри'), ('chapel', 'Часовня Святого Креста'), ('chapel', 'Часовня св. Элигия'), ('chapel', 'Часовня св. Роха')]
   cover {1: 0.552, 2: 0.014, 3: 0.005, 4: 0.054}
   palette {'meadow': [29, 48, 37], 'dry': [56, 68, 53], 'soil': [92, 95, 77], 'n': 3653}
-  osm81 dump 1699 ways
-  -> m81r_braus30.json 1279 KB, 2746 points, 70 segments, bridges ['Пайон', '—'] rails 0 coast 0
+  -> m81r_braus30.json 158 KB, 2746 points, 70 segments, bridges ['Пайон', '—'] rails 0 coast 0
