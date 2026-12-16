@@ -275454,7 +275454,7 @@
    "kind": "road",
    "pop": 0.2,
    "popmin": 0.2,
-   "maxkm": 32,
+   "maxkm": 22,
    "ru": {
     "Karatina": "Каратина",
     "Othaya": "Отая"
@@ -275486,7 +275486,7 @@
    "kind": "road",
    "pop": 0.2,
    "popmin": 0.2,
-   "maxkm": 32,
+   "maxkm": 22,
    "ru": {
     "San Martín Texmelucan": "Сан-Мартин-Тесмелукан",
     "Río Frío de Juárez": "Рио-Фрио",
@@ -275519,7 +275519,7 @@
    "kind": "road",
    "pop": 0.2,
    "popmin": 0.2,
-   "maxkm": 32,
+   "maxkm": 25,
    "ru": {
     "Mitla": "Митла",
     "Oaxaca": "Оахака",
