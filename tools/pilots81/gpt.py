@@ -8,7 +8,7 @@ P=dict(re.findall(r'"?([a-z_0-9]+)"?:"(\d{18})"',open('game/src/js/43b6-attr81-d
 # Рейтинг звёзд по весу достижений (tools/pilots81/weight/score2.py → research/0.81/drivers/weight/newrating2.json, слово автора 16.12):
 # среднее девяти = новый рейтинг, плоский профиль растягивается до разброса ±5 (не больше чем вдвое), форма — от ChatGPT.
 NR=json.load(open('research/0.81/drivers/weight/newrating2.json'))
-# Остальные пилоты, чей рейтинг по протоколам был занижен (Алези 52 и др.): поднимаются по тому же счёту (tools/pilots81/weight/mapall.py)
+# Остальные пилоты — по тем же баллам (tools/pilots81/weight/mapall2.py): из протоколов — порядок внутри эпохи по баллам, рейтинги эпохи прежние; уровня звёзд — по таблице звёзд; заданные вручную — только вверх
 UP=json.load(open('research/0.81/drivers/weight/others_up.json'))
 A={}
 for f in sorted(glob.glob('research/0.81/drivers/attrs_gpt*.tsv')):
