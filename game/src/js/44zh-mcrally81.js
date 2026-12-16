@@ -80,11 +80,19 @@ function mcScore81(s,rc,res,info){const D=mc81Y(rc),L=mcCities80(rc),era=mcEra81
    тоже: местность карты собрана к 1965 году) решающие испытания шли у Монако (набережная, трасса Гран-при, Мон-де-Мюль, Эз) — там остаётся трасса игры. */
 const MC81_STAGE={1965:'turini',1967:'turini',1968:'turini',1970:'turini',1971:'turini',1972:'turini',1973:'turini',1975:'turini',1976:'couillole'};
 for(let y=1978;y<=1999;y++)MC81_STAGE[y]='turini';
+/* 0.81 · трассы, 16.12 (ответ ChatGPT по запросу claude/zapros-chatgpt-ralli-trassy.md, research/0.81/rally/chatgpt/mc-1930-1939.md):
+   1930 — регулярность по горному «Circuit du Col de Braus» (160 км в программе): участок через перевал Брау, D2204, Л'Эскарен — Соспель;
+   1931–1933 — подъём Мон-де-Мюль (Босолей — развилка с Гранд-Корниш, 3 км, Motor Sport 1932);
+   1938–1939 — альпийская регулярность через Коль-де-Лек (N85, ныне D4085): 1939 — Баррем — Коль-де-Лек — Кастеллан, 8 миль.
+   1934–1937 — решающими были испытания на набережной Монако (манёвры, «восьмёрка», разгон и торможение) — горного участка нет;
+   по слову автора 16.12 («если реальную схему создать слишком сложно — упрощённая версия, силуэт, адаптированный под игру»)
+   — силуэт: по набережной к шпильке у Газометра и обратно по бульвару Альбера I, 0,9 км. */
+Object.assign(MC81_STAGE,{1934:'quai34',1935:'quai34',1936:'quai34',1937:'quai34',1930:'braus30',1931:'mules31',1932:'mules31',1933:'mules31',1938:'leques38',1939:'leques38'});
 function mc81Stage(rc){return rc&&rc.id==='mcrally'&&MC81_STAGE[rc.y]?'m81r_'+MC81_STAGE[rc.y]:null;}
 {const f0=realIdOf;realIdOf=function(rc){const st=mc81Stage(rc);if(st)return st;return f0.apply(this,arguments);};}
 /* Вопрос автора 14.12 «Как было в реальной жизни?» (о куске спецучастка): спецучасток проходили целиком — Тюрини 22–23 км через перевал,
    Куйоль 21–24 км; машины уходили по одной с интервалом, против секундомера; с 1960-х последний горный круг с Тюрини шёл ночью
    («ночь длинных ножей»). Значит: весь спецучасток (длина карты), старт по одному (как уже было), ночью. */
-const MC81_LEN={turini:23952,couillole:24000};
+const MC81_LEN={turini:23952,couillole:24000,braus30:21968,mules31:3344,leques38:12000,quai34:904};
 {const f0=trackCfg;trackCfg=function(rc){const c=f0.apply(this,arguments);try{const st=c&&rc&&rc.id==='mcrally'&&MC81_STAGE[rc.y];if(st){c.len=MC81_LEN[st];c.fullLen81=MC81_LEN[st];c.stage81=st;}}catch(e){errQuiet(e);}return c;};}
 {const f0=scnFor;scnFor=function(rc){const o=f0.apply(this,arguments);try{if(o&&rc&&rc.id==='mcrally'&&MC81_STAGE[rc.y]==='turini')return Object.assign({},o,{h0:22,night81:1});}catch(e){errQuiet(e);}return o;};}
