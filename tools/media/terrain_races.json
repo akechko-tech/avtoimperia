@@ -272417,8 +272417,8 @@
    "host": "mc",
    "kind": "line",
    "closed": false,
-   "pop": 1.0,
-   "popmin": 1.0,
+   "pop": 0.6,
+   "popmin": 0.6,
    "pts": [
     {
      "ll": [
