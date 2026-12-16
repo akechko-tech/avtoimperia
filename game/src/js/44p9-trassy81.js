@@ -96,6 +96,10 @@ const REAL_PLACE81=[
   {re:/Savannah-Effingham/i,y0:1911,y1:1911,id:'m81r_savannah11'},
   // Гран-при Бельгии 1946, Буа-де-ла-Камбр: круг по улицам из Historicar № 48 (Roosevelt, Brésil, Sapinière, Flore, Cérès) — 3,64 км против 3,7 по паспорту
   {re:/Bois de la Cambre/i,y0:1946,y1:1946,id:'m81r_cambre46'},
+  // Coupe Florio 1927 (Сен-Бриё): по карте-открытке Toneline 1927 года и 8W — Rue Paul Bert, Гуэдик, Rue de Paris, старая RN12 через Лангё, Rue du Chemin Noé, Круа-Жиба, Трегё — 13,6 км против 13,406
+  {re:/^Saint-Brieuc$/i,y0:1927,y1:1927,id:'m81r_florio27'},
+  // Гран-при Рима 1928–1929, Tre Fontane: Via Ostiense — Via delle Tre Fontane — Via Laurentina — Via di Acqua Acetosa Ostiense — Via di Decima (хроника 1928 года, GdeCarli) — 13,2 км против 13,05
+  {re:/Tre Fontane/i,y0:1928,y1:1929,id:'m81r_trefontane28'},
   {re:/^Pau$/i,y0:1930,y1:1930,id:'m81r_pau30'},{re:/Vram/i,y0:1933,y1:1933,id:'m81r_vram33'},{re:/Råbelöv|Rabelov/i,y0:1955,y1:1961,id:'m81r_rabelov'},
   {re:/Bremgarten/i,y0:1934,y1:1954,id:'m81r_bremgarten'},{re:/Boavista/i,y0:1958,y1:1960,id:'m81r_boavista'},{re:/Ain-Diab/i,y0:1958,y1:1958,id:'m81r_aindiab'},
   {re:/Fiera Campionaria/i,y0:1947,y1:1947,id:'m81r_fiera47',other:[1947,1947]},{re:/Livorno|Montenero/i,y0:1937,y1:1937,id:'m81r_livorno37'},
