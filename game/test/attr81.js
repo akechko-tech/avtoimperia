@@ -3,10 +3,11 @@ require('./harness.js')(`
 setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};auRaceTick=()=>{};auRaceStop=()=>{};
 let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad++;};
 // ---------- данные и карточка ----------
-let rng=0,card=0,dev=0,n=0;DRIVERS.forEach(d=>{const a=drvAttr81(d);if(ATTR81_K.every(k=>a[k]>=12&&a[k]<=99))rng++;if(lic81CardHTML(d).includes('a81box'))card++;if(DRV81A[d.id]){n++;if(Math.abs(a.avg-a.ovr)<=9)dev++;}});
+let rng=0,card=0,dev=0,n=0;DRIVERS.forEach(d=>{const a=drvAttr81(d);if(ATTR81_K.every(k=>a[k]>=12&&a[k]<=99))rng++;if(lic81CardHTML(d).includes('a81box'))card++;if(DRV81A[d.id]&&!DRV81A_GPT[d.id]){n++;if(Math.abs(a.avg-a.ovr)<=9)dev++;}});
 ok(rng===DRIVERS.length,'девять параметров 12–99 у всех '+DRIVERS.length+' пилотов');
 ok(card===DRIVERS.length,'рейтинг и параметры на карточке у всех');
-ok(dev>=n*0.97,'среднее девяти — у мастерства (±9) у '+dev+' из '+n);
+ok(dev>=n*0.97,'среднее девяти — у мастерства (±9) у '+dev+' из '+n+' (без оценок ChatGPT)');
+ok(Object.keys(DRV81A_GPT).every(id=>DRIVERS.some(d=>d.id===id)&&DRV81A[id]===DRV81A_GPT[id]),'оценки ChatGPT стоят у '+Object.keys(DRV81A_GPT).length+' пилотов');
 // ---------- расчёт: в среднем пилот так же силён, сильные остаются сильными ----------
 const SP=DRIVERS.filter(d=>d.from<2000&&!d.tester).slice();
 ['circuit','oval','road','endurance','rally','hill'].forEach(t=>{const rc=RACES.find(r=>r.t===t&&r.y>=1950)||RACES.find(r=>r.t===t);let s=0,mx=0;

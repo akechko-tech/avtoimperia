@@ -81,7 +81,7 @@ const CTX81={rc:null};
 function attr81Col(v){return v>=85?'#3fb26b':v>=72?'#8fbf3a':v>=58?'#e0a526':'#d8643a';}
 function attr81Box(d){const a=drvAttr81(d);if(!a)return '';
   return `<div class="a81box"><div class="a81ovr"><em>${a.ovr}</em><span>рейтинг</span></div><div class="a81g">${ATTR81.map(([k,n])=>
-    `<div class="a81"><span>${n}</span><i><b style="width:${a[k]}%;background:${attr81Col(a[k])}"></b></i><em>${a[k]}</em></div>`).join('')}</div></div>`;}
+    `<div class="a81"><span>${n}</span><i><b style="width:${a[k]}%;background:${attr81Col(a[k])}"></b></i><em>${a[k]}</em></div>`).join('')}<div class="a81src">${typeof DRV81A_GPT!=='undefined'&&DRV81A_GPT[d.id]?'оценка ChatGPT по фактам карьеры':'оценка игры по протоколам гонок'}</div></div></div>`;}
 {const f0=lic81CardHTML;lic81CardHTML=function(d){const h=f0.apply(this,arguments);try{const x=attr81Box(d);return x?h.replace('<div class="lic81-f">',x+'<div class="lic81-f">'):h;}catch(e){errQuiet(e);return h;}};}
 try{if(typeof document!=='undefined'&&!document.getElementById('a81css')){const st=document.createElement('style');st.id='a81css';
   st.textContent=`.a81box{display:flex;gap:8px;align-items:flex-start;margin:8px 0 4px}.a81ovr{flex:0 0 44px;text-align:center;border:1.5px solid currentColor;border-radius:6px;padding:3px 0;opacity:.9}
@@ -89,4 +89,4 @@ try{if(typeof document!=='undefined'&&!document.getElementById('a81css')){const 
 .a81g{flex:1;display:grid;grid-template-columns:1fr;gap:2px}.a81{display:grid;grid-template-columns:auto 1fr 18px;align-items:center;gap:5px;font-size:9.5px;line-height:1.2;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .a81 span{min-width:78px}.lic81.c90 .a81box{margin-bottom:44px}
 .a81 span{white-space:nowrap;opacity:.85}.a81 i{display:block;height:6px;border-radius:3px;background:rgba(128,128,128,.25);overflow:hidden}.a81 b{display:block;height:100%;border-radius:3px}
-.a81 em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}`;(document.head||document.documentElement).appendChild(st);}}catch(e){errQuiet(e);}
+.a81src{font-size:8px;opacity:.6;text-align:right;margin-top:1px}.a81 em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}`;(document.head||document.documentElement).appendChild(st);}}catch(e){errQuiet(e);}
