@@ -6,7 +6,8 @@ const rc32=RACES.find(r=>r.id==='mcrally'&&r.y===1932);
 {const L=mcCities80(rc32);ok(L.some(c=>c[0]==='Умео'&&c[5]===57)&&L.some(c=>c[0]==='Афины')&&!L.some(c=>c[0]==='Стокгольм'),'1932: старты года — '+L.map(c=>c[0]+(c[5]?' ('+c[5]+')':'')).join(', ')+'; Стокгольма нет');}
 {newGame('volvo','se','T','normal');const s=G;s.y=1932;s.m=0;const F=raceField(rc32,s,1,[]);ok(F.filter(e=>!e.you).some(e=>/Vasselle/.test(e.drvName||'')),'поле 1932 — участники ралли года (Vasselle)');
   ok(!F.some(e=>/Караччола|Caracciola/.test(e.drvName||'')),'Караччолы в ралли 1932 нет');}
-ok(trackCfg(rc32).len>=4000,'участок ралли длиннее: '+trackCfg(rc32).len+' м');
+/* 0.81 · трассы, 16.12: у 1932 года — настоящий участок (подъём Мон-де-Мюль, 3,3 км); без карты года — прежнее правило «длиннее 4 км» */
+{const c=trackCfg(rc32);ok(c.stage81?c.len===MC81_LEN[c.stage81]:c.len>=4000,'участок ралли: '+c.len+' м'+(c.stage81?' (настоящий: '+c.stage81+')':''));}
 // зачёт по очкам: место — по очкам; игрок с лучшим временем из Умео — первый; все годы 1924–1965 — порядок без нарушений
 {newGame('volvo','se','T','normal');const s=G;s.cash=1e8;s.models.forEach(m=>m.status='prod');let bad=0,n=0,firstMe=0,tries=0;
   RACES.filter(r=>r.id==='mcrally'&&mcPts81(r)).forEach(rc=>{s.y=rc.y;s.m=rc.m;const L=mcCities80(rc);s.mc80={};s.mc80[rc.key]=L[0][0];
