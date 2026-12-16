@@ -3,8 +3,6 @@
   point None -> None fallback [32.905, 13.25]
   point None -> None fallback [32.895, 13.31]
   point None -> None fallback [32.87, 13.3]
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
   osm nodes 51242 ways 8256
 dem Copernicus_DSM_COG_10_N32_00_E013_00_DEM (760, 989) min -9.551236152648926 max 104.10335540771484
   elev -2.3 .. 19.8 smoothed -1.6 .. 18.3

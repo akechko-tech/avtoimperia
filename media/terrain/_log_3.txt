@@ -1,15 +1,30 @@
-==== terrain m81r_sudschleife Южная петля Нюрбургринга 1928 (7,75 км) 1928
-  point None -> None fallback [50.335, 6.945]
-  point None -> None fallback [50.3, 6.925]
-  point None -> None fallback [50.3, 6.955]
-  point None -> None fallback [50.33, 6.96]
-  osm nodes 58054 ways 6066
-dem Copernicus_DSM_COG_10_N50_00_E006_00_DEM (773, 510) min nan max nan
-dem Copernicus_DSM_COG_10_N50_00_E007_00_DEM (773, 244) min nan max nan
-  elev 493.2 .. 625.0 smoothed 507.4 .. 620.4
-  places 19 forest 985 vine 2 water 14 rivers 342 coast 0 rails 0 removed {'reservoir': 15, 'aeroway': 4, 'industrial': 18, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 40 → 19 near + 1 far; cut by year {'late': 2, 'unknown': 3, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 10, 'ruins': 1} [('castle', 'Замок Мотте Кассельсбург'), ('ruins', 'Замок Нюрбург'), ('church', 'Церковь св. Николая'), ('church', 'Церковь св. Георгия'), ('church', 'Церковь св. Финкентиуса и Николая'), ('church', 'Церковь св. Хризантиуса'), ('church', ''), ('church', 'Церковь св. Донатуса'), ('church', 'Церковь св. Власия'), ('church', 'Церковь Благодати'), ('church', 'Церковь св. Иосифа'), ('church', ''), ('chapel', 'Часовня св. Марии Магдалины'), ('chapel', 'Часовня Шмерцхафтен Муттер Готтес')]
-  cover {1: 0.581, 2: 0.027, 3: 0.001, 4: 0.001}
-  palette {'meadow': [45, 66, 51], 'dry': [21, 39, 36], 'soil': [90, 93, 79], 'n': 1135}
-  osm81 dump 2984 ways
-  -> m81r_sudschleife.json 1304 KB, 1120 points, 19 segments, bridges [] rails 0 coast 0
+==== terrain m81r_ramen Рэмен (Даларна), зимняя гонка 1931–1936 (46 км) 1931
+  point Rämshyttan, Ludvika, Dalarna, Sweden -> [60.3190079, 15.1999889] fallback None
+  point Ulvshyttan, Ludvika, Dalarna, Sweden -> None fallback None
+  point skipped (не найдено) Ulvshyttan, Ludvika, Dalarna, Sweden
+  point Skenshyttan, Ludvika, Dalarna, Sweden -> None fallback None
+  point skipped (не найдено) Skenshyttan, Ludvika, Dalarna, Sweden
+  point Koppslahyttan, Ludvika, Dalarna, Sweden -> None fallback None
+  point skipped (не найдено) Koppslahyttan, Ludvika, Dalarna, Sweden
+  point Halvarsgårdarna, Ludvika, Dalarna, Sweden -> None fallback None
+  point skipped (не найдено) Halvarsgårdarna, Ludvika, Dalarna, Sweden
+  point Selinäs, Ludvika, Dalarna, Sweden -> None fallback None
+  point skipped (не найдено) Selinäs, Ludvika, Dalarna, Sweden
+  point Flöda, Ludvika, Dalarna, Sweden -> None fallback None
+  point skipped (не найдено) Flöda, Ludvika, Dalarna, Sweden
+  point Idkerberget, Ludvika, Dalarna, Sweden -> None fallback None
+  point skipped (не найдено) Idkerberget, Ludvika, Dalarna, Sweden
+  point Tuna-Hästberg, Ludvika, Dalarna, Sweden -> [60.3330664, 15.1952502] fallback None
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 11991 ways 1279
+  route 59 nodes -> 396 points, 3.17 km
+dem Copernicus_DSM_COG_10_N60_00_E015_00_DEM (702, 652) min 134.4287872314453 max 499.41790771484375
+  elev 240.6 .. 260.2 smoothed 241.5 .. 256.3
+  places 5 forest 79 vine 0 water 39 rivers 32 coast 0 rails 12 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 1, 'motorway': 0, 'rail_after_year': 1}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.55, 2: 0.007, 3: 0.114, 4: 0.0}
+  palette {'meadow': [21, 39, 37], 'dry': [35, 52, 46], 'soil': [51, 65, 55], 'n': 462}
+  -> m81r_ramen.json 41 KB, 396 points, 1 segments, bridges [] rails 0 coast 0

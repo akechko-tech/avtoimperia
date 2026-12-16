@@ -3,15 +3,11 @@
   point None -> None fallback [45.716, 4.905]
   point None -> None fallback [45.735, 4.925]
   point None -> None fallback [45.722, 4.885]
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
   osm nodes 157714 ways 19381
 dem Copernicus_DSM_COG_10_N45_00_E004_00_DEM (719, 951) min nan max nan
 dem Copernicus_DSM_COG_10_N45_00_E005_00_DEM (719, 182) min nan max nan
   elev 175.4 .. 218.0 smoothed 177.0 .. 214.7
   places 7 forest 209 vine 9 water 80 rivers 32 coast 0 rails 463 removed {'reservoir': 59, 'aeroway': 165, 'industrial': 207, 'motorway': 0, 'rail_after_year': 0}
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 504: 'Gateway Timeout'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
   landmarks 177 → 28 near + 6 far; cut by year {'late': 9, 'unknown': 41, 'former': 0, 'modern': 11, 'strict': 0, 'noname': 7, 'ruins': 1} [('fort', 'Форт Брон'), ('church', 'Церковь св. Жеаны'), ('church', 'Церковь Богоматери'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Дионисия'), ('church', 'Церковь Пер Шеврье'), ('wall', ''), ('wall', ''), ('church', 'Церковь Иммакюлее-Консептьон'), ('wall', ''), ('church', 'Церковь Богоматери'), ('wall', ''), ('church', 'Церковь св. Стефана'), ('wall', '')]
   cover {1: 0.041, 2: 0.26, 3: 0.02, 4: 0.001}
   palette {'meadow': [56, 67, 54], 'dry': [98, 96, 79], 'soil': [146, 139, 119], 'n': 1490}

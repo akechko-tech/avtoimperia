@@ -3,17 +3,12 @@
   point None -> None fallback [38.17, 13.335]
   point None -> None fallback [38.168, 13.355]
   point None -> None fallback [38.142, 13.36]
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
-  osm nodes 34465 ways 5361
+  osm nodes 35632 ways 5583
 dem Copernicus_DSM_COG_10_N38_00_E013_00_DEM (756, 889) min -5.020437717437744 max 1043.7113037109375
   elev 17.7 .. 525.9 smoothed 31.3 .. 312.7
-  places 1 forest 68 vine 22 water 30 rivers 0 coast 3 rails 77 removed {'reservoir': 12, 'aeroway': 15, 'industrial': 10, 'motorway': 0, 'rail_after_year': 0}
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  places 1 forest 68 vine 22 water 30 rivers 0 coast 3 rails 80 removed {'reservoir': 12, 'aeroway': 15, 'industrial': 10, 'motorway': 0, 'rail_after_year': 0}
   landmarks 143 → 28 near + 6 far; cut by year {'late': 1, 'unknown': 27, 'former': 3, 'modern': 3, 'strict': 0, 'noname': 8, 'ruins': 0} [('castle', 'Замок Маре'), ('gate', 'Ворота Леони'), ('palace', 'Дворец Касале Марраффа'), ('church', 'Святилище св. Росалии'), ('church', 'Церковь Вилла София'), ('church', 'Церковь'), ('church', 'Церковь'), ('church', 'Церковь'), ('church', 'Церковь св. Михаила'), ('ruins', 'Башня Ротоло'), ('church', 'Церковь св. Росалии'), ('church', 'Церковь св. Марии'), ('church', 'Церковь'), ('church', 'Церковь св. Франциска')]
-  cover {1: 0.195, 2: 0.001, 3: 0.001, 4: 0.014}
+  cover {1: 0.196, 2: 0.001, 3: 0.001, 4: 0.014}
   palette {'meadow': [63, 64, 54], 'dry': [118, 104, 85], 'soil': [165, 145, 122], 'n': 1299}
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm81 dump 9046 ways
-  -> m81r_favorita.json 2543 KB, 976 points, 5 segments, bridges [] rails 0 coast 0
+  osm81 dump 9256 ways
+  -> m81r_favorita.json 2607 KB, 976 points, 5 segments, bridges [] rails 0 coast 0
