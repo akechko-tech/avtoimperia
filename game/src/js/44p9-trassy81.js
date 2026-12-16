@@ -114,6 +114,10 @@ const REAL_PLACE81=[
   {re:/Altoona Speedway/i,y0:1923,y1:1931,id:'m81r_altoona'},{re:/Rockingham Park/i,y0:1925,y1:1928,id:'m81r_rockingham'},
   {re:/Culver City Speedway/i,y0:1924,y1:1927,id:'m81r_culver'},{re:/Charlotte Speedway/i,y0:1924,y1:1927,id:'m81r_charlotte'},
   {re:/Fresno Speedway/i,y0:1920,y1:1927,id:'m81r_fresno'},
+  // Гальвес, круг № 2 1953–1955 (racingcircuits.info): по нынешним дорожкам — 3,38 км против 3,912, связка Mixtos — Cajón перестроена — «карта другого года»
+  {re:/17 de Octubre/i,y0:1953,y1:1955,id:'m81r_galvez2',other:[1953,1955]},
+  // Circuito di Brescia 1907 (Coppa Florio, Coppa della Velocità) по карте Bonhams: Брешиа — Лонато — Кастильоне — Монтикьяри — Кастенедоло, 65 км против 60
+  {re:/^Brescia$|Circuito di Brescia/i,y0:1907,y1:1907,id:'m81r_brescia07'},
   {re:/^Pau$/i,y0:1930,y1:1930,id:'m81r_pau30'},{re:/Vram/i,y0:1933,y1:1933,id:'m81r_vram33'},{re:/Råbelöv|Rabelov/i,y0:1955,y1:1961,id:'m81r_rabelov'},
   {re:/Bremgarten/i,y0:1934,y1:1954,id:'m81r_bremgarten'},{re:/Boavista/i,y0:1958,y1:1960,id:'m81r_boavista'},{re:/Ain-Diab/i,y0:1958,y1:1958,id:'m81r_aindiab'},
   {re:/Fiera Campionaria/i,y0:1947,y1:1947,id:'m81r_fiera47',other:[1947,1947]},{re:/Livorno|Montenero/i,y0:1937,y1:1937,id:'m81r_livorno37'},
