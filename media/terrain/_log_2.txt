@@ -1,17 +1,12 @@
-==== terrain m81r_riofrio50 Каррера Панамерикана: Сан-Мартин-Тесмелукан — Рио-Фрио (Пуэбла — Мехико) 1950
-  point San Martín Texmelucan -> [19.2659835, -98.424878] fallback [19.284, -98.437]
-  point Río Frío de Juárez -> [19.353938, -98.6708507] fallback [19.3539, -98.6709]
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 55432 ways 8372
-  route 511 nodes -> 3867 points, 30.94 km
-dem Copernicus_DSM_COG_10_N19_00_W099_00_DEM (975, 1545) min 2192.416015625 max 5207.97021484375
-  elev 2250.4 .. 2977.8 smoothed 2251.1 .. 2977.1
-  places 55 forest 12 vine 0 water 8 rivers 222 coast 0 rails 11 removed {'reservoir': 25, 'aeroway': 0, 'industrial': 14, 'motorway': 0, 'rail_after_year': 0}
-overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  landmarks 28 → 12 near + 0 far; cut by year {'late': 0, 'unknown': 13, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} [('church', 'Церковь Мария Магдалена'), ('manor', 'Замок Чаутла'), ('church', 'Церковь'), ('church', 'Церковь Сантисима Тринидад'), ('church', 'Часовня св. Михаила'), ('church', 'Церковь св. Мартина'), ('church', 'Церковь Кармен'), ('church', 'Часовня Христа'), ('church', 'Церковь Сантияго'), ('church', 'Часовня Консепсион'), ('station', 'Вокзал св. Мартина'), ('church', '')]
-  crop 3867 → 2750 points from 0 score 42.33
-  cover {1: 0.003, 2: 0.03, 3: 0.009, 4: 0.0}
-  palette {'meadow': [65, 64, 45], 'dry': [93, 87, 65], 'soil': [140, 126, 101], 'n': 3664}
-  -> m81r_riofrio50.json 261 KB, 2750 points, 11 segments, bridges ['Рио Коцала', 'Рио Атойак'] rails 0 coast 0
+==== terrain m81r_mingtombs86 Гонконг — Пекин: Гробницы Мин (明十三陵) 1986
+  point 大宫门 -> [40.2464347, 116.2138483] fallback [40.2265, 116.247]
+  point 长陵 -> [34.3913748, 108.8244519] fallback [40.2995, 116.243]
+  osm nodes 29063 ways 3027
+  route 191 nodes -> 1208 points, 9.66 km
+dem Copernicus_DSM_COG_10_N40_00_E116_00_DEM (914, 905) min 31.73031997680664 max 1060.0614013671875
+  elev 68.5 .. 147.6 smoothed 69.4 .. 146.7
+  places 29 forest 32 vine 18 water 47 rivers 11 coast 0 rails 21 removed {'reservoir': 5, 'aeroway': 3, 'industrial': 48, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 78 → 1 near + 6 far; cut by year {'late': 0, 'unknown': 54, 'former': 0, 'modern': 0, 'strict': 10, 'noname': 0, 'ruins': 0} [('ruins', 'гробниц Мин'), ('wall', 'Великая Китайская Стена'), ('wall', 'Великая Китайская Стена'), ('wall', 'Великая Китайская Стена'), ('wall', 'Великая Китайская Стена'), ('wall', 'Великая Китайская Стена'), ('wall', 'Великая Китайская Стена')]
+  cover {1: 0.128, 2: 0.073, 3: 0.027, 4: 0.035}
+  palette {'meadow': [51, 65, 53], 'dry': [86, 91, 74], 'soil': [132, 124, 106], 'n': 1615}
+  -> m81r_mingtombs86.json 96 KB, 1208 points, 9 segments, bridges ['东沙河'] rails 0 coast 0
