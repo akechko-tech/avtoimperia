@@ -1,15 +1,19 @@
-==== terrain m81r_sudschleife Южная петля Нюрбургринга 1928 (7,75 км) 1928
-  point None -> None fallback [50.335, 6.945]
-  point None -> None fallback [50.3, 6.925]
-  point None -> None fallback [50.3, 6.955]
-  point None -> None fallback [50.33, 6.96]
-  osm nodes 58054 ways 6066
-dem Copernicus_DSM_COG_10_N50_00_E006_00_DEM (773, 510) min nan max nan
-dem Copernicus_DSM_COG_10_N50_00_E007_00_DEM (773, 244) min nan max nan
-  elev 493.2 .. 625.0 smoothed 507.4 .. 620.4
-  places 19 forest 985 vine 2 water 14 rivers 342 coast 0 rails 0 removed {'reservoir': 15, 'aeroway': 4, 'industrial': 18, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 40 → 19 near + 1 far; cut by year {'late': 2, 'unknown': 3, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 10, 'ruins': 1} [('castle', 'Замок Мотте Кассельсбург'), ('ruins', 'Замок Нюрбург'), ('church', 'Церковь св. Николая'), ('church', 'Церковь св. Георгия'), ('church', 'Церковь св. Финкентиуса и Николая'), ('church', 'Церковь св. Хризантиуса'), ('church', ''), ('church', 'Церковь св. Донатуса'), ('church', 'Церковь св. Власия'), ('church', 'Церковь Благодати'), ('church', 'Церковь св. Иосифа'), ('church', ''), ('chapel', 'Часовня св. Марии Магдалины'), ('chapel', 'Часовня Шмерцхафтен Муттер Готтес')]
-  cover {1: 0.581, 2: 0.027, 3: 0.001, 4: 0.001}
-  palette {'meadow': [45, 66, 51], 'dry': [21, 39, 36], 'soil': [90, 93, 79], 'n': 1135}
-  osm81 dump 2984 ways
-  -> m81r_sudschleife.json 1304 KB, 1120 points, 19 segments, bridges [] rails 0 coast 0
+==== terrain m81r_ramen Рэмен (Даларна), зимняя гонка 1931–1936 (46 км) 1931
+  point None -> None fallback [60.3055, 15.2201]
+  point None -> None fallback [60.3058, 15.376]
+  point None -> None fallback [60.3399, 15.4017]
+  point None -> None fallback [60.3868, 15.3796]
+  point None -> None fallback [60.406, 15.3867]
+  point None -> None fallback [60.4112, 15.3779]
+  point None -> None fallback [60.4331, 15.3192]
+  point None -> None fallback [60.3764, 15.2312]
+  point None -> None fallback [60.3358, 15.1819]
+  osm nodes 81263 ways 9682
+  route 701 nodes -> 6333 points, 50.66 km
+dem Copernicus_DSM_COG_10_N60_00_E015_00_DEM (1162, 1039) min 104.79219818115234 max 499.41790771484375
+  elev 136.7 .. 286.7 smoothed 137.4 .. 285.8
+  places 65 forest 497 vine 0 water 194 rivers 351 coast 0 rails 31 removed {'reservoir': 4, 'aeroway': 0, 'industrial': 5, 'motorway': 0, 'rail_after_year': 2}
+  landmarks 11 → 4 near + 1 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 4, 'ruins': 2} [('church', 'Церковь Идкерберджетс Капелл'), ('church', 'Церковь Вестертуна Капелл'), ('pagoda', 'Пагода Уат Даларнаванарам'), ('manor', 'Усадьба Улфшиттанс Херргорд'), ('church', 'Церковь Финнсосенс Фебодкирка')]
+  cover {1: 0.625, 2: 0.009, 3: 0.058, 4: 0.0}
+  palette {'meadow': [21, 39, 36], 'dry': [39, 58, 49], 'soil': [65, 79, 65], 'n': 6278}
+  -> m81r_ramen.json 381 KB, 6333 points, 94 segments, bridges ['Флокон', '—', '—', '—', '—', 'Норон', 'Норон'] rails 2 coast 0

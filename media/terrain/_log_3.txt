@@ -1,30 +1,58 @@
-==== terrain m81r_ramen Рэмен (Даларна), зимняя гонка 1931–1936 (46 км) 1931
-  point Rämshyttan, Ludvika, Dalarna, Sweden -> [60.3190079, 15.1999889] fallback None
-  point Ulvshyttan, Ludvika, Dalarna, Sweden -> None fallback None
-  point skipped (не найдено) Ulvshyttan, Ludvika, Dalarna, Sweden
-  point Skenshyttan, Ludvika, Dalarna, Sweden -> None fallback None
-  point skipped (не найдено) Skenshyttan, Ludvika, Dalarna, Sweden
-  point Koppslahyttan, Ludvika, Dalarna, Sweden -> None fallback None
-  point skipped (не найдено) Koppslahyttan, Ludvika, Dalarna, Sweden
-  point Halvarsgårdarna, Ludvika, Dalarna, Sweden -> None fallback None
-  point skipped (не найдено) Halvarsgårdarna, Ludvika, Dalarna, Sweden
-  point Selinäs, Ludvika, Dalarna, Sweden -> None fallback None
-  point skipped (не найдено) Selinäs, Ludvika, Dalarna, Sweden
-  point Flöda, Ludvika, Dalarna, Sweden -> None fallback None
-  point skipped (не найдено) Flöda, Ludvika, Dalarna, Sweden
-  point Idkerberget, Ludvika, Dalarna, Sweden -> None fallback None
-  point skipped (не найдено) Idkerberget, Ludvika, Dalarna, Sweden
-  point Tuna-Hästberg, Ludvika, Dalarna, Sweden -> [60.3330664, 15.1952502] fallback None
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 11991 ways 1279
-  route 59 nodes -> 396 points, 3.17 km
-dem Copernicus_DSM_COG_10_N60_00_E015_00_DEM (702, 652) min 134.4287872314453 max 499.41790771484375
-  elev 240.6 .. 260.2 smoothed 241.5 .. 256.3
-  places 5 forest 79 vine 0 water 39 rivers 32 coast 0 rails 12 removed {'reservoir': 0, 'aeroway': 0, 'industrial': 1, 'motorway': 0, 'rail_after_year': 1}
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
-overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  landmarks 0 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 0, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 0, 'ruins': 0} []
-  cover {1: 0.55, 2: 0.007, 3: 0.114, 4: 0.0}
-  palette {'meadow': [21, 39, 37], 'dry': [35, 52, 46], 'soil': [51, 65, 55], 'n': 462}
-  -> m81r_ramen.json 41 KB, 396 points, 1 segments, bridges [] rails 0 coast 0
+==== terrain m81r_mellaha Меллаха (Триполи) 1933–1940 (13,14 км) 1933
+  point None -> None fallback [32.890893, 13.301868]
+  point None -> None fallback [32.89139, 13.298772]
+  point None -> None fallback [32.891783, 13.29495]
+  point None -> None fallback [32.892053, 13.291152]
+  point None -> None fallback [32.89214, 13.287392]
+  point None -> None fallback [32.891921, 13.283694]
+  point None -> None fallback [32.891459, 13.280046]
+  point None -> None fallback [32.891118, 13.276373]
+  point None -> None fallback [32.891136, 13.273002]
+  point None -> None fallback [32.891502, 13.270307]
+  point None -> None fallback [32.892373, 13.269156]
+  point None -> None fallback [32.8937, 13.268548]
+  point None -> None fallback [32.895231, 13.268273]
+  point None -> None fallback [32.897105, 13.268189]
+  point None -> None fallback [32.899225, 13.268729]
+  point None -> None fallback [32.900961, 13.269872]
+  point None -> None fallback [32.90223, 13.271484]
+  point None -> None fallback [32.903085, 13.273929]
+  point None -> None fallback [32.904342, 13.277415]
+  point None -> None fallback [32.905964, 13.280826]
+  point None -> None fallback [32.906296, 13.282255]
+  point None -> None fallback [32.906017, 13.283809]
+  point None -> None fallback [32.905153, 13.286979]
+  point None -> None fallback [32.90412, 13.289623]
+  point None -> None fallback [32.902982, 13.29154]
+  point None -> None fallback [32.902188, 13.293012]
+  point None -> None fallback [32.900854, 13.29684]
+  point None -> None fallback [32.89976, 13.300806]
+  point None -> None fallback [32.898543, 13.304796]
+  point None -> None fallback [32.897941, 13.307165]
+  point None -> None fallback [32.897898, 13.309045]
+  point None -> None fallback [32.897575, 13.312479]
+  point None -> None fallback [32.896817, 13.316376]
+  point None -> None fallback [32.896193, 13.319685]
+  point None -> None fallback [32.895221, 13.322316]
+  point None -> None fallback [32.894454, 13.32397]
+  point None -> None fallback [32.893311, 13.324765]
+  point None -> None fallback [32.890905, 13.325518]
+  point None -> None fallback [32.887895, 13.326432]
+  point None -> None fallback [32.885936, 13.327019]
+  point None -> None fallback [32.885007, 13.326461]
+  point None -> None fallback [32.884824, 13.325188]
+  point None -> None fallback [32.884977, 13.322537]
+  point None -> None fallback [32.885369, 13.318715]
+  point None -> None fallback [32.885914, 13.314861]
+  point None -> None fallback [32.886611, 13.310976]
+  point None -> None fallback [32.887418, 13.30894]
+  point None -> None fallback [32.88843, 13.307236]
+  point None -> None fallback [32.889542, 13.305138]
+  osm nodes 34101 ways 4896
+dem Copernicus_DSM_COG_10_N32_00_E013_00_DEM (732, 979) min -9.551236152648926 max 108.60260772705078
+  elev 0.8 .. 12.2 smoothed 1.0 .. 11.9
+  places 8 forest 0 vine 0 water 2 rivers 0 coast 2 rails 0 removed {'reservoir': 0, 'aeroway': 169, 'industrial': 3, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 77 → 0 near + 0 far; cut by year {'late': 0, 'unknown': 2, 'former': 0, 'modern': 0, 'strict': 75, 'noname': 0, 'ruins': 0} []
+  cover {1: 0.0, 2: 0.069, 3: 0.009, 4: 0.0}
+  palette {'meadow': [231, 192, 138], 'dry': [198, 160, 114], 'soil': [147, 117, 83], 'n': 1721}
+  -> m81r_mellaha.json 84 KB, 1633 points, 5 segments, bridges [] rails 0 coast 2
