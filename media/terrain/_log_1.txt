@@ -1,0 +1,14 @@
+==== terrain m81r_galvez2 Буэнос-Айрес, автодром № 2 (1953–1955) 1953
+  point None -> None fallback [-34.69, -58.465]
+  point None -> None fallback [-34.698, -58.455]
+  point None -> None fallback [-34.702, -58.462]
+  point None -> None fallback [-34.694, -58.472]
+  osm nodes 27135 ways 5029
+dem Copernicus_DSM_COG_10_S35_00_W059_00_DEM (688, 830) min -1.074249029159546 max 60.097557067871094
+  elev 3.0 .. 14.8 smoothed 4.2 .. 12.3
+  places 4 forest 57 vine 1 water 11 rivers 78 coast 0 rails 88 removed {'reservoir': 4, 'aeroway': 8, 'industrial': 138, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 27 → 15 near + 1 far; cut by year {'late': 0, 'unknown': 5, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 3, 'ruins': 0} [('church', 'Приходская церковь Христа'), ('church', 'Церковь Диос Д ла Професиа'), ('church', 'Церковь Диос Вивиент'), ('church', ''), ('church', 'Церковь Манантиал Д Бендисионес'), ('church', 'Церковь Авива Лугано'), ('church', 'Приходская церковь Богоматери'), ('church', 'Приходская церковь'), ('church', 'Церковь Джесус Эл Пан Д Вида'), ('church', 'Церковь Темпло Эванджелико Ботиста'), ('church', 'Церковь Эванджелика Эл Редентор'), ('church', 'Церковь Сентро Чристиано'), ('church', ''), ('church', '')]
+  cover {1: 0.024, 2: 0.405, 3: 0.033, 4: 0.0}
+  palette {'meadow': [68, 80, 62], 'dry': [113, 110, 90], 'soil': [166, 156, 134], 'n': 557}
+  osm81 dump 7387 ways
+  -> m81r_galvez2.json 1931 KB, 420 points, 1 segments, bridges [] rails 0 coast 0
