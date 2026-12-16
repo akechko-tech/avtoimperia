@@ -212256,7 +212256,8 @@
     "Via di Acqua Acetosa Ostiense",
     "Via di Decima"
    ],
-   "about": "Circuito delle Tre Fontane, Гран-при Рима 1928–1929, по часовой стрелке: старт на южном конце Via Ostiense — на север вдоль Тибра — резкий правый под железнодорожным мостом — подъём Via delle Tre Fontane — Via Laurentina на юг — резкий правый на Bonifica № 9 (Via di Acqua Acetosa Ostiense) — Via di Decima — правый на Via Ostiense; порядок по отчётам Golden Era 1928 и 1929 годов, круг по дорогам OpenStreetMap (данные © участники OSM, ODbL) — 0.81 · трассы"
+   "about": "Circuito delle Tre Fontane, Гран-при Рима 1928–1929, по часовой стрелке: старт на южном конце Via Ostiense — на север вдоль Тибра — резкий правый под железнодорожным мостом — подъём Via delle Tre Fontane — Via Laurentina на юг — резкий правый на Bonifica № 9 (Via di Acqua Acetosa Ostiense) — Via di Decima — правый на Via Ostiense; порядок по отчётам Golden Era 1928 и 1929 годов, круг по дорогам OpenStreetMap (данные © участники OSM, ODbL) — 0.81 · трассы",
+   "dump_osm81": "all"
   },
   {
    "id": "m81r_florio27",
@@ -212280,12 +212281,32 @@
      "tol": 0.3
     },
     {
-     "q": "Yffiniac, Côtes-d'Armor, France",
      "ll": [
-      48.484,
-      -2.678
+      48.5019,
+      -2.737
      ],
-     "tol": 1.5
+     "tol": 0.2
+    },
+    {
+     "ll": [
+      48.491,
+      -2.6954
+     ],
+     "tol": 0.2
+    },
+    {
+     "ll": [
+      48.485,
+      -2.6845
+     ],
+     "tol": 0.15
+    },
+    {
+     "ll": [
+      48.4823,
+      -2.6866
+     ],
+     "tol": 0.2
     },
     {
      "ll": [
@@ -212299,9 +212320,12 @@
     "Rue de Gouédic",
     "Avenue de Saint-Brieuc",
     "Rue de Paris",
-    "Rue de Saint-Brieuc"
+    "Rue de Saint-Brieuc",
+    "Rue du Chemin Noé",
+    "Rue de Moncontour"
    ],
-   "about": "Coupe Florio 1927, треугольник Сен-Бриё (улица Гуэдик) — Иффиньяк по старой RN12 через Лангё — Круа-Жиба (Трегё) — обратно к Гуэдику; стороны 5,805 / 3,070 / 4,532 км (8W), карта FFVE; старт и боксы — на подъёме Côte d'Yffiniac; круг по дорогам OpenStreetMap (данные © участники OSM, ODbL) — 0.81 · трассы"
+   "about": "Coupe Florio 1927, треугольник Сен-Бриё (улица Гуэдик) — Иффиньяк по старой RN12 через Лангё — Круа-Жиба (Трегё) — обратно к Гуэдику; стороны 5,805 / 3,070 / 4,532 км (8W), карта FFVE; старт и боксы — на подъёме Côte d'Yffiniac; круг по дорогам OpenStreetMap (данные © участники OSM, ODbL) — 0.81 · трассы",
+   "dump_osm81": "all"
   }
  ]
 }
