@@ -244372,6 +244372,99 @@
     }
    ],
    "about": "Fresno Speedway на ярмарочной площади Fresno County Fairgrounds, деревянный овал в 1 милю; форма — типовой деревянный овал с двумя прямыми и виражами, против часовой стрелки — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_galvez2",
+   "name": "Буэнос-Айрес, автодром № 2 (1953–1955)",
+   "year": 1953,
+   "host": "ar",
+   "kind": "line",
+   "closed": true,
+   "pop": 0.5,
+   "popmin": 0.4,
+   "maxkm": 6,
+   "pts": [
+    {
+     "ll": [
+      -34.69,
+      -58.465
+     ]
+    },
+    {
+     "ll": [
+      -34.698,
+      -58.455
+     ]
+    },
+    {
+     "ll": [
+      -34.702,
+      -58.462
+     ]
+    },
+    {
+     "ll": [
+      -34.694,
+      -58.472
+     ]
+    }
+   ],
+   "dump_osm81": "all",
+   "paths81": true,
+   "about": "черновик: выгрузка дорог автодрома — 0.81 · трассы"
+  },
+  {
+   "id": "m81r_brescia07",
+   "name": "Circuito di Brescia 1907 (Coppa Florio)",
+   "year": 1907,
+   "host": "it",
+   "kind": "road",
+   "loop": true,
+   "pop": 0.4,
+   "popmin": 0.3,
+   "maxkm": 70,
+   "lap_km": 60.0,
+   "lang": "it",
+   "pts": [
+    {
+     "q": "Sant'Eufemia della Fonte, Brescia, Lombardia, Italy",
+     "tol": 2
+    },
+    {
+     "q": "Rezzato, Lombardia, Italy",
+     "tol": 2
+    },
+    {
+     "q": "Ponte San Marco, Calcinato, Lombardia, Italy",
+     "tol": 2
+    },
+    {
+     "q": "Lonato del Garda, Lombardia, Italy",
+     "tol": 2
+    },
+    {
+     "q": "Castiglione delle Stiviere, Lombardia, Italy",
+     "tol": 2
+    },
+    {
+     "q": "Novagli, Montichiari, Lombardia, Italy",
+     "tol": 2
+    },
+    {
+     "q": "Montichiari, Lombardia, Italy",
+     "tol": 2
+    },
+    {
+     "q": "Castenedolo, Lombardia, Italy",
+     "tol": 2
+    },
+    {
+     "q": "San Zeno Naviglio, Lombardia, Italy",
+     "tol": 2
+    }
+   ],
+   "dump_osm81": "all",
+   "about": "Circuito di Brescia 1907 (Coppa Florio, Coppa della Velocità) по карте круга из лота Bonhams (схема «Circuito di Brescia, anno 1907»): Брешиа — Сант-Эуфемия — Реццато — Понте-Сан-Марко — Лонато — Кастильоне-делле-Стивьере — Новальи — Монтикьяри — Кастенедоло — Брешиа; дороги по OpenStreetMap (данные © участники OSM, ODbL) — 0.81 · трассы"
   }
  ]
 }
