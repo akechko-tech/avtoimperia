@@ -1,37 +1,19 @@
-==== terrain m81r_skarpnack49 Стокгольм, Скарпнек 1949 (1,7 км) 1949
-  point None -> None fallback [59.270432, 18.123794]
-  point None -> None fallback [59.27002, 18.12837]
-  point None -> None fallback [59.269995, 18.128482]
-  point None -> None fallback [59.269947, 18.12856]
-  point None -> None fallback [59.269886, 18.128587]
-  point None -> None fallback [59.269825, 18.128558]
-  point None -> None fallback [59.269777, 18.128477]
-  point None -> None fallback [59.26717, 18.121342]
-  point None -> None fallback [59.267147, 18.121228]
-  point None -> None fallback [59.267152, 18.121105]
-  point None -> None fallback [59.267186, 18.121]
-  point None -> None fallback [59.26724, 18.120937]
-  point None -> None fallback [59.267303, 18.120929]
-  point None -> None fallback [59.27019, 18.121925]
-  point None -> None fallback [59.270246, 18.121927]
-  point None -> None fallback [59.2703, 18.121895]
-  point None -> None fallback [59.270346, 18.121832]
-  point None -> None fallback [59.27038, 18.121744]
-  point None -> None fallback [59.270398, 18.12164]
-  point None -> None fallback [59.270673, 18.118593]
-  point None -> None fallback [59.270696, 18.118494]
-  point None -> None fallback [59.270742, 18.118431]
-  point None -> None fallback [59.270797, 18.118422]
-  point None -> None fallback [59.270806, 18.118425]
-  point None -> None fallback [59.270857, 18.118471]
-  point None -> None fallback [59.270889, 18.11856]
-  point None -> None fallback [59.270894, 18.118669]
-  osm nodes 43509 ways 4412
-dem Copernicus_DSM_COG_10_N59_00_E017_00_DEM (668, 141) min nan max nan
-dem Copernicus_DSM_COG_10_N59_00_E018_00_DEM (668, 733) min nan max nan
-  elev 26.3 .. 34.0 smoothed 26.9 .. 32.0
-  places 1 forest 280 vine 7 water 11 rivers 32 coast 0 rails 4 removed {'reservoir': 4, 'aeroway': 0, 'industrial': 14, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 59 → 11 near + 6 far; cut by year {'late': 6, 'unknown': 3, 'former': 0, 'modern': 0, 'strict': 0, 'noname': 7, 'ruins': 0} [('church', 'Скугскапеллет'), ('church', 'капелла Возрождения'), ('church', 'Церковь Стора Скёндалс Кирка'), ('church', 'Церковь Скарпнекскиркан'), ('church', 'Церковь Трианджелкиркан'), ('church', 'Церковь Энскед Кирка'), ('church', 'Церковь'), ('chapel', 'Часовня Хелига Корсетс Капелл'), ('chapel', 'Часовня Сандсборгскапеллет'), ('chapel', 'Часовня Хоппетс Капелл'), ('chapel', ''), ('cathedral', 'Собор Святого Эрика'), ('castle', 'Кастеллет'), ('palace', 'Дворец Ёрби Слотт')]
-  cover {1: 0.353, 2: 0.001, 3: 0.054, 4: 0.001}
-  palette {'meadow': [34, 51, 47], 'dry': [59, 67, 63], 'soil': [96, 102, 96], 'n': 223}
-  -> m81r_skarpnack49.json 39 KB, 211 points, 3 segments, bridges [] rails 0 coast 0
+==== terrain m81r_favorita Парк Фаворита (Палермо) 1937–1940 (5,7 км) 1937
+  point None -> None fallback [38.14, 13.345]
+  point None -> None fallback [38.17, 13.335]
+  point None -> None fallback [38.168, 13.355]
+  point None -> None fallback [38.142, 13.36]
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+  osm nodes 34465 ways 5361
+dem Copernicus_DSM_COG_10_N38_00_E013_00_DEM (756, 889) min -5.020437717437744 max 1043.7113037109375
+  elev 17.7 .. 525.9 smoothed 31.3 .. 312.7
+  places 1 forest 68 vine 22 water 30 rivers 0 coast 3 rails 77 removed {'reservoir': 12, 'aeroway': 15, 'industrial': 10, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 143 → 28 near + 6 far; cut by year {'late': 1, 'unknown': 27, 'former': 3, 'modern': 3, 'strict': 0, 'noname': 8, 'ruins': 0} [('castle', 'Замок Маре'), ('gate', 'Ворота Леони'), ('palace', 'Дворец Касале Марраффа'), ('church', 'Святилище св. Росалии'), ('church', 'Церковь Вилла София'), ('church', 'Церковь'), ('church', 'Церковь'), ('church', 'Церковь'), ('church', 'Церковь св. Михаила'), ('ruins', 'Башня Ротоло'), ('church', 'Церковь св. Росалии'), ('church', 'Церковь св. Марии'), ('church', 'Церковь'), ('church', 'Церковь св. Франциска')]
+  cover {1: 0.195, 2: 0.001, 3: 0.001, 4: 0.014}
+  palette {'meadow': [63, 64, 54], 'dry': [118, 104, 85], 'soil': [165, 145, 122], 'n': 1299}
+overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm81 dump 9046 ways
+  -> m81r_favorita.json 2543 KB, 976 points, 5 segments, bridges [] rails 0 coast 0

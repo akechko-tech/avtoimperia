@@ -1,0 +1,16 @@
+==== terrain m81r_mellaha Меллаха (Триполи) 1933–1940 (13,1 км) 1933
+  point None -> None fallback [32.875, 13.24]
+  point None -> None fallback [32.905, 13.25]
+  point None -> None fallback [32.895, 13.31]
+  point None -> None fallback [32.87, 13.3]
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  osm nodes 51242 ways 8256
+dem Copernicus_DSM_COG_10_N32_00_E013_00_DEM (760, 989) min -9.551236152648926 max 104.10335540771484
+  elev -2.3 .. 19.8 smoothed -1.6 .. 18.3
+  places 20 forest 5 vine 2 water 6 rivers 0 coast 4 rails 0 removed {'reservoir': 0, 'aeroway': 170, 'industrial': 8, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 116 → 0 near + 1 far; cut by year {'late': 0, 'unknown': 11, 'former': 0, 'modern': 0, 'strict': 104, 'noname': 0, 'ruins': 0} [('castle', 'Ас-Сарай-аль-Хамра')]
+  cover {1: 0.004, 2: 0.075, 3: 0.008, 4: 0.002}
+  palette {'meadow': [228, 193, 141], 'dry': [200, 165, 118], 'soil': [162, 129, 89], 'n': 1936}
+  osm81 dump 8108 ways
+  -> m81r_mellaha.json 2513 KB, 1824 points, 5 segments, bridges [] rails 0 coast 0

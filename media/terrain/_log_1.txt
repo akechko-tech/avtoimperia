@@ -1,18 +1,19 @@
-==== terrain m81r_valentino48 Турин, Парко-дель-Валентино 1948 (4,8 км) 1948
-  point None -> None fallback [45.055, 7.6856]
-  point None -> None fallback [45.0568, 7.6888]
-  point None -> None fallback [45.0495, 7.6856]
-  point None -> None fallback [45.0481, 7.6835]
-  point None -> None fallback [45.0516, 7.6831]
+==== terrain m81r_lyon47 Лион-Парийи 1947 (7,29 км) 1947
+  point None -> None fallback [45.712, 4.86]
+  point None -> None fallback [45.716, 4.905]
+  point None -> None fallback [45.735, 4.925]
+  point None -> None fallback [45.722, 4.885]
 overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 73323 ways 9987
-dem Copernicus_DSM_COG_10_N44_00_E007_00_DEM (170, 923) min nan max nan
-dem Copernicus_DSM_COG_10_N45_00_E007_00_DEM (547, 923) min nan max nan
-  elev 214.0 .. 240.6 smoothed 214.8 .. 235.4
-  places 5 forest 61 vine 9 water 12 rivers 105 coast 0 rails 196 removed {'reservoir': 1, 'aeroway': 3, 'industrial': 21, 'motorway': 0, 'rail_after_year': 0}
-  landmarks 244 → 28 near + 6 far; cut by year {'late': 22, 'unknown': 28, 'former': 0, 'modern': 2, 'strict': 0, 'noname': 11, 'ruins': 0} [('palace', 'Замок Валентино'), ('cathedral', 'Базилика Корпус Домини'), ('cathedral', 'Кафедральный собор Иоанна'), ('cathedral', 'Базилика Маурицияна'), ('castle', 'Замок Мастио Делла Читтаделла'), ('palace', 'Дворец Соларо дель Борго'), ('palace', 'Дворец Туринетти'), ('palace', 'Палаццо Кариньяно'), ('palace', 'Вилла делла Реджина'), ('palace', 'Палаццо Мадама'), ('palace', 'Королевский дворец'), ('church', 'Церковь св. Агнессы'), ('church', 'Церковь св. Иоанна Евангелиста'), ('church', 'Церковь Святого Сердца')]
-  cover {1: 0.184, 2: 0.199, 3: 0.019, 4: 0.003}
-  palette {'meadow': [41, 55, 50], 'dry': [104, 104, 94], 'soil': [75, 74, 68], 'n': 319}
-  osm81 dump 16511 ways
-  -> m81r_valentino48.json 4429 KB, 235 points, 3 segments, bridges [] rails 0 coast 0
+  osm nodes 157714 ways 19381
+dem Copernicus_DSM_COG_10_N45_00_E004_00_DEM (719, 951) min nan max nan
+dem Copernicus_DSM_COG_10_N45_00_E005_00_DEM (719, 182) min nan max nan
+  elev 175.4 .. 218.0 smoothed 177.0 .. 214.7
+  places 7 forest 209 vine 9 water 80 rivers 32 coast 0 rails 463 removed {'reservoir': 59, 'aeroway': 165, 'industrial': 207, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 504: 'Gateway Timeout'>
+overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+  landmarks 177 → 28 near + 6 far; cut by year {'late': 9, 'unknown': 41, 'former': 0, 'modern': 11, 'strict': 0, 'noname': 7, 'ruins': 1} [('fort', 'Форт Брон'), ('church', 'Церковь св. Жеаны'), ('church', 'Церковь Богоматери'), ('church', 'Церковь Богоматери'), ('church', 'Церковь св. Дионисия'), ('church', 'Церковь Пер Шеврье'), ('wall', ''), ('wall', ''), ('church', 'Церковь Иммакюлее-Консептьон'), ('wall', ''), ('church', 'Церковь Богоматери'), ('wall', ''), ('church', 'Церковь св. Стефана'), ('wall', '')]
+  cover {1: 0.041, 2: 0.26, 3: 0.02, 4: 0.001}
+  palette {'meadow': [56, 67, 54], 'dry': [98, 96, 79], 'soil': [146, 139, 119], 'n': 1490}
+  osm81 dump 15736 ways
+  -> m81r_lyon47.json 4151 KB, 1138 points, 7 segments, bridges [] rails 0 coast 0

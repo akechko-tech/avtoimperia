@@ -1,0 +1,15 @@
+==== terrain m81r_sudschleife Южная петля Нюрбургринга 1928 (7,75 км) 1928
+  point None -> None fallback [50.335, 6.945]
+  point None -> None fallback [50.3, 6.925]
+  point None -> None fallback [50.3, 6.955]
+  point None -> None fallback [50.33, 6.96]
+  osm nodes 58054 ways 6066
+dem Copernicus_DSM_COG_10_N50_00_E006_00_DEM (773, 510) min nan max nan
+dem Copernicus_DSM_COG_10_N50_00_E007_00_DEM (773, 244) min nan max nan
+  elev 493.2 .. 625.0 smoothed 507.4 .. 620.4
+  places 19 forest 985 vine 2 water 14 rivers 342 coast 0 rails 0 removed {'reservoir': 15, 'aeroway': 4, 'industrial': 18, 'motorway': 0, 'rail_after_year': 0}
+  landmarks 40 → 19 near + 1 far; cut by year {'late': 2, 'unknown': 3, 'former': 1, 'modern': 0, 'strict': 0, 'noname': 10, 'ruins': 1} [('castle', 'Замок Мотте Кассельсбург'), ('ruins', 'Замок Нюрбург'), ('church', 'Церковь св. Николая'), ('church', 'Церковь св. Георгия'), ('church', 'Церковь св. Финкентиуса и Николая'), ('church', 'Церковь св. Хризантиуса'), ('church', ''), ('church', 'Церковь св. Донатуса'), ('church', 'Церковь св. Власия'), ('church', 'Церковь Благодати'), ('church', 'Церковь св. Иосифа'), ('church', ''), ('chapel', 'Часовня св. Марии Магдалины'), ('chapel', 'Часовня Шмерцхафтен Муттер Готтес')]
+  cover {1: 0.581, 2: 0.027, 3: 0.001, 4: 0.001}
+  palette {'meadow': [45, 66, 51], 'dry': [21, 39, 36], 'soil': [90, 93, 79], 'n': 1135}
+  osm81 dump 2984 ways
+  -> m81r_sudschleife.json 1304 KB, 1120 points, 19 segments, bridges [] rails 0 coast 0
