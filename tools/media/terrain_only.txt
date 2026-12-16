@@ -1,6 +1,1 @@
-m81r_altoona
-m81r_rockingham
-m81r_culver
-m81r_charlotte
-m81r_fresno
-m81r_tamagawa
+m81r_ramen
