@@ -1,18 +1,18 @@
-==== terrain m81r_guiers61 Ралли Монте-Карло 1961: первый спецучасток — Сен-Кристоф-сюр-Гьер — Сен-Лоран-дю-Пон 1961
-  point Saint-Christophe-sur-Guiers -> [45.439, 5.77337] fallback [45.439, 5.7734]
-  point Saint-Laurent-du-Pont -> [45.387632, 5.7344662] fallback [45.3876, 5.7345]
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+==== terrain m81r_ventoux62 Ралли Монте-Карло 1962: подъём на Мон-Ванту (Бедуэн) 1962
+  point Saint-Estève, Bédoin -> [44.113968, 5.2398898] fallback [44.114, 5.2399]
+  point Chalet Reynard -> [44.1523405, 5.3189938] fallback [44.1523, 5.319]
+  point Mont Ventoux -> [44.1739649, 5.2783976] fallback [44.174, 5.2784]
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-  osm nodes 41235 ways 2519
-  route 222 nodes -> 893 points, 7.14 km
-dem Copernicus_DSM_COG_10_N45_00_E005_00_DEM (841, 1054) min 184.9251251220703 max 2035.3768310546875
-  elev 386.0 .. 422.3 smoothed 387.0 .. 419.4
-  places 50 forest 110 vine 1 water 10 rivers 144 coast 0 rails 0 removed {'reservoir': 11, 'aeroway': 0, 'industrial': 14, 'motorway': 0, 'rail_after_year': 0}
-overpass fail https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+  osm nodes 64603 ways 2720
+  route 736 nodes -> 1964 points, 15.71 km
+dem Copernicus_DSM_COG_10_N44_00_E005_00_DEM (873, 1177) min 132.40745544433594 max 1905.75
+  elev 536.6 .. 1887.9 smoothed 538.4 .. 1887.3
+  places 13 forest 411 vine 730 water 7 rivers 34 coast 0 rails 0 removed {'reservoir': 4, 'aeroway': 0, 'industrial': 1, 'motorway': 0, 'rail_after_year': 0}
+overpass fail https://overpass-api.de/api/interpreter <HTTPError 502: 'Bad Gateway'>
 overpass fail https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-overpass fail https://maps.mail.ru/osm/tools/overpass/api/interpreter <HTTPError 504: 'Gateway Time-out'>
-  landmarks: overpass fail <HTTPError 504: 'Gateway Time-out'>
-  cover {1: 0.356, 2: 0.037, 3: 0.019, 4: 0.0}
-  palette {'meadow': [34, 58, 42], 'dry': [76, 85, 67], 'soil': [160, 155, 129], 'n': 1162}
-  osm81 dump 1781 ways
-  -> m81r_guiers61.json 869 KB, 893 points, 7 segments, bridges ['Гье Мор'] rails 0 coast 0
+  landmarks 24 → 4 near + 4 far; cut by year {'late': 1, 'unknown': 9, 'former': 2, 'modern': 0, 'strict': 0, 'noname': 1, 'ruins': 3} [('church', 'Церковь св. Колумбы'), ('church', 'Церковь Богоматери'), ('chapel', 'Часовня Святого Креста'), ('chapel', 'Часовня св. Иоанна'), ('church', 'Церковь св. Сидония'), ('chapel', 'Часовня св. Иоанна Крестителя'), ('chapel', 'Часовня Пенитант Бланк'), ('chapel', 'Часовня Богоматери')]
+  cover {1: 0.817, 2: 0.005, 3: 0.002, 4: 0.064}
+  palette {'meadow': [35, 48, 38], 'dry': [115, 109, 78], 'soil': [185, 168, 122], 'n': 2213}
+  osm81 dump 1027 ways
+  -> m81r_ventoux62.json 973 KB, 1964 points, 29 segments, bridges [] rails 0 coast 0
