@@ -721,9 +721,9 @@ function aiControl(c,trk,dt){
   // вперёд с полным рулём (раньше через 1,5–3 с машину ставили на дорогу «телепортом» — отзыв: «вылетают и сразу возвращаются»)
   if(aiRecover(c,trk,dt,v))return;
   const ordK=c.order==='push'?1.03:c.order==='save'?0.91:1;
-  const mu0=roadMuAt(trk,c.idx)*c.grip*twAll(c)*(c.punct?0.85:1),mu=mu0*(0.8+0.17*sk)*ordK,muC=mu*0.9;
+  const mu0=roadMuAt(trk,c.idx)*c.grip*twAll(c)*(c.punct?0.85:1),mu=mu0*(0.8+0.17*(typeof skA81==='function'?skA81(c,'spd',sk):sk))*ordK/* 0.81: параметры пилота (43b7-attr81.js) */,muC=mu*0.9;
   // тормозит тем позже, чем опытнее: новичок — с запасом
-  const bdec=brakeDec(c,mu)*(0.78+0.1*clamp((sk-0.55)/0.45,0,1));let vt=c.vtop*1.05,aNeed=0;
+  const bdec=brakeDec(c,mu)*(0.78+0.1*clamp(((typeof skA81==='function'?skA81(c,'brk',sk):sk)-0.55)/0.45,0,1));let vt=c.vtop*1.05,aNeed=0;
   // скорость — по кривизне той дуги, которой пилот едет (ось дороги + доля гоночной линии);
   // 0.34: и какое замедление нужно, чтобы войти в поворот с этой скоростью — тормозить заранее и по прямой, а не в самом повороте
   // профиль скорости впереди «с конца» (как у гоночных симуляторов): в каждой точке — не больше, чем держат шины в повороте,
@@ -743,7 +743,7 @@ function aiControl(c,trk,dt){
   const gs=aiGateStop(c,trk);c.gateWait=gs<6?1:0;if(gs<150){const va=Math.sqrt(2*bdec*Math.max(0,gs-1));if(va<vt)vt=va;}
   if(c.vCap)vt=Math.min(vt,c.vCap);
   // ошибка пилота: чуть быстрее, чем можно (новичок ошибается чаще)
-  if(c.err>0){c.err-=dt;vt*=1.05;aNeed*=0.85;}else if(Math.random()<(1-sk)*0.03*dt)c.err=1.2;
+  if(c.err>0){c.err-=dt;vt*=1.05;aNeed*=0.85;}else if(Math.random()<(1-(typeof skA81==='function'?skA81(c,'exp',sk):sk))*0.03*dt)c.err=1.2;
   const onL=c.laneT===undefined,kN=onL?(trk.K[c.idx]||0)+pr*((LN.K[c.idx]||0)-(trk.K[c.idx]||0)):(trk.K[c.idx]||0),latDem=Math.max(v*v*Math.abs(kN),Math.abs(v*c.r))/(mu*GRAV+0.01);
   c.thr=v<vt*0.97?(latDem>0.8?0.45:1):v<vt?0.35:0;
   // 0.34: тормоз — по профилю скорости: выше профиля — тормозить с нужным замедлением (заранее и твёрдо, без «качелей»
@@ -955,7 +955,7 @@ function startRace(setup){
     wearSetup(c,trk,rc);if(c.you)try{kitRaceCar(s,c);}catch(e){console.warn('kit',e);}return c;});
   if(rc.rec)try{cars.forEach(c=>recFit(c,rc));}catch(e){console.warn('recFit',e);}   // 0.61: рекордный заезд — машина по расчёту образца
   // стартовая решётка: быстрые и опытные впереди, немного случайности
-  cars.forEach(c=>c.q=c.vtop*(0.9+0.2*(c.sk||0.8))*(0.94+Math.random()*0.12));cars.sort((a,b)=>b.q-a.q);
+  cars.forEach(c=>c.q=c.vtop*(0.9+0.2*(typeof skA81==='function'?skA81(c,'spd',c.sk||0.8):(c.sk||0.8)))*(0.94+Math.random()*0.12));cars.sort((a,b)=>b.q-a.q);
   cars.forEach((c,i)=>{const row=Math.floor(i/2),col=i%2?1:-1,back=(row+1)*9;let idx=trk.startIdx-Math.round(back/trk.step);if(trk.closed)idx=(idx+trk.n)%trk.n;else idx=Math.max(0,idx);
     const p=trk.pts[idx],nn=trk.N[idx],t=trk.T[idx];c.idx=idx;c.x=p[0]+nn[0]*col*trk.W*0.22;c.z=p[2]+nn[1]*col*trk.W*0.22;c.y=p[1];c.yaw=Math.atan2(t[0],t[1]);if(trk.closed)c.lap=idx>trk.n/2?-1:0;c.lane=[-1.2,1.2,0,-2,2][i%5]*trk.W/9;trackLocal(trk,c);});
   const me=cars.find(c=>c.player)||null,team=cars.filter(c=>c.you);

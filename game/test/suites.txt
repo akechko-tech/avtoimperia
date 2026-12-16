@@ -193,3 +193,4 @@ dakar81.js t=200
 indycar81.js t=200
 motolive81.js t=180
 lic81.js t=200
+attr81.js t=400
