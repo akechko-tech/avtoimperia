@@ -84,7 +84,9 @@ function trackCfg(rc){
   // 0.21: настоящая местность (40c-real.js). Круг в сотню километров в заезд не влезет — едем кусок круга по настоящим дорогам;
   // овал Индианаполиса — целиком, в настоящую величину
   const RD=typeof realData==='function'?realData(rc):null;
-  if(RD){c.real=1;if(RD.closed){c.len=RD.pts.length*RD.step;c.realLap=c.len;}else Object.assign(c,{closed:false,laps:1,pits:false,town:true});
+  if(RD){c.real=1;if(RD.closed){c.len=RD.pts.length*RD.step;c.realLap=c.len;
+    /* 0.81 · трассы: гонка «по дорогам», которая на деле шла кругами по замкнутой трассе (Тарга 1937–1940 в парке Фаворита, зимний Гран-при у Рэмена) — круг, а не кусок */
+    if(!c.closed){const PL=typeof realPlace81==='function'?realPlace81(rc):null;if(PL&&PL.loop)Object.assign(c,{closed:true,laps:2,pits:true});}}else Object.assign(c,{closed:false,laps:1,pits:false,town:true});
     {const h=typeof REAL_SCEN!=='undefined'?REAL_SCEN[RD.host]:null;if(h&&SCEN_SETS[h])c.host=h;}}
   if(!SCEN_SETS[c.host])c.host='fr';
   // 0.19: зрители прямо на дороге (Париж — Мадрид, Кубок Вандербильта) — гуще и ближе к колее
