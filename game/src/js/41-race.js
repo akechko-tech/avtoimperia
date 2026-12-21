@@ -517,7 +517,7 @@ function carStep(c,trk,dt){
   // 0.30: сцепление по осям — передняя и задняя пара колёс со своими шинами
   const kF=twAxle(c,0,1),kR=twAxle(c,2,3),kA=(kF+kR)/2||1;
   const pq=c.player?c.pq||0:0;/* 0.80: запас пилота за рулём машины игрока (41q-pilot80.js) */
-  let mu=su.mu*c.grip*kA*(1+PIL.mu*pq)*(c.skidK82||1),crr=(c.crr0||c.crr)*su.crr*twCrr(c);
+  c.aF82=c.aK82?1+c.aK82*c.vx*c.vx:1;/* 82.38: прижимная сила — 41z8-aero82.js */let mu=su.mu*c.grip*c.aF82*kA*(1+PIL.mu*pq)*(c.skidK82||1),crr=(c.crr0||c.crr)*su.crr*twCrr(c);
   // 0.22: разбитая дорога — колея держит и бросает, ямы бьют, «гребёнка» и булыжник отнимают сцепление
   const rgh=trk.rg?roughStep(c,trk,lat,sp0,dt):ROUGH_OUT;mu*=rgh.mu;
   // лужа на скорости — аквапланирование: шина всплывает
@@ -530,7 +530,7 @@ function carStep(c,trk,dt){
   const pw=c.P*(1-c.dmg/250)*(c.overheat>0?0.3:1)*(c.fuel<=0?0.1:1)*(c.draft?1.06:1)*(c.limp?0.65:1)*fl*(1+PIL.pw*pq);
   const v=c.vx;
   let vg=c.gr[c.gear-1];c.rpm=Math.max(0.12,Math.abs(v)/vg);
-  if(c.shift>0)c.shift-=dt;else{if(c.rpm>0.96&&c.gear<c.gr.length){c.gear++;c.shift=0.28*(1-PIL.shift*clamp(pq,-1.5,1));}else if(c.gear>1&&Math.abs(v)<c.gr[c.gear-2]*0.55){c.gear--;c.shift=0.2*(1-PIL.shift*clamp(pq,-1.5,1));}}
+  if(c.shift>0)c.shift-=dt;else{if(c.rpm>0.96&&c.gear<c.gr.length){c.gear++;c.shift=0.28*(c.shT82||1)*(1-PIL.shift*clamp(pq,-1.5,1));}else if(c.gear>1&&Math.abs(v)<c.gr[c.gear-2]*0.55){c.gear--;c.shift=0.2*(c.shT82||1)*(1-PIL.shift*clamp(pq,-1.5,1));}}
   vg=c.gr[c.gear-1];
   const Fzf=c.m*GRAV*c.b/c.L,Fzr=c.m*GRAV*c.a/c.L;
   // 0.48 (отзыв: «барабаны лёгкие, заносят машину и быстро её останавливают; на четыре колеса держат как на рельсах»):
