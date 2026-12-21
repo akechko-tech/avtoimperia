@@ -28,7 +28,7 @@ function lt82(v){return String(Math.round(v*10)/10).replace('.',',')+' л';}
 // мотор модели-донора против формулы: null — ограничения нет
 function formEng82(s,md,y){const F=formulaAt(y||s.y),R=F&&FORM_L82[F.id];if(!R||!md)return null;const e=parts(md).e,L=engL82(e),b=engBoost82(e),lim=b&&R[1]>0?R[1]:R[0],bad=L>lim+0.05||(b&&!(R[1]>0));
   return {F,e,L,b,lim,bad,k:Math.min(1,lim/Math.max(.1,L)),why:bad?`мотор «${e.name}» — ${lt82(L)}${b?' с наддувом':''}, а формула — ${F.d}`:''};}
-function formEngFit82(s,car,md,y){const E=formEng82(s,md,y);if(!E||!E.bad)return true;if(car&&rkbBought80(car,'e',y||s.y))return true;return !!(car&&car.L82&&(car.L82.all||car.L82.id===engRoot82(E.e).id||car.L82.id===E.e.id));}
+function formEngFit82(s,car,md,y){const E=formEng82(s,md,y);if(!E||!E.bad)return true;if(car&&rkbBought80(car,'e',y||s.y))return true;if(car&&car.L82===undefined)return true;/* машина прежних партий — мотор считается переделанным */return !!(car&&car.L82&&(car.L82.all||car.L82.id===engRoot82(E.e).id||car.L82.id===E.e.id));}
 function formEngWhy82(s,y){const car=formulaCar(s,y),d=car?formulaDonor(s,y):null;if(!car||!d||formEngFit82(s,car,d,y))return '';return formEng82(s,d,y).why;}
 {const f0=formulaDonor;formulaDonor=function(s,y){const c=formulaCar(s,y),L=formulaDonors(s);if(c&&!(c.base!=null&&L.some(m=>m.id===c.base))){const ok=L.filter(m=>formEngFit82(s,c,m,y));if(ok.length&&ok.length<L.length)return ok.map(m=>[m,carStats(m,3,y||s.y).vmax]).sort((a,b)=>b[1]-a[1])[0][0];}return f0.apply(this,arguments);};}
 {const f0=formulaOk;formulaOk=function(s,rc,md){return f0.apply(this,arguments)&&formEngFit82(s,formulaCar(s,rc.y),md,rc.y);};}
