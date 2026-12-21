@@ -158,7 +158,8 @@ function scnSun(h,month,lat){const doy=month*30.4+15,dec=23.44*Math.sin(2*Math.P
   const sel=Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H),el=Math.asin(clamp(sel,-1,1));
   const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(dec)*Math.cos(phi));return {el,az};}
 // часы гонки: от старта по мере хода гонки (для лидера — по доле ожидаемого времени)
-function scnHour(){const S=R&&R.scn;if(!S)return 12;const p=clamp(Math.max(0,R.time)/Math.max(30,R.trk.cfg.dur||200),0,1.3);return S.h0+p*S.span;}
+// 0.82 (82.32): по пути лидера (как события hourAt), а не по секундам заезда с потолком 1,3 — часы «24 часов» застывали на 23:12
+function scnHour(){const S=R&&R.scn;if(!S)return 12;return S.h0+leadShare82()*S.span;}
 function scnClockTxt(){const h=((scnHour()%24)+24)%24,hh=Math.floor(h),mm=Math.floor((h-hh)*60);return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
 /* ---------- погода по ходу гонки ---------- */
 // Сценарий погоды: [[доля пути, небо, дождь, туман]]. Без сценария — от погоды старта, иногда меняется в пути
@@ -238,7 +239,7 @@ function scnPaceTick(dt){const S=R.scn,c=R.pace,T=R.trk;if(!c)return;
   if(S.greenAt!==null&&R.time-S.greenAt>12)R.pace=null;}
 // Такт сценария: выпуск со старта, подъезд к линии, отсчёт, нейтрализация, погода, титры
 function scnTick(dt){const S=R.scn;if(!S)return;const T=R.trk,me=R.me;
-  const pT=clamp(Math.max(0,R.time)/Math.max(30,T.cfg.dur||200),0,1.3);scnWxTick(dt,pT);
+  const pT=leadShare82();scnWxTick(dt,pT);
   if(S.st==='rolling')scnPaceTick(dt);
   if(S.timed||S.st==='lemans'){let rel=0;
     R.cars.forEach(c=>{if(!c.wait){if(c.t0===null&&c.prog>=0)c.t0=R.time;return;}
@@ -253,7 +254,7 @@ function scnTick(dt){const S=R.scn;if(!S)return;const T=R.trk,me=R.me;
   if(me&&me.wait&&S.timed&&R.mode==='drive'){const left=Math.ceil(me.relT-R.time);if(left!==S.lastLeft){S.lastLeft=left;if(left<=5&&left>0){rMsg(String(left),0.9);try{auSfx('tick',0.6);}catch(_){errQuiet(_);}}else if(left>5)R.msg='';}}
   if(me&&me.wait&&S.st==='lemans'&&R.mode==='drive'&&R.t>0){rMsg(me.leRun<1.6?'БЕГИТЕ К МАШИНЕ!':'ЗАВОДИТЕ! ЖМИТЕ «ГАЗ»',0.3);}}
 // Машина ждёт своего старта: подъезжает к линии вслед за ушедшими и стоит
-function scnWaitControl(c,dt){const S=R.scn,T=R.trk;if(S.st==='lemans'){c.thr=0;c.brk=1;return;}
+function scnWaitControl(c,dt){const S=R.scn,T=R.trk;if(T.closed&&S.st!=='lemans')c.ghostT=Math.max(c.ghostT||0,0.5);/* 0.82: ждущих у линии на кольце другие проезжают (гандикап) */if(S.st==='lemans'){c.thr=0;c.brk=1;return;}
   const done=S.queue?S.queue.filter(x=>!x.wait).length:0,slotDone=S.st==='pairs'?Math.ceil(done/2):done,dT=4+(c.slot-slotDone)*8,dist=-c.prog-dT;
   const wantV=dist>0.8?Math.min(3,Math.sqrt(3*dist)):0;aiControl(c,T,dt);c.thr=c.vx<wantV?0.32:0;c.brk=c.vx>wantV+0.3||wantV===0?(wantV===0?1:0.5):0;}
 // Время гонщика: с интервальным стартом — от пересечения линии, без нейтрализации

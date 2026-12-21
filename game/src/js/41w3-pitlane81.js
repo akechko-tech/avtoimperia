@@ -104,7 +104,7 @@ function plSideFree81(c,lat){for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)
   if(Math.abs(o.pS-c.pS)<(plLen81(c)+plLen81(o))/2+0.8)return false;}return true;}
 // быстрая полоса за боксом свободна (едущих нет на relBack сзади и relFront спереди)
 function plRelFree81(c,T){const fl=plFast81(T.pl,c.pS,T.W);for(const o of R.cars){if(o===c||!o.pitRail||o.dnf||o.vx<0.8)continue;if(Math.abs((o.pLat||0)-fl)>=PLN81.lane)continue;
-  const d=o.pS-c.pS;if(d>-PLN81.relBack&&d<PLN81.relFront)return false;}return true;}
+  const d=o.pS-c.pS;if(d>-Math.max(PLN81.relBack,o.vx*o.vx/12)&&d<PLN81.relFront)return false;}return true;}
 // трасса на выезде свободна: сзади никто не подъедет быстрее mergeT секунд, спереди — дальше mergeFront метров
 function plMergeFree81(c,T){const sd=T.pl.sd,W=T.W;for(const o of R.cars){if(o===c||o.pitRail||o.dnf||o.fin!==null&&o.vx<1)continue;if(o.lat*sd<W/2-6)continue;
   let d=pitS(T,o)-c.pS;if(d>T.len/2)d-=T.len;if(d<-T.len/2)d+=T.len;
@@ -167,4 +167,4 @@ function plLimit81(rc){if(!rc)return 0;const y=rc.y||0;
   if(typeof GP_IDS!=='undefined'&&GP_IDS.includes&&GP_IDS.includes(rc.id)&&y>=1994)return 80;
   if(rc.ser81==='f1'&&y>=1994)return 80;return 0;}
 function PITBOX81(rc){if(!rc)return 0;const y=rc.y||0;if(rc.id==='indy')return y<1974?9.1:y<1982?12.2:14.3;if(rc.ser81==='nascar')return 7.6;return 0;}
-{const f0=pitVLim;pitVLim=function(c){const v=f0.apply(this,arguments);try{const L=plLimit81(R&&R.rc);if(L)return Math.min(L/3.6,Math.max(6,(c.vtop||30)*0.6));}catch(e){errQuiet(e);}return v;};}
+{const f0=pitVLim;pitVLim=function(c){const v=f0.apply(this,arguments);try{const L=plLimit81(R&&R.rc);if(L)return Math.min(L/3.6,Math.max(6,(c.vtop||30)*0.6));if(R&&R.rc&&R.rc.y>=1950)return Math.max(v,Math.min(22,(c.vtop||30)*0.35));/* 0.82 (82.7): ограничения ещё не было — ход разумный для тормозов, до 80 км/ч */}catch(e){errQuiet(e);}return v;};}
