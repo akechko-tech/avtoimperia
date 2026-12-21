@@ -88,3 +88,4 @@ ACT.rkbBuy80=function(d){const s=G;if(!rkbBuy80(s,d.k,+d.v))toast('Купить 
 ACT.rkbBuyOff80=function(d){const s=G;if(rkbBuyOff80(s,d.k))save();rerender();flushToasts();};
 ACT.rkbSell80=function(d){const s=G;if(rkbSellAct80(s,d.v)){save();render();}flushToasts();};
 ACT.airsh80=function(d){const s=G;if(airshowGo80(s,d.k)){save();render();}flushToasts();};
+ACT.of82=d=>{of82Do(G,d.k,d.v);save();render();flushToasts();};   // 0.82 (82.16): решение из строки «Дел»
