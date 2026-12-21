@@ -14,7 +14,9 @@ OPS = [('k53a', 'us', 'fight'), ('k52a', 'us', 'bomb'), ('v65', 'us', 'bomb'), (
        ('i99', 'in', 'bomb'), ('uk43', 'uk', 'bomb'), ('jp41', 'jp', 'bomb'), ('it42', 'it', 'bomb'), ('v72a', 'us', 'fight'), ('d16a', 'de', 'fight')]
 ONLY = os.environ.get('SKY_OPS')
 if ONLY: OPS = [x for x in OPS if x[0] in ONLY.split(',')]
-BASES = (1915, 1935, 1955, 1975, 1995) if not os.environ.get('SKY_NOBASE') else ()
+SET = os.environ.get('SKY_SET')   # 0.82: набор по частям (в CI целиком — 38 минут): 1–3 — операции, 4 — базы и завод
+if SET: OPS = [] if SET == '4' else OPS[int(SET) - 1::3]
+BASES = (1915, 1935, 1955, 1975, 1995) if not os.environ.get('SKY_NOBASE') and SET in (None, '4') else ()
 def wait_load(pg, js):
     for i in range(240):
         pg.wait_for_timeout(500)
@@ -64,14 +66,14 @@ with sync_playwright() as p:
         ok(len(errs) == e0, 'база %d: без ошибок %s' % (y, errs[e0:e0 + 2]))
         js("try{flyClose()}catch(_){}"); pg.wait_for_timeout(800)
     # горы на горизонте у завода (8.22, п. 3): Хонда в Хамамацу 1949 — горы; Форд в Детройте — равнина
-    for hero, c, y in (('honda', 'jp', 1949), ('ford', 'us', 1910), ('custom', 'it', 1925)):
+    for hero, c, y in (('honda', 'jp', 1949), ('ford', 'us', 1910), ('custom', 'it', 1925)) if SET in (None, '4') else ():
         e0 = len(errs)
         r = js("""(()=>{try{START1895=false;newGame('%s','%s','','normal','Т');G.pending=[];try{sagaStop();}catch(_){};for(let i=0;i<8;i++)try{closePaper();}catch(_){};G.y=%d;G.m=7;tab='plant';render();return cityOf(G)+' · '+JSON.stringify(hills80Of(G,G.country));}catch(e){return 'ошибка '+e.message;}})()""" % (hero, c, y))
         pg.wait_for_timeout(6000); pg.screenshot(path=out + 'plant_%s.png' % hero)
         print('    завод', hero, r)
         ok(len(errs) == e0 and not r.startswith('ошибка'), 'завод %s: горизонт без ошибок %s' % (hero, errs[e0:e0 + 2]))
     # суточный рекорд на кольце (6.9)
-    if not os.environ.get('SKY_NORING'):
+    if not os.environ.get('SKY_NORING') and SET in (None, '4'):
         e0 = len(errs)
         r = js("""(()=>{START1895=false;newGame('custom','us','Кольцо','normal','Т',{y0:1920});G.pending=[];try{sagaStop();}catch(_){};for(let i=0;i<8;i++)try{closePaper();}catch(_){};G.y=1938;G.m=7;G.cash=1e7;
           const why=recCan(G,'h24');if(why)return 'нельзя: '+why;return recDrive(G,'h24')?'ok':'не стартовал';})()""")
