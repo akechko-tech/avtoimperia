@@ -193,7 +193,7 @@ Object.assign(RACE_ACT,{
     addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
     const quiet=!!RS.quiet,setup={rc,mode:RS.mode,quiet,entries:RS.entries.map(e=>({drv:e.drv,md:s.models.find(m=>m.id===e.car),prep:e.prep,tyre:e.tyre,gear:e.gear}))};
     setup.entries.forEach(e=>markSeen(s,e.md));   // 0.51: новинку на трассе видят соперники
-    RS=null;if(quiet){startRace(setup);return;}closeSheet();stopAuto();save();if(setup.mode==='calc')startRace(setup);else realLoad(setup.rc,()=>startRace(setup));}
+    RS=null;if(quiet){startRace(setup);return;}closeSheet();stopAuto();save();if(typeof sess82Race==='function')sess82Race(setup);/* 0.82 (82.39) */if(setup.mode==='calc')startRace(setup);else realLoad(setup.rc,()=>startRace(setup));}
 });
 
 /* ---------- 0.51: гонки сезона одной кнопкой (ТЗ 0.51, тема 5) ----------

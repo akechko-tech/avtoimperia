@@ -143,6 +143,7 @@ ui_sweep80.py t=600
 [browser]
 ui_look80.py t=300
 ui81.py t=600
+ui_sess82.py t=400   # 0.82: перезапуск страницы (82.39)
 ui_sky80.py t=1500
 ui80.py t=400
 ui1.py
