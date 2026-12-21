@@ -97,13 +97,13 @@ function us6Closed(X,cls){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',D=u
   /* — фары: круглые в «брови» крыла, две пары, прямоугольные, закрытые — */
   const lt=T.l==='4round'||T.l==='4rect'?'quad':T.l==='2rect'?'rect':T.l==='1round'||T.l==='2round'?'round':T.l==='covered'||T.l==='popup'?'hidden':T.l==='infender'?'round':
     LV?vp(40,old?(cls==='hard'?['round','round','quad','quad','rect']:['round','round','round','quad','hidden']):['rect','rect','round','quad','hidden'],'round'):(old?(cls==='hard'&&y>=1963?'quad':'round'):'rect'),
-    lk=vs(38,0.85,1.2,1),lyo=vs(39,-0.04,0.05,0),lampY=Math.min(ns-0.06,ns-0.12+lyo),hx=(cls==='hard'?0.82:cls==='pony'?0.7:0.72)+vs(41,-0.05,0.06,0),lampR=(cls==='compact'?0.09:0.095)*lk;
+    lk=vs(38,0.85,1.2,1),lyo=vs(39,-0.04,0.05,0),lampY=Math.min(ns-0.06,ns-0.12+lyo),hx0=(cls==='hard'?0.82:cls==='pony'?0.7:0.72)+vs(41,-0.05,0.06,0),hx=lt==='rect'||lt==='hidden'?b81RX(Sh,hx0,0.16,lampY):lt==='quad'?b81RX(Sh,hx0,0.12,lampY):Math.abs(b81Front(Sh,hx0,lampY)[2]),lampR=(cls==='compact'?0.09:0.095)*lk;
   [-1,1].forEach(sd=>{
-    if(lt==='round'){let [p,n]=nose(sd*hx,lampY);if(hi)b81Head50(M,p,n,col,lampR);else us6Park(M,b81add(p,n,0.02),n,lampR,'#f2ecd8',2);}
-    else if(lt==='quad'){[0,1].forEach(k=>{const [p,n]=nose(sd*(hx+0.12-k*0.22),lampY-0.01);if(hi)b81Lamp(M,p,n,lampR*0.72,{rim:old?chrome:'#2a2b2d',rimM:old?'chrome':'paint',l:2});else us6Park(M,b81add(p,n,0.02),n,lampR*0.7,'#f2ecd8',2);});}
+    if(lt==='round'){let [p,n]=nose(sd*hx,lampY);n=b81Fwd(n);if(hi)b81Head50(M,p,n,col,lampR);else us6Park(M,b81add(p,n,0.02),n,lampR,'#f2ecd8',2);}
+    else if(lt==='quad'){[0,1].forEach(k=>{const [p,n0]=nose(sd*(hx+0.12-k*0.22),lampY-0.01),n=b81Fwd(n0);if(hi)b81Lamp(M,p,n,lampR*0.72,{rim:old?chrome:'#2a2b2d',rimM:old?'chrome':'paint',l:2});else us6Park(M,b81add(p,n,0.02),n,lampR*0.7,'#f2ecd8',2);});}
     else if(lt==='rect'){const x0=sd>0?hx-0.14:-hx-0.14+0.0,xa=sd*hx;us6Rect(M,nose,Math.min(xa-0.16,xa+0.16),Math.max(xa-0.16,xa+0.16),lampY-0.05,lampY+0.05,old?chrome:blk,'#eef0ea',2,old?'chrome':'matte');
       if(hi)us6Rect(M,nose,Math.min(xa-0.16,xa+0.16),Math.max(xa-0.16,xa+0.16),lampY-0.14,lampY-0.09,old?chrome:blk,'#e3a23c',0,old?'chrome':'matte');}
-    else{b81Patch(M,nose,sd>0?hx-0.17:-hx-0.17+0.0,sd>0?hx+0.17:-hx+0.17,lampY-0.05,lampY+0.05,hi?5:2,1,0.004,col,'paint');if(hi)b81Rib(M,q=>nose(sd*(hx-0.17+0.34*q),lampY),0,1,6,0.004,0.006,'#0e0e0f','matte');}
+    else{b81Patch(M,nose,sd>0?hx-0.17:-hx-0.17+0.0,sd>0?hx+0.17:-hx+0.17,lampY-0.05,lampY+0.05,hi?5:2,1,0.004,col,'paint');if(hi)b81Rib(M,q=>nose(sd*(hx-0.17+0.34*q),lampY),0,1,6,0.004,0.006,'#0e0e0f','matte');b81Patch(M,nose,Math.min(sd*(hx-0.13),sd*(hx+0.13)),Math.max(sd*(hx-0.13),sd*(hx+0.13)),lampY-0.045,lampY-0.03,3,1,0.007,'#59605f','lens',{l:2});}
     if(hi&&lt!=='rect'){const [q,m]=nose(sd*(cls==='compact'?0.5:0.58),ns-0.44);us6Park(M,q,m,0.036,'#e8b45a',0);}});
   /* — бамперы — */
   const bu=T.bu==='blade'||T.bu==='wrap'||T.bu==='integrated'?T.bu:T.bu==='plastic'?'rubber':T.bu==='overriders'?'chrome':old?'chrome':(y>=1973?'rubber':'blade'),
@@ -194,11 +194,11 @@ function us6Road(X){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',old=e==='
     else{[gy0,gy1].forEach(yy=>b81Rib(M,q=>nose(-gw+2*gw*q,yy),0,1,8,0.022,0.008,gC,gM,{h:0.01}));[-1,1].forEach(sd=>b81Rib(M,q=>nose(sd*gw,gy0+(gy1-gy0)*q),0,1,4,0.022,0.008,gC,gM,{h:0.01}));}
     if(gk!=='slot'){const nb=vp(16,[2,3,4,5],3);for(let k=-nb;k<=nb;k++)b81Rib(M,q=>nose(k*0.27*gw/nb*1.12,gy0+0.03+(gy1-gy0-0.06)*q),0,1,3,0.008,0.009,gC,gM,{h:0.004});}
     if(gk==='slot'||gk==='mesh')[0.35,0.65].forEach(f=>b81Rib(M,q=>nose(-gw+2*gw*q,gy0+(gy1-gy0)*f),0,1,8,0.01,0.009,gC,gM));}
-  const lt=T.l==='popup'||T.l==='covered'?'hidden':T.l==='2rect'||T.l==='4rect'?'rect':T.l==='4round'?'quad':LV?LV.pick(17,old?['round','round','round','hidden','quad']:['round','rect','rect','hidden','round']):(old?'round':'rect'),lyo=vs(18,-0.04,0.04,0),lxo=vs(19,-0.06,0.08,0),ly=nsh+0.1+lyo;
-  [-1,1].forEach(sd=>{const lx=sd*(0.58+lxo);
-    if(lt==='round'||lt==='quad'){const [p,n]=nose(lx,ly);if(hi)b81Head50(M,p,n,col,0.09*vs(20,0.85,1.2,1));else us6Park(M,b81add(p,n,0.02),n,0.09,'#f2ecd8',2);if(lt==='quad'&&hi){const [p2,n2]=nose(sd*(0.4+lxo),ly-0.02);b81Lamp(M,p2,n2,0.055,{l:2});}}
+  const lt=T.l==='popup'||T.l==='covered'?'hidden':T.l==='2rect'||T.l==='4rect'?'rect':T.l==='4round'?'quad':T.l==='2round'||T.l==='1round'||T.l==='infender'?'round':LV?LV.pick(17,old?['round','round','round','hidden','quad']:['round','rect','rect','hidden','round']):(old?'round':'rect'),lyo=vs(18,-0.04,0.04,0),lxo=vs(19,-0.06,0.08,0),ly=nsh+0.1+lyo;
+  [-1,1].forEach(sd=>{const lw0=lt==='rect'||lt==='hidden'?0.15:0,lx=lw0?sd*b81RX(Sh,0.58+lxo,lw0,ly):b81Front(Sh,sd*(0.58+lxo),ly)[2];
+    if(lt==='round'||lt==='quad'){const [p,n0]=nose(lx,ly),n=b81Fwd(n0);if(hi)b81Head50(M,p,n,col,0.09*vs(20,0.85,1.2,1));else us6Park(M,b81add(p,n,0.02),n,0.09,'#f2ecd8',2);if(lt==='quad'&&hi){const [p2,n2]=nose(sd*(0.4+lxo),ly-0.02);b81Lamp(M,p2,n2,0.055,{l:2});}}
     else if(lt==='rect')us6Rect(M,nose,Math.min(lx-0.15,lx+0.15),Math.max(lx-0.15,lx+0.15),ly-0.05,ly+0.05,blk,'#eef0ea',2);
-    else{b81Patch(M,nose,Math.min(lx-0.16,lx+0.16),Math.max(lx-0.16,lx+0.16),ly-0.05,ly+0.06,hi?4:2,1,0.005,col,'paint');if(hi)b81Rib(M,q=>nose(lx-0.16+0.32*q,ly+0.06),0,1,6,0.004,0.008,'#0e0e0f','matte');}
+    else{b81Patch(M,nose,Math.min(lx-0.16,lx+0.16),Math.max(lx-0.16,lx+0.16),ly-0.05,ly+0.06,hi?4:2,1,0.005,col,'paint');if(hi)b81Rib(M,q=>nose(lx-0.16+0.32*q,ly+0.06),0,1,6,0.004,0.008,'#0e0e0f','matte');b81Patch(M,nose,lx-0.12,lx+0.12,ly-0.04,ly-0.02,3,1,0.008,'#59605f','lens',{l:2});}
     if(hi){const [q,m]=nose(sd*0.46,0.34);us6Park(M,q,m,0.035,'#e8b45a',0);}});
   // бамперы: хромовые «усы» (шестидесятые) или чёрные ударные (семидесятые)
   const rub=!old&&(T.bu==='plastic'||T.bu!=='blade'&&T.bu!=='none'||!T.bu)&&y>=1973;

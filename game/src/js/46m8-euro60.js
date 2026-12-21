@@ -100,12 +100,12 @@ function eu60(X,kind){const {M,S,hi}=X,y=S.y||1970,C0=eu60Cfg(kind),V=(S.nv?null
       else{const nh=vp(34,[2,3,4],3);for(let q=0;q<nh;q++){const yy=g0y+(g1y-g0y)*(q+1)/(nh+1);b81Rib(M,t=>nose(-gx+0.03+(2*gx-0.06)*t,yy),0,1,hi?12:4,0.01,0.01,gCol,gMat,{h:0.005});}}}}
   else if(hi){// передняя крышка заднемоторной машины: две вентиляционные прорези и шов
     [-1,1].forEach(sd=>[0.55,0.6].forEach(yy=>b81Rib(M,t=>nose(sd*(0.1+0.14*t),yy),0,1,3,0.012,0.004,'#1a1b1d','matte')));}
-  const lk=vs(36,0.85,1.25,1),lxo=vs(37,-0.05,0.05,0),lyo=vs(38,-0.04,0.04,0),lx=C0.lx+lxo,ly=C0.ly+lyo+(big?0.02*lk:0);
+  const lk=vs(36,0.85,1.25,1),lxo=vs(37,-0.05,0.05,0),lyo=vs(38,-0.04,0.04,0),ly=C0.ly+lyo+(big?0.02*lk:0),lwR=lampKind==='rect'?(big?0.2:tiny?0.1:0.14)*lk:0,lx=lwR?b81RX(Sh,C0.lx+lxo,lwR,ly):Math.abs(b81Front(Sh,C0.lx+lxo,ly)[2]);
   [-1,1].forEach(sd=>{
     if(lampKind==='rect'){const w=(big?0.2:tiny?0.1:0.14)*lk,h=(big?0.075:0.06)*(lk*0.5+0.5);b81Patch(M,nose,sd*lx-w,sd*lx+w,ly-h,ly+h,hi?5:2,2,0.004,late?'#1c1d1f':chrome,late?'matte':'chrome');b81Patch(M,nose,sd*lx-w+0.014,sd*lx+w-0.014,ly-h+0.014,ly+h-0.014,hi?5:2,2,0.008,'#f2ecd8','lens',{l:2});
       if(hi&&big)[-0.4,0.4].forEach(q=>b81Rib(M,t=>nose(sd*lx+q*w,ly-h+0.014+(2*h-0.028)*t),0,1,2,0.006,0.012,'#d9d5c4','lens'));}
-    else if(lampKind==='quad'){[[lx,ly,0.058],[lx-0.19*lk,ly,0.058]].forEach(([x,yy,rr])=>{const [p,n]=nose(sd*x,yy);b81Lamp(M,p,n,rr*lk,{l:2,rim:late?'#2a2a2c':chrome,rimM:late?'paint':'chrome'});});}
-    else{const [p,n]=nose(sd*lx,ly);const rr=C0.lr*lk;if(old&&!tiny)b81Head50(M,p,n,col,rr*1.1);else b81Lamp(M,p,n,rr,{l:2,rim:late?'#2a2a2c':chrome,rimM:late?'paint':'chrome'});}
+    else if(lampKind==='quad'){[[lx,ly,0.058],[lx-0.19*lk,ly,0.058]].forEach(([x,yy,rr])=>{const [p,n]=nose(sd*x,yy);b81Lamp(M,p,b81Fwd(n),rr*lk,{l:2,rim:late?'#2a2a2c':chrome,rimM:late?'paint':'chrome'});});}
+    else{const [p,n0]=nose(sd*lx,ly),n=b81Fwd(n0),rr=C0.lr*lk;if(old&&!tiny)b81Head50(M,p,n,col,rr*1.1);else b81Lamp(M,p,n,rr,{l:2,rim:late?'#2a2a2c':chrome,rimM:late?'paint':'chrome'});}
     // указатели поворота
     if(hi){const [q,m]=nose(sd*(lx+(lampKind==='rect'?0.22*lk:0.15)),ly-(lampKind==='rect'?0.0:0.04));b81Rev(M,q,m,[[0.03,0],[0.022,0.012],[0.001,0.016]],8,'#e8a43a','lens');}});
   // бампер: хромовая трубка (до 1970), чёрный или в цвет кузова брус (после)

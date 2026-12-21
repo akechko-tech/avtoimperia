@@ -377,7 +377,7 @@ function plgPrepare(){if(PLG.busy)return;const gl=stuGL();if(!gl)return;const S=
   if(PLG.gl!==gl){PLG.gl=gl;PLG.sc=null;PLG.sky=null;PLG.carM.clear();PLG.ppl=null;PLG.partI=null;PLG.clr=null;PLG.ready=false;}
   // фото-материалы те же, что у гонки (сменили качество — загружаются заново, небо тоже)
   if(!(G3.cache.tx&&TX.st===2&&PLG.sky&&PLG.mood===mood&&PLG.skyTx===G3.cache.tx&&G3.cache.tx.sky[mood]===PLG.sky)){PLG.busy=true;PLG.sky=null;
-    texUpload().then(()=>texSky(mood)).then(sky=>{PLG.sky=sky;PLG.skyTx=G3.cache.tx;PLG.mood=mood;PLG.busy=false;if(PLG.sc)PLG.E=plgEnv(PLG.sc.S,mood);plgPrepare();plgLoop();}).catch(e=>{console.warn('plant tex',e);PLG.busy=false;PLG.fail++;});return;}
+    texUpload().then(()=>texSky(mood)).then(sky=>{PLG.sky=sky;PLG.skyTx=G3.cache.tx;PLG.mood=mood;PLG.busy=false;if(PLG.sc)PLG.E=plgEnv(PLG.sc.S,mood);plgPrepare();plgLoop();}).catch(e=>{console.warn('plant tex',e);PLG.busy=false;plgFail82();});return;}
   if(PLG.sc&&PLG.sc.key===PLG.want)return;
   // сборка — по частям в свободные минуты: кнопка «Следующий месяц» не задерживается
   PLG.busy=true;const out={},it=plgBuildGen(G,out),t0=performance.now();let warm=0;
@@ -385,8 +385,10 @@ function plgPrepare(){if(PLG.busy)return;const gl=stuGL();if(!gl)return;const S=
       const sc=out.sc;// тёплый старт: сцена уже «живёт» — дым поднялся, машины на ходу
       if(warm<60){for(let k=0;k<30;k++,warm++)plgUpdate(sc,0.25);setTimeout(step,0);return;}
       sc.cam=plgFrameCam(sc,PLG.asp||2.18);const old=PLG.sc;PLG.sc=sc;plgFree(old);PLG.E=plgEnv(sc.S,PLG.mood);PLG.build=performance.now()-t0;}
-    catch(e){console.warn('plant scene',e);PLG.fail++;}PLG.busy=false;plgLoop();if(PLG.want!==(PLG.sc&&PLG.sc.key))plgPrepare();};
+    catch(e){console.warn('plant scene',e);plgFail82();}PLG.busy=false;plgLoop();if(PLG.want!==(PLG.sc&&PLG.sc.key))plgPrepare();};
   setTimeout(step,30);}
+// 0.82 (82.39): сбой из-за отобранной видеокарты — не вина сцены, в счётчик не идёт
+function plgFail82(){if(!G3.lost&&G3.gl&&!G3.gl.isContextLost())PLG.fail++;}
 function plgLoop(){if(PLG.raf)return;PLG.raf=requestAnimationFrame(plgTick);}
 function plgTick(now){PLG.raf=0;const cv=PLG.cv;if(!cv||!cv.isConnected||!plgOK()||document.hidden)return;if(typeof R!=='undefined'&&R&&!R.done)return;if(typeof FL!=='undefined'&&FL.on)return;
   if(!PLG.onScr||(PLG.ready&&now-(PLG.kick||now)>120000)){PLG.last=0;return;}
@@ -398,7 +400,7 @@ function plgTick(now){PLG.raf=0;const cv=PLG.cv;if(!cv||!cv.isConnected||!plgOK(
     const cw=cv.clientWidth,ch=cv.clientHeight;if(cw>10&&ch>10){const dpr=Math.min(2,window.devicePixelRatio||1)*PLG.scale,W=Math.round(cw*dpr),H=Math.round(ch*dpr);
       if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}PLG.asp=cw/ch;const gc=G3.cv;if(gc.width!==W||gc.height!==H){gc.width=W;gc.height=H;}
       try{PLG.t+=dt;plgUpdate(sc,dt);plgDraw(W,H);PLG.g.drawImage(gc,0,0);PLG.frames++;
-        if(!PLG.ready){PLG.ready=true;const box=document.getElementById('plantBox');if(box){box.classList.add('live');plgHint(box);}}}catch(e){console.warn('plant frame',e);PLG.fail++;}
+        if(!PLG.ready){PLG.ready=true;const box=document.getElementById('plantBox');if(box){box.classList.add('live');plgHint(box);}}}catch(e){console.warn('plant frame',e);plgFail82();}
       // медленный телефон (кадры идут реже 22 в секунду) — картинка помельче; быстрый — снова чётче
       PLG.ms=PLG.ms*0.9+Math.min(200,dt*1000)*0.1;if(PLG.frames>20&&PLG.ms>46&&PLG.scale>0.55){PLG.scale=Math.max(0.55,PLG.scale*0.85);PLG.ms=33;}else if(PLG.ms<35&&PLG.scale<1&&PLG.frames%60===0){PLG.scale=Math.min(1,PLG.scale*1.08);}}}
   PLG.raf=requestAnimationFrame(plgTick);}

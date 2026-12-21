@@ -147,12 +147,12 @@ function c80(X,kind){const {M,S,hi}=X,y=S.y||1990,C0=c80Cfg(kind),V=(S.nv?null:b
   // нижний воздухозаборник в бампере (у машин без решётки — основной)
   {const iw=H*(gr==='none'?0.62:0.5)+vs(48,-0.04,0.04,0),iy0=C0.bY-0.1,iy1=C0.bY+0.045;b81Patch(M,nose,-iw,iw,iy0,iy1,hi?8:2,2,0.004,'#0f1012','matte');
     if(hi)for(let q=1;q<3;q++)b81Rib(M,t=>nose(-iw+2*iw*t,iy0+(iy1-iy0)*q/3),0,1,10,0.006,0.007,'#2a2b2e','matte',{h:0.004});}
-  const lk=vs(36,0.85,1.25,1),lxo=vs(37,-0.05,0.05,0),lyo=vs(38,-0.04,0.04,0),lx=C0.lx+lxo,ly=C0.ly+lyo;
+  const lk=vs(36,0.85,1.25,1),lxo=vs(37,-0.05,0.05,0),lyo=vs(38,-0.04,0.04,0),ly=C0.ly+lyo,lwR=lampKind==='rect'||lampKind==='slim'?(aero?0.2:tiny?0.1:0.14)*lk*(lampKind==='slim'?1.25:1):0,lx=lwR?b81RX(Sh,C0.lx+lxo,lwR,ly):Math.abs(b81Front(Sh,C0.lx+lxo,ly)[2]);
   [-1,1].forEach(sd=>{
     if(lampKind==='rect'||lampKind==='slim'){const sl=lampKind==='slim',w=(aero?0.2:tiny?0.1:0.14)*lk*(sl?1.25:1),h=(aero?0.06:0.055)*(lk*0.5+0.5)*(sl?0.62:1);b81Patch(M,nose,sd*lx-w,sd*lx+w,ly-h,ly+h,hi?5:2,2,0.004,'#1c1d1f','matte');b81Patch(M,nose,sd*lx-w+0.012,sd*lx+w-0.012,ly-h+0.012,ly+h-0.012,hi?5:2,2,0.008,'#f2ecd8','lens',{l:2});
       if(hi&&!sl)b81Rib(M,t=>nose(sd*lx+(-w+0.012+(2*w-0.024)*t)*0.0,ly-h+0.012+(2*h-0.024)*t),0,1,2,0.005,0.012,'#d9d5c4','lens');}
-    else if(lampKind==='quad'){[[lx,ly,0.052],[lx-0.19*lk,ly,0.052]].forEach(([x,yy,rr])=>{const [p,n]=nose(sd*x,yy);b81Lamp(M,p,n,rr*lk,{l:2,rim:'#2a2a2c',rimM:'paint'});});}
-    else{const [p,n]=nose(sd*lx,ly);b81Lamp(M,p,n,C0.lr*lk,{l:2,rim:'#2a2a2c',rimM:'paint'});}
+    else if(lampKind==='quad'){[[lx,ly,0.052],[lx-0.19*lk,ly,0.052]].forEach(([x,yy,rr])=>{const [p,n]=nose(sd*x,yy);b81Lamp(M,p,b81Fwd(n),rr*lk,{l:2,rim:'#2a2a2c',rimM:'paint'});});}
+    else{const [p,n]=nose(sd*lx,ly);b81Lamp(M,p,b81Fwd(n),C0.lr*lk,{l:2,rim:'#2a2a2c',rimM:'paint'});}
     // указатели поворота
     if(hi){const [q,m]=nose(sd*(lx+(lampKind==='rect'||lampKind==='slim'?0.24*lk:0.15)),ly-(lampKind==='rect'||lampKind==='slim'?0.0:0.03));b81Rev(M,q,m,[[0.028,0],[0.02,0.012],[0.001,0.016]],8,'#e8a43a','lens');}});
   // бампер: чёрный пластиковый, в цвет кузова или (в начале 1980-х) хромовый брус

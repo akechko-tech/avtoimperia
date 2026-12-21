@@ -53,8 +53,8 @@ B81_KINDS.luxoff80=b81Lite(X=>{const {M,S,hi,y}=X,V=(S.nv?null:b81Var(S)),T=V?V.
     if(lt==='rect'){b81Patch(M,nose,lo2,hi2,0.7,0.84,hi?5:2,2,0.006,'#2a2b2d','matte');b81Patch(M,nose,lo2+0.03*(sd>0?1:-1)*0+(sd>0?0.02:0.04),hi2-(sd>0?0.04:0.02),0.72,0.82,hi?4:2,2,0.009,'#eef0ea','lens',{l:2});}
     else if(lt==='stack'){[0.78,0.68].forEach(yy=>{const a=sd>0?0.5:-0.84,b=sd>0?0.84:-0.5;b81Patch(M,nose,a,b,yy,yy+0.09,hi?4:2,2,0.006,'#eef0ea','lens',{l:2});});}
     else if(lt==='wrap'){b81Patch(M,nose,sd>0?0.38:-0.8,sd>0?0.8:-0.38,0.72,0.84,hi?6:2,2,0.006,'#d9ddde','lens',{l:2});b81Patch(M,nose,sd>0?0.82:-0.8,sd>0?0.8:-0.82,0.66,0.72,2,1,0.006,'#e8b45a','lens',{l:0});}
-    else if(lt==='4'){[[0.7,0.84],[0.7,0.68]].forEach(([x,yy])=>{const [p,n]=nose(sd*x,yy);b81Lamp(M,p,n,0.065);});}
-    else{const [p,n]=nose(sd*0.68,0.78);b81Lamp(M,p,n,0.09);}
+    else if(lt==='4'){[[0.7,0.84],[0.7,0.68]].forEach(([x,yy])=>{const [p,n]=b81Front(Sh,sd*x,yy);b81Lamp(M,p,b81Fwd(n),0.065);});}
+    else{const [p,n]=b81Front(Sh,sd*0.68,0.78);b81Lamp(M,p,b81Fwd(n),0.09);}
     });
   // бамперы: чёрный пластик (1980-е), в цвет кузова с чёрной вставкой (1990-е), стальная балка или хромированный
   const bump=(front)=>{const yy=front?0.46:0.48,bx=0.9,pts=[];for(let k=0;k<=(hi?12:4);k++){const x=-bx+2*bx*k/(hi?12:4),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.05));}
@@ -135,8 +135,8 @@ B81_KINDS.small60=b81Lite(X=>{const {M,S,hi,y}=X,V=(S.nv?null:b81Var(S)),T=V?V.T
     b81Patch(M,nose,-gw,gw,gb,gb+gh,hi?8:3,2,0.004,'#141516','matte');
     if(hi){const nb=gT==='slot'?3:5;for(let k=1;k<nb;k++){const yy=gb+gh*k/nb;b81Rib(M,t=>nose(-gw+2*gw*t,yy),0,1,6,0.008,0.006,'#8a8e94','metal',{h:0.003});}}
     if(E>0)[gb,gb+gh].forEach(yy=>b81Rib(M,t=>nose(-gw+2*gw*t,yy),0,1,hi?8:3,0.016,0.006,E===2?plast:chrome,E===2?'matte':'chrome',{h:0.008}));}
-  [-1,1].forEach(sd=>{if(lt==='rect')b81Patch(M,nose,sd>0?0.3:-0.62,sd>0?0.62:-0.3,nh-0.15,nh-0.03,hi?5:2,2,0.006,'#eef0ea','lens',{l:2});
-    else{const [p,n]=nose(sd*0.44,nh+0.06);b81Lamp(M,p,n,E===0?0.068:0.075,E===0?{}:{rim:'#1a1a1c',rimM:'paint'});}
+  [-1,1].forEach(sd=>{if(lt==='rect')b81Patch(M,nose,sd*b81RX(Sh,0.46,0.16,nh-0.12)-0.16,sd*b81RX(Sh,0.46,0.16,nh-0.12)+0.16,b81RY(Sh,0.4,nh-0.09,0.05,0.5)-0.055,b81RY(Sh,0.4,nh-0.09,0.05,0.5)+0.05,hi?6:2,3,0.012,'#eef0ea','lens',{l:2});
+    else{const [p,n]=b81Front(Sh,sd*(0.44+vs(33,-0.02,0.03,0)),nh-0.05,{ny:0.45});b81Lamp(M,b81add(p,n,0.004),b81Fwd(n),E===0?0.068:0.075,E===0?{}:{rim:'#1a1a1c',rimM:'paint'});}
     const [q,m]=nose(sd*(lt==='rect'?0.66:0.56),lt==='rect'?nh-0.22:nh-0.12);c40Park(M,q,m,0.026,'#e8b45a',0);});
   // бамперы: тонкие хромированные с клыками, прямые, пластиковые чёрные с боковыми заходами
   const bump=(front)=>{const yy=front?nh-0.37:bh-0.3,bx=hwm*0.74,pts=[];for(let k=0;k<=(hi?10:4);k++){const x=-bx+2*bx*k/(hi?10:4),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.035));}

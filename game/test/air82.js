@@ -1,0 +1,62 @@
+// 0.82 · авиация: лётчики после 1930 года (82.23), посадка автопилота на полосу (82.20), испытание по типу машины и сваливание (82.24).
+require('./harness.js')(`
+let bad=0,n=0;const CK=(c,t)=>{n++;if(!c){bad++;console.log('  FAIL',t);}else console.log('  ok ',t);};
+const S=require('./saves.js');
+// ---------- 82.23: лётчики ----------
+{console.log('82.23 — лётчики');G=migrate(S.read('lamborghini-1980-04'));G.y=1981;G.m=7;airInit(G);const L=airPilotsForHire(G),own=L.filter(P=>P.c==='it'),h=airSkyHTML(G);
+  CK(own.length>=3&&own.every(P=>P.sk>=0.6&&airPilotSal(G,P)>0),'«Ламборгини», август 1981: своих кандидатов '+own.length+' — '+own.slice(0,6).map(P=>P.n+' '+Math.round(P.sk*100)+(P.fic?' (вымышл.)':'')).join(', '));
+  CK(own.filter(P=>!P.fic).length>=3,'из них настоящих — '+own.filter(P=>!P.fic).length);
+  CK(/Можно нанять · у вас 0 из 4/.test(h)&&(h.match(/data-act="airHire"/g)||[]).length>=3,'раздел «Лётчики»: «Можно нанять · у вас 0 из 4» и кнопки — '+(h.match(/data-act="airHire"/g)||[]).length);
+  CK(/имя вымышленное/.test(h),'вымышленные испытатели подписаны');console.log('  жалованье: '+own.slice(0,3).map(P=>P.n+' '+money(airPilotSal(G,P))).join(', '));
+  for(let i=0;i<4;i++)airHire(G,airPilotsForHire(G)[0].id);const h2=airSkyHTML(G);CK(G.air.pil.length===4&&/Мест нет: 4 из 4/.test(h2)&&!airHire(G,airPilotsForHire(G)[0].id),'наняты четверо — на кнопках «Мест нет: 4 из 4»');
+  const f=G.air.pil[0].id;airFire(G,f);CK(G.air.pil.length===3&&airPilotsForHire(G).some(P=>P.id===f),'уволенный снова на рынке');
+  const P=AIR_PILOTS.find(x=>x.fic&&x.c==='it'&&x.to===1981||x.fic&&x.c==='it'&&x.to===1982)||own.find(x=>x.fic);G.air.pil=[{id:P.id,sal:100,at:0}];G.y=P.to+2;airMonth(G,{ov:0});CK(!G.air.pil.length&&G.log.some(l=>/лётную карьеру/.test(JSON.stringify(l))),'годы вышли — лётчик уходит, строка в журнале');}
+{let min={},low=[];for(const c of Object.keys(COUNTRIES)){newGame('custom',c,'Т','normal');airInit(G);G.air.lv=1;let m=99;for(let y=1931;y<=2000;y++){G.y=y;G.m=5;const k=airPilotsForHire(G).filter(P=>P.c===c).length;if(k<m){m=k;}if(k<3)low.push(c+y);if(!/Можно нанять/.test(airHireHTML82(G)))low.push(c+y+'!');}min[c]=m;}
+  CK(!low.length,'во всех странах в 1931–2000 годах — не меньше трёх своих кандидатов: '+Object.entries(min).map(x=>x.join(' ')).join(', ')+(low.length?' · мало: '+low.slice(0,9).join(', '):''));}
+{newGame('custom','fr','Т','normal');airInit(G);G.air.lv=1;G.y=1925;G.m=5;const L=airPilotsForHire(G);CK(L.length>0&&L.every(P=>!P.p82),'1925 год — как раньше: '+L.map(P=>P.n).join(', '));
+  G.y=1916;const h=airHireHTML82(G);CK(/Можно нанять/.test(h),'раздел найма виден и в войну');G.air.flights=0;const a=airTesterSk82(G);G.air.flights=20;CK(a===0.62&&airTesterSk82(G)===0.7,'заводской испытатель растёт: 62 → 70 за 20 полётов');
+  const s=G;const save=airPilotsForHire;airPilotsForHire=()=>[];const h0=airHireHTML82(s);airPilotsForHire=save;CK(/заводской испытатель/.test(h0)&&/растёт с каждым полётом/.test(h0),'некого нанять — строка почему');}
+{const ids=AIR_PILOTS.map(p=>p.id);CK(new Set(ids).size===ids.length,'id лётчиков не повторяются ('+ids.length+')');const nm={};AIR_PILOTS.forEach(p=>(nm[p.c+p.n]=nm[p.c+p.n]||[]).push(p));const dup=Object.values(nm).filter(x=>x.length>1).map(x=>x[0].n);CK(!dup.length,'одного лётчика дважды нет'+(dup.length?': '+dup.join(', '):''));
+  CK(AIR_PILOTS.every(p=>p.sk>=0.6&&p.sk<=0.97&&p.from<=p.to&&COUNTRIES[p.c]&&/^[А-ЯЁа-яё .«»’'\\-()]+$/.test(p.n)),'имена по-русски, годы и мастерство в пределах'+AIR_PILOTS.filter(p=>!/^[А-ЯЁа-яё .«»’'\\-()]+$/.test(p.n)||p.from>p.to).map(p=>' '+p.n+' '+p.from+'–'+p.to).join(';'));
+  newGame('custom','it','Т','normal');airInit(G);G.y=1975;G.m=3;CK(!airPilotsForHire(G).some(P=>['ru','cz','cn'].includes(P.c)),'холодная война: советских, чехословацких и китайских лётчиков у завода Италии нет');G.y=1995;CK(airPilotsForHire(G).some(P=>P.c==='ru'),'1995 год — российские на рынке есть');
+  const ev=AIR_EV.find(e=>e.kind==='speed'&&e.y>1935);if(ev){const F=airEvField(G,ev);CK(F.every(x=>!AIR_PILOTS.some(p=>p.fic&&p.n===x.n)),'в гонке '+ev.key+' соперники настоящие: '+F.map(x=>x.n).join(', '));}}
+// ---------- 82.24: сваливание ----------
+fwMaps=function(){};flToast=()=>{};document.getElementById=()=>({classList:{remove(){},add(){},toggle(){}},textContent:'',hidden:false,style:{}});
+const RF=n2=>{for(const r in AIR_RIVAL){const x=AIR_RIVAL[r].find(q=>q[1]===n2);if(x)return {md:{...x[2],role:r,name:n2},y:x[0]};}return null;};
+const BOMB={f:'fsw',m:'m5',e:'j5',n:2,c:'c5',g:'g6',p:'p5',a:'w13',k:'k1',w:'mid',role:'bomb',name:'Бомбардировщик 1980'};
+{console.log('82.24 — сваливание');const vs=(md,y)=>{const ac=flCraft(md,y,{});ac.p[1]=30;ac.gnd=0;ac.V=1e3;return {ac,cl:flVs82(ac,0,1)*3.6,ld:flVs82(ac,flapLand82(ac),1)*3.6,b60:flVs82(ac,0,2)*3.6};};
+  // источники: Cessna 208 — закрылки снижают скорость сваливания со 139 до 113 км/ч (−19 %, Jane's); у машин с закрылками 1935–1999 годов в игре — 14–21 %
+  for(const [n,y,lo,hi] of [['Boeing B-29',1945,150,200],['Boeing 707-320B',1962,170,215],['Boeing 747',1971,180,230]]){const v=vs(RF(n).md,y);CK(v.ld<v.cl*0.88&&v.ld>=lo&&v.ld<=hi,n+': сваливание '+Math.round(v.cl)+' км/ч, с посадочными закрылками — '+Math.round(v.ld)+' (в пределах '+lo+'–'+hi+')');}
+  const v=vs(BOMB,1980);CK(v.ld<=215&&v.ld*1.3<=275,'бомбардировщик 1980 года: сваливание с закрылками '+Math.round(v.ld)+' км/ч, заход — '+Math.round(v.ld*1.3)+' (было: «Мала скорость» на 283, «СРЫВ» на 345)');
+  CK(Math.abs(v.b60/v.cl-Math.SQRT2)<0.01,'при крене 60° (перегрузка 2) — в 1,41 раза быстрее: '+Math.round(v.b60));
+  CK(flHeavy82(BOMB,airStats(BOMB,1980))&&flHeavy82(RF('Douglas DC-3').md,airStats(RF('Douglas DC-3').md,1937))&&!flHeavy82(RF('Lockheed F-104').md,airStats(RF('Lockheed F-104').md,1960))&&!flHeavy82(RF('Cessna 172').md,airStats(RF('Cessna 172').md,1960)),'тяжёлые — бомбардировщик и DC-3, а F-104 и Cessna — нет');
+  // прямая и ровный полёт на скорости захода: ни одного ложного предупреждения; срыв не мигает на порывах
+  {FW=undefined;FL.wx=null;FL.wind=[0,0,0];const ac=flCraft(BOMB,1980,{rnd:()=>0.4});ac.haz=0;flPlace(ac,0,0,0,{h:300,v:v.ld*1.34/3.6,thr:0.5});ac.flapL82=flapLand82(ac);let warn=0,st=0;for(let i=0;i<3600;i++){flAuto(ac,{hdg:0,alt:330,spd:v.ld*1.32/3.6,vmin:0.6});flStep(ac,1/60);if(ac.V<flVs82(ac)*1.12)warn++;if(ac.stT82>0.3)st++;}
+   CK(!warn&&!st&&Math.abs(ac.p[1]-330)<25,'минута на скорости захода ('+Math.round(ac.V*3.6)+' км/ч) с закрылками — без «Мала скорость» и «СРЫВ!»');}}
+// ---------- 82.20, 82.24: программа испытания на автопилоте и посадка на полосу ----------
+{console.log('82.20, 82.24 — первый полёт на автопилоте');
+ const run=(md,y,c,i,o)=>{o=o||{};newGame('custom',c,'Т','normal');airInit(G);G.y=Math.floor(y);G.m=Math.floor((y%1)*12);G.air.lv=1;const t=tNow(G);G.air.rw80=Math.max(810,Math.ceil(airTO80(md,t)*1.5/50)*50);const m={...md,id:900,status:'proto',flown:0};G.air.models=[m];
+  FW=null;const M=flApplyOnce(flMission({kind:'test',md:m,pil:{id:'test',n:'испытатель',sk:0.7}}));FL.wx=null;fwBuild(M.place,{y:t,m:6,A:M.A,B:null,sea:false,objs:M.objs,seed:1980+i,afR:M.rw81?Math.max(450,M.rw81/1.8):undefined});
+  const f=FW.S.A,H0=FW.H,mem=new Map();FW.H=(x,z)=>{const k=Math.round(x/6)*1e5+Math.round(z/6);let h=mem.get(k);if(h===undefined){h=H0(x,z);mem.set(k,h);}return h;};FW.surf=()=>'grass';FW.obst=()=>null;if(t>=1936)FW.rw80=[{x:f.x,z:f.z,hw:y>=1945?20:15,hl:f.r*0.9}];
+  FL.wx=wxMake({place:M.place,bio:FW.S.bio,y:t,m:6,seed:i*77+5,mood:'clear',A:[0,0],hour:12,kind:'test',vc:M.st.vc});FL.wx.storm=null;const ws=o.ws===undefined?FL.wx.ws:o.ws,wa=o.wa===undefined?FL.wx.wa:o.wa;Object.assign(FL.wx,{ws,wa,w0:[Math.sin(wa)*ws,0,Math.cos(wa)*ws]});
+  let sd=i*7919+3;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};FL.mi=M;FL.k=1;FL.t=0;FL.noFail=true;const ac=FL.me=flCraft(m,t,{rnd});flPlace(ac,M.start.x,M.start.z,M.start.hdg,null);if(M.init)M.init();FLY.landing=null;FLY.auto=true;ac.ctl.thr=1;let stall=0,T=0,tl=0;M.fin=(a,b,res)=>{M.over=true;M.res=res;M.txt=b;};
+  const dt=1/60;while(T<1500&&!M.over){const p0=[...ac.p];if(FLY.landing){if(!tl)tl=T;const X=FLY.landing,st=flAutoLand(ac,X.at,X.at[2],dt);if(st==='done'){FLY.landing=null;ac.ld=null;if(!M.over)X.fin();}}else M.auto(dt);if(M.over)break;flStep(ac,dt);FL.t+=dt;T+=dt;M.step(dt,p0);if(ac.stT82>0.3)stall+=dt;}
+  return {M,ac,T,stall,land:T-tl,RL:M.rw81,ok:M.over&&!ac.crash};};
+ const S1=migrate(S.read('lamborghini-1980-04'));airInit(S1);const L1=S1.air.models[0];
+ {let okN=0,worst='',mx=0,on=0;for(let i=0;i<10;i++){const r=run({...L1},1980.6,['it','fr','uk','us'][i%4],i,{ws:i<2?0:1+(i%5),wa:i*2.4}),td=r.M.td;const good=r.ok&&td&&td.st>=0&&td.st<=r.RL/3&&Math.abs(td.xt)<10&&r.M.sc.lt&&!r.M.sc.off;if(good)okN++;else worst+=' ['+i+': '+(r.ac.crash||JSON.stringify(td))+']';if(td)mx=Math.max(mx,Math.abs(td.xt));if(/посадка на полосу, в [0-9]+ м от знака/.test(r.M.txt||''))on++;}
+  CK(okN===10,'«Ламборгини 1», 1980 год, штиль и ветер до 5 м/с: касание в первой трети полосы и у оси — '+okN+' из 10 (дальше всего от оси '+mx.toFixed(1)+' м)'+worst);CK(on===10,'в отчёте: «посадка на полосу, в N м от знака»');}
+ {let okN=0,bad2='',tl=0,st=0;const kinds=[];for(let i=0;i<4;i++){const r=run(BOMB,1980.5,['it','us','uk','de'][i],i),td=r.M.td;kinds.push(r.M.prog82);const good=r.ok&&td&&td.st>=0&&td.st<=r.RL/3&&Math.abs(td.xt)<20&&r.M.sc.turn===1&&r.M.sc.fly;if(good)okN++;else bad2+=' ['+i+': '+(r.ac.crash||r.M.phase)+']';tl=Math.max(tl,r.land);st=Math.max(st,r.stall);}
+  CK(okN===4&&kinds.every(k=>k==='heavy'),'бомбардировщик 1980 года: своя программа (разворот, проход над полосой, посадка) на автопилоте — '+okN+' из 4'+bad2);CK(st<0.1,'срыва нет ('+st.toFixed(1)+' с)');CK(tl<=300,'посадка — '+Math.round(tl/60*10)/10+' мин (было 12)');}
+ for(const n of ['Boeing B-17','Boeing 747','North American F-86 Sabre','Messerschmitt Bf 109E']){const e=RF(n),r=run(e.md,e.y,'us',3);CK(r.ok&&r.M.td&&!r.M.sc.off&&r.M.td.st<=r.RL/3,n+' ('+(r.M.prog82==='heavy'?'тяжёлая':'лёгкая')+' программа): '+(r.ac.crash||r.M.sc.lt)+', '+Math.round(r.T/60)+' мин');}
+ {const e=airRefEntry('sport',1909.5),r=run({...e[2],role:'sport',name:e[1]},1909.6,'fr',2);CK(r.ok&&!r.M.rw81&&r.M.sc.land<160&&/от круга/.test(r.M.txt),'1909 год, '+e[1]+': посадка на круг, как раньше — в '+Math.round(r.M.sc.land)+' м');}
+ {const r=run({f:'fhe',m:'m5',e:'b46',n:1,c:'c5',g:'g6',p:'p5',a:'w0',k:'k2',w:'mid',role:'recon',name:'Вертолёт'},1955.5,'us',1);CK(r.ok&&r.M.prog82==='heli'&&r.M.sc.hover&&r.M.sc.land<15,'вертолёт: висение, облёт, посадка на площадку — в '+(r.M.sc.land||0).toFixed(1)+' м от центра');}
+ // мимо полосы — оценка ниже
+ const R={hw:20,hl:600};CK(test82Land({st:150,xt:2,vy:-0.8},R,700).q>0.9&&test82Land({st:-200,xt:0,vy:-0.8},R,100).off&&/недолёт 200 м/.test(test82Land({st:-200,xt:0,vy:-0.8},R,100).t)&&test82Land({st:300,xt:60,vy:-1},R,700).q<0.3&&test82Land({st:150,xt:2,vy:-0.8},R,1300).over,'оценка: у знака — высшая, недолёт и посадка сбоку — «мимо полосы», выкатился — снижена');
+ {FL.me=null;FL.mi=null;FW=undefined;FL.wx=null;FL.noFail=false;FLY.landing=null;FLY.auto=false;}
+ // ручка вертолёта: вправо — вправо
+ {const a=flCraft({f:'fhe',m:'m5',e:'b46',n:1,c:'c5',g:'g6',p:'p5',a:'w0',k:'k2',w:'mid',role:'recon',name:'В',id:9},1955,{});a.haz=0;flPlace(a,0,0,0,{h:100,v:1,thr:0.74});for(let i=0;i<180;i++){a.ctl.sx=0.4;a.ctl.sy=0;a.ctl.thr=0.76;flStep(a,1/60);}CK(a.v[0]>0.5&&flHdg(a)>0,'вертолёт: ручка вправо — и сносит, и поворачивает вправо');}}
+// ---------- мотор по машине ----------
+{console.log('моторы');const G0={};for(const [r,y,lo,hi] of [['sport',1980,150,320],['sport',1990,150,320],['bomb',1980,400,700],['bomb',1990,400,700],['mail',1990,300,650],['train',1995,200,450]]){newGame('custom','it','Т','normal');airInit(G);G.y=y;G.m=5;G.air.lv=1;G.air.cap=40;const d=airDefaultDesign(G,r),P=airParts(d),st=airStats(d,y);CK(st.v>=lo&&st.v<=hi&&(P.f.heli||aeKind81(P.e)!=='ts'),r+' '+y+' по умолчанию: '+P.f.name+' + '+P.e.name+' ×'+d.n+' — '+Math.round(st.v)+' км/ч');}
+ newGame('custom','it','Т','normal');airInit(G);G.y=1980;G.m=5;const d=airDefaultDesign(G,'sport'),T7=byId(AIR_ENG,'p71');CK(!airCatAllowed('e',T7,d,G)&&airDesignErr(G,{...d,e:'p71'}).some(x=>/турбовальный/.test(x)),'турбовальный T700 на самолёт не ставится (у автора — 653 км/ч у спортивного)');CK(airPartOk(G,byId(AIR_ENG,'l6'),'e'),'Lycoming O-360 (1955) в 1990 году ещё в продаже');}
+console.log(bad?'ПРОВАЛ: '+bad+' из '+n:'Все проверки прошли: '+n);if(bad)process.exitCode=1;
+`);
