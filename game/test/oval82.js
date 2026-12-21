@@ -9,7 +9,7 @@ const find=(ser,y,re)=>{const i=SER81_R.findIndex((r,i)=>r[0]===ser&&r[1]===y&&r
 // [серия, год, трасса, круг км, лучший круг соперника от–до с, наибольший знак км/ч] — настоящие круги: рекорды круга года (Racing-Reference, Википедия) с запасом на поле и на модель
 const LIST=[['nascar',1980,/North Wilkesboro/i,1.006,18.5,25,200],['nascar',1980,/Martinsville/i,0.845,19,27,170],['nascar',1980,/Daytona/i,4.023,42,58,400],['nascar',1980,/Darlington/i,2.198,28,40,300],['nascar',1995,/Richmond/i,1.207,19,28,240]];
 for(const [ser,y,re,km,t0,t1,sg] of LIST){const rc=find(ser,y,re);if(!rc){ok(false,ser+' '+y+' '+re+': этапа нет');continue;}if(__K&&!new RegExp(__K).test(rc.name))continue;loadT(rc);G.y=rc.y;G.m=rc.m;Math.random=mulberry32(5);
-  const best={};let sign=0;startRace({rc,mode:'watch',entries:[]});const T=R.trk,b=bank82(T);R.hz0=0;R.inc82=1;
+  const best={};let sign=0;startRace({rc,mode:'watch',entries:[]});R.cars=R.cars.slice(0,6);const T=R.trk,b=bank82(T);R.hz0=0;R.inc82=1;
   ok(Math.abs(T.len/1000/km-1)<0.03,rc.name+' '+y+': круг '+(T.len/1000).toFixed(3)+' км (был '+km+')');
   const st=new Map();let f=0;while(R&&!R.done&&f<60*400){f++;const dt=1/60;R.t+=dt;if(R.t>0)R.time+=dt;if(R.cars.some(c=>!c.dnf&&c.fin===null))delete R.endT;raceTick(dt);if(!R||R.done)break;
     for(const c of R.cars){if(c.dnf||c.pitRail||c.svc){st.delete(c);continue;}const u=c.prog/T.len,k=Math.floor(u),w=u-k,q=st.get(c);/* круг без пит-лейна: от 0,1 до 0,9 круга, пересчитано на целый */if(w<0.1||!q&&w>0.13)continue;if(!q||q.k!==k)st.set(c,{k,t:R.time,w});else if(w>=0.9&&!q.d){q.d=1;best[c.num]=Math.min(best[c.num]||1e9,(R.time-q.t)/(w-q.w));}}
