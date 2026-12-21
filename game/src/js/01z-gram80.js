@@ -22,4 +22,4 @@ function musAcc82(n){return String(n||'').replace(/^«Марсельеза»/,'�
 function wheelMe82(r){return !!(r&&r.player&&(r.drvId==='me'||(!r.drvId&&r.drv==='Вы')));}
 function wheel82(s,r,none){return wheelMe82(r)?(meHead82(s)+' лично'):((r&&r.drv)||none||'Пилот компании');}
 // имя хозяина в этом году: преемник, если он уже во главе (82.37 п. 1: в 1965 году это не Генри Форд-старший)
-function meHead82(s){try{if(s&&!s.racer&&s.succ80&&s.succ80.name)return s.succ80.name;}catch(_){}const P=PIONEERS[s.pioneer];return (P&&P.name)||s.company;}
+function meHead82(s){try{if(s&&!s.racer&&s.succ80&&s.succ80.name)return s.succ80.name;}catch(_){}const P=PIONEERS[s.pioneer];return P&&P.name==='Свой персонаж'?`Хозяин «${s.company}»`:(P&&P.name)||s.company;}
