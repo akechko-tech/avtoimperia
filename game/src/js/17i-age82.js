@@ -27,7 +27,7 @@ function partDate82(md,k){let t=md.launched||0;const u=md.upd82&&md.upd82[k];if(
 function lifeAge82(md,s,g){const now=mi(s),W=dear82(g)?AGE82.W.dear:AGE82.W.mass;let a=0;for(const k in W)a+=W[k]*Math.max(0,now-partDate82(md,k))/12;return a;}
 // старая партия: правила входят за два года, а не разом (s.age82 — месяц, когда партия впервые открыта в 0.82)
 function ageIn82(s){return s.age82>0?clamp((mi(s)-s.age82)/24,0,1):1;}
-{const f0=migrate;migrate=function(x){const old=!!(x&&x.age82==null&&x.models&&x.y>AGE82.y0);const s=f0.apply(this,arguments);try{if(s&&s.age82==null){s.age82=old?mi(s):0;
+{const f0=migrate;migrate=function(x){const old=!!(x&&x.age82==null&&x.models&&x.y>=1950);/* с 1950 года — и рынок грузовиков, и предел класса (17j, 17k) */const s=f0.apply(this,arguments);try{if(s&&s.age82==null){s.age82=old?mi(s):0;
     if(old){const L=(s.models||[]).filter(m=>m.status==='prod'&&!isTruck(m)&&!isMoto(m)&&lifeRaw82(m,s)>0.5);if(L.length&&s.log)s.log.push({t:mi(s),d:typeof dstr==='function'?dstr(s):undefined,text:`0.82: модели стареют — ${L.map(m=>'«'+m.name+'»').join(', ')} давно без обновления, за два года спрос на них сойдёт. Помогут рестайлинг, новый кузов или новая модель.`,kind:'hist',c:'hist'});}}}catch(e){errQuiet(e);}return s;};}
 function lifeU82(md,s){const f=ageIn82(s);return f>0?f*lifeRaw82(md,s):0;}
 function lifeRaw82(md,s){const t=yf(s);if(t<=AGE82.y0||md.probe||md.ai||!(md.id>0))return 0;const g=segOf(md),L=AGE82.L[g];if(!L)return 0;return clamp((t-AGE82.y0)/AGE82.rampY,0,1)*Math.min(L[2],L[1]*Math.max(0,lifeAge82(md,s,g)-L[0]));}
