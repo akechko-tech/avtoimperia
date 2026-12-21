@@ -23,11 +23,11 @@ with sync_playwright() as p:
           const t0=performance.now();startRace({rc,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0},{drv:DRIVERS.find(d=>d.from<=rc.y&&d.to>=rc.y).id,md,prep:2,tyre:'hard',gear:0}]});window.__st=performance.now()-t0;R.me.player=false;document.getElementById('rTips').hidden=true;R.hold=false;if(R.gl)R3.view=view;}""",[key,view])
         pg.wait_for_timeout(2500);pg.evaluate("()=>{try{filmSkip()}catch(e){};for(const b of document.querySelectorAll('button'))if(/Поехали!/.test(b.textContent))b.click();const st=document.createElement('style');st.textContent='.race-ui *,#race button,.r-top,.r-hud,.r-btns,.rtop,.pedals{visibility:hidden!important}canvas{visibility:visible!important}';}")
         pg.evaluate("()=>{const hide=()=>{const cv=G3.cv;const walk=e=>{for(const c of e.children){if(c===cv||c.tagName==='SCRIPT')continue;if(c.contains(cv)){walk(c);continue;}c.style.setProperty('visibility','hidden','important');c.style.setProperty('opacity','0','important');}};walk(document.body);};hide();setInterval(hide,300);}")
-        FR=pg.evaluate("()=>{const T=R.trk,n=T.n;const f=T.finishIdx/n;if(!T.dress82||!T.dress82.V)return [f-0.02,0.2,0.45,0.7];const A=ev82Turns(T).slice(0,6).map(a=>a.i/n);const b=x=>x-Math.min(0.03,55/T.step/n);return [f-Math.min(0.02,70/T.len),b(A[0]||0.2),b(A[1]||0.5),b(A[2]||0.7)];}")
-        for q,pr in enumerate(FR if sys.argv[5]=="auto" else [float(x) for x in sys.argv[5].split("_")]):
-            pg.evaluate("""s=>{if(!R)return;const T=R.trk,n=T.n,f=((s%1)+1)%1,riv=R.cars.filter(c=>c!==R.me&&!c.dnf&&c.fin===null);R.follow=riv[0]||R.me;R.t=Math.max(R.t,20);
+        FR=pg.evaluate("()=>{const T=R.trk,n=T.n;const f=T.closed?T.finishIdx/n:(T.startIdx+3)/n;if(!T.dress82||!T.dress82.V)return [f-0.02,0.2,0.45,0.7];const A=ev82Turns(T).slice(0,6).map(a=>a.i/n);const b=x=>x-Math.min(0.03,55/T.step/n);return [f-Math.min(0.02,70/T.len),b(A[0]||0.2),b(A[1]||0.5),b(A[2]||0.7)];}")
+        for q,pr in enumerate(FR[:2] if sys.argv[5]=="auto" else [float(x) for x in sys.argv[5].split("_")]):
+            pg.evaluate("""s=>{if(!R)return;const T=R.trk,n=T.n,f=((s%1)+1)%1,riv=R.cars.filter(c=>c!==R.me&&!c.dnf&&c.fin===null);R.follow=riv[0]||R.me;try{filmSkip()}catch(e){};R.intro=0;R.t=Math.max(R.t,20);
               const put=(c,i,lat,v)=>{if(!c)return;i=((i%n)+n)%n;const p=T.pts[i],nn=T.N[i],t=T.T[i];c.idx=i;c.x=p[0]+nn[0]*lat;c.z=p[2]+nn[1]*lat;c.y=p[1];c.yaw=Math.atan2(t[0],t[1]);c.vx=v;c.vy=0;c.r=0;c.stuck=0;c.off=0;trackLocal(T,c);};
-              const i=Math.round(f*n);put(R.follow,i,-1.2,26);put(riv[1],i+4,1.2,27);put(riv[2],i+8,-1,28);put(R.me,i-12,1,22);
+              const i=Math.round(f*n);put(R.follow,i,-1.2,26);put(riv[1],i+4,1.2,27);put(riv[2],i+8,-1,28);put(R.me,i-60,1,5);
               for(let k=0;k<14;k++){R.t+=1/30;R.time+=1/30;raceTick(1/30);}}""",pr)
             pg.wait_for_timeout(1500);pg.screenshot(path=out+f'{key}_{q}.png')
         print(key,pg.evaluate("R?{gl:R.gl,t:R.time,tri:G3.tri,dc:G3.dc,idx:R.follow.idx,off:R.follow.off,ppl:R3.people.length,pmax:R3.pI&&R3.pI.max,at:R3.atlasEra}:'нет гонки'"))
