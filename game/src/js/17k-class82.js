@@ -19,6 +19,7 @@ function cls82Soft(T,H,C){const L=H*CLS82.free;return T<=L||C<=L?T:L+(C-L)*(1-Ma
     if(mo&&H2>0)for(const m of seg[g]){const cap=CLS82.model*H2*(CLS82_LATE.has(c)?1.5:1),v=R.by[m.id];if(v>cap){const x=(v-cap)*f;R.by[m.id]=v-x;z.you-=x;(R.capped80=R.capped80||{})[m.id]=x;}}
     const lk=CLS82_LATE.has(c)?CLS82.late:1,C=mo?h*CLS82.moto*lk+CLS82.spill*(H2-h):h*CLS82.car*lk,T=z.inc+z.you,T2=cls82Soft(T,h,C);if(!(T2<T))continue;
     const k=1-(1-T2/T)*f,cut=z.you*(1-k);seg[g].forEach(m=>{R.by[m.id]*=k;});R.buyers-=T*(1-k);z.you*=k;z.inc*=k;z.size=z.inc+z.you;(R.full82=R.full82||{})[g]={k,cut,h};}
+  if(STEP82){const F=s.full82=s.full82||{};if(R.full82||F[c]){const o={};for(const g in R.full82||{})o[g]=[Math.round(R.full82[g].k*100)/100,Math.round(R.full82[g].h)];if(Object.keys(o).length)F[c]=o;else delete F[c];}}
   }catch(e){errQuiet(e);}return R;};}
 /* ---------- детали: не дешевле, чем у машины своего класса ----------
    Замер (подбор помощника, большая серия): детали вместе с работой — 51–55 % цены класса в 1931 и 1950 годах, 35–41 % в 1965-м, 37–47 % в 1980-м, а у автора в
@@ -31,3 +32,8 @@ const COST82={y0:1961,y1:1971,p:.35,k:{mini:.48,people:.48,middle:.48,suv:.48,su
 function softLo82(v,lo,p){return v<lo&&v>0?lo*Math.pow(v/lo,p):v;}
 {const f0=matCost;matCost=function(md,s){const v=f0.apply(this,arguments);try{if(!md||md.ai||md.ref||md.probe||isTruck(md))return v;s=s||G;const t=yf(s);if(t<=COST82.y0)return v;const g=segOf(md),k=COST82.k[g];if(!k)return v;
   const lo=softLo82(v,k*prefP(g,s.country,s)*payK(md),COST82.p);if(!(lo>v))return v;return v+(lo-v)*clamp((t-COST82.y0)/(COST82.y1-COST82.y0),0,1)*(typeof ageIn82==='function'?ageIn82(s):1);}catch(e){errQuiet(e);return v;}};}
+/* ---------- игроку: рынок класса полон ---------- */
+let STEP82=0;
+{const f0=step;step=function(){STEP82++;try{return f0.apply(this,arguments);}finally{STEP82--;}};}
+function fullLine82(md,s){try{if(!s||!s.full82||!md||md.status!=='prod'||isTruck(md))return '';const L=[];for(const c in s.full82){const g=isMoto(md)?segOf(md):segIn80(md,c,s),x=s.full82[c][g];if(x&&x[0]<.97&&((md.demBy&&md.demBy[c])||0)>0)L.push([c,x]);}
+  if(!L.length)return '';L.sort((a,b)=>(b[1][1]||0)-(a[1][1]||0));const [c,x]=L[0];return `<p class="small muted">Рынок класса полон: ${esc(COUNTRIES[c].name)}${L.length>1?` и ещё ${L.length-1}`:''} — обычно там берут ${fmtN(x[1])} таких машин в месяц, желающих сверх этого всё меньше. Расти — в других странах и классах.</p>`;}catch(e){errQuiet(e);return '';}}

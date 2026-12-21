@@ -263,7 +263,7 @@ function vModels(){
       ${fold(fk('ar'),'Как выглядит',`<div class="carbox${enter}">${carArt(md,{anim:md.status==='prod'})}</div>${carGallery(md)}`,false,'рисунок и виды со всех сторон')}
       <div class="row small muted" style="margin-top:10px"><span>Всего продано</span><span class="num">${md.totalSold.toLocaleString('ru-RU')}</span></div>`;
     const body=open?`
-      ${typeof fixTopHTML80==='function'?fixTopHTML80(md,s):''}${ctl}${typeof restyleLine82==='function'?restyleLine82(md,s):''/* 0.82 (82.12): возраст модели и рестайлинг */}
+      ${typeof fixTopHTML80==='function'?fixTopHTML80(md,s):''}${ctl}${typeof fullLine82==='function'?fullLine82(md,s):''}${typeof restyleLine82==='function'?restyleLine82(md,s):''/* 0.82 (82.12): возраст модели и рестайлинг */}
       ${typeof sportFixLine==='function'?sportFixLine(md,s):''}${typeof eqCardLine==='function'?eqCardLine(md,s):''}${typeof normLine==='function'&&s.y>=1961?normLine(md,s):''}${lostLine(md)}${truckHint(md,s)}${stockWarn(md)?'<p class="small warn" style="margin-top:6px">Машины копятся на складе и дешевеют: снизьте выпуск или цену.</p>':''}${overpower(md)?'<p class="small bad" style="margin-top:6px">Мотор слишком мощный для рамы: поломки бьют по репутации.</p>':''}
       ${typeof devCancelHTML80==='function'?devCancelHTML80(md,s):''}${md.status==='dev'?more():fold(fk('more'),'Подробнее',isOpen(fk('more'),false)?more():'',false,'цена по странам, себестоимость, против соперников, устройство, вид')}
       ${md.status==='prod'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="retire" data-id="${md.id}">Снять с производства</button></div>`:''}
