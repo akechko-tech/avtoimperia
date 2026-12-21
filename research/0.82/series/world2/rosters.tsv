@@ -1,0 +1,715 @@
+series	y0	y1	driver_en	driver_ru	nat	make	model	rank	source_url
+n_btcc	1972	1976	Bernard Unett	Бернард Юнетт	GB	Hillman	Avenger 1500 GT	1	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Andy Rouse	Энди Раус	GB	Triumph	Dolomite Sprint	1	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Stuart Graham	Стюарт Грэм	GB	Chevrolet	Camaro Z28	1	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Tom Walkinshaw	Том Уолкиншоу	GB	Ford	Capri 3000 GT	2	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Peter Hanson	Питер Хэнсон	GB	Opel	Commodore GS/E	2	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Tony Lanfranchi	Тони Ланфранки	GB	BMW	3.0 CSi	2	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Barrie Williams	Бэрри Уильямс	GB	Mazda	Savanna RX-3	2	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Richard Lloyd	Ричард Ллойд	GB	Chevrolet	Camaro Z28	2	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Roger Bell	Роджер Белл	GB	Hillman	Avenger 1500 GT	3	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Vince Woodman	Винс Вудман	GB	Chevrolet	Camaro Z28	3	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Tony Dron	Tony Dron	GB	Triumph	Dolomite Sprint	3	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	John Handley	Джон Хэндли	GB	Triumph	Dolomite Sprint	3	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Holman Blackburn	Холман Блэкберн	GB	Ford	Capri 3000 GT	3	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	John Hine	John Hine	GB	Triumph	Dolomite Sprint	3	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Simon Kirkby	Саймон Кирби	GB	Hillman	Avenger 1500	3	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1972	1976	Ivan Dutton	Айван Даттон	GB	Ford	Capri 3000 GT	3	https://en.wikipedia.org/wiki/1974_British_Saloon_Car_Championship
+n_btcc	1976	1980	Richard Longman	Ричард Лонгман	GB	Mini	1275 GT	1	https://en.wikipedia.org/wiki/1978_British_Saloon_Car_Championship
+n_btcc	1976	1980	Richard Lloyd	Ричард Ллойд	GB	Volkswagen	Golf GTi	1	https://en.wikipedia.org/wiki/1978_British_Saloon_Car_Championship
+n_btcc	1976	1980	Tony Dron	Tony Dron	GB	Triumph	Dolomite Sprint	1	https://en.wikipedia.org/wiki/1978_British_Saloon_Car_Championship
+n_btcc	1976	1980	Gordon Spice	Гордон Спайс	GB	Ford	Capri III 3.0S	2	https://en.wikipedia.org/wiki/1978_British_Saloon_Car_Championship
+n_btcc	1978	1982	Win Percy	Вин Перси	GB	Mazda	RX-7	1	https://en.wikipedia.org/wiki/1980_British_Saloon_Car_Championship
+n_btcc	1978	1982	Alan Curnow	Алан Керноу	GB	Ford	Fiesta	1	https://en.wikipedia.org/wiki/1980_British_Saloon_Car_Championship
+n_btcc	1978	1982	Gordon Spice	Гордон Спайс	GB	Ford	Capri	1	https://en.wikipedia.org/wiki/1980_British_Saloon_Car_Championship
+n_btcc	1978	1982	Andy Rouse	Энди Раус	GB	Ford	Capri	2	https://en.wikipedia.org/wiki/1980_British_Saloon_Car_Championship
+n_btcc	1985	1989	Chris Hodgetts	Chris Hodgetts	GB	Toyota	Corolla GT	1	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Mark Hales	Марк Хейлс	GB	Ford	Escort RS Turbo	1	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Jon Dooley	Джон Дули	GB	Alfa Romeo	75 Turbo	1	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Geoff Kimber-Smith	Джефф Кимбер-Смит	GB	Toyota	Corolla GT	2	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Tim Harvey	Тим Харви	GB	Rover	Vitesse	2	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Dennis Leech	Деннис Лич	GB	Rover	Vitesse	2	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Colin Pearcy	Колин Пирси	GB	MG	Metro Turbo	2	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Andy Rouse	Энди Раус	GB	Ford	RS Cosworth	2	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Graham Goode	Грэм Гуд	GB	Ford	RS Cosworth	3	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	David Carvell	Дэвид Карвелл	GB	Rover	Vitesse	3	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Frank Sytner	Фрэнк Ситнер	GB	BMW	M3	3	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Pete Hall	Пит Холл	GB	Ford	RS Cosworth	3	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Roger Saunders	Роджер Сондерс	GB	Renault	5GT Turbo	3	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1985	1989	Mike O'Brien	Майк О’Брайен	GB	Holden	Commodore VK	3	https://en.wikipedia.org/wiki/1987_British_Touring_Car_Championship
+n_btcc	1988	1992	Robb Gravett	Роб Грэветт	GB	Ford	Sierra RS500	1	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Frank Sytner	Фрэнк Ситнер	GB	BMW	M3	1	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Andy Rouse	Энди Раус	GB	Ford	Sierra RS500	1	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Tim Harvey	Тим Харви	GB	Ford	Sierra RS500	2	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	John Cleland	Джон Клиленд	GB	Vauxhall	Cavalier	2	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Jeff Allam	Джефф Аллам	GB	BMW	M3	2	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Sean Walker	Шон Уокер	GB	Ford	Sierra RS500	2	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Godfrey Hall	Годфри Холл	GB	BMW	M3	2	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Laurence Bristow	Лоренс Бристоу	GB	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Nettan Lindgren	Неттан Линдгрен	SE	BMW	M3	3	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Graham Goode	Грэм Гуд	GB	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Mike Newman	Майк Ньюман	GB	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Ian Forrest	Иэн Форрест	GB	BMW	M3	3	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1988	1992	Chris Hodgetts	Chris Hodgetts	GB	Vauxhall	Cavalier	3	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship
+n_btcc	1990	1994	Tim Harvey	Тим Харви	GB	BMW	318is	1	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Will Hoy	Уилл Хой	GB	Toyota	Carina	1	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	John Cleland	Джон Клиленд	GB	Vauxhall	Cavalier	1	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Jeff Allam	Джефф Аллам	GB	Vauxhall	Cavalier	2	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Andy Rouse	Энди Раус	GB	Toyota	Carina	2	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Steve Soper	Стив Сопер	GB	BMW	318is	2	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	David Leslie	David Leslie	GB	Vauxhall	Cavalier	2	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Tim Sugden	Тим Сагден	GB	BMW	318is	2	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Alain Menu	Ален Мену	CH	BMW	318is	3	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	James Kaye	Джеймс Кей	GB	Toyota	Carina	3	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Kris Nissen	Крис Ниссен	DK	BMW	318is	3	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Ray Bellm	Ray Bellm	GB	BMW	318is	3	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Bobby Verdon-Roe	Бобби Вердон-Роу	GB	Vauxhall	Cavalier	3	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Andy Middlehurst	Энди Мидлхерст	GB	Nissan	Primera eGT	3	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1990	1994	Matt Neal	Мэтт Нил	GB	BMW	M3	3	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship
+n_btcc	1992	1996	Gabriele Tarquini	Габриэле Тарквини	IT	Alfa Romeo	155 TS	1	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Alain Menu	Ален Мену	CH	Renault	Laguna	1	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Paul Radisich	Пол Радизич	NZ	Ford	Mondeo Ghia	1	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	John Cleland	Джон Клиленд	GB	Vauxhall	Cavalier 16v	2	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Giampiero Simoni	Джампьеро Симони	IT	Alfa Romeo	155 TS	2	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Joachim Winkelhock	Йоахим Винкельхок	DE	BMW	318i	2	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Steve Soper	Стив Сопер	GB	BMW	318i	2	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Patrick Watts	Патрик Уоттс	GB	Peugeot	405 Mi16	2	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Tim Harvey	Тим Харви	GB	Renault	Laguna	3	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Jeff Allam	Джефф Аллам	GB	Vauxhall	Cavalier 16v	3	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Andy Rouse	Энди Раус	GB	Ford	Mondeo Ghia	3	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Julian Bailey	Джулиан Бейли	GB	Toyota	Carina E	3	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Will Hoy	Уилл Хой	GB	Toyota	Carina E	3	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Rickard Rydell	Рикард Рюдель	SE	Volvo	850 SE/GLT	3	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1992	1996	Jan Lammers	Ян Ламмерс	NL	Volvo	850 SE/GLT	3	https://en.wikipedia.org/wiki/1994_British_Touring_Car_Championship
+n_btcc	1994	1998	Frank Biela	Франк Биела	DE	Audi	A4 quattro	1	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Alain Menu	Ален Мену	CH	Renault	Laguna	1	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Rickard Rydell	Рикард Рюдель	SE	Volvo	850 20v	1	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	David Leslie	David Leslie	GB	Honda	Accord	2	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Joachim Winkelhock	Йоахим Винкельхок	DE	BMW	320i	2	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Roberto Ravaglia	Роберто Равалья	IT	BMW	320i	2	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	John Bintcliffe	Джон Бинтклифф	GB	Audi	A4 quattro	2	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	John Cleland	Джон Клиленд	GB	Vauxhall	Vectra	2	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Will Hoy	Уилл Хой	GB	Renault	Laguna	3	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	James Thompson	Джеймс Томпсон	GB	Vauxhall	Vectra	3	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Kelvin Burt	Келвин Берт	GB	Volvo	850 20v	3	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	James Kaye	Джеймс Кей	GB	Honda	Accord	3	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Paul Radisich	Пол Радизич	NZ	Ford	Mondeo	3	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Peter Kox	Питер Кокс	NL	BMW	320i	3	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Tim Harvey	Тим Харви	GB	Peugeot	406	3	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1994	1998	Patrick Watts	Патрик Уоттс	GB	Peugeot	406	3	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship
+n_btcc	1996	2000	Rickard Rydell	Рикард Рюдель	SE	Volvo	S40	1	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Anthony Reid	Энтони Рид	GB	Nissan	Primera GT	1	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	James Thompson	Джеймс Томпсон	GB	Honda	Accord	1	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Alain Menu	Ален Мену	CH	Renault	Laguna	2	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Jason Plato	Джейсон Плейто	GB	Renault	Laguna	2	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	David Leslie	David Leslie	GB	Nissan	Primera GT	2	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Yvan Muller	Иван Мюллер	FR	Audi	A4	2	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	John Cleland	Джон Клиленд	GB	Vauxhall	Vectra	2	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Derek Warwick	Дерек Уорик	GB	Vauxhall	Vectra	3	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Will Hoy	Уилл Хой	GB	Ford	Mondeo	3	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Gianni Morbidelli	Джанни Морбиделли	IT	Volvo	S40	3	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Peter Kox	Питер Кокс	NL	Honda	Accord	3	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Matt Neal	Мэтт Нил	GB	Nissan	Primera GT	3	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Paul Radisich	Пол Радизич	NZ	Peugeot	406	3	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	John Bintcliffe	Джон Бинтклифф	GB	Audi	A4	3	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_btcc	1996	2000	Tommy Rustad	Томми Растад	NO	Renault	Laguna	3	https://en.wikipedia.org/wiki/1998_British_Touring_Car_Championship
+n_dtm	1982	1986	Volker Strycek	Фолькер Штрицек	DE	BMW	635 CSi	1	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Olaf Manthey	Олаф Мантей	DE	Rover	Vitesse	1	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Harald Grohs	Harald Grohs	DE	BMW	635 CSi	1	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Winfried Vogt	Винфрид Фогт	DE	BMW	323i	2	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Kurt König	Курт Кёниг	DE	BMW	635 CSi	2	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Manfred Trint	Манфред Тринт	DE	Ford	Mustang	2	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Peter Oberndorfer	Петер Оберндорфер	DE	Alfa Romeo	Alfetta GTV/6	2	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Jürgen Fritzsche	Юрген Фрича	DE	Opel	Kadett GT/E	2	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Udo Schneider	Удо Шнайдер	DE	BMW	635 CSi	3	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Leopold Prinz von Bayern	Леопольд принц Баварский	DE	BMW	635 CSi	3	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Karl-Heinz Schäfer	Карл-Хайнц Шефер	DE	Opel	Manta GT/E	3	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Robert Walterscheid-Müller	Роберт Вальтершайд-Мюллер	DE	BMW	635 CSi	3	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Walter Brun	Вальтер Брун	CH	BMW	635 CSi	3	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Peter John	Петер Йон	DE	Chevrolet	Camaro Z28	3	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Jörg van Ommen	Йорг ван Оммен	DE	Rover	Vitesse	3	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1982	1986	Hans-Joachim Stuck	Ханс-Йоахим Штук	DE	BMW	635 CSi	3	https://de.wikipedia.org/wiki/Deutsche_Produktionswagen-Meisterschaft_1984
+n_dtm	1984	1988	Kurt Thiim	Курт Тим	DK	Rover	Vitesse	1	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Volker Weidler	Фолькер Вайдлер	DE	Mercedes	190E 2.3-16	1	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Kurt König	Курт Кёниг	DE	BMW	635 CSi	1	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Per Stureson	Пер Стюресон	SE	Volvo	240 Turbo	2	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Volker Strycek	Фолькер Штрицек	DE	BMW	325i	2	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Klaus Niedzwiedz	Клаус Нидцвидц	DE	Ford	Sierra XR4Ti	2	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Anton Goeser	Антон Гёзер	DE	BMW	635 CSi	2	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Per-Gunnar Andersson	Пер-Гуннар Андерссон	SE	Volvo	240 Turbo	2	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Manuel Reuter	Мануэль Ройтер	DE	Ford	Sierra XR4Ti	3	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Fritz Müller	Фриц Мюллер	DE	BMW	635 CSi	3	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Beate Nodes	Беате Нодес	DE	Ford	Sierra XR4Ti	3	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Franz Klammer	Франц Кламмер	AT	Mercedes	190E 2.3-16	3	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Johannes Breuer	Йоханнес Бройер	DE	Mercedes	190E 2.3-16	3	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Walter Prüser	Вальтер Прюзер	DE	BMW	325i	3	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Walter Mertes	Вальтер Мертес	DE	Ford	Sierra XR4Ti	3	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1984	1988	Olaf Manthey	Олаф Мантей	DE	BMW	325i	3	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1986	1990	Klaus Ludwig	Клаус Людвиг	DE	Ford	Sierra RS 500 Cosworth	1	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Roland Asch	Роланд Аш	DE	Mercedes	190E 2.3-16	1	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Armin Hahne	Армин Хане	DE	Ford	Sierra RS 500 Cosworth	1	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Markus Oestreich	Маркус Эстрайх	DE	BMW	M3	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Alain Cudini	Ален Кюдини	FR	Mercedes	190E 2.3-16	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Johnny Cecotto	Джонни Чекотто	VE	Mercedes	190E 2.3-16	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Peter Oberndorfer	Петер Оберндорфер	DE	BMW	M3	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Altfrid Heger	Альтфрид Хегер	DE	BMW	M3	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Dieter Quester	Дитер Квестер	AT	BMW	M3	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Harald Grohs	Harald Grohs	DE	BMW	M3	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Christian Danner	Кристиан Даннер	DE	BMW	M3	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Frank Schmickler	Франк Шмиклер	DE	BMW	M3	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Siegfried Müller jr.	Зигфрид Мюллер-мл.	DE	Mercedes	190E 2.3-16	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Dany Snobeck	Дани Снобек	FR	Mercedes	190E 2.3-16	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Jörg van Ommen	Йорг ван Оммен	DE	Mercedes	190E 2.3-16	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1986	1990	Frank Biela	Франк Биела	DE	Ford	Sierra RS 500 Cosworth	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1988
+n_dtm	1988	1992	Hans-Joachim Stuck	Ханс-Йоахим Штук	DE	Audi	V8 quattro DTM	1	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Johnny Cecotto	Джонни Чекотто	VE	BMW	M3 Sport Evolution	1	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Kurt Thiim	Курт Тим	DK	Mercedes	190E 2.5-16 Evo	1	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Steve Soper	Стив Сопер	GB	BMW	M3 Sport Evolution	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Klaus Ludwig	Клаус Людвиг	DE	Mercedes	190E 2.5-16 Evo	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Joachim Winkelhock	Йоахим Винкельхок	DE	BMW	M3 Sport Evolution	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Jacques Laffite	Жак Лаффит	FR	BMW	M3 Sport Evolution	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Altfrid Heger	Альтфрид Хегер	DE	BMW	M3 Sport Evolution	2	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Fabien Giroix	Фабьен Жируа	FR	BMW	M3 Sport Evolution	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Frank Biela	Франк Биела	DE	Audi	V8 quattro DTM	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Walter Röhrl	Вальтер Рёрль	DE	Audi	V8 quattro DTM	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Armin Hahne	Армин Хане	DE	BMW	M3 Sport Evolution	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Fritz Kreutzpointner	Fritz Kreutzpointner	DE	Mercedes	190E 2.5-16 Evo	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Jörg van Ommen	Йорг ван Оммен	DE	Mercedes	190E 2.5-16 Evo	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Emanuele Pirro	Эмануэле Пирро	IT	BMW	M3 Sport Evolution	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1988	1992	Roberto Ravaglia	Роберто Равалья	IT	BMW	M3 Sport Evolution	3	https://de.wikipedia.org/wiki/Deutsche_Tourenwagen-Meisterschaft_1990
+n_dtm	1990	1994	Klaus Ludwig	Клаус Людвиг	DE	Mercedes	190E 2.5-16 Evo II	1	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Kurt Thiim	Курт Тим	DK	Mercedes	190E 2.5-16 Evo II	1	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Bernd Schneider	Бернд Шнайдер	DE	Mercedes	190E 2.5-16 Evo II	1	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Johnny Cecotto	Джонни Чекотто	VE	BMW	M3 Sport Evolution	2	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Keke Rosberg	Кеке Росберг	FI	Mercedes	190E 2.5-16 Evo II	2	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Roland Asch	Роланд Аш	DE	Mercedes	190E 2.5-16 Evo II	2	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Roberto Ravaglia	Роберто Равалья	IT	BMW	M3 Sport Evolution	2	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Joachim Winkelhock	Йоахим Винкельхок	DE	BMW	M3 Sport Evolution	2	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Steve Soper	Стив Сопер	GB	BMW	M3 Sport Evolution	3	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Jörg van Ommen	Йорг ван Оммен	DE	Mercedes	190E 2.5-16 Evo II	3	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Ellen Lohr	Эллен Лор	DE	Mercedes	190E 2.5-16 Evo II	3	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Emanuele Pirro	Эмануэле Пирро	IT	BMW	M3 Sport Evolution	3	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Jacques Laffite	Жак Лаффит	FR	Mercedes	190E 2.5-16 Evo II	3	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Altfrid Heger	Альтфрид Хегер	DE	BMW	M3 Sport Evolution	3	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Frank Biela	Франк Биела	DE	Audi	V8 quattro DTM Evo	3	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1990	1994	Franz Engstler	Франц Энгстлер	DE	BMW	M3 Sport Evolution	3	https://en.wikipedia.org/wiki/1992_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Klaus Ludwig	Клаус Людвиг	DE	Mercedes	C-Class	1	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Jörg van Ommen	Йорг ван Оммен	DE	Mercedes	C-Class	1	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Nicola Larini	Никола Ларини	IT	Alfa Romeo	155 V6 TI	1	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Alessandro Nannini	Алессандро Наннини	IT	Alfa Romeo	155 V6 TI	2	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Kurt Thiim	Курт Тим	DK	Mercedes	C-Class	2	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Roland Asch	Роланд Аш	DE	Mercedes	C-Class	2	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Kris Nissen	Крис Ниссен	DK	Alfa Romeo	155 V6 TI	2	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Manuel Reuter	Мануэль Ройтер	DE	Opel	Calibra V6 4×4	2	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Christian Danner	Кристиан Даннер	DE	Alfa Romeo	155 V6 TI	3	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Bernd Schneider	Бернд Шнайдер	DE	Mercedes	C-Class	3	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Ellen Lohr	Эллен Лор	DE	Mercedes	C-Class	3	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Stefano Modena	Стефано Модена	IT	Alfa Romeo	155 V6 TI	3	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Giorgio Francia	Джорджо Франча	IT	Alfa Romeo	155 V6 TI	3	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Keke Rosberg	Кеке Росберг	FI	Opel	Calibra V6 4×4	3	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	Michael Bartels	Михаэль Бартельс	DE	Alfa Romeo	155 V6 TI	3	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1992	1996	John Winter	Джон Винтер	DE	Opel	Calibra V6 4×4	3	https://en.wikipedia.org/wiki/1994_Deutsche_Tourenwagen_Meisterschaft
+n_dtm	1994	1998	Manuel Reuter	Мануэль Ройтер	DE	Opel	Calibra V6 4×4	1	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Bernd Schneider	Бернд Шнайдер	DE	Mercedes	C-Class	1	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Alessandro Nannini	Алессандро Наннини	IT	Alfa Romeo	155 V6 TI	1	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Dario Franchitti	Дарио Франкитти	GB	Mercedes	C-Class	2	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	JJ Lehto	Юрки Ярвилехто (Джей Джей Лехто)	FI	Opel	Calibra V6 4×4	2	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Giancarlo Fisichella	Джанкарло Физикелла	IT	Alfa Romeo	155 V6 TI	2	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Klaus Ludwig	Клаус Людвиг	DE	Opel	Calibra V6 4×4	2	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Uwe Alzen	Uwe Alzen	DE	Opel	Calibra V6 4×4	2	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Hans-Joachim Stuck	Ханс-Йоахим Штук	DE	Opel	Calibra V6 4×4	3	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Jan Magnussen	Ян Магнуссен	DK	Mercedes	C-Class	3	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Nicola Larini	Никола Ларини	IT	Alfa Romeo	155 V6 TI	3	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Stefano Modena	Стефано Модена	IT	Alfa Romeo	155 V6 TI	3	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Jörg van Ommen	Йорг ван Оммен	DE	Mercedes	C-Class	3	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Gabriele Tarquini	Габриэле Тарквини	IT	Alfa Romeo	155 V6 TI	3	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Christian Danner	Кристиан Даннер	DE	Alfa Romeo	155 V6 TI	3	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+n_dtm	1994	1998	Alexander Wurz	Александр Вурц	AT	Opel	Calibra V6 4×4	3	https://en.wikipedia.org/wiki/1996_International_Touring_Car_Championship
+wrc	1971	1975	Jean-Pierre Nicolas	Жан-Пьер Николя	FR	Alpine-Renault	A110 1800	1	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Ove Andersson	Уве Андерссон	SE	Alpine-Renault	A110 1800	1	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Per Eklund	Пер Эклунд	SE	Saab	96 V4	2	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Markku Alén	Маркку Ален	FI	Volvo	142	2	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Jean-Luc Thérier	Jean-Luc Thérier	FR	Alpine-Renault	A110 1800	2	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Harry Källström	Harry Källström	SE	Datsun	1800 SSS	2	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Bob Neyret	Боб Нере	FR	Citroën	DS23	3	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Rauno Aaltonen	Рауно Алтонен	FI	Fiat	Abarth 124	3	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Egon Culmbacher	Эгон Кульмбахер	DD	Wartburg	353	3	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Bernard Darniche	Бернар Дарниш	FR	Alpine-Renault	A110	3	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Maurizio Verini	Маурицио Верини	IT	Fiat	Abarth 124 Rally	3	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1971	1975	Jim Walker	Джим Уокер	US	Volvo	142S	3	https://en.wikipedia.org/wiki/1973_World_Rally_Championship
+wrc	1973	1977	Hannu Mikkola	Ханну Миккола	FI	Fiat	Abarth 124 Rallye	1	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Björn Waldegård	Бьорн Вальдегорд	SE	Lancia	Stratos HF	1	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Sandro Munari	Сандро Мунари	IT	Lancia	Stratos HF	1	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Markku Alén	Маркку Ален	FI	Fiat	Abarth 124 Rallye	2	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Ove Andersson	Уве Андерссон	SE	Peugeot	504	2	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Timo Mäkinen	Тимо Мякинен	FI	Ford	Escort RS1800	2	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Simo Lampinen	Симо Лампинен	FI	Lancia	Beta Coupé	2	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Walter Röhrl	Вальтер Рёрль	DE	Opel	Ascona	2	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Bernard Darniche	Бернар Дарниш	FR	Lancia	Stratos HF	3	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Stig Blomqvist	Стиг Бломквист	SE	Saab	96 V4	3	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Tasos 'Siroco' Livieratos	Тасос «Сирокко» Ливиератос	GR	Alpine-Renault	A110 1800	3	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Bernard Consten	Бернар Констен	FR	Peugeot	504	3	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1973	1977	Maurizio Verini	Маурицио Верини	IT	Fiat	Abarth 124 Rallye	3	https://en.wikipedia.org/wiki/1975_World_Rally_Championship
+wrc	1975	1979	Björn Waldegård	Бьорн Вальдегорд	SE	Ford	Escort RS1800	1	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Timo Salonen	Тимо Салонен	FI	Fiat	131 Abarth	1	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Sandro Munari	Сандро Мунари	IT	Lancia	Stratos HF	1	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Markku Alén	Маркку Ален	FI	Fiat	131 Abarth	2	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Fulvio Bacchelli	Фульвио Баккелли	IT	Fiat	131 Abarth	2	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Stig Blomqvist	Стиг Бломквист	SE	Saab	99 EMS	2	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Roger Clark	Роджер Кларк	GB	Ford	Escort RS1800	2	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Kyösti Hämäläinen	Кюсти Хямяляйнен	FI	Ford	Escort RS1800	2	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Jean-Claude Andruet	Жан-Клод Андрюэ	FR	Fiat	131 Abarth	3	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Bernard Darniche	Бернар Дарниш	FR	Fiat	131 Abarth	3	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Bror Danielsson	Брур Даниэльссон	SE	Opel	Kadett GT/E	3	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Rauno Aaltonen	Рауно Алтонен	FI	Datsun	160J	3	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1975	1979	Ari Vatanen	Ари Ватанен	FI	Ford	Escort RS1800	3	https://en.wikipedia.org/wiki/1977_World_Rally_Championship
+wrc	1977	1981	Markku Alén	Маркку Ален	FI	Lancia	Stratos HF	1	https://en.wikipedia.org/wiki/1979_World_Rally_Championship
+wrc	1977	1981	Bernard Darniche	Бернар Дарниш	FR	Lancia	Stratos HF	2	https://en.wikipedia.org/wiki/1979_World_Rally_Championship
+wrc	1977	1981	Jean Ragnotti	Жан Раньотти	FR	Renault	5 Alpine	2	https://en.wikipedia.org/wiki/1979_World_Rally_Championship
+wrc	1977	1981	Ove Andersson	Уве Андерссон	SE	Toyota	Celica 2000GT	3	https://en.wikipedia.org/wiki/1979_World_Rally_Championship
+wrc	1977	1981	Pentti Airikkala	Пентти Айриккала	FI	Vauxhall	Chevette 2300 HS	3	https://en.wikipedia.org/wiki/1979_World_Rally_Championship
+wrc	1979	1983	Ari Vatanen	Ари Ватанен	FI	Ford	Escort RS 1800	1	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Guy Fréquelin	Guy Fréquelin	FR	Talbot	Sunbeam Lotus	1	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Hannu Mikkola	Ханну Миккола	FI	Audi	Quattro	1	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Markku Alén	Маркку Ален	FI	Fiat	131 Abarth	2	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Shekhar Mehta	Шекхар Мехта	KE	Datsun	160J Violet GT	2	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Timo Salonen	Тимо Салонен	FI	Datsun	160J Violet GT	2	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Henri Toivonen	Хенри Тойвонен	FI	Talbot	Sunbeam Lotus	2	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Michèle Mouton	Мишель Мутон	FR	Audi	Quattro	2	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Pentti Airikkala	Пентти Айриккала	FI	Ford	Escort RS 1800	3	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Per Eklund	Пер Эклунд	SE	Porsche	911 SC	3	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Jean Ragnotti	Жан Раньотти	FR	Renault	5 Turbo	3	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Bernard Darniche	Бернар Дарниш	FR	Lancia	Stratos HF	3	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Stig Blomqvist	Стиг Бломквист	SE	Talbot	Sunbeam Lotus	3	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Jorge Recalde	Хорхе Рекальде	AR	Datsun	160J Violet GT	3	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1979	1983	Anders Kulläng	Anders Kulläng	SE	Opel	Ascona 400	3	https://en.wikipedia.org/wiki/1981_World_Rally_Championship
+wrc	1981	1985	Hannu Mikkola	Ханну Миккола	FI	Audi	Quattro A1 Quattro A2	1	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Walter Röhrl	Вальтер Рёрль	DE	Lancia	Rally 037	1	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Markku Alén	Маркку Ален	FI	Lancia	Rally 037	1	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Stig Blomqvist	Стиг Бломквист	SE	Audi	Quattro A1 Quattro A2	2	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Michèle Mouton	Мишель Мутон	FR	Audi	Quattro A1 Quattro A2	2	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Ari Vatanen	Ари Ватанен	FI	Opel	Ascona 400 Manta 400	2	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Attilio Bettega	Аттилио Беттега	IT	Lancia	Rally 037	2	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Lasse Lampi	Лассе Лампи	FI	Audi	Quattro A1 Quattro A2	2	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Shekhar Mehta	Шекхар Мехта	KE	Audi	Quattro A1 Quattro A2	3	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Per Eklund	Пер Эклунд	SE	Audi	Quattro A1 Quattro A2	3	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Björn Waldegård	Бьорн Вальдегорд	SE	Toyota	Celica TCT	3	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Adartico Vudafieri	Адартико Вудафьери	IT	Lancia	Rally 037	3	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Timo Salonen	Тимо Салонен	FI	Nissan	240RS	3	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Henri Toivonen	Хенри Тойвонен	FI	Opel	Ascona 400 Manta 400	3	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1981	1985	Jimmy McRae	Джимми Макрей	GB	Opel	Ascona 400 Manta 400	3	https://en.wikipedia.org/wiki/1983_World_Rally_Championship
+wrc	1983	1987	Timo Salonen	Тимо Салонен	FI	Peugeot	205 Turbo 16 205 Turbo 16 E2	1	https://en.wikipedia.org/wiki/1985_World_Rally_Championship
+wrc	1983	1987	Stig Blomqvist	Стиг Бломквист	SE	Audi	Quattro Sport	1	https://en.wikipedia.org/wiki/1985_World_Rally_Championship
+wrc	1983	1987	Walter Röhrl	Вальтер Рёрль	DE	Audi	Quattro Sport	1	https://en.wikipedia.org/wiki/1985_World_Rally_Championship
+wrc	1983	1987	Ari Vatanen	Ари Ватанен	FI	Peugeot	205 Turbo 16 205 Turbo 16 E2	2	https://en.wikipedia.org/wiki/1985_World_Rally_Championship
+wrc	1983	1987	Juha Kankkunen	Юха Канккунен	FI	Toyota	Celica TCT	2	https://en.wikipedia.org/wiki/1985_World_Rally_Championship
+wrc	1983	1987	Henri Toivonen	Хенри Тойвонен	FI	Lancia	Rally 037 evo Delta S4	2	https://en.wikipedia.org/wiki/1985_World_Rally_Championship
+wrc	1983	1987	Markku Alén	Маркку Ален	FI	Lancia	Rally 037 evo Delta S4	2	https://en.wikipedia.org/wiki/1985_World_Rally_Championship
+wrc	1983	1987	Björn Waldegård	Бьорн Вальдегорд	SE	Toyota	Celica TCT	2	https://en.wikipedia.org/wiki/1985_World_Rally_Championship
+wrc	1983	1987	Mike Kirkland	Майк Киркланд	KE	Nissan	240RS	3	https://en.wikipedia.org/wiki/1985_World_Rally_Championship
+wrc	1985	1989	Juha Kankkunen	Юха Канккунен	FI	Lancia	Delta HF 4WD	1	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Miki Biasion	Мики Биазион	IT	Lancia	Delta HF 4WD	1	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Markku Alén	Маркку Ален	FI	Lancia	Delta HF 4WD	1	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Kenneth Eriksson	Кеннет Эрикссон	SE	Volkswagen	Golf GTI 16V	2	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Jean Ragnotti	Жан Раньотти	FR	Renault	11 Turbo	2	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Erwin Weber	Эрвин Вебер	DE	Volkswagen	Golf GTI 16V	2	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Stig Blomqvist	Стиг Бломквист	SE	Ford	Sierra XR 4x4 Sierra RS Cosworth	2	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Hannu Mikkola	Ханну Миккола	FI	Audi	200 Quattro 80 Quattro Coupé Quattro	2	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Jorge Recalde	Хорхе Рекальде	AR	Lancia	Delta HF 4WD	3	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Mikael Ericsson	Микаэль Эрикссон	SE	Lancia	Delta HF 4WD	3	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Walter Röhrl	Вальтер Рёрль	DE	Audi	200 Quattro 80 Quattro Coupé Quattro	3	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Per Eklund	Пер Эклунд	SE	Audi	200 Quattro 80 Quattro Coupé Quattro	3	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	François Chatriot	Франсуа Шатрио	FR	Renault	11 Turbo	3	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Timo Salonen	Тимо Салонен	FI	Mazda	323 4WD	3	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1985	1989	Ingvar Carlsson	Ингвар Карлссон	SE	Mazda	323 4WD	3	https://en.wikipedia.org/wiki/1987_World_Rally_Championship
+wrc	1987	1991	Miki Biasion	Мики Биазион	IT	Lancia	Delta HF Integrale Delta HF Integrale 16V	1	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Alex Fiorio	Алекс Фиорио	IT	Lancia	Delta HF Integrale	1	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Juha Kankkunen	Юха Канккунен	FI	Toyota	Celica GT-Four ST165 Supra Turbo	1	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Mikael Ericsson	Микаэль Эрикссон	SE	Lancia	Delta HF Integrale Delta HF Integrale 16V	2	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Didier Auriol	Дидье Ориоль	FR	Lancia	Delta HF Integrale Delta HF Integrale 16V	2	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Kenneth Eriksson	Кеннет Эрикссон	SE	Toyota	Celica GT-Four ST165 Supra Turbo	2	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Ingvar Carlsson	Ингвар Карлссон	SE	Mazda	323 4WD	2	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Carlos Sainz	Карлос Сайнс	ES	Toyota	Celica GT-Four ST165 Supra Turbo	2	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Markku Alén	Маркку Ален	FI	Lancia	Delta HF Integrale Delta HF Integrale 16V	3	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Alain Oreille	Ален Орей	FR	Renault	5 GT Turbo	3	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Rod Millen	Род Миллен	NZ	Mazda	323 4WD	3	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Timo Salonen	Тимо Салонен	FI	Mazda	323 4WD	3	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Marc Duez	Marc Duez	BE	BMW	M3	3	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Pentti Airikkala	Пентти Айриккала	FI	Mitsubishi	Galant VR-4	3	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1987	1991	Stig Blomqvist	Стиг Бломквист	SE	Volkswagen	Golf GTI 16V	3	https://en.wikipedia.org/wiki/1989_World_Rally_Championship
+wrc	1989	1993	Juha Kankkunen	Юха Канккунен	FI	Lancia	Delta Integrale 16V	1	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Carlos Sainz	Карлос Сайнс	ES	Toyota	Celica GT-4	1	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Didier Auriol	Дидье Ориоль	FR	Lancia	Delta Integrale 16V	1	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Miki Biasion	Мики Биазион	IT	Lancia	Delta Integrale 16V	2	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Kenneth Eriksson	Кеннет Эрикссон	SE	Mitsubishi	Galant VR-4	2	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Armin Schwarz	Армин Шварц	DE	Toyota	Celica GT-4	2	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	François Delecour	Франсуа Делекур	FR	Ford	Sierra RS Cosworth 4x4	2	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Markku Alén	Маркку Ален	FI	Subaru	Legacy RS	2	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Jorge Recalde	Хорхе Рекальде	AR	Lancia	Delta Integrale 16V	3	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Mikael Ericsson	Микаэль Эрикссон	SE	Toyota	Celica GT-4	3	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Kenjiro Shinozuka	Кэндзиро Синодзука	JP	Mitsubishi	Galant VR-4	3	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Mats Jonsson	Матс Юнссон	SE	Toyota	Celica GT-4	3	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Timo Salonen	Тимо Салонен	FI	Mitsubishi	Galant VR-4	3	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Andrea Aghini	Андреа Агини	IT	Lancia	Delta Integrale 16V	3	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1989	1993	Patrick Tauziac	Патрик Тозьяк	FR	Mitsubishi	Galant VR-4	3	https://en.wikipedia.org/wiki/1991_World_Rally_Championship
+wrc	1991	1995	Juha Kankkunen	Юха Канккунен	FI	Toyota	Celica Turbo 4WD	1	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	François Delecour	Франсуа Делекур	FR	Ford	Escort RS Cosworth	1	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Didier Auriol	Дидье Ориоль	FR	Toyota	Celica Turbo 4WD	1	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Miki Biasion	Мики Биазион	IT	Ford	Escort RS Cosworth	2	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Colin McRae	Колин Макрей	GB	Subaru	Legacy RS	2	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Kenneth Eriksson	Кеннет Эрикссон	SE	Mitsubishi	Lancer Evo I	2	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Ari Vatanen	Ари Ватанен	FI	Subaru	Legacy RS	2	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Carlos Sainz	Карлос Сайнс	ES	Toyota	Celica Turbo 4WD	2	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Gustavo Trelles	Густаво Треллес	UY	Lancia	Delta HF Integrale	3	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Tommi Mäkinen	Томми Мякинен	FI	Lancia	Delta HF Integrale	3	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Markku Alén	Маркку Ален	FI	Toyota	Celica Turbo 4WD	3	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Armin Schwarz	Армин Шварц	DE	Mitsubishi	Lancer Evo I	3	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Mats Jonsson	Матс Юнссон	SE	Toyota	Celica Turbo 4WD	3	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Andrea Aghini	Андреа Агини	IT	Lancia	Delta HF Integrale	3	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1991	1995	Gianfranco Cunico	Джанфранко Куника	IT	Ford	Escort RS Cosworth	3	https://en.wikipedia.org/wiki/1993_World_Rally_Championship
+wrc	1993	1997	Colin McRae	Колин Макрей	GB	Subaru	Impreza 555	1	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Carlos Sainz	Карлос Сайнс	ES	Subaru	Impreza 555	1	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Kenneth Eriksson	Кеннет Эрикссон	SE	Mitsubishi	Lancer Evo II	1	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	François Delecour	Франсуа Делекур	FR	Ford	Escort RS Cosworth	2	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Tommi Mäkinen	Томми Мякинен	FI	Mitsubishi	Lancer Evo II	2	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Bruno Thiry	Бруно Тири	BE	Ford	Escort RS Cosworth	2	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Andrea Aghini	Андреа Агини	IT	Mitsubishi	Lancer Evo II	2	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Piero Liatti	Пьеро Льятти	IT	Subaru	Impreza 555	2	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Richard Burns	Ричард Бёрнс	GB	Subaru	Impreza 555	3	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Alister McRae	Алистер Макрей	GB	Ford	United Kingdom Alister McRae	3	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Rui Madeira	Руй Мадейра	PT	Mitsubishi	Lancer Evo II	3	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1993	1997	Jorge Recalde	Хорхе Рекальде	AR	Mitsubishi	Lancer Evo II	3	https://en.wikipedia.org/wiki/1995_World_Rally_Championship
+wrc	1995	1999	Tommi Mäkinen	Томми Мякинен	FI	Mitsubishi	Lancer Evo IV	1	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Colin McRae	Колин Макрей	GB	Subaru	Impreza S5 WRC '97	1	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Carlos Sainz	Карлос Сайнс	ES	Ford	Escort WRC	1	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Juha Kankkunen	Юха Канккунен	FI	Ford	Escort WRC	2	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Kenneth Eriksson	Кеннет Эрикссон	SE	Subaru	Impreza S5 WRC '97	2	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Piero Liatti	Пьеро Льятти	IT	Subaru	Impreza S5 WRC '97	2	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Richard Burns	Ричард Бёрнс	GB	Mitsubishi	Lancer Evo IV	2	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Armin Schwarz	Армин Шварц	DE	Ford	Escort WRC	2	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Freddy Loix	Фредди Лойкс	BE	Toyota	Corolla WRC	3	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Gilles Panizzi	Жиль Паницци	FR	Peugeot	France Peugeot Sport	3	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Didier Auriol	Дидье Ориоль	FR	Toyota	Corolla WRC	3	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Marcus Grönholm	Маркус Гронхольм	FI	Toyota	Corolla WRC	3	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Ian Duncan	Иэн Дункан	KE	Toyota	Kenya Toyota Kenya	3	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Jarmo Kytölehto	Ярмо Кютёлехто	FI	Ford	Finland Blue Rose Team	3	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1995	1999	Thomas Rådström	Томас Родстрём	SE	Toyota	Sweden Toyota Castrol Team Sweden	3	https://en.wikipedia.org/wiki/1997_World_Rally_Championship
+wrc	1997	2001	Tommi Mäkinen	Томми Мякинен	FI	Mitsubishi	Lancer Evo VI	1	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Richard Burns	Ричард Бёрнс	GB	Subaru	Impreza WRC99	1	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Didier Auriol	Дидье Ориоль	FR	Toyota	Corolla WRC	1	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Juha Kankkunen	Юха Канккунен	FI	Subaru	Impreza WRC99	2	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Carlos Sainz	Карлос Сайнс	ES	Toyota	Corolla WRC	2	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Colin McRae	Колин Макрей	GB	Ford	Focus WRC	2	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Philippe Bugalski	Филипп Бугальски	FR	Citroën	Saxo Kit Car	2	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Freddy Loix	Фредди Лойкс	BE	Mitsubishi	Lancer Evo VI	2	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Harri Rovanperä	Харри Рованперя	FI	SEAT	Córdoba WRC 1-9 Córdoba WRC Evo2 10-14	3	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Gilles Panizzi	Жиль Паницци	FR	Peugeot	206 WRC	3	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Jesús Puras	Хесус Пурас	ES	Toyota	Corolla WRC	3	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Thomas Rådström	Томас Родстрём	SE	Ford	Focus WRC	3	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Toni Gardemeister	Тони Гардемейстер	FI	SEAT	Córdoba WRC 1-9 Córdoba WRC Evo2 10-14	3	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Bruno Thiry	Бруно Тири	BE	Subaru	Impreza WRC99	3	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+wrc	1997	2001	Marcus Grönholm	Маркус Гронхольм	FI	Mitsubishi	Lancer Evo VI	3	https://en.wikipedia.org/wiki/1999_World_Rally_Championship
+n_itst	1988	1992	Roberto Ravaglia	Роберто Равалья	IT	BMW		1	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Emanuele Pirro	Эмануэле Пирро	IT	BMW		1	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Nicola Larini	Никола Ларини	IT	Alfa Romeo		1	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Johnny Cecotto	Джонни Чекотто	VE	BMW		2	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Luca Maggiorelli	Лука Маджорелли	IT	BMW		2	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Rinaldo Capello	Ринальдо (Диндо) Капелло	IT	Alfa Romeo		2	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Antonio Tamburini	Антонио Тамбурини	IT	BMW		2	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Gabriele Tarquini	Габриэле Тарквини	IT	BMW		2	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Eugenio Corsini	Эудженио Корсини	IT	Alfa Romeo		3	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Graziano Rossi	Грациано Росси	IT	Ford		3	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Giorgio Francia	Джорджо Франча	IT	Alfa Romeo		3	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Gianfranco Brancatelli	Джанфранко Бранкателли	IT	Alfa Romeo		3	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Steve Soper	Стив Сопер	GB	BMW		3	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1988	1992	Gianfranco Ricci	Джанфранко Риччи	IT	Ford		3	http://motorsporttop20.com/wp-content/uploads/2025/08/14.-Italy-Touring-Cars.pdf
+n_itst	1991	1995	Roberto Ravaglia	Роберто Равалья	IT	BMW	318i	1	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Fabrizio Giovanardi	Фабрицио Джованарди	IT	Peugeot	405	1	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Gabriele Tarquini	Габриэле Тарквини	IT	Alfa Romeo	155 TS	1	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Gary Ayles	Гэри Эйлс	GB	Peugeot	405	2	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Johnny Cecotto	Джонни Чекотто	VE	BMW	318i	2	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Tamara Vidali	Тамара Видали	IT	Alfa Romeo	155 TS	2	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Alexander Burgstaller	Александр Бургшталлер	DE	BMW	318i	2	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Amato Ferrari	Амато Феррари	IT	Peugeot	405	2	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Gianni Morbidelli	Джанни Морбиделли	IT	Alfa Romeo	155 TS	3	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Giorgio Francia	Джорджо Франча	IT	Alfa Romeo	155 TS	3	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Filippo Salvarani	Филиппо Сальварани	IT	BMW	318i	3	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Stefano Modena	Стефано Модена	IT	BMW	318i	3	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Emanuele Pirro	Эмануэле Пирро	IT	BMW	318i	3	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1991	1995	Alessandro Nannini	Алессандро Наннини	IT	Alfa Romeo	155 TS	3	https://en.wikipedia.org/wiki/1993_Italian_Superturismo_Championship
+n_itst	1994	1998	Rinaldo Capello	Ринальдо (Диндо) Капелло	IT	Audi	A4 quattro	1	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1994	1998	Johnny Cecotto	Джонни Чекотто	VE	BMW	320i	1	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1994	1998	Emanuele Naspetti	Эмануэле Наспетти	IT	BMW	320i	1	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1994	1998	Yvan Muller	Иван Мюллер	FR	Audi	A4 quattro	2	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1994	1998	Fabrizio Giovanardi	Фабрицио Джованарди	IT	Alfa Romeo	155 TS	2	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1994	1998	Roberto Colciago	Роберто Колчаго	IT	Alfa Romeo	155 TS	2	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1994	1998	Gordon de Adamich	Гордон де Адамич	IT	Alfa Romeo	155 TS	2	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1994	1998	Gianni Morbidelli	Джанни Морбиделли	IT	BMW	320i	2	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1994	1998	Massimo Pigoli	Массимо Пиголи	IT	Alfa Romeo	155 TS	3	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1994	1998	Moreno Soli	Морено Соли	IT	Alfa Romeo	155 TS	3	https://grokipedia.com/page/1996_italian_superturismo_championship
+n_itst	1997	2001	Fabrizio Giovanardi	Фабрицио Джованарди	IT	Alfa Romeo	156	1	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Emanuele Naspetti	Эмануэле Наспетти	IT	BMW	320i	1	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Roberto Colciago	Роберто Колчаго	IT	Audi	A4 Quattro	1	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Nicola Larini	Никола Ларини	IT	Alfa Romeo	156	2	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Fabrizio de Simone	Фабрицио де Симоне	IT	BMW	320i	2	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Fabian Peroni	Фабиан Перони	IT	Alfa Romeo	156	2	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Davide Bernasconi	Давиде Бернаскони	IT	Audi	A4 Quattro	2	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Massimo Pigoli	Массимо Пиголи	IT	BMW	320i	2	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Moreno Soli	Морено Соли	IT	Alfa Romeo	155 TS	3	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Guido Lucchetti Cigarini	Гвидо Луккетти Чигарини	IT	Audi	A4 Quattro	3	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_itst	1997	2001	Stefano Gabellini	Стефано Габеллини	IT	BMW	320i	3	https://everything.explained.today/1999_Italian_Superturismo_Championship
+n_frst	1991	1995	Frank Biela	Франк Биела	DE	Audi	80 Quattro	1	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Laurent Aïello	Лоран Айелло	FR	BMW	318i	1	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Marc Sourd	Марк Сурд	FR	Audi	80 Quattro	1	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Christophe Bouchut	Кристоф Бушю	FR	Peugeot	405	2	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Jean-Pierre Malcher	Жан-Пьер Мальше	FR	BMW	318i	2	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Philippe Gache	Филипп Гаш	FR	Alfa Romeo	155 TS	2	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Roberto Moreno	Роберто Морено	BR	Alfa Romeo	155 TS	2	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Alain Cudini	Ален Кюдини	FR	Opel	Vectra	2	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Yannick Dalmas	Янник Дальма	FR	Peugeot	405	3	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Jean-Pierre Jabouille	Жан-Пьер Жабуи	FR	Peugeot	405	3	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Paul Belmondo	Поль Бельмондо	FR	Opel	Vectra	3	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Jean-Claude Basso	Жан-Клод Бассо	FR	BMW	318i	3	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	François Chatriot	Франсуа Шатрио	FR	BMW	318i	3	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Fabien Giroix	Фабьен Жируа	FR	SEAT	Toledo	3	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Jean Alesi	Жан Алези	FR	Alfa Romeo	155 TS	3	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_frst	1991	1995	Gérard Févrot	Жерар Февро	FR	BMW	M3	3	https://en.wikipedia.org/wiki/1993_French_Supertouring_Championship
+n_se	1994	1998	Jan Nilsson	Ян Нильссон	SE	Volvo	850 GLT	1	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Thomas Johansson	Томас Юханссон	SE	BMW	318is	1	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Mikael Dahlgren	Микаэль Дальгрен	SE	Mercedes	190E	1	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Jan Brunstedt	Ян Брунстедт	SE	Opel	Vectra GT	2	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Eric Persson	Эрик Перссон	SE	Mercedes	190E	2	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Hasse Berglund	Хассе Берглунд	SE	BMW	M3	2	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Georg Bakajev	Георг Бакаев	SE	BMW	318is	2	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Elisabeth Nilsson	Элисабет Нильссон	SE	Ford	Mondeo Ghia	2	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Jonas Lundberg	Йонас Лундберг	SE	Mercedes	190E	3	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Nigel Smith	Найджел Смит	GB	Vauxhall	Cavalier GSi	3	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Ulf Palm	Ульф Пальм	SE	Volvo	900	3	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Anders Svensson	Андерс Свенссон	SE	BMW	M3	3	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_se	1994	1998	Torbjörn Sällfors	Торбьёрн Сельфорс	SE	BMW	318is	3	https://en.wikipedia.org/wiki/1996_Swedish_Touring_Car_Championship
+n_es	1993	1997	Antonio Albacete	Антонио Альбасете	ES	BMW	318iS	1	https://en.wikipedia.org/wiki/1995_Campeonato_de_Espa%C3%B1a_de_Turismos
+n_es	1993	1997	Luis Villamil	Луис Вильямиль	ES	Alfa Romeo	155 TS	1	https://en.wikipedia.org/wiki/1995_Campeonato_de_Espa%C3%B1a_de_Turismos
+n_es	1993	1997	Jordi Gene	Жорди Жене	ES	Opel	Vectra GT	1	https://en.wikipedia.org/wiki/1995_Campeonato_de_Espa%C3%B1a_de_Turismos
+n_es	1993	1997	Adrian Campos	Адриан Кампос	ES	Alfa Romeo	155 TS	2	https://en.wikipedia.org/wiki/1995_Campeonato_de_Espa%C3%B1a_de_Turismos
+n_es	1993	1997	Eric van de Poele	Eric van de Poele	BE	Nissan	Primera eGT	2	https://en.wikipedia.org/wiki/1995_Campeonato_de_Espa%C3%B1a_de_Turismos
+n_jtc	1984	1988	Aguri Suzuki	Агури Судзуки	JP	Nissan	Skyline	1	https://www.weblio.jp/content/1986%E5%B9%B4%E3%81%AE%E5%85%A8%E6%97%A5%E6%9C%AC%E3%83%84%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%AB%E3%83%BC%E9%81%B8%E6%89%8B%E6%A8%A9
+n_jtc	1984	1988	Takao Wada	Такао Вада	JP	Nissan	Skyline	1	https://www.weblio.jp/content/1986%E5%B9%B4%E3%81%AE%E5%85%A8%E6%97%A5%E6%9C%AC%E3%83%84%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%AB%E3%83%BC%E9%81%B8%E6%89%8B%E6%A8%A9
+n_jtc	1984	1988	Kunimitsu Takahashi	Кунимицу Такахаси	JP	Mitsubishi	Starion	1	https://www.weblio.jp/content/1986%E5%B9%B4%E3%81%AE%E5%85%A8%E6%97%A5%E6%9C%AC%E3%83%84%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%AB%E3%83%BC%E9%81%B8%E6%89%8B%E6%A8%A9
+n_jtc	1984	1988	Akihiko Nakaya	Акихико Накая	JP	Mitsubishi	Starion	2	https://www.weblio.jp/content/1986%E5%B9%B4%E3%81%AE%E5%85%A8%E6%97%A5%E6%9C%AC%E3%83%84%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%AB%E3%83%BC%E9%81%B8%E6%89%8B%E6%A8%A9
+n_jtc	1984	1988	Masahiro Hasemi	Масахиро Хасэми	JP	Nissan	Skyline	2	https://www.weblio.jp/content/1986%E5%B9%B4%E3%81%AE%E5%85%A8%E6%97%A5%E6%9C%AC%E3%83%84%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%AB%E3%83%BC%E9%81%B8%E6%89%8B%E6%A8%A9
+n_jtc	1988	1992	Kazuyoshi Hoshino	Кадзуёси Хосино	JP	Nissan	BNR32 Skyline GT-R	1	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Toshio Suzuki	Тосио Судзуки	JP	Nissan	BNR32 Skyline GT-R	1	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Masahiro Hasemi	Масахиро Хасэми	JP	Nissan	BNR32 Skyline GT-R	1	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Anders Olofsson	Anders Olofsson	SE	Nissan	BNR32 Skyline GT-R	2	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Keiichi Suzuki	Кэйити Судзуки	JP	Toyota	Corolla Levin AE92	2	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Morio Nitta	Морио Нитта	JP	Toyota	Corolla Levin AE92	2	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Roland Ratzenberger	Roland Ratzenberger	AT	BMW	M3	2	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Takamasa Nakagawa	Такамаса Накагава	JP	BMW	M3	2	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Hisashi Yokoshima	Hisashi Yokoshima	JP	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Masahiko Kageyama	Масахико Кагэяма	JP	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Hideshi Matsuda	Хидэси Мацуда	JP	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Kazuo Shimizu	Кадзуо Симидзу	JP	Ford	Sierra RS500	3	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Masanori Sekiya	Масанори Сэкия	JP	Toyota	MA70 Supra Turbo-A	3	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Akihiko Nakaya	Акихико Накая	JP	Honda	Civic EF9	3	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Koji Sato	Кодзи Сато	JP	Honda	Civic EF9	3	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1988	1992	Naoki Hattori	Наоки Хаттори	JP	Honda	Civic EF9	3	https://en.wikipedia.org/wiki/1990_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Masahiko Kageyama	Масахико Кагэяма	JP	Nissan	BNR32 Skyline GT-R	1	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Andrew Gilbert-Scott	Эндрю Гилберт-Скотт	GB	BMW	M3 Sport Evolution	1	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Kazuyoshi Hoshino	Кадзуёси Хосино	JP	Nissan	BNR32 Skyline GT-R	1	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Akihiko Nakaya	Акихико Накая	JP	BMW	M3 Sport Evolution	1	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Toshio Suzuki	Тосио Судзуки	JP	Nissan	BNR32 Skyline GT-R	1	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Anthony Reid	Энтони Рид	GB	BMW	M3 Sport Evolution	1	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Akira Iida	Akira Iida	JP	Nissan	BNR32 Skyline GT-R	2	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Atsushi Kawamoto	Ацуси Кавамото	JP	BMW	M3 Sport Evolution	2	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Hisashi Yokoshima	Hisashi Yokoshima	JP	Nissan	BNR32 Skyline GT-R	2	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Hideshi Matsuda	Хидэси Мацуда	JP	BMW	M3 Sport Evolution	2	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Tom Kristensen	Том Кристенсен	DK	Nissan	BNR32 Skyline GT-R	2	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Masahiro Hasemi	Масахиро Хасэми	JP	Nissan	BNR32 Skyline GT-R	2	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Hideo Fukuyama	Хидео Фукуяма	JP	Nissan	BNR32 Skyline GT-R	2	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Yukihiro Hane	Юкихиро Хане	JP	Nissan	BNR32 Skyline GT-R	3	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Osamu Hagiwara	Осаму Хагивара	JP	Nissan	BNR32 Skyline GT-R	3	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1991	1995	Anders Olofsson	Anders Olofsson	SE	Nissan	BNR32 Skyline GT-R	3	https://en.wikipedia.org/wiki/1993_Japanese_Touring_Car_Championship
+n_jtc	1994	1998	Naoki Hattori	Наоки Хаттори	JP	Honda	Accord	1	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jtc	1994	1998	Osamu Nakako	Осаму Накако	JP	Honda	Accord	1	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jtc	1994	1998	Michael Krumm	Михаэль Крумм	DE	Toyota	Chaser Tourer V	1	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jtc	1994	1998	Takuya Kurosawa	Такуя Куросава	JP	Honda	Accord	2	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jtc	1994	1998	Masahiko Kageyama	Масахико Кагэяма	JP	Nissan	Primera Camino	2	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jtc	1994	1998	Kazuyoshi Hoshino	Кадзуёси Хосино	JP	Nissan	Primera	2	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jtc	1994	1998	Masanori Sekiya	Масанори Сэкия	JP	Toyota	Chaser Tourer V	2	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jtc	1994	1998	Erik Comas	Эрик Комас	FR	Toyota	Chaser Tourer V	2	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jtc	1994	1998	Tetsuya Honma	Тэцуя Хонма	JP	Nissan	Sunny Camino	3	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jtc	1994	1998	Akihiko Nakaya	Акихико Накая	JP	BMW	318i	3	https://grokipedia.com/page/1996_japanese_touring_car_championship
+n_jp_f2	1978	1982	Masahiro Hasemi	Масахиро Хасэми	JP	March	802	1	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Kazuyoshi Hoshino	Кадзуёси Хосино	JP	March	802	1	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Satoru Nakajima	Сатору Накадзима	JP	March	792	1	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Keiji Matsumoto	Кэйдзи Мацумото	JP	March	782	2	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Naohiro Fujita	Наохиро Фудзита	JP	March	792	2	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Naoki Nagasaka	Naoki Nagasaka	JP	March	782	2	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Richard Geck	Ричард Гек	US	March	782	2	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Mike Thackwell	Майк Такуэлл	NZ	March	802	2	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Patrick Gaillard	Патрик Гайяр	FR	March	792	3	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Tiff Needell	Тиф Нидделл	GB	March	782	3	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Toshio Motohashi	Тосио Мотохаси	JP	March	782	3	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Kenji Takahashi	Кэндзи Такахаси	JP	March	782	3	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Patrick Nève	Патрик Неве	BE	March	792	3	http://formula2.se/F280_Tables.html
+n_jp_f2	1978	1982	Rad Dougall	Рэд Дугалл	ZA	March	792	3	http://formula2.se/F280_Tables.html
+n_jp_f2	1983	1987	Satoru Nakajima	Сатору Накадзима	JP	March	85J	1	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Keiji Matsumoto	Кэйдзи Мацумото	JP	March		1	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Kenny Acheson	Кенни Ачесон	GB	March		1	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Kazuyoshi Hoshino	Кадзуёси Хосино	JP	March	85J	2	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Eje Elgh	Эйе Эльг	SE	March	85J	2	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Geoff Lees	Джефф Лис	GB	March	842	2	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Akira Hagiwara	Акира Хагивара	JP	March		2	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Masahiro Hasemi	Масахиро Хасэми	JP	March	85J	2	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Kenji Takahashi	Кэндзи Такахаси	JP	March		3	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Roberto Moreno	Роберто Морено	BR	March		3	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Takao Wada	Такао Вада	JP	March		3	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f2	1983	1987	Kunimitsu Takahashi	Кунимицу Такахаси	JP	March		3	https://grokipedia.com/page/1985_japanese_formula_2_championship
+n_jp_f3k	1993	1997	Toshio Suzuki	Тосио Судзуки	JP	Lola	T94/50	1	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Toranosuke Takagi	Тораносукэ Такаги	JP	Reynard	94D Reynard 95D	1	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Tom Kristensen	Том Кристенсен	DK	Lola	T94/50	1	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Mauro Martini	Mauro Martini	IT	Lola	T95/50	2	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Andrew Gilbert-Scott	Эндрю Гилберт-Скотт	GB	Lola	T93/50	2	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Naoki Hattori	Наоки Хаттори	JP	Reynard	95D	2	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Katsutomo Kaneishi	Кацутомо Канеиси	JP	Lola	T94/50	3	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Shinji Nakano	Синдзи Накано	JP	Dome	F104	3	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Masahiko Kageyama	Масахико Кагэяма	JP	Reynard	94D Reynard 95D	3	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Masami Kageyama	Масами Кагэяма	JP	Lola	T94/50 Lola T95/50	3	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_f3k	1993	1997	Marco Apicella	Марко Апичелла	IT	Reynard	94D Reynard 95D	3	https://en.wikipedia.org/wiki/1995_Japanese_Formula_3000_Championship
+n_jp_fn	1994	1998	Ralf Schumacher	Ральф Шумахер	DE	Reynard	96D	1	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Naoki Hattori	Наоки Хаттори	JP	Reynard	96D	1	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Kazuyoshi Hoshino	Кадзуёси Хосино	JP	Lola	T96/95 Lola T96/52	1	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Toranosuke Takagi	Тораносукэ Такаги	JP	Reynard	96D	2	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Norberto Fontana	Норберто Фонтана	AR	Lola	T96/51	2	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Shinji Nakano	Синдзи Накано	JP	Dome	F104i	2	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Katsutomo Kaneishi	Кацутомо Канеиси	JP	Reynard	95D	2	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Pedro de la Rosa	Педро де ла Роса	ES	Lola	T96/51	2	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Takuya Kurosawa	Такуя Куросава	JP	Reynard	96D	3	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Satoshi Motoyama	Сатоси Мотояма	JP	Reynard	95D	3	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Masami Kageyama	Масами Кагэяма	JP	Lola	T95/50	3	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Toshio Suzuki	Тосио Судзуки	JP	Lola	T96/94 Lola T96/52	3	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Andrew Gilbert-Scott	Эндрю Гилберт-Скотт	GB	Reynard	96D	3	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Masahiko Kageyama	Масахико Кагэяма	JP	Reynard	96D	3	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Michael Krumm	Михаэль Крумм	DE	Reynard	96D	3	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1994	1998	Marco Apicella	Марко Апичелла	IT	Reynard	95D Reynard 96D	3	https://en.wikipedia.org/wiki/1996_Formula_Nippon_Championship
+n_jp_fn	1997	2001	Tom Coronel	Том Коронел	NL	Reynard	99L	1	https://en.wikipedia.org/wiki/1999_Formula_Nippon_Championship
+n_jp_fn	1997	2001	Satoshi Motoyama	Сатоси Мотояма	JP	Reynard	99L	1	https://en.wikipedia.org/wiki/1999_Formula_Nippon_Championship
+n_jp_fn	1997	2001	Ralph Firman Jr.	Ральф Фёрман-мл.	IE	G-Force	GF03B	2	https://en.wikipedia.org/wiki/1999_Formula_Nippon_Championship
+n_jp_fn	1997	2001	Masami Kageyama	Масами Кагэяма	JP	Lola	B99/51 Reynard 99L	2	https://en.wikipedia.org/wiki/1999_Formula_Nippon_Championship
+n_jp_fn	1997	2001	Peter Dumbreck	Питер Дамбрек	GB	Reynard	99L	2	https://en.wikipedia.org/wiki/1999_Formula_Nippon_Championship
+n_jp_fn	1997	2001	Ryō Michigami	Рё Мичигами	JP	Lola	B99/51	3	https://en.wikipedia.org/wiki/1999_Formula_Nippon_Championship
+n_jp_fn	1997	2001	Yuji Tachikawa	Юдзи Тачикава	JP	Reynard	99L	3	https://en.wikipedia.org/wiki/1999_Formula_Nippon_Championship
+n_jp_fn	1997	2001	Dominik Schwager	Доминик Шваггер	DE	Lola	B99/51	3	https://en.wikipedia.org/wiki/1999_Formula_Nippon_Championship
+n_jp_fn	1997	2001	Katsutomo Kaneishi	Кацутомо Канеиси	JP	Lola	B99/51 Reynard 99L	3	https://en.wikipedia.org/wiki/1999_Formula_Nippon_Championship
+n_ar_tc	1938	1942	Juan Manuel Fangio	Хуан Мануэль Фанхио	AR	Chevrolet	Master	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1940_de_Turismo_Carretera
+n_ar_tc	1938	1942	Daniel Musso	Даниэль Муссо	AR	Ford	V8	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1940_de_Turismo_Carretera
+n_ar_tc	1938	1942	Rosendo Hernández	Росендо Эрнандес	AR	Ford	V8	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1940_de_Turismo_Carretera
+n_ar_tc	1948	1952	Juan Gálvez	Хуан Гальвес	AR	Ford	V8	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	Eusebio Marcilla	Эусебио Марсилья	AR	Chevrolet	Master	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	Domingo Marimón	Доминго Маримон	AR	Chevrolet	Master	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	Oscar Alfredo Gálvez	Оскар Альфредо Гальвес	AR	Ford	V8	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	Pablo Gulle	Пабло Гулье	AR	Chevrolet	Master	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	Marcos Ciani	Маркос Чиани	AR	Chevrolet	Master	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	Daimo Bojanich	Даймо Бояних	AR	Ford	V8	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	Jorge Descotte	Хорхе Дескотте	AR	Chevrolet	Master	3	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	Jorge Orduna	Хорхе Ордуна	AR	Ford	V8	3	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	José Vázquez	Хосе Васкес	AR	Ford	V8	3	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1948	1952	Julio Devoto	Хулио Девото	AR	Ford	V8	3	https://es.wikipedia.org/wiki/Anexo:Temporada_1950_de_Turismo_Carretera
+n_ar_tc	1958	1962	Juan Gálvez	Хуан Гальвес	AR	Ford	V8	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Oscar Gálvez	Оскар Гальвес	AR	Ford	V8	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Dante Emiliozzi	Данте Эмильоцци	AR	Ford	V8	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Julio Devoto	Хулио Девото	AR	Ford	V8	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Marcos Ciani	Маркос Чиани	AR	Chevrolet		2	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Jorge Farabollini	Хорхе Фараболлини	AR	Ford	V8	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Juan Carlos Garavaglia	Хуан Карлос Гаравалья	AR	Ford	V8	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Rodolfo de Alzaga	Родольфо де Альсага	AR	Ford	V8	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Juan Carlos Nevone	Хуан Карлос Невоне	AR	Ford	V8	3	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Néstor Marincovich	Нестор Маринкович	AR	Chevrolet		3	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Sergio García Uriburu	Серхио Гарсия Урибуру	AR	Ford	V8	3	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1958	1962	Pablo Gulle	Пабло Гулье	AR	Chevrolet		3	https://es.wikipedia.org/wiki/Anexo:Temporada_1960_de_Turismo_Carretera
+n_ar_tc	1968	1972	Luis Rubén Di Palma	Луис Рубен Ди Пальма	AR	Torino	380 W	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1970_de_Turismo_Carretera
+n_ar_tc	1968	1972	César Horacio Malnatti	Сесар Орасио Мальнатти	AR	Torino	380 W	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1970_de_Turismo_Carretera
+n_ar_tc	1968	1972	Gastón Perkins	Гастон Перкинс	AR	Torino	380 W	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1970_de_Turismo_Carretera
+n_ar_tc	1988	1992	Emilio Satriano	Эмилио Сатриано	AR	Chevrolet	Chevy	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1990_de_Turismo_Carretera
+n_ar_tc	1988	1992	Oscar Castellano	Оскар Кастеллано	AR	Ford	Falcon	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1990_de_Turismo_Carretera
+n_ar_tc	1988	1992	Roberto Mouras	Роберто Моурас	AR	Chevrolet	Chevy	1	https://es.wikipedia.org/wiki/Anexo:Temporada_1990_de_Turismo_Carretera
+n_ar_tc	1988	1992	Osvaldo Morresi	Освальдо Моррези	AR	Chevrolet	Chevy	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1990_de_Turismo_Carretera
+n_ar_tc	1988	1992	Luis Hernández	Луис Эрнандес	AR	Chevrolet	Chevy	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1990_de_Turismo_Carretera
+n_ar_tc	1988	1992	Eduardo Ramos	Эдуардо Рамос	AR	Dodge	GTX	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1990_de_Turismo_Carretera
+n_ar_tc	1988	1992	Antonio Aventín	Антонио Авентин	AR	Ford	Falcon	2	https://es.wikipedia.org/wiki/Anexo:Temporada_1990_de_Turismo_Carretera
+n_br_sc	1978	1982	Ingo Hoffmann	Инго Хоффман	BR	Chevrolet	Opala	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Olimpio Alencar Jr	Олимпиу Аленкар-мл.	BR	Chevrolet	Opala	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Paulo Gomes	Паулу Гомес	BR	Chevrolet	Opala	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Zeca Giaffone	Зека Жаффоне	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Afonso Giaffone Jr.	Афонсу Жаффоне-мл.	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Reinaldo Campello	Рейналду Кампелу	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Luiz Alberto Pereira	Луис Алберту Перейра	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	João Carlos Palhares	Жуан Карлус Палярес	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Walter Spinelli	Вальтер Спинелли	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Antonio Castro Prado	Антониу Кастру Праду	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Marcos Troncon	Маркус Тронкон	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Sidney Alves	Сидней Алвес	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	José Catanhede	Жозе Катаньеде	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Marcos Gracia	Маркус Грасия	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	João Correa	Жуан Корреа	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1978	1982	Armando Balbi	Армандо Балби	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1980
+n_br_sc	1984	1988	Marcos Gracia	Маркус Грасия	BR	Chevrolet	Opala	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Ingo Hoffmann	Инго Хоффман	BR	Chevrolet	Opala	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Zeca Giaffone	Зека Жаффоне	BR	Chevrolet	Opala	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Fábio Sotto Mayor	Фабиу Сотту Майор	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Luiz Alberto Pereira	Луис Алберту Перейра	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Olimpio Alencar Jr	Олимпиу Аленкар-мл.	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	José Carlos Dias	Жозе Карлус Диас	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Paulo Gomes	Паулу Гомес	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Chico Serra	Чико Серра	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Walter Travaglini	Вальтер Травальини	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Walter Corsi Filho	Вальтер Корси Фильо	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Lian Duarte	Лиан Дуарти	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Afonso Giaffone Jr.	Афонсу Жаффоне-мл.	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Áttila Sipos	Атила Сипос	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Leandro Almeida	Леандро Алмейда	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1984	1988	Savio Murillo	Савио Мурильо	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1986
+n_br_sc	1990	1994	Ingo Hoffmann	Инго Хоффман	BR	Chevrolet	Opala	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Paulo de Tarso Marques	Паулу ди Тарсу Маркес	BR	Chevrolet	Opala	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Carlos Alves	Карлус Алвеш	BR	Chevrolet	Opala	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	João Campos	Жуан Кампуш	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Adalberto Jardim	Адалберту Жардим	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Roberto Amaral	Роберту Амарал	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Herberto Heinen	Эрберту Хайнен	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Paulo Gomes	Паулу Гомес	BR	Chevrolet	Opala	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Chico Serra	Чико Серра	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Ricardo Etchenique	Рикардо Эченики	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Djalma Fogaça	Джалма Фогаса	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Fabiano Brito	Фабиану Бритту	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Antonio Jorge Neto	Антониу Жорже Нету	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Renato Constantino	Ренату Константину	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Beto Giorgi	Бето Джорджи	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1990	1994	Carlos Augusto Falletti	Карлус Аугусту Фаллетти	BR	Chevrolet	Opala	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1992
+n_br_sc	1996	2000	Ingo Hoffmann	Инго Хоффман	BR	Chevrolet	Omega	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Paulo Gomes	Паулу Гомес	BR	Chevrolet	Omega	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Xandy Negrão	Шанди Негран	BR	Chevrolet	Omega	1	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Chico Serra	Чико Серра	BR	Chevrolet	Omega	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Adalberto Jardim	Адалберту Жардим	BR	Chevrolet	Omega	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Fábio Sotto Mayor	Фабиу Сотту Майор	BR	Chevrolet	Omega	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Carlos Augusto Falletti	Карлус Аугусту Фаллетти	BR	Chevrolet	Omega	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Carlos Alves	Карлус Алвеш	BR	Chevrolet	Omega	2	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Alessandro Weiss	Алессандро Вайс	BR	Chevrolet	Omega	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Danielli Molinari	Даниэли Молинари	BR	Chevrolet	Omega	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	José Valentini	Жозе Валентини	BR	Chevrolet	Omega	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Rodney Felicio	Родни Фелисио	BR	Chevrolet	Omega	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Ricardo Etchenique	Рикардо Эченики	BR	Chevrolet	Omega	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	José Fernando Parra	Жозе Фернандо Парра	BR	Chevrolet	Omega	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Ariel Barranco	Ариэл Барранко	BR	Chevrolet	Omega	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_br_sc	1996	2000	Ana Mello	Ана Мелло	BR	Chevrolet	Omega	3	https://pt.wikipedia.org/wiki/Temporada_da_Stock_Car_Brasil_de_1998
+n_drm	1978	1982	Hans Heyer	Ханс Хайер	DE	Lancia	Beta Montecarlo	1	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1980
+n_drm	1978	1982	Hans-Joachim Stuck	Ханс-Йоахим Штук	DE	BMW	320 Turbo 1.4	1	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1980
+n_drm	1978	1982	Klaus Ludwig	Клаус Людвиг	DE	Ford	Capri III Turbo 1.7	1	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1980
+n_drm	1978	1982	Volkert Merl	Фолькерт Мерль	DE	Porsche	935 J	2	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1980
+n_drm	1978	1982	Klaus Niedzwiedz	Клаус Нидцвидц	DE	Ford	Capri III Turbo	2	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1980
+n_drm	1978	1982	Bob Wollek	Боб Воллек	FR	Porsche	935 K3/80	2	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1980
+n_drm	1978	1982	Harald Ertl	Харальд Эртль	AT	Ford	Capri III Turbo	2	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1980
+n_drm	1978	1982	Manfred Winkelhock	Манфред Винкельхок	DE	Porsche	935 J	3	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1980
+n_drm	1978	1982	Rolf Stommelen	Рольф Штоммелен	DE	Porsche	935 J	3	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1980
+n_drm	1981	1985	Bob Wollek	Боб Воллек	FR	Porsche	956	1	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1983
+n_drm	1981	1985	Klaus Niedzwiedz	Клаус Нидцвидц	DE	Zakspeed	C1/8 Ford	1	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1983
+n_drm	1981	1985	Franz Konrad	Франц Конрад	AT	Porsche	956	2	https://de.wikipedia.org/wiki/Deutsche_Rennsport-Meisterschaft_1983

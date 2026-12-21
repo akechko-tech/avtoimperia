@@ -1,0 +1,51 @@
+year	round	item	field	note
+1953	2	Mille Miglia	laps	нет числа кругов
+1953	2	Mille Miglia	km	нет дистанции победителя
+1953	7	Carrera Panamericana	laps/km/lap_km	нет страницы результатов RacingSportsCars (Wikipedia-сезон не содержит дистанции)
+1954	3	Mille Miglia	date	Wikipedia 1954-05-01, RacingSportsCars 1954-05-02 (расхождение 1 день, оставлена Wikipedia)
+1954	3	Mille Miglia	laps	нет числа кругов
+1954	6	Carrera Panamericana	laps/km/lap_km	нет страницы результатов RacingSportsCars (Wikipedia-сезон не содержит дистанции)
+1955	3	Mille Miglia	laps	нет числа кругов
+1956	3	Mille Miglia	laps	нет числа кругов
+1957	3	Mille Miglia	laps	нет числа кругов
+1957	6	Sveriges Grand Prix	date	Wikipedia 1957-08-08 vs RacingSportsCars 1957-08-11; взята дата RacingSportsCars
+1957	7	Gran Premio de Venezuela	date	Wikipedia 1957-11-11 vs RacingSportsCars 1957-11-03; взята дата RacingSportsCars
+1963	1	Daytona 3 Hours	winner_drivers	полное имя не найдено: Pedro Rodriguez
+1963	3	Targa Florio	winner_drivers	полное имя не найдено: Abate
+1964	3	Targa Florio	winner_drivers	полное имя не найдено: Pucci
+1964	3	Targa Florio	winner_drivers	полное имя не найдено: Davis
+1964	9	Double 500 km	date	Wikipedia 1964-09-19, RacingSportsCars 1964-09-20 (расхождение 1 день, оставлена Wikipedia)
+1964	9	Double 500 km	winner_drivers	полное имя не найдено: Walt Hansgen
+1966	5	1000km Spa	date	Wikipedia 1966-05-25 vs RacingSportsCars 1966-05-22; взята дата RacingSportsCars
+1972	1	1000km of Buenos Aires †	date	Wikipedia 1972-01-10 vs RacingSportsCars 1972-01-09; взята дата RacingSportsCars
+1979	7	Watkins Glen 6 Hours	date	Wikipedia 1979-07-08 vs RacingSportsCars 1979-07-07; взята дата RacingSportsCars
+1980	2	Brands Hatch 6 Hours	km	нет дистанции победителя
+1980	8	6 Hours of Watkins Glen	date	Wikipedia 1980-07-06 vs RacingSportsCars 1980-07-05; взята дата RacingSportsCars
+1986	4	Kouros 1000km Spa	date	Wikipedia 1986-09-14, RacingSportsCars 1986-09-15 (расхождение 1 день, оставлена Wikipedia)
+1991	8	SWC in Autopolis (430 km)	date	Wikipedia 1991-10-28 vs RacingSportsCars 1991-10-27; взята дата RacingSportsCars
+1980	2	Brands Hatch 6 Hours	km	RSC без дистанции; км = круги×длина круга (147×4.207), расчёт
+1953	2	Милле Милья	laps	не найдено (нет данных в источниках)
+1953	2	Милле Милья	km	не найдено (нет данных в источниках)
+1953	7	Карера Панамерикана	lap_km	не найдено (нет данных в источниках)
+1953	7	Карера Панамерикана	laps	не найдено (нет данных в источниках)
+1953	7	Карера Панамерикана	km	не найдено (нет данных в источниках)
+1954	3	Милле Милья	laps	не найдено (нет данных в источниках)
+1954	6	Карера Панамерикана	lap_km	не найдено (нет данных в источниках)
+1954	6	Карера Панамерикана	laps	не найдено (нет данных в источниках)
+1954	6	Карера Панамерикана	km	не найдено (нет данных в источниках)
+1955	3	Милле Милья	laps	не найдено (нет данных в источниках)
+1956	3	Милле Милья	laps	не найдено (нет данных в источниках)
+1957	3	Милле Милья	laps	не найдено (нет данных в источниках)
+1965	4	Турист Трофи (Оултон-Парка)	lap_km	не найдено (нет данных в источниках)
+1966	1	24 часа Дайтоны	lap_km	не найдено (нет данных в источниках)
+1966	7	24 часа Ле-Мана	lap_km	не найдено (нет данных в источниках)
+1970	3	1000 км Брэндс-Хэтча (BOAC)	lap_km	не найдено (нет данных в источниках)
+1989	8	480 км Мехико	lap_km	не найдено (нет данных в источниках)
+1966	4	Hockenheim	round	Хоккенхайм 1966 исключён: не шёл в зачёт марок свыше 2000 см³ (только до 2000)
+1988		Brno	country	Чехословакия: код cs отсутствует в списке игры; нужен флаг/код
+1962		1962-65	winner	победитель = абсолютный/GT-победитель по источнику (RSC/Wikipedia), не по классу GT III; Charade/Bridgehampton 1962, Bridgehampton 1964 спорны
+1963	3	Targa Florio	winner_drivers	Abate, Pucci, Davis (1964) — только фамилии; полные имена не найдены в источниках
+1985		Fuji	distance	RSC: 273 км, один пилот Hoshino (укороченная гонка)
+1979		Dijon/Brands/Florio/Vallelunga	winner	RSC-победитель — неучтённая машина (Joest 908/3); оставлен победитель зачёта по Wikipedia
+1964	9	Bridgehampton	date	Wikipedia 19 сен (GT III), RSC 20 сен; оставлена 19
+1955	1	Buenos Aires	winner_drivers	«E. S. Valiente / J.-M. Ibanez» и «D. Jenkinson» — как на Wikipedia, полные имена не уточнены
