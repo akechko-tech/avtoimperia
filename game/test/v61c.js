@@ -39,7 +39,7 @@ const s=G;s.y=1950;s.m=6;s.cash=9e8;s.pending=[];s.rdept=3;
 {const Y={};RACES.forEach(r=>{if(r.heat81)return;const k=r.y*12+r.m;   // заезды митинга «Бруклендса» (решение автора 14.12) — один день, не лишние гонки месяца
   Y[k]=(Y[k]||0)+1;});const mx=Math.max(...Object.values(Y)),mv=RACES.filter(r=>r.m0!==undefined);
   CK(mx<=3,'в любом месяце любого года — не больше трёх гонок (было до пяти)');
-  CK(mv.length>20&&mv.every(r=>Math.abs(r.m-r.m0)<=4&&r.m>=1&&r.m<=10),'переехало '+mv.length+' гонок — не дальше четырёх месяцев, настоящий месяц записан');
+  CK(mv.length>20&&mv.every(r=>r.id==='dakar'?r.m===0&&r.m0===11:/* 0.82: старт в конце декабря, гонка — январь следующего года */Math.abs(r.m-r.m0)<=4&&r.m>=1&&r.m<=10),'переехало '+mv.length+' гонок — не дальше четырёх месяцев, настоящий месяц записан');
   CK(RACES.filter(r=>['indy','lemans','monaco','mille'].includes(r.id)).every(r=>r.m0===undefined),'Индианаполис, Ле-Ман, Монако и Милле Милья остались на своих местах');
   CK(RACES.every((r,i)=>!i||RACES[i-1].y<r.y||(RACES[i-1].y===r.y&&RACES[i-1].m<=r.m)),'календарь по-прежнему по порядку');}
 
