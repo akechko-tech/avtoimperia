@@ -24,7 +24,9 @@ function osmStands82(T,kd,er){T.osm82n=0;const y=T.rc.y;if(y<1950||!T._add)retur
   const at=s=>((s-sf)%L+L)%L,df=s=>{const d=Math.abs(at(s)-f)%L;return Math.min(d,L-d);};let S=O.st.map(q=>({s:q[0],e:q[1],l:q[2],d:df(q[0])}));
   if(er<=1)S=S.filter(q=>q.d<280);else if(er===2){const b=S.slice().sort((a,c)=>c.l-a.l).slice(0,Math.ceil(S.length/3));S=S.filter(q=>q.d<280||b.includes(q));}
   S.sort((a,b)=>a.d-b.d);let c=0;const mx=kd==='oval'?130:[6,10,24,44,64][er];
-  for(const q of S){const m=clamp(Math.round(q.l/16),1,14),sd=q.e>0?1:-1;for(let k=0;k<m&&c<mx;k++){const j=ix(Math.round(at(q.s+(k-(m-1)/2)*16.4)/st)),e=Math.max(Math.abs(q.e),ev82O(T,j,sd)+1.2)+3.6;if(e>T.W/2+60)continue;
+  // овал: трибуны прежней расстановки шли по всему кругу — остаются у старта, остальные уступают место настоящим
+  if(kd==='oval'&&S.reduce((v,q)=>v+q.l/16,0)>=12){const keep=i=>{const d=((i-T.finishIdx)%n+n)%n;return Math.min(d,n-d)*st<150;};for(let i=0;i<n;i++){if(keep(i))continue;T.spr[i]=T.spr[i].filter(it=>it.t!=='stand');for(const o of (T.segCol&&T.segCol[i])||[])if(o.kind==='stand'&&o.x<9e6){o.x=1e7;o.z=1e7;}}}
+  for(const q of S){const m=clamp(Math.round(q.l/16),1,14),sd=q.e>0?1:-1;for(let k=0;k<m&&c<mx;k++){const j=ix(Math.round(at(q.s+(k-(m-1)/2)*16.4)/st)),pX=T.pit&&sd===T.pit.sd?Math.max(...[-2,-1,0,1,2].map(d=>Math.max(T.pitX?T.pitX[ix(j+d)]:0,T.pitFlat?T.pitFlat[ix(j+d)]:0))):0,e=Math.max(Math.abs(q.e)+3.6,ev82O(T,j,sd)+4.8,pX>0?T.W/2+pX+17:0);/* на стороне боксов — за их зданием */if(e>T.W/2+60)continue;
       if(!ev82Free(T,j,sd*e,7.2,1))continue;ev82Clear(T,j,sd*e,8.5);if(T._add(j,'stand',sd*e,0,'s',0)){const Z=T.spr[j];Z[Z.length-1].b82=1;c++;}}}
   T.osm82n=c;}
 {const f0=dressAdd82;dressAdd82=function(T,kd,er){try{osmStands82(T,kd,er);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
