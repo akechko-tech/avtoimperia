@@ -35,7 +35,7 @@ function mk9Set(s,c){s.ui=s.ui||{};if(c){s.ui.mk9=c;if(c==='world')s.ui.mkC='wor
 function mk9Sync(s){const c=mk9C(s);s.ui=s.ui||{};if(c==='world')s.ui.mkC='world';else{s.ui.dlrC=c;s.ui.mkC=c;s.ui.dealC=c;}}
 function mk9BarHTML(s){const home=s.country,c0=mk9C(s),L=s.last,cs=[home,...Object.keys(COUNTRIES).filter(c=>c!==home)];
   const chip=c=>{const d=dealerCount(s,c),mk=L&&L.mk&&L.mk[c],n=mk?(mk.sold||0)+(mk.msold||0):0;
-    return `<button class="chip ${c===c0?'on':''}" data-act="mk9" data-c="${c}">${COUNTRIES[c].name}${c===home?' · дома':''}<small>${n?`${fmtN(n)} шт. в мес.`:d?`${fmtN(d)} ${plural(d,'дилер','дилера','дилеров')}`:'нет продаж'}</small></button>`;};
+    return `<button class="chip ${c===c0?'on':''}" data-act="mk9" data-c="${c}">${COUNTRIES[c].name}${c===home?' · дома':''}<small>${n?`${fmtN(n)} шт. в мес.`:d?`${fmtN(d)} ${pluralT(d,'дилер','дилера','дилеров')}`:'нет продаж'}</small></button>`;};
   return `<div class="subbar" id="subbar"><div class="chips sub-cc">${cs.map(chip).join('')}<button class="chip ${c0==='world'?'on':''}" data-act="mk9" data-c="world">🌍 Обзор<small>все страны</small></button></div></div>`;}
 function subBarHTML(s,t){if(t==='market')return mk9BarHTML(s);const D=SUB51[t];if(!D)return '';const sel=subSel(s,t);
   return `<div class="subbar" id="subbar"><div class="chips sub-tabs">${D.bar.map(x=>`<button class="chip ${x[0]===sel?'on':''}" data-act="sub" data-t="${t}" data-k="${x[0]}">${x[1]}</button>`).join('')}</div></div>`;}

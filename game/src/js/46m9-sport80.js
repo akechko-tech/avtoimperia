@@ -88,11 +88,11 @@ B81_KINDS.supercar80=b81Lite(X=>{const {M,S,hi,y}=X,V=(S.nv?null:b81Var(S)),T=V?
   // фары: прикрытые крышками (поднимающиеся) на гребне капота или вставленные в нос
   const lxo=vs(34,-0.05,0.06,0),lz=z1-0.64+vs(35,-0.06,0.08,0);
   [-1,1].forEach(sd=>{
-    if(lm==='flush'){const [p,n]=nose(sd*(0.62+lxo),0.56);
-      if(rnd){b81Lamp(M,p,n,0.082);const [p2,n2]=nose(sd*(0.4+lxo),0.5);b81Lamp(M,p2,n2,0.062);}
-      else{const xa=sd*(0.4+lxo),xb=sd*(0.84+lxo);b81Patch(M,nose,Math.min(xa,xb)-0.015,Math.max(xa,xb)+0.015,0.5,0.63,hi?4:2,2,0.003,blk,'matte');b81Patch(M,nose,Math.min(xa,xb),Math.max(xa,xb),0.515,0.615,hi?4:2,2,0.006,'#eef0ea','lens',{l:2});}}
+    if(lm==='flush'){const [p,n]=b81Front(Sh,sd*(0.62+lxo),0.56);
+      if(rnd){b81Lamp(M,p,b81Fwd(n),0.082);const [p2,n2]=b81Front(Sh,sd*(0.4+lxo),0.5);b81Lamp(M,p2,b81Fwd(n2),0.062);}
+      else{const yL=b81RY(Sh,0.6,0.565,0.03),xc=b81RX(Sh,0.62+lxo,0.2,yL),xa=sd*(xc-0.2),xb=sd*(xc+0.2);b81Patch(M,nose,Math.min(xa,xb)-0.015,Math.max(xa,xb)+0.015,yL-0.06,yL+0.06,hi?4:2,2,0.003,blk,'matte');b81Patch(M,nose,Math.min(xa,xb),Math.max(xa,xb),yL-0.046,yL+0.046,hi?4:2,2,0.006,'#eef0ea','lens',{l:2});}}
     else{const x0=Math.min(sd*0.44,sd*0.84),x1=Math.max(sd*0.44,sd*0.84);b81Patch(M,(u,v)=>Sh.top(u,v),x0,x1,lz-0.12,lz+0.12,hi?4:2,2,0.004,shade(col,-0.18),'paint');
-      [lz-0.12,lz+0.12].forEach(z=>b81Rib(M,t=>Sh.top(x0+(x1-x0)*t,z),0,1,4,0.006,0.005,blk,'matte'));const [p,n]=nose(sd*0.68,0.5);b81Lamp(M,p,n,0.05,{l:2});}});
+      [lz-0.12,lz+0.12].forEach(z=>b81Rib(M,t=>Sh.top(x0+(x1-x0)*t,z),0,1,4,0.006,0.005,blk,'matte'));const [p,n]=b81Front(Sh,sd*0.66,0.48);b81Lamp(M,p,b81Fwd(n),0.05,{l:2});}});
   // бампер: губа или обвес по низу (хром не нужен — пластик в цвет кузова или чёрный)
   if(bu==='full'||bu==='lip'){[-1,1].forEach(sd=>b81Rib(M,t=>{const [p,n]=tail(sd*(0.12+0.72*t),0.34);return [b81add(p,n,0.008),n];},0,1,hi?8:3,0.035,0.004,blk,'matte',{h:0.01}));}
   // капот: заборники (у переднемоторных — выштамповки), швы
@@ -186,8 +186,8 @@ B81_KINDS.roadster80=b81Lite(X=>{const {M,S,hi,y}=X,V=(S.nv?null:b81Var(S)),T=V?
   [-1,1].forEach(sd=>{if(lm==='pop'){const lx=0.5+vs(24,-0.04,0.05,0),x0=Math.min(sd*(lx-0.14),sd*(lx+0.14)),x1=Math.max(sd*(lx-0.14),sd*(lx+0.14)),lz=z1-0.62+vs(25,-0.05,0.06,0);
       b81Patch(M,(u,v)=>Sh.top(u,v),x0,x1,lz-0.12,lz+0.1,hi?4:2,2,0.004,shade(col,-0.12),'paint');
       [lz-0.12,lz+0.1].forEach(z=>b81Rib(M,t=>Sh.top(x0+(x1-x0)*t,z),0,1,4,0.005,0.005,blk,'matte'));[x0,x1].forEach(x=>b81Rib(M,t=>Sh.top(x,lz-0.12+0.22*t),0,1,3,0.005,0.005,blk,'matte'));
-      const [p,n]=nose(sd*lx,0.5);b81Patch(M,nose,sd*(lx-0.13)-0.0,sd*(lx+0.13),0.46,0.5,2,1,0.004,'#2a2b2d','matte');}
-    else{const lx=0.5+vs(26,-0.04,0.05,0);if(rnd){const [p,n]=nose(sd*lx,0.58);b81Lamp(M,p,n,0.078);}else{const xa=Math.min(sd*(lx-0.15),sd*(lx+0.15)),xb=Math.max(sd*(lx-0.15),sd*(lx+0.15));b81Patch(M,nose,xa-0.012,xb+0.012,0.52,0.64,hi?4:2,2,0.003,blk,'matte');b81Patch(M,nose,xa,xb,0.53,0.63,hi?4:2,2,0.006,'#eef0ea','lens',{l:2});}}});
+      const [p,n]=nose(sd*lx,0.5);b81Patch(M,nose,sd*(lx-0.13)-0.0,sd*(lx+0.13),0.46,0.5,2,1,0.004,'#2a2b2d','matte');b81Patch(M,nose,sd*lx-0.1,sd*lx+0.1,0.468,0.492,2,1,0.007,'#8d9694','lens',{l:2});}
+    else{const lx=0.5+vs(26,-0.04,0.05,0);if(rnd){const [p,n]=b81Front(Sh,sd*lx,0.58);b81Lamp(M,p,b81Fwd(n),0.078);}else{const xa=Math.min(sd*(lx-0.15),sd*(lx+0.15)),xb=Math.max(sd*(lx-0.15),sd*(lx+0.15));const yL=b81RY(Sh,lx,0.58,0.04);b81Patch(M,nose,xa-0.012,xb+0.012,yL-0.06,yL+0.06,hi?4:2,2,0.003,blk,'matte');b81Patch(M,nose,xa,xb,yL-0.05,yL+0.05,hi?4:2,2,0.006,'#eef0ea','lens',{l:2});}}});
   // бампер: в цвет кузова (низ нижняя губа) или чёрные накладки
   if(bu!=='none')[-1,1].forEach(sd=>{const f=sd>0;[true,false].forEach(front=>b81Rib(M,t=>{const [p,n]=Sh.end(-0.7+1.4*t,front?0.26:0.3,front);return [b81add(p,n,0.01),n];},0,1,hi?14:4,bu==='blade'?0.03:0.05,0.004,bu==='blade'?chrome:blk,bu==='blade'?'chrome':'matte',{h:0.01}));});
   // боковина: двери, ручка, молдинг, указатель, зеркала, лючок бензобака

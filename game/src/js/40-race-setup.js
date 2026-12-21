@@ -84,7 +84,7 @@ function renderRaceSetup(keepScroll){
   const teamHd=[canCar||TC.c?`машин ${TC.c} из ${RR.cars}`:'',RR.motos&&(canMoto||TC.m)?`мотоциклов ${TC.m} из ${RR.motos}`:''].filter(Boolean).join(' · ');
   const entryHTML=(e,i)=>{
     const md=cars.find(m=>m.id===e.car),st=carStats(md,e.prep,rc.y),d=drvObj(e.drv),c=entryCost(rc,e,s);
-    const who=e.drv==='me'?'Вы — '+PIONEERS[s.pioneer].name:d?d.n:'пилот не выбран';
+    const who=e.drv==='me'?'Вы — '+meName(s):d?d.n:'пилот не выбран';
     if(RS.open!==i)return `<div class="entry"><canvas class="rs-car" data-i="${i}" width="132" height="116"></canvas><div class="grow"><b>№${i+1} · ${esc(who)}</b><small>«${esc(md.name)}» · ${prepOf(md,e.prep).name.toLowerCase()} · ${e.tyre==='soft'?'мягкие':'жёсткие'} шины</small><small>${statsLine(st)}</small></div><div class="col"><button class="btn sm" data-act="rEntry" data-i="${i}">Изменить</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Убрать</button>`:''}</div></div>`;
     const taken=RS.entries.filter((x,j)=>j!==i).map(x=>x.drv),life=tyreLife(md,rc,e),fc=finishChance(st,rc,s);
     const own=(s.drivers||[]).filter(id=>!taken.includes(id)).map(id=>DRIVERS.find(x=>x.id===id)).filter(Boolean);
@@ -99,7 +99,7 @@ function renderRaceSetup(keepScroll){
       ${st.mech?(typeof injOf==='function'&&injOf(s,'mech')?`<p class="small warn" style="margin-top:6px">Механик команды в больнице ${miDateTill(injOf(s,'mech').until)} — едет запасной: читает легенду, но чинит медленнее.</p>`:'<p class="small muted" style="margin-top:6px">В машине едет механик: он читает легенду трассы, чинит поломки и меняет колёса прямо на трассе.</p>'):''}
       ${adviceHTML(rc,e,md,st,s,i)}
       <div class="label" style="margin-top:10px">Пилот</div><div class="chips">
-        ${!taken.includes('me')?(meOut(s)?'':chip('me','Вы за рулём',PIONEERS[s.pioneer].name+' · мастерство '+Math.round(pioSk(s)*100))):''}
+        ${!taken.includes('me')?(meOut(s)?'':chip('me','Вы за рулём',meName(s)+' · мастерство '+Math.round(pioSk(s)*100))):''}
         ${own.map(x=>{if(drvOut(s,x.id))return '';const v=moodOf(s,x.id).v;return chip(x.id,x.n,`мастерство ${Math.round(x.sk*100)} · по контракту · ${moodFace(v)} ${moodWord(v)}`);}).join('')}
         ${d&&!own.includes(d)&&!RS.more?chip(d.id,d.n,`мастерство ${Math.round(d.sk*100)} · на гонку ${money(driverRaceFee(d,s))}`):''}
         ${RS.more?pool.map(x=>chip(x.id,x.n,`мастерство ${Math.round(x.sk*100)} · на гонку ${money(driverRaceFee(x,s))}`)).join(''):''}
@@ -110,7 +110,7 @@ function renderRaceSetup(keepScroll){
           +(none?`<div style="margin-top:8px;padding:8px 10px;border:1px dashed var(--warn);border-radius:8px"><p class="small"><b>Посадить в эту машину некого.</b> Свободных пилотов в ${rc.y} году нет, свои — в больнице или уже в других машинах заявки.</p>
             <p class="small" style="margin-top:4px">Что можно сделать: нанять пилота на сезон вместо того, кто лечится; ехать меньшим числом машин — снять этот экипаж; или отказаться от гонки.</p>
             <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="rTeam">К команде: нанять пилота</button>${n>1?`<button class="btn sm" data-act="rDel" data-i="${i}">Снять этот экипаж</button>`:''}</div></div>`:'');})()}
-      ${d&&d.id?`<div class="row" style="margin-top:6px;gap:10px;justify-content:flex-start">${drvPhoto(d)}<p class="small muted" style="flex:1">${esc(d.note||'')} <button class="linkbtn" data-act="drvBio" data-k="${d.id}">История ▸</button></p></div>`:''}
+      ${d&&d.id?`<div class="row" style="margin-top:6px;gap:10px;justify-content:flex-start">${drvPhoto(d)}<p class="small muted" style="flex:1">${esc(drvNote82(d,G.y))} <button class="linkbtn" data-act="drvBio" data-k="${d.id}">История ▸</button></p></div>`:''}
       ${e.drv==='me'&&(PIO_RACE[s.pioneer]||{}).note?`<p class="small muted" style="margin-top:6px">${esc(PIONEERS[s.pioneer].name)} за рулём: ${esc(PIO_RACE[s.pioneer].note)}${pioRacer(s)?'':' Опытный пилот проедет быстрее — а в режиме «за рулём» его машину ведёте вы.'}</p>`:''}
       ${e.prep===3&&typeof formulaCar==='function'&&formulaCar(s,rc.y)?`<div class="carbox" style="margin-top:10px">${carArt(md,{prep:3,y:rc.y,num:i+1})}</div><p class="small" style="margin-top:4px">🏎 В заявке — формульная машина <b>${esc(formulaName(s,formulaAt(rc.y)))}</b>: одноместная, открытые колёса${formulaLv(s,rc.y)?`, доводок ${formulaLv(s,rc.y)}`:''}. Ниже выбирается модель, с которой взяты мотор и узлы.</p>`:''}
       <div class="label" style="margin-top:10px">${e.prep===3&&!isMoto(md)?'Мотор и узлы — с модели':canMoto&&canCar?'Машина или мотоцикл':isMoto(md)?'Мотоцикл':'Машина'}</div><div class="chips">${cars.map(m=>{const x=carStats(m,e.prep,rc.y);return `<button class="chip ${m.id===md.id?'on':''}" data-act="rset" data-i="${i}" data-k="car" data-v="${m.id}">${esc(m.name)}<small>${Math.round(x.hp)} л.с. · ${Math.round(x.vmax*3.6)} км/ч</small></button>`;}).join('')}</div>
@@ -189,11 +189,13 @@ Object.assign(RACE_ACT,{
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
   raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(noPay(s,tot.total)||RS.entries.some(e=>!e.drv))return;
-    s.cash-=tot.total;const n=RS.entries.length;rbudAdd(s,tot.total,0);
-    addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
+    const back82=entryBack82(s,rc);   // 0.82 (82.17 п. 10): заезд оборвался (вкладку выгрузили) — прежняя заявка засчитана, а не оплачена дважды
+    s.cash-=tot.total;const n=RS.entries.length;rbudAdd(s,tot.total,0);s.ent82={key:rc.key,t:mi(s),sum:tot.total};
+    if(back82)addLog(`Заявка на «${rc.name}» подана заново: прошлый заезд оборвался, взнос ${money(back82)} засчитан${Math.round(tot.total)!==Math.round(back82)?`, теперь расходы ${money(tot.total)}`:''}.`);
+    else addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
     const quiet=!!RS.quiet,setup={rc,mode:RS.mode,quiet,entries:RS.entries.map(e=>({drv:e.drv,md:s.models.find(m=>m.id===e.car),prep:e.prep,tyre:e.tyre,gear:e.gear}))};
     setup.entries.forEach(e=>markSeen(s,e.md));   // 0.51: новинку на трассе видят соперники
-    RS=null;if(quiet){startRace(setup);return;}closeSheet();stopAuto();save();if(setup.mode==='calc')startRace(setup);else realLoad(setup.rc,()=>startRace(setup));}
+    RS=null;if(quiet){startRace(setup);return;}closeSheet();stopAuto();save();if(typeof sess82Race==='function')sess82Race(setup);/* 0.82 (82.39) */if(setup.mode==='calc')startRace(setup);else realLoad(setup.rc,()=>startRace(setup));}
 });
 
 /* ---------- 0.51: гонки сезона одной кнопкой (ТЗ 0.51, тема 5) ----------
@@ -255,12 +257,12 @@ function raceCalc(setup){const s=G,rc=setup.rc,pio=PIONEERS[s.pioneer],rnd=Math.
   const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),MK=globalThis.MGRK??0.94,nz=globalThis.MGRN??0.3,dnf=dnfTarget(rc.y,rc.t)*(['road','rally','endurance'].includes(rc.t)?2:0.9);
   const why=()=>pick(['мотор','зажигание','подшипник','рессора','радиатор','шины']);
   const L=setup.entries.map((e,i)=>{const me=e.drv==='me',d=me?null:DRIVERS.find(x=>x.id===e.drv),st=carStats(e.md,e.prep,rc.y),ok=rnd()<=finishChance(st,rc,s);
-    return {you:true,cls:isMoto(e.md)?'moto':'car',name:s.company,label:entryLabel(s,rc,e),drv:me?pio.name:(d?d.n:''),drvId:e.drv,md:e.md,prep:e.prep,num:i+1,v:mgrPerf(s,rc,e,e.md)*(1-nz/2+rnd()*nz),dnf:ok?null:why(),vt:st.vmax||st.top||0};});
+    return {you:true,cls:isMoto(e.md)?'moto':'car',name:s.company,label:entryLabel(s,rc,e),drv:me?meHead82(s):(d?d.n:''),drvId:e.drv,md:e.md,prep:e.prep,num:i+1,v:mgrPerf(s,rc,e,e.md)*(1-nz/2+rnd()*nz),dnf:ok?null:why(),vt:st.vmax||st.top||0};});
   const teams=fieldTeams(rc,s,setup.entries.length),hw=histWinnerTeam(rc,teams);
   raceField(rc,s,setup.entries.length,setup.entries.map(e=>e.drv)).forEach(e=>{const moto=e.cls==='moto',str=Math.pow(e.relK||1,1/0.6);let p,out;
     if(moto){p=Math.pow(rankOf(e.md,e.prep,rc.y)/ref,1.6)*(0.8+0.4*((e.sk||0.65)-0.5))*MK;out=rnd()>finishChance(carStats(e.md,e.prep,rc.y),rc,s);}
     else if(e.priv){p=privPerf(e,rc);out=rnd()<dnf*1.1;}
-    else{const isHw=hw&&e.name===hw.n;p=(e.pw||1)*(isHw?1.12:1);out=!isHw&&rnd()<dnf*clamp(1.4-0.4*str,0.6,1.3);}
+    else{const isHw=hw&&(hw.t82?!!hw.d82&&e.drvName===hw.d82.n:e.name===hw.n);p=(e.pw||1)*(isHw?hwK82(hw):1);out=!isHw&&rnd()<dnf*clamp(1.4-0.4*str,0.6,1.3);}
     L.push({you:false,cls:moto?'moto':'car',name:e.name,label:e.label,drv:e.drvName,drvId:e.drvId||null,md:null,prep:e.prep,tc:e.tc,priv:e.priv?1:0,pmy:e.pmy||0,works:e.works||'',v:p*(0.92+rnd()*0.16),dnf:out?why():null});});
   // порядок: финишировавшие — по силе в этой гонке, сошедшие — следом; время — от средней скорости победителя эпохи
   L.sort((a,b)=>(a.dnf?1:0)-(b.dnf?1:0)||b.v-a.v);const top=L.find(o=>!o.dnf),vRef=Math.max(8,(top&&top.vt?top.vt:aiTopSpeed(rc.y))*0.55),t0=len/vRef,pc={};
@@ -274,7 +276,7 @@ function mgrOdds(s,rc,entries,N){const cars=mgrCarsFor(s,rc),rnd=mulberry32(hash
   const moto=mine.length&&mine.every(m=>m.mo),ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),mf=moto?motoField(rc,s).map(e=>({p:Math.pow(rankOf(e.md,e.prep,rc.y)/ref,1.6)*(0.8+0.4*(e.sk-0.5))*(globalThis.MGRK??0.94),fin:finishChance(carStats(e.md,e.prep,rc.y),rc,s)})):[];
   const P=[0,0,0,0];for(let n=0;n<N;n++){const R=[];
     if(moto)mf.forEach(o=>{if(rnd()>o.fin)return;R.push(o.p*(0.92+rnd()*0.16));});
-    else{teams.forEach(t=>{if(rnd()<dnf*clamp(1.4-0.4*t.str,0.6,1.3)&&t!==hw)return;R.push(Math.pow(t.str,1.6)*teamBoost(t,rc)*(1+raceHeat(s))*(t===hw?1.12:1)*(0.92+rnd()*0.16));});
+    else{teams.forEach(t=>{if(rnd()<dnf*clamp(1.4-0.4*t.str,0.6,1.3)&&t!==hw)return;R.push(Math.pow(t.str,1.6)*teamBoost(t,rc)*(1+raceHeat(s))*(t===hw?hwK82(hw):1)*(0.92+rnd()*0.16));});
     pr.forEach(e=>{if(rnd()<dnf*1.1)return;R.push(privPerf(e,rc)*(0.92+rnd()*0.16));});}
     let best=-1;const nz=globalThis.MGRN??0.3;mine.forEach(m=>{if(rnd()>m.fin)return;const v=m.p*(1-nz/2+rnd()*nz);if(v>best)best=v;});
     if(best<0){P[3]++;continue;}const ahead=R.filter(v=>v>best).length;P[Math.min(3,ahead)]++;}

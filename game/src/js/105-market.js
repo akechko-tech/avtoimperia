@@ -398,14 +398,15 @@ function mkCountry(c,s,models,ov,kap,rhoOv){
   const rhoM=rhoOv!=null?rhoOv:models.some(m=>m.probe?isMotoSeg(m.probe.g):isMoto(m))?Math.max(rho,bikeReach(s,c)):rho;
   // 0.51, этап 5: M — во сколько раз марки-соперники класса сейчас привлекательнее своей истории (цена, машина, рассрочка); без их ходов — 1
   const FM=g=>kap?1:firmTerms(s,c,g).M;
-  const rivals=CARSEG.map(g=>({g,q:QG[g],P:prefP(g,c,s)*pwOf(s,c,g),fair:prefP(g,c,s),k:K(g),M:FM(g)}));
+  const KV={};CARSEG.forEach(g=>KV[g]=K(g));const CSG=CARSEG.filter(g=>KV[g]>-50);   // 0.82: класса, которого в стране ещё нет (внедорожники, суперкары, минивэны до своего года), в расчёте нет вовсе
+  const rivals=CSG.map(g=>({g,q:QG[g],P:prefP(g,c,s)*pwOf(s,c,g),fair:prefP(g,c,s),k:KV[g],M:FM(g)}));
   MOTOSEG.forEach(g=>{if(segAnnual(c,g,s)>0)rivals.push({g,q:QG[g],P:prefP(g,c,s)*pwOf(s,c,g),fair:prefP(g,c,s),k:K(g),M:FM(g),mo:1});});   // этап 5б: мотомарки — тоже фирмы
   const pr=md=>offerPrice(md,c,s,ov&&ov.id===md.id?ov.price:undefined);
   const offs=models.filter(m=>m.probe?m.probe.g!=='truck':!isTruck(m)).map(md=>{if(md.probe)return {md,...md.probe};const g=segIn80(md,c,s);const eB=modelExtrasB(md,c,s),eP=modelExtrasP(md,c,s);return {md,g,q:mq(md,s,c,g),P:pr(md),fair:prefP(g,c,s)*payK(md),e:eB+eP,eB,eP};});
-  const BK={};CARSEG.forEach(g=>BK[g]=brandK(c,g,s));MOTOSEG.forEach(g=>{if(offs.some(o=>o.g===g))BK[g]=brandK(c,g,s);});
+  const BK={};CSG.forEach(g=>BK[g]=brandK(c,g,s));MOTOSEG.forEach(g=>{if(offs.some(o=>o.g===g))BK[g]=brandK(c,g,s);});offs.forEach(o=>{if(BK[o.g]===undefined&&SEG[o.g])BK[o.g]=brandK(c,o.g,s);});
   // исходная доля новой марки внутри класса: при равной машине она прежняя; там, где соперников почти нет, марка одна в классе
   // имя марки внутри класса: исходная доля новой марки (BK против силы соперников k) и её слава
-  const MU=nestMu(s),TH=NEST_TH+(1-NEST_TH)/MU,KG={};for(const g in BK)KG[g]=K(g);
+  const MU=nestMu(s),TH=NEST_TH+(1-NEST_TH)/MU,KG={};for(const g in BK)KG[g]=KV[g]!==undefined?KV[g]:K(g);
   const R={c,f,H,inc,k,rho,rhoM,fleet:fleetOf(s,c),shop:0,buyers:0,segs:{},by:{},kap:kap?1:0};
   ALLSEG.forEach(g=>R.segs[g]={inc:0,you:0,size:0,price:prefP(g,c,s)});models.forEach(m=>R.by[m.id]=0);
   // чем машина игрока лучше обычной машины класса (без имени марки): всего и отдельно ценой — на это смотрят фирмы-соперники
@@ -548,19 +549,20 @@ function truckMarket(R,c,s,ms,pr,K,u0){
   const sh=truckUseSh(c,s),bk0=brandK(c,'truck',s),kR=K('truck'),pwT=pwOf(s,c,'truck');
   // 0.51, этап 5: и здесь выбор внутри работы — между марками, а потом «мотор или лошадь»; M — перевес марок-соперников над своей историей
   const MU=nestMu(s),MT=R.kap?1:firmTerms(s,c,'truck').M,MF=R.kap||typeof farmMult!=='function'?1:farmMult(s,c),iMU=1/MU,sB=kR*iMU+(bk0-kR)*(NEST_TH+(1-NEST_TH)*iMU);
+  const tkL=!R.kap&&typeof trkLift82==='function'?trkLift82(c,s):0;   // 0.82: поправка силы рынка грузовиков — не для тракторов и армии (17j-truck82.js)
   // пробная машина (подбор силы конкурентов): как прежде — одно сравнение по качеству и цене
   const Uold=(q,P,fair)=>u0-0.5+TQ*Math.log(q/QG.truck)-4*Math.log(P/fair);
   const ex={};ms.forEach(md=>{if(!md.probe)ex[md.id]=modelExtras(md,c,s);});R.byU=R.byU||{};
   for(const u of TUSE){const own=!!TRUCK_USE[u].own,pu=own?jobOwnPool(u,c,s):pool*sh[u],Z=z.uses[u]={pool:pu,riv:0,you:0};if(pu<=0)continue;
     const ref=truckRef(u,s.y,c),Pref=PT*payK(ref),cR=truckCost(ref,u,c,s,Pref).cpk,cRp=truckCost(ref,u,c,s,Pref*pwT).cpk,bp=TRUCK_USE[u].bp;
     const farm=own&&TRUCK_USE[u].grp==='farm',FZ=farm?(R.farm=R.farm||{riv:0,rev:0,h:0,hrev:0,you:0}):null;   // 0.51, этап 5б: в тракторах у соперника тоже фирма (17d-firms2.js)
-    const lu=u0-0.5-BTC*Math.log(cRp/cR)-bp*Math.log(pwT)+kR,M=own?(farm?MF:1):MT,lr=lu*iMU+Math.log(M),Tn=Math.exp(MU*lr);let m=-1e9;
+    const lu=u0-0.5-BTC*Math.log(cRp/cR)-bp*Math.log(pwT)+kR-(own?tkL:0),M=own?(farm?MF:1):MT,lr=lu*iMU+Math.log(M),Tn=Math.exp(MU*lr);let m=-1e9;
     const L=ms.filter(md=>jobFits(u,md)&&(typeof trGate!=='function'||trGate(md,u,c,s))).map(md=>{let v;if(md.probe)v=Uold(md.probe.q,md.probe.P,md.probe.fair||PT)*iMU+md.probe.e;
       else{const P=pr(md),cp=truckCost(md,u,c,s,P).cpk,dp=-bp*Math.log(P/Pref),vq=-BTC*Math.log(cp/cR)+TQ*truckSoft(md,ref,s.y);v=(u0-0.5+vq+dp)*iMU+ex[md.id]+(typeof trU==='function'?trU(md,u,c,s):0);   // 0.51, этап 6: свидетельства ведомств
         if(!own){const ed=vq+dp+ex[md.id];if(z.edge==null||ed>z.edge){z.edge=ed;z.edgeP=dp;z.edgeQ=vq;z.edgeB=ex[md.id];}}
         else if(farm){const ed=vq+dp+ex[md.id];if(FZ.edge==null||ed>FZ.edge){FZ.edge=ed;FZ.edgeP=dp;FZ.edgeQ=vq;FZ.edgeB=ex[md.id];}}}
       v=v/LAM;if(v>m)m=v;return {md,v};});
-    let Tp=Tn,p=0,zs=0;if(L.length){zs=L.reduce((a,x)=>a+Math.exp(x.v-m),0);const la=sB+LAM*(Math.log(zs)+m),mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);}
+    let Tp=Tn,p=0,zs=0;if(L.length){zs=L.reduce((a,x)=>a+Math.exp(x.v-m),0);const la=sB-(own?tkL*iMU:0)+LAM*(Math.log(zs)+m),mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);}
     const dr=1+Tp,du=1+Tn,ri=pu*(R.rho*Tp*(1-p)/dr+(1-R.rho)*Tn/du);Z.riv=ri;
     if(farm){const T1=Math.exp(lu),h=pu*T1/(1+T1);FZ.riv+=ri;FZ.rev+=ri*Pref;FZ.h+=h;FZ.hrev+=h*Pref;}   // h — сколько соперники продали бы без игрока и без своих ходов
     // свой пул (тракторы, армия): соперники — не марки из таблицы грузовиков, а «остальной мир» (16-world.js: в мир, но без имени)
@@ -573,7 +575,7 @@ function marketsOf(s){return Object.keys(COUNTRIES).filter(c=>c===s.country||dea
 function demandAll(s,ov){
   const act=s.models.filter(m=>m.status==='prod'||m.status==='sale');const res={by:{},mk:{}};act.forEach(m=>res.by[m.id]={});
   // 0.29: модель купленной марки (md.only) продаётся только в своей стране — через её дилеров, как в истории
-  Object.keys(COUNTRIES).forEach(c=>{const open=(c===s.country||dealerCount(s,c)>0)&&!tradeBan(s,c),here=act.filter(m=>!m.only||m.only===c),R=mkCountry(c,s,open?here:[],ov);res.mk[c]=R;if(open)here.forEach(m=>res.by[m.id][c]=R.by[m.id]||0);});
+  Object.keys(COUNTRIES).forEach(c=>{const open=(c===s.country||dealerCount(s,c)>0)&&!tradeBan(s,c),here=act.filter(m=>!m.only||m.only===c);if(ov&&ov.by82&&!open)return;/* 0.82: подбору цены нужны только страны, где фирма продаёт */const R=mkCountry(c,s,open?here:[],ov);res.mk[c]=R;if(open)here.forEach(m=>res.by[m.id][c]=R.by[m.id]||0);});
   return res;
 }
 // Спрос на модель при другой цене (подсказка игроку)

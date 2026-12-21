@@ -9,7 +9,7 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --serif:"Old Standard TT",Georgia,"Times New Roman",serif;
 }
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
 body{margin:0;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.45;background-color:var(--bg);
   background-image:linear-gradient(rgba(142,168,195,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(142,168,195,.06) 1px,transparent 1px);
   background-size:24px 24px;-webkit-tap-highlight-color:transparent}
@@ -191,6 +191,9 @@ button.race-item[disabled]{opacity:.5;cursor:default}button.race-item:active{bac
 .p-fig svg{display:block;width:100%;height:auto;filter:grayscale(1) sepia(.35) contrast(1.35)}
 /* 0.40: аэроплан в газете — профиль 320×140, на бумаге, как гравюра */
 .p-fig.p-air{padding:6px 10px;background:#ece2c6}.p-fig.p-air svg{max-height:200px;margin:0 auto}
+/* 0.82 · авиация: снимок самолёта с трёхмерной модели (46n-airshot82.js) — вместо рисунка 0.37 у машин с середины тридцатых */
+.p-fig.p-air img.airshot82{display:block;width:100%;max-width:420px;max-height:230px;object-fit:contain;margin:0 auto;filter:grayscale(1) sepia(.32) contrast(1.05)}
+.carbox.airbox img.airshot82{display:block;width:100%;max-height:190px;object-fit:contain;margin:0 auto;position:relative}
 .p-cap{font-size:11px;font-style:italic;text-align:center;margin-bottom:8px}
 .p-cols{columns:2 190px;column-gap:16px;column-rule:1px solid rgba(34,28,20,.4);font-size:14.5px;line-height:1.45;text-align:justify;hyphens:auto}
 .p-cols p{margin:0 0 8px}
@@ -287,6 +290,8 @@ table.pl td small{display:block;color:var(--muted);font-size:11px;font-weight:40
 .r-board div>i{display:block;width:4px;height:11px;border-radius:1px;align-self:center;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .r-board div.sep{display:block;background:none;padding:0 7px;line-height:8px;color:var(--muted)}
 .r-board div.foot{display:block;background:rgba(5,12,22,.45);font-size:10px;color:var(--muted)}
+.r-board div.foot.mk82{background:rgba(5,12,22,.62);color:#e8e2d2;line-height:1.35;padding:3px 7px;white-space:nowrap}
+.r-board div.mk82 b.bad{color:#ff9b8a}.r-board div.mk82 b.good{color:#9be39b}
 .r-board div.out{opacity:.55}
 .r-board div span{color:var(--muted)}
 .r-board div small{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
@@ -1213,6 +1218,7 @@ details.how{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}det
 .f81-h{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 h2.f81-h,h3.f81-h,.label.f81-h{display:flex;align-items:center;gap:8px}
 .f81-h>.f81-i{font-style:normal;color:var(--brass);font-size:15px;margin-left:auto;padding-left:6px;flex:none;font-family:var(--sans);letter-spacing:0}
+div.f81-h.row{position:relative;padding-right:26px;flex-wrap:wrap;gap:2px 10px}div.f81-h.row>.f81-i{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;padding:0}#view div.f81-h.row>*{min-width:min-content}#view div.f81-h.row>b{white-space:nowrap}
 .f81.folded>:not(.f81-h){display:none!important}
 .f81.folded{padding-top:12px;padding-bottom:12px}
 .f81-t{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:var(--text)}
@@ -1260,3 +1266,28 @@ details.more81[open]>summary{display:none}
 /* 0.81, UX-01: нажимаемое не-<button> видно при переходе по Tab; сам лист рамку не рисует */
 [data-act][tabindex="0"]:focus-visible,[role=button][tabindex="0"]:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
 #sheetBody:focus{outline:none}
+
+/* 0.82 (82.39): «Игра была перезапущена браузером» */
+.sess82{position:fixed;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top,0px));z-index:12;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--panel);border:1px solid var(--brass);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.sess82 span{flex:1}
+/* 0.82 (82.13): строка музыки в главном меню */
+.mus82{display:block;margin:12px auto 0;padding:8px 14px;background:rgba(13,33,54,.55);border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--text);cursor:pointer;max-width:100%;height:35px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* в одну строку: на первом касании строка росла и сдвигала кнопки из-под пальца */
+.mus82.wait{border-color:var(--brass);color:var(--brass)}
+/* 0.82 (82.9): «Графика упрощена» — плашкой, а не поперёк дороги */
+.low82{position:absolute;left:50%;top:calc(60px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:29;pointer-events:none;background:rgba(10,26,43,.78);border-radius:99px;padding:4px 11px;font-size:11px;color:var(--muted);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+/* 0.82 (82.16): предложение в «Делах» — с кнопками решения */
+.of82-b{grid-column:2/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tip .of82-b .btn{max-width:none}
+/* 0.82 (82.18): раскрытый складной и планшет стоя — колонка шире */
+@media (orientation:portrait) and (min-width:700px){.wrap{max-width:740px;box-sizing:border-box}.bar-nav .in,.sheet .panel{max-width:708px}.menu-in{max-width:620px}}
+/* 0.82 (82.18): ничто не шире экрана — иначе Chrome уменьшает всю страницу, и меню с нижней панелью стоят не во всю ширину */
+.wrap{overflow-x:clip}
+#view .row>.pill{white-space:normal;text-align:center;flex-shrink:1;max-width:48%}
+@media (max-width:420px){#view table.pl,#view table.sum-t{font-size:11.5px;table-layout:auto}#view table.pl td,#view table.pl th,#view table.sum-t td,#view table.sum-t th{padding-left:3px;padding-right:3px}
+  #view table.ptab80 td.n,#view table.ptab80 th.n{font-size:11px;letter-spacing:-.02em}#view .f81-h{min-width:0}#view .f81-h>*{min-width:0}#view .row>.btn{flex-shrink:1;white-space:normal;max-width:52%}}
+@media (max-width:365px){#view table.pl,#view table.sum-t,#view table.ptab80 td.n,#view table.ptab80 th.n{font-size:10px}}
+/* 0.82 (82.12): долг — в шапке под кассой */
+.debt82{display:block;margin:1px 0 0 auto;padding:0;background:none;border:0;font-family:var(--mono);font-size:11px;line-height:1.3;color:var(--muted);cursor:pointer;white-space:nowrap}
+.debt82.bad{color:var(--warn)}
+/* 0.82: портреты на карточке «Противостояния» — целиком, не срезаны краем */
+.leg81-scene .ph-oval{width:44px;height:56px;margin:0;box-sizing:border-box}.leg81-scene .ph-oval img,.leg81-scene svg{width:100%;height:100%;object-fit:cover}

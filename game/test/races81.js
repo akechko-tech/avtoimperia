@@ -29,7 +29,7 @@ setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};openRaceRe
 // 81.46 п. 2–3: две открытые записи — одной строкой; «Гонки сезона» — ближайшая своя
 {newGame('renault','fr','T','normal');const s=G;s.y=1925;s.m=5;s.cash=1e7;s.models.forEach(m=>m.status='prod');
   const R=raceOpenMine81(s);const A=adviceList(s),t=A.find(x=>x.icon==='🏁'&&/^Открыта запись/.test(x.text));
-  ok(R.length>=2&&t&&/^Открыта запись: /.test(t.text)&&tipOpp(t),'открытые записи ('+R.length+'): '+(t?t.text.slice(0,90):'—'));
+  ok(R.length>=1&&t&&/^Открыта запись/.test(t.text)&&tipOpp(t)/* 0.82: запись на старт — только в месяц гонки */,'открытые записи ('+R.length+'): '+(t?t.text.slice(0,90):'—'));
   const nx=raceNextMine81(s);const line=raceAutoLine(s);ok(nx&&/ближайшая ваша/.test(line),'«Гонки сезона»: '+(nx?nx.name:'нет своих гонок'));}
 // 81.38 п. 6: у завода КНР на рынке пилотов — свои заводские испытатели (имена вымышленные), растут с гонками; у других стран их нет
 {newGame('rao','cn','T','normal');const s=G;s.y=1960;const L=availDrivers(s).filter(d=>d.cn81&&!d.real81);ok(L.length>=2&&L.every(d=>/вымышлен/.test(d.note)),'КНР 1960: испытатели на рынке пилотов — '+L.map(d=>d.n).join(', '));
@@ -41,7 +41,7 @@ ok(Math.round(mrecWR(1962))===361&&Math.round(mrecWR(1979))===513&&Math.round(mr
 {const L=RACES.filter(r=>r.id==='brooklands'&&!r.heat81);ok(L.length===18&&L.every(r=>r.bk81&&/BARC/.test(r.name)&&r.km<200&&PASS80[r.key]&&PASS80[r.key].d&&PASS80[r.key].w),'«Бруклендс»: '+L.length+' сезонов в календаре  — митинг BARC, дата и победитель в паспорте, заезд короче 200 км');
   const r07=L.find(r=>r.y===1907),r29=L.find(r=>r.y===1922);ok(r07.m===6&&PASS80[r07.key].d==='1907-07-06'&&!r07.hcp81&&r29.hcp81,'1907 — 6 июля, без форы (заезд по классам); 1922 — Lightning Short Handicap, гандикап');}
 // 81.38: гонки Китая — Гран-при Макао 1954–1999, ралли Гонконг — Пекин; пилоты Гонконга и КНР у завода КНР
-{const M=RACES.filter(r=>r.id==='macau81');ok(M.length===46&&M.find(r=>r.y===1983).win.includes('Senna'),'Гран-при Макао: '+M.length+' лет, 1983 — '+M.find(r=>r.y===1983).win);
+{const M=RACES.filter(r=>r.id==='macau81');ok(M.length===46&&M.find(r=>r.y===1983).win.includes('Сенна'),'Гран-при Макао: '+M.length+' лет, 1983 — '+M.find(r=>r.y===1983).win);
   const H=RACES.filter(r=>r.id==='hkbj81').map(r=>r.y);ok(H.join()==='1985,1986,1987,1993,1994,1995,1996','ралли Гонконг — Пекин: '+H.join(', '));
   newGame('rao','cn','T','normal');const s=G;s.y=1965;s.m=9;s.models.forEach(m=>m.status='prod');const m65=M.find(r=>r.y===1965);
   ok(raceShown80(m65,s),'Макао 1965 приходит заводу КНР');s.y=1990;const m90=M.find(r=>r.y===1990);ok(!raceCarsFor(s,m90).length&&/Формулы-3/.test(raceStatus(m90,s)[0]),'Макао 1990 — только «Формула-3»: '+raceStatus(m90,s)[0]);

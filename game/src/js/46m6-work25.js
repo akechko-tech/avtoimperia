@@ -67,7 +67,7 @@ function w25Door(X,Sh,sd,za,zb,y0,y1,col,o){const {M,hi}=X;o=o||{};if(!hi)return
   const [p,n]=sdz(zb+(o.hz||0.1),(y0+y1)/2+(o.hy||0.1));b81Tube(M,[b81add(p,n,0.01),b81add(b81add(p,n,0.016),[0,0,-1],0.1)],0.0085,'#d6dadf','chrome',5);}
 
 // фара в «брови» (1947+): подробно — b81Head50, на простом уровне — диск рассеивателя; подфарник — малый янтарный диск
-function w25Head(M,p,n,col,r){if(MLOD===1){const N=b81nrm(n),sg=B81.hd?24:14;b81Rev(M,b81add(p,N,-0.012),N,[[r*1.3,0],[r*1.36,0.03],[r*1.3,0.065],[r*1.18,0.08]],sg,col,'paint');
+function w25Head(M,p,n,col,r){n=b81Fwd(n);/* 82.21: линза смотрит вперёд, а не вверх по скату крыла */if(MLOD===1){const N=b81nrm(n),sg=B81.hd?24:14;b81Rev(M,b81add(p,N,-0.012),N,[[r*1.3,0],[r*1.36,0.03],[r*1.3,0.065],[r*1.18,0.08]],sg,col,'paint');
     MTAG.l=2;b81Rev(M,b81add(p,N,0.07),N,[[r*1.05,0],[r*0.8,0.02],[r*0.4,0.03],[0.001,0.034]],sg,'#f2ecd8','lens');MTAG.l=0;b81Rev(M,b81add(p,N,0.075),N,[[r*1.14,0],[r*1.16,0.012],[r*1.0,0.018]],sg,'#dfe2e6','chrome');return;}MTAG.l=2;b81Rev(M,p,n,[[r*1.1,0],[r*0.8,0.03],[0.001,0.045]],8,'#f2ecd8','lens');MTAG.l=0;}
 function w25Park(M,p,n,r){MTAG.l=0;b81Rev(M,p,n,[[r,0],[r*0.7,0.012],[0.001,0.016]],MLOD?10:6,'#e8b45a','lens');}
 // простой уровень: колёса — шина и диск из восьми секторов (c30WheelLo), рама — два бруса и две оси
@@ -149,7 +149,7 @@ function w25Conv(X,C){const {M,S,K,hi,y,col}=X,era=C.era,e0=era===0,e1=era===1,e
     if(hi)b81Rib(M,tt=>Sh.top(0,zc+0.05+(zNs-zc-0.12)*tt),0,1,8,0.014,0.004,'#d3d7dc','chrome',{h:0.008});}
   else{ // широкая горизонтальная решётка, фары в «бровях», крепкий бампер
     w25Bars(X,nose,hwn-0.2,yG0,yG1,col);
-    [-1,1].forEach(sd=>{const [p,nm]=nose(sd*(hwn-0.08),yG1+0.02);w25Head(M,p,nm,col,0.085);const [q,m2]=nose(sd*(hwn-0.07),yG0+0.04);w25Park(M,q,m2,0.035);});
+    [-1,1].forEach(sd=>{const [p,nm]=b81Front(Sh,sd*(hwn-0.1),yG1+0.0,{ny:0.5});w25Head(M,p,nm,col,0.085);const [q,m2]=nose(sd*(hwn-0.07),yG0+0.04);w25Park(M,q,m2,0.035);});
     if(hi){const ptx=[];for(let k=0;k<=12;k++){const x=-hwn-0.08+(2*hwn+0.16)*k/12,[q]=nose(w25c(x,-hwn+0.1,hwn-0.1),yf-0.02);ptx.push([x,yf-0.02,q[2]+0.1-(Math.abs(x)>hwn-0.1?(Math.abs(x)-hwn+0.1)*1.2:0)]);}
       tube2(M,ptx,0.04,'#d6dadf','chrome',7);tube2(M,ptx.map(q=>[q[0],q[1]-0.05,q[2]-0.01]),0.026,'#d6dadf','chrome',6);}
     if(hi)[-1,1].forEach(sd=>b81Rib(M,tt=>Sh.top(sd*0.25,zc+0.12+(zNs-zc-0.35)*tt),0,1,8,0.006,0.002,'#1c2430','matte'));}
@@ -328,7 +328,7 @@ W25_KIND.cab=(X,C)=>{const {M,S,K,hi,y,col}=X,b=C.b,bus=b==='b14',mini=b==='b38'
   b81Patch(M,nose,-0.5*hwc,0.5*hwc,0.4,belt-0.12,hi?8:2,2,0.004,'#141516','matte');
   if(hi){const n2=bus?6:5;for(let k=0;k<n2;k++){const yy=0.5+(belt-0.2-0.5)*k/(n2-1);b81Rib(M,tt=>nose(-0.5*hwc+hwc*tt,yy),0,1,10,0.022,0.01,'#d6dadf','chrome',{h:0.008});}
     [-1,1].forEach(sd=>b81Rib(M,tt=>nose(sd*0.5*hwc,0.4+(belt-0.52)*tt),0,1,5,0.026,0.012,'#d6dadf','chrome',{h:0.01}));}
-  [-1,1].forEach(sd=>{const [p,nm]=nose(sd*(hwc-0.2),belt-0.34);w25Head(M,p,nm,col,mini?0.085:0.08);const [q,m2]=nose(sd*(hwc-0.2),belt-0.58);w25Park(M,q,m2,0.032);});
+  [-1,1].forEach(sd=>{const [p,nm]=b81Front(Sh,sd*(hwc-0.2),belt-0.34);w25Head(M,p,nm,col,mini?0.085:0.08);const [q,m2]=nose(sd*(hwc-0.2),belt-0.58);w25Park(M,q,m2,0.032);});
   b81Plate(M,nose,-0.22,0.22,0.3,0.45,{num:S.num});
   if(hi){const ptx=[];for(let k=0;k<=10;k++){const x=-hwc-0.04+(2*hwc+0.08)*k/10,[q]=nose(w25c(x,-hwc+0.12,hwc-0.12),0.34);ptx.push([x,0.34,q[2]+0.09-(Math.abs(x)>hwc-0.12?(Math.abs(x)-hwc+0.12)*1.5:0)]);}
     tube2(M,ptx,0.036,'#d6dadf','chrome',7);const ptr=ptx.map(q=>{const [w]=tail(w25c(q[0],-hwc+0.1,hwc-0.1),0.34);return [q[0],0.34,w[2]-0.09+(Math.abs(q[0])>hwc-0.12?(Math.abs(q[0])-hwc+0.12)*1.5:0)];});tube2(M,ptr,0.036,'#d6dadf','chrome',7);}

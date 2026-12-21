@@ -94,7 +94,7 @@ function xTruckU(md,s,P){const c=s.country,PT=prefP('truck',c,s),sh=truckUseSh(c
 // лучшая замена одной детали для черты k (или для итога 'S') — из тех, что можно поставить сейчас; итог (у грузовика — выбор фирм) не хуже
 function xBestSwap(md,s,k){const mo=isMoto(md),rk=rivalKind(md),sg=segOf(md),C0=classCompare(md,s,s.country),base=k==='S'?C0.S:C0.by[k],S0=C0.S,p0=parts(md),tr=isTruck(md),P0=tr?refPrice(md,s):0,T0=tr?xTruckU(md,s,P0):0;let best=null;
   PART_CATS.forEach(cat=>{unlockedP(cat.arr(),s,mo).forEach(x=>{if(x.id===md[cat.k])return;const md2={...md,[cat.k]:x.id};
-    if(rivalKind(md2)!==rk||segOf(md2)!==sg)return;if(cat.k==='b'&&!mo&&rk!=='truck'&&rk!=='van'&&(x.truck||(sg==='sport'&&!bodyOpen(x.id))))return;
+    if(rivalKind(md2)!==rk||segOf(md2)!==sg)return;if(cat.k==='b'&&!mo&&rk!=='truck'&&rk!=='van'&&(x.truck||(sg==='sport'&&!sportBody82(x.id))))return;
     let v;try{const C=classCompare(md2,s,s.country);if(k!=='S'&&C.S<S0*0.99)return;if(tr&&xTruckU(md2,s,P0)<T0*0.99)return;v=k==='S'?C.S:C.by[k];}catch(_){return;}
     if(v>base*1.01&&(!best||v>best.v))best={ck:cat.k,x,v,dc:partCost(x,s)-partCost(p0[cat.k],s),op:overpower(md2)};});});
   return best;}
@@ -167,7 +167,7 @@ function xCostData(md,s){const p=parts(md),tc=s.tech||{},mo=isMoto(md),L=[];let 
   if(tc.press&&!isTruck(md)){const d=partCost(p.b,s)*0.15;c-=d;D.push({l:'Кузовной пресс',s:'кузов −15%',v:-d});}
   const M=[],vol=typeof outsrcVol==='function'?outsrcVol(md,s):modelVol(md),/* 0.80: поставщики «Вольво» считают по своей серии */mul=(l,f,sub)=>{if(Math.abs(f-1)>0.004)M.push({l,s:sub||'',f});return f;};
   const K=mul('Объём',volFactor(vol,s),`≈ ${fmtD(vol)} в месяц: ${volFactor(vol,s)>1?'мало — поставщики берут дороже':'скидка поставщиков'}`)*mul('Опыт',learn(md),`сделано ${fmtN(md.made||0)}`)*mul('Основатель',bn('matCost'))*mul('Малая серия массового класса',typeof scale60==='function'?scale60(md,s):1,'с 1946 года: меньше 20 тысяч в месяц — детали дороже')
-    *mul('Перебои поставок',s.supplyNow||1)*mul('Цены на сталь',worldMat(s))*mul('Легенда',md.legend?legendK(md,'cost'):1)*mul('Свои поставщики',typeof supK==='function'?supK(s):1);
+    *mul('Перебои поставок',s.supplyNow||1)*mul('Цены на сталь',worldMat(s))*mul('Легенда',md.legend?legendK(md,'cost'):1)*mul('Свои поставщики',typeof supK==='function'?supK(s):1)*mul('Мосты, рама и колёса грузовика',typeof heavyK82==='function'?heavyK82(md,s):1,'покупные, под груз — не дешевле половины обычной цены');
   const mat=Math.max(10,c*K),h=hoursPerCar(md,s),hw=hoursPerWorker(s),wg=wageNow(s),lab=h/hw*wg,uc=unitCost(md,s),rest=uc-(mat+lab);if(Math.abs(rest)>=1&&Math.abs(rest)>uc*0.002)xRestNote('себестоимость',md,uc/Math.max(1,mat+lab));
   return {L,base,D,M,mat,h,hw,wg,lab,uc,rest};}
 function xpopCost(md,s){const D=xCostData(md,s),mo=isMoto(md),row=(l,sub,v,cls)=>`<tr${cls?` class="${cls}"`:''}><td>${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</td><td>${v}</td></tr>`;
@@ -190,7 +190,7 @@ function xpopAdm(s){const L=s.last||{},P=L.admP||admParts(s,L),rev=(L.rev||0)+(L
     <p class="xp-w">Правление, бухгалтерия, юристы, сбыт. Доля выручки растёт с размером: больше машин, стран и моделей — больше управляющих, бумаг и согласований.${(()=>{const kd=DIFFS[s.diff]&&DIFFS[s.diff].org!=null?DIFFS[s.diff].org:1,kp=k/(kd||1),P0=PIONEERS[s.pioneer];return Math.abs(k-1)>0.001?` ${Math.abs(kd-1)>0.001?`На уровне «${esc(dn)}» рост с размером ×${xn(kd,1)}`:''}${Math.abs(kp-1)>0.004?`${Math.abs(kd-1)>0.001?', у ':'У '}${esc(P0?P0.name:'')} — ещё ×${xn(kp,2)}`:''} — уже в строках ниже.`:'';})()}</p>
     <table class="xp-t xp-c xp-a">
     ${row('Основа','правление, бухгалтерия, юристы',pp(P.base))}
-    ${row('Выпуск',`${P.made||!P.mm?`${fmtN(P.made)} ${plural(P.made,'машина','машины','машин')}`:''}${P.mm?`${P.made?' и ':''}${fmtN(P.mm)} ${plural(P.mm,'мотоцикл','мотоцикла','мотоциклов')} (мотоцикл — четверть машины)`:''} в месяц: каждое удвоение сверх ~400 — +1,1%`,'+'+pp(P.out*k))}
+    ${row('Выпуск',`${P.made||!P.mm?`${fmtN(P.made)} ${pluralT(P.made,'машина','машины','машин')}`:''}${P.mm?`${P.made?' и ':''}${fmtN(P.mm)} ${pluralT(P.mm,'мотоцикл','мотоцикла','мотоциклов')} (мотоцикл — четверть машины)`:''} в месяц: каждое удвоение сверх ~400 — +1,1%`,'+'+pp(P.out*k))}
     ${row('Страны сбыта за границей',P.fmL&&P.fmL.length?P.fmL.map(c=>(COUNTRIES[c]||{}).name||c).join(', ')+' — по 0,5%':'нет',(P.cty?'+':'')+pp(P.cty*k))}
     ${row('Модели в производстве',nmTxt+'; снятые — не в счёт. Три — в основе, каждое удвоение сверх них +1,2%',(P.mdl?'+':'')+pp(P.mdl*k))}
     ${row('Итого',`${pp(L.admK||P.total)} выручки ${money(rev)}`,money(L.adm||0),'xp-tot')}</table>
@@ -202,7 +202,7 @@ function xpopDlr(s){const L=s.last||{},home=s.country,row=(l,sub,v,cls)=>`<tr${c
   const rows=cs.map(c=>{if(warCut(s,c))return row(COUNTRIES[c].name,'блокада — сеть не работает',money(0));
     const d=dealerCount(s,c),up=dealerUpkeep(s,c),k=dealerMult(s,c),mk=L.mk&&L.mk[c],sold=Math.round((mk&&mk.sold)||0),cap=Math.round(dealerCapOf(s,c)),ld=cap>0?sold/cap:0,dc=d*up,im=c===home?0:impUpkeep(s,c);tot+=dc+im;
     if(d>=10&&cap>0&&ld<0.6)low.push({t:COUNTRIES[c].name+' — '+Math.round(ld*100)+'%',acq:typeof acqIn==='function'&&acqIn(s,c).length>0});
-    return row(`${COUNTRIES[c].name}: ${fmtN(d)} ${plural(d,'дилер','дилера','дилеров')}`,`по ${money(up)} в месяц${k>1.01?` (салоны больше обычного ×${xn(k,2).replace(/,?0+$/,'')})`:''} · продали ${fmtN(sold)} из ${fmtN(cap)} возможных — загрузка ${Math.round(ld*100)}%`,money(dc))
+    return row(`${COUNTRIES[c].name}: ${fmtN(d)} ${pluralT(d,'дилер','дилера','дилеров')}`,`по ${money(up)} в месяц${k>1.01?` (салоны больше обычного ×${xn(k,2).replace(/,?0+$/,'')})`:''} · продали ${fmtN(sold)} из ${fmtN(cap)} возможных — загрузка ${Math.round(ld*100)}%`,money(dc))
       +(im>0?row(`${COUNTRIES[c].name}: ${IMP_LV[impLv(s,c)].n.toLowerCase()}`,'содержание представительства',money(im)):'');}).join('');
   return `<div class="xp-h"><b>Дилерская сеть · ${money(L.dlr||tot)} в месяц</b><button class="iconbtn xp-x" data-act="xpopClose" aria-label="Закрыть">×</button></div>
     <p class="xp-w">Завод платит дилерам за агентов, вывеску, демонстрационную машину и выучку механика; салон побольше — дороже и продаёт больше. За границей — ещё отделение, сборка или свой завод.</p>

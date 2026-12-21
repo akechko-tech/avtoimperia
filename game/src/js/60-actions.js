@@ -13,7 +13,7 @@ const ACT={
     const T=(rc.y-1895)*12+rc.m,t=mi(s),open=rc.match?(t>=T-1&&t<=T):raceOpen(rc,s);
     if(open&&!s.pending.length&&!s.raceDone[rc.key]&&raceCarsFor(s,rc).length){openRaceSetup(rc.key);return;}
     const e=subGo('rc-'+rc.key);if(e){e.scrollIntoView({block:'center'});e.classList.remove('hl');void e.offsetWidth;e.classList.add('hl');}
-    if(!open)toast(`«${rc.name}»: запись откроется за месяц до старта`);},
+    if(!open)toast(`«${rc.name}»: заявка — за месяц до старта, сама гонка — в свой месяц`);},
   sub:d=>{subSet(G,d.t,d.k);save();render();window.scrollTo(0,0);},mk9:d=>{mk9Set(G,d.c,d.s);save();render();window.scrollTo(0,0);},logMore:()=>{G.ui=G.ui||{};G.ui.logN=((G.ui.logN)||15)+200;rerender();},   // 0.51, этап 9
   tab:d=>{tab=d.t;render();const e=d.sec&&subGo(d.sec);if(e){e.scrollIntoView({block:'start'});window.scrollBy(0,-86);}else window.scrollTo(0,0);},
   // 0.39: подсказка «нужно …» ведёт к делу: вкладка → раскрыть карточку → прокрутить к строке и подсветить
@@ -41,7 +41,7 @@ const ACT={
   loan:d=>{const n=+d.n;if(!loanOpen(G)){toast(creditState(G).t);return;}if(G.loan+n<=maxLoan(G)){G.loan+=n;G.cash+=n;rerender();}},
   // 0.26: своя цена в стране — наценка или скидка к домашней
   pmk:d=>{const k=+d.v;G.pmk=G.pmk||{};if(Math.abs(k-1)<1e-6)delete G.pmk[d.c];else G.pmk[d.c]=k;addLog(`Цена в стране «${COUNTRIES[d.c].name}»: ${k===1?'как дома':(k>1?'+':'−')+Math.round(Math.abs(k-1)*100)+'% к домашней'}.`);rerender();},
-  dpol:d=>{G.dpol=d.v;addLog(`Скидка дилерам: ${DPOL[d.v].n.toLowerCase()} (${Math.round(DPOL[d.v].m*100)}% цены).`);rerender();},
+  dpol:d=>{G.dpol=d.v;addLog(`Скидка дилерам: ${DPOL[d.v].n.toLowerCase()} (${String(Math.round(DPOL[d.v].m*1000)/10).replace('.',',')} % цены).`);rerender();},
   // 0.25: кредит покупателям, вложения, спецакции
   finPol:d=>{if(!techLv(G,'credit'))return;G.finPol=d.v==='own'?'own':'bank';addLog(G.finPol==='own'?'Рассрочку покупателям теперь даёт своя кредитная компания: проценты — ваши, но деньги на рассрочку — тоже.':'Рассрочку покупателям снова дают банки — за комиссию.');rerender();},
   invBuy:d=>{if(invBuy(G,d.k,+d.n))rerender();else toast(d.k==='st'&&!stocksOpen(G)?'Биржа закрыта':'Не хватает денег');},
@@ -84,8 +84,8 @@ const ACT={
   pick:d=>{draft[d.k]=d.v;
     // спортивное оснащение — только на открытом кузове: закрытый кузов переводит машину в люкс, спорт — ставит родстер
     // 0.60, правки 28.11: не молча — заметка в конструкторе говорит, что сменилось и почему; родстер — самый новый открытый кузов
-    if(d.k==='b'&&draft.t==='t3'&&!bodyOpen(d.v)){draft.t='t2';dNote={txt:'⚠️ Спортивная отделка — только для открытых кузовов. С этим кузовом машина идёт в класс «Люкс»; для спортивной выберите открытый кузов.',sig:dSig(draft)};}
-    if(d.k==='t'&&d.v==='t3'&&!bodyOpen(draft.b)){const b=unlockedP(BODIES,G).filter(x=>bodyOpen(x.id)).sort((a,c)=>a.y-c.y);const nb=b[b.length-1]||{id:'b1',name:'открытый'};draft.b=nb.id;
+    if(d.k==='b'&&draft.t==='t3'&&!sportBody82(d.v)){draft.t='t2';dNote={txt:`⚠️ Спортивная отделка — только для открытых кузовов${G.y>=1955?' и спортивных купе':''}. С этим кузовом машина идёт в класс «Люкс»; для спортивной выберите ${G.y>=1955?'родстер или купе':'открытый кузов'}.`,sig:dSig(draft)};}
+    if(d.k==='t'&&d.v==='t3'&&!sportBody82(draft.b)){const b=unlockedP(BODIES,G).filter(x=>sportBody82(x.id)).sort((a,c)=>a.y-c.y);const nb=b[b.length-1]||{id:'b1',name:'открытый'};draft.b=nb.id;
       dNote={txt:`⚠️ Спортивная отделка — только для открытых кузовов: кузов сменён на «${esc(byId(BODIES,nb.id)?byId(BODIES,nb.id).name:nb.name)}».`,sig:dSig(draft)};}
     // 0.80: оснащение «Малолитражка» — только на маленьком кузове: большой кузов переводит машину в народный класс, а выбор оснащения ставит маленький кузов
     if(d.k==='b'&&draft.t==='t4'&&!kindBodyOk('mini',byId(BODIES,d.v)||{})){draft.t='t0';dNote={txt:'⚠️ «Малолитражка» — только на маленьком кузове. С этим кузовом машина идёт в класс «Народный».',sig:dSig(draft)};}
@@ -101,7 +101,7 @@ const ACT={
     if(isMotoSeg(k)){const b=unlockedP(BODIES,G,1).filter(x=>kindBodyOk(k,x)),keep=b.find(x=>x.id===draft.b);draft.b=(keep||b[b.length-1]||{id:k==='moside'?'mb1':k==='scooter'?'mb4':k==='moped'?'mb7':'mb0'}).id;draft.t='t0';const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;return;}
     if(kindIsTruck(k)!==kindIsTruck(was)||(kindIsTruck(k)&&k!==was))Object.assign(draft,rivalDesign(k,G.y));else draft.t=KIND_TRIM[k];
     if(k==='mini'&&!kindBodyOk('mini',byId(BODIES,draft.b)||{})){const b=unlockedP(BODIES,G).filter(x=>kindBodyOk('mini',x)).sort((a,c)=>a.y-c.y);if(b.length)draft.b=b[b.length-1].id;}
-    if(k==='sport'&&!bodyOpen(draft.b)){const b=unlockedP(BODIES,G).filter(x=>bodyOpen(x.id));draft.b=(b.find(x=>x.id==='b10')||b[b.length-1]||{id:'b1'}).id;}
+    if(k==='sport'&&!sportBody82(draft.b)){const b=unlockedP(BODIES,G).filter(x=>sportBody82(x.id));draft.b=((G.y<1946&&b.find(x=>x.id==='b10'))||b[b.length-1]||{id:'b1'}).id;}
     const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   eqToggle:d=>{const L=eqOf(draft),e=EQ_BY[d.v];if(!e)return;let out=L.includes(e.id)?L.filter(x=>x!==e.id&&!(EQ_BY[x].req===e.id)):L.concat([e.id]);if(!L.includes(e.id)){if(e.req&&!out.includes(e.req))out.push(e.req);if(e.sup)out=out.filter(x=>x!==e.sup);}draft.eq=out;const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   rdfixM:d=>{if(fixStart(G,d.id)){toast('КБ начало доводку');save();}render();},
@@ -251,6 +251,7 @@ const ACT={
   troRace:()=>{openRaceResult();},
   gq:d=>{AU.on.gq=d.v;auApply();openSettings();toast({eco:'Графика: экономно',hd:'Графика: HD',cine:'Графика: кино — максимум деталей'}[d.v]||'Графика');},
   demoToggle:()=>{AU.on.demo=AU.on.demo===false;auApply();openSettings();if(AU.on.demo===false&&typeof demoStop==='function')demoStop(true);},
+  repFF82:()=>{AU.on.repFF=AU.on.repFF===false;auApply();openSettings();},/* 0.82 (82.30) */
   gfxPost:()=>{AU.on.post=AU.on.post===false;auApply();openSettings();toast(AU.on.post===false?'Кино-обработка выключена':'Кино-обработка включена');},
   plantLive:()=>{AU.on.plantImg=!AU.on.plantImg;auApply();openSettings();if(AU.on.plantImg&&typeof PLG!=='undefined'&&PLG.cv){PLG.cv.remove();PLG.ready=false;}render();toast(AU.on.plantImg?'Завод — картинкой':'Завод — вживую, в 3D');}
 };
@@ -266,6 +267,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     if(typeof creditAfter==='function'&&G&&creditAfter(G,c0)){try{save();if(typeof sheet!=='undefined'&&sheet.hidden)render();}catch(_){errQuiet(_);}}
     try{if(typeof crDecorate==='function'){crDecorate(document.getElementById('view')||document.body);crDecorate(document.getElementById('sheetBody'));}}catch(_){errQuiet(_);}
   }catch(err){const id=errNote(err,'действие «'+b.dataset.act+'»');try{toast('Действие не выполнено. Ошибка № '+id+' записана в журнал («Об игре»)');}catch(_){}}});
+// 0.82 (82.13): строка музыки в меню — включить или выключить
+ACT.mus82=()=>{auInit();const pl=AU.on.music&&!AU.paused&&AU.el&&!AU.el.paused;if(pl){AU.paused=true;}else{AU.paused=false;AU.on.music=true;}auApply();musicPlay();setTimeout(title82UI,300);};
 ACT.errcopy=d=>errCopy(d&&d.i?+d.i:0);ACT.errclear=()=>{errClear();openSheet(errSheetHTML());};ACT.errlog=()=>openSheet(errSheetHTML());
 // Кнопка «Назад» на Android: закрываем окна по очереди
 window.androidBack=function(){

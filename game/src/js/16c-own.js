@@ -236,14 +236,14 @@ function ownCopied(s,r,F,g){const t=mi(s),key=F.c+':'+F.i,nm=firmName(s,F);if(ow
   for(const m of L){x=(s.custom||[]).find(z=>m[z.k]===z.id&&z.ser!=null&&t-z.ser>=12&&!(z.cp&&z.cp[key]));if(x)break;}if(!x)return null;
   // 0.61: соперник взвешивает риск (слово автора): бесспорный патент перенимают втрое реже, а фирма, уже проигравшая вам суд, —
   // десять лет не трогает ваши патенты вовсе; спорный патент и узел без патента берут, как раньше. Доли — оценка игры.
-  if(ownPatOn(s,x)){const C0=ownClaim(s,x),burnt=F.suitLost!=null&&t-F.suitLost<120,pC=C0.sure?(burnt?0:0.35):(burnt?0.4:1);
+  if(ownPatOn(s,x)){const C0=ownClaim(s,x,key),burnt=F.suitLost!=null&&t-F.suitLost<120,pC=C0.sure?(burnt?0:0.35):(burnt?0.4:1);
     if(Math.random()>=pC){if(!(x.shy&&x.shy[key])){x.shy=x.shy||{};x.shy[key]=t;addLog(`${nm} не решилась перенять ваш «${x.name}»: патент ${C0.sure?'бесспорный':'действует'}${burnt?', а суд с вами она уже проигрывала':''}.`,'good');}return null;}}
   x.cp=x.cp||{};x.cp[key]=t;x.cpg=x.cpg||{};x.cpg[key]=g;if(x.cpx)delete x.cpx[key];if(x.cpn)delete x.cpn[key];x.cpv=x.cpv||{};x.cpv[key]=x.rev||1;const M=F.md&&F.md[g];if(M)M.q=clamp((M.q||0)+0.04,0.05,1.25);
   if(!ownPatOn(s,x)){addLog(`${nm} переняла ваш узел «${x.name}»: патента нет — возразить нечем.`,'bad');return x;}
-  const fee=ownLicFee(s,F,x),law=ownSuitCost(s),C=ownClaim(s,x),DD=ownDamages(s,F,x,key,'ban',OWN_SUIT_M),aw=DD.sum,left=Math.max(0,x.pat.until-t-OWN_SUIT_M),roy=fee*OWN_SUIT_M+fee*left;
+  const fee=ownLicFee(s,F,x),law=ownSuitCost(s),C=ownClaim(s,x,key),pT=C.sure?'':` · шанс ≈ ${Math.round(C.p*100)} %`,DD=ownDamages(s,F,x,key,'ban',OWN_SUIT_M),aw=DD.sum,left=Math.max(0,x.pat.until-t-OWN_SUIT_M),roy=fee*OWN_SUIT_M+fee*left;
   pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:`${nm} скопировала «${x.name}»`,deck:C.sure?'Ваш патент нарушен — дело бесспорное':'Ваш патент нарушен — дело спорное',
     text:`В новой модели ${nm} — узел, повторяющий ваш «${x.name}». Патент действует до ${1895+Math.floor(x.pat.until/12)} года.\n${ownClaimText(s,x,C)}\nСкопирована версия ${x.rev||1}: ваши следующие доводки к ${nm} не перейдут.\nИск — это юристы на год (${money(law)} в месяц) и суд. О чём судиться — решать вам:\n• запрет и тройная компенсация: копию снимут с модели, ${nm} заплатит отчисления за каждую машину с копией (${money(Math.round(DD.per*100)/100)} с машины, за год суда — около ${fmtN(DD.u)} машин), вдвое сверху за умышленное нарушение и проценты — около ${money(aw)}${C.sure?', и вернёт расходы на юристов':''};\n• отчисления до конца патента: копия останется, ${nm} заплатит за все машины с копией и будет платить ${money(fee)} в месяц до ${1895+Math.floor(x.pat.until/12)} года — всего около ${money(roy)}.\n${C.p>=0.5?'Через несколько месяцев ответчик может предложить мировую. ':''}Лицензия без суда — ${money(fee)} в месяц пять лет: деньги верные, но копия останется.`,
-    choices:[[`Продать лицензию · ${money(fee)}/мес.`,`own:lic:${x.id}:${key}`],[`Иск: запрет и тройная компенсация`,`own:sue:${x.id}:${key}`],[`Иск: отчисления до конца патента`,`own:sueroy:${x.id}:${key}`],['Не замечать','ok']]},true);return x;}
+    choices:[[`Продать лицензию · ${money(fee)}/мес.`,`own:lic:${x.id}:${key}`],[`Иск: запрет и тройная компенсация${pT}`,`own:sue:${x.id}:${key}`],[`Иск: отчисления до конца патента${pT}`,`own:sueroy:${x.id}:${key}`],['Не замечать','ok']]},true);return x;}
 // компенсация по иску о запрете: 3 % годового оборота ответчика, но не меньше двойных отчислений за всё время нарушения
 // (закон США: возмещение — не меньше разумных отчислений, суд вправе увеличить его до трёхкратного; двойное — пример автора)
 function ownBanSum(s,F,x,months){return Math.round(Math.max(ownAward(s,F),2*ownLicFee(s,F,x)*Math.max(1,months||OWN_SUIT_M))/100)*100;}
@@ -255,7 +255,7 @@ function ownSuitCost(s){return Math.round(400*cpi(s)/50)*50;}
 function ownResolve(s,key){const a=key.split(':');if(a[1]==='pat'){if(!ownPatent(s,a[2]))toast('Не хватает денег на патент');return;}
   const x=ownGet(s,a[2]),fk=a[3]+':'+a[4],F=s.firms&&s.firms[fk];if(!x||!F)return;s.legal=s.legal||{};const O=s.legal.own=s.legal.own||[],t=mi(s),nm=firmName(s,F);
   if(a[1]==='lic'){const amt=ownLicFee(s,F,x);O.push({k:'lic',id:x.id,f:fk,amt,until:t+60});addLog(`${nm} купила лицензию на «${x.name}»: ${money(amt)} в месяц, пять лет.`,'good');}
-  if(a[1]==='sue'||a[1]==='sueroy'){const C=ownClaim(s,x),roy=a[1]==='sueroy';O.push({k:'suit',id:x.id,f:fk,amt:ownSuitCost(s),t0:t,until:t+OWN_SUIT_M,p:C.p,sure:C.sure?1:0,paid:0,want:roy?'roy':'ban'});F.gr=Math.min(1,(F.gr||0)+0.4);F.grWhy=`иск за «${x.name}», ${s.y}`;
+  if(a[1]==='sue'||a[1]==='sueroy'){const C=ownClaim(s,x,fk),roy=a[1]==='sueroy';O.push({k:'suit',id:x.id,f:fk,amt:ownSuitCost(s),t0:t,until:t+OWN_SUIT_M,p:C.p,sure:C.sure?1:0,paid:0,want:roy?'roy':'ban',p82:1});F.gr=Math.min(1,(F.gr||0)+0.4);F.grWhy=`иск за «${x.name}», ${s.y}`;
     addLog(`Иск к ${nm} за «${x.name}» подан (${roy?'отчисления до конца патента':'запрет и тройная компенсация'}): суд через год. ${C.sure?'Дело бесспорное — суд решит в вашу пользу.':`Дело спорное: шансы около ${Math.round(C.p*100)} %.`}`);}
   if(a[1]==='settle'){const i=O.findIndex(o=>o.k==='suit'&&o.id===x.id&&o.f===fk);if(i<0)return;const o=O[i],sum=ownSettleSum(s,o,F,x),amt=ownLicFee(s,F,x),till=Math.min(t+60,x.pat&&x.pat.until>t?x.pat.until:t+60);
     O.splice(i,1);s.legal.due=(s.legal.due||0)+sum;F.cash=(F.cash||0)-sum;if(till>t)O.push({k:'lic',id:x.id,f:fk,amt,until:till});F.gr=Math.max(0,(F.gr||0)-0.25);
@@ -287,15 +287,14 @@ function ownLegalMonth(s,r){const O=s.legal&&s.legal.own;if(!s.legal||((!O||!O.l
           addLog(`Суд за «${xn}» выигран: ${nm} платит ${money(dmg)} компенсации${fees?` и ${money(fees)} за ваших юристов`:''} и снимает копию с новой модели.`,'good');
           ownVerdict(s,{win:1,nm,xn,title:`Суд: ${nm} платит ${money(sum)} и снимает копию`,deck:`Дело о «${xn}» выиграно`,L:[...(D?ownDamRows(D):[]),['Компенсация',dmg],fees?['Ваши расходы на юристов — с ответчика',fees]:null,['Итого в этом месяце',sum]],tail:`${OWN_LAW_T}\nКопию «${xn}» ${nm} снимает с модели: её машины теряют то, что взяли у вас. Юристы за год стоили вам ${money(paid)}${fees?' — их вернул ответчик':''}.`});}
         pendingToasts.push('⚖️ Суд выигран');}
-      else{addLog(`Суд за «${xn}» проигран: судья счёл, что такие узлы отрасль делала и до вашего патента.`,'bad');pendingToasts.push('⚖️ Суд проигран');
-        ownVerdict(s,{win:0,nm,xn,title:`Суд проигран: ${nm} не заплатит`,deck:`Дело о «${xn}»`,L:[['Ваши расходы на юристов за год',-paid]],tail:'Судья счёл, что такие узлы отрасль делала и до вашего патента. Копия остаётся.'});}return false;}return false;});
+      else suitLost82(s,o,F,x,nm,paid);/* 0.82 (82.22): почему проигран и что дальше — 16c4-suit82.js */return false;}return false;});
   if(add.length)s.legal.own=s.legal.own.concat(add);
   if(s.legal.due>0){won+=s.legal.due;s.legal.due=0;}
   r.licIn=(r.licIn||0)+Math.round(inc);r.legal=(r.legal||0)+Math.round(out);if(won>0)r.suitIn=(r.suitIn||0)+Math.round(won);}
 // решение суда — газетой: кто, за что, сколько (слово автора: «я сужусь, но ничего за это не получаю, не понимаю решения судов»)
 const OWN_LAW_T='Расчёт — по патентному закону США: возмещение не меньше разумных отчислений за всё, что нарушитель сделал с изобретением, с процентами и издержками; суд вправе увеличить его до трёхкратного. В счёт идут машины с первого месяца копии, но не дальше шести лет до иска.';
 function ownVerdict(s,V){try{const rows=V.L.filter(Boolean).map(([l,v])=>typeof v==='string'?`${l}: ${v}`:`${l}: ${v<0?'−':''}${money(Math.abs(v))}`).join('\n');
-  pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:V.title,deck:V.deck,text:`${rows}\n${V.tail}\nДеньги — в отчёте этого месяца, строка «Суды: присуждено вам».`,choices:[['Понятно','ok']]},true);}catch(e){console.warn('verdict',e);}}
+  pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:V.title,deck:V.deck,text:`${rows}\n${V.tail}\n${V.win?'Деньги — в отчёте этого месяца, строка «Суды: присуждено вам».':'Присуждать нечего; юристы уже оплачены по месяцам — строка «Патенты и суды».'}`,choices:[['Понятно','ok']]},true);}catch(e){console.warn('verdict',e);}}
 /* ---------- свой авиамотор ---------- */
 // тип — по году и опыту: k — во сколько раз авиамотор мощнее автомобильной основы, w — вес против лучших моторов года
 const AE_TYPE={inline:{n:'Рядный, водяного охлаждения',y:1908,k:2.2,cool:'w',w:1.12,xp:0,h:'Так начинали Austro-Daimler (1910) и Mercedes: рядная «шестёрка», надёжная, как автомобильный мотор.'},

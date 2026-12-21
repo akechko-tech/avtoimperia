@@ -60,7 +60,7 @@ function flyQuitAsk(){if(!FL.on)return;const M=FL.mi;
   document.getElementById('fQ1').onclick=()=>{b.hidden=true;FL.paused=false;FLY.last=performance.now();};document.getElementById('fQ2').onclick=()=>{b.hidden=true;if(M&&M.quit)M.quit();else flyClose();try{save();render();}catch(_){errQuiet(_);}};}
 /* ---------- управление ---------- */
 function flyInput(dt){const me=FL.me,c=me.ctl,K=FLY.keys,st=FLY.st;if(me.crash)return;
-  if(FLY.landing){c.hold=0;return;}if(FLY.auto&&FL.mi&&FL.mi.auto){c.hold=0;FL.mi.auto(dt);return;}c.aCmd=null;c.lvl=!FLY.hold;c.hold=FLY.hold?1:0;
+  if(FLY.landing){c.hold=0;return;}if(FLY.auto&&FL.mi&&FL.mi.auto){c.hold=0;FL.mi.auto(dt);return;}if(typeof flFlapMan82==='function')flFlapMan82(me,!!(FL.mi&&FL.mi.ldg82&&FL.mi.ldg82()),dt);/* 0.82: закрылки на ручном заходе выпускает второй лётчик */c.aCmd=null;c.lvl=!FLY.hold;c.hold=FLY.hold?1:0;
   let sx=st.x,sy=st.y;const kx=(K.ArrowRight||K.KeyD?1:0)-(K.ArrowLeft||K.KeyA?1:0),ky=(K.ArrowDown||K.KeyS?1:0)-(K.ArrowUp||K.KeyW?1:0);
   FLY.kx=(FLY.kx||0)+(kx-(FLY.kx||0))*Math.min(1,dt*(kx?5:9));FLY.ky=(FLY.ky||0)+(ky-(FLY.ky||0))*Math.min(1,dt*(ky?4:9));if(Math.abs(FLY.kx)>0.01)sx=FLY.kx;if(Math.abs(FLY.ky)>0.01)sy=FLY.ky;
   const ex=v=>Math.sign(v)*Math.pow(Math.abs(v),1.25);c.sx=ex(sx);c.sy=ex(sy);c.rd=(K.KeyE?1:0)-(K.KeyQ?1:0);
@@ -72,7 +72,7 @@ function flWarpMax(){const M=FL.mi,me=FL.me;if(!M||!me)return 1;if(me.crash||M.o
 /* ---------- 0.39: «Долететь» — полёт досчитывается без ожидания, пока не случится что-то, что требует лётчика ---------- */
 // 0.40: «Сесть» — и по кнопке, и само у цели перелёта (автопилот подводит, лётчик садится); msg — что сказать
 function flyLandGo(msg){const M=FL.mi,$=id=>document.getElementById(id);if(!M||!M.land||FLY.landing)return false;
-  const at=M.landAt?M.landAt():[M.A[0],M.A[1],FW&&FW.S.A?FW.S.A.y:0];FLY.landing={at,fin:()=>M.land()};FLY.auto=false;const ba=$('fAuto');if(ba)ba.classList.remove('on');if(FL.me)FL.me.ld=null;
+  const at=M.landAt?M.landAt():[M.A[0],M.A[1],FW&&FW.S.A?FW.S.A.y:0];if(!M.sea&&!M.carrier&&M.kind!=='trial'&&FL.me&&!FL.me.heli&&!FL.me.sea&&typeof rwAt82==='function'){const R=rwAt82(at);if(R)at.rw82=R;}/* 0.82 (82.20): у поля есть полоса — садимся на неё, по оси */FLY.landing={at,fin:()=>M.land()};FLY.auto=false;const ba=$('fAuto');if(ba)ba.classList.remove('on');if(FL.me)FL.me.ld=null;
   FLY.warp=Math.min(FLY.warp,2);const bw=$('fWarp');if(bw)bw.textContent='×'+FLY.warp;flToast(msg||'Лётчик заходит на посадку','good');return true;}
 function flySkipStop(){const me=FL.me,M=FL.mi;if(!me||!M)return 'нет полёта';if(M.over)return '';if(me.crash)return 'авария';if(!me.eng.run)return 'мотор стоит';if(FLY.landing)return 'посадка';/* 0.40: у цели лётчик садится — смотрим */
   if(me.fuel/Math.max(1,me.fuelMax)<0.12)return 'бензин на исходе';if(me.dmg.eng>0.3)return 'мотор повреждён';if(M.foes&&M.foes.some(f=>!f.crash&&!f.down&&Math.hypot(f.p[0]-me.p[0],f.p[2]-me.p[2])<4000))return 'противник рядом';
@@ -118,18 +118,18 @@ function flyCam(dt){const me=FL.me,cv=G3.cv,asp=Math.max(0.3,(cv.clientWidth||1)
   const mb=FLY.cam===1?0:clamp((sp-40)/120,0,1)*0.03;return {eye,fw,up,rt,fov:vf,near,mb,cock:FLY.cam===1};}
 /* ---------- приборы ---------- */
 function flyHUD(dt,cam){FLY.hudT-=dt;const me=FL.me,M=FL.mi;flyMark(cam);if(FLY.hudT>0)return;FLY.hudT=0.12;
-  const $=id=>document.getElementById(id),W=FW,gy=W.S.A?W.S.A.y:0,V=me.V*3.6,alt=me.p[1]-gy,vs=me.v[1],hdg=((flHdg(me)*180/Math.PI)+360)%360,fuel=me.fuel/Math.max(1,me.fuelMax),stallW=!me.gnd&&(me.stall||V<me.Vs*3.6*1.12);
+  const $=id=>document.getElementById(id),W=FW,gy=W.S.A?W.S.A.y:0,V=me.V*3.6,alt=me.p[1]-gy,vs=me.v[1],hdg=((flHdg(me)*180/Math.PI)+360)%360,fuel=me.fuel/Math.max(1,me.fuelMax),stallW=!me.gnd&&!me.heli&&V<flVs82(me)*3.6*1.12/* 0.82 (82.24): по весу, закрылкам, высоте и крену */;
   const card=['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'][Math.round(hdg/45)%8];
   const vmax=me.st.v,ovs=me.ovs||0,wingD=me.dmg.wing||0;
   $('fIns').innerHTML=`<div class="${stallW||ovs===2?'bad':ovs===1?'warn':''}">СКОРОСТЬ<b>${Math.round(V)}</b><small>${ovs?'предел '+Math.round(vmax*1.3)+' км/ч':'км/ч'}</small></div><div>ВЫСОТА<b>${fmtN(Math.round(alt))}</b><small>м · ${vs>=0?'↑':'↓'}${Math.abs(vs).toFixed(1).replace('.',',')}</small></div>
     <div>КУРС<b>${Math.round(hdg)}°</b><small>${card}</small></div><div class="${me.eng.run?'':'bad'}">МОТОР<b>${me.eng.run?Math.round(me.thr*100)+'%':'стоп'}</b><small>${me.eng.run?(me.n>1.6?'перегрузка '+me.n.toFixed(1).replace('.',','):'бензин '+Math.round(fuel*100)+'%'):esc(me.eng.fail||'')}</small></div>${wingD>0.02?`<div class="${wingD>0.5?'bad':'warn'}">ПЛАНЕР<b>${Math.round((1-wingD)*100)}%</b><small>${wingD>0.5?'обшивка рвётся':'лонжероны'}</small></div>`:''}`;
   $('fThrI').style.height=Math.round(FLY.thrT*100)+'%';$('fThrK').textContent=Math.round((FLY.auto?me.thr:FLY.thrT)*100)+'%';
-  const w=$('fWarn');const wt=me.crash?'':me.stall&&!me.gnd?'СРЫВ!':stallW&&!me.gnd?'Мала скорость':ovs===2?'ОБШИВКА РВЁТСЯ — УБЕРИТЕ ГАЗ, РУЧКУ НА СЕБЯ':me.creak?'ТРЕЩАТ ЛОНЖЕРОНЫ':ovs===1?'ПРЕДЕЛЬНАЯ СКОРОСТЬ — ТРЯСКА':!me.eng.run&&!me.gnd?(flEngOpts(me).length?'Мотор стоит — попробуйте запустить или планируйте на посадку':'Мотор стоит — планируйте на посадку'):fuel<0.08&&!me.gnd?'Мало бензина':'';me.creak=0;w.hidden=!wt;w.textContent=wt;
+  const w=$('fWarn');const wt=me.crash?'':me.stT82>0.3&&!me.gnd&&!me.heli?'СРЫВ!':stallW?(Math.abs(flBank(me))>0.6?'Мала скорость для такого крена':'Мала скорость'):me.heavy82&&!me.gnd&&Math.abs(flBank(me))>0.62?`Крен ${Math.round(Math.abs(flBank(me))*57.3)}° — тяжёлой машине много`:ovs===2?'ОБШИВКА РВЁТСЯ — УБЕРИТЕ ГАЗ, РУЧКУ НА СЕБЯ':me.creak?'ТРЕЩАТ ЛОНЖЕРОНЫ':ovs===1?'ПРЕДЕЛЬНАЯ СКОРОСТЬ — ТРЯСКА':!me.eng.run&&!me.gnd?(flEngOpts(me).length?'Мотор стоит — попробуйте запустить или планируйте на посадку':'Мотор стоит — планируйте на посадку'):fuel<0.08&&!me.gnd?'Мало бензина':'';me.creak=0;w.hidden=!wt;w.textContent=wt;
   if(me.gnd&&!me.brakes&&me.Vg>8&&M&&!M.over&&FLY.landed!==1&&!FLY.landing&&!FLY.auto&&me.air>20&&me.ctl.thr<0.2){FLY.landed=1;flToast('Тормозов нет: ручку на себя — костыль пашет землю, газ долой');}
-  $('fBrake').hidden=!(me.brakes&&me.gnd&&!me.crash);$('fSkip').hidden=!(M&&M.auto&&!me.gnd&&!M.over&&!me.crash);flyEngPanel();
+  $('fBrake').hidden=!(me.brakes&&me.gnd&&!me.crash);$('fSkip').hidden=!(M&&M.auto&&!M.noSkip&&!me.gnd&&!M.over&&!me.crash&&!FLY.landing);/* 0.82: на посадке лишних кнопок нет */flyEngPanel();
   $('fClock').textContent=M&&M.clock?M.clock():'';if(M&&M.goal)$('fGoal').innerHTML=M.goal()+(FL.wx?'<em class="wx">'+wxLine(me)+'</em>':'');
   if(FL.wx){const r=$('fRain');r.hidden=!(FL.wx.rain>0.05);if(!r.hidden)r.style.opacity=(0.25+FL.wx.rain*0.6)*(cam.cock?1.2:1);const f=$('fFlash');f.style.opacity=FL.wx.flash>0?FL.wx.flash*0.55:0;}{const b=M&&M.board?M.board():'';$('fBoard').innerHTML=b;$('fBoard').hidden=!b;}/* 0.49: у задания без таблицы (первый полёт) в углу висела пустая серая плашка — или таблица прошлого полёта */
-  $('fAuto').hidden=!(M&&M.auto&&!me.gnd);$('fLand').hidden=!(M&&M.land&&(FLY.landing||M.canLand&&M.canLand()));$('fLand').textContent=FLY.landing?'Сам':'Сесть';$('fLand').classList.toggle('on',!!FLY.landing);$('fWarp').textContent='×'+FLY.warp;
+  $('fAuto').hidden=!(M&&M.auto&&!me.gnd&&!FLY.landing);$('fLand').hidden=!(M&&M.land&&(FLY.landing||M.canLand&&M.canLand()));$('fLand').textContent=FLY.landing?'Сам':'Сесть';$('fLand').classList.toggle('on',!!FLY.landing);$('fWarp').textContent='×'+FLY.warp;
   $('fFire').hidden=!(M&&M.guns);$('fBomb').hidden=!(M&&M.bombs);arms80Hud($,M,me);}
 // метка цели: на экране — кружок с расстоянием, за экраном — стрелка у края
 function flyMark(cam){const el=document.getElementById('fMark'),M=FL.mi,tg=M&&M.target?M.target():null;flyAimMark();flyFoeMarks();if(!tg){el.hidden=true;return;}

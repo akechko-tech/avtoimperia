@@ -22,7 +22,7 @@ function sponOffer80(s){const f=sponFame80(s);if(f<0.1)return null;const L=SPON_
 function sponTick80(s){if(!sponOpen80(s))return;const S=s.spon80;
   if(S&&S.y===s.y){s.cash+=Math.round(S.sum/12);S.got=(S.got||0)+Math.round(S.sum/12);}
   if(s.m===0){if(S&&S.y<s.y){const st=(s.raceLog||[]).filter(r=>r.y===S.y&&r.cls!=='moto').length;addLog(st>=S.starts?`${S.n}: сезон ${S.y} года выполнен (${st} стартов) — спонсор доволен.`:`${S.n}: в ${S.y} году ${st} стартов вместо ${S.starts} — спонсор уходит.`,st>=S.starts?'good':'bad');if(st<S.starts)s.spon80=null;else S.prev=1;}
-    if(!s.spon80||s.spon80.y<s.y){const O=sponOffer80(s);s.sponOff80=O;if(O)pushEvent({kicker:'Команда',own:1,loud:1,title:`${O.n} предлагает контракт`,deck:`${money(O.sum)} в год`,text:`Условия: команда в цветах ${O.n}${O.title?`, имя спонсора — в названии команды`:''}, не меньше ${O.starts} стартов за сезон. Ответить — «Гонки» → «Команда».`});}}}
+    if(!s.spon80||s.spon80.y<s.y){const O=sponOffer80(s);s.sponOff80=O;if(O){O.t=mi(s);offer82(s,'spon');}/* 0.82 (82.16): решение — в окне */}}}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length)sponTick80(s);}catch(e){errQuiet(e);}return r;};}
 function sponAct80(s,v){const O=s.sponOff80;if(!O)return false;if(v==='ok'){s.spon80=Object.assign({},O,{y:s.y});s.sponOff80=null;addLog(`Контракт со спонсором ${O.n}: ${money(O.sum)} в год, команда — в его цветах${O.title?`, «${O.n} ${s.company}»`:''}.`,'good');return true;}
   if(v==='more'){if(Math.random()<0.45){O.sum=Math.round(O.sum*1.15/1000)*1000;O.haggled=1;toast(`${O.n} согласен: ${money(O.sum)} в год`);}else{s.sponOff80=null;toast(`${O.n} передумал`);}return true;}

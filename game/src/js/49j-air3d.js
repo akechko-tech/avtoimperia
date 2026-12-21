@@ -60,7 +60,9 @@ function fwHraw(S,x,z){if(S.bio==='th')return fwHth(S,x,z);/* 0.80, блок 10:
   if(S.bio==='front'){const fz=S.front.z,d=Math.abs(z-fz);if(d<1300){const k=1-sstep(700,1300,d);h+=(fbm2(x/40,z/40,S.seed+51,2)-0.5)*3.5*k;}}
   return h;}
 // высота с выровненными аэродромами (поле — ровное)
-function fwHgt(S,x,z){let h=fwHraw(S,x,z);for(const a of S.fields){if(a.sea)continue;const d=Math.hypot(x-a.x,z-a.z);if(d<a.r+300){const t=sstep(a.r,a.r+300,d);h=fwL(a.y,h,t);}}return h;}
+function fwHgt(S,x,z){let h=fwHraw(S,x,z);for(const a of S.fields){if(a.sea)continue;const d=Math.hypot(x-a.x,z-a.z);if(d<a.r+300){const t=sstep(a.r,a.r+300,d);h=fwL(a.y,h,t);}
+    // 0.82 (82.20): подходы к полосе открыты — холм перед торцом срезан до пологого склона (уклон 2,2 %, глиссада — 5 %)
+    if(a.rw82&&h>a.y){const dx=Math.abs(x-a.x),dz=Math.abs(z-a.z)-a.r*0.9;if(dx<520&&dz>0&&dz<3600){const lim=a.y+dz*0.022;if(h>lim)h+=(lim-h)*(1-sstep(200,520,dx))*(1-sstep(2600,3600,dz));}}}return h;}
 /* ---------- построение сцены ---------- */
 function fwBuild(key,o){o=o||{};const B=FW_SC[key]||FW_SC.reims,y=o.y||1912;
   const S=Object.assign({key,seed:hashStr('fw|'+key+'|'+(o.seed||0))%100000,h0:B.bio==='mount'?B.base:B.bio==='front'?60:40,hill:20},B);S.hill=B.hill===undefined?20:B.hill;
@@ -68,7 +70,7 @@ function fwBuild(key,o){o=o||{};const B=FW_SC[key]||FW_SC.reims,y=o.y||1912;
   S.rwB80=o.rwB80||null;if(B.bio==='th'){if(o.th)Object.assign(S,o.th);if(S.river)S.river=Object.assign({A:600,L:2800},S.river);S.h0=S.base||0;S.snow=fwThSnow(S);if(S.trench)S.front={z:3500};S.carrier=!!o.carrier;}   // 0.80, блок 10: театр — река у цели, зима, окопы, авианосец
   const A=o.A||[0,0],Bp=o.B||null,seaStart=!!o.sea||!!o.carrier;
   // аэродромы: старт и (у перелёта) место посадки; гидроаэропланы — у берега (гавань)
-  const af=(x,z,sea)=>{const r=sea?0:Math.max(380,o.afR||450);const f={x,z,r,sea,y:0};f.y=sea?0:Math.max(2,fwHraw(S,x,z));S.fields.push(f);return f;};
+  const af=(x,z,sea)=>{const r=sea?0:Math.max(380,o.afR||450);const f={x,z,r,sea,y:0};f.y=sea?0:Math.max(2,fwHraw(S,x,z));f.rw82=!sea&&y>=1936&&B.bio!=='th'&&B.bio!=='mount';S.fields.push(f);return f;};
   S.A=af(A[0],A[1],seaStart);if(Bp)S.B=af(Bp[0],Bp[1],seaStart&&!o.landB);
   // 0.38: просеки задания — база рекорда, трасса по пилонам, круг посадки без леса (отзыв: «база в деревьях, как туда сесть?»)
   S.clear=(o.objs||[]).filter(x=>x.k==='clear');(o.objs||[]).forEach(x=>{if(x.k==='pylon'||x.k==='gate'||x.k==='ring')S.clear.push({a:[x.x,x.z],b:[x.x,x.z],w:x.k==='gate'?(x.w||100)*0.7+40:90});});
@@ -313,11 +315,12 @@ function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f
   if(y>=1936){const RL=f.r*1.8,RW_=y>=1945?40:30,ry=gy+0.07;(FW.rw80||(FW.rw80=[])).push({x:f.x,z:f.z,hw:RW_/2,hl:RL/2});if(f===S.A&&S.rwB80){const E=S.rwB80.to-RL;if(E>0)fwRwBuild80(mb,f,gy,RL,E,RW_);}/* 0.80, блок 10: полоса — бетон (трение 0,03); стройка удлинения видна */pBox(mb,f.x,ry,f.z,RW_/2,0.05,RL/2,y>=1945?'#8d8f8c':'#9a978e',MID.matte);
     for(let k=-Math.floor(RL/2/40)+1;k<Math.floor(RL/2/40);k++)pBox(mb,f.x,ry+0.04,f.z+k*40,0.35,0.03,9,'#e8e6de',MID.matte);
     [-1,1].forEach(sg=>{for(let k=-3;k<=3;k++){if(!k)continue;pBox(mb,f.x+k*RW_/9,ry+0.04,f.z+sg*(RL/2-22),RW_/44,0.03,13,'#e8e6de',MID.matte);}});
+    try{fwRwMarks82(mb,f,gy,RL,RW_,y,S);}catch(e){errQuiet(e);}/* 0.82 (82.20): знак «Т», метки касания, огни — по эпохе (49j7-rwmarks82.js) */
     FW.rwy={x:f.x,z:f.z,w:RW_,l:RL};}
   // флаги и «колдунчик» (полосатый конус ветра)
   const fl={fr:['#1f3e8c','#fff','#c8102e'],uk:['#1f3e8c','#c8102e','#fff'],de:['#141414','#fff','#c8102e'],us:['#c8102e','#fff','#1f3e8c'],it:['#1b7a3a','#fff','#c8102e'],ru:y<1918?['#fff','#1f3e8c','#c8102e']:['#c8102e','#c8102e','#c8102e']}[o.c||'fr']||['#fff','#fff','#fff'];
   for(let i=0;i<3;i++){const x=hx+12,z=f.z-40+i*40;pCyl(mb,[x,gy,z],[x,gy+14,z],0.12,0.08,'#e8e4dc',6,MID.paint);fl.forEach((c,k)=>pBox(mb,x,gy+12.6-k*0.55,z+1.2,0.03,0.55,1.1,c,MID.cloth));}
-  {const x=f.x,z=f.z+f.r*0.9;pCyl(mb,[x,gy,z],[x,gy+7,z],0.1,0.08,'#e8e4dc',6,MID.paint);for(let k=0;k<4;k++)pCyl(mb,[x,gy+6.6,z+k*0.6],[x,gy+6.6,z+(k+1)*0.6],0.4-k*0.06,0.34-k*0.06,k%2?'#fff':'#e05a2a',10,MID.cloth);}
+  {const x=f.x+(y>=1936?f.r*0.12+30:0)/* 0.82: «колдунчик» — сбоку от полосы, а не на её торце */,z=f.z+f.r*0.9;pCyl(mb,[x,gy,z],[x,gy+7,z],0.1,0.08,'#e8e4dc',6,MID.paint);for(let k=0;k<4;k++)pCyl(mb,[x,gy+6.6,z+k*0.6],[x,gy+6.6,z+(k+1)*0.6],0.4-k*0.06,0.34-k*0.06,k%2?'#fff':'#e05a2a',10,MID.cloth);}
   if(o.stands){const sx=f.x+f.r*0.62;for(let i=-2;i<=2;i++)mb.add(pStand(),X3(Math.PI,1,[sx,gy,f.z+i*17]));fwCrowd(mb,sx-7,f.z-130,sx-7,f.z+130,o.crowd||260,gy,rnd,y,{flags:fl});
     // 0.39: антураж авиационной недели — толпа гуще у трибун, гирлянды флажков, щиты с объявлениями, оркестр, фотографы, автомобили публики, рекламный шар
     fwCrowd(mb,sx-9,f.z-60,sx-9,f.z+60,Math.round((o.crowd||260)*0.5),gy,rnd,y,{flags:fl});fwBunting(mb,sx-6,f.z-135,sx-6,f.z+135,gy,[fl[0],fl[1],fl[2],'#e8c56a'],12);

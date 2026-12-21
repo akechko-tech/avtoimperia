@@ -91,12 +91,12 @@ function drvAfterRace(s,rc,res){
     else if(r.pos<=3)moodAdd(s,id,8,`${r.pos}-е место в гонке «${rc.name}»`);
     else if(r.pos<=6)moodAdd(s,id,2,`${r.pos}-е место в гонке «${rc.name}»`);
     else moodAdd(s,id,-3,`Лишь ${r.pos}-е место в «${rc.name}» — просит машину быстрее`);});
-  (s.drivers||[]).forEach(id=>{if(!team.some(r=>r.drvId===id))moodAdd(s,id,-4,`Не взяли на гонку «${rc.name}»`);});
+  (s.drivers||[]).forEach(id=>{if(!team.some(r=>r.drvId===id)&&!(typeof moodSkip82==='function'&&moodSkip82(s,id,rc)))moodAdd(s,id,-4,`Не взяли на гонку «${rc.name}»`);});
 }
 // Гонка прошла без вас, хотя команда могла выступить
 // (если в тот же месяц команда выступала в другой гонке — не в обиде)
 function drvSkipped(s,rc){if(!(s.drivers||[]).length||rc.y<s.y-1||!raceEligible(rc,s)||s.raceMi===(rc.y-1895)*12+rc.m)return;
-  (s.drivers||[]).forEach(id=>moodAdd(s,id,rc.major?-3:-1,`Команда пропустила гонку «${rc.name}»`));}
+  (s.drivers||[]).forEach(id=>{if(!(typeof moodSkip82==='function'&&moodSkip82(s,id,rc)))moodAdd(s,id,rc.major?-3:-1,`Команда пропустила гонку «${rc.name}»`);});}
 function drvMonth(s){
   (s.drivers||[]).forEach(id=>{const o=moodOf(s,id);o.v+=(60-o.v)*0.05;if(s.cash<0)moodAdd(s,id,-2,'Задерживают жалованье');});
   injMonth(s);
@@ -185,7 +185,10 @@ const TECH_KING={1895:['Panhard et Levassor','«система Панара»: �
   1925:['Citroën','цельностальной кузов'],1926:['Delage','восьмицилиндровый мотор на 8000 оборотов'],1927:['Ford','Model A: безопасное стекло и тормоза на все колёса'],
   1928:['Cadillac','синхронизированная коробка передач'],1929:['Duesenberg','Model J — 265 сил']};
 function carsN(v){const n=Math.round(v),t=fmtN(n);return `${t} ${/тыс|млн/.test(t)?'машин':plural(n,'машина','машины','машин')}`;}
-const KING_SEG={mini:'Король малолитражек',people:'Народный король',middle:'Король среднего класса',lux:'Король люкса',sport:'Король спорткаров',truck:'Король грузовиков'};
+const KING_SEG={mini:'Король малолитражек',people:'Народный король',middle:'Король среднего класса',lux:'Король люкса',sport:'Король спорткаров',truck:'Король грузовиков',
+  // 0.82 (82.17 п. 8): классы 0.81 — без них титул писался «undefined 1964»; minivan — класс 82.29
+  suv:'Король внедорожников',suvp:'Король народных внедорожников',suvl:'Король роскошных внедорожников',exo:'Король суперкаров',minivan:'Король минивэнов',mv:'Король минивэнов',mvp:'Король народных минивэнов',mvl:'Король роскошных минивэнов'};
+function kingName82(g){return KING_SEG[g]||('Король класса «'+((SEG[g]||{}).name||g)+'»');}
 function kingEffect(md,s){const K=s.kingFx;if(!K)return 0;const t=mi(s);let u=0;if((K.race||0)>t)u+=0.1;if((K.tech||0)>t)u+=0.12;if((K[segOf(md)]||0)>t)u+=0.12;if((K.dch||0)>t)u+=0.06;return u;}
 function yearAwards(s,y){
   if((s.awardsY||0)>=y||y<1895)return;s.awardsY=y;rivalsCopy(s);
@@ -207,7 +210,7 @@ function yearAwards(s,y){
     const L=(COMPS[home]||[]).map((cp,i)=>({n:compName(cp,s),v:(((s.comps[home]||[])[i]||{}).ysPrev||{})[g]||0,pk:cp.pk,bn:cp.n,imp:cp.imp})).filter(x=>!x.imp&&!pkIs(x,s)&&x.v>0);
     L.push({n:s.company,v:you,you:1});L.sort((a,b)=>b.v-a.v);const top=L[0];if(!top||top.v<(g==='sport'?12:30))return;
     const why=`${carsN(top.v)} за год${L[1]&&L[1].v>0?`, у ${L[1].you?'«'+s.company+'»':L[1].n} — ${fmtN(Math.round(L[1].v))}`:''}`;
-    lines.push(`${KING_SEG[g]} — ${top.you?'«'+s.company+'»':top.n}: ${why.replace(/\.$/,'')}.`);KW[g]=top.you?s.company:top.n;if(top.you)give(g,KING_SEG[g],why);});
+    lines.push(`${kingName82(g)} — ${top.you?'«'+s.company+'»':top.n}: ${why.replace(/\.$/,'')}.`);KW[g]=top.you?s.company:top.n;if(top.you)give(g,kingName82(g),why);});
   // гонщик года и пари по продажам
   const DC=dchFinish(s,y);if(DC){lines.push(`Гонщик года — ${DC.w.n}${DC.w.mq?` (${DC.w.mq})`:''}: ${fmtPts('gp',DC.w.pts)} очков, побед: ${DC.w.w}.`);if(DC.mine){mine.push('гонщик года');fx.dch=until;const dd0=DRIVERS.find(x=>x.id===DC.w.id);
     trophyAdd(s,{kind:'medal',title:`Гонщик ${y} года`,sub:DC.w.n,story:`${DC.w.n} — лучший гонщик ${y} года: ${fmtPts('gp',DC.w.pts)} очков, побед: ${DC.w.w}. Выступал за «${s.company}».`,key:'dch|'+y,y,m:11,img:dd0&&DRIVER_WIKI[dd0.id]?DRIVER_WIKI[dd0.id]:''});}}
@@ -233,7 +236,8 @@ function miDate(t){return MONTHS_N[((t%12)+12)%12]+' '+(1895+Math.floor(t/12));}
 function miDateIn(t){return 'в '+MONTHS_P[((t%12)+12)%12]+' '+(1895+Math.floor(t/12))+' года';}
 function miDateTill(t){return 'до '+MONTHS_G[((t%12)+12)%12]+' '+(1895+Math.floor(t/12))+' года';}
 // 0.80 (8.38, п. 3): пилот в больнице не занимает место в команде — вместо него можно нанять другого на сезон
-function teamSeats(s){const own=(s.drivers||[]);const sick=own.filter(id=>typeof drvOut==='function'&&drvOut(s,id)).length;return {own:own.length,sick,fit:own.length-sick,free:Math.max(0,3-(own.length-sick))};}
+function seatMax82(s){return 3;}
+function teamSeats(s){const own=(s.drivers||[]);const sick=own.filter(id=>typeof drvOut==='function'&&drvOut(s,id)).length;return {own:own.length,sick,fit:own.length-sick,free:Math.max(0,(typeof seatMax82==='function'?seatMax82(s):3)-(own.length-sick)),max:typeof seatMax82==='function'?seatMax82(s):3};}
 function miDateFrom(t){return MONTHS_G[((t%12)+12)%12]+' '+(1895+Math.floor(t/12))+' года';}
 function injOf(s,id){const o=s&&s.inj&&s.inj[id];return o&&o.until>mi(s)?o:null;}
 function drvRetired(s,id){return id!=='me'&&!!(s&&s.retired&&s.retired[id]);}/* 0.74: хозяин из гонок не «уходит» — и в старых сохранениях тоже */

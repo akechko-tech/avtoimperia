@@ -21,7 +21,7 @@ function scenTaskHTML(S,cur){return `<div class="card" style="margin-top:10px;${
   <div class="label" style="margin-top:10px">Вопросы</div><ol class="small" style="margin:4px 0 0 18px">${S.q.map(x=>`<li style="margin-top:4px">${esc(x)}</li>`).join('')}</ol></div>`;}
 function openScen(){const L=typeof SCEN_LIST!=='undefined'?SCEN_LIST:[],cur=G&&G.scen?scenById(G.scen.id):null;
   openSheet(`<div class="row"><h2>Тестовые сценарии</h2>${X}</div>
-    <p class="small muted" style="margin-top:6px">Готовые партии для проверки 0.80. У каждой — задание и вопросы; ответы пойдут в ТЗ 0.81. Ваша текущая партия перед загрузкой сохранится в свободный слот — вернуться к ней можно через «Загрузить».</p>
+    <p class="small muted" style="margin-top:6px">Готовые партии для проверки. У каждой — задание и вопросы; ответы пойдут в следующее ТЗ. Ваша текущая партия перед загрузкой сохранится в свободный слот — вернуться к ней можно через «Загрузить».</p>
     ${cur?`<div class="label" style="margin-top:12px">Сейчас идёт</div>${scenTaskHTML(cur,true)}`:''}
     <div class="label" style="margin-top:12px">Все сценарии</div>
     ${L.map((S,i)=>`<div class="race-item" style="margin-top:8px"><div class="row"><div><span class="mo">${i+1} · ${esc(S.when)}</span><h3 style="margin-top:2px">${esc(S.title)}</h3></div>

@@ -22,7 +22,7 @@ for(const [k,y] of [['train',1912],['plane',1913],['horse',1900]]){
   ok(bad===0,'на рельсах ничего не стоит (предметов на пути: '+bad+')');
   ok(D&&D.vc>3&&D.T>20,'темп экспресса: крейсерская '+(D?Math.round(D.vc*3.6):0)+' км/ч, время '+(D?Math.round(D.T):0)+' с (пробный заезд '+(D?Math.round(D.tAI):0)+' с ×'+(D?D.f.toFixed(2):0)+')');
   // едем ИИ за игрока: шлагбаум закрывается, когда поезд у переезда
-  R.me.player=false;R.t=0.01;let gateMax=0,stopSeen=false;for(let f=0;f<20*600&&R&&!R.done;f++){const dt=1/20;R.t+=dt;R.time+=dt;raceTick(dt);if(!R)break;gateMax=Math.max(gateMax,rl.gate||0);if(f%200===0)console.log('   t',R.time.toFixed(0),'train s',Math.round(D.s),'/',Math.round(D.L),'cross',Math.round(D.cross),'gate',(rl.gate||0).toFixed(2),'me',Math.round(R.me.prog),'v',Math.round(D.v*3.6));if(D.stopLeft!==undefined&&D.stopLeft<D.stopT)stopSeen=true;}
+  R.hz0=0;/* 0.82: случайная поломка в пути — не предмет проверки */R.me.player=false;R.t=0.01;let gateMax=0,stopSeen=false;for(let f=0;f<20*600&&R&&!R.done;f++){const dt=1/20;R.t+=dt;R.time+=dt;raceTick(dt);if(!R)break;gateMax=Math.max(gateMax,rl.gate||0);if(f%200===0)console.log('   t',R.time.toFixed(0),'train s',Math.round(D.s),'/',Math.round(D.L),'cross',Math.round(D.cross),'gate',(rl.gate||0).toFixed(2),'me',Math.round(R.me.prog),'v',Math.round(D.v*3.6));if(D.stopLeft!==undefined&&D.stopLeft<D.stopT)stopSeen=true;}
   ok(gateMax>0.9,'шлагбаум на переезде закрывался перед поездом');ok(stopSeen,'поезд стоял у полустанка');
   if(R&&!R.done)finishRace(false);G.pending=[];}
 console.log(fails?'ОШИБОК: '+fails:'всё в порядке');

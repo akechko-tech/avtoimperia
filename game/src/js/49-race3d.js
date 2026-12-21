@@ -343,7 +343,7 @@ function r3dVeg(i0,i1){const T=R3.T,cfg=T.cfg,A=R3.veg,n=T.n,W=T.W;if(!A||cfg.te
   for(let ii=i0;ii<i1;ii++){const i=ii%n;if(R3.town[i]||tunNear(T,i,3))continue;const r=mulberry32(i*7919+13),p=T.pts[i],nn=T.N[i],t=T.T[i];
     for(const sd of [1,-1]){if(cfg.terr==='beach'&&sd>0)continue;
       const lim=typeof branchLims==='function'?branchLims(T)[i*2+(sd>0?0:1)]:14;/* 0.51: трава не растёт на соседней ветке дороги */
-      for(let k=0;k<per;k++){const a=0.9+Math.pow(r(),1.8)*13,off=sd*(W/2+a),al=r()*T.step,x=p[0]+nn[0]*off+t[0]*al,z=p[2]+nn[1]*off+t[1]*al;if(a>lim||(T.pitX&&sd===T.pit.sd&&a<Math.max(T.pitX[i],T.pitX[(i+1)%n])+1)||(T.pitFlat&&sd===T.pit.sd&&a<Math.max(T.pitFlat[i],T.pitFlat[(i+1)%n])+3)){r();r();r();r();continue;}/* 0.80: на полосе пит-лейна трава не растёт */if(typeof nearTrack==='function'&&T.cgrid&&nearTrack(T,x,z,W/2+1,i)){r();r();r();r();continue;}/* 0.80 (8.12): не ближе метра к любой ветке дороги — во внутренней стороне шпильки пучок падал на полотно */const y=groundAt(i,off)-0.04;
+      for(let k=0;k<per;k++){const a=0.9+Math.pow(r(),1.8)*13,off=sd*(W/2+a),al=r()*T.step,x=p[0]+nn[0]*off+t[0]*al,z=p[2]+nn[1]*off+t[1]*al;if(a>lim||T.dress82&&T.dress82.kind!=='road'&&(a<4||a<(sd>0?T.dress82.L:T.dress82.R).o[i]+0.8)/* 0.82: на автодроме трава до барьера скошена */||(T.pitX&&sd===T.pit.sd&&a<Math.max(T.pitX[i],T.pitX[(i+1)%n])+1)||(T.pitFlat&&sd===T.pit.sd&&a<Math.max(T.pitFlat[i],T.pitFlat[(i+1)%n])+3)){r();r();r();r();continue;}/* 0.80: на полосе пит-лейна трава не растёт */if(typeof nearTrack==='function'&&T.cgrid&&nearTrack(T,x,z,W/2+1,i)){r();r();r();r();continue;}/* 0.80 (8.12): не ближе метра к любой ветке дороги — во внутренней стороне шпильки пучок падал на полотно */const y=groundAt(i,off)-0.04;
         const q=r(),L2=dryland?(q<0.6?dry:q<0.9?gr:fl):mnt?(q<0.35?dry:q<0.85?gr:fe):(q<0.1?fl:q<0.2?dry:q<0.27&&a>4?fe:gr),sp=L2[Math.floor(r()*L2.length)],k2=(0.75+r()*0.6)*(a<3?0.9:1.1);
         out.push(x,y,z,sp.w*k2,sp.h*k2,sp.u,sp.v,sp.du,sp.dv,0,0.78+r()*0.3,sp.sway);}}}
   return out.length?new Float32Array(out):null;}
@@ -676,7 +676,7 @@ function r3dScale(dt,W,H){const Q=gq(),dprMax=Math.min(Q.dpr,window.devicePixelR
   if(R.t>1.5){const slow=R3.ftAvg>Math.max(0.021,R3.ftMin*1.45),fast=R3.ftAvg<R3.ftMin*1.12;
     if(slow){R3.slowT=(R3.slowT||0)+dt;if(R3.slowT>0.8&&R3.scale>floor){R3.scale=Math.max(floor,R3.scale-0.08);R3.slowT=0;R3.ftAvg=R3.ftMin*1.2;}
       // на пределе размера — без отражений вдали и с меньшей травой (дальше — подсказка «Экономно»)
-      if(R3.scale<=floor+0.001&&R3.slowT>4&&!R3.lowQ){R3.lowQ=true;R3.slowT=0;if(!R3.lowSaid){R3.lowSaid=1;rMsg('Графика упрощена: в настройках есть режим «Экономно»',3);}}}
+      if(R3.scale<=floor+0.001&&R3.slowT>4&&!R3.lowQ){R3.lowQ=true;R3.slowT=0;if(!R3.lowSaid){R3.lowSaid=1;low82Note();}}}
     else{R3.slowT=0;if(fast){R3.fastT=(R3.fastT||0)+dt;if(R3.fastT>2&&R3.scale<1){R3.scale=Math.min(1,R3.scale+0.05);R3.fastT=0;}}else R3.fastT=0;}}
   return dprMax*Math.max(floor,R3.scale);}
 function r3dRender(dt){
@@ -730,7 +730,7 @@ function r3dRender(dt){
   P=r3dUse('road',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());let lastKey='';r3dPatUniforms(P);r3dPotUniforms(P);
   const wet=R.wetK!==undefined?clamp(R.wetK,0,1):R3.W&&R3.W.rain?1:0;
   vis.forEach(([,ch])=>ch.roads.forEach(r=>{if(!r.m||r.key==='__chk')return;if(r.key!==lastKey){const rm=roadM(r.key);lastKey=r.key;
-    gl.uniform4f(P.u.u_rd,Math.max(0,texLi(rm.l)),T.W,R3.tile,rm.k);gl.uniform4f(P.u.u_rd2,Math.max(0,texLi(rm.v)),r.key==='asphalt'&&T.rc.y>=1920?1:0,wet,0);
+    gl.uniform4f(P.u.u_rd,Math.max(0,texLi(rm.l)),T.W,R3.tile,rm.k);gl.uniform4f(P.u.u_rd2,Math.max(0,texLi(rm.v)),(r.key==='asphalt'||r.key==='concrete'&&T.dress82)&&T.rc.y>=1920?(T.dress82&&T.dress82.kind!=='road'&&T.dress82.kind!=='city'?(T.dress82.era>=2?2:0):1):0,wet,0);
     if(P.u.u_rg){const q=r3dRoughU(r.key);gl.uniform4f(P.u.u_rg,q[0],q[1],q[2],q[3]);}}g3Draw(r.m);}));
   // клетчатая линия старта и финиша
   {const chk=[];vis.forEach(([,ch])=>ch.roads.forEach(r=>{if(r.key==='__chk'&&r.m)chk.push(r.m);}));if(chk.length){P=r3dUse('tex',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R3.texFor('__chk'));gl.activeTexture(gl.TEXTURE0);chk.forEach(m=>g3Draw(m));}}

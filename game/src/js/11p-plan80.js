@@ -41,7 +41,7 @@ function planEnter80(s){const home=s.country,debt=Math.round(s.loan||0),d0=deale
   addLog(`Плановая экономика: покупатель у завода «${s.company}» один — государство. План и цену назначает ${planWho80(s).toLowerCase()}; дилеров нет, банковской ссуды нет${debt>0?` — долг ${money(debt)} принят государством`:''}. За директором — выполнение плана, качество, новые модели и цеха.`,'hist');}
 function planLeave80(s){const P=s.plan80;s.plan80=null;if(!P)return;s.orders=(s.orders||[]).filter(o=>!planIsOrder(o));const home=s.country,n=Math.max(P.d0||0,6,Math.round((s.last&&((s.last.ordN||0)+(s.last.sold||0))||0)/8));
   s.dealers[home]=Math.max(dealerCount(s,home),n);
-  pushEvent({kicker:'Реформа',own:1,noArt:1,loud:1,title:'Завод сам ищет покупателя',deck:`${s.y} год: план больше не закон`,text:`Задание министерства для «${s.company}» кончилось вместе с плановым распределением. Теперь машины нужно продавать самим: у завода ${fmtN(s.dealers[home])} ${plural(s.dealers[home],'торговая контора','торговые конторы','торговых контор')}, цену назначаете вы, а деньги на развитие даёт банк.`});}
+  pushEvent({kicker:'Реформа',own:1,noArt:1,loud:1,title:'Завод сам ищет покупателя',deck:`${s.y} год: план больше не закон`,text:`Задание министерства для «${s.company}» кончилось вместе с плановым распределением. Теперь машины нужно продавать самим: у завода ${fmtN(s.dealers[home])} ${pluralT(s.dealers[home],'торговая контора','торговые конторы','торговых контор')}, цену назначаете вы, а деньги на развитие даёт банк.`});}
 /* ---------- раз в месяц, до расчёта спроса ---------- */
 function planTick80(s){if(!planEcon80(s)){if(s.plan80)planLeave80(s);return false;}
   if(!s.plan80)planEnter80(s);const P=s.plan80;
@@ -85,7 +85,7 @@ function planJudge80(s,y){const P=s.plan80,R=planDone80(s,y),C=P.cur;
   if(s.suEvacY===y&&f<1){addLog(`План ${y} года пересмотрен: завод эвакуирован, выполнено ${Math.round(f*100)}% прежнего задания.`,'hist');return;}
   const comp=planCompete80(s,y,R);
   if(f>=0.999){const b0=Math.round((R.val*0.05+R.over*0.1)/100)*100,b=Math.max(0,b0-Math.round(sub));s.cash+=b;s.rep=clamp(s.rep+3,0,100);P.warn=0;
-    pushEvent({kicker:'План',own:1,noArt:1,loud:1,title:`План ${y} года выполнен`,deck:`${fmtN(R.dn)} ${plural(R.dn,'машина','машины','машин')} из ${fmtN(R.n)}${R.over>0?' и сверх плана':''}`,
+    pushEvent({kicker:'План',own:1,noArt:1,loud:1,title:`План ${y} года выполнен`,deck:`${fmtN(R.dn)} ${pluralT(R.dn,'машина','машины','машин')} из ${fmtN(R.n)}${R.over>0?' и сверх плана':''}`,
       text:`${who}: завод «${s.company}» задание выполнил${R.over>0?`, сверх плана сдано машин на ${money(R.over)}`:''}. Премия заводу — ${money(b0)}${sub>0?`; из неё вычтена дотация года (${money(sub)}), к выдаче — ${money(b)}`:''}. Директора хвалят в газете. Следующее задание будет таким же напряжённым.${comp?'\n'+comp:''}`});return;}
   if(f>=0.9){P.warn=0;addLog(`План ${y} года выполнен на ${Math.round(f*100)}%: без премии, но и без выговора.${sub>0?` Дотация министерства за год — ${money(sub)}.`:''}`);if(comp)addLog(comp);return;}
   P.warn=(P.warn||0)+1;s.rep=clamp(s.rep-3,0,100);
@@ -138,7 +138,7 @@ function planCardHTML(s){const P=s.plan80,C=P&&P.cur;if(!P)return '';const y=s.y
     return `<tr><td>${esc(md?md.name:'—')}<small>${money(it.price)} — цена государства</small></td><td class="n">${fmtN(it.n)}</td><td class="n">${fmtN(done)}</td><td class="n ${left>0&&mleft<=2?'warn':''}">${fmtN(left)}</td></tr>`;}).join('');
   const X=(s.orders||[]).filter(o=>new RegExp('^planx-'+y+'-').test(String(o.id))),xl=X.length?`<p class="small good" style="margin-top:6px">Сверх плана: ${X.map(o=>{const md=s.models.find(m=>m.id===o.md);return `«${esc(md?md.name:'')}» — сдано ${fmtN(o.n-o.left)} из ${fmtN(o.n)}`;}).join('; ')}.</p>`:'';
   const pct0=Math.round(R.f*100),lag=R.f<need-0.08;
-  return `<section class="card plan80"><span class="label">Плановая экономика · ${esc(who)}</span><h2 style="margin-top:4px">План ${y} года: ${fmtN(R.n)} ${plural(R.n,'машина','машины','машин')} · сдано ${fmtN(R.dn)} · осталось ${fmtN(R.n-R.dn)}</h2>
+  return `<section class="card plan80"><span class="label">Плановая экономика · ${esc(who)}</span><h2 style="margin-top:4px">План ${y} года: ${fmtN(R.n)} ${pluralT(R.n,'машина','машины','машин')} · сдано ${fmtN(R.dn)} · осталось ${fmtN(R.n-R.dn)}</h2>
     <div class="row small" style="margin-top:8px"><span class="${lag?'warn':'muted'}">Выполнено ${pct0}%${mleft<12?` · по графику к этому месяцу — ${Math.round(need*100)}%`:''}</span><span class="num">до конца года ${fmtN(mleft)} мес.</span></div><div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,pct0)}%;background:var(--${lag?'warn':'brass'})"></i></div>
     <table class="pl" style="margin-top:8px"><tr><th>Модель</th><th class="n">План</th><th class="n">Сдано</th><th class="n">Осталось</th></tr>${rows}</table>${xl}
     <p class="small muted" style="margin-top:8px">Машины идут по разнарядке: ${planTo80(s)}. Дилеров, своей цены и банка у завода нет. План выполнен — премия (5% его стоимости), сверх плана — ещё; меньше девяти десятых — выговор, второй год подряд — директора снимают.${planLeap80(s)?' Сейчас «большой скачок»: задание выше проектной мощности, брака больше.':''}</p>
