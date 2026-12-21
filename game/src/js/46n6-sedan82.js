@@ -18,6 +18,7 @@ const SED82={
   h80_ford_124:{len:3978,wid:1570,hgt:1384,wb:2400,doors:2,grl:'slot',tl:'pair',r:0.28,ws:0.54,rt:0.18,rb:-0.26,mold:0},
   h80_ford_125:{len:4150,wid:1763,hgt:1270,wb:2388,doors:2,rear:'fast',grl:'slot',tl:'pair',r:0.29,ws:0.66,rk:0.46,rt:0.2,bh:0.68,mold:0},
   h80_hashimoto_151:{len:3820,wid:1445,hgt:1345,wb:2280,doors:2,grl:'wide',tl:'pair',r:0.27,ws:0.52,rt:0.2,rb:-0.24,tw:0.135},
+  h80_toyoda_364:{len:4125,wid:1565,hgt:1375,wb:2420,doors:2,nl:2,grl:'wide',tl:'pair',r:0.29,ws:0.58,rt:0.24,rb:-0.26,wn:'disc'},
   h80_laurin_222:{len:4170,wid:1620,hgt:1390,wb:2400,eng:'rear',grl:'none',tl:'round1',r:0.29,ws:0.48,rt:0.14,rb:-0.3},
   h80_renault_328:{len:3989,wid:1490,hgt:1400,wb:2270,eng:'rear',grl:'none',tl:'round1',r:0.29,ws:0.42,rt:0.06,rb:-0.26,mold:0,tw:0.14},
   h80_merosi_257:{len:3890,wid:1590,hgt:1370,wb:2455,rear:'fast',grl:'box',nl:1,tl:'pair',r:0.29,ws:0.48,rt:0.1,rb:-0.5,mold:0},

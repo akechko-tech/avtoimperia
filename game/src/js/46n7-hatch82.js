@@ -38,5 +38,5 @@ B81_KINDS.lux82=X=>box82(X,box82Tab(LUX82,X.S,X.S.y>=1984?LUX82.B:null));
   if(k==='small60'&&!S.lg&&S.y>=1970)return 'hatch82';if(k==='us60h'&&!S.lg)return 'hard82';if(k==='sclass'&&(!S.lg||LUX82[S.lg]||S.lg==='mb_w116'))return 'lux82';
   if(k==='hatch74'&&SED82[S.lg])return 'sedan82';return k;};})();
 // легенды, у которых тип кузова из паспорта не совпадает с кузовом игры: вездеход рисовался седаном или суперкаром, хэтчбек — седаном, купе — суперкаром
-const LGK82={h80_tata_353:'luxoff80',h80_tata_355:'luxoff80',h80_tata_356:'luxoff80',h80_lamborghini_208:'luxoff80',h80_tata_357:'hatch91',h80_chung_60:'pony82',h80_citroen_72:'jeep40'};
+const LGK82={h80_tata_353:'luxoff80',h80_tata_355:'luxoff80',h80_tata_356:'luxoff80',h80_lamborghini_208:'luxoff80',h80_tata_357:'hatch91',h80_chung_60:'pony82',h80_toyoda_364:'sedan82',h80_citroen_72:'jeep40'};
 (function(){const k0=body81Kind;body81Kind=function(S){return S&&S.lg&&LGK82[S.lg]&&S.y>=1960&&!S.num?LGK82[S.lg]:k0(S);};})();

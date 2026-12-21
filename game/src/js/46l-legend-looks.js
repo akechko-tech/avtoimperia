@@ -28,6 +28,12 @@ function legendShape(M,S){const P=legendLook(S.lg);if(!P||!M||!M.F.length)return
   if(M.wheels)M.wheels=M.wheels.map(w=>[w[0]*sx,w[1]*sy,cz+(w[2]-cz)*swb,w[3]*sy]);
   if(M.lamps)M.lamps=M.lamps.map(T);if(M.exh)M.exh=M.exh.map(T);if(M.eye)M.eye=grp.c?[M.eye[0]-grp.c.c[0]+grp.c.to[0],M.eye[1]-grp.c.c[1]+grp.c.to[1],M.eye[2]-grp.c.c[2]+grp.c.to[2]]:T(M.eye);
   if(M.len)M.len=[cz+(M.len[0]-cz)*szz,cz+(M.len[1]-cz)*szz];if(M.track)M.track*=sx;M.lg=S.lg;return M;}
+// 0.82: голова водителя — под крышей: у легенды крыша ниже (паспорт или разброс черт), и шляпа торчала над ней
+function crewFit82(M){if(!M||!M.F||!M.F.some(f=>f.l===3))return M;let top=0,cx=0,cz=0,rf=0;M.F.forEach(f=>{if(f.l===3)f.p.forEach(q=>{if(q[1]>top){top=q[1];cx=q[0];cz=q[2];}});});
+  M.F.forEach(f=>{if(f.l===3||f.w||f.p.length<3)return;let x0=9,x1=-9,z0=9,z1=-9,y=0;f.p.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[2]);z1=Math.max(z1,q[2]);y+=q[1]/f.p.length;});if(cx>=x0&&cx<=x1&&cz>=z0&&cz<=z1&&y>rf)rf=y;});
+  const d=rf>top-0.3?Math.min(0.14,top-rf+0.035):0;if(!(d>0))return M;const dn=q=>[q[0],q[1]-d,q[2]];
+  M.F.forEach(f=>{if(f.l!==3)return;f.p=f.p.map(dn);if(f.deco)f.deco.forEach(e=>{if(e.a)e.a=dn(e.a);if(e.b)e.b=dn(e.b);if(e.poly)e.poly=e.poly.map(dn);});});if(M.eye)M.eye=dn(M.eye);return M;}
+{const f0=legendShape;legendShape=function(M,S){return crewFit82(f0.apply(this,arguments));};}
 // фото легенды: снимок того же поколения по паспорту, иначе — прежнее (статья)
 function legendImg(L){if(!L)return null;const P=legendLook(L.id);return (P&&P.ph&&IMG['L80 '+L.id])||null;}
 function legendPhotoTitles(){if(typeof LEGEND_LOOK80==='undefined')return [];return Object.keys(LEGEND_LOOK80).filter(id=>LEGEND_LOOK80[id].ph).map(id=>'L80 '+id);}

@@ -121,7 +121,9 @@ function b81Shell(M,P){const hi=MLOD===1,hw=P.hw,ys=P.ys,ym=P.ym,yt=P.yt,nU=P.n|
   const side=(z,y,sd)=>{const e=0.004,p=[sd*secX(z,y),y,z],a=[sd*secX(z+e,y),y,z+e],b=[sd*secX(z,y+e),y+e,z];return [p,nrmOut(p,a,b,[0,y,z])];};
   // 0.82: ширина для носа и кормы — без подъёма кромки над колесом: иначе поиск проваливался в арку, и конец бампера ложился поперёк колеса
   const secE=(z,y)=>{const H=hw(z),Y0=Math.min(ys(z),ym(z)-0.02),Ym=ym(z);if(y<=Ym){const t=Math.min(1,Math.max(0,(y-Y0)/((Ym-Y0)||1e-4)));return H*(1-tuck*(1-t)*(1-t));}return secX(z,y);};
-  const endZ=(x,y,front)=>{const ax=Math.abs(x);let lo=front?(P.zN||z1-0.9):z0,hi2=front?z1:(P.zT||z0+0.9);
+  // нос и корма — не дальше края своей колёсной арки
+  const mid=(z0+z1)/2,zNa=Math.min(z1-0.12,Math.max(z1-0.9,...A.filter(a=>a[0]>mid).map(a=>a[0]+a[2]+0.03))),zTa=Math.max(z0+0.12,Math.min(z0+0.9,...A.filter(a=>a[0]<=mid).map(a=>a[0]-a[2]-0.03)));
+  const endZ=(x,y,front)=>{const ax=Math.abs(x);let lo=front?(P.zN||zNa):z0,hi2=front?z1:(P.zT||zTa);
     for(let k=0;k<22;k++){const m=(lo+hi2)/2,w=secE(m,y);if(front?(w>ax):(w<ax))lo=m;else hi2=m;}return (lo+hi2)/2;};
   const end=(x,y,front)=>{const e=0.004,p=[x,y,endZ(x,y,front)],a=[x+e,y,endZ(x+e,y,front)],b=[x,y+e,endZ(x,y+e,front)];return [p,nrmOut(p,a,b,[0,y,front?z1-1:z0+1])];};
   const topY=(x,z)=>{const H=hw(z),Ym=ym(z),Yt=yt(z),r=Math.min(1,Math.abs(x)/H);return Ym+(Yt-Ym)*Math.pow(Math.max(0,1-Math.pow(r,nU/2)),2/nU)+(P.peak?P.peak(z,r):0);};

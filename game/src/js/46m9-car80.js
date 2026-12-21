@@ -154,10 +154,10 @@ function c80(X,kind){const {M,S,hi}=X,y=S.y||1990,C0=c80Cfg(kind),V=(S.nv?null:b
     else if(lampKind==='quad'){[[lx,ly,0.052],[lx-0.19*lk,ly,0.052]].forEach(([x,yy,rr])=>{const [p,n]=nose(sd*x,yy);b81Lamp(M,p,b81Fwd(n),rr*lk,{l:2,rim:'#2a2a2c',rimM:'paint'});});}
     else{const [p,n]=nose(sd*lx,ly);b81Lamp(M,p,b81Fwd(n),C0.lr*lk,{l:2,rim:'#2a2a2c',rimM:'paint'});}
     // указатели поворота
-    if(hi){const [q,m]=nose(sd*(lx+(lampKind==='rect'||lampKind==='slim'?0.24*lk:0.15)),ly-(lampKind==='rect'||lampKind==='slim'?0.0:0.03));b81Rev(M,q,m,[[0.028,0],[0.02,0.012],[0.001,0.016]],8,'#e8a43a','lens');}});
+    if(hi){const [q,m]=nose(sd*Math.min(lx+(lampKind==='rect'||lampKind==='slim'?0.24*lk:0.15),Sh.secX(z1-0.09,ly)-0.02),ly-(lampKind==='rect'||lampKind==='slim'?0.0:0.03));b81Rev(M,q,m,[[0.028,0],[0.02,0.012],[0.001,0.016]],8,'#e8a43a','lens');}});
   // бампер: чёрный пластиковый, в цвет кузова или (в начале 1980-х) хромовый брус
-  const bumpTube=(front)=>{const pts=[],yy=C0.bY+vs(40,-0.03,0.04,0),bx=H*0.97,n2=hi?14:5;for(let q=0;q<=n2;q++){const x=-bx+2*bx*q/n2,[p,n]=Sh.end(x,yy,front);const qq=b81add(p,n,0.06);qq[2]=front?Math.max(qq[2],z1-0.3):Math.min(qq[2],z0+0.3);pts.push(qq);}
-    const e0=pts[0],e1=pts[pts.length-1],dz2=front?-0.14:0.14;pts.unshift([e0[0]+0.02,yy,e0[2]+dz2]);pts.push([e1[0]-0.02,yy,e1[2]+dz2]);
+  const bumpTube=(front)=>{const pts=[],yy=C0.bY+vs(40,-0.03,0.04,0),bx=Math.min(H*0.97,Sh.secX(front?z1-0.12:z0+0.12,yy)-0.004),n2=hi?14:5;for(let q=0;q<=n2;q++){const x=-bx+2*bx*q/n2,[p,n]=Sh.end(x,yy,front);const qq=b81add(p,n,0.06);qq[2]=front?Math.max(qq[2],z1-0.3):Math.min(qq[2],z0+0.3);pts.push(qq);}
+    const e0=pts[0],e1=pts[pts.length-1],dz2=(front?1:-1)*-Math.min(0.14,Math.max(0.005,Math.abs(e0[2]-(front?zF:zR))-r-0.1));pts.unshift([e0[0]+0.02,yy,e0[2]+dz2]);pts.push([e1[0]-0.02,yy,e1[2]+dz2]);
     const bk=cb*vs(41,0.8,1.3,1),bc=bumpT==='chrome'?chrome:bumpT==='body'?col:'#1b1c1e',bm=bumpT==='chrome'?'chrome':bumpT==='body'?'paint':'matte';
     b81Tube(M,pts,0.05*bk,bc,bm,hi?8:3);if(hi)b81Tube(M,pts.map(p=>[p[0],p[1]-0.045*bk,p[2]]),0.03*bk,bc,bm,6);};
   if(bumpT!=='none'){bumpTube(true);bumpTube(false);}
