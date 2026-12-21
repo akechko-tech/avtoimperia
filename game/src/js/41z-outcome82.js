@@ -1,0 +1,72 @@
+/* ================= 0.82 · живой заезд: ИСХОД ГОНКИ — ОДНА МЕРА ДЛЯ ЖИВОГО ЗАЕЗДА И РАСЧЁТА (82.38, 82.27) =================
+   Замер 82.38: в живом заезде сходов вдвое-втрое больше, чем в расчёте (аварии 42 % машин против 0), а в расчёте Гран-при 1966 года
+   доезжали 88 % — в истории 12 из 27. Теперь:
+   1) доля сходов года — таблица DNF82 (техника и аварии отдельно; оценка по протоколам гонок эпохи, на проверку автору), одна на
+      расчёт (dnfTarget) и заезд: у живого заезда интенсивность поломок подбирается под поле на старте (hazard82), по пройденному пути,
+      а не по секундам — быстрый и медленный заезд дают одно и то же;
+   2) авария — событие всей гонки, а не каждого круга: у машины под управлением игры она выпадает один раз на заезд с вероятностью
+      эпохи (мастерство, агрессия, дождь — в поправке) и происходит на дороге: машину срывает в повороте, она вылетает и остаётся у
+      обочины. Отдельно — срывы без последствий: развернуло, потерял время, поехал дальше;
+   3) разрывы: на финише заезда второй в 6 секундах — столько же и в итогах, а не «15 минут» (секунды заезда множились на всю дистанцию);
+      у расчёта отставания сжаты до разрывов года. */
+// доля сошедших по годам: [год, техника, авария]; кольцо — Гран-при, овал — «Инди» и NASCAR, на выносливость — Ле-Ман, ралли — ЧМ
+const DNF82={circuit:[[1925,0.26,0.05],[1935,0.33,0.07],[1950,0.37,0.07],[1960,0.38,0.08],[1968,0.38,0.09],[1980,0.34,0.11],[1990,0.32,0.14],[1999,0.27,0.15]],
+  oval:[[1925,0.30,0.08],[1950,0.32,0.12],[1970,0.30,0.12],[1980,0.26,0.10],[1999,0.17,0.11]],
+  endurance:[[1925,0.38,0.04],[1950,0.45,0.07],[1966,0.52,0.08],[1980,0.44,0.08],[1999,0.40,0.09]],
+  rally:[[1925,0.16,0.05],[1950,0.20,0.08],[1970,0.32,0.13],[1984,0.32,0.14],[1999,0.24,0.14]],
+  road:[[1925,0.28,0.06],[1935,0.33,0.07],[1950,0.36,0.09],[1999,0.36,0.09]],
+  hill:[[1925,0.07,0.02],[1999,0.05,0.03]],sprint:[[1925,0.05,0.01],[1999,0.04,0.02]]};
+function dnfPair82(y,t){const A=DNF82[t]||DNF82.circuit;if(y<=A[0][0])return [A[0][1],A[0][2]];for(let i=1;i<A.length;i++)if(y<=A[i][0]){const a=A[i-1],b=A[i],k=(y-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];}
+  const z=A[A.length-1];return [z[1],z[2]];}
+// доля аварий для заезда: до 1925 года отдельной таблицы нет — пятая часть всех сходов года
+function crashP82(rc){if(!rc)return 0;if(rc.y>=1925)return dnfPair82(rc.y,rc.t)[1];return Math.min(0.12,dnfTarget(rc.y,rc.t)*0.2);}
+function techP82(rc){const y=rc.y;if(y>=1925)return dnfPair82(y,rc.t)[0];return Math.min(0.6,dnfTarget(y,rc.t)*(['road','rally','endurance'].includes(rc.t)?1.5:0.85));}
+// интенсивность поломок: подбирается так, чтобы доля сошедших из-за техники в этом поле была как в таблице
+function hazard82(){if(!R||!R.trk||!(R.hz0>0))return 0;const L=R.cars.filter(c=>!c.player&&!c.you),A=L.length?L:R.cars;if(!A.length)return 0;const P=Math.min(0.75,techP82(R.rc)*(R.rc.dnfK||1)),r=A.map(c=>Math.pow((1-c.rel)/Math.max(0.02,R.relRef),1.6));
+  let a=0,b=12;for(let i=0;i<30;i++){const k=(a+b)/2;let s=0;for(const q of r)s+=1-Math.exp(-k*q*0.6);if(s/r.length<P)a=k;else b=k;}
+  return (a+b)/2/1.12/* в среднем нагрузка чуть выше обычной: перегрев, повреждения */;}
+// частота на метр пути для машины c
+function hzCar82(c){if(!(R.hz0>0))return 0;if(R.hzm82===undefined)R.hzm82=hazard82()/(0.92*Math.max(100,R.trk.raceLen));
+  // машина игрока за рулём: прежняя мера (чаще мелкие поломки, чем сходы) — по пути
+  if(c.player&&R.mode==='drive'){if(R.hzp82===undefined)R.hzp82=-Math.log(1-0.2)*1.4/(0.92*Math.max(100,R.trk.raceLen));return R.hzp82;}return R.hzm82;}
+/* ---------- срывы и аварии: события заезда ---------- */
+const INC82={skid:0.40,tSkid:1.7,tEnd:7,minor:0.35};
+function incPlan82(){const rc=R.rc,P=crashP82(rc),wet=R.scn&&R.scn.wetEver||R.wx&&R.wx.rain?1:0,y=rc.y;R.inc82=1;if(!P||rc.match||rc.dx||rc.rec||R.demo)return;
+  // «своя» доля аварий от столкновений и ошибок в заезде — вычесть (по замеру race82bench)
+  const P0=Math.max(0.01,P-0.02);
+  for(const c of R.cars){if(c.player)continue;const sk=aiSkill(c),S=typeof sty81==='function'?sty81(c):null,at=typeof carAttr81==='function'?carAttr81(c):null;
+    let k=clamp(1+(0.84-sk)*2.4,0.55,1.7);if(S)k*=1+0.12*(S.agg||0)-0.1*(S.cons||0);if(wet)k*=1.35*(at?clamp(1-(at.wet-at.avg)/60,0.7,1.35):1);
+    const u=Math.random();if(u<P0*k)c.inc82={p:0.06+0.88*Math.random(),big:1};else if(u<P0*k+INC82.minor*P0*k+0.02)c.inc82={p:0.08+0.8*Math.random(),big:0};}}
+function incTick82(dt){if(!R||R.t<=0)return;if(!R.inc82){try{incPlan82();}catch(e){errQuiet(e);}}
+  const T=R.trk;for(const c of R.cars){const I=c.inc82;if(!I||c.player)continue;
+    if(c.dnf||c.fin!==null||c.inWater){c.skidK82=1;c.inc82=null;continue;}
+    if(I.t===undefined){const q=c.prog/T.raceLen;if(q<I.p||c.pitRail||c.off||c.stopT>0||c.punct||c.vx<13)continue;
+      const P=pathOf82(T,linePrec(c)),j=T.closed?(c.idx+3)%T.n:Math.min(T.n-1,c.idx+3),ay=c.vx*c.vx*Math.abs(P.K[j]);
+      if(ay<3.2&&q<I.p+0.12)continue;                                                     // срывает в повороте
+      if(R.cars.some(o=>o!==c&&!o.dnf&&Math.abs(o.prog-c.prog)<(o===R.me?25:14))&&q<I.p+0.12)continue;   // не под колёсами соседей
+      I.t=0;I.sg=P.K[j]>=0?1:-1;c.skidK82=I.big?INC82.skid:0.55;c.r+=I.sg*(I.big?0.75:0.55);continue;}
+    I.t+=dt;if(I.t>(I.big?INC82.tSkid:0.8))c.skidK82=1;
+    if(!I.big){if(I.t>1.5)c.inc82=null;continue;}
+    const out=Math.abs(c.lat)-T.W/2;
+    if(out>0.8)I.out=1;
+    if(I.out&&(c.vx<4||c.stopT>0||I.t>INC82.tEnd)||(!I.out&&I.t>4)){c.skidK82=1;c.inc82=null;
+      if(I.out||Math.random()<0.5){c.dnf='авария';c.stopT=0;c.thr=0;c.rec=null;c.rev=false;c.dmg=Math.max(c.dmg,60);c.stay82=1;if(c.you)rMsgT(`${c.drvName||c.label}: СХОД — вылет с трассы`,2.6);}}}}
+/* ---------- разрывы и гонки на время ---------- */
+// сколько часов длится гонка на время: «24 часа Ле-Мана», «12 часов Себринга», «24 Hours of Daytona», «Rolex 24 at Daytona», «6 Hours»
+const HRS82={six:6,three:3,twelve:12};
+function raceHours82(rc){if(!rc||rc.match||rc.dx||rc.rec)return 0;const n=String(rc.name||'');let m=/(\d+)\s*час/i.exec(n)||/(\d+)[\s-]*hours?\b/i.exec(n);if(m)return +m[1];
+  m=/\b(six|three|twelve)[\s-]hours?\b/i.exec(n);if(m)return HRS82[m[1].toLowerCase()];if(/\b24 at Daytona/i.test(n))return 24;return 0;}
+function hoursTxt82(h){return h+' '+plural(h,'час','часа','часов');}
+// res — строки итогов живого заезда (секунды заезда); k — во сколько раз гонка длиннее заезда
+function gapsFix82(rc,res,len,lapLen){const k=rc.km*1000/Math.max(1,len),L=res.filter(r=>r.fin!==null&&r.fin!==undefined&&!r.dnf);if(L.length<1||rc.match||rc.dx||rc.rec||rc.kind)return;
+  const hrs=raceHours82(rc),f0=Math.min(...L.map(r=>r.fin));if(!(f0>0))return;
+  if(hrs){// гонка на время: у победителя — ровно N часов и путь; у остальных — путь за то же время и отставание в кругах
+    const lap=lapLen>400?lapLen/1000:0;L.forEach(r=>{const q=(r.fin-f0)/f0,km=rc.km*(1-Math.min(0.7,q*0.8)),d=rc.km-km;r.km82=Math.round(km);r.hrs82=hrs;r.laps82=lap?Math.max(0,Math.round(d/lap)):0;r.gap82=(r.fin-f0);r.fin=(hrs*3600+Math.min(110,r.gap82))/k;});return;}
+  // раздельный старт и марафоны до 1925 года шли сутками — разрыв растёт с дистанцией; на трассе — секунды заезда как есть
+  const long=(rc.t==='road'||rc.t==='rally')&&rc.km>600,e=long?0.6:rc.y<1920?0.5:0,g=k>1?Math.pow(k,e):k;L.forEach(r=>{r.gap82=r.fin-f0;r.fin=f0+(r.fin-f0)*g/k;});}
+// строка отставания в итогах
+function gapTxt82(r,lead,k){if(r.hrs82&&r!==lead)return r.laps82>0?'−'+r.laps82+' '+plural(r.laps82,'круг','круга','кругов'):fmtGap(Math.max(0,r.gap82-(lead.gap82||0)));return null;}
+/* ---------- расчёт гонки без заезда: причины сходов и разрывы года ---------- */
+function calcGapK82(y){return y<1914?1:y<1930?1-(y-1914)/16*0.45:y<1950?0.55-(y-1930)/20*0.2:y<1980?0.35-(y-1950)/30*0.2:y<2000?0.15-(y-1980)/20*0.05:0.1;}
+{const f0=raceCalc;raceCalc=function(setup){const C=f0.apply(this,arguments);try{const rc=setup.rc,[t,a]=rc.y>=1925?dnfPair82(rc.y,rc.t):[1,0.2],pc=a/(t+a);C.res.forEach(r=>{if(r.dnf&&Math.random()<pc)r.dnf=rc.t==='rally'&&Math.random()<0.4?'вылет с дороги':'авария';});
+    const L=C.res.filter(r=>r.fin!==null&&!r.dnf);if(L.length){const f=Math.min(...L.map(r=>r.fin)),q=calcGapK82(rc.y);L.forEach(r=>{r.fin=f+(r.fin-f)*q;});gapsFix82(Object.assign({},rc),C.res,rc.km*1000,rc.lapKm?rc.lapKm*1000:13000);}}catch(e){errQuiet(e);}return C;};}

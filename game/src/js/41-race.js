@@ -517,7 +517,7 @@ function carStep(c,trk,dt){
   // 0.30: сцепление по осям — передняя и задняя пара колёс со своими шинами
   const kF=twAxle(c,0,1),kR=twAxle(c,2,3),kA=(kF+kR)/2||1;
   const pq=c.player?c.pq||0:0;/* 0.80: запас пилота за рулём машины игрока (41q-pilot80.js) */
-  let mu=su.mu*c.grip*kA*(1+PIL.mu*pq),crr=(c.crr0||c.crr)*su.crr*twCrr(c);
+  let mu=su.mu*c.grip*kA*(1+PIL.mu*pq)*(c.skidK82||1),crr=(c.crr0||c.crr)*su.crr*twCrr(c);
   // 0.22: разбитая дорога — колея держит и бросает, ямы бьют, «гребёнка» и булыжник отнимают сцепление
   const rgh=trk.rg?roughStep(c,trk,lat,sp0,dt):ROUGH_OUT;mu*=rgh.mu;
   // лужа на скорости — аквапланирование: шина всплывает
@@ -619,8 +619,8 @@ function carStep(c,trk,dt){
   c.heat+=(heatT-c.heat)*Math.min(1,dt/(heatT>c.heat?7:11));
   if(c.heat>=100){c.overheat=4;c.heat=60;}if(c.overheat>0)c.overheat-=dt;
   if(!c.dnf&&c.fin===null&&sp>3&&c.prog>trk.raceLen*0.08&&!(R.scn&&R.scn.st==='rolling'&&R.scn.greenAt===null)){const stress=1+1.5*Math.max(0,(c.heat-75)/25)+(c.order==='push'?0.4:c.order==='save'?-0.35:0)+c.dmg/100-PIL.stress*pq;
-    const h=R.hz0*Math.pow((1-c.rel)/R.relRef,1.6)*stress;
-    if(Math.random()<h*dt)carFailure(c);}
+    const h=hzCar82(c)*Math.pow((1-c.rel)/R.relRef,1.6)*stress;
+    if(Math.random()<h*sp*dt)carFailure(c);}
   // столкновения с декорациями и стенами домов: отскок поперёк, вдоль — скольжение с трением
   const L=colNear(trk,c.x,c.z,2.8);
   // второй проход: удар разворачивает машину, и нос может задеть стену снова — выталкиваем ещё раз
@@ -682,7 +682,7 @@ function wallHit(c,nx,nz,e,dmgK,kind,hx,hz){
 }
 function carFailure(c){
   // у своих машин механик почти всегда успевает починить на обочине; сход — только при тяжёлой поломке или после сильных ударов
-  const early=R.rc.y<1906,terminal=Math.random()<(c.you?0.12+Math.min(0.5,c.dmg/200):0.6);
+  const early=R.rc.y<1906,terminal=Math.random()<(c.player?0.12+Math.min(0.5,c.dmg/200):c.you?0.4+Math.min(0.3,c.dmg/300):0.6);/* 0.82: своя машина без игрока — почти как у соперников, иначе команда игрока доезжала вдвое чаще */
   const yF=(R&&R.rc&&R.rc.y)||1900,chainF=(typeof isMoto==='function'&&isMoto(c.md))||yF<1915;/* 0.61: цепной привод у автомобилей ушёл к Первой мировой — в 1951 году «цепь привода» рвалась на ралли Монте-Карло; дальше — кардан, сцепление, коробка */
   const what=pick(['мотор','зажигание',chainF?'цепь привода':yF<1935?'кардан':'сцепление','подшипник',yF<1950?'рессора':'подвеска','карбюратор','радиатор',early?'цепь':'клапан',yF>=1930?'коробка передач':'мотор']);
   if(c.you)(c.stopLog||(c.stopLog=[])).push(what);   // 0.34: что ломалось — КБ узнаёт слабое место (43-season.js, raceDevLearn)
@@ -865,7 +865,7 @@ function playerControl(c,dt){
 let R=null,rRaf=0;
 function rMsg(t,dur=1.6){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;}}
 function rMsgT(t,dur){if(R&&R.mode!=='sim'){R.msg=t;R.msgT=dur;}}
-function dnfTarget(y,t){const base=y<1900?0.5:y<1906?0.45:y<1912?0.38:y<1920?0.32:y<1925?0.27:0.2;return base*({road:1.15,rally:1.2,endurance:1.3,hill:0.4,sprint:0.3,oval:1,circuit:1}[t]||1);}
+function dnfTarget(y,t){if(y>=1925&&typeof dnfPair82==='function'){const p=dnfPair82(y,t),s=p[0]+p[1];return ['road','rally','endurance'].includes(t)?s/2:s/0.97;}/* 0.82: по протоколам эпохи (41z-outcome82.js); расчёт умножает дорожные, ралли и «на выносливость» вдвое */const base=y<1900?0.5:y<1906?0.45:y<1912?0.38:y<1920?0.32:y<1925?0.27:0.2;return base*({road:1.15,rally:1.2,endurance:1.3,hill:0.4,sprint:0.3,oval:1,circuit:1}[t]||1);}
 // Параметры износа машины на конкретной гонке: шины, проколы, топливо
 function wearSetup(c,trk,rc){
   const tr=TERR[trk.cfg.terr]||TERR.dirt,p=parts(c.md),km=Math.max(20,rc.km);
@@ -1091,10 +1091,10 @@ function raceTick(dt){
   if(R.t<0){R.cars.forEach(c=>{c.thr=0;c.brk=1;});return;}
   if(R.scn)scnTick(dt);
   if(R.dx)dxTick(dt);if(R.rec)recTick(dt);
-  aiTraffic(T);
+  incTick82(dt);aiTraffic(T);
   R.cars.forEach(c=>{
     if(c.dnf&&c.slideT>0)try{fallSlide(c,T,dt);}catch(_){errQuiet(_);}   // 0.61: сошедшая после падения машина съезжает по склону, а не висит у кромки
-    if(c.fin!==null||c.dnf){if(!c.player&&!c.dnf){c.ghostT=Math.max(c.ghostT||0,1);c.laneT=-(T.W/2-1.3);if(T.closed){aiControl(c,T,dt);const vC=Math.max(9,(c.vtop||20)*0.45);if(c.vx>vC){c.thr=0;c.brk=0.3;}else{c.thr=Math.min(c.thr,0.35);c.brk=0;}return;}if(c.vx>0.5)aiControl(c,T,dt);c.thr=0;c.brk=0.4;return;}if(c.dnf&&!c.player){if(c.vx>0.5){c.laneT=-(T.W/2+1.5);aiControl(c,T,dt);}else if(!c.parked){c.parked=1;const p=T.pts[c.idx],nn=T.N[c.idx],o=-(T.W/2+2.4);c.x=p[0]+nn[0]*o;c.z=p[2]+nn[1]*o;c.lat=o;c.vx=c.vy=c.r=0;}}c.thr=0;c.brk=c.dnf?0.6:0.4;if(c.dnf&&!c.outT){c.outT=R.time;}return;}
+    if(c.fin!==null||c.dnf){if(!c.player&&!c.dnf){c.ghostT=Math.max(c.ghostT||0,1);c.laneT=-(T.W/2-1.3);if(T.closed){aiControl(c,T,dt);const vC=Math.max(9,(c.vtop||20)*0.45);if(c.vx>vC){c.thr=0;c.brk=0.3;}else{c.thr=Math.min(c.thr,0.35);c.brk=0;}return;}if(c.vx>0.5)aiControl(c,T,dt);c.thr=0;c.brk=0.4;return;}if(c.dnf&&!c.player){if(c.vx>0.5){c.laneT=(c.lat>0?1:-1)*(T.W/2+(c.vx>14?-1:1.5));aiControl(c,T,dt);}else if(!c.parked){c.parked=1;const p=T.pts[c.idx],nn=T.N[c.idx],o=Math.abs(c.lat)>T.W/2+0.9?c.lat:(c.lat>0?1:-1)*(T.W/2+(T.pitX&&c.lat*T.pit.sd>0?T.pitX[c.idx]:0)+1.6);/* 0.82: остаётся там, где встала; с полотна — к ближней обочине */c.x=p[0]+nn[0]*o;c.z=p[2]+nn[1]*o;c.lat=o;c.vx=c.vy=c.r=0;}}c.thr=0;c.brk=c.dnf?0.6:0.4;if(c.dnf&&!c.outT){c.outT=R.time;}return;}
     if(c.inWater===2){rescueTick(c,dt);return;}
     if(c.wait){scnWaitControl(c,dt);return;}
     if(T.pit&&pitTick(c,T,dt))return;   // 0.80: машина в пит-лейне — её ведёт рельс (41r-pits80.js)
@@ -1218,11 +1218,12 @@ function finishRace(quit){
   R.cars.forEach(o=>{if(o.fin!==null)o.dnf=null;});
   // незавершённые: игрок, покинувший гонку, сходит; остальных досчитываем — с шансом поломки на оставшейся дистанции
   R.cars.forEach(o=>{if(o.fin!==null||o.dnf)return;if(quit&&o.player){o.dnf='сошёл';return;}
-    const left=Math.max(0,T.raceLen-o.prog)/Math.max(o.vtop*0.6*(0.86+0.175*(o.sk||0.8)),1),/* 0.80: досчёт — по мастерству пилота (0,8 — как раньше) */h=R.hz0*Math.pow((1-o.rel)/R.relRef,1.6)*1.1*0.6;
-    if(Math.random()<1-Math.exp(-h*left))o.dnf=pick(['мотор','зажигание','подшипник','рессора','радиатор']);else o.fin=R.time+left;});
+    const dl=Math.max(0,T.raceLen-o.prog),left=dl/Math.max(o.prog>T.raceLen*0.3&&R.time>20?o.prog/Math.max(1,R.time):o.vtop*0.6*(0.86+0.175*(o.sk||0.8)),1),/* 0.80: досчёт — по мастерству пилота; 0.82: проехал треть — по своей средней скорости */h=hzCar82(o)*Math.pow((1-o.rel)/R.relRef,1.6)*1.1*0.6;
+    if(Math.random()<1-Math.exp(-h*dl))o.dnf=pick(['мотор','зажигание','подшипник','рессора','радиатор']);else o.fin=R.time+left;});
   const order=raceOrder(),rc=R.rc,res=order.map((c,i)=>({pos:i+1,cls:c.cls||'car',name:c.name,drv:c.drvName,you:!!c.you,player:!!c.player,label:c.label,fin:c.fin!==null&&R.scn?scnElapsed(c,c.fin):c.fin,dnf:c.dnf,md:c.you?c.md:null,drvId:c.drvId,tc:c.tc,num:c.num,prep:c.prep,punct:c.punctN||0,priv:c.priv?1:0,pmy:c.pmy||0,inj:c.inj||null,mInj:c.mInj||null,dmg:c.you?c.dmg||0:0,works:c.works||'',stops:c.you?(c.stopLog||[]).slice(0,6):[]}));
   // 0.33: совместная гонка — у автомобилей и мотоциклов свои зачёты: места считаются внутри класса
   {const pc={};res.forEach(r=>{pc[r.cls]=(pc[r.cls]||0)+1;r.pos=pc[r.cls];});}
+  try{gapsFix82(rc,res,T.raceLen,T.closed?T.len:0);}catch(e){errQuiet(e);}   // 0.82: разрывы — секунды заезда, «24 часа» — по времени
   document.getElementById('raceScreen').hidden=true;if(R.gl)try{r3dDispose();}catch(_){errQuiet(_);}
   const mode=R.mode,info={len:T.raceLen,quit:!!quit},dxo=R.dx?dxOutcome():null,reco=R.rec?(()=>{const o=recRunOutcome(quit);if(o){const m=res.find(r=>r.player||r.you);if(m){o.inj=m.inj;o.mInj=m.mInj;}}return o;})():null;R=null;
   if(rc.dx){dxAfterRace(rc,dxo,quit);return;}
