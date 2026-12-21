@@ -77,3 +77,10 @@ OWN_MEAS.e.push(['мощность',x=>typeof G!=='undefined'&&G&&G.y>=AGE82.y0?
 const HPCAP82={};
 function hpCap82(t){const y=Math.floor(t);if(HPCAP82[y])return HPCAP82[y];let m=0;ENGINES.forEach(e=>{if(!e.moto&&!e.own&&!e.heavy&&!e.race&&!e.tri81&&(e.y||1895)<=y+10)m=Math.max(m,e.hp);});return HPCAP82[y]=Math.round(m*1.05);}
 {const f0=engineHp;engineHp=function(e,md){const h=f0.apply(this,arguments);if(!e||e.moto||e.heavy||!(h>0)||typeof G==='undefined'||!G||!(G.y>=AGE82.y0))return h;if(!(e.own||h>e.hp))return h;const c=hpCap82(yf(G));return h>c?Math.max(c,Math.min(h,e.own?0:e.hp)):h;};}
+/* ---------- тяжёлый грузовик: детали ----------
+   Замер бота «Ламборгини» 1963–1980 (помощник): к 1980 году малая фирма богатела не на машинах, а на седельных тягачах — 4–5 тыс. в год по $19 тыс. при
+   себестоимости $5–8 тыс. Тягач в игре собирался из легковых и средних узлов: детали — 33–36 % цены (1979–1990), у массовой легковой — 60–80 %.
+   Теперь у машин от 12 тонн груза детали не дешевле 58 % обычной цены такого грузовика (мосты, рама, дизель, шины — покупные). С 1961 года, входит до 1966-го.
+   Доля — оценка: валовая прибыль изготовителей тяжёлых грузовиков — 10–20 % выручки. */
+const HEAVY82={pay:12,k:.58};
+{const f0=matCost;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>=HEAVY82.pay)||md.ai)return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=HEAVY82.k*prefP('truck',s.country,s)*payK(md);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
