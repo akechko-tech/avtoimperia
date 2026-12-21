@@ -219,7 +219,7 @@ function svcHUD(){const b=document.getElementById('rSvc'),m=R.me,on=!!(m&&R.mode
   const sig=(on?1:0)+lab+hot;if(b.dataset.s===sig)return;b.dataset.s=sig;b.hidden=!on;b.classList.toggle('hot',hot);b.classList.toggle('busy',!!(m&&m.svc));b.lastChild.textContent=lab;}
 // 0.80 (ТЗ 8.7): сигнал «В БОКСЫ!» — красная мигающая строка с расстоянием до съезда; в пит-лейне — ограничение скорости
 function pitHUD(){const el=document.getElementById('rPit');if(!el)return;const S=R.pitSig,m=R.me;let t='',cls='';
-  if(m&&m.pitRail&&R.mode==='drive'){if(m.pitRail!==2){t='ПИТ-ЛЕЙН · не больше '+Math.round(pitVLim(m)*3.6)+' км/ч';cls='lane';}}
+  if(m&&m.pitRail&&R.mode==='drive'){if(m.pitRail===1||(m.pitRail===3&&m.pS<PITL.sOut0)){const L=typeof plLimit81==='function'?plLimit81(R.rc):0;/* 0.82 (82.7): предел скорости — только в годы и сериях, где он был; на выезде надписи нет */t='ПИТ-ЛЕЙН'+(L?' · не больше '+L+' км/ч':'');cls='lane';}}
   else if(S){const near=S.dist<Math.max(600,R.trk.len*0.35)||S.why.includes('ПРОКОЛ');cls=near?'hot':'far';
     t='В БОКСЫ! '+S.why.join(', ')+' · въезд '+S.side+(S.now?' — СЕЙЧАС':' через '+(S.dist>=1000?(S.dist/1000).toFixed(1).replace('.',',')+' км':Math.round(S.dist/10)*10+' м'));}
   if(el.dataset.s===t+cls)return;el.dataset.s=t+cls;el.hidden=!t;el.textContent=t;el.className='r-pit '+cls;}

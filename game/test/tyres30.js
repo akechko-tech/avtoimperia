@@ -27,7 +27,7 @@ const end=()=>{finishRace(true);closeSheet();closePaper();G.pending=[];};
 {const me=setup();drive(me,()=>({gas:1}),4);twPunct(me,3,R.trk,'nail');me.flat=true;me.tpL[3]=60;const d0=me.dmg;drive(me,(t,m)=>m.vx<10?{gas:1}:{},12);
  ok(me.tp[3]===2,'проехали на спущенном заднем правом — покрышка разлетелась, едем на ободе');ok(me.dmg>d0+1,'обод бьёт колесо: повреждения '+d0.toFixed(1)+' → '+me.dmg.toFixed(1));end();}
 // 5) механик соперника меняет только пробитое колесо, остальные — со своим износом
-{const me=setup();me.player=false;drive(me,()=>({}),0.1);me.tw=[30,32,40,41];twSync(me);twPunct(me,2,R.trk,'nail');me.flat=false;me.vx=0;
+{const me=setup();me.player=false;drive(me,()=>({}),0.1);me.tw=[30,32,40,41];twSync(me);twPunct(me,2,R.trk,'nail');me.tp=[0,0,1,0];me.flat=false;me.vx=0;/* 0.82: второе колесо той же стороны камень режет в одном случае из десяти — здесь проверяется одно */
  for(let f=0;f<60*90&&me.punct;f++){const dt=1/60;R.t+=dt;R.time+=dt;raceTick(dt);if(!R)break;}
  ok(!me.punct&&me.tw[2]<5&&me.tw[0]>=29&&me.tw[3]>=40,'поменяли одно колесо (заднее левое): износ '+me.tw.map(x=>x.toFixed(0)).join(' / '));ok(me.spares===me.spare0-1,'запасок стало меньше: '+me.spares);end();}
 // 6) сервис игрока: пробитое + стёртые (от 45%), время растёт с числом колёс

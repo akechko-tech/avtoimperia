@@ -79,11 +79,11 @@ function patchHit82(T,j,lat){const P=T.patches&&T.patches[T.patchAt[j]-1];if(!P|
    на заезд. Стало: сторона обгона выбирается один раз и держится до конца обгона; в поворот двумя машинами в ряд не лезут, если не
    поравнялись раньше; рядом с чужой машиной (и машиной игрока) — коридор с запасом; дистанция — по тормозному пути до машины впереди. */
 function latAt82(c,T,j){const P=pathOf82(T,linePrec(c));return P.lat[j]+(c.o82||0);}
-function gap82(T,a,b){let g=b.prog-a.prog;return g;}
+function gap82(T,a,b){let g=b.prog-a.prog;if(T.closed){const len=T.len;if(g>len/2||g<-len/2){g=((g%len)+len)%len;if(g>len/2)g-=len;}}return g;}
 // скорость, с которой ещё успеваешь не въехать в машину впереди: просвет — по расстоянию между корпусами, тормоз — свой, с запасом
 function safeV82(c,o,g){const vb=Math.max(0,o.vx),v=Math.max(0,c.vx),d=g<16?Math.max(g,Math.hypot(o.x-c.x,o.z-c.z)):g,free=d-(c.L+(o.L||2.5))/2-2.4-v*(0.1+0.012*Math.max(0,v-vb)),a=Math.max(1.5,(c.bh82||4)*0.72);
   return free<=0?Math.max(0,vb-1.5):Math.sqrt(vb*vb*(o.brk>0.3?0.92:1)+2*a*free);}
-function folV82(c){let v=c.vf82===undefined?1e9:c.vf82;if(c.follow&&c.follow!==c.fol82)v=Math.min(v,safeV82(c,c.follow,c.follow.prog-c.prog));return v;}
+function folV82(c){let v=c.vf82===undefined?1e9:c.vf82;if(c.follow&&c.follow!==c.fol82)v=Math.min(v,safeV82(c,c.follow,gap82(R.trk,c,c.follow)));return v;}
 function aiTraffic(T){const W2=T.W/2-1.2,L=R.cars,n=T.n;
   for(const c of L){if((c.player&&R.mode==='drive'&&c.apit!==1)||c.dnf||c.fin!==null)continue;c.follow=null;c.fol82=null;c.cor82=null;c.vf82=1e9;
     if(c.pitT>0){c.laneT=undefined;c.pass82=null;continue;}
@@ -92,23 +92,23 @@ function aiTraffic(T){const W2=T.W/2-1.2,L=R.cars,n=T.n;
     if(c.wait||c.pitRail){c.laneT=undefined;continue;}
     const v=Math.max(0,c.vx),P=pathOf82(T,linePrec(c));let blk=null,bg=1e9,lo=-W2,hi=W2;
     for(const o of L){if(o===c||o.pitRail||o.parked||o.inWater===2||(o.dnf&&Math.abs(o.lat)>T.W/2+0.5)||(o.ghostT>0&&o.fin!==null))continue;let g=o.prog-c.prog;
-      if(T.closed&&o.dnf){const len=T.len;g=((g%len)+len)%len;if(g>len/2)g-=len;}
+      if(T.closed){const len=T.len;if(g>len/2||g<-len/2){g=((g%len)+len)%len;if(g>len/2)g-=len;}}/* круговых видно так же, как соседей по кругу (раньше — насквозь, до удара) */
       if(g>-6.5&&g<6.5){// бок о бок: держать просвет
         const d=o.lat-c.lat;if(Math.abs(d)>1.2||Math.abs(g)<4){if(d>0)hi=Math.min(hi,o.lat-2.15);else lo=Math.max(lo,o.lat+2.15);}}
       const slow=o.vx<v*0.6,far=slow?25+v*v/7:9+v*1.4;if(g<=1.5||g>far)continue;
       const my=P.lat[o.idx]+(c.o82||0),dl=Math.min(Math.abs(o.lat-c.lat),Math.abs(o.lat-my));if(dl<2.05&&g<bg){bg=g;blk=o;}
       if(Math.abs(o.lat-c.lat)<1.95||(g>8&&Math.abs(o.lat-my)<1.7&&!(c.pass82&&c.pass82.o===o))){const vs=safeV82(c,o,g);if(vs<c.vf82){c.vf82=vs;c.fol82=o;}}}
     if(lo>-W2||hi<W2)c.cor82=[Math.max(-T.W/2+0.7,lo),Math.min(T.W/2-0.7,hi)];
-    let Q=c.pass82;if(Q&&(Q.o.dnf&&Q.o.parked||Q.o.pitRail||Q.o.prog-c.prog<-5||Q.o.prog-c.prog>60+v||R.t-Q.t0>(Q.o.vx<v*0.6?20:9)))Q=c.pass82=null;
+    let Q=c.pass82;if(Q&&(Q.o.dnf&&Q.o.parked||Q.o.pitRail||gap82(T,c,Q.o)<-5||gap82(T,c,Q.o)>60+v||R.t-Q.t0>(Q.o.vx<v*0.6?20:9)))Q=c.pass82=null;
     if(blk){
       // поворот впереди: до него ли успеть
       let k=0;const m=Math.min(30,Math.round((bg+v*0.9)/T.step));for(let d=0;d<=m;d+=2){const j=T.closed?(c.idx+d)%n:Math.min(n-1,c.idx+d),a=P.A[j];if(a>k)k=a;}
-      const bend=k*v*v>3.2,slow=blk.vx<Math.max(6,v*0.5)||blk.stopT>0||blk.dnf||blk.punct;
+      const bend=k*v*v>(T.W>=12?9:3.2),slow=blk.vx<Math.max(6,v*0.5)||blk.stopT>0||blk.dnf||blk.punct;
       if(!Q||Q.o!==blk){const can=slow||(!bend&&v>blk.vx+0.4)||(!bend&&bg<14&&(c.vtop||0)>(blk.vtop||0)*1.02);Q=null;
         if(can){const sp=slow?3.1:2.55,l=blk.lat+sp,r=blk.lat-sp,E=slow?T.W/2-0.8:W2,okL=l<=E&&l<=hi+0.4,okR=r>=-E&&r>=lo-0.4,cl=Math.abs(l-c.lat),cr=Math.abs(r-c.lat);
           if(okL||okR)Q={o:blk,sd:okL&&(!okR||cl<=cr)?1:-1,t0:R.t,sp};}
         c.pass82=Q;}
-      if(Q&&bend&&!slow&&Q.o.prog-c.prog>5.5){Q=c.pass82=null;}
+      if(Q&&bend&&!slow&&gap82(T,c,Q.o)>5.5){Q=c.pass82=null;}
     }
     if(Q){c.laneT=clamp(Q.o.lat+Q.sp*Q.sd,-(T.W/2-0.8),T.W/2-0.8);}
     else{c.laneT=undefined;
