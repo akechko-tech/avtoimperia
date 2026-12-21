@@ -60,7 +60,14 @@ function raceHours82(rc){if(!rc||rc.match||rc.dx||rc.rec)return 0;const n=String
   m=/\b(six|three|twelve)[\s-]hours?\b/i.exec(n);if(m)return HRS82[m[1].toLowerCase()];if(/\b24 at Daytona/i.test(n))return 24;return 0;}
 function hoursTxt82(h){return h+' '+plural(h,'час','часа','часов');}
 // res — строки итогов живого заезда (секунды заезда); k — во сколько раз гонка длиннее заезда
-function gapsFix82(rc,res,len,lapLen){const k=rc.km*1000/Math.max(1,len),L=res.filter(r=>r.fin!==null&&r.fin!==undefined&&!r.dnf);if(L.length<1||rc.match||rc.dx||rc.rec||rc.kind)return;
+// ралли со спецучастками (82.27 п. 6): итог — сумма времени спецучастков, а не «37 часов на 3 500 км». Доля спецучастков в пути — оценка по годам
+// (Монте-Карло 1984 — 759 из ~3 900 км); «Сафари», «Дакар» и марафоны — по всему пути, как считали устроители; до 1961 года зачёт — по всему маршруту
+const SS82=[[1961,0.10],[1970,0.16],[1980,0.20],[1990,0.24],[1999,0.28]];
+function ssKm82(rc){if(!rc||rc.t!=='rally'||rc.y<1961||rc.match||rc.kind||/safari|dakar|marathon|londonsyd|capetown/i.test(rc.id+' '+rc.key)||/сафари|дакар|марафон|Лондон/i.test(rc.name||''))return 0;if(typeof mcPts81==='function'&&rc.id==='mcrally'&&rc.y<=1965)return 0;
+  let v=SS82[SS82.length-1][1];for(let i=1;i<SS82.length;i++){const a=SS82[i-1],b=SS82[i];if(rc.y<=b[0]){v=a[1]+(b[1]-a[1])*(rc.y-a[0])/(b[0]-a[0]);break;}}const km=Math.round(rc.km*v/10)*10;return rc.km>400&&km>=60?km:0;}
+{const f0=raceResults;raceResults=function(rc,res,mode,info){try{const q=ssKm82(rc);if(q&&Array.isArray(res)&&!(info&&info.ss82)){info=Object.assign({},info||{});const len0=info.len||rc.km*1000;info.len=len0*rc.km/q;info.ss82=q;/* средняя победителя на спецучастках — 70–100 км/ч по годам (на снегу и льду ниже): расчёт считал ралли как шоссе, 190 км/ч */
+    const L=res.filter(r=>r&&r.fin>0&&!r.dnf&&r.cls!=='moto'),f=L.length?Math.min(...L.map(r=>r.fin)):0,v=f>0?len0/f*3.6:0,vt=(70+(rc.y-1961)*0.9)*(rc.id==='mcrally'?0.9:1);const m=v>vt*1.2?v/vt:1;res.forEach(r=>{if(r){r.ss82=q;if(m!==1&&r.fin!=null){r.fin*=m;if(r.gap82!==undefined)r.gap82*=m;}}});}}catch(e){errQuiet(e);}return f0.call(this,rc,res,mode,info);};}
+function gapsFix82(rc,res,len,lapLen){const k=(ssKm82(rc)||rc.km)*1000/Math.max(1,len),L=res.filter(r=>r.fin!==null&&r.fin!==undefined&&!r.dnf);if(L.length<1||rc.match||rc.dx||rc.rec||rc.kind)return;
   const hrs=raceHours82(rc),f0=Math.min(...L.map(r=>r.fin));if(!(f0>0))return;
   if(hrs){// гонка на время: у победителя — ровно N часов и путь; у остальных — путь за то же время и отставание в кругах
     const lap=lapLen>400?lapLen/1000:0;L.forEach(r=>{const q=(r.fin-f0)/f0,km=rc.km*(1-Math.min(0.7,q*0.8)),d=rc.km-km;r.km82=Math.round(km);r.hrs82=hrs;r.laps82=lap?Math.max(0,Math.round(d/lap)):0;r.gap82=(r.fin-f0);r.fin=(hrs*3600+Math.min(110,r.gap82))/k;});return;}
@@ -75,7 +82,7 @@ function calcGapK82(y){return y<1914?1:y<1930?1-(y-1914)/16*0.45:y<1950?0.55-(y-
 /* ---------- карточка гонки: сколько кругов в заезде и будут ли остановки (82.36 п. 4, 82.31 п. 4) ---------- */
 function stopsTxt82(rc){if(!rc||rc.dx||rc.rec||!['circuit','oval','endurance','road','rally'].includes(rc.t))return '';let cfg;try{cfg=trackCfg(rc);}catch(e){return '';}
   const v=aiTopSpeed(rc.y),dur={circuit:215,endurance:245,oval:185}[rc.t]||205,km=x=>(Math.round(x/100)/10).toLocaleString('ru-RU')+' км',mech=rc.y<1925||rc.t==='road'&&rc.y<1931;
-  if(cfg.closed&&cfg.realLap){const n=rc.laps||clamp(Math.round(dur*v*0.62/cfg.realLap),1,3),all=Math.max(n,Math.round(rc.km*1000/cfg.realLap));
+  if(cfg.closed&&cfg.realLap){const n=rc.laps||clamp(Math.round(dur*v*0.62/cfg.realLap),1,cfg.oval?12:3),all=Math.max(n,Math.round(rc.km*1000/cfg.realLap));
     return n<=1?`В заезде — 1 круг${all>1?' из '+all:''} (${km(cfg.realLap)}): остановок не будет, шины и бак — на всю дистанцию.`:`В заезде — ${n} ${plural(n,'круг','круга','кругов')}${all>n?' из '+all:''} по ${km(cfg.realLap)}; боксы открыты до последнего круга.`;}
   if(!cfg.closed&&['circuit','oval','endurance'].includes(rc.t)&&!mech)return 'В заезде — участок длинного круга: боксов на нём нет, шины и бак — на всю дистанцию.';
   if(mech&&!cfg.pits)return 'В машине едут механик и запасное колесо: прокол или поломку чинят у обочины — кнопка 🔧.';
