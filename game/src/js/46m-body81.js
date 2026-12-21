@@ -82,6 +82,7 @@ function b81Tube(M,path,r,col,mat,seg){return mTube(M,path,r,seg||(MLOD?8:4),col
 // P: z0,z1 — корма и нос; hw(z) — полуширина; ys — низ боковины; ym — линия наибольшей ширины; yt — верх (капот, крышка багажника);
 // n — «квадратность» плеча (2 — круглое, 8 — острое ребро); tuck — завал низа внутрь; arches — [[z,y,R]] арки; cut — {z0,z1,s} проём салона;
 // cls(z,s,sd) — цвет и материал грани ({c,m}); inner — {z0,z1,c} обивка дверей изнутри; floor — {y,w}
+let B81SHL=null;// последний построенный корпус с проёмом салона: по нему панель приборов ставит полку до лобового стекла (46n7)
 function b81Shell(M,P){const hi=MLOD===1,hw=P.hw,ys=P.ys,ym=P.ym,yt=P.yt,nU=P.n||4,tuck=P.tuck===undefined?0.06:P.tuck,sL=P.sL||0.34,A=P.arches||[];
   const archY=z=>{let y=-9;A.forEach(([wz,wy,R])=>{const d=z-wz;if(Math.abs(d)<R)y=Math.max(y,wy+Math.sqrt(R*R-d*d));});return y;};
   const yb=z=>Math.min(Math.max(ys(z),archY(z)),ym(z)-0.02);
@@ -128,14 +129,17 @@ function b81Shell(M,P){const hi=MLOD===1,hw=P.hw,ys=P.ys,ym=P.ym,yt=P.yt,nU=P.n|
   const end=(x,y,front)=>{const e=0.004,p=[x,y,endZ(x,y,front)],a=[x+e,y,endZ(x+e,y,front)],b=[x,y+e,endZ(x,y+e,front)];return [p,nrmOut(p,a,b,[0,y,front?z1-1:z0+1])];};
   const topY=(x,z)=>{const H=hw(z),Ym=ym(z),Yt=yt(z),r=Math.min(1,Math.abs(x)/H);return Ym+(Yt-Ym)*Math.pow(Math.max(0,1-Math.pow(r,nU/2)),2/nU)+(P.peak?P.peak(z,r):0);};
   const top=(x,z)=>{const e=0.004,p=[x,topY(x,z),z],a=[x+e,topY(x+e,z),z],b=[x,topY(x,z+e),z+e];return [p,nrmOut(p,a,b,[0,topY(0,z)-1,z])];};
-  return {sec,secX,yb,zs,pt,side,end,top,topY,archY,hw,ys,ym,yt};}
+  const R={sec,secX,yb,zs,pt,side,end,top,topY,archY,hw,ys,ym,yt};if(P.cut)B81SHL={M,Sh:R,zWb:P.cut.z1};return R;}
 
 /* ---------- «теплица»: стёкла и крыша; на концах сходится с поверхностью корпуса ---------- */
 // H: zRb (низ заднего стекла), zRt (верх), zWt (верх лобового), zWb (низ лобового); yR(z) — крыша; tum — завал боковин; ru — скругление крыши;
 // s0 — плечо корпуса (= cut.s); rear — 'notch' (седан), 'fast' (фастбэк), 'small' (купе с мотором сзади); zB — центральные стойки
 function b81House(M,Sh,H){const hi=MLOD===1,s0=H.s0,uS=H.uS||0.56,ru=H.ru||3,tum=H.tum||0.8;
   const k=z=>z<=H.zRb||z>=H.zWb?0:z<H.zRt?Math.pow((z-H.zRb)/(H.zRt-H.zRb),H.rearPow||1):z>H.zWt?Math.pow((H.zWb-z)/(H.zWb-H.zWt),H.frontPow||1):1;
-  const pt=(z,u,sd)=>{const kk=k(z),[bx,by]=Sh.sec(z,s0+(1-s0)*u),[xs,ysh]=Sh.sec(z,s0),yR=H.yR(z),rc=(yR-ysh)*(H.rc||0.2),xt=xs*tum;let tx,ty;
+  // 0.82: передняя стойка идёт от угла капота к углу крыши: столбец u = 0,47 (край лобового стекла) внизу — у борта, вверху — у водостока.
+  // Раньше он весь лежал на середине высоты окна: стойка кончалась на полпути, а верхняя рамка лобового пересекала стекло поперёк обзора
+  const uF=(z,u)=>{if(H.pil===0||z<=H.zWt+1e-6||z>=H.zWb)return u;const t=(z-H.zWt)/(H.zWb-H.zWt),up=(uS-0.02)*(1-t)+0.16*t;return u<=0.47?u/0.47*up:up+(u-0.47)/0.53*(1-up);};
+  const pt=(z,u0,sd)=>{const u=uF(z,u0),kk=k(z),[bx,by]=Sh.sec(z,s0+(1-s0)*u),[xs,ysh]=Sh.sec(z,s0),yR=H.yR(z),rc=(yR-ysh)*(H.rc||0.2),xt=xs*tum;let tx,ty;
     if(u<=uS){const t=u/uS;tx=xs+(xt-xs)*t+Math.sin(t*Math.PI)*(H.bow||0.025);ty=ysh+(yR-rc-ysh)*t;}
     else{const a=(u-uS)/(1-uS)*Math.PI/2,e=2/ru;tx=xt*Math.pow(Math.max(0,Math.cos(a)),e);ty=yR-rc+rc*Math.pow(Math.sin(a),e);}
     return [sd*(bx+(tx-bx)*kk),by+(ty-by)*kk,z];};

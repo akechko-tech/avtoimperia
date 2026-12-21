@@ -64,8 +64,8 @@ function b81Frames(M,Hs,H,o){if(!MLOD)return;o=o||{};const col=o.col||'#d6dadf',
     line(t=>P(H.zWt-0.02+(H.zRt+0.02-H.zWt+0.02)*t,(H.uS||0.56)-0.01,sd));                               // водосток
     line(t=>P(H.zWb-0.03+(H.zWt+0.03-H.zWb+0.03)*t,0.465,sd));                                         // передняя стойка
     if(H.rear==='notch')line(t=>P(H.zRb+0.1+(H.zRt-0.05-H.zRb-0.1)*t,0.6,sd));});
-  line(t=>{const u=0.47+0.53*Math.abs(t*2-1),sd=t<0.5?1:-1;return P(H.zWb-0.03,u,sd);});                 // низ лобового
-  line(t=>{const u=0.47+0.53*Math.abs(t*2-1),sd=t<0.5?1:-1;return P(H.zWt+0.03,u,sd);});}               // верх лобового
+  line(t=>{const u=1-0.53*Math.abs(t*2-1),sd=t<0.5?1:-1;return P(H.zWb-0.03,u,sd);});                 // низ лобового
+  line(t=>{const u=1-0.53*Math.abs(t*2-1),sd=t<0.5?1:-1;return P(H.zWt+0.03,u,sd);});}               // верх лобового
 
 // Мелочи салона: тоннель и рычаг передач, педали, зеркало заднего вида, козырьки, стрелки приборов
 function b81Inside(M,o){if(!MLOD)return;const {x,fy,zDash,yDash,zHead,yHead,dark}=o,c=dark||'#1c1c1e';
@@ -101,6 +101,8 @@ function b81Gauge(M,c,n,r,o){o=o||{};const N=b81nrm(n),u=b81nrm(b81crs([0,1,0],N
 // Панель 1950-х: металл в цвет кузова, мягкий валик сверху, хромовая полоса во всю ширину, щиток приборов под козырьком
 // (спидометр и четыре малых прибора), радио с решёткой и ручками, часы, перчаточный ящик с замком, кнопки света и подсоса,
 // руль с двумя спицами и сигнальным кольцом, подрулевые рычаги поворотов и передач, педали
+// 0.82: полка между панелью и лобовым стеклом — раньше там зияла чёрная щель моторного щита
+function b81Cowl(M,Sh,zd,yd,zw,hw,c){const n=6,G=[[],[]];for(let k=0;k<=n;k++){const x=-hw+2*hw*k/n;G[0].push([x,yd,zd]);G[1].push([Math.max(-hw,Math.min(hw,x)),Math.max(yd,Sh.topY(x,zw)-0.002),zw]);}b81Grid(M,G,()=>({c:c||'#1b1b1d',m:'matte',two:true}),()=>[0,yd-1,zd]);}
 function b81Dash50(M,X,o){const {x,zf,ytop,ybot,hw,col,trim}=o,hi=MLOD===1,face=zf,N=[0,0.12,-1];
   // корпус панели: лицевая сторона чуть наклонена, сверху валик
   mRBox(M,-hw,ybot,face,hw,ytop-0.04,face+0.28,0.03,col,'paint');mTube(M,[[-hw,ytop-0.045,face+0.01],[hw,ytop-0.045,face+0.01]],0.045,hi?10:4,trim||'#3a2c24','leather');

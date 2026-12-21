@@ -107,7 +107,7 @@ function box82(X,C){C=box82Own(X.S,C);const {M,S,hi,y}=X,col=S.color||'#a8231f',
   b81Plate(M,tF,-0.16,0.16,tailY-0.33,tailY-0.255,{num:0});
   // салон на четверых
   const fy=0.23+lf,dd=zWb-0.34;mFace(M,[[-0.5,fy,-1.3+iz],[0.5,fy,-1.3+iz],[0.5,fy,zWb+0.1],[-0.5,fy,zWb+0.1]],'#1c1b1a','cloth',[0,fy-1,0]);
-  (C.black?b81Dash70:b81Dash50)(M,X,{x:sx,zf:dd,ytop:belt-0.05,ybot:0.56,hw:hw*0.8,fy,col:C.black?'#16171a':shade(col,-0.25),trim:'#6b4a33'});const sc=race?'#25272b':C.black?'#33353a':'#7a2a26';
+  const dk=C.black||y>=1970;(y>=1982?b81Dash90:dk?b81Dash70:b81Dash50)(M,X,{x:sx,zf:dd,ytop:belt-0.05,ybot:0.56,hw:hw*0.8,fy,col:dk?'#16171a':shade(col,-0.25),trim:'#6b4a33'});const sc=race?'#25272b':C.black?'#33353a':'#7a2a26';
   [-1,1].forEach(sd=>{s80Bucket(M,sd*sx,fy,-0.1+iz,0.22,0.6,sc);if(!race)s80Bucket(M,sd*0.3,fy+0.04,Math.max(four?-0.98+iz:-0.84+iz*0.5,zRb+0.72),0.19,0.5,sc);});
   b81Steer(M,sx,0.77+lf,dd-0.06,0.19,0.6,y<1968?1962:1973);b81Column(M,{x:sx,y:0.75+lf,z:dd,era:y<1970?1962:1973,fy,zp:dd+0.3});b81Inside(M,{x:sx,fy,zDash:dd,zHead:-0.12+iz,yHead:H-0.03,visor:'#2a2a2c',mini:1});
   b81Tube(M,[[0,0.38+lf,0.02+iz],[0,0.58+lf,0.06+iz]],0.008,bright,'chrome',6);mSphere(M,0,0.595+lf,0.062+iz,0.022,'#141414','leather');
