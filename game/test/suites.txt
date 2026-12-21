@@ -80,6 +80,7 @@ accept60.js
 air37.js
 air60.js
 air81.js
+air82.js t=400
 airbots37.js t=600
 amb.js
 army24.js
@@ -142,6 +143,7 @@ ui_sweep80.py t=600
 ui_look80.py t=300
 ui81.py t=600
 ui_sky80.py t=1500
+ui_air82.py t=900
 ui80.py t=400
 ui1.py
 ui17.py
