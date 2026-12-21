@@ -33,6 +33,10 @@ const US=new Set(MKL82.us.split(','));const ev=(id,y,i)=>ser81Race(ser81Rounds(i
   const m=L.find(r=>/Монц/.test(r.name));ok(m&&(m.noplay82||m.map81),'1000 км Монцы 1966 — '+(m?m.km+' км, '+(m.map81||'без карты'):'нет'));let e=null;try{for(let i=0;i<4;i++){G.pending=[];step();}}catch(x){e=x;}ok(!e,'ход летом 1966 — без ошибок'+(e?': '+e.message:''));
   const ch=G.season['wsc-1966'];ok(ch&&ch.done,'зачёт 1966 закрыт после Ле-Мана: чемпион — '+(ch&&ch.win)+', этапов в зачёте '+(ch?ch.races.length:0));
   ok(WSC82_R.length>=300&&!SER81_R.slice(-WSC82_R.length).some(r=>r[0]!=='wsc'),'этапов 1953–1992 — '+WSC82_R.length+', дописаны в конец');}
+// ---- чемпионат США — один, без NASCAR и IMSA
+{const C=id=>{const i=SER81_R.findIndex(r=>r[0]===id&&r[1]===1980&&r[7]==='us');return raceChamps(ser81Race(SER81_R[i],i)).join();};ok(C('nascar')==='nascar'&&C('imsa')==='imsa'&&C('champ')==='champ','этапы NASCAR, IMSA и CART 1980 — каждый в своём чемпионате: '+[C('nascar'),C('imsa'),C('champ')].join(' / '));
+  const I=y=>raceChamps(RACES.find(r=>r.id==='indy'&&r.y===y)).join('+');ok(I(1955)==='champ+wc','«Инди» 1955 — чемпионат США и «Формула-1»: '+I(1955));ok(I(1980)==='champ'&&I(1998)==='irl','«Инди» 1980 — CART, 1998 — IRL: '+I(1980)+', '+I(1998));
+  ok(CHAMPS.champ.title(1965)==='Чемпион USAC 1965'&&CHAMPS.champ.name(1952)==='Национальный чемпионат AAA','титул — по году: '+CHAMPS.champ.title(1965)+', '+CHAMPS.champ.name(1952));}
 // ---- один человек — одна машина
 {newGame('ferrari','it','T','normal');const s=G,bad=[];for(const [id,ys] of [['indy',[1955,1962,1970,1985]],['lemans',[1966,1984]]])for(const y of ys){const rc=RACES.find(r=>r.id===id&&r.y===y);if(!rc)continue;const N=(fld82(rc,s,1)||[]).map(t=>nmKey82(t.d82.n));if(new Set(N).size<N.length)bad.push(id+y);}ok(!bad.length,'в поле «Инди» и Ле-Мана нет одного гонщика дважды'+(bad.length?': '+bad.join():''));}
 // ---- «Инди» и ярлыки (82.4, 82.14)

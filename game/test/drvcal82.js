@@ -59,7 +59,7 @@ const over=(s)=>{const bad=[];Object.keys(s.dc82||{}).forEach(id=>{const L=s.dc8
   s.rdept=1;ok(ser81Do(s,'nascar',1963)===''&&/1 серию из 1/.test(ser81Do(s,'champ',1963)),'мастерская ведёт одну серию: '+ser81Do(s,'champ',1963));
   ok(seatMax82(s)>=3,'мест для пилотов');}
 // ---- 82.34 п. 2: сценарий о Ле-Мане — команда в чемпионате мира спортивных машин, остальное — решение игрока
-{legDiff='normal';legMake(legById('gt40'));const s=G,o=serOn82(s,1965);ok(o.join()==='wsc','сценарий «GT40», 1965: серии по умолчанию — '+o.join());s.ser80={1965:{aaa:true}};ok(serOn82(s,1965).includes('aaa'),'чемпионат USAC — если игрок решил сам');
+{legDiff='normal';legMake(legById('gt40'));const s=G,o=serOn82(s,1965);ok(o.join()==='wsc','сценарий «GT40», 1965: серии по умолчанию — '+o.join());s.reg81={1965:{champ:{fee:0,t:1}}};SER82_C.clear();ok(serOn82(s,1965).includes('champ')&&serOn82(s,1965).includes('wsc'),'чемпионат USAC — если игрок решил сам');
   const n=RACES.filter(r=>r.y===1966&&(r.ser81==='wsc'||wsc80Is(r))).length;ok(n>=7,'этапов чемпионата марок 1966 года — '+n);}
 console.log(fails?'FAILED '+fails:'ok');
 `);
