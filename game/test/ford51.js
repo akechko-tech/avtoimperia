@@ -120,6 +120,7 @@ function line81Month(){if(!LINE81_K)return;const mine=G.models.filter(m=>(m.stat
   if(mine.some(m=>m.status==='dev'))return;const cur=mine.filter(m=>m.status==='prod').sort((a,b)=>b.id-a.id)[0];if(cur&&mi(G)-line81Last<48)return;if(mi(G)<6)return;
   let bk=null,bv=-Infinity;for(const k of LINE81_K){if(k==='tri'&&!(TRI_MKT81&&TRI_MKT81[G.country]))continue;let v=-Infinity;try{v=designValue(autoDesign(k,G,null,{cap:true}),G,designRoom(G,k));}catch(_){}if(v>bv){bv=v;bk=k;}}
   if(!bk)return;const m=newModel(bk);if(m){m.line81=1;line81Last=mi(G);}}
+let accM={};
 function month(){const act=G.models.filter(m=>m.status==='prod'),dev=G.models.filter(m=>m.status==='dev');
   const gap=FORD&&pAvg()>0?36:48;// 0.60, этап 6, часть 2: партия с историческим стартом слушает совет «ловушка класса» (17-advisor.js, classTrap) — полгода убытка и
   // в другом классе «Самая прибыльная» окупается: новая модель в этом классе, не раньше чем через год после прошлой
@@ -172,6 +173,7 @@ for(let k=0;k<(END_Y-1895)*12+6&&G.y<ENDY;k++){
     if(G.m===0){console.log('  [5.13] '+(G.y-1)+' грузовики '+Math.round(accK.tr)+' из '+Math.round(accK.ts)+' ('+(accK.ts?Math.round(accK.tr/accK.ts*1000)/10:0)+' %) · мото '+Math.round(accK.mo)+' из '+Math.round(accK.ms)+' ('+(accK.ms?Math.round(accK.mo/accK.ms*1000)/10:0)+' %) · авиа $'+Math.round(accK.air/1e6)+' млн · выручка $'+Math.round(accK.rev/1e6)+' млн');for(const k in accK)accK[k]=0;}}
   if(G.dom&&!winAt){winAt={y:G.dom.y,m:G.dom.m,ks:G.dom.ks||[G.dom.k]};if(!QUIET)console.log('*** ПОБЕДА',dstr(G),winAt.ks.join('+'),JSON.stringify(S));}
   if(G.domLost&&!lostAt){lostAt={y:G.domLost.y,n:G.domLost.n,ks:G.domLost.ks};if(!QUIET)console.log('*** победил соперник',dstr(G),JSON.stringify(lostAt));}
+  if(process.env.MD82){G.models.forEach(m=>{if(m.lastSold>0){accM[m.name]=(accM[m.name]||0)+m.lastSold;}});if(G.m===0){const bd=(G.bonds80||[]).reduce((q,b)=>q+b.amt,0);console.log('  [82.12] '+(G.y-1)+' касса '+(G.cash/1e6).toFixed(1)+' долг '+((G.loan+bd)/1e6).toFixed(1)+' · '+Object.keys(accM).map(k=>{const m=G.models.find(x=>x.name===k);return k+' '+(m?segOf(m):'')+' '+Math.round(accM[k])+(m?' $'+m.price:'');}).join(', '));accM={};}}   // MD82=1 — продажи моделей и долг по годам (ТЗ 82.12)
   if(G.m===0&&S){const L=G.last||{},rev12=(G.world&&G.world.my&&G.world.my.r12)||0;yrS.sold+=0;const hs=yrS.size>0?yrS.sold/yrS.size:0;yrS.sold=0;yrS.size=0;
     if(G.y===1916){cashRev1915=Math.round(G.cash/Math.max(1,rev12)*100)/100;share1915=Math.round(hs*1000)/10;}
     yr[G.y-1]={dev:Math.round(devA.dev),revY:Math.round(devA.rev),rdY:Math.round(devA.rd),teamY:Math.round(devA.team),toolY:Math.round(devA.tool),capexY:Math.round(devA.capex),profitY:Math.round(devA.profit),taxY:Math.round(devA.tax),cash:Math.round(G.cash),rev12:Math.round(rev12),val:Math.round(companyValue(G)),share:Math.round(hs*1000)/10,rd:G.rd.lvl,firsts:firstsLive(G),sport:S.sport.mine,wins,starts,S};
