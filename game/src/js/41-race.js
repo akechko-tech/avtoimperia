@@ -707,67 +707,30 @@ function carsCollide(A,B){if(A.ghostT>0||B.ghostT>0)return 0;const dx0=A.x-B.x,d
   const imp=-rel,dk=(A.you||B.you)?0.6:0.25;if(imp>1.5){A.dmg=Math.min(100,A.dmg+imp*dk);B.dmg=Math.min(100,B.dmg+imp*dk);}return imp;}
 /* ---------- пилоты: ИИ и игрок ---------- */
 function aiControl(c,trk,dt){
-  // 0.32: гоночная линия (41j-line.js): точность — по мастерству пилота и уровню сложности
-  const {pts,n,closed,step}=trk,sk=aiSkill(c),v=Math.max(0,c.vx),LN=lineOf(trk),pr=linePrec(c),LL=LN.lat;
-  const look=(6+v*0.75)*(c.wide>0.6?0.75:1),ai=Math.round(look/step);let ti=c.idx+ai;if(closed)ti%=n;else ti=Math.min(n-1,ti);
-  const tp=pts[ti],tn=trk.N[ti],off0=c.laneT!==undefined?c.laneT:(c.lane||0)+LL[ti]*pr,eB=trk.W/2-1-clamp((v-45)*0.05,0,1.2),offC=v>45&&c.laneT===undefined?clamp(off0,-eB,eB):off0,kM=trk.K[closed?(c.idx+(ai>>1))%n:Math.min(n-1,c.idx+(ai>>1))]||0,off=offC+(v>30?0.5*look*look*kM:0);/* 0.60, этап 9: на 160+ км/ч полоса обгона плюс линия не уводят цель за бровку (раньше машины 1950-х целились в обочину и на 250 км/ч улетали в деревья) */const tx=tp[0]+tn[0]*off,tz=tp[2]+tn[1]*off;
-  const dx=tx-c.x,dz=tz-c.z,fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);const lz=dx*fx+dz*fz,lx=dx*Math.cos(c.yaw)-dz*Math.sin(c.yaw);
-  // руль: кривизна дуги до точки впереди + поправка по скорости вращения (шинам нужен угол увода)
-  const kap=2*lx/Math.max(16,lz*lz+lx*lx);let want=Math.atan(c.L*kap);if(v>5)want+=clamp((kap*v-c.r)*0.3,-0.2,0.2);
-  // 0.34: зад пошёл в занос — руль по ходу заноса (контрруль), как ловит машину живой гонщик (раньше ИИ крутил дальше в поворот)
-  // (у шины предел — около 0,15 рад угла увода: до него это обычный быстрый поворот, дальше — занос)
-  if(v>4&&c.slipR>0.17){const cs=Math.atan2(c.vy+c.a*c.r,Math.max(1,v)),kc=clamp((c.slipR-0.17)/0.25,0,0.85);want=want*(1-kc)+cs*kc;}
-  // 0.34: на большой скорости руль — малыми углами и плавно (раньше на 150 км/ч ИИ мог дёрнуть руль на 0,2 рад — машину бросало)
-  const dmax=Math.min(0.6/(1+v/20),1.5*c.L*(c.muNow||c.grip||1)*GRAV/Math.max(1,v*v)+0.09),dr=2.2/(1+v/25)*dt;c.delta+=clamp(clamp(want,-dmax,dmax)-c.delta,-dr,dr);
+  // 0.82 (82.38): руль и скорость — drive82 (41y-driver82.js): путь по гоночной линии, обратная модель шины, профиль скорости с уклоном
+  const {n,step}=trk,sk=aiSkill(c),v=Math.max(0,c.vx),Q=drive82(c,trk,dt,sk),bdec=Q.bh;let vt=Q.vt;
   // 0.34: машину развернуло поперёк или назад — разворот, как у живого гонщика: остановиться, сдать назад с обратным рулём,
   // вперёд с полным рулём (раньше через 1,5–3 с машину ставили на дорогу «телепортом» — отзыв: «вылетают и сразу возвращаются»)
   if(aiRecover(c,trk,dt,v))return;
-  const ordK=c.order==='push'?1.03:c.order==='save'?0.91:1;
-  const mu0=roadMuAt(trk,c.idx)*c.grip*twAll(c)*(c.punct?0.85:1),mu=mu0*(0.8+0.17*(typeof skA81==='function'?skA81(c,'spd',sk):sk))*ordK/* 0.81: параметры пилота (43b7-attr81.js) */,muC=mu*0.9;
-  // тормозит тем позже, чем опытнее: новичок — с запасом
-  const bdec=brakeDec(c,mu)*(0.78+0.1*clamp(((typeof skA81==='function'?skA81(c,'brk',sk):sk)-0.55)/0.45,0,1));let vt=c.vtop*1.05,aNeed=0;
-  // скорость — по кривизне той дуги, которой пилот едет (ось дороги + доля гоночной линии);
-  // 0.34: и какое замедление нужно, чтобы войти в поворот с этой скоростью — тормозить заранее и по прямой, а не в самом повороте
-  // профиль скорости впереди «с конца» (как у гоночных симуляторов): в каждой точке — не больше, чем держат шины в повороте,
-  // и не больше, чем успеть затормозить к следующей; тормозить в повороте можно лишь тем, что осталось от сцепления (круг трения),
-  // поэтому перед плавным входом в поворот машина сбрасывает скорость ещё на прямой
-  {const K=trk.K,KL=LN.K,mg=muC*GRAV,bp=bdec*0.85,onL=c.laneT===undefined,ds=step*2,v2=v*v,m=Math.max(2,Math.min(120,Math.ceil(Math.max(Math.min(200,40+v*5.5),Math.min(560,0.75*v2/(2*Math.max(3,bp))))/ds)));/* 0.60, этап 9: на 250–300 км/ч тормозной путь длиннее 200 м — профиль скорости смотрит дальше (до 560 м); до ~200 км/ч — как раньше */
-    const KS=c._KS||(c._KS=new Float32Array(122)),VL=c._VL||(c._VL=new Float32Array(122));
-    for(let it=0;it<=m;it++){let j=c.idx+2*it;if(closed)j%=n;else if(j>=n)j=n-1;const kk=onL?K[j]+pr*(KL[j]-K[j]):K[j];KS[it]=(kk<0?-kk:kk)+1e-4;}
-    // тормозят задние колёса (в модели тормоз нагружает заднюю ось): в повороте им остаётся лишь доля сцепления задней оси —
-    // поэтому тормозить надо до поворота, по прямой
-    const rf=clamp(brakeCapR(c,mu0,0.9),0.3,1);/* 0.51: с переносом веса — задние колёса в торможении разгружены */
-    let vn=Math.min(vt,Math.sqrt(mg/KS[m]));VL[m]=vn;
-    for(let it=m-1;it>=0;it--){const k=KS[it],vc=Math.sqrt(mg/k),u=Math.min(1,vn*vn*k/mg),a=bp*Math.sqrt(Math.max(0.04,1-u*u))*(1-(1-rf)*Math.min(1,u/0.3));vn=Math.min(vc,Math.sqrt(vn*vn+2*a*ds));VL[it]=vn;}
-    vt=Math.min(vt,VL[0]);
-    for(let it=1;it<=m;it++){const dd=it*ds-1.5;if(dd<=0)continue;const w2=VL[it]*VL[it];if(v2>w2){const a=(v2-w2)/(2*dd);if(a>aNeed)aNeed=a;}}}
   // закрытый переезд: остановиться у шлагбаума
-  const gs=aiGateStop(c,trk);c.gateWait=gs<6?1:0;if(gs<150){const va=Math.sqrt(2*bdec*Math.max(0,gs-1));if(va<vt)vt=va;}
-  if(c.vCap)vt=Math.min(vt,c.vCap);
+  const gs=aiGateStop(c,trk);c.gateWait=gs<6?1:0;if(gs<150){const va=Math.sqrt(2*bdec*0.8*Math.max(0,gs-1));if(va<vt)vt=va;}
   // ошибка пилота: чуть быстрее, чем можно (новичок ошибается чаще)
-  if(c.err>0){c.err-=dt;vt*=1.05;aNeed*=0.85;}else if(Math.random()<(1-(typeof skA81==='function'?skA81(c,'exp',sk):sk))*0.03*dt)c.err=1.2;
-  const onL=c.laneT===undefined,kN=onL?(trk.K[c.idx]||0)+pr*((LN.K[c.idx]||0)-(trk.K[c.idx]||0)):(trk.K[c.idx]||0),latDem=Math.max(v*v*Math.abs(kN),Math.abs(v*c.r))/(mu*GRAV+0.01);
-  c.thr=v<vt*0.97?(latDem>0.8?0.45:1):v<vt?0.35:0;
-  // 0.34: тормоз — по профилю скорости: выше профиля — тормозить с нужным замедлением (заранее и твёрдо, без «качелей»
-  // газ-тормоз), а не «чуть-чуть, когда уже быстро»: так машина входила в поворот быстрее, чем можно, и тормозила в самом
-  // повороте — у машин с тормозами на задних колёсах это занос и разворот
-  {const full=brakeDec(c,mu0)+0.01;c.brk=v>vt?clamp((Math.max(aNeed,0.5)/full)*1.1+(v-vt)*0.15,0.12,1):0;
-    // в повороте тормоз — только в пределах сцепления, что осталось от поворота (круг трения)
-    if(latDem>0.15)c.brk=Math.min(c.brk,clamp(1.1*Math.sqrt(Math.max(0,1-latDem*latDem))*(Math.min(brakeCapR(c,mu0,0.9),brakeCapF(c,mu0,0.9))+0.1),0.06,1));
-    // и по прямой — не до блокировки задних колёс (заблокированные колёса не держат вбок — разворот)
-    c.brk=Math.min(c.brk,clamp(Math.min(brakeCapR(c,mu0,0.88),brakeCapF(c,mu0,0.88)),0.35,1));}
-  // выносит наружу поворота дальше своей линии (или к самой бровке) — сбросить газ; тормоз — только почти по прямой
-  {const tl=c.laneT!==undefined?c.laneT:(c.lane||0)+LL[c.idx]*pr,out=-Math.sign(kN)*(c.lat-tl)-0.9,edge=-Math.sign(kN)*c.lat-(trk.W/2-0.7),wide=Math.max(out,edge);c.wide=Math.abs(kN)>1/400?wide:0;
-    if(Math.abs(kN)>1/400&&wide>0&&v>8){c.thr=Math.min(c.thr,wide>0.6?0:0.2);if(latDem<0.35)c.brk=Math.max(c.brk,Math.min(0.3,wide*0.1));}}
+  if(c.err>0){c.err-=dt;vt*=1.05;}else if(Math.random()<(1-(typeof skA81==='function'?skA81(c,'exp',sk):sk))*0.03*dt)c.err=1.2;
+  const lat=Q.aLat,mu0=Q.muH;
+  // газ и тормоз — по профилю: ниже — газ, выше — тормоз с тем замедлением, что нужно профилю, и поправкой на ошибку скорости
+  c.thr=v<vt*0.985?(v<vt*0.95?1:0.6):0;c.brk=0;
+  {const slope=Math.max(0,(Math.min(v*v,Q.vt*Q.vt)-Q.v1*Q.v1)/(2*Q.ds)),free=(c.kd*v*v+(c.crr||0)*c.m*GRAV)/c.m+GRAV*Q.grade;   // замедление профиля и то, что тормозит само
+    const need=slope+(v-vt)*2.2-free;if(v>vt*0.985&&need>0.15){c.thr=0;c.brk=clamp(need/(brakeDec(c,Q.mu)+0.01),0,1);
+      // круг трения: в повороте — тормоз только на то, что осталось от сцепления; и не до блокировки осей
+      const cap=Math.min(brakeCapR(c,Q.mu,0.86),brakeCapF(c,Q.mu,0.86));c.brk=Math.min(c.brk,Math.max(0.1,cap*Math.sqrt(Math.max(0.02,1-Math.min(1,lat)**2))));if(c.brk<=0.05)c.brk=0;}}
   if(c.heat>82&&c.rpm>0.85)c.thr=Math.min(c.thr,c.order==='push'?0.7:0.5);
-  // 0.34: газ — по сцеплению задних колёс (опытный гонщик не срывает колёса в пробуксовку): тяга не больше того, что держат шины
-  // с учётом поворота; колёса всё-таки буксуют — газ меньше
-  {const vg=c.gr[c.gear-1]||10,vCr=2.2+0.22*vg,Fzr=c.m*GRAV*c.a/c.L,pw=Math.max(1,c.P*(1-c.dmg/250)),avail=(c.muNow||mu0)*Fzr*Math.sqrt(Math.max(0.05,1-Math.min(1,latDem)**2));
-    c.thr=Math.min(c.thr,clamp(0.95*avail*Math.max(v,vCr)/pw,0.12,1));if(c.spinw>0.03)c.thr*=0.7;}
+  // 0.34: газ — по сцеплению задних колёс (опытный гонщик не срывает колёса в пробуксовку)
+  {const vg=c.gr[c.gear-1]||10,vCr=2.2+0.22*vg,Fzr=c.m*GRAV*c.a/c.L,pw=Math.max(1,c.P*(1-c.dmg/250)),use=Math.min(1,Math.max(lat,Math.tanh(PHY.tk*c.slipR)*0.95)),avail=Q.mu*Fzr*Math.sqrt(Math.max(0.03,1-use*use));
+    c.thr=Math.min(c.thr,clamp(0.88*avail*Math.max(v,vCr)/pw,0.04,1));if(c.spinw>0.03)c.thr*=0.6;}
   // зад скользит — отпустить тормоз и держать газ чуть-чуть: машина выравнивается
-  if(c.slipR>0.19&&v>4){c.brk=Math.min(c.brk,0.08);c.thr=Math.min(c.thr,0.22);}
+  if(c.slipR>0.2&&v>4){c.brk=Math.min(c.brk,0.08);c.thr=Math.min(c.thr,0.2);}
   // за обочиной: газ меньше, тормоз — только если быстро и почти по прямой
-  if(c.off&&v>8){c.thr=Math.min(c.thr,0.35);if(v>15&&latDem<0.35)c.brk=Math.max(c.brk,0.25);}
+  if(c.off&&v>8){c.thr=Math.min(c.thr,0.35);if(v>15&&lat<0.4)c.brk=Math.max(c.brk,0.25);}
   // боксы: шины, топливо, повреждения или приказ команды
   // 0.26: тормозим к боксам загодя (быстрые машины на овале не успевали — и оставались без бензина); заезд засчитан и на скорости
   // 0.30: бензин — и на последнем круге: если до финиша не хватит, заезжаем (раньше на последний круг в боксы не заезжали — и сходили «без топлива»)
