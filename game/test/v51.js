@@ -1098,7 +1098,7 @@ function setWorld(W,o){W.hp=o.hp;W.rev=o.rev;W.sport=o.sport;W.firsts=o.firsts;W
   L.forEach(t=>musHeard(t));CK(musFresh(L).map(t=>t.id).join('')==='abcdef','прозвучали все — круг начинается с той, что звучала раньше всех');
   CK(JSON.parse(localStorage.getItem('avt-mushist')).length===6,'память о слышанном сохраняется между запусками');
   CK(musFresh([{id:'x'},{id:'a'}]).map(t=>t.id).join('')==='xa','короткий список не трогаем');
-  {const src=String(musBuild);CK(src.indexOf('musFresh(L)')>0&&src.indexOf('musFresh(L)')<src.indexOf('первой звучит запись эпохи')&&String(musicPlay).indexOf('musHeard(tr)')>0,'плейлист пересобирается с учётом слышанного; каждая запись отмечается при запуске');}
+  {const src=String(musBuild);CK(src.indexOf('musFresh(L)')>0&&src.indexOf('musFresh(L)')<src.indexOf('первой звучит запись эпохи')&&String(musicPlay.orig||musicPlay).indexOf('musHeard(tr)')>0,'плейлист пересобирается с учётом слышанного; каждая запись отмечается при запуске');}
   // что сейчас звучит
   AU_LOG.length=0;auLog('звук click');auLog('звук click');auLog('сигнал fan_win');CK(AU_LOG.length===2&&AU_LOG[0].n===2&&AU_LOG[1].w==='сигнал fan_win','журнал звуковых событий: повторы подряд сворачиваются');
   for(let i=0;i<60;i++)auLog('событие '+i);CK(AU_LOG.length===40,'в журнале — последние 40 событий');

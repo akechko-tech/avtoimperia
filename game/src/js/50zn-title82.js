@@ -10,7 +10,7 @@ function title82Tr(){const m=OWN_MUSIC.own_avto;return {orch:true,own:true,id:'o
 const TITLE82_TR=title82Tr();
 function title82Menu(){return typeof MS!=='undefined'&&!!MS&&!MS.hidden;}
 {const f0=musCur;musCur=function(){return TITLE82.on?TITLE82_TR:f0.apply(this,arguments);};}
-{const f0=musicPlay;musicPlay=function(force){if(TITLE82.on&&force&&AU.el&&AU.el.getAttribute('src')===TITLE82_TR.src&&!AU.el.ended)force=false;/* плейлист собрался заново — марш не начинать сначала */return f0.call(this,force);};}
+{const f0=musicPlay;musicPlay=function(force){if(TITLE82.on&&force&&AU.el&&AU.el.getAttribute('src')===TITLE82_TR.src&&!AU.el.ended)force=false;/* плейлист собрался заново — марш не начинать сначала */return f0.call(this,force);};musicPlay.orig=f0;}
 {const f0=musNext;musNext=function(){TITLE82.on=false;return f0.apply(this,arguments);};}   // марш доиграл или нажали «Дальше» — обычный плейлист
 {const f0=musErr;musErr=function(){if(TITLE82.on)TITLE82.on=false;return f0.apply(this,arguments);};}
 function title82UI(){const b=document.getElementById('mus82');if(!b)return;const on=AU.on.music&&!AU.paused,pl=on&&AU.el&&!AU.el.paused,tr=musCur();

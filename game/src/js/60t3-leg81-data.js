@@ -35,7 +35,7 @@ const OUT81={
 const RIV81={
   fordfer:{t:'Форд против Феррари',yrs:'1964–1967',where:'Ле-Ман',line:'Генри Форд II хотел купить Ferrari — в мае 1963 года Энцо Феррари сорвал сделку из-за пункта о гоночной команде.',
     lineSrc:'https://corporate.ford.com/articles/history/ford-gt40-origins.html',
-    sides:{gt40:{brand:'Ford',hero:'ford',rv:'Ferrari',rvHero:'ferrari',head:'Энцо Феррари'},fer64:{brand:'Ferrari',hero:'ferrari',rv:'Ford',rvHero:'ford',head:'Генри Форд II'}},
+    sides:{gt40:{brand:'Ford',hero:'ford',face:'Henry Ford II',rv:'Ferrari',rvHero:'ferrari',head:'Энцо Феррари'},fer64:{brand:'Ferrari',hero:'ferrari',rv:'Ford',rvHero:'ford',head:'Генри Форд II'}},
     acts:{
       gt40:[
         [1964,4,'race','Ferrari едет в Ле-Ман за пятой победой подряд — новая 275 P.','Ле-Ман, 20–21 июня 1964 года: ваша лучшая машина — выше лучшей Ferrari.',{race:'lemans-1964'},20,40000],

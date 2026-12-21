@@ -1,8 +1,9 @@
 # 0.82 (ТЗ 82.13): заглавная мелодия в меню — с первого касания в браузере и сразу в приложении; гонка заставки её не глушит.
 # Кодека AAC в проверочном Chromium нет — проигрыватель подменён (play, paused, ошибки загрузки), логика — настоящая.
 from playwright.sync_api import sync_playwright
-from _paths import GAME_URL, OUT, save_code
+from _paths import serve, OUT, save_code
 import sys
+GAME_URL, _srv = serve()
 out = OUT('title82'); ok = bad = 0
 def CK(c, m):
     global ok, bad
@@ -18,7 +19,7 @@ S = "()=>({src:AU.el&&AU.el.getAttribute('src'),play:!!AU.el&&!AU.el.paused,line
 with sync_playwright() as p:
     b = p.chromium.launch()
     # браузер: до касания — подсказка, после — марш
-    ctx = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+    ctx = b.new_context(service_workers='block', viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.add_init_script(INIT('3d') + FAKE % 0); pg.goto(GAME_URL); pg.wait_for_timeout(900)
     r = pg.evaluate(S); CK(r['menu'] and not r['play'] and 'Коснитесь' in r['line'], 'браузер, до касания: «%s»' % r['line'])
     pg.touchscreen.tap(195, 60)
@@ -44,7 +45,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{ACT.continue();}"); pg.wait_for_timeout(400); r = pg.evaluate(S); CK(not r['on'] and r['src'] != 'music/own_avto.m4a', 'снова в партию — сразу музыка эпохи: %s' % r['src'])
     ctx.close()
     # приложение: звук разрешён без касания
-    ctx = b.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.add_init_script("window.AndroidTTS={ttsReady:()=>false,speak(){},stop(){},speaking:()=>false};" + INIT('2d') + FAKE % 1); pg.goto(GAME_URL); pg.wait_for_timeout(1000)
+    ctx = b.new_context(service_workers='block', viewport={'width': 390, 'height': 844}); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.add_init_script("window.AndroidTTS={ttsReady:()=>false,speak(){},stop(){},speaking:()=>false};" + INIT('2d') + FAKE % 1); pg.goto(GAME_URL); pg.wait_for_timeout(1000)
     r = pg.evaluate(S); CK(r['play'] and r['src'] == 'music/own_avto.m4a', 'приложение: марш звучит сразу, без касания')
     # музыка выключена в настройках — тишина и честная строка
     pg = ctx.new_page(); pg.add_init_script(INIT('2d').replace('music:true', 'music:false') + FAKE % 1); pg.goto(GAME_URL); pg.wait_for_timeout(700); r = pg.evaluate(S); CK(not r['play'] and 'выключена' in r['line'], 'музыка выключена: «%s»' % r['line'])

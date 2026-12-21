@@ -64,10 +64,14 @@ const S5=[['wedge70',{style:'sport',b:'b73',y:1973}],['pontoon50',{style:'sedan'
   ['mil_mbt',{style:'truck',b:'b64',y:1965,cc:'ru',wheel:'disc'}],['mil_mbt',{style:'truck',b:'b64',y:1975,cc:'us',wheel:'disc'}],['mil_mbt',{style:'truck',b:'b64',y:1985,cc:'us',wheel:'disc'}],['mil_mbt',{style:'truck',b:'b64',y:1995,cc:'ru',wheel:'disc'}],
   ['mil_mtank',{style:'truck',b:'b39',y:1939,cc:'us',wheel:'disc'}],['mil_mtank',{style:'truck',b:'b39',y:1950,cc:'ru',wheel:'disc'}],['mil_mtank',{style:'truck',b:'b39',y:1955,cc:'us',wheel:'disc'}],
   // трёхколёсный грузовичок (46m9-tri81.js): три колеса, у открытых — без стёкол
-  ['tri81',{style:'truck',b:'b81t1',y:1931,wheel:'wire'}],['tri81',{style:'truck',b:'b81t2',y:1950,wheel:'wire'}],['tri81',{style:'truck',b:'b81t3',y:1958,wheel:'disc'}],['tri81',{style:'truck',b:'b81t4',y:1965,wheel:'disc'}],['tri81',{style:'truck',b:'b81t4',y:1973,wheel:'disc'}],['tri81',{style:'truck',b:'b81t3',y:1962,wheel:'disc'}]];
+  ['tri81',{style:'truck',b:'b81t1',y:1931,wheel:'wire'}],['tri81',{style:'truck',b:'b81t2',y:1950,wheel:'wire'}],['tri81',{style:'truck',b:'b81t3',y:1958,wheel:'disc'}],['tri81',{style:'truck',b:'b81t4',y:1965,wheel:'disc'}],['tri81',{style:'truck',b:'b81t4',y:1973,wheel:'disc'}],['tri81',{style:'truck',b:'b81t3',y:1962,wheel:'disc'}],
+  // 0.82 (82.33): гоночные прототипы 1963–1968 и переднемоторные «гран туризмо» — по ключу облика (S.lg)
+  ...['sc_gt40_64','sc_gt40_66','sc_gt40_67','sc_330p3','sc_330p4','fd_gt40'].map(lg=>['gtr64',{style:'sedan',b:'b73',y:1966,lg,num:2}]),...['sc_275p','sc_330p2'].map(lg=>['gtr64',{style:'sport',b:'b35',y:1964,lg,num:20}]),
+  ['rear45',{style:'sedan',b:'b30',y:1945,lg:'sc_vw45'}],['rear45',{style:'sedan',b:'b30',y:1952,lg:'sc_vw45'}],['box59',{style:'sedan',b:'b34',y:1959,lg:'au_mini59'}],['box59',{style:'sedan',b:'b34',y:1964,lg:'au_mini',num:7}],
+  ...Object.keys(GT82).filter(k=>k!=='def').map(lg=>['gt60',{style:'sport',b:'b35',y:1965,lg}])];
 const NOGLASS={moto60:1,vet00:1,gp10:1,moto10:1,gp25:1,gp40:1,moto25:1,moto80:1,scoot80:1,moped80:1,formula60:1,formula80:1};
 const TRK=k=>/^mil_/.test(k)&&k!=='mil_apc8';   // гусеничные: ведущее колесо и ленивец над землёй, катки спрятаны в гусенице
-S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',num:0},S0);const k0=k;k=k+(ix>4?' '+S0.style+' '+S0.y:'');CK(body81Kind(S)===k0,k+': вид по кузову и году');
+S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',num:0},S0);const k0=k;k=k+(ix>4?' '+S0.style+' '+S0.y+(S0.lg?' '+S0.lg:''):'');CK(body81Kind(S)===k0,k+': вид по кузову и году');
   let M=null,L=null,e='';try{M=carModel(Object.assign({},S,{lod:'hi',crew:1}));L=carModel(Object.assign({},S,{lod:'lo',crew:1}));}catch(x){e=x.message;}
   CK(M&&L&&M.b81===k0,k+': строится '+e);if(!M)return;
   CK(M.F.length>3000&&L.F.length<M.F.length*0.5,k+': уровни детализации '+M.F.length+' / '+L.F.length);
@@ -83,7 +87,7 @@ S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',n
   if(cr.length){let a=[9,9,9],b=[-9,-9,-9];M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{for(let i=0;i<3;i++){a[i]=Math.min(a[i],q[i]);b[i]=Math.max(b[i],q[i]);}});});
     let c=[0,0,0],n=0;cr.forEach(f=>f.p.forEach(q=>{c[0]+=q[0];c[1]+=q[1];c[2]+=q[2];n++;}));c=c.map(v=>v/n);
     CK(c[0]>a[0]&&c[0]<b[0]&&c[2]>a[2]&&c[2]<b[2],k+': водитель в пределах кузова');
-    if(k0==='wedge70'||k0==='pontoon50'||/^us60[cph]$/.test(k0)||['hatch65','hatch74','kei','bubble','sclass','aero','hatch91','minivan','crossover','tallkei','luxoff80','small60'].includes(k0)||(k0==='town10'&&S0.b==='b4')){let t=-9,z=0;cr.forEach(f=>f.p.forEach(q=>{if(q[1]>t){t=q[1];z=q[2];}}));let roof=-9;M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{if(Math.abs(q[2]-z)<0.06&&Math.abs(q[0])<0.5)roof=Math.max(roof,q[1]);});});
+    if(k0==='wedge70'||k0==='pontoon50'||/^us60[cph]$/.test(k0)||['hatch65','hatch74','kei','bubble','sclass','aero','hatch91','minivan','crossover','tallkei','luxoff80','small60','gt60','rear45','box59'].includes(k0)||(k0==='gtr64'&&S0.b==='b73')||(k0==='town10'&&S0.b==='b4')){let t=-9,z=0;cr.forEach(f=>f.p.forEach(q=>{if(q[1]>t){t=q[1];z=q[2];}}));let roof=-9;M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{if(Math.abs(q[2]-z)<0.06&&Math.abs(q[0])<0.5)roof=Math.max(roof,q[1]);});});
       CK(t<roof-0.01,k+': голова водителя под крышей ('+t.toFixed(3)+' < '+roof.toFixed(3)+')');}}
   // ничего под землёй; под днищем между колёс — ни планок, ни брусков ниже 7 см (кроме колёс)
   let under=0,low=0;M.F.forEach(f=>{if(f.w)return;f.p.forEach(q=>{if(q[1]<-0.01)under++;});});
@@ -98,6 +102,25 @@ S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',n
     CK(mil||!(S0.style==='sedan'||S0.style==='van'||S0.style==='bus')||E[1]<b[1],k+': у закрытых — глаза ниже крыши ('+E[1].toFixed(2)+' < '+b[1].toFixed(2)+')');
     CK(dn>=0&&Math.atan(dn/2.4)<=25.5*Math.PI/180,k+': взгляд вперёд, наклон вниз не больше 25° (eyeDown '+dn+')');}
   console.log('  '+k.padEnd(11)+' граней '+M.F.length+' / '+L.F.length+', стёкол '+gl+', водитель '+cr.length);});
+
+// 0.82 (82.21, слово автора: «Фары на боках и чёрт знает где»): фары — парой, симметрично, в передней кромке, смотрят вперёд, на высоте эпохи;
+// задние фонари — в задней кромке. Все кузова 1920–2000 по годам и все легенды; до 1920 года (ацетиленовые фонари, свечные каретные) — только пара.
+{const YS=[1921,1926,1931,1936,1941,1948,1953,1957,1962,1966,1970,1975,1980,1985,1991,1997],D0={e:'e1',g:'g1',c:'c1',k:'k1',w:'w1',t:'t1'};let nL=0,nT=0,worst=[];
+ const NOLAMP={b24:1,b42:1},ONE={b28:1};   // тракторы — без фар; броневик — одна фара
+ const low=b=>['b73','b81','b80','b35','b71'].includes(b)?0.38:0.5;
+ const chk=(S,b,tag,truck)=>{if(NOLAMP[b])return;let M;try{M=carModel(Object.assign({key:'l81'+(nL++),color:'#9e2b25',num:0,hp:3,cc:'us',wheel:'disc'},S,{lod:'hi',crew:0}));}catch(e){CK(false,tag+': строится '+e.message);return;}
+   let z1=-9,z0=9;M.F.forEach(f=>{if(!f.w)f.p.forEach(q=>{z1=Math.max(z1,q[2]);z0=Math.min(z0,q[2]);});});
+   const cl=(l,s)=>{let A=0,c=[0,0,0],n=[0,0,0];M.F.forEach(f=>{if(f.l!==l)return;const m=mCenter(f.p);if(m[0]*s<=0)return;if(l===2&&(b==='b23'||b==='b17')&&m[1]>1.05&&m[2]<z1-0.75)return;/* знак такси, прожектор пожарной */
+       let v=[0,0,0];for(let i=0;i<f.p.length;i++){const p=f.p[i],q=f.p[(i+1)%f.p.length];v[0]+=(p[1]-q[1])*(p[2]+q[2]);v[1]+=(p[2]-q[2])*(p[0]+q[0]);v[2]+=(p[0]-q[0])*(p[1]+q[1]);}const a=Math.hypot(...v)/2;A+=a;for(let i=0;i<3;i++){c[i]+=m[i]*a;n[i]+=f.n[i]*a;}});return A>1e-6?{c:c.map(v=>v/A),n:n.map(v=>v/A)}:null;};
+   const L=cl(2,1),R=cl(2,-1),P=[];
+   if(!L||!R)P.push(ONE[b]&&(L||R)?'':'нет пары фар');else if(!ONE[b]){if(Math.abs(L.c[0]+R.c[0])>0.05||Math.abs(L.c[1]-R.c[1])>0.04||Math.abs(L.c[2]-R.c[2])>0.06)P.push('фары несимметричны');
+     if(S.y>=1920){if(L.n[2]<0.45)P.push('фара смотрит не вперёд ('+L.n.map(v=>v.toFixed(2))+')');if(L.c[1]<low(b)||L.c[1]>(truck?1.45:1.3))P.push('высота фары '+L.c[1].toFixed(2));
+       if(M.b81!=='tri81'&&z1-L.c[2]>(S.y<1938?1.1:0.75))P.push('фара далеко от носа: '+(z1-L.c[2]).toFixed(2));}}
+   if(S.y>=1946&&!ONE[b]){const T1=cl(1,1),T2=cl(1,-1);if(!T1||!T2)P.push('нет пары задних фонарей');else{nT++;if(Math.abs(T1.c[0]+T2.c[0])>0.05||Math.abs(T1.c[1]-T2.c[1])>0.05)P.push('задние фонари несимметричны');if(T1.c[2]-z0>(truck?0.75:0.6))P.push('задний фонарь далеко от кормы: '+(T1.c[2]-z0).toFixed(2));}}
+   const e=P.filter(Boolean);CK(!e.length,tag+' ['+(M.b81||'старый')+']: '+e.join('; '));};
+ for(const B of BODIES){if(B.moto||B.own||B.trk||B.air)continue;for(const y of YS){if(y<(B.y||1895)||y>(B.y||1895)+45)continue;chk({style:carStyle({b:B.id,...D0},0,y,true),b:B.id,y},B.id,B.id+' '+y,B.truck);}}
+ for(const id in LEGEND_BY){const L=LEGEND_BY[id];if(!L.d||!L.d.b||L.y<1896||/^h80_janecek_199$/.test(id))continue;/* Jawa 350 — мотоцикл, записанный на кузов b35 */const B=byId(BODIES,L.d.b);if(!B||B.trk||B.moto)continue;if((legendTraits(id)||{}).l===undefined&&L.y<1905)continue;if(L.y<1905)continue;chk({style:carStyle({b:B.id,...D0},0,L.y,true),b:B.id,y:L.y,lg:id},B.id,'легенда '+id+' «'+L.name+'» '+L.y,B.truck);}
+ console.log('  фары: '+nL+' обликов, задние фонари: '+nT);}
 // вид «За рулём» в фотоальбоме — изнутри у новых кузовов
 const d=CAR_VIEWS.find(v=>v.k==='d');CK(d&&d.yaw>=8,'вид «За рулём» отмечен как вид изнутри');
 console.log('look81: '+ok+' ok, '+bad+' fail');if(bad)process.exitCode=1;
