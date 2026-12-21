@@ -9,6 +9,9 @@ const load=f=>{G=migrate(JSON.parse(z.gunzipSync(Buffer.from(fs.readFileSync(pro
 const over=(s)=>{const bad=[];Object.keys(s.dc82||{}).forEach(id=>{const L=s.dc82[id].slice().sort((a,b)=>a[1]-b[1]);for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i];if(sameMeet82(a[0],b[0]))continue;const t=travel82(a[3],b[3],b[5]);if(b[1]-a[2]<t)bad.push(id+': '+a[0]+' → '+b[0]);}});return bad;};
 // ---- «Ламборгини», апрель 1980
 {const s=load('lamborghini-1980-04');ok(s.y===1980&&s.m===3,'сохранение: апрель 1980');
+  // номера этапов серий съехали между пробами 0.81: пройденное должно остаться пройденным
+  {const L=s.raceLog.filter(r=>r.y===1980&&/^s81_nascar/.test(r.key)),bad=L.filter(r=>{const rc=raceByKey(r.key);return !rc||!r.name.endsWith(rc.name.split(': ').pop())||s.raceDone[r.key]===undefined;});ok(L.length>=12&&!bad.length,'этапы NASCAR 1980 из журнала — те же этапы календаря: '+L.length+(bad.length?', не те: '+bad.map(r=>r.name).slice(0,3).join('; '):''));
+   ok((s.dc82.p80_1318||[]).filter(x=>x[5]===1980).length>=10,'старты Грана 1980 года — в его календаре: '+(s.dc82.p80_1318||[]).filter(x=>x[5]===1980).length+' (в журнале — 15)');}
   const may=RACES.filter(r=>r.y===1980&&r.m===4);ok(may.length>=2&&may.every(r=>!raceOpen(r,s)),'майские гонки в апреле не открыты: '+may.length);
   const m0=new Set(Object.keys(s.raceDone));s.tm.auto=true;s.tm.cap=1e9;step();G.pending=[];
   const went=Object.keys(G.raceDone).filter(k=>!m0.has(k)).map(raceByKey);ok(went.every(r=>r&&r.y===1980&&r.m===3),'ход апреля: ни одной гонки мая ('+went.length+' проведено)');

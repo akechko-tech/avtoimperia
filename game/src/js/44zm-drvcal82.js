@@ -134,7 +134,7 @@ function needLine82(s){if(!s||s.mode==='racer')return '';const out=[];[0,1].forE
     (s.drivers||[]).forEach(id=>{const d=drv82(id);if(!d)return;const n=drvYear82(s,id,s.y).length,t=`<p class="small muted">${esc([discLine82(d,s.y),`стартов в ${s.y} году — ${n} из ${yLim82(s,id,s.y)}`,tiredTxt82(s,id)].filter(Boolean).join(' · '))}</p>`,a=`data-act="fire" data-k="${id}">Уволить</button></div>`;r=r.replace(a,a+t);});return r;}catch(e){errQuiet(e);return h;}};}
 
 /* ---------- старые партии: старты этого и прошлого года — в календарь пилотов ---------- */
-function dcMigrate82(s){if(!s||s.dcm82||s.mode==='racer')return;s.dcm82=1;(s.raceLog||[]).forEach(r=>{if(r.drv&&RU82_WAS[r.drv])r.drv=RU82_WAS[r.drv];});const by=new Map();DRIVERS.forEach(d=>{const o=by.get(d.n);if(!o||(s.drivers||[]).includes(d.id)||d.sk>o.sk&&!(s.drivers||[]).includes(o.id))by.set(d.n,d);});
+function dcMigrate82(s){if(!s||s.dcm82||s.mode==='racer')return;s.dcm82=1;(s.raceLog||[]).forEach(r=>{if(r.drv&&RU82_WAS[r.drv])r.drv=RU82_WAS[r.drv];});const by=new Map();DRIVERS.forEach(d=>[d.n,d.lat82].forEach(n=>{if(!n)return;const o=by.get(n);if(!o||(s.drivers||[]).includes(d.id)||d.sk>o.sk&&!(s.drivers||[]).includes(o.id))by.set(n,d);}));
   (s.raceLog||[]).filter(r=>r.y>=s.y-1&&r.cls!=='moto').forEach(r=>{const rc=raceByKey(r.key);if(!rc)return;const d=by.get(r.drv),id=d?d.id:/^Вы/.test(r.drv||'')?'me':null;if(id)dcAdd82(s,id,rc);});}
 {const m0=migrate;migrate=function(){const s=m0.apply(this,arguments);try{if(s&&s.y){dcMigrate82(s);unretire82(s);}}catch(e){errQuiet(e);}return s;};}
 // каждый месяц: старое — прочь, ушедшие — из состава
