@@ -22,6 +22,8 @@ function musAcc82(n){return String(n||'').replace(/^«Марсельеза»/,'�
 function wheelMe82(r){return !!(r&&r.player&&(r.drvId==='me'||(!r.drvId&&r.drv==='Вы')));}
 function wheel82(s,r,none){return wheelMe82(r)?(meHead82(s)+' лично'):((r&&r.drv)||none||'Пилот компании');}
 // имя хозяина в этом году: преемник, если он уже во главе (82.37 п. 1: в 1965 году это не Генри Форд-старший)
-function meHead82(s){try{if(s&&!s.racer&&s.succ80&&s.succ80.name)return s.succ80.name;}catch(e){errQuiet(e);}const P=PIONEERS[s.pioneer];return P&&P.name==='Свой персонаж'?`Хозяин «${s.company}»`:(P&&P.name)||s.company;}
+function wheelSub82(r){return wheelMe82(r)?meHead82(G):((r&&r.drv)||'пилот');}   // в кубке и торжестве — имя, а не «вы за рулём» (82.37 п. 3)
+function meHead82(s){try{if(s&&!s.racer&&typeof headNow82==='function'){const h=headNow82(s);if(!h.f&&h.n)return h.n;}   // глава года — 43b2a-head82.js («календарь и серии»)
+  if(s&&!s.racer&&s.succ80&&s.succ80.name)return s.succ80.name;}catch(e){errQuiet(e);}const P=PIONEERS[s.pioneer];return P&&P.name==='Свой персонаж'?`Хозяин «${s.company}»`:(P&&P.name)||s.company;}
 // имя в кавычках: свои кавычки внутри — „лапки“ («ВАЗ-2101 „Жигули“»)
 function qName82(n){return '«'+String(n||'').replace(/«/g,'„').replace(/»/g,'“')+'»';}
