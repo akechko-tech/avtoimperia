@@ -69,10 +69,16 @@ function indyN82(y){return y<1912?40:y<1919?24:y<1933?30:33;}
 // классические гонки чемпионата марок и мирового ралли: Ле-Ман, Себринг, Дейтона, «Тарга», «Милле Милья», Нюрбургринг; Сафари — поле своего чемпионата
 function FCL82(rc){if(!rc||rc.ser81||rc.match||rc.dx)return '';if(rc.y>=1953&&/^(lemans|sebring|daytona24|targa|mille|nurb1000)$/.test(rc.id))return 'wsc';if(rc.y>=1973&&rc.id==='safari')return 'wrc';return '';}
 let LIVE82=0,FRC82=null;
+// победы марок в этапах серии в этом году — сила завода в гонках на выносливость (Porsche 1970 года — 9 из 10, а в «Формуле-1» её нет)
+const WSW82=new Map();
+function wsWins82(id,y){const k=id+'|'+y;let W=WSW82.get(k);if(W)return W;W={_n:0};(SER81_BY[k]||[]).forEach(i=>{const m=String(SER81_R[i][11]||'').trim();if(!m)return;const n=typeof mkClean82==='function'?mkClean82(m):m;W[n]=(W[n]||0)+1;W._n++;});WSW82.set(k,W);return W;}
 // завод в этот год класс пропустил (Ferrari — спорткары 1968 года, 43d2-duel80.js) — и частники на его машинах в поле не выходят
 function skip82(mk,rc){return RACE_TEAMS.some(t=>t.n===mk&&t.from<=rc.y&&t.to>=rc.y&&(t.skip||[]).some(k=>rc.y>=k.y[0]&&rc.y<=k.y[1]&&(k.t&&k.t.includes(rc.t)||k.ids&&k.ids.includes(rc.id))));}
 // команды гонки: по одной записи на машину
-function fld82(rc,s,nTeam){if(!rc)return null;let P=null,y=rc.y;if(rc.ser81)P=serPeople82(rc.ser81,y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2-discPen82(x.d,rc)}));else if(f1Is82(rc))P=f1People82(y);else if(FCL82(rc)){const w=FCL82(rc),T0=RACE_TEAMS.filter(t=>t.from<=y&&t.to>=y);P=serPeople82(w,Math.min(y,SER81_DEF[w].y1)).map(x=>{const t=T0.find(q=>q.n===x.mk);return {d:x.d,mk:x.mk,str:(t?t.str*[1.02,1,.97,.93][Math.min(3,x.rk-1)]:(RKS82[x.rk]||.85)*.97)+(x.d.sk-.8)*.15};});}
+function fld82(rc,s,nTeam){if(!rc)return null;let P=null,y=rc.y;if(rc.ser81)P=serPeople82(rc.ser81,y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2-discPen82(x.d,rc)}));else if(f1Is82(rc))P=f1People82(y);else if(FCL82(rc)){const w=FCL82(rc),T0=RACE_TEAMS.filter(t=>t.from<=y&&t.to>=y);
+    // сила: завод — три лучшие машины марки; остальные — частники на её машинах; гонщик марки игрока садится к другим уже частником
+    const W=wsWins82(w,y),KM=mk=>W[mk]?1.04+.16*Math.sqrt(W[mk]/W._n):T0.some(q=>q.n===mk)?.97:0;P=serPeople82(w,Math.min(y,SER81_DEF[w].y1)).map(x=>({d:x.d,mk:x.mk,rk:x.rk,own:own82(x.mk,s)}));const CN={};
+    P.sort((a,b)=>a.rk-b.rk||b.d.sk-a.d.sk).forEach(x=>{const n=CN[x.mk]=(CN[x.mk]||0)+1,k=KM(x.mk),w0=k&&!x.own?k*[1.02,1,.97,.93][Math.min(3,x.rk-1)]:(RKS82[x.own?3:x.rk]||.85)*.97;x.str=w0*(n>5?.92:n>3?.95:1)+(x.d.sk-.8)*.15;});}
   else if(rc.id==='indy'&&y>=1911)P=indy82(y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2}));if(P)P=P.filter(x=>!skip82(x.mk,rc));if(!P||!P.length)return null;
   const IN=rc.id==='indy'&&!rc.ser81,CL=FCL82(rc),N=rc.ser81?serSize82(rc.ser81,y):IN?indyN82(y):CL?serSize82(CL,y):P.length,mine=new Set(s&&s.drivers||[]),mks=rc.ser81||IN||CL?serMakes82(rc.ser81||CL||'champ',y).filter(m=>!own82(m,s)&&!skip82(m,rc)):[];
   const T=P.filter(x=>!mine.has(x.d.id)&&!(s&&aiOut(s,x.d.id))).map((x,i)=>{let mk=x.mk;if(own82(mk,s)){if(!rc.ser81&&!IN&&!CL)return null;mk=mks.length?mks[i%mks.length]:'Частная машина';}
@@ -134,3 +140,7 @@ function serNoCar82(s,id,y){const L=(s.models||[]).filter(m=>m.status==='prod'&&
 function champShort82(id,y){return id==='aaa'||id==='champ'?(y>=1979?'CART':y>=1956?'USAC':'AAA'):CHAMPS[id].short;}
 {const C=CHAMPS.aaa;if(C){const h0=C.has,n0=C.name,t0=C.title,r0=C.rules;C.has=rc=>h0(rc)&&!(rc.y>=1950&&rc.id!=='indy'&&(WC_IDS[rc.y]||[]).includes(rc.id))&&!(rc.y>=1950&&(rc.id==='usgp'||/^Гран-при/.test(rc.name||'')));
     C.name=y=>y>=1979?'Чемпионат CART':n0(y);C.title=y=>y>=1979?`Чемпион CART ${y}`:t0(y);}}
+// боксы: в сериях и на «Инди» у каждой машины свой бокс (восемь Eagle одной «марки» — восемь команд; с одним боксом на марку они запирали пит-лейн),
+// в гонках на выносливость — по боксу на две машины завода; в «Формуле-1» — как было, на команду
+{const f0=plTeam81;plTeam81=function(c){const k=f0.apply(this,arguments);try{const rc=typeof R!=='undefined'&&R&&R.rc;if(!rc||c.you||c.priv||f1Is82(rc)||!(rc.ser81||rc.id==='indy'||FCL82(rc)))return k;
+    return rc.ser81==='wsc'||FCL82(rc)==='wsc'?k:k.replace(/#\d+$/,'')+'#'+c.num;}catch(e){errQuiet(e);return k;}};}

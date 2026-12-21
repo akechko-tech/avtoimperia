@@ -46,9 +46,9 @@ let LEG82_STEP=0;
    media.ford.com («Ford 1966 Le Mans release»), motorsportmagazine.com («Fordissimo», 2006; «Ford’s first Le Mans win», 2016).
    race.rel — доля, с которой машина сценария доезжает «24 часа» сверх обычного расчёта, по годам; на гонке короче — степень от дистанции
    (1 000 км Нюрбургринга — около 0,6). Доводка гонками (md.rr, 43-season.js) прибавляет к 1965 году до rrK — победа возможна, но редка. */
-{const L=legById('gt40');if(L&&L.race){L.race.rel=[[1964,0.05],[1965,0.08],[1966,1]];L.race.rrK=0.04;L.race.relKm=4800;
+{const L=legById('gt40');if(L&&L.race){L.race.rel=[[1964,0.05],[1965,0.055],[1966,1]];L.race.rrK=0.04;L.race.relKm=4800;
   // 1966 год: победа — в большинстве партий, а не наверняка
-  L.race.k={'lemans-1965':0.92,'lemans-1966':1.15,'lemans-1967':1};L.race.kRc={'lemans-1965':1.05,'lemans-1966':0.98,'lemans-1967':0.86};
+  L.race.k={'lemans-1964':1,'lemans-1965':0.92,'lemans-1966':1.15,'lemans-1967':1};L.race.fld={'lemans-1964':1,'lemans-1965':0.97,'lemans-1966':0.945,'lemans-1967':0.895};
   L.race.relWhy={1964:'коробки передач Colotti не держат сутки, тормоза перегреваются',1965:'коробка, сцепление и прокладки головок блока сдают к седьмому часу',1966:''};
   L.story='Апрель 1964 года. Феррари сорвал сделку с Фордом в последний день, и Генри Форд II решил побить его в Ле-Мане. В Британии строят GT40: она быстра, но не доезжает — в 1964 и 1965 годах все машины сошли. Чтобы победить в 1966-м, доводите её гонками на выносливость.';}}
 function legRel82(s,rc,md){const L=legRaceOf(s),T=L&&L.race.rel;if(!T||!md||!md.legRace||!rc||!['endurance','road','circuit'].includes(rc.t)||!(rc.km>=500))return 1;
@@ -71,11 +71,25 @@ if(typeof RACE_FAIL_PART!=='undefined')Object.assign(RACE_FAIL_PART,{'прокл
     const what=pick(V.y<1965?['коробка передач','коробка передач','тормоза','подвеска']:['коробка передач','сцепление','прокладка головки блока','прокладка головки блока']);
     (c.stopLog||(c.stopLog=[])).push(what);c.dnf=what;c.thr=0;rMsgT(`${c.player?'':(c.drvName||c.label)+': '}СХОД — ${what}`,2.5);return;}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 {const f0=legTip;legTip=function(s,L){const h=f0.apply(this,arguments);try{const T=L&&L.race&&L.race.rel;if(T&&!s.leg.done){const x=T.filter(q=>s.y>=q[0]).pop();if(x&&x[1]<1)return `Помощник: «${L.race.car}» быстра, но не доведена — ${(L.race.relWhy||{})[s.y]||'долгую гонку не держит'}. Доводите её гонками на выносливость (1 000 км Нюрбургринга, «Тарга Флорио», Ле-Ман): к 1966 году она должна держать сутки.`;}}catch(e){errQuiet(e);}return h;};}
-// заводская программа (race.k) — только машине сценария: «Мустанг» и фургон в той же заявке её не получают
-{const f0=mgrPerf;mgrPerf=function(s,rc,e,md){const v=f0.apply(this,arguments);try{const L=legRaceOf(s);const k=L&&L.race.car&&L.race.k&&rc&&L.race.k[rc.key];if(!k||!md)return v;
+// заводская программа — только машине сценария: «Мустанг» и фургон в той же заявке её не получают.
+// Сила программы — от поля гонки: c = race.fld[гонка] — во сколько раз машина сценария с пилотом 0,9 и без своей доводки сильнее лучшего соперника
+// этой гонки. Раньше стояла постоянная прибавка (race.k), и каждая правка состава поля или машины (0.82: составы по истории, Mk II, Mk IV) сбивала
+// замер: Ле-Ман 1966 года выигрывался то всегда, то в половине партий. Доводка, пилоты и отдел игрока действуют сверх этого.
+const LEG82_F=new Map();
+function legField82(s,rc){const key=rc.key+'|'+mi(s)+'|'+(s.raceLog||[]).length+'|'+raceHeat(s).toFixed(3);if(LEG82_F.has(key))return LEG82_F.get(key);if(LEG82_F.size>60)LEG82_F.clear();LEG82_F.set(key,0);
+  const r0=Math.random,rnd=mulberry32(hashStr('leg82|'+rc.key));let sum=0,n=0;Math.random=rnd;
+  try{const hw=histWinnerTeam(rc,fieldTeams(rc,s,3)),hk=typeof hwK82==='function'&&hw?hwK82(hw):1.12;
+    for(let i=0;i<5;i++){let m=0;raceField(rc,s,3,[]).forEach(e=>{if(!e||e.you||e.priv||e.cls==='moto')return;const isHw=hw&&(hw.t82?!!hw.d82&&e.drvName===hw.d82.n:e.name===hw.n);m=Math.max(m,(e.pw||1)*(isHw?hk:1));});if(m>0){sum+=m;n++;}}}
+  catch(e){errQuiet(e);}finally{Math.random=r0;}
+  // сложность игры в поле уже есть (DIF().race): программа покрывает её наполовину — на «Магнате» победа 1966 года примерно в каждой третьей партии
+  const v=n?sum/n*Math.sqrt(0.96/DIF().race):0;LEG82_F.set(key,v);return v;}
+let LEG82_REF=0;
+{const f0=mgrPerf;mgrPerf=function(s,rc,e,md){const v=f0.apply(this,arguments);if(LEG82_REF)return v;try{const L=legRaceOf(s);const k=L&&L.race.car&&L.race.k&&rc&&L.race.k[rc.key];if(!k||!md)return v;
     if(!md.legRace)return (s.models||[]).some(m=>m.legRace)?v/k:v;
-    // машина с паспортом программы (Mk II, Mk IV) сильнее прежнего автоподбора — прибавка программы своя (kRc)
-    const q=md.rc82&&L.race.kRc&&L.race.kRc[rc.key];if(q)return v/k*q;}catch(_){errQuiet(_);}return v;};}
+    const c=L.race.fld&&L.race.fld[rc.key],F=c&&legField82(s,rc);if(!F)return v;
+    // эталон: та же машина без гоночной доводки и оснащения отдела, лёгкая подготовка, пилот 0,9 (у неизвестного пилота игра берёт 0,6)
+    LEG82_REF=1;let r=0;try{r=f0.call(this,s,rc,{drv:'__ref82',prep:1,tyre:'hard',gear:0},Object.assign({},md,{rp:0}));}finally{LEG82_REF=0;}
+    r=r/Math.pow(kitK(s,'pw')||1,1.6)/(0.8+0.4*(0.6+kitAdd(s,'sk')-0.5))*0.96;return r>0?v*c*F/r:v;}catch(_){errQuiet(_);}return v;};}
 // помощник в гонке из цели выставляет команду на машинах сценария (в Ле-Мане 1966 года Ford привёз восемь Mk II), а не один GT40 с «Мустангом» и фургоном
 {const f0=managerPlan;managerPlan=function(s,rc){const M=f0.apply(this,arguments);try{const L=legRaceOf(s);if(!L||!L.race.car||!M||!M.entries.length||!legGoalRace(L,rc.key))return M;
     // программа выпускает следующую машину (Mk II, Mk IV — 60t8-scencars82.js): едет лучшая из них
@@ -107,3 +121,10 @@ const LEG82_PAPER={
   ind10:'Январь 1910 года, Спрингфилд. Indian — 6 137 мотоциклов за год, лучшие гонщики и рекорды треков. В Милуоки растёт Harley-Davidson.',
   honda58:'Август 1958 года. Хонда выпускает Super Cub — мотоцикл, который ведёт одной рукой разносчик лапши. В Америке покупают тяжёлые машины, мотоцикл там — для хулиганов.'};
 {const f0=legBrief;legBrief=function(L){const o=f0.apply(this,arguments);try{const t=L&&LEG82_PAPER[L.id];if(o&&t&&o.text.includes(L.story))o.text=o.text.replace(L.story,()=>t);}catch(e){errQuiet(e);}return o;};}
+/* 82.34 п. 2: сценарий — о спортивных прототипах. Помощник на следующий год записывает команду только в их серии (race.series); NASCAR, USAC,
+   «Формула-1» — отдельное решение игрока. Без этого помощник (rhSer82, 44zn-serlim82.js) брал «Форду» 1964 года NASCAR: 86 стартов за три сезона
+   против 13 в гонках прототипов. */
+{for(const id of ['gt40','fer64']){const L=legById(id);if(L&&L.race)L.race.series=['wsc','canam'];}}
+let LEG82_SER=null;
+if(typeof rhSer82==='function'){{const f0=ser81Avail;ser81Avail=function(){const L=f0.apply(this,arguments);return LEG82_SER&&Array.isArray(L)?L.filter(id=>LEG82_SER.includes(id)):L;};}
+  {const f0=rhSer82;rhSer82=function(s){const L=legRaceOf(s);LEG82_SER=(L&&L.race.series)||null;try{return f0.apply(this,arguments);}finally{LEG82_SER=null;}};}}

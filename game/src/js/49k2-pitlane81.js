@@ -14,13 +14,13 @@ function pl3Chunk81(S,lit){const T=R3.T,P=T.pl;if(!P)return;const W=T.W,sd=P.sd,
     const clampS=s=>clamp(s,P.s0,P.s1);
     if(P.form==='lane'){
       // покрытие обеих полос
-      const edges=(i,s)=>{const d=plD81(P,clampS(s)),lo=Math.max(W/2-0.05,d-P.lw),hi=Math.max(lo+0.5,d+P.lw);return [lo,(lo+d)/2,d,(d+hi)/2,hi];};
+      const edges=(i,s)=>{const d=plD81(P,clampS(s)),lo=Math.max(W/2-0.05,d-P.lw),hi=Math.max(lo+0.05,d+P.lw),m=clamp(d,lo,hi);return [lo,(lo+m)/2,m,(m+hi)/2,hi];};/* 0.82: у выезда ось дорожки уже на полотне — лента не заходит на трассу (в Монце лежала до осевой) */
       const ra=edges(A.i,sa).map(o=>pl3P81(A.i,sd*o)),rb=edges(B.i,sb).map(o=>pl3P81(B.i,sd*o));
       lit.e[3]=txLay(T.rc.y>=1950?'concrete':'cobble',0);mbGrid(lit,[ra,rb],null,T.rc.y>=1960?[92,92,96]:[150,147,140],MID.stone);lit.e[3]=0;
       // белая линия по внешнему краю и прерывистая между полосами
       const ln=(oa,ob,w,col)=>mbGrid(lit,[[pl3P81(A.i,sd*oa,0.012),pl3P81(A.i,sd*(oa+w),0.012)],[pl3P81(B.i,sd*ob,0.012),pl3P81(B.i,sd*(ob+w),0.012)]],null,col,MID.matte);
       const da=plD81(P,clampS(sa)),db=plD81(P,clampS(sb));
-      ln(da+P.lw-0.25,db+P.lw-0.25,0.12,[236,232,222]);
+      if(da+P.lw>W/2+0.3&&db+P.lw>W/2+0.3)      ln(da+P.lw-0.25,db+P.lw-0.25,0.12,[236,232,222]);
       if(sa>P.sIn&&sb<P.sOut0&&(Math.floor(sa/4)%2===0))ln(da-0.06,db-0.06,0.12,[236,232,222]);
       // стенка: бетон высотой ~1 м (на прямой боксов), с 1965 года верх белый
       const wa=T.plWall[A.i],wb=T.plWall[B.i];
