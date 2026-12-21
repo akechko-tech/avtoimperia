@@ -1,0 +1,243 @@
+карта	объектов	трасса на месте, %	трибун	отбойник, м (слева/справа)	гравий, м (слева/справа)	итог
+avus	540					нет круга в игре
+gueux	543	0				нынешняя трасса идёт не там — правило эпохи
+indy	400	86	15	2668/2540	292/0	ок
+m81_gueux_1953	108	0				нынешняя трасса идёт не там — правило эпохи
+m81_gueux_1954	108	0				нынешняя трасса идёт не там — правило эпохи
+m81_imola_1980	384	100	12	424/1648	936/1208	ок
+m81_monaco_1929	267	19				нынешняя трасса идёт не там — правило эпохи
+m81_monaco_1955	267	18				нынешняя трасса идёт не там — правило эпохи
+m81_monaco_1973	273	21				нынешняя трасса идёт не там — правило эпохи
+m81_monaco_1976	276	21				нынешняя трасса идёт не там — правило эпохи
+m81_monaco_1986	277	22				нынешняя трасса идёт не там — правило эпохи
+m81_monza_1948	183	87	36	1272/560	1248/364	ок
+m81_monza_1955	189	93	35	2368/44	1644/396	ок
+m81c_baires	93	100	19	268/364	0/0	ок
+m81c_brands	162	100	5	0/276	1104/140	ок
+m81c_charade	16	100	1	0/0	0/0	ок
+m81c_daytona	131	100	3	1916/3248	0/0	ок
+m81c_dijon	125	100	0	3060/2136	0/496	ок
+m81c_fuji	131	100	2	0/0	200/80	ок
+m81c_hockenheim	441	97	1	3140/2896	940/524	ок
+m81c_interlagos	342	100	4	0/352	0/0	ок
+m81c_jacarepagua	171	0				нынешняя трасса идёт не там — правило эпохи
+m81c_magny	130	100	20	3480/3032	1420/1664	ок
+m81c_nurb	327	100	10	3920/3396	1444/708	ок
+m81c_ricard	244	100	12	3604/3532	0/0	ок
+m81c_sarthe32	863	31	23	2868/3168	1288/700	ок
+m81c_sarthe72	912	44	23	4168/4728	1812/1380	ок
+m81c_sarthe90	915	46	23	4376/4936	2016/1568	ок
+m81c_sebring	132	100	0	4696/5460	0/0	ок
+m81c_silverstone	456	94	18	1292/2196	2084/1064	ок
+m81c_spa	402	100	6	4344/5744	1584/1832	ок
+m81c_suzuka	364	100	25	3000/2780	1288/1816	ок
+m81c_watkins	114	100	10	1736/1064	0/0	ок
+m81c_zolder	136	87	2	0/0	280/992	ок
+m81r_aindiab	547	0				нынешняя трасса идёт не там — правило эпохи
+m81r_alemannenring	159	0				нынешняя трасса идёт не там — правило эпохи
+m81r_bathurst_1938	217	0				нынешняя трасса идёт не там — правило эпохи
+m81r_bathurst_1987	218	0				нынешняя трасса идёт не там — правило эпохи
+m81r_belle_isle_1992	116	0				нынешняя трасса идёт не там — правило эпохи
+m81r_boavista	3283	0				нынешняя трасса идёт не там — правило эпохи
+m81r_bremgarten	417	0				нынешняя трасса идёт не там — правило эпохи
+m81r_burke_lakefront_1990	50	0				нынешняя трасса идёт не там — правило эпохи
+m81r_crystal_palace	196	3				нынешняя трасса идёт не там — правило эпохи
+m81r_detroit_1983	258	0				нынешняя трасса идёт не там — правило эпохи
+m81r_diepholz_1992	19	0				нынешняя трасса идёт не там — правило эпохи
+m81r_galvez2	93	100	22	264/344	0/0	ок
+m81r_long_beach_1984	126	12				нынешняя трасса идёт не там — правило эпохи
+m81r_long_beach_1987	126	12				нынешняя трасса идёт не там — правило эпохи
+m81r_long_beach_1992	121	13				нынешняя трасса идёт не там — правило эпохи
+m81r_long_beach_1999	139	11				нынешняя трасса идёт не там — правило эпохи
+m81r_macau_guia	593	0				нынешняя трасса идёт не там — правило эпохи
+m81r_magione_1973	65	98	1	780/804	264/408	ок
+m81r_magione_1994	93	100	2	1328/1436	488/492	ок
+m81r_mantorp	61	100	0	0/0	340/368	ок
+m81r_monsanto	127	1				нынешняя трасса идёт не там — правило эпохи
+m81r_pau	673	7				нынешняя трасса идёт не там — правило эпохи
+m81r_pedralbes	730	0				нынешняя трасса идёт не там — правило эпохи
+m81r_rabelov	17	0				нынешняя трасса идёт не там — правило эпохи
+m81r_rouen52	18	0				нынешняя трасса идёт не там — правило эпохи
+m81r_rouen57	49	0				нынешняя трасса идёт не там — правило эпохи
+m81r_sudschleife	217	4				нынешняя трасса идёт не там — правило эпохи
+m81r_surfers_street	335	0				нынешняя трасса идёт не там — правило эпохи
+m81r_toronto	218	0				нынешняя трасса идёт не там — правило эпохи
+m81r_wunstorf	40	0				нынешняя трасса идёт не там — правило эпохи
+m81s_100_meilen_von_brunn_automotodrom_brno	352	100	0	4752/4856	1400/2028	ок
+m81s_24_hours_of_spa	399	100	6	4008/5136	1548/1784	ок
+m81s_24_hours_of_spa_6970	399	100	5	4028/5188	1556/1776	ок
+m81s_aci_vallelunga_circuit_3230	168	100	1	532/1368	316/1816	ок
+m81s_aintree_motor_racing_circuit	178	100	0	0/0	0/24	пусто — правило эпохи
+m81s_alabama_international_motor_speedway	35	100	0	0/0	0/0	пусто — правило эпохи
+m81s_albacete	44	100	4	0/40	856/1836	ок
+m81s_albany_saratoga_speedway	10	100	1	0/0	0/0	ок
+m81s_altamont_schenectady_fairgrounds	50	0				нынешняя трасса идёт не там — правило эпохи
+m81s_anderstorp	22	100	0	0/0	0/0	пусто — правило эпохи
+m81s_atlanta_international_raceway	19	56	0	0/0	0/0	пусто — правило эпохи
+m81s_atlanta_international_raceway_3910	23	100	0	0/0	0/0	пусто — правило эпохи
+m81s_autodrome_de_linas_monthlery_7780	140	100	0	492/0	52/52	ок
+m81s_autodromo_del_levante	32	100	1	0/0	0/0	ок
+m81s_autodromo_di_pergusa	110	100	1	0/4	0/0	ок
+m81s_autodromo_enzo_e_dino_ferrari	382	100	11	1644/464	1228/972	ок
+m81s_autodromo_nazionale_monza	180	100	36	1088/600	1716/316	ок
+m81s_autodromo_riccardo_paletti	11	100	0	0/0	0/0	пусто — правило эпохи
+m81s_autopolis	103	100	1	0/0	764/1092	ок
+m81s_barbagallo_raceway	13	100	0	96/1212	0/0	ок
+m81s_barcelona_catalunya	180	100	15	0/0	2368/1296	ок
+m81s_bergischer_lowe_circuit_zolder	134	100	3	0/0	380/980	ок
+m81s_bloomsburg_fairgrounds	77	0				нынешняя трасса идёт не там — правило эпохи
+m81s_bowman_gray_stadium	13	100	0	0/0	0/0	пусто — правило эпохи
+m81s_brainerd	25	100	7	0/0	0/0	ок
+m81s_bristol_international_raceway	11	100	0	0/0	0/0	пусто — правило эпохи
+m81s_bryar_motorsports_park	84	100	3	976/1692	0/0	ок
+m81s_calafat_3250	38	100	0	0/0	0/0	пусто — правило эпохи
+m81s_calder_park_raceway	33	100	2	1252/0	36/0	ок
+m81s_calder_park_raceway_2300	44	100	2	0/1768	64/112	ок
+m81s_charade_circuit	16	100	0	0/0	0/0	пусто — правило эпохи
+m81s_charlotte_3630	57	100	2	0/764	0/0	ок
+m81s_charlotte_3680	56	100	1	0/868	0/0	ок
+m81s_charlotte_fairgrounds	23	100	0	0/0	0/0	пусто — правило эпохи
+m81s_charlotte_motor_speedway	52	100	0	636/0	0/0	ок
+m81s_charlotte_motor_speedway_2770	21	100	0	0/0	0/0	пусто — правило эпохи
+m81s_circuit_d_albi_3580	184	100	0	0/0	168/316	ок
+m81s_circuit_de_croix_en_ternois	13	100	0	0/0	404/344	ок
+m81s_circuit_de_dijon_prenois	123	100	1	1956/3052	492/0	ок
+m81s_circuit_de_dijon_prenois_3710	129	100	0	3488/2656	0/488	ок
+m81s_circuit_de_nevers_magny_cours_4440	130	100	18	3032/3388	1644/1404	ок
+m81s_circuit_de_nogaro_3510	78	100	0	1780/1508	0/0	ок
+m81s_circuit_du_val_de_vienne_3760	86	100	0	1700/352	732/176	ок
+m81s_circuit_mont_tremblant	134	100	0	3572/3900	712/144	ок
+m81s_circuit_paul_ricard	199	100	10	1832/2232	0/0	ок
+m81s_circuit_trois_rivieres	41	10				нынешняя трасса идёт не там — правило эпохи
+m81s_circuito_de_jerez	121	100	13	2064/1344	1616/1656	ок
+m81s_circuito_del_jarama	86	100	5	0/376	0/0	ок
+m81s_circuito_do_estoril_4350	394	100	11	3764/3348	1128/1528	ок
+m81s_croft_circuit	72	100	0	432/2696	0/0	ок
+m81s_davenport_speedway	19	100	0	0/0	0/0	пусто — правило эпохи
+m81s_daytona	96	100	0	228/420	0/0	ок
+m81s_daytona_5740	130	100	3	3656/2084	0/0	ок
+m81s_daytona_5760	130	100	3	3620/2072	0/0	ок
+m81s_daytona_international_speedway	119	100	5	2852/1432	0/0	ок
+m81s_donington_park	122	100	0	488/1084	1308/228	ок
+m81s_donington_park_3990	138	100	0	576/1520	1412/276	ок
+m81s_duquoin_state_fairgrounds	1	100	0	0/0	0/0	пусто — правило эпохи
+m81s_eastern_creek_raceway	91	100	0	3032/3068	164/720	ок
+m81s_falkenberg	15	100	0	180/0	0/0	пусто — правило эпохи
+m81s_firebird_1990	4	100	0	0/0	0/0	пусто — правило эпохи
+m81s_five_flags_speedway	4	100	0	0/0	0/0	пусто — правило эпохи
+m81s_fonda_speedway	23	100	1	0/0	0/0	ок
+m81s_fuji	131	100	2	0/0	196/80	ок
+m81s_gateway_international_raceway	65	100	0	0/280	0/0	ок
+m81s_goodwood_circuit	173	100	7	336/20	64/80	ок
+m81s_greenville_pickens_speedway	2	100	0	0/0	0/0	пусто — правило эпохи
+m81s_hallett	141	100	3	1312/1176	0/0	ок
+m81s_heartland_park	28	100	1	0/0	0/0	ок
+m81s_hickory_speedway	3	100	0	0/0	0/0	пусто — правило эпохи
+m81s_hockenheimring	360	100	1	1660/2016	588/236	ок
+m81s_homestead_miami_speedway	82	100	0	1044/1880	0/0	ок
+m81s_hungaroring_4360	89	100	15	32/944	84/84	ок
+m81s_indiana_state_fairgrounds_1670	42	100	1	0/0	0/0	ок
+m81s_indianapolis_motor_speedway	381	100	14	2896/2072	284/0	ок
+m81s_indianapolis_raceway_park	8	100	1	0/0	0/0	ок
+m81s_jefco_speedway	8	100	1	672/0	0/0	ок
+m81s_karlskoga_gellerasen_2460	64	100	3	352/960	0/0	ок
+m81s_kinnekulle	14	100	0	0/0	0/0	пусто — правило эпохи
+m81s_knockhill	99	100	4	400/268	280/888	ок
+m81s_laguna_seca	136	100	6	2980/3164	0/188	ок
+m81s_lakeside	74	100	0	2220/1420	84/0	ок
+m81s_langley_field_speedway	42	100	0	0/0	0/0	пусто — правило эпохи
+m81s_las_vegas_motor_speedway	18	4				нынешняя трасса идёт не там — правило эпохи
+m81s_las_vegas_motor_speedway_3120	24	100	0	0/0	0/0	пусто — правило эпохи
+m81s_las_vegas_motor_speedway_3500	24	100	0	0/0	0/0	пусто — правило эпохи
+m81s_lime_rock	52	100	0	0/184	0/0	пусто — правило эпохи
+m81s_mallala_motor_sport_park	56	100	2	1524/280	132/0	ок
+m81s_mallory_park	82	100	0	440/248	224/0	ок
+m81s_martinsville_speedway	30	100	1	676/0	0/0	ок
+m81s_memphis	11	100	1	0/792	0/0	ок
+m81s_mexico_city	259	100	20	1964/3532	0/0	ок
+m81s_meyer_speedway	50	27	0	48/52	88/0	ок
+m81s_michigan_international_speedway_4880	28	100	1	0/0	0/0	ок
+m81s_mid_ohio	83	100	2	2148/3008	420/460	ок
+m81s_middle_georgia_raceway	30	100	0	0/0	0/0	пусто — правило эпохи
+m81s_mine	3	100	0	0/0	0/0	пусто — правило эпохи
+m81s_misano_adriatico	86	96	5	0/0	0/0	ок
+m81s_montgomery_speedway	1	100	0	0/0	0/0	пусто — правило эпохи
+m81s_monza_5750	181	100	36	584/1104	316/1700	ок
+m81s_mosport	35	100	0	432/1160	0/0	ок
+m81s_mugello	80	100	9	0/0	0/0	ок
+m81s_nashville_speedway	10	75	0	0/0	0/0	пусто — правило эпохи
+m81s_nazareth_speedway	16	100	0	0/0	0/0	пусто — правило эпохи
+m81s_new_hampshire_international_speedway	79	100	2	884/1176	0/0	ок
+m81s_north_carolina_motor_speedway	23	58	0	0/0	0/0	пусто — правило эпохи
+m81s_north_wilkesboro_speedway	41	0				нынешняя трасса идёт не там — правило эпохи
+m81s_nurburgring	241	100	5	2464/2468	180/812	ок
+m81s_nurburgring_4590	312	100	10	3220/3468	676/1464	ок
+m81s_nurburgring_5110	327	100	10	3524/3760	624/1376	ок
+m81s_oglethorpe_speedway	14	100	0	0/0	0/0	пусто — правило эпохи
+m81s_old_bridge_stadium	8	29	0	0/0	0/0	пусто — правило эпохи
+m81s_old_dominion_speedway	9	100	0	0/0	0/0	пусто — правило эпохи
+m81s_oulton_park	52	100	0	0/80	132/60	ок
+m81s_oulton_park_3560	65	100	0	8/80	128/56	ок
+m81s_oulton_park_4300	70	100	0	0/396	128/56	ок
+m81s_oxford_plains_speedway	3	100	0	0/0	0/0	пусто — правило эпохи
+m81s_pacific_raceways	34	100	7	0/0	0/0	ок
+m81s_pembrey_circuit	132	100	0	436/1012	0/0	ок
+m81s_phillip_island_grand_prix_circuit	63	100	0	0/560	420/1676	ок
+m81s_phoenix_international_raceway	36	100	0	1420/412	0/0	ок
+m81s_pikes_peak_international_raceway	67	57	0	508/0	0/0	ок
+m81s_pocono	30	100	0	0/0	0/0	пусто — правило эпохи
+m81s_pocono_international_raceway	35	30	0	0/0	0/0	пусто — правило эпохи
+m81s_portland	68	100	9	1356/2192	0/0	ок
+m81s_queensland_raceway	69	100	0	1416/116	740/0	ок
+m81s_rafaela_4740	11	100	1	0/0	0/0	ок
+m81s_richmond_fairgrounds_raceway	29	100	0	0/0	0/0	пусто — правило эпохи
+m81s_ring_knutstorp	14	100	0	0/0	0/0	пусто — правило эпохи
+m81s_road_america	229	100	16	3388/2716	964/224	ок
+m81s_road_america_6470	232	100	15	3392/2680	1044/228	ок
+m81s_road_atlanta	166	100	5	3304/3420	384/132	ок
+m81s_road_atlanta_4130	166	100	5	3280/3448	344/136	ок
+m81s_salzburgring	183	100	2	3920/3380	360/1116	ок
+m81s_sanair_1990	7	8				нынешняя трасса идёт не там — правило эпохи
+m81s_sandown	75	100	0	2452/2488	84/88	ок
+m81s_sears_point	59	100	1	156/0	0/0	ок
+m81s_sears_point_raceway	58	100	1	148/0	0/0	ок
+m81s_sebring_international_raceway	131	100	0	4828/4576	0/0	ок
+m81s_sebring_international_raceway_5860	132	100	0	5304/4292	0/0	ок
+m81s_sedalia	13	100	1	0/0	0/0	ок
+m81s_shangri_la_motor_speedway	19	0				нынешняя трасса идёт не там — правило эпохи
+m81s_sharon_speedway	52	100	5	312/72	0/0	ок
+m81s_silverstone_circuit	206	100	5	1684/96	384/1152	ок
+m81s_snetterton_circuit	51	100	0	0/848	0/0	ок
+m81s_south_boston_speedway	4	100	0	0/0	0/0	пусто — правило эпохи
+m81s_southside_speedway	16	16				нынешняя трасса идёт не там — правило эпохи
+m81s_sportsland_sugo	90	100	2	0/0	0/100	ок
+m81s_summit_point	42	100	0	0/0	0/0	пусто — правило эпохи
+m81s_suzuka	362	100	24	2672/2636	1280/1864	ок
+m81s_suzuka_east_circuit	193	100	10	1556/1236	716/848	ок
+m81s_symmons_plains	35	46	0	1016/696	96/272	ок
+m81s_tar_heel_speedway	3	100	0	0/0	0/0	пусто — правило эпохи
+m81s_thompson_speedway	36	100	4	0/20	0/0	ок
+m81s_thruxton	73	100	0	0/0	0/0	пусто — правило эпохи
+m81s_ti_3680	92	100	5	660/896	416/652	ок
+m81s_tokachi_international_speedway	47	100	6	0/0	164/308	ок
+m81s_twin_ring_motegi	32	0				нынешняя трасса идёт не там — правило эпохи
+m81s_vernon_fairgrounds	46	0				нынешняя трасса идёт не там — правило эпохи
+m81s_virginia_international_raceway	66	100	5	0/0	0/0	ок
+m81s_watkins_glen	99	100	10	1096/1048	0/0	ок
+m81s_watkins_glen_5430	113	100	10	1728/1056	0/0	ок
+m81s_watkins_glen_5450	113	100	10	1624/1096	0/0	ок
+m81s_watkins_glen_international	99	100	10	1064/1148	0/0	ок
+m81s_west_virginia_international_speedway	3	57	0	0/0	0/0	пусто — правило эпохи
+m81s_williams_grove_speedway	17	100	6	0/0	0/0	ок
+m81s_willow_springs_speedway	3	100	0	0/0	0/0	пусто — правило эпохи
+m81s_winton_motor_raceway_2990	65	100	0	68/1384	64/340	ок
+m81s_wisconsin_state_fair_park_speedway	206	100	9	0/512	0/0	ок
+m81s_zandvoort	210	100	1	884/864	196/960	ок
+m81v_aintree	277	47	0	0/0	0/24	пусто — правило эпохи
+m81v_bugatti	336	66	16	2128/1804	956/440	ок
+m81v_nivelles	73	0				нынешняя трасса идёт не там — правило эпохи
+m81v_riverside	585	0				нынешняя трасса идёт не там — правило эпохи
+m81v_zandvoort	510	59	1	424/612	532/36	ок
+monza	182	100	36	1284/576	1748/320	ок
+nurb	467					нет круга в игре
+spa	1495					нет круга в игре

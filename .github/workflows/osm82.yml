@@ -1,0 +1,51 @@
+name: osm82
+# 0.82 · живой заезд, 82.28 п. 2: оборудование автодромов по OpenStreetMap (tools/media/osm82.py). Только из ветки сессии и только
+# по правке программы, списка мест или этого файла; итог — коммит research/0.82/osm в ту же ветку. Нет выгрузки — игра берёт правило эпохи.
+on:
+  push:
+    branches: ['wip-0.82-race']
+    paths: ['tools/media/osm82.py', 'research/0.82/osm/places.txt', '.github/workflows/osm82.yml']
+concurrency:
+  group: osm82
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: wip-0.82-race   # вершина ветки: уже выгруженные места не запрашиваются снова
+      - run: python3 -u tools/media/osm82.py ${{ matrix.k }}/8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osm-${{ matrix.k }}
+          path: research/0.82/osm/*.json
+          if-no-files-found: ignore
+          retention-days: 3
+  save:
+    needs: get
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: wip-0.82-race   # вершина ветки: уже выгруженные места не запрашиваются снова
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: osm-*
+          path: research/0.82/osm
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls research/0.82/osm | wc -l; du -sh research/0.82/osm
+          git add research/0.82/osm
+          git commit -m "OSM: оборудование автодромов ($(ls research/0.82/osm/*.json | wc -l) мест)" || exit 0
+          for k in 1 2 3 4; do git pull --rebase origin wip-0.82-race && git push origin HEAD:wip-0.82-race && exit 0; sleep 8; done; exit 1
