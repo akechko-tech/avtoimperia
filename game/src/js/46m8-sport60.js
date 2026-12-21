@@ -77,10 +77,10 @@ B81_KINDS.miura60=b81Lite(X=>{const {M,S,hi}=X,V=(S.nv?null:b81Var(S)),T=V?V.T:{
   const lxo=vs(34,-0.05,0.06,0),lz=1.52+vs(35,-0.08,0.1,0),nl=T.l==='4round'?2:V?V.pick(36,[1,1,2]):1;
   [-1,1].forEach(sd=>{
     if(lm==='pod'){const xl=sd*(0.6+lxo),y0=Sh.topY(xl,lz)+0.01;s60Pod(M,hi,[xl,y0,lz],0.095*(nl>1?1.2:1),0.3,col,nl);}
-    else if(lm==='flush'){const [p,n]=nose(sd*(0.62+lxo),0.55);b81Lamp(M,p,n,0.085);if(nl>1||T.l==='2round'){const [p2,n2]=nose(sd*(0.4+lxo),0.5);b81Lamp(M,p2,n2,0.065);}}
+    else if(lm==='flush'){const [p,n]=b81Front(Sh,sd*(0.62+lxo),0.55);b81Lamp(M,p,b81Fwd(n),0.085);if(nl>1||T.l==='2round'){const [p2,n2]=b81Front(Sh,sd*(0.4+lxo),0.5);b81Lamp(M,p2,b81Fwd(n2),0.065);}}
     else{const x0=Math.min(sd*0.46,sd*0.82),x1=Math.max(sd*0.46,sd*0.82);b81Patch(M,(u,v)=>Sh.top(u,v),x0,x1,lz-0.12,lz+0.12,hi?4:2,2,0.004,shade(col,-0.18),'paint');
       [lz-0.12,lz+0.12].forEach(z=>b81Rib(M,t=>Sh.top(x0+(x1-x0)*t,z),0,1,4,0.006,0.005,blk,'matte'));[x0,x1].forEach(x=>b81Rib(M,t=>Sh.top(x,lz-0.12+0.24*t),0,1,3,0.006,0.005,blk,'matte'));
-      const [p,n]=nose(sd*0.68,0.5);b81Lamp(M,p,n,0.05,{l:2});}});
+      const [p,n]=b81Front(Sh,sd*0.66,0.48);b81Lamp(M,p,b81Fwd(n),0.05,{l:2});}});
   // бамперки
   const bumpW=(front)=>{const yy=front?0.3:0.38;if(bu==='none')return;const xs=bu==='full'?[[-0.82,0.82]]:[[-0.84,-0.34],[0.34,0.84]];xs.forEach(([a,c])=>{const pts=[];for(let k=0;k<=(hi?8:3);k++){const x=a+(c-a)*k/(hi?8:3),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.03));}b81Tube(M,pts,0.026,chrome,'chrome',hi?8:4);});};
   bumpW(true);bumpW(false);

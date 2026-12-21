@@ -53,6 +53,8 @@ lap80.js t=300
 tracks81.js t=300
 look80.js t=300
 look81.js t=300
+scencars82.js t=300
+dress82look.js t=200   # 0.82: облик оборудования трасс (82.28)
 leg81.js t=300
 sky80.js t=600
 v77.js
@@ -143,6 +145,7 @@ sweep80.js t=900 MONTHS=3
 ui_sweep80.py t=600
 [browser]
 ui_look80.py t=300
+ui_gl82.py t=900
 ui81.py t=600
 ui_sess82.py t=400   # 0.82: перезапуск страницы (82.39)
 ui_title82.py t=300   # 0.82: заглавная мелодия (82.13)
