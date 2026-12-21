@@ -17,11 +17,16 @@ function legendShape(M,S){const P=legendLook(S.lg);if(!P||!M||!M.F.length)return
   const cl=(v,d)=>v&&d>0?Math.max(0.72,Math.min(1.38,v/1000/d)):1,sx=cl(P.wid,wb0-wa),sy=cl(P.hgt,b[1]),sz=cl(P.len,b[2]-a[2]),cz=(a[2]+b[2])/2;
   // база: колёса ставим по паспорту, если она есть, иначе — растяжением
   const wbNow=(()=>{const W=M.wheels||[];if(W.length<2)return 0;const zs=W.map(w=>w[2]);return Math.max(...zs)-Math.min(...zs);})(),swb=P.wb&&wbNow>0?Math.max(0.72,Math.min(1.38,P.wb/1000/wbNow)):sz;
-  const szz=P.len?sz:swb;/* только база — длина растёт вместе с ней */const T=q=>[q[0]*sx,q[1]*sy,cz+(q[2]-cz)*szz],nT=n=>{const v=[n[0]/sx,n[1]/sy,n[2]/szz],l=Math.hypot(...v)||1;return v.map(x=>x/l);};
+  const szz=P.len?sz:swb;/* только база — длина растёт вместе с ней */
+  // 0.82: колёса встают по паспортной базе — и арки вместе с ними: зона каждой арки едет целиком, тянутся свесы и середина (раньше крыло наезжало на колесо)
+  const mz=(()=>{const lin=z=>cz+(z-cz)*szz,W=(M.wheels||[]).map(w=>w[2]);if(W.length<3)return lin;const zr=Math.min(...W),zf=Math.max(...W),h=Math.min(0.42,(zf-zr)/2-0.05,b[2]-zf-0.04,zr-a[2]-0.04);if(!(h>0.15)||Math.abs(swb/szz-1)<0.004)return lin;
+    const tr=cz+(zr-cz)*swb,tf=cz+(zf-cz)*swb,K=[[a[2],lin(a[2])],[zr-h,tr-h*sy],[zr+h,tr+h*sy],[zf-h,tf-h*sy],[zf+h,tf+h*sy],[b[2],lin(b[2])]];for(let i=1;i<K.length;i++)if(K[i][1]<=K[i-1][1]+0.01)return lin;
+    return z=>{if(z<=K[0][0]||z>=K[5][0])return lin(z);let i=1;while(z>K[i][0])i++;const p=K[i-1],q=K[i];return p[1]+(q[1]-p[1])*(z-p[0])/(q[0]-p[0]);};})();
+  const T=q=>[q[0]*sx,q[1]*sy,mz(q[2])],nT=n=>{const v=[n[0]/sx,n[1]/sy,n[2]/szz],l=Math.hypot(...v)||1;return v.map(x=>x/l);};
   // группы, которые переносим целиком: каждое колесо и экипаж
   const grp={};M.F.forEach(f=>{const k=f.w?'w'+f.w:f.l===3?'c':'';if(!k)return;const g=grp[k]||(grp[k]={n:0,c:[0,0,0]});f.p.forEach(q=>{g.c[0]+=q[0];g.c[1]+=q[1];g.c[2]+=q[2];g.n++;});});
   for(const k in grp){const g=grp[k];g.c=g.c.map(v=>v/g.n);const w=k[0]==='w'?M.wheels[+k.slice(1)-1]:null;
-    g.to=w?[w[0]*sx,w[1]*sy,cz+(w[2]-cz)*swb]:[g.c[0]*sx,g.c[1]*sy,cz+(g.c[2]-cz)*szz];if(w)g.c=[w[0],w[1],w[2]];g.k=sy;}
+    g.to=w?[w[0]*sx,w[1]*sy,cz+(w[2]-cz)*swb]:[g.c[0]*sx,g.c[1]*sy,mz(g.c[2])];if(w)g.c=[w[0],w[1],w[2]];g.k=sy;}
   M.F.forEach(f=>{const k=f.w?'w'+f.w:f.l===3?'c':'';if(k){const g=grp[k];f.p=f.p.map(q=>[g.to[0]+(q[0]-g.c[0])*g.k,g.to[1]+(q[1]-g.c[1])*g.k,g.to[2]+(q[2]-g.c[2])*g.k]);}
     else{f.p=f.p.map(T);f.n=nT(f.n);}
     if(f.deco)f.deco.forEach(d=>{if(d.a)d.a=k?d.a:T(d.a);if(d.b)d.b=k?d.b:T(d.b);});});
