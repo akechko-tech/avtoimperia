@@ -67,6 +67,7 @@ const S5=[['wedge70',{style:'sport',b:'b73',y:1973}],['pontoon50',{style:'sedan'
   ['tri81',{style:'truck',b:'b81t1',y:1931,wheel:'wire'}],['tri81',{style:'truck',b:'b81t2',y:1950,wheel:'wire'}],['tri81',{style:'truck',b:'b81t3',y:1958,wheel:'disc'}],['tri81',{style:'truck',b:'b81t4',y:1965,wheel:'disc'}],['tri81',{style:'truck',b:'b81t4',y:1973,wheel:'disc'}],['tri81',{style:'truck',b:'b81t3',y:1962,wheel:'disc'}],
   // 0.82 (82.33): гоночные прототипы 1963–1968 и переднемоторные «гран туризмо» — по ключу облика (S.lg)
   ...['sc_gt40_64','sc_gt40_66','sc_gt40_67','sc_330p3','sc_330p4','fd_gt40'].map(lg=>['gtr64',{style:'sedan',b:'b73',y:1966,lg,num:2}]),...['sc_275p','sc_330p2'].map(lg=>['gtr64',{style:'sport',b:'b35',y:1964,lg,num:20}]),
+  ['rear45',{style:'sedan',b:'b30',y:1945,lg:'sc_vw45'}],['rear45',{style:'sedan',b:'b30',y:1952,lg:'sc_vw45'}],['box59',{style:'sedan',b:'b34',y:1959,lg:'au_mini59'}],['box59',{style:'sedan',b:'b34',y:1964,lg:'au_mini',num:7}],
   ...Object.keys(GT82).filter(k=>k!=='def').map(lg=>['gt60',{style:'sport',b:'b35',y:1965,lg}])];
 const NOGLASS={moto60:1,vet00:1,gp10:1,moto10:1,gp25:1,gp40:1,moto25:1,moto80:1,scoot80:1,moped80:1,formula60:1,formula80:1};
 const TRK=k=>/^mil_/.test(k)&&k!=='mil_apc8';   // гусеничные: ведущее колесо и ленивец над землёй, катки спрятаны в гусенице
@@ -86,7 +87,7 @@ S5.forEach(([k,S0],ix)=>{const S=Object.assign({key:'t81'+k+ix,color:'#9e2b25',n
   if(cr.length){let a=[9,9,9],b=[-9,-9,-9];M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{for(let i=0;i<3;i++){a[i]=Math.min(a[i],q[i]);b[i]=Math.max(b[i],q[i]);}});});
     let c=[0,0,0],n=0;cr.forEach(f=>f.p.forEach(q=>{c[0]+=q[0];c[1]+=q[1];c[2]+=q[2];n++;}));c=c.map(v=>v/n);
     CK(c[0]>a[0]&&c[0]<b[0]&&c[2]>a[2]&&c[2]<b[2],k+': водитель в пределах кузова');
-    if(k0==='wedge70'||k0==='pontoon50'||/^us60[cph]$/.test(k0)||['hatch65','hatch74','kei','bubble','sclass','aero','hatch91','minivan','crossover','tallkei','luxoff80','small60','gt60'].includes(k0)||(k0==='gtr64'&&S0.b==='b73')||(k0==='town10'&&S0.b==='b4')){let t=-9,z=0;cr.forEach(f=>f.p.forEach(q=>{if(q[1]>t){t=q[1];z=q[2];}}));let roof=-9;M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{if(Math.abs(q[2]-z)<0.06&&Math.abs(q[0])<0.5)roof=Math.max(roof,q[1]);});});
+    if(k0==='wedge70'||k0==='pontoon50'||/^us60[cph]$/.test(k0)||['hatch65','hatch74','kei','bubble','sclass','aero','hatch91','minivan','crossover','tallkei','luxoff80','small60','gt60','rear45','box59'].includes(k0)||(k0==='gtr64'&&S0.b==='b73')||(k0==='town10'&&S0.b==='b4')){let t=-9,z=0;cr.forEach(f=>f.p.forEach(q=>{if(q[1]>t){t=q[1];z=q[2];}}));let roof=-9;M.F.forEach(f=>{if(f.l===3||f.w)return;f.p.forEach(q=>{if(Math.abs(q[2]-z)<0.06&&Math.abs(q[0])<0.5)roof=Math.max(roof,q[1]);});});
       CK(t<roof-0.01,k+': голова водителя под крышей ('+t.toFixed(3)+' < '+roof.toFixed(3)+')');}}
   // ничего под землёй; под днищем между колёс — ни планок, ни брусков ниже 7 см (кроме колёс)
   let under=0,low=0;M.F.forEach(f=>{if(f.w)return;f.p.forEach(q=>{if(q[1]<-0.01)under++;});});

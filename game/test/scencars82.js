@@ -31,6 +31,7 @@ require('./harness.js')(`{
   {const md={...LEGEND_BY.lb_350.d,id:1,name:'350 GT',legend:'lb_350'};for(const prep of [0,1,2])CK(body81Kind(modelSpec(md,prep,1966,{num:3}))==='gt60','350 GT, подготовка '+prep);CK(/^gp|formula/.test(modelSpec(md,3,1966,{}).style)&&!modelSpec(md,3,1966,{}).lg,'формульная подготовка — формульная машина');}
   // Mini, ВАЗ, «Жук»
   CK(LEGEND_BY.au_mini59,'Mini 1959 года — в списке легенд');CK(Object.values(LEGENDS).flat().every(L=>!L||LEGEND_BY[L.id]),'все легенды — в LEGEND_BY');
+  {const m=(id,n)=>{legMake(legById(id));const q=G.models.find(x=>x.name===n);return q&&body81Kind(spec(G,q))==='via82'?'via82':q&&body81Kind(spec(G,q));};CK(m('vw45','Тип 1')==='rear45','«Из руин»: малолитражка с мотором сзади');CK(m('mini59','Mini')==='box59','«Маленькая машина»: двухобъёмная коробочка');CK(m('vaz66','ВАЗ-2101 «Жигули»')==='us60c','«Жигули»: седан');}
   // у каждого сценария с историческими именами облик есть в игре
   for(const id in SLOOK82)for(const n in SLOOK82[id]){const k=SLOOK82[id][n];CK(GT82[k]||GTR82[k]||LOOK82[k]||LEGEND_BY[k],id+' · '+n+': облик '+k);}
   for(const id in RCAR82)for(const C of RCAR82[id]){CK(GTR82[C.look],id+' · '+C.name+': облик');for(const k in C.d)if(C.d[k][0]==='@')CK(RPART82[C.d[k].slice(1)],C.name+': узел '+C.d[k]);}
