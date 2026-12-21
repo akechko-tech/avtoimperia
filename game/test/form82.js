@@ -20,7 +20,7 @@ require('./harness.js')(`{
   // поколение
   {const lap0=st().lap,B=formRePreview82(s);CK(B&&B.g.y===1977&&!B.why,'новая машина поколения «эффект земли»: '+money(B.cost));ACT.formRe82();const p=rdActive(s).find(q=>q.re82);CK(!!p,'проект новой машины начат');if(p){s.rd.projs=[];formDone(s,p);const c=formulaCar(s);CK(c.g82===1980&&c.u.e===6&&c.u.c===3&&c.u.b===0&&c.w===45&&!newGen82(s,F,c)&&st().grip>a.grip*1.03,'построена: мотор перешёл, рама — наполовину, кузов новый, победы на счету; сцепление '+a.grip.toFixed(2)+' → '+st().grip.toFixed(2));}}
   // пределы на доработку говорят почему
-  {const c=formulaCar(s);c.u.w=2;const P=rkbPreview80(s,'w');CK(P&&(!P.why||/предел техники|бюро/.test(P.why)),'шины: '+(P&&P.why||'доработка доступна'));}
+  {const c=formulaCar(s);c.u.w=2;const P=rkbPreview80(s,'w');CK(P&&(!P.why||/потолок (шин|тормозов|передачи)|бюро/.test(P.why)),'шины: '+(P&&P.why||'доработка доступна'));}
   // прежние годы: до 1961 года потолка нет
   CK(minKg82(1974)===575&&minKg82(1967)===500&&minKg82(1996)===595&&engL82(byId(ENGINES,'e34'))===3.5&&engL82(byId(ENGINES,'e55'))===6.1,'таблицы: вес по правилам, литры моторов');
   // сценарий Форда: мотор 4,2–4,7 л в формуле 1,5 литра — новая машина строится сразу с мотором под формулу
