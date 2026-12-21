@@ -55,8 +55,11 @@ function ageTerms82(md,s){const g=segOf(md),L=[];if(isTruck(md)||isMoto(md))retu
 const SPORT_B82=new Set(['b71','b73','b81']);
 function sportBody82(id){if(bodyOpen(id))return true;const y=typeof G!=='undefined'&&G?G.y:0;if(y<1955)return false;const b=typeof BODIES!=='undefined'?byId(BODIES,id):null;if(!b||b.truck||b.moto||b.kind)return false;if(b.sport82||SPORT_B82.has(id))return true;try{return SPORT_B82.has(bodyRoot(id));}catch(e){return false;}}
 // подбор: «Среднему», «Люксу» и «Спортивному» — не микролитражный кузов, «Люксу» — не хэтчбек и не компактный седан
+const KB82_NEW=new Set(['people','middle','lux','sport','exo']);
 const NOLUX82=new Set(['b70','b71','b72','b84','b91','b34','b41']);
-{const f0=kindBodyOk;kindBodyOk=function(kind,b){const v=f0.apply(this,arguments);if(!v||!AUTO_KB82||typeof G==='undefined'||!G||G.y<1961||!b||b.truck||b.moto)return v;if((kind==='middle'||kind==='lux'||kind==='sport')&&(b.mini||b.id==='b75'||b.id==='b31'))return false;if(kind==='lux'&&NOLUX82.has(b.id))return false;return v;};}
+{const f0=kindBodyOk;kindBodyOk=function(kind,b){const v=f0.apply(this,arguments);if(!v||!AUTO_KB82||typeof G==='undefined'||!G||G.y<1948||!b||b.truck||b.moto)return v;
+  if(b.y<1930&&KB82_NEW.has(kind))return false;if(kind==='exo'&&!sportBody82(b.id))return false;if(kind==='people'&&b.id==='b31'&&G.y>=1955)return false;   // после войны — не «коуч» 1922 года и не двухместный 1885-го; суперкар — не на кузове микролитражки
+  if(G.y<1961)return v;if((kind==='middle'||kind==='lux'||kind==='sport')&&(b.mini||b.id==='b75'||b.id==='b31'))return false;if(kind==='lux'&&NOLUX82.has(b.id))return false;return v;};}
 /* ---------- рестайлинг ---------- */
 function restyleWhy82(s,md){if(!md||md.status!=='prod')return 'модель не в выпуске';if(isMoto(md)||isTruck(md))return 'рестайлинг — у легковых';if(yf(s)<1946)return 'рестайлинг ещё не в ходу';if(md.halt>0)return 'переналадка уже идёт';
   const a=mi(s)-Math.max(partDate82(md,'b'),md.restT82||0);return a<AGE82.rest.gap?`облик свежий — рестайлинг через ${AGE82.rest.gap-a} мес.`:'';}
