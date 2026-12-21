@@ -97,7 +97,7 @@ function showRun(s,sh,e){e.done=1;const H=SHOW_HOST[sh.h],c=H.c,home=c===s.count
   // репутация растёт понемногу и тем медленнее, чем она выше; интерес покупателей — на полгода
   rep=0.6*fx*H.w/3*(s.rep<55?1:s.rep<70?0.5:0.2);if(s.showRepY===s.y)rep*=0.25;else s.showRepY=s.y;u=0.08*fx*H.w/3*(proto?1.2:1)*clamp(S,0.6,1.4);
   if(!proto&&md.status==='prod'){const mk=s.last&&s.last.mk&&s.last.mk[c],size=mk&&mk.size?mk.size:SEGK.reduce((a,g)=>a+mkCountry(c,s,[]).segs[g].inc,0);
-    orders=Math.round(0.4*Math.pow(Math.max(1,size),0.7)*fx*S*S*(home?1:0.5)*H.w/3);orders=Math.min(orders,Math.max(8,Math.round((md.vol||md.fc||4)*(tier===3?5:3))));
+    orders=Math.round(0.4*Math.pow(Math.max(1,size),0.7)*fx*S*S*(home?1:0.5)*H.w/3);orders=Math.min(orders,Math.max(8,Math.round((md.vol||md.fc||4)*(tier===3?5:3))));if(typeof showDem82==='function')orders=Math.min(orders,showDem82(s,md,c,fx,H.w));/* 0.82 (82.12): не больше, чем захотят купить по этой цене */
     if(orders>=2&&(s.orders||[]).length<5){s.orders=s.orders||[];s.orders.push({id:'show-'+sh.id,md:md.id,n:orders,left:orders,price:md.price,due:mi(s)+5,who:'Покупатели выставки: '+SHOW_HOST[sh.h].name,start:mi(s)});
       out.push(`Подписано ${fmtN(orders)} ${pluralT(orders,'твёрдый заказ','твёрдых заказа','твёрдых заказов')} на «${md.name}» по ${money(md.price)} — поставка за 5 месяцев сверх плана.`);}else orders=0;}
   if(proto)out.push(`Прототип «${md.name}» собрал толпу: покупатели ждут начала продаж.`);

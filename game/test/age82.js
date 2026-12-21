@@ -23,6 +23,8 @@ require('./harness.js')(`{
    const F=byId(ENGINES,'e67');CK(engineHp({...F},{e:'zz'})===F.hp,'мотор каталога без доводки предел не трогает');}
   // редкость: сценарий «GT40» — 3 000 суперкаров в месяц
   {const q=G=migrate(__S.read('ford-gt40-1966-05'));q.pending=[];const m=q.models.find(z=>z.name==='GT40');q.age82=0;imgTick82(q);const v=q.img82.exoV,u=rareU82(q,'exo');CK(v>30000&&u>1&&ageTerms82(m,q).some(x=>x.id==='rare82'),'GT40 — '+Math.round(v)+' в год при рынке 26 тыс.: редкость −'+u.toFixed(2));q.img82.exoV=5000;CK(rareU82(q,'exo')===0,'5 тыс. в год — редкость, потери нет');G=s;ownSync(s);}
+  // тяжёлый грузовик: детали — не дешевле 58 % обычной цены
+  {START1895=false;newGame('custom','it','','normal','Т',{y0:1979});const q=G,md={...rivalDesign('truck',1979),b:'b86',t:'t0',id:-1,status:'prod',launched:mi(q),made:0,vol:400,price:0};trkFix(md,q);const P=prefP('truck','it',q)*payK(md),k=matCost(md,q)/P;CK(k>=0.575&&k<1.2,'тягач 1979 года: детали — '+Math.round(k*100)+' % цены (было 36 %)');G=s;ownSync(s);}
   // до 1961 года ничего не меняется
   {START1895=false;newGame('ford','us','','normal','Т',{y0:1950});const q=G;q.pending=[];const m=q.models.find(z=>z.status==='prod');m.launched=mi(q)-240;CK(lifeU82(m,q)===0&&ageTerms82(m,q).length===0,'1950 год: правила нет');}
   // массовая модель стареет медленнее дорогой
