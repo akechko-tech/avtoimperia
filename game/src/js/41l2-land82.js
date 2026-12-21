@@ -71,7 +71,7 @@ function flPat82(ac,R,L,dt,o){o=o||{};const c=ac.ctl,g0=R.y+flHcg(ac,ac.gr.gp>0.
 function flAutoLand82(ac,R,dt){let L=ac.ld;if(!L||!L.rw82)L=ac.ld={rw82:1};const st=flPat82(ac,R,L,dt);if(st==='done'){ac.flapL82=0;ac.cdL82=0;ac.ctl.rd=0;}return st;}
 // отпустили автопилот («Сам» → вручную): закрылки и щитки остаются за лётчиком-помощником — убираются на скорости
 function flFlapMan82(ac,on,dt){if(ac.heli||!ac.flapAuto||ac.gnd){ac.flapL82=Math.max(0,(ac.flapL82||0)-dt*0.8);ac.cdL82=0;return;}const v=ac.Vs*Math.sqrt(ac.m/ac.A.W),want=on&&ac.V<v*1.6?flapLand82(ac):on&&ac.V<v*1.9?0.25:0;
-  ac.flapL82=clamp((ac.flapL82||0)+clamp(want-(ac.flapL82||0),-dt*0.12,dt*0.08),0,1);ac.cdL82=Math.max(0,ac.flapL82-0.25)*0.12;}
+  ac.flapL82=clamp((ac.flapL82||0)+clamp(want-(ac.flapL82||0),-dt*0.12,dt*0.08),0,1);ac.cdL82=Math.max(0,ac.flapL82-0.25)*0.12+(on&&ac.ctl.thr<0.2&&ac.V>v*1.45&&ac.y>=1935&&(ac.P.e.jet||flHeavy82(ac.md,ac.st))?0.045:0);}   // газ убран на заходе — тормозные щитки гасят лишнюю скорость
 /* ---------- вертолёт: лётчик ведёт к точке, висит и садится (раньше автопилот самолёта ему не подходил) ---------- */
 function flHeli82(ac,o){const c=ac.ctl,dx=o.x-ac.p[0],dz=o.z-ac.p[2],d=Math.hypot(dx,dz),hd=flHdg(ac),f=[Math.sin(hd),Math.cos(hd)],r=[f[1],-f[0]],gy=Math.max(0,flW().H(ac.p[0],ac.p[2])),h=ac.p[1]-gy-flHcg(ac,0);
   c.aCmd=null;c.hold=0;const vmx=Math.min(o.spd||30,ac.st.v/3.6*0.6),vw=Math.min(vmx,Math.max(0,d-2)*0.16),ux=d>0.5?dx/d:0,uz=d>0.5?dz/d:0;
