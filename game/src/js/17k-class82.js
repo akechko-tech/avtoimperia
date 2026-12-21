@@ -36,7 +36,7 @@ function softLo82(v,lo,p){return v<lo&&v>0?lo*Math.pow(v/lo,p):v;}
 let STEP82=0;
 {const f0=step;step=function(){STEP82++;try{return f0.apply(this,arguments);}finally{STEP82--;}};}
 function fullLine82(md,s){try{if(!s||!s.full82||!md||md.status!=='prod'||isTruck(md))return '';const L=[];for(const c in s.full82){const g=isMoto(md)?segOf(md):segIn80(md,c,s),x=s.full82[c][g];if(x&&x[0]<.97&&((md.demBy&&md.demBy[c])||0)>0)L.push([c,x]);}
-  if(!L.length)return '';L.sort((a,b)=>(b[1][1]||0)-(a[1][1]||0));const [c,x]=L[0];return `<p class="small muted">Рынок класса полон: ${esc(COUNTRIES[c].name)}${L.length>1?` и ещё ${L.length-1}`:''} — обычно там берут ${fmtN(x[1])} таких машин в месяц, желающих сверх этого всё меньше. Расти — в других странах и классах.</p>`;}catch(e){errQuiet(e);return '';}}
+  if(!L.length)return '';L.sort((a,b)=>(b[1][1]||0)-(a[1][1]||0));return `<p class="small muted">Рынок класса полон: ${L.slice(0,3).map(([c,x],k)=>`${esc(COUNTRIES[c].name)} (${k?'':'обычно '}${fmtN(x[1])} в месяц)`).join(', ')}${L.length>3?` и ещё ${L.length-3} ${plural(L.length-3,'страна','страны','стран')}`:''}. Желающих сверх этого всё меньше: расти — в других странах и классах.</p>`;}catch(e){errQuiet(e);return '';}}
 /* ---------- выгодная цена спортивной: оба класса ----------
    «Суперкар» — спортивная дороже двух цен своего класса. Расчёт выгодной цены мерил все цены классом нынешней: стоило ценам вырасти (1974–1975), и модель за
    $13 700 оказывалась «слишком дорогой спортивной» — помощник ронял её до $6 950, вместо того чтобы поднять на тысячу и остаться среди суперкаров. Замер бота
