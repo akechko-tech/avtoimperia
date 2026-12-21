@@ -1286,6 +1286,17 @@ details.more81[open]>summary{display:none}
 /* 0.82 (82.16): предложение в «Делах» — с кнопками решения */
 .of82-b{grid-column:2/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tip .of82-b .btn{max-width:none}
+/* 0.82 (82.18): раскрытый складной и планшет стоя — колонка шире */
+@media (orientation:portrait) and (min-width:700px){.wrap{max-width:740px;box-sizing:border-box}.bar-nav .in,.sheet .panel{max-width:708px}.menu-in{max-width:620px}}
+/* 0.82 (82.18): ничто не шире экрана — иначе Chrome уменьшает всю страницу, и меню с нижней панелью стоят не во всю ширину */
+.wrap{overflow-x:clip}
+#view .row>.pill{white-space:normal;text-align:center;flex-shrink:1;max-width:48%}
+@media (max-width:420px){#view table.pl,#view table.sum-t{font-size:11.5px;table-layout:auto}#view table.pl td,#view table.pl th,#view table.sum-t td,#view table.sum-t th{padding-left:3px;padding-right:3px}
+  #view table.ptab80 td.n,#view table.ptab80 th.n{font-size:11px;letter-spacing:-.02em}#view .f81-h{min-width:0}#view .f81-h>*{min-width:0}#view .row>.btn{flex-shrink:1;white-space:normal;max-width:52%}}
+@media (max-width:365px){#view table.pl,#view table.sum-t,#view table.ptab80 td.n,#view table.ptab80 th.n{font-size:10px}}
+/* 0.82 (82.12): долг — в шапке под кассой */
+.debt82{display:block;margin:1px 0 0 auto;padding:0;background:none;border:0;font-family:var(--mono);font-size:11px;line-height:1.3;color:var(--muted);cursor:pointer;white-space:nowrap}
+.debt82.bad{color:var(--warn)}
 </style>
 
 <div class="wrap" hidden>
@@ -7631,7 +7642,7 @@ function marketsOf(s){return Object.keys(COUNTRIES).filter(c=>c===s.country||dea
 function demandAll(s,ov){
   const act=s.models.filter(m=>m.status==='prod'||m.status==='sale');const res={by:{},mk:{}};act.forEach(m=>res.by[m.id]={});
   // 0.29: модель купленной марки (md.only) продаётся только в своей стране — через её дилеров, как в истории
-  Object.keys(COUNTRIES).forEach(c=>{const open=(c===s.country||dealerCount(s,c)>0)&&!tradeBan(s,c),here=act.filter(m=>!m.only||m.only===c),R=mkCountry(c,s,open?here:[],ov);res.mk[c]=R;if(open)here.forEach(m=>res.by[m.id][c]=R.by[m.id]||0);});
+  Object.keys(COUNTRIES).forEach(c=>{const open=(c===s.country||dealerCount(s,c)>0)&&!tradeBan(s,c),here=act.filter(m=>!m.only||m.only===c);if(ov&&ov.by82&&!open)return;/* 0.82: подбору цены нужны только страны, где фирма продаёт */const R=mkCountry(c,s,open?here:[],ov);res.mk[c]=R;if(open)here.forEach(m=>res.by[m.id][c]=R.by[m.id]||0);});
   return res;
 }
 // Спрос на модель при другой цене (подсказка игроку)
@@ -18485,7 +18496,7 @@ function bestPriceFor(md,s){const key=md.id+'|'+mi(s)+'|'+md.price+'|'+PART_KEYS
   // 0.21: за границей — своя доставка, доля импортёра, курс; по лицензии — только доля цены
   const netOf=(pp,c,ucc,mm)=>{mm=mm||md;if(c!==s.country&&typeof pkM80==='function'){if(HOME80&&HOME80[mm.id]!=null)pp=HOME80[mm.id];pp*=pkM80(mm,c,s);}pp*=pmkOf(s,c);/* 0.80 (8.4): своя цена модели в стране и «дома — без заграницы» */if(c===s.country)return pp*(1-dm)-ucc;if(licOn(s,c))return pp*LIC_ROY;const IL=impOf(s,c);return (pp*(1-dm-(IL&&IL.cut||0))-shipCostTo(s,c)*shipK(s,c)*shipW(md))*fxOf(s,c)-ucc;};
   const exp=(md.soldBy&&md.lastSold)?1-(md.soldBy[s.country]||0)/md.lastSold:0;
-  const prof=p=>{const A=demandAll(s,{id:md.id,price:p}).by,by=A[md.id]||{};let q=0;for(const c in by)q+=by[c]*ck;
+  const prof=p=>{const A=demandAll(s,{id:md.id,price:p,by82:1}).by,by=A[md.id]||{};let q=0;for(const c in by)q+=by[c]*ck;
     const uc=ucAtVol(md,s,Math.min(q,Math.max(1,capM*1.3),lim)),fl=(uc+exp*ship*shipW(md))/(1-dm)*1.04;let v=0;for(const c in by)v+=by[c]*ck*netOf(p,c,uc);
     let o=0;oth.forEach(x=>{const b2=A[x.m.id]||{};for(const c in b2)o+=b2[c]*ck*netOf(x.m.price,c,x.uc,x.m);});return {v:(q>lim?v*lim/q:v)+o,ok:p>=fl,fl};};
   const P0=prof(md.price),p0=P0.v;let best={price:md.price,v:P0.ok?p0:-Infinity};
@@ -18576,7 +18587,7 @@ function adviceList(s){
     {const P=eqMissing(md,s).length?eqFitPlan(md,s):null;if(P){const u=eqU(md,segOf(md),s);if(u<-0.1)add(80,'🔦',`«${md.name}»: нет того, что ждут покупатели (${eqMissing(md,s).map(e=>e.name.toLowerCase()).join(', ')}) — продажи ×${Math.exp(u).toFixed(2).replace('.',',')}. Оснащение можно поставить без новой модели.`,`Поставить · ${money(P.cost)}`,()=>{eqFit(s,md);},'models');}}   // 0.60, правки 28.11
     if(stockWarn(md)){const np=Math.max(20,Math.round(md.price*0.95/5)*5);add(70,'📦',`Машины «${md.name}» копятся на складе (${fmtN(md.stock)} шт.). Снизьте цену или выпуск.`,`Цена −5%`,()=>{md.price=np;},'models');}
     if(C.S<0.85&&!dev.length&&mi(s)-md.launched>=12)add(65,'🏁',`«${md.name}» уступает сопернику ${C.ref.name}: ${Math.round(C.S*100)}%. Покупатели уходят — пора новой модели.`,'Новая модель',()=>openDesigner(rivalKind(md)),'models');
-    if((md.lastSold||0)>0||(md.lastDem||0)>0.3){const bp=bestPriceFor(md,s);if(bp.gain>0.12&&bp.price!==md.price)add(55,'🏷',`Прибыль с «${md.name}» будет выше на ${Math.round(Math.min(9.99,bp.gain)*100)}% при цене ${money(bp.price)}.`,`Цена ${money(bp.price)}`,()=>{md.price=bp.price;},'models');}});
+    if((md.lastSold||0)>0||(md.lastDem||0)>0.3){const bp=CT_LAZY&&typeof bp82==='function'?bp82(md,s):bestPriceFor(md,s);/* 0.82: в игре — из готового; считается после хода, по модели (62z-memo82.js) */if(bp.gain>0.12&&bp.price!==md.price)add(55,'🏷',`Прибыль с «${md.name}» будет выше на ${Math.round(Math.min(9.99,bp.gain)*100)}% при цене ${money(bp.price)}.`,`Цена ${money(bp.price)}`,()=>{md.price=bp.price;},'models');}});
   try{let CT=null;
     if(CT_LAZY){const D=classTrapDue(s);if(D&&classTrapFresh(D))CT=CT_CACHE.r;
       else if(D)add(76,'🧭',`Машины не окупаются: за полгода убыток — около ${money(Math.round(-D.avg))} в месяц. Возможно, дело в классе: помощник может сравнить самую прибыльную машину в каждом из пяти классов. Расчёт долгий — до минуты.`,'Сравнить классы',()=>{toast('Считаю классы — до минуты…');setTimeout(()=>{try{const r=classTrap(s);if(!r)toast('Дело не в классе: в других классах машина не прибыльнее.');}catch(e){console.warn('class trap',e);}save();render();flushToasts();},80);},'models');}
@@ -63235,7 +63246,7 @@ function title82Tr(){const m=OWN_MUSIC.own_avto;return {orch:true,own:true,id:'o
 const TITLE82_TR=title82Tr();
 function title82Menu(){return typeof MS!=='undefined'&&!!MS&&!MS.hidden;}
 {const f0=musCur;musCur=function(){return TITLE82.on?TITLE82_TR:f0.apply(this,arguments);};}
-{const f0=musicPlay;musicPlay=function(force){if(TITLE82.on&&force&&AU.el&&AU.el.getAttribute('src')===TITLE82_TR.src&&!AU.el.ended)force=false;/* плейлист собрался заново — марш не начинать сначала */return f0.call(this,force);};}
+{const f0=musicPlay;musicPlay=function(force){if(TITLE82.on&&force&&AU.el&&AU.el.getAttribute('src')===TITLE82_TR.src&&!AU.el.ended)force=false;/* плейлист собрался заново — марш не начинать сначала */return f0.call(this,force);};musicPlay.orig=f0;}
 {const f0=musNext;musNext=function(){TITLE82.on=false;return f0.apply(this,arguments);};}   // марш доиграл или нажали «Дальше» — обычный плейлист
 {const f0=musErr;musErr=function(){if(TITLE82.on)TITLE82.on=false;return f0.apply(this,arguments);};}
 function title82UI(){const b=document.getElementById('mus82');if(!b)return;const on=AU.on.music&&!AU.paused,pl=on&&AU.el&&!AU.el.paused,tr=musCur();
@@ -65041,6 +65052,7 @@ ACT.rkbBuyOff80=function(d){const s=G;if(rkbBuyOff80(s,d.k))save();rerender();fl
 ACT.rkbSell80=function(d){const s=G;if(rkbSellAct80(s,d.v)){save();render();}flushToasts();};
 ACT.airsh80=function(d){const s=G;if(airshowGo80(s,d.k)){save();render();}flushToasts();};
 ACT.of82=d=>{of82Do(G,d.k,d.v);save();render();flushToasts();};   // 0.82 (82.16): решение из строки «Дел»
+ACT.finGo82=()=>{closeSheet();tab='fin';render();window.scrollTo(0,0);};   // 0.82 (82.12): долг в шапке → «Финансы»
 
 /* ===== 0.80, блок 13 (4.22): совместные автозаводы в Китае — механика.
    По истории (claude/issledovanie-0.80-chatgpt-2.md, пачка 8): Beijing Jeep (контракт 5 мая 1983, AMC — 31,35 %, AMC вложила
@@ -65362,12 +65374,64 @@ function sess82Wrap(name,re){const w={openAbout:()=>openAbout,openSettings:()=>o
     try{return w.apply(this,arguments);}finally{openSheet=os;}};if(name==='openAbout')openAbout=f;else openSettings=f;}
 if(SESS82.on){sess82Wrap('openAbout',/<div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="errlog">/);sess82Wrap('openSettings',null);}
 
+/* ================= 0.82 (ТЗ 82.18): РАСКРЫЛИ, СЛОЖИЛИ, ПОВЕРНУЛИ =================
+   Вёрстка и 3D-сцены берут размер сами (холст меряется каждый кадр). Здесь — то, что считалось один раз при отрисовке: витрина «Империя»
+   сбоку на широком экране (wideLand), подсказка поверх листа, рисунки карточек. Размер сменился и устоялся — раздел строится заново
+   на том же месте; меню пересчитывается целиком: на складном Chrome оставлял справа полосу от прежней ширины. */
+const FOLD82={w:0,h:0,t:0,n:0};
+function fold82Do(){const w=innerWidth,h=innerHeight;if(Math.abs(w-FOLD82.w)<40&&(w>h)===(FOLD82.w>FOLD82.h)){FOLD82.w=w;FOLD82.h=h;return;}
+  FOLD82.w=w;FOLD82.h=h;FOLD82.n++;
+  try{if(typeof MS!=='undefined'&&!MS.hidden){const d=MS.style.display;MS.style.display='none';void MS.offsetWidth;MS.style.display=d;return;}
+    if(!G||(R&&!R.demo)||(typeof FL!=='undefined'&&FL.on)||!sheet.hidden||!PW.hidden||(typeof REEL!=='undefined'&&REEL)||G.pending.length)return;
+    const max=Math.max(1,document.documentElement.scrollHeight-h),k=Math.min(1,window.scrollY/max);render();
+    window.scrollTo(0,k*Math.max(0,document.documentElement.scrollHeight-h));}catch(e){errQuiet(e);}}
+if(typeof window!=='undefined'&&!(typeof global!=='undefined'&&global.__SRC)){FOLD82.w=innerWidth;FOLD82.h=innerHeight;
+  const go=()=>{clearTimeout(FOLD82.t);FOLD82.t=setTimeout(fold82Do,260);};window.addEventListener('resize',go);window.addEventListener('orientationchange',go);}
+
+/* ===== 0.82 (ТЗ 82.12 п. 3): ДОЛГ НА ВИДУ — в шапке под кассой; в «Финансах» — во что он обходится в месяц против прибыли =====
+   На сохранении автора (апрель 1980): касса $813 млн, а долг — $5 млрд: деньги в кассе — заёмные, и этого не было видно. */
+function debt82(s){return Math.max(0,(s.loan||0)+(typeof bondDebt80==='function'?bondDebt80(s):0));}
+function debt82Mo(s){const L=s.last||{};return {int:Math.round(L.int||0),profit:Math.round(L.profit||0)};}   // проценты банка и купон; прибыль — уже после них
+function debt82Top(s){const el=document.querySelector('.top .cash');if(!el)return;let b=document.getElementById('debt82');const D=s&&!s.over&&s.mode!=='racer'?debt82(s):0,show=D>0&&D>=Math.max(0,s.cash)*0.1;
+  if(!show){if(b)b.remove();return;}if(!b){b=document.createElement('button');b.id='debt82';b.type='button';b.className='debt82';b.setAttribute('data-act','finGo82');el.appendChild(b);}
+  b.textContent='долг '+moneyC(D);b.classList.toggle('bad',D>Math.max(0,s.cash));const M=debt82Mo(s);b.title=`Кредит банка ${money(s.loan||0)}, облигации ${money(D-(s.loan||0))}. Проценты и купон — ${money(M.int)} в месяц`;}
+{const f0=render;render=function(){const r=f0.apply(this,arguments);try{debt82Top(G);}catch(e){errQuiet(e);}return r;};}
+function debt82HTML(s){const D=debt82(s),M=debt82Mo(s);if(!(D>0)||!(M.int>0))return '';const before=M.profit+M.int,k=before>0?M.int/before:2;
+  return `<p class="small ${k>0.5?'bad':'muted'}" id="debt82fin" style="margin-top:4px">Проценты и купон — <b class="num">${money(M.int)}</b> в месяц; прибыль после них — <b class="num">${money(M.profit)}</b>.${before>0?` Долг забирает ${Math.round(k*100)} % заработанного.`:' Завод зарабатывает меньше, чем стоит долг.'}</p>`;}
+if(typeof vFin80==='function'){const f0=vFin80;vFin80=function(){const h=f0.apply(this,arguments);try{const x=debt82HTML(G);return x&&typeof h==='string'?h.replace(/(id="fc-findebt81">[\s\S]*?)(<\/section>)/,(m,a,b)=>a+x+b):h;}catch(e){errQuiet(e);return h;}};}
+
+/* ===== 0.82: ПОДБОР ЦЕНЫ БЕЗ ДОЛГИХ ПАУЗ =====
+   Замер на сохранениях автора (настольный Chromium): «Следующий месяц» на вкладке «Завод» — 3–4 с у Хонды 1971 года, 1–1,5 с у других.
+   Совет «прибыль с модели будет выше при цене …» пробует 10–11 цен каждой модели во всех странах и каждый раз заново считает то, что от
+   цены не зависит: силу классов и марок, доходы, охват, условия фирм. На время одного подбора эти величины запоминаются (итог тот же до
+   последнего знака — memo82.js), а в игре подбор для «Дел» идёт не посреди хода, а после него, по модели за раз. */
+const MEMO82={on:0,m:null,s:null};
+function memo82On(s,fn){if(MEMO82.on)return fn();MEMO82.on=1;MEMO82.m=new Map();MEMO82.s=s;try{return fn();}finally{MEMO82.on=0;MEMO82.m=null;MEMO82.s=null;}}
+// ключ — имя и простые доводы; партия — та же, модель — по номеру; незнакомый довод — считаем как обычно
+function memo82Wrap(n,f){return function(){if(!MEMO82.on)return f.apply(this,arguments);let k=n;for(let i=0;i<arguments.length;i++){const a=arguments[i],t=typeof a;
+      if(a===MEMO82.s)k+='|s';else if(t==='string'||t==='number'||a==null||t==='boolean')k+='|'+a;else if(t==='object'&&a.id!=null&&a.status&&!a.probe)k+='|m'+a.id;else return f.apply(this,arguments);}
+    k+='|'+(typeof REFC!=='undefined'?REFC:'');const M=MEMO82.m;if(M.has(k))return M.get(k);const v=f.apply(this,arguments);if(MEMO82.m)MEMO82.m.set(k,v);return v;};}
+// не берутся: modelExtrasB, modelExtrasP, foreignCeil80, tariffOf, unitCost — от пробной цены зависят
+const MEMO82_F=['econ','households','incomeOf','affordK','appeal','reachOf','bikeReach','kappa','firmTerms','brandK','fleetOf','prefP','segAnnual','ghostShare','brandsN','compWeights','motoSplit80','mq','modelCap80','homeNew80','adEff80','truckPool','rivalRef','shipCostTo','refPrice'];
+MEMO82_F.forEach(n=>{try{const f=eval(n);if(typeof f==='function')eval(n+'=memo82Wrap("'+n+'",f)');}catch(e){errQuiet(e);}});
+{const f0=bestPriceFor;bestPriceFor=function(md,s){return memo82On(s,()=>f0.call(this,md,s));};}
+/* ---------- в игре подбор для «Дел» — после хода, по модели за раз, когда игрок ничего не делает ---------- */
+const BP82={q:[],t:0,m:-1,hit:0,busy:0};
+function bp82Key(md,s){return md.id+'|'+mi(s)+'|'+md.price+'|'+PART_KEYS.map(k=>md[k]).join('');}   // тот же ключ, что у BP_CACHE в 17-advisor.js
+function bp82(md,s){const k=bp82Key(md,s);if(BP_CACHE.has(k))return BP_CACHE.get(k);if(BP82.m!==mi(s)){BP82.m=mi(s);BP82.q=[];BP82.hit=0;}if(!BP82.q.includes(md.id))BP82.q.push(md.id);bp82Plan(900);return {gain:0,price:md.price,v:0,wait:1};}
+function bp82Plan(ms){if(BP82.t)return;BP82.t=setTimeout(()=>{BP82.t=0;try{bp82Run();}catch(e){errQuiet(e);BP82.q=[];}},ms);}
+function bp82Free(){return !!G&&!R&&!auto&&!(typeof FL!=='undefined'&&FL.on)&&!(typeof REEL!=='undefined'&&REEL)&&MS.hidden&&!(typeof SAGAP!=='undefined'&&SAGAP);}
+function bp82Run(){const s=G;if(!s||BP82.m!==mi(s)||!BP82.q.length)return;if(!bp82Free()){bp82Plan(2500);return;}
+  const md=s.models.find(m=>m.id===BP82.q[0]);BP82.q.shift();if(md&&md.status==='prod'){const b=bestPriceFor(md,s);if(b.gain>0.12&&b.price!==md.price)BP82.hit=1;}
+  if(BP82.q.length){bp82Plan(250);return;}
+  if(BP82.hit&&tab==='plant'&&sheet.hidden&&PW.hidden&&!s.pending.length&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))){BP82.hit=0;const y=window.scrollY;render();window.scrollTo(0,y);}}
+
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
    строка «Эта карточка не открылась. Ошибка записана в журнал» с кнопкой «Скопировать ошибку», а остальной раздел работает.
    Список — все такие функции исходников (проверка v80.js сверяет его с кодом: новая карточка без обёртки — красный прогон).
    Файл стоит в конце сборки: обёртывается то, что получилось после всех доработок этих функций другими модулями. */
-const GUARD80=['achPaperHTML','advHTML','adviceHTML','advisorCard','airAdviceCard','airCarShopHTML','airFrontHTML','airMarketCard','airMarketHTML','airModelHTML','airModelsCard','airMotoShopHTML','airPlantCard','airShopHTML','airSkyCard','airSkyHTML','airTechHTML','auNowHTML','awardByHTML','awardCard','bbHTML','boardCard','brandHTML','brief80HTML','capUseHTML','carGalHTML','carShopCard','cashNoteHTML','cashSumHTML','chalCard','chanceHTML','cmpRowHTML','codeSheetHTML','compareHTML','contestHTML','costHTML','dNoteHTML','dealsCard','devPayRowHTML','diagHTML','digestCard','domScreenHTML','draftKeepHTML','drvBioHTML','duelHTML','duelMatchHTML','duelTrialHTML','dvCardHTML','econNetHTML','eqDesignHTML','fCard','farmCardHTML','finCreditHTML','firmCardHTML','firmClassHTML','flavorHTML','foldCard','formulaCardHTML','frHelpHTML','goalHTML','hiddenHTML','hn81CardHTML','holdingsHTML','horseHTML','humanLegacyHTML','innovSheetHTML','invHTML','jumpSheetHTML','kitHTML','leg81PairHTML','leg81PassHTML','legBarHTML','legCardHTML','legEndHTML','legPassHTML','legendCardHTML','lic81CardHTML','lineEmptyCard','lineSwitchHTML','lossHomeHTML','lossLineHTML','marketSizesHTML','matchSetupHTML','mbrandHTML','mdealsHTML','milCardHTML','mk9BarHTML','monthSumCard','motoEquipHTML','motoSupCard','mrecCard','mshopCard','mus80CreditsHTML','mus80InfoHTML','mus80LibHTML','mus80NowHTML','mvtpCard','netQuickHTML','nowCard','ordersCard','originPickHTML','ownCardHTML','ownItemHTML','ownMineHTML','ownPreviewHTML','ownXpHTML','paperHTML','paperReelHTML','patCardHTML','patDesignHTML','paybackHTML','photoHTML','placeCard','planCard','planCardHTML','planNoteHTML','plantHTML','plantRedundantHTML','portraitHTML','priceQuickHTML','prof81HTML','raceSetupMapHTML','raceTeamHTML','rdCardHTML','rdNoFrameHTML','rdRefHTML','reachHTML','recCardHTML','recHowHTML','recRowHTML','reelCapHTML','reelShotHTML','reelsCard','ringRowsHTML','riskHTML','riv81RopeHTML','sagaCard','sagaNowHTML','scenTaskHTML','scnSetupHTML','ser81Card','sess82LineHTML','shNoteHTML','sharesCard','showPass80HTML','showPolCard','showsCard','subBarHTML','succ81HTML','swapPlanHTML','teamCard','titlesCard','trial81BtnHTML','trialCardHTML','trophyCabinetCard','trophyHTML','w2CapHTML','w2PeaceHTML','whCard','wikiBoxHTML','worldCard','xTipHTML','xTruckHTML','xpLineHTML','xpRowsHTML'];
+const GUARD80=['achPaperHTML','advHTML','adviceHTML','advisorCard','airAdviceCard','airCarShopHTML','airFrontHTML','airMarketCard','airMarketHTML','airModelHTML','airModelsCard','airMotoShopHTML','airPlantCard','airShopHTML','airSkyCard','airSkyHTML','airTechHTML','auNowHTML','awardByHTML','awardCard','bbHTML','boardCard','brandHTML','brief80HTML','capUseHTML','carGalHTML','carShopCard','cashNoteHTML','cashSumHTML','chalCard','chanceHTML','cmpRowHTML','codeSheetHTML','compareHTML','contestHTML','costHTML','dNoteHTML','dealsCard','debt82HTML','devPayRowHTML','diagHTML','digestCard','domScreenHTML','draftKeepHTML','drvBioHTML','duelHTML','duelMatchHTML','duelTrialHTML','dvCardHTML','econNetHTML','eqDesignHTML','fCard','farmCardHTML','finCreditHTML','firmCardHTML','firmClassHTML','flavorHTML','foldCard','formulaCardHTML','frHelpHTML','goalHTML','hiddenHTML','hn81CardHTML','holdingsHTML','horseHTML','humanLegacyHTML','innovSheetHTML','invHTML','jumpSheetHTML','kitHTML','leg81PairHTML','leg81PassHTML','legBarHTML','legCardHTML','legEndHTML','legPassHTML','legendCardHTML','lic81CardHTML','lineEmptyCard','lineSwitchHTML','lossHomeHTML','lossLineHTML','marketSizesHTML','matchSetupHTML','mbrandHTML','mdealsHTML','milCardHTML','mk9BarHTML','monthSumCard','motoEquipHTML','motoSupCard','mrecCard','mshopCard','mus80CreditsHTML','mus80InfoHTML','mus80LibHTML','mus80NowHTML','mvtpCard','netQuickHTML','nowCard','ordersCard','originPickHTML','ownCardHTML','ownItemHTML','ownMineHTML','ownPreviewHTML','ownXpHTML','paperHTML','paperReelHTML','patCardHTML','patDesignHTML','paybackHTML','photoHTML','placeCard','planCard','planCardHTML','planNoteHTML','plantHTML','plantRedundantHTML','portraitHTML','priceQuickHTML','prof81HTML','raceSetupMapHTML','raceTeamHTML','rdCardHTML','rdNoFrameHTML','rdRefHTML','reachHTML','recCardHTML','recHowHTML','recRowHTML','reelCapHTML','reelShotHTML','reelsCard','ringRowsHTML','riskHTML','riv81RopeHTML','sagaCard','sagaNowHTML','scenTaskHTML','scnSetupHTML','ser81Card','sess82LineHTML','shNoteHTML','sharesCard','showPass80HTML','showPolCard','showsCard','subBarHTML','succ81HTML','swapPlanHTML','teamCard','titlesCard','trial81BtnHTML','trialCardHTML','trophyCabinetCard','trophyHTML','w2CapHTML','w2PeaceHTML','whCard','wikiBoxHTML','worldCard','xTipHTML','xTruckHTML','xpLineHTML','xpRowsHTML'];
 GUARD80.forEach(n=>{try{const f=eval(n);if(typeof f==='function'&&!f.__g)eval(n+'=errGuard(f,"'+n+'")');}catch(_){}});
 
 /* ================= 0.60, этап 6: НОВЫЕ СТРАНЫ — поздние таблицы и оформление =================
