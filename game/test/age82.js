@@ -21,6 +21,8 @@ require('./harness.js')(`{
   {const x=byId(ENGINES,gt.e);CK(x.hp*1>300&&engineHp(x,gt)<=hpCap82(1980)&&hpCap82(1980)<=510&&hpCap82(1980)>=450&&hpCap82(1984)>600,'мотор «'+x.name+'»: '+Math.round(x.hp*(1+0.08*upgOf(gt,x.id)))+' л. с. по расчёту, на дороге — '+Math.round(engineHp(x,gt))+' (предел 1980 года '+hpCap82(1980)+')');
    CK(ownHistYear('e',{...byId(ENGINES,'e34'),hp:560,kg:480})>=1988&&ownHistYear('e',{...byId(ENGINES,'e34')})<=1966,'560 л. с. — год узла не раньше 1988: '+ownHistYear('e',{...byId(ENGINES,'e34'),hp:560,kg:480}));
    const F=byId(ENGINES,'e67');CK(engineHp({...F},{e:'zz'})===F.hp,'мотор каталога без доводки предел не трогает');}
+  // редкость: сценарий «GT40» — 3 000 суперкаров в месяц
+  {const q=G=migrate(__S.read('ford-gt40-1966-05'));q.pending=[];const m=q.models.find(z=>z.name==='GT40');q.age82=0;imgTick82(q);const v=q.img82.exoV,u=rareU82(q,'exo');CK(v>30000&&u>1&&ageTerms82(m,q).some(x=>x.id==='rare82'),'GT40 — '+Math.round(v)+' в год при рынке 26 тыс.: редкость −'+u.toFixed(2));q.img82.exoV=5000;CK(rareU82(q,'exo')===0,'5 тыс. в год — редкость, потери нет');G=s;ownSync(s);}
   // долг на виду
   CK(debtAll82(s)>4e9&&/Весь долг/.test(debtLine81(s))&&/проценты и купон/.test(debtLine81(s))&&!/undefined|NaN/.test(debtLine81(s)),'в «Финансах»: весь долг '+money(debtAll82(s))+', проценты и купон против заработка');
   // до 1961 года ничего не меняется

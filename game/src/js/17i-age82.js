@@ -11,13 +11,14 @@
    2. РЕСТАЙЛИНГ — кнопка в карточке модели: оснастка на облик (шестая часть оснастки модели, не меньше 2,5 % её годовой выручки), две недели простоя, облик моложе на две трети
       своего возраста (второй раз на том же кузове — на половину, третий — на треть); не чаще раза в 3 года. Кузов другой эпохи рестайлинг не спрячет: вид кузова у дорогих классов стареет сам (после 18 лет).
    3. ОБРАЗ МАРКИ. В «Люксе», «Суперкаре» и (вполовину) «Спортивном» цена заметно ниже цены класса стоит марке образа: память — три года продаж.
+      Суперкар, которого делают больше трети мирового рынка таких машин, перестаёт быть редкостью (сценарий «GT40»: 3 000 в месяц).
    4. МОТОР ПО ВЕКУ. Год узла у мотора — ещё и по мощности: сильнее всех серийных моторов истории — значит, впереди её. И на дороге: легковой мотор
       не даёт больше, чем лучший серийный мотор ближайших десяти лет (+5 %): 1980 год — около 500 л. с. (Ferrari F40, 1987 — 478).
    Все числа — оценка игры, на проверку автору. */
 const AGE82={y0:1961,rampY:5,W:{dear:{b:.6,e:.3,c:.1},mass:{b:.5,e:.3,c:.2}},
   L:{sport:[5.5,.42,5],exo:[5.5,.42,5],lux:[7,.22,3],suvl:[9,.14,2],mvnl:[8,.14,2],mini:[10,.09,1.3],people:[9,.09,1.3],middle:[9,.1,1.4],suv:[11,.09,1.3],suvp:[12,.08,1.2],mvn:[9,.1,1.4],mvnp:[9,.1,1.4]},
   look:{sport:1,exo:1,lux:1},lookY:18,lookK:1.2,lookM:1.2,
-  rest:{gap:36,k:.35,k2:.15,cost:.16,rev:.025,weeks:2},img:{sport:.6,exo:1.6,lux:1.4,at:.85,mem:36}};
+  rest:{gap:36,k:.35,k2:.15,cost:.16,rev:.025,weeks:2},img:{sport:.6,exo:1.6,lux:1.4,at:.85,mem:36},rare:{sh:.35,w:1.6}};
 const dear82=g=>g==='sport'||g==='exo'||g==='lux';
 function partDate82(md,k){let t=md.launched||0;const u=md.upd82&&md.upd82[k];if(u!=null)t=Math.max(t,u);
   const x=typeof OWN_MAP!=='undefined'?OWN_MAP[md[k]]:null;if(x&&x.made){const m=x.revY?(x.revY-1895)*12+6:(x.made.y-1895)*12+(x.made.m||0);t=Math.max(t,m);}
@@ -34,15 +35,18 @@ function lifeRaw82(md,s){const t=yf(s);if(t<=AGE82.y0||md.probe||md.ai||!(md.id>
 function lookYear82(md){const b=byId(BODIES,md.b);if(!b)return 1960;const r=byId(BODIES,bodyRoot(md.b))||b,y0=r.y||1900,own=b.own&&b.made?(b.revY||b.made.y):0;return own?Math.min(own,y0+25):y0;}
 function lookOldU82(md,s,g){const t=yf(s);if(t<=AGE82.y0||!AGE82.look[g])return 0;return ageIn82(s)*clamp((t-AGE82.y0)/AGE82.rampY,0,1)*AGE82.lookK*clamp((t-lookYear82(md)-AGE82.lookY)/15,0,AGE82.lookM);}
 // образ марки в дорогом классе: цена к цене класса, память — три года
-function imgU82(md,s,g){const w=AGE82.img[g];if(!w||yf(s)<=AGE82.y0||!s.img82)return 0;const r=s.img82[g];return r>0&&r<AGE82.img.at?w*Math.log(AGE82.img.at/Math.max(.2,r)):0;}
+function imgU82(md,s,g){const w=AGE82.img[g];if(!w||yf(s)<=AGE82.y0||!s.img82)return 0;const r=s.img82[g];return r>0&&r<AGE82.img.at?ageIn82(s)*w*Math.log(AGE82.img.at/Math.max(.2,r)):0;}
+// редкость: суперкар, которого делают больше трети мирового рынка таких машин, уже не редкость (E-Type и 911 — около трети, Ferrari — восьмая часть)
+function rareU82(s,g){if(g!=='exo'||yf(s)<=AGE82.y0||!s.img82||!(s.img82.exoV>0))return 0;const W=tabAt(EXO_W81,yf(s))*AGE82.rare.sh;return W>0&&s.img82.exoV>W?ageIn82(s)*AGE82.rare.w*Math.log(s.img82.exoV/W):0;}
 function imgTick82(s){if(yf(s)<=AGE82.y0||s.mode==='racer')return;const A={};(s.models||[]).forEach(m=>{if(m.status!=='prod'||isTruck(m)||isMoto(m))return;const g=segOf(m);if(!AGE82.img[g])return;const v=m.lastSold||0,p=prefP(g,s.country,s);if(!(v>0)||!(p>0))return;const a=A[g]=A[g]||{v:0,r:0};a.v+=v;a.r+=v*m.price/p;});
-  const I=s.img82=s.img82||{};for(const g in A){const r=A[g].r/A[g].v;I[g]=I[g]>0?I[g]+(r-I[g])/AGE82.img.mem:r;}for(const g in I)if(!A[g]&&I[g]<1)I[g]+=(1-I[g])/AGE82.img.mem;}
+  const I=s.img82=s.img82||{};{const v=(A.exo?A.exo.v:0)*12;I.exoV=I.exoV!=null?I.exoV+(v-I.exoV)/12:v;}/* суперкары марки за год, скользящим */for(const g in A){const r=A[g].r/A[g].v;I[g]=I[g]>0?I[g]+(r-I[g])/AGE82.img.mem:r;}for(const g in I)if(AGE82.img[g]&&!A[g]&&I[g]<1)I[g]+=(1-I[g])/AGE82.img.mem;}
 {const f0=step;step=function(){const s=G,r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length)imgTick82(s);}catch(e){errQuiet(e);}return r;};}
-function ageTerms82(md,s){const g=segOf(md),L=[];if(isTruck(md)||isMoto(md))return L;const u=lifeU82(md,s),o=lookOldU82(md,s,g),i=imgU82(md,s,g);
+function ageTerms82(md,s){const g=segOf(md),L=[];if(isTruck(md)||isMoto(md))return L;const u=lifeU82(md,s),o=lookOldU82(md,s,g),i=imgU82(md,s,g),q=rareU82(s,g);
+  if(q>0)L.push({id:'rare82',d:-q,txt:`Суперкар не редкость: ваших — ${fmtN(Math.round(s.img82.exoV))} в год при мировом рынке около ${fmtN(Math.round(tabAt(EXO_W81,yf(s))/1000)*1000)}`});
   if(u>0)L.push({id:'life82',d:-u,txt:`Модель не обновлялась: в глазах покупателя ей ${Math.round(lifeAge82(md,s,g))} ${plural(Math.round(lifeAge82(md,s,g)),'год','года','лет')} — ${dear82(g)?'дорогую машину берут новой':'берут новее'}`});
   if(o>0)L.push({id:'look82',d:-o,txt:`Облик ${lookYear82(md)} года: для класса «${(SEG[g].name||'').toLowerCase()}» — вчерашний`});
   if(i>0)L.push({id:'img82',d:-i,txt:`Образ марки: в этом классе вы продаёте по ${Math.round(s.img82[g]*100)} % цены класса — дорогая машина дёшево перестаёт быть дорогой`});return L;}
-{const f0=modelExtrasP;modelExtrasP=function(md,c,s){let v=f0.apply(this,arguments);try{if(yf(s)>AGE82.y0&&!md.probe&&!isTruck(md)&&!isMoto(md)){const g=segOf(md);v-=lifeU82(md,s)+lookOldU82(md,s,g)+imgU82(md,s,g);}}catch(e){errQuiet(e);}return v;};}
+{const f0=modelExtrasP;modelExtrasP=function(md,c,s){let v=f0.apply(this,arguments);try{if(yf(s)>AGE82.y0&&!md.probe&&!isTruck(md)&&!isMoto(md)){const g=segOf(md);v-=lifeU82(md,s)+lookOldU82(md,s,g)+imgU82(md,s,g)+rareU82(s,g);}}catch(e){errQuiet(e);}return v;};}
 {const f0=hiddenTerms;hiddenTerms=function(md,s){const H=f0.apply(this,arguments);try{if(yf(s)>AGE82.y0){const T=ageTerms82(md,s);if(T.length){T.forEach(x=>H.L.push({...x,mul:Math.exp(x.d)}));H.D+=T.reduce((a,x)=>a+x.d,0);H.mul=Math.exp(H.D);}}}catch(e){errQuiet(e);}return H;};}
 // закрытая спортивная машина после середины 1950-х — норма (300 SL, E-Type, 911), а не недостаток; строка о закрытом кузове — только там, где она верна
 {const f0=eraParts;eraParts=function(md,c,s){const E=f0.apply(this,arguments);try{if(E.body>0&&segOf(md)==='sport'){const t=yf(s);if(t>1955)E.body*=1-clamp((t-1955)/8,0,1);}}catch(e){errQuiet(e);}return E;};}
