@@ -69,11 +69,11 @@ function rcar82Month(s){const L=rcar82List(s);if(!L||s.leg.done)return;const t=s
 {const f0=leg80Month;leg80Month=function(s){const r=f0.apply(this,arguments);try{rcar82Month(s);}catch(e){errQuiet(e);}return r;};}
 
 /* ---------- серийные машины сценариев с историческим именем: облик ---------- */
-const SLOOK82={vaz66:{'ВАЗ-2101 «Жигули»':'sc_vaz2101'},vw45:{'Тип 1':'sc_vw45'},
+const SLOOK82={gt40:{'Mustang':'fd_mustang'},vaz66:{'ВАЗ-2101 «Жигули»':'sc_vaz2101'},vw45:{'Тип 1':'sc_vw45'},
   ford21:{'Improved Model T':'ford_t'},fer63:{'250 GT Lusso':'sc_lusso','275 GTB':'sc_275gtb','275 GTB/4':'sc_275gtb','365 GTC/4':'sc_365gtc4'},
   fer64:{'275 GTB':'sc_275gtb','330 GTC':'sc_330gtc','275 GTB/4':'sc_275gtb'}};
-const FERPAINT82='#b8161a';
-function slook82(s){const T=s&&s.leg&&SLOOK82[s.leg.id];if(!T)return;for(const m of s.models||[]){const k=T[m.name];if(!k||m.look82&&m.l82b===m.b)continue;if(isTruck(m)||isMoto(m))continue;m.look82=k;m.l82b=m.b;if(/^sc_(lusso|275|365)/.test(k)&&!m.p82){m.p82=1;m.paint=FERPAINT82;}}}
+const FERPAINT82='#b8161a';const SPAINT82={'Mustang':'#a8231f'};// чёрный по умолчанию на снимке газеты сливается: первые годы «пони-кара» — яркие краски
+function slook82(s){const T=s&&s.leg&&SLOOK82[s.leg.id];if(!T)return;for(const m of s.models||[]){const k=T[m.name];if(!k||m.look82&&m.l82b===m.b)continue;if(isTruck(m)||isMoto(m))continue;m.look82=k;m.l82b=m.b;if(SPAINT82[m.name]&&!m.p82&&(!m.paint||m.paint==='#1b1d22')){m.p82=1;m.paint=SPAINT82[m.name];}if(/^sc_(lusso|275|365)/.test(k)&&!m.p82){m.p82=1;m.paint=FERPAINT82;}}}
 {const f0=legMake;legMake=function(){const s=f0.apply(this,arguments);try{slook82(G);}catch(e){errQuiet(e);}return s;};}
 // модель «в разработке» получает узлы своего года в месяц выхода — кузов может смениться, имя и облик остаются
 {const f0=leg81DevMonth;leg81DevMonth=function(s){const a=(s.models||[]).filter(m=>m.look82&&m.dev81&&!m.dev81ok);const r=f0.apply(this,arguments);try{a.forEach(m=>{if(m.dev81ok)m.l82b=m.b;});slook82(s);}catch(e){errQuiet(e);}return r;};}

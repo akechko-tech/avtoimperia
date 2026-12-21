@@ -11,6 +11,9 @@ require('./harness.js')(`{
    CK(p.b.name==='Среднемоторное гоночное купе'&&p.b.closed&&p.c.mid,'GT40: закрытое купе, среднемоторное шасси ('+p.b.name+', '+p.c.name+')');
    CK(!p.c.heavy,'не рама грузовика');CK(p.b.y===1964&&p.e.y===1964,'узлы 1964 года');
    for(const prep of [0,1,2]){const S=spec(s,m,prep);CK(body81Kind(S)==='gtr64','облик gtr64, подготовка '+prep+': '+body81Kind(S));}
+   // «Mustang» в газете первого дня: пони-кар, а не купе 1950-х
+   {const u=s.models.find(q=>q.name==='Mustang');CK(u&&u.status==='prod'&&u.paint==='#a8231f','Mustang в выпуске, не чёрный');for(const prep of [0,1,2])CK(body81Kind(spec(s,u,prep))==='pony82','Mustang: облик пони-кара, подготовка '+prep);
+    const z=size(spec(s,u));CK(z.hgt<1.36&&z.hgt>1.25&&Math.abs(z.len-4.7)<0.12,'Mustang: '+z.len.toFixed(2)+' × '+z.hgt.toFixed(2));}
    const Z=size(spec(s,m));CK(Z.hgt<1.12,'высота около метра: '+Z.hgt.toFixed(2));CK(Z.len>3.9&&Z.len<4.3&&Z.wid<2.05,'длина '+Z.len.toFixed(2)+', ширина '+Z.wid.toFixed(2));
    const was=raceRank({...legRaceDesign(s),id:999,name:'x'},{y:1964}),now=raceRank(m,{y:1964});CK(Math.abs(now/was-1)<0.06,'сила машины — в пределах 6 % прежней ('+was.toFixed(1)+' → '+now.toFixed(1)+')');
    CK(m.price>unitCost(m,s),'цена выше себестоимости: '+m.price);
