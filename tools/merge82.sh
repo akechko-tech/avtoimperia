@@ -1,5 +1,6 @@
 #!/bin/bash
 # 0.82: влить ветку сессии в текущую: tools/merge82.sh <ветка или коммит> "<сообщение>"
+# ERA=1 — ещё пересчитать рекорд эпохи (2 мин): после последнего слияния.
 # Порождённые файлы (сборка, 97-guard80.js, 16a-era.js) пересобираются, suites.txt — обе правки. Другие конфликты — остановка.
 set -e
 B=$1; M=${2:-"0.82: влита $1"}
@@ -9,7 +10,7 @@ for f in $(git diff --name-only --diff-filter=U); do case $f in
   game/test/suites.txt) sed -i '/^<<<<<<< /d;/^=======$/d;/^>>>>>>> /d' "$f"; awk '!(/^[a-z_0-9]+\.(js|py)/ && s[$1 FS $2]++)' "$f" > /tmp/suites.tmp && cp /tmp/suites.tmp "$f"; git add "$f";;
   *) echo "КОНФЛИКТ: $f"; bad=1;; esac; done
 [ -n "$bad" ] && { echo 'решить вручную, затем: python3 tools/gen_guard80.py; node tools/gen_era.js; python3 game/build.py; git commit'; exit 1; }
-python3 tools/gen_guard80.py; node tools/gen_era.js | tail -1; python3 game/build.py | tail -1; python3 game/test/order81.py | tail -2
+python3 tools/gen_guard80.py; [ -n "$ERA" ] && node tools/gen_era.js >/dev/null; python3 game/build.py | tail -1; python3 game/test/order81.py | tail -2
 git add -A; git commit -qm "$M
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
