@@ -96,7 +96,7 @@ function simRace(s,rc){
   if(s.cres[rc.key])return;
   if(raceWarBlocked(rc,s)){s.cres[rc.key]={x:1};return;}
   const teams=fieldTeams(rc,s,0),hw=histWinnerTeam(rc,teams),dnf=dnfTarget(rc.y,rc.t)*0.9;
-  const rows=teams.map(t=>({name:t.n,t,perf:Math.pow(t.str,1.6)*teamBoost(t,rc)*(t===hw?1.12:1)*(0.92+Math.random()*0.16),dnf:t!==hw&&Math.random()<dnf*clamp(1.4-0.4*t.str,0.6,1.3)?1:0}));
+  const rows=teams.map(t=>({name:t.n,t,perf:Math.pow(t.str,1.6)*teamBoost(t,rc)*(t===hw?hwK82(hw):1)*(0.92+Math.random()*0.16),dnf:t!==hw&&Math.random()<dnf*clamp(1.4-0.4*t.str,0.6,1.3)?1:0}));
   // частники: любители на купленных машинах (и на ваших тоже)
   privField(rc,s,new Set()).forEach(e=>rows.push({name:e.name,priv:1,pmy:e.pmy||0,drv:e.drvName,label:e.label,tc:e.tc,prep:e.prep,perf:privPerf(e,rc)*(0.92+Math.random()*0.16),dnf:Math.random()<dnf*1.1?1:0}));
   rows.sort((a,b)=>(a.dnf-b.dnf)||(b.perf-a.perf));
@@ -273,14 +273,14 @@ function racePaper(rc,res,row,k,cup,aw){
   const real=rc.win&&!/^Победителей/.test(rc.win)?rc.win:'',ht=real&&RACE_TEAMS.find(t=>t.from<=rc.y&&t.to>=rc.y&&t.mq.some(m=>real.toLowerCase().includes(m.toLowerCase())));
   const hist=!real?'':ht&&pkIs(ht,s)?`Так было и в настоящей истории: в ${rc.y} году здесь победил ${real}.`:`В настоящей истории эту гонку выиграл ${real}. В этот раз история пошла иначе.`;
   return {kicker:cup?'Кубок Гордона Беннетта':'Спорт',title:cup?`Кубок Гордона Беннетта — у «${s.company}»!`:`«${s.company}» выигрывает ${rc.name}!`,
-    deck:`${drv} на «${row.label}» — первым на финише${row.fin!=null?` за ${fmtRaceTime(row.fin*k)}`:''}`,
-    text:`Гонка «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км) завершилась победой машины «${s.company}». ${second?`Второе место — ${second.you?'тоже у '+coName(s,'gen'):second.name}${gap>0?`, отставание ${fmtRaceTime(gap)}${gapNote82(gap,k)}`:''}.`:''}${awT}\n${hist}\nПобеда в гонке — лучшая реклама: покупатели ${rc.major?'по всей стране':'в округе'} только о ней и говорят. Спрос на «${row.label}» вырастет на ближайшие месяцы.`,
+    deck:`${drv} на «${row.label}» — ${row.km82?`победа в гонке на время: ${row.km82.toLocaleString('ru-RU')} км за ${hoursTxt82(row.hrs82)}`:`первым на финише${row.fin!=null?` за ${fmtRaceTime(row.fin*k)}`:''}`}`,
+    text:`Гонка «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км) завершилась победой машины «${s.company}». ${second?`Второе место — ${second.you?'тоже у '+coName(s,'gen'):second.name}${second.hrs82?`, отставание ${gapTxt82(second,row,k).replace('−','')}`:gap>0?`, отставание ${fmtRaceTime(gap)}${second.gap82===undefined?gapNote82(gap,k):''}`:''}.`:''}${awT}\n${hist}\nПобеда в гонке — лучшая реклама: покупатели ${rc.major?'по всей стране':'в округе'} только о ней и говорят. Спрос на «${row.label}» вырастет на ближайшие месяцы.`,
     carId:row.md?row.md.id:null,own:1,carOpt:{prep:row.prep||0,num:row.num||0,country:s.country,y:rc.y},caption:`«${row.label}» компании «${s.company}» — победитель гонки «${rc.name}»${row.drv?`, за рулём ${wheelMe82(row)?drv:row.drv}`:''}`,
     hist:rc.img&&IMG[rc.img]?rc.img:'',histCap:real?`В ${rc.y} году в настоящей истории: ${real}`:rc.name,act:'paperClose',choices:[['К итогам гонки','close']]};
 }
 function openRaceResult(){
   const L=lastRace;if(!L)return;const s=G,{rc,res,k,won}=L,lead=res[0];
-  const rowH=(r,lead)=>{const sec=r.fin!=null?r.fin*k:0,avg=sec>0?Math.round(rc.km/(sec/3600)):0,t=r.dnf?`<span class="bad">сход${r.dnf&&r.dnf!=='сошёл'?': '+esc(r.dnf):''}</span>`:(r.pos===1||!lead?`<b>${fmtRaceTime(sec)}</b>`:fmtGap((r.fin-lead.fin)*k))+(avg?`<small class="muted">${avg} км/ч</small>`:'');
+  const rowH=(r,lead)=>{const sec=r.fin!=null?r.fin*k:0,avg=r.km82?Math.round(r.km82/r.hrs82):sec>0?Math.round(rc.km/(sec/3600)):0,/* 0.82 (82.27): гонка на время — километры и круги */t=r.dnf?`<span class="bad">сход${r.dnf&&r.dnf!=='сошёл'?': '+esc(r.dnf):''}</span>`:(r.pos===1||!lead?r.km82?`<b>${r.km82.toLocaleString('ru-RU')} км</b><small>за ${hoursTxt82(r.hrs82)}</small>`:`<b>${fmtRaceTime(sec)}</b>`:gapTxt82(r,lead,k)||fmtGap((r.fin-lead.fin)*k))+(avg?`<small class="muted">${avg} км/ч</small>`:'');
     const car=r.you?r.label:r.pmy?`«${r.label}» · частник на вашей машине`:r.priv?`${r.label} · частник`:r.cls==='moto'?r.label:r.name;
     return `<tr class="${r.you?'you':r.pmy?'mine':''}"><td class="n">${r.dnf?'—':r.pos}</td><td>${esc(r.drv||'—')}<small>${esc(car)}</small></td><td class="n">${t}${r.prize?`<small class="good">${money(r.prize)}</small>`:''}</td></tr>`;};
   const rows=res.filter((r,i)=>i<10||r.you||r.pmy).map(r=>rowH(r,lead)).join('');

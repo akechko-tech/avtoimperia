@@ -35,6 +35,8 @@ with sync_playwright() as p:
     CK(pg.evaluate("()=>ERRLOG.list.some(r=>/видеокарт/.test(r.msg))"), 'причина — в журнале ошибок')
     pg.evaluate("()=>__lc.restoreContext()")
     live(pg, 90000, 'видеокарта вернулась — завод снова живой сам')
+    try: pg.wait_for_function("f=>PLG.frames>f", arg=frames, timeout=60000)   # в CI без видеокарты кадр завода — секунды
+    except Exception: pass
     CK(pg.evaluate("f=>PLG.frames>f", frames), 'кадры идут')
     # 2) отобрали и не вернули — новый холст
     pg.evaluate("()=>{window.__cv=document.getElementById('rgl');G3.gl.getExtension('WEBGL_lose_context').loseContext();}")

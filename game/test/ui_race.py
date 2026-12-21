@@ -15,7 +15,7 @@ with sync_playwright() as p:
     pg.click('[data-act=startgame]');pg.wait_for_timeout(300)
     pg.evaluate("()=>{for(let i=0;i<6;i++)closePaper();closeSheet();}");pg.wait_for_timeout(200)
     # перенести игру к месяцу гонки, дать денег и подходящую машину
-    pg.evaluate(f"""(()=>{{const rc=RACES.find(r=>r.key==='{race}');G.pending=[];G.y=rc.y;G.m=Math.max(0,rc.m-1);G.cash=200000;G.rdept=1;
+    pg.evaluate(f"""(()=>{{const rc=RACES.find(r=>r.key==='{race}');G.pending=[];G.y=rc.y;G.m=rc.m;/* 0.82: запись — в месяц гонки */G.cash=200000;G.rdept=1;
       const md=G.models[0];{{const a=aiCarMd(rc.y);['e','g','c','k','w'].forEach(k=>md[k]=a[k]);}}
       G.drivers=availDrivers(G).sort((a,b)=>b.sk-a.sk).slice(0,2).map(d=>d.id);tab='race';render();}})()""")
     pg.wait_for_timeout(300);pg.screenshot(path=out+f'r_tab_{tag}.png',full_page=True)

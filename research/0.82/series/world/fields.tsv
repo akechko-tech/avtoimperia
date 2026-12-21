@@ -1,0 +1,31 @@
+series	y0	y1	starters_typical	starters_min	starters_max	makes	source_url	note
+n_btcc	1960	1960				Austin,Ford	https://en.wikipedia.org/wiki/1960_British_Saloon_Car_Championship	1000cc silhouette formula; два класса (до 1000 и свыше); число стартующих не найдено
+n_btcc	1964	1964				Ford,Morris,Jaguar,Austin	https://en.wikipedia.org/wiki/1964_British_Saloon_Car_Championship	Победитель — Ford Lotus Cortina; крупные Galaxie/Jaguar в общем зачёте
+n_btcc	1968	1972				Ford,Austin,Morris,Hillman,Sunbeam,Chevrolet,Mini	https://en.wikipedia.org/wiki/1972_British_Saloon_Car_Championship	4 класса A-D по объёму; класс D — большие V8 (Camaro, Mustang, Falcon); малые Imp/Mini выигрывали общий зачёт по очкам
+n_btcc	1976	1976				Chrysler,Hillman,Toyota,Vauxhall,Ford	https://en.wikipedia.org/wiki/1976_British_Saloon_Car_Championship	классы A 1300 / B 1600 / C 2000 / D 3000
+n_btcc	1980	1984				Mazda,Ford,Rover,Toyota,Vauxhall	https://en.wikipedia.org/wiki/1984_British_Saloon_Car_Championship	1980: лимит поднят до 3500 см3; 1984: классы A/B/C (Group A)
+n_btcc	1988	1990				BMW,Toyota,Ford,Volkswagen,Vauxhall	https://en.wikipedia.org/wiki/1990_British_Touring_Car_Championship	Group A, 4 класса (1988) / A,B (1990 по списку)
+n_btcc	1992	1992				Toyota,Vauxhall,BMW,Ford,Mazda	https://en.wikipedia.org/wiki/1992_British_Touring_Car_Championship	2.0-литровые Class A/B; зачёт производителей; TOCA Challenge Cup для частников
+n_btcc	1996	1998				Audi,BMW,Volvo,Renault,Vauxhall,Ford,Peugeot,Nissan,Honda	https://en.wikipedia.org/wiki/1996_British_Touring_Car_Championship	Супертуринг 2.0; в таблицах 1996 ~26 пилотов с очками, 1998 ~17+
+n_drm	1972	1976				Ford,BMW,Porsche,Opel	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft_art69280	Group 2 и 4; Div.1 >2.0 л, Div.2 ≤2.0 л
+n_drm	1977	1977	33		33 (Зольдер, этап 1: 21 Div.II + 12 Div.I)	BMW,Porsche,Ford,Lancia	http://autonatives.de/motorsport-blog/motorsport-historie/drm-1977-gruppe-5-gelo-kremer	Group 5, 2 дивизиона; 92 пилота за сезон в базе driverdb
+n_drm	1978	1981				Porsche,BMW,Ford,Lancia,Opel,Toyota	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-gruppe-5-drm	13 этапов, 2 дивизиона, Capri доминировал в 1981 (17 из 26 побед)
+n_drm	1982	1985	15	15		Porsche,Ford,Lotec	https://autonatives.de/motorsport-blog/motorsport-historie/deutsche-rennsport-meisterschaft-drm-gruppe-c	1982 Зольдер: 15 на старте (6 Group C + 5 Group 5 + 4 Group 6); с 1984 — только Group C + формульные из Interserie
+n_dtm	1984	1985				BMW,Ford,Rover,Mercedes-Benz,Alfa Romeo	https://en.wikipedia.org/wiki/1984_Deutsche_Tourenwagen_Meisterschaft	DPM, модиф. Group A
+n_dtm	1986	1992				Rover,Ford,BMW,Mercedes-Benz,Audi,Alfa Romeo,Opel	https://en.wikipedia.org/wiki/1986_Deutsche_Tourenwagen_Meisterschaft	1986: ≥18 мест очкуются; 1992: 24 пилота в итоговой таблице
+n_dtm	1995	1995				Mercedes-Benz,Alfa Romeo,Opel	https://en.wikipedia.org/wiki/1995_Deutsche_Tourenwagen_Meisterschaft	26 в таблице DTM 1995; зачёт производителей: Mercedes, Alfa Romeo, Opel
+n_atcc	1970	1972				Ford,Morris,Austin,Porsche,Chevrolet,Holden	https://en.wikipedia.org/wiki/1970_Australian_Touring_Car_Championship	Group C Improved Production; Mustang/Camaro/Monaro против Mini Cooper
+n_atcc	1973	1984				Holden,Ford,Mazda,Chevrolet,Toyota,BMW,Nissan	https://en.wikipedia.org/wiki/1980_Australian_Touring_Car_Championship	Group C (1973–84)
+n_atcc	1985	1992				Holden,Ford,BMW,Nissan,Mazda,Toyota,Volvo,Jaguar,Mitsubishi	https://en.wikipedia.org/wiki/1985_Australian_Touring_Car_Championship	Group A (1985–92): 3 класса по объёму (до 2000, 2001–3000, 3001–6000)
+n_atcc	1993	1999		13	17	Holden,Ford	https://en.wikipedia.org/wiki/1995_Australian_Touring_Car_Championship	V8 5.0 Group 3A: 1994 — 17 в таблице, 1995 — 13 в таблице; 2.0 л супертуринг отделён с 1995
+n_bric	1996	1996	20		20+ в таблице	Ford,Nissan,Peugeot,Vauxhall,Honda,Volkswagen,Skoda,Opel	http://www.dlg.speedfreaks.org/archive/1996/ukrally.html	F2 / 2WD; зачёт производителей: Ford, Nissan, VW, Honda, Peugeot, Skoda
+n_bric	1997	1997	20		20+ в таблице	Nissan,Renault,Volkswagen,Ford,Peugeot,Skoda,Vauxhall,Honda,SEAT	http://www.dlg.speedfreaks.org/archive/1997/ukrally.html	F2 / Kit Car
+n_bric	1998	1998				Nissan,Renault,SEAT,Volkswagen,Ford,Vauxhall,Mitsubishi	https://en.wikipedia.org/wiki/1998_British_Rally_Championship	Kit Car + Mitsubishi Evo; зачёт производителей — Renault
+wrc	1975	1975				Lancia,Fiat,Alpine-Renault,Opel,Peugeot,Ford,Toyota,Saab,Datsun,Alfa Romeo,Mitsubishi,Citroën,Porsche,Volvo,Renault,Audi	https://en.wikipedia.org/wiki/1975_World_Rally_Championship	только чемпионат марок (зачёт пилотов с 1979)
+wrc	1980	1980				Fiat,Datsun,Ford,Mercedes,Opel,Talbot,Toyota,Peugeot,Porsche,Lancia,Vauxhall,Volkswagen,Renault	https://en.wikipedia.org/wiki/1980_World_Rally_Championship	13 марок в зачёте
+wrc	1991	1991				Lancia,Toyota,Mitsubishi,Ford,Mazda,Subaru,Nissan,BMW,Renault	https://en.wikipedia.org/wiki/1991_World_Rally_Championship	
+wrc	1996	1996				Mitsubishi,Subaru,Ford,Toyota,SEAT,Renault,Skoda,Peugeot	https://en.wikipedia.org/wiki/1996_World_Rally_Championship	2-Litre World Cup: SEAT, Renault, Skoda, Peugeot, GM Europe и др.
+n_su_s	1955	1957	32		48 (допуск 1956)	Москвич,Победа,ЗИС	http://www.ussr-autosport.ru/1955/1955review.pdf; http://ussr-autosport.ru/1956/1956review.pdf	1955: 32 экипажа, 2 класса (Победа, Москвич); 1956: 48 допущено
+n_su_s	1976	1976	25	14	25	ВАЗ,ГАЗ,Москвич	http://www.ussr-autosport.ru/1976/1976ussrt1.html	Группа 1: кл.VIII 25 ст./16 фин. (ВАЗ-2103), кл.X 25+ (ГАЗ-24, 19 фин.+6 НФ), кл.VII 23+ фин. (ВАЗ-21011); Группа 2: кл.VII 14 ст., кл.VIII/X 21 ст.
+n_su_f	1957	1957	13	13	14	АСК,Москвич	http://ussr-autosport.ru/1957/1957ussr.html	группа Б 13 ст., группа В 14 ст. (спорт-прототипы самодельные)
+n_su_f	1976	1976	19	19	25	Эстония,БПС-Эстония,Москвич-Г	http://www.ussr-autosport.ru/1976/1976ussr1.html	Ф1: 19 фин.+ НФ; Ф3: 25 фин.; двигатели ВАЗ/Москвич-412/ГАЗ-24
