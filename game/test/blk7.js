@@ -20,10 +20,10 @@ require('./harness.js')(`{
   CK(L.filter(r=>pass80(r).d).every(r=>r.m===+pass80(r).d.slice(5,7)-1||r.m0===+pass80(r).d.slice(5,7)-1),'месяц гонки — по дате паспорта (или сдвиг на соседний с пометкой)');
   // 8.7, 8.26, 8.50: хозяин за рулём
   let s=migrate(__S.read('lamborghini-1968-05'));G=s;const gp=RACES.find(r=>r.y===1968&&formulaRace(r));
-  CK(ownerKind80(s)==='am'&&!meAllowed80(s,gp).ok,'Ламборгини — любитель, в Гран-при за руль нельзя');
+  CK(ownerKind80(s)==='am'&&!meAllowed80(s,gp).ok,'Ламборгини бросил гонки в 1948 году — в Гран-при за руль нельзя (0.82, 82.37)');
   s=migrate(__S.read('tata-1961-05'));G=s;CK(!meAllowed80(s,RACES.find(r=>r.y===1961)).ok,'Тата в истории не гонялся — «Вы за рулём» нет');
-  CK(meAllowed80(s,{key:'x',match:1}).ok,'в пари с «Доски вызовов» — может любой герой');
-  s=migrate(__S.read('ford-1957-06'));G=s;CK(meAllowed80(s,raceByKey('mille-1957')||{key:'y',y:1957,t:'road'}).ok,'Форд в дорожной гонке — может');
+  CK(!meAllowed80(s,{key:'x',match:1}).ok,'в пари — тем же правилом: Тата не гонялся, едет пилот (0.82, 82.37 п. 2)');
+  s=migrate(__S.read('ford-1957-06'));G=s;CK(!meAllowed80(s,raceByKey('mille-1957')||{key:'y',y:1957,t:'road'}).ok,'«Форд» 1957: во главе Генри Форд II — в гонках не ездил (0.82, 82.37)');
   s.ownerOff80={y:1950,race:'Тест'};CK(!meAllowed80(s,{key:'x',match:1}).ok,'любитель после серьёзной аварии — и в пари нельзя');delete s.ownerOff80;
   // 8.12: переезды — не на кольцах
   CK(!railOk80(raceByKey('lemans-1955'),{closed:true})&&!railOk80(raceByKey('argp-1957'),{closed:true}),'на кольцах и автодромах переездов нет');
@@ -78,7 +78,7 @@ require('./harness.js')(`{
   // Р4 (решение 45): гонки по месту и по технике, решение по сериям
   {const s2=migrate(__S.read('tata-1961-05'));G=s2;const eu=RACES.filter(r=>r.y===1961&&regOf80(r.host||r.c)==='eu'&&!mkHere80(s2,r.host||r.c)&&!serJoined80(s2,1961,serOf80(r)));
    CK(eu.length>0&&eu.every(r=>!raceShown80(r,s2)),'у Таты (Индия) европейские гонки вне её серий и рынков не приходят');
-   const f1=RACES.find(r=>r.y===1961&&serOf80(r)&&regOf80(r.host||r.c)==='eu');s2.ser80={1961:{}};s2.ser80[1961][serOf80(f1)]=true;CK(raceShown80(f1,s2),'решили ехать в серию — её этапы приходят');
+   const f1=RACES.find(r=>r.y===1961&&serOf80(r)&&regOf80(r.host||r.c)==='eu');s2.ser80={1961:{}};s2.ser80[1961][serOf80(f1)]=true;s2.rdept=Math.max(1,s2.rdept||0);/* 0.82: серии ведёт гоночный отдел */CK(raceShown80(f1,s2),'решили ехать в серию — её этапы приходят');
    CK(/Серии сезона/.test(serCard80(s2)),'карточка «Серии сезона» с ценой');}
   // 8.38, п. 1–2, 4: круг пилотов
   CK([1925,1955,1965,1975,1995].every(y=>DRIVERS.filter(d=>d.from<=y&&d.to>=y).length>=20),'в любом году свободных пилотов не меньше двадцати');
@@ -92,8 +92,7 @@ require('./harness.js')(`{
   // 8.47, п. 1: донор формульной машины — только легковая
   {const s3=migrate(__S.read('toyoda-1961-06'));G=s3;const D=formulaDonors(s3);CK(D.length>0&&D.every(m=>!milOnly(m)&&!['jeep','offroad'].includes(bodyKind(byId(BODIES,m.b)))),'Тоёда 1961: донор формульной машины — только легковые ('+D.map(m=>m.name).join(', ')+')');}
   // 8.26, п. 1: на карточке вызова — «Еду сам»
-  {const s4=migrate(__S.read('tata-1961-05'));G=s4;const C={type:'race',rk:'x',mq:'Соперник'};CK(chalSelfOk80(s4,C)&&/За рулём можете сесть вы/.test(chalSelfLine80(s4,C)),'вызов на гонку: Тата (не гонщик) может сесть сам — с мастерством и риском');
-   s4.chal=Object.assign({},C);drvResolve(s4,'chalYesMe');CK(s4.chal&&s4.chal.acc===1&&s4.chal.self80===1,'«Еду сам» принимает вызов и сажает хозяина');}
+  {const s4=migrate(__S.read('tata-1961-05'));G=s4;const C={type:'race',rk:'x',mq:'Соперник'};CK(!chalSelfOk80(s4,C)&&/За руль — пилот команды/.test(chalSelfLine80(s4,C)),'вызов на гонку: Тата не гонялся — за рулём пилот команды или приглашённый (0.82, 82.37)');}
   // 1.3.3: чемпионат мира спортивных машин — этапы по паспорту, шкала своего года
   {const lm=RACES.find(r=>r.key==='lemans-1966'),lm88=RACES.find(r=>r.key==='lemans-1988'),lm56=RACES.find(r=>r.key==='lemans-1956');
    CK(champValue('wsc',lm,1)===12&&champValue('wsc',lm88,2)===45&&champsOf(1966).includes('wsc'),'чемпионат марок: Ле-Ман 1966 — 12 очков, 1988 — 45 за второе');
