@@ -107,11 +107,11 @@ function hist82(rc,T){let n='';if(rc.ser81){const r=SER81_R[ser81Idx(rc)];n=r&&S
 // облик машин серии — свой класс, а не одноместная «Формула»
 const CLSB82={stock:[[1949,'b33'],[1972,'b74'],[1982,'b78']],sedan:[[1950,'b34'],[1964,'b71']],touring:[[1946,'b34'],[1960,'b70'],[1982,'b78'],[1991,'b84']],rally:[[1946,'b34'],[1960,'b70'],[1980,'b72']],gt:[[1948,'b35'],[1966,'b73']]};
 const COL82=['#c9302c','#1d3f8f','#f4f4f0','#e0a526','#1b1d22','#2f7d4a','#d9762b','#5b3b8c','#8fb6d9','#7a1f1a'];
-{const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);try{if(rc&&rc.ser81&&rc.y>=1946){const cl=CLSB82[rc.cls81];if(cl){let b=cl[0][1];cl.forEach(x=>{if(rc.y>=x[0])b=x[1];});L.forEach((e,i)=>{if(!e||e.you||e.priv||!e.md)return;e.md=Object.assign({},e.md,{look82:b,paint:COL82[i%COL82.length]});e.color=e.md.paint;e.spec=1;});}}
+{const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);try{if(rc&&rc.ser81&&rc.y>=1946){const cl=CLSB82[rc.cls81];if(cl){let b=cl[0][1];cl.forEach(x=>{if(rc.y>=x[0])b=x[1];});L.forEach((e,i)=>{if(!e||e.you||e.priv||!e.md)return;e.md=Object.assign({},e.md,{clsB82:b,paint:COL82[i%COL82.length]});e.color=e.md.paint;e.spec=1;});}}
     // живой заезд серии: машины одного класса почти равны — сила марки и гонщика меняет мотор вдвое слабее, чем в расчёте
     if(LIVE82&&rc&&(rc.ser81||rc.id==='indy')&&rc.y>=1946)L.forEach(e=>{if(e&&!e.you&&!e.priv&&e.pw>0)e.pw=Math.pow(e.pw,.45);});}catch(e){errQuiet(e);}return L;};}
 // облик класса — только вид: масса, лобовая площадь и сцепление остаются от машины года (с чужим кузовом круг Дарлингтона выходил 27 с вместо 29,7)
-{const f0=modelSpec;modelSpec=function(md){if(!md||!md.look82)return f0.apply(this,arguments);const a=[...arguments];a[0]=Object.assign({},md,{b:md.look82});return f0.apply(this,a);};}
+{const f0=modelSpec;modelSpec=function(md){if(!md||!md.clsB82)return f0.apply(this,arguments);const a=[...arguments];a[0]=Object.assign({},md,{b:md.clsB82});return f0.apply(this,a);};}
 {const f0=startRace;startRace=function(setup){const p=LIVE82;LIVE82=setup&&setup.mode!=='calc'?1:0;try{return f0.apply(this,arguments);}finally{LIVE82=p;}};}
 
 /* ---------- 82.2 п. 2: какую машину пускают ---------- */
