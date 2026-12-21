@@ -47256,6 +47256,15 @@ function serOff82(rc,s){if(!rc||!rc.ser81||!s||s.mode==='racer'||rc.match||rc.dx
     const t=`<p class="small muted" style="margin-top:6px">Не показаны этапы серий, на которые отдел не записан: ${esc(L.map(id=>`${CHAMPS[id]?CHAMPS[id].short:id} — ${N[id]}`).join(', '))}. Записаться — «Серии сезона» и «Запись в чемпионаты» ниже.</p>`;
     return h.replace('<details class="how"><summary>Как устроена запись</summary>',t+'<details class="how"><summary>Как устроена запись</summary>');}catch(e){errQuiet(e);return h;}};}
 
+/* ---------- месяц гонки — по дате из паспорта (82.1): у 60 гонок игры месяц в таблице расходился с датой (Гран-при Великобритании 1950 года — 13 мая, а стояло в апреле),
+   и гонка, дни которой заняты в мае, шла в апреле. «Дакар» 1979, 1989–1992, 1994, 1996 и 1999 годов стартовал в последние дни декабря предыдущего года и заканчивался
+   в середине января: стоял в декабре своего года — на год позже; теперь — в январе своего года, дни (26 декабря — 14 января) — на карточке. */
+function monthFix82(){let n=0;RACES.forEach(r=>{if(!r||r.match||r.ser81)return;const P=PASS80[r.key];if(!P||!P.d)return;const a=String(P.d).split('-').map(Number);if(!(a[1]>0))return;let m=-1;if(a[0]===r.y)m=a[1]-1;else if(a[0]===r.y-1&&a[1]===12)m=0;if(m>=0&&m!==r.m){r.m=m;n++;}});
+  if(n)RACES.sort((a,b)=>a.y-b.y||a.m-b.m);return n;}
+const MFIX82=monthFix82();
+/* ---------- грузовик — не донор и не участник: на Гран-при США 1962 года Первому автозаводу предлагали «Цзефан» ---------- */
+{const f0=raceCarsFor;raceCarsFor=function(s,rc){const L=f0.apply(this,arguments);if(!rc||!s||rc.y<1920||rc.match||rc.dx||rc.cls81==='truck'||rc.id==='dakar'||rc.kind||!L.length)return L;try{return L.filter(m=>isMoto(m)||!isTruck(m));}catch(e){errQuiet(e);return L;}};}
+
 /* ===== 0.82 · сценарии и медиа: 82.17 п. 10, 82.4, 82.14 — тексты газеты о гонке, призы по серии и году, имена по-русски ===== */
 /* ---------- имена гонщиков по-русски ----------
    Протоколы (PASS80, SER81_R) и пилоты из них записаны латиницей: «победил Bruce McLaren / Chris Amon». Словарь — NAMES82
