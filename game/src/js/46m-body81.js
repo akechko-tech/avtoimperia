@@ -161,6 +161,8 @@ function b81House(M,Sh,H){const hi=MLOD===1,s0=H.s0,uS=H.uS||0.56,ru=H.ru||3,tum
   const at=(z,u,sd)=>{const e=0.004,p=pt(z,u,sd),a=pt(z+e,u,sd),b=pt(z,Math.min(1,u+e),sd);let n=b81nrm(b81crs(b81sub(a,p),b81sub(b,p)));if(n[1]*1+n[0]*sd*0.3<0)n=n.map(v=>-v);return [p,n];};
   return {pt,at,k};}
 
+// 0.82: заглушка между плоской кормой и крышей фургона или автобуса: без неё над задней дверью было видно салон насквозь
+function b81TailCap(M,Hs,z,col){const L=[];for(let k=0;k<=12;k++)L.push(Hs.pt(z,k/12,1));for(let k=11;k>=0;k--)L.push(Hs.pt(z,k/12,-1));mFace(M,L,col,'paint',[0,L[0][1],z+1]);}
 /* ---------- детали ---------- */
 // фара — b81Lamp в 46m3-detail81.js
 // табличка номера (без надписей: в студии — чистая; в гонке номер рисует numDeco)

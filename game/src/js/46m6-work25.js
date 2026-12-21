@@ -124,7 +124,7 @@ function w25Conv(X,C){const {M,S,K,hi,y,col}=X,era=C.era,e0=era===0,e1=era===1,e
   // у фургона и автобуса корпус ниже окон — «пояс» выше колёс: нижние части без вырезов арки не нужны (арки по колёсам)
   const Sh=b81Shell(M,{z0:zEnd,z1:zNs,col,n,tuck:0.05,sL,N:long?16:12,endK0:1.2,endK1:0.6,hw,ys,ym,yt,arches:hi?arch:[],cut:{z0:zEnd,z1:zWb,s:s0},extraZ:hi?[zc+0.12,zc-0.2].concat(C.xz||[]).concat(arch.reduce((a,w)=>a.concat([w[0]-0.52,w[0]-0.3,w[0]+0.3,w[0]+0.52]),[])):[],bulk:[],
     inner:hi?{z0:zEnd+0.03,z1:zWb,c:C.inCol||(e2?'#6b5a48':'#4a3a2a')}:undefined,floor:{xin:0.5},cls:C.cls});
-  const Hs=open?null:b81House(M,Sh,{s0,zRb,zRt,zWt,zWb,yR:w25pt([[zRb,roof],[zWb,roof]]),tum:C.tum||(e0?0.92:e1?0.88:0.86),ru:C.ru||(e0?2.6:3),uS:0.56,rc:C.rc||(e0?0.12:0.2),bow:0.012,rear,zB:C.zB||[],col,roof:C.roofCol||col,frame:dkc,belt:dkc,beltM:'paint',bpil:C.bpil||col,cpil:C.cpil||C.roofCol||col,drip:C.roofCol||col,lin,glass:'#5d7078',frontPow:e0?1:0.9,cls:C.hcls});
+  const Hs=open?null:b81House(M,Sh,{s0,zRb,zRt,zWt,zWb,yR:w25pt([[zRb,roof],[zWb,roof]]),tum:C.tum||(e0?0.92:e1?0.88:0.86),ru:C.ru||(e0?2.6:3),uS:0.56,rc:C.rc||(e0?0.12:0.2),bow:0.012,rear,zB:C.zB||[],col,roof:C.roofCol||col,frame:dkc,belt:dkc,beltM:'paint',bpil:C.bpil||col,cpil:C.cpil||C.roofCol||col,drip:C.roofCol||col,lin,glass:'#5d7078',frontPow:e0?1:0.9,cls:C.hcls});if(Hs)b81TailCap(M,Hs,zRb+0.01,col);
   // моторный щит и задняя стенка кабины — до линии пояса (выше — стёкла)
   const wall=(z,dir,c)=>{const R=[];for(let k=2;k<=10;k++)R.push(Sh.pt(z,s0*k/10,1));for(let k=10;k>=2;k--)R.push(Sh.pt(z,s0*k/10,-1));R.forEach(q=>{q[2]+=dir*0.004;});mFace(M,R,c,'matte',[0,0.7,z-dir]);};
   wall(zWb,-1,'#26211c');if(!long)wall(zEnd+0.02,1,'#2a241d');
@@ -311,7 +311,7 @@ W25_KIND.cab=(X,C)=>{const {M,S,K,hi,y,col}=X,b=C.b,bus=b==='b14',mini=b==='b38'
   const arch=[[zF,r,r+0.06],[zR,r,r+0.06]];
   const Sh=b81Shell(M,{z0:zEnd,z1:zN,col,n,tuck:0.05,sL,N:bus?20:14,endK0:1.2,endK1:1.4,hw,ys,ym,yt,arches:hi?arch:[],cut:{z0:zEnd,z1:zWb,s:s0},extraZ:hi?[zWb-0.2].concat(arch.reduce((a,w)=>a.concat([w[0]-0.52,w[0]-0.3,w[0]+0.3,w[0]+0.52]),[])):[],bulk:[],inner:hi?{z0:zEnd+0.03,z1:zWb,c:'#6b5a48'}:undefined,floor:{xin:0.6},
     cls:two?(z,s,sd)=>s<0.1?null:null:undefined});
-  const Hs=b81House(M,Sh,{s0,zRb:zEnd+0.01,zRt:zEnd+(bus?0.3:0.24),zWt,zWb,yR:w25pt([[zEnd,roof],[zWb,roof]]),tum:bus?0.97:0.9,ru:bus?3.2:2.5,uS:0.58,rc:bus?0.2:mini?0.3:0.2,bow:0.01,rear:van?'small':'notch',zB,col,roof:roofC,frame:dk,belt:van?col:dk,beltM:'paint',bpil:col,cpil:roofC,drip:roofC,lin,glass:'#5d7078',frontPow:0.85,cls:hcls});
+  const Hs=b81House(M,Sh,{s0,zRb:zEnd+0.01,zRt:zEnd+(bus?0.3:0.24),zWt,zWb,yR:w25pt([[zEnd,roof],[zWb,roof]]),tum:bus?0.97:0.9,ru:bus?3.2:2.5,uS:0.58,rc:bus?0.2:mini?0.3:0.2,bow:0.01,rear:van?'small':'notch',zB,col,roof:roofC,frame:dk,belt:van?col:dk,beltM:'paint',bpil:col,cpil:roofC,drip:roofC,lin,glass:'#5d7078',frontPow:0.85,cls:hcls});b81TailCap(M,Hs,zEnd+0.012,col);
   arch.forEach(a=>b81ArchLip(M,Sh,a,'#141518',0.014,{out:0.007}));
   if(hi)b81Wipers(M,Hs,zWb-rake*0.3,'#2a2b2e');
   [-1,1].forEach(sd=>{const f=(z,v)=>Sh.side(z,v,sd),za=zEnd+0.12,zb=zWb-0.1;
