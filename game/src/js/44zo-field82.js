@@ -140,3 +140,7 @@ function serNoCar82(s,id,y){const L=(s.models||[]).filter(m=>m.status==='prod'&&
 function champShort82(id,y){return id==='aaa'||id==='champ'?(y>=1979?'CART':y>=1956?'USAC':'AAA'):CHAMPS[id].short;}
 {const C=CHAMPS.aaa;if(C){const h0=C.has,n0=C.name,t0=C.title,r0=C.rules;C.has=rc=>h0(rc)&&!(rc.y>=1950&&rc.id!=='indy'&&(WC_IDS[rc.y]||[]).includes(rc.id))&&!(rc.y>=1950&&(rc.id==='usgp'||/^Гран-при/.test(rc.name||'')));
     C.name=y=>y>=1979?'Чемпионат CART':n0(y);C.title=y=>y>=1979?`Чемпион CART ${y}`:t0(y);}}
+// боксы: в сериях и на «Инди» у каждой машины свой бокс (восемь Eagle одной «марки» — восемь команд; с одним боксом на марку они запирали пит-лейн),
+// в гонках на выносливость — по боксу на две машины завода; в «Формуле-1» — как было, на команду
+{const f0=plTeam81;plTeam81=function(c){const k=f0.apply(this,arguments);try{const rc=typeof R!=='undefined'&&R&&R.rc;if(!rc||c.you||c.priv||f1Is82(rc)||!(rc.ser81||rc.id==='indy'||FCL82(rc)))return k;
+    if(!(rc.ser81==='wsc'||FCL82(rc)==='wsc'))return k+'#'+c.num;const i=R.cars.filter(x=>!x.you&&!x.priv&&(x.name||x.label)===(c.name||c.label)).indexOf(c);return k+'#'+(i>>1);}catch(e){errQuiet(e);return k;}};}
