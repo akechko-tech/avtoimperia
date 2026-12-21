@@ -147,6 +147,8 @@ ui_sweep80.py t=600
 ui_look80.py t=300
 ui81.py t=600
 ui_sess82.py t=400   # 0.82: перезапуск страницы (82.39)
+ui_title82.py t=300   # 0.82: заглавная мелодия (82.13)
+ui_hints82.py t=300   # 0.82: подсказки о графике (82.9)
 ui_sky80.py t=1500
 ui80.py t=400
 ui1.py
@@ -200,3 +202,6 @@ indycar81.js t=200
 motolive81.js t=180
 lic81.js t=200
 attr81.js t=400
+offers82.js t=200   # 0.82: решение прямо в окне предложения (82.16)
+ui_offers82.py t=200
+ui_fold82.py t=300   # 0.82: складной экран (82.18)
