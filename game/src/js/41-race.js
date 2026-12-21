@@ -1207,7 +1207,8 @@ function finishRace(quit){
   R.cars.forEach(o=>{if(o.fin!==null)o.dnf=null;});
   // незавершённые: игрок, покинувший гонку, сходит; остальных досчитываем — с шансом поломки на оставшейся дистанции
   R.cars.forEach(o=>{if(o.fin!==null||o.dnf)return;if(quit&&o.player){o.dnf='сошёл';return;}
-    const dl=Math.max(0,T.raceLen-o.prog),left=dl/Math.max(o.prog>T.raceLen*0.3&&R.time>20?o.prog/Math.max(1,R.time):o.vtop*0.6*(0.86+0.175*(o.sk||0.8)),1),/* 0.80: досчёт — по мастерству пилота; 0.82: проехал треть — по своей средней скорости */h=hzCar82(o)*Math.pow((1-o.rel)/R.relRef,1.6)*1.1*0.6;
+    const dl=Math.max(0,T.raceLen-o.prog),left=(()=>{const v0=dl/Math.max(o.vtop*0.6*(0.86+0.175*(o.sk||0.8)),1);try{const e=o.pitRail?0:eta82(o,T)+(o.wait&&o.relT?Math.max(0,o.relT-R.t):0);if(e>0&&isFinite(e))return o.prog>T.raceLen*0.3&&R.time>20?(e+dl/Math.max(1,o.prog/Math.max(1,R.time)))/2:e;}catch(e){errQuiet(e);}return v0;})(),/* 0.80: досчёт — по мастерству пилота; 0.82: по профилю скорости этой дороги (eta82), проехал треть — ещё и по своей средней */h=hzCar82(o)*Math.pow((1-o.rel)/R.relRef,1.6)*1.1*0.6;
+    if(o.wait&&(o.t0===null||o.t0===undefined))o.t0=o.relT||0;/* ещё не стартовал — время от своего старта */
     if(Math.random()<1-Math.exp(-h*dl))o.dnf=pick(['мотор','зажигание','подшипник','рессора','радиатор']);else o.fin=R.time+left;});
   const order=raceOrder(),rc=R.rc,res=order.map((c,i)=>({pos:i+1,cls:c.cls||'car',name:c.name,drv:c.drvName,you:!!c.you,player:!!c.player,label:c.label,fin:c.fin!==null&&R.scn?scnElapsed(c,c.fin):c.fin,dnf:c.dnf,md:c.you?c.md:null,drvId:c.drvId,tc:c.tc,num:c.num,prep:c.prep,punct:c.punctN||0,priv:c.priv?1:0,pmy:c.pmy||0,inj:c.inj||null,mInj:c.mInj||null,dmg:c.you?c.dmg||0:0,works:c.works||'',stops:c.you?(c.stopLog||[]).slice(0,6):[]}));
   // 0.33: совместная гонка — у автомобилей и мотоциклов свои зачёты: места считаются внутри класса

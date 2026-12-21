@@ -36002,7 +36002,8 @@ function finishRace(quit){
   R.cars.forEach(o=>{if(o.fin!==null)o.dnf=null;});
   // незавершённые: игрок, покинувший гонку, сходит; остальных досчитываем — с шансом поломки на оставшейся дистанции
   R.cars.forEach(o=>{if(o.fin!==null||o.dnf)return;if(quit&&o.player){o.dnf='сошёл';return;}
-    const dl=Math.max(0,T.raceLen-o.prog),left=dl/Math.max(o.prog>T.raceLen*0.3&&R.time>20?o.prog/Math.max(1,R.time):o.vtop*0.6*(0.86+0.175*(o.sk||0.8)),1),/* 0.80: досчёт — по мастерству пилота; 0.82: проехал треть — по своей средней скорости */h=hzCar82(o)*Math.pow((1-o.rel)/R.relRef,1.6)*1.1*0.6;
+    const dl=Math.max(0,T.raceLen-o.prog),left=(()=>{const v0=dl/Math.max(o.vtop*0.6*(0.86+0.175*(o.sk||0.8)),1);try{const e=o.pitRail?0:eta82(o,T)+(o.wait&&o.relT?Math.max(0,o.relT-R.t):0);if(e>0&&isFinite(e))return o.prog>T.raceLen*0.3&&R.time>20?(e+dl/Math.max(1,o.prog/Math.max(1,R.time)))/2:e;}catch(e){errQuiet(e);}return v0;})(),/* 0.80: досчёт — по мастерству пилота; 0.82: по профилю скорости этой дороги (eta82), проехал треть — ещё и по своей средней */h=hzCar82(o)*Math.pow((1-o.rel)/R.relRef,1.6)*1.1*0.6;
+    if(o.wait&&(o.t0===null||o.t0===undefined))o.t0=o.relT||0;/* ещё не стартовал — время от своего старта */
     if(Math.random()<1-Math.exp(-h*dl))o.dnf=pick(['мотор','зажигание','подшипник','рессора','радиатор']);else o.fin=R.time+left;});
   const order=raceOrder(),rc=R.rc,res=order.map((c,i)=>({pos:i+1,cls:c.cls||'car',name:c.name,drv:c.drvName,you:!!c.you,player:!!c.player,label:c.label,fin:c.fin!==null&&R.scn?scnElapsed(c,c.fin):c.fin,dnf:c.dnf,md:c.you?c.md:null,drvId:c.drvId,tc:c.tc,num:c.num,prep:c.prep,punct:c.punctN||0,priv:c.priv?1:0,pmy:c.pmy||0,inj:c.inj||null,mInj:c.mInj||null,dmg:c.you?c.dmg||0:0,works:c.works||'',stops:c.you?(c.stopLog||[]).slice(0,6):[]}));
   // 0.33: совместная гонка — у автомобилей и мотоциклов свои зачёты: места считаются внутри класса
@@ -39258,7 +39259,10 @@ function plBuild81(trk){trk.pl=null;if(!trk.pit||!trk.closed)return;const W=trk.
   trk.pl=P;}
 {const f0=pitLaneBuild;pitLaneBuild=function(trk){const r=f0.apply(this,arguments);try{plBuild81(trk);}catch(e){errQuiet(e);trk.pl=null;}return r;};}
 // команда машины: ваши машины — одна команда; частники — каждый сам по себе
-function plTeam81(c){return c.you?'@you':c.priv?'p'+c.num:(c.name||c.label||'n'+c.num);}
+// 0.82: марка — не всегда одна команда: на «Инди» 1974 года пять Eagle — пять разных владельцев (поле по протоколу); у одного бокса они
+// запирали друг друга. Бокс — не больше чем на две машины марки.
+function plTeam81(c){if(c.you)return '@you';if(c.priv)return 'p'+c.num;const n=c.name||c.label||'n'+c.num;if(c.plk82&&c.plk82.R===R)return c.plk82.k;
+  const L=R&&R.cars?R.cars.filter(x=>!x.you&&!x.priv&&(x.name||x.label||'n'+x.num)===n).sort((a,b)=>a.num-b.num):[],k=L.length>2?n+'#'+Math.floor(Math.max(0,L.indexOf(c))/2):n;c.plk82={R,k};return k;}
 // боксы раздаются по месту на старте (порядок машин в гонке), лучшая команда — ближе к выезду
 function plAlloc81(T){const P=T.pl;if(P.alloc&&P.allocN===R.cars.length)return P.alloc;const keys=[];for(const c of R.cars){const k=plTeam81(c);if(keys.indexOf(k)<0)keys.push(k);}
   const span=P.sB1-P.sB0,N=Math.max(1,keys.length);let sl=P.slot;if(sl*N>span)sl=Math.max(6,span/N);const cap=Math.max(1,Math.floor(span/sl));
@@ -39480,6 +39484,18 @@ function aiTraffic(T){const W2=T.W/2-1.2,L=R.cars,n=T.n;
       // яма с грязью впереди — объехать стороной, где хватает места (опытный пилот объезжает и лужи)
       if(T.patchAt)for(let d=3;d<=14;d+=2){const j=T.closed?(c.idx+d)%n:Math.min(n-1,c.idx+d),kk=T.patchAt[j];if(!kk)continue;const p=T.patches[kk-1];if(p.rain&&(R.wetK||0)<0.45)break;if(p.kind!=='mudhole'&&(c.sk||0.8)<0.7)break;
         const lt=P.lat[j]+(c.o82||0);if(Math.abs(lt-p.lat)>p.b+1)break;const l=p.lat+p.b+1.1,r=p.lat-p.b-1.1;if(l<=W2||r>=-W2)c.laneT=l<=W2&&(r<-W2||Math.abs(l-c.lat)<Math.abs(r-c.lat))?l:r;break;}}}}
+/* ---------- сколько ехать машине до финиша по этой дороге ----------
+   Заезд кончается, когда кончил игрок (финиш или сход). Остальных досчитывали по 0,6 наибольшей скорости: сошёл игрок на первом километре «Тарги» 1970
+   года — «победитель» проезжал её в среднем на 333 км/ч, Монако 1984 — на 249. Теперь — профиль скорости по поворотам, разгону и тормозам машины. */
+function etaProf82(c,T){const w=R&&R.wetK||0,k='e'+c.num+'|'+Math.round(c.grip*50)+'|'+Math.round((c.P||0)/3000)+'|'+Math.round(w*4);const C=T.eta82||(T.eta82={});if(C[k])return C[k];
+  const n=T.n,st=T.step,P=pathOf82(T,linePrec(c)),RD=road82(T),V=new Float32Array(n),tm=new Float32Array(n+1),q=clamp(DRV82.q0+DRV82.q1*aiSkill(c),0.45,0.97)*pace82(c,T),gr=c.grip*Math.max(0.85,twAll(c)),lim=Math.min(c.vtop||40,c.vCap||1e9),cl=!!T.closed;
+  for(let i=0;i<n;i++)V[i]=Math.min(lim,Math.sqrt(q*(RD.dry[i]+(RD.wet[i]-RD.dry[i])*w)*gr*GRAV/(P.A[i]+1e-4)));
+  const b=brakeReal(c,RD.dry[0]*gr,0.86)*0.8;for(let r=0;r<(cl?2:1);r++){for(let i=n-1;i>=0;i--){const j=i+1<n?i+1:cl?0:i;V[i]=Math.min(V[i],Math.sqrt(V[j]*V[j]+2*Math.max(0.6,b+GRAV*RD.G[i])*st));}
+    for(let i=0;i<n;i++){const j=i?i-1:cl?n-1:0,v=Math.max(3,V[j]),a=Math.min(RD.dry[i]*gr*GRAV*0.5,(c.P||4e4)*0.9/((c.m||900)*v))-(c.kd||0.4)*v*v/(c.m||900)-0.15-GRAV*RD.G[i];V[i]=Math.min(V[i],Math.sqrt(Math.max(9,v*v+2*a*st)));}}
+  for(let i=0;i<n;i++)tm[i+1]=tm[i]+st/Math.max(2,V[i]);return C[k]=tm;}
+function eta82(c,T){const tm=etaProf82(c,T),n=T.n,L=tm[n],from=Math.max(0,c.prog),to=T.raceLen,at=x=>{const u=(T.closed?x:x+(T.startIdx||0)*T.step)/T.step,k=T.closed?Math.floor(u/n):0,i=Math.max(0,Math.min(n,u-k*n));return k*L+tm[Math.floor(i)];};
+  let t=Math.max(0,at(to)-at(from))*(T.closed?1.17:1.1);/* поток, обгоны, ошибки — по замеру против живого заезда */if(from<30)t+=4;/* разгон с места */
+  if(T.pit&&c.fuelRate){const need=(to-from)*c.fuelRate-(c.fuel||0);if(need>0)t+=Math.ceil(need/90)*26;}/* заправка в боксах */return t;}
 
 /* ================= 0.82 · живой заезд, 82.35: РАЗВОРОТ ПОСЛЕ ЗАНОСА — БЕЗ «ПОНЧИКОВ» =================
    Слово автора: «Часто машины компьютера странно ведут себя — делают „донаты“ (крутятся на месте)». Причина (0.34): «вперёд с полным
@@ -39544,7 +39560,7 @@ function dnfPair82(y,t){const A=DNF82[t]||DNF82.circuit;if(y<=A[0][0])return [A[
 function crashP82(rc){if(!rc)return 0;if(rc.y>=1925)return dnfPair82(rc.y,rc.t)[1];return Math.min(0.12,dnfTarget(rc.y,rc.t)*0.2);}
 function techP82(rc){const y=rc.y;if(y>=1925)return dnfPair82(y,rc.t)[0];return Math.min(0.6,dnfTarget(y,rc.t)*(['road','rally','endurance'].includes(rc.t)?1.5:0.85));}
 // интенсивность поломок: подбирается так, чтобы доля сошедших из-за техники в этом поле была как в таблице
-function hazard82(){if(!R||!R.trk||!(R.hz0>0))return 0;const L=R.cars.filter(c=>!c.player&&!c.you),A=L.length?L:R.cars;if(!A.length)return 0;const P=Math.min(0.75,techP82(R.rc)*(R.rc.dnfK||1)),r=A.map(c=>Math.pow((1-c.rel)/Math.max(0.02,R.relRef),1.6));
+function hazard82(){if(!R||!R.trk||!(R.hz0>0))return 0;const L=R.cars.filter(c=>!c.player&&!c.you),A=L.length?L:R.cars;if(!A.length)return 0;const P=R.rc.dx?0.03:Math.min(0.75,techP82(R.rc)*(R.rc.dnfK||1)),r=A.map(c=>Math.pow((1-c.rel)/Math.max(0.02,R.relRef),1.6));
   let a=0,b=12;for(let i=0;i<30;i++){const k=(a+b)/2;let s=0;for(const q of r)s+=1-Math.exp(-k*q*0.6);if(s/r.length<P)a=k;else b=k;}
   return (a+b)/2;}
 // нагрузка машины против средней по полю: на овале греются все — от этого не должно сходить вдвое больше машин
@@ -39582,7 +39598,14 @@ function raceHours82(rc){if(!rc||rc.match||rc.dx||rc.rec)return 0;const n=String
   m=/\b(six|three|twelve)[\s-]hours?\b/i.exec(n);if(m)return HRS82[m[1].toLowerCase()];if(/\b24 at Daytona/i.test(n))return 24;return 0;}
 function hoursTxt82(h){return h+' '+plural(h,'час','часа','часов');}
 // res — строки итогов живого заезда (секунды заезда); k — во сколько раз гонка длиннее заезда
-function gapsFix82(rc,res,len,lapLen){const k=rc.km*1000/Math.max(1,len),L=res.filter(r=>r.fin!==null&&r.fin!==undefined&&!r.dnf);if(L.length<1||rc.match||rc.dx||rc.rec||rc.kind)return;
+// ралли со спецучастками (82.27 п. 6): итог — сумма времени спецучастков, а не «37 часов на 3 500 км». Доля спецучастков в пути — оценка по годам
+// (Монте-Карло 1984 — 759 из ~3 900 км); «Сафари», «Дакар» и марафоны — по всему пути, как считали устроители; до 1961 года зачёт — по всему маршруту
+const SS82=[[1961,0.10],[1970,0.16],[1980,0.20],[1990,0.24],[1999,0.28]];
+function ssKm82(rc){if(!rc||rc.t!=='rally'||rc.y<1961||rc.match||rc.kind||/safari|dakar|marathon|londonsyd|capetown/i.test(rc.id+' '+rc.key)||/сафари|дакар|марафон|Лондон/i.test(rc.name||''))return 0;if(typeof mcPts81==='function'&&rc.id==='mcrally'&&rc.y<=1965)return 0;
+  let v=SS82[SS82.length-1][1];for(let i=1;i<SS82.length;i++){const a=SS82[i-1],b=SS82[i];if(rc.y<=b[0]){v=a[1]+(b[1]-a[1])*(rc.y-a[0])/(b[0]-a[0]);break;}}const km=Math.round(rc.km*v/10)*10;return rc.km>400&&km>=60?km:0;}
+{const f0=raceResults;raceResults=function(rc,res,mode,info){try{const q=ssKm82(rc);if(q&&Array.isArray(res)&&!(info&&info.ss82)){info=Object.assign({},info||{});const len0=info.len||rc.km*1000;info.len=len0*rc.km/q;info.ss82=q;/* средняя победителя на спецучастках — 70–100 км/ч по годам (на снегу и льду ниже): расчёт считал ралли как шоссе, 190 км/ч */
+    const L=res.filter(r=>r&&r.fin>0&&!r.dnf&&r.cls!=='moto'),f=L.length?Math.min(...L.map(r=>r.fin)):0,v=f>0?len0/f*3.6:0,vt=(70+(rc.y-1961)*0.9)*(rc.id==='mcrally'?0.9:1);const m=v>vt*1.2?v/vt:1;res.forEach(r=>{if(r){r.ss82=q;if(m!==1&&r.fin!=null){r.fin*=m;if(r.gap82!==undefined)r.gap82*=m;}}});}}catch(e){errQuiet(e);}return f0.call(this,rc,res,mode,info);};}
+function gapsFix82(rc,res,len,lapLen){const k=(ssKm82(rc)||rc.km)*1000/Math.max(1,len),L=res.filter(r=>r.fin!==null&&r.fin!==undefined&&!r.dnf);if(L.length<1||rc.match||rc.dx||rc.rec||rc.kind)return;
   const hrs=raceHours82(rc),f0=Math.min(...L.map(r=>r.fin));if(!(f0>0))return;
   if(hrs){// гонка на время: у победителя — ровно N часов и путь; у остальных — путь за то же время и отставание в кругах
     const lap=lapLen>400?lapLen/1000:0;L.forEach(r=>{const q=(r.fin-f0)/f0,km=rc.km*(1-Math.min(0.7,q*0.8)),d=rc.km-km;r.km82=Math.round(km);r.hrs82=hrs;r.laps82=lap?Math.max(0,Math.round(d/lap)):0;r.gap82=(r.fin-f0);r.fin=(hrs*3600+Math.min(110,r.gap82))/k;});return;}
@@ -39597,7 +39620,7 @@ function calcGapK82(y){return y<1914?1:y<1930?1-(y-1914)/16*0.45:y<1950?0.55-(y-
 /* ---------- карточка гонки: сколько кругов в заезде и будут ли остановки (82.36 п. 4, 82.31 п. 4) ---------- */
 function stopsTxt82(rc){if(!rc||rc.dx||rc.rec||!['circuit','oval','endurance','road','rally'].includes(rc.t))return '';let cfg;try{cfg=trackCfg(rc);}catch(e){return '';}
   const v=aiTopSpeed(rc.y),dur={circuit:215,endurance:245,oval:185}[rc.t]||205,km=x=>(Math.round(x/100)/10).toLocaleString('ru-RU')+' км',mech=rc.y<1925||rc.t==='road'&&rc.y<1931;
-  if(cfg.closed&&cfg.realLap){const n=rc.laps||clamp(Math.round(dur*v*0.62/cfg.realLap),1,3),all=Math.max(n,Math.round(rc.km*1000/cfg.realLap));
+  if(cfg.closed&&cfg.realLap){const n=rc.laps||clamp(Math.round(dur*v*0.62/cfg.realLap),1,cfg.oval?12:3),all=Math.max(n,Math.round(rc.km*1000/cfg.realLap));
     return n<=1?`В заезде — 1 круг${all>1?' из '+all:''} (${km(cfg.realLap)}): остановок не будет, шины и бак — на всю дистанцию.`:`В заезде — ${n} ${plural(n,'круг','круга','кругов')}${all>n?' из '+all:''} по ${km(cfg.realLap)}; боксы открыты до последнего круга.`;}
   if(!cfg.closed&&['circuit','oval','endurance'].includes(rc.t)&&!mech)return 'В заезде — участок длинного круга: боксов на нём нет, шины и бак — на всю дистанцию.';
   if(mech&&!cfg.pits)return 'В машине едут механик и запасное колесо: прокол или поломку чинят у обочины — кнопка 🔧.';
@@ -39696,6 +39719,17 @@ function bank82(T){if(!T||T.bank82!==undefined)return T?T.bank82:null;T.bank82=n
 {const f0=surfUnder;surfUnder=function(c,trk,lat){const o=f0.apply(this,arguments),b=bank82(trk);if(b&&Math.abs(lat)<trk.W/2+1.5&&b.F[c.idx]>1)o.mu*=b.F[c.idx];return o;};}
 {const f0=roadMuAt;roadMuAt=function(trk,i){const m=f0.apply(this,arguments),b=bank82(trk);return b?m*b.F[((i%trk.n)+trk.n)%trk.n]:m;};}
 {const f0=road82;road82=function(T){if(T.road82)return T.road82;const o=f0.apply(this,arguments),b=bank82(T);if(b)for(let i=0;i<T.n;i++){o.dry[i]*=b.F[i];o.wet[i]*=b.F[i];}return o;};}
+/* ---------- излом карты, которого на трассе не было: сдвиг полотна вбок на прямой (стык двух дорог в OpenStreetMap) ----------
+   Монца, прямая боксов: на 130–200 м после старта дорога уходила вбок на 14 м под 18° (стык полосы овала и дорожного кольца) — знак «70, ТОРМОЗИ!» на прямой.
+   Кусок [от, до] (номера точек карты от линии старта) — плавная кривая между концами, направления концов прежние. */
+// До 1972 года в Монце не было шикан (Реттифило и Аскари — 1972, Роджа — 1976): на нынешней карте они есть, и круг 1971 года (в истории 249 км/ч) соперники
+// ехали на 150. Для гонок до 1972 года — прямая до Кура Гранде, прямая к Лесмо и левый «Виалоне» вместо Аскари
+const JOG82={monza:[[-14,52],[91,137,1971],[236,270,1975],[466,514,1971]]};
+function jogFix82(D,rc){const y=rc&&rc.y||0,L=D&&D.closed&&JOG82[D.id]&&JOG82[D.id].filter(q=>!q[2]||y<=q[2]);if(!L||!L.length)return D;const C=D._jog82||(D._jog82={}),ck='j'+L.length;if(C[ck])return C[ck];const n=D.pts.length,P=D.pts.map(p=>p.slice()),q=i=>P[((i%n)+n)%n];
+  for(const [a,b] of L){const A=q(a).slice(),B=q(b).slice(),A0=q(a-2),B1=q(b+2),L0=Math.hypot(B[0]-A[0],B[1]-A[1]),u=(p,r)=>{const l=Math.hypot(r[0]-p[0],r[1]-p[1])||1;return [(r[0]-p[0])/l*L0,(r[1]-p[1])/l*L0];},Ta=u(A0,A),Tb=u(B,B1);
+    for(let i=a+1;i<b;i++){const t=(i-a)/(b-a),t2=t*t,t3=t2*t,h0=2*t3-3*t2+1,h1=t3-2*t2+t,h2=3*t2-2*t3,h3=t3-t2,o=q(i);for(const k of [0,1])o[k]=Math.round(h0*A[k]+h1*Ta[k]+h2*B[k]+h3*Tb[k]);}}
+  const o=Object.assign({},D,{pts:P});delete o._wm;delete o._oy81;delete o._jog82;return C[ck]=o;}
+{const f0=realData;realData=function(rc){const D=f0.apply(this,arguments);try{return jogFix82(D,rc);}catch(e){errQuiet(e);return D;}};}
 
 /* ================= 0.82 · живой заезд, 82.28 и 82.5: ТРАССА, ОБОРУДОВАННАЯ ПО ТРЕБОВАНИЯМ СВОЕГО ГОДА =================
    Слово автора (18 декабря, Гран-при Бразилии 1984 года): «Недостаточно просто положить дорогу для гонок — её нужно оборудовать по
@@ -39737,7 +39771,7 @@ const CITY82=/monaco|pau|macau|long_beach|detroit|belle_isle|toronto|surfers|nor
 const ROAD82=/^(nurb|spa|sarthe|gueux|targa|avus|lasarte|tripoli|ards|comminges|dieppe|lyon|iom|strasbourg|tours|savannah|santamonica|sf1915|roma|montichiari|savio|bologna|giogo|terramar)$|sarthe|gueux|rouen|bremgarten|charade|sudschleife|brno30|brno49|florio|monsanto|bathurst|rabelov|aindiab|circuit_mont_tremblant0/;
 function era82(y){return y<1930?0:y<1966?1:y<1972?2:y<1990?3:4;}
 // вид трассы для оборудования; null — дорога как есть (дорожные гонки, ралли, подъёмы, рекорды, дощатые треки, Бруклендс)
-function kind82(T){const rc=T.rc,c=T.cfg;if(!rc||!T.closed&&!(T.real&&rc.t==='circuit')||rc.rec||rc.dx)return null;if(rc.track==='board'||rc.track==='brooklands'||c.terr==='beach'||c.terr==='salt'||c.terr==='snow')return null;if(c.oval)return rc.y>=1930?'oval':null;
+function kind82(T){const rc=T.rc,c=T.cfg;if(!rc||!T.closed&&!(T.real&&(rc.t==='circuit'||rc.t==='endurance'))||rc.rec||rc.dx)return null;if(rc.track==='board'||rc.track==='brooklands'||c.terr==='beach'||c.terr==='salt'||c.terr==='snow')return null;if(c.oval)return rc.y>=1930?'oval':null;
   if(rc.t!=='circuit'&&rc.t!=='endurance')return null;const id=T.real&&T.real.d?T.real.d.id||'':'';if(CITY82.test(id)||rc.track==='monaco')return 'city';if(id){if(/^m81c_spa$|^m81c_charade$/.test(id))return rc.y>=1979?'auto':'road';return ROAD82.test(id)?'road':'auto';}
   return rc.y>=1950?'auto':'road';}
 // скорость машины эпохи по точкам круга, м/с: сцепление и тормоза года, наибольшая — года
@@ -39757,7 +39791,7 @@ function dress82(T){T.dress82=null;const kd=kind82(T);if(!kd)return;const y=T.rc
   const S=[1,-1].map(sd=>({sd,o:new Float32Array(n),b:new Array(n).fill(''),gr:new Float32Array(n),turn:new Uint8Array(n)}));
   let sum=0;for(let i=0;i<n;i++)sum+=T.K[i];const out0=bk?bk.sd:sum>0?-1:1;
   for(const Q of S){const sd=Q.sd,w=new Float32Array(n);
-    if(kd==='oval'){if(sd!==out0)continue;for(let i=0;i<n;i++){Q.o[i]=D.base;Q.b[i]=D.line;}}
+    if(kd==='oval'){if(sd!==out0)continue;const ln=D.line==='wood'&&bk&&bk.deg>=9?'conc':D.line;/* Индианаполис и асфальтовые овалы с виражом — стена, ярмарочные круги — доски */for(let i=0;i<n;i++){Q.o[i]=D.base;Q.b[i]=ln;}}
     else{// зона вылета: снаружи поворота, от торможения до выхода; ширина — по скорости в повороте
       for(let i=0;i<n;i++){const k=K[i];if(Math.abs(k)<1/420||k*sd>0)continue;const v=V[i];if(v>78&&Math.abs(k)<1/330)continue;const z=clamp(D.base+Math.max(0,v-14)*D.k,D.turn==='straw'?1.6:1.2,D.mx),L=Math.round(clamp(v*0.9,16,60)/st);
         for(let d=-Math.round(L*0.5);d<=L;d++){const j=ix(i+d);if(z>w[j])w[j]=z;Q.turn[j]=1;}}
@@ -39831,6 +39865,20 @@ function gravAt82(T,i,lat){const D=T.dress82;if(!D)return false;const Q=lat>0?D.
 /* ---------- удар о барьер ---------- */
 Object.assign(CRASH_TXT,{rail82:'удар об отбойник',tyres82:'удар о шинный барьер',straw82:'удар о тюки соломы'});
 {const f0=crashTier;crashTier=function(imp,kind){if(kind==='straw82')return imp<9?0:imp<17?1:2;if(kind==='tyres82')return imp<8?0:imp<14?1:imp<22?2:imp<33?3:4;if(kind==='rail82')return imp<6.5?0:imp<11?1:imp<17?2:imp<27?3:4;return f0.apply(this,arguments);};}
+
+/* ================= 0.82 · живой заезд, 82.3 п. 4: ПИТ-СТОП ПО СЕРИИ И ГОДУ =================
+   1) Овал после 1931 года шёл по порядку дощатых треков двадцатых (35 с на колесо) — отсюда «18 с · по-настоящему 2 мин» на Норт-Уилксборо 1980 года.
+      У серийных машин (NASCAR и родня) — свои строки: семеро через стенку, пять гаек гайковёртом, две канистры по 11 галлонов (около 20 с);
+      чемпионат США (AAA, USAC, CART) на овалах — по порядку «Инди» своего года.
+   2) Гран-при 1958–1981 годов ехали без плановых остановок (PROC81: «остановки редки») — бака и шин хватает на заезд; остановка — только из-за
+      прокола или удара. Раньше все соперники в Монце 1971 года заезжали в боксы на круге из двух. */
+PROC81.push({s:'stock',y0:1932,y1:1959,crew:3,fuel:'can',lps:4,tank:83,wheel:'nuts',wT:16,wMen:1,jack:'hand',jT:5,stop:[45,70],est:1,src:'серийные машины до 1960 года: ручной ключ и домкрат — оценка'},
+  {s:'stock',y0:1960,y1:1969,crew:5,fuel:'can',lps:6,tank:83,wheel:'gun',wT:8,wMen:1,jack:'lever',jT:2,stop:[25,45],est:1,src:'бригада Wood Brothers, начало 1960-х: остановка около 25–45 с — оценка'},
+  {s:'stock',y0:1970,y1:1999,crew:7,fuel:'can',lps:7.5,tank:83,wheel:'gun',wT:5,wMen:1,jack:'lever',jT:1.5,stop:[16,25],est:1,src:'NASCAR 1970–1990-х: семеро через стенку, бензин и четыре колеса — 16–25 с, оценка'});
+{const f0=pitSer81;pitSer81=function(rc){const s=f0.apply(this,arguments);if(s!=='board'||!rc||rc.y<=1931)return s;return /^(champ|aaa|usac|cart|irl|indycar)/.test(rc.ser81||'')?'indy':'stock';};}
+function noStopGP82(rc){return !!rc&&rc.t==='circuit'&&rc.y>=1958&&rc.y<=1981&&rc.km<=460&&pitSer81(rc)==='gp';}
+{const f0=wearSetup;wearSetup=function(c,trk,rc){f0.apply(this,arguments);try{if(trk.cfg.pits&&noStopGP82(rc)){if(c.fuelRate)c.fuelRate=Math.min(c.fuelRate,100/(1.18*trk.raceLen));c.tyreRate=Math.min(c.tyreRate,100/(1.7*trk.raceLen));}}catch(e){errQuiet(e);}};}
+{const f0=stopsTxt82;stopsTxt82=function(rc){const t=f0.apply(this,arguments);return t&&noStopGP82(rc)?t.replace('боксы открыты до последнего круга','в эти годы Гран-при ехали без остановок: бака и шин хватает, в боксы — только с проколом или после удара'):t;};}
 
 /* ================= RACE RENDER: pseudo-3D road over real physics, sprites, HUD ================= */
 const RV={CAMH:2.7,BACK:5.6,CAMD:1.15,DRAW:190,HOR:0.36};
@@ -40070,12 +40118,14 @@ function paceNote(F){const T=R.trk,n=T.n,st=T.step,mu0=roadMuAt(T,F.idx)*F.grip*
   const kThr=Math.max(1/420,mg/(vt*vt*0.94)),D=Math.ceil(Math.min(420,Math.max(200,60+v*6))/st),bdec=Math.max(0.8,brakeReal(F,mu0,0.8)*0.9+GRAV*(F.grade||0)*0.8),off=(F.segT||0)*st;
   // повороты впереди — по порядку; показываем тот, перед которым тормозить раньше всего (за плавной дугой может стоять шпилька:
   // раньше подсказка видела только ближний поворот, и «ТОРМОЗИ!» перед шпилькой за дугой приходило на её входе)
+  // 0.82: кривизна — по сглаженной оси (как у водителя игры): излом карты на прямой Монцы показывал «70 — ТОРМОЗИ!»
+  const PK=T.real&&typeof pathOf82==='function'?pathOf82(T,0).K:null;
   const BK=typeof bank82==='function'?bank82(T):null,bk0=BK?BK.F[F.idx]:1;/* 82.3: вираж с уклоном держит крепче — на знаке скорость виража */
   let seg=null,first=null,best=null;
   const seg0=q=>q.d0*st-off,close=()=>{if(!seg)return;const vc=Math.sqrt(mg/seg.k),c=seg;seg=null;if(BK&&c.k/bk0<BK.km*0.72)return;/* овал: хвост виража и изгиб прямой — не поворот */if(vc>vt*0.97)return;
-    {const d=Math.max(0,seg0(c)),vr=Math.sqrt(v*v+1.5*d*Math.min(6,(F.P||0)/Math.max(1,F.m||1)/Math.max(12,v)));if(vc>vr*1.06)return;}/* 82.3: до поворота машине такой скорости не набрать — знака нет */c.vc=vc;c.dist=Math.max(0,c.d0*st-off);c.need=v>vc?(v*v-vc*vc)/(2*bdec)+v*PACE_REACT:0;c.gap=c.dist-c.need;
+    if(BK){const d=Math.max(0,seg0(c)),vr=Math.sqrt(v*v+1.5*d*Math.min(6,(F.P||0)/Math.max(1,F.m||1)/Math.max(12,v)));if(vc>vr*1.06)return;}/* 82.3: до поворота машине такой скорости не набрать — знака нет */c.vc=vc;c.dist=Math.max(0,c.d0*st-off);c.need=v>vc?(v*v-vc*vc)/(2*bdec)+v*PACE_REACT:0;c.gap=c.dist-c.need;
     if(!first)first=c;if(v>vc*1.04&&(!best||c.gap<best.gap))best=c;};
-  for(let d=0;d<D;d++){let j=F.idx+d;if(T.closed)j%=n;else if(j>=n)break;const k=BK?T.K[j]*bk0/BK.F[j]:T.K[j],ak=k<0?-k:k,sg=k<0?-1:1;
+  for(let d=0;d<D;d++){let j=F.idx+d;if(T.closed)j%=n;else if(j>=n)break;const k=(PK?-PK[j]:T.K[j])*(BK?bk0/BK.F[j]:1),ak=k<0?-k:k,sg=k<0?-1:1;
     if(seg){if(sg===seg.dir&&ak>kThr*0.47){if(ak>seg.k)seg.k=ak;continue;}close();}
     if(ak>kThr)seg={d0:d,dir:sg,k:ak};}
   close();
@@ -40478,14 +40528,14 @@ function racePaper(rc,res,row,k,cup,aw){
   const real=rc.win&&!/^Победителей/.test(rc.win)?rc.win:'',ht=real&&RACE_TEAMS.find(t=>t.from<=rc.y&&t.to>=rc.y&&t.mq.some(m=>real.toLowerCase().includes(m.toLowerCase())));
   const hist=!real?'':ht&&pkIs(ht,s)?`Так было и в настоящей истории: в ${rc.y} году здесь победил ${real}.`:`В настоящей истории эту гонку выиграл ${real}. В этот раз история пошла иначе.`;
   return {kicker:cup?'Кубок Гордона Беннетта':'Спорт',title:cup?`Кубок Гордона Беннетта — у «${s.company}»!`:`«${s.company}» выигрывает ${rc.name}!`,
-    deck:`${drv} на «${row.label}» — ${row.km82?`победа в гонке на время: ${row.km82.toLocaleString('ru-RU')} км за ${hoursTxt82(row.hrs82)}`:`первым на финише${row.fin!=null?` за ${fmtRaceTime(row.fin*k)}`:''}`}`,
+    deck:`${drv} на «${row.label}» — ${row.km82?`победа в гонке на время: ${row.km82.toLocaleString('ru-RU')} км за ${hoursTxt82(row.hrs82)}`:`первым на финише${row.fin!=null?` за ${fmtRaceTime(row.fin*k)}${row.ss82?' на спецучастках':''}`:''}`}`,
     text:`Гонка «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км) завершилась победой машины «${s.company}». ${second?`Второе место — ${second.you?'тоже у '+coName(s,'gen'):second.name}${second.hrs82?`, отставание ${gapTxt82(second,row,k).replace('−','')}`:gap>0?`, отставание ${fmtRaceTime(gap)}${second.gap82===undefined?gapNote82(gap,k):''}`:''}.`:''}${awT}\n${hist}\nПобеда в гонке — лучшая реклама: покупатели ${rc.major?'по всей стране':'в округе'} только о ней и говорят. Спрос на «${row.label}» вырастет на ближайшие месяцы.`,
     carId:row.md?row.md.id:null,own:1,carOpt:{prep:row.prep||0,num:row.num||0,country:s.country,y:rc.y},caption:`«${row.label}» компании «${s.company}» — победитель гонки «${rc.name}»${row.drv?`, за рулём ${wheelMe82(row)?drv:row.drv}`:''}`,
     hist:rc.img&&IMG[rc.img]?rc.img:'',histCap:real?`В ${rc.y} году в настоящей истории: ${real}`:rc.name,act:'paperClose',choices:[['К итогам гонки','close']]};
 }
 function openRaceResult(){
   const L=lastRace;if(!L)return;const s=G,{rc,res,k,won}=L,lead=res[0];
-  const rowH=(r,lead)=>{const sec=r.fin!=null?r.fin*k:0,avg=r.km82?Math.round(r.km82/r.hrs82):sec>0?Math.round(rc.km/(sec/3600)):0,/* 0.82 (82.27): гонка на время — километры и круги */t=r.dnf?`<span class="bad">сход${r.dnf&&r.dnf!=='сошёл'?': '+esc(r.dnf):''}</span>`:(r.pos===1||!lead?r.km82?`<b>${r.km82.toLocaleString('ru-RU')} км</b><small>за ${hoursTxt82(r.hrs82)}</small>`:`<b>${fmtRaceTime(sec)}</b>`:gapTxt82(r,lead,k)||fmtGap((r.fin-lead.fin)*k))+(avg?`<small class="muted">${avg} км/ч</small>`:'');
+  const rowH=(r,lead)=>{const sec=r.fin!=null?r.fin*k:0,avg=r.km82?Math.round(r.km82/r.hrs82):sec>0?Math.round((r.ss82||rc.km)/(sec/3600)):0,/* 0.82 (82.27): гонка на время — километры и круги */t=r.dnf?`<span class="bad">сход${r.dnf&&r.dnf!=='сошёл'?': '+esc(r.dnf):''}</span>`:(r.pos===1||!lead?r.km82?`<b>${r.km82.toLocaleString('ru-RU')} км</b><small>за ${hoursTxt82(r.hrs82)}</small>`:`<b>${fmtRaceTime(sec)}</b>`:gapTxt82(r,lead,k)||fmtGap((r.fin-lead.fin)*k))+(avg?`<small class="muted">${avg} км/ч</small>`:'');
     const car=r.you?r.label:r.pmy?`«${r.label}» · частник на вашей машине`:r.priv?`${r.label} · частник`:r.cls==='moto'?r.label:r.name;
     return `<tr class="${r.you?'you':r.pmy?'mine':''}"><td class="n">${r.dnf?'—':r.pos}</td><td>${esc(r.drv||'—')}<small>${esc(car)}</small></td><td class="n">${t}${r.prize?`<small class="good">${money(r.prize)}</small>`:''}</td></tr>`;};
   const rows=res.filter((r,i)=>i<10||r.you||r.pmy).map(r=>rowH(r,lead)).join('');
@@ -40496,7 +40546,7 @@ function openRaceResult(){
   const champs=raceChamps(rc).map(id=>{const tb=champTable(s,id,rc.y),me=tb.findIndex(r=>r.you),C=CHAMPS[id];
     return `<div class="label" style="margin-top:14px">${C.name(rc.y)} ${rc.y}</div><table class="pl" style="margin-top:4px">${tb.slice(0,4).concat(me>=4?[tb[me]]:[]).map(r=>`<tr class="${r.you?'you':''}"><td class="n">${tb.indexOf(r)+1}</td><td>${esc(r.n)}</td><td class="n">${r.el?'':'['}${fmtPts(id,r.pts)}${r.el?'':']'}</td></tr>`).join('')}</table>`;}).join('');
   openSheet(`<div class="row"><div><span class="label">${raceWhen80(rc)} · ${hostName(rc.c)}</span><h2 style="margin-top:2px">Итоги: ${esc(rc.name)}</h2></div><button class="iconbtn" data-act="close" aria-label="Закрыть">×</button></div>
-    <p class="small muted" style="margin-top:4px">${rc.match?esc(MATCH_ST[rc.kind]||'')+' · '+esc(rc.venue):RTYPE[rc.t]} · ${rc.km.toLocaleString('ru-RU')} км · у победителя — время ${rc.kind==='record'?'заезда':'всей гонки'}, у остальных — отставание от него; ниже — средняя скорость</p>
+    <p class="small muted" style="margin-top:4px">${rc.match?esc(MATCH_ST[rc.kind]||'')+' · '+esc(rc.venue):RTYPE[rc.t]} · ${rc.km.toLocaleString('ru-RU')} км · у победителя — ${lead&&lead.ss82?`сумма времени спецучастков (около ${lead.ss82.toLocaleString('ru-RU')} км)`:`время ${rc.kind==='record'?'заезда':'всей гонки'}`}, у остальных — отставание от него; ниже — средняя скорость</p>
     ${L.cup?`<p class="good" style="margin-top:8px"><b>🏆 ${esc(L.cup)}</b></p>`:''}
     ${typeof legRaceHTML82==='function'?legRaceHTML82(L):''}
     ${(()=>{try{if(rc.match||rc.dx)return '';const a=awardOf(rc,s);if(!a)return '';if(L.best&&L.best<=3)return awardCard(a,L.best);const M=L.M;if(M&&M.best&&M.best<=3)return awardCard(Object.assign({},a,{cup:a.cup+' — зачёт мотоциклов'}),M.best);return '';}catch(e){console.warn('award',e);return '';}})()}
@@ -64269,13 +64319,13 @@ function pl3Chunk81(S,lit){const T=R3.T,P=T.pl;if(!P)return;const W=T.W,sd=P.sd,
     const clampS=s=>clamp(s,P.s0,P.s1);
     if(P.form==='lane'){
       // покрытие обеих полос
-      const edges=(i,s)=>{const d=plD81(P,clampS(s)),lo=Math.max(W/2-0.05,d-P.lw),hi=Math.max(lo+0.5,d+P.lw);return [lo,(lo+d)/2,d,(d+hi)/2,hi];};
+      const edges=(i,s)=>{const d=plD81(P,clampS(s)),lo=Math.max(W/2-0.05,d-P.lw),hi=Math.max(lo+0.05,d+P.lw),m=clamp(d,lo,hi);return [lo,(lo+m)/2,m,(m+hi)/2,hi];};/* 0.82: у выезда ось дорожки уже на полотне — лента не заходит на трассу (в Монце лежала до осевой) */
       const ra=edges(A.i,sa).map(o=>pl3P81(A.i,sd*o)),rb=edges(B.i,sb).map(o=>pl3P81(B.i,sd*o));
       lit.e[3]=txLay(T.rc.y>=1950?'concrete':'cobble',0);mbGrid(lit,[ra,rb],null,T.rc.y>=1960?[92,92,96]:[150,147,140],MID.stone);lit.e[3]=0;
       // белая линия по внешнему краю и прерывистая между полосами
       const ln=(oa,ob,w,col)=>mbGrid(lit,[[pl3P81(A.i,sd*oa,0.012),pl3P81(A.i,sd*(oa+w),0.012)],[pl3P81(B.i,sd*ob,0.012),pl3P81(B.i,sd*(ob+w),0.012)]],null,col,MID.matte);
       const da=plD81(P,clampS(sa)),db=plD81(P,clampS(sb));
-      ln(da+P.lw-0.25,db+P.lw-0.25,0.12,[236,232,222]);
+      if(da+P.lw>W/2+0.3&&db+P.lw>W/2+0.3)      ln(da+P.lw-0.25,db+P.lw-0.25,0.12,[236,232,222]);
       if(sa>P.sIn&&sb<P.sOut0&&(Math.floor(sa/4)%2===0))ln(da-0.06,db-0.06,0.12,[236,232,222]);
       // стенка: бетон высотой ~1 м (на прямой боксов), с 1965 года верх белый
       const wa=T.plWall[A.i],wb=T.plWall[B.i];

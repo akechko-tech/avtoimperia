@@ -120,3 +120,15 @@ function aiTraffic(T){const W2=T.W/2-1.2,L=R.cars,n=T.n;
       // яма с грязью впереди — объехать стороной, где хватает места (опытный пилот объезжает и лужи)
       if(T.patchAt)for(let d=3;d<=14;d+=2){const j=T.closed?(c.idx+d)%n:Math.min(n-1,c.idx+d),kk=T.patchAt[j];if(!kk)continue;const p=T.patches[kk-1];if(p.rain&&(R.wetK||0)<0.45)break;if(p.kind!=='mudhole'&&(c.sk||0.8)<0.7)break;
         const lt=P.lat[j]+(c.o82||0);if(Math.abs(lt-p.lat)>p.b+1)break;const l=p.lat+p.b+1.1,r=p.lat-p.b-1.1;if(l<=W2||r>=-W2)c.laneT=l<=W2&&(r<-W2||Math.abs(l-c.lat)<Math.abs(r-c.lat))?l:r;break;}}}}
+/* ---------- сколько ехать машине до финиша по этой дороге ----------
+   Заезд кончается, когда кончил игрок (финиш или сход). Остальных досчитывали по 0,6 наибольшей скорости: сошёл игрок на первом километре «Тарги» 1970
+   года — «победитель» проезжал её в среднем на 333 км/ч, Монако 1984 — на 249. Теперь — профиль скорости по поворотам, разгону и тормозам машины. */
+function etaProf82(c,T){const w=R&&R.wetK||0,k='e'+c.num+'|'+Math.round(c.grip*50)+'|'+Math.round((c.P||0)/3000)+'|'+Math.round(w*4);const C=T.eta82||(T.eta82={});if(C[k])return C[k];
+  const n=T.n,st=T.step,P=pathOf82(T,linePrec(c)),RD=road82(T),V=new Float32Array(n),tm=new Float32Array(n+1),q=clamp(DRV82.q0+DRV82.q1*aiSkill(c),0.45,0.97)*pace82(c,T),gr=c.grip*Math.max(0.85,twAll(c)),lim=Math.min(c.vtop||40,c.vCap||1e9),cl=!!T.closed;
+  for(let i=0;i<n;i++)V[i]=Math.min(lim,Math.sqrt(q*(RD.dry[i]+(RD.wet[i]-RD.dry[i])*w)*gr*GRAV/(P.A[i]+1e-4)));
+  const b=brakeReal(c,RD.dry[0]*gr,0.86)*0.8;for(let r=0;r<(cl?2:1);r++){for(let i=n-1;i>=0;i--){const j=i+1<n?i+1:cl?0:i;V[i]=Math.min(V[i],Math.sqrt(V[j]*V[j]+2*Math.max(0.6,b+GRAV*RD.G[i])*st));}
+    for(let i=0;i<n;i++){const j=i?i-1:cl?n-1:0,v=Math.max(3,V[j]),a=Math.min(RD.dry[i]*gr*GRAV*0.5,(c.P||4e4)*0.9/((c.m||900)*v))-(c.kd||0.4)*v*v/(c.m||900)-0.15-GRAV*RD.G[i];V[i]=Math.min(V[i],Math.sqrt(Math.max(9,v*v+2*a*st)));}}
+  for(let i=0;i<n;i++)tm[i+1]=tm[i]+st/Math.max(2,V[i]);return C[k]=tm;}
+function eta82(c,T){const tm=etaProf82(c,T),n=T.n,L=tm[n],from=Math.max(0,c.prog),to=T.raceLen,at=x=>{const u=(T.closed?x:x+(T.startIdx||0)*T.step)/T.step,k=T.closed?Math.floor(u/n):0,i=Math.max(0,Math.min(n,u-k*n));return k*L+tm[Math.floor(i)];};
+  let t=Math.max(0,at(to)-at(from))*(T.closed?1.17:1.1);/* поток, обгоны, ошибки — по замеру против живого заезда */if(from<30)t+=4;/* разгон с места */
+  if(T.pit&&c.fuelRate){const need=(to-from)*c.fuelRate-(c.fuel||0);if(need>0)t+=Math.ceil(need/90)*26;}/* заправка в боксах */return t;}
