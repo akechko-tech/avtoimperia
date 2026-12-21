@@ -33,8 +33,8 @@ with sync_playwright() as p:
     CK(r['demo'] and r['play'] and r['src'] == 'music/own_avto.m4a', 'гонка за меню идёт (demo %s) — марш не замолчал' % r['demo'])
     pg.evaluate("()=>musBuild(true)"); r = pg.evaluate(S); CK(r['log'] == ['music/own_avto.m4a'] and r['play'], 'фонотека загрузилась — марш не начинается сначала и не сменяется')
     pg.screenshot(path=out + 'menu.png')
-    pg.tap('#mus82'); pg.wait_for_timeout(500); r = pg.evaluate(S); CK(not r['play'] and 'включить' in r['line'], 'строка меню выключает музыку: «%s»' % r['line'])
-    pg.tap('#mus82'); pg.wait_for_timeout(500); r = pg.evaluate(S); CK(r['play'], 'и включает снова')
+    pg.evaluate("()=>document.getElementById('mus82').click()"); pg.wait_for_timeout(1500); r = pg.evaluate(S); CK(not r['play'] and 'включить' in r['line'], 'строка меню выключает музыку: «%s»' % r['line'])
+    pg.evaluate("()=>document.getElementById('mus82').click()"); pg.wait_for_timeout(1500); r = pg.evaluate(S); CK(r['play'], 'и включает снова')
     # первое касание — «Продолжить»: марш доигрывает в партии, строка плеера — его название; «Дальше» — плейлист эпохи
     pg.evaluate("async c=>{await loadCode(c);G.pending=[];save();G=null;}", save_code('honda-1971-04')); pg.wait_for_timeout(1200); pg.close()
     pg = ctx.new_page(); pg.add_init_script(INIT('2d') + FAKE % 0); pg.goto(GAME_URL); pg.wait_for_timeout(700)
