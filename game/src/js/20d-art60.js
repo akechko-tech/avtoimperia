@@ -5,7 +5,7 @@
 const ART60={b30:'stream',b31:'micro',b91:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b43:'pvan',b44:'fcvan',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank',b64:'mtank'};
 // 0.80 (ТЗ 8.41, раздел 2, п. 4): грузовик рисуется по году модели — с 1928 года с закрытой кабиной, с 1946-го — с цельнометаллической
 function artYear(md,opt){return (opt&&opt.y)||(md&&md.launched!=null&&md.status!=='dev'&&md.status!=='draft'?1895+Math.floor(md.launched/12):(typeof G!=='undefined'&&G?G.y:1895));}
-function truckArt80(md,p,opt){const b=byId(BODIES,bodyRoot(p.b.id))||p.b;if(!b||!b.truck||b.art||bodyKind(b)!=='truck'||(b.id!=='b7'&&b.id!=='b8'))return null;const y=artYear(md,opt);return y>=1946?'truck50':y>=1928?'truck30':null;}
+function truckArt80(md,p,opt){const b=byId(BODIES,bodyRoot(p.b.id))||p.b;if(!b||!b.truck||b.art||bodyKind(b)!=='truck'||!['b7','b8','b92','b93','b94'].includes(b.id))return null;const y=artYear(md,opt);return y>=1946?'truck50':y>=1928?'truck30':null;}
 function carSVG60(md,opt){opt=opt||{};let p;try{p=parts(md);}catch(_){return null;}const k=p&&p.b?(ART60[bodyRoot(p.b.id)]||truckArt80(md,p,opt)):null;if(!k)return null;
   const paint=md.paint||'#1b1d22',dark='#15161a',glass='#a9c6db',chrome='#cfd3da',lite=typeof shade==='function'?shade(paint,0.55):'#e8e4d8',deep=typeof shade==='function'?shade(paint,-0.25):dark,GY=94,lux=md.t==='t2';
   const wheel=(cx,R,o)=>{o=o||{};const wy=GY-R;let w=`<circle cx="${cx}" cy="${wy}" r="${R}" fill="${dark}"${o.knob?' stroke="#2c2d31" stroke-width="2.4" stroke-dasharray="2.2 2"':''}/>`;

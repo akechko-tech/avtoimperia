@@ -3,7 +3,7 @@
    колёсами в 1955 году): мусоровоз b22, военно-санитарный b27, грузовик b92 с 1966 года, довоенные седаны и «коуч» с 1960-го, фаэтон после 1946-го.
    Приём — как в 46m9z5-oldbody81.js: подменяем кузов на образец своего года и зовём его строителя; свои детали — сверху. */
 const OB82={
-  b22:{from:1925,v:'b43',style:'van',add:'refuse'},b27:{from:1925,v:'b18',style:'van',col:'#4c5238'},b92:{from:1965,v:'b8',style:'truck'},
+  b22:{from:1925,v:'b43',style:'van',add:'refuse'},b27:{from:1925,v:'b18',style:'van',col:'#4c5238'},b92:{from:1965,v:'b8',style:'truck'},b93:{from:1959,v:'b7',style:'truck'},b94:{from:1959,v:'b8',style:'truck'},
   b4:{from:1960,v:'b70',style:'sedan'},b5:{from:1960,v:'b70',style:'sedan'},b9:{from:1960,v:'b70',style:'sedan'},b11:{from:1960,v:'b74',style:'sedan'},b30:{from:1960,v:'b70',style:'sedan'},b23:{from:1960,v:'b70',style:'sedan'},b32:{from:1966,v:'b70',style:'sedan'},
   b3:{from:1940,v:'b26',style:'tourer'},b2:{from:1940,v:'b26',style:'tourer'}};
 function ob82(S){const Q=S&&typeof S.y==='number'&&!/^gp|moto|carriage/.test(S.style||'')&&OB82[S.b];return Q&&S.y>=Q.from?Q:null;}
