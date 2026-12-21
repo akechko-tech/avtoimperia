@@ -55,6 +55,7 @@ look80.js t=300
 look81.js t=300
 scencars82.js t=300
 dress82look.js t=200   # 0.82: облик оборудования трасс (82.28)
+dress82more.js t=300   # 0.82: что стоит на настоящих трассах по годам (82.28)
 leg81.js t=300
 sky80.js t=600
 v77.js
