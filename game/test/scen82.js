@@ -52,7 +52,7 @@ require('./harness.js')(`{
   // 82.34 п. 3: сложность «GT40» — победа в Ле-Мане 1965 года редка, 1966-го — в большинстве
   {legDiff='normal';legMake(legById('gt40'));const s=G,md=s.models.find(m=>m.legRace),res={};let seed=7;const r0=Math.random;Math.random=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
    const win=(y,N)=>{const rc=raceByKey('lemans-'+y);s.y=y;s.m=rc.m;s.leg.done=0;if(typeof rcar82Month==='function')rcar82Month(s);
-     const car=s.models.filter(m=>m.legRace).sort((a,b)=>raceRank(b,rc)-raceRank(a,rc))[0],E=['jimclark','andretti','foyt'].map(id=>({drv:id,md:car,prep:car.rc82?1:2,tyre:'hard',gear:0}));let w=0;for(let i=0;i<N;i++)if(raceCalc({rc,entries:E}).res[0].you)w++;return w/N;};
+     const car=s.models.filter(m=>m.legRace).sort((a,b)=>raceRank(b,rc)-raceRank(a,rc))[0],E=['clark','andretti','foyt'].map(id=>({drv:id,md:car,prep:car.rc82?1:2,tyre:'hard',gear:0}));let w=0;for(let i=0;i<N;i++)if(raceCalc({rc,entries:E}).res[0].you)w++;return w/N;};
    for(const y of [1964,1965,1966])res[y]=win(y,250);s.rdept=6;md.rr=RR_MAX;md.rp=RP_MAX;const m65=win(1965,250);Math.random=r0;
    CK(res[1964]<=0.2&&res[1965]<=0.2&&m65<=0.25&&m65>=0.01,'Ле-Ман 1964 — '+res[1964]+', 1965 — '+res[1965]+' (лучший отдел — '+m65+'): не чаще одной партии из пяти');CK(res[1966]>=0.5&&res[1966]<=0.95,'Ле-Ман 1966 — '+res[1966]+': в большинстве партий');
    s.y=1965;s.m=5;const rc=raceByKey('lemans-1965');CK(/ещё не доведена/.test(raceAdvice(rc,{drv:'clark',car:md.id,prep:1,tyre:'hard',gear:0},md,carStats(md,1,1965),s).tips[0]||''),'в заявке 1965 года сказано, почему машина не доедет');

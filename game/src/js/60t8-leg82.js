@@ -23,7 +23,7 @@ function legActLine82(a){return `${a.rv} — ${a.p?a.p+'-е место':'ни о
 // карточка в итогах гонки (43-season.js, openRaceResult)
 function legRaceHTML82(L){const s=G;if(!L||!L.rc||!s||!s.leg)return '';const o=legRaceNow82(s,L.rc)||(LEG82_LAST&&LEG82_LAST.s===s&&LEG82_LAST.key===L.rc.key?LEG82_LAST:null);
   if(!o||!(o.st.length||o.part.length||o.act))return '';const Q=legById(s.leg.id);
-  return `<div class="card" style="margin-top:10px;outline:2px solid var(--brass)"><div class="label">Сценарий · ${esc(legTitle(Q))}</div>
+  return `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;outline:2px solid var(--brass)"><div class="label">Сценарий · ${esc(legTitle(Q))}</div>
     ${o.st.map(i=>`<p style="margin-top:4px"><b>${'★'.repeat(i+1)} Цель взята:</b> ${esc(legGoalT(Q.goals[i]))}</p>`).join('')}
     ${o.part.map(t=>`<p class="small" style="margin-top:4px">${esc(t)}</p>`).join('')}
     ${o.act?`<p class="small ${o.act.win?'good':'bad'}" style="margin-top:4px"><b>«${esc(o.act.t)}».</b> ${esc(legActLine82(o.act))}</p>`:''}</div>`;}
