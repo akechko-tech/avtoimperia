@@ -15,7 +15,7 @@ const US=new Set(MKL82.us.split(','));const ev=(id,y,i)=>ser81Race(ser81Rounds(i
   const rc=ev('nascar',1980,8),F=raceField(rc,s,1,[]);ok(F.length>=30,'NASCAR 1980 ('+rc.name+'): в поле машин '+F.length);
   const bad=F.filter(e=>!US.has(e.name));ok(!bad.length,'марки — только американские: '+[...new Set(F.map(e=>e.name))].join(', ')+(bad.length?' · чужие: '+bad.map(e=>e.name).join():''));
   const n=F.map(e=>e.drvName);ok(['Ричард Петти','Дейл Эрнхардт','Кейл Ярборо'].every(x=>n.includes(x)),'гонщики — из NASCAR: '+n.slice(0,10).join(', '));ok(!n.some(x=>/Прост|Лауда|Пике|Мэнселл/.test(x)),'звёзд «Формулы-1» нет');
-  LIVE82=1;const V=raceField(rc,s,1,[]);LIVE82=0;ok(V.length>=12&&V.length<=15,'в живом заезде — '+V.length+' машин');ok(V.every(e=>e.spec&&byId(BODIES,e.md.b).closed),'облик соперников — закрытый седан');
+  LIVE82=1;const V=raceField(rc,s,1,[]);LIVE82=0;ok(V.length>=12&&V.length<=15,'в живом заезде — '+V.length+' машин');ok(V.every(e=>e.spec&&byId(BODIES,e.md.look82||e.md.b).closed),'облик соперников — закрытый седан');
   // «Формула-1» 1980, Бразилия
   const br=RACES.find(r=>r.id==='brgp'&&r.y===1980),B=raceField(br,s,1,[]),m=B.map(e=>e.drvName+' ('+e.name+')');
   ok(['Рене Арну (Renault)','Алан Джонс (Williams)','Нельсон Пике (Brabham)','Ален Прост (McLaren)','Джоди Шектер (Ferrari)'].every(x=>m.includes(x)),'Бразилия 1980: '+m.slice(0,26).join(', '));
