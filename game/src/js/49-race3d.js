@@ -932,7 +932,10 @@ function r3dDrawParts(E,bw,bh){const P=R3.parts;if(!P.length)return;const gl=G3.
   const lum=E.night>0.5?0.2:1;let n=0;const d=I.data;for(const [,p] of L){if(n>=I.max)break;const k=1-p.life/p.max,o=n*8,lm=p.em&&p.em!==3?1:lum;d[o]=p.x;d[o+1]=p.y;d[o+2]=p.z;d[o+3]=p.s+p.g*k;d[o+4]=p.c[0]/255*lm;d[o+5]=p.c[1]/255*lm;d[o+6]=p.c[2]/255*lm;{const al=p.em===2?p.a*Math.min(1,(1-k)*4):p.a*(1-k)*Math.min(1,k*5+0.25);d[o+7]=p.em===1?-Math.max(0.005,al):p.em===2?1+Math.max(0.005,al)*0.999:p.em===3?2+Math.max(0.005,al)*0.999:al;}n++;}
   const Pp=r3dUse('part',E,bw,bh);gl.uniform3fv(Pp.u.u_camR,R3.camR);gl.uniform3fv(Pp.u.u_camU,R3.camU);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R3.texPuff);gl.uniform1i(Pp.u.u_tex,1);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.disable(gl.CULL_FACE);g3InstDraw(I,n);gl.depthMask(true);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}
-function r3dPeopleUpload(){const P=R3.people,I=R3.pI,n=Math.min(P.length,I.max),d=I.data;
+function r3dPeopleUpload(){let P=R3.people;const I=R3.pI,d=I.data;
+  // 0.82 (82.28): людей больше предела сцены (овал с трибунами по всему кругу) — редеют все трибуны поровну, а не пустует конец круга; толпа на дороге и механики — все
+  if(P.length>I.max){const k0=Math.min((R3.crewS||0)+(R3.crewN||0),I.max),q=(I.max-k0)/(P.length-k0)*0.985;P=P.filter((_,i)=>i<k0||(Math.imul(i+1,2654435761)>>>0)/4294967296<q);}
+  const n=Math.min(P.length,I.max);
   for(let i=0;i<n;i++){const [x,y,z,s,k,anim]=P[i],o=i*12;d[o]=x;d[o+1]=y;d[o+2]=z;d[o+3]=s.w*k;d[o+4]=s.h*k;d[o+5]=s.u;d[o+6]=s.v;d[o+7]=s.du;d[o+8]=s.dv;d[o+9]=anim?1:0;d[o+10]=0.88+((i*37)%13)/60;d[o+11]=0;}
   const gl=G3.gl;gl.bindBuffer(gl.ARRAY_BUFFER,I.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,d,0,n*12);R3.pN=n;R3.peopleDirty=false;}
 // 0.29: обновить в буфере только первых n людей (толпа на дороге, 41e-events.js) — без перезаливки тысяч зрителей

@@ -52,17 +52,18 @@ const VILL82=new Set(['fence','fence_ru','hedge','wall','vine','gstone','cart','
 const KEEP82=new Set(['banner','rlm','stand','pits','tsign','sea','rgate','rhut','billboard']);
 function dress82(T){T.dress82=null;const kd=kind82(T);if(!kd)return;const y=T.rc.y,rid=T.real&&T.real.d?T.real.d.id||'':'';let er=era82(y);
   // дорожные кольца: отбойники — с 1969–1971 (кампания гонщиков за безопасность); на Сарте в поворотах — раньше, после 1955 года (оценка)
-  if(kd==='road'){if(y<(rid==='nurb'?1971:1969)&&er>1)er=1;if(/sarthe/.test(rid)&&y>=1956&&er<2)er=2;}const D=DRESS82[kd][er];if(!D)return;
+  if(kd==='road'){if(y<(rid==='nurb'?1971:1969)&&er>1)er=1;if(/sarthe/.test(rid)&&y>=1956&&er<2)er=2;}const D=DRESS82[kd][er]||(er===0&&kd!=='oval'?{base:0,k:0,mx:0,line:'',turn:'',clear:kd==='auto'?5:0,grav:0}:null);if(!D)return;/* до 1930 года барьеров нет, но круг — уже место гонки: боксы, помост стартёра, зрители за канатом */
   const n=T.n,W=T.W,st=T.step,ix=j=>((j%n)+n)%n,{V,K}=vRef82(T),SL=typeof branchLims==='function'?branchLims(T):null,bk=kd==='oval'&&typeof bank82==='function'?bank82(T):null;
   // o[sd] — расстояние от края дороги до барьера (0 — барьера нет), b[sd] — чем стоит, gr[sd] — откуда начинается гравий (0 — нет)
   const S=[1,-1].map(sd=>({sd,o:new Float32Array(n),b:new Array(n).fill(''),gr:new Float32Array(n),turn:new Uint8Array(n)}));
   let sum=0;for(let i=0;i<n;i++)sum+=T.K[i];const out0=bk?bk.sd:sum>0?-1:1;
   for(const Q of S){const sd=Q.sd,w=new Float32Array(n);
     if(kd==='oval'){if(sd!==out0)continue;const ln=D.line==='wood'&&bk&&bk.deg>=9?'conc':D.line;/* Индианаполис и асфальтовые овалы с виражом — стена, ярмарочные круги — доски */for(let i=0;i<n;i++){Q.o[i]=D.base;Q.b[i]=ln;}}
-    else{// зона вылета: снаружи поворота, от торможения до выхода; ширина — по скорости в повороте
+    else if(D.turn){// зона вылета: снаружи поворота, от торможения до выхода; ширина — по скорости в повороте
       for(let i=0;i<n;i++){const k=K[i];if(Math.abs(k)<1/420||k*sd>0)continue;const v=V[i];if(v>78&&Math.abs(k)<1/330)continue;const z=clamp(D.base+Math.max(0,v-14)*D.k,D.turn==='straw'?1.6:1.2,D.mx),L=Math.round(clamp(v*0.9,16,60)/st);
         for(let d=-Math.round(L*0.5);d<=L;d++){const j=ix(i+d);if(z>w[j])w[j]=z;Q.turn[j]=1;}}
       for(let i=0;i<n;i++){if(Q.turn[i]){Q.o[i]=w[i];Q.b[i]=D.turn;}else if(D.line){Q.o[i]=D.base;Q.b[i]=D.line;}}}
+    if(typeof osmBar82==='function')osmBar82(T,Q,D,er,kd,y);
     // чего не заслонять: мосты, тоннели, вода у пляжа, пит-лейн; соседняя ветка трассы и внутренняя сторона крутого поворота — барьер ближе
     for(let i=0;i<n;i++){if(!Q.o[i])continue;const bar=T.bar[i],key=sd>0?'L':'R';let lim=SL?SL[i*2+(sd>0?0:1)]:14;if(lim<14)lim-=0.6;
       let km=0;for(let d=-3;d<=3;d++){const k=T.K[ix(i+d)]*sd;if(k>km)km=k;}if(km>0)lim=Math.min(lim,0.82/km-W/2-0.6);
@@ -95,10 +96,10 @@ function dress82(T){T.dress82=null;const kd=kind82(T);if(!kd)return;const y=T.rc
 function dressAdd82(T,kd,er){const n=T.n,W=T.W,st=T.step,DR=T.dress82,ix=j=>((j%n)+n)%n,rnd=mulberry32(hashStr('dress|'+T.rc.key)),pit=T.pit?T.pit.sd:1;
   const off=(i,sd)=>{const Q=sd>0?DR.L:DR.R;return W/2+Math.max(Q.o[i],1.6);},has=(i,sd,m)=>{for(let k=-m;k<=m;k++)if((T.spr[ix(i+k)]||[]).some(q=>q.off!==undefined&&(q.off>0?1:-1)===sd&&(q.t==='stand'||q.t==='pits'||q.t==='billboard')))return true;return false;};
   const put=(i,t,o,v,k)=>{const r=T._add?T._add(ix(i),t,o,v||0,k||'s',0):false;if(r){const L=T.spr[ix(i)];L[L.length-1].b82=1;}return r;};
-  if(kd==='oval'){for(let i=0;i<n;i+=5)if(Math.abs(T.K[i])<1/900&&!has(i,DR.out,3))put(i,'stand',DR.out*(W/2+DR.D.base+5.2),0);}
+  if(kd==='oval'){if(!(T.osm82n>=6))for(let i=0;i<n;i+=5)if(Math.abs(T.K[i])<1/900&&!has(i,DR.out,3))put(i,'stand',DR.out*(W/2+DR.D.base+5.2),0);}
   else if(kd==='auto'&&er>=1){// главная прямая — напротив боксов; ещё трибуны — снаружи трёх-пяти самых медленных поворотов
     const N=[0,3,5,8,10][er];for(let q=0,i=-Math.round(N/2)*5;q<N;q++,i+=5)if(!has(i,-pit,3))put(i,'stand',-pit*(off(ix(i),-pit)+4.8),0);
-    if(er>=2){const A=[];for(let i=0;i<n;i++)if(DR.V[i]<=DR.V[ix(i-1)]&&DR.V[i]<DR.V[ix(i+1)]&&DR.V[i]<45)A.push(i);A.sort((a,b)=>DR.V[a]-DR.V[b]);let c=0;for(const i of A){if(c>=(er===2?2:er===3?4:6))break;const sd=T.K[i]>0?-1:1;if(!has(i,sd,14)&&put(i+4,'stand',sd*(off(ix(i+4),sd)+5),0)){put(i+9,'stand',sd*(off(ix(i+9),sd)+5),0);c++;}}}}
+    if(er>=2&&!(T.osm82n>=4)){const A=[];for(let i=0;i<n;i++)if(DR.V[i]<=DR.V[ix(i-1)]&&DR.V[i]<DR.V[ix(i+1)]&&DR.V[i]<45)A.push(i);A.sort((a,b)=>DR.V[a]-DR.V[b]);let c=0;for(const i of A){if(c>=(er===2?2:er===3?4:6))break;const sd=T.K[i]>0?-1:1;if(!has(i,sd,14)&&put(i+4,'stand',sd*(off(ix(i+4),sd)+5),0)){put(i+9,'stand',sd*(off(ix(i+9),sd)+5),0);c++;}}}}
   if(er>=1&&kd!=='road'||er>=2)for(let i=8,q=0;i<n;i+=Math.round((er>=3?110:260)/st),q++){const Q=T.K[i]>0?-1:1,sd=Math.abs(T.K[i])>1/500?Q:rnd()<0.5?1:-1;if(kd==='city'||T.pit&&sd===pit&&(T.pitX&&T.pitX[i]>0||T.pitFlat&&T.pitFlat[i]>0)||has(i,sd,4))continue;put(i,'billboard',sd*(off(i,sd)+(er>=3?2.2:4)),q%4);}
   if(er>=2)for(let i=20;i<n;i+=Math.round(260/st)){const sd=Math.abs(T.K[i])>1/500?(T.K[i]>0?-1:1):1;put(i,'marsh',sd*(off(i,sd)+1.1),i%2,'p');}}
 // ---------- то же — полосами и предметами для 3D (договор — в шапке 49m-dress82.js) ----------

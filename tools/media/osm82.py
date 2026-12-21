@@ -13,11 +13,11 @@ KEEP = ('name', 'barrier', 'building', 'man_made', 'leisure', 'surface', 'natura
 
 def overpass(q):
     last = None
-    for tr in range(3):
+    for tr in range(2):
         for base in BASES:
             try:
                 rq = urllib.request.Request(base, data=urllib.parse.urlencode({'data': q}).encode(), headers={'User-Agent': 'avtoimperia-game/0.82 (github.com/akechko-tech/avtoimperia)'})
-                with urllib.request.urlopen(rq, timeout=240) as r: return json.loads(r.read())
+                with urllib.request.urlopen(rq, timeout=100) as r: return json.loads(r.read())
             except Exception as e:
                 last = e; print('  overpass', base, repr(e)[:160], flush=True); time.sleep(6 + 10 * tr)
     raise last
@@ -25,11 +25,12 @@ def overpass(q):
 def main():
     k, n = (int(v) for v in (sys.argv[1] if len(sys.argv) > 1 else '0/1').split('/'))
     ids = [l.strip() for l in open(os.path.join(OUT, 'places.txt'), encoding='utf-8') if l.strip()]
-    bad = 0
+    bad = 0; t0 = time.time(); lim = float(os.environ.get('OSM_MIN', '40')) * 60   # дольше не ждём: что успели — сохраняется, остальное — следующим запуском
     for q_, rid in enumerate(ids):
         if q_ % n != k: continue
         f = os.path.join(OUT, rid + '.json')
         if os.path.exists(f): continue
+        if time.time() - t0 > lim: print('время вышло на', rid, flush=True); break
         try:
             s = open(os.path.join(ROOT, 'docs', 'terrain', rid + '.js'), encoding='utf-8').read()
             m = re.search(r'REAL_TRACKS\["[^"]+"\]=', s); D, _ = json.JSONDecoder().raw_decode(s[m.end():])
@@ -39,7 +40,7 @@ def main():
             if len(P) * D.get('step', 8) > 30000: print(rid, 'длиннее 30 км — пропуск', flush=True); continue
             ln = ','.join('%.5f,%.5f' % (la0 + z / kz, lo0 + x / kx) for x, z in L)
             a, b = '(around:75,%s)' % ln, '(around:130,%s)' % ln
-            q = ('[out:json][timeout:200];(way["barrier"]%s;way["traffic_barrier"]%s;way["natural"~"^(sand|shingle|scree|bare_rock)$"]%s;way["surface"~"gravel|sand|asphalt|concrete|grass"]["highway"!~"."]%s;'
+            q = ('[out:json][timeout:90];(way["barrier"]%s;way["traffic_barrier"]%s;way["natural"~"^(sand|shingle|scree|bare_rock)$"]%s;way["surface"~"gravel|sand|asphalt|concrete|grass"]["highway"!~"."]%s;'
                  'way["area:highway"]%s;way["landuse"~"^(grass|gravel)$"]%s;way["building"]%s;way["leisure"~"bleachers|grandstand|stadium"]%s;way["man_made"~"tower|grandstand|bridge"]%s;way["aeroway"="helipad"]%s;'
                  'way["highway"="raceway"]%s;way["raceway"]%s;way["bridge"]%s;node["aeroway"="helipad"]%s;node["man_made"="tower"]%s;node["emergency"]%s;node["advertising"]%s;node["highway"="traffic_signals"]%s;);out geom tags;') % (a, a, a, a, a, a, b, b, b, b, a, a, a, b, b, a, a, a)
             J = overpass(q); W = []
