@@ -7,7 +7,7 @@
 import json, math, os, re, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'research', '0.82', 'osm')
-BASES = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
+BASES = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
 KEEP = ('name', 'barrier', 'building', 'man_made', 'leisure', 'surface', 'natural', 'area', 'landuse', 'material', 'height', 'start_date', 'end_date', 'raceway',
         'golf', 'sport', 'aeroway', 'fence_type', 'wall', 'traffic_barrier', 'description', 'tower:type', 'layer', 'highway', 'service', 'emergency', 'amenity', 'advertising', 'area:highway')
 
