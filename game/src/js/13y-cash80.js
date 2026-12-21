@@ -141,7 +141,7 @@ function lcResolve80(s,key){const k=key.split(':').slice(2).join(':'),LC=s.lastC
   if(k==='go'){addLog(`Кредиторы ждут: до ${miDateTill(LC.t0+LAST_CALL_M).replace(/^до /,'')} касса должна подняться выше ${money(-debtLimit(s))}.`,'bad');save();render();return true;}
   LC.used[k]=1;
   if(k==='cut')leanOn80(s);
-  else if(k==='stock'){const v=lcStockValue(s);let n=0;s.models.forEach(m=>{if(m.status==='prod'||m.status==='sale'){n+=m.stock||0;m.stock=0;}});s.cash+=v;addLog(`Склад продан перекупщикам со скидкой 40%: ${fmtN(n)} машин за ${money(v)}.`,'bad');}
+  else if(k==='stock'){const v=lcStockValue(s);let n=0;s.models.forEach(m=>{if(m.status==='prod'||m.status==='sale'){n+=m.stock||0;m.stock=0;}});s.cash+=v;addLog(`Склад продан перекупщикам со скидкой 40%: ${fmtN(n)} ${word82(n,'машин')} за ${money(v)}.`,'bad');}
   else if(k==='ar'){const A=arSale80(s);s.ar=[];s.loan=Math.max(0,(s.loan||0)-A.repay);s.cash+=A.cash;addLog(`Долги дилеров (${money(A.ar)}) проданы банку за ${money(A.v)}: ${A.repay>0?money(A.repay)+' ушло в погашение ссуды, выданной под эти долги, ':''}${money(A.cash)} — в кассу сегодня, а не через месяц-два.`,'bad');}
   else if(k==='share'){const sh=RESCUE_SH[s.diff||'normal']??0.3,need=rescueNeed(s),who=rescueWho(s);s.cash+=need;(s.partners=s.partners||[]).push({n:who,sh,t:mi(s)});s.rescueY=s.y;s.noRecall=mi(s)+12;s.rep=clamp(s.rep-5,0,100);
     addLog(`${who}: ${money(need)} в кассу за ${Math.round(sh*100)}% дела. Долю можно будет выкупить («Совладельцы»). Банк год не требует кредит назад.`,'bad');}

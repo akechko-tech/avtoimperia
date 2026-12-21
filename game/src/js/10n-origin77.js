@@ -102,7 +102,7 @@ function originSetup(s){const id=s.origin,O=ORIGINS[id],c=s.country,md=s.models[
     s.partners.push({n:c==='us'?'Банки и пайщики':'Государство и банки',sh:ORIGIN_STAKE,t:mi(s),hero:1,org:1,in:sum});}
   // запись первого дня — по тому, что получилось
   const L=(s.log||[]).filter(x=>/^Вы основали/.test(x.text||'')).pop();
-  if(L)L.text=`Вы основали «${s.company}», ${cityOf(s)}. ${O.n}. В цехах ${s.workers} рабочих, первая машина — «${md.name}»${m2?`, в производстве — «${m2.name}»`:''}, дилеров — ${s.dealers[c]}, в кассе ${money(s.cash)}.`;
+  if(L)L.text=`Вы основали «${s.company}», ${cityOf(s)}. ${O.n}. В цехах ${s.workers} ${word82(s.workers,'рабочих')}, первая машина — «${md.name}»${m2?`, в производстве — «${m2.name}»`:''}, дилеров — ${s.dealers[c]}, в кассе ${money(s.cash)}.`;
   addLog(`${O.t} Есть: ${O.has} Нет: ${O.no}`,'hist');}
 {const ng3=newGame;newGame=function(pioneer,country,company,diff,firstName,opt){const r=ng3.apply(this,arguments);
     try{if(G&&G.origin&&G.pioneer===pioneer)originSetup(G);}catch(e){console.warn('origin',e);}return r;};}

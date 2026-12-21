@@ -38,7 +38,7 @@ function mcapUnits(s){return capEff(s)/Math.max(0.01,motoCx(s));}
 // оборудование для автомобилей у «Мотомастерской» (и места в цехах под машины): опыт, КБ и деньги
 const CARSHOP={made:3000,yrs:5,kb:2,c:10000,mo:6,cap:3};
 function carShopCost(s){return Math.round((CARSHOP.c*cpi(s)+CARSHOP.cap*capUnitCost(s))/100)*100;}
-function carShopNeed(s){const L=[];const mm=motoMade(s),yrs=s.motoStart?yf(s)-s.motoStart:99;if(mm<CARSHOP.made)L.push(`выпустить ещё ${fmtN(CARSHOP.made-mm)} мотоциклов — рабочие учатся моторам, рамам и сборке`);
+function carShopNeed(s){const L=[];const mm=motoMade(s),yrs=s.motoStart?yf(s)-s.motoStart:99;if(mm<CARSHOP.made)L.push(`выпустить ещё ${fmtN(CARSHOP.made-mm)} ${word82(CARSHOP.made-mm,'мотоциклов','a')} — рабочие учатся моторам, рамам и сборке`);
   if(yrs<CARSHOP.yrs){const left=Math.ceil((CARSHOP.yrs-yrs)*12);L.push(`мастерам — ещё ${left>=12?Math.ceil(left/12)+' '+plural(Math.ceil(left/12),'год','года','лет'):left+' мес.'} опыта (автомобиль — не мотоцикл: рама, коробка, подвеска)`);}
   if((s.rd&&s.rd.lvl||1)<CARSHOP.kb)L.push(`КБ — «${RD_LV[CARSHOP.kb]}» (сейчас «${RD_LV[s.rd.lvl||1]}»)`);if(noPay(s,carShopCost(s)))L.push(`${money(carShopCost(s))} на оборудование`);return L;}
 function carShopCan(s){return !lineOn(s,'car')&&!s.carShopB&&!carShopNeed(s).length;}
@@ -57,10 +57,10 @@ function motoTick(s){
   if(s.mshopB){s.mshopB.left--;if(s.mshopB.left<=0){const lv=s.mshopB.lv||1;s.mshopB=null;s.lines=s.lines||{car:1};s.lines.moto=Math.max(motoLv(s),lv);
     if(lv>=3){addLog(`Мотоциклы: «${MSHOP_LV[lv].n}» — готово: ${MSHOP_LV[lv].d}.`,'good');pendingToasts.push('🏍 '+MSHOP_LV[lv].n);}
     else if(lv===2){addLog(`Поток мотоциклов готов: часов на мотоцикл на треть меньше, места в цехе — на пятую часть.`,'good');pendingToasts.push('🏍 Поток мотоциклов');}
-    else{addLog(`Мотоциклетный участок готов: мотоциклы делаются в тех же цехах, что и машины (место — на ${fmtN(Math.round(1/Math.max(0.02,motoCx(s))))} мотоциклов вместо одной машины). Начертите мотоцикл: «Модели» → «Новая модель» → класс «Мотоцикл».`,'good');pendingToasts.push('🏍 Можно делать мотоциклы');}}}
+    else{addLog(`Мотоциклетный участок готов: мотоциклы делаются в тех же цехах, что и машины (место — на ${fmtN(Math.round(1/Math.max(0.02,motoCx(s))))} ${word82(Math.round(1/Math.max(0.02,motoCx(s))),'мотоциклов','a')} вместо одной машины). Начертите мотоцикл: «Модели» → «Новая модель» → класс «Мотоцикл».`,'good');pendingToasts.push('🏍 Можно делать мотоциклы');}}}
   if(s.carShopB){s.carShopB.left--;if(s.carShopB.left<=0){s.carShopB=null;s.lines=s.lines||{};s.lines.car=1;s.cap=(s.cap||0)+CARSHOP.cap;s.carY=s.y;
     addLog(`Оборудование для автомобилей готово: в цехах прибавилось места, завод может делать и машины. Мастерская, которая начинала с мотоциклов, становится автомобильным заводом.`,'good');
-    pushEvent({own:1,kicker:'Завод',title:`«${s.company}»: можно делать автомобили`,deck:`${fmtN(motoMade(s))} мотоциклов — и первый автомобиль`,
+    pushEvent({own:1,kicker:'Завод',title:`«${s.company}»: можно делать автомобили`,deck:`${fmtN(motoMade(s))} ${word82(motoMade(s),'мотоциклов')} — и первый автомобиль`,
       text:`Мастерская, которая ${s.y-(s.motoStart||1899)} ${plural(s.y-(s.motoStart||1899),'год','года','лет')} назад собирала первые мотоциклы, поставила оборудование для автомобилей: стапели для рам, стенды для коробок и мостов. Рабочие умеют точить моторы и варить рамы, дилеры знают марку, у КБ есть опыт.\nТеперь — первый автомобиль: «Модели» → «Новая модель». Мотоциклы остаются: их делают в тех же цехах.`,
       choices:[['Начертить автомобиль','carDesign'],['Позже','ok']]},true);}}}
 /* ---------- старт «Мотомастерская» ---------- */
@@ -95,7 +95,7 @@ function newMotoGame(pioneer,country,company,diff,firstName){
   g.dealers={[country]:1};   // мотоциклы продают велосипедные лавки: своих агентов — один
   g.plantVal=g.cap*capUnitCost(g);g.wh=10;g.ad=10;
   try{awInit(g,true);}catch(_){errQuiet(_);}
-  g.log=[];if(HS&&HS.lead)addLog(HS.lead,'hist');addLog(`${PIONEERS[g.pioneer]&&PIONEERS[g.pioneer].name!=='Свой персонаж'?PIONEERS[g.pioneer].name+' открыл':'Вы открыли'} мотомастерскую «${g.company}», ${cityOf(g)}. ${g.workers} рабочих, первый мотоцикл — «${nm}». Его продают ${g.dealers[country]} ${plural(g.dealers[country],'агент','агента','агентов')} и велосипедные лавки.`,'hist');
+  g.log=[];if(HS&&HS.lead)addLog(HS.lead,'hist');addLog(`${PIONEERS[g.pioneer]&&PIONEERS[g.pioneer].name!=='Свой персонаж'?PIONEERS[g.pioneer].name+' открыл':'Вы открыли'} мотомастерскую «${g.company}», ${cityOf(g)}. ${g.workers} ${word82(g.workers,'рабочих')}, первый мотоцикл — «${nm}». Его продают ${g.dealers[country]} ${plural(g.dealers[country],'агент','агента','агентов')} и велосипедные лавки.`,'hist');
   return g;}
 function motoIntroPapers(s){const md=s.models[0],p=parts(md),C=COUNTRIES[s.country];
   /* 0.80 (ТЗ 6.13): Хонда в августе 1949 года начинала с газеты «Январь 1949 · Мотор на велосипеде» о Париже девяностых годов
@@ -105,7 +105,7 @@ function motoIntroPapers(s){const md=s.models[0],p=parts(md),C=COUNTRIES[s.count
   else pushEvent({kicker:'Январь '+s.y,title:'Мотор на велосипеде',deck:'Трициклы де Диона и «мотоциклетка» Вернеров',img:'De Dion-Bouton tricycle',imgCap:'Трицикл De Dion-Bouton',choices:[['Читать дальше','ok']],
     text:'По Парижу трещат трициклы де Диона: лёгкий быстроходный мотор, три колеса, никакой лошади. Братья Вернер поставили моторчик на велосипед и назвали машину «мотоциклеткой». Мотоцикл стоит в пять-шесть раз дешевле автомобиля: его берут врачи, почтальоны, коммивояжёры и молодые смельчаки.\nНастоящий автомобиль пока по карману немногим. Но мастерская, которая научится делать моторы и рамы, однажды сможет построить и его.'},true);
   pushEvent({own:1,kicker:cityOf(s),title:`«${s.company}» открывает мотомастерскую`,deck:'Сначала мотоциклы — потом автомобиль',
-    text:`${HS&&HS.lead?HS.lead+'\n':''}В мастерской ${s.workers} рабочих, в кассе ${money(s.cash)}. Первый мотоцикл — «${md.name}»: ${p.e.name.toLowerCase()}, ${p.c.name.toLowerCase()}. Его продают велосипедные лавки и ${s.dealers[s.country]} ${plural(s.dealers[s.country],'агент','агента','агентов')}.\nАвтомобиль — когда наберётесь опыта: не меньше пяти лет работы и 3000 мотоциклов, КБ — мастерская опытных образцов и деньги на оборудование для автомобилей (вкладка «Завод»). В истории на это уходило пять–восемь лет.\nОдин ход — один месяц.`},true);}
+    text:`${HS&&HS.lead?HS.lead+'\n':''}В мастерской ${s.workers} ${word82(s.workers,'рабочих')}, в кассе ${money(s.cash)}. Первый мотоцикл — «${md.name}»: ${p.e.name.toLowerCase()}, ${p.c.name.toLowerCase()}. Его продают велосипедные лавки и ${s.dealers[s.country]} ${plural(s.dealers[s.country],'агент','агента','агентов')}.\nАвтомобиль — когда наберётесь опыта: не меньше пяти лет работы и 3000 мотоциклов, КБ — мастерская опытных образцов и деньги на оборудование для автомобилей (вкладка «Завод»). В истории на это уходило пять–восемь лет.\nОдин ход — один месяц.`},true);}
 /* ---------- армия, почта, рекорды ---------- */
 // мотоцикл в армии: связные, санитары, пулемётные расчёты в коляске (Douglas поставил британской армии ~25 000 машин)
 function motoForTender(s,kind){const L=motoModels(s,'prod');if(!L.length)return null;const sd=L.filter(m=>segOf(m)==='moside'),src=kind==='moside'&&sd.length?sd:L;return src.sort((a,b)=>classScore(b,s)-classScore(a,s))[0];}

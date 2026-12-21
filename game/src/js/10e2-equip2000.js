@@ -85,7 +85,7 @@ function cafeStd(y){return y<1978?0:CAFE_STD[Math.min(1990,y)];}
 function carL100(md,y){return 3.5+7*charOf(md,y).fuel;}
 function carMpg(md,y){return 235.2/carL100(md,y);}
 function cafeBill(s,C){const std=cafeStd(C.y),mpg=C.n/C.gal;if(!std||mpg>=std-0.05)return;const fine=Math.round(5*Math.round((std-mpg)*10)*C.n);if(fine<=0)return;s.cash-=fine;
-  s.pending.push({kicker:'Нормы США',title:`Штраф за расход топлива: ${money(fine)}`,text:`Средний расход ваших легковых машин, проданных в США в ${C.y} году, — ${mpg.toFixed(1).replace('.',',')} мили на галлон при норме ${String(std).replace('.',',')} (${(235.2/mpg).toFixed(1).replace('.',',')} л на 100 км при норме ${(235.2/std).toFixed(1).replace('.',',')}). Штраф — $5 за каждую десятую мили на каждую из ${fmtN(C.n)} машин. Экономичные модели в гамме поднимают среднее.`,choices:[['Понятно','norm:skip']]});}
+  s.pending.push({kicker:'Нормы США',title:`Штраф за расход топлива: ${money(fine)}`,text:`Средний расход ваших легковых машин, проданных в США в ${C.y} году, — ${mpg.toFixed(1).replace('.',',')} мили на галлон при норме ${String(std).replace('.',',')} (${(235.2/mpg).toFixed(1).replace('.',',')} л на 100 км при норме ${(235.2/std).toFixed(1).replace('.',',')}). Штраф — $5 за каждую десятую мили на каждую из ${fmtN(C.n)} ${word82(C.n,'машин','g')}. Экономичные модели в гамме поднимают среднее.`,choices:[['Понятно','norm:skip']]});}
 function normEvent(s,key){const m=/^norm:fit:(\w+)$/.exec(key);if(m){const N=NORMS.find(x=>x.id===m[1]);if(N)normFitAll(s,N);}}
 
 // 0.71: партия, начатая после закона (свой герой 1973 или 1985 года, герои шестидесятых), — стартовая модель уже по нормам своей страны:

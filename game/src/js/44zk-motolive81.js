@@ -19,7 +19,7 @@ function mr81Can(s,r){const E=s&&r&&s.mr80&&s.mr80[r.k];return !!(E&&!E.done&&!E
 function mr81Rc(s,r){const q=mr81Q(s,r),c=mr81C(r.c)||s.country,map=mr81Map(r),km=mr81Km(r,q);
   return {id:'mr81',kind:'mr81',key:'mr81-'+r.k,mr81k:r.k,cls81:q?q[0]:'',y:r.y,m:r.m,c,host:c,t:map==='iom'||r.lap>=12?'road':'circuit',km,purse:0,
     name:`${r.n} · класс ${q?(q[1]||q[0]+' см³'):''}`,venue:r.v||'',where:hostName(c),map81:map,
-    hist:q&&q[4]?`В истории в этом классе выиграл ${q[4]} (${q[5]||''}).`:'',lapKm81:r.lap||0};}
+    hist:q&&q[4]?`В истории в этом классе выиграл ${q[4]}${q[5]?` (${q[5]})`:''}.`:'',lapKm81:r.lap||0};}
 // мотоцикл соперника по классу: мотор ближе всего к гоночному мотору класса этого года
 function mr81AiBike(y,cc){const ref=(cc>0&&cc<600?cc:600)/1000*specHp80(y,true),E=ENGINES.filter(x=>x.moto&&x.y<=y);if(!E.length)return aiMotoMd(y);
   const eng=E.filter(x=>x.hp<=ref*1.15).sort((a,b)=>b.hp-a.hp)[0]||E.sort((a,b)=>a.hp-b.hp)[0],C=CHASSIS.filter(x=>x.moto&&x.y<=y);

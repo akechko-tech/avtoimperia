@@ -83,7 +83,7 @@ function airAdvice(s){const A=s.air,t=tNow(s),T=[];
      Теперь совет появляется, когда запись ОТКРЫТА и есть облётанный аэроплан, — и кнопка открывает само состязание.
      Заранее совет говорит только то, что можно сделать сейчас: строить аэроплан, если лететь не на чем и в работе ничего нет. */
   if(typeof airEvSoon==='function'){const E=airEvSoon(s),has=e=>airEvMds(s,e).length>0,o=E.find(e=>airEvStatus(s,e)==='open'&&has(e)),n=o?null:E.find(e=>!has(e));
-    if(o)T.push(['🏆',o.dyn?`${o.name}: запись открыта, победителю — заказ на ${fmtN(o.mil.n)} машин.`:`${o.name}: запись открыта, приз ${money(Math.round(o.prize*cpi(s)/tabAt(CPI,o.y)/10)*10)}.`,'К состязанию','airEv',o.key]);
+    if(o)T.push(['🏆',o.dyn?`${o.name}: запись открыта, победителю — заказ на ${fmtN(o.mil.n)} ${word82(o.mil.n,'машин','a')}.`:`${o.name}: запись открыта, приз ${money(Math.round(o.prize*cpi(s)/tabAt(CPI,o.y)/10)*10)}.`,'К состязанию','airEv',o.key]);
     else if(n&&!A.models.some(m=>m.status==='dev'||m.status==='proto')){const w=Math.max(0,(n.y-1895)*12+n.m-mi(s));T.push(['🏆',`${n.name} — ${w>0?`через ${w} мес.`:'в этом месяце'}: лететь не на чем, нужен облётанный ${n.sea?'гидроаэроплан':'аэроплан'}.`,'Конструктор','airDesign']);}}
   const old=A.models.find(m=>m.status==='prod'&&airQ(m,t).q<0.75);if(old)T.push(['⚠',`«${old.name}» устарел (оценка ${airQ(old,t).q.toFixed(2).replace('.',',')}) — покупатели уходят к новым.`,'Конструктор','airDesign']);
   /* 0.80 (ТЗ 8.5, слово автора: «если мне нужны новые ангары… я нажимаю — и меня никуда не переводят»): кнопка совета делает дело —

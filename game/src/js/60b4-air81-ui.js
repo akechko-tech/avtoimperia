@@ -85,7 +85,7 @@ function air81Airline(s){if(!s.al80)return typeof alCardHTML80==='function'&&alO
     <div class="label" style="margin-top:10px">Что даёт заводу</div>
     <p class="small" style="margin-top:4px">${own?`<span class="good">Заказывает ваш «${esc(own.md.name)}»</span> (оценка ${own.q.toFixed(2).replace('.',',')} как пассажирский) по цене завода со скидкой 5 %.`:`<span class="warn">Своего подходящего аэроплана нет — покупает чужие («${esc(R?R.name:'—')}»).</span>`}
       ${nOwn?` Своих в парке: ${nOwn}; налёт ${fmtN(Math.round(F.hrs||0))} ч — надёжность модели растёт, марку видят в небе.`:''}</p>
-    ${R?`<p class="small muted" style="margin-top:4px">Какой нужен: пассажирский не хуже 0,85 «${esc(R.name)}» — от ${fmtN(Math.round(R.seats*0.8))} мест, скорость от ${fmtN(Math.round(R.v*0.8))} км/ч, дальность от ${fmtN(Math.round((R.range||0)*0.7/100)*100)} км.</p>`:''}
+    ${R?`<p class="small muted" style="margin-top:4px">Какой нужен: пассажирский не хуже 0,85 «${esc(R.name)}» — от ${fmtN(Math.round(R.seats*0.8))} ${word82(Math.round(R.seats*0.8),'мест','g')}, скорость от ${fmtN(Math.round(R.v*0.8))} км/ч, дальность от ${fmtN(Math.round((R.range||0)*0.7/100)*100)} км.</p>`:''}
     <div class="btns" style="margin-top:6px"><button class="btn sm" data-act="al81Ord" ${own?'':'disabled'}>Заказать у своего завода · ${own?`2 × «${esc(own.md.name)}»`:'нет подходящего'}</button>${own?'':'<button class="btn sm" data-act="airDesign">Начертить пассажирский</button>'}</div>
     ${(F.log||[]).length?`<p class="small muted" style="margin-top:6px">${F.log.map(x=>`${x.y}: ${esc(x.txt)}`).join('<br>')}</p>`:''}
     ${air81Try(alCardHTML80,s).replace('id="fc-al80"','id="fc-al80-air81"')}</section>`;}

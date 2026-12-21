@@ -52,7 +52,7 @@ function dchFinish(s,y){const D=s.dch&&s.dch[y];if(!D||D.done)return null;
   const mine=w.mine&&(w.pm||0)>=w.pts/2;D.mine=mine?1:0;
   if(mine){const nm=`Гонщик года ${y}: ${w.n}`;s.titles.push({y,id:'dch',name:nm,w:0.25});s.rep=clamp(s.rep+3*bn('raceRep'),0,100);
     if(w.id)moodAdd(s,w.id,12,'Газеты назвали его гонщиком года');addLog(`🏆 ${nm}`,'good');pendingToasts.push('🏆 '+nm);}
-  else addLog(`Гонщик ${y} года по версии прессы — ${w.n}${w.mq?` (${w.mq})`:''}: ${fmtPts('gp',w.pts)} очков, побед: ${w.w}.`,'hist');
+  else addLog(`Гонщик ${y} года по версии прессы — ${w.n}${w.mq?` (${w.mq})`:''}: ${fmtPts('gp',w.pts)} ${word82(w.pts,'очков')}, побед: ${w.w}.`,'hist');
   return {w,second:tb[1]||null,mine};
 }
 function dchNameCell(r){const d=r.id&&r.id!=='me'&&DRIVERS.find(x=>x.id===r.id);
@@ -212,8 +212,8 @@ function yearAwards(s,y){
     const why=`${carsN(top.v)} за год${L[1]&&L[1].v>0?`, у ${L[1].you?'«'+s.company+'»':L[1].n} — ${fmtN(Math.round(L[1].v))}`:''}`;
     lines.push(`${kingName82(g)} — ${top.you?'«'+s.company+'»':top.n}: ${why.replace(/\.$/,'')}.`);KW[g]=top.you?s.company:top.n;if(top.you)give(g,kingName82(g),why);});
   // гонщик года и пари по продажам
-  const DC=dchFinish(s,y);if(DC){lines.push(`Гонщик года — ${DC.w.n}${DC.w.mq?` (${DC.w.mq})`:''}: ${fmtPts('gp',DC.w.pts)} очков, побед: ${DC.w.w}.`);if(DC.mine){mine.push('гонщик года');fx.dch=until;const dd0=DRIVERS.find(x=>x.id===DC.w.id);
-    trophyAdd(s,{kind:'medal',title:`Гонщик ${y} года`,sub:DC.w.n,story:`${DC.w.n} — лучший гонщик ${y} года: ${fmtPts('gp',DC.w.pts)} очков, побед: ${DC.w.w}. Выступал за «${s.company}».`,key:'dch|'+y,y,m:11,img:dd0&&DRIVER_WIKI[dd0.id]?DRIVER_WIKI[dd0.id]:''});}}
+  const DC=dchFinish(s,y);if(DC){lines.push(`Гонщик года — ${DC.w.n}${DC.w.mq?` (${DC.w.mq})`:''}: ${fmtPts('gp',DC.w.pts)} ${word82(DC.w.pts,'очков')}, побед: ${DC.w.w}.`);if(DC.mine){mine.push('гонщик года');fx.dch=until;const dd0=DRIVERS.find(x=>x.id===DC.w.id);
+    trophyAdd(s,{kind:'medal',title:`Гонщик ${y} года`,sub:DC.w.n,story:`${DC.w.n} — лучший гонщик ${y} года: ${fmtPts('gp',DC.w.pts)} ${word82(DC.w.pts,'очков')}, побед: ${DC.w.w}. Выступал за «${s.company}».`,key:'dch|'+y,y,m:11,img:dd0&&DRIVER_WIKI[dd0.id]?DRIVER_WIKI[dd0.id]:''});}}
   const SC=chalSales(s,y);if(SC)lines.push(SC.win?`Пари по продажам выиграно: «${s.company}» — ${carsN(SC.you)} класса «${SEG[SC.C.g].name}», ${SC.C.mq} — ${fmtN(SC.them)}. Выигрыш ${money(SC.C.stake)}.`:`Пари по продажам проиграно: ${SC.C.mq} — ${carsN(SC.them)} класса «${SEG[SC.C.g].name}», «${s.company}» — ${fmtN(SC.you)}. Проигрыш ${money(SC.C.stake)}.`);
   s.kings={y,lines,mine:mine.slice()};goalsResolve(s,y,mine,KW);
   if(s.dch)Object.keys(s.dch).forEach(k=>{if(+k<y-2)delete s.dch[k];});
