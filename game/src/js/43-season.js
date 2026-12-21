@@ -185,10 +185,10 @@ function raceResults(rc,res,mode,info){
   const AWM=AWD&&M&&M.best&&M.best<=3?Object.assign({},AWD,{cup:AWD.cup+' — зачёт мотоциклов'}):null;
   if(M&&M.best===1&&best!==1){try{fest('Победа в классе мотоциклов!',`${rc.name} · ${M.row.drv||'гонщик'} · «${M.row.label}»`,'🏍',null,AWM?{award:AWM,place:1}:null);}catch(_){errQuiet(_);}if(!quiet)showPaper(motoRacePaper(rc,mres,M.row,k,AWM),true);}
   else if(M&&M.best&&M.best<=3&&!(best&&best<=3)&&AWM){try{fest(M.best===2?'Второе место среди мотоциклов!':'Третье место среди мотоциклов!',`${rc.name} · ${M.row.drv||'гонщик'} · «${M.row.label}»`,M.best===2?'🥈':'🥉','medal',{award:AWM,place:M.best});}catch(_){errQuiet(_);}}
-  if(best===1){try{fest(cupTitle?'Кубок наш!':'Победа!',`${rc.name} · ${wheelMe82(bestRow)?'вы за рулём':(bestRow.drv||'пилот')} · «${bestRow.label}»`,cupTitle?'🏆':'🏁',null,AWD?{award:AWD,place:1}:null);}catch(_){errQuiet(_);}const P=racePaper(rc,res,bestRow,k,cupTitle,AWD);if(!quiet||major)showPaper(P,true);
-    try{trophyAdd(s,{kind:'cup',title:cupTitle||`Победа: ${rc.name}`,sub:`«${bestRow.label}»${bestRow.drv?' · '+(wheelMe82(bestRow)?'вы за рулём':bestRow.drv):''}`,story:`${P.deck}. ${rc.km.toLocaleString('ru-RU')} км, ${RTYPE[rc.t]||''}.${L_hist(rc)}`,key:'race|'+rc.key,
+  if(best===1){try{fest(cupTitle?'Кубок наш!':'Победа!',`${rc.name} · ${wheelSub82(bestRow)} · «${bestRow.label}»`,cupTitle?'🏆':'🏁',null,AWD?{award:AWD,place:1}:null);}catch(_){errQuiet(_);}const P=racePaper(rc,res,bestRow,k,cupTitle,AWD);if(!quiet||major)showPaper(P,true);
+    try{trophyAdd(s,{kind:'cup',title:cupTitle||`Победа: ${rc.name}`,sub:`«${bestRow.label}»${bestRow.drv?' · '+wheelSub82(bestRow):''}`,story:`${P.deck}. ${rc.km.toLocaleString('ru-RU')} км, ${RTYPE[rc.t]||''}.${L_hist(rc)}`,key:'race|'+rc.key,
       carId:bestRow.md?bestRow.md.id:null,prep:bestRow.prep||1,num:bestRow.num||0,pt:P.title,rk:rc.key,reel:typeof raceReelId==='function'?raceReelId(rc):''});}catch(e){console.warn('trophy',e);}}
-  else if(best&&best<=3){if(AWD)try{fest(best===2?'Второе место!':'Третье место!',`${rc.name} · ${wheelMe82(bestRow)?'вы за рулём':(bestRow.drv||'пилот')} · «${bestRow.label}»`,best===2?'🥈':'🥉','medal',{award:AWD,place:best});}catch(_){errQuiet(_);}
+  else if(best&&best<=3){if(AWD)try{fest(best===2?'Второе место!':'Третье место!',`${rc.name} · ${wheelSub82(bestRow)} · «${bestRow.label}»`,best===2?'🥈':'🥉','medal',{award:AWD,place:best});}catch(_){errQuiet(_);}
     try{trophyAdd(s,{kind:'medal',title:`${best}-е место: ${rc.name}`,sub:`«${bestRow.label}»${bestRow.drv?' · '+bestRow.drv:''}`,story:`Подиум в гонке «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км).${AWD?` ${byVerb82(AWD.by,'Награждает','Награждают')} ${AWD.by}.`:''}`,key:'race|'+rc.key,carId:bestRow.md?bestRow.md.id:null,prep:bestRow.prep||1,num:bestRow.num||0,rk:rc.key,reel:typeof raceReelId==='function'?raceReelId(rc):''});}catch(e){errQuiet(e);}}
   else{const pm=res.find(r=>r.pmy&&!r.dnf);if(pm&&pm.pos<=3)privPublicity(s,rc,pm,pm.pos,true);}
   try{rivalNews(s);}catch(e){console.warn('rivalNews',e);}
@@ -258,7 +258,7 @@ function motoClassResult(s,rc,mres,prize){
   if(md&&best===1)md.raceBoost=Math.max(md.raceBoost||0,mi(s)+(major?6:4));else if(md&&best&&best<=3)md.raceBoost=Math.max(md.raceBoost||0,mi(s)+2);
   s.raceLog.push({y:rc.y,key:rc.key,name:rc.name+' · мотоциклы',model:row?row.label:'',place:best,drv:row?row.drv:'',major:false,team:team.map(r=>r.dnf?0:r.pos),cls:'moto'});
   addLog(`«${rc.name}», класс мотоциклов: ${best?`${best}-е место (${row.drv||'гонщик'}, «${row.label}»)`:'мотоциклы сошли'}${won?`, призовые ${money(won)}`:''}.`,best===1?'good':best?'':'bad');
-  const tr={sub:`«${row.label}»${row.drv?' · '+(wheelMe82(row)?'вы за рулём':row.drv):''}`,key:'race|'+rc.key+'|moto',carId:row.md?row.md.id:null,prep:row.prep||1,num:row.num||0,rk:rc.key};
+  const tr={sub:`«${row.label}»${row.drv?' · '+wheelSub82(row):''}`,key:'race|'+rc.key+'|moto',carId:row.md?row.md.id:null,prep:row.prep||1,num:row.num||0,rk:rc.key};
   if(best===1)try{trophyAdd(s,Object.assign({kind:'cup',title:`Класс мотоциклов: ${rc.name}`,story:`Первое место среди мотоциклов в гонке «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км).${L_hist(rc)}`},tr));}catch(e){console.warn('trophy',e);}
   else if(best&&best<=3)try{trophyAdd(s,Object.assign({kind:'medal',title:`${best}-е место среди мотоциклов: ${rc.name}`,story:`Подиум класса мотоциклов в гонке «${rc.name}».`},tr));}catch(e){errQuiet(e);}
   return {won,best,row,team};}
