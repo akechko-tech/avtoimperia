@@ -212,6 +212,9 @@ button.race-item[disabled]{opacity:.5;cursor:default}button.race-item:active{bac
 .p-fig svg{display:block;width:100%;height:auto;filter:grayscale(1) sepia(.35) contrast(1.35)}
 /* 0.40: аэроплан в газете — профиль 320×140, на бумаге, как гравюра */
 .p-fig.p-air{padding:6px 10px;background:#ece2c6}.p-fig.p-air svg{max-height:200px;margin:0 auto}
+/* 0.82 · авиация: снимок самолёта с трёхмерной модели (46n-airshot82.js) — вместо рисунка 0.37 у машин с середины тридцатых */
+.p-fig.p-air img.airshot82{display:block;width:100%;max-width:420px;max-height:230px;object-fit:contain;margin:0 auto;filter:grayscale(1) sepia(.32) contrast(1.05)}
+.carbox.airbox img.airshot82{display:block;width:100%;max-height:190px;object-fit:contain;margin:0 auto;position:relative}
 .p-cap{font-size:11px;font-style:italic;text-align:center;margin-bottom:8px}
 .p-cols{columns:2 190px;column-gap:16px;column-rule:1px solid rgba(34,28,20,.4);font-size:14.5px;line-height:1.45;text-align:justify;hyphens:auto}
 .p-cols p{margin:0 0 8px}
@@ -6189,11 +6192,398 @@ AIR_ENG.push({id:'b46t',name:'Wright Cyclone R-1820 с турбонагнета�
 AIR_ENG.push(
   {id:'j23',name:'Климов ВК-1, реактивный, 2700 кгс',y:1949,hp:2700,kg:872,cool:'j',jet:1,rel:0.88,sfc:1.07,c:30000,cty:'ru',lic:{cn:1956},l81:1,note:'Советское развитие Nene: МиГ-15бис и МиГ-17. В КНР по лицензии — WP-5 (Шэньян, 1956).',wiki:'Klimov VK-1'},
   {id:'j24',name:'Туманский РД-9, реактивный, 3000 кгс (с форсажем 3750)',y:1955,hp:3000,ab:3750,kg:725,cool:'j',jet:1,rel:0.9,sfc:0.96,c:42000,cty:'ru',lic:{cn:1959},l81:1,note:'Осевой компрессор: два таких мотора у МиГ-19. В КНР — WP-6 на J-6.',wiki:'Tumansky RD-9'});
+/* ---------- 0.82 · авиация: турбовинтовые моторы и долгожители ----------
+   Лёгкие моторы Lycoming и Continental 1942–1957 годов и М-14П делают до сих пор: правило 81.35 «старше 30 лет — снят с выпуска» их не касается (keep).
+   PT6A — с 1964 года: PT6A-27 — 680 л. с. на валу, 153 кг, расход 0,602 фунта на л. с. в час; Allison T56 — с 1956 года (C-130): 880 кг,
+   мощность ранних серий — около 4 000 л. с. (оценка); источники — research/0.82/air/engines.tsv */
+['l3','l5','l6','l7','l10','l11'].forEach(id=>{const e=AIR_ENG.find(x=>x.id===id);if(e)e.keep82=1;});
+AIR_ENG.push(
+  {id:'p82a',name:'Pratt & Whitney Canada PT6A, турбовинтовой, 680 л.с.',y:1964,hp:680,kg:153,cool:'t',tp:1,rel:0.98,sfc:0.27,c:26000,alt:1.3,cty:'us',l82:1,keep82:1,note:'Самый распространённый турбовинтовой: Beechcraft King Air, Twin Otter, Cessna Caravan.',wiki:'Pratt & Whitney Canada PT6'},
+  {id:'p82b',name:'Allison T56, турбовинтовой, 4000 л.с.',y:1956,hp:4000,kg:880,cool:'t',tp:1,rel:0.96,sfc:0.24,c:85000,alt:1.3,cty:'us',l82:1,keep82:1,note:'Мотор транспортного C-130 «Геркулес» (1956) и лайнера «Электра».',wiki:'Allison T56'});
 
 /* 0.81 · авиация, П-2 4.16: конкурсы ведомств и авиасостязания других стран — СГЕНЕРИРОВАНО tools/gen_air81ev.py из research/0.81/air/*.jsonl.
    Год, месяц, соперники, победитель, скорость и дистанция — по источнику (src у строки); месяц гонок без даты и дистанция Challenge — схема игры. */
 {const E=[{"key":"challenge81-1929","y":1929,"m":7,"name":"Международный туристский Challenge (FAI): перелёт по Европе","place":"atlantic","kind":"cross","c":"de","prize":0,"open":1,"len":5000,"h":["Fritz Morzik","","по очкам: перелёт и испытания"],"src":"https://en.wikipedia.org/wiki/Challenge_International_de_Tourisme_1929"},{"key":"kingscup81-1930","y":1930,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":1212,"h":["Winifred Brown","Avro Avian III G-EBVZ","165 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"challenge81-1930","y":1930,"m":7,"name":"Международный туристский Challenge (FAI): перелёт по Европе","place":"atlantic","kind":"cross","c":"de","prize":0,"open":1,"len":5000,"h":["Fritz Morzik","Heinkel He 64c","по очкам: перелёт и испытания"],"src":"https://en.wikipedia.org/wiki/Challenge_International_de_Tourisme_1930"},{"key":"kingscup81-1931","y":1931,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":1582,"h":["E. C. T. Edwards","Blackburn Bluebird IV G-AACC","190 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"kingscup81-1932","y":1932,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":1968,"h":["W. L. Hope","de Havilland Fox Moth G-ABUT","200 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"challenge81-1932","y":1932,"m":7,"name":"Международный туристский Challenge (FAI): перелёт по Европе","place":"atlantic","kind":"cross","c":"de","prize":0,"open":1,"len":5000,"h":["Franciszek Zwirko","","по очкам: перелёт и испытания"],"src":"https://en.wikipedia.org/wiki/Challenge_International_de_Tourisme_1932"},{"key":"kingscup81-1933","y":1933,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":1337,"h":["Geoffrey de Havilland","de Havilland Leopard Moth G-ACHD","224 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"kingscup81-1934","y":1934,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":1289,"h":["Harry M. Schofield","GAL Monospar ST-10 G-ACTS","216 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"challenge81-1934","y":1934,"m":7,"name":"Международный туристский Challenge (FAI): перелёт по Европе","place":"atlantic","kind":"cross","c":"de","prize":0,"open":1,"len":5000,"h":["Polish crew (names not extracted)","","по очкам: перелёт и испытания"],"src":"https://en.wikipedia.org/wiki/Challenge_International_de_Tourisme_1934"},{"key":"kingscup81-1935","y":1935,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":1289,"h":["Tommy Rose","Miles M.3B Falcon Six G-ADLC","284 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"kingscup81-1936","y":1936,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":2221,"h":["Charles E. Gardner","Percival Vega Gull G-AEKE","265 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"schlesinger81-1936","y":1936,"m":8,"name":"Гонка Шлезингера: Портсмут — Йоханнесбург","place":"atlantic","kind":"cross","c":"uk","prize":50000,"open":1,"len":9897,"h":["C. W. A. Scott and Giles Guthrie","Percival Vega Gull G-AEKE","9 897 км"],"src":"https://en.wikipedia.org/wiki/Schlesinger_African_Air_Race"},{"key":"kingscup81-1937","y":1937,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":2322,"h":["Charles E. Gardner","Percival Mew Gull G-AEKL","376 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"kingscup81-1938","y":1938,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":1774,"h":["Alex Henshaw","Percival Mew Gull G-AEXF","380 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"trial81-uk_f9_40_meteor","y":1941,"m":1,"name":"Конкурс: Спецификация F.9/40 (двухмоторный реактивный истребитель, Gloster Meteor)","place":"meet","kind":"trial","c":"uk","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["Gloster (Meteor)","","победитель конкурса"],"src":"https://en.wikipedia.org/wiki/Gloster_Meteor"},{"key":"trial81-uk_b35_46_vbombers","y":1948,"m":5,"name":"Конкурс: Спецификация B.35/46 (V-бомбардировщики: Valiant, Victor, Vulcan)","place":"meet","kind":"trial","c":"uk","prize":0,"mil":{"n":2,"role":"bomb"},"len":300,"h":["Avro Vulcan and Handley Page Victor (prototype contracts); Vickers Valiant as quicker conventional option; Sperrin not ordered","Avro 698 (Vulcan), Handley Page HP.80 (Victor), Vickers 660 (Valiant), Short (B.14/46 SA.4 Sperrin, insurance)","победитель конкурса"],"src":"https://en.wikipedia.org/wiki/Vickers_Valiant ; https://en.wikipedia.org/wiki/Avro_Vulcan ; https://en.wikipedia.org/wiki/Handley_Page_Victor"},{"key":"trial81-ru_mig15_la15_yak23","y":1949,"m":4,"name":"Конкурс реактивных фронтовых истребителей 1947-1949 (МиГ-15, Ла-15, Як-23)","place":"meet","kind":"trial","c":"ru","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["МиГ-15","МиГ-15 (И-310), Ла-15 (174), Як-23","победитель конкурса"],"src":"https://xn--80aafy5bs.xn--p1ai/aviamuseum/aviatsiya/sssr/istrebiteli-2/1940-e-1950-e-gody/istrebiteli-kb-mikoyana-i-gurevicha/istrebitel-mig-15/frontovoj-istrebitel-mig-15bis ; http://engine.aviaport.ru/issues/11%2612/page30.html ; http://airspot.ru/catalogue/item/lavochkin-la-15 ; http://airwar.ru/enc/fighter/yak23.html"},{"key":"trial81-uk_f3_48_hunter_swift","y":1950,"m":5,"name":"Конкурс: Спецификация F.3/48 (Hawker Hunter и Supermarine Swift)","place":"meet","kind":"trial","c":"uk","prize":0,"mil":{"n":100,"role":"fight"},"len":300,"h":["No single winner: both ordered off the drawing board in 1950 (Swift as insurance against Hawker failing)","Hawker P.1067 (Hunter), Supermarine Swift","победитель конкурса"],"src":"https://en.wikipedia.org/wiki/Hawker_Hunter ; https://en.wikipedia.org/wiki/Supermarine_Swift"},{"key":"kingscup81-1950","y":1950,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":299,"h":["Edward Day","Miles M.14 Hawk Trainer 3 G-AKRV","223 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"kingscup81-1952","y":1952,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":211,"h":["C. Gregory","Taylorcraft Plus D G-AHGZ","183 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"kingscup81-1953","y":1953,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":96,"h":["Pat Fillingham","DHC-1 Chipmunk 22 G-AKDN","228 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"kingscup81-1954","y":1954,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":109,"h":["Harold Wood","Miles M.38 Messenger 2A G-AKBO","214 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"kingscup81-1955","y":1955,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":109,"h":["Peter S. Clifford","Percival Mew Gull G-AEXF","344 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"kingscup81-1956","y":1956,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":109,"h":["James H. Denyer","Auster J/1N Alpha G-AJRH","200 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"trial81-fr_interceptor_1953_mirage3","y":1957,"m":4,"name":"Конкурс: Программа лёгкого перехватчика 1953 (Mirage III против Trident и Durandal)","place":"meet","kind":"trial","c":"fr","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["Dassault Mirage III","SNCASO Trident, SNCASE Durandal, Dassault Mirage I / MD 550, Dassault Mirage III (private venture)","победитель конкурса"],"src":"https://theatrum-belli.com/9-octobre-1960-premier-vol-du-mirage-iiic-chasseur-bisonique-de-dassault-aviation ; https://www.irsem.fr/storage/file_manager_files/2025/03/2-tomes-bonnet-v8.pdf ; http://mirage3.chez.com/debut.htm"},{"key":"trial81-fr_appui_leger_1953","y":1957,"m":5,"name":"Конкурс: Программа лёгкого тактического истребителя Armee de l'air (Dec 1953)","place":"meet","kind":"trial","c":"fr","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["No Air Force winner; programmes ended 1957 by the Mirage III order and the G.91 win; Navy ordered Étendard IV M","Dassault Mystère XXII (Étendard II), Breguet Br.1001/1100, Dassault Mystère XXIV (Étendard IV), SNCASE Baroudeur SE 5000","победитель конкурса"],"src":"https://www.irsem.fr/storage/file_manager_files/2025/03/1-tomes-bonnet-v8.pdf"},{"key":"kingscup81-1957","y":1957,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":65,"h":["Fred Dunkerley","Miles M.77 Sparrowjet G-ADNL","367 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"trial81-nato_nbmr1_g91-it","y":1958,"m":0,"name":"Конкурс: NBMR-1 (лёгкий ударный истребитель НАТО)","place":"meet","kind":"trial","c":"it","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["Fiat G.91","Breguet Br.1001 Taon, Dassault Mystère XXVI (Étendard VI), Fiat G.91, also submitted: Folland Gnat, Hawker lightweight Hunter, SNCASE Durandal, Aerfer Sagittario 2, Northrop N-156","победитель конкурса"],"src":"https://en.wikipedia.org/wiki/NBMR-1 ; https://migflug.com/afterburner/breguet-taon-br-1001-nato-nbmr-1-light-strike-fighter-fiat-g91/ ; https://lia.fondazioneleonardo.com/archivi/s/lia/item-set/23671"},{"key":"trial81-nato_nbmr1_g91-fr","y":1958,"m":0,"name":"Конкурс: NBMR-1 (лёгкий ударный истребитель НАТО)","place":"meet","kind":"trial","c":"fr","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["Fiat G.91","Breguet Br.1001 Taon, Dassault Mystère XXVI (Étendard VI), Fiat G.91, also submitted: Folland Gnat, Hawker lightweight Hunter, SNCASE Durandal, Aerfer Sagittario 2, Northrop N-156","победитель конкурса"],"src":"https://en.wikipedia.org/wiki/NBMR-1 ; https://migflug.com/afterburner/breguet-taon-br-1001-nato-nbmr-1-light-strike-fighter-fiat-g91/ ; https://lia.fondazioneleonardo.com/archivi/s/lia/item-set/23671"},{"key":"trial81-nato_nbmr1_g91-de","y":1958,"m":0,"name":"Конкурс: NBMR-1 (лёгкий ударный истребитель НАТО)","place":"meet","kind":"trial","c":"de","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["Fiat G.91","Breguet Br.1001 Taon, Dassault Mystère XXVI (Étendard VI), Fiat G.91, also submitted: Folland Gnat, Hawker lightweight Hunter, SNCASE Durandal, Aerfer Sagittario 2, Northrop N-156","победитель конкурса"],"src":"https://en.wikipedia.org/wiki/NBMR-1 ; https://migflug.com/afterburner/breguet-taon-br-1001-nato-nbmr-1-light-strike-fighter-fiat-g91/ ; https://lia.fondazioneleonardo.com/archivi/s/lia/item-set/23671"},{"key":"kingscup81-1958","y":1958,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":115,"h":["James H. Denyer","DH.82A Tiger Moth G-AIVW","191 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"trial81-de_f104g_1958","y":1958,"m":9,"name":"Конкурс: Выбор истребителя для Люфтваффе (F-104G), 1958","place":"meet","kind":"trial","c":"de","prize":0,"mil":{"n":66,"role":"fight"},"len":300,"h":["Lockheed F-104G","Dassault Mirage IIIA, Grumman F11F-1F Super Tiger, (earlier longlist of 10-14: Lightning, SR.177, Draken, F-102, F-105, F-106, F8U, Trident)","победитель конкурса"],"src":"https://www.aircraftinformation.info/JB_AIF/usaf_fighters/f104_11.html ; https://theaviationgeekclub.com/starfighter-production-the-917-f-104s-ordered-by-germany-yet-916-entered-service-with-german-armed-forces ; https://www.key.aero/article/did-germanys-lockheed-f-104-deserve-its-bad-name ; http://www.rolfferch.de/F104G/html/body_ruckblick.html"},{"key":"trial81-uk_gor339_tsr2","y":1959,"m":0,"name":"Конкурс: GOR.339/OR.343 (ударно-разведывательный самолёт, TSR-2)","place":"meet","kind":"trial","c":"uk","prize":0,"mil":{"n":2,"role":"bomb"},"len":300,"h":["Vickers-Armstrongs with English Electric (later BAC)","Hawker-Siddeley, Vickers, English Electric","победитель конкурса"],"src":"https://en.wikipedia.org/wiki/BAC_TSR-2"},{"key":"kingscup81-1959","y":1959,"m":6,"name":"Королевский кубок: гонка по Британии","place":"channel","kind":"cross","c":"uk","prize":0,"len":116,"h":["A. J. Spiller","Percival Proctor 3 G-AHFK","230 км/ч"],"src":"https://en.wikipedia.org/wiki/King%27s_Cup_(air_race)"},{"key":"trial81-jp_fx1_1959","y":1959,"m":10,"name":"Конкурс: F-X 1957-1959 (Lockheed F-104J против Grumman F11F-1F)","place":"meet","kind":"trial","c":"jp","prize":0,"mil":{"n":200,"role":"fight"},"len":300,"h":["Lockheed F-104J","Lockheed F-104C (F-104J), Grumman G-98J-11 (F11F-1F), also studied: F-100, F-102, N-156F","победитель конкурса"],"src":"http://hikokikumo.net/His-Mil-F104-000index.htm ; https://ja.wikipedia.org/wiki/F-X_(%E8%88%AA%E7%A9%BA%E8%87%AA%E8%A1%9B%E9%9A%8A) ; https://www.sjac.or.jp/wp-content/uploads/2026/03/%E6%97%A5%E6%9C%AC%E3%81%AE%E8%88%AA%E7%A9%BA%E5%AE%87%E5%AE%99%E5%B7%A5%E6%A5%AD_50%E5%B9%B4%E3%81%AE%E6%AD%A9%E3%81%BF-1.pdf"},{"key":"trial81-jp_fx2_1968","y":1968,"m":10,"name":"Конкурс: F-X 1967-1968 (F-4EJ)","place":"meet","kind":"trial","c":"jp","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["McDonnell Douglas F-4E (F-4EJ)","McDonnell Douglas F-4E, Lockheed CL-1010-2, Dassault Mirage F1C, (first 9 studied incl. F-111, F-5, P-530, Lightning, Jaguar, Viggen)","победитель конкурса"],"src":"https://www.sjac.or.jp/wp-content/uploads/2026/03/%E6%97%A5%E6%9C%AC%E3%81%AE%E8%88%AA%E7%A9%BA%E5%AE%87%E5%AE%99%E5%B7%A5%E6%A5%AD_50%E5%B9%B4%E3%81%AE%E6%AD%A9%E3%81%BF-1.pdf ; https://www.mod.go.jp/asdf/about/history/history2.html ; https://www.aircraftinformation.info/JB_AIF/usaf_fighters/f4_47.html"},{"key":"dmtrans81-1969","y":1969,"m":4,"name":"Трансатлантическая гонка «Дейли Мейл»: Лондон — Нью-Йорк","place":"atlantic","kind":"cross","c":"uk","prize":144000,"open":1,"len":5570,"h":["Lt Cdr Peter Goddard (NY-London, fastest overall); Sqn Ldr Tom Lecky-Thompson (L","McDonnell Douglas Phantom FG.1 / Hawker Siddeley Harrier","от центра до центра"],"src":"https://en.wikipedia.org/wiki/Daily_Mail_Trans-Atlantic_Air_Race ; https://simpleflying.com/daily-mail-transatlantic-air-race-story"},{"key":"trial81-de_mrca_1968","y":1970,"m":6,"name":"Конкурс: MRCA (будущий Tornado), 1968-1970","place":"meet","kind":"trial","c":"de","prize":0,"mil":{"n":2,"role":"bomb"},"len":300,"h":["Panavia (BAC, MBB, Fiat/Aeritalia): Tornado","","победитель конкурса"],"src":"http://www.tornado-data.com/History/timeline.htm ; https://www.panavia.de/company/programme-evolution"},{"key":"trial81-ru_pfi_1971","y":1972,"m":5,"name":"Конкурс: ПФИ 1971-1972 (перспективный фронтовой истребитель: Су-27, МиГ-29)","place":"meet","kind":"trial","c":"ru","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["Both: Су-27 (heavy) and МиГ-29 (light); programme split into PFI and LPFI","Су-27 (Т-10), МиГ-29 (МиГ-29А), Як-45И / Як-47 (Яковлев выбыл)","победитель конкурса"],"src":"https://www.globalsecurity.org/military/world/russia/pfi-09.htm ; https://www.globalsecurity.org/military/world/russia/pfi-14.htm ; https://russianknights.ru/istoriya-sozdaniya"},{"key":"trial81-se_jas_1982","y":1982,"m":5,"name":"Конкурс: JAS 39 Gripen (требование ВВС Швеции 1979-1982)","place":"meet","kind":"trial","c":"se","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["Saab JAS 39 Gripen (IG JAS)","Saab 2110 (IG JAS), studied foreign: F-16, F/A-18, F-20, Mirage 2000","победитель конкурса"],"src":"https://janes.migavia.com/swe/saab/jas-39.html ; http://www.aeroflight.co.uk/aircraft/types/type-details/saab-jas-39-gripen ; https://en.wikipedia.org/wiki/Saab_JAS_39_Gripen"},{"key":"trial81-uk_ast403_efa","y":1985,"m":7,"name":"Конкурс: AST 403 / европейский истребитель EFA (Eurofighter)","place":"meet","kind":"trial","c":"uk","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["Eurofighter (UK, West Germany, Italy; Spain rejoined Sep 1985)","Dassault ACX (France, left the talks Jul 1985)","победитель конкурса"],"src":"https://en.wikipedia.org/wiki/Eurofighter_Typhoon ; https://en.wikipedia.org/wiki/Dassault_Rafale"},{"key":"trial81-jp_fsx_1987","y":1987,"m":9,"name":"Конкурс: FS-X 1985-1987 (преемник F-1)","place":"meet","kind":"trial","c":"jp","prize":0,"mil":{"n":2,"role":"fight"},"len":300,"h":["F-16 Block 40-based co-development (later F-2)","domestic development, F-4EJ conversion, foreign fighter (F-15 or F-16 based co-development)","победитель конкурса"],"src":"https://www.rieti.go.jp/en/events/bbl/11100701.html ; https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-95-145/html/GAOREPORTS-NSIAD-95-145.htm"}];
  E.forEach(e=>{if(!AIR_EV.find(x=>x.key===e.key))AIR_EV.push(e);});AIR_EV.sort((a,b)=>a.y-b.y||a.m-b.m);}
+
+/* 0.82 · авиация (82.23): ЛЁТЧИКИ 1930–2000 — СГЕНЕРИРОВАНО tools/gen_airpil82.py из research/0.82/air/pilots-*.tsv (правила — там же).
+   Настоящие лётчики; kd — испытатель, гонщик, рекордсмен, пилотаж; fm — фирма; est — годы на рынке шире источника (известен один датированный полёт). Источник каждой строки — в tsv. */
+const AIR_PIL82=[
+{"id":"p82_wukeming","n":"У Кэмин","c":"cn","sk":0.9,"from":1952,"to":1963,"kd":"test","fm":"Shenyang","est":1,"note":"Первый лётчик-испытатель Шэньянского завода: первый полёт J-5 (19.7.1956) и J-6"},
+{"id":"p82_wangyouhuai","n":"Ван Юхуай","c":"cn","sk":0.83,"from":1955,"to":1962,"kd":"test","fm":"Shenyang","est":1,"note":"Лётчик-испытатель: первый полёт МиГ-19П китайской сборки 17 декабря 1958"},
+{"id":"p82_tuofengming","n":"То Фэнмин","c":"cn","sk":0.81,"from":1962,"to":1969,"kd":"test","fm":"Nanchang","est":1,"note":"Лётчик-испытатель: первый полёт штурмовика Q-5 (Цян-5) 4 июня 1965"},
+{"id":"p82_gewenyong","n":"Гэ Вэньюн","c":"cn","sk":0.89,"from":1963,"to":1970,"kd":"test","fm":"Shenyang","est":1,"note":"Лётчик-испытатель: первый полёт J-7 (МиГ-21Ф-13 китайской постройки) 17 января 1966"},
+{"id":"p82_lumingdong","n":"Лу Миндун","c":"cn","sk":0.82,"from":1965,"to":1973,"kd":"test","fm":"Shenyang","est":1,"note":"Лётчик-испытатель, дублёр Инь Юйхуаня на J-8 (рулёжные испытания 1968)"},
+{"id":"p82_yinyuhuan","n":"Инь Юйхуань","c":"cn","sk":0.87,"from":1965,"to":1973,"kd":"test","fm":"Shenyang","est":1,"note":"Лётчик-испытатель: первый полёт J-8 («Ф-8») 5 июля 1969"},
+{"id":"p82_lijingrui","n":"Ли Цзинжуй","c":"cn","sk":0.83,"from":1971,"to":1978,"kd":"test","fm":"Shaanxi","est":1,"note":"Командир экипажа первого полёта Y-8 (Юнь-8) 25 декабря 1974"},
+{"id":"p82_quxueren","n":"Цюй Сюэжэнь","c":"cn","sk":0.81,"from":1981,"to":1988,"kd":"test","fm":"Shenyang","est":1,"note":"Лётчик-испытатель: первый полёт J-8II 12 июня 1984"},
+{"id":"p82_huangbingxin","n":"Хуан Бинсинь","c":"cn","sk":0.89,"from":1984,"to":1992,"kd":"test","fm":"Xi'an","note":"Лётчик-испытатель, Герой-испытатель (1988): J-8II, первый полёт JH-7 (Фэйбао) 14.12.1988"},
+{"id":"p82_yangyao","n":"Ян Яо","c":"cn","sk":0.82,"from":1987,"to":1997,"kd":"test","fm":"Hongdu","est":1,"note":"Главный лётчик-испытатель K-8: первый полёт 21 ноября 1990, испытания до 1993"},
+{"id":"p82_leiqiang","n":"Лэй Цян","c":"cn","sk":0.88,"from":1995,"to":2002,"kd":"test","fm":"Chengdu","est":1,"note":"Лётчик-испытатель: первый полёт J-10 23 марта 1998"},
+{"id":"p82_anderle","n":"Ян Андерле","c":"cz","sk":0.9,"from":1930,"to":1949,"kd":"test","fm":"Aero","note":"Лётчик-испытатель Letov, затем шеф-пилот Aero: победа в Norton Griffiths Trophy 1949 на Ae-45"},
+{"id":"p82_novak","n":"Франтишек Новак","c":"cz","sk":0.91,"from":1930,"to":1940,"d":1940.25,"kd":"aero","note":"«Король воздуха», лучший акробат мира 1930-х: 3-е место на Олимпиаде 1936, победы в Цюрихе 1937"},
+{"id":"p82_siroky","n":"Петр Широки","c":"cz","sk":0.87,"from":1930,"to":1946,"kd":"aero","note":"Акробат группы Новака: 2-е место на Олимпиаде 1936, потом лётчик-испытатель Avia до пенсии"},
+{"id":"p82_hubacek","n":"Йозеф Губачек","c":"cz","sk":0.81,"from":1932,"to":1940,"kd":"aero","est":1,"note":"Акробат трио Новака; в 1935 служил лётчиком-испытателем технического института, в Цюрихе 1937 стал 4-м"},
+{"id":"p82_svab","n":"Ладислав Шваб","c":"cz","sk":0.9,"from":1939,"to":1958,"kd":"test","fm":"Let","note":"Шеф-пилот Let Kunovice: первый полёт L-200 Morava (1957) и первые серийные Blaník (1958)"},
+{"id":"p82_duchon","n":"Рудольф Духонь","c":"cz","sk":0.88,"from":1947,"to":1971,"d":1971.25,"kd":"test","fm":"VZLU","note":"Шеф-пилот VZLÚ: первые полёты L-29 (1959) и L-39 (1968), погиб 30.4.1971 на МиГ-15УТИ"},
+{"id":"p82_vanek","n":"Карел Ванек","c":"cz","sk":0.76,"from":1948,"to":1951,"d":1951.83,"kd":"test","fm":"Aero","est":1,"note":"Лётчик-испытатель Aero, погиб 12.11.1951 при испытании XLE-110"},
+{"id":"p82_dobrovodsky","n":"Людовит Добровоцкий","c":"cz","sk":0.8,"from":1951,"to":1957,"d":1957.58,"kd":"test","fm":"VZLU","est":1,"note":"Ведущий лётчик-испытатель VZLÚ, погиб 8.8.1957 на демонстрационном полёте L-160"},
+{"id":"p82_blaha","n":"Иржи Блага","c":"cz","sk":0.8,"from":1958,"to":1964,"kd":"aero","est":1,"note":"Серебро чемпионата мира 1960; в 1961 недолго шеф-пилот VZLÚ"},
+{"id":"p82_skacelik","n":"Франтишек Скацелик","c":"cz","sk":0.84,"from":1958,"to":1963,"kd":"aero","est":1,"note":"Бронза первого чемпионата мира по высшему пилотажу, Братислава 1960"},
+{"id":"p82_kunc","n":"Иржи Кунц","c":"cz","sk":0.83,"from":1959,"to":1969,"kd":"test","fm":"VZLU","note":"Лётчик-испытатель VZLÚ: в 1959 выжил при разрушении оперения TOM-208, летал на прототипах L-39 (1969)"},
+{"id":"p82_osvald","n":"Антонин Освальд","c":"cz","sk":0.75,"from":1959,"to":1969,"kd":"test","fm":"VZLU","note":"Лётчик-испытатель VZLÚ: участвовал в испытаниях L-29 и L-39 вместе с Духонем"},
+{"id":"p82_bezak","n":"Ладислав Безак","c":"cz","sk":0.94,"from":1960,"to":1965,"kd":"aero","note":"Первый официальный чемпион мира по высшему пилотажу (Братислава, 1960), вице-чемпион мира 1964"},
+{"id":"p82_stratil","n":"Моймир Стратил","c":"cz","sk":0.77,"from":1960,"to":1969,"kd":"test","fm":"VZLU","note":"Лётчик-испытатель VZLÚ: в 1960 спасся на парашюте при разрушении планера VT-15"},
+{"id":"p82_vlasak","n":"Антонин Власак","c":"cz","sk":0.78,"from":1964,"to":1973,"kd":"test","fm":"VZLU","est":1,"note":"Лётчик-испытатель VZLÚ: испытывал акробатический Z-?? OK-80 (1967) и L-13J (1969)"},
+{"id":"p82_souc","n":"Юрай Шоуц","c":"cz","sk":0.89,"from":1967,"to":1977,"kd":"test","fm":"Aero","note":"Лётчик-испытатель Aero: первый полёт акробатического L-29A Akrobat (1967), показ L-39ZO в Париже 1977"},
+{"id":"p82_svinka","n":"Франтишек Свинка","c":"cz","sk":0.87,"from":1968,"to":1974,"kd":"test","fm":"Let","note":"Шеф-пилот Let Kunovice: первый полёт L-410 Turbolet 16 апреля 1969 вместе с Владимиром Влком"},
+{"id":"p82_tucek","n":"Иван Тучек","c":"cz","sk":0.91,"from":1968,"to":1987,"kd":"aero","note":"Абсолютный чемпион мира 1978 на Zlín Z-50L, вице-чемпион мира 1976 и Европы 1977"},
+{"id":"p82_srnec","n":"Франтишек Срнец","c":"cz","sk":0.87,"from":1969,"to":1988,"kd":"test","fm":"Let","note":"Шеф-пилот Let Kunovice: второй прототип L-410 (1969) и первый полёт L-610 (28.12.1988)"},
+{"id":"p82_vlk","n":"Владимир Влк","c":"cz","sk":0.81,"from":1969,"to":1974,"kd":"test","fm":"Let","note":"Лётчик-испытатель Let: первый полёт L-410 (1969) и второго прототипа"},
+{"id":"p82_berg","n":"Властимил Берг","c":"cz","sk":0.83,"from":1972,"to":1979,"kd":"test","fm":"Moravan","est":1,"note":"Лётчик-испытатель Moravan: первый вылет акробатического Zlín Z-50 18 июля 1975"},
+{"id":"p82_pospisil","n":"Иржи Поспишил","c":"cz","sk":0.82,"from":1976,"to":1981,"kd":"aero","est":1,"note":"Бронза чемпионата мира 1978 на Zlín Z-50, в составе команды-чемпиона"},
+{"id":"p82_jirmus","n":"Петр Йирмус","c":"cz","sk":0.95,"from":1979,"to":1986,"kd":"aero","note":"Дважды абсолютный чемпион мира (1984, 1986) и Европы (1983, 1985) на Zlín Z-50"},
+{"id":"p82_sklenar","n":"Станислав Скленарж","c":"cz","sk":0.82,"from":1981,"to":1992,"kd":"test","fm":"Let","est":1,"note":"Лётчик-испытатель Let: перегнал Z-37 в музей (1984), первый полёт L-610 (1988)"},
+{"id":"p82_stahalik","n":"Мартин Стахалик","c":"cz","sk":0.92,"from":1995,"to":2000,"d":2001.17,"kd":"aero","note":"Чемпион мира 1995 (Advanced), бронза 1995 (Unlimited) и 1996 (планеры); погиб в Нидерландах в 2001"},
+{"id":"p82_biskup","n":"Петр Бискуп","c":"cz","sk":0.86,"from":1997,"to":2002,"kd":"aero","est":1,"note":"Чемпион мира 1999 в категории Advanced"},
+{"id":"p82_bach","n":"Лизель Бах","c":"de","sk":0.87,"from":1930,"to":1934,"kd":"aero","est":1,"note":"Первая чемпионка Германии по высшему пилотажу среди женщин (30 мая 1930 года)"},
+{"id":"p82_fieseler","n":"Герхард Физелер","c":"de","sk":0.94,"from":1930,"to":1937,"kd":"aero","est":1,"note":"Пилот-акробат и конструктор, в 1934 году чемпион мира по показательному пилотажу"},
+{"id":"p82_tank","n":"Курт Танк","c":"de","sk":0.9,"from":1931,"to":1945,"kd":"test","fm":"Focke-Wulf","note":"Технический директор Focke-Wulf с ноября 1931 года, лично испытывал все свои самолёты (Fw 190 и др.)"},
+{"id":"p82_dittmar","n":"Хайни Диттмар","c":"de","sk":0.9,"from":1932,"to":1938,"kd":"record","note":"Планерист-рекордсмен и лётчик-испытатель DFS, рекорды высоты и дальности планеров в 1934 году"},
+{"id":"p82_reitsch","n":"Ханна Райч","c":"de","sk":0.92,"from":1932,"to":1970,"kd":"test","fm":"DFS","note":"Лётчица-испытательница DFS и Rechlin, рекордсменка планеризма и вертолётов, немецкая чемпионка по планерному спорту в 1955 и 1970 годах"},
+{"id":"p82_achgelis","n":"Герд Ахгелис","c":"de","sk":0.84,"from":1935,"to":1940,"kd":"record","est":1,"note":"Бывший пилот-акробат и лётчик-испытатель, в 1937 году вместе с Райч установил рекорд дальности на вертолёте (109 км)"},
+{"id":"p82_hofmann","n":"Людвиг Хофман","c":"de","sk":0.84,"from":1935,"to":1958,"kd":"test","fm":"Bölkow","note":"Планерист-рекордсмен (1935, 474 км), лётчик-испытатель вертолётов и Me 262, затем Bölkow (Bo 102)"},
+{"id":"p82_nitschke","n":"Герхард Ничке","c":"de","sk":0.83,"from":1935,"to":1942,"kd":"test","fm":"Heinkel","est":1,"note":"Шеф-пилот Heinkel, 22 января 1938 года выполнил первый полёт He 100 V-1"},
+{"id":"p82_kloeckner","n":"Эрих Клёкнер","c":"de","sk":0.77,"from":1936,"to":1943,"kd":"test","fm":"DFS","est":1,"note":"Лётчик-испытатель, в 1939 году вместе с Райч испытывал большой планёр DFS 230"},
+{"id":"p82_warsitz","n":"Эрих Варзиц","c":"de","sk":0.93,"from":1936,"to":1943,"kd":"test","fm":"Heinkel","est":1,"note":"Лётчик-испытатель Heinkel, 27 августа 1939 года выполнил первый в мире полёт на реактивном самолёте He 178"},
+{"id":"p82_wendel","n":"Фриц Вендель","c":"de","sk":0.93,"from":1936,"to":1945,"kd":"test","fm":"Messerschmitt","note":"Шеф-пилот Messerschmitt, 26 апреля 1939 года установил мировой рекорд скорости 755 км/ч на Me 209, 18 июля 1942 года поднял Me 262 на реактивной тяге"},
+{"id":"p82_wurster","n":"Герман Вурстер","c":"de","sk":0.88,"from":1936,"to":1943,"kd":"test","fm":"Messerschmitt","note":"Шеф-пилот испытательного отдела Messerschmitt до 1943 года, 11 ноября 1937 года установил рекорд скорости 610,95 км/ч на Bf 109 V13"},
+{"id":"p82_dieterle","n":"Ханс Дитерле","c":"de","sk":0.89,"from":1937,"to":1942,"kd":"record","est":1,"note":"Лётчик-испытатель Heinkel, 30 марта 1939 года установил мировой рекорд скорости на He 100 V8"},
+{"id":"p82_engelhardt","n":"Вильфрид фон Энгельгардт","c":"de","sk":0.87,"from":1962,"to":1973,"kd":"test","fm":"MBB","note":"Шеф-пилот Bölkow/MBB в 1962–1973 годах, выполнил первый полёт Bo 46 и Bo 105 (16 февраля 1967 года)"},
+{"id":"p82_obermeier","n":"Людвиг Обермайер","c":"de","sk":0.82,"from":1963,"to":1971,"kd":"test","fm":"VFW","note":"Лётчик-испытатель программ VJ 101 и VAK 191 B, 5 августа 1966 года выполнил первый свободный полёт стенда SG 1262"},
+{"id":"p82_rammensee","n":"Ханс-Фридрих Раммензее","c":"de","sk":0.82,"from":1963,"to":1971,"kd":"test","fm":"EWR","note":"Лётчик-испытатель программы вертикального взлёта VJ 101 (1963–1971)"},
+{"id":"p82_kossler","n":"Карл Кёсслер","c":"de","sk":0.84,"from":1964,"to":1969,"kd":"test","fm":"Dornier","note":"Лётчик-испытатель Dornier, 21 апреля 1964 года выполнил первый свободный полёт стенда Do 31"},
+{"id":"p82_blaske","n":"Эрвин Блеске","c":"de","sk":0.94,"from":1965,"to":1971,"kd":"aero","est":1,"note":"Чемпион мира по высшему пилотажу 1967–1968 годов по списку CIVA"},
+{"id":"p82_thomas","n":"Дитер Томас","c":"de","sk":0.87,"from":1969,"to":1989,"kd":"test","fm":"Dornier","note":"Шеф-пилот Dornier, выполнил первый полёт Alpha Jet в Германии (9 января 1974 года) и все первые полёты Dornier до 1989 года"},
+{"id":"p82_meister","n":"Нильс Майстер","c":"de","sk":0.86,"from":1971,"to":1978,"kd":"test","fm":"MBB","est":1,"note":"Один из первых лётчиков-испытателей Tornado (MRCA) от Германии, первый полёт в 1974 году"},
+{"id":"p82_strossen","n":"Манфред Штрёссенройтер","c":"de","sk":0.92,"from":1972,"to":1986,"d":1986.1,"kd":"aero","note":"Многократный чемпион мира и Европы по высшему пилотажу (1976, 1978, ЧЕ 1977); погиб в авиакатастрофе в 1986 году"},
+{"id":"p82_extra","n":"Вальтер Экстра","c":"de","sk":0.83,"from":1980,"to":1985,"kd":"aero","est":1,"note":"Пилот-акробат, участник чемпионата мира по высшему пилотажу 1982 года, затем конструктор самолётов Extra"},
+{"id":"p82_feuersenger","n":"Майнхард Фойерзенгер","c":"de","sk":0.84,"from":1983,"to":1998,"kd":"test","fm":"Dornier","note":"Лётчик-испытатель Dornier, главный лётчик-испытатель турбовинтового Do 328, 20 января 1998 года поднял Do 328JET"},
+{"id":"p82_weger","n":"Петер Вегер","c":"de","sk":0.89,"from":1991,"to":2002,"kd":"test","fm":"DASA","est":1,"note":"Шеф-пилот DASA/MBB, 27 марта 1994 года выполнил первый полёт Eurofighter, в 1998 году — Do 328JET"},
+{"id":"p82_bastie","n":"Мариз Бастье","c":"fr","sk":0.9,"from":1930,"to":1933,"kd":"record","est":1,"note":"Лётчица Potez, в 1930 году побила мировой рекорд продолжительности полёта (38 часов)"},
+{"id":"p82_boucher","n":"Элен Буше","c":"fr","sk":0.87,"from":1930,"to":1934,"d":1934.8,"kd":"record","est":1,"note":"Лётчица-рекордсменка: в августе 1934 года установила женские рекорды скорости на Caudron; погибла в ноябре 1934 года"},
+{"id":"p82_coupet","n":"Люсьен Купе","c":"fr","sk":0.89,"from":1930,"to":1949,"kd":"test","fm":"Farman","note":"Главный лётчик Farman с 1926 года, установил рекорды высоты (1931, 1934), обладатель лицензии лётчика-испытателя №1"},
+{"id":"p82_detroyat","n":"Мишель Детруайя","c":"fr","sk":0.95,"from":1930,"to":1936,"kd":"race","note":"Лётчик-испытатель Morane-Saulnier и мастер высшего пилотажа, в 1936 году выиграл Thompson Trophy в США"},
+{"id":"p82_doret","n":"Марсель Доре","c":"fr","sk":0.91,"from":1930,"to":1939,"kd":"test","fm":"Dewoitine","note":"Главный лётчик-испытатель Dewoitine, довёл до полёта 43 прототипа и установил рекорды дальности"},
+{"id":"p82_hilsz","n":"Мариз Ильз","c":"fr","sk":0.89,"from":1930,"to":1938,"kd":"record","note":"Лётчица-рекордсменка: женские рекорды высоты (1932, 1935) и перелёт Париж–Токио в 1933 году"},
+{"id":"p82_lecarme","n":"Жак Лекарм","c":"fr","sk":0.88,"from":1934,"to":1974,"kd":"test","fm":"SNCASE","note":"Главный лётчик-испытатель SNCASE (бывш. Lioré et Olivier), поднял в воздух гидросамолёт SE.200 и первые французские Vampire"},
+{"id":"p82_rozanoff","n":"Констан Розанов","c":"fr","sk":0.94,"from":1935,"to":1954,"d":1954.2,"kd":"test","fm":"Dassault","note":"Руководил лётными испытаниями Dassault; в феврале 1954 года первым во Франции прошёл звуковой барьер в горизонтальном полёте на Mystère IV, погиб в апреле 1954 года"},
+{"id":"p82_boulet","n":"Жан Буле","c":"fr","sk":0.94,"from":1948,"to":1975,"kd":"record","note":"Вертолётчик-испытатель, рекордсмен: 21 июня 1972 года на Lama достиг абсолютного рекорда высоты 12 442 м"},
+{"id":"p82_glavany","n":"Ролан Главани","c":"fr","sk":0.9,"from":1950,"to":1959,"kd":"test","fm":"Dassault","note":"Лётчик-испытатель CEV и Dassault, 24 октября 1958 года на Mirage III A 01 первым в Европе достиг Маха 2"},
+{"id":"p82_auriol","n":"Жаклин Ориоль","c":"fr","sk":0.91,"from":1951,"to":1965,"kd":"record","note":"Первая во Франции женщина-лётчик-испытатель; мировые рекорды скорости 1951–1965 годов, в 1953 году прошла звуковой барьер"},
+{"id":"p82_turcat","n":"Андре Тюрка","c":"fr","sk":0.93,"from":1951,"to":1976,"kd":"test","fm":"Sud-Aviation","note":"Главный лётчик-испытатель Nord/Sud-Aviation, рекордсмен на Griffon и первый лётчик Concorde (2 марта 1969 года)"},
+{"id":"p82_saget","n":"Жан-Мари Саже","c":"fr","sk":0.89,"from":1955,"to":1989,"kd":"test","fm":"Dassault","note":"Шеф-пилот Dassault в 1955–1989 годах, выполнил первый полёт Alpha Jet 26 октября 1973 года"},
+{"id":"p82_coureau","n":"Жан Куро","c":"fr","sk":0.89,"from":1956,"to":1992,"kd":"test","fm":"Dassault","note":"Шеф-пилот Dassault с 1967 года, выполнил первые вылеты Mirage III C, Mercure и Mirage 2000"},
+{"id":"p82_baud","n":"Пьер Бо","c":"fr","sk":0.86,"from":1962,"to":1994,"kd":"test","fm":"Airbus","note":"Лётчик-испытатель CEV, затем шеф-пилот Airbus (1978–1994), первые вылеты A310, A320, A340"},
+{"id":"p82_dudal","n":"Пьер Дюдаль","c":"fr","sk":0.83,"from":1967,"to":1978,"kd":"test","fm":"Air France","note":"Лётчик Air France, прошедший EPNER; участвовал в лётных испытаниях Concorde и выполнил 147 полётов на нём"},
+{"id":"p82_mitaux","n":"Ги Мито-Моруар","c":"fr","sk":0.87,"from":1967,"to":1991,"kd":"test","fm":"Dassault","note":"Лётчик-испытатель CEV и Dassault, 4 июля 1986 года выполнил первый полёт демонстратора Rafale A; шеф-пилот в 1986–1991 годах"},
+{"id":"p82_franchi","n":"Жан Франши","c":"fr","sk":0.81,"from":1968,"to":1981,"kd":"test","fm":"Sud-Aviation","note":"Лётчик-испытатель Concorde с 1968 года (первый трансатлантический рейс), затем первый полёт Transall NG 9 апреля 1981 года"},
+{"id":"p82_guyot","n":"Жерар Гийо","c":"fr","sk":0.82,"from":1973,"to":2000,"kd":"test","fm":"Airbus","note":"Лётчик-испытатель Airbus с января 1973 года, около тридцати лет, участвовал в первых вылетах новых моделей"},
+{"id":"p82_bessiere","n":"Клод Бессьер","c":"fr","sk":0.91,"from":1986,"to":1993,"kd":"aero","est":1,"note":"Военный лётчик-пилотажник, чемпион мира по высшему пилотажу 1988 и 1990 годов, чемпион Европы 1989"},
+{"id":"p82_kerherve","n":"Ив Керерве","c":"fr","sk":0.87,"from":1986,"to":2000,"kd":"test","fm":"Dassault","note":"Лётчик-испытатель Rafale, с 1 октября 1991 года шеф-пилот Dassault"},
+{"id":"p82_maunoury","n":"Катрин Монури","c":"fr","sk":0.89,"from":1988,"to":1995,"kd":"aero","note":"Французская пилотажница, чемпионка 1988 года по списку CIVA, участница сборной в 1994–1995 годах"},
+{"id":"p82_paris","n":"Патрик Пари","c":"fr","sk":0.95,"from":1988,"to":1998,"kd":"aero","note":"Многократный чемпион мира и Европы по высшему пилотажу (1993, 1995, 1997, 1998 по списку CIVA)"},
+{"id":"p82_genin","n":"Кристин Женен","c":"fr","sk":0.9,"from":1989,"to":1997,"kd":"aero","est":1,"note":"Чемпионка по высшему пилотажу среди женщин (1991, 1993, 1994 по списку CIVA)"},
+{"id":"p82_lapparent","n":"Ксавье де Лаппарен","c":"fr","sk":0.9,"from":1991,"to":1998,"kd":"aero","est":1,"note":"Чемпион по высшему пилотажу 1994 года по списку CIVA, член сборной Франции 1993–1995 годов"},
+{"id":"p82_roland","n":"Доминик Ролан","c":"fr","sk":0.86,"from":1992,"to":2001,"kd":"aero","est":1,"note":"Пилотажник сборной Франции, победитель произвольной программы чемпионата мира 1998 года"},
+{"id":"p82_vazeille","n":"Эрик Вазей","c":"fr","sk":0.83,"from":1993,"to":2001,"kd":"aero","est":1,"note":"Пилотажник сборной Франции 1995–1998 годов"},
+{"id":"p82_chawla","n":"Рам Нат Чавла","c":"in","sk":0.83,"from":1930,"to":1933,"kd":"record","est":1,"note":"Вылетел из Карачи 3 марта 1930 и достиг Англии за 17 дней; приз не получил из-за второго пилота"},
+{"id":"p82_engineer","n":"Аспи Инженер","c":"in","sk":0.86,"from":1930,"to":1933,"kd":"record","est":1,"note":"Победитель приза Ага-хана 1930: одиночный перелёт Англия–Карачи (25 апреля – 11 мая 1930)"},
+{"id":"p82_jrdtata","n":"Дж. Р. Д. Тата","c":"in","sk":0.9,"from":1930,"to":1935,"kd":"record","est":1,"note":"Участник гонки на приз Ага-хана 1930; пилотировал первый почтовый рейс Карачи–Бомбей 15 октября 1932"},
+{"id":"p82_mmsingh","n":"Ман Мохан Сингх","c":"in","sk":0.87,"from":1930,"to":1935,"kd":"record","note":"Первый индиец, соло долетевший Англия–Карачи (1930) и в 1934–35 Англия–ЮАР"},
+{"id":"p82_munshi","n":"Джамшед Мунши","c":"in","sk":0.78,"from":1949,"to":1956,"kd":"test","fm":"HAL","est":1,"note":"Главный лётчик-испытатель HAL: 5 августа 1952 при рулении невольно взлетел на HT-2"},
+{"id":"p82_sdas","n":"Суранджан Дас","c":"in","sk":0.87,"from":1951,"to":1970,"kd":"test","fm":"HAL","note":"Главный лётчик-испытатель HAL: первый полёт HF-24 Marut 17 июня 1961 и Kiran 4 сентября 1964"},
+{"id":"p82_bhargava","n":"Капил Бхаргава","c":"in","sk":0.82,"from":1954,"to":1961,"kd":"test","fm":"HAL","est":1,"note":"Главный лётчик-испытатель HAL с августа 1957, позднее автор книг по истории HF-24"},
+{"id":"p82_suri","n":"Рошан Лал Сури","c":"in","sk":0.84,"from":1956,"to":1965,"kd":"test","fm":"HAL","est":1,"note":"Старший лётчик-испытатель HAL, налетал 83 буксировки на планере-модели HF-24"},
+{"id":"p82_chopra","n":"Индер Чопра","c":"in","sk":0.86,"from":1961,"to":1980,"kd":"test","fm":"HAL","note":"Главный лётчик-испытатель HAL: первые полёты Basant (1972) и HPT-32 (6.1.1977), затем председатель HAL"},
+{"id":"p82_kothiyal","n":"Раджив Котхиял","c":"in","sk":0.89,"from":1995,"to":2000,"kd":"test","fm":"ADA","note":"Лётчик-испытатель NFTC: с 1995 испытатель LCA, выполнил первый полёт Tejas 4 января 2001"},
+{"id":"p82_agello","n":"Франческо Аджелло","c":"it","sk":0.92,"from":1930,"to":1942,"d":1942.8,"kd":"record","note":"Лётчик Regia Aeronautica: абсолютные рекорды скорости на гидросамолёте Macchi M.C.72 (1933, 1934: 709,2 км/ч), позднее лётчик-испытатель"},
+{"id":"p82_dalmolin","n":"Томмазо Даль Молин","c":"it","sk":0.84,"from":1930,"to":1930,"d":1930.0,"kd":"race","est":1,"note":"Лётчик Reparto Sperimentale Alta Velocità (скоростные гидросамолёты), погиб на озере Гарда 18 января 1930 года"},
+{"id":"p82_debriganti","n":"Джованни Де Бриганти","c":"it","sk":0.8,"from":1930,"to":1937,"d":1937.8,"kd":"test","fm":"CMASA","note":"Лётчик-испытатель CMASA (с 1926 года), испытывал летающую лодку Dornier Wal и Fiat G.50; погиб в 1937 году"},
+{"id":"p82_bacula","n":"Адриано Бакула","c":"it","sk":0.87,"from":1931,"to":1938,"d":1938.2,"kd":"test","fm":"Savoia-Marchetti","est":1,"note":"Главный лётчик-испытатель Savoia-Marchetti, выполнил первые полёты S.M.73 и S.79; погиб в апреле 1938 года"},
+{"id":"p82_colombo","n":"Амброджо Коломбо","c":"it","sk":0.81,"from":1931,"to":1939,"d":1939.1,"kd":"aero","note":"Лётчик-испытатель и инструктор SAI, шестое место на чемпионате мира по высшему пилотажу 1934 года; первый полёт S.S.4 в 1939 году"},
+{"id":"p82_pezzi","n":"Марио Пецци","c":"it","sk":0.91,"from":1932,"to":1941,"kd":"record","est":1,"note":"Командир отряда высотных рекордов; 22 октября 1938 года на Ca.161bis достиг 17 083 м — рекорд для поршневых самолётов, не побитый до сих пор"},
+{"id":"p82_stoppani","n":"Марио Стоппани","c":"it","sk":0.86,"from":1932,"to":1939,"kd":"record","est":1,"note":"Лётчик-испытатель CRDA Cant; рекорды дальности на гидросамолёте Cant Z.501 (1934, 1935) и Cant Z.506 (1936)"},
+{"id":"p82_carestiato","n":"Гвидо Каррестиато","c":"it","sk":0.93,"from":1936,"to":1971,"kd":"test","fm":"Macchi","note":"Главный лётчик-испытатель Aermacchi (1939–1971), выполнил первый полёт MB-326 в декабре 1957 года, в 1961 году установил рекорд высоты"},
+{"id":"p82_rosei","n":"Фердинандо Розеи","c":"it","sk":0.74,"from":1939,"to":1948,"kd":"test","fm":"SIAI-Marchetti","est":1,"note":"Лётчик-испытатель SIAI-Marchetti, испытывал пикирующий бомбардировщик S.M.93"},
+{"id":"p82_sanseverino","n":"Витторио Сансеверино","c":"it","sk":0.87,"from":1945,"to":1977,"kd":"test","fm":"Fiat","note":"Лётчик-испытатель Fiat/Aeritalia (G.80, G.91Y, F-104, первый полёт G.222 в 1970 году), до 1977 года"},
+{"id":"p82_bignamini","n":"Риккардо Биньямини","c":"it","sk":0.8,"from":1953,"to":1960,"kd":"test","fm":"Fiat","est":1,"note":"Лётчик-испытатель Fiat, 9 августа 1956 года выполнил первый полёт G.91 в Турине-Казелле"},
+{"id":"p82_franchini","n":"Джованни Франкини","c":"it","sk":0.83,"from":1953,"to":1960,"kd":"test","fm":"Aerfer","est":1,"note":"Подполковник, лётчик-испытатель ВВС, 4 декабря 1956 года первым в Италии превысил скорость звука на самолёте Aerfer Sagittario 2"},
+{"id":"p82_petrosellini","n":"Костантино Петроселлини","c":"it","sk":0.78,"from":1953,"to":1960,"kd":"test","fm":"Aerfer","est":1,"note":"Лётчик-испытатель, выполнил первый полёт Aerfer Sagittario 2 в Пратика-ди-Маре"},
+{"id":"p82_quarantelli","n":"Манлио Кварантелли","c":"it","sk":0.9,"from":1957,"to":1984,"d":1984.4,"kd":"test","fm":"Aeritalia","note":"Главный лётчик-испытатель Aeritalia, 15 мая 1984 года выполнил первый полёт AMX; погиб 1 июня 1984 года во время пятого испытательного полёта"},
+{"id":"p82_bonazzi","n":"Франко Бонацци","c":"it","sk":0.86,"from":1958,"to":1986,"kd":"test","fm":"Aermacchi","note":"Лётчик-испытатель ВВС Италии (1958–1968), затем Aermacchi (с 1970 года); 12 августа 1976 года выполнил первый полёт MB-339"},
+{"id":"p82_trevisan","n":"Пьетро Тревизан","c":"it","sk":0.84,"from":1963,"to":1974,"kd":"test","fm":"Fiat","est":1,"note":"Лётчик-испытатель Fiat/Aeritalia, второй пилот при первом полёте G.222 (18 июля 1970 года), испытывал стенд SG 1262"},
+{"id":"p82_albertazzi","n":"Альбертацци","c":"it","sk":0.83,"from":1965,"to":1968,"d":1968.4,"kd":"test","fm":"Piaggio","est":1,"note":"Главный лётчик-испытатель Piaggio, погиб 18 июня 1968 года при катастрофе PD-808 (имя в источнике не указано)"},
+{"id":"p82_lancia","n":"Отторино Ланча","c":"it","sk":0.83,"from":1968,"to":1975,"kd":"test","fm":"Agusta","est":1,"note":"Главный лётчик-испытатель Agusta, 4 августа 1971 года выполнил первый полёт вертолёта A109"},
+{"id":"p82_evangelisti","n":"Джанлука Эвангелисти","c":"it","sk":0.81,"from":1974,"to":2006,"kd":"test","fm":"Alenia","note":"Лётчик-испытатель ВВС (школа ETPS 1974 года), затем Alenia; испытывал G.222, Tornado и MB-339A"},
+{"id":"p82_ghisleni","n":"Алессандро Гизлени","c":"it","sk":0.84,"from":1978,"to":1985,"kd":"test","fm":"SIAI-Marchetti","est":1,"note":"Главный лётчик-испытатель SIAI-Marchetti, 10 апреля 1981 года выполнил первый полёт S.211"},
+{"id":"p82_nappi","n":"Эджидио Наппи","c":"it","sk":0.84,"from":1981,"to":1992,"kd":"test","fm":"Aeritalia","est":1,"note":"Лётчик-испытатель Aeritalia: второй прототип AMX (19 ноября 1984 года), первый серийный AMX (11 мая 1988 года)"},
+{"id":"p82_durione","n":"Риккардо Дурионе","c":"it","sk":0.83,"from":1982,"to":1989,"kd":"test","fm":"Aermacchi","est":1,"note":"Лётчик-испытатель Aermacchi, 17 декабря 1985 года выполнил первый полёт демонстратора MB-339C"},
+{"id":"p82_bragagnolo","n":"Наполеоне Браганьоло","c":"it","sk":0.9,"from":1984,"to":1997,"kd":"test","fm":"Alenia","note":"Главный лётчик-испытатель Aeritalia/Alenia, 4 июня 1995 года выполнил первый итальянский полёт Eurofighter (DA3)"},
+{"id":"p82_cheli","n":"Маурицио Келли","c":"it","sk":0.83,"from":1985,"to":1996,"kd":"test","fm":"Aeronautica Militare","est":1,"note":"Лётчик-испытатель Центра лётных испытаний ВВС (Tornado, B-707), в 1992 году отобран в астронавты ESA"},
+{"id":"p82_consoli","n":"Фабио Консоли","c":"it","sk":0.75,"from":1993,"to":2000,"kd":"test","fm":"Aeronautica Militare","est":1,"note":"Лётчик-испытатель ВВС Италии, первым из итальянских военных лётчиков полетел на Eurofighter DA3 (9 февраля 1996 года)"},
+{"id":"p82_venanzetti","n":"Марко Венандзетти","c":"it","sk":0.8,"from":1993,"to":2008,"kd":"test","fm":"Alenia","note":"Лётчик-испытатель (Edwards, 1993), затем Alenia с 1998 года; в 2006 году главный лётчик-испытатель"},
+{"id":"p82_bucci","n":"Квирино Буччи","c":"it","sk":0.81,"from":1995,"to":2008,"kd":"test","fm":"Alenia Aermacchi","note":"Лётчик-испытатель 311-й эскадрильи (1995–2001), затем Alenia Aermacchi; главный лётчик-испытатель с июля 2008 года"},
+{"id":"p82_cecconello","n":"Олинто Чекконелло","c":"it","sk":0.81,"from":1997,"to":2004,"kd":"test","fm":"Aermacchi","note":"Лётчик-испытатель Aermacchi (MB-339C 20 марта 1997 года, первый SF.260EA ВВС 20 октября 2004 года)"},
+{"id":"p82_yoshihara","n":"Сэйдзи Ёсихара","c":"jp","sk":0.84,"from":1930,"to":1935,"kd":"record","est":1,"note":"Лётчик газеты «Хоти»: перелёт Берлин–Токио 1930, попытки трансТихоокеанского перелёта 1931"},
+{"id":"p82_fujita","n":"Юдзо Фудзита","c":"jp","sk":0.93,"from":1935,"to":1939,"d":1939.5,"kd":"record","est":1,"note":"Пилот Koken-ki: мировой рекорд дальности по замкнутому маршруту 11 651 км, 13–15 мая 1938"},
+{"id":"p82_iinuma","n":"Масааки Иинума","c":"jp","sk":0.92,"from":1935,"to":1941,"d":1941.92,"kd":"record","est":1,"note":"Пилот «Камикадзе-го»: Токио–Лондон за 94 часа в апреле 1937, затем лётчик-испытатель Kayaba Ka-1"},
+{"id":"p82_shima","n":"Кацудзо Сима","c":"jp","sk":0.9,"from":1935,"to":1943,"kd":"test","fm":"Mitsubishi","est":1,"note":"Главный лётчик-испытатель Mitsubishi: первый полёт прототипа A6M «Зеро» 1 апреля 1939"},
+{"id":"p82_takaoka","n":"Сусуму Такаока","c":"jp","sk":0.9,"from":1941,"to":1963,"kd":"test","fm":"Fuji","note":"Лётчик-испытатель: первый полёт реактивного Nakajima Kikka (1945), Fuji T1F2 (1958), Mitsubishi MU-2 (1963)"},
+{"id":"p82_kondo","n":"Кэйдзо Кондо","c":"jp","sk":0.89,"from":1959,"to":1966,"kd":"test","fm":"NAMC","est":1,"note":"Шеф лётного отдела NAMC: первый полёт YS-11 30 августа 1962"},
+{"id":"p82_yamanouchi","n":"Норио Яманоути","c":"jp","sk":0.76,"from":1960,"to":1967,"kd":"test","fm":"NAMC","est":1,"note":"Инженер NAMC, ставший лётчиком-испытателем YS-11 с 1963 года"},
+{"id":"p82_hasegawa","n":"Эйдзо Хасэгава","c":"jp","sk":0.84,"from":1962,"to":1970,"kd":"test","fm":"NAMC","note":"Лётчик-испытатель YS-11, C-1 и FA-200, автор мемуаров о послевоенных испытаниях"},
+{"id":"p82_endo","n":"Кэнсиро Эндо","c":"jp","sk":0.82,"from":1968,"to":1975,"kd":"test","fm":"Mitsubishi","est":1,"note":"Лётчик-испытатель Mitsubishi: первый полёт сверхзвукового XT-2 20 июля 1971"},
+{"id":"p82_sato","n":"Мицуо Сато","c":"jp","sk":0.84,"from":1968,"to":1975,"kd":"test","fm":"Mitsubishi","est":1,"note":"Лётчик-испытатель Mitsubishi: второй пилот первого полёта XT-2 (1971)"},
+{"id":"p82_niitsuma","n":"Тоити Ниицума","c":"jp","sk":0.77,"from":1981,"to":1986,"kd":"aero","est":1,"note":"Бывший лётчик-испытатель ВВС Японии, в 1983 выступал в высшем пилотаже на Pitts S-2A"},
+{"id":"p82_hanada","n":"Минору Ханада","c":"jp","sk":0.8,"from":1982,"to":1989,"kd":"test","fm":"Kawasaki","est":1,"note":"Лётчик-испытатель Kawasaki: первый полёт XT-4 29 июля 1985"},
+{"id":"p82_tahara","n":"Тосимити Тахара","c":"jp","sk":0.84,"from":1982,"to":1989,"kd":"test","fm":"Kawasaki","est":1,"note":"Лётчик-испытатель Kawasaki: второй пилот первого полёта XT-4 (1985)"},
+{"id":"p82_nakamura","n":"Масару Накамура","c":"jp","sk":0.83,"from":1983,"to":1993,"kd":"test","fm":"NAL","est":1,"note":"Лётчик-испытатель NAL на экспериментальном STOL-самолёте «Аска» (C-1), 1986–1989"},
+{"id":"p82_terui","n":"Юси Тэруи","c":"jp","sk":0.8,"from":1983,"to":1993,"kd":"test","fm":"NAL","est":1,"note":"Лётчик-испытатель NAL на экспериментальном STOL-самолёте «Аска», 1986–1989"},
+{"id":"p82_mizushima","n":"Мицуо Мидзусима","c":"jp","sk":0.8,"from":1989,"to":2000,"kd":"test","fm":"Mitsubishi","est":1,"note":"Лётчик-испытатель Mitsubishi (из ВВС Японии): заводские испытания XF-2 (F-2), F-15, T-2, F-1"},
+{"id":"p82_watanabe","n":"Ёсиюки Ватанабэ","c":"jp","sk":0.84,"from":1992,"to":2000,"kd":"test","fm":"Mitsubishi","est":1,"note":"Лётчик-испытатель Mitsubishi: отвечал за первый полёт XF-2 (F-2) 7 октября 1995"},
+{"id":"p82_parkkyungwon","n":"Пак Кёнвон","c":"kr","sk":0.84,"from":1930,"to":1933,"d":1933.58,"kd":"record","est":1,"note":"Первая корейская лётчица-гражданка: погибла в августе 1933 при перелёте Япония–Корея–Маньчжурия"},
+{"id":"p82_yeomdongseon","n":"Ём Тонсон","c":"kr","sk":0.81,"from":1988,"to":1995,"kd":"test","fm":"ADD","est":1,"note":"Майор ВВС, лётчик-испытатель: участвовал в первом полёте KT-1 12 декабря 1991"},
+{"id":"p82_leejinho","n":"Ли Чжинхо","c":"kr","sk":0.86,"from":1991,"to":1996,"kd":"test","fm":"ADD","note":"Первый корейский лётчик-испытатель: первый полёт KT-1 12 декабря 1991, спас самолёт при потере фонаря в 1996"},
+{"id":"p82_chkalov","n":"Валерий Чкалов","c":"ru","sk":0.94,"from":1930,"to":1938,"d":1938.9,"kd":"test","fm":"Поликарпов","note":"Лётчик-испытатель НИИ ВВС и завода №39, испытывал истребители И-15 и И-16; погиб 15 декабря 1938 года"},
+{"id":"p82_yumashev","n":"Андрей Юмашев","c":"ru","sk":0.88,"from":1930,"to":1940,"kd":"test","fm":"ЦАГИ","note":"Лётчик-испытатель НИИ ВВС (с 1927 года) и ЦАГИ (с 1937 года), второй пилот АНТ-25 в перелёте 1937 года"},
+{"id":"p82_kokkinaki","n":"Владимир Коккинаки","c":"ru","sk":0.91,"from":1932,"to":1964,"kd":"test","fm":"Ильюшин","note":"Главный лётчик-испытатель ОКБ Ильюшина (1935–1964), 12 официальных мировых рекордов, позднее президент ФАИ"},
+{"id":"p82_stefanovsky","n":"Пётр Стефановский","c":"ru","sk":0.87,"from":1932,"to":1948,"kd":"test","fm":"НИИ ВВС","note":"Лётчик-испытатель НИИ ВВС с 1932 года, участник проекта «Звено», в 1936 году установил мировой рекорд высоты планера"},
+{"id":"p82_suprun","n":"Степан Супрун","c":"ru","sk":0.86,"from":1933,"to":1941,"d":1941.5,"kd":"test","fm":"НИИ ВВС","note":"Лётчик-испытатель НИИ ВВС с 1933 года, участник пилотажной «красной пятёрки»; погиб в бою 4 июля 1941 года"},
+{"id":"p82_osipenko","n":"Полина Осипенко","c":"ru","sk":0.89,"from":1935,"to":1939,"d":1939.3,"kd":"record","est":1,"note":"Лётчица-рекордсменка: рекорды высоты 1937 года и перелёта Севастополь – Архангельск (1938); погибла 11 мая 1939 года"},
+{"id":"p82_raskova","n":"Марина Раскова","c":"ru","sk":0.86,"from":1935,"to":1941,"kd":"record","est":1,"note":"Штурман-рекордсменка: пять женских мировых рекордов 1937–1938 годов, экипаж «Родины»"},
+{"id":"p82_gallai","n":"Марк Галлай","c":"ru","sk":0.9,"from":1937,"to":1958,"kd":"test","fm":"ЛИИ","note":"Лётчик-испытатель ЦАГИ, ЛИИ, НИИ-17 и ОКБ Мясищева, Герой Советского Союза (1957), писатель"},
+{"id":"p82_grizodubova","n":"Валентина Гризодубова","c":"ru","sk":0.94,"from":1937,"to":1946,"kd":"record","note":"Лётчица-рекордсменка: пять женских рекордов в 1937 году и рекордный перелёт «Родина» Москва – Дальний Восток (24–25 сентября 1938 года)"},
+{"id":"p82_anokhin","n":"Сергей Анохин","c":"ru","sk":0.94,"from":1943,"to":1962,"kd":"test","fm":"ЛИИ","note":"Заслуженный лётчик-испытатель СССР №1, ЛИИ с 1943 года; в 1962 году отстранён от испытаний по здоровью"},
+{"id":"p82_sedov","n":"Григорий Седов","c":"ru","sk":0.87,"from":1943,"to":1959,"kd":"test","fm":"Микоян","note":"Лётчик-испытатель НИИ ВВС (с 1943 года) и старший лётчик-испытатель ОКБ Микояна (МиГ-19), Герой Советского Союза (1957)"},
+{"id":"p82_sultan","n":"Амет-хан Султан","c":"ru","sk":0.88,"from":1947,"to":1971,"d":1971.0,"kd":"test","fm":"ЛИИ","note":"Дважды Герой СССР, лётчик-испытатель ЛИИ с февраля 1947 года; погиб 1 февраля 1971 года на Ту-16ЛЛ"},
+{"id":"p82_vilyushin","n":"Владимир Ильюшин","c":"ru","sk":0.92,"from":1952,"to":1981,"kd":"test","fm":"Сухой","note":"Старший лётчик-испытатель ОКБ Сухого (1957–1981), первые полёты Су-9, Су-15, Су-24, Су-27 (1977), мировые рекорды высоты 1959 и 1962 годов"},
+{"id":"p82_mosolov","n":"Георгий Мосолов","c":"ru","sk":0.94,"from":1953,"to":1962,"kd":"test","fm":"Микоян","note":"Лётчик-испытатель ОКБ Микояна, шесть мировых рекордов скорости и высоты на МиГ-21 и Е-152 (1959–1962), Герой СССР"},
+{"id":"p82_fedotov","n":"Александр Федотов","c":"ru","sk":0.94,"from":1958,"to":1984,"d":1984.2,"kd":"test","fm":"Микоян","note":"Старший лётчик-испытатель ОКБ Микояна (1962–1984), 18 мировых рекордов на Е-166 и МиГ-25, первый полёт МиГ-29; погиб 4 апреля 1984 года на МиГ-31"},
+{"id":"p82_ostapenko","n":"Пётр Остапенко","c":"ru","sk":0.8,"from":1958,"to":1981,"kd":"test","fm":"Микоян","note":"Лётчик-испытатель ОКБ Микояна в 1958–1981 годах, Герой Советского Союза"},
+{"id":"p82_martemyanov","n":"Владимир Мартемьянов","c":"ru","sk":0.93,"from":1963,"to":1969,"kd":"aero","est":1,"note":"Чемпион мира по высшему пилотажу 1965–1966 годов по списку CIVA"},
+{"id":"p82_volk","n":"Игорь Волк","c":"ru","sk":0.87,"from":1965,"to":2002,"kd":"test","fm":"ЛИИ","note":"Лётчик-испытатель ЛИИ с 1965 года, лётчик-космонавт (1984), испытывал аналог «Бурана»; первым показал «Кобру» на Су-27"},
+{"id":"p82_egorov","n":"Игорь Егоров","c":"ru","sk":0.95,"from":1969,"to":1976,"kd":"aero","note":"Чемпион мира по высшему пилотажу 1969–1970 годов по списку CIVA, призёр 1976 года"},
+{"id":"p82_menitsky","n":"Валерий Меницкий","c":"ru","sk":0.87,"from":1969,"to":1992,"kd":"test","fm":"Микоян","note":"Шеф-пилот ОКБ Микояна (1984–1992), первые полёты МиГ-27, МиГ-25ПД, МиГ-29/2 и МиГ-29М; Герой СССР"},
+{"id":"p82_savitskaya","n":"Светлана Савицкая","c":"ru","sk":0.91,"from":1969,"to":1981,"kd":"record","note":"Абсолютная чемпионка мира по высшему пилотажу 1970 года, лётчик-испытатель, 18 мировых авиарекордов, лётчик-космонавт"},
+{"id":"p82_leonova","n":"Лидия Леонова","c":"ru","sk":0.9,"from":1970,"to":1978,"kd":"aero","note":"Чемпионка мира по высшему пилотажу среди женщин (1970-е годы по списку CIVA)"},
+{"id":"p82_letsko","n":"Виктор Лецко","c":"ru","sk":0.93,"from":1974,"to":1982,"kd":"aero","est":1,"note":"Чемпион мира по высшему пилотажу 1976–1977 годов, чемпион Европы 1979 года (Як-50)"},
+{"id":"p82_kvochur","n":"Анатолий Квочур","c":"ru","sk":0.95,"from":1978,"to":2008,"kd":"test","fm":"Микоян","note":"Лётчик-испытатель (Комсомольск, ОКБ Микояна, ЛИИ), 11 мировых рекордов на Су-27, «Колокол» на Фарнборо 1992 года"},
+{"id":"p82_pugachev","n":"Виктор Пугачёв","c":"ru","sk":0.94,"from":1978,"to":2001,"kd":"test","fm":"Сухой","note":"Лётчик-испытатель ОКБ Сухого; 28 апреля 1989 года впервые выполнил «Кобру Пугачёва» на Су-27, 13 мировых рекордов (1986–1993)"},
+{"id":"p82_yaikova","n":"Валентина Яйкова","c":"ru","sk":0.95,"from":1978,"to":1985,"kd":"aero","note":"Многократная чемпионка мира и Европы по высшему пилотажу среди женщин (1978–1985)"},
+{"id":"p82_smolin","n":"Виктор Смолин","c":"ru","sk":0.88,"from":1981,"to":1987,"kd":"aero","note":"Чемпион мира по высшему пилотажу 1981–1982 годов по списку CIVA, член сборной СССР до 1987 года"},
+{"id":"p82_makagonova","n":"Халиде Макагонова","c":"ru","sk":0.87,"from":1982,"to":1990,"kd":"aero","note":"Чемпионка по высшему пилотажу среди женщин (1984 год по списку CIVA), член сборной СССР"},
+{"id":"p82_nemkova","n":"Любовь Немкова","c":"ru","sk":0.9,"from":1982,"to":1987,"kd":"aero","note":"Чемпионка мира по высшему пилотажу среди женщин 1986–1987 годов по списку CIVA"},
+{"id":"p82_nikitiuk","n":"Николай Никитюк","c":"ru","sk":0.95,"from":1982,"to":1991,"kd":"aero","note":"Чемпион мира по высшему пилотажу 1987, 1989 и 1991 годов по списку CIVA"},
+{"id":"p82_taskaev","n":"Роман Таскаев","c":"ru","sk":0.9,"from":1983,"to":1998,"kd":"test","fm":"Микоян","note":"Старший лётчик-испытатель ОКБ Микояна, 26 апреля 1995 года на МиГ-29 установил мировой рекорд высоты (27 460 м), Герой РФ"},
+{"id":"p82_adabash","n":"Ирина Адабаш","c":"ru","sk":0.87,"from":1984,"to":1992,"kd":"aero","est":1,"note":"Чемпионка мира по высшему пилотажу среди женщин 1988–1989 годов по списку CIVA"},
+{"id":"p82_sergeeva","n":"Наталья Сергеева","c":"ru","sk":0.87,"from":1988,"to":1996,"kd":"aero","est":1,"note":"Чемпионка мира по высшему пилотажу среди женщин (1990, 1991, 1993 по списку CIVA)"},
+{"id":"p82_chmal","n":"Виктор Чмал","c":"ru","sk":0.88,"from":1994,"to":1999,"kd":"aero","est":1,"note":"Чемпион по высшему пилотажу 1996 года по списку CIVA (в списке отмечено, что чемпионат был отменён из-за погоды)"},
+{"id":"p82_kapanina","n":"Светлана Капанина","c":"ru","sk":0.94,"from":1994,"to":2001,"kd":"aero","est":1,"note":"Многократная чемпионка мира по высшему пилотажу среди женщин (1996–1998 по списку CIVA)"},
+{"id":"p82_rakhmanin","n":"Сергей Рахманин","c":"ru","sk":0.88,"from":1997,"to":2003,"kd":"aero","est":1,"note":"Чемпион Европы по высшему пилотажу 1999 года в программе Unlimited"},
+{"id":"p82_ahrenberg","n":"Альбин Аренберг","c":"se","sk":0.84,"from":1930,"to":1955,"kd":"record","note":"Пионер шведской авиации: в 1931 нашёл на Гренландии пропавшую экспедицию, возил пассажиров до 1955"},
+{"id":"p82_lundborg","n":"Эйнар Лундборг","c":"se","sk":0.83,"from":1930,"to":1931,"d":1931.0,"kd":"test","est":1,"note":"Спасатель Нобиле (1928), погиб при испытании истребителя Jaktfalken 27 января 1931"},
+{"id":"p82_vonrosen","n":"Карл Густав фон Розен","c":"se","sk":0.89,"from":1930,"to":1975,"kd":"record","note":"Каскадёр-пилот, санитарный лётчик в Эфиопии, перелёт Швеция–Аддис-Абеба на Safir (1947), полёты в Биафру"},
+{"id":"p82_csmith","n":"Клаэс Смит","c":"se","sk":0.87,"from":1939,"to":1946,"kd":"test","fm":"Saab","note":"Первый лётчик-испытатель Saab: первые полёты Saab 17 (1940), 18 (1942), 21 (1943) и Scandia (1946)"},
+{"id":"p82_hagermark","n":"Олле Хагермарк","c":"se","sk":0.84,"from":1943,"to":1949,"kd":"test","fm":"Saab","note":"Лётчик-испытатель Saab: первый полёт учебного Saab 91 Safir 20 ноября 1945"},
+{"id":"p82_sunden","n":"Оке Сундён","c":"se","sk":0.84,"from":1944,"to":1954,"kd":"test","fm":"Saab","est":1,"note":"Лётчик-испытатель: первым поднял в воздух реактивный Saab 21R (1947) и Saab 202 (1950)"},
+{"id":"p82_olow","n":"Бенгт Олоу","c":"se","sk":0.86,"from":1946,"to":1956,"kd":"test","fm":"Saab","note":"Главный лётчик-испытатель Saab: первые полёты Lansen (1952) и Draken (1955), первый швед на Mach 1"},
+{"id":"p82_westerlund","n":"Андерс Вестерлунд","c":"se","sk":0.86,"from":1952,"to":1957,"kd":"record","est":1,"note":"Капитан ВВС: мировой рекорд скорости 977 км/ч на 500 км по замкнутому маршруту на J 29B, 6 мая 1954"},
+{"id":"p82_beriksson","n":"Биргер Эрикссон","c":"se","sk":0.76,"from":1953,"to":1958,"kd":"record","est":1,"note":"Лётчик-сержант, ведомый Ханса Нэя в рекордном полёте на 1000 км, 23 марта 1955"},
+{"id":"p82_neij","n":"Ханс Нэй","c":"se","sk":0.83,"from":1953,"to":1958,"kd":"record","est":1,"note":"Капитан ВВС (позднее генерал-майор): мировой рекорд 900,4 км/ч на 1000 км на S 29C, 23 марта 1955"},
+{"id":"p82_fernberg","n":"Карл-Эрик Фернберг","c":"se","sk":0.82,"from":1956,"to":1967,"kd":"test","fm":"Saab","est":1,"note":"Лётчик-испытатель Saab: первый полёт Sk 35C (1959) и учебного Saab 105 (1963)"},
+{"id":"p82_dahlstrom","n":"Эрик Дальстрём","c":"se","sk":0.87,"from":1960,"to":1967,"kd":"test","fm":"Saab","note":"Главный лётчик-испытатель Saab: Mach 2 на Draken (1960) и первый полёт Viggen 8 февраля 1967"},
+{"id":"p82_dahlen","n":"Уве Дален","c":"se","sk":0.84,"from":1966,"to":1973,"kd":"test","fm":"MFI","est":1,"note":"Главный лётчик-испытатель Malmö Flygindustri: первый полёт MFI-15 Safari/Supporter 11 июня 1969"},
+{"id":"p82_holmstrom","n":"Стиг Хольмстрём","c":"se","sk":0.89,"from":1967,"to":1988,"kd":"test","fm":"Saab","note":"Лётчик-испытатель, с 1984 главный лётчик-испытатель Saab: первый полёт Gripen 9 декабря 1988"},
+{"id":"p82_pellebergs","n":"Пер Пеллебергс","c":"se","sk":0.82,"from":1983,"to":1994,"kd":"test","fm":"Saab","note":"Лётчик-испытатель и руководитель лётных испытаний Saab: первый полёт Saab 340 (1983), награда Дулиттла (1994)"},
+{"id":"p82_sjoberg","n":"Эрик Шёберг","c":"se","sk":0.83,"from":1983,"to":1992,"kd":"test","fm":"Saab","note":"Лётчик-испытатель Saab: первые полёты Saab 340 (1983) и Saab 2000 (1992)"},
+{"id":"p82_mnilsson","n":"Матс Нильссон","c":"se","sk":0.82,"from":1985,"to":1990,"kd":"test","fm":"FMV","note":"Первый военный лётчик-испытатель Gripen: десять лет в испытательном центре ВВС, позднее генерал-майор"},
+{"id":"p82_radestrom","n":"Ларс Родестрём","c":"se","sk":0.83,"from":1986,"to":1997,"kd":"test","fm":"Saab","est":1,"note":"Лётчик-испытатель Saab: разбил Gripen при посадке в 1989 и на шоу в Стокгольме в 1993, оба раза катапультировался"},
+{"id":"p82_lindholm","n":"Арне Линдхольм","c":"se","sk":0.9,"from":1987,"to":1994,"kd":"test","fm":"Saab","est":1,"note":"Главный лётчик-испытатель Saab: летал на втором прототипе Gripen (первый полёт 4 мая 1990)"},
+{"id":"p82_nordh","n":"Леннарт Нордх","c":"se","sk":0.76,"from":1989,"to":1996,"kd":"test","fm":"Saab","est":1,"note":"Лётчик-испытатель Saab: второй пилот первого полёта Saab 2000 26 марта 1992"},
+{"id":"p82_bjohansson","n":"Бьорн Юханссон","c":"se","sk":0.77,"from":1991,"to":1999,"kd":"test","fm":"FMV","est":1,"note":"Лётчик испытательного отдела FMV: в 1994 налетал 120 часов, осваивал Gripen"},
+{"id":"p82_weimer","n":"Бернт Веймер","c":"se","sk":0.86,"from":1995,"to":2002,"kd":"test","fm":"Saab","est":1,"note":"Главный лётчик-испытатель Saab в 1998 году, показывал Gripen на Фарнборо"},
+{"id":"p82_ljungdahl","n":"Магнус Люнгдаль","c":"se","sk":0.82,"from":1996,"to":2004,"kd":"test","fm":"Saab","est":1,"note":"Лётчик-испытатель Saab, летал на двухместном Gripen в оценочном полёте Flight International"},
+{"id":"p82_ajohnson","n":"Эми Джонсон","c":"uk","sk":0.95,"from":1930,"to":1936,"kd":"record","note":"Первая женщина, перелетевшая в одиночку из Англии в Австралию (1930); рекорды до Кейптауна 1932 и 1936"},
+{"id":"p82_broad","n":"Хьюберт Брод","c":"uk","sk":0.82,"from":1930,"to":1938,"kd":"test","fm":"de Havilland","note":"Главный испытатель de Havilland, участник King's Cup 1930 и 1938"},
+{"id":"p82_bulman","n":"Джордж Балмен","c":"uk","sk":0.87,"from":1930,"to":1945,"kd":"test","fm":"Hawker","note":"Главный испытатель Hawker 1925–1945, первый полёт Hurricane в 1935"},
+{"id":"p82_edwards","n":"Сесил Эдвардс","c":"uk","sk":0.76,"from":1930,"to":1934,"kd":"race","est":1,"note":"Победитель King's Cup 1931"},
+{"id":"p82_hope","n":"Лоуренс Хоуп","c":"uk","sk":0.77,"from":1930,"to":1935,"kd":"race","est":1,"note":"Победил в King's Cup 1932 на Fox Moth"},
+{"id":"p82_mollison","n":"Джим Моллисон","c":"uk","sk":0.9,"from":1930,"to":1937,"kd":"record","est":1,"note":"Рекордсмен перелётов (Кейптаун 1932), участник гонки MacRobertson 1934"},
+{"id":"p82_rose","n":"Томми Роуз","c":"uk","sk":0.87,"from":1930,"to":1947,"kd":"race","note":"Победил в King's Cup 1935, рекорд Лондон–Кейптаун 1936, главный испытатель Miles 1939–1946"},
+{"id":"p82_staniland","n":"Крис Стэнилэнд","c":"uk","sk":0.86,"from":1930,"to":1942,"d":1942.4,"kd":"test","fm":"Fairey","note":"Главный испытатель Fairey, первый полёт Swordfish и Firefly, погиб на Firefly"},
+{"id":"p82_summers","n":"Джозеф «Матт» Саммерс","c":"uk","sk":0.92,"from":1930,"to":1951,"kd":"test","fm":"Vickers","note":"Главный испытатель Vickers, поднял первый Spitfire в 1936 и Valiant"},
+{"id":"p82_wbrown","n":"Уинифред Браун","c":"uk","sk":0.81,"from":1930,"to":1933,"kd":"race","est":1,"note":"Первая женщина — победительница King's Cup (1930) на Avro Avian"},
+{"id":"p82_schofield","n":"Гарольд Скофилд","c":"uk","sk":0.78,"from":1932,"to":1937,"kd":"race","est":1,"note":"Победил в King's Cup 1934 на Monospar ST-10"},
+{"id":"p82_scott","n":"Чарльз Скотт","c":"uk","sk":0.9,"from":1932,"to":1939,"kd":"record","est":1,"note":"Победитель гонки MacRobertson Англия–Австралия 1934 на DH.88 Comet"},
+{"id":"p82_waller","n":"Кен Уоллер","c":"uk","sk":0.83,"from":1932,"to":1941,"kd":"race","est":1,"note":"Участник гонки MacRobertson 1934 на DH.88 Comet и King's Cup 1937–1938"},
+{"id":"p82_dehavilland","n":"Джеффри де Хэвилленд","c":"uk","sk":0.8,"from":1933,"to":1938,"kd":"test","fm":"de Havilland","note":"Основатель фирмы и испытатель; победил в King's Cup 1933 на Leopard Moth"},
+{"id":"p82_gardner","n":"Чарльз Гарднер","c":"uk","sk":0.89,"from":1933,"to":1940,"kd":"race","est":1,"note":"Дважды подряд победил в King's Cup (1936, 1937) на Percival"},
+{"id":"p82_henshaw","n":"Алекс Хеншоу","c":"uk","sk":0.93,"from":1933,"to":1938,"kd":"race","note":"Победил в King's Cup 1938 на Mew Gull (236 миль/ч), позже испытатель Spitfire"},
+{"id":"p82_percival","n":"Эдгар Персиваль","c":"uk","sk":0.82,"from":1933,"to":1941,"kd":"race","est":1,"note":"Австралиец, конструктор и пилот Mew Gull, самый быстрый в King's Cup 1937 (238,7 миль/ч)"},
+{"id":"p82_guthrie","n":"Джайлс Гатри","c":"uk","sk":0.76,"from":1934,"to":1941,"kd":"race","est":1,"note":"Штурман Гарднера в King's Cup 1936, второй в King's Cup 1938"},
+{"id":"p82_quill","n":"Джеффри Квилл","c":"uk","sk":0.91,"from":1936,"to":1947,"kd":"test","fm":"Supermarine","note":"Главный испытатель Supermarine, летал на прототипе и всех модификациях Spitfire"},
+{"id":"p82_brown","n":"Эрик «Винкл» Браун","c":"uk","sk":0.93,"from":1942,"to":1970,"kd":"test","fm":"Royal Aircraft Establishment","note":"Рекордсмен по числу типов самолётов (487), главный морской испытатель RAE 1944–1949"},
+{"id":"p82_falk","n":"Роли Фальк","c":"uk","sk":0.86,"from":1943,"to":1955,"kd":"test","fm":"Avro","note":"Главный испытатель Avro, первый полёт Vulcan 30 августа 1952"},
+{"id":"p82_cunningham","n":"Джон Каннингем","c":"uk","sk":0.94,"from":1946,"to":1980,"kd":"test","fm":"de Havilland","note":"Главный испытатель de Havilland, первый полёт Comet 27 июля 1949, рекорд высоты 1948"},
+{"id":"p82_derry","n":"Джон Дерри","c":"uk","sk":0.86,"from":1946,"to":1952,"d":1952.7,"kd":"test","fm":"de Havilland","note":"Первым британским лётчиком превысил скорость звука на DH.108; погиб на DH.110 в Фарнборо"},
+{"id":"p82_lithgow","n":"Майк Литгоу","c":"uk","sk":0.93,"from":1946,"to":1963,"d":1963.8,"kd":"record","note":"Главный испытатель Supermarine, рекорд скорости 735,7 миль/ч (1953), погиб на BAC One-Eleven"},
+{"id":"p82_twiss","n":"Питер Твисс","c":"uk","sk":0.93,"from":1946,"to":1959,"kd":"record","note":"Главный испытатель Fairey, 10 марта 1956 установил рекорд скорости 1132 миль/ч на Fairey Delta 2"},
+{"id":"p82_waterton","n":"Билл Уотертон","c":"uk","sk":0.88,"from":1946,"to":1954,"kd":"test","fm":"Gloster","note":"Канадец, главный испытатель Gloster, рекорд на 100 км (1948), Javelin"},
+{"id":"p82_beamont","n":"Роланд Бимонт","c":"uk","sk":0.92,"from":1947,"to":1967,"kd":"test","fm":"English Electric","note":"Главный испытатель English Electric: первые полёты Canberra, Lightning и TSR-2"},
+{"id":"p82_fillingham","n":"Пэт Филлингем","c":"uk","sk":0.83,"from":1947,"to":1953,"kd":"test","fm":"de Havilland","note":"Испытатель de Havilland, победил в King's Cup 1953 на Chipmunk, два британских рекорда на 100 км 1947"},
+{"id":"p82_somers","n":"Нэт Сомерс","c":"uk","sk":0.77,"from":1947,"to":1952,"kd":"race","est":1,"note":"Победитель King's Cup 1949 на Miles Gemini"},
+{"id":"p82_eday","n":"Эдвард Дэй","c":"uk","sk":0.74,"from":1948,"to":1953,"kd":"race","est":1,"note":"Победитель King's Cup 1950"},
+{"id":"p82_duke","n":"Невил Дьюк","c":"uk","sk":0.94,"from":1949,"to":1956,"kd":"record","est":1,"note":"Главный испытатель Hawker, мировой рекорд скорости 727,6 миль/ч на Hunter 7 сентября 1953"},
+{"id":"p82_gregory","n":"Си Грегори","c":"uk","sk":0.78,"from":1950,"to":1955,"kd":"race","est":1,"note":"Победитель King's Cup 1952"},
+{"id":"p82_hwood","n":"Гарольд Вуд","c":"uk","sk":0.77,"from":1952,"to":1957,"kd":"race","est":1,"note":"Победитель King's Cup 1954"},
+{"id":"p82_clifford","n":"Питер Клиффорд","c":"uk","sk":0.84,"from":1953,"to":1958,"kd":"race","est":1,"note":"Победил в King's Cup 1955 на легендарном Mew Gull G-AEXF"},
+{"id":"p82_denyer","n":"Джеймс Дэньер","c":"uk","sk":0.75,"from":1954,"to":1961,"kd":"race","est":1,"note":"Дважды победил в King's Cup (1956 Auster, 1958 Tiger Moth)"},
+{"id":"p82_dunkerley","n":"Фред Данкерли","c":"uk","sk":0.78,"from":1955,"to":1960,"kd":"race","est":1,"note":"Победитель King's Cup 1957 на Miles Sparrowjet (228 миль/ч)"},
+{"id":"p82_spiller","n":"А. Дж. Спиллер","c":"uk","sk":0.78,"from":1957,"to":1962,"kd":"race","est":1,"note":"Победитель King's Cup 1959"},
+{"id":"p82_severne","n":"Джон Северн","c":"uk","sk":0.77,"from":1958,"to":1963,"kd":"race","est":1,"note":"Победитель King's Cup 1960"},
+{"id":"p82_iles","n":"Брайан Айлс","c":"uk","sk":0.74,"from":1959,"to":1964,"kd":"race","est":1,"note":"Победитель King's Cup 1961"},
+{"id":"p82_bedford","n":"Билл Бедфорд","c":"uk","sk":0.89,"from":1960,"to":1966,"kd":"test","fm":"Hawker Siddeley","note":"Первый свободный висящий полёт P.1127 (1960), основной испытатель Kestrel и Harrier"},
+{"id":"p82_bannister","n":"Пол Баннистер","c":"uk","sk":0.74,"from":1961,"to":1966,"kd":"race","est":1,"note":"Победитель King's Cup 1963"},
+{"id":"p82_merewether","n":"Хью Мерривезер","c":"uk","sk":0.8,"from":1962,"to":1969,"kd":"test","fm":"Hawker Siddeley","est":1,"note":"Посадил горящий Kestrel с отказавшим двигателем в марте 1965, получил OBE"},
+{"id":"p82_farleyj","n":"Джон Фарли","c":"uk","sk":0.9,"from":1964,"to":1983,"kd":"test","fm":"Hawker Siddeley / British Aerospace","note":"19 лет испытывал P.1127 и Harrier, ушёл из лётных испытаний по возрасту в 1983"},
+{"id":"p82_simpson","n":"Дункан Симпсон","c":"uk","sk":0.84,"from":1964,"to":1971,"kd":"test","fm":"Hawker Siddeley","est":1,"note":"Первым поднял серийный Harrier 28 декабря 1967"},
+{"id":"p82_masefield","n":"Чарльз Мейсфилд","c":"uk","sk":0.76,"from":1965,"to":1970,"kd":"race","est":1,"note":"Победитель King's Cup 1967 на P-51D (277 миль/ч)"},
+{"id":"p82_nwilliams","n":"Нил Уильямс","c":"uk","sk":0.93,"from":1965,"to":1977,"d":1977.9,"kd":"aero","note":"Валлиец, испытатель и 13-кратный чемпион Британии по пилотажу, первым выиграл Biancotto Trophy (1967); погиб в Испании"},
+{"id":"p82_rhanna","n":"Рэй Ханна","c":"uk","sk":0.86,"from":1965,"to":2000,"kd":"aero","note":"Лидер «Красных стрел» 1966–1969, затем 30 лет показывал Spitfire MH434"},
+{"id":"p82_eagles","n":"Дэйв Иглс","c":"uk","sk":0.86,"from":1968,"to":1987,"kd":"test","fm":"BAC / British Aerospace","note":"Проектный пилот Tornado, главный испытатель British Aerospace с 1977, первый полёт EAP 8 августа 1986"},
+{"id":"p82_bradshaw","n":"Дж. Брэдшоу","c":"uk","sk":0.75,"from":1969,"to":1974,"kd":"race","est":1,"note":"Победитель King's Cup 1971"},
+{"id":"p82_trubshaw","n":"Брайан Трабшоу","c":"uk","sk":0.92,"from":1969,"to":1974,"kd":"test","fm":"BAC","note":"Главный испытатель BAC, первый полёт британского «Конкорда» 002 9 апреля 1969"},
+{"id":"p82_millett","n":"Пол Миллетт","c":"uk","sk":0.89,"from":1971,"to":1978,"kd":"test","fm":"BAC","est":1,"note":"Главный испытатель военного отделения BAC, первый британский полёт Tornado 30 октября 1974"},
+{"id":"p82_chadwick","n":"Эндрю Чедвик","c":"uk","sk":0.77,"from":1975,"to":1980,"kd":"race","est":1,"note":"Победитель King's Cup 1977"},
+{"id":"p82_lecomber","n":"Брайан Лекомбер","c":"uk","sk":0.82,"from":1977,"to":1982,"kd":"aero","note":"Профессиональный пилотажник, писатель, обладатель призов национальных состязаний"},
+{"id":"p82_meeson","n":"Филип Мисон","c":"uk","sk":0.88,"from":1978,"to":1986,"kd":"aero","note":"Чемпион Британии по высшему пилотажу, руководитель команды Marlboro"},
+{"id":"p82_yeo","n":"Крис Йео","c":"uk","sk":0.86,"from":1978,"to":1994,"kd":"test","fm":"British Aerospace","note":"Главный испытатель BAe, первый полёт Eurofighter DA2 6 апреля 1994"},
+{"id":"p82_odonnell","n":"Жозефин О'Доннелл","c":"uk","sk":0.75,"from":1979,"to":1984,"kd":"race","est":1,"note":"Победительница King's Cup 1981"},
+{"id":"p82_lamb","n":"Найджел Лэмб","c":"uk","sk":0.9,"from":1980,"to":2000,"kd":"aero","note":"Восьмикратный подряд чемпион Британии по пилотажу (1986–1993), пилот OFMC"},
+{"id":"p82_kynsey","n":"Питер Кинси","c":"uk","sk":0.78,"from":1981,"to":1987,"kd":"aero","est":1,"note":"Чемпион Британии по пилотажу 1983 и 1984"},
+{"id":"p82_sainsbury","n":"Дон Сейнсбери","c":"uk","sk":0.74,"from":1981,"to":1986,"kd":"race","est":1,"note":"Победитель King's Cup 1983"},
+{"id":"p82_snelling","n":"Майк Снеллинг","c":"uk","sk":0.84,"from":1982,"to":1990,"kd":"test","fm":"British Aerospace","est":1,"note":"Главный испытатель BAe в Дансфолде, первые полёты Harrier GR.5 (1985) и Hawk 200 (1986)"},
+{"id":"p82_hawkins","n":"Джим Хоукинс","c":"uk","sk":0.84,"from":1983,"to":1986,"d":1986.5,"kd":"test","fm":"British Aerospace","est":1,"note":"Испытатель BAe, погиб 2 июля 1986 на опытном Hawk 200"},
+{"id":"p82_roberts","n":"Крис Робертс","c":"uk","sk":0.75,"from":1984,"to":1991,"kd":"test","fm":"British Aerospace","est":1,"note":"Поднял первый предсерийный Hawk 200 24 апреля 1987"},
+{"id":"p82_mhanna","n":"Марк Ханна","c":"uk","sk":0.84,"from":1988,"to":1999,"d":1999.7,"kd":"aero","note":"Пилот показательных полётов на исторических самолётах; погиб на Hispano Buchón в Испании"},
+{"id":"p82_jefferies","n":"Марк Джефферис","c":"uk","sk":0.74,"from":1992,"to":1997,"kd":"aero","est":1,"note":"Чемпион Британии по пилотажу Unlimited 1994"},
+{"id":"p82_jturner","n":"Джон Тёрнер","c":"uk","sk":0.81,"from":1992,"to":1999,"kd":"test","fm":"British Aerospace","note":"Проектный пилот Eurofighter с 1992, налетал на EF2000 больше всех"},
+{"id":"p82_britten","n":"Диана Бриттен","c":"uk","sk":0.78,"from":1993,"to":1998,"kd":"aero","est":1,"note":"Чемпионка Британии по пилотажу Unlimited 1995"},
+{"id":"p82_hopkins","n":"Пол Хопкинс","c":"uk","sk":0.86,"from":1993,"to":2004,"kd":"test","fm":"British Aerospace","est":1,"note":"Главный испытатель BAe 1997–2005, первым достиг 2M на Eurofighter (1998)"},
+{"id":"p82_wardell","n":"Грэм Уорделл","c":"uk","sk":0.8,"from":1993,"to":1999,"d":1999.4,"kd":"test","fm":"British Aerospace","est":1,"note":"Испытатель BAe, первым не-американцем облетал F-117; погиб на Hawk 200 в Братиславе"},
+{"id":"p82_reeh","n":"Дерек Рих","c":"uk","sk":0.76,"from":1994,"to":2001,"kd":"test","fm":"British Aerospace","est":1,"note":"Совершил первый полёт Eurofighter DA4 14 марта 1997"},
+{"id":"p82_barnby","n":"Тим Барнби","c":"uk","sk":0.75,"from":1995,"to":2000,"kd":"aero","est":1,"note":"Чемпион Британии по пилотажу Unlimited 1997"},
+{"id":"p82_cassidy","n":"Алан Кэссиди","c":"uk","sk":0.82,"from":1996,"to":2002,"kd":"aero","est":1,"note":"Чемпион Британии по пилотажу Unlimited 1998–1999"},
+{"id":"p82_hartley","n":"Кит Хартли","c":"uk","sk":0.75,"from":1997,"to":2004,"kd":"test","fm":"BAE Systems","est":1,"note":"Проектный пилот Eurofighter, первый ночной полёт двухместной DA4 (2000)"},
+{"id":"p82_bayles","n":"Лоуэлл Бейлс","c":"us","sk":0.87,"from":1930,"to":1931,"d":1931.9,"kd":"race","est":1,"note":"Победил в Thompson 1931 на Gee Bee Z и погиб при попытке рекорда скорости"},
+{"id":"p82_gehlbach","n":"Ли Герлбах","c":"us","sk":0.84,"from":1930,"to":1935,"kd":"race","est":1,"note":"Победитель All-American Derby 1930, пятый в Thompson 1932 на Gee Bee R-2"},
+{"id":"p82_haizlip","n":"Джеймс Хейзлип","c":"us","sk":0.87,"from":1930,"to":1935,"kd":"race","est":1,"note":"Победил в Bendix 1932, второй в Thompson 1930"},
+{"id":"p82_hawks","n":"Фрэнк Хокс","c":"us","sk":0.91,"from":1930,"to":1937,"d":1938.6,"kd":"record","note":"Обладатель около 225 рекордов скорости между городами, испытатель и демонстрационный пилот"},
+{"id":"p82_holman","n":"Чарльз «Спид» Холман","c":"us","sk":0.89,"from":1930,"to":1931,"d":1931.3,"kd":"race","est":1,"note":"Победитель Thompson 1930 на Laird Solution, погиб на гонках в Омахе"},
+{"id":"p82_howardb","n":"Бен Говард","c":"us","sk":0.86,"from":1930,"to":1935,"kd":"race","note":"Гонщик на собственных Howard DGA, победил в Bendix 1935, затем испытатель Douglas"},
+{"id":"p82_thaden","n":"Луиза Тейден","c":"us","sk":0.88,"from":1930,"to":1936,"kd":"record","note":"Рекордсменка по высоте, выносливости и скорости; победила в Bendix 1936 на Beechcraft Staggerwing"},
+{"id":"p82_turner","n":"Роско Тёрнер","c":"us","sk":0.94,"from":1930,"to":1939,"kd":"race","note":"Единственный трёхкратный победитель Thompson (1934, 1938, 1939) и победитель Bendix 1933"},
+{"id":"p82_wedell","n":"Джимми Уэдделл","c":"us","sk":0.91,"from":1930,"to":1934,"d":1934.4,"kd":"race","est":1,"note":"Конструктор и пилот гоночных Wedell-Williams, рекорд скорости 1933 года, погиб в обычном полёте"},
+{"id":"p82_davis","n":"Дуг Дэвис","c":"us","sk":0.89,"from":1932,"to":1934,"d":1934.7,"kd":"race","est":1,"note":"Выиграл Bendix 1934 и погиб в гонке Thompson на Wedell-Williams"},
+{"id":"p82_worthen","n":"Джонни Уортен","c":"us","sk":0.76,"from":1932,"to":1937,"kd":"race","est":1,"note":"Второй в Bendix и третий в Thompson 1934"},
+{"id":"p82_neumann","n":"Гарольд Нойман","c":"us","sk":0.88,"from":1933,"to":1938,"kd":"race","est":1,"note":"Выиграл Thompson 1935 на Howard DGA-6 «Мистер Муллиган»"},
+{"id":"p82_cochran","n":"Жаклин Кокран","c":"us","sk":0.92,"from":1934,"to":1964,"kd":"record","note":"Победила в Bendix 1938 и установила множество мировых рекордов скорости до 1964 года"},
+{"id":"p82_noyes","n":"Бланш Нойс","c":"us","sk":0.81,"from":1934,"to":1939,"kd":"race","est":1,"note":"Вместе с Тейден выиграла Bendix 1936"},
+{"id":"p82_fuller","n":"Фрэнк Фуллер","c":"us","sk":0.89,"from":1935,"to":1942,"kd":"race","est":1,"note":"Дважды победил в Bendix (1937, 1939) на Seversky SEV-2S"},
+{"id":"p82_kling","n":"Руди Клинг","c":"us","sk":0.88,"from":1935,"to":1940,"kd":"race","est":1,"note":"Победил в Thompson 1937 на самолёте Folkerts SK-3"},
+{"id":"p82_mackey","n":"Джо Макки","c":"us","sk":0.83,"from":1935,"to":1942,"kd":"race","est":1,"note":"Участник Thompson 1937–1939 на Wedell-Williams 44, пятый в 1938"},
+{"id":"p82_ortman","n":"Эрл Ортман","c":"us","sk":0.84,"from":1935,"to":1942,"kd":"race","est":1,"note":"Дважды второй и раз третий в Thompson на гоночном самолёте Marcoux-Bromberg"},
+{"id":"p82_breese","n":"Вэнс Брис","c":"us","sk":0.8,"from":1936,"to":1946,"kd":"test","fm":"North American / Northrop","est":1,"note":"Первым поднял NA-73X (прототип P-51) в 1940 и N-1M в 1941"},
+{"id":"p82_chester","n":"Арт Честер","c":"us","sk":0.77,"from":1936,"to":1942,"kd":"race","est":1,"note":"Гонщик Thompson 1938–1939 на самодельном «Гоне»"},
+{"id":"p82_levier","n":"Тони Левьер","c":"us","sk":0.89,"from":1936,"to":1970,"kd":"test","fm":"Lockheed","note":"Гонщик, второй в Thompson 1939, затем главный лётчик-испытатель Lockheed"},
+{"id":"p82_rstanley","n":"Роберт Стэнли","c":"us","sk":0.88,"from":1937,"to":1948,"kd":"test","fm":"Bell","est":1,"note":"Главный испытатель Bell, 1 октября 1942 года первым в США поднял реактивный XP-59A"},
+{"id":"p82_wittman","n":"Стив Виттман","c":"us","sk":0.87,"from":1937,"to":1969,"kd":"race","note":"Конструктор и гонщик на «Бонзо»: пятый в Thompson 1937, третий в Formula One в Кливленде 1969"},
+{"id":"p82_burcham","n":"Майло Бёркем","c":"us","sk":0.88,"from":1938,"to":1944,"d":1944.8,"kd":"test","fm":"Lockheed","est":1,"note":"Главный лётчик-испытатель Lockheed, облётал XP-80, погиб на YP-80A"},
+{"id":"p82_mantz","n":"Пол Мэнц","c":"us","sk":0.86,"from":1938,"to":1948,"kd":"race","note":"Трижды подряд выиграл Bendix (1946–1948) на P-51 Mustang"},
+{"id":"p82_woolams","n":"Джек Вулэмс","c":"us","sk":0.87,"from":1939,"to":1946,"d":1946.6,"kd":"test","fm":"Bell","est":1,"note":"Главный испытатель Bell, первым летал на Bell X-1, погиб на гоночной «Кобре I»"},
+{"id":"p82_goodlin","n":"Слик Гудлин","c":"us","sk":0.83,"from":1940,"to":1951,"kd":"test","fm":"Bell","est":1,"note":"Летал на X-1 с сентября 1946 по июнь 1947, до замены Йегером"},
+{"id":"p82_guyton","n":"Бун Гайтон","c":"us","sk":0.88,"from":1940,"to":1951,"kd":"test","fm":"Chance Vought","note":"Главный лётчик-испытатель Vought, летал на XF4U-1 «Корсар» и V-173"},
+{"id":"p82_meyer","n":"Корки Мейер","c":"us","sk":0.89,"from":1942,"to":1956,"kd":"test","fm":"Grumman","note":"Проектный лётчик Grumman по F6F, F8F, F9F; первый гражданский, севший на авианосец (1954)"},
+{"id":"p82_mstanley","n":"Макс Стэнли","c":"us","sk":0.81,"from":1943,"to":1950,"kd":"test","fm":"Northrop","est":1,"note":"Поднял первый «Летающее крыло» B-35 25 июня 1946 года"},
+{"id":"p82_odom","n":"Билл Одом","c":"us","sk":0.88,"from":1945,"to":1949,"d":1949.7,"kd":"record","est":1,"note":"Облетел вокруг света за 78 ч 55 мин (1947), погиб в Thompson 1949 на P-51 Кокран"},
+{"id":"p82_johnston","n":"Текс Джонстон","c":"us","sk":0.9,"from":1946,"to":1955,"kd":"test","fm":"Bell / Boeing","note":"Победил в Thompson 1946 на «Кобре II», позже лётчик-испытатель Boeing, бочка на 707 в 1955"},
+{"id":"p82_debona","n":"Джо Де Бона","c":"us","sk":0.83,"from":1947,"to":1952,"kd":"race","est":1,"note":"Выиграл Bendix 1949 на F-51 для Джимми Стюарта"},
+{"id":"p82_hoover","n":"Боб Гувер","c":"us","sk":0.93,"from":1947,"to":1999,"kd":"aero","note":"Лётчик-испытатель после войны, затем почти 50 лет — ведущий пилотажник авиашоу"},
+{"id":"p82_yeager","n":"Чак Йегер","c":"us","sk":0.94,"from":1947,"to":1953,"kd":"test","fm":"Bell / USAF","note":"Первым превысил скорость звука на Bell X-1 в 1947 году"},
+{"id":"p82_compton","n":"Кит Комптон","c":"us","sk":0.77,"from":1949,"to":1954,"kd":"race","est":1,"note":"Победитель реактивного класса Bendix 1951"},
+{"id":"p82_walker","n":"Джо Уокер","c":"us","sk":0.92,"from":1951,"to":1966,"d":1966.4,"kd":"test","fm":"NASA","note":"Первым из NASA полетел на X-15 (1960), высота 354 200 футов в 1963; погиб в столкновении с XB-70"},
+{"id":"p82_whisner","n":"Уильям Уиснер","c":"us","sk":0.81,"from":1951,"to":1956,"kd":"race","est":1,"note":"Победитель Bendix 1953 на реактивном F-86"},
+{"id":"p82_kenny","n":"Эдвард Кенни","c":"us","sk":0.78,"from":1952,"to":1957,"kd":"race","est":1,"note":"Победитель Bendix 1954"},
+{"id":"p82_talbott","n":"Карлос Тэлботт","c":"us","sk":0.75,"from":1953,"to":1958,"kd":"race","est":1,"note":"Победитель Bendix 1955"},
+{"id":"p82_fernandez","n":"Мануэль Фернандес","c":"us","sk":0.76,"from":1954,"to":1959,"kd":"race","est":1,"note":"Победитель Bendix 1956"},
+{"id":"p82_crossfield","n":"Скотт Кроссфилд","c":"us","sk":0.95,"from":1956,"to":1964,"kd":"test","fm":"North American","est":1,"note":"Первый лётчик X-15 от North American, первый полёт с двигателем XLR-99 15 ноября 1960"},
+{"id":"p82_armstrong","n":"Нил Армстронг","c":"us","sk":0.9,"from":1957,"to":1966,"kd":"test","fm":"NASA","est":1,"note":"Семь полётов на X-15 с декабря 1960 по июль 1962"},
+{"id":"p82_gilliland","n":"Боб Гиллиленд","c":"us","sk":0.9,"from":1957,"to":1968,"kd":"test","fm":"Lockheed","est":1,"note":"Первым поднял SR-71 «Блэкберд» 22 декабря 1964 года"},
+{"id":"p82_waddell","n":"Джек Уэддел","c":"us","sk":0.88,"from":1957,"to":1969,"kd":"test","fm":"Boeing","note":"Главный лётчик-испытатель Boeing, первым поднял Boeing 747 9 февраля 1969"},
+{"id":"p82_krier","n":"Гарольд Крайер","c":"us","sk":0.9,"from":1958,"to":1971,"d":1971.5,"kd":"aero","note":"Чемпион США по высшему пилотажу 1965 и 1968; погиб в 1971 году"},
+{"id":"p82_white","n":"Роберт Уайт","c":"us","sk":0.93,"from":1959,"to":1965,"kd":"record","est":1,"note":"Первым достиг M6 (9 ноября 1961) и 300 000 футов на X-15"},
+{"id":"p82_thompsonm","n":"Милтон Томпсон","c":"us","sk":0.81,"from":1960,"to":1971,"kd":"test","fm":"NASA","est":1,"note":"Летал на X-15 с октября 1963, на M2-F1 и LLRV; закончил лётную работу в 1967"},
+{"id":"p82_love","n":"Боб Лав","c":"us","sk":0.83,"from":1962,"to":1967,"kd":"race","est":1,"note":"Лучшая скорость в финале первого Reno 1964 на Bardahl Special, но не чемпион из-за срезов пилонов"},
+{"id":"p82_slovak","n":"Мира Словак","c":"us","sk":0.88,"from":1962,"to":1967,"kd":"race","est":1,"note":"Первый чемпион Unlimited в Reno (1964) на F8F-2 Bearcat"},
+{"id":"p82_adams","n":"Майкл Адамс","c":"us","sk":0.8,"from":1964,"to":1967,"d":1967.8,"kd":"test","fm":"USAF","est":1,"note":"Погиб на полёте X-15 № 191 15 ноября 1967"},
+{"id":"p82_greenamyer","n":"Дэрил Гринмайер","c":"us","sk":0.94,"from":1964,"to":1977,"kd":"race","note":"Шесть побед в Reno (1965–69, 1971, 1977); мировой рекорд поршневых 483 миль/ч в 1969"},
+{"id":"p82_herendeen","n":"Боб Херендин","c":"us","sk":0.87,"from":1964,"to":1973,"kd":"aero","est":1,"note":"Дважды чемпион США по пилотажу, участник чемпионатов мира 1966, 1968, 1970"},
+{"id":"p82_hillard","n":"Чарли Хиллард","c":"us","sk":0.91,"from":1964,"to":1996,"d":1996.3,"kd":"aero","note":"Первый американец — чемпион мира по высшему пилотажу (1972); погиб на Sea Fury в 1996"},
+{"id":"p82_lacy","n":"Клэй Лейси","c":"us","sk":0.9,"from":1964,"to":1970,"kd":"race","note":"Победитель Reno 1970 на P-51D, призёр 1964 и 1969"},
+{"id":"p82_dana","n":"Билл Дана","c":"us","sk":0.82,"from":1965,"to":1972,"kd":"test","fm":"NASA","est":1,"note":"Выполнил последний полёт X-15 24 октября 1968"},
+{"id":"p82_knight","n":"Пит Найт","c":"us","sk":0.95,"from":1965,"to":1970,"kd":"record","est":1,"note":"Рекорд скорости пилотируемого самолёта 4520 миль/ч (M6.7) на X-15 в октябре 1967"},
+{"id":"p82_soucy","n":"Джин Сузи","c":"us","sk":0.83,"from":1966,"to":1975,"kd":"aero","est":1,"note":"Чемпион США по пилотажу Unlimited 1970–1972"},
+{"id":"p82_balz","n":"Гюнтер Бальц","c":"us","sk":0.83,"from":1967,"to":1975,"kd":"race","est":1,"note":"Победитель Reno 1972 на F8F Bearcat"},
+{"id":"p82_poberezny","n":"Том Побережни","c":"us","sk":0.84,"from":1968,"to":1976,"kd":"aero","est":1,"note":"Чемпион США по пилотажу 1973 (Unlimited), 1970 (Advanced)"},
+{"id":"p82_shelton","n":"Лайл Шелтон","c":"us","sk":0.92,"from":1969,"to":1997,"kd":"race","note":"Шесть побед в Reno на Bearcat «Rare Bear», больше всех в Unlimited — десять побед в гонках"},
+{"id":"p82_gaffaney","n":"Мэри Гаффани","c":"us","sk":0.87,"from":1970,"to":1975,"kd":"aero","est":1,"note":"Первая американка — чемпионка мира по пилотажу (1972)"},
+{"id":"p82_burnstine","n":"Кен Бёрнстайн","c":"us","sk":0.75,"from":1972,"to":1977,"kd":"race","est":1,"note":"Победитель Reno 1974"},
+{"id":"p82_scholl","n":"Арт Шолл","c":"us","sk":0.82,"from":1972,"to":1977,"kd":"aero","est":1,"note":"Чемпион США по пилотажу Unlimited 1974"},
+{"id":"p82_fullerton","n":"Гордон Фуллертон","c":"us","sk":0.81,"from":1974,"to":1981,"kd":"test","fm":"NASA","est":1,"note":"Вместе с Хейзом пилотировал «Энтерпрайз» в Approach and Landing Tests 1977"},
+{"id":"p82_haise","n":"Фред Хейз","c":"us","sk":0.8,"from":1974,"to":1981,"kd":"test","fm":"NASA","est":1,"note":"Пилотировал шаттл «Энтерпрайз» в испытаниях захода на посадку 1977 года"},
+{"id":"p82_lgardner","n":"Лефти Гарднер","c":"us","sk":0.82,"from":1974,"to":1979,"kd":"race","est":1,"note":"Победитель Reno 1976"},
+{"id":"p82_loudenslager","n":"Лео Лауденслагер","c":"us","sk":0.94,"from":1975,"to":1982,"kd":"aero","note":"Семикратный чемпион США, чемпион мира 1980"},
+{"id":"p82_crocker","n":"Джон Крокер","c":"us","sk":0.77,"from":1977,"to":1982,"kd":"race","est":1,"note":"Победитель Reno 1979"},
+{"id":"p82_farley","n":"Хэл Фарли","c":"us","sk":0.84,"from":1978,"to":1985,"kd":"test","fm":"Lockheed","est":1,"note":"Совершил первый полёт F-117 в июне 1981"},
+{"id":"p82_hinton","n":"Стив Хинтон","c":"us","sk":0.89,"from":1978,"to":1985,"kd":"race","note":"Победитель Reno 1978 и 1985"},
+{"id":"p82_mcclain","n":"Рой «Мак» Макклейн","c":"us","sk":0.76,"from":1978,"to":1983,"kd":"race","est":1,"note":"Победитель Reno 1980"},
+{"id":"p82_stewart","n":"Бетти Стюарт","c":"us","sk":0.82,"from":1978,"to":1983,"kd":"aero","est":1,"note":"Чемпионка мира по пилотажу среди женщин 1980"},
+{"id":"p82_haigh","n":"Генри Хай","c":"us","sk":0.89,"from":1979,"to":1988,"kd":"aero","note":"Чемпион США 1979, чемпион мира 1988"},
+{"id":"p82_destefani","n":"Билл «Тайгер» Дестефани","c":"us","sk":0.94,"from":1980,"to":2000,"kd":"race","note":"Семь побед в Reno Gold на P-51 «Strega»; соперник Rare Bear"},
+{"id":"p82_hevle","n":"Рон Хевл","c":"us","sk":0.75,"from":1980,"to":1985,"kd":"race","est":1,"note":"Победитель Reno 1982 на Dago Red"},
+{"id":"p82_anderson","n":"Нил Андерсон","c":"us","sk":0.78,"from":1981,"to":1986,"kd":"race","est":1,"note":"Победитель Reno 1983"},
+{"id":"p82_holm","n":"Скип Холм","c":"us","sk":0.87,"from":1981,"to":2000,"kd":"race","note":"Победитель Reno 1981, 1984, 2000 (далее 2002–2003) на P-51 «Dago Red»"},
+{"id":"p82_weeks","n":"Кермит Уикс","c":"us","sk":0.81,"from":1981,"to":1988,"kd":"aero","est":1,"note":"Чемпион США по пилотажу 1983 и 1985"},
+{"id":"p82_hinds","n":"Брюс Хайндс","c":"us","sk":0.87,"from":1982,"to":1991,"kd":"test","fm":"Northrop","note":"Главный лётчик-испытатель Northrop, первый полёт B-2 17 июля 1989"},
+{"id":"p82_mchenry","n":"Клинт Макгенри","c":"us","sk":0.87,"from":1982,"to":1989,"kd":"aero","note":"Трёхкратный чемпион США по пилотажу (1986, 1987, 1989)"},
+{"id":"p82_brickert","n":"Рик Брикерт","c":"us","sk":0.81,"from":1984,"to":1990,"kd":"race","est":1,"note":"Победитель Reno 1986, второй в 1987 на Sea Fury «Dreadnought»"},
+{"id":"p82_jyeager","n":"Джина Йегер","c":"us","sk":0.94,"from":1984,"to":1989,"kd":"record","est":1,"note":"Второй пилот «Вояджера» в кругосветном перелёте 1986 года"},
+{"id":"p82_rutan","n":"Дик Рутан","c":"us","sk":0.94,"from":1984,"to":1989,"kd":"record","est":1,"note":"Пилот «Вояджера», первого кругосветного перелёта без посадки и дозаправки (14–23 декабря 1986)"},
+{"id":"p82_wagstaff","n":"Пэтти Вагстафф","c":"us","sk":0.87,"from":1985,"to":1996,"kd":"aero","note":"Первая женщина — чемпионка США по пилотажу (1991–1993)"},
+{"id":"p82_ferguson","n":"Дэйв Фергюсон","c":"us","sk":0.82,"from":1987,"to":1994,"kd":"test","fm":"Lockheed","est":1,"note":"Совершил первый полёт YF-22 29 сентября 1990"},
+{"id":"p82_cashman","n":"Джон Кэшман","c":"us","sk":0.87,"from":1990,"to":1996,"kd":"test","fm":"Boeing","note":"Командир первого полёта Boeing 777 (12 июня 1994), главный лётчик программы"},
+{"id":"p82_penney","n":"Джон Пенни","c":"us","sk":0.9,"from":1992,"to":1999,"kd":"race","est":1,"note":"Победитель Reno 1994 на Rare Bear, пилотировал его в середине 1990-х"},
+{"id":"p82_metz","n":"Пол Мец","c":"us","sk":0.89,"from":1994,"to":2001,"kd":"test","fm":"Lockheed Martin","est":1,"note":"Главный лётчик-испытатель, первый полёт F-22 7 сентября 1997"},
+{"id":"p82_hakala","n":"Диана Хакала","c":"us","sk":0.84,"from":1995,"to":2000,"kd":"aero","est":1,"note":"Чемпионка США по пилотажу 1997"},
+{"id":"p82_pardue","n":"Говард Пардью","c":"us","sk":0.82,"from":1995,"to":2003,"kd":"race","est":1,"note":"Пилот Sea Fury на Reno 1997–2000"},
+{"id":"p82_chambliss","n":"Кирби Чемблисс","c":"us","sk":0.84,"from":1996,"to":2001,"kd":"aero","est":1,"note":"Чемпион США по пилотажу Unlimited 1998"},
+{"id":"p82_lockwood","n":"Брюс Локвуд","c":"us","sk":0.87,"from":1996,"to":2002,"kd":"race","est":1,"note":"Победил в Reno Gold 1998 и 1999 на «Dago Red»"},
+{"id":"p82_dwelle","n":"Том Двелл","c":"us","sk":0.82,"from":1997,"to":2003,"kd":"race","est":1,"note":"Пилот гоночного Sea Fury «Critical Mass», второй в Reno 2000"},
+{"id":"p82_jackson","n":"Мэтт Джексон","c":"us","sk":0.83,"from":1997,"to":2003,"kd":"race","est":1,"note":"Пилот P-51 «Voodoo» (в 2000), в 1999 — Rare Bear"},
+{"id":"p82_sanders","n":"Брайан Сандерс","c":"us","sk":0.82,"from":1997,"to":2003,"kd":"race","est":1,"note":"Пилот Sea Fury «Dreadnought», второй в Reno Gold 1999"}];
+const AIR_PIL82_EXT={"udet":{"to":1934,"kd":"aero"},"debernardi":{"to":1941,"kd":"test"},"gromov":{"to":1941,"kd":"test"},"doolittle":{"to":1932,"kd":"race"}};
+const AIR_FEM82=["p82_boucher","p82_hilsz","p82_bastie","p82_auriol","p82_genin","p82_maunoury","p82_bach","p82_reitsch","p82_grizodubova","p82_osipenko","p82_raskova","p82_savitskaya","p82_leonova","p82_yaikova","p82_nemkova","p82_makagonova","p82_adabash","p82_sergeeva","p82_kapanina","p82_parkkyungwon","p82_cochran","p82_thaden","p82_jyeager","p82_noyes","p82_gaffaney","p82_stewart","p82_wagstaff","p82_hakala","p82_ajohnson","p82_wbrown","p82_britten","p82_odonnell"];
 
 /* ================= 0.80, блок 5 (ТЗ 8.29): НОВЫЕ КЛАССЫ ДВУХКОЛЁСНЫХ — «МОТОРОЛЛЕР» И «МОПЕД» =================
    Слово автора (Хонда, 1954 год): «Rabbit и Silver Pigeon — мотороллеры, а в игре у них один класс с мотоциклом».
@@ -9188,7 +9578,7 @@ function airTestApply(s,md,P,kind,o){o=o||{};const A=s.air,t=tNow(s),st=airStats
     res={kind:'flaw',text:`${o.eng?`В воздухе отказал мотор${o.eng==='мотор разбит'?' — разбит':o.eng==='лопнул бензопровод'?' — лопнул бензопровод':''}; посадка — с планирования, без тяги. `:''}«${md.name}» ${o.self?'слушается и садится, но на земле механики качают головами':'взлетел, но тянет хуже расчёта'}: мотор перегревается, полотно на крыле «дышит». Скорость — ${Math.round(airStats(md,t).v)} км/ч вместо ${Math.round(st.v)}. Доводка — месяц в авиацехе.`};}
   else{md.vk=Math.round((0.97+Math.random()*0.06+Math.min(0.02,(A.flights||0)*0.002)+(o.prog?0.01*o.prog:0))*1000)/1000;md.flown=1;md.status=md.role==='race'?'race':'proto';A.fame=Math.min(100,A.fame+(o.self?3:2)+(o.prog>=0.8?1:0));
     const s2=airStats(md,t),who=P.hero?'Вы':capF(P.n),fem=airFem(P),v=P.hero?'подняли':fem?'подняла':'поднял',was=P.hero?'пробыли':fem?'пробыла':'пробыл';
-    res={kind:'ok',text:o.self?`${who} ${v} «${md.name}» в воздух${o.secs?` и ${was} в нём ${o.secs>=120?Math.round(o.secs/60)+' мин':Math.round(o.secs)+' с'}`:''}. ${o.hard?'Посадка жёсткая, но шасси выдержало. ':'Посадка — мягкая, на три точки. '}Механики снимают показания: скорость ${Math.round(s2.v)} км/ч, подъём на 1000 м за ${s2.t1k<60?s2.t1k.toFixed(1).replace('.',',')+' мин':'—'}, потолок ${fmtN(Math.round(s2.ceil/100)*100)} м.`:
+    res={kind:'ok',text:o.self?`${who} ${v} «${md.name}» в воздух${o.secs?` и ${was} в нём ${o.secs>=120?Math.round(o.secs/60)+' мин':Math.round(o.secs)+' с'}`:''}. ${o.hard?'Посадка жёсткая, но шасси выдержало. ':o.tric?'Посадка — мягкая. ':'Посадка — мягкая, на три точки. '}Механики снимают показания: скорость ${Math.round(s2.v)} км/ч, подъём на 1000 м за ${s2.t1k<60?s2.t1k.toFixed(1).replace('.',',')+' мин':'—'}, потолок ${fmtN(Math.round(s2.ceil/100)*100)} м.`:
       `${who} ${v} «${md.name}» после ${Math.round(40+s2.vs*1.2)} метров разбега. Круг над полем, вираж, посадка — без единой поломки. Скорость ${Math.round(s2.v)} км/ч, подъём на 1000 м за ${s2.t1k<60?s2.t1k.toFixed(1).replace('.',',')+' мин':'—'}, потолок ${fmtN(Math.round(s2.ceil/100)*100)} м.`};}
   return res;}
 function airFlightNews(s,md,res){const ch=[];if(res.kind!=='crash'&&md.role!=='race'&&md.status==='proto')ch.push([`В серию (оснастка ${money(airToolCost(s,md))})`,'air:prod:'+md.id]);
@@ -36995,12 +37385,12 @@ function flStep(ac,dt){if(ac.crash)return;if(ac.heli){flHeli80(ac,dt);return;}/*
   // подушка у земли: индуктивное сопротивление меньше, когда до земли меньше размаха
   const gb=Math.max(0.5,agl)/ac.gr.span,ge=gb<1?(16*gb*gb)/(1+16*gb*gb):1;
   // винт на малом газу «мельница» — тормозит (крутое планирование без мотора)
-  const CD=A.cd0*(typeof airMachK==='function'?airMachK(A,V,rho):1)*(1+ac.dmg.wing*0.6+ac.dmg.tail*0.3)+CL*CL/(Math.PI*A.ar*A.e)*ge+1.25*Math.pow(Math.sin(al),2)*sw+0.5*Math.pow(Math.sin(be),2)+(pw<0.2?ac.gr.propA*0.22*(1-pw/0.2)/S:0)+(ac.cdX||0)+flp*0.06/* 0.80: тормозные щитки и закрылки */;
+  const CD=A.cd0*(typeof airMachK==='function'?airMachK(A,V,rho):1)*(1+ac.dmg.wing*0.6+ac.dmg.tail*0.3)+CL*CL/(Math.PI*A.ar*A.e)*ge+1.25*Math.pow(Math.sin(al),2)*sw+0.5*Math.pow(Math.sin(be),2)+(pw<0.2?ac.gr.propA*0.22*(1-pw/0.2)/S:0)+(ac.cdX||0)+(ac.cdL82||0)+flp*0.06/* 0.80: тормозные щитки и закрылки */;
   let ld=v3x(vh,ac.rt);const ll=l3(ld)||1;ld=[ld[0]/ll,ld[1]/ll,ld[2]/ll];
   const T=pw>0?airThrust(A,Math.max(0,u),h,pw)*(FL.wx?FL.wx.sig:1):0;
   const Lf=qd*S*CL,Df=qd*S*CD,Yf=-qd*S*0.25*Math.sin(be);
   const F=[ld[0]*Lf-vh[0]*Df+ac.rt[0]*Yf+ac.fw[0]*T,ld[1]*Lf-vh[1]*Df+ac.rt[1]*Yf+ac.fw[1]*T-m*FLG,ld[2]*Lf-vh[2]*Df+ac.rt[2]*Yf+ac.fw[2]*T];
-  ac.n=(Lf*d3(ld,ac.up))/(m*FLG);ac.stall=Math.abs(al)>ac.as?1:0;ac.T=T;ac.L=Lf;ac.D=Df;
+  ac.n=(Lf*d3(ld,ac.up))/(m*FLG);ac.stall=Math.abs(al)>ac.as?1:0;ac.stT82=ac.stall&&!ac.gnd?(ac.stT82||0)+dt:0;/* 0.82 (82.24): «СРЫВ!» — когда крыло сорвалось дольше трети секунды, а не на порыве */ac.T=T;ac.L=Lf;ac.D=Df;
   if(ac.gnd){flGround(ac,dt,F,Lf,ld,Df,T,pw,qd,V);flBurn(ac,dt,pw,run);return;}
   const a=[F[0]/m,F[1]/m,F[2]/m];
   // ---- вращение: нос идёт за траекторией, ручка добавляет угол атаки; крен — скорость крена; нос — по потоку
@@ -37012,7 +37402,7 @@ function flStep(ac,dt){if(ac.crash)return;if(ac.heli){flHeli80(ac,dt);return;}/*
   // отклонённой всё время. Режим «ручка держит» (c.hold): отпустили — аэроплан идёт, как шёл: тот же наклон траектории, тот же крен.
   // У самой посадочной скорости лётчик всё же опускает нос сам — висеть на срыве он не станет.
   let gRef=0;if(c.hold){if(Math.abs(c.sy)>=0.12||ac.gh==null)ac.gh=gam;if(V<ac.Vs*1.2&&ac.gh>0)ac.gh=Math.max(0,ac.gh-dt*0.15);if(V<ac.Vs*1.04&&ac.gh>-0.06)ac.gh=Math.max(-0.06,ac.gh-dt*0.1);gRef=clamp(ac.gh,-1.3,1.3);}else ac.gh=null;
-  const aLvl=clamp(ac.a0+m*(FLG*Math.cos(gam)-0.45*Math.max(8,V)*(gam-gRef))/cphi/Math.max(1,qd*S*ac.CLa),ac.an,ac.as-0.015);
+  const aLvl=clamp(ac.a0+m*(FLG*Math.cos(gam)-0.45*Math.max(8,V)*(gam-gRef))/cphi/Math.max(1,qd*S*ac.CLa*(1+(ac.flapL82||0))),ac.an,ac.as-0.015);
   let aCmd;if(c.aCmd!==undefined&&c.aCmd!==null)aCmd=clamp(c.aCmd,ac.an,ac.as+D.stall);
   else{if(Math.abs(c.sy)<0.12)ac.tr+=(aLvl-ac.tr)*Math.min(1,dt*ac.trimK);aCmd=c.sy>=0?ac.tr+c.sy*(ac.as+D.stall-ac.tr):ac.tr+c.sy*(ac.tr-ac.an-0.02);}
   // 0.40: на «Юном» и «Лёгкой» лётчик не даёт крылу сорваться с ручки: угол атаки — не выше критического с запасом, и чем быстрее
@@ -37147,7 +37537,7 @@ function flAuto(ac,o){const c=ac.ctl,V=Math.max(4,ac.V),W=flW();
   if(ac.gnd){c.aCmd=null;c.thr=o.thr===undefined?1:o.thr;const e=angWrap(hdg-flHdg(ac));c.sx=clamp(e*2,-1,1);c.sy=ac.V>ac.Vs*1.12?0.85:ac.V>ac.Vs*0.6?-0.4:0;return;}
   // 0.49: крен автопилота — по запасу скорости: в вираже скорость срыва растёт (Vs/√cos φ), у самой посадочной скорости лётчик кренит едва-едва.
   // Истребителю в бою (edge) предел не ставим — он сам знает, что делает
-  const psi=flHdg(ac),e=angWrap(hdg-psi),bm=o.edge?(o.bank||0.6):Math.min(o.bank||0.6,Math.max(0.15,Math.acos(clamp(Math.pow(1.1*ac.Vs/V,2),0,1)))),phi=flBank(ac);
+  const psi=flHdg(ac),e=angWrap(hdg-psi),bm=o.edge?(o.bank||0.6):Math.min(o.bank||0.6,Math.max(0.15,Math.acos(clamp(Math.pow(1.1*ac.Vs/V,2)/(1+(ac.flapL82||0)),0,1)))),phi=flBank(ac);
   const aglB=ac.p[1]-Math.max(0,W.H(ac.p[0],ac.p[2])),bmL=o.edge?bm:bm*clamp((aglB-4)/21,0.12,1);/* 0.61: у самой земли лётчик не кренит круто — крыло цепляло землю на развороте */
   const phiT=clamp(e*1.7,-bmL,bmL);c.sx=clamp((phiT-phi)*2.4-ac.w[0]*0.3,-1,1);c.lvl=false;
   const gam=Math.asin(clamp(ac.v[1]/Math.max(1,l3(ac.v)),-1,1)),cmax=Math.max(0.03,Math.min(0.35,(ac.st.climb/60)/V*0.9));
@@ -37161,14 +37551,14 @@ function flAuto(ac,o){const c=ac.ctl,V=Math.max(4,ac.V),W=flW();
   // скорость не ниже 1,3 посадочной: на малой скорости нос — ниже
   // 0.49: у аэропланов 1909–1911 годов наибольшая скорость — всего 1,2–1,35 посадочной: «не ниже 1,3» им не по силам, автопилот опускал нос до самой земли.
   // Запас — не больше девяти десятых от наибольшей скорости (но не меньше 1,08 посадочной)
-  const vmin=ac.Vs*(o.vmin||flVminK(ac));if(V<vmin&&agl>floor*0.5)gT=Math.min(gT,gam-(vmin-V)*0.03);
+  const vmin=ac.Vs*(o.vmin||flVminK(ac));if(V<vmin&&agl>floor*0.5)gT=Math.min(gT,Math.max(gam-(vmin-V)*0.03,-Math.max(0.16,o.dive||0)));/* 0.82 (82.24): нос вниз — не круче 9°: раньше поправка копилась, и тяжёлая машина на автопилоте уходила в пике */
   // угол атаки: нормальная перегрузка, чтобы траектория шла к нужному наклону, с поправкой на крен
-  const rho=RHO0*airSig(ac.p[1]),qd=0.5*rho*V*V,den=Math.max(1,qd*ac.A.S*ac.CLa),nv=(V*1.2*(gT-gam)+FLG*Math.cos(gam))/Math.max(0.35,Math.cos(phi));
+  const rho=RHO0*airSig(ac.p[1]),qd=0.5*rho*V*V,den=Math.max(1,qd*ac.A.S*ac.CLa*(1+(ac.flapL82||0))),nv0=V*1.2*(gT-gam)+FLG*Math.cos(gam),nv=(o.edge?nv0:clamp(nv0,0.2*FLG,2.4*FLG))/Math.max(0.35,Math.cos(phi));
   c.aCmd=clamp(ac.a0+ac.m*nv/den,ac.an+0.02,ac.as-(o.edge?0.005:0.03)-((ac.dif||FLY_DIF0).stall<0.02?0.01:0));c.sy=0;/* 0.40: на лёгких уровнях автопилот держит запас до срыва */
   if(o.spd!==undefined)c.thr=clamp(0.55+(o.spd-ac.V)*0.12,0,1);else c.thr=o.thr===undefined?1:o.thr;}
 /* ---------- 0.38: посадка лётчиком («Сесть»): выход на дальнюю точку, глиссада 4° на круг, выравнивание у земли, пробег ----------
    A — центр поля [x,z], gy — его высота. Состояние — в ac.ld; возвращает 'ip' | 'final' | 'flare' | 'roll' | 'done' */
-function flAutoLand(ac,A,gy,dt){const W=flW();let L=ac.ld;const dx=ac.p[0]-A[0],dz=ac.p[2]-A[1],d=Math.hypot(dx,dz);
+function flAutoLand(ac,A,gy,dt){if(A.rw82)return flAutoLand82(ac,A.rw82,dt);/* 0.82 (82.20): есть полоса — заход по её оси (41l2-land82.js) */const W=flW();let L=ac.ld;const dx=ac.p[0]-A[0],dz=ac.p[2]-A[1],d=Math.hypot(dx,dz);
   // 0.49: дальняя точка — по скорости аэроплана (минута лёта: 700 м у машины 1909 года, 1900 м у быстрой), высота над ней — по глиссаде.
   // Раньше все уходили на 1900 м и 130 м: слабый аэроплан туда не добирался и назад шёл ниже глиссады
   if(!L){const u=d>50?[dx/d,dz/d]:[0,1],R=clamp(ac.Vs*60,600,ac.Vs>32?2800:1900);/* 0.61: быстрой машине — прямая длиннее */L=ac.ld={st:d>R*0.75&&ac.p[1]<gy+d*Math.tan(0.07)+120?'final':'ip',u,R,/* 0.61: издалека сразу на прямую — только если не выше глиссады; иначе сначала к дальней точке, терять высоту */hIP:Math.max(40,R*Math.tan(0.07)),ip:[A[0]+u[0]*R,A[1]+u[1]*R],t:0};}
@@ -37217,7 +37607,7 @@ function flKinAxes(k){const s=Math.sin(k.psi),c=Math.cos(k.psi),cp=Math.cos(k.pi
 
 // 0.80, блок 10 (ТЗ 8.13): закрылки — выпущены вручную (кнопка «Закрылки»), а у машин с закрылками (монопланы с 1935 года) лётчик выпускает
 // их на взлёте и посадке сам: у земли и на малой скорости — четверть прибавки подъёмной силы. Полоса — бетон, а не трава (FW.rw80 — 49j-air3d.js)
-function flFlap80(ac,V,agl){if(ac.flapK>0)return ac.flapK;return ac.flapAuto&&V<ac.Vs*1.5&&agl<300?0.25:0;}
+function flFlap80(ac,V,agl){if(ac.flapK>0||ac.flapL82>0)return Math.max(ac.flapK||0,ac.flapL82||0);/* 0.82 (82.24): посадочные закрылки — 41l2-land82.js */if(ac.fl82&&ac.flapAuto)return 0.25*clamp((1.6-V/ac.Vs)/0.15,0,1);/* 0.82 (82.24): на испытании закрылки держит скорость, а не высота: раньше на 300 м они пропадали разом — тяжёлая машина срывалась на ровном месте */return ac.flapAuto&&V<ac.Vs*1.5&&agl<300?0.25:0;}
 function flOnRw80(x,z){if(FL.rwSim80)return true;const R=typeof FW!=='undefined'&&FW&&FW.rw80;if(!R)return false;for(const r of R)if(Math.abs(x-r.x)<r.hw&&Math.abs(z-r.z)<r.hl)return true;return false;}
 
 /* ---------- 0.80, блок 10 (ТЗ 4.15): ПОЛЁТ НА ВЕРТОЛЁТЕ ----------
@@ -37233,7 +37623,7 @@ function flHeli80(ac,dt){const W=flW(),m=ac.m,c=ac.ctl,gy=Math.max(W.H(ac.p[0],a
   const pT=-clamp(c.sy,-1,1)*0.44,rT=clamp(c.sx,-1,1)*0.6;H.p+=(pT-H.p)*Math.min(1,dt*2.4);H.r+=(rT-H.r)*Math.min(1,dt*2.6);
   const Vh=Math.hypot(ac.v[0],ac.v[2]);H.y+=(c.rd*0.9+Math.sin(H.r)*Math.min(1,Vh/15)*0.7)*dt*(ac.gnd?0:1);
   const cy=Math.cos(H.y),sy=Math.sin(H.y),cp=Math.cos(H.p),sp=Math.sin(H.p),cr=Math.cos(H.r),sr=Math.sin(H.r);
-  const fw0=[sy,0,cy],rt0=[cy,0,-sy];ac.fw=v3n([fw0[0]*cp,-sp,fw0[2]*cp]);ac.up=v3n([fw0[0]*sp*cr+rt0[0]*(-sr),cp*cr,fw0[2]*sp*cr+rt0[2]*(-sr)]);ac.rt=v3x(ac.up,ac.fw);
+  const fw0=[sy,0,cy],rt0=[cy,0,-sy];ac.fw=v3n([fw0[0]*cp,-sp,fw0[2]*cp]);ac.up=v3n([fw0[0]*sp*cr+rt0[0]*sr,cp*cr,fw0[2]*sp*cr+rt0[2]*sr]);/* 0.82: ручка вправо — винт кренится вправо; раньше машина поворачивала вправо, а сносило её влево */ac.rt=v3x(ac.up,ac.fw);
   const T=pw*1.35*m*FLG,kD=1.35*m*FLG*Math.sin(0.44)/(vmax*vmax);
   const F=[ac.up[0]*T-ac.v[0]*Math.hypot(...ac.v)*kD,ac.up[1]*T-m*FLG-ac.v[1]*Math.abs(ac.v[1])*kD*4,ac.up[2]*T-ac.v[2]*Math.hypot(...ac.v)*kD];
   if(ac.gnd){if(F[1]<=0){ac.v=[0,0,0];ac.p[1]=gy+flHcg(ac,0);flBurn(ac,dt,pw,run);ac.V=0;ac.Vg=0;return;}ac.gnd=0;ac.lift=(ac.lift||0)+1;ac.liftT=ac.t;}
@@ -37241,6 +37631,87 @@ function flHeli80(ac,dt){const W=flW(),m=ac.m,c=ac.ctl,gy=Math.max(W.H(ac.p[0],a
   const h0=gy+flHcg(ac,0);if(ac.p[1]<=h0){const hard=ac.v[1]<-3||Vh>10||Math.abs(H.r)>0.35;ac.p[1]=h0;if(hard){flCrash(ac,ac.v[1]<-3?'вертолёт ударился о землю':'вертолёт опрокинулся на посадке');return;}ac.v=[0,0,0];ac.gnd=1;H.p=0;H.r=0;}
   const ob=W.obst?W.obst(ac.p[0],ac.p[1],ac.p[2],ac.gr.span*0.4):null;if(ob&&!ac.gnd){flCrash(ac,ob);return;}
   flBurn(ac,dt,pw,run);}
+
+/* ================= 0.82 · авиация: ПОСАДКА НА ПОЛОСУ, СКОРОСТЬ СВАЛИВАНИЯ, ТЯЖЁЛЫЕ МАШИНЫ (82.20, 82.24) =================
+   Слово автора 17 декабря: «Сел не на ВПП; пусть автопилот старается садиться верно», «Посадка крайне сложная на бомбардировщике».
+   Было: автопилот посадки (flAutoLand, 0.38–0.61) шёл с любой стороны к кругу посреди поля — так садились в 1910-х; полосы он не знал.
+   Тяжёлая машина на чистом крыле кружила на 340 км/ч, а «Мала скорость» и «СРЫВ!» считались от скорости срыва без закрылков.
+   Стало:
+     • flAutoLand82 — заход по схеме: параллельно полосе против посадочного курса → разворот на прямую → глиссада 3° (у тихоходов 4°) → выравнивание →
+       касание в первой трети → пробег по оси с тормозами. Торец — против ветра и там, где подход чище; неустойчивый заход — второй круг;
+     • закрылки выпускаются на заходе полностью: прибавка подъёмной силы — по эпохе (FLAP82), убираются на земле и при уходе;
+     • скорость сваливания сейчас (flVs82) — по весу, закрылкам, высоте и крену; от неё — предупреждение «Мала скорость» за 12 %;
+     • тяжёлая машина (flHeavy82): лётчик не тянет ручку за срыв, крен больше 35° — предупреждение, а не падение. */
+/* прибавка подъёмной силы полностью выпущенных закрылков (доля от чистого крыла) — оценка по наибольшему Cy: щитки 1930-х — +0,35 (B-29: около 2,2–2,4);
+   щелевые закрылки 1945–1959 годов — +0,45 (Boeing 707 — около 2,2–2,5); с предкрылками и трёхщелевыми с 1960 года у тяжёлых — +0,6 (Boeing 727, 747 — 2,5–2,8) */
+function flapLand82(ac){if(!ac.flapAuto||ac.heli)return 0;const y=ac.y;return y<1945?0.35:y<1960?0.45:flHeavy82(ac.md,ac.st)?0.6:0.45;}
+// тяжёлая машина: бомбардировщик, лайнер, транспортный от 4,5 т и любая не истребитель от 15 т
+function flHeavy82(md,st){if(!md||!st||st.A&&st.A.P&&st.A.P.f.heli)return false;const W=st.W||0;return W>=4500&&['bomb','pax','mail','cargo'].includes(md.role)||W>=15000&&!['fight','race','sport','train'].includes(md.role);}
+// скорость сваливания (истинная, м/с): по весу сейчас, закрылкам, плотности воздуха и крену (load — перегрузка виража; undefined — по крену)
+function flVs82(ac,flp,load){if(ac.heli)return 0;const h=Math.max(0,ac.p[1]),agl=h-Math.max(0,flW().H(ac.p[0],ac.p[2])),f=flp===undefined?flFlap80(ac,ac.V,agl):flp,n=load===undefined?(ac.gnd?1:1/Math.max(0.26,Math.cos(flBank(ac)))):load;
+  return ac.Vs*Math.sqrt(ac.m/ac.A.W/(1+f)*n/airSig(h));}
+// полоса под посадку: своя запись аэродрома {x, z, hw, hl} у точки at (или null — поле, вода, авианосец)
+function rwAt82(at){const R=typeof FW!=='undefined'&&FW&&FW.rw80;if(!R)return null;for(const r of R)if(Math.hypot(r.x-at[0],r.z-at[1])<60)return {x:r.x,z:r.z,hw:r.hw,hl:r.hl,y:at[2]!==undefined?at[2]:Math.max(0,flW().H(r.x,r.z))};return null;}
+// координаты полосы: st — вдоль посадочного курса от торца (0 — порог), xt — вбок (вправо +), dir = +1 (курс 0°) или −1 (180°)
+function rwPos82(R,p,dir){return {st:(p[2]-R.z)*dir+R.hl,xt:(p[0]-R.x)*dir};}
+// торец: против ветра; где подход закрыт склоном — другой; без ветра — тот, к которому ближе
+function rwDir82(R,p){const W=flW(),w=FL.wx?FL.wx.w0:FL.wind||[0,0,0];const sc=dir=>{let q=-w[2]*dir;for(let d=200;d<=3000;d+=200){const h=W.H(R.x,R.z-dir*(R.hl+d))+30-(R.y+d*0.052);if(h>0)q-=Math.min(6,h*0.15);}if(p)q+=(p[2]-R.z)*dir<0?0.6:0;return q;};return sc(1)>=sc(-1)?1:-1;}
+// глиссада: 3° (4° у тихоходов); перед торцом холм — круче, но не больше 5°
+function rwGlide82(R,dir,g0){const W=flW();let g=g0;for(let d=150;d<=3000;d+=150){const h=Math.max(0,W.H(R.x,R.z-dir*(R.hl+d)))+18-R.y;if(h>0)g=Math.max(g,h/(d+60));}return Math.min(g,Math.max(g0,0.087));}
+// точка, куда идёт глиссада: выравнивание съедает около полутора секунд полёта
+function rwAim82(RL,vA){return clamp(RL*0.1,30,300)-vA*1.1;}
+// длина посадки от порога до остановки: заход 1,3 скорости сваливания, выравнивание, торможение
+function ldDist82(md,y){const ac=flCraft(md,y,{rnd:()=>0.5});if(ac.sea||ac.heli)return 0;const v=ac.Vs*1.3/Math.sqrt(1+flapLand82(ac));return Math.round((v*4+v*v*0.94/(2*(ac.brakes?2.7:1.1)))/10)*10;}
+/* заход по схеме. R — полоса; o.pass — не садиться, а пройти над полосой на этой высоте (м). Состояние — в L; L.st: 'down' → 'base' → 'final' → 'flare' → 'roll' → 'done', 'go' — второй круг */
+function flPat82(ac,R,L,dt,o){o=o||{};const c=ac.ctl,g0=R.y+flHcg(ac,ac.gr.gp>0.05?ac.gr.gp*0.6:0.05),heavy=flHeavy82(ac.md,ac.st),W=flW();
+  if(!L.dir){L.gs=0;L.dir=o.dir||rwDir82(R,ac.p);L.st='down';L.t=0;L.it=0.4;}
+  const dir=L.dir,q=rwPos82(R,ac.p,dir),h=ac.p[1]-g0,hr=dir>0?0:Math.PI,ws=FL.wx?FL.wx.ws:0,k0=Math.sqrt(ac.m/ac.A.W/airSig(Math.max(0,ac.p[1]))),vmx=ac.st.v/3.6;L.t+=dt;
+  const fl=flapLand82(ac),vA=Math.min(ac.Vs*k0*1.3/Math.sqrt(1+fl)+Math.min(4,ws*0.35),Math.max(vmx*0.88,ac.Vs*1.08)),vP=Math.min(ac.Vs*k0*(ac.flapAuto?1.38:1.45)*(o.pass?1.06:1),vmx*0.92),
+    phi=heavy?0.44:0.55,Rt=vP*vP/(FLG*Math.tan(phi)),gs=L.gs||(L.gs=rwGlide82(R,dir,vA>38?0.0524:0.07)),Df=clamp(vA*38,700,4200),hP=Math.max(o.pass||0,Math.min(Df*gs,170),heavy?110:55);
+  const trk=Math.hypot(ac.v[0],ac.v[2])>3?Math.atan2(ac.v[0],ac.v[2]):flHdg(ac),fly=(track,alt,spd,x)=>{const e=angWrap(track-trk);flAuto(ac,Object.assign({hdg:flHdg(ac)+e,alt,bank:phi,vmin:Math.min(spd*0.93,flVs82(ac,undefined,1)*1.14)/ac.Vs,floor:Math.min(45,hP*0.6),dive:clamp(0.16-(ac.V/spd-1.1)*0.4,0.035,0.16)},x||{}));
+    // газ: держит скорость сам (с накоплением) — 0,55 «по умолчанию» реактивному много, а слабому мотору мало
+    const acc=(ac.V-(L.v0===undefined?ac.V:L.v0))/Math.max(1e-3,dt);L.v0=ac.V;L.ac=(L.ac||0)+(acc-(L.ac||0))*Math.min(1,dt*2);const ev=spd-ac.V,low=clamp((alt-ac.p[1])*0.012,-0.1,0.35);
+    L.it=clamp(L.it+(ev*0.02-L.ac*0.03)*dt*3,0,1);c.thr=clamp(L.it+ev*0.09-L.ac*0.12+low,0,1);const br=ac.y>=1935&&(heavy||ac.P.e.jet)&&ac.V>spd*1.1;L.br=clamp((L.br||0)+(br?dt:-dt),0,1);},
+    flap=(v)=>{ac.flapL82=clamp((ac.flapL82||0)+clamp(v-(ac.flapL82||0),-dt*0.12,dt*0.08),0,1);};
+  const cd=()=>{ac.cdL82=(L.br||0)*0.045+Math.max(0,(ac.flapL82||0)-0.25)*0.12;};
+  // к оси: прямой угол вдали, плавное касание оси вблизи — без перелёта (дуга радиусом 1,4 радиуса виража)
+  const toAxis=()=>{const a=Math.abs(q.xt),far=Math.acos(clamp(1-a/(1.5*Rt),0,1)),near=a/(vA*4.5);return hr-Math.sign(q.xt)*Math.min(far,near);};
+  if(ac.gnd){flap(0);ac.flapL82=Math.max(0,(ac.flapL82||0)-dt*0.8);ac.cdL82=ac.flapAuto?0.06:0;c.aCmd=null;c.thr=0;c.lvl=false;c.hold=0;c.rd=0;c.sy=ac.gr.gp>0.05&&(ac.Vg||0)>6?0.6:0;c.brk=ac.brakes&&(ac.Vg||0)>3?1:0;
+    const e=angWrap(hr-clamp(q.xt/70,-0.14,0.14)-flHdg(ac));c.sx=(ac.Vg||0)>2?clamp(e*3,-1,1):0;L.st=(ac.Vg||0)<2.5?'done':'roll';if(L.st==='done')ac.cdL82=0;return L.st;}
+  c.rd=0;
+  if(L.st==='go'){flap(0.25);fly(hr,g0+hP+20,vP,{thr:1,bank:0.2,floor:30});c.thr=1;cd();if(h>hP*0.7&&ac.V>vP*0.95||L.t>40){L.st='down';L.t=0;}return L.st;}
+  if(L.st==='down'){flap(0.25);
+    if(!L.sd)L.sd=Math.abs(q.xt)>30?Math.sign(q.xt):(L.t<0.1&&trk!==undefined?(angWrap(trk-hr)>=0?1:-1):1);
+    const Lo=Math.max(2.3*Rt,450),ready=ac.V<vP*1.3&&h<hP+90;
+    // уже на прямой и далеко (подошли с подходящей стороны) — сразу к оси
+    if(q.st<-(Df+Rt*0.3)&&Math.abs(q.xt)<Lo*3&&(ready||q.st<-(Df+7000))){L.st='base';L.t=0;}
+    else{const e=q.xt-L.sd*Lo;fly(hr+Math.PI+Math.sign(e)*Math.min(1.25,Math.abs(e)/Rt),g0+hP,vP);cd();return L.st;}}
+  if(L.st==='base'){flap(o.pass?0.25:Math.min(fl,0.25+fl*0.4));const tr=toAxis(),late=q.st>-Df*0.5;fly(tr,g0+hP,o.pass?vP:vP*0.4+vA*0.6);cd();
+    if(Math.abs(q.xt)<Rt*0.35&&Math.abs(angWrap(trk-hr))<0.5&&!late){L.st='final';L.t=0;}else if(late){L.st='down';L.sd=Math.sign(q.xt)||1;L.t=0;}return L.st;}
+  /* прямая */
+  const RL=R.hl*2,aim=o.pass?0:rwAim82(RL,vA),glide=Math.max(0,(aim-q.st)*gs),hw=Math.max(0,h);
+  if(o.pass){flap(0.25);fly(toAxis(),g0+Math.max(o.pass,Math.min(hP,o.pass+glide)),vP,{floor:Math.min(o.pass*0.6,45)});cd();if(q.st>RL+200){L.st='down';L.dir=0;L.sd=0;}return L.st;}
+  flap(fl);
+  if(L.st==='final'){const dx=Math.abs(q.xt),off=Math.abs(angWrap(trk-hr));
+    // неустойчивый заход у земли — на второй круг (не больше трёх раз): сбоку, высоко, быстро или полоса уходит под нос
+    if((L.go||0)<3&&(h<45&&h>6&&(dx>R.hw*1.1||off>0.22||ac.V>vA*1.28)||q.st>aim-250&&h>glide+22||q.st>RL*0.3&&h>8)){L.go=(L.go||0)+1;L.st='go';L.t=0;return L.st;}
+    const sink=Math.max(0,-ac.v[1]),hF=clamp(sink*(heavy?2.6:2.2),3,16);
+    if(hw>hF||q.st<aim-900){const tgt=g0+Math.min(glide,hP)-(glide<hP?gs/0.012:0);fly(toAxis(),tgt,vA,{bank:h<40?0.22:phi,floor:q.st<-900?18:0,dive:0.11});cd();return L.st;}L.st='flare';L.t=0;}
+  // выравнивание: снижение гасится плавно, нос — по оси полосы (снос убирается педалями), газ убран
+  const sink=-ac.v[1],V=Math.max(4,ac.V),qd=0.5*RHO0*airSig(Math.max(0,ac.p[1]))*V*V*(FL.wx?FL.wx.sig:1),sT=clamp(0.55+hw*0.32,0.6,heavy?4:3.2);
+  const eh=angWrap(hr-clamp(q.xt/(vA*3),-0.12,0.12)-trk);flAuto(ac,{hdg:flHdg(ac)+eh,alt:ac.p[1]-0.6,thr:0,floor:0,edge:1,bank:hw>3?0.12:0.05});
+  c.rd=hw<5?clamp(angWrap(hr-flHdg(ac))*2.5,-1,1):0;c.aCmd=clamp(ac.a0+ac.m*(FLG+(sink-sT)*1.6)/Math.max(1,qd*ac.A.S*ac.CLa*(1+flFlap80(ac,ac.V,hw))),ac.an,ac.as-0.01);
+  c.thr=sink>sT+1.5&&ac.V<vA*0.92?0.5:0;cd();return L.st;}
+function flAutoLand82(ac,R,dt){let L=ac.ld;if(!L||!L.rw82)L=ac.ld={rw82:1};const st=flPat82(ac,R,L,dt);if(st==='done'){ac.flapL82=0;ac.cdL82=0;ac.ctl.rd=0;}return st;}
+// отпустили автопилот («Сам» → вручную): закрылки и щитки остаются за лётчиком-помощником — убираются на скорости
+function flFlapMan82(ac,on,dt){if(ac.heli||!ac.flapAuto||ac.gnd){ac.flapL82=Math.max(0,(ac.flapL82||0)-dt*0.8);ac.cdL82=0;return;}const v=ac.Vs*Math.sqrt(ac.m/ac.A.W),want=on&&ac.V<v*1.6?flapLand82(ac):on&&ac.V<v*1.9?0.25:0;
+  ac.flapL82=clamp((ac.flapL82||0)+clamp(want-(ac.flapL82||0),-dt*0.12,dt*0.08),0,1);ac.cdL82=Math.max(0,ac.flapL82-0.25)*0.12+(on&&ac.ctl.thr<0.2&&ac.V>v*1.45&&ac.y>=1935&&(ac.P.e.jet||flHeavy82(ac.md,ac.st))?0.045:0);}   // газ убран на заходе — тормозные щитки гасят лишнюю скорость
+/* ---------- вертолёт: лётчик ведёт к точке, висит и садится (раньше автопилот самолёта ему не подходил) ---------- */
+function flHeli82(ac,o){const c=ac.ctl,dx=o.x-ac.p[0],dz=o.z-ac.p[2],d=Math.hypot(dx,dz),hd=flHdg(ac),f=[Math.sin(hd),Math.cos(hd)],r=[f[1],-f[0]],gy=Math.max(0,flW().H(ac.p[0],ac.p[2])),h=ac.p[1]-gy-flHcg(ac,0);
+  c.aCmd=null;c.hold=0;const vmx=Math.min(o.spd||30,ac.st.v/3.6*0.6),vw=Math.min(vmx,Math.max(0,d-2)*0.16),ux=d>0.5?dx/d:0,uz=d>0.5?dz/d:0;
+  const ex=ux*vw-ac.v[0],ez=uz*vw-ac.v[2],ef=ex*f[0]+ez*f[1],er=ex*r[0]+ez*r[1];c.sy=clamp(-ef*0.1,-0.8,0.8);c.sx=clamp(er*0.09,-0.6,0.6);
+  c.rd=d>40?clamp(angWrap(Math.atan2(dx,dz)-hd)*1.2,-1,1):0;const land=o.land&&d<6&&Math.hypot(ac.v[0],ac.v[2])<2.5,hT=o.land?(land?-5:Math.max(8,Math.min(o.h||40,8+d*0.12))):o.h||25,vyT=land?-clamp(0.5+h*0.12,0.6,2.2):clamp((hT-h)*0.35,-3.5,5);
+  c.thr=clamp(1/1.35+(vyT-ac.v[1])*0.16,0,1);if(ac.gnd&&o.land)c.thr=0;return {d,h};}
 
 /* ================= 0.37: ПОЛЁТ В 3D — ЭКРАН, УПРАВЛЕНИЕ, КАМЕРА, ПРИБОРЫ =================
    Ручка — правый палец (к себе — нос вверх, вбок — крен), газ — левая шкала (вверх — больше). Отпустили ручку — аэроплан сам идёт ровно.
@@ -37304,7 +37775,7 @@ function flyQuitAsk(){if(!FL.on)return;const M=FL.mi;
   document.getElementById('fQ1').onclick=()=>{b.hidden=true;FL.paused=false;FLY.last=performance.now();};document.getElementById('fQ2').onclick=()=>{b.hidden=true;if(M&&M.quit)M.quit();else flyClose();try{save();render();}catch(_){errQuiet(_);}};}
 /* ---------- управление ---------- */
 function flyInput(dt){const me=FL.me,c=me.ctl,K=FLY.keys,st=FLY.st;if(me.crash)return;
-  if(FLY.landing){c.hold=0;return;}if(FLY.auto&&FL.mi&&FL.mi.auto){c.hold=0;FL.mi.auto(dt);return;}c.aCmd=null;c.lvl=!FLY.hold;c.hold=FLY.hold?1:0;
+  if(FLY.landing){c.hold=0;return;}if(FLY.auto&&FL.mi&&FL.mi.auto){c.hold=0;FL.mi.auto(dt);return;}if(typeof flFlapMan82==='function')flFlapMan82(me,!!(FL.mi&&FL.mi.ldg82&&FL.mi.ldg82()),dt);/* 0.82: закрылки на ручном заходе выпускает второй лётчик */c.aCmd=null;c.lvl=!FLY.hold;c.hold=FLY.hold?1:0;
   let sx=st.x,sy=st.y;const kx=(K.ArrowRight||K.KeyD?1:0)-(K.ArrowLeft||K.KeyA?1:0),ky=(K.ArrowDown||K.KeyS?1:0)-(K.ArrowUp||K.KeyW?1:0);
   FLY.kx=(FLY.kx||0)+(kx-(FLY.kx||0))*Math.min(1,dt*(kx?5:9));FLY.ky=(FLY.ky||0)+(ky-(FLY.ky||0))*Math.min(1,dt*(ky?4:9));if(Math.abs(FLY.kx)>0.01)sx=FLY.kx;if(Math.abs(FLY.ky)>0.01)sy=FLY.ky;
   const ex=v=>Math.sign(v)*Math.pow(Math.abs(v),1.25);c.sx=ex(sx);c.sy=ex(sy);c.rd=(K.KeyE?1:0)-(K.KeyQ?1:0);
@@ -37316,7 +37787,7 @@ function flWarpMax(){const M=FL.mi,me=FL.me;if(!M||!me)return 1;if(me.crash||M.o
 /* ---------- 0.39: «Долететь» — полёт досчитывается без ожидания, пока не случится что-то, что требует лётчика ---------- */
 // 0.40: «Сесть» — и по кнопке, и само у цели перелёта (автопилот подводит, лётчик садится); msg — что сказать
 function flyLandGo(msg){const M=FL.mi,$=id=>document.getElementById(id);if(!M||!M.land||FLY.landing)return false;
-  const at=M.landAt?M.landAt():[M.A[0],M.A[1],FW&&FW.S.A?FW.S.A.y:0];FLY.landing={at,fin:()=>M.land()};FLY.auto=false;const ba=$('fAuto');if(ba)ba.classList.remove('on');if(FL.me)FL.me.ld=null;
+  const at=M.landAt?M.landAt():[M.A[0],M.A[1],FW&&FW.S.A?FW.S.A.y:0];if(!M.sea&&!M.carrier&&M.kind!=='trial'&&FL.me&&!FL.me.heli&&!FL.me.sea&&typeof rwAt82==='function'){const R=rwAt82(at);if(R)at.rw82=R;}/* 0.82 (82.20): у поля есть полоса — садимся на неё, по оси */FLY.landing={at,fin:()=>M.land()};FLY.auto=false;const ba=$('fAuto');if(ba)ba.classList.remove('on');if(FL.me)FL.me.ld=null;
   FLY.warp=Math.min(FLY.warp,2);const bw=$('fWarp');if(bw)bw.textContent='×'+FLY.warp;flToast(msg||'Лётчик заходит на посадку','good');return true;}
 function flySkipStop(){const me=FL.me,M=FL.mi;if(!me||!M)return 'нет полёта';if(M.over)return '';if(me.crash)return 'авария';if(!me.eng.run)return 'мотор стоит';if(FLY.landing)return 'посадка';/* 0.40: у цели лётчик садится — смотрим */
   if(me.fuel/Math.max(1,me.fuelMax)<0.12)return 'бензин на исходе';if(me.dmg.eng>0.3)return 'мотор повреждён';if(M.foes&&M.foes.some(f=>!f.crash&&!f.down&&Math.hypot(f.p[0]-me.p[0],f.p[2]-me.p[2])<4000))return 'противник рядом';
@@ -37362,18 +37833,18 @@ function flyCam(dt){const me=FL.me,cv=G3.cv,asp=Math.max(0.3,(cv.clientWidth||1)
   const mb=FLY.cam===1?0:clamp((sp-40)/120,0,1)*0.03;return {eye,fw,up,rt,fov:vf,near,mb,cock:FLY.cam===1};}
 /* ---------- приборы ---------- */
 function flyHUD(dt,cam){FLY.hudT-=dt;const me=FL.me,M=FL.mi;flyMark(cam);if(FLY.hudT>0)return;FLY.hudT=0.12;
-  const $=id=>document.getElementById(id),W=FW,gy=W.S.A?W.S.A.y:0,V=me.V*3.6,alt=me.p[1]-gy,vs=me.v[1],hdg=((flHdg(me)*180/Math.PI)+360)%360,fuel=me.fuel/Math.max(1,me.fuelMax),stallW=!me.gnd&&(me.stall||V<me.Vs*3.6*1.12);
+  const $=id=>document.getElementById(id),W=FW,gy=W.S.A?W.S.A.y:0,V=me.V*3.6,alt=me.p[1]-gy,vs=me.v[1],hdg=((flHdg(me)*180/Math.PI)+360)%360,fuel=me.fuel/Math.max(1,me.fuelMax),stallW=!me.gnd&&!me.heli&&V<flVs82(me)*3.6*1.12/* 0.82 (82.24): по весу, закрылкам, высоте и крену */;
   const card=['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'][Math.round(hdg/45)%8];
   const vmax=me.st.v,ovs=me.ovs||0,wingD=me.dmg.wing||0;
   $('fIns').innerHTML=`<div class="${stallW||ovs===2?'bad':ovs===1?'warn':''}">СКОРОСТЬ<b>${Math.round(V)}</b><small>${ovs?'предел '+Math.round(vmax*1.3)+' км/ч':'км/ч'}</small></div><div>ВЫСОТА<b>${fmtN(Math.round(alt))}</b><small>м · ${vs>=0?'↑':'↓'}${Math.abs(vs).toFixed(1).replace('.',',')}</small></div>
     <div>КУРС<b>${Math.round(hdg)}°</b><small>${card}</small></div><div class="${me.eng.run?'':'bad'}">МОТОР<b>${me.eng.run?Math.round(me.thr*100)+'%':'стоп'}</b><small>${me.eng.run?(me.n>1.6?'перегрузка '+me.n.toFixed(1).replace('.',','):'бензин '+Math.round(fuel*100)+'%'):esc(me.eng.fail||'')}</small></div>${wingD>0.02?`<div class="${wingD>0.5?'bad':'warn'}">ПЛАНЕР<b>${Math.round((1-wingD)*100)}%</b><small>${wingD>0.5?'обшивка рвётся':'лонжероны'}</small></div>`:''}`;
   $('fThrI').style.height=Math.round(FLY.thrT*100)+'%';$('fThrK').textContent=Math.round((FLY.auto?me.thr:FLY.thrT)*100)+'%';
-  const w=$('fWarn');const wt=me.crash?'':me.stall&&!me.gnd?'СРЫВ!':stallW&&!me.gnd?'Мала скорость':ovs===2?'ОБШИВКА РВЁТСЯ — УБЕРИТЕ ГАЗ, РУЧКУ НА СЕБЯ':me.creak?'ТРЕЩАТ ЛОНЖЕРОНЫ':ovs===1?'ПРЕДЕЛЬНАЯ СКОРОСТЬ — ТРЯСКА':!me.eng.run&&!me.gnd?(flEngOpts(me).length?'Мотор стоит — попробуйте запустить или планируйте на посадку':'Мотор стоит — планируйте на посадку'):fuel<0.08&&!me.gnd?'Мало бензина':'';me.creak=0;w.hidden=!wt;w.textContent=wt;
+  const w=$('fWarn');const wt=me.crash?'':me.stT82>0.3&&!me.gnd&&!me.heli?'СРЫВ!':stallW?(Math.abs(flBank(me))>0.6?'Мала скорость для такого крена':'Мала скорость'):me.heavy82&&!me.gnd&&Math.abs(flBank(me))>0.62?`Крен ${Math.round(Math.abs(flBank(me))*57.3)}° — тяжёлой машине много`:ovs===2?'ОБШИВКА РВЁТСЯ — УБЕРИТЕ ГАЗ, РУЧКУ НА СЕБЯ':me.creak?'ТРЕЩАТ ЛОНЖЕРОНЫ':ovs===1?'ПРЕДЕЛЬНАЯ СКОРОСТЬ — ТРЯСКА':!me.eng.run&&!me.gnd?(flEngOpts(me).length?'Мотор стоит — попробуйте запустить или планируйте на посадку':'Мотор стоит — планируйте на посадку'):fuel<0.08&&!me.gnd?'Мало бензина':'';me.creak=0;w.hidden=!wt;w.textContent=wt;
   if(me.gnd&&!me.brakes&&me.Vg>8&&M&&!M.over&&FLY.landed!==1&&!FLY.landing&&!FLY.auto&&me.air>20&&me.ctl.thr<0.2){FLY.landed=1;flToast('Тормозов нет: ручку на себя — костыль пашет землю, газ долой');}
-  $('fBrake').hidden=!(me.brakes&&me.gnd&&!me.crash);$('fSkip').hidden=!(M&&M.auto&&!me.gnd&&!M.over&&!me.crash);flyEngPanel();
+  $('fBrake').hidden=!(me.brakes&&me.gnd&&!me.crash);$('fSkip').hidden=!(M&&M.auto&&!M.noSkip&&!me.gnd&&!M.over&&!me.crash&&!FLY.landing);/* 0.82: на посадке лишних кнопок нет */flyEngPanel();
   $('fClock').textContent=M&&M.clock?M.clock():'';if(M&&M.goal)$('fGoal').innerHTML=M.goal()+(FL.wx?'<em class="wx">'+wxLine(me)+'</em>':'');
   if(FL.wx){const r=$('fRain');r.hidden=!(FL.wx.rain>0.05);if(!r.hidden)r.style.opacity=(0.25+FL.wx.rain*0.6)*(cam.cock?1.2:1);const f=$('fFlash');f.style.opacity=FL.wx.flash>0?FL.wx.flash*0.55:0;}{const b=M&&M.board?M.board():'';$('fBoard').innerHTML=b;$('fBoard').hidden=!b;}/* 0.49: у задания без таблицы (первый полёт) в углу висела пустая серая плашка — или таблица прошлого полёта */
-  $('fAuto').hidden=!(M&&M.auto&&!me.gnd);$('fLand').hidden=!(M&&M.land&&(FLY.landing||M.canLand&&M.canLand()));$('fLand').textContent=FLY.landing?'Сам':'Сесть';$('fLand').classList.toggle('on',!!FLY.landing);$('fWarp').textContent='×'+FLY.warp;
+  $('fAuto').hidden=!(M&&M.auto&&!me.gnd&&!FLY.landing);$('fLand').hidden=!(M&&M.land&&(FLY.landing||M.canLand&&M.canLand()));$('fLand').textContent=FLY.landing?'Сам':'Сесть';$('fLand').classList.toggle('on',!!FLY.landing);$('fWarp').textContent='×'+FLY.warp;
   $('fFire').hidden=!(M&&M.guns);$('fBomb').hidden=!(M&&M.bombs);arms80Hud($,M,me);}
 // метка цели: на экране — кружок с расстоянием, за экраном — стрелка у края
 function flyMark(cam){const el=document.getElementById('fMark'),M=FL.mi,tg=M&&M.target?M.target():null;flyAimMark();flyFoeMarks();if(!tg){el.hidden=true;return;}
@@ -37589,33 +38060,7 @@ function flMission(cfg){const s=G,t=tNow(s),md=cfg.md,P=cfg.pil,ev=cfg.ev,k=cfg.
     const a=aims[(i*2+1)%aims.length];M.rivals.push(flKin({p:[a[0],gyA()+70+i*25,a[1]],psi:i*2,V:Math.max(15,(x.v||st.v*0.9)/3.6),alt:gyA()+70+i*25,wp:aims,i:(i*2+2)%aims.length,R:110,md:rm,name:x.n}));});};
   M.parked=(()=>{const L=[];['sport','train','recon','fight'].forEach((r,i)=>{if(L.length>=3)return;const e=airRefEntry(r,t);if(e&&e[0]<=t+0.01&&(i<2||airWarOn(s.country,t)))L.push({...airRefMd(r,t),paint:['#d9cfb2','#b7bcc0','#6c6a40','#b07a45'][i]});});return L;})();
   /* ===== первый полёт ===== */
-  if(k==='test'){M.title=`Первый полёт: «${md.name}»`;const need=t<1909?25:t<1911?80:150,early=t<1909;M.phase=0;M.maxH=0;M.mood='clear';M.sc={};
-    // 0.38: программа испытания (отзыв «миссия скучновато»): взлёт → набор высоты на время → вираж вокруг пилона → пролёт над ангарами → посадка в круг; оценка испытателя
-    const py=[M.A[0]+(early?500:900),M.A[1]+(early?300:500)],pyR=early?220:260;M.objs.push({k:'pylon',x:py[0],z:py[1],h:20,col:'#f0d040'},{k:'gate',x:M.A[0],z:M.A[1],a:0,w:120,h:6});
-    const PH=[['Взлёт',()=>`Газ — до отказа, ручку не трогать: оторвётся сам.`],['Набор высоты — на время',()=>`${Math.round(altF())} из ${need} м${M.tAir?' · '+flFmtT(FL.t-M.tAir):''}`],
-      ['Вираж вокруг жёлтого пилона',()=>M.nearPy?'Обогнули — возвращайтесь к полю':'Обогните пилон и вернитесь к аэродрому'],['Пролёт над полем',()=>`Пройдите над кругом у ангаров ниже ${early?30:45} м — пусть видят, что аэроплан слушается`],
-      ['Посадка',()=>'Газ убрать, планировать на круг, у земли — ручку на себя. Чем ближе к кругу, тем лучше']];
-    M.goal=()=>`<b>${M.phase+1} из 5: ${PH[M.phase][0]}</b><span>${PH[M.phase][1]()}</span>`;
-    M.target=()=>M.phase===2?(M.nearPy?[M.A[0],gyA()+30,M.A[1],'к полю']:[py[0],undefined,py[1],'пилон']):M.phase===3?[M.A[0],gyA()+20,M.A[1],'над кругом']:M.phase>=4?[M.A[0],gyA()+2,M.A[1],'круг']:null;
-    M.step=()=>{const a=me();if(a.crash){M.done('crash');return;}if(!M.flew&&!a.gnd){M.flew=1;M.tAir=FL.t;flToast('Оторвался!','good');M.phase=1;}
-      if(!M.flew)return;if(!a.gnd)M.maxH=Math.max(M.maxH,agl());const dA=Math.hypot(a.p[0]-M.A[0],a.p[2]-M.A[1]);
-      if(M.phase===1&&agl()>need){M.sc.climb=FL.t-M.tAir;M.phase=2;flToast(`Высота ${need} м за ${flFmtT(M.sc.climb)} — теперь вираж вокруг пилона`,'good');}
-      else if(M.phase===2){if(!M.nearPy&&Math.hypot(a.p[0]-py[0],a.p[2]-py[1])<pyR){M.nearPy=1;flToast('Пилон обогнут — назад к полю','good');}
-        if(M.nearPy&&dA<700){M.sc.turn=1;M.phase=3;flToast('Вираж выполнен — пролёт над полем, пониже','good');}}
-      else if(M.phase===3){const h=agl();if(dA<150&&h<(early?30:45)&&h>4&&!a.gnd){M.sc.fly=1;M.phase=4;flToast('Публика в восторге! Заходите на посадку','good');try{auSfx('cheer',0.7);}catch(_){errQuiet(_);}}}
-      if(a.gnd&&a.Vg<2.5){if(FL.t-M.tAir<20||M.maxH<8){M.flew=0;M.phase=0;flToast('Это подлёт — нужен настоящий полёт');}else{M.sc.land=dA;M.done('land');}}};
-    M.canLand=()=>M.phase>=2&&Math.hypot(me().p[0]-M.A[0],me().p[2]-M.A[1])<1600&&!me().gnd;M.land=()=>M.done('land',1);
-    // оценка испытателя: подъём против расчёта, вираж, пролёт, посадка у круга; хорошая программа уменьшает шанс «не так, как задумано»
-    M.score=()=>{const ref=Math.max(20,st.t1k*60*need/1000);let q=0.25;if(M.sc.climb)q+=0.25*clamp(ref/M.sc.climb,0.4,1.2);if(M.sc.turn)q+=0.2;if(M.sc.fly)q+=0.15;if(M.sc.land!=null)q+=0.15*clamp(1.2-M.sc.land/250,0,1);return clamp(q,0,1);};
-    M.done=(how,auto)=>{const a=me(),risk=airTestRisk(s,md,P),q=M.score();let res;if(how==='crash')res=airTestApply(s,md,P,'crash',{why:a.crash,self:1});
-      else{const eng=!a.eng.run&&a.eng.fail&&a.eng.fail!=='кончился бензин'?a.eng.fail:'';/* 0.49: мотор отказал в первом полёте — это не «летает!», а доводка: в отчёте так и сказано */
-        res=airTestApply(s,md,P,eng||Math.random()<risk*0.55*(1.35-0.7*q)?'flaw':'ok',{self:1,secs:(FL.t-(M.tAir||0)),hard:a.hard||auto&&Math.random()<0.2,prog:q,eng});}
-      const prog=[M.sc.climb?`подъём на ${need} м — ${flFmtT(M.sc.climb)}`:'',M.sc.turn?'вираж вокруг пилона':'',M.sc.fly?'пролёт над полем':'',M.sc.land!=null?`посадка в ${Math.round(M.sc.land)} м от круга`:(auto?'посадку сделал испытатель':'')].filter(Boolean).join(', ');
-      if(res.kind!=='crash'&&prog)res.text+=` Программа: ${prog}. Оценка испытателя — ${Math.round(q*10)} из 10.`;
-      M.fin(res.kind==='crash'?'Аэроплан разбит':res.kind==='flaw'?'Летает — но не так, как задумано':'«'+md.name+'» летает!',res.text,res,res.kind==='crash'?'bad':res.kind==='ok'?'good':'');};
-    M.quit=()=>{if(!M.flew){flyClose();return;}const res=airTestAuto(s,md,P.id);M.res=res;M.over=true;M.apply();flyClose();};M.quitText=()=>M.flew?'Испытатель посадит аэроплан сам — результат определит его посадка.':'Аэроплан вернётся в ангар; лететь можно позже — с карточки модели.';
-    M.apply=()=>{airFlightNews(s,md,M.res);};M.fallback=()=>{const res=airTestAuto(s,md,P.id);airFlightNews(s,md,res);};
-    return M;}
+  if(k==='test')return flTest82(M,{s,t,md,P,st,me,agl,altF,gyA});/* 0.82 (82.20, 82.24): программа по типу машины и посадка на полосу — 41n2-test82.js */
   /* ===== состязания ===== */
   const F=ev?airEvField(s,ev):[];M.F=F;
   if(ev){M.title=ev.name;M.place=st.sea&&!ss?place:(ev.place&&FW_SC[ev.place]?ev.place:place);if(ev.sea&&!flSeaStart(M.place))M.place=FW_HOME_SEA[ev.c]||'cowes';M.stands=['speed','dist','alt','circle','loop','trial'].includes(ev.kind);M.crowd=ev.prize>8000?380:220;
@@ -37792,6 +38237,100 @@ function flMission(cfg){const s=G,t=tNow(s),md=cfg.md,P=cfg.pil,ev=cfg.ev,k=cfg.
     M.done=(why)=>{const ok=!why&&M.phase===2,res={ev:ev.key,md:md.id,pil:P.id,field:F,ok,place:ok?1:0,txt:ok?'петля!':why};M.fin(ok?'Петля!':'Не вышло',ok?'Аэроплан прошёл полный круг в вертикали — и вышел в горизонт.':why,res,ok?'good':'bad');};
     return M;}
   return M;}
+
+/* ================= 0.82 · авиация: ПЕРВЫЙ ПОЛЁТ — ПРОГРАММА ПО ТИПУ МАШИНЫ, ПОСАДКА НА ПОЛОСУ (82.20, 82.24) =================
+   Раньше программа 0.38 (41n-flymis.js) была одна на всех: вираж вокруг пилона радиусом 260 м, пролёт ниже 45 м, посадка к кругу на траве —
+   и у бомбардировщика тоже. Теперь:
+     • лёгкие и истребители — как раньше: взлёт, набор на время, вираж вокруг пилона, низкий проход, посадка;
+     • тяжёлые (бомбардировщик, лайнер, транспортный — flHeavy82) — набор 300 м, широкий разворот на обратный курс с креном до 30°, проход над полосой на 100–150 м, посадка;
+     • вертолёт — взлёт, висение 10 секунд, облёт поля, посадка на площадку.
+   Где у аэродрома есть бетонная полоса (с 1936 года) — садятся на неё: цель — знак «Т» у торца, против ветра; оценка — по месту касания, оси и мягкости.
+   Полосы нет (ранние годы) — круг посреди поля, как в 1909-м. «Автопилот» ведёт всю программу сам. */
+const TEST82={passLo:80,passHi:180,passH:125,turn:3.0,hover:10,tz:1/3};
+function test82Kind(md,st){return st.A&&st.A.P&&st.A.P.f.heli?'heli':flHeavy82(md,st)?'heavy':'light';}
+// оценка посадки на полосу: td — где коснулись {st, xt, vy}; R — полоса. 0…1 и слова
+function test82Land(td,R,stop){if(!td)return {q:0,t:''};const RL=R.hl*2,on=Math.abs(td.xt)<=R.hw&&td.st>=-5&&td.st<=RL,m=Math.round(Math.abs(td.st-Math.min(150,RL*0.12)));
+  if(!on){const d=Math.round(td.st<0?-td.st:td.st>RL?td.st-RL:Math.abs(td.xt)-R.hw);return {q:0.15,off:1,t:td.st<-5?`посадка мимо полосы — недолёт ${fmtN(d)} м`:td.st>RL?`посадка мимо полосы — перелёт ${fmtN(d)} м`:`посадка мимо полосы — в ${fmtN(Math.max(1,d))} м сбоку`};}
+  const z=clamp(1.15-m/(RL*0.35),0,1),ax=clamp(1.2-Math.abs(td.xt)/R.hw,0,1),sk=clamp(1.35-Math.max(0,-td.vy)/3,0,1),over=stop>RL+5;
+  return {q:clamp(0.45*z+0.3*ax+0.25*sk-(over?0.35:0),0,1),over,t:`посадка на полосу, в ${fmtN(m)} м от знака${Math.abs(td.xt)>R.hw*0.5?`, ${Math.round(Math.abs(td.xt))} м от оси`:''}${over?', но выкатились за полосу':''}`};}
+function flTest82(M,X){const {s,t,md,P,st,me,agl,altF,gyA}=X,early=t<1909,kind=test82Kind(md,st),heavy=kind==='heavy',heli=kind==='heli',jet=!!st.A.P.e.jet;
+  const need=heli?0:heavy?(t<1936?150:300):early?25:t<1911?80:t>=1944&&jet?300:150;
+  Object.assign(M,{title:`Первый полёт: «${md.name}»`,phase:0,maxH:0,mood:'clear',sc:{},prog82:kind,warpAuto:8,noSkip:1,turnA:0,hov:0});
+  // пилон — лёгким и вертолёту; быстрой машине — дальше от поля
+  const far=clamp(st.vs/3.6*st.vs/3.6/4,0,900),py=[M.A[0]+(early?500:900+far),M.A[1]+(early?300:500)],pyR=early?220:260+far*0.35;
+  if(!heavy)M.objs.push({k:'pylon',x:py[0],z:py[1],h:20,col:'#f0d040'});
+  const strip=()=>M.rw81>0&&!heli&&!M.sea,Rw=()=>{if(!strip())return null;if(M.R82)return M.R82;const y=gyA(),R=typeof rwAt82==='function'?rwAt82([M.A[0],M.A[1],y]):null;return FW&&FW.rw80&&R?(M.R82=R):{x:M.A[0],z:M.A[1],hw:t>=1945?20:15,hl:M.rw81/2,y};};
+  // подход к полосе — без леса на пять километров осевой (просеки), круг у ангаров — только где полосы нет
+  M.fix82=()=>{if(heli)M.start={x:M.A[0]+25,z:M.A[1]-25,hdg:0};if(strip())M.objs.push({k:'clear',a:[M.A[0],M.A[1]-M.rw81/2-1600],b:[M.A[0],M.A[1]+M.rw81/2+1600],w:150});else M.objs.push({k:'gate',x:M.A[0],z:M.A[1],a:0,w:heli?40:120,h:heli?2:6});};
+  const dA=()=>Math.hypot(me().p[0]-M.A[0],me().p[2]-M.A[1]),bank=()=>Math.round(Math.abs(flBank(me()))*57.3),dirNow=()=>{const R=Rw();return M.dir82||(M.dir82=R?rwDir82(R,me().p):1);};
+  /* строка захода: сбоку от оси, выше или ниже глиссады, скорость */
+  const apr=()=>{const R=Rw();if(!R)return 'Газ убрать, планировать на круг, у земли — ручку на себя. Чем ближе к кругу, тем лучше';const a=me(),d=M.dir82=(M.lock82?M.dir82:rwDir82(R,a.p)),q=rwPos82(R,a.p,d),vs=flVs82(a,Math.max(a.flapL82||0,0),1)*3.6,h=a.p[1]-R.y;
+    if(a.gnd)return 'На полосе: газ убран, держите ось, тормоз';if(q.st>-300&&!(M.lock82&&q.st<R.hl))return `Заходите по оси полосы — стрелка: к точке захода ${fmtN(Math.round(Math.hypot(a.p[0]-R.x,a.p[2]-(R.z-d*(R.hl+2200)))/10)*10)} м`;
+    const vA=vs/3.6*1.3,gs=M.gsD===d?M.gs82:(M.gsD=d,M.gs82=rwGlide82(R,d,vA>38?0.0524:0.07)),gl=Math.max(0,rwAim82(R.hl*2,vA)-q.st)*gs+2,dh=Math.round(h-gl),off=Math.round(Math.abs(q.xt));return `${off<R.hw?'По оси':`Ось — ${fmtN(off)} м ${q.xt>0?'левее':'правее'}`} · ${Math.abs(dh)<=Math.max(8,-q.st*0.012)?'на глиссаде':dh>0?`выше глиссады на ${dh} м`:`ниже глиссады на ${-dh} м`} · держите ${Math.round(vs*1.3/5)*5} км/ч`;};
+  const PH=heli?[['Взлёт',()=>'Газ — шаг винта вверх: вертолёт оторвётся сам'],['Висение',()=>`Держите 10–40 м над площадкой: ${Math.min(TEST82.hover,Math.floor(M.hov))} из ${TEST82.hover} с`],
+      ['Облёт поля',()=>M.nearPy?'Обогнули — назад к площадке':'Дойдите до жёлтого пилона и вернитесь'],['Посадка',()=>'На площадку: снижение медленнее 3 м/с, скорость — почти ноль']]
+    :heavy?[['Взлёт',()=>'Газ — до отказа, ручку не трогать: тяжёлая машина бежит долго'],['Набор высоты — на время',()=>`${Math.round(altF())} из ${need} м${M.tAir?' · '+flFmtT(FL.t-M.tAir):''}`],
+      ['Широкий разворот',()=>`Обратный курс, крен — до 30° (сейчас ${bank()}°): ${Math.min(180,Math.round(Math.abs(M.turnA)*57.3))}° из 180°`],
+      [`Проход над ${strip()?'полосой':'полем'}`,()=>`Вдоль ${strip()?'полосы':'поля'} на ${TEST82.passLo}–${TEST82.passHi} м (сейчас ${Math.round(altF())} м) — наземная комиссия смотрит шасси и рули`],['Посадка',apr]]
+    :[['Взлёт',()=>'Газ — до отказа, ручку не трогать: оторвётся сам.'],['Набор высоты — на время',()=>`${Math.round(altF())} из ${need} м${M.tAir?' · '+flFmtT(FL.t-M.tAir):''}`],
+      ['Вираж вокруг жёлтого пилона',()=>M.nearPy?'Обогнули — возвращайтесь к полю':'Обогните пилон и вернитесь к аэродрому'],
+      ['Пролёт над полем',()=>`Пройдите над ${strip()?'полосой':'кругом у ангаров'} ниже ${lowH} м — пусть видят, что аэроплан слушается`],['Посадка',apr]];
+  const lowH=early?30:t>=1944&&jet?70:45,N=PH.length,LAND=N-1;M.phases82=PH.map(p=>p[0]);
+  M.goal=()=>`<b>${M.phase+1} из ${N}: ${PH[M.phase][0]}</b><span>${PH[M.phase][1]()}</span>`;
+  M.target=()=>{const g=gyA();if(M.phase===LAND){const R=Rw();if(!R)return [M.A[0],g+2,M.A[1],heli?'площадка':'круг'];const a=me(),d=dirNow(),q=rwPos82(R,a.p,d);
+      if(q.st<-250&&Math.abs(q.xt)<Math.max(250,-q.st*0.35)||a.gnd||M.lock82&&q.st<R.hl)return [R.x,g+2,R.z-d*(R.hl-Math.min(150,R.hl*0.24)),'знак «Т»'];const D=R.hl+2200;return [R.x,g+115,R.z-d*D,'заход на полосу'];}
+    if(heli)return M.phase===2&&!M.nearPy?[py[0],undefined,py[1],'пилон']:M.phase>=1?[M.A[0],g+20,M.A[1],'площадка']:null;
+    if(heavy)return M.phase===3?[M.A[0],g+TEST82.passH,M.A[1],strip()?'над полосой':'над полем']:null;
+    return M.phase===2?(M.nearPy?[M.A[0],g+30,M.A[1],'к полю']:[py[0],undefined,py[1],'пилон']):M.phase===3?[M.A[0],g+20,M.A[1],strip()?'над полосой':'над кругом']:null;};
+  const next=(k,txt)=>{M.phase=k;M.pat=null;flToast(txt,'good');};
+  M.step=()=>{const a=me();if(a.crash){M.done('crash');return;}a.fl82=1;if(heavy&&!a.heavy82){a.heavy82=1;a.dif=Object.assign({},a.dif,{stall:Math.min(a.dif.stall,-0.03)});}
+    if(!M.flew&&!a.gnd){M.flew=1;M.tAir=FL.t;flToast('Оторвался!','good');M.phase=1;M.hd0=undefined;}
+    if(!M.flew)return;const h=agl(),d=dA(),tr=Math.atan2(a.v[0],a.v[2]);if(!a.gnd)M.maxH=Math.max(M.maxH,h);
+    if(heli){if(M.phase===1){if(h>=8&&h<=45&&d<90&&a.V<7)M.hov+=Math.min(0.1,FL.t-(M.tl||FL.t));if(M.hov>=TEST82.hover){M.sc.hover=1;next(2,'Висит как вкопанный — теперь облёт поля');}}
+      else if(M.phase===2){if(!M.nearPy&&Math.hypot(a.p[0]-py[0],a.p[2]-py[1])<200){M.nearPy=1;flToast('Пилон обогнут — назад к площадке','good');}if(M.nearPy&&d<250){M.sc.turn=1;next(3,'Облёт выполнен — садитесь на площадку');}}M.tl=FL.t;}
+    else{if(M.phase===1&&h>need){M.sc.climb=FL.t-M.tAir;next(2,`Высота ${need} м за ${flFmtT(M.sc.climb)} — ${heavy?'широкий разворот на обратный курс, крен до 30°':'теперь вираж вокруг пилона'}`);M.hd0=tr;}
+      else if(M.phase===2&&heavy){if(M.hd0!==undefined&&!a.gnd)M.turnA+=angWrap(tr-M.hd0);M.hd0=tr;M.bankX=Math.max(M.bankX||0,Math.abs(flBank(a)));if(Math.abs(M.turnA)>TEST82.turn){M.sc.turn=(M.bankX<0.62)?1:0.6;next(3,`Разворот выполнен${M.bankX<0.62?'':` — крен ${Math.round(M.bankX*57.3)}° тяжёлой машине велик`} — проход над ${strip()?'полосой':'полем'} на ${TEST82.passH} м`);}}
+      else if(M.phase===2){if(!M.nearPy&&Math.hypot(a.p[0]-py[0],a.p[2]-py[1])<pyR){M.nearPy=1;flToast('Пилон обогнут — назад к полю','good');}if(M.nearPy&&d<(strip()?Math.max(700,M.rw81*0.6):700)){M.sc.turn=1;next(3,'Вираж выполнен — пролёт над полем, пониже');}}
+      else if(M.phase===3){const lo=heavy?TEST82.passLo:4,hi=heavy?TEST82.passHi:lowH,R=Rw(),in0=R?Math.abs(a.p[0]-R.x)<(heavy?150:110)&&Math.abs(a.p[2]-R.z)<R.hl*0.6:d<(heavy?250:150);
+        if(in0&&h<hi&&h>lo&&!a.gnd){M.sc.fly=1;next(LAND,strip()?'Проход засчитан! Заходите на полосу — стрелка ведёт к точке захода':'Публика в восторге! Заходите на посадку');try{auSfx('cheer',0.7);}catch(_){errQuiet(_);}}}
+      if(M.phase===LAND&&!a.gnd){const R=Rw();if(R){const q=rwPos82(R,a.p,dirNow());M.lock82=q.st>-2600&&q.st<R.hl&&Math.abs(q.xt)<500&&Math.abs(angWrap(tr-(M.dir82>0?0:Math.PI)))<0.9;}}}
+    // касание: где, как далеко от оси и с какой вертикальной скоростью
+    if(!a.gnd)M.airT=1;else if(M.airT){M.airT=0;const R=Rw();if(R){const dir=Math.cos(flHdg(a))>=0?1:-1,q=rwPos82(R,a.p,dir);if(!M.td||q.st>M.td.st+400||FL.t-M.td.t>15)M.td={st:q.st,xt:q.xt,vy:a.tdV||0,dir,t:FL.t};}}
+    if(a.gnd&&a.Vg<2.5){if(FL.t-M.tAir<20||M.maxH<8){M.flew=0;M.phase=0;M.td=null;flToast('Это подлёт — нужен настоящий полёт');}else M.stop82();}};
+  // остановились: место посадки — по полосе или до круга
+  M.stop82=(auto)=>{const R=Rw(),a=me();if(R&&M.td){const q=rwPos82(R,a.p,M.td.dir),L=test82Land(M.td,R,q.st);M.sc.land=L.off?Math.abs(M.td.xt):0;M.sc.lq=L.q;M.sc.lt=L.t;M.sc.off=L.off;M.sc.over=L.over;}else M.sc.land=dA();M.done('land',auto);};
+  /* автопилот — вся программа; посадка — flAutoLand (полоса или круг) */
+  M.auto=(dt)=>{const a=me(),g=gyA(),R=Rw(),vC=Math.min(st.v/3.6*0.8,a.Vs*(heavy?1.7:jet?1.75:2)),b=heavy?0.44:0.6,vm=heli?0:flVs82(a,undefined,1)*1.14/a.Vs,ld=typeof flyLandGo==='function'&&M.phase===LAND&&!FLY.landing;
+    if(ld&&flyLandGo(heli?'Лётчик садится на площадку':R?'Лётчик заходит на полосу':'Лётчик заходит на посадку'))return;
+    if(heli){flHeli82(a,M.phase===2&&!M.nearPy?{x:py[0],z:py[1],h:60,spd:40}:{x:M.A[0],z:M.A[1],h:M.phase===2?60:22,spd:40});return;}
+    if(M.phase<=1){if(M.hdA===undefined)M.hdA=flHdg(a);const vs=flVs82(a,undefined,1),go=clamp((a.V/vs-1.12)*4,0,1);/* у земли сначала разгон, потом набор */
+      flAuto(a,{hdg:M.hdA,alt:a.gnd?g+need+80:Math.min(g+need+80,a.p[1]+4+go*80),thr:1,bank:0.2,floor:0,climbK:0.35+0.65*go,vmin:vs*1.1/a.Vs});a.ctl.thr=a.V>vC*1.35?0.55:1;return;}
+    if(M.phase===2&&heavy){flAuto(a,{hdg:flHdg(a)+0.6*(M.trn||(M.trn=1)),alt:g+need+30,spd:vC,bank:b,floor:80,vmin:vm});flFlapMan82(a,false,dt);return;}
+    if(M.phase===2){const o=turnTo(a,...(M.nearPy?M.A:py),vC,b);flAuto(a,Object.assign(o,{alt:g+need,spd:vC,bank:b,floor:50,vmin:vm}));flFlapMan82(a,false,dt);return;}
+    // низкий проход: по оси полосы, как заход, но без касания; без полосы — над кругом
+    if(R)flPat82(a,R,M.pat||(M.pat={}),dt,{pass:heavy?TEST82.passH:lowH*0.72});else{flAuto(a,{x:M.A[0],z:M.A[1],alt:g+(heavy?TEST82.passH:lowH*0.7),spd:Math.min(vC,a.Vs*1.6),bank:b,floor:heavy?70:lowH*0.4,vmin:vm});}};
+  // к точке: если она внутри дуги виража — сначала отойти по прямой, иначе быстрая машина кружит вокруг неё без конца
+  const turnTo=(a,x,z,v,b)=>{const Rt=v*v/(FLG*Math.tan(b)),d=Math.hypot(x-a.p[0],z-a.p[2]),br=Math.atan2(x-a.p[0],z-a.p[2]),e=Math.abs(angWrap(br-flHdg(a)));if(M.out82!==undefined){if(d>2.5*Rt)M.out82=undefined;else return {hdg:M.out82};}else if(d<1.9*Rt&&e>0.7){M.out82=flHdg(a);return {hdg:M.out82};}return {x,z};};
+  M.canLand=()=>(heli?M.phase>=1:M.phase>=2)&&!me().gnd&&dA()<(Rw()?9000:1600);M.land=()=>M.stop82(1);M.ldg82=()=>M.phase===LAND&&!me().gnd;
+  // оценка испытателя: подъём против расчёта, разворот, проход, посадка; хорошая программа уменьшает шанс «не так, как задумано»
+  M.score=()=>{const ref=Math.max(20,st.t1k*60*need/1000);let q=0.25;if(heli)q+=M.sc.hover?0.3:0;else if(M.sc.climb)q+=0.25*clamp(ref/M.sc.climb,0.4,1.2);if(M.sc.turn)q+=0.2*M.sc.turn;if(M.sc.fly||heli&&M.sc.turn)q+=0.15;
+    if(M.sc.lq!=null)q+=0.15*M.sc.lq*1.2;else if(M.sc.land!=null)q+=0.15*clamp(1.2-M.sc.land/250,0,1);return clamp(q,0,1);};
+  M.done=(how,auto)=>{const a=me(),risk=airTestRisk(s,md,P),q=M.score();let res;if(how==='crash')res=airTestApply(s,md,P,'crash',{why:a.crash,self:1});
+    else{const eng=!a.eng.run&&a.eng.fail&&a.eng.fail!=='кончился бензин'?a.eng.fail:'';/* 0.49: мотор отказал в первом полёте — это не «летает!», а доводка: в отчёте так и сказано */
+      // мимо полосы — по мягкой земле: шасси тяжёлой машины страдает
+      const gear=M.sc.off&&Math.random()<(heavy?0.4:0.12);
+      res=airTestApply(s,md,P,eng||gear||Math.random()<risk*0.55*(1.35-0.7*q)?'flaw':'ok',{self:1,secs:(FL.t-(M.tAir||0)),hard:a.hard||auto&&!Rw()&&Math.random()<0.2,prog:q,eng,strip:!!Rw(),tric:!(a.gr&&a.gr.gp>0.05)});if(gear)res.text+=' На мягкой земле у полосы подломилась стойка шасси.';}
+    const prog=[M.sc.hover?'висение':'',M.sc.climb?`подъём на ${need} м — ${flFmtT(M.sc.climb)}`:'',M.sc.turn?(heli?'облёт поля':heavy?'широкий разворот':'вираж вокруг пилона'):'',M.sc.fly?(heavy?`проход над ${strip()?'полосой':'полем'}`:'пролёт над полем'):'',
+      M.sc.lt?M.sc.lt:M.sc.land!=null?`посадка в ${Math.round(M.sc.land)} м от ${heli?'центра площадки':'круга'}`:(auto?'посадку сделал испытатель':'')].filter(Boolean).join(', ');
+    if(res.kind!=='crash'&&prog)res.text+=` Программа: ${prog}. Оценка испытателя — ${Math.round(q*10)} из 10.`;
+    M.fin(res.kind==='crash'?'Аэроплан разбит':res.kind==='flaw'?'Летает — но не так, как задумано':'«'+md.name+'» летает!',res.text,res,res.kind==='crash'?'bad':res.kind==='ok'?'good':'');};
+  M.quit=()=>{if(!M.flew){flyClose();return;}const res=airTestAuto(s,md,P.id);M.res=res;M.over=true;M.apply();flyClose();};M.quitText=()=>M.flew?'Испытатель посадит аэроплан сам — результат определит его посадка.':'Аэроплан вернётся в ангар; лететь можно позже — с карточки модели.';
+  M.apply=()=>{airFlightNews(s,md,M.res);};M.fallback=()=>{const res=airTestAuto(s,md,P.id);airFlightNews(s,md,res);};
+  return M;}
+/* посадка вертолёта — своим лётчиком: flAutoLand самолёта ему не подходит */
+{const f0=flAutoLand;flAutoLand=function(ac,A,gy,dt){if(!ac.heli)return f0.apply(this,arguments);const r=flHeli82(ac,{x:A[0],z:A[1],h:40,land:1});ac.ld=ac.ld||{st:'final'};return ac.gnd?(ac.ld.st='done'):'final';};}
+/* до разбега: хватит ли полосы и на посадку */
+{const f0=rwWarn80;rwWarn80=function(M,md,t){const w=f0.apply(this,arguments);try{if(w||M.carrier||M.sea||t<1936||M.st&&M.st.A.P.f.heli)return w;const L=G&&G.air?rwLen80(G):810,d=ldDist82(md,t);return d>L?`Для посадки полоса коротка: нужно ≈ ${fmtN(d)} м, есть ${fmtN(L)} м. Удлинить — в авиацехе («Завод»).`:'';}catch(_){return w;}};}
 
 /* ================= 0.61: гонки — столкновения по-честному (слово автора 5 декабря 2026) =================
    «Зритель — это же не камень. Пусть зрители отскакивают» — люди у дороги (толпа, жандарм, маршал, фотограф) больше не стена:
@@ -40891,7 +41430,7 @@ function airEvMds(s,ev){return (s.air.models||[]).filter(m=>m.flown&&m.status!==
    результат истории показывает другой лётчик эпохи, а газета пишет «в истории это сделали вы» */
 function airEvMine(s,ev){const P=PIONEERS[s.pioneer];if(!P||!P.air||s.pioneer==='custom')return false;const sur=P.name.split(' ').slice(-1)[0];return String(ev.h[0]).includes(sur);}
 function airEvHist(s,ev){const H=ev.h;return airEvMine(s,ev)?`В истории это сделали вы: «${H[1]}» — ${H[2]}.`:`В истории: ${H[0]} на ${H[1]} — ${H[2]}.`;}
-function airEvField(s,ev){const t=airEvT(ev),F=[],hv=AIR_EV_HV[ev.key]||0,sk=AIR_PILOTS.filter(p=>p.from<=t&&p.to+0.99>=t&&(ev.open||p.c===ev.c));
+function airEvField(s,ev){const t=airEvT(ev),F=[],hv=AIR_EV_HV[ev.key]||0,sk=airEvSk82(ev,t);
   const ref=r=>{const m=airRefMd(r,t);return {md:m,st:airStats(m,t)};};
   const W={n:ev.h[0],plane:ev.h[1],hist:1};
   if(airEvMine(s,ev)){const sur=PIONEERS[s.pioneer].name.split(' ').slice(-1)[0],alt=sk.find(p=>!p.n.includes(sur));W.n=alt?alt.n:'Лучший соперник';W.hist=0;W.plane='';}
@@ -41006,15 +41545,76 @@ function airSkyHTML(s){const A=s.air,t=tNow(s),T=mi(s);if(!A||!A.lv)return '';
   const done=Object.entries(A.ev||{}).filter(([,r])=>!r.miss).slice(-6).reverse().map(([k,r])=>{const ev=airEvByKey(s,k);return `<li class="${r.place===1?'good':''}"><time>${r.y}</time><p>${esc(ev?ev.name:k)}: ${r.place===1?'победа':r.place?r.place+'-е место':'неудача'} — ${esc(r.who)}, ${esc(r.txt)}</p></li>`;}).join('');
   const recs=Object.keys(AIR_REC_N).map(k=>{const c=airRecCur(s,k),can=airRecCan(s,k);return `<div class="race-item"><div class="row"><div><h3>${AIR_REC_N[k][0]}</h3><p class="small muted">${fmtN(Math.round(c.v))} ${AIR_REC_N[k][1]} — ${esc(c.who)}${c.mine?' <span class="good">(ваш)</span>':''}</p></div><button class="btn sm" data-act="airRec" data-k="${k}" ${can?'':'disabled'}>${(w=>w==='war'?'После войны':w>0?`Через ${w} мес.`:'Попытка')(airRecWait(s,k))}</button></div></div>`;}).join('');
   const pil=airPilotList(s).map(p=>`<div class="row" style="margin-top:6px"><p class="small">${esc(p.hero?p.n+' — основатель':p.n)} · мастерство ${Math.round(p.sk*100)}${p.sal?` · ${money(p.sal)} в мес.`:''}</p>${p.sal?`<button class="linkbtn" data-act="airFire" data-k="${p.id}">уволить</button>`:''}</div>`).join('');
-  const hire=airPilotsForHire(s).slice(0,6).map(P=>`<div class="row" style="margin-top:6px"><p class="small">${esc(P.n)} · мастерство ${Math.round(P.sk*100)} · ${money(airPilotSal(s,P)*(P.c===s.country?1:1.3))} в мес.</p><button class="btn sm" data-act="airHire" data-k="${P.id}" ${(A.pil||[]).length>=4?'disabled':''}>Нанять</button></div>`).join('');
+  const hire=airHireHTML82(s);/* 0.82 (82.23): раздел найма виден всегда — 43i2-airpil82.js */
   const war=(typeof frWarOn==='function'?frWarOn(s):airWarOn(s.country,t));
   return `${war&&typeof airFrontHTML==='function'?airFrontHTML(s):''}
     <section class="card"><h2>Состязания и перелёты</h2>${L.length?L.map(evRow).join(''):`<p class="small muted" style="margin-top:6px">${war&&airWarOn(s.country,t)?'Война: авиамитинги отменены, лётчики — на фронте.':'Ближайших состязаний нет.'}</p>`}</section>
     <section class="card"><h2>Мировые рекорды</h2><p class="small muted" style="margin-top:4px">Рекорды засчитывает Международная авиационная федерация (FAI, 1905). Каждый рекорд — слава марки и заказы.</p>${war?'<p class="small warn" style="margin-top:6px">Идёт война: федерация рекордов не засчитывает — лётчики и аэропланы нужны фронту (так было и в истории: до конца войны рекордов не утверждали). Попытки откроются с перемирием; пока слава добывается на фронте — карточка «Фронт» выше.</p>':''}${recs}</section>
-    <section class="card"><h2>Лётчики</h2>${pil}${hire?`<div class="label" style="margin-top:12px">Можно нанять</div>${hire}`:''}</section>
+    <section class="card"><h2>Лётчики</h2>${pil}${hire}</section>
     ${done?foldCard('airDone',false,'<h2>Итоги</h2>',`<ul class="log" style="margin-top:6px">${done}</ul>`,`побед: ${A.wins||0} · призов: ${money(A.prizes||0)}`):''}`;}
 function airSkyCard(s){if(s.mode==='racer'||!airOn(s))return '';return `<section class="card"><h2>✈ Небо</h2><p class="small muted" style="margin-top:4px">Авиамитинги, перелёты, рекорды и лётчики авиацеха.</p></section>${airSkyHTML(s)}`;}
 function airSkyView(s){return `<section class="card" id="sec-sky"><h2>Небо: состязания и рекорды</h2><p class="small muted" style="margin-top:4px">${airWarOn(s.country,tNow(s))?'Война: состязаний нет, зато фронт ждёт ваши аэропланы.':'Авиамитинги собирают сотни тысяч зрителей. Приз — деньги, победа — заказы.'}</p></section>${airSkyHTML(s)}`;}
+
+/* ================= 0.82 · авиация (82.23): ЛЁТЧИКОВ НАНЯТЬ НЕГДЕ =================
+   Слово автора 17 декабря: «Не вижу, где нанять лётчиков» (август 1981 года). Причина: у всех 46 лётчиков AIR_PILOTS последний год — 1930,
+   после него список найма пуст, и раздел «Можно нанять» не рисовался вовсе. Теперь:
+     • лётчики 1930–2000 по странам и годам — настоящие, по источникам (03l6-airpil82-data.js, research/0.82/air/);
+     • в каждой стране — заводские испытатели с вымышленными именами (так и подписано): не меньше трёх в любом году с 1931-го;
+     • раздел найма виден всегда: некого нанять — строка почему; предел «не больше 4» — на кнопке;
+     • заводской испытатель без имени растёт с полётами; у лётчика кончаются годы — он уходит строкой в журнале. */
+{const have=new Set(AIR_PILOTS.map(p=>p.id));AIR_PIL82.forEach(p=>{if(!have.has(p.id)){p.p82=1;AIR_PILOTS.push(p);}});
+ AIR_PILOTS.forEach(p=>{const x=AIR_PIL82_EXT[p.id];if(x){p.to=Math.max(p.to,x.to);if(x.d&&!p.d)p.d=x.d;p.kd=x.kd;}});AIR_FEM82.forEach(id=>{if(!AIR_FEM.includes(id))AIR_FEM.push(id);});}
+// имена заводских испытателей — вымышленные, обычные для страны; каждые четыре года — новый, летает восемнадцать лет
+const AIR_FIC82={
+  us:['Уолтер Грин','Фрэнк Доусон','Гарри Колби','Джим Рэндалл','Эд Маккой','Рэй Томлин','Билл Шерман','Дон Хартли','Кен Уэлдон','Стив Мэдиган','Рон Прескотт','Майк Делани','Скотт Брэнниган','Джефф Коулман','Том Элдридж','Грег Саттон','Марк Уиттакер','Кевин Дойл'],
+  uk:['Артур Пембертон','Джордж Уиллоу','Реджинальд Хейз','Питер Лэнгтон','Дерек Осборн','Рой Эшби','Алан Уиткомб','Кеннет Марш','Дональд Прайс','Колин Терстон','Грэм Хэллоуз','Найджел Уэбб','Мартин Кроули','Саймон Редферн','Эндрю Пайк','Йен Галбрейт','Стюарт Мейсон','Нил Хэвершем'],
+  fr:['Анри Дельмас','Поль Верден','Рене Куртуа','Марсель Гиро','Жак Лебрен','Андре Монтель','Робер Фуше','Пьер Гарнье','Бернар Ланж','Жорж Прудон','Мишель Каррер','Ален Дюмон','Кристиан Тессье','Филипп Арно','Лоран Бертье','Дидье Мореаль','Оливье Шассань','Эрве Ламбер'],
+  de:['Карл Энгель','Отто Рихтер','Вильгельм Крамер','Ганс Брандт','Хайнц Фогель','Эрих Ланге','Вальтер Зандер','Гюнтер Хольц','Юрген Кеслер','Дитер Шоль','Клаус Рёмер','Манфред Вайс','Бернд Хартман','Уве Штольц','Райнер Файст','Томас Линдер','Штефан Альберс','Маркус Рот'],
+  it:['Карло Бенетти','Луиджи Марани','Артуро Сальви','Бруно Фаббри','Альдо Монтанари','Джино Ферранте','Ренато Гальди','Серджо Вальенти','Франко Риккарди','Энцо Паганелли','Джорджо Ломбарди','Паоло Бертолини','Массимо Тедески','Стефано Мориджи','Роберто Дзанотти','Лука Капелли','Андреа Фальконе','Марко Сантини'],
+  ru:['Иван Кузьмин','Николай Ершов','Алексей Дроздов','Пётр Зимин','Василий Лаптев','Сергей Рябов','Михаил Котов','Борис Сальников','Юрий Фомин','Виктор Макеев','Геннадий Суслов','Олег Старостин','Александр Ветров','Вячеслав Громыхин','Евгений Полозов','Андрей Чистов','Игорь Самарин','Дмитрий Луговой'],
+  jp:['Тэцуо Мориока','Киёси Нагаи','Сабуро Оно','Исаму Катаока','Хироси Мурата','Ясуо Сакамото','Кадзуо Исида','Минору Аоки','Сёити Хаяси','Такаси Уэда','Кэндзи Мацуда','Осаму Фукуда','Акира Номура','Синъити Окада','Макото Хирано','Кэйити Сугияма','Наоки Иноуэ','Дайсукэ Мори'],
+  se:['Нильс Экман','Гуннар Лундин','Свен Хольмберг','Ларс Викстрём','Стен Норден','Оке Бергквист','Курт Сандин','Эрик Лильегрен','Рольф Энглунд','Бу Хедберг','Ингвар Стрём','Ян Нюберг','Леннарт Окессон','Томас Викандер','Йоран Хольм','Петер Сёдерлунд','Андерс Фальк','Микаэль Линд'],
+  cz:['Вацлав Прохазка','Йозеф Крал','Ярослав Бенда','Антонин Кольба','Карел Долежал','Мирослав Гайек','Зденек Поспих','Йиндржих Рыба','Властимил Соукуп','Богумил Шимек','Любомир Кадлец','Милан Вавра','Павел Крейзек','Станислав Томан','Радек Штястны','Томаш Коубек','Мартин Зеленка','Либор Черны'],
+  cn:['Чжао Чжэньхуа','Сунь Вэньбинь','Лю Цзяньпин','Ма Чжиюань','Хэ Гоцян','Го Юнмин','Линь Баошань','Чжоу Дэшэн','Сюй Чжунлян','Дэн Хайшэн','Фань Сяомин','Цао Лифэн','Пэн Цзянь','Хань Дунлян','Вэй Чжиган','Лян Хайтао','Цуй Мин','Тан Юнхуэй'],
+  kr:['Ким Сонмин','Пак Чонхо','Чхве Ёнсу','Чон Донук','Кан Мёнсик','Юн Тхэсок','Лим Кванхо','Хан Сынчхоль','О Чэхён','Со Ёнхван','Син Донгю','Квон Ынсик','Хван Инсу','Ан Чэсок','Ю Кихун','Пэ Санмин','Но Хёнджун','Мун Сокчин'],
+  in:['Рамеш Кулкарни','Ашок Мехра','Виджай Наир','Суреш Радхакришнан','Мохан Дешпанде','Ганеш Айенгар','Прем Бхатия','Арун Чаудхури','Раджендра Кумар','Викрам Шетти','Санджай Вардхан','Дипак Менон','Анил Саксена','Кришна Рао','Харшад Джоши','Навин Гилл','Сунил Пиллаи','Рави Шекхар']};
+Object.keys(AIR_FIC82).forEach(c=>AIR_FIC82[c].forEach((n,i)=>{const id='fic82_'+c+i,from=1931+4*(i-2);   // первые двое — уже летают в 1931 году
+  AIR_PILOTS.push({id,n,c,sk:Math.round((0.66+((hashStr(id)>>>3)%13)/100)*100)/100,from:Math.max(1931,from),to:from+17,kd:'test',fic:1,p82:1});}));
+const AIR_KD82={test:'испытатель',race:'гонщик',record:'рекордсмен',aero:'высший пилотаж'};
+const AIR_KD82F={test:'испытательница',race:'гонщица',record:'рекордсменка',aero:'высший пилотаж'};
+// соцлагерь и Запад лётчиков друг другу не отпускали (СССР — с двадцатых, Чехословакия — 1948–1989, КНР — с 1949 года)
+function airBloc82(c,t){return c==='ru'?(t>=1922&&t<1991.95?1:0):c==='cz'?(t>=1948.15&&t<1989.95?1:0):c==='cn'?(t>=1949.75&&t<1985?2:0):0;}
+function airPilFree82(s,P,t){if(!P.p82&&!(t>=1931))return true;if(P.c===s.country)return true;if(P.fic)return false;const a=airBloc82(s.country,t),b=airBloc82(P.c,t);return a===b||(a&&b&&t<1960.6);}
+// герой партии и он же в списке лётчиков (Говард, Туполев-лётчик…) — себя не нанять
+function airPilHero82(s,P){const H=PIONEERS[s.pioneer];return !!(H&&s.pioneer!=='custom'&&H.name===P.n);}
+{const f0=airPilotsForHire;airPilotsForHire=function(s){const t=tNow(s),L=f0.apply(this,arguments).filter(P=>airPilFree82(s,P,t)&&!airPilHero82(s,P));if(t<1931)return L;
+  const own=L.filter(P=>P.c===s.country&&!P.fic).sort((a,b)=>b.sk-a.sk),fic=L.filter(P=>P.c===s.country&&P.fic).sort((a,b)=>b.sk-a.sk),out=L.filter(P=>P.c!==s.country).sort((a,b)=>b.sk-a.sk||hashStr(a.id)-hashStr(b.id));
+  // чужих — не больше двух от страны: рынок, а не сборная США
+  const n={},fr=out.filter(P=>(n[P.c]=(n[P.c]||0)+1)<=2);return own.concat(fic,fr);};}
+/* заводской испытатель без имени: 62 — и растёт с полётами завода, до 78 */
+function airTesterSk82(s){return Math.round(Math.min(0.78,0.62+0.004*((s.air&&s.air.flights)||0))*1000)/1000;}
+{const f0=airPilotList;airPilotList=function(s){const L=f0.apply(this,arguments);L.forEach(p=>{if(p.id==='test')p.sk=airTesterSk82(s);});return L;};}
+/* годы вышли — лётчик уходит: настоящий — через три года после последнего полёта по источнику, вымышленный — в свой срок */
+{const f0=airMonth;airMonth=function(s,r){const out=f0.apply(this,arguments);try{const A=s.air,t=tNow(s);if(A&&A.pil)A.pil=A.pil.filter(p=>{const P=AIR_PILOTS.find(x=>x.id===p.id);if(!P||!P.p82||t<P.to+(P.fic?1:4))return true;
+    addLog(`${P.n} ${airFem(P)?'завершила':'завершил'} лётную карьеру и ${airFem(P)?'ушла':'ушёл'} из авиацеха. Новых лётчиков нанимают в «Гонки» → авиация → «Лётчики».`);return false;});}catch(e){errQuiet(e);}return out;};}
+/* соперники на состязаниях: настоящие лётчики года, а не вымышленные испытатели; гонщики и пилотажники — первыми, после 1930 года — сначала своей страны */
+function airEvSk82(ev,t){const L=AIR_PILOTS.filter(p=>!p.fic&&p.from<=t&&p.to+0.99>=t&&!(p.d&&t>=p.d)&&(ev.open||p.c===ev.c));if(t<1931)return L;const w=p=>(p.kd==='race'?0:p.kd==='test'?2:1)+(p.c===ev.c?0:3);return L.filter(p=>airBloc82(p.c,t)===airBloc82(ev.c,t)).sort((a,b)=>w(a)-w(b));}
+/* ---------- раздел «Лётчики»: найм виден всегда ---------- */
+const AIR_PIL_MAX82=4;
+// в записке — только то, что уже было: годы позже нынешнего и гибель лётчика игроку не рассказываются; фирма — под именем своего года
+function airPilNote82(P,y){if(!P.note)return '';return P.note.split(/(?<=[^ш][.;])\s+|;\s*|,\s+(?=\d{1,2} [а-я]+ \d{4}|в [а-я]* ?\d{4}|затем|с \d{4})/).filter(q=>q&&!/погиб|разбил|умер|смерт/.test(q)&&!(q.match(/\b(1[89]|20)\d\d\b/g)||[]).some(v=>+v>y)).join(', ').replace(/[.,;:—\s]+$/,'');}
+const AIR_FIRM82=[['Alenia',1990,'Aeritalia'],['Aeritalia',1969,'Fiat'],['British Aerospace',1977,''],['BAC',1960,''],['Sud-Aviation',1957,''],['Aérospatiale',1970,'Sud-Aviation'],['Dassault',1947,'Bloch'],['Airbus',1970,'']];
+function airPilFirm82(f,y){for(const [n,a,b] of AIR_FIRM82)if(f===n&&y<a)f=b;return f;}
+function airHireHTML82(s){const t=tNow(s),A=s.air,L=airPilotsForHire(s),n=(A.pil||[]).length,full=n>=AIR_PIL_MAX82,y=Math.floor(t),cn=(COUNTRIES[s.country]||{}).name||'';
+  const row=P=>{const abroad=P.c!==s.country,k=(airFem(P)?AIR_KD82F:AIR_KD82)[P.kd]||'',note=airPilNote82(P,y),fm=airPilFirm82(P.fm||'',y),sub=[k&&!/испытател|чемпион/i.test(note)&&(fm?`${k} ${fm}`:P.fic?'заводской испытатель':k),abroad?(COUNTRIES[P.c]||{}).name:'',P.fic?'имя вымышленное':''].filter(Boolean).join(' · ');
+    return `<div class="row" style="margin-top:8px"><div><p class="small"><b>${esc(P.n)}</b> · мастерство ${Math.round(P.sk*100)} · ${money(airPilotSal(s,P)*(abroad?1.3:1))} в мес.</p>${sub||note?`<p class="small muted">${esc(sub)}${note?(sub?'. ':'')+esc(capF(note))+'.':''}</p>`:''}</div><button class="btn sm" data-act="airHire" data-k="${P.id}" ${full?'disabled':''}>${full?`Мест нет: ${n} из ${AIR_PIL_MAX82}`:'Нанять'}</button></div>`;};
+  const own=L.filter(P=>P.c===s.country),fr=L.filter(P=>P.c!==s.country),lim=t<1931?6:8;
+  let h=`<div class="label" style="margin-top:12px">Можно нанять · у вас ${n} из ${AIR_PIL_MAX82}</div>`;
+  if(!L.length)return h+`<p class="small muted" style="margin-top:6px">${airWarOn(s.country,t)?'Идёт война: свободные лётчики — на фронте.':`В ${y} году свободных лётчиков нет (${esc(cn)}).`} Новые аэропланы поднимает заводской испытатель — он растёт с каждым полётом (сейчас ${Math.round(airTesterSk82(s)*100)}).</p>`;
+  const main=(t<1931?L:own).slice(0,lim),rest=t<1931?L.slice(lim):own.slice(lim).concat(fr);
+  if(!main.length)h+=`<p class="small muted" style="margin-top:6px">В ${y} году своих свободных лётчиков нет (${esc(cn)}) — есть за границей.</p>`;
+  h+=main.map(row).join('');if(full)h+=`<p class="small muted" style="margin-top:6px">В авиацехе — не больше ${AIR_PIL_MAX82} лётчиков: чтобы нанять нового, увольте одного из своих.</p>`;
+  return h+(rest.length?fold('airHire82',`Ещё ${rest.length}${t<1931?'':' — за границей'}`,rest.slice(0,24).map(row).join(''),false,t<1931?'':'жалованье на 30 % выше'):'');}
 
 /* ================= 0.60, правки 28.11: ИСПЫТАНИЯ АВИАТЕХНИКИ ДЛЯ АРМИИ =================
    Замечание автора: «очень не хватает испытаний авиатехники для армии». Конкурсы министерства есть с 0.38 (105h-air.js), но объявляются,
@@ -46235,7 +46835,7 @@ function mPhotographer(M,o){mPerson3(M,Object.assign({},o,{hands:'down',item:''}
 const AIR3D_CACHE=new Map(),AIR3G_CACHE=new Map();
 function air3dKey(md,y,c){return [md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.paint,Math.floor(y),c||''].join('|');}
 function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.p,Math.floor(y*4)].join('|');let G=AIR3G_CACHE.get(key);if(G)return G;
-  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk','fa','ff','fh','fj','fsw','fjl','fhe','fwb','fsst','f4g'].includes(f)/* 0.80, блок 10: широкофюзеляжный лайнер рисовался бипланом; сверхзвуковой лайнер и четвёртое поколение */?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
+  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk','fl'/* 0.82: подкосный высокоплан (Cessna 172) рисовался бипланом */,'fa','ff','fh','fj','fsw','fjl','fhe','fwb','fsst','f4g'].includes(f)/* 0.80, блок 10: широкофюзеляжный лайнер рисовался бипланом; сверхзвуковой лайнер и четвёртое поколение */?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
   const wS=A.S/nW,b=Math.max(5,Math.sqrt(wS*P.f.ar)*(nW===2?1.03:1)),ch=wS/b;
   const L=f==='fp'||f==='fc'?Math.max(7,b*0.82):f==='fw'?clamp(b*0.62+3,8,22):nW>=2?clamp(b*0.68+0.8,5,24):clamp(b*0.74+1.6,5.2,24);
   const fwd=big?clamp(Math.sqrt(A.W)/30,1.3,2.6):clamp(0.62+A.W/3500,0.7,1.15),fh=big?fwd*1.25:fwd*1.18,gap=clamp(ch*1.05,1.2,2.6),e=P.e,hp=e.hp;
@@ -46374,7 +46974,7 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
     else if(f==='fm'||fr){const wy=fr?-fh*0.35:fh*0.18;wing(fwd*0.48,b/2,zl,wy,ch,fr?0.05:0.08,0.015,1);
       if(!fr){const ky=fh*0.5+1.0;strut([0.2,fh*0.5,zl-ch*0.3],[0,ky,zl-ch*0.3]);strut([-0.2,fh*0.5,zl-ch*0.3],[0,ky,zl-ch*0.3]);
         for(const sd of [-1,1])for(const xs of [b*0.22,b*0.4]){wire([0,ky,zl-ch*0.3],[sd*xs,wy+0.06,zl-ch*0.3]);wire([0,-fh*0.5-0.6,zl-ch*0.3],[sd*xs,wy,zl-ch*0.3]);}}}
-    else if(f==='fk'){const hi=P.m.id!=='m4',wy=hi?fh*0.55:-fh*0.38;wing(0.15,b/2,zl+0.2,wy,ch,clamp(ch*0.13,0.18,0.55),hi?0.004:0.03,1);if(hi)for(const sd of [-1,1])strut([sd*fwd*0.5,-fh*0.4,zl-ch*0.35],[sd*b*0.18,wy,zl-ch*0.35]);
+    else if(f==='fk'||f==='fl'){const hi=f==='fl'||P.m.id!=='m4',wy=hi?fh*0.55:-fh*0.38;wing(0.15,b/2,zl+0.2,wy,ch,clamp(ch*0.13,0.18,0.55),hi?0.004:0.03,1);if(hi)for(const sd of [-1,1])strut([sd*fwd*0.5,-fh*0.4,zl-ch*0.35],[sd*b*0.18,wy,zl-ch*0.35]);
       G.props.forEach(p=>{if(!p.eng)return;engine(p.eng[0],p.eng[1],p.eng[2],false);if(hi)strut([p.eng[0],p.eng[1]-0.3,zl],[Math.sign(p.eng[0])*fwd*0.5,-fh*0.4,zl]);});}
     else{const rows=nW,uy=fh*0.5+(f==='ft'?gap*0.95:gap*0.75),stg=f==='fx'?0:0.35;
       for(let r=0;r<rows;r++){const yy=rows===3?uy-r*gap*0.95:r===0?uy:-fh*0.42,k=f==='fs'&&r===rows-1?0.55:1,span=r===0?b/2:b/2*(f==='fs'?0.92:0.97),z=zl+(r===0?stg:0)-(ch*(1-k))*0.2;
@@ -53772,14 +54372,14 @@ function a81Gear(X,mb,out,o){const G=X.G,P=X.P,H=G.fh,Wd=G.fwd,big=G.big,B=o.B,y
 
 // ============ обёртка: прежний строитель отдаёт всё остальное (props, disc, gear, hit, …), здесь — новая геометрия корпуса ============
 const A81_SCHEMES={ff:1,fb:1,fs:1,ft:1,fm:1,fr:1,fa:1,fk:1,fh:1,fj:1,fsw:1,fjl:1,fwb:1,fsst:1,f4g:1,fx:1,fhe:1,fw:1,fp:1,fc:1};
-const A81_MONO=['fa','fk','fh','fj','fsw','fjl','fwb','fsst','f4g'];
+const A81_MONO=['fa','fk','fl','fh','fj','fsw','fjl','fwb','fsst','f4g'];
 const a81old3=air3dMesh;
 air3dMesh=function(md,y,c){const key=air3dKey(md,y,c),had=AIR3D_CACHE.has(key),out=a81old3(md,y,c);if(had||!out||out.a81)return out;
   try{if(window.AIR81_PARTS)for(const k in window.AIR81_PARTS)delete window.AIR81_PARTS[k];const G=air3dGeo(md,y);if(!['pull','boat','push'].includes(G.lay)||!A81_SCHEMES[G.f]||G.f==='fx'&&0)return out;
     const t0=out.op.tri,pt0=out.pil?out.pil.tri:0,X=a81Ctx(md,y,c,G),mb=new MB();let R;
     if(G.f==='ff')R=a81Fighter(X,mb);else if(A81_MONO.includes(G.f))R=a81Mono(X,mb);else if(G.f==='fhe')R=a81Heli(X,mb);else if(G.f==='fw')R=a81Boat(X,mb);else if(G.f==='fp'||G.f==='fc')R=a81Push(X,mb);else R=a81Biplane(X,mb);
     // винт, колёса
-    const nb=(G.f==='ff'||G.f==='fa'||G.f==='fh'||G.f==='fk'&&y>=1934)&&y>=1934?3:2,pg=G.props[0],mono=['ff','fa','fk','fh'].includes(G.f);let pr=null;if(pg){const rad=pg.r,sp=mono?{r:Math.min(0.3,rad*0.2),l:Math.min(0.62,rad*0.45)}:null;pr=a81Prop(X,rad,nb,{spin:sp,spinCol:X.c0});}
+    const nb=(G.f==='ff'||G.f==='fa'||G.f==='fh'||G.f==='fk'&&y>=1934)&&y>=1934?3:2,pg=G.props[0],mono=['ff','fa','fk','fl','fh'].includes(G.f);let pr=null;if(pg){const rad=pg.r,sp=mono?{r:Math.min(0.3,rad*0.2),l:Math.min(0.62,rad*0.45)}:null;pr=a81Prop(X,rad,nb,{spin:sp,spinCol:X.c0});}
     const W=R.wheelsList||[],r0=W.length?W[0].r:0.3;let whl=null;if(W.length)whl=a81Wheel(X,r0,r0*(y<1925?0.22:0.38));
     const pil=a81M(X.pm,'pil'),op=a81M(mb,'op');
     air3dFreeOne({op:out.op,pr:out.pr,pil:out.pil,ail:out.ail,elev:out.elev,rud:out.rud,whl:out.whl});
@@ -53931,7 +54531,7 @@ function a81Pod(X,mb,x,yv,zFront,Rp,len,col,cone){const mat=X.metalSkin?MID.meta
   if(cone)a81Rev(mb,[x,yv,zFront],[[-Rp*0.25,0.0],[-Rp*0.25,Rp*0.1],[Rp*0.35,Rp*0.0]].reverse().concat([]),[150,152,158],MID.metal,12);
   a81Rev(mb,[x,yv,zFront-len],[[0,Rp*0.56],[-0.18,Rp*0.5],[-0.4,Rp*0.34],[-0.4,0.02]],[54,50,52],MID.metal,16);}
 function a81Mono(X,mb){const G=X.G,P=X.P,e=P.e,f=G.f,Wd0=G.fwd,H0=G.fh,zn=G.zn,zt=G.zt,zF=G.zf+0.08,zc=G.zc,zl=G.zl,ch=G.ch,b=G.b,big=G.big,y=X.y,out={},jet=!!e.jet,skin=X.c0,dark=X.dark;
-  const M6=(typeof AIR_MONO60!=='undefined'&&AIR_MONO60[f])||{},sw=M6.sw||0,dih=M6.dih===undefined?(f==='fk'?0.004:0.03):M6.dih,hiWing=f==='fk'&&P.m.id!=='m4',closed=!!P.k.closed;
+  const M6=(typeof AIR_MONO60!=='undefined'&&AIR_MONO60[f])||{},sw=M6.sw||0,dih=M6.dih===undefined?(f==='fk'?0.004:0.03):M6.dih,hiWing=f==='fl'||f==='fk'&&P.m.id!=='m4',closed=!!P.k.closed;
   const Lf=zF-zt,fighter=f==='fj'||f==='fsw'||f==='f4g',bomber=f==='fh'||(X.md.role==='bomb'),liner=!fighter;
   // пропорции фюзеляжа по назначению: диаметр ≈ 1/8,5 (транспорт), 1/9 (бомбардировщик), 1/10,5 (лайнер) длины; истребители — как было
   const D=fighter?Wd0:Math.max(Wd0,Lf/(f==='fsst'?13:f==='fwb'?7.5:f==='fjl'?10.5:f==='fh'?9:8.5)),Wd=D,H=fighter?H0:D*1.05;
@@ -56207,6 +56807,45 @@ const LO9_IN={b81Steer:lo9Nop,b81Legs:lo9Nop,b81Dash50:lo9Nop,b81Dash70:lo9Nop,b
 const LO9_CFG={wedge70:{shell:1,det:1,sw:LO9_IN,lo:{N:7,ns:3,aK:3,wK:4,nu:3}},pontoon50:{shell:1,det:1,sw:LO9_IN,lo:{N:7,ns:3,aK:3,wK:4,nu:3}},roadster30:{shell:1,det:1,sw:{b81Tube:lo9Nop,b81Legs:lo9Nop,mTube:lo9MTube},lo:{N:8,ns:3,aK:3,wK:4}},
   moto60:{det:1,sw:{mRBox:lo9RBox,b81Rev:lo9RevS,b81Pod:lo9Pod,mSphere:lo9Nop,mTube:lo9MTube,mLathe:lo9Lathe},lo:{tt:5,pk:4,rv:0.04,bv:0.005,ws:7,ls2:4}},fighter40:{det:1,no:['mCrew3']},work25:{shell:1,det:1,no:['mCrew3'],lo:{N:9,ns:4,aK:3,wK:4,nu:4}},gp25:{det:1,no:['mWheel2']},cars40:{shell:1,det:1,sw:LO9_IN,lo:{N:8,ns:3,aK:3,wK:4,nu:3}}};
 Object.keys(LO9_CFG).forEach(k=>lo9Wrap(k,LO9_CFG[k]));
+
+/* ================= 0.82 · авиация (82.20, попутно): СНИМОК САМОЛЁТА — С ТОЙ ЖЕ МОДЕЛИ, ЧТО В ПОЛЁТЕ =================
+   ТЗ: «Картинка в газете (силуэт с неубирающимся шасси, без крыла сбоку) не похожа на модель в полёте (низкоплан) — брать вид той же модели».
+   Рисунок 0.37 (airArtSVG) сделан для аэропланов 1910–1920-х: у машин с середины тридцатых он показывал не то. Теперь у схем 1930-х и позже —
+   снимок трёхмерной модели (air3dMesh) в три четверти спереди: геометрия берётся до видеокарты (перехват g3Mesh), рисуется своим z-буфером —
+   работает и без WebGL, и пока идёт гонка. Нет холста (проверки в node) — прежний рисунок. */
+const AIRSHOT82={on:null,cache:new Map(),fr:{fl:1,fa:1,ff:1,fh:1,fj:1,fsw:1,fjl:1,fhe:1,fwb:1,fsst:1,f4g:1}};
+{const f0=g3Mesh;g3Mesh=function(mb){if(AIRSHOT82.on)return mb&&mb.n?{mb82:mb}:null;return f0.apply(this,arguments);};}
+function airShotGeo82(md,y,c){const key=air3dKey(md,y,c),prev=AIR3D_CACHE.get(key);AIR3D_CACHE.delete(key);AIRSHOT82.on=1;let M=null;try{M=air3dMesh(md,y,c);}finally{AIRSHOT82.on=null;AIR3D_CACHE.delete(key);if(prev)AIR3D_CACHE.set(key,prev);}
+  const L=[],put=(m,f)=>{if(m&&m.mb82)L.push([m.mb82,f]);};put(M.op,null);put(M.pil,null);
+  if(M.elev)put(M.elev,p=>[p[0]+M.elevH[0],p[1]+M.elevH[1],p[2]+M.elevH[2]]);if(M.rud&&M.rudH)put(M.rud,p=>[p[0]+M.rudH[0],p[1]+M.rudH[1],p[2]+M.rudH[2]]);
+  if(M.ail)for(const s of [1,-1])put(M.ail,p=>{const x=p[0];return [s*x,p[1]+M.ailH[1]+0,p[2]+M.ailH[2]];});
+  if(md.f!=='fhe')(M.wheels||[]).forEach(w=>put(M.whl,p=>[p[0]*w.s+w.x,p[1]*w.s+w.y,p[2]*w.s+w.z]));
+  (M.props||[]).forEach((q,i)=>{if(q.x===undefined)return;const a=0.5+i*0.7,ca=Math.cos(a),sa=Math.sin(a);put(M.pr,p=>[p[0]*ca-p[1]*sa+q.x,p[0]*sa+p[1]*ca+q.y,p[2]+q.z]);});
+  const g=M.gear,th=g.gp||0;return {L,th,ground:Math.max(g.gearY*Math.cos(th)-g.wheelZ*Math.sin(th),0.3)};}
+function airShotCv82(md,y,c,o){o=o||{};if(typeof document==='undefined'||typeof mkCanvas!=='function')return null;const S=airShotGeo82(md,y,c),W=(o.w||640)*2,yaw=o.yaw===undefined?0.72:o.yaw,pit=0.17,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),ct=Math.cos(S.th),st=Math.sin(S.th);
+  // оси камеры: x — вправо, y — вверх, d — к зрителю; самолёт стоит на своих колёсах (у хвостового колеса — нос вверх)
+  const pose=p=>[p[0],p[1]*ct+p[2]*st+S.ground,p[2]*ct-p[1]*st],cam=p=>[p[0]*cy-p[2]*sy,p[1]*cp-(p[0]*sy+p[2]*cy)*sp,(p[0]*sy+p[2]*cy)*cp+p[1]*sp];
+  const sun=v3n([-0.35,0.9,0.42]),V=[],T=[];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const [mb,f] of S.L){const b=V.length;for(let i=0;i<mb.n;i++){const k=i*mb.st,fo=k>>2;let p=[mb.f[fo],mb.f[fo+1],mb.f[fo+2]];if(f)p=f(p);const w=pose(p),q=cam(w),sh=cam([w[0]-sun[0]/sun[1]*w[1],0,w[2]-sun[2]/sun[1]*w[1]]);
+      for(const z of [q,sh]){if(z[0]<x0)x0=z[0];if(z[0]>x1)x1=z[0];if(z[1]<y0)y0=z[1];if(z[1]>y1)y1=z[1];}V.push({w,q,sh,c:[mb.u[k+16],mb.u[k+17],mb.u[k+18]],m:mb.u[k+19]});}
+    for(let i=0;i<mb.ix.length;i+=3)T.push(b+mb.ix[i],b+mb.ix[i+1],b+mb.ix[i+2]);}
+  const pad=(x1-x0)*0.03,k=W/(x1-x0+2*pad),H=Math.min(Math.round((y1-y0+2*pad)*k),W),px=new Uint8ClampedArray(W*H*4),zb=new Float32Array(W*H).fill(-1e9),X=v=>(v-x0+pad)*k,Y=v=>H-(v-y0+pad)*k,view=v3n([sy*cp,sp,cy*cp]),hv=v3n([sun[0]+view[0],sun[1]+view[1],sun[2]+view[2]]);
+  const fill=(a,b,c2,fn)=>{const ax=X(a[0]),ay=Y(a[1]),bx=X(b[0]),by=Y(b[1]),qx=X(c2[0]),qy=Y(c2[1]),D=(bx-ax)*(qy-ay)-(qx-ax)*(by-ay);if(Math.abs(D)<1e-6)return;const lx=Math.max(0,Math.floor(Math.min(ax,bx,qx))),hx=Math.min(W-1,Math.ceil(Math.max(ax,bx,qx))),ly=Math.max(0,Math.floor(Math.min(ay,by,qy))),hy=Math.min(H-1,Math.ceil(Math.max(ay,by,qy)));
+    for(let yy=ly;yy<=hy;yy++)for(let xx=lx;xx<=hx;xx++){const u=((xx+0.5-ax)*(qy-ay)-(qx-ax)*(yy+0.5-ay))/D,v=((bx-ax)*(yy+0.5-ay)-(xx+0.5-ax)*(by-ay))/D;if(u<-0.001||v<-0.001||u+v>1.001)continue;fn(yy*W+xx,a[2]+(b[2]-a[2])*u+(c2[2]-a[2])*v);}};
+  // тень на бетоне
+  for(let i=0;i<T.length;i+=3)fill(V[T[i]].sh,V[T[i+1]].sh,V[T[i+2]].sh,n=>{const o4=n*4;px[o4]=24;px[o4+1]=26;px[o4+2]=30;px[o4+3]=92;});
+  for(let i=0;i<T.length;i+=3){const A=V[T[i]],B=V[T[i+1]],C=V[T[i+2]];let n=v3n(v3x([B.w[0]-A.w[0],B.w[1]-A.w[1],B.w[2]-A.w[2]],[C.w[0]-A.w[0],C.w[1]-A.w[1],C.w[2]-A.w[2]]));if(!isFinite(n[0]))continue;if(d3(n,view)<0)n=[-n[0],-n[1],-n[2]];
+    const m=A.m,gl=m===MID.glass,mt=m===MID.metal,df=Math.max(0,d3(n,sun)),sk=0.5+0.5*n[1],spc=Math.pow(Math.max(0,d3(n,hv)),gl?40:mt?14:22)*(gl?0.9:mt?0.3:m===MID.wood||m===MID.tyre?0.03:0.12),lit=0.42*sk+0.2+0.6*df;const col=A.c.map((v,j)=>Math.min(255,(gl?v*0.6+[40,60,78][j]:v)*lit+255*spc));
+    fill(A.q,B.q,C.q,(q,z)=>{if(z<=zb[q])return;zb[q]=z;const o4=q*4;px[o4]=col[0];px[o4+1]=col[1];px[o4+2]=col[2];px[o4+3]=255;});}
+  const big=mkCanvas(W,H),g=big.getContext('2d');g.putImageData(new ImageData(px,W,H),0,0);const cv=mkCanvas(W/2,Math.round(H/2)),c2=cv.getContext('2d');c2.imageSmoothingEnabled=true;c2.imageSmoothingQuality='high';c2.drawImage(big,0,0,cv.width,cv.height);return cv;}
+function airShot82(md,y,c,o){const key=air3dKey(md,y,c)+'|'+(o&&o.w||640);if(AIRSHOT82.cache.has(key))return AIRSHOT82.cache.get(key);let u=null;try{const cv=airShotCv82(md,y,c,o);u=cv?cv.toDataURL('image/webp',0.9):null;if(u&&!/^data:image\/(webp|png)/.test(u))u=null;}catch(e){errQuiet(e);u=null;}
+  if(AIRSHOT82.cache.size>24)AIRSHOT82.cache.delete(AIRSHOT82.cache.keys().next().value);AIRSHOT82.cache.set(key,u);return u;}
+/* карточка показывается сразу, снимок дорисовывается следом (как портреты машин, 49b-studio.js): на телефоне это до полусекунды */
+AIRSHOT82.q=[];
+function airShotPump82(){AIRSHOT82.t=0;const q=AIRSHOT82.q.shift();const L=q?document.querySelectorAll('img[data-as82="'+q.id+'"]'):[];if(L.length){/* карточку уже закрыли — не считаем */const u=airShot82(q.md,q.y,q.c);L.forEach(im=>{if(u)im.src=u;else im.outerHTML=q.svg();});}if(AIRSHOT82.q.length)AIRSHOT82.t=setTimeout(airShotPump82,16);}
+{const f0=airArtSVG;airArtSVG=function(md,o){const old=()=>f0.apply(this,arguments);try{if(md&&AIRSHOT82.fr[md.f]&&typeof ImageData!=='undefined'){const y=(o&&o.y)||(G?tNow(G):1960),c=(o&&o.c)||'',key=air3dKey(md,y,c)+'|640',hit=AIRSHOT82.cache.get(key),nm=esc(md.name||'');
+  if(hit===null)return old();if(hit)return `<img class="airart airshot82" src="${hit}" alt="${nm}">`;const id=hashStr(key).toString(36);if(!AIRSHOT82.q.some(q=>q.id===id))AIRSHOT82.q.push({id,md:{...md},y,c,svg:old});
+  if(!AIRSHOT82.t)AIRSHOT82.t=setTimeout(airShotPump82,20);return `<img class="airart airshot82" data-as82="${id}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='300'/%3E" alt="${nm}">`;}}catch(e){errQuiet(e);}return old();};}
 
 /* ================= МИР ГОНКИ: деревья, дома, трибуны, зрители — объёмные спрайты, свет слева сверху ================= */
 // Деревья и мелочь рисуются «живописно»: шары листвы с подсветкой как у сферы, мазки листьев, тени под кроной.
@@ -60412,7 +61051,9 @@ function fwHraw(S,x,z){if(S.bio==='th')return fwHth(S,x,z);/* 0.80, блок 10:
   if(S.bio==='front'){const fz=S.front.z,d=Math.abs(z-fz);if(d<1300){const k=1-sstep(700,1300,d);h+=(fbm2(x/40,z/40,S.seed+51,2)-0.5)*3.5*k;}}
   return h;}
 // высота с выровненными аэродромами (поле — ровное)
-function fwHgt(S,x,z){let h=fwHraw(S,x,z);for(const a of S.fields){if(a.sea)continue;const d=Math.hypot(x-a.x,z-a.z);if(d<a.r+300){const t=sstep(a.r,a.r+300,d);h=fwL(a.y,h,t);}}return h;}
+function fwHgt(S,x,z){let h=fwHraw(S,x,z);for(const a of S.fields){if(a.sea)continue;const d=Math.hypot(x-a.x,z-a.z);if(d<a.r+300){const t=sstep(a.r,a.r+300,d);h=fwL(a.y,h,t);}
+    // 0.82 (82.20): подходы к полосе открыты — холм перед торцом срезан до пологого склона (уклон 2,2 %, глиссада — 5 %)
+    if(a.rw82&&h>a.y){const dx=Math.abs(x-a.x),dz=Math.abs(z-a.z)-a.r*0.9;if(dx<520&&dz>0&&dz<3600){const lim=a.y+dz*0.022;if(h>lim)h+=(lim-h)*(1-sstep(200,520,dx))*(1-sstep(2600,3600,dz));}}}return h;}
 /* ---------- построение сцены ---------- */
 function fwBuild(key,o){o=o||{};const B=FW_SC[key]||FW_SC.reims,y=o.y||1912;
   const S=Object.assign({key,seed:hashStr('fw|'+key+'|'+(o.seed||0))%100000,h0:B.bio==='mount'?B.base:B.bio==='front'?60:40,hill:20},B);S.hill=B.hill===undefined?20:B.hill;
@@ -60420,7 +61061,7 @@ function fwBuild(key,o){o=o||{};const B=FW_SC[key]||FW_SC.reims,y=o.y||1912;
   S.rwB80=o.rwB80||null;if(B.bio==='th'){if(o.th)Object.assign(S,o.th);if(S.river)S.river=Object.assign({A:600,L:2800},S.river);S.h0=S.base||0;S.snow=fwThSnow(S);if(S.trench)S.front={z:3500};S.carrier=!!o.carrier;}   // 0.80, блок 10: театр — река у цели, зима, окопы, авианосец
   const A=o.A||[0,0],Bp=o.B||null,seaStart=!!o.sea||!!o.carrier;
   // аэродромы: старт и (у перелёта) место посадки; гидроаэропланы — у берега (гавань)
-  const af=(x,z,sea)=>{const r=sea?0:Math.max(380,o.afR||450);const f={x,z,r,sea,y:0};f.y=sea?0:Math.max(2,fwHraw(S,x,z));S.fields.push(f);return f;};
+  const af=(x,z,sea)=>{const r=sea?0:Math.max(380,o.afR||450);const f={x,z,r,sea,y:0};f.y=sea?0:Math.max(2,fwHraw(S,x,z));f.rw82=!sea&&y>=1936&&B.bio!=='th'&&B.bio!=='mount';S.fields.push(f);return f;};
   S.A=af(A[0],A[1],seaStart);if(Bp)S.B=af(Bp[0],Bp[1],seaStart&&!o.landB);
   // 0.38: просеки задания — база рекорда, трасса по пилонам, круг посадки без леса (отзыв: «база в деревьях, как туда сесть?»)
   S.clear=(o.objs||[]).filter(x=>x.k==='clear');(o.objs||[]).forEach(x=>{if(x.k==='pylon'||x.k==='gate'||x.k==='ring')S.clear.push({a:[x.x,x.z],b:[x.x,x.z],w:x.k==='gate'?(x.w||100)*0.7+40:90});});
@@ -60665,11 +61306,12 @@ function fwAirfield(f,S,o){const mb=new MB(),y=S.y,rnd=mulberry32(hashStr('af'+f
   if(y>=1936){const RL=f.r*1.8,RW_=y>=1945?40:30,ry=gy+0.07;(FW.rw80||(FW.rw80=[])).push({x:f.x,z:f.z,hw:RW_/2,hl:RL/2});if(f===S.A&&S.rwB80){const E=S.rwB80.to-RL;if(E>0)fwRwBuild80(mb,f,gy,RL,E,RW_);}/* 0.80, блок 10: полоса — бетон (трение 0,03); стройка удлинения видна */pBox(mb,f.x,ry,f.z,RW_/2,0.05,RL/2,y>=1945?'#8d8f8c':'#9a978e',MID.matte);
     for(let k=-Math.floor(RL/2/40)+1;k<Math.floor(RL/2/40);k++)pBox(mb,f.x,ry+0.04,f.z+k*40,0.35,0.03,9,'#e8e6de',MID.matte);
     [-1,1].forEach(sg=>{for(let k=-3;k<=3;k++){if(!k)continue;pBox(mb,f.x+k*RW_/9,ry+0.04,f.z+sg*(RL/2-22),RW_/44,0.03,13,'#e8e6de',MID.matte);}});
+    try{fwRwMarks82(mb,f,gy,RL,RW_,y,S);}catch(e){errQuiet(e);}/* 0.82 (82.20): знак «Т», метки касания, огни — по эпохе (49j7-rwmarks82.js) */
     FW.rwy={x:f.x,z:f.z,w:RW_,l:RL};}
   // флаги и «колдунчик» (полосатый конус ветра)
   const fl={fr:['#1f3e8c','#fff','#c8102e'],uk:['#1f3e8c','#c8102e','#fff'],de:['#141414','#fff','#c8102e'],us:['#c8102e','#fff','#1f3e8c'],it:['#1b7a3a','#fff','#c8102e'],ru:y<1918?['#fff','#1f3e8c','#c8102e']:['#c8102e','#c8102e','#c8102e']}[o.c||'fr']||['#fff','#fff','#fff'];
   for(let i=0;i<3;i++){const x=hx+12,z=f.z-40+i*40;pCyl(mb,[x,gy,z],[x,gy+14,z],0.12,0.08,'#e8e4dc',6,MID.paint);fl.forEach((c,k)=>pBox(mb,x,gy+12.6-k*0.55,z+1.2,0.03,0.55,1.1,c,MID.cloth));}
-  {const x=f.x,z=f.z+f.r*0.9;pCyl(mb,[x,gy,z],[x,gy+7,z],0.1,0.08,'#e8e4dc',6,MID.paint);for(let k=0;k<4;k++)pCyl(mb,[x,gy+6.6,z+k*0.6],[x,gy+6.6,z+(k+1)*0.6],0.4-k*0.06,0.34-k*0.06,k%2?'#fff':'#e05a2a',10,MID.cloth);}
+  {const x=f.x+(y>=1936?f.r*0.12+30:0)/* 0.82: «колдунчик» — сбоку от полосы, а не на её торце */,z=f.z+f.r*0.9;pCyl(mb,[x,gy,z],[x,gy+7,z],0.1,0.08,'#e8e4dc',6,MID.paint);for(let k=0;k<4;k++)pCyl(mb,[x,gy+6.6,z+k*0.6],[x,gy+6.6,z+(k+1)*0.6],0.4-k*0.06,0.34-k*0.06,k%2?'#fff':'#e05a2a',10,MID.cloth);}
   if(o.stands){const sx=f.x+f.r*0.62;for(let i=-2;i<=2;i++)mb.add(pStand(),X3(Math.PI,1,[sx,gy,f.z+i*17]));fwCrowd(mb,sx-7,f.z-130,sx-7,f.z+130,o.crowd||260,gy,rnd,y,{flags:fl});
     // 0.39: антураж авиационной недели — толпа гуще у трибун, гирлянды флажков, щиты с объявлениями, оркестр, фотографы, автомобили публики, рекламный шар
     fwCrowd(mb,sx-9,f.z-60,sx-9,f.z+60,Math.round((o.crowd||260)*0.5),gy,rnd,y,{flags:fl});fwBunting(mb,sx-6,f.z-135,sx-6,f.z+135,gy,[fl[0],fl[1],fl[2],'#e8c56a'],12);
@@ -61195,6 +61837,22 @@ function th81Use(o){const id=o?th81File(o.id):null,D=th81Grid(id);TH81.cur=D?{id
 // «Об игре»: откуда рельеф театров (абзац о трассах с Copernicus уже есть — к нему одно предложение)
 {const f0=openAbout;openAbout=function(){f0.apply(this,arguments);try{if(sb&&typeof sb.innerHTML==='string'&&sb.innerHTML.includes('id="abReal"')&&!sb.innerHTML.includes('id="abTh81"'))
   sb.innerHTML=sb.innerHTML.replace(/(<p id="abReal">[\s\S]*?<\/p>)/,'$1<p id="abTh81">Рельеф 70 мест боевых вылетов 1914–1999 годов — тоже Copernicus DEM GLO-30 (сетка 300 м вокруг цели операции).</p>');}catch(e){errQuiet(e);}};}
+
+/* ================= 0.82 · авиация (82.20): ЗНАКИ И ОГНИ ПОЛОСЫ ПО ЭПОХЕ =================
+   Куда садиться — видно с воздуха. Полотняный знак «Т» у места касания — с начала (в Европе — с 1920-х); белые метки зоны касания — с 1950 года;
+   зелёные огни порога и огни вдоль кромок — с 1940-х; огни подхода на мачтах — с 1950-х; указатель глиссады (VASI с 1961, PAPI с 1976) — четыре ящика
+   слева у места касания. Годы — примерные (оценка по истории светосигнального оборудования аэродромов); огни на сетке не мигают и цвет глиссады
+   не меняют — на глиссаде игрок или нет, говорит строка задания. */
+function fwRwMarks82(mb,f,gy,RL,W,y,S){const ry=gy+0.075,hw=W/2;
+  for(const sg of [1,-1]){// sg = 1 — заход курсом 0° (торец — на −z)
+    const z=st=>f.z+sg*(st-RL/2),x=xt=>f.x+sg*xt,at=Math.min(150,RL*0.12);
+    // «Т»: перекладина — навстречу садящемуся, ножка — вдоль захода
+    if(y<1965){pBox(mb,x(-hw-9),gy+0.06,z(at+5),4.2,0.05,0.75,'#f6f3ea',MID.cloth);pBox(mb,x(-hw-9),gy+0.06,z(at-1),0.75,0.05,5.4,'#f6f3ea',MID.cloth);}
+    if(y>=1950){for(const xt of [-1,1]){pBox(mb,x(xt*hw*0.42),ry+0.04,z(at+15),hw*0.13,0.03,18,'#eeece4',MID.matte);if(RL>1400)for(const k of [150,300])pBox(mb,x(xt*hw*0.42),ry+0.04,z(at+15+k),hw*0.09,0.03,11,'#eeece4',MID.matte);}}
+    if(y>=1943)for(let k=-4;k<=4;k++)pBox(mb,x(k*hw/4),gy+0.05,z(-3),0.18,0.28,0.18,'#4dff88',MID.glow);
+    if(y>=1950){const n=y>=1960?10:6;for(let k=1;k<=n;k++){const zz=z(-3-k*50),g=S?Math.max(0,fwHgt(S,f.x,zz)):gy,h=Math.max(0.4,gy+0.4-g);for(const xt of k===6?[-9,-6,-3,0,3,6,9]:[-2,0,2]){pBox(mb,x(xt),g,zz,0.05,h,0.05,'#8a8a86',MID.metal);pBox(mb,x(xt),g+h,zz,0.2,0.22,0.2,'#fff4c8',MID.glow);}}}
+    if(y>=1961){for(let k=0;k<4;k++){const xx=x(-hw-12-k*7),red=k<2;pBox(mb,xx,gy+0.3,z(at),1.2,0.7,0.9,'#d86a20',MID.paint);pBox(mb,xx,gy+0.45,z(at)-sg*0.95,1.0,0.35,0.06,red?'#ff4030':'#ffffff',MID.glow);}}}
+  if(y>=1943)for(let q=30;q<RL;q+=60)for(const sd of [-1,1])pBox(mb,f.x+sd*(hw+1.2),gy+0.05,f.z-RL/2+q,0.14,0.26,0.14,q>RL-600&&RL>1500?'#ffd070':'#fff6d8',MID.glow);}
 
 /* ================= 0.37: МИР ПОЛЁТА — ОТРИСОВКА =================
    Земля — квадродерево: кусок делится на четыре, пока он ближе 2,3 своего размера к глазу (вблизи — шаг 16 м).
@@ -63626,15 +64284,15 @@ if(typeof adviceList==='function'){const f0=adviceList;adviceList=function(s){co
 const AIR_ENG_LIFE81={old:15,off:30};
 function airEngAge81(x,t){return x&&!x.own&&!x.jet&&x.y?t-x.y:0;}
 {const f0=airPartOk;airPartOk=function(s,x,cat){const ok=f0.apply(this,arguments);if(!ok||cat!=='e')return ok;const t=tNow(s),A=s.air||{};
-  if(airEngAge81(x,t)>=AIR_ENG_LIFE81.off&&!(A.keepOld&&A.keepOld[x.id]))return false;return true;};}
+  if(!x.keep82&&airEngAge81(x,t)>=AIR_ENG_LIFE81.off&&!(A.keepOld&&A.keepOld[x.id]))return false;return true;};}
 {const f0=airPartSub;airPartSub=function(cat,x,s,d){const h=f0.apply(this,arguments);if(cat!=='e')return h;const a=airEngAge81(x,tNow(s));
-  return a>=AIR_ENG_LIFE81.old?h+` · устаревший (${Math.floor(x.y)})`:h;};}   // текст: подпись детали в конструкторе экранируется
+  return a>=AIR_ENG_LIFE81.old&&!x.keep82?h+` · устаревший (${Math.floor(x.y)})`:h;};}   // текст: подпись детали в конструкторе экранируется
 /* 81.35 п. 5: первый полёт — с полосы своего аэродрома (с 1936 года, когда она есть): разбег по осевой от порога, посадка — к кругу посередине
    полосы. Раньше старт стоял в 60 м сбоку, на траве. До 1936 года — лётное поле, грунт: предупреждение */
 {const f0=flMission;flMission=function(cfg){const M=f0.apply(this,arguments);try{if(M&&M.kind==='test'&&!M.sea&&!(M.start&&M.start.air)&&G){const t=tNow(G);
     if(t>=1936&&!M.carrier){const RL=Math.max(810,typeof rwLen80==='function'?rwLen80(G):810);M.start={x:M.A[0],z:M.A[1]-RL/2+30,hdg:0};M.rw81=RL;
-      const i0=M.init;M.init=function(){if(i0)i0.apply(this,arguments);setTimeout(()=>{if(FL.on)flToast(`Старт с полосы аэродрома: ${fmtN(RL)} м бетона впереди`);},1500);};}
-    else{M.rw81=0;const i0=M.init;M.init=function(){if(i0)i0.apply(this,arguments);setTimeout(()=>{if(FL.on)flToast('Полосы нет — лётное поле, грунт: разбег длиннее');},1500);};}}}catch(e){errQuiet(e);}return M;};}
+      const i0=M.init;M.init=function(){if(i0)i0.apply(this,arguments);setTimeout(()=>{if(FL.on)flToast(M.prog82==='heli'?'Вертолёту полоса не нужна: взлёт и посадка — на площадке':`Старт с полосы аэродрома: ${fmtN(RL)} м бетона впереди`);},1500);};}
+    else{M.rw81=0;const i0=M.init;M.init=function(){if(i0)i0.apply(this,arguments);setTimeout(()=>{if(FL.on)flToast('Полосы нет — лётное поле, грунт: разбег длиннее');},1500);};}}}catch(e){errQuiet(e);}if(M&&M.fix82)M.fix82();/* 0.82: просека по осевой или круг — когда известно, есть ли полоса */return M;};}
 /* ================= 81.40: реактивный мотор — «кнопки такой нет» =================
    1) Свой авиамотор: кроме рядного, V-образного и звезды — турбореактивный (с 1944: Jumo 004, Me 262), турбовинтовой (с 1948: Dart на «Виконте»)
       и двухконтурный (с 1961: JT3D). Основа — каталог своего года того же устройства и опыт КБ в моторах и сплавах; нужен свой поршневой
@@ -63799,6 +64457,20 @@ function air81Airline(s){if(!s.al80)return typeof alCardHTML80==='function'&&alO
 Object.assign(ACT,{al81Ord:()=>{if(al81Order(G,2,true)){rerender();}else toast('Нет подходящего своего аэроплана');}});
 // «Модели → Авиация»: сводка → аэропланы → КБ → испытания → ангары и полоса → авиакомпания
 {const f0=airModelsCard;airModelsCard=function(s){const h=f0.apply(this,arguments);if(!h||!airOn(s))return h;return air81Try(air81Sum,s)+h+air81Try(air81Kb,s)+air81Try(air81Tests,s)+air81Try(air81Base,s)+air81Try(air81Airline,s);};}
+
+/* ================= 0.82 · авиация: МОТОР ПО МАШИНЕ (попутно к 82.20: «653 км/ч у спортивного 1980 года») =================
+   «Ламборгини 1» 1980 года — спортивный на 1,4 т с вертолётным турбовальным T700 (1 690 л. с.): отсюда 653 км/ч и подъём на 1 000 м за полминуты.
+   Его поставил сам конструктор: когда мотор эталона снят с выпуска, «мотор по умолчанию» был просто самый новый — в 1980-м вертолётный T700
+   на лёгкий самолёт, в 1990-м Rotax 912 в 80 л. с. на четырёхмоторный бомбардировщик. Теперь:
+     • замена — того же устройства и близкой мощности (от 0,8 до 2 — самый новый, иначе ближайший по мощности);
+     • турбовальный мотор ставится только на вертолёт (в самолёте — турбовинтовой). Построенные машины остаются как есть. */
+function airEngFit82(d,e){const F=byId(AIR_FRAME,d.f);if(!F||!e)return true;if(typeof aeKind81==='function'&&aeKind81(e)==='ts'&&!F.heli)return false;return !!F.jet===!!e.jet;}
+function airEngPick82(s,d,ref){const L=airCatList(s,'e').filter(z=>!z.race&&airEngFit82(d,z)&&!z.own);if(!L.length)return null;const q=e=>Math.abs(Math.log2(e.hp/Math.max(1,ref.hp))),N=L.filter(e=>e.hp>=ref.hp*0.8&&e.hp<=ref.hp*2.1);
+  return N.length?N.reduce((a,b)=>(b.y||0)>=(a.y||0)?b:a):L.reduce((a,b)=>q(b)<q(a)?b:a);}
+{const f0=airDefaultDesign;airDefaultDesign=function(s,role){const d=f0.apply(this,arguments);try{const ref=byId(AIR_ENG,airRefMd(role,tNow(s)).e),cur=byId(AIR_ENG,d.e);
+  if(ref&&cur&&cur!==ref){const e=airEngPick82(s,d,ref);if(e)d.e=e.id;}}catch(e){errQuiet(e);}return d;};}
+{const f0=airCatAllowed;airCatAllowed=function(cat,x,d,s){if(cat==='e'&&d&&x.id!==d.e&&typeof aeKind81==='function'&&aeKind81(x)==='ts'){const F=byId(AIR_FRAME,d.f);if(F&&!F.heli)return false;}return f0.apply(this,arguments);};}
+{const f0=airDesignErr;airDesignErr=function(s,d){const E=f0.apply(this,arguments);const F=byId(AIR_FRAME,d.f),e=byId(AIR_ENG,d.e);if(F&&e&&!F.heli&&typeof aeKind81==='function'&&aeKind81(e)==='ts')E.push('турбовальный мотор — вертолётный: самолёту с винтом нужен поршневой или турбовинтовой');return E;};}
 
 /* ===== 0.77, пробная сборка: тестовые сценарии (слово автора 8 декабря 2026: «ты создашь ряд загрузок… в этих загрузках будут
    специальные ситуации в игре… к каждой загруженной тестовой игре напиши для меня задание… отвечу на твои структурированные вопросы»).

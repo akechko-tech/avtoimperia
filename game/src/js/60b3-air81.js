@@ -7,15 +7,15 @@
 const AIR_ENG_LIFE81={old:15,off:30};
 function airEngAge81(x,t){return x&&!x.own&&!x.jet&&x.y?t-x.y:0;}
 {const f0=airPartOk;airPartOk=function(s,x,cat){const ok=f0.apply(this,arguments);if(!ok||cat!=='e')return ok;const t=tNow(s),A=s.air||{};
-  if(airEngAge81(x,t)>=AIR_ENG_LIFE81.off&&!(A.keepOld&&A.keepOld[x.id]))return false;return true;};}
+  if(!x.keep82&&airEngAge81(x,t)>=AIR_ENG_LIFE81.off&&!(A.keepOld&&A.keepOld[x.id]))return false;return true;};}
 {const f0=airPartSub;airPartSub=function(cat,x,s,d){const h=f0.apply(this,arguments);if(cat!=='e')return h;const a=airEngAge81(x,tNow(s));
-  return a>=AIR_ENG_LIFE81.old?h+` · устаревший (${Math.floor(x.y)})`:h;};}   // текст: подпись детали в конструкторе экранируется
+  return a>=AIR_ENG_LIFE81.old&&!x.keep82?h+` · устаревший (${Math.floor(x.y)})`:h;};}   // текст: подпись детали в конструкторе экранируется
 /* 81.35 п. 5: первый полёт — с полосы своего аэродрома (с 1936 года, когда она есть): разбег по осевой от порога, посадка — к кругу посередине
    полосы. Раньше старт стоял в 60 м сбоку, на траве. До 1936 года — лётное поле, грунт: предупреждение */
 {const f0=flMission;flMission=function(cfg){const M=f0.apply(this,arguments);try{if(M&&M.kind==='test'&&!M.sea&&!(M.start&&M.start.air)&&G){const t=tNow(G);
     if(t>=1936&&!M.carrier){const RL=Math.max(810,typeof rwLen80==='function'?rwLen80(G):810);M.start={x:M.A[0],z:M.A[1]-RL/2+30,hdg:0};M.rw81=RL;
-      const i0=M.init;M.init=function(){if(i0)i0.apply(this,arguments);setTimeout(()=>{if(FL.on)flToast(`Старт с полосы аэродрома: ${fmtN(RL)} м бетона впереди`);},1500);};}
-    else{M.rw81=0;const i0=M.init;M.init=function(){if(i0)i0.apply(this,arguments);setTimeout(()=>{if(FL.on)flToast('Полосы нет — лётное поле, грунт: разбег длиннее');},1500);};}}}catch(e){errQuiet(e);}return M;};}
+      const i0=M.init;M.init=function(){if(i0)i0.apply(this,arguments);setTimeout(()=>{if(FL.on)flToast(M.prog82==='heli'?'Вертолёту полоса не нужна: взлёт и посадка — на площадке':`Старт с полосы аэродрома: ${fmtN(RL)} м бетона впереди`);},1500);};}
+    else{M.rw81=0;const i0=M.init;M.init=function(){if(i0)i0.apply(this,arguments);setTimeout(()=>{if(FL.on)flToast('Полосы нет — лётное поле, грунт: разбег длиннее');},1500);};}}}catch(e){errQuiet(e);}if(M&&M.fix82)M.fix82();/* 0.82: просека по осевой или круг — когда известно, есть ли полоса */return M;};}
 /* ================= 81.40: реактивный мотор — «кнопки такой нет» =================
    1) Свой авиамотор: кроме рядного, V-образного и звезды — турбореактивный (с 1944: Jumo 004, Me 262), турбовинтовой (с 1948: Dart на «Виконте»)
       и двухконтурный (с 1961: JT3D). Основа — каталог своего года того же устройства и опыт КБ в моторах и сплавах; нужен свой поршневой

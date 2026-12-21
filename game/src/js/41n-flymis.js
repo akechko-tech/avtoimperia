@@ -37,33 +37,7 @@ function flMission(cfg){const s=G,t=tNow(s),md=cfg.md,P=cfg.pil,ev=cfg.ev,k=cfg.
     const a=aims[(i*2+1)%aims.length];M.rivals.push(flKin({p:[a[0],gyA()+70+i*25,a[1]],psi:i*2,V:Math.max(15,(x.v||st.v*0.9)/3.6),alt:gyA()+70+i*25,wp:aims,i:(i*2+2)%aims.length,R:110,md:rm,name:x.n}));});};
   M.parked=(()=>{const L=[];['sport','train','recon','fight'].forEach((r,i)=>{if(L.length>=3)return;const e=airRefEntry(r,t);if(e&&e[0]<=t+0.01&&(i<2||airWarOn(s.country,t)))L.push({...airRefMd(r,t),paint:['#d9cfb2','#b7bcc0','#6c6a40','#b07a45'][i]});});return L;})();
   /* ===== первый полёт ===== */
-  if(k==='test'){M.title=`Первый полёт: «${md.name}»`;const need=t<1909?25:t<1911?80:150,early=t<1909;M.phase=0;M.maxH=0;M.mood='clear';M.sc={};
-    // 0.38: программа испытания (отзыв «миссия скучновато»): взлёт → набор высоты на время → вираж вокруг пилона → пролёт над ангарами → посадка в круг; оценка испытателя
-    const py=[M.A[0]+(early?500:900),M.A[1]+(early?300:500)],pyR=early?220:260;M.objs.push({k:'pylon',x:py[0],z:py[1],h:20,col:'#f0d040'},{k:'gate',x:M.A[0],z:M.A[1],a:0,w:120,h:6});
-    const PH=[['Взлёт',()=>`Газ — до отказа, ручку не трогать: оторвётся сам.`],['Набор высоты — на время',()=>`${Math.round(altF())} из ${need} м${M.tAir?' · '+flFmtT(FL.t-M.tAir):''}`],
-      ['Вираж вокруг жёлтого пилона',()=>M.nearPy?'Обогнули — возвращайтесь к полю':'Обогните пилон и вернитесь к аэродрому'],['Пролёт над полем',()=>`Пройдите над кругом у ангаров ниже ${early?30:45} м — пусть видят, что аэроплан слушается`],
-      ['Посадка',()=>'Газ убрать, планировать на круг, у земли — ручку на себя. Чем ближе к кругу, тем лучше']];
-    M.goal=()=>`<b>${M.phase+1} из 5: ${PH[M.phase][0]}</b><span>${PH[M.phase][1]()}</span>`;
-    M.target=()=>M.phase===2?(M.nearPy?[M.A[0],gyA()+30,M.A[1],'к полю']:[py[0],undefined,py[1],'пилон']):M.phase===3?[M.A[0],gyA()+20,M.A[1],'над кругом']:M.phase>=4?[M.A[0],gyA()+2,M.A[1],'круг']:null;
-    M.step=()=>{const a=me();if(a.crash){M.done('crash');return;}if(!M.flew&&!a.gnd){M.flew=1;M.tAir=FL.t;flToast('Оторвался!','good');M.phase=1;}
-      if(!M.flew)return;if(!a.gnd)M.maxH=Math.max(M.maxH,agl());const dA=Math.hypot(a.p[0]-M.A[0],a.p[2]-M.A[1]);
-      if(M.phase===1&&agl()>need){M.sc.climb=FL.t-M.tAir;M.phase=2;flToast(`Высота ${need} м за ${flFmtT(M.sc.climb)} — теперь вираж вокруг пилона`,'good');}
-      else if(M.phase===2){if(!M.nearPy&&Math.hypot(a.p[0]-py[0],a.p[2]-py[1])<pyR){M.nearPy=1;flToast('Пилон обогнут — назад к полю','good');}
-        if(M.nearPy&&dA<700){M.sc.turn=1;M.phase=3;flToast('Вираж выполнен — пролёт над полем, пониже','good');}}
-      else if(M.phase===3){const h=agl();if(dA<150&&h<(early?30:45)&&h>4&&!a.gnd){M.sc.fly=1;M.phase=4;flToast('Публика в восторге! Заходите на посадку','good');try{auSfx('cheer',0.7);}catch(_){errQuiet(_);}}}
-      if(a.gnd&&a.Vg<2.5){if(FL.t-M.tAir<20||M.maxH<8){M.flew=0;M.phase=0;flToast('Это подлёт — нужен настоящий полёт');}else{M.sc.land=dA;M.done('land');}}};
-    M.canLand=()=>M.phase>=2&&Math.hypot(me().p[0]-M.A[0],me().p[2]-M.A[1])<1600&&!me().gnd;M.land=()=>M.done('land',1);
-    // оценка испытателя: подъём против расчёта, вираж, пролёт, посадка у круга; хорошая программа уменьшает шанс «не так, как задумано»
-    M.score=()=>{const ref=Math.max(20,st.t1k*60*need/1000);let q=0.25;if(M.sc.climb)q+=0.25*clamp(ref/M.sc.climb,0.4,1.2);if(M.sc.turn)q+=0.2;if(M.sc.fly)q+=0.15;if(M.sc.land!=null)q+=0.15*clamp(1.2-M.sc.land/250,0,1);return clamp(q,0,1);};
-    M.done=(how,auto)=>{const a=me(),risk=airTestRisk(s,md,P),q=M.score();let res;if(how==='crash')res=airTestApply(s,md,P,'crash',{why:a.crash,self:1});
-      else{const eng=!a.eng.run&&a.eng.fail&&a.eng.fail!=='кончился бензин'?a.eng.fail:'';/* 0.49: мотор отказал в первом полёте — это не «летает!», а доводка: в отчёте так и сказано */
-        res=airTestApply(s,md,P,eng||Math.random()<risk*0.55*(1.35-0.7*q)?'flaw':'ok',{self:1,secs:(FL.t-(M.tAir||0)),hard:a.hard||auto&&Math.random()<0.2,prog:q,eng});}
-      const prog=[M.sc.climb?`подъём на ${need} м — ${flFmtT(M.sc.climb)}`:'',M.sc.turn?'вираж вокруг пилона':'',M.sc.fly?'пролёт над полем':'',M.sc.land!=null?`посадка в ${Math.round(M.sc.land)} м от круга`:(auto?'посадку сделал испытатель':'')].filter(Boolean).join(', ');
-      if(res.kind!=='crash'&&prog)res.text+=` Программа: ${prog}. Оценка испытателя — ${Math.round(q*10)} из 10.`;
-      M.fin(res.kind==='crash'?'Аэроплан разбит':res.kind==='flaw'?'Летает — но не так, как задумано':'«'+md.name+'» летает!',res.text,res,res.kind==='crash'?'bad':res.kind==='ok'?'good':'');};
-    M.quit=()=>{if(!M.flew){flyClose();return;}const res=airTestAuto(s,md,P.id);M.res=res;M.over=true;M.apply();flyClose();};M.quitText=()=>M.flew?'Испытатель посадит аэроплан сам — результат определит его посадка.':'Аэроплан вернётся в ангар; лететь можно позже — с карточки модели.';
-    M.apply=()=>{airFlightNews(s,md,M.res);};M.fallback=()=>{const res=airTestAuto(s,md,P.id);airFlightNews(s,md,res);};
-    return M;}
+  if(k==='test')return flTest82(M,{s,t,md,P,st,me,agl,altF,gyA});/* 0.82 (82.20, 82.24): программа по типу машины и посадка на полосу — 41n2-test82.js */
   /* ===== состязания ===== */
   const F=ev?airEvField(s,ev):[];M.F=F;
   if(ev){M.title=ev.name;M.place=st.sea&&!ss?place:(ev.place&&FW_SC[ev.place]?ev.place:place);if(ev.sea&&!flSeaStart(M.place))M.place=FW_HOME_SEA[ev.c]||'cowes';M.stands=['speed','dist','alt','circle','loop','trial'].includes(ev.kind);M.crowd=ev.prize>8000?380:220;

@@ -25,7 +25,7 @@ function airEvMds(s,ev){return (s.air.models||[]).filter(m=>m.flown&&m.status!==
    результат истории показывает другой лётчик эпохи, а газета пишет «в истории это сделали вы» */
 function airEvMine(s,ev){const P=PIONEERS[s.pioneer];if(!P||!P.air||s.pioneer==='custom')return false;const sur=P.name.split(' ').slice(-1)[0];return String(ev.h[0]).includes(sur);}
 function airEvHist(s,ev){const H=ev.h;return airEvMine(s,ev)?`В истории это сделали вы: «${H[1]}» — ${H[2]}.`:`В истории: ${H[0]} на ${H[1]} — ${H[2]}.`;}
-function airEvField(s,ev){const t=airEvT(ev),F=[],hv=AIR_EV_HV[ev.key]||0,sk=AIR_PILOTS.filter(p=>p.from<=t&&p.to+0.99>=t&&(ev.open||p.c===ev.c));
+function airEvField(s,ev){const t=airEvT(ev),F=[],hv=AIR_EV_HV[ev.key]||0,sk=airEvSk82(ev,t);
   const ref=r=>{const m=airRefMd(r,t);return {md:m,st:airStats(m,t)};};
   const W={n:ev.h[0],plane:ev.h[1],hist:1};
   if(airEvMine(s,ev)){const sur=PIONEERS[s.pioneer].name.split(' ').slice(-1)[0],alt=sk.find(p=>!p.n.includes(sur));W.n=alt?alt.n:'Лучший соперник';W.hist=0;W.plane='';}
@@ -140,12 +140,12 @@ function airSkyHTML(s){const A=s.air,t=tNow(s),T=mi(s);if(!A||!A.lv)return '';
   const done=Object.entries(A.ev||{}).filter(([,r])=>!r.miss).slice(-6).reverse().map(([k,r])=>{const ev=airEvByKey(s,k);return `<li class="${r.place===1?'good':''}"><time>${r.y}</time><p>${esc(ev?ev.name:k)}: ${r.place===1?'победа':r.place?r.place+'-е место':'неудача'} — ${esc(r.who)}, ${esc(r.txt)}</p></li>`;}).join('');
   const recs=Object.keys(AIR_REC_N).map(k=>{const c=airRecCur(s,k),can=airRecCan(s,k);return `<div class="race-item"><div class="row"><div><h3>${AIR_REC_N[k][0]}</h3><p class="small muted">${fmtN(Math.round(c.v))} ${AIR_REC_N[k][1]} — ${esc(c.who)}${c.mine?' <span class="good">(ваш)</span>':''}</p></div><button class="btn sm" data-act="airRec" data-k="${k}" ${can?'':'disabled'}>${(w=>w==='war'?'После войны':w>0?`Через ${w} мес.`:'Попытка')(airRecWait(s,k))}</button></div></div>`;}).join('');
   const pil=airPilotList(s).map(p=>`<div class="row" style="margin-top:6px"><p class="small">${esc(p.hero?p.n+' — основатель':p.n)} · мастерство ${Math.round(p.sk*100)}${p.sal?` · ${money(p.sal)} в мес.`:''}</p>${p.sal?`<button class="linkbtn" data-act="airFire" data-k="${p.id}">уволить</button>`:''}</div>`).join('');
-  const hire=airPilotsForHire(s).slice(0,6).map(P=>`<div class="row" style="margin-top:6px"><p class="small">${esc(P.n)} · мастерство ${Math.round(P.sk*100)} · ${money(airPilotSal(s,P)*(P.c===s.country?1:1.3))} в мес.</p><button class="btn sm" data-act="airHire" data-k="${P.id}" ${(A.pil||[]).length>=4?'disabled':''}>Нанять</button></div>`).join('');
+  const hire=airHireHTML82(s);/* 0.82 (82.23): раздел найма виден всегда — 43i2-airpil82.js */
   const war=(typeof frWarOn==='function'?frWarOn(s):airWarOn(s.country,t));
   return `${war&&typeof airFrontHTML==='function'?airFrontHTML(s):''}
     <section class="card"><h2>Состязания и перелёты</h2>${L.length?L.map(evRow).join(''):`<p class="small muted" style="margin-top:6px">${war&&airWarOn(s.country,t)?'Война: авиамитинги отменены, лётчики — на фронте.':'Ближайших состязаний нет.'}</p>`}</section>
     <section class="card"><h2>Мировые рекорды</h2><p class="small muted" style="margin-top:4px">Рекорды засчитывает Международная авиационная федерация (FAI, 1905). Каждый рекорд — слава марки и заказы.</p>${war?'<p class="small warn" style="margin-top:6px">Идёт война: федерация рекордов не засчитывает — лётчики и аэропланы нужны фронту (так было и в истории: до конца войны рекордов не утверждали). Попытки откроются с перемирием; пока слава добывается на фронте — карточка «Фронт» выше.</p>':''}${recs}</section>
-    <section class="card"><h2>Лётчики</h2>${pil}${hire?`<div class="label" style="margin-top:12px">Можно нанять</div>${hire}`:''}</section>
+    <section class="card"><h2>Лётчики</h2>${pil}${hire}</section>
     ${done?foldCard('airDone',false,'<h2>Итоги</h2>',`<ul class="log" style="margin-top:6px">${done}</ul>`,`побед: ${A.wins||0} · призов: ${money(A.prizes||0)}`):''}`;}
 function airSkyCard(s){if(s.mode==='racer'||!airOn(s))return '';return `<section class="card"><h2>✈ Небо</h2><p class="small muted" style="margin-top:4px">Авиамитинги, перелёты, рекорды и лётчики авиацеха.</p></section>${airSkyHTML(s)}`;}
 function airSkyView(s){return `<section class="card" id="sec-sky"><h2>Небо: состязания и рекорды</h2><p class="small muted" style="margin-top:4px">${airWarOn(s.country,tNow(s))?'Война: состязаний нет, зато фронт ждёт ваши аэропланы.':'Авиамитинги собирают сотни тысяч зрителей. Приз — деньги, победа — заказы.'}</p></section>${airSkyHTML(s)}`;}
