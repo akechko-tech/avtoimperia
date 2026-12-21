@@ -342,7 +342,7 @@ for(const k in KIND_NEW)KIND_NAME[k]=KIND_NEW[k].n;
 function kindSeg(kind){return kind==='van'||kind==='truck'||kindIsNew(kind)?'truck':kind;}
 function kindBodyOk(kind,b){if(isMotoSeg(kind))return !!b.moto&&motoBodyKind80(b)===kind;if(b.moto)return false;   // 0.80: кузов мотороллера — только в класс «Мотороллер», мопеда — в «Мопед»
   if(kindIsNew(kind))return bodyKind(b)===kind;
-  return kind==='van'?bodyKind(b)==='van':kind==='truck'?!!b.truck&&bodyKind(b)==='truck':kind==='sport'?bodyOpen(b.id):kind==='mini'?!!b.mini&&!b.truck:!b.truck;}
+  return kind==='van'?bodyKind(b)==='van':kind==='truck'?!!b.truck&&bodyKind(b)==='truck':kind==='sport'?sportBody82(b.id)/* 0.82 (82.12): с середины 1950-х спортивная — и купе */:kind==='mini'?!!b.mini&&!b.truck:!b.truck;}
 // Конструкция соперника класса — отправная точка для новой модели
 function rivalDesign(kind,y){const r=rivalCar(kind,y);return {...r[2],t:KIND_TRIM[kind]};}
 // Подбор конструкции: по очереди меняем каждую деталь на лучшую для прибыли при подходящей цене
@@ -399,7 +399,7 @@ function autoDesignRun(kind,s,base,R,flt){   // 0.77: flt(k,x) — какие д
   const mo=isMotoSeg(kind);
   const ok=(k,x)=>k!=='b'||kindBodyOk(kind,x),avail=(k,id)=>partsFor(k,s,mo,md).some(x=>x.id===id);
   // кузов должен подходить классу и уже продаваться (грузовик до 1910 года — только прототип КБ)
-  if(!ok('b',byId(BODIES,md.b))||!avail('b',md.b)){const b=unlockedP(BODIES,s,mo).find(x=>kindBodyOk(kind,x));if(b)md.b=b.id;else if(kind==='truck'){kind='van';md.b='b6';}}
+  if(!ok('b',byId(BODIES,md.b))||!avail('b',md.b)){const bL=unlockedP(BODIES,s,mo).filter(x=>kindBodyOk(kind,x)),b=s.y>=1961&&!mo&&!kindIsTruck(kind)?bL.sort((p,q)=>(q.y||0)-(p.y||0))[0]:bL[0];/* 0.82: после 1960 года — с нового кузова, а не с двухместного 1885-го */if(b)md.b=b.id;else if(kind==='truck'){kind='van';md.b='b6';}}
   PART_KEYS.forEach(k=>{if(k!=='b'&&!avail(k,md[k])){const L=partsFor(k,s,mo,md);if(L.length)md[k]=L[L.length-1].id;}});trkFix(md,s);
   // мотор мощнее рамы — подбираем к нему самую дешёвую раму, которая его выдержит
   const fit=t=>{if(!overpower(t))return t;const cs=unlockedP(CHASSIS,s,mo).filter(c=>!overpower({...t,c:c.id})).sort((a,b)=>partCost(a,s)-partCost(b,s));return cs.length?{...t,c:cs[0].id}:null;};
