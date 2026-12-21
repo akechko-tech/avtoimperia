@@ -274,7 +274,7 @@ function pStand(){return proto('stand',(mb)=>{const {M,R2,people}=standModel(1);
 /* ---------- люди: атлас фигур эпохи (два кадра — машут) ---------- */
 // Атлас зрителей из объёмных моделей (0.18): каждый снимается в 3D с мягким светом (два кадра — стоит и машет)
 // 0.51 (тема 10): атлас — свой для страны гонки (одежда по стране), зрителей 44 вместо 30; неподвижным хватает одной клетки
-function r3dPeopleAtlas3D(y,cc){texBind(R3.sky);const gl=G3.gl,W=2048,H=1024,ppm=96,rnd=mulberry32(hashStr('crowd3|'+y+'|'+(cc||''))),era=y<1906?1900:y<1919?1910:y<1930?1925:y<1940?1935:y<1947?1943:y<1955?1951:1958/* 0.60, этап 12: мода тридцатых — пятидесятых */,out={crowd:[],marsh:[],gend:[],photo:[]};
+function r3dPeopleAtlas3D(y,cc){texBind(R3.sky);const gl=G3.gl,W=2048,H=1024,ppm=96,rnd=mulberry32(hashStr('crowd3|'+y+'|'+(cc||''))),era=y<1906?1900:y<1919?1910:y<1930?1925:y<1940?1935:y<1947?1943:y<1955?1951:y<1960?1958:Math.min(2000,y)/* 0.60, этап 12: мода тридцатых — пятидесятых; 0.82: дальше — год атласа (46i9-fashion81.js) */,out={crowd:[],marsh:[],gend:[],photo:[]};
   const lv=Math.floor(Math.log2(W))+1,tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,lv,gl.RGBA8,W,H);
   const fbT=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbT);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
   const ms=Math.max(0,Math.min(4,gl.getParameter(gl.MAX_SAMPLES)||0)),cb=gl.createRenderbuffer(),db=gl.createRenderbuffer();
@@ -541,7 +541,7 @@ function r3dSetup(){
   R3.town=T.town||new Uint8Array(T.n);R3.bank=r3dBank(T);R3.tile=T.closed?T.len/Math.max(1,Math.round(T.len/8)):8;
   R3.F=r3dField(T);R3.W=R.wx||r3dWeather(T);R3.sky=tx.sky[R3.W.mood]||tx.sky.clear||Object.values(tx.sky)[0]||null;
   // фактуры, не зависящие от трассы, живут, пока жив 3D-контекст: следующая гонка стартует быстрее
-  const C=G3.cache,ry=R.rc.y,era=ry<1906?0:ry<1919?1:ry<1930?2:ry<1940?3:ry<1947?4:ry<1955?5:6,ERA_Y=[1900,1910,1925,1935,1943,1951,1958];   // 0.60, этап 12: зрители одеты по моде своего десятилетия
+  const C=G3.cache,ry=R.rc.y,era=ry<1906?0:ry<1919?1:ry<1930?2:ry<1940?3:ry<1947?4:ry<1955?5:ry<1960?6:ry<1967?7:ry<1973?8:ry<1980?9:ry<1990?10:11,ERA_Y=[1900,1910,1925,1935,1943,1951,1958,1963,1969,1976,1985,1996];/* 0.82, 82.28: и после 1960 года — мода своего десятилетия */   // 0.60, этап 12: зрители одеты по моде своего десятилетия
   {const cc=(T.cfg&&T.cfg.host)||R.rc.c||'',ak=era+'|'+cc;
     if(!C['atlas'+ak]){try{C['atlas'+ak]=r3dPeopleAtlas3D(ERA_Y[era],cc);}catch(e){console.warn('atlas3d',e);const a=r3dPeopleAtlas(ERA_Y[Math.min(era,2)]);C['atlas'+ak]={a,t:g3Tex(a.cv,{pre:true,cs:true,ct:true})};}}
     R3.atlas=C['atlas'+ak].a;R3.atlasEra=ak;R3.texPeople=C['atlas'+ak].t;r3dAtlasKeep(C,ak);}
@@ -739,7 +739,6 @@ function r3dRender(dt){
   if(R3.skid.n){const S=R3.skid;if(S.dirty){gl.bindBuffer(gl.ARRAY_BUFFER,S.mesh.vb);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Uint8Array(S.mb.ab,0,S.max*4*S.mb.st));S.dirty=false;}
     P=r3dUse('decal',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.depthMask(false);S.mesh.cnt=S.n*6;g3Draw(S.mesh);gl.depthMask(true);}
   gl.disable(gl.POLYGON_OFFSET_FILL);
-  if(R3.signM&&R3.texLab){P=r3dUse('tex',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R3.texLab);gl.activeTexture(gl.TEXTURE0);g3Draw(R3.signM);}
   gl.disable(gl.BLEND);
   // небо — за всем, где ничего не нарисовано
   gl.depthMask(false);P=r3dUse('sky',E,bw,bh);const IV=R3.IV||(R3.IV=m4());m4inv(IV,R3.VP);gl.uniformMatrix4fv(P.u.u_ivp,false,IV);gl.uniform1f(P.u.u_night,E.night);
@@ -750,6 +749,8 @@ function r3dRender(dt){
   // трава и цветы у обочины
   if(R3.vN&&!R3.lowQ){P=r3dUse('veg',E,bw,bh);gl.uniform3fv(P.u.u_camR,R3.camR);if(P.u.u_near)gl.uniform1f(P.u.u_near,0);gl.uniform1f(P.u.u_bl,E.night>0.5?0.2:1);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,G3.cache.tx.fol);gl.activeTexture(gl.TEXTURE0);
     gl.disable(gl.CULL_FACE);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.bindVertexArray(R3.vI.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,6,R3.vN);G3.dc++;gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.enable(gl.CULL_FACE);}
+  // надписи и сетки — после неба, людей и травы (0.82, 82.28): сетка ограды полупрозрачна и пишет глубину, люди за ней пропадали
+  if(R3.signM&&R3.texLab){gl.enable(gl.BLEND);P=r3dUse('tex',E,bw,bh);gl.uniformMatrix4fv(P.u.u_model,false,m4());gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R3.texLab);gl.activeTexture(gl.TEXTURE0);g3Draw(R3.signM);gl.disable(gl.BLEND);}
   // стёкла машин
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);r3dDrawCars(E,bw,bh,true);gl.depthMask(true);
   // пыль и дым
