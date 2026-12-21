@@ -39,7 +39,7 @@ const ROAD82=/^(nurb|spa|sarthe|gueux|targa|avus|lasarte|tripoli|ards|comminges|
 function era82(y){return y<1930?0:y<1966?1:y<1972?2:y<1990?3:4;}
 // вид трассы для оборудования; null — дорога как есть (дорожные гонки, ралли, подъёмы, рекорды, дощатые треки, Бруклендс)
 function kind82(T){const rc=T.rc,c=T.cfg;if(!rc||!T.closed&&!(T.real&&(rc.t==='circuit'||rc.t==='endurance'))||rc.rec||rc.dx)return null;if(rc.track==='board'||rc.track==='brooklands'||c.terr==='beach'||c.terr==='salt'||c.terr==='snow')return null;if(c.oval)return rc.y>=1930?'oval':null;
-  if(rc.t!=='circuit'&&rc.t!=='endurance')return null;const id=T.real&&T.real.d?T.real.d.id||'':'';if(CITY82.test(id)||rc.track==='monaco')return 'city';if(id){if(/^m81c_spa$|^m81c_charade$/.test(id))return rc.y>=1979?'auto':'road';return ROAD82.test(id)?'road':'auto';}
+  if(rc.t!=='circuit'&&rc.t!=='endurance')return null;const id=T.real&&T.real.d?T.real.d.id||'':'';if(CITY82.test(id)||rc.track==='monaco')return 'city';if(id){if(/^m81c_spa$|^m81c_charade$/.test(id))return rc.y>=1979?'auto':'road';if(rc.y<1930)return /monza|montlhery|miramas|sitges|solitude0/.test(id)?'auto':'road';/* до 1930 года автодромов единицы — остальное дороги */return ROAD82.test(id)?'road':'auto';}
   return rc.y>=1950?'auto':'road';}
 // скорость машины эпохи по точкам круга, м/с: сцепление и тормоза года, наибольшая — года
 function vRef82(T){const y=T.rc.y,g=GRAV*(y<1960?0.8:y<1972?1.1:y<1980?1.6:2.1),vm=(y<1950?230:y<1966?260:300)/3.6,n=T.n,K=new Float32Array(n),V=new Float32Array(n);
