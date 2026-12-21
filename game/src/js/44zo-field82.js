@@ -73,13 +73,15 @@ let LIVE82=0,FRC82=null;
 const WSW82=new Map();
 function wsWins82(id,y){const k=id+'|'+y;let W=WSW82.get(k);if(W)return W;W={_n:0};(SER81_BY[k]||[]).forEach(i=>{const m=String(SER81_R[i][11]||'').trim();if(!m)return;const n=typeof mkClean82==='function'?mkClean82(m):m;W[n]=(W[n]||0)+1;W._n++;});WSW82.set(k,W);return W;}
 // завод в этот год класс пропустил (Ferrari — спорткары 1968 года, 43d2-duel80.js) — и частники на его машинах в поле не выходят
+// один человек в двух написаниях («Шорти Темплеман» и «Шорти Темплман») — ключ по согласным
+function nmKey82(n){return String(n||'').toLowerCase().replace(/ё/g,'е').replace(/[аеиоуыэюяьъ.]/g,'').replace(/(.)\1+/g,'$1');}
 function skip82(mk,rc){return RACE_TEAMS.some(t=>t.n===mk&&t.from<=rc.y&&t.to>=rc.y&&(t.skip||[]).some(k=>rc.y>=k.y[0]&&rc.y<=k.y[1]&&(k.t&&k.t.includes(rc.t)||k.ids&&k.ids.includes(rc.id))));}
 // команды гонки: по одной записи на машину
 function fld82(rc,s,nTeam){if(!rc)return null;let P=null,y=rc.y;if(rc.ser81)P=serPeople82(rc.ser81,y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2-discPen82(x.d,rc)}));else if(f1Is82(rc))P=f1People82(y);else if(FCL82(rc)){const w=FCL82(rc),T0=RACE_TEAMS.filter(t=>t.from<=y&&t.to>=y);
     // сила: завод — три лучшие машины марки; остальные — частники на её машинах; гонщик марки игрока садится к другим уже частником
     const W=wsWins82(w,y),KM=mk=>W[mk]?1.04+.16*Math.sqrt(W[mk]/W._n):T0.some(q=>q.n===mk)?.97:0;P=serPeople82(w,Math.min(y,SER81_DEF[w].y1)).map(x=>({d:x.d,mk:x.mk,rk:x.rk,own:own82(x.mk,s)}));const CN={};
     P.sort((a,b)=>a.rk-b.rk||b.d.sk-a.d.sk).forEach(x=>{const n=CN[x.mk]=(CN[x.mk]||0)+1,k=KM(x.mk),w0=k&&!x.own?k*[1.02,1,.97,.93][Math.min(3,x.rk-1)]:(RKS82[x.own?3:x.rk]||.85)*.97;x.str=w0*(n>5?.92:n>3?.95:1)+(x.d.sk-.8)*.15;});}
-  else if(rc.id==='indy'&&y>=1911)P=indy82(y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2}));if(P)P=P.filter(x=>!skip82(x.mk,rc));if(!P||!P.length)return null;
+  else if(rc.id==='indy'&&y>=1911)P=indy82(y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2}));if(P){const K=new Set();P=P.filter(x=>{if(skip82(x.mk,rc))return false;const k=nmKey82(x.d.n);if(K.has(k))return false;K.add(k);return true;});}if(!P||!P.length)return null;
   const IN=rc.id==='indy'&&!rc.ser81,CL=FCL82(rc),N=rc.ser81?serSize82(rc.ser81,y):IN?indyN82(y):CL?serSize82(CL,y):P.length,mine=new Set(s&&s.drivers||[]),mks=rc.ser81||IN||CL?serMakes82(rc.ser81||CL||'champ',y).filter(m=>!own82(m,s)&&!skip82(m,rc)):[];
   const T=P.filter(x=>!mine.has(x.d.id)&&!(s&&aiOut(s,x.d.id))).map((x,i)=>{let mk=x.mk;if(own82(mk,s)){if(!rc.ser81&&!IN&&!CL)return null;mk=mks.length?mks[i%mks.length]:'Частная машина';}
     return {n:mk||'Частная машина',c:MKC82[mk]||hostOf82(rc),mq:[mk],str:x.str,t82:1,f182:rc.ser81||IN||CL?0:1,d82:x.d,from:y,to:y};}).filter(Boolean);
@@ -105,7 +107,11 @@ function hist82(rc,T){let n='';if(rc.ser81){const r=SER81_R[ser81Idx(rc)];n=r&&S
 // облик машин серии — свой класс, а не одноместная «Формула»
 const CLSB82={stock:[[1949,'b33'],[1972,'b74'],[1982,'b78']],sedan:[[1950,'b34'],[1964,'b71']],touring:[[1946,'b34'],[1960,'b70'],[1982,'b78'],[1991,'b84']],rally:[[1946,'b34'],[1960,'b70'],[1980,'b72']],gt:[[1948,'b35'],[1966,'b73']]};
 const COL82=['#c9302c','#1d3f8f','#f4f4f0','#e0a526','#1b1d22','#2f7d4a','#d9762b','#5b3b8c','#8fb6d9','#7a1f1a'];
-{const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);try{if(rc&&rc.ser81&&rc.y>=1946){const cl=CLSB82[rc.cls81];if(cl){let b=cl[0][1];cl.forEach(x=>{if(rc.y>=x[0])b=x[1];});L.forEach((e,i)=>{if(!e||e.you||e.priv||!e.md)return;e.md=Object.assign({},e.md,{b,paint:COL82[i%COL82.length]});e.color=e.md.paint;e.spec=1;});}}}catch(e){errQuiet(e);}return L;};}
+{const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);try{if(rc&&rc.ser81&&rc.y>=1946){const cl=CLSB82[rc.cls81];if(cl){let b=cl[0][1];cl.forEach(x=>{if(rc.y>=x[0])b=x[1];});L.forEach((e,i)=>{if(!e||e.you||e.priv||!e.md)return;e.md=Object.assign({},e.md,{look82:b,paint:COL82[i%COL82.length]});e.color=e.md.paint;e.spec=1;});}}
+    // живой заезд серии: машины одного класса почти равны — сила марки и гонщика меняет мотор вдвое слабее, чем в расчёте
+    if(LIVE82&&rc&&(rc.ser81||rc.id==='indy')&&rc.y>=1946)L.forEach(e=>{if(e&&!e.you&&!e.priv&&e.pw>0)e.pw=Math.pow(e.pw,.45);});}catch(e){errQuiet(e);}return L;};}
+// облик класса — только вид: масса, лобовая площадь и сцепление остаются от машины года (с чужим кузовом круг Дарлингтона выходил 27 с вместо 29,7)
+{const f0=modelSpec;modelSpec=function(md){if(!md||!md.look82)return f0.apply(this,arguments);const a=[...arguments];a[0]=Object.assign({},md,{b:md.look82});return f0.apply(this,a);};}
 {const f0=startRace;startRace=function(setup){const p=LIVE82;LIVE82=setup&&setup.mode!=='calc'?1:0;try{return f0.apply(this,arguments);}finally{LIVE82=p;}};}
 
 /* ---------- 82.2 п. 2: какую машину пускают ---------- */

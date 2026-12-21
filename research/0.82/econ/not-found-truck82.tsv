@@ -1,0 +1,18 @@
+what	where searched	why not found
+US new truck sales by GVW class 1950, 1960	TEDB, FTC, MVMA via search	TEDB tables begin 1970; only FTC aggregate (heavy >26000 lb 14k in 1947 -> 136k in 1971) and 1963 stock split found; MVMA/AMA Facts&Figures not online in accessible form
+US new truck sales by GVW class 1990, 1995, 2000 (Classes 3-8)	TEDB Ed.17/20/25/27 (Table 5.3 / 8.2)	fetch excerpts truncated before rows 1986+; only 1970-85 domestic rows, light-truck totals and Class 8 1991-92 retrieved. Table is in Edition25_Full_Doc.pdf p.5-4
+Europe new-sales shares light/medium/heavy for Italy, France, UK (1955-2000)	ACEA, SMMT, ANFIA, CCFA	ACEA consolidated CV series only recent; SMMT/ANFIA/CCFA historical splits are paid/not indexed. Only UK STOCK by weight (1984, 1990) and FRG STOCK by payload (1970-1990) found, not sales
+FRG new registrations (Neuzulassungen) by payload 1955-2000	KBA FZ26 table 5	tables found (kba.de FZ26 pdf) but multi-page column split; payload columns could not be aligned to years in excerpts
+Japan truck sales/registrations new by size 1955-1969	JAMA	JAMA PDF gave production 1970+ only; 1960/65 columns ambiguous; three-wheelers not separated
+US average annual mileage urban delivery / single-unit truck 1950-1980	FHWA VM-201	only heavy-duty aggregate (EIA) and combination trucks; single-unit alone only 1995 and VIUS 2002
+European annual mileage 1950-1965	DfT, Verkehr in Zahlen	earliest found 1980 (FRG), 1985 (UK)
+DfT average annual vehicle km by weight class	DfT RFS0112/0124	ODS files not fetched; only RHA aggregate
+Service life/scrappage Europe trucks (light and heavy)	KBA, SMMT	not found; only German cost-calculation depreciation of 48 months (not physical life, Bundestag 13/1112)
+US light-truck (Class 1-2) service life / scrappage	TEDB Table 3.13	not retrieved
+Max GCW Italy 1950-1990 year-by-year	Codice della strada, historical	only c.1958 36 t, late 1980s 44 t, current art.62 (40 t 4-axle, 44 t 5+ axle); change years not found
+France min engine power per tonne	Code de la route / arretes	no source found
+Italy min kW/t (Art. 62 CdS 'rapporto minimo potenza/massa')	aci.gov.it art.62	value not in excerpt; Reg. CdS appendix shows only 1.76 kW/t for exceptional-transport combinations
+Switzerland min power per tonne	Swiss VRV	not found (only 28 t GCW)
+Fiat 241 truck passport	it.wikipedia, search	no result for Fiat 241; OM Lupetto/Leoncino used as Italian light analogue
+Mercedes L 319 curb weight and GVW	Mercedes archive	only payload 1.75/2 t, engine power and wheelbase; GVW/curb not in excerpts
+Prices of Isuzu Elf, L 319, L 1113, Ford D, Fiat 684, KamAZ-5320	all	no price in any retrieved source

@@ -48,8 +48,12 @@ const PEN82={f1:{formula:0,endurance:.01,touring:.02,hill:.02,champ:.03,nascar:.
 function discIn82(d,k,y){const o=dd82(d);if(!o)return false;return (o.r[k]||[]).some(a=>y>=a[0]-1&&y<=a[1]+1);}
 function discPen82(d,rc){if(!d||!rc||rc.y<1950||rc.match||rc.dx||d.tester)return 0;const k=rdisc82(rc),o=dd82(d);if(!o||!o.main||o.main===k)return 0;const p=(PEN82[o.main]||{})[k]||0;return discIn82(d,k,rc.y)?Math.min(p,.01):p;}
 // в расчёте гонки и в выборе состава — сила пилота в этой дисциплине
-{const f0=mgrDrv;mgrDrv=function(s,id){const r=f0.apply(this,arguments);try{const rc=CTX81.rc;if(!rc||!r||id==='me')return r;const p=discPen82(drv82(id),rc);return p?Object.assign({},r,{sk:Math.max(.3,r.sk-p)}):r;}catch(e){errQuiet(e);return r;}};}
-{const f0=startRace;startRace=function(setup){let L=null;try{const rc=setup&&setup.rc;if(rc&&G&&G.mode!=='racer'&&!rc.match&&!rc.dx&&setup.mode!=='calc')(setup.entries||[]).forEach(e=>{const d=e&&e.drv!=='me'&&drv82(e.drv),p=d?discPen82(d,rc):0;if(p){(L=L||[]).push([d,d.sk]);d.sk=Math.max(.3,d.sk-p);}});}catch(e){errQuiet(e);}
+// усталость (82.19, раздел 2, п. 4): больше трёх стартов за пять недель до гонки (в NASCAR — больше пяти) — форма ниже на 1 % за каждый лишний, не больше 4 % (оценка);
+// вместе с мастерством растёт и риск ошибки — сходы и травмы считаются от него
+function tired82(s,id,rc){if(!s||!rc||s.mode==='racer'||rc.match||rc.dx||!(s.dc82&&s.dc82[id]))return 0;const D=rcDays82(rc);if(!D)return 0;const n=s.dc82[id].filter(x=>x[0]!==rc.key&&x[2]<=D.a&&x[1]>D.a-35).length,d=drv82(id),o=d&&dd82(d);
+  return clamp(n-(o&&o.main==='nascar'?5:3),0,4)*.01;}
+{const f0=mgrDrv;mgrDrv=function(s,id){const r=f0.apply(this,arguments);try{const rc=CTX81.rc;if(!rc||!r||id==='me')return r;const p=discPen82(drv82(id),rc)+tired82(s,id,rc);return p?Object.assign({},r,{sk:Math.max(.3,r.sk-p)}):r;}catch(e){errQuiet(e);return r;}};}
+{const f0=startRace;startRace=function(setup){let L=null;try{const rc=setup&&setup.rc;if(rc&&G&&G.mode!=='racer'&&!rc.match&&!rc.dx&&setup.mode!=='calc')(setup.entries||[]).forEach(e=>{const d=e&&e.drv!=='me'&&drv82(e.drv),p=d?discPen82(d,rc)+tired82(G,e.drv,rc):0;if(p){(L=L||[]).push([d,d.sk]);d.sk=Math.max(.3,d.sk-p);}});}catch(e){errQuiet(e);}
   try{return f0.apply(this,arguments);}finally{if(L)L.forEach(x=>{x[0].sk=x[1];});}};}
 // строка на карточке пилота
 function discLine82(d,y){const o=dd82(d);if(!o||!o.main)return '';const L=Object.keys(o.r).filter(k=>k!==o.main&&DISC_N82[k]&&discIn82(d,k,y));return `дисциплина — ${DISC_N82[o.main]}${L.length?`; гонялся и в: ${L.map(k=>DISC_N82[k]).join(', ')}`:''}`;}

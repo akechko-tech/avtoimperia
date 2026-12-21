@@ -15,7 +15,7 @@
 
 const W46_B=['b6','b7','b8','b12','b13','b14','b16','b17','b18','b19','b20','b21','b38','b40','b43','b44'];
 B81_PICK.push(S=>{if(!S||typeof S.y!=='number'||!S.b)return '';const st=S.style||'';if(st!=='van'&&st!=='truck'&&st!=='bus')return '';
-  if(S.b==='b86'||S.b==='b87'||S.b==='b88')return 'work80';
+  if(S.b==='b86'||S.b==='b87'||S.b==='b88'||S.b==='b93'||S.b==='b94')return 'work80';   // b93, b94 — грузовики 0.82 на 2 и 7 т (03m4-truck82.js)
   if(W46_B.indexOf(S.b)>=0&&S.y>=1960)return 'work80';
   if(typeof workKind80==='function'&&workKind80(S)==='truck48')return 'work80';   // «грузовик 1947–1964» прежнего строителя; b7 и b8 до 1959 года выбирает work25 раньше
   return '';});
@@ -29,12 +29,12 @@ const w46lum=c=>{const n=parseInt((c||'#808080').slice(1),16);return (0.3*(n>>16
 
 // простой уровень: подкладка «изнутри» у листов крыши и стоек снаружи не видна — убираем
 function w46Strip(M,i0){if(MLOD)return;const c=MATS.cloth;for(let i=M.F.length-1;i>=i0;i--)if(M.F[i].mat===c)M.F.splice(i,1);}
-function w46Cfg(S){const y=S.y||1965,dec=y<1970?0:y<1990?1:2,b=S.b,bb=b==='b86'||b==='b87'?'b13':b==='b88'?'b44':b;
+function w46Cfg(S){const y=S.y||1965,dec=y<1970?0:y<1990?1:2,b=S.b,bb=b==='b86'||b==='b87'?'b13':b==='b88'?'b44':b==='b93'?'b7':b==='b94'?'b8':b;
   const C=w25Cfg(Object.assign({},S,{b:bb,y:Math.max(y,1950)}));const V=S.nv?null:b81Var(S);
   C.dec=dec;C.b=b;C.era=2;C.V=V;C.hood*=W46P[dec].hoodK;
   if(b==='b86'||b==='b87'){C.k='semi';C.cl='heavy';C.wb=3.4;}
   if(b==='b88'){C.k='cab';C.cl='van';}
-  const cab=b==='b86'||b==='b87'||((b==='b12'||b==='b13'||b==='b17'||b==='b20'||b==='b21')&&dec>0)||(b==='b8'&&dec===2);
+  const cab=b==='b86'||b==='b87'||((b==='b12'||b==='b13'||b==='b17'||b==='b20'||b==='b21')&&dec>0)||(b==='b8'&&dec===2)||b==='b93'||(b==='b94'&&dec>0);
   C.cabo=cab&&C.k!=='pick'&&C.k!=='bus'&&C.k!=='van'&&C.k!=='cab';
   C.sleep=b==='b87'||(C.cl==='heavy'&&y>=1978&&(b==='b86'||b==='b13'))||(b==='b13'&&dec===2);
   return C;}
