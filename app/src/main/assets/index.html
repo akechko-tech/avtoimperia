@@ -19335,7 +19335,7 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   if(s.cash<0&&loanOpen(s)){const n=Math.max(0,Math.min(maxLoan(s)-s.loan,Math.ceil((-s.cash+reserve*0.5)/1000)*1000));if(n>0){s.loan+=n;s.cash+=n;msg.push('взял кредит '+money(n));}}
   else if(s.loan>0&&s.cash>reserve*2&&!s.helper.keepLoan){const n=Math.min(s.loan,Math.round((s.cash-reserve*1.5)/1000)*1000);if(n>0){s.loan-=n;s.cash-=n;msg.push('погасил кредит '+money(n));}}
   // цены — раз в квартал
-  if(s.m%3===0&&!s.plan80)act.forEach(md=>{if(!(md.lastSold||md.lastDem)&&!(md.price>refPrice(md,s)*1.1&&mi(s)-(md.launched||0)>=6))return;const bp=bestPriceFor(md,s);if(bp.gain>0.05&&bp.price!==md.price){md.price=bp.price;msg.push(`цена «${md.name}» ${money(bp.price)}`);}});
+  helperPrices82(s,act,msg);
   // цеха — по прогнозу спроса, заранее (стройка идёт полгода-год); в кризис и спад не строим
   if(L&&act.length&&calm&&econ(s.y,s.m,home).f>=0.9){const kC=techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap'),bld=(s.capBuild||[]).reduce((a,b)=>a+b.units,0)*kC;
     const need=act.reduce((a,m)=>a+((m.fc||0)*1.12+(m.backlog||0)*0.5)*complexity(m)*(isMoto(m)?motoCxK(s):1),0),have=capEff(s)+bld;
@@ -69315,6 +69315,18 @@ function bp82Run(){const s=G;if(!s||BP82.m!==mi(s)||!BP82.q.length)return;if(!bp
   const md=s.models.find(m=>m.id===BP82.q[0]);BP82.q.shift();if(md&&md.status==='prod'){const b=bestPriceFor(md,s);if(b.gain>0.12&&b.price!==md.price)BP82.hit=1;}
   if(BP82.q.length){bp82Plan(250);return;}
   if(BP82.hit&&tab==='plant'&&sheet.hidden&&PW.hidden&&!s.pending.length&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))){BP82.hit=0;const y=window.scrollY;render();window.scrollTo(0,y);}}
+/* ---------- цены помощника: раз в квартал каждая модель; в игре — после хода, по модели за раз ----------
+   «Ламборгини» 1980 года с помощником: каждый третий ход стоял 2–3 с (на телефоне — до 8). Очередь — в партии (s.hp82): закрыли игру — цены
+   дойдут на следующем ходу; при быстрой смене месяцев (×3, ▶) за ход считается половина оставшихся. Без экрана (проверки, соперники) — всё сразу. */
+function helperPrice82(md,s){if(!(md.lastSold||md.lastDem)&&!(md.price>refPrice(md,s)*1.1&&mi(s)-(md.launched||0)>=6))return '';const bp=bestPriceFor(md,s);if(bp.gain>0.05&&bp.price!==md.price){md.price=bp.price;return `цена «${md.name}» ${money(bp.price)}`;}return '';}
+function hp82Take(s,n){const out=[];while(n-->0&&s.hp82&&s.hp82.length){const id=s.hp82.shift(),md=s.models.find(m=>m.id===id&&m.status==='prod');if(md){const t=helperPrice82(md,s);if(t)out.push(t);}}return out;}
+function helperPrices82(s,act,msg){if(s.plan80)return;if(!CT_LAZY){if(s.m%3===0)act.forEach(md=>{const t=helperPrice82(md,s);if(t)msg.push(t);});return;}
+  if(s.hp82&&s.hp82.length)msg.push(...hp82Take(s,s.m%3===0?99:Math.ceil(s.hp82.length/2)));if(s.m%3===0)s.hp82=act.map(m=>m.id);if(s.hp82&&s.hp82.length)hp82Plan(700);}
+let HP82_T=0;
+function hp82Plan(ms){if(HP82_T)return;HP82_T=setTimeout(()=>{HP82_T=0;try{const s=G;if(!s||s.over||!helperOn(s)||!s.hp82||!s.hp82.length)return;if(!bp82Free()||!sheet.hidden){hp82Plan(2500);return;}
+  const L=hp82Take(s,1);if(L.length){addLog('Помощник: '+L[0]+'.','');HP82_N++;}if(s.hp82.length){hp82Plan(150);return;}
+  if(HP82_N){HP82_N=0;save();if(sheet.hidden&&PW.hidden&&!s.pending.length&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))){const y=window.scrollY;render();window.scrollTo(0,y);}}}catch(e){errQuiet(e);}},ms);}
+let HP82_N=0;
 
 /* 0.82: взгляд на общую сборку перед пробой №1 (сохранения автора 1966 и 1980 годов)
    • ярлык гонки — два слова, причина — строкой ниже (четыре строки капслоком в овале не читались);
