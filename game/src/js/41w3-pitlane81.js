@@ -100,10 +100,10 @@ function plBox81(c,T){if(c.box81&&c.box81.T===T)return c.box81;const A=plAlloc81
 // длина машины, м (по базе)
 function plLen81(c){return (c.L||2.5)+1.7;}
 // сколько можно проехать вперёд по своей полосе до машины впереди (в пит-лейне)
-function plRoom81(c,lat){let room=1e9;for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)continue;if(Math.abs((o.pLat||0)-lat)>=PLN81.lane)continue;const d=o.pS-c.pS;if(d<=0)continue;
+function plRoom81(c,lat){let room=1e9;for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)continue;const dl=Math.abs((o.pLat||0)-lat);if(dl>=PLN81.lane)continue;const d=o.pS-c.pS;if(d<=0)continue;if(dl>=1.9&&d<(plLen81(c)+plLen81(o))/2+0.8)continue;/* 0.82: машина рядом, бортом к борту, — не впереди: двое у соседних боксов ждали друг друга вечно */
   const g=d-(plLen81(c)+plLen81(o))/2-0.8;if(g<room)room=g;}return room;}
 // можно ли сдвинуться поперёк на lat (нет машины сбоку на этой полосе)
-function plSideFree81(c,lat){for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)continue;if(Math.abs((o.pLat||0)-lat)>=PLN81.lane||Math.abs((o.pLat||0)-c.pLat)<PLN81.lane*0.5)continue;
+function plSideFree81(c,lat){for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)continue;if(Math.abs((o.pLat||0)-lat)>Math.abs((o.pLat||0)-c.pLat)+1e-6)continue;/* 0.82: отходим от соседа, а не к нему */if(Math.abs((o.pLat||0)-lat)>=PLN81.lane||Math.abs((o.pLat||0)-c.pLat)<PLN81.lane*0.5)continue;
   if(Math.abs(o.pS-c.pS)<(plLen81(c)+plLen81(o))/2+0.8)return false;}return true;}
 // быстрая полоса за боксом свободна (едущих нет на relBack сзади и relFront спереди)
 function plRelFree81(c,T){const fl=plFast81(T.pl,c.pS,T.W);for(const o of R.cars){if(o===c||!o.pitRail||o.dnf||o.vx<0.8)continue;if(Math.abs((o.pLat||0)-fl)>=PLN81.lane)continue;
@@ -121,11 +121,14 @@ function pitTick81(c,T,dt){if(!c.pitRail&&!pitTryEnter(c,T))return false;
     if(c.pitT>0){c.pitT-=dt;if(c.pitT<=0){c.pitT=0;pitDone(c);c.pl81='rel';}else if(c.player&&R.mode!=='sim'){R.msg='БОКСЫ: '+(c.pitWhat||'осмотр')+' — '+Math.ceil(c.pitT)+' с';R.msgT=0.3;}}
     if(c.pl81==='rel'&&plRelFree81(c,T)){c.pitRail=3;c.pl81='out';}
     else if(c.pl81==='rel'&&c.player&&R.mode!=='sim'){R.msg='БОКСЫ: ЖДЁМ — НА ПОЛОСЕ МАШИНА';R.msgT=0.3;}}
-  else if(c.pitRail===1){const sStop=bx.s,dS=sStop-c.pS;
+  else if(c.pitRail===1){
+    // 0.82: машины одной команды — в очередь за первой (раньше вторая вставала на быстрой полосе рядом с боксом, и обе ждали друг друга)
+    let qn=0;for(const o of R.cars)if(o!==c&&(o.pitRail===1||o.pitRail===2)&&!o.dnf&&Math.abs(plBox81(o,T).s-bx.s)<0.1&&(o.pitRail===2||o.pS>c.pS+0.01||Math.abs(o.pS-c.pS)<=0.01&&(o.num||0)<(c.num||0)))qn++;
+    const sStop=bx.s-qn*(plLen81(c)+1.4),dS=sStop-c.pS;
     // скорость: съезд — с трассы до ограничения к началу пит-лейна, дальше ограничение; к боксу — плавно
     want=Math.min(dS>0?Math.sqrt(2*PLN81.dec*0.6*dS)+0.4:0,c.pS>=P.sIn?vl:Math.sqrt(vl*vl+2*PLN81.dec*Math.max(0,P.sIn-c.pS)));
     tgt=dS<16?plWork81(P,c.pS,W):plFast81(P,c.pS,W);
-    if(dS<1.2&&v<1.2&&Math.abs(c.pLat-plWork81(P,c.pS,W))<0.6){v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t;c.pitWhat=S.what.join(', ');if(c.player)rMsg('БОКСЫ: '+(c.pitWhat||'осмотр'),1.5);}
+    if(!qn&&dS<1.2&&v<1.2&&Math.abs(c.pLat-plWork81(P,c.pS,W))<0.9){v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t;c.pitWhat=S.what.join(', ');if(c.player)rMsg('БОКСЫ: '+(c.pitWhat||'осмотр'),1.5);}
     else if(c.pS>P.sOut0-4){/* проехал бокс (очередь сдвинула) — стоим на рабочей полосе */v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t;c.pitWhat=S.what.join(', ');}}
   else{// к выезду: разгон по быстрой полосе, на выезде — вливаемся, когда на трассе свободно
     want=c.pS>P.sOut0?Math.max(vl,Math.min((c.vtop||30)*0.6,vl+(c.pS-P.sOut0)*0.45)):vl;tgt=plFast81(P,c.pS,W);
