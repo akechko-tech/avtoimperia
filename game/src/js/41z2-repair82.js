@@ -20,3 +20,6 @@ const REP82_SOFT=new Set(['зажигание','карбюратор','клап�
 function leadShare82(){const S=R&&R.scn,T=R&&R.trk;if(!S||!T||!T.raceLen)return 0;if(S.lsT===R.time&&S.ls!==undefined)return S.ls;let p=0,f=null;
   for(const c of R.cars){if(c.fin!==null){if(f===null||c.fin<f)f=c.fin;}else if(!c.dnf&&c.prog>0)p=Math.max(p,c.prog/T.raceLen);}
   if(f!==null&&f>5)p=Math.max(1,R.time/f);else p=Math.min(1,p);S.ls=Math.max(S.ls||0,p);S.lsT=R.time;return S.ls;}
+// 82.5 п. 6: заезд начался в боксах — на старте игрока толкнули вбок, решётка стоит у съезда, и игра приняла вынос за заезд «на ремонт».
+// Первые 300 м (и пока кнопка сервиса не нажата) вынос к пит-лейну — просто вынос
+{const f0=pitTryEnter;pitTryEnter=function(c,T){if(c&&c.player&&R&&R.mode==='drive'&&!c.svc&&!c.pitCall&&!c.apit&&c.prog<300&&!c.lap)return false;return f0.apply(this,arguments);};}

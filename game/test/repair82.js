@@ -31,4 +31,7 @@ const race=(id,y)=>RACES.find(r=>r.id===id&&r.y===y);
   ok(res[2].laps82>0&&/круг/.test(gapTxt82(res[2],res[0],k)),'отставание — в кругах: '+gapTxt82(res[2],res[0],k));
   const g=race('degp',1966),r2=[{fin:220,dnf:null},{fin:226.2,dnf:null}];gapsFix82(g,r2,8720,8720);const k2=g.km*1000/8720;ok(Math.abs((r2[1].fin-r2[0].fin)*k2-6.2)<0.05,'обычная гонка: на финише 6,2 с — и в итогах 6,2 с');
   ok(raceHours82({name:'IMSA GT: Camel 6 Hour'})===6&&raceHours82({name:'IMSA GT: Rolex 24 at Daytona'})===24&&raceHours82({name:'Гран-при Италии'})===0,'часы гонки — по названию');}
+// ---------- 82.5 п. 6: заезд не начинается в боксах ----------
+{const rc=race('brgp',1980);loadT(rc);G.y=rc.y;G.m=rc.m;best(1980);seed(9);startRace({rc,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});const me=R.me,T=R.trk,sd=T.pit.sd;const s=PITL.sA+20,put=(lap,prog)=>{let k=((Math.round(s/T.step)%T.n)+T.n)%T.n;me.idx=k;const o=sd*(T.W/2+1.3);me.x=T.pts[k][0]+T.N[k][0]*o;me.z=T.pts[k][2]+T.N[k][1]*o;me.lat=o;me.vx=12;me.wait=false;me.lap=lap;me.prog=prog;me.pitRail=0;me.svc=0;};
+  R.t=5;R.time=5;put(0,60);const a=pitTryEnter(me,T);put(1,T.len+s);const b=pitTryEnter(me,T);ok(!a&&b,'на старте вынесло к пит-лейну — это не заезд в боксы; на следующем круге — заезд');finishRace(true);R=null;}
 console.log(bad?'FAILED '+bad:'ok '+cnt);if(bad)process.exitCode=1;`);
