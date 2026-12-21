@@ -13,7 +13,7 @@ const ACT={
     const T=(rc.y-1895)*12+rc.m,t=mi(s),open=rc.match?(t>=T-1&&t<=T):raceOpen(rc,s);
     if(open&&!s.pending.length&&!s.raceDone[rc.key]&&raceCarsFor(s,rc).length){openRaceSetup(rc.key);return;}
     const e=subGo('rc-'+rc.key);if(e){e.scrollIntoView({block:'center'});e.classList.remove('hl');void e.offsetWidth;e.classList.add('hl');}
-    if(!open)toast(`«${rc.name}»: запись откроется за месяц до старта`);},
+    if(!open)toast(`«${rc.name}»: заявка — за месяц до старта, сама гонка — в свой месяц`);},
   sub:d=>{subSet(G,d.t,d.k);save();render();window.scrollTo(0,0);},mk9:d=>{mk9Set(G,d.c,d.s);save();render();window.scrollTo(0,0);},logMore:()=>{G.ui=G.ui||{};G.ui.logN=((G.ui.logN)||15)+200;rerender();},   // 0.51, этап 9
   tab:d=>{tab=d.t;render();const e=d.sec&&subGo(d.sec);if(e){e.scrollIntoView({block:'start'});window.scrollBy(0,-86);}else window.scrollTo(0,0);},
   // 0.39: подсказка «нужно …» ведёт к делу: вкладка → раскрыть карточку → прокрутить к строке и подсветить

@@ -1,0 +1,1465 @@
+series	y0	y1	driver_en	driver_ru	nat	make	rank	source_url
+nascar	1957	1960	Lee Petty	Ли Петти	US	Oldsmobile	1	https://www.racing-reference.info/drivdet/pettyle01/1958/W
+nascar	1957	1960	Buck Baker	Бак Бейкер	US	Chevrolet	1	https://www.racing-reference.info/drivdet/bakerbu01/1958/W
+nascar	1957	1960	Speedy Thompson	Спиди Томпсон	US	Chevrolet	1	https://www.racing-reference.info/drivdet/thompsp01/1958/W
+nascar	1957	1960	Shorty Rollins	Шорти Роллинз	US	Ford	1	https://www.racing-reference.info/drivdet/rollish01/1958/W
+nascar	1957	1960	Jack Smith	Джек Смит	US	Chevrolet	1	https://www.racing-reference.info/drivdet/smithja01/1958/W
+nascar	1957	1960	L.D. Austin	Л. Д. Остин	US	Chevrolet	2	https://www.racing-reference.info/drivdet/austil.01/1958/W
+nascar	1957	1960	Rex White	Рекс Уайт	US	Chevrolet	2	https://www.racing-reference.info/drivdet/whitere01/1958/W
+nascar	1957	1960	Junior Johnson	Джуниор Джонсон	US	Ford	2	https://www.racing-reference.info/drivdet/johnsju01/1958/W
+nascar	1957	1960	Eddie Pagan	Эдди Пэйген	US	Ford	2	https://www.racing-reference.info/drivdet/paganed01/1958/W
+nascar	1957	1960	Jim Reed	Джим Рид	US	Ford	2	https://www.racing-reference.info/drivdet/reedji01/1958/W
+nascar	1957	1960	Fireball Roberts	Фаербол Робертс	US	Chevrolet	2	https://www.racing-reference.info/drivdet/roberfi01/1958/W
+nascar	1957	1960	Bobby Keck	Бобби Кек	US	Chevrolet	2	https://www.racing-reference.info/drivdet/keckbo01/1958/W
+nascar	1957	1960	Herman Beam	Герман Бим	US	Chevrolet	2	https://www.racing-reference.info/drivdet/beamhe01/1958/W
+nascar	1957	1960	Tootle Estes	Тутл Эстес	US	Ford	2	https://www.racing-reference.info/drivdet/esteshe01/1958/W
+nascar	1957	1960	Clarence DeZalia	Кларенс Дезалия	US	Ford	2	https://www.racing-reference.info/drivdet/dezalcl01/1958/W
+nascar	1957	1960	Doug Cox	Даг Кокс	US	Ford	3	https://www.racing-reference.info/drivdet/coxdo01/1958/W
+nascar	1957	1960	Cotton Owens	Коттон Оуэнс	US	Pontiac	3	https://www.racing-reference.info/drivdet/owensco01/1958/W
+nascar	1957	1960	Marvin Panch	Марвин Пэнч	US	Ford	3	https://www.racing-reference.info/drivdet/panchma01/1958/W
+nascar	1957	1960	Billy Rafter	Билли Рафтер	US	Ford	3	https://www.racing-reference.info/drivdet/raftebi01/1958/W
+nascar	1957	1960	Curtis Turner	Кёртис Тёрнер	US	Ford	3	https://www.racing-reference.info/drivdet/turnecu01/1958/W
+nascar	1957	1960	Lloyd Dane	Ллойд Дейн	US	Ford	3	https://www.racing-reference.info/drivdet/danell01/1958/W
+nascar	1957	1960	Bob Duell	Боб Дуэлл	US	Ford	3	https://www.racing-reference.info/drivdet/duellbo01/1958/W
+nascar	1957	1960	Jimmy Thompson	Джимми Томпсон	US	Chevrolet	3	https://www.racing-reference.info/drivdet/thompji01/1958/W
+nascar	1957	1960	Jimmy Thompson	Джимми Томпсон	US	Pontiac	3	https://www.racing-reference.info/drivdet/thompji01/1958/W
+nascar	1957	1960	Fred Harb	Фред Харб	US	Mercury	3	https://www.racing-reference.info/drivdet/harbfr01/1958/W
+nascar	1957	1960	Tiny Lund	Тайни Лунд	US	Ford	3	https://www.racing-reference.info/drivdet/lundti01/1958/W
+nascar	1957	1960	Tiny Lund	Тайни Лунд	US	Chevrolet	3	https://www.racing-reference.info/drivdet/lundti01/1958/W
+nascar	1957	1960	Bill Poor	Билл Пур	US	Chevrolet	3	https://www.racing-reference.info/drivdet/poorbi01/1958/W
+nascar	1957	1960	Gene White	Джин Уайт	US	Chevrolet	3	https://www.racing-reference.info/drivdet/whitege01/1958/W
+nascar	1965	1968	David Pearson	Дэвид Пирсон	US	Dodge	1	https://www.racing-reference.info/drivdet/pearsda01/1966/W
+nascar	1965	1968	James Hylton	Джеймс Хилтон	US	Dodge	1	https://www.racing-reference.info/drivdet/hyltoja01/1966/W
+nascar	1965	1968	Richard Petty	Ричард Петти	US	Plymouth	1	https://www.racing-reference.info/drivdet/pettyri01/1966/W
+nascar	1965	1968	Henley Gray	Хенли Грей	US	Ford	1	https://www.racing-reference.info/drivdet/grayhe01/1966/W
+nascar	1965	1968	Paul Goldsmith	Пол Голдсмит	US	Plymouth	1	https://www.racing-reference.info/drivdet/goldspa01/1966/W
+nascar	1965	1968	Wendell Scott	Венделл Скотт	US	Ford	2	https://www.racing-reference.info/drivdet/scottwe01/1966/W
+nascar	1965	1968	John Sears	Джон Сирс	US	Ford	2	https://www.racing-reference.info/drivdet/searsjo01/1966/W
+nascar	1965	1968	J.T. Putney	Дж. Т. Патни	US	Chevrolet	2	https://www.racing-reference.info/drivdet/putnej.01/1966/W
+nascar	1965	1968	Neil Castles	Нил Каслс	US	Plymouth	2	https://www.racing-reference.info/drivdet/castlne01/1966/W
+nascar	1965	1968	Neil Castles	Нил Каслс	US	Dodge	2	https://www.racing-reference.info/drivdet/castlne01/1966/W
+nascar	1965	1968	Neil Castles	Нил Каслс	US	Chevrolet	2	https://www.racing-reference.info/drivdet/castlne01/1966/W
+nascar	1965	1968	Neil Castles	Нил Каслс	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/castlne01/1966/W
+nascar	1965	1968	Bobby Allison	Бобби Эллисон	US	Chevrolet	2	https://www.racing-reference.info/drivdet/allisbo01/1966/W
+nascar	1965	1968	Bobby Allison	Бобби Эллисон	US	Ford	2	https://www.racing-reference.info/drivdet/allisbo01/1966/W
+nascar	1965	1968	Elmo Langley	Элмо Лэнгли	US	Ford	2	https://www.racing-reference.info/drivdet/langlel01/1966/W
+nascar	1965	1968	Darel Dieringer	Дарел Дирингер	US	Mercury	2	https://www.racing-reference.info/drivdet/dierida01/1966/W
+nascar	1965	1968	Darel Dieringer	Дарел Дирингер	US	Ford	2	https://www.racing-reference.info/drivdet/dierida01/1966/W
+nascar	1965	1968	Ned Jarrett	Нед Джаррет	US	Ford	2	https://www.racing-reference.info/drivdet/jarrene01/1966/W
+nascar	1965	1968	Jim Paschal	Джим Пэшел	US	Plymouth	2	https://www.racing-reference.info/drivdet/paschji01/1966/W
+nascar	1965	1968	Sam McQuagg	Сэм Маккуэгг	US	Dodge	2	https://www.racing-reference.info/drivdet/mcquasa01/1966/W
+nascar	1965	1968	Paul Lewis	Пол Льюис	US	Plymouth	3	https://www.racing-reference.info/drivdet/lewispa01/1966/W
+nascar	1965	1968	Marvin Panch	Марвин Пэнч	US	Ford	3	https://www.racing-reference.info/drivdet/panchma01/1966/W
+nascar	1965	1968	Marvin Panch	Марвин Пэнч	US	Plymouth	3	https://www.racing-reference.info/drivdet/panchma01/1966/W
+nascar	1965	1968	Cale Yarborough	Кейл Ярборо	US	Ford	3	https://www.racing-reference.info/drivdet/yarboca01/1966/W
+nascar	1965	1968	G.C. Spencer	Дж. Си Спенсер	US	Plymouth	3	https://www.racing-reference.info/drivdet/spencg.01/1966/W
+nascar	1965	1968	Clyde Lynn	Клайд Линн	US	Ford	3	https://www.racing-reference.info/drivdet/lynncl01/1966/W
+nascar	1965	1968	Buck Baker	Бак Бейкер	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/bakerbu01/1966/W
+nascar	1965	1968	Buck Baker	Бак Бейкер	US	Chevrolet	3	https://www.racing-reference.info/drivdet/bakerbu01/1966/W
+nascar	1965	1968	Buddy Baker	Бадди Бейкер	US	Ford	3	https://www.racing-reference.info/drivdet/bakerbu02/1966/W
+nascar	1965	1968	Buddy Baker	Бадди Бейкер	US	Dodge	3	https://www.racing-reference.info/drivdet/bakerbu02/1966/W
+nascar	1965	1968	Buddy Baker	Бадди Бейкер	US	Chevrolet	3	https://www.racing-reference.info/drivdet/bakerbu02/1966/W
+nascar	1965	1968	Fred Lorenzen	Фред Лоренцен	US	Ford	3	https://www.racing-reference.info/drivdet/lorenfr01/1966/W
+nascar	1965	1968	Curtis Turner	Кёртис Тёрнер	US	Chevrolet	3	https://www.racing-reference.info/drivdet/turnecu01/1966/W
+nascar	1965	1968	Curtis Turner	Кёртис Тёрнер	US	Ford	3	https://www.racing-reference.info/drivdet/turnecu01/1966/W
+nascar	1965	1968	Roy Mayne	Рой Мейн	US	Chevrolet	3	https://www.racing-reference.info/drivdet/maynero01/1966/W
+nascar	1965	1968	Roy Mayne	Рой Мейн	US	Dodge	3	https://www.racing-reference.info/drivdet/maynero01/1966/W
+nascar	1965	1968	LeeRoy Yarbrough	Ли Рой Ярброу	US	Dodge	3	https://www.racing-reference.info/drivdet/yarbrle01/1966/W
+nascar	1965	1968	J.D. McDuffie	Дж. Д. Макдаффи	US	Ford	3	https://www.racing-reference.info/drivdet/mcdufj.01/1966/W
+nascar	1949	1952	Bill Rexford	Билл Рексфорд	US	Oldsmobile	1	https://www.racing-reference.info/drivdet/rexfobi01/1950/W
+nascar	1949	1952	Fireball Roberts	Фаербол Робертс	US	Oldsmobile	1	https://www.racing-reference.info/drivdet/roberfi01/1950/W
+nascar	1949	1952	Lee Petty	Ли Петти	US	Plymouth	1	https://www.racing-reference.info/drivdet/pettyle01/1950/W
+nascar	1949	1952	Lloyd Moore	Ллойд Мур	US	Lincoln	1	https://www.racing-reference.info/drivdet/moorell01/1950/W
+nascar	1949	1952	Lloyd Moore	Ллойд Мур	US	Ford	1	https://www.racing-reference.info/drivdet/moorell01/1950/W
+nascar	1949	1952	Curtis Turner	Кёртис Тёрнер	US	Oldsmobile	1	https://www.racing-reference.info/drivdet/turnecu01/1950/W
+nascar	1949	1952	Johnny Mantz	Джонни Мэнтц	US	Lincoln	2	https://www.racing-reference.info/drivdet/mantzjo01/1950/W
+nascar	1949	1952	Chuck Mahoney	Чак Махони	US	Mercury	2	https://www.racing-reference.info/drivdet/mahonch01/1950/W
+nascar	1949	1952	Dick Linder	Дик Линдер	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/lindedi01/1950/W
+nascar	1949	1952	Jimmy Florian	Джимми Флориан	US	Ford	2	https://www.racing-reference.info/drivdet/floriji01/1950/W
+nascar	1949	1952	Bill Blair	Билл Блэр	US	Mercury	2	https://www.racing-reference.info/drivdet/blairbi01/1950/W
+nascar	1949	1952	Bill Blair	Билл Блэр	US	Cadillac	2	https://www.racing-reference.info/drivdet/blairbi01/1950/W
+nascar	1949	1952	Bill Blair	Билл Блэр	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/blairbi01/1950/W
+nascar	1949	1952	Herb Thomas	Херб Томас	US	Plymouth	2	https://www.racing-reference.info/drivdet/thomahe01/1950/W
+nascar	1949	1952	Herb Thomas	Херб Томас	US	Ford	2	https://www.racing-reference.info/drivdet/thomahe01/1950/W
+nascar	1949	1952	Buck Baker	Бак Бейкер	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/bakerbu01/1950/W
+nascar	1949	1952	Buck Baker	Бак Бейкер	US	Ford	2	https://www.racing-reference.info/drivdet/bakerbu01/1950/W
+nascar	1949	1952	Cotton Owens	Коттон Оуэнс	US	Plymouth	2	https://www.racing-reference.info/drivdet/owensco01/1950/W
+nascar	1949	1952	Fonty Flock	Фонти Флок	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/flockfo01/1950/W
+nascar	1949	1952	Weldon Adams	Уэлдон Адамс	US	Plymouth	2	https://www.racing-reference.info/drivdet/adamswe01/1950/W
+nascar	1949	1952	Tim Flock	Тим Флок	US	Lincoln	3	https://www.racing-reference.info/drivdet/flockti01/1950/W
+nascar	1949	1952	Tim Flock	Тим Флок	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/flockti01/1950/W
+nascar	1949	1952	Clyde Minter	Клайд Минтер	US	Mercury	3	https://www.racing-reference.info/drivdet/mintecl01/1950/W
+nascar	1949	1952	Clyde Minter	Клайд Минтер	US	Buick	3	https://www.racing-reference.info/drivdet/mintecl01/1950/W
+nascar	1949	1952	Dick Burns	Дик Бернс	US	Mercury	3	https://www.racing-reference.info/drivdet/burnsdi01/1950/W
+nascar	1949	1952	Dick Burns	Дик Бернс	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/burnsdi01/1950/W
+nascar	1949	1952	Art Lamey	Арт Лэми	US	Plymouth	3	https://www.racing-reference.info/drivdet/lameyar01/1950/W
+nascar	1949	1952	Bob Flock	Боб Флок	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/flockbo01/1950/W
+nascar	1949	1952	George Hartley	Джордж Хартли	US	Mercury	3	https://www.racing-reference.info/drivdet/hartlge01/1950/W
+nascar	1949	1952	George Hartley	Джордж Хартли	US	Ford	3	https://www.racing-reference.info/drivdet/hartlge01/1950/W
+nascar	1949	1952	Gayle Warren	Гейл Уоррен	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/warrega01/1950/W
+nascar	1949	1952	Gayle Warren	Гейл Уоррен	US	Plymouth	3	https://www.racing-reference.info/drivdet/warrega01/1950/W
+nascar	1949	1952	Frank Mundy	Фрэнк Манди	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/mundyfr01/1950/W
+nascar	1949	1952	Jim Paschal	Джим Пэшел	US	Ford	3	https://www.racing-reference.info/drivdet/paschji01/1950/W
+nascar	1949	1952	Jack White	Джек Уайт	US	Mercury	3	https://www.racing-reference.info/drivdet/whiteja01/1950/W
+nascar	1949	1952	Pappy Hough	Папи Хаф	US	Ford	3	https://www.racing-reference.info/drivdet/houghpa01/1950/W
+nascar	1949	1952	Ray Duhigg	Рэй Дьюиг	US	Plymouth	3	https://www.racing-reference.info/drivdet/duhigra01/1950/W
+nascar	1953	1956	Lee Petty	Ли Петти	US	Chrysler	1	https://www.racing-reference.info/drivdet/pettyle01/1954/W
+nascar	1953	1956	Lee Petty	Ли Петти	US	Dodge	1	https://www.racing-reference.info/drivdet/pettyle01/1954/W
+nascar	1953	1956	Herb Thomas	Херб Томас	US	Hudson	1	https://www.racing-reference.info/drivdet/thomahe01/1954/W
+nascar	1953	1956	Buck Baker	Бак Бейкер	US	Oldsmobile	1	https://www.racing-reference.info/drivdet/bakerbu01/1954/W
+nascar	1953	1956	Dick Rathmann	Дик Ратманн	US	Hudson	1	https://www.racing-reference.info/drivdet/rathmdi01/1954/W
+nascar	1953	1956	Joe Eubanks	Джо Юбэнкс	US	Hudson	1	https://www.racing-reference.info/drivdet/eubanjo01/1954/W
+nascar	1953	1956	Hershel McGriff	Хершел Макгриф	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/mcgrihe01/1954/W
+nascar	1953	1956	Jim Paschal	Джим Пэшел	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/paschji01/1954/W
+nascar	1953	1956	Jim Paschal	Джим Пэшел	US	Dodge	2	https://www.racing-reference.info/drivdet/paschji01/1954/W
+nascar	1953	1956	Jimmie Lewallen	Джимми Лувален	US	Mercury	2	https://www.racing-reference.info/drivdet/lewalji01/1954/W
+nascar	1953	1956	Jimmie Lewallen	Джимми Лувален	US	Plymouth	2	https://www.racing-reference.info/drivdet/lewalji01/1954/W
+nascar	1953	1956	Curtis Turner	Кёртис Тёрнер	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/turnecu01/1954/W
+nascar	1953	1956	Ralph Liguori	Ральф Лигуори	US	Dodge	2	https://www.racing-reference.info/drivdet/liguora01/1954/W
+nascar	1953	1956	Blackie Pitt	Блэки Питт	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/pittbl01/1954/W
+nascar	1953	1956	Blackie Pitt	Блэки Питт	US	Plymouth	2	https://www.racing-reference.info/drivdet/pittbl01/1954/W
+nascar	1953	1956	Dave Terrell	Дэйв Террелл	US	Dodge	2	https://www.racing-reference.info/drivdet/terreda01/1954/W
+nascar	1953	1956	Bill Blair	Билл Блэр	US	Hudson	2	https://www.racing-reference.info/drivdet/blairbi01/1954/W
+nascar	1953	1956	Bill Blair	Билл Блэр	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/blairbi01/1954/W
+nascar	1953	1956	Laird Bruner	Лэрд Брюнер	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/brunela01/1954/W
+nascar	1953	1956	Gober Sosebee	Гобер Сосби	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/sosebgo01/1954/W
+nascar	1953	1956	John Soares	Джон Соарес	US	Dodge	3	https://www.racing-reference.info/drivdet/soarejo01/1954/W
+nascar	1953	1956	Marvin Panch	Марвин Пэнч	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/panchma01/1954/W
+nascar	1953	1956	Marvin Panch	Марвин Пэнч	US	Dodge	3	https://www.racing-reference.info/drivdet/panchma01/1954/W
+nascar	1953	1956	Eddie Skinner	Эдди Скиннер	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/skinned01/1954/W
+nascar	1953	1956	Joel Million	Джоэл Миллион	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/millijo01/1954/W
+nascar	1953	1956	Elton Hildreth	Элтон Хилдрет	US	Nash	3	https://www.racing-reference.info/drivdet/hildrel01/1954/W
+nascar	1953	1956	Arden Mounts	Арден Маунтс	US	Hudson	3	https://www.racing-reference.info/drivdet/mountar01/1954/W
+nascar	1953	1956	Fireball Roberts	Фаербол Робертс	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/roberfi01/1954/W
+nascar	1953	1956	Speedy Thompson	Спиди Томпсон	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/thompsp01/1954/W
+nascar	1953	1956	Johnny Patterson	Джонни Паттерсон	US	Mercury	3	https://www.racing-reference.info/drivdet/pattejo01/1954/W
+nascar	1953	1956	Erick Erickson	Эрик Эриксон	US	Buick	3	https://www.racing-reference.info/drivdet/ericker01/1954/W
+nascar	1953	1956	Ray Duhigg	Рэй Дьюиг	US	Plymouth	3	https://www.racing-reference.info/drivdet/duhigra01/1954/W
+nascar	1953	1956	Ray Duhigg	Рэй Дьюиг	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/duhigra01/1954/W
+nascar	1953	1956	Slick Smith	Слик Смит	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/smithsl01/1954/W
+nascar	1961	1964	Joe Weatherly	Джо Везерли	US	Pontiac	1	https://www.racing-reference.info/drivdet/weathjo01/1962/W
+nascar	1961	1964	Richard Petty	Ричард Петти	US	Plymouth	1	https://www.racing-reference.info/drivdet/pettyri01/1962/W
+nascar	1961	1964	Ned Jarrett	Нед Джаррет	US	Chevrolet	1	https://www.racing-reference.info/drivdet/jarrene01/1962/W
+nascar	1961	1964	Jack Smith	Джек Смит	US	Pontiac	1	https://www.racing-reference.info/drivdet/smithja01/1962/W
+nascar	1961	1964	Rex White	Рекс Уайт	US	Chevrolet	1	https://www.racing-reference.info/drivdet/whitere01/1962/W
+nascar	1961	1964	Jim Paschal	Джим Пэшел	US	Pontiac	2	https://www.racing-reference.info/drivdet/paschji01/1962/W
+nascar	1961	1964	Jim Paschal	Джим Пэшел	US	Plymouth	2	https://www.racing-reference.info/drivdet/paschji01/1962/W
+nascar	1961	1964	Fred Lorenzen	Фред Лоренцен	US	Ford	2	https://www.racing-reference.info/drivdet/lorenfr01/1962/W
+nascar	1961	1964	Fireball Roberts	Фаербол Робертс	US	Pontiac	2	https://www.racing-reference.info/drivdet/roberfi01/1962/W
+nascar	1961	1964	Marvin Panch	Марвин Пэнч	US	Ford	2	https://www.racing-reference.info/drivdet/panchma01/1962/W
+nascar	1961	1964	David Pearson	Дэвид Пирсон	US	Pontiac	2	https://www.racing-reference.info/drivdet/pearsda01/1962/W
+nascar	1961	1964	Herman Beam	Герман Бим	US	Ford	2	https://www.racing-reference.info/drivdet/beamhe01/1962/W
+nascar	1961	1964	Curtis Crider	Кёртис Краидер	US	Mercury	2	https://www.racing-reference.info/drivdet/cridecu01/1962/W
+nascar	1961	1964	Buck Baker	Бак Бейкер	US	Chrysler	2	https://www.racing-reference.info/drivdet/bakerbu01/1962/W
+nascar	1961	1964	Larry Frank	Ларри Фрэнк	US	Ford	2	https://www.racing-reference.info/drivdet/frankla01/1962/W
+nascar	1961	1964	Bob Welborn	Боб Уэлборн	US	Pontiac	2	https://www.racing-reference.info/drivdet/welbobo01/1962/W
+nascar	1961	1964	George Green	Джордж Грин	US	Chevrolet	3	https://www.racing-reference.info/drivdet/greenge01/1962/W
+nascar	1961	1964	Larry Thomas	Ларри Томас	US	Dodge	3	https://www.racing-reference.info/drivdet/thomala01/1962/W
+nascar	1961	1964	Tom Cox	Том Кокс	US	Plymouth	3	https://www.racing-reference.info/drivdet/coxto01/1962/W
+nascar	1961	1964	Jimmy Pardue	Джимми Пардью	US	Pontiac	3	https://www.racing-reference.info/drivdet/parduji01/1962/W
+nascar	1961	1964	Junior Johnson	Джуниор Джонсон	US	Pontiac	3	https://www.racing-reference.info/drivdet/johnsju01/1962/W
+nascar	1961	1964	Nelson Stacy	Нельсон Стэйси	US	Ford	3	https://www.racing-reference.info/drivdet/stacyne01/1962/W
+nascar	1961	1964	Wendell Scott	Венделл Скотт	US	Chevrolet	3	https://www.racing-reference.info/drivdet/scottwe01/1962/W
+nascar	1961	1964	Buddy Baker	Бадди Бейкер	US	Chrysler	3	https://www.racing-reference.info/drivdet/bakerbu02/1962/W
+nascar	1961	1964	G.C. Spencer	Дж. Си Спенсер	US	Chevrolet	3	https://www.racing-reference.info/drivdet/spencg.01/1962/W
+nascar	1961	1964	Bunkie Blackburn	Банки Блэкберн	US	Plymouth	3	https://www.racing-reference.info/drivdet/blackbu01/1962/W
+nascar	1961	1964	Bunkie Blackburn	Банки Блэкберн	US	Pontiac	3	https://www.racing-reference.info/drivdet/blackbu01/1962/W
+nascar	1961	1964	Johnny Allen	Джонни Аллен	US	Pontiac	3	https://www.racing-reference.info/drivdet/allenjo01/1962/W
+nascar	1961	1964	Johnny Allen	Джонни Аллен	US	Chevrolet	3	https://www.racing-reference.info/drivdet/allenjo01/1962/W
+nascar	1961	1964	Emanuel Zervakis	Эмануэль Зервакис	US	Mercury	3	https://www.racing-reference.info/drivdet/zervaem01/1962/W
+nascar	1969	1972	Bobby Isaac	Бобби Айзек	US	Dodge	1	https://www.racing-reference.info/drivdet/isaacbo01/1970/W
+nascar	1969	1972	Bobby Allison	Бобби Эллисон	US	Dodge	1	https://www.racing-reference.info/drivdet/allisbo01/1970/W
+nascar	1969	1972	James Hylton	Джеймс Хилтон	US	Ford	1	https://www.racing-reference.info/drivdet/hyltoja01/1970/W
+nascar	1969	1972	Richard Petty	Ричард Петти	US	Plymouth	1	https://www.racing-reference.info/drivdet/pettyri01/1970/W
+nascar	1969	1972	Neil Castles	Нил Каслс	US	Dodge	1	https://www.racing-reference.info/drivdet/castlne01/1970/W
+nascar	1969	1972	Elmo Langley	Элмо Лэнгли	US	Ford	2	https://www.racing-reference.info/drivdet/langlel01/1970/W
+nascar	1969	1972	Elmo Langley	Элмо Лэнгли	US	Mercury	2	https://www.racing-reference.info/drivdet/langlel01/1970/W
+nascar	1969	1972	Jabe Thomas	Джейб Томас	US	Plymouth	2	https://www.racing-reference.info/drivdet/thomaja01/1970/W
+nascar	1969	1972	Benny Parsons	Бенни Парсонс	US	Ford	2	https://www.racing-reference.info/drivdet/parsobe01/1970/W
+nascar	1969	1972	Dave Marcis	Дейв Маркис	US	Dodge	2	https://www.racing-reference.info/drivdet/marcida01/1970/W
+nascar	1969	1972	Dave Marcis	Дейв Маркис	US	Ford	2	https://www.racing-reference.info/drivdet/marcida01/1970/W
+nascar	1969	1972	Frank Warren	Фрэнк Уоррен	US	Plymouth	2	https://www.racing-reference.info/drivdet/warrefr01/1970/W
+nascar	1969	1972	Cecil Gordon	Сесил Гордон	US	Ford	2	https://www.racing-reference.info/drivdet/gordoce01/1970/W
+nascar	1969	1972	John Sears	Джон Сирс	US	Dodge	2	https://www.racing-reference.info/drivdet/searsjo01/1970/W
+nascar	1969	1972	Dick Brooks	Дик Брукс	US	Plymouth	2	https://www.racing-reference.info/drivdet/brookdi01/1970/W
+nascar	1969	1972	Wendell Scott	Венделл Скотт	US	Ford	2	https://www.racing-reference.info/drivdet/scottwe01/1970/W
+nascar	1969	1972	Wendell Scott	Венделл Скотт	US	Plymouth	2	https://www.racing-reference.info/drivdet/scottwe01/1970/W
+nascar	1969	1972	Bill Champion	Билл Чемпион	US	Ford	2	https://www.racing-reference.info/drivdet/champbi01/1970/W
+nascar	1969	1972	J.D. McDuffie	Дж. Д. Макдаффи	US	Mercury	3	https://www.racing-reference.info/drivdet/mcdufj.01/1970/W
+nascar	1969	1972	J.D. McDuffie	Дж. Д. Макдаффи	US	Buick	3	https://www.racing-reference.info/drivdet/mcdufj.01/1970/W
+nascar	1969	1972	Ben Arnold	Бен Арнольд	US	Ford	3	https://www.racing-reference.info/drivdet/arnolbe01/1970/W
+nascar	1969	1972	Bill Seifert	Билл Сейферт	US	Ford	3	https://www.racing-reference.info/drivdet/seifebi01/1970/W
+nascar	1969	1972	Henley Gray	Хенли Грей	US	Ford	3	https://www.racing-reference.info/drivdet/grayhe01/1970/W
+nascar	1969	1972	Friday Hassler	Фрайди Хасслер	US	Chevrolet	3	https://www.racing-reference.info/drivdet/hasslfr01/1970/W
+nascar	1969	1972	Pete Hamilton	Пит Гамильтон	US	Plymouth	3	https://www.racing-reference.info/drivdet/hamilpe01/1970/W
+nascar	1969	1972	Joe Frasson	Джо Фрассон	US	Dodge	3	https://www.racing-reference.info/drivdet/frassjo01/1970/W
+nascar	1969	1972	Joe Frasson	Джо Фрассон	US	Plymouth	3	https://www.racing-reference.info/drivdet/frassjo01/1970/W
+nascar	1969	1972	David Pearson	Дэвид Пирсон	US	Ford	3	https://www.racing-reference.info/drivdet/pearsda01/1970/W
+nascar	1969	1972	Buddy Baker	Бадди Бейкер	US	Dodge	3	https://www.racing-reference.info/drivdet/bakerbu02/1970/W
+nascar	1969	1972	Bill Dennis	Билл Деннис	US	Chevrolet	3	https://www.racing-reference.info/drivdet/dennibi01/1970/W
+nascar	1969	1972	Ed Negre	Эд Негр	US	Ford	3	https://www.racing-reference.info/drivdet/negreed01/1970/W
+nascar	1969	1972	G.C. Spencer	Дж. Си Спенсер	US	Plymouth	3	https://www.racing-reference.info/drivdet/spencg.01/1970/W
+nascar	1973	1976	Richard Petty	Ричард Петти	US	Dodge	1	https://www.racing-reference.info/drivdet/pettyri01/1974/W
+nascar	1973	1976	Cale Yarborough	Кейл Ярборо	US	Chevrolet	1	https://www.racing-reference.info/drivdet/yarboca01/1974/W
+nascar	1973	1976	David Pearson	Дэвид Пирсон	US	Mercury	1	https://www.racing-reference.info/drivdet/pearsda01/1974/W
+nascar	1973	1976	Bobby Allison	Бобби Эллисон	US	Chevrolet	1	https://www.racing-reference.info/drivdet/allisbo01/1974/W
+nascar	1973	1976	Bobby Allison	Бобби Эллисон	US	Matador	1	https://www.racing-reference.info/drivdet/allisbo01/1974/W
+nascar	1973	1976	Benny Parsons	Бенни Парсонс	US	Chevrolet	1	https://www.racing-reference.info/drivdet/parsobe01/1974/W
+nascar	1973	1976	Dave Marcis	Дейв Маркис	US	Dodge	2	https://www.racing-reference.info/drivdet/marcida01/1974/W
+nascar	1973	1976	Buddy Baker	Бадди Бейкер	US	Ford	2	https://www.racing-reference.info/drivdet/bakerbu02/1974/W
+nascar	1973	1976	Buddy Baker	Бадди Бейкер	US	Dodge	2	https://www.racing-reference.info/drivdet/bakerbu02/1974/W
+nascar	1973	1976	Earl Ross	Эрл Росс	CA	Chevrolet	2	https://www.racing-reference.info/drivdet/rossea01/1974/W
+nascar	1973	1976	Cecil Gordon	Сесил Гордон	US	Chevrolet	2	https://www.racing-reference.info/drivdet/gordoce01/1974/W
+nascar	1973	1976	David Sisco	Дэвид Сиско	US	Chevrolet	2	https://www.racing-reference.info/drivdet/siscoda01/1974/W
+nascar	1973	1976	James Hylton	Джеймс Хилтон	US	Chevrolet	2	https://www.racing-reference.info/drivdet/hyltoja01/1974/W
+nascar	1973	1976	J.D. McDuffie	Дж. Д. Макдаффи	US	Chevrolet	2	https://www.racing-reference.info/drivdet/mcdufj.01/1974/W
+nascar	1973	1976	Frank Warren	Фрэнк Уоррен	US	Dodge	2	https://www.racing-reference.info/drivdet/warrefr01/1974/W
+nascar	1973	1976	Richie Panch	Ричи Пэнч	US	Chevrolet	2	https://www.racing-reference.info/drivdet/panchri01/1974/W
+nascar	1973	1976	Richie Panch	Ричи Пэнч	US	Ford	2	https://www.racing-reference.info/drivdet/panchri01/1974/W
+nascar	1973	1976	Walter Ballard	Уолтер Баллард	US	Chevrolet	2	https://www.racing-reference.info/drivdet/ballawa01/1974/W
+nascar	1973	1976	Richard Childress	Ричард Чилдресс	US	Chevrolet	3	https://www.racing-reference.info/drivdet/childri01/1974/W
+nascar	1973	1976	Donnie Allison	Донни Эллисон	US	Chevrolet	3	https://www.racing-reference.info/drivdet/allisdo01/1974/W
+nascar	1973	1976	Lennie Pond	Ленни Понд	US	Chevrolet	3	https://www.racing-reference.info/drivdet/pondle01/1974/W
+nascar	1973	1976	Darrell Waltrip	Даррелл Уолтрип	US	Chevrolet	3	https://www.racing-reference.info/drivdet/waltrda01/1974/W
+nascar	1973	1976	Tony Bettenhausen Jr	Тони Беттенхаузен-мл.	US	Chevrolet	3	https://www.racing-reference.info/drivdet/betteto01/1974/W
+nascar	1973	1976	Jackie Rogers	Джеки Роджерс	US	Chevrolet	3	https://www.racing-reference.info/drivdet/rogerja01/1974/W
+nascar	1973	1976	Coo Coo Marlin	Ку-Ку Марлин	US	Chevrolet	3	https://www.racing-reference.info/drivdet/marlico01/1974/W
+nascar	1973	1976	Ed Negre	Эд Негр	US	Dodge	3	https://www.racing-reference.info/drivdet/negreed01/1974/W
+nascar	1973	1976	Bob Burcham	Боб Берчам	US	Chevrolet	3	https://www.racing-reference.info/drivdet/burchbo01/1974/W
+nascar	1973	1976	Elmo Langley	Элмо Лэнгли	US	Ford	3	https://www.racing-reference.info/drivdet/langlel01/1974/W
+nascar	1973	1976	Charlie Glotzbach	Чарли Глоцбах	US	Ford	3	https://www.racing-reference.info/drivdet/glotzch01/1974/W
+nascar	1973	1976	Charlie Glotzbach	Чарли Глоцбах	US	Chevrolet	3	https://www.racing-reference.info/drivdet/glotzch01/1974/W
+nascar	1973	1976	Dick Brooks	Дик Брукс	US	Dodge	3	https://www.racing-reference.info/drivdet/brookdi01/1974/W
+nascar	1977	1980	Cale Yarborough	Кейл Ярборо	US	Oldsmobile	1	https://www.racing-reference.info/drivdet/yarboca01/1978/W
+nascar	1977	1980	Bobby Allison	Бобби Эллисон	US	Ford	1	https://www.racing-reference.info/drivdet/allisbo01/1978/W
+nascar	1977	1980	Darrell Waltrip	Даррелл Уолтрип	US	Chevrolet	1	https://www.racing-reference.info/drivdet/waltrda01/1978/W
+nascar	1977	1980	Benny Parsons	Бенни Парсонс	US	Chevrolet	1	https://www.racing-reference.info/drivdet/parsobe01/1978/W
+nascar	1977	1980	Benny Parsons	Бенни Парсонс	US	Oldsmobile	1	https://www.racing-reference.info/drivdet/parsobe01/1978/W
+nascar	1977	1980	Dave Marcis	Дейв Маркис	US	Chevrolet	1	https://www.racing-reference.info/drivdet/marcida01/1978/W
+nascar	1977	1980	Richard Petty	Ричард Петти	US	Dodge	2	https://www.racing-reference.info/drivdet/pettyri01/1978/W
+nascar	1977	1980	Richard Petty	Ричард Петти	US	Chevrolet	2	https://www.racing-reference.info/drivdet/pettyri01/1978/W
+nascar	1977	1980	Lennie Pond	Ленни Понд	US	Chevrolet	2	https://www.racing-reference.info/drivdet/pondle01/1978/W
+nascar	1977	1980	Lennie Pond	Ленни Понд	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/pondle01/1978/W
+nascar	1977	1980	Dick Brooks	Дик Брукс	US	Ford	2	https://www.racing-reference.info/drivdet/brookdi01/1978/W
+nascar	1977	1980	Dick Brooks	Дик Брукс	US	Mercury	2	https://www.racing-reference.info/drivdet/brookdi01/1978/W
+nascar	1977	1980	Buddy Arrington	Бадди Аррингтон	US	Dodge	2	https://www.racing-reference.info/drivdet/arrinbu01/1978/W
+nascar	1977	1980	Richard Childress	Ричард Чилдресс	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/childri01/1978/W
+nascar	1977	1980	J.D. McDuffie	Дж. Д. Макдаффи	US	Chevrolet	2	https://www.racing-reference.info/drivdet/mcdufj.01/1978/W
+nascar	1977	1980	Neil Bonnett	Нил Боннетт	US	Dodge	2	https://www.racing-reference.info/drivdet/bonnene01/1978/W
+nascar	1977	1980	Neil Bonnett	Нил Боннетт	US	Chevrolet	2	https://www.racing-reference.info/drivdet/bonnene01/1978/W
+nascar	1977	1980	Tighe Scott	Тай Скотт	US	Chevrolet	2	https://www.racing-reference.info/drivdet/scottti01/1978/W
+nascar	1977	1980	Tighe Scott	Тай Скотт	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/scottti01/1978/W
+nascar	1977	1980	Frank Warren	Фрэнк Уоррен	US	Dodge	2	https://www.racing-reference.info/drivdet/warrefr01/1978/W
+nascar	1977	1980	Dick May	Дик Мэй	US	Chevrolet	2	https://www.racing-reference.info/drivdet/maydi01/1978/W
+nascar	1977	1980	Dick May	Дик Мэй	US	Ford	2	https://www.racing-reference.info/drivdet/maydi01/1978/W
+nascar	1977	1980	Jimmy Means	Джимми Минз	US	Chevrolet	3	https://www.racing-reference.info/drivdet/meansji01/1978/W
+nascar	1977	1980	David Pearson	Дэвид Пирсон	US	Mercury	3	https://www.racing-reference.info/drivdet/pearsda01/1978/W
+nascar	1977	1980	Ronnie Thomas	Ронни Томас	US	Chevrolet	3	https://www.racing-reference.info/drivdet/thomaro01/1978/W
+nascar	1977	1980	Cecil Gordon	Сесил Гордон	US	Chevrolet	3	https://www.racing-reference.info/drivdet/gordoce01/1978/W
+nascar	1977	1980	Tommy Gale	Томми Гейл	US	Ford	3	https://www.racing-reference.info/drivdet/galeto01/1978/W
+nascar	1977	1980	Roger Hamby	Роджер Хэмби	US	Chevrolet	3	https://www.racing-reference.info/drivdet/hambyro01/1978/W
+nascar	1977	1980	D.K. Ulrich	Ди Кей Ульрих	US	Chevrolet	3	https://www.racing-reference.info/drivdet/ulricd.01/1978/W
+nascar	1977	1980	Baxter Price	Бакстер Прайс	US	Chevrolet	3	https://www.racing-reference.info/drivdet/priceba01/1978/W
+nascar	1977	1980	Buddy Baker	Бадди Бейкер	US	Chevrolet	3	https://www.racing-reference.info/drivdet/bakerbu02/1978/W
+nascar	1977	1980	Buddy Baker	Бадди Бейкер	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/bakerbu02/1978/W
+nascar	1977	1980	Donnie Allison	Донни Эллисон	US	Chevrolet	3	https://www.racing-reference.info/drivdet/allisdo01/1978/W
+nascar	1977	1980	Donnie Allison	Донни Эллисон	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/allisdo01/1978/W
+nascar	1977	1980	James Hylton	Джеймс Хилтон	US	Chevrolet	3	https://www.racing-reference.info/drivdet/hyltoja01/1978/W
+nascar	1977	1980	Gary Myers	Гэри Майерс	US	Chevrolet	3	https://www.racing-reference.info/drivdet/myersga02/1978/W
+nascar	1981	1984	Darrell Waltrip	Даррелл Уолтрип	US	Buick	1	https://www.racing-reference.info/drivdet/waltrda01/1982/W
+nascar	1981	1984	Bobby Allison	Бобби Эллисон	US	Buick	1	https://www.racing-reference.info/drivdet/allisbo01/1982/W
+nascar	1981	1984	Bobby Allison	Бобби Эллисон	US	Chevrolet	1	https://www.racing-reference.info/drivdet/allisbo01/1982/W
+nascar	1981	1984	Terry Labonte	Терри Лабонте	US	Buick	1	https://www.racing-reference.info/drivdet/labonte01/1982/W
+nascar	1981	1984	Terry Labonte	Терри Лабонте	US	Chevrolet	1	https://www.racing-reference.info/drivdet/labonte01/1982/W
+nascar	1981	1984	Harry Gant	Гарри Гант	US	Buick	1	https://www.racing-reference.info/drivdet/gantha01/1982/W
+nascar	1981	1984	Richard Petty	Ричард Петти	US	Pontiac	1	https://www.racing-reference.info/drivdet/pettyri01/1982/W
+nascar	1981	1984	Dave Marcis	Дейв Маркис	US	Buick	2	https://www.racing-reference.info/drivdet/marcida01/1982/W
+nascar	1981	1984	Dave Marcis	Дейв Маркис	US	Chevrolet	2	https://www.racing-reference.info/drivdet/marcida01/1982/W
+nascar	1981	1984	Buddy Arrington	Бадди Аррингтон	US	Dodge	2	https://www.racing-reference.info/drivdet/arrinbu01/1982/W
+nascar	1981	1984	Buddy Arrington	Бадди Аррингтон	US	Chrysler	2	https://www.racing-reference.info/drivdet/arrinbu01/1982/W
+nascar	1981	1984	Ron Bouchard	Рон Бушар	US	Buick	2	https://www.racing-reference.info/drivdet/bouchro01/1982/W
+nascar	1981	1984	Ricky Rudd	Рики Радд	US	Pontiac	2	https://www.racing-reference.info/drivdet/ruddri01/1982/W
+nascar	1981	1984	Morgan Shepherd	Морган Шепард	US	Buick	2	https://www.racing-reference.info/drivdet/shephmo01/1982/W
+nascar	1981	1984	Jimmy Means	Джимми Минз	US	Buick	2	https://www.racing-reference.info/drivdet/meansji01/1982/W
+nascar	1981	1984	Jimmy Means	Джимми Минз	US	Chevrolet	2	https://www.racing-reference.info/drivdet/meansji01/1982/W
+nascar	1981	1984	Jimmy Means	Джимми Минз	US	Pontiac	2	https://www.racing-reference.info/drivdet/meansji01/1982/W
+nascar	1981	1984	Dale Earnhardt	Дейл Эрнхардт	US	Ford	2	https://www.racing-reference.info/drivdet/earnhda01/1982/W
+nascar	1981	1984	Jody Ridley	Джоди Ридли	US	Ford	2	https://www.racing-reference.info/drivdet/ridlejo01/1982/W
+nascar	1981	1984	Mark Martin	Марк Мартин	US	Buick	2	https://www.racing-reference.info/drivdet/martima01/1982/W
+nascar	1981	1984	Mark Martin	Марк Мартин	US	Pontiac	2	https://www.racing-reference.info/drivdet/martima01/1982/W
+nascar	1981	1984	Kyle Petty	Кайл Петти	US	Pontiac	2	https://www.racing-reference.info/drivdet/pettyky01/1982/W
+nascar	1981	1984	Kyle Petty	Кайл Петти	US	Buick	2	https://www.racing-reference.info/drivdet/pettyky01/1982/W
+nascar	1981	1984	Joe Ruttman	Джо Раттман	US	Buick	3	https://www.racing-reference.info/drivdet/ruttmjo01/1982/W
+nascar	1981	1984	Neil Bonnett	Нил Боннетт	US	Ford	3	https://www.racing-reference.info/drivdet/bonnene01/1982/W
+nascar	1981	1984	Benny Parsons	Бенни Парсонс	US	Pontiac	3	https://www.racing-reference.info/drivdet/parsobe01/1982/W
+nascar	1981	1984	Benny Parsons	Бенни Парсонс	US	Buick	3	https://www.racing-reference.info/drivdet/parsobe01/1982/W
+nascar	1981	1984	J.D. McDuffie	Дж. Д. Макдаффи	US	Pontiac	3	https://www.racing-reference.info/drivdet/mcdufj.01/1982/W
+nascar	1981	1984	Lake Speed	Лейк Спид	US	Buick	3	https://www.racing-reference.info/drivdet/speedla01/1982/W
+nascar	1981	1984	Lake Speed	Лейк Спид	US	Pontiac	3	https://www.racing-reference.info/drivdet/speedla01/1982/W
+nascar	1981	1984	Tommy Gale	Томми Гейл	US	Ford	3	https://www.racing-reference.info/drivdet/galeto01/1982/W
+nascar	1981	1984	Geoffrey Bodine	Джеффри Бодин	US	Pontiac	3	https://www.racing-reference.info/drivdet/bodinge01/1982/W
+nascar	1981	1984	Buddy Baker	Бадди Бейкер	US	Pontiac	3	https://www.racing-reference.info/drivdet/bakerbu02/1982/W
+nascar	1981	1984	Buddy Baker	Бадди Бейкер	US	Buick	3	https://www.racing-reference.info/drivdet/bakerbu02/1982/W
+nascar	1981	1984	D.K. Ulrich	Ди Кей Ульрих	US	Buick	3	https://www.racing-reference.info/drivdet/ulricd.01/1982/W
+nascar	1981	1984	Bill Elliott	Билл Эллиот	US	Ford	3	https://www.racing-reference.info/drivdet/elliobi01/1982/W
+nascar	1981	1984	Tim Richmond	Тим Ричмонд	US	Buick	3	https://www.racing-reference.info/drivdet/richmti01/1982/W
+nascar	1981	1984	Cale Yarborough	Кейл Ярборо	US	Buick	3	https://www.racing-reference.info/drivdet/yarboca01/1982/W
+nascar	1985	1988	Dale Earnhardt	Дейл Эрнхардт	US	Chevrolet	1	https://www.racing-reference.info/drivdet/earnhda01/1986/W
+nascar	1985	1988	Darrell Waltrip	Даррелл Уолтрип	US	Chevrolet	1	https://www.racing-reference.info/drivdet/waltrda01/1986/W
+nascar	1985	1988	Tim Richmond	Тим Ричмонд	US	Chevrolet	1	https://www.racing-reference.info/drivdet/richmti01/1986/W
+nascar	1985	1988	Bill Elliott	Билл Эллиот	US	Ford	1	https://www.racing-reference.info/drivdet/elliobi01/1986/W
+nascar	1985	1988	Ricky Rudd	Рики Радд	US	Ford	1	https://www.racing-reference.info/drivdet/ruddri01/1986/W
+nascar	1985	1988	Rusty Wallace	Расти Уоллес	US	Pontiac	2	https://www.racing-reference.info/drivdet/wallaru01/1986/W
+nascar	1985	1988	Bobby Allison	Бобби Эллисон	US	Buick	2	https://www.racing-reference.info/drivdet/allisbo01/1986/W
+nascar	1985	1988	Geoffrey Bodine	Джеффри Бодин	US	Chevrolet	2	https://www.racing-reference.info/drivdet/bodinge01/1986/W
+nascar	1985	1988	Bobby Hillin, Jr.	Бобби Хиллин-мл.	US	Buick	2	https://www.racing-reference.info/drivdet/hillibo01/1986/W
+nascar	1985	1988	Kyle Petty	Кайл Петти	US	Ford	2	https://www.racing-reference.info/drivdet/pettyky01/1986/W
+nascar	1985	1988	Harry Gant	Гарри Гант	US	Chevrolet	2	https://www.racing-reference.info/drivdet/gantha01/1986/W
+nascar	1985	1988	Terry Labonte	Терри Лабонте	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/labonte01/1986/W
+nascar	1985	1988	Neil Bonnett	Нил Боннетт	US	Chevrolet	2	https://www.racing-reference.info/drivdet/bonnene01/1986/W
+nascar	1985	1988	Richard Petty	Ричард Петти	US	Pontiac	2	https://www.racing-reference.info/drivdet/pettyri01/1986/W
+nascar	1985	1988	Joe Ruttman	Джо Раттман	US	Buick	2	https://www.racing-reference.info/drivdet/ruttmjo01/1986/W
+nascar	1985	1988	Ken Schrader	Кен Шрейдер	US	Ford	3	https://www.racing-reference.info/drivdet/schrake01/1986/W
+nascar	1985	1988	Dave Marcis	Дейв Маркис	US	Chevrolet	3	https://www.racing-reference.info/drivdet/marcida01/1986/W
+nascar	1985	1988	Dave Marcis	Дейв Маркис	US	Pontiac	3	https://www.racing-reference.info/drivdet/marcida01/1986/W
+nascar	1985	1988	Morgan Shepherd	Морган Шепард	US	Buick	3	https://www.racing-reference.info/drivdet/shephmo01/1986/W
+nascar	1985	1988	Morgan Shepherd	Морган Шепард	US	Pontiac	3	https://www.racing-reference.info/drivdet/shephmo01/1986/W
+nascar	1985	1988	Michael Waltrip	Майкл Уолтрип	US	Pontiac	3	https://www.racing-reference.info/drivdet/waltrmi01/1986/W
+nascar	1985	1988	Buddy Arrington	Бадди Аррингтон	US	Ford	3	https://www.racing-reference.info/drivdet/arrinbu01/1986/W
+nascar	1985	1988	Alan Kulwicki	Алан Кульвицки	US	Ford	3	https://www.racing-reference.info/drivdet/kulwial01/1986/W
+nascar	1985	1988	Jimmy Means	Джимми Минз	US	Pontiac	3	https://www.racing-reference.info/drivdet/meansji01/1986/W
+nascar	1985	1988	Tommy Ellis	Томми Эллис	US	Chevrolet	3	https://www.racing-reference.info/drivdet/ellisto01/1986/W
+nascar	1985	1988	Buddy Baker	Бадди Бейкер	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/bakerbu02/1986/W
+nascar	1985	1988	Eddie Bierschwale	Эдди Бирсвейл	US	Chevrolet	3	https://www.racing-reference.info/drivdet/biersed01/1986/W
+nascar	1985	1988	Eddie Bierschwale	Эдди Бирсвейл	US	Ford	3	https://www.racing-reference.info/drivdet/biersed01/1986/W
+nascar	1985	1988	Eddie Bierschwale	Эдди Бирсвейл	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/biersed01/1986/W
+nascar	1985	1988	J.D. McDuffie	Дж. Д. Макдаффи	US	Pontiac	3	https://www.racing-reference.info/drivdet/mcdufj.01/1986/W
+nascar	1985	1988	Phil Parsons	Фил Парсонс	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/parsoph01/1986/W
+nascar	1989	1992	Dale Earnhardt	Дейл Эрнхардт	US	Chevrolet	1	https://www.racing-reference.info/drivdet/earnhda01/1990/W
+nascar	1989	1992	Mark Martin	Марк Мартин	US	Ford	1	https://www.racing-reference.info/drivdet/martima01/1990/W
+nascar	1989	1992	Geoffrey Bodine	Джеффри Бодин	US	Ford	1	https://www.racing-reference.info/drivdet/bodinge01/1990/W
+nascar	1989	1992	Bill Elliott	Билл Эллиот	US	Ford	1	https://www.racing-reference.info/drivdet/elliobi01/1990/W
+nascar	1989	1992	Morgan Shepherd	Морган Шепард	US	Ford	1	https://www.racing-reference.info/drivdet/shephmo01/1990/W
+nascar	1989	1992	Rusty Wallace	Расти Уоллес	US	Pontiac	2	https://www.racing-reference.info/drivdet/wallaru01/1990/W
+nascar	1989	1992	Ricky Rudd	Рики Радд	US	Chevrolet	2	https://www.racing-reference.info/drivdet/ruddri01/1990/W
+nascar	1989	1992	Alan Kulwicki	Алан Кульвицки	US	Ford	2	https://www.racing-reference.info/drivdet/kulwial01/1990/W
+nascar	1989	1992	Ernie Irvan	Эрни Ирван	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/irvaner01/1990/W
+nascar	1989	1992	Ernie Irvan	Эрни Ирван	US	Chevrolet	2	https://www.racing-reference.info/drivdet/irvaner01/1990/W
+nascar	1989	1992	Ken Schrader	Кен Шрейдер	US	Chevrolet	2	https://www.racing-reference.info/drivdet/schrake01/1990/W
+nascar	1989	1992	Kyle Petty	Кайл Петти	US	Pontiac	2	https://www.racing-reference.info/drivdet/pettyky01/1990/W
+nascar	1989	1992	Brett Bodine	Бретт Бодин	US	Buick	2	https://www.racing-reference.info/drivdet/bodinbr01/1990/W
+nascar	1989	1992	Davey Allison	Дейви Эллисон	US	Ford	2	https://www.racing-reference.info/drivdet/allisda01/1990/W
+nascar	1989	1992	Sterling Marlin	Стерлинг Марлин	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/marlist01/1990/W
+nascar	1989	1992	Terry Labonte	Терри Лабонте	US	Oldsmobile	2	https://www.racing-reference.info/drivdet/labonte01/1990/W
+nascar	1989	1992	Michael Waltrip	Майкл Уолтрип	US	Pontiac	3	https://www.racing-reference.info/drivdet/waltrmi01/1990/W
+nascar	1989	1992	Harry Gant	Гарри Гант	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/gantha01/1990/W
+nascar	1989	1992	Derrike Cope	Деррик Коуп	US	Chevrolet	3	https://www.racing-reference.info/drivdet/copede01/1990/W
+nascar	1989	1992	Bobby Hillin, Jr.	Бобби Хиллин-мл.	US	Buick	3	https://www.racing-reference.info/drivdet/hillibo01/1990/W
+nascar	1989	1992	Darrell Waltrip	Даррелл Уолтрип	US	Chevrolet	3	https://www.racing-reference.info/drivdet/waltrda01/1990/W
+nascar	1989	1992	Dave Marcis	Дейв Маркис	US	Chevrolet	3	https://www.racing-reference.info/drivdet/marcida01/1990/W
+nascar	1989	1992	Dick Trickle	Дик Трикл	US	Pontiac	3	https://www.racing-reference.info/drivdet/trickdi01/1990/W
+nascar	1989	1992	Rick Wilson	Рик Уилсон	US	Oldsmobile	3	https://www.racing-reference.info/drivdet/wilsori01/1990/W
+nascar	1989	1992	Jimmy Spencer	Джимми Спенсер	US	Pontiac	3	https://www.racing-reference.info/drivdet/spencji01/1990/W
+nascar	1989	1992	Dale Jarrett	Дейл Джаррет	US	Ford	3	https://www.racing-reference.info/drivdet/jarreda01/1990/W
+nascar	1989	1992	Richard Petty	Ричард Петти	US	Pontiac	3	https://www.racing-reference.info/drivdet/pettyri01/1990/W
+nascar	1989	1992	Butch Miller	Бач Миллер	US	Chevrolet	3	https://www.racing-reference.info/drivdet/millebu01/1990/W
+nascar	1993	1996	Dale Earnhardt	Дейл Эрнхардт	US	Chevrolet	1	https://www.racing-reference.info/drivdet/earnhda01/1994/W
+nascar	1993	1996	Mark Martin	Марк Мартин	US	Ford	1	https://www.racing-reference.info/drivdet/martima01/1994/W
+nascar	1993	1996	Rusty Wallace	Расти Уоллес	US	Ford	1	https://www.racing-reference.info/drivdet/wallaru01/1994/W
+nascar	1993	1996	Ken Schrader	Кен Шрейдер	US	Chevrolet	1	https://www.racing-reference.info/drivdet/schrake01/1994/W
+nascar	1993	1996	Ricky Rudd	Рики Радд	US	Ford	1	https://www.racing-reference.info/drivdet/ruddri01/1994/W
+nascar	1993	1996	Morgan Shepherd	Морган Шепард	US	Ford	2	https://www.racing-reference.info/drivdet/shephmo01/1994/W
+nascar	1993	1996	Terry Labonte	Терри Лабонте	US	Chevrolet	2	https://www.racing-reference.info/drivdet/labonte01/1994/W
+nascar	1993	1996	Jeff Gordon	Джефф Гордон	US	Chevrolet	2	https://www.racing-reference.info/drivdet/gordoje01/1994/W
+nascar	1993	1996	Darrell Waltrip	Даррелл Уолтрип	US	Chevrolet	2	https://www.racing-reference.info/drivdet/waltrda01/1994/W
+nascar	1993	1996	Bill Elliott	Билл Эллиот	US	Ford	2	https://www.racing-reference.info/drivdet/elliobi01/1994/W
+nascar	1993	1996	Lake Speed	Лейк Спид	US	Ford	2	https://www.racing-reference.info/drivdet/speedla01/1994/W
+nascar	1993	1996	Michael Waltrip	Майкл Уолтрип	US	Pontiac	2	https://www.racing-reference.info/drivdet/waltrmi01/1994/W
+nascar	1993	1996	Ted Musgrave	Тед Масгрейв	US	Ford	2	https://www.racing-reference.info/drivdet/musgrte01/1994/W
+nascar	1993	1996	Sterling Marlin	Стерлинг Марлин	US	Chevrolet	2	https://www.racing-reference.info/drivdet/marlist01/1994/W
+nascar	1993	1996	Kyle Petty	Кайл Петти	US	Pontiac	2	https://www.racing-reference.info/drivdet/pettyky01/1994/W
+nascar	1993	1996	Dale Jarrett	Дейл Джаррет	US	Chevrolet	3	https://www.racing-reference.info/drivdet/jarreda01/1994/W
+nascar	1993	1996	Geoffrey Bodine	Джеффри Бодин	US	Ford	3	https://www.racing-reference.info/drivdet/bodinge01/1994/W
+nascar	1993	1996	Rick Mast	Рик Мэст	US	Ford	3	https://www.racing-reference.info/drivdet/mastri01/1994/W
+nascar	1993	1996	Brett Bodine	Бретт Бодин	US	Ford	3	https://www.racing-reference.info/drivdet/bodinbr01/1994/W
+nascar	1993	1996	Todd Bodine	Тодд Бодин	US	Ford	3	https://www.racing-reference.info/drivdet/bodinto01/1994/W
+nascar	1993	1996	Bobby Labonte	Бобби Лабонте	US	Pontiac	3	https://www.racing-reference.info/drivdet/labonbo01/1994/W
+nascar	1993	1996	Ernie Irvan	Эрни Ирван	US	Ford	3	https://www.racing-reference.info/drivdet/irvaner01/1994/W
+nascar	1993	1996	Bobby Hamilton	Бобби Гамильтон	US	Pontiac	3	https://www.racing-reference.info/drivdet/hamilbo01/1994/W
+nascar	1993	1996	Jeff Burton	Джефф Бёртон	US	Ford	3	https://www.racing-reference.info/drivdet/burtoje01/1994/W
+nascar	1993	1996	Harry Gant	Гарри Гант	US	Chevrolet	3	https://www.racing-reference.info/drivdet/gantha01/1994/W
+nascar	1993	1996	Hut Stricklin	Хат Стриклин	US	Ford	3	https://www.racing-reference.info/drivdet/strichu01/1994/W
+nascar	1993	1996	Joe Nemechek	Джо Немечек	US	Chevrolet	3	https://www.racing-reference.info/drivdet/nemecjo01/1994/W
+nascar	1997	1999	Jeff Gordon	Джефф Гордон	US	Chevrolet	1	https://www.racing-reference.info/drivdet/gordoje01/1998/W
+nascar	1997	1999	Mark Martin	Марк Мартин	US	Ford	1	https://www.racing-reference.info/drivdet/martima01/1998/W
+nascar	1997	1999	Dale Jarrett	Дейл Джаррет	US	Ford	1	https://www.racing-reference.info/drivdet/jarreda01/1998/W
+nascar	1997	1999	Rusty Wallace	Расти Уоллес	US	Ford	1	https://www.racing-reference.info/drivdet/wallaru01/1998/W
+nascar	1997	1999	Jeff Burton	Джефф Бёртон	US	Ford	1	https://www.racing-reference.info/drivdet/burtoje01/1998/W
+nascar	1997	1999	Bobby Labonte	Бобби Лабонте	US	Pontiac	2	https://www.racing-reference.info/drivdet/labonbo01/1998/W
+nascar	1997	1999	Jeremy Mayfield	Джереми Мэйфилд	US	Ford	2	https://www.racing-reference.info/drivdet/mayfije01/1998/W
+nascar	1997	1999	Dale Earnhardt	Дейл Эрнхардт	US	Chevrolet	2	https://www.racing-reference.info/drivdet/earnhda01/1998/W
+nascar	1997	1999	Terry Labonte	Терри Лабонте	US	Chevrolet	2	https://www.racing-reference.info/drivdet/labonte01/1998/W
+nascar	1997	1999	Bobby Hamilton	Бобби Гамильтон	US	Chevrolet	2	https://www.racing-reference.info/drivdet/hamilbo01/1998/W
+nascar	1997	1999	John Andretti	Джон Андретти	US	Pontiac	2	https://www.racing-reference.info/drivdet/andrejo01/1998/W
+nascar	1997	1999	Ken Schrader	Кен Шрейдер	US	Chevrolet	2	https://www.racing-reference.info/drivdet/schrake01/1998/W
+nascar	1997	1999	Sterling Marlin	Стерлинг Марлин	US	Chevrolet	2	https://www.racing-reference.info/drivdet/marlist01/1998/W
+nascar	1997	1999	Jimmy Spencer	Джимми Спенсер	US	Ford	2	https://www.racing-reference.info/drivdet/spencji01/1998/W
+nascar	1997	1999	Chad Little	Чад Литтл	US	Ford	2	https://www.racing-reference.info/drivdet/littlch02/1998/W
+nascar	1997	1999	Ward Burton	Уорд Бёртон	US	Pontiac	3	https://www.racing-reference.info/drivdet/burtowa01/1998/W
+nascar	1997	1999	Michael Waltrip	Майкл Уолтрип	US	Ford	3	https://www.racing-reference.info/drivdet/waltrmi01/1998/W
+nascar	1997	1999	Bill Elliott	Билл Эллиот	US	Ford	3	https://www.racing-reference.info/drivdet/elliobi01/1998/W
+nascar	1997	1999	Ernie Irvan	Эрни Ирван	US	Pontiac	3	https://www.racing-reference.info/drivdet/irvaner01/1998/W
+nascar	1997	1999	Johnny Benson, Jr.	Джонни Бенсон-мл.	US	Ford	3	https://www.racing-reference.info/drivdet/bensojo02/1998/W
+nascar	1997	1999	Mike Skinner	Майк Скиннер	US	Chevrolet	3	https://www.racing-reference.info/drivdet/skinnmi01/1998/W
+nascar	1997	1999	Ricky Rudd	Рики Радд	US	Ford	3	https://www.racing-reference.info/drivdet/ruddri01/1998/W
+nascar	1997	1999	Ted Musgrave	Тед Масгрейв	US	Ford	3	https://www.racing-reference.info/drivdet/musgrte01/1998/W
+nascar	1997	1999	Darrell Waltrip	Даррелл Уолтрип	US	Chevrolet	3	https://www.racing-reference.info/drivdet/waltrda01/1998/W
+nascar	1997	1999	Darrell Waltrip	Даррелл Уолтрип	US	Pontiac	3	https://www.racing-reference.info/drivdet/waltrda01/1998/W
+nascar	1997	1999	Brett Bodine	Бретт Бодин	US	Ford	3	https://www.racing-reference.info/drivdet/bodinbr01/1998/W
+nascar	1997	1999	Joe Nemechek	Джо Немечек	US	Chevrolet	3	https://www.racing-reference.info/drivdet/nemecjo01/1998/W
+nascar	1997	1999	Geoffrey Bodine	Джеффри Бодин	US	Ford	3	https://www.racing-reference.info/drivdet/bodinge01/1998/W
+champ	1905	1910	Bert Dingley	Берт Динглей	US	Chalmers-Detroit	1	http://www.champcarstats.com/races/190902.htm
+champ	1905	1910	Louis Chevrolet	Луи Чевролет	CH	Buick	1	http://www.champcarstats.com/races/190914.htm
+champ	1905	1910	Charlie Arnold	Чарли Арнолд	US	Pope-Hartford	1	http://www.champcarstats.com/races/190902.htm
+champ	1905	1910	Howard Covey	Хоуард Ковей	US	Cadillac	1	http://www.champcarstats.com/races/190901.htm
+champ	1905	1910	Ray Harroun	Рэй Харраун	US	Buick	1	http://www.champcarstats.com/races/190914.htm
+champ	1905	1910	Tom Pepperday	Том Пеппердей	US	Mercedes	1	http://www.champcarstats.com/races/190914.htm
+champ	1905	1910	Silas Christofferson	Силас Чристофферсон	US	Stoddard-Dayton	1	http://www.champcarstats.com/races/190902.htm
+champ	1905	1910	Harry Cohen	Гарри Кохен	US	Auburn	1	http://www.champcarstats.com/races/190901.htm
+champ	1905	1910	Elmer Knox	Элмер Кнокс	US	Atlas	2	http://www.champcarstats.com/races/190914.htm
+champ	1905	1910	Edward Parker	Эдвард Паркер	US	Studebaker	2	http://www.champcarstats.com/races/190902.htm
+champ	1905	1910	Howard Gill	Хоуард Гилл	US	Buick	2	http://www.champcarstats.com/races/190901.htm
+champ	1905	1910	John Coffey	Джон Коффей	US	Columbia	2	http://www.champcarstats.com/races/190914.htm
+champ	1905	1910	William Wallace	Виллиам Уоллес	US	White	2	http://www.champcarstats.com/races/190902.htm
+champ	1905	1910	Harry Bell	Гарри Белл	US	Stoddard-Dayton	2	http://www.champcarstats.com/races/190901.htm
+champ	1905	1910	Harry Davis	Гарри Давис	US	Moon	2	http://www.champcarstats.com/races/190914.htm
+champ	1905	1910	Gus Seyfried	Гус Сейфрид	US	Pope-Hartford	2	http://www.champcarstats.com/races/190902.htm
+champ	1905	1910	Frank Murray	Фрэнк Муррей	US	Auburn	3	http://www.champcarstats.com/races/190901.htm
+champ	1905	1910	W. Harrison	В. Харрисон	US	Oldsmobile	3	http://www.champcarstats.com/races/190902.htm
+champ	1911	1914	Louis Disbrow	Луи Дисброу	US	Case	1	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Bill Endicott	Билл Эндикотт	US	Case	2	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Ralph Mulford	Ральф Мулфорд	US	Mercedes	2	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	George Clark	Джордж Кларк	US	Tulsa	2	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Joe Nikrent	Джо Никрент	US	Case	2	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Jules Goux	Джулес Гаукс	FR	Peugeot	1	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Armour Ferguson	Армаур Фергусон	US	Peugeot	1	http://www.champcarstats.com/races/191308.htm
+champ	1911	1914	William Carlson	Виллиам Карлсон	US	Benz	1	http://www.champcarstats.com/races/191302.htm
+champ	1911	1914	Spencer Wishart	Спенсер Вишарт	US	Mercer	2	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Earl Cooper	Ирл Купер	US	Stutz	2	http://www.champcarstats.com/races/191302.htm
+champ	1911	1914	Charles Merz	Чарлес Мерз	US	Stutz	2	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Jack LeCain	Джек Лекэйн	US	Stutz	2	http://www.champcarstats.com/races/191308.htm
+champ	1911	1914	William Campbell	Виллиам Кампбелл	US	Buick	2	http://www.champcarstats.com/races/191302.htm
+champ	1911	1914	Albert Guyot	Алберт Гуиот	FR	Sunbeam	2	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Billy Chandler	Билли Чандлер	US	Duesenberg	2	http://www.champcarstats.com/races/191308.htm
+champ	1911	1914	Tony Janette	Тони Джанетт	US	Benz	2	http://www.champcarstats.com/races/191302.htm
+champ	1911	1914	Theodore Pilette	Теодор Пилетт	BE	Mercedes	3	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Clyde Washburn	Клид Вашбурн	US	Stutz	3	http://www.champcarstats.com/races/191302.htm
+champ	1911	1914	Howdy Wilcox	Хоуди Вилкокс	US	Pope-Hartford	3	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Claude Newhouse	Клод Невхаус	US	Case	3	http://www.champcarstats.com/races/191308.htm
+champ	1911	1914	J. Compton	Дж. Комптон	US	Mercedes	3	http://www.champcarstats.com/races/191302.htm
+champ	1911	1914	Conde Mosley	Конд Мослей	US	Studebaker	3	http://www.champcarstats.com/races/191308.htm
+champ	1911	1914	Fritz Pringle	Фритз Прингл	US	Studebaker	3	http://www.champcarstats.com/races/191308.htm
+champ	1911	1914	Willie Haupt	Уилли Хопт	US	Duesenberg	3	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Hugh Drane	Ху Дран	US	Marion	3	http://www.champcarstats.com/races/191308.htm
+champ	1911	1914	Gaston Weigle	Гастон Вейгл	FR	National	3	http://www.champcarstats.com/races/191308.htm
+champ	1911	1914	Bob Burman	Боб Бурман	US	Keeton	3	http://www.champcarstats.com/races/191303.htm
+champ	1911	1914	Joe Horan	Джо Хоран	US	Lozier	3	http://www.champcarstats.com/races/191308.htm
+champ	1919	1922	Tommy Milton	Томми Милтон	US	Miller	1	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Roscoe Sarles	Роско Сарлес	US	Duesenberg	1	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Eddie Hearne	Эдди Хирн	US	Duesenberg	1	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Jimmy Murphy	Джимми Мурфи	US	Duesenberg	1	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Eddie Miller	Эдди Миллер	US	Duesenberg	2	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Ralph DePalma	Ральф Депалма	US	Ballot	2	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Joe Thomas	Джо Томас	US	Duesenberg	1	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Ira Vail	Ира Вэйл	US	Miller	2	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Bennett Hill	Беннетт Хилл	US	Duesenberg	2	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Alton Soules	Алтон Саулес	US	Frontenac	2	http://www.champcarstats.com/races/192111.htm
+champ	1919	1922	Percy Ford	Перси Форд	US	Frontenac	2	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Eddie Pullen	Эдди Пуллен	US	Duesenberg	2	http://www.champcarstats.com/races/192111.htm
+champ	1919	1922	Ora Haibe	Ора Хэйб	US	Sunbeam	2	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Albert Guyot	Алберт Гуиот	FR	Duesenberg	2	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	John Thiele	Джон Тил	US	Duesenberg	2	http://www.champcarstats.com/races/192102.htm
+champ	1919	1922	Ralph Mulford	Ральф Мулфорд	US	Frontenac	2	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	René Thomas	Рен Томас	FR	Sunbeam	3	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Tom Alley	Том Аллей	US	Frontenac	3	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Riley Brett	Рилей Бретт	US	Brett	3	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Cornelius Van Ranst	Корнелиус Ван Ранст	US	Frontenac	3	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Joe Boyer	Джо Бойер	US	Duesenberg	3	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Jean Chassagne	Жан Чассагн	FR	Peugeot	3	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Jules Ellingboe	Джулес Эллингбо	US	Frontenac	3	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	André Boillot	Андр Бойллот	FR	Sunbeam	3	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Louis Fountaine	Луи Фаунтэйн	US	Brett	3	http://www.champcarstats.com/races/192112.htm
+champ	1919	1922	Howdy Wilcox	Хоуди Вилкокс	US	Peugeot	3	http://www.champcarstats.com/races/192112.htm
+champ	1923	1926	Peter DePaolo	Питер Депаоло	US	Duesenberg	1	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Tommy Milton	Томми Милтон	US	Miller	1	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Bob McDonogh	Боб МакДоно	US	Miller	1	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Harry Hartz	Гарри Хартз	US	Miller	1	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Leon Duray	Леон Дурей	US	Miller	1	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Fred Comer	Фред Комер	US	Miller	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Bennett Hill	Беннетт Хилл	US	Miller	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Frank Elliott	Фрэнк Эллиот	US	Miller	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Earl Cooper	Ирл Купер	US	Miller	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Phil Shafer	Фил Шафер	US	Duesenberg	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Ralph DePalma	Ральф Депалма	US	Miller	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Peter Kreis	Питер Крейс	US	Duesenberg	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Earl DeVore	Ирл Девор	US	Miller	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Wade Morton	Вад Мортон	US	Duesenberg	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Norman Batten	Норман Баттен	US	Duesenberg	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Dave Lewis	Дэйв Левис	US	Miller FD	2	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Jim Hill	Джим Хилл	US	Miller	3	http://www.champcarstats.com/races/192506.htm
+champ	1923	1926	William Shattuc	Виллиам Шаттук	US	Miller	3	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Pietro Bordino	Питро Бордино	IT	Fiat	3	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Jerry Wonderlich	Джерри Вондерлич	US	Miller	3	http://www.champcarstats.com/races/192502.htm
+champ	1923	1926	Ralph Hepburn	Ральф Хепбурн	US	Miller	3	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Herbert Jones	Херберт Джонс	US	Miller	3	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Ira Vail	Ира Вэйл	US	Miller	3	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	M. C. Jones	М. К. Джонс	US	Ford T	3	http://www.champcarstats.com/races/192504.htm
+champ	1923	1926	Jules Ellingboe	Джулес Эллингбо	US	Miller	3	http://www.champcarstats.com/races/192504.htm
+champ	1927	1930	Ray Keech	Рэй Кич	US	Miller	1	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Louis Meyer	Луи Мейер	US	Miller	1	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Cliff Woodbury	Клифф Вудбури	US	Miller FD	1	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Jimmy Gleason	Джимми Глисон	US	Duesenberg	1	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Lou Moore	Лау Мур	US	Miller	1	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Fred Winnai	Фред Виннэй	US	Duesenberg	2	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Cliff Bergere	Клифф Бергер	US	Miller FD	1	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Deacon Litz	Дикон Литз	US	Miller	1	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Ernie Triplett	Эрни Триплетт	US	Duesenberg	2	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Russ Snowberger	Русс Сноубергер	US	Cooper FD	2	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	William Gardner	Виллиам Гарднер	US	Miller	2	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Bob Robinson	Боб Робинсон	US	Duesenberg	2	http://www.champcarstats.com/races/192903.htm
+champ	1927	1930	Billy Arnold	Билли Арнолд	US	Miller	2	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Chet Gardner	Чет Гарднер	US	Miller	2	http://www.champcarstats.com/races/192903.htm
+champ	1927	1930	Bill Lindau	Билл Линдо	US	Miller	2	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Carl Marchese	Карл Марчес	US	Miller	2	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Wilbur Shaw	Уилбур Шоу	US	Miller	3	http://www.champcarstats.com/races/192902.htm
+champ	1927	1930	Dave Evans	Дэйв Эванс	US	Duesenberg	3	http://www.champcarstats.com/races/192903.htm
+champ	1927	1930	Louis Chiron	Луи Чирон	US	Delage	3	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Paul Bost	Пол Бост	US	Miller	3	http://www.champcarstats.com/races/192902.htm
+champ	1927	1930	Fred Frame	Фред Фрам	US	Cooper FD	3	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Frank Brisko	Фрэнк Бриско	US	Miller	3	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Ralph DePalma	Ральф Депалма	US	Miller	3	http://www.champcarstats.com/races/192902.htm
+champ	1927	1930	Phil Shafer	Фил Шафер	US	Miller FD	3	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Shorty Cantlon	Шорти Кантлон	US	Ford	3	http://www.champcarstats.com/races/192902.htm
+champ	1927	1930	Frank Farmer	Фрэнк Фармер	US	Miller	3	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Wesley Crawford	Веслей Крофорд	US	Fengler	3	http://www.champcarstats.com/races/192901.htm
+champ	1927	1930	Peter Kreis	Питер Крейс	US	Detroit FD	3	http://www.champcarstats.com/races/192901.htm
+champ	1931	1934	Louis Meyer	Луи Мейер	US	Miller	1	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Bill Cummings	Билл Куммингс	US	Miller	1	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Wilbur Shaw	Уилбур Шоу	US	Stevens	1	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Mauri Rose	Маури Роуз	US	Stevens	1	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Lou Moore	Лау Мур	US	Duesenberg	1	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Deacon Litz	Дикон Литз	US	Miller	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Joe Russo	Джо Руссо	US	Duesenberg	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Kelly Petillo	Келли Петилло	US	Smith	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Fred Frame	Фред Фрам	US	Wetteroth	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Russ Snowberger	Русс Сноубергер	US	Snowberger	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Al Miller	Эл Миллер	US	Hudson	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Johnny Sawyer	Джонни Соиер	US	Miller	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Gene Haustein	Ген Хостейн	US	Hudson	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Chet Gardner	Чет Гарднер	US	Stevens	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Stubby Stubblefield	Стубби Стубблефилд	US	Rigling	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Dave Evans	Дэйв Эванс	US	Rigling	2	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Tony Gulotta	Тони Гулотта	US	Rigling	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	George Barringer	Джордж Баррингер	US	Duesenberg	3	http://www.champcarstats.com/races/193302.htm
+champ	1931	1934	Zeke Meyer	Зек Мейер	US	Rigling	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Luther Johnson	Лутер Джохнсон	US	Rigling	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Cliff Bergere	Клифф Бергер	US	Rigling	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	L. L. Corum	Л. Л. Корум	US	Rigling	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Willard Prentiss	Виллард Прентисс	US	Rigling	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Raúl Riganti	Рол Риганти	AR	Chrysler	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Doc MacKenzie	Док МакКензи	US	Duesenberg	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Chet Miller	Чет Миллер	US	Hudson	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Bennett Hill	Беннетт Хилл	US	Cooper FD	3	http://www.champcarstats.com/races/193301.htm
+champ	1931	1934	Babe Stapp	Баб Стапп	US	Miller FD	3	http://www.champcarstats.com/races/193301.htm
+champ	1935	1938	Wilbur Shaw	Уилбур Шоу	US	Maserati	1	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Rex Mays	Рекс Мэйс	US	Alfa Romeo	1	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Ted Horn	Тед Хорн	US	Wetteroth	1	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Bill Cummings	Билл Куммингс	US	Miller	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Russ Snowberger	Русс Сноубергер	US	Packard	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	George Connor	Джордж Коннор	US	Adams	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Herb Ardinger	Херб Ардингер	US	Welch	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Frank Wearne	Фрэнк Вирн	US	Miller	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Chet Gardner	Чет Гарднер	US	Duesenberg	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Ronney Householder	Ронней Хаусехолдер	US	Stevens	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Frank Brisko	Фрэнк Бриско	US	Stevens FD	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Mauri Rose	Маури Роуз	US	Maserati	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Kelly Petillo	Келли Петилло	US	Wetteroth	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Jimmy Snyder	Джимми Снидер	US	Miller	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Billy Winn	Билли Винн	US	Summers	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Babe Stapp	Баб Стапп	US	Maserati	2	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Bernd Rosemeyer	Бернд Росемейер	DE	Auto Union	3	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Richard Seaman	Ричард Симан	GB	Mercedes	3	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Ralph Hepburn	Ральф Хепбурн	US	Stevens	3	http://www.champcarstats.com/races/193701.htm
+champ	1935	1938	Ernst von Delius	Эрнст Вон Делиус	DE	Auto Union	3	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Louis Meyer	Луи Мейер	US	Miller	3	http://www.champcarstats.com/races/193701.htm
+champ	1935	1938	Nino Farina	Нино Фарина	IT	Alfa Romeo	3	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Cliff Bergere	Клифф Бергер	US	Stevens	3	http://www.champcarstats.com/races/193701.htm
+champ	1935	1938	Joel Thorne	Джоел Торн	US	Alfa Romeo	3	http://www.champcarstats.com/races/193702.htm
+champ	1935	1938	Billy DeVore	Билли Девор	US	Miller	3	http://www.champcarstats.com/races/193701.htm
+champ	1935	1938	Tony Gulotta	Тони Гулотта	US	Rigling	3	http://www.champcarstats.com/races/193701.htm
+champ	1935	1938	Louis Tomei	Луи Томей	US	Rigling	3	http://www.champcarstats.com/races/193701.htm
+champ	1935	1938	Floyd Roberts	Флойд Роберц	US	Miller	3	http://www.champcarstats.com/races/193701.htm
+champ	1939	1941	Mauri Rose	Маури Роуз	US	Wetteroth	1	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Rex Mays	Рекс Мэйс	US	Stevens	1	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	George Connor	Джордж Коннор	US	Stevens	1	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Al Putnam	Эл Путнам	US	Wetteroth	2	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Emil Andres	Эмил Андрес	US	X	2	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Chet Miller	Чет Миллер	US	X	2	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	George Robson	Джордж Робсон	US	Adams	2	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Overton Phillips	Овертон Филлипс	US	Bugatti	2	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Duke Nalon	Дук Налон	US	Alfa Romeo	2	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Tony Willman	Тони Виллман	US	Weil	2	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Floyd Davis	Флойд Давис	US	Wetteroth	2	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Ted Horn	Тед Хорн	US	Adams	2	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Ralph Hepburn	Ральф Хепбурн	US	Miller	2	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Cliff Bergere	Клифф Бергер	US	Wetteroth	2	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Tony Bettenhausen	Тони Беттенхаузен	US	Lencki	2	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Harry McQuinn	Гарри МакКвинн	US	Alfa Romeo/Weil	2	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Frank Wearne	Фрэнк Вирн	US	Shaw	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Frank McGurk	Фрэнк МакГурк	US	X	3	http://www.champcarstats.com/races/194102.htm
+champ	1939	1941	Paul Russo	Пол Руссо	US	Marchese	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Tommy Hinnershitz	Томми Хиннершитз	US	Adams	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Louis Tomei	Луи Томей	US	Miller FD	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Joie Chitwood	Джой Читвуд	US	Lencki	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Everett Saylor	Эверетт Сейлор	US	Weil	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Wilbur Shaw	Уилбур Шоу	US	Maserati	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Billy DeVore	Билли Девор	US	Stevens	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Russ Snowberger	Русс Сноубергер	US	Snowberger	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Deacon Litz	Дикон Литз	US	Stevens	3	http://www.champcarstats.com/races/194101.htm
+champ	1939	1941	Frank Brisko	Фрэнк Бриско	US	Stevens FD	3	http://www.champcarstats.com/races/194101.htm
+champ	1946	1949	Ted Horn	Тед Хорн	US	Horn	1	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Tony Bettenhausen	Тони Беттенхаузен	US	Stevens	1	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Bill Sheffler	Билл Шеффлер	US	Bromme	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Rex Mays	Рекс Мэйс	US	Kurtis	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Paul Russo	Пол Руссо	US	Olson	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Duke Nalon	Дук Налон	US	Kurtis FD	1	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Joie Chitwood	Джой Читвуд	US	Shaw	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Charles Van Acker	Чарлес Ван Акер	US	Stevens	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Johnny Byrne	Джонни Бирн	US	X	2	http://www.champcarstats.com/races/194807.htm
+champ	1946	1949	Lee Wallard	Ли Валлард	US	Meyer	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Mike Salay	Майк Салей	US	Wetteroth	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Jack McGrath	Джек МакГрат	US	Bromme	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Spider Webb	Спидер Вебб	US	Bromme	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Les Anderson	Лес Андерсон	US	Kurtis	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Billy DeVore	Билли Девор	US	Kurtis 6 Wheel	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Johnny Mantz	Джонни Мантз	US	Kurtis 2000	2	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Hal Robson	Хал Робсон	US	Adams	3	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Mel Hansen	Мел Хансен	US	Adams	3	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Steve Truchan	Стив Тручан	US	X	3	http://www.champcarstats.com/races/194807.htm
+champ	1946	1949	Emil Andres	Эмил Андрес	US	Kurtis 2000	3	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	George Connor	Джордж Коннор	US	Stevens	3	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Mauri Rose	Маури Роуз	US	Deidt FD	3	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Myron Fohr	Мирон Фохр	US	Marchese	3	http://www.champcarstats.com/races/194807.htm
+champ	1946	1949	Bill Holland	Билл Холланд	US	Deidt FD	3	http://www.champcarstats.com/races/194802.htm
+champ	1946	1949	Johnnie Parsons	Джонни Парсонс	US	Kurtis	3	http://www.champcarstats.com/races/194807.htm
+champ	1946	1949	Duke Dinsmore	Дук Динсмор	US	Wetteroth	3	http://www.champcarstats.com/races/194801.htm
+champ	1946	1949	Ted Duncan	Тед Дункан	US	X	3	http://www.champcarstats.com/races/194807.htm
+champ	1946	1949	Mack Hellings	Мак Хеллингс	US	Kurtis 2000	3	http://www.champcarstats.com/races/194802.htm
+champ	1950	1953	Chuck Stevenson	Чак Стевенсон	US	Kurtis 4000	1	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Jim Rathmann	Джим Ратманн	US	Bromme	1	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Bill Schindler	Билл Шиндлер	US	Russo/Nichels	1	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Jimmy Reece	Джимми Рис	US	Kurtis 4000	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Jack McGrath	Джек МакГрат	US	Kurtis 4000	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Bobby Ball	Бобби Балл	US	Kurtis 4000	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Manny Ayulo	Манни Ейуло	US	Lesovsky	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Cliff Griffith	Клифф Гриффит	US	Kurtis 2000	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Bob Scott	Боб Скотт	US	Kurtis 2000	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Bob Sweikert	Боб Свейкерт	US	Kurtis/Wetteroth	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Sam Hanks	Сэм Хэнкс	US	Kurtis 3000	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Paul Russo	Пол Руссо	US	Kurtis	2	http://www.champcarstats.com/races/195207.htm
+champ	1950	1953	Bill Vukovich	Билл Вуковичи	US	Kurtis 500A	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Jim Rigsby	Джим Ригсби	US	Watson	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Henry Banks	Хенри Банкс	US	Lesovsky	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Gene Hartley	Ген Хартлей	US	Kurtis 4000	2	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Joe James	Джо Джеймс	US	Kurtis 4000	3	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Andy Linden	Энди Линден	US	Kurtis 4000	3	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Eddie Johnson	Эдди Джохнсон	US	Trevis	3	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Troy Ruttman	Трой Руттман	US	Kuzma	3	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Mike Nazaruk	Майк Назарук	US	Kurtis/Wetteroth	3	http://www.champcarstats.com/races/195202.htm
+champ	1950	1953	Duane Carter	Дуан Картер	US	Lesovsky	3	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Art Cross	Арт Кросс	US	Kurtis 4000	3	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Jimmy Bryan	Джимми Брайан	US	Kurtis 3000	3	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	George Connor	Джордж Коннор	US	Kurtis 3000	3	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Johnnie Parsons	Джонни Парсонс	US	Kurtis	3	http://www.champcarstats.com/races/195201.htm
+champ	1950	1953	Frank Armi	Фрэнк Арми	US	Ewing	3	http://www.champcarstats.com/races/195207.htm
+champ	1950	1953	George Fonder	Джордж Фондер	US	Silnes/Sherman	3	http://www.champcarstats.com/races/195201.htm
+champ	1954	1955	Jimmy Bryan	Джимми Брайан	US	Kuzma	1	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Bob Sweikert	Боб Свейкерт	US	Watson	1	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Don Freeland	Дон Фриланд	US	Phillips	1	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Johnny Thomson	Джонни Томсон	US	Kuzma	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Pat O'Connor	Пат О’Коннор	US	Templeton	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Ed Elisian	Эд Элисиан	US	Kurtis 4000	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Eddie Russo	Эдди Руссо	US	Blough	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Al Herman	Эл Херман	US	Silnes	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Rodger Ward	Роджер Уорд	US	Trevis	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Duane Carter	Дуан Картер	US	Pawl	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Jimmy Reece	Джимми Рис	US	Kurtis 4000	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Jerry Hoyt	Джерри Хойт	US	Lesovsky	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Al Keller	Эл Келлер	US	Lesovsky	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Tony Bettenhausen	Тони Беттенхаузен	US	Kurtis 500C	2	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Jimmy Davies	Джимми Давис	US	Kurtis 500B	2	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Mike Magill	Майк Магилл	US	Kurtis 4000	2	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Walt Faulkner	Уолт Фолкнер	US	Kurtis 500C	3	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Andy Linden	Энди Линден	US	Kurtis 4000D	3	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Jimmy Daywalt	Джимми Дейвалт	US	Kurtis R	3	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Pat Flaherty	Пат Флахерти	US	Kurtis 500B	3	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Tommy Hinnershitz	Томми Хиннершитз	US	Scopa	3	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Charles Musselman	Чарлес Мусселман	US	Kurtis 2000	3	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Chuck Weyant	Чак Вейант	US	Kurtis 3000D	3	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Jack Turner	Джек Тёрнер	US	Silnes/Sherman	3	http://www.champcarstats.com/races/195503.htm
+champ	1954	1955	Eddie Johnson	Эдди Джохнсон	US	Trevis D	3	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Jim Rathmann	Джим Ратманн	US	Epperly	3	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Cal Niday	Кал Нидей	US	Kurtis 500B	3	http://www.champcarstats.com/races/195501.htm
+champ	1954	1955	Art Cross	Арт Кросс	US	Kurtis 500D	3	http://www.champcarstats.com/races/195501.htm
+champ	1956	1959	Rodger Ward	Роджер Уорд	US	Lesovsky	1	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Len Sutton	Лен Суттон	US	Kuzma D	1	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	George Amick	Джордж Амик	US	Epperly	1	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Tony Bettenhausen	Тони Беттенхаузен	US	Kurtis 4000D	1	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Johnny Thomson	Джонни Томсон	US	Kuzma D	1	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Dempsey Wilson	Демпсей Вилсон	US	Kuzma	2	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Bob Veith	Боб Вейт	US	Kurtis 500G	1	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Eddie Sachs	Эдди Сакс	US	Kuzma	1	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Jim Rathmann	Джим Ратманн	US	Epperly	2	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Jud Larson	Джуд Ларсон	US	Watson	2	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Jack Turner	Джек Тёрнер	US	Lesovsky	2	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Jimmy Reece	Джимми Рис	US	Watson	2	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Johnnie Tolan	Джонни Толан	US	Kuzma	2	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Don Freeland	Дон Фриланд	US	Phillips	2	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	A. J. Foyt	А. Дж. Фойт	US	Kuzma	2	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Ed Elisian	Эд Элисиан	US	Watson	2	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Eddie Johnson	Эдди Джохнсон	US	Kurtis 500G	3	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Joe Barzda	Джо Барзда	US	RussoNichels D	3	http://www.champcarstats.com/races/195807.htm
+champ	1956	1959	Shorty Templeman	Шорти Темплеман	US	Kurtis 500C	3	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Pat O'Connor	Пат О’Коннор	US	Kurtis 500G	3	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Dick Rathmann	Дик Ратманн	US	Watson	3	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Jimmy Bryan	Джимми Брайан	US	Salih	3	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Johnny Boyd	Джонни Бойд	US	Kurtis 500G	3	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Ralph Liguori	Ральф Лигуори	US	Silnes/Sherman D	3	http://www.champcarstats.com/races/195801.htm
+champ	1956	1959	Buzz Barton	Буцц Бартон	US	Pankratz D	3	http://www.champcarstats.com/races/195801.htm
+champ	1956	1959	Chuck Rodee	Чак Роди	US	Kurtis D	3	http://www.champcarstats.com/races/195801.htm
+champ	1956	1959	Bill Cheesbourg	Билл Чисбаург	US	Kurtis 500F	3	http://www.champcarstats.com/races/195802.htm
+champ	1956	1959	Al Keller	Эл Келлер	US	Kurtis 500G	3	http://www.champcarstats.com/races/195802.htm
+champ	1960	1964	Rodger Ward	Роджер Уорд	US	Watson	1	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	A. J. Foyt	А. Дж. Фойт	US	Trevis	1	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Len Sutton	Лен Суттон	US	Watson	1	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Parnelli Jones	Парнелли Джонс	US	Watson	1	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Eddie Sachs	Эдди Сакс	US	Ewing	1	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Bobby Marshman	Бобби Маршман	US	Epperly	1	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Don Branson	Дон Брэнсон	US	Epperly	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Jim McElreath	Джим Макилрит	US	Kurtis	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Jim Hurtubise	Джим Хёртьюбайз	US	Trevis	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Roger McCluskey	Роджер Маккласки	US	Watson	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Bud Tingelstad	Буд Тингелстад	US	Philipp	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Shorty Templeman	Шорти Темплеман	US	Watson	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Dick Rathmann	Дик Ратманн	US	Watson	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Chuck Hulse	Чак Хулс	US	Kurtis 500C	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Don Davis	Дон Давис	US	Lesovsky	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Lloyd Ruby	Ллойд Руби	US	Watson	2	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Ronnie Duman	Ронни Думан	US	Elder	3	http://www.champcarstats.com/races/196207.htm
+champ	1960	1964	Allen Crowe	Аллен Кроу	US	Watson	3	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Chuck Rodee	Чак Роди	US	Christiansen	3	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Troy Ruttman	Трой Руттман	US	Kuzma	3	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Bobby Marvin	Бобби Марвин	US	Meskowski	3	http://www.champcarstats.com/races/196207.htm
+champ	1960	1964	Elmer George	Элмер Джордж	US	Lesovsky	3	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Jack Turner	Джек Тёрнер	US	Kurtis	3	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Bob Veith	Боб Вейт	US	Elder	3	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Jim Rathmann	Джим Ратманн	US	Watson	3	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Johnny Boyd	Джонни Бойд	US	Epperly	3	http://www.champcarstats.com/races/196202.htm
+champ	1960	1964	Bruce Jacobi	Брюс Джакоби	US	Russo/Nichels D	3	http://www.champcarstats.com/races/196201.htm
+champ	1960	1964	Bill Cheesbourg	Билл Чисбаург	US	Kurtis	3	http://www.champcarstats.com/races/196207.htm
+champ	1965	1968	Bobby Unser	Бобби Ансер	US	X	1	http://www.champcarstats.com/races/196607.htm
+champ	1965	1968	Rodger Ward	Роджер Уорд	US	Lola	1	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Gordon Johncock	Гордон Джонкок	US	Gerhardt	1	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Jim McElreath	Джим Макилрит	US	Brabham	1	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Mario Andretti	Марио Андретти	US	Brawner Hawk	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Bud Tingelstad	Буд Тингелстад	US	Trevis FE	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Bobby Grim	Бобби Грим	US	Watson FE	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Don Branson	Дон Брэнсон	US	Gerhardt	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Larry Dickson	Ларри Диксон	US	Meskowski D	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Lloyd Ruby	Ллойд Руби	US	Eagle	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	John Hollansworth	Джон Холлансворт	US	Epperly FE	2	http://www.champcarstats.com/races/196607.htm
+champ	1965	1968	Gary Congdon	Гэри Конгдон	US	Huffaker	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Roger McCluskey	Роджер Маккласки	US	Gerhardt	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Carl Williams	Карл Виллиамс	US	Watson	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	A. J. Foyt	А. Дж. Фойт	US	Lotus	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Ronnie Duman	Ронни Думан	US	Dunlop D	2	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Arnie Knepper	Арни Кнеппер	US	Meskowski D	3	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Billy Foster	Билли Фостер	US	Eisert	3	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Graham Hill	Грэм Хилл	GB	Lola	3	http://www.champcarstats.com/races/196603.htm
+champ	1965	1968	Wes Vandervoort	Вес Вандервурт	US	X	3	http://www.champcarstats.com/races/196607.htm
+champ	1965	1968	Jim Clark	Джим Кларк	GB	Lotus	3	http://www.champcarstats.com/races/196603.htm
+champ	1965	1968	Paul Kleinschmidt	Пол Клейншмидт	US	X	3	http://www.champcarstats.com/races/196607.htm
+champ	1965	1968	Ted Foltz	Тед Фолтз	US	X	3	http://www.champcarstats.com/races/196607.htm
+champ	1965	1968	Orville Nance	Орвилл Нанс	US	Nance	3	http://www.champcarstats.com/races/196607.htm
+champ	1965	1968	Mel Kenyon	Мел Кенион	US	Gerhardt	3	http://www.champcarstats.com/races/196603.htm
+champ	1965	1968	Clyde McFarlin	Клид МакФарлин	US	X	3	http://www.champcarstats.com/races/196607.htm
+champ	1965	1968	Ron Lux	Рон Лукс	US	Kuzma FE	3	http://www.champcarstats.com/races/196602.htm
+champ	1965	1968	Jackie Stewart	Джеки Стюарт	GB	Lola	3	http://www.champcarstats.com/races/196603.htm
+champ	1969	1972	Mario Andretti	Марио Андретти	US	Brawner Hawk	1	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Al Unser	Эл Ансер	US	Colt	1	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Bobby Unser	Бобби Ансер	US	Eagle	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Gordon Johncock	Гордон Джонкок	US	Gerhardt	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Mike Mosley	Майк Мослей	US	Watson	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Johnny Rutherford	Джонни Резерфорд	US	Eagle	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Dick Simon	Дик Симон	US	Vollstedt	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Gary Bettenhausen	Гэри Беттенхаузен	US	Gerhardt	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Bill Simpson	Билл Симпсон	US	Cheetah	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Steve Krisiloff	Стив Крисилофф	US	Gerhardt	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Darrell Dockery	Даррелл Докери	US	Gerhardt	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Lloyd Ruby	Ллойд Руби	US	Laycock	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	A. J. Foyt	А. Дж. Фойт	US	Coyote	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Wally Dallenbach	Уолли Дальенбах	US	Eagle	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Bentley Warren	Бентлей Варрен	US	Finley	2	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Max Dudley	Макс Дудлей	US	Gerhardt	2	http://www.champcarstats.com/races/197002.htm
+champ	1969	1972	Billy Vukovich, Jr.	Билли Вуковичи-мл.	US	Morris	3	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	John Mahler	Джон Махлер	US	Eagle	3	http://www.champcarstats.com/races/197002.htm
+champ	1969	1972	Jerry Karl	Джерри Карл	US	Gerhardt	3	http://www.champcarstats.com/races/197002.htm
+champ	1969	1972	Ludwig Heimrath	Людвиг Хеймрат	CA	Eisert	3	http://www.champcarstats.com/races/197002.htm
+champ	1969	1972	Jerry Grant	Джерри Грант	US	Eagle	3	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Art Pollard	Арт Поллард	US	King	3	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Joe Leonard	Джо Леонард	US	Colt	3	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Dan Gurney	Дэн Гёрни	US	Eagle	3	http://www.champcarstats.com/races/197002.htm
+champ	1969	1972	Roger McCluskey	Роджер Маккласки	US	Scorpion	3	http://www.champcarstats.com/races/197005.htm
+champ	1969	1972	Jim McElreath	Джим Макилрит	US	Gerhardt	3	http://www.champcarstats.com/races/197003.htm
+champ	1969	1972	Bruce Jacobi	Брюс Джакоби	US	Gerhardt	3	http://www.champcarstats.com/races/197002.htm
+champ	1969	1972	John Cannon	Джон Каннон	CA	Vollstedt	3	http://www.champcarstats.com/races/197002.htm
+champ	1973	1976	Johnny Rutherford	Джонни Резерфорд	US	McLaren	1	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Jimmy Caruthers	Джимми Карутерс	US	Eagle	1	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Steve Krisiloff	Стив Крисилофф	US	Eagle	1	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Al Unser	Эл Ансер	US	Eagle	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	John Martin	Джон Мартин	US	McLaren	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Jerry Karl	Джерри Карл	US	Eagle	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Bob Harkey	Боб Харкей	US	Kenyon	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Salt Walther	Салт Валтер	US	McLaren	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Mario Andretti	Марио Андретти	US	Eagle	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	George Snider	Джордж Снидер	US	Atlanta	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Gary Bettenhausen	Гэри Беттенхаузен	US	McLaren	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Bill Simpson	Билл Симпсон	US	Eagle	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Bobby Unser	Бобби Ансер	US	Eagle	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Billy Vukovich, Jr.	Билли Вуковичи-мл.	US	Eagle	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Gordon Johncock	Гордон Джонкок	US	Eagle	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Jim McElreath	Джим Макилрит	US	Eagle	2	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Lloyd Ruby	Ллойд Руби	US	Eagle	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Pancho Carter	Панчо Картер	US	Eagle	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Jerry Grant	Джерри Грант	US	Eagle	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Wally Dallenbach	Уолли Дальенбах	US	Eagle	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Tom Bigelow	Том Бигелоу	US	Vollstedt	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Tom Sneva	Том Снева	US	King	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	A. J. Foyt	А. Дж. Фойт	US	Coyote	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Roger McCluskey	Роджер Маккласки	US	Riley	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Jan Opperman	Ян Опперман	US	Parnelli	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Mike Mosley	Майк Мослей	US	Eagle	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Jim Hurtubise	Джим Хёртьюбайз	US	McLaren	3	http://www.champcarstats.com/races/197406.htm
+champ	1973	1976	Dick Simon	Дик Симон	US	Eagle	3	http://www.champcarstats.com/races/197406.htm
+champ	1977	1978	A. J. Foyt	А. Дж. Фойт	US	Coyote	1	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Johnny Rutherford	Джонни Резерфорд	US	McLaren	1	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Tom Sneva	Том Снева	US	McLaren	1	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Gary Bettenhausen	Гэри Беттенхаузен	US	King	1	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Al Unser	Эл Ансер	US	Parnelli	1	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Roger McCluskey	Роджер Маккласки	US	Lightning	1	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Wally Dallenbach	Уолли Дальенбах	US	Wildcat	2	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Tom Bigelow	Том Бигелоу	US	Eagle	2	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Danny Ongais	Дэнни Онгаис	US	Parnelli	2	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Gordon Johncock	Гордон Джонкок	US	Wildcat	2	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Billy Vukovich, Jr.	Билли Вуковичи-мл.	US	Coyote	2	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Todd Gibson	Тодд Гибсон	US	Eagle	2	http://www.champcarstats.com/races/197708.htm
+champ	1977	1978	Mike Mosley	Майк Мослей	US	Lightning	2	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Salt Walther	Салт Валтер	US	McLaren	2	http://www.champcarstats.com/races/197708.htm
+champ	1977	1978	Dick Simon	Дик Симон	US	Lightning	2	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Vern Schuppan	Верн Шуппан	AU	Eagle	2	http://www.champcarstats.com/races/197708.htm
+champ	1977	1978	Steve Krisiloff	Стив Крисилофф	US	Eagle	3	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Spike Gehlhausen	Спик Гехлхосен	US	Rascar	3	http://www.champcarstats.com/races/197708.htm
+champ	1977	1978	Pancho Carter	Панчо Картер	US	Eagle	3	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Cliff Hucul	Клифф Хукул	US	McLaren	3	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Bobby Unser	Бобби Ансер	US	Lightning	3	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Al Loquasto	Эл Локвасто	US	McLaren	3	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Johnny Parsons	Джонни Парсонс	US	Wildcat	3	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Jerry Grant	Джерри Грант	US	Eagle	3	http://www.champcarstats.com/races/197708.htm
+champ	1977	1978	Lee Kunzman	Ли Кунзман	US	Eagle	3	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Ed Crombie	Эд Кромби	US	Eagle	3	http://www.champcarstats.com/races/197708.htm
+champ	1977	1978	Jerry Sneva	Джерри Снева	US	McLaren	3	http://www.champcarstats.com/races/197705.htm
+champ	1977	1978	Bill Puterbaugh	Билл Путербо	US	Eagle	3	http://www.champcarstats.com/races/197705.htm
+champ	1979	1983	Tom Sneva	Том Снева	US	March 82C	1	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Rick Mears	Рик Мирс	US	Penske PC-10	1	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Mario Andretti	Марио Андретти	US	Wildcat 8B	1	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Gordon Johncock	Гордон Джонкок	US	Wildcat 8B	1	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Kevin Cogan	Кевин Коган	US	Penske PC-10	1	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Roger Mears	Роджер Мирс	US	Penske PC-7	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Bill Alsup	Билл Алсуп	US	Penske PC-9C	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Pancho Carter	Панчо Картер	US	March 82X	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Herm Johnson	Херм Джохнсон	US	Eagle 81	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Josele Garza	Джосел Гарза	MX	March 81C	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Geoff Brabham	Геофф Брэбем	AU	March 81C	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Tony Bettenhausen, Jr.	Тони Беттенхаузен-мл.	US	March 82C	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Bobby Rahal	Бобби Рахал	US	March 82C	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Howdy Holmes	Хоуди Холмес	US	March 82C	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Johnny Rutherford	Джонни Резерфорд	US	March 82C	2	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Al Unser	Эл Ансер	US	Longhorn LR-03	2	http://www.champcarstats.com/races/198202.htm
+champ	1979	1983	Danny Sullivan	Дэнни Салливан	US	March 82C	3	http://www.champcarstats.com/races/198202.htm
+champ	1979	1983	Mike Mosley	Майк Мослей	US	March 82C	3	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Jim Hickman	Джим Хикман	US	March 81C	3	http://www.champcarstats.com/races/198202.htm
+champ	1979	1983	Gordon Smiley	Гордон Смилей	US	March 81C	3	http://www.champcarstats.com/races/198202.htm
+champ	1979	1983	Chip Mead	Чип Мид	US	Eagle 81	3	http://www.champcarstats.com/races/198201.htm
+champ	1979	1983	Hurley Haywood	Херли Хэйвуд	US	March 82C	3	http://www.champcarstats.com/races/198201.htm
+champ	1979	1983	Phil Krueger	Фил Круегер	US	Eagle	3	http://www.champcarstats.com/races/198202.htm
+champ	1979	1983	Gary Bettenhausen	Гэри Беттенхаузен	US	March 82C	3	http://www.champcarstats.com/races/198206.htm
+champ	1979	1983	Héctor Rebaque	Хектор Ребакв	MX	March 82C	3	http://www.champcarstats.com/races/198202.htm
+champ	1979	1983	Pat Bedard	Пат Бедард	US	Penske PC-7	3	http://www.champcarstats.com/races/198202.htm
+champ	1979	1983	Scott Brayton	Скотт Брейтон	US	Wildcat	3	http://www.champcarstats.com/races/198201.htm
+champ	1979	1983	Dick Simon	Дик Симон	US	Watson	3	http://www.champcarstats.com/races/198206.htm
+champ	1984	1988	Bobby Rahal	Бобби Рахал	US	March 86C	1	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Michael Andretti	Майкл Андретти	US	March 86C	1	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Johnny Rutherford	Джонни Резерфорд	US	March 86C	1	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Kevin Cogan	Кевин Коган	US	March 86C	1	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Al Unser, Jr.	Эл Ансер-мл.	US	Lola T8600	1	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Josele Garza	Джосел Гарза	MX	March 86C	1	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Rick Mears	Рик Мирс	US	March 86C	1	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Geoff Brabham	Геофф Брэбем	AU	Lola T8600	1	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Tom Sneva	Том Снева	US	March 86C	2	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Raúl Boesel	Рол Боесел	BR	Lola T8600	2	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Mario Andretti	Марио Андретти	US	Lola T8600	2	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Roberto Moreno	Роберто Морено	BR	Lola T8600	2	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Emerson Fittipaldi	Эмерсон Фиттипальди	BR	March 86C	2	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Danny Sullivan	Дэнни Салливан	US	March 86C	2	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Randy Lanier	Ранди Ланье	US	March 86C	2	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Arie Luyendyk	Ари Лёйендейк	NL	Lola T8600	2	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Ed Pimm	Эд Пимм	US	March 86C	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Pancho Carter	Панчо Картер	US	Lola T8600	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Roberto Guerrero	Роберто Гуерреро	CO	March 86C	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Jacques Villeneuve	Джакквес Вильнёв	CA	March 86C	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	A. J. Foyt	А. Дж. Фойт	US	March 86C	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Gary Bettenhausen	Гэри Беттенхаузен	US	March 86C	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Scott Brayton	Скотт Брейтон	US	March 86C	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Al Unser	Эл Ансер	US	Penske PC-15	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Johnny Parsons	Джонни Парсонс	US	March 86C	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	George Snider	Джордж Снидер	US	March 86C	3	http://www.champcarstats.com/races/198603.htm
+champ	1984	1988	Spike Gehlhausen	Спик Гехлхосен	US	Lola T900	3	http://www.champcarstats.com/races/198609.htm
+champ	1984	1988	Randy Lewis	Ранди Левис	US	Lola T8600	3	http://www.champcarstats.com/races/198602.htm
+champ	1989	1992	Arie Luyendyk	Ари Лёйендейк	NL	Lola T9000	1	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Al Unser, Jr.	Эл Ансер-мл.	US	Lola T9000	1	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Bobby Rahal	Бобби Рахал	US	Lola T9000	1	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Emerson Fittipaldi	Эмерсон Фиттипальди	BR	Penske PC-19	1	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Michael Andretti	Майкл Андретти	US	Lola T9000	1	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Eddie Cheever	Эдди Чивер	US	Penske PC-18	1	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Danny Sullivan	Дэнни Салливан	US	Penske PC-19	1	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Rick Mears	Рик Мирс	US	Penske PC-19	2	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Mario Andretti	Марио Андретти	US	Lola T9000	2	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	A. J. Foyt	А. Дж. Фойт	US	Lola T9000	2	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Scott Brayton	Скотт Брейтон	US	Lola T9000	2	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Didier Theys	Дидир Тейс	BE	Penske PC-18	2	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Dominic Dobson	Доминик Добсон	US	Lola T9000	2	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Raúl Boesel	Рол Боесел	BR	Lola T8900	2	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Scott Goodyear	Скотт Гудиир	CA	Lola T8900	2	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Teo Fabi	Тео Фаби	IT	March 90P	2	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	John Andretti	Джон Андретти	US	March 90P	3	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Randy Lewis	Ранди Левис	US	Penske PC-17	3	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Dean Hall	Дин Халл	US	Lola T9000	3	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Roberto Guerrero	Роберто Гуерреро	CO	March 90CA	3	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Jon Beekhuis	Джон Бихуис	US	Lola T8800	3	http://www.champcarstats.com/races/199009.htm
+champ	1989	1992	Pancho Carter	Панчо Картер	US	Lola T9000	3	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Willy T. Ribbs	Вилли Т. Риббс	US	Lola T8900	3	http://www.champcarstats.com/races/199009.htm
+champ	1989	1992	Guido Daccò	Гуидо Дакко	US	Lola T8900	3	http://www.champcarstats.com/races/199009.htm
+champ	1989	1992	Tony Bettenhausen, Jr.	Тони Беттенхаузен-мл.	US	Lola T8900	3	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Kevin Cogan	Кевин Коган	US	Penske PC-18	3	http://www.champcarstats.com/races/199003.htm
+champ	1989	1992	Mike Groff	Майк Грофф	US	Lola T9000	3	http://www.champcarstats.com/races/199009.htm
+champ	1989	1992	Tero Palmroth	Теро Палмрот	FI	Lola T9000	3	http://www.champcarstats.com/races/199003.htm
+champ	1993	1996	Al Unser, Jr.	Эл Ансер-мл.	US	Penske PC-23	1	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Michael Andretti	Майкл Андретти	US	Reynard 94I	1	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Emerson Fittipaldi	Эмерсон Фиттипальди	BR	Penske PC-23	1	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Jacques Villeneuve	Джакквес Вильнёв	CA	Reynard 94I	1	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Bobby Rahal	Бобби Рахал	US	Lola T9400	1	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Nigel Mansell	Найджел Мэнселл	GB	Lola T9400	1	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Jimmy Vasser	Джимми Вассер	US	Reynard 94I	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Stefan Johansson	Стефан Джоханссон	SE	Penske PC-22	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Mario Andretti	Марио Андретти	US	Lola T9400	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Robby Gordon	Робби Гордон	US	Lola T9400	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Paul Tracy	Пол Трейси	CA	Penske PC-23	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Mike Groff	Майк Грофф	US	Lola T9400	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Teo Fabi	Тео Фаби	IT	Reynard 94I	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Raúl Boesel	Рол Боесел	BR	Lola T9400	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Scott Sharp	Скотт Шарп	US	Lola T9400	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Adrián Fernández	Адриан Фернандез	MX	Reynard 94I	2	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Scott Goodyear	Скотт Гудиир	CA	Lola T9400	3	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Mauricio Gugelmin	Морисио Гугелмин	BR	Reynard 94I	3	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Dominic Dobson	Доминик Добсон	US	Lola T9400	3	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Hiro Matsushita	Хиро Мацушита	JP	Lola T9400	3	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Marco Greco	Марко Греко	BR	Lola T9400	3	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Arie Luyendyk	Ари Лёйендейк	NL	Lola T9400	3	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Brian Till	Бриан Тилл	US	Lola T9300	3	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	John Paul, Jr.	Джон Пол-мл.	US	Lola T9300	3	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Willy T. Ribbs	Вилли Т. Риббс	US	Lola T9400	3	http://www.champcarstats.com/races/199409.htm
+champ	1993	1996	Andrea Montermini	Андри Монтермини	IT	Lola T9300	3	http://www.champcarstats.com/races/199409.htm
+champ	1993	1996	Eddie Cheever	Эдди Чивер	US	Lola T9300	3	http://www.champcarstats.com/races/199404.htm
+champ	1993	1996	Bryan Herta	Брайан Херта	US	Lola T9400	3	http://www.champcarstats.com/races/199404.htm
+champ	1997	1999	Alex Zanardi	Алекс Занарди	IT	Reynard 98I	1	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Michael Andretti	Майкл Андретти	US	Swift	1	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Adrián Fernández	Адриан Фернандез	MX	Reynard 98i	1	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Al Unser, Jr.	Эл Ансер-мл.	US	Penske PC-27	1	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Greg Moore	Грег Мур	CA	Reynard 98i	1	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Dario Franchitti	Дарио Франкитти	GB	Reynard 98i	1	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Gil de Ferran	Гил Де Ферран	BR	Reynard 98i	1	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Scott Pruett	Скотт Пруетт	US	Reynard 98i	2	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Christian Fittipaldi	Чристиан Фиттипальди	BR	Swift	2	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Paul Tracy	Пол Трейси	CA	Reynard 98i	2	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Tony Kanaan	Тони Канаан	BR	Reynard 98i	2	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Jimmy Vasser	Джимми Вассер	US	Reynard 98i	2	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Bobby Rahal	Бобби Рахал	US	Reynard 98i	2	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Bryan Herta	Брайан Херта	US	Reynard 98i	2	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Patrick Carpentier	Патрик Карпентир	CA	Reynard 98i	2	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	André Ribeiro	Андр Рибейро	BR	Penske	2	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Mark Blundell	Марк Блунделл	GB	Reynard 98i	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Mauricio Gugelmin	Морисио Гугелмин	BR	Reynard 98i	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Helio Castroneves	Хелио Кастроневес	BR	Reynard 98i	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Max Papis	Макс Папис	IT	Reynard 98i	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Richie Hearn	Ричи Хирн	US	Swift	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	J. J. Lehto	Дж. Дж. Лехто	FI	Reynard 98i	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Alex Barron	Алекс Баррон	US	Reynard 98i	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Arnd Meier	Арнд Мейер	DE	Lola	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	P. J. Jones	П. Дж. Джонс	US	Reynard 98i	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Michel Jourdain, Jr.	Мичел Джаурдэйн-мл.	MX	Reynard 98i	3	http://www.champcarstats.com/races/199810.htm
+champ	1997	1999	Roberto Moreno	Роберто Морено	BR	Reynard 98i	3	http://www.champcarstats.com/races/199802.htm
+champ	1997	1999	Hiro Matsushita	Хиро Мацушита	JP	Reynard 98i	3	http://www.champcarstats.com/races/199802.htm
+canam	1966	1967	Pedro Rodriguez	Педро Родригуез	MX	Ferrari	1	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	John Surtees	Джон Сёртис	GB	Lola	2	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	George Follmer	Джордж Фоллмер	US	Lola	2	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Skip Scott	Скип Скотт	US	McLaren	2	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Bud Morley	Буд Морлей	US	McLaren	2	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	John Cannon	Джон Каннон	CA	McLaren	2	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Mike Goth	Майк Гот	US	McLaren	2	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Masten Gregory	Мастен Грегори	US	McLaren	2	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Lothar Motschenbacher	Лотар Мотшенбахер	DE	McLaren	2	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Dan Gurney	Дэн Гёрни	US	Lola	2	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Chris Amon	Чрис Амон	NZ	McLaren	3	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Bruce McLaren	Брюс Макларен	NZ	McLaren	3	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Mark Donohue	Марк Донохью	US	Lola	3	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Chuck Parsons	Чак Парсонс	US	McLaren	3	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1966	1967	Sam Posey	Сэм Позей	US	McLaren	3	https://www.racingsportscars.com/results/Bridgehampton-1966-09-18.html
+canam	1968	1969	Chuck Parsons	Чак Парсонс	US	Lola	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Brian O'Neil	Бриан О’Нейл	US	Lola	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Jerry Hansen	Джерри Хансен	US	McLaren	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Denny Hulme	Денни Халм	NZ	McLaren	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Bruce McLaren	Брюс Макларен	NZ	McLaren	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Mark Donohue	Марк Донохью	US	McLaren	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Peter Revson	Питер Ревсон	US	McLaren	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Lothar Motschenbacher	Лотар Мотшенбахер	DE	McLaren	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	George Eaton	Джордж Итон	CA	McLaren	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Sam Posey	Сэм Позей	US	Caldwell	2	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Brett Lunger	Бретт Лунгер	US	Lola	3	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Skip Scott	Скип Скотт	US	Lola	3	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Ed Leslie	Эд Лесли	US	Lola	3	https://www.racingsportscars.com/results/Laguna_Seca-1968-10-13.html
+canam	1968	1969	Gary Wilson	Гэри Вилсон	US	McLaren	3	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1968	1969	Mario Andretti	Марио Андретти	US	Lola	3	https://www.racingsportscars.com/results/Road_America-1968-09-01.html
+canam	1970	1971	Tony Dean	Тони Дин	GB	Porsche	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Graeme Lawrence	Граем Лоренс	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Ron Goldleaf	Рон Голдлиф	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Bob Nagel	Боб Нагел	US	Lola	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Peter Revson	Питер Ревсон	US	Lola	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Oscar Koveleski	Оскар Ковелески	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Leonard Janke	Леонард Джанк	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	George Eaton	Джордж Итон	CA	BRM	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Denny Hulme	Денни Халм	NZ	McLaren	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Roger McCaig	Роджер МакКэйг	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Gordon Dewar	Гордон Девар	CA	McLaren	3	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Dave Causey	Дэйв Косей	US	Lola	3	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Dick Durant	Дик Дурант	US	Lola	3	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Rainer Brezinka	Рэйнер Брезинка	DE	McLaren	3	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1970	1971	Lothar Motschenbacher	Лотар Мотшенбахер	DE	McLaren	3	https://www.racingsportscars.com/results/Mosport-1970-06-14.html
+canam	1972	1973	Jackie Oliver	Джеки Оливер	GB	Shadow	1	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Gregg Young	Грегг Йаунг	US	McLaren	1	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Peter Revson	Питер Ревсон	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	John Cordts	Джон Кордц	US	Lola	2	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Lothar Motschenbacher	Лотар Мотшенбахер	DE	McLaren	2	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Roger McCaig	Роджер МакКэйг	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Peter Gregg	Питер Грегг	US	Porsche	2	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Dick Durant	Дик Дурант	US	Lola	2	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Denny Hulme	Денни Халм	NZ	McLaren	2	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Milt Minter	Милт Минтер	US	Porsche	2	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Steve Durst	Стив Дурст	US	McLaren	3	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Gordon Dewar	Гордон Девар	CA	McLaren	3	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Charlie Kemp	Чарли Кемп	US	Lola	3	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Bob Nagel	Боб Нагел	US	Lola	3	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1972	1973	Jim Butcher	Джим Бучер	US	Lola	3	https://www.racingsportscars.com/results/Mosport-1972-06-11.html
+canam	1974	1976	George Follmer	Джордж Фоллмер	US	Shadow	1	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	John Cordts	Джон Кордц	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	Lothar Motschenbacher	Лотар Мотшенбахер	DE	McLaren	2	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	Bob Lazier	Боб Лазир	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	Gene Fisher	Ген Фишер	US	Lola	2	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	John Gunn	Джон Гунн	US	Lola	2	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	Jackie Oliver	Джеки Оливер	GB	Shadow	2	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	Scooter Patrick	Скутер Патрик	US	McLaren	2	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	Bob Nagel	Боб Нагел	US	Lola	2	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	David Saville-Peck	Давид Савилл-Пек	US	Costello	2	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	Bill Cuddy	Билл Кудди	US	McLaren	3	https://www.racingsportscars.com/results/Mid-Ohio-1974-08-11.html
+canam	1974	1976	Herbert Müller	Херберт Муллер	US	Ferrari	3	https://www.racingsportscars.com/results/Mid-Ohio-1974-08-11.html
+canam	1974	1976	Elliot Forbes-Robinson	Эллиот Форбес-Робинсон	US	McLaren	3	https://www.racingsportscars.com/results/Mosport-1974-06-16.html
+canam	1974	1976	Charles Bartlebaugh	Чарлес Бартлебо	US	McLaren	3	https://www.racingsportscars.com/results/Mid-Ohio-1974-08-11.html
+canam	1974	1976	Mike Brockman	Майк Брокман	US	McLaren	3	https://www.racingsportscars.com/results/Mid-Ohio-1974-08-11.html
+canam	1977	1979	John Gunn	Джон Гунн	US	Lola	1	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Horst Kroll	Хорст Кролл	US	Lola	1	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Bob Nagel	Боб Нагел	US	Lola	2	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	S. Peter Smith	С. Питер Смит	US	Chevron	2	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Dave Johnson	Дэйв Джохнсон	US	Lola	2	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	T. Patrick McGonegle	Т. Патрик МакГонегл	US	Chevron	2	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Tom Klausler	Том Клослер	US	Schkee	2	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Tom Klausler	Том Клослер	US	Lola	2	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Peter Gethin	Питер Гетин	GB	Lola	2	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Elliott Forbes-Robinson	Эллиот Форбес-Робинсон	US	Lola	2	http://www.ultimateracinghistory.com/race.php?raceid=10990
+canam	1977	1979	Elliott Forbes-Robinson	Эллиот Форбес-Робинсон	US	Spyder	2	http://www.ultimateracinghistory.com/race.php?raceid=10990
+canam	1977	1979	Dean Dietrich	Дин Дитрич	US	Lola	2	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Leonard Janke	Леонард Джанк	US	McLaren	3	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Brian Burgess	Бриан Бургесс	US	Chevron	3	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Patrick Tambay	Патрик Тамбей	US	Lola	3	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	George Follmer	Джордж Фоллмер	US	Lola	3	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1977	1979	Tex Arnold	Текс Арнолд	US	Lola	3	https://www.racingsportscars.com/results/Road_America-1977-07-24.html
+canam	1980	1982	Danny Sullivan	Дэнни Салливан	US	March	1	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Jim Trueman	Джим Труеман	US	Ralt	2	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Patrick Tambay	Патрик Тамбей	US	Lola	1	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Bertil Roos	Бертил Рус	US	Marguey	1	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Al Holbert	Эл Холберт	US	Holbert	2	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Horst Kroll	Хорст Кролл	US	Lola	2	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	John Morton	Джон Мортон	US	Lola	2	http://www.ultimateracinghistory.com/race.php?raceid=11437
+canam	1980	1982	Al Unser Jr.	Эл Ансер-мл.	US	Lola	2	http://www.ultimateracinghistory.com/race.php?raceid=11437
+canam	1980	1982	Stephen South	Стефен Саут	US	Lola	2	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Elliott Forbes-Robinson	Эллиот Форбес-Робинсон	US	Lola	2	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Geoff Brabham	Геофф Брэбем	AU	Lola	3	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Bobby Rahal	Бобби Рахал	US	Prophet	3	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Bobby Brown	Бобби Броун	US	Lola	3	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1980	1982	Rex Ramsey	Рекс Рамсей	US	Lola	3	http://www.ultimateracinghistory.com/race.php?raceid=11437
+canam	1980	1982	Ricardo Londoño Bridge	Рикардо Лондоно Бридг	US	Lola	3	http://www.ultimateracinghistory.com/race.php?raceid=11354
+canam	1983	1986	Horst Kroll	Хорст Кролл	US	Lola	1	http://www.ultimateracinghistory.com/race.php?raceid=11574
+canam	1983	1986	Bill Tempero	Билл Темперо	US	Longhorn	2	http://www.ultimateracinghistory.com/race.php?raceid=11574
+canam	1983	1986	Bill Tempero	Билл Темперо	US	Theodore	2	http://www.ultimateracinghistory.com/race.php?raceid=11574
+canam	1983	1986	Randy Zimmer	Ранди Зиммер	US	Rondel	2	http://www.ultimateracinghistory.com/race.php?raceid=11574
+canam	1983	1986	Jeremy Hill	Джереми Хилл	US	March	2	http://www.ultimateracinghistory.com/race.php?raceid=11574
+canam	1983	1986	Lou Sell	Лау Селл	US	March	1	http://www.ultimateracinghistory.com/race.php?raceid=11574
+canam	1983	1986	Mauro Lanaro	Моро Ланаро	US	March	1	http://www.ultimateracinghistory.com/race.php?raceid=11572
+canam	1983	1986	John Macaluso	Джон МакАлусо	US	Lola	2	http://www.ultimateracinghistory.com/race.php?raceid=11519
+canam	1983	1986	Dennis Ehrie	Деннис Эхри	US	Brabham	2	http://www.ultimateracinghistory.com/race.php?raceid=11574
+canam	1983	1986	Mike Engstrand	Майк Энгстранд	US	March	2	http://www.ultimateracinghistory.com/race.php?raceid=11521
+canam	1983	1986	Rick Miaskiewicz	Рик Миаскивикз	US	Frissbee	2	http://www.ultimateracinghistory.com/race.php?raceid=11574
+canam	1983	1986	Michael Roe	Майкл Ро	US	VDS	3	http://www.ultimateracinghistory.com/race.php?raceid=11519
+canam	1983	1986	Kim Campbell	Ким Кампбелл	US	March	3	http://www.ultimateracinghistory.com/race.php?raceid=11519
+canam	1983	1986	Al Lamb	Эл Ламб	US	Frissbee	3	http://www.ultimateracinghistory.com/race.php?raceid=11705
+canam	1983	1986	Eddie Wachs	Эдди Вачс	US	Toleman	3	http://www.ultimateracinghistory.com/race.php?raceid=11519
+canam	1983	1986	Ron Canizares	Рон Канизарес	US	March	3	http://www.ultimateracinghistory.com/race.php?raceid=11519
+imsa	1973	1977	Hurley Haywood	Херли Хэйвуд	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Michael Keyser	Майкл Кейсер	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Michael Keyser	Майкл Кейсер	US	Chevrolet	1	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	George Dyer	Джордж Диер	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Phil Currin	Фил Куррин	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Peter Gregg	Питер Грегг	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Al Holbert	Эл Холберт	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10916
+imsa	1973	1977	John Greenwood	Джон Гринвуд	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Bob Bergstrom	Боб Бергстром	US	Porsche	2	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Tom Nehl	Том Нехл	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Hugh Kleinpeter	Ху Клейнпетер	US	Ford	2	http://www.ultimateracinghistory.com/race.php?raceid=10916
+imsa	1973	1977	Dale Kreider	Дал Крейдер	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10916
+imsa	1973	1977	Herb Jones Jr.	Херб Джонс-мл.	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10916
+imsa	1973	1977	Sam Posey	Сэм Позей	US	Datsun	3	http://www.ultimateracinghistory.com/race.php?raceid=10915
+imsa	1973	1977	Rusty Bond	Русти Бонд	US	Porsche	3	http://www.ultimateracinghistory.com/race.php?raceid=10915
+imsa	1973	1977	Dave White	Дэйв Вхит	US	Porsche	3	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Gene Felton	Ген Фелтон	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10871
+imsa	1973	1977	Danny Ongais	Дэнни Онгаис	US	Porsche	3	http://www.ultimateracinghistory.com/race.php?raceid=10974
+imsa	1973	1977	Carl Shafer	Карл Шафер	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10915
+imsa	1978	1981	Don Devendorf	Дон Девендорф	US	Datsun	1	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Bob Bergstrom	Боб Бергстром	US	Mazda	1	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Dennis Aase	Деннис Аас	US	Porsche	1	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Dave White	Дэйв Вхит	US	BMW	1	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Bill Koll	Билл Колл	US	Porsche	2	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Sam Posey	Сэм Позей	US	Datsun	1	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Walt Bohren	Уолт Бохрен	US	Mazda	2	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Frank Leary	Фрэнк Лири	US	Datsun	2	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Jeff Kline	Джефф Клин	US	Mazda	2	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Jim Fitzgerald	Джим Фитзгералд	US	Datsun	2	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Wayne Baker	Уэйн Бакер	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Roger Mandeville	Роджер Мандевилл	US	Mazda	3	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Casey Mollett	Касей Моллетт	US	Datsun	3	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	George Drolsom	Джордж Дролсом	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Rusty Bond	Русти Бонд	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Yoshimi Katayama	Йошими Катейама	JP	Mazda	3	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Paul Newman	Пол Невман	US	Datsun	3	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1978	1981	Rodd Harrison	Родд Харрисон	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1979.html
+imsa	1982	1985	Roger Mandeville	Роджер Мандевилл	US	Mazda	1	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Charles Morgan	Чарлес Морган	US	Datsun	2	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Jim Downing	Джим Доунинг	US	Mazda	1	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Dennis Aase	Деннис Аас	US	Toyota	2	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Tico Almeida	Тико Алмейда	US	Ford	2	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Joe Varde	Джо Вард	US	Mazda	2	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Al Levenson	Эл Левенсон	US	Chevrolet	2	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Logan Blackburn	Логан Блакбурн	US	Datsun	2	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	John Paul Jr.	Джон Пол-мл.	US	Porsche	2	http://www.ultimateracinghistory.com/race.php?raceid=11414
+imsa	1982	1985	George Alderman	Джордж Алдерман	US	Datsun	2	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Tony Garcia	Тони Гарсиа	US	BMW	3	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Jack Dunham	Джек Дунхам	US	Mazda	3	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Kikos Fonseca	Кикос Фонсека	CR	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Ernesto Soto	Эрнесто Сото	VE	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Bob Leitzinger	Боб Лейтцингер	US	Datsun	3	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Phil Currin	Фил Куррин	US	Chevrolet	3	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Lloyd Frink	Ллойд Фринк	US	Chevrolet	3	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1982	1985	Bob Raub	Боб Роб	US	Pontiac	3	https://www.classicscars.com/wspr/results/imsa/imsagt1983.html
+imsa	1986	1989	Scott Pruett	Скотт Пруетт	US	Ford	1	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Bob Earl	Боб Ирл	US	Pontiac	1	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Amos Johnson	Амос Джохнсон	US	Mazda	1	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Terry Visger	Терри Висгер	US	Pontiac	1	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Bruce Jenner	Брюс Дженнер	US	Ford	1	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Roger Mandeville	Роджер Мандевилл	US	Mazda	1	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Tom Kendall	Том Кендалл	US	Mazda	2	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Jack Baldwin	Джек Балдвин	US	Chevrolet	2	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Al Bacon	Эл Бакон	US	Mazda	2	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Tommy Riggins	Томми Риггинс	US	Pontiac	2	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Dick Murray	Дик Муррей	US	Pontiac	3	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Dennis Aase	Деннис Аас	US	Toyota	3	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Dick Greer	Дик Грир	US	Mazda	3	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Chester Vincentz	Честер Винсентз	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Paul Gentilozzi	Пол Джентилоцци	US	Oldsmobile	3	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Bob Leitzinger	Боб Лейтцингер	US	Nissan	3	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	George Alderman	Джордж Алдерман	US	Nissan	3	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1986	1989	Paul Romano	Пол Романо	US	Mazda	3	https://www.classicscars.com/wspr/results/imsa/imsagt1986.html
+imsa	1990	1993	David Loring	Давид Лоринг	US	Nissan	2	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Bob Leitzinger	Боб Лейтцингер	US	Nissan	2	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Steve Millen	Стив Миллен	NZ	Nissan	1	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Pete Halsmer	Пет Халсмер	US	Mazda	1	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Dorsey Schroeder	Дорсей Шрёдер	US	Mercury	1	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Robby Gordon	Робби Гордон	US	Mercury	1	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Jeremy Dale	Джереми Дал	CA	Nissan	2	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	John Finger	Джон Фингер	US	Mazda	2	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Don Knowles	Дон Кноулес	US	Dodge	2	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Lance Stewart	Ланс Стюарт	US	Mazda	2	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Dan Osterholt	Дэн Остерхолт	US	Chevrolet	3	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Stu Hayner	Сту Хейнер	US	Dodge	3	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Anthony Puleo	Антони Пулео	US	Chevrolet	3	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Mark Porcaro	Марк Поркаро	US	Chevrolet	3	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Kent Painter	Кент Пэйнтер	US	Chevrolet	3	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Clay Young	Клей Йаунг	US	Chevrolet	3	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Amos Johnson	Амос Джохнсон	US	Mazda	3	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1990	1993	Al Bacon	Эл Бакон	US	Mazda	3	https://www.classicscars.com/wspr/results/imsa/imsagt1990.html
+imsa	1994	1996	Johnny O'Connell	Джонни О’Коннелл	US	Nissan	1	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Irv Hoerr	Ирв Хоерр	US	Oldsmobile	1	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Jim Pace	Джим Пас	US	Nissan	1	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Darin Brassfield	Дарин Брассфилд	US	Oldsmobile	1	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Charles Morgan	Чарлес Морган	US	Chevrolet	2	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Charles Morgan	Чарлес Морган	US	Oldsmobile	2	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Joe Cogbill	Джо Когбилл	US	Porsche	2	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Steve Millen	Стив Миллен	NZ	Nissan	2	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Joe Pezza	Джо Пецца	US	Ford	2	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Brian DeVries	Бриан Деврис	US	Oldsmobile	2	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Bill Auberlen	Билл Оберлен	US	Mazda	2	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Rob Morgan	Роб Морган	US	Oldsmobile	3	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Eduardo Dibos	Эдуардо Дибос	PE	Mazda	3	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	John O'Steen	Джон О’Стин	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Jack Lewis	Джек Левис	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Butch Hamlet	Буч Хамлет	US	Nissan	3	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Sal Simeone	Сал Симеон	US	Chevrolet	3	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Dan Osterholt	Дэн Остерхолт	US	Oldsmobile	3	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1994	1996	Jochen Rohr	Йохен Рохр	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1994.html
+imsa	1997	1998	Bill Auberlen	Билл Оберлен	US	BMW	1	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Andy Pilgrim	Энди Пилгрим	US	Porsche	1	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Larry Schumacher	Ларри Шумачер	US	Porsche	1	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Marc Duez	Марк Дуез	BE	BMW	2	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Kelly Collins	Келли Коллинс	US	Porsche	2	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	David Murry	Давид Мурри	US	Porsche	2	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Doc Bundy	Док Банди	US	Ford	2	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Andy Wallace	Энди Уоллес	GB	Ford	2	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Javier Quiros	Джавир Квирос	CR	BMW	2	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Boris Said	Борис Сэйд	US	BMW	2	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Scott Maxwell	Скотт Максвелл	CA	Ford	3	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Dieter Quester	Дитер Квестер	AT	BMW	3	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Martin Snow	Мартин Сноу	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Jim Matthews	Джим Маттхевс	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Cort Wagner	Корт Вагнер	US	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Stu Hayner	Сту Хейнер	US	Chevrolet	3	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Franz Konrad	Франз Конрад	AT	Porsche	3	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+imsa	1997	1998	Derek Hill	Дерек Хилл	US	BMW	3	https://www.classicscars.com/wspr/results/imsa/imsagt1997.html
+irl	1996	1997	Arie Luijendijk	Ари Луиджендиджк	US	Reynard	1	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Buzz Calkins	Буцц Калкинс	US	Reynard	1	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Scott Sharp	Скотт Шарп	US	Lola	1	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Tony Stewart	Тони Стюарт	US	Lola	1	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Mike Groff	Майк Грофф	US	Lola	1	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Robbie Buhl	Робби Бухл	US	Lola	1	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Davey Hamilton	Давей Хамилтон	US	Lola	2	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Stéphan Grégoire	Стефан Грегойр	US	Reynard	2	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Roberto Guerrero Isaza	Роберто Гуерреро Исаза	US	Reynard	2	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	John Paul Jr.	Джон Пол-мл.	US	Lola	2	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Eddie Cheever	Эдди Чивер	US	Lola	3	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Buddy Lazier	Будди Лазир	US	Reynard	3	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Jim Guthrie	Джим Гутри	US	Lola	3	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Richie Hearn	Ричи Хирн	US	Reynard	3	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1996	1997	Michele Alboreto	Мичел Алборето	US	Lola	3	http://www.ultimateracinghistory.com/race.php?raceid=2062
+irl	1998	1999	Scott Goodyear	Скотт Гудиир	CA	G-Force	1	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Jeff Ward	Джефф Уорд	US	G-Force	1	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Davey Hamilton	Давей Хамилтон	US	G-Force	1	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Robbie Buhl	Робби Бухл	US	G-Force	1	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Stéphan Grégoire	Стефан Грегойр	US	G-Force	2	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Billy Boat	Билли Боат	US	Dallara	2	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Mark Dismore	Марк Дисмор	US	Dallara	2	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Scott Sharp	Скотт Шарп	US	Dallara	2	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Sam Schmidt	Сэм Шмидт	US	Dallara	2	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	John Paul Jr.	Джон Пол-мл.	US	G-Force	2	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Tyce Carlson	Тис Карлсон	US	Dallara	3	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Eliseo Salazar Valenzuela	Элисео Салазар Валензуела	US	Riley	3	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Marco Greco	Марко Греко	BR	G-Force	3	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Kenny Bräck	Кенни Брак	US	Dallara	3	http://www.ultimateracinghistory.com/race.php?raceid=2075
+irl	1998	1999	Buzz Calkins	Буцц Калкинс	US	G-Force	3	http://www.ultimateracinghistory.com/race.php?raceid=2075
+transam	1966	1968	Allan Moffat	Аллан Моффат	AU	Ford	1	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Roger West	Роджер Вест	US	Chevrolet	1	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Bob Grossman	Боб Гроссман	US	Ford	2	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Steve Brownstein	Стив Броунстейн	US	Ford	2	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Phil Groggins	Фил Гроггинс	US	Ford	2	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Bob Tullius	Боб Таллиус	US	Dodge	2	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Craig Fisher	Крэйг Фишер	US	Chevrolet	2	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Ed Leslie	Эд Лесли	US	Mercury	2	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Jerry Titus	Джерри Титус	US	Ford	2	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Horst Kwech	Хорст Квеч	AU	Alfa Romeo	2	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Milt Minter	Милт Минтер	US	Ford	3	https://www.racingsportscars.com/results/Lime_Rock-1967-05-30.html
+transam	1966	1968	Monty Winkler	Монти Винклер	US	Alfa Romeo	3	https://www.racingsportscars.com/results/Mid-Ohio-1967-06-11.html
+transam	1966	1968	John Moore	Джон Мур	US	Chevrolet	3	https://www.racingsportscars.com/results/Mid-Ohio-1967-06-11.html
+transam	1966	1968	James Brown	Джеймс Броун	US	Rambler	3	https://www.racingsportscars.com/results/Mid-Ohio-1967-06-11.html
+transam	1966	1968	Bernd Leckow	Бернд Лекоу	US	NSU	3	https://www.racingsportscars.com/results/Mid-Ohio-1967-06-11.html
+transam	1966	1968	Herb Swan	Херб Сван	US	BMW	3	https://www.racingsportscars.com/results/Mid-Ohio-1967-06-11.html
+transam	1969	1970	Horst Kwech	Хорст Квеч	AU	Ford	1	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	John Martin	Джон Мартин	US	AMC	2	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Larry Bock	Ларри Бок	US	Chevrolet	2	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Russ Norburn	Русс Норбурн	US	Porsche	2	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Jerry Titus	Джерри Титус	US	Pontiac	2	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Don Yenko	Дон Йенко	US	Chevrolet	2	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Bailey	Бэйлей	US	Porsche	2	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Locke	Лок	US	Porsche	2	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Ted Roberts	Тед Роберц	US	AMC	2	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Brad Dunn	Брад Дунн	US	Pontiac	2	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Dick Lang	Дик Ланг	US	Chevrolet	3	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Milt Minter	Милт Минтер	US	Pontiac	3	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Wilton Jowett	Вилтон Джоуетт	US	Chevrolet	3	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Ron Hunter	Рон Хунтер	US	AMC	3	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Bert Everett	Берт Эверетт	US	Porsche	3	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1969	1970	Pete Harrison	Пет Харрисон	US	Porsche	3	https://www.racingsportscars.com/results/Lime_Rock-1969-05-30.html
+transam	1971	1972	Ed Hinchliff	Эд Хинчлифф	US	Ford	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Gene Harrington	Ген Харрингтон	US	Ford	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Gene Harrington	Ген Харрингтон	US	Chevrolet	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Warren Agor	Варрен Агор	US	Chevrolet	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Warren Tope	Варрен Топ	US	Ford	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Alfie Ruys DePerez	Алфи Руис Деперез	US	Chevrolet	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Bob Biernerth	Боб Бирнерт	US	Chevrolet	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Jerry Thompson	Джерри Томпсон	US	Ford	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	John Gimbel	Джон Гимбел	US	Ford	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Jerry Petersen	Джерри Петерсен	US	Chevrolet	2	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Maurice Carter	Морис Картер	US	Chevrolet	2	https://www.racingsportscars.com/results/Mid-Ohio-1971-06-06.html
+transam	1971	1972	Tony DeLorenzo	Тони Делорензо	US	Ford	3	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Paul Nichter	Пол Ничтер	US	Chevrolet	3	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Robert Barg	Роберт Барг	US	Chevrolet	3	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1971	1972	Steve Ross	Стив Росс	US	Chevrolet	3	https://www.racingsportscars.com/results/Mid-Ohio-1971-06-06.html
+transam	1971	1972	Martin Shook	Мартин Шук	US	Chevrolet	3	https://www.racingsportscars.com/results/Mid-Ohio-1971-06-06.html
+transam	1971	1972	Larry Bock	Ларри Бок	US	Chevrolet	3	https://www.racingsportscars.com/results/Lime_Rock-1971-05-08.html
+transam	1973	1975	Al Holbert	Эл Холберт	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Peter Gregg	Питер Грегг	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Ludwig Heimrath	Людвиг Хеймрат	CA	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Carl Shafer	Карл Шафер	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Richard Weiss	Ричард Вейсс	US	Porsche	2	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Siegfried Glage	Сигфрид Глаг	US	Porsche	2	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Blake Rear	Блак Рир	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Bob Bienerth	Боб Бинерт	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Roger Pierce	Роджер Пирс	US	Ford	2	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Harry Theodoracopulos	Гарри Теодоракопулос	US	Ford	2	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Paul Miller	Пол Миллер	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Joe Pirotta	Джо Пиротта	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Gene Harrington	Ген Харрингтон	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Warren Agor	Варрен Агор	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10888
+transam	1973	1975	Michael Keyser	Майкл Кейсер	US	Porsche	3	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1973	1975	Andy Petery	Энди Петери	US	BMW	3	http://www.ultimateracinghistory.com/race.php?raceid=10886
+transam	1976	1978	Ludwig Heimrath	Людвиг Хеймрат	CA	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10932
+transam	1976	1978	Joe Chamberlain	Джо Чамберлэйн	US	Chevrolet	1	http://www.ultimateracinghistory.com/race.php?raceid=10932
+transam	1976	1978	George Follmer	Джордж Фоллмер	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=10932
+transam	1976	1978	Frank Joyce	Фрэнк Джойс	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10999
+transam	1976	1978	Gary Carlen	Гэри Карлен	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10999
+transam	1976	1978	David Mock	Давид Мок	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10999
+transam	1976	1978	Babe Headley	Баб Хидлей	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10932
+transam	1976	1978	Rich Sloma	Рич Слома	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10999
+transam	1976	1978	Hurley Haywood	Херли Хэйвуд	US	Porsche	2	http://www.ultimateracinghistory.com/race.php?raceid=10932
+transam	1976	1978	Greg Pickett	Грег Пикетт	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=10999
+transam	1976	1978	Tuck Thomas	Тук Томас	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10999
+transam	1976	1978	Monte Shelton	Монт Шелтон	US	Porsche	3	http://www.ultimateracinghistory.com/race.php?raceid=11001
+transam	1976	1978	Tom Frank	Том Фрэнк	US	Porsche	3	http://www.ultimateracinghistory.com/race.php?raceid=10999
+transam	1976	1978	Rick Stark	Рик Старк	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11001
+transam	1976	1978	Gene Bothello	Ген Ботелло	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10999
+transam	1976	1978	Bob Matkowich	Боб Маткоуич	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=10999
+transam	1979	1982	Eppie Wietzes	Эппи Витзес	CA	Chevrolet	1	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Greg Pickett	Грег Пикетт	US	Chevrolet	1	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Bob Tullius	Боб Таллиус	US	Jaguar	1	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Al Holbert	Эл Холберт	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Doc Bundy	Док Банди	US	Porsche	1	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Phil Currin	Фил Куррин	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Chris Gleason	Чрис Глисон	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Monte Shelton	Монт Шелтон	US	Porsche	2	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Jerry Brassfield	Джерри Брассфилд	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Bob Leitzinger	Боб Лейтцингер	US	Datsun	2	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Art Siri Jr.	Арт Сири-мл.	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Murray Edwards	Муррей Эдвардс	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Roy Woods	Рой Вудс	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Jocko Maggiacomo	Джоко Маггиакомо	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Paul Miller	Пол Миллер	US	Porsche	3	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1979	1982	Jack Broomall	Джек Брумалл	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11403
+transam	1983	1986	Tom Gloy	Том Глой	US	Mercury	1	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Wally Dallenbach Jr.	Уолли Дальенбах-мл.	US	Chevrolet	1	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Wally Dallenbach Jr.	Уолли Дальенбах-мл.	US	Mercury	1	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Jim Miller	Джим Миллер	US	Pontiac	2	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Jim Miller	Джим Миллер	US	Mercury	2	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Rob McFarlin	Роб МакФарлин	US	Pontiac	2	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Jim Derhaag	Джим Дерхааг	US	Pontiac	2	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Paul Newman	Пол Невман	US	Nissan	2	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Paul Miller	Пол Миллер	US	Porsche	2	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Rich Sloma	Рич Слома	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=11531
+transam	1983	1986	Bob Lobenberg	Боб Лобенберг	US	Pontiac	2	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Greg Pickett	Грег Пикетт	US	Mercury	2	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Willy T. Ribbs	Вилли Т. Риббс	US	Mercury	3	http://www.ultimateracinghistory.com/race.php?raceid=11578
+transam	1983	1986	David Hobbs	Давид Хоббс	GB	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Darin Brassfield	Дарин Брассфилд	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11530
+transam	1983	1986	Bill Doyle	Билл Дойл	US	Pontiac	3	http://www.ultimateracinghistory.com/race.php?raceid=11531
+transam	1983	1986	Andy Porterfield	Энди Портерфилд	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11531
+transam	1983	1986	Richard Wall	Ричард Валл	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11531
+transam	1987	1990	Paul Gentilozzi	Пол Джентилоцци	US	Oldsmobile	1	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Irv Hoerr	Ирв Хоерр	US	Oldsmobile	1	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Hurley Haywood	Херли Хэйвуд	US	Audi	1	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Scott Pruett	Скотт Пруетт	US	Mercury	1	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Lyn St. James	Лин Ст. Джеймс	US	Mercury	1	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Les Lindley	Лес Линдлей	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Jim Derhaag	Джим Дерхааг	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Darin Brassfield	Дарин Брассфилд	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Bob Sobey	Боб Собей	US	Pontiac	2	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Mike Downs	Майк Доунс	US	Pontiac	2	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Casey Mollett	Касей Моллетт	US	Ford	3	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Deborah Gregg	Деборах Грегг	US	Mercury	3	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Steve Barber	Стив Барбер	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Mark Pielsticker	Марк Пилстикер	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Jerry Clinton	Джерри Клинтон	US	Oldsmobile	3	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1987	1990	Danny May	Дэнни Мей	US	Ford	3	http://www.ultimateracinghistory.com/race.php?raceid=11957
+transam	1991	1994	Paul Gentilozzi	Пол Джентилоцци	US	Chevrolet	1	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Tommy Archer	Томми Арчер	US	Dodge	1	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Ron Fellows	Рон Феллоуз	CA	Ford	1	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Scott Sharp	Скотт Шарп	US	Chevrolet	1	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Greg Pickett	Грег Пикетт	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Jack Baldwin	Джек Балдвин	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	George Robinson	Джордж Робинсон	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Bobby Archer	Бобби Арчер	US	Dodge	2	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Wayne Akers	Уэйн Акерс	US	Ford	2	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Jim Derhaag	Джим Дерхааг	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Randy Ruhlman	Ранди Рухлман	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Deborah Gregg	Деборах Грегг	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Steve Anderson	Стив Андерсон	US	Pontiac	3	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Wally Owens	Уолли Оуенс	US	Ford	3	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Walter Payton	Валтер Пейтон	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1991	1994	Jerry Clinton	Джерри Клинтон	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=41872
+transam	1995	1999	Paul Gentilozzi	Пол Джентилоцци	US	Chevrolet	1	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Johnny Miller	Джонни Миллер	US	Chevrolet	1	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Brian Simo	Бриан Симо	US	Ford	1	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Bill Saunders	Билл Сондерс	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Bob Ruman	Боб Руман	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Michael Lewis	Майкл Левис	US	Ford	1	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Scott Sharp	Скотт Шарп	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=41921
+transam	1995	1999	Max Lagod	Макс Лагод	US	Chevrolet	2	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Randy Ruhlman	Ранди Рухлман	US	Ford	2	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Peter Shea	Питер Ши	US	Ford	2	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Lou Gigliotti	Лау Гиглиотти	US	Ford	3	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Ron Fellows	Рон Феллоуз	CA	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=41921
+transam	1995	1999	Jamie Galles	Джами Галлес	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=41921
+transam	1995	1999	Dorsey Schroeder	Дорсей Шрёдер	US	Ford	3	http://www.ultimateracinghistory.com/race.php?raceid=41921
+transam	1995	1999	Ross Thompson	Росс Томпсон	US	Ford	3	http://www.ultimateracinghistory.com/race.php?raceid=41948
+transam	1995	1999	Chris Neville	Чрис Невилл	US	Chevrolet	3	http://www.ultimateracinghistory.com/race.php?raceid=41948

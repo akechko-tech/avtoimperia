@@ -91,12 +91,12 @@ function drvAfterRace(s,rc,res){
     else if(r.pos<=3)moodAdd(s,id,8,`${r.pos}-е место в гонке «${rc.name}»`);
     else if(r.pos<=6)moodAdd(s,id,2,`${r.pos}-е место в гонке «${rc.name}»`);
     else moodAdd(s,id,-3,`Лишь ${r.pos}-е место в «${rc.name}» — просит машину быстрее`);});
-  (s.drivers||[]).forEach(id=>{if(!team.some(r=>r.drvId===id))moodAdd(s,id,-4,`Не взяли на гонку «${rc.name}»`);});
+  (s.drivers||[]).forEach(id=>{if(!team.some(r=>r.drvId===id)&&!(typeof moodSkip82==='function'&&moodSkip82(s,id,rc)))moodAdd(s,id,-4,`Не взяли на гонку «${rc.name}»`);});
 }
 // Гонка прошла без вас, хотя команда могла выступить
 // (если в тот же месяц команда выступала в другой гонке — не в обиде)
 function drvSkipped(s,rc){if(!(s.drivers||[]).length||rc.y<s.y-1||!raceEligible(rc,s)||s.raceMi===(rc.y-1895)*12+rc.m)return;
-  (s.drivers||[]).forEach(id=>moodAdd(s,id,rc.major?-3:-1,`Команда пропустила гонку «${rc.name}»`));}
+  (s.drivers||[]).forEach(id=>{if(!(typeof moodSkip82==='function'&&moodSkip82(s,id,rc)))moodAdd(s,id,rc.major?-3:-1,`Команда пропустила гонку «${rc.name}»`);});}
 function drvMonth(s){
   (s.drivers||[]).forEach(id=>{const o=moodOf(s,id);o.v+=(60-o.v)*0.05;if(s.cash<0)moodAdd(s,id,-2,'Задерживают жалованье');});
   injMonth(s);
@@ -236,7 +236,8 @@ function miDate(t){return MONTHS_N[((t%12)+12)%12]+' '+(1895+Math.floor(t/12));}
 function miDateIn(t){return 'в '+MONTHS_P[((t%12)+12)%12]+' '+(1895+Math.floor(t/12))+' года';}
 function miDateTill(t){return 'до '+MONTHS_G[((t%12)+12)%12]+' '+(1895+Math.floor(t/12))+' года';}
 // 0.80 (8.38, п. 3): пилот в больнице не занимает место в команде — вместо него можно нанять другого на сезон
-function teamSeats(s){const own=(s.drivers||[]);const sick=own.filter(id=>typeof drvOut==='function'&&drvOut(s,id)).length;return {own:own.length,sick,fit:own.length-sick,free:Math.max(0,3-(own.length-sick))};}
+function seatMax82(s){return 3;}
+function teamSeats(s){const own=(s.drivers||[]);const sick=own.filter(id=>typeof drvOut==='function'&&drvOut(s,id)).length;return {own:own.length,sick,fit:own.length-sick,free:Math.max(0,(typeof seatMax82==='function'?seatMax82(s):3)-(own.length-sick)),max:typeof seatMax82==='function'?seatMax82(s):3};}
 function miDateFrom(t){return MONTHS_G[((t%12)+12)%12]+' '+(1895+Math.floor(t/12))+' года';}
 function injOf(s,id){const o=s&&s.inj&&s.inj[id];return o&&o.until>mi(s)?o:null;}
 function drvRetired(s,id){return id!=='me'&&!!(s&&s.retired&&s.retired[id]);}/* 0.74: хозяин из гонок не «уходит» — и в старых сохранениях тоже */

@@ -84,7 +84,7 @@ function filmStart(){if(!R||!R.gl||R.mode==='sim'){driveTipsAtStart();return;}
   shots.push({d:4.4,cap:{kick:'Стартовая решётка',list:favs.length?['Фавориты:',...favs]:[]},
     cam:u=>{const e=ease(u),d=-8+gLen*e,a=trkSmooth(iB,d,gs*(T.W/2+2.2)),l=trkSmooth(iB,d+9,-gs*T.W*0.12);a.p[1]+=R3.on?roadY(a.j,0)-R.trk.pts[a.j][1]:0;l.p[1]+=R3.on?roadY(l.j,0)-R.trk.pts[l.j][1]:0;return {eye:[a.p[0],a.p[1]+1.35,a.p[2]],look:[l.p[0],l.p[1]+0.75,l.p[2]],fov:0.78,near:0.1};}});
   // 4) ваша машина крупно
-  const who=me.player?`Вы — ${PIONEERS[G.pioneer].name}`:(me.drvName||me.label),car=me.label||me.name;
+  const who=me.drvId==='me'&&G.mode!=='racer'?`Вы — ${meName(G)}`:me.player&&me.drvId&&me.drvId!=='me'?`Вы ведёте машину: ${me.drvName}`:me.player?`Вы — ${PIONEERS[G.pioneer].name}`:(me.drvName||me.label),car=me.label||me.name;
   shots.push({d:3.4,cap:{kick:`№${me.num}`,mid:`${who}${car?' · «'+car+'»':''}`},
     cam:u=>{const e=ease(u),a=Math.atan2(fw[0],fw[2])+0.9+1.5*e,rr=5.2-0.8*e,eye=[me.x+Math.sin(a)*rr,me.y+1.1+0.6*e,me.z+Math.cos(a)*rr];return {eye,look:[me.x,me.y+0.7,me.z],fov:0.72,near:0.1};}});
   R.film={t:0,i:-1,shots,total:shots.reduce((a,s)=>a+s.d,0)};R.hold=true;R3.camHook=filmCam;
