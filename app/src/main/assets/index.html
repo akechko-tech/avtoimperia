@@ -23,7 +23,7 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --serif:"Old Standard TT",Georgia,"Times New Roman",serif;
 }
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
 body{margin:0;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.45;background-color:var(--bg);
   background-image:linear-gradient(rgba(142,168,195,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(142,168,195,.06) 1px,transparent 1px);
   background-size:24px 24px;-webkit-tap-highlight-color:transparent}
@@ -1274,6 +1274,26 @@ details.more81[open]>summary{display:none}
 /* 0.81, UX-01: нажимаемое не-<button> видно при переходе по Tab; сам лист рамку не рисует */
 [data-act][tabindex="0"]:focus-visible,[role=button][tabindex="0"]:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
 #sheetBody:focus{outline:none}
+
+/* 0.82 (82.39): «Игра была перезапущена браузером» */
+.sess82{position:fixed;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top,0px));z-index:12;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--panel);border:1px solid var(--brass);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.sess82 span{flex:1}
+/* 0.82 (82.13): строка музыки в главном меню */
+.mus82{display:block;margin:12px auto 0;padding:8px 14px;background:rgba(13,33,54,.55);border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--text);cursor:pointer;max-width:100%}
+.mus82.wait{border-color:var(--brass);color:var(--brass)}
+/* 0.82 (82.9): «Графика упрощена» — плашкой, а не поперёк дороги */
+.low82{position:absolute;left:50%;top:calc(60px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:29;pointer-events:none;background:rgba(10,26,43,.78);border-radius:99px;padding:4px 11px;font-size:11px;color:var(--muted);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+/* 0.82 (82.16): предложение в «Делах» — с кнопками решения */
+.of82-b{grid-column:2/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tip .of82-b .btn{max-width:none}
+/* 0.82 (82.18): раскрытый складной и планшет стоя — колонка шире */
+@media (orientation:portrait) and (min-width:700px){.wrap{max-width:740px;box-sizing:border-box}.bar-nav .in,.sheet .panel{max-width:708px}.menu-in{max-width:620px}}
+/* 0.82 (82.18): ничто не шире экрана — иначе Chrome уменьшает всю страницу, и меню с нижней панелью стоят не во всю ширину */
+.wrap{overflow-x:clip}
+#view .row>.pill{white-space:normal;text-align:center;flex-shrink:1;max-width:48%}
+@media (max-width:420px){#view table.pl,#view table.sum-t{font-size:11.5px;table-layout:auto}#view table.pl td,#view table.pl th,#view table.sum-t td,#view table.sum-t th{padding-left:3px;padding-right:3px}
+  #view table.ptab80 td.n,#view table.ptab80 th.n{font-size:11px;letter-spacing:-.02em}#view .f81-h{min-width:0}#view .f81-h>*{min-width:0}#view .row>.btn{flex-shrink:1;white-space:normal;max-width:52%}}
+@media (max-width:365px){#view table.pl,#view table.sum-t,#view table.ptab80 td.n,#view table.ptab80 th.n{font-size:10px}}
 </style>
 
 <div class="wrap" hidden>
@@ -11589,7 +11609,7 @@ function kcal81(c,s,Y){const key=c+'|'+Y+'|'+(s.diff||'');let D=KCAL81[key];if(D
 const KC81_G=new Set(['sport','suvp','suv','suvl','exo']);let KC81_M=null;   // поправка силы класса — раз в месяц на страну и класс (kappa зовут тысячи раз за ход)
 function kc81Corr(c,g,S){const t=mi(S),d=S.diff||'';if(!KC81_M||KC81_M.t!==t||KC81_M.d!==d)KC81_M={t,d,m:new Map()};/* поправка зависит от страны, класса, месяца и уровня — не от копии партии */const M=KC81_M.m,key=c+g;let v=M.get(key);if(v!==undefined)return v;
   if(g==='sport'){v=0;const x=exoAnnual81(c,yf(S));if(x>0){const a=segAnnual0_81(c,S),n=segAnnual(c,'sport',S);if(a>0&&n>0)v=Math.log(n/a);}}
-  else{const tt=yf(S)-0.5,Y=Math.floor(tt),f=tt-Y,a=kcal81(c,S,Y)[g]||0,b=kcal81(c,S,Y+1)[g]||0;v=a+(b-a)*f;}
+  else{const tt=yf(S)-0.5,Y=Math.floor(tt),f=tt-Y,a=kcal81(c,S,Y)[g]||0,b=f>0?kcal81(c,S,Y+1)[g]||0:a;v=a+(b-a)*f;}   // 0.82: ровно на середине года следующий год не нужен — иначе подбор звал подбор следующего года и так до переполнения стека (партия 1980 года: десятки секунд)
   if(!KCAL81_BUSY)M.set(key,v);return v;}   // пока идёт подбор — не запоминаем (поправка ещё не готова)
 {const f0=kappa;kappa=function(c,g,s){const k=kappa81base(f0,c,g,s);if(!(k>-50)||!KC81_G.has(g))return k;return k+kc81Corr(c,g,s||G);};}   // между серединами лет — по прямой
 // имя новой марки в этих классах — как в соседнем: та же разница с силой класса, что у «Среднего» (у «Суперкара» — у «Спортивного»)
@@ -20023,7 +20043,7 @@ function racerGo(){const s=G,rc=raceByKey(RRS.key);if(!rc||R)return;const st=rac
   s.cash-=cs.total;const sm=racerStartMoney(rc,s);if(sm){s.cash+=sm;s.racer.earn+=sm;}
   const md=racerRaceMd(s,rc);addLog(`Заявка на «${rc.name}»: ${RRS.works?'заводская машина '+brandShort(RRS.works):'своя машина «'+md.name+'»'}${cs.total?`, взнос ${money(cs.total)}`:''}${sm?`, стартовые ${money(sm)}`:''}.`);
   const setup={rc,mode:RRS.mode,racer:1,entries:[{drv:'me',md,prep:RRS.works?aiPrep(rc):RRS.prep,tyre:RRS.tyre,gear:RRS.gear,works:RRS.works}]};
-  RRS=null;closeSheet();stopAuto();save();realLoad(setup.rc,()=>startRace(setup));}
+  RRS=null;closeSheet();stopAuto();save();if(typeof sess82Race==='function')sess82Race(setup);realLoad(setup.rc,()=>startRace(setup));}
 // Машина гонщика в гонке: заводская — как у команды (её сила и надёжность), своя — по классу машины и её состоянию
 function racerEntryCar(s,setup){const X=s.racer,e=setup.entries[0],rc=setup.rc,w=e.works?racerTeamByName(e.works,rc.y):null;
   const col=w?(rc.y>=1903&&COUNTRIES[w.c]?COUNTRIES[w.c].race:'#2b2320'):(e.md.paint||'#3a2a1c');e.md.paint=col;
@@ -22759,7 +22779,8 @@ function reelYear(y,s){const r=(s.yrec||{})[y];if(!r)return null;const md=r.top!
   if(r.nw){r.wins.slice(0,2).forEach((w,k)=>sh.push(w.img?{i:w.img,cap:`Победа: ${w.n}${w.d?' · '+w.d:''}`,say:k===0?VGEN.y4:''}:{v:'race_run',cap:`Победа: ${w.n}${w.d?' · '+w.d:''}${w.m?' · «'+w.m+'»':''}`,say:k===0?VGEN.y4:''}));
     if(r.nw>2)sh.push({c:`Всего ${r.nw} ${plural(r.nw,'победа','победы','побед')} за год`,s:'гоночная слава продаёт машины'});}
   else if(r.pod)sh.push({c:`${r.pod} ${plural(r.pod,'подиум','подиума','подиумов')} в гонках`,s:'первая победа — впереди'});
-  if(r.titles.length)sh.push({c:'👑 '+r.titles.map(capF).join(' · '),s:'титулы года по версии прессы',say:VGEN.y5});
+  const tit82=(r.titles||[]).filter(t=>typeof t==='string'&&t);   // 0.82: в старых партиях у новых классов титул без имени — карточка кинохроники не открывалась
+  if(tit82.length)sh.push({c:'👑 '+tit82.map(capF).join(' · '),s:'титулы года по версии прессы',say:VGEN.y5});
   // 0.30: чествуем чемпионов года: марку и гонщика (ваших — с машиной и фанфарами в титре)
   if((r.champ&&r.champ.length)||r.dch){const mine=(r.champ||[]).some(c=>c.you),dm=r.dch&&r.dch.mine;let said=0;
     (r.champ||[]).forEach(c=>{sh.push(c.you&&md?{car:md,yaw:0.4,cap:`🏆 Чемпион года — «${s.company}»! · ${c.name}`,say:VGEN.y9}:{v:'race_run',cap:`🏆 Чемпион года: ${c.win} · ${c.name}`,say:said++?'':VGEN.y8});});
@@ -32841,7 +32862,7 @@ function legFc81(s,L){try{const md={...legendModel(s,L),id:-1},plan=typeof planF
 {const f0=compareHTML;compareHTML=function(md,s,xid){const h=f0.apply(this,arguments);try{if(typeof xid==='string'&&xid.startsWith('L:')){const L=LEGEND_BY[xid.slice(2)];if(L)return legFc81(s,L)+h;}}catch(e){errQuiet(e);}return h;};}
 
 /* ================= MAIN MENU ================= */
-const GAME_VER='0.81';
+const GAME_VER='0.82';
 const MS=document.getElementById('menuScreen');
 function showMainMenu(){
   stopAuto&&stopAuto();closeSheet();closePaper();document.querySelector('.wrap').hidden=true;document.querySelector('.bar-nav').hidden=true;
@@ -33371,7 +33392,7 @@ Object.assign(RACE_ACT,{
     addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
     const quiet=!!RS.quiet,setup={rc,mode:RS.mode,quiet,entries:RS.entries.map(e=>({drv:e.drv,md:s.models.find(m=>m.id===e.car),prep:e.prep,tyre:e.tyre,gear:e.gear}))};
     setup.entries.forEach(e=>markSeen(s,e.md));   // 0.51: новинку на трассе видят соперники
-    RS=null;if(quiet){startRace(setup);return;}closeSheet();stopAuto();save();if(setup.mode==='calc')startRace(setup);else realLoad(setup.rc,()=>startRace(setup));}
+    RS=null;if(quiet){startRace(setup);return;}closeSheet();stopAuto();save();if(typeof sess82Race==='function')sess82Race(setup);/* 0.82 (82.39) */if(setup.mode==='calc')startRace(setup);else realLoad(setup.rc,()=>startRace(setup));}
 });
 
 /* ---------- 0.51: гонки сезона одной кнопкой (ТЗ 0.51, тема 5) ----------
@@ -38942,7 +38963,7 @@ function champTotal(id,ch,row){
 function champEligible(id,ch,row){if(id!=='aiacr')return true;const it=ch.races.find(k=>k.startsWith('itgp-'));return (!it||row.r[it]!==undefined)&&Object.keys(row.r).length>=Math.min(3,ch.races.length);}
 function champTable(s,id,y){
   const ch=s.season[champKey(id,y)];if(!ch)return [];
-  const rows=Object.keys(ch.rows).map(n=>{const row=ch.rows[n],v=Object.values(row.r);return {n,pts:champTotal(id,ch,row),el:champEligible(id,ch,row),starts:v.length,wins:ch.races.filter(k=>champInv(id)?row.r[k]===1:row.r[k]===champValue(id,RACES.find(r=>r.key===k),1,false)&&row.r[k]>0).length,you:n===s.company};});
+  const rows=Object.keys(ch.rows).map(n=>{const row=ch.rows[n],v=Object.values(row.r);return {n,pts:champTotal(id,ch,row),el:champEligible(id,ch,row),starts:v.length,wins:ch.races.filter(k=>champInv(id)?row.r[k]===1:(rc=>!!rc&&row.r[k]===champValue(id,rc,1,false))(RACES.find(r=>r.key===k))&&row.r[k]>0).length,you:n===s.company};});
   const inv=champInv(id);
   rows.sort((a,b)=>(b.el-a.el)||(inv?a.pts-b.pts:b.pts-a.pts)||(b.wins-a.wins)||(b.starts-a.starts));
   return rows;
@@ -41273,7 +41294,7 @@ function recDone(s,pj){const x=recBuild(s,pj.sp);if(!x){addLog(`КБ не смо
   if(pj.short){x.v=Math.round(x.v*0.95*10)/10;x.rel=+(x.rel-0.05).toFixed(2);}   // на испытаниях вышло не по ТЗ
   x.id='rc'+((s.recId=(s.recId||0)+1));x.name=pj.name;x.y=s.y;x.cost=pj.cost||0;s.recCars.push(x);try{xpAdd(s,'aero',5);xpAdd(s,'eng',4);}catch(_){errQuiet(_);}
   pushEvent({own:1,noArt:1,kicker:'КБ',title:`Рекордный образец готов: «${x.name}»`,deck:`${typeof recPow==='function'?recPow(x):fmtN(x.hp)+' л.с.'} · расчётная скорость ${fmtN(Math.round(x.v))} км/ч`,
-    text:`«${x.name}» выкатили из опытного цеха: ${x.jet?`${x.jet>1?'два реактивных двигателя':'реактивный двигатель'} ${x.ae}, ${recPow(x)}`:fmtN(x.hp)+' л.с.'}${x.jet?'':x.ae?(x.eng==='ae2'?` двух авиамоторов ${x.ae}`:` авиамотора ${x.ae}`):x.eng==='two'?' двух моторов':''}, ${x.body==='stream'?'обтекаемый кузов, ':''}${fmtN(x.kg)} кг. Расчётная скорость — ${fmtN(Math.round(x.v))} км/ч; мировой рекорд сейчас — ${fmtN(Math.round(recCur(s,'lsr').v))} км/ч: ${recCur(s,'lsr').who}.\nПродавать образец нельзя — он построен ради одной мерной мили. Попытку объявляете вы: «Гонки» → «Мировые рекорды».`,choices:[['К рекордам','rec:open'],['Позже','ok']]},true);}
+    text:`«${x.name}» выкатили из опытного цеха: ${x.jet?`${x.jet>1?'два реактивных двигателя':'реактивный двигатель'} ${x.ae}, ${recPow(x)}`:fmtN(x.hp)+' л.с.'}${x.jet?'':x.ae?(x.eng==='ae2'?` двух авиамоторов ${x.ae}`:` авиамотора ${x.ae}`):x.eng==='two'?' двух моторов':''}, ${x.body==='stream'?'обтекаемый кузов, ':''}${fmtN(x.kg)} кг. Расчётная скорость — ${fmtN(Math.round(x.v))} км/ч; мировой рекорд сейчас — ${fmtN(Math.round(recCur(s,'lsr').v))} км/ч: ${recCur(s,'lsr').who}.\nПродавать образец нельзя — он построен ради одной мерной мили. Попытку объявляете вы: «Гонки» → «Мировые рекорды».`,choices:[...(recCan(s,'lsr')?[]:[[`Попытка сейчас · ${money(recFee(s,'lsr'))} · шанс ${Math.round(recChance(x.v,recCur(s,'lsr').v,x.rel,recDriver(s).sk)*100)} %`,'of82:rec:go']]),['К рекордам','rec:open'],['Позже','ok']]},true);}
 /* ---------- попытка ---------- */
 function recChance(v,cur,rel,sk){if(!(v>0))return 0;const fin=clamp(0.5+0.5*rel,0.3,0.97),z=(v*(0.96+0.04*sk)-cur)/(Math.max(1,v)*0.012);return fin*clamp(0.5+z/3.4,0.02,0.98);}
 function recDriver(s){const D=(s.drivers||[]).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];return D?{n:D.n,sk:D.sk,id:D.id}:{n:(PIONEERS[s.pioneer]||{}).name||'испытатель завода',sk:typeof pioSk==='function'?pioSk(s):0.6,id:null};}
@@ -41964,7 +41985,7 @@ function formDone(s,pj){const F=FORMULAS.find(x=>x.id===pj.f);if(!F)return;s.for
   pushEvent({own:1,kicker:'КБ',title:'Формульная машина готова',deck:`Формула Гран-при: ${F.d}`,text:`Из опытного цеха «${s.company}» выкатили одноместную машину с открытыми колёсами — под формулу Гран-при ${F.y} года (${F.d}).\nНа Гран-при${F.y>=1947?' и этапах чемпионата мира':''} она встаёт в заявку сама — подготовка «Формульная машина»; мотор и узлы берёт с вашей серийной модели. Смотреть и доводить её — «Гонки» → «Формульная машина». Машина годится, пока формула в силе.`,choices:[['К машине','formula:open'],['Понятно','ok']]},true);}
 // смена формулы: прежняя машина больше не допускается
 function formulaTick(s){if(!s||s.m!==0)return;const F=FORMULAS.find(x=>x.y===s.y);if(!F)return;const had=FORMULAS.some(x=>x.y<F.y&&s.formula&&s.formula[x.id]),has=s.formula&&s.formula[F.id];
-  if(had&&!has)pushEvent({own:1,noArt:1,kicker:'Гран-при',title:'Новая формула Гран-при',deck:F.d,text:`С ${F.y} года Гран-при идут по новой формуле: ${F.d}. Прежняя формульная машина «${s.company}» к гонкам больше не допускается — нужна новая, это проект КБ («Гонки» → «Формульная машина»).`,choices:[['Понятно','ok']]},true);}
+  if(had&&!has){const P82=formPreview(s,F.id);pushEvent({own:1,noArt:1,kicker:'Гран-при',title:'Новая формула Гран-при',deck:F.d,text:`С ${F.y} года Гран-при идут по новой формуле: ${F.d}. Прежняя формульная машина «${s.company}» к гонкам больше не допускается — нужна новая, это проект КБ${P82?`: ${money(P82.cost)}, около ${P82.mo} мес.`:''}${P82&&P82.why?` Сейчас начать нельзя: ${P82.why}.`:''}`,choices:[...(P82&&!P82.why&&!formBusy(s,F.id)?[[`Построить новую · ${money(P82.cost)}`,'of82:form:go']]:[]),['Позже','ok']]},true);}}
 {const f0=showcaseMonth;showcaseMonth=function(s){f0(s);try{formulaTick(s);}catch(e){console.warn('formula',e);}};}
 function formulaCardHTML(s){if(!s||s.mode==='racer'||(typeof airOnly==='function'&&airOnly(s))||s.y<FORMULAS[0].y-2)return '';
   const F=formulaAt(s.y),N=formulaNext(s.y),row=X=>{if(!X)return '';const have=s.formula&&s.formula[X.id],B=formBusy(s,X.id),P=have||B?null:formPreview(s,X.id),soon=X.y>s.y;
@@ -42192,11 +42213,9 @@ function rkbOffer80(s,force){const car=formulaCar(s);if(!car||s.mode==='racer'||
   let r=Math.random(),k='e';for(const x of RKB_SELL80){if(r<x[1]){k=x[0];break;}r-=x[1];}if(force&&typeof force==='string')k=force;
   const free=T.filter(n=>!sold.some(x=>x.who===n&&x.u===k));if(!free.length)return null;const who=free[Math.min(free.length-1,(free.length>1?1:0)+Math.floor(Math.random()*Math.max(1,free.length-1)))];   // чаще не первая команда: сильнейшие строят сами
   return {u:k,who,y,price:rkbSellPrice80(s,k,y,rkbWins80(s)),t:mi(s)};}
-function rkbSellTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1)return;if(s.rkbOf80){if(mi(s)-s.rkbOf80.t>2){addLog(`${s.rkbOf80.who}: предложение о покупке узла осталось без ответа — команда нашла другого поставщика.`,'');s.rkbOf80=null;}return;}
+function rkbSellTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1)return;if(s.rkbOf80)return;/* срок — 44v3-offers82.js */
   const car=formulaCar(s);if(!car||!(car.w>0)||rkbWins80(s)<1||mi(s)-(s.rkbT80??-99)<RKB_GAP80||Math.random()>=0.25)return;
-  const D=rkbOffer80(s);if(!D)return;s.rkbOf80=D;s.rkbT80=mi(s);const U=rkbUnit80(D.u);
-  pushEvent({kicker:'Гоночное КБ',own:1,loud:1,title:`${D.who} просит продать ${rkbAcc80(D.u)} вашей гоночной машины`,deck:`На сезон ${D.y} — ${money(D.price)}`,
-    text:`Команда ${D.who} видела вашу машину в деле и хочет на сезон ${D.y} ${rkbAcc80(D.u)} «${s.company}»: партия узлов и запасные части — за ${money(D.price)}. С вашим узлом соперник поедет быстрее. Ответить — «Гонки» → «Авто», «Формульная машина».`,choices:[['К машине','formula:open'],['Позже','ok']]});}
+  const D=rkbOffer80(s);if(!D)return;s.rkbOf80=D;s.rkbT80=mi(s);offer82(s,'rkb');}   // 0.82 (82.16): решение — в окне
 function rkbAcc80(k){return {e:'моторы',g:'коробки передач',c:'раму и подвеску',k:'тормоза'}[k]||'узлы';}
 function rkbSellAct80(s,v){const D=s.rkbOf80;if(!D)return false;s.rkbOf80=null;if(v==='no'){addLog(`Отказ: ${D.who} не получит ${rkbAcc80(D.u)} «${s.company}».`,'');return true;}
   const car=formulaCar(s),lv=rkbLv80(car,D.u),kk=D.u==='e'?Math.min(0.06,RKB_SELL_K80.e+0.005*lv):RKB_SELL_K80[D.u]||0.005;
@@ -43842,7 +43861,7 @@ function sponOffer80(s){const f=sponFame80(s);if(f<0.1)return null;const L=SPON_
 function sponTick80(s){if(!sponOpen80(s))return;const S=s.spon80;
   if(S&&S.y===s.y){s.cash+=Math.round(S.sum/12);S.got=(S.got||0)+Math.round(S.sum/12);}
   if(s.m===0){if(S&&S.y<s.y){const st=(s.raceLog||[]).filter(r=>r.y===S.y&&r.cls!=='moto').length;addLog(st>=S.starts?`${S.n}: сезон ${S.y} года выполнен (${st} стартов) — спонсор доволен.`:`${S.n}: в ${S.y} году ${st} стартов вместо ${S.starts} — спонсор уходит.`,st>=S.starts?'good':'bad');if(st<S.starts)s.spon80=null;else S.prev=1;}
-    if(!s.spon80||s.spon80.y<s.y){const O=sponOffer80(s);s.sponOff80=O;if(O)pushEvent({kicker:'Команда',own:1,loud:1,title:`${O.n} предлагает контракт`,deck:`${money(O.sum)} в год`,text:`Условия: команда в цветах ${O.n}${O.title?`, имя спонсора — в названии команды`:''}, не меньше ${O.starts} стартов за сезон. Ответить — «Гонки» → «Команда».`});}}}
+    if(!s.spon80||s.spon80.y<s.y){const O=sponOffer80(s);s.sponOff80=O;if(O){O.t=mi(s);offer82(s,'spon');}/* 0.82 (82.16): решение — в окне */}}}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length)sponTick80(s);}catch(e){errQuiet(e);}return r;};}
 function sponAct80(s,v){const O=s.sponOff80;if(!O)return false;if(v==='ok'){s.spon80=Object.assign({},O,{y:s.y});s.sponOff80=null;addLog(`Контракт со спонсором ${O.n}: ${money(O.sum)} в год, команда — в его цветах${O.title?`, «${O.n} ${s.company}»`:''}.`,'good');return true;}
   if(v==='more'){if(Math.random()<0.45){O.sum=Math.round(O.sum*1.15/1000)*1000;O.haggled=1;toast(`${O.n} согласен: ${money(O.sum)} в год`);}else{s.sponOff80=null;toast(`${O.n} передумал`);}return true;}
@@ -43871,8 +43890,8 @@ function rdealTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1||s.rdeal80)retur
   else if((s.drivers||[]).length&&wins>=2&&r<0.26){const D=(s.drivers||[]).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];
     if(D){const rv=(typeof BOT_DEF!=='undefined'&&BOT_DEF.length?BOT_DEF[Math.floor(Math.random()*BOT_DEF.length)].n:'соперник')||'соперник';s.rdeal80={k:'drv',who:rv,id:D.id,price:Math.round(driverFee(D,s)*12*(1.5+Math.random())/100)*100,t:mi(s)};}}
   else if(typeof seasonReg80==='function'&&seasonReg80(s,s.y)&&s.m===8&&r<0.3){s.rdeal80={k:'team',who:PRIV_N80[Math.floor(Math.random()*PRIV_N80.length)],price:Math.round((rcarPrice80(s,s.y)*20+teamUpkeep(s)*24)/1000)*1000,t:mi(s)};}
-  if(s.rdeal80){const D=s.rdeal80;pushEvent({kicker:'Команда',own:1,loud:1,title:D.k==='car'?`${D.who} хочет купить вашу гоночную машину`:D.k==='drv'?`${D.who} предлагает отступные за пилота`:`${D.who} хочет купить вашу команду в «Формуле-1»`,deck:money(D.price),text:'Ответить — «Гонки» → «Команда».'});}}
-{const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length){if(s.rdeal80&&mi(s)-s.rdeal80.t>2)s.rdeal80=null;rdealTick80(s);privTick80(s);}}catch(e){errQuiet(e);}return r;};}
+  if(s.rdeal80)offer82(s,s.rdeal80.k);/* 0.82 (82.16): решение — в окне */}
+{const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length){rdealTick80(s);privTick80(s);}}catch(e){errQuiet(e);}return r;};}
 function rdealAct80(s,v){const D=s.rdeal80;if(!D)return false;s.rdeal80=null;if(v==='no'){addLog(`Отказ: ${D.who}.`,'');return true;}
   if(D.k==='car'){s.cash+=D.price;s.rsold80=s.rsold80||{};s.rsold80[s.y]=(s.rsold80[s.y]||0)+1;
     pushEvent({kicker:'Гонки',title:`${D.who} выйдет на старт на машине «${s.company}»`,deck:`Продана за ${money(D.price)}`,text:'Частник на вашей машине — теперь соперник заводской команды.'});return true;}
@@ -43892,6 +43911,70 @@ function rdealCard80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1)return '';const 
     ${F||s.y>=1950?`<div class="row" style="margin-top:8px"><div><b>Машины частнику с поддержкой завода</b><p class="small muted">${P?`${esc(P.who)} едет на ваших машинах в ${s.y} году${P.pod?` · подиумов: ${P.pod}`:''}`:`как Jaguar и Ecurie Ecosse: машины и механики на сезон — ${money(privCost80(s))}; едет под своим именем, победы — слава вашей марки`}</p></div>${P?'':`<button class="btn sm" data-act="priv80">Дать машины</button>`}</div>`:''}</section>`;}
 SUB51.race.of['sec-rdeal80']='team';
 {const f0=teamCard;teamCard=function(s){const h=f0.apply(this,arguments);try{return h+rdealCard80(s);}catch(e){errQuiet(e);return h;}};}
+
+/* ================= 0.82 (ТЗ 82.16): ЛЮБОЕ ПРЕДЛОЖЕНИЕ — РЕШЕНИЕ ПРЯМО В ОКНЕ =================
+   Слово автора 17 декабря: «Когда делают предложение, хочется сразу принять решение, а не идти в раздел и искать кнопку».
+   Спонсор, продажа узлов гоночной машины, продажа машины, пилота и команды, готовая формульная машина и рекордный образец раньше
+   слали игрока во вкладку («Ответить — „Гонки“ → „Команда“»). Теперь в окне — всё для решения (что даёт, чего стоит, срок, что будет
+   без ответа) и кнопки: «Принять · +$N», «Просить больше», «Отказать», «Подумать». «Подумать» — строка в «Делах» с теми же кнопками
+   и сроком; срок вышел — отказ, строкой в журнале. Обход окон — claude/zhurnal-0.82.md.
+   Одно описание на вид предложения: OF82[вид] = {get — предложение, build — окно, act — решение, sum — деньги, due — срок}. */
+const OF82_MO=2;   // месяца на раздумье после месяца предложения
+function of82Due(D){return (D&&D.t!=null?D.t:mi(G))+OF82_MO;}
+function of82Date(t){return `${MONTHS_G[((t%12)+12)%12]} ${1895+Math.floor(t/12)} года`;}
+function of82Lap(s,k,y){try{const rf=rkbRef80(y,true),a=rkbLap80(rf),b=rkbLap80({...rf,hp:rf.hp*(1+k)});return Math.max(0,a-b);}catch(e){errQuiet(e);return 0;}}
+function of82Sec(v){return v>=0.05?`~${(Math.round(v*10)/10).toString().replace('.',',')} с`:'доли секунды';}
+const OF82={
+  spon:{get:s=>s.sponOff80,sum:D=>D.sum,no:D=>`${D.n}: предложение осталось без ответа — спонсор ушёл к другой команде.`,act:(s,v)=>sponAct80(s,v),who:D=>D.n,
+    build:(s,D)=>{const y=D.y,st=(s.raceLog||[]).filter(r=>r.y===y-1&&r.cls!=='moto').length;return {kicker:'Команда',title:`${D.n} предлагает контракт`,deck:`${money(D.sum)} в год`,yes:`Подписать · +${money(D.sum)} в год`,
+      text:`Что даёт: по ${money(Math.round(D.sum/12))} каждый месяц до конца ${y} года.\nУсловия: команда в цветах ${D.n}${D.title?', имя спонсора — в названии команды':''}, не меньше ${D.starts} стартов за сезон. В ${y-1} году у вас было ${st} ${plural(st,'старт','старта','стартов')}${st>=D.starts?' — условие по силам':' — понадобится ехать чаще'}. Не выполните — в январе спонсор уйдёт, но полученное не вернёт.`,
+      lost:'спонсор уйдёт к другой команде'};}},
+  rkb:{get:s=>s.rkbOf80,sum:D=>D.price,no:D=>`${D.who}: предложение о покупке узла осталось без ответа — команда нашла другого поставщика.`,act:(s,v)=>rkbSellAct80(s,v),who:D=>D.who,
+    build:(s,D)=>{const car=formulaCar(s),lv=car?rkbLv80(car,D.u):0,k=D.u==='e'?Math.min(0.06,RKB_SELL_K80.e+0.005*lv):RKB_SELL_K80[D.u]||0.005,sec=of82Lap(s,k,D.y);return {kicker:'Гоночное КБ',title:`${D.who} просит продать ${rkbAcc80(D.u)} вашей гоночной машины`,deck:`На сезон ${D.y} — ${money(D.price)}`,yes:`Продать · +${money(D.price)}`,sub:'formula',
+      text:`Что даёт: ${money(D.price)} в кассу сразу за партию узлов и запасные части на сезон ${D.y}.\nЧего стоит: с вашими узлами ${D.who} поедет быстрее на ${of82Sec(sec)} на пятикилометровом круге — весь сезон.`,lost:'команда найдёт другого поставщика'};}},
+  car:{get:s=>s.rdeal80&&s.rdeal80.k==='car'?s.rdeal80:null,sum:D=>D.price,no:D=>`${D.who}: предложение купить гоночную машину осталось без ответа.`,act:(s,v)=>rdealAct80(s,v),who:D=>D.who,
+    build:(s,D)=>({kicker:'Команда',title:`${D.who} хочет купить вашу гоночную машину`,deck:money(D.price),yes:`Продать · +${money(D.price)}`,text:`Что даёт: ${money(D.price)} в кассу сразу. Ваша команда остаётся с машиной — частнику строят вторую.\nЧего стоит: ваша машина — у соперников на старте: в формульных гонках ${s.y} года поле быстрее примерно на 1 %.`,lost:'покупатель найдёт другую машину'})},
+  drv:{get:s=>s.rdeal80&&s.rdeal80.k==='drv'?s.rdeal80:null,sum:D=>D.price,no:D=>`${D.who}: отступные за пилота остались без ответа.`,act:(s,v)=>rdealAct80(s,v),who:D=>D.who,
+    build:(s,D)=>{const d=DRIVERS.find(x=>x.id===D.id)||{n:'пилот',sk:0},L=(s.raceLog||[]).filter(r=>r.y>=s.y-1&&(r.drv===d.n||r.drvId===d.id)),w=L.filter(r=>r.place===1).length,rest=(s.drivers||[]).filter(id=>id!==D.id).map(id=>DRIVERS.find(x=>x.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];
+      return {kicker:'Команда',title:`${D.who} предлагает отступные за пилота`,deck:`${d.n} — ${money(D.price)}`,yes:`Отпустить · +${money(D.price)}`,text:`${d.n}: мастерство ${Math.round((d.sk||0)*100)}${w?`, побед за два года — ${w}`:''}. Гонорар — ${money(driverFee(d,s))} в месяц.\nЧто даёт: ${money(D.price)} в кассу сразу.\nЧего стоит: пилот уходит к сопернику. ${rest?`Лучшим в команде останется ${rest.n} (мастерство ${Math.round(rest.sk*100)}).`:'Других пилотов в команде нет — понадобится нанять нового.'}`,lost:'пилот останется у вас'};}},
+  team:{get:s=>s.rdeal80&&s.rdeal80.k==='team'?s.rdeal80:null,sum:D=>D.price,no:D=>`${D.who}: предложение купить команду осталось без ответа.`,act:(s,v)=>rdealAct80(s,v),who:D=>D.who,
+    build:(s,D)=>({kicker:'Команда',title:`${D.who} хочет купить вашу команду в «Формуле-1»`,deck:money(D.price),yes:`Продать команду · +${money(D.price)}`,text:`Что даёт: ${money(D.price)} в кассу сразу.\nЧего стоит: формульная машина, люди и заявка на сезон ${s.y} года переходят к покупателю. Чтобы вернуться в «Формулу-1», машину придётся строить заново.`,lost:'команда останется вашей'})},
+};
+// окно по текущему предложению; hag — торговались
+function of82Ev(s,kind){const K=OF82[kind],D=K&&K.get(s);if(!D)return null;if(D.t==null)D.t=mi(s);const B=K.build(s,D),due=of82Due(D);
+  return {title:B.title,deck:B.deck,kicker:B.kicker,own:1,loud:1,of82:kind,text:`${B.text}\nОтвет — до конца ${of82Date(due)}. Без ответа ${B.lost}.`,
+    choices:[[B.yes,`of82:${kind}:ok`],...(D.haggled?[]:[['Просить на 15 % больше',`of82:${kind}:more`]]),['Отказать',`of82:${kind}:no`],['Подумать',`of82:${kind}:wait`]]};}
+// новое предложение: окно. Отдел на помощнике решает мелочи сам (44x-rhelper80.js) — окна о них нет
+function offer82(s,kind){if(typeof rhOn80==='function'&&rhOn80(s,'car')&&(kind==='spon'||kind==='car'))return;const ev=of82Ev(s,kind);if(!ev)return;pushEvent(ev);const P=s.pending[s.pending.length-1];if(P&&P.title===ev.title)P.of82=kind;}
+function of82Open(s,kind){const ev=of82Ev(s,kind);if(!ev)return;s.pending.unshift({img:'',imgCap:'',carId:null,airId:null,paper:false,...ev});}
+function of82Drop(s,kind){s.offers=(s.offers||[]).filter(p=>p.of82!==kind);s.pending=(s.pending||[]).filter(p=>p.of82!==kind);}
+// решение: из окна или из строки «Дел»
+function of82Do(s,kind,v){const K=OF82[kind],D=K&&K.get(s);if(!D){of82Drop(s,kind);return;}
+  if(v==='wait'){of82Drop(s,kind);const ev=of82Ev(s,kind);if(ev){offerAdd(s,ev);pendingToasts.pop();toast(`Отложено: ответ — до конца ${of82Date(of82Due(D))}, в «Делах»`);}return;}
+  if(v==='more'){of82Drop(s,kind);if(kind==='spon'){const n=D.n;K.act(s,'more');if(K.get(s))of82Open(s,kind);else addLog(`${n} не согласился прибавить и ушёл к другой команде.`,'bad');return;}
+    if(Math.random()<0.45){D.price=Math.round(D.price*1.15/100)*100;D.haggled=1;toast(`${K.who(D)}: согласны — ${money(D.price)}`);of82Open(s,kind);}
+    else{K.act(s,'no');toast(`${K.who(D)}: столько не заплатим`);}return;}
+  of82Drop(s,kind);K.act(s,v);if(kind==='spon'&&v==='no')addLog(`Отказ: ${D.n}.`,'');}
+// срок вышел — отказ по умолчанию; решено в карточке вкладки или помощником — окна и строки больше нет
+function of82Tick(s){for(const k in OF82){const K=OF82[k],D=K.get(s);if(!D){if((s.offers||[]).some(p=>p.of82===k)||(s.pending||[]).some(p=>p.of82===k))of82Drop(s,k);continue;}
+    if(D.t==null)D.t=mi(s);if(mi(s)>of82Due(D)){addLog(K.no(D),'');of82Drop(s,k);if(k==='spon')s.sponOff80=null;else if(k==='rkb')s.rkbOf80=null;else s.rdeal80=null;}}}
+{const f0=offersExpire;offersExpire=function(s){const L=(s.offers||[]).filter(p=>p.of82);if(!L.length)return f0.apply(this,arguments);s.offers=(s.offers||[]).filter(p=>!p.of82);const r=f0.apply(this,arguments);s.offers=(s.offers||[]).concat(L);return r;};}
+{const f0=step;step=function(){const s=G;if(s&&!s.over&&!arguments.length)try{of82Pre(s);}catch(e){errQuiet(e);}const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length)of82Tick(s);}catch(e){errQuiet(e);}return r;};}
+// прежние партии: предложение ждало во вкладке без окна — пусть лежит в «Делах» со сроком
+function of82Pre(s){for(const k in OF82){const D=OF82[k].get(s);if(D&&D.t==null)D.t=mi(s);}}
+{const f0=resolve;resolve=function(key){const m=typeof key==='string'&&/^of82:(\w+):(\w+)$/.exec(key);if(!m)return f0.apply(this,arguments);const s=G,ev=s.pending[0];if(ev&&(ev.choices||[]).some(c=>c[1]===key))s.pending.shift();
+    if(m[1]==='rec')of82Rec(s,m[2]);else if(m[1]==='form')of82Form(s,m[2]);else of82Do(s,m[1],m[2]);save();render();try{flushToasts();}catch(e){errQuiet(e);}};}
+
+/* ---------- «Дела»: строка с теми же кнопками ---------- */
+{const f0=offerAdvice;offerAdvice=function(s,add){const L=s.offers||[],all=L.slice();s.offers=L.filter(p=>!p.of82);try{f0.apply(this,arguments);}finally{s.offers=all;}
+    all.filter(p=>p.of82).forEach(P=>{const D=OF82[P.of82]&&OF82[P.of82].get(s);if(!D)return;const run=()=>{of82Drop(s,P.of82);of82Open(s,P.of82);render();};run.of82=P.of82;
+      add(97,'✉',`${P.title}${P.deck?' — '+(P.of82==='spon'||P.of82==='rkb'?of82Ev(s,P.of82).deck:P.deck):''}. Ответ — до конца ${of82Date(of82Due(D))}.`,'Открыть',run);});};}
+{const f0=advisorCard;advisorCard=function(){let h=f0.apply(this,arguments);try{if(typeof h==='string'&&/data-act="tip"/.test(h)&&typeof TIPS!=='undefined')h=h.replace(/<button class="btn sm primary" data-act="tip" data-k="(\d+)">Открыть<\/button>/g,(m,i)=>{const t=TIPS[+i],k=t&&t.run&&t.run.of82;if(!k)return m;const D=OF82[k].get(G);if(!D)return m;
+      return `<span class="of82-b"><button class="btn sm primary" data-act="of82" data-k="${k}" data-v="ok">Принять · +${money(OF82[k].sum(D))}</button><button class="btn sm" data-act="of82" data-k="${k}" data-v="no">Отказать</button><button class="linkbtn small" data-act="tip" data-k="${i}">условия</button></span>`;});}catch(e){errQuiet(e);}return h;};}
+/* ---------- готовый рекордный образец и новая формула: действие — из окна ---------- */
+function of82Rec(s,v){const k='lsr';if(v==='tab'){tab='race';setTimeout(()=>{const e=document.getElementById('sec-records')||document.getElementById('sec-rec');if(e)e.scrollIntoView();},80);return;}if(v!=='go')return;
+  if(!recTryNow(s,k)){const w=recWait(s,k);toast(w?`Попытка — через ${w} мес.`:noPay(s,recFee(s,k))?'Не хватает денег на попытку':'Сейчас попытку объявить нельзя');}}
+function of82Form(s,v){const F=formulaAt(s.y);if(v==='go'&&F){if(formStart(s,F.id))addLog(`КБ начало формульную машину под формулу ${F.y} года.`,'good');else{const P=formPreview(s,F.id);toast(P&&P.why?P.why.charAt(0).toUpperCase()+P.why.slice(1):'Проект не начат');}}}
 
 /* ===== 0.80, блок 7 (ТЗ 8.8): гоночные марки играют на свои сильные стороны — рынок пилотов и ответ на господство =====
    Слово автора: «Я не заметил, чтобы они покупали хороших пилотов, за них нет конкуренции, они почти всегда свободны… Они сейчас
@@ -58894,7 +58977,7 @@ function r3dScale(dt,W,H){const Q=gq(),dprMax=Math.min(Q.dpr,window.devicePixelR
   if(R.t>1.5){const slow=R3.ftAvg>Math.max(0.021,R3.ftMin*1.45),fast=R3.ftAvg<R3.ftMin*1.12;
     if(slow){R3.slowT=(R3.slowT||0)+dt;if(R3.slowT>0.8&&R3.scale>floor){R3.scale=Math.max(floor,R3.scale-0.08);R3.slowT=0;R3.ftAvg=R3.ftMin*1.2;}
       // на пределе размера — без отражений вдали и с меньшей травой (дальше — подсказка «Экономно»)
-      if(R3.scale<=floor+0.001&&R3.slowT>4&&!R3.lowQ){R3.lowQ=true;R3.slowT=0;if(!R3.lowSaid){R3.lowSaid=1;rMsg('Графика упрощена: в настройках есть режим «Экономно»',3);}}}
+      if(R3.scale<=floor+0.001&&R3.slowT>4&&!R3.lowQ){R3.lowQ=true;R3.slowT=0;if(!R3.lowSaid){R3.lowSaid=1;low82Note();}}}
     else{R3.slowT=0;if(fast){R3.fastT=(R3.fastT||0)+dt;if(R3.fastT>2&&R3.scale<1){R3.scale=Math.min(1,R3.scale+0.05);R3.fastT=0;}}else R3.fastT=0;}}
   return dprMax*Math.max(floor,R3.scale);}
 function r3dRender(dt){
@@ -61927,16 +62010,16 @@ function musicPlay(force){
   if(AU.cue&&AU.cue.a.paused&&Date.now()-AU.cue.t>2500)AU.cue=null;/* запись встала сама, а событие не пришло */
   if(AU.cue){if(!AU.on.music||AU.sagaHold||AU.flyHold||AU.reelHold)cueStop();else{AU.cue.want=Math.max(AU.cue.want||0,force?2:1);if(AU.el&&!AU.el.paused)try{AU.el.pause();}catch(_){errQuiet(_);}musUI();return;}}
   // 0.36: пока идёт фильм о герое (рассказ голосом), музыка на паузе — потом продолжается с того же места
-  const tr=musCur(),want=AU.on.music&&!AU.paused&&!AU.sagaHold&&!AU.flyHold&&!AU.reelHold&&(!R||AU.on.race)&&tr;/* 0.39: в полёте граммофон молчит */
+  const tr=musCur(),want=AU.on.music&&!AU.paused&&!AU.sagaHold&&!AU.flyHold&&!AU.reelHold&&(!R||R.demo||AU.on.race)&&tr;/* 0.82 (82.13): гонка заставки за меню музыку не глушит *//* 0.39: в полёте граммофон молчит */
   if(!want){if(AU.el&&!AU.el.paused)AU.el.pause();AU.synth=null;AU.real=false;musUI();return;}
   if(tr.synth){if(AU.el&&!AU.el.paused)AU.el.pause();AU.real=false;if(force||!AU.synth||AU.synth.title!==tr.title){AU.synth=tr;AU.step=0;tr.end=0;AU.mel=0;}AU.nowPlaying=null;musUI();return;}
   AU.synth=null;AU.real=true;
   if(!AU.el){AU.el=new Audio();AU.el.preload='auto';AU.el.addEventListener('ended',()=>musNext(1));
     // 0.39: записи сменяются мягко — в конце громкость сходит на нет за три секунды, в начале поднимается за две (вместо обрыва и щелчка)
-    AU.el.addEventListener('timeupdate',()=>{const el=AU.el;if(!el||AU.ducked||!isFinite(el.duration)||el.duration<12)return;const base=R?0.2:0.5,t=el.currentTime,left=el.duration-t;const k=Math.min(1,t/2)*Math.min(1,Math.max(0,left-0.3)/3);const v=base*(0.15+0.85*k);if(Math.abs(el.volume-v)>0.01)try{el.volume=v;}catch(_){errQuiet(_);}});
+    AU.el.addEventListener('timeupdate',()=>{const el=AU.el;if(!el||AU.ducked||!isFinite(el.duration)||el.duration<12)return;const base=R&&!R.demo?0.2:0.5,t=el.currentTime,left=el.duration-t;const k=Math.min(1,t/2)*Math.min(1,Math.max(0,left-0.3)/3);const v=base*(0.15+0.85*k);if(Math.abs(el.volume-v)>0.01)try{el.volume=v;}catch(_){errQuiet(_);}});
     AU.el.addEventListener('playing',()=>{AU.errs=0;const tr=AU.nowPlaying;if(tr&&!tr.own)AU.remoteErr=0;});
     AU.el.addEventListener('error',()=>{if(AU.el.getAttribute('src'))musErr();});}
-  if(!AU.ducked)AU.el.volume=R?0.2:0.5;
+  if(!AU.ducked)AU.el.volume=R&&!R.demo?0.2:0.5;
   if(force||AU.el.getAttribute('src')!==tr.src){AU.el.src=tr.src;AU.nowPlaying=tr;try{if(typeof musHeard==='function')musHeard(tr);}catch(_){errQuiet(_);}
     // 0.37: что звучало недавно — в следующих плейлистах реже (последние 14 записей)
     AU.recent=(AU.recent||[]).filter(x=>x!==tr.title);AU.recent.push(tr.title);if(AU.recent.length>14)AU.recent.shift();}
@@ -62277,9 +62360,17 @@ function rec81Mark(h){const r=rec81Set(),i=REC81.info;if(!r||!i||typeof h!=='str
 {const f0=openSettings;openSettings=function(){try{if(!REC81.info)rec81Run();}catch(e){errQuiet(e);}/* старый игрок: замер — при первом открытии «Настроек» */const os=openSheet;openSheet=function(h,...rest){try{h=rec81Mark(h);}catch(e){errQuiet(e);}return os.call(this,h,...rest);};try{return f0.apply(this,arguments);}finally{openSheet=os;}};}
 // в гонке: рывки 10 секунд подряд — один раз за партию предложить «экономно»
 const FPS81={last:0,bad:0,shown:false};
-function fps81Loop(t){try{const rs=document.getElementById('raceScreen');if(rs&&!rs.hidden&&AU.on.gq!=='eco'&&!FPS81.shown&&!(G&&G.fps81)){const dt=FPS81.last?t-FPS81.last:16;FPS81.last=t;
-      FPS81.bad=dt>40?FPS81.bad+dt:Math.max(0,FPS81.bad-dt*2);if(FPS81.bad>10000){FPS81.shown=true;if(G)G.fps81=1;fps81Hint(rs);}requestAnimationFrame(fps81Loop);return;}}catch(e){errQuiet(e);}
-  FPS81.last=0;FPS81.bad=0;setTimeout(()=>requestAnimationFrame(fps81Loop),1000);}
+// 0.82 (82.9): считается только сам заезд — не постройка трассы, не заставка и не отсчёт; одна долгая остановка кадра — не «10 секунд рывков»;
+// в боксах подсказка ждёт; новый заезд — счёт сначала
+function fps81On(){const rs=document.getElementById('raceScreen');return !!(rs&&!rs.hidden&&R&&!R.demo&&!R.loading&&!R.film&&!R.done&&R.mode==='drive'&&R.t>0&&AU.on.gq!=='eco'&&AU.on.gfx!=='2d');}
+function fps81Tick(dt){FPS81.bad=dt>40?FPS81.bad+Math.min(dt,250):Math.max(0,FPS81.bad-dt*2);return FPS81.bad>10000&&!(R&&R.me&&(R.me.pitT>0||R.me.pitRail));}
+function fps81Loop(t){try{if(FPS81.race!==R){FPS81.race=R;FPS81.bad=0;FPS81.last=0;}
+    if(!FPS81.shown&&!(G&&G.fps81)&&fps81On()){const dt=FPS81.last?t-FPS81.last:16;FPS81.last=t;
+      if(fps81Tick(dt)){FPS81.shown=true;if(G)G.fps81=1;fps81Hint(document.getElementById('raceScreen'));}requestAnimationFrame(fps81Loop);return;}}catch(e){errQuiet(e);}
+  FPS81.last=0;setTimeout(()=>requestAnimationFrame(fps81Loop),1000);}
+// «Графика упрощена» — маленькой плашкой под верхней строкой, раз за партию (была крупная строка поперёк дороги в каждой гонке)
+function low82Note(){if(R&&R.demo)return;if((G&&(G.low82||G.fps81))||document.querySelector('.fps81'))return;if(G)G.low82=1;const rs=document.getElementById('raceScreen');if(!rs)return;
+  const d=document.createElement('div');d.className='low82';d.textContent='Графика упрощена · режим «Экономно» — в настройках';rs.appendChild(d);setTimeout(()=>d.remove(),4500);}
 function fps81Hint(rs){const d=document.createElement('div');d.className='fps81';d.innerHTML='Гонка идёт рывками — включить «экономно»? <button class="btn sm" data-act="fps81">Включить</button> <button class="iconbtn" aria-label="Закрыть">×</button>';
   d.querySelector('.iconbtn').onclick=()=>d.remove();rs.appendChild(d);setTimeout(()=>d.remove(),15000);}
 try{if(typeof requestAnimationFrame==='function'&&!(typeof global!=='undefined'&&global.__SRC))setTimeout(()=>requestAnimationFrame(fps81Loop),3000);}catch(e){errQuiet(e);}
@@ -63140,6 +63231,41 @@ if(typeof document!=='undefined'&&document.addEventListener)document.addEventLis
   const box=document.getElementById('m80lib');if(box)box.outerHTML=mus80LibHTML();
 }catch(err){errQuiet(err);}});
 
+/* ================= 0.82 (ТЗ 82.13): ЗАГЛАВНАЯ МЕЛОДИЯ В ГЛАВНОМ МЕНЮ =================
+   Слово автора 17 декабря: «При открытии игры не играет заглавная песня».
+   Почему молчало: (1) за меню идёт живая 3D-гонка, а в гонке музыка по умолчанию выключена — правило задевало и заставку (50-audio.js,
+   musicPlay: теперь гонка заставки не в счёт); (2) первое касание ловилось по pointerdown — на телефоне браузер разрешает звук только
+   по отпусканию пальца, запуск отклонялся, и второй попытки не было.
+   Теперь в меню звучит марш «Автоимперия» (own_avto, вшит в игру), дальше — обычный плейлист. В приложении — сразу, в браузере — с первого
+   касания; строка в меню говорит, что звучит, и включает или выключает музыку. В партии — музыка эпохи, как раньше; если первое касание сразу «Продолжить», марш доиграет в партии. */
+const TITLE82={on:false,ok:typeof document!=='undefined'&&!(typeof global!=='undefined'&&global.__SRC)};
+function title82Tr(){const m=OWN_MUSIC.own_avto;return {orch:true,own:true,id:'own_avto',src:'music/own_avto.m4a',title:m.cap,y:m.y,st:m.st,mood:m.mood,by:m.by,lic:m.lic||'CC0',page:'',c:'',kind:'own',title82:1};}
+const TITLE82_TR=title82Tr();
+function title82Menu(){return typeof MS!=='undefined'&&!!MS&&!MS.hidden;}
+{const f0=musCur;musCur=function(){return TITLE82.on?TITLE82_TR:f0.apply(this,arguments);};}
+{const f0=musicPlay;musicPlay=function(force){if(TITLE82.on&&force&&AU.el&&AU.el.getAttribute('src')===TITLE82_TR.src&&!AU.el.ended)force=false;/* плейлист собрался заново — марш не начинать сначала */return f0.call(this,force);};}
+{const f0=musNext;musNext=function(){TITLE82.on=false;return f0.apply(this,arguments);};}   // марш доиграл или нажали «Дальше» — обычный плейлист
+{const f0=musErr;musErr=function(){if(TITLE82.on)TITLE82.on=false;return f0.apply(this,arguments);};}
+function title82UI(){const b=document.getElementById('mus82');if(!b)return;const on=AU.on.music&&!AU.paused,pl=on&&AU.el&&!AU.el.paused,tr=musCur();
+  b.classList.toggle('wait',on&&!pl);b.innerHTML=!on?'♪ Музыка выключена — <u>включить</u>':pl?`♪ ${esc((typeof mus80Line==='function'?mus80Line(tr):tr&&tr.title)||'')} · <u>выключить</u>`:'♪ Коснитесь экрана — заиграет музыка';}
+{const f0=musUI;musUI=function(){const r=f0.apply(this,arguments);try{title82UI();}catch(e){errQuiet(e);}return r;};}
+function title82Play(){if(!TITLE82.on||!AU.on.music||AU.paused)return;try{musicPlay();}catch(e){errQuiet(e);}setTimeout(title82UI,350);}
+if(TITLE82.ok){
+  {const f0=showMainMenu;showMainMenu=function(){TITLE82.on=true;const r=f0.apply(this,arguments);try{
+      const foot=MS.querySelector('.menu-foot');if(foot){const b=document.createElement('button');b.id='mus82';b.className='mus82';b.type='button';b.setAttribute('data-act','mus82');foot.parentNode.insertBefore(b,foot);}
+      if(typeof cueStop==='function')cueStop();
+      if(typeof AndroidTTS!=='undefined')setTimeout(()=>{if(title82Menu())try{auInit();}catch(e){errQuiet(e);}title82Play();},200);   // приложение: звук разрешён без касания
+      else title82Play();title82UI();}catch(e){errQuiet(e);}return r;};}
+  // вход в партию: марш, который ещё не слышали (первое же касание — «Продолжить»), доигрывает в партии один раз за запуск, дальше — музыка эпохи
+  {const f0=hideMainMenu;hideMainMenu=function(){const was=TITLE82.on,el=AU.el,t=el&&el.getAttribute('src')===TITLE82_TR.src?el.currentTime||0:0;const r=f0.apply(this,arguments);
+      if(!was)return r;if(!TITLE82.once&&t<20){TITLE82.once=true;return r;}
+      TITLE82.once=true;TITLE82.on=false;if(AU.ctx)setTimeout(()=>{if(TITLE82.on)return;try{AU.lastY=null;if(AU.pl&&AU.pl.length)musBuild(true);musicPlay();}catch(e){errQuiet(e);}},0);return r;};}
+  // звук в браузере разрешён по отпусканию пальца: повтор — на каждое касание, пока музыка не пошла
+  const go=ev=>{try{if(!TITLE82.on||!AU.on.music||AU.paused||(AU.el&&!AU.el.paused))return;if(ev.target&&ev.target.closest&&ev.target.closest('#mus82'))return;auInit();title82Play();}catch(e){errQuiet(e);}};
+  ['touchend','click'].forEach(t=>document.addEventListener(t,go,{capture:true,passive:true}));
+  setInterval(()=>{if(title82Menu())title82UI();},1500);
+}
+
 /* ================= ACTIONS ================= */
 function stopAuto(){if(auto){clearInterval(auto);auto=null;const ab=document.getElementById('autoBtn');if(ab){ab.textContent='▶';ab.classList.remove('on');}}}
 function ngKeep(){const g=id=>document.getElementById(id);if(!draft)return;if(g('cname'))draft.company=g('cname').value;if(g('fname'))draft.first=g('fname').value;if(g('rname'))draft.rname=g('rname').value;}
@@ -63408,6 +63534,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     if(typeof creditAfter==='function'&&G&&creditAfter(G,c0)){try{save();if(typeof sheet!=='undefined'&&sheet.hidden)render();}catch(_){errQuiet(_);}}
     try{if(typeof crDecorate==='function'){crDecorate(document.getElementById('view')||document.body);crDecorate(document.getElementById('sheetBody'));}}catch(_){errQuiet(_);}
   }catch(err){const id=errNote(err,'действие «'+b.dataset.act+'»');try{toast('Действие не выполнено. Ошибка № '+id+' записана в журнал («Об игре»)');}catch(_){}}});
+// 0.82 (82.13): строка музыки в меню — включить или выключить
+ACT.mus82=()=>{auInit();const pl=AU.on.music&&!AU.paused&&AU.el&&!AU.el.paused;if(pl){AU.paused=true;}else{AU.paused=false;AU.on.music=true;}auApply();musicPlay();setTimeout(title82UI,300);};
 ACT.errcopy=d=>errCopy(d&&d.i?+d.i:0);ACT.errclear=()=>{errClear();openSheet(errSheetHTML());};ACT.errlog=()=>openSheet(errSheetHTML());
 // Кнопка «Назад» на Android: закрываем окна по очереди
 window.androidBack=function(){
@@ -64920,6 +65048,7 @@ ACT.rkbBuy80=function(d){const s=G;if(!rkbBuy80(s,d.k,+d.v))toast('Купить 
 ACT.rkbBuyOff80=function(d){const s=G;if(rkbBuyOff80(s,d.k))save();rerender();flushToasts();};
 ACT.rkbSell80=function(d){const s=G;if(rkbSellAct80(s,d.v)){save();render();}flushToasts();};
 ACT.airsh80=function(d){const s=G;if(airshowGo80(s,d.k)){save();render();}flushToasts();};
+ACT.of82=d=>{of82Do(G,d.k,d.v);save();render();flushToasts();};   // 0.82 (82.16): решение из строки «Дел»
 
 /* ===== 0.80, блок 13 (4.22): совместные автозаводы в Китае — механика.
    По истории (claude/issledovanie-0.80-chatgpt-2.md, пачка 8): Beijing Jeep (контракт 5 мая 1983, AMC — 31,35 %, AMC вложила
@@ -65135,12 +65264,132 @@ document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlK
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(kbd81Film(e.key==='ArrowRight'?'next':'prev'))e.preventDefault();}
 },true);   // в фазе захвата — раньше обработчика Esc из 31c-explain: иначе он закроет подсказку, а этот — ещё и лист
 
+/* ================= 0.82 (ТЗ 82.39): ИГРА ПЕРЕЖИВАЕТ ПЕРЕЗАПУСК СТРАНИЦЫ =================
+   Слово автора 20 декабря: «Периодически всплывает меню». Браузер телефона выгружает тяжёлую вкладку из памяти (или она падает),
+   складной аппарат пересоздаёт окно, жест «Назад» уводит со страницы — и игра открывалась с главного меню, без единого слова.
+   Теперь:
+   • у каждого запуска — запись: какой по счёту, чем кончился прошлый (закрыт, обновлён, выгружен браузером, оборван), на каком экране,
+     сколько прожил, память, потерян ли 3D-контекст, последняя ошибка. Последние 20 — в «Скопировать журнал» («Об игре», «Настройки»);
+   • если партия оборвалась, она открывается снова на том же экране, с плашкой — а не с меню (дважды подряд сразу после запуска — меню);
+   • оборванная гонка не пропадает: заявка и взнос на месте, игрок выбирает — проехать заново или посчитать; испытание самолёта — так же;
+   • «Назад» в браузере закрывает окна по очереди, как в приложении; с «Завода» и из гонки уводит только второе нажатие подряд. */
+const SESS82={k:'avt-sess82',lk:'avt-sess82log',rk:'avt-race82',cur:null,prev:null,how:'',log:[],loops:0,back:0,on:typeof document!=='undefined'&&!(typeof global!=='undefined'&&global.__SRC)};
+function sess82Get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function sess82Put(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){errQuiet(e);}}
+function sess82Mem(){try{const m=performance.memory;return m?Math.round(m.usedJSHeapSize/1048576):0;}catch(e){return 0;}}
+// где сейчас игрок: меню, вкладка, гонка, полёт
+function sess82Where(){const c={on:0,tab:'plant',scene:''};try{c.on=G&&typeof MS!=='undefined'&&MS&&MS.hidden?1:0;c.tab=tab;
+    c.scene=typeof FL!=='undefined'&&FL.on?'fly':typeof R!=='undefined'&&R&&!R.demo&&R.mode==='drive'?'race':'';c.y=Math.round(window.scrollY||0);}catch(e){errQuiet(e);}return c;}
+function sess82Beat(){const c=SESS82.cur;if(!c)return;Object.assign(c,sess82Where(),{hb:Date.now(),mem:sess82Mem()});sess82Put(SESS82.k,c);}
+// чем кончился прошлый запуск. nav — вид загрузки страницы, disc — браузер сам выгрузил вкладку (Chrome), same — та же вкладка
+function sess82How(p,nav,disc){if(!p)return 'first';if(disc)return 'discard';if(p.closed)return nav==='reload'||nav==='back_forward'?'reload':'closed';return 'broken';}
+const SESS82_T={first:'первый запуск',discard:'вкладка выгружена браузером (мало памяти)',reload:'страница обновлена',closed:'закрыта игроком',broken:'оборвана: игру закрыл браузер или система'};
+// вернуть ли игрока сразу в партию: оборвано или обновлено посреди игры, в той же вкладке, не позже трёх часов; два обрыва сразу после возврата — меню
+function sess82Resume(p,how,same,now){if(!p||!p.on)return false;if(p.loops>=2)return false;if(how==='discard')return true;
+  if(how==='reload')return true;if(how!=='broken')return false;return !!same&&now-(p.hb||0)<3*3600e3;}
+function sess82Start(){if(!SESS82.on)return;const p=sess82Get(SESS82.k);SESS82.prev=p;SESS82.log=sess82Get(SESS82.lk)||[];
+  let nav='',disc=false,same=false,id='';
+  try{const e=performance.getEntriesByType('navigation')[0];nav=e?e.type:'';}catch(e){errQuiet(e);}try{disc=!!document.wasDiscarded;}catch(e){errQuiet(e);}
+  // своя метка вкладки: вторая вкладка с игрой не считает первую «оборванной»; приложение и значок на экране — всегда одно окно
+  try{id=sessionStorage.getItem('avt-tab82')||'';const solo=location.protocol==='file:'||!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;same=solo||!!(p&&id&&p.id===id);
+    if(!id){id=Math.random().toString(36).slice(2,8);sessionStorage.setItem('avt-tab82',id);}}catch(e){errQuiet(e);}
+  let how=sess82How(p,nav,disc);if(how==='broken'&&!same)how='closed';
+  SESS82.how=how;SESS82.resume=sess82Resume(p,how,same,Date.now());
+  if(p){const L=SESS82.log;const er=ERRLOG.list[ERRLOG.list.length-1];
+    L.push({n:p.n,at:p.t0,min:Math.round(((p.hb||p.t0)-p.t0)/6000)/10,how,scene:p.on?(p.scene==='race'?'гонка':p.scene==='fly'?'полёт':'вкладка «'+tabTitle(p.tab)+'»'):'главное меню',rc:p.rc||'',d:p.d||'',mem:p.mem||0,gl:p.gl||0,hid:p.hid?1:0,err:er&&er.id>(p.e0||0)?er.id:0});
+    if(L.length>20)L.splice(0,L.length-20);sess82Put(SESS82.lk,L);}
+  const short=p&&(how==='broken'||how==='discard')&&p.res&&!p.tap&&(p.hb||p.t0)-p.t0<25e3;
+  SESS82.cur={n:((p&&p.n)||0)+1,id,t0:Date.now(),hb:Date.now(),on:0,tab:'plant',scene:'',closed:0,res:SESS82.resume?1:0,loops:short?(p.loops||0)+1:0,cut:((p&&p.cut)||0)+((how==='broken'||how==='discard')&&p&&p.on?1:0),e0:ERRLOG.seq};
+  sess82Put(SESS82.k,SESS82.cur);
+  setInterval(()=>{if(!document.hidden)sess82Beat();},15000);
+  document.addEventListener('visibilitychange',()=>{const c=SESS82.cur;if(document.hidden){try{if(G&&MS.hidden&&!R)save();}catch(e){errQuiet(e);}c.hid=1;}else{c.hid=0;c.closed=0;}sess82Beat();});
+  document.addEventListener('pointerdown',()=>{if(!SESS82.cur.tap){SESS82.cur.tap=1;sess82Beat();}},true);
+  window.addEventListener('pagehide',()=>{SESS82.cur.closed=1;sess82Beat();});
+  window.addEventListener('pageshow',()=>{SESS82.cur.closed=0;sess82Beat();});
+  document.addEventListener('webglcontextlost',()=>{const c=SESS82.cur;c.gl=(c.gl||0)+1;sess82Beat();},true);
+  sess82History();}
+// вызывается из 99-boot: true — партия открыта на прежнем месте, меню не нужно
+function sess82Boot(){try{sess82Start();if(!SESS82.resume){if(SESS82.prev&&SESS82.prev.loops>=2&&SESS82.prev.on)toast('Игра несколько раз закрылась сразу после запуска — открыто меню');return false;}
+    const p=SESS82.prev;if(!loadSlot('auto'))return false;hideMainMenu();tab=TAB_TITLE[p.tab]?p.tab:'plant';shownCash=null;lastDate='';
+    try{sess82Lost();}catch(e){errNote(e,'возврат в оборванную гонку');}
+    render();if(p.y)setTimeout(()=>{try{window.scrollTo(0,p.y);}catch(e){errQuiet(e);}},60);
+    sess82Note(SESS82.how==='reload'?'Страница обновилась — партия открыта на том же месте.':'Игра была перезапущена браузером — партия открыта на том же месте.');
+    if(G.over&&G.final&&typeof openFinal==='function')openFinal();sess82Beat();return true;}
+  catch(e){errNote(e,'возврат в партию');try{G=null;}catch(_){errQuiet(_);}return false;}}
+function sess82Note(t){const d=document.createElement('div');d.className='sess82';d.setAttribute('role','status');d.innerHTML=`<span>${esc(t)}</span><button class="iconbtn" aria-label="Закрыть">×</button>`;d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),12000);}
+/* ---------- оборванная гонка и полёт: заявка не пропадает ---------- */
+function sess82Race(setup){if(!SESS82.on||!setup||!setup.rc||setup.quiet||setup.mode==='calc'||!G)return;const rc=setup.rc;if(rc.rec)return;
+  const o={m:mi(G),key:rc.key,name:rc.name,dx:rc.dx?1:0,s:{}};for(const k in setup)if(k!=='rc'&&k!=='entries'&&typeof setup[k]!=='function'&&typeof setup[k]!=='object')o.s[k]=setup[k];
+  o.e=(setup.entries||[]).map(e=>{const x={...e};if(e.md&&(G.models||[]).some(m=>m.id===e.md.id))x.md={ref:e.md.id};return x;});
+  sess82Put(SESS82.rk,o);if(SESS82.cur){SESS82.cur.rc=rc.key;SESS82.cur.d=MONTHS[G.m]+' '+G.y;SESS82.cur.scene='race';sess82Beat();}}
+function sess82RaceDone(){if(SESS82.on){sess82Put(SESS82.rk,null);if(SESS82.cur){SESS82.cur.rc='';sess82Beat();}}}
+function sess82Setup(o){const rc=raceByKey(o.key);if(!rc)return null;const E=(o.e||[]).map(e=>({...e,md:e.md&&e.md.ref!==undefined?(G.models||[]).find(m=>m.id===e.md.ref):e.md}));
+  if(!E.length||E.some(e=>!e.md))return null;return {...o.s,rc,entries:E};}
+// после обрыва: что было на экране — вопрос игроку (событием партии, чтобы пережило и второй обрыв)
+function sess82Lost(){const o=sess82Get(SESS82.rk),s=G;if(!o)return;const drop=()=>sess82Put(SESS82.rk,null);
+  if(o.m!==mi(s)||s.over){drop();return;}
+  if(o.fly){drop();const md=((s.air&&s.air.models)||[]).find(m=>m.id===o.fly);if(!md||!airCanTest(md)||s.pending.some(p=>p.airId===md.id))return;
+    s.pending.unshift({title:`«${md.name}»: испытание прервалось`,deck:'Первый полёт',text:'Игра была перезапущена посреди полёта. Самолёт цел, испытание можно повторить.',img:'',kicker:'Авиацех',airId:md.id,own:1,paper:true,choices:[['✈ Лететь ещё раз','air:fly:'+md.id],['Доверить испытателю','air:test:'+md.id]]});save();return;}
+  if(o.dx){drop();if(s.dx&&!s.pending.some(p=>(p.choices||[]).some(c=>c[1]==='dxDrive')))s.pending.unshift({title:'Дуэль прервалась',deck:o.name||'',text:'Игра была перезапущена посреди заезда. Соперник ждёт на старте.',img:'',kicker:'Дуэль',own:1,paper:true,choices:[['Проехать заново','dxDrive'],['Посчитать без заезда','dxSim']]});save();return;}
+  if((s.raceDone||{})[o.key]!==undefined||s.pending.some(p=>p.rz82)||!sess82Setup(o)){if(!s.pending.some(p=>p.rz82))drop();return;}
+  s.pending.unshift({title:'Гонка прервалась',deck:o.name||'',text:'Игра была перезапущена посреди заезда. Заявка и взнос на месте — платить второй раз не нужно.',img:'',kicker:'Гонки',own:1,noArt:1,paper:true,rz82:1,choices:[['Проехать заново','rz82:drive'],['Посчитать без заезда','rz82:calc']]});save();}
+function sess82Go(key){const s=G,o=sess82Get(SESS82.rk);s.pending.shift();save();render();if(!o)return;const st=sess82Setup(o);if(!st||(s.raceDone||{})[o.key]!==undefined){sess82RaceDone();return;}
+  stopAuto();if(key==='rz82:drive')realLoad(st.rc,()=>startRace(st));else{sess82RaceDone();st.mode='calc';startRace(st);}}
+if(SESS82.on){
+  {const f0=resolve;resolve=function(key){if(typeof key==='string'&&/^rz82:/.test(key))return sess82Go(key);return f0.apply(this,arguments);};}
+  {const f0=startRace;startRace=function(setup){try{sess82Race(setup);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+  {const f0=finishRace;finishRace=function(){const dr=R&&!R.demo&&R.mode==='drive',r=f0.apply(this,arguments);if(dr&&!R){sess82RaceDone();try{save();}catch(e){errQuiet(e);}}return r;};}
+  {const f0=flyStart;flyStart=function(cfg){const r=f0.apply(this,arguments);try{if(r&&G&&FL.on){save();if(cfg&&cfg.kind==='test'&&cfg.md)sess82Put(SESS82.rk,{fly:cfg.md.id,m:mi(G)});sess82Beat();}}catch(e){errQuiet(e);}return r;};}
+  {const f0=flyClose;flyClose=function(){const r=f0.apply(this,arguments);try{const o=sess82Get(SESS82.rk);if(o&&o.fly)sess82Put(SESS82.rk,null);sess82Beat();}catch(e){errQuiet(e);}return r;};}
+  {const f0=render;render=function(){const r=f0.apply(this,arguments);try{const c=SESS82.cur;if(c&&(c.tab!==tab||!c.on))sess82Beat();}catch(e){errQuiet(e);}return r;};}
+  {const f0=showMainMenu;showMainMenu=function(){const r=f0.apply(this,arguments);sess82Beat();return r;};}
+}
+if(SESS82.on){const f0=ACT.continue;ACT.continue=function(){const r=f0.apply(this,arguments);try{if(G&&MS.hidden&&sess82Get(SESS82.rk)){sess82Lost();render();}}catch(e){errNote(e,'возврат в оборванную гонку');}return r;};}
+/* ---------- «Назад»: случайный жест не выбрасывает из гонки и в меню ---------- */
+{const f0=typeof window!=='undefined'&&window.androidBack;if(f0)window.androidBack=function(){const now=Date.now(),twice=now-SESS82.back<2500;
+  const race=R&&!R.demo&&R.mode==='drive'&&!(typeof REEL!=='undefined'&&REEL)&&!(typeof FL!=='undefined'&&FL.on);
+  if(race&&!twice){SESS82.back=now;try{rMsg('Ещё раз «Назад» — сойти с гонки');}catch(e){errQuiet(e);}return true;}
+  const calm=!race&&!R&&!(typeof REEL!=='undefined'&&REEL)&&!(typeof FL!=='undefined'&&FL.on)&&PW.hidden&&sheet.hidden&&MS.hidden&&tab==='plant';
+  if(calm&&!twice){SESS82.back=now;toast('Ещё раз «Назад» — в главное меню');return true;}
+  SESS82.back=0;return f0.apply(this,arguments);};}
+// в браузере «Назад» — та же кнопка: запись в истории ловит жест (ставится после первого касания, иначе браузер её пропускает)
+function sess82History(){try{if(!/^https?:$/.test(location.protocol)||!window.history||!history.pushState)return;let set=false;
+    const arm=()=>{if(set)return;set=true;try{history.pushState({avt82:1},'');}catch(e){errQuiet(e);}};
+    document.addEventListener('click',arm,true);
+    window.addEventListener('popstate',()=>{if(!set)return;set=false;let stay=false;try{stay=!!(window.androidBack&&window.androidBack());}catch(e){errNote(e,'кнопка «Назад»');stay=true;}
+      if(stay)setTimeout(arm,0);else try{history.back();}catch(e){errQuiet(e);}});}catch(e){errQuiet(e);}}
+/* ---------- журнал запусков: в отчёте об ошибках, в «Об игре» и в «Настройках» ---------- */
+function sess82When(t){try{const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}.${z(d.getMonth()+1)} ${z(d.getHours())}:${z(d.getMinutes())}`;}catch(e){return '';}}
+function sess82Text(){const c=SESS82.cur;if(!c)return '';const L=SESS82.log.slice().reverse();
+  return `\n\nЗапуски игры: ${c.n}, оборвано посреди партии: ${c.cut||0}. Сейчас — № ${c.n}, ${sess82When(c.t0)}, память ${sess82Mem()||'—'} МБ, экран ${innerWidth}×${innerHeight}×${devicePixelRatio||1}${c.gl?', 3D-контекст терялся '+c.gl+' раз':''}\n${typeof navigator!=='undefined'?navigator.userAgent:''}\n`
+    +L.map(r=>`№ ${r.n} · ${sess82When(r.at)} · ${r.min} мин · ${SESS82_T[r.how]||r.how} · ${r.scene}${r.rc?' '+r.rc:''}${r.d?' ('+r.d+')':''}${r.hid?' · игра была свёрнута':''}${r.mem?' · '+r.mem+' МБ':''}${r.gl?' · 3D-контекст терялся '+r.gl+' раз':''}${r.err?' · ошибка № '+r.err:''}`).join('\n');}
+{const f0=errText;errText=function(id){const t=f0.apply(this,arguments);try{return id?t:t+sess82Text();}catch(e){return t;}};}
+function sess82LineHTML(){const c=SESS82.cur;if(!c)return '';const l=SESS82.log.slice().reverse().find(r=>r.how==='broken'||r.how==='discard');
+  return `<p class="small muted" id="sess82line">Запусков игры: ${c.n}. ${c.cut?`Оборвано посреди партии: ${c.cut}${l?` — последний раз ${sess82When(l.at)}, ${esc(l.scene)}`:''}.`:'Посреди партии игра не обрывалась.'} <button class="link" data-act="errcopy">Скопировать журнал</button></p>`;}
+function sess82Wrap(name,re){const w={openAbout:()=>openAbout,openSettings:()=>openSettings}[name](),f=function(){const os=openSheet;openSheet=function(h,...a){try{if(typeof h==='string')h=re?h.replace(re,m=>sess82LineHTML()+m):h+sess82LineHTML();}catch(e){errQuiet(e);}return os.call(this,h,...a);};
+    try{return w.apply(this,arguments);}finally{openSheet=os;}};if(name==='openAbout')openAbout=f;else openSettings=f;}
+if(SESS82.on){sess82Wrap('openAbout',/<div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="errlog">/);sess82Wrap('openSettings',null);}
+
+/* ================= 0.82 (ТЗ 82.18): РАСКРЫЛИ, СЛОЖИЛИ, ПОВЕРНУЛИ =================
+   Вёрстка и 3D-сцены берут размер сами (холст меряется каждый кадр). Здесь — то, что считалось один раз при отрисовке: витрина «Империя»
+   сбоку на широком экране (wideLand), подсказка поверх листа, рисунки карточек. Размер сменился и устоялся — раздел строится заново
+   на том же месте; меню пересчитывается целиком: на складном Chrome оставлял справа полосу от прежней ширины. */
+const FOLD82={w:0,h:0,t:0,n:0};
+function fold82Do(){const w=innerWidth,h=innerHeight;if(Math.abs(w-FOLD82.w)<40&&(w>h)===(FOLD82.w>FOLD82.h)){FOLD82.w=w;FOLD82.h=h;return;}
+  FOLD82.w=w;FOLD82.h=h;FOLD82.n++;
+  try{if(typeof MS!=='undefined'&&!MS.hidden){const d=MS.style.display;MS.style.display='none';void MS.offsetWidth;MS.style.display=d;return;}
+    if(!G||(R&&!R.demo)||(typeof FL!=='undefined'&&FL.on)||!sheet.hidden||!PW.hidden||(typeof REEL!=='undefined'&&REEL)||G.pending.length)return;
+    const max=Math.max(1,document.documentElement.scrollHeight-h),k=Math.min(1,window.scrollY/max);render();
+    window.scrollTo(0,k*Math.max(0,document.documentElement.scrollHeight-h));}catch(e){errQuiet(e);}}
+if(typeof window!=='undefined'&&!(typeof global!=='undefined'&&global.__SRC)){FOLD82.w=innerWidth;FOLD82.h=innerHeight;
+  const go=()=>{clearTimeout(FOLD82.t);FOLD82.t=setTimeout(fold82Do,260);};window.addEventListener('resize',go);window.addEventListener('orientationchange',go);}
+
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
    строка «Эта карточка не открылась. Ошибка записана в журнал» с кнопкой «Скопировать ошибку», а остальной раздел работает.
    Список — все такие функции исходников (проверка v80.js сверяет его с кодом: новая карточка без обёртки — красный прогон).
    Файл стоит в конце сборки: обёртывается то, что получилось после всех доработок этих функций другими модулями. */
-const GUARD80=['achPaperHTML','advHTML','adviceHTML','advisorCard','airAdviceCard','airCarShopHTML','airFrontHTML','airMarketCard','airMarketHTML','airModelHTML','airModelsCard','airMotoShopHTML','airPlantCard','airShopHTML','airSkyCard','airSkyHTML','airTechHTML','auNowHTML','awardByHTML','awardCard','bbHTML','boardCard','brandHTML','brief80HTML','capUseHTML','carGalHTML','carShopCard','cashNoteHTML','cashSumHTML','chalCard','chanceHTML','cmpRowHTML','codeSheetHTML','compareHTML','contestHTML','costHTML','dNoteHTML','dealsCard','devPayRowHTML','diagHTML','digestCard','domScreenHTML','draftKeepHTML','drvBioHTML','duelHTML','duelMatchHTML','duelTrialHTML','dvCardHTML','econNetHTML','eqDesignHTML','fCard','farmCardHTML','finCreditHTML','firmCardHTML','firmClassHTML','flavorHTML','foldCard','formulaCardHTML','frHelpHTML','goalHTML','hiddenHTML','hn81CardHTML','holdingsHTML','horseHTML','humanLegacyHTML','innovSheetHTML','invHTML','jumpSheetHTML','kitHTML','leg81PairHTML','leg81PassHTML','legBarHTML','legCardHTML','legEndHTML','legPassHTML','legendCardHTML','lic81CardHTML','lineEmptyCard','lineSwitchHTML','lossHomeHTML','lossLineHTML','marketSizesHTML','matchSetupHTML','mbrandHTML','mdealsHTML','milCardHTML','mk9BarHTML','monthSumCard','motoEquipHTML','motoSupCard','mrecCard','mshopCard','mus80CreditsHTML','mus80InfoHTML','mus80LibHTML','mus80NowHTML','mvtpCard','netQuickHTML','nowCard','ordersCard','originPickHTML','ownCardHTML','ownItemHTML','ownMineHTML','ownPreviewHTML','ownXpHTML','paperHTML','paperReelHTML','patCardHTML','patDesignHTML','paybackHTML','photoHTML','placeCard','planCard','planCardHTML','planNoteHTML','plantHTML','plantRedundantHTML','portraitHTML','priceQuickHTML','prof81HTML','raceSetupMapHTML','raceTeamHTML','rdCardHTML','rdNoFrameHTML','rdRefHTML','reachHTML','recCardHTML','recHowHTML','recRowHTML','reelCapHTML','reelShotHTML','reelsCard','ringRowsHTML','riskHTML','riv81RopeHTML','sagaCard','sagaNowHTML','scenTaskHTML','scnSetupHTML','ser81Card','shNoteHTML','sharesCard','showPass80HTML','showPolCard','showsCard','subBarHTML','succ81HTML','swapPlanHTML','teamCard','titlesCard','trial81BtnHTML','trialCardHTML','trophyCabinetCard','trophyHTML','w2CapHTML','w2PeaceHTML','whCard','wikiBoxHTML','worldCard','xTipHTML','xTruckHTML','xpLineHTML','xpRowsHTML'];
+const GUARD80=['achPaperHTML','advHTML','adviceHTML','advisorCard','airAdviceCard','airCarShopHTML','airFrontHTML','airMarketCard','airMarketHTML','airModelHTML','airModelsCard','airMotoShopHTML','airPlantCard','airShopHTML','airSkyCard','airSkyHTML','airTechHTML','auNowHTML','awardByHTML','awardCard','bbHTML','boardCard','brandHTML','brief80HTML','capUseHTML','carGalHTML','carShopCard','cashNoteHTML','cashSumHTML','chalCard','chanceHTML','cmpRowHTML','codeSheetHTML','compareHTML','contestHTML','costHTML','dNoteHTML','dealsCard','devPayRowHTML','diagHTML','digestCard','domScreenHTML','draftKeepHTML','drvBioHTML','duelHTML','duelMatchHTML','duelTrialHTML','dvCardHTML','econNetHTML','eqDesignHTML','fCard','farmCardHTML','finCreditHTML','firmCardHTML','firmClassHTML','flavorHTML','foldCard','formulaCardHTML','frHelpHTML','goalHTML','hiddenHTML','hn81CardHTML','holdingsHTML','horseHTML','humanLegacyHTML','innovSheetHTML','invHTML','jumpSheetHTML','kitHTML','leg81PairHTML','leg81PassHTML','legBarHTML','legCardHTML','legEndHTML','legPassHTML','legendCardHTML','lic81CardHTML','lineEmptyCard','lineSwitchHTML','lossHomeHTML','lossLineHTML','marketSizesHTML','matchSetupHTML','mbrandHTML','mdealsHTML','milCardHTML','mk9BarHTML','monthSumCard','motoEquipHTML','motoSupCard','mrecCard','mshopCard','mus80CreditsHTML','mus80InfoHTML','mus80LibHTML','mus80NowHTML','mvtpCard','netQuickHTML','nowCard','ordersCard','originPickHTML','ownCardHTML','ownItemHTML','ownMineHTML','ownPreviewHTML','ownXpHTML','paperHTML','paperReelHTML','patCardHTML','patDesignHTML','paybackHTML','photoHTML','placeCard','planCard','planCardHTML','planNoteHTML','plantHTML','plantRedundantHTML','portraitHTML','priceQuickHTML','prof81HTML','raceSetupMapHTML','raceTeamHTML','rdCardHTML','rdNoFrameHTML','rdRefHTML','reachHTML','recCardHTML','recHowHTML','recRowHTML','reelCapHTML','reelShotHTML','reelsCard','ringRowsHTML','riskHTML','riv81RopeHTML','sagaCard','sagaNowHTML','scenTaskHTML','scnSetupHTML','ser81Card','sess82LineHTML','shNoteHTML','sharesCard','showPass80HTML','showPolCard','showsCard','subBarHTML','succ81HTML','swapPlanHTML','teamCard','titlesCard','trial81BtnHTML','trialCardHTML','trophyCabinetCard','trophyHTML','w2CapHTML','w2PeaceHTML','whCard','wikiBoxHTML','worldCard','xTipHTML','xTruckHTML','xpLineHTML','xpRowsHTML'];
 GUARD80.forEach(n=>{try{const f=eval(n);if(typeof f==='function'&&!f.__g)eval(n+'=errGuard(f,"'+n+'")');}catch(_){}});
 
 /* ================= 0.60, этап 6: НОВЫЕ СТРАНЫ — поздние таблицы и оформление =================
@@ -65377,7 +65626,7 @@ loadImages();
 // 0.36: фото-материалы для 3D начинают грузиться сразу при запуске — живая заставка и первая гонка появляются быстрее
 try{texPrefetch();}catch(_){errQuiet(_);}
 try{slotsInit();}catch(_){errQuiet(_);}   // 0.39: слоты 1–12 из IndexedDB — в память (список и загрузка работают сразу)
-showMainMenu();
+if(!(typeof sess82Boot==='function'&&sess82Boot()))showMainMenu();   // 0.82 (82.39): оборванная партия открывается на том же месте, а не с меню
 </script>
 
 </body></html>

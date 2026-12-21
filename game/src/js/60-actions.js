@@ -266,6 +266,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     if(typeof creditAfter==='function'&&G&&creditAfter(G,c0)){try{save();if(typeof sheet!=='undefined'&&sheet.hidden)render();}catch(_){errQuiet(_);}}
     try{if(typeof crDecorate==='function'){crDecorate(document.getElementById('view')||document.body);crDecorate(document.getElementById('sheetBody'));}}catch(_){errQuiet(_);}
   }catch(err){const id=errNote(err,'действие «'+b.dataset.act+'»');try{toast('Действие не выполнено. Ошибка № '+id+' записана в журнал («Об игре»)');}catch(_){}}});
+// 0.82 (82.13): строка музыки в меню — включить или выключить
+ACT.mus82=()=>{auInit();const pl=AU.on.music&&!AU.paused&&AU.el&&!AU.el.paused;if(pl){AU.paused=true;}else{AU.paused=false;AU.on.music=true;}auApply();musicPlay();setTimeout(title82UI,300);};
 ACT.errcopy=d=>errCopy(d&&d.i?+d.i:0);ACT.errclear=()=>{errClear();openSheet(errSheetHTML());};ACT.errlog=()=>openSheet(errSheetHTML());
 // Кнопка «Назад» на Android: закрываем окна по очереди
 window.androidBack=function(){
