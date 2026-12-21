@@ -1290,6 +1290,9 @@ details.more81[open]>summary{display:none}
 .mus82.wait{border-color:var(--brass);color:var(--brass)}
 /* 0.82 (82.9): «Графика упрощена» — плашкой, а не поперёк дороги */
 .low82{position:absolute;left:50%;top:calc(60px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:29;pointer-events:none;background:rgba(10,26,43,.78);border-radius:99px;padding:4px 11px;font-size:11px;color:var(--muted);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+/* 0.82 (82.16): предложение в «Делах» — с кнопками решения */
+.of82-b{grid-column:2/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tip .of82-b .btn{max-width:none}
 </style>
 
 <div class="wrap" hidden>
@@ -41290,7 +41293,7 @@ function recDone(s,pj){const x=recBuild(s,pj.sp);if(!x){addLog(`КБ не смо
   if(pj.short){x.v=Math.round(x.v*0.95*10)/10;x.rel=+(x.rel-0.05).toFixed(2);}   // на испытаниях вышло не по ТЗ
   x.id='rc'+((s.recId=(s.recId||0)+1));x.name=pj.name;x.y=s.y;x.cost=pj.cost||0;s.recCars.push(x);try{xpAdd(s,'aero',5);xpAdd(s,'eng',4);}catch(_){errQuiet(_);}
   pushEvent({own:1,noArt:1,kicker:'КБ',title:`Рекордный образец готов: «${x.name}»`,deck:`${typeof recPow==='function'?recPow(x):fmtN(x.hp)+' л.с.'} · расчётная скорость ${fmtN(Math.round(x.v))} км/ч`,
-    text:`«${x.name}» выкатили из опытного цеха: ${x.jet?`${x.jet>1?'два реактивных двигателя':'реактивный двигатель'} ${x.ae}, ${recPow(x)}`:fmtN(x.hp)+' л.с.'}${x.jet?'':x.ae?(x.eng==='ae2'?` двух авиамоторов ${x.ae}`:` авиамотора ${x.ae}`):x.eng==='two'?' двух моторов':''}, ${x.body==='stream'?'обтекаемый кузов, ':''}${fmtN(x.kg)} кг. Расчётная скорость — ${fmtN(Math.round(x.v))} км/ч; мировой рекорд сейчас — ${fmtN(Math.round(recCur(s,'lsr').v))} км/ч: ${recCur(s,'lsr').who}.\nПродавать образец нельзя — он построен ради одной мерной мили. Попытку объявляете вы: «Гонки» → «Мировые рекорды».`,choices:[['К рекордам','rec:open'],['Позже','ok']]},true);}
+    text:`«${x.name}» выкатили из опытного цеха: ${x.jet?`${x.jet>1?'два реактивных двигателя':'реактивный двигатель'} ${x.ae}, ${recPow(x)}`:fmtN(x.hp)+' л.с.'}${x.jet?'':x.ae?(x.eng==='ae2'?` двух авиамоторов ${x.ae}`:` авиамотора ${x.ae}`):x.eng==='two'?' двух моторов':''}, ${x.body==='stream'?'обтекаемый кузов, ':''}${fmtN(x.kg)} кг. Расчётная скорость — ${fmtN(Math.round(x.v))} км/ч; мировой рекорд сейчас — ${fmtN(Math.round(recCur(s,'lsr').v))} км/ч: ${recCur(s,'lsr').who}.\nПродавать образец нельзя — он построен ради одной мерной мили. Попытку объявляете вы: «Гонки» → «Мировые рекорды».`,choices:[...(recCan(s,'lsr')?[]:[[`Попытка сейчас · ${money(recFee(s,'lsr'))} · шанс ${Math.round(recChance(x.v,recCur(s,'lsr').v,x.rel,recDriver(s).sk)*100)} %`,'of82:rec:go']]),['К рекордам','rec:open'],['Позже','ok']]},true);}
 /* ---------- попытка ---------- */
 function recChance(v,cur,rel,sk){if(!(v>0))return 0;const fin=clamp(0.5+0.5*rel,0.3,0.97),z=(v*(0.96+0.04*sk)-cur)/(Math.max(1,v)*0.012);return fin*clamp(0.5+z/3.4,0.02,0.98);}
 function recDriver(s){const D=(s.drivers||[]).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];return D?{n:D.n,sk:D.sk,id:D.id}:{n:(PIONEERS[s.pioneer]||{}).name||'испытатель завода',sk:typeof pioSk==='function'?pioSk(s):0.6,id:null};}
@@ -41981,7 +41984,7 @@ function formDone(s,pj){const F=FORMULAS.find(x=>x.id===pj.f);if(!F)return;s.for
   pushEvent({own:1,kicker:'КБ',title:'Формульная машина готова',deck:`Формула Гран-при: ${F.d}`,text:`Из опытного цеха «${s.company}» выкатили одноместную машину с открытыми колёсами — под формулу Гран-при ${F.y} года (${F.d}).\nНа Гран-при${F.y>=1947?' и этапах чемпионата мира':''} она встаёт в заявку сама — подготовка «Формульная машина»; мотор и узлы берёт с вашей серийной модели. Смотреть и доводить её — «Гонки» → «Формульная машина». Машина годится, пока формула в силе.`,choices:[['К машине','formula:open'],['Понятно','ok']]},true);}
 // смена формулы: прежняя машина больше не допускается
 function formulaTick(s){if(!s||s.m!==0)return;const F=FORMULAS.find(x=>x.y===s.y);if(!F)return;const had=FORMULAS.some(x=>x.y<F.y&&s.formula&&s.formula[x.id]),has=s.formula&&s.formula[F.id];
-  if(had&&!has)pushEvent({own:1,noArt:1,kicker:'Гран-при',title:'Новая формула Гран-при',deck:F.d,text:`С ${F.y} года Гран-при идут по новой формуле: ${F.d}. Прежняя формульная машина «${s.company}» к гонкам больше не допускается — нужна новая, это проект КБ («Гонки» → «Формульная машина»).`,choices:[['Понятно','ok']]},true);}
+  if(had&&!has){const P82=formPreview(s,F.id);pushEvent({own:1,noArt:1,kicker:'Гран-при',title:'Новая формула Гран-при',deck:F.d,text:`С ${F.y} года Гран-при идут по новой формуле: ${F.d}. Прежняя формульная машина «${s.company}» к гонкам больше не допускается — нужна новая, это проект КБ${P82?`: ${money(P82.cost)}, около ${P82.mo} мес.`:''}${P82&&P82.why?` Сейчас начать нельзя: ${P82.why}.`:''}`,choices:[...(P82&&!P82.why&&!formBusy(s,F.id)?[[`Построить новую · ${money(P82.cost)}`,'of82:form:go']]:[]),['Позже','ok']]},true);}}
 {const f0=showcaseMonth;showcaseMonth=function(s){f0(s);try{formulaTick(s);}catch(e){console.warn('formula',e);}};}
 function formulaCardHTML(s){if(!s||s.mode==='racer'||(typeof airOnly==='function'&&airOnly(s))||s.y<FORMULAS[0].y-2)return '';
   const F=formulaAt(s.y),N=formulaNext(s.y),row=X=>{if(!X)return '';const have=s.formula&&s.formula[X.id],B=formBusy(s,X.id),P=have||B?null:formPreview(s,X.id),soon=X.y>s.y;
@@ -42209,11 +42212,9 @@ function rkbOffer80(s,force){const car=formulaCar(s);if(!car||s.mode==='racer'||
   let r=Math.random(),k='e';for(const x of RKB_SELL80){if(r<x[1]){k=x[0];break;}r-=x[1];}if(force&&typeof force==='string')k=force;
   const free=T.filter(n=>!sold.some(x=>x.who===n&&x.u===k));if(!free.length)return null;const who=free[Math.min(free.length-1,(free.length>1?1:0)+Math.floor(Math.random()*Math.max(1,free.length-1)))];   // чаще не первая команда: сильнейшие строят сами
   return {u:k,who,y,price:rkbSellPrice80(s,k,y,rkbWins80(s)),t:mi(s)};}
-function rkbSellTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1)return;if(s.rkbOf80){if(mi(s)-s.rkbOf80.t>2){addLog(`${s.rkbOf80.who}: предложение о покупке узла осталось без ответа — команда нашла другого поставщика.`,'');s.rkbOf80=null;}return;}
+function rkbSellTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1)return;if(s.rkbOf80)return;/* срок — 44v3-offers82.js */
   const car=formulaCar(s);if(!car||!(car.w>0)||rkbWins80(s)<1||mi(s)-(s.rkbT80??-99)<RKB_GAP80||Math.random()>=0.25)return;
-  const D=rkbOffer80(s);if(!D)return;s.rkbOf80=D;s.rkbT80=mi(s);const U=rkbUnit80(D.u);
-  pushEvent({kicker:'Гоночное КБ',own:1,loud:1,title:`${D.who} просит продать ${rkbAcc80(D.u)} вашей гоночной машины`,deck:`На сезон ${D.y} — ${money(D.price)}`,
-    text:`Команда ${D.who} видела вашу машину в деле и хочет на сезон ${D.y} ${rkbAcc80(D.u)} «${s.company}»: партия узлов и запасные части — за ${money(D.price)}. С вашим узлом соперник поедет быстрее. Ответить — «Гонки» → «Авто», «Формульная машина».`,choices:[['К машине','formula:open'],['Позже','ok']]});}
+  const D=rkbOffer80(s);if(!D)return;s.rkbOf80=D;s.rkbT80=mi(s);offer82(s,'rkb');}   // 0.82 (82.16): решение — в окне
 function rkbAcc80(k){return {e:'моторы',g:'коробки передач',c:'раму и подвеску',k:'тормоза'}[k]||'узлы';}
 function rkbSellAct80(s,v){const D=s.rkbOf80;if(!D)return false;s.rkbOf80=null;if(v==='no'){addLog(`Отказ: ${D.who} не получит ${rkbAcc80(D.u)} «${s.company}».`,'');return true;}
   const car=formulaCar(s),lv=rkbLv80(car,D.u),kk=D.u==='e'?Math.min(0.06,RKB_SELL_K80.e+0.005*lv):RKB_SELL_K80[D.u]||0.005;
@@ -43859,7 +43860,7 @@ function sponOffer80(s){const f=sponFame80(s);if(f<0.1)return null;const L=SPON_
 function sponTick80(s){if(!sponOpen80(s))return;const S=s.spon80;
   if(S&&S.y===s.y){s.cash+=Math.round(S.sum/12);S.got=(S.got||0)+Math.round(S.sum/12);}
   if(s.m===0){if(S&&S.y<s.y){const st=(s.raceLog||[]).filter(r=>r.y===S.y&&r.cls!=='moto').length;addLog(st>=S.starts?`${S.n}: сезон ${S.y} года выполнен (${st} стартов) — спонсор доволен.`:`${S.n}: в ${S.y} году ${st} стартов вместо ${S.starts} — спонсор уходит.`,st>=S.starts?'good':'bad');if(st<S.starts)s.spon80=null;else S.prev=1;}
-    if(!s.spon80||s.spon80.y<s.y){const O=sponOffer80(s);s.sponOff80=O;if(O)pushEvent({kicker:'Команда',own:1,loud:1,title:`${O.n} предлагает контракт`,deck:`${money(O.sum)} в год`,text:`Условия: команда в цветах ${O.n}${O.title?`, имя спонсора — в названии команды`:''}, не меньше ${O.starts} стартов за сезон. Ответить — «Гонки» → «Команда».`});}}}
+    if(!s.spon80||s.spon80.y<s.y){const O=sponOffer80(s);s.sponOff80=O;if(O){O.t=mi(s);offer82(s,'spon');}/* 0.82 (82.16): решение — в окне */}}}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length)sponTick80(s);}catch(e){errQuiet(e);}return r;};}
 function sponAct80(s,v){const O=s.sponOff80;if(!O)return false;if(v==='ok'){s.spon80=Object.assign({},O,{y:s.y});s.sponOff80=null;addLog(`Контракт со спонсором ${O.n}: ${money(O.sum)} в год, команда — в его цветах${O.title?`, «${O.n} ${s.company}»`:''}.`,'good');return true;}
   if(v==='more'){if(Math.random()<0.45){O.sum=Math.round(O.sum*1.15/1000)*1000;O.haggled=1;toast(`${O.n} согласен: ${money(O.sum)} в год`);}else{s.sponOff80=null;toast(`${O.n} передумал`);}return true;}
@@ -43888,8 +43889,8 @@ function rdealTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1||s.rdeal80)retur
   else if((s.drivers||[]).length&&wins>=2&&r<0.26){const D=(s.drivers||[]).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];
     if(D){const rv=(typeof BOT_DEF!=='undefined'&&BOT_DEF.length?BOT_DEF[Math.floor(Math.random()*BOT_DEF.length)].n:'соперник')||'соперник';s.rdeal80={k:'drv',who:rv,id:D.id,price:Math.round(driverFee(D,s)*12*(1.5+Math.random())/100)*100,t:mi(s)};}}
   else if(typeof seasonReg80==='function'&&seasonReg80(s,s.y)&&s.m===8&&r<0.3){s.rdeal80={k:'team',who:PRIV_N80[Math.floor(Math.random()*PRIV_N80.length)],price:Math.round((rcarPrice80(s,s.y)*20+teamUpkeep(s)*24)/1000)*1000,t:mi(s)};}
-  if(s.rdeal80){const D=s.rdeal80;pushEvent({kicker:'Команда',own:1,loud:1,title:D.k==='car'?`${D.who} хочет купить вашу гоночную машину`:D.k==='drv'?`${D.who} предлагает отступные за пилота`:`${D.who} хочет купить вашу команду в «Формуле-1»`,deck:money(D.price),text:'Ответить — «Гонки» → «Команда».'});}}
-{const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length){if(s.rdeal80&&mi(s)-s.rdeal80.t>2)s.rdeal80=null;rdealTick80(s);privTick80(s);}}catch(e){errQuiet(e);}return r;};}
+  if(s.rdeal80)offer82(s,s.rdeal80.k);/* 0.82 (82.16): решение — в окне */}
+{const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length){rdealTick80(s);privTick80(s);}}catch(e){errQuiet(e);}return r;};}
 function rdealAct80(s,v){const D=s.rdeal80;if(!D)return false;s.rdeal80=null;if(v==='no'){addLog(`Отказ: ${D.who}.`,'');return true;}
   if(D.k==='car'){s.cash+=D.price;s.rsold80=s.rsold80||{};s.rsold80[s.y]=(s.rsold80[s.y]||0)+1;
     pushEvent({kicker:'Гонки',title:`${D.who} выйдет на старт на машине «${s.company}»`,deck:`Продана за ${money(D.price)}`,text:'Частник на вашей машине — теперь соперник заводской команды.'});return true;}
@@ -43909,6 +43910,70 @@ function rdealCard80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1)return '';const 
     ${F||s.y>=1950?`<div class="row" style="margin-top:8px"><div><b>Машины частнику с поддержкой завода</b><p class="small muted">${P?`${esc(P.who)} едет на ваших машинах в ${s.y} году${P.pod?` · подиумов: ${P.pod}`:''}`:`как Jaguar и Ecurie Ecosse: машины и механики на сезон — ${money(privCost80(s))}; едет под своим именем, победы — слава вашей марки`}</p></div>${P?'':`<button class="btn sm" data-act="priv80">Дать машины</button>`}</div>`:''}</section>`;}
 SUB51.race.of['sec-rdeal80']='team';
 {const f0=teamCard;teamCard=function(s){const h=f0.apply(this,arguments);try{return h+rdealCard80(s);}catch(e){errQuiet(e);return h;}};}
+
+/* ================= 0.82 (ТЗ 82.16): ЛЮБОЕ ПРЕДЛОЖЕНИЕ — РЕШЕНИЕ ПРЯМО В ОКНЕ =================
+   Слово автора 17 декабря: «Когда делают предложение, хочется сразу принять решение, а не идти в раздел и искать кнопку».
+   Спонсор, продажа узлов гоночной машины, продажа машины, пилота и команды, готовая формульная машина и рекордный образец раньше
+   слали игрока во вкладку («Ответить — „Гонки“ → „Команда“»). Теперь в окне — всё для решения (что даёт, чего стоит, срок, что будет
+   без ответа) и кнопки: «Принять · +$N», «Просить больше», «Отказать», «Подумать». «Подумать» — строка в «Делах» с теми же кнопками
+   и сроком; срок вышел — отказ, строкой в журнале. Обход окон — claude/zhurnal-0.82.md.
+   Одно описание на вид предложения: OF82[вид] = {get — предложение, build — окно, act — решение, sum — деньги, due — срок}. */
+const OF82_MO=2;   // месяца на раздумье после месяца предложения
+function of82Due(D){return (D&&D.t!=null?D.t:mi(G))+OF82_MO;}
+function of82Date(t){return `${MONTHS_G[((t%12)+12)%12]} ${1895+Math.floor(t/12)} года`;}
+function of82Lap(s,k,y){try{const rf=rkbRef80(y,true),a=rkbLap80(rf),b=rkbLap80({...rf,hp:rf.hp*(1+k)});return Math.max(0,a-b);}catch(e){errQuiet(e);return 0;}}
+function of82Sec(v){return v>=0.05?`~${(Math.round(v*10)/10).toString().replace('.',',')} с`:'доли секунды';}
+const OF82={
+  spon:{get:s=>s.sponOff80,sum:D=>D.sum,no:D=>`${D.n}: предложение осталось без ответа — спонсор ушёл к другой команде.`,act:(s,v)=>sponAct80(s,v),who:D=>D.n,
+    build:(s,D)=>{const y=D.y,st=(s.raceLog||[]).filter(r=>r.y===y-1&&r.cls!=='moto').length;return {kicker:'Команда',title:`${D.n} предлагает контракт`,deck:`${money(D.sum)} в год`,yes:`Подписать · +${money(D.sum)} в год`,
+      text:`Что даёт: по ${money(Math.round(D.sum/12))} каждый месяц до конца ${y} года.\nУсловия: команда в цветах ${D.n}${D.title?', имя спонсора — в названии команды':''}, не меньше ${D.starts} стартов за сезон. В ${y-1} году у вас было ${st} ${plural(st,'старт','старта','стартов')}${st>=D.starts?' — условие по силам':' — понадобится ехать чаще'}. Не выполните — в январе спонсор уйдёт, но полученное не вернёт.`,
+      lost:'спонсор уйдёт к другой команде'};}},
+  rkb:{get:s=>s.rkbOf80,sum:D=>D.price,no:D=>`${D.who}: предложение о покупке узла осталось без ответа — команда нашла другого поставщика.`,act:(s,v)=>rkbSellAct80(s,v),who:D=>D.who,
+    build:(s,D)=>{const car=formulaCar(s),lv=car?rkbLv80(car,D.u):0,k=D.u==='e'?Math.min(0.06,RKB_SELL_K80.e+0.005*lv):RKB_SELL_K80[D.u]||0.005,sec=of82Lap(s,k,D.y);return {kicker:'Гоночное КБ',title:`${D.who} просит продать ${rkbAcc80(D.u)} вашей гоночной машины`,deck:`На сезон ${D.y} — ${money(D.price)}`,yes:`Продать · +${money(D.price)}`,sub:'formula',
+      text:`Что даёт: ${money(D.price)} в кассу сразу за партию узлов и запасные части на сезон ${D.y}.\nЧего стоит: с вашими узлами ${D.who} поедет быстрее на ${of82Sec(sec)} на пятикилометровом круге — весь сезон.`,lost:'команда найдёт другого поставщика'};}},
+  car:{get:s=>s.rdeal80&&s.rdeal80.k==='car'?s.rdeal80:null,sum:D=>D.price,no:D=>`${D.who}: предложение купить гоночную машину осталось без ответа.`,act:(s,v)=>rdealAct80(s,v),who:D=>D.who,
+    build:(s,D)=>({kicker:'Команда',title:`${D.who} хочет купить вашу гоночную машину`,deck:money(D.price),yes:`Продать · +${money(D.price)}`,text:`Что даёт: ${money(D.price)} в кассу сразу. Ваша команда остаётся с машиной — частнику строят вторую.\nЧего стоит: ваша машина — у соперников на старте: в формульных гонках ${s.y} года поле быстрее примерно на 1 %.`,lost:'покупатель найдёт другую машину'})},
+  drv:{get:s=>s.rdeal80&&s.rdeal80.k==='drv'?s.rdeal80:null,sum:D=>D.price,no:D=>`${D.who}: отступные за пилота остались без ответа.`,act:(s,v)=>rdealAct80(s,v),who:D=>D.who,
+    build:(s,D)=>{const d=DRIVERS.find(x=>x.id===D.id)||{n:'пилот',sk:0},L=(s.raceLog||[]).filter(r=>r.y>=s.y-1&&(r.drv===d.n||r.drvId===d.id)),w=L.filter(r=>r.place===1).length,rest=(s.drivers||[]).filter(id=>id!==D.id).map(id=>DRIVERS.find(x=>x.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];
+      return {kicker:'Команда',title:`${D.who} предлагает отступные за пилота`,deck:`${d.n} — ${money(D.price)}`,yes:`Отпустить · +${money(D.price)}`,text:`${d.n}: мастерство ${Math.round((d.sk||0)*100)}${w?`, побед за два года — ${w}`:''}. Гонорар — ${money(driverFee(d,s))} в месяц.\nЧто даёт: ${money(D.price)} в кассу сразу.\nЧего стоит: пилот уходит к сопернику. ${rest?`Лучшим в команде останется ${rest.n} (мастерство ${Math.round(rest.sk*100)}).`:'Других пилотов в команде нет — понадобится нанять нового.'}`,lost:'пилот останется у вас'};}},
+  team:{get:s=>s.rdeal80&&s.rdeal80.k==='team'?s.rdeal80:null,sum:D=>D.price,no:D=>`${D.who}: предложение купить команду осталось без ответа.`,act:(s,v)=>rdealAct80(s,v),who:D=>D.who,
+    build:(s,D)=>({kicker:'Команда',title:`${D.who} хочет купить вашу команду в «Формуле-1»`,deck:money(D.price),yes:`Продать команду · +${money(D.price)}`,text:`Что даёт: ${money(D.price)} в кассу сразу.\nЧего стоит: формульная машина, люди и заявка на сезон ${s.y} года переходят к покупателю. Чтобы вернуться в «Формулу-1», машину придётся строить заново.`,lost:'команда останется вашей'})},
+};
+// окно по текущему предложению; hag — торговались
+function of82Ev(s,kind){const K=OF82[kind],D=K&&K.get(s);if(!D)return null;if(D.t==null)D.t=mi(s);const B=K.build(s,D),due=of82Due(D);
+  return {title:B.title,deck:B.deck,kicker:B.kicker,own:1,loud:1,of82:kind,text:`${B.text}\nОтвет — до конца ${of82Date(due)}. Без ответа ${B.lost}.`,
+    choices:[[B.yes,`of82:${kind}:ok`],...(D.haggled?[]:[['Просить на 15 % больше',`of82:${kind}:more`]]),['Отказать',`of82:${kind}:no`],['Подумать',`of82:${kind}:wait`]]};}
+// новое предложение: окно. Отдел на помощнике решает мелочи сам (44x-rhelper80.js) — окна о них нет
+function offer82(s,kind){if(typeof rhOn80==='function'&&rhOn80(s,'car')&&(kind==='spon'||kind==='car'))return;const ev=of82Ev(s,kind);if(!ev)return;pushEvent(ev);const P=s.pending[s.pending.length-1];if(P&&P.title===ev.title)P.of82=kind;}
+function of82Open(s,kind){const ev=of82Ev(s,kind);if(!ev)return;s.pending.unshift({img:'',imgCap:'',carId:null,airId:null,paper:false,...ev});}
+function of82Drop(s,kind){s.offers=(s.offers||[]).filter(p=>p.of82!==kind);s.pending=(s.pending||[]).filter(p=>p.of82!==kind);}
+// решение: из окна или из строки «Дел»
+function of82Do(s,kind,v){const K=OF82[kind],D=K&&K.get(s);if(!D){of82Drop(s,kind);return;}
+  if(v==='wait'){of82Drop(s,kind);const ev=of82Ev(s,kind);if(ev){offerAdd(s,ev);pendingToasts.pop();toast(`Отложено: ответ — до конца ${of82Date(of82Due(D))}, в «Делах»`);}return;}
+  if(v==='more'){of82Drop(s,kind);if(kind==='spon'){const n=D.n;K.act(s,'more');if(K.get(s))of82Open(s,kind);else addLog(`${n} не согласился прибавить и ушёл к другой команде.`,'bad');return;}
+    if(Math.random()<0.45){D.price=Math.round(D.price*1.15/100)*100;D.haggled=1;toast(`${K.who(D)}: согласны — ${money(D.price)}`);of82Open(s,kind);}
+    else{K.act(s,'no');toast(`${K.who(D)}: столько не заплатим`);}return;}
+  of82Drop(s,kind);K.act(s,v);if(kind==='spon'&&v==='no')addLog(`Отказ: ${D.n}.`,'');}
+// срок вышел — отказ по умолчанию; решено в карточке вкладки или помощником — окна и строки больше нет
+function of82Tick(s){for(const k in OF82){const K=OF82[k],D=K.get(s);if(!D){if((s.offers||[]).some(p=>p.of82===k)||(s.pending||[]).some(p=>p.of82===k))of82Drop(s,k);continue;}
+    if(D.t==null)D.t=mi(s);if(mi(s)>of82Due(D)){addLog(K.no(D),'');of82Drop(s,k);if(k==='spon')s.sponOff80=null;else if(k==='rkb')s.rkbOf80=null;else s.rdeal80=null;}}}
+{const f0=offersExpire;offersExpire=function(s){const L=(s.offers||[]).filter(p=>p.of82);if(!L.length)return f0.apply(this,arguments);s.offers=(s.offers||[]).filter(p=>!p.of82);const r=f0.apply(this,arguments);s.offers=(s.offers||[]).concat(L);return r;};}
+{const f0=step;step=function(){const s=G;if(s&&!s.over&&!arguments.length)try{of82Pre(s);}catch(e){errQuiet(e);}const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length)of82Tick(s);}catch(e){errQuiet(e);}return r;};}
+// прежние партии: предложение ждало во вкладке без окна — пусть лежит в «Делах» со сроком
+function of82Pre(s){for(const k in OF82){const D=OF82[k].get(s);if(D&&D.t==null)D.t=mi(s);}}
+{const f0=resolve;resolve=function(key){const m=typeof key==='string'&&/^of82:(\w+):(\w+)$/.exec(key);if(!m)return f0.apply(this,arguments);const s=G,ev=s.pending[0];if(ev&&(ev.choices||[]).some(c=>c[1]===key))s.pending.shift();
+    if(m[1]==='rec')of82Rec(s,m[2]);else if(m[1]==='form')of82Form(s,m[2]);else of82Do(s,m[1],m[2]);save();render();try{flushToasts();}catch(e){errQuiet(e);}};}
+
+/* ---------- «Дела»: строка с теми же кнопками ---------- */
+{const f0=offerAdvice;offerAdvice=function(s,add){const L=s.offers||[],all=L.slice();s.offers=L.filter(p=>!p.of82);try{f0.apply(this,arguments);}finally{s.offers=all;}
+    all.filter(p=>p.of82).forEach(P=>{const D=OF82[P.of82]&&OF82[P.of82].get(s);if(!D)return;const run=()=>{of82Drop(s,P.of82);of82Open(s,P.of82);render();};run.of82=P.of82;
+      add(97,'✉',`${P.title}${P.deck?' — '+(P.of82==='spon'||P.of82==='rkb'?of82Ev(s,P.of82).deck:P.deck):''}. Ответ — до конца ${of82Date(of82Due(D))}.`,'Открыть',run);});};}
+{const f0=advisorCard;advisorCard=function(){let h=f0.apply(this,arguments);try{if(typeof h==='string'&&/data-act="tip"/.test(h)&&typeof TIPS!=='undefined')h=h.replace(/<button class="btn sm primary" data-act="tip" data-k="(\d+)">Открыть<\/button>/g,(m,i)=>{const t=TIPS[+i],k=t&&t.run&&t.run.of82;if(!k)return m;const D=OF82[k].get(G);if(!D)return m;
+      return `<span class="of82-b"><button class="btn sm primary" data-act="of82" data-k="${k}" data-v="ok">Принять · +${money(OF82[k].sum(D))}</button><button class="btn sm" data-act="of82" data-k="${k}" data-v="no">Отказать</button><button class="linkbtn small" data-act="tip" data-k="${i}">условия</button></span>`;});}catch(e){errQuiet(e);}return h;};}
+/* ---------- готовый рекордный образец и новая формула: действие — из окна ---------- */
+function of82Rec(s,v){const k='lsr';if(v==='tab'){tab='race';setTimeout(()=>{const e=document.getElementById('sec-records')||document.getElementById('sec-rec');if(e)e.scrollIntoView();},80);return;}if(v!=='go')return;
+  if(!recTryNow(s,k)){const w=recWait(s,k);toast(w?`Попытка — через ${w} мес.`:noPay(s,recFee(s,k))?'Не хватает денег на попытку':'Сейчас попытку объявить нельзя');}}
+function of82Form(s,v){const F=formulaAt(s.y);if(v==='go'&&F){if(formStart(s,F.id))addLog(`КБ начало формульную машину под формулу ${F.y} года.`,'good');else{const P=formPreview(s,F.id);toast(P&&P.why?P.why.charAt(0).toUpperCase()+P.why.slice(1):'Проект не начат');}}}
 
 /* ===== 0.80, блок 7 (ТЗ 8.8): гоночные марки играют на свои сильные стороны — рынок пилотов и ответ на господство =====
    Слово автора: «Я не заметил, чтобы они покупали хороших пилотов, за них нет конкуренции, они почти всегда свободны… Они сейчас
@@ -64982,6 +65047,7 @@ ACT.rkbBuy80=function(d){const s=G;if(!rkbBuy80(s,d.k,+d.v))toast('Купить 
 ACT.rkbBuyOff80=function(d){const s=G;if(rkbBuyOff80(s,d.k))save();rerender();flushToasts();};
 ACT.rkbSell80=function(d){const s=G;if(rkbSellAct80(s,d.v)){save();render();}flushToasts();};
 ACT.airsh80=function(d){const s=G;if(airshowGo80(s,d.k)){save();render();}flushToasts();};
+ACT.of82=d=>{of82Do(G,d.k,d.v);save();render();flushToasts();};   // 0.82 (82.16): решение из строки «Дел»
 
 /* ===== 0.80, блок 13 (4.22): совместные автозаводы в Китае — механика.
    По истории (claude/issledovanie-0.80-chatgpt-2.md, пачка 8): Beijing Jeep (контракт 5 мая 1983, AMC — 31,35 %, AMC вложила

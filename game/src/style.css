@@ -1269,3 +1269,6 @@ details.more81[open]>summary{display:none}
 .mus82.wait{border-color:var(--brass);color:var(--brass)}
 /* 0.82 (82.9): «Графика упрощена» — плашкой, а не поперёк дороги */
 .low82{position:absolute;left:50%;top:calc(60px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:29;pointer-events:none;background:rgba(10,26,43,.78);border-radius:99px;padding:4px 11px;font-size:11px;color:var(--muted);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+/* 0.82 (82.16): предложение в «Делах» — с кнопками решения */
+.of82-b{grid-column:2/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tip .of82-b .btn{max-width:none}
