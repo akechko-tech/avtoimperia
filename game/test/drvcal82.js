@@ -64,5 +64,9 @@ const over=(s)=>{const bad=[];Object.keys(s.dc82||{}).forEach(id=>{const L=s.dc8
 // ---- 82.34 п. 2: сценарий о Ле-Мане — команда в чемпионате мира спортивных машин, остальное — решение игрока
 {legDiff='normal';legMake(legById('gt40'));const s=G,o=serOn82(s,1965);ok(o.join()==='wsc','сценарий «GT40», 1965: серии по умолчанию — '+o.join());s.reg81={1965:{champ:{fee:0,t:1}}};SER82_C.clear();ok(serOn82(s,1965).includes('champ')&&serOn82(s,1965).includes('wsc'),'чемпионат USAC — если игрок решил сам');
   const n=RACES.filter(r=>r.y===1966&&(r.ser81==='wsc'||wsc80Is(r))).length;ok(n>=7,'этапов чемпионата марок 1966 года — '+n);}
+// ---- месяц гонки — по дате; грузовик на Гран-при не предлагают
+{const bad=RACES.filter(r=>!r.match&&PASS80[r.key]&&PASS80[r.key].d).filter(r=>{const a=PASS80[r.key].d.split('-').map(Number);return a[1]>0&&(a[0]===r.y&&a[1]-1!==r.m||a[0]===r.y-1&&a[1]===12&&r.m!==0);});ok(!bad.length,'месяц гонки совпадает с датой'+(bad.length?': нет — '+bad.slice(0,5).map(r=>r.key).join():''));
+  const D=RACES.find(r=>r.key==='dakar-1979');ok(D.m===0&&D.y===1979,'«Дакар» 1979 (старт 26 декабря 1978) — январь 1979');
+  const s=load('faw-1962-05');ok(!RACES.filter(r=>r.y===1962&&!r.match).some(r=>raceCarsFor(s,r).some(m=>!isMoto(m)&&isTruck(m))),'Первый автозавод, 1962: «Цзефан» на гонки не предлагают');}
 console.log(fails?'FAILED '+fails:'ok');
 `);
