@@ -50,3 +50,6 @@ function bodyClassSib82(d,s,kind){const g=d&&bodyClass82(d.b);if(!g||kindGroup(k
 for(const id of ['ch_minivan','rn_espace'])if(typeof LEGEND_BY!=='undefined'&&LEGEND_BY[id])LEGEND_BY[id].kind='mvn';
 // старые партии — один раз, строкой в журнале
 {const f0=migrate;migrate=function(x){const s=f0.apply(this,arguments);try{if(s&&!s.mvn82){s.mvn82=1;const L=(s.models||[]).filter(m=>mvnBody82(m.b)&&!isTruck(m)&&!isMoto(m));if(L.length&&s.log)s.log.push({t:mi(s),d:typeof dstr==='function'?dstr(s):undefined,text:`0.82: класс «Минивэн» — ${L.map(m=>'«'+m.name+'»').join(', ')} теперь в нём (класс по кузову).`,kind:'hist',c:'hist'});}}catch(e){errQuiet(e);}return s;};}
+/* Оснащение (10d-equip.js) у классов, которых в его таблице нет: «Внедорожник», «Суперкар» (0.81) и «Минивэн» — как у соседнего класса той же цены.
+   Было: у этих классов отопитель, ремни и электростартер «не нужны классу» — покупатель их не ценил и не ждал. */
+for(const e of EQUIP){const A={suvp:'people',suv:'middle',suvl:'lux',exo:'sport',mvnp:'people',mvn:'middle',mvnl:'lux'};for(const g in A){const r=A[g];if(e.u&&e.u[g]===undefined&&e.u[r]!==undefined)e.u[g]=e.u[r];if(e.need&&e.need[g]===undefined&&e.need[r]!==undefined)e.need[g]=e.need[r];}}

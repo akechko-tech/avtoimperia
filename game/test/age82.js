@@ -13,7 +13,7 @@ require('./harness.js')(`{
   const H=hiddenTerms(gt,s);CK(H.L.some(x=>x.id==='life82'&&/не обновлялась/.test(x.txt))&&H.L.some(x=>x.id==='look82')&&!H.L.some(x=>x.id==='body'&&x.d<-0.01),'в карточке модели — строки о возрасте и облике, без «спортивную хотят открытую»');
   // рестайлинг
   s.cash=9e8;const w=restyleWhy82(s,gt),c=restyleCost82(s,gt),c0=s.cash,u0=lifeU82(gt,s);CK(!w&&c>1000&&restyle82(s,gt)&&Math.abs(c0-s.cash-c)<1&&lifeU82(gt,s)<u0*0.6&&gt.halt>0,'рестайлинг: '+money(c)+', потеря спроса '+u0.toFixed(2)+' → '+lifeU82(gt,s).toFixed(2));
-  gt.halt=0;CK(/через \\d+ мес/.test(restyleWhy82(s,gt))&&!restyle82(s,gt),'второй раз — по сроку облика: '+restyleWhy82(s,gt));CK(/Рестайлинг|Обновления/.test(ownModelLine(es,s))&&!/undefined|NaN/.test(ownModelLine(es,s)),'кнопка в карточке модели');
+  gt.halt=0;CK(/через \\d+ мес/.test(restyleWhy82(s,gt))&&!restyle82(s,gt),'второй раз — по сроку облика: '+restyleWhy82(s,gt));CK(/data-act="restyle82"/.test(restyleLine82(es,s))&&!/undefined|NaN/.test(restyleLine82(es,s)),'кнопка в карточке модели');
   // образ марки
   imgTick82(s);CK(s.img82.lux<0.8&&imgU82(es,s,'lux')>0.1&&imgU82(es,s,'people')===0,'Espada по '+money(es.price)+' — '+Math.round(s.img82.lux*100)+' % цены «Люкса»: образ −'+imgU82(es,s,'lux').toFixed(2));
   {const r=s.img82.lux,p=es.price;es.price=Math.round(prefP('lux',s.country,s));for(let i=0;i<12;i++)imgTick82(s);const a=s.img82.lux;for(let i=0;i<48;i++)imgTick82(s);CK(a>r&&a<0.95&&s.img82.lux>AGE82.img.at,'подняли цену — образ возвращается за три-четыре года: '+[r,a,s.img82.lux].map(x=>Math.round(x*100)+' %').join(' → '));es.price=p;}
