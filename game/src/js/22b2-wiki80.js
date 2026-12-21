@@ -96,6 +96,7 @@ Object.assign(PART_WIKI,{
   b84:["Хэтчбек", "Hatchback"],
   b79:["Toyota RAV4", "Toyota RAV4"],
   b86:["Седельный тягач", "Semi-trailer truck"],
+  b93:["Isuzu Elf", "Isuzu Elf"],b94:["Грузовой автомобиль", "Truck"],
   b88:["Ford Transit", "Ford Transit"],
   b87:["Седельный тягач", "Truck sleeper"],
   b64:["Основной боевой танк", "Main battle tank"],
