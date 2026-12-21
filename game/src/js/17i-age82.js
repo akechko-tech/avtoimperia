@@ -72,7 +72,8 @@ function restyleLine82(md,s){try{if(!md||md.status!=='prod'||isMoto(md)||isTruck
 {const f0=step;step=function(){const s=G,r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length&&s.helper&&s.helper.on&&yf(s)>1961&&s.last&&s.last.profit>0){const M=(s.models||[]).filter(m=>m.status==='prod'&&!restyleWhy82(s,m)&&lifeU82(m,s)>0.3&&(m.lastSold||0)>0).sort((a,b)=>(b.lastSold*b.price)-(a.lastSold*a.price))[0];
       if(M){const c=restyleCost82(s,M);if(s.cash>c*4&&M.lastSold*M.price*6>c)restyle82(s,M);}}}catch(e){errQuiet(e);}return r;};}
 /* ---------- мотор по веку ---------- */
-OWN_MEAS.e.push(['мощность',x=>x.hp,2,{hide:1}]);   // сильнее всех серийных моторов — впереди истории
+OWN_MEAS.e.push(['мощность',x=>typeof G!=='undefined'&&G&&G.y>=AGE82.y0?x.hp:1,2,{hide:1}]);   // до 1961 года каталог моторов редкий — правила нет
+// сильнее всех серийных моторов — впереди истории
 const HPCAP82={};
 function hpCap82(t){const y=Math.floor(t);if(HPCAP82[y])return HPCAP82[y];let m=0;ENGINES.forEach(e=>{if(!e.moto&&!e.own&&!e.heavy&&!e.race&&!e.tri81&&(e.y||1895)<=y+10)m=Math.max(m,e.hp);});return HPCAP82[y]=Math.round(m*1.05);}
-{const f0=engineHp;engineHp=function(e,md){const h=f0.apply(this,arguments);if(!e||e.moto||e.heavy||!(h>0)||typeof G==='undefined'||!G||!G.y)return h;if(!(e.own||h>e.hp))return h;const c=hpCap82(yf(G));return h>c?Math.max(c,Math.min(h,e.own?0:e.hp)):h;};}
+{const f0=engineHp;engineHp=function(e,md){const h=f0.apply(this,arguments);if(!e||e.moto||e.heavy||!(h>0)||typeof G==='undefined'||!G||!(G.y>=AGE82.y0))return h;if(!(e.own||h>e.hp))return h;const c=hpCap82(yf(G));return h>c?Math.max(c,Math.min(h,e.own?0:e.hp)):h;};}
