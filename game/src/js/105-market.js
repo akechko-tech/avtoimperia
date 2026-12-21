@@ -574,7 +574,7 @@ function marketsOf(s){return Object.keys(COUNTRIES).filter(c=>c===s.country||dea
 function demandAll(s,ov){
   const act=s.models.filter(m=>m.status==='prod'||m.status==='sale');const res={by:{},mk:{}};act.forEach(m=>res.by[m.id]={});
   // 0.29: модель купленной марки (md.only) продаётся только в своей стране — через её дилеров, как в истории
-  Object.keys(COUNTRIES).forEach(c=>{const open=(c===s.country||dealerCount(s,c)>0)&&!tradeBan(s,c),here=act.filter(m=>!m.only||m.only===c),R=mkCountry(c,s,open?here:[],ov);res.mk[c]=R;if(open)here.forEach(m=>res.by[m.id][c]=R.by[m.id]||0);});
+  Object.keys(COUNTRIES).forEach(c=>{const open=(c===s.country||dealerCount(s,c)>0)&&!tradeBan(s,c),here=act.filter(m=>!m.only||m.only===c);if(ov&&ov.by82&&!open)return;/* 0.82: подбору цены нужны только страны, где фирма продаёт */const R=mkCountry(c,s,open?here:[],ov);res.mk[c]=R;if(open)here.forEach(m=>res.by[m.id][c]=R.by[m.id]||0);});
   return res;
 }
 // Спрос на модель при другой цене (подсказка игроку)

@@ -1,9 +1,5 @@
-// 0.82 · экономика, 82.12: кнопка «Рестайлинг» (правила — 17i-age82.js) и долг в шапке
+// 0.82 · экономика, 82.12: кнопка «Рестайлинг» (правила — 17i-age82.js); долг в шапке — 62y-debt82.js
 ACT.restyle82=function(d){const s=G,md=(s.models||[]).find(m=>m.id===+d.id);if(!md)return;const why=restyleWhy82(s,md);if(why){toast(capFirst80(why));return;}if(restyle82(s,md)){save();rerender();flushToasts();}else toast('Не хватает денег в кассе');};
-function debtAll82(s){return Math.max(0,Math.round((s.loan||0)+(typeof bondDebt80==='function'?bondDebt80(s):0)+(s.cash<0?-s.cash:0)));}
-{const f0=setCash;setCash=function(v){f0.apply(this,arguments);try{const s=G,lb=document.getElementById('cashLbl');if(!s||!lb||v<0)return;const D=debtAll82(s);if(D>=Math.max(1000,Math.abs(v)*0.02)){lb.textContent='Касса · долг '+moneyC(D);lb.classList.toggle('warn',D>v);}else{lb.textContent='Касса';lb.classList.remove('warn');}}catch(e){errQuiet(e);}};}
-{const f0=debtLine81;debtLine81=function(s){let h=f0.apply(this,arguments);try{const L=s.last,D=debtAll82(s);if(L&&D>0){const pay=Math.round((s.loan||0)*loanRate(s)/12+bondCoupon80(s)),pr=Math.round(L.profit||0),op=pr+pay;
-      h=h.replace(/<\/section>\s*$/,`<p class="small ${pay>Math.max(0,op)*0.5?'warn':'muted'}" style="margin-top:6px">Весь долг — ${money(D)}: проценты и купон ${money(pay)} в месяц${op>0?` — ${Math.round(pay/op*100)} % того, что завод зарабатывает до процентов (${money(op)})`:' — больше, чем завод зарабатывает'}.</p></section>`);}}catch(e){errQuiet(e);}return h;};}
 // 82.6: формульная машина — мотор под формулу, новая машина поколения (правила — 43n7-form82.js)
 ACT.formFit82=function(){const s=G,P=formFitPreview82(s);if(!P||P.why||!rdBegin(s,P.pj))toast('Проект начать нельзя');else save();rerender();flushToasts();};
 ACT.formRe82=function(){const s=G,P=formRePreview82(s);if(!P||P.why||!rdBegin(s,P.pj))toast('Проект начать нельзя');else save();rerender();flushToasts();};

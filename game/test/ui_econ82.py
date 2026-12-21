@@ -1,4 +1,4 @@
-# 0.82 · экономика: 82.11 (облигации), 82.12 (долг в шапке, рестайлинг), 82.22 (суд), 82.29 (минивэн), 82.6 (формульная машина) — экраны на сохранении автора.
+# 0.82 · экономика: 82.11 (облигации), 82.12 (рестайлинг), 82.22 (суд), 82.29 (минивэн), 82.6 (формульная машина) — экраны на сохранении автора.
 from playwright.sync_api import sync_playwright
 from _paths import GAME_URL, OUT, save_code
 import sys
@@ -13,8 +13,8 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.add_init_script(INIT); pg.goto(GAME_URL); pg.wait_for_timeout(700)
     pg.evaluate("async c=>{await loadCode(c);closeSheet();hideMainMenu();G.pending=[];tab='fin';render();}", save_code('lamborghini-1980-04')); pg.wait_for_timeout(400)
-    r = pg.evaluate("()=>{const l=document.getElementById('cashLbl');return {t:l.innerText,h:l.getBoundingClientRect().height,w:%s,b:document.querySelectorAll('[data-act=bondCall82],[data-act=bondBuy82]').length}}" % W)
-    CK('долг' in r['t'].lower() and '5,05' in r['t'] and r['h'] < 24 and r['w'] <= 390, 'шапка: «%s»' % r['t']); CK(r['b'] == 10, 'облигации: две кнопки у каждого из пяти выпусков')
+    r = pg.evaluate("()=>({w:%s,b:document.querySelectorAll('[data-act=bondCall82],[data-act=bondBuy82]').length})" % W)
+    CK(r['w'] <= 390, 'ширина экрана «Финансы»: %d' % r['w']); CK(r['b'] == 10, 'облигации: две кнопки у каждого из пяти выпусков')
     pg.screenshot(path=out + 'fin.png'); pg.evaluate("()=>document.getElementById('fc-finbonds82').scrollIntoView()"); pg.wait_for_timeout(200); pg.screenshot(path=out + 'bonds.png')
     k0 = pg.evaluate("()=>[G.bonds80.length,G.cash]"); bt = pg.locator('[data-act=bondBuy82]').nth(1); bt.click(); pg.wait_for_timeout(150); pg.locator('[data-act=bondBuy82]').nth(1).click(); pg.wait_for_timeout(300)
     k1 = pg.evaluate("()=>[G.bonds80.length,G.cash]"); CK(k1[0] == k0[0] - 1 and k1[1] < k0[1], 'выкуп двумя нажатиями: выпусков %d → %d' % (k0[0], k1[0]))
