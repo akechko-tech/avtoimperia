@@ -1,4 +1,5 @@
-// 0.82 · сценарии и медиа: 82.34 — цель сценария и ставка противостояния сразу после гонки; сохранения автора «Форд Мотор» 1966 года.
+// 0.82 · сценарии и медиа: 82.34 — цель сценария и ставка противостояния сразу после гонки; 82.17, 82.4, 82.14, 82.33 п. 4 — тексты и газеты.
+//   Сохранения автора — «Форд Мотор» 1966 года.
 //   node game/test/scen82.js
 global.__S=require('./saves.js');
 require('./harness.js')(`{
@@ -21,5 +22,32 @@ require('./harness.js')(`{
    CK(PAPER.some(p=>/Цель сценария «[^»]+» взята/.test(p.text)&&/фронт ваш/.test(p.text)),'газета о победе говорит о цели и противостоянии');
    const c1=s.cash,n=s.log.filter(l=>/★ взята/.test(l.text)).length;s.pending=[];step();CK(s.log.filter(l=>/Сценарий: ★ взята/.test(l.text)).length===1,'цель отмечена один раз');}
   {G=migrate(__S.read('ford-gt40-1966-05'));const s=G;s.pending=[];race('lemans-1966',3,1);CK(s.leg.st[0]===0&&s.riv.acts[3].st===3&&/фронт за соперником, ставка −/.test(SHEET),'третье место за Ferrari: цель не взята, фронт проигран — видно в итогах');}
+
+  // 82.17: тексты
+  CK(carsWord(153000,1)==='мотоциклов'&&carsWord(127000)==='машин'&&carsWord(2432)==='машины'&&/153 тыс\\. мотоциклов/.test(soldLine80({msold:153002})+soldLine80({sold:1,msold:153002})),'после «тыс.» — родительный множественного: '+soldLine80({sold:175003,msold:153002}));
+  {G=migrate(__S.read('ford-gt40-1966-05-after-lemans'));const s=G;const J=JSON.stringify([s.titles,s.trophies,s.kings,s.papers,s.log]);CK(!/undefined/.test(J),'старая партия: «undefined» в титулах, кубках, газетах и журнале нет');
+   CK(s.titles.some(t=>/^Король суперкаров 196[45]/.test(t.name)),'титул 1964 года назван: '+s.titles.filter(t=>/^king-/.test(t.id)).map(t=>t.name).join(', '));
+   const cup=k=>(s.trophies.find(t=>t.rk===k)||{}).sub||'';CK(!/вы за рулём/.test(cup('bgp-1965')+cup('itgp-1965')+cup('usgp-1965')),'кубки Великобритании, Италии и США 1965 — имя того, кто в журнале: '+cup('bgp-1965'));
+   const C=champCar82(s,'wsc',1966);CK(C&&C.md&&/GT40/.test(C.n)&&C.win===3,'машина чемпионата марок 1966 — '+(C&&C.n)+', побед '+(C&&C.win));CK(/GT40/.test(champPaper82(s,'wsc',1966).caption||''),'подпись снимка: '+champPaper82(s,'wsc',1966).caption);
+   CK(paperOwnModel({kicker:'Команда'},s)&&/GT40/.test(paperOwnModel({kicker:'Команда'},s).name),'заметка «Команда» — с гоночной машиной, а не «Пинто»');}
+  for(const g of SEGK)CK(!!KING_SEG[g],'титул класса '+g);
+  {const s=G,rc=raceByKey('lemans-1966'),md=s.models.find(m=>m.legRace),row={you:true,player:true,drvId:'clark',drv:'Джим Кларк',pos:1,fin:200,md,label:'GT40'};
+   const P=racePaper(rc,[row,{pos:2,name:'Ferrari',fin:206.2}],row,30,'',awardOf(rc,s));
+   CK(/вручают устроители гонки; оркестр играет «Марсельезу»/.test(P.text),'«вручают устроители», «играет „Марсельезу“»');
+   CK(/Как было в истории: в 1966 году победили Брюс Макларен и Крис Эймон/.test(P.text)&&!/По хронике/.test(P.text),'экипаж 1966 года — во множественном числе и по-русски');
+   CK(/^Джим Кларк на/.test(P.deck)&&!/лично/.test(P.deck+P.caption),'«Еду сам» на машине Кларка — в газете Кларк: '+P.deck);
+   CK(/отставание 3 мин 0[56] с на полной дистанции \\(в заезде — 6,2 с\\)/.test(P.text),'отставание — и на дистанции, и в заезде: '+(P.text.match(/отставание[^.]*\\./)||[''])[0]);
+   const me=Object.assign({},row,{drvId:'me',drv:'Вы'});CK(/^Генри Форд II/.test(racePaper(rc,[me],me,1,'',null).deck),'хозяин 1966 года — не Генри Форд-старший: '+racePaper(rc,[me],me,1,'',null).deck);}
+  {const n=racePassNote80(raceByKey('indy-1960'));CK(!/карточк|сезон:|Championship/.test(n)&&/чемпионат USAC 1960 года/.test(n),'«Инди» 1960: '+n);}
+  CK(Object.keys(PASS80).every(k=>!/карточк|…|\\bS\\d|season/.test(passCh82(PASS80[k].ch)+passWx82(PASS80[k].wx))),'служебных пометок паспорта в газете нет');
+  {const L=DRIVERS.filter(d=>d.from<=2000&&/[A-Za-z]{3}/.test(d.n));CK(L.length<=2,'пилоты — по-русски, латиницей: '+L.map(d=>d.n).join(', '));CK(DRIVERS.filter(d=>d.id==='h_farman'||d.id==='p80_16').length===1,'дубль Фармана убран');}
+  // 82.4: призы по серии и году
+  {const aw=(k)=>awardOf(raceByKey(k),G);const i=SER81_R.findIndex(r=>r[0]==='nascar'&&r[1]===1980),n=awardOf(ser81Race(SER81_R[i],i),G);CK(n.by==='NASCAR'&&!/AAA|ассоциац/.test(n.cup+n.by),'этап NASCAR 1980: '+n.cup+' · '+n.by);
+   const j=y=>{const q=SER81_R.findIndex(r=>r[0]==='champ'&&r[1]===y);return awardOf(ser81Race(SER81_R[q],q),G).by;};CK(/AAA/.test(j(1950))&&/USAC/.test(j(1960))&&/CART/.test(j(1980)),'чемпионат США: '+[1950,1960,1980].map(j).join(' / '));
+   CK(RACES.every(r=>!(r.y>1955&&/AAA|Американской автомобильной ассоциации/.test(JSON.stringify(awardOf(r,G))))),'«AAA» после 1955 года ни у одного приза нет');
+   CK(AW_RIB.br&&awardSVG(Object.assign({},aw('brgp-1980')||{}),{place:3}).includes('#009b3a'),'лента медали Гран-при Бразилии — бразильская');}
+  {const s=G;s.pending=[];ownVerdict(s,{win:0,title:'Суд проигран',deck:'',L:[['Расходы на юристов за год',32400]],tail:'x'});const t=s.pending[s.pending.length-1].text;CK(!/присуждено вам/.test(t)&&/Расходы на юристов за год: \\$32/.test(t),'суд проигран: '+t.replace(/\\n/g,' '));}
+  {const s=G;s.pending=[];const c=JSON.stringify(DPOL.std.d).match(/[\\d,]+/)[0],b=String(Math.round(DPOL.std.m*1000)/10).replace('.',',');CK(c===b,'скидка дилерам: на кнопке '+b+', в строке '+c);}
+  {const s=G,rc=raceByKey('lemans-1967'),c0=s.cash;s.cash-=5000;s.ent82={key:rc.key,t:mi(s),sum:5000};CK(entryBack82(s,rc)===5000&&s.cash===c0&&!s.ent82,'оборванный заезд: взнос засчитан');s.ent82={key:'x',sum:5};CK(entryBack82(s,rc)===0&&s.cash===c0,'чужая заявка — не засчитывается');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);

@@ -262,7 +262,7 @@ const MONTHS_P=['январе','феврале','марте','апреле','м�
 function whenTxt(rc,s){return rc.m===s.m&&rc.y===s.y?'в этом месяце':rc.y===s.y?'в '+MONTHS_P[rc.m]:`в ${MONTHS_P[rc.m]} ${rc.y}`;}
 // ближайшая цель — самая достижимая: место в наследии, титул года, цель года
 function nextGoal(s){const C=[];let t=null;try{t=legacyTable(s);}catch(_){errQuiet(_);}
-  if(t&&t.place>1){const a=t.rows[t.place-2],need=Math.max(1,Math.ceil(a.L.total-t.me.total));C.push({k:'leg'+(t.place-1),icon:'🏛',sec:'sec-legacy',text:`До ${t.place-1}-го места в наследии (${a.n}) — ${fmtN(need)} ${plural(need,'очко','очка','очков')}`,pct:clamp(t.me.total/Math.max(1,a.L.total),0,0.99),tab:'log'});}
+  if(t&&t.place>1){const a=t.rows[t.place-2],need=Math.max(1,Math.ceil(a.L.total-t.me.total));C.push({k:'leg'+(t.place-1),icon:'🏛',sec:'sec-legacy',text:`До ${t.place-1}-го места в наследии (${a.n}) — ${fmtN(need)} ${pluralT(need,'очко','очка','очков')}`,pct:clamp(t.me.total/Math.max(1,a.L.total),0,0.99),tab:'log'});}
   try{titlesRace(s).forEach(r=>{if(r.you>=r.min&&r.you>r.them)return;if(!r.you&&!r.them)return;const target=Math.max(r.min,r.them+1);
     C.push({k:'t'+r.k,icon:r.icon,sec:'sec-titles',text:`${r.t} ${s.y}: ${r.unit(r.you)}${r.themN?` · впереди ${r.themN}`:''}`,pct:clamp(r.you/Math.max(1,target),0,0.99),tab:'log'});});}catch(_){errQuiet(_);}
   (s.goals||[]).filter(q=>q.y===s.y).forEach(q=>{const r=(()=>{try{return titlesRace(s).find(x=>x.k===q.k);}catch(_){return null;}})();

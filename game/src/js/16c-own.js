@@ -288,14 +288,14 @@ function ownLegalMonth(s,r){const O=s.legal&&s.legal.own;if(!s.legal||((!O||!O.l
           ownVerdict(s,{win:1,nm,xn,title:`Суд: ${nm} платит ${money(sum)} и снимает копию`,deck:`Дело о «${xn}» выиграно`,L:[...(D?ownDamRows(D):[]),['Компенсация',dmg],fees?['Ваши расходы на юристов — с ответчика',fees]:null,['Итого в этом месяце',sum]],tail:`${OWN_LAW_T}\nКопию «${xn}» ${nm} снимает с модели: её машины теряют то, что взяли у вас. Юристы за год стоили вам ${money(paid)}${fees?' — их вернул ответчик':''}.`});}
         pendingToasts.push('⚖️ Суд выигран');}
       else{addLog(`Суд за «${xn}» проигран: судья счёл, что такие узлы отрасль делала и до вашего патента.`,'bad');pendingToasts.push('⚖️ Суд проигран');
-        ownVerdict(s,{win:0,nm,xn,title:`Суд проигран: ${nm} не заплатит`,deck:`Дело о «${xn}»`,L:[['Ваши расходы на юристов за год',-paid]],tail:'Судья счёл, что такие узлы отрасль делала и до вашего патента. Копия остаётся.'});}return false;}return false;});
+        ownVerdict(s,{win:0,nm,xn,title:`Суд проигран: ${nm} не заплатит`,deck:`Дело о «${xn}»`,L:[['Расходы на юристов за год',paid]],tail:`Судья счёл, что такие узлы отрасль делала и до вашего патента. ${nm} продолжает выпускать такие узлы.`});}return false;}return false;});
   if(add.length)s.legal.own=s.legal.own.concat(add);
   if(s.legal.due>0){won+=s.legal.due;s.legal.due=0;}
   r.licIn=(r.licIn||0)+Math.round(inc);r.legal=(r.legal||0)+Math.round(out);if(won>0)r.suitIn=(r.suitIn||0)+Math.round(won);}
 // решение суда — газетой: кто, за что, сколько (слово автора: «я сужусь, но ничего за это не получаю, не понимаю решения судов»)
 const OWN_LAW_T='Расчёт — по патентному закону США: возмещение не меньше разумных отчислений за всё, что нарушитель сделал с изобретением, с процентами и издержками; суд вправе увеличить его до трёхкратного. В счёт идут машины с первого месяца копии, но не дальше шести лет до иска.';
 function ownVerdict(s,V){try{const rows=V.L.filter(Boolean).map(([l,v])=>typeof v==='string'?`${l}: ${v}`:`${l}: ${v<0?'−':''}${money(Math.abs(v))}`).join('\n');
-  pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:V.title,deck:V.deck,text:`${rows}\n${V.tail}\nДеньги — в отчёте этого месяца, строка «Суды: присуждено вам».`,choices:[['Понятно','ok']]},true);}catch(e){console.warn('verdict',e);}}
+  pushEvent({own:1,noArt:1,kicker:'Патенты и суды',title:V.title,deck:V.deck,text:`${rows}\n${V.tail}\n${V.win?'Деньги — в отчёте этого месяца, строка «Суды: присуждено вам».':'Присуждать нечего; юристы уже оплачены по месяцам — строка «Патенты и суды».'}`,choices:[['Понятно','ok']]},true);}catch(e){console.warn('verdict',e);}}
 /* ---------- свой авиамотор ---------- */
 // тип — по году и опыту: k — во сколько раз авиамотор мощнее автомобильной основы, w — вес против лучших моторов года
 const AE_TYPE={inline:{n:'Рядный, водяного охлаждения',y:1908,k:2.2,cool:'w',w:1.12,xp:0,h:'Так начинали Austro-Daimler (1910) и Mercedes: рядная «шестёрка», надёжная, как автомобильный мотор.'},

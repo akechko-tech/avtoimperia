@@ -189,8 +189,10 @@ Object.assign(RACE_ACT,{
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
   raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(noPay(s,tot.total)||RS.entries.some(e=>!e.drv))return;
-    s.cash-=tot.total;const n=RS.entries.length;rbudAdd(s,tot.total,0);
-    addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
+    const back82=entryBack82(s,rc);   // 0.82 (82.17 п. 10): заезд оборвался (вкладку выгрузили) — прежняя заявка засчитана, а не оплачена дважды
+    s.cash-=tot.total;const n=RS.entries.length;rbudAdd(s,tot.total,0);s.ent82={key:rc.key,t:mi(s),sum:tot.total};
+    if(back82)addLog(`Заявка на «${rc.name}» подана заново: прошлый заезд оборвался, взнос ${money(back82)} засчитан${Math.round(tot.total)!==Math.round(back82)?`, теперь расходы ${money(tot.total)}`:''}.`);
+    else addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
     const quiet=!!RS.quiet,setup={rc,mode:RS.mode,quiet,entries:RS.entries.map(e=>({drv:e.drv,md:s.models.find(m=>m.id===e.car),prep:e.prep,tyre:e.tyre,gear:e.gear}))};
     setup.entries.forEach(e=>markSeen(s,e.md));   // 0.51: новинку на трассе видят соперники
     RS=null;if(quiet){startRace(setup);return;}closeSheet();stopAuto();save();if(setup.mode==='calc')startRace(setup);else realLoad(setup.rc,()=>startRace(setup));}

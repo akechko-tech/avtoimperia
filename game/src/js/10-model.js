@@ -542,8 +542,8 @@ function buyDealers(s,c,n){if(warCut(s,c))return 0;const dc=dealerCost(s);n=Math
   const was=dealerCount(s,c),r0=reachOf(s,c),k=was>0?(was+n)/was:2;s.cash-=n*dc;s.dealers[c]=was+n;s.dAdd=s.dAdd||{};s.dAdd[c]=(s.dAdd[c]||0)+n;const r1=reachOf(s,c);
   (s.models||[]).forEach(m=>{if(m.status==='prod'&&(m.lostD||0)>0.2&&(m.dlrK??1)<1)m.dlrK=Math.min(1,m.dlrK*k);});
   const where=c!==s.country?' ('+COUNTRIES[c].name+')':'';
-  addLog(`Открыто ${fmtN(n)} ${plural(n,'дилер','дилера','дилеров')} в новых городах${where}: ваши машины теперь видят ${Math.round(r1*100)}% покупателей${r1>r0+0.005?` (было ${Math.round(r0*100)}%)`:''}.`,'good');
-  pendingToasts.push(`🏪 +${fmtN(n)} ${plural(n,'дилер','дилера','дилеров')}${where}: покупателей видят ${Math.round(r1*100)}%`);
+  addLog(`Открыто ${fmtN(n)} ${pluralT(n,'дилер','дилера','дилеров')} в новых городах${where}: ваши машины теперь видят ${Math.round(r1*100)}% покупателей${r1>r0+0.005?` (было ${Math.round(r0*100)}%)`:''}.`,'good');
+  pendingToasts.push(`🏪 +${fmtN(n)} ${pluralT(n,'дилер','дилера','дилеров')}${where}: покупателей видят ${Math.round(r1*100)}%`);
   return n;}
 // Представительство за границей: договор с импортёром → своё отделение → сборочный завод
 function impUp(s,c){const lv=impLv(s,c);if(c===s.country||lv>=4||impBuilding(s,c)||licOn(s,c)||(s.lic&&s.lic[c]))return false;if(lv>=2&&typeof intIn==='function'&&intIn(s,c)&&!(typeof intShort80==='function'&&intShort80(s,c)))return false;/* 0.40: поглощённая марка уже строит на месте; 0.80 (8.44): пока её завода хватает (105s-cost80.js) */const L=IMP_LV[lv+1],cost=impCost(s,c,lv+1);
@@ -576,7 +576,7 @@ function dealersMonth(s,r){s.dcap=s.dcap||{};s.dsm=s.dsm||{};s.dAdd={};
     if(lost>0.5&&k<1.25)s.dcap[c]=+Math.min(1.25,k*1.01).toFixed(3);
     const sm=s.dsm[c]=s.dsm[c]===undefined?sold:s.dsm[c]*0.75+sold*0.25,spd=sm/d,v=tabAt({1895:0.25,1905:0.4,1913:0.8,1920:1.2,1929:1.5},yf(s)),room=dealerRoom(s,c);
     if(c===s.country&&mi(s)>=12&&room>0&&spd>3*v&&(s.models||[]).some(m=>m.status==='prod')){const n=Math.max(1,Math.round(room*0.01));s.dealers[c]=d+n;
-      if(mi(s)-(s.dlrSaid||-99)>=12){s.dlrSaid=mi(s);addLog(`Торговцы сами просятся в дилеры: ${fmtN(n)} ${plural(n,'новый город','новых города','новых городов')}${c!==s.country?' ('+COUNTRIES[c].name+')':''}. Марка, которая хорошо продаётся, нужна всем.`,'good');}}
+      if(mi(s)-(s.dlrSaid||-99)>=12){s.dlrSaid=mi(s);addLog(`Торговцы сами просятся в дилеры: ${fmtN(n)} ${pluralT(n,'новый город','новых города','новых городов')}${c!==s.country?' ('+COUNTRIES[c].name+')':''}. Марка, которая хорошо продаётся, нужна всем.`,'good');}}
     if(typeof dealersLeave==='function')dealersLeave(s,r,c,sold);}}
 /* ---------- finance ---------- */
 function stockValue(s){return s.models.reduce((a,m)=>a+m.stock*matCost(m,s),0);}

@@ -137,7 +137,7 @@ function planNoBuy81(s){return planOn(s)?`Государственный зав�
 {const f0=openDeal;openDeal=function(){if(planOn(G)){toast(planNoBuy81(G));return;}return f0.apply(this,arguments);};}
 // дилеры за границей, оставшиеся от прежних сделок, при плане не работают
 {const f0=planTick80;planTick80=function(s){const r=f0.apply(this,arguments);try{if(planOn(s)){let n=0;for(const c in s.dealers||{})if(c!==s.country&&s.dealers[c]>0){n+=s.dealers[c];s.dealers[c]=0;}
-      if(n>0)addLog(`Плановая экономика: ${fmtN(n)} ${plural(n,'дилер','дилера','дилеров')} за границей закрыты — ${planAbroadWhy81(s,'us').replace(/^Вывоз при плановой экономике — /,'вывоз — ')}`,'hist');}}catch(e){errQuiet(e);}return r;};}
+      if(n>0)addLog(`Плановая экономика: ${fmtN(n)} ${pluralT(n,'дилер','дилера','дилеров')} за границей закрыты — ${planAbroadWhy81(s,'us').replace(/^Вывоз при плановой экономике — /,'вывоз — ')}`,'hist');}}catch(e){errQuiet(e);}return r;};}
 /* ---------- при плане рабочих не увольняют (81.29 п. 3) ----------
    Было: план 1961 года сдан к апрелю — автонайм уволил всех (1 301 → 17 человек к январю), и в 1962 году завод набирал людей по
    половине штата в месяц: план 1962 года — 84 %, выговор при свободных местах. На государственном заводе штат держат: простой

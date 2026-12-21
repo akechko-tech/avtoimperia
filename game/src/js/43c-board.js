@@ -16,7 +16,7 @@ function titlesRace(s){const y=s.y,home=s.country,rows=[];
   SEGK.forEach(g=>{if(g==='sport'&&y<1910)return;const you=Math.round((s.segY||{})[g]||0);
     const L=(COMPS[home]||[]).map((cp,i)=>({n:compName(cp,s),v:Math.round((((s.comps[home]||[])[i]||{}).ys||{})[g]||0),pk:cp.pk,bn:cp.n,imp:cp.imp})).filter(x=>!x.imp&&!pkIs(x,s)&&x.v>0).sort((a,b)=>b.v-a.v);
     if(!you&&!L.length)return;const top=L[0],mn=g==='sport'?12:30;
-    rows.push({k:g,icon:'👑',t:KING_SEG[g],you,them:top?top.v:0,themN:top?top.n:'',min:mn,unit:v=>carsN(v),hint:you>(top?top.v:0)&&you>=mn?'Вы впереди всех в стране':top?`Лидер — ${top.n}: ${carsN(top.v)} с января. Продажи в стране, класс «${SEG[g].name}»`:''});});
+    rows.push({k:g,icon:'👑',t:kingName82(g),you,them:top?top.v:0,themN:top?top.n:'',min:mn,unit:v=>carsN(v),hint:you>(top?top.v:0)&&you>=mn?'Вы впереди всех в стране':top?`Лидер — ${top.n}: ${carsN(top.v)} с января. Продажи в стране, класс «${SEG[g].name}»`:''});});
   // гонщик года
   const tb=typeof dchTable==='function'?dchTable(s,y):[];if(tb.length){const mine=tb.find(r=>r.mine),top=tb[0];
     rows.push({k:'dch',icon:'🏆',t:'Гонщик года',you:mine?mine.pts:0,them:top&&!top.mine?top.pts:(tb.find(r=>!r.mine)||{}).pts||0,themN:top&&!top.mine?top.n:'',min:1,unit:v=>`${fmtPts('gp',v)} очк.`,hint:mine?`Ваш лучший пилот — ${mine.n}, ${tb.indexOf(mine)+1}-е место`:'Ваших пилотов ещё нет в зачёте'});}
@@ -40,7 +40,7 @@ function boardOffers(s){const out=[];if(s.over)return out;
   const G2=s.goals||[],has=k=>G2.some(q=>q.k===k&&q.y===s.y);
   if(s.m<=9&&!has('race')&&RACES.filter(r=>r.y===s.y&&r.m>=s.m&&raceEligible(r,s)).length>=2)out.push({id:'goal:race',title:`Цель: Король гонок ${s.y}`,sub:'выиграть не меньше двух гонок за год — и больше всех',reward:Math.round(1500*cpi(s)/50)*50,goal:{k:'race'}});
   const mk2=s.last&&s.last.mk&&s.last.mk[s.country];if(s.m<=6&&mk2&&mk2.segs){const g=SEGK.filter(g=>(mk2.segs[g]&&mk2.segs[g].you||0)>=5).sort((a,b)=>mk2.segs[b].you-mk2.segs[a].you)[0];
-    if(g&&!has(g))out.push({id:'goal:'+g,title:`Цель: ${KING_SEG[g]} ${s.y}`,sub:`продать в стране больше всех машин класса «${SEG[g].name}» за год`,reward:Math.round(2500*cpi(s)/50)*50,goal:{k:g}});}
+    if(g&&!has(g))out.push({id:'goal:'+g,title:`Цель: ${kingName82(g)} ${s.y}`,sub:`продать в стране больше всех машин класса «${SEG[g].name}» за год`,reward:Math.round(2500*cpi(s)/50)*50,goal:{k:g}});}
   if(!has('tech')&&s.m<=9)out.push({id:'goal:tech',title:`Цель: Король технологий ${s.y}`,sub:'первенство раньше истории или машина на 20% лучше соперников класса',reward:Math.round(1200*cpi(s)/50)*50,goal:{k:'tech'}});
   return out;}
 function boardTake(s,id){const o=boardOffers(s).find(x=>x.id===id);if(!o)return;
@@ -49,7 +49,7 @@ function boardTake(s,id){const o=boardOffers(s).find(x=>x.id===id);if(!o)return;
   save();render();}
 // Итоги целей — в январе, вместе с «королями» года
 function goalsResolve(s,y,mine,KW){const L=(s.goals||[]).filter(q=>q.y===y);if(!L.length)return;s.goals=(s.goals||[]).filter(q=>q.y!==y);KW=KW||{};
-  L.forEach(q=>{const title=q.k==='race'?'Король гонок':q.k==='tech'?'Король технологий':KING_SEG[q.k],ok=(mine||[]).some(t=>t===title);
+  L.forEach(q=>{const title=q.k==='race'?'Король гонок':q.k==='tech'?'Король технологий':kingName82(q.k),ok=(mine||[]).some(t=>t===title);
     if(ok){s.cash+=q.reward;s.rep=clamp(s.rep+2,0,100);addLog(`🎯 Цель года выполнена: ${q.name}. Награда ${money(q.reward)}.`,'good');pendingToasts.push(`🎯 ${q.name}: +${money(q.reward)}`);
       trophyAdd(s,{kind:'goal',title:`Цель ${y}: ${q.name}`,sub:`награда ${money(q.reward)}`,story:`Вы сами взяли эту цель на доске вызовов — и выполнили её.`,key:'goal|'+q.k+'|'+y,y,m:11});}
     else{s.rep=clamp(s.rep-1,0,100);addLog(`Цель года не выполнена: ${q.name}. Газеты напомнили об обещании.`,'bad');}

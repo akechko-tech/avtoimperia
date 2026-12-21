@@ -195,7 +195,7 @@ function racerResults(rc,res,mode,info){const s=G,X=s.racer;info=info||{};
   if(pos===1){try{celebrate('Победа!',`${rc.name} · ${works?me.works:'частник на «'+me.label+'»'}`,'🏁',null,AWD?{award:AWD,place:1}:null);}catch(_){errQuiet(_);}const P=racerPaper(s,rc,res,me,k,works);showPaper(P,true);
     try{trophyAdd(s,{kind:'cup',title:`Победа: ${rc.name}`,sub:`${X.name} · «${me.label}»`,story:`${P.deck}. ${rc.km.toLocaleString('ru-RU')} км, ${RTYPE[rc.t]||''}.${L_hist(rc)}`,key:'race|'+rc.key,rk:rc.key,reel:typeof raceReelId==='function'?raceReelId(rc):''});}catch(e){errQuiet(e);}}
   else if(pos&&pos<=3){if(AWD)try{celebrate(pos===2?'Второе место!':'Третье место!',`${rc.name} · ${works?me.works:'частник на «'+me.label+'»'}`,pos===2?'🥈':'🥉','medal',{award:AWD,place:pos});}catch(_){errQuiet(_);}
-    try{trophyAdd(s,{kind:'medal',title:`${pos}-е место: ${rc.name}`,sub:`${X.name} · «${me.label}»`,story:`Подиум в гонке «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км).${AWD?` Награждает ${AWD.by}.`:''}`,key:'race|'+rc.key,rk:rc.key});}catch(e){errQuiet(e);}}
+    try{trophyAdd(s,{kind:'medal',title:`${pos}-е место: ${rc.name}`,sub:`${X.name} · «${me.label}»`,story:`Подиум в гонке «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км).${AWD?` ${byVerb82(AWD.by,'Награждает','Награждают')} ${AWD.by}.`:''}`,key:'race|'+rc.key,rk:rc.key});}catch(e){errQuiet(e);}}
   save();render();flushToasts();}
 function racerPaper(s,rc,res,me,k,works){const X=s.racer,second=res.find(r=>r.pos===2),gap=second&&second.fin!=null&&me.fin!=null?(second.fin-me.fin)*k:0;
   const real=rc.win&&!/^Победителей/.test(rc.win)?rc.win:'';
@@ -328,7 +328,7 @@ function racerFound(opt,name,loan){const s=G,X=s.racer;if(!X||!isRacer(s))return
   for(const cc in COUNTRIES){const R2=mkCountry(cc,g,[]);g.mkY[cc]=SEGK.reduce((a,gg)=>a+R2.segs[gg].inc,0)*12/SEASON[m];}
   g.cash=Math.round(capital);g.loan=loan;g.rep=clamp(25+fame*0.4,20,70);g.racer.capital0=g.cash;
   if(opt==='buy'&&B){const v=compVol(B.x.cp,g);g.cap=Math.max(4,Math.round(v/12*1.25));g.dealers={[c]:Math.max(2,Math.round(v/12/Math.max(0.5,dealerTP(g))))};g.rep=clamp(g.rep+8,20,75);
-    holdList(g).push({c,i:B.x.i,n:B.x.cp.n,nm:compName(B.x.cp,g),mode:'int',st:1,t:mi(g),paid:B.price,pay:'cash',home:1,sh0:maShares0(g,c,B.x.i)});g.maV=30;if(g.aw)g.aw[c]=Math.max(g.aw[c]||0,0.6);addLog(`Куплена марка «${B.n}» за ${money(B.price)}: её завод, ${fmtN(g.dealers[c])} ${plural(g.dealers[c],'дилер','дилера','дилеров')} и покупатели теперь ваши.`,'good');}
+    holdList(g).push({c,i:B.x.i,n:B.x.cp.n,nm:compName(B.x.cp,g),mode:'int',st:1,t:mi(g),paid:B.price,pay:'cash',home:1,sh0:maShares0(g,c,B.x.i)});g.maV=30;if(g.aw)g.aw[c]=Math.max(g.aw[c]||0,0.6);addLog(`Куплена марка «${B.n}» за ${money(B.price)}: её завод, ${fmtN(g.dealers[c])} ${pluralT(g.dealers[c],'дилер','дилера','дилеров')} и покупатели теперь ваши.`,'good');}
   else{g.cap=opt==='partner'?6:3;g.dealers={[c]:opt==='partner'?clamp(Math.round(dealerNeed(c,g)/5),2,8):clamp(Math.round(dealerNeed(c,g)/8),1,4)};}
   // мастерская оснащена по своему времени: станки, электромоторы, контроль — то, что у мастерских было уже лет шесть;
   // конвейер, литейка, пресс и кредитная компания — дело большого завода, их строят самому

@@ -87,7 +87,7 @@ function growAsk80(s,act,auto,fresh,prev,q,ord,mc,dem,o){
   ch.push(['Делать, сколько позволяет касса','c80:grow:cash']);
   if(home)ch.push([`Поднять цену «${m.name}» на 10%`,'c80:grow:price:'+m.id+':home']);else if(pUp)ch.push([`Поднять цену ${where}: ${pmkLab80(pUp)} к домашней`,'c80:grow:price:'+m.id+':'+c+':'+pUp]);
   s.pending.push({grow80:{md:m.id,c,need:needLoan},kicker:'Завод',own:1,title:'Спрос вырос — нужны деньги на детали',deck:`«${m.name}»: ${fmtN(was)} → ${fmtN(full)} в месяц`,
-    text:`${grewTxt}. Чтобы делать ${fmtN(full)} ${plural(full,unit[0],unit[1],unit[2])} «${m.name}» в месяц вместо ${fmtN(was)}, на детали нужно ещё ${money(o.need)}; своих денег на это — ${money(o.own)}. Деньги за проданное вернутся через 1–2 месяца: дилеры платят не сразу.\nПока вы не решили, автоплан делает столько, на сколько хватает кассы, — в долг сам не идёт.`,
+    text:`${grewTxt}. Чтобы делать ${fmtN(full)} ${pluralT(full,unit[0],unit[1],unit[2])} «${m.name}» в месяц вместо ${fmtN(was)}, на детали нужно ещё ${money(o.need)}; своих денег на это — ${money(o.own)}. Деньги за проданное вернутся через 1–2 месяца: дилеры платят не сразу.\nПока вы не решили, автоплан делает столько, на сколько хватает кассы, — в долг сам не идёт.`,
     paper:false,choices:ch});}
 function fmtK80(k){return k>=10?String(Math.round(k)):String(Math.round(k*10)/10).replace('.',',');}
 function capFirst80(x){return x?x[0].toUpperCase()+x.slice(1):x;}
