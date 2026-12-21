@@ -95,6 +95,8 @@ function b81Shell(M,P){const hi=MLOD===1,hw=P.hw,ys=P.ys,ym=P.ym,yt=P.yt,nU=P.n|
   A.forEach(([wz,wy,R])=>{const K=hi?(B81.hd?18:10):4;for(let k=0;k<=K;k++)Zs.push(wz+Math.cos(k/K*Math.PI)*R*0.9995);Zs.push(wz-R*1.04,wz+R*1.04);});
   (P.extraZ||[]).forEach(z=>Zs.push(z));if(P.cut)Zs.push(P.cut.z0,P.cut.z1);
   const zs=Zs.filter(z=>z>=z0-1e-6&&z<=z1+1e-6).sort((a,b)=>a-b).filter((z,i,a)=>i===0||z-a[i-1]>0.004||(i===a.length-1&&z-a[i-1]>1e-5));/* 0.82: самый кончик носа не выбрасываем — без него в носу оставалась дыра (чёрная дуга над решёткой) */
+  // 0.82: края проёма — ровно на своих станциях (отсев близких выбрасывал край, и у заднего или лобового стекла оставалась чёрная щель)
+  if(P.cut)[P.cut.z0,P.cut.z1].forEach(c=>{let k=0;zs.forEach((z,i)=>{if(Math.abs(z-c)<Math.abs(zs[k]-c))k=i;});if(Math.abs(zs[k]-c)<0.0045&&k>0&&k<zs.length-1)zs[k]=c;});
   // столбцы по сечению: от низа левой боковины до середины верха и вниз по правой
   const ns=hi?(B81.hd?20:12):5,S=[];for(let k=0;k<=ns;k++)S.push(k/ns);S.push(sL);if(P.cut)S.push(P.cut.s);(P.extraS||[]).forEach(s=>S.push(s));
   const sv=S.sort((a,b)=>a-b).filter((s,i,a)=>i===0||s-a[i-1]>0.004),cols=[];sv.forEach(s=>cols.push([s,1]));for(let k=sv.length-2;k>=0;k--)cols.push([sv[k],-1]);
