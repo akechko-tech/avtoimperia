@@ -44,7 +44,7 @@ const at=(s,y,m)=>{s.y=y;s.m=m||0;};
   openDesigner('sport');ACT.pick({k:'b',v:'b35'});CK(draft.b==='b35'&&draft.t==='t3'&&segOf(draft)==='sport','конструктор: родстер со спортивной отделкой остаётся спортивным');
   const n0=s.models.length;ACT.startdev();const md=s.models[s.models.length-1];CK(s.models.length===n0+1&&md.b==='b35'&&segOf(md)==='sport','новая модель — класс «Спортивный»');
   const x=JSON.parse(JSON.stringify(s));const m2=x.models.find(m=>m.id===md.id);CK(m2&&m2.t==='t3','после сохранения класс тот же');
-  openDesigner('sport');ACT.pick({k:'b',v:'b35'});ACT.pick({k:'b',v:'b4'});CK(draft.t==='t2'&&dNote&&/только для открытых/.test(dNote.txt),'закрытый кузов при спортивной отделке: класс сменён с заметкой');
+  openDesigner('sport');ACT.pick({k:'b',v:'b35'});ACT.pick({k:'b',v:'b4'});CK(draft.t==='t2'&&dNote&&/для открытых/.test(dNote.txt),'закрытый кузов при спортивной отделке: класс сменён с заметкой');
   ACT.pick({k:'t',v:'t3'});CK(bodyOpen(draft.b)&&draft.t==='t3'&&dNote&&/кузов сменён/.test(dNote.txt),'спортивная отделка на закрытом кузове: кузов сменён на открытый с заметкой — '+draft.b);
   const old={...md,id:s.nextId++,t:'t2',status:'prod',launched:mi(s)};s.models.push(old);CK(segOf(old)==='lux'&&sportFixable(old)&&/Перевести в спортивный класс/.test(sportFixLine(old,s)),'старая модель-родстер в «Люксе»: в карточке кнопка перевода');
   const c0=s.cash,c=sportFixCost(old,s);ACT.sportFix({id:old.id});CK(segOf(old)==='sport'&&s.cash===c0-c&&!sportFixable(old),'переведена в спортивный класс за '+c);

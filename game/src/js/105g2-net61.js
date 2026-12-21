@@ -42,7 +42,7 @@ function netQuickHTML(s,c){if(!s||!s.models)return '';const dc=dealerCost(s),sg=
   const idle=live?'':' Моделей в выпуске нет — дилерам нечего продавать.';
   if(c==='all'){const O=live?netPlanAll(s,'opt'):[],M=live?netPlanAll(s,'max'):[],so=(L,k,f)=>L.reduce((a,P)=>a+P[k][f],0);if(!netCountries(s).length)return '';
     const oa=so(O,'opt','add'),ma=so(M,'max','add');
-    return `<section class="card netq" id="fc-netall"><div class="row"><span class="label">🏪 Сеть дилеров · все рынки</span><span class="small muted">${fmtN(netCountries(s).reduce((a,k)=>a+dealerCount(s,k),0))} ${plural(netCountries(s).reduce((a,k)=>a+dealerCount(s,k),0),'дилер','дилера','дилеров')}</span></div>
+    return `<section class="card netq" id="fc-netall"><div class="row"><span class="label">🏪 Сеть дилеров · все рынки</span><span class="small muted">${fmtN(netCountries(s).reduce((a,k)=>a+dealerCount(s,k),0))} ${pluralT(netCountries(s).reduce((a,k)=>a+dealerCount(s,k),0),'дилер','дилера','дилеров')}</span></div>
       <div class="btns" style="margin-top:6px">${btn('opt','Оптимальная сеть',oa,so(O,'opt','cost'),1)}${btn('max','Максимальное покрытие',ma,so(M,'max','cost'),0)}</div>
       <p class="small muted" style="margin-top:6px">${oa>0?`Оптимальная — пока новый дилер возвращает наём за два года: ≈ +${fmtD(so(O,'opt','dS'))} машин и ${sg(so(O,'opt','dP'))} в месяц (${O.map(P=>COUNTRIES[P.c].name+' +'+fmtN(P.opt.add)).join(', ')}).`:'Сеть уже оптимальна: новый дилер наём за два года не вернёт.'}${ma>0?` Полное покрытие: ≈ +${fmtD(so(M,'max','dS'))} машин, ${sg(so(M,'max','dP'))} в месяц.`:' Покрытие полное: больше дилеров рынки не вместят.'}${idle}</p></section>`;}
   const P=live?netPlan(s,c):null;if(!P)return '';const O=P.opt,M=P.max;

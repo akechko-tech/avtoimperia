@@ -1,6 +1,6 @@
 // 0.82 (82.17 п. 7, 8): тексты всех вкладок и переходов на сохранениях автора — без «undefined», «NaN», длинных дробей и «тыс. машина».
-//   node game/test/text82.js            — три сохранения; ONLY=lamborghini-1980-04 — одно
-const S=require('./saves.js'),ONLY=(process.env.ONLY||'lamborghini-1980-04,ford-gt40-1966-05-after-lemans,faw-1962-05').split(',');
+//   node game/test/text82.js            — пять сохранений; ONLY=lamborghini-1980-04 — одно
+const S=require('./saves.js'),ONLY=(process.env.ONLY||'lamborghini-1980-04,ford-gt40-1966-05-after-lemans,faw-1962-05,ford-1957-06,rao-1961-09').split(',');
 global.__PACKS=ONLY.map(id=>({id,s:S.read(id)}));
 require('./harness.js')(`{
   let ok=0,bad=0;console.warn=function(){};console.error=function(){};ERRLOG.mute=1;BOTS_OFF=true;START1895=false;

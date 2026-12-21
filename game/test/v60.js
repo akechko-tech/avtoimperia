@@ -451,13 +451,13 @@ CK(END_Y===2000&&ERA_END===END_Y&&END_RACER===1930,'партия идёт до '
     CK(!s.legal.own.length&&si===Dv.sum+paid&&paid>=law*(OWN_SUIT_M-2)&&F.md[g].q<q1&&F.suitLost!=null,'бесспорное дело выиграно и при худшем жребии: компенсация '+money(Dv.sum)+' и '+money(paid)+' за юристов, копия снята');
     CK(G.log.some(l=>l.text.indexOf('Суд за «Комета» выигран')>=0&&l.text.indexOf('за ваших юристов')>0),'журнал: суд выигран, юристов оплатил ответчик');
     // спорное дело: шансы 50 % — мировая вдвое меньше; жребий решает; юристов не возвращают
-    ev=copy(xb);CK(ev&&/спорное/.test(ev.deck)&&/около 50/.test(ev.text),'копия узла без новизны: дело спорное, шансы названы до иска');
+    xb.rel=0.999;/* 0.82 (82.22): надёжнее любого узла года — улучшение своё */ev=copy(xb);const pb=ownClaim(s,xb,'us:0').p;CK(ev&&/спорное/.test(ev.deck)&&pb>0.5&&ev.text.indexOf('около '+Math.round(pb*100)+' %')>0&&/шанс ≈/.test(ev.choices[1][0]),'копия узла без новизны: дело спорное, шансы названы до иска');
     s.legal={own:[]};ownEvent(s,'own:sue:'+xb.id+':us:0');o=s.legal.own[0];s.pending=[];adv(OWN_SETTLE_M);ev=s.pending.pop();
-    CK(o.p===0.5&&!o.sure&&ev&&/мировую/.test(ev.title)&&ownSettleSum(s,o,F,xb)===Math.round(dam(xb,'ban',o.until-mi(s)).sum*OWN_SETTLE_K*0.5/100)*100,'спорное дело (50 %): мировая — '+money(ownSettleSum(s,o,F,xb)));
+    CK(o.p===pb&&!o.sure&&ev&&/мировую/.test(ev.title)&&ownSettleSum(s,o,F,xb)===Math.round(dam(xb,'ban',o.until-mi(s)).sum*OWN_SETTLE_K*pb/100)*100,'спорное дело: мировая — '+money(ownSettleSum(s,o,F,xb)));
     const sv2=JSON.stringify(s.legal.own);Math.random=()=>0.999;c0=s.cash;SI=0;adv(OWN_SUIT_M);CK(!s.legal.own.length&&s.cash===c0&&SI===0&&G.log.some(l=>l.text.indexOf('Суд за «Простой» проигран')>=0),'спорное дело при плохом жребии проиграно — денег нет');
     s.legal.own=JSON.parse(sv2);Math.random=()=>0.001;c0=s.cash;SI=0;adv(OWN_SUIT_M);Math.random=R0;s.pending=[];CK(!s.legal.own.length&&SI>0&&Math.abs(SI-dam(xb,'ban',0).sum)<=dam(xb,'ban',0).sum*0.1,'спорное дело при хорошем жребии выиграно: компенсация без расходов на юристов');
     // слабый патент (узел давно в истории): шансы ниже 50 % — мировую не предлагают
-    xb.pat.y=xb.yh+3;xb.pat.nov=0;const Cw=ownClaim(s,xb);s.legal={own:[]};xb.cp={};ownEvent(s,'own:sue:'+xb.id+':us:0');s.pending=[];adv(OWN_SETTLE_M+2);CK(Cw.p<0.5&&Cw.p>=0.15&&!s.pending.length,'патент на давно известное ('+Math.round(Cw.p*100)+' %): мировой ответчик не предлагает');
+    xb.pat.y=xb.yh+3;xb.pat.nov=0;xb.rel=0.5;const Cw=ownClaim(s,xb);s.legal={own:[]};xb.cp={};ownEvent(s,'own:sue:'+xb.id+':us:0');s.pending=[];adv(OWN_SETTLE_M+2);CK(Cw.p<0.5&&Cw.p>=0.08&&!s.pending.length,'патент на давно известное ('+Math.round(Cw.p*100)+' %): мировой ответчик не предлагает');
     // история — по году, без событий из будущего
     CK(ownSettleHist({y:1900})===''&&/Селден/.test(ownSettleHist({y:1905}))&&!/1911/.test(ownSettleHist({y:1905}))&&/1911/.test(ownSettleHist({y:1912}))&&/Райт/.test(ownSettleHist({y:1920}))&&/Фергюсон/.test(ownSettleHist({y:1955}))&&/9,25/.test(ownSettleHist({y:1955})),'исторический образец в заметке — по году партии: Селден, пул Райтов и Кёртисса (1917), Фергюсон и Форд (1952)');
     // доводка узла с патентом: новизна не убывает

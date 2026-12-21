@@ -24,7 +24,8 @@ function ffMonth81(s,r){const t=mi(s),y=yf(s);if(y<FFIN81.y0||!s.firms)return;co
     if(F.bd81&&F.bd81.length){for(const b of F.bd81)pay+=b.amt*b.r/12;const due=F.bd81.filter(b=>b.until<=t);for(const b of due)F.cash-=b.amt;F.bd81=F.bd81.filter(b=>b.until>t);}
     if(pay>0){F.cash-=pay;F.int81=pay;}else F.int81=0;
     // где взять деньги на программу
-    if(F.st!=='ok'||F.mo||F.kf||F.prog||!(F.p12>0)||t-(F.fin81t??-999)<12)continue;   // ищет деньги не чаще раза в годconst R=F.h12;if(!(F.cash<FFIN81.lack*R))continue;
+    if(F.st!=='ok'||F.mo||F.kf||F.prog||!(F.p12>0)||t-(F.fin81t??-999)<12)continue;   // ищет деньги не чаще раза в год
+    const R=F.h12;if(!(F.cash<FFIN81.lack*R))continue;
     if(isWar(s.y,s.m,F.c))continue;
     let need=false;try{const cp=firmCp(F);need=(cp&&typeof press81==='function'&&press81(s,F,cp)>0)||(F.ld!=null&&F.ld<0.9);}catch(e){errQuiet(e);}
     if(!need)continue;
