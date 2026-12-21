@@ -144,7 +144,7 @@ function eu60(X,kind){const {M,S,hi}=X,y=S.y||1970,C0=eu60Cfg(kind),V=(S.nv?null
     else b81Patch(M,tl,sd*tlx-tlW/2,sd*tlx+tlW/2,tly-tyh,tly+tyh,hi?5:2,3,0.006,'#b3140c','lens',{l:1});
     MTAG.l=0;M.lamps.push([sd*(tail==='round'?tlx:Math.min(tlx,H-0.2)),tly,z0+0.03]);
     if(hi&&tail==='horiz')[0.35,0.7].forEach(q=>b81Rib(M,t=>tl(sd*(tlx-tlW/2+tlW*t),tly-tyh+2*tyh*q),0,1,3,0.006,0.008,'#6a0e0a','lens'));});
-  if(hi&&tiny&&k==='bubble')for(let q=0;q<5;q++){b81Rib(M,t=>tl(-0.3+0.6*t,tly+0.1+q*0.035),0,1,4,0.01,0.004,'#101011','matte');}
+  if(hi&&tiny&&k==='bubble')for(let q=0;q<5;q++){b81Rib(M,t=>tl(-0.3+0.6*t,yt(z0+0.04)-0.05-q*0.026),0,1,4,0.01,0.004,'#101011','matte');}
   if(hi||S.num)b81Plate(M,tl,-0.22,0.22,C0.bY+0.1,C0.bY+0.17,{num:S.num});
   if(hi&&C0.hatch){// пятая дверь: шов по бокам и низу стекла
     [-1,1].forEach(sd=>b81Rib(M,t=>tl(sd*(H*0.72),0.52+(tly-0.52+0.28)*t),0,1,5,0.005,0.002,'#1c2430','matte'));b81Rib(M,t=>tl(-H*0.72+2*H*0.72*t,0.52),0,1,8,0.005,0.002,'#1c2430','matte');}

@@ -40,3 +40,6 @@ B81_KINDS.lux82=X=>box82(X,box82Tab(LUX82,X.S,X.S.y>=1984?LUX82.B:null));
 // легенды, у которых тип кузова из паспорта не совпадает с кузовом игры: вездеход рисовался седаном или суперкаром, хэтчбек — седаном, купе — суперкаром
 const LGK82={h80_tata_353:'luxoff80',h80_tata_355:'luxoff80',h80_tata_356:'luxoff80',h80_lamborghini_208:'luxoff80',h80_tata_357:'hatch91',h80_chung_60:'pony82',h80_toyoda_364:'sedan82',h80_citroen_72:'jeep40'};
 (function(){const k0=body81Kind;body81Kind=function(S){return S&&S.lg&&LGK82[S.lg]&&S.y>=1960&&!S.num?LGK82[S.lg]:k0(S);};})();
+// полка панели приборов до лобового стекла — у всех кузовов на b81Shell (раньше между панелью и стеклом зияла чёрная щель)
+{const w=(f0,late)=>function(M,X,o){const r=f0.apply(this,arguments);try{const H=B81SHL;if(MLOD===1&&H&&H.M===M&&o&&H.zWb-0.03>o.zf+0.2)b81Cowl(M,H.Sh,o.zf+0.2,o.ytop-0.042,H.zWb-0.008,Math.min(o.hw*1.06,H.Sh.hw(H.zWb)-0.05),late||!/^#/.test(o.col||'')?(o.col||'#16171a'):shade(o.col,-0.08));}catch(e){errQuiet(e);}return r;};
+  b81Dash50=w(b81Dash50,0);b81Dash70=w(b81Dash70,1);b81Dash90=w(b81Dash90,1);}

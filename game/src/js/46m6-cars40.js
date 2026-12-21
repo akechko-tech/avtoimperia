@@ -87,15 +87,15 @@ function c40Sed(X,V){const {M,S,hi,K}=X,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>L
   const nose=(x,y2)=>Sh.end(x,y2,true),tail=(x,y2)=>Sh.end(x,y2,false),gC=T.c==='low'?col:chrome,gM=T.c==='low'?'paint':'chrome',g=T.g||(LV&&hi?LV.pick(24,e==='A'?['fall','tall','split','fall']:e==='B'?['wide','mesh','oval','wide','split']:['mouth','wide','mesh','oval','mouth']):V.gr),gy=Sh.end(0,0.5,true)[0][1];
   /* — решётка — */
   const rb=(f,w,l,h,n)=>b81Rib(M,f,0,1,n||4,w,l,gC,gM,{h});
-  if(g==='fall'||g==='tall'||g==='split'){const yb=0.42+vs(30,-0.04,0.05,0),yt2=ns+(e==='A'?0.0:-0.06)+vs(31,-0.05,0.03,0),hw=(e==='A'?0.31:0.27)+vs(32,-0.05,0.07,0);b81Patch(M,nose,-hw,hw,yb,yt2,hi?6:2,3,0.005,'#141516','matte');
+  if(g==='fall'||g==='tall'||g==='split'){const yb=0.42+vs(30,-0.04,0.05,0),yt2=ns+(e==='A'?0.0:-0.06)+vs(31,-0.05,0.03,0),hw=(e==='A'?0.31:0.27)+vs(32,-0.05,0.07,0);b81Patch(M,nose,-hw,hw,yb,yt2,hi?14:2,hi?6:3,0.007,'#141516','matte');
     if(hi){[-1,1].forEach(sd=>rb(q=>nose(sd*hw,yb+(yt2-yb)*q),0.024,0.008,0.014,6));[yb,yt2].forEach(yy=>rb(q=>nose(-hw+2*hw*q,yy),0.024,0.008,0.014,8));
       const nbr=vp(33,[7,9,11,13],9);for(let k=1;k<nbr;k++){const x=-hw+2*hw*k/nbr;rb(q=>nose(x,yb+0.02+(yt2-yb-0.04)*q),0.011,0.01,0.007);}
       if(g==='split')rb(q=>nose(0,yb+(yt2-yb)*q),0.03,0.012,0.016);
       [-1,1].forEach(sd=>{for(let k=0;k<6;k++){const yy=yb+0.04+k*(yt2-yb-0.08)/5;rb(q=>nose(sd*(hw+0.04+0.17*q),yy),0.012,0.007,0.005,3);}});}}
-  else if(g==='slot'){b81Patch(M,nose,-0.3,0.3,ns-0.34,ns-0.2,hi?6:2,2,0.004,'#141516','matte');if(hi){rb(q=>nose(-0.3+0.6*q,ns-0.34),0.014,0.006,0.008,6);rb(q=>nose(-0.3+0.6*q,ns-0.2),0.014,0.006,0.008,6);}}
-  else if(g==='oval'||g==='horseshoe'||g==='round'){const ov=q=>{const a=q*Math.PI*2;return nose(0.45*Math.cos(a),ns-0.28+0.11*Math.sin(a));};b81Patch(M,nose,-0.42,0.42,ns-0.36,ns-0.2,hi?8:2,2,0.004,'#141516','matte');if(hi)b81Rib(M,ov,0,1,24,0.024,0.01,gC,gM,{h:0.012});}
+  else if(g==='slot'){b81Patch(M,nose,-0.3,0.3,ns-0.34,ns-0.2,hi?14:2,hi?4:2,0.0055,'#141516','matte');if(hi){rb(q=>nose(-0.3+0.6*q,ns-0.34),0.014,0.006,0.008,6);rb(q=>nose(-0.3+0.6*q,ns-0.2),0.014,0.006,0.008,6);}}
+  else if(g==='oval'||g==='horseshoe'||g==='round'){const ov=q=>{const a=q*Math.PI*2;return nose(0.45*Math.cos(a),ns-0.28+0.11*Math.sin(a));};b81Oval(M,nose,0,ns-0.28,0.445,0.107,0.007,'#141516','matte');if(hi)b81Rib(M,ov,0,1,24,0.024,0.01,gC,gM,{h:0.012});}
   else{const wide=g==='mouth',hw=(wide?0.74:0.62)+vs(34,-0.07,0.09,0),y0=(wide?ns-0.42:ns-0.36)+vs(35,-0.04,0.03,0),y1=(wide?ns-0.18:ns-0.2)+vs(36,-0.03,0.05,0);
-    b81Patch(M,nose,-hw,hw,y0,y1,hi?12:3,2,0.004,'#141516','matte');
+    b81Patch(M,nose,-hw,hw,y0,y1,hi?26:3,hi?6:2,0.007,'#141516','matte');
     if(hi){[y0,y1].forEach(yy=>rb(q=>nose(-hw+2*hw*q,yy),0.026,0.008,0.012,14));[-1,1].forEach(sd=>rb(q=>nose(sd*hw,y0+(y1-y0)*q),0.026,0.008,0.012));
       if(wide){const nm=vp(37,[8,10,12,15],12);for(let k=1;k<nm;k++){const x=-hw+2*hw*k/nm;rb(q=>nose(x,y0+0.01+(y1-y0-0.02)*q),0.01,0.009,0.005);}rb(q=>nose(-hw+2*hw*q,(y0+y1)/2),0.02,0.009,0.01,14);
         [-1,1].forEach(sd=>[0.3,0.55].forEach(x=>rb(q=>nose(sd*(x+0.04),y0-0.1+0.03*q),0.014,0.006,0.006,3)));}
@@ -164,7 +164,7 @@ function c40Road(X,e){const {M,S,hi}=X,LV=(S.nv?null:b81Var(S)),vs=(i,a,c,d)=>LV
   [-1,1].forEach(sd=>{c40W(X,sd*t,r,zF,0.16,true,wireR?'wire':'disc',{ww:1,discC:col});c40W(X,sd*t,r,zR,0.17,false,wireR?'wire':'disc',{ww:1,discC:col});});
   const nose=(x,yy)=>Sh.end(x,yy,true),tail=(x,yy)=>Sh.end(x,yy,false);
   // решётка: низкий овал-«рот» и бруски; фары в гребнях крыльев
-  const gy0=0.38+vs(6,-0.04,0.04,0),gy1=0.58+vs(7,-0.04,0.05,0),gw=0.34+vs(8,-0.05,0.08,0);b81Patch(M,nose,-gw,gw,gy0,gy1,hi?8:3,3,0.004,'#141516','matte');
+  const gy0=0.38+vs(6,-0.04,0.04,0),gy1=0.58+vs(7,-0.04,0.05,0),gw=0.34+vs(8,-0.05,0.08,0);b81Oval(M,nose,0,(gy0+gy1)/2,gw+0.015,(gy1-gy0)/2,0.007,'#141516','matte');
   if(hi){const ov=q=>{const a=q*Math.PI*2;return nose((gw+0.02)*Math.cos(a),(gy0+gy1)/2+(gy1-gy0)*0.5*Math.sin(a));};b81Rib(M,ov,0,1,28,0.026,0.01,chrome,'chrome',{h:0.012});
     const nb=vp(9,[2,3,4,5],3);for(let k=-nb;k<=nb;k++)b81Rib(M,q=>nose(k*0.27*gw/nb*1.12,gy0+0.04+(gy1-gy0-0.08)*q),0,1,3,0.008,0.009,chrome,'chrome',{h:0.004});[0.45,0.55].forEach(f=>b81Rib(M,q=>nose(-0.33+0.66*q,gy0+(gy1-gy0)*f),0,1,8,0.01,0.009,chrome,'chrome'));}
   [-1,1].forEach(sd=>{const [p,n]=nose(sd*(0.58+vs(10,-0.06,0.08,0)),0.66+vs(11,-0.05,0.05,0));b81Head50(M,p,b81Fwd(n),col,0.09*vs(12,0.85,1.2,1));const [q,m]=nose(sd*0.5,0.36);b81Lamp(M,q,m,0.035,{lens:'#e8b45a',l:0});});
