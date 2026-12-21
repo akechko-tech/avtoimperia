@@ -66237,7 +66237,7 @@ function title82Menu(){return typeof MS!=='undefined'&&!!MS&&!MS.hidden;}
 {const f0=musNext;musNext=function(){TITLE82.on=false;return f0.apply(this,arguments);};}   // марш доиграл или нажали «Дальше» — обычный плейлист
 {const f0=musErr;musErr=function(){if(TITLE82.on)TITLE82.on=false;return f0.apply(this,arguments);};}
 function title82UI(){const b=document.getElementById('mus82');if(!b)return;const on=AU.on.music&&!AU.paused,pl=on&&AU.el&&!AU.el.paused,tr=musCur();
-  b.classList.toggle('wait',on&&!pl);b.innerHTML=!on?'♪ Музыка выключена — <u>включить</u>':pl?`♪ ${esc((typeof mus80Line==='function'?mus80Line(tr):tr&&tr.title)||'')} · <u>выключить</u>`:'♪ Коснитесь экрана — заиграет музыка';}
+  b.classList.toggle('wait',on&&!pl);b.innerHTML=!on?'♪ Музыка выключена — <u>включить</u>':pl?`♪ ${esc((tr&&tr.title82?tr.title:typeof mus80Line==="function"?mus80Line(tr):tr&&tr.title)||'')} · <u>выключить</u>`:'♪ Коснитесь экрана — заиграет музыка';}
 {const f0=musUI;musUI=function(){const r=f0.apply(this,arguments);try{title82UI();}catch(e){errQuiet(e);}return r;};}
 function title82Play(){if(!TITLE82.on||!AU.on.music||AU.paused)return;try{musicPlay();}catch(e){errQuiet(e);}setTimeout(title82UI,350);}
 if(TITLE82.ok){
@@ -66818,7 +66818,7 @@ function scenTaskHTML(S,cur){return `<div class="card" style="margin-top:10px;${
   <div class="label" style="margin-top:10px">Вопросы</div><ol class="small" style="margin:4px 0 0 18px">${S.q.map(x=>`<li style="margin-top:4px">${esc(x)}</li>`).join('')}</ol></div>`;}
 function openScen(){const L=typeof SCEN_LIST!=='undefined'?SCEN_LIST:[],cur=G&&G.scen?scenById(G.scen.id):null;
   openSheet(`<div class="row"><h2>Тестовые сценарии</h2>${X}</div>
-    <p class="small muted" style="margin-top:6px">Готовые партии для проверки 0.80. У каждой — задание и вопросы; ответы пойдут в ТЗ 0.81. Ваша текущая партия перед загрузкой сохранится в свободный слот — вернуться к ней можно через «Загрузить».</p>
+    <p class="small muted" style="margin-top:6px">Готовые партии для проверки. У каждой — задание и вопросы; ответы пойдут в следующее ТЗ. Ваша текущая партия перед загрузкой сохранится в свободный слот — вернуться к ней можно через «Загрузить».</p>
     ${cur?`<div class="label" style="margin-top:12px">Сейчас идёт</div>${scenTaskHTML(cur,true)}`:''}
     <div class="label" style="margin-top:12px">Все сценарии</div>
     ${L.map((S,i)=>`<div class="race-item" style="margin-top:8px"><div class="row"><div><span class="mo">${i+1} · ${esc(S.when)}</span><h3 style="margin-top:2px">${esc(S.title)}</h3></div>
@@ -67127,7 +67127,7 @@ function legRaceCash(s){const L=legRaceOf(s);if(!L||L.moto||!raceAutoOn(s))retur
 {const f0=raceAutoMonth;raceAutoMonth=function(s){try{legRaceCash(s);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 // бриф — первая газета партии: история, цель и три звезды, срок, что есть на старте
 function legBrief(L){const P=legP(L),s=G,g=L.goals;
-  const have=`касса ${money(s.cash)}, мощность ${fmtN(Math.round(s.cap))} в месяц, рабочих ${fmtN(s.workers)}`;
+  const have=`касса ${money(s.cash)}, мощность ${fmtN(Math.round(s.cap))} в месяц, рабочих ${fmtN(s.workers)}`.replace(/\.$/,"");
   const text=`${L.story}\nЦель. ★ ${legGoalT(g[0])}. ★★ ${legGoalT(g[1])}. ★★★ ${legGoalT(g[2])}.\nНа старте: ${have}. Звёзды считаются сами; ход цели — на «Заводе» и в «Империи».`;
   return {title:legTitle(L),deck:legWhen(L),text,img:'',imgCap:'',kicker:'Легендарный сценарий · '+((DIFFS[s.diff]||{}).name||''),carId:null,airId:null,noArt:1,mark:0,own:1,carOpt:null,caption:'',hist:'',histCap:'',paper:true,choices:[['К партии','ok']],cel:null};}
 /* ---------- счёт ---------- */

@@ -253,7 +253,7 @@ function legRaceCash(s){const L=legRaceOf(s);if(!L||L.moto||!raceAutoOn(s))retur
 {const f0=raceAutoMonth;raceAutoMonth=function(s){try{legRaceCash(s);}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 // бриф — первая газета партии: история, цель и три звезды, срок, что есть на старте
 function legBrief(L){const P=legP(L),s=G,g=L.goals;
-  const have=`касса ${money(s.cash)}, мощность ${fmtN(Math.round(s.cap))} в месяц, рабочих ${fmtN(s.workers)}`;
+  const have=`касса ${money(s.cash)}, мощность ${fmtN(Math.round(s.cap))} в месяц, рабочих ${fmtN(s.workers)}`.replace(/\.$/,"");
   const text=`${L.story}\nЦель. ★ ${legGoalT(g[0])}. ★★ ${legGoalT(g[1])}. ★★★ ${legGoalT(g[2])}.\nНа старте: ${have}. Звёзды считаются сами; ход цели — на «Заводе» и в «Империи».`;
   return {title:legTitle(L),deck:legWhen(L),text,img:'',imgCap:'',kicker:'Легендарный сценарий · '+((DIFFS[s.diff]||{}).name||''),carId:null,airId:null,noArt:1,mark:0,own:1,carOpt:null,caption:'',hist:'',histCap:'',paper:true,choices:[['К партии','ok']],cel:null};}
 /* ---------- счёт ---------- */
