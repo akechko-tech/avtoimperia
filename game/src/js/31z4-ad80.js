@@ -20,7 +20,10 @@ function adEff80(s){if(!s||!s.models)return null;const key=mi(s)+'|'+(s.models||
   const v=best?{eff:best.a,effV:best.v,effCars:best.cars,max:Math.round(mx/10)*10,cur}:null;adEff80.k=key;adEff80.v=v;return v;}
 function adTarget80(s){const p=adPol80(s);if(p==='own')return null;const E=adEff80(s);if(!E)return null;return p==='max'?E.max:E.eff;}
 function adTick80(s){const t=adTarget80(s);if(t!=null)s.ad=t;}
-{const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length&&s.mode!=='racer')adTick80(s);}catch(e){errQuiet(e);}return r;};}
+// 0.82: перебор бюджетов — треть хода поздней партии; раз в три месяца и при новой или снятой модели, а между ними бюджет растёт с мерой рекламы страны
+function adStep82(s){const p=adPol80(s);if(p==='own')return;const n=p+'|'+(s.models||[]).filter(m=>m.status==='prod').map(m=>m.id).join(','),T=s.adT82,R=adRef(s);
+  if(T&&T.n===n&&mi(s)-T.t<3&&mi(s)>=T.t&&T.r>0){s.ad=Math.round(T.a*R/T.r/10)*10;return;}adTick80(s);s.adT82={n,t:mi(s),r:R,a:s.ad||0};}
+{const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length&&s.mode!=='racer')adStep82(s);}catch(e){errQuiet(e);}return r;};}
 function adCardHTML80(s){if(!s||s.mode==='racer'||s.plan80)return '';const p=adPol80(s),E=adEff80(s),R=adRef(s),sg=x=>(x>=0?'+':'−')+money(Math.abs(Math.round(x)));
   if(DIF().simple&&helperOn(s))return '';
   const chip=(k,lab,sub)=>`<button class="chip ${p===k?'on':''}" data-act="adPol80" data-v="${k}">${lab}<small>${sub}</small></button>`;

@@ -8,10 +8,13 @@ function memo82On(s,fn){if(MEMO82.on)return fn();MEMO82.on=1;MEMO82.m=new Map();
 // ключ — имя и простые доводы; партия — та же, модель — по номеру; незнакомый довод — считаем как обычно
 function memo82Wrap(n,f){return function(){if(!MEMO82.on)return f.apply(this,arguments);let k=n;for(let i=0;i<arguments.length;i++){const a=arguments[i],t=typeof a;
       if(a===MEMO82.s)k+='|s';else if(t==='string'||t==='number'||a==null||t==='boolean')k+='|'+a;else if(t==='object'&&a.id!=null&&a.status&&!a.probe)k+='|m'+a.id;else return f.apply(this,arguments);}
-    k+='|'+(typeof REFC!=='undefined'?REFC:'');const M=MEMO82.m;if(M.has(k))return M.get(k);const v=f.apply(this,arguments);if(MEMO82.m)MEMO82.m.set(k,v);return v;};}
+    k+='|'+(typeof REFC!=='undefined'?REFC:'')+(AD82_F.has(n)&&MEMO82.s?'|'+MEMO82.s.ad:'');const M=MEMO82.m;if(M.has(k))return M.get(k);const v=f.apply(this,arguments);if(MEMO82.m)MEMO82.m.set(k,v);return v;};}
 // не берутся: modelExtrasB, modelExtrasP, foreignCeil80, tariffOf, unitCost — от пробной цены зависят
 const MEMO82_F=['econ','households','incomeOf','affordK','appeal','reachOf','bikeReach','kappa','firmTerms','brandK','fleetOf','prefP','segAnnual','ghostShare','brandsN','compWeights','motoSplit80','mq','modelCap80','homeNew80','adEff80','truckPool','rivalRef','shipCostTo','refPrice'];
 MEMO82_F.forEach(n=>{try{const f=eval(n);if(typeof f==='function')eval(n+'=memo82Wrap("'+n+'",f)');}catch(e){errQuiet(e);}});
+// реклама (31z4-ad80.js) перебирает 11 бюджетов каждый ход: от бюджета зависят только условия фирмы и охват — остальное одно на весь перебор
+const AD82_F=new Set(['firmTerms','reachOf','bikeReach','mq','brandK']);
+{const f0=adEff80;adEff80=function(s){return memo82On(s,()=>f0.call(this,s));};}
 {const f0=bestPriceFor;bestPriceFor=function(md,s){return memo82On(s,()=>f0.call(this,md,s));};}
 /* ---------- в игре подбор для «Дел» — после хода, по модели за раз, когда игрок ничего не делает ---------- */
 const BP82={q:[],t:0,m:-1,hit:0,busy:0};
