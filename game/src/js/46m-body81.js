@@ -94,7 +94,7 @@ function b81Shell(M,P){const hi=MLOD===1,hw=P.hw,ys=P.ys,ym=P.ym,yt=P.yt,nU=P.n|
   (hi?[0.003,0.012,0.03,0.06,0.1,0.16]:[0.01,0.06]).forEach(d=>{Zs.push(z0+d*(P.endK0||1),z1-d*(P.endK1||1));});
   A.forEach(([wz,wy,R])=>{const K=hi?(B81.hd?18:10):4;for(let k=0;k<=K;k++)Zs.push(wz+Math.cos(k/K*Math.PI)*R*0.9995);Zs.push(wz-R*1.04,wz+R*1.04);});
   (P.extraZ||[]).forEach(z=>Zs.push(z));if(P.cut)Zs.push(P.cut.z0,P.cut.z1);
-  const zs=Zs.filter(z=>z>=z0-1e-6&&z<=z1+1e-6).sort((a,b)=>a-b).filter((z,i,a)=>i===0||z-a[i-1]>0.004);
+  const zs=Zs.filter(z=>z>=z0-1e-6&&z<=z1+1e-6).sort((a,b)=>a-b).filter((z,i,a)=>i===0||z-a[i-1]>0.004||(i===a.length-1&&z-a[i-1]>1e-5));/* 0.82: самый кончик носа не выбрасываем — без него в носу оставалась дыра (чёрная дуга над решёткой) */
   // столбцы по сечению: от низа левой боковины до середины верха и вниз по правой
   const ns=hi?(B81.hd?20:12):5,S=[];for(let k=0;k<=ns;k++)S.push(k/ns);S.push(sL);if(P.cut)S.push(P.cut.s);(P.extraS||[]).forEach(s=>S.push(s));
   const sv=S.sort((a,b)=>a-b).filter((s,i,a)=>i===0||s-a[i-1]>0.004),cols=[];sv.forEach(s=>cols.push([s,1]));for(let k=sv.length-2;k>=0;k--)cols.push([sv[k],-1]);
@@ -109,7 +109,7 @@ function b81Shell(M,P){const hi=MLOD===1,hw=P.hw,ys=P.ys,ym=P.ym,yt=P.yt,nU=P.n|
   for(let i=0;i<zs.length-1;i++){const za=zs[i],zb=zs[i+1],wa=archY(za)>ys(za)?xin:sec(za,0)[0],wb=archY(zb)>ys(zb)?xin:sec(zb,0)[0],ya=ys(za)+0.01,yb2=ys(zb)+0.01;
     if(wa<0.02&&wb<0.02)continue;mFace(M,[[-wa,ya,za],[wa,ya,za],[wb,yb2,zb],[-wb,yb2,zb]],'#18191b','matte',[0,ya+1,za]);}
   A.forEach(([wz,wy,R])=>{const K=hi?12:5;[-1,1].forEach(sd=>{const xo=sd*(hw(wz)+0.01),xi=sd*xin,G2=[],H2=[];
-      for(let k=0;k<=K;k++){const a=k/K*Math.PI,zz=wz+Math.cos(a)*R,yy=wy+Math.sin(a)*R;G2.push([[xi,yy,zz],[xo,yy,zz]]);H2.push([xi,wy,wz]);}
+      for(let k=0;k<=K;k++){const a=k/K*Math.PI,zz=wz+Math.cos(a)*R,yy=wy+Math.sin(a)*R;G2.push([[xi,yy,zz],[sd*Math.min(Math.abs(xo),Math.max(xin+0.02,secX(zz,Math.max(yy,yb(zz)))+0.004)),yy,zz]]);/* 0.82: подкрылок не шире кузова в этом месте — не торчит вперёд крыла */H2.push([xi,wy,wz]);}
       const g=G2.map(r=>r);b81Grid(M,g.map(r=>[r[0],r[1]]),()=>({c:'#121314',m:'matte'}),c=>[c[0],c[1]+5,c[2]]);
       const half=[];for(let k=0;k<=K;k++){const a=k/K*Math.PI;half.push([xi,wy+Math.sin(a)*R,wz+Math.cos(a)*R]);}mFace(M,half,'#0e0f10','matte',[xi-sd,wy,wz]);});});
   // перегородки салона: моторный щит спереди и стенка за сиденьями (изнутри не видно колёс и пустоты под капотом)
