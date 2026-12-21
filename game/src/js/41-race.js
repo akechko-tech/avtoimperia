@@ -631,7 +631,7 @@ function carStep(c,trk,dt){
       if(inside)wallHit(c,-sg*nn[0],-sg*nn[1],0.2,1.1,'wall');else wallHit(c,sg*nn[0],sg*nn[1],0.2,1.1,'wall');}
     c.parIn=al2<=face+0.3;}
   else{c.parIn=Math.abs(lat)<=W/2+0.3;
-    if(bar&&!(bar.sea&&typeof R3!=='undefined'&&R3.on&&R3.T===trk&&R3.beachY!==undefined)){const lim=lat>0?bar.L:bar.R;if(lim&&Math.abs(lat)>lim){const nn=trk.N[c.idx],sg=Math.sign(lat),ex=Math.abs(lat)-lim;c.x-=nn[0]*sg*ex;c.z-=nn[1]*sg*ex;wallHit(c,-sg*nn[0],-sg*nn[1],0.2,1.1,'wall');}}}
+    if(bar&&!(bar.sea&&typeof R3!=='undefined'&&R3.on&&R3.T===trk&&R3.beachY!==undefined)){const lim=lat>0?bar.L:bar.R;if(lim&&Math.abs(lat)>lim){const nn=trk.N[c.idx],sg=Math.sign(lat),ex=Math.abs(lat)-lim,B=typeof BAR82!=='undefined'&&BAR82[lat>0?bar.kL:bar.kR];/* 82.28: барьер эпохи — свой удар */c.x-=nn[0]*sg*ex;c.z-=nn[1]*sg*ex;wallHit(c,-sg*nn[0],-sg*nn[1],B?B.e:0.2,B?B.d:1.1,B?B.k:'wall');}}}
   // крутой склон горы — как стена: выше дороги по круче машина не въезжает, мягко скатывается назад
   if(c.off&&typeof R3!=='undefined'&&R3.on&&R3.F&&R3.T===trk){const e=1.2,h0=fH(c.x,c.z),gx=(fH(c.x+e,c.z)-fH(c.x-e,c.z))/(2*e),gz=(fH(c.x,c.z+e)-fH(c.x,c.z-e))/(2*e),sl=Math.hypot(gx,gz);
     if(sl>0.5&&h0>trk.pts[c.idx][1]+0.8){const ux=gx/sl,uz=gz/sl,k=Math.min(1,(sl-0.5)*2.5);c.x-=ux*0.04*k;c.z-=uz*0.04*k;wallHit(c,-ux,-uz,0.1,0.25,'slope');}}
