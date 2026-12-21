@@ -19335,7 +19335,7 @@ function helperMonth(s){if(!helperOn(s)||s.over)return;const msg=[],act=s.models
   if(s.cash<0&&loanOpen(s)){const n=Math.max(0,Math.min(maxLoan(s)-s.loan,Math.ceil((-s.cash+reserve*0.5)/1000)*1000));if(n>0){s.loan+=n;s.cash+=n;msg.push('взял кредит '+money(n));}}
   else if(s.loan>0&&s.cash>reserve*2&&!s.helper.keepLoan){const n=Math.min(s.loan,Math.round((s.cash-reserve*1.5)/1000)*1000);if(n>0){s.loan-=n;s.cash-=n;msg.push('погасил кредит '+money(n));}}
   // цены — раз в квартал
-  if(s.m%3===0&&!s.plan80)act.forEach(md=>{if(!(md.lastSold||md.lastDem)&&!(md.price>refPrice(md,s)*1.1&&mi(s)-(md.launched||0)>=6))return;const bp=bestPriceFor(md,s);if(bp.gain>0.05&&bp.price!==md.price){md.price=bp.price;msg.push(`цена «${md.name}» ${money(bp.price)}`);}});
+  helperPrices82(s,act,msg);
   // цеха — по прогнозу спроса, заранее (стройка идёт полгода-год); в кризис и спад не строим
   if(L&&act.length&&calm&&econ(s.y,s.m,home).f>=0.9){const kC=techMul(s,'cap')*(s.shifts>1?1.85:1)*bn('lineCap'),bld=(s.capBuild||[]).reduce((a,b)=>a+b.units,0)*kC;
     const need=act.reduce((a,m)=>a+((m.fc||0)*1.12+(m.backlog||0)*0.5)*complexity(m)*(isMoto(m)?motoCxK(s):1),0),have=capEff(s)+bld;
@@ -20419,7 +20419,7 @@ function softLo82(v,lo,p){return v<lo&&v>0?lo*Math.pow(v/lo,p):v;}
 let STEP82=0;
 {const f0=step;step=function(){STEP82++;try{return f0.apply(this,arguments);}finally{STEP82--;}};}
 function fullLine82(md,s){try{if(!s||!s.full82||!md||md.status!=='prod'||isTruck(md))return '';const L=[];for(const c in s.full82){const g=isMoto(md)?segOf(md):segIn80(md,c,s),x=s.full82[c][g];if(x&&x[0]<.97&&((md.demBy&&md.demBy[c])||0)>0)L.push([c,x]);}
-  if(!L.length)return '';L.sort((a,b)=>(b[1][1]||0)-(a[1][1]||0));const [c,x]=L[0];return `<p class="small muted">Рынок класса полон: ${esc(COUNTRIES[c].name)}${L.length>1?` и ещё ${L.length-1}`:''} — обычно там берут ${fmtN(x[1])} таких машин в месяц, желающих сверх этого всё меньше. Расти — в других странах и классах.</p>`;}catch(e){errQuiet(e);return '';}}
+  if(!L.length)return '';L.sort((a,b)=>(b[1][1]||0)-(a[1][1]||0));return `<p class="small muted">Рынок класса полон: ${L.slice(0,3).map(([c,x],k)=>`${esc(COUNTRIES[c].name)} (${k?'':'обычно '}${fmtN(x[1])} в месяц)`).join(', ')}${L.length>3?` и ещё ${L.length-3} ${plural(L.length-3,'страна','страны','стран')}`:''}. Желающих сверх этого всё меньше: расти — в других странах и классах.</p>`;}catch(e){errQuiet(e);return '';}}
 /* ---------- выгодная цена спортивной: оба класса ----------
    «Суперкар» — спортивная дороже двух цен своего класса. Расчёт выгодной цены мерил все цены классом нынешней: стоило ценам вырасти (1974–1975), и модель за
    $13 700 оказывалась «слишком дорогой спортивной» — помощник ронял её до $6 950, вместо того чтобы поднять на тысячу и остаться среди суперкаров. Замер бота
@@ -43715,7 +43715,7 @@ function formulaCardHTML(s){if(!s||s.mode==='racer'||(typeof airOnly==='function
       <div class="label" style="margin-top:10px">Мотор и узлы — с модели</div><div class="chips">${L.map(m=>{const x=carStats(m,3,s.y);return `<button class="chip ${m.id===don.id?'on':''}" data-act="formBase" data-v="${m.id}">${esc(m.name)}<small>${esc(String(P&&m.id===don.id?P.e.name:parts(m).e.name).slice(0,28))} · ${Math.round(x.hp)} л. с. · ${Math.round(x.vmax*3.6)} км/ч</small></button>`;}).join('')}</div>
       <p class="small muted" style="margin-top:4px">Лучше мотор и узлы у серийной модели (свои узлы, улучшения КБ) — быстрее и формульная машина. В заявке на Гран-при выберите ту же модель.</p>
       <div class="row" style="margin-top:10px"><div><h3>Доводка ${Math.min(FORM_LV_MAX,lv+1)} из ${FORM_LV_MAX}</h3><p class="small muted">+3 % мощности, −2 % веса кузова, −1,5 % сопротивления воздуха${B?` · КБ работает: ${Math.round((B.prog||0)/B.need*100)} %`:U&&!U.why?` · около ${U.mo} мес.`:''}</p></div>${B?'<span class="pill warn">идёт</span>':lv>=FORM_LV_MAX?'<span class="pill good">предел формулы</span>':`<button class="btn sm ${U&&!U.why?'primary':''}" data-act="formUp" ${U&&!U.why?'':'disabled'}>Доработать · ${money(U.cost)}</button>`}</div>${U&&U.why&&!B&&lv<FORM_LV_MAX?`<p class="small warn" style="margin-top:4px">${esc(U.why.charAt(0).toUpperCase()+U.why.slice(1))}.</p>`:''}
-      <p class="small" style="margin-top:8px">${nx?`Ближайший Гран-при — «${esc(nx.name)}», ${MONTHS_P[nx.m]} ${nx.y} года: машина встанет в заявку сама.`:'Гран-при по этой формуле в календаре больше нет.'}${(car.st||0)?` На счету машины стартов: ${car.st}, побед: ${car.w||0}.`:''}</p>`;}
+      <p class="small" style="margin-top:8px">${nx?`Ближайший Гран-при — «${esc(nx.name)}», ${MONTHS_N[nx.m]} ${nx.y} года: ${(()=>{let w='';try{w=typeof serWhy82==='function'?serWhy82(nx,s):'';}catch(e){errQuiet(e);}return w?w.charAt(0).toLowerCase()+w.slice(1):'машина встанет в заявку сама';})()}.`:'Гран-при по этой формуле в календаре больше нет.'}${(car.st||0)?` На счету машины стартов: ${car.st}, побед: ${car.w||0}.`:''}</p>`;}
     else own=`<p class="small warn" style="margin-top:8px">Машина построена, но ехать ей не на чем: нужна своя легковая модель в серии — мотор и узлы берут с неё.</p>`;}
   return `<section class="card" id="sec-formula"><div class="row"><h2>🏎 Формульная машина</h2><span class="pill ${formulaCar(s)?'good':'muted'}">${formulaCar(s)?'готова':'нет'}</span></div>${own}
     <p class="small muted" style="margin-top:4px">Гран-при${s.y>=1950?' и этапы чемпионата мира «Формулы-1»':''} выигрывают не серийные машины, а одноместные, построенные под формулу. Это особый проект КБ: с готовой машиной в заявке на Гран-при появляется подготовка «Формульная машина» — легче и мощнее заводского гоночного кузова. Формула меняется — нужна новая машина. Стоит она как заводская гоночная программа: 0,4 % годового оборота фирмы (военные заказы в оборот не идут), но не меньше двух своих узлов.</p>
@@ -68559,7 +68559,7 @@ let LEG82_STEP=0;
    media.ford.com («Ford 1966 Le Mans release»), motorsportmagazine.com («Fordissimo», 2006; «Ford’s first Le Mans win», 2016).
    race.rel — доля, с которой машина сценария доезжает «24 часа» сверх обычного расчёта, по годам; на гонке короче — степень от дистанции
    (1 000 км Нюрбургринга — около 0,6). Доводка гонками (md.rr, 43-season.js) прибавляет к 1965 году до rrK — победа возможна, но редка. */
-{const L=legById('gt40');if(L&&L.race){L.race.rel=[[1964,0.05],[1965,0.055],[1966,1]];L.race.rrK=0.04;L.race.relKm=4800;
+{const L=legById('gt40');if(L&&L.race){L.race.rel=[[1964,0.05],[1965,0.04],[1966,1]];L.race.rrK=0.03;L.race.relKm=4800;
   // 1966 год: победа — в большинстве партий, а не наверняка
   L.race.k={'lemans-1964':1,'lemans-1965':0.92,'lemans-1966':1.15,'lemans-1967':1};L.race.fld={'lemans-1964':1,'lemans-1965':0.97,'lemans-1966':0.945,'lemans-1967':0.895};
   L.race.relWhy={1964:'коробки передач Colotti не держат сутки, тормоза перегреваются',1965:'коробка, сцепление и прокладки головок блока сдают к седьмому часу',1966:''};
@@ -69315,6 +69315,18 @@ function bp82Run(){const s=G;if(!s||BP82.m!==mi(s)||!BP82.q.length)return;if(!bp
   const md=s.models.find(m=>m.id===BP82.q[0]);BP82.q.shift();if(md&&md.status==='prod'){const b=bestPriceFor(md,s);if(b.gain>0.12&&b.price!==md.price)BP82.hit=1;}
   if(BP82.q.length){bp82Plan(250);return;}
   if(BP82.hit&&tab==='plant'&&sheet.hidden&&PW.hidden&&!s.pending.length&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))){BP82.hit=0;const y=window.scrollY;render();window.scrollTo(0,y);}}
+/* ---------- цены помощника: раз в квартал каждая модель; в игре — после хода, по модели за раз ----------
+   «Ламборгини» 1980 года с помощником: каждый третий ход стоял 2–3 с (на телефоне — до 8). Очередь — в партии (s.hp82): закрыли игру — цены
+   дойдут на следующем ходу; при быстрой смене месяцев (×3, ▶) за ход считается половина оставшихся. Без экрана (проверки, соперники) — всё сразу. */
+function helperPrice82(md,s){if(!(md.lastSold||md.lastDem)&&!(md.price>refPrice(md,s)*1.1&&mi(s)-(md.launched||0)>=6))return '';const bp=bestPriceFor(md,s);if(bp.gain>0.05&&bp.price!==md.price){md.price=bp.price;return `цена «${md.name}» ${money(bp.price)}`;}return '';}
+function hp82Take(s,n){const out=[];while(n-->0&&s.hp82&&s.hp82.length){const id=s.hp82.shift(),md=s.models.find(m=>m.id===id&&m.status==='prod');if(md){const t=helperPrice82(md,s);if(t)out.push(t);}}return out;}
+function helperPrices82(s,act,msg){if(s.plan80)return;if(!CT_LAZY){if(s.m%3===0)act.forEach(md=>{const t=helperPrice82(md,s);if(t)msg.push(t);});return;}
+  if(s.hp82&&s.hp82.length)msg.push(...hp82Take(s,s.m%3===0?99:Math.ceil(s.hp82.length/2)));if(s.m%3===0)s.hp82=act.map(m=>m.id);if(s.hp82&&s.hp82.length)hp82Plan(700);}
+let HP82_T=0;
+function hp82Plan(ms){if(HP82_T)return;HP82_T=setTimeout(()=>{HP82_T=0;try{const s=G;if(!s||s.over||!helperOn(s)||!s.hp82||!s.hp82.length)return;if(!bp82Free()||!sheet.hidden){hp82Plan(2500);return;}
+  const L=hp82Take(s,1);if(L.length){addLog('Помощник: '+L[0]+'.','');HP82_N++;}if(s.hp82.length){hp82Plan(150);return;}
+  if(HP82_N){HP82_N=0;save();if(sheet.hidden&&PW.hidden&&!s.pending.length&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))){const y=window.scrollY;render();window.scrollTo(0,y);}}}catch(e){errQuiet(e);}},ms);}
+let HP82_N=0;
 
 /* 0.82: взгляд на общую сборку перед пробой №1 (сохранения автора 1966 и 1980 годов)
    • ярлык гонки — два слова, причина — строкой ниже (четыре строки капслоком в овале не читались);
