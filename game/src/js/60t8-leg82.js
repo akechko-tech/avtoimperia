@@ -75,7 +75,8 @@ if(typeof RACE_FAIL_PART!=='undefined')Object.assign(RACE_FAIL_PART,{'прокл
 {const f0=mgrPerf;mgrPerf=function(s,rc,e,md){const v=f0.apply(this,arguments);try{const L=legRaceOf(s);if(L&&L.race.car&&L.race.k&&rc&&L.race.k[rc.key]&&md&&!md.legRace&&(s.models||[]).some(m=>m.legRace))return v/L.race.k[rc.key];}catch(_){errQuiet(_);}return v;};}
 // помощник в гонке из цели выставляет команду на машинах сценария (в Ле-Мане 1966 года Ford привёз восемь Mk II), а не один GT40 с «Мустангом» и фургоном
 {const f0=managerPlan;managerPlan=function(s,rc){const M=f0.apply(this,arguments);try{const L=legRaceOf(s);if(!L||!L.race.car||!M||!M.entries.length||!legGoalRace(L,rc.key))return M;
-    const md=(s.models||[]).find(m=>m.legRace&&m.status==='prod');if(!md||!mgrCarsFor(s,rc).some(m=>m.id===md.id))return M;
+    // программа выпускает следующую машину (Mk II, Mk IV — 60t8-scencars82.js): едет лучшая из них
+    const md=mgrCarsFor(s,rc).filter(m=>m.legRace&&m.status==='prod').sort((a,b)=>raceRank(b,rc)-raceRank(a,rc))[0];if(!md)return M;
     const n=Math.min(raceRule(rc).cars||3,4),P=(s.drivers||[]).filter(id=>!drvOut(s,id)).concat(availDrivers(s).sort((a,b)=>b.sk-a.sk).slice(0,6).map(d=>d.id)).filter((x,i,a)=>a.indexOf(x)===i).map(id=>({id,sk:mgrDrv(s,id).sk})).sort((a,b)=>b.sk-a.sk);
     let best=null;for(let k=Math.min(n,P.length);k>=1&&!best;k--)for(const prep of [1,2]){if(!prepAllowed(prep,s,rc,md))continue;const entries=P.slice(0,k).map(p=>({drv:p.id,car:md.id,prep,tyre:'hard',gear:0})),cost=entries.reduce((a,e)=>a+entryCost(rc,e,s).total,0);if(cost>s.cash)continue;
       const O=mgrOdds(s,rc,entries,260);if(!best||O.win>best.O.win)best={entries,cost,ev:O.win,O};}
