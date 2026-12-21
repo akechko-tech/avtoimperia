@@ -1292,3 +1292,4 @@ details.more81[open]>summary{display:none}
 /* 0.82: портреты на карточке «Противостояния» — целиком, не срезаны краем */
 .leg81-scene .ph-oval{width:44px;height:56px;margin:0;box-sizing:border-box}.leg81-scene .ph-oval img,.leg81-scene svg{width:100%;height:100%;object-fit:cover}
 #view .btn.block,#sheet .btn.block{white-space:normal;height:auto}
+#view .world-t td.n{white-space:normal}#view .world-t td.n small{display:block;white-space:normal}#view .world-t td,#view .world-t th{padding-left:4px;padding-right:4px;overflow-wrap:anywhere}
