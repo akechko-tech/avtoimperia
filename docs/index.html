@@ -3570,7 +3570,7 @@ const AW_RIB={fr:['#1f3e8c','#ffffff','#c8102e'],uk:['#1f3e8c','#ffffff','#c8102
   cn:['#de2910','#ffde00','#de2910'],mo:['#046a38','#ffffff','#da291c'],kr:['#ffffff','#cd2e3a','#0047a0'],in:['#ff9933','#ffffff','#138808'],au:['#00247d','#ffffff','#c8102e'],za:['#e8762d','#ffffff','#00247d'],
   ke:['#000000','#bb0000','#006600'],ma:['#c1272d','#006233','#c1272d'],sm:['#ffffff','#5eb6e4','#ffffff'],dk:['#c8102e','#ffffff','#c8102e'],no:['#ba0c2f','#ffffff','#00205b'],sn:['#00853f','#fdef42','#e31b23']};
 // гравировка: название гонки без «такая-то выигрывает» и серии, целыми словами по ширине кубка (0.82: текст шёл через ручки и обрывался)
-function engr82(n,k){let x=String(n||'').replace(/^.*?выигрывает\s+/,'').replace(/[«»]/g,'').replace(/^(Кубок|Приз|Гонка|Победа:) /,'');if(x.length>k&&x.includes(': '))x=x.split(': ').pop();if(x.length<=k)return x;
+function engr82(n,k){let x=String(n||'').replace(/^.*?выигрывает\s+/,'').replace(/[«»!]/g,'').replace(/^(Кубок|Приз|Гонка|Победа:) /,'');if(x.length>k&&x.includes(': '))x=x.split(': ').pop();if(x.length<=k)return x;
   let r='';for(const w of x.split(' ')){if((r+' '+w).trim().length>k)break;r=(r+' '+w).trim();}return (r||x.slice(0,k)).replace(/[\s—–,(:-]+$/,'');}
 function awardSVG(a,o){o=o||{};const place=o.place||1,kind=place===1?(a.kind||'cup'):'medal',W=200,H=170,met=place===1?(kind==='targa'?['#b8863b','#8a5f23','#e9c57a']:['#dcdcdc','#8c8f94','#ffffff']):place===2?['#cfd3d8','#7f848a','#f4f6f8']:['#b57a3f','#7a4a1f','#dca06a'];
   const [m0,m1,m2]=met,rib=AW_RIB[a.c]||AW_RIB.fr,txt=esc(engr82(a.name,(o.place||1)===1&&(a.kind||'cup')!=='medal'?((a.kind||'cup')==='cup'?17:26):15)),yr=o.y||a.y||'',id=(a.id||'a').replace(/[^a-z0-9]/gi,'');
@@ -44719,7 +44719,11 @@ function troSlots80(s){const out=[],now=mi(s);
 {const f0=trophyCabinetCard;trophyCabinetCard=function(s){try{troClean80(s);const T=(s.trophies||[]).map((t,i)=>[t,i]),mode=(s.ui&&s.ui.tro80)||'y',SL=troSlots80(s);
     const big=t=>t.kind==='title'||(t.kind==='cup'&&(t.place||1)===1);
     const item=([t,i])=>`<button class="tro80" data-act="trophy" data-k="${i}" title="${esc(t.title)}" style="flex:0 0 ${big(t)?'46%':'30%'};background:none;border:0;color:inherit;padding:4px;text-align:center">${troArt80(s,t,big(t))}<b class="small" style="display:block;margin-top:2px">${esc(t.title)}</b><small class="muted">${MONTHS[t.m]||''} ${t.y}${t.sub?' · '+esc(String(t.sub).slice(0,40)):''}</small></button>`;
-    const shelf=(lab,L)=>`<div style="margin-top:8px"><span class="label">${esc(lab)}</span><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px 6px 10px;background:linear-gradient(#ffffff0d,#ffffff03);border:1px solid #ffffff1f;border-bottom:6px solid #6d4c2f;border-radius:6px 6px 2px 2px;box-shadow:inset 0 8px 16px #ffffff0a">${L.sort((a,b)=>(big(b[0])?1:0)-(big(a[0])?1:0)).map(item).join('')}</div></div>`;
+    // 0.82: у «Ламборгини» 1980 года 400 трофеев — страница в 54 000 точек (60 экранов): раскрыта последняя полка, остальные — строкой с итогом; на полке — 24, дальше «Ещё»
+    const U=s.ui&&s.ui.tro82||{},many=T.length>40;let nSh=0;
+    const troSum=L=>{const n={};L.forEach(([t])=>{n[t.kind]=(n[t.kind]||0)+1;});return [['title','титул','титула','титулов'],['cup','кубок','кубка','кубков'],['medal','медаль','медали','медалей'],['record','рекорд','рекорда','рекордов'],['charter','грамота','грамоты','грамот'],['clip','вырезка','вырезки','вырезок'],['goal','цель','цели','целей']].filter(x=>n[x[0]]).map(x=>`${n[x[0]]} ${plural(n[x[0]],x[1],x[2],x[3])}`).join(' · ');};
+    const shelf=(lab,L)=>{const k=mode+':'+lab,first=!nSh++,on=!many||(U[k]===undefined?first:!!U[k]),all=!many||U[k+':all']||L.length<=30;L.sort((a,b)=>(big(b[0])?1:0)-(big(a[0])?1:0));
+      return `<div style="margin-top:8px">${many?`<button class="fold-h" data-act="tro82" data-k="${esc(k)}" data-v="${on?0:1}" aria-expanded="${on}"><span><b>${esc(lab)}</b><small>${troSum(L)}</small></span><i>${on?'▴':'▾'}</i></button>`:`<span class="label">${esc(lab)}</span>`}${on?`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px 6px 10px;background:linear-gradient(#ffffff0d,#ffffff03);border:1px solid #ffffff1f;border-bottom:6px solid #6d4c2f;border-radius:6px 6px 2px 2px;box-shadow:inset 0 8px 16px #ffffff0a">${(all?L:L.slice(0,24)).map(item).join('')}${all?'':`<button class="btn sm" style="margin:6px" data-act="tro82" data-k="${esc(k)}:all" data-v="1">Ещё ${L.length-24}</button>`}</div>`:''}</div>`;};
     const KN={title:'Титулы',cup:'Кубки',medal:'Медали',record:'Рекорды',charter:'Грамоты и пари',clip:'Газетные вырезки',goal:'Цели года'};
     let shelves='';if(mode==='k'){Object.keys(KN).forEach(k=>{const L=T.filter(([t])=>t.kind===k);if(L.length)shelves+=shelf(KN[k],L);});}
     else{const by={};T.forEach(x=>{(by[x[0].y]=by[x[0].y]||[]).push(x);});shelves=Object.keys(by).sort((a,b)=>b-a).map(y=>shelf(y,by[y])).join('');}
@@ -68943,6 +68947,7 @@ ACT.nowGo80=function(d){const s=G,T=NOW_TIP80[d.k];if(!T)return;const a=T[1];
 ACT.ach80=function(d){if(ACH80_K[d.k])achSheet80(G,d.k);};
 
 // 8.28: кабинет трофеев — по годам или по видам (43z2-trophy80.js)
+ACT.tro82=function(d){const s=G;s.ui=s.ui||{};s.ui.tro82=s.ui.tro82||{};s.ui.tro82[d.k]=+d.v;const y=window.scrollY;render();window.scrollTo(0,y);};
 ACT.tro80=function(d){const s=G;s.ui=s.ui||{};s.ui.tro80=d.v==='k'?'k':'y';rerender();};
 
 // 8.45: наставник и справочник (32z2-tut80.js)
