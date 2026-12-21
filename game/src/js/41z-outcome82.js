@@ -82,7 +82,7 @@ function calcGapK82(y){return y<1914?1:y<1930?1-(y-1914)/16*0.45:y<1950?0.55-(y-
 /* ---------- карточка гонки: сколько кругов в заезде и будут ли остановки (82.36 п. 4, 82.31 п. 4) ---------- */
 function stopsTxt82(rc){if(!rc||rc.dx||rc.rec||!['circuit','oval','endurance','road','rally'].includes(rc.t))return '';let cfg;try{cfg=trackCfg(rc);}catch(e){return '';}
   const v=aiTopSpeed(rc.y),dur={circuit:215,endurance:245,oval:185}[rc.t]||205,km=x=>(Math.round(x/100)/10).toLocaleString('ru-RU')+' км',mech=rc.y<1925||rc.t==='road'&&rc.y<1931;
-  if(cfg.closed&&cfg.realLap){const n=rc.laps||clamp(Math.round(dur*v*0.62/cfg.realLap),1,cfg.oval?12:3),all=Math.max(n,Math.round(rc.km*1000/cfg.realLap));
+  if(cfg.closed&&cfg.realLap){const n=rc.laps||clamp(Math.round(dur*v*(cfg.oval?0.84:0.62)/cfg.realLap),1,cfg.oval?12:3),all=Math.max(n,Math.round(rc.km*1000/cfg.realLap));
     return n<=1?`В заезде — 1 круг${all>1?' из '+all:''} (${km(cfg.realLap)}): остановок не будет, шины и бак — на всю дистанцию.`:`В заезде — ${n} ${plural(n,'круг','круга','кругов')}${all>n?' из '+all:''} по ${km(cfg.realLap)}; боксы открыты до последнего круга.`;}
   if(!cfg.closed&&['circuit','oval','endurance'].includes(rc.t)&&!mech)return 'В заезде — участок длинного круга: боксов на нём нет, шины и бак — на всю дистанцию.';
   if(mech&&!cfg.pits)return 'В машине едут механик и запасное колесо: прокол или поломку чинят у обочины — кнопка 🔧.';

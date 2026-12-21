@@ -98,7 +98,7 @@ function buildTrack(rc,vref,opt){
   // длина под время заезда: 3–4 минуты игрового времени (подъём в гору и спринт — короче)
   const cfg=trackCfg(rc);if(vref){const dur={road:205,circuit:215,endurance:245,hill:175,rally:220,oval:185,sprint:65}[rc.t]||200,total=dur*vref*0.62;cfg.len=clamp(cfg.closed?total/cfg.laps:total+200,cfg.closed?800:700,cfg.closed?3800:9000);if(cfg.sprint)cfg.len=clamp(vref*62,700,2600);if(rc.recLen)cfg.len=rc.recLen;   /* 0.61: рекордный заезд — прямая под разгон образца */cfg.dur=dur;
     // настоящий овал: круг своей длины, кругов — сколько влезет в заезд
-    if(cfg.realLap){cfg.len=cfg.realLap;cfg.laps=clamp(Math.round(total/cfg.realLap),1,cfg.oval?12:3);/* 82.3: короткий овал — не три круга, а сколько влезет в заезд */}
+    if(cfg.realLap){cfg.len=cfg.realLap;cfg.laps=clamp(Math.round(total*(cfg.oval?1.35:1)/cfg.realLap),1,cfg.oval?12:3);/* 82.3: короткий овал — не три круга, а сколько влезет в заезд; средняя на овале — 0,85 наибольшей, а не 0,62 */}
     // 0.24: рекорд круга — ровно один круг
     if(rc.laps&&cfg.closed){cfg.laps=rc.laps;if(!cfg.realLap)cfg.len=clamp(total,800,3800);}}
   if(cfg.fullLen81)cfg.len=cfg.fullLen81;   // 0.81 · трассы (вопрос автора 14.12 «как было в жизни»): спецучасток ралли — целиком, а не кусок по времени заезда

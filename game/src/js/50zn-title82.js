@@ -14,7 +14,7 @@ function title82Menu(){return typeof MS!=='undefined'&&!!MS&&!MS.hidden;}
 {const f0=musNext;musNext=function(){TITLE82.on=false;return f0.apply(this,arguments);};}   // марш доиграл или нажали «Дальше» — обычный плейлист
 {const f0=musErr;musErr=function(){if(TITLE82.on)TITLE82.on=false;return f0.apply(this,arguments);};}
 function title82UI(){const b=document.getElementById('mus82');if(!b)return;const on=AU.on.music&&!AU.paused,pl=on&&AU.el&&!AU.el.paused,tr=musCur();
-  b.classList.toggle('wait',on&&!pl);b.innerHTML=!on?'♪ Музыка выключена — <u>включить</u>':pl?`♪ ${esc((tr&&tr.title82?tr.title:typeof mus80Line==="function"?mus80Line(tr):tr&&tr.title)||'')} · <u>выключить</u>`:'♪ Коснитесь экрана — заиграет музыка';}
+  b.classList.toggle('wait',on&&!pl);b.innerHTML=!on?'♪ Музыка выключена — <u>включить</u>':pl?`♪ ${esc((tr&&tr.title82?tr.title:typeof mus80Line==="function"?mus80Line(tr):tr&&tr.title)||'').replace(/\s*\([^)]*\)$/,'')} · <u>выключить</u>`:'♪ Коснитесь экрана — заиграет музыка';}
 {const f0=musUI;musUI=function(){const r=f0.apply(this,arguments);try{title82UI();}catch(e){errQuiet(e);}return r;};}
 function title82Play(){if(!TITLE82.on||!AU.on.music||AU.paused)return;try{musicPlay();}catch(e){errQuiet(e);}setTimeout(title82UI,350);}
 if(TITLE82.ok){
