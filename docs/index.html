@@ -1293,6 +1293,14 @@ details.more81[open]>summary{display:none}
 /* 0.82 (82.16): предложение в «Делах» — с кнопками решения */
 .of82-b{grid-column:2/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tip .of82-b .btn{max-width:none}
+/* 0.82 (82.18): раскрытый складной и планшет стоя — колонка шире */
+@media (orientation:portrait) and (min-width:700px){.wrap{max-width:740px;box-sizing:border-box}.bar-nav .in,.sheet .panel{max-width:708px}.menu-in{max-width:620px}}
+/* 0.82 (82.18): ничто не шире экрана — иначе Chrome уменьшает всю страницу, и меню с нижней панелью стоят не во всю ширину */
+.wrap{overflow-x:clip}
+#view .row>.pill{white-space:normal;text-align:center;flex-shrink:1;max-width:48%}
+@media (max-width:420px){#view table.pl,#view table.sum-t{font-size:11.5px;table-layout:auto}#view table.pl td,#view table.pl th,#view table.sum-t td,#view table.sum-t th{padding-left:3px;padding-right:3px}
+  #view table.ptab80 td.n,#view table.ptab80 th.n{font-size:11px;letter-spacing:-.02em}#view .f81-h{min-width:0}#view .f81-h>*{min-width:0}#view .row>.btn{flex-shrink:1;white-space:normal;max-width:52%}}
+@media (max-width:365px){#view table.pl,#view table.sum-t,#view table.ptab80 td.n,#view table.ptab80 th.n{font-size:10px}}
 </style>
 
 <div class="wrap" hidden>
@@ -65368,6 +65376,20 @@ function sess82LineHTML(){const c=SESS82.cur;if(!c)return '';const l=SESS82.log.
 function sess82Wrap(name,re){const w={openAbout:()=>openAbout,openSettings:()=>openSettings}[name](),f=function(){const os=openSheet;openSheet=function(h,...a){try{if(typeof h==='string')h=re?h.replace(re,m=>sess82LineHTML()+m):h+sess82LineHTML();}catch(e){errQuiet(e);}return os.call(this,h,...a);};
     try{return w.apply(this,arguments);}finally{openSheet=os;}};if(name==='openAbout')openAbout=f;else openSettings=f;}
 if(SESS82.on){sess82Wrap('openAbout',/<div class="btns" style="margin-top:10px"><button class="btn ghost" data-act="errlog">/);sess82Wrap('openSettings',null);}
+
+/* ================= 0.82 (ТЗ 82.18): РАСКРЫЛИ, СЛОЖИЛИ, ПОВЕРНУЛИ =================
+   Вёрстка и 3D-сцены берут размер сами (холст меряется каждый кадр). Здесь — то, что считалось один раз при отрисовке: витрина «Империя»
+   сбоку на широком экране (wideLand), подсказка поверх листа, рисунки карточек. Размер сменился и устоялся — раздел строится заново
+   на том же месте; меню пересчитывается целиком: на складном Chrome оставлял справа полосу от прежней ширины. */
+const FOLD82={w:0,h:0,t:0,n:0};
+function fold82Do(){const w=innerWidth,h=innerHeight;if(Math.abs(w-FOLD82.w)<40&&(w>h)===(FOLD82.w>FOLD82.h)){FOLD82.w=w;FOLD82.h=h;return;}
+  FOLD82.w=w;FOLD82.h=h;FOLD82.n++;
+  try{if(typeof MS!=='undefined'&&!MS.hidden){const d=MS.style.display;MS.style.display='none';void MS.offsetWidth;MS.style.display=d;return;}
+    if(!G||(R&&!R.demo)||(typeof FL!=='undefined'&&FL.on)||!sheet.hidden||!PW.hidden||(typeof REEL!=='undefined'&&REEL)||G.pending.length)return;
+    const max=Math.max(1,document.documentElement.scrollHeight-h),k=Math.min(1,window.scrollY/max);render();
+    window.scrollTo(0,k*Math.max(0,document.documentElement.scrollHeight-h));}catch(e){errQuiet(e);}}
+if(typeof window!=='undefined'&&!(typeof global!=='undefined'&&global.__SRC)){FOLD82.w=innerWidth;FOLD82.h=innerHeight;
+  const go=()=>{clearTimeout(FOLD82.t);FOLD82.t=setTimeout(fold82Do,260);};window.addEventListener('resize',go);window.addEventListener('orientationchange',go);}
 
 /* ================= 0.80: ОДНА СЛОМАННАЯ КАРТОЧКА НЕ ЗАКРЫВАЕТ РАЗДЕЛ (ТЗ 8.18, 8.37) =================
    Каждая функция, которая строит карточку или лист (имя кончается на HTML или Card), обёрнута: если внутри ошибка, на её месте —
