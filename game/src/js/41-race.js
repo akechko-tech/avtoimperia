@@ -709,10 +709,11 @@ function carsCollide(A,B){if(A.ghostT>0||B.ghostT>0)return 0;const dx0=A.x-B.x,d
 /* ---------- пилоты: ИИ и игрок ---------- */
 function aiControl(c,trk,dt){
   // 0.82 (82.38): руль и скорость — drive82 (41y-driver82.js): путь по гоночной линии, обратная модель шины, профиль скорости с уклоном
-  const {n,step}=trk,sk=aiSkill(c),v=Math.max(0,c.vx),Q=drive82(c,trk,dt,sk),bdec=Q.bh;let vt=Q.vt;
+  const {n,step}=trk,sk=aiSkill(c),v=Math.max(0,c.vx);
   // 0.34: машину развернуло поперёк или назад — разворот, как у живого гонщика: остановиться, сдать назад с обратным рулём,
   // вперёд с полным рулём (раньше через 1,5–3 с машину ставили на дорогу «телепортом» — отзыв: «вылетают и сразу возвращаются»)
   if(aiRecover(c,trk,dt,v))return;
+  const Q=drive82(c,trk,dt,sk),bdec=Q.bh;let vt=Q.vt;
   // закрытый переезд: остановиться у шлагбаума
   const gs=aiGateStop(c,trk);c.gateWait=gs<6?1:0;if(gs<150){const va=Math.sqrt(2*bdec*0.8*Math.max(0,gs-1));if(va<vt)vt=va;}
   // машина впереди на своём пути: держать дистанцию — тормозить заранее, а не когда уже догнал
@@ -729,7 +730,7 @@ function aiControl(c,trk,dt){
   if(c.heat>82&&c.rpm>0.85)c.thr=Math.min(c.thr,c.order==='push'?0.7:0.5);
   // 0.34: газ — по сцеплению задних колёс (опытный гонщик не срывает колёса в пробуксовку)
   {const vg=c.gr[c.gear-1]||10,vCr=2.2+0.22*vg,Fzr=c.m*GRAV*c.a/c.L,pw=Math.max(1,c.P*(1-c.dmg/250)),use=Math.min(1,Math.max(lat,Math.tanh(PHY.tk*c.slipR)*0.95)),avail=Q.mu*Fzr*Math.sqrt(Math.max(0.03,1-use*use));
-    c.thr=Math.min(c.thr,clamp(0.88*avail*Math.max(v,vCr)/pw,0.04,1));if(c.spinw>0.03)c.thr*=0.6;}
+    c.thr=Math.min(c.thr,clamp(0.88*avail*Math.max(v,vCr)/pw,0.04,1));if(c.spinw>0.03)c.thr*=0.6;if(v<1.5&&vt>2&&!c.brk)c.thr=Math.max(c.thr,0.06);/* меньше 0,05 — машина не трогается */}
   // зад скользит — отпустить тормоз и держать газ чуть-чуть: машина выравнивается
   if(c.slipR>0.2&&v>4){c.brk=Math.min(c.brk,0.08);c.thr=Math.min(c.thr,0.2);}
   // за обочиной: газ меньше, тормоз — только если быстро и почти по прямой
@@ -746,7 +747,7 @@ function aiControl(c,trk,dt){
       else if(v<vE-3&&toLine<40)c.thr=Math.max(c.thr,0.4);}}
   // без боксов (дорожная гонка): бензина до финиша не хватит — остановка у обочины, механик заливает бак
   else if(!cfg.pits&&c.fuelRate&&c.fuel<rem*c.fuelRate+3&&c.fuel<30&&!(c.stopT>0)){c.stopT=18*(c.fuelK||1);c.stopWhy='заправка';c.fuel=100;if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: заправка у обочины`,1.4);}
-  if(gs<2.5){c.thr=0;c.brk=1;}
+  if(gs<2.5){c.thr=0;c.brk=1;}c.lastThr82=c.brk<0.1?c.thr:0;
   // на спущенном колесе у самого финиша — доезжаем осторожно, иначе останавливаемся менять
   if(c.punct||c.tyreSwap){if(c.flat&&!c.tyreSwap){const vF=Math.max(6,flatV82(c));c.thr=v<vF?Math.min(c.thr,v<3?0.9:0.6):0;if(v>vF+1.5)c.brk=Math.max(c.brk,Math.min(0.3,0.6*brakeCapR(c,Q.mu,0.8)));}else{c.thr=0;c.brk=v>4?Math.min(0.45,0.7*brakeCapR(c,Q.mu,0.8)*Math.sqrt(Math.max(0.05,1-Math.min(1,lat)**2))):1;/* 0.82: полный тормоз на спущенном колесе ставил машину поперёк */}}
   // 0.30: бак пуст — механик доливает из запасной канистры (их возили в машине): полминуты стоянки, бензина — до боксов; без механика (с 1925 года в Гран-при) — дольше
@@ -755,23 +756,7 @@ function aiControl(c,trk,dt){
 }
 // 0.34: разворот после заноса — как у живого гонщика: остановиться; если стоит задом наперёд — сдать назад с обратным рулём;
 // вперёд с полным рулём, пока нос не смотрит вдоль дороги. Не выходит за три попытки — маршалы (aiStuckCheck)
-function aiRecover(c,T,dt,v){
-  if(c.player||c.dnf||c.fin!==null||c.stopT>0||c.pitT>0||c.wait||c.inWater)return false;
-  const tdir=Math.atan2(T.T[c.idx][0],T.T[c.idx][1]),ang=angWrap(c.yaw-tdir),aa=Math.abs(ang),sg=ang<0?-1:1;
-  // упёрся (в стену, скалу, чужую машину): газ есть, а машина стоит — сдать назад
-  c.blkT=c.thr>0.4&&c.brk<0.1&&Math.abs(c.vx)<0.3&&!c.rec?(c.blkT||0)+dt:0;
-  if(!c.rec){if(aa>1.2&&Math.abs(c.vx)<5&&R.t>3)c.rec={ph:'stop',t:0,n:0,tt:0};
-    else if(c.blkT>1.2&&R.t>3){c.rec={ph:'back',t:0,n:0,tt:0,blk:1};c.blkT=0;}else return false;}
-  const Q=c.rec;Q.t+=dt;Q.tt+=dt;
-  const steerTo=(x)=>{c.delta+=clamp(x-c.delta,-2*dt,2*dt);};
-  if(Q.ph==='stop'){c.rev=false;c.thr=0;c.brk=1;steerTo(0);if(Math.abs(c.vx)<0.4||Q.t>3){Q.ph=aa>1.9?'back':'fwd';Q.t=0;}}
-  else if(Q.ph==='back'){c.rev=true;c.brk=0;c.thr=0.55;steerTo(Q.blk&&aa<0.6?-Math.sign(c.delta||sg)*0.35:sg*0.5);if((aa<1.0&&!Q.blk)||Q.t>(Q.blk?1.6:2.4)){Q.ph='halt';Q.t=0;}}
-  else if(Q.ph==='halt'){c.rev=false;c.thr=0;c.brk=1;if(Math.abs(c.vx)<0.4||Q.t>1.5){Q.ph='fwd';Q.t=0;}}
-  else if(Q.ph==='fwd'){c.rev=false;c.brk=0;c.thr=0.42;steerTo(-sg*Math.min(0.5,aa+0.1));
-    if(aa<0.45||(Q.blk&&Q.t>1.2&&Math.abs(c.vx)>2)){c.rec=null;return false;}
-    if(Q.t>3.5){Q.n++;Q.ph='stop';Q.t=0;}}
-  if(Q.n>2||Q.tt>16){c.rec=null;c.rev=false;c.recFail=1;return false;}
-  return true;}
+function aiRecover(c,T,dt,v){return recover82(c,T,dt,v);}   // 0.82 (82.35): разворот без «пончиков» — 41y2-recover82.js
 // 0.35: «Газ» — снова «всё или ничего» (дозировку кнопки убрали: на мотоцикле газ придерживает помощник — ПБС, см. playerControl)
 const rKeys={left:false,right:false,gas:false,brake:false};
 // Руль на экране: режим управления (колесо — вести пальцем, кнопки — половинки руля, наклон — датчик), перетаскивание и цель
@@ -1164,7 +1149,7 @@ function raceTick(dt){
     // 0.18: машина соперника (или вашего пилота) минуту не двигается к финишу — сход «застрял» (гонка не тянется бесконечно)
     // 0.26: застрял (машина поперёк, упёрся в препятствие или в чужую машину) — через 15 с маршалы выталкивают его на дорогу дальше;
     // время потеряно, но гонка продолжается. Сход — если и после пяти раз дальше не едет
-    if(!c.player&&!c.dnf&&!c.wait&&c.fin===null&&R.t>4){if(c.pgP===undefined||c.prog>c.pgP+8){c.pgP=c.prog;c.pgT=0;}else if(!(c.pitT>0)&&!c.gateWait&&!(c.stopT>0)&&!(c.punct&&!c.flat)&&!c.tyreSwap&&!c.inWater&&!c.svc){c.pgT=(c.pgT||0)+dt;
+    if(!c.player&&!c.dnf&&!c.wait&&c.fin===null&&R.t>4){if(c.pgP===undefined||c.prog>c.pgP+8){c.pgP=c.prog;c.pgT=0;}else if(!(c.pitT>0)&&!c.gateWait&&!(c.stopT>0)&&!(c.punct&&!c.flat)&&!c.tyreSwap&&!c.inWater&&!c.svc&&!(c.rec&&c.rec.tt<27)){c.pgT=(c.pgT||0)+dt;
       if(c.pgT>15){c.pgT=0;c.pushN=(c.pushN||0)+1;if(c.pushN>5){c.dnf='застрял';c.thr=0;if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: СХОД — машина застряла`,2.5);}else{unstick(c,T);if(c.you&&R.mode!=='sim')rMsgT(`${c.drvName||c.label}: маршалы вытолкнули машину`,1.6);}}}}
     if(c.fin===null&&!c.dnf&&c.prog>=T.raceLen){c.fin=R.time;if(c.you&&!c.player&&R.mode!=='sim')rMsgT(`${c.drvName||c.label} финишировал!`,1.6);}});
   const live=R.cars.filter(c=>c.fin===null&&!c.dnf),teamLive=R.cars.filter(c=>c.you&&c.fin===null&&!c.dnf);
