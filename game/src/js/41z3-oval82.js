@@ -54,3 +54,14 @@ function bank82(T){if(!T||T.bank82!==undefined)return T?T.bank82:null;T.bank82=n
 {const f0=surfUnder;surfUnder=function(c,trk,lat){const o=f0.apply(this,arguments),b=bank82(trk);if(b&&Math.abs(lat)<trk.W/2+1.5&&b.F[c.idx]>1)o.mu*=b.F[c.idx];return o;};}
 {const f0=roadMuAt;roadMuAt=function(trk,i){const m=f0.apply(this,arguments),b=bank82(trk);return b?m*b.F[((i%trk.n)+trk.n)%trk.n]:m;};}
 {const f0=road82;road82=function(T){if(T.road82)return T.road82;const o=f0.apply(this,arguments),b=bank82(T);if(b)for(let i=0;i<T.n;i++){o.dry[i]*=b.F[i];o.wet[i]*=b.F[i];}return o;};}
+/* ---------- излом карты, которого на трассе не было: сдвиг полотна вбок на прямой (стык двух дорог в OpenStreetMap) ----------
+   Монца, прямая боксов: на 130–200 м после старта дорога уходила вбок на 14 м под 18° (стык полосы овала и дорожного кольца) — знак «70, ТОРМОЗИ!» на прямой.
+   Кусок [от, до] (номера точек карты от линии старта) — плавная кривая между концами, направления концов прежние. */
+// До 1972 года в Монце не было шикан (Реттифило и Аскари — 1972, Роджа — 1976): на нынешней карте они есть, и круг 1971 года (в истории 249 км/ч) соперники
+// ехали на 150. Для гонок до 1972 года — прямая до Кура Гранде, прямая к Лесмо и левый «Виалоне» вместо Аскари
+const JOG82={monza:[[-14,52],[91,137,1971],[236,270,1975],[466,514,1971]]};
+function jogFix82(D,rc){const y=rc&&rc.y||0,L=D&&D.closed&&JOG82[D.id]&&JOG82[D.id].filter(q=>!q[2]||y<=q[2]);if(!L||!L.length)return D;const C=D._jog82||(D._jog82={}),ck='j'+L.length;if(C[ck])return C[ck];const n=D.pts.length,P=D.pts.map(p=>p.slice()),q=i=>P[((i%n)+n)%n];
+  for(const [a,b] of L){const A=q(a).slice(),B=q(b).slice(),A0=q(a-2),B1=q(b+2),L0=Math.hypot(B[0]-A[0],B[1]-A[1]),u=(p,r)=>{const l=Math.hypot(r[0]-p[0],r[1]-p[1])||1;return [(r[0]-p[0])/l*L0,(r[1]-p[1])/l*L0];},Ta=u(A0,A),Tb=u(B,B1);
+    for(let i=a+1;i<b;i++){const t=(i-a)/(b-a),t2=t*t,t3=t2*t,h0=2*t3-3*t2+1,h1=t3-2*t2+t,h2=3*t2-2*t3,h3=t3-t2,o=q(i);for(const k of [0,1])o[k]=Math.round(h0*A[k]+h1*Ta[k]+h2*B[k]+h3*Tb[k]);}}
+  const o=Object.assign({},D,{pts:P});delete o._wm;delete o._oy81;delete o._jog82;return C[ck]=o;}
+{const f0=realData;realData=function(rc){const D=f0.apply(this,arguments);try{return jogFix82(D,rc);}catch(e){errQuiet(e);return D;}};}
