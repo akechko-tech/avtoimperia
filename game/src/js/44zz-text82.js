@@ -66,6 +66,10 @@ function text82Fix(s){if(!s)return;if(s.succ80&&s.succ80.name)s.succ80.name=ruHe
   const seg=n=>{const T=(s.titles||[]).find(t=>/^king-/.test(t.id||'')&&t.y===n&&['suv','suvp','suvl','exo'].includes(t.id.slice(5)));return T?kingName82(T.id.slice(5)):'Титул года';};
   const cl=t=>String(t).replace(/undefined (\d{4})/g,(m,y)=>`${seg(+y)} ${y}`).replace(/undefined — /g,'Король класса — ').replace(/((?:тыс|млн)\.?) (машин|заказ|дилер|мотоцикл)(?:а|ы)(?![а-я])/g,(m,q,w)=>q+' '+w+(w==='машин'?'':'ов')).replace(/(\d+)[.,](\d{6,})/g,(m,i,f)=>String(Math.round(+(i+'.'+f)*10)/10).replace('.',','));
   const BADT=/undefined|(?:тыс|млн)\.? (?:машин|заказ|дилер|мотоцикл)[аы](?![а-я])|\d[.,]\d{6,}/;
+  // число со словом в старых записях: «— 62 очков, побед: 6», «нужно 32 машин» (новые строки — word82); «до», «из», «не хватает» не трогаем
+  const wd=t=>String(t).replace(/((?:^|[—·:(≈] ?|нужно |все |продано )\+?)(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)([ \u00a0])(машин|очков|мотоциклов|рабочих|мест)(?![а-яё])/g,(m,q,n,sp,w)=>q+n+sp+word82(+n.replace(/[^\d]/g,''),w));
+  const fx=(o,k)=>{if(o&&typeof o[k]==='string'&&/\d[ \u00a0](машин|очков|мотоциклов|рабочих|мест)/.test(o[k]))o[k]=wd(o[k]);};
+  (s.log||[]).forEach(l=>fx(l,'text'));(s.papers||[]).forEach(p=>['title','deck','text'].forEach(k=>fx(p,k)));(s.trophies||[]).forEach(t=>['sub','story'].forEach(k=>fx(t,k)));
   (s.log||[]).forEach(l=>{if(l&&BADT.test(l.text||''))l.text=cl(l.text);});
   (s.papers||[]).forEach(p=>{if(p)['title','deck','text'].forEach(q=>{if(p[q]&&BADT.test(p[q]))p[q]=cl(p[q]);});});
   if(s.kings&&s.kings.lines)s.kings.lines=s.kings.lines.map(cl);if(s.kings&&s.kings.mine)s.kings.mine=s.kings.mine.map(x=>x==null||/undefined/.test(x)?'Титул года':x);}
