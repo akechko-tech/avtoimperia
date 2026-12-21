@@ -9,7 +9,7 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --serif:"Old Standard TT",Georgia,"Times New Roman",serif;
 }
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
 body{margin:0;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.45;background-color:var(--bg);
   background-image:linear-gradient(rgba(142,168,195,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(142,168,195,.06) 1px,transparent 1px);
   background-size:24px 24px;-webkit-tap-highlight-color:transparent}
@@ -1260,3 +1260,7 @@ details.more81[open]>summary{display:none}
 /* 0.81, UX-01: нажимаемое не-<button> видно при переходе по Tab; сам лист рамку не рисует */
 [data-act][tabindex="0"]:focus-visible,[role=button][tabindex="0"]:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
 #sheetBody:focus{outline:none}
+
+/* 0.82 (82.39): «Игра была перезапущена браузером» */
+.sess82{position:fixed;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top,0px));z-index:12;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--panel);border:1px solid var(--brass);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.sess82 span{flex:1}
