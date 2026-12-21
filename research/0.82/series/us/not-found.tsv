@@ -1,0 +1,25 @@
+series	years	what	where_searched
+all	all	национальность (nat) каждого пилота: в таблицах сезонов её нет; везде US по умолчанию, иностранцы проставлены только из моего списка/classicscars (IMSA) - ПРОВЕРИТЬ	racing-reference, champcarstats, ultimateracinghistory, racingsportscars
+all	all	русская транскрипция driver_ru: автоматическая (скрипт) + ручные имена звёзд; требуется вычитка	-
+nascar	1949-1999	rank - эвристика по месту в итоговой таблице года-выборки (1-5 -> 1; 6-15 -> 2; остальные 3), не экспертная оценка	racing-reference yeardet
+nascar	1949-1999	роли пилотов только в годах-выборках (1950,54,58,62,66,70,74,78,82,86,90,94,98); в остальные годы периода состав не читался	racing-reference
+nascar	1949-1966	число минимальных построек/гомологация (500/1000 шт.) для 1957-64 и объявленный возраст модели (2 года) - только косвенно (Wikipedia Sportsman), не из правил	Wikipedia, carsforsale, nascar.com
+nascar	1967-1970,1972-1980	тексты правил 1967-68, 1969-70 и 1972-80 (aerowarriors держит только 1969-71 rule books, прочитан 1971 Section 20-1); возраст кузова для 1972-80 не найден	aerowarriors.com/rules, nascarhall.com
+nascar	1955-1966	иностранные машины на обычных этапах не найдены; только дорожные этапы 1953 (Langhorne) и 1954 (Linden)	purethunderracing, ESPN
+champ	1905-1910	регламент AAA тех лет и постоянный состав: у champcarstats только 6-9 стартёров на гонку; список <22	champcarstats
+champ	1935-38,1954-55,1969-72	year-страницы champcarstats (1937,1955,1970) отдали битый ответ - гонки угаданы по id (193701/02, 195501/03, 197002/05/03)	champcarstats
+champ	all	champcarstats.com/points/YYYY.htm - 404; итоговые очки не читались, роли = по участию в 2-3 гонках (Инди + обычный этап)	champcarstats
+champ	1976,1973,1999	не брались как годы-выборки (1974/1977/1998 покрывают периоды)	-
+champ	all	колёсная база/кузов/возраст модели неприменимы (open-wheel), min_wheelbase пуст	-
+transam	1966-1972 (кроме 67,69,71,72)	итоговая таблица сезона не читалась: используем 2 гонки выборки (Lime Rock, Mid-Ohio); Under-2.0 гонки 1971-72 отдельно ("u") не брались	racingsportscars, touringcarracing.net
+transam	1973-1999	таблицы итоговых очков сезона не нашлись (Wikipedia даёт только победителей/топ-10); состав берётся по 2-4 гонкам года на ultimateracinghistory	Wikipedia, racingyears (платные данные не загружаются), ultimateracinghistory
+transam	1973-99	колёсная база/возраст кузова/объём мотора по годам - не найдены, только общие описания	gotransam.com, Wikipedia, conventional.company
+canam	1975-1976	гонок Can-Am не было (серия приостановлена, F5000/Formula A)	sportscardigest
+canam	1980-1986	racingsportscars не содержит 1980-86; состав взят по ultimateracinghistory (1980,82,84,85,86)	racingsportscars, ultimateracinghistory
+imsa	1971-1977	в classicscars нет страниц 1972/1975 (404); использованы ultimateracinghistory 1973,75,77 (на 2-6 гонок); РАЗМЕР классов в стартёрах всех классов вместе	classicscars.com wspr
+imsa	all	минимальная колёсная база и возраст модели не найдены; в правилах 1990 есть список допущенных серийных моделей (mulsannescorner 1990IMSAGTP.pdf)	mulsannescorner.com
+irl	1996-1999	страница ultimateracinghistory raceid=5880 (1999) дала 0 строк; период 1998-99 по 2 гонкам 1998	ultimateracinghistory
+irl	1996-1999	"15 постоянных участников" - взято 15 на каждый из двух периодов (96-97, 98-99)	-
+imsa/transam/canam	all	"rank" для open/GT серий - эвристика: победа/подиум в выбранных гонках и число стартов; не итоговая таблица сезона	-
+imsa	1971-1972	состав не снят (в выборке только 1973-77+); RSC IMSA.html содержит 1971-72, но результаты гонок не загружались	racingsportscars IMSA.html
+transam	1973-1999	периоды 1973-75 и т.д. - по 2-5 гонкам года; Trans-Am 1983-86 ровно как смесь 1984/85	ultimateracinghistory
