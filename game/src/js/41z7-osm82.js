@@ -23,7 +23,7 @@ function osmBar82(T,Q,D,er,kd,y){if(er<3||kd==='oval'||kd==='city')return;const 
 function osmStands82(T,kd,er){T.osm82n=0;const y=T.rc.y;if(y<1950||!T._add)return;const O=osm82Get(T);if(!O||!O.st.length)return;const n=T.n,st=T.step,sf=osm82Sf(T),ix=j=>((j%n)+n)%n,f=T.finishIdx*st,L=T.len;
   const at=s=>((s-sf)%L+L)%L,df=s=>{const d=Math.abs(at(s)-f)%L;return Math.min(d,L-d);};let S=O.st.map(q=>({s:q[0],e:q[1],l:q[2],d:df(q[0])}));
   if(er<=1)S=S.filter(q=>q.d<280);else if(er===2){const b=S.slice().sort((a,c)=>c.l-a.l).slice(0,Math.ceil(S.length/3));S=S.filter(q=>q.d<280||b.includes(q));}
-  S.sort((a,b)=>a.d-b.d);let c=0;const mx=kd==='oval'?130:64;
+  S.sort((a,b)=>a.d-b.d);let c=0;const mx=kd==='oval'?130:[6,10,24,44,64][er];
   for(const q of S){const m=clamp(Math.round(q.l/16),1,14),sd=q.e>0?1:-1;for(let k=0;k<m&&c<mx;k++){const j=ix(Math.round(at(q.s+(k-(m-1)/2)*16.4)/st)),e=Math.max(Math.abs(q.e),ev82O(T,j,sd)+1.2)+3.6;if(e>T.W/2+60)continue;
       if(!ev82Free(T,j,sd*e,7.2,1))continue;ev82Clear(T,j,sd*e,8.5);if(T._add(j,'stand',sd*e,0,'s',0)){const Z=T.spr[j];Z[Z.length-1].b82=1;c++;}}}
   T.osm82n=c;}

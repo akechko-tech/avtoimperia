@@ -25,7 +25,7 @@ def overpass(q):
 def main():
     k, n = (int(v) for v in (sys.argv[1] if len(sys.argv) > 1 else '0/1').split('/'))
     ids = [l.strip() for l in open(os.path.join(OUT, 'places.txt'), encoding='utf-8') if l.strip()]
-    bad = 0; t0 = time.time(); lim = float(os.environ.get('OSM_MIN', '40')) * 60   # дольше не ждём: что успели — сохраняется, остальное — следующим запуском
+    bad = 0; t0 = time.time(); lim = float(os.environ.get('OSM_MIN', '30')) * 60   # дольше не ждём: что успели — сохраняется, остальное — следующим запуском
     for q_, rid in enumerate(ids):
         if q_ % n != k: continue
         f = os.path.join(OUT, rid + '.json')
