@@ -24,6 +24,6 @@ with sync_playwright() as p:
     pg.click(".of82-b [data-v='ok']"); pg.wait_for_timeout(300); r = pg.evaluate("()=>({s:G.spon80&&G.spon80.n,row:!!document.querySelector('.of82-b')})"); CK(r['s'] == 'Marlboro' and not r['row'], 'принято из «Дел» одним нажатием')
     for st, k in ((SETR, 'rkb'), (SETC, 'car')):
         pg.evaluate(st); pg.wait_for_timeout(200); c = pg.evaluate("()=>G.cash"); pg.screenshot(path=out + k + '.png'); pg.click("#sheetBody [data-k='of82:%s:ok']" % k); pg.wait_for_timeout(300); r = pg.evaluate("()=>G.cash"); CK(r > c, '%s: продано в окне одним нажатием, касса +%d' % (k, r - c))
-    r = pg.evaluate("()=>{G.pending=[];render();const e=document.getElementById('debt82');return [e&&e.innerText,document.querySelector('.top').getBoundingClientRect().right];}"); CK(r[0] and 'млрд' in r[0] and r[1] <= 390, 'долг в шапке (82.12 п. 3): %s' % r[0])
+    r = pg.evaluate("()=>{G.pending=[];render();const e=document.getElementById('cashLbl');return [e&&e.textContent,document.querySelector('.top').getBoundingClientRect().right];}"); CK(r[0] and 'млрд' in r[0] and r[1] <= 390, 'долг в шапке (82.12 п. 3): %s' % r[0])
     CK(not errs, 'ошибок страницы нет %s' % errs[:2]); b.close()
 print('ui_offers82: ok %d, ошибок: %d' % (ok, bad)); sys.exit(1 if bad else 0)

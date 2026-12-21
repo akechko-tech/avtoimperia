@@ -1285,8 +1285,5 @@ details.more81[open]>summary{display:none}
 @media (max-width:420px){#view table.pl,#view table.sum-t{font-size:11.5px;table-layout:auto}#view table.pl td,#view table.pl th,#view table.sum-t td,#view table.sum-t th{padding-left:3px;padding-right:3px}
   #view table.ptab80 td.n,#view table.ptab80 th.n{font-size:11px;letter-spacing:-.02em}#view .f81-h{min-width:0}#view .f81-h>*{min-width:0}#view .row>.btn{flex-shrink:1;white-space:normal;max-width:52%}}
 @media (max-width:365px){#view table.pl,#view table.sum-t,#view table.ptab80 td.n,#view table.ptab80 th.n{font-size:10px}}
-/* 0.82 (82.12): долг — в шапке под кассой */
-.debt82{display:block;margin:1px 0 0 auto;padding:0;background:none;border:0;font-family:var(--mono);font-size:11px;line-height:1.3;color:var(--muted);cursor:pointer;white-space:nowrap}
-.debt82.bad{color:var(--warn)}
 /* 0.82: портреты на карточке «Противостояния» — целиком, не срезаны краем */
 .leg81-scene .ph-oval{width:44px;height:56px;margin:0;box-sizing:border-box}.leg81-scene .ph-oval img,.leg81-scene svg{width:100%;height:100%;object-fit:cover}
