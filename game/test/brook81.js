@@ -20,6 +20,7 @@ SCN_OFF=false;
 const rc=RACES.find(r=>r.id==='brooklands'&&r.y===1922);ok(rc&&rc.hcp81,'1922: '+(rc&&rc.name)+' — гандикап');
 seedRnd(11);G.y=rc.y;G.m=rc.m;{const a=aiCarMd(rc.y);['e','g','c','k','w'].forEach(q=>md[q]=a[q]);}md.b=lastOf(BODIES,rc.y,x=>!x.truck&&!x.moto).id;
 startRace({rc,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});
+R.hz0=0;R.inc82=1;   // 0.82: проверяется фора, а не поломки и срывы (доли сходов — racehist82.js)
 const cars=R.cars,hold=cars.map(c=>[c.vtop,c.relT81||0]).sort((a,b)=>a[0]-b[0]);
 ok(cars.length>=3&&cars.every(c=>c.relT81!=null),'у всех машин своя фора: '+cars.length+' машин');
 ok(hold[0][1]<0.5&&hold[hold.length-1][1]>hold[0][1]+1,'медленная уходит сразу ('+hold[0][1].toFixed(1)+' с), быстрая ждёт ('+hold[hold.length-1][1].toFixed(1)+' с)');

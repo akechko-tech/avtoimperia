@@ -235,7 +235,7 @@ void main(){
     float e=min(ax,1.-ax)*W,ve=(1.-paved)*(1.-smoothstep(.1,.55+nb*.9,e));
     if(ve>.01){vec3 G=lA(u_rd2.x,ruv*u_lay[int(u_rd2.x)].x).rgb;c=mix(c,G,ve);}
     alpha=paved>.5?smoothstep(0.,.04,e):smoothstep(0.,.18+nb*.35,e);
-    if(u_rd2.y>.5){float ln=(1.-smoothstep(.05,.075,abs(mm.x)))*step(.55,fract(mm.y/9.));c=mix(c,vec3(.72,.7,.64),ln*.85);}
+    if(u_rd2.y>.5){float ln=u_rd2.y>1.5?1.-smoothstep(.055,.08,abs(abs(mm.x)-u_rd.y*.5+.22)):(1.-smoothstep(.05,.075,abs(mm.x)))*step(.55,fract(mm.y/9.));c=mix(c,vec3(.72,.7,.64),ln*.85);}
     float wet=u_rd2.z*(v_lamp>9.5?0.:1.),pud=smoothstep(.6,.7,vn2(mm*vec2(.45,.22)+11.))*(kind==7.?1.:wet)*(.35+.65*min(rut,1.));
     // лужи и ямы с грязью (0.18): те же пятна, что чувствует машина
     float pw=0.,mw=0.,pe=0.;

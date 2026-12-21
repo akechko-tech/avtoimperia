@@ -94,7 +94,7 @@ function xTruckU(md,s,P){const c=s.country,PT=prefP('truck',c,s),sh=truckUseSh(c
 // лучшая замена одной детали для черты k (или для итога 'S') — из тех, что можно поставить сейчас; итог (у грузовика — выбор фирм) не хуже
 function xBestSwap(md,s,k){const mo=isMoto(md),rk=rivalKind(md),sg=segOf(md),C0=classCompare(md,s,s.country),base=k==='S'?C0.S:C0.by[k],S0=C0.S,p0=parts(md),tr=isTruck(md),P0=tr?refPrice(md,s):0,T0=tr?xTruckU(md,s,P0):0;let best=null;
   PART_CATS.forEach(cat=>{unlockedP(cat.arr(),s,mo).forEach(x=>{if(x.id===md[cat.k])return;const md2={...md,[cat.k]:x.id};
-    if(rivalKind(md2)!==rk||segOf(md2)!==sg)return;if(cat.k==='b'&&!mo&&rk!=='truck'&&rk!=='van'&&(x.truck||(sg==='sport'&&!bodyOpen(x.id))))return;
+    if(rivalKind(md2)!==rk||segOf(md2)!==sg)return;if(cat.k==='b'&&!mo&&rk!=='truck'&&rk!=='van'&&(x.truck||(sg==='sport'&&!sportBody82(x.id))))return;
     let v;try{const C=classCompare(md2,s,s.country);if(k!=='S'&&C.S<S0*0.99)return;if(tr&&xTruckU(md2,s,P0)<T0*0.99)return;v=k==='S'?C.S:C.by[k];}catch(_){return;}
     if(v>base*1.01&&(!best||v>best.v))best={ck:cat.k,x,v,dc:partCost(x,s)-partCost(p0[cat.k],s),op:overpower(md2)};});});
   return best;}

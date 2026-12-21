@@ -84,8 +84,8 @@ const ACT={
   pick:d=>{draft[d.k]=d.v;
     // спортивное оснащение — только на открытом кузове: закрытый кузов переводит машину в люкс, спорт — ставит родстер
     // 0.60, правки 28.11: не молча — заметка в конструкторе говорит, что сменилось и почему; родстер — самый новый открытый кузов
-    if(d.k==='b'&&draft.t==='t3'&&!bodyOpen(d.v)){draft.t='t2';dNote={txt:'⚠️ Спортивная отделка — только для открытых кузовов. С этим кузовом машина идёт в класс «Люкс»; для спортивной выберите открытый кузов.',sig:dSig(draft)};}
-    if(d.k==='t'&&d.v==='t3'&&!bodyOpen(draft.b)){const b=unlockedP(BODIES,G).filter(x=>bodyOpen(x.id)).sort((a,c)=>a.y-c.y);const nb=b[b.length-1]||{id:'b1',name:'открытый'};draft.b=nb.id;
+    if(d.k==='b'&&draft.t==='t3'&&!sportBody82(d.v)){draft.t='t2';dNote={txt:`⚠️ Спортивная отделка — для открытых кузовов${G.y>=1955?' и спортивных купе':''}. С этим кузовом машина идёт в класс «Люкс»; для спортивной выберите ${G.y>=1955?'родстер или купе':'открытый кузов'}.`,sig:dSig(draft)};}
+    if(d.k==='t'&&d.v==='t3'&&!sportBody82(draft.b)){const b=unlockedP(BODIES,G).filter(x=>sportBody82(x.id)).sort((a,c)=>a.y-c.y);const nb=b[b.length-1]||{id:'b1',name:'открытый'};draft.b=nb.id;
       dNote={txt:`⚠️ Спортивная отделка — только для открытых кузовов: кузов сменён на «${esc(byId(BODIES,nb.id)?byId(BODIES,nb.id).name:nb.name)}».`,sig:dSig(draft)};}
     // 0.80: оснащение «Малолитражка» — только на маленьком кузове: большой кузов переводит машину в народный класс, а выбор оснащения ставит маленький кузов
     if(d.k==='b'&&draft.t==='t4'&&!kindBodyOk('mini',byId(BODIES,d.v)||{})){draft.t='t0';dNote={txt:'⚠️ «Малолитражка» — только на маленьком кузове. С этим кузовом машина идёт в класс «Народный».',sig:dSig(draft)};}
@@ -101,7 +101,7 @@ const ACT={
     if(isMotoSeg(k)){const b=unlockedP(BODIES,G,1).filter(x=>kindBodyOk(k,x)),keep=b.find(x=>x.id===draft.b);draft.b=(keep||b[b.length-1]||{id:k==='moside'?'mb1':k==='scooter'?'mb4':k==='moped'?'mb7':'mb0'}).id;draft.t='t0';const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;return;}
     if(kindIsTruck(k)!==kindIsTruck(was)||(kindIsTruck(k)&&k!==was))Object.assign(draft,rivalDesign(k,G.y));else draft.t=KIND_TRIM[k];
     if(k==='mini'&&!kindBodyOk('mini',byId(BODIES,draft.b)||{})){const b=unlockedP(BODIES,G).filter(x=>kindBodyOk('mini',x)).sort((a,c)=>a.y-c.y);if(b.length)draft.b=b[b.length-1].id;}
-    if(k==='sport'&&!bodyOpen(draft.b)){const b=unlockedP(BODIES,G).filter(x=>bodyOpen(x.id));draft.b=(b.find(x=>x.id==='b10')||b[b.length-1]||{id:'b1'}).id;}
+    if(k==='sport'&&!sportBody82(draft.b)){const b=unlockedP(BODIES,G).filter(x=>sportBody82(x.id));draft.b=((G.y<1946&&b.find(x=>x.id==='b10'))||b[b.length-1]||{id:'b1'}).id;}
     const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   eqToggle:d=>{const L=eqOf(draft),e=EQ_BY[d.v];if(!e)return;let out=L.includes(e.id)?L.filter(x=>x!==e.id&&!(EQ_BY[x].req===e.id)):L.concat([e.id]);if(!L.includes(e.id)){if(e.req&&!out.includes(e.req))out.push(e.req);if(e.sup)out=out.filter(x=>x!==e.sup);}draft.eq=out;const top=sb.scrollTop;renderDesigner();sb.scrollTop=top;},
   rdfixM:d=>{if(fixStart(G,d.id)){toast('КБ начало доводку');save();}render();},
@@ -251,6 +251,7 @@ const ACT={
   troRace:()=>{openRaceResult();},
   gq:d=>{AU.on.gq=d.v;auApply();openSettings();toast({eco:'Графика: экономно',hd:'Графика: HD',cine:'Графика: кино — максимум деталей'}[d.v]||'Графика');},
   demoToggle:()=>{AU.on.demo=AU.on.demo===false;auApply();openSettings();if(AU.on.demo===false&&typeof demoStop==='function')demoStop(true);},
+  repFF82:()=>{AU.on.repFF=AU.on.repFF===false;auApply();openSettings();},/* 0.82 (82.30) */
   gfxPost:()=>{AU.on.post=AU.on.post===false;auApply();openSettings();toast(AU.on.post===false?'Кино-обработка выключена':'Кино-обработка включена');},
   plantLive:()=>{AU.on.plantImg=!AU.on.plantImg;auApply();openSettings();if(AU.on.plantImg&&typeof PLG!=='undefined'&&PLG.cv){PLG.cv.remove();PLG.ready=false;}render();toast(AU.on.plantImg?'Завод — картинкой':'Завод — вживую, в 3D');}
 };
