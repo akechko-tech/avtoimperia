@@ -398,16 +398,16 @@ function musicPlay(force){
   if(AU.cue&&AU.cue.a.paused&&Date.now()-AU.cue.t>2500)AU.cue=null;/* запись встала сама, а событие не пришло */
   if(AU.cue){if(!AU.on.music||AU.sagaHold||AU.flyHold||AU.reelHold)cueStop();else{AU.cue.want=Math.max(AU.cue.want||0,force?2:1);if(AU.el&&!AU.el.paused)try{AU.el.pause();}catch(_){errQuiet(_);}musUI();return;}}
   // 0.36: пока идёт фильм о герое (рассказ голосом), музыка на паузе — потом продолжается с того же места
-  const tr=musCur(),want=AU.on.music&&!AU.paused&&!AU.sagaHold&&!AU.flyHold&&!AU.reelHold&&(!R||AU.on.race)&&tr;/* 0.39: в полёте граммофон молчит */
+  const tr=musCur(),want=AU.on.music&&!AU.paused&&!AU.sagaHold&&!AU.flyHold&&!AU.reelHold&&(!R||R.demo||AU.on.race)&&tr;/* 0.82 (82.13): гонка заставки за меню музыку не глушит *//* 0.39: в полёте граммофон молчит */
   if(!want){if(AU.el&&!AU.el.paused)AU.el.pause();AU.synth=null;AU.real=false;musUI();return;}
   if(tr.synth){if(AU.el&&!AU.el.paused)AU.el.pause();AU.real=false;if(force||!AU.synth||AU.synth.title!==tr.title){AU.synth=tr;AU.step=0;tr.end=0;AU.mel=0;}AU.nowPlaying=null;musUI();return;}
   AU.synth=null;AU.real=true;
   if(!AU.el){AU.el=new Audio();AU.el.preload='auto';AU.el.addEventListener('ended',()=>musNext(1));
     // 0.39: записи сменяются мягко — в конце громкость сходит на нет за три секунды, в начале поднимается за две (вместо обрыва и щелчка)
-    AU.el.addEventListener('timeupdate',()=>{const el=AU.el;if(!el||AU.ducked||!isFinite(el.duration)||el.duration<12)return;const base=R?0.2:0.5,t=el.currentTime,left=el.duration-t;const k=Math.min(1,t/2)*Math.min(1,Math.max(0,left-0.3)/3);const v=base*(0.15+0.85*k);if(Math.abs(el.volume-v)>0.01)try{el.volume=v;}catch(_){errQuiet(_);}});
+    AU.el.addEventListener('timeupdate',()=>{const el=AU.el;if(!el||AU.ducked||!isFinite(el.duration)||el.duration<12)return;const base=R&&!R.demo?0.2:0.5,t=el.currentTime,left=el.duration-t;const k=Math.min(1,t/2)*Math.min(1,Math.max(0,left-0.3)/3);const v=base*(0.15+0.85*k);if(Math.abs(el.volume-v)>0.01)try{el.volume=v;}catch(_){errQuiet(_);}});
     AU.el.addEventListener('playing',()=>{AU.errs=0;const tr=AU.nowPlaying;if(tr&&!tr.own)AU.remoteErr=0;});
     AU.el.addEventListener('error',()=>{if(AU.el.getAttribute('src'))musErr();});}
-  if(!AU.ducked)AU.el.volume=R?0.2:0.5;
+  if(!AU.ducked)AU.el.volume=R&&!R.demo?0.2:0.5;
   if(force||AU.el.getAttribute('src')!==tr.src){AU.el.src=tr.src;AU.nowPlaying=tr;try{if(typeof musHeard==='function')musHeard(tr);}catch(_){errQuiet(_);}
     // 0.37: что звучало недавно — в следующих плейлистах реже (последние 14 записей)
     AU.recent=(AU.recent||[]).filter(x=>x!==tr.title);AU.recent.push(tr.title);if(AU.recent.length>14)AU.recent.shift();}

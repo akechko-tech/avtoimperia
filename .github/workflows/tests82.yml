@@ -1,0 +1,108 @@
+name: tests82
+# 0.82: полный прогон проверок (game/test/run_all.py --frozen) шестью частями параллельно — чтобы сессии не гоняли его у себя.
+# Сам — по пушу в wip-0.82 и wip-0.82-* (если в ветке есть этот файл). Вручную — любую ветку:
+#   python3 game/test/ci82.py run <ветка> [слова]   (задание берётся из wip-0.82, код — из <ветки>)
+#   python3 game/test/ci82.py report <ветка>         — итог: таблица, красные и хвосты их вывода
+# Итог — в журнале задания «Итог», в сводке прогона и в артефакте tests82-report (report.txt, timings81.tsv, вывод наборов).
+run-name: tests82 · ${{ inputs.branch || github.ref_name }}${{ inputs.only && format(' · {0}', inputs.only) || '' }}
+on:
+  push:
+    branches: ['wip-0.82', 'wip-0.82-*']
+    paths-ignore: ['research/**', 'claude/**', 'tz/**', '**.md', 'tools/media/**']
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Ветка для проверки (пусто — та, из которой запущено)'
+        default: ''
+        type: string
+      only:
+        description: 'Только наборы, в имени которых есть одно из слов (через пробел); пусто — все'
+        default: ''
+        type: string
+      jobs:
+        description: 'Наборов сразу в каждой части'
+        default: '2'
+        type: string
+concurrency:
+  group: tests82-${{ inputs.branch || github.ref_name }}-${{ inputs.only }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  T81_BRANCH: ${{ inputs.branch || github.ref_name }}
+  T81_PARTS: '6'
+  PW_VER: '1.63.0'
+  AVT_TSCALE_BROWSER: '2.5'   # без видеокарты полёты и гонки в 3D идут медленнее, чем в рабочей среде
+  AVT_TSCALE_SWEEP: '1.6'     # обход разделов: в CI 770 с при пределе 900 — запас
+jobs:
+  part:
+    name: Часть ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch || github.sha }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Кэш браузера Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ env.PW_VER }}-chromium
+      - name: Playwright и Chromium
+        run: |
+          python -m pip install --quiet "playwright==${PW_VER}"
+          python -m playwright install --with-deps chromium
+      - name: Сборка игры
+        run: python game/build.py | tail -3
+      - name: Прогон части ${{ matrix.part }} из 6
+        run: |
+          mkdir -p game/test/out
+          git rev-parse HEAD > game/test/out/sha.txt
+          python game/test/run_all.py --frozen --shard ${{ matrix.part }}/${T81_PARTS} --jobs ${{ inputs.jobs || '2' }} --json game/test/out/part.json --retry 1 ${{ inputs.only }} || echo "есть красные"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tests82-part-${{ matrix.part }}
+          path: |
+            game/test/out/*.txt
+            game/test/out/part.json
+            game/test/out/sha.txt
+          retention-days: 7
+          if-no-files-found: warn
+  report:
+    name: Итог
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch || github.sha }}
+          fetch-depth: 1
+          sparse-checkout: game/test
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tests82-part-*
+          path: parts
+      - name: Свести части
+        run: |
+          T81_SHA=$(cat parts/tests82-part-1/sha.txt 2>/dev/null || git rev-parse HEAD) python3 game/test/ci82.py merge parts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tests82-report
+          path: |
+            report/
+            parts/
+          retention-days: 14

@@ -8,4 +8,4 @@ loadImages();
 // 0.36: фото-материалы для 3D начинают грузиться сразу при запуске — живая заставка и первая гонка появляются быстрее
 try{texPrefetch();}catch(_){errQuiet(_);}
 try{slotsInit();}catch(_){errQuiet(_);}   // 0.39: слоты 1–12 из IndexedDB — в память (список и загрузка работают сразу)
-showMainMenu();
+if(!(typeof sess82Boot==='function'&&sess82Boot()))showMainMenu();   // 0.82 (82.39): оборванная партия открывается на том же месте, а не с меню

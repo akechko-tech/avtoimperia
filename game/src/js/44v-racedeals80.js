@@ -15,8 +15,8 @@ function rdealTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1||s.rdeal80)retur
   else if((s.drivers||[]).length&&wins>=2&&r<0.26){const D=(s.drivers||[]).map(id=>DRIVERS.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.sk-a.sk)[0];
     if(D){const rv=(typeof BOT_DEF!=='undefined'&&BOT_DEF.length?BOT_DEF[Math.floor(Math.random()*BOT_DEF.length)].n:'соперник')||'соперник';s.rdeal80={k:'drv',who:rv,id:D.id,price:Math.round(driverFee(D,s)*12*(1.5+Math.random())/100)*100,t:mi(s)};}}
   else if(typeof seasonReg80==='function'&&seasonReg80(s,s.y)&&s.m===8&&r<0.3){s.rdeal80={k:'team',who:PRIV_N80[Math.floor(Math.random()*PRIV_N80.length)],price:Math.round((rcarPrice80(s,s.y)*20+teamUpkeep(s)*24)/1000)*1000,t:mi(s)};}
-  if(s.rdeal80){const D=s.rdeal80;pushEvent({kicker:'Команда',own:1,loud:1,title:D.k==='car'?`${D.who} хочет купить вашу гоночную машину`:D.k==='drv'?`${D.who} предлагает отступные за пилота`:`${D.who} хочет купить вашу команду в «Формуле-1»`,deck:money(D.price),text:'Ответить — «Гонки» → «Команда».'});}}
-{const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length){if(s.rdeal80&&mi(s)-s.rdeal80.t>2)s.rdeal80=null;rdealTick80(s);privTick80(s);}}catch(e){errQuiet(e);}return r;};}
+  if(s.rdeal80)offer82(s,s.rdeal80.k);/* 0.82 (82.16): решение — в окне */}
+{const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length){rdealTick80(s);privTick80(s);}}catch(e){errQuiet(e);}return r;};}
 function rdealAct80(s,v){const D=s.rdeal80;if(!D)return false;s.rdeal80=null;if(v==='no'){addLog(`Отказ: ${D.who}.`,'');return true;}
   if(D.k==='car'){s.cash+=D.price;s.rsold80=s.rsold80||{};s.rsold80[s.y]=(s.rsold80[s.y]||0)+1;
     pushEvent({kicker:'Гонки',title:`${D.who} выйдет на старт на машине «${s.company}»`,deck:`Продана за ${money(D.price)}`,text:'Частник на вашей машине — теперь соперник заводской команды.'});return true;}

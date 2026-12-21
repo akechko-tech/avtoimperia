@@ -267,7 +267,8 @@ function reelYear(y,s){const r=(s.yrec||{})[y];if(!r)return null;const md=r.top!
   if(r.nw){r.wins.slice(0,2).forEach((w,k)=>sh.push(w.img?{i:w.img,cap:`Победа: ${w.n}${w.d?' · '+w.d:''}`,say:k===0?VGEN.y4:''}:{v:'race_run',cap:`Победа: ${w.n}${w.d?' · '+w.d:''}${w.m?' · «'+w.m+'»':''}`,say:k===0?VGEN.y4:''}));
     if(r.nw>2)sh.push({c:`Всего ${r.nw} ${plural(r.nw,'победа','победы','побед')} за год`,s:'гоночная слава продаёт машины'});}
   else if(r.pod)sh.push({c:`${r.pod} ${plural(r.pod,'подиум','подиума','подиумов')} в гонках`,s:'первая победа — впереди'});
-  if(r.titles.length)sh.push({c:'👑 '+r.titles.map(capF).join(' · '),s:'титулы года по версии прессы',say:VGEN.y5});
+  const tit82=(r.titles||[]).filter(t=>typeof t==='string'&&t);   // 0.82: в старых партиях у новых классов титул без имени — карточка кинохроники не открывалась
+  if(tit82.length)sh.push({c:'👑 '+tit82.map(capF).join(' · '),s:'титулы года по версии прессы',say:VGEN.y5});
   // 0.30: чествуем чемпионов года: марку и гонщика (ваших — с машиной и фанфарами в титре)
   if((r.champ&&r.champ.length)||r.dch){const mine=(r.champ||[]).some(c=>c.you),dm=r.dch&&r.dch.mine;let said=0;
     (r.champ||[]).forEach(c=>{sh.push(c.you&&md?{car:md,yaw:0.4,cap:`🏆 Чемпион года — «${s.company}»! · ${c.name}`,say:VGEN.y9}:{v:'race_run',cap:`🏆 Чемпион года: ${c.win} · ${c.name}`,say:said++?'':VGEN.y8});});
