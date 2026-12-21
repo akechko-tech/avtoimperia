@@ -72,3 +72,12 @@ function gapTxt82(r,lead,k){if(r.hrs82&&r!==lead)return r.laps82>0?'−'+r.laps8
 function calcGapK82(y){return y<1914?1:y<1930?1-(y-1914)/16*0.45:y<1950?0.55-(y-1930)/20*0.2:y<1980?0.35-(y-1950)/30*0.2:y<2000?0.15-(y-1980)/20*0.05:0.1;}
 {const f0=raceCalc;raceCalc=function(setup){const C=f0.apply(this,arguments);try{const rc=setup.rc,[t,a]=rc.y>=1925?dnfPair82(rc.y,rc.t):[1,0.2],pc=a/(t+a);C.res.forEach(r=>{if(r.dnf&&Math.random()<pc)r.dnf=rc.t==='rally'&&Math.random()<0.4?'вылет с дороги':'авария';});
     const L=C.res.filter(r=>r.fin!==null&&!r.dnf);if(L.length){const f=Math.min(...L.map(r=>r.fin)),q=calcGapK82(rc.y);L.forEach(r=>{r.fin=f+(r.fin-f)*q;});gapsFix82(Object.assign({},rc),C.res,rc.km*1000,rc.lapKm?rc.lapKm*1000:13000);}}catch(e){errQuiet(e);}return C;};}
+/* ---------- карточка гонки: сколько кругов в заезде и будут ли остановки (82.36 п. 4, 82.31 п. 4) ---------- */
+function stopsTxt82(rc){if(!rc||rc.dx||rc.rec||!['circuit','oval','endurance','road','rally'].includes(rc.t))return '';let cfg;try{cfg=trackCfg(rc);}catch(e){return '';}
+  const v=aiTopSpeed(rc.y),dur={circuit:215,endurance:245,oval:185}[rc.t]||205,km=x=>(Math.round(x/100)/10).toLocaleString('ru-RU')+' км',mech=rc.y<1925||rc.t==='road'&&rc.y<1931;
+  if(cfg.closed&&cfg.realLap){const n=rc.laps||clamp(Math.round(dur*v*0.62/cfg.realLap),1,3),all=Math.max(n,Math.round(rc.km*1000/cfg.realLap));
+    return n<=1?`В заезде — 1 круг${all>1?' из '+all:''} (${km(cfg.realLap)}): остановок не будет, шины и бак — на всю дистанцию.`:`В заезде — ${n} ${plural(n,'круг','круга','кругов')}${all>n?' из '+all:''} по ${km(cfg.realLap)}; боксы открыты до последнего круга.`;}
+  if(!cfg.closed&&['circuit','oval','endurance'].includes(rc.t)&&!mech)return 'В заезде — участок длинного круга: боксов на нём нет, шины и бак — на всю дистанцию.';
+  if(mech&&!cfg.pits)return 'В машине едут механик и запасное колесо: прокол или поломку чинят у обочины — кнопка 🔧.';
+  return '';}
+{const f0=scnSetupHTML;scnSetupHTML=function(rc){const h=f0.apply(this,arguments);try{const t=stopsTxt82(rc);if(!t)return h;const p=`<p class="small" style="margin-top:4px">${t}</p>`,i=h.lastIndexOf('</div>');return i<0?h+p:h.slice(0,i)+p+h.slice(i);}catch(e){errQuiet(e);}return h;};}

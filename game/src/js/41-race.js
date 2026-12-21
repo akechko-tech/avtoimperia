@@ -496,7 +496,7 @@ function playerService(c,dt){
   if(lane){if(c.fuelRate&&c.fuel<=0&&!c.dnf)pitEmptyTank(c,R.trk,dt);else{c.dryT=0;c.drySaid=0;}}
   else if(c.fuelRate&&c.fuel<=0&&!c.svc&&!(c.pitT>0)){c.svc=1;rMsg('БЕНЗИН КОНЧИЛСЯ — ДОЛЬЁМ ИЗ КАНИСТРЫ',2.6);}
   // 0.29: после отмены сервиса (газ) машина не встаёт снова на ремонт сразу — даём уехать
-  if(c.punct&&c.vx<1.2&&c.vx>-0.3&&!c.svc&&!(c.pitT>0)&&!c.flat&&!((c.svcNo||0)>R.time)&&!(c.stopT>0)&&(!lane||(c.st&&c.st.mech&&c.spares>0)))c.svc=1;
+  if(c.punct&&c.vx<1.2&&c.vx>-0.3&&!c.svc&&!(c.pitT>0)&&!c.flat&&!((c.svcNo||0)>R.time)&&!(c.stopT>0)&&(!lane&&!c.noStop82||(c.st&&c.st.mech&&c.spares>0)))c.svc=1;
   if(c.svc===1){if(!c.svc1T)c.svcRel=false;c.svc1T=(c.svc1T||0)+dt;if(!rKeys.gas)c.svcRel=true;
     // передумали: отпустили «Газ» и нажали снова — едем дальше (кроме пустого бака); газ, зажатый с самого начала, остановку не отменяет
     if(rKeys.gas&&c.svcRel&&c.svc1T>0.4&&!(c.fuelRate&&c.fuel<=0&&!lane)){c.svc=0;c.svc1T=0;c.svcNo=R.time+5;rMsg('ЕДЕМ ДАЛЬШЕ',1);return;}
@@ -859,7 +859,8 @@ function wearSetup(c,trk,rc){
   // 0.80: кольцо с пит-лейном, а гонка — один круг (круг года по паспорту длинный: Монца 1922 — 10 км): боксы на последнем круге закрыты
   // (pitOpen), заехать некуда — значит, бака и шин должно хватать до финиша. Раньше расход считался «с остановкой»: бак кончался на 55 %
   // дистанции, шины стирались до проколов к 83 % — и все, игрок и соперники, дважды стояли с канистрой и доезжали на ободах
-  const noStop=!!(trk.pit&&trk.cfg.laps<=1);c.noStop82=noStop;
+  // 0.82 (82.36): то же — кусок длинного кольца (Нюрбургринг): боксов на нём нет, механик с 1925 года в машине не едет
+  const noStop=!!(trk.pit&&trk.cfg.laps<=1)||!!(!trk.cfg.pits&&rc.y>=1925&&['circuit','oval','endurance'].includes(rc.t)&&!c.st.mech);c.noStop82=noStop;
   const lifeFrac=noStop?clamp(life/km,1.8,3):clamp(life/km,0.7,3);c.tyreRate=100/(lifeFrac*trk.raceLen);c.tyreSurf0=TYRE_SURF[trk.cfg.terr]||1;
   const expP=clamp(km*p.w.punct*(tr.rough||1)/1100,0,1.4);c.punctRate=expP/trk.raceLen;
   // бака почти хватает на всю гонку — механики заливают с запасом, чтобы доехать без заправки; иначе нужна остановка
@@ -1085,7 +1086,7 @@ function raceTick(dt){
     if(c.wait){scnWaitControl(c,dt);return;}
     if(T.pit&&pitTick(c,T,dt))return;   // 0.80: машина в пит-лейне — её ведёт рельс (41r-pits80.js)
     // 0.29: шины в красной фазе, до финиша далеко, боксов нет — пилот сам встаёт на обочине и ставит запасные (в машине их возили по 2–4)
-    if(!c.player&&!cfg.pits&&!c.punct&&!c.tyreSwap&&!c.dnf&&c.fin===null&&c.tyre>88&&T.raceLen-c.prog>T.raceLen*0.12){c.flat=false;c.tyreSwap=true;}
+    if(!c.player&&!cfg.pits&&!c.noStop82&&!c.punct&&!c.tyreSwap&&!c.dnf&&c.fin===null&&c.tyre>88&&T.raceLen-c.prog>T.raceLen*0.12){c.flat=false;c.tyreSwap=true;}
     if(!c.player||R.mode!=='drive')aiControl(c,T,dt);else playerService(c,dt);
     if(cfg.pits){if(c.pitT>0){c.pitT-=dt;c.thr=0;c.brk=1;if(c.pitT<=0)pitDone(c);}
       else if(c.lapSeen!==c.lap&&c.lap>=0&&c.idx<6){c.lapSeen=c.lap;
@@ -1110,7 +1111,7 @@ function raceTick(dt){
   if(me){if(me.hit){if(me.hit>6){R.shake=0.6;rMsg('УДАР!',0.9);auSfx('crash',Math.min(1,me.hit/15));}else auSfx('bump',0.5);me.hit=0;}
     if(me.overheat>3.9)rMsg('ПЕРЕГРЕВ!',2);
     {const ph=tyrePhase(me.tyre/100);if(ph>me.tyrePh&&!me.punct){rMsg(ph===1?'ШИНЫ СТЁРТЫ НАПОЛОВИНУ — СЦЕПЛЕНИЕ НИЖЕ':(TW_NMF[twWorst(me)]+' стёрта на '+Math.round(me.tyre)+' %').toUpperCase()+(me.noStop82?' — ДЕРЖИТ ХУЖЕ, НО ДО ФИНИША ХВАТИТ':T.pit?(pitOpen(me,T)?' — В БОКСЫ!':' — БЕРЕГИТЕ ДО ФИНИША'):' — ЖМИТЕ 🔧'),2.6);}me.tyrePh=ph;}
-    if(me.punct&&!me.punctSaid){me.punctSaid=1;const w=twPunctTxt(me).toUpperCase();const pit=T.pit&&!(me.st&&me.st.mech&&me.spares>0),open=T.pit&&pitOpen(me,T);
+    if(me.punct&&!me.punctSaid){me.punctSaid=1;const w=twPunctTxt(me).toUpperCase();const pit=(T.pit||me.noStop82)&&!(me.st&&me.st.mech&&me.spares>0),open=T.pit&&pitOpen(me,T);
       rMsg((me.punctWhy==='wear'?`ШИНА СТЁРТА ДО КОРДА — ЛОПНУЛА: ${w}. `:`ПРОКОЛ: ${w}! `)+(pit?(open?'ТИХО — ДО БОКСОВ!':'БОКСОВ НА ЭТОМ КРУГЕ НЕТ — ДОЕЗЖАЙТЕ ДО ФИНИША, НЕ БЫСТРЕЕ 90 КМ/Ч'):me.flat?'ДО ФИНИША БЛИЗКО — ДОТЯНИТЕ':'ЖМИТЕ 🔧'),3.2);}if(!me.punct)me.punctSaid=0;
     if(me.punct&&twRimN(me)&&!me.rimSaid){me.rimSaid=1;rMsg('ПОКРЫШКА РАЗЛЕТЕЛАСЬ — ЕДЕМ НА ОБОДЕ!',2.2);}
     if(me.slipR>0.22&&me.vx>10&&!me.skidSaid){me.skidSaid=1;rMsg('ЗАНОС!',0.9);}if(me.slipR<0.1)me.skidSaid=0;

@@ -39,7 +39,7 @@ function twPunct(c,k,trk,why){if(c.tp[k])return;const was=c.punct;c.tp[k]=1;c.tp
   c.punctN=(c.punctN||0)+1;c.punctW=k;c.punctWhy=why;
   // камень или битое стекло режет сразу два колеса одной стороны
   if(why!=='wear'&&Math.random()<(why==='hole'?0.25:0.1)){const k2=k<2?k+2:k-2;if(!c.tp[k2]){c.tp[k2]=1;c.tpd[k2]=0;c.tpL[k2]=200+Math.random()*500;c.punctN++;}}
-  twSync(c);if(!was)c.flat=trk.pit&&!(c.st&&c.st.mech&&c.spares>0)?true:flatRun(c,trk);/* 0.82: на кольце с боксами колесо у обочины без механика не сменить — до боксов (или до финиша) на спущенном */c.punctSaid=0;}
+  twSync(c);if(!was)c.flat=(trk.pit||c.noStop82)&&!(c.st&&c.st.mech&&c.spares>0)?true:flatRun(c,trk);/* 0.82: на кольце с боксами колесо у обочины без механика не сменить — до боксов (или до финиша) на спущенном */c.punctSaid=0;}
 // едем на спущенном: покрышка разлетается — на ободе; обод бьёт колесо и подвеску
 function twFlatStep(c,dist,dt){for(let k=0;k<4;k++){if(c.tp[k]!==1)continue;c.tpd[k]+=dist;if(c.tpd[k]>c.tpL[k]){c.tp[k]=2;c.rimSaid=0;}}
   const rim=twRimN(c);if(rim&&c.vx>2)c.dmg=Math.min(100,c.dmg+dt*0.5*rim*Math.min(1.5,c.vx/12));}

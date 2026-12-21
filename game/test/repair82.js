@@ -1,0 +1,34 @@
+// 0.82 · живой заезд: 82.30 — поломка на ходу (руль и тормоз у игрока, время не ускоряется, пока машина едет), 82.32 — часы гонки по пути
+// лидера, 82.7 — «не больше N км/ч» только там, где предел был, 82.27 — «24 часа» по времени.
+const fs=require('fs'),path=require('path');global.window=global.window||{};global.__TER=path.join(__dirname,'../../docs/terrain');global.__FS=fs;
+require('./harness.js')(`console.warn=()=>{};ERRLOG.mute=1;setupRender=()=>{};setupRaceUI=()=>{};auRaceStart=()=>{};auSfx=()=>{};auRaceTick=()=>{};auRaceStop=()=>{};annCall=()=>{};annSay=()=>{};ambEvent=()=>{};scnCap=()=>{};
+let bad=0,cnt=0;const ok=(c,m)=>{cnt++;console.log((c?'OK  ':'FAIL')+' '+m);if(!c)bad++;};const seed=a=>{Math.random=mulberry32(a);};
+window.REAL_TRACKS=window.REAL_TRACKS||{};const loadT=rc=>{const id=realIdOf(rc),f=__TER+'/'+id+'.js';if(id&&!window.REAL_TRACKS[id]&&__FS.existsSync(f))eval(__FS.readFileSync(f,'utf8'));};
+newGame('renault','fr','T','normal');G.cash=1e9;G.rdept=1;const md=G.models[0],best=y=>{const a=aiCarMd(y);['e','g','c','k','w'].forEach(q=>md[q]=a[q]);};
+const race=(id,y)=>RACES.find(r=>r.id===id&&r.y===y);
+// ---------- 82.30 ----------
+{const rc=race('targa',1926);loadT(rc);G.y=rc.y;G.m=rc.m;best(1926);seed(5);SCN_OFF=true;startRace({rc,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});const me=R.me;R.cars=[me];R.hz0=0;me.punctRate=0;me.tyreRate=0;me.wait=false;R.t=5;R.time=5;
+  const step=(n,brk)=>{for(let k=0;k<n;k++){R.t+=1/60;R.time+=1/60;me.player=false;me.c82=0;aiControl(me,R.trk,1/60);me.player=true;const t=me.thr;me.thr=t;if(brk){me.thr=0;me.brk=0.5;}raceTick(1/60);}};
+  step(60*14,0);const v0=me.vx;me.stopT=20;me.stopWhy='рессора';const r0=me.stopT;step(30,0);
+  ok(v0>14&&me.roll82===1&&me.stopT===r0,'поломка на '+Math.round(v0*3.6)+' км/ч: машина катится под управлением, ремонт ещё не пошёл');
+  ok(raceWaitFF()===1,'пока машина едет, время обычное');
+  const d0=me.delta;step(60*3,1);ok(me.vx<v0*0.7,'тормоз действует: '+Math.round(me.vx*3.6)+' км/ч');step(60*4,1);
+  ok(Math.abs(me.vx)<0.5&&me.stopT<r0&&raceWaitFF()===4,'встали — ремонт пошёл, время ×4 (осталось '+me.stopT.toFixed(0)+' с)');
+  AU.on.repFF=false;ok(raceWaitFF()===1,'«Время во время ремонта: обычное» — без ускорения');AU.on.repFF=true;
+  step(60*20,0);ok(me.stopT===0,'ремонт кончился');me.thr=0;const v1=me.vx;for(let k=0;k<60*4;k++){R.t+=1/60;R.time+=1/60;me.player=false;aiControl(me,R.trk,1/60);me.player=true;raceTick(1/60);}ok(me.vx>5,'газ сразу работает: '+Math.round(me.vx*3.6)+' км/ч через 4 с');
+  // не тормозит — через 10 с останавливает водитель
+  step(60*8,0);me.stopT=15;me.stopWhy='мотор';let t=0;while(Math.abs(me.vx)>1.5&&t<40){step(6,0);t+=0.1;}ok(t>9&&t<30,'не тормозим сами — водитель остановил машину через '+t.toFixed(0)+' с');finishRace(true);G.pending=[];}
+// ---------- 82.32: часы ----------
+{const rc=race('lemans',1966);loadT(rc);G.y=rc.y;G.m=rc.m;best(1966);seed(7);SCN_OFF=false;startRace({rc,mode:'watch',entries:[{drv:'me',md,prep:1,tyre:'hard',gear:0}]});const T=R.trk;R.hz0=0;R.inc82=1;R.t=1;
+  const at=(p,time)=>{R.time=time;R.scn.ls=undefined;R.scn.lsT=undefined;R.cars.forEach((c,i)=>{c.dnf=null;c.fin=null;c.prog=T.raceLen*(p-i*0.01);});return scnClockTxt();};
+  ok(at(0.5,900)==='04:00','половина пути лидера — 04:00 (как долго бы ни ехали): '+at(0.5,900));ok(at(0.66,900)==='07:50','66 % — 07:50: '+at(0.66,900));
+  R.cars[0].fin=1000;R.time=1100;R.scn.ls=undefined;const a=scnHour();R.time=1500;const b=scnHour();ok(b>a+5,'после финиша лидера часы идут дальше, не застывают');R.done=true;R=null;}
+// ---------- 82.7 ----------
+{const f=(id,y)=>plLimit81(race(id,y)||{id,y});ok(!f('indy',1962)&&!f('brgp',1980)&&f('itgp',1995)===80,'предел в пит-лейне: «Инди» 1962 и Бразилия 1980 — нет, Гран-при 1995 — 80 км/ч');}
+// ---------- 82.27: гонка на время ----------
+{const rc=race('daytona24',1984)||race('lemans',1966),res=[{fin:300,dnf:null},{fin:306,dnf:null},{fin:330,dnf:null},{fin:null,dnf:'мотор'}];gapsFix82(rc,res,13400,5700);const k=rc.km*1000/13400;
+  ok(raceHours82(rc)===24&&fmtRaceTime(res[0].fin*k).startsWith('24')&&res[0].km82===rc.km,'«24 часа»: победитель — '+fmtRaceTime(res[0].fin*k)+', '+res[0].km82+' км');
+  ok(res[2].laps82>0&&/круг/.test(gapTxt82(res[2],res[0],k)),'отставание — в кругах: '+gapTxt82(res[2],res[0],k));
+  const g=race('degp',1966),r2=[{fin:220,dnf:null},{fin:226.2,dnf:null}];gapsFix82(g,r2,8720,8720);const k2=g.km*1000/8720;ok(Math.abs((r2[1].fin-r2[0].fin)*k2-6.2)<0.05,'обычная гонка: на финише 6,2 с — и в итогах 6,2 с');
+  ok(raceHours82({name:'IMSA GT: Camel 6 Hour'})===6&&raceHours82({name:'IMSA GT: Rolex 24 at Daytona'})===24&&raceHours82({name:'Гран-при Италии'})===0,'часы гонки — по названию');}
+console.log(bad?'FAILED '+bad:'ok '+cnt);if(bad)process.exitCode=1;`);
