@@ -32,9 +32,9 @@ function s60Lo(X,o){const {M,col}=X,{z0,z1}=o,st=[];X.setWt(o.wn||'disc');o.whee
   mLoft2(M,S,col,'paint',{wrap:true});mCap(M,S[0],col,'paint',1);mCap(M,S[S.length-1],col,'paint',-1);
   const c=o.cab,cw=z=>o.hw(z)*(c.tum||0.8),bz=z=>o.yt(z)-0.1,C=[[c.zWb,0],[c.zWt,1],[c.zRt,1],[c.zRb,0]].map(([z,f])=>({z,p:rsec(cw(z),cw(z)*0.8,bz(z),f?c.yR(z):bz(z)+0.02,0.02,Math.min(0.15,(c.yR(z)-bz(z))*0.45),1,'o')}));
   mLoft2(M,C,'#4a5e68','glass',{wrap:true,two:true});mRBox(M,-cw(c.zWt)*0.7,c.yR(c.zWt)-0.02,c.zRt-0.1,cw(c.zWt)*0.7,c.yR(c.zWt)+0.006,c.zWt+0.04,0.01,c.roof,'paint');
-  o.lamps.forEach(([x,y,z,r])=>{MTAG.l=2;mLathe(M,[x,y,z],'z',[[r,0],[0.001,r*0.5]],6,'#eef0ea','lens');MTAG.l=0;});
+  o.lamps.forEach(([x,y0,z,r])=>{let yl=o.yt(z);for(let i=1;i<S.length;i++)if(S[i-1].z>=z&&S[i].z<=z){const t=(S[i-1].z-z)/Math.max(1e-4,S[i-1].z-S[i].z);yl=o.yt(S[i-1].z)*(1-t)+o.yt(S[i].z)*t;break;}const y=Math.min(y0,yl-r*0.7);MTAG.l=2;mLathe(M,[x,y,z],'z',[[r,0],[0.001,r*0.5]],6,'#eef0ea','lens');MTAG.l=0;});
   [-1,1].forEach(sd=>{MTAG.l=1;mFace(M,[[sd*o.tail[0]-0.1,o.tail[1]-0.04,z0-0.004],[sd*o.tail[0]+0.1,o.tail[1]-0.04,z0-0.004],[sd*o.tail[0]+0.1,o.tail[1]+0.04,z0-0.004],[sd*o.tail[0]-0.1,o.tail[1]+0.04,z0-0.004]].map(q=>q),'#b3140c','lens',[0,o.tail[1],z0+1]);MTAG.l=0;M.lamps.push([sd*o.tail[0],o.tail[1],z0-0.02]);});
-  const d=o.drv;X.steer(d.x,d.sy,d.sz,d.sr,d.st);if(d.rec)b81Sit(X,d.x,d.y,d.z,d.hz,d.hy,d.rec[0],d.rec[1]);else X.drvF(d.x,d.y,d.z,d.hz,d.hy);M.eye=o.eye;M.exh=[[0.2,0.28,z0]];return {len:o.len,track:o.track};}
+  const d=o.drv;X.steer(d.x,d.sy,d.sz,d.sr,d.st);if(d.rec)b81Sit(X,d.x,d.y,d.z,d.hz,d.hy,d.rec[0],d.rec[1]);else X.drvF(d.x,d.y,d.z,d.hz,d.hy);M.eye=o.eye;M.exh=[[0.2,0.28,z0]];crewFit82(M);return {len:o.len,track:o.track};}
 
 /* ===== купе конца 1960-х: среднемоторное (или переднемоторное, если у легенды мотор спереди) ===== */
 // точки профиля по возрастанию z; близкие (менее 0.06) отбрасываем
