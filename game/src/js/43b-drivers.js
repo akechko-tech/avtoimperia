@@ -185,7 +185,10 @@ const TECH_KING={1895:['Panhard et Levassor','«система Панара»: �
   1925:['Citroën','цельностальной кузов'],1926:['Delage','восьмицилиндровый мотор на 8000 оборотов'],1927:['Ford','Model A: безопасное стекло и тормоза на все колёса'],
   1928:['Cadillac','синхронизированная коробка передач'],1929:['Duesenberg','Model J — 265 сил']};
 function carsN(v){const n=Math.round(v),t=fmtN(n);return `${t} ${/тыс|млн/.test(t)?'машин':plural(n,'машина','машины','машин')}`;}
-const KING_SEG={mini:'Король малолитражек',people:'Народный король',middle:'Король среднего класса',lux:'Король люкса',sport:'Король спорткаров',truck:'Король грузовиков'};
+const KING_SEG={mini:'Король малолитражек',people:'Народный король',middle:'Король среднего класса',lux:'Король люкса',sport:'Король спорткаров',truck:'Король грузовиков',
+  // 0.82 (82.17 п. 8): классы 0.81 — без них титул писался «undefined 1964»; minivan — класс 82.29
+  suv:'Король внедорожников',suvp:'Король народных внедорожников',suvl:'Король роскошных внедорожников',exo:'Король суперкаров',minivan:'Король минивэнов',mv:'Король минивэнов',mvp:'Король народных минивэнов',mvl:'Король роскошных минивэнов'};
+function kingName82(g){return KING_SEG[g]||('Король класса «'+((SEG[g]||{}).name||g)+'»');}
 function kingEffect(md,s){const K=s.kingFx;if(!K)return 0;const t=mi(s);let u=0;if((K.race||0)>t)u+=0.1;if((K.tech||0)>t)u+=0.12;if((K[segOf(md)]||0)>t)u+=0.12;if((K.dch||0)>t)u+=0.06;return u;}
 function yearAwards(s,y){
   if((s.awardsY||0)>=y||y<1895)return;s.awardsY=y;rivalsCopy(s);
@@ -207,7 +210,7 @@ function yearAwards(s,y){
     const L=(COMPS[home]||[]).map((cp,i)=>({n:compName(cp,s),v:(((s.comps[home]||[])[i]||{}).ysPrev||{})[g]||0,pk:cp.pk,bn:cp.n,imp:cp.imp})).filter(x=>!x.imp&&!pkIs(x,s)&&x.v>0);
     L.push({n:s.company,v:you,you:1});L.sort((a,b)=>b.v-a.v);const top=L[0];if(!top||top.v<(g==='sport'?12:30))return;
     const why=`${carsN(top.v)} за год${L[1]&&L[1].v>0?`, у ${L[1].you?'«'+s.company+'»':L[1].n} — ${fmtN(Math.round(L[1].v))}`:''}`;
-    lines.push(`${KING_SEG[g]} — ${top.you?'«'+s.company+'»':top.n}: ${why.replace(/\.$/,'')}.`);KW[g]=top.you?s.company:top.n;if(top.you)give(g,KING_SEG[g],why);});
+    lines.push(`${kingName82(g)} — ${top.you?'«'+s.company+'»':top.n}: ${why.replace(/\.$/,'')}.`);KW[g]=top.you?s.company:top.n;if(top.you)give(g,kingName82(g),why);});
   // гонщик года и пари по продажам
   const DC=dchFinish(s,y);if(DC){lines.push(`Гонщик года — ${DC.w.n}${DC.w.mq?` (${DC.w.mq})`:''}: ${fmtPts('gp',DC.w.pts)} очков, побед: ${DC.w.w}.`);if(DC.mine){mine.push('гонщик года');fx.dch=until;const dd0=DRIVERS.find(x=>x.id===DC.w.id);
     trophyAdd(s,{kind:'medal',title:`Гонщик ${y} года`,sub:DC.w.n,story:`${DC.w.n} — лучший гонщик ${y} года: ${fmtPts('gp',DC.w.pts)} очков, побед: ${DC.w.w}. Выступал за «${s.company}».`,key:'dch|'+y,y,m:11,img:dd0&&DRIVER_WIKI[dd0.id]?DRIVER_WIKI[dd0.id]:''});}}

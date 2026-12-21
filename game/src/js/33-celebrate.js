@@ -11,7 +11,7 @@ function celebrate(big,sub,icon,kind,opt){opt=opt||{};const aw=opt.award||null,p
   try{if(typeof G!=='undefined'&&G)G.celebT=mi(G);}catch(_){errQuiet(_);}
   try{if(CEL){CEL.el.remove();cancelAnimationFrame(CEL.raf);}}catch(_){errQuiet(_);}
   const el=document.createElement('div');el.className='cel'+(aw?' has-aw':'');
-  const awH=aw?`<i class="aw-i">${awardSVG(aw,{place,w:132,y:aw.y})}</i><b>${esc(big)}</b><em class="aw-cup">${esc(place===1?aw.cup:(place===2?'Серебряная':'Бронзовая')+' медаль · '+aw.cup)}</em>${sub?`<span>${esc(sub)}</span>`:''}<span class="aw-who">${awardByHTML(aw)}<span>${place===1?'Вручает':'Награждает'}: ${esc(aw.by||'')}</span></span>${aw.music&&aw.music.n?`<small class="aw-mus">♪ ${esc(aw.music.n)}</small>`:''}<small class="aw-tap">коснитесь, чтобы закрыть</small>`:'';
+  const awH=aw?`<i class="aw-i">${awardSVG(aw,{place,w:132,y:aw.y})}</i><b>${esc(big)}</b><em class="aw-cup">${esc(place===1?aw.cup:(place===2?'Серебряная':'Бронзовая')+' медаль · '+aw.cup)}</em>${sub?`<span>${esc(sub)}</span>`:''}<span class="aw-who">${awardByHTML(aw)}<span>${place===1?byVerb82(aw.by,'Вручает','Вручают'):byVerb82(aw.by,'Награждает','Награждают')}: ${esc(aw.by||'')}</span></span>${aw.music&&aw.music.n?`<small class="aw-mus">♪ ${esc(aw.music.n)}</small>`:''}<small class="aw-tap">коснитесь, чтобы закрыть</small>`:'';
   el.innerHTML=`<canvas></canvas><div class="cel-t${aw?' cel-aw':''}">${aw?awH:`<i>${icon||'🏆'}</i><b>${esc(big)}</b>${sub?`<span>${esc(sub)}</span>`:''}`}</div>`;
   document.body.appendChild(el);
   try{if(AU.ctx&&AU.on.music){if(aw)auAward(aw,place);else auFanfare(kind||CEL_KIND[icon]||'cup');}auSfx('cheer',1);}catch(_){errQuiet(_);}
