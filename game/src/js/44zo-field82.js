@@ -143,4 +143,4 @@ function champShort82(id,y){return id==='aaa'||id==='champ'?(y>=1979?'CART':y>=1
 // боксы: в сериях и на «Инди» у каждой машины свой бокс (восемь Eagle одной «марки» — восемь команд; с одним боксом на марку они запирали пит-лейн),
 // в гонках на выносливость — по боксу на две машины завода; в «Формуле-1» — как было, на команду
 {const f0=plTeam81;plTeam81=function(c){const k=f0.apply(this,arguments);try{const rc=typeof R!=='undefined'&&R&&R.rc;if(!rc||c.you||c.priv||f1Is82(rc)||!(rc.ser81||rc.id==='indy'||FCL82(rc)))return k;
-    if(!(rc.ser81==='wsc'||FCL82(rc)==='wsc'))return k+'#'+c.num;const i=R.cars.filter(x=>!x.you&&!x.priv&&(x.name||x.label)===(c.name||c.label)).indexOf(c);return k+'#'+(i>>1);}catch(e){errQuiet(e);return k;}};}
+    return rc.ser81==='wsc'||FCL82(rc)==='wsc'?k:k.replace(/#\d+$/,'')+'#'+c.num;}catch(e){errQuiet(e);return k;}};}
