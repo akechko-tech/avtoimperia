@@ -37,3 +37,14 @@ let STEP82=0;
 {const f0=step;step=function(){STEP82++;try{return f0.apply(this,arguments);}finally{STEP82--;}};}
 function fullLine82(md,s){try{if(!s||!s.full82||!md||md.status!=='prod'||isTruck(md))return '';const L=[];for(const c in s.full82){const g=isMoto(md)?segOf(md):segIn80(md,c,s),x=s.full82[c][g];if(x&&x[0]<.97&&((md.demBy&&md.demBy[c])||0)>0)L.push([c,x]);}
   if(!L.length)return '';L.sort((a,b)=>(b[1][1]||0)-(a[1][1]||0));const [c,x]=L[0];return `<p class="small muted">Рынок класса полон: ${esc(COUNTRIES[c].name)}${L.length>1?` и ещё ${L.length-1}`:''} — обычно там берут ${fmtN(x[1])} таких машин в месяц, желающих сверх этого всё меньше. Расти — в других странах и классах.</p>`;}catch(e){errQuiet(e);return '';}}
+/* ---------- выгодная цена спортивной: оба класса ----------
+   «Суперкар» — спортивная дороже двух цен своего класса. Расчёт выгодной цены мерил все цены классом нынешней: стоило ценам вырасти (1974–1975), и модель за
+   $13 700 оказывалась «слишком дорогой спортивной» — помощник ронял её до $6 950, вместо того чтобы поднять на тысячу и остаться среди суперкаров. Замер бота
+   «Ламборгини» — так фирма и разорялась. Теперь считаются обе стороны границы. */
+{const f0=bestPriceFor;bestPriceFor=function(md,s){const r=f0.apply(this,arguments);try{if(!md||md.t!=='t3'||yf(s)<1950||!(md.price>0)||isMoto(md)||isTruck(md)||!(md.id>0))return r;
+  const T=EXO_MIN81*prefP('sport',s.country,s),exo=md.price>=T,P0=md.price,up=x=>Math.ceil(x*1.01/10)*10,alt=exo?Math.floor(Math.min(T*.98,prefP('sport',s.country,s)*1.15)/10)*10:up(T);let r2=null;
+  try{md.price=alt;md._exo81=null;r2=f0.call(this,md,s);}finally{md.price=P0;md._exo81=null;}
+  // цена, которая перешла границу, посчитана не своим классом — ставим на границу
+  const fix=(x,e)=>e?Math.max(x,up(T)):Math.min(x,Math.floor(T*.98/10)*10);let a={...r,price:fix(r.price,exo)};if(!r2||!isFinite(r2.v))return a.price===r.price?r:a;
+  if(r2.v>r.v+Math.max(1,Math.abs(r.v)*.05))return {price:fix(r2.price,!exo),gain:Math.min(9,(r.gain||0)+(r2.v-r.v)/Math.max(Math.abs(r.v),1)),v:r2.v};
+  return a.price===r.price?r:a;}catch(e){errQuiet(e);return r;}};}

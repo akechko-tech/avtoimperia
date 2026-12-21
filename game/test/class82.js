@@ -14,6 +14,8 @@ CK(cls82Soft(100,100,150)===100&&cls82Soft(115,100,150)===115&&cls82Soft(1000,10
 {CK(softLo82(50,48,.35)===50&&softLo82(24,48,.35)>36&&softLo82(24,48,.35)<40,'ниже порога — вдвое дешевле остаётся на пятую часть');}
 {s.pending=[];step();s.pending=[];const h=fullLine82(lava,s),k=s.full82||{};CK(k.jp&&k.jp.moto&&/Рынок класса полон: Япония/.test(h),'на карточке Lava 1: «'+h.replace(/<[^>]+>/g,'')+'»');}
 {s.y=1961;s.m=0;const m=act().find(x=>x.name==='Humber');const y=s.y;s.y=1955;CK(cls82F(s)>0&&matCost(m,s)>0,'1955 год: рынок — уже с пределом, детали — по-прежнему');s.y=1949;CK(cls82F(s)===0,'до 1950 года предела нет');}
+{START1895=false;newGame('custom','it','','normal','Т',{y0:1975});const q=G;q.pending=[];q.rep=60;q.dealers=q.dealers||{};q.dealers.it=60;const T=2*prefP('sport','it',q),m={...autoDesign('exo',q),id:777,name:'М',status:'prod',launched:mi(q)-12,made:500,vol:100,lastSold:50,lastMade:50,price:Math.round(T*.095)*10};q.models=[m];const r=bestPriceFor(m,q);
+  CK(segOf(m)==='sport'&&r.price>=T&&r.price<T*1.6&&m.price===Math.round(T*.095)*10,'суперкар, цена которого отстала от инфляции: '+money(m.price)+' → '+money(r.price)+' — снова суперкар, а не вдвое дешевле');}
 {START1895=false;newGame('custom','in','','normal','Т',{y0:1975});const q=G;q.pending=[];q.m=5;q.age82=0;const h=segAnnual('in','people',q)/12*SEASON[5];const R=mkCountry('in',q,[{...autoDesign('people',q),id:7,status:'prod',launched:mi(q),price:1500,made:0,vol:1000}]);const z=R.segs.people;CK(z.size<=h*3.01,'Индия 1975: рынок может вырасти втрое, не больше — '+(z.size/h).toFixed(2));}
 console.log(bad?'ЕСТЬ ПРОВАЛЫ: ok '+ok+', провалов '+bad:'ВСЁ В ПОРЯДКЕ: ok '+ok+', провалов 0');if(bad)process.exitCode=1;
 `);
