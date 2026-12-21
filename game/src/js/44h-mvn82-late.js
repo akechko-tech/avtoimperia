@@ -17,7 +17,8 @@ const MVN82_REF={
 for(const c in MVN82_REF){REF80[c]=REF80[c]||{};const R=MVN82_REF[c];for(const k of MVN82_G)if(!REF80[c][k])REF80[c][k]=(R[k]||R.mvn).map(r=>({...r,src81:1}));}
 if(typeof TRIM_OF!=='undefined'){TRIM_OF.mvnp=TRIM_OF.mvnp||TRIM_OF.people;TRIM_OF.mvn=TRIM_OF.mvn||TRIM_OF.middle;TRIM_OF.mvnl=TRIM_OF.mvnl||TRIM_OF.lux;}
 if(typeof HM_KIND80!=='undefined')MVN82_G.forEach(g=>{HM_KIND80[g]=HM_KIND80[g]||g;});
-if(typeof KING_SEG!=='undefined'){if(!KING_SEG.mvn)KING_SEG.mvn='Король минивэнов';if(!KING_SEG.mvnp)KING_SEG.mvnp='Король народных минивэнов';if(!KING_SEG.mvnl)KING_SEG.mvnl='Король роскошных минивэнов';}
+// титулы года: без названия класса ход месяца обрывался (yearAwards: «undefined».charAt — замер «Ламборгини» 1963, январь 1967 года)
+if(typeof KING_SEG!=='undefined'){const K={exo:'Король суперкаров',suv:'Король внедорожников',suvp:'Король народных внедорожников',suvl:'Король роскошных внедорожников',mvn:'Король минивэнов',mvnp:'Король народных минивэнов',mvnl:'Король роскошных минивэнов'};for(const k in K)if(!KING_SEG[k])KING_SEG[k]=K[k];for(const g of CARSEG)if(!KING_SEG[g])KING_SEG[g]='Первый в классе «'+((SEG[g]||{}).name||g)+'»';}
 if(typeof SEG_LOC!=='undefined'){const A={mvnp:'в народных минивэнах',mvn:'в минивэнах',mvnl:'в роскошных минивэнах',suvp:'в народных внедорожниках',suv:'во внедорожниках',suvl:'в роскошных внедорожниках',exo:'в суперкарах'};for(const k in A)if(!SEG_LOC[k])SEG_LOC[k]=A[k];}
 /* доля минивэнов в продажах марок: Chrysler (Dodge и Plymouth) — по их продажам (229 тыс. в 1985-м, 403 тыс. в 1988-м, 475 тыс. в 1993-м), Ford — Aerostar
    и Windstar, Chevrolet — Astro и Lumina APV, Toyota — Previa, Nissan — Quest; Renault — Espace и Scénic, Volkswagen — Sharan. Продажи марки целиком — оценка. */
