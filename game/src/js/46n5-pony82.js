@@ -34,7 +34,7 @@ function box82(X,C){C=box82Own(X.S,C);const {M,S,hi,y}=X,col=S.color||'#a8231f',
     ysf=b81Lin([[z0,0.42],[z0+0.12,0.34],[z0+0.5,0.215],[z1-0.45,0.215],[z1-0.1,0.27],[z1,0.33]]),yR=b81Mono([[zRb-0.08,H*0.9],[zRt-0.06,H-0.016],[(zRt+zWt)/2,H],[zWt+0.02,H-0.02],[zWb+0.06,H*0.9]]);
   const W=[[-t,r,zF,r,tw,true],[t,r,zF,r,tw,true],[-t,r,zR,r,tw,false],[t,r,zR,r,tw,false]],lx=C.nl===2?hw*0.74:hw*0.79,ly=nose-0.115;
   if(!hi)return s80Lo(X,{wn:'disc',z0,z1,zWb,zRb,hw:hwf,ys:ysf,yt,wheels:W,arch:[[zF,r,r*1.95],[zR,r,r*1.95]],cab:{zWb,zWt,zRt,zRb,roof:roofC,tum:0.86,yR},lamps:[[-lx,ly,z1-0.02,0.085],[lx,ly,z1-0.02,0.085]],tail:[hw*0.7,tailY-0.17],
-    drv:{x:sx,y:0.28,z:-0.28+iz,hz:0.16+iz,hy:0.76,sx,sy:0.78,sz:0.2+iz,sr:0.19,st:0.7,rec:[0.95,0.2]},eye:[sx,H-0.24,-0.22+iz],len:[z0-0.05,z1+0.05],track:t*2});
+    drv:{x:sx,y:0.28,z:-0.28+iz,hz:0.16+iz,hy:0.76,sx,sy:0.78,sz:0.2+iz,sr:0.19,st:0.7,rec:[0.95,0.2]},eye:[sx,H-0.24,-0.22+iz],len:[z0-0.05,z1+0.05],track:t*2,sq:1,grl:C.grl==='none'?null:[C.grl==='wide'?hw*0.66:C.grl==='tall'?hw*0.27:hw*0.56,nose-(C.grl==='tall'?0.26:0.2),nose-0.05],bmp:race&&C.bu!=='body'?null:{ys:[nose-0.28,tailY-0.36],c:C.bu==='chrome'?bright:C.bu==='body'&&!C.hatch?shade(col,-0.04):blk,m:C.bu==='chrome'?'chrome':'paint'}});
   const bmp=(z,a,b,c,d)=>b81ss(a,b,z)*(1-b81ss(c,d,z));
   const Sh=b81Shell(M,{z0,z1,zN:z1-0.3,zT:z0+0.3,col,n:5.2,tuck:0.085,sL:0.38,N:40,endK0:0.8,endK1:0.8,
     peak:(z,xr)=>0.017*Math.exp(-Math.pow((xr-0.9)/0.09,2))*bmp(z,z0+0.03,z0+0.3,z1-0.3,z1-0.02)+(cok*0.028)*Math.exp(-Math.pow((xr-0.84)/0.15,2))*bmp(z,zR-0.6,zR-0.1,zR+0.2,zR+0.8)+0.012*(1-b81ss(0.42,0.5,xr))*bmp(z,zWb-0.05,zWb+0.2,zF+0.2,z1-0.15),

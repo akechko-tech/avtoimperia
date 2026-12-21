@@ -18,6 +18,7 @@
         'bridge' мост с рекламой над дорогой (txt)   'stand' трибуна 16 м (v 0–3 — по году, full 0–1)   'score' табло   'tv' вышка телекамеры
         'med' медпункт с машиной   'podium' подиум   'heli' вертолётная площадка   'crane' кран-эвакуатор   'tower' башня дирекции
         'marker' знак расстояния до поворота (txt: '100')
+        'sc' машина безопасности (v:'med' — медицинская; v:'pace' — пейс-кар, сам на овалах и в США) — 49m4-safety82.js; стоит вдоль дороги носом по ходу
    Марок нет: на щитах — «бензин», «шины», «масло», «свечи» на языке страны (решение П-3 автора ждём). */
 const DR82={RAIL:[168,172,176],STRAW:[203,176,106],TYRE:[34,33,32],CONC:[186,183,175]};
 const dr82Era=y=>y<1930?0:y<1960?1:y<1972?2:y<1990?3:4;
@@ -78,7 +79,7 @@ const DR82_RUN={
         // стопка: у каждой шины протектор темнее шва — рисунок виден издалека
         for(let t=0;t<hN;t++){const y0=t*th,y1=y0+th*0.86,rr=rad,cc=mark&&!belt?(t%2?mark:cMul(mark,0.9)):cMul(DR82.TYRE,0.85+0.35*((t*5+k*3)%4)/4);
           mb.poly([[c[0]+u[0]*rr,c[1]+y0,c[2]+u[1]*rr],[c[0]+v[0]*rr,c[1]+y0,c[2]+v[1]*rr],[c[0]+v[0]*rr,c[1]+y1,c[2]+v[1]*rr],[c[0]+u[0]*rr,c[1]+y1,c[2]+u[1]*rr]],nm,cc,MID.tyre);if(q.eco)t=hN;}}
-      const cap=[];for(let m=0;m<6;m++){const a=a0+(m+0.5)/6*6.2832;cap.push([c[0]+Math.cos(a)*rad,c[1]+h1-0.03,c[2]+Math.sin(a)*rad]);}mb.poly(cap,[0,1,0],mark&&!belt?mark:cMul(DR82.TYRE,1.25),MID.tyre);
+      const cap=[];for(let m=0;m<6;m++){const a=a0+(m+0.5)/6*6.2832;cap.push([c[0]+Math.cos(a)*rad,c[1]+h1-0.03,c[2]+Math.sin(a)*rad]);}mb.poly(cap,[0,1,0],cMul(DR82.TYRE,1.05),MID.tyre);/* 0.82: верх стопки — резина и у крашеных шин: краска только сбоку */
       if(w===0||!q.eco){const hole=[];for(let m=0;m<4;m++){const a=a0+(m+0.5)/4*6.2832;hole.push([c[0]+Math.cos(a)*rad*0.5,c[1]+h1-0.02,c[2]+Math.sin(a)*rad*0.5]);}mb.poly(hole,[0,1,0],[12,12,12],MID.matte);}}
     if(belt){const cc=r.c?(Array.isArray(r.c)?r.c:[r.c]).map(dr82Hex):[[46,46,48]],n=Math.max(1,Math.round(S.L/2));for(let k=0;k<n;k++)dr82Face(mb,S,k/n,(k+1)/n,[-0.02,0.04],[-0.02,Hh+0.04],S.inn,cc[(j*n+k)%cc.length],MID.tyre);
       dr82Face(mb,S,0,1,[-0.02,Hh+0.04],[rows*D*0.45,Hh+0.05],[0,1,0],[52,51,50],MID.tyre);}},
@@ -191,7 +192,7 @@ DR82_IT.marker=(m)=>{dr82R(m,[0,0,0],[0,0.6,0],0.06,'#5a5e64');dr82B(m,0.03,0.5,
 function dr82StandV(y){return y<1960?0:y<1972?1:y<1990?2:3;}
 function dr82Item(mb,it,peo,q){const T=R3.T,i=it.i,off=it.off||0,side=off>0?1:-1,t=T.T[i],ry=Math.atan2(t[0],t[1]),e=dr82Era(q.y);
   if(it.k==='lights'){dr82Lights(mb,i,e,peo,it.off,it.gap);return;}if(it.k==='bridge'){dr82Bridge(mb,i,it,e);return;}
-  const f=DR82_IT[it.k];if(!f)return;const v=it.k==='stand'?(it.v!==undefined?it.v:dr82StandV(q.y)):it.v||0,P=proto('dr82|'+it.k+'|'+(it.k==='stand'?v:e),m=>f(m,e,null,v));
+  const f=DR82_IT[it.k];if(!f)return;const v=it.k==='stand'?(it.v!==undefined?it.v:dr82StandV(q.y)):it.k==='sc'?dr82ScV(it,q.y,side):it.v||0,P=proto('dr82|'+it.k+'|'+(it.k==='stand'||it.k==='sc'?v:e),m=>f(m,e,null,v));
   // трибуна и башня стоят на своём основании: по самой низкой точке земли под ними
   const hw=it.k==='stand'?6:0;let y=groundAt(i,off);const face=side>0?ry:ry+Math.PI;if(hw){const a=groundAt(i,off-side*hw),b=groundAt(i,off+side*hw);y=Math.max(y,a);if(b<y-0.3||true){const o=side*(Math.abs(off)),p=dr82P(i,o,0,0);const lo=Math.min(a,b,y);if(y-lo>0.15)pBox(mb,p[0],lo-0.4,p[2],DR82_ST[v].rows*DR82_ST[v].st/2,y-lo+0.42,8,'#a8a49a',MID.stone,face);}}
   // лицом к дороге: ось +x модели — к полотну
@@ -199,8 +200,8 @@ function dr82Item(mb,it,peo,q){const T=R3.T,i=it.i,off=it.off||0,side=off>0?1:-1
   if(P.people&&R3.atlas&&R3.atlas.crowd.length){const full=it.full!==undefined?it.full:0.42;P.people.forEach(p=>{if(it.k==='stand'&&rnd()>full)return;const w=r3dXf(X,p);peo.push([w[0],w[1]+0.03,w[2],R3.atlas.crowd[Math.floor(rnd()*R3.atlas.crowd.length)],0.95+rnd()*0.1,rnd()<0.25,faceRoad(i,w[0],w[2],rnd)]);});}
   if(it.k==='post'&&R3.atlas&&R3.atlas.marsh.length){const w=r3dXf(X,[e?-0.1:0,0,e?0.4:0]),s=R3.atlas.marsh[0];peo.push([w[0],w[1],w[2],s,1,s.anim,faceRoad(i,w[0],w[2],rnd)]);}
   if(P.adAt){const A=P.adAt;const N=A.n||3;for(let k=0;k<N;k++){const s=A.n?dr82AdBig(it.v||0):dr82AdLabel(i+k*3+1),z0=-A.z+k*A.z*2/N+(A.n?0:0.1),z1=z0+A.z*2/N-(A.n?0:0.2);if(s)r3dSignQuad(s,r3dXf(X,[A.x,A.y0,z0]),r3dXf(X,[A.x,A.y0,z1]),r3dXf(X,[A.x,A.y1,z0]),nw([1,0,0]));}}
-  if(P.label){const L=P.label,tx=String(it.txt||(it.k==='podium'?'1 · 2 · 3':'100')),s=r3dLabel('dr82t|'+tx,Math.min(384,64+tx.length*22),96,(g,w,h)=>{g.fillStyle='#f1ece0';g.fillRect(0,0,w,h);g.fillStyle='#15161a';let fs=72;const F=()=>{g.font='bold '+fs+'px "Arial Black",Impact,sans-serif';};F();while(g.measureText(tx).width>w*0.92&&fs>14){fs-=2;F();}g.textAlign='center';g.textBaseline='middle';g.fillText(tx,w/2,h*0.54);});
-    if(s)r3dSignQuad(s,r3dXf(X,[L.x,L.y0,-L.z]),r3dXf(X,[L.x,L.y0,L.z]),r3dXf(X,[L.x,L.y1,-L.z]),nw([1,0,0]));}}
+  if(P.label){const L=P.label,tx=String(it.txt||P.tx||(it.k==='podium'?'1 · 2 · 3':'100')),s=r3dLabel('dr82t|'+tx,Math.min(384,64+tx.length*22),96,(g,w,h)=>{g.fillStyle='#f1ece0';g.fillRect(0,0,w,h);g.fillStyle='#15161a';let fs=72;const F=()=>{g.font='bold '+fs+'px "Arial Black",Impact,sans-serif';};F();while(g.measureText(tx).width>w*0.92&&fs>14){fs-=2;F();}g.textAlign='center';g.textBaseline='middle';g.fillText(tx,w/2,h*0.54);});
+    if(s)r3dSignQuad(s,r3dXf(X,[L.x,L.y0,(L.cz||0)-L.z]),r3dXf(X,[L.x,L.y0,(L.cz||0)+L.z]),r3dXf(X,[L.x,L.y1,(L.cz||0)-L.z]),nw([1,0,0]));}}
 // ферма над дорогой: опоры за краем полотна, низ не ниже clear
 function dr82Span(mb,i,clear,H,gap,col){const T=R3.T,p=T.pts[i],n=T.N[i],t=T.T[i],W=T.W,pit=sd=>T.pit&&T.pit.sd===sd?Math.max(T.pitX?T.pitX[i]:0,T.pitFlat?T.pitFlat[i]:0):0,o=sd=>sd*(W/2+gap+pit(sd)),y0=p[1]+clear,P=(f,dy,dz)=>{const a=o(1)+(o(-1)-o(1))*f;return [p[0]+n[0]*a+t[0]*dz,y0+dy,p[2]+n[1]*a+t[1]*dz];};
   for(const sd of [1,-1])for(const dz of [-0.5,0.5]){const f=sd>0?0:1,a=P(f,H,dz),g=groundAt(i,o(sd));mb.rod([a[0],g-0.2,a[2]],a,0.2,hex2rgb(col),MID.matte);}

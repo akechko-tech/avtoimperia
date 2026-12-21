@@ -34,4 +34,7 @@ require('./harness.js')(`{
   delete T.dress82;const m0=new MB();dr82Chunk([{i:0},{i:1}],m0);CK(m0.n===0,'нет описания — нет оборудования');
   // марок нет: слова на щитах — только общие
   CK(Object.values(DR82_ADS).flat().concat(DR82_EN).every(w=>!/castrol|shell|dunlop|esso|marlboro|goodyear|pirelli|agip|elf|total/i.test(w)),'на щитах нет настоящих марок');
+  // машина безопасности, пейс-кар, медицинская — по годам: строится, стоит на земле, с маяком, надпись у борта
+  for(const k of ['pace','sc','med'])for(const y of [1912,1935,1955,1966,1974,1984,1995])for(const sd of [1,-1]){const m=new MB();let e='';try{DR82_IT.sc(m,2,null,k+'|'+y+'|'+sd);}catch(x){e=x.message;}
+    CK(!e&&m.n>300&&m.n<14000,'sc '+k+' '+y+' '+sd+': строится, вершин '+m.n+' '+e);if(y>=1946)CK(m.label&&m.tx&&m.label.x>0.6&&m.label.x<1.1,'sc '+k+' '+y+': надпись '+m.tx+' у борта '+(m.label&&m.label.x.toFixed(2)));}
   console.log('dress82look: '+ok+' ok, '+bad+' fail');if(bad)process.exitCode=1;}`);
