@@ -20272,6 +20272,18 @@ OWN_MEAS.e.push(['мощность',x=>typeof G!=='undefined'&&G&&G.y>=AGE82.y0?
 const HPCAP82={};
 function hpCap82(t){const y=Math.floor(t);if(HPCAP82[y])return HPCAP82[y];let m=0;ENGINES.forEach(e=>{if(!e.moto&&!e.own&&!e.heavy&&!e.race&&!e.tri81&&(e.y||1895)<=y+10)m=Math.max(m,e.hp);});return HPCAP82[y]=Math.round(m*1.05);}
 {const f0=engineHp;engineHp=function(e,md){const h=f0.apply(this,arguments);if(!e||e.moto||e.heavy||!(h>0)||typeof G==='undefined'||!G||!(G.y>=AGE82.y0))return h;if(!(e.own||h>e.hp))return h;const c=hpCap82(yf(G));return h>c?Math.max(c,Math.min(h,e.own?0:e.hp)):h;};}
+/* ---------- тяжёлый грузовик: детали ----------
+   Замер бота «Ламборгини» 1963–1980 (помощник): к 1980 году малая фирма богатела не на машинах, а на седельных тягачах — 4–5 тыс. в год по $19 тыс. при
+   себестоимости $5–8 тыс. Тягач в игре собирался из легковых и средних узлов: детали — 33–36 % цены (1979–1990), у массовой легковой — 60–80 %.
+   Теперь у машин от 12 тонн груза детали не дешевле 58 % обычной цены такого грузовика (мосты, рама, дизель, шины — покупные). С 1961 года, входит до 1966-го.
+   Доля — оценка: валовая прибыль изготовителей тяжёлых грузовиков — 10–20 % выручки. */
+const HEAVY82={pay:12,k:.58,k1:.5};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
+{const f0=matCost;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
+/* ---------- заказы выставки — по спросу и цене ----------
+   Тот же замер: 60 % выручки давали «Покупатели выставки» — по 1 300–1 800 грузовиков с каждого салона по любой цене: число заказов считалось от
+   размера рынка страны, а цена в нём не участвовала. Теперь салон показывает машину всем покупателям страны: заказов — не больше их месячного спроса
+   по нынешней цене (при полной сети дилеров) × размер стенда и вес салона. С 1946 года. */
+function showDem82(s,md,c,fx,w){try{if(yf(s)<1946)return 1e9;const D=mkCountry(c,s,[md],null,null,1).by[md.id]||0;return Math.max(1,Math.round(D*.6*(fx||1)*(w||3)/3));}catch(e){errQuiet(e);return 1e9;}}
 
 /* ================= ВЫСТАВКИ: стенд за деньги — репутация, заказы, дилеры, медали ================= */
 // Настоящие выставки эпохи: даты, места и цифры — по истории Парижского салона, IAA, SMMT, Нью-Йоркской выставки и спискам
@@ -20372,7 +20384,7 @@ function showRun(s,sh,e){e.done=1;const H=SHOW_HOST[sh.h],c=H.c,home=c===s.count
   // репутация растёт понемногу и тем медленнее, чем она выше; интерес покупателей — на полгода
   rep=0.6*fx*H.w/3*(s.rep<55?1:s.rep<70?0.5:0.2);if(s.showRepY===s.y)rep*=0.25;else s.showRepY=s.y;u=0.08*fx*H.w/3*(proto?1.2:1)*clamp(S,0.6,1.4);
   if(!proto&&md.status==='prod'){const mk=s.last&&s.last.mk&&s.last.mk[c],size=mk&&mk.size?mk.size:SEGK.reduce((a,g)=>a+mkCountry(c,s,[]).segs[g].inc,0);
-    orders=Math.round(0.4*Math.pow(Math.max(1,size),0.7)*fx*S*S*(home?1:0.5)*H.w/3);orders=Math.min(orders,Math.max(8,Math.round((md.vol||md.fc||4)*(tier===3?5:3))));
+    orders=Math.round(0.4*Math.pow(Math.max(1,size),0.7)*fx*S*S*(home?1:0.5)*H.w/3);orders=Math.min(orders,Math.max(8,Math.round((md.vol||md.fc||4)*(tier===3?5:3))));if(typeof showDem82==='function')orders=Math.min(orders,showDem82(s,md,c,fx,H.w));/* 0.82 (82.12): не больше, чем захотят купить по этой цене */
     if(orders>=2&&(s.orders||[]).length<5){s.orders=s.orders||[];s.orders.push({id:'show-'+sh.id,md:md.id,n:orders,left:orders,price:md.price,due:mi(s)+5,who:'Покупатели выставки: '+SHOW_HOST[sh.h].name,start:mi(s)});
       out.push(`Подписано ${fmtN(orders)} ${pluralT(orders,'твёрдый заказ','твёрдых заказа','твёрдых заказов')} на «${md.name}» по ${money(md.price)} — поставка за 5 месяцев сверх плана.`);}else orders=0;}
   if(proto)out.push(`Прототип «${md.name}» собрал толпу: покупатели ждут начала продаж.`);
@@ -43947,7 +43959,7 @@ function formRePreview82(s){const F=formulaAt(s.y),car=formulaCar(s),g=newGen82(
 /* ---------- в расчёт машины ---------- */
 // 5. ПРЕДЕЛЫ УЗЛОВ (82.27 п. 4): сцепление — не больше чем на 5 % лучше соперников года, замедление — на 6 %, КПД передачи — не выше 97,5 % (carBase)
 const FTOP82={};function formTop82(y){if(FTOP82[y])return FTOP82[y];try{const st=carBase(rkbRefMd80(y),3,y);return FTOP82[y]={grip:st.grip,brk:st.brk};}catch(e){return null;}}
-{const f0=rkbPreview80;rkbPreview80=function(s,k){const P=f0.apply(this,arguments);try{if(P&&!P.why&&s.y>=1961&&(k==='g'||k==='k'||k==='w')){const a=rkbStats80(s),b=rkbWith80(s,k,1,()=>rkbStats80(s));if(a&&b&&Math.abs(a.grip-b.grip)<1e-6&&Math.abs(a.brk-b.brk)<1e-6&&Math.abs(a.fx.eff-b.fx.eff)<1e-6&&a.fx.car-b.fx.car<0.5)P.why=`предел техники ${s.y} года — лучше уже не сделать`;}}catch(e){errQuiet(e);}return P;};}
+{const f0=rkbPreview80;rkbPreview80=function(s,k){const P=f0.apply(this,arguments);try{if(P&&!P.why&&s.y>=1961&&(k==='g'||k==='k'||k==='w')){const a=rkbStats80(s),b=rkbWith80(s,k,1,()=>rkbStats80(s));if(a&&b&&Math.abs(a.grip-b.grip)<1e-6&&Math.abs(a.brk-b.brk)<1e-6&&Math.abs(a.fx.eff-b.fx.eff)<1e-6&&a.fx.car-b.fx.car<0.5){const g=carGen82(formulaCar(s)),old=k==='w'&&s.y>=1968&&FGEN82.some(q=>q.y>g&&q.y<=s.y);P.why=old?`потолок шин для машины ${g} года — дальше только новая машина`:`потолок ${({w:'шин',k:'тормозов'})[k]||'передачи'} ${s.y} года — лучше уже не сделать`;}}}catch(e){errQuiet(e);}return P;};}
 {const f0=rkbK80;rkbK80=function(md,y){const o=f0.apply(this,arguments);if(!o)return o;try{const s=G,car=formulaCar(s,y);if(y>=1961)o.cap82=clamp(.9+(o.hp-1)*.5,.9,1.02);
       if(!o.hpAbs){const E=formEng82(s,md,y);if(E&&E.bad){o.hp*=Math.pow(E.k,.6);}}   // меньше литров — выше обороты: мощность падает слабее объёма
       let gk=1;if(y>=1968){const F=formulaAt(y),g=FGEN82.find(q=>q.y>F.y&&q.y<=y&&carGen82(car)<q.y);if(g){gk=(1+aeroGrip(3,g.y))/(1+aeroGrip(3,y));o.grip*=gk;}}
@@ -66385,7 +66397,7 @@ const ACT={
   pick:d=>{draft[d.k]=d.v;
     // спортивное оснащение — только на открытом кузове: закрытый кузов переводит машину в люкс, спорт — ставит родстер
     // 0.60, правки 28.11: не молча — заметка в конструкторе говорит, что сменилось и почему; родстер — самый новый открытый кузов
-    if(d.k==='b'&&draft.t==='t3'&&!sportBody82(d.v)){draft.t='t2';dNote={txt:`⚠️ Спортивная отделка — для открытых кузовов${G.y>=1955?' и спортивных купе':''}. С этим кузовом машина идёт в класс «Люкс»; для спортивной выберите ${G.y>=1955?'родстер или купе':'открытый кузов'}.`,sig:dSig(draft)};}
+    if(d.k==='b'&&draft.t==='t3'&&!sportBody82(d.v)){draft.t='t2';dNote={txt:`⚠️ Спортивная отделка — только для открытых кузовов${G.y>=1955?' и спортивных купе':''}. С этим кузовом машина идёт в класс «Люкс»; для спортивной выберите ${G.y>=1955?'родстер или купе':'открытый кузов'}.`,sig:dSig(draft)};}
     if(d.k==='t'&&d.v==='t3'&&!sportBody82(draft.b)){const b=unlockedP(BODIES,G).filter(x=>sportBody82(x.id)).sort((a,c)=>a.y-c.y);const nb=b[b.length-1]||{id:'b1',name:'открытый'};draft.b=nb.id;
       dNote={txt:`⚠️ Спортивная отделка — только для открытых кузовов: кузов сменён на «${esc(byId(BODIES,nb.id)?byId(BODIES,nb.id).name:nb.name)}».`,sig:dSig(draft)};}
     // 0.80: оснащение «Малолитражка» — только на маленьком кузове: большой кузов переводит машину в народный класс, а выбор оснащения ставит маленький кузов
