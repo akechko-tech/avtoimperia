@@ -43,7 +43,8 @@ function fullLine82(md,s){try{if(!s||!s.full82||!md||md.status!=='prod'||isTruck
    «Ламборгини» — так фирма и разорялась. Теперь считаются обе стороны границы. */
 {const f0=bestPriceFor;bestPriceFor=function(md,s){const r=f0.apply(this,arguments);try{if(!md||md.t!=='t3'||yf(s)<1950||!(md.price>0)||isMoto(md)||isTruck(md)||!(md.id>0))return r;
   const T=EXO_MIN81*prefP('sport',s.country,s),exo=md.price>=T,P0=md.price,up=x=>Math.ceil(x*1.01/10)*10,alt=exo?Math.floor(Math.min(T*.98,prefP('sport',s.country,s)*1.15)/10)*10:up(T);let r2=null;
-  try{md.price=alt;md._exo81=null;r2=f0.call(this,md,s);}finally{md.price=P0;md._exo81=null;}
+  const M0=MEMO82.on&&MEMO82.m instanceof Map?MEMO82.m:null;   // другой класс — своя память подбора (62z-memo82.js)
+  try{if(M0)MEMO82.m=new Map();md.price=alt;md._exo81=null;r2=f0.call(this,md,s);}finally{if(M0)MEMO82.m=M0;md.price=P0;md._exo81=null;}
   // цена, которая перешла границу, посчитана не своим классом — ставим на границу
   const fix=(x,e)=>e?Math.max(x,up(T)):Math.min(x,Math.floor(T*.98/10)*10);let a={...r,price:fix(r.price,exo)};if(!r2||!isFinite(r2.v))return a.price===r.price?r:a;
   if(r2.v>r.v+Math.max(1,Math.abs(r.v)*.05))return {price:fix(r2.price,!exo),gain:Math.min(9,(r.gain||0)+(r2.v-r.v)/Math.max(Math.abs(r.v),1)),v:r2.v};
