@@ -1271,7 +1271,7 @@ details.more81[open]>summary{display:none}
 .sess82{position:fixed;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top,0px));z-index:12;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--panel);border:1px solid var(--brass);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .sess82 span{flex:1}
 /* 0.82 (82.13): строка музыки в главном меню */
-.mus82{display:block;margin:12px auto 0;padding:8px 14px;background:rgba(13,33,54,.55);border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--text);cursor:pointer;max-width:100%}
+.mus82{display:block;margin:12px auto 0;padding:8px 14px;background:rgba(13,33,54,.55);border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--text);cursor:pointer;max-width:100%;height:35px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* в одну строку: на первом касании строка росла и сдвигала кнопки из-под пальца */
 .mus82.wait{border-color:var(--brass);color:var(--brass)}
 /* 0.82 (82.9): «Графика упрощена» — плашкой, а не поперёк дороги */
 .low82{position:absolute;left:50%;top:calc(60px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:29;pointer-events:none;background:rgba(10,26,43,.78);border-radius:99px;padding:4px 11px;font-size:11px;color:var(--muted);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}

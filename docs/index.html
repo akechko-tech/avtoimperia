@@ -1292,7 +1292,7 @@ details.more81[open]>summary{display:none}
 .sess82{position:fixed;left:50%;transform:translateX(-50%);top:calc(74px + env(safe-area-inset-top,0px));z-index:12;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--panel);border:1px solid var(--brass);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .sess82 span{flex:1}
 /* 0.82 (82.13): строка музыки в главном меню */
-.mus82{display:block;margin:12px auto 0;padding:8px 14px;background:rgba(13,33,54,.55);border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--text);cursor:pointer;max-width:100%}
+.mus82{display:block;margin:12px auto 0;padding:8px 14px;background:rgba(13,33,54,.55);border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--text);cursor:pointer;max-width:100%;height:35px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* в одну строку: на первом касании строка росла и сдвигала кнопки из-под пальца */
 .mus82.wait{border-color:var(--brass);color:var(--brass)}
 /* 0.82 (82.9): «Графика упрощена» — плашкой, а не поперёк дороги */
 .low82{position:absolute;left:50%;top:calc(60px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:29;pointer-events:none;background:rgba(10,26,43,.78);border-radius:99px;padding:4px 11px;font-size:11px;color:var(--muted);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
@@ -6856,6 +6856,14 @@ GEARBOX.push({id:'mt49',name:'Две передачи, сцепление в п�
 CHASSIS.push({id:'mf49',name:'Рама из штампованного швеллера (Honda Dream D)',y:1949,max:8,q:7,c:22,kg:30,ride:1.05,wb:1.26,cx:0.42,moto:1,
   note:'Honda Dream D (1949): рама из штампованной стали — меньше сварки и одинаковая от машины к машине; не ломалась на плохих дорогах, как трубчатые.'});
 
+/* 0.82 (82.12): два грузовых кузова послевоенных лет. До этого в 1980 году полторы тонны возили на кузове 1910 года, а средних грузовиков не было вовсе.
+   Паспорта — research/0.82/econ/truck-market82.tsv: Isuzu Elf (август 1959 года, 2 т, кабина над мотором, 60 л. с.; в снаряжении 1 490 кг),
+   Mercedes-Benz L 322 (1959, позже L 1113; 6–7,7 т, 110–130 л. с.). Цены кузовов — оценка. */
+BODIES.push({id:'b93',name:'Лёгкий грузовик 2 т',y:1959,q:26,c:300,kg:620,cd:1.85,cg:0.92,cx:1.1,truck:true,seats:3,pay:2,comf:1.2,
+  note:'Isuzu Elf (август 1959 года): две тонны и кабина над мотором — короткая машина для города. Так же строили OM Lupetto и Mercedes-Benz L 319'},
+ {id:'b94',name:'Грузовик 7 т',y:1959,q:34,c:980,kg:2600,cd:2.35,cg:1.0,cx:1.5,truck:true,seats:2,pay:7,comf:1.15,
+  note:'Mercedes-Benz L 322 (1959), потом L 1113: шесть-семь тонн и дизель в 110–130 сил — главный грузовик между соседними городами'});
+
 /* ================= MODEL ================= */
 let G=null,tab='plant',draft=null,auto=null;
 const T=s=>(s.y-1895)+s.m/12;
@@ -8078,19 +8086,20 @@ function truckMarket(R,c,s,ms,pr,K,u0){
   const sh=truckUseSh(c,s),bk0=brandK(c,'truck',s),kR=K('truck'),pwT=pwOf(s,c,'truck');
   // 0.51, этап 5: и здесь выбор внутри работы — между марками, а потом «мотор или лошадь»; M — перевес марок-соперников над своей историей
   const MU=nestMu(s),MT=R.kap?1:firmTerms(s,c,'truck').M,MF=R.kap||typeof farmMult!=='function'?1:farmMult(s,c),iMU=1/MU,sB=kR*iMU+(bk0-kR)*(NEST_TH+(1-NEST_TH)*iMU);
+  const tkL=!R.kap&&typeof trkLift82==='function'?trkLift82(c,s):0;   // 0.82: поправка силы рынка грузовиков — не для тракторов и армии (17j-truck82.js)
   // пробная машина (подбор силы конкурентов): как прежде — одно сравнение по качеству и цене
   const Uold=(q,P,fair)=>u0-0.5+TQ*Math.log(q/QG.truck)-4*Math.log(P/fair);
   const ex={};ms.forEach(md=>{if(!md.probe)ex[md.id]=modelExtras(md,c,s);});R.byU=R.byU||{};
   for(const u of TUSE){const own=!!TRUCK_USE[u].own,pu=own?jobOwnPool(u,c,s):pool*sh[u],Z=z.uses[u]={pool:pu,riv:0,you:0};if(pu<=0)continue;
     const ref=truckRef(u,s.y,c),Pref=PT*payK(ref),cR=truckCost(ref,u,c,s,Pref).cpk,cRp=truckCost(ref,u,c,s,Pref*pwT).cpk,bp=TRUCK_USE[u].bp;
     const farm=own&&TRUCK_USE[u].grp==='farm',FZ=farm?(R.farm=R.farm||{riv:0,rev:0,h:0,hrev:0,you:0}):null;   // 0.51, этап 5б: в тракторах у соперника тоже фирма (17d-firms2.js)
-    const lu=u0-0.5-BTC*Math.log(cRp/cR)-bp*Math.log(pwT)+kR,M=own?(farm?MF:1):MT,lr=lu*iMU+Math.log(M),Tn=Math.exp(MU*lr);let m=-1e9;
+    const lu=u0-0.5-BTC*Math.log(cRp/cR)-bp*Math.log(pwT)+kR-(own?tkL:0),M=own?(farm?MF:1):MT,lr=lu*iMU+Math.log(M),Tn=Math.exp(MU*lr);let m=-1e9;
     const L=ms.filter(md=>jobFits(u,md)&&(typeof trGate!=='function'||trGate(md,u,c,s))).map(md=>{let v;if(md.probe)v=Uold(md.probe.q,md.probe.P,md.probe.fair||PT)*iMU+md.probe.e;
       else{const P=pr(md),cp=truckCost(md,u,c,s,P).cpk,dp=-bp*Math.log(P/Pref),vq=-BTC*Math.log(cp/cR)+TQ*truckSoft(md,ref,s.y);v=(u0-0.5+vq+dp)*iMU+ex[md.id]+(typeof trU==='function'?trU(md,u,c,s):0);   // 0.51, этап 6: свидетельства ведомств
         if(!own){const ed=vq+dp+ex[md.id];if(z.edge==null||ed>z.edge){z.edge=ed;z.edgeP=dp;z.edgeQ=vq;z.edgeB=ex[md.id];}}
         else if(farm){const ed=vq+dp+ex[md.id];if(FZ.edge==null||ed>FZ.edge){FZ.edge=ed;FZ.edgeP=dp;FZ.edgeQ=vq;FZ.edgeB=ex[md.id];}}}
       v=v/LAM;if(v>m)m=v;return {md,v};});
-    let Tp=Tn,p=0,zs=0;if(L.length){zs=L.reduce((a,x)=>a+Math.exp(x.v-m),0);const la=sB+LAM*(Math.log(zs)+m),mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);}
+    let Tp=Tn,p=0,zs=0;if(L.length){zs=L.reduce((a,x)=>a+Math.exp(x.v-m),0);const la=sB-(own?tkL*iMU:0)+LAM*(Math.log(zs)+m),mm=Math.max(lr,la),ls=mm+Math.log(Math.exp(lr-mm)+Math.exp(la-mm));Tp=Math.exp(MU*ls);p=Math.exp(la-ls);}
     const dr=1+Tp,du=1+Tn,ri=pu*(R.rho*Tp*(1-p)/dr+(1-R.rho)*Tn/du);Z.riv=ri;
     if(farm){const T1=Math.exp(lu),h=pu*T1/(1+T1);FZ.riv+=ri;FZ.rev+=ri*Pref;FZ.h+=h;FZ.hrev+=h*Pref;}   // h — сколько соперники продали бы без игрока и без своих ходов
     // свой пул (тракторы, армия): соперники — не марки из таблицы грузовиков, а «остальной мир» (16-world.js: в мир, но без имени)
@@ -20273,8 +20282,11 @@ function ageTerms82(md,s){const g=segOf(md),L=[];if(isTruck(md)||isMoto(md))retu
 const SPORT_B82=new Set(['b71','b73','b81']);
 function sportBody82(id){if(bodyOpen(id))return true;const y=typeof G!=='undefined'&&G?G.y:0;if(y<1955)return false;const b=typeof BODIES!=='undefined'?byId(BODIES,id):null;if(!b||b.truck||b.moto||b.kind)return false;if(b.sport82||SPORT_B82.has(id))return true;try{return SPORT_B82.has(bodyRoot(id));}catch(e){return false;}}
 // подбор: «Среднему», «Люксу» и «Спортивному» — не микролитражный кузов, «Люксу» — не хэтчбек и не компактный седан
+const KB82_NEW=new Set(['people','middle','lux','sport','exo']);
 const NOLUX82=new Set(['b70','b71','b72','b84','b91','b34','b41']);
-{const f0=kindBodyOk;kindBodyOk=function(kind,b){const v=f0.apply(this,arguments);if(!v||!AUTO_KB82||typeof G==='undefined'||!G||G.y<1961||!b||b.truck||b.moto)return v;if((kind==='middle'||kind==='lux'||kind==='sport')&&(b.mini||b.id==='b75'||b.id==='b31'))return false;if(kind==='lux'&&NOLUX82.has(b.id))return false;return v;};}
+{const f0=kindBodyOk;kindBodyOk=function(kind,b){const v=f0.apply(this,arguments);if(!v||!AUTO_KB82||typeof G==='undefined'||!G||G.y<1948||!b||b.truck||b.moto)return v;
+  if(b.y<1930&&KB82_NEW.has(kind))return false;if(kind==='exo'&&!sportBody82(b.id))return false;if(kind==='people'&&b.id==='b31'&&G.y>=1955)return false;   // после войны — не «коуч» 1922 года и не двухместный 1885-го; суперкар — не на кузове микролитражки
+  if(G.y<1961)return v;if((kind==='middle'||kind==='lux'||kind==='sport')&&(b.mini||b.id==='b75'||b.id==='b31'))return false;if(kind==='lux'&&NOLUX82.has(b.id))return false;return v;};}
 /* ---------- рестайлинг ---------- */
 function restyleWhy82(s,md){if(!md||md.status!=='prod')return 'модель не в выпуске';if(isMoto(md)||isTruck(md))return 'рестайлинг — у легковых';if(yf(s)<1946)return 'рестайлинг ещё не в ходу';if(md.halt>0)return 'переналадка уже идёт';
   const a=mi(s)-Math.max(partDate82(md,'b'),md.restT82||0);return a<AGE82.rest.gap?`облик свежий — рестайлинг через ${AGE82.rest.gap-a} мес.`:'';}
@@ -20301,12 +20313,68 @@ function hpCap82(t){const y=Math.floor(t);if(HPCAP82[y])return HPCAP82[y];let m=
    Теперь у машин от 12 тонн груза детали не дешевле 58 % обычной цены такого грузовика (мосты, рама, дизель, шины — покупные). С 1961 года, входит до 1966-го.
    Доля — оценка: валовая прибыль изготовителей тяжёлых грузовиков — 10–20 % выручки. */
 const HEAVY82={pay:12,k:.58,k1:.5};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
-{const f0=matCost;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
+let matRaw82=null;function heavyK82(md,s){try{const v=matRaw82(md,s);return v>0?matCost(md,s)/v:1;}catch(e){errQuiet(e);return 1;}}   // во сколько раз — строкой в «Как посчитано»
+{const f0=matCost;matRaw82=f0;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
 /* ---------- заказы выставки — по спросу и цене ----------
    Тот же замер: 60 % выручки давали «Покупатели выставки» — по 1 300–1 800 грузовиков с каждого салона по любой цене: число заказов считалось от
    размера рынка страны, а цена в нём не участвовала. Теперь салон показывает машину всем покупателям страны: заказов — не больше их месячного спроса
    по нынешней цене (при полной сети дилеров) × размер стенда и вес салона. С 1946 года. */
 function showDem82(s,md,c,fx,w){try{if(yf(s)<1946)return 1e9;const D=mkCountry(c,s,[md],null,null,1).by[md.id]||0;return Math.max(1,Math.round(D*.6*(fx||1)*(w||3)/3));}catch(e){errQuiet(e);return 1e9;}}
+
+/* ================= 0.82 (82.12): ГРУЗОВОЙ РЫНОК ПОСЛЕ 1950 ГОДА =================
+   Замер бота: «Ламборгини» к 1980 году жила грузовиками — 27 тыс. машин в год на кузове 1910 года с мотором малолитражки. Причины:
+   1. ПОКУПАТЕЛЕЙ БЫЛО В 3–6 РАЗ БОЛЬШЕ, ЧЕМ ГРУЗОВИКОВ. Фирмы «на лошади», которых в 1920-х хватало, остались в расчёте навсегда: Италия 1980 года —
+      519 тыс. желающих при 150 тыс. проданных. Удачный грузовик брал не чужих покупателей, а этих. Теперь к 1962 году запас сверх истории — треть рынка;
+      продажи мира без игрока прежние: сила марок поднята ровно на столько же (trkLift82).
+   2. РАБОТА — как в 1929 году: перевозки между городами — партия 2,6 т, тяжёлые — 8 т, эталон — полуторатонка с мотором в 350 сил. Теперь доли работ, партии
+      и пробеги — по годам (США — продажи по полной массе, Европа — парк ФРГ), эталоны — свои у каждой работы.
+   3. МОТОР ЛЕГКОВУШКИ В ТЯГАЧЕ ничего не стоил. Теперь — норма мощности на тонну полной массы (ФРГ, §35 StVZO: 6 л. с. с 1958 года, 8 — в 1970-х).
+   Источники — research/0.82/econ/truck-market82.tsv. Старые партии переходят за два года (ageIn82). */
+const TRK82={y0:1950,y1:1962,room:1.35,
+  // доли грузовых работ среди четырёх: по району (до 1 т), по городу (1,5–3 т), между городами (4–9 т), тяжёлые грузы и магистраль
+  us:{1950:[.55,.24,.15,.06],1960:[.64,.18,.12,.06],1970:[.78,.09,.08,.05],1980:[.86,.05,.04,.05],1990:[.91,.035,.02,.035],2000:[.93,.03,.015,.025]},
+  eu:{1950:[.38,.36,.18,.08],1960:[.34,.4,.17,.09],1970:[.33,.4,.15,.12],1980:[.38,.36,.11,.15],1990:[.48,.28,.09,.15],2000:[.55,.23,.08,.14]},
+  s:{city:{1950:1.6,1960:2.2,1975:2.5,2000:2.5},haul:{1950:3.2,1960:5,1970:6.5,2000:7},bulk:{1950:8,1962:14,1975:20,1990:24}},                 // партия, т
+  d:{haul:{1950:160,1980:180},bulk:{1950:140,1965:215,1980:240,1995:300}},                      // км в день: тягачи США 1965 — 65 тыс. км в год, ФРГ 1980 — 66,5 тыс.
+  pw:{1950:4,1958:6,1970:6,1973:8,1985:9,2000:10},                                              // л. с. на тонну полной массы
+  ref:{city:[[1950,{e:'e71',g:'g7',c:'c15',k:'k4',b:'b7',w:'w11'}],[1959,{e:'e81t5',g:'g7',c:'c14',k:'k4',b:'b93',w:'w11'}],[1970,{e:'e61',g:'g10',c:'c14',k:'k8',b:'b93',w:'w12'}],[1984,{e:'e68',g:'g10',c:'c14',k:'k8',b:'b93',w:'w14'}],[1991,{e:'e40',g:'g10',c:'c14',k:'k8',b:'b93',w:'w14'}]],
+    haul:[[1950,{e:'e71',g:'g7',c:'c15',k:'k4',b:'b92',w:'w11'}],[1959,{e:'e70',g:'g7',c:'c15',k:'k4',b:'b94',w:'w11'}],[1964,{e:'e57',g:'g10',c:'c24',k:'k8',b:'b94',w:'w12'}]],
+    haul2:[[1950,{e:'e71',g:'g7',c:'c15',k:'k4',b:'b92',w:'w11'}],[1978,{e:'e57',g:'g10',c:'c24',k:'k8',b:'b94',w:'w12'}]],   // Индия, Китай, СССР, Корея, Чехословакия, Япония до 1970: четыре-пять тонн держались дольше (ЗИЛ-130, «Цзефан», Tata 1210)
+    bulk:[[1950,{e:'e70',g:'g7',c:'c15',k:'k4',b:'b13',w:'w11'}],[1964,{e:'e57',g:'g10',c:'c24',k:'k8',b:'b86',w:'w12'}],[1970,{e:'e56',g:'g10',c:'c24',k:'k8',b:'b86',w:'w12'}],[1986,{e:'e69',g:'g10',c:'c24',k:'k8',b:'b87',w:'w14'}]]}};
+const TRK82_LATE=new Set(['in','cn','ru','kr','cz']);
+function trkLag82(c){return TRK82_LATE.has(c)?14:c==='jp'?8:0;}   // на сколько лет позже Европы растут партии и пробеги (оценка)
+const TRK82_W=['van','city','haul','bulk'];
+function trkF82(s){const t=yf(s);return t<=TRK82.y0?0:clamp((t-TRK82.y0)/(TRK82.y1-TRK82.y0),0,1)*(typeof ageIn82==='function'?ageIn82(s):1);}
+/* ---------- 1. сколько покупателей ---------- */
+const truckPool82raw=truckPool;
+// c, s → {p — запас покупателей, d — на сколько поднять силу марок, чтобы без игрока мир продавал столько же}
+function trkRoom82(c,s){const p0=truckPool82raw(c,s),f=trkF82(s);if(!(f>0)||!(p0>0))return {p:p0,d:0};
+  const S=segAnnual(c,'truck',s)/12*SEASON[s.m];if(!(S>0)||p0<=S*TRK82.room)return {p:p0,d:0};
+  const p=Math.exp(Math.log(p0)*(1-f)+Math.log(S*TRK82.room)*f),lg=x=>Math.log(x/(1-x));return {p,d:lg(Math.min(.97,S/p))-lg(Math.min(.97,S/p0))};}
+truckPool=function(c,s){return trkRoom82(c,s).p;};
+function trkLift82(c,s){return trkRoom82(c,s).d;}
+{const f0=kappa;kappa=function(c,g,s){const k=f0.apply(this,arguments);return g==='truck'&&k>-50?k+trkLift82(c,s||G):k;};}
+{const f0=brandK;brandK=function(c,g,s){const k=f0.apply(this,arguments);return g==='truck'&&k>-50?k+trkLift82(c,s||G):k;};}
+/* ---------- 2. работа по годам ---------- */
+function trkSh82(c,t){const T=TRK82[c==='us'?'us':'eu'],ys=Object.keys(T).map(Number);let a=ys[0],b=ys[ys.length-1];for(const y of ys){if(y<=t)a=y;if(y>=t){b=y;break;}}const f=b>a?(t-a)/(b-a):0;return T[a].map((x,i)=>x+(T[b][i]-x)*f);}
+{const f0=truckUseSh;truckUseSh=function(c,s,md){const o=f0.call(this,c,s),f=trkF82(s);if(f>0){const k=TRK82_W.reduce((a,u)=>a+(o[u]||0),0),v=trkSh82(c,yf(s));TRK82_W.forEach((u,i)=>{o[u]=(o[u]||0)*(1-f)+v[i]*k*f;});}
+  if(md)TUSE.forEach(u=>{if(!jobFits(u,md))o[u]=0;});return o;};}
+function trkRefRow82(u,y,c){const L=TRK82.ref[u==='haul'&&(TRK82_LATE.has(c)||c==='jp'&&y<1970)?'haul2':u];if(!L)return null;let r=null;for(const x of L)if(x[0]<=y)r=x[1];return r;}
+{const f0=truckRef;truckRef=function(u,y,c){const r=f0.apply(this,arguments),q=y>TRK82.y0&&(typeof G==='undefined'||!G||trkF82(G)>.5)?trkRefRow82(u,y,c):null;return q?{...q,t:'t0',ref:1,rl:r.rl}:r;};}
+// мощность на тонну: ниже нормы — дороже каждый тонно-километр (подъёмы на низшей передаче, ремонт, в ФРГ — и запрет)
+function trkPw82(md,s){const b=byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0))return null;const ch=charOf(md,s.y),m=(ch.kg||0)/1000+(ch.cap||b.pay),n=tabAt(TRK82.pw,yf(s));return {x:ch.hp/Math.max(.5,m),n,m};}
+// кузов, у которого есть преемник: без цельнометаллической кабины, с клёпаной рамой — шофёр и ремонт дороже (через 10 лет после преемника — на 12 %)
+const TRK82_NEXT={b7:1959,b8:1947,b12:1959,b13:1962};
+function trkOld82(md,t){const n=md&&TRK82_NEXT[bodyRoot(md.b)];return n?.12*clamp((t-n)/10,0,1):0;}
+{const f0=truckCost;truckCost=function(md,u,c,s,P){const U=TRUCK_USE[u],f=trkF82(s);if(!(f>0)||!U||(U.m&&U.m!=='t'))return f0.apply(this,arguments);
+  const t=yf(s),tl=t-trkLag82(c),s0=U.s,d0=U.d;let r;try{if(TRK82.s[u])U.s=s0+(tabAt(TRK82.s[u],tl)-s0)*f;if(TRK82.d[u])U.d=d0+(tabAt(TRK82.d[u],tl)-d0)*f;r=f0.apply(this,arguments);}finally{U.s=s0;U.d=d0;}
+  const o=trkOld82(md,t);if(o>0)r.cpk*=1+o*f;
+  const w=trkPw82(md,s);if(w&&w.x<w.n){const k=1+(Math.pow(w.n/Math.max(.3,w.x),.8)-1)*f;r.cpk*=k;r.weak82=w;}return r;};}
+// какой работе принадлежит кузов в списке «Новая модель»
+{const f0=kindPool;kindPool=function(kind,s,body){if((kind==='van'||kind==='truck')&&trkF82(s)>.5){const b=byId(BODIES,body||(BODIES.find(b=>kindBodyOk(kind,b))||{}).id)||{},p=b.pay||1.5,sh=truckUseSh(s.country,s);return truckPool(s.country,s)*sh[p<=1.2?'van':p<=3?'city':p<8?'haul':'bulk'];}return f0.apply(this,arguments);};}
+Object.assign(TRUCK_USE.haul,{who:'большие партии между соседними городами'});
+// подсказка на карточке: мотор слаб для такого груза
+{const f0=truckHint;truckHint=function(md,s){let h=f0.apply(this,arguments);try{if(h&&trkF82(s)>.5){const w=trkPw82(md,s);if(w&&w.x<w.n)h+=`<p class="small warn">Мотор слаб для такого груза: ${w.x.toFixed(1).replace('.',',')} л. с. на тонну полной массы, в ${s.y} году нужно ${w.n.toFixed(0)}. Тонно-километр дороже — нужен мотор от ${Math.ceil(w.n*w.m/5)*5} л. с.</p>`;}}catch(e){errQuiet(e);}return h;};}
 
 /* ================= ВЫСТАВКИ: стенд за деньги — репутация, заказы, дилеры, медали ================= */
 // Настоящие выставки эпохи: даты, места и цифры — по истории Парижского салона, IAA, SMMT, Нью-Йоркской выставки и спискам
@@ -21334,7 +21402,7 @@ function starPath(cx,cy,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*M
 const ART60={b30:'stream',b31:'micro',b91:'micro',b32:'pontoon',b33:'hardtop',b34:'small',b35:'roadster',b36:'jeep',b37:'offroad',b38:'minibus',b43:'pvan',b44:'fcvan',b39:'mtank',b40:'pickup',b41:'wagon',b60:'mtank',b61:'mtank',b62:'mtank',b63:'mtank',b64:'mtank'};
 // 0.80 (ТЗ 8.41, раздел 2, п. 4): грузовик рисуется по году модели — с 1928 года с закрытой кабиной, с 1946-го — с цельнометаллической
 function artYear(md,opt){return (opt&&opt.y)||(md&&md.launched!=null&&md.status!=='dev'&&md.status!=='draft'?1895+Math.floor(md.launched/12):(typeof G!=='undefined'&&G?G.y:1895));}
-function truckArt80(md,p,opt){const b=byId(BODIES,bodyRoot(p.b.id))||p.b;if(!b||!b.truck||b.art||bodyKind(b)!=='truck'||(b.id!=='b7'&&b.id!=='b8'))return null;const y=artYear(md,opt);return y>=1946?'truck50':y>=1928?'truck30':null;}
+function truckArt80(md,p,opt){const b=byId(BODIES,bodyRoot(p.b.id))||p.b;if(!b||!b.truck||b.art||bodyKind(b)!=='truck'||!['b7','b8','b92','b93','b94'].includes(b.id))return null;const y=artYear(md,opt);return y>=1946?'truck50':y>=1928?'truck30':null;}
 function carSVG60(md,opt){opt=opt||{};let p;try{p=parts(md);}catch(_){return null;}const k=p&&p.b?(ART60[bodyRoot(p.b.id)]||truckArt80(md,p,opt)):null;if(!k)return null;
   const paint=md.paint||'#1b1d22',dark='#15161a',glass='#a9c6db',chrome='#cfd3da',lite=typeof shade==='function'?shade(paint,0.55):'#e8e4d8',deep=typeof shade==='function'?shade(paint,-0.25):dark,GY=94,lux=md.t==='t2';
   const wheel=(cx,R,o)=>{o=o||{};const wy=GY-R;let w=`<circle cx="${cx}" cy="${wy}" r="${R}" fill="${dark}"${o.knob?' stroke="#2c2d31" stroke-width="2.4" stroke-dasharray="2.2 2"':''}/>`;
@@ -22373,6 +22441,7 @@ Object.assign(PART_WIKI,{
   b84:["Хэтчбек", "Hatchback"],
   b79:["Toyota RAV4", "Toyota RAV4"],
   b86:["Седельный тягач", "Semi-trailer truck"],
+  b93:["Isuzu Elf", "Isuzu Elf"],b94:["Грузовой автомобиль", "Truck"],
   b88:["Ford Transit", "Ford Transit"],
   b87:["Седельный тягач", "Truck sleeper"],
   b64:["Основной боевой танк", "Main battle tank"],
@@ -33080,7 +33149,7 @@ function xCostData(md,s){const p=parts(md),tc=s.tech||{},mo=isMoto(md),L=[];let 
   if(tc.press&&!isTruck(md)){const d=partCost(p.b,s)*0.15;c-=d;D.push({l:'Кузовной пресс',s:'кузов −15%',v:-d});}
   const M=[],vol=typeof outsrcVol==='function'?outsrcVol(md,s):modelVol(md),/* 0.80: поставщики «Вольво» считают по своей серии */mul=(l,f,sub)=>{if(Math.abs(f-1)>0.004)M.push({l,s:sub||'',f});return f;};
   const K=mul('Объём',volFactor(vol,s),`≈ ${fmtD(vol)} в месяц: ${volFactor(vol,s)>1?'мало — поставщики берут дороже':'скидка поставщиков'}`)*mul('Опыт',learn(md),`сделано ${fmtN(md.made||0)}`)*mul('Основатель',bn('matCost'))*mul('Малая серия массового класса',typeof scale60==='function'?scale60(md,s):1,'с 1946 года: меньше 20 тысяч в месяц — детали дороже')
-    *mul('Перебои поставок',s.supplyNow||1)*mul('Цены на сталь',worldMat(s))*mul('Легенда',md.legend?legendK(md,'cost'):1)*mul('Свои поставщики',typeof supK==='function'?supK(s):1);
+    *mul('Перебои поставок',s.supplyNow||1)*mul('Цены на сталь',worldMat(s))*mul('Легенда',md.legend?legendK(md,'cost'):1)*mul('Свои поставщики',typeof supK==='function'?supK(s):1)*mul('Мосты, рама и колёса грузовика',typeof heavyK82==='function'?heavyK82(md,s):1,'покупные, под груз — не дешевле половины обычной цены');
   const mat=Math.max(10,c*K),h=hoursPerCar(md,s),hw=hoursPerWorker(s),wg=wageNow(s),lab=h/hw*wg,uc=unitCost(md,s),rest=uc-(mat+lab);if(Math.abs(rest)>=1&&Math.abs(rest)>uc*0.002)xRestNote('себестоимость',md,uc/Math.max(1,mat+lab));
   return {L,base,D,M,mat,h,hw,wg,lab,uc,rest};}
 function xpopCost(md,s){const D=xCostData(md,s),mo=isMoto(md),row=(l,sub,v,cls)=>`<tr${cls?` class="${cls}"`:''}><td>${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</td><td>${v}</td></tr>`;
@@ -58179,7 +58248,7 @@ B81_KINDS.tri81=X=>{const {M,S,K,hi}=X,b=S.b,tube=X.tube,col=S.color||'#2a5a8c',
 
 const W46_B=['b6','b7','b8','b12','b13','b14','b16','b17','b18','b19','b20','b21','b38','b40','b43','b44'];
 B81_PICK.push(S=>{if(!S||typeof S.y!=='number'||!S.b)return '';const st=S.style||'';if(st!=='van'&&st!=='truck'&&st!=='bus')return '';
-  if(S.b==='b86'||S.b==='b87'||S.b==='b88')return 'work80';
+  if(S.b==='b86'||S.b==='b87'||S.b==='b88'||S.b==='b93'||S.b==='b94')return 'work80';   // b93, b94 — грузовики 0.82 на 2 и 7 т (03m4-truck82.js)
   if(W46_B.indexOf(S.b)>=0&&S.y>=1960)return 'work80';
   if(typeof workKind80==='function'&&workKind80(S)==='truck48')return 'work80';   // «грузовик 1947–1964» прежнего строителя; b7 и b8 до 1959 года выбирает work25 раньше
   return '';});
@@ -58193,12 +58262,12 @@ const w46lum=c=>{const n=parseInt((c||'#808080').slice(1),16);return (0.3*(n>>16
 
 // простой уровень: подкладка «изнутри» у листов крыши и стоек снаружи не видна — убираем
 function w46Strip(M,i0){if(MLOD)return;const c=MATS.cloth;for(let i=M.F.length-1;i>=i0;i--)if(M.F[i].mat===c)M.F.splice(i,1);}
-function w46Cfg(S){const y=S.y||1965,dec=y<1970?0:y<1990?1:2,b=S.b,bb=b==='b86'||b==='b87'?'b13':b==='b88'?'b44':b;
+function w46Cfg(S){const y=S.y||1965,dec=y<1970?0:y<1990?1:2,b=S.b,bb=b==='b86'||b==='b87'?'b13':b==='b88'?'b44':b==='b93'?'b7':b==='b94'?'b8':b;
   const C=w25Cfg(Object.assign({},S,{b:bb,y:Math.max(y,1950)}));const V=S.nv?null:b81Var(S);
   C.dec=dec;C.b=b;C.era=2;C.V=V;C.hood*=W46P[dec].hoodK;
   if(b==='b86'||b==='b87'){C.k='semi';C.cl='heavy';C.wb=3.4;}
   if(b==='b88'){C.k='cab';C.cl='van';}
-  const cab=b==='b86'||b==='b87'||((b==='b12'||b==='b13'||b==='b17'||b==='b20'||b==='b21')&&dec>0)||(b==='b8'&&dec===2);
+  const cab=b==='b86'||b==='b87'||((b==='b12'||b==='b13'||b==='b17'||b==='b20'||b==='b21')&&dec>0)||(b==='b8'&&dec===2)||b==='b93'||(b==='b94'&&dec>0);
   C.cabo=cab&&C.k!=='pick'&&C.k!=='bus'&&C.k!=='van'&&C.k!=='cab';
   C.sleep=b==='b87'||(C.cl==='heavy'&&y>=1978&&(b==='b86'||b==='b13'))||(b==='b13'&&dec===2);
   return C;}

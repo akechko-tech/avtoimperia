@@ -55,8 +55,11 @@ function ageTerms82(md,s){const g=segOf(md),L=[];if(isTruck(md)||isMoto(md))retu
 const SPORT_B82=new Set(['b71','b73','b81']);
 function sportBody82(id){if(bodyOpen(id))return true;const y=typeof G!=='undefined'&&G?G.y:0;if(y<1955)return false;const b=typeof BODIES!=='undefined'?byId(BODIES,id):null;if(!b||b.truck||b.moto||b.kind)return false;if(b.sport82||SPORT_B82.has(id))return true;try{return SPORT_B82.has(bodyRoot(id));}catch(e){return false;}}
 // подбор: «Среднему», «Люксу» и «Спортивному» — не микролитражный кузов, «Люксу» — не хэтчбек и не компактный седан
+const KB82_NEW=new Set(['people','middle','lux','sport','exo']);
 const NOLUX82=new Set(['b70','b71','b72','b84','b91','b34','b41']);
-{const f0=kindBodyOk;kindBodyOk=function(kind,b){const v=f0.apply(this,arguments);if(!v||!AUTO_KB82||typeof G==='undefined'||!G||G.y<1961||!b||b.truck||b.moto)return v;if((kind==='middle'||kind==='lux'||kind==='sport')&&(b.mini||b.id==='b75'||b.id==='b31'))return false;if(kind==='lux'&&NOLUX82.has(b.id))return false;return v;};}
+{const f0=kindBodyOk;kindBodyOk=function(kind,b){const v=f0.apply(this,arguments);if(!v||!AUTO_KB82||typeof G==='undefined'||!G||G.y<1948||!b||b.truck||b.moto)return v;
+  if(b.y<1930&&KB82_NEW.has(kind))return false;if(kind==='exo'&&!sportBody82(b.id))return false;if(kind==='people'&&b.id==='b31'&&G.y>=1955)return false;   // после войны — не «коуч» 1922 года и не двухместный 1885-го; суперкар — не на кузове микролитражки
+  if(G.y<1961)return v;if((kind==='middle'||kind==='lux'||kind==='sport')&&(b.mini||b.id==='b75'||b.id==='b31'))return false;if(kind==='lux'&&NOLUX82.has(b.id))return false;return v;};}
 /* ---------- рестайлинг ---------- */
 function restyleWhy82(s,md){if(!md||md.status!=='prod')return 'модель не в выпуске';if(isMoto(md)||isTruck(md))return 'рестайлинг — у легковых';if(yf(s)<1946)return 'рестайлинг ещё не в ходу';if(md.halt>0)return 'переналадка уже идёт';
   const a=mi(s)-Math.max(partDate82(md,'b'),md.restT82||0);return a<AGE82.rest.gap?`облик свежий — рестайлинг через ${AGE82.rest.gap-a} мес.`:'';}
@@ -83,7 +86,8 @@ function hpCap82(t){const y=Math.floor(t);if(HPCAP82[y])return HPCAP82[y];let m=
    Теперь у машин от 12 тонн груза детали не дешевле 58 % обычной цены такого грузовика (мосты, рама, дизель, шины — покупные). С 1961 года, входит до 1966-го.
    Доля — оценка: валовая прибыль изготовителей тяжёлых грузовиков — 10–20 % выручки. */
 const HEAVY82={pay:12,k:.58,k1:.5};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
-{const f0=matCost;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
+let matRaw82=null;function heavyK82(md,s){try{const v=matRaw82(md,s);return v>0?matCost(md,s)/v:1;}catch(e){errQuiet(e);return 1;}}   // во сколько раз — строкой в «Как посчитано»
+{const f0=matCost;matRaw82=f0;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
 /* ---------- заказы выставки — по спросу и цене ----------
    Тот же замер: 60 % выручки давали «Покупатели выставки» — по 1 300–1 800 грузовиков с каждого салона по любой цене: число заказов считалось от
    размера рынка страны, а цена в нём не участвовала. Теперь салон показывает машину всем покупателям страны: заказов — не больше их месячного спроса
