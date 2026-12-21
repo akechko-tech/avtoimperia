@@ -37,9 +37,13 @@ function drive82(c,trk,dt,sk){
   const {n,closed,step}=trk,v=Math.max(0,c.vx),pr=linePrec(c),P=pathOf82(trk,pr),RD=road82(trk),wr=R&&R.wetK!==undefined?R.wetK:R&&R.wx&&R.wx.rain?1:0,ix=j=>closed?((j%n)+n)%n:j<0?0:j>=n?n-1:j,D=DRV82;
   // ---------- сдвиг от линии: место в ряду на старте, обгон, обочина (laneT) — плавно, не быстрее 2,6 м/с поперёк ----------
   const eB=Math.max(0.3,trk.W/2-1.05-clamp((v-45)*0.02,0,0.5)),i0=c.idx,base=P.lat[i0];
-  let goal=c.laneT!==undefined?c.laneT-base:(c.lane||0)*(c.start82===undefined?1:c.start82);
-  if(c.o82===undefined||c.ghost82){c.o82=clamp(c.lat-base,-trk.W,trk.W);c.ghost82=0;}
-  {const far=Math.abs(c.lat-(base+c.o82))>2.5;if(far)c.o82=c.lat-base;/* вынесло или поставили на дорогу — путь начинается от машины */
+  // на старте машины держат свой ряд 3 с, потом плавно сходятся на линию; дальше у каждого — чуть своя линия
+  const tr=R&&R.t!==undefined?R.t-(c.relT&&c.relT<90?c.relT:0):99,fade=clamp(1-(tr-3)/9,0.12,1);
+  let goal=c.laneT!==undefined?c.laneT-base:tr<3&&c.o82!==undefined?c.o82:(c.lane||0)*fade;
+  if(c.o82===undefined)c.o82=clamp(c.lat-base,-trk.W,trk.W);
+  // коридор: рядом чужая машина — не ближе корпуса с запасом (traffic82)
+  if(c.cor82){const lo=c.cor82[0]-base,hi=c.cor82[1]-base;goal=lo>hi?(lo+hi)/2:clamp(goal,lo,hi);}
+  {if(Math.abs(c.lat-(base+c.o82))>2.5)c.o82=c.lat-base;/* вынесло или поставили на дорогу — путь начинается от машины */
     const vm=Math.min(D.latV,0.6+v*0.12)*dt;c.o82+=clamp(goal-c.o82,-vm,vm);}
   const out=c.laneT!==undefined&&Math.abs(c.laneT)>trk.W/2?Math.abs(c.laneT):eB;   // сошедшие и ремонт съезжают на обочину
   // ---------- руль ----------
@@ -66,6 +70,45 @@ function drive82(c,trk,dt,sk){
     if(side>0.8||side<-0.8){const rk=P.Q[j],x=clamp((Math.abs(side)-0.8)/2.5,0,0.7);if(rk>k)k+=(rk-k)*x;/* в стороне от линии поворот круче */}
     const mg=mj*GRAV,vc=Math.sqrt(q*mg/(k+1e-5)),u=Math.min(1,vn*vn*k/(mg*0.98)),a=Math.max(0.3,bk*mj*Math.sqrt(Math.max(0.03,1-u*u))+GRAV*RD.G[j]*0.95+dragK*vn*vn);
     vn=it===m?Math.min(vc,vn):Math.min(vc,lim,Math.sqrt(vn*vn+2*a*ds));VL[it]=vn;}
-  return {vt:VL[0],v1:VL[1],ds,mu,muH,aLat:Math.abs(v*c.r)/(g+0.01),kr,bh,grade:RD.G[i0]};}
+  c.bh82=bh;return {vt:VL[0],v1:VL[1],ds,mu,muH,aLat:Math.abs(v*c.r)/(g+0.01),kr,bh,grade:RD.G[i0]};}
 // Лужа или грязь на пути машины в точке j (в дождевую лужу — только когда дорога мокрая)
 function patchHit82(T,j,lat){const P=T.patches&&T.patches[T.patchAt[j]-1];if(!P||(P.rain&&(!R||(R.wetK||0)<0.45)))return false;return Math.abs(P.lat-lat)<P.b+0.8;}
+/* ---------- движение в потоке ----------
+   Было: полоса обгона выбиралась заново каждый такт (слева, справа, снова слева), дистанция — «газ сбросить, когда уже догнал»: 45 касаний
+   на заезд. Стало: сторона обгона выбирается один раз и держится до конца обгона; в поворот двумя машинами в ряд не лезут, если не
+   поравнялись раньше; рядом с чужой машиной (и машиной игрока) — коридор с запасом; дистанция — по тормозному пути до машины впереди. */
+function latAt82(c,T,j){const P=pathOf82(T,linePrec(c));return P.lat[j]+(c.o82||0);}
+function gap82(T,a,b){let g=b.prog-a.prog;return g;}
+// скорость, с которой ещё успеваешь не въехать в машину впереди: просвет — по расстоянию между корпусами, тормоз — свой, с запасом
+function safeV82(c,o,g){const vb=Math.max(0,o.vx),v=Math.max(0,c.vx),d=g<16?Math.max(g,Math.hypot(o.x-c.x,o.z-c.z)):g,free=d-(c.L+(o.L||2.5))/2-2.4-v*(0.1+0.012*Math.max(0,v-vb)),a=Math.max(1.5,(c.bh82||4)*0.72);
+  return free<=0?Math.max(0,vb-1.5):Math.sqrt(vb*vb*(o.brk>0.3?0.92:1)+2*a*free);}
+function folV82(c){let v=c.vf82===undefined?1e9:c.vf82;if(c.follow&&c.follow!==c.fol82)v=Math.min(v,safeV82(c,c.follow,c.follow.prog-c.prog));return v;}
+function aiTraffic(T){const W2=T.W/2-1.2,L=R.cars,n=T.n;
+  for(const c of L){if(c.player&&R.mode==='drive'||c.dnf||c.fin!==null)continue;c.follow=null;c.fol82=null;c.cor82=null;c.vf82=1e9;
+    if(c.stopT>0||c.punct||c.tyreSwap||(c.pitT>0)){c.laneT=c.pitT>0?undefined:-(T.W/2+0.6);c.pass82=null;continue;}
+    if(c.wait||c.pitRail){c.laneT=undefined;continue;}
+    const v=Math.max(0,c.vx),P=pathOf82(T,linePrec(c));let blk=null,bg=1e9,lo=-W2,hi=W2;
+    for(const o of L){if(o===c||o.pitRail||o.parked||o.inWater===2||(o.dnf&&Math.abs(o.lat)>T.W/2+0.5)||(o.ghostT>0&&o.fin!==null))continue;let g=o.prog-c.prog;
+      if(T.closed&&o.dnf){const len=T.len;g=((g%len)+len)%len;if(g>len/2)g-=len;}
+      if(g>-6.5&&g<6.5){// бок о бок: держать просвет
+        const d=o.lat-c.lat;if(Math.abs(d)>1.2||Math.abs(g)<4){if(d>0)hi=Math.min(hi,o.lat-2.15);else lo=Math.max(lo,o.lat+2.15);}}
+      const slow=o.vx<v*0.6,far=slow?25+v*v/7:9+v*1.4;if(g<=1.5||g>far)continue;
+      const my=P.lat[o.idx]+(c.o82||0),dl=Math.min(Math.abs(o.lat-c.lat),Math.abs(o.lat-my));if(dl<2.05&&g<bg){bg=g;blk=o;}
+      if(Math.abs(o.lat-c.lat)<1.95||(g>8&&Math.abs(o.lat-my)<1.7&&!(c.pass82&&c.pass82.o===o))){const vs=safeV82(c,o,g);if(vs<c.vf82){c.vf82=vs;c.fol82=o;}}}
+    if(lo>-W2||hi<W2)c.cor82=[Math.max(-T.W/2+0.7,lo),Math.min(T.W/2-0.7,hi)];
+    let Q=c.pass82;if(Q&&(Q.o.dnf&&Q.o.parked||Q.o.pitRail||Q.o.prog-c.prog<-5||Q.o.prog-c.prog>60+v||R.t-Q.t0>(Q.o.vx<v*0.6?20:9)))Q=c.pass82=null;
+    if(blk){
+      // поворот впереди: до него ли успеть
+      let k=0;const m=Math.min(30,Math.round((bg+v*0.9)/T.step));for(let d=0;d<=m;d+=2){const j=T.closed?(c.idx+d)%n:Math.min(n-1,c.idx+d),a=P.A[j];if(a>k)k=a;}
+      const bend=k*v*v>3.2,slow=blk.vx<Math.max(6,v*0.5)||blk.stopT>0||blk.dnf||blk.punct;
+      if(!Q||Q.o!==blk){const can=slow||(!bend&&v>blk.vx+0.4)||(!bend&&bg<14&&(c.vtop||0)>(blk.vtop||0)*1.02);Q=null;
+        if(can){const sp=slow?3.1:2.55,l=blk.lat+sp,r=blk.lat-sp,E=slow?T.W/2-0.8:W2,okL=l<=E&&l<=hi+0.4,okR=r>=-E&&r>=lo-0.4,cl=Math.abs(l-c.lat),cr=Math.abs(r-c.lat);
+          if(okL||okR)Q={o:blk,sd:okL&&(!okR||cl<=cr)?1:-1,t0:R.t,sp};}
+        c.pass82=Q;}
+      if(Q&&bend&&!slow&&Q.o.prog-c.prog>5.5){Q=c.pass82=null;}
+    }
+    if(Q){c.laneT=clamp(Q.o.lat+Q.sp*Q.sd,-(T.W/2-0.8),T.W/2-0.8);}
+    else{c.laneT=undefined;
+      // яма с грязью впереди — объехать стороной, где хватает места (опытный пилот объезжает и лужи)
+      if(T.patchAt)for(let d=3;d<=14;d+=2){const j=T.closed?(c.idx+d)%n:Math.min(n-1,c.idx+d),kk=T.patchAt[j];if(!kk)continue;const p=T.patches[kk-1];if(p.rain&&(R.wetK||0)<0.45)break;if(p.kind!=='mudhole'&&(c.sk||0.8)<0.7)break;
+        const lt=P.lat[j]+(c.o82||0);if(Math.abs(lt-p.lat)>p.b+1)break;const l=p.lat+p.b+1.1,r=p.lat-p.b-1.1;if(l<=W2||r>=-W2)c.laneT=l<=W2&&(r<-W2||Math.abs(l-c.lat)<Math.abs(r-c.lat))?l:r;break;}}}}
