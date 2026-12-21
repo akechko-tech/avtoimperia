@@ -34898,7 +34898,7 @@ function buildTrack(rc,vref,opt){
   // длина под время заезда: 3–4 минуты игрового времени (подъём в гору и спринт — короче)
   const cfg=trackCfg(rc);if(vref){const dur={road:205,circuit:215,endurance:245,hill:175,rally:220,oval:185,sprint:65}[rc.t]||200,total=dur*vref*0.62;cfg.len=clamp(cfg.closed?total/cfg.laps:total+200,cfg.closed?800:700,cfg.closed?3800:9000);if(cfg.sprint)cfg.len=clamp(vref*62,700,2600);if(rc.recLen)cfg.len=rc.recLen;   /* 0.61: рекордный заезд — прямая под разгон образца */cfg.dur=dur;
     // настоящий овал: круг своей длины, кругов — сколько влезет в заезд
-    if(cfg.realLap){cfg.len=cfg.realLap;cfg.laps=clamp(Math.round(total/cfg.realLap),1,cfg.oval?12:3);/* 82.3: короткий овал — не три круга, а сколько влезет в заезд */}
+    if(cfg.realLap){cfg.len=cfg.realLap;cfg.laps=clamp(Math.round(total*(cfg.oval?1.35:1)/cfg.realLap),1,cfg.oval?12:3);/* 82.3: короткий овал — не три круга, а сколько влезет в заезд; средняя на овале — 0,85 наибольшей, а не 0,62 */}
     // 0.24: рекорд круга — ровно один круг
     if(rc.laps&&cfg.closed){cfg.laps=rc.laps;if(!cfg.realLap)cfg.len=clamp(total,800,3800);}}
   if(cfg.fullLen81)cfg.len=cfg.fullLen81;   // 0.81 · трассы (вопрос автора 14.12 «как было в жизни»): спецучасток ралли — целиком, а не кусок по времени заезда
@@ -39276,10 +39276,10 @@ function plBox81(c,T){if(c.box81&&c.box81.T===T)return c.box81;const A=plAlloc81
 // длина машины, м (по базе)
 function plLen81(c){return (c.L||2.5)+1.7;}
 // сколько можно проехать вперёд по своей полосе до машины впереди (в пит-лейне)
-function plRoom81(c,lat){let room=1e9;for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)continue;if(Math.abs((o.pLat||0)-lat)>=PLN81.lane)continue;const d=o.pS-c.pS;if(d<=0)continue;
+function plRoom81(c,lat){let room=1e9;for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)continue;const dl=Math.abs((o.pLat||0)-lat);if(dl>=PLN81.lane)continue;const d=o.pS-c.pS;if(d<=0)continue;if(dl>=1.9&&d<(plLen81(c)+plLen81(o))/2+0.8)continue;/* 0.82: машина рядом, бортом к борту, — не впереди: двое у соседних боксов ждали друг друга вечно */
   const g=d-(plLen81(c)+plLen81(o))/2-0.8;if(g<room)room=g;}return room;}
 // можно ли сдвинуться поперёк на lat (нет машины сбоку на этой полосе)
-function plSideFree81(c,lat){for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)continue;if(Math.abs((o.pLat||0)-lat)>=PLN81.lane||Math.abs((o.pLat||0)-c.pLat)<PLN81.lane*0.5)continue;
+function plSideFree81(c,lat){for(const o of R.cars){if(o===c||!o.pitRail||o.dnf)continue;if(Math.abs((o.pLat||0)-lat)>Math.abs((o.pLat||0)-c.pLat)+1e-6)continue;/* 0.82: отходим от соседа, а не к нему */if(Math.abs((o.pLat||0)-lat)>=PLN81.lane||Math.abs((o.pLat||0)-c.pLat)<PLN81.lane*0.5)continue;
   if(Math.abs(o.pS-c.pS)<(plLen81(c)+plLen81(o))/2+0.8)return false;}return true;}
 // быстрая полоса за боксом свободна (едущих нет на relBack сзади и relFront спереди)
 function plRelFree81(c,T){const fl=plFast81(T.pl,c.pS,T.W);for(const o of R.cars){if(o===c||!o.pitRail||o.dnf||o.vx<0.8)continue;if(Math.abs((o.pLat||0)-fl)>=PLN81.lane)continue;
@@ -39297,11 +39297,14 @@ function pitTick81(c,T,dt){if(!c.pitRail&&!pitTryEnter(c,T))return false;
     if(c.pitT>0){c.pitT-=dt;if(c.pitT<=0){c.pitT=0;pitDone(c);c.pl81='rel';}else if(c.player&&R.mode!=='sim'){R.msg='БОКСЫ: '+(c.pitWhat||'осмотр')+' — '+Math.ceil(c.pitT)+' с';R.msgT=0.3;}}
     if(c.pl81==='rel'&&plRelFree81(c,T)){c.pitRail=3;c.pl81='out';}
     else if(c.pl81==='rel'&&c.player&&R.mode!=='sim'){R.msg='БОКСЫ: ЖДЁМ — НА ПОЛОСЕ МАШИНА';R.msgT=0.3;}}
-  else if(c.pitRail===1){const sStop=bx.s,dS=sStop-c.pS;
+  else if(c.pitRail===1){
+    // 0.82: машины одной команды — в очередь за первой (раньше вторая вставала на быстрой полосе рядом с боксом, и обе ждали друг друга)
+    let qn=0;for(const o of R.cars)if(o!==c&&(o.pitRail===1||o.pitRail===2)&&!o.dnf&&Math.abs(plBox81(o,T).s-bx.s)<0.1&&(o.pitRail===2||o.pS>c.pS+0.01||Math.abs(o.pS-c.pS)<=0.01&&(o.num||0)<(c.num||0)))qn++;
+    const sStop=bx.s-qn*(plLen81(c)+1.4),dS=sStop-c.pS;
     // скорость: съезд — с трассы до ограничения к началу пит-лейна, дальше ограничение; к боксу — плавно
     want=Math.min(dS>0?Math.sqrt(2*PLN81.dec*0.6*dS)+0.4:0,c.pS>=P.sIn?vl:Math.sqrt(vl*vl+2*PLN81.dec*Math.max(0,P.sIn-c.pS)));
     tgt=dS<16?plWork81(P,c.pS,W):plFast81(P,c.pS,W);
-    if(dS<1.2&&v<1.2&&Math.abs(c.pLat-plWork81(P,c.pS,W))<0.6){v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t;c.pitWhat=S.what.join(', ');if(c.player)rMsg('БОКСЫ: '+(c.pitWhat||'осмотр'),1.5);}
+    if(!qn&&dS<1.2&&v<1.2&&Math.abs(c.pLat-plWork81(P,c.pS,W))<0.9){v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t;c.pitWhat=S.what.join(', ');if(c.player)rMsg('БОКСЫ: '+(c.pitWhat||'осмотр'),1.5);}
     else if(c.pS>P.sOut0-4){/* проехал бокс (очередь сдвинула) — стоим на рабочей полосе */v=0;c.pitRail=2;c.pl81='svc';const S=pitPlan(c,T);c.pitT=S.t;c.pitWhat=S.what.join(', ');}}
   else{// к выезду: разгон по быстрой полосе, на выезде — вливаемся, когда на трассе свободно
     want=c.pS>P.sOut0?Math.max(vl,Math.min((c.vtop||30)*0.6,vl+(c.pS-P.sOut0)*0.45)):vl;tgt=plFast81(P,c.pS,W);
@@ -39493,7 +39496,7 @@ function aiTraffic(T){const W2=T.W/2-1.2,L=R.cars,n=T.n;
    Заезд кончается, когда кончил игрок (финиш или сход). Остальных досчитывали по 0,6 наибольшей скорости: сошёл игрок на первом километре «Тарги» 1970
    года — «победитель» проезжал её в среднем на 333 км/ч, Монако 1984 — на 249. Теперь — профиль скорости по поворотам, разгону и тормозам машины. */
 function etaProf82(c,T){const w=R&&R.wetK||0,k='e'+c.num+'|'+Math.round(c.grip*50)+'|'+Math.round((c.P||0)/3000)+'|'+Math.round(w*4);const C=T.eta82||(T.eta82={});if(C[k])return C[k];
-  const n=T.n,st=T.step,P=pathOf82(T,linePrec(c)),RD=road82(T),V=new Float32Array(n),tm=new Float32Array(n+1),q=clamp(DRV82.q0+DRV82.q1*aiSkill(c),0.45,0.97)*pace82(c,T),gr=c.grip*Math.max(0.85,twAll(c)),lim=Math.min(c.vtop||40,c.vCap||1e9),cl=!!T.closed;
+  const n=T.n,st=T.step,P=pathOf82(T,linePrec(c)),RD=road82(T),V=new Float32Array(n),tm=new Float32Array(n+1),q=clamp(DRV82.q0+DRV82.q1*aiSkill(c),0.45,0.97)*pace82(c,T),gr=c.grip*Math.max(0.85,twAll(c)),lim=c.vtop||40,cl=!!T.closed;
   for(let i=0;i<n;i++)V[i]=Math.min(lim,Math.sqrt(q*(RD.dry[i]+(RD.wet[i]-RD.dry[i])*w)*gr*GRAV/(P.A[i]+1e-4)));
   const b=brakeReal(c,RD.dry[0]*gr,0.86)*0.8;for(let r=0;r<(cl?2:1);r++){for(let i=n-1;i>=0;i--){const j=i+1<n?i+1:cl?0:i;V[i]=Math.min(V[i],Math.sqrt(V[j]*V[j]+2*Math.max(0.6,b+GRAV*RD.G[i])*st));}
     for(let i=0;i<n;i++){const j=i?i-1:cl?n-1:0,v=Math.max(3,V[j]),a=Math.min(RD.dry[i]*gr*GRAV*0.5,(c.P||4e4)*0.9/((c.m||900)*v))-(c.kd||0.4)*v*v/(c.m||900)-0.15-GRAV*RD.G[i];V[i]=Math.min(V[i],Math.sqrt(Math.max(9,v*v+2*a*st)));}}
@@ -39625,7 +39628,7 @@ function calcGapK82(y){return y<1914?1:y<1930?1-(y-1914)/16*0.45:y<1950?0.55-(y-
 /* ---------- карточка гонки: сколько кругов в заезде и будут ли остановки (82.36 п. 4, 82.31 п. 4) ---------- */
 function stopsTxt82(rc){if(!rc||rc.dx||rc.rec||!['circuit','oval','endurance','road','rally'].includes(rc.t))return '';let cfg;try{cfg=trackCfg(rc);}catch(e){return '';}
   const v=aiTopSpeed(rc.y),dur={circuit:215,endurance:245,oval:185}[rc.t]||205,km=x=>(Math.round(x/100)/10).toLocaleString('ru-RU')+' км',mech=rc.y<1925||rc.t==='road'&&rc.y<1931;
-  if(cfg.closed&&cfg.realLap){const n=rc.laps||clamp(Math.round(dur*v*0.62/cfg.realLap),1,cfg.oval?12:3),all=Math.max(n,Math.round(rc.km*1000/cfg.realLap));
+  if(cfg.closed&&cfg.realLap){const n=rc.laps||clamp(Math.round(dur*v*(cfg.oval?0.84:0.62)/cfg.realLap),1,cfg.oval?12:3),all=Math.max(n,Math.round(rc.km*1000/cfg.realLap));
     return n<=1?`В заезде — 1 круг${all>1?' из '+all:''} (${km(cfg.realLap)}): остановок не будет, шины и бак — на всю дистанцию.`:`В заезде — ${n} ${plural(n,'круг','круга','кругов')}${all>n?' из '+all:''} по ${km(cfg.realLap)}; боксы открыты до последнего круга.`;}
   if(!cfg.closed&&['circuit','oval','endurance'].includes(rc.t)&&!mech)return 'В заезде — участок длинного круга: боксов на нём нет, шины и бак — на всю дистанцию.';
   if(mech&&!cfg.pits)return 'В машине едут механик и запасное колесо: прокол или поломку чинят у обочины — кнопка 🔧.';
@@ -39884,6 +39887,15 @@ PROC81.push({s:'stock',y0:1932,y1:1959,crew:3,fuel:'can',lps:4,tank:83,wheel:'nu
 function noStopGP82(rc){return !!rc&&rc.t==='circuit'&&rc.y>=1958&&rc.y<=1981&&rc.km<=460&&pitSer81(rc)==='gp';}
 {const f0=wearSetup;wearSetup=function(c,trk,rc){f0.apply(this,arguments);try{if(trk.cfg.pits&&noStopGP82(rc)){if(c.fuelRate)c.fuelRate=Math.min(c.fuelRate,100/(1.18*trk.raceLen));c.tyreRate=Math.min(c.tyreRate,100/(1.7*trk.raceLen));}}catch(e){errQuiet(e);}};}
 {const f0=stopsTxt82;stopsTxt82=function(rc){const t=f0.apply(this,arguments);return t&&noStopGP82(rc)?t.replace('боксы открыты до последнего круга','в эти годы Гран-при ехали без остановок: бака и шин хватает, в боксы — только с проколом или после удара'):t;};}
+/* ---------- серийные машины на овале (NASCAR): вес, шины и воздух — по правилам класса ----------
+   Поле серии даёт мотор (около 600 л. с. в 1980 году), а кузов выходил весом 1 045 кг со сцеплением гоночной «Формулы» — круг на Норт-Уилксборо
+   быстрее истории. Наименьший вес Гранд Нэшнл и Уинстон Кап — 3 700–4 000 фунтов (с пилотом около 1 680–1 800 кг), шина — узкая слик-радиалка без
+   прижимной силы. Одинаково для всех машин заезда, и для машины игрока. */
+const STOCK82={kg:[[1949,1750],[1965,1800],[1981,1760],[1990,1660],[1999,1620]],grip:[[1949,0.95],[1965,1.15],[1972,1.3],[1980,1.38],[1990,1.45],[1999,1.52]],kd:[[1949,0.66],[1969,0.56],[1980,0.57],[1990,0.5],[1999,0.5]]};
+function tab82(A,y){if(y<=A[0][0])return A[0][1];for(let i=1;i<A.length;i++)if(y<=A[i][0]){const a=A[i-1],b=A[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);}return A[A.length-1][1];}
+{const f0=mkRaceCar;mkRaceCar=function(e,y,trk){const c=f0.apply(this,arguments);try{const rc=trk&&trk.rc;if(!rc||rc.cls81!=='stock'||rc.y<1949||c.cls==='moto')return c;
+    const m=Math.max(c.m,tab82(STOCK82.kg,rc.y)),kd=Math.max(c.kd,tab82(STOCK82.kd,rc.y)),v0=c.vtop;c.grip=Math.min(c.grip,tab82(STOCK82.grip,rc.y)*(e.tyre==='soft'?1.03:0.98));if(m===c.m&&kd===c.kd)return c;
+    c.Iz*=m/c.m;c.m=m;c.kd=kd;let v=c.vtop;for(let i=0;i<30;i++){const f=kd*v*v*v+c.crr*m*GRAV*v-c.P,df=3*kd*v*v+c.crr*m*GRAV;v=Math.max(3,v-f/df);}c.vtop=v;c.gr=c.gr.map(g=>g*v/v0);}catch(err){errQuiet(err);}return c;};}
 
 /* ================= RACE RENDER: pseudo-3D road over real physics, sprites, HUD ================= */
 const RV={CAMH:2.7,BACK:5.6,CAMD:1.15,DRAW:190,HOR:0.36};
