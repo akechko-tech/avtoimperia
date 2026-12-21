@@ -58,12 +58,12 @@ function flStep(ac,dt){if(ac.crash)return;if(ac.heli){flHeli80(ac,dt);return;}/*
   // подушка у земли: индуктивное сопротивление меньше, когда до земли меньше размаха
   const gb=Math.max(0.5,agl)/ac.gr.span,ge=gb<1?(16*gb*gb)/(1+16*gb*gb):1;
   // винт на малом газу «мельница» — тормозит (крутое планирование без мотора)
-  const CD=A.cd0*(typeof airMachK==='function'?airMachK(A,V,rho):1)*(1+ac.dmg.wing*0.6+ac.dmg.tail*0.3)+CL*CL/(Math.PI*A.ar*A.e)*ge+1.25*Math.pow(Math.sin(al),2)*sw+0.5*Math.pow(Math.sin(be),2)+(pw<0.2?ac.gr.propA*0.22*(1-pw/0.2)/S:0)+(ac.cdX||0)+flp*0.06/* 0.80: тормозные щитки и закрылки */;
+  const CD=A.cd0*(typeof airMachK==='function'?airMachK(A,V,rho):1)*(1+ac.dmg.wing*0.6+ac.dmg.tail*0.3)+CL*CL/(Math.PI*A.ar*A.e)*ge+1.25*Math.pow(Math.sin(al),2)*sw+0.5*Math.pow(Math.sin(be),2)+(pw<0.2?ac.gr.propA*0.22*(1-pw/0.2)/S:0)+(ac.cdX||0)+(ac.cdL82||0)+flp*0.06/* 0.80: тормозные щитки и закрылки */;
   let ld=v3x(vh,ac.rt);const ll=l3(ld)||1;ld=[ld[0]/ll,ld[1]/ll,ld[2]/ll];
   const T=pw>0?airThrust(A,Math.max(0,u),h,pw)*(FL.wx?FL.wx.sig:1):0;
   const Lf=qd*S*CL,Df=qd*S*CD,Yf=-qd*S*0.25*Math.sin(be);
   const F=[ld[0]*Lf-vh[0]*Df+ac.rt[0]*Yf+ac.fw[0]*T,ld[1]*Lf-vh[1]*Df+ac.rt[1]*Yf+ac.fw[1]*T-m*FLG,ld[2]*Lf-vh[2]*Df+ac.rt[2]*Yf+ac.fw[2]*T];
-  ac.n=(Lf*d3(ld,ac.up))/(m*FLG);ac.stall=Math.abs(al)>ac.as?1:0;ac.T=T;ac.L=Lf;ac.D=Df;
+  ac.n=(Lf*d3(ld,ac.up))/(m*FLG);ac.stall=Math.abs(al)>ac.as?1:0;ac.stT82=ac.stall&&!ac.gnd?(ac.stT82||0)+dt:0;/* 0.82 (82.24): «СРЫВ!» — когда крыло сорвалось дольше трети секунды, а не на порыве */ac.T=T;ac.L=Lf;ac.D=Df;
   if(ac.gnd){flGround(ac,dt,F,Lf,ld,Df,T,pw,qd,V);flBurn(ac,dt,pw,run);return;}
   const a=[F[0]/m,F[1]/m,F[2]/m];
   // ---- вращение: нос идёт за траекторией, ручка добавляет угол атаки; крен — скорость крена; нос — по потоку
@@ -75,7 +75,7 @@ function flStep(ac,dt){if(ac.crash)return;if(ac.heli){flHeli80(ac,dt);return;}/*
   // отклонённой всё время. Режим «ручка держит» (c.hold): отпустили — аэроплан идёт, как шёл: тот же наклон траектории, тот же крен.
   // У самой посадочной скорости лётчик всё же опускает нос сам — висеть на срыве он не станет.
   let gRef=0;if(c.hold){if(Math.abs(c.sy)>=0.12||ac.gh==null)ac.gh=gam;if(V<ac.Vs*1.2&&ac.gh>0)ac.gh=Math.max(0,ac.gh-dt*0.15);if(V<ac.Vs*1.04&&ac.gh>-0.06)ac.gh=Math.max(-0.06,ac.gh-dt*0.1);gRef=clamp(ac.gh,-1.3,1.3);}else ac.gh=null;
-  const aLvl=clamp(ac.a0+m*(FLG*Math.cos(gam)-0.45*Math.max(8,V)*(gam-gRef))/cphi/Math.max(1,qd*S*ac.CLa),ac.an,ac.as-0.015);
+  const aLvl=clamp(ac.a0+m*(FLG*Math.cos(gam)-0.45*Math.max(8,V)*(gam-gRef))/cphi/Math.max(1,qd*S*ac.CLa*(1+(ac.flapL82||0))),ac.an,ac.as-0.015);
   let aCmd;if(c.aCmd!==undefined&&c.aCmd!==null)aCmd=clamp(c.aCmd,ac.an,ac.as+D.stall);
   else{if(Math.abs(c.sy)<0.12)ac.tr+=(aLvl-ac.tr)*Math.min(1,dt*ac.trimK);aCmd=c.sy>=0?ac.tr+c.sy*(ac.as+D.stall-ac.tr):ac.tr+c.sy*(ac.tr-ac.an-0.02);}
   // 0.40: на «Юном» и «Лёгкой» лётчик не даёт крылу сорваться с ручки: угол атаки — не выше критического с запасом, и чем быстрее
@@ -210,7 +210,7 @@ function flAuto(ac,o){const c=ac.ctl,V=Math.max(4,ac.V),W=flW();
   if(ac.gnd){c.aCmd=null;c.thr=o.thr===undefined?1:o.thr;const e=angWrap(hdg-flHdg(ac));c.sx=clamp(e*2,-1,1);c.sy=ac.V>ac.Vs*1.12?0.85:ac.V>ac.Vs*0.6?-0.4:0;return;}
   // 0.49: крен автопилота — по запасу скорости: в вираже скорость срыва растёт (Vs/√cos φ), у самой посадочной скорости лётчик кренит едва-едва.
   // Истребителю в бою (edge) предел не ставим — он сам знает, что делает
-  const psi=flHdg(ac),e=angWrap(hdg-psi),bm=o.edge?(o.bank||0.6):Math.min(o.bank||0.6,Math.max(0.15,Math.acos(clamp(Math.pow(1.1*ac.Vs/V,2),0,1)))),phi=flBank(ac);
+  const psi=flHdg(ac),e=angWrap(hdg-psi),bm=o.edge?(o.bank||0.6):Math.min(o.bank||0.6,Math.max(0.15,Math.acos(clamp(Math.pow(1.1*ac.Vs/V,2)/(1+(ac.flapL82||0)),0,1)))),phi=flBank(ac);
   const aglB=ac.p[1]-Math.max(0,W.H(ac.p[0],ac.p[2])),bmL=o.edge?bm:bm*clamp((aglB-4)/21,0.12,1);/* 0.61: у самой земли лётчик не кренит круто — крыло цепляло землю на развороте */
   const phiT=clamp(e*1.7,-bmL,bmL);c.sx=clamp((phiT-phi)*2.4-ac.w[0]*0.3,-1,1);c.lvl=false;
   const gam=Math.asin(clamp(ac.v[1]/Math.max(1,l3(ac.v)),-1,1)),cmax=Math.max(0.03,Math.min(0.35,(ac.st.climb/60)/V*0.9));
@@ -224,14 +224,14 @@ function flAuto(ac,o){const c=ac.ctl,V=Math.max(4,ac.V),W=flW();
   // скорость не ниже 1,3 посадочной: на малой скорости нос — ниже
   // 0.49: у аэропланов 1909–1911 годов наибольшая скорость — всего 1,2–1,35 посадочной: «не ниже 1,3» им не по силам, автопилот опускал нос до самой земли.
   // Запас — не больше девяти десятых от наибольшей скорости (но не меньше 1,08 посадочной)
-  const vmin=ac.Vs*(o.vmin||flVminK(ac));if(V<vmin&&agl>floor*0.5)gT=Math.min(gT,gam-(vmin-V)*0.03);
+  const vmin=ac.Vs*(o.vmin||flVminK(ac));if(V<vmin&&agl>floor*0.5)gT=Math.min(gT,Math.max(gam-(vmin-V)*0.03,-Math.max(0.16,o.dive||0)));/* 0.82 (82.24): нос вниз — не круче 9°: раньше поправка копилась, и тяжёлая машина на автопилоте уходила в пике */
   // угол атаки: нормальная перегрузка, чтобы траектория шла к нужному наклону, с поправкой на крен
-  const rho=RHO0*airSig(ac.p[1]),qd=0.5*rho*V*V,den=Math.max(1,qd*ac.A.S*ac.CLa),nv=(V*1.2*(gT-gam)+FLG*Math.cos(gam))/Math.max(0.35,Math.cos(phi));
+  const rho=RHO0*airSig(ac.p[1]),qd=0.5*rho*V*V,den=Math.max(1,qd*ac.A.S*ac.CLa*(1+(ac.flapL82||0))),nv0=V*1.2*(gT-gam)+FLG*Math.cos(gam),nv=(o.edge?nv0:clamp(nv0,0.2*FLG,2.4*FLG))/Math.max(0.35,Math.cos(phi));
   c.aCmd=clamp(ac.a0+ac.m*nv/den,ac.an+0.02,ac.as-(o.edge?0.005:0.03)-((ac.dif||FLY_DIF0).stall<0.02?0.01:0));c.sy=0;/* 0.40: на лёгких уровнях автопилот держит запас до срыва */
   if(o.spd!==undefined)c.thr=clamp(0.55+(o.spd-ac.V)*0.12,0,1);else c.thr=o.thr===undefined?1:o.thr;}
 /* ---------- 0.38: посадка лётчиком («Сесть»): выход на дальнюю точку, глиссада 4° на круг, выравнивание у земли, пробег ----------
    A — центр поля [x,z], gy — его высота. Состояние — в ac.ld; возвращает 'ip' | 'final' | 'flare' | 'roll' | 'done' */
-function flAutoLand(ac,A,gy,dt){const W=flW();let L=ac.ld;const dx=ac.p[0]-A[0],dz=ac.p[2]-A[1],d=Math.hypot(dx,dz);
+function flAutoLand(ac,A,gy,dt){if(A.rw82)return flAutoLand82(ac,A.rw82,dt);/* 0.82 (82.20): есть полоса — заход по её оси (41l2-land82.js) */const W=flW();let L=ac.ld;const dx=ac.p[0]-A[0],dz=ac.p[2]-A[1],d=Math.hypot(dx,dz);
   // 0.49: дальняя точка — по скорости аэроплана (минута лёта: 700 м у машины 1909 года, 1900 м у быстрой), высота над ней — по глиссаде.
   // Раньше все уходили на 1900 м и 130 м: слабый аэроплан туда не добирался и назад шёл ниже глиссады
   if(!L){const u=d>50?[dx/d,dz/d]:[0,1],R=clamp(ac.Vs*60,600,ac.Vs>32?2800:1900);/* 0.61: быстрой машине — прямая длиннее */L=ac.ld={st:d>R*0.75&&ac.p[1]<gy+d*Math.tan(0.07)+120?'final':'ip',u,R,/* 0.61: издалека сразу на прямую — только если не выше глиссады; иначе сначала к дальней точке, терять высоту */hIP:Math.max(40,R*Math.tan(0.07)),ip:[A[0]+u[0]*R,A[1]+u[1]*R],t:0};}
@@ -280,7 +280,7 @@ function flKinAxes(k){const s=Math.sin(k.psi),c=Math.cos(k.psi),cp=Math.cos(k.pi
 
 // 0.80, блок 10 (ТЗ 8.13): закрылки — выпущены вручную (кнопка «Закрылки»), а у машин с закрылками (монопланы с 1935 года) лётчик выпускает
 // их на взлёте и посадке сам: у земли и на малой скорости — четверть прибавки подъёмной силы. Полоса — бетон, а не трава (FW.rw80 — 49j-air3d.js)
-function flFlap80(ac,V,agl){if(ac.flapK>0)return ac.flapK;return ac.flapAuto&&V<ac.Vs*1.5&&agl<300?0.25:0;}
+function flFlap80(ac,V,agl){if(ac.flapK>0||ac.flapL82>0)return Math.max(ac.flapK||0,ac.flapL82||0);/* 0.82 (82.24): посадочные закрылки — 41l2-land82.js */if(ac.fl82&&ac.flapAuto)return 0.25*clamp((1.6-V/ac.Vs)/0.15,0,1);/* 0.82 (82.24): на испытании закрылки держит скорость, а не высота: раньше на 300 м они пропадали разом — тяжёлая машина срывалась на ровном месте */return ac.flapAuto&&V<ac.Vs*1.5&&agl<300?0.25:0;}
 function flOnRw80(x,z){if(FL.rwSim80)return true;const R=typeof FW!=='undefined'&&FW&&FW.rw80;if(!R)return false;for(const r of R)if(Math.abs(x-r.x)<r.hw&&Math.abs(z-r.z)<r.hl)return true;return false;}
 
 /* ---------- 0.80, блок 10 (ТЗ 4.15): ПОЛЁТ НА ВЕРТОЛЁТЕ ----------
@@ -296,7 +296,7 @@ function flHeli80(ac,dt){const W=flW(),m=ac.m,c=ac.ctl,gy=Math.max(W.H(ac.p[0],a
   const pT=-clamp(c.sy,-1,1)*0.44,rT=clamp(c.sx,-1,1)*0.6;H.p+=(pT-H.p)*Math.min(1,dt*2.4);H.r+=(rT-H.r)*Math.min(1,dt*2.6);
   const Vh=Math.hypot(ac.v[0],ac.v[2]);H.y+=(c.rd*0.9+Math.sin(H.r)*Math.min(1,Vh/15)*0.7)*dt*(ac.gnd?0:1);
   const cy=Math.cos(H.y),sy=Math.sin(H.y),cp=Math.cos(H.p),sp=Math.sin(H.p),cr=Math.cos(H.r),sr=Math.sin(H.r);
-  const fw0=[sy,0,cy],rt0=[cy,0,-sy];ac.fw=v3n([fw0[0]*cp,-sp,fw0[2]*cp]);ac.up=v3n([fw0[0]*sp*cr+rt0[0]*(-sr),cp*cr,fw0[2]*sp*cr+rt0[2]*(-sr)]);ac.rt=v3x(ac.up,ac.fw);
+  const fw0=[sy,0,cy],rt0=[cy,0,-sy];ac.fw=v3n([fw0[0]*cp,-sp,fw0[2]*cp]);ac.up=v3n([fw0[0]*sp*cr+rt0[0]*sr,cp*cr,fw0[2]*sp*cr+rt0[2]*sr]);/* 0.82: ручка вправо — винт кренится вправо; раньше машина поворачивала вправо, а сносило её влево */ac.rt=v3x(ac.up,ac.fw);
   const T=pw*1.35*m*FLG,kD=1.35*m*FLG*Math.sin(0.44)/(vmax*vmax);
   const F=[ac.up[0]*T-ac.v[0]*Math.hypot(...ac.v)*kD,ac.up[1]*T-m*FLG-ac.v[1]*Math.abs(ac.v[1])*kD*4,ac.up[2]*T-ac.v[2]*Math.hypot(...ac.v)*kD];
   if(ac.gnd){if(F[1]<=0){ac.v=[0,0,0];ac.p[1]=gy+flHcg(ac,0);flBurn(ac,dt,pw,run);ac.V=0;ac.Vg=0;return;}ac.gnd=0;ac.lift=(ac.lift||0)+1;ac.liftT=ac.t;}

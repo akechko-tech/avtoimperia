@@ -120,7 +120,7 @@ function atWar(a,b,y,m){if(a===b)return false;const t=y+m/12;if(!(a==='de'||b===
 function warAssets(s,c){const L=[],lv=impLv(s,c),bld=s.impB&&s.impB[c],H=(s.hold||[]).filter(h=>h.c===c),d=dealerCount(s,c);
   if(H.length)L.push(H.map(h=>`марка «${h.nm||h.n}»${h.mode==='int'?'':` (доля ${Math.round((h.st||0)*100)}%)`}`).join(', '));
   if(lv>=4||(bld&&bld.lv>=4))L.push('свой завод');else if(lv>=3||(bld&&bld.lv>=3))L.push('сборочный цех');else if(lv>=2||(bld&&bld.lv>=2))L.push('своё отделение');
-  if(s.lic&&s.lic[c])L.push('лицензия местному заводу');if(lv===1)L.push('договор с импортёром');if(d>0)L.push(`${fmtN(d)} ${plural(d,'дилер','дилера','дилеров')}`);
+  if(s.lic&&s.lic[c])L.push('лицензия местному заводу');if(lv===1)L.push('договор с импортёром');if(d>0)L.push(`${fmtN(d)} ${pluralT(d,'дилер','дилера','дилеров')}`);
   if(c==='uk'&&s.hub&&s.hub.ca)L.push('сборка в Канаде');return L;}
 function warSeize(s){for(const c of Object.keys(COUNTRIES)){if(c===s.country||!atWar(s.country,c,s.y,s.m))continue;const W=warAssets(s,c);if(!W.length)continue;
   const lv=impLv(s,c),bld=s.impB&&s.impB[c],B=(s.hold||[]).filter(h=>h.c===c),top=Math.max(lv,bld?bld.lv:0),loss=top>=2?impCost(s,c,top)*0.7:0;

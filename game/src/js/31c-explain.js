@@ -190,7 +190,7 @@ function xpopAdm(s){const L=s.last||{},P=L.admP||admParts(s,L),rev=(L.rev||0)+(L
     <p class="xp-w">Правление, бухгалтерия, юристы, сбыт. Доля выручки растёт с размером: больше машин, стран и моделей — больше управляющих, бумаг и согласований.${(()=>{const kd=DIFFS[s.diff]&&DIFFS[s.diff].org!=null?DIFFS[s.diff].org:1,kp=k/(kd||1),P0=PIONEERS[s.pioneer];return Math.abs(k-1)>0.001?` ${Math.abs(kd-1)>0.001?`На уровне «${esc(dn)}» рост с размером ×${xn(kd,1)}`:''}${Math.abs(kp-1)>0.004?`${Math.abs(kd-1)>0.001?', у ':'У '}${esc(P0?P0.name:'')} — ещё ×${xn(kp,2)}`:''} — уже в строках ниже.`:'';})()}</p>
     <table class="xp-t xp-c xp-a">
     ${row('Основа','правление, бухгалтерия, юристы',pp(P.base))}
-    ${row('Выпуск',`${P.made||!P.mm?`${fmtN(P.made)} ${plural(P.made,'машина','машины','машин')}`:''}${P.mm?`${P.made?' и ':''}${fmtN(P.mm)} ${plural(P.mm,'мотоцикл','мотоцикла','мотоциклов')} (мотоцикл — четверть машины)`:''} в месяц: каждое удвоение сверх ~400 — +1,1%`,'+'+pp(P.out*k))}
+    ${row('Выпуск',`${P.made||!P.mm?`${fmtN(P.made)} ${pluralT(P.made,'машина','машины','машин')}`:''}${P.mm?`${P.made?' и ':''}${fmtN(P.mm)} ${pluralT(P.mm,'мотоцикл','мотоцикла','мотоциклов')} (мотоцикл — четверть машины)`:''} в месяц: каждое удвоение сверх ~400 — +1,1%`,'+'+pp(P.out*k))}
     ${row('Страны сбыта за границей',P.fmL&&P.fmL.length?P.fmL.map(c=>(COUNTRIES[c]||{}).name||c).join(', ')+' — по 0,5%':'нет',(P.cty?'+':'')+pp(P.cty*k))}
     ${row('Модели в производстве',nmTxt+'; снятые — не в счёт. Три — в основе, каждое удвоение сверх них +1,2%',(P.mdl?'+':'')+pp(P.mdl*k))}
     ${row('Итого',`${pp(L.admK||P.total)} выручки ${money(rev)}`,money(L.adm||0),'xp-tot')}</table>
@@ -202,7 +202,7 @@ function xpopDlr(s){const L=s.last||{},home=s.country,row=(l,sub,v,cls)=>`<tr${c
   const rows=cs.map(c=>{if(warCut(s,c))return row(COUNTRIES[c].name,'блокада — сеть не работает',money(0));
     const d=dealerCount(s,c),up=dealerUpkeep(s,c),k=dealerMult(s,c),mk=L.mk&&L.mk[c],sold=Math.round((mk&&mk.sold)||0),cap=Math.round(dealerCapOf(s,c)),ld=cap>0?sold/cap:0,dc=d*up,im=c===home?0:impUpkeep(s,c);tot+=dc+im;
     if(d>=10&&cap>0&&ld<0.6)low.push({t:COUNTRIES[c].name+' — '+Math.round(ld*100)+'%',acq:typeof acqIn==='function'&&acqIn(s,c).length>0});
-    return row(`${COUNTRIES[c].name}: ${fmtN(d)} ${plural(d,'дилер','дилера','дилеров')}`,`по ${money(up)} в месяц${k>1.01?` (салоны больше обычного ×${xn(k,2).replace(/,?0+$/,'')})`:''} · продали ${fmtN(sold)} из ${fmtN(cap)} возможных — загрузка ${Math.round(ld*100)}%`,money(dc))
+    return row(`${COUNTRIES[c].name}: ${fmtN(d)} ${pluralT(d,'дилер','дилера','дилеров')}`,`по ${money(up)} в месяц${k>1.01?` (салоны больше обычного ×${xn(k,2).replace(/,?0+$/,'')})`:''} · продали ${fmtN(sold)} из ${fmtN(cap)} возможных — загрузка ${Math.round(ld*100)}%`,money(dc))
       +(im>0?row(`${COUNTRIES[c].name}: ${IMP_LV[impLv(s,c)].n.toLowerCase()}`,'содержание представительства',money(im)):'');}).join('');
   return `<div class="xp-h"><b>Дилерская сеть · ${money(L.dlr||tot)} в месяц</b><button class="iconbtn xp-x" data-act="xpopClose" aria-label="Закрыть">×</button></div>
     <p class="xp-w">Завод платит дилерам за агентов, вывеску, демонстрационную машину и выучку механика; салон побольше — дороже и продаёт больше. За границей — ещё отделение, сборка или свой завод.</p>

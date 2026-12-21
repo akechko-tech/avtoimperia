@@ -79,7 +79,7 @@ function air81Airline(s){if(!s.al80)return typeof alCardHTML80==='function'&&alO
     <p class="small muted" style="margin-top:6px">Авиакомпания возит пассажиров и почту, сама покупает аэропланы — сначала у своего завода, если он делает подходящий пассажирский; налёт своих машин поднимает их надёжность и славу марки.</p></section>`:'';
   const A=s.al80,F=al81Init(s),R=al81Ref(s),own=al81Own(s),pend=((s.air&&s.air.orders)||[]).filter(o=>o.al81),nOwn=F.fl.filter(x=>x.k==='own').reduce((a,x)=>a+x.n,0),N=al81Fleet(F);
   const types={};F.fl.forEach(x=>{types[x.name+(x.k==='own'?' (свой)':'')]=(types[x.name+(x.k==='own'?' (свой)':'')]||0)+x.n;});
-  return `<section class="card" id="sec-air81-al"><div class="row"><h2>🛫 ${esc(A.n)}</h2><span class="pill">${fmtN(N)} ${plural(N,'аэроплан','аэроплана','аэропланов')}</span></div>
+  return `<section class="card" id="sec-air81-al"><div class="row"><h2>🛫 ${esc(A.n)}</h2><span class="pill">${fmtN(N)} ${pluralT(N,'аэроплан','аэроплана','аэропланов')}</span></div>
     <div class="stat-grid" style="margin-top:8px"><div><span>Маршрутов</span><b>${fmtN(F.routes||Math.max(1,Math.round(N/2)))}</b></div><div><span>Загрузка</span><b>${Math.round((F.lf||0)*100)} %</b></div><div><span>Пассажиров в месяц</span><b>${fmtN(F.pax||0)}</b></div><div><span>Выручка в месяц</span><b>${money(F.rev||0)}</b></div></div>
     <p class="small muted" style="margin-top:6px">Парк: ${Object.entries(types).map(([k,v])=>`${esc(k)} — ${v}`).join(', ')||'—'}${pend.length?` · ждём от своего завода: ${pend.reduce((a,o)=>a+o.left,0)}`:''}. Нужно по капиталу: ${fmtN(F.need||N)}. Прибыль месяца ${money(Math.round(A.pr||0))}, капитал ${money(Math.round(A.cap))}.</p>
     <div class="label" style="margin-top:10px">Что даёт заводу</div>

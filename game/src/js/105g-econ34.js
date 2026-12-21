@@ -152,7 +152,7 @@ function leaveValue(s,c){const lv=impLv(s,c);let v=0;for(let l=lv;l>=3;l--)v+=im
 function leaveOk(s,c){return c!==s.country&&!(s.lic&&s.lic[c])&&(dealerCount(s,c)>0||impLv(s,c)>0)&&!impBuilding(s,c);}
 function leaveCountry(s,c){if(!leaveOk(s,c))return false;const d=dealerCount(s,c),lv=impLv(s,c),v=leaveValue(s,c),save=dealerCount(s,c)*dealerUpkeep(s,c)+impUpkeep(s,c);
   s.dealers[c]=0;if(s.dcap)delete s.dcap[c];if(s.dAdd)delete s.dAdd[c];s.imp=s.imp||{};s.imp[c]=0;if(s.pmk)delete s.pmk[c];s.cash+=v;
-  addLog(`${COUNTRIES[c].name}: «${s.company}» уходит из страны — ${fmtN(d)} ${plural(d,'дилер закрыт','дилера закрыты','дилеров закрыто')}${lv>=2?`, ${IMP_LV[lv].n.toLowerCase()} — ${v?'продано за '+money(v):'закрыто'}`:''}. Расходы меньше на ${money(save)} в месяц, контора — без этой страны. Марку там будут забывать.`);return true;}
+  addLog(`${COUNTRIES[c].name}: «${s.company}» уходит из страны — ${fmtN(d)} ${pluralT(d,'дилер закрыт','дилера закрыты','дилеров закрыто')}${lv>=2?`, ${IMP_LV[lv].n.toLowerCase()} — ${v?'продано за '+money(v):'закрыто'}`:''}. Расходы меньше на ${money(save)} в месяц, контора — без этой страны. Марку там будут забывать.`);return true;}
 // салоны поменьше: шаг −0,25 (содержание дилера — пропорционально размеру салона)
 function dealerShrink(s,c){const k=dealerMult(s,c);if(k<=1.001)return false;s.dcap=s.dcap||{};s.dcap[c]=+Math.max(1,k-0.25).toFixed(3);if(s.dAdd&&s.dAdd[c])s.dAdd[c]=Math.max(0,s.dAdd[c]-dealerCount(s,c)*0.25);
   addLog(`${COUNTRIES[c].name}: салоны дилеров поменьше — содержание сети меньше на ${money(dealerCount(s,c)*22*cpi(s)*0.25*clamp(0.4+0.06*(yf(s)-1895),0.4,1))} в месяц.`);return true;}

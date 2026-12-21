@@ -73,7 +73,7 @@ function b81Inside(M,o){if(!MLOD)return;const {x,fy,zDash,yDash,zHead,yHead,dark
   mTube(M,[[0,fy+0.14,zDash-0.35],[0,fy+0.38,zDash-0.42]],0.008,4,'#9a9da2','chrome');mSphere(M,0,fy+0.4,zDash-0.43,0.022,'#141414','paint');
   [-0.1,0,0.1].forEach((dx,i)=>mRBox(M,x+dx-0.03,fy+0.06,zDash-0.08,x+dx+0.03,fy+0.12,zDash-0.06,0.005,i===2?'#2a2a2a':'#3a3a3a','paint'));}
   if(zHead!==undefined){mRBox(M,-0.09,yHead-0.06,zHead-0.03,0.09,yHead-0.015,zHead-0.01,0.008,'#1a1a1a','paint');
-    [-1,1].forEach(sd=>mRBox(M,sd*0.38-0.18,yHead-0.02,zHead-0.2,sd*0.38+0.18,yHead-0.008,zHead-0.03,0.006,o.visor||'#cfc8b8','cloth'));}}
+    [-1,1].forEach(sd=>mRBox(M,(sd*0.38-0.18)*(o.vk||1),yHead-0.02,zHead-0.2,(sd*0.38+0.18)*(o.vk||1),yHead-0.008,zHead-0.03,0.006,o.visor||'#cfc8b8','cloth'));}}
 // стрелка прибора: тонкая планка на циферблате (центр c, нормаль n — к водителю)
 function b81Needle(M,c,n,r,a){const N=b81nrm(n),u=b81nrm(b81crs([0,1,0],N)),v=b81crs(N,u),d=[u[0]*Math.cos(a)+v[0]*Math.sin(a),u[1]*Math.cos(a)+v[1]*Math.sin(a),u[2]*Math.cos(a)+v[2]*Math.sin(a)],s=b81crs(N,d),w=0.0025,p0=b81add(c,N,0.004),p1=b81add(p0,d,r*0.85);
   mFace(M,[b81add(p0,s,-w),b81add(p0,s,w),b81add(p1,s,w*0.3),b81add(p1,s,-w*0.3)],'#c2361f','paint',b81add(c,N,-1));}
@@ -181,3 +181,13 @@ function b81Dash10(M,o){if(!MLOD)return;const {z,y0,y1,w,sx}=o,y=o.y||1905,brass
   if(y>=1914){G(0,gy-0.02,0.03,0.5,5);G(sx>0?-0.2:0.2,gy-0.02,0.03,0.4,5);}
   // ручной насос давления в баке (до 1914 года) — латунный цилиндр с ручкой
   if(y<1914&&y>=1904){const px=sx>0?w-0.08:-w+0.08;mLathe(M,[px,y0+0.06,zf-0.03],'y',[[0.02,0],[0.02,0.16],[0.012,0.17]],8,brass,bM);mRBox(M,px-0.035,y0+0.24,zf-0.04,px+0.035,y0+0.255,zf-0.02,0.004,'#2a1c10','wood');}}
+
+/* ---------- 0.82 (82.21): фара — в передней кромке, а не на капоте и не на боку ----------
+   Слово автора: «Фары на боках и чёрт знает где». Место фары бралось по высоте и ширине: если кромка носа ниже — точка уезжала назад на
+   капот, если фара шире носа — заворачивала на бок крыла. b81Front спускает и сдвигает её внутрь, пока поверхность не смотрит вперёд;
+   b81RX — то же для прямоугольной фары шириной ±w; b81Fwd — ось линзы: вперёд, с малым разворотом по крылу. */
+function b81Front(Sh,x,y,o){o=o||{};const sd=x<0?-1:1,nx=o.nx||0.58,ny=o.ny||0.55;let ax=Math.abs(x),q=Sh.end(sd*ax,y,true);const zn=Sh.end(0,Math.max(0.3,y-0.15),true)[0][2];
+  for(let k=0;k<60;k++){const n=q[1];if((Math.abs(n[0])>nx||zn-q[0][2]>0.7)&&ax>0.12)ax-=0.015;else if(n[1]>ny)y-=0.012;else break;q=Sh.end(sd*ax,y,true);}return [q[0],q[1],sd*ax,y];}
+function b81RX(Sh,x,w,y,nx){let ax=Math.abs(x);const z0=Sh.end(0.02,y,true)[0][2];for(let k=0;k<40&&ax>w+0.05;k++){const q=Sh.end(ax+w,y,true);if(Math.abs(q[1][0])<=(nx||0.66)&&z0-q[0][2]<0.4)break;ax-=0.012;}return ax;}
+function b81RY(Sh,x,y,h,ny){for(let k=0;k<30;k++){if(Sh.end(x,y+(h||0),true)[1][1]<=(ny||0.6))break;y-=0.012;}return y;}
+const b81Fwd=n=>b81nrm([n[0]*0.35,Math.max(-0.12,Math.min(0.2,n[1]*0.35)),1]);
