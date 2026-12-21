@@ -398,14 +398,15 @@ function mkCountry(c,s,models,ov,kap,rhoOv){
   const rhoM=rhoOv!=null?rhoOv:models.some(m=>m.probe?isMotoSeg(m.probe.g):isMoto(m))?Math.max(rho,bikeReach(s,c)):rho;
   // 0.51, этап 5: M — во сколько раз марки-соперники класса сейчас привлекательнее своей истории (цена, машина, рассрочка); без их ходов — 1
   const FM=g=>kap?1:firmTerms(s,c,g).M;
-  const rivals=CARSEG.map(g=>({g,q:QG[g],P:prefP(g,c,s)*pwOf(s,c,g),fair:prefP(g,c,s),k:K(g),M:FM(g)}));
+  const KV={};CARSEG.forEach(g=>KV[g]=K(g));const CSG=CARSEG.filter(g=>KV[g]>-50);   // 0.82: класса, которого в стране ещё нет (внедорожники, суперкары, минивэны до своего года), в расчёте нет вовсе
+  const rivals=CSG.map(g=>({g,q:QG[g],P:prefP(g,c,s)*pwOf(s,c,g),fair:prefP(g,c,s),k:KV[g],M:FM(g)}));
   MOTOSEG.forEach(g=>{if(segAnnual(c,g,s)>0)rivals.push({g,q:QG[g],P:prefP(g,c,s)*pwOf(s,c,g),fair:prefP(g,c,s),k:K(g),M:FM(g),mo:1});});   // этап 5б: мотомарки — тоже фирмы
   const pr=md=>offerPrice(md,c,s,ov&&ov.id===md.id?ov.price:undefined);
   const offs=models.filter(m=>m.probe?m.probe.g!=='truck':!isTruck(m)).map(md=>{if(md.probe)return {md,...md.probe};const g=segIn80(md,c,s);const eB=modelExtrasB(md,c,s),eP=modelExtrasP(md,c,s);return {md,g,q:mq(md,s,c,g),P:pr(md),fair:prefP(g,c,s)*payK(md),e:eB+eP,eB,eP};});
-  const BK={};CARSEG.forEach(g=>BK[g]=brandK(c,g,s));MOTOSEG.forEach(g=>{if(offs.some(o=>o.g===g))BK[g]=brandK(c,g,s);});
+  const BK={};CSG.forEach(g=>BK[g]=brandK(c,g,s));MOTOSEG.forEach(g=>{if(offs.some(o=>o.g===g))BK[g]=brandK(c,g,s);});offs.forEach(o=>{if(BK[o.g]===undefined&&SEG[o.g])BK[o.g]=brandK(c,o.g,s);});
   // исходная доля новой марки внутри класса: при равной машине она прежняя; там, где соперников почти нет, марка одна в классе
   // имя марки внутри класса: исходная доля новой марки (BK против силы соперников k) и её слава
-  const MU=nestMu(s),TH=NEST_TH+(1-NEST_TH)/MU,KG={};for(const g in BK)KG[g]=K(g);
+  const MU=nestMu(s),TH=NEST_TH+(1-NEST_TH)/MU,KG={};for(const g in BK)KG[g]=KV[g]!==undefined?KV[g]:K(g);
   const R={c,f,H,inc,k,rho,rhoM,fleet:fleetOf(s,c),shop:0,buyers:0,segs:{},by:{},kap:kap?1:0};
   ALLSEG.forEach(g=>R.segs[g]={inc:0,you:0,size:0,price:prefP(g,c,s)});models.forEach(m=>R.by[m.id]=0);
   // чем машина игрока лучше обычной машины класса (без имени марки): всего и отдельно ценой — на это смотрят фирмы-соперники
