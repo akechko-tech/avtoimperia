@@ -52,7 +52,7 @@ B81_KINDS.gt60=X=>{const {M,S,hi,y}=X,C=gt82P(S),col=S.color||'#9a1a1a',blk='#14
   if(!slot)for(let k=-4;k<=4;k++){const xx=gw*k/5,hh=gh*Math.sqrt(1-Math.pow(k/5,2))*0.95;b81Rib(M,t=>nF(xx,gy-hh+2*hh*t),0,1,4,0.005,0.014,'#8d9197','metal',{h:0.002});}
   if(C.bar)b81Rib(M,t=>nF(-gw*0.98+gw*1.96*t,gy),0,1,12,0.022,0.012,chr,'chrome',{h:0.012});
   // фары — парой, в передней кромке крыла
-  const ly=nose+(C.lamp==='pop'?0.0:0.035),lx=hw*0.735;
+  const ly=nose+(C.lamp==='pop'?0.0:C.lamp==='oval'?-0.005:0.035),lx=hw*0.735;
   [-1,1].forEach(sd=>{
     if(C.lamp==='pop'){const xa=sd*hw*0.5,xb=sd*hw*0.86,za=z1-0.4,zb=z1-0.2;b81Patch(M,top,Math.min(xa,xb),Math.max(xa,xb),za,zb,5,3,0.004,shade(col,-0.07),'paint');[[xa,za,xb,za],[xa,zb,xb,zb],[xa,za,xa,zb],[xb,za,xb,zb]].forEach(q=>b81Rib(M,t=>top(q[0]+(q[2]-q[0])*t,q[1]+(q[3]-q[1])*t),0,1,5,0.006,0.005,blk,'matte'));
       const [p,n]=nF(sd*hw*0.74,nose-0.075);if(C.fog){b81Lamp(M,p,b81nrm([n[0]*0.3,n[1]*0.3,1]),0.07);}else{b81Patch(M,(u,v)=>nF(sd*hw*0.74+u,nose-0.085+v),-0.1,0.1,-0.028,0.028,4,2,0.004,'#e9ebe4','lens',{l:2});}}

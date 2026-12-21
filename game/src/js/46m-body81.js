@@ -269,7 +269,7 @@ B81_KINDS.pontoon50=X=>{const {M,S,hi}=X,T=(typeof legendTraits==='function'&&le
     const nh=hi?vp(34,[2,3,4],3):Math.min(2,vp(34,[2,3,4],3));for(let k=0;k<nh;k++){const y=y0+0.06+(y1-y0-0.12)*(nh>1?k/(nh-1):0.5);b81Rib(M,t=>nose(-wx+0.04+(2*wx-0.08)*t,y),0,1,hi?14:4,0.012,0.012,gC,gM,{h:0.006});}}
   // фары в «бровях» крыльев, подфарники
   const q4=T.l?T.l==='4round':hi&&V&&V.r(35)<0.3,lk=vs(36,0.85,1.2,1),lxo=vs(37,-0.05,0.05,0),lyo=vs(38,-0.04,0.04,0);
-  [-1,1].forEach(sd=>{const [p,n]=nose(sd*(0.7+lxo),0.8+lyo);b81Head50(M,p,n,col,(q4?0.075:0.095)*lk);if(q4){const [p2,n2]=nose(sd*(0.52+lxo),0.78+lyo);b81Lamp(M,p2,n2,0.06,{l:2});}const [q,m]=nose(sd*0.62,0.44);b81Lamp(M,q,m,0.035,{lens:'#e8b45a',l:0});});
+  [-1,1].forEach(sd=>{const [p,n]=nose(sd*(0.7+lxo),0.8+lyo);b81Head50(M,p,b81Fwd(n),col,(q4?0.075:0.095)*lk);if(q4){const [p2,n2]=nose(sd*(0.52+lxo),0.78+lyo);b81Lamp(M,p2,n2,0.06,{l:2});}const [q,m]=nose(sd*0.62,0.44);b81Lamp(M,q,m,0.035,{lens:'#e8b45a',l:0});});
   // бамперы с клыками
   const bump=(front)=>{const pts=[],yy=0.43+vs(39,-0.04,0.04,0),bx=0.86+vs(40,-0.06,0.08,0);for(let k=0;k<=(hi?14:5);k++){const x=-bx+2*bx*k/(hi?14:5),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.075));}
     const e0=pts[0],e1=pts[pts.length-1];pts.unshift([e0[0]+0.02,yy,e0[2]+(front?-0.16:0.16)]);pts.push([e1[0]-0.02,yy,e1[2]+(front?-0.16:0.16)]);
