@@ -107,7 +107,7 @@ function us6Closed(X,cls){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',D=u
     if(hi&&lt!=='rect'){const [q,m]=nose(sd*(cls==='compact'?0.5:0.58),ns-0.44);us6Park(M,q,m,0.036,'#e8b45a',0);}});
   /* — бамперы — */
   const bu=T.bu==='blade'||T.bu==='wrap'||T.bu==='integrated'?T.bu:T.bu==='plastic'?'rubber':T.bu==='overriders'?'chrome':old?'chrome':(y>=1973?'rubber':'blade'),
-    bump=front=>{const pts=[],yy=0.4,hx2=0.82*W-0.02,cu=0.14;for(let k=0;k<=(hi?10:3);k++){const x=-hx2+2*hx2*k/(hi?10:3),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,bu==='rubber'?0.1:0.075));}
+    bump=front=>{const pts=[],yy=0.4,hx2=Math.min(0.82*W-0.02,Sh.secX(front?z1-0.14:z0+0.14,yy)-0.004),cu=0.14;for(let k=0;k<=(hi?10:3);k++){const x=-hx2+2*hx2*k/(hi?10:3),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,bu==='rubber'?0.1:0.075));}
       const e0=pts[0],e1=pts[pts.length-1],c1=bu==='rubber'?(e==='C'?col:blk):bu==='integrated'?col:chrome,m1=bu==='rubber'||bu==='integrated'?(c1===col?'paint':'matte'):'chrome';
       pts.unshift([e0[0]+0.02,yy,e0[2]+(front?-cu:cu)]);pts.push([e1[0]-0.02,yy,e1[2]+(front?-cu:cu)]);
       const kk=vs(44,0.82,1.28,1)*(T.c==='high'?1.2:T.c==='low'?0.85:1);
@@ -202,7 +202,7 @@ function us6Road(X){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',old=e==='
     if(hi){const [q,m]=nose(sd*0.46,0.34);us6Park(M,q,m,0.035,'#e8b45a',0);}});
   // бамперы: хромовые «усы» (шестидесятые) или чёрные ударные (семидесятые)
   const rub=!old&&(T.bu==='plastic'||T.bu!=='blade'&&T.bu!=='none'||!T.bu)&&y>=1973;
-  [true,false].forEach(front=>{const pts=[],yy=0.34,hx=0.64+vs(21,-0.08,0.1,0);for(let k=0;k<=(hi?10:4);k++){const x=-hx+2*hx*k/(hi?10:4),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,rub?0.09:0.06));}
+  [true,false].forEach(front=>{const pts=[],yy=0.34,hx=Math.min(0.64+vs(21,-0.08,0.1,0),Sh.secX(front?Sh.zs[Sh.zs.length-1]-0.14:Sh.zs[0]+0.14,yy)-0.004);for(let k=0;k<=(hi?10:4);k++){const x=-hx+2*hx*k/(hi?10:4),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,rub?0.09:0.06));}
     pts.unshift([pts[0][0]+0.02,yy,pts[0][2]+(front?-0.14:0.14)]);pts.push([pts[pts.length-1][0]-0.02,yy,pts[pts.length-1][2]+(front?-0.14:0.14)]);
     b81Tube(M,pts,(rub?0.06:0.036)*vs(22,0.75,1.3,1),rub?(e==='C'?col:blk):chrome,rub?(e==='C'?'paint':'matte'):'chrome',hi?8:4);});
   // борт: «стрела» или полоса-раскраска, вырез дверей, жабры/заборники, ручка

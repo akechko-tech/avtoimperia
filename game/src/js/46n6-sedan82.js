@@ -28,6 +28,7 @@ const SED82={
   h80_volvo_374:{len:4800,wid:1707,hgt:1435,wb:2640,lamp:'rect',grl:'box',tl:'pair',bu:'impact',r:0.315,ws:0.6,rt:0.1,rb:-0.34},
   h80_chrysler_54:{len:4670,wid:1790,hgt:1410,wb:2705,grl:'wide',tl:'round1',r:0.315},
   h80_olds_275:{len:4780,wid:1816,hgt:1335,wb:2845,doors:2,nl:2,grl:'wide',tl:'round1',r:0.315,ws:0.7,rt:0.3,rb:-0.18},
+  hy_pony:{rear:'fast',grl:'box',tl:'pair',r:0.29,ws:0.56,rt:0.12,rb:-0.5,mold:0},
   rr_shadow:{grl:'tall',nl:2,tl:'vert1',r:0.35,ws:0.66,rt:0.14,rb:-0.36,bh:0.66,mold:1},
   mb_600:{grl:'tall',nl:1,tl:'pair',r:0.35,ws:0.7,rt:0.24,rb:-0.3,bh:0.64,mold:1},
   h80_rao_321:{len:5980,wid:1990,hgt:1640,wb:3720,grl:'tall',tl:'vert1',r:0.38,ws:0.72,rt:0.3,rb:-0.3,bh:0.62,mold:1}};

@@ -152,7 +152,7 @@ B81_KINDS.luxoff70=b81Lite(X=>{const {M,S,hi}=X,V=(S.nv?null:b81Var(S)),T=V?V.T:
     else if(lt==='4'){[[0.7,0.84+L],[0.7,0.68+L]].forEach(([x,y])=>{const [p,n]=nose(sd*x,y);b81Lamp(M,p,n,0.065);});}
     else{const [p,n]=nose(sd*0.68,0.78+L);b81Lamp(M,p,n,0.09);}
     const [q,m]=nose(sd*0.8,0.56+L);b81Lamp(M,q,m,0.03,{lens:'#e8b45a',l:0});});
-  const bump=(front)=>{const yy=(front?0.46:0.48)+0.1,bx=0.9,pts=[];for(let k=0;k<=(hi?12:4);k++){const x=-bx+2*bx*k/(hi?12:4),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.05));}
+  const bump=(front)=>{const yy=(front?0.46:0.48)+0.1,bx=Math.min(0.9,Sh.secX(front?z1-0.12:z0+0.12,yy)-0.004),pts=[];for(let k=0;k<=(hi?12:4);k++){const x=-bx+2*bx*k/(hi?12:4),[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.05));}
     const e0=pts[0],e1=pts[pts.length-1];pts.unshift([e0[0]+0.02,yy,e0[2]+(front?-0.08:0.08)]);pts.push([e1[0]-0.02,yy,e1[2]+(front?-0.08:0.08)]);
     b81Tube(M,pts,0.05,bu==='full'?chrome:'#2a2b2e',bu==='full'?'chrome':'paint',hi?8:4);
     if(bu==='overriders')[-1,1].forEach(sd=>{const [p,n]=Sh.end(sd*0.55,yy,front),c=b81add(p,n,0.1);b81Rev(M,[c[0],c[1]+0.02,c[2]],[0,1,0],[[0.035,-0.06],[0.04,0.02],[0.03,0.1],[0.001,0.12]],hi?10:5,chrome,'chrome');});};
