@@ -60,7 +60,7 @@ function kcal81(c,s,Y){const key=c+'|'+Y+'|'+(s.diff||'');let D=KCAL81[key];if(D
 const KC81_G=new Set(['sport','suvp','suv','suvl','exo']);let KC81_M=null;   // поправка силы класса — раз в месяц на страну и класс (kappa зовут тысячи раз за ход)
 function kc81Corr(c,g,S){const t=mi(S),d=S.diff||'';if(!KC81_M||KC81_M.t!==t||KC81_M.d!==d)KC81_M={t,d,m:new Map()};/* поправка зависит от страны, класса, месяца и уровня — не от копии партии */const M=KC81_M.m,key=c+g;let v=M.get(key);if(v!==undefined)return v;
   if(g==='sport'){v=0;const x=exoAnnual81(c,yf(S));if(x>0){const a=segAnnual0_81(c,S),n=segAnnual(c,'sport',S);if(a>0&&n>0)v=Math.log(n/a);}}
-  else{const tt=yf(S)-0.5,Y=Math.floor(tt),f=tt-Y,a=kcal81(c,S,Y)[g]||0,b=kcal81(c,S,Y+1)[g]||0;v=a+(b-a)*f;}
+  else{const tt=yf(S)-0.5,Y=Math.floor(tt),f=tt-Y,a=kcal81(c,S,Y)[g]||0,b=f>0?kcal81(c,S,Y+1)[g]||0:a;v=a+(b-a)*f;}   // 0.82: ровно на середине года следующий год не нужен — иначе подбор звал подбор следующего года и так до переполнения стека (партия 1980 года: десятки секунд)
   if(!KCAL81_BUSY)M.set(key,v);return v;}   // пока идёт подбор — не запоминаем (поправка ещё не готова)
 {const f0=kappa;kappa=function(c,g,s){const k=kappa81base(f0,c,g,s);if(!(k>-50)||!KC81_G.has(g))return k;return k+kc81Corr(c,g,s||G);};}   // между серединами лет — по прямой
 // имя новой марки в этих классах — как в соседнем: та же разница с силой класса, что у «Среднего» (у «Суперкара» — у «Спортивного»)

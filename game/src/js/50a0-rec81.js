@@ -44,9 +44,17 @@ function rec81Mark(h){const r=rec81Set(),i=REC81.info;if(!r||!i||typeof h!=='str
 {const f0=openSettings;openSettings=function(){try{if(!REC81.info)rec81Run();}catch(e){errQuiet(e);}/* старый игрок: замер — при первом открытии «Настроек» */const os=openSheet;openSheet=function(h,...rest){try{h=rec81Mark(h);}catch(e){errQuiet(e);}return os.call(this,h,...rest);};try{return f0.apply(this,arguments);}finally{openSheet=os;}};}
 // в гонке: рывки 10 секунд подряд — один раз за партию предложить «экономно»
 const FPS81={last:0,bad:0,shown:false};
-function fps81Loop(t){try{const rs=document.getElementById('raceScreen');if(rs&&!rs.hidden&&AU.on.gq!=='eco'&&!FPS81.shown&&!(G&&G.fps81)){const dt=FPS81.last?t-FPS81.last:16;FPS81.last=t;
-      FPS81.bad=dt>40?FPS81.bad+dt:Math.max(0,FPS81.bad-dt*2);if(FPS81.bad>10000){FPS81.shown=true;if(G)G.fps81=1;fps81Hint(rs);}requestAnimationFrame(fps81Loop);return;}}catch(e){errQuiet(e);}
-  FPS81.last=0;FPS81.bad=0;setTimeout(()=>requestAnimationFrame(fps81Loop),1000);}
+// 0.82 (82.9): считается только сам заезд — не постройка трассы, не заставка и не отсчёт; одна долгая остановка кадра — не «10 секунд рывков»;
+// в боксах подсказка ждёт; новый заезд — счёт сначала
+function fps81On(){const rs=document.getElementById('raceScreen');return !!(rs&&!rs.hidden&&R&&!R.demo&&!R.loading&&!R.film&&!R.done&&R.mode==='drive'&&R.t>0&&AU.on.gq!=='eco'&&AU.on.gfx!=='2d');}
+function fps81Tick(dt){FPS81.bad=dt>40?FPS81.bad+Math.min(dt,250):Math.max(0,FPS81.bad-dt*2);return FPS81.bad>10000&&!(R&&R.me&&(R.me.pitT>0||R.me.pitRail));}
+function fps81Loop(t){try{if(FPS81.race!==R){FPS81.race=R;FPS81.bad=0;FPS81.last=0;}
+    if(!FPS81.shown&&!(G&&G.fps81)&&fps81On()){const dt=FPS81.last?t-FPS81.last:16;FPS81.last=t;
+      if(fps81Tick(dt)){FPS81.shown=true;if(G)G.fps81=1;fps81Hint(document.getElementById('raceScreen'));}requestAnimationFrame(fps81Loop);return;}}catch(e){errQuiet(e);}
+  FPS81.last=0;setTimeout(()=>requestAnimationFrame(fps81Loop),1000);}
+// «Графика упрощена» — маленькой плашкой под верхней строкой, раз за партию (была крупная строка поперёк дороги в каждой гонке)
+function low82Note(){if(R&&R.demo)return;if((G&&(G.low82||G.fps81))||document.querySelector('.fps81'))return;if(G)G.low82=1;const rs=document.getElementById('raceScreen');if(!rs)return;
+  const d=document.createElement('div');d.className='low82';d.textContent='Графика упрощена · режим «Экономно» — в настройках';rs.appendChild(d);setTimeout(()=>d.remove(),4500);}
 function fps81Hint(rs){const d=document.createElement('div');d.className='fps81';d.innerHTML='Гонка идёт рывками — включить «экономно»? <button class="btn sm" data-act="fps81">Включить</button> <button class="iconbtn" aria-label="Закрыть">×</button>';
   d.querySelector('.iconbtn').onclick=()=>d.remove();rs.appendChild(d);setTimeout(()=>d.remove(),15000);}
 try{if(typeof requestAnimationFrame==='function'&&!(typeof global!=='undefined'&&global.__SRC))setTimeout(()=>requestAnimationFrame(fps81Loop),3000);}catch(e){errQuiet(e);}
