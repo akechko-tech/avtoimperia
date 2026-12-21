@@ -6,6 +6,7 @@
 #   python3 game/test/ci82.py report [ветка|номер]   — итог последнего законченного прогона ветки (или прогона по номеру):
 #                                                      таблица, красные и хвосты их вывода; код возврата 1, если есть красные
 #   python3 game/test/ci82.py status [ветка]         — последние прогоны ветки: идёт / зелёный / красный
+#   python3 game/test/ci82.py parts [ветка|номер]    — итоги уже законченных частей и красные, не дожидаясь задания «Итог»
 #   python3 game/test/ci82.py merge <папка>          — (для самого задания) свести части в итог
 #
 # Пуш в wip-0.82 и wip-0.82-* запускает прогон сам, если в ветке есть .github/workflows/tests82.yml (после слияния wip-0.82).
@@ -89,6 +90,19 @@ def cmd_report(a):
     return 0 if r.get('conclusion') == 'success' else 1
 
 
+def cmd_parts(a):
+    """Итоги частей сразу, не дожидаясь задания «Итог» (оно стоит в общей очереди)."""
+    rid = a[0] if a and a[0].isdigit() else str(runs(a[0] if a else cur_branch(), 30)[0]['id'])
+    for j in gh('repos/%s/actions/runs/%s/jobs?per_page=50' % (REPO, rid)).get('jobs', []):
+        if j['name'] == 'Итог': continue
+        if j['status'] != 'completed': print('%s — %s' % (j['name'], j['status'])); continue
+        log = [re.sub(r'^\S+Z ', '', x) for x in gh('repos/%s/actions/jobs/%d/logs' % (REPO, j['id']), raw=True).split('\n')]
+        for x in log:
+            if re.match(r'^(  КРАСНЫЙ|      \|)', x): print(x[:300])
+            if x.startswith('Итог:'): print('%s — %s' % (j['name'], x))
+    return 0
+
+
 def cmd_merge(a):
     d = a[0]
     res, missing = [], []
@@ -142,4 +156,4 @@ def cmd_merge(a):
 
 if __name__ == '__main__':
     c, a = (sys.argv[1] if len(sys.argv) > 1 else 'report'), sys.argv[2:]
-    sys.exit({'run': cmd_run, 'report': cmd_report, 'status': cmd_status, 'merge': cmd_merge}[c](a))
+    sys.exit({'run': cmd_run, 'report': cmd_report, 'status': cmd_status, 'parts': cmd_parts, 'merge': cmd_merge}[c](a))

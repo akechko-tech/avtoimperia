@@ -212,11 +212,11 @@ function riv81RopeHTML(s){const R=s&&s.riv;if(!R)return '';const P=riv81Pair(s),
 
 /* ---------- меню: раздел «Противостояния» и сцена на карточке (81.41 п. 3–5) ---------- */
 function leg81Sides(pair){return LEG80.filter(L=>L.pair===pair);}
-function leg81PairHTML(pair){const P=RIV81[pair],SD=leg81Sides(pair);if(!P||SD.length<2)return '';const L0=SD[0],ph=k=>{try{return k&&PIONEERS[k]&&typeof portraitHTML==='function'?portraitHTML(k):'';}catch(_){return '';}};
+function leg81PairHTML(pair){const P=RIV81[pair],SD=leg81Sides(pair);if(!P||SD.length<2)return '';const L0=SD[0],ph=(k,S)=>{try{const im=S&&S.face&&IMG[S.face];if(im)return `<div class="ph-oval"><img src="${im.src}" alt="${esc(S.face)}" referrerpolicy="no-referrer"></div>`;/* 0.82: глава фирмы тех лет, а не основатель */return k&&PIONEERS[k]&&typeof portraitHTML==='function'?portraitHTML(k):'';}catch(_){return '';}};
   const a=P.sides[SD[0].id],b=P.sides[SD[1].id];
   return `<div class="race-item leg81" style="margin-top:10px;padding:0;overflow:hidden">
     <div class="leg81-scene" style="position:relative;aspect-ratio:2/1;background:#1b2230">${leg81SceneImg(pair)}
-      <div style="position:absolute;left:6px;bottom:6px;width:44px">${ph(a.hero)}</div><div style="position:absolute;right:6px;bottom:6px;width:44px">${ph(b.hero)}</div></div>
+      <div style="position:absolute;left:6px;bottom:6px;width:44px">${ph(a.hero,a)}</div><div style="position:absolute;right:6px;bottom:6px;width:44px">${ph(b.hero,b)}</div></div>
     <div style="padding:8px 10px 10px"><span class="mo">${esc(P.yrs)} · ${esc(P.where)} · уровень: ${esc((DIFFS[legDiff]||{}).name||'')}</span>
       <h3 style="margin-top:2px">${esc(P.t)}</h3><p class="small" style="margin-top:4px">${esc(P.line)}</p>
       <div class="small muted" style="margin-top:4px">сложность ${'●'.repeat(L0.diff)}${'○'.repeat(3-L0.diff)} · ${SD.map(L=>`за ${esc(P.sides[L.id].brand)} — ${L.yrs} ${L.yrs<5?'года':'лет'}`).join(', ')}</div>

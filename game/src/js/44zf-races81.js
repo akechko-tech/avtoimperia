@@ -49,7 +49,7 @@ function raceNextMine81(s){try{const t0=mi(s);let best=null;
       if(!raceEligible(r,s)||!raceCarsFor(s,r).length)continue;best={r,t};}
     return best?best.r:null;}catch(e){errQuiet(e);return null;}}
 {const f0=raceAutoLine;raceAutoLine=function(s){const h=f0.apply(this,arguments);try{if(!h||!/по вашей заявке/.test(h))return h;const r=raceNextMine81(s);if(!r)return h;
-    return h.replace('по вашей заявке',`по вашей заявке · ближайшая ваша — «${esc(r.name)}», ${r.y===s.y&&r.m===s.m?'в этом месяце':MONTHS_P[r.m]+(r.y!==s.y?' '+r.y:'')}`);}catch(e){errQuiet(e);return h;}};}
+    return h.replace('по вашей заявке',`по вашей заявке · ближайшая ваша — «${esc(r.name)}», ${r.y===s.y&&r.m===s.m?'в этом месяце':'в '+MONTHS_P[r.m]+(r.y!==s.y?' '+r.y+' года':'')}`);}catch(e){errQuiet(e);return h;}};}
 // карточка гонки: отдельный Гран-при при «Не звать» — так и написано (переключить — в «Сериях сезона»)
 {const f0=raceStatus;raceStatus=function(rc,s){const S=f0.apply(this,arguments);try{if(s&&!gpxAsk81(s,rc)&&!(s.raceDone&&s.raceDone[rc.key]!==undefined)&&!(s.cres&&s.cres[rc.key]))return ['Не зовём: «Отдельные Гран-при — Не звать»','muted',false];}catch(e){errQuiet(e);}return S;};}
 /* П-2, 8.8: годы гоночных марок на рынке пилотов — сверены (было «по памяти»). Источники — research/0.81/rbrand/years.tsv:

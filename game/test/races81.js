@@ -41,7 +41,7 @@ ok(Math.round(mrecWR(1962))===361&&Math.round(mrecWR(1979))===513&&Math.round(mr
 {const L=RACES.filter(r=>r.id==='brooklands'&&!r.heat81);ok(L.length===18&&L.every(r=>r.bk81&&/BARC/.test(r.name)&&r.km<200&&PASS80[r.key]&&PASS80[r.key].d&&PASS80[r.key].w),'«Бруклендс»: '+L.length+' сезонов в календаре  — митинг BARC, дата и победитель в паспорте, заезд короче 200 км');
   const r07=L.find(r=>r.y===1907),r29=L.find(r=>r.y===1922);ok(r07.m===6&&PASS80[r07.key].d==='1907-07-06'&&!r07.hcp81&&r29.hcp81,'1907 — 6 июля, без форы (заезд по классам); 1922 — Lightning Short Handicap, гандикап');}
 // 81.38: гонки Китая — Гран-при Макао 1954–1999, ралли Гонконг — Пекин; пилоты Гонконга и КНР у завода КНР
-{const M=RACES.filter(r=>r.id==='macau81');ok(M.length===46&&M.find(r=>r.y===1983).win.includes('Senna'),'Гран-при Макао: '+M.length+' лет, 1983 — '+M.find(r=>r.y===1983).win);
+{const M=RACES.filter(r=>r.id==='macau81');ok(M.length===46&&M.find(r=>r.y===1983).win.includes('Сенна'),'Гран-при Макао: '+M.length+' лет, 1983 — '+M.find(r=>r.y===1983).win);
   const H=RACES.filter(r=>r.id==='hkbj81').map(r=>r.y);ok(H.join()==='1985,1986,1987,1993,1994,1995,1996','ралли Гонконг — Пекин: '+H.join(', '));
   newGame('rao','cn','T','normal');const s=G;s.y=1965;s.m=9;s.models.forEach(m=>m.status='prod');const m65=M.find(r=>r.y===1965);
   ok(raceShown80(m65,s),'Макао 1965 приходит заводу КНР');s.y=1990;const m90=M.find(r=>r.y===1990);ok(!raceCarsFor(s,m90).length&&/Формулы-3/.test(raceStatus(m90,s)[0]),'Макао 1990 — только «Формула-3»: '+raceStatus(m90,s)[0]);

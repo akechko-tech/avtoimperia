@@ -189,8 +189,10 @@ Object.assign(RACE_ACT,{
   rDel:d=>{if(RS.entries.length<=1)return;RS.entries.splice(+d.i,1);RS.open=Math.min(RS.open,RS.entries.length-1);renderRaceSetup(true);},
   rMode:d=>{RS.mode=d.v;renderRaceSetup(true);},
   raceGo:()=>{const s=G,rc=raceByKey(RS.key);if(!rc||R)return;if(typeof formulaMust==='function')RS.entries.forEach(e=>{const md=s.models.find(m=>m.id===e.car);if(formulaMust(rc,md))e.prep=3;});const tot=setupTotal(rc,s);if(noPay(s,tot.total)||RS.entries.some(e=>!e.drv))return;
-    s.cash-=tot.total;const n=RS.entries.length;rbudAdd(s,tot.total,0);
-    addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
+    const back82=entryBack82(s,rc);   // 0.82 (82.17 п. 10): заезд оборвался (вкладку выгрузили) — прежняя заявка засчитана, а не оплачена дважды
+    s.cash-=tot.total;const n=RS.entries.length;rbudAdd(s,tot.total,0);s.ent82={key:rc.key,t:mi(s),sum:tot.total};
+    if(back82)addLog(`Заявка на «${rc.name}» подана заново: прошлый заезд оборвался, взнос ${money(back82)} засчитан${Math.round(tot.total)!==Math.round(back82)?`, теперь расходы ${money(tot.total)}`:''}.`);
+    else addLog(`Заявка на «${rc.name}»: ${n} ${plural(n,'машина','машины','машин')}, расходы ${money(tot.total)}.`);
     const quiet=!!RS.quiet,setup={rc,mode:RS.mode,quiet,entries:RS.entries.map(e=>({drv:e.drv,md:s.models.find(m=>m.id===e.car),prep:e.prep,tyre:e.tyre,gear:e.gear}))};
     setup.entries.forEach(e=>markSeen(s,e.md));   // 0.51: новинку на трассе видят соперники
     RS=null;if(quiet){startRace(setup);return;}closeSheet();stopAuto();save();if(typeof sess82Race==='function')sess82Race(setup);/* 0.82 (82.39) */if(setup.mode==='calc')startRace(setup);else realLoad(setup.rc,()=>startRace(setup));}
@@ -255,7 +257,7 @@ function raceCalc(setup){const s=G,rc=setup.rc,pio=PIONEERS[s.pioneer],rnd=Math.
   const ref=rankOf(aiCarMd(rc.y),aiPrep(rc),rc.y),MK=globalThis.MGRK??0.94,nz=globalThis.MGRN??0.3,dnf=dnfTarget(rc.y,rc.t)*(['road','rally','endurance'].includes(rc.t)?2:0.9);
   const why=()=>pick(['мотор','зажигание','подшипник','рессора','радиатор','шины']);
   const L=setup.entries.map((e,i)=>{const me=e.drv==='me',d=me?null:DRIVERS.find(x=>x.id===e.drv),st=carStats(e.md,e.prep,rc.y),ok=rnd()<=finishChance(st,rc,s);
-    return {you:true,cls:isMoto(e.md)?'moto':'car',name:s.company,label:entryLabel(s,rc,e),drv:me?pio.name:(d?d.n:''),drvId:e.drv,md:e.md,prep:e.prep,num:i+1,v:mgrPerf(s,rc,e,e.md)*(1-nz/2+rnd()*nz),dnf:ok?null:why(),vt:st.vmax||st.top||0};});
+    return {you:true,cls:isMoto(e.md)?'moto':'car',name:s.company,label:entryLabel(s,rc,e),drv:me?meHead82(s):(d?d.n:''),drvId:e.drv,md:e.md,prep:e.prep,num:i+1,v:mgrPerf(s,rc,e,e.md)*(1-nz/2+rnd()*nz),dnf:ok?null:why(),vt:st.vmax||st.top||0};});
   const teams=fieldTeams(rc,s,setup.entries.length),hw=histWinnerTeam(rc,teams);
   raceField(rc,s,setup.entries.length,setup.entries.map(e=>e.drv)).forEach(e=>{const moto=e.cls==='moto',str=Math.pow(e.relK||1,1/0.6);let p,out;
     if(moto){p=Math.pow(rankOf(e.md,e.prep,rc.y)/ref,1.6)*(0.8+0.4*((e.sk||0.65)-0.5))*MK;out=rnd()>finishChance(carStats(e.md,e.prep,rc.y),rc,s);}

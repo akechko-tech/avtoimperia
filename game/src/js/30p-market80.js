@@ -22,7 +22,7 @@ function mkOrder80(s){try{mkEnter80(s);}catch(e){errQuiet(e);}const E=s.ent80||{
 // «Весь мир» открыт сразу; выбранная однажды страна помнится
 {const f0=mk9C;mk9C=function(s){const v=s&&s.ui&&s.ui.mk9;if(!v)return 'world';return f0.apply(this,arguments);};}
 mk9BarHTML=function(s){const c0=mk9C(s),home=s.country,cs=mkOrder80(s);if(c0!=='world'&&!cs.includes(c0))cs.push(c0);const nNo=Object.keys(COUNTRIES).length-cs.length;
-  const chip=c=>{const d=dealerCount(s,c),n=mkSold80(s,c);return `<button class="chip ${c===c0?'on':''}" data-act="mk9" data-c="${c}">${COUNTRIES[c].name}${c===home?' · дома':''}<small>${n?`${fmtN(n)} шт. в мес.`:d?`${fmtN(d)} ${plural(d,'дилер','дилера','дилеров')}`:mkHere80(s,c)?'нет продаж':'нет вас'}</small></button>`;};
+  const chip=c=>{const d=dealerCount(s,c),n=mkSold80(s,c);return `<button class="chip ${c===c0?'on':''}" data-act="mk9" data-c="${c}">${COUNTRIES[c].name}${c===home?' · дома':''}<small>${n?`${fmtN(n)} шт. в мес.`:d?`${fmtN(d)} ${pluralT(d,'дилер','дилера','дилеров')}`:mkHere80(s,c)?'нет продаж':'нет вас'}</small></button>`;};
   return `<div class="subbar" id="subbar"><div class="chips sub-cc"><button class="chip ${c0==='world'?'on':''}" data-act="mk9" data-c="world">🌍 Весь мир<small>${cs.filter(c=>mkHere80(s,c)).length} ${plural(cs.length,'страна','страны','стран')}</small></button>${cs.map(chip).join('')}${nNo>0?`<button class="chip" data-act="mkNew80">＋ Новая страна<small>ещё ${nNo}</small></button>`:''}</div></div>`;};
 // прибыль с продаж в стране за прошлый месяц
 function mkProfit80(s,c){let v=0,n=0;(s.models||[]).forEach(m=>{const k=(m.soldBy&&m.soldBy[c])||0;if(k>0){n+=k;try{v+=k*(netPer(m,c,s)-unitCost(m,s));}catch(e){errQuiet(e);}}});
@@ -32,7 +32,7 @@ function mkWorldHTML80(s){const cs=mkOrder80(s),sg=x=>(x>=0?'+':'−')+money(Mat
   const rows=cs.map(c=>{const size=mkSize80(s,c),sold=mkSold80(s,c),d=dealerCount(s,c),P=mkProfit80(s,c);T.size+=size;T.sold+=sold;T.d+=d;T.p+=P.v;const sh=size>0?sold/size:0;
     return `<button class="mkw80-row" data-act="mk9" data-c="${c}" style="display:block;width:100%;text-align:left;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--panel2);border:0;color:inherit">
       <div class="row"><b>${COUNTRIES[c].name}${c===s.country?' · дома':''}</b><b class="num ${P.v>=0?'good':'bad'}">${P.n||d?sg(P.v):'—'}</b></div>
-      <div class="small muted" style="margin-top:2px">рынок ${fmtN(Math.round(size))} · доля <b>${pct(sh,sh<0.1?1:0)}</b> · продано ${fmtN(sold)} · ${fmtN(d)} ${plural(d,'дилер','дилера','дилеров')}</div></button>`;}).join('');
+      <div class="small muted" style="margin-top:2px">рынок ${fmtN(Math.round(size))} · доля <b>${pct(sh,sh<0.1?1:0)}</b> · продано ${fmtN(sold)} · ${fmtN(d)} ${pluralT(d,'дилер','дилера','дилеров')}</div></button>`;}).join('');
   const sh=T.size>0?T.sold/T.size:0;
   return `<section class="card" id="sec-mkw80"><div class="row"><h2>🌍 Весь мир</h2><span class="small muted">прошлый месяц</span></div>
     <div class="meta" style="margin-top:6px"><div>Рынок/мес<b>${fmtN(Math.round(T.size))}</b></div><div>Продано<b>${fmtN(T.sold)}</b></div><div>Доля<b>${pct(sh,sh<0.1?1:0)}</b></div><div>Дилеров<b>${fmtN(T.d)}</b></div><div>Прибыль с продаж<b class="${T.p>=0?'good':'bad'}">${sg(T.p)}</b></div></div>
@@ -94,7 +94,7 @@ function showGain80(s){const c0=s.showFx&&Object.keys(s.showFx).sort((a,b)=>s.sh
   showGain80.k=key;showGain80.v=v;return v;}
 {const f0=showsCard;showsCard=function(s){let h=f0.apply(this,arguments);if(!h)return h;try{const G2=showGain80(s);
     const past=SHOWS.filter(sh=>s.shows&&s.shows[sh.id]&&s.shows[sh.id].done&&s.shows[sh.id].res).slice(-1)[0],res=past&&s.shows[past.id].res;
-    let add='';if(res)add+=`<p class="small" style="margin-top:6px">Последняя выставка — ${esc(showName(past))}: репутация <b>+${String(res.rep).replace('.',',')}</b>${res.medal?`, ${{gold:'золото',silver:'серебро',bronze:'бронза'}[res.medal]}`:''}${res.orders?`, ${fmtN(res.orders)} ${plural(res.orders,'заказ','заказа','заказов')}`:''}${res.dl?`, +${res.dl} ${plural(res.dl,'дилер','дилера','дилеров')}`:''}.</p>`;
+    let add='';if(res)add+=`<p class="small" style="margin-top:6px">Последняя выставка — ${esc(showName(past))}: репутация <b>+${String(res.rep).replace('.',',')}</b>${res.medal?`, ${{gold:'золото',silver:'серебро',bronze:'бронза'}[res.medal]}`:''}${res.orders?`, ${fmtN(res.orders)} ${pluralT(res.orders,'заказ','заказа','заказов')}`:''}${res.dl?`, +${res.dl} ${plural(res.dl,'дилер','дилера','дилеров')}`:''}.</p>`;
     if(G2&&G2.a>G2.b+0.5)add+=`<p class="small good" style="margin-top:4px">Интерес после выставки (${COUNTRIES[G2.c].name}) ещё держится: ≈ <b>+${fmtD(G2.a-G2.b)}</b> ${plural(Math.round(G2.a-G2.b),'машина','машины','машин')} в месяц (+${Math.round((G2.a/Math.max(0.5,G2.b)-1)*100)} %) — сходит за полгода.</p>`;
     else if(G2)add+=`<p class="small muted" style="margin-top:4px">Интерес после выставки к продажам уже почти ничего не прибавляет: известность марки и так на пределе или эффект сошёл.</p>`;
     if(add)h=h.replace(/(<\/section>\s*)$/,add+'$1');}catch(e){errQuiet(e);}return h;};}
