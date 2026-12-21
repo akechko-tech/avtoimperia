@@ -79,12 +79,12 @@ function dress82(T){T.dress82=null;const kd=kind82(T);if(!kd)return;const y=T.rc
   T.dress82={kind:kd,era:er,D,L:S[0],R:S[1],out:out0,V};
   if((kd==='auto'||kd==='oval')&&T.town)T.town.fill(0);   // автодром — не деревенская улица: тротуаров и мостовой у него нет
   // ---------- запретная полоса: ближе барьера (или clear) — ничего твёрдого; деревенского добра у автодрома нет ----------
-  const auto=kd==='auto'||kd==='oval',need=(i,sd)=>{const Q=sd>0?S[0]:S[1];return Q.o[i]?Math.max(Q.o[i]+1.2,auto?D.clear:0):auto?D.clear:0;},HALF={stand:3.6,pits:3};let gone=0,moved=0;
+  const cold=T.real&&T.real.d&&T.real.d.ll0&&T.real.d.ll0[0]>44.6;/* севернее Болоньи — ни опунций, ни пальм */const auto=kd==='auto'||kd==='oval',need=(i,sd)=>{const Q=sd>0?S[0]:S[1];return Q.o[i]?Math.max(Q.o[i]+1.2,auto?D.clear:0):auto?D.clear:0;},HALF={stand:3.6,pits:3};let gone=0,moved=0;
   const half=t=>{const s=SOLID[t];return !s?0.5:s.box?Math.max(s.box[1],Math.min(s.box[0],2.5)):s.r;};
   // крона ели или дуба шире ствола: за барьером и у края гоночной дороги ветви не нависают над полотном
   const CR=/^(fir|pine|oak|plane|elm|birch|tree|ftree)$/,crown=(t,i,sd,nd)=>er>=1&&CR.test(t||'')?Math.max(nd?nd+1.6:0,3.2):nd;
   for(let i=0;i<n;i++){const L=T.spr[i];if(!L)continue;T.spr[i]=L.filter(it=>{if(it.wx!==undefined&&it.k==='W'){const e=(it.wx-T.pts[i][0])*T.N[i][0]+(it.wz-T.pts[i][2])*T.N[i][1],nd=need(i,e>0?1:-1);if(nd&&Math.abs(e)-W/2<nd){gone++;return false;}return true;}if(it.k==='R'||it.t==='banner'||it.t==='rlm'||it.t==='pits'||it.t==='sea'||it.wx!==undefined||it.off===undefined||it.b82)return true;
-      const sd=it.off>0?1:-1,a=Math.abs(it.off)-W/2,nd=need(i,sd);if(auto&&VILL82.has(it.t)&&a<34){gone++;return false;}if(auto&&(it.t==='pole'&&a<20||HOUSE82.test(it.t)&&a<45)){gone++;return false;}if(!nd&&!(er>=1&&CR.test(it.t)))return true;
+      const sd=it.off>0?1:-1,a=Math.abs(it.off)-W/2,nd=need(i,sd);if(auto&&VILL82.has(it.t)&&a<34){gone++;return false;}if(cold&&/^(cactus|agave|palm)$/.test(it.t)){gone++;return false;}if(auto&&(it.t==='pole'&&a<20||HOUSE82.test(it.t)&&a<45)){gone++;return false;}if(!nd&&!(er>=1&&CR.test(it.t)))return true;
       if(it.k==='p'||it.t==='sign'){if(a<nd){it.off=sd*(W/2+nd+(it.t==='sign'?0:0.6));moved++;}return true;}
       if(it.t==='stand'){if(a-3.6<nd-1){it.off=sd*(W/2+nd+3.8);moved++;}return true;}
       if(a-half(it.t)<crown(it.t,i,sd,nd)){gone++;return false;}return true;});}
@@ -92,7 +92,7 @@ function dress82(T){T.dress82=null;const kd=kind82(T);if(!kd)return;const y=T.rc
   if(T.segCol){const seen=new Set();for(let i=0;i<n;i++){const C=T.segCol[i];if(!C)continue;const p=T.pts[i],nn=T.N[i],tt=T.T[i];for(const o of C){if(o.x>9e6||o.median||seen.has(o))continue;const al=(o.x-p[0])*tt[0]+(o.z-p[2])*tt[1];if(Math.abs(al)>st*0.51)continue;seen.add(o);
         const e=(o.x-p[0])*nn[0]+(o.z-p[2])*nn[1],sd=e>0?1:-1,a=Math.abs(e)-W/2,nd=need(i,sd);if(o.kind==='post'||o.kind==='pits'||KEEP82.has(o.kind)&&o.kind!=='stand')continue;
         if(o.kind==='stand'){if(nd&&a-3.6<nd-1){const q=W/2+nd+3.8-Math.abs(e);o.x+=nn[0]*sd*q;o.z+=nn[1]*sd*q;}continue;}
-        if(auto&&(VILL82.has(o.kind)&&a<34||o.kind==='pole'&&a<20||HOUSE82.test(o.kind||'')&&a<45)||a-half(o.kind)<crown(o.kind,i,sd,nd)&&(nd||er>=1&&CR.test(o.kind||''))){o.x=1e7;o.z=1e7;}}}}
+        if(cold&&/^(cactus|agave|palm)$/.test(o.kind||'')||auto&&(VILL82.has(o.kind)&&a<34||o.kind==='pole'&&a<20||HOUSE82.test(o.kind||'')&&a<45)||a-half(o.kind)<crown(o.kind,i,sd,nd)&&(nd||er>=1&&CR.test(o.kind||''))){o.x=1e7;o.z=1e7;}}}}
   dressAdd82(T,kd,er);T.dress82.gone=gone;T.dress82.moved=moved;dressRuns82(T);}
 // ---------- что ставится: трибуны у прямой и в медленных поворотах, щиты рекламы (марки вымышленные), посты маршалов ----------
 function dressAdd82(T,kd,er){const n=T.n,W=T.W,st=T.step,DR=T.dress82,ix=j=>((j%n)+n)%n,rnd=mulberry32(hashStr('dress|'+T.rc.key)),pit=T.pit?T.pit.sd:1;

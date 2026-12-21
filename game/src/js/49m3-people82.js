@@ -52,6 +52,14 @@ function dressPeople82(T){const D=T.dress82,kd=D&&D.kind,er=D&&D.era;if(!D||!D.i
     const off=[];for(let k=-half;k<=half;k++)off.push(ev82O(T,ix(at+k),a.sd)+back);D.runs.push({k:er<2?(er&&c%2?'rope':er?'picket':'rope'):er===2?'picket':'fence',h:er>=4?2.6:2,sd:a.sd,i0:ix(at-half),i1:ix(at+half),off});
     for(let k=-half+1;k<half;k++){const j=ix(at+k),o=ev82O(T,j,a.sd)+back+0.9;if(rnd()<0.85&&ev82Free(T,j,a.sd*(o+0.6),0.4))put(j,'crowd',a.sd*(o+rnd()*1.6),Math.floor(rnd()*4));}}
   c=0;for(const a of A){if(c>=5)break;const j=ix(a.i-2);if(ev82Free(T,j,a.sd*(ev82O(T,j,a.sd)+1),0.5)){put(j,'photo',a.sd*(ev82O(T,j,a.sd)+0.9),0);c++;}}}
-{const f0=dressRuns82;dressRuns82=function(T){const D=f0.apply(this,arguments);try{dressPeople82(T);}catch(e){errQuiet(e);}return D;};}
+/* машина безопасности, пейс-кар и медицинская машина — у выезда из боксов (облик — 49m4-safety82.js, «3D»).
+   Годы: пейс-кар на овалах — с 1911 года (Индианаполис), на кольцах США — с 1960-х; машина безопасности Гран-при — постоянно с 1993-го (до того — изредка, не ставим),
+   в гонках на выносливость — с 1981-го; медицинская машина за пелотоном — с 1978-го. Без боксов — нет. */
+function dressCars82(T){const D=T.dress82,rc=T.rc,y=rc.y;if(!D||!D.items||!T.pit)return;const n=T.n,st=T.step,ix=j=>((j%n)+n)%n,ps=T.pit.sd,us=(T.cfg&&T.cfg.host)==='us'||rc.c==='us',oval=D.kind==='oval',V=[];
+  if(oval?y>=1911:us&&y>=1960)V.push('pace');else if(y>=(rc.t==='endurance'?1981:1993))V.push('sc');if(y>=1978&&!oval)V.push('med');if(!V.length)return;
+  let e=T.finishIdx,g=0;for(let k=1;k<n/3&&g<6;k++){const j=ix(T.finishIdx+k);if(Math.max(T.pitX?T.pitX[j]:0,T.pitFlat?T.pitFlat[j]:0)>0){e=j;g=0;}else g++;}
+  let from=2;for(const v of V)for(let k=from,ok=0;k<40&&!ok;k++)for(const sd of [ps,-ps])for(const a of [1.9,3.2,5]){if(ok)continue;const j=ix(e+k),off=sd*(ev82O(T,j,sd)+a);if(!ev82Free(T,j,off,2.3,1))continue;ev82Clear(T,j,off,2.6);D.items.push({k:'sc',i:j,off,v,d:1.1,l:2.5});from=k+Math.ceil(6/st);ok=1;
+      if(!(sd>0?D.L:D.R).o[j]&&typeof addCollider==='function'){const p=T.pts[j],m=T.N[j],t=T.T[j];for(const u of [-1.2,1.2]){const x=p[0]+m[0]*off+t[0]*u,z=p[2]+m[1]*off+t[1]*u;addCollider(T,x,z,1,'wall',j,{x,z,r:1,kind:'wall',g82:1});}}/* барьера перед ней нет — твёрдая сама */}}
+{const f0=dressRuns82;dressRuns82=function(T){const D=f0.apply(this,arguments);try{dressCars82(T);dressPeople82(T);}catch(e){errQuiet(e);}return D;};}
 // маршалы своего года
 {const f0=personLook51;personLook51=function(rnd,y,kind,c){const o=f0.apply(this,arguments);if(kind==='marsh'&&o&&y>=1960){const ora=y>=1972;o.coat=ora?'#d9641e':'#ece8dc';o.trousers=ora&&y<1985?'#ece8dc':o.coat;o.hat=y>=1980?'bball':ora?'':'cap';o.hatc=ora?'#d9641e':'#ece8dc';o.armband=ora?'#f0c330':'#b8322a';}return o;};}
