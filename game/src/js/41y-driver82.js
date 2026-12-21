@@ -9,7 +9,9 @@
    Теперь: путь машины — гоночная линия со своей точностью (pathOf82: сдвиг, кривизна и направление в каждой точке) плюс плавный сдвиг
    обгона; руль — нужная кривизна пути + возврат к пути (по сдвигу и направлению), угол колёс — из обратной модели шины; скорость —
    профиль «с конца» по пути, с уклоном, мокрым и лужами впереди и пределом тормозов по осям. */
-const DRV82={q0:0.70,q1:0.20,bq0:0.70,bq1:0.18,w:1.7,z:0.9,yr:0.25,latV:2.6};
+const DRV82={q0:0.54,q1:0.38,bq0:0.70,bq1:0.18,w:1.7,z:0.9,yr:0.25,latV:2.6,
+  road:0.74,             // дорога общего пользования (дорожные гонки, ралли, подъёмы): обрывы, деревья, незаученные повороты — запас больше
+  live:{kids:0.52,easy:0.62,normal:0.735,hard:0.90,hist:1.0},liveC:{kids:0.62,easy:0.74,normal:0.87,hard:0.97,hist:1.05}};   // 82.31: темп соперников, когда за рулём игрок: руки на экране не быстрее гонщика
 // Ось дороги без зубцов карты: у настоящих карт точки через 4 м, и поворот ломаной собран в отдельных вершинах (R 20–60 м среди дуги
 // R 150 м) — путь новичка, что жмётся к оси, повторял эти зубцы. Сглаженная ось — средняя по ±7 точкам (28 м), сдвиг не больше метра
 function axis82(T){if(T.axis82)return T.axis82;const n=T.n,cl=!!T.closed,S=new Float32Array(n),P=T.pts,ix=j=>cl?((j%n)+n)%n:j<0?0:j>=n?n-1:j,lim=Math.min(1,Math.max(0.2,T.W/2-1.6));
@@ -32,6 +34,8 @@ function road82(T){if(T.road82)return T.road82;const n=T.n,cl=!!T.closed,dry=new
   return T.road82={dry,wet,G};}
 // сколько угла увода нужно шине, чтобы дать долю x своего предела (обратная tyreSat)
 function slipFor82(x){x=clamp(x,-0.97,0.97);return Math.atanh(x)/PHY.tk;}
+// запас в поворотах по виду гонки и — когда за рулём игрок — по уровню сложности (82.31): в расчёте и без игрока уровень уже в силе машин
+function pace82(c,T){const t=T.rc&&T.rc.t;let k=t==='road'||t==='rally'||t==='hill'?DRV82.road:1;if(R&&R.mode==='drive'&&!c.player&&!c.you)k*=(k<1?DRV82.live:DRV82.liveC)[(G&&G.diff)||'normal']||0.87;return k;}
 // Руль и скорость: возвращает {vt, aNeed, aLat} — скорость профиля здесь, нужное замедление, доля сцепления, занятая поворотом
 function drive82(c,trk,dt,sk){
   const {n,closed,step}=trk,v=Math.max(0,c.vx),pr=linePrec(c),P=pathOf82(trk,pr),RD=road82(trk),wr=R&&R.wetK!==undefined?R.wetK:R&&R.wx&&R.wx.rain?1:0,ix=j=>closed?((j%n)+n)%n:j<0?0:j>=n?n-1:j,D=DRV82;
@@ -59,13 +63,14 @@ function drive82(c,trk,dt,sk){
     const x=ay/g+clamp((kd*v-c.r)*D.yr,-0.35,0.35);want=Math.atan2(c.vy+c.a*c.r,v)+slipFor82(clamp(x,-0.95,0.95));}
   else{const look=6+v*0.8,ti=ix(i0+Math.round(look/step)),tp=trk.pts[ti],tn=trk.N[ti],o=latP(ti),dx=tp[0]+tn[0]*o-c.x,dz=tp[2]+tn[1]*o-c.z,fx=Math.sin(c.yaw),fz=Math.cos(c.yaw),lz=dx*fx+dz*fz,lx=dx*fz-dz*fx;
     kd=2*lx/Math.max(16,lz*lz+lx*lx);want=Math.atan(c.L*kd);}
+  if(c.pull81)want-=c.pull81*0.85;   // погнутая подвеска тянет — водитель держит руль с поправкой
   // зад пошёл в занос — руль по ходу заноса (контрруль), 0.34
   if(v>4&&c.slipR>0.2){const cs=Math.atan2(c.vy+c.a*c.r,Math.max(1,v)),kc=clamp((c.slipR-0.2)/0.25,0,0.9);want=want*(1-kc)+cs*kc;}
   const dmax=Math.min(0.6,Math.abs(Math.atan(c.L*g/Math.max(1,v*v)))*1.4+0.16),dr=(v<7?2.2:1.6+8/(4+v))*dt;c.delta+=clamp(clamp(want,-dmax,dmax)-c.delta,-dr,dr);
   // ---------- профиль скорости впереди «с конца» ----------
   const skS=typeof skA81==='function'?skA81(c,'spd',sk):sk,skB=typeof skA81==='function'?skA81(c,'brk',sk):sk,ord=c.order==='push'?1.03:c.order==='save'?0.94:1;
-  const ty=c.grip*twAll(c)*(c.punct?0.85:1),q=clamp((D.q0+D.q1*skS)*ord,0.45,0.97)*(1-0.05*wr)*(c.dmg>30?1-(c.dmg-30)/700:1),muI=j=>(RD.dry[j]+(RD.wet[j]-RD.dry[j])*wr)*ty;
-  const muH=muI(i0),bh=brakeReal(c,muH,0.86)*clamp(D.bq0+D.bq1*skB,0.5,0.95),v2=v*v,ds=step*2,m=Math.max(3,Math.min(120,Math.ceil((30+v*2.5+0.7*v2/Math.max(2,bh))/ds)));
+  const ty=c.grip*twAll(c)*(c.punct?0.85:1),q=clamp((D.q0+D.q1*skS)*ord,0.45,0.97)*(1-0.05*wr)*(c.dmg>30?1-(c.dmg-30)/700:1)*pace82(c,trk),muI=j=>(RD.dry[j]+(RD.wet[j]-RD.dry[j])*wr)*ty;
+  const muH=muI(i0),bh=brakeReal(c,muH,0.86)*clamp(D.bq0+D.bq1*skB,0.5,0.95)*Math.sqrt(pace82(c,trk)),v2=v*v,ds=step*2,m=Math.max(3,Math.min(120,Math.ceil((30+v*2.5+0.7*v2/Math.max(2,bh))/ds)));
   const VL=c._VL||(c._VL=new Float32Array(122)),bk=bh/Math.max(0.1,muH),dragK=c.kd/c.m,side=c.o82,lim=Math.min(c.vtop*1.05,c.vCap||1e9);let vn=lim;
   for(let it=m;it>=0;it--){const j=ix(i0+2*it),mj=muI(j)*(trk.patchAt&&trk.patchAt[j]&&patchHit82(trk,j,P.lat[j]+side)?0.72:1);let k=P.A[j];
     if(side>0.8||side<-0.8){const rk=P.Q[j],x=clamp((Math.abs(side)-0.8)/2.5,0,0.7);if(rk>k)k+=(rk-k)*x;/* в стороне от линии поворот круче */}

@@ -98,7 +98,7 @@ function buildTrack(rc,vref,opt){
   // длина под время заезда: 3–4 минуты игрового времени (подъём в гору и спринт — короче)
   const cfg=trackCfg(rc);if(vref){const dur={road:205,circuit:215,endurance:245,hill:175,rally:220,oval:185,sprint:65}[rc.t]||200,total=dur*vref*0.62;cfg.len=clamp(cfg.closed?total/cfg.laps:total+200,cfg.closed?800:700,cfg.closed?3800:9000);if(cfg.sprint)cfg.len=clamp(vref*62,700,2600);if(rc.recLen)cfg.len=rc.recLen;   /* 0.61: рекордный заезд — прямая под разгон образца */cfg.dur=dur;
     // настоящий овал: круг своей длины, кругов — сколько влезет в заезд
-    if(cfg.realLap){cfg.len=cfg.realLap;cfg.laps=clamp(Math.round(total/cfg.realLap),1,3);}
+    if(cfg.realLap){cfg.len=cfg.realLap;cfg.laps=clamp(Math.round(total/cfg.realLap),1,cfg.oval?12:3);/* 82.3: короткий овал — не три круга, а сколько влезет в заезд */}
     // 0.24: рекорд круга — ровно один круг
     if(rc.laps&&cfg.closed){cfg.laps=rc.laps;if(!cfg.realLap)cfg.len=clamp(total,800,3800);}}
   if(cfg.fullLen81)cfg.len=cfg.fullLen81;   // 0.81 · трассы (вопрос автора 14.12 «как было в жизни»): спецучасток ралли — целиком, а не кусок по времени заезда
@@ -1078,7 +1078,7 @@ function raceTick(dt){
   if(R.t<0){R.cars.forEach(c=>{c.thr=0;c.brk=1;});return;}
   if(R.scn)scnTick(dt);
   if(R.dx)dxTick(dt);if(R.rec)recTick(dt);
-  incTick82(dt);aiTraffic(T);
+  incTick82(dt);markTick82();aiTraffic(T);
   R.cars.forEach(c=>{
     if(c.dnf&&c.slideT>0)try{fallSlide(c,T,dt);}catch(_){errQuiet(_);}   // 0.61: сошедшая после падения машина съезжает по склону, а не висит у кромки
     if(c.fin!==null||c.dnf){if(!c.player&&!c.dnf){c.ghostT=Math.max(c.ghostT||0,1);c.laneT=-(T.W/2-1.3);if(T.closed){aiControl(c,T,dt);const vC=Math.max(9,(c.vtop||20)*0.45);if(c.vx>vC){c.thr=0;c.brk=0.3;}else{c.thr=Math.min(c.thr,0.35);c.brk=0;}return;}if(c.vx>0.5)aiControl(c,T,dt);c.thr=0;c.brk=0.4;return;}if(c.dnf&&!c.player){if(c.vx>0.5){c.laneT=(c.lat>0?1:-1)*(T.W/2+(c.vx>14?-1:1.5));aiControl(c,T,dt);}else if(!c.parked){c.parked=1;const p=T.pts[c.idx],nn=T.N[c.idx],o=Math.abs(c.lat)>T.W/2+0.9?c.lat:(c.lat>0?1:-1)*(T.W/2+(T.pitX&&c.lat*T.pit.sd>0?T.pitX[c.idx]:0)+1.6);/* 0.82: остаётся там, где встала; с полотна — к ближней обочине */c.x=p[0]+nn[0]*o;c.z=p[2]+nn[1]*o;c.lat=o;c.vx=c.vy=c.r=0;}}c.thr=0;c.brk=c.dnf?0.6:0.4;if(c.dnf&&!c.outT){c.outT=R.time;}return;}

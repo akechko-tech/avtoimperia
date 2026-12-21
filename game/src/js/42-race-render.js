@@ -204,7 +204,7 @@ function raceHUD(){
       const sep=prev>=0&&i>prev+1?'<div class="sep">⋯</div>':'';prev=i;
       const ic=st&&!o.dnf&&st!=='финиш'&&st!=='ждёт старта'?st.split(' ')[0]:'';   // ⛽ 🔧 🛞 — значком, без слов
       return `${sep}<div class="${o.you?'you':o.pmy?'mine':''}${o===F?' me':''}${o.dnf?' out':''}" title="${esc(mq)}"><span>${i+1}</span><i style="background:${o.color||(o.md&&o.md.paint)||'#888'}"></i><b>${esc(who)}</b><em>${ic||gap}</em></div>`;}).join('');
-  const bd=document.getElementById('rBoard'),bk=(R.bid||(R.bid=Math.random().toString(36).slice(2,7)))+'|'+Math.floor(R.time*2);if(bd.dataset.t!==bk){bd.dataset.t=bk;bd.innerHTML=board;bd.hidden=order.length<2;}   /* 0.61: один на трассе (рекордный заезд) — табло мест не нужно */
+  const bd=document.getElementById('rBoard'),bk=(R.bid||(R.bid=Math.random().toString(36).slice(2,7)))+'|'+Math.floor(R.time*2);if(bd.dataset.t!==bk){bd.dataset.t=bk;bd.innerHTML=board+markRow82();/* 0.82 (82.31): раздельный старт — отставание на отметке */bd.hidden=order.length<2;}   /* 0.61: один на трассе (рекордный заезд) — табло мест не нужно */
   raceAssistHUD();try{navTick();}catch(e){console.warn('nav',e);}
   const m=document.getElementById('rMsg');
   m.textContent=R.t<-3?(R.scn&&R.scn.st==='lemans'?'К МАШИНАМ!':'ВНИМАНИЕ!'):R.t<0?Math.ceil(-R.t):R.t<0.8?'СТАРТ!':R.msgT>0?R.msg:F.dnf?'СХОД: '+F.dnf:F.stopT>0?'РЕМОНТ: '+F.stopWhy:(F.punct&&F.vx<1.5)?'МЕНЯЕМ КОЛЕСО…':(F.tyreSwap&&F.vx<1.5)?'МЕНЯЕМ СТЁРТЫЕ ШИНЫ…':F.pitT>0?(Math.abs(F.vx)>1.5?'В БОКСЫ — ТОРМОЗИМ…':'МЕХАНИКИ РАБОТАЮТ…'):'';
@@ -236,10 +236,12 @@ function paceNote(F){const T=R.trk,n=T.n,st=T.step,mu0=roadMuAt(T,F.idx)*F.grip*
   const kThr=Math.max(1/420,mg/(vt*vt*0.94)),D=Math.ceil(Math.min(420,Math.max(200,60+v*6))/st),bdec=Math.max(0.8,brakeReal(F,mu0,0.8)*0.9+GRAV*(F.grade||0)*0.8),off=(F.segT||0)*st;
   // повороты впереди — по порядку; показываем тот, перед которым тормозить раньше всего (за плавной дугой может стоять шпилька:
   // раньше подсказка видела только ближний поворот, и «ТОРМОЗИ!» перед шпилькой за дугой приходило на её входе)
+  const BK=typeof bank82==='function'?bank82(T):null,bk0=BK?BK.F[F.idx]:1;/* 82.3: вираж с уклоном держит крепче — на знаке скорость виража */
   let seg=null,first=null,best=null;
-  const close=()=>{if(!seg)return;const vc=Math.sqrt(mg/seg.k),c=seg;seg=null;if(vc>vt*0.97)return;c.vc=vc;c.dist=Math.max(0,c.d0*st-off);c.need=v>vc?(v*v-vc*vc)/(2*bdec)+v*PACE_REACT:0;c.gap=c.dist-c.need;
+  const seg0=q=>q.d0*st-off,close=()=>{if(!seg)return;const vc=Math.sqrt(mg/seg.k),c=seg;seg=null;if(BK&&c.k/bk0<BK.km*0.72)return;/* овал: хвост виража и изгиб прямой — не поворот */if(vc>vt*0.97)return;
+    {const d=Math.max(0,seg0(c)),vr=Math.sqrt(v*v+1.5*d*Math.min(6,(F.P||0)/Math.max(1,F.m||1)/Math.max(12,v)));if(vc>vr*1.06)return;}/* 82.3: до поворота машине такой скорости не набрать — знака нет */c.vc=vc;c.dist=Math.max(0,c.d0*st-off);c.need=v>vc?(v*v-vc*vc)/(2*bdec)+v*PACE_REACT:0;c.gap=c.dist-c.need;
     if(!first)first=c;if(v>vc*1.04&&(!best||c.gap<best.gap))best=c;};
-  for(let d=0;d<D;d++){let j=F.idx+d;if(T.closed)j%=n;else if(j>=n)break;const k=T.K[j],ak=k<0?-k:k,sg=k<0?-1:1;
+  for(let d=0;d<D;d++){let j=F.idx+d;if(T.closed)j%=n;else if(j>=n)break;const k=BK?T.K[j]*bk0/BK.F[j]:T.K[j],ak=k<0?-k:k,sg=k<0?-1:1;
     if(seg){if(sg===seg.dir&&ak>kThr*0.47){if(ak>seg.k)seg.k=ak;continue;}close();}
     if(ak>kThr)seg={d0:d,dir:sg,k:ak};}
   close();

@@ -81,3 +81,13 @@ function stopsTxt82(rc){if(!rc||rc.dx||rc.rec||!['circuit','oval','endurance','r
   if(mech&&!cfg.pits)return 'В машине едут механик и запасное колесо: прокол или поломку чинят у обочины — кнопка 🔧.';
   return '';}
 {const f0=scnSetupHTML;scnSetupHTML=function(rc){const h=f0.apply(this,arguments);try{const t=stopsTxt82(rc);if(!t)return h;const p=`<p class="small" style="margin-top:4px">${t}</p>`,i=h.lastIndexOf('</div>');return i<0?h+p:h.slice(0,i)+p+h.slice(i);}catch(e){errQuiet(e);}return h;};}
+/* ---------- раздельный старт: где вы против лучшего на той же отметке (82.31 п. 3) ----------
+   Соперников на дороге не видно, и что гонка проигрывается, игрок узнавал только на финише. Отметки — через 5 % пути, время — от своего
+   старта; у того, кто до отметки ещё не доехал (ушёл позже), — по его темпу. */
+function markTick82(){const S=R&&R.scn,T=R&&R.trk;if(!S||!S.timed||R.rec||R.dx)return;for(const c of R.cars){if(c.wait||c.t0===null||c.t0===undefined||c.dnf)continue;const M=c.mk82||(c.mk82=[]),q=Math.floor(clamp(c.prog/T.raceLen,0,1)*20);
+    while(M.length<=q)M.push(scnElapsed(c,R.time));}}
+function markGap82(me){const T=R.trk,M=me&&me.mk82;if(!M||M.length<2)return null;const q=M.length-1,t=M[q];let b=null,bt=1e9;
+  for(const c of R.cars){if(c===me||c.dnf||!c.mk82)continue;const e=c.mk82[q]!==undefined?c.mk82[q]:c.prog>T.raceLen*0.05&&!c.wait?scnElapsed(c,R.time)/c.prog*T.raceLen*q/20:null;if(e!==null&&e<bt){bt=e;b=c;}}
+  if(!b||!(bt>0))return null;const L=T.raceLen*q/20;return {p:q*5,d:t-bt,me:L/Math.max(1,t)*3.6,lead:L/Math.max(1,bt)*3.6,c:b};}
+function markRow82(){try{if(!R||R.mode!=='drive'||!R.me||!R.scn||!R.scn.timed||R.rec||R.dx)return '';const g=markGap82(R.me);if(!g)return '';const s=Math.abs(g.d),n=s<10?s.toFixed(1).replace('.',','):Math.round(s);
+    return `<div class="foot mk82">${g.d>0.05?`От лучшего <b class="bad">+${n} с</b>`:`Вы быстрее на <b class="good">${n} с</b>`}<br>лидер ${Math.round(g.lead)}, вы ${Math.round(g.me)} км/ч</div>`;}catch(e){errQuiet(e);return '';}}
