@@ -1260,3 +1260,6 @@ details.more81[open]>summary{display:none}
 /* 0.81, UX-01: нажимаемое не-<button> видно при переходе по Tab; сам лист рамку не рисует */
 [data-act][tabindex="0"]:focus-visible,[role=button][tabindex="0"]:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
 #sheetBody:focus{outline:none}
+/* 0.82 · авиация: снимок самолёта с трёхмерной модели (46n-airshot82.js) — вместо рисунка 0.37 у машин с середины тридцатых */
+.p-fig.p-air img.airshot82{display:block;width:100%;max-width:420px;max-height:230px;object-fit:contain;margin:0 auto;filter:grayscale(1) sepia(.32) contrast(1.05)}
+.carbox.airbox img.airshot82{display:block;width:100%;max-height:190px;object-fit:contain;margin:0 auto;position:relative}

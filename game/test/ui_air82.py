@@ -66,6 +66,10 @@ with sync_playwright() as p:
         ok(not js('FL.on') and js('window.__md.flown'), '%s: облётан' % tag)
         js("for(let i=0;i<8;i++)try{closePaper();}catch(_){};G.pending=[];")
     fly('«Ламборгини 1»', "const m=G.air.models[0];m.status='proto';m.flown=0;window.__md=m;", '2')
+    # газета о первом полёте — со снимком той же модели, что в воздухе
+    js("(()=>{airFlightNews(G,G.air.models[0],{kind:'ok',text:'Полёт удался.'});const e=G.pending[0];showPaper({title:e.title,deck:e.deck,text:e.text,airId:e.airId,kicker:e.kicker,choices:e.choices});})()"); pg.wait_for_timeout(2500)
+    ok(js("(()=>{const i=document.querySelector('.p-air img.airshot82');return !!i&&/^data:image\\/(webp|png)/.test(i.src)&&i.naturalWidth>300;})()"), 'в газете — снимок трёхмерной модели')
+    pg.screenshot(path=out + '4_news.png'); js("for(let i=0;i<8;i++)try{closePaper();}catch(_){};G.pending=[];")
     fly('бомбардировщик', "G.air.rw80=3700;const m=airNewModel(G,{f:'fsw',m:'m5',e:'j5',n:2,c:'c5',g:'g6',p:'p5',a:'w13',k:'k1',w:'mid',role:'bomb',name:'Ламборгини 4 Вб'},{status:'proto'});m.flown=0;m.status='proto';window.__md=m;", '3')
     ok(not errs, 'без ошибок в консоли' + (': ' + ' | '.join(errs[:3]) if errs else ''))
     b.close()
