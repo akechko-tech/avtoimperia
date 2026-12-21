@@ -4,8 +4,7 @@
      отдел» — 3, «Спортивный департамент» — 4, «Гоночная фабрика» — 4, «Экспериментальный цех» — 5. Промежуточные ступени — на проверку автору.
    • С 1950 года этап серии, на которую отдел не записан, — только у себя в стране (разовый старт); этап серии с записью (NASCAR, IMSA…) — только
      записанной марке. Без отдела с 1920 года — гонки своей страны (раньше заводы возили машины сами, гоночных отделов не было).
-   • У каждой серии своя бригада: машины, механики, перевозка — каждый месяц сезона серии (BRIG82 × содержание отдела, оценка), в бюджете гонок.
-   • Отдача падает: слава и прибавка спроса — ×1, 0,8, 0,6, 0,45, 0,35 по счёту серий в году, а там, где фирма не продаёт, — ещё ×0,4; призовые — полностью.
+   • Бригада серии и убывающая слава — 44zn-crew82.js (сессия «экономика»).
    • Старая партия, где записано больше предела: игрок выбирает, что оставить (карточка «Серии сезона»), на следующем ходу лишние снимаются;
      по умолчанию остаются серии рынков, где фирма продаёт. */
 const SERCAP82=[0,1,2,3,4,4,5];
@@ -16,12 +15,12 @@ const SER82_C=new Map();
 function serSig82(s,y){let k=y+'|'+(s.rdept||0)+'|'+s.country+'|'+RACES.length+'|';try{k+=JSON.stringify(s.reg81&&s.reg81[y]||0).length+JSON.stringify(Object.keys(s.reg81&&s.reg81[y]||{}))+JSON.stringify(s.ser80||0)+(seasonReg80(s,y)?1:0)+Object.keys(s.dealers||{}).length;}catch(e){errQuiet(e);}return k;}
 // все серии, на которые фирма хочет ехать, по порядку: запись, решение игрока, по умолчанию
 let SER82_IN=0;
-const joined82=serJoined80;
+const joined82=(s,y,id)=>SERJ82.f(s,y,id),SERJ82={f:null};
 function serWant82(s,y){const L=[];const put=id=>{if(serIs82(id)&&!L.includes(id))L.push(id);};const R=s.reg81&&s.reg81[y]||{};Object.keys(R).filter(k=>R[k]).sort((a,b)=>(R[a].t||0)-(R[b].t||0)).forEach(put);if(seasonReg80(s,y))put('wc');
   const ids=[...new Set(RACES.filter(r=>r.y===y&&!r.match).map(serOf80).filter(Boolean))].filter(id=>serIs82(id)&&!ser81Need(id,y)),E=s.ser80&&s.ser80[y]||{};
   ids.filter(id=>E[id]===true).forEach(put);const nx=L.length;SER82_IN++;try{ids.filter(id=>E[id]===undefined&&joined82(s,y,id)).forEach(put);}finally{SER82_IN--;}L.nx=nx;/* записано и выбрано игроком; остальное — по умолчанию, место уступает */return L;}
 function serOn82(s,y){const k=serSig82(s,y);let L=SER82_C.get(k);if(!L){L=serWant82(s,y).slice(0,serCap82(s));if(SER82_C.size>200)SER82_C.clear();SER82_C.set(k,L);}return L;}
-serJoined80=function(s,y,id){if(SER82_IN||!s||s.mode==='racer'||!serIs82(id))return joined82.apply(this,arguments);return serOn82(s,y).includes(id);};
+{const f0=serJoined80;SERJ82.f=f0;serJoined80=function(s,y,id){if(SER82_IN||!s||s.mode==='racer'||!serIs82(id)||!ser81Need(id,y)&&!RACES.some(r=>r.y===y&&!r.match&&serOf80(r)===id))return f0.apply(this,arguments);return serOn82(s,y).includes(id);};}
 function serFull82(s,y){const n=serWant82(s,y).nx,c=serCap82(s);return n>=c?(c?`Отдел ведёт ${Math.min(n,c)} ${plural(Math.min(n,c),'серию','серии','серий')} из ${c}; больше — после расширения отдела`:'Серии ведёт гоночный отдел — откройте «Гоночную мастерскую»'):'';}
 // запись в серию: место в отделе; «Формула-1» с 1981 года — одна запись вместо двух (заявка на сезон и запись в чемпионат)
 {const f0=ser81Do;ser81Do=function(s,id,y){if(s&&s.mode!=='racer'&&!ser81Reg(s,id,y)&&ser81Open(s,id,y)&&!(id==='wc'&&seasonReg80(s,y))){const w=serFull82(s,y);if(w)return w;}
@@ -35,25 +34,15 @@ function serFull82(s,y){const n=serWant82(s,y).nx,c=serCap82(s);return n>=c?(c?`
 function serWhy82(rc,s){if(!rc||!s||s.mode==='racer'||rc.match||rc.dx||rc.rec)return '';const h=hostOf82(rc),own=h===s.country;
   if(rc.ser81)return serJoined80(s,rc.y,rc.ser81)?'':`Серия «${serNm82(rc.ser81,rc.y)}» — только записанным маркам`;
   if(rc.y>=1920&&!(s.rdept>0)&&!own&&COUNTRIES[h])return 'Без гоночного отдела — только гонки своей страны: откройте «Гоночную мастерскую»';
-  if(rc.y>=1950&&!own){const id=serOf80(rc);if(serIs82(id)&&!serJoined80(s,rc.y,id))return `Этап серии «${serNm82(id,rc.y)}» — отдел на неё не записан`;}return '';}
+  if(rc.y>=1950&&!own&&!SOLO82.has(rc.id)){const id=serOf80(rc);if(serIs82(id)&&!serJoined80(s,rc.y,id))return `Этап серии «${serNm82(id,rc.y)}» — отдел на неё не записан`;}return '';}
+// гонки, куда и в истории приезжали разово: «Инди», Ле-Ман, Дейтона, Себринг, «Милле Милья», «Тарга», Монте-Карло, «Дакар», «Сафари»
+const SOLO82=new Set(['indy','lemans','daytona24','sebring','mille','targa','mcrally','dakar','safari','nurb1000']);
 function serBlock82(rc,s){try{return !!serWhy82(rc,s);}catch(e){errQuiet(e);return false;}}
 {const f0=raceEligible;raceEligible=function(r,s){return f0.apply(this,arguments)&&!(serBlock82(r,s)&&!(s.chal&&s.chal.acc&&s.chal.rk===r.key));};}
 {const f0=raceStatus;raceStatus=function(rc,s){const S=f0.apply(this,arguments);try{if(S&&S[2]===false&&s&&!(s.raceDone&&s.raceDone[rc.key]!==undefined)&&!(s.cres&&s.cres[rc.key])&&/^(Нужны дилеры|Нет присутствия|Нет машины|Скоро)/.test(S[0])&&racePresent81(rc,s)&&!(s.chal&&s.chal.acc&&s.chal.rk===rc.key)){const w=serWhy82(rc,s);if(w)return [w,'muted',false];}}catch(e){errQuiet(e);}return S;};}
 
-/* ---------- бригада серии: расходы каждый месяц сезона ---------- */
-const BRIG82={wc:.35,wsc:.3,nascar:.3,champ:.3,irl:.3,aaa:.25,euro:.35,aiacr:.3,wrc:.35,imc:.25,imsa:.25,canam:.25,transam:.2,etrc:.15};
-function serMon82(id,y){const L=(SER81_BY[id+'|'+y]||[]).map(i=>SER81_R[i][2]);RACES.forEach(r=>{if(r.y===y&&!r.ser81&&serOf80(r)===id)L.push(r.m);});return L.length?[Math.min(...L),Math.max(...L)]:null;}
-function serBrig82(s,id,y){if(id==='wc'&&y>=SEASON_F1Y80)return 0;/* у «Формулы-1» с 1981 года — свои расходы серии (44s-season80.js) */return Math.round(teamUpkeep(s)*(BRIG82[id]||(/^n_/.test(id)?.1:.15)));}
-function brigTick82(s){if(!s||s.mode==='racer'||!(s.rdept>0))return;let sum=0;const L=[];serOn82(s,s.y).forEach(id=>{const M=serMon82(id,s.y);if(!M||s.m<M[0]||s.m>M[1])return;const c=serBrig82(s,id,s.y);if(c>0){sum+=c;L.push(id);}});
-  if(sum>0){s.cash-=sum;rbudOf(s).spent+=sum;s.brig82={m:mi(s),c:sum,n:L.length};}}
-
-/* ---------- отдача с каждой следующей серией меньше ---------- */
-const RET82=[1,.8,.6,.45,.35];let RETK82=1;
-function serRet82(rc,s){if(!rc||!s||s.mode==='racer'||rc.match||rc.dx)return 1;const id=rc.ser81||serOf80(rc);let k=1;if(serIs82(id)){const i=serOn82(s,rc.y).indexOf(id);if(i>0)k*=RET82[Math.min(i,RET82.length-1)];}
-  const h=hostOf82(rc);if(rc.y>=1950&&COUNTRIES[h]&&!racePresent81(rc,s))k*=.4;return k;}
-{const f0=bn;bn=function(k,d){const v=f0.apply(this,arguments);return k==='raceRep'&&RETK82!==1?v*RETK82:v;};}
-{const f0=raceResults;raceResults=function(rc,res){const s=G;let k=1,was=null;try{k=serRet82(rc,s);if(k<1&&s)was=s.models.map(m=>[m,m.raceBoost||0]);}catch(e){errQuiet(e);}const p=RETK82;RETK82=k;try{return f0.apply(this,arguments);}finally{RETK82=p;
-    try{if(was)was.forEach(x=>{const t=mi(s);if((x[0].raceBoost||0)>x[1]&&x[0].raceBoost>t)x[0].raceBoost=Math.max(x[1],t+Math.max(1,Math.round((x[0].raceBoost-t)*k)));});}catch(e){errQuiet(e);}}};}
+/* Расход бригады в месяц и убывающая слава (82.19, раздел 1, п. 2 и 5) — сессия «экономика»: 44zn-crew82.js (serCrew82, fameK82). */
+function serBrig82(s,id,y){return typeof serCrew82==='function'?serCrew82(s,id,y):0;}
 
 /* ---------- старая партия: записано больше предела ---------- */
 function serOver82(s,y){if(!s||s.mode==='racer')return null;const L=serWant82(s,y),W=L.slice(0,L.nx),c=serCap82(s);return W.length>c?{y,W,c}:null;}
@@ -66,7 +55,7 @@ function serTrim82(s,y){const O=serOver82(s,y);if(!O)return [];const K=serKeep82
   K.forEach(id=>{if(!ser81Need(id,y))s.ser80[y][id]=true;});s.serPick82=null;SER82_C.clear();
   addLog(`Гоночный отдел «${RDEPT[s.rdept||0].name}» ведёт не больше ${O.c} ${plural(O.c,'серии','серий','серий')}. Сняты с сезона ${y}: ${out.map(id=>serNm82(id,y)).join(', ')||'—'}.${K.length?` Остались: ${K.map(id=>serNm82(id,y)).join(', ')}.`:''}`,'');return out;}
 {const f0=raceAutoMonth;raceAutoMonth=function(s){try{if(s&&s.mode!=='racer'){serTrim82(s,s.y);if(s.m>=8)serTrim82(s,s.y+1);}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
-{const f0=step;step=function(){const s=G,a=arguments.length;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!a){brigTick82(s);rhSer82(s);}}catch(e){errQuiet(e);}return r;};}
+{const f0=step;step=function(){const s=G,a=arguments.length;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!a)rhSer82(s);}catch(e){errQuiet(e);}return r;};}
 // помощник: осенью выбирает серии на следующий год — в пределах ступени и бюджета (рынки, где продаём)
 function rhSer82(s){if(!s||s.mode==='racer'||!(s.rdept>=1)||typeof rhOn80!=='function'||!rhOn80(s,'car')||s.m<9)return;const y=s.y+1,cap=(s.tm&&s.tm.cap)||raceAutoCapDef(s);let left=serCap82(s)-serWant82(s,y).nx;if(left<=0)return;
   const L=ser81Avail(s,y).filter(id=>!ser81Reg(s,id,y)&&ser81Open(s,id,y)).map(id=>{const D=SER81_DEF[id],r=D?D.reg:'world',F=ser81Fee(s,id,y);return {id,F,w:(r===s.country?3:r==='world'?(id==='wc'?2:1.5):1)};}).filter(x=>x.F.fee<=cap*.15&&s.cash>x.F.fee*5).sort((a,b)=>b.w-a.w);
@@ -75,7 +64,7 @@ function rhSer82(s){if(!s||s.mode==='racer'||!(s.rdept>=1)||typeof rhOn80!=='fun
 /* ---------- карточка ---------- */
 function serHead82(s,y){const c=serCap82(s),L=serOn82(s,y),O=serOver82(s,y),K=O?serKeep82(s,O):[],b=L.reduce((a,id)=>a+serBrig82(s,id,y),0);
   if(O)return `<p class="small warn" style="margin-top:6px"><b>Отдел «${esc(RDEPT[s.rdept||0].name)}» ведёт не больше ${c} ${plural(c,'серии','серий','серий')}, записано — ${O.W.length}.</b> Оставьте ${c}; остальные снимутся на следующем ходу.</p><div class="chips" style="margin-top:4px">${O.W.map(id=>`<button class="chip ${K.includes(id)?'on':''}" data-act="serKeep82" data-k="${esc(id)}" data-y="${y}">${esc(serNm82(id,y))}</button>`).join('')}</div>`;
-  return `<p class="small" style="margin-top:6px"><b>${c?`Серий у отдела — ${L.length} из ${c}`:'Без гоночного отдела серий нет — только гонки своей страны'}</b>${L.length?`: ${esc(L.map(id=>serNm82(id,y)).join(', '))}`:''}${b?` · бригады серий ≈ ${money(b)} в месяц в сезон`:''}.${c&&c<5?' Больше — после расширения отдела.':''}</p>`;}
+  return `<p class="small" style="margin-top:6px"><b>${c?`Серий у отдела — ${L.length} из ${c}`:'Без гоночного отдела серий нет — только гонки своей страны'}</b>${L.length?`: ${esc(L.map(id=>serNm82(id,y)).join(', '))}`:''}${b?` · бригады серий ≈ ${money(b)} в месяц`:''}.${c&&c<5?' Больше — после расширения отдела.':''}</p>`;}
 {const f0=serCard80;serCard80=function(s){let h=f0.apply(this,arguments);if(!s||s.mode==='racer')return h;try{const y=s.m>=10?s.y+1:s.y;if(!h&&!(s.rdept>0)&&!Object.keys(s.reg81&&s.reg81[y]||{}).length)return h;
       const x=serHead82(s,y)+(y!==s.y&&serOver82(s,s.y)?serHead82(s,s.y):'');if(!h)h=`<section class="card" id="sec-ser80"><h2>Серии сезона ${y}</h2></section>`;return h.replace('</h2>','</h2>'+x);}catch(e){errQuiet(e);return h;}};}
 {const f0=ser81Card;ser81Card=function(s){let h=f0.apply(this,arguments);if(!h)return h;try{[s.y,s.y+1].forEach(y=>{const w=serFull82(s,y);if(w)h=h.replace(new RegExp(`(<button class="chip" data-act="ser81" data-k="[^"]*" data-y="${y}")>Записаться`,'g'),`$1 disabled title="${esc(w)}">${serCap82(s)?'Мест нет':'Нужен отдел'}`);});}catch(e){errQuiet(e);}return h;};}

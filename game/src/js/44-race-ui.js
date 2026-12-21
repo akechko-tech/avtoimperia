@@ -26,7 +26,7 @@ function champBlock(s,id,y){
 }
 function shortRace(r){return r.name.replace(/^(Гран-при|Кубок|Гонка)\s+/,'').split(/[(:—]/)[0].trim().slice(0,22);}
 function raceItem(rc,s){
-  const [st,tone,open]=raceStatus(rc,s),r=s.cres&&s.cres[rc.key],C=s.chal,tags=raceChamps(rc).map(id=>CHAMPS[id].short).concat(GBC_IDS.includes(rc.id)?['Кубок наций']:[],C&&C.acc&&C.type==='race'&&C.rk===rc.key?['⚔️ Вызов: '+C.mq]:[],raceMoto(rc)?['🏍 и мотоциклы — свой зачёт']:[]);
+  const [st,tone,open]=raceStatus(rc,s),r=s.cres&&s.cres[rc.key],C=s.chal,tags=raceChamps(rc).map(id=>champShort82(id,rc.y)).concat(GBC_IDS.includes(rc.id)?['Кубок наций']:[],C&&C.acc&&C.type==='race'&&C.rk===rc.key?['⚔️ Вызов: '+C.mq]:[],raceMoto(rc)?['🏍 и мотоциклы — свой зачёт']:[]);
   return `<div class="race-item" id="rc-${esc(rc.key)}"><div class="row"><div><span class="mo">${raceDay80(rc)} · ${hostName(rc.c)} · ${RTYPE[rc.t]} · ${rc.km.toLocaleString('ru-RU')} км</span><h3 style="margin-top:2px">${esc(rc.name)}${rc.major?' <span class="star" title="Большая гонка">★</span>':''}</h3></div><span class="pill ${tone}">${st}</span></div>
     ${tags.length?`<div class="tags">${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
     ${r&&r.w&&!r.x?`<p class="small ${r.w===s.company?'good':'muted'}" style="margin-top:4px">Победа: ${esc(r.w)}${r.d?` (${esc(r.d)})`:''}${r.pv?' · частник':''}</p>`:`<p class="small muted" style="margin-top:4px">Приз ${money(racePrize(rc))} · взнос ${money(raceFee(rc))} с машины</p>`}

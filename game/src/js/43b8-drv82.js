@@ -10,8 +10,8 @@ const RU82_WAS={};   // прежнее имя → новое: журналы и 
 // имена из протоколов, записанные латиницей, — в принятом русском написании (латиница остаётся на карточке-лицензии)
 (function(){const by=new Map(DRIVERS.map(d=>[d.id,d])),was=new Set(DRIVERS.map(d=>d.n));Object.keys(RU82).forEach(id=>{const d=by.get(id);if(!d||!/[A-Za-z]/.test(d.n)||was.has(RU82[id]))return;
     try{if(typeof LIC81_LAT!=='undefined'&&!LIC81_LAT[id])LIC81_LAT[id]=d.n;}catch(e){errQuiet(e);}RU82_WAS[d.n]=RU82[id];d.n=RU82[id];});})();
-const DRV82=new Map(DRIVERS.map(d=>[d.id,d]));
-function drv82(id){let d=DRV82.get(id);if(!d&&id&&id!=='me'){d=DRIVERS.find(x=>x.id===id)||null;if(d)DRV82.set(id,d);}return d||null;}
+const DRVID82=new Map(DRIVERS.map(d=>[d.id,d]));
+function drv82(id){let d=DRVID82.get(id);if(!d&&id&&id!=='me'){d=DRIVERS.find(x=>x.id===id)||null;if(d)DRVID82.set(id,d);}return d||null;}
 // 82.25: годы карьеры — по источнику (последний сезон на уровне больших гонок)
 Object.keys(CAR82).forEach(id=>{const d=drv82(id),C=CAR82[id];if(!d)return;if(C[0]<d.from)d.from=C[0];if(C[1]>d.to)d.to=C[1];});
 const CAR_DISC82={oval:'champ',can:'endurance',interserie:'endurance',gt:'endurance',f2:'formula',tasman:'formula',irl:'champ',gp:'f1'};

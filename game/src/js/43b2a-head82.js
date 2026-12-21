@@ -33,6 +33,9 @@ chalSelfOk80=function(s,C){if(!(s&&C&&['race','match','record'].includes(C.type)
 {const f0=chalSelfLine80;chalSelfLine80=function(s,C){if(!s||!C||s.racer||!['race','match','record'].includes(C.type))return '';const r=f0.apply(this,arguments);if(r)return r;const rc=C.type==='race'?raceByKey(C.rk):C.rc||null,A=meAllowed80(s,rc),D=recDriver(s);
     return A.ok?'':` За руль — пилот команды${D&&D.id&&D.id!=='me'?` (${D.n}, мастерство ${Math.round(D.sk*100)})`:''} или приглашённый на одну гонку: ${A.why}.`;};}
 {const f0=meName;meName=function(s){if(!s||s.racer||s.pioneer&&/^r?_?custom$/.test(s.pioneer))return f0.apply(this,arguments);try{const h=headNow82(s);return h.f?f0.apply(this,arguments):h.n;}catch(e){errQuiet(e);return f0.apply(this,arguments);}};}
+// имя действующего хозяина — и в строках сессии «сценарии» (01z-gram80.js, meHead82)
+function headRu82(f0){return function(){const n=f0.apply(this,arguments);return HEAD_RU82[n]||n;};}
+if(typeof meHead82==='function')meHead82=headRu82(meHead82);
 // кто был за рулём — в кубке, газете, журнале: хозяин — по имени, пилот — по имени; «вы за рулём» не пишем (82.17 п. 9)
 function rowMe82(r){return !!(r&&r.drvId==='me');}
 function rowDrv82(r){return !r?'пилот':rowMe82(r)?meName(G):r.drv&&r.drv!=='Вы'?r.drv:(drv82(r.drvId)||{}).n||'пилот';}

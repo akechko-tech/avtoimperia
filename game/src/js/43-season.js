@@ -184,10 +184,10 @@ function raceResults(rc,res,mode,info){
   const AWM=AWD&&M&&M.best&&M.best<=3?Object.assign({},AWD,{cup:AWD.cup+' — зачёт мотоциклов'}):null;
   if(M&&M.best===1&&best!==1){try{fest('Победа в классе мотоциклов!',`${rc.name} · ${M.row.drv||'гонщик'} · «${M.row.label}»`,'🏍',null,AWM?{award:AWM,place:1}:null);}catch(_){errQuiet(_);}if(!quiet)showPaper(motoRacePaper(rc,mres,M.row,k,AWM),true);}
   else if(M&&M.best&&M.best<=3&&!(best&&best<=3)&&AWM){try{fest(M.best===2?'Второе место среди мотоциклов!':'Третье место среди мотоциклов!',`${rc.name} · ${M.row.drv||'гонщик'} · «${M.row.label}»`,M.best===2?'🥈':'🥉','medal',{award:AWM,place:M.best});}catch(_){errQuiet(_);}}
-  if(best===1){try{fest(cupTitle?'Кубок наш!':'Победа!',`${rc.name} · ${rowDrv82(bestRow)} · «${bestRow.label}»`,cupTitle?'🏆':'🏁',null,AWD?{award:AWD,place:1}:null);}catch(_){errQuiet(_);}const P=racePaper(rc,res,bestRow,k,cupTitle,AWD);if(!quiet||major)showPaper(P,true);
-    try{trophyAdd(s,{kind:'cup',title:cupTitle||`Победа: ${rc.name}`,sub:`«${bestRow.label}»${bestRow.drv?' · '+rowDrv82(bestRow):''}`,story:`${P.deck}. ${rc.km.toLocaleString('ru-RU')} км, ${RTYPE[rc.t]||''}.${L_hist(rc)}`,key:'race|'+rc.key,
+  if(best===1){try{fest(cupTitle?'Кубок наш!':'Победа!',`${rc.name} · ${bestRow.player?'вы за рулём':(bestRow.drv||'пилот')} · «${bestRow.label}»`,cupTitle?'🏆':'🏁',null,AWD?{award:AWD,place:1}:null);}catch(_){errQuiet(_);}const P=racePaper(rc,res,bestRow,k,cupTitle,AWD);if(!quiet||major)showPaper(P,true);
+    try{trophyAdd(s,{kind:'cup',title:cupTitle||`Победа: ${rc.name}`,sub:`«${bestRow.label}»${bestRow.drv?' · '+(bestRow.player?'вы за рулём':bestRow.drv):''}`,story:`${P.deck}. ${rc.km.toLocaleString('ru-RU')} км, ${RTYPE[rc.t]||''}.${L_hist(rc)}`,key:'race|'+rc.key,
       carId:bestRow.md?bestRow.md.id:null,prep:bestRow.prep||1,num:bestRow.num||0,pt:P.title,rk:rc.key,reel:typeof raceReelId==='function'?raceReelId(rc):''});}catch(e){console.warn('trophy',e);}}
-  else if(best&&best<=3){if(AWD)try{fest(best===2?'Второе место!':'Третье место!',`${rc.name} · ${rowDrv82(bestRow)} · «${bestRow.label}»`,best===2?'🥈':'🥉','medal',{award:AWD,place:best});}catch(_){errQuiet(_);}
+  else if(best&&best<=3){if(AWD)try{fest(best===2?'Второе место!':'Третье место!',`${rc.name} · ${bestRow.player?'вы за рулём':(bestRow.drv||'пилот')} · «${bestRow.label}»`,best===2?'🥈':'🥉','medal',{award:AWD,place:best});}catch(_){errQuiet(_);}
     try{trophyAdd(s,{kind:'medal',title:`${best}-е место: ${rc.name}`,sub:`«${bestRow.label}»${bestRow.drv?' · '+bestRow.drv:''}`,story:`Подиум в гонке «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км).${AWD?` Награждает ${AWD.by}.`:''}`,key:'race|'+rc.key,carId:bestRow.md?bestRow.md.id:null,prep:bestRow.prep||1,num:bestRow.num||0,rk:rc.key,reel:typeof raceReelId==='function'?raceReelId(rc):''});}catch(e){errQuiet(e);}}
   else{const pm=res.find(r=>r.pmy&&!r.dnf);if(pm&&pm.pos<=3)privPublicity(s,rc,pm,pm.pos,true);}
   try{rivalNews(s);}catch(e){console.warn('rivalNews',e);}
@@ -257,24 +257,24 @@ function motoClassResult(s,rc,mres,prize){
   if(md&&best===1)md.raceBoost=Math.max(md.raceBoost||0,mi(s)+(major?6:4));else if(md&&best&&best<=3)md.raceBoost=Math.max(md.raceBoost||0,mi(s)+2);
   s.raceLog.push({y:rc.y,key:rc.key,name:rc.name+' · мотоциклы',model:row?row.label:'',place:best,drv:row?row.drv:'',major:false,team:team.map(r=>r.dnf?0:r.pos),cls:'moto'});
   addLog(`«${rc.name}», класс мотоциклов: ${best?`${best}-е место (${row.drv||'гонщик'}, «${row.label}»)`:'мотоциклы сошли'}${won?`, призовые ${money(won)}`:''}.`,best===1?'good':best?'':'bad');
-  const tr={sub:`«${row.label}»${row.drv?' · '+rowDrv82(row):''}`,key:'race|'+rc.key+'|moto',carId:row.md?row.md.id:null,prep:row.prep||1,num:row.num||0,rk:rc.key};
+  const tr={sub:`«${row.label}»${row.drv?' · '+(row.player?'вы за рулём':row.drv):''}`,key:'race|'+rc.key+'|moto',carId:row.md?row.md.id:null,prep:row.prep||1,num:row.num||0,rk:rc.key};
   if(best===1)try{trophyAdd(s,Object.assign({kind:'cup',title:`Класс мотоциклов: ${rc.name}`,story:`Первое место среди мотоциклов в гонке «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км).${L_hist(rc)}`},tr));}catch(e){console.warn('trophy',e);}
   else if(best&&best<=3)try{trophyAdd(s,Object.assign({kind:'medal',title:`${best}-е место среди мотоциклов: ${rc.name}`,story:`Подиум класса мотоциклов в гонке «${rc.name}».`},tr));}catch(e){errQuiet(e);}
   return {won,best,row,team};}
-function motoRacePaper(rc,mres,row,k,aw){const s=G,second=mres.find(r=>r.pos===2),gap=second&&second.fin!=null&&row.fin!=null?(second.fin-row.fin)*k:0,drv=rowMe82(row)?rowDrv82(row):(row.drv||'Гонщик компании'),awT=aw?` Лучшему мотоциклу — ${aw.cup.replace(/^(Кубок|Приз|Венок|Золотая|Памятная|Первый|Большой|Национальный)/,m=>m.toLowerCase())}, вручает ${aw.by}${aw.music&&aw.music.n?`; оркестр играет ${aw.music.n}`:''}.`:'';
+function motoRacePaper(rc,mres,row,k,aw){const s=G,second=mres.find(r=>r.pos===2),gap=second&&second.fin!=null&&row.fin!=null?(second.fin-row.fin)*k:0,drv=row.player?(PIONEERS[s.pioneer].name+' лично'):(row.drv||'Гонщик компании'),awT=aw?` Лучшему мотоциклу — ${aw.cup.replace(/^(Кубок|Приз|Венок|Золотая|Памятная|Первый|Большой|Национальный)/,m=>m.toLowerCase())}, вручает ${aw.by}${aw.music&&aw.music.n?`; оркестр играет ${aw.music.n}`:''}.`:'';
   return {kicker:'Спорт',own:1,title:`Мотоцикл «${s.company}» — первый в своём классе!`,deck:`${drv} на «${row.label}» — лучший среди мотоциклов в гонке «${rc.name}»${row.fin!=null?` (${fmtRaceTime(row.fin*k)})`:''}`,
     text:`В гонке «${rc.name}» мотоциклы шли вместе с автомобилями, но свой зачёт выиграл мотоцикл «${s.company}». ${second?`Второе место среди мотоциклов — ${second.you?'тоже у «'+s.company+'»':second.name}${gap>0?`, отставание ${fmtRaceTime(gap)}`:''}.`:''}${awT}\nМотоциклисты читают спортивные новости внимательнее всех: спрос на «${row.label}» вырастет на ближайшие месяцы.`,
     carId:row.md?row.md.id:null,carOpt:{prep:row.prep||0,num:row.num||0,country:s.country,y:rc.y},caption:`«${row.label}» компании «${s.company}» — первый среди мотоциклов в гонке «${rc.name}»`,
     hist:rc.img&&IMG[rc.img]?rc.img:'',histCap:rc.name,act:'paperClose',choices:[['К итогам гонки','close']]};}
 function racePaper(rc,res,row,k,cup,aw){
   const s=G,second=res.find(r=>r.pos===2),gap=second&&second.fin!=null&&row.fin!=null?(second.fin-row.fin)*k:0,awT=aw?` Победителю — ${aw.cup.replace(/^(Кубок|Приз|Венок|Золотая|Памятная|Первый|Большой|Национальный)/,m=>m.toLowerCase())}, вручает ${aw.by}${aw.music&&aw.music.n?`; оркестр играет ${aw.music.n}`:''}.`:'';
-  const drv=rowMe82(row)?rowDrv82(row):(row.drv||'Пилот компании');
+  const drv=row.player?(PIONEERS[s.pioneer].name+' лично'):(row.drv||'Пилот компании');
   const real=rc.win&&!/^Победителей/.test(rc.win)?rc.win:'',ht=real&&RACE_TEAMS.find(t=>t.from<=rc.y&&t.to>=rc.y&&t.mq.some(m=>real.toLowerCase().includes(m.toLowerCase())));
   const hist=!real?'':ht&&pkIs(ht,s)?`Так было и в настоящей истории: в ${rc.y} году здесь победил ${real}.`:`В настоящей истории эту гонку выиграл ${real}. В этот раз история пошла иначе.`;
   return {kicker:cup?'Кубок Гордона Беннетта':'Спорт',title:cup?`Кубок Гордона Беннетта — у «${s.company}»!`:`«${s.company}» выигрывает ${rc.name}!`,
     deck:`${drv} на «${row.label}» — первым на финише${row.fin!=null?` за ${fmtRaceTime(row.fin*k)}`:''}`,
     text:`Гонка «${rc.name}» (${rc.km.toLocaleString('ru-RU')} км) завершилась победой машины «${s.company}». ${second?`Второе место — ${second.you?'тоже у «'+s.company+'»':second.name}${gap>0?`, отставание ${fmtRaceTime(gap)}`:''}.`:''}${awT}\n${hist}\nПобеда в гонке — лучшая реклама: покупатели ${rc.major?'по всей стране':'в округе'} только о ней и говорят. Спрос на «${row.label}» вырастет на ближайшие месяцы.`,
-    carId:row.md?row.md.id:null,own:1,carOpt:{prep:row.prep||0,num:row.num||0,country:s.country,y:rc.y},caption:`«${row.label}» компании «${s.company}» — победитель гонки «${rc.name}»${row.drv?`, за рулём ${drv}`:''}`,
+    carId:row.md?row.md.id:null,own:1,carOpt:{prep:row.prep||0,num:row.num||0,country:s.country,y:rc.y},caption:`«${row.label}» компании «${s.company}» — победитель гонки «${rc.name}»${row.drv?`, за рулём ${row.player?drv:row.drv}`:''}`,
     hist:rc.img&&IMG[rc.img]?rc.img:'',histCap:real?`В ${rc.y} году в настоящей истории: ${real}`:rc.name,act:'paperClose',choices:[['К итогам гонки','close']]};
 }
 function openRaceResult(){

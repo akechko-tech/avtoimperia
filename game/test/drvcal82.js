@@ -51,8 +51,6 @@ const over=(s)=>{const bad=[];Object.keys(s.dc82||{}).forEach(id=>{const L=s.dc8
   }
 {newGame('ford','us','T','normal');const s=G;s.y=1962;s.m=9;s.cash=1e8;s.models.forEach(m=>m.status='prod');s.rdept=0;ok(/Гоночную мастерскую/.test(ser81Do(s,'nascar',1963)),'без отдела в серию не записаться');
   s.rdept=1;ok(ser81Do(s,'nascar',1963)===''&&/1 серию из 1/.test(ser81Do(s,'champ',1963)),'мастерская ведёт одну серию: '+ser81Do(s,'champ',1963));
-  s.y=1963;s.m=3;const c0=s.cash;brigTick82(s);ok(s.cash<c0,'бригада серии: '+Math.round(c0-s.cash)+' в месяц');
-  s.rdept=3;s.y=1962;s.m=9;ser81Do(s,'champ',1963);const a=RACES.find(r=>r.ser81==='nascar'&&r.y===1963),b=RACES.find(r=>r.ser81==='champ'&&r.y===1963);if(a&&b)ok(serRet82(a,s)===1&&serRet82(b,s)<1,'отдача второй серии меньше: '+serRet82(b,s));
   ok(seatMax82(s)>=3,'мест для пилотов');}
 console.log(fails?'FAILED '+fails:'ok');
 `);

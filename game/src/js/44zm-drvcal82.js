@@ -1,6 +1,6 @@
 /* ================= 0.82 · календарь и серии, 82.1 и 82.19 п. 2: КАЛЕНДАРЬ ГОНЩИКА, ПРЕДЕЛ В ГОД, ЗАЯВКА ЗАРАНЕЕ, ГОСТЬ НА ОДИН ЭТАП =================
    Слово автора: «Гонщики могут участвовать в бесконечном количестве гонок в месяц»; решение 17 декабря — строго по истории, без превышения за деньги.
-   • Гонка — только в свой месяц (raceOpen, 12-calendar.js). Заявка — за месяц: s.ent82[ключ] = {e: экипажи, t: когда подана}; взнос — в день гонки.
+   • Гонка — только в свой месяц (raceOpen, 12-calendar.js). Заявка — за месяц: s.pre82[ключ] = {e: экипажи, t: когда подана}; взнос — в день гонки.
      Заявленную заранее и не проведённую игроком гонку команда едет сама в конце её месяца (расчётом, как «Участвовать»).
    • Занятые дни: каждый старт — запись s.dc82[пилот] = [[ключ, день от, день до, страна, дисциплина]]. Между гонками — дорога:
      в одной стране 1 день, в одной части света 2, на другой материк — 8 дней до 1960 года, 3 в шестидесятых, 2 дальше (оценка: 82.19 и
@@ -30,7 +30,7 @@ function dc82(s){return s.dc82||(s.dc82={});}
 function dcAdd82(s,id,rc){if(!s||!id||!rc||rc.match&&!rc.m&&rc.m!==0)return;const D=rcDays82(rc);if(!D)return;const L=dc82(s)[id]=dc82(s)[id]||[];if(L.some(x=>x[0]===rc.key))return;
   L.push([rc.key,D.a,D.b+rest82(rc,D),hostOf82(rc),rdisc82(rc),rc.y]);try{if(managerPlan.c)managerPlan.c.clear();}catch(e){errQuiet(e);}}
 // дни, занятые заявками на будущие гонки (кроме самой этой)
-function dcAll82(s,id,rc){const L=(s.dc82&&s.dc82[id]||[]).slice();const E=s.ent82||{};for(const k in E){if(rc&&k===rc.key||s.raceDone&&s.raceDone[k]!==undefined)continue;if(!(E[k].e||[]).some(e=>e.drv===id))continue;const r=raceByKey(k);if(!r||L.some(x=>x[0]===k))continue;
+function dcAll82(s,id,rc){const L=(s.dc82&&s.dc82[id]||[]).slice();const E=s.pre82||{};for(const k in E){if(rc&&k===rc.key||s.raceDone&&s.raceDone[k]!==undefined)continue;if(!(E[k].e||[]).some(e=>e.drv===id))continue;const r=raceByKey(k);if(!r||L.some(x=>x[0]===k))continue;
     const D=rcDays82(r);L.push([k,D.a,D.b+rest82(r,D),hostOf82(r),rdisc82(r),r.y]);}return L;}
 const MGEN82=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 function dayTxt82(n){const d=new Date(n*DAY82);return `${d.getUTCDate()} ${MGEN82[d.getUTCMonth()]}`;}
@@ -87,27 +87,27 @@ function ctx82(){try{return typeof ME_RC80!=='undefined'?ME_RC80:null;}catch(e){
 // занятый пилот команды в заявку не попадает; причина — на карточке
 {const f0=drvOut;drvOut=function(s,id){if(f0.apply(this,arguments))return true;const rc=ctx82();if(!rc||!s||s.mode==='racer')return false;try{return !!drvWhy82(s,id,rc);}catch(e){errQuiet(e);return false;}};}
 {const f0=injNote;injNote=function(s,id){const t=f0.apply(this,arguments);if(t)return t;const rc=ctx82();if(!rc||!s||s.mode==='racer')return t;try{return drvWhy82(s,id,rc);}catch(e){errQuiet(e);return t;}};}
-{const f0=renderRaceSetup;renderRaceSetup=function(){const rc=typeof RS!=='undefined'&&RS&&raceByKey(RS.key);if(!rc)return f0.apply(this,arguments);return meCtx80(rc,()=>f0.apply(this,arguments));};}
+{const f0=renderRaceSetup;renderRaceSetup=function(){const rc=typeof RS!=='undefined'&&RS&&raceByKey(RS.key);if(!rc)return f0.apply(this,arguments);return meCtx80(rc,()=>f0.apply(this,arguments));};renderRaceSetup.orig=f0.orig||f0;}
 // последняя проверка перед стартом: занятого не выпускаем (заявку мог собрать прежний код)
 {const f0=RACE_ACT.raceGo;RACE_ACT.raceGo=function(){try{const s=G,rc=RS&&raceByKey(RS.key);if(s&&rc&&s.mode!=='racer'&&!rc.match){const bad=RS.entries.find(e=>e.drv&&drvWhy82(s,e.drv,rc));
       if(bad){const n=bad.drv==='me'?meName(s):(drv82(bad.drv)||{n:''}).n;if(!RS.quiet){toast(`${n}: ${drvWhy82(s,bad.drv,rc)}`);renderRaceSetup(true);}else RS=null;return;}}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 // старты — в календарь пилота
-{const f0=raceResults;raceResults=function(rc,res){try{const s=G;if(s&&s.mode!=='racer'&&rc&&!rc.dx&&!rc.rec&&!rc.match)(res||[]).forEach(r=>{if(r&&r.you&&r.drvId)dcAdd82(s,r.drvId,rc);});if(s&&s.ent82&&rc)delete s.ent82[rc.key];}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+{const f0=raceResults;raceResults=function(rc,res){try{const s=G;if(s&&s.mode!=='racer'&&rc&&!rc.dx&&!rc.rec&&!rc.match)(res||[]).forEach(r=>{if(r&&r.you&&r.drvId)dcAdd82(s,r.drvId,rc);});if(s&&s.pre82&&rc)delete s.pre82[rc.key];}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 
 /* ---------- заявка заранее ---------- */
 function entOpen82(rc,s){if(!rc||!s||rc.match||rc.dx||s.mode==='racer')return false;const t=(rc.y-1895)*12+rc.m-mi(s);return t===1;}
-function entOf82(s,rc){return s&&s.ent82&&s.ent82[rc.key]||null;}
+function entOf82(s,rc){return s&&s.pre82&&s.pre82[rc.key]||null;}
 function entCan82(rc,s){return entOpen82(rc,s)&&!(s.cres&&s.cres[rc.key])&&!(s.raceDone&&s.raceDone[rc.key]!==undefined)&&!raceWarBlocked(rc,s)&&raceEligible(rc,s)&&raceCarsFor(s,rc).length>0;}
 function entAdd82(s,rc){if(!entCan82(rc,s)||entOf82(s,rc))return false;const M=managerPlan(s,rc);if(!M||!M.entries.length)return false;
-  s.ent82=s.ent82||{};s.ent82[rc.key]={e:M.entries.map(e=>Object.assign({},e)),t:mi(s)};if(managerPlan.c)managerPlan.c.clear();
+  s.pre82=s.pre82||{};s.pre82[rc.key]={e:M.entries.map(e=>Object.assign({},e)),t:mi(s)};if(managerPlan.c)managerPlan.c.clear();
   addLog(`Заявка на «${rc.name}» (${raceDay80(rc)}) подана заранее: ${M.entries.map(e=>e.drv==='me'?meName(s):(drv82(e.drv)||{n:'пилот'}).n).join(', ')}. Взносы и подготовка — ${money(M.cost)} — в день гонки.`,'');return true;}
 Object.assign(RACE_ACT,{ent82:d=>{const s=G,rc=raceByKey(d.k);if(!rc)return;if(!entAdd82(s,rc)){toast('Некого посадить: пилоты заняты или не хватает денег');return;}toast('Заявка принята');rerender();},
-  ent82x:d=>{const s=G,rc=raceByKey(d.k);if(s.ent82)delete s.ent82[d.k];if(managerPlan.c)managerPlan.c.clear();if(rc)addLog(`Заявка на «${rc.name}» отозвана.`);rerender();}});
+  ent82x:d=>{const s=G,rc=raceByKey(d.k);if(s.pre82)delete s.pre82[d.k];if(managerPlan.c)managerPlan.c.clear();if(rc)addLog(`Заявка на «${rc.name}» отозвана.`);rerender();}});
 // в свой месяц: заявка готова в карточке гонки; не поехали сами — команда едет без вас в конце месяца
 {const f0=openRaceSetup;openRaceSetup=function(key){try{const s=G,rc=raceByKey(key),E=rc&&entOf82(s,rc);if(E&&!R&&(!RS||RS.key!==key)){const cars=raceCarsFor(s,rc),L=E.e.filter(e=>cars.some(m=>m.id===e.car)&&!meCtx80(rc,()=>drvOut(s,e.drv)));
       if(L.length)RS={key,entries:L.map(e=>Object.assign({},e)),open:0,mode:'drive',more:false};}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
-function entRun82(s){if(!s||!s.ent82||R||s.mode==='racer')return;Object.keys(s.ent82).forEach(k=>{const rc=raceByKey(k),E=s.ent82[k];if(!rc||(rc.y-1895)*12+rc.m<mi(s)||s.raceDone[k]!==undefined){delete s.ent82[k];return;}
-    if(rc.y!==s.y||rc.m!==s.m)return;let ok=false;try{ok=!!(raceStatus(rc,s)||[])[2];}catch(e){errQuiet(e);}delete s.ent82[k];if(!ok)return;
+function entRun82(s){if(!s||!s.pre82||R||s.mode==='racer')return;Object.keys(s.pre82).forEach(k=>{const rc=raceByKey(k),E=s.pre82[k];if(!rc||(rc.y-1895)*12+rc.m<mi(s)||s.raceDone[k]!==undefined){delete s.pre82[k];return;}
+    if(rc.y!==s.y||rc.m!==s.m)return;let ok=false;try{ok=!!(raceStatus(rc,s)||[])[2];}catch(e){errQuiet(e);}delete s.pre82[k];if(!ok)return;
     const cars=raceCarsFor(s,rc);let L=E.e.filter(e=>cars.some(m=>m.id===e.car)&&!meCtx80(rc,()=>drvOut(s,e.drv)));if(!L.length){const M=managerPlan(s,rc);L=M?M.entries:[];}if(!L.length){addLog(`«${rc.name}»: выставить некого — заявка пропала.`,'bad');return;}
     if(s.chal&&s.chal.acc&&s.chal.rk===k&&L.length)addLog(`Команда едет «${rc.name}» без вас.`,'');
     RS={key:k,entries:L.map(e=>Object.assign({},e)),open:0,mode:'calc',more:false,quiet:1};const tot=setupTotal(rc,s);if(noPay(s,tot.total)){RS=null;addLog(`«${rc.name}»: денег на заявку не хватило.`,'bad');return;}

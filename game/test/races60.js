@@ -19,7 +19,7 @@ CK(RC('monaco-1937').m===7&&RC('lemans-1956').m===6&&RC('bgp-1948').m===9,'ме�
 const s=G;s.y=1937;
 const TM=k=>fieldTeams(RC(k),s,1).map(t=>t.n);
 CK(TM('degp-1937').includes('Mercedes-Benz')&&TM('degp-1937').includes('Auto Union')&&!TM('degp-1937').includes('Offenhauser'),'Гран-при Германии 1937 года: Mercedes-Benz и Auto Union; машин Индианаполиса нет');
-CK(TM('indy-1950').every(n=>['Kurtis Kraft','Offenhauser','Novi','Watson'].includes(n)),'Инди-500 1950 года — только американские машины');
+CK(TM('indy-1950').length>=5&&!TM('indy-1950').some(n=>MKC82[n]&&MKC82[n]!=='us'),'Инди-500 1950 года — только американские машины');
 CK(TM('indy-1952').includes('Ferrari')&&TM('indy-1939').includes('Maserati'),'в Индианаполисе — Ferrari 1952 года и Maserati Шоу');
 CK(!TM('monaco-1956').includes('Mercedes-Benz')&&TM('itgp-1955').includes('Mercedes-Benz')&&!TM('itgp-1951').includes('Mercedes-Benz'),'Mercedes-Benz — до 1955 года, в 1951-м его нет');
 CK(TM('begp-1950').includes('Alfa Romeo')&&!TM('itgp-1949').includes('Alfa Romeo')&&!TM('itgp-1952').includes('Alfa Romeo'),'Alfa Romeo: 1950 — есть, 1949 и 1952 — нет');
@@ -42,7 +42,8 @@ CK(CHAMPS.aaa.name(1955).includes('AAA')&&CHAMPS.aaa.name(1956).includes('USAC')
 // Ле-Ман 1955 года
 {s.y=1955;s.m=5;s.pending=[];s.wseen={};s.rdept=2;worldCheck(s);const ev=s.pending.find(e=>e.world==='lm55');
   CK(!!ev&&!ev.img&&!ev.reel&&/больше восьмидесяти зрителей/.test(ev.text)&&ev.choices.length===2,'Ле-Ман 1955 года: газета без картинки и ролика, два выбора');
-  const open=RACES.filter(r=>r.y===1955&&r.m>=5).find(r=>raceStatus(r,s)[2]);
+  s.models.forEach(m=>{m.launched=(1952-1895)*12;});   // 0.82: очень старая модель гонку на выносливость не проходит
+  const open=RACES.filter(r=>r.y===1955&&r.m>=5).find(r=>{const m0=s.m;s.m=r.m;const o=raceStatus(r,s)[2];if(!o)s.m=m0;return o;});   // 0.82: запись — в месяц гонки
   s.pending=[ev];resolve(ev.choices[1][1]);CK(!!open&&s.rdept===0&&raceStatus(open,s)[2]===false&&/ушли из гонок/.test(raceStatus(open,s)[0]),'«закрыть гоночный отдел»: отдела нет, запись на гонки 1955 года закрыта ('+(open?open.name:'нет открытой гонки')+')');
   s.y=1956;s.m=0;CK(raceStatus(RC('monaco-1956'),s)[0].indexOf('ушли')<0,'с января 1956 года запрет снят');}
 // рекорды

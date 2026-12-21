@@ -6,6 +6,7 @@
    F1S82    — сила команд: год → [марка, место в кубке, победы]
    F1T82    — техника года: год → [наименьший вес, мощность без наддува, с наддувом, вес лучшей машины]
    CAR82    — карьеры: id → [первый год, последний, год гибели, дисциплина, {прочие: [[с, по]]}]
+   MRID82   — мотогонщики: [id, имя, страна, с, по, классы, ступень, титулы]
    RU82     — русские имена пилотам, что были в игре латиницей
    NEW82    — пилоты, которых в игре не было: [id, имя, страна, с, по, мастерство, латиница]"""
 import csv, json, os, re, sys, unicodedata
@@ -32,8 +33,9 @@ def ov(d, y0, y1): return d['from'] <= y1 + 12 and d['to'] >= y0 - 12
 NEW, newid, log = [], {}, []
 ALIAS = {'richie panch': 'p80_1160', 'pietro bordino': 'bordino', 'bob tullius': 'p80_1360', 'tom kendall': 'p80_1478', 'hans joachim stuck': 'p80_1502', 'reg parnell': 'p80_544', 'franco comotti': 'p80_277', 'nino vaccarella': 'p80_921', 'paul hawkins': 'p80_924'}
 RUFIX = {}
-try: RUFIX = dict(l.rstrip('\n').split('\t')[:2] for l in open(os.path.join(R, 'names-fix.tsv'), encoding='utf-8') if '\t' in l)
-except OSError: pass
+for fn in ('names-fix-auto.tsv', 'names-fix.tsv'):   # правка имён: проход помощника, затем — своя
+    try: RUFIX.update(dict(l.rstrip('\n').split('\t')[:2] for l in open(os.path.join(R, fn), encoding='utf-8') if '\t' in l))
+    except OSError: pass
 NAT = {'US': 'США', 'GB': 'Великобритания', 'UK': 'Великобритания', 'IT': 'Италия', 'FR': 'Франция', 'DE': 'Германия', 'BR': 'Бразилия', 'AR': 'Аргентина', 'AU': 'Австралия', 'NZ': 'Новая Зеландия', 'CA': 'Канада', 'JP': 'Япония', 'SE': 'Швеция', 'FI': 'Финляндия', 'BE': 'Бельгия', 'NL': 'Нидерланды', 'CH': 'Швейцария', 'AT': 'Австрия', 'ES': 'Испания', 'MX': 'Мексика', 'ZA': 'ЮАР', 'SU': 'СССР', 'RU': 'СССР', 'CO': 'Колумбия', 'VE': 'Венесуэла', 'PT': 'Португалия', 'IE': 'Ирландия', 'DK': 'Дания', 'NO': 'Норвегия', 'MC': 'Монако', 'CZ': 'Чехословакия', 'PL': 'Польша', 'KE': 'Кения', 'LI': 'Лихтенштейн', 'UY': 'Уругвай', 'CL': 'Чили', 'TH': 'Таиланд', 'ZW': 'Родезия', 'HU': 'Венгрия', 'PR': 'Пуэрто-Рико','EE':'СССР','LV':'СССР','LT':'СССР','UA':'СССР','GE':'СССР','MA':'Марокко','IN':'Индия','HK':'Гонконг','MY':'Малайзия','CU':'Куба','GT':'Гватемала','EC':'Эквадор','PE':'Перу','SV':'Сальвадор'}
 def find(en, ru, y0, y1, nat, sk, src):
     k = ' '.join(norm(en)); kr = ' '.join(nru(ru))
@@ -58,7 +60,7 @@ def yr(x, d):
     m = re.search(r'\d{4}', x or ''); return int(m.group()) if m else d
 ROST, seen = [], set()
 MK = {'Chevy': 'Chevrolet', 'Olds': 'Oldsmobile'}
-for f in ('us/rosters.tsv', 'world/rosters.tsv'):
+for f in ('us/rosters.tsv', 'world/rosters.tsv', 'world2/rosters.tsv'):
     for r in rd(f):
         y0, y1 = yr(r['y0'], 0), yr(r['y1'], 0)
         if not y0 or len(r['driver_en'].split()) < 2 or '?' in r['driver_en']: continue
@@ -93,11 +95,43 @@ for r in rd('drivers/careers.tsv'):
         rg = [[int(a), int(b or a)] for a, b in re.findall(r'(\d{4})(?:\s*[-–]\s*(\d{4}))?', re.sub(r'\(.*?\)', '', m.group(2)))]
         o.setdefault(m.group(1), []).extend(rg)
     CAR[i] = [y0, y1, yr(r['death_year'], 0), r['main_disc'].strip(), o]
+C3 = {'ITA': 'Италия', 'ESP': 'Испания', 'GBR': 'Великобритания', 'RHO': 'Родезия', 'AUS': 'Австралия', 'GER': 'Германия', 'USA': 'США', 'RSA': 'ЮАР', 'NZL': 'Новая Зеландия', 'SUI': 'Швейцария', 'VEN': 'Венесуэла', 'SWE': 'Швеция', 'JPN': 'Япония', 'NED': 'Нидерланды', 'FIN': 'Финляндия', 'FRA': 'Франция', 'AUT': 'Австрия', 'IRL': 'Ирландия', 'CAN': 'Канада', 'BEL': 'Бельгия', 'HUN': 'Венгрия'}
+MTT = {'Joey Dunlop': ['TT', '250', '125'], 'Stanley Woods': ['500', '350', '250'], 'Mick Grant': ['500', '350', '750']}
+MRID = []
+for r in rd('drivers/moto_riders.tsv'):
+    rk = int(re.sub(r'\D', '', r['rank'] or '') or 1); nm = RUFIX.get(r['rider_en'].strip(), r['rider_ru'].strip())
+    MRID.append(['mr82_' + '_'.join(norm(r['rider_en'])), nm, C3.get(r['nat'], r['nat']), yr(r['first_season'], 1950), min(2000, yr(r['last_season'], 1999)),
+                 MTT.get(r['rider_en'].strip()) or [c for c in r['classes'].split(',') if c.strip().isdigit()], rk, int(re.sub(r'\D', '', r['titles'] or '') or 0)])
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+# чемпионат мира спортивных машин 1953–1992: этапы в формате SER81_R (82.33 п. 5)
+# карта этапа: трасса, годы → [длина карты, id]; берём ближайшую по длине круга года, иная длина (больше 4 %) — «карта другого года»
+TM = json.load(open(os.path.join(ROOT, 'research/0.81/series/tracks/trackmap81.json')))
+TA = {'Silverstone': [[4719, 'm81c_silverstone']], 'Brands Hatch': [[3860, 'm81c_brands']], 'Dijon-Prenois': TM['Circuit de Dijon-Prenois'], 'Magny-Cours': [[4440, 'm81s_circuit_de_nevers_magny_cours_4440']], 'Jerez': TM['Circuito de Jerez - Ángel Nieto'],
+      'Goodwood': TM['Goodwood Circuit'], 'Reims-Gueux': [[8264, 'm81_gueux_1954']], 'Imola': [[5000, 'm81_imola_1980']], 'Paul Ricard': [[5800, 'm81c_ricard']], 'Hockenheimring': [[6790, 'm81c_hockenheim']],
+      'Misano': [[3479, 'm81s_misano_adriatico']], 'Brno': TM['Automotodrom Brno'], 'Råbelövsbanan': [[6540, 'm81r_rabelov']], 'Buenos Aires': [[4260, 'm81c_baires']], 'Charade': [[8055, 'm81c_charade']],
+      'Sebring': TM['Sebring International Raceway'] + [[8369, 'm81c_sebring']], 'Nürburgring': TM['Nürburgring'] + [[22800, 'nurb']], 'Spa-Francorchamps': TM['Circuit de Spa-Francorchamps'] + [[14100, 'spa']],
+      'Monza': TM['Autodromo Nazionale Monza'] + [[10000, 'm81_monza_1955']], 'Donington Park': TM['Donington Park'], 'Autódromo Hermanos Rodríguez': [[4712, 'm81s_mexico_city']]}
+def wmap(tr, lap):
+    L = TA.get(tr) or TM.get(tr); L = L or []
+    if not L: return ('', 0)
+    if not lap: return (L[-1][1], 1)
+    b = min(L, key=lambda x: abs(x[0] / 1000 - lap)); q = abs(b[0] / 1000 - lap) / lap
+    return ('', 0) if q > .3 else (b[1], 1 if q > .04 else 0)
+WSC = []
+for r in rd('wsc/rounds.tsv'):
+    y, m, d = map(int, r['date'].split('-')); fl = lambda x: float(x) if re.match(r'^[\d.]+$', x or '') else 0
+    laps, lap, km = int(fl(r['laps'])), fl(r['lap_km']), fl(r['km'])
+    c = {'gb': 'uk', 'cs': 'cz'}.get(r['country'], r['country'])
+    WSC.append(['wsc', y, m - 1, d, r['name_ru'], r['track'], r['city'], c, 'circuit', round(km or laps * lap), r['winner_drivers'], r['winner_make'], 0, laps, lap, *wmap(r['track'], lap), fl(r['hours'])])
+WSCC = {int(r['year']): r['champion_make'] for r in rd('wsc/champions.tsv')}
+with open(os.path.join(ROOT, 'game/src/js/02j3-wsc82-data.js'), 'w', encoding='utf-8') as f:
+    f.write('/* 0.82 · календарь и серии, 82.33 п. 5 — этапы чемпионата мира спортивных машин 1953–1992 (tools/gen_series82.py ← research/0.82/series/wsc: Википедия,\n   racingsportscars.com). Формат — как SER81_R, последнее поле — часы, если гонка на время. Дописываются в конец: номера прежних этапов не меняются. */\n')
+    f.write('const WSC82_R=' + json.dumps(WSC, ensure_ascii=False, separators=(',', ':')) + ';\nconst WSC82_CH=' + json.dumps(WSCC, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    f.write("SER81_DEF.wsc={n:'Чемпионат мира спортивных машин',y0:1953,y1:1992,cls:'gt',reg:'world',src:'Википедия и racingsportscars.com — страницы сезонов'};\nSER81_R.push(...WSC82_R);\n")
 out = os.path.join(ROOT, 'game/src/js/02l-series82-data.js')
 with open(out, 'w', encoding='utf-8') as f:
     f.write('/* 0.82 · календарь и серии — данные (tools/gen_series82.py из research/0.82/series: помощники по Racing-Reference, champcarstats, Википедии,\n   racingsportscars, ussr-autosport.ru; у каждой строки источник — в tsv). Поля — в начале генератора. */\n')
-    f.write('const NEW82=' + J(NEW) + ';\nconst ROST82=' + J(ROST) + ';\nconst F1L82=' + J(F1L) + ';\nconst F1S82=' + J(F1S) + ';\nconst F1T82=' + J(F1T) + ';\nconst CAR82=' + J(CAR) + ';\nconst RU82=' + J(RU) + ';\n')
+    f.write('const NEW82=' + J(NEW) + ';\nconst ROST82=' + J(ROST) + ';\nconst F1L82=' + J(F1L) + ';\nconst F1S82=' + J(F1S) + ';\nconst F1T82=' + J(F1T) + ';\nconst CAR82=' + J(CAR) + ';\nconst RU82=' + J(RU) + ';\nconst MRID82=' + J(MRID) + ';\n')
 print('новых пилотов', len(NEW), 'участников', len(ROST), 'лет Ф-1', len(F1L), 'карьер', len(CAR), os.path.getsize(out))
 print('новые среди карьер:', [n[1] for n in NEW if n[0] in CAR])
 print('новые Ф-1 основные:', len({x[1] for L in F1L.values() for x in L if x[2] and x[1].startswith('d82_')}))
