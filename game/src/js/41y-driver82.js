@@ -70,11 +70,11 @@ function drive82(c,trk,dt,sk){
   // ---------- профиль скорости впереди «с конца» ----------
   const skS=typeof skA81==='function'?skA81(c,'spd',sk):sk,skB=typeof skA81==='function'?skA81(c,'brk',sk):sk,ord=c.order==='push'?1.03:c.order==='save'?0.94:1;
   const ty=c.grip*twAll(c)*(c.punct?0.85:1),q=clamp((D.q0+D.q1*skS)*ord,0.45,0.97)*(1-0.05*wr)*(c.dmg>30?1-(c.dmg-30)/700:1)*pace82(c,trk),muI=j=>(RD.dry[j]+(RD.wet[j]-RD.dry[j])*wr)*ty;
-  const muH=muI(i0),bh=brakeReal(c,muH,0.86)*clamp(D.bq0+D.bq1*skB,0.5,0.95)*Math.sqrt(pace82(c,trk)),v2=v*v,ds=step*2,m=Math.max(3,Math.min(120,Math.ceil((30+v*2.5+0.7*v2/Math.max(2,bh))/ds)));
+  const aK=c.aK82||0,aH=1+aK*v*v,muH=muI(i0)*aH,bh=brakeReal(c,muH,0.86)*clamp(D.bq0+D.bq1*skB,0.5,0.95)*Math.sqrt(pace82(c,trk)),v2=v*v,ds=step*2,m=Math.max(3,Math.min(120,Math.ceil((30+v*2.5+0.7*v2/Math.max(2,bh))/ds)));
   const VL=c._VL||(c._VL=new Float32Array(122)),bk=bh/Math.max(0.1,muH),dragK=c.kd/c.m,side=c.o82,lim=Math.min(c.vtop*1.05,c.vCap||1e9);let vn=lim;
   for(let it=m;it>=0;it--){const j=ix(i0+2*it),mj=muI(j)*(trk.patchAt&&trk.patchAt[j]&&patchHit82(trk,j,P.lat[j]+side)?0.72:1);let k=P.A[j];
     if(side>0.8||side<-0.8){const rk=P.Q[j],x=clamp((Math.abs(side)-0.8)/2.5,0,0.7);if(rk>k)k+=(rk-k)*x;/* в стороне от линии поворот круче */}
-    const mg=mj*GRAV,vc=Math.sqrt(q*mg/(k+1e-5)),u=Math.min(1,vn*vn*k/(mg*0.98)),a=Math.max(0.3,bk*mj*Math.sqrt(Math.max(0.03,1-u*u))+GRAV*RD.G[j]*0.95+dragK*vn*vn);
+    const mg=mj*GRAV,kq=k+1e-5-q*mg*aK*0.8,vc=kq>1e-6?Math.sqrt(q*mg/kq):1e3,af=1+aK*vn*vn,u=Math.min(1,vn*vn*k/(mg*af*0.98)),a=Math.max(0.3,bk*mj*af*Math.sqrt(Math.max(0.03,1-u*u))+GRAV*RD.G[j]*0.95+dragK*vn*vn);
     vn=it===m?Math.min(vc,vn):Math.min(vc,lim,Math.sqrt(vn*vn+2*a*ds));VL[it]=vn;}
   c.bh82=bh;return {vt:VL[0],v1:VL[1],ds,mu,muH,aLat:Math.abs(v*c.r)/(g+0.01),kr,bh,grade:RD.G[i0]};}
 // Лужа или грязь на пути машины в точке j (в дождевую лужу — только когда дорога мокрая)
@@ -125,9 +125,9 @@ function aiTraffic(T){const W2=T.W/2-1.2,L=R.cars,n=T.n;
    года — «победитель» проезжал её в среднем на 333 км/ч, Монако 1984 — на 249. Теперь — профиль скорости по поворотам, разгону и тормозам машины. */
 function etaProf82(c,T){const w=R&&R.wetK||0,k='e'+c.num+'|'+Math.round(c.grip*50)+'|'+Math.round((c.P||0)/3000)+'|'+Math.round(w*4);const C=T.eta82||(T.eta82={});if(C[k])return C[k];
   const n=T.n,st=T.step,P=pathOf82(T,linePrec(c)),RD=road82(T),V=new Float32Array(n),tm=new Float32Array(n+1),q=clamp(DRV82.q0+DRV82.q1*aiSkill(c),0.45,0.97)*pace82(c,T),gr=c.grip*Math.max(0.85,twAll(c)),lim=c.vtop||40,cl=!!T.closed;
-  for(let i=0;i<n;i++)V[i]=Math.min(lim,Math.sqrt(q*(RD.dry[i]+(RD.wet[i]-RD.dry[i])*w)*gr*GRAV/(P.A[i]+1e-4)));
-  const b=brakeReal(c,RD.dry[0]*gr,0.86)*0.8;for(let r=0;r<(cl?2:1);r++){for(let i=n-1;i>=0;i--){const j=i+1<n?i+1:cl?0:i;V[i]=Math.min(V[i],Math.sqrt(V[j]*V[j]+2*Math.max(0.6,b+GRAV*RD.G[i])*st));}
-    for(let i=0;i<n;i++){const j=i?i-1:cl?n-1:0,v=Math.max(3,V[j]),a=Math.min(RD.dry[i]*gr*GRAV*0.5,(c.P||4e4)*0.9/((c.m||900)*v))-(c.kd||0.4)*v*v/(c.m||900)-0.15-GRAV*RD.G[i];V[i]=Math.min(V[i],Math.sqrt(Math.max(9,v*v+2*a*st)));}}
+  for(let i=0;i<n;i++){const mg=q*(RD.dry[i]+(RD.wet[i]-RD.dry[i])*w)*gr*GRAV,kq=P.A[i]+1e-4-mg*(c.aK82||0)*0.8;V[i]=kq>1e-6?Math.min(lim,Math.sqrt(mg/kq)):lim;}
+  const b=(()=>{const f=c.aF82;c.aF82=1;const r=brakeReal(c,RD.dry[0]*gr,0.86)*0.8;c.aF82=f;return r;})();for(let r=0;r<(cl?2:1);r++){for(let i=n-1;i>=0;i--){const j=i+1<n?i+1:cl?0:i;V[i]=Math.min(V[i],Math.sqrt(V[j]*V[j]+2*Math.max(0.6,b*aeroF82(c,V[j])+GRAV*RD.G[i])*st));}
+    for(let i=0;i<n;i++){const j=i?i-1:cl?n-1:0,v=Math.max(3,V[j]),a=Math.min(RD.dry[i]*gr*GRAV*0.5*aeroF82(c,v),(c.P||4e4)*0.9/((c.m||900)*v))-(c.kd||0.4)*v*v/(c.m||900)-0.15-GRAV*RD.G[i];V[i]=Math.min(V[i],Math.sqrt(Math.max(9,v*v+2*a*st)));}}
   for(let i=0;i<n;i++)tm[i+1]=tm[i]+st/Math.max(2,V[i]);return C[k]=tm;}
 function eta82(c,T){const tm=etaProf82(c,T),n=T.n,L=tm[n],from=Math.max(0,c.prog),to=T.raceLen,at=x=>{const u=(T.closed?x:x+(T.startIdx||0)*T.step)/T.step,k=T.closed?Math.floor(u/n):0,i=Math.max(0,Math.min(n,u-k*n));return k*L+tm[Math.floor(i)];};
   let t=Math.max(0,at(to)-at(from))*(T.closed?1.17:1.1);/* поток, обгоны, ошибки — по замеру против живого заезда */if(from<30)t+=4;/* разгон с места */
