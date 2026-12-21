@@ -42,6 +42,8 @@ function b81Grid(M,G,cls,ref){const I=G.length,J=G[0].length,Nf=[];
 function b81Patch(M,f,u0,u1,v0,v1,nu,nv,lift,col,mat,o){o=o||{};const G=[],Nn=[];
   for(let i=0;i<=nu;i++){const row=[],nr=[];for(let j=0;j<=nv;j++){const [p,n]=f(u0+(u1-u0)*i/nu,v0+(v1-v0)*j/nv);row.push(b81add(p,n,lift));nr.push(n);}G.push(row);Nn.push(nr);}
   return b81Grid(M,G,()=>({c:col,m:mat,l:o.l,two:o.two}),(c,i,j)=>b81add(c,Nn[i][j],-1));}
+// 0.82: овал на поверхности (решётка-«рот»): у прямоугольника из-под овальной рамки торчали чёрные углы
+function b81Oval(M,f,cx,cy,a,b,lift,col,mat){return b81Patch(M,(u,v)=>{const q=u*Math.PI*2,k=Math.max(0.001,v);return f(cx+a*k*Math.cos(q),cy+b*k*Math.sin(q));},0,1,0,1,MLOD===1?24:8,MLOD===1?5:1,lift,col,mat);}
 // Полоса вдоль линии на поверхности: f(t) → [точка, нормаль]; w — ширина (шов, хром, уплотнитель)
 function b81Rib(M,f,t0,t1,n,w,lift,col,mat,o){o=o||{};const G=[],Nn=[];let prev=null;
   for(let k=0;k<=n;k++){const t=t0+(t1-t0)*k/n,[p,nm]=f(t),q=f(Math.min(t1,t+(t1-t0)/n*0.5))[0],q0=f(Math.max(t0,t-(t1-t0)/n*0.5))[0],tg=b81nrm(b81sub(q,q0)),b=b81nrm(b81crs(nm,tg));

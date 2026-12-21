@@ -25,7 +25,7 @@ function us6T(S){const t=typeof legendTraits==='function'&&S.lg?legendTraits(S.l
 function us6W(X,cx,r,cz,tw,st,sty,o){if(X.hi||typeof c30WheelLo!=='function')return b81Wheel(X,cx,r,cz,r,tw,st,sty,o);c30WheelLo(X.M,cx,r,cz,tw,st,(o&&o.discC)||'#cfd3d8');}
 function us6Park(M,p,n,r,c,l){MTAG.l=l;b81Rev(M,p,n,[[r,0],[r*0.6,0.02],[0.001,0.03]],MLOD?10:6,c||'#e8b45a','lens');MTAG.l=0;}
 // прямоугольная фара или фонарь на носу/корме: рамка и стекло, f(x,y) — точка на поверхности
-function us6Rect(M,f,x0,x1,y0,y1,frame,lens,l,fm){b81Patch(M,f,x0-0.012,x1+0.012,y0-0.012,y1+0.012,2,1,0.004,frame,fm||'matte');b81Patch(M,f,x0,x1,y0,y1,2,1,0.008,lens,'lens',{l});}
+function us6Rect(M,f,x0,x1,y0,y1,frame,lens,l,fm){b81Patch(M,f,x0-0.012,x1+0.012,y0-0.012,y1+0.012,8,3,0.008,frame,fm||'matte');b81Patch(M,f,x0,x1,y0,y1,8,3,0.021,lens,'lens',{l});}
 
 // числа по классу и эпохе (см. шапку); z0/z1 — корма и нос, W — полуширина, dk — верх багажника, hd — капот у лобового, ns — нос, rf — крыша, ym — линия плеча
 function us6D(cls,e){let D;
@@ -188,7 +188,7 @@ function us6Road(X){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',old=e==='
   const nose=(x,yy)=>Sh.end(x,yy,true),tail=(x,yy)=>Sh.end(x,yy,false);
   // решётка: низкая «пасть»; фары: круглые в крыльях, выдвижные (закрытые щитком) или прямоугольные
   const gy0=0.36+vs(12,-0.03,0.04,0),gy1=gy0+0.2+vs(13,-0.03,0.05,0),gw=0.34+vs(14,-0.05,0.08,0),gk=VS.rear&&!S.lg?'slot':bk&&{bars:'mesh',mesh:'mesh',split:'tall',shield:'oval',slot:'slot'}[bk]?{bars:'mesh',mesh:'mesh',split:'tall',shield:'oval',slot:'slot'}[bk]:T.g==='none'?'slot':T.g==='oval'||T.g==='round'?'oval':T.g==='mesh'?'mesh':T.g==='tall'?'tall':LV?LV.pick(15,['oval','slot','mesh','oval','tall']):(old?'oval':'slot');
-  b81Patch(M,nose,-gw,gw,gy0,gy1,hi?8:3,3,0.004,'#121314','matte');
+  if(gk==='oval')b81Oval(M,nose,0,(gy0+gy1)/2,gw+0.015,(gy1-gy0)/2,0.006,'#121314','matte');else b81Patch(M,nose,-gw,gw,gy0,gy1,hi?18:3,hi?6:3,0.006,'#121314','matte');
   const gC=old||(LV&&LV.r(27)<0.4)?chrome:blk,gM=gC===chrome?'chrome':'matte';
   if(hi){if(gk==='oval'){b81Rib(M,q=>{const a=q*Math.PI*2;return nose((gw+0.02)*Math.cos(a),(gy0+gy1)/2+(gy1-gy0)*0.5*Math.sin(a));},0,1,28,0.026,0.01,gC,gM,{h:0.012});}
     else{[gy0,gy1].forEach(yy=>b81Rib(M,q=>nose(-gw+2*gw*q,yy),0,1,8,0.022,0.008,gC,gM,{h:0.01}));[-1,1].forEach(sd=>b81Rib(M,q=>nose(sd*gw,gy0+(gy1-gy0)*q),0,1,4,0.022,0.008,gC,gM,{h:0.01}));}
@@ -197,7 +197,7 @@ function us6Road(X){const {M,S,hi}=X,y=S.y,e=y<1970?'A':y<1980?'B':'C',old=e==='
   const lt=T.l==='popup'||T.l==='covered'?'hidden':T.l==='2rect'||T.l==='4rect'?'rect':T.l==='4round'?'quad':T.l==='2round'||T.l==='1round'||T.l==='infender'?'round':LV?LV.pick(17,old?['round','round','round','hidden','quad']:['round','rect','rect','hidden','round']):(old?'round':'rect'),lyo=vs(18,-0.04,0.04,0),lxo=vs(19,-0.06,0.08,0),ly=nsh+0.1+lyo;
   [-1,1].forEach(sd=>{const lw0=lt==='rect'||lt==='hidden'?0.15:0,lx=lw0?sd*b81RX(Sh,0.58+lxo,lw0,ly):b81Front(Sh,sd*(0.58+lxo),ly)[2];
     if(lt==='round'||lt==='quad'){const [p,n0]=nose(lx,ly),n=b81Fwd(n0);if(hi)b81Head50(M,p,n,col,0.09*vs(20,0.85,1.2,1));else us6Park(M,b81add(p,n,0.02),n,0.09,'#f2ecd8',2);if(lt==='quad'&&hi){const [p2,n2]=nose(sd*(0.4+lxo),ly-0.02);b81Lamp(M,p2,n2,0.055,{l:2});}}
-    else if(lt==='rect')us6Rect(M,nose,Math.min(lx-0.15,lx+0.15),Math.max(lx-0.15,lx+0.15),ly-0.05,ly+0.05,blk,'#eef0ea',2);
+    else if(lt==='rect')us6Rect(M,nose,Math.min(lx-0.15,lx+0.15),Math.max(lx-0.15,lx+0.15),ly-0.085,ly+0.01,blk,'#eef0ea',2);
     else{b81Patch(M,nose,Math.min(lx-0.16,lx+0.16),Math.max(lx-0.16,lx+0.16),ly-0.05,ly+0.06,hi?4:2,1,0.005,col,'paint');if(hi)b81Rib(M,q=>nose(lx-0.16+0.32*q,ly+0.06),0,1,6,0.004,0.008,'#0e0e0f','matte');b81Patch(M,nose,lx-0.12,lx+0.12,ly-0.04,ly-0.02,3,1,0.008,'#59605f','lens',{l:2});}
     if(hi){const [q,m]=nose(sd*0.46,0.34);us6Park(M,q,m,0.035,'#e8b45a',0);}});
   // бамперы: хромовые «усы» (шестидесятые) или чёрные ударные (семидесятые)
