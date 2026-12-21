@@ -14,7 +14,7 @@ require('./harness.js')(`{
   // что ценит покупатель: вместимость
   const sed={...rivalDesign('middle',1985),id:-41,name:'седан',status:'prod',launched:mi(s)};CK(CHAR_W.mvn.cap>CHAR_W.middle.cap&&CHAR_W.mvn.cap===Math.max(...Object.values(CHAR_W.mvn))&&MVN82_G.every(g=>Math.abs(Object.values(CHAR_W[g]).reduce((a,b)=>a+b,0)-1)<1e-9),'вместимость — главное, веса в сумме 1');
   const C=classCompare(D,s,'us');CK(/Voyager|Caravan|Aerostar/.test(C.ref.name)&&C.S>0.5&&C.S<2,'США 1985: соперник — '+C.ref.name+', итог '+Math.round(C.S*100)+' %');
-  CK(rivalCar('mvn',1986,'fr')[1]==='Renault Espace'&&rivalCar('mvn',1982,'jp')[1]==='Nissan Prairie'&&rivalCar('mvn',1996,'de')[1]==='Volkswagen Sharan','эталоны по странам: Espace, Prairie, Sharan');
+  CK(rivalCar('mvn',1986,'fr')[1]==='Renault Espace'&&rivalCar('mvn',1984,'jp')[1]==='Nissan Prairie'&&rivalCar('mvn',1996,'de')[1]==='Volkswagen Sharan','эталоны по странам: Espace, Prairie, Sharan');
   // подбор: средний класс не уходит в минивэн, минивэн — на своём кузове
   {const a=autoDesign('middle',s,null,{cap:1}),b=autoDesign('mvn',s,null,{cap:1}),c=autoDesign('suv',s,null,{cap:1});CK(!bodyClass82(a.b)&&segOf(b)==='mvn'&&segOf(c)==='suv','подбор «Среднего» — не минивэн ('+byId(BODIES,a.b).name+'), подбор «Минивэна» — минивэн, «Внедорожника» — вездеход');
    CK(kindBodyOk('middle',byId(BODIES,'b76')),'в конструкторе кузов «Минивэн» по-прежнему можно выбрать');}

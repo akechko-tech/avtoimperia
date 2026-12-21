@@ -1,7 +1,7 @@
 /* 0.82 · экономика, 82.29: «Минивэн» — эталоны, титулы и доля у марок-соперников (объявлено в файлах позже 10e5-mvn82.js).
    Модели — research/0.82/econ/minivan-models82.tsv, продажи марок — minivan-brands82.tsv. */
 {const D0={e:'e41',g:'g13',c:'c16',k:'k8',b:'b76',w:'w14'},D1={e:'e44',g:'g16',c:'c16',k:'k8',b:'b76',w:'w14'};
- RIVAL_CAR.mvn=[[1981,'Nissan Prairie',{e:'e59',g:'g10',c:'c16',k:'k8',b:'b76',w:'w14'}],[1984,'Plymouth Voyager',D0],[1991,'Plymouth Voyager 1991 года',D1]];
+ RIVAL_CAR.mvn=[[1983,'Plymouth Voyager',D0],[1991,'Plymouth Voyager 1991 года',D1]];
  RIVAL_CAR.mvnp=RIVAL_CAR.mvn.map(r=>[r[0],r[1],r[2]]);RIVAL_CAR.mvnl=RIVAL_CAR.mvn.map(r=>[r[0],r[1],r[2]]);}
 const MVN82_REF={
   us:{mvnp:[{y:1983,n:'Dodge Caravan',hp:96,mk:'Dodge',t:1990},{y:1991,n:'Dodge Caravan',hp:100,mk:'Dodge',t:2000,alt:{n:'Chevrolet Lumina APV',hp:120,mk:'Chevrolet'}}],
