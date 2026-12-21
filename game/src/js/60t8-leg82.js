@@ -84,3 +84,26 @@ if(typeof RACE_FAIL_PART!=='undefined')Object.assign(RACE_FAIL_PART,{'прокл
     let best=null;for(let k=Math.min(n,P.length);k>=1&&!best;k--)for(const prep of [1,2]){if(!prepAllowed(prep,s,rc,md))continue;const entries=P.slice(0,k).map(p=>({drv:p.id,car:md.id,prep,tyre:'hard',gear:0})),cost=entries.reduce((a,e)=>a+entryCost(rc,e,s).total,0);if(cost>s.cash)continue;
       const O=mgrOdds(s,rc,entries,260);if(!best||O.win>best.O.win)best={entries,cost,ev:O.win,O};}
     return best||M;}catch(e){errQuiet(e);return M;}};managerPlan.c=f0.c;}
+/* ===== Лицо сценария и газета первого дня (замечания основной сессии по BrowserStack к пробам 0.81) =====
+   На карточке «Форд против Феррари» (1964) и в газете стоял Генри Форд-старший, умерший в 1947 году; у Mini 1959 года — Герберт Остин
+   (умер в 1941-м), у «Слоун против Форда» 1921 года — Дюрант, который из General Motors уже ушёл. Лицо — тот, о ком сценарий.
+   Снимка нет — без портрета, а не чужое лицо. Газета первого дня рассказывает только то, что известно в этот день. */
+const LEG82_FACE={gt40:['ford','Генри Форд II','Henry Ford II'],mini59:['austin','Алек Иссигонис','Alec Issigonis'],chev21:['durant','Альфред Слоун','Alfred P. Sloan']};
+const LEG82_RIVFACE={fer64:LEG82_FACE.gt40,ford21:LEG82_FACE.chev21};   // соперник стороны — то же лицо
+function legFace82(id,fn){const F=[LEG82_FACE[id],LEG82_RIVFACE[id]].filter(Boolean),old=F.map(f=>PIONEERS[f[0]]);
+  F.forEach(f=>{PIONEERS[f[0]]=Object.assign({},PIONEERS[f[0]],{name:f[1],wiki:f[2],face82:1});});try{return fn();}finally{F.forEach((f,i)=>{PIONEERS[f[0]]=old[i];});}}
+{const f0=portraitHTML;portraitHTML=function(key){const P=PIONEERS[key];if(P&&P.face82&&!IMG[P.wiki])return '';return f0.apply(this,arguments);};}
+{const f0=legCardHTML;legCardHTML=function(L){return legFace82(L&&L.id,()=>f0.apply(this,arguments));};}
+{const f0=leg81PairHTML;leg81PairHTML=function(pair){const L=leg81Sides(pair)[0];return legFace82(L&&L.id,()=>f0.apply(this,arguments));};}
+{const f0=introPapers;introPapers=function(s){return legFace82(s&&s.leg&&s.leg.id,()=>f0.apply(this,arguments));};}
+{const f0=riv81Open;riv81Open=function(s){return legFace82(s&&s.leg&&s.leg.id,()=>f0.apply(this,arguments));};}
+{const f0=allTitles;allTitles=function(){const L=f0.apply(this,arguments);Object.values(LEG82_FACE).forEach(f=>{if(!L.includes(f[2]))L.push(f[2]);});return L;};}
+const LEG82_PAPER={
+  gt40:'Апрель 1964 года. Весной прошлого года Энцо Феррари сорвал сделку с Фордом в последний день, и Генри Форд II решил побить его в Ле-Мане. В Британии строят GT40 — низкое купе с мотором за сиденьями. Машина быстра, но новая: сутки на пределе она ещё не ездила. Ferrari выиграла Ле-Ман четыре года подряд.',
+  volvo27:'Апрель 1927 года, Гётеборг. Первая ÖV4 выехала из ворот, деньги и кредит дал SKF. Ввозные Ford и Chevrolet дешевле и мощнее, покупатель не верит новой марке.',
+  vw45:'Июнь 1945 года, Вольфсбург в британской зоне. Цеха разбиты, заказчик — британская армия, майор Хёрст добивается заказа на 20 тысяч «Жуков».',
+  toyota49:'Декабрь 1949 года. «Линия Доджа» душит Японию: деньги дорогие, грузовики берут в рассрочку и не платят. Тоёту спасает заём 24 банков, но банки требуют сокращений.',
+  bleriot09:'1909 год. Луи Блерио разорён своими аэропланами — десять моделей и столько же аварий, но «Блерио XI» с мотором Анзани почти готов. Газета Daily Mail обещает тысячу фунтов за перелёт через Ла-Манш.',
+  ind10:'Январь 1910 года, Спрингфилд. Indian — 6 137 мотоциклов за год, лучшие гонщики и рекорды треков. В Милуоки растёт Harley-Davidson.',
+  honda58:'Август 1958 года. Хонда выпускает Super Cub — мотоцикл, который ведёт одной рукой разносчик лапши. В Америке покупают тяжёлые машины, мотоцикл там — для хулиганов.'};
+{const f0=legBrief;legBrief=function(L){const o=f0.apply(this,arguments);try{const t=L&&LEG82_PAPER[L.id];if(o&&t&&o.text.includes(L.story))o.text=o.text.replace(L.story,()=>t);}catch(e){errQuiet(e);}return o;};}

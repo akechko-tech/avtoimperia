@@ -62,5 +62,9 @@ require('./harness.js')(`{
    CK(!sagaReady(s,ch),'в июне 1960 года главы ещё нет');s.m=6;CK(!!sagaReady(s,ch),'в июле 1960 года глава открывается');
    CK(!/варит сплав|снова идут|8 месяцев/.test(pre)&&ch.o.every(o=>/Как было/.test(o.res)),'исход истории — после выбора');CK(/Jiefang/.test(ch.sc[1].img||''),'картинка — грузовик');
    const k=o=>{const L=o.fx.b.lineCap;return (1-L[0])*L[1];};CK(k(ch.o[1])>k(ch.o[0])*2&&ch.o[0].fx.b.lineCap[1]===8,'ждать хуже, чем варить свою сталь: '+sagaFxText(ch.o[0].fx,s)+' / '+sagaFxText(ch.o[1].fx,s));}
+  // лицо сценария и газета первого дня
+  {START1895=false;let bad1=[];for(const L of LEG80){try{legMake(L);}catch(e){bad1.push(L.id+': '+e.message);continue;}const s=G;for(const p of s.pending){const x=p.title+' '+p.deck+' '+p.text;if(/тыс\\.\\./.test(x)||/\\d[.,]\\d{4,}/.test(x)||/«[^»]*«/.test(x))bad1.push(L.id+': '+x.slice(0,160));}}CK(!bad1.length,'газеты первого дня всех сценариев — без «тыс..», длинных дробей и двойных кавычек '+bad1.join(' / '));}
+  {legMake(legById('gt40'));const T=G.pending.map(p=>p.title+' '+p.deck+' '+p.text).join(' ');CK(/Генри Форд II берётся/.test(T)&&!/сошли|1965 год(у|ах) все/.test(T)&&/сутки на пределе/.test(legBrief(legById('gt40')).text),'апрель 1964: во главе — Генри Форд II, газета не знает будущего');
+   CK(PIONEERS.ford.name==='Генри Форд'&&!PIONEERS.ford.face82,'герой «Форд» 1903 года — прежний');CK(!/Генри Форд"/.test(leg81PairHTML('fordfer'))&&allTitles().includes('Henry Ford II'),'на карточке пары — не Генри Форд-старший');}
   console.log((bad?'ПРОВАЛ':'OK')+': '+ok+' из '+(ok+bad));
 }`);

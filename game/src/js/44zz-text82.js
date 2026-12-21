@@ -64,8 +64,8 @@ function text82Fix(s){if(!s)return;if(s.succ80&&s.succ80.name)s.succ80.name=ruHe
   (s.trophies||[]).forEach(t=>{const K=/^king\|([a-z]+)\|/.exec(t.key||'');if(K)['title','story','pt'].forEach(q=>{if(t[q]&&/undefined/.test(t[q]))t[q]=t[q].replace(/undefined/g,kingName82(K[1]));});
     if(/вы за рулём/.test(t.sub||'')&&t.rk){const e=(s.raceLog||[]).find(x=>x.key===t.rk);if(e&&e.drv&&e.drv!=='Вы')t.sub=t.sub.replace('вы за рулём',e.drv);}});
   const seg=n=>{const T=(s.titles||[]).find(t=>/^king-/.test(t.id||'')&&t.y===n&&['suv','suvp','suvl','exo'].includes(t.id.slice(5)));return T?kingName82(T.id.slice(5)):'Титул года';};
-  const cl=t=>String(t).replace(/undefined (\d{4})/g,(m,y)=>`${seg(+y)} ${y}`).replace(/undefined — /g,'Король класса — ').replace(/((?:тыс|млн)\.?) (машин|заказ|дилер|мотоцикл)(?:а|ы)(?![а-я])/g,(m,q,w)=>q+' '+w+(w==='машин'?'':'ов'));
-  const BADT=/undefined|(?:тыс|млн)\.? (?:машин|заказ|дилер|мотоцикл)[аы](?![а-я])/;
+  const cl=t=>String(t).replace(/undefined (\d{4})/g,(m,y)=>`${seg(+y)} ${y}`).replace(/undefined — /g,'Король класса — ').replace(/((?:тыс|млн)\.?) (машин|заказ|дилер|мотоцикл)(?:а|ы)(?![а-я])/g,(m,q,w)=>q+' '+w+(w==='машин'?'':'ов')).replace(/(\d+)[.,](\d{6,})/g,(m,i,f)=>String(Math.round(+(i+'.'+f)*10)/10).replace('.',','));
+  const BADT=/undefined|(?:тыс|млн)\.? (?:машин|заказ|дилер|мотоцикл)[аы](?![а-я])|\d[.,]\d{6,}/;
   (s.log||[]).forEach(l=>{if(l&&BADT.test(l.text||''))l.text=cl(l.text);});
   (s.papers||[]).forEach(p=>{if(p)['title','deck','text'].forEach(q=>{if(p[q]&&BADT.test(p[q]))p[q]=cl(p[q]);});});
   if(s.kings&&s.kings.lines)s.kings.lines=s.kings.lines.map(cl);if(s.kings&&s.kings.mine)s.kings.mine=s.kings.mine.map(x=>x==null||/undefined/.test(x)?'Титул года':x);}
