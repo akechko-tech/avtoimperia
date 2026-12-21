@@ -38,4 +38,11 @@ require('./harness.js')(`{
   // у каждого сценария с историческими именами облик есть в игре
   for(const id in SLOOK82)for(const n in SLOOK82[id]){const k=SLOOK82[id][n];CK(GT82[k]||GTR82[k]||LOOK82[k]||LEGEND_BY[k],id+' · '+n+': облик '+k);}
   for(const id in RCAR82)for(const C of RCAR82[id]){CK(GTR82[C.look],id+' · '+C.name+': облик');for(const k in C.d)if(C.d[k][0]==='@')CK(RPART82[C.d[k].slice(1)],C.name+': узел '+C.d[k]);}
+  // угловатые кузова 1960–1990-х: вид по паспорту легенды, голова под крышей, бампер не лежит поперёк колеса
+  for(const [id,k] of [['fd_mustang','pony82'],['gm_camaro','pony82'],['fiat_124','sedan82'],['h80_renault_328','sedan82'],['h80_toyoda_364','sedan82'],['h80_agnelli_7','hatch82'],['fiat_uno','hatch82'],['mb_w116','lux82'],['cad_eldo','pony82'],['h80_tata_353','luxoff80'],['h80_lamborghini_208','luxoff80'],['h80_citroen_72','jeep40'],['mb_190','aero'],['h80_tata_354','aero']]){
+   const L=LEGEND_BY[id],S=modelSpec(Object.assign({name:L.name,kind:L.kind,legend:id},L.d),0,L.y,{country:'us'});CK(body81Kind(S)===k,L.name+': вид '+body81Kind(S)+', нужен '+k);
+   const M=carModel(Object.assign({},S,{lod:'hi',crew:1,key:'b82'+id}));let top=0,cx=0,cz=0,rf=0,bar=0;M.F.forEach(f=>{if(f.l===3)f.p.forEach(q=>{if(q[1]>top){top=q[1];cx=q[0];cz=q[2];}});});
+   M.F.forEach(f=>{if(f.l===3||f.w)return;const X=f.p.map(q=>q[0]),Z=f.p.map(q=>q[2]);if(cx>=Math.min(...X)&&cx<=Math.max(...X)&&cz>=Math.min(...Z)&&cz<=Math.max(...Z))rf=Math.max(rf,f.p.reduce((a,q)=>a+q[1],0)/f.p.length);
+    M.wheels.forEach(w=>{if(f.p.some(q=>q[0]*w[0]>0&&Math.abs(q[0])>Math.abs(w[0])+0.05&&Math.hypot(q[1]-w[1],q[2]-w[2])<Math.abs(w[3])*0.6))bar++;});});
+   CK(rf<top-0.3||rf>=top-0.005,L.name+': голова под крышей ('+top.toFixed(2)+' / '+rf.toFixed(2)+')');CK(bar===0,L.name+': колесо ничем не закрыто ('+bar+')');}
   console.log('scencars82: '+ok+' ok, '+bad+' fail');if(bad)process.exitCode=1;}`);

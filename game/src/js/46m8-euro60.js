@@ -107,10 +107,10 @@ function eu60(X,kind){const {M,S,hi}=X,y=S.y||1970,C0=eu60Cfg(kind),V=(S.nv?null
     else if(lampKind==='quad'){[[lx,ly,0.058],[lx-0.19*lk,ly,0.058]].forEach(([x,yy,rr])=>{const [p,n]=nose(sd*x,yy);b81Lamp(M,p,b81Fwd(n),rr*lk,{l:2,rim:late?'#2a2a2c':chrome,rimM:late?'paint':'chrome'});});}
     else{const [p,n0]=nose(sd*lx,ly),n=b81Fwd(n0),rr=C0.lr*lk;if(old&&!tiny)b81Head50(M,p,n,col,rr*1.1);else b81Lamp(M,p,n,rr,{l:2,rim:late?'#2a2a2c':chrome,rimM:late?'paint':'chrome'});}
     // указатели поворота
-    if(hi){const [q,m]=nose(sd*(lx+(lampKind==='rect'?0.22*lk:0.15)),ly-(lampKind==='rect'?0.0:0.04));b81Rev(M,q,m,[[0.03,0],[0.022,0.012],[0.001,0.016]],8,'#e8a43a','lens');}});
+    if(hi){const [q,m]=nose(sd*Math.min(lx+(lampKind==='rect'?0.22*lk:0.15),Sh.secX(z1-0.09,ly)-0.02),ly-(lampKind==='rect'?0.0:0.04));b81Rev(M,q,m,[[0.03,0],[0.022,0.012],[0.001,0.016]],8,'#e8a43a','lens');}});
   // бампер: хромовая трубка (до 1970), чёрный или в цвет кузова брус (после)
-  const bumpTube=(front)=>{const pts=[],yy=C0.bY+vs(40,-0.03,0.04,0),bx=H*(tiny?0.74:0.97),nn=hi?14:5;for(let q=0;q<=nn;q++){const x=-bx+2*bx*q/nn,[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.06));}
-    const e0=pts[0],e1=pts[pts.length-1],dz=tiny?0:front?-0.14:0.14;if(!tiny){pts.unshift([e0[0]+0.02,yy,e0[2]+dz]);pts.push([e1[0]-0.02,yy,e1[2]+dz]);}
+  const bumpTube=(front)=>{const pts=[],yy=C0.bY+vs(40,-0.03,0.04,0),bx=Math.min(H*(tiny?0.74:0.97),Sh.secX(front?z1-0.12:z0+0.12,yy)-0.004),nn=hi?14:5;for(let q=0;q<=nn;q++){const x=-bx+2*bx*q/nn,[p,n]=Sh.end(x,yy,front);pts.push(b81add(p,n,0.06));}
+    const e0=pts[0],e1=pts[pts.length-1],dz=tiny?0:(front?1:-1)*-Math.min(0.14,Math.max(0.005,Math.abs(e0[2]-(front?zF:zR))-r-0.1));if(!tiny){pts.unshift([e0[0]+0.02,yy,e0[2]+dz]);pts.push([e1[0]-0.02,yy,e1[2]+dz]);}
     const bk=cb*vs(41,0.8,1.3,1),bc=bumpT==='chrome'||bumpT==='overr'?chrome:bumpT==='body'?col:'#1b1c1e',bm=bumpT==='chrome'||bumpT==='overr'?'chrome':bumpT==='body'?'paint':'matte';
     b81Tube(M,pts,(late?0.05:0.036)*bk,bc,bm,hi?8:3);if(late&&hi)b81Tube(M,pts.map(p=>[p[0],p[1]-0.04*bk,p[2]]),0.03*bk,bc,bm,hi?6:3);
     if(bumpT==='overr'||(old&&big))[-1,1].forEach(sd=>{const [p,n]=Sh.end(sd*H*0.5,yy,front);const c=b81add(p,n,0.08);b81Rev(M,[c[0],c[1]-0.03,c[2]],[0,1,0],[[0.03,-0.02],[0.034,0.05],[0.026,0.12],[0.01,0.15],[0,0.152]],hi?10:5,chrome,'chrome');});};
