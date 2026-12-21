@@ -140,7 +140,7 @@ function a81Tail(X,mb,T){const out={},{hs,hc,z,yy,fh2,col}=T,f1=hc*0.9,zLE=z+hc*
   else if(X.marked&&(X.mk.cross||X.mk.star)){const hh=yy+fh2*0.48,zz=z-hc*0.55,r=Math.min(0.42,fh2*0.3);for(const sd of [1,-1])X.mark(mb,sd*(fFinXZ(hh,zz)),hh,zz,r,[sd,0,0],null,(yq,zq)=>sd*(fFinXZ(yq,zq)));}
   // руль направления
   {const rm=new MB(),fr=(h,u,up)=>{const p=fFin(1)(h,u,up);return [p[0],p[1],p[2]-zr];};
-    a81Skin(rm,hs2.filter(h=>h<yt-0.02),fr,uh,1,5,{c:rd?hex2rgb('#ffffff'):X.c0,col:()=>rd?hex2rgb('#f2f0ea'):X.c0,mat:X.skinM,capA:X.c0,capB:X.c0});out.rud=a81M(rm,'rud');out.rudH=[0,0,zr];}
+    a81Skin(rm,hs2.map(h=>Math.min(h,yt-(yt-yb)*0.035)).filter((h,i,A)=>!i||h>A[i-1])/* 0.82: руль — до самого верха киля, без ступеньки */,fr,uh,1,5,{c:rd?hex2rgb('#ffffff'):X.c0,col:()=>rd?hex2rgb('#f2f0ea'):X.c0,mat:X.skinM,capA:X.c0,capB:X.c0});out.rud=a81M(rm,'rud');out.rudH=[0,0,zr];}
   out.zTail=zTE-rudC;return out;}
 
 // Винт: лопасти с хордой, закруткой и профилем, втулка, обтекатель; крутится вокруг оси z

@@ -24,7 +24,7 @@ function ownMd80(s,m){return m&&m.launched!=null&&s.startMi80!=null&&m.launched>
 const MMILES80=[[100,'Сотый мотоцикл'],[1000,'Тысячный мотоцикл'],[10000,'Десятитысячный мотоцикл'],[100000,'Стотысячный мотоцикл'],[1000000,'Миллионный мотоцикл']];
 function troTick80(s){try{if(isWar(s.y,s.m,s.country))s.warM80=(s.warM80||0)+1;}catch(e){errQuiet(e);}
   const n=typeof motoSold==='function'?motoSold(s):0;s.mms80=s.mms80||0;while(s.mms80<MMILES80.length&&n>=MMILES80[s.mms80][0]){const M=MMILES80[s.mms80];s.mms80++;
-    trophyAdd(s,{kind:'record',title:M[1],sub:`продано ${fmtN(M[0])} мотоциклов`,story:`«${s.company}» продала ${fmtN(M[0])}-й мотоцикл.`,key:'mms|'+M[0]});}
+    trophyAdd(s,{kind:'record',title:M[1],sub:`продано ${fmtN(M[0])} ${word82(M[0],'мотоциклов')}`,story:`«${s.company}» продала ${fmtN(M[0])}-й мотоцикл.`,key:'mms|'+M[0]});}
   troClean80(s);}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length&&s.mode!=='racer')troTick80(s);}catch(e){errQuiet(e);}return r;};}
 // ---------- 2: рисунок каждого предмета ----------

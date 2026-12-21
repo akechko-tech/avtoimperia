@@ -414,7 +414,7 @@ const txt=h=>String(h).replace(/<[^>]+>/g,' ');
   // конец заказов
   const cap0=capEff(s),w0=s.workers;s.pending=[];w2End(s,{endT:'Война кончилась.'});const ev=s.pending.pop();s.pending=[];
   CK(s.w2ret&&s.w2ret.n===Math.round(cap0*0.5)&&s.w2tool===mi(s)+3&&s.w2demob===mi(s)+3&&!s.w2sh,'конец заказов: записано, сколько мест вернулось ('+(s.w2ret&&s.w2ret.n)+'), перестройка и роспуск — три месяца');
-  CK(ev&&/мест на линии/.test(ev.text)&&/никуда не делась/.test(ev.text)&&/до [а-я]+ 194[45] года/.test(ev.text)&&/отпускают сразу/.test(ev.text)&&/два миллиона/.test(ev.text),'газета: мощность вернулась, перестройка до месяца, людей отпускают сразу');
+  CK(ev&&/мест[ао]? на линии/.test(ev.text)&&/никуда не делась/.test(ev.text)&&/до [а-я]+ 194[45] года/.test(ev.text)&&/отпускают сразу/.test(ev.text)&&/два миллиона/.test(ev.text),'газета: мощность вернулась, перестройка до месяца, людей отпускают сразу');
   // по календарю: август 1945-го — последний месяц заказов; конец приходит в ходе месяца сам
   s.y=1945;s.m=7;s.w2sh=0.5;s.military=true;delete s.w2ret;s.w2demob=0;s.w2tool=0;s.pending=[];step();const ev2=s.pending.find(e=>/Конец военных заказов/.test(e.title||''));s.pending=[];
   CK(ev2&&s.w2ret&&s.w2ret.n>0&&s.w2demob>mi(s)&&s.y===1945&&s.m===8,'сентябрь 1945 года: заказы кончились сами, газета вышла');

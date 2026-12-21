@@ -50,8 +50,8 @@ function rbBuy(s,c,i){rbMigrate(s);const cp=(COMPS[c]||[])[i],M=cp&&maStat(s,c,i
       m.price=Math.round(refPrice(m,s)/10)*10;s.models.push(m);}catch(e){console.warn('rebuy model',e);}});
   // рабочих — сколько нужно под выпуск марки
   try{const hpw=hoursPerWorker(s);s.workers=Math.max(12,Math.ceil(s.models.reduce((a,m)=>a+m.fc*hoursPerCar(m,s),0)/hpw*1.02));}catch(_){s.workers=Math.max(12,Math.round(s.cap*4));}
-  addLog(`Основатель «${old}» купил марку «${nm}» (${COUNTRIES[c].name}) за ${money(price)}: заводы на ${fmtN(s.cap)} машин в месяц, ${s.dealers[c]} дилеров, ${s.models.length} ${plural(s.models.length,'модель','модели','моделей')}.`,'good');
-  pushEvent({kicker:'Сделка',own:1,title:`Хозяин «${old}» купил «${nm}»`,deck:`${COUNTRIES[c].name} · ${money(price)} · ${fmtN(Math.round(v))} машин в год`,
+  addLog(`Основатель «${old}» купил марку «${nm}» (${COUNTRIES[c].name}) за ${money(price)}: заводы на ${fmtN(s.cap)} ${word82(s.cap,'машин','a')} в месяц, ${s.dealers[c]} ${word82(s.dealers[c],'дилеров')}, ${s.models.length} ${plural(s.models.length,'модель','модели','моделей')}.`,'good');
+  pushEvent({kicker:'Сделка',own:1,title:`Хозяин «${old}» купил «${nm}»`,deck:`${COUNTRIES[c].name} · ${money(price)} · ${fmtN(Math.round(v))} ${word82(Math.round(v),'машин')} в год`,
     text:`Продав «${old}», вы не ушли из автомобильного дела: за ${money(price)} куплена «${nm}» — с заводами, дилерами, инженерами и машинами. Так Уильям Дюрант, потеряв в 1910 году General Motors, основал Chevrolet — и через шесть лет вернул себе GM.\nПрежняя компания осталась в истории: половина её очков наследия — в вашем зачёте.`,
     choices:[['За работу','ok']]},true);
   try{managerPlan.c&&managerPlan.c.clear();}catch(_){errQuiet(_);}
@@ -60,7 +60,7 @@ function rbBuy(s,c,i){rbMigrate(s);const cp=(COMPS[c]||[])[i],M=cp&&maStat(s,c,i
 let RB_C=null;
 function openRebuy(){const s=G;if(!s)return;rbMigrate(s);const cs=Object.keys(COUNTRIES),sel=RB_C||s.country,have=s.soldTo?s.soldTo.mine:s.cash,L=rbList(s,sel);
   const rows=L.map(o=>{const M=o.M,g=maMainClass(o.cp,s,o.c),ok=have>=o.price;return `<div class="deal-row"><div style="flex:1"><b>${esc(M.nm)}</b> <span class="pill">${esc(SEG[g]?SEG[g].name:'')}</span>
-      <small class="muted">${fmtN(Math.round(M.v))} машин в год · доля ${pct(M.sh,M.sh<0.1?1:0)}${M.tr?` · <span class="${M.tr>0?'good':'bad'}">${M.tr>0?'▲':'▼'}${Math.round(Math.abs(M.tr)*100)}%</span>`:''} · заводы на ${fmtN(Math.round(M.capU))} в месяц · ${fmtN(M.dl)} дилеров</small></div>
+      <small class="muted">${fmtN(Math.round(M.v))} ${word82(Math.round(M.v),'машин')} в год · доля ${pct(M.sh,M.sh<0.1?1:0)}${M.tr?` · <span class="${M.tr>0?'good':'bad'}">${M.tr>0?'▲':'▼'}${Math.round(Math.abs(M.tr)*100)}%</span>`:''} · заводы на ${fmtN(Math.round(M.capU))} в месяц · ${fmtN(M.dl)} ${word82(M.dl,'дилеров')}</small></div>
       <button class="btn sm ${ok?'primary':''}" data-act="rbBuy" data-c="${o.c}" data-i="${o.i}" ${ok?'':'disabled'}>${money(o.price)}</button></div>`;}).join('');
   openSheet(`<div class="row"><span class="label">Новое дело</span>${X}</div><h2 style="margin-top:4px">Купить другую марку</h2>
     <p class="small" style="margin-top:6px">${s.soldTo?`За «${esc(s.soldTo.co)}» вы получили <b>${money(have)}</b>.`:`У вас ${money(have)}.`} Купите действующую марку целиком — заводы, дилеров, инженеров и машины — и ведите её до 1930 года. Прежняя компания останется в истории: половина её очков наследия — в зачёт.</p>

@@ -103,7 +103,7 @@ function hist82(rc,T){let n='';if(rc.ser81){const r=SER81_R[ser81Idx(rc)];n=r&&S
 {const f0=simRace;simRace=function(s,rc){const p=FRC82;FRC82=rc;try{return f0.apply(this,arguments);}finally{FRC82=p;}};}
 {const f0=raceField;raceField=function(rc){const p=FRC82;FRC82=rc;try{return f0.apply(this,arguments);}finally{FRC82=p;}};}
 // частники сверх поля: у серий и «Формулы-1» они уже в поле; серийная машина частника на Гран-при не выходит (82.5 п. 2)
-{const f0=privRule;privRule=function(rc){const r=f0.apply(this,arguments);try{if(rc&&(rc.ser81&&rc.y>=1950||f1Is82(rc)||rc.id==='indy'&&rc.y>=1911||FCL82(rc)))return {n:0,k:'race',my:'none',txt:rc.id==='indy'?`На старте — ${indyN82(rc.y)} машины: участники «Инди» и чемпионата США этого года, многие машины — частных владельцев.`:rc.ser81||FCL82(rc)?`На старте — ${serSize82(rc.ser81||FCL82(rc),rc.y)} машин: участники серии этого года и местные гонщики.`:`На старте — команды «Формулы-1» ${rc.y} года с их пилотами; частник — только на машине, построенной под формулу.`};}catch(e){errQuiet(e);}return r;};}
+{const f0=privRule;privRule=function(rc){const r=f0.apply(this,arguments);try{if(rc&&(rc.ser81&&rc.y>=1950||f1Is82(rc)||rc.id==='indy'&&rc.y>=1911||FCL82(rc)))return {n:0,k:'race',my:'none',txt:rc.id==='indy'?`На старте — ${indyN82(rc.y)} машины: участники «Инди» и чемпионата США этого года, многие машины — частных владельцев.`:rc.ser81||FCL82(rc)?`На старте — ${serSize82(rc.ser81||FCL82(rc),rc.y)} ${word82(serSize82(rc.ser81||FCL82(rc),rc.y),'машин')}: участники серии этого года и местные гонщики.`:`На старте — команды «Формулы-1» ${rc.y} года с их пилотами; частник — только на машине, построенной под формулу.`};}catch(e){errQuiet(e);}return r;};}
 // облик машин серии — свой класс, а не одноместная «Формула»
 const CLSB82={stock:[[1949,'b33'],[1972,'b74'],[1982,'b78']],sedan:[[1950,'b34'],[1964,'b71']],touring:[[1946,'b34'],[1960,'b70'],[1982,'b78'],[1991,'b84']],rally:[[1946,'b34'],[1960,'b70'],[1980,'b72']],gt:[[1948,'b35'],[1966,'b73']]};
 const COL82=['#c9302c','#1d3f8f','#f4f4f0','#e0a526','#1b1d22','#2f7d4a','#d9762b','#5b3b8c','#8fb6d9','#7a1f1a'];
@@ -145,7 +145,13 @@ function serNoCar82(s,id,y){const L=(s.models||[]).filter(m=>m.status==='prod'&&
 /* ---------- 82.4: ярлык чемпионата США — по году: AAA до 1955, USAC 1956–1978, CART с 1979; Гран-при «Формулы-1» — не этап чемпионата США ---------- */
 function champShort82(id,y){return id==='aaa'||id==='champ'?(y>=1979?'CART':y>=1956?'USAC':'AAA'):CHAMPS[id].short;}
 {const C=CHAMPS.aaa;if(C){const h0=C.has,n0=C.name,t0=C.title,r0=C.rules;C.has=rc=>h0(rc)&&!(rc.y>=1950&&rc.id!=='indy'&&(WC_IDS[rc.y]||[]).includes(rc.id))&&!(rc.y>=1950&&(rc.id==='usgp'||/^Гран-при/.test(rc.name||'')));
-    C.name=y=>y>=1979?'Чемпионат CART':n0(y);C.title=y=>y>=1979?`Чемпион CART ${y}`:t0(y);}}
+    C.name=y=>y>=1979?'Чемпионат CART':n0(y);C.title=y=>y>=1979?`Чемпион CART ${y}`:t0(y);
+    // один чемпионат США вместо двух: у гонок игры он был «aaa», у этапов 0.81 — «champ», и в «aaa» попадали NASCAR, IMSA, Can-Am и Trans-Am («Чемпионат CART — 69 этапов»).
+    // С 1950 года, где этапы сезона есть в данных, чемпионат — «champ» вместе с «Инди» (с 1996-го «Инди» — этап IRL); очки — по дистанции, как у AAA
+    const US=y=>y>=1950&&(SER81_BY['champ|'+y]||[]).length>=3,yr0=C.years,h1=C.has,K=CHAMPS.champ,I=CHAMPS.irl;C.years=y=>yr0(y)&&!US(y);C.has=rc=>(!rc.ser81||rc.ser81==='champ')&&h1(rc);
+    const irl=rc=>rc.id==='indy'&&rc.y>=1996&&I&&I.years(rc.y);if(K){const k0=K.has;K.has=rc=>k0(rc)||rc.id==='indy'&&US(rc.y)&&!irl(rc);K.w=C.w;K.hd=C.hd;K.name=y=>C.name(y);K.title=y=>C.title(y);}if(I){const i0=I.has;I.has=rc=>i0(rc)||irl(rc);}}}
+{const f0=raceChamps;raceChamps=function(rc){const L=f0.apply(this,arguments);return rc&&rc.id==='indy'&&L.length>1&&L.includes('champ')?['champ'].concat(L.filter(x=>x!=='champ')):L;};}
+{const v0=champValue;champValue=function(id,rc,place,dnf){if(id==='champ')return dnf?0:v0.call(this,'aaa',rc&&rc.km>0?rc:Object.assign({},rc,{km:240}),place,dnf);return v0.apply(this,arguments);};}
 // боксы: в сериях и на «Инди» у каждой машины свой бокс (восемь Eagle одной «марки» — восемь команд; с одним боксом на марку они запирали пит-лейн),
 // в гонках на выносливость — по боксу на две машины завода; в «Формуле-1» — как было, на команду
 {const f0=plTeam81;plTeam81=function(c){const k=f0.apply(this,arguments);try{const rc=typeof R!=='undefined'&&R&&R.rc;if(!rc||c.you||c.priv||f1Is82(rc)||!(rc.ser81||rc.id==='indy'||FCL82(rc)))return k;

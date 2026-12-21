@@ -82,10 +82,10 @@ function champFinish(s,id,y){
     const second=tb.find(r=>!r.you&&r.el);
     const cp82=champPaper82(s,id,y);
     pushEvent({own:1,...cp82,kicker:'Спорт',title:`«${s.company}» — ${C.hd||'марка сезона'}!`,
-      deck:`${C.name(y)} ${y}: ${fmtPts(id,win.pts)} ${champInv(id)?'штрафных очков':'очков'}`,
+      deck:`${C.name(y)} ${y}: ${fmtPts(id,win.pts)} ${ptsWord82(id,win.pts)}`,
       text:`${C.name(y)} ${y} года завершён, и первое место в зачёте марок принадлежит «${s.company}». ${second?`Ближайший соперник — ${second.n} (${fmtPts(id,second.pts)}).`:''}\n${C.big?`Титул «${C.hd}» — главная награда для автомобильного завода. Покупатели по всему миру знают теперь вашу марку.`:'Газеты называют вашу марку лучшей в сезоне. Покупатели охотнее выбирают машины победителя.'}\nСпрос на все модели компании вырос на год вперёд.`},true);
     addLog(`🏆 ${C.title(y)}!`,'good');pendingToasts.push('🏆 '+C.title(y));
-    trophyAdd(s,{kind:'cup',title:C.title(y),sub:`${C.name(y)} · ${fmtPts(id,win.pts)} ${champInv(id)?'штрафных очков':'очков'}`,story:`${C.name(y)} ${y} года: первое место в зачёте марок.${second?` Ближайший соперник — ${second.n}.`:''}`,key:'champ|'+id+'|'+y,...(cp82.carId!=null?{carId:cp82.carId,prep:cp82.carOpt.prep,num:cp82.carOpt.num}:{}),pt:`«${s.company}» — ${C.hd||'марка сезона'}!`});
+    trophyAdd(s,{kind:'cup',title:C.title(y),sub:`${C.name(y)} · ${fmtPts(id,win.pts)} ${ptsWord82(id,win.pts)}`,story:`${C.name(y)} ${y} года: первое место в зачёте марок.${second?` Ближайший соперник — ${second.n}.`:''}`,key:'champ|'+id+'|'+y,...(cp82.carId!=null?{carId:cp82.carId,prep:cp82.carOpt.prep,num:cp82.carOpt.num}:{}),pt:`«${s.company}» — ${C.hd||'марка сезона'}!`});
   }else if(me>=0)addLog(`${C.name(y)} ${y} завершён. Чемпион — ${ch.win||'не определён'}, «${s.company}» — ${me+1}-е место.`,'hist');
   else if(ch.win)addLog(`${C.name(y)} ${y}: чемпионом стала марка ${ch.win}.`,'hist');
 }

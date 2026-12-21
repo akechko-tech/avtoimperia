@@ -44,7 +44,7 @@ function mrField80(r,q){const cc=mrCc80(q[0]),out=[];MRACES80.forEach(x=>{if(x.y
 function mrProto80(s,r,q,md,R){const L=[[q[4]||'',q[5]||'']];if(q[6])L.push(['',q[6]]);if(q[7])L.push(['',q[7]]);
   mrField80(r,q).forEach(b=>{if(L.length<6)L.push(['',b]);});const me=[recDriver(s).n||'ваш гонщик',md.name+' · '+s.company];
   if(R.pos>=1&&R.pos<=6)L.splice(R.pos-1,0,me);const T=L.slice(0,6).map((x,i)=>`${i+1}. ${x===me?x[0]+' («'+md.name+'», вы)':(x[0]?x[0]+' ('+x[1]+')':x[1])}`);
-  return `Протокол: ${T.join(' · ')}${R.pos>6?` · … ${R.pos}. ${me[0]} («${md.name}», вы)`:R.pos?'':' · вы — сход'}. В истории победил ${q[4]} (${q[5]}).`;}
+  return `Протокол: ${T.join(' · ')}${R.pos>6?` · … ${R.pos}. ${me[0]} («${md.name}», вы)`:R.pos?'':' · вы — сход'}. В истории победил ${q[4]}${q[5]?` (${q[5]})`:''}.`;}
 {const f0=step;step=function(){const s=G;const r=f0.apply(this,arguments);try{if(r!==false&&s&&!s.over&&!arguments.length&&s.mr80){const now=mi(s);
       for(const k in s.mr80){const R=mrByKey80(k);if(R&&mrT80(R)<now)mrRun80(s,R);}}}catch(e){errQuiet(e);}return r;};}
 function mrJoin80(s,k,mdId){const r=mrByKey80(k),md=s.models.find(m=>m.id===+mdId);if(!r||!md)return false;const c=mrClassFor80(r,md);if(!c){toast('Для этого мотоцикла в гонке нет класса');return false;}
@@ -53,7 +53,7 @@ function mrJoin80(s,k,mdId){const r=mrByKey80(k),md=s.models.find(m=>m.id===+mdI
 function motoRaceCard80(s){if(!s||s.mode==='racer'||!motoVis(s))return '';const y=s.y,now=mi(s),L=mrYear80(y),B=mrBikes80(s);
   const row=r=>{const past=mrT80(r)<now,E=s.mr80&&s.mr80[r.k],cls=r.cl.map(q=>q[1]||q[0]+(/^[0-9]+$/.test(q[0])?' см³':'')).join(', ');
     const can=!past&&mrT80(r)-now<=2&&!E&&B.some(m=>mrClassFor80(r,m));
-    const hist=past?`<p class="small muted" style="margin-top:2px">В истории: ${r.cl.slice(0,3).map(q=>`${esc(q[0])} — ${esc(q[4])} (${esc(q[5])})`).join('; ')}</p>`:'';
+    const hist=past?`<p class="small muted" style="margin-top:2px">В истории: ${r.cl.slice(0,3).map(q=>`${esc(q[0])} — ${esc(q[4])}${q[5]?` (${esc(q[5])})`:''}`).join('; ')}</p>`:'';
     return `<div class="race-item"><div class="row"><div><span class="mo">${mrDay80(r)} · ${esc(r.v||'')}${r.r?` · этап ${esc(r.r)} чемпионата мира`:''}</span><h3 style="margin-top:2px">${esc(r.n)}</h3><p class="small muted">Классы: ${esc(cls)}</p>${hist}
       ${E?`<p class="small ${E.done?(E.pos===1?'good':''):'warn'}">${E.done?(E.pos?`«${esc((s.models.find(m=>m.id===E.md)||{}).name||'')}» — ${E.pos}-е место`:'сход'):`Заявлен «${esc((s.models.find(m=>m.id===E.md)||{}).name||'')}», класс ${esc(E.cls)}`}</p>`:''}</div>
       ${can?`<div class="btns">${B.filter(m=>mrClassFor80(r,m)).slice(0,2).map(m=>`<button class="btn sm primary" data-act="mr80" data-k="${esc(r.k)}" data-v="${m.id}">«${esc(m.name)}» · ${esc(mrClassFor80(r,m))}</button>`).join('')}</div>`:''}</div></div>`;};

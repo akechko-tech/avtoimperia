@@ -348,7 +348,7 @@ function racerFound(opt,name,loan){const s=G,X=s.racer;if(!X||!isRacer(s))return
 /* ---------- итог карьеры (1930 год или долги) ---------- */
 function racerFinal(s,show){const X=s.racer,tb=dcarTable(s),pl=tb.findIndex(r=>r.me)+1;
   s.final={racer:1,place:pl,wins:X.wins,pods:X.pods,starts:X.starts,earn:X.earn};
-  const top=tb.slice(0,5).map((r,i)=>`${i+1}. ${r.me?X.name:r.n} — ${r.w} ${plural(r.w,'победа','победы','побед')}, ${fmtPts('gp',r.pts)} очков`).join('\n');
+  const top=tb.slice(0,5).map((r,i)=>`${i+1}. ${r.me?X.name:r.n} — ${r.w} ${plural(r.w,'победа','победы','побед')}, ${fmtPts('gp',r.pts)} ${word82(r.pts,'очков')}`).join('\n');
   const ev={kicker:'Итоги',title:`${X.name}: ${pl?pl+'-е место':'вне рейтинга'} среди гонщиков эпохи`,deck:`${X.starts} ${plural(X.starts,'старт','старта','стартов')} · ${X.wins} ${plural(X.wins,'победа','победы','побед')} · ${X.pods} ${plural(X.pods,'подиум','подиума','подиумов')} · заработано ${money(X.earn)}`,
     text:`Лучшие гонщики эпохи по очкам прессы:\n${top}\n${pl>5?`…\n${pl}. ${X.name}`:''}`,choices:[['Новая игра','restart']]};
   if(show)pushEvent(ev,true);else s.pending.push(ev);}

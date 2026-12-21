@@ -45,7 +45,7 @@ ordersCard80=function(s){const L=(s.orders||[]).filter(o=>o.left>0);if(!L.length
 function ordDo81(s,k,v){const O=s.orders||[],o=O[k];if(!o)return '';const live=O.map((x,i)=>[x,i]).filter(([x])=>x.left>0),pos=live.findIndex(([x])=>x===o);
   if(v==='up'&&pos>0){const j=live[pos-1][1];[O[k],O[j]]=[O[j],O[k]];return `«${ordWho80(o)}» — выше в очереди.`;}
   if(v==='down'&&pos>=0&&pos<live.length-1){const j=live[pos+1][1];[O[k],O[j]]=[O[j],O[k]];return `«${ordWho80(o)}» — ниже в очереди.`;}
-  if(v==='dlr'){const D=ordDlrUp81(s,o);if(!D.md)return '';D.md.price=Math.round(D.md.price*1.05/10)*10;return `Цена «${D.md.name}» у дилеров +5 % — ${money(D.md.price)}: освободится около ${fmtN(D.n)} машин в месяц для заказа.`;}
+  if(v==='dlr'){const D=ordDlrUp81(s,o);if(!D.md)return '';D.md.price=Math.round(D.md.price*1.05/10)*10;return `Цена «${D.md.name}» у дилеров +5 % — ${money(D.md.price)}: освободится около ${fmtN(D.n)} ${word82(D.n,'машин','g')} в месяц для заказа.`;}
   return '';}
 // «Поднять цену +8 %» у принятого заказа больше нет
 {const f0=ordDo80;ordDo80=function(s,k,v){if(v==='up')return 'Цена в заказе твёрдая.';return f0.apply(this,arguments);};}

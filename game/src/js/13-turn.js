@@ -20,7 +20,7 @@ function step(){
     try{const dv=devRoll(s,md);if(dv.length)devNews(s,md,dv);}catch(e){console.warn('dev',e);}}}});
   s.capBuild=(s.capBuild||[]).filter(b=>{b.left--;if(b.left<=0){s.cap+=b.units;addLog(`Новый цех введён в строй: мощность — ${fmtN(Math.round(capEff(s)))} ${carsWord(Math.round(capEff(s)))} в месяц.`,'good');return false;}return true;});
   try{motoTick(s);}catch(e){console.warn('moto',e);}   // 0.32–0.33: оборудование для мотоциклов и (у «Мотомастерской») для автомобилей
-  s.whBuild=(s.whBuild||[]).filter(b=>{b.left--;if(b.left<=0){s.wh=(s.wh||0)+b.units;addLog(`Новый склад готов: ${fmtN(s.wh)} мест для машин.`,'good');return false;}return true;});
+  s.whBuild=(s.whBuild||[]).filter(b=>{b.left--;if(b.left<=0){s.wh=(s.wh||0)+b.units;addLog(`Новый склад готов: ${fmtN(s.wh)} ${word82(s.wh,'мест')} для машин.`,'good');return false;}return true;});
   if(s.techBuild){s.techBuild.left--;if(s.techBuild.left<=0&&techCheck(s))s.techBuild.left=Math.max(1,s.techBuild.left);if(s.techBuild.left<=0){const k=s.techBuild.k;s.tech[k]=(s.tech[k]||0)+1;const lv=TECH[k].lv[s.tech[k]-1];addLog(`Внедрено: ${lv.name}.`,'good');
     if(k==='line'&&s.tech[k]===2)s.models.forEach(m=>{if(m.status==='prod')m.ramp=Math.max(m.ramp||0,3);});
     const n0=s.pending.length,rid='tech:'+k+':'+s.tech[k];checkFirstTech(k,s.tech[k]);s.techBuild=null;
@@ -109,7 +109,7 @@ function step(){
   // склад переполнен: лишнее забирают перекупщики за полцены
   {const tot=whStock(s),cap2=whCap(s);if(tot>cap2){let over=tot-cap2;
     s.models.slice().sort((a,b)=>b.stock*whW(b)-a.stock*whW(a)).forEach(m=>{if(over<=0||!m.stock)return;const n=Math.min(m.stock,Math.ceil(over/whW(m)));over-=n*whW(m);m.stock-=n;const v=n*m.price*0.5;r.dump+=v;r.dumpN+=n;});
-    if(mi(s)-(s.dumpSaid||-99)>=3){s.dumpSaid=mi(s);addLog(`Склад переполнен: ${fmtN(r.dumpN)} машин отдали перекупщикам за полцены. Расширьте склад на вкладке «Завод» или выпускайте меньше.`,'bad');pendingToasts.push('📦 Склад переполнен');}}}
+    if(mi(s)-(s.dumpSaid||-99)>=3){s.dumpSaid=mi(s);addLog(`Склад переполнен: ${fmtN(r.dumpN)} ${word82(r.dumpN,'машин','a')} отдали перекупщикам за полцены. Расширьте склад на вкладке «Завод» или выпускайте меньше.`,'bad');pendingToasts.push('📦 Склад переполнен');}}}
   // расходы (0.25: спецакции оплачены при старте — в отчёт; доход от вложений — invMonth)
   try{airMonth(s,r);}catch(e){console.warn('air',e);r.airP=0;}   // 0.37: авиацех — аэропланы, контракты, лётчики (105h-air.js)
   try{legalMonth(s,r);}catch(e){console.warn(e);}   // 0.22: патенты и суды
@@ -234,7 +234,7 @@ function step(){
   autoCredit(s);try{dealerFit(s);}catch(_){errQuiet(_);}
   if(s.cash<0&&s.cash>=-debtLimit(s))addLog(`Касса в минусе на ${money(-s.cash)}: ${loanOpen(s)?'кредитный лимит банка исчерпан':creditState(s).t.toLowerCase()} — это долг поставщикам и рабочим (до банкротства ${money(debtLimit(s)+s.cash)}). Сократите расходы и выпуск.`,'bad');
   // склад растёт — подсказка раз в полгода
-  act.forEach(md=>{if(stockWarn(md)&&mi(s)-(md.stockSaid||-99)>=6){md.stockSaid=mi(s);addLog(`На складе «${md.name}» — ${fmtN(md.stock)} машин без покупателей. Снизьте выпуск или цену.`,'bad');pendingToasts.push('📦 Склад растёт: «'+md.name+'»');}});
+  act.forEach(md=>{if(stockWarn(md)&&mi(s)-(md.stockSaid||-99)>=6){md.stockSaid=mi(s);addLog(`На складе «${md.name}» — ${fmtN(md.stock)} ${word82(md.stock,'машин')} без покупателей. Снизьте выпуск или цену.`,'bad');pendingToasts.push('📦 Склад растёт: «'+md.name+'»');}});
   // до банкротства рукой подать — предупреждаем газетой один раз в год
   const lim=debtLimit(s);if(s.cash<-lim*0.5&&s.cash>=-lim&&mi(s)-(s.debtSaid||-99)>=12){s.debtSaid=mi(s);
     pushEvent({title:'Банк предупреждает',deck:`До банкротства — ${money(lim+s.cash)}`,text:`Касса в минусе на ${money(-s.cash)}. Если долг превысит ${money(lim)}, кредиторы потребуют решения.${typeof debtWhy80==='function'?' '+debtWhy80(s,r):''} Возьмите кредит на экране «Завод», сократите рекламу, лишних дилеров и расходы КБ, продайте склад со скидкой — и проверьте, покупают ли ваши машины: цена и дилеры на экранах «Модели» и «Рынок».`,choices:typeof leanOn80==='function'&&!planFirm(s)&&!((s.lean80||0)>mi(s))?[['Делать столько, сколько окупается','c80:lean'],['Понятно','ok']]:[['Понятно','ok']]},false);}

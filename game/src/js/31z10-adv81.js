@@ -14,7 +14,7 @@ function pct81(x){return (x>=0?'+':'−')+Math.round(Math.abs(x)*100)+' %';}
 function heroAdv81(s){const pk=s&&s.pioneer,P=pk&&PIONEERS[pk];if(!P||pk==='custom'||!P.b)return [];const b=P.b,N=HERO_ADV81[pk]||{},L=[],add=(k,t,v,w)=>L.push({k,t:N[k]||t,v,w});
   if(b.quality)add('quality','Качество машин',pct81(b.quality-1),'оценка машин против соперников — множитель итога («Как посчитано» → «Итог против соперника»), отсюда спрос и цена «как у соперников»');
   if(b.matCost)add('matCost','Детали дешевле',pct81(b.matCost-1),'себестоимость каждой машины («Как посчитано» → «Себестоимость»)');
-  if(b.outsrc){const o=b.outsrc;add('outsrc','Узлы от поставщиков',`надёжность ×${String(o.rel||1).replace('.',',')}, разработка ${pct81((o.dev||1)-1)}`,`до ${fmtN(o.vol||0)} машин в месяц — без надбавки малой серии; «Надёжность» — строка «Приёмка узлов поставщиков»; новая модель дешевле и быстрее`);}
+  if(b.outsrc){const o=b.outsrc;add('outsrc','Узлы от поставщиков',`надёжность ×${String(o.rel||1).replace('.',',')}, разработка ${pct81((o.dev||1)-1)}`,`до ${fmtN(o.vol||0)} ${word82(o.vol||0,'машин','g')} в месяц — без надбавки малой серии; «Надёжность» — строка «Приёмка узлов поставщиков»; новая модель дешевле и быстрее`);}
   if(b.workerEff)add('workerEff','Выработка рабочих',pct81(b.workerEff-1),'часов на машину меньше — меньше рабочих и зарплаты');
   if(b.lineCost)add('lineCost','Цеха дешевле',pct81(b.lineCost-1),'цена расширения завода');
   if(b.lineCap)add('lineCap','Поток',pct81(b.lineCap-1),'мест на линии');

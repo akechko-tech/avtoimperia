@@ -37,7 +37,7 @@ function sagaReady(s,ch){const W=sagaWhen(ch);if(W.every(w=>sagaCond(s,w)))retur
 function sagaWaitHint(s,ch){if(!(ch.y>0)||s.y<ch.y)return '';const W=sagaWhen(ch).filter(w=>!sagaCond(s,w));
   for(const w of W){if(w==='firstRace')return 'откроется, когда выйдете на старт';if(w==='firstWin')return 'откроется после первой победы в гонке';if(w==='king')return 'откроется, когда возьмёте титул';
     if(w==='backlog')return 'откроется, когда заказов станет больше, чем успевает завод';
-    const m=/^sold:(\d+)$/.exec(w);if(m)return `откроется, когда продадите ${fmtN(+m[1])} машин (сейчас ${fmtN(totalSold(s))})`;}
+    const m=/^sold:(\d+)$/.exec(w);if(m)return `откроется, когда продадите ${fmtN(+m[1])} ${word82(+m[1],'машин','a')} (сейчас ${fmtN(totalSold(s))})`;}
   return '';}
 
 // ---------- 2. история и ваша партия ----------
@@ -55,8 +55,8 @@ function sagaPaceText(s,ch){const P=((s.saga||{}).pace||{})[ch.id];if(!P)return 
   if(P.d>=2)return `В истории это случилось в ${P.hy} году. У вас на календаре ${P.y}-й: вы опередили историю на ${sagaYears(P.d)}.`;
   if(P.d<=-2)return `В истории это случилось в ${P.hy} году. У вас на календаре ${P.y}-й: вы пришли к этому на ${sagaYears(-P.d)} позже. Выбор перед вами тот же.`;
   if(P.hv&&P.mv&&Math.abs(P.y-P.hy)<=1){const k=P.mv/P.hv;
-    if(k>=1.5)return `В истории на заводах «${P.tn}» в ${P.hy} году собрали около ${fmtN(P.hv)} машин. У вас — уже ${fmtN(P.mv)} в год: вы идёте впереди истории.`;
-    if(k<=0.5)return `В истории на заводах «${P.tn}» в ${P.hy} году собрали около ${fmtN(P.hv)} машин. У вас — ${fmtN(P.mv)} в год: история шла быстрее.`;}
+    if(k>=1.5)return `В истории на заводах «${P.tn}» в ${P.hy} году собрали около ${fmtN(P.hv)} ${word82(P.hv,'машин','g')}. У вас — уже ${fmtN(P.mv)} в год: вы идёте впереди истории.`;
+    if(k<=0.5)return `В истории на заводах «${P.tn}» в ${P.hy} году собрали около ${fmtN(P.hv)} ${word82(P.hv,'машин','g')}. У вас — ${fmtN(P.mv)} в год: история шла быстрее.`;}
   return '';}
 // в карточке фильма рядом с годом истории — год, когда глава пришла в партии (если разошлись на два года и больше)
 function sagaCameY(s,ch){const P=((s.saga||{}).pace||{})[ch.id];return P&&P.d!==undefined&&Math.abs(P.d)>=2?` (у вас — ${P.y})`:'';}

@@ -22,7 +22,7 @@ ACT.cGo80=function(d){const s=G;if(cGo80(s,d.c,d.k)){try{BP_CACHE.clear();}catch
 ['tip','tipHide'].forEach(a=>{const f0=ACT[a];if(!f0)return;ACT[a]=function(d){const m=/^([a-z]+):(\d+)$/.exec(String(d&&d.k||''));if(!m||!TIPS80[m[1]])return f0.apply(this,arguments);const keep=TIPS;TIPS=TIPS80[m[1]];try{return f0.call(this,{...d,k:m[2]});}finally{if(TIPS===TIPS80[m[1]])TIPS=keep;}};});
 
 // 8.6: реклама — три положения (31z4-ad80.js)
-ACT.adPol80=function(d){const s=G;if(!['max','eff','own'].includes(d.v))return;s.adPol80=d.v;adTick80(s);logTo80(s,`Реклама: ${d.v==='max'?'максимальная':d.v==='eff'?'эффективная':'своя сумма'} — ${money(s.ad||0)} в месяц.`);save();rerender();};
+ACT.adPol80=function(d){const s=G;if(!['max','eff','own'].includes(d.v))return;s.adPol80=d.v;s.adT82=null;adTick80(s);logTo80(s,`Реклама: ${d.v==='max'?'максимальная':d.v==='eff'?'эффективная':'своя сумма'} — ${money(s.ad||0)} в месяц.`);save();rerender();};
 
 // 8.10: «Финансы» — облигации, акции, доля (30q-fin80.js)
 ACT.bond80=function(d){const s=G;if(bondIssue80(s,+d.n)){save();rerender();flushToasts();}};
@@ -47,7 +47,7 @@ ACT.nowGo80=function(d){const s=G,T=NOW_TIP80[d.k];if(!T)return;const a=T[1];
   if(a.startsWith('tab:')){tab=a.slice(4);render();window.scrollTo(0,0);return;}
   if(a==='capAdd'){tab='plant';render();const e=subGo('fc-cap');if(e)e.scrollIntoView({block:'start'});return;}
   if(a==='priceAll'){tab='models';render();const e=subGo('sec-priceq');if(e)e.scrollIntoView({block:'start'});return;}
-  if(a==='ad'){s.adPol80='max';adTick80(s);logTo80(s,`Реклама: максимальная — ${money(s.ad||0)} в месяц.`);save();tab='market';render();const e=subGo('fc-adc80');if(e)e.scrollIntoView({block:'start'});}};
+  if(a==='ad'){s.adPol80='max';s.adT82=null;adTick80(s);logTo80(s,`Реклама: максимальная — ${money(s.ad||0)} в месяц.`);save();tab='market';render();const e=subGo('fc-adc80');if(e)e.scrollIntoView({block:'start'});}};
 
 // 8.9: лестница достижений (30t-ach80.js)
 ACT.ach80=function(d){if(ACH80_K[d.k])achSheet80(G,d.k);};

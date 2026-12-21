@@ -12,7 +12,7 @@
 (function(){const D=typeof CNR81!=='undefined'?CNR81:null;if(!D)return;
   D.mac.forEach(([y,m,d,cls,lap,laps,w,car,ctry,est])=>{const n=laps>0?laps:y>=1983?30:60,km=Math.round(n*lap);
     RACES.push({id:'macau81',key:'macau81-'+y,y,m,c:'intl',host:'cn',t:'circuit',km,name:'Гран-при Макао',macau81:cls,reg81:'cn',win:`${w} (${car})`,
-      hist:`Гонка по улицам Макао (португальская колония), трасса Гия — ${String(lap).replace('.',',')} км: подъём к маяку Гия, крутые повороты у Мелко и шпилька Лисбоа. Класс года — ${cls==='Sports car'?'спортивные машины':cls==='Formula Libre'?'свободная формула':cls}${laps?`, ${laps} кругов`:', число кругов не найдено'}. Победил ${w} (${car}).`});});
+      hist:`Гонка по улицам Макао (португальская колония), трасса Гия — ${String(lap).replace('.',',')} км: подъём к маяку Гия, крутые повороты у Мелко и шпилька Лисбоа. Класс года — ${cls==='Sports car'?'спортивные машины':cls==='Formula Libre'?'свободная формула':cls}${laps?`, ${laps} ${word82(laps,'кругов')}`:', число кругов не найдено'}. Победил ${w} (${car}).`});});
   D.hk.forEach(([y,m,d,km,est,w,car])=>RACES.push({id:'hkbj81',key:'hkbj81-'+y,y,m,c:'intl',host:'cn',t:'rally',km,name:'Ралли Гонконг — Пекин',reg81:'cn',win:`${w} (${car})`,
     hist:`Ралли из Гонконга через семь провинций до площади Тяньаньмэнь, ${fmtN(km)} км${est?' (оценка)':''}. Победил ${w} (${car}).${y===1985?' Впервые на старте — экипажи из КНР: Лу Нинцзюнь и другие.':''}`}));
   D.cr.filter(r=>r[4]!=='WRC').forEach(([y,m,w,car])=>RACES.push({id:'cnrally81',key:'cnrally81-'+y,y,m,c:'intl',host:'cn',t:'rally',km:400,name:'China Rally',reg81:'cn',win:`${w} (${car})`,

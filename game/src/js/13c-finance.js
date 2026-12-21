@@ -138,5 +138,5 @@ function promoButtons(s,c,g,small){if(!promoOk(s,c))return '';return Object.keys
 function promoSheet(c){const s=G;if(!s)return;const segs=SEGK.filter(g=>g!=='sport'||sportOpen(s,c)),mk=s.last&&s.last.mk&&s.last.mk[c];
   openSheet(`<div class="row"><h2>Спецакции · ${esc(COUNTRIES[c].name)}</h2>${X}</div>
     <p class="small muted" style="margin-top:6px">Акция поднимает спрос на ваши машины одного класса в одной стране, пока длится. ${Object.values(PROMO).map(P=>`<b>${P.ic} ${esc(P.n)}</b> — ${esc(P.d)}.`).join(' ')}</p>
-    ${segs.map(g=>{const z=mk&&mk.segs&&mk.segs[g],you=z?z.you:0,size=z?z.size:0;return `<div class="race-item"><div class="row"><h3>${esc(SEG[g].name)}</h3><span class="small muted num">${fmtD(size)} машин в месяц · ваши ${fmtD(you)}</span></div><div class="btns" style="margin-top:6px">${promoButtons(s,c,g)}</div></div>`;}).join('')}
+    ${segs.map(g=>{const z=mk&&mk.segs&&mk.segs[g],you=z?z.you:0,size=z?z.size:0;return `<div class="race-item"><div class="row"><h3>${esc(SEG[g].name)}</h3><span class="small muted num">${fmtD(size)} ${word82(size,'машин','n',1)} в месяц · ваши ${fmtD(you)}</span></div><div class="btns" style="margin-top:6px">${promoButtons(s,c,g)}</div></div>`;}).join('')}
     <button class="btn block" style="margin-top:12px" data-act="close">Закрыть</button>`);}

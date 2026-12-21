@@ -532,8 +532,8 @@ function dealerGrowOk(s,c){return dealerCount(s,c)>0&&dealerMult(s,c)<DLR_MULT_M
 function dealerGrow(s,c){if(!dealerGrowOk(s,c)||warCut(s,c))return false;const cost=dealerGrowCost(s,c);if(noPay(s,cost))return false;s.cash-=cost;s.dcap=s.dcap||{};
   const was=dealerCapOf(s,c);s.dcap[c]=+Math.min(DLR_MULT_MAX,dealerMult(s,c)+0.25).toFixed(3);s.dAdd=s.dAdd||{};s.dAdd[c]=(s.dAdd[c]||0)+(dealerCapOf(s,c)-was)/dealerTPc(s,c);
   (s.models||[]).forEach(m=>{if(m.status==='prod'&&(m.lostD||0)>0.2&&(m.dlrK??1)<1)m.dlrK=Math.min(1,m.dlrK*1.2);});
-  const where=c!==s.country?' ('+COUNTRIES[c].name+')':'';addLog(`Дилеры${where} расширили салоны: сеть продаёт до ${fmtN(dealerCapOf(s,c))} машин в месяц (было ${fmtN(was)}).`,'good');
-  pendingToasts.push(`🏪 Салоны дилеров${where}: до ${fmtN(dealerCapOf(s,c))} машин в месяц`);return true;}
+  const where=c!==s.country?' ('+COUNTRIES[c].name+')':'';addLog(`Дилеры${where} расширили салоны: сеть продаёт до ${fmtN(dealerCapOf(s,c))} ${word82(dealerCapOf(s,c),'машин','g')} в месяц (было ${fmtN(was)}).`,'good');
+  pendingToasts.push(`🏪 Салоны дилеров${where}: до ${fmtN(dealerCapOf(s,c))} ${word82(dealerCapOf(s,c),'машин','g')} в месяц`);return true;}
 // Сколько раз расширить салоны, чтобы обслужить всех ушедших покупателей
 function dealerGrowSteps(s,c){const mk=s.last&&s.last.mk[c],d=dealerCount(s,c),lost=(mk&&mk.lostDlr||0)-((s.dAdd&&s.dAdd[c])||0)*dealerTPc(s,c);if(lost<=0.5||!d)return 0;
   return Math.min(Math.ceil((DLR_MULT_MAX-dealerMult(s,c))/0.25-1e-9),Math.ceil(lost/(d*0.25*dealerTP(s)*(c===s.country?1.3:1))));}
@@ -661,7 +661,7 @@ function newGame(pioneer,country,company,diff,firstName,opt){
   if(!ST.legacy&&ST.known){G.aw=G.aw||{};G.aw[country]=1;}   // 0.60, этап 5: марку, которую герой принимает, дома уже знают
   if(!ST.legacy){startIntroLog(G,ST,P,md,SL);try{ownSync(G);}catch(_){errQuiet(_);}return;}
   startLead(ST);
-  addLog(`${P.name==='Свой персонаж'?'Вы основали':P.name+' основал'} компанию «${G.company}», ${cityOf(G)}. В мастерской ${G.workers} рабочих, первая модель — «${md.name}»${SL?' (легенда марки)':''}, дилеров — ${G.dealers[country]}.`,'hist');
+  addLog(`${P.name==='Свой персонаж'?'Вы основали':P.name+' основал'} компанию «${G.company}», ${cityOf(G)}. В мастерской ${G.workers} ${word82(G.workers,'рабочих')}, первая модель — «${md.name}»${SL?' (легенда марки)':''}, дилеров — ${G.dealers[country]}.`,'hist');
   if(country==='uk')addLog('По закону перед автомобилем должен идти человек с красным флагом. Продажи пока скромные.','hist');
   if(country==='us')addLog('Богатых семей в Америке много, но дороги плохи и машины пока в диковинку. Во Франции они уже в моде — там стоит найти импортёра.','hist');
   if(country==='it')addLog('Богатых семей в Италии немного, и свой рынок крошечный. Покупателей в разы больше во Франции и Германии — найдите там импортёров.','hist');

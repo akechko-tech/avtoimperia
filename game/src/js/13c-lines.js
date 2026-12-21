@@ -16,4 +16,4 @@ function xlReserve(s){const L=s.last,fixed=L?(L.wage||0)+(L.ovh||0)+(L.dlr||0)+(
 function xlFold(s){if(!s)return 0;const X=s.xl;let n=0;if(X&&X.length){X.forEach(L=>{n+=(L.cap||0)+(L.grow?L.grow.n||0:0);});s.cap=(s.cap||0)+n;
     (s.hold||[]).forEach(h=>{if(h.xl)delete h.xl;});(s.models||[]).forEach(m=>{delete m.xlNo;});}
   if(X)delete s.xl;delete s.xlMsg;delete s.xlId;s.xlV=2;return n;}
-function linesMonth(s,r){if(s&&s.xl){const n=xlFold(s);if(n>0)addLog(`Свои линии под модели упразднены: ${fmtN(n)} мест возвращены общему заводу. Число моделей в серии больше не замедляет сборку.`,'hist');}}
+function linesMonth(s,r){if(s&&s.xl){const n=xlFold(s);if(n>0)addLog(`Свои линии под модели упразднены: ${fmtN(n)} ${word82(n,'мест')} возвращены общему заводу. Число моделей в серии больше не замедляет сборку.`,'hist');}}

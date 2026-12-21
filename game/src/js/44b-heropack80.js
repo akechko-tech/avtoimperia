@@ -57,7 +57,7 @@ function heroPassHTML80(s){const P=s&&!s.brandRef&&HERO_PASS80[s.pioneer];if(!P)
   return foldCard('herop80',false,`<h2>Путь героя</h2>`,body,P.u?P.u.slice(0,90)+(P.u.length>90?'…':''):'сильные и слабые стороны по истории');}
 /* ---------- «первый в мире»: место по выпуску — автомобили и мотоциклы отдельно ---------- */
 function worldRank80(s,mo){const L=s.last;if(!L||!L.mk)return null;let me=0;for(const c in L.mk){const k=L.mk[c];me+=mo?(k.msold||0):(k.sold||0);}me*=12;if(me<=0)return null;
-  const T=mo?MCOMPS:COMPS,V={};for(const c in T)for(const cp of T[c]){if(pkIs(cp,s)||cp.imp||/^(Импорт|Ввоз)/.test(cp.n))continue;const g=(typeof BRAND_GROUP!=='undefined'&&BRAND_GROUP[cp.n])||String(cp.n).split(/\s*[(/]/)[0].trim();
+  const T=mo?MCOMPS:COMPS,V={};for(const c in T)for(const cp of T[c]){if(pkIs(cp,s)||cp.imp||/^(Импорт|Ввоз)/.test(cp.n))continue;const g=String(cp.n).split(/\s*[(/]/)[0].trim();
     let v=0;try{v=compVol(cp,s);}catch(e){errQuiet(e);}if(v>0)V[g]=(V[g]||0)+v;}
   const L2=Object.entries(V).sort((a,b)=>b[1]-a[1]);let place=1;for(const [,v] of L2)if(v>me)place++;return {place,me,top:L2[0]||null,n:L2.length+1};}
 function firstCheck80(s){if(!s||s.over||s.m!==11)return;for(const mo of [false,true]){const k=mo?'moto':'car';if((s.first80||{})[k])continue;const R=worldRank80(s,mo);if(!R||R.place!==1)continue;
