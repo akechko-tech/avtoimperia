@@ -20259,7 +20259,7 @@ function partDate82(md,k){let t=md.launched||0;const u=md.upd82&&md.upd82[k];if(
 function lifeAge82(md,s,g){const now=mi(s),W=dear82(g)?AGE82.W.dear:AGE82.W.mass;let a=0;for(const k in W)a+=W[k]*Math.max(0,now-partDate82(md,k))/12;return a;}
 // старая партия: правила входят за два года, а не разом (s.age82 — месяц, когда партия впервые открыта в 0.82)
 function ageIn82(s){return s.age82>0?clamp((mi(s)-s.age82)/24,0,1):1;}
-{const f0=migrate;migrate=function(x){const old=!!(x&&x.age82==null&&x.models&&x.y>AGE82.y0);const s=f0.apply(this,arguments);try{if(s&&s.age82==null){s.age82=old?mi(s):0;
+{const f0=migrate;migrate=function(x){const old=!!(x&&x.age82==null&&x.models&&x.y>=1950);/* с 1950 года — и рынок грузовиков, и предел класса (17j, 17k) */const s=f0.apply(this,arguments);try{if(s&&s.age82==null){s.age82=old?mi(s):0;
     if(old){const L=(s.models||[]).filter(m=>m.status==='prod'&&!isTruck(m)&&!isMoto(m)&&lifeRaw82(m,s)>0.5);if(L.length&&s.log)s.log.push({t:mi(s),d:typeof dstr==='function'?dstr(s):undefined,text:`0.82: модели стареют — ${L.map(m=>'«'+m.name+'»').join(', ')} давно без обновления, за два года спрос на них сойдёт. Помогут рестайлинг, новый кузов или новая модель.`,kind:'hist',c:'hist'});}}}catch(e){errQuiet(e);}return s;};}
 function lifeU82(md,s){const f=ageIn82(s);return f>0?f*lifeRaw82(md,s):0;}
 function lifeRaw82(md,s){const t=yf(s);if(t<=AGE82.y0||md.probe||md.ai||!(md.id>0))return 0;const g=segOf(md),L=AGE82.L[g];if(!L)return 0;return clamp((t-AGE82.y0)/AGE82.rampY,0,1)*Math.min(L[2],L[1]*Math.max(0,lifeAge82(md,s,g)-L[0]));}
@@ -20317,9 +20317,9 @@ function hpCap82(t){const y=Math.floor(t);if(HPCAP82[y])return HPCAP82[y];let m=
    себестоимости $5–8 тыс. Тягач в игре собирался из легковых и средних узлов: детали — 33–36 % цены (1979–1990), у массовой легковой — 60–80 %.
    Теперь у машин от 12 тонн груза детали не дешевле 58 % обычной цены такого грузовика (мосты, рама, дизель, шины — покупные). С 1961 года, входит до 1966-го.
    Доля — оценка: валовая прибыль изготовителей тяжёлых грузовиков — 10–20 % выручки. */
-const HEAVY82={pay:12,k:.58,k1:.5};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
+const HEAVY82={pay:12,k:.68,k1:.6,p:.25};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
 let matRaw82=null;function heavyK82(md,s){try{const v=matRaw82(md,s);return v>0?matCost(md,s)/v:1;}catch(e){errQuiet(e);return 1;}}   // во сколько раз — строкой в «Как посчитано»
-{const f0=matCost;matRaw82=f0;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
+{const f0=matCost;matRaw82=f0;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=softLo82(v,(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md),HEAVY82.p);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
 /* ---------- заказы выставки — по спросу и цене ----------
    Тот же замер: 60 % выручки давали «Покупатели выставки» — по 1 300–1 800 грузовиков с каждого салона по любой цене: число заказов считалось от
    размера рынка страны, а цена в нём не участвовала. Теперь салон показывает машину всем покупателям страны: заказов — не больше их месячного спроса
@@ -20380,6 +20380,58 @@ function trkOld82(md,t){const n=md&&TRK82_NEXT[bodyRoot(md.b)];return n?.12*clam
 Object.assign(TRUCK_USE.haul,{who:'большие партии между соседними городами'});
 // подсказка на карточке: мотор слаб для такого груза
 {const f0=truckHint;truckHint=function(md,s){let h=f0.apply(this,arguments);try{if(h&&trkF82(s)>.5){const w=trkPw82(md,s);if(w&&w.x<w.n)h+=`<p class="small warn">Мотор слаб для такого груза: ${w.x.toFixed(1).replace('.',',')} л. с. на тонну полной массы, в ${s.y} году нужно ${w.n.toFixed(0)}. Тонно-километр дороже — нужен мотор от ${Math.ceil(w.n*w.m/5)*5} л. с.</p>`;}}catch(e){errQuiet(e);}return h;};}
+
+/* ================= 0.82 (82.12): РЫНОК КЛАССА — НЕ БОЛЬШЕ, ЧЕМ ЕСТЬ ПОКУПАТЕЛЕЙ =================
+   Сохранение автора («Ламборгини», апрель 1980 года): мотоцикл Lava 1 — 190–260 тыс. в месяц, треть выручки фирмы; в Японии — 212 тыс. в месяц, когда вся
+   страна покупала 29 тыс. мотоциклов и 166 тыс. мопедов. Потолки 0.80 (модель — не больше 40 % рынка страны, 105s-cost80.js) мотоциклов не касались, а удачная
+   машина создаёт новых покупателей без меры. Теперь с 1950 года (полностью к 1962-му; старая партия — за два года):
+   1. КЛАСС: продажи класса с вашими машинами растут против истории всё труднее и упираются в предел: легковые — в полтора раза, мотоциклы — в 1,4 раза и ещё
+      четверть покупателей других двухколёсных. Молодые рынки (Индия, Китай, Корея, СССР, Чехословакия) — втрое: там мало продавали, а не мало хотели.
+      Срезается поровну у вас и у соперников: доли — по машине и цене, как и были.
+   2. МОДЕЛЬ МОТОЦИКЛА — не больше 40 % двухколёсных страны, как у легковых (Honda Super Cub в Японии начала 1960-х — около трети; оценка). */
+const CLS82={y0:1950,y1:1962,free:1.15,car:1.5,moto:1.4,spill:.25,late:3,model:.4};
+const CLS82_LATE=new Set(['in','cn','kr','ru','cz']);
+function cls82F(s){const t=yf(s);return t<=CLS82.y0?0:clamp((t-CLS82.y0)/(CLS82.y1-CLS82.y0),0,1)*(typeof ageIn82==='function'?ageIn82(s):1);}
+function cls82Soft(T,H,C){const L=H*CLS82.free;return T<=L||C<=L?T:L+(C-L)*(1-Math.exp(-(T-L)/(C-L)));}
+{const f0=mkCountry;mkCountry=function(c,s,models,ov,kap){const R=f0.apply(this,arguments);try{
+  if(kap||!R||!R.by||!models||!models.length||models.some(m=>m.probe)||!s)return R;const f=cls82F(s);if(!(f>0))return R;
+  const se=SEASON[s.m]/12,H={};let H2=0;MOTOSEG.forEach(g=>{H[g]=segAnnual(c,g,s)*se;H2+=H[g];});
+  const seg={};models.forEach(m=>{if(!(R.by[m.id]>0)||isTruck(m))return;const g=isMoto(m)?segOf(m):segIn80(m,c,s);(seg[g]=seg[g]||[]).push(m);});
+  for(const g in seg){const z=R.segs[g];if(!z||!(z.you>0))continue;const mo=isMotoSeg(g),h=mo?H[g]:segAnnual(c,g,s)*se;if(!(h>0))continue;
+    // модель мотоцикла
+    if(mo&&H2>0)for(const m of seg[g]){const cap=CLS82.model*H2*(CLS82_LATE.has(c)?1.5:1),v=R.by[m.id];if(v>cap){const x=(v-cap)*f;R.by[m.id]=v-x;z.you-=x;(R.capped80=R.capped80||{})[m.id]=x;}}
+    const lk=CLS82_LATE.has(c)?CLS82.late:1,C=mo?h*CLS82.moto*lk+CLS82.spill*(H2-h):h*CLS82.car*lk,T=z.inc+z.you,T2=cls82Soft(T,h,C);if(!(T2<T))continue;
+    const k=1-(1-T2/T)*f,cut=z.you*(1-k);seg[g].forEach(m=>{R.by[m.id]*=k;});R.buyers-=T*(1-k);z.you*=k;z.inc*=k;z.size=z.inc+z.you;(R.full82=R.full82||{})[g]={k,cut,h};}
+  if(STEP82){const F=s.full82=s.full82||{};if(R.full82||F[c]){const o={};for(const g in R.full82||{})o[g]=[Math.round(R.full82[g].k*100)/100,Math.round(R.full82[g].h)];if(Object.keys(o).length)F[c]=o;else delete F[c];}}
+  }catch(e){errQuiet(e);}return R;};}
+/* ---------- детали: не дешевле, чем у машины своего класса ----------
+   Замер (подбор помощника, большая серия): детали вместе с работой — 51–55 % цены класса в 1931 и 1950 годах, 35–41 % в 1965-м, 37–47 % в 1980-м, а у автора в
+   1980 году — 38–43 %, у мотоцикла — 24 %: узлы 1940–1950-х годов в каталоге дешевеют вместе с опытом и серией, а цена класса растёт. У настоящих заводов
+   было наоборот: ремни и зоны смятия (США, 1967–1968), чистый выхлоп (1968–1981), шум и гарантия — всё это шло в каждую машину, и старая модель их тоже
+   получала. Теперь ниже доли цены класса своей страны детали дешевеют всё труднее (литейка, поставщики, опыт и серия помогают, но втрое слабее); входит с 1961 по 1971 год. Доли — оценка: у заводов США и Европы 1970–1980-х годов
+   покупные узлы и материалы — 50–60 % выручки, а выручка — это цена без скидки дилера. Разбор — строка «Нормы и покупные узлы» в «Как посчитано». */
+const COST82={y0:1961,y1:1971,p:.35,k:{mini:.48,people:.48,middle:.48,suv:.48,suvp:.48,mvn:.48,mvnp:.48,lux:.45,suvl:.45,mvnl:.45,sport:.43,moto:.42,moside:.42,scooter:.42,moped:.42}};
+// ниже порога — степень: вдвое дешевле порога остаётся лишь на пятую часть
+function softLo82(v,lo,p){return v<lo&&v>0?lo*Math.pow(v/lo,p):v;}
+{const f0=matCost;matCost=function(md,s){const v=f0.apply(this,arguments);try{if(!md||md.ai||md.ref||md.probe||isTruck(md))return v;s=s||G;const t=yf(s);if(t<=COST82.y0)return v;const g=segOf(md),k=COST82.k[g];if(!k)return v;
+  const lo=softLo82(v,k*prefP(g,s.country,s)*payK(md),COST82.p);if(!(lo>v))return v;return v+(lo-v)*clamp((t-COST82.y0)/(COST82.y1-COST82.y0),0,1)*(typeof ageIn82==='function'?ageIn82(s):1);}catch(e){errQuiet(e);return v;}};}
+/* ---------- игроку: рынок класса полон ---------- */
+let STEP82=0;
+{const f0=step;step=function(){STEP82++;try{return f0.apply(this,arguments);}finally{STEP82--;}};}
+function fullLine82(md,s){try{if(!s||!s.full82||!md||md.status!=='prod'||isTruck(md))return '';const L=[];for(const c in s.full82){const g=isMoto(md)?segOf(md):segIn80(md,c,s),x=s.full82[c][g];if(x&&x[0]<.97&&((md.demBy&&md.demBy[c])||0)>0)L.push([c,x]);}
+  if(!L.length)return '';L.sort((a,b)=>(b[1][1]||0)-(a[1][1]||0));const [c,x]=L[0];return `<p class="small muted">Рынок класса полон: ${esc(COUNTRIES[c].name)}${L.length>1?` и ещё ${L.length-1}`:''} — обычно там берут ${fmtN(x[1])} таких машин в месяц, желающих сверх этого всё меньше. Расти — в других странах и классах.</p>`;}catch(e){errQuiet(e);return '';}}
+/* ---------- выгодная цена спортивной: оба класса ----------
+   «Суперкар» — спортивная дороже двух цен своего класса. Расчёт выгодной цены мерил все цены классом нынешней: стоило ценам вырасти (1974–1975), и модель за
+   $13 700 оказывалась «слишком дорогой спортивной» — помощник ронял её до $6 950, вместо того чтобы поднять на тысячу и остаться среди суперкаров. Замер бота
+   «Ламборгини» — так фирма и разорялась. Теперь считаются обе стороны границы. */
+{const f0=bestPriceFor;bestPriceFor=function(md,s){const r=f0.apply(this,arguments);try{if(!md||md.t!=='t3'||yf(s)<1950||!(md.price>0)||isMoto(md)||isTruck(md)||!(md.id>0))return r;
+  const T=EXO_MIN81*prefP('sport',s.country,s),exo=md.price>=T,P0=md.price,up=x=>Math.ceil(x*1.01/10)*10,alt=exo?Math.floor(Math.min(T*.98,prefP('sport',s.country,s)*1.15)/10)*10:up(T);let r2=null;
+  const M0=MEMO82.on&&MEMO82.m instanceof Map?MEMO82.m:null;   // другой класс — своя память подбора (62z-memo82.js)
+  try{if(M0)MEMO82.m=new Map();md.price=alt;md._exo81=null;r2=f0.call(this,md,s);}finally{if(M0)MEMO82.m=M0;md.price=P0;md._exo81=null;}
+  // цена, которая перешла границу, посчитана не своим классом — ставим на границу
+  const fix=(x,e)=>e?Math.max(x,up(T)):Math.min(x,Math.floor(T*.98/10)*10);let a={...r,price:fix(r.price,exo)};if(!r2||!isFinite(r2.v))return a.price===r.price?r:a;
+  if(r2.v>r.v+Math.max(1,Math.abs(r.v)*.05))return {price:fix(r2.price,!exo),gain:Math.min(9,(r.gain||0)+(r2.v-r.v)/Math.max(Math.abs(r.v),1)),v:r2.v};
+  return a.price===r.price?r:a;}catch(e){errQuiet(e);return r;}};}
 
 /* ================= ВЫСТАВКИ: стенд за деньги — репутация, заказы, дилеры, медали ================= */
 // Настоящие выставки эпохи: даты, места и цифры — по истории Парижского салона, IAA, SMMT, Нью-Йоркской выставки и спискам
@@ -31105,7 +31157,7 @@ function vModels(){
       ${fold(fk('ar'),'Как выглядит',`<div class="carbox${enter}">${carArt(md,{anim:md.status==='prod'})}</div>${carGallery(md)}`,false,'рисунок и виды со всех сторон')}
       <div class="row small muted" style="margin-top:10px"><span>Всего продано</span><span class="num">${md.totalSold.toLocaleString('ru-RU')}</span></div>`;
     const body=open?`
-      ${typeof fixTopHTML80==='function'?fixTopHTML80(md,s):''}${ctl}${typeof restyleLine82==='function'?restyleLine82(md,s):''/* 0.82 (82.12): возраст модели и рестайлинг */}
+      ${typeof fixTopHTML80==='function'?fixTopHTML80(md,s):''}${ctl}${typeof fullLine82==='function'?fullLine82(md,s):''}${typeof restyleLine82==='function'?restyleLine82(md,s):''/* 0.82 (82.12): возраст модели и рестайлинг */}
       ${typeof sportFixLine==='function'?sportFixLine(md,s):''}${typeof eqCardLine==='function'?eqCardLine(md,s):''}${typeof normLine==='function'&&s.y>=1961?normLine(md,s):''}${lostLine(md)}${truckHint(md,s)}${stockWarn(md)?'<p class="small warn" style="margin-top:6px">Машины копятся на складе и дешевеют: снизьте выпуск или цену.</p>':''}${overpower(md)?'<p class="small bad" style="margin-top:6px">Мотор слишком мощный для рамы: поломки бьют по репутации.</p>':''}
       ${typeof devCancelHTML80==='function'?devCancelHTML80(md,s):''}${md.status==='dev'?more():fold(fk('more'),'Подробнее',isOpen(fk('more'),false)?more():'',false,'цена по странам, себестоимость, против соперников, устройство, вид')}
       ${md.status==='prod'?`<div class="btns" style="margin-top:12px"><button class="btn" data-act="retire" data-id="${md.id}">Снять с производства</button></div>`:''}
@@ -33154,7 +33206,7 @@ function xCostData(md,s){const p=parts(md),tc=s.tech||{},mo=isMoto(md),L=[];let 
   if(tc.press&&!isTruck(md)){const d=partCost(p.b,s)*0.15;c-=d;D.push({l:'Кузовной пресс',s:'кузов −15%',v:-d});}
   const M=[],vol=typeof outsrcVol==='function'?outsrcVol(md,s):modelVol(md),/* 0.80: поставщики «Вольво» считают по своей серии */mul=(l,f,sub)=>{if(Math.abs(f-1)>0.004)M.push({l,s:sub||'',f});return f;};
   const K=mul('Объём',volFactor(vol,s),`≈ ${fmtD(vol)} в месяц: ${volFactor(vol,s)>1?'мало — поставщики берут дороже':'скидка поставщиков'}`)*mul('Опыт',learn(md),`сделано ${fmtN(md.made||0)}`)*mul('Основатель',bn('matCost'))*mul('Малая серия массового класса',typeof scale60==='function'?scale60(md,s):1,'с 1946 года: меньше 20 тысяч в месяц — детали дороже')
-    *mul('Перебои поставок',s.supplyNow||1)*mul('Цены на сталь',worldMat(s))*mul('Легенда',md.legend?legendK(md,'cost'):1)*mul('Свои поставщики',typeof supK==='function'?supK(s):1)*mul('Мосты, рама и колёса грузовика',typeof heavyK82==='function'?heavyK82(md,s):1,'покупные, под груз — не дешевле половины обычной цены');
+    *mul('Перебои поставок',s.supplyNow||1)*mul('Цены на сталь',worldMat(s))*mul('Легенда',md.legend?legendK(md,'cost'):1)*mul('Свои поставщики',typeof supK==='function'?supK(s):1)*mul(isTruck(md)?'Мосты, рама и колёса грузовика':'Нормы и покупные узлы',typeof heavyK82==='function'?heavyK82(md,s):1,isTruck(md)?'покупные, под груз — не дешевле половины обычной цены':'безопасность, выхлоп, шум, гарантия: своя литейка и опыт помогают слабее');
   const mat=Math.max(10,c*K),h=hoursPerCar(md,s),hw=hoursPerWorker(s),wg=wageNow(s),lab=h/hw*wg,uc=unitCost(md,s),rest=uc-(mat+lab);if(Math.abs(rest)>=1&&Math.abs(rest)>uc*0.002)xRestNote('себестоимость',md,uc/Math.max(1,mat+lab));
   return {L,base,D,M,mat,h,hw,wg,lab,uc,rest};}
 function xpopCost(md,s){const D=xCostData(md,s),mo=isMoto(md),row=(l,sub,v,cls)=>`<tr${cls?` class="${cls}"`:''}><td>${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</td><td>${v}</td></tr>`;
@@ -68675,6 +68727,14 @@ function rcar82Migrate(s){const L=rcar82List(s);if(L&&!s.rc82m){s.rc82m=1;const 
     if(m){const d=rcar82Design(s,L[0]);if(d){Object.assign(m,d,{look82:L[0].look,rc82:L[0].look,paint:L[0].paint});m.l82b=m.b;addLog(`«${m.name}» — гоночная машина со средним мотором и своим кузовом (облик и узлы — по паспорту машины).`,'');}}}
   slook82(s);}
 {const f0=migrate;migrate=function(){const s=f0.apply(this,arguments);try{if(s)rcar82Migrate(s);}catch(e){errQuiet(e);}return s;};}
+
+/* ================= 0.82 (82.34 п. 4): СЦЕНАРИЙ БОЛЬШОЙ ФИРМЫ — С ДЕНЬГАМИ ДИЛЕРОВ В ПУТИ =================
+   Дилеры платят заводу через месяц-два (13b-economy.js). Сценарий начинался так, будто до первого дня фирма ничего не продавала: «Форд» 1964 года за три месяца
+   терял $240 млн из $600 млн — детали и зарплата уже платятся, а выручка ещё в пути. Действующий завод получает и за прошлые месяцы: очередь платежей в первый
+   месяц — как при ровной работе. Только там, где безденежье — не часть истории («Форд» 1921 года и «Тоёта» 1949-го — как были). */
+const LEGCASH82=new Set(['gt40','fer64','mini59']);
+{const f0=legMake;legMake=function(L){const s=f0.apply(this,arguments);try{if(L&&LEGCASH82.has(L.id)&&G&&!G.ar)G.ar0_82=1;}catch(e){errQuiet(e);}return s;};}
+{const f0=arCollect;arCollect=function(s,R){try{if(s&&s.ar0_82){delete s.ar0_82;if(!s.ar&&(DIF().ar??1)&&!s.plan80&&R>0){const sp=arSplit(s);let c=0;s.ar=[];for(let i=sp.length-1;i>=0;i--){c+=sp[i];s.ar[i]=R*c;}}}}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
 
 /* ===== 0.80, блок 3 (ТЗ 8.34, п. 5; решение 49, М2): бюджет разработки — по месяцам =====
    Раньше «Начать разработку» списывала всю сумму в первый день. Настоящие программы тратили деньги по ходу работ: теперь

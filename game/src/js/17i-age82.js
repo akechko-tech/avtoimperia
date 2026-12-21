@@ -27,7 +27,7 @@ function partDate82(md,k){let t=md.launched||0;const u=md.upd82&&md.upd82[k];if(
 function lifeAge82(md,s,g){const now=mi(s),W=dear82(g)?AGE82.W.dear:AGE82.W.mass;let a=0;for(const k in W)a+=W[k]*Math.max(0,now-partDate82(md,k))/12;return a;}
 // старая партия: правила входят за два года, а не разом (s.age82 — месяц, когда партия впервые открыта в 0.82)
 function ageIn82(s){return s.age82>0?clamp((mi(s)-s.age82)/24,0,1):1;}
-{const f0=migrate;migrate=function(x){const old=!!(x&&x.age82==null&&x.models&&x.y>AGE82.y0);const s=f0.apply(this,arguments);try{if(s&&s.age82==null){s.age82=old?mi(s):0;
+{const f0=migrate;migrate=function(x){const old=!!(x&&x.age82==null&&x.models&&x.y>=1950);/* с 1950 года — и рынок грузовиков, и предел класса (17j, 17k) */const s=f0.apply(this,arguments);try{if(s&&s.age82==null){s.age82=old?mi(s):0;
     if(old){const L=(s.models||[]).filter(m=>m.status==='prod'&&!isTruck(m)&&!isMoto(m)&&lifeRaw82(m,s)>0.5);if(L.length&&s.log)s.log.push({t:mi(s),d:typeof dstr==='function'?dstr(s):undefined,text:`0.82: модели стареют — ${L.map(m=>'«'+m.name+'»').join(', ')} давно без обновления, за два года спрос на них сойдёт. Помогут рестайлинг, новый кузов или новая модель.`,kind:'hist',c:'hist'});}}}catch(e){errQuiet(e);}return s;};}
 function lifeU82(md,s){const f=ageIn82(s);return f>0?f*lifeRaw82(md,s):0;}
 function lifeRaw82(md,s){const t=yf(s);if(t<=AGE82.y0||md.probe||md.ai||!(md.id>0))return 0;const g=segOf(md),L=AGE82.L[g];if(!L)return 0;return clamp((t-AGE82.y0)/AGE82.rampY,0,1)*Math.min(L[2],L[1]*Math.max(0,lifeAge82(md,s,g)-L[0]));}
@@ -85,9 +85,9 @@ function hpCap82(t){const y=Math.floor(t);if(HPCAP82[y])return HPCAP82[y];let m=
    себестоимости $5–8 тыс. Тягач в игре собирался из легковых и средних узлов: детали — 33–36 % цены (1979–1990), у массовой легковой — 60–80 %.
    Теперь у машин от 12 тонн груза детали не дешевле 58 % обычной цены такого грузовика (мосты, рама, дизель, шины — покупные). С 1961 года, входит до 1966-го.
    Доля — оценка: валовая прибыль изготовителей тяжёлых грузовиков — 10–20 % выручки. */
-const HEAVY82={pay:12,k:.58,k1:.5};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
+const HEAVY82={pay:12,k:.68,k1:.6,p:.25};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
 let matRaw82=null;function heavyK82(md,s){try{const v=matRaw82(md,s);return v>0?matCost(md,s)/v:1;}catch(e){errQuiet(e);return 1;}}   // во сколько раз — строкой в «Как посчитано»
-{const f0=matCost;matRaw82=f0;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
+{const f0=matCost;matRaw82=f0;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=softLo82(v,(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md),HEAVY82.p);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
 /* ---------- заказы выставки — по спросу и цене ----------
    Тот же замер: 60 % выручки давали «Покупатели выставки» — по 1 300–1 800 грузовиков с каждого салона по любой цене: число заказов считалось от
    размера рынка страны, а цена в нём не участвовала. Теперь салон показывает машину всем покупателям страны: заказов — не больше их месячного спроса
