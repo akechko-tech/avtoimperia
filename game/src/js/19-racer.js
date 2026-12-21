@@ -153,7 +153,7 @@ function racerGo(){const s=G,rc=raceByKey(RRS.key);if(!rc||R)return;const st=rac
   s.cash-=cs.total;const sm=racerStartMoney(rc,s);if(sm){s.cash+=sm;s.racer.earn+=sm;}
   const md=racerRaceMd(s,rc);addLog(`Заявка на «${rc.name}»: ${RRS.works?'заводская машина '+brandShort(RRS.works):'своя машина «'+md.name+'»'}${cs.total?`, взнос ${money(cs.total)}`:''}${sm?`, стартовые ${money(sm)}`:''}.`);
   const setup={rc,mode:RRS.mode,racer:1,entries:[{drv:'me',md,prep:RRS.works?aiPrep(rc):RRS.prep,tyre:RRS.tyre,gear:RRS.gear,works:RRS.works}]};
-  RRS=null;closeSheet();stopAuto();save();realLoad(setup.rc,()=>startRace(setup));}
+  RRS=null;closeSheet();stopAuto();save();if(typeof sess82Race==='function')sess82Race(setup);realLoad(setup.rc,()=>startRace(setup));}
 // Машина гонщика в гонке: заводская — как у команды (её сила и надёжность), своя — по классу машины и её состоянию
 function racerEntryCar(s,setup){const X=s.racer,e=setup.entries[0],rc=setup.rc,w=e.works?racerTeamByName(e.works,rc.y):null;
   const col=w?(rc.y>=1903&&COUNTRIES[w.c]?COUNTRIES[w.c].race:'#2b2320'):(e.md.paint||'#3a2a1c');e.md.paint=col;

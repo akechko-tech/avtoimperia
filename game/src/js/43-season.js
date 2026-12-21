@@ -66,7 +66,7 @@ function champTotal(id,ch,row){
 function champEligible(id,ch,row){if(id!=='aiacr')return true;const it=ch.races.find(k=>k.startsWith('itgp-'));return (!it||row.r[it]!==undefined)&&Object.keys(row.r).length>=Math.min(3,ch.races.length);}
 function champTable(s,id,y){
   const ch=s.season[champKey(id,y)];if(!ch)return [];
-  const rows=Object.keys(ch.rows).map(n=>{const row=ch.rows[n],v=Object.values(row.r);return {n,pts:champTotal(id,ch,row),el:champEligible(id,ch,row),starts:v.length,wins:ch.races.filter(k=>champInv(id)?row.r[k]===1:row.r[k]===champValue(id,RACES.find(r=>r.key===k),1,false)&&row.r[k]>0).length,you:n===s.company};});
+  const rows=Object.keys(ch.rows).map(n=>{const row=ch.rows[n],v=Object.values(row.r);return {n,pts:champTotal(id,ch,row),el:champEligible(id,ch,row),starts:v.length,wins:ch.races.filter(k=>champInv(id)?row.r[k]===1:(rc=>!!rc&&row.r[k]===champValue(id,rc,1,false))(RACES.find(r=>r.key===k))&&row.r[k]>0).length,you:n===s.company};});
   const inv=champInv(id);
   rows.sort((a,b)=>(b.el-a.el)||(inv?a.pts-b.pts:b.pts-a.pts)||(b.wins-a.wins)||(b.starts-a.starts));
   return rows;

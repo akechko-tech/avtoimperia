@@ -171,11 +171,9 @@ function rkbOffer80(s,force){const car=formulaCar(s);if(!car||s.mode==='racer'||
   let r=Math.random(),k='e';for(const x of RKB_SELL80){if(r<x[1]){k=x[0];break;}r-=x[1];}if(force&&typeof force==='string')k=force;
   const free=T.filter(n=>!sold.some(x=>x.who===n&&x.u===k));if(!free.length)return null;const who=free[Math.min(free.length-1,(free.length>1?1:0)+Math.floor(Math.random()*Math.max(1,free.length-1)))];   // чаще не первая команда: сильнейшие строят сами
   return {u:k,who,y,price:rkbSellPrice80(s,k,y,rkbWins80(s)),t:mi(s)};}
-function rkbSellTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1)return;if(s.rkbOf80){if(mi(s)-s.rkbOf80.t>2){addLog(`${s.rkbOf80.who}: предложение о покупке узла осталось без ответа — команда нашла другого поставщика.`,'');s.rkbOf80=null;}return;}
+function rkbSellTick80(s){if(!s||s.mode==='racer'||(s.rdept||0)<1)return;if(s.rkbOf80)return;/* срок — 44v3-offers82.js */
   const car=formulaCar(s);if(!car||!(car.w>0)||rkbWins80(s)<1||mi(s)-(s.rkbT80??-99)<RKB_GAP80||Math.random()>=0.25)return;
-  const D=rkbOffer80(s);if(!D)return;s.rkbOf80=D;s.rkbT80=mi(s);const U=rkbUnit80(D.u);
-  pushEvent({kicker:'Гоночное КБ',own:1,loud:1,title:`${D.who} просит продать ${rkbAcc80(D.u)} вашей гоночной машины`,deck:`На сезон ${D.y} — ${money(D.price)}`,
-    text:`Команда ${D.who} видела вашу машину в деле и хочет на сезон ${D.y} ${rkbAcc80(D.u)} «${s.company}»: партия узлов и запасные части — за ${money(D.price)}. С вашим узлом соперник поедет быстрее. Ответить — «Гонки» → «Авто», «Формульная машина».`,choices:[['К машине','formula:open'],['Позже','ok']]});}
+  const D=rkbOffer80(s);if(!D)return;s.rkbOf80=D;s.rkbT80=mi(s);offer82(s,'rkb');}   // 0.82 (82.16): решение — в окне
 function rkbAcc80(k){return {e:'моторы',g:'коробки передач',c:'раму и подвеску',k:'тормоза'}[k]||'узлы';}
 function rkbSellAct80(s,v){const D=s.rkbOf80;if(!D)return false;s.rkbOf80=null;if(v==='no'){addLog(`Отказ: ${D.who} не получит ${rkbAcc80(D.u)} «${s.company}».`,'');return true;}
   const car=formulaCar(s),lv=rkbLv80(car,D.u),kk=D.u==='e'?Math.min(0.06,RKB_SELL_K80.e+0.005*lv):RKB_SELL_K80[D.u]||0.005;
