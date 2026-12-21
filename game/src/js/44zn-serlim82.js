@@ -11,8 +11,12 @@ const SERCAP82=[0,1,2,3,4,4,5];
 function serCap82(s){return SERCAP82[clamp(s&&s.rdept||0,0,SERCAP82.length-1)];}
 function serIs82(id){return !!id&&id!=='gp'&&id!=='gpx';}   // «Сезон Гран-при» — счёт газет, а не серия
 function serNm82(id,y){return CHAMPS[id]?CHAMPS[id].name(y):SER81_DEF[id]?ser81Name(id,y):id;}
+function serQ82(id,y){const n=serNm82(id,y);return n.includes('«')?n:`«${n}»`;}
+// серии, где фирма уже едет: два этапа за границей в этом или прошлом году. В сценарии о Ле-Мане по умолчанию — только чемпионат марок, но сезон «Формулы-1»,
+// начатый в прошлой версии игры (два Гран-при в мае и июне), в августе не обрывается
+function serRan82(s,y){const n={};(s.raceLog||[]).forEach(x=>{if(!x||x.y!==y&&x.y!==y-1||x.cls==='moto'||!(x.place>0))return;const rc=RACES.find(r=>r.key===x.key);if(!rc||rc.match||SOLO82.has(rc.id)||hostOf82(rc)===s.country)return;const id=serOf80(rc);if(id&&serIs82(id))n[id]=(n[id]||0)+1;});return Object.keys(n).filter(k=>n[k]>1);}
 const SER82_C=new Map();
-function serSig82(s,y){let k=serMain82(s)+y+'|'+(s.rdept||0)+'|'+s.country+'|'+RACES.length+'|';try{k+=JSON.stringify(s.reg81&&s.reg81[y]||0).length+JSON.stringify(Object.keys(s.reg81&&s.reg81[y]||{}))+JSON.stringify(s.ser80||0)+(seasonReg80(s,y)?1:0)+Object.keys(s.dealers||{}).length;}catch(e){errQuiet(e);}return k;}
+function serSig82(s,y){const mn=serMain82(s);let k=mn+(mn?(s.raceLog||[]).length:'')+y+'|'+(s.rdept||0)+'|'+s.country+'|'+RACES.length+'|';try{k+=JSON.stringify(s.reg81&&s.reg81[y]||0).length+JSON.stringify(Object.keys(s.reg81&&s.reg81[y]||{}))+JSON.stringify(s.ser80||0)+(seasonReg80(s,y)?1:0)+Object.keys(s.dealers||{}).length;}catch(e){errQuiet(e);}return k;}
 // все серии, на которые фирма хочет ехать, по порядку: запись, решение игрока, по умолчанию
 let SER82_IN=0;
 // сценарий о Ле-Мане («Форд против Феррари», обе стороны; 82.34 п. 2): команда — в чемпионате мира спортивных машин; остальные серии — решение игрока, сами не включаются
@@ -20,7 +24,7 @@ function serMain82(s){const L=s&&s.leg&&!s.leg.done&&typeof legById==='function'
 const joined82=(s,y,id)=>SERJ82.f(s,y,id),SERJ82={f:null};
 function serWant82(s,y){const L=[];const put=id=>{if(serIs82(id)&&!L.includes(id))L.push(id);};const R=s.reg81&&s.reg81[y]||{};Object.keys(R).filter(k=>R[k]).sort((a,b)=>(R[a].t||0)-(R[b].t||0)).forEach(put);if(seasonReg80(s,y))put('wc');
   const ids=[...new Set(RACES.filter(r=>r.y===y&&!r.match).map(serOf80).filter(Boolean))].filter(id=>serIs82(id)&&!ser81Need(id,y)),E=s.ser80&&s.ser80[y]||{};
-  ids.filter(id=>E[id]===true).forEach(put);const nx=L.length;SER82_IN++;try{const mn=serMain82(s);ids.filter(id=>E[id]===undefined&&(mn?id===mn:joined82(s,y,id))).forEach(put);}finally{SER82_IN--;}L.nx=nx;/* записано и выбрано игроком; остальное — по умолчанию, место уступает */return L;}
+  ids.filter(id=>E[id]===true).forEach(put);const nx=L.length;SER82_IN++;try{const mn=serMain82(s),rn=mn?serRan82(s,y):[];ids.filter(id=>E[id]===undefined&&(mn?id===mn||rn.includes(id):joined82(s,y,id))).forEach(put);}finally{SER82_IN--;}L.nx=nx;/* записано и выбрано игроком; остальное — по умолчанию, место уступает */return L;}
 function serOn82(s,y){const k=serSig82(s,y);let L=SER82_C.get(k);if(!L){L=serWant82(s,y).slice(0,serCap82(s));if(SER82_C.size>200)SER82_C.clear();SER82_C.set(k,L);}return L;}
 {const f0=serJoined80;SERJ82.f=f0;serJoined80=function(s,y,id){if(SER82_IN||!s||s.mode==='racer'||!serIs82(id)||!ser81Need(id,y)&&!RACES.some(r=>r.y===y&&!r.match&&serOf80(r)===id))return f0.apply(this,arguments);return serOn82(s,y).includes(id);};}
 function serFull82(s,y){const n=serWant82(s,y).nx,c=serCap82(s);return n>=c?(c?`Отдел ведёт ${Math.min(n,c)} ${plural(Math.min(n,c),'серию','серии','серий')} из ${c}; больше — после расширения отдела`:'Серии ведёт гоночный отдел — откройте «Гоночную мастерскую»'):'';}
@@ -34,9 +38,9 @@ function serFull82(s,y){const n=serWant82(s,y).nx,c=serCap82(s);return n>=c?(c?`
 
 /* ---------- куда пускают по составу серий ---------- */
 function serWhy82(rc,s){if(!rc||!s||s.mode==='racer'||rc.match||rc.dx||rc.rec)return '';const h=hostOf82(rc),own=h===s.country;
-  if(rc.ser81)return serJoined80(s,rc.y,rc.ser81)?'':`Серия «${serNm82(rc.ser81,rc.y)}» — только записанным маркам`;
+  if(rc.ser81)return serJoined80(s,rc.y,rc.ser81)?'':`Серия ${serQ82(rc.ser81,rc.y)} — только записанным маркам`;
   if(rc.y>=1920&&!(s.rdept>0)&&!own&&COUNTRIES[h])return 'Без гоночного отдела — только гонки своей страны: откройте «Гоночную мастерскую»';
-  if(rc.y>=1950&&!own&&!SOLO82.has(rc.id)){const id=serOf80(rc);if(serIs82(id)&&!serJoined80(s,rc.y,id))return `Этап серии «${serNm82(id,rc.y)}» — отдел на неё не записан`;}return '';}
+  if(rc.y>=1950&&!own&&!SOLO82.has(rc.id)){const id=serOf80(rc);if(serIs82(id)&&!serJoined80(s,rc.y,id))return `Этап серии ${serQ82(id,rc.y)} — отдел на неё не записан`;}return '';}
 // гонки, куда и в истории приезжали разово: «Инди», Ле-Ман, Дейтона, Себринг, «Милле Милья», «Тарга», Монте-Карло, «Дакар», «Сафари»
 const SOLO82=new Set(['indy','lemans','daytona24','sebring','mille','targa','mcrally','dakar','safari','nurb1000']);
 function serBlock82(rc,s){try{return !!serWhy82(rc,s);}catch(e){errQuiet(e);return false;}}
