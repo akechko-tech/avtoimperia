@@ -53,6 +53,9 @@ const over=(s)=>{const bad=[];Object.keys(s.dc82||{}).forEach(id=>{const L=s.dc8
 {const s=load('lamborghini-1980-04');const O=serOver82(s,1980);ok(serCap82(s)===5&&O&&O.W.length>5,'апрель 1980: записано серий '+(O?O.W.length:0)+', предел ступени — '+serCap82(s));const K=serKeep82(s,O);
   ok(/Оставьте 5/.test(serCard80(s)),'карточка «Серии сезона» просит выбрать, что оставить');ACT.serKeep82&&0;step();G.pending=[];ok(serOn82(G,1980).length===5&&K.every(id=>serJoined80(G,1980,id)),'после хода остались 5: '+serOn82(G,1980).map(id=>serNm82(id,1980)).join(', '));
   ok(G.log.some(l=>/Сняты с сезона 1980/.test(JSON.stringify(l))),'снятые серии — строкой в журнале');
+  ok(!K.includes('nascar')&&K.every(id=>serHasCar82(G,id,1980)),'место в отделе — серии, где есть своя машина: '+K.join(', '));
+  {const h=vRace(),shown=RACES.filter(r=>r.y===1980&&raceShown80(r,G));ok(/Не показаны этапы серий/.test(h)&&!shown.some(r=>r.ser81&&!serJoined80(G,1980,r.ser81)&&!G.raceLog.some(x=>x.key===r.key)),'в календаре нет этапов чужих серий: карточек '+shown.length);
+   ok(!/[\u3040-\u9fff]/.test(RACES.filter(r=>r.y===1980).map(r=>r.name).join()),'названия этапов без иероглифов');}
   const off=O.W.find(id=>!K.includes(id)&&SER81_DEF[id]),r=RACES.find(x=>x.ser81===off&&x.y===1980&&x.m>G.m);ok(!r||!raceEligible(r,G),'на этап снятой серии не заявиться ('+off+')');
   }
 {newGame('ford','us','T','normal');const s=G;s.y=1962;s.m=9;s.cash=1e8;s.models.forEach(m=>m.status='prod');s.rdept=0;ok(/Гоночную мастерскую/.test(ser81Do(s,'nascar',1963)),'без отдела в серию не записаться');
