@@ -344,7 +344,7 @@ function legDate(pi){return pi==null?'':`${MONTHS[pi%12]} ${Math.floor(pi/12)}`;
 function legCardHTML(L){const P=legP(L),h=PIONEERS[L.hero],pic=L.hero!=='custom'&&h&&typeof portraitHTML==='function'?portraitHTML(L.hero):'';
   return `<div class="race-item" style="margin-top:10px"><div class="row" style="align-items:flex-start;gap:10px">${pic?`<div style="width:56px;flex:none">${pic}</div>`:''}
     <div style="flex:1"><span class="mo">${esc(legWhen(L))} · ${esc(L.co||(h&&h.co)||'')}${L.easy?' · для начала':''} · уровень: ${esc((DIFFS[legDiff]||{}).name||'')}</span><h3 style="margin-top:2px">${esc(legTitle(L))}</h3>
-    <div class="small muted" style="margin-top:2px">${L.dirs.map(esc).join(' · ')} · сложность ${'●'.repeat(L.diff)}${'○'.repeat(3-L.diff)} · ${L.yrs} ${L.yrs<5?'года':'лет'}, около ${L.min} минут</div></div></div>
+    <div class="small muted" style="margin-top:2px">${L.dirs.map(esc).join(' · ')} · сложность ${'●'.repeat(L.diff)}${'○'.repeat(3-L.diff)} · ${L.yrs} ${L.yrs<5?'года':'лет'}, около ${L.min} ${word82(L.min,'минут','g')}</div></div></div>
     <p class="small" style="margin-top:6px">${esc(L.story)}</p><p class="small" style="margin-top:4px"><b>Цель:</b> ${esc(legGoalT(L.goals[0]))}.</p>
     <div class="btns" style="margin-top:6px"><button class="btn sm primary" data-act="legGo" data-id="${L.id}">Играть</button><button class="btn sm" data-act="legPass" data-id="${L.id}">Паспорт</button></div></div>`;}
 function openLeg(){const easy=LEG80.filter(L=>L.easy),rest=LEG80.filter(L=>!L.easy);

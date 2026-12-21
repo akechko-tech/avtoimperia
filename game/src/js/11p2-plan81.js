@@ -124,7 +124,7 @@ function planLagWhy81(s){const B=(s.last&&s.last.bneck)||{},L=s.last||{},cap=cap
   if(B.cap<0.97)return `не хватает мест: загрузка ${Math.round((B.load||1)*100)} % — добавьте смену или цех`;
   if(B.lab<0.97)return 'не хватает рабочих — наймите людей или включите автонайм';
   if(L.cashCut)return 'не хватает денег на детали — министерство покрывает перерасход дотацией, но выпуск урезан';
-  return `свободно ${fmtN(Math.max(0,Math.round(cap-used)))} мест — машины плана пойдут первыми со следующего месяца`;}
+  return `свободно ${fmtN(Math.max(0,Math.round(cap-used)))} ${word82(Math.max(0,Math.round(cap-used)),'мест')} — машины плана пойдут первыми со следующего месяца`;}
 /* ---------- 81.32: заграница при плане ---------- */
 const CN_US_EMBARGO81=[1950,11,1971,5];   // 17.12.1950 — 10.06.1971 (CRS; Белый дом, 1971) — research/0.81/econ/facts-volvo-china.tsv
 function planAbroadWhy81(s,c){if(!planOn(s)||c===s.country)return '';const us=c==='us'&&s.country==='cn'&&mi(s)>=mi({y:CN_US_EMBARGO81[0],m:CN_US_EMBARGO81[1]})&&mi(s)<=mi({y:CN_US_EMBARGO81[2],m:CN_US_EMBARGO81[3]});
@@ -143,7 +143,7 @@ function planNoBuy81(s){return planOn(s)?`Государственный зав�
    половине штата в месяц: план 1962 года — 84 %, выговор при свободных местах. На государственном заводе штат держат: простой
    оплачивает министерство (дотация вычитается из премии). Автонайм при плане только нанимает. */
 {const f0=step;step=function(){const s=G,keep=s&&planOn(s)&&s.staffAuto?s.workers:null;const r=f0.apply(this,arguments);
-  try{if(keep!=null&&G===s&&planOn(s)&&s.workers<keep){s.workers=keep;const P=s.plan80;if((P.wkSaid81||0)!==s.y){P.wkSaid81=s.y;addLog(`При плане рабочих не увольняют: ${fmtN(keep)} человек остаются на заводе, простой оплачивает ${planWho80(s).toLowerCase()}.`,'hist');}}}catch(e){errQuiet(e);}return r;};}
+  try{if(keep!=null&&G===s&&planOn(s)&&s.workers<keep){s.workers=keep;const P=s.plan80;if((P.wkSaid81||0)!==s.y){P.wkSaid81=s.y;addLog(`При плане рабочих не увольняют: ${fmtN(keep)} ${word82(keep,'человек')} остаются на заводе, простой оплачивает ${planWho80(s).toLowerCase()}.`,'hist');}}}catch(e){errQuiet(e);}return r;};}
 // план сдан в ноябре-декабре (свободные места идут в план первыми — 81.29): до конца года завод не стоит — министерство берёт сверх плана
 // столько, сколько успеет сделать (в 0.80 сверхплан давали, только если до конца года больше двух месяцев: в декабре 1958 года завод стоял)
 {const f0=planFollow80;planFollow80=function(s){const r=f0.apply(this,arguments);try{const P=s.plan80,C=P&&P.cur;if(!C||!C.items||C.war||s.m<=9||s.m>11)return r;

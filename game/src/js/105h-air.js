@@ -274,7 +274,7 @@ function airMonth(s,r){const A=s.air;if(!A)return;const t=tNow(s),R={rev:0,ord:0
     if(md){const n=Math.min(o.left,md.stock,need*2);if(n>0){md.stock-=n;o.left-=n;const ad=Math.min(o.advLeft||0,n*o.price*0.25);o.advLeft=(o.advLeft||0)-ad;R.ord+=n*o.price-ad;R.adv=(R.adv||0)+ad;R.ordN+=n;md.sold+=n;A.sold=(A.sold||0)+n;if(o.c===s.country)R.home=(R.home||0)+n;md.milRep=clamp((md.milRep||0)+n*0.05,-40,60);}}
     if(o.left<=0){addLog(`Контракт выполнен: ${o.who} получил ${fmtN(o.n)} «${md?md.name:'аэропланов'}».`,'good');A.fame=Math.min(100,A.fame+1);if(md)md.milRep=clamp((md.milRep||0)+3,-40,60);return false;}
     if(mi(s)>=o.due){const fine=Math.round(o.left*o.price*0.1);R.fine+=fine;if(md)md.milRep=clamp((md.milRep||0)-8,-40,60);A.fame=Math.max(0,A.fame-2);
-      addLog(`Сорван контракт: ${o.who} не получил ${fmtN(o.left)} аэропланов. Неустойка ${money(fine)}.`,'bad');return false;}
+      addLog(`Сорван контракт: ${o.who} не получил ${fmtN(o.left)} ${word82(o.left,'аэропланов','a')}. Неустойка ${money(fine)}.`,'bad');return false;}
     return true;});
   // продажи гражданским: со склада, по спросу
   act.forEach(md=>{const d=md.dem||0,want2=d+(md.queue||0)*0.5,n=Math.min(md.stock,Math.floor(want2)+(Math.random()<want2%1?1:0));md.queue=Math.max(0,Math.min((md.queue||0)*0.5+d-n,d*2));
@@ -364,7 +364,7 @@ function airCheck(s){const A=s.air;if(!A||!A.lv||s.pending.length)return;const t
         text:`«${best.md.name}» уже знают в войсках: ${war?'фронт просит ещё, и министерство заказывает без нового конкурса':'министерство продлевает заказ без нового конкурса'}. «${best.md.name}» — ${best.q>=1.05?'лучше':best.q>=0.95?'не хуже':'чуть хуже'} ${airRefEntry(best.md.role,t)[1]}. Цена — расходы завода и пятая часть сверху.\nВ авиацехе места на ${fmtN(Math.round(airCapUnits(s,best.md)))} таких аэропланов в месяц. Не успеете — неустойка десятая часть цены.${war?` Четверть суммы (${money(Math.round(best.n*best.price*0.25))}) министерство платит вперёд — на ангары и мастеров.`:''}`,
         choices:[['Подписать','air:sign'],['Отказаться','air:nosign']]},true);return;}
     if(trial){const ev=airTrialNew(s,trial.role,trial.c,trial.n,trial.months,war);if(ev){const who=airMinistry(trial.c,t,trial.role),R=AIR_ROLES[trial.role],F=airEvField(s,ev);
-      pushEvent({own:1,noArt:1,kicker:war?'Военный конкурс':'Конкурс министерства',title:`${who} объявляет конкурс: ${R.n.toLowerCase()}`,deck:`победителю — заказ на ${fmtN(trial.n)} машин, второму — на ${fmtN(Math.round(trial.n*0.4))}`,
+      pushEvent({own:1,noArt:1,kicker:war?'Военный конкурс':'Конкурс министерства',title:`${who} объявляет конкурс: ${R.n.toLowerCase()}`,deck:`победителю — заказ на ${fmtN(trial.n)} ${word82(trial.n,'машин','a')}, второму — на ${fmtN(Math.round(trial.n*0.4))}`,
         text:`${who} ${war?'срочно ищет':'выбирает'} ${R.n.toLowerCase()} для своих отрядов и устраивает сравнительные испытания в ${MONTHS_P[ev.m]}: подъём на высоту на время, скорость на базе, посадка в круг у трибун. Комиссия ставит оценку каждой машине.\nУчастники: ${F.map(x=>`${x.n} (${x.plane})`).join(', ')} — и вы, если заявите облетанный аэроплан на вкладке «Гонки». Лететь можно самому или доверить лётчику.\n${R.d}`,
         choices:[['К конкурсу','air:ev:'+ev.key],['Позже','ok']]},true);return;}}
     // в войну: если своих годных аэропланов нет — строить чужие по лицензии

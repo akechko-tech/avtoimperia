@@ -56,10 +56,10 @@ function arCollect(s,R){if(!(DIF().ar??1)||s.plan80){/* 0.80 (8.48): при пл
 // Цех строится 6–12 месяцев: чем больше расширение, тем дольше
 function capMonths(s,n){return Math.max(1,Math.round(clamp(6+6*n/Math.max(1,s.cap),6,12)*(DIF().build??1)));}
 function capOrder(s,n,quiet){n=Math.max(1,Math.round(n));const c=n*capUnitCost(s);if(noPay(s,c))return false;s.cash-=c;s.plantVal+=c;const left=capMonths(s,n);
-  (s.capBuild=s.capBuild||[]).push({units:n,left,t:left});if(!quiet)addLog(`Заложен новый цех: +${fmtN(n)} мест, ${money(c)}. Стройка — ${left} мес.`);return true;}
+  (s.capBuild=s.capBuild||[]).push({units:n,left,t:left});if(!quiet)addLog(`Заложен новый цех: +${fmtN(n)} ${word82(n,'мест')}, ${money(c)}. Стройка — ${left} мес.`);return true;}
 function whMonths(s){return Math.max(1,Math.round(2*(DIF().build??1)));}
 function whOrder(s,n,quiet){n=Math.max(1,Math.round(n));const c=n*whUnitCost(s);if(noPay(s,c))return false;s.cash-=c;s.plantVal+=c;(s.whBuild=s.whBuild||[]).push({units:n,left:whMonths(s)});
-  if(!quiet)addLog(`Строится склад на ${fmtN(n)} машин (${money(c)}), ${whMonths(s)} мес.`);return true;}
+  if(!quiet)addLog(`Строится склад на ${fmtN(n)} ${word82(n,'машин','a')} (${money(c)}), ${whMonths(s)} мес.`);return true;}
 // Движущийся конвейер ставят в работающем цеху: пока идёт перестройка, выпуск ниже на четверть
 function convRebuild(s){return !!(s.techBuild&&s.techBuild.k==='line'&&techLv(s,'line')===1);}
 

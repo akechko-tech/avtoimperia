@@ -146,7 +146,7 @@ function w2End(s,p){const had=s.w2sh||0,ret=had>0?Math.round(capEff(s)*had):0;s.
   s.w2demob=mi(s)+3;s.w2ret={m:mi(s),n:ret,sh:had,w:s.workers||0};
   const us=s.country==='us'?' В Америке за две недели после победы над Японией отменили сотни военных контрактов — работу потеряли почти два миллиона человек.':'';
   w2Ev(s,{title:'Конец военных заказов',deck:'Цеха возвращаются к мирному выпуску',text:(p.endT||'Война кончилась, военные заказы сворачивают.')
-    +(ret>0?`\nАрмии «${s.company}» отдавала ${w2Pct(had)} цехов — ${fmtN(ret)} мест на линии. Они снова ваши: мощность завода никуда не делась, но загрузить её теперь должны покупатели.`:'')
+    +(ret>0?`\nАрмии «${s.company}» отдавала ${w2Pct(had)} цехов — ${fmtN(ret)} ${word82(ret,'мест')} на линии. Они снова ваши: мощность завода никуда не делась, но загрузить её теперь должны покупатели.`:'')
     +(had>=0.5?`\nНа перестройку цехов уйдёт три месяца: до ${w2MonG(s.w2tool)} завод даёт около 60% мощности.`:'')
     +`\nЛюдей, нанятых под военные заказы, отпускают сразу.${us}${s.staffAuto?' Рабочих у вас набирают по плану — лишних рассчитают в этом же месяце.':` Рабочих вы ведёте вручную: сейчас их ${fmtN(s.workers||0)} — сократите их на «Заводе», иначе платить придётся всем.`}`});}
 function w2MonG(m){const y=1895+Math.floor(m/12);return MONTHS_G[((m%12)+12)%12]+' '+y+' года';}
@@ -154,7 +154,7 @@ function w2MonG(m){const y=1895+Math.floor(m/12);return MONTHS_G[((m%12)+12)%12]
 function w2PeaceHTML(s){const R=s.w2ret;if(!R||mi(s)-R.m>=6)return '';const tool=(s.w2tool||0)>mi(s),cap=Math.round(capEff(s)),full=tool?Math.round(cap/0.6):cap,L=s.last||{};
   const util=typeof capUtil==='function'?capUtil(s):0;
   return `<section class="card" id="sec-mil"><div class="row"><h2>Возврат к мирному выпуску</h2><span class="pill ${tool?'warn':'good'}">${tool?'перестройка':'цеха ваши'}</span></div>
-    <p class="small" style="margin-top:4px">Военные заказы кончились.${R.n>0?` Армии были отданы ${w2Pct(R.sh)} цехов — <b>${fmtN(R.n)}</b> мест на линии; они вернулись мирному выпуску.`:' Все цеха снова работают на покупателей.'}</p>
+    <p class="small" style="margin-top:4px">Военные заказы кончились.${R.n>0?` Армии были отданы ${w2Pct(R.sh)} цехов — <b>${fmtN(R.n)}</b> ${word82(R.n,'мест')} на линии; они вернулись мирному выпуску.`:' Все цеха снова работают на покупателей.'}</p>
     <div class="meta" style="margin-top:6px"><div>Мощность сейчас<b>${fmtN(cap)}</b><small>${tool?`перестройка — до ${w2MonG(s.w2tool)}`:'мест на линии в месяц'}</small></div>${tool?`<div>После перестройки<b>${fmtN(full)}</b><small>вся мощность</small></div>`:''}<div>Загрузка<b>${Math.round(util*100)}%</b><small>в прошлом месяце; покупатели возвращаются постепенно</small></div></div>
     <p class="small muted" style="margin-top:6px">Мощность никуда не делась — пропал заказчик, который забирал всё, что сделано. Теперь завод делает столько, сколько купят. ${s.staffAuto?'Лишних рабочих рассчитали сразу; когда спрос вернётся, их наймут снова.':`<b class="warn">Рабочих вы ведёте вручную: их ${fmtN(s.workers||0)}.</b> Сократите их или включите набор «по плану» — иначе зарплата съест кассу.`} Цеха продавать не спешите: содержание пустого цеха стоит мало, а строить заново дорого.</p></section>`;}
 function w2Check(s){if(!s||s.y<1930)return;const W=w2Of(s),t=w2T(s);s.w2seen=s.w2seen||{};const S=s.w2seen[s.country]=s.w2seen[s.country]||{};
@@ -175,7 +175,7 @@ function w2Check(s){if(!s||s.y<1930)return;const W=w2Of(s),t=w2T(s);s.w2seen=s.w
 // налёт: потеряны цеха (и часть склада); восстановить сразу — половина цены нового цеха, полгода
 function w2Raid(s,R){if(!(s.cap>0))return;const k=R.k*(s.w2disp?0.5:1),lost=Math.max(1,Math.round(s.cap*k));s.cap=Math.max(1,s.cap-lost);s.plantVal=Math.round((s.plantVal||0)*(1-k));
   let st=0;(s.models||[]).forEach(m=>{const n=Math.floor((m.stock||0)*k*0.5);if(n>0){m.stock-=n;st+=n;}});s.w2lost=lost;const c=Math.round(lost*capUnitCost(s)*0.5/100)*100;
-  w2Ev(s,{title:R.title,deck:R.deck,sad:1,text:`${R.text}\nБомбы попали и в цеха «${s.company}»: потеряно ${fmtN(lost)} мест на линии${st?`, на складе сгорели ${fmtN(st)} машин`:''}${s.w2disp?' — рассредоточенный завод отделался вдвое меньшим уроном':''}. Восстанавливать сразу — ${money(c)} и полгода работы; можно и подождать конца войны.`},[['Восстанавливать сразу','w2:fix'],['Подождать','ok']]);}
+  w2Ev(s,{title:R.title,deck:R.deck,sad:1,text:`${R.text}\nБомбы попали и в цеха «${s.company}»: потеряно ${fmtN(lost)} ${word82(lost,'мест')} на линии${st?`, на складе сгорели ${fmtN(st)} ${word82(st,'машин')}`:''}${s.w2disp?' — рассредоточенный завод отделался вдвое меньшим уроном':''}. Восстанавливать сразу — ${money(c)} и полгода работы; можно и подождать конца войны.`},[['Восстанавливать сразу','w2:fix'],['Подождать','ok']]);}
 /* ---------- после войны: Германия и Япония ---------- */
 function w2Order(s,n,mo,who,id){const md=(s.models||[]).filter(m=>m.status==='prod'&&isTruck(m)&&!(typeof trMil==='function'&&trMil(m))).sort((a,b)=>(b.vol||0)-(a.vol||0))[0];
   if(!md)return null;s.orders=s.orders||[];s.orders.push({id:'w2-'+id,md:md.id,n,left:n,price:md.price,due:mi(s)+mo,who,start:mi(s)});return md;}
@@ -194,7 +194,7 @@ const W2_EV={
 function w2Resolve(s,key){
   if(/^w2:sh:/.test(key)){const v=clamp(+key.slice(6)||0,0,1);s.w2sh=v;s.military=v>0;s.pending.shift();addLog(v>0?`Военные заказы: ${w2Pct(v)} цехов «${s.company}» работают на армию.`:`«${s.company}» не берёт военных заказов.`);save();render();return true;}
   if(key==='w2:disp'){const c=Math.round((s.plantVal||0)*0.03/100)*100;s.cash-=c;s.w2disp=1;s.pending.shift();addLog(`Цеха «${s.company}» рассредоточены по округе (${money(c)}).`);save();render();return true;}
-  if(key==='w2:fix'){const n=s.w2lost||0,c=Math.round(n*capUnitCost(s)*0.5/100)*100;if(n>0){s.cash-=c;s.plantVal+=c;(s.capBuild=s.capBuild||[]).push({units:n,left:6,t:6});addLog(`Восстановление цехов после налёта: +${fmtN(n)} мест через полгода, ${money(c)}.`);}s.w2lost=0;s.pending.shift();save();render();return true;}
+  if(key==='w2:fix'){const n=s.w2lost||0,c=Math.round(n*capUnitCost(s)*0.5/100)*100;if(n>0){s.cash-=c;s.plantVal+=c;(s.capBuild=s.capBuild||[]).push({units:n,left:6,t:6});addLog(`Восстановление цехов после налёта: +${fmtN(n)} ${word82(n,'мест')} через полгода, ${money(c)}.`);}s.w2lost=0;s.pending.shift();save();render();return true;}
   if(key==='w2:dm'){const v=Math.round(Math.max(0,s.cash)*0.8/100)*100;s.cash-=v;s.w2mat=(s.w2mat||0)+v;s.pending.shift();if(v>0)addLog(`«${s.company}» закупила сталь и детали впрок на ${money(v)}.`);save();render();return true;}
   return false;}
 // запас стали и деталей, купленный до денежной реформы: каждый месяц покрывает до половины материалов

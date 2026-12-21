@@ -72,7 +72,7 @@ function cGo80(s,c,goal){const nm=COUNTRIES[c].name;
   if(c===s.country){const Q=homeGo80(s,goal==='profit'?'profit':'sales');if(!Q)return false;
     logTo80(s,`${nm}: ${goal==='profit'?'цены на наибольшую прибыль':'цены на наибольшую долю'} дома — изменено ${Q.n} ${plural(Q.n,'модель','модели','моделей')}; цены за границей прежние.`);return true;}
   const B=cBest80(s,c,goal);if(!B)return false;s.pmk=s.pmk||{};if(Math.abs(B.k-1)<1e-6)delete s.pmk[c];else s.pmk[c]=B.k;
-  logTo80(s,`${nm}: цена — ${pmkLab80(B.k)} к цене дома (${goal==='profit'?'наибольшая прибыль':'наибольшая доля без убытка'}): ≈ ${fmtD(B.F.n)} машин в месяц.`);return true;}
+  logTo80(s,`${nm}: цена — ${pmkLab80(B.k)} к цене дома (${goal==='profit'?'наибольшая прибыль':'наибольшая доля без убытка'}): ≈ ${fmtD(B.F.n)} ${word82(B.F.n,'машин','n',1)} в месяц.`);return true;}
 // каждый месяц: «Держать 59 %»
 function cHoldTick80(s){if(!s.hold80)return;for(const c in s.hold80){const sh=cShare80(s,c);if(!(sh>0))continue;const up=sh>0.59?1.03:sh<0.55?0.98:1;if(up===1)continue;
   if(c===s.country){const prev={};(s.models||[]).forEach(m=>{if(m.status!=='prod')return;prev[m.id]=m.price;const p=Math.round(m.price*up/5)*5;m.price=Math.max(priceFloor(m,s),p);});homeShift80(s,prev);}

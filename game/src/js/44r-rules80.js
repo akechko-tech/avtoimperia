@@ -24,7 +24,7 @@ function admitHTML80(s,rc){try{if(!s||!rc||rc.match||rc.dx||s.mode==='racer')ret
     if(typeof formulaRace==='function'&&formulaRace(rc)){const F=formulaAt(rc.y),car=formulaCar(s,rc.y);
       return `<p class="small ${car?'good':'warn'}" style="margin-top:6px">${car?`✓ допуск: ваша ${esc(formulaName(s,F))} — по формуле ${esc(F.d||'')}`:`Допуск — только формульная машина (${esc(F.d||'')}): проект КБ «Гонки» → «Формульная машина»`}</p>`;}
     if(H){const L=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&raceKindOk(m)),best=L.slice().sort((a,b)=>(b.made||0)-(a.made||0))[0],ok=L.filter(m=>homolOk80(m,rc));
-      return `<p class="small ${ok.length?'good':'warn'}" style="margin-top:6px">${ok.length?`✓ допуск (${esc(H.grp)}, от ${fmtN(H.n)} машин): ${ok.slice(0,3).map(m=>'«'+esc(m.name)+'»').join(', ')}`:`Нужна омологация (${esc(H.grp)}): выпущено ${fmtN(best?best.made||0:0)} из ${fmtN(H.n)}${best?` у «${esc(best.name)}»`:''} — серийных машин не хватает`}</p>`;}
+      return `<p class="small ${ok.length?'good':'warn'}" style="margin-top:6px">${ok.length?`✓ допуск (${esc(H.grp)}, от ${fmtN(H.n)} ${word82(H.n,'машин','g')}): ${ok.slice(0,3).map(m=>'«'+esc(m.name)+'»').join(', ')}`:`Нужна омологация (${esc(H.grp)}): выпущено ${fmtN(best?best.made||0:0)} из ${fmtN(H.n)}${best?` у «${esc(best.name)}»`:''} — серийных машин не хватает`}</p>`;}
     const g=gpOldRule80(rc);if(g)return `<p class="small muted" style="margin-top:6px">Формула Гран-при ${rc.y} года: ${esc(g)}.</p>`;
     return '';}catch(e){errQuiet(e);return '';}}
 {const f0=scnSetupHTML;scnSetupHTML=function(rc){const h=f0.apply(this,arguments);try{return admitHTML80(G,rc)+h;}catch(e){errQuiet(e);return h;}};}
@@ -32,4 +32,4 @@ function admitHTML80(s,rc){try{if(!s||!rc||rc.match||rc.dx||s.mode==='racer')ret
 {const f0=adviceList;adviceList=function(s){const T=f0.apply(this,arguments);try{if(!s.over&&s.mode!=='racer'&&!s.plan80&&(s.rdept||0)>=1){const now=mi(s);
       const rc=RACES.find(r=>{const t=(r.y-1895)*12+r.m;return t>now&&t<=now+6&&homolNeed80(r);});
       if(rc){const H=homolNeed80(rc),L=s.models.filter(m=>m.status==='prod'&&!isMoto(m)&&raceKindOk(m));if(L.length&&!L.some(m=>homolOk80(m,rc))){const b=L.sort((a,b)=>(b.made||0)-(a.made||0))[0];
-          T.push({p:26,icon:'🏁',text:`«${rc.name}» (${raceDay80(rc)}): допуск — омологация, ${H.grp}, от ${fmtN(H.n)} машин. У «${b.name}» выпущено ${fmtN(b.made||0)} — не хватает ${fmtN(H.n-(b.made||0))}.`,btn:null,run:null,tab:'race'});T.sort((a,b)=>b.p-a.p);}}}}catch(e){errQuiet(e);}return T;};adviceList.orig=f0.orig||f0;}
+          T.push({p:26,icon:'🏁',text:`«${rc.name}» (${raceDay80(rc)}): допуск — омологация, ${H.grp}, от ${fmtN(H.n)} ${word82(H.n,'машин','g')}. У «${b.name}» выпущено ${fmtN(b.made||0)} — не хватает ${fmtN(H.n-(b.made||0))}.`,btn:null,run:null,tab:'race'});T.sort((a,b)=>b.p-a.p);}}}}catch(e){errQuiet(e);}return T;};adviceList.orig=f0.orig||f0;}

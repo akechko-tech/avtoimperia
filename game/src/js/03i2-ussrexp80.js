@@ -19,5 +19,5 @@ function ussrExpMonth80(s){if(!s||s.country!=='ru'||!s.plan80||s.y<1960||s.over)
   const n=Math.min(Math.round(made*0.4),Math.round(ussrExpY80(py)/12*sh));if(n<=0)return;
   const E=s.uexp80=s.uexp80||{};E[py]=(E[py]||0)+n;
   if(!s.uexpFirst80){s.uexpFirst80=py;try{pushEvent({own:1,noArt:1,kicker:'Внешняя торговля',title:`«${s.company}» — на вывоз`,deck:`${MONTHS[(s.m+11)%12]} ${py}`,text:`«Автоэкспорт» забирает часть выпуска «${s.company}» за границу — за валюту. В ${py} году СССР вывозит около ${fmtN(Math.round(ussrExpY80(py)/1000)*1000)} легковых машин: в соцстраны, Финляндию, Бельгию, Британию, Швецию.`,choices:[['Хорошо','ok']]});}catch(e){errQuiet(e);}}
-  if(s.m===0&&E[py])addLog(`«Автоэкспорт»: за ${py} год вывезено ${fmtN(E[py])} машин «${s.company}» — из ${fmtN(Math.round(ussrExpY80(py)))} советских легковых на вывоз.`,'good');}
+  if(s.m===0&&E[py])addLog(`«Автоэкспорт»: за ${py} год вывезено ${fmtN(E[py])} ${word82(E[py],'машин')} «${s.company}» — из ${fmtN(Math.round(ussrExpY80(py)))} советских легковых на вывоз.`,'good');}
 {const f0=startFundsMonth;startFundsMonth=function(s){f0(s);try{ussrExpMonth80(s);}catch(e){errNote(e,'вывоз из СССР');}};}

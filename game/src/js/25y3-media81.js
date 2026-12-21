@@ -53,7 +53,7 @@ const PLAN81_MUS={cn:'m80_cn_lianhuan'};
 {const f0=paperHTML;paperHTML=function(o,s){let h=f0.apply(this,arguments);try{if(o&&o.plan81){const M=PLAN81_MAST[o.plan81.c]||[MAST[s.country][0],''];
     h=h.replace(/<h1 class="p-mast[^"]*">[^<]*<\/h1>/,`<h1 class="p-mast" style="color:#b3141c">${esc(M[0])}</h1>${M[1]?`<div class="small" style="text-align:center;color:#b3141c;letter-spacing:.04em">${esc(M[1])}</div>`:''}`)
      .replace('<h2 class="p-head">',`<h2 class="p-head" style="color:#b3141c">`)
-     .replace('<div class="p-cols">',`<div style="margin:6px 0;padding:6px 8px;border:2px solid #b3141c;text-align:center"><b style="color:#b3141c;font-size:20px">${fmtN(o.plan81.done||0)}</b> машин сдано · план — ${fmtN(o.plan81.n||0)} · <b style="color:#b3141c">${o.plan81.n?Math.round((o.plan81.done||0)/o.plan81.n*100):100} %</b></div><div class="p-cols">`);
+     .replace('<div class="p-cols">',`<div style="margin:6px 0;padding:6px 8px;border:2px solid #b3141c;text-align:center"><b style="color:#b3141c;font-size:20px">${fmtN(o.plan81.done||0)}</b> ${word82(o.plan81.done||0,'машин')} сдано · план — ${fmtN(o.plan81.n||0)} · <b style="color:#b3141c">${o.plan81.n?Math.round((o.plan81.done||0)/o.plan81.n*100):100} %</b></div><div class="p-cols">`);
     if(!o.played81){o.played81=1;plan81Music(o.plan81.c);}}}catch(e){errQuiet(e);}return h;};}
 function plan81Music(c){try{if(typeof auCueSrc!=='function'||!AU||!AU.on||!AU.on.music)return;let id=PLAN81_MUS[c];const L=typeof musAll==='function'?musAll():[];
     let t=id?L.find(x=>x.id===id):null;if(!t)t=L.find(x=>x.c===c&&x.kind==='rec'&&!(typeof mus80Held==='function'&&mus80Held(x.id)));if(t&&t.src)auCueSrc('plan81',t.src,0.6,null,75,2);}catch(e){errQuiet(e);}}

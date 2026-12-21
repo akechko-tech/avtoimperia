@@ -66,8 +66,8 @@ function firmsPeople(s,r){if(s.m!==10||DIF().simple||s.mode==='racer'||s.over||s
   D.sort((a,b)=>((cnt[b.n]||0)-(cnt[a.n]||0))||(b.sk-a.sk));const d=D[0];
   const T=RACE_TEAMS.filter(x=>x.from<=s.y&&x.to>=s.y&&!pkIs(x,s)).sort((a,b)=>b.str-a.str).slice(0,3),tm=T.length?T[Math.floor(maRnd('star2|'+s.y)*T.length)]:{n:'соперники'};
   const cost=Math.round(driverSalary(d,s)*12/10)*10;s.poachStarT=t;s.poachNow={id:d.id,team:tm.n,cost};
-  pushEvent({kicker:'Команда',title:`${tm.n} зовёт к себе ${d.n}`,deck:`вы выиграли ${W.length} из ${Y.length} гонок года — соперники отвечают`,img:IMG[DRIVER_WIKI[d.id]]?DRIVER_WIKI[d.id]:'',imgCap:d.n,
-    text:`Вы выиграли ${W.length} из ${Y.length} гонок сезона, и команда ${tm.n} решила не догонять вашу машину, а купить вашего гонщика: ${d.n} предложили контракт вдвое дороже.\nУдержать его можно прибавкой и премией — ${money(cost)} сразу. Иначе в следующем сезоне он выйдет на старт против вас.`,
+  pushEvent({kicker:'Команда',title:`${tm.n} зовёт к себе ${d.n}`,deck:`вы выиграли ${W.length} из ${Y.length} ${word82(Y.length,'гонок','g')} года — соперники отвечают`,img:IMG[DRIVER_WIKI[d.id]]?DRIVER_WIKI[d.id]:'',imgCap:d.n,
+    text:`Вы выиграли ${W.length} из ${Y.length} ${word82(Y.length,'гонок','g')} сезона, и команда ${tm.n} решила не догонять вашу машину, а купить вашего гонщика: ${d.n} предложили контракт вдвое дороже.\nУдержать его можно прибавкой и премией — ${money(cost)} сразу. Иначе в следующем сезоне он выйдет на старт против вас.`,
     choices:[[`Удержать: ${money(cost)}`,'poachKeep'],['Отпустить','poachLet']]},false);}
 /* ---------- карточка фирмы: группа, обида, кнопка ---------- */
 function firmCardExtra(s,F,I,L,mo){const O=firmOwner(s,F);if(O)L.push(`Принадлежит <b>${esc(firmName(s,O))}</b> с ${Math.floor(1895+(F.ownT||0)/12)} года: за ней касса хозяина`);

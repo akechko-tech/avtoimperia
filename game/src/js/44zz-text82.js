@@ -91,3 +91,8 @@ function entryBack82(s,rc){const E=s&&s.ent82;if(!E)return 0;delete s.ent82;if(E
 {const f0=raceResults;raceResults=function(rc){const r=f0.apply(this,arguments);try{if(G&&G.ent82&&rc&&G.ent82.key===rc.key)delete G.ent82;}catch(e){errQuiet(e);}return r;};}
 // хозяин в списках гонщиков и в протоколе — тот, кто во главе фирмы в этом году (82.37 п. 1)
 {const f0=meName;meName=function(s){try{if(s&&!s.racer&&s.succ80&&s.succ80.name)return s.succ80.name;}catch(e){errQuiet(e);}return f0.apply(this,arguments);};}
+/* ---------- типографика показа: окна, газета, сообщения, журнал (01z-gram80.js, typo82; вкладки — 30-views.js) ---------- */
+{const f0=openSheet;openSheet=function(h){if(arguments.length)arguments[0]=typo82(h);return f0.apply(this,arguments);};}
+{const f0=paperHTML;paperHTML=function(){return typo82(f0.apply(this,arguments));};}
+{const f0=toast;toast=function(m){return f0.call(this,typo82(m));};}
+{const f0=addLog;addLog=function(t,k){return f0.call(this,typeof t==='string'?dots82(t):t,k);};}

@@ -20,7 +20,7 @@ function sagaYearVol80(s){return Math.max(s.peakLast||0,s.m>=6?(s.yearSold||0)*1
   return c0.apply(this,arguments);};}
 // подсказка в карточке фильма
 {const h0=sagaWaitHint;sagaWaitHint=function(s,ch){const W=sagaWhen(ch).filter(w=>!sagaCond(s,w));
-  for(const w of W){const m=/^vol:(\d{4})$/.exec(w);if(m){const v=sagaTwinVol80(s,+m[1]);if(v>0)return `откроется, когда завод дорастёт до ${fmtN(Math.round(0.6*v/10)*10)} машин в год (сейчас ${fmtN(Math.round(sagaYearVol80(s)))})`;}
+  for(const w of W){const m=/^vol:(\d{4})$/.exec(w);if(m){const v=sagaTwinVol80(s,+m[1]);if(v>0)return `откроется, когда завод дорастёт до ${fmtN(Math.round(0.6*v/10)*10)} ${word82(Math.round(0.6*v/10)*10,'машин','g')} в год (сейчас ${fmtN(Math.round(sagaYearVol80(s)))})`;}
     if(w==='mil')return 'откроется, когда получите военный заказ';if(w==='airRace')return 'откроется после первого авиасостязания';}
   return h0.apply(this,arguments);};}
 // условие из таблицы — вместо календарного

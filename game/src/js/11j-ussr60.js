@@ -21,7 +21,7 @@ function suPlan(s){const P=s.models.filter(m=>m.status==='prod'),L=P.filter(m=>!
   const wsh=w2Share(s)||0;if(wsh>=0.99){s.soviet.cur={y:s.y,n:0,war:1};addLog(`План ${s.y} года: весь завод «${s.company}» работает на оборону — задание наркомата и есть военный заказ.`,'hist');return;}
   const war=wsh>0,k=suK(s.y)*(war?0.3:1),n=Math.max(10,Math.round(capEff(s)*12*k*(isTruck(md)?1:0.7)/5)*5),price=Math.round(unitCost(md,s)*1.1/10)*10,id='plan-'+s.y;
   s.orders=s.orders||[];s.orders.push({id,md:md.id,n,left:n,price,due:mi(s)+11,who:`${suWho(s.y)} (план ${s.y} года)`,start:mi(s)});s.soviet.cur={y:s.y,n,price};
-  addLog(`План ${s.y} года: ${suWho(s.y)} заказал ${fmtN(n)} машин «${md.name}» по ${money(price)}.`,'good');}
+  addLog(`План ${s.y} года: ${suWho(s.y)} заказал ${fmtN(n)} ${word82(n,'машин','a')} «${md.name}» по ${money(price)}.`,'good');}
 function suWho(y){return y<1932?'ВСНХ':y<1939?'Наркомтяжпром':y<1946?'Наркомат среднего машиностроения':y<1957?'Министерство автомобильной промышленности':y<1965?'Совнархоз':'Министерство автомобильной промышленности'}
 // итог плана — по заказу главка (13-turn.js вызывает при выполнении и при срыве)
 function suPlanDone(s,o){if(!s.soviet||!/^plan-\d{4}$/.test(String(o.id)))return;const y=+String(o.id).slice(5);(s.soviet.res=s.soviet.res||{})[y]={n:o.n,done:o.n-Math.max(0,o.left)};}
@@ -29,7 +29,7 @@ function suYear(s){const y=s.y-1,R=(s.soviet.res||{})[y];if(!R||s.soviet.judged=
   // 0.60, этап 11: в год эвакуации план пересматривают — выговора нет (по истории задания 1941 года переписывали после июня)
   if(s.suEvacY===y&&f<1){addLog(`План ${y} года пересмотрен: завод эвакуирован, выполнено ${Math.round(f*100)}% прежнего задания.`,'hist');return;}
   if(f>=1){const b=Math.round(R.n*(C.price||0)*0.05/100)*100;s.cash+=b;s.rep=clamp(s.rep+3,0,100);s.soviet.warn=0;
-    pushEvent({kicker:'План',own:1,noArt:1,title:`План ${y} года выполнен`,deck:`${fmtN(R.done)} машин из ${fmtN(R.n)}`,text:`Завод получил премию — ${money(b)}, директора хвалят в газете. Следующее задание будет таким же напряжённым.`});return;}
+    pushEvent({kicker:'План',own:1,noArt:1,title:`План ${y} года выполнен`,deck:`${fmtN(R.done)} ${word82(R.done,'машин')} из ${fmtN(R.n)}`,text:`Завод получил премию — ${money(b)}, директора хвалят в газете. Следующее задание будет таким же напряжённым.`});return;}
   if(f>=0.9){s.soviet.warn=0;addLog(`План ${y} года выполнен на ${Math.round(f*100)}%: без премии, но и без выговора.`);return;}
   s.soviet.warn=(s.soviet.warn||0)+1;s.rep=clamp(s.rep-3,0,100);
   if(s.soviet.warn>=2){s.over=true;s.suOver=1;pushEvent({kicker:'План',own:1,noArt:1,sad:1,title:'Директор снят с должности',deck:`План ${y} года — ${Math.round(f*100)}%, второй год подряд`,text:`Два года подряд завод «${s.company}» не дал и девяти десятых плана. Наркомат снимает директора.\nПартия окончена.`});return;}
