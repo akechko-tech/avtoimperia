@@ -77,3 +77,15 @@ OWN_MEAS.e.push(['мощность',x=>typeof G!=='undefined'&&G&&G.y>=AGE82.y0?
 const HPCAP82={};
 function hpCap82(t){const y=Math.floor(t);if(HPCAP82[y])return HPCAP82[y];let m=0;ENGINES.forEach(e=>{if(!e.moto&&!e.own&&!e.heavy&&!e.race&&!e.tri81&&(e.y||1895)<=y+10)m=Math.max(m,e.hp);});return HPCAP82[y]=Math.round(m*1.05);}
 {const f0=engineHp;engineHp=function(e,md){const h=f0.apply(this,arguments);if(!e||e.moto||e.heavy||!(h>0)||typeof G==='undefined'||!G||!(G.y>=AGE82.y0))return h;if(!(e.own||h>e.hp))return h;const c=hpCap82(yf(G));return h>c?Math.max(c,Math.min(h,e.own?0:e.hp)):h;};}
+/* ---------- тяжёлый грузовик: детали ----------
+   Замер бота «Ламборгини» 1963–1980 (помощник): к 1980 году малая фирма богатела не на машинах, а на седельных тягачах — 4–5 тыс. в год по $19 тыс. при
+   себестоимости $5–8 тыс. Тягач в игре собирался из легковых и средних узлов: детали — 33–36 % цены (1979–1990), у массовой легковой — 60–80 %.
+   Теперь у машин от 12 тонн груза детали не дешевле 58 % обычной цены такого грузовика (мосты, рама, дизель, шины — покупные). С 1961 года, входит до 1966-го.
+   Доля — оценка: валовая прибыль изготовителей тяжёлых грузовиков — 10–20 % выручки. */
+const HEAVY82={pay:12,k:.58,k1:.5};   // лёгкие и средние грузовики и фургоны — не дешевле половины обычной цены: четырёхтонка на узлах 1950 года в 1980-м обходилась в 17 % цены
+{const f0=matCost;matCost=function(md,s){const v=f0.apply(this,arguments);try{const b=md&&byId(BODIES,md.b);if(!b||!b.truck||!(b.pay>0)||md.ai||!['truck','van','dump','tank','mail','refuse'].includes(bodyKind(b)))return v;s=s||G;const t=yf(s);if(t<=AGE82.y0)return v;const f=clamp((t-AGE82.y0)/AGE82.rampY,0,1)*ageIn82(s),lo=(b.pay>=HEAVY82.pay?HEAVY82.k:HEAVY82.k1)*prefP('truck',s.country,s)*payK(md);return v<lo?v+(lo-v)*f:v;}catch(e){errQuiet(e);return v;}};}
+/* ---------- заказы выставки — по спросу и цене ----------
+   Тот же замер: 60 % выручки давали «Покупатели выставки» — по 1 300–1 800 грузовиков с каждого салона по любой цене: число заказов считалось от
+   размера рынка страны, а цена в нём не участвовала. Теперь салон показывает машину всем покупателям страны: заказов — не больше их месячного спроса
+   по нынешней цене (при полной сети дилеров) × размер стенда и вес салона. С 1946 года. */
+function showDem82(s,md,c,fx,w){try{if(yf(s)<1946)return 1e9;const D=mkCountry(c,s,[md],null,null,1).by[md.id]||0;return Math.max(1,Math.round(D*.6*(fx||1)*(w||3)/3));}catch(e){errQuiet(e);return 1e9;}}

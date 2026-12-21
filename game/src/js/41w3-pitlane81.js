@@ -88,7 +88,10 @@ function plBuild81(trk){trk.pl=null;if(!trk.pit||!trk.closed)return;const W=trk.
   trk.pl=P;}
 {const f0=pitLaneBuild;pitLaneBuild=function(trk){const r=f0.apply(this,arguments);try{plBuild81(trk);}catch(e){errQuiet(e);trk.pl=null;}return r;};}
 // команда машины: ваши машины — одна команда; частники — каждый сам по себе
-function plTeam81(c){return c.you?'@you':c.priv?'p'+c.num:(c.name||c.label||'n'+c.num);}
+// 0.82: марка — не всегда одна команда: на «Инди» 1974 года пять Eagle — пять разных владельцев (поле по протоколу); у одного бокса они
+// запирали друг друга. Бокс — не больше чем на две машины марки.
+function plTeam81(c){if(c.you)return '@you';if(c.priv)return 'p'+c.num;const n=c.name||c.label||'n'+c.num;if(c.plk82&&c.plk82.R===R)return c.plk82.k;
+  const L=R&&R.cars?R.cars.filter(x=>!x.you&&!x.priv&&(x.name||x.label||'n'+x.num)===n).sort((a,b)=>a.num-b.num):[],k=L.length>2?n+'#'+Math.floor(Math.max(0,L.indexOf(c))/2):n;c.plk82={R,k};return k;}
 // боксы раздаются по месту на старте (порядок машин в гонке), лучшая команда — ближе к выезду
 function plAlloc81(T){const P=T.pl;if(P.alloc&&P.allocN===R.cars.length)return P.alloc;const keys=[];for(const c of R.cars){const k=plTeam81(c);if(keys.indexOf(k)<0)keys.push(k);}
   const span=P.sB1-P.sB0,N=Math.max(1,keys.length);let sl=P.slot;if(sl*N>span)sl=Math.max(6,span/N);const cap=Math.max(1,Math.floor(span/sl));

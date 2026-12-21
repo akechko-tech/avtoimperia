@@ -34,4 +34,15 @@ const race=(id,y)=>RACES.find(r=>r.id===id&&r.y===y);
 // ---------- 82.5 п. 6: заезд не начинается в боксах ----------
 {const rc=race('brgp',1980);loadT(rc);G.y=rc.y;G.m=rc.m;best(1980);seed(9);startRace({rc,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});const me=R.me,T=R.trk,sd=T.pit.sd;const s=PITL.sA+20,put=(lap,prog)=>{let k=((Math.round(s/T.step)%T.n)+T.n)%T.n;me.idx=k;const o=sd*(T.W/2+1.3);me.x=T.pts[k][0]+T.N[k][0]*o;me.z=T.pts[k][2]+T.N[k][1]*o;me.lat=o;me.vx=12;me.wait=false;me.lap=lap;me.prog=prog;me.pitRail=0;me.svc=0;};
   R.t=5;R.time=5;put(0,60);const a=pitTryEnter(me,T);put(1,T.len+s);const b=pitTryEnter(me,T);ok(!a&&b,'на старте вынесло к пит-лейну — это не заезд в боксы; на следующем круге — заезд');finishRace(true);R=null;}
+// ---------- 82.27 п. 6: ралли — сумма времени спецучастков ----------
+{const rc=race('mcrally',1984);G.y=1984;G.m=rc.m;G.pending=[];seed(5);startRace({rc,mode:'calc',entries:[]});const w=lastRace.res[0],h=w.fin*lastRace.k/3600,g=(lastRace.res[1].fin-w.fin)*lastRace.k;
+  ok(w.ss82===760&&h>6.5&&h<11.5,'Монте-Карло 1984: спецучастки '+w.ss82+' км, победитель — '+fmtRaceTime(h*3600)+' (в истории 8 ч 52 мин), второй +'+fmtRaceTime(g));
+  ok(!ssKm82(race('mcrally',1930))&&!RACES.filter(r=>/dakar|safari/.test(r.id)).some(ssKm82),'до 1961 года, «Сафари» и «Дакар» — по всему маршруту');}
+// ---------- игрок сошёл на первых метрах: остальные досчитываются по дороге, а не по наибольшей скорости ----------
+for(const [id,y,v0,v1] of [['targa',1970,65,175],['monaco',1984,90,165],['itgp',1971,170,285]]){const rc=race(id,y);loadT(rc);G.y=y;G.m=rc.m;best(y);seed(3);startRace({rc,mode:'drive',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});const T=R.trk;R.me.dnf='авария';R.t=1;R.time=1;finishRace(false);const L=lastRace.res.filter(r=>!r.dnf&&!r.you),v=L.length?rc.km*1000/(L[0].fin*lastRace.k)*3.6:0;
+  ok(v>v0&&v<v1,rc.name+' '+y+': игрок сошёл на старте — средняя победителя '+v.toFixed(0)+' км/ч ('+v0+'–'+v1+'; раньше — 333, 249, 250)');G.pending=[];R=null;}
+// ---------- 82.3 п. 4: пит-стоп по серии; Гран-при 1958–1981 — без плановых остановок ----------
+{const nas=ser81Race(SER81_R.find(r=>r[0]==='nascar'&&r[1]===1980&&r[8]==='oval'),SER81_R.findIndex(r=>r[0]==='nascar'&&r[1]===1980&&r[8]==='oval')),P=pitProc81(nas);ok(P.s==='stock'&&P.stop[1]<=25&&P.crew===7,'NASCAR 1980: бригада '+P.crew+', остановка '+P.stop.join('–')+' с (было — порядок дощатых треков 1920-х)');
+  const rc=race('itgp',1971);loadT(rc);G.y=1971;G.m=rc.m;best(1971);seed(4);startRace({rc,mode:'watch',entries:[{drv:'me',md,prep:2,tyre:'soft',gear:0}]});ok(R.cars.every(c=>c.fuelRate*R.trk.raceLen<=86&&c.tyreRate*R.trk.raceLen<=60),'Монца 1971: бака и шин хватает на заезд');
+  ok(/без остановок/.test(stopsTxt82(rc))&&R.trk.len<5760,'на карточке — «ехали без остановок»; круг без шикан '+(R.trk.len/1000).toFixed(2)+' км');R.done=true;R=null;}
 console.log(bad?'FAILED '+bad:'ok '+cnt);if(bad)process.exitCode=1;`);
