@@ -16,7 +16,7 @@ const HATCH82={
   h80_merosi_258:{len:4000,wid:1620,hgt:1340,wb:2415,lamp:'rect',nl:2,bu:'plast',tl:'pair',grl:'slot',mold:1,rt:-0.02,rb:-0.6},
   rn_5:{lamp:'rect',bu:'plast',tl:'vert2',grl:'slot',bh:0.62,rt:-0.02,rb:-0.52,fo:0.5},
   fiat_127:{lamp:'rect',bu:'chrome',tl:'vert2',rt:0,rb:-0.56},
-  h80_agnelli_6:{len:3595,wid:1525,hgt:1325,wb:2225,lamp:'rect',bu:'chrome',tl:'vert2',rt:0,rb:-0.56},
+  h80_agnelli_6:{len:3595,wid:1525,hgt:1325,wb:2225,lamp:'rect',mold:1,bu:'chrome',tl:'vert2',rt:0,rb:-0.56},
   h80_agnelli_7:{len:3380,wid:1460,hgt:1445,wb:2160,lamp:'rect',bu:'plast',tl:'vert2',grl:'slot',bh:0.6,nd:0.12,rt:-0.26,rb:-0.46,rk:0.3,tum:0.88,r:0.275},
   h80_bianchi_39:{len:3230,wid:1480,hgt:1360,wb:2038,lamp:'rect',bu:'chrome',tl:'vert2',rt:-0.08,rb:-0.42,ws:0.36},
   hn_civic:{bu:'chrome',tl:'pair',rt:0.02,rb:-0.52,ws:0.4}};

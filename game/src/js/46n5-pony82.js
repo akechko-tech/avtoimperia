@@ -12,7 +12,7 @@ const PONY82={
   cad_eldo:{len:5613,wid:2029,hgt:1360,wb:3048,lamp:'hid',grl:'wide',tl:'vert1',crease:1,scoop:0,rt:0.42,rb:-0.62,ws:0.95},
   h80_olds_277:{len:5360,wid:1990,hgt:1340,wb:3023,lamp:'hid',grl:'wide',tl:'wide',crease:0,scoop:0,ws:0.95,rt:0.42},
   fd_mustang:{len:4613,wid:1732,hgt:1300,wb:2743,rear:'notch'},
-  h80_ford_122:{len:4613,wid:1732,hgt:1300,wb:2743,rear:'notch'},
+  h80_ford_122:{len:4613,wid:1732,hgt:1300,wb:2743,rear:'notch',wn:'wire',hood:3,roof:'white'},
   gm_camaro:{len:4691,wid:1842,hgt:1306,wb:2743,rear:'notch',grl:'wide',tl:'pair',crease:0,scoop:0,coke:1,gills:1},
   h80_olds_276:{len:4780,wid:1820,hgt:1330,wb:2845,rear:'notch',nl:2,grl:'wide',tl:'round',crease:1,scoop:0,cab:0.08,hood:2},
   h80_chung_60:{len:4213,wid:1625,hgt:1320,wb:2383,rear:'notch',lamp:'rect',nl:1,grl:'slot',tl:'wide',wn:'alloy',scoop:0,crease:0,bu:'body',black:1,fo:0.5,ws:0.55,rt:0.36,rb:-0.2,r:0.29,cab:0},
