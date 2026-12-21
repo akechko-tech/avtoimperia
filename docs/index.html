@@ -41300,8 +41300,12 @@ const PEN82={f1:{formula:0,endurance:.01,touring:.02,hill:.02,champ:.03,nascar:.
 function discIn82(d,k,y){const o=dd82(d);if(!o)return false;return (o.r[k]||[]).some(a=>y>=a[0]-1&&y<=a[1]+1);}
 function discPen82(d,rc){if(!d||!rc||rc.y<1950||rc.match||rc.dx||d.tester)return 0;const k=rdisc82(rc),o=dd82(d);if(!o||!o.main||o.main===k)return 0;const p=(PEN82[o.main]||{})[k]||0;return discIn82(d,k,rc.y)?Math.min(p,.01):p;}
 // в расчёте гонки и в выборе состава — сила пилота в этой дисциплине
-{const f0=mgrDrv;mgrDrv=function(s,id){const r=f0.apply(this,arguments);try{const rc=CTX81.rc;if(!rc||!r||id==='me')return r;const p=discPen82(drv82(id),rc);return p?Object.assign({},r,{sk:Math.max(.3,r.sk-p)}):r;}catch(e){errQuiet(e);return r;}};}
-{const f0=startRace;startRace=function(setup){let L=null;try{const rc=setup&&setup.rc;if(rc&&G&&G.mode!=='racer'&&!rc.match&&!rc.dx&&setup.mode!=='calc')(setup.entries||[]).forEach(e=>{const d=e&&e.drv!=='me'&&drv82(e.drv),p=d?discPen82(d,rc):0;if(p){(L=L||[]).push([d,d.sk]);d.sk=Math.max(.3,d.sk-p);}});}catch(e){errQuiet(e);}
+// усталость (82.19, раздел 2, п. 4): больше трёх стартов за пять недель до гонки (в NASCAR — больше пяти) — форма ниже на 1 % за каждый лишний, не больше 4 % (оценка);
+// вместе с мастерством растёт и риск ошибки — сходы и травмы считаются от него
+function tired82(s,id,rc){if(!s||!rc||s.mode==='racer'||rc.match||rc.dx||!(s.dc82&&s.dc82[id]))return 0;const D=rcDays82(rc);if(!D)return 0;const n=s.dc82[id].filter(x=>x[0]!==rc.key&&x[2]<=D.a&&x[1]>D.a-35).length,d=drv82(id),o=d&&dd82(d);
+  return clamp(n-(o&&o.main==='nascar'?5:3),0,4)*.01;}
+{const f0=mgrDrv;mgrDrv=function(s,id){const r=f0.apply(this,arguments);try{const rc=CTX81.rc;if(!rc||!r||id==='me')return r;const p=discPen82(drv82(id),rc)+tired82(s,id,rc);return p?Object.assign({},r,{sk:Math.max(.3,r.sk-p)}):r;}catch(e){errQuiet(e);return r;}};}
+{const f0=startRace;startRace=function(setup){let L=null;try{const rc=setup&&setup.rc;if(rc&&G&&G.mode!=='racer'&&!rc.match&&!rc.dx&&setup.mode!=='calc')(setup.entries||[]).forEach(e=>{const d=e&&e.drv!=='me'&&drv82(e.drv),p=d?discPen82(d,rc)+tired82(G,e.drv,rc):0;if(p){(L=L||[]).push([d,d.sk]);d.sk=Math.max(.3,d.sk-p);}});}catch(e){errQuiet(e);}
   try{return f0.apply(this,arguments);}finally{if(L)L.forEach(x=>{x[0].sk=x[1];});}};}
 // строка на карточке пилота
 function discLine82(d,y){const o=dd82(d);if(!o||!o.main)return '';const L=Object.keys(o.r).filter(k=>k!==o.main&&DISC_N82[k]&&discIn82(d,k,y));return `дисциплина — ${DISC_N82[o.main]}${L.length?`; гонялся и в: ${L.map(k=>DISC_N82[k]).join(', ')}`:''}`;}
@@ -46653,6 +46657,7 @@ function busyRow82(rc,s){if(!s||s.mode==='racer'||rc.match||!(s.drivers||[]).len
   const L=(s.drivers||[]).map(id=>[drv82(id),drvWhy82(s,id,rc)]).filter(x=>x[0]&&x[1]);return L.length?`<p class="small muted" style="margin-top:4px">${L.slice(0,4).map(x=>`${esc(x[0].n)} — ${esc(x[1])}`).join('; ')}</p>`:'';}
 {const f0=raceItem;raceItem=function(rc,s){const h=f0.apply(this,arguments);try{const st=raceStatus(rc,s),x=(st[0]==='Скоро'||/Заяв/.test(st[0])?entRow82(rc,s):'')+(st[2]||/Заяв/.test(st[0])?busyRow82(rc,s):'');return x?h.replace(/<\/div>\s*$/,x+'</div>'):h;}catch(e){errQuiet(e);return h;}};}
 
+function tiredTxt82(s,id){const p=tired82(s,id,{key:'~',y:s.y,m:s.m,d:28,t:'circuit',name:''});return p?`устал: гонка за гонкой без отдыха, мастерство −${Math.round(p*100)} %`:'';}
 /* ---------- сколько пилотов нужно ---------- */
 function racePlan82(s,m,y){return RACES.filter(r=>r.y===y&&r.m===m&&!r.match&&!(s.raceDone&&s.raceDone[r.key]!==undefined)&&!(s.cres&&s.cres[r.key])&&!raceWarBlocked(r,s)&&raceEligible(r,s)&&raceCarsFor(s,r).length);}
 function drvNeed82(L){const D=L.map(r=>({r,d:rcDays82(r)})).sort((a,b)=>a.d.a-b.d.a),P=[];D.forEach(x=>{const e=x.d.b+rest82(x.r,x.d),h=hostOf82(x.r),q=P.find(p=>x.d.a-p.e>=travel82(p.h,h,x.r.y)||sameMeet82(p.k,x.r.key));if(q){q.e=e;q.h=h;q.k=x.r.key;}else P.push({e,h,k:x.r.key});});return P.length;}
@@ -46660,10 +46665,10 @@ function needLine82(s){if(!s||s.mode==='racer')return '';const out=[];[0,1].forE
     if(n>have)out.push(`На ${MONTHS[m].toLowerCase()} — ${L.length} ${plural(L.length,'гонка','гонки','гонок')}: нужно ${n} ${plural(n,'гонщик','гонщика','гонщиков')}, у вас ${have}. Нанять, брать гостей на один этап — или отказаться от части этапов.`);});
   return out.length?`<p class="small warn" style="margin-top:6px">${out.map(esc).join('<br>')}</p>`:'';}
 {const f0=teamCard;teamCard=function(s){const h=f0.apply(this,arguments);try{const x=needLine82(s);let r=x?h.replace('<div class="label" style="margin-top:14px">Пилоты по контракту',x+'<div class="label" style="margin-top:14px">Пилоты по контракту'):h;
-    (s.drivers||[]).forEach(id=>{const d=drv82(id);if(!d)return;const n=drvYear82(s,id,s.y).length,t=`<p class="small muted">${esc([discLine82(d,s.y),`стартов в ${s.y} году — ${n} из ${yLim82(s,id,s.y)}`].filter(Boolean).join(' · '))}</p>`,a=`data-act="fire" data-k="${id}">Уволить</button></div>`;r=r.replace(a,a+t);});return r;}catch(e){errQuiet(e);return h;}};}
+    (s.drivers||[]).forEach(id=>{const d=drv82(id);if(!d)return;const n=drvYear82(s,id,s.y).length,t=`<p class="small muted">${esc([discLine82(d,s.y),`стартов в ${s.y} году — ${n} из ${yLim82(s,id,s.y)}`,tiredTxt82(s,id)].filter(Boolean).join(' · '))}</p>`,a=`data-act="fire" data-k="${id}">Уволить</button></div>`;r=r.replace(a,a+t);});return r;}catch(e){errQuiet(e);return h;}};}
 
 /* ---------- старые партии: старты этого и прошлого года — в календарь пилотов ---------- */
-function dcMigrate82(s){if(!s||s.dcm82||s.mode==='racer')return;s.dcm82=1;(s.raceLog||[]).forEach(r=>{if(r.drv&&RU82_WAS[r.drv])r.drv=RU82_WAS[r.drv];});const by=new Map();DRIVERS.forEach(d=>{const o=by.get(d.n);if(!o||(s.drivers||[]).includes(d.id)||d.sk>o.sk&&!(s.drivers||[]).includes(o.id))by.set(d.n,d);});
+function dcMigrate82(s){if(!s||s.dcm82||s.mode==='racer')return;s.dcm82=1;(s.raceLog||[]).forEach(r=>{if(r.drv&&RU82_WAS[r.drv])r.drv=RU82_WAS[r.drv];});const by=new Map();DRIVERS.forEach(d=>[d.n,d.lat82].forEach(n=>{if(!n)return;const o=by.get(n);if(!o||(s.drivers||[]).includes(d.id)||d.sk>o.sk&&!(s.drivers||[]).includes(o.id))by.set(n,d);}));
   (s.raceLog||[]).filter(r=>r.y>=s.y-1&&r.cls!=='moto').forEach(r=>{const rc=raceByKey(r.key);if(!rc)return;const d=by.get(r.drv),id=d?d.id:/^Вы/.test(r.drv||'')?'me':null;if(id)dcAdd82(s,id,rc);});}
 {const m0=migrate;migrate=function(){const s=m0.apply(this,arguments);try{if(s&&s.y){dcMigrate82(s);unretire82(s);}}catch(e){errQuiet(e);}return s;};}
 // каждый месяц: старое — прочь, ушедшие — из состава
@@ -46868,13 +46873,15 @@ let LIVE82=0,FRC82=null;
 const WSW82=new Map();
 function wsWins82(id,y){const k=id+'|'+y;let W=WSW82.get(k);if(W)return W;W={_n:0};(SER81_BY[k]||[]).forEach(i=>{const m=String(SER81_R[i][11]||'').trim();if(!m)return;const n=typeof mkClean82==='function'?mkClean82(m):m;W[n]=(W[n]||0)+1;W._n++;});WSW82.set(k,W);return W;}
 // завод в этот год класс пропустил (Ferrari — спорткары 1968 года, 43d2-duel80.js) — и частники на его машинах в поле не выходят
+// один человек в двух написаниях («Шорти Темплеман» и «Шорти Темплман») — ключ по согласным
+function nmKey82(n){return String(n||'').toLowerCase().replace(/ё/g,'е').replace(/[аеиоуыэюяьъ.]/g,'').replace(/(.)\1+/g,'$1');}
 function skip82(mk,rc){return RACE_TEAMS.some(t=>t.n===mk&&t.from<=rc.y&&t.to>=rc.y&&(t.skip||[]).some(k=>rc.y>=k.y[0]&&rc.y<=k.y[1]&&(k.t&&k.t.includes(rc.t)||k.ids&&k.ids.includes(rc.id))));}
 // команды гонки: по одной записи на машину
 function fld82(rc,s,nTeam){if(!rc)return null;let P=null,y=rc.y;if(rc.ser81)P=serPeople82(rc.ser81,y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2-discPen82(x.d,rc)}));else if(f1Is82(rc))P=f1People82(y);else if(FCL82(rc)){const w=FCL82(rc),T0=RACE_TEAMS.filter(t=>t.from<=y&&t.to>=y);
     // сила: завод — три лучшие машины марки; остальные — частники на её машинах; гонщик марки игрока садится к другим уже частником
     const W=wsWins82(w,y),KM=mk=>W[mk]?1.04+.16*Math.sqrt(W[mk]/W._n):T0.some(q=>q.n===mk)?.97:0;P=serPeople82(w,Math.min(y,SER81_DEF[w].y1)).map(x=>({d:x.d,mk:x.mk,rk:x.rk,own:own82(x.mk,s)}));const CN={};
     P.sort((a,b)=>a.rk-b.rk||b.d.sk-a.d.sk).forEach(x=>{const n=CN[x.mk]=(CN[x.mk]||0)+1,k=KM(x.mk),w0=k&&!x.own?k*[1.02,1,.97,.93][Math.min(3,x.rk-1)]:(RKS82[x.own?3:x.rk]||.85)*.97;x.str=w0*(n>5?.92:n>3?.95:1)+(x.d.sk-.8)*.15;});}
-  else if(rc.id==='indy'&&y>=1911)P=indy82(y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2}));if(P)P=P.filter(x=>!skip82(x.mk,rc));if(!P||!P.length)return null;
+  else if(rc.id==='indy'&&y>=1911)P=indy82(y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2}));if(P){const K=new Set();P=P.filter(x=>{if(skip82(x.mk,rc))return false;const k=nmKey82(x.d.n);if(K.has(k))return false;K.add(k);return true;});}if(!P||!P.length)return null;
   const IN=rc.id==='indy'&&!rc.ser81,CL=FCL82(rc),N=rc.ser81?serSize82(rc.ser81,y):IN?indyN82(y):CL?serSize82(CL,y):P.length,mine=new Set(s&&s.drivers||[]),mks=rc.ser81||IN||CL?serMakes82(rc.ser81||CL||'champ',y).filter(m=>!own82(m,s)&&!skip82(m,rc)):[];
   const T=P.filter(x=>!mine.has(x.d.id)&&!(s&&aiOut(s,x.d.id))).map((x,i)=>{let mk=x.mk;if(own82(mk,s)){if(!rc.ser81&&!IN&&!CL)return null;mk=mks.length?mks[i%mks.length]:'Частная машина';}
     return {n:mk||'Частная машина',c:MKC82[mk]||hostOf82(rc),mq:[mk],str:x.str,t82:1,f182:rc.ser81||IN||CL?0:1,d82:x.d,from:y,to:y};}).filter(Boolean);
@@ -46900,7 +46907,11 @@ function hist82(rc,T){let n='';if(rc.ser81){const r=SER81_R[ser81Idx(rc)];n=r&&S
 // облик машин серии — свой класс, а не одноместная «Формула»
 const CLSB82={stock:[[1949,'b33'],[1972,'b74'],[1982,'b78']],sedan:[[1950,'b34'],[1964,'b71']],touring:[[1946,'b34'],[1960,'b70'],[1982,'b78'],[1991,'b84']],rally:[[1946,'b34'],[1960,'b70'],[1980,'b72']],gt:[[1948,'b35'],[1966,'b73']]};
 const COL82=['#c9302c','#1d3f8f','#f4f4f0','#e0a526','#1b1d22','#2f7d4a','#d9762b','#5b3b8c','#8fb6d9','#7a1f1a'];
-{const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);try{if(rc&&rc.ser81&&rc.y>=1946){const cl=CLSB82[rc.cls81];if(cl){let b=cl[0][1];cl.forEach(x=>{if(rc.y>=x[0])b=x[1];});L.forEach((e,i)=>{if(!e||e.you||e.priv||!e.md)return;e.md=Object.assign({},e.md,{b,paint:COL82[i%COL82.length]});e.color=e.md.paint;e.spec=1;});}}}catch(e){errQuiet(e);}return L;};}
+{const f0=raceField;raceField=function(rc,s){const L=f0.apply(this,arguments);try{if(rc&&rc.ser81&&rc.y>=1946){const cl=CLSB82[rc.cls81];if(cl){let b=cl[0][1];cl.forEach(x=>{if(rc.y>=x[0])b=x[1];});L.forEach((e,i)=>{if(!e||e.you||e.priv||!e.md)return;e.md=Object.assign({},e.md,{look82:b,paint:COL82[i%COL82.length]});e.color=e.md.paint;e.spec=1;});}}
+    // живой заезд серии: машины одного класса почти равны — сила марки и гонщика меняет мотор вдвое слабее, чем в расчёте
+    if(LIVE82&&rc&&(rc.ser81||rc.id==='indy')&&rc.y>=1946)L.forEach(e=>{if(e&&!e.you&&!e.priv&&e.pw>0)e.pw=Math.pow(e.pw,.45);});}catch(e){errQuiet(e);}return L;};}
+// облик класса — только вид: масса, лобовая площадь и сцепление остаются от машины года (с чужим кузовом круг Дарлингтона выходил 27 с вместо 29,7)
+{const f0=modelSpec;modelSpec=function(md){if(!md||!md.look82)return f0.apply(this,arguments);const a=[...arguments];a[0]=Object.assign({},md,{b:md.look82});return f0.apply(this,a);};}
 {const f0=startRace;startRace=function(setup){const p=LIVE82;LIVE82=setup&&setup.mode!=='calc'?1:0;try{return f0.apply(this,arguments);}finally{LIVE82=p;}};}
 
 /* ---------- 82.2 п. 2: какую машину пускают ---------- */
@@ -47130,6 +47141,23 @@ function nmRu82(n){const d=byName82(n);return d?d.n:n;}
 // без карты — ехать нельзя, итог — по истории
 {const f0=raceEligible;raceEligible=function(r,s){return !r.noplay82&&f0.apply(this,arguments);};}
 {const f0=raceStatus;raceStatus=function(rc,s){const S=f0.apply(this,arguments);if(rc.noplay82&&S&&S[1]!=='good'&&!(s.cres&&s.cres[rc.key]))return ['Без карты трассы — идёт по истории','muted',false];return S;};}
+
+/* ================= 0.82 · календарь и серии: КЛЮЧИ ЭТАПОВ СЕРИЙ В СТАРЫХ ПАРТИЯХ =================
+   Ключ этапа — s81_<серия>_<номер строки SER81_R>-<год>. Между пробами 0.81 таблица росла и чистилась, и номера съехали: в сохранении автора
+   «Ламборгини» 1980 года Нашвилл — s81_nascar_3785, а сейчас строка 3785 — другая гонка. Поэтому пройденные этапы считались непройденными
+   (их можно было проехать второй раз), а в календарь гонщиков они не попадали. При загрузке: по журналу гонок (в нём есть имя этапа) находятся
+   опоры «старый номер — новый», остальные номера — по ближайшей опоре с проверкой серии и года. Сверка — один раз на партию и только если номера съехали. */
+const SK82_RE=/s81_([a-z][a-z0-9_]*?)_(\d+)(-(\d{4}))?(?![\d-])/g;
+function sk82Row(i,id,y){const r=SER81_R[i];return !!r&&r[0]===id&&(!y||r[1]===y);}
+function serKeys82(s){if(!s||!Array.isArray(s.raceLog)||s.sk82===SER81_R.length)return s;const A=[];let off=0;
+  s.raceLog.forEach(e=>{const m=/^s81_(.+)_(\d+)-(\d{4})$/.exec(e.key||'');if(!m)return;const n=+m[2],y=+m[3],t=String(e.name||''),L=(SER81_BY[m[1]+'|'+y]||[]).filter(i=>{const r=SER81_R[i];return [r[4],r[5],r[6]].some(x=>x&&x.length>3&&t.endsWith(x));});
+    if(L.length===1)A.push([n,L[0]]);if(!sk82Row(n,m[1],y)||L.length&&!L.includes(n))off++;});
+  s.sk82=SER81_R.length;if(!off)return s;A.sort((a,b)=>a[0]-b[0]);
+  const map=(id,n,y)=>{const a=A.find(x=>x[0]===n);if(a)return a[1];let d=0,b=1e9;for(const x of A)if(Math.abs(x[0]-n)<b){b=Math.abs(x[0]-n);d=x[1]-x[0];}
+    for(let k=0;k<400;k++)for(const q of k?[k,-k]:[0])if(sk82Row(n+d+q,id,y))return n+d+q;return -1;};
+  const MP=new Map();const j=JSON.stringify(s).replace(SK82_RE,(t,id,n,q,y)=>{const k=id+'|'+n+'|'+(y||'');let v=MP.get(k);if(v===undefined){v=map(id,+n,y?+y:0);MP.set(k,v);}return v<0?t:`s81_${id}_${v}${q||''}`;});
+  const o=JSON.parse(j);try{Object.assign(s,o);}catch(e){return o;}return s;}
+{const m0=migrate;migrate=function(s){try{serKeys82(s);}catch(e){errQuiet(e);}return m0.apply(this,arguments);};}
 
 /* ===== 0.82 · сценарии и медиа: 82.17 п. 10, 82.4, 82.14 — тексты газеты о гонке, призы по серии и году, имена по-русски ===== */
 /* ---------- имена гонщиков по-русски ----------
