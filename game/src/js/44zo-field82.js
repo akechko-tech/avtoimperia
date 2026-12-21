@@ -73,13 +73,15 @@ let LIVE82=0,FRC82=null;
 const WSW82=new Map();
 function wsWins82(id,y){const k=id+'|'+y;let W=WSW82.get(k);if(W)return W;W={_n:0};(SER81_BY[k]||[]).forEach(i=>{const m=String(SER81_R[i][11]||'').trim();if(!m)return;const n=typeof mkClean82==='function'?mkClean82(m):m;W[n]=(W[n]||0)+1;W._n++;});WSW82.set(k,W);return W;}
 // завод в этот год класс пропустил (Ferrari — спорткары 1968 года, 43d2-duel80.js) — и частники на его машинах в поле не выходят
+// один человек в двух написаниях («Шорти Темплеман» и «Шорти Темплман») — ключ по согласным
+function nmKey82(n){return String(n||'').toLowerCase().replace(/ё/g,'е').replace(/[аеиоуыэюяьъ.]/g,'').replace(/(.)\1+/g,'$1');}
 function skip82(mk,rc){return RACE_TEAMS.some(t=>t.n===mk&&t.from<=rc.y&&t.to>=rc.y&&(t.skip||[]).some(k=>rc.y>=k.y[0]&&rc.y<=k.y[1]&&(k.t&&k.t.includes(rc.t)||k.ids&&k.ids.includes(rc.id))));}
 // команды гонки: по одной записи на машину
 function fld82(rc,s,nTeam){if(!rc)return null;let P=null,y=rc.y;if(rc.ser81)P=serPeople82(rc.ser81,y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2-discPen82(x.d,rc)}));else if(f1Is82(rc))P=f1People82(y);else if(FCL82(rc)){const w=FCL82(rc),T0=RACE_TEAMS.filter(t=>t.from<=y&&t.to>=y);
     // сила: завод — три лучшие машины марки; остальные — частники на её машинах; гонщик марки игрока садится к другим уже частником
     const W=wsWins82(w,y),KM=mk=>W[mk]?1.04+.16*Math.sqrt(W[mk]/W._n):T0.some(q=>q.n===mk)?.97:0;P=serPeople82(w,Math.min(y,SER81_DEF[w].y1)).map(x=>({d:x.d,mk:x.mk,rk:x.rk,own:own82(x.mk,s)}));const CN={};
     P.sort((a,b)=>a.rk-b.rk||b.d.sk-a.d.sk).forEach(x=>{const n=CN[x.mk]=(CN[x.mk]||0)+1,k=KM(x.mk),w0=k&&!x.own?k*[1.02,1,.97,.93][Math.min(3,x.rk-1)]:(RKS82[x.own?3:x.rk]||.85)*.97;x.str=w0*(n>5?.92:n>3?.95:1)+(x.d.sk-.8)*.15;});}
-  else if(rc.id==='indy'&&y>=1911)P=indy82(y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2}));if(P)P=P.filter(x=>!skip82(x.mk,rc));if(!P||!P.length)return null;
+  else if(rc.id==='indy'&&y>=1911)P=indy82(y).map(x=>({d:x.d,mk:x.mk,str:(RKS82[x.rk]||.85)+(x.d.sk-.75)*.2}));if(P){const K=new Set();P=P.filter(x=>{if(skip82(x.mk,rc))return false;const k=nmKey82(x.d.n);if(K.has(k))return false;K.add(k);return true;});}if(!P||!P.length)return null;
   const IN=rc.id==='indy'&&!rc.ser81,CL=FCL82(rc),N=rc.ser81?serSize82(rc.ser81,y):IN?indyN82(y):CL?serSize82(CL,y):P.length,mine=new Set(s&&s.drivers||[]),mks=rc.ser81||IN||CL?serMakes82(rc.ser81||CL||'champ',y).filter(m=>!own82(m,s)&&!skip82(m,rc)):[];
   const T=P.filter(x=>!mine.has(x.d.id)&&!(s&&aiOut(s,x.d.id))).map((x,i)=>{let mk=x.mk;if(own82(mk,s)){if(!rc.ser81&&!IN&&!CL)return null;mk=mks.length?mks[i%mks.length]:'Частная машина';}
     return {n:mk||'Частная машина',c:MKC82[mk]||hostOf82(rc),mq:[mk],str:x.str,t82:1,f182:rc.ser81||IN||CL?0:1,d82:x.d,from:y,to:y};}).filter(Boolean);

@@ -33,6 +33,9 @@ const over=(s)=>{const bad=[];Object.keys(s.dc82||{}).forEach(id=>{const L=s.dc8
   const G1=meCtx80(n,()=>availDrivers(s)).slice(0,12);ok(G1.length>5&&G1.every(d=>rosterIds82('nascar',1980).has(d.id)&&/США|^$/.test(d.nat)),'гость на этап NASCAR 1980 — из участников серии: '+G1.slice(0,6).map(d=>d.n).join(', '));
   const f=RACES.find(r=>r.y===1980&&(WC_IDS[1980]||[]).includes(r.id)&&r.m>4);ok(f&&!meCtx80(f,()=>availDrivers(s)).some(d=>d.id==='prost'||d.id==='piquet'),'на Гран-при 1980 Проста и Пике разово не нанять — они в своих командах');
   const lo=RACES.filter(r=>r.y===1980).slice(0,40);lo.forEach(r=>dcAdd82(s,'lauda',r));let i=0;while(drvYear82(s,'lauda',1980).length<yLim82(s,'lauda',1980))dc82(s).lauda.push(['z'+i+++'-1980',0,0,'it','f1',1980]);ok(/сезон полон/.test(drvLimit82(s,'lauda',f)),'предел года выбран — '+drvLimit82(s,'lauda',f));}
+// ---- усталость
+{newGame('ferrari','it','T','normal');const s=G;s.y=1980;s.m=5;s.drivers=['lauda'];const rc=RACES.find(r=>r.y===1980&&r.m===5&&!r.match&&!r.ser81),D=rcDays82(rc);ok(tired82(s,'lauda',rc)===0,'отдохнувший — в полной форме');
+  dc82(s).lauda=[30,22,16,10,4].map((k,i)=>['t'+i+'-1980',D.a-k,D.a-k,'it','f1',1980]);ok(Math.abs(tired82(s,'lauda',rc)-.02)<1e-9,'пять стартов за пять недель — −2 % мастерства');}
 // ---- «Форд», май 1966
 ['ford-gt40-1966-05','ford-gt40-1966-05-after-lemans'].forEach((f,q)=>{const s=load(f);const le=RACES.find(r=>r.id==='lemans'&&r.y===1966);ok(s.m===4&&!raceOpen(le,s),f+': Ле-Ман 1966 в мае не едут (месяц гонки — '+MONTHS[le.m]+')');
   if(!q){ok(raceStatus(le,s)[0]==='Заявки принимают'||!entCan82(le,s),'на Ле-Ман в мае — заявка: '+raceStatus(le,s)[0]);const r=entAdd82(s,le);ok(r&&entOf82(s,le),'заявка подана заранее: '+(entOf82(s,le)||{e:[]}).e.map(e=>e.drv).join(', '));
