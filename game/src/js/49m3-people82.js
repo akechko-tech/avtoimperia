@@ -46,8 +46,8 @@ function dressPeople82(T){const D=T.dress82,kd=D&&D.kind,er=D&&D.era;if(!D||!D.i
   // дорожный круг без боксов: у старта — помост стартёра или светофор, табло, медпункт
   if(!T.pit&&y>=1906){const f=T.startIdx||0;if(!D.items.some(q=>q.k==='lights'))D.items.push({k:'lights',i:ix(f+3),off:y>=1972?0:T.W/2+2.4,d:1,l:2});for(const [k,y0,at] of [['score',1930,-4],['tower',1955,16],['med',1960,24]])if(y>=y0)done:for(const sd of [-1,1])for(const s of [0,4,-4,9,14])for(const a of [3.5,7,11]){const j=ix(Math.max(1,f+at+s)),off=sd*(ev82O(T,j,sd)+a+(EV82_IR[k]-2));if(ev82Free(T,j,off,EV82_IR[k],1)){ev82Clear(T,j,off,EV82_IR[k]);D.items.push({k,i:j,off,d:EV82_IR[k]*0.7,l:EV82_IR[k]});break done;}}}
   // зрители: до 1971 года — у самой обочины, позже — за сеткой
-  const back=er<2?1.2:er===2?2.6:3.4,half=Math.round((kd==='city'?16:34)/st),N=kd==='city'?6:kd==='road'?6:8;let c=0;
-  for(const a of A){if(c>=N)break;const at=ix(a.i+3);let bad=0,m=0;for(let k=-half;k<=half;k+=2){const j=ix(at+k);m++;if(!ev82Free(T,j,a.sd*(ev82O(T,j,a.sd)+back+1.4),1))bad++;}if(bad>m*0.4)continue;c++;
+  const back=kd==='city'?(er<3?0.8:1.4):er<2?1.2:er===2?2.6:3.4,half=Math.round((kd==='city'?20:34)/st),N=kd==='city'?9:kd==='road'?6:8;let c=0;
+  for(const a of A){if(c>=N)break;const at=ix(a.i+3);let bad=0,m=0;for(let k=-half;k<=half;k+=2){const j=ix(at+k);m++;if(!ev82Free(T,j,a.sd*(ev82O(T,j,a.sd)+back+1.4),1))bad++;}if(bad>m*(kd==='city'?0.7:0.4))continue;c++;
     const off=[];for(let k=-half;k<=half;k++)off.push(ev82O(T,ix(at+k),a.sd)+back);D.runs.push({k:er<2?(er&&c%2?'rope':er?'picket':'rope'):er===2?'picket':'fence',h:er>=4?2.6:2,sd:a.sd,i0:ix(at-half),i1:ix(at+half),off});
     for(let k=-half+1;k<half;k++){const j=ix(at+k),o=ev82O(T,j,a.sd)+back+0.9;if(rnd()<0.85&&ev82Free(T,j,a.sd*(o+0.6),0.4))put(j,'crowd',a.sd*(o+rnd()*1.6),Math.floor(rnd()*4));}}
   c=0;for(const a of A){if(c>=5)break;const j=ix(a.i-2);if(ev82Free(T,j,a.sd*(ev82O(T,j,a.sd)+1),0.5)){put(j,'photo',a.sd*(ev82O(T,j,a.sd)+0.9),0);c++;}}}
