@@ -22,7 +22,7 @@ function dnfPair82(y,t){const A=DNF82[t]||DNF82.circuit;if(y<=A[0][0])return [A[
 function crashP82(rc){if(!rc)return 0;if(rc.y>=1925)return dnfPair82(rc.y,rc.t)[1];return Math.min(0.12,dnfTarget(rc.y,rc.t)*0.2);}
 function techP82(rc){const y=rc.y;if(y>=1925)return dnfPair82(y,rc.t)[0];return Math.min(0.6,dnfTarget(y,rc.t)*(['road','rally','endurance'].includes(rc.t)?1.5:0.85));}
 // интенсивность поломок: подбирается так, чтобы доля сошедших из-за техники в этом поле была как в таблице
-function hazard82(){if(!R||!R.trk||!(R.hz0>0))return 0;const L=R.cars.filter(c=>!c.player&&!c.you),A=L.length?L:R.cars;if(!A.length)return 0;const P=Math.min(0.75,techP82(R.rc)*(R.rc.dnfK||1)),r=A.map(c=>Math.pow((1-c.rel)/Math.max(0.02,R.relRef),1.6));
+function hazard82(){if(!R||!R.trk||!(R.hz0>0))return 0;const L=R.cars.filter(c=>!c.player&&!c.you),A=L.length?L:R.cars;if(!A.length)return 0;const P=R.rc.dx?0.03:Math.min(0.75,techP82(R.rc)*(R.rc.dnfK||1)),r=A.map(c=>Math.pow((1-c.rel)/Math.max(0.02,R.relRef),1.6));
   let a=0,b=12;for(let i=0;i<30;i++){const k=(a+b)/2;let s=0;for(const q of r)s+=1-Math.exp(-k*q*0.6);if(s/r.length<P)a=k;else b=k;}
   return (a+b)/2;}
 // нагрузка машины против средней по полю: на овале греются все — от этого не должно сходить вдвое больше машин
