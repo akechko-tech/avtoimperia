@@ -5,7 +5,7 @@
 const AIR3D_CACHE=new Map(),AIR3G_CACHE=new Map();
 function air3dKey(md,y,c){return [md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.paint,Math.floor(y),c||''].join('|');}
 function air3dGeo(md,y){const key=[md.f,md.m,md.e,md.n||1,md.g,md.a,md.k,md.w,md.role,md.p,Math.floor(y*4)].join('|');let G=AIR3G_CACHE.get(key);if(G)return G;
-  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk','fa','ff','fh','fj','fsw','fjl','fhe','fwb','fsst','f4g'].includes(f)/* 0.80, блок 10: широкофюзеляжный лайнер рисовался бипланом; сверхзвуковой лайнер и четвёртое поколение */?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
+  const A=airAero(md,y),P=A.P,f=P.f.id,nW=f==='ft'?3:['fm','fr','fk','fl'/* 0.82: подкосный высокоплан (Cessna 172) рисовался бипланом */,'fa','ff','fh','fj','fsw','fjl','fhe','fwb','fsst','f4g'].includes(f)/* 0.80, блок 10: широкофюзеляжный лайнер рисовался бипланом; сверхзвуковой лайнер и четвёртое поколение */?1:2,big=f==='fx'||f==='fw'||(f==='fk'&&(P.k.seats>4||A.n>1));
   const wS=A.S/nW,b=Math.max(5,Math.sqrt(wS*P.f.ar)*(nW===2?1.03:1)),ch=wS/b;
   const L=f==='fp'||f==='fc'?Math.max(7,b*0.82):f==='fw'?clamp(b*0.62+3,8,22):nW>=2?clamp(b*0.68+0.8,5,24):clamp(b*0.74+1.6,5.2,24);
   const fwd=big?clamp(Math.sqrt(A.W)/30,1.3,2.6):clamp(0.62+A.W/3500,0.7,1.15),fh=big?fwd*1.25:fwd*1.18,gap=clamp(ch*1.05,1.2,2.6),e=P.e,hp=e.hp;
@@ -144,7 +144,7 @@ function air3dMesh(md,y,c){const key=air3dKey(md,y,c);if(AIR3D_CACHE.has(key))re
     else if(f==='fm'||fr){const wy=fr?-fh*0.35:fh*0.18;wing(fwd*0.48,b/2,zl,wy,ch,fr?0.05:0.08,0.015,1);
       if(!fr){const ky=fh*0.5+1.0;strut([0.2,fh*0.5,zl-ch*0.3],[0,ky,zl-ch*0.3]);strut([-0.2,fh*0.5,zl-ch*0.3],[0,ky,zl-ch*0.3]);
         for(const sd of [-1,1])for(const xs of [b*0.22,b*0.4]){wire([0,ky,zl-ch*0.3],[sd*xs,wy+0.06,zl-ch*0.3]);wire([0,-fh*0.5-0.6,zl-ch*0.3],[sd*xs,wy,zl-ch*0.3]);}}}
-    else if(f==='fk'){const hi=P.m.id!=='m4',wy=hi?fh*0.55:-fh*0.38;wing(0.15,b/2,zl+0.2,wy,ch,clamp(ch*0.13,0.18,0.55),hi?0.004:0.03,1);if(hi)for(const sd of [-1,1])strut([sd*fwd*0.5,-fh*0.4,zl-ch*0.35],[sd*b*0.18,wy,zl-ch*0.35]);
+    else if(f==='fk'||f==='fl'){const hi=f==='fl'||P.m.id!=='m4',wy=hi?fh*0.55:-fh*0.38;wing(0.15,b/2,zl+0.2,wy,ch,clamp(ch*0.13,0.18,0.55),hi?0.004:0.03,1);if(hi)for(const sd of [-1,1])strut([sd*fwd*0.5,-fh*0.4,zl-ch*0.35],[sd*b*0.18,wy,zl-ch*0.35]);
       G.props.forEach(p=>{if(!p.eng)return;engine(p.eng[0],p.eng[1],p.eng[2],false);if(hi)strut([p.eng[0],p.eng[1]-0.3,zl],[Math.sign(p.eng[0])*fwd*0.5,-fh*0.4,zl]);});}
     else{const rows=nW,uy=fh*0.5+(f==='ft'?gap*0.95:gap*0.75),stg=f==='fx'?0:0.35;
       for(let r=0;r<rows;r++){const yy=rows===3?uy-r*gap*0.95:r===0?uy:-fh*0.42,k=f==='fs'&&r===rows-1?0.55:1,span=r===0?b/2:b/2*(f==='fs'?0.92:0.97),z=zl+(r===0?stg:0)-(ch*(1-k))*0.2;

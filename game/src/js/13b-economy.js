@@ -111,10 +111,10 @@ function rivalsRespond(s,r){if(s.resp)delete s.resp;}
 function poachMonth(s,r){const t=mi(s);
   // маленькая скидка дилерам — часть дилеров уходит к конкурентам
   if(s.dpol==='low'){for(const c in s.dealers){const d=dealerCount(s,c);if(d>=4&&Math.random()<0.25){const n=Math.max(1,Math.round(d*0.03));s.dealers[c]=d-n;
-    if(t-(s.poachSaid||-99)>=6){s.poachSaid=t;addLog(`Конкуренты переманили ${fmtN(n)} ${plural(n,'дилера','дилеров','дилеров')}${c===s.country?'':' ('+COUNTRIES[c].name+')'}: у них скидка выше.`,'bad');}}}}
+    if(t-(s.poachSaid||-99)>=6){s.poachSaid=t;addLog(`Конкуренты переманили ${fmtN(n)} ${pluralT(n,'дилера','дилеров','дилеров')}${c===s.country?'':' ('+COUNTRIES[c].name+')'}: у них скидка выше.`,'bad');}}}}
   // касса в минусе — задерживают жалованье: уходят инженеры КБ и часть дилеров
   if(s.cash<0){s.late=(s.late||0)+1;if(s.late>=2){if((s.rd.engOut||0)<=t){s.rd.engOut=t+6;addLog('Жалованье задерживают второй месяц: лучшие инженеры КБ ушли к конкурентам. КБ полгода работает медленнее.','bad');}
-    const c=s.country,d=dealerCount(s,c);if(d>=4&&s.late%3===2){const n=Math.max(1,Math.round(d*0.04));s.dealers[c]=d-n;addLog(`Дилеры не получают машин и денег вовремя: ${fmtN(n)} ${plural(n,'ушёл','ушли','ушли')} к конкурентам.`,'bad');}}}
+    const c=s.country,d=dealerCount(s,c);if(d>=4&&s.late%3===2){const n=Math.max(1,Math.round(d*0.04));s.dealers[c]=d-n;addLog(`Дилеры не получают машин и денег вовремя: ${fmtN(n)} ${pluralT(n,'ушёл','ушли','ушли')} к конкурентам.`,'bad');}}}
   else s.late=0;}
 
 /* ---------- налог на сверхприбыль («военный налог») ----------
